@@ -1,35 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1knOW0-0008Ui-CC
-	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2020 11:10:00 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33366)
+	id 1knOgv-000130-HY
+	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2020 11:21:19 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35952)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1knOVv-0008SR-1s
- for grub-devel@gnu.org; Thu, 10 Dec 2020 11:09:55 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:48684)
+ id 1knOgp-00011y-6c
+ for grub-devel@gnu.org; Thu, 10 Dec 2020 11:21:13 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:48717)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1knOVs-0000C8-Qc
- for grub-devel@gnu.org; Thu, 10 Dec 2020 11:09:53 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60800 "EHLO
+ id 1knOgj-00028B-OC
+ for grub-devel@gnu.org; Thu, 10 Dec 2020 11:21:10 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60832 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2087679AbgLJQJp (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 10 Dec 2020 17:09:45 +0100
+ id S170607AbgLJQVB (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 10 Dec 2020 17:21:01 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 10 Dec 2020 17:09:44 +0100
+Date: Thu, 10 Dec 2020 17:20:59 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v8 16/18] mips: Enable __clzdi2()
-Message-ID: <20201210160944.dyzjoteuewl3x74w@tomti.i.net-space.pl>
+Subject: Re: [PATCH v8 00/18] Cryptodisk fixes for v2.06 redux
+Message-ID: <20201210162059.g67tnm2rv3wdj7gz@tomti.i.net-space.pl>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1607466704.git.development@efficientek.com>
- <60e37ca9fffb22c31e5d7085345db8e31c8d9967.1607466704.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <60e37ca9fffb22c31e5d7085345db8e31c8d9967.1607466704.git.development@efficientek.com>
+In-Reply-To: <cover.1607466704.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,17 +49,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2020 16:09:56 -0000
+X-List-Received-Date: Thu, 10 Dec 2020 16:21:14 -0000
 
-On Tue, Dec 08, 2020 at 04:45:47PM -0600, Glenn Washburn wrote:
-> This patch is similiar to commit 9dab2f51e (sparc: Enable __clzsi2() and
-> __clzdi2()) but for MIPS target and __clzdi2 only, __clzsi2 was already
-> enabled.
+On Tue, Dec 08, 2020 at 04:45:31PM -0600, Glenn Washburn wrote:
+> This patch series, fixes issues with v7 series. Some of those patches had
+> changes applied to the wrong patch. The added structure member was renamed
+> again, this time to idx. And there is an added patch that renames some json
+> index variables to note that they are such.
 >
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> Suggested-by: Daniel Kiper <dkiper@net-space.pl>
+> Glenn
+>
+> Glenn Washburn (18):
+>   disk: Rename grub_disk_get_size to grub_disk_native_sectors
+>   misc: Add parentheses around ALIGN_UP and ALIGN_DOWN arguments
+>   whitespace: convert 8 spaces to tabs
+>   luks2: Remove unused argument in grub_error
+>   luks2: Make sure all fields of output argument in luks2_parse_digest()
+>     are written to
+>   luks2: Add idx member to struct grub_luks2_keyslot/segment/digest
+>   luks2: Use more intuitive object name instead of json index in user
+>     messages
+>   luks2: Rename json index variables to names that they are obviously
+>     json indexes
+>   luks2: Add string "index" to user strings using a json index.
+>   cryptodisk: Add macro GRUB_TYPE_BITS() to replace some literals
+>   cryptodisk: Add macros GRUB_TYPE_U_MAX/MIN(type) to replace literals
+>   luks2: grub_cryptodisk_t->total_sectors is the max number of device
+>     native sectors
+>   cryptodisk: Properly handle non-512 byte sized sectors
+>   luks2: Better error handling when setting up the cryptodisk
+>   luks2: Error check segment.sector_size
+>   mips: Enable __clzdi2()
+>   misc: Add grub_log2ull macro for calculating log base 2 of 64-bit
+>     integers
+>   luks2: Use grub_log2ull to calculate log_sector_size and improve
+>     readability
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+I will get all the patches except #14 and maybe some changes after that
+one which does not apply due to lack of it.
+
+Thank you for doing the work!
 
 Daniel
 
