@@ -1,39 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1knP9o-00051i-CW
-	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2020 11:51:08 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42238)
+	id 1knPE9-00005B-QX
+	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2020 11:55:38 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43342)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1knP9m-0004y4-Pk
- for grub-devel@gnu.org; Thu, 10 Dec 2020 11:51:06 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:48763)
+ id 1knPE4-0008Sb-PM
+ for grub-devel@gnu.org; Thu, 10 Dec 2020 11:55:32 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:48782)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1knP9k-00065g-Kp
- for grub-devel@gnu.org; Thu, 10 Dec 2020 11:51:06 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60868 "EHLO
+ id 1knPDy-0006dF-1t
+ for grub-devel@gnu.org; Thu, 10 Dec 2020 11:55:32 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60884 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2086542AbgLJQu5 (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 10 Dec 2020 17:50:57 +0100
+ id S170737AbgLJQzW (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 10 Dec 2020 17:55:22 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 10 Dec 2020 17:50:53 +0100
+Date: Thu, 10 Dec 2020 17:55:20 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: mchang@suse.com
-Cc: grub-devel@gnu.org, Javier Martinez Canillas <javierm@redhat.com>,
- Michael Chang <mchang@suse.com>, Ignat Korchagin <ignat@cloudflare.com>,
- Peter Jones <pjones@redhat.com>, Marco A Benatto <mbenatto@redhat.com>,
- Leif Lindholm <leif@nuviainc.com>
-Subject: Re: [PATCH 8/9] efi: Only register shim_lock verifier if shim_lock
- protocol is found and SB enabled
-Message-ID: <20201210165053.mj3bop5uu6pbcjlo@tomti.i.net-space.pl>
-References: <20201203150151.848077-1-javierm@redhat.com>
- <20201203150151.848077-9-javierm@redhat.com>
- <20201208022003.GA5427@mercury>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2] loopback: Do not automaticaly replace existing
+ loopback dev, error instead
+Message-ID: <20201210165520.ozebttpphamwfueu@tomti.i.net-space.pl>
+References: <20201127083624.3482953-1-development@efficientek.com>
+ <20201204015711.4102520-1-development@efficientek.com>
+ <20201204123444.2oclma3xxycg4tue@tomti.i.net-space.pl>
+ <20201207225216.5debc3a6@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20201208022003.GA5427@mercury>
+In-Reply-To: <20201207225216.5debc3a6@crass-HP-ZBook-15-G2>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -54,36 +52,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2020 16:51:07 -0000
+X-List-Received-Date: Thu, 10 Dec 2020 16:55:33 -0000
 
-On Tue, Dec 08, 2020 at 10:20:03AM +0800, Michael Chang via Grub-devel wrote:
-> On Thu, Dec 03, 2020 at 04:01:49PM +0100, Javier Martinez Canillas wrote:
-> > The shim_lock module registers a verifier to call shim's verify, but the
-> > handler is registered even when the shim_lock protocol was not installed.
-> >
-> > This doesn't cause a NULL pointer dereference in shim_lock_write() because
-> > the shim_lock_init() function just returns GRUB_ERR_NONE if sl isn't set.
-> >
-> > But in that case there's no point to even register the shim_lock verifier
-> > since won't do anything. Additionally, it is only useful when Secure Boot
-> > is enabled.
-> >
-> > Finally, don't assume that the shim_lock protocol will always be present
-> > when the shim_lock_write() function is called, and check for it on every
-> > call to this function.
-> >
-> > Reported-by: Michael Chang <mchang@suse.com>
+On Mon, Dec 07, 2020 at 10:52:16PM -0600, Glenn Washburn wrote:
+> On Fri, 4 Dec 2020 13:34:44 +0100
+> Daniel Kiper <dkiper@net-space.pl> wrote:
 >
-> To complete the information here, this fixed the problem I tried to
-> solve before, but in a more elegant way. :)
+> > On Thu, Dec 03, 2020 at 07:57:11PM -0600, Glenn Washburn wrote:
+> > > If there is a loopback device with the same name as the one to be
+> > > created, instead of closing the old one and replacing it with the
+> > > new one, return an error instead. If the loopback device was
+> > > created, its probably being used by something and just replacing it
+> > > may cause grub to crash unexpectedly. This fixes obvious problems
+> > > like `loopback d (d)/somefile'. Its not too onerous to force the
+> > > user to delete the loopback first with the `-d' switch.
+> > >
+> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> >
+> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> >
+> > Daniel
+> >
+> > PS May I ask you to create new thread for new version of the patches
+> >    instead of attaching them to previous threads?
 >
-> https://www.mail-archive.com/grub-devel@gnu.org/msg30738.html
->
-> Thank you to work on the patch.
+> These two patches were not meant to be a thread together, ie separate
+> patches, which was why I was treating them separately.  I can see how
+> that might be confusing now.
 
-You are welcome!
-
-May I add your Tested-by do this patch?
+I was also referring to the LUKS2 patches, sorry if I was not precise,
+which are always connected to the first thread created. This is confusing
+too. Could you create separate thread for each version of patchset in
+the future?
 
 Daniel
 
