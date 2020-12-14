@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1komj8-0008JD-Sl
-	for mharc-grub-devel@gnu.org; Mon, 14 Dec 2020 07:13:18 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40720)
+	id 1kon8X-0008Pr-O8
+	for mharc-grub-devel@gnu.org; Mon, 14 Dec 2020 07:39:41 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45552)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1komj7-0008J7-QQ
- for grub-devel@gnu.org; Mon, 14 Dec 2020 07:13:17 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:54750)
+ id 1kon8O-0008OI-N2
+ for grub-devel@gnu.org; Mon, 14 Dec 2020 07:39:24 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:54798)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1komj5-0007Ar-OW
- for grub-devel@gnu.org; Mon, 14 Dec 2020 07:13:17 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42042 "EHLO
+ id 1kon8H-0001jI-Q2
+ for grub-devel@gnu.org; Mon, 14 Dec 2020 07:39:24 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42080 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S171391AbgLNMNI (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 14 Dec 2020 13:13:08 +0100
+ id S173221AbgLNMjO (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 14 Dec 2020 13:39:14 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 14 Dec 2020 13:13:06 +0100
+Date: Mon, 14 Dec 2020 13:39:12 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Glenn Washburn <development@efficientek.com>
-Subject: Re: [PATCH v8 00/18] Cryptodisk fixes for v2.06 redux
-Message-ID: <20201214121306.tvnhjvuevwf34qhn@tomti.i.net-space.pl>
-References: <cover.1604723348.git.development@efficientek.com>
- <cover.1607466704.git.development@efficientek.com>
- <20201210162059.g67tnm2rv3wdj7gz@tomti.i.net-space.pl>
- <X9R9SGTEZ/uHW98N@ncase>
- <20201212144030.dmhq4qs3trtwqr73@tomti.i.net-space.pl>
- <X9T/uoCdBOGTXzOO@tanuki>
+To: grub-devel@gnu.org
+Subject: Re: GRUB 2.06 release
+Message-ID: <20201214123912.v3sywnrmcipsnrhh@tomti.i.net-space.pl>
+References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
+ <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
+ <20200311104735.3kzh5pqtln5h5dxq@tomti.i.net-space.pl>
+ <20200316164129.vd2ujvqim3bcnzjt@tomti.i.net-space.pl>
+ <20200422102440.jtb2qmvw7zt6t42n@tomti.i.net-space.pl>
+ <20200529120729.4qa7bonugkkuannp@tomti.i.net-space.pl>
+ <20200729174643.mlv6ip6jcf4bpcde@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <X9T/uoCdBOGTXzOO@tanuki>
+In-Reply-To: <20200729174643.mlv6ip6jcf4bpcde@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -53,57 +53,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Dec 2020 12:13:18 -0000
+X-List-Received-Date: Mon, 14 Dec 2020 12:39:26 -0000
 
-On Sat, Dec 12, 2020 at 06:36:58PM +0100, Patrick Steinhardt wrote:
-> On Sat, Dec 12, 2020 at 03:40:30PM +0100, Daniel Kiper wrote:
-> > On Sat, Dec 12, 2020 at 09:20:24AM +0100, Patrick Steinhardt wrote:
-> > > On Thu, Dec 10, 2020 at 05:20:59PM +0100, Daniel Kiper wrote:
-> > > > On Tue, Dec 08, 2020 at 04:45:31PM -0600, Glenn Washburn wrote:
-> > > > > This patch series, fixes issues with v7 series. Some of those patches had
-> > > > > changes applied to the wrong patch. The added structure member was renamed
-> > > > > again, this time to idx. And there is an added patch that renames some json
-> > > > > index variables to note that they are such.
+On Wed, Jul 29, 2020 at 07:46:43PM +0200, Daniel Kiper wrote:
+> On Fri, May 29, 2020 at 02:07:29PM +0200, Daniel Kiper wrote:
+> > On Wed, Apr 22, 2020 at 12:24:40PM +0200, Daniel Kiper wrote:
+> > > On Mon, Mar 16, 2020 at 05:41:29PM +0100, Daniel Kiper wrote:
+> > > > On Wed, Mar 11, 2020 at 11:47:35AM +0100, Daniel Kiper wrote:
+> > > > > On Tue, Mar 03, 2020 at 06:26:03PM +0100, Daniel Kiper wrote:
+> > > > > > On Wed, Feb 19, 2020 at 04:01:38PM +0100, Daniel Kiper wrote:
+> > > > > > > Hi all,
+> > > > > > >
+> > > > > > > As I told during my FOSDEM 2020 presentation we are preparing for
+> > > > > > > GRUB 2.06 release. Tentative schedule is below:
+> > > > > > >   - code freeze: 15th of March, 23:59:59 UTC; everything posted after
+> > > > > > >     that date will not be considered as a release material,
+> > > > > >
+> > > > > > Just a kind reminder... Less than two weeks left...
 > > > > >
-> > > > > Glenn
-> > > > >
-> > > > > Glenn Washburn (18):
-> > > > >   disk: Rename grub_disk_get_size to grub_disk_native_sectors
-> > > > >   misc: Add parentheses around ALIGN_UP and ALIGN_DOWN arguments
-> > > > >   whitespace: convert 8 spaces to tabs
-> > > > >   luks2: Remove unused argument in grub_error
-> > > > >   luks2: Make sure all fields of output argument in luks2_parse_digest()
-> > > > >     are written to
-> > > > >   luks2: Add idx member to struct grub_luks2_keyslot/segment/digest
-> > > > >   luks2: Use more intuitive object name instead of json index in user
-> > > > >     messages
-> > > > >   luks2: Rename json index variables to names that they are obviously
-> > > > >     json indexes
-> > > > >   luks2: Add string "index" to user strings using a json index.
-> > > > >   cryptodisk: Add macro GRUB_TYPE_BITS() to replace some literals
-> > > > >   cryptodisk: Add macros GRUB_TYPE_U_MAX/MIN(type) to replace literals
-> > > > >   luks2: grub_cryptodisk_t->total_sectors is the max number of device
-> > > > >     native sectors
-> > > > >   cryptodisk: Properly handle non-512 byte sized sectors
-> > > > >   luks2: Better error handling when setting up the cryptodisk
-> > > > >   luks2: Error check segment.sector_size
-> > > > >   mips: Enable __clzdi2()
-> > > > >   misc: Add grub_log2ull macro for calculating log base 2 of 64-bit
-> > > > >     integers
-> > > > >   luks2: Use grub_log2ull to calculate log_sector_size and improve
-> > > > >     readability
+> > > > > Less than a week left... This is final call...
 > > > >
-> > > > I will get all the patches except #14 and maybe some changes after that
-> > > > one which does not apply due to lack of it.
+> > > > Freeze in force! No new features are accepted at this point!
+> > > >
+> > > > I will be reviewing all patches posted before the end of Sunday. All of
+> > > > them will be considered for inclusion in the release. Additionally, all
+> > > > features under active development and discussed on grub-devel still can
+> > > > be considered for inclusion. However, if there is a substantial danger
+> > > > of destabilizing the code or delaying the release I may reject any patch
+> > > > at any point.
+> > > >
+> > > > I am especially interested in fixes and cleanups at this point...
+> > > >
+> > > > I am going to cut an RC in 2-4 weeks.
+> > >
+> > > Bad news is that we have delays... :-( Good news is that everything is going
+> > > forward... :-) I merged next portion of patches yesterday. I am working
+> > > on some fixes for issues which I found. I am also trying to work out
+> > > the best solution for other bugs which are lingering here and there. So,
+> > > please be patient... However, if you have any questions or suggestions
+> > > just drop me a line...
 > >
-> > Thanks! However, I have pushed some of these patches before you did review.
+> > Unfortunately there are still delays due to some unexpected things
+> > happening... Though I am still ploughing through backlog. I have
+> > recently posted a few fixes and cleanups required for rc1. Sadly there
+> > are still a few issues which have to be fixed. I am working on them. So,
+> > I hope that in the following weeks we will be able to cut rc1...
 > >
-> > Daniel
+> > If you are waiting for my review please bear with me. I will get back to
+> > you as soon as I can. Though I am mostly looking at important fixes in
+> > first order right now.
 >
-> I thought as much, though I didn't check. I don't really mind, thought
-> it might make sense to send them out in any case.
+> I think this link [1] will explain my long absence... Sorry about that.
+>
+> I am going to go back to GRUB work next week. I will triage all the patches
+> and take all (obvious) fixes. Then I will release rc1 ASAP... All new features
+> will be taken after 2.06 release.
+>
+> Daniel
+>
+> [1] https://lists.gnu.org/archive/html/grub-devel/2020-07/msg00034.html
 
-Yeah, at least I am more sure I did not miss any mistakes... :-)
+Huh... This took longer than I wanted to. Anyway, I am going to cut
+2.06-rc1 by the of this week. So, this is the final call to say what is
+missing in current master. I am going to take only critical code fixes
+after RC. Documentation, tests, etc. changes still will be welcome.
 
 Daniel
 
