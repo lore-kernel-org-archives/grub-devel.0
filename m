@@ -1,27 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kon8X-0008Pr-O8
-	for mharc-grub-devel@gnu.org; Mon, 14 Dec 2020 07:39:41 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45552)
+	id 1konDp-0001xH-Hm
+	for mharc-grub-devel@gnu.org; Mon, 14 Dec 2020 07:45:02 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46530)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kon8O-0008OI-N2
- for grub-devel@gnu.org; Mon, 14 Dec 2020 07:39:24 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:54798)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kon8H-0001jI-Q2
- for grub-devel@gnu.org; Mon, 14 Dec 2020 07:39:24 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42080 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S173221AbgLNMjO (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 14 Dec 2020 13:39:14 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Mon, 14 Dec 2020 13:39:12 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: grub-devel@gnu.org
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1konDk-0001vZ-JG
+ for grub-devel@gnu.org; Mon, 14 Dec 2020 07:44:56 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:60869)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1konDf-0002J0-OV
+ for grub-devel@gnu.org; Mon, 14 Dec 2020 07:44:56 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1konDa-001tXm-JP; Mon, 14 Dec 2020 13:44:46 +0100
+Received: from p5b13ae73.dip0.t-ipconnect.de ([91.19.174.115]
+ helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
+ with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1konDa-001O1f-9E; Mon, 14 Dec 2020 13:44:46 +0100
 Subject: Re: GRUB 2.06 release
-Message-ID: <20201214123912.v3sywnrmcipsnrhh@tomti.i.net-space.pl>
+To: Daniel Kiper <dkiper@net-space.pl>
 References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
  <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
  <20200311104735.3kzh5pqtln5h5dxq@tomti.i.net-space.pl>
@@ -29,18 +30,28 @@ References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
  <20200422102440.jtb2qmvw7zt6t42n@tomti.i.net-space.pl>
  <20200529120729.4qa7bonugkkuannp@tomti.i.net-space.pl>
  <20200729174643.mlv6ip6jcf4bpcde@tomti.i.net-space.pl>
+ <20201214123912.v3sywnrmcipsnrhh@tomti.i.net-space.pl>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <058f94c1-c411-cec3-1ec6-067bbe800d06@physik.fu-berlin.de>
+Date: Mon, 14 Dec 2020 13:44:45 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.5.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20200729174643.mlv6ip6jcf4bpcde@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20201214123912.v3sywnrmcipsnrhh@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 91.19.174.115
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -53,70 +64,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Dec 2020 12:39:26 -0000
+X-List-Received-Date: Mon, 14 Dec 2020 12:44:56 -0000
 
-On Wed, Jul 29, 2020 at 07:46:43PM +0200, Daniel Kiper wrote:
-> On Fri, May 29, 2020 at 02:07:29PM +0200, Daniel Kiper wrote:
-> > On Wed, Apr 22, 2020 at 12:24:40PM +0200, Daniel Kiper wrote:
-> > > On Mon, Mar 16, 2020 at 05:41:29PM +0100, Daniel Kiper wrote:
-> > > > On Wed, Mar 11, 2020 at 11:47:35AM +0100, Daniel Kiper wrote:
-> > > > > On Tue, Mar 03, 2020 at 06:26:03PM +0100, Daniel Kiper wrote:
-> > > > > > On Wed, Feb 19, 2020 at 04:01:38PM +0100, Daniel Kiper wrote:
-> > > > > > > Hi all,
-> > > > > > >
-> > > > > > > As I told during my FOSDEM 2020 presentation we are preparing for
-> > > > > > > GRUB 2.06 release. Tentative schedule is below:
-> > > > > > >   - code freeze: 15th of March, 23:59:59 UTC; everything posted after
-> > > > > > >     that date will not be considered as a release material,
-> > > > > >
-> > > > > > Just a kind reminder... Less than two weeks left...
-> > > > >
-> > > > > Less than a week left... This is final call...
-> > > >
-> > > > Freeze in force! No new features are accepted at this point!
-> > > >
-> > > > I will be reviewing all patches posted before the end of Sunday. All of
-> > > > them will be considered for inclusion in the release. Additionally, all
-> > > > features under active development and discussed on grub-devel still can
-> > > > be considered for inclusion. However, if there is a substantial danger
-> > > > of destabilizing the code or delaying the release I may reject any patch
-> > > > at any point.
-> > > >
-> > > > I am especially interested in fixes and cleanups at this point...
-> > > >
-> > > > I am going to cut an RC in 2-4 weeks.
-> > >
-> > > Bad news is that we have delays... :-( Good news is that everything is going
-> > > forward... :-) I merged next portion of patches yesterday. I am working
-> > > on some fixes for issues which I found. I am also trying to work out
-> > > the best solution for other bugs which are lingering here and there. So,
-> > > please be patient... However, if you have any questions or suggestions
-> > > just drop me a line...
-> >
-> > Unfortunately there are still delays due to some unexpected things
-> > happening... Though I am still ploughing through backlog. I have
-> > recently posted a few fixes and cleanups required for rc1. Sadly there
-> > are still a few issues which have to be fixed. I am working on them. So,
-> > I hope that in the following weeks we will be able to cut rc1...
-> >
-> > If you are waiting for my review please bear with me. I will get back to
-> > you as soon as I can. Though I am mostly looking at important fixes in
-> > first order right now.
->
-> I think this link [1] will explain my long absence... Sorry about that.
->
-> I am going to go back to GRUB work next week. I will triage all the patches
-> and take all (obvious) fixes. Then I will release rc1 ASAP... All new features
-> will be taken after 2.06 release.
->
-> Daniel
->
-> [1] https://lists.gnu.org/archive/html/grub-devel/2020-07/msg00034.html
+Hi Daniel!
 
-Huh... This took longer than I wanted to. Anyway, I am going to cut
-2.06-rc1 by the of this week. So, this is the final call to say what is
-missing in current master. I am going to take only critical code fixes
-after RC. Documentation, tests, etc. changes still will be welcome.
+On 12/14/20 1:39 PM, Daniel Kiper wrote:
+> Huh... This took longer than I wanted to. Anyway, I am going to cut
+> 2.06-rc1 by the of this week. So, this is the final call to say what is
+> missing in current master. I am going to take only critical code fixes
+> after RC. Documentation, tests, etc. changes still will be welcome.
 
-Daniel
+Great! Kudos and thanks to everyone who has contributed to this effort!
+
+Let me know when you want me to run some basic tests on all Debian targets.
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+
 
