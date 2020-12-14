@@ -1,127 +1,86 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kooG0-0006Gi-Fq
-	for mharc-grub-devel@gnu.org; Mon, 14 Dec 2020 08:51:20 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33076)
+	id 1kor0T-0003bi-Mz
+	for mharc-grub-devel@gnu.org; Mon, 14 Dec 2020 11:47:29 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47262)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kooFx-0006Dk-Sa
- for grub-devel@gnu.org; Mon, 14 Dec 2020 08:51:18 -0500
-Received: from de-smtp-delivery-102.mimecast.com ([51.163.158.102]:27980)
+ (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
+ id 1kor0S-0003aJ-KT
+ for grub-devel@gnu.org; Mon, 14 Dec 2020 11:47:28 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([63.128.21.124]:25525)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kooFk-0002GO-Rw
- for grub-devel@gnu.org; Mon, 14 Dec 2020 08:51:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1607953860;
+ (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
+ id 1kor0O-0001wa-Qr
+ for grub-devel@gnu.org; Mon, 14 Dec 2020 11:47:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1607964442;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=EJa9GNETJlcwSnb74hZP3GDG6LNMWWAVJ/3R14U4sEg=;
- b=iKsLiVtTO73UQCe/Vs01Igd49JD2zaKrfkBaeICPi1gMADejz0fkiPc06I+JJQjPC09mtD
- zBraFGjMBWzZgN8j7+prYFnbsk73o8ZYQjdbzyrabECma2B6oni2yQTOomauadIVjzCkMK
- reCuCzn5OYcvRrEf6Xvr6gWiaL9vRNk=
-Received: from EUR05-AM6-obe.outbound.protection.outlook.com
- (mail-am6eur05lp2106.outbound.protection.outlook.com [104.47.18.106])
- (Using TLS) by relay.mimecast.com with ESMTP id
- de-mta-31-iZYL9JfhMAOZfZYaNImzCA-1; Mon, 14 Dec 2020 14:50:58 +0100
-X-MC-Unique: iZYL9JfhMAOZfZYaNImzCA-1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=SpkEWh17dS43KBuhwM7D7bHGVacQQZ2HtPowTXy8ExUjmD1MQBZ1ZcdRWJra/odyzUsLpAxNI1Tk5tnXDInoZTguVdNfZ+0qL7cKG3zMSUvOBN9L8yocKAfw0dNcDM2VL/3dH0fMzMTrS1d4iF771aHXhWBzrZXapH+UjA2sCB6IaoTJaX65XbdGp0vMKTmA1OuTW349tCTo8pnWlAZGOMz+Ib3udrLVzm+urJFO230QDcnNZY1ORinWqjNWBw7iUMUuurw4Tr9Mj2N00Y4c1tMvBKeobKz8OSIXjx2YzpHiNYkRs/rVHGKHdm9XOOrPEBXTFHXt1UlwM50b3wF25w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XW1odTQEucnKfyUV+4EEo3817qZbyrmL8acv3Xz+TWQ=;
- b=Sl7crUKFcx39/d5la+mXvut01hKdohyBpvmCf1zXu8S88ivVx0AWzcwfbjobfGe/5OHQNuAwFEPBMmldvWueIdlUzj1y6ABDHHMCgmznB6WutqQ8BAN/ctBN1qbcDF274WE/Ix9naCjE93ble7J8r4lBbm2GRddyUVDCXoqafdrB5jpEVSyDWXz2cAwVCpNHbPCivjpRTcnOPgOoHnJnpf8K69N/R2+Ihztna1HGr2wLfbPqzQO8OvAly+FRmhndyGm4EtnzBHVN4SV6RLnUiRcDwbD3HmKnD9qYcNYxaxYyDMTv1GfH5dhX4um9Uc8dDKisC2JILdbTRBCckfEbTg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: net-space.pl; dkim=none (message not signed)
- header.d=none;net-space.pl; dmarc=none action=none header.from=suse.com;
-Received: from VI1PR04MB4991.eurprd04.prod.outlook.com (2603:10a6:803:57::28)
- by VI1PR04MB5087.eurprd04.prod.outlook.com (2603:10a6:803:5d::33)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3654.21; Mon, 14 Dec
- 2020 13:50:58 +0000
-Received: from VI1PR04MB4991.eurprd04.prod.outlook.com
- ([fe80::3103:76b1:ed7f:8994]) by VI1PR04MB4991.eurprd04.prod.outlook.com
- ([fe80::3103:76b1:ed7f:8994%7]) with mapi id 15.20.3654.025; Mon, 14 Dec 2020
- 13:50:57 +0000
-Date: Mon, 14 Dec 2020 21:50:45 +0800
-From: Michael Chang <mchang@suse.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-CC: grub-devel@gnu.org, Javier Martinez Canillas <javierm@redhat.com>,
- Ignat Korchagin <ignat@cloudflare.com>, Peter Jones <pjones@redhat.com>,
- Marco A Benatto <mbenatto@redhat.com>, Leif Lindholm <leif@nuviainc.com>
-Subject: Re: [PATCH 8/9] efi: Only register shim_lock verifier if shim_lock
- protocol is found and SB enabled
-Message-ID: <20201214135045.GA22092@mercury>
-References: <20201203150151.848077-1-javierm@redhat.com>
- <20201203150151.848077-9-javierm@redhat.com>
- <20201208022003.GA5427@mercury>
- <20201210165053.mj3bop5uu6pbcjlo@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20201210165053.mj3bop5uu6pbcjlo@tomti.i.net-space.pl>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-Originating-IP: [36.226.47.162]
-X-ClientProxiedBy: HK2P15301CA0013.APCP153.PROD.OUTLOOK.COM
- (2603:1096:202:1::23) To VI1PR04MB4991.eurprd04.prod.outlook.com
- (2603:10a6:803:57::28)
+ bh=4gMRRqGozTyIr4MhvLLHRtSJYL0xI5sNvIpXapkepp8=;
+ b=C0TS0KPKHI75INWyUFzYplzEQTcFJowjoaggOhiQtgsJYaTSYwfsG1qNzvbSuX0fmWEDcO
+ qr2SfZ3hFkmN+eDgWSvwPWfF9HbDgLvO8VmGIp/ICIJpmjed4H+d0DgoEhEEqsX5kRv+/F
+ fPVuudzMnC99+1Db07jIO2vgK7LwSPo=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-592-ZsICdZADMM62IEJVgoF54Q-1; Mon, 14 Dec 2020 11:47:17 -0500
+X-MC-Unique: ZsICdZADMM62IEJVgoF54Q-1
+Received: by mail-wr1-f69.google.com with SMTP id q2so3175964wrp.4
+ for <grub-devel@gnu.org>; Mon, 14 Dec 2020 08:47:17 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:to:references:from:cc:subject:message-id:date
+ :user-agent:mime-version:in-reply-to;
+ bh=nkBUbuB0wYO7gKF1wKXH4dGZVtfXx95oQDeDyRpo8dQ=;
+ b=VN4bb4JZ14YCdSIha0btt/f5aAzlcZzGTfyaSloJZz+1ZMV6AgIGx++Cpi0PJcH52/
+ XjNaCbU+uqRBQLVgThLjNHLFR27BmOu+sU1zDkF+GO09yOY2H+j+JAFxCy3T9yPPoii6
+ ZaD+fLUsj5QZBDLbT0kzG6T3iL5hXO13lJuycLZUEjuRaWKzt77z/EKkvs6Y14Mu57qI
+ OTFQS5uobKbvOkZ0mPzAqtiFXExKlEImw7i3RI+DD6Wf6IeWqe4ZWV8P1zRpPk4QyPdu
+ ptABm0JcxuCFWioHTCj7x7Ly3eTWrvILbkSfn53SnFWbxPFtPkkYXXN/ID8e3MRjc6Lh
+ Hvew==
+X-Gm-Message-State: AOAM531HYd/UNDKwUnsr6YEvpW88NXb/Xkz5Ap8xANV6X7zOKX8sj/JU
+ xR8LbX28uJERNU3ojowRB+XSGskDi866Qp8Q8vwFpHPliSYzcKgDvV9c1PAwuGjDe+w6a38r1aa
+ BI+kSlPJJ6mM=
+X-Received: by 2002:a1c:4684:: with SMTP id
+ t126mr28758168wma.165.1607964435949; 
+ Mon, 14 Dec 2020 08:47:15 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJyB5FzH0CdgRANKqad53p30Y9yiu3d71gHNoBVMHYRji+1LRkBHDTD++TUwAd/r5qIphqsFrQ==
+X-Received: by 2002:a1c:4684:: with SMTP id
+ t126mr28758156wma.165.1607964435749; 
+ Mon, 14 Dec 2020 08:47:15 -0800 (PST)
+Received: from [192.168.1.40] (82-64-217-13.subs.proxad.net. [82.64.217.13])
+ by smtp.gmail.com with ESMTPSA id j15sm32293276wrr.85.2020.12.14.08.47.14
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 14 Dec 2020 08:47:14 -0800 (PST)
+To: grub-devel@gnu.org
+References: <20201106134816.1202249-1-javierm@redhat.com>
+ <8546ac2a-2a89-9fc2-3f6e-2aa27b56267f@redhat.com>
+ <CAEaD8JOxYrqF04UCeV+GVP9qsQi4KH5FCMfwQYiYah5vP_4xFQ@mail.gmail.com>
+From: =?UTF-8?Q?Renaud_M=c3=a9trich?= <rmetrich@redhat.com>
+Cc: Javier Martinez Canillas <javierm@redhat.com>
+Subject: Re: [PATCH] at_keyboard: Fix keyboards that report IBM PC AT scan
+ codes
+Message-ID: <d2a7ae89-3508-6aa9-bb39-2f3cd6c4aeba@redhat.com>
+Date: Mon, 14 Dec 2020 17:47:14 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.5.0
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from mercury (36.226.47.162) by
- HK2P15301CA0013.APCP153.PROD.OUTLOOK.COM (2603:1096:202:1::23) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.3700.2 via Frontend Transport; Mon, 14 Dec 2020 13:50:55 +0000
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 4d4c5726-07df-4ae6-fb35-08d8a03748d3
-X-MS-TrafficTypeDiagnostic: VI1PR04MB5087:
-X-Microsoft-Antispam-PRVS: <VI1PR04MB50873D51AF1C158C8BF9415BABC70@VI1PR04MB5087.eurprd04.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 5Ix+KdWUkFyP358fvbPvtUEpKM24sXwjgr4zR1xyiTTdrDrBPcXL2KLDI3uYUZbPqbW1bYma7m0gIpntORSrFrbbdzmRBFigY/Fy/Pndkr1rLmhGZHCeCw8qcDFCZOADwQf7dVx1crQ3A/QjI8yO+Wpp5xyZWsS5Ym1RGWx2UisMf7kGioyK7vsY0WiucawnZGlHxujGF3D/0PQyaPOvCh9dn6q6BaqUKmTkWWd+knHfO3O+0FY8nNvtHYBrOFFXjihu4XBH2uEQY+zyF257Rhg1gvw+byKqlKU8AsUaqkh+47nlLJzNJw5qJ3DOYcL/KMpFDOwUG3CQU7yQqm9BB35MBKuLdB8MLuuzqE3aRbXmyaQhQTCU3oSWs3ge2qXx6Rrxh5k1hlADuZjNv8ZShQ==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:VI1PR04MB4991.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(136003)(396003)(376002)(39860400002)(366004)(346002)(33656002)(66476007)(16526019)(66946007)(66556008)(6496006)(33716001)(186003)(6916009)(956004)(83380400001)(1076003)(966005)(9686003)(6666004)(52116002)(55016002)(4326008)(86362001)(478600001)(9576002)(8936002)(5660300002)(54906003)(316002)(26005)(2906002)(8676002);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?EOQmDEB8PwcqHGqNm8KfKSuVaRqSJOw03w55Y+qoxXYIWGqkIOrPGAzOoiw9?=
- =?us-ascii?Q?HSaOUV4toZsE8XguqJkdwvqoVp6u8l8ID1K3FREQuhcMQOLdqlx7JLhrwce8?=
- =?us-ascii?Q?2hP8zzEmUJsTNFVA4aMNmn/f1+suC1zyiZdJaPkm235XcPtOmta4xyyTAZWG?=
- =?us-ascii?Q?wnGAF7tsH9FDn31or39Ru2lvql2unK8LTsVjjlChwnn6jnRcjIW3LVxRwV+w?=
- =?us-ascii?Q?np6ktPrnLToPaz0FZauqXvpI4uqzSCj/Ekc2piZrxX0O81PtiC911cSde27a?=
- =?us-ascii?Q?HmCQa6e/rj7O4tr91d2/TeuI5t3n8JX8zzWxc5f6lXWKrMoozjUO1fyFdGkN?=
- =?us-ascii?Q?yI3dYYlgMdR0m5E2G7ufoMjXMZOohfXYkVRQw/QeYwgvnN7K8iD6M+uoGtqu?=
- =?us-ascii?Q?4xmdL+28lYJ14zCJSWWVWkPc+NsLIBRAYrL4tNivok30q2QeyZJde7lLy3dS?=
- =?us-ascii?Q?b5+Yyr81xEcEIrdQasvmkTpD0shnb+jnDGb4UClU2A1Zc6cta83yCJcn2TQb?=
- =?us-ascii?Q?Yfd2coDxTYYUbXIMTLxv4K1qQx+uiIZVXAUdm99+0inZZtSVlE61UPm4oDUU?=
- =?us-ascii?Q?yd2ZAEUm1k77yaSRnOQVttnzXUApt2N78nYvBs9ZmFBaOyYp86GBCFUbAM0S?=
- =?us-ascii?Q?hneARGetHgY+TyKtsim1vL4NQoRV4ValgDpsZgbVviI8yOf4IJACiJDoaJWe?=
- =?us-ascii?Q?ogAa+wyVJC1tfPD8U/7Fzk8Qlw3+EYHTPUQlT5iaIqOQ9xbmtl/u66lQoED9?=
- =?us-ascii?Q?bIOLHDRLXD1hNanXS63zKNQoIu+Oj1M+AGxgs4XtegmSTY713sg7416OLB5l?=
- =?us-ascii?Q?0CkFJ1W4scFSp51pG0utB/wE6BjMMvASC3aMmO/ipkOe7IBxFXJkJCYRswjo?=
- =?us-ascii?Q?M7nouJU5iYVsJVT7V75f0NFLmnj8oVetfdaF0LgQ1waXtEyZ6sGxeKioL7o+?=
- =?us-ascii?Q?TDiTMtM/hj7mna8Wqx5wnRm0WMCMrvpl/eUVSmhfpCj289qpmcZLB4kU8HPS?=
- =?us-ascii?Q?T+hx?=
-X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB4991.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2020 13:50:57.6533 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4d4c5726-07df-4ae6-fb35-08d8a03748d3
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YC4Y5aWRnxC2s0UftUygFZpbUuFt9CAFnkjR8PLF/qwdHLtuKDkjH2UVRpqscQ+0
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB5087
-Received-SPF: pass client-ip=51.163.158.102; envelope-from=mchang@suse.com;
- helo=de-smtp-delivery-102.mimecast.com
+In-Reply-To: <CAEaD8JOxYrqF04UCeV+GVP9qsQi4KH5FCMfwQYiYah5vP_4xFQ@mail.gmail.com>
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rmetrich@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="1XekvNbal2TBPHrXq6eAyssVqoMwhEGct"
+Received-SPF: pass client-ip=63.128.21.124; envelope-from=rmetrich@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -135,79 +94,238 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Dec 2020 13:51:18 -0000
+X-List-Received-Date: Mon, 14 Dec 2020 16:47:28 -0000
 
-On Thu, Dec 10, 2020 at 05:50:53PM +0100, Daniel Kiper wrote:
-> On Tue, Dec 08, 2020 at 10:20:03AM +0800, Michael Chang via Grub-devel wr=
-ote:
-> > On Thu, Dec 03, 2020 at 04:01:49PM +0100, Javier Martinez Canillas wrot=
-e:
-> > > The shim_lock module registers a verifier to call shim's verify, but =
-the
-> > > handler is registered even when the shim_lock protocol was not instal=
-led.
-> > >
-> > > This doesn't cause a NULL pointer dereference in shim_lock_write() be=
-cause
-> > > the shim_lock_init() function just returns GRUB_ERR_NONE if sl isn't =
-set.
-> > >
-> > > But in that case there's no point to even register the shim_lock veri=
-fier
-> > > since won't do anything. Additionally, it is only useful when Secure =
-Boot
-> > > is enabled.
-> > >
-> > > Finally, don't assume that the shim_lock protocol will always be pres=
-ent
-> > > when the shim_lock_write() function is called, and check for it on ev=
-ery
-> > > call to this function.
-> > >
-> > > Reported-by: Michael Chang <mchang@suse.com>
-> >
-> > To complete the information here, this fixed the problem I tried to
-> > solve before, but in a more elegant way. :)
-> >
-> > https://www.mail-archive.com/grub-devel@gnu.org/msg30738.html
-> >
-> > Thank you to work on the patch.
->=20
-> You are welcome!
->=20
-> May I add your Tested-by do this patch?
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--1XekvNbal2TBPHrXq6eAyssVqoMwhEGct
+Content-Type: multipart/mixed; boundary="3d3NNp1iVbhow0CeRSYeti1J0QSP4TWaz";
+ protected-headers="v1"
+From: =?UTF-8?Q?Renaud_M=c3=a9trich?= <rmetrich@redhat.com>
+To: grub-devel@gnu.org
+Cc: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <d2a7ae89-3508-6aa9-bb39-2f3cd6c4aeba@redhat.com>
+Subject: Re: [PATCH] at_keyboard: Fix keyboards that report IBM PC AT scan
+ codes
+References: <20201106134816.1202249-1-javierm@redhat.com>
+ <8546ac2a-2a89-9fc2-3f6e-2aa27b56267f@redhat.com>
+ <CAEaD8JOxYrqF04UCeV+GVP9qsQi4KH5FCMfwQYiYah5vP_4xFQ@mail.gmail.com>
+In-Reply-To: <CAEaD8JOxYrqF04UCeV+GVP9qsQi4KH5FCMfwQYiYah5vP_4xFQ@mail.gmail.com>
 
-Sure you can. I have verified that it solved the problem, despite for
-the unexpected build error.
+--3d3NNp1iVbhow0CeRSYeti1J0QSP4TWaz
+Content-Type: multipart/mixed;
+ boundary="------------5A9F76855647FBB5B055FE8A"
+Content-Language: fr-FR
 
-../../grub-core/commands/efi/shim_lock.c:121:21: error: implicit declaratio=
-n of function =E2=80=98grub_efi_get_secureboot=E2=80=99; did you mean =E2=
-=80=98grub_efi_get_device_path=E2=80=99? [-Werror=3Dimplicit-function-decla=
-ration]
-  121 |   if (sl =3D=3D NULL || grub_efi_get_secureboot () !=3D GRUB_EFI_SE=
-CUREBOOT_MODE_ENABLED)
+This is a multi-part message in MIME format.
+--------------5A9F76855647FBB5B055FE8A
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-FWIW, the trivial patch I use to get around above build error is
-included.
+Hi Vladimir,
 
-diff --git a/grub-core/commands/efi/shim_lock.c b/grub-core/commands/efi/sh=
-im_lock.c
-index 5259b27e8..b0c3cc178 100644
---- a/grub-core/commands/efi/shim_lock.c
-+++ b/grub-core/commands/efi/shim_lock.c
-@@ -24,6 +24,7 @@
- #include <grub/file.h>
- #include <grub/misc.h>
- #include <grub/verify.h>
-+#include <grub/efi/sb.h>
+Thanks for the hint, this was obvious now.
 
- GRUB_MOD_LICENSE ("GPLv3+");
+Please find attached the new patch which definitely fixes the issue.
 
-Thanks,
-Michael
+It has been tested on various hardware (see git commit details).
 
->=20
-> Daniel
->=20
+In a nutshell the solution is to stick to set 1 if controller is in=20
+Translate mode, and use set X otherwise, X being the queried mode.
+
+Additionally, in controller_fini, nothing has to be restored, since=20
+nothing was changed. This fixes an issue when switching between=20
+at_keyboard, console, and at_keyboard again, in case queried set is not=20
+the actual used set.
+
+Renaud.
+
+On 12/11/20 3:08 PM, Vladimir 'phcoder' Serbinenko wrote:
+> On Fri, Dec 4, 2020 at 5:53 AM Renaud M=C3=A9trich <rmetrich@redhat.com> =
+wrote:
+>> Hi,
+>>
+>> Testing the proposed patch on my old Asus N53SN in Legacy failed: as soo=
+n as at_keyboard is selected, the keys are corrupted and it's impossible to=
+ do anything.
+>>
+>> Digging into this, it appears that query_mode() returns 2 (so set2 needs=
+ to be used), but in fact internally the keycode are the ones expected by s=
+et1.
+> This is because the patch doesn't take into account that controller is
+> in "translate" mode.
+> @Javier Martinez Canillas : Can you make your patch check whether
+> KEYBOARD_AT_TRANSLATE is set ?
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+--------------5A9F76855647FBB5B055FE8A
+Content-Type: text/x-patch; charset=UTF-8;
+ name="0001-at_keyboard-use-set-1-when-keyboard-is-in-Translate-.patch"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename*0="0001-at_keyboard-use-set-1-when-keyboard-is-in-Translate-.pa";
+ filename*1="tch"
+
+From eac16e0623fa99ae5a6642852321cb8f9c74b33d Mon Sep 17 00:00:00 2001
+From: =3D?UTF-8?q?Renaud=3D20M=3DC3=3DA9trich?=3D <rmetrich@redhat.com>
+Date: Thu, 3 Dec 2020 09:13:24 +0100
+Subject: [PATCH] at_keyboard: use set 1 when keyboard is in Translate mode
+MIME-Version: 1.0
+Content-Type: text/plain; charset=3DUTF-8
+Content-Transfer-Encoding: 8bit
+
+When keyboard controller acts in Translate mode (0x40 mask), then use
+set 1 since translation is done.
+Otherwise use the mode queried from the controller (usually set 2).
+
+Added "atkeyb" debugging messages in at_keyboard module as well.
+
+Resolves: rhbz#1897587
+
+Tested on:
+- Asus N53SN (set 1 used)
+- Dell Precision (set 1 used)
+- HP Elitebook (set 2 used)
+- HP G5430 (set 1 used, keyboard in XT mode!)
+- Lenovo P71 & Lenovo T460s (set 2 used)
+- QEMU/KVM (set 1 used)
+
+Signed-off-by: Renaud M=C3=A9trich <rmetrich@redhat.com>
+---
+ grub-core/term/at_keyboard.c | 29 ++++++++++++++++++++++++-----
+ include/grub/at_keyboard.h   |  4 ++++
+ 2 files changed, 28 insertions(+), 5 deletions(-)
+
+diff --git a/grub-core/term/at_keyboard.c b/grub-core/term/at_keyboard.c
+index 597111077..260143826 100644
+--- a/grub-core/term/at_keyboard.c
++++ b/grub-core/term/at_keyboard.c
+@@ -135,20 +135,28 @@ query_mode (void)
+   int e;
+=20
+   e =3D write_mode (0);
+-  if (!e)
++  if (!e) {
++    grub_dprintf("atkeyb", "query_mode: write_mode(0) failed\n");
+     return 0;
++  }
+=20
+   do {
+     keyboard_controller_wait_until_ready ();
+     ret =3D grub_inb (KEYBOARD_REG_DATA);
+   } while (ret =3D=3D GRUB_AT_ACK);
+   /* QEMU translates the set even in no-translate mode.  */
+-  if (ret =3D=3D 0x43 || ret =3D=3D 1)
++  if (ret =3D=3D 0x43 || ret =3D=3D 1) {
++    grub_dprintf("atkeyb", "query_mode: returning 1 (ret=3D0x%x)\n", ret);
+     return 1;
+-  if (ret =3D=3D 0x41 || ret =3D=3D 2)
++  }
++  if (ret =3D=3D 0x41 || ret =3D=3D 2) {
++    grub_dprintf("atkeyb", "query_mode: returning 2 (ret=3D0x%x)\n", ret);
+     return 2;
+-  if (ret =3D=3D 0x3f || ret =3D=3D 3)
++  }
++  if (ret =3D=3D 0x3f || ret =3D=3D 3) {
++    grub_dprintf("atkeyb", "query_mode: returning 3 (ret=3D0x%x)\n", ret);
+     return 3;
++  }
+   return 0;
+ }
+=20
+@@ -165,7 +173,13 @@ set_scancodes (void)
+     }
+=20
+ #if !USE_SCANCODE_SET
+-  ps2_state.current_set =3D 1;
++  if ((grub_keyboard_controller_orig & KEYBOARD_AT_TRANSLATE) =3D=3D KEYBO=
+ARD_AT_TRANSLATE) {
++    grub_dprintf ("atkeyb", "queried set is %d but keyboard in Translate m=
+ode, so actually in set 1\n", grub_keyboard_orig_set);
++    ps2_state.current_set =3D 1;
++  } else {
++    grub_dprintf ("atkeyb", "using queried set %d\n", grub_keyboard_orig_s=
+et);
++    ps2_state.current_set =3D grub_keyboard_orig_set;
++  }
+   return;
+ #else
+=20
+@@ -266,6 +280,7 @@ grub_keyboard_controller_init (void)
+   grub_keyboard_orig_set =3D 2;
+ #else
+   grub_keyboard_controller_orig =3D grub_keyboard_controller_read ();
++  grub_dprintf ("atkeyb", "grub_keyboard_controller_orig =3D 0x%x\n", grub=
+_keyboard_controller_orig);
+   grub_keyboard_orig_set =3D query_mode ();
+ #endif
+   set_scancodes ();
+@@ -275,11 +290,15 @@ grub_keyboard_controller_init (void)
+ static grub_err_t
+ grub_keyboard_controller_fini (struct grub_term_input *term __attribute__ =
+((unused)))
+ {
++/* In !USE_SCANCODE_SET mode, we didn't change anything, so nothing to res=
+tore */
++#if USE_SCANCODE_SET
+   if (ps2_state.current_set =3D=3D 0)
+     return GRUB_ERR_NONE;
++  grub_dprintf ("atkeyb", "restoring set %d, controller 0x%x\n", grub_keyb=
+oard_orig_set, grub_keyboard_controller_orig);
+   if (grub_keyboard_orig_set)
+     write_mode (grub_keyboard_orig_set);
+   grub_keyboard_controller_write (grub_keyboard_controller_orig);
++#endif
+   return GRUB_ERR_NONE;
+ }
+=20
+diff --git a/include/grub/at_keyboard.h b/include/grub/at_keyboard.h
+index bcb4d9ba7..9414dc1b9 100644
+--- a/include/grub/at_keyboard.h
++++ b/include/grub/at_keyboard.h
+@@ -19,6 +19,10 @@
+ #ifndef GRUB_AT_KEYBOARD_HEADER
+ #define GRUB_AT_KEYBOARD_HEADER=091
+=20
++/*
++ * Refer to https://wiki.osdev.org/%228042%22_PS/2_Controller for details.
++ */
++
+ /* Used for sending commands to the controller.  */
+ #define KEYBOARD_COMMAND_ISREADY(x)=09!((x) & 0x02)
+ #define KEYBOARD_COMMAND_READ=09=090x20
+--=20
+2.29.2
+
+
+--------------5A9F76855647FBB5B055FE8A--
+
+--3d3NNp1iVbhow0CeRSYeti1J0QSP4TWaz--
+
+--1XekvNbal2TBPHrXq6eAyssVqoMwhEGct
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature"
+
+-----BEGIN PGP SIGNATURE-----
+
+wsF5BAABCAAjFiEEDdWGHF0SM+2VX5h9XRKQlPtuQyYFAl/XlxIFAwAAAAAACgkQXRKQlPtuQybn
+OQ/+KhsnNyEzJC2yiMCr1XLqq9D7B4U6XEUuF7QL2SyNBfhSnC5IEaPmbOKAViJGTMS7RN0HqEU9
+7dwXfe2ODIK5InaqL59D1/B9zYfs81HQz1yhG8Bd0RTj3GP79lO0K5sIf45KWuHUStk/ii3ZxKsN
+8jI9L/gceCSHoG9Jsv/3f3hyXtot5/FBogxheB5Er3btgfkVO1CoPjaz+LvTVT3vX36wC5fR4STP
+MvclZ9csMM+rbZytc7Gn6AbH3s97N+VVMC67biXrLgTQwlRKynkV2CL90v14LuKnACFRF4mC0xGM
+XjpKG1ZBMogm3Eizdsf2hhbhkWlkw0NjRTdnVdrJLRhRAQ7piKXIlNPRB081Hc5EO9P1xVTgQhn/
+5NebINizn6dNfsiJcq2shEbvkRqs4okAaS3IYROaFgaff5lTml6yLO1ngW79ggiUaAWm8nfc1oS2
+yBsG19bo9wrdD4oSl00b9LazI66drhpC4VbZyvAdBYYHrx3UXMFVNxaptZflqsSneEctEBhZvIXg
+9BYxgjcCYauw5AIAxyHj6QUiak0svqltTXfiD/HKIYfRsDZd89VDek89wdloVRlmh+vi01AvBb2H
+Bia8VrBv20xsD/EgshGVZ4zpMHVHQo1SRzJlP8B5PxbRm0rWtHcUMzYoEn5IKPlW+c9e0VP36t15
+efY=
+=QZoM
+-----END PGP SIGNATURE-----
+
+--1XekvNbal2TBPHrXq6eAyssVqoMwhEGct--
 
 
