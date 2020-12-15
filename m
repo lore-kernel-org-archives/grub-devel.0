@@ -1,64 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kpJnH-0000a0-4q
-	for mharc-grub-devel@gnu.org; Tue, 15 Dec 2020 18:31:47 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54414)
+	id 1kpJnL-0000dV-0X
+	for mharc-grub-devel@gnu.org; Tue, 15 Dec 2020 18:31:52 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54438)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kpJnF-0000WY-Ew
- for grub-devel@gnu.org; Tue, 15 Dec 2020 18:31:45 -0500
-Received: from mail-qt1-x830.google.com ([2607:f8b0:4864:20::830]:39434)
+ id 1kpJnH-0000Zo-2Z
+ for grub-devel@gnu.org; Tue, 15 Dec 2020 18:31:47 -0500
+Received: from mail-qt1-x833.google.com ([2607:f8b0:4864:20::833]:38018)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kpJnD-00013j-O7
- for grub-devel@gnu.org; Tue, 15 Dec 2020 18:31:45 -0500
-Received: by mail-qt1-x830.google.com with SMTP id a6so15997394qtw.6
- for <grub-devel@gnu.org>; Tue, 15 Dec 2020 15:31:43 -0800 (PST)
+ id 1kpJnF-00013x-Bg
+ for grub-devel@gnu.org; Tue, 15 Dec 2020 18:31:46 -0500
+Received: by mail-qt1-x833.google.com with SMTP id y15so15985694qtv.5
+ for <grub-devel@gnu.org>; Tue, 15 Dec 2020 15:31:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=nQegtQuHJn2ud/UCk6q9gyXqnNW0A3yOWyT1YI60u/Y=;
- b=a5YEFXVkwQ7OlGFqwPnDF7gwCmxz5XFFyWK94ZZ3iQsui5uluA82lV64o1QRg7i+6a
- l3yepg7pwh6iKG1lh1UZ7TgWc+K7DvfvnN6EIVf79kEm681vKRNx48yINFJ2yBS4MwNI
- e7USUFId2Q2/G8kJqB0lD5sZ8/+GA70y6qo1BOUg276blkcoIRP6smfHT3Opfmw4t43S
- 0x5vDPgBGw0QYa0p2gJORBpz1uHoN4jtAA0/XOTC1SE9k8dncdoqeP4ZXUYmI9R2+/SA
- I4/FJwC1YZEjBqXKaDxl9EBfvI8LsgrQTk5f9HXOe9zLpEZMkFAywvGqeUFM6OO2qsDL
- dmRw==
+ bh=su0w8pRtZr6v6Bnz3WRIMbYYQDDEnkpcSTZWYXy+J+U=;
+ b=dEf+p4OE31ldGxh87ozryup848FZa2d0vlmZE7Fto8rSuNbGRmEr/Ks8PIMTiE5Vhq
+ tNMuyEp+gdDH/dte/RZ+DlY6BJOEqxQAoW0wxrPFzymyRD0RsFC4IE5wyFeyl0V4rnFF
+ LdZS2BU0K1wzXBat+/AUSr5ZT4eDwzMoQjTw9oamiAmbDQ8V7sWwl94KGUacSjQWYOwb
+ Pud+c/KXwGnhMuC2NMwXisoWrXduOEiuE8miaGEdtZmt6n2bNcYNfmBZ78ylfWU/etH6
+ HGg8MLmMmshwf5Dq/+ipjAOI6yl/VnBaU0izBOzSWH7sbEBmk6qupWin0xBXvNziiqPR
+ 7Whg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=nQegtQuHJn2ud/UCk6q9gyXqnNW0A3yOWyT1YI60u/Y=;
- b=rX0XkSMBNB46d2OeafpzBlB48yDNx2mjRL0qbs6OHmKDU8eDFJJ8IgMVcPWJLzCgFR
- CoTeixabtSyB/Bndg4YSfqkQfkrjw9YDYUmaIqIs8vkaBTbgzUwzkIovoY4tBpbuNPxP
- KE8AygdmAgKBVHSLxX2scsGdTPCDzPl8H0nSNCRBVctKfRe4PDqkC6v7WfDMohwjTVz6
- IHWKw+7OpwaZdPZxqwOMDrFULcvT1OXZzPCErg1CqLF4ODukkuKKiNrBxQqUyRnr2OUY
- A80vzD4iuUDW6SONWLf+ZhpGurrymwXPmqWwHhxXFHj5xivj5bBckfI4N4lAag9nZ8/Z
- SNFw==
-X-Gm-Message-State: AOAM530Fm3qy5ss06wM2cSFJj/Rg1E6vy9RJd0DLxN1kuI8h0GvkZCVF
- lyTgoqg3UmpsPMSQ4Is7TejwPGuXBMxn3Q==
-X-Google-Smtp-Source: ABdhPJxCC0T2yb9Tt95p0INL4doD87i21y/4IYWAbdxFAYcGNKIicglVAeGT4menEhU79bLVjgeljw==
-X-Received: by 2002:a05:622a:301:: with SMTP id
- q1mr38498504qtw.237.1608075102663; 
- Tue, 15 Dec 2020 15:31:42 -0800 (PST)
+ bh=su0w8pRtZr6v6Bnz3WRIMbYYQDDEnkpcSTZWYXy+J+U=;
+ b=IiB5YxbB2Ldjtd6BtPyJwXZ/ykYN7/gW8GuH0o+j3UNDQd4NCdyS7v+5k2yL1jvB+W
+ PsxXJ9xnBzqZU35VlwtvudDwoG9L7GnFcnvdysD4F+XKiV/ECvI5MwYZx2ajA/pNJGzp
+ 9PFhBCgK339XEqxLr2qzuwPYmLGJa1HS581LGhcDHHPs3KVbmlj+DPyceAHEt8u5JzST
+ SGkYWfWmNVXXgddHO2x5S4ynzLcD5E0ZQfPLZqVjz9XPa+0d5Gay+ljPIqgxXEMKuwY/
+ Kf5ep0x78lQCVLgfUKyKFyhaRSREoto94mjOMvW5IYVeGsRxnFy4Rnov9SnO95DgWePd
+ eBzw==
+X-Gm-Message-State: AOAM533ZRfe9OKzQcYekTSQ+qIE6l4DtTohADfzrc5b3z3RUP1O1AG+W
+ gQWg4CNGQ4SZpzFC7MqGC6UjJbKBx0mMUw==
+X-Google-Smtp-Source: ABdhPJy0CCh0f4WGyRIO/O+cR25DfHa9CSspKr3/l9k4AnGMY3t3DhoBJaGQ/9hdaIv+lilPMrfhVQ==
+X-Received: by 2002:ac8:5808:: with SMTP id g8mr40000328qtg.208.1608075104205; 
+ Tue, 15 Dec 2020 15:31:44 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id x49sm45583qtx.6.2020.12.15.15.31.41
+ by smtp.gmail.com with ESMTPSA id x49sm45583qtx.6.2020.12.15.15.31.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2020 15:31:42 -0800 (PST)
+ Tue, 15 Dec 2020 15:31:43 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v9 4/6] mips: Enable __clzdi2()
-Date: Tue, 15 Dec 2020 17:31:09 -0600
-Message-Id: <62d4a6c2e55e08870a188eb57c2fdd54f065b03b.1608074337.git.development@efficientek.com>
+ Glenn Washburn <development@efficientek.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v9 5/6] misc: Add grub_log2ull macro for calculating log base
+ 2 of 64-bit integers
+Date: Tue, 15 Dec 2020 17:31:10 -0600
+Message-Id: <02c702fbfde5ef90ef15e6deb32f4b247f75a2f3.1608074337.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1608074336.git.development@efficientek.com>
 References: <cover.1608074336.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::830;
- envelope-from=development@efficientek.com; helo=mail-qt1-x830.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -77,45 +78,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Dec 2020 23:31:45 -0000
+X-List-Received-Date: Tue, 15 Dec 2020 23:31:47 -0000
 
-This patch is similiar to commit 9dab2f51e (sparc: Enable __clzsi2() and
-__clzdi2()) but for MIPS target and __clzdi2 only, __clzsi2 was already
-enabled.
-
-Suggested-by: Daniel Kiper <dkiper@net-space.pl>
 Signed-off-by: Glenn Washburn <development@efficientek.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/kern/compiler-rt.c | 2 +-
- include/grub/compiler-rt.h   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ include/grub/misc.h | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/grub-core/kern/compiler-rt.c b/grub-core/kern/compiler-rt.c
-index a464200c6..2057c2e0c 100644
---- a/grub-core/kern/compiler-rt.c
-+++ b/grub-core/kern/compiler-rt.c
-@@ -448,7 +448,7 @@ __clzsi2 (grub_uint32_t val)
- }
- #endif
+diff --git a/include/grub/misc.h b/include/grub/misc.h
+index 780a34e90..73a514eb1 100644
+--- a/include/grub/misc.h
++++ b/include/grub/misc.h
+@@ -482,4 +482,7 @@ void EXPORT_FUNC(grub_real_boot_time) (const char *file,
+ #define grub_max(a, b) (((a) > (b)) ? (a) : (b))
+ #define grub_min(a, b) (((a) < (b)) ? (a) : (b))
  
--#if defined(__riscv) || defined(__sparc__)
-+#if defined(__mips__) || defined(__riscv) || defined(__sparc__)
- int
- __clzdi2 (grub_uint64_t val)
- {
-diff --git a/include/grub/compiler-rt.h b/include/grub/compiler-rt.h
-index 7591980b4..17828b322 100644
---- a/include/grub/compiler-rt.h
-+++ b/include/grub/compiler-rt.h
-@@ -115,7 +115,7 @@ int
- EXPORT_FUNC (__clzsi2) (grub_uint32_t val);
- #endif
- 
--#if defined(__riscv) || defined(__sparc__)
-+#if defined(__mips__) || defined(__riscv) || defined(__sparc__)
- int
- EXPORT_FUNC (__clzdi2) (grub_uint64_t val);
- #endif
++#define grub_log2ull(n) (GRUB_TYPE_BITS (grub_uint64_t) \
++                         - __builtin_clzll (n) - 1)
++
+ #endif /* ! GRUB_MISC_HEADER */
 -- 
 2.27.0
 
