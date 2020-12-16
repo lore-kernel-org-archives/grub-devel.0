@@ -1,65 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kpJnO-0000eS-M4
-	for mharc-grub-devel@gnu.org; Tue, 15 Dec 2020 18:31:56 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54452)
+	id 1kpKz8-0001ks-RV
+	for mharc-grub-devel@gnu.org; Tue, 15 Dec 2020 19:48:07 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39666)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kpJnJ-0000bZ-CZ
- for grub-devel@gnu.org; Tue, 15 Dec 2020 18:31:50 -0500
-Received: from mail-qk1-x742.google.com ([2607:f8b0:4864:20::742]:33953)
+ id 1kpKz5-0001j7-Sl
+ for grub-devel@gnu.org; Tue, 15 Dec 2020 19:48:03 -0500
+Received: from mail-lf1-x141.google.com ([2a00:1450:4864:20::141]:35154)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kpJnG-00014D-Q8
- for grub-devel@gnu.org; Tue, 15 Dec 2020 18:31:48 -0500
-Received: by mail-qk1-x742.google.com with SMTP id c7so20985657qke.1
- for <grub-devel@gnu.org>; Tue, 15 Dec 2020 15:31:46 -0800 (PST)
+ id 1kpKz3-0000sj-7s
+ for grub-devel@gnu.org; Tue, 15 Dec 2020 19:48:03 -0500
+Received: by mail-lf1-x141.google.com with SMTP id a9so44125093lfh.2
+ for <grub-devel@gnu.org>; Tue, 15 Dec 2020 16:48:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=ZHhECD24/j+lM52gT3PbSOecuP2XN0EyW7eZGPWTDl8=;
- b=yEvUI1NAmSXlO7AR2ET1UKx7lcLQhf7U6x5lRLE4VNbpW0dd4xGB9xdBQjr9sYzeKu
- 62Ug1VtvVZra7lf1jti9LZ2or/t3RSK1disXgsE+kvAOzsTl4nVRSHF6Do1ET9Em2aG0
- fVShqOTgwE8BNZGqWOlwYRm0x/17fQ4JcshHfH2F7dVyHBL7KQMNgJiDieaclsKUcpxx
- Zvr8rbvQjwQinHgRhdDmydh2esVp6x2Sq0fKN3MIy+T7ORorozHMN/e1YZP4jd8iOQ2M
- fX3XIsJaW7MYrU1OwUEadQCWA/gFOwzdc4pJok6sc5uIGgd9x5LksvnkE7R1D/vF7tdO
- nRZA==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=2kEQ8n4oeESrfdT6rVe0cKhcFWDsxxodG2GNaJ8UBJ8=;
+ b=vcw6GY0A7Ft+JUXZLqw6RMVBJ4cTZusfNJp+yPrS/3GViIAdz0/xVotcpZQ9Q0BOq2
+ Rfh9oIl3+B/ixym3PEH2w3Xzqv/vi0OO9eY2G48B3U4dNMukw1YkLeyx2cazvt5rNRYj
+ U2DNmWwUwy6Tne+/nuJN6aVpb7ShmXQzmoCG2EIwWgtJ7ePS+Ce0Hbd62PLfUODBU81w
+ FcdJO9bUMV24RVM/1CMaXqpzfJmoTRtruRTR5LZJzoueR+o3WZ5CT+zoiW0latEMRna6
+ Kj5nUnZfsHmwIsO1MKieH4lpdeMPjB2gPekuX04KJz0lgFIfNtmg+tnRIrDvILw1/M8G
+ lOPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=ZHhECD24/j+lM52gT3PbSOecuP2XN0EyW7eZGPWTDl8=;
- b=O0L2NvVXak1vyJAhz90zWpMk58IOZAYKUE5ITM72RQze4z1m4O3H5ftbCdpvHUsx9Z
- AET1GzqOQl1OhEsFxCMNV5GmPFhnBMoPtS7qKzF4Ep2Vuu1RxP8yF3rj2w4wTuRtm7Di
- uTdFbo3eGp36dWw7ORlW1WdSXvXEieN3H5/P3PHCW9XGKOQx1l4e7QAtry4I7jebKGEW
- 4verXPThPL5lX/meaJCG3gD+4gKeB5Kez8pWE/dUKeHX0AMQypmqq3spjZgngXgVWAtG
- w5fB2lhOogzLNMHtXqinnZMr8ecZ/bpNjqxmWazZPUcGV00ecwZ/iU5DwjwmqXk2xilJ
- oZ1A==
-X-Gm-Message-State: AOAM533i5TTw25NMurEfz7D/Z8SxbzupdWa+W83TQXKZ5BUiDEYWpa6o
- uNt0IzfJi8PU7sS/bzA3/OBbpA0tMmZ+Qw==
-X-Google-Smtp-Source: ABdhPJx3DSsjyeZ8zbzgXsDahWP6bfFECnwlRD6Zoni9mhAZ8C0PgsKp3tF6drawhOL93X7ML0q2nA==
-X-Received: by 2002:ae9:ef12:: with SMTP id d18mr42454286qkg.473.1608075105869; 
- Tue, 15 Dec 2020 15:31:45 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=2kEQ8n4oeESrfdT6rVe0cKhcFWDsxxodG2GNaJ8UBJ8=;
+ b=HWGVih3dKu6xi6a7rNrMNVW7h/6izZ0/yU1eGUh3VoSEff/w8pOpgAlJfTu/WnaR5C
+ fM089pehsOMzUocBg+a38OdPngLb2JO43YqlG2dh1ZPAfnPAGlFik5oS7IP6iRmzGJSZ
+ eFs2IM8joeKHc2YOkPe0HgtfeLVSKFJVz55VDLk85NhVYYl8FobZfext4ckd2PA+eIRO
+ BhbZ+tfGmk3qpfsESr36gGJpUqaBh+yPewSTTCxmT2mprbi1O7e17oBaJUb4DT6wV1A+
+ c/OYQlTkdJKaL4FuyQipKyJgHkdBkDKvDra20orbBiaEOvX9oTKBvSaBTNHbOBY7IP6E
+ c+Mg==
+X-Gm-Message-State: AOAM531dtTpiFPdThLY/1aAi2ZHmLOu3m6z1ueDvraBHvwTadw32ph7W
+ pcXyVXiNHvE+yJDhMcutD1nxjGjOSivndQ==
+X-Google-Smtp-Source: ABdhPJzYSeqqWaGdNFcyn+MNIsc8bRVDotFE7Dm/u2hhmr6kLz3GGg9NrODy5ZtzSSUTwFFVav6bMw==
+X-Received: by 2002:a19:10:: with SMTP id 16mr11653415lfa.334.1608079679022;
+ Tue, 15 Dec 2020 16:47:59 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id x49sm45583qtx.6.2020.12.15.15.31.44
+ by smtp.gmail.com with ESMTPSA id 186sm65006ljf.21.2020.12.15.16.47.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2020 15:31:45 -0800 (PST)
+ Tue, 15 Dec 2020 16:47:58 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
-Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
- Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v9 6/6] luks2: Use grub_log2ull to calculate log_sector_size
- and improve readability
-Date: Tue, 15 Dec 2020 17:31:11 -0600
-Message-Id: <30dfc9ee59a290c41e971c7b255045c58547ec36.1608074337.git.development@efficientek.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] docs: Add documentation of disk size limitations
+Date: Tue, 15 Dec 2020 18:47:34 -0600
+Message-Id: <20201216004734.1043123-1-development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1608074336.git.development@efficientek.com>
-References: <cover.1608074336.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::742;
- envelope-from=development@efficientek.com; helo=mail-qk1-x742.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::141;
+ envelope-from=development@efficientek.com; helo=mail-lf1-x141.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,28 +74,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Dec 2020 23:31:50 -0000
+X-List-Received-Date: Wed, 16 Dec 2020 00:48:04 -0000
+
+Document the artificially imposed 1 EiB disk size limit and size limitations
+with LUKS volumes.
+
+Fix a few punctuation issues.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/disk/luks2.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ docs/grub.texi | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 0e5061243..1ff89089e 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -642,8 +642,7 @@ luks2_recover_key (grub_disk_t source,
+diff --git a/docs/grub.texi b/docs/grub.texi
+index fa4945ab8..eeac9b2ce 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -5964,6 +5964,15 @@ GRUB2 is designed to be portable and is actually ported across platforms. We
+ try to keep all platforms at the level. Unfortunately some platforms are better
+ supported than others. This is detailed in current and 2 following sections.
  
-       /* Set up disk according to keyslot's segment. */
-       crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
--      crypt->log_sector_size = sizeof (unsigned int) * 8
--		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
-+      crypt->log_sector_size = grub_log2ull (segment.sector_size);
-       /* Set to the source disk/partition size, which is the maximum we allow. */
-       max_crypt_sectors = grub_disk_native_sectors(source);
-       max_crypt_sectors = grub_convert_sector(max_crypt_sectors,
++All platforms have an artificially GRUB imposed disk size restriction of 1 EiB.
++In some cases, larger disk sizes can be used, but access will not be allowed
++beyond 1 EiB.
++
++LUKS2 devices with size larger than 16 EiB are currently not supported. They
++can not be created as crypto devices by cryptomount, so can not even be
++partially read from. LUKS have no limitations other than those imposed by the
++format.
++
+ ARC platform is unable to change datetime (firmware doesn't seem to provide a
+ function for it).
+ EMU has similar limitation.
+@@ -5982,8 +5991,8 @@ by national encoding compatible only in pseudographics.
+ Unicode is the most versatile charset which supports many languages. However
+ the actual console may be much more limited depending on firmware
+ 
+-On BIOS network is supported only if the image is loaded through network.
+-On sparc64 GRUB is unable to determine which server it was booted from.
++On BIOS, network is supported only if the image is loaded through network.
++On sparc64, GRUB is unable to determine which server it was booted from.
+ 
+ Direct ATA/AHCI support allows to circumvent various firmware limitations but
+ isn't needed for normal operation except on baremetal ports.
+@@ -6012,7 +6021,7 @@ Bootlocation is ability of GRUB to automatically detect where it boots from.
+ ``disk'' means the detection is limited to detecting the disk with partition
+ being discovered on install time. ``partition'' means that disk and partiton
+ can be automatically discovered. ``file'' means that boot image file name as
+-well as disk and partition can be discovered. For consistency default install ignores
++well as disk and partition can be discovered. For consistency, default install ignores
+ partition and relies solely on disk detection. If no bootlocation discovery is available
+ or boot and grub-root disks are different, UUID is used instead. On ARC if no device
+ to install to is specified, UUID is used instead as well.
 -- 
 2.27.0
 
