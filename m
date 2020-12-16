@@ -1,66 +1,90 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kpKz8-0001ks-RV
-	for mharc-grub-devel@gnu.org; Tue, 15 Dec 2020 19:48:07 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39666)
+	id 1kpT7P-00037K-V8
+	for mharc-grub-devel@gnu.org; Wed, 16 Dec 2020 04:29:11 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33072)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kpKz5-0001j7-Sl
- for grub-devel@gnu.org; Tue, 15 Dec 2020 19:48:03 -0500
-Received: from mail-lf1-x141.google.com ([2a00:1450:4864:20::141]:35154)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kpKz3-0000sj-7s
- for grub-devel@gnu.org; Tue, 15 Dec 2020 19:48:03 -0500
-Received: by mail-lf1-x141.google.com with SMTP id a9so44125093lfh.2
- for <grub-devel@gnu.org>; Tue, 15 Dec 2020 16:48:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=2kEQ8n4oeESrfdT6rVe0cKhcFWDsxxodG2GNaJ8UBJ8=;
- b=vcw6GY0A7Ft+JUXZLqw6RMVBJ4cTZusfNJp+yPrS/3GViIAdz0/xVotcpZQ9Q0BOq2
- Rfh9oIl3+B/ixym3PEH2w3Xzqv/vi0OO9eY2G48B3U4dNMukw1YkLeyx2cazvt5rNRYj
- U2DNmWwUwy6Tne+/nuJN6aVpb7ShmXQzmoCG2EIwWgtJ7ePS+Ce0Hbd62PLfUODBU81w
- FcdJO9bUMV24RVM/1CMaXqpzfJmoTRtruRTR5LZJzoueR+o3WZ5CT+zoiW0latEMRna6
- Kj5nUnZfsHmwIsO1MKieH4lpdeMPjB2gPekuX04KJz0lgFIfNtmg+tnRIrDvILw1/M8G
- lOPA==
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1kpT7O-00032I-D2
+ for grub-devel@gnu.org; Wed, 16 Dec 2020 04:29:10 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:37957)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1kpT7M-0004mZ-99
+ for grub-devel@gnu.org; Wed, 16 Dec 2020 04:29:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1608110946;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=/jgW7mivJ8IGp5tebGIAkUJbxpebaFxJfh2ak5MTveg=;
+ b=PfTWiyNnt01ywShBMH/toYy1kIay/GdqtUdvqXyxgMMn6VjREKrgxO2SbVf3KkhDUFkRf7
+ zC2XPqdhfnH3i9YPqXilG9y2WAqlz4RjmQo6MhMzh+hvwMmdhjiZkUVzrwExNJbQVvSXHn
+ JNooli0qAv9Qe3tfFcZio/SKGyTMxOg=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-331-W3za5p87NLCU9tAwSq5UnQ-1; Wed, 16 Dec 2020 04:29:04 -0500
+X-MC-Unique: W3za5p87NLCU9tAwSq5UnQ-1
+Received: by mail-wm1-f70.google.com with SMTP id s185so545236wme.0
+ for <grub-devel@gnu.org>; Wed, 16 Dec 2020 01:29:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
  :content-transfer-encoding;
- bh=2kEQ8n4oeESrfdT6rVe0cKhcFWDsxxodG2GNaJ8UBJ8=;
- b=HWGVih3dKu6xi6a7rNrMNVW7h/6izZ0/yU1eGUh3VoSEff/w8pOpgAlJfTu/WnaR5C
- fM089pehsOMzUocBg+a38OdPngLb2JO43YqlG2dh1ZPAfnPAGlFik5oS7IP6iRmzGJSZ
- eFs2IM8joeKHc2YOkPe0HgtfeLVSKFJVz55VDLk85NhVYYl8FobZfext4ckd2PA+eIRO
- BhbZ+tfGmk3qpfsESr36gGJpUqaBh+yPewSTTCxmT2mprbi1O7e17oBaJUb4DT6wV1A+
- c/OYQlTkdJKaL4FuyQipKyJgHkdBkDKvDra20orbBiaEOvX9oTKBvSaBTNHbOBY7IP6E
- c+Mg==
-X-Gm-Message-State: AOAM531dtTpiFPdThLY/1aAi2ZHmLOu3m6z1ueDvraBHvwTadw32ph7W
- pcXyVXiNHvE+yJDhMcutD1nxjGjOSivndQ==
-X-Google-Smtp-Source: ABdhPJzYSeqqWaGdNFcyn+MNIsc8bRVDotFE7Dm/u2hhmr6kLz3GGg9NrODy5ZtzSSUTwFFVav6bMw==
-X-Received: by 2002:a19:10:: with SMTP id 16mr11653415lfa.334.1608079679022;
- Tue, 15 Dec 2020 16:47:59 -0800 (PST)
-Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id 186sm65006ljf.21.2020.12.15.16.47.56
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2020 16:47:58 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] docs: Add documentation of disk size limitations
-Date: Tue, 15 Dec 2020 18:47:34 -0600
-Message-Id: <20201216004734.1043123-1-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
+ bh=/jgW7mivJ8IGp5tebGIAkUJbxpebaFxJfh2ak5MTveg=;
+ b=hmnPpiYecxo+d9L02IuCQWRzmAPh0aQME4s96onnVr8hngyCcYw49kakVNhCxfAr7A
+ 9/qJnB4ckG1XqS/QmW8OOZHnXBGkSUjl1jP9UeNhUMTnSNNsZgIWS+tLoGpkxm5nJ6p6
+ 18jKgFzxJNzu6IQ5LJVHhdN24eg5RduJcgAEkZsV94rhryVx9fOuAL+1WUioZYJgB+fP
+ fE9/lp8HXLenSZycXybLEnDQEi+dhBSOXSkmO1APZtzw7hrK4wyr5cmM0gSKq/AnLlmW
+ hcbSmpnWggHSCS1Xw9EQOnrnmuZYxJjmiSHxfP/qpqDlx47SDCWHjKTj5APNgY4vSREo
+ 1LEg==
+X-Gm-Message-State: AOAM530t+4L4Ps94p6gCv9cihtrjEUsgvCjpb1TMUbtCRm+P4Im1sy4p
+ 6gaXts8+VZUtJ8m38ygMpmMWq6eQb22dXRQIEtFpkyqyXmhQfwwDG0DY+V+/3QNHrJQvHQ8BV/8
+ /N0HCkdSkpiM=
+X-Received: by 2002:a5d:678d:: with SMTP id v13mr37423715wru.71.1608110943270; 
+ Wed, 16 Dec 2020 01:29:03 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJwlST+jm8D9rVLKaHPRWtzxGbKRnqykLdESiqRp69aaki+VJCRuZ8NuhOQ2YNTuUbwT71zVvw==
+X-Received: by 2002:a5d:678d:: with SMTP id v13mr37423694wru.71.1608110943098; 
+ Wed, 16 Dec 2020 01:29:03 -0800 (PST)
+Received: from [192.168.1.58] ([92.176.231.106])
+ by smtp.gmail.com with ESMTPSA id h83sm2077374wmf.9.2020.12.16.01.29.01
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 16 Dec 2020 01:29:02 -0800 (PST)
+Subject: Re: [PATCH 8/9] efi: Only register shim_lock verifier if shim_lock
+ protocol is found and SB enabled
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>, mchang@suse.com
+Cc: Leif Lindholm <leif@nuviainc.com>, Marco A Benatto <mbenatto@redhat.com>, 
+ Ignat Korchagin <ignat@cloudflare.com>
+References: <20201203150151.848077-1-javierm@redhat.com>
+ <20201203150151.848077-9-javierm@redhat.com> <20201208022003.GA5427@mercury>
+ <20201210165053.mj3bop5uu6pbcjlo@tomti.i.net-space.pl>
+ <20201214135045.GA22092@mercury>
+ <20201215123654.phdxaayfmi2akhup@tomti.i.net-space.pl>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <9631531b-949e-c793-5c89-660426616aa8@redhat.com>
+Date: Wed, 16 Dec 2020 10:29:01 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.5.0
 MIME-Version: 1.0
+In-Reply-To: <20201215123654.phdxaayfmi2akhup@tomti.i.net-space.pl>
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::141;
- envelope-from=development@efficientek.com; helo=mail-lf1-x141.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -74,59 +98,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Dec 2020 00:48:04 -0000
+X-List-Received-Date: Wed, 16 Dec 2020 09:29:10 -0000
 
-Document the artificially imposed 1 EiB disk size limit and size limitations
-with LUKS volumes.
+On 12/15/20 1:36 PM, Daniel Kiper wrote:
 
-Fix a few punctuation issues.
+[snip]
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- docs/grub.texi | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+> 
+>> the unexpected build error.
+>>
+>> ../../grub-core/commands/efi/shim_lock.c:121:21: error: implicit declaration of function ‘grub_efi_get_secureboot’; did you mean ‘grub_efi_get_device_path’? [-Werror=implicit-function-declaration]
+>>   121 |   if (sl == NULL || grub_efi_get_secureboot () != GRUB_EFI_SECUREBOOT_MODE_ENABLED)
+>>
+>> FWIW, the trivial patch I use to get around above build error is
+>> included.
+> 
+> Yeah, I spotted the same and fixed it before pushing the patches.
+> 
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index fa4945ab8..eeac9b2ce 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -5964,6 +5964,15 @@ GRUB2 is designed to be portable and is actually ported across platforms. We
- try to keep all platforms at the level. Unfortunately some platforms are better
- supported than others. This is detailed in current and 2 following sections.
- 
-+All platforms have an artificially GRUB imposed disk size restriction of 1 EiB.
-+In some cases, larger disk sizes can be used, but access will not be allowed
-+beyond 1 EiB.
-+
-+LUKS2 devices with size larger than 16 EiB are currently not supported. They
-+can not be created as crypto devices by cryptomount, so can not even be
-+partially read from. LUKS have no limitations other than those imposed by the
-+format.
-+
- ARC platform is unable to change datetime (firmware doesn't seem to provide a
- function for it).
- EMU has similar limitation.
-@@ -5982,8 +5991,8 @@ by national encoding compatible only in pseudographics.
- Unicode is the most versatile charset which supports many languages. However
- the actual console may be much more limited depending on firmware
- 
--On BIOS network is supported only if the image is loaded through network.
--On sparc64 GRUB is unable to determine which server it was booted from.
-+On BIOS, network is supported only if the image is loaded through network.
-+On sparc64, GRUB is unable to determine which server it was booted from.
- 
- Direct ATA/AHCI support allows to circumvent various firmware limitations but
- isn't needed for normal operation except on baremetal ports.
-@@ -6012,7 +6021,7 @@ Bootlocation is ability of GRUB to automatically detect where it boots from.
- ``disk'' means the detection is limited to detecting the disk with partition
- being discovered on install time. ``partition'' means that disk and partiton
- can be automatically discovered. ``file'' means that boot image file name as
--well as disk and partition can be discovered. For consistency default install ignores
-+well as disk and partition can be discovered. For consistency, default install ignores
- partition and relies solely on disk detection. If no bootlocation discovery is available
- or boot and grub-root disks are different, UUID is used instead. On ARC if no device
- to install to is specified, UUID is used instead as well.
+Sorry about that. I did build and test the patches but it may be
+that I reordered a little bit before posting and introduced this.
+
+Best regards,
 -- 
-2.27.0
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
 
