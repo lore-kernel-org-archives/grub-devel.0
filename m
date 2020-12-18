@@ -1,67 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kqD76-0003ES-FT
-	for mharc-grub-devel@gnu.org; Fri, 18 Dec 2020 05:35:56 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46284)
+	id 1kqFyP-00081c-B9
+	for mharc-grub-devel@gnu.org; Fri, 18 Dec 2020 08:39:09 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57458)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kqD74-0003BZ-41
- for grub-devel@gnu.org; Fri, 18 Dec 2020 05:35:54 -0500
-Received: from mail-io1-xd2f.google.com ([2607:f8b0:4864:20::d2f]:41748)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kqD72-0002du-9e
- for grub-devel@gnu.org; Fri, 18 Dec 2020 05:35:53 -0500
-Received: by mail-io1-xd2f.google.com with SMTP id t8so1585133iov.8
- for <grub-devel@gnu.org>; Fri, 18 Dec 2020 02:35:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:subject:message-id:reply-to:mime-version
- :content-transfer-encoding;
- bh=Ea2N6tQdm8EIkuW5G2k4i/UMeOCrR7JukhlBP+S1QiY=;
- b=imH7RMk4MnaBtQu+dkuo9mnlHwgrWwK8OlEW/V0hpkQyIMXIOGS1I7x4F6J2EUnSPV
- qI5Ul/7sJUsilO4lJwcTCMuCwfcru6pWfgrZiSuU3kRU7+/JvXhf+VU//RbLmxth+axJ
- XDpTuQo2t5TfVX457JgqXJ6YEJzJCN1x54C9pIgTCVth8c1KZA6aZkw3XdIB5Omxw9Po
- vAeiKcQVCEVPpMZr84rNXyHjgCN6Io9hx/r7Q/xnWoefIAqvYxBH5gKGujEfSjcfZjX8
- P2nWYNViktnkEkak8JRrJIWFBQfPtX2o2WjIBqiEhpgCNl39zBE4pJReJshsvmNrsgsA
- Z8Hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:subject:message-id:reply-to
- :mime-version:content-transfer-encoding;
- bh=Ea2N6tQdm8EIkuW5G2k4i/UMeOCrR7JukhlBP+S1QiY=;
- b=VVXas5IUKDMs3ojaMvpX/KDfiHso/tk6+xwjdCePHKFqSwMBcu2wSL7S/FCp2Yi8Pc
- hqrQqM6IV2h8hCM8fNg5VJWYFHVgKSwm1r+SZqKgd0dbSiAiaeYPpbALG/HmLc+JN7Aw
- t9RbPb7yAgvciF4UvHDFNsSjSSdpBZcrELS5EJ8VUDSSCdwtNNsjlDSeoTMCmzvGzkeZ
- BxK2WKtSLKN+dECnuVjY7svvuzqvERPH61+T98SuG0gE3egKYhqfgjuySDb/s7s7Efq8
- whjvqQvsCtBluFf0vVCNmcbQ/k7koxg1Cm5wZYCeOYpN3vgXm6r+29fYOZ7KZUAo/o71
- Un6g==
-X-Gm-Message-State: AOAM530Vte1axYftOKIPvMm99UJ++12O2RWV37YacMKcdaG8Ou0IW5s6
- TZ4hKjT5faKhszlib1j2CZLbB7JF74gojQ==
-X-Google-Smtp-Source: ABdhPJwt87Hso+pMBRAibujpix3IAL2sqrt26P1LVKdO171DCwsosasxIUwq5yKHCllO6TT5z4Z1Pg==
-X-Received: by 2002:a02:3541:: with SMTP id y1mr2991503jae.66.1608287750016;
- Fri, 18 Dec 2020 02:35:50 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id c15sm5710461ils.87.2020.12.18.02.35.49
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2020 02:35:49 -0800 (PST)
-Date: Fri, 18 Dec 2020 04:35:40 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org
-Subject: Need help getting i386-coreboot tests working
-Message-ID: <20201218043540.4ada0ddf@crass-HP-ZBook-15-G2>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1kqFyO-00080V-1O
+ for grub-devel@gnu.org; Fri, 18 Dec 2020 08:39:08 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:35106)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1kqFyM-00060r-DX
+ for grub-devel@gnu.org; Fri, 18 Dec 2020 08:39:07 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54974 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2088555AbgLRNiz (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 18 Dec 2020 14:38:55 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 18 Dec 2020 14:38:33 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Doug Goldstein <cardoe@cardoe.com>
+Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>,
+ Richard Laager <rlaager@wiktel.com>, Colin Watson <cjwatson@ubuntu.com>
+Subject: Re: [PATCH] zfs: fix LINUX_ROOT_DEVICE when grub-probe fails
+Message-ID: <20201218133833.5sy2ocjqpcfitvnt@tomti.i.net-space.pl>
+References: <20201218022714.6329-1-cardoe@cardoe.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d2f;
- envelope-from=development@efficientek.com; helo=mail-io1-xd2f.google.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20201218022714.6329-1-cardoe@cardoe.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -75,15 +49,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Dec 2020 10:35:54 -0000
+X-List-Received-Date: Fri, 18 Dec 2020 13:39:08 -0000
 
-Hi all,
+On Thu, Dec 17, 2020 at 08:27:14PM -0600, Doug Goldstein wrote:
+> When grub-probe fails, the current code is to just stuff an empty result
+> in which causes the user to not knowingly have a system that no longer
+> boots. grub-probe can fail because the ZFS pool that contains the root
+> filesystem might have features that grub does not yet support which is a
+> common configuration for people with a rpool and a bpool. This behavior
+> uses the zdb utility to dump the same value as the filesystem label
+> would print.
+>
+> Signed-off-by: Doug Goldstein <cardoe@cardoe.com>
 
-I'm getting failures while running make check for i386-coreboot. I
-believe I need to set GRUB_COREBOOT_ROM and GRUB_CBFSTOOL. Is anyone
-running these tests? Are there pre-built binaries that will work for
-the tests that I can grab off a public server somewhere? Even better,
-any debian/ubuntu packages?
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Glenn
+Daniel
 
