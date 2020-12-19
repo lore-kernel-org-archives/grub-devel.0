@@ -1,70 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kqZGd-0006Ys-7H
-	for mharc-grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:16 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45438)
+	id 1kqjEs-0001Ka-4l
+	for mharc-grub-devel@gnu.org; Sat, 19 Dec 2020 15:54:06 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57820)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kqZGY-0006WX-Pb
- for grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:11 -0500
-Received: from mail-io1-xd34.google.com ([2607:f8b0:4864:20::d34]:36534)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kqZGW-0001zA-Lm
- for grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:10 -0500
-Received: by mail-io1-xd34.google.com with SMTP id z136so4465638iof.3
- for <grub-devel@gnu.org>; Sat, 19 Dec 2020 02:15:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=GhKkhfj5xzdinNc0LmLGLbUc24VE/KbeI4dWAdvXAyY=;
- b=qNGg4NjPVRECvw1KL86JGeIuSF1V4WTYsrr+KPziCR/7xOznlqf4trc6EwErQcPC9W
- fDOrScWkM+ylOMyMMCVnKFFDAP+AJAjTi1GMLUFZvp32gUgk+EgFafwk7lDN+JB7RwpO
- 2ll2OstYCur8fIEJdZWNkvyCFtrgvYjcF9SK3DpPPVZ+x7pTB+uLxqv4oSqufmLr1Mo3
- rhML3X7N+Rlb8T184PnyWo8kh/KQfAvwYHpiZw4QnECYw+JiGXTATd6tQKT7qcjpNaxq
- 0mwhtPFXhgx0uBoTt2xPFLTOHSd23dtmeMpvfqATsJQUoqCgTk9fBnX7MLY2cOkdckci
- fezg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=GhKkhfj5xzdinNc0LmLGLbUc24VE/KbeI4dWAdvXAyY=;
- b=tXhTcCubqqeEdmH+fYx8AggKpByYzxPD6nFEgvN/2b8FnarR4qZfRdAyziFZStS68t
- Ix2jgC5EByKpp3/7rnIPMTzJEVriFjDtPcykS7sYZ6RVMsp5rpPBk1MUNqYVrV8yKs8X
- QyXm38W1qUOomHKX2oP6fCAo+2Goj2p1Q9tiEId4oqxXHQRMQPBbiDolRManMPuPGLeJ
- BQQqfJVQY4W9go1wtSP+Mek6crcscXdDdmY1F6bBSn6LMCf6l5jatM0H/CxP2wkSlyiS
- 5NBD3CVX39b2QANqzx8T5UxpJfGASgEGDS0gZN73QBz333H37SiWU4caFquaun1D5z/f
- GFow==
-X-Gm-Message-State: AOAM5339l5CfWKP94kU5vSxx4TkT4j64nxKJivl2ynPLu3RSFQ7Kf6X5
- yFpOuaLJ6t+f2Lj0yv9xFwyVLnmeWTY20g==
-X-Google-Smtp-Source: ABdhPJw8jBeXi/RbNa4tNxB38JXsfi814iD9371XDRQPlU7qO1YLzE0veEo1LXA/rMunsVaszti/nw==
-X-Received: by 2002:a02:9f8b:: with SMTP id a11mr7770766jam.108.1608372907578; 
- Sat, 19 Dec 2020 02:15:07 -0800 (PST)
-Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id o195sm8821542ila.38.2020.12.19.02.15.06
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2020 02:15:07 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 4/5] tests: Fix partmap_test for arm*-efi,
- disk numbering has changed
-Date: Sat, 19 Dec 2020 04:14:39 -0600
-Message-Id: <dbc8f54891174cb3c0d863d39a8e0b58287c949d.1608372033.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1608372033.git.development@efficientek.com>
-References: <cover.1608372033.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1kqjEp-0001Jb-P8
+ for grub-devel@gnu.org; Sat, 19 Dec 2020 15:54:03 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:48703)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1kqjEm-0007Hg-Qc
+ for grub-devel@gnu.org; Sat, 19 Dec 2020 15:54:03 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1kqjEh-001B6X-Bz; Sat, 19 Dec 2020 21:53:55 +0100
+Received: from dynamic-077-013-032-222.77.13.pool.telefonica.de
+ ([77.13.32.222] helo=[192.168.1.10])
+ by inpost2.zedat.fu-berlin.de (Exim 4.94) with esmtpsa (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1kqjEh-002IF4-5T; Sat, 19 Dec 2020 21:53:55 +0100
+Subject: Re: failing tests on sparc64-ieee1275 target
+To: Glenn Washburn <development@efficientek.com>
+References: <20201219002902.4490b844@crass-HP-ZBook-15-G2>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <f6736293-99e1-fd69-d75b-5e8bf4ef8716@physik.fu-berlin.de>
+Date: Sat, 19 Dec 2020 21:53:54 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.5.1
 MIME-Version: 1.0
+In-Reply-To: <20201219002902.4490b844@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d34;
- envelope-from=development@efficientek.com; helo=mail-io1-xd34.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 77.13.32.222
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -77,30 +58,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Dec 2020 10:15:11 -0000
+X-List-Received-Date: Sat, 19 Dec 2020 20:54:04 -0000
 
-Perhaps using a newer UEFI firmware is the reason for the created test disk
-showing up as hd2 instead of hd3.
+Hello!
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/partmap_test.in | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+On 12/19/20 7:29 AM, Glenn Washburn wrote:
+> I'm running the sparc tests and running into some odd failures. Is
+> anyone running these tests successfully? I've attached the
+> test-suite.log which shows a bash trace of each failing test. There are
+> many failing fs tests with hard errors, those can be ignored. The last
+> 4 tests are the pertinent ones. Also included are the qemu output files.
+> I'll discuss briefly each failing test below in the order which they
+> appear in the log file.
 
-diff --git a/tests/partmap_test.in b/tests/partmap_test.in
-index 6ef518b0a..7353dc70e 100644
---- a/tests/partmap_test.in
-+++ b/tests/partmap_test.in
-@@ -89,7 +89,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
- 	disk=arc/scsi0/disk0/rdisk0
- 	;;
-     arm*-efi)
--	disk=hd3
-+	disk=hd2
- 	;;
-     *)
- 	disk=hd0
+I don't think we're running the tests on anything besides x86 in Debian,
+but you can check the build logs here:
+
+> https://buildd.debian.org/status/package.php?p=grub2&suite=sid
+
+To view a build log, click on any entry in the "Status" column.
+
+FWIW, we're deploying GRUB on Debian/sparc64 without any issues both for
+installation media and hard disks. If you want, you can run the tests on
+real hardware through the GCC compile farm [1].
+
+Adrian
+
+> [1] https://gcc.gnu.org/wiki/CompileFarm
+
 -- 
-2.27.0
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
 
