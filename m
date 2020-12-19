@@ -1,57 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kqZGa-0006YM-Ps
-	for mharc-grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:14 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45452)
+	id 1kqZGd-0006Ys-7H
+	for mharc-grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:16 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45438)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kqZGZ-0006XR-OE
+ id 1kqZGY-0006WX-Pb
  for grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:11 -0500
-Received: from mail-io1-xd34.google.com ([2607:f8b0:4864:20::d34]:47069)
+Received: from mail-io1-xd34.google.com ([2607:f8b0:4864:20::d34]:36534)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kqZGY-000206-3r
- for grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:11 -0500
-Received: by mail-io1-xd34.google.com with SMTP id 81so4410771ioc.13
- for <grub-devel@gnu.org>; Sat, 19 Dec 2020 02:15:09 -0800 (PST)
+ id 1kqZGW-0001zA-Lm
+ for grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:10 -0500
+Received: by mail-io1-xd34.google.com with SMTP id z136so4465638iof.3
+ for <grub-devel@gnu.org>; Sat, 19 Dec 2020 02:15:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=cRgIVaNRPX7hc53I8GZ/1cQbs6hFmQJ9/9PP3kYrWLM=;
- b=UoJij7h/jPt5wGoVHpSqyutsPYY45wpNGjdaIBu57Z0R0SnH7kvGgchjOrIqPlkDWn
- d7mDOUB7GtnnEqQE4eYoNW2OgmmYCRUDBsLyvasP2FK6Sy/8sCIDXweQ6jfFXIDiX2i5
- FHSvoXBRhBDpHTrSb/Ql/SM14TqMBG4RWOLT+0IVq3n1eaTVU/m/vY4uP1kkjAsXaVAS
- ECsWPpIb931UyUOChIssm6ZleniQYVm5lCTauFR9UeRgdFmG3fUZH4bTGf2wxIhMcDdW
- N2xEvbExTHI05LBceyZsT1KXCgvSnuPuWOzgxSriRY73h9kNShasHUT1JVDV0Q09uDxJ
- X3iw==
+ bh=GhKkhfj5xzdinNc0LmLGLbUc24VE/KbeI4dWAdvXAyY=;
+ b=qNGg4NjPVRECvw1KL86JGeIuSF1V4WTYsrr+KPziCR/7xOznlqf4trc6EwErQcPC9W
+ fDOrScWkM+ylOMyMMCVnKFFDAP+AJAjTi1GMLUFZvp32gUgk+EgFafwk7lDN+JB7RwpO
+ 2ll2OstYCur8fIEJdZWNkvyCFtrgvYjcF9SK3DpPPVZ+x7pTB+uLxqv4oSqufmLr1Mo3
+ rhML3X7N+Rlb8T184PnyWo8kh/KQfAvwYHpiZw4QnECYw+JiGXTATd6tQKT7qcjpNaxq
+ 0mwhtPFXhgx0uBoTt2xPFLTOHSd23dtmeMpvfqATsJQUoqCgTk9fBnX7MLY2cOkdckci
+ fezg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=cRgIVaNRPX7hc53I8GZ/1cQbs6hFmQJ9/9PP3kYrWLM=;
- b=mO1X/v9Zio/b/OaSOp0Gi1TcFyd/bUKM0DmY9+THiVqI752AxktGqyPkqQjbWRyztS
- 07QE/gF8SxSRy7CVeB0yhecC50ROfoUn0N44RToxHeh01rtHtBRryAvYa1ChpI9Wpawq
- 4XKS+UqrGvowOLtCf7L4lXqeDzoBrp78D82qHkt/u3eM+6kx+lrTIdc44miCNzQPbFPt
- UGe8yColuouCbOVqilj9dtlJllh28W8+W+AczqksM5QtRJB/mbTfAjhT1OTKs0Qn+a5r
- EcJ7ZP6gVGIWhsxT7RnutVjUqWN1NNVNityI9yrqiUHesNdhPDtl8a5EYEWiksRWN0/M
- u42Q==
-X-Gm-Message-State: AOAM532xTd0fbHmCJEBVdTg6dIi9DSo3cpYynTqS3d8VkAVi8Qp6ujQJ
- E6IAxhZUdCwh2muvtyowvPKWyks36cBecA==
-X-Google-Smtp-Source: ABdhPJxYoAiL/3nB5kOetH8RHUVKVTjtGH6+V55H6l6g+Wv6PpSFw7yldZnP7kLaRlXCbMugAMMFwQ==
-X-Received: by 2002:a02:6557:: with SMTP id u84mr7588870jab.82.1608372908944; 
- Sat, 19 Dec 2020 02:15:08 -0800 (PST)
+ bh=GhKkhfj5xzdinNc0LmLGLbUc24VE/KbeI4dWAdvXAyY=;
+ b=tXhTcCubqqeEdmH+fYx8AggKpByYzxPD6nFEgvN/2b8FnarR4qZfRdAyziFZStS68t
+ Ix2jgC5EByKpp3/7rnIPMTzJEVriFjDtPcykS7sYZ6RVMsp5rpPBk1MUNqYVrV8yKs8X
+ QyXm38W1qUOomHKX2oP6fCAo+2Goj2p1Q9tiEId4oqxXHQRMQPBbiDolRManMPuPGLeJ
+ BQQqfJVQY4W9go1wtSP+Mek6crcscXdDdmY1F6bBSn6LMCf6l5jatM0H/CxP2wkSlyiS
+ 5NBD3CVX39b2QANqzx8T5UxpJfGASgEGDS0gZN73QBz333H37SiWU4caFquaun1D5z/f
+ GFow==
+X-Gm-Message-State: AOAM5339l5CfWKP94kU5vSxx4TkT4j64nxKJivl2ynPLu3RSFQ7Kf6X5
+ yFpOuaLJ6t+f2Lj0yv9xFwyVLnmeWTY20g==
+X-Google-Smtp-Source: ABdhPJw8jBeXi/RbNa4tNxB38JXsfi814iD9371XDRQPlU7qO1YLzE0veEo1LXA/rMunsVaszti/nw==
+X-Received: by 2002:a02:9f8b:: with SMTP id a11mr7770766jam.108.1608372907578; 
+ Sat, 19 Dec 2020 02:15:07 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id o195sm8821542ila.38.2020.12.19.02.15.07
+ by smtp.gmail.com with ESMTPSA id o195sm8821542ila.38.2020.12.19.02.15.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2020 02:15:08 -0800 (PST)
+ Sat, 19 Dec 2020 02:15:07 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 5/5] tests: Comment failing functional tests until we can get
- them working again
-Date: Sat, 19 Dec 2020 04:14:40 -0600
-Message-Id: <94d8eb3c83a063be829642adb3864026d0c3e5f9.1608372033.git.development@efficientek.com>
+Subject: [PATCH 4/5] tests: Fix partmap_test for arm*-efi,
+ disk numbering has changed
+Date: Sat, 19 Dec 2020 04:14:39 -0600
+Message-Id: <dbc8f54891174cb3c0d863d39a8e0b58287c949d.1608372033.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1608372033.git.development@efficientek.com>
 References: <cover.1608372033.git.development@efficientek.com>
@@ -77,31 +77,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Dec 2020 10:15:12 -0000
+X-List-Received-Date: Sat, 19 Dec 2020 10:15:11 -0000
+
+Perhaps using a newer UEFI firmware is the reason for the created test disk
+showing up as hd2 instead of hd3.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/tests/lib/functional_test.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ tests/partmap_test.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/tests/lib/functional_test.c b/grub-core/tests/lib/functional_test.c
-index 96781fb39..16de3d275 100644
---- a/grub-core/tests/lib/functional_test.c
-+++ b/grub-core/tests/lib/functional_test.c
-@@ -65,10 +65,10 @@ grub_functional_all_tests (grub_extcmd_context_t ctxt __attribute__ ((unused)),
-   grub_dl_load ("legacy_password_test");
-   grub_errno = GRUB_ERR_NONE;
-   grub_dl_load ("exfctest");
--  grub_dl_load ("videotest_checksum");
--  grub_dl_load ("gfxterm_menu");
-+  /* grub_dl_load ("videotest_checksum"); */
-+  /* grub_dl_load ("gfxterm_menu"); */
-   grub_dl_load ("setjmp_test");
--  grub_dl_load ("cmdline_cat_test");
-+  /* grub_dl_load ("cmdline_cat_test"); */
-   grub_dl_load ("div_test");
-   grub_dl_load ("xnu_uuid_test");
-   grub_dl_load ("pbkdf2_test");
+diff --git a/tests/partmap_test.in b/tests/partmap_test.in
+index 6ef518b0a..7353dc70e 100644
+--- a/tests/partmap_test.in
++++ b/tests/partmap_test.in
+@@ -89,7 +89,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	disk=arc/scsi0/disk0/rdisk0
+ 	;;
+     arm*-efi)
+-	disk=hd3
++	disk=hd2
+ 	;;
+     *)
+ 	disk=hd0
 -- 
 2.27.0
 
