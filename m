@@ -1,61 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kqZGW-0006Tk-Am
-	for mharc-grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:08 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45384)
+	id 1kqZGX-0006Uq-HN
+	for mharc-grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:09 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45380)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kqZGU-0006TS-RZ
+ id 1kqZGU-0006TR-R6
  for grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:06 -0500
-Received: from mail-io1-xd29.google.com ([2607:f8b0:4864:20::d29]:33431)
+Received: from mail-io1-xd2a.google.com ([2607:f8b0:4864:20::d2a]:47059)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kqZGS-0001xQ-Lx
+ id 1kqZGT-0001xU-2Z
  for grub-devel@gnu.org; Sat, 19 Dec 2020 05:15:06 -0500
-Received: by mail-io1-xd29.google.com with SMTP id w18so4482423iot.0
- for <grub-devel@gnu.org>; Sat, 19 Dec 2020 02:15:03 -0800 (PST)
+Received: by mail-io1-xd2a.google.com with SMTP id 81so4410641ioc.13
+ for <grub-devel@gnu.org>; Sat, 19 Dec 2020 02:15:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=tubkGK+TDv/efuqtmXUegWs1f9p8Hqm9U28YTgm0hsU=;
- b=fSNxjF68MMnIXvgrFnbEu6GSV45MlIB+CKd0eXib++P4EMpUoTYrm3O/2QEWnQGOHQ
- nQaHDNE6+RimWMh7yCkksOaV1ICQK0uZQqLjeXm7P1+zoMtV0XA+Ie7YB8TwLdqjm148
- S9k4qlFv/S3QNVhihv6AYyuIkTCkgeqOaW3ySdXfmZXJ/rg7b1cIlrXTzwATNskwiSJI
- 65EL0GtL42VNC4jTfnY86XNI19cioRJL85l7zX/Me/CfJy7ZDz4o5nlI1vbnjEHFRP+9
- 2/rwAi+ksJ5eiFjBXaOdSkS38XpK8ex3THvEQoJ6A76dnBpbFcJdwR+Q8IiVomeWR9UE
- SJ2A==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=4I/6jF8PZDqdFVbhcgBe/dpE/TGDlX3BEjE4fADyi9w=;
+ b=nsmwcKmwVxyNxW0gjZRi4WP3M+Q5krgcAMQpnE6XYX4JzAcyYiiH2g7ShErwAbCtLu
+ J4FDgAhYDNh6vvn0fKX6mq6yzuhBfhsAlqnohHHI/dmAjoWw16dMK5CfEFR9Skcyb++p
+ D/zQ+svVxtIABHP8x7QiEhb4qTIvjR/V36CH3Z5Xrphs2fnLzudedikzhqB08LK+KhJ8
+ jp3aWgtQ9r6+aACHDPQ682VA9FYp6J3OjfUrow98hWxKElumZK7mfFFMCokVRKlpVmzj
+ 4QOFXTQTwrT9+qw23H4ufcng5G+g5oL5dAcZiNWFkc9D2nU/jGjT1sgFE3MOnN1yNAab
+ u2JQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=tubkGK+TDv/efuqtmXUegWs1f9p8Hqm9U28YTgm0hsU=;
- b=twS/PvXB22uzKe5KPYiCGfENEGesq90F/daFlcbPvn0Afq3ajuWWaC3U2aOfpyixVA
- yIviE/ucFEdOi75aGPIN/xsfq1WMcrew6rA5nZNxUDs4Uhcz8gpj0xk/QOwUTKYke005
- GmfAQNA/hdaEl5b8Y/h4yFilEb+n68dh41cEcFTf/taUmXDAVQL0iiZ+xc+6dkvrQ8ug
- o18QZoAwyl/bHhok7InuYXf2KGj0HCROf3WjJTQZ5bxXwAIQcb7qN9ozm//SuYBwJfEr
- lUHQVdQ1UBYtOztE2UZKR8pcZM9z8xqOLToE821WUfodkrkNjLSpEunM6NLPoq4e/gre
- BH4A==
-X-Gm-Message-State: AOAM530MgYpGWdxk6R5gN3jnboHWeb1CIKmakGwi0j91q8itCxro2Vzy
- yJjOD0jaUR6hbvX6gjvymEdTkCRwOThqqg==
-X-Google-Smtp-Source: ABdhPJzsQZMuwMyCkgxMXYqgnlAHVl2ecpVcSgXvtFWagBWsFWgC40bQPK1GpS2eOArDo25UuYXiJw==
-X-Received: by 2002:a5d:994c:: with SMTP id v12mr7654842ios.201.1608372902655; 
- Sat, 19 Dec 2020 02:15:02 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=4I/6jF8PZDqdFVbhcgBe/dpE/TGDlX3BEjE4fADyi9w=;
+ b=Ssr42WZUFVChbD81nBxp3WrBfVfUNwDH8vID0SKYE8J0PI8z4+dduv4zuHQ5nJrkoy
+ zOeivQYi11AFlCFBiRv7RFjTajkj9cMXh52PYxbhIjn+CQdlvd0gpHueKqxSM1Pstv1C
+ 3hvdLZIQ55uXAPA23nlK4zGogZ8bPNmIene2O+mPxjIRHrzviH2VcZnfcIwESQHqP5th
+ TvCPN35nGW2WxziPtmPz3wTuxVdRG5HMzy6mrlSdynSienYJVQqhYWZd/YIuFw3tx6OF
+ 4JVPsllV7Q5Thmr/VWikHdD3n5Ajv1jzGRMySBK3enhnRhmj4P9hpKL2PWQklgMF3wMT
+ NcYw==
+X-Gm-Message-State: AOAM5308c4ZENsE38XJ3SIKeLo1p+bDHQUuijbuW7oNdHF/693tXqVgZ
+ k0CK2r9Gs0UHVXxveI93w9rOAAmR2yPBhg==
+X-Google-Smtp-Source: ABdhPJzW5jdQ2epBPTH+mDRx5PXEiOw978Ikc9vMgffrgp9pzD4Gl9NAYIT++OaX/kLZgDp8ylOLeQ==
+X-Received: by 2002:a5e:a916:: with SMTP id c22mr7613011iod.144.1608372903922; 
+ Sat, 19 Dec 2020 02:15:03 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id o195sm8821542ila.38.2020.12.19.02.15.01
+ by smtp.gmail.com with ESMTPSA id o195sm8821542ila.38.2020.12.19.02.15.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2020 02:15:01 -0800 (PST)
+ Sat, 19 Dec 2020 02:15:03 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 0/5] Testing improvements
-Date: Sat, 19 Dec 2020 04:14:35 -0600
-Message-Id: <cover.1608372033.git.development@efficientek.com>
+Subject: [PATCH 1/5] tests: Exit with skipped exit code when test not performed
+Date: Sat, 19 Dec 2020 04:14:36 -0600
+Message-Id: <e22b226706298d9b09ced3a973a24c67641e0515.1608372033.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1608372033.git.development@efficientek.com>
+References: <cover.1608372033.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d29;
- envelope-from=development@efficientek.com; helo=mail-io1-xd29.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d2a;
+ envelope-from=development@efficientek.com; helo=mail-io1-xd2a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -76,41 +78,41 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sat, 19 Dec 2020 10:15:07 -0000
 
-I've been working on getting continuous integration working in gitlab where
-testing is being done in an Ubuntu image. This patch series improves various
-tests. I've ordered the patches starting with the least controversial patches.
-The last two patches I suspect may have some deserve some attention.
+These tests were not performed and therefore did not pass, nor fail. This
+fixes odd behavior where the pseries_test will pass on i386-pc.
 
-Patch 4 allows the partmap_test to pass. I'm not sure why the number of the
-device has changed from the setup this test was previously working on. I
-suspect it could be either because I'm using a newer qemu or because I'm using
-a new firmware/bios.
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ tests/core_compress_test.in | 2 +-
+ tests/pseries_test.in       | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Patch 5 disables functional tests that have been failing for a long time, by
-commenting them out. When someone gets around to fixing them, they can be
-uncommented. But as it is, they've been failing for some time and people ignore
-those failures. This isn't so nice with a continuous integration system that
-largely expects tests to be passing, so it can detect when there are new
-failures.
-
-Glenn
-
-Glenn Washburn (5):
-  tests: Exit with skipped exit code when test not performed
-  tests: Make sure LANG is set properly for iso9660_test
-  tests: Make setup errors in grub-fs-tester hard errors
-  tests: Fix partmap_test for arm*-efi, disk numbering has changed
-  tests: Comment failing functional tests until we can get them working
-    again
-
- grub-core/tests/lib/functional_test.c |  6 +++---
- tests/core_compress_test.in           |  2 +-
- tests/iso9660_test.in                 |  6 ++++++
- tests/partmap_test.in                 |  2 +-
- tests/pseries_test.in                 |  2 +-
- tests/util/grub-fs-tester.in          | 11 ++++++-----
- 6 files changed, 18 insertions(+), 11 deletions(-)
-
+diff --git a/tests/core_compress_test.in b/tests/core_compress_test.in
+index 9d216ebcf..2fd0a571c 100644
+--- a/tests/core_compress_test.in
++++ b/tests/core_compress_test.in
+@@ -22,7 +22,7 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # FIXME: Only mips currently supports configurable core compression
+     *-emu | i386-* | x86_64-* | sparc64-* | ia64-*)
+-	exit 0
++	exit 77
+ 	;;
+ esac
+ 
+diff --git a/tests/pseries_test.in b/tests/pseries_test.in
+index 655eb4f3a..9b4090cf5 100644
+--- a/tests/pseries_test.in
++++ b/tests/pseries_test.in
+@@ -20,7 +20,7 @@ grubshell=@builddir@/grub-shell
+ . "@builddir@/grub-core/modinfo.sh"
+ 
+ if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" != powerpc-ieee1275 ]; then
+-   exit 0
++   exit 77
+ fi
+ 
+ if [ "$(echo hello | "${grubshell}" --pseries --timeout=180 --boot=cd)" != "Hello World" ]; then
 -- 
 2.27.0
 
