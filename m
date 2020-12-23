@@ -1,70 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1krCKn-0001iN-5E
-	for mharc-grub-devel@gnu.org; Sun, 20 Dec 2020 22:58:09 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39262)
+	id 1ksDVf-0002OX-41
+	for mharc-grub-devel@gnu.org; Wed, 23 Dec 2020 18:25:36 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44334)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1krCKl-0001iB-Ul
- for grub-devel@gnu.org; Sun, 20 Dec 2020 22:58:07 -0500
-Received: from mail-lf1-x130.google.com ([2a00:1450:4864:20::130]:42222)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1krCKj-00059j-Ia
- for grub-devel@gnu.org; Sun, 20 Dec 2020 22:58:07 -0500
-Received: by mail-lf1-x130.google.com with SMTP id b26so10868147lff.9
- for <grub-devel@gnu.org>; Sun, 20 Dec 2020 19:58:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=yU93NrlO0CQe9yHj7utJC6TCIHpRz0pLHs96EuHnOLA=;
- b=02qb5qJ2ZIjhEr7a/vYiXhtCwblxjd8OqO9rgunF0X8u9K/QvwpSlUlNl+WJwpKiqk
- pdvD/xU+Z/iUY3gJQWI9fiuc4NeH3DF3mzn9PDN8sNU7O9xf0cpUwF2c/K3mT4PNisRP
- 5W0cNcmQm2jFNLHHqM5yPP68SNhHMJ5ppQwEg0KI9JTBKoxwPLgF5MPqZFrQp26NMtFA
- n4aoD7FGgvusyz32TeOiRpy0DqAYxrJfOQYOvQePPeP+fNaWGma4fFTSG7bLRrSj6oRz
- LBJkB1qj2xFzyW5ECCP5I+4Y7AN1A3qSnL16NgJ5Asv9Dinn829vHXMLK/r1d7FPmygc
- AdEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=yU93NrlO0CQe9yHj7utJC6TCIHpRz0pLHs96EuHnOLA=;
- b=o6Ra5nNj43utUsGtbqpyyUym0XoEwVWG9I3FVIuamlFuX5dKk6833df1r7K6hv3hwe
- BfsK6UJesZz9IEsrYZMxSjTCYu9jCeeoCqSc73EIAI+/R3RZ9wILw8Sw06DGJPyrZL2U
- 0mVQtBhd1NM7Dn8ZGPMGEnnMmr5lVPkTSngxuHZt+1RVoSFvskmBbzOU1ptqjXXmEA+Z
- wb86956pGsTtmXf3jlN1pg5IZYGRGJOtnmSfT6l1OJanIf6PFLK8JbaO1Dj1ZPkV3bxk
- gNTY8ZTI3c+7DvI1nos+OjTFZ8dyO+T/Khg8LZDnBsW0yQWS7TrSwM3N0uJjg6fSDkQx
- OVfw==
-X-Gm-Message-State: AOAM5303jxJ2kKiqdEAZyUWzDrOzF2Ehr2HjpPSvlClWSjY8drSP1cHk
- r+6wMCsG859EDS5n8L8OcDEJIw==
-X-Google-Smtp-Source: ABdhPJzEht0SepBt8PBglnL8R6pHh2bh8QrwMMaIrKHj7jlU8343srP92usT48Odp6p3mi7c4QweVg==
-X-Received: by 2002:a2e:9497:: with SMTP id c23mr6562274ljh.362.1608523082990; 
- Sun, 20 Dec 2020 19:58:02 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id v23sm2029054ljg.97.2020.12.20.19.58.01
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2020 19:58:02 -0800 (PST)
-Date: Sun, 20 Dec 2020 21:57:51 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: failing tests on sparc64-ieee1275 target
-Message-ID: <20201220215751.7a719bfb@crass-HP-ZBook-15-G2>
-In-Reply-To: <f6736293-99e1-fd69-d75b-5e8bf4ef8716@physik.fu-berlin.de>
-References: <20201219002902.4490b844@crass-HP-ZBook-15-G2>
- <f6736293-99e1-fd69-d75b-5e8bf4ef8716@physik.fu-berlin.de>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ksDVc-0002NW-UG
+ for grub-devel@gnu.org; Wed, 23 Dec 2020 18:25:32 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:43801)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ksDVZ-0001FA-Ma
+ for grub-devel@gnu.org; Wed, 23 Dec 2020 18:25:32 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42288 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S168481AbgLWXZW (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 24 Dec 2020 00:25:22 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 24 Dec 2020 00:25:18 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: grub-devel@gnu.org
+Subject: Re: GRUB 2.06 release
+Message-ID: <20201223232518.y5xne23ol5janskk@tomti.i.net-space.pl>
+References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
+ <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
+ <20200311104735.3kzh5pqtln5h5dxq@tomti.i.net-space.pl>
+ <20200316164129.vd2ujvqim3bcnzjt@tomti.i.net-space.pl>
+ <20200422102440.jtb2qmvw7zt6t42n@tomti.i.net-space.pl>
+ <20200529120729.4qa7bonugkkuannp@tomti.i.net-space.pl>
+ <20200729174643.mlv6ip6jcf4bpcde@tomti.i.net-space.pl>
+ <20201214123912.v3sywnrmcipsnrhh@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::130;
- envelope-from=development@efficientek.com; helo=mail-lf1-x130.google.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20201214123912.v3sywnrmcipsnrhh@tomti.i.net-space.pl>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -78,54 +54,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Dec 2020 03:58:08 -0000
+X-List-Received-Date: Wed, 23 Dec 2020 23:25:33 -0000
 
-Hi Adrian,
+On Mon, Dec 14, 2020 at 01:39:12PM +0100, Daniel Kiper wrote:
+> On Wed, Jul 29, 2020 at 07:46:43PM +0200, Daniel Kiper wrote:
+> > On Fri, May 29, 2020 at 02:07:29PM +0200, Daniel Kiper wrote:
+> > > On Wed, Apr 22, 2020 at 12:24:40PM +0200, Daniel Kiper wrote:
+> > > > On Mon, Mar 16, 2020 at 05:41:29PM +0100, Daniel Kiper wrote:
+> > > > > On Wed, Mar 11, 2020 at 11:47:35AM +0100, Daniel Kiper wrote:
+> > > > > > On Tue, Mar 03, 2020 at 06:26:03PM +0100, Daniel Kiper wrote:
+> > > > > > > On Wed, Feb 19, 2020 at 04:01:38PM +0100, Daniel Kiper wrote:
+> > > > > > > > Hi all,
+> > > > > > > >
+> > > > > > > > As I told during my FOSDEM 2020 presentation we are preparing for
+> > > > > > > > GRUB 2.06 release. Tentative schedule is below:
+> > > > > > > >   - code freeze: 15th of March, 23:59:59 UTC; everything posted after
+> > > > > > > >     that date will not be considered as a release material,
+> > > > > > >
+> > > > > > > Just a kind reminder... Less than two weeks left...
+> > > > > >
+> > > > > > Less than a week left... This is final call...
+> > > > >
+> > > > > Freeze in force! No new features are accepted at this point!
+> > > > >
+> > > > > I will be reviewing all patches posted before the end of Sunday. All of
+> > > > > them will be considered for inclusion in the release. Additionally, all
+> > > > > features under active development and discussed on grub-devel still can
+> > > > > be considered for inclusion. However, if there is a substantial danger
+> > > > > of destabilizing the code or delaying the release I may reject any patch
+> > > > > at any point.
+> > > > >
+> > > > > I am especially interested in fixes and cleanups at this point...
+> > > > >
+> > > > > I am going to cut an RC in 2-4 weeks.
+> > > >
+> > > > Bad news is that we have delays... :-( Good news is that everything is going
+> > > > forward... :-) I merged next portion of patches yesterday. I am working
+> > > > on some fixes for issues which I found. I am also trying to work out
+> > > > the best solution for other bugs which are lingering here and there. So,
+> > > > please be patient... However, if you have any questions or suggestions
+> > > > just drop me a line...
+> > >
+> > > Unfortunately there are still delays due to some unexpected things
+> > > happening... Though I am still ploughing through backlog. I have
+> > > recently posted a few fixes and cleanups required for rc1. Sadly there
+> > > are still a few issues which have to be fixed. I am working on them. So,
+> > > I hope that in the following weeks we will be able to cut rc1...
+> > >
+> > > If you are waiting for my review please bear with me. I will get back to
+> > > you as soon as I can. Though I am mostly looking at important fixes in
+> > > first order right now.
+> >
+> > I think this link [1] will explain my long absence... Sorry about that.
+> >
+> > I am going to go back to GRUB work next week. I will triage all the patches
+> > and take all (obvious) fixes. Then I will release rc1 ASAP... All new features
+> > will be taken after 2.06 release.
+> >
+> > Daniel
+> >
+> > [1] https://lists.gnu.org/archive/html/grub-devel/2020-07/msg00034.html
+>
+> Huh... This took longer than I wanted to. Anyway, I am going to cut
+> 2.06-rc1 by the of this week. So, this is the final call to say what is
+> missing in current master. I am going to take only critical code fixes
+> after RC. Documentation, tests, etc. changes still will be welcome.
 
-On Sat, 19 Dec 2020 21:53:54 +0100
-John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> wrote:
+I merged all the patches which are needed for 2.06-rc1. However,
+I discovered an issue in build of messages for translation. I have
+to fix it before rc1 cut. I am going to do it at the beginning of
+next year. Though I think you can start testing because code changes
+are not expected at this point...
 
-> Hello!
-> 
-> On 12/19/20 7:29 AM, Glenn Washburn wrote:
-> > I'm running the sparc tests and running into some odd failures. Is
-> > anyone running these tests successfully? I've attached the
-> > test-suite.log which shows a bash trace of each failing test. There
-> > are many failing fs tests with hard errors, those can be ignored.
-> > The last 4 tests are the pertinent ones. Also included are the qemu
-> > output files. I'll discuss briefly each failing test below in the
-> > order which they appear in the log file.
-> 
-> I don't think we're running the tests on anything besides x86 in
-> Debian, but you can check the build logs here:
-> 
-> > https://buildd.debian.org/status/package.php?p=grub2&suite=sid
-> 
-> To view a build log, click on any entry in the "Status" column.
-
-Who is "we" here? Debian maintainers for grub2? Thanks for this info.
-Looking at the logs for amd64 and i386, the "make check" test are not
-actually being run. Are those the tests that you're referring to? I'm I
-missing it in the logs? To be clear, I have no issues building for
-sparc64.
-
-> FWIW, we're deploying GRUB on Debian/sparc64 without any issues both
-> for installation media and hard disks. If you want, you can run the
-> tests on real hardware through the GCC compile farm [1].
-> 
-> Adrian
-> 
-> > [1] https://gcc.gnu.org/wiki/CompileFarm
-
-Thanks for this suggestion, its been mentioned before and seems like a
-pretty cool project. However, I'm failing to see how it could be useful
-here. My problem is with the "make check" tests which are setup to be
-run in a virtual machine. I could do a build for sparc64 on the compile
-farm, but how run I run the tests which require a grub boot? From what
-I can tell, the compile farm doesn't allow testing of the boot of a
-sparc64 machine. Without virtualization, that would require some kind
-of kvm/serial access. How exactly are you thinking I could run the
-tests on real hardware through the GCC compile farm?
-
-Glenn
+Daniel
 
