@@ -1,98 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kv1wr-0002HH-Ph
-	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2020 12:41:17 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50682)
+	id 1kv2up-000168-Tc
+	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2020 13:43:21 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36222)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1kv1wq-0002H8-7w
- for grub-devel@gnu.org; Thu, 31 Dec 2020 12:41:16 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:60668
- helo=mx0a-001b2d01.pphosted.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1kv1wo-0007mg-Ay
- for grub-devel@gnu.org; Thu, 31 Dec 2020 12:41:16 -0500
-Received: from pps.filterd (m0098419.ppops.net [127.0.0.1])
- by mx0b-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
- 0BVHVMee068409; Thu, 31 Dec 2020 12:41:12 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=from : to : cc : subject
- : date : message-id : in-reply-to : references : mime-version :
- content-transfer-encoding; s=pp1;
- bh=wDBtLltvbaii98O3Xk6AA3rFzxbFf3U5I3Cu3iFGInk=;
- b=q9NRKWltRJ7g2AveUENkXg0ssl16wipJOnTdxxUHaULa0E6jI/e0M3b9kDZrb+1peoMl
- WPEdk5vN1pYyfCSABaLHrFBUOQYkBUn1IgAopkXIZBipm2SDhzXzJxg9KFz+Vyc73Tgn
- yWZ0VPcjNIqSaKste72tBt7O4X7jx1VmliSOuV1SFRSrbh51bTwVtXZnrS6X+9UM8PRC
- WfOfkvQR1CLtZ7OjsbMu8wf4GOrO0QPo24EE5LnczhcV+rNm/JOxL+2Kwitc+zJtmBiB
- 6rjWx1iNe05Lqoi1TwSseN6F0F5zX/ZQ75mpMuxo9ZUWH9E/44bKhzIQXp3TAdZZOkfc 4A== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0b-001b2d01.pphosted.com with ESMTP id 35sk3ur4ku-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 31 Dec 2020 12:41:12 -0500
-Received: from m0098419.ppops.net (m0098419.ppops.net [127.0.0.1])
- by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 0BVHVJle068350;
- Thu, 31 Dec 2020 12:41:11 -0500
-Received: from ppma03dal.us.ibm.com (b.bd.3ea9.ip4.static.sl-reverse.com
- [169.62.189.11])
- by mx0b-001b2d01.pphosted.com with ESMTP id 35sk3ur4kk-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 31 Dec 2020 12:41:11 -0500
-Received: from pps.filterd (ppma03dal.us.ibm.com [127.0.0.1])
- by ppma03dal.us.ibm.com (8.16.0.42/8.16.0.42) with SMTP id 0BVHbYNt014650;
- Thu, 31 Dec 2020 17:41:11 GMT
-Received: from b03cxnp08025.gho.boulder.ibm.com
- (b03cxnp08025.gho.boulder.ibm.com [9.17.130.17])
- by ppma03dal.us.ibm.com with ESMTP id 35nvt9cum3-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 31 Dec 2020 17:41:11 +0000
-Received: from b03ledav002.gho.boulder.ibm.com
- (b03ledav002.gho.boulder.ibm.com [9.17.130.233])
- by b03cxnp08025.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 0BVHf76728377356
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 31 Dec 2020 17:41:07 GMT
-Received: from b03ledav002.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 8B4BD136051;
- Thu, 31 Dec 2020 17:41:07 +0000 (GMT)
-Received: from b03ledav002.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id A9E51136053;
- Thu, 31 Dec 2020 17:41:04 +0000 (GMT)
-Received: from jarvis.int.hansenpartnership.com (unknown [9.85.135.109])
- by b03ledav002.gho.boulder.ibm.com (Postfix) with ESMTP;
- Thu, 31 Dec 2020 17:41:04 +0000 (GMT)
-From: James Bottomley <jejb@linux.ibm.com>
-To: grub-devel@gnu.org
-Cc: dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com, ashish.kalra@amd.com, 
- brijesh.singh@amd.com, tobin@ibm.com, david.kaplan@amd.com,
- jon.grimm@amd.com, thomas.lendacky@amd.com, jejb@linux.ibm.com,
- frankeh@us.ibm.com, "Dr . David Alan Gilbert" <dgilbert@redhat.com>
-Subject: [PATCH v3 3/3] efi: Add API for retrieving the EFI secret for
- cryptodisk
-Date: Thu, 31 Dec 2020 09:36:18 -0800
-Message-Id: <20201231173618.20751-4-jejb@linux.ibm.com>
-X-Mailer: git-send-email 2.26.2
-In-Reply-To: <20201231173618.20751-1-jejb@linux.ibm.com>
-References: <20201231173618.20751-1-jejb@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <reagentoo@gmail.com>)
+ id 1kv2um-00015x-GK
+ for grub-devel@gnu.org; Thu, 31 Dec 2020 13:43:14 -0500
+Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636]:40998)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <reagentoo@gmail.com>)
+ id 1kv2uj-0004U6-D3
+ for grub-devel@gnu.org; Thu, 31 Dec 2020 13:43:12 -0500
+Received: by mail-ej1-x636.google.com with SMTP id ce23so26208145ejb.8
+ for <grub-devel@gnu.org>; Thu, 31 Dec 2020 10:43:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc:content-transfer-encoding;
+ bh=Vj+15QGi/CCQARaOBb81wkJ/cCKAPn/CLe2nfT9EiS4=;
+ b=ugy9lIVysrQCwF0iNwH2cvfg/Zb9tqU2NHyJWQfl6z04r/u8z6LRANe1zOxXk9qXW4
+ evLm2Fvn1C4VzokiqwJ4wDJjaosDh9kxqhd91CVGsyvq5kF/Wq/WnaNXKCb2XfNVU+tn
+ aSlkm+0fi7e8q+QqCTJA5gw+9Uva/aBOAbzkehXNLLIbEmPP29CbqEd3o+zkekpUyg1W
+ F+Ne+H4Sy47vnSrYupjP9JmWxdJBPNvYgLSYaiplVomgLnJx1Bd9Y/a+vNQQwwwYhmyE
+ SVCMfnQ2HsU5sGmUq4eaY6zqDuluI/wZOA/hXQ2lgzlhMXVreoV1/TL1Es5CI+NLitYV
+ dzwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc:content-transfer-encoding;
+ bh=Vj+15QGi/CCQARaOBb81wkJ/cCKAPn/CLe2nfT9EiS4=;
+ b=F3v6c41QrPffWao+fUhPb85lPrKVLKmLB9d8UKf5SGDdbWrP/UCbUyjLGjqNcJDS3d
+ ChFPq8nFQd+L9v0YgMsc1LfK53M3Y1jItIw/K4368/B+iCvVD71IVLoJ/eXJgOpAMgbA
+ Fkp/yIbrnaWO5zVA91FPSU7xcwAslo7bJRgwrws9UOUWQEFAi4gNLaNaUJlw4GjgCDDE
+ r+OXJE9IST5qxZSCOs+RoWp677gejyIupTqUIgFWG3FHTnzor+Yp4BYYNBBOFbCthPnH
+ y6raP9CNcc/F4v73oV58fSmRnBooBfWZPEAqBMcFbzYQBPvj+XJaw6WzQ0mQjMZOahVa
+ 7gpA==
+X-Gm-Message-State: AOAM5306DHFUHv/waU8BGz1C/Pt4zkwVX2H2drxQVQTZF2W+177/Wdr0
+ lcon4tdwbcnGJPJ0T8Q8sgHaC/EzXCnHXbLUPQdytXvCTpP1+w==
+X-Google-Smtp-Source: ABdhPJwfprr/UMmdOk7nbtEnHTIh2HiQ/57K2dvHroyFw/pX/Ufu944OCPCNLi+/PCeNSpq1tpE2IfD/a9vaHGEiLdw=
+X-Received: by 2002:a17:906:410e:: with SMTP id
+ j14mr54620951ejk.253.1609440186724; 
+ Thu, 31 Dec 2020 10:43:06 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.343, 18.0.737
- definitions=2020-12-31_09:2020-12-31,
- 2020-12-31 signatures=0
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015
- mlxscore=0 malwarescore=0 spamscore=0 impostorscore=0 lowpriorityscore=0
- bulkscore=0 priorityscore=1501 adultscore=0 mlxlogscore=999 suspectscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
- definitions=main-2012310104
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=jejb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+References: <20201231173618.20751-1-jejb@linux.ibm.com>
+ <20201231173618.20751-2-jejb@linux.ibm.com>
+In-Reply-To: <20201231173618.20751-2-jejb@linux.ibm.com>
+From: Dmitry <reagentoo@gmail.com>
+Date: Thu, 31 Dec 2020 21:42:55 +0300
+Message-ID: <CABqXoSfC_XmDF+-QS6p6YRDfT+G4Jr5W0qn8=VsZqf5DpDhMEw@mail.gmail.com>
+Subject: Re: [PATCH v3 1/3] cryptodisk: make the password getter and
+ additional argument to recover_key
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: thomas.lendacky@amd.com, ashish.kalra@amd.com, brijesh.singh@amd.com, 
+ david.kaplan@amd.com, jejb@linux.ibm.com, jon.grimm@amd.com, tobin@ibm.com, 
+ frankeh@us.ibm.com, "Dr . David Alan Gilbert" <dgilbert@redhat.com>,
+ dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::636;
+ envelope-from=reagentoo@gmail.com; helo=mail-ej1-x636.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -106,221 +77,254 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Dec 2020 17:41:16 -0000
+X-List-Received-Date: Thu, 31 Dec 2020 18:43:14 -0000
 
-This module is designed to provide an efisecret command which
-interrogates the EFI configuration table to find the location of the
-confidential computing secret and tries to register the secret with
-the cryptodisk.
+Hi,
 
-The secret is stored in a boot allocated area, usually a page in size.
-The layout of the secret injection area is a header
+Please see inline
 
-|GRUB_EFI_SECRET_TABLE_HEADER_GUID|len|
+=D1=87=D1=82, 31 =D0=B4=D0=B5=D0=BA. 2020 =D0=B3. =D0=B2 20:39, James Botto=
+mley <jejb@linux.ibm.com>:
+>
+> For AMD SEV environments, the grub boot password has to be retrieved
+> from a given memory location rather than prompted for.  This means
+> that the standard password getter needs to be replaced with one that
+> gets the passphrase from the SEV area and uses that instead.  Adding
+> the password getter as a passed in argument to recover_key() makes
+> this possible.
+>
+> Signed-off-by: James Bottomley <jejb@linux.ibm.com>
+>
+> ---
+>
+> v2: add conditional prompting to geli.c
+> v3: make getter specify prompt requirement
+> ---
+>  grub-core/disk/cryptodisk.c        |  2 +-
+>  grub-core/disk/geli.c              | 12 +++++++-----
+>  grub-core/disk/luks.c              | 12 +++++++-----
+>  grub-core/disk/luks2.c             | 12 +++++++-----
+>  grub-core/lib/crypto.c             |  4 ++++
+>  grub-core/osdep/unix/password.c    |  4 ++++
+>  grub-core/osdep/windows/password.c |  4 ++++
+>  include/grub/cryptodisk.h          |  6 +++++-
+>  8 files changed, 39 insertions(+), 17 deletions(-)
+>
+> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> index b62835acc..c51c2edb8 100644
+> --- a/grub-core/disk/cryptodisk.c
+> +++ b/grub-core/disk/cryptodisk.c
+> @@ -1011,7 +1011,7 @@ grub_cryptodisk_scan_device_real (const char *name,=
+ grub_disk_t source)
+>      if (!dev)
+>        continue;
+>
+> -    err =3D cr->recover_key (source, dev);
+> +    err =3D cr->recover_key (source, dev, grub_password_get);
+>      if (err)
+>      {
+>        cryptodisk_close (dev);
+> diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
+> index 2f34a35e6..3d826104d 100644
+> --- a/grub-core/disk/geli.c
+> +++ b/grub-core/disk/geli.c
+> @@ -398,7 +398,8 @@ configure_ciphers (grub_disk_t disk, const char *chec=
+k_uuid,
+>  }
+>
+>  static grub_err_t
+> -recover_key (grub_disk_t source, grub_cryptodisk_t dev)
+> +recover_key (grub_disk_t source, grub_cryptodisk_t dev,
+> +            grub_passwd_cb *password_get)
+>  {
+>    grub_size_t keysize;
+>    grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
+> @@ -438,11 +439,12 @@ recover_key (grub_disk_t source, grub_cryptodisk_t =
+dev)
+>    tmp =3D NULL;
+>    if (source->partition)
+>      tmp =3D grub_partition_get_name (source->partition);
+> -  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+> -               source->partition ? "," : "", tmp ? : "",
+> -               dev->uuid);
+> +  if (password_get (NULL, 0))
+> +    grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name=
+,
+> +                 source->partition ? "," : "", tmp ? : "",
+> +                 dev->uuid);
+>    grub_free (tmp);
+> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
+> +  if (!password_get (passphrase, MAX_PASSPHRASE))
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied")=
+;
+>
+>    /* Calculate the PBKDF2 of the user supplied passphrase.  */
+> diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+> index 13103ea6a..13eee2a18 100644
+> --- a/grub-core/disk/luks.c
+> +++ b/grub-core/disk/luks.c
+> @@ -152,7 +152,8 @@ configure_ciphers (grub_disk_t disk, const char *chec=
+k_uuid,
+>
+>  static grub_err_t
+>  luks_recover_key (grub_disk_t source,
+> -                 grub_cryptodisk_t dev)
+> +                 grub_cryptodisk_t dev,
+> +                 grub_passwd_cb *password_get)
+>  {
+>    struct grub_luks_phdr header;
+>    grub_size_t keysize;
+> @@ -187,11 +188,12 @@ luks_recover_key (grub_disk_t source,
+>    tmp =3D NULL;
+>    if (source->partition)
+>      tmp =3D grub_partition_get_name (source->partition);
+> -  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+> -              source->partition ? "," : "", tmp ? : "",
+> -              dev->uuid);
+> +  if (password_get (NULL, 0))
+> +         grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source-=
+>name,
+> +                       source->partition ? "," : "", tmp ? : "",
+> +                       dev->uuid);
+>    grub_free (tmp);
+> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
+> +  if (!password_get (passphrase, MAX_PASSPHRASE))
+>      {
+>        grub_free (split_key);
+>        return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied=
+");
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index 7460d7b58..7597d8576 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -542,7 +542,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+>
+>  static grub_err_t
+>  luks2_recover_key (grub_disk_t source,
+> -                  grub_cryptodisk_t crypt)
+> +                  grub_cryptodisk_t crypt,
+> +                  grub_passwd_cb *password_get)
 
-with entries of the form
+Do you have any thoughts for the future if we want to add luks header and
+master key passing to this function?
 
-|guid|len|data|
+I'm using my own branch where I added this in a trivial way:
+static grub_err_t
+luks2_recover_key (grub_disk_t source,
+           grub_cryptodisk_t crypt,
+           grub_file_t hdr_file, grub_file_t key_file, grub_file_t mkey_fil=
+e)
 
-the guid corresponding to the disk encryption passphrase is
-GRUB_EFI_DISKPASSWD_GUID and data must be a zero terminated string.
-To get a high entropy string that doesn't need large numbers of
-iterations, use a base64 encoding of 33 bytes of random data.
+https://gitlab.com/reagentoo/grub/-/blob/cryptopatch_tiny_v2/grub-core/disk=
+/luks2.c#L571-573
 
-Signed-off-by: James Bottomley <jejb@linux.ibm.com>
+But I'm at a loss to think of how this can be done in combination with
+a 'grub_passwd_cb*'.
 
----
+Best regards,
+Dmitry
 
-v2: use callback to print failure message and destroy secret
-v3: change to generic naming to use for TDX and SEV and use new mechanism
----
- grub-core/Makefile.core.def    |   8 ++
- grub-core/disk/efi/efisecret.c | 129 +++++++++++++++++++++++++++++++++
- include/grub/efi/api.h         |  15 ++++
- 3 files changed, 152 insertions(+)
- create mode 100644 grub-core/disk/efi/efisecret.c
+>  {
+>    grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
+>    char passphrase[MAX_PASSPHRASE], cipher[32];
+> @@ -584,10 +585,11 @@ luks2_recover_key (grub_disk_t source,
+>    /* Get the passphrase from the user. */
+>    if (source->partition)
+>      part =3D grub_partition_get_name (source->partition);
+> -  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+> -               source->partition ? "," : "", part ? : "",
+> -               crypt->uuid);
+> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
+> +  if (password_get (NULL, 0))
+> +    grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name=
+,
+> +                 source->partition ? "," : "", part ? : "",
+> +                 crypt->uuid);
+> +  if (!password_get (passphrase, MAX_PASSPHRASE))
+>      {
+>        ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplie=
+d");
+>        goto err;
+> diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
+> index ca334d5a4..34272a7ad 100644
+> --- a/grub-core/lib/crypto.c
+> +++ b/grub-core/lib/crypto.c
+> @@ -456,6 +456,10 @@ grub_password_get (char buf[], unsigned buf_size)
+>    unsigned cur_len =3D 0;
+>    int key;
+>
+> +  if (!buf)
+> +    /* want prompt */
+> +    return 1;
+> +
+>    while (1)
+>      {
+>        key =3D grub_getkey ();
+> diff --git a/grub-core/osdep/unix/password.c b/grub-core/osdep/unix/passw=
+ord.c
+> index 9996b244b..365ac4bad 100644
+> --- a/grub-core/osdep/unix/password.c
+> +++ b/grub-core/osdep/unix/password.c
+> @@ -34,6 +34,10 @@ grub_password_get (char buf[], unsigned buf_size)
+>    int tty_changed =3D 0;
+>    char *ptr;
+>
+> +  if (!buf)
+> +    /* want prompt */
+> +    return 1;
+> +
+>    grub_refresh ();
+>
+>    /* Disable echoing. Based on glibc.  */
+> diff --git a/grub-core/osdep/windows/password.c b/grub-core/osdep/windows=
+/password.c
+> index 1d3af0c2c..2a6615611 100644
+> --- a/grub-core/osdep/windows/password.c
+> +++ b/grub-core/osdep/windows/password.c
+> @@ -33,6 +33,10 @@ grub_password_get (char buf[], unsigned buf_size)
+>    DWORD mode =3D 0;
+>    char *ptr;
+>
+> +  if (!buf)
+> +    /* want prompt */
+> +    return 1;
+> +
+>    grub_refresh ();
+>
+>    GetConsoleMode (hStdin, &mode);
+> diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+> index dcf17fbb3..737487bb4 100644
+> --- a/include/grub/cryptodisk.h
+> +++ b/include/grub/cryptodisk.h
+> @@ -112,6 +112,9 @@ struct grub_cryptodisk
+>  };
+>  typedef struct grub_cryptodisk *grub_cryptodisk_t;
+>
+> +/* must match prototype for grub_password_get */
+> +typedef int (grub_passwd_cb)(char buf[], unsigned buf_size);
+> +
+>  struct grub_cryptodisk_dev
+>  {
+>    struct grub_cryptodisk_dev *next;
+> @@ -119,7 +122,8 @@ struct grub_cryptodisk_dev
+>
+>    grub_cryptodisk_t (*scan) (grub_disk_t disk, const char *check_uuid,
+>                              int boot_only);
+> -  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev);
+> +  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev,
+> +                            grub_passwd_cb *get_password);
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 68b9e9f68..0b7e365cd 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -785,6 +785,14 @@ module = {
-   enable = efi;
- };
- 
-+module = {
-+  name = efisecret;
-+
-+  common = disk/efi/efisecret.c;
-+
-+  enable = efi;
-+};
-+
- module = {
-   name = lsefimmap;
- 
-diff --git a/grub-core/disk/efi/efisecret.c b/grub-core/disk/efi/efisecret.c
-new file mode 100644
-index 000000000..318af0784
---- /dev/null
-+++ b/grub-core/disk/efi/efisecret.c
-@@ -0,0 +1,129 @@
-+#include <grub/err.h>
-+#include <grub/misc.h>
-+#include <grub/cryptodisk.h>
-+#include <grub/efi/efi.h>
-+#include <grub/efi/api.h>
-+#include <grub/dl.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+static grub_efi_packed_guid_t secret_guid = GRUB_EFI_SECRET_TABLE_GUID;
-+static grub_efi_packed_guid_t tableheader_guid = GRUB_EFI_SECRET_TABLE_HEADER_GUID;
-+static grub_efi_packed_guid_t diskpasswd_guid = GRUB_EFI_DISKPASSWD_GUID;
-+
-+/*
-+ * EFI places the secret in the lower 4GB, so it uses a UINT32
-+ * for the pointer which we have to transform to the correct type
-+ */
-+struct efi_secret {
-+  grub_uint64_t base;
-+  grub_uint64_t size;
-+};
-+
-+struct secret_header {
-+  grub_efi_packed_guid_t guid;
-+  grub_uint32_t len;
-+};
-+
-+struct secret_entry {
-+  grub_efi_packed_guid_t guid;
-+  grub_uint32_t len;
-+  char data[0];
-+};
-+
-+static grub_err_t
-+grub_efi_secret_put (const char *arg __attribute__((unused)), int have_it,
-+		     char **ptr)
-+{
-+  struct secret_entry *e = (struct secret_entry *)(*ptr - (long)&((struct secret_entry *)0)->data);
-+
-+  /* destroy the secret */
-+  grub_memset (e, 0, e->len);
-+  *ptr = NULL;
-+
-+  if (have_it)
-+    return GRUB_ERR_NONE;
-+
-+  return  grub_error (GRUB_ERR_ACCESS_DENIED, "EFI secret failed to unlock any volumes");
-+}
-+
-+static grub_err_t
-+grub_efi_secret_find (struct efi_secret *s, char **secret_ptr)
-+{
-+  int len;
-+  struct secret_header *h;
-+  struct secret_entry *e;
-+  unsigned char *ptr = (unsigned char *)(unsigned long)s->base;
-+
-+  /* the area must be big enough for a guid and a u32 length */
-+  if (s->size < sizeof (*h))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area is too small");
-+
-+  h = (struct secret_header *)ptr;
-+  if (grub_memcmp(&h->guid, &tableheader_guid, sizeof (h->guid)))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area does not start with correct guid\n");
-+  if (h->len < sizeof (*h))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area is too small\n");
-+
-+  len = h->len - sizeof (*h);
-+  ptr += sizeof (*h);
-+
-+  while (len >= (int)sizeof (*e)) {
-+    e = (struct secret_entry *)ptr;
-+    if (e->len < sizeof(*e) || e->len > (unsigned int)len)
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area is corrupt\n");
-+
-+    if (! grub_memcmp (&e->guid, &diskpasswd_guid, sizeof (e->guid))) {
-+      int end = e->len - sizeof(*e);
-+
-+      /*
-+       * the passphrase must be a zero terminated string because the
-+       * password routines call grub_strlen () to find its size
-+       */
-+      if (e->data[end - 1] != '\0')
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area disk encryption password is not zero terminated\n");
-+
-+      *secret_ptr = e->data;
-+      return GRUB_ERR_NONE;
-+    }
-+    ptr += e->len;
-+    len -= e->len;
-+  }
-+  return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret aread does not contain disk decryption password\n");
-+}
-+
-+static grub_err_t
-+grub_efi_secret_get (const char *arg __attribute__((unused)), char **ptr)
-+{
-+  unsigned int i;
-+
-+  for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
-+    {
-+      grub_efi_packed_guid_t *guid =
-+	&grub_efi_system_table->configuration_table[i].vendor_guid;
-+
-+      if (! grub_memcmp (guid, &secret_guid, sizeof (grub_efi_packed_guid_t))) {
-+	struct efi_secret *s =
-+	  grub_efi_system_table->configuration_table[i].vendor_table;
-+
-+	return grub_efi_secret_find(s, ptr);
-+      }
-+    }
-+  return grub_error (GRUB_ERR_BAD_ARGUMENT, "No secret found in the EFI configuration table");
-+}
-+
-+static struct grub_secret_entry secret = {
-+  .name = "efisecret",
-+  .get = grub_efi_secret_get,
-+  .put = grub_efi_secret_put,
-+};
-+
-+GRUB_MOD_INIT(efisecret)
-+{
-+  grub_cryptodisk_add_secret_provider (&secret);
-+}
-+
-+GRUB_MOD_FINI(efisecret)
-+{
-+  grub_cryptodisk_remove_secret_provider (&secret);
-+}
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 39733585b..53a47f658 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -299,6 +299,21 @@
-     { 0x9a, 0x16, 0x00, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
-   }
- 
-+#define GRUB_EFI_SECRET_TABLE_GUID \
-+  { 0xadf956ad, 0xe98c, 0x484c, \
-+    { 0xae, 0x11, 0xb5, 0x1c, 0x7d, 0x33, 0x64, 0x47} \
-+  }
-+
-+#define GRUB_EFI_SECRET_TABLE_HEADER_GUID \
-+  { 0x1e74f542, 0x71dd, 0x4d66, \
-+    { 0x96, 0x3e, 0xef, 0x42, 0x87, 0xff, 0x17, 0x3b } \
-+  }
-+
-+#define GRUB_EFI_DISKPASSWD_GUID \
-+  { 0x736869e5, 0x84f0, 0x4973, \
-+    { 0x92, 0xec, 0x06, 0x87, 0x9c, 0xe3, 0xda, 0x0b } \
-+  }
-+
- #define GRUB_EFI_ACPI_TABLE_GUID	\
-   { 0xeb9d2d30, 0x2d88, 0x11d3, \
-     { 0x9a, 0x16, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
--- 
-2.26.2
+password_get?
 
+>  };
+>  typedef struct grub_cryptodisk_dev *grub_cryptodisk_dev_t;
+>
+> --
+> 2.26.2
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
