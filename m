@@ -1,58 +1,94 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kt213-0005rJ-HG
-	for mharc-grub-devel@gnu.org; Sat, 26 Dec 2020 00:21:21 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44288)
+	id 1kv1sd-00083z-H2
+	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2020 12:36:55 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49962)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rescuezilla@gmail.com>)
- id 1kt20z-0005qS-V2
- for grub-devel@gnu.org; Sat, 26 Dec 2020 00:21:19 -0500
-Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c]:53583)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <rescuezilla@gmail.com>)
- id 1kt20r-0007Bf-Hp
- for grub-devel@gnu.org; Sat, 26 Dec 2020 00:21:17 -0500
-Received: by mail-pj1-x102c.google.com with SMTP id iq13so3267342pjb.3
- for <grub-devel@gnu.org>; Fri, 25 Dec 2020 21:21:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=934pKX2rAtviOlxsWjVU0UFUB1UUIUBN4ws0NZ4Ralw=;
- b=DmCuaZsdOpLunZNskRgLkYht5CAyMbKHpSYEVLKHZlCzPDNCGZMObfxj8WMIEXZCOt
- lrnXCjxQd5k6TqkESdwOdS9DBMyFbZorMh6AYqiFMxAHI+/RMGhxLyg7poGNSV8VZbcl
- sfV9OshvvHpIlPLVPfkZ+h6bW895TPbgUeilPwvyY8qtBYgHI6MA3ZMr0hRQr4U75C5E
- KJOnmTiwQn021MdNK+UakreKoa10sqhvBR5KIScahh1jQL1HAR6moCNs/l1wBkR55Oky
- WuyglIDNw52rMwWki9KUsujnywXeE8/VAI+HNZm5mHUNxgXMNSd5r/h3CpY1DFZjJSLe
- j55g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=934pKX2rAtviOlxsWjVU0UFUB1UUIUBN4ws0NZ4Ralw=;
- b=tX1NgGv3EBRwAwMtmw6tDQEGoUXMeFHtEKlj8Z99Ld1ZQBkHg9lWf+soa0D3DNpZXY
- 2AiPzbIvljv4paxda6itqJdSlEYND2u/X+m7V9dUGH9OWRt5722M7By3plwI9iZdksNQ
- n64ZEuuGnrQvQvcJRNNYpzlrwT2V0v/KiHISlEn4rnM9QmnxSbB9s+4ruhpmA1xJnklE
- 3zs4v+xVGcaCNJ41WXM6mLWqrFAf4FltwJKFL+3WZ3s2xV4wjJftGatX9bs4UxTp04wG
- i13daDpq79zO1MM/UdoYuYBGOmYF3hvkvLnLfTgnbczaIEP8/t/9+N6ttG7bXNf9c+Fy
- ooDQ==
-X-Gm-Message-State: AOAM532HEKwo0fHz1rZL3JHcT3jcXK39dYNDRbez3cfAKTpIVyLpp5ZI
- Pqosmi8YKcCGeq8HjKcReheJOxZIQG+9TV1DSqBn5NDq/gQ=
-X-Google-Smtp-Source: ABdhPJyMKaTIOKl21ot155EnyRDCed8Vnw1ga/MQwkyotMGbXmluv4Lzbnljzpyfg5oC8puf83xmVGWEwlseQOQDefg=
-X-Received: by 2002:a17:902:6b84:b029:dc:3419:b558 with SMTP id
- p4-20020a1709026b84b02900dc3419b558mr31241994plk.19.1608960067020; Fri, 25
- Dec 2020 21:21:07 -0800 (PST)
-MIME-Version: 1.0
-From: Rescue Zilla <rescuezilla@gmail.com>
-Date: Sat, 26 Dec 2020 15:50:56 +1030
-Message-ID: <CADkxagNbM-kvcYcpNv01-_tLNwK9XEE9gqFO+oRBppVuz5_Rpg@mail.gmail.com>
-Subject: Adding ability to display description text for menuentry items
+ (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
+ id 1kv1sa-000834-65
+ for grub-devel@gnu.org; Thu, 31 Dec 2020 12:36:52 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:17450)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
+ id 1kv1sX-0005wh-EL
+ for grub-devel@gnu.org; Thu, 31 Dec 2020 12:36:51 -0500
+Received: from pps.filterd (m0098417.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
+ 0BVHWxiR089649; Thu, 31 Dec 2020 12:36:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=from : to : cc : subject
+ : date : message-id : mime-version : content-transfer-encoding; s=pp1;
+ bh=oqGyhyDS9TB5Legyuz7D7dUJOnw2C7wma2ROhB2hGqk=;
+ b=JJZqOZV3vkU2Ddr2tYuxvG8f6BAUXBydcu7iILRFE/K9vUroko3oRL0o6vO8Jl1QTzjR
+ JI82pbMEVmOfrM6BYapI5RiGIO0QYmtMSBgo8f94fAUNjr4hwkkkm1DFmnXDiqyUD9qV
+ Q9YjSbwCxfwqBmyW7KYC/XY4Zq9a+JsqHJ+3yJ/7DHz1CoUdAI+xMaTsrRZdJsdSVUtX
+ z/FmBuAbPkeILtcVDpShF1Zf/A0u77uBSEBfaXuW2PhId7Sqho1ShOg57uk3UXjftzOR
+ J3W4ebaZz9Jg9fgsgdc/HIqqTG6nzrZMPQwxepaNVpER3RmxVrk+7hEda1oAAiA7d5ja 3A== 
+Received: from pps.reinject (localhost [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 35sjxmr991-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 31 Dec 2020 12:36:45 -0500
+Received: from m0098417.ppops.net (m0098417.ppops.net [127.0.0.1])
+ by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 0BVHXsIV093029;
+ Thu, 31 Dec 2020 12:36:45 -0500
+Received: from ppma02wdc.us.ibm.com (aa.5b.37a9.ip4.static.sl-reverse.com
+ [169.55.91.170])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 35sjxmr98x-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 31 Dec 2020 12:36:45 -0500
+Received: from pps.filterd (ppma02wdc.us.ibm.com [127.0.0.1])
+ by ppma02wdc.us.ibm.com (8.16.0.42/8.16.0.42) with SMTP id 0BVHai48000533;
+ Thu, 31 Dec 2020 17:36:44 GMT
+Received: from b03cxnp08025.gho.boulder.ibm.com
+ (b03cxnp08025.gho.boulder.ibm.com [9.17.130.17])
+ by ppma02wdc.us.ibm.com with ESMTP id 35nvt9ku9m-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 31 Dec 2020 17:36:44 +0000
+Received: from b03ledav002.gho.boulder.ibm.com
+ (b03ledav002.gho.boulder.ibm.com [9.17.130.233])
+ by b03cxnp08025.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 0BVHafTr22282738
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 31 Dec 2020 17:36:41 GMT
+Received: from b03ledav002.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 5036413604F;
+ Thu, 31 Dec 2020 17:36:41 +0000 (GMT)
+Received: from b03ledav002.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 3EE5C136051;
+ Thu, 31 Dec 2020 17:36:38 +0000 (GMT)
+Received: from jarvis.int.hansenpartnership.com (unknown [9.85.135.109])
+ by b03ledav002.gho.boulder.ibm.com (Postfix) with ESMTP;
+ Thu, 31 Dec 2020 17:36:37 +0000 (GMT)
+From: James Bottomley <jejb@linux.ibm.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="00000000000040abf405b757353b"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
- envelope-from=rescuezilla@gmail.com; helo=mail-pj1-x102c.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Cc: dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com, ashish.kalra@amd.com, 
+ brijesh.singh@amd.com, tobin@ibm.com, david.kaplan@amd.com,
+ jon.grimm@amd.com, thomas.lendacky@amd.com, jejb@linux.ibm.com,
+ frankeh@us.ibm.com, "Dr . David Alan Gilbert" <dgilbert@redhat.com>
+Subject: [PATCH v3 0/3] use confidential computing provisioned secrets for
+ disk decryption
+Date: Thu, 31 Dec 2020 09:36:15 -0800
+Message-Id: <20201231173618.20751-1-jejb@linux.ibm.com>
+X-Mailer: git-send-email 2.26.2
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.343, 18.0.737
+ definitions=2020-12-31_09:2020-12-31,
+ 2020-12-31 signatures=0
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0
+ mlxlogscore=881 suspectscore=0 adultscore=0 spamscore=0 clxscore=1011
+ impostorscore=0 mlxscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2009150000 definitions=main-2012310107
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=jejb@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -66,104 +102,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Dec 2020 05:21:19 -0000
+X-List-Received-Date: Thu, 31 Dec 2020 17:36:52 -0000
 
---00000000000040abf405b757353b
-Content-Type: text/plain; charset="UTF-8"
+v3: make password getter specify prompt requirement.  Update for TDX:
+    Make name more generic and expand size of secret area
 
-Hi,
+    https://github.com/tianocore/edk2/commit/96201ae7bf97c3a2c0ef386110bb93d25e9af1ba
+    https://github.com/tianocore/edk2/commit/caf8b3872ae2ac961c9fdf4d1d2c5d072c207299
 
-The GRUB2 currently does not provide any mechanism to display a description
-paragraph for the *menuentry* item the user has highlighted.
+    Redo the cryptodisk secret handler to make it completely generic
+    and pluggable using a list of named secret providers.  Also allow
+    an optional additional argument for secret providers that may have
+    more than one secret.
 
-The SYSLINUX project already has this very useful feature, but I switched
-from ISOLINUX as GRUB2 is otherwise more powerful, far better maintained
-and crucially has better support for Secure Boot. *Please view the
-following 5 second animated GIF that I created as a demonstration of the
-feature I'm proposing*:
-https://user-images.githubusercontent.com/1414379/83353723-b925be80-a393-11ea-8f52-24e3a066788b.gif
-.
+v2: update geli.c to use conditional prompt and add callback for
+    variable message printing and secret destruction
 
-Currently with GRUB2 any explanatory text associated with a *menuentry*
-needs to be either placed within the *menuitem* title or in a separate
-manual.
+To achieve encrypted disk images in the AMD SEV and other confidential
+computing encrypted virtual machines, we need to add the ability for
+grub to retrieve the disk passphrase from an OVMF provisioned
+configuration table.
 
-Being able to display descriptions is very important for custom
-distributions, especially those aimed at newbie users.
+https://github.com/tianocore/edk2/commit/01726b6d23d4c8a870dbd5b96c0b9e3caf38ef3c
 
-I can produce a patchset for further discussion. One solution is to ensure:
+The patches in this series modify grub to look for the disk passphrase
+in the secret configuration table and use it to decrypt any disks in
+the system if they are found.  This is so an encrypted image with a
+properly injected password will boot without any user intervention.
 
+The three patches firstly modify the cryptodisk consumers to allow
+arbitrary password getters instead of the current console based one.
+The next patch adds a '-s module [id]' option to cryptodisk to allow
+it to use plugin provided passwords and the final one adds a sevsecret
+command to check for the secrets configuration table and provision the
+disk passphrase from it if an entry is found.  With all this in place,
+the sequence to boot an encrypted volume without user intervention is:
 
-   - GRUB menuentry items allows specifying the description text
-   - GRUB theme file allows position/size/font to display help text
+cryptomount -s efisecret
+source (crypto0)/boot/grub.cfg
 
-An alternative solution is to ensure:
+Assuming there's a standard Linux root partition.
 
-   - GRUB allows registering callback function (this may be difficult)
-   - GRUB allows referencing theme objects using the 'id' field, to
-   enable/disable visibility
+James
 
-What do you all think?
+---
 
-If you guys are happy with the first solution, I will implement it.
+James Bottomley (3):
+  cryptodisk: make the password getter and additional argument to
+    recover_key
+  cryptodisk: add OS provided secret support
+  efi: Add API for retrieving the EFI secret for cryptodisk
 
-Regards,
+ grub-core/Makefile.core.def        |   8 ++
+ grub-core/disk/cryptodisk.c        |  77 ++++++++++++++++-
+ grub-core/disk/efi/efisecret.c     | 129 +++++++++++++++++++++++++++++
+ grub-core/disk/geli.c              |  12 +--
+ grub-core/disk/luks.c              |  12 +--
+ grub-core/disk/luks2.c             |  12 +--
+ grub-core/lib/crypto.c             |   4 +
+ grub-core/osdep/unix/password.c    |   4 +
+ grub-core/osdep/windows/password.c |   4 +
+ include/grub/cryptodisk.h          |  20 ++++-
+ include/grub/efi/api.h             |  15 ++++
+ 11 files changed, 277 insertions(+), 20 deletions(-)
+ create mode 100644 grub-core/disk/efi/efisecret.c
 
-Shasheen Ediriweera
+-- 
+2.26.2
 
-Developer of Rescuezilla
-
---00000000000040abf405b757353b
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi,<div><br></div><div>The GRUB2 currently does not provid=
-e any mechanism to display a description paragraph for the <i>menuentry</i>=
- item the user has highlighted.</div><div><br></div><div><div>The SYSLINUX =
-project already has this very useful feature, but I switched from ISOLINUX =
-as=C2=A0GRUB2 is otherwise=C2=A0more powerful, far better maintained and cr=
-ucially has better support for Secure Boot. <b>Please view the following 5 =
-second animated GIF that I created as a demonstration of the feature I&#39;=
-m proposing</b>:=C2=A0<a href=3D"https://user-images.githubusercontent.com/=
-1414379/83353723-b925be80-a393-11ea-8f52-24e3a066788b.gif">https://user-ima=
-ges.githubusercontent.com/1414379/83353723-b925be80-a393-11ea-8f52-24e3a066=
-788b.gif</a>.</div><div></div></div><div><br></div><div>Currently with GRUB=
-2 any explanatory text associated with a=C2=A0<i>menuentry</i> needs to be =
-either placed within the=C2=A0<i>menuitem</i>=C2=A0title or in a separate m=
-anual.</div><div><br></div><div>Being able to display descriptions is very =
-important for custom distributions, especially those aimed at newbie=C2=A0u=
-sers.</div><div><br></div><div>I=C2=A0can produce a patchset for further di=
-scussion. <span style=3D"background-color:rgb(13,17,23);color:rgb(201,209,2=
-17);font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helve=
-tica,Arial,sans-serif,&quot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&qu=
-ot;;font-size:14px">One solution is to ensure:</span></div><div><span style=
-=3D"background-color:rgb(13,17,23);color:rgb(201,209,217);font-family:-appl=
-e-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif=
-,&quot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&quot;;font-size:14px"><=
-br></span></div><div><ul style=3D"box-sizing:border-box;padding-left:2em;ma=
-rgin-top:0px;margin-bottom:16px;color:rgb(201,209,217);font-family:-apple-s=
-ystem,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif,&q=
-uot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&quot;;font-size:14px;backg=
-round-color:rgb(13,17,23)"><li style=3D"box-sizing:border-box;margin-left:0=
-px">GRUB menuentry items allows specifying the description text</li><li sty=
-le=3D"box-sizing:border-box;margin-top:0.25em;margin-left:0px">GRUB theme f=
-ile allows position/size/font to display help text</li></ul><p style=3D"box=
--sizing:border-box;margin-top:0px;margin-bottom:16px;color:rgb(201,209,217)=
-;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetic=
-a,Arial,sans-serif,&quot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&quot;=
-;font-size:14px;background-color:rgb(13,17,23)">An alternative solution is =
-to ensure:</p><ul style=3D"box-sizing:border-box;padding-left:2em;margin-to=
-p:0px;margin-bottom:16px;color:rgb(201,209,217);font-family:-apple-system,B=
-linkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif,&quot;App=
-le Color Emoji&quot;,&quot;Segoe UI Emoji&quot;;font-size:14px;background-c=
-olor:rgb(13,17,23)"><li style=3D"box-sizing:border-box;margin-left:0px">GRU=
-B allows registering callback function (this may be difficult)</li><li styl=
-e=3D"box-sizing:border-box;margin-top:0.25em;margin-left:0px">GRUB allows r=
-eferencing theme objects using the &#39;id&#39; field, to enable/disable vi=
-sibility</li></ul></div><div>What do you all think?</div><div><br></div><di=
-v>If you guys are happy with the first solution, I will implement it.</div>=
-<div><br></div><div>Regards,</div><div><br></div><div>Shasheen Ediriweera</=
-div><div><br></div><div>Developer of Rescuezilla</div></div>
-
---00000000000040abf405b757353b--
 
