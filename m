@@ -1,73 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kv1v4-0001Vx-DR
-	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2020 12:39:26 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50492)
+	id 1kv1wr-0002HH-Ph
+	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2020 12:41:17 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50682)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1kv1v2-0001Vp-Pg
- for grub-devel@gnu.org; Thu, 31 Dec 2020 12:39:24 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:55506)
+ id 1kv1wq-0002H8-7w
+ for grub-devel@gnu.org; Thu, 31 Dec 2020 12:41:16 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:60668
+ helo=mx0a-001b2d01.pphosted.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1kv1v0-0006xs-Po
- for grub-devel@gnu.org; Thu, 31 Dec 2020 12:39:24 -0500
-Received: from pps.filterd (m0098421.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
- 0BVHVg2c162605; Thu, 31 Dec 2020 12:39:19 -0500
+ id 1kv1wo-0007mg-Ay
+ for grub-devel@gnu.org; Thu, 31 Dec 2020 12:41:16 -0500
+Received: from pps.filterd (m0098419.ppops.net [127.0.0.1])
+ by mx0b-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
+ 0BVHVMee068409; Thu, 31 Dec 2020 12:41:12 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
  h=from : to : cc : subject
  : date : message-id : in-reply-to : references : mime-version :
  content-transfer-encoding; s=pp1;
- bh=sD7WFCJePfDMDjn/fPOCVw0e22IUyw82bYd20PDmqdA=;
- b=NMJNjY8/Aj22igUVizn8ICAVPlng4vC8Fz45Fh4YmEAHN1D0efzA5KMKhq9MZZxpRo6R
- VktdYUv95yb78tRnclgFHmBGjdqch0nQWzptxWtrRviP7A4xHxOOfTVs4SvK8/x1XfDI
- IcY+lg9INA1V1Nuxp548GLDJTpPmVYCLMOSCvshcrwYMUN8JXWbqaSYz0onpWKYUvS79
- tSHbJrHN7KfZ0nAkjrkLbsbSpYuopxdk/1he0U8fBWroWRCgh6yi89KBvtw/ErexgGAD
- Xs9LxmfjJxAibhtG4PtdaKJUgE0g0RkgGtbrtSS5BRlX6U/C86GqRqQJQHuHH7s0lA69 tg== 
+ bh=wDBtLltvbaii98O3Xk6AA3rFzxbFf3U5I3Cu3iFGInk=;
+ b=q9NRKWltRJ7g2AveUENkXg0ssl16wipJOnTdxxUHaULa0E6jI/e0M3b9kDZrb+1peoMl
+ WPEdk5vN1pYyfCSABaLHrFBUOQYkBUn1IgAopkXIZBipm2SDhzXzJxg9KFz+Vyc73Tgn
+ yWZ0VPcjNIqSaKste72tBt7O4X7jx1VmliSOuV1SFRSrbh51bTwVtXZnrS6X+9UM8PRC
+ WfOfkvQR1CLtZ7OjsbMu8wf4GOrO0QPo24EE5LnczhcV+rNm/JOxL+2Kwitc+zJtmBiB
+ 6rjWx1iNe05Lqoi1TwSseN6F0F5zX/ZQ75mpMuxo9ZUWH9E/44bKhzIQXp3TAdZZOkfc 4A== 
 Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com with ESMTP id 35sje592ef-1
+ by mx0b-001b2d01.pphosted.com with ESMTP id 35sk3ur4ku-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 31 Dec 2020 12:39:19 -0500
-Received: from m0098421.ppops.net (m0098421.ppops.net [127.0.0.1])
- by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 0BVHXujT170819;
- Thu, 31 Dec 2020 12:39:19 -0500
-Received: from ppma02dal.us.ibm.com (a.bd.3ea9.ip4.static.sl-reverse.com
- [169.62.189.10])
- by mx0a-001b2d01.pphosted.com with ESMTP id 35sje592e9-1
+ Thu, 31 Dec 2020 12:41:12 -0500
+Received: from m0098419.ppops.net (m0098419.ppops.net [127.0.0.1])
+ by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 0BVHVJle068350;
+ Thu, 31 Dec 2020 12:41:11 -0500
+Received: from ppma03dal.us.ibm.com (b.bd.3ea9.ip4.static.sl-reverse.com
+ [169.62.189.11])
+ by mx0b-001b2d01.pphosted.com with ESMTP id 35sk3ur4kk-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 31 Dec 2020 12:39:19 -0500
-Received: from pps.filterd (ppma02dal.us.ibm.com [127.0.0.1])
- by ppma02dal.us.ibm.com (8.16.0.42/8.16.0.42) with SMTP id 0BVHbg9o004195;
- Thu, 31 Dec 2020 17:39:18 GMT
-Received: from b03cxnp08026.gho.boulder.ibm.com
- (b03cxnp08026.gho.boulder.ibm.com [9.17.130.18])
- by ppma02dal.us.ibm.com with ESMTP id 35nvt9mude-1
+ Thu, 31 Dec 2020 12:41:11 -0500
+Received: from pps.filterd (ppma03dal.us.ibm.com [127.0.0.1])
+ by ppma03dal.us.ibm.com (8.16.0.42/8.16.0.42) with SMTP id 0BVHbYNt014650;
+ Thu, 31 Dec 2020 17:41:11 GMT
+Received: from b03cxnp08025.gho.boulder.ibm.com
+ (b03cxnp08025.gho.boulder.ibm.com [9.17.130.17])
+ by ppma03dal.us.ibm.com with ESMTP id 35nvt9cum3-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 31 Dec 2020 17:39:18 +0000
+ Thu, 31 Dec 2020 17:41:11 +0000
 Received: from b03ledav002.gho.boulder.ibm.com
  (b03ledav002.gho.boulder.ibm.com [9.17.130.233])
- by b03cxnp08026.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 0BVHdEeX14025128
+ by b03cxnp08025.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 0BVHf76728377356
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 31 Dec 2020 17:39:14 GMT
+ Thu, 31 Dec 2020 17:41:07 GMT
 Received: from b03ledav002.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id CB3F713604F;
- Thu, 31 Dec 2020 17:39:14 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 8B4BD136051;
+ Thu, 31 Dec 2020 17:41:07 +0000 (GMT)
 Received: from b03ledav002.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 0107D136055;
- Thu, 31 Dec 2020 17:39:12 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id A9E51136053;
+ Thu, 31 Dec 2020 17:41:04 +0000 (GMT)
 Received: from jarvis.int.hansenpartnership.com (unknown [9.85.135.109])
  by b03ledav002.gho.boulder.ibm.com (Postfix) with ESMTP;
- Thu, 31 Dec 2020 17:39:11 +0000 (GMT)
+ Thu, 31 Dec 2020 17:41:04 +0000 (GMT)
 From: James Bottomley <jejb@linux.ibm.com>
 To: grub-devel@gnu.org
 Cc: dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com, ashish.kalra@amd.com, 
  brijesh.singh@amd.com, tobin@ibm.com, david.kaplan@amd.com,
  jon.grimm@amd.com, thomas.lendacky@amd.com, jejb@linux.ibm.com,
  frankeh@us.ibm.com, "Dr . David Alan Gilbert" <dgilbert@redhat.com>
-Subject: [PATCH v3 2/3] cryptodisk: add OS provided secret support
-Date: Thu, 31 Dec 2020 09:36:17 -0800
-Message-Id: <20201231173618.20751-3-jejb@linux.ibm.com>
+Subject: [PATCH v3 3/3] efi: Add API for retrieving the EFI secret for
+ cryptodisk
+Date: Thu, 31 Dec 2020 09:36:18 -0800
+Message-Id: <20201231173618.20751-4-jejb@linux.ibm.com>
 X-Mailer: git-send-email 2.26.2
 In-Reply-To: <20201231173618.20751-1-jejb@linux.ibm.com>
 References: <20201231173618.20751-1-jejb@linux.ibm.com>
@@ -78,13 +80,13 @@ X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.343, 18.0.737
  definitions=2020-12-31_09:2020-12-31,
  2020-12-31 signatures=0
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 mlxscore=0
- phishscore=0 mlxlogscore=999 malwarescore=0 bulkscore=0 impostorscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 spamscore=0
- lowpriorityscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2009150000 definitions=main-2012310104
+ phishscore=0 clxscore=1015
+ mlxscore=0 malwarescore=0 spamscore=0 impostorscore=0 lowpriorityscore=0
+ bulkscore=0 priorityscore=1501 adultscore=0 mlxlogscore=999 suspectscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
+ definitions=main-2012310104
 Received-SPF: pass client-ip=148.163.158.5; envelope-from=jejb@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
+ helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
@@ -104,209 +106,220 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Dec 2020 17:39:25 -0000
+X-List-Received-Date: Thu, 31 Dec 2020 17:41:16 -0000
 
-Make use of the new OS provided secrets API so that if the new '-s'
-option is passed in we try to extract the secret from the API rather
-than prompting for it.
+This module is designed to provide an efisecret command which
+interrogates the EFI configuration table to find the location of the
+confidential computing secret and tries to register the secret with
+the cryptodisk.
 
-The primary consumer of this is AMD SEV, which has been programmed to
-provide an injectable secret to the encrypted virtual machine.  OVMF
-provides the secret area and passes it into the EFI Configuration
-Tables.  The grub EFI layer pulls the secret out and primes the
-secrets API with it.  The upshot of all of this is that a SEV
-protected VM can do an encrypted boot with a protected boot secret.
+The secret is stored in a boot allocated area, usually a page in size.
+The layout of the secret injection area is a header
+
+|GRUB_EFI_SECRET_TABLE_HEADER_GUID|len|
+
+with entries of the form
+
+|guid|len|data|
+
+the guid corresponding to the disk encryption passphrase is
+GRUB_EFI_DISKPASSWD_GUID and data must be a zero terminated string.
+To get a high entropy string that doesn't need large numbers of
+iterations, use a base64 encoding of 33 bytes of random data.
 
 Signed-off-by: James Bottomley <jejb@linux.ibm.com>
 
 ---
 
-v2: add callback for after secret use
-v3: update to use named module mechanism for secret loading
+v2: use callback to print failure message and destroy secret
+v3: change to generic naming to use for TDX and SEV and use new mechanism
 ---
- grub-core/disk/cryptodisk.c | 77 +++++++++++++++++++++++++++++++++++--
- include/grub/cryptodisk.h   | 14 +++++++
- 2 files changed, 87 insertions(+), 4 deletions(-)
+ grub-core/Makefile.core.def    |   8 ++
+ grub-core/disk/efi/efisecret.c | 129 +++++++++++++++++++++++++++++++++
+ include/grub/efi/api.h         |  15 ++++
+ 3 files changed, 152 insertions(+)
+ create mode 100644 grub-core/disk/efi/efisecret.c
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index c51c2edb8..c5eb45de4 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -41,6 +41,7 @@ static const struct grub_arg_option options[] =
-     /* TRANSLATORS: It's still restricted to cryptodisks only.  */
-     {"all", 'a', 0, N_("Mount all."), 0, 0},
-     {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
-+    {"secret", 's', 0, N_("Get secret passphrase from named module and optional identifier"), 0, 0},
-     {0, 0, 0, 0, 0, 0}
-   };
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 68b9e9f68..0b7e365cd 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -785,6 +785,14 @@ module = {
+   enable = efi;
+ };
  
-@@ -981,6 +982,10 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
- 
- static int check_boot, have_it;
- static char *search_uuid;
-+static char *os_passwd;
++module = {
++  name = efisecret;
 +
-+/* variable to hold the list of secret providers */
-+static struct grub_secret_entry *secret_providers;
- 
- static void
- cryptodisk_close (grub_cryptodisk_t dev)
-@@ -991,6 +996,21 @@ cryptodisk_close (grub_cryptodisk_t dev)
-   grub_free (dev);
- }
- 
-+static int
-+os_password_get(char buf[], unsigned len)
-+{
-+  if (!buf)
-+    /* we're not interactive so no prompt */
-+    return 0;
++  common = disk/efi/efisecret.c;
 +
-+  /* os_passwd should be null terminated, so just copy everything */
-+  grub_strncpy(buf, os_passwd, len);
-+  /* and add a terminator just in case */
-+  buf[len - 1] = 0;
-+
-+  return 1;
-+}
-+
- static grub_err_t
- grub_cryptodisk_scan_device_real (const char *name, grub_disk_t source)
- {
-@@ -1010,8 +1030,17 @@ grub_cryptodisk_scan_device_real (const char *name, grub_disk_t source)
-       return grub_errno;
-     if (!dev)
-       continue;
--    
--    err = cr->recover_key (source, dev, grub_password_get);
-+
-+    if (os_passwd)
-+      {
-+	err = cr->recover_key (source, dev, os_password_get);
-+	if (err)
-+	  /* if the key doesn't work ignore the access denied error */
-+	  grub_error_pop();
-+      }
-+    else
-+      err = cr->recover_key (source, dev, grub_password_get);
-+
-     if (err)
-     {
-       cryptodisk_close (dev);
-@@ -1027,6 +1056,18 @@ grub_cryptodisk_scan_device_real (const char *name, grub_disk_t source)
-   return GRUB_ERR_NONE;
- }
- 
-+void
-+grub_cryptodisk_add_secret_provider (struct grub_secret_entry *e)
-+{
-+  grub_list_push(GRUB_AS_LIST_P (&secret_providers), GRUB_AS_LIST (e));
-+}
-+
-+void
-+grub_cryptodisk_remove_secret_provider  (struct grub_secret_entry *e)
-+{
-+  grub_list_remove (GRUB_AS_LIST (e));
-+}
-+
- #ifdef GRUB_UTIL
- #include <grub/util/misc.h>
- grub_err_t
-@@ -1103,7 +1144,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- {
-   struct grub_arg_list *state = ctxt->state;
- 
--  if (argc < 1 && !state[1].set && !state[2].set)
-+  if (argc < 1 && !state[1].set && !state[2].set && !state[3].set)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "device name required");
- 
-   have_it = 0;
-@@ -1121,6 +1162,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 
-       check_boot = state[2].set;
-       search_uuid = args[0];
-+      os_passwd = NULL;
-       grub_device_iterate (&grub_cryptodisk_scan_device, NULL);
-       search_uuid = NULL;
- 
-@@ -1131,11 +1173,37 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-   else if (state[1].set || (argc == 0 && state[2].set))
-     {
-       search_uuid = NULL;
-+      os_passwd = NULL;
-       check_boot = state[2].set;
-       grub_device_iterate (&grub_cryptodisk_scan_device, NULL);
-       search_uuid = NULL;
-       return GRUB_ERR_NONE;
-     }
-+  else if (state[3].set)
-+    {
-+      struct grub_secret_entry *se;
-+      grub_err_t rc;
-+
-+      if (argc < 1)
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "secret module must be specified");
-+#ifndef GRUB_UTIL
-+      grub_dl_load (args[0]);
-+#endif
-+      se = grub_named_list_find (GRUB_AS_NAMED_LIST (secret_providers), args[0]);
-+      if (se == NULL)
-+	return grub_error (GRUB_ERR_INVALID_COMMAND, "No secret provider is found");
-+
-+      rc = se->get (args[1], &os_passwd);
-+      if (rc)
-+	return rc;
-+
-+      search_uuid = NULL;
-+      grub_device_iterate (&grub_cryptodisk_scan_device, NULL);
-+      rc = se->put (args[1], have_it, &os_passwd);
-+      os_passwd = NULL;
-+
-+      return rc;
-+    }
-   else
-     {
-       grub_err_t err;
-@@ -1146,6 +1214,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-       grub_size_t len;
- 
-       search_uuid = NULL;
-+      os_passwd = NULL;
-       check_boot = state[2].set;
-       diskname = args[0];
-       len = grub_strlen (diskname);
-@@ -1313,7 +1382,7 @@ GRUB_MOD_INIT (cryptodisk)
- {
-   grub_disk_dev_register (&grub_cryptodisk_dev);
-   cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
--			      N_("SOURCE|-u UUID|-a|-b"),
-+			      N_("SOURCE|-u UUID|-a|-b|-s MOD [ID]"),
- 			      N_("Mount a crypto device."), options);
-   grub_procfs_register ("luks_script", &luks_script);
- }
-diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index 737487bb4..8ae5aed97 100644
---- a/include/grub/cryptodisk.h
-+++ b/include/grub/cryptodisk.h
-@@ -174,4 +174,18 @@ grub_util_get_geli_uuid (const char *dev);
- grub_cryptodisk_t grub_cryptodisk_get_by_uuid (const char *uuid);
- grub_cryptodisk_t grub_cryptodisk_get_by_source_disk (grub_disk_t disk);
- 
-+struct grub_secret_entry {
-+  /* as named list */
-+  struct grub_secret_entry *next;
-+  struct grub_secret_entry **prev;
-+  const char *name;
-+
-+  /* additional entries */
-+  grub_err_t (*get)(const char *arg, char **secret);
-+  grub_err_t (*put)(const char *arg, int have_it, char **secret);
++  enable = efi;
 +};
 +
-+void grub_cryptodisk_add_secret_provider (struct grub_secret_entry *e);
-+void grub_cryptodisk_remove_secret_provider (struct grub_secret_entry *e);
+ module = {
+   name = lsefimmap;
+ 
+diff --git a/grub-core/disk/efi/efisecret.c b/grub-core/disk/efi/efisecret.c
+new file mode 100644
+index 000000000..318af0784
+--- /dev/null
++++ b/grub-core/disk/efi/efisecret.c
+@@ -0,0 +1,129 @@
++#include <grub/err.h>
++#include <grub/misc.h>
++#include <grub/cryptodisk.h>
++#include <grub/efi/efi.h>
++#include <grub/efi/api.h>
++#include <grub/dl.h>
 +
- #endif
++GRUB_MOD_LICENSE ("GPLv3+");
++
++static grub_efi_packed_guid_t secret_guid = GRUB_EFI_SECRET_TABLE_GUID;
++static grub_efi_packed_guid_t tableheader_guid = GRUB_EFI_SECRET_TABLE_HEADER_GUID;
++static grub_efi_packed_guid_t diskpasswd_guid = GRUB_EFI_DISKPASSWD_GUID;
++
++/*
++ * EFI places the secret in the lower 4GB, so it uses a UINT32
++ * for the pointer which we have to transform to the correct type
++ */
++struct efi_secret {
++  grub_uint64_t base;
++  grub_uint64_t size;
++};
++
++struct secret_header {
++  grub_efi_packed_guid_t guid;
++  grub_uint32_t len;
++};
++
++struct secret_entry {
++  grub_efi_packed_guid_t guid;
++  grub_uint32_t len;
++  char data[0];
++};
++
++static grub_err_t
++grub_efi_secret_put (const char *arg __attribute__((unused)), int have_it,
++		     char **ptr)
++{
++  struct secret_entry *e = (struct secret_entry *)(*ptr - (long)&((struct secret_entry *)0)->data);
++
++  /* destroy the secret */
++  grub_memset (e, 0, e->len);
++  *ptr = NULL;
++
++  if (have_it)
++    return GRUB_ERR_NONE;
++
++  return  grub_error (GRUB_ERR_ACCESS_DENIED, "EFI secret failed to unlock any volumes");
++}
++
++static grub_err_t
++grub_efi_secret_find (struct efi_secret *s, char **secret_ptr)
++{
++  int len;
++  struct secret_header *h;
++  struct secret_entry *e;
++  unsigned char *ptr = (unsigned char *)(unsigned long)s->base;
++
++  /* the area must be big enough for a guid and a u32 length */
++  if (s->size < sizeof (*h))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area is too small");
++
++  h = (struct secret_header *)ptr;
++  if (grub_memcmp(&h->guid, &tableheader_guid, sizeof (h->guid)))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area does not start with correct guid\n");
++  if (h->len < sizeof (*h))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area is too small\n");
++
++  len = h->len - sizeof (*h);
++  ptr += sizeof (*h);
++
++  while (len >= (int)sizeof (*e)) {
++    e = (struct secret_entry *)ptr;
++    if (e->len < sizeof(*e) || e->len > (unsigned int)len)
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area is corrupt\n");
++
++    if (! grub_memcmp (&e->guid, &diskpasswd_guid, sizeof (e->guid))) {
++      int end = e->len - sizeof(*e);
++
++      /*
++       * the passphrase must be a zero terminated string because the
++       * password routines call grub_strlen () to find its size
++       */
++      if (e->data[end - 1] != '\0')
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret area disk encryption password is not zero terminated\n");
++
++      *secret_ptr = e->data;
++      return GRUB_ERR_NONE;
++    }
++    ptr += e->len;
++    len -= e->len;
++  }
++  return grub_error (GRUB_ERR_BAD_ARGUMENT, "EFI secret aread does not contain disk decryption password\n");
++}
++
++static grub_err_t
++grub_efi_secret_get (const char *arg __attribute__((unused)), char **ptr)
++{
++  unsigned int i;
++
++  for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
++    {
++      grub_efi_packed_guid_t *guid =
++	&grub_efi_system_table->configuration_table[i].vendor_guid;
++
++      if (! grub_memcmp (guid, &secret_guid, sizeof (grub_efi_packed_guid_t))) {
++	struct efi_secret *s =
++	  grub_efi_system_table->configuration_table[i].vendor_table;
++
++	return grub_efi_secret_find(s, ptr);
++      }
++    }
++  return grub_error (GRUB_ERR_BAD_ARGUMENT, "No secret found in the EFI configuration table");
++}
++
++static struct grub_secret_entry secret = {
++  .name = "efisecret",
++  .get = grub_efi_secret_get,
++  .put = grub_efi_secret_put,
++};
++
++GRUB_MOD_INIT(efisecret)
++{
++  grub_cryptodisk_add_secret_provider (&secret);
++}
++
++GRUB_MOD_FINI(efisecret)
++{
++  grub_cryptodisk_remove_secret_provider (&secret);
++}
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index 39733585b..53a47f658 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -299,6 +299,21 @@
+     { 0x9a, 0x16, 0x00, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
+   }
+ 
++#define GRUB_EFI_SECRET_TABLE_GUID \
++  { 0xadf956ad, 0xe98c, 0x484c, \
++    { 0xae, 0x11, 0xb5, 0x1c, 0x7d, 0x33, 0x64, 0x47} \
++  }
++
++#define GRUB_EFI_SECRET_TABLE_HEADER_GUID \
++  { 0x1e74f542, 0x71dd, 0x4d66, \
++    { 0x96, 0x3e, 0xef, 0x42, 0x87, 0xff, 0x17, 0x3b } \
++  }
++
++#define GRUB_EFI_DISKPASSWD_GUID \
++  { 0x736869e5, 0x84f0, 0x4973, \
++    { 0x92, 0xec, 0x06, 0x87, 0x9c, 0xe3, 0xda, 0x0b } \
++  }
++
+ #define GRUB_EFI_ACPI_TABLE_GUID	\
+   { 0xeb9d2d30, 0x2d88, 0x11d3, \
+     { 0x9a, 0x16, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
 -- 
 2.26.2
 
