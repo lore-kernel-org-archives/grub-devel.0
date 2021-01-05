@@ -1,102 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kwg9S-00026H-RZ
-	for mharc-grub-devel@gnu.org; Tue, 05 Jan 2021 01:49:06 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54460)
+	id 1kwiEe-0003iu-DW
+	for mharc-grub-devel@gnu.org; Tue, 05 Jan 2021 04:02:36 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53410)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1kwg9R-000246-Ly
- for grub-devel@gnu.org; Tue, 05 Jan 2021 01:49:05 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:9762)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1kwiEc-0003ig-Ej
+ for grub-devel@gnu.org; Tue, 05 Jan 2021 04:02:34 -0500
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:50903 helo=mx1.molgen.mpg.de)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1kwg9O-000214-WE
- for grub-devel@gnu.org; Tue, 05 Jan 2021 01:49:05 -0500
-Received: from pps.filterd (m0098410.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
- 10562mAR063230; Tue, 5 Jan 2021 01:48:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=message-id : subject :
- from : reply-to : to : cc : date : in-reply-to : references : content-type
- : mime-version : content-transfer-encoding; s=pp1;
- bh=/B13V0jbf6dXggy3zMcYNeORZWyo3GBpTiw+HH6whKw=;
- b=Qb4HsDBFdURHz4AIwgqtXHNiS6cYEsTm82FVRaK9irRyjsT76hTPpv6SxtHgKzwTg/NH
- jbnwGcG/0wdDFlX57EVE47dEjGE9mZMLQgpMwQD8tuogCcxAVnKMopmfu1X1xjOh6bbO
- SfmwteOZpwpqDYW426rTTwk4g1tCE8Q9aJkUGzoiPZSryU94j2cgWCHZPYEumWprwdDV
- LEo8eR2Xe/0ApDUAM1uMOKb0HNz9AAPtXXmxsIvJKNpySGOatL47Zu34vu1sf9BKgpG7
- AjaQRwRHbXvHL9k+/ez2UdVgXqxTz6xmfJHs8RmeP9fYHVrs205cf1ywvZi1qDy/GtMR 2g== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com with ESMTP id 35vfbw4vaw-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 05 Jan 2021 01:48:58 -0500
-Received: from m0098410.ppops.net (m0098410.ppops.net [127.0.0.1])
- by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 1056cuHl037129;
- Tue, 5 Jan 2021 01:48:58 -0500
-Received: from ppma02dal.us.ibm.com (a.bd.3ea9.ip4.static.sl-reverse.com
- [169.62.189.10])
- by mx0a-001b2d01.pphosted.com with ESMTP id 35vfbw4vak-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 05 Jan 2021 01:48:58 -0500
-Received: from pps.filterd (ppma02dal.us.ibm.com [127.0.0.1])
- by ppma02dal.us.ibm.com (8.16.0.42/8.16.0.42) with SMTP id 1056lhhr030006;
- Tue, 5 Jan 2021 06:48:57 GMT
-Received: from b03cxnp07028.gho.boulder.ibm.com
- (b03cxnp07028.gho.boulder.ibm.com [9.17.130.15])
- by ppma02dal.us.ibm.com with ESMTP id 35tgf98kjk-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 05 Jan 2021 06:48:57 +0000
-Received: from b03ledav004.gho.boulder.ibm.com
- (b03ledav004.gho.boulder.ibm.com [9.17.130.235])
- by b03cxnp07028.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 1056mr0L26935668
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 5 Jan 2021 06:48:53 GMT
-Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 73A3A78060;
- Tue,  5 Jan 2021 06:48:53 +0000 (GMT)
-Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 12A5A7805C;
- Tue,  5 Jan 2021 06:48:50 +0000 (GMT)
-Received: from jarvis.int.hansenpartnership.com (unknown [9.85.172.80])
- by b03ledav004.gho.boulder.ibm.com (Postfix) with ESMTP;
- Tue,  5 Jan 2021 06:48:50 +0000 (GMT)
-Message-ID: <2eb69a4bab0ce70879b7bcf4535f04f00e596226.camel@linux.ibm.com>
-Subject: Re: [PATCH v3 1/3] cryptodisk: make the password getter and
- additional argument to recover_key
-From: James Bottomley <jejb@linux.ibm.com>
-Reply-To: jejb@linux.ibm.com
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, thomas.lendacky@amd.com, 
- ashish.kalra@amd.com, brijesh.singh@amd.com, david.kaplan@amd.com,
- jon.grimm@amd.com, tobin@ibm.com, frankeh@us.ibm.com,
- "Dr . David Alan Gilbert" <dgilbert@redhat.com>,
- dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com
-Date: Mon, 04 Jan 2021 22:48:49 -0800
-In-Reply-To: <20210102194348.5b0fa62f@crass-HP-ZBook-15-G2>
-References: <20201231173618.20751-1-jejb@linux.ibm.com>
- <20201231173618.20751-2-jejb@linux.ibm.com>
- <20210102194348.5b0fa62f@crass-HP-ZBook-15-G2>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.34.4 
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1kwiEU-0008Ka-Fe
+ for grub-devel@gnu.org; Tue, 05 Jan 2021 04:02:33 -0500
+Received: from [192.168.0.6] (ip5f5aea6a.dynamic.kabel-deutschland.de
+ [95.90.234.106])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 612682064787C;
+ Tue,  5 Jan 2021 10:02:13 +0100 (CET)
+Subject: Re: [PATCH] Make EFI minimum heap size configurable via
+ --enable-efi-min-heap-mb
+To: Hanson Char <hchar@amazon.com>
+Cc: grub-devel@gnu.org
+References: <9B5320C5-BCDE-4EEB-876B-8A0965A488FF@amazon.com>
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Message-ID: <d6389aa5-2c66-c516-1306-cc523678fabf@molgen.mpg.de>
+Date: Tue, 5 Jan 2021 10:02:12 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.6.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.343, 18.0.737
- definitions=2021-01-05_01:2021-01-04,
- 2021-01-05 signatures=0
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1011
- phishscore=0 mlxscore=0 malwarescore=0 adultscore=0 spamscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 mlxlogscore=997
- bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2009150000 definitions=main-2101050036
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=jejb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
-X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+In-Reply-To: <9B5320C5-BCDE-4EEB-876B-8A0965A488FF@amazon.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
+ helo=mx1.molgen.mpg.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -110,37 +52,123 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Jan 2021 06:49:05 -0000
+X-List-Received-Date: Tue, 05 Jan 2021 09:02:34 -0000
 
-On Sat, 2021-01-02 at 19:45 -0600, Glenn Washburn wrote:
-> James,
+Dear Hanson,
+
+
+Am 04.01.21 um 20:34 schrieb Char, Hanson via Grub-devel:
+> When booted in UEFI mode, Grub would fail to load a ramdisk of size larger than "(total_pages >> 2)" with
 > 
-> I like the improvements here. However, I've been thinking more about
-> this and other improvements that deal with passing parameters to
-> modules used by cryptomount. I have some ideas that I've not had the
-> time to fully investigate or code up proof of concepts. One idea is
-> that we shouldn't be changing the function declaration of recover
-> key, that is to say adding new parameters. Instead we should be
-> adding the parameters to grub_cryptodisk_t and setting them in
-> grub_cryptodisk_scan_device_real. This would satisfy needs of this
-> patch series as well as the key file, detached header, sending
-> password as cryptomount arg, and master key features without
-> cluttering the function signature.
+>      "error: out of memory"
+> 
+> (https://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/kern/efi/mm.c#n616)
+> 
+> This proposed patch adds a new option that can be used to specify the "EFI min heap size" in MB.  For example,
+> 
+>      ./configure --with-platform=efi --target=x86_64 --enable-efi-min-heap-mb=600
+> 
+> The patch has been successfully tested to load large ramdisk with size that would otherwise fail.
 
-Keeping large amounts of shared state between caller and callee can be
-a debugger's nightmare.  In this case the only consumer of the password
-callback is the recover function, so it seems appropriate it should be
-an argument to that function.
+Thank you for the patch and description. Could you please add it as the 
+git commit message, and send a v2, maybe even using `git send-email`?
 
-> So, I don't think this is the right approach.
+>  From 9bd4220a6b0fe2d49c6aed347f5d2bbff5fb2d8d Mon Sep 17 00:00:00 2001
+> From: Hanson Char <hchar@amazon.com>
+> Date: Thu, 31 Dec 2020 12:49:33 -0800
+> Subject: [PATCH] Make EFI minimum heap size configurable via --enable-efi-min-heap-mb
 
-The thing this patch demonstrates is that altering the function
-signatures is fairly easy, so it would be a simple patch to alter them
-again if the password callback were decided to be an essential
-component of the cryptodisk device ... but it should really driven the
-need which isn't apparent yet.
+Please excuse my ignorance, but I do not fully understand the problem 
+and solution yet. What has the minimum heap size to do with the problem, 
+and why does increasing it fixes it?
 
-James
+```
+   /* By default, request a quarter of the available memory.  */
+   total_pages = get_total_pages (filtered_memory_map, desc_size,
+                                  filtered_memory_map_end);
+   required_pages = (total_pages >> 2);
+   if (required_pages < BYTES_TO_PAGES (MIN_HEAP_SIZE))
+     required_pages = BYTES_TO_PAGES (MIN_HEAP_SIZE);
+   else if (required_pages > BYTES_TO_PAGES (MAX_HEAP_SIZE))
+     required_pages = BYTES_TO_PAGES (MAX_HEAP_SIZE);
+```
+
+Currently, MIN_HEAP_SIZE is 1 MB, and setting it to 600 MB fixes the 
+issue for you. If `required_pages` is smaller than “1 MB pages” it’s 
+also smaller than “600 MB pages“, isn’t it?
 
 
+Kind regards,
+
+Paul
+
+> ---
+> config.h.in             |  2 ++
+> configure.ac            | 18 ++++++++++++++++++
+> grub-core/kern/efi/mm.c |  2 +-
+> 3 files changed, 21 insertions(+), 1 deletion(-)
+> 
+> diff --git a/config.h.in b/config.h.in
+> index 9e8f9911b..413287410 100644
+> --- a/config.h.in
+> +++ b/config.h.in
+> @@ -13,6 +13,8 @@
+> #define DISK_CACHE_STATS @DISK_CACHE_STATS@
+> #define BOOT_TIME_STATS @BOOT_TIME_STATS@
+> 
+> +#define EFI_MIN_HEAP_MB @EFI_MIN_HEAP_MB@
+> +
+> /* We don't need those.  */
+> #define MINILZO_CFG_SKIP_LZO_PTR 1
+> #define MINILZO_CFG_SKIP_LZO_UTIL 1
+> diff --git a/configure.ac b/configure.ac
+> index 7c10a4db7..8c4bb820e 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -1934,6 +1934,21 @@ AC_SUBST(HOST_CCASFLAGS)
+> 
+> AC_SUBST(BUILD_LIBM)
+> 
+> +#
+> +# EFI minimum heap size in MB ranging from 1 to 1600.  Default is 1.
+> +#
+> +AC_ARG_ENABLE([efi-min-heap-mb],
+> +              [AS_HELP_STRING([--enable-efi-min-heap-mb=SIZE_IN_MB],
+> +                              [set the EFI minimum heap size in MB between 1 and 1600 inclusive])])
+> +AS_IF([test x"$enable_efi_min_heap_mb" = x -o x"$enable_efi_min_heap_mb" = xno],
+> +      [EFI_MIN_HEAP_MB=1],
+> +      [AS_IF([test x"${enable_efi_min_heap_mb//@<:@0-9@:>@/}" != x \
+> +           || test "$enable_efi_min_heap_mb" -lt 1 -o "$enable_efi_min_heap_mb" -gt 1600],
+> +             [AC_MSG_ERROR([EFI minimum heap size must be between 1 and 1600 inclusive])],
+> +             [EFI_MIN_HEAP_MB=$enable_efi_min_heap_mb])])
+> +
+> +AC_SUBST([EFI_MIN_HEAP_MB])
+> +
+> #
+> # Automake conditionals
+> #
+> @@ -2132,5 +2147,8 @@ echo "Without liblzma (no support for XZ-compressed mips images) ($liblzma_excus
+> else
+> echo "With liblzma from $LIBLZMA (support for XZ-compressed mips images)"
+> fi
+> +if [ x"$enable_efi_min_heap_mb" != x ]; then
+> +echo efi-min-heap-mb: $EFI_MIN_HEAP_MB
+> +fi
+> echo "*******************************************************"
+> ]
+> diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> index 457772d57..ac5112b57 100644
+> --- a/grub-core/kern/efi/mm.c
+> +++ b/grub-core/kern/efi/mm.c
+> @@ -39,7 +39,7 @@
+> #define MEMORY_MAP_SIZE 0x3000
+> 
+> /* The minimum and maximum heap size for GRUB itself.  */
+> -#define MIN_HEAP_SIZE  0x100000
+> +#define MIN_HEAP_SIZE  (EFI_MIN_HEAP_MB * 0x100000)
+> #define MAX_HEAP_SIZE   (1600 * 0x100000)
+> 
+> static void *finish_mmap_buf = 0;
+> --
+> 2.29.2
 
