@@ -1,24 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kxRvW-0006CS-0s
-	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2021 04:49:54 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60498)
+	id 1kxfpB-0005Pf-6N
+	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2021 19:40:17 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42658)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <Yi.Zhao@windriver.com>)
- id 1kxRvU-0006CG-36
- for grub-devel@gnu.org; Thu, 07 Jan 2021 04:49:52 -0500
-Received: from mail-dm6nam11on2087.outbound.protection.outlook.com
- ([40.107.223.87]:63905 helo=NAM11-DM6-obe.outbound.protection.outlook.com)
+ id 1kxfp8-0005PQ-Jp
+ for grub-devel@gnu.org; Thu, 07 Jan 2021 19:40:14 -0500
+Received: from mail-dm6nam10on2061.outbound.protection.outlook.com
+ ([40.107.93.61]:47594 helo=NAM10-DM6-obe.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <Yi.Zhao@windriver.com>)
- id 1kxRvR-0007n4-6U
- for grub-devel@gnu.org; Thu, 07 Jan 2021 04:49:51 -0500
+ id 1kxfp5-0002Ic-O4
+ for grub-devel@gnu.org; Thu, 07 Jan 2021 19:40:13 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=k/DT9at4xWLZ9qxnYFqCI+pHHp6a8XUCCUG2F/TA+y9aOMCIP5u8J8abCgdiW6ew8fgKdg8dc+zhT69yzWNhulqYsIBDPxdegACaegei2CYM+PliN7LpGKPw3+9nCgJ3beRyWgmA4hlHos3RanEl9gwNXSOcagJCItLW0xMFvyWXV5+YHGgSaAfvkxRAYOXT83mjuUVCdUQHUcu/HB6QTxsTogi+e78JhRKOscFTye/8ADh0ofVXEqryHtvXbfsiac9XnL/odsiTjeKZhZMASCoonMlzJHB3qNccXiBdxCz4ZUJkHWyb5TOyfBRWVz+Xv5sOE5PHoojHqcxTUnw4lA==
+ b=nrjNITFdTATufBgjOLksfRO1QCSw8eAW872fEWtBM1HF4ooRBaPRv0D6RW6Hk0oy43Z4wL999UMzhG+PW8owAf13zGJjTNkEVKtQyksrbPXX1yUo6V2ZB7GBbHC0Dv3bXekvRAT4z4/9zYp61G65J0IwlDn8SF41S7cMMX1hCtj0RRt9lS23PnIBiO4SqKMfaCazIdHNQFBCggllduSLdkdE6sgq9LgZcG/20vYn3iz0eMMI5H+7z5mTr/y/d+dz/trnru4+2oa24Ftag8tyv2WFoxQ+Nd8XSp9FiGNB1bQUF3B5LBI4Y28gmJHdC/MDz2Xo4Bq+LHJYYABt7/G3fg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WZHuA4w7sQw/nosRtzXq4qJ2xSGZdf8qGtRB18GMnos=;
- b=VmUR6apVYh4HX4MrT0Kc3kd8b2VYfpXRXGFDPdTcg1OGSxt+jJtPrdjlgyOYTOIzS1ELvvrWljuv+v2RwdJgEhr+m3vKXqKrCK5NOcKzEfmHKkaKyTYDjVuM57OODSM1/XafmIwbrLoOtL+EVNEO5xWCFhGwDyYZHqF8uNYgrJqhC8xETYx9iT8/vq3yPNnDY+iRr0iL8HC84B8pGByzAoh2IMxv1qL1P7Jw4Zwp7/lSSPhz8wRBhjwOkTJJMm3ThE34TmbZR/MlIYtTwkjvXTVOwwTs6F48W02gTPNkIOI92yfjtuMadfrZjvYG0vanyk1h1hVrRfXIwgLwlSQorQ==
+ bh=oaELzRylDOyHJvb8Vm2E4qUFPl6UmQSV1qTujez21mA=;
+ b=AVwfzIln242VNilVU6QZeQRYRnUoMTFtROkaiB4wEFnbd3EBtdT5IuvJbvc+OMYo4HhJVDo9pYodxC6FtSHGQIxNtE+ohjt15+yMc/sSWcm+Bo3uzO3cSdj55oxxLe+wIxfM5JexUN+Vy7HQsQb5Z4ZmJE6TqxISOpKjjFK90Oor+q8V2TbsZFLU8eT1251sKFarUNnrqi8OC5KpMiEZlz4Jkm4iUoyCN/Q44wi2gCAcwv1fgsiHvtE11j87D41Nk6rDb6lpdzWd6f2FtyME4bGaTbcPa3DmpDIa9HPSHeDXQ+AkwUuOI0Wq6Zm6XhohlCFW9NTqYcF8+BhvM8stTQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=windriver.com; dmarc=pass action=none
  header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
@@ -26,81 +26,80 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=windriversystems.onmicrosoft.com;
  s=selector2-windriversystems-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WZHuA4w7sQw/nosRtzXq4qJ2xSGZdf8qGtRB18GMnos=;
- b=lK7Lbp1IllQN+u5riouTO6qZ+SdrV43H8npyQP6JIkCO7oaDmbKnA1RQ7/R+FoeHjVOvVFVn60ucOEOLRf2V4qJmYkMM9m4FUGpg3AnOxDFjg138Y4DwWt9fqXjBP1ha3/cCK+h+BMTIo+k7vqCS0WGThOlbKzT7oqIzEq7OJMU=
+ bh=oaELzRylDOyHJvb8Vm2E4qUFPl6UmQSV1qTujez21mA=;
+ b=cnnXIp7KUEAzXMoqsciOJhBJmnFO1Xyf0QUE+1YcdLFS92fkljx9Z+KX0JWsVKMUk7X0zC9jeJskvlJynpFczcgAHLptq7Iac1gWsim3e1iC8E7R7tZ1DFFX3772oNZ1YjlHumevCSlG9JhQtgd85IM8Ui9s5Sx5M1F1HY5slCk=
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=windriver.com;
-Received: from CO1PR11MB4867.namprd11.prod.outlook.com (2603:10b6:303:9a::13)
- by CO1PR11MB4898.namprd11.prod.outlook.com (2603:10b6:303:92::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3742.6; Thu, 7 Jan
- 2021 09:34:44 +0000
-Received: from CO1PR11MB4867.namprd11.prod.outlook.com
- ([fe80::21b9:29b6:fd3:bca5]) by CO1PR11MB4867.namprd11.prod.outlook.com
- ([fe80::21b9:29b6:fd3:bca5%7]) with mapi id 15.20.3721.024; Thu, 7 Jan 2021
- 09:34:44 +0000
+Received: from SA2PR11MB4875.namprd11.prod.outlook.com (2603:10b6:806:11a::6)
+ by SN6PR11MB3166.namprd11.prod.outlook.com (2603:10b6:805:c5::17)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3721.20; Fri, 8 Jan
+ 2021 00:40:01 +0000
+Received: from SA2PR11MB4875.namprd11.prod.outlook.com
+ ([fe80::f5a6:5d68:aeaa:6c19]) by SA2PR11MB4875.namprd11.prod.outlook.com
+ ([fe80::f5a6:5d68:aeaa:6c19%6]) with mapi id 15.20.3721.024; Fri, 8 Jan 2021
+ 00:40:01 +0000
 From: Yi Zhao <yi.zhao@windriver.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] fs/ext2: fix the file not found error when symlink filesize
- == 60
-Date: Thu,  7 Jan 2021 17:34:31 +0800
-Message-Id: <20210107093431.63992-1-yi.zhao@windriver.com>
+Subject: [PATCH V2] fs/ext2: fix the file not found error when symlink
+ filesize is 60
+Date: Fri,  8 Jan 2021 08:39:47 +0800
+Message-Id: <20210108003947.78950-1-yi.zhao@windriver.com>
 X-Mailer: git-send-email 2.25.1
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-Originating-IP: [60.247.85.82]
-X-ClientProxiedBy: HK0PR01CA0066.apcprd01.prod.exchangelabs.com
- (2603:1096:203:a6::30) To CO1PR11MB4867.namprd11.prod.outlook.com
- (2603:10b6:303:9a::13)
+X-ClientProxiedBy: HK2PR03CA0056.apcprd03.prod.outlook.com
+ (2603:1096:202:17::26) To SA2PR11MB4875.namprd11.prod.outlook.com
+ (2603:10b6:806:11a::6)
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 Received: from pek-yzhao1-d1.wrs.com (60.247.85.82) by
- HK0PR01CA0066.apcprd01.prod.exchangelabs.com (2603:1096:203:a6::30) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3742.6 via Frontend
- Transport; Thu, 7 Jan 2021 09:34:42 +0000
+ HK2PR03CA0056.apcprd03.prod.outlook.com (2603:1096:202:17::26) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.3763.2 via Frontend Transport; Fri, 8 Jan 2021 00:40:00 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: bcfb7175-166f-49ac-a25d-08d8b2ef773d
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4898:
-X-Microsoft-Antispam-PRVS: <CO1PR11MB4898EC0F4622A6D0D176733FF9AF0@CO1PR11MB4898.namprd11.prod.outlook.com>
+X-MS-Office365-Filtering-Correlation-Id: 00fcab4e-0122-4b3c-043c-08d8b36def2a
+X-MS-TrafficTypeDiagnostic: SN6PR11MB3166:
+X-Microsoft-Antispam-PRVS: <SN6PR11MB3166EB00AF9F2991366964AFF9AE0@SN6PR11MB3166.namprd11.prod.outlook.com>
 X-MS-Oob-TLC-OOBClassifiers: OLM:7691;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: ZaVW2gtfF8Rsmpuy8K3xyN899qgxDGZ+cpzUudvTfYUJWBvGLshE6M9EJUSa+YpLFhFU3FJ+uWSnH4wSHLzpB0/2IEZoGJaYKKdg6z+u8qxD0CC1QsFyLz/kBhpfFnUQoZWNJYowSkqgyxPEK6ByGxBbOB2Pk0ig7ctjv42HEtr1g8d/Uw/goYD1mPOHKuZ7jLuCupz+eqRNVHBkOX+BwkXiK/ZEnwh7EzbW0zsBxuH1RCQHUDGkimm5p4cZZNBHSyi3Rty+XqvwjBykISy/VlgIY/+cj3wmDm3VrQEl9frH69uHwaT/jPJvMwCrEhvjWD1pEOPgWrUVHvzWzAJVafQxbZVeRLE5kr7HYpJ2atWFb72uGuOS7WzkgTVXHg4UH8gyTh/4S6wQQcT2WHB0vA==
+X-Microsoft-Antispam-Message-Info: 999X2slNW8KaWdmEiCC4gsp6aRXWxeoCZFHzA6RrMjqjQra3G/AM47xJAW7T87jIJwCZqvyWbGeRf//zpVIa7gk/xjTgnoWoOl7/qnyK982I4M8jKnt7o1dEqQtxhXReuBEDql10ekMkdadUFxTBHvuBxTEBZw5WaBOG4OkeAYTZKCZk2x5bO2upGehMKQSQPTi6GhlBdOSmvjSvADXYHDAE7U4F6zVC/6rcFYQI5GvJZLb4MMTsiz1NE2XPdXhBwC8s5H0NYKfg5vYjBLXnk9ZINzLPMiPVvW1UMwyJSoEWNc/uwNi38vI/Nse+Oj715Q6go6PWBFv0qqEOhUbLjd8MO4CzfYQMOb1MoemeNQYxYFd/yJXxYPMadTocD9pRV/30Qm4HvBfkLzKbuEY34A==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4867.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(4636009)(366004)(136003)(39850400004)(396003)(346002)(376002)(66556008)(66476007)(66946007)(6916009)(26005)(5660300002)(8936002)(6506007)(1076003)(52116002)(36756003)(186003)(44832011)(2616005)(8676002)(956004)(316002)(6486002)(478600001)(83380400001)(2906002)(6666004)(86362001)(6512007)(16526019);
+ IPV:NLI; SFV:NSPM; H:SA2PR11MB4875.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(4636009)(396003)(346002)(39850400004)(376002)(136003)(366004)(6512007)(66476007)(8676002)(66946007)(316002)(44832011)(86362001)(66556008)(8936002)(478600001)(6486002)(6916009)(36756003)(2616005)(2906002)(956004)(186003)(83380400001)(26005)(16526019)(5660300002)(6666004)(1076003)(6506007)(52116002);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?OT2BfGE0xg5h3LRIhPdQg7pYZITMskolKQSWuVafhZVLJPvn3grLibr+44IJ?=
- =?us-ascii?Q?nQYLAerQmc8Ka4IvhwD2oENuZDFbyukyRlQJnhNb2KM3J6WZQaBa3wIy8EeW?=
- =?us-ascii?Q?OyrlCZaj7SKoJif5VZ4isHzmoh0jzbIKZfRihehKDdzCrN9Fd3Q+j5QDMCBr?=
- =?us-ascii?Q?K9pqF/FVPOaIzf/2kdVIde9S3a9LOa2BkAIxVQqWE6HqRCV8PeDn9dHmyS0G?=
- =?us-ascii?Q?GaXvs/HiIqDNpM1DwC1vb3dIc7fLRUEwTP7ylsusZGjMKiCI1DhhMKxvjXc7?=
- =?us-ascii?Q?rob1YSEr18niibvUclY4um5CFaMeXHRawBVoKou6gLmM0EkJUbdDKOTLdUZU?=
- =?us-ascii?Q?rgBz+mQlMKXHjNaTcdIuVIT1XJtkXxIocp9NIsB1oZw6WXLCHUjWf2ND9mao?=
- =?us-ascii?Q?H19P+yRgMF/fn8xATgQBiMBtzeRJ2/ZcNxbzBJnfp7fT3tefM1quOt7R1cNs?=
- =?us-ascii?Q?JcA1hi1DIoAvdMThbWYD6FzkUocOdcL/pb68JKHIl9QJmFuqNcjgpGAmjEGN?=
- =?us-ascii?Q?eaUeKQTrFCq6i38fClGz300+DY/HsdxlbfC22tgrApfCWAXikWsVXSUhL1kA?=
- =?us-ascii?Q?vE2AJ9VFumsXHd6szgOfKqlhRJafcRjJOY6bMxawfdvKRJDrEREtsyYxTl0D?=
- =?us-ascii?Q?5tuwbE0tjdQNGNA97upo6tZ0Bs20CFa98EE6sSCeiFPYhte5iV5xFEyWOTp9?=
- =?us-ascii?Q?JER90ICsNsdNWrdDVtKoeJqfkMoF96cHCUG0HdFv+ACBnxS4avxWC79x+X/j?=
- =?us-ascii?Q?DoP3HERtfclAIoE45Op6+hRHmEKyb1Y3mwE52GjYFoETFCk7XpG+7tAL10Dd?=
- =?us-ascii?Q?E4C8AE57AmF11bJPkEXBoigdldPUR9kb8PDiGn5dw3XFX4AtF1UYinHSfiUO?=
- =?us-ascii?Q?UjIyr6jAS57a4Lz15D4cX9qebHVc94TnNCW5o+yDjDZGB9TcHf6Jcab/2Fgm?=
- =?us-ascii?Q?mW39wQtt3gd620iMaFihBD9NIE3wxtC3Gp43qewGBioctd8BKm1xzbKVvljz?=
- =?us-ascii?Q?/yD5?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?RtRCPjYFOE98n7LAJEi3XsQOcWaacidNVi6yUIzTTXwjas8WvZwaNN8Yeidl?=
+ =?us-ascii?Q?Z1LKAdfP963Ix0waXLqI4v0TcB2nTm0XOiYIyyleSEyVK7zjCDejnzL6bSsI?=
+ =?us-ascii?Q?yNcQhLfzBsm4S4Qts0xEZbPpV4b4L4iLUFORh24agSsV3ooD1YcyYA2z5G3z?=
+ =?us-ascii?Q?sOP6TiM/yioYrYuKtNcXGpZUJdyTK8O8s8bTv1T5dfXJoEvY5mzDTkHng15L?=
+ =?us-ascii?Q?tFqkUgiLNcjJ1Wcsc2P6WWiScCW3Rm+TL0kArID7IYUMm2pBA6wzcCv5y+19?=
+ =?us-ascii?Q?BOM2N/3ofRcodPloBqB81W2wHC+KzbYUoQ0LUc66mZN1PRt/9p3o0gJHLkhw?=
+ =?us-ascii?Q?xKFYk6GTbZg4RAoheUJXOST+BARG0MaJMBANDLjC3Puwv/9CjT0O+zqM+IFP?=
+ =?us-ascii?Q?QOEzkF/jhyI1DQBH/SbJDaYIWjKJNQ2WvKwdNs0NscyBenI/OX4UGM2owIMz?=
+ =?us-ascii?Q?26zTwB9bnkicld3+P6Q5gV+I4keg5gtLv0VZQHw92eVeyimxYqUCbOhvtOm/?=
+ =?us-ascii?Q?6cwOV70wrWmaam+l4w3jugP4EoXFSXSNv/B9XfUYL4G1LaXrcryFTd9qyppf?=
+ =?us-ascii?Q?yamWW7Emcxs+J01ymq2mamf7CfD3/HUwbZaoznCWCpQDKN7KvzJoNbyQmO6C?=
+ =?us-ascii?Q?OsVq0EQRf2X5Vn6o2fwuVL7hOHcvdThZC0CF4ornn7dSsuDLvwmX+yEZx24R?=
+ =?us-ascii?Q?0b/Yaz2UM+G1ztLc111ebgIaLoAFK48i5y8yqP8RTJDLSRwQKoYKAaUmqwIF?=
+ =?us-ascii?Q?QgMT/Md8uYmrPBS9JoJPZ0X9OZ+w1RNGiPKZQeIYWx5fffT2H9a6SrTlPKVC?=
+ =?us-ascii?Q?rQ1rbHZJdADF8FvbCYfciUZ6+NAjtrG6vBOxFWNe9e4+2ZyRPhkJACjvu409?=
+ =?us-ascii?Q?HSV/IHe00fAXV3f0AXiscoudXK9Nj8MbF8ALFtanuKFG4O+XYc02xnE3EblS?=
+ =?us-ascii?Q?zdh6ZOfHhsDuYdKRaUMrJeK+pp3F9tLhCV2HePpYBQCJbbOXJmMbcPe8dI2V?=
+ =?us-ascii?Q?udqT?=
 X-OriginatorOrg: windriver.com
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4867.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SA2PR11MB4875.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Jan 2021 09:34:43.9136 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Jan 2021 00:40:01.7354 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
-X-MS-Exchange-CrossTenant-Network-Message-Id: bcfb7175-166f-49ac-a25d-08d8b2ef773d
+X-MS-Exchange-CrossTenant-Network-Message-Id: 00fcab4e-0122-4b3c-043c-08d8b36def2a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: d4nwGxfr7EktPuJhfINKlKo6Cb88ao+dmjyfbZUf/JowA3HCNljIPY+FZd4EuBR7mGzdjSMLdlA2V251SLyqCQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB4898
-Received-SPF: pass client-ip=40.107.223.87; envelope-from=Yi.Zhao@windriver.com;
- helo=NAM11-DM6-obe.outbound.protection.outlook.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: fhQTPHkG8B5QLKyP0yIVT1FYuwh3DVU9uTJQFpb7lPvg3CjGcdFxGBji2Oj/jwK+ZJTSZgf1zqc1p5mQBkxD1Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN6PR11MB3166
+Received-SPF: pass client-ip=40.107.93.61; envelope-from=Yi.Zhao@windriver.com;
+ helo=NAM10-DM6-obe.outbound.protection.outlook.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -120,10 +119,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jan 2021 09:49:52 -0000
+X-List-Received-Date: Fri, 08 Jan 2021 00:40:15 -0000
 
-We encountered a file not found error when the symlink filesize is equal
-to 60:
+We encountered a file not found error when the symlink filesize is 60:
 $ ls -l initrd
 lrwxrwxrwx 1 root root 60 Jan  6 16:37 initrd -> secure-core-image-initramfs-5.10.2-yoctodev-standard.cpio.gz
 
@@ -132,7 +130,7 @@ error: file `/initrd' not found
 
 The root cause is although the size of diro->inode.symlink is 60, it
 includes the trailing '\0'. So if the symlink filesize is exactly 60, it
-is also stored in a separate block.
+is also stored in a separate block rather than in the inode.
 
 Signed-off-by: Yi Zhao <yi.zhao@windriver.com>
 ---
