@@ -1,86 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kyxMt-0000W4-Ka
-	for mharc-grub-devel@gnu.org; Mon, 11 Jan 2021 08:36:24 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50696)
+	id 1kz3ie-0005M6-5x
+	for mharc-grub-devel@gnu.org; Mon, 11 Jan 2021 15:23:16 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37176)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <konrad.wilk@oracle.com>)
- id 1kyxMl-0000TN-UD
- for grub-devel@gnu.org; Mon, 11 Jan 2021 08:36:17 -0500
-Received: from userp2130.oracle.com ([156.151.31.86]:43670)
+ (Exim 4.90_1) (envelope-from <prvs=638d273b5=hchar@amazon.com>)
+ id 1kz3iY-0005L2-Ps
+ for grub-devel@gnu.org; Mon, 11 Jan 2021 15:23:10 -0500
+Received: from smtp-fw-9101.amazon.com ([207.171.184.25]:15677)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <konrad.wilk@oracle.com>)
- id 1kyxMi-000757-Uw
- for grub-devel@gnu.org; Mon, 11 Jan 2021 08:36:15 -0500
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 10BDT99P074248;
- Mon, 11 Jan 2021 13:36:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : in-reply-to :
- references : mime-version : content-type : content-transfer-encoding :
- subject : to : cc : from : message-id; s=corp-2020-01-29;
- bh=cMsFzplYFl9gzPwSAfGkrmxsXmjEnuvfhx+8WeJMilg=;
- b=ftWqiQuYB/7z/H+/0aimu2AvRoCdsV5At3aZiu5HyCl53/rYNIBv1iZ+jp79moD9YERY
- sUMjChyNVZ5TMssbDFJtMfulAzjAgAeKuKbVpQUgOZu1OLEt7CD7CrTiwA7p8X6OVp9W
- DBJfYCvCYhMrcgifzHuhGb5OcjQ4HmxHk0L+l4QcflocNuXE6Y5YafJJmpIvDysb+nfl
- CCmhXBqWCeo446h0SmUFDnGi+c9g7YI8zGftWC7+gTKhR0sLdeE9d2dhXMr5YAtRz9BD
- qFKnMZSA5CYRV8vNzg8DBEjbm4fT5ulTaP3z1LO4Fc1F24ykZZrSlW8KpIleEPXBMOAE Ww== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by userp2130.oracle.com with ESMTP id 360kvjs1q7-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Mon, 11 Jan 2021 13:36:06 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 10BDVLZp134718;
- Mon, 11 Jan 2021 13:34:05 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
- by aserp3020.oracle.com with ESMTP id 360ke50c6r-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 11 Jan 2021 13:34:05 +0000
-Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
- by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 10BDY4Ec001379;
- Mon, 11 Jan 2021 13:34:04 GMT
-Received: from [10.108.187.72] (/107.107.61.154)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Mon, 11 Jan 2021 05:34:04 -0800
-Date: Mon, 11 Jan 2021 08:34:00 -0500
-User-Agent: K-9 Mail for Android
-In-Reply-To: <2264BE1F-B038-44A4-AB9E-91CD26C3B14B@amazon.com>
-References: <2264BE1F-B038-44A4-AB9E-91CD26C3B14B@amazon.com>
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] Remove unnecessary constraints on required_pages for EFI
+ (Exim 4.90_1) (envelope-from <prvs=638d273b5=hchar@amazon.com>)
+ id 1kz3iQ-0000rH-PY
+ for grub-devel@gnu.org; Mon, 11 Jan 2021 15:23:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amazon.com; i=@amazon.com; q=dns/txt; s=amazon201209;
+ t=1610396584; x=1641932584;
+ h=from:to:subject:date:message-id:content-id:
+ content-transfer-encoding:mime-version;
+ bh=sop6jFO0E97Bl80V2vgVegThEJL2bkTGvDsl1Vd3hGI=;
+ b=uLctXCpWdAksEndcRcbhbV2zSfDHYlcvV3C39ClZDJUf8bWSNtkiKgOe
+ SBMwH9QSuF9wSG7Q9u6LlnvNQcae9LGR/yAS/p/qwi5xvMDu9Smgsg0fh
+ lSM0K2KbYL4ffLig3RauWzNulj4WBbVRIypXulHZ4/K6rBDEwHr52BU+q g=;
+X-IronPort-AV: E=Sophos;i="5.79,339,1602547200"; d="scan'208";a="103045764"
+Received: from sea32-co-svc-lb4-vlan3.sea.corp.amazon.com (HELO
+ email-inbound-relay-2a-c5104f52.us-west-2.amazon.com) ([10.47.23.38])
+ by smtp-border-fw-out-9101.sea19.amazon.com with ESMTP;
+ 11 Jan 2021 20:23:01 +0000
+Received: from EX13MTAUWB001.ant.amazon.com
+ (pdx1-ws-svc-p6-lb9-vlan3.pdx.amazon.com [10.236.137.198])
+ by email-inbound-relay-2a-c5104f52.us-west-2.amazon.com (Postfix) with ESMTPS
+ id 60BEBA17ED
+ for <grub-devel@gnu.org>; Mon, 11 Jan 2021 20:23:00 +0000 (UTC)
+Received: from EX13D07UWB003.ant.amazon.com (10.43.161.66) by
+ EX13MTAUWB001.ant.amazon.com (10.43.161.249) with Microsoft SMTP Server (TLS)
+ id 15.0.1497.2; Mon, 11 Jan 2021 20:22:59 +0000
+Received: from EX13D07UWB003.ant.amazon.com (10.43.161.66) by
+ EX13D07UWB003.ant.amazon.com (10.43.161.66) with Microsoft SMTP Server (TLS)
+ id 15.0.1497.2; Mon, 11 Jan 2021 20:22:59 +0000
+Received: from EX13D07UWB003.ant.amazon.com ([10.43.161.66]) by
+ EX13D07UWB003.ant.amazon.com ([10.43.161.66]) with mapi id 15.00.1497.010;
+ Mon, 11 Jan 2021 20:22:59 +0000
+From: "Char, Hanson" <hchar@amazon.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: [PATCH] Remove unnecessary constraints on required_pages for EFI boot
+Thread-Topic: [PATCH] Remove unnecessary constraints on required_pages for EFI
  boot
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- "Char, Hanson via Grub-devel" <grub-devel@gnu.org>,
- "grub-devel@gnu.org" <grub-devel@gnu.org>
-CC: "Char, Hanson" <hchar@amazon.com>
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Message-ID: <D8C20CDF-F854-4CB7-BEAC-C9CBF896E4A0@oracle.com>
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9860
- signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- suspectscore=0 spamscore=0
- mlxlogscore=999 malwarescore=0 bulkscore=0 mlxscore=0 phishscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
- definitions=main-2101110081
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9860
- signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0
- clxscore=1011 impostorscore=0 spamscore=0 mlxscore=0 suspectscore=0
- adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2009150000 definitions=main-2101110081
-Received-SPF: pass client-ip=156.151.31.86;
- envelope-from=konrad.wilk@oracle.com; helo=userp2130.oracle.com
-X-Spam_score_int: -46
-X-Spam_score: -4.7
-X-Spam_bar: ----
-X-Spam_report: (-4.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.251,
+Thread-Index: AQHW6FeOLSjHThs/rEOcnzFTp3EYLA==
+Date: Mon, 11 Jan 2021 20:22:59 +0000
+Message-ID: <9687E11F-2DB8-48C0-9F89-EDC1831D0468@amazon.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Microsoft-MacOutlook/16.43.20110804
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-exchange-transport-fromentityheader: Hosted
+x-originating-ip: [10.43.160.132]
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <37E52CD32E49194E971364309074D760@amazon.com>
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+Received-SPF: pass client-ip=207.171.184.25;
+ envelope-from=prvs=638d273b5=hchar@amazon.com; helo=smtp-fw-9101.amazon.com
+X-Spam_score_int: -147
+X-Spam_score: -14.8
+X-Spam_bar: --------------
+X-Spam_report: (-14.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.251,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_HI=-5, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ USER_IN_DEF_SPF_WL=-7.5 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -93,103 +81,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Jan 2021 13:36:17 -0000
+X-List-Received-Date: Mon, 11 Jan 2021 20:23:11 -0000
 
-On January 10, 2021 2:41:09 PM EST, "Char, Hanson via Grub-devel" <grub-dev=
-el@gnu=2Eorg> wrote:
->As reported earlier, when booted in UEFI mode, Grub would fail to load
->a ramdisk of size larger than "(total_pages >> 2)" with
->
->=C2=A0 =C2=A0 "error: out of memory"
->
->(https://git=2Esavannah=2Egnu=2Eorg/cgit/grub=2Egit/tree/grub-core/kern/e=
-fi/mm=2Ec#n616)
->
->Further investigation into the EFI memory map indicates the current
->limit of MAX_HEAP_MEMORY and the use of a quarter of the total_pages
->returned from EFI available memory (type 7) as the default seems
->arbitrary and unnecessary=2E
->
->Therefore this proposed patch removes the aribrary limit, and lets Grub
->make full use of the EFI available memory reported by the BIOS=2E
->
->The patch has been successfully tested to load large ramdisk with size
->that would otherwise fail=2E
->
-
-
-Something  is off with your patch=2E That text above should have been in t=
-he patch as a comment=2E And also your SoB in it=2E Could you kindly repost=
-?
-
-
->Regards,
->Hanson
->
-From ceb27404eb281a74aa82799885cd74b530e9237e Mon Sep 17 00:00:00 2001
->From: Hanson Char <hchar@amazon=2Ecom>
->Date: Sun, 10 Jan 2021 10:57:06 -0800
->Subject: [PATCH] Remove unnecessary constraints on required_pages for
->EFI boot
->
->---
->=C2=A0grub-core/kern/efi/mm=2Ec | 12 +++---------
->=C2=A01 file changed, 3 insertions(+), 9 deletions(-)
->
->diff --git a/grub-core/kern/efi/mm=2Ec b/grub-core/kern/efi/mm=2Ec
->index 457772d57=2E=2E9cf6a4d34 100644
->--- a/grub-core/kern/efi/mm=2Ec
->+++ b/grub-core/kern/efi/mm=2Ec
->@@ -38,9 +38,8 @@
->=C2=A0 =C2=A0 a multiplier of 4KB=2E =C2=A0*/
->=C2=A0#define MEMORY_MAP_SIZE =C2=A0 =C2=A00x3000
->
->-/* The minimum and maximum heap size for GRUB itself=2E =C2=A0*/
->+/* The minimum heap size for GRUB itself=2E =C2=A0*/
->=C2=A0#define MIN_HEAP_SIZE =C2=A00x100000
->-#define MAX_HEAP_SIZE =C2=A0(1600 * 0x100000)
->
->=C2=A0static void *finish_mmap_buf =3D 0;
->=C2=A0static grub_efi_uintn_t finish_mmap_size =3D 0;
->@@ -569,7 +568,6 @@ grub_efi_mm_init (void)
->=C2=A0 =C2=A0grub_efi_memory_descriptor_t *filtered_memory_map_end;
->=C2=A0 =C2=A0grub_efi_uintn_t map_size;
->=C2=A0 =C2=A0grub_efi_uintn_t desc_size;
->- =C2=A0grub_efi_uint64_t total_pages;
->=C2=A0 =C2=A0grub_efi_uint64_t required_pages;
->=C2=A0 =C2=A0int mm_status;
->
->@@ -610,14 +608,10 @@ grub_efi_mm_init (void)
->=C2=A0 =C2=A0filtered_memory_map_end =3D filter_memory_map (memory_map,
->filtered_memory_map,
->=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0desc_size, memory_map_end);
->
->- =C2=A0/* By default, request a quarter of the available memory=2E =C2=
-=A0*/
->- =C2=A0total_pages =3D get_total_pages (filtered_memory_map, desc_size,
->- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0filtered_memory_=
-map_end);
->- =C2=A0required_pages =3D (total_pages >> 2);
->+ =C2=A0required_pages =3D get_total_pages (filtered_memory_map, desc_siz=
-e,
->+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0filtered_memory_map_=
-end);
->=C2=A0 =C2=A0if (required_pages < BYTES_TO_PAGES (MIN_HEAP_SIZE))
->=C2=A0 =C2=A0 =C2=A0required_pages =3D BYTES_TO_PAGES (MIN_HEAP_SIZE);
->- =C2=A0else if (required_pages > BYTES_TO_PAGES (MAX_HEAP_SIZE))
->- =C2=A0 =C2=A0required_pages =3D BYTES_TO_PAGES (MAX_HEAP_SIZE);
->
->=C2=A0 =C2=A0/* Sort the filtered descriptors, so that GRUB can allocate =
-pages
->=C2=A0 =C2=A0 =C2=A0 from smaller regions=2E =C2=A0*/
->--
->2=2E29=2E2
->
->_______________________________________________
->Grub-devel mailing list
->Grub-devel@gnu=2Eorg
->https://lists=2Egnu=2Eorg/mailman/listinfo/grub-devel
-
+QXMgcmVwb3J0ZWQgZWFybGllciwgd2hlbiBib290ZWQgaW4gVUVGSSBtb2RlLCBHcnViIHdvdWxk
+IGZhaWwgdG8gbG9hZCBhIA0KcmFtZGlzayBvZiBzaXplIGxhcmdlciB0aGFuICIodG90YWxfcGFn
+ZXMgPj4gMikiIHdpdGgNCg0KICAgICJlcnJvcjogb3V0IG9mIG1lbW9yeSINCg0KKGh0dHBzOi8v
+Z2l0LnNhdmFubmFoLmdudS5vcmcvY2dpdC9ncnViLmdpdC90cmVlL2dydWItY29yZS9rZXJuL2Vm
+aS9tbS5jI242MTYpDQoNCkZ1cnRoZXIgaW52ZXN0aWdhdGlvbiBpbnRvIHRoZSBFRkkgbWVtb3J5
+IG1hcCBpbmRpY2F0ZXMgdGhlIGN1cnJlbnQgbGltaXQgb2YgDQpNQVhfSEVBUF9NRU1PUlkgYW5k
+IHRoZSB1c2Ugb2YgYSBxdWFydGVyIG9mIHRoZSB0b3RhbF9wYWdlcyByZXR1cm5lZCBmcm9tIEVG
+SSANCmF2YWlsYWJsZSBtZW1vcnkgKHR5cGUgNykgYXMgdGhlIGRlZmF1bHQgc2VlbXMgYXJiaXRy
+YXJ5IGFuZCB1bm5lY2Vzc2FyeS4NCg0KVGhlcmVmb3JlIHRoaXMgcHJvcG9zZWQgcGF0Y2ggcmVt
+b3ZlcyB0aGUgYXJpYnJhcnkgbGltaXQsIGFuZCBsZXRzIEdydWIgbWFrZSANCmZ1bGwgdXNlIG9m
+IHRoZSBFRkkgYXZhaWxhYmxlIG1lbW9yeSByZXBvcnRlZCBieSB0aGUgQklPUy4NCg0KVGhlIHBh
+dGNoIGhhcyBiZWVuIHN1Y2Nlc3NmdWxseSB0ZXN0ZWQgdG8gbG9hZCBsYXJnZSByYW1kaXNrIHdp
+dGggc2l6ZSB0aGF0IA0Kd291bGQgb3RoZXJ3aXNlIGZhaWwuDQoNClJlZ2FyZHMsDQpIYW5zb24N
+Cg0KU2lnbmVkLW9mZi1ieTogSGFuc29uIENoYXIgPGhjaGFyQGFtYXpvbi5jb20+DQotLS0NCiBn
+cnViLWNvcmUva2Vybi9lZmkvbW0uYyB8IDEyICsrKy0tLS0tLS0tLQ0KIDEgZmlsZSBjaGFuZ2Vk
+LCAzIGluc2VydGlvbnMoKyksIDkgZGVsZXRpb25zKC0pDQoNCmRpZmYgLS1naXQgYS9ncnViLWNv
+cmUva2Vybi9lZmkvbW0uYyBiL2dydWItY29yZS9rZXJuL2VmaS9tbS5jDQppbmRleCA0NTc3NzJk
+NTcuLjljZjZhNGQzNCAxMDA2NDQNCi0tLSBhL2dydWItY29yZS9rZXJuL2VmaS9tbS5jDQorKysg
+Yi9ncnViLWNvcmUva2Vybi9lZmkvbW0uYw0KQEAgLTM4LDkgKzM4LDggQEANCiAgICBhIG11bHRp
+cGxpZXIgb2YgNEtCLiAgKi8NCiAjZGVmaW5lIE1FTU9SWV9NQVBfU0laRQkweDMwMDANCiANCi0v
+KiBUaGUgbWluaW11bSBhbmQgbWF4aW11bSBoZWFwIHNpemUgZm9yIEdSVUIgaXRzZWxmLiAgKi8N
+CisvKiBUaGUgbWluaW11bSBoZWFwIHNpemUgZm9yIEdSVUIgaXRzZWxmLiAgKi8NCiAjZGVmaW5l
+IE1JTl9IRUFQX1NJWkUJMHgxMDAwMDANCi0jZGVmaW5lIE1BWF9IRUFQX1NJWkUJKDE2MDAgKiAw
+eDEwMDAwMCkNCiANCiBzdGF0aWMgdm9pZCAqZmluaXNoX21tYXBfYnVmID0gMDsNCiBzdGF0aWMg
+Z3J1Yl9lZmlfdWludG5fdCBmaW5pc2hfbW1hcF9zaXplID0gMDsNCkBAIC01NjksNyArNTY4LDYg
+QEAgZ3J1Yl9lZmlfbW1faW5pdCAodm9pZCkNCiAgIGdydWJfZWZpX21lbW9yeV9kZXNjcmlwdG9y
+X3QgKmZpbHRlcmVkX21lbW9yeV9tYXBfZW5kOw0KICAgZ3J1Yl9lZmlfdWludG5fdCBtYXBfc2l6
+ZTsNCiAgIGdydWJfZWZpX3VpbnRuX3QgZGVzY19zaXplOw0KLSAgZ3J1Yl9lZmlfdWludDY0X3Qg
+dG90YWxfcGFnZXM7DQogICBncnViX2VmaV91aW50NjRfdCByZXF1aXJlZF9wYWdlczsNCiAgIGlu
+dCBtbV9zdGF0dXM7DQogDQpAQCAtNjEwLDE0ICs2MDgsMTAgQEAgZ3J1Yl9lZmlfbW1faW5pdCAo
+dm9pZCkNCiAgIGZpbHRlcmVkX21lbW9yeV9tYXBfZW5kID0gZmlsdGVyX21lbW9yeV9tYXAgKG1l
+bW9yeV9tYXAsIGZpbHRlcmVkX21lbW9yeV9tYXAsDQogCQkJCQkgICAgICAgZGVzY19zaXplLCBt
+ZW1vcnlfbWFwX2VuZCk7DQogDQotICAvKiBCeSBkZWZhdWx0LCByZXF1ZXN0IGEgcXVhcnRlciBv
+ZiB0aGUgYXZhaWxhYmxlIG1lbW9yeS4gICovDQotICB0b3RhbF9wYWdlcyA9IGdldF90b3RhbF9w
+YWdlcyAoZmlsdGVyZWRfbWVtb3J5X21hcCwgZGVzY19zaXplLA0KLQkJCQkgZmlsdGVyZWRfbWVt
+b3J5X21hcF9lbmQpOw0KLSAgcmVxdWlyZWRfcGFnZXMgPSAodG90YWxfcGFnZXMgPj4gMik7DQor
+ICByZXF1aXJlZF9wYWdlcyA9IGdldF90b3RhbF9wYWdlcyAoZmlsdGVyZWRfbWVtb3J5X21hcCwg
+ZGVzY19zaXplLA0KKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGZpbHRlcmVk
+X21lbW9yeV9tYXBfZW5kKTsNCiAgIGlmIChyZXF1aXJlZF9wYWdlcyA8IEJZVEVTX1RPX1BBR0VT
+IChNSU5fSEVBUF9TSVpFKSkNCiAgICAgcmVxdWlyZWRfcGFnZXMgPSBCWVRFU19UT19QQUdFUyAo
+TUlOX0hFQVBfU0laRSk7DQotICBlbHNlIGlmIChyZXF1aXJlZF9wYWdlcyA+IEJZVEVTX1RPX1BB
+R0VTIChNQVhfSEVBUF9TSVpFKSkNCi0gICAgcmVxdWlyZWRfcGFnZXMgPSBCWVRFU19UT19QQUdF
+UyAoTUFYX0hFQVBfU0laRSk7DQogDQogICAvKiBTb3J0IHRoZSBmaWx0ZXJlZCBkZXNjcmlwdG9y
+cywgc28gdGhhdCBHUlVCIGNhbiBhbGxvY2F0ZSBwYWdlcw0KICAgICAgZnJvbSBzbWFsbGVyIHJl
+Z2lvbnMuICAqLw0KLS0gDQoyLjI5LjINCg0KDQo=
 
