@@ -1,42 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l1Fl7-0005v5-NM
-	for mharc-grub-devel@gnu.org; Sun, 17 Jan 2021 16:38:53 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52466)
+	id 1l1Gmo-0000wa-5b
+	for mharc-grub-devel@gnu.org; Sun, 17 Jan 2021 17:44:42 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39678)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kees@ubuntu.com>) id 1l1Fl6-0005tN-1O
- for grub-devel@gnu.org; Sun, 17 Jan 2021 16:38:52 -0500
-Received: from mta.outflux.net ([2001:19d0:2:6:c0de:0:736d:7471]:57779
- helo=smtp.outflux.net)
+ (Exim 4.90_1) (envelope-from <prvs=644bf40df=hchar@amazon.com>)
+ id 1l1Gmm-0000wT-VF
+ for grub-devel@gnu.org; Sun, 17 Jan 2021 17:44:40 -0500
+Received: from smtp-fw-9102.amazon.com ([207.171.184.29]:15513)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kees@ubuntu.com>) id 1l1Fl3-000878-HB
- for grub-devel@gnu.org; Sun, 17 Jan 2021 16:38:51 -0500
-Received: from www.outflux.net (serenity.outflux.net [10.2.0.2])
- by vinyl.outflux.net (8.15.2/8.15.2/Debian-10) with ESMTP id 10HLcioG005395
- for <grub-devel@gnu.org>; Sun, 17 Jan 2021 13:38:44 -0800
-Received: by www.outflux.net (Postfix, from userid 501)
- id 41510612EF; Sun, 17 Jan 2021 13:38:44 -0800 (PST)
-Date: Sun, 17 Jan 2021 13:38:44 -0800
-From: Kees Cook <kees@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] osdep/linux: Fix md array device enumeration
-Message-ID: <20210117213844.GC4996@outflux.net>
-References: <20210116172728.GB4996@outflux.net>
+ (Exim 4.90_1) (envelope-from <prvs=644bf40df=hchar@amazon.com>)
+ id 1l1Gmk-0006H2-Rs
+ for grub-devel@gnu.org; Sun, 17 Jan 2021 17:44:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amazon.com; i=@amazon.com; q=dns/txt; s=amazon201209;
+ t=1610923479; x=1642459479;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=gCMQiryynfYfwlRJB2i2/TB4XASVfAjKZo3RV7Af2EM=;
+ b=SnUhdkzMuK4gJG0wXTKsn8W33mQPFYAk5rAuAORceAT7mHwAWNlad9L5
+ OdN/Zquf5bf/X5Rg/ymy5/13jM1DfLHdLxnia/+eo2A5Z1PSzF6KeiX9Q
+ VK8wVLpUm82d8GDuBI/zKipuu/8RbjvLo9dIzYLAs6klCrLYt5Cdc0kaJ s=;
+X-IronPort-AV: E=Sophos;i="5.79,355,1602547200"; d="scan'208";a="112776607"
+Received: from sea32-co-svc-lb4-vlan3.sea.corp.amazon.com (HELO
+ email-inbound-relay-2b-a7fdc47a.us-west-2.amazon.com) ([10.47.23.38])
+ by smtp-border-fw-out-9102.sea19.amazon.com with ESMTP;
+ 17 Jan 2021 22:44:36 +0000
+Received: from EX13MTAUWB001.ant.amazon.com
+ (pdx1-ws-svc-p6-lb9-vlan2.pdx.amazon.com [10.236.137.194])
+ by email-inbound-relay-2b-a7fdc47a.us-west-2.amazon.com (Postfix) with ESMTPS
+ id 5CB54C05A5; Sun, 17 Jan 2021 22:44:35 +0000 (UTC)
+Received: from EX13D07UWB002.ant.amazon.com (10.43.161.131) by
+ EX13MTAUWB001.ant.amazon.com (10.43.161.207) with Microsoft SMTP Server (TLS)
+ id 15.0.1497.2; Sun, 17 Jan 2021 22:44:34 +0000
+Received: from EX13MTAUWB001.ant.amazon.com (10.43.161.207) by
+ EX13D07UWB002.ant.amazon.com (10.43.161.131) with Microsoft SMTP Server (TLS)
+ id 15.0.1497.2; Sun, 17 Jan 2021 22:44:34 +0000
+Received: from 3c22fb124a25.ant.amazon.com (10.187.171.36) by
+ mail-relay.amazon.com (10.43.161.249) with Microsoft SMTP Server id
+ 15.0.1497.2 via Frontend Transport; Sun, 17 Jan 2021 22:44:34 +0000
+From: Hanson Char <hchar@amazon.com>
+To: <grub-devel@gnu.org>, <hanson.char@gmail.com>
+CC: Hanson Char <hchar@amazon.com>
+Subject: [PATCH] Relax memory constraints on required_pages for EFI boot
+Date: Sun, 17 Jan 2021 14:43:50 -0800
+Message-ID: <20210117224349.70436-1-hchar@amazon.com>
+X-Mailer: git-send-email 2.30.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210116172728.GB4996@outflux.net>
-Organization: Ubuntu
-X-MIMEDefang-Filter: outflux$Revision: 1.316 $
-X-HELO: www.outflux.net
-X-Scanned-By: MIMEDefang 2.83
-Received-SPF: none client-ip=2001:19d0:2:6:c0de:0:736d:7471;
- envelope-from=kees@ubuntu.com; helo=smtp.outflux.net
-X-Spam_score_int: 7
-X-Spam_score: 0.7
-X-Spam_bar: /
-X-Spam_report: (0.7 / 5.0 requ) BAYES_00=-1.9, FORGED_SPF_HELO=2.199,
- KHOP_HELO_FCRDNS=0.4, SPF_HELO_PASS=-0.001,
- SPF_NONE=0.001 autolearn=no autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+Received-SPF: pass client-ip=207.171.184.29;
+ envelope-from=prvs=644bf40df=hchar@amazon.com; helo=smtp-fw-9102.amazon.com
+X-Spam_score_int: -147
+X-Spam_score: -14.8
+X-Spam_bar: --------------
+X-Spam_report: (-14.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.189,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_HI=-5, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ USER_IN_DEF_SPF_WL=-7.5 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -49,89 +70,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jan 2021 21:38:52 -0000
+X-List-Received-Date: Sun, 17 Jan 2021 22:44:41 -0000
 
-GET_ARRAY_INFO's info.nr_disks does not map to GET_DISK_INFO's
-disk.number, which is an internal kernel index. If an array has had drives
-added, removed, etc, there may be gaps in GET_DISK_INFO's results. But
-since the consumer of devicelist cannot tolerate gaps (it expects to walk
-a NULL-terminated list of device name strings), the devicelist index (j)
-must be tracked separately from the disk.number index (i). But grub
-wants to only examine active (i.e. present and non-failed) disks, so how
-many disks are left to be queried must be also separately tracked
-(remaining).
+(Finally figured out how to git send-email on this patch properly.)
 
-Fixes: 49de079bbe1c ("... (grub_util_raid_getmembers): Handle "removed" disks")
-Fixes: 2b00217369ac ("... Added support for RAID and LVM")
-Fixes: https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1912043
-Fixes: https://savannah.gnu.org/bugs/index.php?59887
-Signed-off-by: Kees Cook <kees@ubuntu.com>
+As reported earlier, when booted in UEFI mode, Grub would fail to load a
+ramdisk of size larger than "(total_pages >> 2)" with
+
+    "error: out of memory"
+
+(https://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/kern/efi/mm.c#n616)
+
+Further investigation into the EFI memory map indicates the current limit of
+MAX_HEAP_MEMORY and the use of a quarter of the total_pages returned from EFI
+available memory (type 7) as the default seems arbitrary and unnecessary.
+
+Therefore this proposed patch removes the aribrary limit, and lets Grub make
+full use of the EFI available memory reported by the BIOS.
+
+The patch has been successfully tested to load large ramdisk with size that
+would otherwise fail.
+
+Regards,
+Hanson
+
+Signed-off-by: Hanson Char <hchar@amazon.com>
 ---
-Actually, here's a better patch which combines the two I sent...
----
- grub-core/osdep/linux/getroot.c | 27 +++++++++++++++++++--------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ grub-core/kern/efi/mm.c | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroot.c
-index 001b818fe581..d7b62e702e1f 100644
---- a/grub-core/osdep/linux/getroot.c
-+++ b/grub-core/osdep/linux/getroot.c
-@@ -135,10 +135,18 @@ struct mountinfo_entry
-   char fstype[ESCAPED_PATH_MAX + 1], device[ESCAPED_PATH_MAX + 1];
- };
+diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+index 457772d57..9cf6a4d34 100644
+--- a/grub-core/kern/efi/mm.c
++++ b/grub-core/kern/efi/mm.c
+@@ -38,9 +38,8 @@
+    a multiplier of 4KB.  */
+ #define MEMORY_MAP_SIZE	0x3000
  
-+/* GET_DISK_INFO nr_disks (total count) does not map to disk.number,
-+   which is an internal kernel index. Instead, do what mdadm does
-+   and keep scanning until we find enough valid disks. The limit is
-+   copied from there, which notes that it is sufficiently high given
-+   that the on-disk metadata for v1.x can only support 1920.  */
-+#define MD_MAX_DISKS       4096
-+
- static char **
- grub_util_raid_getmembers (const char *name, int bootable)
- {
-   int fd, ret, i, j;
-+  int remaining;
-   char **devicelist;
-   mdu_version_t version;
-   mdu_array_info_t info;
-@@ -170,22 +178,25 @@ grub_util_raid_getmembers (const char *name, int bootable)
+-/* The minimum and maximum heap size for GRUB itself.  */
++/* The minimum heap size for GRUB itself.  */
+ #define MIN_HEAP_SIZE	0x100000
+-#define MAX_HEAP_SIZE	(1600 * 0x100000)
  
-   devicelist = xcalloc (info.nr_disks + 1, sizeof (char *));
+ static void *finish_mmap_buf = 0;
+ static grub_efi_uintn_t finish_mmap_size = 0;
+@@ -569,7 +568,6 @@ grub_efi_mm_init (void)
+   grub_efi_memory_descriptor_t *filtered_memory_map_end;
+   grub_efi_uintn_t map_size;
+   grub_efi_uintn_t desc_size;
+-  grub_efi_uint64_t total_pages;
+   grub_efi_uint64_t required_pages;
+   int mm_status;
  
--  for (i = 0, j = 0; j < info.nr_disks; i++)
-+  remaining = info.nr_disks;
-+  for (i = 0, j = 0; i < MD_MAX_DISKS && remaining > 0; i++)
-     {
-       disk.number = i;
-       ret = ioctl (fd, GET_DISK_INFO, &disk);
-       if (ret != 0)
- 	grub_util_error (_("ioctl GET_DISK_INFO error: %s"), strerror (errno));
--      
-+
-+      /* Skip empty slot: MD_DISK_REMOVED slots don't count toward nr_disks. */
-       if (disk.state & (1 << MD_DISK_REMOVED))
- 	continue;
-+      remaining--;
+@@ -610,14 +608,10 @@ grub_efi_mm_init (void)
+   filtered_memory_map_end = filter_memory_map (memory_map, filtered_memory_map,
+ 					       desc_size, memory_map_end);
  
--      if (disk.state & (1 << MD_DISK_ACTIVE))
--	devicelist[j] = grub_find_device (NULL,
--					  makedev (disk.major, disk.minor));
--      else
--	devicelist[j] = NULL;
--      j++;
-+      /* Only examine disks that are actively participating in the array. */
-+      if (!(disk.state & (1 << MD_DISK_ACTIVE)))
-+	continue;
-+
-+      devicelist[j++] = grub_find_device (NULL, makedev (disk.major,
-+							 disk.minor));
-     }
+-  /* By default, request a quarter of the available memory.  */
+-  total_pages = get_total_pages (filtered_memory_map, desc_size,
+-				 filtered_memory_map_end);
+-  required_pages = (total_pages >> 2);
++  required_pages = get_total_pages (filtered_memory_map, desc_size,
++                                    filtered_memory_map_end);
+   if (required_pages < BYTES_TO_PAGES (MIN_HEAP_SIZE))
+     required_pages = BYTES_TO_PAGES (MIN_HEAP_SIZE);
+-  else if (required_pages > BYTES_TO_PAGES (MAX_HEAP_SIZE))
+-    required_pages = BYTES_TO_PAGES (MAX_HEAP_SIZE);
  
-   devicelist[j] = NULL;
+   /* Sort the filtered descriptors, so that GRUB can allocate pages
+      from smaller regions.  */
 -- 
-2.25.1
+2.30.0
 
--- 
-Kees Cook
 
