@@ -1,59 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l1ouO-0004lg-2J
-	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2021 06:10:48 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43376)
+	id 1l1qiK-0001ew-M9
+	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2021 08:06:31 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45608)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <reagentoo@gmail.com>)
- id 1l1ouJ-0004lT-4n
- for grub-devel@gnu.org; Tue, 19 Jan 2021 06:10:44 -0500
-Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e]:36662)
+ (Exim 4.90_1) (envelope-from <petr.vorel@gmail.com>)
+ id 1l1qiF-0001dA-0K
+ for grub-devel@gnu.org; Tue, 19 Jan 2021 08:06:23 -0500
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435]:39651)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <reagentoo@gmail.com>)
- id 1l1ouF-0004uZ-7z
- for grub-devel@gnu.org; Tue, 19 Jan 2021 06:10:42 -0500
-Received: by mail-ed1-x52e.google.com with SMTP id b2so20996606edm.3
- for <grub-devel@gnu.org>; Tue, 19 Jan 2021 03:10:37 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <petr.vorel@gmail.com>)
+ id 1l1qiC-0006X3-9J
+ for grub-devel@gnu.org; Tue, 19 Jan 2021 08:06:22 -0500
+Received: by mail-wr1-x435.google.com with SMTP id c5so19657571wrp.6
+ for <grub-devel@gnu.org>; Tue, 19 Jan 2021 05:06:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc:content-transfer-encoding;
- bh=w0u3Mue3b4h/mbfIYBFvInHqpll7E9+442JJsNbBn7c=;
- b=e3d3Dh69ErhWfx14Yg54C5wgq5N7tG8T4C5zu187uMyH7IebjdmTuARB0PlyVf5PRu
- PQKs/qjIASd4y7t9bDDlVdREYNrGizxQnb7eINFPF4dPVa6z9drYn+nFtEjSmbnPbGz5
- fG5/TnapNIjon7hqg0I1ZdqCPFVLjcg1PB5TnPOlXAOMOHt0IG3EAue1Dij8SXOMDGkY
- kTZIgsdSlApvvVVZe3G6B4RsPkJ8dfGbwAHtINvEQNPeXaFlrxxQf1Fe2Z6x7X72GCqC
- DxyYsAC+T0RJEuk3TrhZaxCcVKitzW3f9Sgz9Gqb94//xPNsjwbAnFfEMmCesYlYVg4s
- 4f5A==
+ h=date:from:to:cc:subject:message-id:reply-to:references:mime-version
+ :content-disposition:content-transfer-encoding:in-reply-to;
+ bh=6ajP5pGkdwG6XucYPQDYFU500GzXeQov12ohuSHclos=;
+ b=HfLXQkKqgDa2jVuMmd94DO0q/hzdlqKzbuTPUm1k5FcYFqcBIryopqG7+RLh77TFVP
+ ov8EoKIbL1lsmNYaTZ+b2HQ13+BV+3DSORoAd085VqPCP1792Vx9g6Tgqf+OGBq+EX0q
+ Ow3pvQL0p6x5aKGWhTu9T+V9VM15Q0Z3Li+JTxRiVjWardahDx62heO2qv1AMvxft4yh
+ mPX/sY5wK0XAqYfhLcQB4Bj1gNfXv4Bijf7vDT11MQN3d6zsQYdTRtrur6EVrrvRqyJ0
+ 12VaYwuYwnIzNvmjBlc4gVxjRgxN/QI5XDsPHcAbLVBQUtzzWA20LnwDjmkzOW/i793k
+ APwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc:content-transfer-encoding;
- bh=w0u3Mue3b4h/mbfIYBFvInHqpll7E9+442JJsNbBn7c=;
- b=pNdnfjuguk4dSvx2zWZPmv2z0eQ3sLYBBa33IHZ6ZmPgoUw956GT8Ru2wOf8x2p88U
- hhNEihI2+K7HOHWZHXMKnaFRYxvxn4ouWO4e5/0jAsLh3PRbe6PYxZzKYygAwHJ7mePH
- yXwEyziPT4Ocyr3XWy1Q6xZLq8n45NyLOlx8A54OoC1QZaWwcHzZnvyWQrXAh/tXPtlq
- GWPMZwaQMfQTPtIIqkFwRjgPHgePDjflB2uYhHeNTfGQYAt9ViuNapqYCYWBLS76hlHj
- dbM3X/py3yP2LndKy4WXZbCu9H+G7PfdxMfw94a3bmsvlFYOFfcEpkXpJMckA8k6bWBH
- 2y7w==
-X-Gm-Message-State: AOAM5330xtpKAuCT/NNk9+TdVPUPdC/lS6fo+bB4BR90TnkeImRGopyc
- xkt702IbgXYOthnXoBqgMgXd0ZM1Xdm3GmULoQuhFeWQHpU=
-X-Google-Smtp-Source: ABdhPJy5kIoRbZiHQ1eBAfr+Tq8IhvUR1vZ8/6HExuRSxwW1hmVNra/5hf8uVV+wU6PmYTtrDHueDNSgXXnkcjpkUEo=
-X-Received: by 2002:a05:6402:2289:: with SMTP id
- cw9mr2922030edb.319.1611054635968; 
- Tue, 19 Jan 2021 03:10:35 -0800 (PST)
-MIME-Version: 1.0
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:reply-to
+ :references:mime-version:content-disposition
+ :content-transfer-encoding:in-reply-to;
+ bh=6ajP5pGkdwG6XucYPQDYFU500GzXeQov12ohuSHclos=;
+ b=LkZd8G0mmkTNgZUu7Ow5GSFbrCHifNK8zYoOHSkH3eOjyKyRcPYaZeO/pufSUJeOzA
+ GvNmypOO3L74LW5Fmtbg8f440HuDDzNDApo+b78l6X100m3+In9d2puctLZty9/rMOFh
+ 9WkB2kEeDKi5H7wm2iimupjUkceh1mgxHFKHJ6tPnwOL5L1s5JrwgEtqcqClLBJiDfqi
+ NRQ/dwc+Gzlxl/roeAD62DEus+1AwXd7ZjL1OgA6j65xM5+jQN36pViiMuFNEGBH5JIA
+ zv/qD73yChPe+odjHGYcZw1a7gvyNPe6KG6ueBmBF5sQ4lDlZPvIVXkS8yfZDlnNpJLt
+ oxkw==
+X-Gm-Message-State: AOAM533FfHdWipP5pzqTXuqdAVa7obKAS/y1ykpKfhTLtLtrvPUZUn9u
+ KZcaDOyGmScEJcq5IKD3nGA=
+X-Google-Smtp-Source: ABdhPJyso6hSygHbcoEd9DljV+6rRv2QYwuRE+mUBwGuPufbWYWbCyhCYC70O4/FpURlIPeot/ahRA==
+X-Received: by 2002:adf:e4ca:: with SMTP id v10mr4402089wrm.260.1611061578703; 
+ Tue, 19 Jan 2021 05:06:18 -0800 (PST)
+Received: from pevik ([62.201.25.198])
+ by smtp.gmail.com with ESMTPSA id g184sm4565654wma.16.2021.01.19.05.06.17
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 19 Jan 2021 05:06:17 -0800 (PST)
+Date: Tue, 19 Jan 2021 14:06:15 +0100
+From: Petr Vorel <petr.vorel@gmail.com>
+To: Dmitry <reagentoo@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Patrick Steinhardt <ps@pks.im>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v3 3/5] argon2: Import Argon2 from cryptsetup
+Message-ID: <YAbZR7Qvia/MAuVE@pevik>
+Reply-To: Petr Vorel <petr.vorel@gmail.com>
 References: <eadc4bcd89070ec5468a9224bbf5fdb708d3d269.1583866610.git.ps@pks.im>
  <20210119000758.GA178434@pevik>
-In-Reply-To: <20210119000758.GA178434@pevik>
-From: Dmitry <reagentoo@gmail.com>
-Date: Tue, 19 Jan 2021 14:10:35 +0300
-Message-ID: <CABqXoSd6joYErmLK8XPe5pt4Y_CNyFdtBdaLR8UNOfkRsGMPKg@mail.gmail.com>
-Subject: Re: [PATCH v3 3/5] argon2: Import Argon2 from cryptsetup
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Patrick Steinhardt <ps@pks.im>, petr.vorel@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::52e;
- envelope-from=reagentoo@gmail.com; helo=mail-ed1-x52e.google.com
+ <CABqXoSd6joYErmLK8XPe5pt4Y_CNyFdtBdaLR8UNOfkRsGMPKg@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CABqXoSd6joYErmLK8XPe5pt4Y_CNyFdtBdaLR8UNOfkRsGMPKg@mail.gmail.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::435;
+ envelope-from=petr.vorel@gmail.com; helo=mail-wr1-x435.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -73,66 +81,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jan 2021 11:10:45 -0000
+X-List-Received-Date: Tue, 19 Jan 2021 13:06:24 -0000
 
-Please try to build only for the "efi-64" platform. (not "pc")
+Hi,
 
-Dmitry
+> Please try to build only for the "efi-64" platform. (not "pc")
+right, I'll test it, but we need to support also legacy bios.
 
-=D0=B2=D1=82, 19 =D1=8F=D0=BD=D0=B2. 2021 =D0=B3. =D0=B2 03:08, Petr Vorel =
-<petr.vorel@gmail.com>:
->
-> Hi Patrick,
->
-> I know that this patchset needs some changes and is not planned to be inc=
-luded
-> in 2.06. But anyway, testing it I found:
->
-> ...
-> > +++ b/grub-core/lib/argon2/core.c
-> > +/* for explicit_bzero() on glibc */
-> > +#define _DEFAULT_SOURCE
-> ...
-> > +#if defined(__OpenBSD__)
-> > +#define HAVE_EXPLICIT_BZERO 1
-> > +#elif defined(__GLIBC__) && defined(__GLIBC_PREREQ)
-> > +#if __GLIBC_PREREQ(2,25)
-> > +#define HAVE_EXPLICIT_BZERO 1
-> > +#endif
-> Does this work? I get:
->
->     grub-core/lib/argon2/core.c: In function =E2=80=98secure_wipe_memory=
-=E2=80=99:
->     grub-core/lib/argon2/core.c:135:5: error: implicit declaration of fun=
-ction =E2=80=98explicit_bzero=E2=80=99 [-Werror=3Dimplicit-function-declara=
-tion]
->       135 |     explicit_bzero(v, n);
->
-> Including <string.h> isn't obviously a good idea.
-> What's wrong? I have to miss something obvious.
->
-> > +#endif
->
-> If I remove HAVE_EXPLICIT_BZERO definition, I get errors when generating
-> moddep.lst:
->
-> make[3]: Entering directory '/home/pevik/install/src/grub.git/grub-core'
-> cat syminfo.lst | sort | gawk -f ./genmoddep.awk > moddep.lst || (rm -f m=
-oddep.lst; exit 1)
-> __moddi3 in argon2 is not defined
-> __umoddi3 in argon2 is not defined
->
-> My config-util.h does not have HAVE___MODDI3 and HAVE___UMODDI3.
-> What's wrong?
->
-> I'm compiling on recent distro.
-> Thanks for any hint.
->
-> Kind regards,
-> Petr
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+BTW as Argon2 is the default PBKDF algorithm in current cryptsetup, Debian
+installer (and probably other distros' installers) uses it and it has to be
+converted after installation with Live CD / connecting HDD on different machine.
+
+Therefore postponing Argon2 to another release means users will have it in 2+
+years after 2.06 release (unless distros backport it).
+
+Kind regards,
+Petr
+
+> Dmitry
+
+> вт, 19 янв. 2021 г. в 03:08, Petr Vorel <petr.vorel@gmail.com>:
+
+> > Hi Patrick,
+
+> > I know that this patchset needs some changes and is not planned to be included
+> > in 2.06. But anyway, testing it I found:
+
+> > ...
+> > > +++ b/grub-core/lib/argon2/core.c
+> > > +/* for explicit_bzero() on glibc */
+> > > +#define _DEFAULT_SOURCE
+> > ...
+> > > +#if defined(__OpenBSD__)
+> > > +#define HAVE_EXPLICIT_BZERO 1
+> > > +#elif defined(__GLIBC__) && defined(__GLIBC_PREREQ)
+> > > +#if __GLIBC_PREREQ(2,25)
+> > > +#define HAVE_EXPLICIT_BZERO 1
+> > > +#endif
+> > Does this work? I get:
+
+> >     grub-core/lib/argon2/core.c: In function ‘secure_wipe_memory’:
+> >     grub-core/lib/argon2/core.c:135:5: error: implicit declaration of function ‘explicit_bzero’ [-Werror=implicit-function-declaration]
+> >       135 |     explicit_bzero(v, n);
+
+> > Including <string.h> isn't obviously a good idea.
+> > What's wrong? I have to miss something obvious.
+
+> > > +#endif
+
+> > If I remove HAVE_EXPLICIT_BZERO definition, I get errors when generating
+> > moddep.lst:
+
+> > make[3]: Entering directory '/home/pevik/install/src/grub.git/grub-core'
+> > cat syminfo.lst | sort | gawk -f ./genmoddep.awk > moddep.lst || (rm -f moddep.lst; exit 1)
+> > __moddi3 in argon2 is not defined
+> > __umoddi3 in argon2 is not defined
+
+> > My config-util.h does not have HAVE___MODDI3 and HAVE___UMODDI3.
+> > What's wrong?
+
+> > I'm compiling on recent distro.
+> > Thanks for any hint.
+
+> > Kind regards,
+> > Petr
 
