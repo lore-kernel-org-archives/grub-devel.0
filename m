@@ -1,143 +1,105 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l2bHT-0003qE-BR
-	for mharc-grub-devel@gnu.org; Thu, 21 Jan 2021 09:49:51 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42252)
+	id 1l2eMk-00074E-Bc
+	for mharc-grub-devel@gnu.org; Thu, 21 Jan 2021 13:07:30 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40752)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1l2bHS-0003or-D3
- for grub-devel@gnu.org; Thu, 21 Jan 2021 09:49:50 -0500
-Received: from aserp2130.oracle.com ([141.146.126.79]:51936)
+ (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
+ id 1l2eMi-00072o-0y
+ for grub-devel@gnu.org; Thu, 21 Jan 2021 13:07:28 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:38614)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1l2bHL-0006F1-Vj
- for grub-devel@gnu.org; Thu, 21 Jan 2021 09:49:49 -0500
-Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
- by aserp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 10LEirnc077786;
- Thu, 21 Jan 2021 14:49:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2020-01-29;
- bh=+ZoUnFnab2DRforSV2I7iod1W48QPftPgWkRqB732r4=;
- b=EoX8bjiUQbnVqksZxcD8JqoLmXw9/lxNog3QEvkIG7HCBvJHUHFUbrj9XwRg/YVHbOx/
- gv5og6Ic4w0HXIg33bwVEvVVtNeLA6ihzO71QH6w4NzAm1mDIp7XKur239Kg/bsnnYys
- 4MHEV0clavbqlgo3xzJKLvhmAnFbTwoCuAa0pgtwD9YubU6i65toAK3hEsmqP8htpDL8
- 9dQEwkMLH7rvwONOKYd+BYo4wpTGR9FHxKKUMZGMePwhSImy0V2/8vLiq3iOf4J107Yx
- twCLwfWe+iId0pbkscJnpdAW3mPIaMVRiZqilkcJ8juxENuXJabf8S2PtHIPEHSfU3J0 ag== 
-Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
- by aserp2130.oracle.com with ESMTP id 3668qrfp3j-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 21 Jan 2021 14:49:37 +0000
-Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
- by userp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 10LEjkxU071393;
- Thu, 21 Jan 2021 14:49:36 GMT
-Received: from nam04-dm6-obe.outbound.protection.outlook.com
- (mail-dm6nam08lp2044.outbound.protection.outlook.com [104.47.73.44])
- by userp3030.oracle.com with ESMTP id 3668rf2sdh-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 21 Jan 2021 14:49:36 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=n5wEMCqh1oPfveVu5PnD0EfqdRmDJUsV/w/gOD3rfe2gtH9tvfZPtrIDvkt2bsAmtPanbsFuBBX/uPjUJIBtYffe4/DdhdaQ307ZtXGLiGXQLMmqfupVBMpJQfBE4jD0wSzfEDGIPRZ9RLR8fv86Wsdrj36mZT0r3hQQWtWx7hFQIPJUY1KngmrtLT2c3EbzoyjtR/QwC5pdVg5306/sC4EVkxgbZQZqYELAMc/DlfwL1unpIVV5h/SnTpCJ8gdpUasMVBkQLtixsnESZIT/p6mxBtU3UnVn9vYw7mUl8eIaoYT+Bkf0v40U+jrMk8DiqwMPgfYw1z4foUBM+RfGFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+ZoUnFnab2DRforSV2I7iod1W48QPftPgWkRqB732r4=;
- b=GvT07JOsBWasefS9zHzIqc2Jf8pDcqpP7mAxFME0nopF2dFMrMaLNNyj8/OmZklQcsUlVQuKk0iz/NDd5am8hExmucq7W4ksVjO8Lb3kkwCQunqb2RU2EGss5dDZ4fppEK2gVSAkGVi4xKuCexNmKudqV9fMY64Bhnhvm8/gMRfo0xbMKXtV3VobAyQp1dc7RQS994u/gFIEfMbhCWL7UcScgvdrdUY4ApdEMW4t53MuHJ69WAjxj31uSYX72dkyZnoB9QzSXHv6ZGFdCcU+ZLWx9KPEloMxuiJT090UMgr08BxcTXTo3HOx9thLaEUhcVXXBAybRtdP978iL3NoCw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+ZoUnFnab2DRforSV2I7iod1W48QPftPgWkRqB732r4=;
- b=Bl5Hj5yiCx+SKtlybbgDkxxqqSlEKrbf3mFEdAtrR/Y02fqC8sDbq/ZmGuyJX/P2WS7tgSx9P5mkRnovd8G4kDtMPDiHe8wJK+mPsHOVMMD+ob5w+nfee54Slt4Zamf8o7txW+2v4qAqSlFt56oROBH8bkvCLe2xOz0PlXkumcM=
-Authentication-Results: gmail.com; dkim=none (message not signed)
- header.d=none;gmail.com; dmarc=none action=none header.from=oracle.com;
-Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
- (2603:10b6:405:2e::38) by BN6PR1001MB2084.namprd10.prod.outlook.com
- (2603:10b6:405:2d::25) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3763.9; Thu, 21 Jan
- 2021 14:49:34 +0000
-Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
- ([fe80::cd38:2bd0:a5a8:64f2]) by BN6PR1001MB2228.namprd10.prod.outlook.com
- ([fe80::cd38:2bd0:a5a8:64f2%6]) with mapi id 15.20.3742.012; Thu, 21 Jan 2021
- 14:49:34 +0000
-Date: Thu, 21 Jan 2021 15:49:27 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Petr Vorel <petr.vorel@gmail.com>
-Cc: Patrick Steinhardt <ps@pks.im>, Dmitry <reagentoo@gmail.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Subject: IS: GRUB release cycle: WAS: Re: [PATCH v3 3/5] argon2: Import
- Argon2 from cryptsetup
-Message-ID: <20210121144927.4jleinwnstmevcpk@tomti.i.net-space.pl>
-References: <eadc4bcd89070ec5468a9224bbf5fdb708d3d269.1583866610.git.ps@pks.im>
- <20210119000758.GA178434@pevik>
- <CABqXoSd6joYErmLK8XPe5pt4Y_CNyFdtBdaLR8UNOfkRsGMPKg@mail.gmail.com>
- <YAbZR7Qvia/MAuVE@pevik> <YActD8jHwAHsCxcI@tanuki>
- <20210119193103.GA44793@pevik>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210119193103.GA44793@pevik>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Originating-IP: [84.10.22.86]
-X-ClientProxiedBy: AS8PR04CA0201.eurprd04.prod.outlook.com
- (2603:10a6:20b:2f3::26) To BN6PR1001MB2228.namprd10.prod.outlook.com
- (2603:10b6:405:2e::38)
+ (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
+ id 1l2eMg-0004NT-7N
+ for grub-devel@gnu.org; Thu, 21 Jan 2021 13:07:27 -0500
+Received: from pps.filterd (m0098417.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
+ 10LI2i9O163749; Thu, 21 Jan 2021 13:07:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=message-id : subject :
+ from : reply-to : to : cc : date : in-reply-to : references : content-type
+ : mime-version : content-transfer-encoding; s=pp1;
+ bh=Gm7vf75rjI6hmyW85cWQLLe0EwlNfxesYaLFsqirE6k=;
+ b=KXTpVvGv1AlWE2cYVkALYJkAW5xEInyvmSvdByzZip1snXTudEdbjX8LDRlQzGS/eIwc
+ OoLMy60OraNemn3g34TMqftABUOpymHq0mYnbwf7MYh1YzcM+NXjkZJ9zHaELu2Zxjb7
+ UcZT2gIsBIEuLzwJosjmJ46un9axv2dMHQql3t0dDRg6UqwhUlI2ubjRNXJ4RFs5VPFZ
+ LGvpgeWoU5fIhOmSLuonQpRlVpzfcZ6tkfzy+/Me3kS9SGB/434WrCVKrz2+0L2Pd7GJ
+ HTxnpL+LSVXCAlw0/vpBUwYaiYO9E7FZ/3PRPFSyo0ScqjPYPN5aW8/NEWArrsfJjWst Tg== 
+Received: from pps.reinject (localhost [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 367e1b98s4-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 21 Jan 2021 13:07:20 -0500
+Received: from m0098417.ppops.net (m0098417.ppops.net [127.0.0.1])
+ by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 10LI2vPj164846;
+ Thu, 21 Jan 2021 13:07:16 -0500
+Received: from ppma01dal.us.ibm.com (83.d6.3fa9.ip4.static.sl-reverse.com
+ [169.63.214.131])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 367e1b98fs-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 21 Jan 2021 13:07:15 -0500
+Received: from pps.filterd (ppma01dal.us.ibm.com [127.0.0.1])
+ by ppma01dal.us.ibm.com (8.16.0.42/8.16.0.42) with SMTP id 10LI6X5Q001390;
+ Thu, 21 Jan 2021 18:07:02 GMT
+Received: from b03cxnp07027.gho.boulder.ibm.com
+ (b03cxnp07027.gho.boulder.ibm.com [9.17.130.14])
+ by ppma01dal.us.ibm.com with ESMTP id 3668nw9dy6-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 21 Jan 2021 18:07:02 +0000
+Received: from b03ledav004.gho.boulder.ibm.com
+ (b03ledav004.gho.boulder.ibm.com [9.17.130.235])
+ by b03cxnp07027.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 10LI6wow8585538
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 21 Jan 2021 18:06:58 GMT
+Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id C4D297805E;
+ Thu, 21 Jan 2021 18:06:58 +0000 (GMT)
+Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 4C1FA7805C;
+ Thu, 21 Jan 2021 18:06:56 +0000 (GMT)
+Received: from jarvis.int.hansenpartnership.com (unknown [9.85.161.248])
+ by b03ledav004.gho.boulder.ibm.com (Postfix) with ESMTP;
+ Thu, 21 Jan 2021 18:06:56 +0000 (GMT)
+Message-ID: <03b43b6af0580028f185265eae3795cbe28ddd99.camel@linux.ibm.com>
+Subject: Re: [PATCH v3 1/3] cryptodisk: make the password getter and
+ additional argument to recover_key
+From: James Bottomley <jejb@linux.ibm.com>
+Reply-To: jejb@linux.ibm.com
+To: development@efficientek.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, thomas.lendacky@amd.com, 
+ ashish.kalra@amd.com, brijesh.singh@amd.com, david.kaplan@amd.com,
+ jon.grimm@amd.com, tobin@ibm.com, frankeh@us.ibm.com,
+ "Dr . David Alan Gilbert" <dgilbert@redhat.com>,
+ dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com
+Date: Thu, 21 Jan 2021 10:06:55 -0800
+In-Reply-To: <20210105140328.2ff45249@crass-HP-ZBook-15-G2>
+References: <20201231173618.20751-1-jejb@linux.ibm.com>
+ <20201231173618.20751-2-jejb@linux.ibm.com>
+ <20210102194348.5b0fa62f@crass-HP-ZBook-15-G2>
+ <2eb69a4bab0ce70879b7bcf4535f04f00e596226.camel@linux.ibm.com>
+ <20210105140328.2ff45249@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.34.4 
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from tomti.i.net-space.pl (84.10.22.86) by
- AS8PR04CA0201.eurprd04.prod.outlook.com (2603:10a6:20b:2f3::26) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3784.11 via Frontend
- Transport; Thu, 21 Jan 2021 14:49:33 +0000
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 14fb1ce3-9879-424b-cd14-08d8be1bc461
-X-MS-TrafficTypeDiagnostic: BN6PR1001MB2084:
-X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <BN6PR1001MB208463D643FB08200A3675B8E3A10@BN6PR1001MB2084.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:10000;
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 35irvf3ZQeSNTtDojoAqgPV1Ikp1iDcxuBg8PI5uE24u09rBjlhbAiAEuz9F5hMiEbtRYxtRF5nFQN1tpNo8eeC/ig/Ula6ppGDTJTiGeS1+3JLW+7DUwWnfLD/Qx6E/6C+meB6ycwuTaI+lP6icYo06OboB2mInNNXYESTfMR8sLQ1W/82LtIqGezUSj7JEIZzA+krVpbjywTHy9WNAsGsLj45/Uq10VBAeqcIxLSyY+t0b5gNjO5mmkInBCTI0YSua6aauRainQgLSmRSA9SZry2xzkbrHmUwkebOLKGB4xktauP/Yga1+o/6UaCW5uJhvROjilbqXwyjd7BPaYpxuQOWybPHi/fOG3W7yDcROoPO2lwZncREh1PP5IA9aIk9tytytw9k8OIy5ao2/X3TU2Ihtsu5CNwOx7sM6S6Mte8gIebDolJ0Hye2V6Qaxy1GESNttOXcXMoHRZNQmlPk03kAV6JRH5FqUE0psewJwjZwIsNv7uHm9oLVRjpFXSAZFWVOgXXFb+sLw18vw1w==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(396003)(376002)(136003)(39860400002)(346002)(366004)(478600001)(4326008)(55016002)(6666004)(9686003)(5660300002)(86362001)(1076003)(8936002)(6506007)(66556008)(186003)(26005)(316002)(44832011)(66476007)(66946007)(956004)(16526019)(7696005)(6916009)(54906003)(8676002)(52116002)(2906002);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: L0TFKSchcPtawm6ZwGGtgp5/XdsXvIIFMZzlAbM0v3ynaYvBR9owA7pWaMqDzS7nkgIQTPRNdyEDoB5fATcfJnSDNixvxpuU+ZMqklL0q+WnZlGq+d02taFh/FjJsJHQt74EOZ3TLt30Rcg2O6Y2SuE/O5j9xx+Arqlh4t1bWDZekGp8Tr7HB4u1FPJpcitFbjv2J+uoyQ4C/w5t2jGIkMgJcQwxTUE2YvDj+rBkjcIG+A7yIAoKMa2mULEmJbPFjxyX0o+vCYJau8+hGEQbRZMk9NSPLIGa3lpKNfvL90Jgz9i8PnunpHFNsg/aWi2ZttLRNYRdMFDuFmcoFe6NJZngzys1BZvx3HUAyJ42D4q+BfoY2SAV6CoJ7thsLLsSgqQtWBPVjlRqFRcofgRucRvv2utC7N1a8mo8gwwAQg8pzDyBLogc9cCDAYHXbqGe+7bB2NtE3BL/Gx3uMFWfH9R+1IFilBK7Yvdrcbnh+3zeTD2aYo8Bhw2blO5GeQaAZ/kFbfvZIH68A2i54cGKAUcAYoo52Hmg2wcsacKOSRAiHUHxwTza596NDJoWB2Z4QCizbrl1fUH6VZLnIMMS2Yiz+vsFYIEnjysp+7INnuCnhtjGqXrv/LH+KDN+fMzAchl7ZaLB95HEVy5G+r2JGBVRoD1astwk5S3nkjiwbr37Ch4hNfbOBVQhIaiCaW9mHivoCmyMTyzl+1LwgEvZToZo/x7vCgx8gpL0Si39nyw=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 14fb1ce3-9879-424b-cd14-08d8be1bc461
-X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Jan 2021 14:49:34.2989 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Is0iT8FrdOVZRrCMfKyyJ4ICYQh2mGjdiHxZjxW1VfWofaCnFLT4qReBETYCgmm7Koja67Cmarar8jCZfjIE3w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN6PR1001MB2084
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9870
- signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
- mlxscore=0 spamscore=0
- suspectscore=0 phishscore=0 adultscore=0 mlxlogscore=999 bulkscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
- definitions=main-2101210083
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9870
- signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- mlxscore=0
- suspectscore=0 lowpriorityscore=0 bulkscore=0 adultscore=0 spamscore=0
- phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0
- clxscore=1011 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2009150000 definitions=main-2101210083
-Received-SPF: pass client-ip=141.146.126.79;
- envelope-from=daniel.kiper@oracle.com; helo=aserp2130.oracle.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.343, 18.0.737
+ definitions=2021-01-21_09:2021-01-21,
+ 2021-01-21 signatures=0
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015
+ lowpriorityscore=0 suspectscore=0 adultscore=0 mlxscore=0 bulkscore=0
+ phishscore=0 mlxlogscore=999 impostorscore=0 priorityscore=1501
+ spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2009150000 definitions=main-2101210091
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=jejb@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -150,50 +112,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Jan 2021 14:49:50 -0000
+X-List-Received-Date: Thu, 21 Jan 2021 18:07:28 -0000
 
-On Tue, Jan 19, 2021 at 08:31:03PM +0100, Petr Vorel wrote:
-> Hi Patrick,
->
-> > On Tue, Jan 19, 2021 at 02:06:15PM +0100, Petr Vorel wrote:
-> > > Hi,
->
-> > > > Please try to build only for the "efi-64" platform. (not "pc")
-> > > right, I'll test it, but we need to support also legacy bios.
->
-> > I wasn't aware it wouldn't build on the "pc" platform, but I never even
-> > tried in the first place. The patch series definitely needs more
-> > polishing anyway, but thanks for making me aware.
-> Thanks!
-> One more note: "Argon2 not supported" is not shown, instead there is
-> "Invalid encryption" printed later in luks2_recover_key().
-> It was trivial to modify sources to find it, but that will not be user friendly
-> for users which will run grub2 from distro package.
->
-> > > BTW as Argon2 is the default PBKDF algorithm in current cryptsetup, Debian
-> > > installer (and probably other distros' installers) uses it and it has to be
-> > > converted after installation with Live CD / connecting HDD on different machine.
->
-> > > Therefore postponing Argon2 to another release means users will have it in 2+
-> > > years after 2.06 release (unless distros backport it).
->
-> > That cannot be helped, unfortunately. The current release has been
-> > taking far too long already, and delaying it even further will
-> > completely bar anybody from using LUKS2 with GRUB in the first place.
-> Sure, understand.
->
-> > I don't really know about the release cycle, but personally I wouldn't
-> > mind to accelerate it. That's only my two cents though as somebody who
-> > hasn't been involved in the project that deeply.
-> +1 (that would allow to greatly reduce number of patches in distros, but
-> understand the lack of maintainers time).
+On Tue, 2021-01-05 at 14:03 -0600, Glenn Washburn wrote:
+> On Mon, 04 Jan 2021 22:48:49 -0800
+> James Bottomley <jejb@linux.ibm.com> wrote:
+> 
+> > On Sat, 2021-01-02 at 19:45 -0600, Glenn Washburn wrote:
+> > > James,
+> > > 
+> > > I like the improvements here. However, I've been thinking more
+> > > about this and other improvements that deal with passing
+> > > parameters to modules used by cryptomount. I have some ideas that
+> > > I've not had the time to fully investigate or code up proof of
+> > > concepts. One idea is that we shouldn't be changing the function
+> > > declaration of recover key, that is to say adding new parameters.
+> > > Instead we should be adding the parameters to grub_cryptodisk_t
+> > > and setting them in grub_cryptodisk_scan_device_real. This would
+> > > satisfy needs of this patch series as well as the key file,
+> > > detached header, sending password as cryptomount arg, and master
+> > > key features without cluttering the function signature.
+> > 
+> > Keeping large amounts of shared state between caller and callee can
+> > be a debugger's nightmare.  In this case the only consumer of the
+> > password callback is the recover function, so it seems appropriate
+> > it should be an argument to that function.
+> 
+> Please see my recently submitted RFC patch for a more concrete idea
+> of exactly what I'm suggesting. I don't see the concern about shared
+> state as being applicable in this case, even though your point is
+> valid in other situations.
 
-I hope we will be able to release 2.06 in 2-3 months. Now I am looking
-at cutting rc1 shortly. Expect it in the following weeks.
+Well, I've seen the patch, but it doesn't seem to address the root of
+the problem of where the password data might be used: if the password
+data is used by more than one function then it should likely be part of
+the shared data; if it's only used by a single function it makes more
+sense as an argument.  I think you need to flesh your RFC out further
+to make that determination.
 
-Definitely I do not want to make current release cycle a norm. I am
-going to work on improving it after 2.06 release. I think we will be
-targeting something between 6-12 months.
+On what is passed, we do have a question about whether it's data or a
+functional callback.  I do tend to prefer callbacks in situations like
+this because they solve the lifetime issues (secrets should have well
+defined lifetimes to make sure there's a limited window for leaking
+them).  A simple data pointer doesn't necessarily do this.
 
-Daniel
+So I think the important question is functional callback or data and
+where it's passed is simply a more minor detail the solution to which
+will become apparent in the use cases and which it's not hugely
+important to get right in the first instance.
+
+James
+
+> > > So, I don't think this is the right approach.
+> > 
+> > The thing this patch demonstrates is that altering the function
+> > signatures is fairly easy, so it would be a simple patch to alter
+> > them again if the password callback were decided to be an essential
+> > component of the cryptodisk device ... but it should really driven
+> > the need which isn't apparent yet.
+> 
+> By easy, I take you to mean there aren't a lot of places needing to
+> be modified because of the change in signature, and in that sense its
+> easy, which is good. But its also unnecessary. I'm not sure if you've
+> looked at the struct grub_cryptodisk yet, but its already pretty
+> cluttered. So I can see why you might not want to add more. However,
+> I think my solution (again see RFC patch) is the cleaner, more
+> scalable solution.
+
+
+
 
