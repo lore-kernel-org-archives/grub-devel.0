@@ -1,44 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l2wJk-0005u5-Nv
-	for mharc-grub-devel@gnu.org; Fri, 22 Jan 2021 08:17:36 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58760)
+	id 1l2ypX-0000Jz-Pk
+	for mharc-grub-devel@gnu.org; Fri, 22 Jan 2021 10:58:35 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45034)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <andrea.monaco@autistici.org>)
- id 1l2wJi-0005r3-PO
- for grub-devel@gnu.org; Fri, 22 Jan 2021 08:17:34 -0500
-Received: from confino.investici.org ([2a00:c38:11e:ffff::a020]:49103)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1l2ypW-0000Jt-Ad
+ for grub-devel@gnu.org; Fri, 22 Jan 2021 10:58:34 -0500
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:48705 helo=mx1.molgen.mpg.de)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <andrea.monaco@autistici.org>)
- id 1l2wJf-0007js-Ul
- for grub-devel@gnu.org; Fri, 22 Jan 2021 08:17:34 -0500
-Received: from mx1.investici.org (unknown [127.0.0.1])
- by confino.investici.org (Postfix) with ESMTP id 4DMfth5FMdz12r8
- for <grub-devel@gnu.org>; Fri, 22 Jan 2021 13:17:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=autistici.org;
- s=stigmate; t=1611321436;
- bh=x9gSWJGA5IhysHkAdxsHxAOWvUMj5FaoAjaV04SnJy8=;
- h=From:To:Subject:Date:From;
- b=Z4mZRN+afo7F9mSCNTPuzXgU/GsmBEFW1+9RrdDnQk3+u/C4l70CF9Z7dwe/X0ZFN
- mir09DW7gzEMhiB43+RXqTzS3OV71VYT122QIYjZ25M8solZ3a1qo1qw53WpJguJoa
- 8VVqQJ2LhQIbwUvWTOVMDlEgg5V5cWP6tgBxP9v8=
-Received: from [212.103.72.250] (mx1.investici.org [212.103.72.250])
- (Authenticated sender: andrea.monaco@autistici.org) by localhost (Postfix)
- with ESMTPSA id 4DMfth4YLqz12qV
- for <grub-devel@gnu.org>; Fri, 22 Jan 2021 13:17:16 +0000 (UTC)
-From: "Andrea G. Monaco" <andrea.monaco@autistici.org>
-To: grub-devel@gnu.org
-Subject: mbdump utility to dump multiboot header
-Date: Fri, 22 Jan 2021 14:17:15 +0100
-Message-ID: <87mtx15cx0.fsf@autistici.org>
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1l2ypU-0005S4-F4
+ for grub-devel@gnu.org; Fri, 22 Jan 2021 10:58:34 -0500
+Received: from [192.168.0.6] (ip5f5aed2b.dynamic.kabel-deutschland.de
+ [95.90.237.43])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 8F96020645D60;
+ Fri, 22 Jan 2021 16:58:27 +0100 (CET)
+Subject: Re: [RFC] efi spi flash support - where to place
+To: Michael Lawnick <ml.lawnick@gmx.de>
+References: <2d4eb2cf-bdef-930e-f87a-689c16127390@gmx.de>
+ <280c9985-2be9-df27-c58c-e1d32fe82f0e@molgen.mpg.de>
+ <041f9948-dfeb-459a-deb6-f0fcc27d4811@gmx.de>
+Cc: grub-devel@gnu.org
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Message-ID: <cab0e912-e919-094a-8aef-7fa5222589ef@molgen.mpg.de>
+Date: Fri, 22 Jan 2021 16:58:27 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.6.1
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2a00:c38:11e:ffff::a020;
- envelope-from=andrea.monaco@autistici.org; helo=confino.investici.org
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+In-Reply-To: <041f9948-dfeb-459a-deb6-f0fcc27d4811@gmx.de>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
+ helo=mx1.molgen.mpg.de
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.221,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -52,27 +53,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Jan 2021 13:17:35 -0000
+X-List-Received-Date: Fri, 22 Jan 2021 15:58:34 -0000
+
+Dear Michael,
 
 
-Hello everyone,
+Am 22.01.21 um 10:42 schrieb Michael Lawnick:
+> Am 22.01.2021 um 07:51 schrieb Paul Menzel:
+>> Am 19.01.21 um 11:38 schrieb Michael Lawnick:
+>>> Q: where to place the efi driver, where to place the command line 
+>>> handler.
+>>>
+>>> Currently I'd say
+>>> - create grub-core/flash/efispinor.c for the driver
+>>
+>> I guess, that would be fine, but I found,
+>> `grub-core/bus/spi/rk3288_spi.c`, so I suggest to place it there.
+> 
+> I'll check for a move before sending the patch set.
+> Version to patch against is 6213184b26689fa2e3db297b54cf4eb1713bcad1 ,
+> right?
+
+Sounds right – whatever is at the top in master. I don’t expect 
+conflicts, these are new files.
+
+>>> - create grub-core/commands/efi/efispinor.c for the command line tool.
+>>
+>> Can you please elaborate on the usage? Couldn’t it be some generic tool,
+>> and it doesn’t matter, what interface in the background?
+> 
+> efispinor.c contains commands 'spinor init|read|write|erase'. i.e.
+> commands to work with flash through efi.
+
+But the command is generic, isn’t it? Shouldn’t that go into 
+`grub-core/commands/flash/spinor.c` at least?
+
+> Adding a SPI bus driver like rk3288_spi.c into this implies an
+> additional SPI flash layer which then bases on the SPI bus controller.
+> This is something I wouldn't be able to test due to missing H/W and adds
+> a huge amount of work (which I guess my company isn't interested in to
+> pay ;-) )
+> If there were already a flash command layer there wouldn't be any issue
+> to integrate into that. But I didn't see it.
+> May be in flow of discussion we can rearrange my code in such way that
+> it easily integrates to a possibly upcoming flash command frame work.
+
+Yes, please post the patch first.
+
+>> I am looking forward to this patch. I have no idea, if it will get into
+>> the next release. But as it’s a new driver and command not affecting
+>> existing stuff, an exception could be made.
+> 
+> I'm not (yet) in sync with grub timeline, when is next release planned
+> (last commit date)?
+
+March *last* year sometime? ;-) I think the current date is March, 
+though re-reading the list posts, do not hold your breath, that it will 
+be committed, as the maintainers won’t have time to apply the commit.
 
 
-some time ago I felt in need of an utility to dump the content of the
-multiboot header of an os image in human readable format.
+Kind regards,
 
-I couldn't find anything like that, so I wrote it.  It's called mbdump
-and you can find it here https://savannah.nongnu.org/projects/mbdump.
-
-I tested it with gnumach and it works, but it could use some testing
-with more complex multiboot headers and especially with multiboot2
-headers, which I didn't test at all because I couldn't find any relevant
-kernel.
-
-Any testing, bug report or patch is much appreciated. Write at andrea
-dot monaco at autistici dot org.
-
-
-Warmly,
-Andrea Monaco
+Paul
 
