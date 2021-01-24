@@ -1,54 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l3djM-0007cB-NJ
-	for mharc-grub-devel@gnu.org; Sun, 24 Jan 2021 06:38:56 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44448)
+	id 1l3f6D-0006zc-2m
+	for mharc-grub-devel@gnu.org; Sun, 24 Jan 2021 08:06:37 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36152)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1l3djK-0007bt-UK
- for grub-devel@gnu.org; Sun, 24 Jan 2021 06:38:54 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:54103)
+ (Exim 4.90_1) (envelope-from <J.Witvliet@mindef.nl>)
+ id 1l3f6B-0006zP-2O
+ for grub-devel@gnu.org; Sun, 24 Jan 2021 08:06:35 -0500
+Received: from mail.mindef.nl ([217.169.235.200]:57498 helo=mx.mindef.nl)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1l3djI-0000QM-Mw
- for grub-devel@gnu.org; Sun, 24 Jan 2021 06:38:54 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1l3djG-002Z55-KI; Sun, 24 Jan 2021 12:38:50 +0100
-Received: from p5b13a61e.dip0.t-ipconnect.de ([91.19.166.30]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1l3djG-000Wzz-0Y; Sun, 24 Jan 2021 12:38:50 +0100
+ (Exim 4.90_1) (envelope-from <J.Witvliet@mindef.nl>)
+ id 1l3f65-0004TB-Gr
+ for grub-devel@gnu.org; Sun, 24 Jan 2021 08:06:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mindef.nl;
+ h=from : to : subject :
+ date : content-type : mime-version : message-id; s=key01;
+ bh=YZ3jewYLBCEw60HFYp0XECzDT/esK8JUn2Uy2W+LY2M=;
+ b=MmVvSC0egi1zVPdMKPikA0STCi+8rCm6enepGdD+B6AhqA0B7hf3WMM3mFDYQuIIOUfh
+ FqG2xWyGIepaWTahIvty4aFoiD29FIhu1O+DC15aERO+hD5JNGUtA/dMZQqfa28Bam/S
+ oQx6JMzMj7EN///veEscl5rzpgpFulEdlCTJK/GNbIrAFcyVTBpG/ZaxvW8AbJBU/JMV
+ Qa7Uf4O5o6hrpFhtdhOVvwv115SsIXJi50m/WaJCVwjXmYlRSXjNV7JalNu/TJDPrwJl
+ 0adfCEfv5NZLuV7vv9fbNQ6on4YqY0ilwoTA9RS0jqF9YgZ8y+u+7IJKiaYgBLqFUicd pg== 
+Received: from v2lqai4962.msg.iegi.nl ([10.60.221.154])
+ by 0151ims403.msg.iegi.nl (8.16.0.43/8.16.0.43) with ESMTP id 10OD6Q1f019443
+ for <grub-devel@gnu.org>; Sun, 24 Jan 2021 14:06:26 +0100
+Message-Id: <368a468x3x-1@0151ims403.msg.iegi.nl>
+Received: from somewhere by someone
+Received: from somewhere by someone
+Received: from somewhere by someone
+Received: from somewhere by someone
+From: <J.Witvliet@mindef.nl>
+To: <grub-devel@gnu.org>
 Subject: Re: need hostname on menu
-To: Humphrey van Polanen Petel <hpvpp@optusnet.com.au>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-References: <968fe2d7-e30f-7c50-e425-9366553d4508@optusnet.com.au>
- <68ad9bf5-e814-5e28-8e87-bd67241574fe@physik.fu-berlin.de>
- <4b096da9-39c5-c74a-1e02-d517970d231c@optusnet.com.au>
- <5e160f2b-ea30-f8f6-14fc-3a7b963681bf@physik.fu-berlin.de>
- <0857a7f7-b20f-2dc8-2e9c-234a21a7e14c@optusnet.com.au>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <cdcc8318-e462-42cc-861a-294bf4dd5435@physik.fu-berlin.de>
-Date: Sun, 24 Jan 2021 12:38:49 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.6.1
-MIME-Version: 1.0
-In-Reply-To: <0857a7f7-b20f-2dc8-2e9c-234a21a7e14c@optusnet.com.au>
-Content-Type: text/plain; charset=utf-8
+Date: Sun, 24 Jan 2021 13:06:25 +0000
+Accept-Language: en-US, nl-NL
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 91.19.166.30
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
+x-ms-exchange-messagesentrepresentingtype: 1
+Content-Type: multipart/alternative;
+ boundary="_000_5de0qd1te93assauo18vh8b41611493585110emailplusmobileiro_"
+MIME-Version: 1.0
+Received-SPF: pass client-ip=217.169.235.200;
+ envelope-from=J.Witvliet@mindef.nl; helo=mx.mindef.nl
+X-Spam_score_int: -43
+X-Spam_score: -4.4
 X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -61,25 +60,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jan 2021 11:38:55 -0000
+X-List-Received-Date: Sun, 24 Jan 2021 13:06:35 -0000
 
-On 1/24/21 12:26 PM, Humphrey van Polanen Petel wrote:
-> Okay, I get it.
-> 
-> I defer to your decision.
+--_000_5de0qd1te93assauo18vh8b41611493585110emailplusmobileiro_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 
-I did not make any decisions as I'm not in charge of GRUB, I'm just a
-contributing developer.
+DQoNCg0KRnJvbTogIkh1bXBocmV5IHZhbiBQb2xhbmVuIFBldGVsIiA8aHB2cHBAb3B0dXNuZXQu
+Y29tLmF1PG1haWx0bzpocHZwcEBvcHR1c25ldC5jb20uYXU+Pg0KRGF0ZTogU3VuZGF5LCAyNCBK
+YW51YXJ5IDIwMjEgYXQgMTI6Mjc6MjANClRvOiAiSm9obiBQYXVsIEFkcmlhbiBHbGF1Yml0eiIg
+PGdsYXViaXR6QHBoeXNpay5mdS1iZXJsaW4uZGU8bWFpbHRvOmdsYXViaXR6QHBoeXNpay5mdS1i
+ZXJsaW4uZGU+Pg0KQ2M6ICJUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUIiIDxncnViLWRldmVs
+QGdudS5vcmc8bWFpbHRvOmdydWItZGV2ZWxAZ251Lm9yZz4+DQpTdWJqZWN0OiBSZTogbmVlZCBo
+b3N0bmFtZSBvbiBtZW51DQoNCg0KT2theSwgSSBnZXQgaXQuDQoNCkkgZGVmZXIgdG8geW91ciBk
+ZWNpc2lvbi4NCg0KSHVtcGhyZXkNCg0KV2UgYXJlIGJ1dCBzaGVlcCBhbmQgaGVyZSB0byBiZSBm
+bGVlY2VkDQoNCk9uIDI0LzEvMjEgODowMyBwbSwgSm9obiBQYXVsIEFkcmlhbiBHbGF1Yml0eiB3
+cm90ZToNCg0KSGVsbG8hDQoNCk9uIDEvMjQvMjEgNDozMiBBTSwgSHVtcGhyZXkgdmFuIFBvbGFu
+ZW4gUGV0ZWwgd3JvdGU6DQoNCg0KV2hldGhlciBpdCBpcyBhIHRyaXZpYWwgcHJvYmxlbSBvciBu
+b3QgSSBhbSBub3QgcXVhbGlmaWVkIHRvIGNvbW1lbnQgb24sIGJ1dCBpdA0KbmV2ZXJ0aGVsZXNz
+IHNlZW1zIHRvIG1lIHRoYXQgYmVpbmcgYWJsZSB0byBpZGVudGlmeSBhdCBib290IGEgc3lzdGVt
+YnkgdGhlIG5hbWUNCmJ5IHdoaWNoIGl0IGlzIGtub3cgaXMgb2Ygb2J2aW91cyBiZW5lZml0IHNp
+bXBseSBiZWNhdXNlIG1uZW1vbmljcyBhcmUgbW9zdCBlYXNpbHkNCnJlbWVtYmVyZWQuDQoNCg0K
+SSB3YXMgbm90IGFyZ3VpbmcgdGhpcyBwb2ludC4gSSB3YXMganVzdCB0YWxraW5nIGFib3V0IHRo
+ZSBkZXZlbG9wbWVudCBhbmQgbWFpbnRlbmFuY2UNCmVmZm9ydC4NCg0KDQpBbGwgdHJ1ZS4NCkJ1
+dCBhZnRlciBzb21lIHRob3VnaHRzLCBhbmQgaW4gdGhpcyBwYXJ0aWN1bGFyIGNhc2UuLi4NCkkg
+d291bGQgc3VnZ2VzdCB0byBhc2sgdGhpcyBxdWVzdGlvbiB0byBjYW5vbmljYWwsIGFzIHRoZXkg
+cHJvZHVjZSB0aGUgZ3J1Yi1jb25maWcgZmlsZS4NCk5vdCB0aGUgcGVvcGxlIGZyb20gZ3J1Yi1k
+ZXZlbG9wbWVudC4NCg0KQWZhaWNyLCBpZiB5b3UgaW5zdGFsbCBkaWZmZXJlbnQgdmVyc2lvbnMg
+b2YgU3VzZSwgeW914oCZbGwgZ2V0IGRpZmZlcmVudCBsaW5lcyBpbiBncnViLWNvbmZpZyAoYW5h
+bG9ndWUgdG8gd2hhdCB5b3UgYXNrZWQgZm9yKQ0KDQpEaXQgYmVyaWNodCBrYW4gaW5mb3JtYXRp
+ZSBiZXZhdHRlbiBkaWUgbmlldCB2b29yIHUgaXMgYmVzdGVtZC4gSW5kaWVuIHUgbmlldCBkZSBn
+ZWFkcmVzc2VlcmRlIGJlbnQgb2YgZGl0IGJlcmljaHQgYWJ1c2lldmVsaWprIGFhbiB1IGlzIHRv
+ZWdlem9uZGVuLCB3b3JkdCB1IHZlcnpvY2h0IGRhdCBhYW4gZGUgYWZ6ZW5kZXIgdGUgbWVsZGVu
+IGVuIGhldCBiZXJpY2h0IHRlIHZlcndpamRlcmVuLiBEZSBTdGFhdCBhYW52YWFyZHQgZ2VlbiBh
+YW5zcHJha2VsaWpraGVpZCB2b29yIHNjaGFkZSwgdmFuIHdlbGtlIGFhcmQgb29rLCBkaWUgdmVy
+YmFuZCBob3VkdCBtZXQgcmlzaWNvJ3MgdmVyYm9uZGVuIGFhbiBoZXQgZWxla3Ryb25pc2NoIHZl
+cnplbmRlbiB2YW4gYmVyaWNodGVuLg0KDQpUaGlzIG1lc3NhZ2UgbWF5IGNvbnRhaW4gaW5mb3Jt
+YXRpb24gdGhhdCBpcyBub3QgaW50ZW5kZWQgZm9yIHlvdS4gSWYgeW91IGFyZSBub3QgdGhlIGFk
+ZHJlc3NlZSBvciBpZiB0aGlzIG1lc3NhZ2Ugd2FzIHNlbnQgdG8geW91IGJ5IG1pc3Rha2UsIHlv
+dSBhcmUgcmVxdWVzdGVkIHRvIGluZm9ybSB0aGUgc2VuZGVyIGFuZCBkZWxldGUgdGhlIG1lc3Nh
+Z2UuIFRoZSBTdGF0ZSBhY2NlcHRzIG5vIGxpYWJpbGl0eSBmb3IgZGFtYWdlIG9mIGFueSBraW5k
+IHJlc3VsdGluZyBmcm9tIHRoZSByaXNrcyBpbmhlcmVudCBpbiB0aGUgZWxlY3Ryb25pYyB0cmFu
+c21pc3Npb24gb2YgbWVzc2FnZXMuDQo=
 
-I merely stated my opinion and pointed out some problems with your
-suggestion.
+--_000_5de0qd1te93assauo18vh8b41611493585110emailplusmobileiro_
+Content-Type: text/html; charset="utf-8"
+Content-ID: <120A30439EA1B54CB0A0F7614D4D0FEB@mod.nl>
+Content-Transfer-Encoding: base64
 
-Adrian
+PCFET0NUWVBFIGh0bWw+DQo8aHRtbD4NCjxoZWFkPg0KPG1ldGEgaHR0cC1lcXVpdj0iQ29udGVu
+dC1UeXBlIiBjb250ZW50PSJ0ZXh0L2h0bWw7IGNoYXJzZXQ9dXRmLTgiPg0KPC9oZWFkPg0KPGJv
+ZHk+DQo8ZGl2Pjxicj4NCjwvZGl2Pg0KPGRpdj48YnI+DQo8L2Rpdj4NCjxkaXY+DQo8YmxvY2tx
+dW90ZSB0eXBlPSJjaXRlIj4NCjxkaXYgc3R5bGU9ImJvcmRlcjpub25lOyBib3JkZXItdG9wOnNv
+bGlkICNCNUM0REYgMS4wcHQ7IHBhZGRpbmc6My4wcHQgMCAwIDAiPg0KPGRpdj48YnI+DQo8Yj5G
+cm9tOiA8L2I+JnF1b3Q7SHVtcGhyZXkgdmFuIFBvbGFuZW4gUGV0ZWwmcXVvdDsgJmx0OzxhIGhy
+ZWY9Im1haWx0bzpocHZwcEBvcHR1c25ldC5jb20uYXUiPmhwdnBwQG9wdHVzbmV0LmNvbS5hdTwv
+YT4mZ3Q7PGJyPg0KPGI+RGF0ZTo8L2I+IFN1bmRheSwgMjQgSmFudWFyeSAyMDIxIGF0IDEyOjI3
+OjIwPGJyPg0KPGI+VG86IDwvYj4mcXVvdDtKb2huIFBhdWwgQWRyaWFuIEdsYXViaXR6JnF1b3Q7
+ICZsdDs8YSBocmVmPSJtYWlsdG86Z2xhdWJpdHpAcGh5c2lrLmZ1LWJlcmxpbi5kZSI+Z2xhdWJp
+dHpAcGh5c2lrLmZ1LWJlcmxpbi5kZTwvYT4mZ3Q7PGJyPg0KPGI+Q2M6IDwvYj4mcXVvdDtUaGUg
+ZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUImcXVvdDsgJmx0OzxhIGhyZWY9Im1haWx0bzpncnViLWRl
+dmVsQGdudS5vcmciPmdydWItZGV2ZWxAZ251Lm9yZzwvYT4mZ3Q7PGJyPg0KPGI+U3ViamVjdDo8
+L2I+IFJlOiBuZWVkIGhvc3RuYW1lIG9uIG1lbnU8L2Rpdj4NCjwvZGl2Pg0KPGJyPg0KPHA+PGZv
+bnQgZmFjZT0iVWJ1bnR1Ij5Pa2F5LCBJIGdldCBpdC48L2ZvbnQ+PC9wPg0KPHA+PGZvbnQgZmFj
+ZT0iVWJ1bnR1Ij5JIGRlZmVyIHRvIHlvdXIgZGVjaXNpb24uPC9mb250PjwvcD4NCjxwPjxmb250
+IGZhY2U9IlVidW50dSI+SHVtcGhyZXk8L2ZvbnQ+PGJyPg0KPC9wPg0KPHByZSBjbGFzcz0ibW96
+LXNpZ25hdHVyZSIgY29scz0iNzIiPldlIGFyZSBidXQgc2hlZXAgYW5kIGhlcmUgdG8gYmUgZmxl
+ZWNlZDwvcHJlPg0KPGRpdiBjbGFzcz0ibW96LWNpdGUtcHJlZml4Ij5PbiAyNC8xLzIxIDg6MDMg
+cG0sIEpvaG4gUGF1bCBBZHJpYW4gR2xhdWJpdHogd3JvdGU6PGJyPg0KPC9kaXY+DQo8YmxvY2tx
+dW90ZSB0eXBlPSJjaXRlIj4NCjxwcmUgY2xhc3M9Im1vei1xdW90ZS1wcmUiPkhlbGxvIQoKT24g
+MS8yNC8yMSA0OjMyIEFNLCBIdW1waHJleSB2YW4gUG9sYW5lbiBQZXRlbCB3cm90ZToKPC9wcmU+
+DQo8YmxvY2txdW90ZSB0eXBlPSJjaXRlIj4NCjxwcmUgY2xhc3M9Im1vei1xdW90ZS1wcmUiPldo
+ZXRoZXIgaXQgaXMgYSB0cml2aWFsIHByb2JsZW0gb3Igbm90IEkgYW0gbm90IHF1YWxpZmllZCB0
+byBjb21tZW50IG9uLCBidXQgaXQKbmV2ZXJ0aGVsZXNzIHNlZW1zIHRvIG1lIHRoYXQgYmVpbmcg
+YWJsZSB0byBpZGVudGlmeSBhdCBib290IGEgc3lzdGVtYnkgdGhlIG5hbWUKYnkgd2hpY2ggaXQg
+aXMga25vdyBpcyBvZiBvYnZpb3VzIGJlbmVmaXQgc2ltcGx5IGJlY2F1c2UgbW5lbW9uaWNzIGFy
+ZSBtb3N0IGVhc2lseQpyZW1lbWJlcmVkLgo8L3ByZT4NCjwvYmxvY2txdW90ZT4NCjxwcmUgY2xh
+c3M9Im1vei1xdW90ZS1wcmUiPkkgd2FzIG5vdCBhcmd1aW5nIHRoaXMgcG9pbnQuIEkgd2FzIGp1
+c3QgdGFsa2luZyBhYm91dCB0aGUgZGV2ZWxvcG1lbnQgYW5kIG1haW50ZW5hbmNlCmVmZm9ydC4K
+PC9wcmU+DQo8L2Jsb2NrcXVvdGU+DQo8L2Jsb2NrcXVvdGU+DQo8ZGl2Pjxicj4NCjwvZGl2Pg0K
+PGRpdj5BbGwgdHJ1ZS48L2Rpdj4NCjxkaXY+QnV0IGFmdGVyIHNvbWUgdGhvdWdodHMsIGFuZCBp
+biB0aGlzIHBhcnRpY3VsYXIgY2FzZS4uLjwvZGl2Pg0KPGRpdj5JIHdvdWxkIHN1Z2dlc3QgdG8g
+YXNrIHRoaXMgcXVlc3Rpb24gdG8gY2Fub25pY2FsLCBhcyB0aGV5IHByb2R1Y2UgdGhlIGdydWIt
+Y29uZmlnIGZpbGUuPC9kaXY+DQo8ZGl2Pk5vdCB0aGUgcGVvcGxlIGZyb20gZ3J1Yi1kZXZlbG9w
+bWVudC48L2Rpdj4NCjxkaXY+PGJyPg0KPC9kaXY+DQo8ZGl2PkFmYWljciwgaWYgeW91IGluc3Rh
+bGwgZGlmZmVyZW50IHZlcnNpb25zIG9mIFN1c2UsIHlvdeKAmWxsIGdldCBkaWZmZXJlbnQgbGlu
+ZXMgaW4gZ3J1Yi1jb25maWcgKGFuYWxvZ3VlIHRvIHdoYXQgeW91IGFza2VkIGZvcik8L2Rpdj4N
+CjwvZGl2Pg0KPGJyPg0KRGl0IGJlcmljaHQga2FuIGluZm9ybWF0aWUgYmV2YXR0ZW4gZGllIG5p
+ZXQgdm9vciB1IGlzIGJlc3RlbWQuIEluZGllbiB1IG5pZXQgZGUgZ2VhZHJlc3NlZXJkZSBiZW50
+IG9mIGRpdCBiZXJpY2h0IGFidXNpZXZlbGlqayBhYW4gdSBpcyB0b2VnZXpvbmRlbiwgd29yZHQg
+dSB2ZXJ6b2NodCBkYXQgYWFuIGRlIGFmemVuZGVyIHRlIG1lbGRlbiBlbiBoZXQgYmVyaWNodCB0
+ZSB2ZXJ3aWpkZXJlbi4gRGUgU3RhYXQgYWFudmFhcmR0IGdlZW4gYWFuc3ByYWtlbGlqa2hlaWQN
+CiB2b29yIHNjaGFkZSwgdmFuIHdlbGtlIGFhcmQgb29rLCBkaWUgdmVyYmFuZCBob3VkdCBtZXQg
+cmlzaWNvJ3MgdmVyYm9uZGVuIGFhbiBoZXQgZWxla3Ryb25pc2NoIHZlcnplbmRlbiB2YW4gYmVy
+aWNodGVuLg0KPGJyPg0KPGJyPg0KVGhpcyBtZXNzYWdlIG1heSBjb250YWluIGluZm9ybWF0aW9u
+IHRoYXQgaXMgbm90IGludGVuZGVkIGZvciB5b3UuIElmIHlvdSBhcmUgbm90IHRoZSBhZGRyZXNz
+ZWUgb3IgaWYgdGhpcyBtZXNzYWdlIHdhcyBzZW50IHRvIHlvdSBieSBtaXN0YWtlLCB5b3UgYXJl
+IHJlcXVlc3RlZCB0byBpbmZvcm0gdGhlIHNlbmRlciBhbmQgZGVsZXRlIHRoZSBtZXNzYWdlLiBU
+aGUgU3RhdGUgYWNjZXB0cyBubyBsaWFiaWxpdHkgZm9yIGRhbWFnZSBvZiBhbnkga2luZA0KIHJl
+c3VsdGluZyBmcm9tIHRoZSByaXNrcyBpbmhlcmVudCBpbiB0aGUgZWxlY3Ryb25pYyB0cmFuc21p
+c3Npb24gb2YgbWVzc2FnZXMuDQo8L2JvZHk+DQo8L2h0bWw+DQo=
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
-
+--_000_5de0qd1te93assauo18vh8b41611493585110emailplusmobileiro_--
 
