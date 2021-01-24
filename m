@@ -1,50 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l3Tie-0004c7-Mg
-	for mharc-grub-devel@gnu.org; Sat, 23 Jan 2021 19:57:32 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43430)
+	id 1l3W8y-0001kI-Ue
+	for mharc-grub-devel@gnu.org; Sat, 23 Jan 2021 22:32:52 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58534)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1l3Tic-0004bX-NJ
- for grub-devel@gnu.org; Sat, 23 Jan 2021 19:57:30 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:58873)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1l3Tia-000751-5b
- for grub-devel@gnu.org; Sat, 23 Jan 2021 19:57:30 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1l3TiT-000c04-9a; Sun, 24 Jan 2021 01:57:20 +0100
-Received: from p5b13a61e.dip0.t-ipconnect.de ([91.19.166.30]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1l3TiS-003Xkl-Lk; Sun, 24 Jan 2021 01:57:20 +0100
+ (Exim 4.90_1) (envelope-from <hpvpp@optusnet.com.au>)
+ id 1l3W8w-0001k7-Q2
+ for grub-devel@gnu.org; Sat, 23 Jan 2021 22:32:50 -0500
+Received: from mail109.syd.optusnet.com.au ([211.29.132.80]:55021)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <hpvpp@optusnet.com.au>) id 1l3W8t-0007Br-N1
+ for grub-devel@gnu.org; Sat, 23 Jan 2021 22:32:50 -0500
+Received: from [192.168.0.10] (unknown [110.32.125.44])
+ (Authenticated sender: hpvpp@optusnet.com.au)
+ by mail109.syd.optusnet.com.au (Postfix) with ESMTPSA id C57F888A5;
+ Sun, 24 Jan 2021 14:32:40 +1100 (AEDT)
 Subject: Re: need hostname on menu
-To: Humphrey van Polanen Petel <hpvpp@optusnet.com.au>
-References: <968fe2d7-e30f-7c50-e425-9366553d4508@optusnet.com.au>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <68ad9bf5-e814-5e28-8e87-bd67241574fe@physik.fu-berlin.de>
-Date: Sun, 24 Jan 2021 01:57:20 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.6.1
+References: <968fe2d7-e30f-7c50-e425-9366553d4508@optusnet.com.au>
+ <68ad9bf5-e814-5e28-8e87-bd67241574fe@physik.fu-berlin.de>
+From: Humphrey van Polanen Petel <hpvpp@optusnet.com.au>
+Message-ID: <4b096da9-39c5-c74a-1e02-d517970d231c@optusnet.com.au>
+Date: Sun, 24 Jan 2021 14:32:39 +1100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.10.0
 MIME-Version: 1.0
-In-Reply-To: <968fe2d7-e30f-7c50-e425-9366553d4508@optusnet.com.au>
-Content-Type: text/plain; charset=utf-8
+In-Reply-To: <68ad9bf5-e814-5e28-8e87-bd67241574fe@physik.fu-berlin.de>
+Content-Type: multipart/alternative;
+ boundary="------------252BCCF234A84FD8A84FE7B0"
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 91.19.166.30
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Optus-CM-Score: 0
+X-Optus-CM-Analysis: v=2.3 cv=F8MpiZpN c=1 sm=1 tr=0 cx=a_idp_d
+ a=iX/8SjJMN17b1Hg7kHkbMA==:117 a=iX/8SjJMN17b1Hg7kHkbMA==:17
+ a=RSmzAf-M6YYA:10 a=r77TgQKjGQsHNAKrUKIA:9 a=O3B5ghewWY72-PNJyS8A:9
+ a=QEXdDO2ut3YA:10 a=FPwEv5VlAAAA:8 a=ImdkG5glLAd7uSHrrj4A:9
+ a=vaIi3tSrh7SupH_C:21 a=_W_S_7VecoQA:10 a=7Qi5LXvFUY5DQGGPUEll:22
+Received-SPF: pass client-ip=211.29.132.80; envelope-from=hpvpp@optusnet.com.au;
+ helo=mail109.syd.optusnet.com.au
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -57,14 +55,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jan 2021 00:57:30 -0000
+X-List-Received-Date: Sun, 24 Jan 2021 03:32:51 -0000
 
-Hello!
+This is a multi-part message in MIME format.
+--------------252BCCF234A84FD8A84FE7B0
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+Hi,
+
+Whether it is a trivial problem or not I am not qualified to comment on, 
+but it nevertheless seems to me that being able to identify at boot a 
+systemby the name by which it is know is of obvious benefit simply 
+because mnemonics are most easily remembered.
+
+And if you wish to call this a "rather exotic problem" then I would like 
+to point out that it is not up to the developers, but to the users to 
+determine how they use their system.
+
+Humphrey
+
+We are but sheep and here to be fleeced
+
+On 24/1/21 11:57 am, John Paul Adrian Glaubitz wrote:
+> Hello!
+>
+> On 1/24/21 1:52 AM, Humphrey van Polanen Petel wrote:
+>> However, it seems to me that it would be a lot more useful to add a parameter
+>> allowing the user to display the name of the install from /etc/hostname.
+> GRUB is a universal bootloader which supports multiple platforms and operating
+> systems. I'm not sure it would be trivial to implement such a feature for all
+> possible target configurations that GRUB support just to solve this rather exotic
+> problem you are describing here.
+>
+> Adrian
+>
+
+--------------252BCCF234A84FD8A84FE7B0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <p><font face="Ubuntu">Hi,</font></p>
+    <p><font face="Ubuntu">Whether it is a trivial problem or not I am
+        not qualified to comment on, but it nevertheless seems to me
+        that being able to identify at boot a system<font face="Ubuntu">
+          by the name by which it is know is of obvious benefit simply
+          because mnemonics are most easily remembered.<br>
+        </font></font></p>
+    <p><font face="Ubuntu"><font face="Ubuntu">And if you wish to call
+          this a "rather exotic problem" then I would like to point out
+          that it is not up to the developers, but to the users to
+          determine how they use their system.  <br>
+        </font></font></p>
+    <p><font face="Ubuntu"><font face="Ubuntu">Humphrey<br>
+        </font></font></p>
+    <pre class="moz-signature" cols="72">We are but sheep and here to be fleeced</pre>
+    <div class="moz-cite-prefix">On 24/1/21 11:57 am, John Paul Adrian
+      Glaubitz wrote:<br>
+    </div>
+    <blockquote type="cite"
+      cite="mid:68ad9bf5-e814-5e28-8e87-bd67241574fe@physik.fu-berlin.de">
+      <pre class="moz-quote-pre" wrap="">Hello!
 
 On 1/24/21 1:52 AM, Humphrey van Polanen Petel wrote:
-> However, it seems to me that it would be a lot more useful to add a parameter
-> allowing the user to display the name of the install from /etc/hostname.
-
+</pre>
+      <blockquote type="cite">
+        <pre class="moz-quote-pre" wrap="">However, it seems to me that it would be a lot more useful to add a parameter
+allowing the user to display the name of the install from /etc/hostname.
+</pre>
+      </blockquote>
+      <pre class="moz-quote-pre" wrap="">
 GRUB is a universal bootloader which supports multiple platforms and operating
 systems. I'm not sure it would be trivial to implement such a feature for all
 possible target configurations that GRUB support just to solve this rather exotic
@@ -72,10 +137,10 @@ problem you are describing here.
 
 Adrian
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+</pre>
+    </blockquote>
+  </body>
+</html>
 
+--------------252BCCF234A84FD8A84FE7B0--
 
