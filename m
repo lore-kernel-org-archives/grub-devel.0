@@ -1,44 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l3Tdt-0003fJ-5M
-	for mharc-grub-devel@gnu.org; Sat, 23 Jan 2021 19:52:37 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42886)
+	id 1l3Tie-0004c7-Mg
+	for mharc-grub-devel@gnu.org; Sat, 23 Jan 2021 19:57:32 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43430)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hpvpp@optusnet.com.au>)
- id 1l3Tdr-0003f9-3t
- for grub-devel@gnu.org; Sat, 23 Jan 2021 19:52:35 -0500
-Received: from mail105.syd.optusnet.com.au ([211.29.132.249]:59623)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <hpvpp@optusnet.com.au>) id 1l3Tdo-0005Pz-7O
- for grub-devel@gnu.org; Sat, 23 Jan 2021 19:52:34 -0500
-Received: from [192.168.0.10] (unknown [110.32.125.44])
- (Authenticated sender: hpvpp@optusnet.com.au)
- by mail105.syd.optusnet.com.au (Postfix) with ESMTPSA id CBE533C2A7D
- for <grub-devel@gnu.org>; Sun, 24 Jan 2021 11:52:24 +1100 (AEDT)
-To: grub-devel@gnu.org
-From: Humphrey van Polanen Petel <hpvpp@optusnet.com.au>
-Subject: need hostname on menu
-Message-ID: <968fe2d7-e30f-7c50-e425-9366553d4508@optusnet.com.au>
-Date: Sun, 24 Jan 2021 11:52:24 +1100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.10.0
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1l3Tic-0004bX-NJ
+ for grub-devel@gnu.org; Sat, 23 Jan 2021 19:57:30 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:58873)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1l3Tia-000751-5b
+ for grub-devel@gnu.org; Sat, 23 Jan 2021 19:57:30 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1l3TiT-000c04-9a; Sun, 24 Jan 2021 01:57:20 +0100
+Received: from p5b13a61e.dip0.t-ipconnect.de ([91.19.166.30]
+ helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
+ with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1l3TiS-003Xkl-Lk; Sun, 24 Jan 2021 01:57:20 +0100
+Subject: Re: need hostname on menu
+To: Humphrey van Polanen Petel <hpvpp@optusnet.com.au>
+References: <968fe2d7-e30f-7c50-e425-9366553d4508@optusnet.com.au>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <68ad9bf5-e814-5e28-8e87-bd67241574fe@physik.fu-berlin.de>
+Date: Sun, 24 Jan 2021 01:57:20 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.6.1
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="------------F941EA3AFEE3A818D510480F"
+In-Reply-To: <968fe2d7-e30f-7c50-e425-9366553d4508@optusnet.com.au>
+Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-X-Optus-CM-Score: 0
-X-Optus-CM-Analysis: v=2.3 cv=F8MpiZpN c=1 sm=1 tr=0 cx=a_idp_d
- a=iX/8SjJMN17b1Hg7kHkbMA==:117 a=iX/8SjJMN17b1Hg7kHkbMA==:17
- a=RSmzAf-M6YYA:10 a=r77TgQKjGQsHNAKrUKIA:9 a=FXHD-47Xwti4EdEGRssA:9
- a=QEXdDO2ut3YA:10 a=-Zx4sP_w0A26AT9YMooA:9 a=_W_S_7VecoQA:10
- a=pHzHmUro8NiASowvMSCR:22 a=Ew2E2A-JSTLzCXPT_086:22
-Received-SPF: pass client-ip=211.29.132.249;
- envelope-from=hpvpp@optusnet.com.au; helo=mail105.syd.optusnet.com.au
-X-Spam_score_int: -25
-X-Spam_score: -2.6
-X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 91.19.166.30
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -51,76 +57,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jan 2021 00:52:35 -0000
+X-List-Received-Date: Sun, 24 Jan 2021 00:57:30 -0000
 
-This is a multi-part message in MIME format.
---------------F941EA3AFEE3A818D510480F
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Hello!
 
-Hi,
+On 1/24/21 1:52 AM, Humphrey van Polanen Petel wrote:
+> However, it seems to me that it would be a lot more useful to add a parameter
+> allowing the user to display the name of the install from /etc/hostname.
 
-Currently, the grub menu has no option to display the hostname, but when 
-on a dual-boot system there two systems of the same distribution it 
-becomes a problem when the user is not sure which install is on which 
-disk.  In my case, I had Ubuntu 16.04 and 20.04 on separate disks and 
-grub just gave "Ubuntu" as the default so I had to close down the system 
-and reopen the case to refresh my memory of which install was on which 
-disk.  I solved the problem  by replacing
+GRUB is a universal bootloader which supports multiple platforms and operating
+systems. I'm not sure it would be trivial to implement such a feature for all
+possible target configurations that GRUB support just to solve this rather exotic
+problem you are describing here.
 
-     GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
-
-with
-
-     GRUB_DISTRIBUTOR=`cat /etc/hostname || lsb_release -i -s 2> 
-/dev/null || echo Debian`
-
-which worked well enough.
-
-However, it seems to me that it would be a lot more useful to add a 
-parameter allowing the user to display the name of the install from 
-/etc/hostname.
-
-Humphrey
+Adrian
 
 -- 
-We are but sheep and here to be fleeced
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
-
---------------F941EA3AFEE3A818D510480F
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: 8bit
-
-<html>
-  <head>
-
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  </head>
-  <body>
-    <p><font face="Ubuntu">Hi,</font></p>
-    <p><font face="Ubuntu">Currently, the grub menu has no option to
-        display the hostname, but when on a dual-boot system there two
-        systems of the same distribution it becomes a problem when the
-        user is not sure which install is on which disk.  In my case, I
-        had Ubuntu 16.04 and 20.04 on separate disks and grub just gave
-        "Ubuntu" as the default so I had to close down the system and
-        reopen the case to refresh my memory of which install was on
-        which disk.  I solved the problem  by replacing</font></p>
-    <p><font face="Ubuntu">    GRUB_DISTRIBUTOR=`lsb_release -i -s 2&gt;
-        /dev/null || echo Debian`</font></p>
-    <p><font face="Ubuntu">with</font></p>
-    <p><font face="Ubuntu">    GRUB_DISTRIBUTOR=`cat /etc/hostname ||
-        lsb_release -i -s 2&gt; /dev/null || echo Debian`</font></p>
-    <p>which worked well enough.</p>
-    <p>However, it seems to me that it would be a lot more useful to add
-      a parameter allowing the user to display the name of the install
-      from /etc/hostname.</p>
-    <p>Humphrey<br>
-    </p>
-    <pre class="moz-signature" cols="72">-- 
-We are but sheep and here to be fleeced</pre>
-  </body>
-</html>
-
---------------F941EA3AFEE3A818D510480F--
 
