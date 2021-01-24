@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l3bhl-0002P8-Ad
-	for mharc-grub-devel@gnu.org; Sun, 24 Jan 2021 04:29:10 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59426)
+	id 1l3bmF-0003Sa-5X
+	for mharc-grub-devel@gnu.org; Sun, 24 Jan 2021 04:33:47 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59950)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1l3bhi-0002Oi-Uc
- for grub-devel@gnu.org; Sun, 24 Jan 2021 04:29:06 -0500
-Received: from darkstar.slint.fr ([172.105.89.79]:54990)
+ (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1l3bm9-0003Rc-Fb
+ for grub-devel@gnu.org; Sun, 24 Jan 2021 04:33:41 -0500
+Received: from darkstar.slint.fr ([172.105.89.79]:54992)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <didier@slint.fr>) id 1l3bhg-0008Hc-Pn
- for grub-devel@gnu.org; Sun, 24 Jan 2021 04:29:06 -0500
+ (envelope-from <didier@slint.fr>) id 1l3bm7-0001xN-V9
+ for grub-devel@gnu.org; Sun, 24 Jan 2021 04:33:41 -0500
 Received: from darkstar.example.slint
  (men75-h08-176-172-247-100.dsl.sta.abo.bbox.fr [176.172.247.100])
- by darkstar.slint.fr (Postfix) with ESMTPSA id F0570BE2FB
- for <grub-devel@gnu.org>; Sun, 24 Jan 2021 09:27:55 +0100 (CET)
+ by darkstar.slint.fr (Postfix) with ESMTPSA id 90B63BE2FB
+ for <grub-devel@gnu.org>; Sun, 24 Jan 2021 09:32:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
- t=1611476876; bh=PwEGeqGf/p3294DLTMAbDfaEl8t01zELyirfXckCpe8=;
+ t=1611477153; bh=BICs/yTgcRjvLeNx0tcrCymDoNHXgn46JBwpZuo4feM=;
  h=Subject:To:References:From:Date:In-Reply-To:From;
- b=cA4MoaBvKNodac9j6Cx/PICm2rqsWX/pyxOpgJQymwZXs7xGFvyxhd5gPvSWbDYoJ
- RcipwncoeCCunPEhRU1+1k67PwLGH4nACz22/CJlS0peAQv/pvA2wf1+9M13RQplwb
- NqI8JCZ10bGftjzIBqJLOa1I6rFA3aIW39lx0V1FUE43+mprZZiilMXVtFyZZPlxr9
- qmo+HphtsRMwRunKs20L2L0MVpcWsEF6eIKKdb0fW9C/hyLGtUePHbRZNOqTt9q7HT
- sN5u7KKv2EqfR5c/N5IRigkI44qwNYaBu9WReJ2LbS5HQzDSOxd7uCoOyn8aACPTay
- TFTHK3B4JBEaw==
+ b=snayW106YY59luqMlmwOt4iorkVB6pOgziEuu69LqnmpMV9EtOnVkf+zRLRSx+B4P
+ IIBdoXr/T98EshV4zSsReOPx5cjkBmuckQDQVbjUF2o+hC3i3a4xpYBdlT7q3F4hpc
+ maNwOKUNN+Svoln9/JYvA2kwr335py2wjzZX+2sAi+lGG6HhB0ZCZxTGqrlN59ypRs
+ duQN6uligYUfTV3VjZXI9WzFiaooj1CewQ05Yzm6lubcghSR0uzMvJjiwgiOCsoCyD
+ Xai/F8O0D+q1ZYFB1RRUD7dBmvf6O5Zpjhuf3DUQcSrUx2VgsHjpkNo65TYfyfrhcE
+ kmvw+RJVKLjiQ==
 Subject: Re: need hostname on menu
 To: grub-devel@gnu.org
 References: <968fe2d7-e30f-7c50-e425-9366553d4508@optusnet.com.au>
+ <201183ac-457e-9161-d277-0624d636fd67@slint.fr>
 From: Didier Spaier <didier@slint.fr>
-Message-ID: <201183ac-457e-9161-d277-0624d636fd67@slint.fr>
-Date: Sun, 24 Jan 2021 10:28:55 +0100
+Message-ID: <b6a56bf5-3419-e8e0-46cd-51dcc24b2fda@slint.fr>
+Date: Sun, 24 Jan 2021 10:33:33 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.12.0
 MIME-Version: 1.0
-In-Reply-To: <968fe2d7-e30f-7c50-e425-9366553d4508@optusnet.com.au>
+In-Reply-To: <201183ac-457e-9161-d277-0624d636fd67@slint.fr>
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
 Content-Transfer-Encoding: 8bit
@@ -55,45 +56,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jan 2021 09:29:07 -0000
+X-List-Received-Date: Sun, 24 Jan 2021 09:33:41 -0000
 
-Hi,
+Sorry for the faulty paste, please keep only the part quoted below:
 
-Le 24/01/2021 à 01:52, Humphrey van Polanen Petel a écrit :
-> However, it seems to me that it would be a lot more useful to add a 
-> parameter allowing the user to display the name of the install from 
-> /etc/hostname.
-
-I won't repeat what grub developers said but in addition:
-
-1) Other users could want to customize the name including an information
-not available in /etc/hostname, like e.g. /etc/os-release
-
-2) the customization is easy to by the user or the package maintainer
-or the distribution maintainer and there are several ways to do that,
-for instance edit by hand grub.cfg, or write a customized config file as
-/etc/grub.d/<nn>_<name>, or write a script that customizes grub.cfg
-after having run grub-mkconfig or update-grub, possibly called
-by a wrapper script that will run grub-mkconfig or update-grub first.
-
-Have a good day,
-Didier
-
-
-I won't repeat what grub developers said but in addition:
-
-1) Other users could want to customize the name including an information
-not available in /etc/hostname, like e.g. /etc/os-release
-
-2) the customization is easy to do by the user or the package maintainer or
-the distribution maintainer and there are several ways to do that, like:
-a) Edit by hand grub.cfg
-b) Write a customized config file as /etc/grub.d/<nn>_<name>.
-c) Write a script that customizes grub.cfg after having run grub-mkconfig
-or update-grub.
-d) Write a  wrapper script that runs grub-mkconfig or update-grub then do
-the customization.
-
-Have a good day,
-Didier
+Le 24/01/2021 à 10:28, Didier Spaier a écrit :
+<snip>> Hi,> > Le 24/01/2021 à 01:52, Humphrey van Polanen Petel a 
+écrit :>> However, it seems to me that it would be a lot more useful to 
+add a >> parameter allowing the user to display the name of the install 
+from >> /etc/hostname.>> I won't repeat what grub developers said but in 
+addition:> > 1) Other users could want to customize the name including 
+an information> not available in /etc/hostname, like e.g. 
+/etc/os-release> > 2) the customization is easy to do by the user or the 
+package maintainer or> the distribution maintainer and there are several 
+ways to do that, like:> a) Edit by hand grub.cfg> b) Write a customized 
+config file as /etc/grub.d/<nn>_<name>.> c) Write a script that 
+customizes grub.cfg after having run grub-mkconfig> or update-grub.> d) 
+Write a  wrapper script that runs grub-mkconfig or update-grub then do> 
+the customization.> > Have a good day,> Didier
 
