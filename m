@@ -1,63 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l5Vlb-00004y-NE
-	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2021 10:33:03 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57058)
+	id 1l5X4J-0004W8-NO
+	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2021 11:56:23 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43420)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1l5VlZ-0008WS-QA
- for grub-devel@gnu.org; Fri, 29 Jan 2021 10:32:57 -0500
-Received: from mout.gmx.net ([212.227.15.18]:41067)
+ id 1l5X48-0004UL-7H
+ for grub-devel@gnu.org; Fri, 29 Jan 2021 11:56:14 -0500
+Received: from mout.gmx.net ([212.227.17.20]:53417)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1l5VlX-0005Ev-Rh
- for grub-devel@gnu.org; Fri, 29 Jan 2021 10:32:57 -0500
+ id 1l5X46-0000bv-6e
+ for grub-devel@gnu.org; Fri, 29 Jan 2021 11:56:11 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1611934368;
- bh=l3J5a0IwbKZe8W+z+f1AMvdjm5JgW/tpiXvi0vU5dIU=;
+ s=badeba3b8450; t=1611939364;
+ bh=02RKNh6OFnJqPXIc944vuacZ9oII2o2HASXqR1nkJsk=;
  h=X-UI-Sender-Class:From:To:Cc:Subject:Date;
- b=Sbxg842MPTpRhCJ41++svMLwcgjoMcSRlnCVFvYr8e1cIvztbOaa/JNPE3XWxPOBP
- fDrgpBBuAznj5Lwft23xHhsRh/EqyDLr9o88yuTfIUJhaE+5iocVC4zEQUsJeMbCMH
- I8nLKgiqoiaIvlA2kIRsh+AtitXozvJKfC77sIi8=
+ b=Jcg6huk5Q7v3ExpmCHO5usegrsf3E2/igmphmmuvVov18hicOZclyWl9tp6Y8r1rU
+ mv6FDp+B0fU2X4tK9QY1wvE3aDluqaJz+pYhtdI35G17bRGwzZ1fKYv1l3AuJqYgCw
+ JBcms71esWLwOuo8s/okzPawXD6EOSGCIl8hDyFQ=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
 Received: from localhost.localdomain ([62.143.246.89]) by mail.gmx.net
- (mrgmx004 [212.227.17.184]) with ESMTPSA (Nemesis) id
- 1MfpSl-1lcvlW4By5-00gIyZ; Fri, 29 Jan 2021 16:32:48 +0100
+ (mrgmx105 [212.227.17.174]) with ESMTPSA (Nemesis) id
+ 1MhlKy-1laS2N3rBg-00dnX6; Fri, 29 Jan 2021 17:56:04 +0100
 From: Heinrich Schuchardt <xypron.glpk@gmx.de>
 To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Leif Lindholm <leif@nuviainc.com>, grub-devel@gnu.org,
+Cc: Leif Lindholm <leif.lindholm@linaro.org>, grub-devel@gnu.org,
  Heinrich Schuchardt <xypron.glpk@gmx.de>
-Subject: [RESEND PATCH 1/1] efi: device-tree must be in EfiACPIReclaimMemory
-Date: Fri, 29 Jan 2021 16:32:29 +0100
-Message-Id: <20210129153229.843-1-xypron.glpk@gmx.de>
+Subject: [PATCH 1/1] lsefisystab: short text for EFI_RT_PROPERTIES_TABLE_GUID
+Date: Fri, 29 Jan 2021 17:55:51 +0100
+Message-Id: <20210129165551.759-1-xypron.glpk@gmx.de>
 X-Mailer: git-send-email 2.29.2
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:jAoYouBnDHB9XJI+cFnFiLzOCWfU1QABf8FJwrfPjcpoEF1DUxz
- iir9Sb0g1BkAubi8mHUb68xcA9WcNOuE/kukXXohaMKPEydvwrKdh2kcn2Osty0GlNzax55
- 9pW2OflPc76lFCAFVjAnAtfFU+tUlGBObCA8FjJQsydfP9L+e2cw2RAI0WKW545FIIQYSwh
- 7bEtXXz6CKBgJLyNrDvVA==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:m9rGw06Cx0A=:yl/AYdoaRZ1ix7Jgi1n+cG
- JdAYz/EkKYkN9uPyRUnK6IdY0FSskAy65mHDQQr1SywM5ykrT1kM2jRCjLcFbbQFtOW1OfHQH
- X0IXY2Ex/xm4iqg1Q/ImpKCynvD3iBR4bZxQYBdGL0Imvnq0l0fUbIGambnJDryQzrFE3hsmf
- iUwlAFihTCsotgDVLz00+MGrG6P/L62M/NLgLGpxt13XQpzFRem2P0bMbWR+m1arSQVHMPLzb
- NmMMM1+h1DX28UygX63eGjeUQcIBPUTVKt1jWQOgdLFbcfr4Ay9aSQ/Bl9ZUtqLtqixW8j88U
- 1guCvZf1242z8+VliyoUiqmCNqWgbNCtGZL1olZj9k7M1B/sNUigPAQfHYBphqwNtBwavk6nd
- e03dRzg/hxieTnV9+XUcAmd48acAQlEQgtAFETcrCqjY7p2BuMT5u3wDCT24BWeJobUCZuHD/
- LHz1fQ/18Dlay3zls/DPS3De3045r/fr0aHBIcPstegnaC/y1c2oadpAvrgmzDDYLb/fGPKwr
- HqlSaHDFfj4jamRWS/MOCuE7DiGYcBfP8T7/5BdOkfad/CAgmETu0nwO62KefNl/fHQ/4HL4t
- +eH+YP0OHbDn7OTcL3Vt0FJ3zk1u4wxBrhUbiIL/VDkvnJQY5miBjYcOBrt6Rh/PsQo+zOAxq
- BPxR8/2Ux4bDDzt/kE53qzo4cu1akh32W4ofKjQyaHpQmrS53ycdOA+dyh0FABdjWq/etQt+i
- o72/tBKt4yYcuPy3CmlnA/nGNvCY0hHSc5goE0KJneF2hFbl2tEjPm1DHb9CBpXGergBrmS/a
- P5f1b/cXXmL8Y3V8AA9xJ5BUz6Maxqfq/UXKOddTIcG96yeqa36GhgGKCTgrc8KiBnm5WNqZY
- exjbRPEUelHDSTc+270w==
-Received-SPF: pass client-ip=212.227.15.18; envelope-from=xypron.glpk@gmx.de;
+X-Provags-ID: V03:K1:+wiiz/+rgS9vMrTWbzbBlm+HsdU7Y+heQg67VjvFaUjEumqW4RD
+ fsjt8o4q+FE5kSdVG9d0U3r7/EPOy0S5cOycSvg8W9eGcecG/hv/zwowYxZgjmoGcmVefV+
+ 4PDOUzEVYy8eNpOb/uwASdcY3dYWIZ1//C0UO6nskMuF3uYpZLgCzMfk6Z6BcqUHbhs3gUZ
+ xln6b65n0fH2yUL1HGNhw==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:JfoLvgPMeuk=:CXs8QC7uiBVJBZIoaiHVzQ
+ V4fzVp9UsWRrm4fEVg+q4yYL/oKKwWwvIsjD0YdiIVDgZfQPqSzMl/vpb0UaPymq8kkPuI3SC
+ ZW4aChg41WVaJg0I4XAMZ23WdUO+dAAw7AQ7pj4G0xP1VajgRT0pMb9FMu5z/RKxp+eaAfX3k
+ wSKDaTUCg0DDLMbcEDv8Cp1Msv4PudMztt9qzkNhfWCSrzv5JPWA9Inaurkwm0TolYBZhx5LQ
+ uOl986vPWcJCvxvTsYrWcsM+MXLpNfknXDB/tTcW4X5oDqilTLc/j96xpU+6dLh6jIddPEtbW
+ 5BNuqb2GwBqa0z06bGjXBUp1el+AfrhH72DLk5X2qzuflSOW+9tdgu/545vS/TlU+hqLQ9GbN
+ veKdh10Co4s2pzTG7D/NuIZH7wW9ho9sDQtxl8lq63E1j6Yp6NCZhqV119FAyEpUGpF2T+taf
+ 0QaaDMbhffdYxvgazDGl6q6dVxOnM7JWnaYAlKUwVnAH9sMIQ7eXXffCJtmQLeZL34HC4f1hM
+ hpGaAESAlKzAVE41haZxHDBm8K+Ycvx6vNkVkZSWMPNekENL4JiEewJLxYIey9+AFM63Cc2ev
+ UTBhHKQEWAhShmAs2DYMxz2O3zzte2MAWIDa9MggG+WwdfhHv+khqZIaU/BEsMafkAJaT++Iu
+ uXnK1mk8Gg/s/vMRy5qu7bkHtn6p/aSnXvWl4AZciaS0PjOrGQi8Bg69x4E5btcfVW2PaM5OY
+ r28PbUuHwJXNYrLMgh6dCHAo1UOAMBVKWUxzAntwrfHAPapLoeIwUaT01C/3qDvTBzyTyQPPC
+ 5ahkvefbsVgKq5flj2bL2MxlYNa8wnFHcElFRVGVIXM+q3jF6K2bkFsVtlVPOaFCyOZ6rDC2Y
+ Z5Ff+KlWvQOEFAirQ7oQ==
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=xypron.glpk@gmx.de;
  helo=mout.gmx.net
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -71,43 +71,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jan 2021 15:32:58 -0000
+X-List-Received-Date: Fri, 29 Jan 2021 16:56:17 -0000
 
-According to the Embedded Base Boot Requirements (EBBR) specification the
-device-tree passed to Linux as a configuration table must reside in
-EfiACPIReclaimMemory.
+UEFI specification 2.8 errata B introduced the EFI_RT_PROPERTIES_TABLE
+describing the services available at runtime.
+
+The lsefisystab command is used to display installed EFI configuration
+tables. Currently it only shows the GUID but not a short text for the new
+table.
+
+Provide a short text for the  EFI_RT_PROPERTIES_TABLE_GUID.
 
 Signed-off-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
 =2D--
-Resend due to Leif's changed email address
-=2D--
- grub-core/loader/efi/fdt.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ grub-core/commands/efi/lsefisystab.c | 1 +
+ include/grub/efi/api.h               | 5 +++++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
-index ee9c5592c..57ee81686 100644
-=2D-- a/grub-core/loader/efi/fdt.c
-+++ b/grub-core/loader/efi/fdt.c
-@@ -25,6 +25,7 @@
- #include <grub/efi/efi.h>
- #include <grub/efi/fdtload.h>
- #include <grub/efi/memory.h>
-+#include <grub/cpu/efi/memory.h>
+diff --git a/grub-core/commands/efi/lsefisystab.c b/grub-core/commands/efi=
+/lsefisystab.c
+index d29188efa..456198e5f 100644
+=2D-- a/grub-core/commands/efi/lsefisystab.c
++++ b/grub-core/commands/efi/lsefisystab.c
+@@ -47,6 +47,7 @@ static const struct guid_mapping guid_mappings[] =3D
+     { GRUB_EFI_LZMA_CUSTOM_DECOMPRESS_GUID, "LZMA CUSTOM DECOMPRESS"},
+     { GRUB_EFI_MEMORY_TYPE_INFORMATION_GUID, "MEMORY TYPE INFO"},
+     { GRUB_EFI_MPS_TABLE_GUID, "MPS"},
++    { GRUB_EFI_RT_PROPERTIES_TABLE_GUID, "RT PROPERTIES"},
+     { GRUB_EFI_SAL_TABLE_GUID, "SAL"},
+     { GRUB_EFI_SMBIOS_TABLE_GUID, "SMBIOS"},
+     { GRUB_EFI_SMBIOS3_TABLE_GUID, "SMBIOS3"},
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index 39733585b..34109861a 100644
+=2D-- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -344,6 +344,11 @@
+     { 0xab, 0xb6, 0x3d, 0xd8, 0x10, 0xdd, 0x8b, 0x23 } \
+   }
 
- static void *loaded_fdt;
- static void *fdt;
-@@ -60,7 +61,10 @@ grub_fdt_load (grub_size_t additional_size)
-   size +=3D additional_size;
-
-   grub_dprintf ("linux", "allocating %d bytes for fdt\n", size);
--  fdt =3D grub_efi_allocate_any_pages (GRUB_EFI_BYTES_TO_PAGES (size));
-+  fdt =3D grub_efi_allocate_pages_real (GRUB_EFI_MAX_USABLE_ADDRESS,
-+				      GRUB_EFI_BYTES_TO_PAGES (size),
-+				      GRUB_EFI_ALLOCATE_MAX_ADDRESS,
-+				      GRUB_EFI_ACPI_RECLAIM_MEMORY);
-   if (!fdt)
-     return NULL;
-
++#define GRUB_EFI_RT_PROPERTIES_TABLE_GUID \
++  { 0xeb66918a, 0x7eef, 0x402a, \
++    { 0x84, 0x2e, 0x93, 0x1d, 0x21, 0xc3, 0x8a, 0xe9 } \
++  }
++
+ struct grub_efi_sal_system_table
+ {
+   grub_uint32_t signature;
 =2D-
 2.29.2
 
