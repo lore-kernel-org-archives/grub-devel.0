@@ -1,64 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l5X4J-0004W8-NO
-	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2021 11:56:23 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43420)
+	id 1l6Vmz-0005Ky-Ug
+	for mharc-grub-devel@gnu.org; Mon, 01 Feb 2021 04:46:34 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53528)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1l5X48-0004UL-7H
- for grub-devel@gnu.org; Fri, 29 Jan 2021 11:56:14 -0500
-Received: from mout.gmx.net ([212.227.17.20]:53417)
+ (Exim 4.90_1) (envelope-from <ml.lawnick@gmx.de>) id 1l6Vmu-0005KM-CW
+ for grub-devel@gnu.org; Mon, 01 Feb 2021 04:46:28 -0500
+Received: from mout.gmx.net ([212.227.15.18]:46023)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1l5X46-0000bv-6e
- for grub-devel@gnu.org; Fri, 29 Jan 2021 11:56:11 -0500
+ (Exim 4.90_1) (envelope-from <ml.lawnick@gmx.de>) id 1l6Vmr-0003xm-JL
+ for grub-devel@gnu.org; Mon, 01 Feb 2021 04:46:28 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1611939364;
- bh=02RKNh6OFnJqPXIc944vuacZ9oII2o2HASXqR1nkJsk=;
- h=X-UI-Sender-Class:From:To:Cc:Subject:Date;
- b=Jcg6huk5Q7v3ExpmCHO5usegrsf3E2/igmphmmuvVov18hicOZclyWl9tp6Y8r1rU
- mv6FDp+B0fU2X4tK9QY1wvE3aDluqaJz+pYhtdI35G17bRGwzZ1fKYv1l3AuJqYgCw
- JBcms71esWLwOuo8s/okzPawXD6EOSGCIl8hDyFQ=
+ s=badeba3b8450; t=1612172780;
+ bh=JS/y+FKhn67VVZsyRfZ5wX82xSPo6mWtpJ2/dSXAJ1Q=;
+ h=X-UI-Sender-Class:Subject:To:References:From:Date:In-Reply-To;
+ b=bROgcr4d6c7QoIKJfnFSrZ1uSXTJ6hmlFq2DcgFBTkAfroaHesif2bLYJlg1bkagD
+ JbuZWjvqlCgmKMnI7r0TyRqVBOzRlHiQRPLIljMq+uIhKafxmd/fdn9QShO0yQrjN+
+ OsmTQTIl4xALj/QJ31KeX9jsXw/0HhfEOh/wYA/E=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from localhost.localdomain ([62.143.246.89]) by mail.gmx.net
- (mrgmx105 [212.227.17.174]) with ESMTPSA (Nemesis) id
- 1MhlKy-1laS2N3rBg-00dnX6; Fri, 29 Jan 2021 17:56:04 +0100
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Leif Lindholm <leif.lindholm@linaro.org>, grub-devel@gnu.org,
- Heinrich Schuchardt <xypron.glpk@gmx.de>
-Subject: [PATCH 1/1] lsefisystab: short text for EFI_RT_PROPERTIES_TABLE_GUID
-Date: Fri, 29 Jan 2021 17:55:51 +0100
-Message-Id: <20210129165551.759-1-xypron.glpk@gmx.de>
-X-Mailer: git-send-email 2.29.2
+Received: from [172.30.9.7] ([131.228.32.167]) by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MiaY9-1lZGEV2pOB-00fjBq for
+ <grub-devel@gnu.org>; Mon, 01 Feb 2021 10:46:20 +0100
+Subject: Re: [RFC] efi spi flash support - where to place
+To: grub-devel@gnu.org
+References: <2d4eb2cf-bdef-930e-f87a-689c16127390@gmx.de>
+ <280c9985-2be9-df27-c58c-e1d32fe82f0e@molgen.mpg.de>
+ <041f9948-dfeb-459a-deb6-f0fcc27d4811@gmx.de>
+ <cab0e912-e919-094a-8aef-7fa5222589ef@molgen.mpg.de>
+From: Michael Lawnick <ml.lawnick@gmx.de>
+Message-ID: <752d756d-d785-0f7c-df2e-10354d23faa6@gmx.de>
+Date: Mon, 1 Feb 2021 10:46:19 +0100
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.7.0
 MIME-Version: 1.0
+In-Reply-To: <cab0e912-e919-094a-8aef-7fa5222589ef@molgen.mpg.de>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:+wiiz/+rgS9vMrTWbzbBlm+HsdU7Y+heQg67VjvFaUjEumqW4RD
- fsjt8o4q+FE5kSdVG9d0U3r7/EPOy0S5cOycSvg8W9eGcecG/hv/zwowYxZgjmoGcmVefV+
- 4PDOUzEVYy8eNpOb/uwASdcY3dYWIZ1//C0UO6nskMuF3uYpZLgCzMfk6Z6BcqUHbhs3gUZ
- xln6b65n0fH2yUL1HGNhw==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:JfoLvgPMeuk=:CXs8QC7uiBVJBZIoaiHVzQ
- V4fzVp9UsWRrm4fEVg+q4yYL/oKKwWwvIsjD0YdiIVDgZfQPqSzMl/vpb0UaPymq8kkPuI3SC
- ZW4aChg41WVaJg0I4XAMZ23WdUO+dAAw7AQ7pj4G0xP1VajgRT0pMb9FMu5z/RKxp+eaAfX3k
- wSKDaTUCg0DDLMbcEDv8Cp1Msv4PudMztt9qzkNhfWCSrzv5JPWA9Inaurkwm0TolYBZhx5LQ
- uOl986vPWcJCvxvTsYrWcsM+MXLpNfknXDB/tTcW4X5oDqilTLc/j96xpU+6dLh6jIddPEtbW
- 5BNuqb2GwBqa0z06bGjXBUp1el+AfrhH72DLk5X2qzuflSOW+9tdgu/545vS/TlU+hqLQ9GbN
- veKdh10Co4s2pzTG7D/NuIZH7wW9ho9sDQtxl8lq63E1j6Yp6NCZhqV119FAyEpUGpF2T+taf
- 0QaaDMbhffdYxvgazDGl6q6dVxOnM7JWnaYAlKUwVnAH9sMIQ7eXXffCJtmQLeZL34HC4f1hM
- hpGaAESAlKzAVE41haZxHDBm8K+Ycvx6vNkVkZSWMPNekENL4JiEewJLxYIey9+AFM63Cc2ev
- UTBhHKQEWAhShmAs2DYMxz2O3zzte2MAWIDa9MggG+WwdfhHv+khqZIaU/BEsMafkAJaT++Iu
- uXnK1mk8Gg/s/vMRy5qu7bkHtn6p/aSnXvWl4AZciaS0PjOrGQi8Bg69x4E5btcfVW2PaM5OY
- r28PbUuHwJXNYrLMgh6dCHAo1UOAMBVKWUxzAntwrfHAPapLoeIwUaT01C/3qDvTBzyTyQPPC
- 5ahkvefbsVgKq5flj2bL2MxlYNa8wnFHcElFRVGVIXM+q3jF6K2bkFsVtlVPOaFCyOZ6rDC2Y
- Z5Ff+KlWvQOEFAirQ7oQ==
-Received-SPF: pass client-ip=212.227.17.20; envelope-from=xypron.glpk@gmx.de;
+X-Provags-ID: V03:K1:OafLWwsNsSzV/56xPZbtDiJYpsFFXN4tX9O0oRVlCP/mOj9H/Gj
+ BN3DZhc7C16r+CFJWeaoF6FDW9KhCkFQOzkcIJGy03DqZwKvATRaeuFznxmYlpHTP3zvbNN
+ NasmjI7YSiDs32qktWn+wV36WYXS1XGiIN/M+0iZJnpIpBV2SXh2gD7QvnASJoq6y4mWOWa
+ N3oCs2PqAEkTPEbhHedAA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:mWk44x7kjZ0=:WiIgxbkMYXVf06c0IC4uHY
+ LBJuaXNCcDNQWA69fX9TRBWUqCkHny/ynmsnvhMi3HrZFcu4H177rf9hYYcrHEblYMf4rwFGX
+ oaUObxmmvMKgWtRZ6bJLTnSuanXAUnWiEtyVkxiPsAmKSUIKzIcL5RhLmHjDAeqyLLhLv/ZQK
+ EKceYs7bNx1XTU8XqIeE4xZQHqJKxe0kFx9JE1cN32RZ9l5b8iH+vVyBEif1qMvFLr0FIjPAh
+ UbGr1YmROzGbjEjh1B3M6H+dMgHgE+pLNrJhUqLjSihOq5wltQBzXkvF54z902aQjz7TjW//c
+ ml/GHSSpotwowTztTKKtYGviRWsMgwVTE9OfKPJU1bNuxeYcci58r6NFiSINBY9qhtvAF0Q+T
+ VL/VLnbNJPw4t8dGCU75zke3ttLU6m9ocarcOFjOwWCZ7Yzeqtq73ZN8EIth1EghiERjy6rEj
+ AV5nOiuSIsgS8otSoveNimxWeDVYUQprci50lZC6HkE4yu3eQKIDuyJQhEckkZsjL1/KiOsWM
+ ZksPBmPLvJbCiRS1obiGDgWb1GejOjPJPeZtQQedc8tADppQ+oBOXyroVJMAyFeqLPvM7UMa8
+ H1GJwm5mdF3kT6oYED1mrEEKh1qhk5lDlBNl3e6/IHNd4gvX1YrnY5VgKL5SFRQspcDXj+wN4
+ eXBRsIQYGM6jkEGWEYLCehXyi4XvaQbt0RBWlAjh+CcxA7b7JnzBXScoz7Cs/jmKEpDsg7q/I
+ AubHNex/chEcQwoT1lmZNfmzLKktFfmf6aWn7+MyeRvSUgd6mTm5TBVMKMQePfp4onM9hM9fn
+ ML0cYmV6F+jQMIACwmja4C32+VkdIppU8kUJOuFzVbm+LZONzFqWVNwlSBTC9P0aXnZnvLW6P
+ w/QUDbWXOG5yxbkDDWLw==
+Received-SPF: pass client-ip=212.227.15.18; envelope-from=ml.lawnick@gmx.de;
  helo=mout.gmx.net
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.079,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -71,53 +75,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jan 2021 16:56:17 -0000
+X-List-Received-Date: Mon, 01 Feb 2021 09:46:28 -0000
 
-UEFI specification 2.8 errata B introduced the EFI_RT_PROPERTIES_TABLE
-describing the services available at runtime.
+Am 22.01.2021 um 16:58 schrieb Paul Menzel:
+>> I'm not (yet) in sync with grub timeline, when is next release planned
+>> (last commit date)?
+>
+> March *last* year sometime? ;-) I think the current date is March,
+> though re-reading the list posts, do not hold your breath, that it will
+> be committed, as the maintainers won=E2=80=99t have time to apply the co=
+mmit.
 
-The lsefisystab command is used to display installed EFI configuration
-tables. Currently it only shows the GUID but not a short text for the new
-table.
+:-)
 
-Provide a short text for the  EFI_RT_PROPERTIES_TABLE_GUID.
+My commitr is currently in approval process for upstream by company.
+Hope to get a 'go' next week.
 
-Signed-off-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
-=2D--
- grub-core/commands/efi/lsefisystab.c | 1 +
- include/grub/efi/api.h               | 5 +++++
- 2 files changed, 6 insertions(+)
+In parallel I am now working on EFI_PCI_IO_CONTROL and run into a
+problem while trying to find a common API:
+ From U-Boot I am accustomed to #define CONFIG_xxxxx usage. This
+approach seems not to be used in GRUB but just module selection.
 
-diff --git a/grub-core/commands/efi/lsefisystab.c b/grub-core/commands/efi=
-/lsefisystab.c
-index d29188efa..456198e5f 100644
-=2D-- a/grub-core/commands/efi/lsefisystab.c
-+++ b/grub-core/commands/efi/lsefisystab.c
-@@ -47,6 +47,7 @@ static const struct guid_mapping guid_mappings[] =3D
-     { GRUB_EFI_LZMA_CUSTOM_DECOMPRESS_GUID, "LZMA CUSTOM DECOMPRESS"},
-     { GRUB_EFI_MEMORY_TYPE_INFORMATION_GUID, "MEMORY TYPE INFO"},
-     { GRUB_EFI_MPS_TABLE_GUID, "MPS"},
-+    { GRUB_EFI_RT_PROPERTIES_TABLE_GUID, "RT PROPERTIES"},
-     { GRUB_EFI_SAL_TABLE_GUID, "SAL"},
-     { GRUB_EFI_SMBIOS_TABLE_GUID, "SMBIOS"},
-     { GRUB_EFI_SMBIOS3_TABLE_GUID, "SMBIOS3"},
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 39733585b..34109861a 100644
-=2D-- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -344,6 +344,11 @@
-     { 0xab, 0xb6, 0x3d, 0xd8, 0x10, 0xdd, 0x8b, 0x23 } \
-   }
+How can I control compilation of component selection dependent code
+parts, especially in header files?
+e.g. something like this (noted just for demo)
+#ifdef EFI_PCI
+typedef struct pci_dev {
+EFI_type *attr1;
+EFI_type *attr2;
+};
+#else
+typedef struct pci_dev {
+grub_type *attr3;
+grub_type *attr4;
+};
+#endif
 
-+#define GRUB_EFI_RT_PROPERTIES_TABLE_GUID \
-+  { 0xeb66918a, 0x7eef, 0x402a, \
-+    { 0x84, 0x2e, 0x93, 0x1d, 0x21, 0xc3, 0x8a, 0xe9 } \
-+  }
-+
- struct grub_efi_sal_system_table
- {
-   grub_uint32_t signature;
 =2D-
-2.29.2
-
+KR
+Michael
 
