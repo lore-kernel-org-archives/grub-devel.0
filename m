@@ -1,55 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l7a9Y-0000qh-IB
-	for mharc-grub-devel@gnu.org; Thu, 04 Feb 2021 03:38:16 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60648)
+	id 1l7aEk-0005ow-H3
+	for mharc-grub-devel@gnu.org; Thu, 04 Feb 2021 03:43:38 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33706)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ml.lawnick@gmx.de>) id 1l7a9X-0000oL-C6
- for grub-devel@gnu.org; Thu, 04 Feb 2021 03:38:15 -0500
-Received: from mout.gmx.net ([212.227.15.15]:45265)
+ (Exim 4.90_1) (envelope-from <ml.lawnick@gmx.de>) id 1l7aEi-0005mx-FN
+ for grub-devel@gnu.org; Thu, 04 Feb 2021 03:43:36 -0500
+Received: from mout.gmx.net ([212.227.15.18]:47149)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ml.lawnick@gmx.de>) id 1l7a9U-0005gi-5b
- for grub-devel@gnu.org; Thu, 04 Feb 2021 03:38:15 -0500
+ (Exim 4.90_1) (envelope-from <ml.lawnick@gmx.de>) id 1l7aEg-000857-5A
+ for grub-devel@gnu.org; Thu, 04 Feb 2021 03:43:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1612427887;
- bh=1UarQfw4mgV6I0nJpZWyvVsQuqy5H6Ar6xg+oFpn89g=;
- h=X-UI-Sender-Class:To:From:Subject:Date;
- b=SUBMQ5DqgjU8/qoI+5ku5gOLzIzsMTfqGVMoBNEw+UrZsd4V5ihYwLpgXBVp1JrKa
- Ri1xgla8hhoy0Ke3/485pzA4lwVDIYqUF+nMB46m0jwm2LXmHKZSqz9625PtPaZzQQ
- 1+SbION01hPCy294zqy9MoPTObryzEHjnHUgY5nA=
+ s=badeba3b8450; t=1612428211;
+ bh=7ys/s7WyEus+Zs+LHm/Ne1XqtxMEWwp+cGOpr5kn47A=;
+ h=X-UI-Sender-Class:Subject:From:To:Reply-To:References:Date:
+ In-Reply-To;
+ b=OiYshr4adCNeU4+fIprFI+Jmyf4jcfMzbFsoZgeIRASLoL6HmM5tcghwbOBu1v5B0
+ IgGPks9AbuSiAyLqxfrxMT8yUSt8rcZ8z2WeV8FFrGdr2zmHCrOQPpBBuS35DBDgMF
+ 1AEAumPvqnGkSF8Y6G2xpz39pGos2D5iIiT8Nb74=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [172.30.9.6] ([131.228.32.166]) by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MOiHl-1lIv4K27UF-00Q9BP for
- <grub-devel@gnu.org>; Thu, 04 Feb 2021 09:38:07 +0100
-To: The development of GNU GRUB <grub-devel@gnu.org>
+Received: from [172.30.9.6] ([131.228.32.166]) by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MhlKs-1lcE5L2N16-00doZN for
+ <grub-devel@gnu.org>; Thu, 04 Feb 2021 09:43:31 +0100
+Subject: [PATCH 2/2] efi: SPI NOR flash support
 From: Michael Lawnick <ml.lawnick@gmx.de>
-Subject: [PATCH 1/2] efi: SPI NOR flash support
-Message-ID: <fc83daf2-f8ef-29ec-bad2-478b9225f0ff@gmx.de>
-Date: Thu, 4 Feb 2021 09:38:06 +0100
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <fc83daf2-f8ef-29ec-bad2-478b9225f0ff@gmx.de>
+Message-ID: <240d421b-6bb2-bb91-45f7-c1b680f8e4ba@gmx.de>
+Date: Thu, 4 Feb 2021 09:43:30 +0100
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
  Thunderbird/78.7.0
 MIME-Version: 1.0
+In-Reply-To: <fc83daf2-f8ef-29ec-bad2-478b9225f0ff@gmx.de>
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:3jQQywDRRh/JCFlGeH5Ke3WgY/WKhPrDuZU07+syMCKXT7BzssC
- +JgpXo7zcH6p3nhMYM3FH5H/1mTj2GJEEeKXdM++IDwk7xK/fz0mvmefpeASQir2uw2f431
- NuWtKEHfcDWXHVgwQoGedPz/DWGpb7c0N9aYYeqdFWhmSvOk2OsNkLCQ2i9CP9hcw2F/3gG
- DSB5/9i0xuRPYxIOwPYrQ==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:awJXgQz3gao=:1mFPOPqVOzJoLqBcGyO9Ip
- 8rCNxH9s/QhXmos+GjJ/UaRe6cqH/DkgsP1jg5MuZQhY45rvQ3qoRPoqtq818BSCN+AYAz8Tp
- 7WEBA42Qk1A1Rct46goApkUrTFxfCf/iW0npF4kXOed+neLPSee3K/imvgwLqyVRG9bKqnE/T
- tEUaDl2WwRf2iRv1+eVb+ZB2h32kBX9sVKMyfCFZCKgNqaz+3Sv1F9ebYRAqFJXrvoEv4jyjv
- aI3+HdITRcrhr8hdWWQIYUAsqPwNA78bR0uAC+TnXHJxCIjpE5xpQ6tgFe+/7QNnp5FdyFDLv
- VjKTQ0YMz5Uq4Tw3PP2FT8MUXgyt7Ny9EpGyukCsVw8x+NLhZxeRwYXUOk48kJwdXBmvc0CRB
- lfxaODhzLX0gBtzCyudPstISUcyTjHRkeN6aXyVHID73ivIruVmGLFkZAB6iy3mzOKJprmP5Z
- 7JlXeesKGlp+LRrpBjXDmqyc/hPWwmlDs8tZQZJDrIUIMluIRpJacSUXtmIuxi2PxJ9UMImJy
- ICwNvs1Eegrc83b3gqg9beWGA5M1OfJtwJ90WNAhm9/XB1YUH//BqOG4kcXMXx0nZ2GinD0aA
- xCUHCcTlfUuJn0tLBiG6KK20jAHOAgd0N8BWb/9kZV9gQdG5sT5zkugrTZTneJxvh3SBli6AP
- +e5SV6hi2Hgm9JFaCuuAJ+GN8S7It9ZXbVmW/vpNgUa6lSXo587kMRw9+2+YlJtOalaSAeiGL
- +ZjKVmqYi/2Jka0+4l+v0AV3lecN8Q9qQSLDwCA8Vi9JOYDRcJUK6V0LRejCQJgprs++IayQL
- w3cdgO5t/9QtMCPuDan7MP4a0y++VG1tDSLY7QQ4KMOp7eDhEZ3ga6v4i4XNB+hr6d+2AAJau
- NXWT2Y2JdVjv2qy5bneg==
-Received-SPF: pass client-ip=212.227.15.15; envelope-from=ml.lawnick@gmx.de;
+X-Provags-ID: V03:K1:OzeXRHULKFcgFT0m+Ug4XyJKTnYsU6qzN6GuQLFYekQLvq+gdYH
+ YVKhhYimwf8JqSg46nfuLmQJQYkN/i7EZ7aC70+gWphEs77uTi2mOwoWZv5usCxVLxLihva
+ bU9xZ2hd8hE2qYibiOG/HBr/ruHnEMGmUloXLw5rgSoqQ/vIypVYHz/zSm4xXSd1IlXeD2a
+ EWaAFRMWp9hs2WkSgwRTw==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:30mzEK1jNPQ=:BZqDJ5UkKvbqpwuCNspJ1s
+ e6X1PTg/YIRnSfJecG3eHP4wjwuiuutQwgaQiYuwQ3RhfPel98hbjmrEg57fSmlWBl55IGR4Z
+ rclQvZ0oxV8BC9ujwmuGhnP0IH/PGWk0A6v1Wu+dslg4ea1rxpeAvmwUhzACnSVCHvtS/3Wn+
+ aUObBUKTVC2pJeWz9asbCEUH3+WNA0IU6A/R9gzuX03ndIlKRPxYWhXTNHjen948nlKSDHQBe
+ pT0tFTIP76niPf5qZmjXTQJoABY4pOAjnIaDVkdVFUK4FI2nEJENAvjcwDbpyfqsh8Tu4OVNL
+ 77m6VzMIHBcxAzxskwKHpazOcOzjeaA9N94p7+5LU98BWzq5lxZwqJYdYTVsJAlyilDI9gMMq
+ t4MvEtY0W1J3B8EvOotMkvzn0Jbn7sPzEwI9X/cJtJi8hRD+nxzQqBzneVcj1ng2GhOyifMpR
+ uDlNhHbS70Ghtxh1LdTqaQSBJ7QDab0sSEPl5EQ+KIBNSOE7SUcFuVQIfU59cSPDNuVAeCKjn
+ E9nt79UyfV4ezFS7nUFhc2wWPhaQa3Mcs52720SggHn2A+JBoy8NUeq8tAGI12Hu6acoGON43
+ oRZRXMBomGurnOoQoDkSTwmoZX3yp86r8VCq1doEmu9QIhmnwzskm0eINGng9K8zVCeYWLwfS
+ GmTXp90WZ3ZnaGF9SSIK4/D5XLixElr1RBcB3rSqCz1EPOfAmStx3gNWo0PdiEBaeIGfRQHpR
+ Ji8xqY+eeBOuhrcM1XZuZePJB1E/NP9FWW0yy9ZtpOtFn7rGOV5H1lU0Yd6OW1sM37UHTkRLZ
+ yAKvH2l/AJ7vLzGX9wZVXRnUOZ9sR3jM8yZQImzW0YhMFuM6uWxBugYQEDLWUw2rIUb2IlKTd
+ OFzVv3iyZCtJqinFh3kQ==
+Received-SPF: pass client-ip=212.227.15.18; envelope-from=ml.lawnick@gmx.de;
  helo=mout.gmx.net
 X-Spam_score_int: -25
 X-Spam_score: -2.6
@@ -70,62 +74,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Feb 2021 08:38:15 -0000
+X-List-Received-Date: Thu, 04 Feb 2021 08:43:36 -0000
 
-Add EFI SPI NOR driver
+Add SPI NOR flash to command line
+Based on patch '[PATCH 1/2] efi: SPI NOR flash support'
+add command line functionality for interactive access
+to SPI NOR flash.
 
-Use UEFI interface for accessing SPI NOR flashes.
-If supported the implementation of UEFI boot software abstracts
-away all those ugly H/W details like SPI controller or protocol.
-Provided functions:
-grub_efi_spi_nor_
-	init
-	erase
-	write
-	read
-	flash_size
-	flash_id
-	erase_block_size
-
-This driver might be used for further abstraction to a common
-(SPI) flash interface.
+Supported commands:
+spi_nor
+      init  - establish communication to a flash part
+      read  - read from flash part to memory or print hexdump
+      write - write to flash part from memory
+      erase - erase some erase blocks
 
 Signed-off-by: Michael Lawnick <michael.lawnick@nokia.com>
 =2D--
+
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 68b9e9f68..4d775e5f6 100644
+index 4d775e5f6..403a5432f 100644
 =2D-- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -446,7 +446,7 @@ image =3D {
-    i386_pc =3D boot/i386/pc/boot.S;
-
-    cppflags =3D '-DHYBRID_BOOT=3D1';
--
-+
-    i386_pc_ldflags =3D '$(TARGET_IMG_LDFLAGS)';
-    i386_pc_ldflags =3D '$(TARGET_IMG_BASE_LDOPT),0x7C00';
-
-@@ -656,6 +656,12 @@ module =3D {
-    enable =3D i386_multiboot;
+@@ -659,6 +659,7 @@ module =3D {
+  module =3D {
+    name =3D efi_spi_nor;
+    common =3D bus/spi/efi_spi_nor.c;
++  common =3D commands/efi/spinorcmd.c;
+    enable =3D efi;
   };
 
-+module =3D {
-+  name =3D efi_spi_nor;
-+  common =3D bus/spi/efi_spi_nor.c;
-+  enable =3D efi;
-+};
-+
-  module =3D {
-    name =3D nativedisk;
-    common =3D commands/nativedisk.c;
-diff --git a/grub-core/bus/spi/efi_spi_nor.c
-b/grub-core/bus/spi/efi_spi_nor.c
+diff --git a/grub-core/commands/efi/spinorcmd.c
+b/grub-core/commands/efi/spinorcmd.c
 new file mode 100644
-index 000000000..0e073b436
+index 000000000..c55a900aa
 =2D-- /dev/null
-+++ b/grub-core/bus/spi/efi_spi_nor.c
-@@ -0,0 +1,298 @@
-+/*  efi_spi_nor.c  - Give access to SPI NOR flash through UEFI interface.
++++ b/grub-core/commands/efi/spinorcmd.c
+@@ -0,0 +1,253 @@
++/*  spinorcmd.c  - Give access to SPI NOR flash on command line.
 + *  Copyright 2021 Nokia
 + *  Licensed under the GNU General Public License v3.0 only
 + *  SPDX-License-Identifier: GPL-3.0-only
@@ -146,360 +131,246 @@ index 000000000..0e073b436
 + *  You should have received a copy of the GNU General Public License
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
-+#include <grub/command.h>
++#include <grub/types.h>
 +#include <grub/misc.h>
 +#include <grub/mm.h>
-+#include <grub/types.h>
 +#include <grub/efi/api.h>
 +#include <grub/efi/efi.h>
 +#include <grub/efi/efi_spi_nor.h>
++#include <grub/command.h>
 +
 +GRUB_MOD_LICENSE ("GPLv3+");
 +
-+#define EFI_SPI_NOR_FLASH_PROTOCOL_GUID \
-+	{ 0xb57ec3fe, 0xf833, 0x4ba6, \
-+		{0x85, 0x78, 0x2a, 0x7d, 0x6a, 0x87, 0x44, 0x4b} \
++static void *cli_spi_flash_device =3D NULL;
++
++static void
++usage (void)
++{
++	grub_printf("spi_nor - access SPI NOR flash through UEFI API\n");
++	grub_printf("Usage:\n");
++	grub_printf("  spi_nor init|read|write|format <args>\n");
++	grub_printf("      init [-id <id0 id1 id2>] [-cnt <count>]\n");
++	grub_printf("             to be called once before operation on a
+device.\n");
++	grub_printf("             <id>    : optional up to 3 bytes flash
+identifier\n");
++	grub_printf("                       to match against\n");
++	grub_printf("             <count> : use n-th occurance of device\n");
++	grub_printf("                       (can be combined with <id>)\n");
++	grub_printf("      read <offset> <bytes> [<addr>]\n");
++	grub_printf("             read and dump/save bytes\n");
++	grub_printf("      write <offset> <bytes> <addr>\n");
++	grub_printf("             write bytes from <addr> to flash\n");
++	grub_printf("      erase <offset> <bytes>\n");
++	grub_printf("             format area \n");
++	grub_printf("             (<offset> and <bytes> must be erase block
+alligned)\n");
++	grub_printf("\n");
++}
++
++/*  get_init_args - return index and number of -id and/or -cnt arguments
++	handle 4 possible inputs:
++	- spi_nor init -id <id0> <id1> -cnt <count>
++	- spi_nor init -cnt <count> -id <id0>
++	- spi_nor init -cnt <count>
++	- spi_nor init -id <id0> <id1> <id2>
++*/
++static int get_init_args(int argc, char **args, int *id_idx, int
+*id_cnt, int *cnt_idx)
++{
++	int opt_idx =3D 1;
++	*id_idx =3D 0;
++	*cnt_idx =3D 0;
++	*id_cnt =3D 0;
++
++	while (opt_idx < argc) {
++		if (!grub_strcmp(args[opt_idx],"-id")) {
++			opt_idx++;
++			*id_idx =3D opt_idx;
++
++			while ((opt_idx < argc)
++					&& (grub_strcmp(args[opt_idx], "-cnt"))
++					&& (*id_cnt < 3)) {
++				opt_idx++;
++				*id_cnt =3D *id_cnt + 1;
++			}
++
++			if (*id_cnt =3D=3D 0)
++				return 1;
++		} else if (!grub_strcmp(args[opt_idx],"-cnt")) {
++			if (argc > opt_idx + 1) {
++				*cnt_idx =3D opt_idx + 1;
++				opt_idx +=3D 2;
++			} else {
++				return 1;
++			}
++		} else {
++			return 1;
++		}
 +	}
 +
-+#define EFI_FLASHID_LEN 3
++	return 0;
++}
 +
-+struct efi_spi_nor_flash_protocol {
-+	struct spi_nor	*spi_peripheral;
-+	grub_efi_uint32_t	flash_size;
-+	grub_efi_uint8_t	device_id[EFI_FLASHID_LEN];
-+	grub_efi_uint32_t	erase_block_size;
-+
-+	grub_efi_status_t (* get_flash_id)(struct efi_spi_nor_flash_protocol
-*this,
-+					     grub_uint8_t *buffer);
-+	grub_efi_status_t (* read_data)(struct efi_spi_nor_flash_protocol *this,
-+					  grub_uint32_t offset, grub_uint32_t len, grub_uint8_t *data);
-+	grub_efi_status_t (* lf_read_data)(struct efi_spi_nor_flash_protocol
-*this,
-+					     grub_uint32_t offset, grub_uint32_t len, grub_uint8_t *data);
-+	grub_efi_status_t (* write_data)(struct efi_spi_nor_flash_protocol *this=
-,
-+					   grub_uint32_t offset, grub_uint32_t len, grub_uint8_t *data);
-+	grub_efi_status_t (* read_status)(struct efi_spi_nor_flash_protocol *thi=
-s,
-+					    grub_uint32_t num_bytes, grub_uint8_t *status);
-+	grub_efi_status_t (* write_status)(struct efi_spi_nor_flash_protocol
-*this,
-+					     grub_uint32_t num_bytes, grub_uint8_t *status);
-+	grub_efi_status_t (* erase_blocks)(struct efi_spi_nor_flash_protocol
-*this,
-+					     grub_uint32_t offset, grub_uint32_t blk_count);
-+};
-+
-+/* grub_efi_spi_nor_init - initialize access to SPI NOR flash device
-+ *
-+ * Search pool of SPI NOR flash devices known to underlying EFI bootware.
-+ * Use <flash_id> and <instance> to filter out devices.
-+ *
-+ * IN: flash_id     - optional, pointer to max 3 bytes
-(EFI_FLASHID_LEN) to match against
-+ *                    SPI flash JEDEC ID, use NULL if no filtering.
-+ * IN: num_id_bytes - number of bytes in flash_id. Maximum 3 bytes
-+ *                    are used for comparison.
-+ * IN: instance     - number of device occurances to skip
-+ *
-+ * returns : pointer to flash device or NULL on failure
-+ */
-+void *
-+grub_efi_spi_nor_init(grub_uint8_t *flash_id, grub_uint32_t
-num_id_bytes, grub_uint32_t instance)
++static grub_err_t
++grub_cmd_spi_nor (grub_command_t cmd __attribute__ ((unused)),
++		    int argc __attribute__ ((unused)),
++		    char **args __attribute__ ((unused)))
 +{
-+	grub_efi_guid_t efi_guid_spi_nor_flash_protocol =3D
-EFI_SPI_NOR_FLASH_PROTOCOL_GUID;
-+	grub_efi_status_t ret;
-+	grub_efi_uintn_t num_handles;
-+	grub_efi_handle_t *handles;
-+	grub_uint8_t found_id[EFI_FLASHID_LEN];
-+	grub_uint32_t idx, match_cnt=3D0;
-+	struct efi_spi_nor_flash_protocol *spi_nor;
++	grub_err_t ret;
++	int cnt_idx, id_idx, id_cnt =3D 0;
++	grub_uint8_t *device_id =3D NULL, devId[3];
++	grub_uint32_t instance =3D 0;
 +
-+	handles =3D grub_efi_locate_handle(GRUB_EFI_BY_PROTOCOL,
-+				&efi_guid_spi_nor_flash_protocol, 0,
-+				&num_handles);
-+	grub_boot_time("found %ld SPI NOR flash devices\n", num_handles);
-+
-+	if ((num_handles =3D=3D 0) || (num_handles < instance + 1))
-+		return NULL;
-+
-+	for (idx =3D 0; idx < num_handles; idx++) {
-+		spi_nor =3D grub_efi_open_protocol(handles[idx],
-+						&efi_guid_spi_nor_flash_protocol,
-+						GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-+		if (! spi_nor) {
-+			grub_error(GRUB_ERR_UNKNOWN_DEVICE, "Failed to open device protocol\n"=
-);
-+			grub_free(handles);
-+			return NULL;
-+		}
-+
-+		ret =3D spi_nor->get_flash_id(spi_nor, found_id);
-+		if (ret !=3D GRUB_EFI_SUCCESS) {
-+			grub_error(GRUB_ERR_READ_ERROR, "Failed to read flash_id\n");
-+			grub_free(handles);
-+			return NULL;
-+		}
-+
-+		/* if caller requests filtering by id */
-+		if (flash_id !=3D NULL) {
-+			grub_uint32_t id;
-+
-+			if (num_id_bytes > EFI_FLASHID_LEN)
-+				num_id_bytes =3D EFI_FLASHID_LEN;
-+
-+			for (id =3D 0; id < num_id_bytes; id++)
-+				if (flash_id[id] !=3D found_id[id])
-+					break;
-+
-+			if (id !=3D num_id_bytes)
-+				continue;
-+		}
-+
-+		if (match_cnt < instance) {
-+			match_cnt++;
-+			continue;
-+		}
-+
-+		grub_boot_time("Found flash with ID 0x%02x 0x%02x 0x%02x\n",
-+						found_id[0], found_id[1], found_id[2]);
-+
-+		grub_free(handles);
-+		return spi_nor;
++	if (argc < 1) {
++		grub_printf("Missing argument\n");
++		usage();
++		return GRUB_ERR_BAD_ARGUMENT;
 +	}
 +
-+	grub_free(handles);
-+	return NULL;
++	if (!grub_strcmp("init", args[0])) {
++		if (argc !=3D 1) {
++			if (get_init_args(argc, args, &id_idx, &id_cnt, &cnt_idx)) {
++				usage();
++				return GRUB_ERR_BAD_ARGUMENT;
++			} else {
++				if (id_idx !=3D 0) {
++					for (int i=3D0; i<id_cnt; i++)
++						devId[i] =3D grub_strtoul(args[id_idx + i], NULL, 0);
++					device_id =3D devId;
++				}
++				if (cnt_idx !=3D 0) {
++					instance =3D grub_strtoul(args[cnt_idx], NULL, 0);
++				}
++			}
++		}
++
++		cli_spi_flash_device =3D grub_efi_spi_nor_init(device_id, id_cnt,
+instance);
++		if (cli_spi_flash_device =3D=3D NULL) {
++			grub_printf("No SPI NOR flash found\n");
++			return GRUB_ERR_UNKNOWN_DEVICE;
++		}
++		grub_printf("Found dev %x, capacity 0x%x bytes, erase block size 0x%x\n=
+",
++					grub_efi_spi_nor_device_id(cli_spi_flash_device),
++					grub_efi_spi_nor_flash_size(cli_spi_flash_device),
++					grub_efi_spi_nor_erase_block_size(cli_spi_flash_device));
++		return GRUB_ERR_NONE;
++	}
++
++	if (cli_spi_flash_device =3D=3D NULL) {
++		grub_printf("No known device. Call 'init' first\n");
++		usage();
++		return GRUB_ERR_UNKNOWN_DEVICE;
++	}
++
++	if (!grub_strcmp("read", args[0])) {
++		grub_uint8_t *data;
++		grub_uint32_t offset, num_bytes, i, j;
++
++		if (argc < 3) {
++			grub_printf("Missing parameters\n");
++			usage();
++			return GRUB_ERR_BAD_ARGUMENT;
++		}
++
++		offset =3D grub_strtoul(args[1], NULL, 0);
++		num_bytes =3D grub_strtoul(args[2], NULL, 0);
++
++		if (argc =3D=3D 4) {
++			data =3D (grub_uint8_t *)grub_strtoul(args[3], NULL, 0);
++			if (data =3D=3D NULL) {
++				grub_printf("Bad memory pointer, 0 not supported.\n");
++				usage();
++				return GRUB_ERR_BAD_ARGUMENT;
++			}
++		} else {
++			data =3D grub_malloc(num_bytes);
++			if (data =3D=3D NULL) {
++				grub_printf("Out of memory.\n");
++				usage();
++				return GRUB_ERR_OUT_OF_MEMORY;
++			}
++		}
++
++		ret =3D grub_efi_spi_nor_read(cli_spi_flash_device, data, offset,
+num_bytes);
++		if (ret !=3D GRUB_ERR_NONE)
++			return ret;
++
++		if (argc =3D=3D 3) {
++			for (i=3D0; i<num_bytes; i+=3D16) {
++				grub_printf("0x%06x: ", i + offset);
++				for (j=3D0; (j<16) && (i+j<num_bytes); j++)
++					grub_printf("%02x ", data[i+j]);
++				grub_printf("\n");
++			}
++			grub_free(data);
++		}
++		return GRUB_ERR_NONE;
++	}
++
++	if (!grub_strcmp("write", args[0])) {
++		grub_uint8_t *data;
++		grub_uint32_t offset, num_bytes;
++
++		if (argc !=3D 4) {
++			grub_printf("Wrong number of parameters\n");
++			usage();
++			return GRUB_ERR_BAD_ARGUMENT;
++		}
++
++		offset =3D grub_strtoul(args[1], NULL, 0);
++		num_bytes =3D grub_strtoul(args[2], NULL, 0);
++
++		data =3D (grub_uint8_t *)grub_strtoul(args[3], NULL, 0);
++		if (data =3D=3D NULL) {
++			grub_printf("Bad memory pointer, 0 not supported.\n");
++			usage();
++			return GRUB_ERR_BAD_ARGUMENT;
++		}
++
++		ret =3D grub_efi_spi_nor_write(cli_spi_flash_device, data, offset,
+num_bytes);
++
++		return ret;
++	}
++
++	if (!grub_strcmp("erase", args[0])) {
++		grub_uint32_t offset, num_bytes;
++
++		if (argc !=3D 3) {
++			grub_printf("Wrong number of parameters\n");
++			usage();
++			return GRUB_ERR_BAD_ARGUMENT;
++		}
++
++		offset =3D grub_strtoul(args[1], NULL, 0);
++		num_bytes =3D grub_strtoul(args[2], NULL, 0);
++
++		ret =3D grub_efi_spi_nor_erase(cli_spi_flash_device, offset, num_bytes)=
+;
++
++		return ret;
++	}
++
++	grub_printf("Unknown command \"%s\"\n", args[1]);
++	usage();
++	return GRUB_ERR_BAD_ARGUMENT;
 +}
 +
-+/* grub_efi_spi_nor_flash_size - get memory size of SPI NOR flash device
-+ *
-+ * IN: efi_flash_dev - device identifier returned by grub_efi_spi_nor_ini=
-t.
-+ *
-+ * returns : memory size of flash device or 0 on failure
-+ */
-+grub_uint32_t
-+grub_efi_spi_nor_flash_size(void *efi_flash_dev)
++static grub_command_t cmd;
++
++GRUB_MOD_INIT(spinorcmd)
 +{
-+	struct efi_spi_nor_flash_protocol *spi_nor =3D efi_flash_dev;
-+
-+	if (spi_nor =3D=3D NULL)
-+		return 0;
-+
-+	return spi_nor->flash_size;
++	cmd =3D grub_register_command("spi_nor", grub_cmd_spi_nor,
++			       "", "access SPI NOR flash");
 +}
 +
-+/* grub_efi_spi_nor_device_id - get three byte JEDEC ID of SPI NOR
-flash device
-+ *
-+ * IN: efi_flash_dev - device identifier returned by grub_efi_spi_nor_ini=
-t.
-+ *
-+ * returns : three byte JEDEC ID as a uint32 or 0 on failure
-+ */
-+grub_uint32_t
-+grub_efi_spi_nor_device_id(void *efi_flash_dev)
++GRUB_MOD_FINI(spinorcmd)
 +{
-+	struct efi_spi_nor_flash_protocol *spi_nor =3D efi_flash_dev;
-+	grub_uint32_t devId =3D 0;
-+	grub_efi_status_t ret;
-+	grub_uint8_t device_id[3];
-+	int i;
-+
-+	if (spi_nor =3D=3D NULL)
-+		return 0;
-+
-+	ret =3D spi_nor->get_flash_id(spi_nor, device_id);
-+	if (ret !=3D GRUB_EFI_SUCCESS)
-+		return 0;
-+
-+	for(i=3D0; i<3;i++)
-+		devId =3D (devId<<8) + device_id[i];
-+
-+	return devId;
++	grub_unregister_command(cmd);
 +}
-+
-+/* grub_efi_spi_nor_erase_block_size - get erase block size of SPI NOR
-flash device
-+ *
-+ * Parameters for calls to grub_efi_spi_nor_erase() need to be erase
-block size
-+ * aligned.
-+ *
-+ * IN: efi_flash_dev - device identifier returned by grub_efi_spi_nor_ini=
-t.
-+ *
-+ * returns : size of erase block of flash device or 0 on failure
-+ */
-+grub_uint32_t
-+grub_efi_spi_nor_erase_block_size(void *efi_flash_dev)
-+{
-+	struct efi_spi_nor_flash_protocol *spi_nor =3D efi_flash_dev;
-+
-+	if (spi_nor =3D=3D NULL)
-+		return 0;
-+
-+	return spi_nor->erase_block_size;
-+}
-+
-+/* grub_efi_spi_nor_read - read from SPI NOR flash device
-+ *
-+ * IN:  efi_flash_dev - device identifier returned by
-grub_efi_spi_nor_init.
-+ * OUT: buffer        - pointer to an preallocated buffer of min. bytes
-size
-+ * IN:  offset        - starting point where to start to read from
-+ * IN:  bytes         - number of bytes to read from flash and write to
-buffer
-+ *
-+ * returns : GRUB_EFI_SUCCESS if all ok
-+ *           GRUB_EFI_INVALID_PARAMETER if an argument is bad
-+ *
-+ */
-+grub_err_t
-+grub_efi_spi_nor_read(void *efi_flash_dev, grub_uint8_t *buffer,
-grub_uint32_t offset, grub_uint32_t bytes)
-+{
-+	struct efi_spi_nor_flash_protocol *spi_nor =3D efi_flash_dev;
-+	grub_efi_status_t ret;
-+
-+	if (spi_nor =3D=3D NULL || buffer =3D=3D NULL)
-+		return GRUB_ERR_BAD_ARGUMENT;
-+
-+	ret =3D (spi_nor->read_data(spi_nor, offset, bytes, buffer));
-+	if (ret !=3D GRUB_EFI_SUCCESS)
-+		return grub_error(GRUB_ERR_READ_ERROR, "Failed to read data @0x%x\n",
-offset);
-+
-+	return GRUB_ERR_NONE;
-+}
-+
-+/* grub_efi_spi_nor_write - write to SPI NOR flash device
-+ *
-+ * IN: efi_flash_dev - device identifier returned by grub_efi_spi_nor_ini=
-t.
-+ * IN: buffer        - pointer to buffer containig min. bytes size data
-to write
-+ * IN: offset        - starting point where to start to write to
-+ * IN: bytes         - number of bytes to write to buffer
-+ *
-+ * returns : GRUB_EFI_SUCCESS if all ok
-+ *           GRUB_EFI_INVALID_PARAMETER if an argument is bad
-+ *
-+ */
-+grub_err_t
-+grub_efi_spi_nor_write(void *efi_flash_dev, grub_uint8_t *buffer,
-grub_uint32_t offset, grub_uint32_t bytes)
-+{
-+	struct efi_spi_nor_flash_protocol *spi_nor =3D efi_flash_dev;
-+	grub_efi_status_t ret;
-+
-+	if (spi_nor =3D=3D NULL || buffer =3D=3D NULL)
-+		return GRUB_ERR_BAD_ARGUMENT;
-+
-+	ret =3D (spi_nor->write_data(spi_nor, offset, bytes, buffer));
-+	if (ret !=3D GRUB_EFI_SUCCESS)
-+		return grub_error(GRUB_ERR_WRITE_ERROR, "Failed to write data
-@0x%x\n", offset);
-+
-+	return GRUB_ERR_NONE;
-+}
-+
-+/* grub_efi_spi_nor_erase - erase sectors on SPI NOR flash device
-+ *
-+ * Parameters offset and bytes need to be erase sector aligned, i.e.
-+ * multiples of the size returned by function
-grub_efi_spi_nor_erase_block_size()
-+ *
-+ * IN: efi_flash_dev - device identifier returned by grub_efi_spi_nor_ini=
-t.
-+ * IN: offset        - offset of first sector to erase
-+ * IN: bytes         - length of region to erase
-+ *
-+ * returns : GRUB_EFI_SUCCESS if all ok
-+ *           GRUB_EFI_INVALID_PARAMETER if an argument is bad
-+ *
-+ */
-+grub_err_t
-+grub_efi_spi_nor_erase(void *efi_flash_dev, grub_uint32_t offset,
-grub_uint32_t bytes)
-+{
-+	struct efi_spi_nor_flash_protocol *spi_nor =3D efi_flash_dev;
-+	grub_efi_status_t ret;
-+	grub_uint32_t sect_sz;
-+	grub_uint32_t sect_mask;
-+
-+	if (spi_nor =3D=3D NULL || bytes =3D=3D 0)
-+		return GRUB_ERR_BAD_ARGUMENT;
-+
-+	sect_sz =3D grub_efi_spi_nor_erase_block_size(spi_nor);
-+	sect_mask =3D sect_sz - 1;
-+	if ((offset & sect_mask) !=3D 0)
-+		return grub_error(GRUB_ERR_BAD_ARGUMENT, "SPI NOR erase offset not at
-sector boundary");
-+
-+	if (((offset + bytes) & sect_mask) !=3D 0)
-+		return grub_error(GRUB_ERR_BAD_ARGUMENT, "SPI NOR erase end not at
-sector boundary");
-+
-+	ret =3D spi_nor->erase_blocks(spi_nor, offset, (bytes-1) / sect_sz + 1);
-+
-+	if (ret !=3D GRUB_EFI_SUCCESS)
-+		return grub_error(GRUB_ERR_WRITE_ERROR, "SPI NOR erase operation
-failed");
-+
-+	return GRUB_ERR_NONE;
-+}
-diff --git a/include/grub/efi/efi_spi_nor.h b/include/grub/efi/efi_spi_nor=
-.h
-new file mode 100644
-index 000000000..d09f0c9b7
-=2D-- /dev/null
-+++ b/include/grub/efi/efi_spi_nor.h
-@@ -0,0 +1,37 @@
-+/*  efi_spi_nor.h  - Give access to SPI NOR flash through UEFI interface.
-+ *  Copyright 2021 Nokia
-+ *  Licensed under the GNU General Public License v3.0 only
-+ *  SPDX-License-Identifier: GPL-3.0-only
-+ *
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2008  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+#ifndef GRUB_EFI_SPI_NOR_HEADER
-+#define GRUB_EFI_SPI_NOR_HEADER
-+
-+#include <grub/types.h>
-+
-+void *grub_efi_spi_nor_init(grub_uint8_t *flash_id, grub_uint32_t
-num_id_bytes, grub_uint32_t instance);
-+
-+grub_uint32_t grub_efi_spi_nor_flash_size(void *efi_flash_dev);
-+grub_uint32_t grub_efi_spi_nor_device_id(void *efi_flash_dev);
-+grub_uint32_t grub_efi_spi_nor_erase_block_size(void *efi_flash_dev);
-+
-+grub_err_t grub_efi_spi_nor_read(void *efi_flash_dev, grub_uint8_t
-*buffer, grub_uint32_t offset, grub_uint32_t bytes);
-+grub_err_t grub_efi_spi_nor_write(void *efi_flash_dev, grub_uint8_t
-*buffer, grub_uint32_t offset, grub_uint32_t bytes);
-+grub_err_t grub_efi_spi_nor_erase(void *efi_flash_dev, grub_uint32_t
-offset, grub_uint32_t bytes);
-+
-+#endif /*GRUB_EFISPINOR*/
+
 
