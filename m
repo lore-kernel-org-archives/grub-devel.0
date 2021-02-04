@@ -1,53 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l7lVN-0002TS-RU
-	for mharc-grub-devel@gnu.org; Thu, 04 Feb 2021 15:45:35 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43588)
+	id 1l7n7P-0002dg-4C
+	for mharc-grub-devel@gnu.org; Thu, 04 Feb 2021 17:28:55 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37150)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1l7lVE-0002P8-Ku
- for grub-devel@gnu.org; Thu, 04 Feb 2021 15:45:26 -0500
-Received: from darkstar.slint.fr ([172.105.89.79]:57312)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <didier@slint.fr>) id 1l7lVB-0001CD-71
- for grub-devel@gnu.org; Thu, 04 Feb 2021 15:45:24 -0500
-Received: from darkstar.example.slint
- (men75-h08-176-172-247-100.dsl.sta.abo.bbox.fr [176.172.247.100])
- by darkstar.slint.fr (Postfix) with ESMTPSA id F03A0BE2C7;
- Thu,  4 Feb 2021 20:44:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
- t=1612467849; bh=CP+lsX5d4Pc8djOjVXLXKdg26ZWzSsObOfmS5DJqLjA=;
- h=Subject:To:References:From:Cc:Date:In-Reply-To:From;
- b=tRxjS0t0BvxNe89i9eHnM2CSzL8yB7exwQwkoyTcxJJfRpaHH+G678CLrbbwaXSq7
- dTT1jqTuGlnCGIyhTerbK/MG54FMM0ov68SKPD8sSJ9OFEBY2i/NmzUnJ9x97xO7AT
- wwSm3fLQfwlTHzYKjnTFBOur2xDqG8IQZeR0iklG5b9gXDqZ7cJ61Wp5G/kB3IqqMp
- aV9CnVHHEf1gT5sCTvBN6aXfSimsS66B/3vH+VezzshSNfKYyp1wKwi7OmFbP/02c+
- xi6k4uK4gieCUW7qyIMttSAY8noDKrpiw/WmZIPsnfqqUoqc8YFfbK7gquGV7cZXWn
- S4v0Q7e61bXlw==
-Subject: Re: How-to make grub play a sound when it asks a passphrase and/or in
- case of an issue.
-To: grub-devel@gnu.org
-References: <5870ccc7-16b7-8fa3-902c-abc5814a8a1a@slint.fr>
- <CABWgujadkzvwTs=LuSDi=TpgE=KTQC=4WJHu+iU18WvMY_K-6A@mail.gmail.com>
- <20210204152339.hrltn4f6jtvddbtf@csclub.uwaterloo.ca>
- <CAEaD8JNAUy0t9meZNA7GTov=t99CH1Rm9UdXTtPGg5Kpno5Bgg@mail.gmail.com>
-From: Didier Spaier <didier@slint.fr>
-Cc: Storm Dragon <storm_dragon@linux-a11y.org>,
- Samuel THIBAULT <samuel.thibault@ens-lyon.org>
-Message-ID: <7eef9b3c-45d2-f22c-761b-d190d53b2fb7@slint.fr>
-Date: Thu, 4 Feb 2021 21:45:15 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.12.0
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1l7n7N-0002dQ-Ca
+ for grub-devel@gnu.org; Thu, 04 Feb 2021 17:28:53 -0500
+Received: from mail-oi1-x230.google.com ([2607:f8b0:4864:20::230]:43478)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1l7n7K-0004eR-E0
+ for grub-devel@gnu.org; Thu, 04 Feb 2021 17:28:53 -0500
+Received: by mail-oi1-x230.google.com with SMTP id d20so5406172oiw.10
+ for <grub-devel@gnu.org>; Thu, 04 Feb 2021 14:28:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=zN/4YxJdhC7M8NqpQKD84LJC4yisoNMbFinaseA672g=;
+ b=Gi+LsLyluEduH53DHPHbDT6wXxNS/9tkqzexjXU7fG71Wy8lrWDxd7PjZCeXf3MBsu
+ f+GzB4ClGdkGtY5m9WHUrY4CqSib3hKnvYqH4GJeOLMqmuJwfOZYMRLle2ZXjpp89zbW
+ uJJ3ixe78kEY1qHL1F9IihU9WP9zLrMaG1vxyQTe8oaZ80sKuHOM9iUm2eGKa/ykwqVE
+ zFZ07eHh39VI9vCb6CLe/kH86mKo7s3iAjnKTJlYLesFwHZRy9pW3QE8ydlJFqQaa7z9
+ BeXhbh4MyzStzJ+AVtwvLFA6Z/01jXspz3HD9DSjCRGG0gva0s0htroRAFDu+Ydd74gV
+ 6zKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=zN/4YxJdhC7M8NqpQKD84LJC4yisoNMbFinaseA672g=;
+ b=CMwr3rG+g14Z4nmIw14viGoZ69wrNeU9RycHpPxgv+EmVfKeJrHs71aI9nfGksdStX
+ PvYPx9KDsAju3YRH5EdHCXo1uSw08kyT1InwdRfbW0B9N7ZFMvPcw9FngwTeHcTYlyfF
+ XQbbwd0UtWQEPAdWmr2yBWG/g6AkKalq6R2cJ8fIJ+h8hkF+J4/xBSZEaThVte/FkLEs
+ GcabmhFVJ3YpAw0If1YkJcOiohAVWbWCJQLi3ujSeQBszXPZeCskm3XgWLLEyWTCO1M1
+ yWTiryJtoGlJA2Hf9nqTBLEgWyqrn7s5Y6soBsb6WO+t6Qg7jiKgAE8XTIciXAmchXXr
+ 3TvA==
+X-Gm-Message-State: AOAM5335kfkjBcVcvz+FoUVNZ7i0kJTq5p34E/8IAWpasV3XyR2YMVCm
+ Jn1g/42kjQOi+9t9cW7DIpomONt5Hfq89A==
+X-Google-Smtp-Source: ABdhPJwHRHdVbLGUcCSrlV2Fs20frHgOrvFgrS07OOqPVwVG7YncBYlb4HsbVO1vdICygzDtLVaqig==
+X-Received: by 2002:aca:ac4f:: with SMTP id v76mr1133541oie.27.1612477728406; 
+ Thu, 04 Feb 2021 14:28:48 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
+ by smtp.gmail.com with ESMTPSA id 33sm1369153ota.69.2021.02.04.14.28.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 04 Feb 2021 14:28:48 -0800 (PST)
+Date: Thu, 4 Feb 2021 16:28:10 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Michael Chang via Grub-devel <grub-devel@gnu.org>
+Cc: Michael Chang <mchang@suse.com>
+Subject: Re: [PATCH] emu: fix executable stack marking
+Message-ID: <20210204162810.0c7c1e20@crass-HP-ZBook-15-G2>
+In-Reply-To: <20210203130344.14720-1-mchang@suse.com>
+References: <20210203130344.14720-1-mchang@suse.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JNAUy0t9meZNA7GTov=t99CH1Rm9UdXTtPGg5Kpno5Bgg@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.105.89.79; envelope-from=didier@slint.fr;
- helo=darkstar.slint.fr
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::230;
+ envelope-from=development@efficientek.com; helo=mail-oi1-x230.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, NICE_REPLY_A=-0.182, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -61,81 +77,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Feb 2021 20:45:26 -0000
+X-List-Received-Date: Thu, 04 Feb 2021 22:28:53 -0000
 
-Hi, thanks both for responding.
+Hi Michael,
 
-Le 04/02/2021 à 17:39, Vladimir 'phcoder' Serbinenko a écrit :
+On Wed,  3 Feb 2021 21:03:44 +0800
+Michael Chang via Grub-devel <grub-devel@gnu.org> wrote:
+
+> The gcc by default assumes executable stack is required if the source
+> object file doesn't have .note.GNU-stack section in place. If any of
+> the source objects doesn't incorporate the GNU-stack note, the
+> resulting program will have executable stack flag set in PT_GNU_STACK
+> program header to instruct program loader or kernel to set up the
+> exeutable stack when program loads to memory.
 > 
-> чт, 4 февр. 2021 г., 16:25 Lennart Sorensen 
-> <lsorense@csclub.uwaterloo.ca <mailto:lsorense@csclub.uwaterloo.ca>>:
+> Usually the .note.GNU-stack section will be generated by gcc
+> automatically if it finds that executable stack is not required.
+> However it doesn't take care of generating .note.GNU-stack section
+> for those object files built from assembler sources. This leads to
+> unnecessary risk of security of exploiting the executable stack
+> because those assembler sources don't actually require stack to be
+> executable to work.
 > 
->     On Wed, Feb 03, 2021 at 10:54:28PM -0800, Hanson Char wrote:
->      > I don't know if Grub currently has any sound or accessibility
->     support.  How
->      > about having a config option to send some ASCII bell characters
->     "\x07" to
->      > the terminal upon the events that you described?  That would make
->     a sound,
->      > but far from being a "tune".  Would such a simple solution be
->     good enough?
+> The grub-emu and grub-emu-lite are found to flag stack as executable
+> revealed by execstack tool.
 > 
->     What terminal?  Might work for serial consoles but I suspect most people
->     are using VGA and grub has to implement that terminal itself and how to
->     play sound becomes very architecture specific.
+>  $ mkdir -p build-emu && cd build-emu
+>  $ ../configure --with-platform=emu && make
+>  $ execstack -q grub-core/grub-emu grub-core/grub-emu-lite
+>  X grub-core/grub-emu
+>  X grub-core/grub-emu-lite
 > 
-> GRUB has following ways to play a sound:
-> * Sending \x7 to terminal. If you use serial or BIOS terminal it will 
-> work. With GFX terminal it will result in a character instead. Other 
-> terminals the answer varies
-> * Using play command you can play any sound but it works only on i386-pc 
-> and uses speaker/PIT. Many systems don't have speakers or they are not 
-> connected to motherboards
-> * Using morse terminal. Same limitations as play command
-> * Spkmodem. It's not intended for end-user sounds
-
-A bit more context for Slint and blind folks among its users:
-
-* Only x86_64 Arch is supported, but if I could handle it I'd like to 
-support
-   also Arm for the Pi, ad Debian or Arch for instance?
-* Grub is installed using the i386-pc and x86-64-efi targets. Our 
-package also
-   include x86-64-emu, which allows our users to preview the GRUB menu 
-before
-   booting after installation or after a change in grub.cfg. This comes 
-handy
-   especially for blind users, thanks for this feature by the way.
-* We play a tune at boot using the play command both in EFI and Legacy 
-modes.
-* I have no statistics to sustain this claim but I assume that most 
-blind users
-   take choose a machine with a PC Speaker, allowing to hear this tune.
-* Out of the box we have GRUB_TERMINAL_OUTPUT=console in 
-/etc/default/GRUB. No
-   fancy graphics (which also helps users with a low vision).
-
-I understand that GRUB's scope is much wider in terms of targets and use 
-cases
-but permit me to speak on behalf of some of our users :-) I assume that the
-bullets list above would not much differ for other accessible Linux
-distributions, at least like Debian or Fedora, and maybe for other OS.
-
-> There's no proper way to hook up sound to described events but there're 
-> 2 workarounds:
-> * Add \x7 to the messages, e.g. through using of .po/.mo translation
-> * Use morse terminal.
-> Proper implementation is a feature request
-
-Please let me know if you need a more formal feature request using this 
-list or
-another channel and what it should include; in other words your requirements
-for a request to be considered.
-
-Thanks and best regards,
-Didier
-
->     -- 
->     Len Sorensen
+> This patch will add the missing GNU-stack note to the assembler source
+> used by both utilities, therefore the result doesn't count on gcc
+> default behavior and the executable stack is disabled.
 > 
+>  $ execstack -q grub-core/grub-emu grub-core/grub-emu-lite
+>  - grub-core/grub-emu
+>  - grub-core/grub-emu-lite
+
+Am I correct in thinking that this isn't as useful for the bootloader
+itself because, I assume, the grub linker doesn't look at that section
+header or flag.  I'm wondering if it might be worthwhile to do this for
+grub modules for instance.
+
+Glenn
 
