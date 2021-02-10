@@ -1,62 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1l88WA-0008Nm-OO
-	for mharc-grub-devel@gnu.org; Fri, 05 Feb 2021 16:19:54 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41396)
+	id 1l9v3y-0007Xp-7A
+	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2021 14:22:10 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51078)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <samuel.thibault@ens-lyon.org>)
- id 1l88W9-0008NW-1F
- for grub-devel@gnu.org; Fri, 05 Feb 2021 16:19:53 -0500
-Received: from hera.aquilenet.fr ([185.233.100.1]:48578)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <samuel.thibault@ens-lyon.org>)
- id 1l88W5-00088W-BN
- for grub-devel@gnu.org; Fri, 05 Feb 2021 16:19:52 -0500
-Received: from localhost (localhost [127.0.0.1])
- by hera.aquilenet.fr (Postfix) with ESMTP id F1BF731C
- for <grub-devel@gnu.org>; Fri,  5 Feb 2021 22:19:44 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at aquilenet.fr
-Received: from hera.aquilenet.fr ([127.0.0.1])
- by localhost (hera.aquilenet.fr [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id 2zN9n3OW9uSt for <grub-devel@gnu.org>;
- Fri,  5 Feb 2021 22:19:44 +0100 (CET)
-Received: from begin (unknown [IPv6:2a01:cb19:956:1b00:de41:a9ff:fe47:ec49])
- by hera.aquilenet.fr (Postfix) with ESMTPSA id 4EC51C7
- for <grub-devel@gnu.org>; Fri,  5 Feb 2021 22:19:44 +0100 (CET)
-Received: from samy by begin with local (Exim 4.94)
- (envelope-from <samuel.thibault@ens-lyon.org>) id 1l88Vz-000dFi-ET
- for grub-devel@gnu.org; Fri, 05 Feb 2021 22:19:43 +0100
-Date: Fri, 5 Feb 2021 22:19:43 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Can't boot GNU Mach with efi
-Message-ID: <20210205211943.k3g4y3kyw3c3vcrm@begin>
-References: <87eehuz10g.fsf@autistici.org>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1l9v3w-0007Um-Hs
+ for grub-devel@gnu.org; Wed, 10 Feb 2021 14:22:08 -0500
+Received: from mail-oi1-x22c.google.com ([2607:f8b0:4864:20::22c]:44947)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1l9v3t-0002iB-V9
+ for grub-devel@gnu.org; Wed, 10 Feb 2021 14:22:08 -0500
+Received: by mail-oi1-x22c.google.com with SMTP id r75so3276315oie.11
+ for <grub-devel@gnu.org>; Wed, 10 Feb 2021 11:22:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=FE4opE2g8kJzSm0YaPWlRkiU4jK+i7CorObHVMpqvOg=;
+ b=oT0ikGkBKlr+8JdgVETPpzPBattMcYchwGCOFNmOp7RF/skn513bTHOOKa867i1Lxy
+ 3zAFL0JmEj8SBr6zIZCVBipUXRWj915C3ZByoDDUbXiGewSfquenZRHGgRlIBIKVJ8BB
+ HUm8EmAr6ut4s6npwyklupRtRN/5AKN7sLZmPL/pdjdkJjgOJdfT8rXYFcHBuKuQn05c
+ WWu55/Hvvng3mcpxOzJvmmEJXOl6vQm+Do7DI7fmRSTqQQmc33zyu2zzdhEQdt2VENdt
+ PGmjL8AZBI8U+cLaAd+WaJuBIhphTIjxBgTUbn2D2pNs1Ot3KHa/WrYbo7qfa41+qZqu
+ wWhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=FE4opE2g8kJzSm0YaPWlRkiU4jK+i7CorObHVMpqvOg=;
+ b=fNW+X7ThCb8XKexVHqM88pj+k2qvJg9pxZw6Drpu+KBDSORSe6TI+ZslEPFZ6Azx5r
+ TABi6T+aBSg6eplCtkgkwC2Y3X5zLHlO99seoJQTHfvAK7XZZbCAh0L786rh9RPXlQKc
+ RTSkYCNQVQBEPf6aTFWWwd0r/JEnScWXxt+HLepWugW9bXD3O4sPWUFWxE2pXSYikEY1
+ cwIUHV1nWIYgf/pCjqjBP3sp9AztTWYb6Yjpf+h3J7MV3/j7uc0A4DXT38z9e4sQWUye
+ qn1O8yjg8lhQ5EuVlmMFtMFFCjsSMtNged9hpKRsVu4SUVtj6k8jn4v/jFJqq+AdoKl3
+ 75Sg==
+X-Gm-Message-State: AOAM530G5BU0uX2pLH2Wv2fMd+ptE2ZZAFco+uMrZ+UPJODfAgALIbTC
+ sv/Ti8FCBF8RKhkrKFrwxUowdCU8MTnuoA==
+X-Google-Smtp-Source: ABdhPJw0aiwNcEm2KuKnlxWxMLNTg6kifRQIOx0ksAVA4kyZ8zUjEXtQHbUuZ87pe9JlgWSVfmAoCA==
+X-Received: by 2002:aca:ef84:: with SMTP id n126mr346838oih.109.1612984924050; 
+ Wed, 10 Feb 2021 11:22:04 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
+ by smtp.gmail.com with ESMTPSA id g66sm556289otg.54.2021.02.10.11.22.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 10 Feb 2021 11:22:03 -0800 (PST)
+Date: Wed, 10 Feb 2021 13:21:59 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Collecting GRUB 2.06 test results
+Message-ID: <20210210132159.0d75a82a@crass-HP-ZBook-15-G2>
+In-Reply-To: <50631906-0e1a-7651-59db-f1c3c5b00cb2@physik.fu-berlin.de>
+References: <8e104d39-daca-9e8f-a47a-124ed7e47085@physik.fu-berlin.de>
+ <50631906-0e1a-7651-59db-f1c3c5b00cb2@physik.fu-berlin.de>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87eehuz10g.fsf@autistici.org>
-Organization: I am not organized
-User-Agent: NeoMutt/20170609 (1.8.3)
-X-Spamd-Bar: --
-Authentication-Results: hera.aquilenet.fr
-X-Rspamd-Server: hera
-X-Rspamd-Queue-Id: F1BF731C
-X-Spamd-Result: default: False [-2.48 / 15.00]; ARC_NA(0.00)[];
- RCVD_VIA_SMTP_AUTH(0.00)[]; FROM_HAS_DN(0.00)[];
- TO_MATCH_ENVRCPT_ALL(0.00)[]; MIME_GOOD(-0.10)[text/plain];
- PREVIOUSLY_DELIVERED(0.00)[grub-devel@gnu.org];
- RCPT_COUNT_ONE(0.00)[1]; HAS_ORG_HEADER(0.00)[];
- RCVD_COUNT_THREE(0.00)[3]; TO_DN_ALL(0.00)[];
- RCVD_NO_TLS_LAST(0.10)[]; FROM_EQ_ENVFROM(0.00)[];
- MID_RHS_NOT_FQDN(0.50)[]; BAYES_HAM(-2.98)[99.93%]
-Received-SPF: neutral client-ip=185.233.100.1;
- envelope-from=samuel.thibault@ens-lyon.org; helo=hera.aquilenet.fr
-X-Spam_score_int: -10
-X-Spam_score: -1.1
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22c;
+ envelope-from=development@efficientek.com; helo=mail-oi1-x22c.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- SPF_NEUTRAL=0.779 autolearn=no autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -69,13 +78,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Feb 2021 21:19:53 -0000
+X-List-Received-Date: Wed, 10 Feb 2021 19:22:08 -0000
 
-Andrea G. Monaco, le ven. 05 févr. 2021 21:57:03 +0100, a ecrit:
-> Or that Mach expects to start in text mode and grub can't do that in
-> efi?
+Hi John,
 
-Mach doesn't initialize text mode itself indeed.
+On Sat, 16 Jan 2021 19:26:26 +0100
+John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> wrote:
 
-Samue
+> Hello!
+> 
+> On 1/4/21 4:24 PM, John Paul Adrian Glaubitz wrote:
+> > I have started to collect test results for GRUB 2.06 here:
+> > 
+> >> https://people.debian.org/~glaubitz/grub2.06-test-results/
+> 
+> Just as a heads-up: I have collected test results for all
+> architectures supported by GRUB. I have also verified GRUB works
+> correctly on sparc64, I might perform full tests on other
+> architectures later.
+
+Thanks for this these tests. Are you running these tests on the
+same architecture that you're testing? Or, for instance, running the
+tests for all architectures on say x86_64?
+
+I'd like to note that it appears that these tests do not perform most
+of the various filesystem tests.
+
+Also, I believe mips arch is not being tested here. And it appears that
+none of the qemu tests for mipsle are being run due to not having qemu
+for that arch installed.
+
+None of the qemu tests are being run for most of the architectures (I
+also haven't figured out how to get them to run on most architectures).
+But I have gotten the qemu tests to run for arm and arm64, which they
+are not running in your tests. What is especially odd, is that for
+armhf grub-shell is looking for 'qemu-system-i386' and not finding it.
+But it should be looking for the arm qemu variant.
+
+For completeness, The risc architecture is not being tested either. Yes,
+I know most tests fail because of a bug. Are we considering it an
+unsupported platform because its unusable, even though it can be built?
+
+Where is the list of architectures "supported" by GRUB? Or is it all
+the ones allowed to be built by master?
+
+Glenn
 
