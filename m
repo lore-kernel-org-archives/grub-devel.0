@@ -1,72 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lACaY-0003OM-TO
-	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2021 09:04:59 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52458)
+	id 1lAEQ1-0008RT-V3
+	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2021 11:02:14 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56036)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1lACaW-0003JS-2H
- for grub-devel@gnu.org; Thu, 11 Feb 2021 09:04:56 -0500
-Received: from mout.gmx.net ([212.227.15.19]:51781)
+ (Exim 4.90_1) (envelope-from <ml.lawnick@gmx.de>) id 1lAEPu-0008Qh-HH
+ for grub-devel@gnu.org; Thu, 11 Feb 2021 11:02:08 -0500
+Received: from mout.gmx.net ([212.227.17.21]:40331)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1lACaL-000293-Ds
- for grub-devel@gnu.org; Thu, 11 Feb 2021 09:04:55 -0500
+ (Exim 4.90_1) (envelope-from <ml.lawnick@gmx.de>) id 1lAEPp-0004cf-Kx
+ for grub-devel@gnu.org; Thu, 11 Feb 2021 11:02:06 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1613052275;
- bh=7lbHlUMJvTs1Ky3kOuHsnnxjlL2NISkk+XrhjTQziss=;
- h=X-UI-Sender-Class:Subject:To:Cc:References:From:Date:In-Reply-To;
- b=Exrt/4NLNit471OYwBIfpwohJKLTnmiJ4amJUQZ59U3Z9pW9mcm3WyDQsZMvOEiiI
- b/4+fS2VeFNSTYjRNxRIPCeIfX9SFsB8dKUst+f/8cso9HX2DnRUC1Wsn2eRasHTxp
- dZclqPOnUjcaLMEI7GOctC9FlO1sNTPVv8ESRs9w=
+ s=badeba3b8450; t=1613059318;
+ bh=6ZU1ZHu7Jev1tY3P2TL/zRvVyjbpoUN4TlPTbxhnSU4=;
+ h=X-UI-Sender-Class:Subject:To:References:Reply-To:From:Date:
+ In-Reply-To;
+ b=akYo77DQYHcX0ZELEkSpJUvAOzdEYqfudNxUAFDpqd26ZZrmIzQDZ7oOcZkYXmAiR
+ MoroCdNniqIR0UL2+Ssv7ptHfbcFItaRSkXkPyASGencT5MEX0g6bbYvrFVPyvY1dB
+ 1YUQMyUueuqXB9lDBar9oANUVDpvXZhSL9GOi0c4=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.123.70] ([62.143.246.89]) by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N5VDE-1lzUsL1DeU-016wYi; Thu, 11
- Feb 2021 15:04:35 +0100
+Received: from [172.30.9.7] ([131.228.32.167]) by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1N3bSt-1lsbp72WMV-010eQT; Thu, 11
+ Feb 2021 17:01:58 +0100
 Subject: Re: [PATCH v2 1/2] efi: SPI NOR flash support
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
- Michael Lawnick <michael.lawnick@nokia.com>
+To: grub-devel@gnu.org, Heinrich Schuchardt <xypron.glpk@gmx.de>
 References: <dbb0132e-54d1-f1ca-4d42-fbf81d8e9c86@gmx.de>
  <521ca300-6d1e-94ed-c87d-f4005a1f7870@gmx.de>
  <f121d27b-7ad0-bde2-11f8-25f7e2099dd5@gmx.de>
  <60272707-3e9c-2f7c-ceed-3ce1337f65b2@gmx.de>
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Message-ID: <ab9f7368-d882-1114-7bab-935a56dba529@gmx.de>
-Date: Thu, 11 Feb 2021 15:04:30 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.7.0
+ <ab9f7368-d882-1114-7bab-935a56dba529@gmx.de>
+Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
+From: Michael Lawnick <ml.lawnick@gmx.de>
+Message-ID: <573c30ce-cc77-4188-d769-f7db636cfef6@gmx.de>
+Date: Thu, 11 Feb 2021 17:01:57 +0100
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.7.1
 MIME-Version: 1.0
-In-Reply-To: <60272707-3e9c-2f7c-ceed-3ce1337f65b2@gmx.de>
-Content-Type: text/plain; charset=utf-8
+In-Reply-To: <ab9f7368-d882-1114-7bab-935a56dba529@gmx.de>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:aTmxjCv/KO3WZuGvvPjSMWaczQaEAY0P5AuAYIb6zBPqui5708S
- PZR501wzH9EvLgHL99Ygbp2cr6j5ys592JcKN1n716/QzJFKrrx3gn3UgdG+32RjLPqJEpM
- jPtcwubTtBAkxOuJ43Ip0UVFV9elOPDmqV2oiZHaB3SKb0tqP/NxKguMmiYpsccpwPbRlEB
- /Vno5FpL1/C4SzepGrCpQ==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:AgFhrEcOoew=:rHsxT6SUA8DXhUAC7U0FMM
- inGBYryZ4XuOsL1h+6TYLEZzCXl90xg4fyGWYWE7dk7HxtrM3nyPAECtZMF/X0+sqBjaKj4Yd
- PpxWK2/Uw/XLSEHYAOpQVRMFhIA0Zm+CFcR6ppKDOWs+BgB1mWTU8tJuD7BmB52I6PCrsHJyL
- QO+nmX2Hh18wiruz7a+r7a4Ve91K6mCAq+pCgwQ9lhHAG+XHTv2h2tI+ID6w2UzRTC+sPqyFo
- 4N1bQgDAQQeLQhZezH1Kqi7wIXudPvEVg9O2oLh5Qc9PonkGYY4Tvl/lDGovxrcyY12XP6kNd
- u6tXWQ+row6Hd+BYYNTfk3a3jf/Gbu19UR2jpe4jIUIpnXnbvP9GzbY/3rJGP64ullaAkuzcu
- hONln/Q3Cy+T3f1knHY9zovwGuOc4l2SCuMGqzXDr2JHQasolGT1DauLVD1WleOAoZ34PxO6M
- UhZ6/lRWTv4IInLkE2y+lONG3zhx5D68l0AZcJYcusEzGtf/Oz7QMR77JzbydOnaCoizoFbFa
- ldp3E0DXkpZMTpmMGGF6hbYd0scY1+QlkjV0wx8Mnwov3diXD8fTevNLk9v6wiuk4lMIm/a+d
- 2XyFavrTvM0Z9rAaP3RyoK1rkjWGBFmbrAbgb72/30+3g3Z3zX0936qqzRr3GYqoR+nCInD26
- S82EeiB7SoczwFzG1qTKGPgRjmojbt6N2gse86sZs4IpofNCr4a2u/1tRUIytGI5JdF9b/rrk
- K6outisw5mOroY0Z2jgxflAIbxB5b6ZUzlXe2HZ43LjeXntKtC/mJVOgDO7q1SQ1y0Uq6piVh
- YvSRFR+qBvFS2S3EoL0L/6uUme/eAWYvMwZHweafpSKb05XyrZjMlsWxyN1xSjiNDU9UsnRUO
- oFiGyRptByAVsKHSNEjg==
-Received-SPF: pass client-ip=212.227.15.19; envelope-from=xypron.glpk@gmx.de;
+X-Provags-ID: V03:K1:dg8E37GpCtucMg5ogIvraDGNZV03NRLm0vnqKUuBOpsKcqId/C4
+ eCVIp3vxqHjGlseSqcRaB2Oo3oZOHQhHE3hmYkZZgCK6iAhcOeN5p/YWvx81Lrq5y3z581S
+ HvGrpZRl91uuz++lsAhKZ7xCjDFATGsIzgN36pHFR8goICFpfudKCS1kjHKpR9kRgH18ntV
+ lfrRF/AwCetz5VR17Bj+w==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:/pdLf999QW8=:AE2luLdgy1+bX5qTAnF9S7
+ qZKAyyvcYHntbCrS47F+3FDi7o+7l/wmWYG5l5AzVOUHp/9mSPvrqdWSPDZqc43YtkGrV9abt
+ SQjxSyG7uY+CpEYgL2C7GHvLH/GxGah0zGp3AYAnyG0Yohuoo4+x42Dxjjher4UldbS6S490f
+ MVgsdyXGX7ewK6N3WbwNSaGG1M4pBbIQVwPZjvtH381n93g8X27iQDUQxYTOxRJUjHl8W0wV4
+ f0MBoGnjWva1iKSLnWEVNUFARXhbULl87Phj9WO0SKzA6tHFTX7uOvu8AIJpQ33ozuTqGZjXg
+ t1szBDLfbJdvXBw6Q2hemwpfkNhXgB6w6YKTLDpXILfbv655G/s4TOX8Xl1nizQIoNp+u5L5N
+ T0tI0JGpTCxScsbBx3oZmBwZJHz/3hqxwwD/naJtAPr5oiklyDksianMh+vkaEuOIGXvu64u1
+ aQbHlWo+MqRkBdeXEJvbvLmLRFsnEME/m2vY9EU5ZPqtLNkaWXDa6jcoUq+HZGBeDmS+P5JA2
+ rxueAEFgNMvMqq9fjsjMFZPknYzeSDxPOXcM0Y9X98fGSQK6mOMXH/L3MR+goK3C6gGvmcDZ7
+ p4X6npVUUutm0WwIDVQHNqw2oiKlhykUia7ZNIw7t46x1cAd+eJqsc9wf1UjL6ziTqUPzHs4T
+ jSCdAHu0BaIMUjbuyRz8toTq6Gi48kFKPSwdXk6AmU+KhBTrSqqfl0BLVD1LgXrGk+BJLbt0Q
+ vJhDNio0FokYAWy3PPTMGbljQdcheK+McTlPY0jFP4cGSTy6I1MLBn/zZDklQ4OGnNd/vYrI/
+ R79HTOc+xoKpluMTzUgFclb7mnrqcmoocDNp5L9WUlqaXlAWGcxq6vxvfb2Z2A1syMVr7EZ5g
+ ZS3fh2FPlujzegH7GxAg==
+Received-SPF: pass client-ip=212.227.17.21; envelope-from=ml.lawnick@gmx.de;
  helo=mout.gmx.net
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
 X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.119,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -79,90 +78,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Feb 2021 14:04:57 -0000
+X-List-Received-Date: Thu, 11 Feb 2021 16:02:10 -0000
 
-On 11.02.21 13:50, Michael Lawnick wrote:
-> Am 11.02.2021 um 09:51 schrieb Heinrich Schuchardt:
->> On 11.02.21 08:36, Michael Lawnick wrote:
->>>
->>> Hi,
->>>
->>> seven days of silence. In the end no interest for extending EFI suppor=
-t?
->>>
->>> KR
->>> Michael
->>>
->>> Am 05.02.2021 um 09:58 schrieb Michael Lawnick:
->>>> Add EFI SPI NOR driver
->>>>
->>>> Use UEFI interface for accessing SPI NOR flashes.
->>>> If supported the implementation of UEFI boot software abstracts
->>>> away all those ugly H/W details like SPI controller or protocol.
->>>> Provided functions:
->>>> grub_efi_spi_nor_
->>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0init
->>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0erase
->>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0write
->>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0read
->>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0flash_size
->>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0flash_id
->>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0erase_block_size
->>>>
->>>> This driver might be used for further abstraction to a common
->>>> (SPI) flash interface.
->>>>
->>
->> A commit message should describe what the patch is good for.
->>
->> What is the use case for GRUB accessing SPI?
+Am 11.02.2021 um 15:04 schrieb Heinrich Schuchardt:
+> On 11.02.21 13:50, Michael Lawnick wrote:
+>> Hi,
+>> Several boot parameters are stored in our SPI flash to configure the
+>> systems for different use cases.
 >
-> Many industrial systems use SPI flash as primary boot source. And most
-> times there are changeable parameters to be stored.
->
->>
->> In your second patch you introduce a command to write and erase the SPI
->> flash. Hopefully the firmware has disabled writes.
->>
->> GRUB writing to SPI would mean that a user program could introduce
->> malware into the firmware by adding said command to grub.cfg.
->>
->> This would be a gross security issue. Hopefully the firmware has locked
->> the SPI flash before entering GRUB.
->>
->> SPI flash updates should be effected via signed UEFI update capsules an=
-d
->> not via GRUB.
->
-> Hi,
->
-> write protection is system architecture issue. If sensitive sections
-> aren't protected S/W support for access won't change that. Latest in O/S
-> state the devices can be accessed.
-> On (many/some) x86 SoC I know it is BIOS which configures read/write
-> protection, on my current ARM based system it is a combination of
-> security level for complete boot device and H/W protection pin for
-> unchangeable section in data device.
-> In our company's area we do have H/W protection enabled on root of trust
-> part and verification on module chain.
-> Several boot parameters are stored in our SPI flash to configure the
-> systems for different use cases.
+> I still do not understand why you need access in GRUB. You can read and
+> write the SPI flash in U-Boot on your embedded system.
 
-I still do not understand why you need access in GRUB. You can read and
-write the SPI flash in U-Boot on your embedded system.
+In our latest system we get U-Boot from vendor. We try to change nothing
+in it. To execute our boot management we let start GRUB as an EFI app.
+The boot management needs configuration information which depends on
+customer deployment scenario saved in SPI flash. It is our boot
+management S/W which uses the EFI_SPI_NOR interface.
 
-Maybe you could provide a short example script showing how the new
-command would fit into the GRUB boot flow.
+> Maybe you could provide a short example script showing how the new
+> command would fit into the GRUB boot flow.
 
-Best regards
+The spi_nor command is more intended as an example application and for
+test, not intended for real use. I have no problem to deactivate it by
+default (put it to separate config module) or even completely remove it.
+My real point is the driver to abstract away the H/W and take EFI into
+use if available.
 
-Heinrich
-
->
-> I have the impression that your view is coming from x86/desktop
-> direction. I am coming from embedded systems.
->
-> KR
-> Michael
+KR
+Michael
 
 
