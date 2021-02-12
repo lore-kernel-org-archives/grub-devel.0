@@ -1,71 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lAFZb-0002Fg-V3
-	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2021 12:16:11 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53392)
+	id 1lAPWj-0003fE-DE
+	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2021 22:53:53 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60554)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1lAFZa-0002Dw-2C
- for grub-devel@gnu.org; Thu, 11 Feb 2021 12:16:10 -0500
-Received: from mout.gmx.net ([212.227.17.20]:34625)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1lAFZX-0003Yz-Ee
- for grub-devel@gnu.org; Thu, 11 Feb 2021 12:16:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1613063765;
- bh=ae9/laUBZdtJvovrRveQAjBgld2Lq8sVk8xTa6ydTkE=;
- h=X-UI-Sender-Class:Subject:To:References:From:Date:In-Reply-To;
- b=MaIfhn6MJCzz3ipvxQ2HgHTmrsAmQz7giVwGBDe9NQzTz1G4hlR5puSGKXthTQmg4
- oKRvRagwFEP5/Q0xKg+nyDOjb+Z5FJVNPRzQC1Z5MwTye/2ROwR+eB+yQ1N8KG/9P4
- l7vZs9wanRZdJ7uhJuRrno5AjhRxqV02uiEt3fKc=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.123.70] ([62.143.246.89]) by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MvbBu-1m0Yk72JEc-00sdJB; Thu, 11
- Feb 2021 18:16:05 +0100
-Subject: Re: [PATCH v2 1/2] efi: SPI NOR flash support
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <dbb0132e-54d1-f1ca-4d42-fbf81d8e9c86@gmx.de>
- <521ca300-6d1e-94ed-c87d-f4005a1f7870@gmx.de>
- <f121d27b-7ad0-bde2-11f8-25f7e2099dd5@gmx.de>
- <60272707-3e9c-2f7c-ceed-3ce1337f65b2@gmx.de>
- <ab9f7368-d882-1114-7bab-935a56dba529@gmx.de>
- <573c30ce-cc77-4188-d769-f7db636cfef6@gmx.de>
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Message-ID: <e651d634-18e1-7586-797d-a1fde270f1d4@gmx.de>
-Date: Thu, 11 Feb 2021 18:16:02 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.7.0
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1lAPWi-0003ew-Cl
+ for grub-devel@gnu.org; Thu, 11 Feb 2021 22:53:52 -0500
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630]:39945)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1lAPWf-0003m3-OF
+ for grub-devel@gnu.org; Thu, 11 Feb 2021 22:53:52 -0500
+Received: by mail-pl1-x630.google.com with SMTP id z7so4434702plk.7
+ for <grub-devel@gnu.org>; Thu, 11 Feb 2021 19:53:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:subject:message-id:reply-to:mime-version
+ :content-transfer-encoding;
+ bh=AyG+0pbHpHJyTQsEcOlMw0J3/bKJB9TToObi+OwBheM=;
+ b=v6U2U5MCntDc0Lfbj7+ZMF5zSu2IbBUQxqJj1YbOCZJul99bZGu8t9aRlFKUHZEhIR
+ MpqaJG7oAQ+mGN8fIq2M26/hKj0zEh1lJzQBlJ6dhsMgsHkG8NuLCsWJhKpjfGS+MNil
+ dQEvwEwar6M1f3F5uU7OA/DQNCVWYpM5OHzt73hqnzeMfsbQp5p53WLTNWYIoj9380wB
+ l1ziN/bEsyo000xh0tV2CXY0bRl4p0HmygGPXve4cRxtYgaMQFqLxgVoUEk8b9G0Unt6
+ ooBC53vvfe7WXau4iBBlUDyXZBHUN3terP//qhTYv35Ou8KH2zZkMNtChj/Gb9Gn836e
+ XTpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:subject:message-id:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=AyG+0pbHpHJyTQsEcOlMw0J3/bKJB9TToObi+OwBheM=;
+ b=RyShZYLF5lHELI3sZXMLINd/cr+BVhUjqRfd2dhtssNJ9IulKiMyfPkJart8UwvxBY
+ k461WO/ZnTGubQd+oN3EVL9F5Z/L4v3swHCpfvzhb+m4/1UYgQmTvQLhp72Mhn4Wkz8C
+ jnfECTLO1ktO/tMcLQMYV5icUq2ZWAW9GkG6rwVKpHdV8VpNVFBM9UVUP5MkQoxswFmY
+ uRwEhP0I0aSq8v3f1H/iCVap9xKMf06cu6RtnL/43/HVncQfJm0ZPbJe1pW8oY6qVT/X
+ d19wp/NLDiDqO+PROZrAotF7EGC/dvgq4SIF1uVa0YHVHKcIyiKLd30mtzzc0yveDzzp
+ IL5Q==
+X-Gm-Message-State: AOAM5325jbaxSZNwLjjOt4ci+MraeRcfv3JPfSNhwxYsRLuspgiWEfgC
+ zAv2OlPpCZBjNZvLONFc76fNMDpiw7dk8w==
+X-Google-Smtp-Source: ABdhPJxIGGcEPFPTpny0Ie9ncyh2z7r8B2s0+WAMHf3I9hjWJ3JQcGUdWNtp1UIrozFNS293Dq5RQw==
+X-Received: by 2002:a17:90a:a88d:: with SMTP id
+ h13mr993959pjq.19.1613102023748; 
+ Thu, 11 Feb 2021 19:53:43 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
+ by smtp.gmail.com with ESMTPSA id 25sm6694475pfj.120.2021.02.11.19.53.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 11 Feb 2021 19:53:43 -0800 (PST)
+Date: Thu, 11 Feb 2021 21:53:37 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
+ <dkiper@net-space.pl>
+Subject: RFC: Grub project management
+Message-ID: <20210211215337.7cccb180@crass-HP-ZBook-15-G2>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <573c30ce-cc77-4188-d769-f7db636cfef6@gmx.de>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:IH8roSZ3e0rjySXdoS8mhtoei1TfeSjRfBQ1zwc85y9aGToZYA4
- nvdGl2nrz1w/UBKadqkJ27VV8jcuea0ZqO921NfsDR4t8TPPKxGH75bG+P+upYgQ0cgdg6r
- 6BTUophMXkcd4p9I/3Yr8qw60s7cWLj/G5naKawp57PqdFapZOJ93b67F5iEmBAj7tcQVjw
- QyPojqQdl0+AW4/IYpBPA==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:GzJ4lqXqFiE=:A5yBOUYa1MJlw4MT2235Y0
- B/j6kpnWLRVcLIQNSvMY7ZjqANp/J42HZPFxren+MqDAPuJcqTm984iplm8nOeHdlWp1prcMd
- zeMXi5gzMAp4byr2ZV4+nwaZxQvnr0d8hyvgYOoQZ55ioEFSVwWk6A//xjX+ttP51XOmWodfM
- sPhk88/5Gy2NIt2Doe0VzNPW3RCaoep3xs4VOdMHCBPspGGDM53ibqpWiD0lWRQ4Yg6AmrSAh
- R7NxMcAcav5wGrEymVqpUij27O9XF+T6ACILqtPiJHzMzbvL0ciaZ7cLu6mDrmX4sy6lnBOWP
- RZ/7UEsfDLk7MwuvQS3IM4Qk07uCZyABq7zJxXR50SaEGPG1aGe+Ju74hC/L0ylpJ8yf4XV2W
- 2limokAjtoTIwyVsW0vrrpQneGSJzQDpmWxh4PrQAmE/qA8944m7zHQpfhSMyMvpcJI6CkxPg
- vRItW5gPB2l50CpHpjt+NfEuuKuHaCnv91h1e/fTZ7uSpQEVtB+nXH4Xnwq19Ap9teUTNfqC4
- LaYjrHZoJtrn1InXiG2Br1AXLgQ+tGudpVBVis9riqHIlCI0A/klRvIwBebuclOEnGxSQZuI6
- +HHs66F45+uzyZZRkEs6hZD5MiowfgYV8xRNDM84SOj7CRTmYaQOpcF/J33cV8f7GDtE7Ogb1
- Ab8n5Cftdv9m7FPJBRbl99w/Dy+emMIX/itldv1NjN2Wy1VNd9hvXk5jgUb/mxUUeYMwSaX4x
- /uBeHpfYwVay81Gn3/0CQOya7jlSNR8N6VscxeFnMG8UQgbu8JJ6erato+o8fkquWBtzZBvlD
- 1uzLuVb0sev10KZ0EOD4lLflSpvAWNF64H9ocSTX4sL4FTwLhkqdwO6nNQq821iF90A6cloxg
- xq+kXQEJlEktbz3f5gbw==
-Received-SPF: pass client-ip=212.227.17.20; envelope-from=xypron.glpk@gmx.de;
- helo=mout.gmx.net
-X-Spam_score_int: -26
-X-Spam_score: -2.7
-X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.119,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::630;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x630.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -79,49 +76,148 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Feb 2021 17:16:10 -0000
+X-List-Received-Date: Fri, 12 Feb 2021 03:53:52 -0000
 
-On 11.02.21 17:01, Michael Lawnick wrote:
-> Am 11.02.2021 um 15:04 schrieb Heinrich Schuchardt:
->> On 11.02.21 13:50, Michael Lawnick wrote:
->>> Hi,
->>> Several boot parameters are stored in our SPI flash to configure the
->>> systems for different use cases.
->>
->> I still do not understand why you need access in GRUB. You can read and
->> write the SPI flash in U-Boot on your embedded system.
->
-> In our latest system we get U-Boot from vendor. We try to change nothing
-> in it. To execute our boot management we let start GRUB as an EFI app.
-> The boot management needs configuration information which depends on
-> customer deployment scenario saved in SPI flash. It is our boot
-> management S/W which uses the EFI_SPI_NOR interface.
+Hi fellow GRUB developers,
 
-You should consider upstreaming your board to mainline U-Boot.
+I want to start by recognizing that most people who are involved with
+the project maintenance are doing so on a voluntary basis (or at least
+that's my assumption) and people have busy lives. Its a mostly
+thankless job, so thank you guys for all the time spent keeping this
+essential project alive. I hope that the following will not be construed
+as judging anyone, but merely taking account of where we've been, where
+we are, and how to move forward.
 
->
->> Maybe you could provide a short example script showing how the new
->> command would fit into the GRUB boot flow.
->
-> The spi_nor command is more intended as an example application and for
-> test, not intended for real use. I have no problem to deactivate it by
-> default (put it to separate config module) or even completely remove it.
-> My real point is the driver to abstract away the H/W and take EFI into
-> use if available.
+TLDR; Check out https://gitlab.com/gnu-grub/grub and do merge requests
+with changes rebased on to feature/gitlab-testing against
+feature/gitlab-testing to get automatic CI testing.
 
-U-Boot does not provide the EFI_SPI_NOR_FLASH_PROTOCOL. How will you
-ever use the spi_nor command?
+I believe I speak for more than just myself when I say that the current
+development process leaves much to be desired. GRUB has been in a
+feature freeze since last March, with the release being pushed
+rescheduled several times and now looks like its projected to be in
+March (assuming its not pushed back again). I get the impression that
+Daniel is overloaded with non-GRUB responsibilities. I also wonder if
+part of the issue is concerned about making a release which he believes
+hasn't had sufficient testing.
 
-How about creating a UEFI application that can run
+Daniel, could you please clarify what needs to be done to get the
+release out the door and what the community can do to help expedite
+this process?
 
-* in the UEFI shell
-* directly from the UEFI boot manager
-* from GRUB EFI
+In the meantime, patches are being sent to the list which will not be
+considered for acceptance until the release is out and feature freeze
+lifted. Does anyone believe that someone is going to go back to last
+March and check all the submitted patches to see about including them?
+I judge the answer to be no. So patches will be continually falling
+into a blackhole. What we need is an issue/merge management system so
+things don't get lost, or can easily be found.
 
-and upstreaming that utility to Tianocore EDK II which already has the
-protocol that you want to consume?
+GRUB currently uses the Savannah GNU project hosting site. And while I
+love GNU philosophy and the role that Savannah has played for free
+software projects, it is showing its age and not ideal for a modern
+development process. My two big pain points is that it does not do
+merge requests and the bug tracker is an unpleasant experience when
+compared to modern ones. If you've ever tried to search for a bug,
+you'll know what I mean. So unfortunately, I think its time to say
+goodbye Savannah.
 
-Best regards
+Another issue, as I see it, is the testing. The only testing that I'm
+aware of is the travis CI, which is only a build test, and Adrian's
+testing for debian, which does do the make check tests but is missing
+filesystem testing and qemu tests for most architectures. Ideally, the
+make check tests should be done within travis, but we're not there yet.
+This process feels closed and non-transparent to me, which I find
+undesirable in general, but especially so for a free software project
+which is the corner-stone of the linux community. And I'm not saying
+that that is intentional on the part of those working on those tests.
+So, for one, it would be nice to have publicly accessible the status of
+Travis runs. And may be it is, but why isn't it obvious?
 
-Heinrich
+Based on what I've gathered from the list and private conversations
+(which isn't much), the travis is only really run as a prep for making
+a release. If that's true, the process fails to use the main point of a
+continuous integration system. I would like GRUB to get to a place
+where every commit is run through CI (at least the build test). In the
+short term, it would be nice to kick off a CI job every time master
+changes.
+
+It would be even more nice if we could integrate the merge tracking
+system with the CI system so that merge requests automatically kick off
+a CI job to see if the proposed changes pass both the build test and
+functional make check tests.
+
+I believe, and my sincere hope, is that by resolving these issues we
+can speed up the development cycle. I have a lot of changes that I've
+been waiting months to submit to the list. I don't think it should take
+a mountain of patience to get changes accepted. The GRUB project and
+its users are worse off for it.
+
+It is in consideration of all the above that I've setup a system on
+GitLab that addresses all these concerns and more. I also believe that
+GitLab was founded as a more ethical company that would be
+more compatible with a GNU software project than most other project
+hosting sites. I chose to use GitLab's builtin CI because it has what
+appears to be unlimited free resources (although resource constrained
+to an extent) for open source accounts.
+
+I've setup an unofficial GNU GRUB group and project repository at
+https://gitlab.com/gnu-grub/grub. It is currently configured to mirror
+the official repository. I have created a few merge requests that are
+real examples to show what the process would look like.
+
+The most important merge request is the one adding the GitLab CI
+feature (https://gitlab.com/gnu-grub/grub/-/merge_requests/2). This is
+a merge request created from a branch in the repo, as opposed to one
+from a fork. Because it has the .gitlab-ci.yml file configured to run
+the CI on merge requests, a "Detached merge request pipeline" is kicked
+off. The results of that can be seen on the merge request page with a
+link to the pipeline and jobs so that failing jobs can be quickly found
+and debugged. The last job in the pipeline outputs a summary of
+architectures for which "make check" tests were run and different kinds
+of test failures, for a quick overview. Importantly, the GitLab CI
+config runs "make check" tests successfully for 8 targets: arm-efi,
+arm64-efi, i386-efi, i386-pc, i386-qemu, powerpc-ieee1275,
+sparc64-ieee1275, and x86_64-efi.
+
+Another merge request is titled "Add basic support for xHCI USB
+controllers and non root xHCI hubs." As noted in the description, this
+is a patch series I took off the list authored by Patrick Rudolph. The
+merge request pipeline fails for the x86_64-efi build, but all the
+others succeed. I suspect that the gcc being used (10.1.0) is newer than
+the one developed on and this gcc may be grumpier. These errors can be
+fixed, the pushed to the same branch and another CI job will be started
+to test the updated merge request automatically.
+
+Until the GitLab CI feature is merge into master, merge requests should
+be rebased onto the feature/gitlab-testing branch and merged requested
+against that branch (not master). This is needed so that the merge
+request does not show the GitLab CI commits as part of the merge
+request. Once the GitLab CI feature has been merged into master, merge
+requests can be off master and against master, as one normally would.
+One can see that this has been done for all the current merge requests.
+
+For patches that people don't want to disappear on the list, I think a
+merge request can help mitigate that. Also since the merge request is
+effectively a whole commit tree, instead of some free floating diffs,
+we can know precisely which commit its based off of (master? or last
+stable?).
+
+This is not intended to change the current patch submission
+requirements for the project. Patches will still need to be sent to the
+list and will be reviewed on the list. I think for non-trivial patches
+it should be required to make a merge request as well so that the CI
+passing is a requirement. I hope that by enforcing a passing CI that
+maintainer and reviewer time is saved by ensuring that patch series
+pass the sniff test.
+
+This is currently not officially part of the GRUB project, so creating
+issues, for instance, should still be done on Savannah. I'll be sending
+out a patch series to the list soon with the changes used to integrate
+GRUB into GitLab's CI.
+
+If you've made it this far, congratulations! I hope we can put this to
+good use and help speed up GRUB's development cycle.
+
+Glenn
 
