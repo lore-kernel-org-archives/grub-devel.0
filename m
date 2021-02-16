@@ -1,64 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lB8IA-0001jC-EB
-	for mharc-grub-devel@gnu.org; Sat, 13 Feb 2021 22:41:50 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40656)
+	id 1lBv2e-0007jn-AU
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2021 02:45:05 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44992)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
- id 1lB8I9-0001j3-Fd
- for grub-devel@gnu.org; Sat, 13 Feb 2021 22:41:49 -0500
-Received: from bedivere.hansenpartnership.com ([96.44.175.130]:48190)
+ (Exim 4.90_1) (envelope-from <ch@denx.de>) id 1lBv2Y-0007hX-Fc
+ for grub-devel@gnu.org; Tue, 16 Feb 2021 02:44:59 -0500
+Received: from mail-out.m-online.net ([212.18.0.9]:58834)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
- id 1lB8I4-0002D7-Rq
- for grub-devel@gnu.org; Sat, 13 Feb 2021 22:41:49 -0500
-Received: from localhost (localhost [127.0.0.1])
- by bedivere.hansenpartnership.com (Postfix) with ESMTP id A57FE12800AA
- for <grub-devel@gnu.org>; Sat, 13 Feb 2021 19:41:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=hansenpartnership.com; s=20151216; t=1613274098;
- bh=4X13qe8h9FfiqZh6k4PGCj+sANtiGTTS11/yQKwQndk=;
- h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
- b=mK4IxwPRtwrPAbJRT3riSWDgOey6ovWI+YhRs4u1lO5QdTxt+N9BiU2Q8aGYNur4G
- nINv3sxaAFVovtdpHvUwc+w62NgqXbdZGy+E2dvVhQud1Qyk8fSpwwevgJistN6h8Y
- MFrGiJJB0Y6orUcWEREz+buFLx12PLMFbicf4G6I=
-Received: from bedivere.hansenpartnership.com ([127.0.0.1])
- by localhost (bedivere.hansenpartnership.com [127.0.0.1]) (amavisd-new,
- port 10024) with ESMTP id JU3BsP7MuNzR for <grub-devel@gnu.org>;
- Sat, 13 Feb 2021 19:41:38 -0800 (PST)
-Received: from jarvis.int.hansenpartnership.com (unknown
- [IPv6:2601:600:8280:66d1::c447])
+ (Exim 4.90_1) (envelope-from <ch@denx.de>) id 1lBv2R-0000Hi-6V
+ for grub-devel@gnu.org; Tue, 16 Feb 2021 02:44:58 -0500
+Received: from frontend01.mail.m-online.net (unknown [192.168.8.182])
+ by mail-out.m-online.net (Postfix) with ESMTP id 4DftKV3Gy0z1qs3X;
+ Tue, 16 Feb 2021 08:44:46 +0100 (CET)
+Received: from localhost (dynscan1.mnet-online.de [192.168.6.70])
+ by mail.m-online.net (Postfix) with ESMTP id 4DftKV33C2z1qqkb;
+ Tue, 16 Feb 2021 08:44:46 +0100 (CET)
+X-Virus-Scanned: amavisd-new at mnet-online.de
+Received: from mail.mnet-online.de ([192.168.8.182])
+ by localhost (dynscan1.mail.m-online.net [192.168.6.70]) (amavisd-new,
+ port 10024)
+ with ESMTP id iyMrfkjHJvV3; Tue, 16 Feb 2021 08:44:45 +0100 (CET)
+X-Auth-Info: qvOjytYLQOZZckoiyJpsdfiGC1C/E9HuPO6OGj9NZwg=
+Received: from [10.88.0.186]
+ (dslb-002-207-026-175.002.207.pools.vodafone-ip.de [2.207.26.175])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by bedivere.hansenpartnership.com (Postfix) with ESMTPSA id 5F8FE12800A0
- for <grub-devel@gnu.org>; Sat, 13 Feb 2021 19:41:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=hansenpartnership.com; s=20151216; t=1613274098;
- bh=4X13qe8h9FfiqZh6k4PGCj+sANtiGTTS11/yQKwQndk=;
- h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
- b=mK4IxwPRtwrPAbJRT3riSWDgOey6ovWI+YhRs4u1lO5QdTxt+N9BiU2Q8aGYNur4G
- nINv3sxaAFVovtdpHvUwc+w62NgqXbdZGy+E2dvVhQud1Qyk8fSpwwevgJistN6h8Y
- MFrGiJJB0Y6orUcWEREz+buFLx12PLMFbicf4G6I=
-Message-ID: <830cb09f819436e29288d5bc16def9b0cfc48244.camel@HansenPartnership.com>
-Subject: Re: RFC: Grub project management
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Sat, 13 Feb 2021 19:41:37 -0800
-In-Reply-To: <1c9fe7c9-5bb9-3c6d-5282-adb1b405c7f1@archlinux.org>
-References: <20210211215337.7cccb180@crass-HP-ZBook-15-G2>
- <1c9fe7c9-5bb9-3c6d-5282-adb1b405c7f1@archlinux.org>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.34.4 
+ by mail.mnet-online.de (Postfix) with ESMTPSA;
+ Tue, 16 Feb 2021 08:44:44 +0100 (CET)
+To: grub-devel@gnu.org
+Cc: Henning Schild <henning.schild@siemens.com>
+From: Claudius Heine <ch@denx.de>
+Subject: Atomic writing to environment file
+Organization: Denx Software Engineering
+Message-ID: <eedccaa7-3ad3-235d-8331-5a7b9ee2052c@denx.de>
+Date: Tue, 16 Feb 2021 08:44:43 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.6.1
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=96.44.175.130;
- envelope-from=James.Bottomley@HansenPartnership.com;
- helo=bedivere.hansenpartnership.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Received-SPF: none client-ip=212.18.0.9; envelope-from=ch@denx.de;
+ helo=mail-out.m-online.net
+X-Spam_score_int: -25
+X-Spam_score: -2.6
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -71,39 +60,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Feb 2021 03:41:49 -0000
+X-List-Received-Date: Tue, 16 Feb 2021 07:45:00 -0000
 
-On Thu, 2021-02-11 at 23:50 -0500, Eli Schwartz wrote:
-[...]
-> It would probably make more sense to use a patchwork configured to
-> run CI on incoming patches, and maybe even respond to the mailing
-> list with status reports.
-> 
-> e.g.
-> 
-> https://lists.sr.ht/~sircmpwn/sr.ht-dev/patches/20108
-> 
-> (Using a patchwork also prevents patches from disappearing!)
+Hi,
 
-QEMU uses patchew:
+we were looking into using grub to implement an A/B system update 
+mechanism [1] and came to the point where we need to change the grub 
+environment from user space (grub-editenv) and from grub itself (save_env).
 
-https://github.com/patchew-project/patchew
+We looked at the code [2] and [3], and it sort of looks like the 
+environment file is written directly in both cases. We suspect that this 
+might cause the environment file to become invalid/empty in a power-loss 
+scenario.
 
-It collects the patch set, merges into current and runs CI testing.  It
-can be set up to email the test results as a reply, so it saves a lot
-of review time.  It's got quite a nice mailing list interface.  You can
-see what it shows with one of my QEMU patch sets:
+Other write schemes, like: `write file.tmp; mv file.tmp file` or using 
+hard-links (if the fs supports it) might provide a better protection 
+against a power-loss scenario.
 
-https://patchew.org/QEMU/20210204193939.16617-1-jejb@linux.ibm.com/
+If this is an issue, then we would be willing to contribute some changes 
+to grub for this.
 
-You see the test results and also a diff of what changed from v2 of the
-submit.
+kind regards,
+Claudius Heine
 
-It seems to work with external mailing lists and any external git repo.
-It's not perfect, but it seems to work for a variety of projects as you
-can see by www.patchew.org
-
-James
-
-
+[1] 
+https://sbabic.github.io/swupdate/overview.html#double-copy-with-fall-back
+[2] 
+https://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/commands/loadenv.c#n380
+[3] https://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-editenv.c#n186
 
