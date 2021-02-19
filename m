@@ -1,64 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lCvpP-0006QO-SI
-	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:35 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35716)
+	id 1lCvpS-0006TI-9W
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:38 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35698)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lCvpK-0006M4-W3
- for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:32 -0500
-Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c]:34342)
+ id 1lCvpJ-0006LL-6V
+ for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:30 -0500
+Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732]:35629)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lCvpG-00007n-3b
- for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:30 -0500
-Received: by mail-qk1-x72c.google.com with SMTP id t63so4353587qkc.1
- for <grub-devel@gnu.org>; Thu, 18 Feb 2021 18:47:25 -0800 (PST)
+ id 1lCvpA-00004z-Ut
+ for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:28 -0500
+Received: by mail-qk1-x732.google.com with SMTP id x14so4367901qkm.2
+ for <grub-devel@gnu.org>; Thu, 18 Feb 2021 18:47:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=UzDJFhk7x+cay91cXs71gvYEBEFFILhVDjsVW51buPg=;
- b=Qeqj6G45l7W/a69NQlvPymW7PPP6L8j9CmKBGRZNntNrjhSPv7dtf8hnIuXK21AHZF
- V6+haj+VwlSjtg9DvvptjzO2t44Hey0NPkY2bpTTVDoxp04FNB0p6ilp6RgiwqZLbWGb
- 2L6b6UzdcGBRKaHugoF3fcZpVLAehb63IlexErM/dU6TluZoNhPyzQOVd4op7jEDOi3I
- QxT4nL8vTaYptakJ/1tV6tTZ2qC5k9iq8YOe94+sMjGx5DJs374G6mcHZZ6j4rwoLXy+
- DoLFBuzQDPLg+Je7zx2PfCE1eiz8qrBtXfxLGSzAgB5uG83tMUBS0iUm6XC6jRSvghvF
- LcGA==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=QZ7Vtg69Vxpb5e3sN1SbUTty8RXz+b0/1u8t3Db5Gtw=;
+ b=Zup07MVnsQCoOKQNl+rJrSq2Rh8D0+BjXK/auQ9kpreBw2+cuzp5WQPMZS1LDYbUTn
+ puyGk+jEqkWp6de27CJ/oHPrn9nvBmSl42z9QmRMKVcNNw8dUkYyk9FOMVETAowiQnHw
+ 8/7qY21Ql1ts5Q6l8h7X9yS0c3hAokUx6rifsmvw/Ws4aqh1PTndIWRMO/kGiMO1WW/I
+ JtqH5rtfb8Mw3xIO8mNQrgCQHMN333agc3piRPKlymVxgrUDvTcJ3T9VC1e4Qs5ekGye
+ KKSv94pI1T9QmgueeB1HTLm6rjBHhlkoZbJ7ErCRHBIlMx9uOkyXbyHKexmBikOX166R
+ c0/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=UzDJFhk7x+cay91cXs71gvYEBEFFILhVDjsVW51buPg=;
- b=qnRseCLyIwPC8vGa8D6G0+4B5q/gOvYxqas3dCkWOeyhpw53dPYmunQfWvjeP7f4Zb
- ZdNLmBOrow8j4NaPAC44v3aR/ZN9qTUq2/NGKGL+okNwgKoH44cIAfHdVczStyDh0JN0
- wqYFS28fuUsKFv2QM7gRvRTW6faz9F21K5ssZU2tzom4yusPomeM+oaHvln7RDoLKf9K
- 0L9vx2o4RD4jhpWT9HrK2reADOfuFVZW1Gw/KPphCPSrqutJzIpmNdWxpC0jTqNJVAxg
- 5AXFP4E3k9q6GLpEknvLnUXt69pNmqbNCaMDMWTiukB/+Hksn6iKx+8mgcgWFDzSKPjL
- /CWA==
-X-Gm-Message-State: AOAM5325MJlESxVFImJp7/NrnSnm79EgcsYl+XesVVmWv3DApkNfTCSN
- QgoRAZdPFSwLjxDJ2JAdX+pqXYIDVBlGZg==
-X-Google-Smtp-Source: ABdhPJz5yu/uRwddZJAUMx4sz8S/bpihk9w734vDk4w+9zXUNVHTekJsOLgFaECMjnyzcMOWitYi3w==
-X-Received: by 2002:a37:c93:: with SMTP id 141mr7225447qkm.206.1613702844552; 
- Thu, 18 Feb 2021 18:47:24 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=QZ7Vtg69Vxpb5e3sN1SbUTty8RXz+b0/1u8t3Db5Gtw=;
+ b=q1MBtuYLIRsIM3RfUUEA4SUup1pbsWf3sWLApmoxGw2ObhlXoe3eTjcnv534I7dv2C
+ tDJgBvPmGNSMlL/Rn5CVLLJHWR9WWD1j94EvVBEx2AFZl1wmHC0xjIt70f2TmOhoP1kc
+ 8xLwmzUM/IuyPpnwruap6UaL7W7+aNTGB6eNiSAKs87mgNC34qT4NuZ45Dj9YxD/1b7/
+ KI2lotIbNdJErQbVruvw6E92jWywKeT6L7hLgMmvkFxuTYRh20ugncmB4OVySAmh7rnG
+ n0OzEsoYp7rOV2FRO3kdGwa/ahLDhcVPRZMbzGrkJIqAaV0X+JPgshx+br5FASywe4/S
+ 57gQ==
+X-Gm-Message-State: AOAM530hosvpOm64X9ng7jUWgF3TWa1eO/bOJyqvwGFLbd6HAAe0tON5
+ lc5ltOffwU+OdUucSjHT8fHaZT0uzP+WpA==
+X-Google-Smtp-Source: ABdhPJwttLqxYiDG8gzCrPqLxFa1SjKVf9jIQamW7t70gkx08ekMZRVy35hH/DTeudPORbudYAKG9g==
+X-Received: by 2002:a37:9e57:: with SMTP id h84mr7583783qke.463.1613702839084; 
+ Thu, 18 Feb 2021 18:47:19 -0800 (PST)
 Received: from localhost.localdomain
  ([2605:a601:aac5:3700:c323:c101:d96b:34f1])
- by smtp.gmail.com with ESMTPSA id y2sm5341515qkj.56.2021.02.18.18.47.23
+ by smtp.gmail.com with ESMTPSA id y2sm5341515qkj.56.2021.02.18.18.47.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 18 Feb 2021 18:47:23 -0800 (PST)
+ Thu, 18 Feb 2021 18:47:18 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v4 06/13] pgp: Format code for grub_error is incorrect
-Date: Thu, 18 Feb 2021 20:47:07 -0600
-Message-Id: <7f250aaa683c3172b1b8da61808f6e8a8551a552.1613700218.git.development@efficientek.com>
+Subject: [PATCH v4 00/13] error: Do compile-time format string checking on
+ grub_error
+Date: Thu, 18 Feb 2021 20:47:01 -0600
+Message-Id: <cover.1613700218.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1613700218.git.development@efficientek.com>
-References: <cover.1613700218.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x732.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -77,31 +76,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Feb 2021 02:47:32 -0000
+X-List-Received-Date: Fri, 19 Feb 2021 02:47:30 -0000
 
-The format code is for a 32-bit int, but the argument, keyid, is declared as
-a 64 bit int. The comment above says keyid is 32-bit. I'm not sure if the
-comment or declaration is wrong, so force the display of a 64-bit int for
-now.
+This patch series fixes all compile errors due to format string issues on
+grub_error. This was tested against nearly all supported platforms
+successfully. This is important because earlier versions of these changes
+compiled successfully on x86 platforms, but had issues on other ones not
+tested.
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/commands/pgp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+All patches except the last fix actual format string issues. The last patch
+turns format string issues into errors. This is a good idea because it will
+help to prevent introducing new format string issues into the code. Since, I
+presume, Daniel does not do not do a build test for all architectures before
+committing to master, this will not ensure that no format string issues get
+introduced into the code. However, it should flush out any format string
+issues when the CI build is done.
 
-diff --git a/grub-core/commands/pgp.c b/grub-core/commands/pgp.c
-index bbf6871fe..150cb6fe9 100644
---- a/grub-core/commands/pgp.c
-+++ b/grub-core/commands/pgp.c
-@@ -633,7 +633,7 @@ grub_verify_signature_real (struct grub_pubkey_context *ctxt,
-   if (!sk)
-     {
-       /* TRANSLATORS: %08x is 32-bit key id.  */
--      grub_error (GRUB_ERR_BAD_SIGNATURE, N_("public key %08x not found"),
-+      grub_error (GRUB_ERR_BAD_SIGNATURE, N_("public key %08"PRIxGRUB_UINT64_T" not found"),
- 		  keyid);
-       goto fail;
-     }
+Many of these changes are fairly obvious. I tried to use the PRI*GRUB_*_T
+macros as much as I could and to not cast arguments. There are some notable
+exceptions. There is some code that uses the same grub_error code in both
+32 and 64 bit architectures (riscv), so casting was needed to force the larger
+storage type. The second to last patch for zfs is still confounding to me
+as to why the macro PRIuGRUB_UINT64_T was not expanding to llu, and yet the
+compiler was saying the argument was a long long unsigned.
+
+The tests results can be found here:
+  https://gitlab.com/gwashburn/grub/-/pipelines/255133408
+
+Glenn
+
+Glenn Washburn (13):
+  misc: Format string for grub_error should be a literal
+  error: grub_error missing format string argument
+  error: grub_error format string add missing format code
+  dmraid_nvidia: Format string error in grub_error
+  grub_error: Use format code PRIuGRUB_SIZE for variables of type
+    grub_size_t
+  pgp: Format code for grub_error is incorrect
+  efi: Format string error in grub_error
+  error: Use %p format code for pointer types
+  error: Use format code PRIxGRUB_UINT64_T for 64-bit uint argument in
+    grub_error
+  error: Use format code PRIxGRUB_UINT64_T for 64-bit arg in grub_error
+  error: Use format code PRIuGRUB_UINT64_T for 64-bit typed fileblock in
+    grub_error
+  error: Use format code llu for 64-bit uint bp->blk_prop in grub_error
+  error: Do compile-time format string checking on grub_error
+
+ grub-core/commands/pgp.c           |  2 +-
+ grub-core/disk/ata.c               |  4 ++--
+ grub-core/disk/cryptodisk.c        | 12 ++++++++----
+ grub-core/disk/dmraid_nvidia.c     |  2 +-
+ grub-core/efiemu/i386/loadcore64.c |  3 ++-
+ grub-core/fs/hfsplus.c             |  3 ++-
+ grub-core/fs/zfs/zfs.c             |  4 ++--
+ grub-core/kern/arm64/dl.c          |  3 ++-
+ grub-core/kern/efi/efi.c           |  2 +-
+ grub-core/kern/efi/mm.c            |  5 +++--
+ grub-core/kern/ia64/dl.c           |  3 ++-
+ grub-core/kern/riscv/dl.c          |  5 +++--
+ grub-core/kern/sparc64/dl.c        |  3 ++-
+ grub-core/kern/x86_64/dl.c         |  3 ++-
+ grub-core/loader/efi/chainloader.c |  4 ++--
+ grub-core/loader/i386/bsd.c        |  3 ++-
+ grub-core/loader/i386/pc/linux.c   |  4 ++--
+ grub-core/net/tftp.c               |  2 +-
+ grub-core/parttool/msdospart.c     |  4 ++--
+ grub-core/script/lexer.c           |  2 +-
+ grub-core/video/bochs.c            |  4 ++--
+ include/grub/err.h                 |  3 ++-
+ 22 files changed, 47 insertions(+), 33 deletions(-)
+
 -- 
 2.27.0
 
