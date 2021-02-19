@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lCw1T-00062d-V5
-	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2021 22:00:03 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38056)
+	id 1lCw1U-00063C-8A
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2021 22:00:04 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38062)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lCw1Q-0005zD-Nk
- for grub-devel@gnu.org; Thu, 18 Feb 2021 22:00:00 -0500
-Received: from mail-qk1-x733.google.com ([2607:f8b0:4864:20::733]:36740)
+ id 1lCw1R-0005zf-Fw
+ for grub-devel@gnu.org; Thu, 18 Feb 2021 22:00:01 -0500
+Received: from mail-qk1-x72d.google.com ([2607:f8b0:4864:20::72d]:40498)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lCw1P-0005Re-1D
- for grub-devel@gnu.org; Thu, 18 Feb 2021 22:00:00 -0500
-Received: by mail-qk1-x733.google.com with SMTP id v206so4365356qkb.3
- for <grub-devel@gnu.org>; Thu, 18 Feb 2021 18:59:58 -0800 (PST)
+ id 1lCw1P-0005SQ-QE
+ for grub-devel@gnu.org; Thu, 18 Feb 2021 22:00:01 -0500
+Received: by mail-qk1-x72d.google.com with SMTP id t62so4345605qke.7
+ for <grub-devel@gnu.org>; Thu, 18 Feb 2021 18:59:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=GhKkhfj5xzdinNc0LmLGLbUc24VE/KbeI4dWAdvXAyY=;
- b=MpYZwvfcJhkvFoU/y1kgkv5G9wJZeuVA2SJQg+J2h5lSVcwoKBZMsmVYc9s9BtpcFW
- GMHaLmhkU1fw1IPrFZIJRUgjIaE+Jxbesp8GnJdyz1GbEws9iw/2JSbMrsww3VbMXr6B
- wZgL34ruzdqXrnyoHbCK9NKA35Sv+j/cyLBoZH+2P9GqMT+tRe34K7rdPGjiaFyHjghb
- PCg23K/F95/q7jY/5l2Vrhf1y85PxSlB/KeV4yCl2gfZXJyx8ldcndX/S48Ha6wo8xuV
- gFDAJi+O2RV75VB8BURGcVGb58UxCXFWISJ72Pok6wNsnyl96nUOrm9OUwRJuTRWTbaY
- 3U/g==
+ bh=Qz3yb1ilLMqNrTg4vV09vdRGUOyLzGY3FunK1J9JDOs=;
+ b=ILDhfzYeG/hNuoMJWU5ZM5Pi8TodCTc76mty7KiPCpZH4uioBwoAz+1HKL3amuwqxk
+ arucpeTj1GAAxEgVPeB0TAlqCp1qRXKeyjrXCgkv2jU5mq78tglqdSYYnMsFy1ID0P5r
+ 5TkpWcGehM2EnJlhQVglU5898oYqkIRrej4krGxljqT3R7pCcplTPffXcTqTHO7e/8FO
+ cLHuxAk5t26Ug64XvWL3ivpRaBGMI6rqVL70ovn3Rf1Eh7Zjcq6SIRApC4V8ikwFYGla
+ uUPZH42UYMnsNNkaDzPiAaMNcyRnZKozZ9PIx/LxMGWCavtc9P/E3JqNahwZXE8Yv+s1
+ YLcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=GhKkhfj5xzdinNc0LmLGLbUc24VE/KbeI4dWAdvXAyY=;
- b=S0owvD7oYYgOJqBrKGQSso1OwePRjnDA5ZFIY+5vuW8d9pia0Wq2AzQAllnpEazIjO
- MR7BaaKK+qc6DO05sXSdsDb6+VDNt4ocqCrBWPBEhTrt+GsRWNzElTvEMaPIdDx0ZYgm
- Cm4frF5sin0O3NSKWnpPS2zTTh3L7v/LtZr4SAS3qAAvfDvSUn29tNT5e+RnYbfRYDcb
- u3zPJNVo3h31fraPJNWDKGAnPRdohO81wBcTLI7SzDl6q8KrDd45ukmV2j1UIA939EB4
- gDk612uefn1qEJjgL3lAv12zVtfVEofXpjOrsAV0fO6wPqAvnW9iWDN82WoDm7+B9Oxp
- NtNQ==
-X-Gm-Message-State: AOAM530L3+9nw3y9CK5HkvVZuPBicjKADmTWN8bkA/tuh6DU1xnOIM4l
- ISb6t7eYnR/bcVwBW15htq/voABAZQ2PZA==
-X-Google-Smtp-Source: ABdhPJwGgivw4HepydlENji2UjkBwlXwa8puoTOBB6owjYU+UHxYZlH4foQGKjVdz8mTNeEffN98xA==
-X-Received: by 2002:a37:620f:: with SMTP id w15mr7431611qkb.63.1613703597961; 
- Thu, 18 Feb 2021 18:59:57 -0800 (PST)
+ bh=Qz3yb1ilLMqNrTg4vV09vdRGUOyLzGY3FunK1J9JDOs=;
+ b=IjjdX67bpkwofzI861uznar5JLq7pdnKgpsFB/qCbuuN0wIOKmNQS+rmaIcH95dmwi
+ nJCFt5xJYBrCBdgSQB2pgBX4K8dVDvhdZjwge7JQl6nNkgINjywrM6WfOHp4dNKuraaq
+ TjvwQ9vRj83ZTT37vSmfrQ7L1I36TWnEt5RdOSoj3d9Vxzpi3qKcbbb2DrN7h1fUtpOX
+ znEPrNIoqV50AxgCn0NyIwz6H0X23bmC7KqcZID5XMQhlafH9N/J6bTo5ho04QDHpGIT
+ RBWWSiEK6weVLA6FO0wHgnhEwVROfEWRWJX/TZMiNdQaYZRJESOeAJc/FRAiY9Co7hhL
+ 0amA==
+X-Gm-Message-State: AOAM532dN9n4BPjrKJKrmxf+NnKohXjhGSp2aUdYggkQI2krZmmFXxc8
+ CnmA6W/wTKb7ONhXEmfrkCz2Ph+TzSqyBA==
+X-Google-Smtp-Source: ABdhPJyX1XYbNettMk7IgRNuOd2p7+yLmS67Av9a0uOupJCfWsN3uQFtmh1wC4hz/WwuQi+P2neyFw==
+X-Received: by 2002:a37:be86:: with SMTP id o128mr7387362qkf.481.1613703598646; 
+ Thu, 18 Feb 2021 18:59:58 -0800 (PST)
 Received: from localhost.localdomain
  ([2605:a601:aac5:3700:c323:c101:d96b:34f1])
- by smtp.gmail.com with ESMTPSA id b17sm2468294qtq.56.2021.02.18.18.59.57
+ by smtp.gmail.com with ESMTPSA id b17sm2468294qtq.56.2021.02.18.18.59.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 18 Feb 2021 18:59:57 -0800 (PST)
+ Thu, 18 Feb 2021 18:59:58 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [CI 02/17] tests: Fix partmap_test for arm*-efi,
- disk numbering has changed
-Date: Thu, 18 Feb 2021 20:59:21 -0600
-Message-Id: <7f5584897677910fc92e677b8f2578597e7d1902.1613698435.git.development@efficientek.com>
+Subject: [CI 03/17] tests: When checking squashfs fstime,
+ use superblock last modified time
+Date: Thu, 18 Feb 2021 20:59:22 -0600
+Message-Id: <85e2fe15444bcf16baba759a0df2b1f097e0a508.1613698435.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1613698435.git.development@efficientek.com>
 References: <cover.1613698435.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::733;
- envelope-from=development@efficientek.com; helo=mail-qk1-x733.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72d;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72d.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,27 +80,36 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 19 Feb 2021 03:00:01 -0000
 
-Perhaps using a newer UEFI firmware is the reason for the created test disk
-showing up as hd2 instead of hd3.
+Currently, the filesystem timestamp check in grub-fs-tester uses the
+squashfs image file's last modified timestamp and checks to see if that
+time stamp is within 3 seconds of the superblock timestamp as determined by
+grub. The image file's timestamp could be more than 3 seconds off if
+mksquashfs takes more than 3 seconds to generate the image, as is the case
+on a low power machine. Instead use squashfs tools to get the filesystem
+timestamp directly.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/partmap_test.in | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests/util/grub-fs-tester.in | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/tests/partmap_test.in b/tests/partmap_test.in
-index 6ef518b0a..7353dc70e 100644
---- a/tests/partmap_test.in
-+++ b/tests/partmap_test.in
-@@ -89,7 +89,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
- 	disk=arc/scsi0/disk0/rdisk0
- 	;;
-     arm*-efi)
--	disk=hd3
-+	disk=hd2
- 	;;
-     *)
- 	disk=hd0
+diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+index bfc425e1f..4213b7bfc 100644
+--- a/tests/util/grub-fs-tester.in
++++ b/tests/util/grub-fs-tester.in
+@@ -1351,6 +1351,12 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 			# With some abstractions like mdraid flushing to disk
+ 			# may be delayed for a long time.
+ 			FSTIME="$UMOUNT_TIME";;
++		    xsquash*)
++			# Creating the squash image may take more than a few
++			# seconds. Use the more accurate timestamp from the
++			# superblock.
++			FSTIME="$(unsquashfs -s "${FSIMAGEP}0.img" | grep ^Creation | awk '{print $6 " " $7 " " $8 " " $9 " " $10; }')"
++			FSTIME="$(date -d "$FSTIME" -u '+%Y-%m-%d %H:%M:%S')";;
+ 		    *)
+ 			FSTIME="$(TZ=UTC ls --time-style="+%Y-%m-%d_%H:%M:%S" -l -d "${FSIMAGEP}0.img"|awk '{print $6; }'|sed 's,_, ,g')";;
+ 		esac
 -- 
 2.27.0
 
