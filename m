@@ -1,63 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lCvpS-0006TI-9W
-	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:38 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35698)
+	id 1lCvpU-0006Xy-7s
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:40 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35766)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lCvpJ-0006LL-6V
- for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:30 -0500
-Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732]:35629)
+ id 1lCvpN-0006Ni-DJ
+ for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:33 -0500
+Received: from mail-qv1-xf34.google.com ([2607:f8b0:4864:20::f34]:38432)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lCvpA-00004z-Ut
- for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:28 -0500
-Received: by mail-qk1-x732.google.com with SMTP id x14so4367901qkm.2
- for <grub-devel@gnu.org>; Thu, 18 Feb 2021 18:47:20 -0800 (PST)
+ id 1lCvpI-00009Q-Kl
+ for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:33 -0500
+Received: by mail-qv1-xf34.google.com with SMTP id p12so2001825qvv.5
+ for <grub-devel@gnu.org>; Thu, 18 Feb 2021 18:47:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=QZ7Vtg69Vxpb5e3sN1SbUTty8RXz+b0/1u8t3Db5Gtw=;
- b=Zup07MVnsQCoOKQNl+rJrSq2Rh8D0+BjXK/auQ9kpreBw2+cuzp5WQPMZS1LDYbUTn
- puyGk+jEqkWp6de27CJ/oHPrn9nvBmSl42z9QmRMKVcNNw8dUkYyk9FOMVETAowiQnHw
- 8/7qY21Ql1ts5Q6l8h7X9yS0c3hAokUx6rifsmvw/Ws4aqh1PTndIWRMO/kGiMO1WW/I
- JtqH5rtfb8Mw3xIO8mNQrgCQHMN333agc3piRPKlymVxgrUDvTcJ3T9VC1e4Qs5ekGye
- KKSv94pI1T9QmgueeB1HTLm6rjBHhlkoZbJ7ErCRHBIlMx9uOkyXbyHKexmBikOX166R
- c0/g==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=WGvd8DNmxLLyBVUhjRNudy+35DXe2x7dv/FgnZoQfyY=;
+ b=REy3aSG5UJIxg4cL8bYVLfWB4VnPS8IvYfqZBHs0ukA5qfswacs6y8BrwSXM+PeLft
+ bDIetrTsnh5W9vGzSgd9lRRNvMAe7e+2DqWQomKtIHr8nCbjCQ5z+e7yY2m7JonMooL1
+ Uotaajknnb53iyvzyn1OuyDe46VVx5MBoRGB22kYUG74irBLyAmGDpPP+KFONWauxTq0
+ h/vTy91Y9oecPkQY797lZFE82slUKiNpwqadQkQsx/KjLt59shLDN/NfLGUrzQa0oaQ/
+ lfG/W3lq/i0Pu3w6sNYPmtjskd2Mwb7+C/9RkSG55Kf+pBw0HAlqXjIej/wL0t6A9VS7
+ FL1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=QZ7Vtg69Vxpb5e3sN1SbUTty8RXz+b0/1u8t3Db5Gtw=;
- b=q1MBtuYLIRsIM3RfUUEA4SUup1pbsWf3sWLApmoxGw2ObhlXoe3eTjcnv534I7dv2C
- tDJgBvPmGNSMlL/Rn5CVLLJHWR9WWD1j94EvVBEx2AFZl1wmHC0xjIt70f2TmOhoP1kc
- 8xLwmzUM/IuyPpnwruap6UaL7W7+aNTGB6eNiSAKs87mgNC34qT4NuZ45Dj9YxD/1b7/
- KI2lotIbNdJErQbVruvw6E92jWywKeT6L7hLgMmvkFxuTYRh20ugncmB4OVySAmh7rnG
- n0OzEsoYp7rOV2FRO3kdGwa/ahLDhcVPRZMbzGrkJIqAaV0X+JPgshx+br5FASywe4/S
- 57gQ==
-X-Gm-Message-State: AOAM530hosvpOm64X9ng7jUWgF3TWa1eO/bOJyqvwGFLbd6HAAe0tON5
- lc5ltOffwU+OdUucSjHT8fHaZT0uzP+WpA==
-X-Google-Smtp-Source: ABdhPJwttLqxYiDG8gzCrPqLxFa1SjKVf9jIQamW7t70gkx08ekMZRVy35hH/DTeudPORbudYAKG9g==
-X-Received: by 2002:a37:9e57:: with SMTP id h84mr7583783qke.463.1613702839084; 
- Thu, 18 Feb 2021 18:47:19 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=WGvd8DNmxLLyBVUhjRNudy+35DXe2x7dv/FgnZoQfyY=;
+ b=p52ayuS5SzgA7An6Xrd/O4/wM6740+RYScPDa4ZIhXBrNipfiUeflXLc6QVHQ8M551
+ 5n4ee1GPGfAqIV2uU1eendtjuS03I+IJAtH0olvEcIEozP5mS/BTOyG/XguFGgmNBI6c
+ c7yMLjoH/TohcBz3UsofYVCsn+sh9A2h5qDwbjzg5gNtz6fxtHkAixgK9sCI4RWDrCdM
+ LfCTmA7YFYgLgeEbbAOf8MkHkL35fh7m3he3HQh3oXbHxFDDe55KZJ7MsvUt381R0u6s
+ 8hz1pctuO5wVjubGrW8emTtUIEUOu6E/FHBmmu2y72uw+oLyCLDAo3JfhN9+FyFfiQ2z
+ 6Kbw==
+X-Gm-Message-State: AOAM5322ZgkI/OmfilY+kuYhmB19G9SzH/Xjf8xFCsqc6fbU3TC/DJI8
+ x2wLlCq1XVwVH8W0akoL7eIcHDIauAAIDg==
+X-Google-Smtp-Source: ABdhPJwoIvFisRTPbhbmCDBUr13Ti6Iy2+ReRzPw3MgNBswanTEKzOnIb3Xodt5C/UO5DhEq3w89aA==
+X-Received: by 2002:a0c:c509:: with SMTP id x9mr7492538qvi.59.1613702847361;
+ Thu, 18 Feb 2021 18:47:27 -0800 (PST)
 Received: from localhost.localdomain
  ([2605:a601:aac5:3700:c323:c101:d96b:34f1])
- by smtp.gmail.com with ESMTPSA id y2sm5341515qkj.56.2021.02.18.18.47.17
+ by smtp.gmail.com with ESMTPSA id y2sm5341515qkj.56.2021.02.18.18.47.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 18 Feb 2021 18:47:18 -0800 (PST)
+ Thu, 18 Feb 2021 18:47:27 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v4 00/13] error: Do compile-time format string checking on
- grub_error
-Date: Thu, 18 Feb 2021 20:47:01 -0600
-Message-Id: <cover.1613700218.git.development@efficientek.com>
+Subject: [PATCH v4 09/13] error: Use format code PRIxGRUB_UINT64_T for 64-bit
+ uint argument in grub_error
+Date: Thu, 18 Feb 2021 20:47:10 -0600
+Message-Id: <bc943416a1f5b7941b03d5d95bf622af6aa9cf71.1613700218.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1613700218.git.development@efficientek.com>
+References: <cover.1613700218.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
- envelope-from=development@efficientek.com; helo=mail-qk1-x732.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f34;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf34.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -76,77 +78,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Feb 2021 02:47:30 -0000
+X-List-Received-Date: Fri, 19 Feb 2021 02:47:33 -0000
 
-This patch series fixes all compile errors due to format string issues on
-grub_error. This was tested against nearly all supported platforms
-successfully. This is important because earlier versions of these changes
-compiled successfully on x86 platforms, but had issues on other ones not
-tested.
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ grub-core/disk/ata.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-All patches except the last fix actual format string issues. The last patch
-turns format string issues into errors. This is a good idea because it will
-help to prevent introducing new format string issues into the code. Since, I
-presume, Daniel does not do not do a build test for all architectures before
-committing to master, this will not ensure that no format string issues get
-introduced into the code. However, it should flush out any format string
-issues when the CI build is done.
-
-Many of these changes are fairly obvious. I tried to use the PRI*GRUB_*_T
-macros as much as I could and to not cast arguments. There are some notable
-exceptions. There is some code that uses the same grub_error code in both
-32 and 64 bit architectures (riscv), so casting was needed to force the larger
-storage type. The second to last patch for zfs is still confounding to me
-as to why the macro PRIuGRUB_UINT64_T was not expanding to llu, and yet the
-compiler was saying the argument was a long long unsigned.
-
-The tests results can be found here:
-  https://gitlab.com/gwashburn/grub/-/pipelines/255133408
-
-Glenn
-
-Glenn Washburn (13):
-  misc: Format string for grub_error should be a literal
-  error: grub_error missing format string argument
-  error: grub_error format string add missing format code
-  dmraid_nvidia: Format string error in grub_error
-  grub_error: Use format code PRIuGRUB_SIZE for variables of type
-    grub_size_t
-  pgp: Format code for grub_error is incorrect
-  efi: Format string error in grub_error
-  error: Use %p format code for pointer types
-  error: Use format code PRIxGRUB_UINT64_T for 64-bit uint argument in
-    grub_error
-  error: Use format code PRIxGRUB_UINT64_T for 64-bit arg in grub_error
-  error: Use format code PRIuGRUB_UINT64_T for 64-bit typed fileblock in
-    grub_error
-  error: Use format code llu for 64-bit uint bp->blk_prop in grub_error
-  error: Do compile-time format string checking on grub_error
-
- grub-core/commands/pgp.c           |  2 +-
- grub-core/disk/ata.c               |  4 ++--
- grub-core/disk/cryptodisk.c        | 12 ++++++++----
- grub-core/disk/dmraid_nvidia.c     |  2 +-
- grub-core/efiemu/i386/loadcore64.c |  3 ++-
- grub-core/fs/hfsplus.c             |  3 ++-
- grub-core/fs/zfs/zfs.c             |  4 ++--
- grub-core/kern/arm64/dl.c          |  3 ++-
- grub-core/kern/efi/efi.c           |  2 +-
- grub-core/kern/efi/mm.c            |  5 +++--
- grub-core/kern/ia64/dl.c           |  3 ++-
- grub-core/kern/riscv/dl.c          |  5 +++--
- grub-core/kern/sparc64/dl.c        |  3 ++-
- grub-core/kern/x86_64/dl.c         |  3 ++-
- grub-core/loader/efi/chainloader.c |  4 ++--
- grub-core/loader/i386/bsd.c        |  3 ++-
- grub-core/loader/i386/pc/linux.c   |  4 ++--
- grub-core/net/tftp.c               |  2 +-
- grub-core/parttool/msdospart.c     |  4 ++--
- grub-core/script/lexer.c           |  2 +-
- grub-core/video/bochs.c            |  4 ++--
- include/grub/err.h                 |  3 ++-
- 22 files changed, 47 insertions(+), 33 deletions(-)
-
+diff --git a/grub-core/disk/ata.c b/grub-core/disk/ata.c
+index 685f33a19..c8f350ed3 100644
+--- a/grub-core/disk/ata.c
++++ b/grub-core/disk/ata.c
+@@ -219,7 +219,7 @@ grub_ata_setaddress (struct grub_ata *dev,
+ 	if (dev->sectors_per_track == 0
+ 	    || dev->heads == 0)
+ 	  return grub_error (GRUB_ERR_OUT_OF_RANGE,
+-			     "sector %d cannot be addressed "
++			     "sector %"PRIxGRUB_UINT64_T" cannot be addressed "
+ 			     "using CHS addressing", sector);
+ 
+ 	/* Calculate the sector, cylinder and head to use.  */
+@@ -232,7 +232,7 @@ grub_ata_setaddress (struct grub_ata *dev,
+ 	    || cylinder > dev->cylinders
+ 	    || head > dev->heads)
+ 	  return grub_error (GRUB_ERR_OUT_OF_RANGE,
+-			     "sector %d cannot be addressed "
++			     "sector %"PRIxGRUB_UINT64_T" cannot be addressed "
+ 			     "using CHS addressing", sector);
+ 	
+ 	parms->taskfile.disk = 0xE0 | head;
 -- 
 2.27.0
 
