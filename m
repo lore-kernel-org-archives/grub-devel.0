@@ -1,58 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lCvpF-0006Jb-98
-	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:25 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35616)
+	id 1lCvpH-0006Km-F8
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:28 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35648)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lCvpD-0006JI-2U
- for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:23 -0500
-Received: from mail-qk1-x734.google.com ([2607:f8b0:4864:20::734]:36668)
+ id 1lCvpF-0006Jn-GO
+ for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:26 -0500
+Received: from mail-qk1-x734.google.com ([2607:f8b0:4864:20::734]:42982)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lCvpA-00005G-V8
- for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:22 -0500
-Received: by mail-qk1-x734.google.com with SMTP id v206so4345152qkb.3
- for <grub-devel@gnu.org>; Thu, 18 Feb 2021 18:47:20 -0800 (PST)
+ id 1lCvpB-00005o-Sv
+ for grub-devel@gnu.org; Thu, 18 Feb 2021 21:47:25 -0500
+Received: by mail-qk1-x734.google.com with SMTP id z190so4303639qka.9
+ for <grub-devel@gnu.org>; Thu, 18 Feb 2021 18:47:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=2KUh41ICEPaf6dkVu/ANMR3+CqWSynHEsDLsnm3MHg4=;
- b=bvIEUP6EgG0AYiAeXmaqtWst8RkizQ7QOoy6O/xX/L8A1ApZFa1RKvD4AWl/7W11QT
- YTOkIy3WpkMBwR8bagHCNdmH0F9UlfDR72Tgax/SxBnGstgB17+rFsQrqQKDNXk6Nmdr
- 8jjWVzQwBnvxjLp7dzoT8SEol5+q6Zj347fq0s4jNDaZS2S4lJioLAgMQISlgFsPd6gF
- LKdg8URPBUihgTosEVh80mF4/LZ8y6Lsxlii/sA40CwxLsjBZyoL+6RcPTS97LTIstZ7
- UMxWEmnSQ4DTmYCaMqwOWe8eU8URkp/r6DyYNacqLtXKcIbEFFZomDN9/wE63mHpdF7Q
- 5lsw==
+ bh=SMFQqs1lgrd0rIgO85u3MkNerKYEVVo2qfwvc+S8f7k=;
+ b=qbT7IfQ9vhtA/VnoEgrZcNvgfXpkzGxFvsSzcbr9K4rauA0dttRKvHOceqxbbEcUut
+ bG9pmlRhVafHwsa1PAreZVQ0QUUlnp6vbvAebKoDoc4cdKNxfdaScWmTos97BZgFpLX9
+ S2fR0AY3RP8kO3NkEupJkkUvI7HBlCJgBdnpKXdD+HYf5YqhWooHrtrYMW+m+1r14nR3
+ MrIvVlQElPzkSS0za36wClrVBPTU2eM1NrkyN8dKReSRN38OmeX2jYwvnY5CQ3LzeI0n
+ KNsGcbGYf3SeJH63VR0ATyjg7LQCI2f9anEZbR0N9l3WSuQbHtFykOyutFW7+XsSLG/c
+ eDFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=2KUh41ICEPaf6dkVu/ANMR3+CqWSynHEsDLsnm3MHg4=;
- b=qs6wLlTkNTsavLnfPWdpUwPPa9OrE5zuWCymsNwUo0JznzUFbn+PxOPbUCQZ6PNx8Z
- KeMVZL9LTYyrGRHPenvTPAJz3nQwC4KWPrF2pRb6gdSKMJACn8opY6RUpzBBf1cuAb9h
- j3fqP8drSAf49uwMfGI+mSsgLKB05AKqnD3tyGzQk3jfvE7LyDnQhEi9XytmmIBJSK82
- ZQmYkkfGUgb42YoqpYIiZAnkOk6uo0//4suVdZ6UdSqCTV8/DRcmgQ81N4rJHykKwHvA
- gb9xov6+AXXfR5a17jPYe+9x+pi2qeJL7A5U6DA1CGbX15XBDnw1iVMYDqtd3pk61g97
- 1gZw==
-X-Gm-Message-State: AOAM532M19EZpTKbtpQSY8VgzcCuQZLDGW3LhSCKVJNLVSr/B0BVfRuA
- Sl98KU15OLxS17UQSp+ADFbA73UgaqO7SQ==
-X-Google-Smtp-Source: ABdhPJywqxdDd+RHsRmiHoBCuh2+nMutF+rP1BPqNn7PwK0r6pXnMy92knf8eLGRQvTYyRPhK+Csag==
-X-Received: by 2002:a37:b404:: with SMTP id d4mr7620257qkf.183.1613702839923; 
- Thu, 18 Feb 2021 18:47:19 -0800 (PST)
+ bh=SMFQqs1lgrd0rIgO85u3MkNerKYEVVo2qfwvc+S8f7k=;
+ b=TMiY9qNYu+4vxtLRTkL0NVx67kWMEf7rJKfqAf60aOqgIY6LeYIau6kaS4YN/ZJnIu
+ EUhL77YuJvXjxCpoG7JUCWog7YB7QJjYb4wLeqiLDneYyDzL3WdMbF6nB7itZifn6ogo
+ Sj/A8Ry1xvM012kYGJYB7J3rX5gXftzb3ZBHPFLYR2rFFf7UOn7MYace1Fx1sUDAf3MD
+ nivM5xjKN42JUokX7O30IPezs3FL+cLBr2K6TEEWJcAYqKM6UuRrcf0HmKU90XK5RUY2
+ 5/UlyBKlyIsEf/hbE1c2dRdcCNWDIn30IQTbK4t5ymWLzxHWU7uTt2Za1ImJrHZVlg4q
+ MrYA==
+X-Gm-Message-State: AOAM533AZtvTQ0N90uTIHmPPg92TpS32dVmlEblHZNoDFg5p+fcAOcwo
+ 4K3fNZPkg+H0T2N+AH+2emLALSeAdNcR5Q==
+X-Google-Smtp-Source: ABdhPJyGRmqNmdvPKjFR2Zbyr75syUZDd766YtXn/od65tcDqKB2RdcfoumLznFKE7HIG1u5wHdt/Q==
+X-Received: by 2002:a37:46c7:: with SMTP id t190mr7411067qka.478.1613702840674; 
+ Thu, 18 Feb 2021 18:47:20 -0800 (PST)
 Received: from localhost.localdomain
  ([2605:a601:aac5:3700:c323:c101:d96b:34f1])
- by smtp.gmail.com with ESMTPSA id y2sm5341515qkj.56.2021.02.18.18.47.19
+ by smtp.gmail.com with ESMTPSA id y2sm5341515qkj.56.2021.02.18.18.47.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 18 Feb 2021 18:47:19 -0800 (PST)
+ Thu, 18 Feb 2021 18:47:20 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v4 01/13] misc: Format string for grub_error should be a
- literal
-Date: Thu, 18 Feb 2021 20:47:02 -0600
-Message-Id: <c23a3e4088e9ba617dc3e4b25e131b607c5f3ac0.1613700218.git.development@efficientek.com>
+Subject: [PATCH v4 02/13] error: grub_error missing format string argument
+Date: Thu, 18 Feb 2021 20:47:03 -0600
+Message-Id: <63bf8353bf7b0813227f6a58d89e8a48622bbef6.1613700218.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1613700218.git.development@efficientek.com>
 References: <cover.1613700218.git.development@efficientek.com>
@@ -78,54 +77,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Feb 2021 02:47:23 -0000
+X-List-Received-Date: Fri, 19 Feb 2021 02:47:26 -0000
+
+Its obvious from the error message that the variable named "type" was
+accidentally omitted.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/loader/efi/chainloader.c | 2 +-
- grub-core/net/tftp.c               | 2 +-
- grub-core/script/lexer.c           | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ grub-core/parttool/msdospart.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/loader/efi/chainloader.c b/grub-core/loader/efi/chainloader.c
-index 7b31c3fb9..2e98947a0 100644
---- a/grub-core/loader/efi/chainloader.c
-+++ b/grub-core/loader/efi/chainloader.c
-@@ -90,7 +90,7 @@ grub_chainloader_boot (void)
- 	      *grub_utf16_to_utf8 ((grub_uint8_t *) buf,
- 				   exit_data, exit_data_size) = 0;
+diff --git a/grub-core/parttool/msdospart.c b/grub-core/parttool/msdospart.c
+index dcbf74e3b..2e2e9d527 100644
+--- a/grub-core/parttool/msdospart.c
++++ b/grub-core/parttool/msdospart.c
+@@ -127,8 +127,8 @@ static grub_err_t grub_pcpart_type (const grub_device_t dev,
+     {
+       dev->disk->partition = part;
+       return grub_error (GRUB_ERR_BAD_ARGUMENT,
+-			 N_("the partition type 0x%x isn't "
+-			    "valid"));
++			 N_("the partition type 0x%x isn't valid"),
++			    type);
+     }
  
--	      grub_error (GRUB_ERR_BAD_OS, buf);
-+	      grub_error (GRUB_ERR_BAD_OS, "%s", buf);
- 	      grub_free (buf);
- 	    }
- 	}
-diff --git a/grub-core/net/tftp.c b/grub-core/net/tftp.c
-index 7e659a78b..592bfee34 100644
---- a/grub-core/net/tftp.c
-+++ b/grub-core/net/tftp.c
-@@ -252,7 +252,7 @@ tftp_receive (grub_net_udp_socket_t sock __attribute__ ((unused)),
-     case TFTP_ERROR:
-       data->have_oack = 1;
-       grub_netbuff_free (nb);
--      grub_error (GRUB_ERR_IO, (char *) tftph->u.err.errmsg);
-+      grub_error (GRUB_ERR_IO, "%s", tftph->u.err.errmsg);
-       grub_error_save (&data->save_err);
-       return GRUB_ERR_NONE;
-     default:
-diff --git a/grub-core/script/lexer.c b/grub-core/script/lexer.c
-index 57778f881..52004d059 100644
---- a/grub-core/script/lexer.c
-+++ b/grub-core/script/lexer.c
-@@ -349,7 +349,7 @@ void
- grub_script_yyerror (struct grub_parser_param *state, const char *err)
- {
-   if (err)
--    grub_error (GRUB_ERR_INVALID_COMMAND, err);
-+    grub_error (GRUB_ERR_INVALID_COMMAND, "%s", err);
- 
-   grub_print_error ();
-   state->err++;
+   mbr.entries[index].type = type;
 -- 
 2.27.0
 
