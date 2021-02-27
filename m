@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lFy0E-00024F-1Z
-	for mharc-grub-devel@gnu.org; Sat, 27 Feb 2021 06:43:18 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57880)
+	id 1lFy57-0003GS-8J
+	for mharc-grub-devel@gnu.org; Sat, 27 Feb 2021 06:48:21 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58512)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lFy0C-00023z-7P
- for grub-devel@gnu.org; Sat, 27 Feb 2021 06:43:16 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:44075)
+ id 1lFy55-0003GM-M8
+ for grub-devel@gnu.org; Sat, 27 Feb 2021 06:48:19 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:44084)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lFy0A-0006wD-Ho
- for grub-devel@gnu.org; Sat, 27 Feb 2021 06:43:15 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60150 "EHLO
+ id 1lFy53-0000cV-8L
+ for grub-devel@gnu.org; Sat, 27 Feb 2021 06:48:19 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60158 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2089135AbhB0LnI (ORCPT <rfc822;grub-devel@gnu.org>);
- Sat, 27 Feb 2021 12:43:08 +0100
+ id S2089135AbhB0LsO (ORCPT <rfc822;grub-devel@gnu.org>);
+ Sat, 27 Feb 2021 12:48:14 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Sat, 27 Feb 2021 12:43:06 +0100
+Date: Sat, 27 Feb 2021 12:48:11 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4 08/13] error: Use %p format code for pointer types
-Message-ID: <20210227114306.2zalwbxtpjiahvkm@tomti.i.net-space.pl>
+Subject: Re: [PATCH v4 10/13] error: Use format code PRIxGRUB_UINT64_T for
+ 64-bit arg in grub_error
+Message-ID: <20210227114811.c76qgobduj7atkw7@tomti.i.net-space.pl>
 References: <cover.1613700218.git.development@efficientek.com>
- <83e0cdcfa4280ccd65ed420f4512edf290e35aaa.1613700218.git.development@efficientek.com>
+ <a79ba834de8031a4fb0c9cfa4068c463b3cf2796.1613700218.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <83e0cdcfa4280ccd65ed420f4512edf290e35aaa.1613700218.git.development@efficientek.com>
+In-Reply-To: <a79ba834de8031a4fb0c9cfa4068c463b3cf2796.1613700218.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,29 +50,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Feb 2021 11:43:16 -0000
+X-List-Received-Date: Sat, 27 Feb 2021 11:48:19 -0000
 
-On Thu, Feb 18, 2021 at 08:47:09PM -0600, Glenn Washburn wrote:
+On Thu, Feb 18, 2021 at 08:47:11PM -0600, Glenn Washburn wrote:
+> The macro ELF_R_TYPE does not change the underlying type. Here its argument
+> is a 64-bit Elf64_Xword. Make sure the format code matches.
+>
+> For the riscv architecture, rel->r_info could be either Elf32_Xword or
+> Elf64_Xword depending on if 32 or 64-bit risc is being built. So cast to
+> 64-bit value regardless.
+>
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 > ---
->  grub-core/loader/i386/pc/linux.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  grub-core/efiemu/i386/loadcore64.c | 3 ++-
+>  grub-core/kern/arm64/dl.c          | 3 ++-
+>  grub-core/kern/ia64/dl.c           | 3 ++-
+>  grub-core/kern/riscv/dl.c          | 5 +++--
+>  grub-core/kern/sparc64/dl.c        | 3 ++-
+>  grub-core/kern/x86_64/dl.c         | 3 ++-
+>  6 files changed, 13 insertions(+), 7 deletions(-)
 >
-> diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
-> index 814988ab9..0bc5d6807 100644
-> --- a/grub-core/loader/i386/pc/linux.c
-> +++ b/grub-core/loader/i386/pc/linux.c
-> @@ -230,9 +230,9 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
->        && GRUB_LINUX_ZIMAGE_ADDR + grub_linux16_prot_size
->        > grub_linux_real_target)
->      {
-> -      grub_error (GRUB_ERR_BAD_OS, "too big zImage (0x%x > 0x%x), use bzImage instead",
-> +      grub_error (GRUB_ERR_BAD_OS, "too big zImage (%p > %p), use bzImage instead",
->  		  (char *) GRUB_LINUX_ZIMAGE_ADDR + grub_linux16_prot_size,
-> -		  (grub_size_t) grub_linux_real_target);
-> +		  (void *) grub_linux_real_target);
+> diff --git a/grub-core/efiemu/i386/loadcore64.c b/grub-core/efiemu/i386/loadcore64.c
+> index 18facf47f..3e9a71cfd 100644
+> --- a/grub-core/efiemu/i386/loadcore64.c
+> +++ b/grub-core/efiemu/i386/loadcore64.c
+> @@ -122,7 +122,8 @@ grub_arch_efiemu_relocate_symbols64 (grub_efiemu_segment_t segs,
+>                      break;
+>  		  default:
+>  		    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> -				       N_("relocation 0x%x is not implemented yet"),
+> +				       N_("relocation 0x%"PRIxGRUB_UINT64_T
 
-I would use PRIxGRUB_SIZE and PRIxGRUB_ADDR respectively.
+Next time please add space between '"' and PRIxGRUB_UINT64_T.
+I will fix this before committing.
+
+> +					  " is not implemented yet"),
+>  				       ELF_R_TYPE (rel->r_info));
+>  		  }
+>  	      }
+> diff --git a/grub-core/kern/arm64/dl.c b/grub-core/kern/arm64/dl.c
+> index fb0337319..b04fed18a 100644
+> --- a/grub-core/kern/arm64/dl.c
+> +++ b/grub-core/kern/arm64/dl.c
+> @@ -184,7 +184,8 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+>
+>  	default:
+>  	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> -			     N_("relocation 0x%x is not implemented yet"),
+> +			     N_("relocation 0x%"PRIxGRUB_UINT64_T
+
+Ditto and below...
+
+> +				" is not implemented yet"),
+>  			     ELF_R_TYPE (rel->r_info));
+>  	}
+>      }
+> diff --git a/grub-core/kern/ia64/dl.c b/grub-core/kern/ia64/dl.c
+> index ebcf31629..ddf240976 100644
+> --- a/grub-core/kern/ia64/dl.c
+> +++ b/grub-core/kern/ia64/dl.c
+> @@ -137,7 +137,8 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+>  	  break;
+>  	default:
+>  	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> -			     N_("relocation 0x%x is not implemented yet"),
+> +			     N_("relocation 0x%"PRIxGRUB_UINT64_T
+> +				" is not implemented yet"),
+>  			     ELF_R_TYPE (rel->r_info));
+>  	}
+>      }
+> diff --git a/grub-core/kern/riscv/dl.c b/grub-core/kern/riscv/dl.c
+> index 6fb8385ef..77f5b7648 100644
+> --- a/grub-core/kern/riscv/dl.c
+> +++ b/grub-core/kern/riscv/dl.c
+> @@ -331,8 +331,9 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+>  	  break;
+>  	default:
+>  	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> -			     N_("relocation 0x%x is not implemented yet"),
+> -			     ELF_R_TYPE (rel->r_info));
+> +			     N_("relocation 0x%"PRIxGRUB_UINT64_T
+> +				" is not implemented yet"),
+> +			     (grub_uint64_t)ELF_R_TYPE (rel->r_info));
+
+Missing space between "(grub_uint64_t)" and ELF_R_TYPE().
 
 Daniel
 
