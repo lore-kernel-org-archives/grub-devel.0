@@ -1,86 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lGQzc-0004NK-0y
-	for mharc-grub-devel@gnu.org; Sun, 28 Feb 2021 13:40:41 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39754)
+	id 1lGSGp-0000Dk-NC
+	for mharc-grub-devel@gnu.org; Sun, 28 Feb 2021 15:02:27 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:32886)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lGQzX-0004MV-6O
- for grub-devel@gnu.org; Sun, 28 Feb 2021 13:40:34 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([63.128.21.124]:22443)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lGQzS-0004Mp-CH
- for grub-devel@gnu.org; Sun, 28 Feb 2021 13:40:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1614537625;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=jCz2h1Qpccj/tEdwY7YZKqSBY2Bxo/tJeCnl57odWN0=;
- b=GTNj/smG3AY47DTTSDs42pz/X/gOxGfE0CMasSVgnDeMGSl6D8nzZTXAwwZdM1/7dCtd/e
- qtn1M0yuR2+ADo+USf8VpoPeb+INF2CKCAUbIXEhN6Y/NyUQ5ROT9bEdShySFLMWzFJPZT
- w2uCPo5fmVgRxvrzmS0NqN5XcWv3p5g=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-500-aohzT3xFNTCMeykCy_zg8Q-1; Sun, 28 Feb 2021 08:38:15 -0500
-X-MC-Unique: aohzT3xFNTCMeykCy_zg8Q-1
-Received: by mail-wr1-f70.google.com with SMTP id h30so7905094wrh.10
- for <grub-devel@gnu.org>; Sun, 28 Feb 2021 05:38:15 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1lGSGo-0000Dd-TZ
+ for grub-devel@gnu.org; Sun, 28 Feb 2021 15:02:26 -0500
+Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332]:40704)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1lGSGm-0000QQ-RS
+ for grub-devel@gnu.org; Sun, 28 Feb 2021 15:02:26 -0500
+Received: by mail-ot1-x332.google.com with SMTP id b8so14406225oti.7
+ for <grub-devel@gnu.org>; Sun, 28 Feb 2021 12:02:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=os5MEBw34GU2P7buejAvfxj8Iw669uKzydPmahT6Rn4=;
+ b=q2Kk62B2wz2NbuioG46b3TjhYg41urJYX2li/QWiJYEMrBm/4RCmOiSitKAuRzMnJp
+ TnlYxlIy9RA/+RDmo1AlLgE9bI83vhCgS2X3j1QR0QZ3Fne1E+/EJVXoadza3ZiaPiBv
+ I62oS//F1jKjT712Ab8vCJMAp7oK4Ywq42KxhX3y+j7v10wU4bURgkeGDK9V4JRlTpSf
+ WuMc80KSY6JErFVYspvjwDeahWJumzC9k4h8I58Lr+gxXYgv2zvBlxmWAsMi0G8lBLIw
+ hw8T8sXxpYgfNJMT61bM/+BaDZT8NAVTYkImB0PrDpQdJwGsv08NhvxQC57oecmG61kl
+ Ls2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=jCz2h1Qpccj/tEdwY7YZKqSBY2Bxo/tJeCnl57odWN0=;
- b=SN8/I1+Ws+nLE/GbnDHmug99ijT25y63xGjFr1WEPx9iOYnNBCGNiRzdAG78dk+Q1P
- y0yY+Z2sTidJoKCat7tbmizqfl3liFuPfOKcKX8V27aQ0NoC89/72/cTLy5TILR++kHD
- Mf4toSzQFWcQ/x1Cbw+SaRvutmPsAdz5wRv+fxPb6WmgGgI26VAAx7PNtJ+D+prCQci0
- 2EOFGd4RUfCppejBH1yjfHXiWEnTcC5sMiKK7EFV8o3sYchNcULxWA+ahpsLITFYb/V0
- 9v6XZ8DKepGeMXWC/w6WxHGfMml9qIVv0jHiw1ce4ge5/pktGhY4npcxpZzZ9R3h1kLA
- oZ3w==
-X-Gm-Message-State: AOAM530gL/41tB6b8RMhKMVQwW2iNhNEwLMBqu1mKGz1RE879ipQ2OkL
- NyUOCTPxl7XR0ob+hnAakVtUuiFlDYGlpHZ/hkRA+IWGJ05FF1rqwttxvi9WyV2977q2qZQrSls
- wn3jUVKJfCa0=
-X-Received: by 2002:a5d:67c8:: with SMTP id n8mr5025677wrw.351.1614519494281; 
- Sun, 28 Feb 2021 05:38:14 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJx6IHvv6t3BqfMYiDhUn33tuRlevDYedBVZN9oRImZKgKasdlewZYHnx2FnLz/H7UcAQ3foEA==
-X-Received: by 2002:a5d:67c8:: with SMTP id n8mr5025586wrw.351.1614519492469; 
- Sun, 28 Feb 2021 05:38:12 -0800 (PST)
-Received: from [192.168.1.101] ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id m17sm18251033wmq.5.2021.02.28.05.38.11
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 28 Feb 2021 05:38:12 -0800 (PST)
-Subject: Re: [PATCH] tpm: Don't propagate measurement failures to the
- verifiers layer
-To: James Bottomley <James.Bottomley@HansenPartnership.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
-References: <20210227230505.2024714-1-javierm@redhat.com>
- <f4c04090e2a0c9623197f5b23ff03a6ad53a1c96.camel@HansenPartnership.com>
-From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <e0b5bad7-3a11-b75e-e62b-883fa2ef7f99@redhat.com>
-Date: Sun, 28 Feb 2021 14:38:10 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.7.0
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=os5MEBw34GU2P7buejAvfxj8Iw669uKzydPmahT6Rn4=;
+ b=sjjONZETsngLyBX9hE/eN9D/FQNmwzpmcZWwaWgOyGc2+GOgi4pPYDWepai+yyZhj0
+ A3r1l+K7OsDSeUta0YFKHSi3Cr4gBOD056KxV6N35PBmjtwkMAuuU2pz0bClEbuXSpyJ
+ VjWYLy2OzrfceDDsf5usmUOqTAJa1/i4ctZrnqG3zf5kbDENFxh6MKJtbwMPtlTTq/uc
+ QNhG/UyEzltq0ZZ3I9EpWyxsNUF97u36WO4N/EyhCT6Bll4l8PpVPvrxailVRpTI1Vpa
+ wCYGJz6sL3FAaWrlojCoYsEceDcUpL+TzbEu5CEy8BklksjHCDTkZGlRCWoG5gEXtUvH
+ ZvvA==
+X-Gm-Message-State: AOAM531PwhDd+mbEfgn97bqndxbaTWY3ryrtoFGurH6GwmObizuGROlS
+ sJRSUMPcLh0n/GFqqr3vA9Ls/Q==
+X-Google-Smtp-Source: ABdhPJxSIU9/b85d97gdLzMojLFyPMYFGCzXAoHPg4QADAv5iO+qW0JZ4orXItVr5YV50VNUX+RNiA==
+X-Received: by 2002:a05:6830:1342:: with SMTP id
+ r2mr10536401otq.2.1614542542626; 
+ Sun, 28 Feb 2021 12:02:22 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2
+ (47-218-208-29.bcstcmtk03.res.dyn.suddenlink.net. [47.218.208.29])
+ by smtp.gmail.com with ESMTPSA id e72sm3294935ote.26.2021.02.28.12.02.22
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 28 Feb 2021 12:02:22 -0800 (PST)
+Date: Sun, 28 Feb 2021 14:02:20 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v4 08/13] error: Use %p format code for pointer types
+Message-ID: <20210228140220.53ee3c58@crass-HP-ZBook-15-G2>
+In-Reply-To: <20210227114306.2zalwbxtpjiahvkm@tomti.i.net-space.pl>
+References: <cover.1613700218.git.development@efficientek.com>
+ <83e0cdcfa4280ccd65ed420f4512edf290e35aaa.1613700218.git.development@efficientek.com>
+ <20210227114306.2zalwbxtpjiahvkm@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <f4c04090e2a0c9623197f5b23ff03a6ad53a1c96.camel@HansenPartnership.com>
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=63.128.21.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -30
-X-Spam_score: -3.1
-X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.248,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=-0.01,
- RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::332;
+ envelope-from=development@efficientek.com; helo=mail-ot1-x332.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -94,70 +81,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Feb 2021 18:40:35 -0000
+X-List-Received-Date: Sun, 28 Feb 2021 20:02:27 -0000
 
-Hello James,
+On Sat, 27 Feb 2021 12:43:06 +0100
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-On 2/28/21 8:10 AM, James Bottomley wrote:
-> On Sun, 2021-02-28 at 00:05 +0100, Javier Martinez Canillas wrote:
->> Currently if an EFI firmware fails to do a TPM measurement for a
->> file, the error will be propagated to the verifiers framework which
->> will prevent it to be opened.
->>
->> This mean that buggy firmwares will lead to the system not booting
->> because files won't be allowed to be loaded. But a failure to do a
->> TPM measurement isn't expected to be a fatal error that causes the
->> system to be unbootable.
->>
->> To avoid this, don't return errors from .write and .verify_string
->> callbacks and just print a debug message in the case of a TPM
->> measurement failure.
+> On Thu, Feb 18, 2021 at 08:47:09PM -0600, Glenn Washburn wrote:
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/loader/i386/pc/linux.c | 4 ++--
+> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/grub-core/loader/i386/pc/linux.c
+> > b/grub-core/loader/i386/pc/linux.c index 814988ab9..0bc5d6807 100644
+> > --- a/grub-core/loader/i386/pc/linux.c
+> > +++ b/grub-core/loader/i386/pc/linux.c
+> > @@ -230,9 +230,9 @@ grub_cmd_linux (grub_command_t cmd
+> > __attribute__ ((unused)), && GRUB_LINUX_ZIMAGE_ADDR +
+> > grub_linux16_prot_size
+> >        > grub_linux_real_target)
+> >      {
+> > -      grub_error (GRUB_ERR_BAD_OS, "too big zImage (0x%x > 0x%x),
+> > use bzImage instead",
+> > +      grub_error (GRUB_ERR_BAD_OS, "too big zImage (%p > %p), use
+> > bzImage instead", (char *) GRUB_LINUX_ZIMAGE_ADDR +
+> > grub_linux16_prot_size,
+> > -		  (grub_size_t) grub_linux_real_target);
+> > +		  (void *) grub_linux_real_target);
 > 
-> This does seem somewhat the wrong response.  For everyone who is doing
-> measured boot, this will cause a complete break of the verification
-> chain.   It looks like this is likely the fault of the bios vendor, so
+> I would use PRIxGRUB_SIZE and PRIxGRUB_ADDR respectively.
 
-I don't see how that would be the case. For anyone doing measured boot,
-they can check the TPM event log to verify what has been measured during
-the boot path. It's up to attestation software to check that and not be
-enforced by the bootloaders in my opinion.
+IIRC, The reason I chose the %p format string was because the compiler
+considers it an error to use a pointer for an integer format string
+code. Does it make more sense to have both be PRIxGRUB_ADDR and for
+PRIxGRUB_ADDR to be defined as "p"?
 
-As far as I can tell there is nothing in the TCG specs that mention that
-a failure to measure should prevent a system to boot.
+Since they are both pointers, I'm not following why the code should be
+semantically different (ie PRIxGRUB_SIZE and PRIxGRUB_ADDR, instead of
+just one of those). If you do want to use a "*x" format code, I think
+we'd need to cast those arguments.
 
-For me this is just a by-product of using the verifier framework as a way
-to hook the TPM measurements into the file open path. It's not really a
-verification, buffers passed aren't validated like with other verifiers.
-
-> why not push it back to source by failing the boot rather than
-> deferring the problem so it lands on the measured boot implementors.
-> 
-> This looks like a simple fault in the UEFI vendor (likely insufficient
-> log space), can't you simply force the motherboard OEM to issue a fix
-> rather than adding a work around to the open source project that first
-> detects it.
->
-
-You are looking through the lenses of the people doing trusted boot but
-what about those who are not? For them, they just updated GRUB and now
-the machine doesn't boot. They don't care or might even know what a TPM
-is, they just want to boot their OS.
-
-And in many cases the faulty firmware is from a vendor that doesn't even
-provide firmware updates or at least doesn't provide them through LVFS.
-
-So now the user (who can't boot their machine) has to report the issue,
-wait for a firmware fix and figure out a way to update it. For my this is
-not acceptable and quite antisocial for users.
- 
-> James
-> 
-> 
-
-Best regards,
--- 
-Javier Martinez Canillas
-Software Engineer - Desktop Hardware Enablement
-Red Hat
-
+Glenn
 
