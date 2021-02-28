@@ -1,67 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lGSii-0006Lg-Ls
-	for mharc-grub-devel@gnu.org; Sun, 28 Feb 2021 15:31:24 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37518)
+	id 1lGTLD-0003Kq-CZ
+	for mharc-grub-devel@gnu.org; Sun, 28 Feb 2021 16:11:03 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45660)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lGSig-0006Kg-3l
- for grub-devel@gnu.org; Sun, 28 Feb 2021 15:31:14 -0500
-Received: from mail-qk1-x72b.google.com ([2607:f8b0:4864:20::72b]:35909)
+ id 1lGTLC-0003IN-8E
+ for grub-devel@gnu.org; Sun, 28 Feb 2021 16:11:02 -0500
+Received: from mail-ot1-x32e.google.com ([2607:f8b0:4864:20::32e]:38961)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lGSiW-0004Qb-86
- for grub-devel@gnu.org; Sun, 28 Feb 2021 15:31:13 -0500
-Received: by mail-qk1-x72b.google.com with SMTP id n79so3017927qke.3
- for <grub-devel@gnu.org>; Sun, 28 Feb 2021 12:31:03 -0800 (PST)
+ id 1lGTL6-0008Kf-I4
+ for grub-devel@gnu.org; Sun, 28 Feb 2021 16:11:01 -0500
+Received: by mail-ot1-x32e.google.com with SMTP id h22so14522641otr.6
+ for <grub-devel@gnu.org>; Sun, 28 Feb 2021 13:10:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=fxZp/JVhPKeie6pIO9sqk7KkgZY63thwqcWhoP1VNpY=;
- b=unhu3z+qCCTcEMraDSq9RamrYVLjTqsSI1R+yILMZoToIVYdMGIg2Qsyi65JKxnjSv
- 964S1odAMDGfHy95VupHyvpFnNXzSqTExjDvYfMSm9X2x/qSpeVi2WNjMFfV/sNXxuPY
- AKtfyLTNNuilwpAJs3BztooeIAjiaaJNmjYamQDwGQZjPUJWHQ8OzdsYRRD32rfPOPzD
- T0Q55S2A0aHwkam4I/2Iy/g5O7VBK9CjGt15SSDfc4aCecp7Mjhvcqqiq32RyXzaIME2
- nKdJWQN+g7R7paoKkjZvcq/E/SQtPQNj4LDouOkHH9rRCeHmCUnUkfGQ4KN3DXEcAsOq
- TuOQ==
+ bh=4u20UWbdT/hMZS6qnd6E6A6xyLj6EhcQy6jzv5FFijA=;
+ b=fgHnKnOl2lXOOqjGKu7Ry25+IkZErGSiq5c4HOEs2idf7g3NKsd6SqozOqEv3RFquB
+ jBhT26GSjD2bP8gJ/zvQvIAdTsxlvsuAZ6rSrQlqKbDERxpz7GyLtiqAuly9mGW4exAt
+ yGgYRpn6DoRNeQUU+IoiMSLwprimkbv6twndndPeA2k0A3Uv5uA8xaEQXio3jUgH80oI
+ HD3+BLVuWiz3+87k9CgZLE4STeSZmSrKMBxanHB+VrfOGOB0GWBOxqPQvJrySvUP4D7P
+ 0C8QlL4r1JT93LxZoVr6uMSWFSEUPeo/0QI4iuzf14cxwi7kqW6ET+0CbEmp80aHN/Uh
+ nSDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=fxZp/JVhPKeie6pIO9sqk7KkgZY63thwqcWhoP1VNpY=;
- b=hRTjQU/Ffqa+Uwybu3BrUPgo1CejHQ+50P5a+q7fFSd9wX9VCK6OsNdrDd+B6RAQyZ
- Z2gfsVPvbr94Sg7uqXpN4RrFiLCBCzyw58rTI+lFiJbXOXNNKg0hU3fqeyqiELiQhQIo
- dEwp8d8FOGnrnzUpdwlwmII1/cIoe7Nm7zGGuUx5YVacqVK76oLYANJF33327U58+oJ4
- hYlMvMYsIWbZxR4lJYlbViOuUJBX95apLhTvZvdp67lPEJBD1TytDCmvHgG8AgQEbcoR
- +72C2JhuM3CU7AQ2XHIDLf1iTjlBwul4dwdDzR6eLXzfozP/SPOXzCQLlU6cEzhowB9c
- FE2g==
-X-Gm-Message-State: AOAM532CjpFUrqKWWC49qGxkYLFSC+alHjMVTlaVPhdN+febhfr9H3HU
- 5nHyVtwKZXkNd1yeyOAXrcL2Glq4R0QW+g==
-X-Google-Smtp-Source: ABdhPJzSqyGHdLLNaMFHwnojXdJjP/15UrmtdyHoLAz+OLNybb5l4zhUt7CmN5fUo0ELk6+YGGYTmQ==
-X-Received: by 2002:ae9:c30e:: with SMTP id n14mr11699438qkg.291.1614544262596; 
- Sun, 28 Feb 2021 12:31:02 -0800 (PST)
+ bh=4u20UWbdT/hMZS6qnd6E6A6xyLj6EhcQy6jzv5FFijA=;
+ b=IGQO4aU2HmXm8ON26fWlrQXMZcgN4tCLgYsZn3HNFexWqAcHZFms/ZroG3VftLNK1m
+ TyQPgSgYw8LI8511mjmbUy418jCqOeBjiMcRch3wmXhwto8GvaofjJl3DGUHD5qGsCiW
+ 6eBslGakhDVvJ7XtuGjE3DPEvlf7XU/kugRATAIYIMEtTGd9LQEEJj4u1SS0y4DOTi4D
+ jPdeVakcDMdBYXncuXLCFNMP39GXkx8/VZhS8M5hK+VqzFmTaE4rK5AJ0ogxZOPfX5RO
+ T7j/6DGV/qnfauQdZGx4G4kbPjfnUIv8oozYDUxwQvuiCtwTdUEx84z/PJzKqPP0Nmac
+ Gqqg==
+X-Gm-Message-State: AOAM531mya+XjBjmLGuuCtgAWLSGsx0TmJ2f5CrWL41pm6jvjYT1VVsR
+ xk5yUtQ6cSTfR+VEJn9GD3KV7y9erld4rw==
+X-Google-Smtp-Source: ABdhPJwAp1m7ZIPi8Z8mha1rS1YjiBpz6glRLKDUN4AM/PZ6n52KtiSy7/zo8GcwBf9RrE5zEAQdDg==
+X-Received: by 2002:a9d:4e2:: with SMTP id 89mr10868708otm.140.1614546654284; 
+ Sun, 28 Feb 2021 13:10:54 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2
  (47-218-208-29.bcstcmtk03.res.dyn.suddenlink.net. [47.218.208.29])
- by smtp.gmail.com with ESMTPSA id v187sm11361037qkd.50.2021.02.28.12.31.02
+ by smtp.gmail.com with ESMTPSA id v8sm2180872oto.6.2021.02.28.13.10.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 28 Feb 2021 12:31:02 -0800 (PST)
-Date: Sun, 28 Feb 2021 14:31:00 -0600
+ Sun, 28 Feb 2021 13:10:54 -0800 (PST)
+Date: Sun, 28 Feb 2021 15:10:52 -0600
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4 00/13] error: Do compile-time format string checking
- on grub_error
-Message-ID: <20210228143100.7e628ea8@crass-HP-ZBook-15-G2>
-In-Reply-To: <20210227121917.wz7mxdb2znin4pt6@tomti.i.net-space.pl>
+Subject: Re: [PATCH v4 12/13] error: Use format code llu for 64-bit uint
+ bp->blk_prop in grub_error
+Message-ID: <20210228151052.0b667476@crass-HP-ZBook-15-G2>
+In-Reply-To: <20210227120509.gabuyn5xrqcddovc@tomti.i.net-space.pl>
 References: <cover.1613700218.git.development@efficientek.com>
- <20210227121917.wz7mxdb2znin4pt6@tomti.i.net-space.pl>
+ <041adc37aa48c09c7e63f07406afe9b0b4031f50.1613700218.git.development@efficientek.com>
+ <20210227120509.gabuyn5xrqcddovc@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72b;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::32e;
+ envelope-from=development@efficientek.com; helo=mail-ot1-x32e.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,69 +81,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Feb 2021 20:31:15 -0000
+X-List-Received-Date: Sun, 28 Feb 2021 21:11:02 -0000
 
-On Sat, 27 Feb 2021 13:19:17 +0100
+On Sat, 27 Feb 2021 13:05:09 +0100
 Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> On Thu, Feb 18, 2021 at 08:47:01PM -0600, Glenn Washburn wrote:
-> > This patch series fixes all compile errors due to format string
-> > issues on grub_error. This was tested against nearly all supported
-> > platforms successfully. This is important because earlier versions
-> > of these changes compiled successfully on x86 platforms, but had
-> > issues on other ones not tested.
+> On Thu, Feb 18, 2021 at 08:47:13PM -0600, Glenn Washburn wrote:
+> > For some reason PRIuGRUB_UINT64_T is not expanding to llu, but to
+> > lu, which causes the format string check to fail. Use literal and
+> > force cast until this is debugged.
 > 
-> Could you give examples what kind of errors you get when you build
-> non-x86 platforms?
-
-More format string errors showed up when building for non-x86 platforms
-because code which contained a format string issue, but is not compiled
-for x86 was then compiled. For example, the diff for
-grub-core/kern/arm64/dl.c in patch #10. That bug did not show up in my
-original patch series because I was only building for x86 targets.
-
-> > All patches except the last fix actual format string issues. The
-> > last patch turns format string issues into errors. This is a good
-> > idea because it will help to prevent introducing new format string
-> > issues into the code. Since, I presume, Daniel does not do not do a
-> > build test for all architectures before committing to master, this
-> > will not ensure that no format string issues get introduced into
-> > the code. However, it should flush out any format string
+> I think the problem is that currently BF64_DECODE() uses "1ULL". I
+> think it should look like this
 > 
-> I am confused by these sentence. Anyway, I do build tests of all
-> patches before committing for all architectures which I am aware of.
-> I think difference between our results come from difference in build
-> environments, flags and options to do tests.
-
-I hope this did not sound like a criticism or that you missed something
-due to the way you are build testing. You would have never gotten a
-build failure for any of these bugs even if you were building for
-all architectures (which it sounds like you were). I was merely unsure
-if you did a build test for all known architectures for every update of
-master. With patch #13 it can be more of an issue if you're not building
-testing all architectures because of the situation I outlined above in
-the first paragraph. In the worst case though, GRUB would fail to build
-for certain non-tested architectures where patches with format string
-bugs were introduced. Presumably, this would be discovered quickly by
-the people here who use those architectures.
-
-> > issues when the CI build is done.
-> >
-> > Many of these changes are fairly obvious. I tried to use the
-> > PRI*GRUB_*_T macros as much as I could and to not cast arguments.
-> > There are some notable exceptions. There is some code that uses the
-> > same grub_error code in both 32 and 64 bit architectures (riscv),
-> > so casting was needed to force the larger storage type. The second
-> > to last patch for zfs is still confounding to me as to why the
-> > macro PRIuGRUB_UINT64_T was not expanding to llu, and yet the
-> > compiler was saying the argument was a long long unsigned.
+>   #define BF64_DECODE(x, low, len) P2PHASE((x) >> (low),
+> ((grub_uint64_t) 1) << (len))
 > 
-> For all the patches except #12 Reviewed-by: Daniel Kiper
-> <daniel.kiper@oracle.com>
+> instead of
 > 
-> Though I will probably do not get #13 until #12 is updated and merged.
+>   #define BF64_DECODE(x, low, len) P2PHASE((x) >> (low), 1ULL <<
+> (len))
+> 
+> Same or similar for other macros there.
+> 
+> I would prefer if you fix macros in include/grub/zfs/spa.h first and
+> then do proper fix here.
 
-Yes definitely, #13 requires the issue in #12 be addressed in someway.
+Yep, completely agree, just hadn't figured out a proper solution. And
+not being familiar with the code and not doing the zfs functional tests
+(GitLab CI shared runners do not have zfs kernel support), I'm hesitant
+to make such intrusive changes. However, your suggestion is the better
+way to do it and I've confirmed that it work on i386 and x86_64. I'll
+update the patch in the next patch series.
 
 Glenn
 
