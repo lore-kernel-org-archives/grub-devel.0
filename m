@@ -1,37 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lGmJU-0005lG-Bw
-	for mharc-grub-devel@gnu.org; Mon, 01 Mar 2021 12:26:32 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38978)
+	id 1lGnPL-0007x4-I3
+	for mharc-grub-devel@gnu.org; Mon, 01 Mar 2021 13:36:39 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60916)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsorense@csclub.uwaterloo.ca>)
- id 1lGmJS-0005kx-VR
- for grub-devel@gnu.org; Mon, 01 Mar 2021 12:26:30 -0500
-Received: from caffeine.csclub.uwaterloo.ca
- ([2620:101:f000:4901:c5c:0:caff:e12e]:60553)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsorense@csclub.uwaterloo.ca>)
- id 1lGmJR-0002S8-BV
- for grub-devel@gnu.org; Mon, 01 Mar 2021 12:26:30 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
- id E4E21460D13; Mon,  1 Mar 2021 12:26:26 -0500 (EST)
-Date: Mon, 1 Mar 2021 12:26:26 -0500
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Egor Ignatov <egori@altlinux.org>
-Subject: Re: [PATCH] password: Fix backspace in username prompt
-Message-ID: <20210301172626.abzrr7xdoiban2yk@csclub.uwaterloo.ca>
-References: <20210301075840.11283-1-egori@basealt.ru>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1lGnPJ-0007wp-SD
+ for grub-devel@gnu.org; Mon, 01 Mar 2021 13:36:37 -0500
+Received: from mail-qt1-x82a.google.com ([2607:f8b0:4864:20::82a]:46244)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1lGnPG-0002GA-Rn
+ for grub-devel@gnu.org; Mon, 01 Mar 2021 13:36:37 -0500
+Received: by mail-qt1-x82a.google.com with SMTP id o1so8365728qta.13
+ for <grub-devel@gnu.org>; Mon, 01 Mar 2021 10:36:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=U1gY3ydTB/diIKtlkLZK9liv6DDIxbsqNoEwf/9gUSM=;
+ b=AtdVT1PiQdfv3Vq4JkPU0SEwBgTD7vT6dHDUZsUH4k1+T5HtHKLyFaUCbLQRM28DDp
+ I2Vu+B10o5I3zEU6h7ajr3qTzkgOy/MBMbFytgVZnINM69Fa+dpuJ/rebpQOln8jsrm+
+ 1pPeMi89ca3mM25AXYwSwsH89Mk3HrCn5EWE7AxpMvaRH1X4SwxR9o332fHFnf0C6+fQ
+ 5ZeS1BxWCpQfMPE+vsPGAQyXgnb9yFAOIAT7rBmRccYzG5DRe5m99J6FWF3iVe8FBtES
+ LvAYs3tloKRLdeeb5B5I7yKlqf9nBuAXJiGM8inNhgW7fpikCGGk5Nzop6AZeTcwXOGz
+ ifVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=U1gY3ydTB/diIKtlkLZK9liv6DDIxbsqNoEwf/9gUSM=;
+ b=IlIgNKHuyP907bFZbAbiu0aADSfIaHKcMJxHoU65XCkz8+c2Bw3NvFgM5f3/nW4oqo
+ hK5URQSCe1qxsexKAWunfC8FcOFL+iaY1G+gr87UjdbUPtHP1w3VNdslZ/qnSxsDCQdK
+ UYTdwYJu3yiR8fTOOt7K37OMc59wkcDFguJWfwI9ZynxTwvdkh617l8gwuN7wonowIzf
+ runVyiGr2st15LBFhP9Kzvrxna+dxczWVIwC9ZEH8/fNmwI0oulZCQg++IjrUlUkOElI
+ B1lTRXccb6V4mojNMzWohrRpViX5W4Mt8xY9djTKFwXP61ua0gR/HO73u1KY+R3YS5kX
+ AN1A==
+X-Gm-Message-State: AOAM533OEoqKv1B0b7/E7qNcbj4KuHTgLHI64EGb2EYQlKgF09bGBDRH
+ 6IJ2Zc2ePSHcSo2Onfo9tZ32Ug==
+X-Google-Smtp-Source: ABdhPJzWFrkiePmIs0HjbDns9EIVHgD8GYxTMDyfJ0wAOTXh+BX0p++ZUQPX4k/S3Pk71i161Rasww==
+X-Received: by 2002:ac8:6a13:: with SMTP id t19mr14292470qtr.364.1614623793490; 
+ Mon, 01 Mar 2021 10:36:33 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([2605:a601:aac5:3700:57c7:ea1a:8e56:b1ea])
+ by smtp.gmail.com with ESMTPSA id u1sm11413844qkd.13.2021.03.01.10.36.33
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 01 Mar 2021 10:36:33 -0800 (PST)
+Date: Mon, 1 Mar 2021 12:36:26 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
+ <daniel.kiper@oracle.com>
+Subject: Re: [PATCH] disk/pata: Prepend log message with PATA
+Message-ID: <20210301123626.29012846@crass-HP-ZBook-15-G2>
+In-Reply-To: <20210301124306.145862-1-pmenzel@molgen.mpg.de>
+References: <20210301124306.145862-1-pmenzel@molgen.mpg.de>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210301075840.11283-1-egori@basealt.ru>
-User-Agent: NeoMutt/20170113 (1.7.2)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-Received-SPF: pass client-ip=2620:101:f000:4901:c5c:0:caff:e12e;
- envelope-from=lsorense@csclub.uwaterloo.ca; helo=caffeine.csclub.uwaterloo.ca
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -45,49 +78,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Mar 2021 17:26:31 -0000
+X-List-Received-Date: Mon, 01 Mar 2021 18:36:38 -0000
 
-On Mon, Mar 01, 2021 at 10:58:40AM +0300, Egor Ignatov wrote:
-> From: Egor Ignatov <egori@altlinux.org>
-> 
-> Make backspace work in superuser login prompt.
-> 
-> The problem was that bidi logical to visual ignored BN type,
-> so you couldn't print control characters.
-> 
-> Use grub_printf() 3 times, because a line wrap will cause
-> the cursor to get stuck at the end of the terminal line.
-> 
-> Resolves: #60114
-> Signed-off-by: Egor Ignatov <egori@altlinux.org>
+On Mon,  1 Mar 2021 13:43:06 +0100
+Paul Menzel <pmenzel@molgen.mpg.de> wrote:
+
+> Seeing
+>=20
+>     no device connected
+>=20
+> it=E2=80=99s not clear, what component this belongs to. So prepend it to =
+log:
+>=20
+>     PATA: no device connected
+
+I ran in to this just several days ago in the ehci_test, which may be
+unrelated to how its showing up for you. The ehci_test runs the
+"nativedisk" command to pull in the ehci module, but this also loads
+the pata module and others. Without looking much further, I'm thinking
+the pata module is printing that message when no pata disks are found.
+There's only a usb mass storage disk and ATAPI(?) cdrom configured in
+qemu.
+
+So in addition to this patch, it would be nice to not have the pata
+module print that message when no devices are found. Perhaps a
+grub_dprintf would be better.
+
+Glenn
+
+Reviewed-by: Glenn Washburn <development@efficientek.com>
+
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 > ---
->  grub-core/normal/auth.c    |  4 +++-
->  grub-core/normal/charset.c |  1 +
->  grub-core/term/gfxterm.c   | 11 +++++++++--
->  3 files changed, 13 insertions(+), 3 deletions(-)
-> 
-> diff --git a/grub-core/normal/auth.c b/grub-core/normal/auth.c
-> index 6be678c0d..ffbf6d890 100644
-> --- a/grub-core/normal/auth.c
-> +++ b/grub-core/normal/auth.c
-> @@ -177,7 +177,9 @@ grub_username_get (char buf[], unsigned buf_size)
->  	  if (cur_len)
->  	    {
->  	      cur_len--;
-> -	      grub_printf ("\b \b");
-> +	      grub_printf ("\b");
-> +	      grub_printf (" ");
-> +	      grub_printf ("\b");
->  	    }
->  	  continue;
->  	}
-
-Is this the part that the commit message refers to?  I must admit I
-am not quite sure why this change makes a difference, but if it does,
-perhaps it is important (and non obvious) enough that the code should
-actually have a comment explaining it, or someone might come by and
-clean it up again later.
-
--- 
-Len Sorensen
+>  grub-core/disk/pata.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/grub-core/disk/pata.c b/grub-core/disk/pata.c
+> index 23eef2be1..f9a3d3132 100644
+> --- a/grub-core/disk/pata.c
+> +++ b/grub-core/disk/pata.c
+> @@ -294,7 +294,7 @@ check_device (struct grub_pata_device *dev)
+>    grub_uint8_t sec =3D grub_pata_regget (dev, GRUB_ATA_REG_SECTORS);
+>    grub_dprintf ("ata", "sectors=3D0x%x\n", sec);
+>    if (sec !=3D 0x5A)
+> -    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "no device
+> connected");
+> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "PATA: no device
+> connected");=20
+>    /* The above test may detect a second (slave) device
+>       connected to a SATA controller which supports only one
 
