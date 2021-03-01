@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lGhtb-0008NP-0u
-	for mharc-grub-devel@gnu.org; Mon, 01 Mar 2021 07:43:31 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45840)
+	id 1lGjsJ-0003JL-0D
+	for mharc-grub-devel@gnu.org; Mon, 01 Mar 2021 09:50:19 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54236)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1lGhtZ-0008KZ-3l
- for grub-devel@gnu.org; Mon, 01 Mar 2021 07:43:29 -0500
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:34893 helo=mx1.molgen.mpg.de)
+ (Exim 4.90_1) (envelope-from <egori@altlinux.org>)
+ id 1lGgV8-0000Ri-1N
+ for grub-devel@gnu.org; Mon, 01 Mar 2021 06:14:10 -0500
+Received: from air.basealt.ru ([194.107.17.39]:45770)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1lGhtX-0003D3-3l
- for grub-devel@gnu.org; Mon, 01 Mar 2021 07:43:28 -0500
-Received: from localhost.localdomain (ip5f5aea9e.dynamic.kabel-deutschland.de
- [95.90.234.158])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id 0419C20647912;
- Mon,  1 Mar 2021 13:43:13 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Daniel Kiper <daniel.kiper@oracle.com>,
-	grub-devel@gnu.org
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [PATCH] disk/pata: Prepend log message with PATA
-Date: Mon,  1 Mar 2021 13:43:06 +0100
-Message-Id: <20210301124306.145862-1-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.30.1
+ (Exim 4.90_1) (envelope-from <egori@altlinux.org>)
+ id 1lGgV5-0000DW-Ey
+ for grub-devel@gnu.org; Mon, 01 Mar 2021 06:14:09 -0500
+Received: by air.basealt.ru (Postfix, from userid 490)
+ id DB71E58943A; Mon,  1 Mar 2021 11:14:03 +0000 (UTC)
+Received: from ideapad5.malta.altlinux.ru (obninsk.basealt.ru [217.15.195.17])
+ by air.basealt.ru (Postfix) with ESMTPSA id 11EB3589435;
+ Mon,  1 Mar 2021 11:14:02 +0000 (UTC)
+From: Egor Ignatov <egori@altlinux.org>
+To: grub-devel@gnu.org
+Cc: Egor Ignatov <egori@altlinux.org>
+Subject: [PATCH] password: Fix backspace in username prompt
+Date: Mon,  1 Mar 2021 14:13:46 +0300
+Message-Id: <20210301111346.22793-1-egori@altlinux.org>
+X-Mailer: git-send-email 2.25.4
+In-Reply-To: <20210301075840.11283-1-egori@basealt.ru>
+References: <20210301075840.11283-1-egori@basealt.ru>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
- helo=mx1.molgen.mpg.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=194.107.17.39; envelope-from=egori@altlinux.org;
+ helo=air.basealt.ru
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 01 Mar 2021 09:50:17 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -47,35 +47,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Mar 2021 12:43:29 -0000
+X-List-Received-Date: Mon, 01 Mar 2021 11:14:10 -0000
 
-Seeing
+Make backspace work in superuser login prompt.
 
-    no device connected
+The problem was that bidi logical to visual ignored BN type,
+so you couldn't print control characters.
 
-it’s not clear, what component this belongs to. So prepend it to log:
+Use grub_printf() 3 times, because a line wrap will cause
+the cursor to get stuck at the end of the terminal line.
 
-    PATA: no device connected
-
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Resolves: #60114
+Signed-off-by: Egor Ignatov <egori@altlinux.org>
 ---
- grub-core/disk/pata.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ grub-core/normal/auth.c    | 4 +++-
+ grub-core/normal/charset.c | 1 +
+ grub-core/term/gfxterm.c   | 9 ++++++++-
+ 3 files changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/disk/pata.c b/grub-core/disk/pata.c
-index 23eef2be1..f9a3d3132 100644
---- a/grub-core/disk/pata.c
-+++ b/grub-core/disk/pata.c
-@@ -294,7 +294,7 @@ check_device (struct grub_pata_device *dev)
-   grub_uint8_t sec = grub_pata_regget (dev, GRUB_ATA_REG_SECTORS);
-   grub_dprintf ("ata", "sectors=0x%x\n", sec);
-   if (sec != 0x5A)
--    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "no device connected");
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "PATA: no device connected");
+diff --git a/grub-core/normal/auth.c b/grub-core/normal/auth.c
+index 6be678c0d..ffbf6d890 100644
+--- a/grub-core/normal/auth.c
++++ b/grub-core/normal/auth.c
+@@ -177,7 +177,9 @@ grub_username_get (char buf[], unsigned buf_size)
+ 	  if (cur_len)
+ 	    {
+ 	      cur_len--;
+-	      grub_printf ("\b \b");
++	      grub_printf ("\b");
++	      grub_printf (" ");
++	      grub_printf ("\b");
+ 	    }
+ 	  continue;
+ 	}
+diff --git a/grub-core/normal/charset.c b/grub-core/normal/charset.c
+index 4dfcc3107..77073c12f 100644
+--- a/grub-core/normal/charset.c
++++ b/grub-core/normal/charset.c
+@@ -931,6 +931,7 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+ 	    pop_stack ();
+ 	    break;
+ 	  case GRUB_BIDI_TYPE_BN:
++	    visual_len++;
+ 	    break;
+ 	  case GRUB_BIDI_TYPE_R:
+ 	  case GRUB_BIDI_TYPE_AL:
+diff --git a/grub-core/term/gfxterm.c b/grub-core/term/gfxterm.c
+index af7c090a3..5b0660cd2 100644
+--- a/grub-core/term/gfxterm.c
++++ b/grub-core/term/gfxterm.c
+@@ -847,7 +847,14 @@ grub_gfxterm_putchar (struct grub_term_output *term,
+         {
+         case '\b':
+           if (virtual_screen.cursor_x > 0)
+-            virtual_screen.cursor_x--;
++            {
++              virtual_screen.cursor_x--;
++            }
++          else if (virtual_screen.cursor_y > 0)
++            {
++              virtual_screen.cursor_y--;
++              virtual_screen.cursor_x = virtual_screen.columns-2;
++            }
+           break;
  
-   /* The above test may detect a second (slave) device
-      connected to a SATA controller which supports only one
+         case '\n':
 -- 
-2.30.1
+2.25.4
 
 
