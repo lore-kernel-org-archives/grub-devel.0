@@ -1,73 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lH9MX-00023O-HS
-	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:03:13 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:32956)
+	id 1lH9MY-00025S-7B
+	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:03:14 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60946)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9MV-0001xY-EP
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:03:11 -0500
-Received: from aserp2130.oracle.com ([141.146.126.79]:53092)
+ id 1lH9MB-0001f9-KL
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:54 -0500
+Received: from aserp2130.oracle.com ([141.146.126.79]:52810)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9ML-0008Mf-Vv
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:03:11 -0500
+ id 1lH9M7-0008Jj-7r
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:51 -0500
 Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
- by aserp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122HxJtm041379
- for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:03:00 GMT
+ by aserp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122HxJZk041376
+ for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:02:45 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : subject :
  date : message-id : in-reply-to : references : content-type :
  mime-version; s=corp-2020-01-29;
- bh=MngzWIHzL+gdP9o6KrXGRicssuTHCLaXYE1IV1Z/D1k=;
- b=cdaKkzsKhxLzp12uIjzHTZ2ZJn8NoEdSlJD2fjXjrBNkHxwkLUsOg9/iZ67RLHciMqoL
- pwAwQCNySRjsnCOPsHrDbj6Pr6WHsnaNkx5RSEe0vAPddfmmh06dlG62zzCaElR4s6qP
- utflKKmaVDJtaZi3wP7vrlzQ5XDxGBVj4WakBxcSFpXleGkldoOK3lIpZEOC6NbjrDVk
- /6RKqbHYBXEvzWDWeqmSkySTFyfnntxZwVtXuAd2SEO0Lq6uNpwgYXuT3nhtKoGvrW07
- i9l5kThNo0Yjk7/ka8elmtFiPKj7pzy+/Kw2u6dEfLahGB9M983IfFSBNO2nIwwG+C+m Rg== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by aserp2130.oracle.com with ESMTP id 36ybkb8qvs-1
+ bh=2RDAPHz/r1hmKeAtskZDlzI6eJPsF6Tq9kVnrKVxJ24=;
+ b=WqUEB3s9pUP3JKNAR9plrcu7cyia/4VC8Cfg+owoqVesgnhLUk51noOg3rT97MNe6hqM
+ Fcm6UHunHGyRLmI1gVtp6MqDtuWNrOWd9dbIIIeAJEbIkSNEtJzWZZRbmm5mXS71SPgG
+ CBxBGHcOkVwsH5XQXH3PBqd3gSK1fMOTNyxlhKzWjw6F+qToimxAgTck0Qt2X6DSAZrg
+ btOkoi1zmFUUqsIL/GQFRgLQGqeI8ERcDMonm6feJ29Fjug8YhmYFyY7W3lAf0uhwZGT
+ xHQb7Abb7FfcwejR/Gu16Xx7EdyiylxbjYJHj+M2YuhwPw0tX6A3jscuTtZcosj9jrcG Qw== 
+Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
+ by aserp2130.oracle.com with ESMTP id 36ybkb8quq-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:03:00 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I11bs135065
- for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:02:59 GMT
-Received: from nam12-mw2-obe.outbound.protection.outlook.com
- (mail-mw2nam12lp2048.outbound.protection.outlook.com [104.47.66.48])
- by aserp3030.oracle.com with ESMTP id 36yynpgn1q-3
+ for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:02:45 +0000
+Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
+ by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I0ZMd067632
+ for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:02:44 GMT
+Received: from nam11-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam11lp2176.outbound.protection.outlook.com [104.47.57.176])
+ by userp3020.oracle.com with ESMTP id 36yyusccfp-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:02:59 +0000
+ for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:02:44 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=mSpkYLpwE91uj73TYaKwhBPQxH0cGqsWqvL3V4uBMrakqTMzgzc4OitPeYqiKjBFbEhBB7q9ExKPJBS4YA3q4lhrgfwpcM9GMgkUVDvfykZ35y2YBkDaplLuosNRqkghOuuwomiMDUg9jnT2IbKGwXBu4NeBcvtCs6GaJdAaqiEvPYXkGHGYqacfjI/u1HzQmotJSSrEIDhB8gJ9CgWCf2yyk8KoY6GwcGBbYfz+IalKDR3Oz+Cy9CpM6yUIpVSd/9OKo8pkBqzBnciTXpgsK8GYiCjxQ/OcPgPKBlLJlrJoY/tz96chqAVB+HiKVWzNvDVbg5jZvCZCye96N1fCtw==
+ b=YdJqvK4cLdKs7HytCJiuGcwQRlAfba7ESw7+bwZi1bdOsvRDN7KIhhUA1g8H/rOCsM5xbmth21Zxl/nd1vNo1b64JdIxEuNJ6keZdVGYkWAqDwXsEi8u/cT1EyJl6B1nHJsThG3JPM95AH0qpdNOKok7BLNQtb0v0OMwmefxKSMcRMwO/8lfsTPHpEbWTfwiILl87nbChrYQkw5BY8Fbgqblm95WWl01ig90GDis9vIlHsQ/vmFFVSYtG48oy+cYwiT1pyDNHGYtlszKkRf0kkiCHCeHheR0z+J73fCT4dlzcMBjY3SXJplpJWJn5oueS1Lyy26lLWjoKJSeFTxl6A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MngzWIHzL+gdP9o6KrXGRicssuTHCLaXYE1IV1Z/D1k=;
- b=AzNEXV5hKRKqemi8X6bCiWMf4jwitydFT0NBJoFgy2OQVocLPfA+qEiXlC4jdpuzJX2aCdW4f8VPE08IcEg0fz+IiWyIKOAdjR9alVJbEOdz/2VO0COVpp7rS4rz6nJzckLKss92rhiZr7RErdHQKYRhnfvuZv5Ny1wxzmpo1Bq4wO4awrx4ebNVnoQzXdiO6tvab0xobOIZH9xnN4JnrnamfzejxM/2V5we1Yp0so1TLfXYT4EkImt7VLPBx+CVetMYcSgF1BB8/QVHO0Awb2ZR8OTIITVIC8wY1svTRiY8nC5vYGCHFLmHmbCd07ZnA7mdwEWZeUfPU7J37EzjPg==
+ bh=2RDAPHz/r1hmKeAtskZDlzI6eJPsF6Tq9kVnrKVxJ24=;
+ b=I6obnQxT0Ap8OH2ZInOu2tyOiJ6ZwALy4VlEX5ltiAigc1ihEif4VV7gKkCqz/MZ9i2iI3jUsSt2gqppXRHcc7fXhvpRbepYiOG3meNYVIaNL81EQvNL+yjic6g94cV4Wrnx9t18JXu4j41lfhGFNIq/dJs7UJfxyplbc/UBjJWDORjPNo7E1ZH6gS68+dj0JEoVQ8IZBLOw0WH+Q3nb2tbXtFSUpaMTDrJHuTjIUOS6koqF45Yaq/deuxu9rJ4vxDGy5hHPD5I54Lxg8fCSujwByqhiEkMDAw3aiVnKzTvOjrnlIyJJdBP1PXptCYor3LaGe/wAKp8DageSPcUdiA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MngzWIHzL+gdP9o6KrXGRicssuTHCLaXYE1IV1Z/D1k=;
- b=RXF7ckLa4Px+pmmGjNBAkPnxyEWQ+EfWkEQTXB29nTy6KfNVCTHCaKpli3fmwwSEunV2jBN11e/wR8VKJf7lO+f2Qu+6DhEWT0nFTYCBJm2GwBoV4N4gl62tbQt/vkL1hk1ZqssxNIHs2C4Cv4e/MJ+WlhkwOxktP8KQ1uNnmhw=
+ bh=2RDAPHz/r1hmKeAtskZDlzI6eJPsF6Tq9kVnrKVxJ24=;
+ b=Sk/lItWxnEVO6B1nHgu/oEGnFS2ZzG4WBOP3d/Ugyx7XxLDglmms6XzHvJuNd77VuYHNNYdl3zvmvVXtZiVuEqSFkZqBoHIz2jXsYcngjFbozaRtLhrAQyRm6FtVTJjQ8L+q1oEq3zOwyUIYIYgnbn50KOzgg6YaLYkqQsnYWVw=
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=oracle.com;
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
- (2603:10b6:405:2e::38) by BN7PR10MB2723.namprd10.prod.outlook.com
- (2603:10b6:406:c7::26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3890.19; Tue, 2 Mar
- 2021 18:02:58 +0000
+ (2603:10b6:405:2e::38) by BN8PR10MB3282.namprd10.prod.outlook.com
+ (2603:10b6:408:d2::29) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3890.26; Tue, 2 Mar
+ 2021 18:02:42 +0000
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5]) by BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5%3]) with mapi id 15.20.3890.028; Tue, 2 Mar 2021
- 18:02:58 +0000
+ 18:02:41 +0000
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 025/117] gnulib/argp-help: Fix dereference of a
- possibly NULL state
-Date: Tue,  2 Mar 2021 19:00:32 +0100
-Message-Id: <20210302180204.23887-25-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 016/117] usb: Avoid possible out-of-bound accesses
+ caused by malicious devices
+Date: Tue,  2 Mar 2021 19:00:23 +0100
+Message-Id: <20210302180204.23887-16-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
 References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
@@ -82,58 +82,58 @@ Received: from tomti.i.net-space.pl (84.10.22.86) by
  AM6PR0502CA0048.eurprd05.prod.outlook.com (2603:10a6:20b:56::25) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3912.17 via Frontend
- Transport; Tue, 2 Mar 2021 18:02:57 +0000
+ Transport; Tue, 2 Mar 2021 18:02:37 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: d3e0000f-83a2-4b46-5471-08d8dda5693b
-X-MS-TrafficTypeDiagnostic: BN7PR10MB2723:
+X-MS-Office365-Filtering-Correlation-Id: f1e96d67-7938-4c7a-564d-08d8dda55d41
+X-MS-TrafficTypeDiagnostic: BN8PR10MB3282:
 X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <BN7PR10MB272300A2AC13240640EEE894E3999@BN7PR10MB2723.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:639;
+X-Microsoft-Antispam-PRVS: <BN8PR10MB328266B9BA5385261EBDF5F8E3999@BN8PR10MB3282.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:7219;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: z2sXD/dRgO/VG6wMKeX9iolqOUsB3Drs2280696NtYFO2oavJCsVrkfg+nqt3Ze4KLw3sIyJKRdt68MhzHL8/PIjI2UArnvDi3h+c9UWoqE2zErun0KyGpSj+FflPEySVTrDEuyjvyg1fyvDBYZkQChsEvMdYuc0TwWy8scc0rVrzwy0k5iiiGC7hEa+OnxvRWxACaXCQI2R4TGO1nVzkwLmaR1QjqvPX3T9VOoMV3kWscrf5aYYy/jofUGdMURHrjj3ONTXtfZn+vBcsQ9WBf4fSDps0v/GbZNhZ1R49Xve6GTdxDxJNJTd6sVcydKBGacyPgvUCKcv4ffPrBi1+qr70XNJ64CG6+jFvwlITP/cl9UPjD6PjWGKMhsG+mU6BOOoA74O5yfjbdHLfrwSy7yv7wshimE71itx+YvhtdyJzmhTQYZq4OT8Jn34Pkz4B1to5RvZvze4BoXqCqpAMWAOa8iFW6YoPTVFNs6wwsKAJZZt7wg/okosSLVXo36U+17QoKQwnm+tdwVRWH62Og==
+X-Microsoft-Antispam-Message-Info: qSqDidZRNJUPo5IRKsriKOaB3C8fDLtmnM1zhif0Z/ortqqi1L1c/BTdj+2jmaLZJ4eSqmKNmCa/pQUojMCNt75u4yLFt3Szz/oWxqxbT4Jr29dQ+LIBQ6OGzujyVO7D+NttNScZl8VQIyCD2rqZzumzhTct5yNwsEX7s/aq/VlGepQOTR12Y9jwGcd7wLvdUWRA01umQYAke/bitzFwNeaE9JSfruGf/QB95uoMPAupEZbYjPz001xPKtk2vjhoyCwzdhWUcDTNrV0dN5IpVzSKtrSdm1yVzQGgd2/oPTz0rlVYshl7U9JIycCIUdfFunxe79e3IJ/sJVXmpY3L9AEtNoYpGKZrukeXHcqcRPF8eV5NhxpQn6b8Jmv1VbrGevPXOjijnadSPt3qvUIMoXYTPAYhJ+ygDFIT/TARoez6aucNdWhJdTLK80IHWdoCEoVhzKazeA2ARk8OyV3D41VbR42qBhrb4PKsosFSEseaHCmJ/IbjPISzmS2qKYhua4COyOUentXYIWh8cRKsHw==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(396003)(39860400002)(346002)(366004)(136003)(376002)(8936002)(66556008)(316002)(8676002)(66476007)(6506007)(66946007)(478600001)(6486002)(5660300002)(4001150100001)(6666004)(86362001)(26005)(44832011)(2616005)(52116002)(186003)(1076003)(6512007)(956004)(2906002)(6916009)(36756003)(83380400001)(16526019);
+ SFS:(376002)(366004)(136003)(346002)(396003)(39860400002)(2906002)(6512007)(52116002)(36756003)(6506007)(86362001)(6486002)(8676002)(66946007)(6666004)(66476007)(2616005)(26005)(316002)(186003)(1076003)(8936002)(66556008)(83380400001)(16526019)(5660300002)(44832011)(956004)(6916009)(478600001);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?plhfxSlsChyGu4w8Wcfgp/KTJ3yPxOBFmVkb39CQFnzMBsaMmn+gfBSY3wQU?=
- =?us-ascii?Q?nuybiIiZ5dfBtAjGQo1STKN/moRePn0epIjROGj2wsJubI1lAU4v0aGoWr2N?=
- =?us-ascii?Q?B/LSilOtwhedXaLCAGD0ZJnsb10jwGwe2/EgBjqinMx+6qYuroGqRXKQ8805?=
- =?us-ascii?Q?UFu9Tg2gUNidcQ9q+bJskFtvt1bnq+t4685kK3Rmx/cTJguxSGSCY9oAU6pI?=
- =?us-ascii?Q?OLsbZFOwDDyu28NiNPNk8YVt3Tc/p15XdSjLK0HjOncKvmBrjQ9zAh6eISIS?=
- =?us-ascii?Q?xHYMlfSWN4rVeTXvFghsDstoLcYv6Eo/wtvvGzcLC1Z5X7GE4M2vaXco3mYJ?=
- =?us-ascii?Q?R6vLFFeiAyY13q7ANTng/cYXWXRB7ui0zzcLT53tvt7nFsJ1APpb0GRLFvhy?=
- =?us-ascii?Q?PknUW53dhLFwCpo6A+ZFlapK3ZmRlwTs6YgsD6D9RO45FshW/5zbFdran29d?=
- =?us-ascii?Q?85g4HehaMrSoASThIh4fJRMtYuL/9feGlQ4Ztfpm5yXydWIc5O3GDtAfBvZN?=
- =?us-ascii?Q?CoNFlq/foQnnjZjCVNpEumX6J+laUm9irHKjcDC8LBqxUF3o81A3KtnFK24b?=
- =?us-ascii?Q?wQ6+TKgB+22jPL5EkWO8XKpQIAlLkdo/r34ZMBc/OJuDIkOsDY56/5EsmA+X?=
- =?us-ascii?Q?9VsF4p/BHfRfAPTmfu47YuWuotif9AYcP+hzZWtbxPYjWC5iFlOt8YpdZU+D?=
- =?us-ascii?Q?hQ2ITt+cLkLNDjjec4mmpPI9S5N/DX2ayGYtWDObYBbdGzXkknQAZc+2p33n?=
- =?us-ascii?Q?9Pjr7wWoIp9LwlxIRzdL2bL32QUeVwNf7lwdYfeh+w6s+69yX3Egkor28FS0?=
- =?us-ascii?Q?6wUn4imMcnD25do0QLwOUQ9vTeM2ryb7pldjMBnO1eDO+ZvQuELjHP/UboJr?=
- =?us-ascii?Q?FdgK89b4VtMvD4wd9V0mCEXTWEo1oc6f9LhVQCwz4XCI2Kf5zst11CfjC58J?=
- =?us-ascii?Q?Kn73HP5h8Kf7Lem/0LSky/fNRPUtl5L3cwzFPgPNGgZcf44fJqHbnxleHfXM?=
- =?us-ascii?Q?TZ5BmhcAb8jjvGC6FCKrJRNMCgKdZoGUf+hhvWpQR9A8ohwK90Y7Y71PDRVm?=
- =?us-ascii?Q?e2IJqlf3ZzN3AMc3C/KAYnSjbKlRXL1po4To5fbSXdHrKlCicHDH44+djb/+?=
- =?us-ascii?Q?jaVWs7QAA2YBJAWzvB7lgijtZDVhlfXIu7KBOAjELsbMMvI3emt17E8MlOij?=
- =?us-ascii?Q?vF/OZUvAqWY/kJY7ZscK8cFa4lfw5l80UJSW6WesDhEnkNgz0gZYln1lAbTv?=
- =?us-ascii?Q?uOKiyu9YYDjutehjRuAvCKHC3akB6adyik35b0yjB94kGme+Md6GX+bZLEXK?=
- =?us-ascii?Q?A0Jhx5EEjzopJyAXJmoyQeqF?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?luPXlOF11NHIlRAsLM767XRbtfWkkF33559iH9t6C4oUEAQoPiAq+8+ggJTp?=
+ =?us-ascii?Q?6anxHBOG3kweUeEGE1RqUgeOoNEcLQ2ivBZTj9MD7Z/INZJFUJcArkBnnH2e?=
+ =?us-ascii?Q?GifYpy4mLcBFQ275b/+79n6wdhTzSIdlMoQQ1qvDHCeU2cQfvVTaXQPVT5pK?=
+ =?us-ascii?Q?wuTkgEGNoXoDO/if12w4e9oxmtCFPBLWuAq3gmR19kIwYb1y7M4vJZlUmm/1?=
+ =?us-ascii?Q?GwJ4Ghufp8gtLPeOrfPO4yGcUQjr/0NLOBGfr8q1GRKxPzIGtgQFzXRhhlvq?=
+ =?us-ascii?Q?YyBh7L34ytX0tt605hO0vHk4QgjTJ/QfeKPpmJy2bKulOtijagbHT+5PYwv6?=
+ =?us-ascii?Q?tiA/iZ5tz063FCJPOrb4j2KITrOGNZD5ZbWFYG1YI2+sD+gO3O0vK+fwpVEt?=
+ =?us-ascii?Q?Vg65XC3KPZG82lBeHwHbJCFKztw8Ob9Ti/dT/U2ihz7cQbB/XW08HIpSOwiN?=
+ =?us-ascii?Q?2m6nJ8ECG/6wd30VSSogXaerbTrCgG4NhbQKku05kinzy8Uf00qzja8Lh17/?=
+ =?us-ascii?Q?s9c4Iwmhh63Zm8ueM6DzoQj7urI3qkqtYHvmPB/fxHMuWXkwtDUEv2r1QqWT?=
+ =?us-ascii?Q?uebHGR4eoZ1EcFLDDocegwgUOZrQfAda3ND8aCTla/Op4OiKDv8a1l9k5hn8?=
+ =?us-ascii?Q?421o6qTCRwoxQjxQpewe+fR8xXvKBRcw9b7GOK17FcQddhRjFaTx1vzCx31n?=
+ =?us-ascii?Q?WUZBUmRAQwsowtexiZXsrKkkC4RH+ymtVU2q9NMAw4X5ZR4jAaHeCcfPSzXt?=
+ =?us-ascii?Q?Tv2+rfDc4v2GvJFDQ4T2QEDi81mr1wwiGuRCwqa7TjlBDhXBeASZLife5+jJ?=
+ =?us-ascii?Q?D+b74oyYcNuKU3o17NweVdwLQ2VbWkMsqWMJ587IiFfv5Ge9fDxZrGNoUUEs?=
+ =?us-ascii?Q?3p1bcyTvS0MPffHSVxU0C/BGy1JimQSzsnxlnchDi4X7ptLFBEpXHqomEWwI?=
+ =?us-ascii?Q?+khHBcbcI2ahYtkqcUx6iEgZCk0TRWki1UllmQ+Ea0DLG/qT7pbD+m/jaqpm?=
+ =?us-ascii?Q?9gYAt0hWfeStdL/a0Ce/Qq1oL9Gw9eNU3L81/dBdTjB9IG9jp6ojgKkI+4jj?=
+ =?us-ascii?Q?4JXYtfQrlAbsGidHl/h0wPf8LiNt5GIQYcfOesrMQI0s6cQxle1AtWUrqhUn?=
+ =?us-ascii?Q?EnUfy14AeIi2tFRQwWxu1/hHXXapgIlUUewPFj1qogW4ndciS9ThdjjBKY+Z?=
+ =?us-ascii?Q?zqc8Oi/5KtamHlXxk6nNbZ8aXDdvUymDP12xyotVaaQGwt0QX0Ng2ygxl4Ue?=
+ =?us-ascii?Q?rEl41qNnZBI/CncbIMp9IA1b6RVaXT0dPvsshYEyfXVUUUJGFcka7/FAI+JD?=
+ =?us-ascii?Q?bsG8PW0L3mUfsJVquQMRfiMm?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d3e0000f-83a2-4b46-5471-08d8dda5693b
+X-MS-Exchange-CrossTenant-Network-Message-Id: f1e96d67-7938-4c7a-564d-08d8dda55d41
 X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:02:58.4109 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:02:39.5099 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NWKBuOZDVwG1P0D3u8mq6UJRKcpflm0RKR95+oxySXrxtaUaSkCGyiKzmlVlRbNCou46gNftfaA0MdQL6gDjRg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PR10MB2723
+X-MS-Exchange-CrossTenant-UserPrincipalName: w9mqu5rioAKnWr0OOtUwYlazwPUoH+6UH1XGsjYvF2YLKv8uWlAR0E8kTmVzI8fA0GjZEeyCxkd/851WwBjlAQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN8PR10MB3282
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- mlxscore=0 spamscore=0
- bulkscore=0 suspectscore=0 mlxlogscore=999 phishscore=0 malwarescore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
+ spamscore=0 suspectscore=0
+ mlxlogscore=999 bulkscore=0 adultscore=0 phishscore=0 malwarescore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
  definitions=main-2103020140
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
@@ -165,68 +165,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Mar 2021 18:03:11 -0000
+X-List-Received-Date: Tue, 02 Mar 2021 18:03:00 -0000
 
-From: Darren Kenny <darren.kenny@oracle.com>
+From: Javier Martinez Canillas <javierm@redhat.com>
 
-All other instances of call to __argp_failure() where there is
-a dgettext() call is first checking whether state is NULL before
-attempting to dereference it to get the root_argp->argp_domain.
+The maximum number of configurations and interfaces are fixed but there is
+no out-of-bound checking to prevent a malicious USB device to report large
+values for these and cause accesses outside the arrays' memory.
 
-Fixes: CID 292436
+Fixes: CVE-2020-25647
 
-Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
+Reported-by: Joseph Tartaro <joseph.tartaro@ioactive.com>
+Reported-by: Ilja Van Sprundel <ivansprundel@ioactive.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- bootstrap.conf                                          |  2 +-
- conf/Makefile.extra-dist                                |  1 +
- grub-core/lib/gnulib-patches/fix-null-state-deref.patch | 12 ++++++++++++
- 3 files changed, 14 insertions(+), 1 deletion(-)
- create mode 100644 grub-core/lib/gnulib-patches/fix-null-state-deref.patch
+ grub-core/bus/usb/usb.c | 15 ++++++++++++---
+ include/grub/usb.h      | 10 +++++++---
+ 2 files changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/bootstrap.conf b/bootstrap.conf
-index a7fc34eb3..d71d1b51e 100644
---- a/bootstrap.conf
-+++ b/bootstrap.conf
-@@ -79,7 +79,7 @@ cp -a INSTALL INSTALL.grub
+diff --git a/grub-core/bus/usb/usb.c b/grub-core/bus/usb/usb.c
+index 8da5e4c74..7cb3cc230 100644
+--- a/grub-core/bus/usb/usb.c
++++ b/grub-core/bus/usb/usb.c
+@@ -75,6 +75,9 @@ grub_usb_controller_iterate (grub_usb_controller_iterate_hook_t hook,
+ grub_usb_err_t
+ grub_usb_clear_halt (grub_usb_device_t dev, int endpoint)
+ {
++  if (endpoint >= GRUB_USB_MAX_TOGGLE)
++    return GRUB_USB_ERR_BADDEVICE;
++
+   dev->toggle[endpoint] = 0;
+   return grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_OUT
+ 				     | GRUB_USB_REQTYPE_STANDARD
+@@ -134,10 +137,10 @@ grub_usb_device_initialize (grub_usb_device_t dev)
+     return err;
+   descdev = &dev->descdev;
  
- bootstrap_post_import_hook () {
-   set -e
--  for patchname in fix-base64 fix-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
-+  for patchname in fix-base64 fix-null-deref fix-null-state-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
-     patch -d grub-core/lib/gnulib -p2 \
-       < "grub-core/lib/gnulib-patches/$patchname.patch"
-   done
-diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index d83cde427..a46fc44e7 100644
---- a/conf/Makefile.extra-dist
-+++ b/conf/Makefile.extra-dist
-@@ -30,6 +30,7 @@ EXTRA_DIST += grub-core/genemuinitheader.sh
+-  for (i = 0; i < 8; i++)
++  for (i = 0; i < GRUB_USB_MAX_CONF; i++)
+     dev->config[i].descconf = NULL;
  
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-base64.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-deref.patch
-+EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-state-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-uninit-structure.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-unused-value.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-width.patch
-diff --git a/grub-core/lib/gnulib-patches/fix-null-state-deref.patch b/grub-core/lib/gnulib-patches/fix-null-state-deref.patch
-new file mode 100644
-index 000000000..813ec09c8
---- /dev/null
-+++ b/grub-core/lib/gnulib-patches/fix-null-state-deref.patch
-@@ -0,0 +1,12 @@
-+--- a/lib/argp-help.c	2020-10-28 14:32:19.189215988 +0000
-++++ b/lib/argp-help.c	2020-10-28 14:38:21.204673940 +0000
-+@@ -145,7 +145,8 @@
-+       if (*(int *)((char *)upptr + up->uparams_offs) >= upptr->rmargin)
-+         {
-+           __argp_failure (state, 0, 0,
-+-                          dgettext (state->root_argp->argp_domain,
-++                          dgettext (state == NULL ? NULL
-++                                    : state->root_argp->argp_domain,
-+                                     "\
-+ ARGP_HELP_FMT: %s value is less than or equal to %s"),
-+                           "rmargin", up->name);
+-  if (descdev->configcnt == 0)
++  if (descdev->configcnt == 0 || descdev->configcnt > GRUB_USB_MAX_CONF)
+     {
+       err = GRUB_USB_ERR_BADDEVICE;
+       goto fail;
+@@ -172,6 +175,12 @@ grub_usb_device_initialize (grub_usb_device_t dev)
+       /* Skip the configuration descriptor.  */
+       pos = dev->config[i].descconf->length;
+ 
++      if (dev->config[i].descconf->numif > GRUB_USB_MAX_IF)
++        {
++          err = GRUB_USB_ERR_BADDEVICE;
++          goto fail;
++        }
++
+       /* Read all interfaces.  */
+       for (currif = 0; currif < dev->config[i].descconf->numif; currif++)
+ 	{
+@@ -217,7 +226,7 @@ grub_usb_device_initialize (grub_usb_device_t dev)
+ 
+  fail:
+ 
+-  for (i = 0; i < 8; i++)
++  for (i = 0; i < GRUB_USB_MAX_CONF; i++)
+     grub_free (dev->config[i].descconf);
+ 
+   return err;
+diff --git a/include/grub/usb.h b/include/grub/usb.h
+index 512ae1dd0..6475c552f 100644
+--- a/include/grub/usb.h
++++ b/include/grub/usb.h
+@@ -23,6 +23,10 @@
+ #include <grub/usbdesc.h>
+ #include <grub/usbtrans.h>
+ 
++#define GRUB_USB_MAX_CONF    8
++#define GRUB_USB_MAX_IF      32
++#define GRUB_USB_MAX_TOGGLE  256
++
+ typedef struct grub_usb_device *grub_usb_device_t;
+ typedef struct grub_usb_controller *grub_usb_controller_t;
+ typedef struct grub_usb_controller_dev *grub_usb_controller_dev_t;
+@@ -167,7 +171,7 @@ struct grub_usb_configuration
+   struct grub_usb_desc_config *descconf;
+ 
+   /* Interfaces associated to this configuration.  */
+-  struct grub_usb_interface interf[32];
++  struct grub_usb_interface interf[GRUB_USB_MAX_IF];
+ };
+ 
+ struct grub_usb_hub_port
+@@ -191,7 +195,7 @@ struct grub_usb_device
+   struct grub_usb_controller controller;
+ 
+   /* Device configurations (after opening the device).  */
+-  struct grub_usb_configuration config[8];
++  struct grub_usb_configuration config[GRUB_USB_MAX_CONF];
+ 
+   /* Device address.  */
+   int addr;
+@@ -203,7 +207,7 @@ struct grub_usb_device
+   int initialized;
+ 
+   /* Data toggle values (used for bulk transfers only).  */
+-  int toggle[256];
++  int toggle[GRUB_USB_MAX_TOGGLE];
+ 
+   /* Used by libusb wrapper.  Schedulded for removal. */
+   void *data;
 -- 
 2.11.0
 
