@@ -1,72 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lH9PG-0006q3-HG
-	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:06:02 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34640)
+	id 1lH9PT-0006w8-D8
+	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:06:15 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34734)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9P3-0006bD-Cu
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:05:50 -0500
-Received: from userp2130.oracle.com ([156.151.31.86]:57216)
+ id 1lH9P7-0006fd-6A
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:05:53 -0500
+Received: from userp2120.oracle.com ([156.151.31.85]:41888)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9Od-0000GO-BL
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:05:44 -0500
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122Hxx1R180788
- for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:05:12 GMT
+ id 1lH9Oy-0000Jm-1A
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:05:52 -0500
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+ by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122Hwu68176916
+ for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:05:41 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : subject :
  date : message-id : in-reply-to : references : content-type :
  mime-version; s=corp-2020-01-29;
- bh=qv36WCPnhJj31yNJsDVaoVd0fHOog5gz4136NoJnjhI=;
- b=UaC5Ctyg4cs8CfQgUcXAJ5CvlSo1tCNJGJjm1FzQW2fOtXGCpuhCF3BVrVXc2BvepbXm
- Es6FqQxJYeCL5nZmtXWRAHEDnTwtTgcIgykEkB91PaSGxuVAxyjjL2aAO1s8zNnUTgwB
- 5Z7AXboy1AuXleZx/vOzvhz3yxv6EYCSlo48W1O6cU12pPwoEWws9ZdJ3DjwpCqP3BK/
- xfDWqaZMUk6d1fsgce1CH3TdKq0/DzR44wr6t5q42nhnqZ+b6DmE20raQlVAwzqvS+P6
- KZjFTcauBcwX8mXoUGbNK5QEoEMUiDwAmLye8aMPk9RYMWKVDmWFValRb2K3OIPXMlkE Nw== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by userp2130.oracle.com with ESMTP id 371hhc21t4-1
+ bh=iwWGDV//76vJDdc/Ec2N8yq/pRWqEmmzwAOxZT/cdl0=;
+ b=YCrewmtXjruzf4ipSvCS4iqc+Uq1SeM7OzY8qwllF3eCMNNdoGvF7KVCoGi5Iki6ohlg
+ jO3VltLflecAyHDUtWLETz1pyyWqxL5ShNl7GzJCKF9CqCm2UAEG4shlT92VL+oYFdBy
+ 3TachkBHwma54uu4P6noI0vtNBIbq8evJbOFloyM43anhJR8gZkmaxiUgmbeGGsLIGzR
+ EzqhLSN2iy5l9EdXIH6CWoBIQwlzrSeOnlrCh9AmaP3qBSWyM4DtGFtOVOIlCwNlzqEg
+ KJaqrQe0WpjvwvU1KITQDJVaoWtNcezZhjtcaSkw+N2NAgVQO8i8INVij/fk9f6Q+9/H Vw== 
+Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
+ by userp2120.oracle.com with ESMTP id 36yeqn0k23-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:05:12 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I54Ts151176
- for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:05:11 GMT
-Received: from nam11-bn8-obe.outbound.protection.outlook.com
- (mail-bn8nam11lp2168.outbound.protection.outlook.com [104.47.58.168])
- by aserp3030.oracle.com with ESMTP id 36yynpgqhh-6
+ for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:05:41 +0000
+Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
+ by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I0Zie067592
+ for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:05:41 GMT
+Received: from nam10-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam10lp2101.outbound.protection.outlook.com [104.47.58.101])
+ by userp3020.oracle.com with ESMTP id 36yyuscfuj-3
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:05:11 +0000
+ for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:05:41 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=j584l7DbSpHGJBXIXmwbsdNmzaCF/oKIff0n7FoJ4VstmNABnxHkw9KwU1HFLcrU34E1++NIeTly465ODR7qX/d9P7pO7SrNbh/ud/2kihQYEvH7m/2caQSQVJrs6u7GThTuMwE04jGs7rMlIw+JnYo08EQglBYTeTQvQGbbZ53HLf2/EsCjfFy311AY7Pz2kQ5rFQwzjAAtGlu/Bj0aN8JrqEzwHRn937P/NOcBAdboLe+kOcFizqBYgWrUAROz0sxs0ewRrnYDse/lp7J409AzrskeBQqp2Wg4xOQm3MW3WgjkQvNe/n7p6/uNy3MpVD9IES6uHGvMSOiySbI8gg==
+ b=Hr1z9W1JLpltYuB7SEpfD+FX96/bUx74FHDZCvaDhR7m4zT0jI5oT4XwyEfq54TUH/0CsuyY7UEjNN3hS5vaR7IxRPH0TSfFwd0PG6k/J19CrQjpXPQcJtXpU/dBgje0Ohj096J+yKXi4bEhX+G4b0AQ/kF9xMzWbnYfwO7hE48vRPAu3c/IN4oatwFJtjL/lL/N2JQHKGEqicFjQC9UbtY/21eIMTgeUYMqxRwMRuhYg5sMDQw7eGf0VehBTmk95OyhG9XvTfshhcIamFK5O/ZAKRZprlZz5t3phQf7aKIRwft0MicbMZ6BP/FfTSN9Mc0Aq/V8AbjTXsaLpuWVdw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qv36WCPnhJj31yNJsDVaoVd0fHOog5gz4136NoJnjhI=;
- b=H18hDuWgz411n7MDJODLZW9B0SP2O0ulkJ4p+Eakptv1HrlIMhibw39a5MZ2KVyQ0HvzSRqB2wxxv8biEmLINooK+3kVrFQwHhMsGRBpr/hW7G56ChaaaoBg3s0lAsSwATGcbEw50DEvHqFporq/vyKHd2PeK0EqMLQpsSFtwrQj6D2LT7OtwfLU6TEMKKiLqfF4j6qvBpq9Pr6II7TQ47vgYZ0L1W+q/c9AmkwX1Mt5RPR1rWl9Hd5nD3X8ETVM6G5X0IlvkCV3RiLOfbJkhfWT9LkjRzshd3hcU1J32Kfn070PLBHgkxI2DMggoiX1a0GZUrB+uNyT3bLEoQV7pw==
+ bh=iwWGDV//76vJDdc/Ec2N8yq/pRWqEmmzwAOxZT/cdl0=;
+ b=D2nhIcI+FcBFER3gwxo8u//VIz2RYqmH9IIdb9pnz4SkB8L95kvD9qD9Tl0kBt+gz2dizMvScHVL0/aZlZhXPBE0snBPOPow+zvKdVWEFfcHOgvvHXIQbeCk8QWcI/MEeSlpvc4NFcLx72kVPgnTRM2nkiwaPIOK5CkVSdr7Ex8twWJoJaBaCjOiU5N8nQHYsOA6KtNXmVHGzCmrjqwkcZvqgcPcnC2WVjlrF9+uBl1v1KGR43jc4DQAbvT2XpeHvAJUfzEx0DEROeOhW+iqLsAkwCNGWuONOyJbOTQIPm47Cjblz9pRpApZ/iRgqYMRp6tKsDlrA0gJDeB5HZXYxQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qv36WCPnhJj31yNJsDVaoVd0fHOog5gz4136NoJnjhI=;
- b=wljK8zAwaB779ggNde5kUjho0KNTjxJbdyHSm4VB54f/kkWl611oL+HsF3fuNiYmdJQQrPJ7FljoZdBh38on5Of4TEV8tdqk3lv8dRhhYwtbIaT0U8kcJ+ko4TaAM9NDkVOvfdcMVTtMVRFRJDKxvTRJ+ZGSyo9X30Ds7/oXBXU=
+ bh=iwWGDV//76vJDdc/Ec2N8yq/pRWqEmmzwAOxZT/cdl0=;
+ b=mf8nCOzvQjHdCugoeNb2/d5xwZAPEfNbdF8lhv1LrMlaitcPBA+SKDNV6jAqK+iKvdykaqi6pldkJJMN8e2fo06RhwpwOYGt7BS1YamcMhNWEUpKY1t7KuB/hrFPJOdWzw4RgxgvV4rSvbMwRkBeRzd/XM+Jl+eg6wJMjJOKaNM=
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=oracle.com;
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
- (2603:10b6:405:2e::38) by BN0PR10MB5256.namprd10.prod.outlook.com
- (2603:10b6:408:12f::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3890.19; Tue, 2 Mar
- 2021 18:05:06 +0000
+ (2603:10b6:405:2e::38) by BN0PR10MB4887.namprd10.prod.outlook.com
+ (2603:10b6:408:124::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3890.20; Tue, 2 Mar
+ 2021 18:05:39 +0000
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5]) by BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5%3]) with mapi id 15.20.3890.028; Tue, 2 Mar 2021
- 18:05:06 +0000
+ 18:05:39 +0000
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 100/117] kern/parser: Fix a stack buffer overflow
-Date: Tue,  2 Mar 2021 19:01:47 +0100
-Message-Id: <20210302180204.23887-100-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 103/117] util/mkimage: Use grub_host_to_target32()
+ instead of grub_cpu_to_le32()
+Date: Tue,  2 Mar 2021 19:01:50 +0100
+Message-Id: <20210302180204.23887-103-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
 References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
@@ -81,77 +82,77 @@ Received: from tomti.i.net-space.pl (84.10.22.86) by
  AM6PR0502CA0048.eurprd05.prod.outlook.com (2603:10a6:20b:56::25) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3912.17 via Frontend
- Transport; Tue, 2 Mar 2021 18:04:06 +0000
+ Transport; Tue, 2 Mar 2021 18:04:08 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: d02d97de-38c7-4d12-4324-08d8dda59237
-X-MS-TrafficTypeDiagnostic: BN0PR10MB5256:
+X-MS-Office365-Filtering-Correlation-Id: a3889c96-46ff-46c2-5c1f-08d8dda593ab
+X-MS-TrafficTypeDiagnostic: BN0PR10MB4887:
 X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <BN0PR10MB5256680217B24C3E6990E9AFE3999@BN0PR10MB5256.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:6790;
+X-Microsoft-Antispam-PRVS: <BN0PR10MB488720C164C9A3C60B688AC9E3999@BN0PR10MB4887.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:7219;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 5M2f1TgltVwus5u1upAKjx9hm3CL9A7wKNRt9YLSgQ8jcBxpiXjHILWpCsewgsvzwcPNSkOBzcC2z0nCHLZvuSmLJ6vCn0r52BiSDnzG6qTFXaBM665APdU6qQ5gllhS+epnLS4UqzTAMkpuZyV777g4lLseHn5ZtVfSUloXtl/N5LC3KafdTVcSUP+jbCJ9WIG1sZEcjQ0GtR4F9MedouFjyvLCUCGskiStCA5fLegp0UejoMAuDqaE5Ai5yBfq/AJTFw/dx6PVbtRIoqENLOq8MNW0RmfrCqfPiT+4GvE0E75oT0HEflCmagiI2v6BVBMOOAz5o/nfEDE3VSrn4KPmBR0AStEFvqHN9rRkXBPHY9hnEYtjEByKeiotZyI+j1vyVZaV8/EXdUzMJemqtazxV1RgQQ7mfoV5cimorc3kf70K6qYnwO5B2sBhA7jAxNOziddjQDLez1zTXPyGERtm4DJdlvkPIA3q68sW0WAxHgZ3JgVf8Zp1aF1JBdPfd3n6BuomAQ+G5efzAsWgDF9cRPO3gvUkkkw27kHJDTri+3XmVDaydHeR5kY0M6au
+X-Microsoft-Antispam-Message-Info: m/NKNLTvOJiDBjHgdQln55xiR00O4Ru9VWgAW1c8H35eAUg/7cnkYRyti07w2DCb1aFsDDAmwl5LABIewazFY7V/gqcXG8mD0PUZs/y3P5uQaPGGSB859xq/br98FmeKntHozgwR8sTTO4ce6Kwd5/TAumw+E7aHxjsigDZ9oSDa8aqEkCCtC8xMf36ys8U1KqG+WM4WHcQ1LYHM+7WSr1Q2eNZ+9UfkDFz4Y6QSrZR0p/vggWcKGjAKJG3IVXwK/DvOv9FGPGWx3jGA2qWYvNBTZEJer2iP8zB9wx4lH86MJcCBQXutGkQ9/gZdovbd3FG3zXgKeMhXIabSgmXVx+0jFtBwNjucdKW3CNIWO+S7EMSsFAmSjGxgivYzEz4lXY9ZA1LaLtd7OTebaHyLpS3eJLJXkPL3bmNA3eyuG2vBtGM55BPiwcQL3o8Z92IamFfZBb6jOqL3YqmNhqYFXffWSP75odmVpbxyw3nflBca6d3QEWhJGO1iTLshfTeEj3z66OAMkU7hs2mQ7zRgxQ==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(376002)(366004)(346002)(396003)(39860400002)(136003)(5660300002)(6666004)(2906002)(52116002)(83380400001)(36756003)(6916009)(316002)(6506007)(1076003)(86362001)(6486002)(8936002)(66556008)(26005)(8676002)(6512007)(2616005)(956004)(186003)(478600001)(66476007)(44832011)(66946007)(16526019)(21314003);
+ SFS:(136003)(366004)(39860400002)(376002)(396003)(346002)(44832011)(478600001)(83380400001)(66946007)(956004)(66556008)(16526019)(2616005)(26005)(6916009)(52116002)(66476007)(1076003)(186003)(6506007)(316002)(6512007)(6486002)(36756003)(5660300002)(86362001)(6666004)(8936002)(2906002)(8676002)(15650500001);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?sXSdrCXtyIHvEM0fHkYFYpOdINHn1LWzjBaBt1b5MuuAf0qFKFR+Wz0t7pzv?=
- =?us-ascii?Q?rfbs0XSt0Q73DPMscdpG/MB7Zxga6W26ZOIiR4nesjD0dJc+Cj2NDB3hMFx5?=
- =?us-ascii?Q?GlPluTyHkQ6s1djpl0u4IkVDj2SY4u8Og/gx1pzCl3UF8IUaSYfAY4QSR6GB?=
- =?us-ascii?Q?QPBv9pAdmknOIT/10VtbHfcnokvnXSiD/sInX+IWDHFSJQjwsaiaVpSUDsOU?=
- =?us-ascii?Q?vN1SesXSsKOICve2HzNENttRgQpADVu7Y0gdFPl3sioQl3vKGVQUEC8qPTZK?=
- =?us-ascii?Q?OwodH7cE2f3EnufD08QX4NWVuRAbDUTZiGFg8Wo47/Xbhfif2mBNRUjY7EdL?=
- =?us-ascii?Q?xSJDgdvQv3/Y9Wl5+wZ38CptVGOnnB8QNpsTnLSlK18uXsuKjnjv6Kq7HrH3?=
- =?us-ascii?Q?EBr9eN/pwQbcpH8YRKsPXjkYiAFGynIbV1U5Lym0jXOpG1QfvA0SiIOxihnh?=
- =?us-ascii?Q?hN4DaduTWyJRXoxR0jPMc6EelKYN8NsfVzb6WvyYicO88QA8iW74Wf8KcNQ6?=
- =?us-ascii?Q?3sTxfkJSjVmMt79HKqZSELVQ+akDJ1n809d+C8BkK6T2bBzRWqywZ9fxm0yd?=
- =?us-ascii?Q?7bkIx029IVZIBaVtsi+UIeumf/qit/uMjPi/bWNRX42fXCxH5UrUB3jMeXR8?=
- =?us-ascii?Q?rrTcK5JVSWE8JDapDEMMmCz29OQYjnnRQ17E+yYZI6SI9W0S/wgb0Knnh4xf?=
- =?us-ascii?Q?xtehEn3w+3rLYIjY6JI8rtiVHLk4riI2u0JC9B9KlLBE+0l1SblVrYF2iknD?=
- =?us-ascii?Q?e76oS+J0mxmczYn+l4e9DZgf3wy0/QzJRo6XwbpNACxIkwbrQIEWXktbEY4t?=
- =?us-ascii?Q?TQajgCtPe81R/JRKTz0J9MQz1yy7752TuCZDIcj8231HhG957jXlH4QAeO9m?=
- =?us-ascii?Q?1OXxp2Q3QUXKiCOumMYuDR931NRwXIpx0essu3UfZ+86CYZMBJzzwin91alz?=
- =?us-ascii?Q?fdtnOVuVXOIXhGlyM23LhIURR6b7aFZHFsPFcP2SQv3BnHRprXUJo27sHh7S?=
- =?us-ascii?Q?7oGUKFIrtOa19ZXXB/RH08fDZgHqaG2n4CIVcqfSBLHDfR//CnC85QewvJPX?=
- =?us-ascii?Q?Nx485GanirJaw8dg4uIVKo2Dt3MV7KDUtMa3HFWYzIH5oKO+eN2OyIl5GrjX?=
- =?us-ascii?Q?8QeMci/915XxDV9R85cKlBLEOpVZsnJCFO9g9ISOO66UP/tcIM2De/QqcwB7?=
- =?us-ascii?Q?UZRZlD74R8kSViM+YqwsQbFoY/6vmdsdztS62zXcVH3fd25QK/uuxD82EkU1?=
- =?us-ascii?Q?GNGb60WVOsfGYq4zmCJCm7rEjB5FguApGPg2zQFdlEtmb73lfYZU5MmIhiCF?=
- =?us-ascii?Q?CzU2NSyWqpqesDBYakeNgv8m?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?HMEPPO43KJeBzP4MS8+CuuWnwxtc2fEplyjAXVk+1yPQLxxbBAxjOH6Gn0eT?=
+ =?us-ascii?Q?laQ+kn6ygH3PwPlhqWaHAvpVYisYPbDPuQETCjJQ3pR8Qok3T5JyBoOqODGB?=
+ =?us-ascii?Q?Nnjn3+Gl7PhVQpFmH2EdrmIGLPScNUGJzvb5KfwXG7Myzk2bUyXIoQuBwVWt?=
+ =?us-ascii?Q?io554CuJMAK71+H8OK7BUhnwLTCJxvMM86FQfRNIAQU3cluAOgHxuuhWekoq?=
+ =?us-ascii?Q?hwfk9Xxeck9ZcBWYA9zhbdW8zWZZcYVvZoh+Dj5Vk/9f51RXf9GWqlRfonyj?=
+ =?us-ascii?Q?A5MpgkXFOspFXCIDXGtqpcz/AtLf43uUfx7NOcg/i4c+1wfvFPaWiwhNe7iY?=
+ =?us-ascii?Q?Jwx0bwY1pqOBGKWAyK6VsrOWjFpjkKJDzJnXcX3AA8gYTJ2ZyVvs6YyQTJCe?=
+ =?us-ascii?Q?dhB3VWLZ8CNWlV6bYWZwD8MfceSjW6lbyHAF6XmpE7m0oIyGNE7yEuPI0dzc?=
+ =?us-ascii?Q?RXg82a0ocpmBNn8o4IzZFJILO0ppCNZJH+sYSNOyyRsSNi1QElNgf/gNSUzP?=
+ =?us-ascii?Q?VvfexaJqwmWlGMfJ7IFwnc31a2J+bCmROpItiwXwnp1/pLMcqEG89f4GeCyp?=
+ =?us-ascii?Q?DoieZnxnkYy82r206QbJy4mn30fh562zpDsYHeT5Uz/bKyiEbSVjTm/UJDjk?=
+ =?us-ascii?Q?wUNLIu9Nn9htIMdfVS4XcTFhtM+RK+VDKBWCrVt+ChX9so3VNqKTBBo/B/JZ?=
+ =?us-ascii?Q?zWdDeQMx3XDd69U/MjBOUXDiJAJn5DcBgvSK+mK6rPJgbU14k/aWjLSlAX9L?=
+ =?us-ascii?Q?4ZbkwJBIysAm47+b5lUIfyodbMJ6bVVcu+b2RKcgBLwOcwGl2N2bUfEiqjmP?=
+ =?us-ascii?Q?YQe7LES5/ZtURJ/RX600/HRpEXuu4PUVfwCSCIZicA6Q7B3/nok02kmuw0c/?=
+ =?us-ascii?Q?KnSkOVgtXNzpyOfLwkr5EGAvUBbWAWwWTbF3PHAxjjlsdtmlWQLIJqFEdoQG?=
+ =?us-ascii?Q?2RDeih/Q1wZoNeyNuGH6Pt+ab03+juEv50yb09GhuFQw+4eZQxF7/VdUgqXC?=
+ =?us-ascii?Q?DpKyZXYyGlPAK1pQjr8z2IREoCICBbYJIvJQcukQWXgYo2nYQ8j5Cw2DzBrj?=
+ =?us-ascii?Q?YzKwe4GJPC7v1T3sXJLVqE6PXXKudx+NWE3mTAeed9DP98/d25LSFy0NKIzX?=
+ =?us-ascii?Q?8H3i2JShrKZkJtnwNWrd8Hs3WjTqbH7iWAibgalgLYzKP8xOAFyjSCqirgJF?=
+ =?us-ascii?Q?FN+P3gySh92GIrQl6YRtkNQxy9+Gi4BjcuA98lUyih6CwaED2juvOfnRlI/G?=
+ =?us-ascii?Q?yOde/BqCmH6yLAGKr3ZF8rFkf0nZZI8YPro1nfnGyQxlbY2Kzu3I+xXCle9Y?=
+ =?us-ascii?Q?DgmE5O7nTUvlCyqrezP2HCRR?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d02d97de-38c7-4d12-4324-08d8dda59237
+X-MS-Exchange-CrossTenant-Network-Message-Id: a3889c96-46ff-46c2-5c1f-08d8dda593ab
 X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:04:06.6452 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:04:09.0927 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4mC6YwMv4Pzgz3mC1kVUXJ4TFSBFRqMf2yelmw8Ls9aBGBKUpEFVUKkhoh2pCFiQOmOEliLg1Hi7+qonAUERHQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0PR10MB5256
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8R90t+6h+4l7hKYVs4WQpm2lRNhMyjdhmgG5dWBkF3h4+yu1ny90LgWaCsiNqfV9kfsu3n1ntqX3qwq0w5XM7w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0PR10MB4887
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- mlxscore=0 spamscore=0
- bulkscore=0 suspectscore=0 mlxlogscore=999 phishscore=0 malwarescore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
+ spamscore=0 suspectscore=0
+ mlxlogscore=999 bulkscore=0 adultscore=0 phishscore=0 malwarescore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
- definitions=main-2103020141
+ definitions=main-2103020140
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 clxscore=1015
- malwarescore=0
- mlxlogscore=999 spamscore=0 phishscore=0 lowpriorityscore=0
- impostorscore=0 mlxscore=0 suspectscore=0 bulkscore=0 adultscore=0
- priorityscore=1501 classifier=spam adjust=0 reason=mlx scancount=1
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+ lowpriorityscore=0 clxscore=1015
+ priorityscore=1501 mlxlogscore=999 suspectscore=0 malwarescore=0
+ impostorscore=0 bulkscore=0 adultscore=0 mlxscore=0 phishscore=0
+ spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
  engine=8.12.0-2009150000 definitions=main-2103020140
-Received-SPF: pass client-ip=156.151.31.86;
- envelope-from=daniel.kiper@oracle.com; helo=userp2130.oracle.com
+Received-SPF: pass client-ip=156.151.31.85;
+ envelope-from=daniel.kiper@oracle.com; helo=userp2120.oracle.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -164,249 +165,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Mar 2021 18:05:50 -0000
+X-List-Received-Date: Tue, 02 Mar 2021 18:05:54 -0000
 
-From: Chris Coulson <chris.coulson@canonical.com>
+From: Peter Jones <pjones@redhat.com>
 
-grub_parser_split_cmdline() expands variable names present in the supplied
-command line in to their corresponding variable contents and uses a 1 kiB
-stack buffer for temporary storage without sufficient bounds checking. If
-the function is called with a command line that references a variable with
-a sufficiently large payload, it is possible to overflow the stack
-buffer via tab completion, corrupt the stack frame and potentially
-control execution.
+The latter doesn't take into account the target image endianness. There is
+a grub_cpu_to_le32_compile_time() but no compile time variant for function
+grub_host_to_target32(). So, let's keep using the other one for this case.
 
-Fixes: CVE-2020-27749
-
-Reported-by: Chris Coulson <chris.coulson@canonical.com>
-Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
-Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
+Signed-off-by: Peter Jones <pjones@redhat.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/kern/parser.c | 110 +++++++++++++++++++++++++++++-------------------
- 1 file changed, 67 insertions(+), 43 deletions(-)
+ util/mkimage.c | 44 ++++++++++++++++++++++----------------------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
 
-diff --git a/grub-core/kern/parser.c b/grub-core/kern/parser.c
-index e010eaa1f..6ab7aa427 100644
---- a/grub-core/kern/parser.c
-+++ b/grub-core/kern/parser.c
-@@ -18,6 +18,7 @@
-  */
+diff --git a/util/mkimage.c b/util/mkimage.c
+index 32bb8ea68..02944f28e 100644
+--- a/util/mkimage.c
++++ b/util/mkimage.c
+@@ -1302,10 +1302,10 @@ grub_install_generate_image (const char *dir, const char *prefix,
+ 	       + sizeof (struct grub_pe32_coff_header));
+ 	    o->magic = grub_host_to_target16 (GRUB_PE32_PE32_MAGIC);
+ 	    o->code_size = grub_host_to_target32 (layout.exec_size);
+-	    o->data_size = grub_cpu_to_le32 (reloc_addr - layout.exec_size
++	    o->data_size = grub_host_to_target32 (reloc_addr - layout.exec_size
+ 					     - header_size);
+-	    o->entry_addr = grub_cpu_to_le32 (layout.start_address);
+-	    o->code_base = grub_cpu_to_le32 (header_size);
++	    o->entry_addr = grub_host_to_target32 (layout.start_address);
++	    o->code_base = grub_host_to_target32 (header_size);
  
- #include <grub/parser.h>
-+#include <grub/buffer.h>
- #include <grub/env.h>
- #include <grub/misc.h>
- #include <grub/mm.h>
-@@ -107,8 +108,8 @@ check_varstate (grub_parser_state_t s)
- }
+ 	    o->data_base = grub_host_to_target32 (header_size + layout.exec_size);
  
+@@ -1339,10 +1339,10 @@ grub_install_generate_image (const char *dir, const char *prefix,
+ 	       + sizeof (struct grub_pe32_coff_header));
+ 	    o->magic = grub_host_to_target16 (GRUB_PE32_PE64_MAGIC);
+ 	    o->code_size = grub_host_to_target32 (layout.exec_size);
+-	    o->data_size = grub_cpu_to_le32 (reloc_addr - layout.exec_size
++	    o->data_size = grub_host_to_target32 (reloc_addr - layout.exec_size
+ 					     - header_size);
+-	    o->entry_addr = grub_cpu_to_le32 (layout.start_address);
+-	    o->code_base = grub_cpu_to_le32 (header_size);
++	    o->entry_addr = grub_host_to_target32 (layout.start_address);
++	    o->code_base = grub_host_to_target32 (header_size);
+ 	    o->image_base = 0;
+ 	    o->section_alignment = grub_host_to_target32 (image_target->section_align);
+ 	    o->file_alignment = grub_host_to_target32 (GRUB_PE32_FILE_ALIGNMENT);
+@@ -1366,10 +1366,10 @@ grub_install_generate_image (const char *dir, const char *prefix,
+ 	/* The sections.  */
+ 	text_section = sections;
+ 	strcpy (text_section->name, ".text");
+-	text_section->virtual_size = grub_cpu_to_le32 (layout.exec_size);
+-	text_section->virtual_address = grub_cpu_to_le32 (header_size);
+-	text_section->raw_data_size = grub_cpu_to_le32 (layout.exec_size);
+-	text_section->raw_data_offset = grub_cpu_to_le32 (header_size);
++	text_section->virtual_size = grub_host_to_target32 (layout.exec_size);
++	text_section->virtual_address = grub_host_to_target32 (header_size);
++	text_section->raw_data_size = grub_host_to_target32 (layout.exec_size);
++	text_section->raw_data_offset = grub_host_to_target32 (header_size);
+ 	text_section->characteristics = grub_cpu_to_le32_compile_time (
+ 						  GRUB_PE32_SCN_CNT_CODE
+ 						| GRUB_PE32_SCN_MEM_EXECUTE
+@@ -1377,10 +1377,10 @@ grub_install_generate_image (const char *dir, const char *prefix,
  
--static void
--add_var (char *varname, char **bp, char **vp,
-+static grub_err_t
-+add_var (grub_buffer_t varname, grub_buffer_t buf,
- 	 grub_parser_state_t state, grub_parser_state_t newstate)
- {
-   const char *val;
-@@ -116,31 +117,41 @@ add_var (char *varname, char **bp, char **vp,
-   /* Check if a variable was being read in and the end of the name
-      was reached.  */
-   if (!(check_varstate (state) && !check_varstate (newstate)))
--    return;
-+    return GRUB_ERR_NONE;
+ 	data_section = text_section + 1;
+ 	strcpy (data_section->name, ".data");
+-	data_section->virtual_size = grub_cpu_to_le32 (layout.kernel_size - layout.exec_size);
+-	data_section->virtual_address = grub_cpu_to_le32 (header_size + layout.exec_size);
+-	data_section->raw_data_size = grub_cpu_to_le32 (layout.kernel_size - layout.exec_size);
+-	data_section->raw_data_offset = grub_cpu_to_le32 (header_size + layout.exec_size);
++	data_section->virtual_size = grub_host_to_target32 (layout.kernel_size - layout.exec_size);
++	data_section->virtual_address = grub_host_to_target32 (header_size + layout.exec_size);
++	data_section->raw_data_size = grub_host_to_target32 (layout.kernel_size - layout.exec_size);
++	data_section->raw_data_offset = grub_host_to_target32 (header_size + layout.exec_size);
+ 	data_section->characteristics
+ 	  = grub_cpu_to_le32_compile_time (GRUB_PE32_SCN_CNT_INITIALIZED_DATA
+ 			      | GRUB_PE32_SCN_MEM_READ
+@@ -1388,10 +1388,10 @@ grub_install_generate_image (const char *dir, const char *prefix,
+     
+ 	mods_section = data_section + 1;
+ 	strcpy (mods_section->name, "mods");
+-	mods_section->virtual_size = grub_cpu_to_le32 (reloc_addr - layout.kernel_size - header_size);
+-	mods_section->virtual_address = grub_cpu_to_le32 (header_size + layout.kernel_size + layout.bss_size);
+-	mods_section->raw_data_size = grub_cpu_to_le32 (reloc_addr - layout.kernel_size - header_size);
+-	mods_section->raw_data_offset = grub_cpu_to_le32 (header_size + layout.kernel_size);
++	mods_section->virtual_size = grub_host_to_target32 (reloc_addr - layout.kernel_size - header_size);
++	mods_section->virtual_address = grub_host_to_target32 (header_size + layout.kernel_size + layout.bss_size);
++	mods_section->raw_data_size = grub_host_to_target32 (reloc_addr - layout.kernel_size - header_size);
++	mods_section->raw_data_offset = grub_host_to_target32 (header_size + layout.kernel_size);
+ 	mods_section->characteristics
+ 	  = grub_cpu_to_le32_compile_time (GRUB_PE32_SCN_CNT_INITIALIZED_DATA
+ 			      | GRUB_PE32_SCN_MEM_READ
+@@ -1399,10 +1399,10 @@ grub_install_generate_image (const char *dir, const char *prefix,
  
--  *((*vp)++) = '\0';
--  val = grub_env_get (varname);
--  *vp = varname;
-+  if (grub_buffer_append_char (varname, '\0') != GRUB_ERR_NONE)
-+    return grub_errno;
-+
-+  val = grub_env_get ((const char *) grub_buffer_peek_data (varname));
-+  grub_buffer_reset (varname);
-   if (!val)
--    return;
-+    return GRUB_ERR_NONE;
- 
-   /* Insert the contents of the variable in the buffer.  */
--  for (; *val; val++)
--    *((*bp)++) = *val;
-+  return grub_buffer_append_data (buf, val, grub_strlen (val));
- }
- 
--static void
--terminate_arg (char *buffer, char **bp, int *argc)
-+static grub_err_t
-+terminate_arg (grub_buffer_t buffer, int *argc)
- {
--  if (*bp != buffer && *((*bp) - 1) != '\0')
--    {
--      *((*bp)++) = '\0';
--      (*argc)++;
--    }
-+  grub_size_t unread = grub_buffer_get_unread_bytes (buffer);
-+
-+  if (unread == 0)
-+    return GRUB_ERR_NONE;
-+
-+  if (*(const char *) grub_buffer_peek_data_at (buffer, unread - 1) == '\0')
-+    return GRUB_ERR_NONE;
-+
-+  if (grub_buffer_append_char (buffer, '\0') != GRUB_ERR_NONE)
-+    return grub_errno;
-+
-+  (*argc)++;
-+
-+  return GRUB_ERR_NONE;
- }
- 
- static grub_err_t
--process_char (char c, char *buffer, char **bp, char *varname, char **vp,
-+process_char (char c, grub_buffer_t buffer, grub_buffer_t varname,
- 	      grub_parser_state_t state, int *argc,
- 	      grub_parser_state_t *newstate)
- {
-@@ -153,12 +164,13 @@ process_char (char c, char *buffer, char **bp, char *varname, char **vp,
-    * not describe the variable anymore, write the variable to
-    * the buffer.
-    */
--  add_var (varname, bp, vp, state, *newstate);
-+  if (add_var (varname, buffer, state, *newstate) != GRUB_ERR_NONE)
-+    return grub_errno;
- 
-   if (check_varstate (*newstate))
-     {
-       if (use)
--	*((*vp)++) = use;
-+        return grub_buffer_append_char (varname, use);
-     }
-   else if (*newstate == GRUB_PARSER_STATE_TEXT &&
- 	   state != GRUB_PARSER_STATE_ESC && grub_isspace (use))
-@@ -167,10 +179,10 @@ process_char (char c, char *buffer, char **bp, char *varname, char **vp,
-        * Don't add more than one argument if multiple
-        * spaces are used.
-        */
--      terminate_arg (buffer, bp, argc);
-+      return terminate_arg (buffer, argc);
-     }
-   else if (use)
--    *((*bp)++) = use;
-+    return grub_buffer_append_char (buffer, use);
- 
-   return GRUB_ERR_NONE;
- }
-@@ -181,19 +193,22 @@ grub_parser_split_cmdline (const char *cmdline,
- 			   int *argc, char ***argv)
- {
-   grub_parser_state_t state = GRUB_PARSER_STATE_TEXT;
--  /* XXX: Fixed size buffer, perhaps this buffer should be dynamically
--     allocated.  */
--  char buffer[1024];
--  char *bp = buffer;
-+  grub_buffer_t buffer, varname;
-   char *rd = (char *) cmdline;
-   char *rp = rd;
--  char varname[200];
--  char *vp = varname;
--  char *args;
-   int i;
- 
-   *argc = 0;
-   *argv = NULL;
-+
-+  buffer = grub_buffer_new (1024);
-+  if (buffer == NULL)
-+    return grub_errno;
-+
-+  varname = grub_buffer_new (200);
-+  if (varname == NULL)
-+    goto fail;
-+
-   do
-     {
-       if (rp == NULL || *rp == '\0')
-@@ -219,7 +234,7 @@ grub_parser_split_cmdline (const char *cmdline,
- 	{
- 	  grub_parser_state_t newstate;
- 
--	  if (process_char (*rp, buffer, &bp, varname, &vp, state, argc,
-+	  if (process_char (*rp, buffer, varname, state, argc,
- 			    &newstate) != GRUB_ERR_NONE)
- 	    goto fail;
- 
-@@ -230,10 +245,12 @@ grub_parser_split_cmdline (const char *cmdline,
- 
-   /* A special case for when the last character was part of a
-      variable.  */
--  add_var (varname, &bp, &vp, state, GRUB_PARSER_STATE_TEXT);
-+  if (add_var (varname, buffer, state, GRUB_PARSER_STATE_TEXT) != GRUB_ERR_NONE)
-+    goto fail;
- 
-   /* Ensure that the last argument is terminated. */
--  terminate_arg (buffer, &bp, argc);
-+  if (terminate_arg (buffer, argc) != GRUB_ERR_NONE)
-+    goto fail;
- 
-   /* If there are no args, then we're done. */
-   if (!*argc)
-@@ -242,38 +259,45 @@ grub_parser_split_cmdline (const char *cmdline,
-       goto out;
-     }
- 
--  /* Reserve memory for the return values.  */
--  args = grub_malloc (bp - buffer);
--  if (!args)
--    goto fail;
--  grub_memcpy (args, buffer, bp - buffer);
--
-   *argv = grub_calloc (*argc + 1, sizeof (char *));
-   if (!*argv)
-     goto fail;
- 
-   /* The arguments are separated with 0's, setup argv so it points to
-      the right values.  */
--  bp = args;
-   for (i = 0; i < *argc; i++)
-     {
--      (*argv)[i] = bp;
--      while (*bp)
--	bp++;
--      bp++;
-+      char *arg;
-+
-+      if (i > 0)
-+	{
-+	  if (grub_buffer_advance_read_pos (buffer, 1) != GRUB_ERR_NONE)
-+	    goto fail;
-+	}
-+
-+      arg = (char *) grub_buffer_peek_data (buffer);
-+      if (arg == NULL ||
-+	  grub_buffer_advance_read_pos (buffer, grub_strlen (arg)) != GRUB_ERR_NONE)
-+	goto fail;
-+
-+      (*argv)[i] = arg;
-     }
- 
-+  /* Keep memory for the return values. */
-+  grub_buffer_take_data (buffer);
-+
-   grub_errno = GRUB_ERR_NONE;
- 
-  out:
-   if (rd != cmdline)
-     grub_free (rd);
-+  grub_buffer_free (buffer);
-+  grub_buffer_free (varname);
- 
-   return grub_errno;
- 
-  fail:
-   grub_free (*argv);
--  grub_free (args);
-   goto out;
- }
- 
+ 	reloc_section = mods_section + 1;
+ 	strcpy (reloc_section->name, ".reloc");
+-	reloc_section->virtual_size = grub_cpu_to_le32 (layout.reloc_size);
+-	reloc_section->virtual_address = grub_cpu_to_le32 (reloc_addr + layout.bss_size);
+-	reloc_section->raw_data_size = grub_cpu_to_le32 (layout.reloc_size);
+-	reloc_section->raw_data_offset = grub_cpu_to_le32 (reloc_addr);
++	reloc_section->virtual_size = grub_host_to_target32 (layout.reloc_size);
++	reloc_section->virtual_address = grub_host_to_target32 (reloc_addr + layout.bss_size);
++	reloc_section->raw_data_size = grub_host_to_target32 (layout.reloc_size);
++	reloc_section->raw_data_offset = grub_host_to_target32 (reloc_addr);
+ 	reloc_section->characteristics
+ 	  = grub_cpu_to_le32_compile_time (GRUB_PE32_SCN_CNT_INITIALIZED_DATA
+ 			      | GRUB_PE32_SCN_MEM_DISCARDABLE
 -- 
 2.11.0
 
