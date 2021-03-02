@@ -1,73 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lH9Ma-0002AN-6Q
-	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:03:16 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33028)
+	id 1lH9Mb-0002DF-DM
+	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:03:17 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33012)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9MX-00023M-Hq
+ id 1lH9MX-000228-4U
  for grub-devel@gnu.org; Tue, 02 Mar 2021 13:03:13 -0500
-Received: from userp2130.oracle.com ([156.151.31.86]:55448)
+Received: from userp2120.oracle.com ([156.151.31.85]:40664)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9MT-0008OI-VC
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:03:13 -0500
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122Hxbex180647
+ id 1lH9MT-0008OB-BM
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:03:12 -0500
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+ by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122HwpaB176868
  for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:03:08 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : subject :
  date : message-id : in-reply-to : references : content-type :
  mime-version; s=corp-2020-01-29;
- bh=+CNolqM1Af3R054dTTEf95rasiXh7PigAkuz0E7sYwM=;
- b=pj8jTK4qVc5xhy42QTynNMRFIn/nZ2EJ3exi5fP7tFyK6Mc79bI2S38sZ9Fo1hn2/6Pw
- /kza7I2bLIlQwEQz1f6R4SdReTE9MHajNLoJtPueQR4l+mBjLyo0m0xLb/b6nmRQZ2i6
- i2JiD8Ff9vHsc4cFUGbNDvgAMBzl6dEjnrC6QQYQxiW1qz6O7ZOaQe30Bc25PCFomYa2
- Gvp17lPYTZL7pOlpiITSmDObYL8SNzHuG357edWUMJzZNKcZdi1Uvpro596geUNiPIoc
- caFJ73hhwNeTLNS44ny7Jwz8Ensd79Y1NKS/MjfUUns2ff+N70T49k3w9gWXFZfK43Kh rQ== 
+ bh=8f6pvsq5mgKqMiasa0EoWLebvpnYRyyD2wLcv0le69w=;
+ b=mPDP0J1sUbpnyjQCj9OloX6y3q5qJumrATwFbhhlgFqwak7qbA9XerWAu3MixgArAP30
+ qZyUwj+zzUrCCNE+JfmoEb3kasfMPuVq69jKqmCxqzF2NxmreYe+yyyQxPEfFQK3BbVC
+ zeURip5qlxKwt/4mkFVxUZ5lctXiypYQM9y7uRXQ3sPtzbbzZSxEx8nnUAqJ/v+erxKv
+ O9bwFYdKIvFMKcoOuwbiI1wvds8R9sNygg7+6SlQDuthiQWqLsqFtziWwxPm0V3aTOfB
+ Yc4wm+AF9OjUWTEFhRQX9m1yIUfz7WJXMefoss3NXqPfo/GecK/6ZsoPq7ukRGI/hkkG OA== 
 Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by userp2130.oracle.com with ESMTP id 371hhc21m5-1
+ by userp2120.oracle.com with ESMTP id 36yeqn0jsv-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
  for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:03:08 +0000
 Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I14ll135306
- for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:03:08 GMT
+ by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I14lk135306
+ for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:03:07 GMT
 Received: from nam12-mw2-obe.outbound.protection.outlook.com
  (mail-mw2nam12lp2046.outbound.protection.outlook.com [104.47.66.46])
- by aserp3030.oracle.com with ESMTP id 36yynpgn5q-4
+ by aserp3030.oracle.com with ESMTP id 36yynpgn5q-3
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
  for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:03:07 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=E8ICVR9HZejUbd2MXYn3Z/Krwy1Tw1POYieDw/HVfOScSEzEKZdMR5b5uN6kythLK/ZlYUQ0vUtctD2nW/jph+xVGd6IiGu8qLDfEvy4g0cw3XOuZzhCvvoQ3XdZolfd5VxOkMpDKtc8dsgkrihhE02eijVl8bfXyHentAXwDc9hbuUtpI9ZoySC2iqrzt+n/wR+7XLLFU7Ge2dOUhtoOR/FsksIC1gEHQjJyNH8CAb8jobCsAe9BzIl2EOOunk8wxsD3mX2MF6oDexU7DbSf3eKPpQ9uM9qZdlW2uuiGvAb4dOqf+Bv5GfgEQC7GyxBaZuHVax6MiZ3RiRYuBmk3Q==
+ b=c0w/wSwavNxPB96JL1msOTiARbsAxkHbg5GeeS+hIilVkiJ3zk8YWrnWf6CKRp+oosUwlDQNAHW4RtpaDCUbYa2EO/cYAGKiI8CyzGEPtsKniV40wcKU6VyeW81miL4t0cPbBXwEE8RwaP8Xjq7Vsn7EAz+rHgi5QMAwb54F8iS+UKqof2WUrKSux4YYvqQp4NgIF5TO9QRB31okfAU9xl7SQ6UEcSXXh2x8JkXSH08Ue5VI/jjDskrxV5r5Bam5vjgKvJlYMzapxnoexJHd90aWttJ/xIlPEWEbyAJfWPNv3t6+tW77+Ko6QJdgc9DerQmoD/q+A+Lphva+HIYpYA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+CNolqM1Af3R054dTTEf95rasiXh7PigAkuz0E7sYwM=;
- b=XFNzX4PYbd/I0N7k6+L8IrGuddCkZnl0fi4lYRMg90faEA04n02hBHURcITMN9P4eWKRSFptQ7x0wfnJSv0UmuSML9BEyImB6OInL3ZUa/uuXlAeztuv4soCKdb5fFvx8MdxCp1zARrcP5sqlGSrOEKlMHQU/qjnTiDsWfwU1G6OPv26Wdp4G+MpRRmaPRKo57Y/Y+DoLqkwy4pyJUp9XxeRmkACFsSbUcFo39jlMOrITzVxDJeb4GZssazsmohgkI8Xh2UthnNaa20FOZnsycuojmi5raCOJga/2Mw8ZrqTRkxPrHLQAelzfi1+sdiby+YqUQOY3M8mi4E71LGrUw==
+ bh=8f6pvsq5mgKqMiasa0EoWLebvpnYRyyD2wLcv0le69w=;
+ b=YSURKDC2vQcKo9LmtG/rjuwny47bYKbYWraUdcJ2ccogLLo+5OQUQoDUY7Wo7IwWwC7CVh9sfl7i4jkl5huiGQFo8us8Hu1wUOE5Uawmf6Xm9/NfqRphx+WeteHbtmKvZquFTQvDf7XgoCaEOZH+VaJ+Kvwthx3N1z2YVXeVR6r784gsJ0tb1/pf46nox28dg2x9ySjf7+BNs2UQiAu2ZMqVFa+K05WfiuyOorGGynSmWqN06nblNdo7PwxUPyTPWBIkl3DmgYVzzFcy1m8G4u/EQ6ryO6wwus3HwTlpXrr8H3ToQ5MYFcaEFsSDYjEOAbo4qN8VQMEV2d6Lq6U+TA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+CNolqM1Af3R054dTTEf95rasiXh7PigAkuz0E7sYwM=;
- b=J9vAmUL477Wfrd4yU4WmfzyaWfFzfXVpVHguHfj93fw5HrPcWConR6ifvveIHCWTmeUiMJf9ug1dSgVY92kzYafkUwjRTf0qsXsDGSQRYHEiIU/U1pQrMkKNKt0cb3Mrixu+7zZvFJz/XJrpAnbbNzN8scHf3YzpT7Wl4kosDiQ=
+ bh=8f6pvsq5mgKqMiasa0EoWLebvpnYRyyD2wLcv0le69w=;
+ b=GGsC/tPGlfnJhFOa/gzAr9SzvM5Ent4t24kgapVKyIIzYvwfOjtCl7imeHlVTWgJ8vg4N4/2b3aAXbDqQVWJffGHnIaFnkYof+WIqCH+P+lwab/ltWBVVjDkZQBPlVwr3/BSt/W53P+vQ7i0gxI97O4ir2o2Hycuxw14IEcZ/hA=
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=oracle.com;
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
  (2603:10b6:405:2e::38) by BN7PR10MB2723.namprd10.prod.outlook.com
  (2603:10b6:406:c7::26) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3890.19; Tue, 2 Mar
- 2021 18:03:06 +0000
+ 2021 18:03:04 +0000
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5]) by BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5%3]) with mapi id 15.20.3890.028; Tue, 2 Mar 2021
- 18:03:06 +0000
+ 18:03:04 +0000
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 030/117] kern/partition: Check for NULL before
- dereferencing input string
-Date: Tue,  2 Mar 2021 19:00:37 +0100
-Message-Id: <20210302180204.23887-30-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 029/117] zstd: Initialize seq_t structure fully
+Date: Tue,  2 Mar 2021 19:00:36 +0100
+Message-Id: <20210302180204.23887-29-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
 References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
@@ -82,52 +81,52 @@ Received: from tomti.i.net-space.pl (84.10.22.86) by
  AM6PR0502CA0048.eurprd05.prod.outlook.com (2603:10a6:20b:56::25) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3912.17 via Frontend
- Transport; Tue, 2 Mar 2021 18:03:03 +0000
+ Transport; Tue, 2 Mar 2021 18:03:02 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 89250044-3280-493e-e380-08d8dda56cf6
+X-MS-Office365-Filtering-Correlation-Id: b2b458f0-ca71-4f9b-4d5a-08d8dda56c68
 X-MS-TrafficTypeDiagnostic: BN7PR10MB2723:
 X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <BN7PR10MB27239170812E11612441DE9CE3999@BN7PR10MB2723.namprd10.prod.outlook.com>
+X-Microsoft-Antispam-PRVS: <BN7PR10MB272392976E1CC247C596E60FE3999@BN7PR10MB2723.namprd10.prod.outlook.com>
 X-MS-Oob-TLC-OOBClassifiers: OLM:5797;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: m/E1qDAIK6IKNFDTzhXDiWCDhoVb3b8++vCe4k9wHZRl/xBcdIohkqE3wJe9Cl6FeQ1u+gQnWRdxl149Blh0ziGD9eCp1FFDNfLLf5ZM+XO/FK8sP7vLJeWYPwPj0LlftznJZZCD9QM6jsT0iwMKUOEz9Ysn6faxrP8K4hB2Zh0r0MlDA30otmSOwm2AxHSxguG7cGnz1g53hm/7FctiFuLYDJM2vtSe1+E4LsgSMPzgau3tXsCwuujTQxyA0fJ/oWUA1G/ljc2EtikROvxwuEI9/D6HrTGdJiSESPfm9A0l4qQLVuSe8GFgscPdPPuRv5CwZEJJYyDYN+X5TO4ldUBPewtO7rUnCR8CFHAJQRY71BXIrGXFdS/xWL4/EOK3AYB+RDkQ/PLiHVJp2dhzJtmom/7Fq1fYHdFrXKXz7/7sFId2ab9/GV1SH30SNMX2tqo1iK7IaeuZm6gHMLgB4yz6mDJxnu4kiMtvFEzhgy6nc1qXdqmxpTwLPHVwW3o23Bdsrb2At15cpDOPEDe7VA==
+X-Microsoft-Antispam-Message-Info: cRFah/Jpbmdl6wA+B2Co0EaY6qgAd77AdwD9xBh79/r0QpKyVzGTy81QYrj3Vvi4T4AxBnW2oB4wqG6cvtpV+Gd1XuXhgKw6W7Uzxh0NOANvSVtu8sxhy9eWj9/7RC5XdX42Fwu4PvSTfxfHs94mYlb3ABVMcELo9fyDneOifUGdxNukoyIbhIK+47nAWm2WIlA41TXVo48AQia/kHAQqLPXgBit5gdAYDJjKMMRTGe561OsENMPzpGhCNmUN7nzyK6ItbOuv+AaoYRbnU12C4Bqi4te+ISFJgv7KVrFfZAB06iDro2wQLI004eiii4ihNpIN1qaaw1iIdYm/j+pW8Vz4wzDV4l7CbfA6OxNN5KBNvQRvSDkWecnAxxbDKwXG15JhIR5gm7584o2oBmsjQ/fBY5cpuHBN7sfYNPb/IHNeyjlrDqMayJEPECMUidmGJ4uih58cVa6MAX54dp5cY1lv6SaDMIfaLEdKqB8H6dPL0Bd+lv8xd2SFmuIgcdPmYbhhPOzzzL2G8bcvoRnFg==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(396003)(39860400002)(346002)(366004)(136003)(376002)(8936002)(66556008)(316002)(8676002)(66476007)(6506007)(66946007)(478600001)(6486002)(5660300002)(6666004)(86362001)(26005)(44832011)(2616005)(52116002)(186003)(1076003)(6512007)(956004)(2906002)(6916009)(36756003)(83380400001)(16526019);
+ SFS:(396003)(39860400002)(346002)(366004)(136003)(376002)(8936002)(66556008)(19627235002)(316002)(8676002)(66476007)(6506007)(66946007)(478600001)(6486002)(5660300002)(6666004)(86362001)(26005)(44832011)(2616005)(52116002)(186003)(1076003)(6512007)(956004)(2906002)(6916009)(36756003)(83380400001)(16526019);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?6wlPd9VpgjgKuAF/QFQwWNvlrQOPLpDYfpva0TOZVVAUekXKYYGNZwe+/GIg?=
- =?us-ascii?Q?gUjf7E+rnGmZu413cH7FHLetXbnZ5ghKUH1nQfdJS8a+hgRLVSh7N9Z5A/Mw?=
- =?us-ascii?Q?wWv8SfUwko+pownicvoqX5zu0xf6dM//4eKYEPHVmaHqNDFCa6JfDjikgI6t?=
- =?us-ascii?Q?gZs+cNeJ+MuJdl407xtjjyQW4qFuYLdcGWVudE9UzUwUNawTqck2jxGhbwB7?=
- =?us-ascii?Q?nlDHKLNI2c2+F8bEBlOxapVc0r4kThNIoPQ4XcnTFzvB+CfA685dc3ehaqNN?=
- =?us-ascii?Q?Sy2Qnw8Q516KigtyLutSVHoxfGG/pcFEPVPJnpPiErJsopyzW4voizeF4LTB?=
- =?us-ascii?Q?fy2Hj3IKXez9oOMvs6zoX3ic+uK4YV7/rjX8dUHmX4xj6ylRwaQ+Fr+PRX2p?=
- =?us-ascii?Q?/0a8E2rrjCm5f7cslPjONZstBjJEMO2SBO+WZdbL5hTDd7mn14Cy8ZJ+BeIu?=
- =?us-ascii?Q?uONt7tYsHO8h640Qvpu8Uoi+5IADV8qFic0bf0TOQqDFg75NNj2+lc3rZQn5?=
- =?us-ascii?Q?N8/Jur/C11KvrZG/pgndGorjnMPU2QzNo+sfrsUzVHQVp247nZC3F2pP3LC/?=
- =?us-ascii?Q?475Q5PKVx3YDfO8XtFm1RYR5c1yYlyuahfZJr3W+GsNAHCPb5GDAfQa6hwLf?=
- =?us-ascii?Q?NaR7bcGBMokvS0RYp0/strsdC6u0wcYb3J407R0Gy9RhtBun3zv2P/c3DiHq?=
- =?us-ascii?Q?w1O7LuQiJmp18kmt/6gYEa03zj8TP8bdjDyqVw2MDnxObJkqFDiBYcA2c0m0?=
- =?us-ascii?Q?5RHbcVDCJvLTgB9ptW9ekSeXaIp74UJLmjLyIKQULoMM2SiyYP6JFoXmWq4v?=
- =?us-ascii?Q?SfOeh5NiemzMAusdo7YlPQluUAZQVxa0DYQhhz9Yl1uqZbTBEW/f0TfYWT1q?=
- =?us-ascii?Q?kD52rHGKvvk3yIGiRTqcbXkLsG9VK60Zu8nLxScAAtR66n8c0c95CZIONFLL?=
- =?us-ascii?Q?NarjQGBHInYMI59Hu0efwLBZJS7QAA3sONrUMiffIBjRvdv/hDOmCpBzzk73?=
- =?us-ascii?Q?BFghWYcyNDayI/bbKq2wv+2WVRZFI5y/XcOad7lcp2MP7MZf/RKcoR/1rePU?=
- =?us-ascii?Q?rQgSp5C77qvuFzrxD1kWxp3vMKo48wMtQGTR3BIZoACezYgJAxDnUCaOhXBF?=
- =?us-ascii?Q?YhLK58RhP+YjwhJtFsXxvqAtv2x1KIg6K1JtJASKmEavnyP5YjQZe0WozTC9?=
- =?us-ascii?Q?Z8KhLBXj2q4n280v57WlAiPf5LoaT1ZhnFuwVDnheHtBTdkL0RZevXJLKOsi?=
- =?us-ascii?Q?r65kDf06AmvZXGfFvZ3t3lsupedczbQ0t1mXT8ONYFEmubFuQt39O5PU7x5V?=
- =?us-ascii?Q?WcYS5z/MoIcaZPE87MJ7Pwrl?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?O2k8+8OiHBOQLP/fAU+l/AMBeOR5e+jX4cuUvaB8PiPywRrGLef8vkZg5mI9?=
+ =?us-ascii?Q?7dvPHmcX16Aplhoug6PQTlQrbVf3VTi4VEtjGLAggu0dHn0OND2qEcXT/P4b?=
+ =?us-ascii?Q?Wde3+bxz0zTjRmTtImir7L0QlfQiy7T74PPK2P8FBPSLTjmFqwMRlFcua6Np?=
+ =?us-ascii?Q?3fF7tNLohBejmcQvzrAHYviXZ0Cn3hPcpbgBeqjltBZWp18OGk3GRgtdbsVe?=
+ =?us-ascii?Q?ch1i4rmKZ12B16szik7cAvTBYOq7J79S1sCHIxSbf8kOG96AgAzQ9sG8sNpV?=
+ =?us-ascii?Q?hckshPLEMnxmNPxgr09oruZy/F+2jk9qZiyaTScj5xTL1qGyvgR3ERcPkYiR?=
+ =?us-ascii?Q?m4GQU651WhureV1eczOpwMm0vKCpNWFX9/pAJmPtfF0yFseJT4alUAbTFe/9?=
+ =?us-ascii?Q?w40g/HbOqavxLx4AmcVvsz+VmD2aVyA2VYm5n6YmqiUadfwYhyv0s/uafkv0?=
+ =?us-ascii?Q?oSLqs7a2YOIwjz72fPP7mVw93V9sqJFV8wh+SJhJF231LICWssB17/FgvF4y?=
+ =?us-ascii?Q?JnX06nrgv5F1bochrDUNNpAl4e5OYgO7EIzb+juvWZ1vJKJR7dA7mkngxM0Y?=
+ =?us-ascii?Q?4P5HdAHikMMwV+QLik1iMunstjitc0A1kGKqSTFDXMJ1RpHI5znIR83Lyq9E?=
+ =?us-ascii?Q?e2Q14uI5yuXoAU7IVap+fMnWSwBdWvNCEKWNmiNK+nSPavgu/QD8kiAsa/Tv?=
+ =?us-ascii?Q?seK9Wx07mgILoJj/O3lT/sLazyOvhjSJUmqrKMp84Mdgg9yTPzrtJkSPD7q5?=
+ =?us-ascii?Q?U+Pl/7P3bTpOqFE6rL4HvmWAP1xbmi8i58CK80msd0yscDevmg2NnuMaHo4E?=
+ =?us-ascii?Q?62+ByZpds+n46RIxl8d11buDsD9w2LJDaciOicFjjYJqWGRGUNnhNKtmFKMH?=
+ =?us-ascii?Q?rDFw/jMbpYs9M8EVS0wBXh+iWkvbTlAmSGIxyHQZ1iI6cs/5HH4xdR3QGU/o?=
+ =?us-ascii?Q?HKGywrKAXyrslhT2bhhbMm4+G/97KxVQBkw+M+34aj+uqNT41JrIxTuBeTxE?=
+ =?us-ascii?Q?OiR7NMAl/4tOtiLDgQVjWbXIrsObD+1Qwxt7jicjZmmZ78gOB4HGjM7GMuiG?=
+ =?us-ascii?Q?ghYo5dfPSMG076c/8bhfJrbabsvJPgS6b6bnVvX2KgiOfIjEZu7ywMbaWbnC?=
+ =?us-ascii?Q?U4hS0kZKaV3SuxP1K37gEanO3dDWjvZjYUCziNU4p1SEJD2so1msoWziXDRS?=
+ =?us-ascii?Q?0yseHCyanvdKxHxwDTmJehrC5Oru3h6CHYn+vHinMtoAeG83UDtmtE07r2Lw?=
+ =?us-ascii?Q?7EnWCyyQH+NZDPOgeXk54BdbAa8vV3C1diliaPIvndodvldzSguSFkYagbAB?=
+ =?us-ascii?Q?OsewkczgZjaGkJmM3ac8G+iH?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89250044-3280-493e-e380-08d8dda56cf6
+X-MS-Exchange-CrossTenant-Network-Message-Id: b2b458f0-ca71-4f9b-4d5a-08d8dda56c68
 X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:03:04.2525 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:03:03.3181 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gf0dMljeF+gTG2m01AfhkI126mc0yZG3IN1sv9hI+W7ex7SWEC0FRURzIsbuAE6o/V817uoGh/83xqChGfhDCw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: lrvDJ7g0fam14ZzTZMx+oBdw34OibC4+0lP5woHbWa6YGxN5nqLDJ0W5TSCDy9diHAjCM8fhD0gzgs7s8d7YyQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PR10MB2723
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
@@ -138,14 +137,14 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
  definitions=main-2103020140
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 clxscore=1015
- malwarescore=0
- mlxlogscore=999 spamscore=0 phishscore=0 lowpriorityscore=0
- impostorscore=0 mlxscore=0 suspectscore=0 bulkscore=0 adultscore=0
- priorityscore=1501 classifier=spam adjust=0 reason=mlx scancount=1
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+ lowpriorityscore=0 clxscore=1015
+ priorityscore=1501 mlxlogscore=999 suspectscore=0 malwarescore=0
+ impostorscore=0 bulkscore=0 adultscore=0 mlxscore=0 phishscore=0
+ spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
  engine=8.12.0-2009150000 definitions=main-2103020140
-Received-SPF: pass client-ip=156.151.31.86;
- envelope-from=daniel.kiper@oracle.com; helo=userp2130.oracle.com
+Received-SPF: pass client-ip=156.151.31.85;
+ envelope-from=daniel.kiper@oracle.com; helo=userp2120.oracle.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -165,44 +164,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Mar 2021 18:03:14 -0000
+X-List-Received-Date: Tue, 02 Mar 2021 18:03:13 -0000
 
 From: Darren Kenny <darren.kenny@oracle.com>
 
-There is the possibility that the value of str comes from an external
-source and continuing to use it before ever checking its validity is
-wrong. So, needs fixing.
+While many compilers will initialize this to zero, not all will, so it
+is better to be sure that fields not being explicitly set are at known
+values, and there is code that checks this fields value elsewhere in the
+code.
 
-Additionally, drop unneeded part initialization.
-
-Fixes: CID 292444
+Fixes: CID 292440
 
 Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/kern/partition.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ grub-core/lib/zstd/zstd_decompress.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/kern/partition.c b/grub-core/kern/partition.c
-index 2c401b866..3068c4dca 100644
---- a/grub-core/kern/partition.c
-+++ b/grub-core/kern/partition.c
-@@ -109,11 +109,14 @@ grub_partition_map_probe (const grub_partition_map_t partmap,
- grub_partition_t
- grub_partition_probe (struct grub_disk *disk, const char *str)
+diff --git a/grub-core/lib/zstd/zstd_decompress.c b/grub-core/lib/zstd/zstd_decompress.c
+index 711b5b6d7..e4b5670c2 100644
+--- a/grub-core/lib/zstd/zstd_decompress.c
++++ b/grub-core/lib/zstd/zstd_decompress.c
+@@ -1325,7 +1325,7 @@ typedef enum { ZSTD_lo_isRegularOffset, ZSTD_lo_isLongOffset=1 } ZSTD_longOffset
+ FORCE_INLINE_TEMPLATE seq_t
+ ZSTD_decodeSequence(seqState_t* seqState, const ZSTD_longOffset_e longOffsets)
  {
--  grub_partition_t part = 0;
-+  grub_partition_t part;
-   grub_partition_t curpart = 0;
-   grub_partition_t tail;
-   const char *ptr;
- 
-+  if (str == NULL)
-+    return 0;
-+
-   part = tail = disk->partition;
- 
-   for (ptr = str; *ptr;)
+-    seq_t seq;
++    seq_t seq = {0};
+     U32 const llBits = seqState->stateLL.table[seqState->stateLL.state].nbAdditionalBits;
+     U32 const mlBits = seqState->stateML.table[seqState->stateML.state].nbAdditionalBits;
+     U32 const ofBits = seqState->stateOffb.table[seqState->stateOffb.state].nbAdditionalBits;
 -- 
 2.11.0
 
