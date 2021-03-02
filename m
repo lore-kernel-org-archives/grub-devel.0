@@ -1,72 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lH9Lq-00017g-Ib
-	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:30 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60690)
+	id 1lH9Lu-0001Hr-5W
+	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:34 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60742)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9Lp-00014E-FF
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:29 -0500
-Received: from userp2130.oracle.com ([156.151.31.86]:54682)
+ id 1lH9Lr-0001BI-Mt
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:31 -0500
+Received: from aserp2130.oracle.com ([141.146.126.79]:52684)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9Ln-0008Fl-DC
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:29 -0500
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122HxaZm180629
+ id 1lH9Ln-0008Fq-RJ
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:31 -0500
+Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
+ by aserp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122Hx8e6041314
  for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:02:26 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : subject :
  date : message-id : in-reply-to : references : content-type :
  mime-version; s=corp-2020-01-29;
- bh=eLeRqLj3iPfGEbXTKpQM+FOxQXD6j3W00YbOSoYwx4s=;
- b=ifQBGrpCo2qoLzPTU62p4cPFHR9md4AGHUf6M5hjBeXYGVTOU2KVIzEUd6wPpt9ygOiV
- SxAS+YdF8SBwLIw2i4W/4xhtnzNio65KVrBcBZeV9oqdWlPJuWf1Zkd/Z/p0gVczue/D
- IlmWpdRR8GSGJIFvi3epryAn3HkC/KLXmoV7YSdNPQXN306R37N0r/D2DGtk8pyr1hh9
- tl7AJuKN5xLqELYrfJxsqAoq2czQyqYtlXfb4RAxTylCRpg+S6xD0u7C0zfr3HhCIGT6
- MFG+ukvwBGCyzD1v2Fb46aKM/80lSku4KUxI5nNXxhDWZqcUzgpvr2CsvVzyHjC6KmDg lg== 
+ bh=S81N90OiQoNQ/4sXNOwd+Do/X5NIouefQ2suc0px3KI=;
+ b=x0BkESYKorHm2BTJ+6Ybhxx+Z+MPfG/29X2ufF9ezonEMWy/0GWCS69t++nD68DiJAvL
+ ur+PCBo5iZWMORU+tES0LYlc2NYpa1WwwXDKird/TjCGFo/TKMBBcFkw01tNvOkDZsWd
+ aGXQ7xbAfxc3CZ1Qg7VAsv/fx2crjO9XS9sBg029deTKHGlUJGtMQhm/CTrUTRadhPeE
+ +Ydm+FmK6iX5OchigNVgAuQSIld4t/UxwJuGtAQEDdq0yUciVMgVIdes7qxcNh5FRhXp
+ xagg5vzrz9/V4Ks/FUBOcOQY2iajIo0+vioqYffLszjcov0qwFqrvqBdyDzaSYLgdZlU og== 
 Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by userp2130.oracle.com with ESMTP id 371hhc21hc-1
+ by aserp2130.oracle.com with ESMTP id 36ybkb8qts-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:02:25 +0000
+ for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:02:26 +0000
 Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I14lK135306
+ by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I14lL135306
  for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:02:25 GMT
 Received: from nam02-cy1-obe.outbound.protection.outlook.com
  (mail-cys01nam02lp2053.outbound.protection.outlook.com [104.47.37.53])
- by aserp3030.oracle.com with ESMTP id 36yynpgmd4-1
+ by aserp3030.oracle.com with ESMTP id 36yynpgmd4-2
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:02:24 +0000
+ for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:02:25 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=iO01n+dybOs+Pz7jsgcJ+N4yLfqLcwNOpQWGhdxxD5gKnDqhfed9TqwYitCOShRzJE8hE90SC6/eYyMI7zdsV48+R+UchgTk8SV8ywEjheaxnIwO/beNi8U+4lS26I1dw6hdWnx0nyVChsdxv5RIG0nJPTT0bT6Eh998FY7Ws1rwOE/kxnamXTkUAFkAmJiOcgpTIP8uBmbExLKPeNbnMFbDqQMnJ6YZ+2/J8dBPJLB61HyIf7pGiweLI7JGnba/9ZNoGILE5xe2/uvZIq7MPRd+iWwTYYQCusKqU0xw1xgoCMH+bZ0PnMnCAlq3gi1x1w+pgNHBoOHrBqSjX9jqmw==
+ b=CrkIXhT+nDIxPMM2qO+qM6AMitAru5fDldsjW2vRfMIuPOooVnAp5U3Of7kckCdwvqqHsuUwucVilWr13ySFsQSoDxiWxRuNXkzSLcc41HwepYOuu8V5JOsiqjGansiVAq+vDVDuppNnraHiNxTjXIphz6LFGD5BFA6mxr3eSOq3Eozn4FEqGQCOrRACfyiyqW0yzb0a06w7SpZ5ixEJ64H60r5Sgkgq1jOiYkV858raS5mUOS8UekcF6q9oP60fZ28V8uIBk/pR8hCiWSmAlu5b+sCr/unpI44tt20KMD4Z925jyYsmECg/DnEG5CtOIXpJutdO2/Qe3DxaM42gcw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eLeRqLj3iPfGEbXTKpQM+FOxQXD6j3W00YbOSoYwx4s=;
- b=avpn7YfXvQLG9TFNl3QE9gBnmSdmyNf0E4id0FEv5WrJAGFwuOjj3f7RtBmpLZhWr+Rp3/DouPk1Xoa4YA+42KjEDb2Gtd9ZGWZG8Oj1aD6Y0g4sxuaXBi0sLrVqJUF7EKlxm+R8pHGNqNijNnnDmjUIcVgyE1LgiYzIjMs732JzxUE0Qhxjd4PZuTwJHNGbLsO3oqP8v9qih5KFa++3TWojxcWIAGIotIPf9IiOBeguLxd/gN1Eh6MLA7o6svAuJPgSIu+gl0CkO6nerWVD5wEm1sSFLzsUnw1QWZ9EznjvP2xeZ0L9ZVKjC+dF1qV1vQlHZ+7sguqfdIrum6zBWQ==
+ bh=S81N90OiQoNQ/4sXNOwd+Do/X5NIouefQ2suc0px3KI=;
+ b=BnmgArHeks9lC7bNTmFobi31f0/hcgFiq9enw0WYpyMQm+wG2fxJnKxmYa8EvDas+4xYj72zlh7ekemzXIKOeE4W6Xdr39x0x+Wx4aklg68uMB5xoSmCPQUFZpqgCwJggAQYj+evlSLf51b06OCuyt4MgjJhdlQAqXgxKdy6SqfWPalj9AjRhthdlNvszMxHqFaFUQd+xlk51va/+vTvufRG5hQFgcdKdkwuGn+q1/WBGAJvHBV49W7CANY5myBZNDfmM8cCCV4pzOYojHmKuMlM5cBMBGn7AHEAI918vfswL6F3CPVv5aZBbJ7yEidl3w0X3m6oHgCloq5oOeMbwg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eLeRqLj3iPfGEbXTKpQM+FOxQXD6j3W00YbOSoYwx4s=;
- b=j1C2Zp4qrlDQU86zQoHhh8jYng/I68s0nAuLtOFclayBPjsmPioje+WLgxoqqbCh21ALw30T/IHYVTZ3IZ2pgl2odQcyeOVzh2fThuO9Fscruf8u9YTVVmdOGmrzQ32f7w1ngNV8XPcSGBelBR0FygLayiqVtwRjSVmZEm8TPSE=
+ bh=S81N90OiQoNQ/4sXNOwd+Do/X5NIouefQ2suc0px3KI=;
+ b=zx5j6lXeLpxEgGfwcqn4Y9IgQ19IR1LTZHzAjLbOrsrD+Oo7rOpy+jp/ryww2DDxYmGObODiPIyOu2szBcG6LNiwzuJRnSi26o6eXR2BYjS19HOJvPlAnO9PzOBiv1+nG9sVSjf2frCNPp4GvLX59opQqbAV18VM/loNhZTtnUk=
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=oracle.com;
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
  (2603:10b6:405:2e::38) by BN6PR1001MB2387.namprd10.prod.outlook.com
  (2603:10b6:405:31::30) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3890.19; Tue, 2 Mar
- 2021 18:02:21 +0000
+ 2021 18:02:23 +0000
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5]) by BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5%3]) with mapi id 15.20.3890.028; Tue, 2 Mar 2021
- 18:02:21 +0000
+ 18:02:23 +0000
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 001/117] verifiers: Move verifiers API to kernel image
-Date: Tue,  2 Mar 2021 19:00:08 +0100
-Message-Id: <20210302180204.23887-1-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 002/117] efi: Move the shim_lock verifier to the GRUB
+ core
+Date: Tue,  2 Mar 2021 19:00:09 +0100
+Message-Id: <20210302180204.23887-2-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
 References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
@@ -81,52 +82,53 @@ Received: from tomti.i.net-space.pl (84.10.22.86) by
  AM6PR0502CA0048.eurprd05.prod.outlook.com (2603:10a6:20b:56::25) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3912.17 via Frontend
- Transport; Tue, 2 Mar 2021 18:02:21 +0000
+ Transport; Tue, 2 Mar 2021 18:02:22 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: dbbe9393-28f9-4a9b-c01f-08d8dda5539d
+X-MS-Office365-Filtering-Correlation-Id: 72978e6c-bf33-46c9-da10-08d8dda55451
 X-MS-TrafficTypeDiagnostic: BN6PR1001MB2387:
+X-MS-Exchange-MinimumUrlDomainAge: gnu.org#9230
 X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <BN6PR1001MB23877BE38C7B45C3087D1A6DE3999@BN6PR1001MB2387.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:5797;
+X-Microsoft-Antispam-PRVS: <BN6PR1001MB2387FF8C3B5985B3826ECA9AE3999@BN6PR1001MB2387.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:4502;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: ktRffUEdyxsTqm4NhOt8RED528W5x/Jmxyurad3PRMJUxl5pcp2KHlnqFv2CAjxj3czDfBTEaAXs+tGYurkof3loxBuoKISqwNDihHppSGz4ZgZrFjcaj+pFh5anqI5Bg3D7PuQdpxYgXVGS+vCUqTx4w9WYg2gEvYPJoX26wcUStwCIqzqgjMSd0U1UOkBrbOalb1tqDKacouH26vAaU1mM0wXAF6v6Ooikf/gmhezaNLJjXpz6G4OsFOsZ+rPliadDby6Xebz81TFRElMK/TWfYQQ9PYulbB6dulGtk0tRIyzsfdON9hgGxOYqiyK4pk5f6RuBJb1cT6Keaaz/Rty7/M8VLtE9OY+6KcTQrdm8L3Cyta3qic+YEvGPb0yIq+Krv+6bnT+F6E5ypFw40gt5EQZgLoHG3NcHihQRmPvukyDpH0Aynuo4lCxeurvvIUjTr/hIj6i1lcXnHqZ6Eyv/OBFcPQmKmhlokr2+leFe5kvj2gv6tBCeKgCNCC6EHo9f98LmX29hk8fkBFRM9g==
+X-Microsoft-Antispam-Message-Info: ufQd30Ta/RLV4BCpxRAhxpjen5l9/KxWj/1jPKfAp289U88zLVk6N6ahS4Tf0fZcJBJrzEetBIzu5Ls2ipP6L5su04BJER7dboJhNJlNG5usVmK2va40vysPmK/QepYEo0A/S2HZ/D9kzTa2+GaLPRmal4QGUcBlPBUkbBiMsujbD7tHEnPMXXE8AbraFprjGS20S+YQncFaXu6nS8wxJOIaqmwOZIyBfTXoyff9otLZjxrP3dZNqJ4PhZGY4piTs/Uq+reAZU9YxwstHL100ZpUDdQf4tzu/4tm3DnlEihgNk5ew97zaUl7zzsvGhsTtm7xlRLOJKuYvCd+idU2S/At4dLU6BIF+yBXR38laULG9THhGZlUnsSnvJ8IkPEjMx9OuGxA4hI7O/Qc0bc9IzBmmE5nZzBE3sXQo85jsVQmDJrqVz0+KtTp5SWrw8inns2TvVALI5qU6+Y+a5x0qLVs7VJSfMnoZ/AsUmCCCieNH9Ac+tQnNY5FgW4RB0rx21QxwbkfHoZEab3JCZE0eVUW3HLQJDjerBT7gXDeyxRs8LlSWvg+qWudz80HSUmfVMHxLxOUT+hkR0kKEdBdLje1+Qw6YyN+wad2gWkeAwrOqcEuftdd4XLQlcpFhya7HG+zrF6sQEYgMG/dS8lwMw==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(396003)(376002)(39860400002)(136003)(346002)(66946007)(83380400001)(478600001)(6512007)(44832011)(66556008)(66476007)(8936002)(16526019)(6666004)(8676002)(2616005)(86362001)(316002)(26005)(186003)(956004)(6506007)(6916009)(6486002)(52116002)(5660300002)(36756003)(2906002)(15650500001)(1076003);
+ SFS:(366004)(396003)(376002)(39860400002)(136003)(346002)(66946007)(83380400001)(478600001)(6512007)(44832011)(66556008)(66476007)(8936002)(16526019)(6666004)(8676002)(2616005)(86362001)(316002)(26005)(186003)(956004)(30864003)(6506007)(6916009)(6486002)(52116002)(5660300002)(36756003)(2906002)(15650500001)(1076003)(2004002);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?e56/jDCMU05ZQPK0Aj/9JHUxjUf03EUm/43eg8ciB8uoZXUg/cOjBcA2aR1D?=
- =?us-ascii?Q?ZMtSpcWwUv26sXyZb8aL7l/CCR/fzndfDrg3KZrNIb8O/RTBYqG3fXbCmS9/?=
- =?us-ascii?Q?Z8JiboMVpspYsi+l2PgFEvv2vA3Ty4CvpJ12MEmL1WRoPzcR2c+gsNxNqv1h?=
- =?us-ascii?Q?8Xz93dlc/9NYDAdOCF8v0+5q572jKPS8kktit+TK5lR3VZoU85NYmFzgUsq7?=
- =?us-ascii?Q?vEverAvaeJMEdu0LR3L7UXJXgon0I7HYXGNO2h0Qw3dvgJY13sJBblwEpwGU?=
- =?us-ascii?Q?qCRIE7Uawd6ustzz0OpN7zuQm/BMxCtKrFBacQpSb19MaN6EU0vEB9D+7kzN?=
- =?us-ascii?Q?FhAkiaFCSKnmB1vic0/n4iIMeX8Splq71Sp80jQIj6vtSUHF3T/99EuZYzgV?=
- =?us-ascii?Q?SPjeOYQySBq2KZ4tTkaV5ftafEtXubyh9P4GeSKXCCG5uBhjkifLnk3iTFwz?=
- =?us-ascii?Q?ih271onMseeNvs0rhFj0u4NFJq2zDh50wkzPVNgw6UmBnBwLNHPgZqmUy9bj?=
- =?us-ascii?Q?wlgxPZv21smdH412/ZPqbltua0qQs66vLdz8iduYta4+YPrIZ86fT6evaVZm?=
- =?us-ascii?Q?YvzCNfSkT0RkSvpCILE2D/orsAIL4PHB+k8StBG7WC1jMLFQFq9Y/ZkLctSX?=
- =?us-ascii?Q?47oVrZAoE9kRPKqGa7g1TzzzPgt8kAOFiQ0Naeap3TvOZ0kfG+Txpj+fICPs?=
- =?us-ascii?Q?PErchVCWrBNd8z8w9UEiOdRpRujBg/mHSmS9mAIScGNnYU0ptIReeMVGs+YQ?=
- =?us-ascii?Q?DthR2zmjimmk82rg1AuAIABhuIlAZ2rOk85mC581iKhwVAe68dtPfIvReFsJ?=
- =?us-ascii?Q?xHvqh5o5MbqLSfkfOOUZMr4hbhIv4H74hrS38iK16a6eQvYqQ32V3MzS6kFq?=
- =?us-ascii?Q?jG7vK8csqitUF25e0VzVX2cBSa6TBWb/IF7u2d8wzNrrHGykPdbiWiMxFMhj?=
- =?us-ascii?Q?I3c5W+NISgAGlEwpVWPbUeJP5bgRAdrkRQhImcWC5pIYCgMIuAABlPNni5/e?=
- =?us-ascii?Q?14TiKq3jOmOxOGYX4mO6GKpUZKD3EPb6rM05Mw3clnALIzx8p2V4iY2Z1S1B?=
- =?us-ascii?Q?cGN0CEywDG1wjcYjQMmrDG13SM3impd1Ackpv2pVDc4zLySmnF6xkd9Gyw9o?=
- =?us-ascii?Q?wT6vbwYXoCW/TATkRSRFE7XpuWFbpy7FVNP2/8VBD5bKB6vj2AuYlomSsuem?=
- =?us-ascii?Q?vcsDxsKkEnLjR/2QUCbvh+7utT3I/p+MZZQf+fLxf3UXj4Hz6D5XSeJQsxDU?=
- =?us-ascii?Q?R19aOiK7Ti5ISKFscZRjecvsbmzsKhaFU0oaGJk1osboYOW0NX2VIIFGcV9v?=
- =?us-ascii?Q?gXo4Nv6Mj/HydHgnO74nUTTS?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?t0hlA72UNkx+LNiCwL/43zLQVzkFI8k7U4YLILKmInJsVNcP/inEqfBGeBja?=
+ =?us-ascii?Q?PR6BpQDIha0RoN//+pj+ZThW47+RREjlQxE0DTo2LXlOUBoNkI1IEGCdKqOe?=
+ =?us-ascii?Q?pGFrXM1+NZx6AOJUQ1C+O0CC9RIiBeQVtCMDIzlts0zWYvxrVZu2Giqf/emT?=
+ =?us-ascii?Q?hMmk9wza4paCp6tBA0LN3U3XcEvbUt+T0R2p+crmWTeNe8n5BdZqPH1PyYt4?=
+ =?us-ascii?Q?QWTTaODwU8f1fEdm+Fo3CaeofCaDovBXWBqqmqGdIZdE29/j0DZ/QL1W78tm?=
+ =?us-ascii?Q?3bZ1wJTDfV7IulY7XBoZmm1tTaZo7oN03SfVL6C5ECLp4ehBRf6lEgkAddfj?=
+ =?us-ascii?Q?hg5emOfklBuIqVm4vNoLFEA3xle1fAxLm6LhiNBYMGB99NMj18YtVOqvdVo8?=
+ =?us-ascii?Q?7XBP5BnsjQFbalezPETKKXgbBOiM2/jiPzbMHKwkVwew+4/PEb6S+hsUnlBH?=
+ =?us-ascii?Q?p46qb6iwL9niA79mPzMZpOb+xf4Sry8HvtP7DrfWA7vqjHMpX1Yv57TYUt66?=
+ =?us-ascii?Q?+GHq5DQ0qD6Gj3kPVx+gPfPKXSGQpgt/aetZZyDuHsYX7ibfXNP2Js8s1vAH?=
+ =?us-ascii?Q?sVak7XLwC3lLp+HGB1d1LUqrxY9mkzERuvOZKQhZDJWRNzXtj0lBwCWpPcW1?=
+ =?us-ascii?Q?uDRPbL7WoPw8LxBVKL1fI/36LMFPNzLq7m4Qw5Lextgv5/g19Jd54kK2e6GU?=
+ =?us-ascii?Q?uicQfTVyISb/kuUWGFsaajRFGxcinrtgJR/D7KFF9nS3w3jiXbKn5zxPv5m4?=
+ =?us-ascii?Q?Aa33jTR0G5wdqxBvQ1qH7AbyGGtCfhEic1ncIucXzKEn4rvwCMXAbcxomGmF?=
+ =?us-ascii?Q?7GgPrArsbogw+OpR3vmXog4e8QXOGL5UNQcQQIR0UD+AF2x5LRGsUVcH/q8W?=
+ =?us-ascii?Q?Hq2OB93t42FYSaq6/FYnkKgN36SCRK4mfrmOzeIgzD6SefzASnlZBjOa+TkC?=
+ =?us-ascii?Q?qdJJFbL3FWyB9OUZIU+B/A6ZZFxq4nYoUjJyrnF9XsO9u70SB5c5eDHikpTL?=
+ =?us-ascii?Q?6SebtWsHiQDWf6UrmaxRel6BMDY+xLtmc4dBggjkmMimdQGAAwGmbH+vuZYj?=
+ =?us-ascii?Q?5mcWhi0nymNpLP+727KZ5l2kvz6bm61vtufOXTtWd2t0d+cifhmzNAyXvdKx?=
+ =?us-ascii?Q?ThcIcnNLgMPeR/2vpXLEngtaz/ph5xcrl5oxB0dQ189Kf1qTgc6GIb44O92G?=
+ =?us-ascii?Q?yrtltE58OJUsDOCo7jLd1V1cRAtsZP1ieI1usvJJjXMbrA4uGf3KRvm/P2CT?=
+ =?us-ascii?Q?k18EVV5wJdto72yh2B/0ArtO49tSHM1i1LasRPpESge6LkrhutOqxHa4NBHw?=
+ =?us-ascii?Q?WvTfvd8kbsSWxAvfKqF55+ds?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: dbbe9393-28f9-4a9b-c01f-08d8dda5539d
+X-MS-Exchange-CrossTenant-Network-Message-Id: 72978e6c-bf33-46c9-da10-08d8dda55451
 X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:02:21.6643 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:02:23.2524 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 32+3m7u4I3CLRq7EIKMs19YvMqEFYcFWaq0ozdxjpKqx3sQwUT4T5+2BtkyBdGhC/vvyuuGZtXJv6l++k1e2kA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: sgzGDEWe/2ve4EozM7NlV0dgfG8ovn/VPnyLSGbo15VHAwDI/CBLjLgTYYdUlk2Q4xWzMooCXqc2g8JfUVP8dQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN6PR1001MB2387
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
@@ -137,14 +139,14 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
  definitions=main-2103020140
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 clxscore=1015
- malwarescore=0
- mlxlogscore=999 spamscore=0 phishscore=0 lowpriorityscore=0
- impostorscore=0 mlxscore=0 suspectscore=0 bulkscore=0 adultscore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ impostorscore=0
+ suspectscore=0 phishscore=0 bulkscore=0 mlxscore=0 lowpriorityscore=0
+ clxscore=1015 mlxlogscore=999 adultscore=0 malwarescore=0
  priorityscore=1501 classifier=spam adjust=0 reason=mlx scancount=1
  engine=8.12.0-2009150000 definitions=main-2103020140
-Received-SPF: pass client-ip=156.151.31.86;
- envelope-from=daniel.kiper@oracle.com; helo=userp2130.oracle.com
+Received-SPF: pass client-ip=141.146.126.79;
+ envelope-from=daniel.kiper@oracle.com; helo=aserp2130.oracle.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -164,131 +166,370 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Mar 2021 18:02:29 -0000
+X-List-Received-Date: Tue, 02 Mar 2021 18:02:32 -0000
 
 From: Marco A Benatto <mbenatto@redhat.com>
 
-Move verifiers API from a module to the kernel image, so it can be
-used there as well. There are no functional changes in this patch.
+Move the shim_lock verifier from its own module into the core image. The
+Secure Boot lockdown mechanism has the intent to prevent the load of any
+unsigned code or binary when Secure Boot is enabled.
+
+The reason is that GRUB must be able to prevent executing untrusted code
+if UEFI Secure Boot is enabled, without depending on external modules.
 
 Signed-off-by: Marco A Benatto <mbenatto@redhat.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/Makefile.am                    | 1 +
- grub-core/Makefile.core.def              | 6 +-----
- grub-core/kern/main.c                    | 4 ++++
- grub-core/{commands => kern}/verifiers.c | 8 ++------
- include/grub/verify.h                    | 9 ++++++---
- 5 files changed, 14 insertions(+), 14 deletions(-)
- rename grub-core/{commands => kern}/verifiers.c (97%)
+ docs/grub.texi                     |   9 +--
+ grub-core/Makefile.core.def        |   6 --
+ grub-core/commands/efi/shim_lock.c | 133 -------------------------------------
+ grub-core/kern/efi/init.c          |   4 ++
+ grub-core/kern/efi/sb.c            | 105 +++++++++++++++++++++++++++++
+ include/grub/efi/sb.h              |   3 +
+ 6 files changed, 117 insertions(+), 143 deletions(-)
+ delete mode 100644 grub-core/commands/efi/shim_lock.c
 
-diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index c6ba5b2d7..cc6fc7dfa 100644
---- a/grub-core/Makefile.am
-+++ b/grub-core/Makefile.am
-@@ -91,6 +91,7 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/parser.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/partition.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/term.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/time.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/verify.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/mm_private.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/net.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/memory.h
+diff --git a/docs/grub.texi b/docs/grub.texi
+index eeac9b2ce..e3de2a4dc 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -5910,15 +5910,16 @@ secure boot chain.
+ @section UEFI secure boot and shim support
+ 
+ The GRUB, except the @command{chainloader} command, works with the UEFI secure
+-boot and the shim. This functionality is provided by the shim_lock module. It
+-is recommend to build in this and other required modules into the @file{core.img}.
++boot and the shim. This functionality is provided by the shim_lock verifier. It
++is built into the @file{core.img} and is registered if the UEFI secure boot is
++enabled.
++
+ All modules not stored in the @file{core.img} and the ACPI tables for the
+ @command{acpi} command have to be signed, e.g. using PGP. Additionally, the
+ @command{iorw}, the @command{memrw} and the @command{wrmsr} commands are
+ prohibited if the UEFI secure boot is enabled. This is done due to
+ security reasons. All above mentioned requirements are enforced by the
+-shim_lock module. And itself it is a persistent module which means that
+-it cannot be unloaded if it was loaded into the memory.
++shim_lock verifier logic.
+ 
+ @node Measured Boot
+ @section Measuring boot components
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 68b9e9f68..0cecc3875 100644
+index 0cecc3875..2b98fe1fc 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -140,6 +140,7 @@ kernel = {
-   common = kern/rescue_parser.c;
-   common = kern/rescue_reader.c;
-   common = kern/term.c;
-+  common = kern/verifiers.c;
- 
-   noemu = kern/compiler-rt.c;
-   noemu = kern/mm.c;
-@@ -944,11 +945,6 @@ module = {
+@@ -945,12 +945,6 @@ module = {
  };
  
  module = {
--  name = verifiers;
--  common = commands/verifiers.c;
+-  name = shim_lock;
+-  common = commands/efi/shim_lock.c;
+-  enable = efi;
 -};
 -
 -module = {
-   name = shim_lock;
-   common = commands/efi/shim_lock.c;
-   enable = efi;
-diff --git a/grub-core/kern/main.c b/grub-core/kern/main.c
-index 9cad0c448..73967e2f5 100644
---- a/grub-core/kern/main.c
-+++ b/grub-core/kern/main.c
-@@ -29,6 +29,7 @@
- #include <grub/command.h>
- #include <grub/reader.h>
- #include <grub/parser.h>
-+#include <grub/verify.h>
- 
- #ifdef GRUB_MACHINE_PCBIOS
- #include <grub/machine/memory.h>
-@@ -274,6 +275,9 @@ grub_main (void)
-   grub_printf ("Welcome to GRUB!\n\n");
-   grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
- 
-+  /* Init verifiers API. */
-+  grub_verifiers_init ();
-+
-   grub_load_config ();
- 
-   grub_boot_time ("Before loading embedded modules.");
-diff --git a/grub-core/commands/verifiers.c b/grub-core/kern/verifiers.c
-similarity index 97%
-rename from grub-core/commands/verifiers.c
-rename to grub-core/kern/verifiers.c
-index aae4d84bb..75d7994cf 100644
---- a/grub-core/commands/verifiers.c
-+++ b/grub-core/kern/verifiers.c
-@@ -221,12 +221,8 @@ grub_verify_string (char *str, enum grub_verify_string_type type)
-   return GRUB_ERR_NONE;
- }
- 
--GRUB_MOD_INIT(verifiers)
-+void
-+grub_verifiers_init (void)
- {
-   grub_file_filter_register (GRUB_FILE_FILTER_VERIFY, grub_verifiers_open);
- }
+   name = hdparm;
+   common = commands/hdparm.c;
+   enable = pci;
+diff --git a/grub-core/commands/efi/shim_lock.c b/grub-core/commands/efi/shim_lock.c
+deleted file mode 100644
+index f7f3109d6..000000000
+--- a/grub-core/commands/efi/shim_lock.c
++++ /dev/null
+@@ -1,133 +0,0 @@
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2017  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- *
+- *  EFI shim lock verifier.
+- */
 -
--GRUB_MOD_FINI(verifiers)
+-#include <grub/dl.h>
+-#include <grub/efi/efi.h>
+-#include <grub/efi/sb.h>
+-#include <grub/err.h>
+-#include <grub/file.h>
+-#include <grub/misc.h>
+-#include <grub/verify.h>
+-
+-GRUB_MOD_LICENSE ("GPLv3+");
+-
+-static grub_efi_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
+-
+-/* List of modules which cannot be loaded if UEFI secure boot mode is enabled. */
+-static const char * const disabled_mods[] = {"iorw", "memrw", "wrmsr", NULL};
+-
+-static grub_err_t
+-shim_lock_init (grub_file_t io, enum grub_file_type type,
+-		void **context __attribute__ ((unused)),
+-		enum grub_verify_flags *flags)
 -{
--  grub_file_filter_unregister (GRUB_FILE_FILTER_VERIFY);
+-  const char *b, *e;
+-  int i;
+-
+-  *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
+-
+-  switch (type & GRUB_FILE_TYPE_MASK)
+-    {
+-    case GRUB_FILE_TYPE_GRUB_MODULE:
+-      /* Establish GRUB module name. */
+-      b = grub_strrchr (io->name, '/');
+-      e = grub_strrchr (io->name, '.');
+-
+-      b = b ? (b + 1) : io->name;
+-      e = e ? e : io->name + grub_strlen (io->name);
+-      e = (e > b) ? e : io->name + grub_strlen (io->name);
+-
+-      for (i = 0; disabled_mods[i]; i++)
+-	if (!grub_strncmp (b, disabled_mods[i], grub_strlen (b) - grub_strlen (e)))
+-	  {
+-	    grub_error (GRUB_ERR_ACCESS_DENIED,
+-			N_("module cannot be loaded in UEFI secure boot mode: %s"),
+-			io->name);
+-	    return GRUB_ERR_ACCESS_DENIED;
+-	  }
+-
+-      /* Fall through. */
+-
+-    case GRUB_FILE_TYPE_ACPI_TABLE:
+-    case GRUB_FILE_TYPE_DEVICE_TREE_IMAGE:
+-      *flags = GRUB_VERIFY_FLAGS_DEFER_AUTH;
+-
+-      return GRUB_ERR_NONE;
+-
+-    case GRUB_FILE_TYPE_LINUX_KERNEL:
+-    case GRUB_FILE_TYPE_MULTIBOOT_KERNEL:
+-    case GRUB_FILE_TYPE_BSD_KERNEL:
+-    case GRUB_FILE_TYPE_XNU_KERNEL:
+-    case GRUB_FILE_TYPE_PLAN9_KERNEL:
+-      for (i = 0; disabled_mods[i]; i++)
+-	if (grub_dl_get (disabled_mods[i]))
+-	  {
+-	    grub_error (GRUB_ERR_ACCESS_DENIED,
+-			N_("cannot boot due to dangerous module in memory: %s"),
+-			disabled_mods[i]);
+-	    return GRUB_ERR_ACCESS_DENIED;
+-	  }
+-
+-      *flags = GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
+-
+-      /* Fall through. */
+-
+-    default:
+-      return GRUB_ERR_NONE;
+-    }
 -}
-diff --git a/include/grub/verify.h b/include/grub/verify.h
-index ea0491433..cd129c398 100644
---- a/include/grub/verify.h
-+++ b/include/grub/verify.h
-@@ -64,7 +64,10 @@ struct grub_file_verifier
-   grub_err_t (*verify_string) (char *str, enum grub_verify_string_type type);
- };
+-
+-static grub_err_t
+-shim_lock_write (void *context __attribute__ ((unused)), void *buf, grub_size_t size)
+-{
+-  grub_efi_shim_lock_protocol_t *sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
+-
+-  if (sl == NULL)
+-    return grub_error (GRUB_ERR_ACCESS_DENIED, N_("shim_lock protocol not found"));
+-
+-  if (sl->verify (buf, size) != GRUB_EFI_SUCCESS)
+-    return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad shim signature"));
+-
+-  return GRUB_ERR_NONE;
+-}
+-
+-struct grub_file_verifier shim_lock =
+-  {
+-    .name = "shim_lock",
+-    .init = shim_lock_init,
+-    .write = shim_lock_write
+-  };
+-
+-GRUB_MOD_INIT(shim_lock)
+-{
+-  grub_efi_shim_lock_protocol_t *sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
+-
+-  if (sl == NULL || grub_efi_get_secureboot () != GRUB_EFI_SECUREBOOT_MODE_ENABLED)
+-    return;
+-
+-  grub_verifier_register (&shim_lock);
+-
+-  grub_dl_set_persistent (mod);
+-}
+-
+-GRUB_MOD_FINI(shim_lock)
+-{
+-  grub_verifier_unregister (&shim_lock);
+-}
+diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+index 2c31847bf..b683bec5a 100644
+--- a/grub-core/kern/efi/init.c
++++ b/grub-core/kern/efi/init.c
+@@ -20,6 +20,7 @@
+ #include <grub/efi/efi.h>
+ #include <grub/efi/console.h>
+ #include <grub/efi/disk.h>
++#include <grub/efi/sb.h>
+ #include <grub/term.h>
+ #include <grub/misc.h>
+ #include <grub/env.h>
+@@ -39,6 +40,9 @@ grub_efi_init (void)
+   /* Initialize the memory management system.  */
+   grub_efi_mm_init ();
  
--extern struct grub_file_verifier *grub_file_verifiers;
-+extern struct grub_file_verifier *EXPORT_VAR (grub_file_verifiers);
++  /* Register the shim_lock verifier if UEFI Secure Boot is enabled. */
++  grub_shim_lock_verifier_setup ();
++
+   efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
+ 	      0, 0, 0, NULL);
+ 
+diff --git a/grub-core/kern/efi/sb.c b/grub-core/kern/efi/sb.c
+index 19658d962..8bd5e936d 100644
+--- a/grub-core/kern/efi/sb.c
++++ b/grub-core/kern/efi/sb.c
+@@ -22,9 +22,16 @@
+ #include <grub/efi/pe32.h>
+ #include <grub/efi/sb.h>
+ #include <grub/err.h>
++#include <grub/file.h>
+ #include <grub/i386/linux.h>
+ #include <grub/mm.h>
+ #include <grub/types.h>
++#include <grub/verify.h>
++
++static grub_efi_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
++
++/* List of modules which cannot be loaded if UEFI secure boot mode is enabled. */
++static const char * const disabled_mods[] = {"iorw", "memrw", "wrmsr", NULL};
+ 
+ /*
+  * Determine whether we're in secure boot mode.
+@@ -107,3 +114,101 @@ grub_efi_get_secureboot (void)
+ 
+   return secureboot;
+ }
++
++static grub_err_t
++shim_lock_verifier_init (grub_file_t io __attribute__ ((unused)),
++			 enum grub_file_type type,
++			 void **context __attribute__ ((unused)),
++			 enum grub_verify_flags *flags)
++{
++  const char *b, *e;
++  int i;
++
++  *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
++
++  switch (type & GRUB_FILE_TYPE_MASK)
++    {
++    case GRUB_FILE_TYPE_GRUB_MODULE:
++      /* Establish GRUB module name. */
++      b = grub_strrchr (io->name, '/');
++      e = grub_strrchr (io->name, '.');
++
++      b = b ? (b + 1) : io->name;
++      e = e ? e : io->name + grub_strlen (io->name);
++      e = (e > b) ? e : io->name + grub_strlen (io->name);
++
++      for (i = 0; disabled_mods[i]; i++)
++	if (!grub_strncmp (b, disabled_mods[i], grub_strlen (b) - grub_strlen (e)))
++	  {
++	    grub_error (GRUB_ERR_ACCESS_DENIED,
++			N_("module cannot be loaded in UEFI secure boot mode: %s"),
++			io->name);
++	    return GRUB_ERR_ACCESS_DENIED;
++	  }
++
++      /* Fall through. */
++
++    case GRUB_FILE_TYPE_ACPI_TABLE:
++    case GRUB_FILE_TYPE_DEVICE_TREE_IMAGE:
++      *flags = GRUB_VERIFY_FLAGS_DEFER_AUTH;
++
++      return GRUB_ERR_NONE;
++
++    case GRUB_FILE_TYPE_LINUX_KERNEL:
++    case GRUB_FILE_TYPE_MULTIBOOT_KERNEL:
++    case GRUB_FILE_TYPE_BSD_KERNEL:
++    case GRUB_FILE_TYPE_XNU_KERNEL:
++    case GRUB_FILE_TYPE_PLAN9_KERNEL:
++      for (i = 0; disabled_mods[i]; i++)
++	if (grub_dl_get (disabled_mods[i]))
++	  {
++	    grub_error (GRUB_ERR_ACCESS_DENIED,
++			N_("cannot boot due to dangerous module in memory: %s"),
++			disabled_mods[i]);
++	    return GRUB_ERR_ACCESS_DENIED;
++	  }
++
++      *flags = GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
++
++      /* Fall through. */
++
++    default:
++      return GRUB_ERR_NONE;
++    }
++}
++
++static grub_err_t
++shim_lock_verifier_write (void *context __attribute__ ((unused)), void *buf, grub_size_t size)
++{
++  grub_efi_shim_lock_protocol_t *sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
++
++  if (!sl)
++    return grub_error (GRUB_ERR_ACCESS_DENIED, N_("shim_lock protocol not found"));
++
++  if (sl->verify (buf, size) != GRUB_EFI_SUCCESS)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad shim signature"));
++
++  return GRUB_ERR_NONE;
++}
++
++struct grub_file_verifier shim_lock_verifier =
++  {
++    .name = "shim_lock_verifier",
++    .init = shim_lock_verifier_init,
++    .write = shim_lock_verifier_write
++  };
++
++void
++grub_shim_lock_verifier_setup (void)
++{
++  grub_efi_shim_lock_protocol_t *sl =
++    grub_efi_locate_protocol (&shim_lock_guid, 0);
++
++  if (!sl)
++    return;
++
++  if (grub_efi_get_secureboot () != GRUB_EFI_SECUREBOOT_MODE_ENABLED)
++    return;
++
++  grub_verifier_register (&shim_lock_verifier);
++}
+diff --git a/include/grub/efi/sb.h b/include/grub/efi/sb.h
+index a33d985e3..30c4335bb 100644
+--- a/include/grub/efi/sb.h
++++ b/include/grub/efi/sb.h
+@@ -30,6 +30,9 @@
+ #ifdef GRUB_MACHINE_EFI
+ extern grub_uint8_t
+ EXPORT_FUNC (grub_efi_get_secureboot) (void);
 +
 +extern void
-+grub_verifiers_init (void);
- 
- static inline void
- grub_verifier_register (struct grub_file_verifier *ver)
-@@ -78,7 +81,7 @@ grub_verifier_unregister (struct grub_file_verifier *ver)
-   grub_list_remove (GRUB_AS_LIST (ver));
- }
- 
--grub_err_t
--grub_verify_string (char *str, enum grub_verify_string_type type);
-+extern grub_err_t
-+EXPORT_FUNC (grub_verify_string) (char *str, enum grub_verify_string_type type);
- 
- #endif /* ! GRUB_VERIFY_HEADER */
++grub_shim_lock_verifier_setup (void);
+ #else
+ static inline grub_uint8_t
+ grub_efi_get_secureboot (void)
 -- 
 2.11.0
 
