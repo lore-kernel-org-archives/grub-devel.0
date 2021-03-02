@@ -1,73 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lH9Lu-0001IL-Cx
-	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:34 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60744)
+	id 1lH9Lw-0001Mw-1D
+	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:36 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60756)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9Ls-0001CZ-39
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:32 -0500
-Received: from aserp2120.oracle.com ([141.146.126.78]:45944)
+ id 1lH9Lt-0001G2-J1
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:33 -0500
+Received: from userp2120.oracle.com ([156.151.31.85]:40280)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9Lp-0008GX-QV
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:31 -0500
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I0XdX102222
+ id 1lH9Lp-0008GY-TX
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:02:33 -0500
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+ by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122HwoRS176849
  for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:02:28 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : subject :
  date : message-id : in-reply-to : references : content-type :
  mime-version; s=corp-2020-01-29;
- bh=2RbmcGyKOCZucD6LBPvf3OzJbm7Dz6O1Y23P8UYH1hM=;
- b=fj9OIsXJUSThO7S8iDSrM6zhyH7XBa/0CGrw5X9FfzpfvlnIbjDdITlxwZ34rAO+H4JQ
- Jq8Q4tFDXdN3HJxikukQF0lOKsElTXSe52fSz74erVmMS7Nkc/3YwOQq7YcEALOsgybt
- eVXXNa17zSILnu/Bx0VZruGrMM+/N/yMWIeBunlipgL1b2cBa/YX/lujBuMgbXmW2iDu
- pF9ontVQunjP19nP9Nd/YtTL03VGkEPEH1ITU/PCwk9eFmsJSfhb/5UZMaDturk2W1zl
- 6Ryx0ijP09ZZgZllpjWwMDCtavcp1iAmD8B9BBVvY7GIEUA+H1FlnUITKYZrozXLLnJZ 8w== 
+ bh=erJIpGsDKvjqy1me3CL1flzOh+2vbAMG6HK+i7uJp74=;
+ b=vcfRXilmBBDQRI2Fd7J8PlJzdfhYWR65IUevYHOSvE0PXPSV4Y4x3zY8U4Tz+zwRL9f5
+ PU3zTOKiawsRRKlJPxWzW1FOdt5+3Wfs6L8iD65bvqFrZEiDnAwsoUTQSbCaMZOuzQx3
+ C/mxpWBP3hoHa9Jbvjxu9veL5l/5l/4QTc6gTLrlA9bAAKQCNQCdPcoL4ZrTaaa4zn0h
+ 6cIJ/OsKYZVwZf5hma8RVNOLKA04FALL9SQOY2co3nByQqgrKZe7v6BNWzc0BAEJX9Jt
+ imM5kmdCC/w5aFfVqkfNFBiUactV5nLq/iE8h4rEo6DvzdEa8wdaeQVVij2Hs8Yqkl3X Ng== 
 Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
- by aserp2120.oracle.com with ESMTP id 36ye1m8kes-1
+ by userp2120.oracle.com with ESMTP id 36yeqn0jr5-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
  for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:02:28 +0000
 Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
- by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I0ZVT067599
- for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:02:27 GMT
+ by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I0ZVU067599
+ for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:02:28 GMT
 Received: from nam11-dm6-obe.outbound.protection.outlook.com
  (mail-dm6nam11lp2170.outbound.protection.outlook.com [104.47.57.170])
- by userp3020.oracle.com with ESMTP id 36yyuscc3h-1
+ by userp3020.oracle.com with ESMTP id 36yyuscc3h-2
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
  for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:02:27 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=Ybw+i5fZTDUgCthLNbC7WHQZaKVPI9zTgM/QIKajhQRN1JbjteZcIIOqGaoJ9ehVnQr+6NMPqNb/PdQH6dz3ZJyMVwmgq5rDs507o9opJNfJohVspgNNq0E18gMG3H2J3qx7OqeVr8ZOL5++Irctc11iG81GPJoX2WkhPwP9iYgnKAXgEBYSiAeFxUk3THS5NN0Y+n5Z3nkgmSJAtRFz4xpHEZAcW0L0+VK++9AAG9ofGG+/9qWxXdk/hz7TFeJ5bBoRGPh+2n7khIU2HDZ7qDeiunMXrCOC1ptbQdkDGOnrwFw8qYcGFZv4ylchxUosvOVouXUODRf6UVx4J2inOQ==
+ b=IVkrA03pJrUtyIX1ijf/ia7IYM1fZdmNMeTSzO1huY21nX+ACxjgUficXMiJPLFG2BKv3g6px2lSKuUYucQ1R572z8YRLbE+ERp8HmQzofyjte2hkhDA0ROrpWgpGAoeT2IbTi+RqiX3MuoGGwt4BbJhJXdJO9IeGJF5pdTslum+0hVxtiSnsCZ5H4AuEZy66a/PoDDVksbcc97I+Ib+QsJ8vPkpr8qmiiWbOH2Pmxeclg0viVs8uf1O8Fi0YuMunocoVTvNEMYU8ngLwjFuayeYuLE/ZDrFQKIhz2vMBwrpw96CglVZa/HNnbSB4hk4m+w5h9gYsg3cvQhPUc1H6g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2RbmcGyKOCZucD6LBPvf3OzJbm7Dz6O1Y23P8UYH1hM=;
- b=BICBlBfIOXgYQUFxx7A8yrwLn2y4YdBbXV706WG3taPWBYFylMte/p0k+gVYT4YZkxgUQOW7i2b3COO+z5rIDVP8cU5Ra+FjVupORjGfDk2RLxKXKra9zzuKdp71kuCy30l51wIvPNnzJBASSnQp94w8iQEyeOHPUVvVzApORIGx2sm4sFd+6K9GZKhpHGoKnd5eCKg/hUnJYDZb66Zm6FvRS4YduOtEuqx+fTCe6OWAkFOYPLofZKqqhn7kXh6l8lvS/7R27IBcHAcKNSHo8yyT0PgLjtGjrQTGSMkBimDEFhfb+f8XgLFN76AXVhnZQBNsp48swWQEaj5CcIO6SA==
+ bh=erJIpGsDKvjqy1me3CL1flzOh+2vbAMG6HK+i7uJp74=;
+ b=RGMHfVm+18dIGbY8dgHTUTPt8pueL6r9jZ8OJQXLOxSpkQuJyvLFTQ80TTdJGu8IM1pN0+4YqVBgF01gPNEkEho/0Sqs6DeDrdO9+igvi9PTuttlcMSMKCqJBoBjypDEGxyZg4vGOAnyK3VD6qlGHR6+lKalBBTlqxo/Bp8RM5EncB46mWftTC5ZKXSb/dmM69jJ/Sd4zTFI5uSt1h6Vx9Mg2EjpOD1lqnF9KPWb29jpdrUy/fGU/bk1yQjkiT0Q9tIjCKFmWl5Yy+2O8NSttLMnmrr5PXdXGyHhPJQMfcCwHmgtspK045FTRV1J/camG9nAJkbyU8Fe45odxNxSoA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2RbmcGyKOCZucD6LBPvf3OzJbm7Dz6O1Y23P8UYH1hM=;
- b=L1OFzDbAlNeSKO2sDgndyKDyN1iVBMV8vRmTj5cPe4gL5cgicHXy55aGD5GpOCQfQWdCgw38qSzNZfvmQvYAaBkbRW8OnMmXbfi305bC2sDDboCOpVXb3PGxZgrW4OgyZXsN0xq+hGzh492W37roA+UfaB8uzUsUOvRsqGzUHfU=
+ bh=erJIpGsDKvjqy1me3CL1flzOh+2vbAMG6HK+i7uJp74=;
+ b=rxhIRDUwtzTAXogw+6lT8U4GJMt9ByUEsfWkpnKku6Z7fyHeqZ9wTpaanRy4TFu3AiHz+10mNMa+2dBXA8UDUtYi9llnVpE/YUIMhhSfGHyjgCt5wAZjSME8dJ3eX0VLghZJ6JQ17zDcAApwTIb7oP488um2B1EuvDZd4w4Y+dk=
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=oracle.com;
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
  (2603:10b6:405:2e::38) by BN8PR10MB3282.namprd10.prod.outlook.com
  (2603:10b6:408:d2::29) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3890.26; Tue, 2 Mar
- 2021 18:02:25 +0000
+ 2021 18:02:26 +0000
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5]) by BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5%3]) with mapi id 15.20.3890.028; Tue, 2 Mar 2021
- 18:02:25 +0000
+ 18:02:26 +0000
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 004/117] kern/lockdown: Set a variable if the GRUB is
- locked down
-Date: Tue,  2 Mar 2021 19:00:11 +0100
-Message-Id: <20210302180204.23887-4-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 005/117] efi: Lockdown the GRUB when the UEFI Secure
+ Boot is enabled
+Date: Tue,  2 Mar 2021 19:00:12 +0100
+Message-Id: <20210302180204.23887-5-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
 References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
@@ -82,52 +82,52 @@ Received: from tomti.i.net-space.pl (84.10.22.86) by
  AM6PR0502CA0048.eurprd05.prod.outlook.com (2603:10a6:20b:56::25) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3912.17 via Frontend
- Transport; Tue, 2 Mar 2021 18:02:24 +0000
+ Transport; Tue, 2 Mar 2021 18:02:25 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 66a18896-4380-4758-4972-08d8dda555cb
+X-MS-Office365-Filtering-Correlation-Id: df55abeb-e5dc-4e9b-be5a-08d8dda55645
 X-MS-TrafficTypeDiagnostic: BN8PR10MB3282:
 X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <BN8PR10MB3282936C852CE0FFFD9D419EE3999@BN8PR10MB3282.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:7691;
+X-Microsoft-Antispam-PRVS: <BN8PR10MB3282A62FB6EB391F087F5CA9E3999@BN8PR10MB3282.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:1824;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: gz/WzED3Y8+wftMJybbvTo4FCvoenbDIVm6Ch0u97cgAh7Ah6pfkXO8d4J7MQoDvyLMn2DkxfzUUih9Skx19kFqwHo5fIB6K4VqcX5Mv26J5K00pxGdmZR4YUzbvvJkaXiIkA2Hn1PtBwsk/PU0wFfMYseaHGqwhBKbOmRI3meMW3lbjU/gLsa1puoqP4sFH9ZCYkfksHfrKv1JGUqcbhfVp98FT9prvdBvpnkWfh2UmFFNdBEuZg+iN8/kEcBcDuk/tZLWhSpTR4CjsFSHQJOUC87voMzIJvSGFAs3GAX8h/bNqrPnqlCQBdzCjYSL8Nt+9olcBwHZESyUiC3kMlsr1OF/GLakcFVg7eML9FhBfJvr/6pThofLv9Pi5wSY+K+S2QUuOk/BPJJcp6u6oC8j8ktjtWaIhwrt/deSUmW2WGkniMaDnWXNaZtTU8udo79uN3oqTMZ+JtAdDwGKgOOs5Jb15P1WrqNXLTlLnPViZ+R2njUn0chOhFiLQUflF+PIH4UQNHKLnegpx1wM1nA==
+X-Microsoft-Antispam-Message-Info: 9nCIMPjyAr+0Z6EhhKoz3RbQPPpOrCdZk6HQ6QD0hVAihn72W8WesfTYux2ixTE8jwU1VvgIqHydkic2xgv3oijEYDUBnJWQHod1s3+mjDRLTteG2Qb9zmeNR22BBISzxPTCHTxx6RLdzs/uVND6MJddfbyR7bx6VaY3jz8I1Ei5GMwy6MMHVZKRXY1zeWJrm/XAaXlZbvmaNSAaLxtghgDAAMgKrpjtuihoo1VK0AMijvo7YQKMTNsOfJd0jLdgOucxlfSDrVke3FIUJB/8LOpfyhv7nAZ9HcU1lArd9AjCDjD8UBNe+AmuHqpWK4t5Bf1f/AQXI04/k/FJR277PLdnbyJ1C/S0BlojzZWqgTzLPgDOY67opV8/aESV8PmbKarLc2ntYuMkPao3ij4QR60wyXyK2o5UAVVjF/L7Ify+ggmv/WUc9Zn8HwndphKUxwf2LKay9s0RJVJ2cZREMBME5A1znMLLlvJG2CiExrf2iTMZHaovvrhEDyE5g3q2WzBhC7LzE30EJjopZWn5AQ==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
  SFS:(376002)(366004)(136003)(346002)(396003)(39860400002)(2906002)(6512007)(52116002)(36756003)(6506007)(86362001)(15650500001)(6486002)(8676002)(66946007)(6666004)(66476007)(2616005)(26005)(316002)(186003)(1076003)(8936002)(66556008)(83380400001)(16526019)(5660300002)(44832011)(956004)(6916009)(478600001);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?nKLIgShjVKd+LU6494E+Y9pClD3LMRl8NNgdcbRwavR8eqMCVWQnSX5J4apO?=
- =?us-ascii?Q?k3y1wJ7Dg3Xfq6bhLvuaFxg5w0ZzMYbGps4AnzsR2fr1mAfoG0I4J+nTGBTI?=
- =?us-ascii?Q?QGke7RlFJ/yFiSCCXA54OdejY1/SREJtm5H5kgtCVMwyQ9ahfvK6WEHAWTP1?=
- =?us-ascii?Q?2mreXI/taiDP9VhwO+Yz4ECdCQ4H8M5ISB3MNRH5P3RAE/wqH3PA/8zFiZua?=
- =?us-ascii?Q?OsoRh3o9czS7RTU3zzuL/zUNJ/oC+K5euzQE6cCJgoBTPdwotbD+P6KkAd0r?=
- =?us-ascii?Q?URUFdmYlca6zjkEjVOm69i0XDN55vLi+gaCFkt7Jui4eRFZvufYhc2QYvK1e?=
- =?us-ascii?Q?bF8imXodCvL2BpkXMYLAb9VRUqIPD/vWgPQ3igx75FW8hubYB7g1+THs62xn?=
- =?us-ascii?Q?y9PQSprfPCwYQDN7+4qLatVoWbaVR0p3rqfC8XpsGLmDfCG69mMPfxdLTR2x?=
- =?us-ascii?Q?nUiWqMNrvuGut8x6JbRhkHy70pZOYwddqs8tQKJiAHqnpIpWD+nU8Vhc1CBO?=
- =?us-ascii?Q?5UF3d1n9QaJgbjtOhVWxRZjPPDDrc8IKd1E2P5DI+Cd3OeU/GWLpsFEVmsoM?=
- =?us-ascii?Q?IJcx/fExphNbS560h6LXu98roLUz2QJcoUvYQUdWRPfrN8ocwhR4dDSNWVyH?=
- =?us-ascii?Q?FThIQBkViuvbsC+lUDHq40+/fsGxeFff0kquzx0i+qs9IHgjCnSbgqzY8k0Q?=
- =?us-ascii?Q?3eeqc1DDILUVwwybU5TnYCUO60s6T/haKemXXqaRwAXZfyeWM8O63CLP+624?=
- =?us-ascii?Q?zENbpi5RuAiBDYYShBXCiLiOFQ2+w1zbV/Lf+iIV57aT/ngKYaFEsiLHAffQ?=
- =?us-ascii?Q?MrbDuUiwYHK91wDxxhJefbaZrFn6GdFnUSi6UsiTKwP5qMRJUWf50lRcMJdO?=
- =?us-ascii?Q?JBVqwfIM17gZgKkZTZq5qIzQtRNMExe76NMbGCKkSUxZghafQXMuZbCXSW2/?=
- =?us-ascii?Q?lo2T0PmpLTJXtvHj6q+s/xqkOJYQSwVeoEZ1oGAZlMF1TyFSZNuBXZSGU2Fu?=
- =?us-ascii?Q?4bp2oQ7c1lyBPAYeOvGgfUZ+WD4YYTmUZa7Db7EytIRZwr0BlrKq3d17GYlJ?=
- =?us-ascii?Q?q98uHPDBZJ8EIQw8KSoRAWgbiwWOCL0/K0cZijdXXDWDi4ybcTJoU3hDJUmk?=
- =?us-ascii?Q?a59Cbf+WFdyJo59riA9pieXoXHen2INkW8/wzu7w64QylMlS1oCATU+GVpMI?=
- =?us-ascii?Q?NJsYv+Umxhet/Dxv3AumnvJGQEEdeU6XLa9MtSJs06xo3ZzYU9T4NsXWlLRB?=
- =?us-ascii?Q?mTHV9FyDmycMhwxhCZoyQQsZjphNC1sX430Nnkk27FgB789BDiSuTYd0xBMj?=
- =?us-ascii?Q?xWvzh5xStLpv7kdw9kd1L6wZ?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?Pnj0lfVuNTcZyt21iZYq3COtsbp95ylWlm6qOdcC3dt7DLJ7lrjIVEIUTsyR?=
+ =?us-ascii?Q?xxp0Ylta8RDwvKYID4QbOQFbR/VdD1S/NUwMhNypj5shdazZEzb8UyaRT3q2?=
+ =?us-ascii?Q?8aXMc6pVfDjAxLxfMvi9mu/EiLWtFJoiqL31FYr3aD7NIGgIPFIkY+agrZqV?=
+ =?us-ascii?Q?eAhQqc6nle9GFqpAvk7bDV5wadLoBoo9dhT/91QFpc86AK4HBMFoOr/kxeoc?=
+ =?us-ascii?Q?dp4z4RqwDCVJ6jGP1LmTVPXn24f34ICW59DAeq3seAa74xwIHP1jJFqjioUj?=
+ =?us-ascii?Q?qxNrmEnSlLYw9DkT53KNjh8cypXm3e8HLH9pY/Az8N5Fr4wQd7T4YIsGMNIZ?=
+ =?us-ascii?Q?XmOq1udergZc1rjABsfZ+BRFV8cd7tskkP2dbnDnSwh9SVGNfhRYjVIP3M6e?=
+ =?us-ascii?Q?8iSQO74gdBq1TQyO2aAvUygh+AKBPio64Jrp0vC+LfVQLWGdv2dDZEbYjtH2?=
+ =?us-ascii?Q?I4c3DKNaRd9Hf4K7jS4Ii1cJSICPoAVppxgnb8cRS/R0PjrBLmlt/Rm5h/is?=
+ =?us-ascii?Q?6CVtFmabksqDKoESi5BdeeZuSox3iGmKZtER+sJyXN89FRVl6HgB0YLTPxT0?=
+ =?us-ascii?Q?ni4dsJ3r34HrnN4G/fAhbNK5uNFjoGAzIEPfaOCUaaibxkJbzjB/vA60P9E7?=
+ =?us-ascii?Q?jPfGl0wp4aje4OF2+dUNrZe5rIll61layqbxzaBTUDeUOI0AUWit5nra4Eon?=
+ =?us-ascii?Q?kWXqDzUZi9/XbA6Xldd/rzQQhfrwysGc03+TiA9ulCuAJlATZ42VKoU+656F?=
+ =?us-ascii?Q?eiIzU0YtrCeErJrey9xwF99MSofPcX5uNhFKgVTBn4id2MeKyqmJbIoXg2Lj?=
+ =?us-ascii?Q?bfsML17gquBbMzFiU/L5xKa09JeTVZVjVHZnP1sLxC2PskqzfXM+oM7uUKub?=
+ =?us-ascii?Q?MDVC68C50/FypPgp58S+vZgWvM4jcgCXg1t6V/TJbHUGjnjzDvOzog8rwZK/?=
+ =?us-ascii?Q?VnMWlpzJtqCe0LTxXeebjxcMjOo9lLMvxsqo2hfaHEe6EQzORxFRnAm7OxfT?=
+ =?us-ascii?Q?UC8s6tJ8SHb+6LafhgjsdRtbE/CmcWJOO9N3bgZ/GyMIjAzZjmy2Os0IpWs2?=
+ =?us-ascii?Q?ETBnX7A8IjXvkLw1/cp89M01M3zXPGC162kKD/AJ2rXSXn7aV2BFVrrSi1Rk?=
+ =?us-ascii?Q?taOrPuZ8oNA0Wh52NZYIqlvjH+xG6ZPrSuk0fVA/3xPVuVuTFE5Lto9VUOpc?=
+ =?us-ascii?Q?2yyJqfN8hykNyizNrMTHVz3Q4g4PT+pJJZwORE+LNELKp6+UAgHlaGu+ptJP?=
+ =?us-ascii?Q?gOnDA6Wi3qhQ5IcCvYuzpRE1zQ5IP6BvR5wHcWtsjEU0mSjVWZlqqAHufz+s?=
+ =?us-ascii?Q?oiQ9CLDAeVJ5Tnjil+eWS93H?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 66a18896-4380-4758-4972-08d8dda555cb
+X-MS-Exchange-CrossTenant-Network-Message-Id: df55abeb-e5dc-4e9b-be5a-08d8dda55645
 X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:02:25.2832 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:02:26.1177 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Qeg90rFkAzI98eUI6obsmomqltG6xzu68Fobnuu1bmWnWy/zaZgRmVGE573mLtybULxK6ewmxLOplUAoC6TW4g==
+X-MS-Exchange-CrossTenant-UserPrincipalName: CkCX/1Uf/+LbhjZUzJ64fob5Q1UwmEfO5hnBfuQ2Z5+VTiJtT/nBZy7hG66p0gC0Z5W29pDXEyHAtwc7CoG0iw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN8PR10MB3282
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
@@ -138,14 +138,14 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
  definitions=main-2103020140
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- priorityscore=1501
- mlxlogscore=999 impostorscore=0 suspectscore=0 adultscore=0 malwarescore=0
- mlxscore=0 spamscore=0 bulkscore=0 lowpriorityscore=0 clxscore=1015
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
- definitions=main-2103020140
-Received-SPF: pass client-ip=141.146.126.78;
- envelope-from=daniel.kiper@oracle.com; helo=aserp2120.oracle.com
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+ lowpriorityscore=0 clxscore=1015
+ priorityscore=1501 mlxlogscore=999 suspectscore=0 malwarescore=0
+ impostorscore=0 bulkscore=0 adultscore=0 mlxscore=0 phishscore=0
+ spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2009150000 definitions=main-2103020140
+Received-SPF: pass client-ip=156.151.31.85;
+ envelope-from=daniel.kiper@oracle.com; helo=userp2120.oracle.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -165,58 +165,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Mar 2021 18:02:32 -0000
+X-List-Received-Date: Tue, 02 Mar 2021 18:02:33 -0000
 
 From: Javier Martinez Canillas <javierm@redhat.com>
 
-It may be useful for scripts to determine whether the GRUB is locked
-down or not. Add the lockdown variable which is set to "y" when the GRUB
-is locked down.
+If the UEFI Secure Boot is enabled then the GRUB must be locked down
+to prevent executing code that can potentially be used to subvert its
+verification mechanisms.
 
-Suggested-by: Dimitri John Ledkov <xnox@ubuntu.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- docs/grub.texi            | 3 +++
- grub-core/kern/lockdown.c | 4 ++++
- 2 files changed, 7 insertions(+)
+ grub-core/kern/efi/init.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index fd3c78054..4c980d356 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -5966,6 +5966,9 @@ The GRUB can be locked down when booted on a secure boot environment, for exampl
- if the UEFI secure boot is enabled. On a locked down configuration, the GRUB will
- be restricted and some operations/commands cannot be executed.
+diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+index b683bec5a..133346509 100644
+--- a/grub-core/kern/efi/init.c
++++ b/grub-core/kern/efi/init.c
+@@ -21,6 +21,7 @@
+ #include <grub/efi/console.h>
+ #include <grub/efi/disk.h>
+ #include <grub/efi/sb.h>
++#include <grub/lockdown.h>
+ #include <grub/term.h>
+ #include <grub/misc.h>
+ #include <grub/env.h>
+@@ -40,8 +41,15 @@ grub_efi_init (void)
+   /* Initialize the memory management system.  */
+   grub_efi_mm_init ();
  
-+The @samp{lockdown} variable is set to @samp{y} when the GRUB is locked down.
-+Otherwise it does not exit.
-+
- @node Platform limitations
- @chapter Platform limitations
+-  /* Register the shim_lock verifier if UEFI Secure Boot is enabled. */
+-  grub_shim_lock_verifier_setup ();
++  /*
++   * Lockdown the GRUB and register the shim_lock verifier
++   * if the UEFI Secure Boot is enabled.
++   */
++  if (grub_efi_get_secureboot () == GRUB_EFI_SECUREBOOT_MODE_ENABLED)
++    {
++      grub_lockdown ();
++      grub_shim_lock_verifier_setup ();
++    }
  
-diff --git a/grub-core/kern/lockdown.c b/grub-core/kern/lockdown.c
-index 1e56c0b80..0bc70fd42 100644
---- a/grub-core/kern/lockdown.c
-+++ b/grub-core/kern/lockdown.c
-@@ -18,6 +18,7 @@
-  */
- 
- #include <grub/dl.h>
-+#include <grub/env.h>
- #include <grub/file.h>
- #include <grub/lockdown.h>
- #include <grub/verify.h>
-@@ -71,6 +72,9 @@ grub_lockdown (void)
-   lockdown = GRUB_LOCKDOWN_ENABLED;
- 
-   grub_verifier_register (&lockdown_verifier);
-+
-+  grub_env_set ("lockdown", "y");
-+  grub_env_export ("lockdown");
- }
- 
- int
+   efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
+ 	      0, 0, 0, NULL);
 -- 
 2.11.0
 
