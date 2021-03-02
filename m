@@ -1,73 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lH9Nl-0004p6-Fs
+	id 1lH9Nl-0004pe-Me
 	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2021 13:04:29 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33770)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33838)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9NZ-0004Va-Ga
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:04:19 -0500
-Received: from aserp2130.oracle.com ([141.146.126.79]:53686)
+ id 1lH9Ng-0004c3-Or
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:04:24 -0500
+Received: from aserp2130.oracle.com ([141.146.126.79]:53734)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1lH9NP-00007V-K6
- for grub-devel@gnu.org; Tue, 02 Mar 2021 13:04:17 -0500
+ id 1lH9NV-00007v-Cp
+ for grub-devel@gnu.org; Tue, 02 Mar 2021 13:04:24 -0500
 Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
- by aserp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122HxFK8041373
- for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:04:05 GMT
+ by aserp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122HxRIP041401
+ for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:04:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : subject :
  date : message-id : in-reply-to : references : content-type :
  mime-version; s=corp-2020-01-29;
- bh=Z/KXbW6I6lkrwmYv9vMJ9ZEGvwAKeWzAzrV/9ld2MWk=;
- b=zFIUsWVeQ27a/2hp0WIYFVVruw026xuDZbr416jTaI1cYeMT0R24+kVb7fE0DTmXmXHD
- TDhapGyhBEQPL4w1afSACeGWlt5FrSxWh0kZaEYf0xXlJ1IeK3sC8eDMiz9GrH7VHYi+
- 9QPvr+QjwWjJ8rX94mkJeFNvtBdlnJ+NDUG4QS6N4JGWn4/o1V95AWv0RR+0lYgOM1Rv
- GF7dl3wmJVchRUv4pEtAmG2xs1ehcoH/9jKWvHlTQgtlkMVtHYbBFXEedkF0D1m7eHz9
- lFRxsDovK5/v4iuTcQLXg8B57PKKhT7tOM0nwA9r1GKe+Lc3wItuxuN68rr/HxnDQnEg yA== 
+ bh=PyGKWPCThOdsYkNfr5/vdmNhsrZMswIPdPIMCTqF4A8=;
+ b=C5CfUgo4SSsqrDUPg61cL0GaHX2TpNcHJgsFfLZcrAROwKgYTTSmfyf31Rol1kcm3Ju0
+ cQ4Gk8uqkHdvdyqD0TA+bs+AuJvyZbd+ZN108+20DdOrxpGqPmRU835B/dcEjqdFT+7R
+ o6m0g6ubbkl+NpmN4pYn3KRPhvMA+WHcYnDvrsqk+CS8NQZu27BvkWDT+rochr78BtS+
+ RehUYg/98afptoBQ4lg3ePwKN3rvXSXecnTBFGfKJ+fXB9hi0kenL6XETwFRl0PSM9/r
+ QxGDev6WjBfG1PswonM3rgy0QYptKhc94YMTqjdE53O9VGsbD6H5XSQhzWdG1ob6ae9o AA== 
 Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
- by aserp2130.oracle.com with ESMTP id 36ybkb8r0q-1
+ by aserp2130.oracle.com with ESMTP id 36ybkb8r0w-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:04:05 +0000
+ for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:04:11 +0000
 Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
- by userp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I12s8173242
- for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:04:04 GMT
-Received: from nam02-bl2-obe.outbound.protection.outlook.com
- (mail-bl2nam02lp2051.outbound.protection.outlook.com [104.47.38.51])
- by userp3030.oracle.com with ESMTP id 37000xc0px-5
+ by userp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 122I10F4172945
+ for <grub-devel@gnu.org>; Tue, 2 Mar 2021 18:04:10 GMT
+Received: from nam10-mw2-obe.outbound.protection.outlook.com
+ (mail-mw2nam10lp2109.outbound.protection.outlook.com [104.47.55.109])
+ by userp3030.oracle.com with ESMTP id 37000xc0wh-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:04:04 +0000
+ for <grub-devel@gnu.org>; Tue, 02 Mar 2021 18:04:10 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=D8s6D4VoY3f3hYmkdRU8lHjL+VpJzwgW75a4fPCfe0jMnUGNY+fx0/FXz8JdcDKdG7yMDCtXEAuC6AUnHlWRTaLGPP6Sjux5YYk4BYFIH2hb6Zd/1IwWHdC3z/hsNZLBzDOuwGpHBZf6iOoVU5ED/MG19GEJJzAu8Ku6qda74NAhoj9zyPHC7c0Z8hSusGSyFHR7wDoBPW+ESkMqhhX0w58I19gxR0bsJJvnNLs2mBQPAFXyYpTq6e8YHiNPiZtJxwNKLhk+RE0FQs1R9RZx63umh75sNoSPQHBSza1+BUJktBx/oFZOD+yeEA7VkdHWbScCs0ZT5rxQlrUQSab73g==
+ b=XkUgrJZvCUES5FTTNdIzOCrFFDo53cLF5UsBtEBDgj+aDFe7GTMcFDo4z30O6lFUtB+nqk+2KiXMYJ5IO8l/Lx2jsBM4by8/yIp7Ar/7suXnnkjrGAgBcsEDowqaANFccoTc8319PdYfwZyEXOtL5ic5JC3qQAiGhp8O81AH0QiunFAqKKkGYQ0P5ANHM3vTEhh6FE7+OeEIKwiadFCuf6Ie1mfre0eoYZVf8PgDHFkJEvhpqsSXXQYfNh81d0usCYHqK5G8zpYdOmhNYle0chwnCedIZDGxiOpicf+Up00Sp8Xo/C1DxRkuCBTamr1Q5RQT1QpagBaevI2CqEFD9w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Z/KXbW6I6lkrwmYv9vMJ9ZEGvwAKeWzAzrV/9ld2MWk=;
- b=jrirYNCgrV1Q5Qr9GUeYckTIjpRHHFZDATB+ckhjb5K/E6tS1UnERmrOz3CUkP+xVDGse6fP/6LCN4f/HwpmqTfIaQejXiRasg/9+uZKtPLO6RKAZCZjaJXsQ22WaA0LOhOlVe1VBrGBR6pmUv/UwLBCnSMJnPY36yc0/QXFECLm1/ctrJDcezRulhSpEYgOeXXZZMUofrx8RefxIKxm90LqWVsrMjn2pw1lCSrfqE9PzM+VvODT82PUjYeOdaoo3OxaauxqdrCJLhP4fAeFPyHdWh6BvM2LuETj4mNbSAPfaUJu1ojzqu0B8PnKjkDv9DcFRdfSTLpW1CJMNYcv8g==
+ bh=PyGKWPCThOdsYkNfr5/vdmNhsrZMswIPdPIMCTqF4A8=;
+ b=GVMD3fp6FwpxaBuP6lXnBMIb9xkD3UO8C8/GMF+dq1AqndxZRXa+mRd83cGUm1/BYKcZoVSY8smYRVf4WBZ6m1G2jSi9c5ZfeCCzdkE++JMKPZ674zeFQ1ZXOqGk4i5BHrvo+QTSWLOH/zkniNo6uWfLTfpkTMez+5TbqjBrQ5zzEzek7AxNajDIZ8B+gUGXJJk2VHo5lBYm5MtG+UIXih/e6HlfXMBW80rgqWT9/ogmCXc7VLZNc4a9CD00UnJN36Igva71yhPRyFx6vRqtftXlloJyga3/VwMg/58wPiqKskFK/FAnX5NY29eK7IqPUDiEA+DaiOzFJirygAQ6ng==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Z/KXbW6I6lkrwmYv9vMJ9ZEGvwAKeWzAzrV/9ld2MWk=;
- b=VffyJYupAK+O4nRlmjbQnLwWM5GQOnZUSTX6pmqmZvY3oM5eeuZet50mCTJLlf5FwNSLsGQi9WiRLAJ50FjNufj23XU8LxAfyXo21KOyIflM3WmcP4PbNhWe4brzVqfSZhC9gYUo1DnFd2+FhQKjYpcDfPqklGBfbX1sshPx2xk=
+ bh=PyGKWPCThOdsYkNfr5/vdmNhsrZMswIPdPIMCTqF4A8=;
+ b=lXZi/uuEOlWZxw29DkSPCh9clZHzVBiWs2FyTwlT+0pasyr/J3GFZN0F9itlILdQdhojsBK6fvTTnOLpWk0/LPWLbKKstZOaTz70sDxAKEmmoLxZztbbbYHbw5X+9emL1NO5kc6uBxOIYEAuJDf6Q0pM/LmQ2C6Hr/WED2mlyWo=
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=oracle.com;
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
- (2603:10b6:405:2e::38) by BN6PR10MB1937.namprd10.prod.outlook.com
- (2603:10b6:404:102::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3890.19; Tue, 2 Mar
- 2021 18:04:02 +0000
+ (2603:10b6:405:2e::38) by BN6PR10MB1314.namprd10.prod.outlook.com
+ (2603:10b6:404:45::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3890.23; Tue, 2 Mar
+ 2021 18:04:08 +0000
 Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5]) by BN6PR1001MB2228.namprd10.prod.outlook.com
  ([fe80::a06f:8b3f:14dc:8af5%3]) with mapi id 15.20.3890.028; Tue, 2 Mar 2021
- 18:04:02 +0000
+ 18:04:08 +0000
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 063/117] lib/arg: Block repeated short options that
- require an argument
-Date: Tue,  2 Mar 2021 19:01:10 +0100
-Message-Id: <20210302180204.23887-63-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 065/117] commands/menuentry: Fix quoting in
+ setparams_prefix()
+Date: Tue,  2 Mar 2021 19:01:12 +0100
+Message-Id: <20210302180204.23887-65-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
 References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
@@ -82,53 +82,53 @@ Received: from tomti.i.net-space.pl (84.10.22.86) by
  AM6PR0502CA0048.eurprd05.prod.outlook.com (2603:10a6:20b:56::25) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3912.17 via Frontend
- Transport; Tue, 2 Mar 2021 18:03:32 +0000
+ Transport; Tue, 2 Mar 2021 18:03:34 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 05d03c0e-44a6-461a-59b0-08d8dda57e24
-X-MS-TrafficTypeDiagnostic: BN6PR10MB1937:
+X-MS-Office365-Filtering-Correlation-Id: 65f00980-c865-49fb-f4c9-08d8dda57f21
+X-MS-TrafficTypeDiagnostic: BN6PR10MB1314:
 X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <BN6PR10MB19375058CF0BBFA634C6E814E3999@BN6PR10MB1937.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:4125;
+X-Microsoft-Antispam-PRVS: <BN6PR10MB1314B427B86022D12FA23F17E3999@BN6PR10MB1314.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:7691;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: BleHrUUn4l07nndO+DYpqgkSfhg5c57SqEYHcnuk6BGfxISGfDzS0gHNA1z5nrvdDihSp7a0Y6h/fF756a3sxLHD7P6H55oiap+nYSQVv83BrLIwO4QaNcDbTC+9jdGRuCO7UYz+1LzD7iXb/moKHrIEjlBRaV+cMBym44sHxOpKWaXodnGf1C36uhE2yZOXNhvJDgOV7994jnyptTeO693ktt083Ht1FK5+RprJPj5pt4DTkFf7mtB/ILoVBUliCoJOyXCBeMGsdvlBWrnjNdqAS+7ZWvLkEknQq/MS/GCnTl7PF0PrGsIvrhbvUGrzQyeJjiqN2LW0U60Vbe1Nk/QwrZtqZeLySKfKT2vmO6ZHWryYqCzaGolghBQl2BD0i2EVF1tWv6KywE5Aqk6s6N0Y+30QXR3Iyr6QvO1vsCmbd4e53iQFxJthus3AxL3U5zkGsfCcQ1jTDTPGW9UaJb9lyv320QwnzogovwSRjgFNicRNrqv0dEgYhvqy86kF1sUq4d89q9HoJhLGsTyTUA==
+X-Microsoft-Antispam-Message-Info: 5xx+30heDjDNquFU7TLgqUvz9iYEIvT+UQsSCUBUPOKncgRl3dYVVp3Ddb8lhZIqIjqoLA6au7nFt9RbD3oWQ6h5PbWThWyQL2V/qSZnhLNouIVssh+cogofetLXYIqGSOG1vd6DBtOh8rf7nknxbbbo0sqLECfy4QJNIr0jT1Uc29zAda4H53WQtS45402Ykv0YaiBIu3/7eepR6OswC4tIDIOFlhBUA98BOY7Ans1dMUQDiDcXYRQaavmVYhjDAnGhpxOaMM5UC2+LKJn+8FBAVT/LVBMfGE8TqA20Z6AG98iaJWH0cR69FYuy4mKRm1yY2p5R6u2ncdUXD6YD+2og+qhuCXYCkcsvBz64P8HNLN9H7WtY2m6xcElX2znHJnuHszDCmhoVsGaxkr9Kw0C4VmguCPM6yFd9NTOmoSwAWgLkybhxldBoV9jqf/CNpN7wvPriz2jBKI37H+UH41xOYjVm7fNXs5nzaNn4BHIwEC1pqQv7i4TLffl0uAsPhH7f7E+jYRIZZEQPjnRYzw==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(136003)(396003)(346002)(39860400002)(366004)(376002)(8936002)(5660300002)(6666004)(6506007)(186003)(66946007)(6486002)(66476007)(2616005)(66556008)(8676002)(6512007)(26005)(6916009)(1076003)(956004)(86362001)(44832011)(2906002)(16526019)(478600001)(36756003)(316002)(52116002);
+ SFS:(346002)(396003)(376002)(366004)(136003)(39860400002)(6916009)(26005)(52116002)(16526019)(316002)(8676002)(44832011)(186003)(8936002)(66476007)(2616005)(956004)(478600001)(66946007)(6512007)(86362001)(6666004)(1076003)(2906002)(6506007)(6486002)(83380400001)(66556008)(5660300002)(36756003);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?t04pamboDkQIb+OghoRy9D6XTROYNA0Aa6ikYmFyH4Qzd3dsTUAC4EXqQjEj?=
- =?us-ascii?Q?kZI4w++gvM7amMKYJaMrpniczDKdJU1cxoCbF/POsmGPbWNDZVl72PfgNqYZ?=
- =?us-ascii?Q?/kF07822WGQrooJu0FPDrbrh0eoJNIsIr8OKqIAOZtk74jQNrrW40fxGSdiX?=
- =?us-ascii?Q?cVao0SBa+DmOghFhovjufCDY/uZ9LCIlURV8VDBUcp54Rps33t2tD33uNL8L?=
- =?us-ascii?Q?ugkTsGEULDyVkWE2PnL4xnIMixC0YGjYZ8mslcBkbjH6bsGjaBDYG+JoyG0P?=
- =?us-ascii?Q?YCaiM3qLb9hHLintJrEosmsbB+ZrXdAR9GPEsvMEG4MlRM3kQK8YJpIghTBM?=
- =?us-ascii?Q?R0rGa6xGzW5E91Hp/D6Qg19Xm2kSzGyVdg2vNFXGw3s8kzbvfit7nBwHakiX?=
- =?us-ascii?Q?nsrHse03bXbLrd2x76KCdHJ5jxsgI1iV9F3RTtfn1rs4gacRBiLDcP2paZhR?=
- =?us-ascii?Q?iYBY1oOL4mhWBgWiyqpdO5aWdh44hQrr9IkLMxDDNZ3YKuNWuMpcgrAB5lsF?=
- =?us-ascii?Q?+uK3i2pwS7uLyvtQSSuc0o97jUcBsf/jAh55TAbD4vTimhFaSzWJGPd78Ztt?=
- =?us-ascii?Q?J93cdgKIG5TeRqtCIg715l3oerEOexY9XS98CUpx872wqtD4ZlI1rNzQDFOk?=
- =?us-ascii?Q?gvpY2rx7HD/PQJobNsXskjjnfsKQXXq4JVmPXtUxH9y94F9KZZKiVr6EBzLq?=
- =?us-ascii?Q?/yHKiJAvWk8LggRWCUEaHHNw25WuK5gZPKCJYP09hcPHzymkfoZLJwpHzlnI?=
- =?us-ascii?Q?vhAokMfLQqhQKle08Lo8KzulFAxXDN3ng/4Q6lE2ThsIWRU6qe0Haj4iLsl+?=
- =?us-ascii?Q?z5hx4QnaJcWcPlz4x45HIiWXlEI0A7lsXW+t4DTMRENxrTbc2DBoBRSAgoj0?=
- =?us-ascii?Q?8m6+KIdHtYtvloBL2sBG8xdIS4838/gLMA9IE5M2vllEMUNNTYnfb930nEVK?=
- =?us-ascii?Q?psfODqzKCKJvoJluDbtP6zF0KTGzigi7qZVidoznLaMozjlPpZcC652nXODO?=
- =?us-ascii?Q?J9UGmPdBbqQfAHXJFQ1ULab0qLUNHg4AUlQcU4qNFPSGWxHv4z/sYXB6g4DL?=
- =?us-ascii?Q?W2UgmpL8We4JTIhvNsf0HXs5poQLna+9rLeQks+vCIlKk5QjOsALBkNYjyO2?=
- =?us-ascii?Q?n80QYJzVNfHoBLRBZJSzgxJLJXbxP9soG2l1CD6yv7VgHJCWSPDo6wpSO1HM?=
- =?us-ascii?Q?E5ImFqBT4OWgCUDw66lBimtiCeKEevPBuWBcDuZSUGUt5VZNscJg5TPbBOdh?=
- =?us-ascii?Q?JNrzT44m6Hn6RNID5fnpB7XWBOxHeX8Gi89NUHC2WzoqpBKrdHQAm+pmrLFu?=
- =?us-ascii?Q?9QcCXLJYQiIy3hsVE6lZv5Hj?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?RhoUJcVNu+oZeh3URdql5s5gOwb4ndssIqGwtONrrPxzHbZG43fslhW/7IIZ?=
+ =?us-ascii?Q?t5TY16Qp4wLkGpvUOCf6foebKt+DrdZnZE/PxccvSVT8JaD6DnyPgF/iBPm3?=
+ =?us-ascii?Q?macBvhdJ/1B1X2EiQmSEzWAHSrSJCuzeQQYXveNNqtpyKOgkh3e59aZpJkpL?=
+ =?us-ascii?Q?wxYDCM0Stu3tjvWRso+XIKpI5BjGI5pdc3eSizqIoRzZ+c+sBQ2FiYscs0Nb?=
+ =?us-ascii?Q?cMK1jeJ6mS7dPXQLVkygpcFWkPAD9jd0yafVGAOSH2xfN5s1uqmjwOitMw+5?=
+ =?us-ascii?Q?ZPQ2EDF4QRkUy0tPikPMnBHokKEcBHhDSEghf7Pwd94xEL6C994irVuRbE9h?=
+ =?us-ascii?Q?siq/IDpvNZHqjOL7tR3DVpAu8RbRTF0YVkeV2XpBlZAjnBpB5hP3h/r6Vl/2?=
+ =?us-ascii?Q?VUwCELQilQ/9VdKMV9JBDqhDCHyNfF1UsQkec6sdOmUklmYR/EcWbpAQZlBE?=
+ =?us-ascii?Q?wxbghFpoIuZL7xNON3QplpBs4oWDjx0ApRcVTPRiJ7/M3SI5QLxav9tPUp0o?=
+ =?us-ascii?Q?Z7PeoS1VOXO7Y29M0mKsHlJYJgWH61e+a7r36DRa4QgwAZL8S2innCUPd8GW?=
+ =?us-ascii?Q?2hXxCAM+dLSLNRByWjQsayimrYIhsyd6qi7mep+Ke6+32zfJ98ZQAcvwir+Y?=
+ =?us-ascii?Q?TdkTRoqSveVxssV41xqOLC414H2s4BBJnTgAvV5HLl+Tl8VTB7ORd8odF6MK?=
+ =?us-ascii?Q?bcCKlBH1rTDrTm/OehNfAz6UWCJXgd+/pASqLlA8+GfFVNeB6CML5PEX0qBH?=
+ =?us-ascii?Q?BOU+8B7+Lp+QGhoIvWEsPeL8NhtZCFZxrE8sMEorWjGG0828OjIgoSAvk1Sm?=
+ =?us-ascii?Q?QpKEkP2p6jkXkLiWf4WdBFR++VsBVVz2vPc2mVL9mDhJ98Ags3+rh77W47wx?=
+ =?us-ascii?Q?5Z7gonDbn/3oll/ugULcxrTm7bFecB1ZSdCEuD4cPThw8p3pK78HiVfd+YH+?=
+ =?us-ascii?Q?omAXNJYXiBrrqPmCSJ/7WwqPWqoXp8F97t5NHqEFCKbHD8FZKqS5urW3n5Ab?=
+ =?us-ascii?Q?5cJVkRsHdp+cLz632SVnkfSabCb9kT932W4sE4aKGAcHtFZ45U43Yww1/DJC?=
+ =?us-ascii?Q?d9+MR1aHU9s1NZfLvEakK24eSHXGcZ3AMCQX/OszBWV7faDBNilzCg0MuqcW?=
+ =?us-ascii?Q?OomgMKSUX75I8hF0bQ+8ejuB2uNVibkHKY3c5/bVLJpEjBmXTJR8hESyVk8S?=
+ =?us-ascii?Q?jDSubR4bSBZMcLX3PM51CxmjCDUhODHi/YUHJIev9xXc6HHS+uambGvhDt43?=
+ =?us-ascii?Q?yAY4Svu7VbyylzSUDVnLjW1ptPwed89ACiNRvX06nstjKW/IFGP0oKHQOlRj?=
+ =?us-ascii?Q?382tk+lFm4MnvxGhamlDIVhj?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 05d03c0e-44a6-461a-59b0-08d8dda57e24
+X-MS-Exchange-CrossTenant-Network-Message-Id: 65f00980-c865-49fb-f4c9-08d8dda57f21
 X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:03:32.9758 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Mar 2021 18:03:35.0166 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Qiaehz+sjGxbi4ImMiJY216+h+uEJ0Vuigvmv1SXFXeMzn+d/4U81KqT1LHp/9ZYTFvrhgbNSeLMEJ4mAlEzXA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN6PR10MB1937
+X-MS-Exchange-CrossTenant-UserPrincipalName: V9brjqpQkxTshOxiKxb4lHAXSxjL5ju23lNajpeG2NgAXGoX3r0VLoNOkhpw57APn+2+Vy0wAPdLGhAnnm4+0Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN6PR10MB1314
 X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9911
  signatures=668683
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
@@ -165,56 +165,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Mar 2021 18:04:19 -0000
+X-List-Received-Date: Tue, 02 Mar 2021 18:04:25 -0000
 
 From: Daniel Axtens <dja@axtens.net>
 
-Fuzzing found the following crash:
+Commit 9acdcbf32542 (use single quotes in menuentry setparams command)
+says that expressing a quoted single quote will require 3 characters. It
+actually requires (and always did require!) 4 characters:
 
-  search -hhhhhhhhhhhhhf
+  str: a'b => a'\''b
+  len:  3  => 6 (2 for the letters + 4 for the quote)
 
-We didn't allocate enough option space for 13 hints because the
-allocation code counts the number of discrete arguments (i.e. argc).
-However, the shortopt parsing code will happily keep processing
-a combination of short options without checking if those short
-options require an argument. This means you can easily end writing
-past the allocated option space.
+This leads to not allocating enough memory and thus out of bounds writes
+that have been observed to cause heap corruption.
 
-This fixes a OOB write which can cause heap corruption.
+Allocate 4 bytes for each single quote.
 
-Fixes: CVE-2021-20225
+Commit 22e7dbb2bb81 (Fix quoting in legacy parser.) does the same
+quoting, but it adds 3 as extra overhead on top of the single byte that
+the quote already needs. So it's correct.
+
+Fixes: 9acdcbf32542 (use single quotes in menuentry setparams command)
+Fixes: CVE-2021-20233
 
 Reported-by: Daniel Axtens <dja@axtens.net>
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/lib/arg.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ grub-core/commands/menuentry.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/lib/arg.c b/grub-core/lib/arg.c
-index 8439a0062..ade82d5dc 100644
---- a/grub-core/lib/arg.c
-+++ b/grub-core/lib/arg.c
-@@ -299,6 +299,19 @@ grub_arg_parse (grub_extcmd_t cmd, int argc, char **argv,
- 		 it can have an argument value.  */
- 	      if (*curshort)
- 		{
-+		  /*
-+		   * Only permit further short opts if this one doesn't
-+		   * require a value.
-+		   */
-+		  if (opt->type != ARG_TYPE_NONE &&
-+		      !(opt->flags & GRUB_ARG_OPTION_OPTIONAL))
-+		    {
-+		      grub_error (GRUB_ERR_BAD_ARGUMENT,
-+				  N_("missing mandatory option for `%s'"),
-+				  opt->longarg);
-+		      goto fail;
-+		    }
-+
- 		  if (parse_option (cmd, opt, 0, usr) || grub_errno)
- 		    goto fail;
- 		}
+diff --git a/grub-core/commands/menuentry.c b/grub-core/commands/menuentry.c
+index 9164df744..720e6d8ea 100644
+--- a/grub-core/commands/menuentry.c
++++ b/grub-core/commands/menuentry.c
+@@ -230,7 +230,7 @@ setparams_prefix (int argc, char **args)
+       len += 3; /* 3 = 1 space + 2 quotes */
+       p = args[i];
+       while (*p)
+-	len += (*p++ == '\'' ? 3 : 1);
++	len += (*p++ == '\'' ? 4 : 1);
+     }
+ 
+   result = grub_malloc (len + 2);
 -- 
 2.11.0
 
