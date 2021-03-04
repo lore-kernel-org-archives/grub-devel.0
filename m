@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lHcoq-0006lA-73
-	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:24 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35976)
+	id 1lHcos-0006qr-A3
+	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:26 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36006)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHcol-0006ed-Mt
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:20 -0500
-Received: from mail-pg1-x535.google.com ([2607:f8b0:4864:20::535]:33223)
+ id 1lHcop-0006je-D3
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:23 -0500
+Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534]:40152)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHcoe-0001px-1J
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:17 -0500
-Received: by mail-pg1-x535.google.com with SMTP id g4so17769371pgj.0
- for <grub-devel@gnu.org>; Wed, 03 Mar 2021 17:30:10 -0800 (PST)
+ id 1lHcof-0001q2-UM
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:21 -0500
+Received: by mail-pg1-x534.google.com with SMTP id b21so17739877pgk.7
+ for <grub-devel@gnu.org>; Wed, 03 Mar 2021 17:30:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=jfrt2G21uHKkxHKXO2FmTvF/G+loMmLOCybErCo07o4=;
- b=P8Etpnj0zPJM3eI/2dOXXw3DjCvz3/ojijoVLhzfP+6Z2f7ntXai7WX1JpIGve3O4U
- 2PNfj+esne23zVCWjb2W8WHJsnhrdNCNTkSXMbrMXVJDqfeMRguzHqf2zVXGANTODAv1
- 6IKkFKR220xULXLWSj61imgxVqqDrONxKp0lTEJPargI5JXicdIMRhyKRqufPRbZCbnA
- t74wSOyJwGcK0Lm5YnlUKYoTxRvlQoc9daq3c/etM48tmjBs9fYyGS2uZL2nKog7oZ+k
- rWRT+yIKZfPBGLvJut+zEy0V+qcnXKDImMFHEZA92wR9zxSI08R2Xc9Iu2k3TY0v+Hhn
- THKw==
+ bh=oc80lgwa4IQWsMU+p3qjN/Uym0t0VOFRlUqraKhmfZE=;
+ b=FL6b0DVaZ3FOKXkvnfb6uLdaM5tqgi/dZQIKxsKN/iOdkt0czT2UoTGbNwaAy2txdX
+ l5SeCFuWzAqDU90+LGZSPK1kS5S51Ib8NuKyzZ6Z0B9UkDmGT5OWsEFIb6IjgHIIZLMk
+ aIQs7WxS4kxv8OuD96jw6UhNbbl6OAfq0aLpvex+Q5j1uiGrLHgbmHC4Kd7jnf88ItHa
+ wLWIPm9YzDi212Zw4Rg+5N39AWslRCAYZ84sVGBRCWnf9FPyixDgJvZkLCR24NJOW2Cq
+ 5cHR3WajAiDQVrF02DBLaAZT0kjs9mOQWJiOm/ryRFgJ213DcVkUHv612LK+utWCgaYo
+ 6vLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=jfrt2G21uHKkxHKXO2FmTvF/G+loMmLOCybErCo07o4=;
- b=Z8On3sIjOWUpCeLqvPfQ/WEi4T3OF8BarKDfpKQG3TPCChws7lWVQpSkpyg51pKLbQ
- mkYm2pMVwTsKJ4vYQwOFWz38UXL/dUYu8S/kqSgABn+W8kAB2lhspphfgzRBH6vcObGO
- JYgaeCloTObnEjVBFsDOWtz9Ensj/SYWlmiGppmM80wMMdmpO60cJtV2jEKDmDHr8Aud
- Zol+uWD6rN18ApR1YqVw0ITM//7gpUOyQfdV37px9IAcKDGrwExfIW/Lhu64n2Y4FWxd
- bS2RrfnJaygDXo34hLnjiSF5Zd0tNddbjvwXviXxesiQ3pellRXHtpRc3MTZb/uNX4av
- +iNA==
-X-Gm-Message-State: AOAM532cYsJIObI5FH8qzN3YqrpKJPD6wRtFswSt3+1K4RJ8+4jBPDMF
- xOPDyAGqnb3eA9sYzd8AhPgPY/GmGFQ8AQ==
-X-Google-Smtp-Source: ABdhPJwq8aX+EE/NdZxvHfQmnRsUwVw7WoH7/fcexEp95Owvnp9VeJLbPMSXC7XuQjQQ22UbIMYI7Q==
-X-Received: by 2002:a63:ed02:: with SMTP id d2mr1570508pgi.67.1614821409834;
- Wed, 03 Mar 2021 17:30:09 -0800 (PST)
+ bh=oc80lgwa4IQWsMU+p3qjN/Uym0t0VOFRlUqraKhmfZE=;
+ b=k6PFzOiiRcKom4/IVL96mc7njgokiXq+9e96m1fD0Jg/8rpz8PeM9flTTQnaVVK5l2
+ KwDEkP3krFYfoU99yOa2FOUrJp2VOIxlBGnJZaNbFSdfBvd5O7xH8D04vxUfzBhBiBdn
+ i+nMtyTHWw+eNdqnpeoYEV6boMIoobwt4HsPGE6/m02d6J7ygV8h5Y0b+Q813da+P+YC
+ 3jEHiBznSJxpudgBfiRmR2biEP5CBy1OhbR7nVJdusZfSXR3UCQFAxcdQkVek7TqL7OH
+ ezyx58N9uSYGHwTxBChIoCUgM8ohoTd07kM/Prh+6Wlp7IH9+UZkON0uGi0lAjeM99v+
+ ArQg==
+X-Gm-Message-State: AOAM532GnQGVm6SnmRRp9BrLiv9eBgA1t/GvshKFcJQvYBuVtMYcp1Ou
+ 0BkhfZ37Ao6OOBIk7K4rM6Fu5UPZyMtZPw==
+X-Google-Smtp-Source: ABdhPJylwzoTOkKXYxW7qZEfUaif9vcZCMQv3g8VClxQCGhHAMMwQyN0dPX5UNGnKwlrv7DWSF/IVA==
+X-Received: by 2002:a62:1791:0:b029:1ed:161e:9083 with SMTP id
+ 139-20020a6217910000b02901ed161e9083mr1505945pfx.68.1614821412401; 
+ Wed, 03 Mar 2021 17:30:12 -0800 (PST)
 Received: from localhost.localdomain
  ([2605:a601:aac5:3700:a76b:9596:1e1a:28ee])
- by smtp.gmail.com with ESMTPSA id c193sm318190pfc.180.2021.03.03.17.30.07
+ by smtp.gmail.com with ESMTPSA id c193sm318190pfc.180.2021.03.03.17.30.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 03 Mar 2021 17:30:09 -0800 (PST)
+ Wed, 03 Mar 2021 17:30:12 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 10/13] error: Use format code PRIxGRUB_UINT64_T for 64-bit
- arg in grub_error
-Date: Wed,  3 Mar 2021 19:29:15 -0600
-Message-Id: <059d2b9dbbaaf0f61c793b44118f6281f3d3d2ff.1614820843.git.development@efficientek.com>
+Subject: [PATCH v5 11/13] error: Use format code PRIuGRUB_UINT64_T for 64-bit
+ typed fileblock in grub_error
+Date: Wed,  3 Mar 2021 19:29:16 -0600
+Message-Id: <bbc491f4271912aa56840bad32d9dfff8a46922b.1614820843.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1614820843.git.development@efficientek.com>
 References: <cover.1613700218.git.development@efficientek.com>
  <cover.1614820843.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::535;
- envelope-from=development@efficientek.com; helo=mail-pg1-x535.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
+ envelope-from=development@efficientek.com; helo=mail-pg1-x534.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,111 +80,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Mar 2021 01:30:20 -0000
-
-The macro ELF_R_TYPE does not change the underlying type. Here its argument
-is a 64-bit Elf64_Xword. Make sure the format code matches.
-
-For the riscv architecture, rel->r_info could be either Elf32_Xword or
-Elf64_Xword depending on if 32 or 64-bit risc is being built. So cast to
-64-bit value regardless.
+X-List-Received-Date: Thu, 04 Mar 2021 01:30:24 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/efiemu/i386/loadcore64.c | 3 ++-
- grub-core/kern/arm64/dl.c          | 3 ++-
- grub-core/kern/ia64/dl.c           | 3 ++-
- grub-core/kern/riscv/dl.c          | 5 +++--
- grub-core/kern/sparc64/dl.c        | 3 ++-
- grub-core/kern/x86_64/dl.c         | 3 ++-
- 6 files changed, 13 insertions(+), 7 deletions(-)
+ grub-core/fs/hfsplus.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/efiemu/i386/loadcore64.c b/grub-core/efiemu/i386/loadcore64.c
-index 18facf47f..7316efc39 100644
---- a/grub-core/efiemu/i386/loadcore64.c
-+++ b/grub-core/efiemu/i386/loadcore64.c
-@@ -122,7 +122,8 @@ grub_arch_efiemu_relocate_symbols64 (grub_efiemu_segment_t segs,
-                     break;
- 		  default:
- 		    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--				       N_("relocation 0x%x is not implemented yet"),
-+				       N_("relocation 0x%" PRIxGRUB_UINT64_T
-+					  " is not implemented yet"),
- 				       ELF_R_TYPE (rel->r_info));
- 		  }
- 	      }
-diff --git a/grub-core/kern/arm64/dl.c b/grub-core/kern/arm64/dl.c
-index fb0337319..401672374 100644
---- a/grub-core/kern/arm64/dl.c
-+++ b/grub-core/kern/arm64/dl.c
-@@ -184,7 +184,8 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 
- 	default:
- 	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--			     N_("relocation 0x%x is not implemented yet"),
-+			     N_("relocation 0x%" PRIxGRUB_UINT64_T
-+				" is not implemented yet"),
- 			     ELF_R_TYPE (rel->r_info));
- 	}
-     }
-diff --git a/grub-core/kern/ia64/dl.c b/grub-core/kern/ia64/dl.c
-index ebcf31629..ddf240976 100644
---- a/grub-core/kern/ia64/dl.c
-+++ b/grub-core/kern/ia64/dl.c
-@@ -137,7 +137,8 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
+index 9c4e4c88c..b538f52e0 100644
+--- a/grub-core/fs/hfsplus.c
++++ b/grub-core/fs/hfsplus.c
+@@ -188,7 +188,8 @@ grub_hfsplus_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+ 	  || !nnode)
+ 	{
+ 	  grub_error (GRUB_ERR_READ_ERROR,
+-		      "no block found for the file id 0x%x and the block offset 0x%x",
++		      "no block found for the file id 0x%x and the block"
++		      " offset 0x%"PRIuGRUB_UINT64_T,
+ 		      node->fileid, fileblock);
  	  break;
- 	default:
- 	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--			     N_("relocation 0x%x is not implemented yet"),
-+			     N_("relocation 0x%"PRIxGRUB_UINT64_T
-+				" is not implemented yet"),
- 			     ELF_R_TYPE (rel->r_info));
  	}
-     }
-diff --git a/grub-core/kern/riscv/dl.c b/grub-core/kern/riscv/dl.c
-index 6fb8385ef..e6c4f89ff 100644
---- a/grub-core/kern/riscv/dl.c
-+++ b/grub-core/kern/riscv/dl.c
-@@ -331,8 +331,9 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 	  break;
- 	default:
- 	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--			     N_("relocation 0x%x is not implemented yet"),
--			     ELF_R_TYPE (rel->r_info));
-+			     N_("relocation 0x%"PRIxGRUB_UINT64_T
-+				" is not implemented yet"),
-+			     (grub_uint64_t) ELF_R_TYPE (rel->r_info));
- 	}
-     }
- 
-diff --git a/grub-core/kern/sparc64/dl.c b/grub-core/kern/sparc64/dl.c
-index 739be4717..60ce183fb 100644
---- a/grub-core/kern/sparc64/dl.c
-+++ b/grub-core/kern/sparc64/dl.c
-@@ -177,7 +177,8 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 	  break;
- 	default:
- 	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--			     N_("relocation 0x%x is not implemented yet"),
-+			     N_("relocation 0x%"PRIxGRUB_UINT64_T
-+				" is not implemented yet"),
- 			     ELF_R_TYPE (rel->r_info));
- 	}
-     }
-diff --git a/grub-core/kern/x86_64/dl.c b/grub-core/kern/x86_64/dl.c
-index 3a73e6e6c..8d2800c9e 100644
---- a/grub-core/kern/x86_64/dl.c
-+++ b/grub-core/kern/x86_64/dl.c
-@@ -107,7 +107,8 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 
- 	default:
- 	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--			     N_("relocation 0x%x is not implemented yet"),
-+			     N_("relocation 0x%"PRIxGRUB_UINT64_T
-+			        " is not implemented yet"),
- 			     ELF_R_TYPE (rel->r_info));
- 	}
-     }
 -- 
 2.27.0
 
