@@ -1,67 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lHcos-0006qr-A3
-	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:26 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36006)
+	id 1lHcot-0006rz-Hb
+	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:27 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36020)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHcop-0006je-D3
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:23 -0500
-Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534]:40152)
+ id 1lHcor-0006ok-A8
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:25 -0500
+Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532]:43211)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHcof-0001q2-UM
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:21 -0500
-Received: by mail-pg1-x534.google.com with SMTP id b21so17739877pgk.7
- for <grub-devel@gnu.org>; Wed, 03 Mar 2021 17:30:13 -0800 (PST)
+ id 1lHcoj-0001qq-53
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:23 -0500
+Received: by mail-pg1-x532.google.com with SMTP id n10so17722832pgl.10
+ for <grub-devel@gnu.org>; Wed, 03 Mar 2021 17:30:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=oc80lgwa4IQWsMU+p3qjN/Uym0t0VOFRlUqraKhmfZE=;
- b=FL6b0DVaZ3FOKXkvnfb6uLdaM5tqgi/dZQIKxsKN/iOdkt0czT2UoTGbNwaAy2txdX
- l5SeCFuWzAqDU90+LGZSPK1kS5S51Ib8NuKyzZ6Z0B9UkDmGT5OWsEFIb6IjgHIIZLMk
- aIQs7WxS4kxv8OuD96jw6UhNbbl6OAfq0aLpvex+Q5j1uiGrLHgbmHC4Kd7jnf88ItHa
- wLWIPm9YzDi212Zw4Rg+5N39AWslRCAYZ84sVGBRCWnf9FPyixDgJvZkLCR24NJOW2Cq
- 5cHR3WajAiDQVrF02DBLaAZT0kjs9mOQWJiOm/ryRFgJ213DcVkUHv612LK+utWCgaYo
- 6vLw==
+ bh=HT+lnmDKvUXO2OWUWus+igzTYOwnoa7mfzkw3aSZJuo=;
+ b=ztgZbx1h0FdVleUaHfaOkHwNPmiJ/e40JxQ2uC47VB+mhF+2rUBf7j7JAFJLR4kk5U
+ eQ8x62t6aWcFW4k9looWZA4DnpCM2weSJdcvCsio4Xb0wRYGZ/6cRnutGW2G16BKSuDc
+ sRKJpAxsiizVliqd9foLZ4YTr3OkoQDpw5ZWjP6P/XIHj60+jHEVYXhi2YBNXjt6kKVA
+ Uk1JdnJ8hwoGt9wsVzTaFD6//UT4fDdns2opfM3Ls1B/BwyLpOOLH4lnlcaeY2ltpbKl
+ B6Axcu9tEz9vjxtCnQU9QnvGCnUKdDgJyIcu89XELhU1fMeibGBdGMg/uNw5AdyYE1vj
+ 6kNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=oc80lgwa4IQWsMU+p3qjN/Uym0t0VOFRlUqraKhmfZE=;
- b=k6PFzOiiRcKom4/IVL96mc7njgokiXq+9e96m1fD0Jg/8rpz8PeM9flTTQnaVVK5l2
- KwDEkP3krFYfoU99yOa2FOUrJp2VOIxlBGnJZaNbFSdfBvd5O7xH8D04vxUfzBhBiBdn
- i+nMtyTHWw+eNdqnpeoYEV6boMIoobwt4HsPGE6/m02d6J7ygV8h5Y0b+Q813da+P+YC
- 3jEHiBznSJxpudgBfiRmR2biEP5CBy1OhbR7nVJdusZfSXR3UCQFAxcdQkVek7TqL7OH
- ezyx58N9uSYGHwTxBChIoCUgM8ohoTd07kM/Prh+6Wlp7IH9+UZkON0uGi0lAjeM99v+
- ArQg==
-X-Gm-Message-State: AOAM532GnQGVm6SnmRRp9BrLiv9eBgA1t/GvshKFcJQvYBuVtMYcp1Ou
- 0BkhfZ37Ao6OOBIk7K4rM6Fu5UPZyMtZPw==
-X-Google-Smtp-Source: ABdhPJylwzoTOkKXYxW7qZEfUaif9vcZCMQv3g8VClxQCGhHAMMwQyN0dPX5UNGnKwlrv7DWSF/IVA==
-X-Received: by 2002:a62:1791:0:b029:1ed:161e:9083 with SMTP id
- 139-20020a6217910000b02901ed161e9083mr1505945pfx.68.1614821412401; 
- Wed, 03 Mar 2021 17:30:12 -0800 (PST)
+ bh=HT+lnmDKvUXO2OWUWus+igzTYOwnoa7mfzkw3aSZJuo=;
+ b=K+R/gur9hMVw0xtrbHyvoU99I1CsHYHyCAArxUxjLklGUaq02K413q0Evqtq3zqoZN
+ ROaqdQMg/z7T1R20HfmrP9o1HQlO2Dnu9ER8+iDjTN1cuutJrIIiPUhXykCRNL8gn6o1
+ sGVfAKSjL6nyhFPGTzsn2UEAvmgi3qtUjZzdWDNDhVi34JzTl9UqQh1g2jICsISEdusz
+ eWvl9CJQzz25E3dGA+RQaFgv2oQCHFSIK8X0CTeLXUt5QJonJ+qC6Zaqkhse4VwvMWXR
+ vdOgwHjC/lueB+9MNEhDlvH3detV4cbr45RqZINTCW6cxkpEiURJn9ioXxA+A7ofQQn2
+ n+6A==
+X-Gm-Message-State: AOAM5317PaWxzvKv1+1uaATUeqkc6flgZQIXVlCXQwUhdQ5+DJyGbz8O
+ knPtMNIS6U8xnW3rTqv/AU/bmzeJL5eaIA==
+X-Google-Smtp-Source: ABdhPJzHOpn0Lt3SepYuALFuJVpDPuETiVTgOozjPAxOEo/tEC98v4QeWb5FAGCQ6nJKiehfnrg0NQ==
+X-Received: by 2002:a63:4c4e:: with SMTP id m14mr1561249pgl.35.1614821415164; 
+ Wed, 03 Mar 2021 17:30:15 -0800 (PST)
 Received: from localhost.localdomain
  ([2605:a601:aac5:3700:a76b:9596:1e1a:28ee])
- by smtp.gmail.com with ESMTPSA id c193sm318190pfc.180.2021.03.03.17.30.10
+ by smtp.gmail.com with ESMTPSA id c193sm318190pfc.180.2021.03.03.17.30.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 03 Mar 2021 17:30:12 -0800 (PST)
+ Wed, 03 Mar 2021 17:30:14 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 11/13] error: Use format code PRIuGRUB_UINT64_T for 64-bit
- typed fileblock in grub_error
-Date: Wed,  3 Mar 2021 19:29:16 -0600
-Message-Id: <bbc491f4271912aa56840bad32d9dfff8a46922b.1614820843.git.development@efficientek.com>
+Subject: [PATCH v5 12/13] error: Use format code llu for 64-bit uint
+ bp->blk_prop in grub_error
+Date: Wed,  3 Mar 2021 19:29:17 -0600
+Message-Id: <1dfc86c840fdefa3ab94a97d8e8fb63c788b9999.1614820843.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1614820843.git.development@efficientek.com>
 References: <cover.1613700218.git.development@efficientek.com>
  <cover.1614820843.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
- envelope-from=development@efficientek.com; helo=mail-pg1-x534.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::532;
+ envelope-from=development@efficientek.com; helo=mail-pg1-x532.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,27 +79,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Mar 2021 01:30:24 -0000
+X-List-Received-Date: Thu, 04 Mar 2021 01:30:25 -0000
+
+For some reason PRIuGRUB_UINT64_T is not expanding to llu, but to lu, which
+causes the format string check to fail. Use literal and force cast until
+this is debugged.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/fs/hfsplus.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ grub-core/fs/zfs/zfs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
-index 9c4e4c88c..b538f52e0 100644
---- a/grub-core/fs/hfsplus.c
-+++ b/grub-core/fs/hfsplus.c
-@@ -188,7 +188,8 @@ grub_hfsplus_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
- 	  || !nnode)
- 	{
- 	  grub_error (GRUB_ERR_READ_ERROR,
--		      "no block found for the file id 0x%x and the block offset 0x%x",
-+		      "no block found for the file id 0x%x and the block"
-+		      " offset 0x%"PRIuGRUB_UINT64_T,
- 		      node->fileid, fileblock);
- 	  break;
- 	}
+diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
+index b6e1e178d..a3691d220 100644
+--- a/grub-core/fs/zfs/zfs.c
++++ b/grub-core/fs/zfs/zfs.c
+@@ -1869,8 +1869,8 @@ zio_read (blkptr_t *bp, grub_zfs_endian_t endian, void **buf,
+     {
+       if (BPE_GET_ETYPE(bp) != BP_EMBEDDED_TYPE_DATA)
+ 	return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+-			   "unsupported embedded BP (type=%u)\n",
+-			   BPE_GET_ETYPE(bp));
++			   "unsupported embedded BP (type=%llu)\n",
++			   (long long unsigned int)BPE_GET_ETYPE(bp));
+       lsize = BPE_GET_LSIZE(bp);
+       psize = BF64_GET_SB(grub_zfs_to_cpu64 ((bp)->blk_prop, endian), 25, 7, 0, 1);
+     }
 -- 
 2.27.0
 
