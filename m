@@ -1,67 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lHcoT-0006Ry-9V
-	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:01 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35832)
+	id 1lHcoW-0006UP-5s
+	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:05 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35850)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHcoO-0006PI-F7
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:29:56 -0500
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634]:39914)
+ id 1lHcoR-0006Rb-PA
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:00 -0500
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d]:33256)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHcoK-0001gx-RD
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:29:56 -0500
-Received: by mail-pl1-x634.google.com with SMTP id j6so1576602plx.6
- for <grub-devel@gnu.org>; Wed, 03 Mar 2021 17:29:51 -0800 (PST)
+ id 1lHcoN-0001hZ-IK
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 20:29:58 -0500
+Received: by mail-pl1-x62d.google.com with SMTP id c16so5667409ply.0
+ for <grub-devel@gnu.org>; Wed, 03 Mar 2021 17:29:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=FjNrzWyCD1wqzzwLDmSBuyy/UksqukrZdVlB1Gvc2Xw=;
- b=BZAOw5VSwzfgXC6PO6dx3BpRiPQnYJN0SCRKi7VBOt5Wzg04II2L+7hShG8bZIF5DU
- M14J4NRZzKGykmWu0pV0tYRupXoHKjk5iecblUQ3HMFbVCUI1oQZk5nOrTcCm6OW7L6l
- p8t9Smu/ah1rws5dJZkl2Ku3EmHCdI4JKdUoho9elHRz7QqeJej2fVPUwW33iz+N4LXZ
- hUKDaooVxsvR6Ln9je2FJ3LkhHnR0WLks8WMSqD0+qzhcz8ioLBuoA8dIAyGgL1OKUM/
- +fnNEecRx6pyEhBu2wkjNl6a2Q985pdFCNTm5EkVO2bZslSVBSsqY0O7Dx5BrJ88C8cY
- 6L/A==
+ bh=hCDWWwirCBY7iFrzo2z6HQUSHfn/UhwQs5oBhO1RbNQ=;
+ b=CaisIikop4oiNT/XoeI5DJFPg3sOcBxaAqE8at+k/Mx1vvpu4GaIfBvDInxVV72S21
+ 7Opwij8FDhmvcMN2+z9ghSB4Um7r9zMZXt0uE5zZTu8rypq8v4Shp5GqGWsNogexmXI9
+ 5hEtO6Z3INeC3riFb+FUV3NTosglPQAUYXSr0FAQkd9AbCT1C1m0vL5iaJREoKYdcn2y
+ rp/qztyRXiStMoP05Rz29NRtfoZxvcx1moenUyPNVNh9OCqfVg5xGUZvazZaI5AD0+TK
+ +LgofBsCEUerJ53To0ew+h2DOibKjsM8uJYSCqEFU6DV5u6X79Ky6JmU5XuYLF/fqupT
+ b58w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=FjNrzWyCD1wqzzwLDmSBuyy/UksqukrZdVlB1Gvc2Xw=;
- b=IAgfOSBScd0Lf1A7o9uKqt51qxW3SmdviignaJoJ0sXF7pc9XdPOJ2HOp3IHEEpNGx
- jpy/8t8F5r+n4yJifPwgzq/E0sLEDpml1pJZRs8fKxvIEriXqYdN6r9cfjk3si/L5foF
- S+aN7Rrnx1o3L9oxxU9HBVEMwHb8GGEvhtcptwx+ToxY9gz/Z2SJoApv3vbVD/8b1YSk
- Omy8K4TCMs+DBQWVwjwHFd+1FVMN3fBoghUn/rHQconYXlwyBbGgNBCwJbzs1uFfUjHY
- Ye4E9iept9MBqXvIsNybtJa/TFDlqXsZq/VyKpxWNyK20lEPCRM+KenY3+C+hZAE9kMK
- kjaQ==
-X-Gm-Message-State: AOAM531YOMuEN6hjC7DOpRpX8eHo0XWDshuQSjDfG1/4vebbGnU1qrHm
- OpezRBmVuf8jiAq1/UVhtF/DsuIWNNii/g==
-X-Google-Smtp-Source: ABdhPJwZIyxjA5s3yCnxlzLJfv5rmQccoUqzV9+xQ0PJmHkbk3Nt+ds22Ot6Ck4315/+XNCr9BTSIg==
-X-Received: by 2002:a17:902:7897:b029:e2:c149:cbe6 with SMTP id
- q23-20020a1709027897b02900e2c149cbe6mr1659118pll.68.1614821390658; 
- Wed, 03 Mar 2021 17:29:50 -0800 (PST)
+ bh=hCDWWwirCBY7iFrzo2z6HQUSHfn/UhwQs5oBhO1RbNQ=;
+ b=nPrgUwsVY1HLv1IliofHSDh908e9Yepr0yiSrSRoRHgN/gTnesQYwIJJNbqEpo6sJB
+ UJdOWPC6mvK848X54a+crNTW4jVXPdODmadwaT/ao03YzNWxZOWlU2kfIBdWZSPJVhEA
+ feWieFUF8r3j+VGaLgFRn74UQ4abAJ5ZUKg8vCb2nVvIg2FNGS+NVFWmt10Lo0GLsD4O
+ rS8lodTMFXMazhLRRRBc/Jl1GQsgKQCULSe5ZHyBF+JlF0lvkdtqO2U2IVIz5/dzj0/Z
+ 7EIRon+PSxVElheWKMK9zJoyfu/GEEeGijK64vv0oQbAHK1KhqAyqUGGxQHF6Toyr9Ho
+ 4fzA==
+X-Gm-Message-State: AOAM5330JN60ncCrvNeSUHA9RrsIg6QOLJ8Kl7WLExVE2HEJT8nqLAF0
+ mZie9YGY0f8q9GIkIq5VJMqfxp3SsnQmPA==
+X-Google-Smtp-Source: ABdhPJxGYImRcg9bOB2avfdlsl5tLbydn4oU0gpuHa2GVLHON2GP7VPs9ay97ENihcG+8SnloGVjCQ==
+X-Received: by 2002:a17:90b:941:: with SMTP id
+ dw1mr1949149pjb.35.1614821393351; 
+ Wed, 03 Mar 2021 17:29:53 -0800 (PST)
 Received: from localhost.localdomain
  ([2605:a601:aac5:3700:a76b:9596:1e1a:28ee])
- by smtp.gmail.com with ESMTPSA id c193sm318190pfc.180.2021.03.03.17.29.48
+ by smtp.gmail.com with ESMTPSA id c193sm318190pfc.180.2021.03.03.17.29.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 03 Mar 2021 17:29:50 -0800 (PST)
+ Wed, 03 Mar 2021 17:29:52 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 03/13] error: grub_error format string add missing format
- code
-Date: Wed,  3 Mar 2021 19:29:08 -0600
-Message-Id: <34ef75b20148c5643a4b57ac83ec6c23dfd3dcee.1614820843.git.development@efficientek.com>
+Subject: [PATCH v5 04/13] dmraid_nvidia: Format string error in grub_error
+Date: Wed,  3 Mar 2021 19:29:09 -0600
+Message-Id: <f5d49127bbfc02ee4eb3fcba40d1da28cb6b7576.1614820843.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1614820843.git.development@efficientek.com>
 References: <cover.1613700218.git.development@efficientek.com>
  <cover.1614820843.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
- envelope-from=development@efficientek.com; helo=mail-pl1-x634.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x62d.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,31 +79,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Mar 2021 01:29:58 -0000
+X-List-Received-Date: Thu, 04 Mar 2021 01:30:00 -0000
+
+The grub_error has a format string expecting two arguments, but only one
+provided. According to the comments in the struct grub_nv_super definition,
+the version field looks like a version number where major.minor is encoded
+as each a byte in the two-byte short.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/video/bochs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ grub-core/disk/dmraid_nvidia.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/video/bochs.c b/grub-core/video/bochs.c
-index 7a249eb21..30ea1bd82 100644
---- a/grub-core/video/bochs.c
-+++ b/grub-core/video/bochs.c
-@@ -249,11 +249,11 @@ grub_video_bochs_setup (unsigned int width, unsigned int height,
+diff --git a/grub-core/disk/dmraid_nvidia.c b/grub-core/disk/dmraid_nvidia.c
+index 4d2fb04d1..6372663e6 100644
+--- a/grub-core/disk/dmraid_nvidia.c
++++ b/grub-core/disk/dmraid_nvidia.c
+@@ -122,7 +122,7 @@ grub_dmraid_nv_detect (grub_disk_t disk,
+   if (sb.version != NV_VERSION)
+     {
+       grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+-		  "unknown version: %d.%d", sb.version);
++		  "unknown version: %d.%d", sb.version >> 8, sb.version & 0xFF);
+       return NULL;
      }
  
-   if (width > BOCHS_MAX_WIDTH)
--    return grub_error (GRUB_ERR_IO, "width must be at most",
-+    return grub_error (GRUB_ERR_IO, "width must be at most %d",
- 		       BOCHS_MAX_WIDTH);
- 
-   if (height > BOCHS_MAX_HEIGHT)
--    return grub_error (GRUB_ERR_IO, "height must be at most",
-+    return grub_error (GRUB_ERR_IO, "height must be at most %d",
- 		       BOCHS_MAX_HEIGHT);
- 
-   if (width & (BOCHS_WIDTH_ALIGN - 1))
 -- 
 2.27.0
 
