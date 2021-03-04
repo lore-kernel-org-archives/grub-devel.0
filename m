@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lHcoe-0006YT-7C
-	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:12 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35898)
+	id 1lHcog-0006Yx-31
+	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:14 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35924)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHcoX-0006Uk-E3
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:06 -0500
-Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b]:42723)
+ id 1lHcoZ-0006W0-WF
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:08 -0500
+Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436]:43215)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHcoV-0001kv-5a
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:05 -0500
-Received: by mail-pl1-x62b.google.com with SMTP id s16so15133176plr.9
- for <grub-devel@gnu.org>; Wed, 03 Mar 2021 17:30:02 -0800 (PST)
+ id 1lHcoX-0001oG-LI
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 20:30:07 -0500
+Received: by mail-pf1-x436.google.com with SMTP id q204so16599109pfq.10
+ for <grub-devel@gnu.org>; Wed, 03 Mar 2021 17:30:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=rsmP2NJb7BRyyIeH4e7fFh6+fSiXmMvATtL26kkMzms=;
- b=djOscBXgLvwQOTINPtd/V+VIzjeD0ds8+ugLOqfjwM1H6MROEU05C0cMZJbfpX/95l
- dW1wr6uDMS5vJGOzdKrF2nPf2tvLA3Y77ssfP9BHYJSQEdJSWdr8EO7d47vTDBa9KUCM
- UrD997BaLo1Rp6rIRxacIhXsWzxaquHot6VwiX1dC1lft8ot3t6ABvL5P0P0zAODMfS8
- B9z6rju55fFJBEgw8qdLGF5ICxSyAHmQyuBsIcINlVR+Q4OdaPPu8/vWN0SdJiXKbOh5
- eklY2Oy0vj970T82+KEWVKiglF/PPVDLq8oVCRmz+47YnopPvoXRhZVqlSd8GWFiUP/c
- 3rug==
+ bh=9J4CRXx+kZ1WKiXR7Tb3xxkTnjb0z/htfbRB6+sax5g=;
+ b=ExhKjmHC26nbJBMVEO16ekKdbNpXxu1gh3yJOpjQEZMS6V10Uof/9TFQRe6MYfyilL
+ 0L1aYqN+3UaOBBGuuM+mxIf3kPRZuE9zGMGrMMMJ2O+rHz3RMjg3WdREpLm9UkHzIT5e
+ wXrWtg96xtxBUQSlaGptYxA6Jn7ockfJPTdsIvMf2Lw1l/MmdCQYvUKxsUA5OAxm8/Ol
+ m1GMYcKWjuYyNc6UEzS/K4PC6+sNHbARcQxRsS1lPXs1v8Ti5o52RgEdTdX8QJBVXvVT
+ quz9ns3azFC9f/qjYY0STThYunZLaT3wC6cqJfNEzCD3e+bfq1fglotB+iJaJ/5JymlZ
+ XMtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=rsmP2NJb7BRyyIeH4e7fFh6+fSiXmMvATtL26kkMzms=;
- b=QaV02y5EVUctAYz0UwrT1p5EjSiCbkRG5IQElC7M8PFq9v0oD1kECHHBPoe49Z81Q0
- A6v4F++8QhnvDtzvDHbtbXnhwjneXHaKzi73Xp4S2VUf2ywcj7nfE1VZpiIUnT92l/BC
- YWX5HT6vE7ucc27IybVwnjvA6SY1DqafIhXIoB7L+rWbPDaBhrUEYRY5T/mCG+T6kDbN
- 3UknsbFew02KolvFSn6FevFyW1Vm6QEI14BR9Uf3ma+R5lvEcU/17WR/ymG1/gAm3ztu
- uRerKRaWzClnDkHmNp3MEUtSwSijnZlJ+QJHJMiM0s2Sy9DgPkCJHqVpHuIWRyhDMvzC
- clZg==
-X-Gm-Message-State: AOAM53363HOPZdDGKh7iZ6gc5uGxpVPQR5fJB5WyeDK04ICOtumkvymM
- sMJt8aezjkD+6nm6bFtdyTZ0IcYDeUrLuw==
-X-Google-Smtp-Source: ABdhPJwOfNlYxAQqa5ZOVK+b4cCjbBbylkJyNR2NS4UELGvuEg3lEi0Vs//55QPl3IQWpPBkt6Hcpw==
-X-Received: by 2002:a17:90a:df85:: with SMTP id
- p5mr1832805pjv.204.1614821401320; 
- Wed, 03 Mar 2021 17:30:01 -0800 (PST)
+ bh=9J4CRXx+kZ1WKiXR7Tb3xxkTnjb0z/htfbRB6+sax5g=;
+ b=eD+QVml4rlkTDNmoTlIbplQS4EkSz6qG+Z7FzHJs5m+KlBpFJgtmPIoXdxbqYwxQFf
+ Yuw93wNYFPGhaXOnYo+LAGaJSBZSMGEDXBvuekPlAs3ZoAk5OYVKRhWF+cQE+RdavgK0
+ rx5acKKb+M5yiBTCRUi2FklIe1Q8UV2kgDc2E5bDXPMi5dP0yS3UYtglCefD6vhkEYTM
+ I95SBJKs6dqjxHfnioGMNQxp68odjTx+/VJl9E7pSa9CGFmFsB1BxgKmEN7ikEOP6iqB
+ NnmWeGDl3//1yPlWNUrIFbE7jDetPktAO44kSA3fVIyuPRX/JUBJ0mQ5XZQJCzs9B1lP
+ T6Lw==
+X-Gm-Message-State: AOAM530pF1s/cFRfZCAcAxlzT1Gqr2UiRitquVMdmHR12xo+KgR/5Baa
+ /p/aVb77ITYfPwZiZwj1p+1ewXJ989Cjvg==
+X-Google-Smtp-Source: ABdhPJxdEiY/+wPkZt29GlvmPqcgaciOozSh93yf4hKSvwLZ3hES+vOwY8d0SBGHWkSDTXlVTy8VRg==
+X-Received: by 2002:a62:2e83:0:b029:1db:8bd9:b8ad with SMTP id
+ u125-20020a622e830000b02901db8bd9b8admr1613554pfu.74.1614821403968; 
+ Wed, 03 Mar 2021 17:30:03 -0800 (PST)
 Received: from localhost.localdomain
  ([2605:a601:aac5:3700:a76b:9596:1e1a:28ee])
- by smtp.gmail.com with ESMTPSA id c193sm318190pfc.180.2021.03.03.17.29.59
+ by smtp.gmail.com with ESMTPSA id c193sm318190pfc.180.2021.03.03.17.30.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 03 Mar 2021 17:30:00 -0800 (PST)
+ Wed, 03 Mar 2021 17:30:03 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 07/13] efi: Format string error in grub_error
-Date: Wed,  3 Mar 2021 19:29:12 -0600
-Message-Id: <8289ff5805f1c97e7979b4b43279dc8f696f972e.1614820843.git.development@efficientek.com>
+Subject: [PATCH v5 08/13] error: Use PRI* macros to get correct format string
+ code across architectures
+Date: Wed,  3 Mar 2021 19:29:13 -0600
+Message-Id: <a743fa73c800b183e870f58fce28396a741e124c.1614820843.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1614820843.git.development@efficientek.com>
 References: <cover.1613700218.git.development@efficientek.com>
  <cover.1614820843.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
- envelope-from=development@efficientek.com; helo=mail-pl1-x62b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
+ envelope-from=development@efficientek.com; helo=mail-pf1-x436.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,32 +80,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Mar 2021 01:30:06 -0000
+X-List-Received-Date: Thu, 04 Mar 2021 01:30:09 -0000
 
-The second format string argument, GRUB_EFI_MAX_USABLE_ADDRESS, is a macro
-to a number literal. However depending on what the target architecture, the
-type can be 32 or 64 bits. Cast to a 64-bit integer.  Also, change the
-format string literals %llx to use PRIxGRUB_UINT64_T.
+Also remove casting of format string args so that the architecture dependent
+type is preserved.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/kern/efi/mm.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ grub-core/loader/i386/pc/linux.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 457772d57..9d3d279fd 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -127,8 +127,9 @@ grub_efi_allocate_pages_real (grub_efi_physical_address_t address,
-   if (address > GRUB_EFI_MAX_USABLE_ADDRESS)
+diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
+index 814988ab9..2a2995201 100644
+--- a/grub-core/loader/i386/pc/linux.c
++++ b/grub-core/loader/i386/pc/linux.c
+@@ -230,9 +230,10 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+       && GRUB_LINUX_ZIMAGE_ADDR + grub_linux16_prot_size
+       > grub_linux_real_target)
      {
-       grub_error (GRUB_ERR_BAD_ARGUMENT,
--		  N_("invalid memory address (0x%llx > 0x%llx)"),
--		  address, GRUB_EFI_MAX_USABLE_ADDRESS);
-+		  N_("invalid memory address (0x%"PRIxGRUB_UINT64_T
-+                     " > 0x%"PRIxGRUB_UINT64_T")"),
-+		  address, (grub_efi_uint64_t) GRUB_EFI_MAX_USABLE_ADDRESS);
-       return NULL;
+-      grub_error (GRUB_ERR_BAD_OS, "too big zImage (0x%x > 0x%x), use bzImage instead",
+-		  (char *) GRUB_LINUX_ZIMAGE_ADDR + grub_linux16_prot_size,
+-		  (grub_size_t) grub_linux_real_target);
++      grub_error (GRUB_ERR_BAD_OS, "too big zImage (0x%" PRIxGRUB_SIZE
++		  " > 0x%" PRIxGRUB_ADDR "), use bzImage instead",
++		  GRUB_LINUX_ZIMAGE_ADDR + grub_linux16_prot_size,
++		  grub_linux_real_target);
+       goto fail;
      }
  
 -- 
