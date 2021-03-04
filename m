@@ -1,67 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lHd9B-0006ru-FW
-	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 20:51:25 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39262)
+	id 1lHe5j-0003DO-VF
+	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2021 21:51:55 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49958)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHd99-0006rZ-V2
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:51:24 -0500
-Received: from mail-ot1-x32f.google.com ([2607:f8b0:4864:20::32f]:34286)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHd97-00080T-6D
- for grub-devel@gnu.org; Wed, 03 Mar 2021 20:51:23 -0500
-Received: by mail-ot1-x32f.google.com with SMTP id h10so15029167otm.1
- for <grub-devel@gnu.org>; Wed, 03 Mar 2021 17:51:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Vdyb19ud5dEnU6EvO3BTa0H3GUicQ0Txkvw77wlEu/U=;
- b=h1pmsSaCWl2QsI5gh6CrZ54mtCOrcbacgMMVoVUtu5r31ZfOEmKb8V+URriqlkhuH8
- BLwqqjVbaoiapXj84JqWmTpXjOdVjZMUZnGvcPGP+cCL/Dmr9RPxRP3C9OX7Qrx5daNN
- P68TQu68r4X1KYv7ODQhbA3A0IbKhn6ubDiNvtTnDJpBvcAjo6fwX8bhGatJ8IMa83Zn
- xgFYqDY4XmgmxnfdYYW49CGZZBKq4NLRgybO0cya1Ox3AjXEjY4KPPCqzUg1AkZcDu7u
- PRYV2j7gEgMxbamt9xZDbAuMdGx+8CsCPKAWgY3zrxGsY/kCOBEnfvYS/vOjpsO6PzVR
- 26bQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Vdyb19ud5dEnU6EvO3BTa0H3GUicQ0Txkvw77wlEu/U=;
- b=ANdxUBtpf82UXzh+k1UKHsJaem4V0nJ3mHds92Y0dDudLSmGHDGTUNPxgLi95vk3V3
- xU3thIRIcg73fEPXc0Cs+CR/vk1hsC1vPaYsimWI9oyfh7ta9ThIwLvbKCR6iyXKksdU
- Yw+dbzpubuKqw0p3IAcv8TYbt5ehtnGXyElnCGT/WlXCMWpmGSUQ1v+3jn3f6ik25+kn
- FUOisJwTtDL4HGiAnlRzuU13nkxaMaRvkmUf/B21ZgICsLsAIqLMH/g2/rXHg2WEn4jf
- sBtUlfPnDwfPiZESJurn9G3fiPV8929JAwpQyYhDKPsjDw0EpfyBj2TDDe1YJCRgmDjF
- aU4g==
-X-Gm-Message-State: AOAM533Fvo+m3ViqidRHUdunlc6jZpLVg2NRbzpD0hfjTC/A/PVtQ22s
- Tea3sDBAcu5Nk1Irheua93eKsdx/HYc+DQ==
-X-Google-Smtp-Source: ABdhPJzRXGIiETPx+ql3RjlGtKsH1HgkEm7EOwLdGlZrc9ws6txLtLhV39r9L6J216O2aATWHpiL+A==
-X-Received: by 2002:a9d:7f11:: with SMTP id j17mr1660896otq.251.1614822679257; 
- Wed, 03 Mar 2021 17:51:19 -0800 (PST)
-Received: from localhost.localdomain
- ([2605:a601:aac5:3700:a76b:9596:1e1a:28ee])
- by smtp.gmail.com with ESMTPSA id y11sm4909441oov.9.2021.03.03.17.51.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 03 Mar 2021 17:51:18 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] style: Format string macro should have a space between quotes
-Date: Wed,  3 Mar 2021 19:51:04 -0600
-Message-Id: <20210304015104.524019-1-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
+ (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
+ id 1lHe5i-0003DE-75
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 21:51:54 -0500
+Received: from bedivere.hansenpartnership.com ([2607:fcd0:100:8a00::2]:32996)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
+ id 1lHe5d-0008RO-L3
+ for grub-devel@gnu.org; Wed, 03 Mar 2021 21:51:53 -0500
+Received: from localhost (localhost [127.0.0.1])
+ by bedivere.hansenpartnership.com (Postfix) with ESMTP id 6D1DA1280562
+ for <grub-devel@gnu.org>; Wed,  3 Mar 2021 18:51:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=hansenpartnership.com; s=20151216; t=1614826306;
+ bh=Q9NbU7YzLwGxd6+NNb6Sxx0NmvQKmWIi+QdCH98hUNk=;
+ h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+ b=YmrHlezOSrYQfi8QhABBRQN3wuLsXHJyF7LUlmqXgpiWMRuRRlB2tGVp+c1/isHl4
+ TO7EEh8c8qW4c1caQwDVO4VyRC+/RrCNBZ+ISKafgG3z3qA4+S6AeSDNmefl13NBG3
+ 7CUoh34tAgoLtXZrucqBUejgAhZ92UzGSQYIqL/4=
+Received: from bedivere.hansenpartnership.com ([127.0.0.1])
+ by localhost (bedivere.hansenpartnership.com [127.0.0.1]) (amavisd-new,
+ port 10024) with ESMTP id QpzbVjuPg0PC for <grub-devel@gnu.org>;
+ Wed,  3 Mar 2021 18:51:46 -0800 (PST)
+Received: from jarvis.int.hansenpartnership.com (unknown
+ [IPv6:2601:600:8280:66d1::527])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by bedivere.hansenpartnership.com (Postfix) with ESMTPSA id 28195128055D
+ for <grub-devel@gnu.org>; Wed,  3 Mar 2021 18:51:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=hansenpartnership.com; s=20151216; t=1614826306;
+ bh=Q9NbU7YzLwGxd6+NNb6Sxx0NmvQKmWIi+QdCH98hUNk=;
+ h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+ b=YmrHlezOSrYQfi8QhABBRQN3wuLsXHJyF7LUlmqXgpiWMRuRRlB2tGVp+c1/isHl4
+ TO7EEh8c8qW4c1caQwDVO4VyRC+/RrCNBZ+ISKafgG3z3qA4+S6AeSDNmefl13NBG3
+ 7CUoh34tAgoLtXZrucqBUejgAhZ92UzGSQYIqL/4=
+Message-ID: <136f4bc4435930c0f4e1d6ba7b50fc8654f950c2.camel@HansenPartnership.com>
+Subject: Re: [PATCH] tpm: Don't propagate measurement failures to the
+ verifiers layer
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Wed, 03 Mar 2021 18:51:45 -0800
+In-Reply-To: <20210303172814.2vt2rdg6tnwdivhz@tomti.i.net-space.pl>
+References: <20210227230505.2024714-1-javierm@redhat.com>
+ <f4c04090e2a0c9623197f5b23ff03a6ad53a1c96.camel@HansenPartnership.com>
+ <93969746-c4e2-15a0-775e-7221043f2c7f@redhat.com>
+ <7e7ff4df4f7829787387e18d33b13e0f990eed0f.camel@HansenPartnership.com>
+ <f11d046c-816b-33e5-0b16-2741f6e74bbf@redhat.com>
+ <83a5b3c5230f5bfce88ee89a3f37bd7d06de3a03.camel@HansenPartnership.com>
+ <20210303172814.2vt2rdg6tnwdivhz@tomti.i.net-space.pl>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.34.4 
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::32f;
- envelope-from=development@efficientek.com; helo=mail-ot1-x32f.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:fcd0:100:8a00::2;
+ envelope-from=James.Bottomley@HansenPartnership.com;
+ helo=bedivere.hansenpartnership.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -75,179 +77,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Mar 2021 01:51:24 -0000
+X-List-Received-Date: Thu, 04 Mar 2021 02:51:54 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/disk/luks2.c | 38 +++++++++++++++++++-------------------
- grub-core/fs/xfs.c     |  4 ++--
- 2 files changed, 21 insertions(+), 21 deletions(-)
+On Wed, 2021-03-03 at 18:28 +0100, Daniel Kiper wrote:
+> On Sun, Feb 28, 2021 at 03:25:04PM -0800, James Bottomley wrote:
+> 
+> [...]
+> 
+> > How about a more simple solution: you sign two grub unitary EFI
+> > binaries, one of which does measured boot and one of which doesn't.
+> > Your installer is already config file driven, so by default it
+> > would install the measured boot one, but if there's a failure you
+> > can tell the user to add the config option to install the
+> > unmeasured boot one ... this could also be useful for various other
+> > situations where you want secure but not measured boot?  I'm fairly
+> > certain you could design a distro installer test for the problem
+> > and thus always install a working system.  There's no security
+> > issue because anyone who does attested measured boot will instantly
+> > detect someone booting via the signed unmeasured boot grub.
+> > 
+> > Note: I'm certainly not presenting this as the optimal solution,
+> > merely the least effort solution that looks like it will work with
+> > the current grub upstream.
+> 
+> I think we can do this in much simpler way. Let's use one GRUB Secure
+> Boot signed image which contains the tpm module embedded. By default
+> the tpm verifier will ignore UEFI errors and always return
+> GRUB_ERR_NONE. However, if somebody cares about these errors they can
+> set, e.g., tpm_err_ignore environment variable in grub.cfg to false.
+> Then if the TPM UEFI calls fail for any reason machine boot fails.
+> Does it work for you guys?
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 7460d7b58..125e8609a 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -272,7 +272,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
-       grub_json_getuint64 (&k->idx, &keyslot, NULL) ||
-       grub_json_getchild (&keyslot, &keyslot, 0) ||
-       luks2_parse_keyslot (k, &keyslot))
--    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse keyslot index %"PRIuGRUB_SIZE, keyslot_json_idx);
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse keyslot index %" PRIuGRUB_SIZE, keyslot_json_idx);
- 
-   /* Get digest that matches the keyslot. */
-   if (grub_json_getvalue (&digests, root, "digests") ||
-@@ -284,13 +284,13 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
- 	  grub_json_getuint64 (&d->idx, &digest, NULL) ||
- 	  grub_json_getchild (&digest, &digest, 0) ||
- 	  luks2_parse_digest (d, &digest))
--	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index %"PRIuGRUB_SIZE, json_idx);
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index %" PRIuGRUB_SIZE, json_idx);
- 
-       if ((d->keyslots & (1 << k->idx)))
- 	break;
-     }
-   if (json_idx == size)
--      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot \"%"PRIuGRUB_UINT64_T"\"", k->idx);
-+      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot \"%" PRIuGRUB_UINT64_T "\"", k->idx);
- 
-   /* Get segment that matches the digest. */
-   if (grub_json_getvalue (&segments, root, "segments") ||
-@@ -302,13 +302,13 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
- 	  grub_json_getuint64 (&s->idx, &segment, NULL) ||
- 	  grub_json_getchild (&segment, &segment, 0) ||
- 	  luks2_parse_segment (s, &segment))
--	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment index %"PRIuGRUB_SIZE, json_idx);
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment index %" PRIuGRUB_SIZE, json_idx);
- 
-       if ((d->segments & (1 << s->idx)))
- 	break;
-     }
-   if (json_idx == size)
--    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest \"%"PRIuGRUB_UINT64_T"\"", d->idx);
-+    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest \"%" PRIuGRUB_UINT64_T "\"", d->idx);
- 
-   return GRUB_ERR_NONE;
- }
-@@ -623,18 +623,18 @@ luks2_recover_key (grub_disk_t source,
- 
-       if (keyslot.priority == 0)
- 	{
--	  grub_dprintf ("luks2", "Ignoring keyslot \"%"PRIuGRUB_UINT64_T"\" due to priority\n", keyslot.idx);
-+	  grub_dprintf ("luks2", "Ignoring keyslot \"%" PRIuGRUB_UINT64_T "\" due to priority\n", keyslot.idx);
- 	  continue;
- 	}
- 
--      grub_dprintf ("luks2", "Trying keyslot \"%"PRIuGRUB_UINT64_T"\"\n", keyslot.idx);
-+      grub_dprintf ("luks2", "Trying keyslot \"%" PRIuGRUB_UINT64_T "\"\n", keyslot.idx);
- 
-       /* Sector size should be one of 512, 1024, 2048, or 4096. */
-       if (!(segment.sector_size == 512 || segment.sector_size == 1024 ||
- 	    segment.sector_size == 2048 || segment.sector_size == 4096))
- 	{
--	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" sector"
--				 " size %"PRIuGRUB_UINT64_T" is not one of"
-+	  grub_dprintf ("luks2", "Segment \"%" PRIuGRUB_UINT64_T "\" sector"
-+				 " size %" PRIuGRUB_UINT64_T " is not one of"
- 				 " 512, 1024, 2048, or 4096\n",
- 				 segment.idx, segment.sector_size);
- 	  continue;
-@@ -650,9 +650,9 @@ luks2_recover_key (grub_disk_t source,
- 
-       if (max_crypt_sectors < crypt->offset_sectors)
- 	{
--	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" has offset"
--				 " %"PRIuGRUB_UINT64_T" which is greater than"
--				 " source disk size %"PRIuGRUB_UINT64_T","
-+	  grub_dprintf ("luks2", "Segment \"%" PRIuGRUB_UINT64_T "\" has offset"
-+				 " %" PRIuGRUB_UINT64_T " which is greater than"
-+				 " source disk size %" PRIuGRUB_UINT64_T ","
- 				 " skipping\n", segment.idx, crypt->offset_sectors,
- 				 max_crypt_sectors);
- 	  continue;
-@@ -675,7 +675,7 @@ luks2_recover_key (grub_disk_t source,
- 	    }
- 	  else if (grub_errno == GRUB_ERR_BAD_NUMBER)
- 	    {
--	      grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" size"
-+	      grub_dprintf ("luks2", "Segment \"%" PRIuGRUB_UINT64_T "\" size"
- 				     " \"%s\" is not a parsable number,"
- 				     " skipping keyslot\n",
- 				     segment.idx, segment.size);
-@@ -691,7 +691,7 @@ luks2_recover_key (grub_disk_t source,
- 	       * its very unlikely one would be booting from such a large drive
- 	       * anyway. Use another smaller LUKS2 boot device.
- 	       */
--	      grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" size"
-+	      grub_dprintf ("luks2", "Segment \"%" PRIuGRUB_UINT64_T "\" size"
- 				     " %s overflowed 64-bit unsigned integer,"
- 				     " skipping keyslot\n", segment.idx, segment.size);
- 	      continue;
-@@ -700,13 +700,13 @@ luks2_recover_key (grub_disk_t source,
- 
-       if (crypt->total_sectors == 0)
- 	{
--	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" has zero"
-+	  grub_dprintf ("luks2", "Segment \"%" PRIuGRUB_UINT64_T "\" has zero"
- 				 " sectors, skipping\n", segment.idx);
- 	  continue;
- 	}
-       else if (max_crypt_sectors < (crypt->offset_sectors + crypt->total_sectors))
- 	{
--	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" has last"
-+	  grub_dprintf ("luks2", "Segment \"%" PRIuGRUB_UINT64_T "\" has last"
- 				 " data position greater than source disk size,"
- 				 " the end of the crypto device will be"
- 				 " inaccessible\n", segment.idx);
-@@ -719,7 +719,7 @@ luks2_recover_key (grub_disk_t source,
- 			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
-       if (ret)
- 	{
--	  grub_dprintf ("luks2", "Decryption with keyslot \"%"PRIuGRUB_UINT64_T"\" failed: %s\n",
-+	  grub_dprintf ("luks2", "Decryption with keyslot \"%" PRIuGRUB_UINT64_T "\" failed: %s\n",
- 			keyslot.idx, grub_errmsg);
- 	  continue;
- 	}
-@@ -727,7 +727,7 @@ luks2_recover_key (grub_disk_t source,
-       ret = luks2_verify_key (&digest, candidate_key, keyslot.key_size);
-       if (ret)
- 	{
--	  grub_dprintf ("luks2", "Could not open keyslot \"%"PRIuGRUB_UINT64_T"\": %s\n",
-+	  grub_dprintf ("luks2", "Could not open keyslot \"%" PRIuGRUB_UINT64_T "\": %s\n",
- 			keyslot.idx, grub_errmsg);
- 	  continue;
- 	}
-@@ -736,7 +736,7 @@ luks2_recover_key (grub_disk_t source,
-        * TRANSLATORS: It's a cryptographic key slot: one element of an array
-        * where each element is either empty or holds a key.
-        */
--      grub_printf_ (N_("Slot \"%"PRIuGRUB_UINT64_T"\" opened\n"), keyslot.idx);
-+      grub_printf_ (N_("Slot \"%" PRIuGRUB_UINT64_T "\" opened\n"), keyslot.idx);
- 
-       candidate_key_len = keyslot.key_size;
-       break;
-diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-index ea6590290..43023e03f 100644
---- a/grub-core/fs/xfs.c
-+++ b/grub-core/fs/xfs.c
-@@ -490,7 +490,7 @@ grub_xfs_read_inode (struct grub_xfs_data *data, grub_uint64_t ino,
-   grub_uint64_t block = grub_xfs_inode_block (data, ino);
-   int offset = grub_xfs_inode_offset (data, ino);
- 
--  grub_dprintf("xfs", "Reading inode (%"PRIuGRUB_UINT64_T") - %"PRIuGRUB_UINT64_T", %d\n",
-+  grub_dprintf("xfs", "Reading inode (%" PRIuGRUB_UINT64_T ") - %" PRIuGRUB_UINT64_T ", %d\n",
- 	       ino, block, offset);
-   /* Read the inode.  */
-   if (grub_disk_read (data->disk, block, offset, grub_xfs_inode_size(data),
-@@ -934,7 +934,7 @@ grub_xfs_mount (grub_disk_t disk)
- 
-   data->disk = disk;
-   data->pos = 0;
--  grub_dprintf("xfs", "Reading root ino %"PRIuGRUB_UINT64_T"\n",
-+  grub_dprintf("xfs", "Reading root ino %" PRIuGRUB_UINT64_T "\n",
- 	       grub_cpu_to_be64(data->sblock.rootino));
- 
-   grub_xfs_read_inode (data, data->diropen.ino, &data->diropen.inode);
--- 
-2.27.0
+It's certainly an acceptable solution.  However, I'd prefer the flag be
+inverted so the boot will fail if the logging does because it means the
+UEFI firmware in the system has a very unexpected failure that needs
+reporting.  Then any possessor of a failing system can set a flag to
+allow boot to proceed.
+
+James
+
 
 
