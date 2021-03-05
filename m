@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lHyFl-0004U2-Jv
+	id 1lHyFl-0004Ug-Ph
 	for mharc-grub-devel@gnu.org; Thu, 04 Mar 2021 19:23:37 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51706)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51748)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHyFY-0004Ky-9s
- for grub-devel@gnu.org; Thu, 04 Mar 2021 19:23:25 -0500
-Received: from mail-qk1-x730.google.com ([2607:f8b0:4864:20::730]:44085)
+ id 1lHyFb-0004Ll-O5
+ for grub-devel@gnu.org; Thu, 04 Mar 2021 19:23:27 -0500
+Received: from mail-qk1-x735.google.com ([2607:f8b0:4864:20::735]:43799)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lHyFO-0006Q6-7I
- for grub-devel@gnu.org; Thu, 04 Mar 2021 19:23:24 -0500
-Received: by mail-qk1-x730.google.com with SMTP id 130so312147qkh.11
- for <grub-devel@gnu.org>; Thu, 04 Mar 2021 16:23:11 -0800 (PST)
+ id 1lHyFQ-0006S1-4u
+ for grub-devel@gnu.org; Thu, 04 Mar 2021 19:23:25 -0500
+Received: by mail-qk1-x735.google.com with SMTP id b130so322229qkc.10
+ for <grub-devel@gnu.org>; Thu, 04 Mar 2021 16:23:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=65W4q5ptO68peyyQxAFgjuZSIM4yQuxRLzCrlUC4jXU=;
- b=YoZVWqgqA89fEieFxACIlJwCfyb3wE6f1vmISUDryo5xqZCph321JomtsfgXFSZzHv
- +FlAaMdRHKmDHCv6AmWqhhsRVJaE2o2z0IKYhosgohfy1LzQ/S/b7aJQAGk1LybbLMRI
- ulGkcuyb6BLzy7ZNqXCxbSEdOtyi4wib3zC/h5YtdeQCDjZjBF/qCIJDjGZtbkx9UTlX
- tLuS8fyLP1UQc/bY/g+PeSRthOdnct3DUA4pT4dXN+HHP8lI8DT2U3rPh3jJK+yh+dY2
- ZWry9gzJWtnCRdGBidARsHtcE6HEFrPCL/L/S7RMBOe+di/Db+0iXfwJI8CEB0rHX9x8
- /P3w==
+ bh=Gdabi1Qli199eD/TXL2iI3Hlk/zv1aIYCx4+7aPYCkg=;
+ b=s0K1gJnO6PZVtCQTPieenn8duAo4FgZH7x1KvIJO6YrX/nr2LBhxckTLj5ax39RTjF
+ KeGTZP73DY4Av5jFhEKpHDQ72gSErdD+SswVMB38hOOI+SndcJjiWenOIxDq3eIgayD6
+ /Sh/TQ0yj9njnQz9QoulBj87I0Au3QN1LXXzdphesjC+gzitEO5M2MP2meLIAvClJ3Pw
+ Pj9lc7t+HNabgFibuSEmy/71UYEFNwR/59fU/AF8PLWJPvbrlhAcgcMdN9YPuegFomym
+ E742Q9kMOQEpy+/XfZ6PYEnj44/8GbnrWriNQnMMytCVa60YIGD/JLyJ6q8ErVgKgbj2
+ kP3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=65W4q5ptO68peyyQxAFgjuZSIM4yQuxRLzCrlUC4jXU=;
- b=cpin6VwN9h7PQm+qOJiecBe+y56XAgioSTn1BGkSlBGJxtqY49QZqOsj1EkAXJ87KJ
- +O/kaQLEB65KxRZYfk7O0E+kVcod9DY2yqaveGTYde8Gt8tG8TS0GvHmgztAla+p7G3b
- V3R3ihGrsLHGou2NwPEYSndMul5lOn5H0zWzeBQitk897tF7CRhFS4QEZANcJaaJ2VHt
- DH9TzzdPLMQISjVZwwBU1kdKlpdBbkLDixljC4WsuWe0Di1An521GIwF6495J1orPGPz
- +5cJvneXSjgO+Hfe63hFJcGIpySZBRf9d6z43IKE8amRYHVZWbCb+XPgoj7IEELUb8RA
- oZCQ==
-X-Gm-Message-State: AOAM532lHnkh6BJB/Pq8ciD/dgGm0WCmAkfkPNjQjGWKYKpA1Oswnhwg
- pJTlV0ddsB980SEXBabnxEK1pyWXv3Dofg==
-X-Google-Smtp-Source: ABdhPJxr0LZ52Wn79oHejoZpSsbROR1nRF7NYguVYF1vzAKnKxLK+xSQwTZppUJiFrTeeNMtJtgTAA==
-X-Received: by 2002:a37:4e8d:: with SMTP id c135mr6821413qkb.112.1614903790833; 
- Thu, 04 Mar 2021 16:23:10 -0800 (PST)
+ bh=Gdabi1Qli199eD/TXL2iI3Hlk/zv1aIYCx4+7aPYCkg=;
+ b=TTgeHQVTRQldtrOYZITyohzGvMqZQSlNqNtvL8umm+OCljiu8sPh8zSZqXMrCEWpnF
+ L/t7DwgsR/tZ1YnmRebjXhr2fUeCIqLzAYK9Zw1431ReAhjfkHR7j1fTNYvOcmUchVq4
+ AQVhn5ocysWri6rgPehKuUpNonc0pIvknloI7yD2RkZ6UyJ2JyfE+w2MMZccn8K24o1K
+ yMEVJimiSTdcUvuJ8Sin6QPjuOk+z2tjMKaz8ANa1WoD4bZbJISVI9upSRlujcUdpjZd
+ Bj1JJDeWHSRIRM4R9ZzoczYguuo2qCkF5uX808DQS5o7aatc2Xo6w5o8T59kCAsdxgLs
+ 14YA==
+X-Gm-Message-State: AOAM533fbAk16KMnwcG7m04E2xbI/VQ1AVTHBzmF6g4c7vdLJxrIUo9r
+ U+9BRR7TVM8RpmIBo3gbabTRUJk4jS0KoA==
+X-Google-Smtp-Source: ABdhPJxS8C1GZhvrBv1nNMP/GzCIer+rix2zMwipRDR3jKUEQmEWAVaiojPU4v6B9AY4zHcYBompnA==
+X-Received: by 2002:a05:620a:22f5:: with SMTP id
+ p21mr6586328qki.225.1614903794976; 
+ Thu, 04 Mar 2021 16:23:14 -0800 (PST)
 Received: from localhost.localdomain
  ([2605:a601:aac5:3700:9763:81c2:19e4:8a8f])
- by smtp.gmail.com with ESMTPSA id 75sm674558qkd.114.2021.03.04.16.23.10
+ by smtp.gmail.com with ESMTPSA id 75sm674558qkd.114.2021.03.04.16.23.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 04 Mar 2021 16:23:10 -0800 (PST)
+ Thu, 04 Mar 2021 16:23:14 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 05/14] grub_error: Use format code PRIuGRUB_SIZE for
- variables of type grub_size_t
-Date: Thu,  4 Mar 2021 18:22:36 -0600
-Message-Id: <0f35c04e38801c3960bca5882e6840c3ac4ae802.1614903653.git.development@efficientek.com>
+Subject: [PATCH v6 09/14] error: Use format code PRIxGRUB_UINT64_T for 64-bit
+ uint argument in grub_error
+Date: Thu,  4 Mar 2021 18:22:40 -0600
+Message-Id: <d059639a1d87e4cca9472341ea11625ece9cdf4d.1614903653.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1614903653.git.development@efficientek.com>
 References: <cover.1613700218.git.development@efficientek.com>
  <cover.1614903653.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::730;
- envelope-from=development@efficientek.com; helo=mail-qk1-x730.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::735;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x735.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,98 +80,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Mar 2021 00:23:26 -0000
+X-List-Received-Date: Fri, 05 Mar 2021 00:23:28 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/cryptodisk.c        | 12 ++++++++----
- grub-core/kern/efi/efi.c           |  2 +-
- grub-core/loader/efi/chainloader.c |  2 +-
- grub-core/loader/i386/bsd.c        |  3 ++-
- 4 files changed, 12 insertions(+), 7 deletions(-)
+ grub-core/disk/ata.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 41866c62d..90f82b2d3 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -484,13 +484,15 @@ grub_cryptodisk_setcipher (grub_cryptodisk_t crypt, const char *ciphername, cons
-       }
-       if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
- 	{
--	  ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
-+	  ret = grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			    "Unsupported XTS block size: %" PRIuGRUB_SIZE,
- 			    cipher->cipher->blocksize);
- 	  goto err;
- 	}
-       if (secondary_cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
- 	{
--	  ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
-+	  ret = grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			    "Unsupported XTS block size: %" PRIuGRUB_SIZE,
- 			    secondary_cipher->cipher->blocksize);
- 	  goto err;
- 	}
-@@ -501,7 +503,8 @@ grub_cryptodisk_setcipher (grub_cryptodisk_t crypt, const char *ciphername, cons
-       cipheriv = ciphermode + sizeof ("lrw-") - 1;
-       if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
- 	{
--	  ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported LRW block size: %d",
-+	  ret = grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			    "Unsupported LRW block size: %" PRIuGRUB_SIZE,
- 			    cipher->cipher->blocksize);
- 	  goto err;
- 	}
-@@ -523,7 +526,8 @@ grub_cryptodisk_setcipher (grub_cryptodisk_t crypt, const char *ciphername, cons
-     {
-       if (cipher->cipher->blocksize & (cipher->cipher->blocksize - 1)
- 	  || cipher->cipher->blocksize == 0)
--	grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported benbi blocksize: %d",
-+	grub_error (GRUB_ERR_BAD_ARGUMENT,
-+		    "Unsupported benbi blocksize: %" PRIuGRUB_SIZE,
- 		    cipher->cipher->blocksize);
- 	/* FIXME should we return an error here? */
-       for (benbi_log = 0;
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 67394bb6f..8cff7be02 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -504,7 +504,7 @@ grub_efi_duplicate_device_path (const grub_efi_device_path_t *dp)
-       if (len < 4)
- 	{
- 	  grub_error (GRUB_ERR_OUT_OF_RANGE,
--		      "malformed EFI Device Path node has length=%d", len);
-+		      "malformed EFI Device Path node has length=%" PRIuGRUB_SIZE, len);
- 	  return NULL;
- 	}
+diff --git a/grub-core/disk/ata.c b/grub-core/disk/ata.c
+index 685f33a19..3620a282e 100644
+--- a/grub-core/disk/ata.c
++++ b/grub-core/disk/ata.c
+@@ -219,8 +219,9 @@ grub_ata_setaddress (struct grub_ata *dev,
+ 	if (dev->sectors_per_track == 0
+ 	    || dev->heads == 0)
+ 	  return grub_error (GRUB_ERR_OUT_OF_RANGE,
+-			     "sector %d cannot be addressed "
+-			     "using CHS addressing", sector);
++			     "sector %" PRIxGRUB_UINT64_T " cannot be "
++			     "addressed using CHS addressing",
++			     sector);
  
-diff --git a/grub-core/loader/efi/chainloader.c b/grub-core/loader/efi/chainloader.c
-index 2e98947a0..2bd80f4db 100644
---- a/grub-core/loader/efi/chainloader.c
-+++ b/grub-core/loader/efi/chainloader.c
-@@ -164,7 +164,7 @@ make_file_path (grub_efi_device_path_t *dp, const char *filename)
-       if (len < 4)
- 	{
- 	  grub_error (GRUB_ERR_OUT_OF_RANGE,
--		      "malformed EFI Device Path node has length=%d", len);
-+		      "malformed EFI Device Path node has length=%" PRIuGRUB_SIZE, len);
- 	  return NULL;
- 	}
- 
-diff --git a/grub-core/loader/i386/bsd.c b/grub-core/loader/i386/bsd.c
-index d89ff0a7a..5f3290ce1 100644
---- a/grub-core/loader/i386/bsd.c
-+++ b/grub-core/loader/i386/bsd.c
-@@ -2110,7 +2110,8 @@ grub_cmd_openbsd_ramdisk (grub_command_t cmd __attribute__ ((unused)),
-     {
-       grub_file_close (file);
-       return grub_error (GRUB_ERR_BAD_OS, "your kOpenBSD supports ramdisk only"
--			 " up to %u bytes, however you supplied a %u bytes one",
-+			 " up to %" PRIuGRUB_SIZE " bytes, however you supplied"
-+			 " a %" PRIuGRUB_SIZE " bytes one",
- 			 openbsd_ramdisk.max_size, size);
-     }
- 
+ 	/* Calculate the sector, cylinder and head to use.  */
+ 	sect = ((grub_uint32_t) sector % dev->sectors_per_track) + 1;
+@@ -232,8 +233,9 @@ grub_ata_setaddress (struct grub_ata *dev,
+ 	    || cylinder > dev->cylinders
+ 	    || head > dev->heads)
+ 	  return grub_error (GRUB_ERR_OUT_OF_RANGE,
+-			     "sector %d cannot be addressed "
+-			     "using CHS addressing", sector);
++			     "sector %" PRIxGRUB_UINT64_T " cannot be "
++			     "addressed using CHS addressing",
++			     sector);
+ 	
+ 	parms->taskfile.disk = 0xE0 | head;
+ 	parms->taskfile.sectnum = sect;
 -- 
 2.27.0
 
