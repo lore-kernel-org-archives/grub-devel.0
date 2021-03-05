@@ -1,74 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lIJg0-0002FE-Qx
-	for mharc-grub-devel@gnu.org; Fri, 05 Mar 2021 18:16:08 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57746)
+	id 1lILNr-0000TH-O2
+	for mharc-grub-devel@gnu.org; Fri, 05 Mar 2021 20:05:31 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36206)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lIJfy-0002DW-Gq
- for grub-devel@gnu.org; Fri, 05 Mar 2021 18:16:06 -0500
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d]:40989)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lIJfw-0006DX-0D
- for grub-devel@gnu.org; Fri, 05 Mar 2021 18:16:06 -0500
-Received: by mail-pg1-x52d.google.com with SMTP id w34so1295238pga.8
- for <grub-devel@gnu.org>; Fri, 05 Mar 2021 15:16:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=CARCKyhqbsbocc6pq6eC8Rsi75vsZwpMCJp9sKt8KCI=;
- b=zlQdAOXIwLntfAtsEdVtExy7KhapgIH8+qT4VNj9b8I+KW3Aw0QI57ExRhWflQzAi1
- VAQ8xvhy0DjHC5cFcnefPvLYZM+9icnAth3fu80d6F6g6gY6PVVvmneKw7wpfEaIap1x
- pcm62fY85z1OklO9ovRAO1uOM9A1Kb7CtrAS8EH75KamKR7S/vnvJ9pPmq745aAbAgf4
- a6BENZUqcgE/WP7XFOvfcd/HmcHBJEVu5UsFaQEuLHVRVwUCp+Fa5+bKwL3gEQwxpQnF
- pTleK9p6IiKQKr60X+C5HxGHSFH+5KTIhVfmveGVAQUFtsILwe/rwNW5kmsoFSgIJD95
- oLYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=CARCKyhqbsbocc6pq6eC8Rsi75vsZwpMCJp9sKt8KCI=;
- b=h3e39Nk57a86Or0ok/DgosWlZs9eRocnIPzGrOYt2X6tYJ91bInK2amIC7/aRhPJM1
- eO5Jq+aAUXcRbhg/Lh4flax9CScI9bR7U9niNoZE4V8xhgeREWTzry/YshTrc9UJb42B
- UMvlf6o4GNuTuWNiQO8MCFWNwU3MK8DkDHED+s9tgSN3tMeOqinQK+rvvdbYSk+v//OE
- BEpwqsuB3nUJD4MHFWNXlT9E53NNfbq9w6ksDlybiEL3nRXtMr8PMQzXngHdry1+eqqq
- eJbu86iz6Bzcmu4OHYlLR7E/GxaG5KJImukty7C6o6K1aUpNwn7ogc9ktMRirVTvKQa+
- rZJg==
-X-Gm-Message-State: AOAM532zhEMD73pwCQeYKBzqQV1dibSi5O8TdoBYuMWFTXZkYpf1xTGi
- t2fuC/r6MMXmXgykS8S9YCmdj2Lg/SockQ==
-X-Google-Smtp-Source: ABdhPJypdv25vyL4qCdmrSBKIRw4+KL3fGIff2h+e53HSq7o6m3A2mkqVBu4Dmz60xmavVDrVMTukQ==
-X-Received: by 2002:a63:f350:: with SMTP id t16mr11056921pgj.441.1614986161768; 
- Fri, 05 Mar 2021 15:16:01 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([2605:a601:aac5:3700:d300:c892:9186:805b])
- by smtp.gmail.com with ESMTPSA id t19sm3416544pgj.8.2021.03.05.15.16.00
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 05 Mar 2021 15:16:01 -0800 (PST)
-Date: Fri, 5 Mar 2021 17:15:58 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v6 00/14] error: Do compile-time format string checking
- on grub>
-Message-ID: <20210305171558.2c485f55@crass-HP-ZBook-15-G2>
-In-Reply-To: <20210305162701.4cdquaj4wiwndvd3@tomti.i.net-space.pl>
-References: <cover.1613700218.git.development@efficientek.com>
- <cover.1614903653.git.development@efficientek.com>
- <20210305162701.4cdquaj4wiwndvd3@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <philm@manjaro.org>) id 1lIHoo-0000u8-RP
+ for grub-devel@gnu.org; Fri, 05 Mar 2021 16:17:06 -0500
+Received: from mail.manjaro.org ([176.9.38.148]:51622)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <philm@manjaro.org>) id 1lIHom-0004ue-Iq
+ for grub-devel@gnu.org; Fri, 05 Mar 2021 16:17:06 -0500
+Received: from localhost (localhost [127.0.0.1])
+ by mail.manjaro.org (Postfix) with ESMTP id 9C2073DE1369;
+ Fri,  5 Mar 2021 22:17:00 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at manjaro.org
+Received: from mail.manjaro.org ([127.0.0.1])
+ by localhost (manjaro.org [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id 1vgGie9ogHqs; Fri,  5 Mar 2021 22:16:58 +0100 (CET)
+From: =?UTF-8?q?Philip=20M=C3=BCller?= <philm@manjaro.org>
+To: daniel.kiper@oracle.com
+Cc: =?UTF-8?q?Philip=20M=C3=BCller?= <philm@manjaro.org>, grub-devel@gnu.org,
+ alexander.burmashev@oracle.com, didier@slint.fr,
+ glaubitz@physik.fu-berlin.de, lsorense@csclub.uwaterloo.ca, nyanko@10x.moe,
+ helmut@manjaro.org, bernhard@manjaro.org, alastair.cooper@outlook.com
+Subject: [PATCH] templates: Properly disable the os-prober by default
+Date: Fri,  5 Mar 2021 22:15:36 +0100
+Message-Id: <20210305211536.647354-1-philm@manjaro.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
- envelope-from=development@efficientek.com; helo=mail-pg1-x52d.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=176.9.38.148; envelope-from=philm@manjaro.org;
+ helo=mail.manjaro.org
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_MSPIKE_H3=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Fri, 05 Mar 2021 20:05:30 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -80,101 +48,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Mar 2021 23:16:06 -0000
+X-List-Received-Date: Fri, 05 Mar 2021 21:17:07 -0000
 
-On Fri, 5 Mar 2021 17:27:01 +0100
-Daniel Kiper <daniel.kiper@oracle.com> wrote:
+ - disable os-prober by default in grub-mkconfig.in by setting  
+ GRUB_DISABLE_OS_PROBER to true
+ - fixes logic in 30_os-prober.in
 
-> On Thu, Mar 04, 2021 at 06:22:31PM -0600, Glenn Washburn wrote:
-> > Daniel, you mentioned wanting a separate patch series which is the
-> > real fix for patch #12. I've added it to this patch series, since
-> > they go together. I can send the single patch as a separate thread
-> > if that still desirable.
-> 
-> For all Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> 
-> I will take all stuff up to #13. The #14 will be applied after 2.06
-> release.
+Reason for code shuffle in grub-mkconfig.in:
 
-Great!
+The default was GRUB_DISABLE_OS_PROBER=false if you don't set
+GRUB_DISABLE_OS_PROBER at all. To prevent os-prober from starting
+we have to set it by default to true and shuffle GRUB_DISABLE_OS_PROBER
+to executed by the script code section, but give the option to the user to
+overwrite it with false, if he wants to execute os-prober after all.
 
-> Thank you for fixing these issues.
->
-> By the way, my I ask you once again to send each patch series as
-> separate thread. Now you are attaching all patch sets to one cover
-> letter which is confusing. Please stop doing that.
+Everyone who added GRUB_DISABLE_OS_PROBER=true in grub.cfg can remove
+it by now.
 
-How do you pull patch series from the mailing list? I'm curious if this
-is messing with that. Also what email client do you use?
+Fixes: e3464147  templates: Disable the os-prober by default
+---
+ util/grub-mkconfig.in       | 5 ++++-
+ util/grub.d/30_os-prober.in | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-You are correct that I'm attaching all new versions of the patch series
-to one cover letter, but each patch series also has its own cover
-letter. So I don't consider the cover letter that is the root of the
-thread to be the cover letter for the new patch series.
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index d3e879b8e..f8cbb8d7a 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -140,6 +140,9 @@ GRUB_DEVICE_PARTUUID="`${grub_probe} --device ${GRUB_DEVICE} --target=partuuid 2
+ GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
+ GRUB_DEVICE_BOOT_UUID="`${grub_probe} --device ${GRUB_DEVICE_BOOT} --target=fs_uuid 2> /dev/null`" || true
+ 
++# Disable os-prober by default due to security reasons.
++GRUB_DISABLE_OS_PROBER="true"
++
+ # Filesystem for the device containing our userland.  Used for stuff like
+ # choosing Hurd filesystem module.
+ GRUB_FS="`${grub_probe} --device ${GRUB_DEVICE} --target=fs 2> /dev/null || echo unknown`"
+@@ -201,6 +204,7 @@ export GRUB_DEVICE \
+   GRUB_DEVICE_PARTUUID \
+   GRUB_DEVICE_BOOT \
+   GRUB_DEVICE_BOOT_UUID \
++  GRUB_DISABLE_OS_PROBER \
+   GRUB_FS \
+   GRUB_FONT \
+   GRUB_PRELOAD_MODULES \
+@@ -242,7 +246,6 @@ export GRUB_DEFAULT \
+   GRUB_BACKGROUND \
+   GRUB_THEME \
+   GRUB_GFXPAYLOAD_LINUX \
+-  GRUB_DISABLE_OS_PROBER \
+   GRUB_INIT_TUNE \
+   GRUB_SAVEDEFAULT \
+   GRUB_ENABLE_CRYPTODISK \
+diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
+index 80685b15f..a258ce71d 100644
+--- a/util/grub.d/30_os-prober.in
++++ b/util/grub.d/30_os-prober.in
+@@ -26,7 +26,7 @@ export TEXTDOMAINDIR="@localedir@"
+ 
+ . "$pkgdatadir/grub-mkconfig_lib"
+ 
+-if [ "x${GRUB_DISABLE_OS_PROBER}" = "xfalse" ]; then
++if [ "x${GRUB_DISABLE_OS_PROBER}" != "xfalse" ]; then
+   gettext_printf "os-prober will not be executed to detect other bootable partitions.\nSystems on them will not be added to the GRUB boot configuration.\nCheck GRUB_DISABLE_OS_PROBER documentation entry.\n"
+   exit 0
+ fi
+-- 
+2.30.1
 
-I can't find our prior correspondence. I recall saying that the
-patchset series in question had been not done in a less than ideal way
-because I had start by replying to the cover letter of the prior
-patchset and then switched to replying to a particular patchset cover
-letter. This was because with experience I determined that attaching to
-the thread of the next version of a patchset to the cover letter of the
-first version of the patchset looked much nicer in my browser. I
-also recall saying that I'd do this in the future to see if it worked
-well doing it properly from the start.
-
-My goal is to keep all versions of a patchset together in a client
-with tree view of threads (eg. my mail client claws-mail). This makes
-it easy to go back to a prior patchset to look at comments. I also
-wanted to meet this goal in an aesthetically pleasing way. The first
-attempt which attached a new version of a patchset to its priors cover
-letter did not meet this because it created a deep tree for patchsets
-with lots of revisions. However, attaching each new patchset to the
-cover letter of the first patchset, keeps thread tree to a minimum.  It
-also makes it to collapse only certain patchset versions (aside from
-the first). Also, since I have threads sorted by thread date, I see
-patchsets ordered from most recent to least recent, which it how I like
-to order all my emails.
-
-The current case does not strictly adhere to these rules because I'm
-taking v4 as the initial patchset, which perhaps may be the source of
-some confusion. Other than that I think its worked out nicely.
-
-So I'm curious if this is causing some issue with tooling. And I'm
-curious what exactly is causing confusion? In my browser its fairly
-obvious that the root of the thread is the cover letter for v4 of the
-patch series and that the cover letters of attached patch series are
-different, noted by a different version number.
-
-Glenn
-
-> Daniel
-> 
-> > Changes since v5
-> >  * Fix formatting issues with spaces around format string macros
-> > and casts
-> >  * Add extra patch #14 which is the better fix for #12, but needs
-> > more testing
-> >
-> > Glenn
-> >
-> > Glenn Washburn (14):
-> >   misc: Format string for grub_error should be a literal
-> >   error: grub_error missing format string argument
-> >   error: grub_error format string add missing format code
-> >   dmraid_nvidia: Format string error in grub_error
-> >   grub_error: Use format code PRIuGRUB_SIZE for variables of type
-> >     grub_size_t
-> >   pgp: Format code for grub_error is incorrect
-> >   efi: Format string error in grub_error
-> >   error: Use PRI* macros to get correct format string code across
-> >     architectures
-> >   error: Use format code PRIxGRUB_UINT64_T for 64-bit uint argument
-> > in grub_error
-> >   error: Use format code PRIxGRUB_UINT64_T for 64-bit arg in
-> > grub_error error: Use format code PRIuGRUB_UINT64_T for 64-bit
-> > typed fileblock in grub_error
-> >   error: Use format code llu for 64-bit uint bp->blk_prop in
-> > grub_error error: Do compile-time format string checking on
-> > grub_error zfs: Use grub_uint64_t instead of 1ULL in BF64_*CODE
-> > macros
 
