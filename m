@@ -1,61 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lJfzS-0000As-Ta
-	for mharc-grub-devel@gnu.org; Tue, 09 Mar 2021 12:17:50 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33910)
+	id 1lJhMy-0000Nj-Hx
+	for mharc-grub-devel@gnu.org; Tue, 09 Mar 2021 13:46:12 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50640)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lJfzN-00006g-O2
- for grub-devel@gnu.org; Tue, 09 Mar 2021 12:17:45 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:36499)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lJfzL-0003HQ-Fr
- for grub-devel@gnu.org; Tue, 09 Mar 2021 12:17:45 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60544 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2096288AbhCIQ62 (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 9 Mar 2021 17:58:28 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 9 Mar 2021 17:58:26 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Neal Gompa <ngompa13@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- 93sam@debian.org, alexander.burmashev@oracle.com,
- chrco@microsoft.com, chris.coulson@canonical.com,
- cjwatson@debian.org, corsac@debian.org, cperry@redhat.com,
- darren.kenny@oracle.com, dja@axtens.net, eric.snowberg@oracle.com,
- ilya.okomin@oracle.com, ivansprundel@ioactive.com,
- jan.setjeeilers@oracle.com, jaredz@redhat.com,
- Javier Martinez Canillas <javierm@redhat.com>,
- jerecox@microsoft.com, john.haxby@oracle.com, joseph.tartaro@ioactive.com,
- Julian Andres Klode <julian.klode@canonical.com>,
- kanth.ghatraju@oracle.com, km@mkukri.xyz, konrad.wilk@oracle.com,
- mario.limonciello@dell.com, mbenatto@redhat.com, mjg59@google.com,
- noamr@ssd-disclosure.com, nyanko@10x.moe, pfsmorigo@canonical.com,
- phcoder@gmail.com, Peter Jones <pjones@redhat.com>,
- Richard Hughes <rhughes@redhat.com>, sajacobu@microsoft.com,
- teddy.reed@gmail.com, tf@miray.de, u.bauer@miray.de, xnox@ubuntu.com
-Subject: Re: [SECURITY PATCH 000/117] Multiple GRUB2 vulnerabilities -
- 2021/03/02 round
-Message-ID: <20210309165826.uq4govq3nrs46lsp@tomti.i.net-space.pl>
-References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
- <438b7657-f167-63fe-1989-90b5eac8ec31@physik.fu-berlin.de>
- <20210302204950.fbppqrmkm5bmhnvz@tomti.i.net-space.pl>
- <CAEg-Je8DUUYQh1G2jxv8kbYrUr1AUhp2zwdqGxhJ3RHqVE-5xA@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <thomas.frauendorfer@gmail.com>)
+ id 1lJhMx-0000LO-Fi
+ for grub-devel@gnu.org; Tue, 09 Mar 2021 13:46:11 -0500
+Received: from mail-lf1-x12c.google.com ([2a00:1450:4864:20::12c]:35348)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <thomas.frauendorfer@gmail.com>)
+ id 1lJhMv-0000Ag-O0
+ for grub-devel@gnu.org; Tue, 09 Mar 2021 13:46:11 -0500
+Received: by mail-lf1-x12c.google.com with SMTP id e7so28883806lft.2
+ for <grub-devel@gnu.org>; Tue, 09 Mar 2021 10:46:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=R61kuTDpFYz5OCOdd/dWM5xCFN5QXFSVSppR5RIbaNY=;
+ b=jwvpzPp8fQSUZfptZBMLTXrfmjXshcMk3pay14/fV3mFtxE+3xZT+mbzR5Km7H6Jxv
+ vxbCF20StUmaoxYgvzAung0CWI4HLHJJFkoWvSezK6u1IrwHiMdju/nnfK6rpfYFz9S+
+ uOjmA+6RPhEAtHkr/m+kB4zs1N3I4mHzDBSYqS8hmd5x72uYfgcQA0YMaH5jF1vqmBEQ
+ TBTBjSieht2oEfFTmpkL0uwWPXBkKnfVGyexAHWqqKHwnH37uGM5dlXZikPjh677sDzx
+ JMbw6i49vUHJS25u10zT8eJjnF2XSMlcV8sGjnRNmtybpGKkKGfLRV0booQYdqnhIubs
+ 0M4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=R61kuTDpFYz5OCOdd/dWM5xCFN5QXFSVSppR5RIbaNY=;
+ b=fRAl/eDd7yWFtpd3WanslfdpC0e2OlnQHVQyPQGx1w1LiAPkhDiWrTRzIsc+E3Nez3
+ GJXqM8KEjgHBAiA1lnfG2LOPne4QSJgb6RtKeekKVSymhuxDChU4nQ6EaZVpErcJ1GsO
+ 5SRxfuwCsx/9fMfPcK/h271gpoOy5u/cKqU2XizaqSDEoSI7ZYdsjkJtKP2vwGP0s9ul
+ slfOiLYLtzW5XIE1LhQzBSfXF72wtcoSewqE4jEQ9BmICWPFh5qEzMRqWgtgIl48H22J
+ Z9jDEUJpfdkK2RH0CjBuCqW+TZD+yy51yrlPhx1MSUJY3KcA56gdLLE2OjvNPkq+wkFK
+ KDkw==
+X-Gm-Message-State: AOAM532hlYN3mDE76Z3vCkt0aYQqGRKStcw6j+t4RQq8TUMMH8FyOHHT
+ sWSia8Xm4YJ86SdsLChIMZmUlh6z0wJS85Typ+W7c8d1
+X-Google-Smtp-Source: ABdhPJzO0xOflqEBkM9ExQve6r9SoLbuRt+z7pJWhHOXDgh+u6KplFoaM/idg+BPU9sOEyDXYpnfcLWsDSYOs02Szvg=
+X-Received: by 2002:ac2:5a11:: with SMTP id q17mr18946537lfn.354.1615315566288; 
+ Tue, 09 Mar 2021 10:46:06 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAEg-Je8DUUYQh1G2jxv8kbYrUr1AUhp2zwdqGxhJ3RHqVE-5xA@mail.gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+References: <20210305121126.23928-1-mchang@suse.com>
+ <CADWks+bYZCws0V3D_aXJ1YN+=xVS6OGdY+Xq4xvJ9-ERYGrxjw@mail.gmail.com>
+ <20210305133430.GA30371@mercury>
+ <CADWks+a17CDUrzzWaNR9mPAaLC=_-NTfTf1QekpH7fr_7QXKBg@mail.gmail.com>
+ <20210308045905.GD5747@mercury>
+In-Reply-To: <20210308045905.GD5747@mercury>
+From: Thomas Frauendorfer <thomas.frauendorfer@gmail.com>
+Date: Tue, 9 Mar 2021 19:45:55 +0100
+Message-ID: <CAChj19Of7Z684ywMz13N3CEzZObLMNXfvucKuAiRHeo7k1LBLQ@mail.gmail.com>
+Subject: Re: [PATCH] Add chainloaded image as shim's verifiable object
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Dimitri John Ledkov <dimitri.ledkov@canonical.com>,
+ Michael Chang <mchang@suse.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2a00:1450:4864:20::12c;
+ envelope-from=thomas.frauendorfer@gmail.com; helo=mail-lf1-x12c.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -69,42 +74,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Mar 2021 17:17:46 -0000
+X-List-Received-Date: Tue, 09 Mar 2021 18:46:11 -0000
 
-On Tue, Mar 09, 2021 at 10:57:36AM -0500, Neal Gompa wrote:
-> On Tue, Mar 2, 2021 at 4:08 PM Daniel Kiper <daniel.kiper@oracle.com> wrote:
-> >
-> > Hi Adrian,
-> >
-> > On Tue, Mar 02, 2021 at 08:37:14PM +0100, John Paul Adrian Glaubitz wrote:
-> > > Hi Daniel!
-> > >
-> > > On 3/2/21 7:00 PM, Daniel Kiper wrote:
-> > > > The BootHole vulnerability [1][2] announced last year encouraged many people to
-> > > > take a closer look at the security of boot process in general and the GRUB
-> > > > bootloader in particular. Due to that, during past few months we were getting
-> > > > reports of, and also discovering various security flaws in the GRUB ourselves.
-> > > > You can find the list of most severe ones which got CVEs assigned at the end of
-> > > > this message. The patch bundle fixing all these issues in the upstream GRUB
-> > > > contains 117 patches.
-> > >
-> > > Huge thanks and kudos to everyone involved fixing all these vulnerabilities!
-> > >
-> > > Given the amount of patches, wouldn't it make sense to push an RC candidate
-> > > for 2.06 in the near future so that distributions can start shipping the pre-
-> > > release and avoiding to carry this large amount of patches?
-> >
-> > I am planning to cut 2.06-rc1 in matter of days...
-> >
+On Mon, Mar 8, 2021 at 5:59 AM Michael Chang via Grub-devel
+<grub-devel@gnu.org> wrote:
 >
-> Any status update on this? The delta between 2.04 and HEAD is huge,
-> and I'd rather have a release to work from now...
+> On Fri, Mar 05, 2021 at 01:49:00PM +0000, Dimitri John Ledkov wrote:
+> > On Fri, Mar 5, 2021 at 1:34 PM Michael Chang <mchang@suse.com> wrote:
+> > >
+> > > On Fri, Mar 05, 2021 at 12:21:49PM +0000, Dimitri John Ledkov wrote:
+> > > > This is not an oversight but intentional.
+> > > >
+> > > > Currently there is no chainloader support with SBAT as further
+> > > > development is required to ensure policy is applied correctly. Once
+> > > > SBAT support for chainloading is defined, it will be introduced.
+> > >
+> > > Hm. What I heard is that shim wouldn't enfore SBAT validation for the
+> > > "indirect" image loaded by grub for now. So we should still able to
+> > > boot, eg, kernel and other efi image loaded by grub which is still in
+> > > lacking of SBAT support.
+> > >
+> >
+> > There is a difference between chainloading a new bootloader, or
+> > booting a linux kernel.
+> > When chainloading a different grub that is verified by the vendor-db
+> > in shim, sbat should be enforced, if the current grub has sbat.
+> > When chainloading windows bootmgr, which is signed by things in db,
+> > sbat need not be enforced.
+>
+> Can't this be done in shim and shim_lock itself ? It should be able to
+> discern that the .sbat is missing and therefore skip vendor-db. For the
+> linux distribution they should only take care rotating out their signing
+> keys for this boothole2 update and use shim_lock to reject degrarded
+> pre-boothole2 grub release.
+>
+> Or did I miss anything here ?
 
-WIP, expect rc1 by the end of this week...
+As far as I understand it there is one thing to keep in mind when
+using chainloader with the upcoming shim:
 
-> 真実はいつも一つ！/ Always, there's only one truth!
+If a new vulnerability is discovered in Grub any time in the future,
+then the SBAT revocation has to be done for the Shim, not Grub.
+Then a new Shim would need to blacklist all vulnerable Grub versions
+that were signed with the embedded key.
 
-Hmmm... Interesting... :-)
+This is because a new, fixed Grub would still load the vulnerable Grub
+through chainloader and Shim would accept it because it does not check
+the SBAT section on that verification path.
 
-Daniel
+Of course the revocation can be handled on a per distribution / product basis.
+
+But this is probably something to discuss on the shim review board.
 
