@@ -1,45 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lK1ML-0000oE-RA
-	for mharc-grub-devel@gnu.org; Wed, 10 Mar 2021 11:06:53 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36802)
+	id 1lK3vP-0001og-Lw
+	for mharc-grub-devel@gnu.org; Wed, 10 Mar 2021 13:51:15 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37294)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lK1MI-0000mZ-Ht
- for grub-devel@gnu.org; Wed, 10 Mar 2021 11:06:50 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:38408)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lK1MG-0005iY-3I
- for grub-devel@gnu.org; Wed, 10 Mar 2021 11:06:50 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35164 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S82901AbhCJQGd (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 10 Mar 2021 17:06:33 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 10 Mar 2021 17:06:31 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <mchang@suse.com>
-Cc: grub-devel@gnu.org, dimitri.ledkov@canonical.com,
- javierm@redhat.com, thomas.frauendorfer@gmail.com
-Subject: IS: 2.06-rc1 cut... WAS: Re: [PATCH v2] Add chainloaded image as
+ (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1lK3vO-0001oU-8l
+ for grub-devel@gnu.org; Wed, 10 Mar 2021 13:51:14 -0500
+Received: from darkstar.slint.fr ([172.105.89.79]:38596)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <didier@slint.fr>) id 1lK3vM-0000DR-9C
+ for grub-devel@gnu.org; Wed, 10 Mar 2021 13:51:14 -0500
+Received: from darkstar.example.slint
+ (men75-h08-176-172-247-100.dsl.sta.abo.bbox.fr [176.172.247.100])
+ by darkstar.slint.fr (Postfix) with ESMTPSA id 82CB5BE497
+ for <grub-devel@gnu.org>; Wed, 10 Mar 2021 18:49:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
+ t=1615398594; bh=ZAO8s2ktj8TWniEAVOG7aY3f9aKWurm66d7E7FlAn5A=;
+ h=Subject:To:References:From:Date:In-Reply-To:From;
+ b=IF12qUVXVL6jK2NSCjeUhZldEVDj1FlFMFCmrfkFw5xfxF0VbmHqv8OlVlzjeeemX
+ l8jkRlK+uVUEhuhDfDhlmcfbiPF+ZA6ycKAmuQxTe2GQMcnTx5G+IU+82YcGmwH6Fs
+ OjOHkH++8gyHW3XSYGYTpYDCG/oWl6ywgL246P8hKC5biOyjIPKR2VMw5FxhGHPnB3
+ b+RORsQzMmt4eRF2NbngDxU96Ld9TGxYxTFpGYsTq+wo+SwmdLZH80k/h3/fSaVmgX
+ +WlSgFcAHrQkR+b19keHk0V90EJ0lFIfIqjlRODJHJlLy6/V0kqy3svaxkFcT+/UfY
+ 4lOnVINhttOqw==
+Subject: Re: IS: 2.06-rc1 cut... WAS: Re: [PATCH v2] Add chainloaded image as
  shim's verifiable object
-Message-ID: <20210310160631.quwlvne2b2wkcadr@tomti.i.net-space.pl>
+To: grub-devel@gnu.org
 References: <20210305134853.32586-1-mchang@suse.com>
  <20210309161822.bokjfdo6jjilqxfx@tomti.i.net-space.pl>
  <20210310035647.GA6796@mercury>
+ <20210310160631.quwlvne2b2wkcadr@tomti.i.net-space.pl>
+From: Didier Spaier <didier@slint.fr>
+Message-ID: <df4580a6-e78e-7b03-ae4a-5d25b49ae886@slint.fr>
+Date: Wed, 10 Mar 2021 19:50:05 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.12.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210310035647.GA6796@mercury>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
+In-Reply-To: <20210310160631.quwlvne2b2wkcadr@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=172.105.89.79; envelope-from=didier@slint.fr;
+ helo=darkstar.slint.fr
+X-Spam_score_int: -16
+X-Spam_score: -1.7
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, NICE_REPLY_A=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -52,44 +59,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Mar 2021 16:06:51 -0000
+X-List-Received-Date: Wed, 10 Mar 2021 18:51:14 -0000
 
-On Wed, Mar 10, 2021 at 11:56:47AM +0800, Michael Chang via Grub-devel wrote:
-> On Tue, Mar 09, 2021 at 05:18:22PM +0100, Daniel Kiper wrote:
-> > On Fri, Mar 05, 2021 at 09:48:53PM +0800, Michael Chang via Grub-devel wrote:
-> > > While attempting to dual boot Microsoft Windows with efi chainloader, it
-> > > failed with below error when secure boot was enabled.
-> > >
-> > > error ../../grub-core/kern/verifiers.c:119:verification requested but
-> > > nobody cares: /EFI/Microsoft/Boot/bootmgfw.efi.
-> > >
-> > > It is a regression, as previously it worked without problem.
-> > >
-> > > It turns out chainloading image has been locked down introduced by
-> > >
-> > > 578c95298 kern: Add lockdown support
-> > >
-> > > However we should consider it as verifiable object to shim to allow
-> > > booting in secure boot enabled mode. The chainloaded image could also
-> > > have trusted signature signed by vendor with their pubkey cert in db.
-> > > For that matters it's usage should not be locked down in secure boot,
-> > > and instead use shim to validate it's signature before running it.
-> > >
-> > > V2:
-> > > Keep GRUB_FILE_TYPE_EFI_CHAINLOADED_IMAGE in the lockdown list as it
-> > > ensures at least one verifer has validated the image.
-> > >
-> > > Signed-off-by: Michael Chang <mchang@suse.com>
-> >
-> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
->
-> May I ask if the patch is planned or going to be merged to the master
-> hence available in the 2.06-rc1 cut ?
+Le 10/03/2021 à 17:06, Daniel Kiper a écrit :
+> I have just pushed it together with other fixes and cleanups from the
+> grub-devel. If you can see something important missing drop me a line
+> immediately. Now I am working on 2.06-rc1 cut. If nothing blows up expect
+> it tomorrow or on Friday...
 
-I have just pushed it together with other fixes and cleanups from the
-grub-devel. If you can see something important missing drop me a line
-immediately. Now I am working on 2.06-rc1 cut. If nothing blows up expect
-it tomorrow or on Friday...
+A least the disable-os-probing stuff works as expected, as far as I can
+tell.
 
-Daniel
+Didier
 
