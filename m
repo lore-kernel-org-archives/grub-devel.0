@@ -1,122 +1,118 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lJofR-0005XH-7E
-	for mharc-grub-devel@gnu.org; Tue, 09 Mar 2021 21:33:45 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33894)
+	id 1lJpy9-0001gJ-Dc
+	for mharc-grub-devel@gnu.org; Tue, 09 Mar 2021 22:57:09 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46242)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1lJofK-0005Wr-8c
- for grub-devel@gnu.org; Tue, 09 Mar 2021 21:33:40 -0500
-Received: from de-smtp-delivery-102.mimecast.com ([194.104.109.102]:33287)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1lJpy7-0001et-OB
+ for grub-devel@gnu.org; Tue, 09 Mar 2021 22:57:07 -0500
+Received: from de-smtp-delivery-102.mimecast.com ([194.104.109.102]:50847)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1lJofE-0006Ka-1H
- for grub-devel@gnu.org; Tue, 09 Mar 2021 21:33:36 -0500
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1lJpy2-0004ci-24
+ for grub-devel@gnu.org; Tue, 09 Mar 2021 22:57:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1615343607;
+ s=mimecast20200619; t=1615348620;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=ieoqRDoCj7EBIJ8FG3DY2g+mwKwDv6pottwGznkjhjo=;
- b=TGqbP3ZcUfq3hJQbU9+Pvo34tzebT0126LuPo56ddRRcq/PbpdRpVELTkLHXME3I3iPP6P
- Z/3Sk2fBGWS8GtWB1eFw9H5rsvoTGLfxuA0qOqjikh+FhTxTt4uiOnKxEWjPbGZdO+9lHD
- 46u3Waq5Sfi9r3D+4itinxZKJxkUbrI=
-Received: from EUR05-DB8-obe.outbound.protection.outlook.com
- (mail-db8eur05lp2105.outbound.protection.outlook.com [104.47.17.105])
- (Using TLS) by relay.mimecast.com with ESMTP id
- de-mta-21-g24VC58NO6Scd-RGZlfAMw-1; Wed, 10 Mar 2021 03:33:25 +0100
-X-MC-Unique: g24VC58NO6Scd-RGZlfAMw-1
+ bh=j5mCEEejLPDOp4TpD31hlrehfhSLJyz5rrN33HYpJ9M=;
+ b=lnOAs7SnBC1xilnmViIb4gxybVdKM+LMjeeADnvQZlHZxQCRUvIPF2N9LGbGWQCgSVb1Vw
+ 003A5QZHIBB390yB1rcxrOyJGnFg8Cw3kE9WTrMFCDQ7IBgmmEa4GmhDjrKgInCKx5w3g3
+ ezcsW5mwMy7pfiqAgkYWZzVsyVLVjBo=
+Received: from EUR03-DB5-obe.outbound.protection.outlook.com
+ (mail-db5eur03lp2056.outbound.protection.outlook.com [104.47.10.56]) (Using
+ TLS) by relay.mimecast.com with ESMTP id
+ de-mta-31-DQ5P-RGoPvuREMmfPdVZmw-1; Wed, 10 Mar 2021 04:56:58 +0100
+X-MC-Unique: DQ5P-RGoPvuREMmfPdVZmw-1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=nqahQ2FQZ3cscNbXDqJttQ0DSSEF2WOcakJytlRP2JhAEAekaPledNtoD+py7HodWuNwGL44tl7SVW0IyImw7X2ChzzPXWBKYxzzuGtJ0F5cVyamxFuTWoKUxI1eIOK8SY5hNn3HmIQT0gAELmUntmFD5VmcxiEfN9GIxMAsIXdWU/E5+dIZVTSEkSo+5V1dv32IpFbLka0pvEGhPsC4Ubd0x5qLmSkd5ykc9d5+O2q+voRUhrPkOwNVAaEX7Nw2FYudM1Tstex6OtJM4VAVU/Tq4ZD3m04B7It4ymxO1fkctkR4AGhwDelMrrFP2Gn4EP5lHnUrQoAI+Sut2+tGHA==
+ b=YP1ieMtVaYnAO10aqtx3Fw8MOOltumo5dyT06UnIzmAzndUXiV8NQepoVwXaMcE4pZXLr1CKKOTrSWhodI88cTR++ae/MGCF9a9Cv06L7RFUUwie8MLTOFuSdlUXqMMwG6HX2jxP3Wu9/8Py25lHL/RMQrt5Irv5cwRHs8tEWhujwNkxhydvUgJ6BU+46A/n6zmCPmTZCmbLRyhdfeNB6MDfPm33Gp6QJ/iWoGzjbx1OaOJ2Ee3eLNA5J5ZjQb4FPR7vbUKHet4y6IVPLMhH0x8cWhoUP+D5SU6pWCcr5A1xOjyINg5nMPrjnVFQgcedEuR/eWkygDDm1tKT56Y1xw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ieoqRDoCj7EBIJ8FG3DY2g+mwKwDv6pottwGznkjhjo=;
- b=I4j+mVDlo1F0NPOxTncbhowQ0LCQXEBQLwTcxrGo07xELtukY2VZmS2HGkTyGZXq3qVkbwzwf+zD8hsVKDJdw8SDQuDZmBmlRe0EvfXYgJq/QxUuFUjwTd0WIKxMDQ7kd3GFCHSeFms1kCqanmL0iXYuGyCgGsMjxmcJMFy5B99jifTTVnCd5Lw6MIKdHqft/aQXhB5dUcNqm5FUoRcyAbCVZb3NnEQJPU0ZNEtJYhhqxpbBTyXGBpWt56H8QOOvUQ/9QLFN0b3wsef2sa0MXfvsFoDgG4tKZlHPNmJj25MdDB98Idr2yYDoOLeSkfAnfZch4eiMfcyfCYxx1uxOaA==
+ bh=j5mCEEejLPDOp4TpD31hlrehfhSLJyz5rrN33HYpJ9M=;
+ b=EedEFma3plUTBf0MYyp283+JB/n8QO8X9uYmidFt8BsIJpln4pzVt5dOAcuYiIGxn3gWRXhaBKnyx0Xh3unB+RTRHOBFORNAAp0YWOe904DPfUWLYWxKZvaRJFLejOu++u4o5Xli895V3TchrnKEeTD9p00ugVYdw1WX/OWHJEy9EdFT0LCUcPIDRUzJUtLm8VL5zDP41sQW0c6tApfrsQEhBhoQhS86ROofT1PdxouXKHGB5C4ETLjXLb3VEDlVELuAtVz3r7QHzZqkeSAL9vomerk5iRTPPoxWBUnfOSIL7+nLYjFjDBKw7opQRiinmNz34D677rjPRnHYueEBMw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
-Authentication-Results: gmail.com; dkim=none (message not signed)
- header.d=none;gmail.com; dmarc=none action=none header.from=suse.com;
+Authentication-Results: net-space.pl; dkim=none (message not signed)
+ header.d=none;net-space.pl; dmarc=none action=none header.from=suse.com;
 Received: from VI1PR04MB4991.eurprd04.prod.outlook.com (2603:10a6:803:57::28)
- by VI1PR04MB6957.eurprd04.prod.outlook.com (2603:10a6:803:135::24)
+ by VI1PR0401MB2560.eurprd04.prod.outlook.com (2603:10a6:800:58::23)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3912.27; Wed, 10 Mar
- 2021 02:33:23 +0000
+ 2021 03:56:57 +0000
 Received: from VI1PR04MB4991.eurprd04.prod.outlook.com
  ([fe80::28b7:e423:c3d7:7ccf]) by VI1PR04MB4991.eurprd04.prod.outlook.com
  ([fe80::28b7:e423:c3d7:7ccf%6]) with mapi id 15.20.3912.028; Wed, 10 Mar 2021
- 02:33:23 +0000
-Date: Wed, 10 Mar 2021 10:33:13 +0800
+ 03:56:56 +0000
+Date: Wed, 10 Mar 2021 11:56:47 +0800
 From: Michael Chang <mchang@suse.com>
-To: Thomas Frauendorfer <thomas.frauendorfer@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Dimitri John Ledkov <dimitri.ledkov@canonical.com>
-Subject: Re: [PATCH] Add chainloaded image as shim's verifiable object
-Message-ID: <20210310023313.GA4560@mercury>
-References: <20210305121126.23928-1-mchang@suse.com>
- <CADWks+bYZCws0V3D_aXJ1YN+=xVS6OGdY+Xq4xvJ9-ERYGrxjw@mail.gmail.com>
- <20210305133430.GA30371@mercury>
- <CADWks+a17CDUrzzWaNR9mPAaLC=_-NTfTf1QekpH7fr_7QXKBg@mail.gmail.com>
- <20210308045905.GD5747@mercury>
- <CAChj19Of7Z684ywMz13N3CEzZObLMNXfvucKuAiRHeo7k1LBLQ@mail.gmail.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, dimitri.ledkov@canonical.com, javierm@redhat.com,
+ thomas.frauendorfer@gmail.com
+Subject: Re: [PATCH v2] Add chainloaded image as shim's verifiable object
+Message-ID: <20210310035647.GA6796@mercury>
+References: <20210305134853.32586-1-mchang@suse.com>
+ <20210309161822.bokjfdo6jjilqxfx@tomti.i.net-space.pl>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAChj19Of7Z684ywMz13N3CEzZObLMNXfvucKuAiRHeo7k1LBLQ@mail.gmail.com>
+In-Reply-To: <20210309161822.bokjfdo6jjilqxfx@tomti.i.net-space.pl>
 User-Agent: Mutt/1.10.1 (2018-07-13)
 X-Originating-IP: [2001:b011:30d0:19a2:5231:f6e2:a0cb:7586]
-X-ClientProxiedBy: HK0PR03CA0110.apcprd03.prod.outlook.com
- (2603:1096:203:b0::26) To VI1PR04MB4991.eurprd04.prod.outlook.com
+X-ClientProxiedBy: HK0PR03CA0102.apcprd03.prod.outlook.com
+ (2603:1096:203:b0::18) To VI1PR04MB4991.eurprd04.prod.outlook.com
  (2603:10a6:803:57::28)
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 Received: from mercury (2001:b011:30d0:19a2:5231:f6e2:a0cb:7586) by
- HK0PR03CA0110.apcprd03.prod.outlook.com (2603:1096:203:b0::26) with Microsoft
+ HK0PR03CA0102.apcprd03.prod.outlook.com (2603:1096:203:b0::18) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.3912.17 via Frontend Transport; Wed, 10 Mar 2021 02:33:22 +0000
+ 15.20.3912.17 via Frontend Transport; Wed, 10 Mar 2021 03:56:55 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: f8930ef7-9d6b-4345-ab74-08d8e36ce066
-X-MS-TrafficTypeDiagnostic: VI1PR04MB6957:
-X-Microsoft-Antispam-PRVS: <VI1PR04MB6957877ABF8E3509A9942532AB919@VI1PR04MB6957.eurprd04.prod.outlook.com>
+X-MS-Office365-Filtering-Correlation-Id: 3146ae9d-024e-41cd-a546-08d8e3788c86
+X-MS-TrafficTypeDiagnostic: VI1PR0401MB2560:
+X-Microsoft-Antispam-PRVS: <VI1PR0401MB25609636D1B12CBE696ECEAFAB919@VI1PR0401MB2560.eurprd04.prod.outlook.com>
 X-MS-Oob-TLC-OOBClassifiers: OLM:10000;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: M+4W1kQqFPhl9/nSyVbx3kmaCbL/m/C3sCa2PLg4g0Vq3xpIBcEBoiR58Hpp8QsC9LTwIzyG2dktfEYhc8mlpxLQ7IVnkCrHGi2YXE4AGHu3H6UkgHHlWrJo69+K3e1Eu0rYpw4yVaKkjNNCptQszcQga2H4iLfQG3eD9YQS7qc85U/dHlqFRufih7CmQlcRy3b10pt010YCfLlmE+u6dbHlV//MdeFkEq+YSXe4XQvKquEs/BeFb5GHO3GSb+YqZ9jwRKrIpbHyipnaQZp4WefvFzskXVVIaKFmX2K+BAVetEgbaYEc7Xvqr5op+MYrZzlI3Ln6H5PhGAiqo0K1bRQ07wM2lbKxYuOQuTWyfmS+56e75esk91ErUmkCRU28zPXCdAZ8Vfah2Un3YbRA3Xjsl8ybj9dXFTRkQZKUnOWHxhta5UPz2uJ0z2/odiz5+GTT1r4rVP7J/XNcpoZkXyaXdX59N8sUEQSrZgfSYVbrLxeRuulu3NjX/c9Sh9+vBF9sX8fXt6IRSb3ROi1Lqg==
+X-Microsoft-Antispam-Message-Info: KInaqQClYFEwuiYyDC2swKYJzHT/Y5jR+Fk5Rj635lqPwO+ke4sIP7HlACAyd4jL8tGROaaEvnAeQ+lwQIZUJ39l45L48B14fVLdcESkYhSbxN+tvlJ7ehcgEt1TW0kLBjUE1LwT2Q6/l/Ebp6GjFkX3M33QJLfRx6V5z/m1+Ec9Hjswsdn48g8WeJYUyR1Aqaz5Y0Z+cezbpMS1xqugxY85pV1cOjPRbRhtzTGICPPv9nxv2tJWebz/rCXov4D6LbWZ5zMNkOKLgaveS1VOFgXGXDmv4tyO/tB9tn2LNIjT421+QRc0hvkRvoZ45CgTNxReDXmXrYIQNHICvnhrsANEKuPCZWVuswzdJn0stFn+s8LXeh9F929ewsbi87pPNBDlcSG82iYhmHGBVMIjheob9UPJ6jYfgU+GYJOxj6AgWdzKe9rylUqFCIugFiJ+A6YkntpjqzByTjGL0BOOK8z05+B3eFTzidWKq/QbyWqA+GrnI+Sg10Y/eJMWVwiJnz2hV+GoAQVHLjOe/06TYQ==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:VI1PR04MB4991.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(396003)(376002)(136003)(366004)(39860400002)(346002)(66946007)(66476007)(66556008)(8676002)(6916009)(186003)(5660300002)(1076003)(83380400001)(6666004)(55016002)(16526019)(8936002)(86362001)(9576002)(9686003)(52116002)(6496006)(2906002)(316002)(53546011)(33656002)(33716001)(4326008)(54906003)(478600001);
+ SFS:(39860400002)(346002)(136003)(376002)(366004)(396003)(8936002)(4326008)(6916009)(316002)(8676002)(66476007)(6496006)(5660300002)(45080400002)(9576002)(1076003)(478600001)(6666004)(33656002)(66946007)(52116002)(9686003)(186003)(2906002)(33716001)(83380400001)(66556008)(16526019)(86362001)(55016002);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?p0fX/fTVau8yphvVBVWYu1FZdVk1udOlv1Hgo78M+ZaLiaQCeS2LF6Fvi+dR?=
- =?us-ascii?Q?TgbtkIlnbMvCxvsU5M0pwqb4ROKZbIr7r2KbkfMBPa/OCqnGs+Q3HdbA1oGX?=
- =?us-ascii?Q?84niIw1NonqLtrYfIAW+bab6RotbrfiX8QM9Xduat3hhIMiPhZdPyQuggIFr?=
- =?us-ascii?Q?bCYorZ4b8qNEi07P9VTyuuk0mymLxIWGIrnWo5eylQd55NUQBwEVzHs+u+t6?=
- =?us-ascii?Q?z/DM+2L518xdpQ5JjYU5w5V9cQ90Fhsg4nrYO7WcIbnAJnb/tbvdY7Zqf/Ji?=
- =?us-ascii?Q?YUo8cGUXcV5jbbv4g1+HKlp1zjurBioo4yyAoRKy2eD/DJ5f6Syuoe27PMlb?=
- =?us-ascii?Q?xRG7NEzK4O65zmBRMQ0vk4XoGZv77wz3QIEtMl4Rt9emt8qYRmR1L4d8MpPd?=
- =?us-ascii?Q?ui2YwJUgLQscn0o87XWYjrbS0D0j8AQWUBtvx5UdcQtTRkpjPvLUe6VsVWL2?=
- =?us-ascii?Q?URbYK78uu2VUCY2MQ9JHYzaZGV8fuFfUlYu9UwoLBNts9oMEuk6anxlBWOJU?=
- =?us-ascii?Q?wH5yAh6iJnvOwifc9PHfh4Kne3q0n6+GDzuLxfV/+EVCnKvWdaphmjzd0pvs?=
- =?us-ascii?Q?oZSUx4xO3LebAyIXb+srumA83+J6tP7nspE16KWABj73rjpihmvMmY0oq4ER?=
- =?us-ascii?Q?9z1M+797f0cj8YBKZevkpubJUNPUt6PNHizDKob5/YPjCQSCLWLLGdfPrITv?=
- =?us-ascii?Q?u1Mmy95/AoLDa9a0vUHC3mw5YtwSQXe7k30d8VUgEiwk5FxklsoPGd/QWD/p?=
- =?us-ascii?Q?dKyhOB/jonWWJoUIDMFifv77OKTpoB0RL4KjudZbPF6pC5v4GsFd06gd5UcJ?=
- =?us-ascii?Q?fa94a+PMGwsWm+pDGb+qut+taNX7q1VAYVf5cxtVwTK6X9ZWRM7PvsJfn5b8?=
- =?us-ascii?Q?U2UAKYZj5YYsbfulxiNbZ6Fm6uO3H4Slptb5430CqgXBJXjnY61uQu7/Nlfl?=
- =?us-ascii?Q?LI9rZHtopW6CdmxnBDsnIaaVaSHbEZ/8W83G6MlPZWSum7uyact7EbbAfP6y?=
- =?us-ascii?Q?2NmnB2GYvGrMc3mjpfYP8Hy8TdYBpCDlelTitVJP+RkTOOUTfy+D8Z8uZdKI?=
- =?us-ascii?Q?TMJBcejdRPwXFnIZ+Cri3tBl5M4/p5vst4XYrnEpHc0XJ8tE2+m4XNC6ECAG?=
- =?us-ascii?Q?Sh5fKZeeqVvcyCJjsQWVT1cQGfUe2m6STU2Ijv/fB+v38x6VNxyBxT9ob/a1?=
- =?us-ascii?Q?VifupmjMVddUXNrJP43p2hjB4rXB+l8zd11DLYREq5PQYJ0baElT/FJI6eKV?=
- =?us-ascii?Q?ZuZB7ZhJul03no+63DpxVtnufdYnsbqK6Em5seWGaGP99bar2jTZoEDc49kP?=
- =?us-ascii?Q?tHMZmK14IVF2K03WI8zCk8vMjy4b2L+B+/KQQhzvPuDVfejYJ+Aw7p71HcrY?=
- =?us-ascii?Q?GuuiJdwA9GeuavhZfUz69roZUeNr?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?bj2AdptHgMlbPR1vr8tbzMrouyGBXVHMKoon30/LrSi+YFQk9I9nBGOgMZkf?=
+ =?us-ascii?Q?Gi2wGkNRme+PBaQvqGOCw+YC6kUkbcf8nwOtcvT9RGMZhAhJgaVVkZMnSIly?=
+ =?us-ascii?Q?0HFsSXaLeNcbiwPBUJAVLP4UdbvgKnX16RCXtP6G07NmJK8+ac2+UJPu1ITd?=
+ =?us-ascii?Q?6Lx82Kns8omjnFyt+gIw1vmmSr0YPRdR9MFNoFkyy/fpNO9j8sek8zYctoIC?=
+ =?us-ascii?Q?sXUFzGd/fEVpWOgAv8sCYnIYd87Dj8IbUEGPSsYmcCXJGe5Ef8w7s6CUPLuf?=
+ =?us-ascii?Q?v9cI5pBYyMAJ0DDGXANRUC8rL9IdxxzrjVE87giW23Yiofhc2fzRRlPJSYQy?=
+ =?us-ascii?Q?XVJhE5yAhOPlOG2CoZymX/4j+0RjPHFK8bDOQefApMOuUoINXjahe3nKZtXM?=
+ =?us-ascii?Q?++IjPe3631UMz9XdlDpxIVw6ZH5BcU8esESR82eRZtMIkqZoXQ/uGFBPihpi?=
+ =?us-ascii?Q?GkZi3dzDmItmCR/X1/yPtFvebeDc/OmXOIa4sxpLccAXj+wDZ882a+4pKdF+?=
+ =?us-ascii?Q?a+eCfzORgC2SDs3I3aL40bVRioJlnFDM3eIViTQGoYUe12S++V+YKsZdtR0Q?=
+ =?us-ascii?Q?Gno7rJ+5adcFSPo+6s06MmOyEMffy2UB5Hluy2T7QadrGfTVrx1Gpw1twSrN?=
+ =?us-ascii?Q?Msk+01637GdShmuXkrOB6eLMCoUm0b06uhYFMxGShP1gHPgsuXa8rMWutySS?=
+ =?us-ascii?Q?Ycs2F75YTAiDT/lxaFP2l3ZHoV1pMiDQ4b75F8I5R7HT+vC5g85SKo816rMA?=
+ =?us-ascii?Q?9PQnCJajt0omu06RTgF+KnF9ttYWMLQY4iEc2g/GIXdKWyuPEyUIYiKteLUR?=
+ =?us-ascii?Q?1wISwZXJRtniayR9sqJbkxLBOStgX+7UoMzDUB4J/esbIeBifvbjGdjcYNId?=
+ =?us-ascii?Q?A4zAp/XQPUdWHn273zoYGYuZFXXKm8gWAbu9fTs5HzD8vkH6hls2F20oLuF3?=
+ =?us-ascii?Q?oRWbYNjAuwMT1QOns4MUpZTjUPiCwEUEf976fmMEM3vBL6ehnNbLq0/7+DP0?=
+ =?us-ascii?Q?d5KDlWIhjYVz1hcZ9Gaj39VOORpVX4VvtdBdsaspwr+q/YNsR6SYaiO9CTGE?=
+ =?us-ascii?Q?W6eveG1Bs/1I0upBxi7hO1RFkCp3KZQHL8wdMz3USwdg7fM+RhT0zZgD0bAr?=
+ =?us-ascii?Q?8DB/y2dhrNbML2oFM5itNP3zE3WZEphDwxh04ttJ9eAPDiNezC3l3wtnIjhu?=
+ =?us-ascii?Q?HBT9Ou01e1hhANfBS3QXcT3LpbaNkK+Tlq5/1t7XNoOUDqRlGwm0xmyaTvnn?=
+ =?us-ascii?Q?9KggZJQ5FMSJdyOcxQ93ISXxo3hBYnzRuXx4eZ5A05vhpo5n0nFQ7eTDTt3m?=
+ =?us-ascii?Q?WnYkPvC5MsU7lzkZ09uL6QUwoKgPayDLFxleRMoMqI+uHLmSBh+p91IJ4G6J?=
+ =?us-ascii?Q?5wfX/KAVJITnS3DdDCq7Mk+gx2Y9?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f8930ef7-9d6b-4345-ab74-08d8e36ce066
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3146ae9d-024e-41cd-a546-08d8e3788c86
 X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB4991.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Mar 2021 02:33:23.5981 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Mar 2021 03:56:56.8109 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZfRIb7up4OwmbpT+f4+9dzy/IdBexu6h/XjMISXT/m13FyqFMr0kV1FimF7Uvns3
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB6957
+X-MS-Exchange-CrossTenant-UserPrincipalName: zFRncs0vuz+oZjn2BHvuBHIh/l9JzsVhMUpq150el/Ae2g+IVQTrapz7VgTCiHY3
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR0401MB2560
 Received-SPF: pass client-ip=194.104.109.102; envelope-from=mchang@suse.com;
  helo=de-smtp-delivery-102.mimecast.com
 X-Spam_score_int: -27
@@ -139,79 +135,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Mar 2021 02:33:41 -0000
+X-List-Received-Date: Wed, 10 Mar 2021 03:57:08 -0000
 
-On Tue, Mar 09, 2021 at 07:45:55PM +0100, Thomas Frauendorfer wrote:
-> On Mon, Mar 8, 2021 at 5:59 AM Michael Chang via Grub-devel
-> <grub-devel@gnu.org> wrote:
+On Tue, Mar 09, 2021 at 05:18:22PM +0100, Daniel Kiper wrote:
+> On Fri, Mar 05, 2021 at 09:48:53PM +0800, Michael Chang via Grub-devel wrote:
+> > While attempting to dual boot Microsoft Windows with efi chainloader, it
+> > failed with below error when secure boot was enabled.
 > >
-> > On Fri, Mar 05, 2021 at 01:49:00PM +0000, Dimitri John Ledkov wrote:
-> > > On Fri, Mar 5, 2021 at 1:34 PM Michael Chang <mchang@suse.com> wrote:
-> > > >
-> > > > On Fri, Mar 05, 2021 at 12:21:49PM +0000, Dimitri John Ledkov wrote:
-> > > > > This is not an oversight but intentional.
-> > > > >
-> > > > > Currently there is no chainloader support with SBAT as further
-> > > > > development is required to ensure policy is applied correctly. Once
-> > > > > SBAT support for chainloading is defined, it will be introduced.
-> > > >
-> > > > Hm. What I heard is that shim wouldn't enfore SBAT validation for the
-> > > > "indirect" image loaded by grub for now. So we should still able to
-> > > > boot, eg, kernel and other efi image loaded by grub which is still in
-> > > > lacking of SBAT support.
-> > > >
-> > >
-> > > There is a difference between chainloading a new bootloader, or
-> > > booting a linux kernel.
-> > > When chainloading a different grub that is verified by the vendor-db
-> > > in shim, sbat should be enforced, if the current grub has sbat.
-> > > When chainloading windows bootmgr, which is signed by things in db,
-> > > sbat need not be enforced.
+> > error ../../grub-core/kern/verifiers.c:119:verification requested but
+> > nobody cares: /EFI/Microsoft/Boot/bootmgfw.efi.
 > >
-> > Can't this be done in shim and shim_lock itself ? It should be able to
-> > discern that the .sbat is missing and therefore skip vendor-db. For the
-> > linux distribution they should only take care rotating out their signing
-> > keys for this boothole2 update and use shim_lock to reject degrarded
-> > pre-boothole2 grub release.
+> > It is a regression, as previously it worked without problem.
 > >
-> > Or did I miss anything here ?
+> > It turns out chainloading image has been locked down introduced by
+> >
+> > 578c95298 kern: Add lockdown support
+> >
+> > However we should consider it as verifiable object to shim to allow
+> > booting in secure boot enabled mode. The chainloaded image could also
+> > have trusted signature signed by vendor with their pubkey cert in db.
+> > For that matters it's usage should not be locked down in secure boot,
+> > and instead use shim to validate it's signature before running it.
+> >
+> > V2:
+> > Keep GRUB_FILE_TYPE_EFI_CHAINLOADED_IMAGE in the lockdown list as it
+> > ensures at least one verifer has validated the image.
+> >
+> > Signed-off-by: Michael Chang <mchang@suse.com>
 > 
-> As far as I understand it there is one thing to keep in mind when
-> using chainloader with the upcoming shim:
-> 
-> If a new vulnerability is discovered in Grub any time in the future,
-> then the SBAT revocation has to be done for the Shim, not Grub.
-> Then a new Shim would need to blacklist all vulnerable Grub versions
-> that were signed with the embedded key.
-> 
-> This is because a new, fixed Grub would still load the vulnerable Grub
-> through chainloader and Shim would accept it because it does not check
-> the SBAT section on that verification path.
-> 
-> Of course the revocation can be handled on a per distribution / product basis.
-> 
-> But this is probably something to discuss on the shim review board.
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Thanks for your clarification.
-
-Yes, granted that chainloader could be a potential vehicle to bypass the
-the verification in the future sbat revocation is a thing we have to
-keep in mind and discuss in the future.
-
-But given we are still relying on the key revocation mechanism currently
-for this second round of boothole security update, in that the
-verification of chainloaded image remain covered by shim lock
-(vendor_dbx) properly. It is therefore unexpect to see chainloader to be
-rejected at this moment for this round of security update by the
-upstream.
-
-I hope this also makes my point clear. And last I would like to take the
-opportunity to thank all who worked on this securiy update. It is
-tremendous !
+May I ask if the patch is planned or going to be merged to the master
+hence available in the 2.06-rc1 cut ?
 
 Thanks,
 Michael
 
+> 
+> Daniel
 > 
 
 
