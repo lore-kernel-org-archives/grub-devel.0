@@ -1,71 +1,156 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lKmAk-0007px-7C
-	for mharc-grub-devel@gnu.org; Fri, 12 Mar 2021 13:06:02 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41914)
+	id 1lKnz0-0005sG-AI
+	for mharc-grub-devel@gnu.org; Fri, 12 Mar 2021 15:02:02 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45074)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <derek@endlessos.org>)
- id 1lKmAh-0007m5-Ie
- for grub-devel@gnu.org; Fri, 12 Mar 2021 13:06:00 -0500
-Received: from mail-io1-xd2c.google.com ([2607:f8b0:4864:20::d2c]:36670)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <derek@endlessos.org>)
- id 1lKmAd-0001mT-UA
- for grub-devel@gnu.org; Fri, 12 Mar 2021 13:05:59 -0500
-Received: by mail-io1-xd2c.google.com with SMTP id n14so26697155iog.3
- for <grub-devel@gnu.org>; Fri, 12 Mar 2021 10:05:54 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1lKnyy-0005lB-8G
+ for grub-devel@gnu.org; Fri, 12 Mar 2021 15:02:00 -0500
+Received: from userp2120.oracle.com ([156.151.31.85]:40650)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1lKnyu-0001rq-TL
+ for grub-devel@gnu.org; Fri, 12 Mar 2021 15:01:59 -0500
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+ by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 12CJxQNw168784
+ for <grub-devel@gnu.org>; Fri, 12 Mar 2021 20:01:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to :
+ subject : message-id : content-type : mime-version; s=corp-2020-01-29;
+ bh=YbTCnNSr7+kEHabnsMo0Q/5FCxBDVBpapQcWEL4TJvg=;
+ b=Lae8xqoEudwsI1471dszHZV0rYf+Tt8TRBF4DL/Y9eUo8p6UQHmTdQ5hjLlcsUweTNbd
+ 4FmHIPs5i+gkegwpsEj7nF/9mW5Ivgb5sagYtI2Vnrd84NeXEiXAjBTzKPfZr2XXSj4U
+ v8XDTzBtA1nbQ8fRlTyYK2bwYE+T00QKoWltI2IJikBE+ESqBECdsAtxd4vc/lWHbQDS
+ 2aotESVjS91yeY5WCRH2VU9yjtawGijRGkA/2nOW3Q9+ISE+b7z6C5MOhoD/s7E9ujID
+ j2kJkbaVGhyif+zifsRXDy1zSqixowXhsfuwzylgFk993YLOmjrULHbDYdfAWd6hQUqU bw== 
+Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
+ by userp2120.oracle.com with ESMTP id 3742cnjys8-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Fri, 12 Mar 2021 20:01:52 +0000
+Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
+ by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 12CK128g156506
+ for <grub-devel@gnu.org>; Fri, 12 Mar 2021 20:01:52 GMT
+Received: from nam04-mw2-obe.outbound.protection.outlook.com
+ (mail-mw2nam08lp2174.outbound.protection.outlook.com [104.47.73.174])
+ by userp3020.oracle.com with ESMTP id 378eyf81cc-2
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Fri, 12 Mar 2021 20:01:51 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=iEsbwcLGEE4ka2ShL+ZDMQ0v2WJFrRGBO+HHNxb0+FrT6ipnNI8TsSVJfvap37GTaD8NkoJQxvhbp9X2LcV24SM4dChtvMSn/reN2c5OpePsLd9aI3JBkyuUXHsUQJaG6VDPMeu93/ZKjhjDBGf1BIpjQlT+jEnrD4nuJsnQBXssrQBAi17XCuh6BIePPXK93uhn05gD4OMScxoCkvNZw9PJFFwVTV8/n9GZkZTbnRjwwhnWEKvG5lTTVFJwFcb++yBsv1CWhNCsmA46ECySlLMPIhLO8Ld3Sr13Sa+yYFRD/0L+Z8SENdkqo1gU9Ygh6rBo/lvPCESKUoeiJy/tVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=YbTCnNSr7+kEHabnsMo0Q/5FCxBDVBpapQcWEL4TJvg=;
+ b=WmgT6W1r9f/2WX0xFlkf0q1BbLQaUyiqZ4QvpXou65Z1UsEWAnRihQq2dc9CssApGQH3LuMYof4tvcVo3/y3NsGxBTs+D/GkhpG14RfHoaCoxbZ/CJRBp/N3WPU/Hy3DJQdJO73jGkULNvobTx3pINN5YuKQ85WjpGlvCHFeUWOmntsFWdiJkVTn2MYRskFaCodIheT9TtiVTecWKIBE9RraXPz7/nCQLAgqaFYTXmUmMgUKzYBdb4UGr3ifMASOG4fvWn4IfCvNfZCbj3xGSthhFoCkxIYYbDqNJA1nlX3vSn0n0pXPc+fkONemW3SUR0mm2vUOTHuHeHogqkKJvQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=endlessos.org; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=mltcwwB5f4d8AvB8voLAkwHlq58MSYScoOlYM0105M4=;
- b=fEyPnljSU0L47qPRF0H6/LXdbm6JD6BuJAToTEVMni3UJOjjm/kuaqePz/Gw+CWLFP
- DqfmAnVUNiPXwRatmaNZM56126vdmMMlW3XSwjg4auUS1Hzj9Mw03dsZuVp489XDxsMx
- cJMOFce5ihwqo7URAudJnY6DKOoebJbMjob53TvuwdIMFgsc5rAJS3MlP0cho21bJXW3
- WHZ0xfyGx/jEp8XzOwaF8j7ccJ0PlJUfhZZrA7O2Em/+Lz09L+tSkqg4rT5tI8MnZTCp
- rPa+vviFZardHKnafFRsdVEGTVQ6UbpvdUeKpxqxwC0Au+kOO3GTmq6VobCIkpAN4Nv8
- Ivyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=mltcwwB5f4d8AvB8voLAkwHlq58MSYScoOlYM0105M4=;
- b=E3lbeH8d8iPDsgKa7QtB0TINyAW7FsUa0KIwEk3k5YnhC0Eosi/d/tzkaojwQJEp5g
- pW3XT4o3yTsPRshrrEcMEKayKWCSdEN7CY64XbU1/sLV+XXJA11PioKIKDB8XFrKWNWC
- H0llKo3s7IYMOBtIYOkiQdTD1ro8+1g8Vda9icacCZmFcvrCGf1HtRTJosKdXBMh6QHf
- sIYx2NEkpczKTlgEgTenA5GeN0YxBFXqGQy33rHQyc06xjWEGMi4yfCyfyX9n7VZixB9
- TGcsZ6he4xXdfv+mwTQxkWKtZJzKTW/2M0qqWyPIiOJteyHtx94g5a74889MgGKkARKb
- syOA==
-X-Gm-Message-State: AOAM5325E+Z5bqt2a33VDRYX+mN9HdXd60rz8Eme2JLhc0A0VYT0RSDV
- 3WTB+8P9UpmWxyU+NQ99b7JwwH9A2VwncGWBh6xcx0iHBCzOOv7MixUxexKXqUJngWtsup7hbCy
- o2dmlfhLxhrDdFySwNo5ztQgB1c2RqGwMpui6hdncADHgC+np/rSDsmyd30FOR05r
-X-Google-Smtp-Source: ABdhPJz+esP+mAo6ioO2QM+Ible27BXjo8rw4vQos104dffVBn6sjB70FfLgejFa/Fw3RALa+LTjIg==
-X-Received: by 2002:a05:6602:1353:: with SMTP id
- i19mr358759iov.202.1615572353172; 
- Fri, 12 Mar 2021 10:05:53 -0800 (PST)
-Received: from localhost.localdomain.ca (S0106000c29a85402.wp.shawcable.net.
- [50.71.215.171])
- by smtp.gmail.com with ESMTPSA id a5sm3284993ilh.23.2021.03.12.10.05.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 12 Mar 2021 10:05:52 -0800 (PST)
-From: Derek Foreman <derek@endlessos.org>
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=YbTCnNSr7+kEHabnsMo0Q/5FCxBDVBpapQcWEL4TJvg=;
+ b=aYrsET8y9IHD8Bz58bK7dK/BnmyJ+Bhq5KegLCnw2d+hFCi6dNgq5VvATUDMjJlMyXeEry3tfta9g/+XyfBGxrqFUmLgSMtCFhv3GZH2wjL9LTsjH3luGWjTILuA9zW7L918DPGsI1dVBw/KD0VwjnYHRVo3H+22XumxBSW1NyI=
+Authentication-Results: gnu.org; dkim=none (message not signed)
+ header.d=none;gnu.org; dmarc=none action=none header.from=oracle.com;
+Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
+ (2603:10b6:405:2e::38) by BN0PR10MB4887.namprd10.prod.outlook.com
+ (2603:10b6:408:124::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3933.31; Fri, 12 Mar
+ 2021 19:57:52 +0000
+Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
+ ([fe80::a06f:8b3f:14dc:8af5]) by BN6PR1001MB2228.namprd10.prod.outlook.com
+ ([fe80::a06f:8b3f:14dc:8af5%3]) with mapi id 15.20.3933.031; Fri, 12 Mar 2021
+ 19:57:52 +0000
+Date: Fri, 12 Mar 2021 20:57:45 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Cc: linux@endlessos.org, Daniel Drake <drake@endlessm.com>,
- Derek Foreman <derek@endlessos.org>
-Subject: [PATCH] minix: avoid mistakenly probing ext2 filesystems
-Date: Fri, 12 Mar 2021 12:05:08 -0600
-Message-Id: <20210312180508.641402-1-derek@endlessos.org>
-X-Mailer: git-send-email 2.26.2
+Subject: GRUB 2.06~rc1 released
+Message-ID: <20210312195745.42xh57cmbk5lxspd@tomti.i.net-space.pl>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="b7gfwtuut6kfrmed"
+Content-Disposition: inline
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Originating-IP: [84.10.22.86]
+X-ClientProxiedBy: AM5PR0601CA0045.eurprd06.prod.outlook.com
+ (2603:10a6:203:68::31) To BN6PR1001MB2228.namprd10.prod.outlook.com
+ (2603:10b6:405:2e::38)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d2c;
- envelope-from=derek@endlessos.org; helo=mail-io1-xd2c.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-MS-Exchange-MessageSentRepresentingType: 1
+Received: from tomti.i.net-space.pl (84.10.22.86) by
+ AM5PR0601CA0045.eurprd06.prod.outlook.com (2603:10a6:203:68::31) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3912.17 via Frontend
+ Transport; Fri, 12 Mar 2021 19:57:51 +0000
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 4a231ff1-7e9d-4da6-f470-08d8e5911ea7
+X-MS-TrafficTypeDiagnostic: BN0PR10MB4887:
+X-MS-Exchange-Transport-Forked: True
+X-Microsoft-Antispam-PRVS: <BN0PR10MB4887EF5444715B2ABAA46EF7E36F9@BN0PR10MB4887.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:10000;
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: m0eXFqnDxfw4LAMNMi7PaZtbn7dzst2YkwIARhpnws2pJtrXW3tzwK/lpG47Qi3w/NPB46mAY4BuduHoeQAI0d8d2ceD0uTnPinLVqh/9fN9pypg1SMciQXd2PRu8p2cC695L7BbFZWa37M/D8kacBqdyjlhzxHjqkFqPG1cg7oSSGkmrpQ2Uu6TQafd+frxkuF0EJ8FdMXQv900gGCLtE/rd8VTP9MHR0fBJTuEGJ4XeeXlJZH8/YzCIsB4Xm2KWZJazVv9VDfYN/XYS2nEiiFRBDxda8bmjBv1W3E5ZT7uHISRoQ0byPZXTX+IiMcK6N3kbBnjOzEgx4tO1ZLESSjmexI+FpZn6Taxd14NP8g6UPoeI9vtxstrh8/2D0ExcY3N3tvJJ2R+UOOxYfDp9Lks610h6yRY9DW5rFhvn+7Ey7gpw/bMJ7TB4WtZztHrmNShhLNeeyeD76Jr2gkR84N0wMukCTshhTUib+IXnGw5zko8LtLzWLf51SYjqJOmlDBLdgXSPbDQdi38F9UAWg4gBvf8itWngut1RbHC22TnOwpUcO0Lnm1B1WIPKgzXzTZItEZ5paaJXh3atl7/1JMoTOkcNGpUestC4Ub06b88zZ2gbUd9qzRrRvL6IRFRhxpu1hb1122a9O+5tO/pg1KXmbgVuNnwsC08Mzr7C4+WGcrA3zqg+JhbBPBeAPaX8bhC7DbusEKWArCqJNTEQA==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(136003)(346002)(396003)(366004)(376002)(39860400002)(7696005)(2906002)(6666004)(52116002)(956004)(86362001)(966005)(478600001)(8936002)(26005)(6916009)(66556008)(5660300002)(1076003)(316002)(44144004)(6506007)(9686003)(21480400003)(44832011)(55016002)(16526019)(186003)(8676002)(66476007)(66946007)(81973001)(2700100001);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?mav0fQJMDM4d50A5vngeUSZLjHU4QnrtaE+b3sWWZx/e5uP2/xmpZFvpAZ0e?=
+ =?us-ascii?Q?odhwO+YvCTZ/h5nHcdGy1q//ZsBb+sfB8nmuThhxoDe6gwZ7+BhaViyY8cZ0?=
+ =?us-ascii?Q?NBE3RoCusdCay+3zxfXNqetLP/i2+lLhRw5RSRfXa0gZotqwBRZkaoTWULTD?=
+ =?us-ascii?Q?hSN9qGrNstUp3+Vka7M45RuPtX1629avS9kWEOJaCGkLcUl3UgrPzpAuq1mt?=
+ =?us-ascii?Q?pbothYQwZOs7CqOgbe4JJNXLeH9l7aRAHTIA//Fo2PpeVnxDeSVPYivBXbxl?=
+ =?us-ascii?Q?Db1XWnL2fBI0Nyx9STYyy8jwMwP7vFYJ3Vsg8II1uU07NjpWpzT1m9gJSDle?=
+ =?us-ascii?Q?jgl/tIe5zhwPVNcp5PU5RKc7jeULwo3pvlq0I5gD5gjsZa9X4DxsHhyfhuZd?=
+ =?us-ascii?Q?Ua4IopMYetT80oHgdJp9EQDbhk8ttM8y+jOu1Oa9D6fRtLa8k3f2qIpnHrWy?=
+ =?us-ascii?Q?5+SZT1kfsrVDQBnayZ6X7hxKmhwH+Gvp5Eln3APyNeuZm2QqFKgmV2wcrDKw?=
+ =?us-ascii?Q?w3KwyqXKIdF+omQOr3tVE9qgk6mLFO6TTviGqoJNFYSniJr5YR2tDLMDqGet?=
+ =?us-ascii?Q?c1w5yzm3RJOo5PQQy+O+Zd0DJbp7n7kkCvpGq4G3iv6a53GiM/fCBVAdJk+W?=
+ =?us-ascii?Q?xeo9kp/METcKHc1hLdGrr702fEZqhOs+VPvpIKfnFC10bKOpWjjGJ88ludMy?=
+ =?us-ascii?Q?vcEvrAB+CvfwiZ5S8B1uiP3RDsp33b3jGCxeavg66XBstoKDzkb7LJuctMXb?=
+ =?us-ascii?Q?HxYRtEPsS9jaOd4wUNFfSqylmDbdNOzV9qnfMbrExP9eetEBrISlwsAAlwFa?=
+ =?us-ascii?Q?/u45ALeB0U6RU/Z2ywfUD2c7teF+2Eff4VvePvwYBq5MDik7rZxuU5F5G6PH?=
+ =?us-ascii?Q?gJaf15eduvi4Su3AQWtGTI4HiijILkS9s6A8TOIxIFBj9XG1MEadKoYvYkNM?=
+ =?us-ascii?Q?hqvCDi46i1OiR/T3nOazNKRW2LBVJqmyUr+z3r+KEELZCxd9VjIsxLZIIJv5?=
+ =?us-ascii?Q?o0GQ0JGNf+NlC0ph9PI0frmxSOx2WIG3daB4Q/ziUJDxzhALjTt29Rx9pC+N?=
+ =?us-ascii?Q?CY7cvsZDwPjxA2LhVrzKug1ScI5OJjFxGuamsAX7hg4aYBzG1d52eHC6PFaF?=
+ =?us-ascii?Q?r24PG15kYuklf/kTDetv2ZWbGzkUTQpfExfG3sFRf7SkX/Ci+BfCdZDiBGDK?=
+ =?us-ascii?Q?WOZSJKJDwlJfDdoBrT8noT8+N7LsMAyDbN7iWT7vklMWowsi2YC9JYcBkbB2?=
+ =?us-ascii?Q?rgTO12eeJsw1zg49xO4vG8uD5ViIe1Ud+gcR+3uzNE3FZklRSZ+Fs6bd+biR?=
+ =?us-ascii?Q?Ezc4NYoJ8ySXK0tI1Mr1n5zU?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4a231ff1-7e9d-4da6-f470-08d8e5911ea7
+X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Mar 2021 19:57:52.1266 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jdV8KklbHztc9oQkADHfeYu5HKe4JmV0oyZ8Khdl+VVOFYibbFVCDlFHT1D03xCnrLt1JdIERz7r2Sex/SSXrw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0PR10MB4887
+X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9921
+ signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
+ adultscore=0 suspectscore=0
+ spamscore=0 mlxlogscore=999 phishscore=0 bulkscore=0 malwarescore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
+ definitions=main-2103120145
+X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9921
+ signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ suspectscore=0
+ clxscore=1015 phishscore=0 adultscore=0 mlxlogscore=999 priorityscore=1501
+ lowpriorityscore=0 bulkscore=0 mlxscore=0 impostorscore=0 malwarescore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
+ definitions=main-2103120145
+Received-SPF: pass client-ip=156.151.31.85;
+ envelope-from=daniel.kiper@oracle.com; helo=userp2120.oracle.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -78,93 +163,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Mar 2021 18:06:00 -0000
+X-List-Received-Date: Fri, 12 Mar 2021 20:02:00 -0000
 
-From: Daniel Drake <drake@endlessm.com>
+--b7gfwtuut6kfrmed
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-ext2 (and ext3, ext4) filesystems write the number of free inodes to
-location 0x410.
+Hi all,
 
-On a minix filesystem, that same location is used for the minix superblock
-magic number.
+The GRUB maintainers are proud to announce the GRUB 2.06~rc1 that has
+been just released.
 
-If the number of free inodes on an ext2 filesystem is equal to any
-of the four minix superblock magic values plus any multiple of 65536,
-grub's minix filesystem code will probe it as a minix filesystem.
+We would like to thank all the people who have contributed to the project.
 
-In the case of an OS using ext2 as the root filesystem, since there will
-ordinarily be some amount of file creation and deletion on every bootup,
-it effectively means that this situation has a 1:16384 chance of being hit
-on every reboot.
+The tarball is available at https://alpha.gnu.org/gnu/grub/grub-2.06~rc1.tar.xz
+and its signature at https://alpha.gnu.org/gnu/grub/grub-2.06~rc1.tar.xz.sig
 
-This will cause grub's filesystem probing code to mistakenly identify an
-ext2 filesystem as minix. This can be seen by e.g. "search --label"
-incorrectly indicating that no such ext2 partition with matching label
-exists, whereas in fact it does.
+Release is signed with the following fingerprint:
+  BE5C 2320 9ACD DACE B20D  B0A2 8C81 89F1 988C 2166
 
-After spotting the rough cause of the issue I was facing here, I borrowed
-much of the diagnosis/explanation from meierfra who found and investigated
-the same issue in util-linux in 2010:
+It's also available as a signed grub-2.06-rc1 tag in official git repository.
 
-https://bugs.launchpad.net/ubuntu/+source/util-linux/+bug/518582
+If you do not have xz support alternatively you may consider file
+https://alpha.gnu.org/gnu/grub/grub-2.06~rc1.tar.gz and its signature at
+https://alpha.gnu.org/gnu/grub/grub-2.06~rc1.tar.gz.sig
 
-This was fixed in util-linux by having the minix code check for the
-ext2 magic. Do the same here.
+If you want a binary version for Windows (i386-pc, i386-efi and x86_64-efi
+flavors) it is available under https://alpha.gnu.org/gnu/grub/grub-2.06~rc1-for-windows.zip
+and its signature at https://alpha.gnu.org/gnu/grub/grub-2.06~rc1-for-windows.zip.sig
 
-Signed-off-by: Daniel Drake <drake@endlessm.com>
-Reviewed-by: Derek Foreman <derek@endlessos.org>
----
+Translators can use http://alpha.gnu.org/pub/gnu/grub/grub-2.06~rc1.pot for translation.
+The pot signature is available at http://alpha.gnu.org/pub/gnu/grub/grub-2.06~rc1.pot.sig
 
-This bug fix was previously sent to the grub-devel list once before:
- https://lists.gnu.org/archive/html/grub-devel/2020-05/msg00205.html
-but received no response, so I'm bring it up again.
+Please test this release candidate. If we do not spot major issues we are going
+to release 2.06 in a month or so.
 
-If my understanding is correct, the bytes in question overlap with the
-"maximum file system size" field in the minix superblock, which will
-never contain the ext2 magic byte pattern, so there shouldn't be any
-unintended side effects.
+In the meantime we will be looking mostly at the patches fixing tests and
+documentation posted on grub-devel up until now. If time allows we will also be
+looking at the patches which introduces new interesting features which should be
+merged after 2.06 official release.
 
- grub-core/fs/minix.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+Have a nice weekend,
 
-diff --git a/grub-core/fs/minix.c b/grub-core/fs/minix.c
-index d0d08363c..db0a83feb 100644
---- a/grub-core/fs/minix.c
-+++ b/grub-core/fs/minix.c
-@@ -38,6 +38,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
- #define GRUB_MINIX_MAGIC_30	0x138F
- #endif
- 
-+#define	EXT2_MAGIC		0xEF53
-+
- #define GRUB_MINIX_INODE_DIR_BLOCKS	7
- #define GRUB_MINIX_LOG2_BSIZE	1
- #define GRUB_MINIX_ROOT_INODE	1
-@@ -466,7 +468,22 @@ grub_minix_find_file (struct grub_minix_data *data, const char *path)
- static struct grub_minix_data *
- grub_minix_mount (grub_disk_t disk)
- {
--  struct grub_minix_data *data;
-+  struct grub_minix_data *data = NULL;
-+  grub_uint16_t ext2_marker;
-+
-+  grub_disk_read (disk, 1 * 2, 56, sizeof (ext2_marker),
-+                  &ext2_marker);
-+  if (grub_errno)
-+    goto fail;
-+
-+  /* ext2 filesystems can sometimes be mistakenly identified
-+   * as minix, e.g. due to the number of free ext2 inodes being
-+   * written to the same location where the minix superblock
-+   * magic is found.
-+   * Avoid such situations by skipping any filesystems that
-+   * have the ext2 superblock magic. */
-+  if (ext2_marker == grub_cpu_to_le16_compile_time (EXT2_MAGIC))
-+    goto fail;
- 
-   data = grub_malloc (sizeof (struct grub_minix_data));
-   if (!data)
--- 
-2.26.2
+Daniel
 
+--b7gfwtuut6kfrmed
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEvlwjIJrN2s6yDbCijIGJ8ZiMIWYFAmBLx7gACgkQjIGJ8ZiM
+IWb5gBAAlGYxWDHX1/9kh1MrlHRiEe7JVcu6KXHN9gwZ8R72Z063xDRGF/gIvNxo
+oT1zEUHY555KcSoGzUDxOO+T5S4n5y5imeNUjqSYOuAfkYcIjwJtQI/llZ5Z0f98
+s0xb56dIOPxXlyV7hcBUNTJ9iqI2mGgP4qXyw10YU7dvqhJfRZP6QCEgSbuFqoZt
+5lj+aPmbrA5FDzb0zZb2mSd1CjUthjNNV8XuuhfTHy2I2BW1U7n+MCDXhJ/XySLY
+poVsptcTb1LDnOtfR1xhPgEG5XWe5wDCqdB0vLuVFbGSBS7CacN/mcjOlOIr2ZY+
+zCapzfy+vyNOOAodoOzErDxT2CAg0oSHwewvcqN/Jy4suDfeEKGhycvHC5wXdTVs
+RoeTcgaxsK7WX2/O4dP5X1stuyDgMtBxNvRqLzoPTQ+kMRUA/v1UqiMu29Wj05Rq
+QX1R2nQ5WnR9rZAZDaFEyvnarfMaRTs/QmWO8KpJUxM4c77KGTFjryUgVfWsld6m
+ol/r5ysn0IpcP40llIlc02TZRBQjaz1x8PhDuwIZ9mhs3Q+x6Ixp3V/w4xXzjjGl
+OKngNkONbtZEmTwlCSy7r00N1Hn4DdKMyFx7177FVo0L4k06UZidhAeIX3OFjyk0
+pqRfr5YAdgE5aKlXRcmtz4URz3O18GcpzOdwJkWikGQV17ku690=
+=tq4D
+-----END PGP SIGNATURE-----
+
+--b7gfwtuut6kfrmed--
 
