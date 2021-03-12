@@ -1,61 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lKm7b-0003aY-N2
-	for mharc-grub-devel@gnu.org; Fri, 12 Mar 2021 13:02:47 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40852)
+	id 1lKmAk-0007px-7C
+	for mharc-grub-devel@gnu.org; Fri, 12 Mar 2021 13:06:02 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41914)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1lKm7Y-0003Yo-NZ
- for grub-devel@gnu.org; Fri, 12 Mar 2021 13:02:45 -0500
-Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d]:46248)
+ (Exim 4.90_1) (envelope-from <derek@endlessos.org>)
+ id 1lKmAh-0007m5-Ie
+ for grub-devel@gnu.org; Fri, 12 Mar 2021 13:06:00 -0500
+Received: from mail-io1-xd2c.google.com ([2607:f8b0:4864:20::d2c]:36670)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1lKm7W-0000LP-Hj
- for grub-devel@gnu.org; Fri, 12 Mar 2021 13:02:44 -0500
-Received: by mail-ej1-x62d.google.com with SMTP id r17so54985571ejy.13
- for <grub-devel@gnu.org>; Fri, 12 Mar 2021 10:02:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=4a4WqjnExSTBvy9/PH25KM/sdwRhtCyTzzDaTq+BFp4=;
- b=jL1Q1HdSoHoLU0sl1aTDatmyjzJstlOpuuyLCsj096en0p5jHPArZfIMo5A+DcZn33
- 4pPYd4O993ls3rLsVxecocmx3fj1+c6gW6+D5+T3cLp7pmBt4vcFKPP+YXcsUFC3yz5B
- SQrGPeQZNSLDfLOF/hsV4rTMaXtrbOF5jbzFsL6pdQJFZmcVGBVklkJuGPlADW58urWt
- qXjDcNc4I7A1q+6igtL+B8zaCxoU0o1ezJEvJKCShD/kaXgUkBIw1gP510GuoBFJUT6h
- Gbr903w1mc4BOP+r80wrgnqc+/NGP4N1xLz3+IrNXulUuE3elpLbiDEencgy82BZ7//F
- 4IMw==
+ (Exim 4.90_1) (envelope-from <derek@endlessos.org>)
+ id 1lKmAd-0001mT-UA
+ for grub-devel@gnu.org; Fri, 12 Mar 2021 13:05:59 -0500
+Received: by mail-io1-xd2c.google.com with SMTP id n14so26697155iog.3
+ for <grub-devel@gnu.org>; Fri, 12 Mar 2021 10:05:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=endlessos.org; s=google;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=mltcwwB5f4d8AvB8voLAkwHlq58MSYScoOlYM0105M4=;
+ b=fEyPnljSU0L47qPRF0H6/LXdbm6JD6BuJAToTEVMni3UJOjjm/kuaqePz/Gw+CWLFP
+ DqfmAnVUNiPXwRatmaNZM56126vdmMMlW3XSwjg4auUS1Hzj9Mw03dsZuVp489XDxsMx
+ cJMOFce5ihwqo7URAudJnY6DKOoebJbMjob53TvuwdIMFgsc5rAJS3MlP0cho21bJXW3
+ WHZ0xfyGx/jEp8XzOwaF8j7ccJ0PlJUfhZZrA7O2Em/+Lz09L+tSkqg4rT5tI8MnZTCp
+ rPa+vviFZardHKnafFRsdVEGTVQ6UbpvdUeKpxqxwC0Au+kOO3GTmq6VobCIkpAN4Nv8
+ Ivyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=4a4WqjnExSTBvy9/PH25KM/sdwRhtCyTzzDaTq+BFp4=;
- b=KGujB9hdpwyO7/KHsFmMotjzZnp5PjzCierL2hwhTDTSGHB8NRv8W081Sus+7rxxOu
- 9YV5xgelJ09PKoSbRF/1zmFc1iTGt23WZss2SK5BIFgmp2J4xsVKimrHPAKufZEi/94T
- AT+1TIlU9MbyZ1JCnXLDWmdu3E5areLLuhi2LWcB/Czx//V7evMtdT4uRsvT9c+UpT/n
- CQw/rKDcCfvbCWFOHzX+FggB5VEziSQOxE9QbJ5gSe973o26yFeFAPnfA4uRtaXt2rKJ
- SahgIRrHimF0ApcDKwe0Cs814waCsiJMqryKQFvBdUEpydktVXuvPWl3EcRi4ghJWWju
- o18w==
-X-Gm-Message-State: AOAM532RLs2FOP4mvbU3iYCIDOU0DDdHSVKV+SfDue7LbY+wLprgGhYb
- kt+sj5JjHH1pplQIowScgPP8AXJaluBzb4/iyFdWmdEYdqY=
-X-Google-Smtp-Source: ABdhPJxacFc1w5qdQO/vV57Otut0Css8YSMVSy1tOdhUUIs/8g4z4FMjZKjC2qtxgEZ1jGE99gEJY+HE4L8arg3EZoA=
-X-Received: by 2002:a17:906:b6cc:: with SMTP id
- ec12mr9862568ejb.520.1615572160328; 
- Fri, 12 Mar 2021 10:02:40 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=mltcwwB5f4d8AvB8voLAkwHlq58MSYScoOlYM0105M4=;
+ b=E3lbeH8d8iPDsgKa7QtB0TINyAW7FsUa0KIwEk3k5YnhC0Eosi/d/tzkaojwQJEp5g
+ pW3XT4o3yTsPRshrrEcMEKayKWCSdEN7CY64XbU1/sLV+XXJA11PioKIKDB8XFrKWNWC
+ H0llKo3s7IYMOBtIYOkiQdTD1ro8+1g8Vda9icacCZmFcvrCGf1HtRTJosKdXBMh6QHf
+ sIYx2NEkpczKTlgEgTenA5GeN0YxBFXqGQy33rHQyc06xjWEGMi4yfCyfyX9n7VZixB9
+ TGcsZ6he4xXdfv+mwTQxkWKtZJzKTW/2M0qqWyPIiOJteyHtx94g5a74889MgGKkARKb
+ syOA==
+X-Gm-Message-State: AOAM5325E+Z5bqt2a33VDRYX+mN9HdXd60rz8Eme2JLhc0A0VYT0RSDV
+ 3WTB+8P9UpmWxyU+NQ99b7JwwH9A2VwncGWBh6xcx0iHBCzOOv7MixUxexKXqUJngWtsup7hbCy
+ o2dmlfhLxhrDdFySwNo5ztQgB1c2RqGwMpui6hdncADHgC+np/rSDsmyd30FOR05r
+X-Google-Smtp-Source: ABdhPJz+esP+mAo6ioO2QM+Ible27BXjo8rw4vQos104dffVBn6sjB70FfLgejFa/Fw3RALa+LTjIg==
+X-Received: by 2002:a05:6602:1353:: with SMTP id
+ i19mr358759iov.202.1615572353172; 
+ Fri, 12 Mar 2021 10:05:53 -0800 (PST)
+Received: from localhost.localdomain.ca (S0106000c29a85402.wp.shawcable.net.
+ [50.71.215.171])
+ by smtp.gmail.com with ESMTPSA id a5sm3284993ilh.23.2021.03.12.10.05.51
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 12 Mar 2021 10:05:52 -0800 (PST)
+From: Derek Foreman <derek@endlessos.org>
+To: grub-devel@gnu.org
+Cc: linux@endlessos.org, Daniel Drake <drake@endlessm.com>,
+ Derek Foreman <derek@endlessos.org>
+Subject: [PATCH] minix: avoid mistakenly probing ext2 filesystems
+Date: Fri, 12 Mar 2021 12:05:08 -0600
+Message-Id: <20210312180508.641402-1-derek@endlessos.org>
+X-Mailer: git-send-email 2.26.2
 MIME-Version: 1.0
-References: <32eb0b0f-ebc8-4948-20b9-b357eda048fb@canonical.com>
- <CAHD1Q_wKNFKZTr2QNF5ddtK=N_Nt6ANw6iT0O=rrzZa-4h8kkg@mail.gmail.com>
- <CAEaD8JP7cAyH3NA_eX4njjbL1JNMBgRtxLHbjKYpE8kOb4VG-A@mail.gmail.com>
-In-Reply-To: <CAEaD8JP7cAyH3NA_eX4njjbL1JNMBgRtxLHbjKYpE8kOb4VG-A@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 12 Mar 2021 19:02:27 +0100
-Message-ID: <CAEaD8JO41yAWbP-U9qP+LpUwqJfhnOVi4huu9_WdL_B2N3KU_A@mail.gmail.com>
-Subject: Re: i386/biosdisk - int 13h/service 48h response buffer issue?
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000b9b5c005bd5ab488"
-Received-SPF: pass client-ip=2a00:1450:4864:20::62d;
- envelope-from=phcoder@gmail.com; helo=mail-ej1-x62d.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d2c;
+ envelope-from=derek@endlessos.org; helo=mail-io1-xd2c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -69,82 +78,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Mar 2021 18:02:45 -0000
+X-List-Received-Date: Fri, 12 Mar 2021 18:06:00 -0000
 
---000000000000b9b5c005bd5ab488
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+From: Daniel Drake <drake@endlessm.com>
 
-Please try to print/save arguments and results as close to the calling site
-as reasonable. Maybe Linux passes some other argument differently
+ext2 (and ext3, ext4) filesystems write the number of free inodes to
+location 0x410.
 
-Le ven. 12 mars 2021 =C3=A0 19:00, Vladimir 'phcoder' Serbinenko <
-phcoder@gmail.com> a =C3=A9crit :
+On a minix filesystem, that same location is used for the minix superblock
+magic number.
 
-> Most likely the issue is the BIOS giving wrong values. It's interesting
-> that you get different values from Linux BIOS info but my guess is that
-> Linux corrects wrong BIOS data by comparing with data reported by native
-> driver. This being said If like to be proven wrong. I would modify Linux =
-to
-> save and/or print raw data or gets from BIOS to check this hypothesis
->
-> Le ven. 12 mars 2021 =C3=A0 17:18, Guilherme Piccoli <gpiccoli@canonical.=
-com>
-> a =C3=A9crit :
->
->> Hi GRUB community, do we have any news about this one?
->> Appreciate any advice.
->>
->> Cheers,
->>
->>
->> Guilherme
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
+If the number of free inodes on an ext2 filesystem is equal to any
+of the four minix superblock magic values plus any multiple of 65536,
+grub's minix filesystem code will probe it as a minix filesystem.
 
---000000000000b9b5c005bd5ab488
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+In the case of an OS using ext2 as the root filesystem, since there will
+ordinarily be some amount of file creation and deletion on every bootup,
+it effectively means that this situation has a 1:16384 chance of being hit
+on every reboot.
 
-<div dir=3D"auto">Please try to print/save arguments and results as close t=
-o the calling site as reasonable. Maybe Linux passes some other argument di=
-fferently</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gma=
-il_attr">Le ven. 12 mars 2021 =C3=A0 19:00, Vladimir &#39;phcoder&#39; Serb=
-inenko &lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt; a=
- =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"marg=
-in:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div dir=3D"auto=
-"><div>Most likely the issue is the BIOS giving wrong values. It&#39;s inte=
-resting that you get different values from Linux BIOS info but my guess is =
-that Linux corrects wrong BIOS data by comparing with data reported by nati=
-ve driver. This being said If like to be proven wrong. I would modify Linux=
- to save and/or print raw data or gets from BIOS to check this hypothesis<b=
-r><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le v=
-en. 12 mars 2021 =C3=A0 17:18, Guilherme Piccoli &lt;<a href=3D"mailto:gpic=
-coli@canonical.com" target=3D"_blank" rel=3D"noreferrer">gpiccoli@canonical=
-.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote"=
- style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Hi=
- GRUB community, do we have any news about this one?<br>
-Appreciate any advice.<br>
-<br>
-Cheers,<br>
-<br>
-<br>
-Guilherme<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
-=3D"_blank">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
-/listinfo/grub-devel</a><br>
-</blockquote></div></div></div>
-</blockquote></div>
+This will cause grub's filesystem probing code to mistakenly identify an
+ext2 filesystem as minix. This can be seen by e.g. "search --label"
+incorrectly indicating that no such ext2 partition with matching label
+exists, whereas in fact it does.
 
---000000000000b9b5c005bd5ab488--
+After spotting the rough cause of the issue I was facing here, I borrowed
+much of the diagnosis/explanation from meierfra who found and investigated
+the same issue in util-linux in 2010:
+
+https://bugs.launchpad.net/ubuntu/+source/util-linux/+bug/518582
+
+This was fixed in util-linux by having the minix code check for the
+ext2 magic. Do the same here.
+
+Signed-off-by: Daniel Drake <drake@endlessm.com>
+Reviewed-by: Derek Foreman <derek@endlessos.org>
+---
+
+This bug fix was previously sent to the grub-devel list once before:
+ https://lists.gnu.org/archive/html/grub-devel/2020-05/msg00205.html
+but received no response, so I'm bring it up again.
+
+If my understanding is correct, the bytes in question overlap with the
+"maximum file system size" field in the minix superblock, which will
+never contain the ext2 magic byte pattern, so there shouldn't be any
+unintended side effects.
+
+ grub-core/fs/minix.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/grub-core/fs/minix.c b/grub-core/fs/minix.c
+index d0d08363c..db0a83feb 100644
+--- a/grub-core/fs/minix.c
++++ b/grub-core/fs/minix.c
+@@ -38,6 +38,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ #define GRUB_MINIX_MAGIC_30	0x138F
+ #endif
+ 
++#define	EXT2_MAGIC		0xEF53
++
+ #define GRUB_MINIX_INODE_DIR_BLOCKS	7
+ #define GRUB_MINIX_LOG2_BSIZE	1
+ #define GRUB_MINIX_ROOT_INODE	1
+@@ -466,7 +468,22 @@ grub_minix_find_file (struct grub_minix_data *data, const char *path)
+ static struct grub_minix_data *
+ grub_minix_mount (grub_disk_t disk)
+ {
+-  struct grub_minix_data *data;
++  struct grub_minix_data *data = NULL;
++  grub_uint16_t ext2_marker;
++
++  grub_disk_read (disk, 1 * 2, 56, sizeof (ext2_marker),
++                  &ext2_marker);
++  if (grub_errno)
++    goto fail;
++
++  /* ext2 filesystems can sometimes be mistakenly identified
++   * as minix, e.g. due to the number of free ext2 inodes being
++   * written to the same location where the minix superblock
++   * magic is found.
++   * Avoid such situations by skipping any filesystems that
++   * have the ext2 superblock magic. */
++  if (ext2_marker == grub_cpu_to_le16_compile_time (EXT2_MAGIC))
++    goto fail;
+ 
+   data = grub_malloc (sizeof (struct grub_minix_data));
+   if (!data)
+-- 
+2.26.2
+
 
