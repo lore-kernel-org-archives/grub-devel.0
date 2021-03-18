@@ -1,54 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lMoB5-0004Ws-Mw
-	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2021 04:38:48 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56216)
+	id 1lMoME-0007dU-3h
+	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2021 04:50:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58256)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lMoB0-0004Wf-Mk
- for grub-devel@gnu.org; Thu, 18 Mar 2021 04:38:42 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:45821)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1lMoMD-0007cm-49
+ for grub-devel@gnu.org; Thu, 18 Mar 2021 04:50:17 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:51091 helo=mx1.molgen.mpg.de)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lMoAx-0007DY-Bn
- for grub-devel@gnu.org; Thu, 18 Mar 2021 04:38:42 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lMoAp-002VAu-72; Thu, 18 Mar 2021 09:38:31 +0100
-Received: from p5b13a966.dip0.t-ipconnect.de ([91.19.169.102]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1lMoAo-001cyx-Uw; Thu, 18 Mar 2021 09:38:31 +0100
-Subject: Re: [SECURITY PATCH 108/117] util/mkimage: Refactor section setup to
- use a helper
-To: Daniel Kiper <daniel.kiper@oracle.com>
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1lMoM9-0005MB-Sx
+ for grub-devel@gnu.org; Thu, 18 Mar 2021 04:50:16 -0400
+Received: from [192.168.0.3] (ip5f5aea9f.dynamic.kabel-deutschland.de
+ [95.90.234.159])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 48F852064AF0B;
+ Thu, 18 Mar 2021 09:50:01 +0100 (CET)
+Subject: Re: [SECURITY PATCH 029/117] zstd: Initialize seq_t structure fully
+To: Daniel Kiper <daniel.kiper@oracle.com>,
+ Darren Kenny <darren.kenny@oracle.com>
 References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
- <20210302180204.23887-108-daniel.kiper@oracle.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Peter Jones <pjones@redhat.com>, debian-ia64 <debian-ia64@lists.debian.org>,
- Sergei Trofimovich <slyfox@gentoo.org>, Jessica Clarke <jrtc27@debian.org>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <ebc578e5-a679-db58-9e83-8a2da28918f8@physik.fu-berlin.de>
-Date: Thu, 18 Mar 2021 09:38:30 +0100
+ <20210302180204.23887-29-daniel.kiper@oracle.com>
+Cc: Nick Terrell <terrelln@fb.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Message-ID: <2abf6990-ef2a-5563-fa97-6ea2f25d5bfa@molgen.mpg.de>
+Date: Thu, 18 Mar 2021 09:50:00 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.8.1
+ Thunderbird/78.8.0
 MIME-Version: 1.0
-In-Reply-To: <20210302180204.23887-108-daniel.kiper@oracle.com>
-Content-Type: text/plain; charset=utf-8
+In-Reply-To: <20210302180204.23887-29-daniel.kiper@oracle.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 91.19.169.102
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
+ helo=mx1.molgen.mpg.de
 X-Spam_score_int: -41
 X-Spam_score: -4.2
 X-Spam_bar: ----
 X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -61,43 +54,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Mar 2021 08:38:43 -0000
+X-List-Received-Date: Thu, 18 Mar 2021 08:50:17 -0000
 
-Hi!
+Dear Darren, dear Daniel,
 
-On 3/2/21 7:01 PM, Daniel Kiper wrote:
-> From: Peter Jones <pjones@redhat.com>
+
+Am 02.03.21 um 19:00 schrieb Daniel Kiper:
+> From: Darren Kenny <darren.kenny@oracle.com>
 > 
-> Add a init_pe_section() helper function to setup PE sections. This makes
-> the code simpler and easier to read.
+> While many compilers will initialize this to zero, not all will,
+
+Which ones do not?
+
+> so it is better to be sure that fields not being explicitly set are at known
+> values, and there is code that checks this fields value elsewhere in the
+> code.
 > 
-> Signed-off-by: Peter Jones <pjones@redhat.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> Fixes: CID 292440
+
+What is the exact error? Is there a code flow, where one element does 
+not get set. (The commit message would be incorrect if this is not the 
+case.)
+
+Lastly, this is imported from upstream. I created an issue upstream [1].
+
+> Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
 > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> ---
+>   grub-core/lib/zstd/zstd_decompress.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/grub-core/lib/zstd/zstd_decompress.c b/grub-core/lib/zstd/zstd_decompress.c
+> index 711b5b6d7..e4b5670c2 100644
+> --- a/grub-core/lib/zstd/zstd_decompress.c
+> +++ b/grub-core/lib/zstd/zstd_decompress.c
+> @@ -1325,7 +1325,7 @@ typedef enum { ZSTD_lo_isRegularOffset, ZSTD_lo_isLongOffset=1 } ZSTD_longOffset
+>   FORCE_INLINE_TEMPLATE seq_t
+>   ZSTD_decodeSequence(seqState_t* seqState, const ZSTD_longOffset_e longOffsets)
+>   {
+> -    seq_t seq;
+> +    seq_t seq = {0};
+>       U32 const llBits = seqState->stateLL.table[seqState->stateLL.state].nbAdditionalBits;
+>       U32 const mlBits = seqState->stateML.table[seqState->stateML.state].nbAdditionalBits;
+>       U32 const ofBits = seqState->stateOffb.table[seqState->stateOffb.state].nbAdditionalBits;
+> 
 
-This change broke GRUB on ia64 for me. It now fails to perform any basic commands:
+I once read, that compilers cannot warn you, if you miss setting an 
+element if you initialize structures to 0 in the beginning.
 
-Loading.: grub                                                              
-Starting: grub                                                              
-Welcome to GRUB!                                                                                                                                                                                                                                         
-error: unknown filesystem.
-Entering rescue mode...
-grub rescue> insmod ext2
-error: unknown filesystem.
-grub rescue> help
-Unknown command `help'.
-grub rescue> ?
-Unknown command `?'.
-grub rescue> linux
-Unknown command `linux'.
-grub rescue>
 
-Adrian
+Kind regards,
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Paul
 
+
+[1]: https://github.com/facebook/zstd/issues/2545
 
