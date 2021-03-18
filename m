@@ -1,122 +1,117 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lMmiF-0007iP-RK
-	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2021 03:04:55 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38204)
+	id 1lMmsH-0001e5-F2
+	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2021 03:15:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40130)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1lMmiE-0007iG-Ic
- for grub-devel@gnu.org; Thu, 18 Mar 2021 03:04:54 -0400
-Received: from de-smtp-delivery-102.mimecast.com ([62.140.7.102]:33102)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1lMmsE-0001dq-JJ
+ for grub-devel@gnu.org; Thu, 18 Mar 2021 03:15:14 -0400
+Received: from de-smtp-delivery-102.mimecast.com ([62.140.7.102]:29324)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1lMmiC-0001uC-9Y
- for grub-devel@gnu.org; Thu, 18 Mar 2021 03:04:54 -0400
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1lMmsA-0007Sb-3a
+ for grub-devel@gnu.org; Thu, 18 Mar 2021 03:15:13 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1616051085;
+ s=mimecast20200619; t=1616051707;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=c9gWU2a+QXLnEwON1Rf0lyjt1irUxpat9dtxmgZ7f4M=;
- b=GXMTm2sGZsuOMPPQ6/31q5eZwj+qgCrH0vnNtI0GCcS0sLtgdlc1hbM9Hgtl6UIs6if4RR
- sbbT2uptNB0MzJpTrky3FUxRrTwOD7NJdNdmlWKyeHD06fa6OCB55HMGgcXRuNlKHWOp2J
- 0QlT85BYdEk2ndqvjvMMXMkGfcC6+Uk=
-Received: from EUR04-HE1-obe.outbound.protection.outlook.com
- (mail-he1eur04lp2051.outbound.protection.outlook.com [104.47.13.51]) (Using
- TLS) by relay.mimecast.com with ESMTP id
- de-mta-38-2oKlLxfdPryUzsFb1IM_Uw-1; Thu, 18 Mar 2021 08:04:44 +0100
-X-MC-Unique: 2oKlLxfdPryUzsFb1IM_Uw-1
+ content-transfer-encoding:content-transfer-encoding;
+ bh=clgPovH4IXhHTH1dkApX1yDtwMgrOpTgKsrqKOQkN0I=;
+ b=IXrxctfkMl9kPCYvy6v1j682FedH3ktutGVIm5RBd4WUVMJ/UUQOtHyY/ev3blFZPcvelW
+ gd58MxSJsbd4NwkupoyUgwRkXEPRDXA0pVLsGyQd7vP4QeixYTeg+Xy9l2zghk+EN8jOx1
+ jG5rCJMr2qcID3ZX8aCF8S/9tCXyFTs=
+Received: from EUR05-VI1-obe.outbound.protection.outlook.com
+ (mail-vi1eur05lp2168.outbound.protection.outlook.com [104.47.17.168])
+ (Using TLS) by relay.mimecast.com with ESMTP id
+ de-mta-26-AMflzBN1Ozeou2DivxM_3g-1; Thu, 18 Mar 2021 08:15:03 +0100
+X-MC-Unique: AMflzBN1Ozeou2DivxM_3g-1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=BIfP5wNs2r8hCEeqW59D97Zpe4sYLIgfY5Y3bLQ0J62HqjXYZ1qk78th5gOd/OQ/sLX8EGZs5kaKBSe0m5Y9wjbBHjOTF9mGp2wBlwxC5tJhv/FdQHyIvSl2fdz7XENmIhIyq+ACzJPcIHvt+BWLGWASsMuzUJaZ0LtZ19YJ+zYY1j+D0SWN7GTe7nP0vlPJV3eeU8S34hNDedb8T3NE4gaa/5oxKySwYxsyoE+zXeDTIrIbxj8oh07avYqm6Xi2URXuYNLfPcHDiZQVLdtRCMjZ84jsHIkZuF8LUZgy+fy3obNalnmTQU2F0q4/7uDdRUsQ0A+3YTO4yKfBAfPvPw==
+ b=JScJQzmACtlpEtQmLNP+9CK0UNC6riTuxyqKU277WiuHE7pHMuj4jT38R7As1CSMWMEq0WXJYFo7IwWwj8bU5cMy+EFy7F1/QRSwD+nWHnZXYS6Z7GwSxLdJ+8qkGWc0GwGiqXoFznEg1Lq6xxAkk+vcapvvU7qaS0SHm6gNfpCC/uUevVwfZe9MspmUatjwk8Qls2AwSHEYgEST/kG/aRn+NOCnskQqcV902mv5wfAOGEelnuXZKREIbSh9G3UyocCzpFws3BPFYQtHlyLoiAY/hDJHxqs9djcPCfl4Xwgx0TsjkbrQaoEHBc3mCKRPaBak9dI2n0gDCHc3qRddBA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=c9gWU2a+QXLnEwON1Rf0lyjt1irUxpat9dtxmgZ7f4M=;
- b=iSKhLE8XWBhClswOJWO97a/mbqlAEjMwLVQpEOPPOuNjVfsu8cJuCo0CIvwUBMpmimS9akFyNn5MBcdfH0rLpuuXt24vOOvfD/OpVCDrxm+U2yVfN+1jaKeUC+aCjXHUUPpBmDybUR4Z7RPvs8jATKjEHB6CmjzixQH0BjxGTdZs1zxNDzHjedCRioYa4xH9oaeafJE9LP5xN7q82TTxj/IM4U0LQmAgX+LIhbirs61ZkvJ62kj9YP5/c2I2+rDt6F1DCF0jyh2rIN/HPRcKltPTOz4uahX4u8r8SCKN9RKFpVfrARZGg089t85wly+UhGgtPH/XZosZuQ5ltFSk5w==
+ bh=i4Wb9rOSFv883BiXIilqwV28LkKKpt20wphUzBaQ4KA=;
+ b=DLpBX6AJQiogspQ/QV2Oc4/aC8H70BdjqKa28bCwp2dw10DWa6JJiHdczy4LlChWQfjFw5tbeRCzpoEeP1gz1AU0z2YEhaNyf7RfCoGc5BqfAZFKs6yDSwqcEXeKBDTfQdbgB29RwjIAsQjM7AUrh+6lV1yJE1qNzl237OwQlKT1wRqMlyhQByVxu9+G245xkZ4KNxgSKXqSQhz4Pqnzqf/e2eSJKQjdEF3B4mo2UbYPVG8NgnaVcZEFPCqXT54nUetuR5t6ZSR5K0ZoHQDRHAJbWR83zL25pAFkwlIM6XNq1wyFyMLBi5vyFp2MxjYKnm3rfSrS0q2W/p+oFLxpzg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
 Received: from VI1PR04MB4991.eurprd04.prod.outlook.com (2603:10a6:803:57::28)
- by VI1PR04MB6032.eurprd04.prod.outlook.com (2603:10a6:803:fc::11)
+ by VI1PR04MB5440.eurprd04.prod.outlook.com (2603:10a6:803:ce::10)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3933.32; Thu, 18 Mar
- 2021 07:04:42 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3955.18; Thu, 18 Mar
+ 2021 07:15:01 +0000
 Received: from VI1PR04MB4991.eurprd04.prod.outlook.com
  ([fe80::28b7:e423:c3d7:7ccf]) by VI1PR04MB4991.eurprd04.prod.outlook.com
  ([fe80::28b7:e423:c3d7:7ccf%6]) with mapi id 15.20.3933.032; Thu, 18 Mar 2021
- 07:04:42 +0000
-Date: Thu, 18 Mar 2021 15:04:33 +0800
+ 07:15:01 +0000
 From: Michael Chang <mchang@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Marco A Benatto <mbenatto@redhat.com>,
+CC: Colin Watson <cjwatson@debian.org>, Marco A Benatto <mbenatto@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>,
- Daniel Kiper <daniel.kiper@oracle.com>, 984488@bugs.debian.org,
- 985374@bugs.debian.org
-Subject: Re: [SECURITY PATCH 001/117] verifiers: Move verifiers API to kernel
- image
-Message-ID: <20210318070433.GA31625@mercury>
-References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
- <20210302180204.23887-1-daniel.kiper@oracle.com>
- <20210318012219.GA4938@riva.ucam.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210318012219.GA4938@riva.ucam.org>
-User-Agent: Mutt/1.10.1 (2018-07-13)
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH] i386-pc: build verifiers API as module
+Date: Thu, 18 Mar 2021 15:14:34 +0800
+Message-ID: <20210318071434.2814-1-mchang@suse.com>
+X-Mailer: git-send-email 2.26.2
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 X-Originating-IP: [2001:b011:30d0:14af:cb28:3a0c:91f:362b]
-X-ClientProxiedBy: HKAPR04CA0003.apcprd04.prod.outlook.com
- (2603:1096:203:d0::13) To VI1PR04MB4991.eurprd04.prod.outlook.com
+X-ClientProxiedBy: HKAPR03CA0001.apcprd03.prod.outlook.com
+ (2603:1096:203:c8::6) To VI1PR04MB4991.eurprd04.prod.outlook.com
  (2603:10a6:803:57::28)
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from mercury (2001:b011:30d0:14af:cb28:3a0c:91f:362b) by
- HKAPR04CA0003.apcprd04.prod.outlook.com (2603:1096:203:d0::13) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.3955.18 via Frontend Transport; Thu, 18 Mar 2021 07:04:40 +0000
+Received: from mercury.nue.suse.com (2001:b011:30d0:14af:cb28:3a0c:91f:362b)
+ by HKAPR03CA0001.apcprd03.prod.outlook.com (2603:1096:203:c8::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3977.10 via Frontend
+ Transport; Thu, 18 Mar 2021 07:15:00 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 49f519a8-922f-4843-89c7-08d8e9dc1aa8
-X-MS-TrafficTypeDiagnostic: VI1PR04MB6032:
-X-Microsoft-Antispam-PRVS: <VI1PR04MB6032FDD8B70CF73B5F94B88AAB699@VI1PR04MB6032.eurprd04.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:10000;
+X-MS-Office365-Filtering-Correlation-Id: 4b8663f3-e079-4aa4-4cef-08d8e9dd8bc7
+X-MS-TrafficTypeDiagnostic: VI1PR04MB5440:
+X-Microsoft-Antispam-PRVS: <VI1PR04MB5440E376C6AED41A2A08A684AB699@VI1PR04MB5440.eurprd04.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:2000;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: heaFG5MkMTh79KU1iTh5g+Pb+OVGOqN6SOx3+e9bCKDw9Zmbr4UEGPoSjahSR1z24HJxBV3wbJOFhMWVdiNUQ2KC7nzjhSpfBqBWrjqjUX7s61AMtQTMZF0SSuA0D1Q76kBmRrwfZf0JkjDV+gsDpYODvJAxoTqk09kK6SkYXHbuJZC4z3SOGaUHSR0Y72nw1CN6hyO1xwUQdVE7/ay7tbxqlMKggn2kB5ns1YtcH7d7gErBeMNi/lkVxJc86OA6p6q98M32DWsgjLwkViaBmsdhhEAkXLJljzRB6H6IEwmRp9oOQG+TIdNvAnyetG2ZD9n55Hd/S/UY0FIuU89xrQfie7a7A+DkxJGK6hnL/Fdq2LJNPp3lBpWZLp1BucanRVDZnxR1GqmCaRZ94Agr3mOe2S/wYL75CmyvuIYdDA67d/rjkc/l2p6X2nvNYoBJeboymw8ShQqz0M0rgjjgmLx1A8yg8O/7m18rXwJf3HBkf+joNQLjxtLuDWtFoSLTKSmPICtt6BA453jG1aqj5dGbqRtvKpqdYhltKc0C+lSU9qZUO4bTn10w618s5xg4QyNz+JFRlZJHq5bJpYx2GdscbXy1+k066Fmp5R8DuYUl5u+bgSy54XC4imBcRXE1xC02v+wolOseHhWSFKympgDwPsQeS9zPqzzk9DG8dBIRd069RmjnQ8U4MMlAGLoN
+X-Microsoft-Antispam-Message-Info: Gyxp1xZXefdle38xqMY7r4yxK2CBtCxRBz86C72iNbSDUueJYVQYZxApyoaQ4TMcRkT/JEoMDHuantRH8/yV0r4hVPABbxwNzx/TtndIidmFeOs6XRlNsmmJsmb/sG3OxxPrXI705O1fIAaDQ4AJFvy3I2ViQ+s/Ty4xgIUI0YbytD4/Jon7MLIuU7z0Y7BKd1jI/HekxbC1EeeACEFh7CYSv7u1JZnwQKDpVuPad0nRk9xDbX16ftg8YxcNZ2wshj8lC2cEDSfVBuoZFzU4OMqE74mZVAU0frYp787kOcyLnUMSn5DvCtSokWu4ftzu3hJ/3Pzk1MIs7yc527HLPsQIoOBWIOdg3/h+pvG6+En7DG2IzOR5vvJJgz5hphEzRceEPwZxIFfftvP5zN9gO7GOUH89yZBMMC9X/6I81WirZ36IaVqzzGGd6kjhwkhO8zakObxqhWevhVE8ryR21f12nihOXnKPrkohuhfmwUMbK+wX4365SSY9XYQ3Pc3KBAKFemDZ0WIID+iiYCRB4WL8656tk3ypKK9Vc+0uxo2lKWX9lUHyctniQlLvaQqCC/6MsSushLCqOOj59Zp68hmz8YSgMjGywU25J7T7AiuRIYQE9vzOSnRGcH3FQB22e5jCfcbQ4hAw3lN5MCtrB3mQHqwz6RhQQEUaRwjkqdVyUyPgWACxtu/iYVLAtVvT5DV9xgVkMQYmjNcA7UTEKQ==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:VI1PR04MB4991.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(39860400002)(346002)(136003)(396003)(376002)(316002)(55016002)(8936002)(33716001)(966005)(66946007)(6666004)(2906002)(9686003)(33656002)(9576002)(1076003)(54906003)(66476007)(83380400001)(8676002)(52116002)(186003)(16526019)(86362001)(4326008)(5660300002)(66556008)(38100700001)(478600001)(6496006)(6916009);
+ SFS:(376002)(39860400002)(136003)(346002)(366004)(396003)(186003)(8676002)(83380400001)(66476007)(66946007)(86362001)(66556008)(16526019)(2616005)(6916009)(1076003)(52116002)(7696005)(5660300002)(4326008)(6486002)(478600001)(966005)(38100700001)(6666004)(2906002)(36756003)(316002)(54906003)(8936002);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?oP3NHLN3oBTvhLUG2GLm6frUvzn/EUsnEkGdQk351gjga1Yp80JqqAnGgcVH?=
- =?us-ascii?Q?0iiEMP4FG4GyEjMGQxlk0oR2GlVdLyvIwKG31u/MKU1NuTDdKKTzPLj8m7m1?=
- =?us-ascii?Q?lL/6m1bjXBWb0xwVWWVM68ni10ljbWuw0WcoNlhlP/sGa7V+xvbCX3tPxa3/?=
- =?us-ascii?Q?Mpu1mssJY3vAZ6bnD1Uxg5OitWf4w6Bhji8piGB8/yfC+iPbY1gcJVw/p/rD?=
- =?us-ascii?Q?JayS+DMDl1F3KZW/Vg0Les2GHWLlqa5CojTvGE2izkqVctvDqJw6GRd1L9Nh?=
- =?us-ascii?Q?zXJW1M95BEv4ZYn4d1P7ul5McKKSkGmRqqVOxW7GzvAUj2/oJDdHUNk2KI/k?=
- =?us-ascii?Q?TKO0nQyfQEdchbDAmh3rkGxIHktSjVnnw98eNwNvFrcQtA/OHIPC2X8itd7b?=
- =?us-ascii?Q?Kflj0N3tHo2XBdilM4ia4o+AWwaT6/d58yU8VNA9g7M2tbTp6oM7zMwvZdZC?=
- =?us-ascii?Q?0xowc8ZIHjEPFZfyvdnmCUIrc0jHfKa4yohnB7XCIj1xpcPVfjLQyzcJZm77?=
- =?us-ascii?Q?fR1kfxV2egtSSMKIR1rFdCn73bb195+YC4UmMvTFWB1QGx83EO+cnpJQWIkI?=
- =?us-ascii?Q?/LIQVkow9Q1yBrzPAWNZmufm+TBKFbP6qIcK3sDmiVRpgcmAeZDorW6L0JWm?=
- =?us-ascii?Q?vOxX3PzuMxQAdiiYCX96Lg519DJjcZkcHp4mHJH4SDv8cCxydJm+oTWQaRnC?=
- =?us-ascii?Q?GfrKMEYYiy+E0mAVMoP3LjlqVUCsTOO0AwNyPywF7y6f8vJeyLrBt0vPRPfA?=
- =?us-ascii?Q?Ukw7ZA014E8pwlb085M0relUgCRWDomVc0tyTctyZbjDK9/eE/ZL8i2cw4xn?=
- =?us-ascii?Q?iANVqgNneIuLr1lsaTo+DMj8msgxHTBjlA4J8u8MK4AkDM9mo2xkNg2Vadt9?=
- =?us-ascii?Q?idzaF9ycAW73N8MH14tceciQb7K/2nzuuD+rK64oeaPWyo/qo2jjQ421f3w/?=
- =?us-ascii?Q?gPsRgCx/QW1ToBZXf5NLeZz72qmC8b1+GYeAGul55LRg+QlU9pnMU3I5a61L?=
- =?us-ascii?Q?9pjFycNGqTYVsTtOJ5SugP19h4499v7So7M0kc3+b4sMsn+qYgXgu2xHh1UK?=
- =?us-ascii?Q?vYnRA+yIMDaZkfothPrM0T8bFyPH7RYC/B5sUhd4fHRbzTq3ZDWpF2o3R+yp?=
- =?us-ascii?Q?ZAV5tMbUD3dW2rYI0SWxhpFPKkILPImTAH/3k+M/EsikKiVgBoS2pbPev7gR?=
- =?us-ascii?Q?a0QO4hppHshTvQneIBpuY4/EycONAGvkLlaxwC9qhhw7XN51TFJAidRZWXjR?=
- =?us-ascii?Q?2lTRpNTURQ+Fb+Se6HPhUQztcS5EsaUsglRGcV1WAdPwKkVCTC2cjpHlecwo?=
- =?us-ascii?Q?BaPEF5SMgDjZUH0AhRUbxR7ABqTVhwV525LrbcKA5STxb3zQ1/kl6QmBQx5t?=
- =?us-ascii?Q?djzmKeFZ3HnEZqktTFHCpBbqU0XS?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?ptNP5Qou6uuT5mfsZiPa7frAt+Zl+p0mCN1wQpXVVnfeNNg1f6aYNDWR5UYj?=
+ =?us-ascii?Q?LRjzo1nENpdoJys9ZpoZeQSMIN8vdlXzK68nontA7XWnJ1ivFE2Jq9tH5+GX?=
+ =?us-ascii?Q?VDMEndjOxXpUYauQdrez/whd6XQgr/sx40MDdQ1moL1GxhdhuYSeAn2uO55o?=
+ =?us-ascii?Q?qoMPE+mZklXHvyPj8Sc+yOaHNn/tPTBZr84VCFdAmZXPuxfAK94xbryFRrGh?=
+ =?us-ascii?Q?oirZIEo4pCMCST4X3SHBTvyBYtOWH1t+gfY9qYSiQFtQbRQ5r4vKjlAwIhuS?=
+ =?us-ascii?Q?ZqA1ytSFwZOdfQ/0ozhNQ3MN6Zze5ycl3mZE98V4/vGGVgq+h0RbzfTv5RUa?=
+ =?us-ascii?Q?eOaA2jHTansH8sOmBU+vq3OzRDaorvSjZOZDwjfGcZCScU8P+JsZT00hZ0OW?=
+ =?us-ascii?Q?FrxbfzsXnV8zySlbXAyEn946sBgxRWIQsi7NXsxYSFy/Gu8lyGVilu67KAzt?=
+ =?us-ascii?Q?SSXV5a3dVVxZPZReUWiWgf71JCTWSq1IdeNmBYejFlja0sn6twJbTPaks3Yv?=
+ =?us-ascii?Q?O/cMQndz4xJxMlzVWpCg8CUhDrfApu5Hvfc7FrtaNcnRzIqLKfFC5nt7ldQE?=
+ =?us-ascii?Q?rWQtM1pTbdpumQohEVrAmkifpdqCBKGfTtxVVXTB6ZZ3eV5DPZIwqaDwUNqg?=
+ =?us-ascii?Q?C4CjJLoDWOYj1b+gti8yeNuJWpHQAlU0YX0XHC9eKFazHXIDeoFSGjGtmbjz?=
+ =?us-ascii?Q?MYLoeCa9QhX8M9o9Wu2pRQB+38jUAPUC+gIZA35R3DKHVLpCAbAMMXWva6ad?=
+ =?us-ascii?Q?wgxFsU4p+k33VnMB2C+Rh4YxX4WxlacAqlhZj0RQP55/qLB5u6BfLALwwZQ6?=
+ =?us-ascii?Q?7ul239GRw1q4+zdVBOGEtAz7EYZQJU1LInXeQUouXGG5vplwfB66DYH6eTmU?=
+ =?us-ascii?Q?Giccv8gslRCmirH7Tbktf3kGS8+wxl7cBif2yOKjT9PpX5f69ZHV8upIxmmX?=
+ =?us-ascii?Q?dZfp+XJJ/5cNP9ptIB/v5sVVrlLcEZ0365QWUMclcQ3xPKTxuB4EykYr8J6f?=
+ =?us-ascii?Q?qOv7vYcqnivYcmk+ZCPFgB3iSj1KCaOjfZ3kbJ/ehjHxXPELm6d+lEj1HoFQ?=
+ =?us-ascii?Q?olnUXccJNwZ/JQ3lawzQvXtI/E4rB0chmfUWCpRhSK0mZ1MtJ39uL/+1FjKS?=
+ =?us-ascii?Q?BbYgXVMNDAX/hFsegoYNa/0XlEUMc9x8TTtofKrtp8bYzEQSDiazzqLWR2oW?=
+ =?us-ascii?Q?86LGl87Fh0fU6mzp+eyItj5YKouepNcBgrPVNbT9k4WSA7ewllMbEeuD+jsp?=
+ =?us-ascii?Q?RFHb6CLAqEoGlmfdoTHF4U5shgi1BJzPpjgLvkdgNeNilArgSjais5nOFcxY?=
+ =?us-ascii?Q?mrLMc5wBruIlNoG4iZeUM+OOesB4mjGuI9gecO/c/ApJzAxJS07h6lzCJuLZ?=
+ =?us-ascii?Q?m1IMplPlMZtMdgfRWwGApuKLTQwX?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 49f519a8-922f-4843-89c7-08d8e9dc1aa8
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4b8663f3-e079-4aa4-4cef-08d8e9dd8bc7
 X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB4991.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Mar 2021 07:04:42.5842 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Mar 2021 07:15:01.6363 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1PE4uZrWcWc8h2nZ2NV7+ffe14Z89DS4o4ef0SQ51pZMMT2DYbMoP0GcxfF0YM3c
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB6032
+X-MS-Exchange-CrossTenant-UserPrincipalName: DoMhqGub4n9H3sSWX7q5Z8ngqTRMUOLQ9wXxvTUtO/saNezSxmR/o/o/JkPKSmZw
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB5440
 Received-SPF: pass client-ip=62.140.7.102; envelope-from=mchang@suse.com;
  helo=de-smtp-delivery-102.mimecast.com
 X-Spam_score_int: -27
@@ -139,56 +134,176 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Mar 2021 07:04:54 -0000
+X-List-Received-Date: Thu, 18 Mar 2021 07:15:15 -0000
 
-On Thu, Mar 18, 2021 at 01:22:19AM +0000, Colin Watson wrote:
-> On Tue, Mar 02, 2021 at 07:00:08PM +0100, Daniel Kiper wrote:
+Given no core functions on i386-pc would require verifiers to work and
+the only consumer of the verifier API is the pgp module, it looks good
+to me that we can move the verifiers out of the kernel image and let
+moddep.lst to auto-load it when pgp is loaded on i386-pc platform.
 
-[snip]
+This helps to reduce the size of core image and thus can relax the
+tension of exploading on some i386-pc system with very short MBR gap
+size. See also a very comprehensive summary from Colin [1] about the
+details.
 
-> I believe the practical threshold is 62 512-byte sectors, i.e. 31744
-> bytes.
-> 
-> As you can see, the biggest single change was induced by this patch,
-> which moves the verifiers API into the kernel image.  Makes sense.  Is
-> there anything we can do about this?
-> 
-> I'm a little confused why this change had to be made in this way.
-> grub_load_modules is called pretty early during kernel initialization,
-> and it initializes all embedded modules.  Wouldn't it have been
-> sufficient to leave verifiers as a module and simply include that module
-> in all UEFI-platform images?
-> 
-> If that wouldn't have worked for some reason, then perhaps it would be
-> possible to restructure things a bit more so that we could leave the
-> verifiers API as a module on i386-pc, e.g. by moving it back to
-> grub-core/commands/verifiers.c and having conditional code that either
-> registers/unregisters the filter in a module or registers it at kernel
-> startup, depending on the platform.  It wouldn't be especially pretty,
-> but I think we could tolerate that for the sake of fixing this
-> regression.
+[1] https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00240.html
 
-I fully concur with Colin's idea. It is unfortunate that short MBR gap
-is still used, but it is also unnecessary to increase core image size to
-support nonexistent efi lockdown on i386-pc platform. The only consumer
-of the verifiers on the i386-pc platform is pgp module so it is good to
-keep verifiers as module as long as autoload can keep existing
-configuation to work transparently.
+Reported-by: Colin Watson <cjwatson@debian.org>
+Signed-off-by: Michael Chang <mchang@suse.com>
+---
+ configure.ac                |  1 +
+ grub-core/Makefile.am       |  2 ++
+ grub-core/Makefile.core.def |  8 +++++++-
+ grub-core/kern/main.c       |  4 ++++
+ grub-core/kern/verifiers.c  | 11 +++++++++++
+ include/grub/verify.h       |  9 +++++++++
+ 6 files changed, 34 insertions(+), 1 deletion(-)
 
-For that I've also worked out a patch and will post here for review. 
-
-Thanks,
-Michael
-
-> 
-> Thanks,
-> 
-> -- 
-> Colin Watson (he/him)                              [cjwatson@debian.org]
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+diff --git a/configure.ac b/configure.ac
+index 74719416c..bbb91e80b 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1970,6 +1970,7 @@ AC_SUBST(BUILD_LIBM)
+ AM_CONDITIONAL([COND_real_platform], [test x$platform !=3D xnone])
+ AM_CONDITIONAL([COND_emu], [test x$platform =3D xemu])
+ AM_CONDITIONAL([COND_i386_pc], [test x$target_cpu =3D xi386 -a x$platform =
+=3D xpc])
++AM_CONDITIONAL([COND_NOT_i386_pc], [test x$target_cpu !=3D xi386 -o x$plat=
+form !=3D xpc])
+ AM_CONDITIONAL([COND_i386_efi], [test x$target_cpu =3D xi386 -a x$platform=
+ =3D xefi])
+ AM_CONDITIONAL([COND_ia64_efi], [test x$target_cpu =3D xia64 -a x$platform=
+ =3D xefi])
+ AM_CONDITIONAL([COND_i386_qemu], [test x$target_cpu =3D xi386 -a x$platfor=
+m =3D xqemu])
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index ee88e44e9..fca0df9de 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -93,7 +93,9 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/parti=
+tion.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/stack_protector.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/term.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/time.h
++if COND_NOT_i386_pc
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/verify.h
++endif
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/mm_private.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/net.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/memory.h
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 8022e1c0a..77fdccdb1 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -141,7 +141,7 @@ kernel =3D {
+   common =3D kern/rescue_parser.c;
+   common =3D kern/rescue_reader.c;
+   common =3D kern/term.c;
+-  common =3D kern/verifiers.c;
++  nopc =3D kern/verifiers.c;
+=20
+   noemu =3D kern/compiler-rt.c;
+   noemu =3D kern/mm.c;
+@@ -946,6 +946,12 @@ module =3D {
+   cppflags =3D '-I$(srcdir)/lib/posix_wrap';
+ };
+=20
++module =3D {
++  name =3D verifiers;
++  common =3D kern/verifiers.c;
++  enable =3D i386_pc;
++};
++
+ module =3D {
+   name =3D hdparm;
+   common =3D commands/hdparm.c;
+diff --git a/grub-core/kern/main.c b/grub-core/kern/main.c
+index 73967e2f5..c7c6d2d0b 100644
+--- a/grub-core/kern/main.c
++++ b/grub-core/kern/main.c
+@@ -29,7 +29,9 @@
+ #include <grub/command.h>
+ #include <grub/reader.h>
+ #include <grub/parser.h>
++#ifndef GRUB_MACHINE_PCBIOS
+ #include <grub/verify.h>
++#endif
+=20
+ #ifdef GRUB_MACHINE_PCBIOS
+ #include <grub/machine/memory.h>
+@@ -275,8 +277,10 @@ grub_main (void)
+   grub_printf ("Welcome to GRUB!\n\n");
+   grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
+=20
++#ifndef GRUB_MACHINE_PCBIOS
+   /* Init verifiers API. */
+   grub_verifiers_init ();
++#endif
+=20
+   grub_load_config ();
+=20
+diff --git a/grub-core/kern/verifiers.c b/grub-core/kern/verifiers.c
+index 75d7994cf..85887917d 100644
+--- a/grub-core/kern/verifiers.c
++++ b/grub-core/kern/verifiers.c
+@@ -221,8 +221,19 @@ grub_verify_string (char *str, enum grub_verify_string=
+_type type)
+   return GRUB_ERR_NONE;
+ }
+=20
++#ifdef GRUB_MACHINE_PCBIOS
++GRUB_MOD_INIT(verifiers)
++#else
+ void
+ grub_verifiers_init (void)
++#endif
+ {
+   grub_file_filter_register (GRUB_FILE_FILTER_VERIFY, grub_verifiers_open)=
+;
+ }
++
++#ifdef GRUB_MACHINE_PCBIOS
++GRUB_MOD_FINI(verifiers)
++{
++  grub_file_filter_unregister (GRUB_FILE_FILTER_VERIFY);
++}
++#endif
+diff --git a/include/grub/verify.h b/include/grub/verify.h
+index cd129c398..6fde244fc 100644
+--- a/include/grub/verify.h
++++ b/include/grub/verify.h
+@@ -64,10 +64,14 @@ struct grub_file_verifier
+   grub_err_t (*verify_string) (char *str, enum grub_verify_string_type typ=
+e);
+ };
+=20
++#ifdef GRUB_MACHINE_PCBIOS
++extern struct grub_file_verifier *grub_file_verifiers;
++#else
+ extern struct grub_file_verifier *EXPORT_VAR (grub_file_verifiers);
+=20
+ extern void
+ grub_verifiers_init (void);
++#endif
+=20
+ static inline void
+ grub_verifier_register (struct grub_file_verifier *ver)
+@@ -81,7 +85,12 @@ grub_verifier_unregister (struct grub_file_verifier *ver=
+)
+   grub_list_remove (GRUB_AS_LIST (ver));
+ }
+=20
++#ifdef GRUB_MACHINE_PCBIOS
++grub_err_t
++grub_verify_string (char *str, enum grub_verify_string_type type);
++#else
+ extern grub_err_t
+ EXPORT_FUNC (grub_verify_string) (char *str, enum grub_verify_string_type =
+type);
++#endif
+=20
+ #endif /* ! GRUB_VERIFY_HEADER */
+--=20
+2.26.2
 
 
