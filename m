@@ -1,66 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lNONn-0000sf-1E
-	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 19:18:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52732)
+	id 1lNONp-0000xB-8I
+	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 19:18:21 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52746)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNONl-0000qB-6y
- for grub-devel@gnu.org; Fri, 19 Mar 2021 19:18:17 -0400
-Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530]:36613)
+ id 1lNONn-0000u5-Lf
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 19:18:19 -0400
+Received: from mail-pg1-x52a.google.com ([2607:f8b0:4864:20::52a]:42764)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNONj-0003af-7E
- for grub-devel@gnu.org; Fri, 19 Mar 2021 19:18:16 -0400
-Received: by mail-pg1-x530.google.com with SMTP id h25so4693792pgm.3
- for <grub-devel@gnu.org>; Fri, 19 Mar 2021 16:18:14 -0700 (PDT)
+ id 1lNONm-0003br-0e
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 19:18:19 -0400
+Received: by mail-pg1-x52a.google.com with SMTP id f8so1265225pgi.9
+ for <grub-devel@gnu.org>; Fri, 19 Mar 2021 16:18:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=UxCjoFU+KOPmsEBx2YvuArBYUleNLKq36+6Q/D0Luy0=;
- b=uJZj/X0sHl38Osm7mXDK732XaX4vjoKY4bUr2iZ/ptC5VKEC2vOkJtqSw18UNnJZLR
- py0zwDuy+P7AW51YE8jCGqOWt+QQdb4waoUQxCnjaRVuzam+Wrk3Ks5YynSWV/3r8WTp
- JSf8YFhkKpXOLWi2hmOzn/UBJ8Rh/KfWRrNRVwhe/Oi5qHgmVCgPi7V7GHfwtSOUEmFx
- 8Rm85JqAmvBD5BT+pUBzQ1TX6I9jWJ1KKBwkfSRIMABLszjMpE7VU1CP+W0cmbHmMHrv
- F80jcGDyMtSGjqV8Y1W5USxYTC2JHfCxV6LPt7a0LvK8r4AwCTuFmCs9Kq5WvfjmFNEQ
- 8PGw==
+ bh=LycOobxSmSNWfzNCIPgcuED7z/cXXV7aV5qCGF1fBH8=;
+ b=D8byBp9o5+u+TOk86PPFmkXQzz0uEH3wd/45VNa0t9e7wFFUmpQZHhODiHfInJBOb/
+ 7zTSOS3TJYZ/emEAdQra4g/nfz0RC+ThrQ6IqfSnium0scxmIWr6Fcg5jDovLCvVg5ax
+ rV08x9puWWqvWikLpijB8Aj+bjQSgBTGy7Vmu3CCZPBrjliL7CzipbHYCTkhG0P2Evux
+ 1hI04uX8lSfm2VplR531H7PJ6p8x4qMfOXJpBCgrbNtj7Zuox2czy/nXGu116dlj6uWd
+ C5BUq5rPlNTIhoL7+xiTB+XLLrGppmmyHp9ZIF3mEeDblAVTc7Y8eYR22yNh9jcPkE/l
+ pENw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=UxCjoFU+KOPmsEBx2YvuArBYUleNLKq36+6Q/D0Luy0=;
- b=BRMeqk2KejLy5f9nCWuAxrOWOdQ/+C74ZKKqo2ErLyc9FMXpX5NoWOsB0RPeBCKFm9
- RFR/v35pK3gh3sfTGJgzBosDtiOdaQazxd3P2DsOEVahq91TUpZf1EfJ1VujtnZBbnaA
- syO3SlXnJLx7/Kr8HpEFT6sBa+8acShg8MDpJcMbFmcLlazojGW5AKwLDAs59+4aKGMK
- 7oDAxg4TFF0KTe+2JblKVIwewe04/u5N+57v7XDPw9OXhqUdjesjcnnuK6D7NCPOsc5x
- 5ZtygPsCvZZtJGw8u7CteU49m+UCmEpi2yNcG1WXCIQ0g6hvRfJ/Pw0SOhKmuXDol/rO
- AkUQ==
-X-Gm-Message-State: AOAM532sMjMNVnqr57oIyzpoMxOe75+h0iYDqL24OvZ58htIPC9S/XYd
- zZ/+AopOHA6rJU9VqKTWgA1uVcGVjE5WSw==
-X-Google-Smtp-Source: ABdhPJxXyDbWEF4/Psh6mP9fmvrUuO2vwGKRGu9U5BnAnsms71MzkOgQzGLVBERZaD8Lwgepcx9tGg==
-X-Received: by 2002:a62:bd05:0:b029:1ab:6d2:5edf with SMTP id
- a5-20020a62bd050000b02901ab06d25edfmr11137748pff.32.1616195893184; 
- Fri, 19 Mar 2021 16:18:13 -0700 (PDT)
+ bh=LycOobxSmSNWfzNCIPgcuED7z/cXXV7aV5qCGF1fBH8=;
+ b=oU4S9JJ+3gfpS1B3j2w9RfO8K4NWsDyH85YgE7p38sXGf8KN52U1T9leOd5VWCKQRg
+ gcd4vtaQXIqTmAwWueiiDFyiv0QPLLSKFmWZyQZvh/WeaZS46VStduWaYb+2KqqNLozn
+ PjAv5l8qpuIxYiixglBBzW2h8LVOU4fwHO8EbZ1DDsj2mb46izVeNvWyDnFKoh57N0G6
+ lC6OJ47xWp+XFhOw8tCXPDoM4iFlnoYG3+xC07pmWDIDBGYt7ao61/0LHhSdrgZkb5w3
+ O3Jz355JxvZMLdXNxr+KEAir0Z1vaDI8km2KWw9xgk/ZVAm0epfGGW9vRjdJgZGiSOUa
+ eaFA==
+X-Gm-Message-State: AOAM530i/CYC33qlKymX3ntinhIo21Ndxi03wIPp9yiPfwwEeVvJFVAB
+ +9FMCAxe6BebUokNp3nOwcR/rr2ABkktgw==
+X-Google-Smtp-Source: ABdhPJzxT0uRS4acSOkjZV2aMpvKgWq/DOx3aDKnx0vgOQAIxrBwE2V0vHsMLzvPEm1ttnpZ7SxZnA==
+X-Received: by 2002:a65:4085:: with SMTP id t5mr13775303pgp.208.1616195896446; 
+ Fri, 19 Mar 2021 16:18:16 -0700 (PDT)
 Received: from localhost.localdomain
  ([2605:a601:ab16:db00:2328:d973:f35b:5c6b])
- by smtp.gmail.com with ESMTPSA id f27sm6477690pgm.81.2021.03.19.16.18.10
+ by smtp.gmail.com with ESMTPSA id f27sm6477690pgm.81.2021.03.19.16.18.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 19 Mar 2021 16:18:12 -0700 (PDT)
+ Fri, 19 Mar 2021 16:18:16 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PROCFS 1/5] loopback: Add procfs entry 'loopbacks' to output
- configured loopback devices
-Date: Fri, 19 Mar 2021 18:17:42 -0500
-Message-Id: <24a88d57e446af83657221b941a2bfa647305e47.1616194850.git.development@efficientek.com>
+Subject: [PROCFS 2/5] luks2: Add support for LUKS2 in (proc)/luks_script
+Date: Fri, 19 Mar 2021 18:17:43 -0500
+Message-Id: <7705ab60f5a56cfb17cf9b38c28241c2fe260d8a.1616194850.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1616194850.git.development@efficientek.com>
 References: <cover.1616194850.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
- envelope-from=development@efficientek.com; helo=mail-pg1-x530.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52a;
+ envelope-from=development@efficientek.com; helo=mail-pg1-x52a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,99 +77,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Mar 2021 23:18:17 -0000
+X-List-Received-Date: Fri, 19 Mar 2021 23:18:20 -0000
+
+In addition, the sector size in bytes is added to each line and it is
+allowed to be 4 decimal digits long, which covers the most common cases of
+512 and 4096 byte sectors. The size allocation is updated to reflect this
+additional field, allow up to 4 characters and 1 space added.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/loopback.c | 57 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+ grub-core/disk/cryptodisk.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/grub-core/disk/loopback.c b/grub-core/disk/loopback.c
-index 41bebd14f..5957f58df 100644
---- a/grub-core/disk/loopback.c
-+++ b/grub-core/disk/loopback.c
-@@ -21,6 +21,7 @@
- #include <grub/misc.h>
- #include <grub/file.h>
- #include <grub/disk.h>
-+#include <grub/procfs.h>
- #include <grub/mm.h>
- #include <grub/extcmd.h>
- #include <grub/i18n.h>
-@@ -221,6 +222,60 @@ static struct grub_disk_dev grub_loopback_dev =
-     .next = 0
-   };
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 90f82b2d3..bb9e1a946 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -1221,12 +1221,15 @@ luks_script_get (grub_size_t *sz)
+   *sz = 0;
  
-+
-+/* Open a file named NAME and initialize FILE.  */
-+#define STR(s) #s
-+#define MAX_ID_PRINT 10000
-+static char *
-+loopbacks_get (grub_size_t *sz)
-+{
-+  struct grub_loopback *i;
-+  grub_size_t size = 0;
-+  char *ptr, *ret;
-+  static const char header[] = N_("<id> <devname> <filename>\n");
-+  static const char errmsg[] = N_("Can not list more than " STR(MAX_ID_PRINT)
-+				  " loopback devices.\n");
-+
-+  for (i = loopback_list; i != NULL; i = i->next)
-+    if (i->id < MAX_ID_PRINT)
-+      {
-+	/* id + spaces + '\n' */
-+	size += sizeof (STR(MAX_ID_PRINT)) + 2 + 1;
-+	size += grub_strlen (i->devname);
-+	size += grub_strlen (i->file->name);
-+      }
-+    else
-+      {
-+	*sz = sizeof (errmsg);
-+	return grub_strdup (errmsg);
-+      }
-+
-+  ret = grub_malloc (sizeof (header) + size + 1);
-+  if (!ret)
-+    return 0;
-+
-+  ptr = grub_stpcpy (ret, header);
-+
-+  for (i = loopback_list; i != NULL; i = i->next)
-+    {
-+      ptr += grub_snprintf (ptr, 21, "%lu ", i->id);
-+      ptr = grub_stpcpy (ptr, i->devname);
-+      *ptr++ = ' ';
-+      ptr = grub_stpcpy (ptr, i->file->name);
-+      *ptr++ = '\n';
-+    }
-+  *ptr = '\0';
-+  *sz = ptr - ret;
-+  return ret;
-+}
-+
-+struct grub_procfs_entry loopbacks =
-+{
-+  .name = "loopbacks",
-+  .get_contents = loopbacks_get
-+};
-+
-+
- static grub_extcmd_t cmd;
+   for (i = cryptodisk_list; i != NULL; i = i->next)
+-    if (grub_strcmp (i->modname, "luks") == 0)
++    if (grub_strcmp (i->modname, "luks") == 0 ||
++	grub_strcmp (i->modname, "luks2") == 0)
+       {
+-	size += sizeof ("luks_mount ");
++	size += grub_strlen (i->modname);
++	size += sizeof ("_mount");
+ 	size += grub_strlen (i->uuid);
+ 	size += grub_strlen (i->cipher->cipher->name);
+-	size += 54;
++	/* mode + mode_iv + spaces + offset + sector size + ??? + '\n' */
++	size += 5 + 8 + 5 + 20 + 4 + 16 + 1;
+ 	if (i->essiv_hash)
+ 	  size += grub_strlen (i->essiv_hash->name);
+ 	size += i->keysize * 2;
+@@ -1239,16 +1242,18 @@ luks_script_get (grub_size_t *sz)
+   ptr = ret;
  
- GRUB_MOD_INIT(loopback)
-@@ -231,10 +286,12 @@ GRUB_MOD_INIT(loopback)
- 				 or transformed into drive.  */
- 			      N_("Make a virtual drive from a file."), options);
-   grub_disk_dev_register (&grub_loopback_dev);
-+  grub_procfs_register ("loopbacks", &loopbacks);
- }
- 
- GRUB_MOD_FINI(loopback)
- {
-   grub_unregister_extcmd (cmd);
-   grub_disk_dev_unregister (&grub_loopback_dev);
-+  grub_procfs_unregister (&loopbacks);
- }
+   for (i = cryptodisk_list; i != NULL; i = i->next)
+-    if (grub_strcmp (i->modname, "luks") == 0)
++    if (grub_strcmp (i->modname, "luks") == 0 ||
++	grub_strcmp (i->modname, "luks2") == 0)
+       {
+ 	unsigned j;
+ 	const char *iptr;
+-	ptr = grub_stpcpy (ptr, "luks_mount ");
++	ptr = grub_stpcpy (ptr, i->modname);
++	ptr = grub_stpcpy (ptr, "_mount ");
+ 	ptr = grub_stpcpy (ptr, i->uuid);
+ 	*ptr++ = ' ';
+-	grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset_sectors);
+-	while (*ptr)
+-	  ptr++;
++	ptr += grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ",
++			      i->offset_sectors);
++	ptr += grub_snprintf (ptr, 6, "%d ", 1 << i->log_sector_size);
+ 	for (iptr = i->cipher->cipher->name; *iptr; iptr++)
+ 	  *ptr++ = grub_tolower (*iptr);
+ 	switch (i->mode)
 -- 
 2.27.0
 
