@@ -1,40 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lNOc6-0005cr-56
-	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 19:33:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55684)
+	id 1lNOxI-00081D-Ce
+	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 19:55:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58594)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1lNObz-0005bF-WD
- for grub-devel@gnu.org; Fri, 19 Mar 2021 19:33:03 -0400
-Received: from gate.crashing.org ([63.228.1.57]:59383)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1lNObw-0001X5-1p
- for grub-devel@gnu.org; Fri, 19 Mar 2021 19:32:58 -0400
-Received: from ip6-localhost (localhost.localdomain [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 12JNUlOp019083;
- Fri, 19 Mar 2021 18:30:48 -0500
-Message-ID: <9f6dda4fb3f259dcabd1c9adf772835cdb5aa471.camel@kernel.crashing.org>
-Subject: Re: [PATCH 3/5] ns8250: Add base support for MMIO UARTs
-From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Matthias Lange
- <matthias.lange@kernkonzept.com>
-Date: Sat, 20 Mar 2021 10:30:47 +1100
-In-Reply-To: <20210319121623.1119889e@crass-HP-ZBook-15-G2>
-References: <20210318220728.495970-1-benh@kernel.crashing.org>
- <20210318220728.495970-4-benh@kernel.crashing.org>
- <20210319121623.1119889e@crass-HP-ZBook-15-G2>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.36.4-0ubuntu1 
+ (Exim 4.90_1) (envelope-from <cjwatson@debian.org>)
+ id 1lNOxG-00080w-FQ
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 19:54:58 -0400
+Received: from b-painless.mh.aa.net.uk ([2001:8b0:0:30::52]:49023)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <cjwatson@debian.org>)
+ id 1lNOxE-0002dZ-B9
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 19:54:58 -0400
+Received: from
+ f.b.1.7.2.1.e.f.f.f.a.c.5.0.a.6.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+ ([2001:8b0:bff2:eb14:6a05:caff:fe12:71bf] helo=riva.pelham.vpn.ucam.org)
+ by painless-b.tch.aa.net.uk with esmtps
+ (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.92)
+ (envelope-from <cjwatson@debian.org>) id 1lNOxC-0002BB-78
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 23:54:54 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+ by riva.pelham.vpn.ucam.org with esmtp (Exim 4.92)
+ (envelope-from <cjwatson@debian.org>) id 1lNOww-000732-Qk
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 23:54:38 +0000
+Date: Fri, 19 Mar 2021 23:54:38 +0000
+From: Colin Watson <cjwatson@debian.org>
+To: grub-devel@gnu.org
+Subject: [PATCH] buffer: Sync up out-of-range error message
+Message-ID: <20210319235438.GA14754@riva.ucam.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Received-SPF: permerror client-ip=63.228.1.57;
- envelope-from=benh@kernel.crashing.org; helo=gate.crashing.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.10.1 (2018-07-13)
+Received-SPF: none client-ip=2001:8b0:0:30::52;
+ envelope-from=cjwatson@debian.org; helo=b-painless.mh.aa.net.uk
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, T_SPF_HELO_PERMERROR=0.01,
- T_SPF_PERMERROR=0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -47,42 +50,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Mar 2021 23:33:03 -0000
+X-List-Received-Date: Fri, 19 Mar 2021 23:54:58 -0000
 
-On Fri, 2021-03-19 at 12:16 -0500, Glenn Washburn wrote:
-> diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
-> 
-> > index f9271b092..7d4dbb2de 100644
-> > --- a/grub-core/term/serial.c
-> > +++ b/grub-core/term/serial.c
-> > @@ -160,6 +160,18 @@ grub_serial_find (const char *name)
-> >         if (!name)
-> >        return NULL;
-> >   
-> > +      FOR_SERIAL_PORTS (port)
-> > +     if (grub_strcmp (port->name, name) == 0)
-> > +       break;
-> > +    }
-> > +  if (!port && grub_memcmp (name, "mmio", sizeof ("mmio") - 1) == 0
-> > +      && grub_isxdigit (name [sizeof ("mmio") - 1]))
-> 
-> 
-> It would look nicer if the prefix were "mmio:" to more clearly mark it
-> as a prefix.
+The messages associated with other similar GRUB_ERR_OUT_OF_RANGE errors
+were lacking the trailing full stop.  Syncing up the strings saves a
+small amount of precious core image space on i386-pc.
 
-It would but it would diverge from what is done above for port IO
-already.
+  DOWN: obj/i386-pc/grub-core/kernel.img (31740 > 31708) - change: -32
+  DOWN: i386-pc core image (biosdisk ext2 part_msdos) (27453 > 27452) - change: -1
+  DOWN: i386-pc core image (biosdisk ext2 part_msdos diskfilter mdraid09) (32367 > 32359) - change: -8
 
-If you look at the caller(s) of grub_serial_find, they basically build
-a portNNN string and pass that, unless I misread the code dramatically.
+Signed-off-by: Colin Watson <cjwatson@debian.org>
+---
+ include/grub/buffer.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-So I wanted to keep this consistent. This is exposed to the user via
-the gdb commands, it's not only an internal representation, so if we
-want to change *both*, we would have to hack the gdb code to convert
-portNNN to port:NNN
-
-Cheers,
-Ben.
-
-
+diff --git a/include/grub/buffer.h b/include/grub/buffer.h
+index f4b10cf28..bb5e3cd92 100644
+--- a/include/grub/buffer.h
++++ b/include/grub/buffer.h
+@@ -114,7 +114,7 @@ grub_buffer_peek_data_at (grub_buffer_t buf, grub_size_t off)
+ {
+   if (grub_add (buf->pos, off, &off))
+     {
+-      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("overflow is detected."));
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("overflow is detected"));
+       return NULL;
+     }
+ 
+-- 
+2.25.1
 
