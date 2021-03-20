@@ -1,66 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lNPH6-0003yN-DI
-	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:28 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33818)
+	id 1lNPH8-0003ze-49
+	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33834)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNPH4-0003xK-Av
- for grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:26 -0400
-Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434]:45049)
+ id 1lNPH5-0003y3-Vl
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:28 -0400
+Received: from mail-pg1-x531.google.com ([2607:f8b0:4864:20::531]:43943)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNPGw-0002hp-Fy
- for grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:24 -0400
-Received: by mail-pf1-x434.google.com with SMTP id b184so6989870pfa.11
- for <grub-devel@gnu.org>; Fri, 19 Mar 2021 17:15:17 -0700 (PDT)
+ id 1lNPH4-0002iz-2S
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:27 -0400
+Received: by mail-pg1-x531.google.com with SMTP id u19so4762575pgh.10
+ for <grub-devel@gnu.org>; Fri, 19 Mar 2021 17:15:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=2KEKQeZ8DwrbtaHPLcs4T8xTxheoqxTFMwC0leKM2L8=;
- b=SXvftoy+IL0W9dLYt2GbFMaDxWIpudOQ13V+0IfPELsD57TVoGS9UmfFml/iRTpipK
- pz49/2OYysMowhYboi/LRnVicaetzpHGJAdXl1tpdvTFZdtsq4xUM9uVtDHUQwBMbD0t
- nlNULWBkttbe8DthS8YbdCVywzti0Hyvl98jDaQ41lblpCKl17xBQMRO+AE3c8ZjuqcH
- pCDD6Vs7KYmU1Igr0agqkrDfleA2DgS2+1U0FDa71jdii/2erMQyls/uIdnlBuFah9lO
- q8aQ3fbGMTvN8bl5eWXa7OxHA25K0IFEPFqxGdZqWF2QwDzrNqOLnVD4dK0hQl/snlYM
- iCYw==
+ bh=122fKd4ABpNbksNuUsYCUtdlWZ59Pi5vcRFYmyseotE=;
+ b=ODsQajTk3TmWgV10VshDV4rQTis+YQc3nOOh0No+NEFt1UlUQ6WlgmWOlrThXcQAFJ
+ 4HsSJgKPj5/B5s1BzSH6Ux4Yuu3nzRMarv9OdEIBKjprqLojzG9ZSmMxroqT3A3Cu/B2
+ 57PLFcsmuQlJiW9JjzaHVZoGKYo1/CTbvFAF1PlL53ExQj0EL8MGOcHMCHZvzMiPCZOA
+ /gjmLbbE5CGPI/YJGLpraolQGpEZedEyv6hXcX2wFB4dARqDqAz4bPRlw5g2mPURdTsl
+ Qpv4VoKHilG4jCHy0FwQRUHoOKXGRvYezA3UKxOwwEFtBY2X3f+gd1MIuIwiFS/BPiLO
+ E8Dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=2KEKQeZ8DwrbtaHPLcs4T8xTxheoqxTFMwC0leKM2L8=;
- b=W9xB0FjbXM6KLA3pVuzLS70qfeHVYEa5EhJfu+eL1xdz0Ml+EaPAtY8Q3+O02s6w9S
- st2eyIjVRlyN1VkfKeBcVaVVNO+B6+oRaro9uJwhMoXfUtLZ/E88oZTy1PS4tH+GK8Tq
- w4okEAaGVvR0of/Mm9fm2CaE4VWB25ocqdqaWiIgW23cuI0WZLrxVz1z10kmVbmZL4/s
- YkSChQApVx8iqmHAwrKK3Q11liXBmbCe9mw+TYxnBhMR3GsHtxdleW17PN8i/J1lKZfd
- h4m6j34bPDK8tabFJ/PT1pyx393pY5XAg0T+NG6Z2IVJQD16B9zlVKtlt5SNZfHxtkCu
- vzzw==
-X-Gm-Message-State: AOAM530aRwCi9gwiojRjNJLf6Ard/PCCtt0G59KGWSAQh57ukmN5RYZL
- D83a+7q6ATJxcGlvets5SXKZ0RTVI2QdVQ==
-X-Google-Smtp-Source: ABdhPJyGbYzzuc9eg3cqeA1ICnRG3q2blz1nRElHkTG8qQ/5EtQoqqBxRVxtzhSegXbug5tUdOvCgg==
-X-Received: by 2002:a05:6a00:2292:b029:214:7a33:7f08 with SMTP id
- f18-20020a056a002292b02902147a337f08mr2056674pfe.15.1616199316721; 
- Fri, 19 Mar 2021 17:15:16 -0700 (PDT)
+ bh=122fKd4ABpNbksNuUsYCUtdlWZ59Pi5vcRFYmyseotE=;
+ b=GrfPMSe9XnO0z4cn2qEzZ00QiPZuy1AXUsrvIabW+TJ+Xg6a6oDCoECpJhuMTifie6
+ kU20O2sa+658tuAEmMsBREc8dUqddZrHEliSCcIO/nZAEwOxlLCgS4vSa58jrNy+bRPA
+ 0jgGry9RweZv7EovryrK0GjEbxL3JqIeOvxL9PmVT7fHN+uoo2rpZ8P9BMlah0aDZNSD
+ Ro4HOdfIIHGEnp5zIBstG4/KKV8vzw2Pz7vd0RSOi2cKyI9t0x5ViL4+2y5xenKi1PtE
+ 9GJIr1tQ7TJCvAjBBK5YcyTDp3bBpeX5LAzVNBAkNFl8CX7BzvvCsatJdOSTFYwY7SNc
+ xHFg==
+X-Gm-Message-State: AOAM530IacveWLN7sOcM9tcYoro212adUYfyn05b6LaRgrCU/8FlosRb
+ o1o2EyieiD3QfljiEgYau0uYXGWRg8ooKg==
+X-Google-Smtp-Source: ABdhPJxfl4+VtefNnvbsVq9yCR/9ys+Hn79V5oB5iK1eHuI8K1HpKCccQw6cljMsr7AVh0ptWJPtCQ==
+X-Received: by 2002:a65:4c0b:: with SMTP id u11mr4691997pgq.332.1616199323000; 
+ Fri, 19 Mar 2021 17:15:23 -0700 (PDT)
 Received: from localhost.localdomain
  ([2605:a601:ab16:db00:2328:d973:f35b:5c6b])
- by smtp.gmail.com with ESMTPSA id 2sm6400218pfi.116.2021.03.19.17.15.14
+ by smtp.gmail.com with ESMTPSA id 2sm6400218pfi.116.2021.03.19.17.15.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 19 Mar 2021 17:15:16 -0700 (PDT)
+ Fri, 19 Mar 2021 17:15:22 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 1/4] luks2: Continue trying all keyslots even if there are
- some failures
-Date: Fri, 19 Mar 2021 19:14:48 -0500
-Message-Id: <f4bb88b438dca655d63866d8fe50a8d410ef1c44.1616198999.git.development@efficientek.com>
+Subject: [PATCH 3/4] luks2: Add error message strings to errors in
+ luks2_read_header
+Date: Fri, 19 Mar 2021 19:14:50 -0500
+Message-Id: <7a620e54750db45461853d7a563d58adedad5afc.1616198999.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1616198999.git.development@efficientek.com>
 References: <cover.1616198999.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::434;
- envelope-from=development@efficientek.com; helo=mail-pf1-x434.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::531;
+ envelope-from=development@efficientek.com; helo=mail-pg1-x531.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,40 +78,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Mar 2021 00:15:27 -0000
-
-luks2_get_keyslot can fail for a variety of reasons that do not neccesarily
-mean the next keyslot should not be tried (eg. a new kdf type). So always
-try the next slot. This will make GRUB more resilient to non-spec json data
-that 3rd party systems may add. We do not care if some of the keyslots are
-unusable, only if there is at least one that is.
+X-List-Received-Date: Sat, 20 Mar 2021 00:15:28 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks2.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ grub-core/disk/luks2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 125e8609a..199e11473 100644
+index 4b259cbdb..2ed9e5a80 100644
 --- a/grub-core/disk/luks2.c
 +++ b/grub-core/disk/luks2.c
-@@ -617,7 +617,15 @@ luks2_recover_key (grub_disk_t source,
-       grub_errno = GRUB_ERR_NONE;
-       ret = luks2_get_keyslot (&keyslot, &digest, &segment, json, json_idx);
-       if (ret)
--	goto err;
-+	{
-+	  /*
-+	   * luks2_get_keyslot can fail for a variety of reasons that do not
-+	   * neccesarily mean the next keyslot should not be tried (eg. a new
-+	   * kdf type). So always try the next slot.
-+	   */
-+	  grub_dprintf ("luks2", "Failed to get keyslot %" PRIuGRUB_UINT64_T "\n", keyslot.idx);
-+	  continue;
-+	}
-       if (grub_errno != GRUB_ERR_NONE)
- 	  grub_dprintf ("luks2", "Ignoring unhandled error %d from luks2_get_keyslot\n", grub_errno);
+@@ -328,7 +328,7 @@ luks2_read_header (grub_disk_t disk, grub_luks2_header_t *outhdr)
+   /* Look for LUKS magic sequence.  */
+   if (grub_memcmp (primary.magic, LUKS_MAGIC_1ST, sizeof (primary.magic)) ||
+       grub_be_to_cpu16 (primary.version) != 2)
+-    return GRUB_ERR_BAD_SIGNATURE;
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, "Bad primary signature");
  
+   /* Read the secondary header. */
+   ret = grub_disk_read (disk, 0, grub_be_to_cpu64 (primary.hdr_size), sizeof (secondary), &secondary);
+@@ -338,7 +338,7 @@ luks2_read_header (grub_disk_t disk, grub_luks2_header_t *outhdr)
+   /* Look for LUKS magic sequence.  */
+   if (grub_memcmp (secondary.magic, LUKS_MAGIC_2ND, sizeof (secondary.magic)) ||
+       grub_be_to_cpu16 (secondary.version) != 2)
+-    return GRUB_ERR_BAD_SIGNATURE;
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, "Bad secondary signature");
+ 
+   if (grub_be_to_cpu64 (primary.seqid) < grub_be_to_cpu64 (secondary.seqid))
+       header = &secondary;
 -- 
 2.27.0
 
