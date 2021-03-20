@@ -1,64 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lNRxT-0007od-Jb
-	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:23 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35916)
+	id 1lNRxU-0007qg-Mz
+	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35914)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNRxR-0007na-Mb
+ id 1lNRxR-0007nY-JH
  for grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:21 -0400
-Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f]:40953)
+Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e]:37697)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNRxJ-0002Kn-Rz
+ id 1lNRxN-0002Lr-87
  for grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:21 -0400
-Received: by mail-pf1-x42f.google.com with SMTP id l3so7175868pfc.7
- for <grub-devel@gnu.org>; Fri, 19 Mar 2021 20:07:13 -0700 (PDT)
+Received: by mail-pj1-x102e.google.com with SMTP id
+ x7-20020a17090a2b07b02900c0ea793940so7609372pjc.2
+ for <grub-devel@gnu.org>; Fri, 19 Mar 2021 20:07:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=JanWoGhPbSDUXEMKy5JQ0bmnolgmF+7WSKz8fp1as84=;
- b=LpaMBbK16l073fC8s0IFZqlWsC1vlN3UDpey3YNLO+14A3355onSWNl/t9p7Q8aRUI
- GCJOFoDe3U4Jy+cH7jyEdr2IfUGwrlUFaL5pmLfSWgcn8TQonTEB5xBQ0blka9ZB/qyL
- 3AvH8BijaEwBG13kdYLHzj7N666o3oxg2YawdHvLtLh+J36SHZUNQGriOcGrT3jU5PdU
- QPyDjYIyROneKN9gw/uE7frLSEJredRP3brLkiSPmA49yXD1mWUyra4V8J2hFsCGvENG
- Sz+yRgT04F8jrjYpoiAP0q1IkYYsf/vXJQfkQq95MciKeMJeuhcTo6RBK/+HrkpSrlBD
- yi4g==
+ bh=J66wmujXYuUEy6vkwMTKGCepHIjmo+pfmyQ5BlrOu+8=;
+ b=XroZEpXk5pJwfMf4uP7b5AJp31lyTQvJKZgCr4+/LjRGo2214Fl58RRaJ1UfjxIud3
+ aSrJ9ixCUmaDXvrWUD4MGeH4Qq7XpulkoCrJdthWl70tkTNdBt2Bk5LrwpQEo4HHbRFq
+ UWoM7xbCZHuBvsKQ6lTijPRnH7YIXGeaIHNGt9X3Rs/65RaA0euWfHV58Zt9MgM/DEoQ
+ 5Q4OgptSVwMpYzF7wB/9LM3bWh7Ax4+jB8dJbXSgqEFDH891C+3w1Qf6jpsYvcLAMbVM
+ cLcRSA5pqEHxWiqF+foeDKl2s6Elif4Ty2c6aRjQGD94BkMWuRITPJAs/WRIGFo6vmlr
+ RyVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=JanWoGhPbSDUXEMKy5JQ0bmnolgmF+7WSKz8fp1as84=;
- b=QfG/5MRFWtEfcsntCQJDrTQKp6qxWxShbYqAbTv0X86vWuzue89IVcSeHgYT8fs5RT
- bx1xEMzlUCTyDMk9KpwopLt4C1jFVGLATg2XQujjqXAVQNlSqa5NNvs7AcJwEwFVaDXY
- VQk1TpwMOvLEFE9t+aCzcTsVnLG56uQVF0P7HO8ieuDYWiu4QmNHnkNdc0o5IMZT6myk
- I2U4CumCfKctKtK4IhqHUXcpnlzfdBqAvtLkx5nKSGrxzv3icaW6qLS97iYAs1vTD5tn
- WegQYUASZx2T7O8TNZZNm6rei02mcGRKVaqmdmUq+hL5U03/OFrqQgUsDerxLvgOLdp9
- 1OLg==
-X-Gm-Message-State: AOAM531m3ksS0BThlL6SfbBsnW80vT7mVmucfmMRaTb6GFAfBXTpLtyk
- pEc4tSnA/IVs1YG5hs0bV/uIp/rpIbiCJQ==
-X-Google-Smtp-Source: ABdhPJwgr9lme8Eir5jPkSJn4L2LkcKxvvJBrAnyVIklbd7PH2cwA/21L6qKcj7UZabW/pRPkqepLg==
-X-Received: by 2002:a63:62c4:: with SMTP id w187mr171014pgb.173.1616209632243; 
- Fri, 19 Mar 2021 20:07:12 -0700 (PDT)
+ bh=J66wmujXYuUEy6vkwMTKGCepHIjmo+pfmyQ5BlrOu+8=;
+ b=l03mK4FBYwyUy6dWX06oAL2qJHdhDK0wLrS0V2N7zHRMGk7zPKOvLqmig2Oe2u65qG
+ doYzHsajSkLJ8XD6JUJkisUEZgFFzO4Herzf5bLGCu1zevHCl7WnK5B63i4F8bZWiI2s
+ ENe4/YXzoSRVSh6Pwmk3wNDqf5rprTaf5JJ21km5DX4lrvUdB6ccad3dnxMZ0ZHCCugo
+ VjZw89i8KtewBuDTwkfJRV6MO/V2yDk7jOKERnokug4lRO2zf8w4wUWW5263TtxhRV2O
+ rdKMdSrRyhk448KCOUEYBlNrISPeFzp/jQYa8zrVYqauRbefmQf2Ufeucl44a85wEtYc
+ 6ymQ==
+X-Gm-Message-State: AOAM532r07eWkBItO/vA+Mun4M9/bIy50+Mw4SRN9eDSuH67L2gmff9B
+ i0QnXbbIfKL5vRz5xqof338b11RvcvVbvw==
+X-Google-Smtp-Source: ABdhPJy0UvCLNo7Z8iBn5oCmjEBDJdoQ24S/JDCMAB6Cr5DnrTCtclPXpmxMOSoFRDnsQHiWbuMUWg==
+X-Received: by 2002:a17:902:c246:b029:e4:63a6:e8d2 with SMTP id
+ 6-20020a170902c246b02900e463a6e8d2mr16799375plg.51.1616209635465; 
+ Fri, 19 Mar 2021 20:07:15 -0700 (PDT)
 Received: from localhost.localdomain
  ([2605:a601:ab16:db00:2328:d973:f35b:5c6b])
- by smtp.gmail.com with ESMTPSA id a20sm7096092pfl.97.2021.03.19.20.07.09
+ by smtp.gmail.com with ESMTPSA id a20sm7096092pfl.97.2021.03.19.20.07.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 19 Mar 2021 20:07:11 -0700 (PDT)
+ Fri, 19 Mar 2021 20:07:15 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 1/4] error: Add grub_errno to printed error message
-Date: Fri, 19 Mar 2021 22:06:46 -0500
-Message-Id: <b86d4a4214a38999fa15ea812a58aa1aafb0354b.1616208843.git.development@efficientek.com>
+Subject: [PATCH 2/4] misc: Add debug log condition to log output
+Date: Fri, 19 Mar 2021 22:06:47 -0500
+Message-Id: <51679662a6c3be5ca6715fcf7b93795487b07f44.1616208843.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1616208843.git.development@efficientek.com>
 References: <cover.1616208843.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42f;
- envelope-from=development@efficientek.com; helo=mail-pf1-x42f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x102e.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,24 +81,30 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sat, 20 Mar 2021 03:07:21 -0000
 
+When debugging using the "all" condition frequently gives way too much info.
+So selecting a subset of conditions is desirable. This change makes it
+easier to identify which conditions are desired. Before this change log
+messages needed to be looked up in the source code to find the condition
+used.
+
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/kern/err.c | 2 +-
+ grub-core/kern/misc.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/kern/err.c b/grub-core/kern/err.c
-index 53c734de7..a12fda48b 100644
---- a/grub-core/kern/err.c
-+++ b/grub-core/kern/err.c
-@@ -107,7 +107,7 @@ grub_print_error (void)
+diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+index 3af336ee2..11b8592c8 100644
+--- a/grub-core/kern/misc.c
++++ b/grub-core/kern/misc.c
+@@ -182,7 +182,7 @@ grub_real_dprintf (const char *file, const int line, const char *condition,
+ 
+   if (grub_debug_enabled (condition))
      {
-       if (grub_errno != GRUB_ERR_NONE)
- 	{
--	  grub_err_printf (_("error: %s.\n"), grub_errmsg);
-+	  grub_err_printf (_("error: [%d] %s.\n"), grub_errno, grub_errmsg);
- 	  grub_err_printed_errors++;
- 	}
-     }
+-      grub_printf ("%s:%d: ", file, line);
++      grub_printf ("%s:%d:%s: ", file, line, condition);
+       va_start (args, fmt);
+       grub_vprintf (fmt, args);
+       va_end (args);
 -- 
 2.27.0
 
