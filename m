@@ -1,59 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lNPHB-00040e-HT
-	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33848)
+	id 1lNPHO-00042f-DP
+	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33860)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNPH7-0003z2-DB
- for grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:29 -0400
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d]:38642)
+ id 1lNPHD-00041B-JX
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:37 -0400
+Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d]:50896)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNPH1-0002it-VJ
- for grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:29 -0400
-Received: by mail-pj1-x102d.google.com with SMTP id
- k23-20020a17090a5917b02901043e35ad4aso7436623pji.3
- for <grub-devel@gnu.org>; Fri, 19 Mar 2021 17:15:21 -0700 (PDT)
+ id 1lNPH5-0002jg-PY
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 20:15:35 -0400
+Received: by mail-pj1-x102d.google.com with SMTP id gb6so5443716pjb.0
+ for <grub-devel@gnu.org>; Fri, 19 Mar 2021 17:15:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=7GInWK5q6jcRwe2YTx66VF7Pp74jpTcltehfG/U6Yi0=;
- b=Yn0gZ/U329g0Fk37WLAkHabcurFzS6nEjJU5tVYVz7VIrVsBo8EvYTmnwHghLg1Zhk
- JFR1e/ViklZbDmiba++nZcVtehj6pKT/KFVNWWImH8yCy2258HlAPtOsckWQOh78AgS3
- +eLc5TtpF9kApBc299Bub4rsZ75/vlxsaMxydZCuDWsQFf8kKP/ez8PQlpVXMBwBG57O
- gFC6UOwaITvGfV8cNgmHW2h6kBcTo+HHjScH/OoVM+Fxg138nHq/krYCu+37ydivhG+X
- tQ6HCTPrbWgAGmgOYq3ZnxCJLzyqBdY7HDUXEL21cxlkU3hV6RtNx3wrCRpiH7T35Xz2
- cbbg==
+ bh=AB/vSwnpv3J+2CFqCsZ6X7qqdS7DSIUvrFo++FKbpck=;
+ b=Jl2nV9hLkSG32p+mnoaNzx+/7QcUCCtZBBFk96zubCk5Jnpo7Xs8G14c6uVmh/+Y2+
+ EYlXXqfEq7eW12vWjO1tobJPWIymPz7z4KgPh6dAKb5IhCzMOcHirDHv4CBwdsZUC+c5
+ yjAGbbXyMdnjJB8jLTcOLZKi+WUOV0sWrcV0hHkZw7re0GUo9/d9aiE2EO3PUip8jLG/
+ hiaHZiYSVC1+OtOyn6yHawUVBdRGBUY3xuMKwUom4VHr1y0xuBTjw4D+WIeEJoyN/ENJ
+ K7OUOvwyuQR6HOXOy3YzFYzIVlHYhGh5eMj2uief8QYQVWmF3Il17XX7wlfKstA5HmVH
+ ZYUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=7GInWK5q6jcRwe2YTx66VF7Pp74jpTcltehfG/U6Yi0=;
- b=dDd0Y7eh2IYgwbFB/4ARRxN3VLNjt8ZBjDsW4aNHxXlFXIpOS1MLjlaqFlVfRfpn6D
- H8CVNYI7t665iJ7olrrhELfW0L5Uw5pxD+a67D2mw4m3MBUdBYk1TZ1iyAGftH5gntVc
- +4kkBzpXQ138M9gJywiOLVd7INcAKHRSxo/VE6DHuTsG+QRho1Ew3AOuzuZSthWR+33v
- zswt+XNS8D4IFRumfHYum8bu/NqHLB1YUxm3PBsKsFHyKZPD16QpG0bLEh4IvFdCRqJh
- t9aUmPhh7oTjHoMoaqGxQQTTF5/baCseFxaueU7XVJvYjCRb+QiWQI23z5U8g/QW4SHk
- rifQ==
-X-Gm-Message-State: AOAM5326RzeUHAkWs2D2XSQIecLtRZ8jR4sE0FVVTnKUxIKWk4x+Asvw
- Wn42k/BtyVhFaecrIbGqY/2Dg6YTt48UJQ==
-X-Google-Smtp-Source: ABdhPJykfnhMtbQb1njxVR4Pewn6ilZLR4JmjaCTm1OzIOOkBxNAFxWgg1DCkotXCLcrMdSvv2soPw==
-X-Received: by 2002:a17:90a:ce0d:: with SMTP id
- f13mr998114pju.85.1616199319987; 
- Fri, 19 Mar 2021 17:15:19 -0700 (PDT)
+ bh=AB/vSwnpv3J+2CFqCsZ6X7qqdS7DSIUvrFo++FKbpck=;
+ b=q0MEhg5KYEPv8IlbcBxVfeZfEYRymaPFEzNeQ+skITKh2kfGWZK3INYjity7d/38sO
+ 6+5BoX4d6/9fEEEVYH+BhE2GYSkJNVqVsEqrWqhek+E3x+8sNXY/owqb3t3kO1zw7E1d
+ gswGumekOVQPZ2e0mlcOCA21EJM52c+iPmkeexQJpOZynOT3IE6J8+lsI9couhKLHsxB
+ n0b/lRYTR4Hnfr68rj2nMpnEbXU8IL2IeUuBkL4YZZnjW9mqYHWqfvnRnLDPlsFqrrjF
+ 93nByLGI4Z1uzzFuAEbqyAvN+0c9QzZk08CUgnvWu4fCiadkw6jrgGUD9nbHx5mcsFZw
+ zFNw==
+X-Gm-Message-State: AOAM531kK/qVdksCGJOTZefHUCBYiLlBAzFn/685iVdnozgF5raWHv4t
+ 9wuzo3p3fgU6CxvK4/awkZdArG3fIrE5NA==
+X-Google-Smtp-Source: ABdhPJyGrQWP3Oua1ylN99E6MaKI6egb/hMS2wqPPjoO0+1nUpGFXy8DNWz49hfcgSBzFMgdT7mAMA==
+X-Received: by 2002:a17:90a:fd0a:: with SMTP id
+ cv10mr974699pjb.167.1616199326213; 
+ Fri, 19 Mar 2021 17:15:26 -0700 (PDT)
 Received: from localhost.localdomain
  ([2605:a601:ab16:db00:2328:d973:f35b:5c6b])
- by smtp.gmail.com with ESMTPSA id 2sm6400218pfi.116.2021.03.19.17.15.17
+ by smtp.gmail.com with ESMTPSA id 2sm6400218pfi.116.2021.03.19.17.15.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 19 Mar 2021 17:15:19 -0700 (PDT)
+ Fri, 19 Mar 2021 17:15:25 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/4] luks2: Add error message strings to crypto errors
-Date: Fri, 19 Mar 2021 19:14:49 -0500
-Message-Id: <1d11d4d2ac1e39c60b3c073ea58d178af1f435c2.1616198999.git.development@efficientek.com>
+Subject: [PATCH 4/4] luks2: Fix potential grub_free with NULL pointer
+Date: Fri, 19 Mar 2021 19:14:51 -0500
+Message-Id: <bd9831f396f60fff2a4b49a6ceda411278d600c2.1616198999.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1616198999.git.development@efficientek.com>
 References: <cover.1616198999.git.development@efficientek.com>
@@ -79,77 +78,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Mar 2021 00:15:29 -0000
+X-List-Received-Date: Sat, 20 Mar 2021 00:15:37 -0000
+
+This is not strictly necessary because grub_free does nothing if it is
+passed a NULL pointer. However, it simplifies the code and makes it a tad
+bit easier to read.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks2.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ grub-core/disk/luks2.c | 34 +++++++++-------------------------
+ 1 file changed, 9 insertions(+), 25 deletions(-)
 
 diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 199e11473..4b259cbdb 100644
+index 2ed9e5a80..0e86325c7 100644
 --- a/grub-core/disk/luks2.c
 +++ b/grub-core/disk/luks2.c
-@@ -411,7 +411,8 @@ luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
- 				 d->iterations,
- 				 candidate_digest, digestlen);
-   if (gcry_ret)
--    return grub_crypto_gcry_error (gcry_ret);
-+    return grub_error (grub_crypto_gcry_error (gcry_ret),
-+		       "grub_crypto_pbkdf2 failed with code %d", gcry_ret);
+@@ -437,25 +437,18 @@ luks2_decrypt_key (grub_uint8_t *out_key,
  
-   if (grub_memcmp (candidate_digest, digest, digestlen) != 0)
-     return grub_error (GRUB_ERR_ACCESS_DENIED, "Mismatching digests");
-@@ -463,7 +464,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+   if (!base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
+ 		     (char *)salt, &saltlen))
+-    {
+-      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot salt");
+-      goto err;
+-    }
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot salt");
+ 
+   /* Calculate the binary area key of the user supplied passphrase. */
+   switch (k->kdf.type)
+     {
+       case LUKS2_KDF_TYPE_ARGON2I:
+-	ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Argon2 not supported");
+-	goto err;
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Argon2 not supported");
+       case LUKS2_KDF_TYPE_PBKDF2:
+ 	hash = grub_crypto_lookup_md_by_name (k->kdf.u.pbkdf2.hash);
+ 	if (!hash)
+-	  {
+-	    ret = grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash",
+-			      k->kdf.u.pbkdf2.hash);
+-	    goto err;
+-	  }
++	  return grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash",
++			    k->kdf.u.pbkdf2.hash);
+ 
+ 	gcry_ret = grub_crypto_pbkdf2 (hash, (grub_uint8_t *) passphrase,
+ 				       passphraselen,
+@@ -463,11 +456,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+ 				       k->kdf.u.pbkdf2.iterations,
  				       area_key, k->area.key_size);
  	if (gcry_ret)
- 	  {
--	    ret = grub_crypto_gcry_error (gcry_ret);
-+	    ret = grub_error (grub_crypto_gcry_error (gcry_ret),
-+			      "grub_crypto_pbkdf2 failed with code %d", gcry_ret);
- 	    goto err;
- 	  }
+-	  {
+-	    ret = grub_error (grub_crypto_gcry_error (gcry_ret),
+-			      "grub_crypto_pbkdf2 failed with code %d", gcry_ret);
+-	    goto err;
+-	  }
++	  return grub_error (grub_crypto_gcry_error (gcry_ret),
++			     "grub_crypto_pbkdf2 failed with code %d", gcry_ret);
  
-@@ -484,7 +486,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+ 	break;
+     }
+@@ -485,19 +475,13 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+ 
    gcry_ret = grub_cryptodisk_setkey (crypt, area_key, k->area.key_size);
    if (gcry_ret)
-     {
--      ret = grub_crypto_gcry_error (gcry_ret);
-+      ret = grub_error (grub_crypto_gcry_error (gcry_ret),
-+		        "grub_cryptodisk_setkey failed with code %d", gcry_ret);
-       goto err;
-     }
+-    {
+-      ret = grub_error (grub_crypto_gcry_error (gcry_ret),
+-		        "grub_cryptodisk_setkey failed with code %d", gcry_ret);
+-      goto err;
+-    }
++    return grub_error (grub_crypto_gcry_error (gcry_ret),
++		       "grub_cryptodisk_setkey failed with code %d", gcry_ret);
  
-@@ -512,7 +515,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
- 				      GRUB_LUKS1_LOG_SECTOR_SIZE);
-   if (gcry_ret)
-     {
--      ret = grub_crypto_gcry_error (gcry_ret);
-+      ret = grub_error (grub_crypto_gcry_error (gcry_ret),
-+			"grub_cryptodisk_decrypt failed with code %d", gcry_ret);
-       goto err;
-     }
+  /* Read and decrypt the binary key area with the area key. */
+   split_key = grub_malloc (k->area.size);
+   if (!split_key)
+-    {
+-      ret = grub_errno;
+-      goto err;
+-    }
++    return grub_errno;
  
-@@ -529,7 +533,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
-   gcry_ret = AF_merge (hash, split_key, out_key, k->key_size, k->af.stripes);
-   if (gcry_ret)
-     {
--      ret = grub_crypto_gcry_error (gcry_ret);
-+      ret = grub_error (grub_crypto_gcry_error (gcry_ret),
-+			"AF_merge failed with code %d", gcry_ret);
-       goto err;
-     }
- 
-@@ -770,7 +775,8 @@ luks2_recover_key (grub_disk_t source,
-   gcry_ret = grub_cryptodisk_setkey (crypt, candidate_key, candidate_key_len);
-   if (gcry_ret)
-     {
--      ret = grub_crypto_gcry_error (gcry_ret);
-+      ret = grub_error (grub_crypto_gcry_error (gcry_ret),
-+			"grub_cryptodisk_setkey failed with code %d", gcry_ret);
-       goto err;
-     }
- 
+   grub_errno = GRUB_ERR_NONE;
+   ret = grub_disk_read (source, 0, k->area.offset, k->area.size, split_key);
 -- 
 2.27.0
 
