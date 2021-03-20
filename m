@@ -1,65 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lNRxW-0007uC-N0
-	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35958)
+	id 1lNRxX-0007wD-To
+	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35982)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNRxT-0007o1-40
- for grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:23 -0400
-Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434]:42532)
+ id 1lNRxV-0007sK-K4
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:25 -0400
+Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032]:46986)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lNRxR-0002Nn-9A
- for grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:22 -0400
-Received: by mail-pf1-x434.google.com with SMTP id 11so7172358pfn.9
- for <grub-devel@gnu.org>; Fri, 19 Mar 2021 20:07:20 -0700 (PDT)
+ id 1lNRxT-0002PL-P4
+ for grub-devel@gnu.org; Fri, 19 Mar 2021 23:07:25 -0400
+Received: by mail-pj1-x1032.google.com with SMTP id
+ q6-20020a17090a4306b02900c42a012202so5728960pjg.5
+ for <grub-devel@gnu.org>; Fri, 19 Mar 2021 20:07:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=2UBuY6m89gRvtiVMm/ggqRiPybWVyzHOTx78wWpkvZ4=;
- b=lYLqGlOv7ThDRgi96szHH9AlOBVoq5UjLiic5yK1nZoHRP86IC+Fpm/+6k/xnMV1qV
- eH9huX3dBGniTagJ9D0qJ+RPxptZLfngE+PdiCmxUiJB9+NVRu/rxHV98RXEdJGTjAg3
- CTY3u3U2K+1Zc7VNW4CXdkB+leumIM1/CoLTSCZW981wr7iqcjD/faTlPfRZ8z5YkjxI
- 1j6hmpC9o17Q01aDs0xUSUo4T4Y9j3TTveyaXRSoZ0WuU3V2L6mMV0W27vv7aJvp9Tj9
- TguQE/XzwQxqGH8nkE9c60zAmvREOV5tZlKN1u5ghqPuSHal3Uu2lg6cthCukMFZ+1C+
- mjYw==
+ bh=HjSxLMi4FqS/qzo0lVYtjWE9yG9xs7gBOC1lsslwOro=;
+ b=OidxOPRDXBMuPAVpxRhWWoNA8hVn/DpkvCsf/PXnRUZhNvohwtFcGpoS7pF/2llIsx
+ Rn0sMgJlP9t/OoYTDhlCBrgYTBjb5K1S+irYoi6Nfe8iqG3UPyhKJtX8hh2jdS60kyoe
+ acNbu6hYKB6KN0Yjkjk9zqRSfddWAHgGRkB6vDYzaUqtgXHcQyk2fjG09Ye/dzWKCh4Q
+ FpoLKglOzygfnok4DtcokaTguNzqavZ45g45sNojUPZ+lcdWCwam0hcXnZZ5DJaRkVPL
+ UB6dpLt5HJLq1nNjvlUiU3LMzoqRWbz+KYqsdvdKyTAxMw48F4Em2bo4MEJRDyFACbc7
+ nMYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=2UBuY6m89gRvtiVMm/ggqRiPybWVyzHOTx78wWpkvZ4=;
- b=LYj8/1yLPVMXSj7IL7wHEBA04td+YsuFNV8L9gT+K1sw+1axettwkgBHdy93lBFBk2
- gOQsKUS0egZgliw24EjeIaRQ+OlDRa27+C4ipwGRZaV6p1H6B0o4C3D/xYqT0DyoDF0X
- PaW95Z7yeHHAsoGaNGJsK3b1REjHGq1lBnKS5kWfMSCfo1Ez74kfGtFOnTnly8RJhsQ1
- nLI8HprHZT9evsECZcqf6wpF9CIV3h7e8QnCg3UGNDNTv0ycEJjdfaMI1bs3oXpC5d1V
- JTQfzBkPWG/aQsk8iBPA5rera67tW7IkGXY2jq6z6kgI9W1IUkXN3xbxUpL//k2YHmfZ
- tutw==
-X-Gm-Message-State: AOAM532ob4Cm4sX4m3Z0GCY6JzTtVX5BQ7JPe4WM7XM95/nylMsgiX8J
- y/mscuzmxrtzTA8hxtNtaXf1Al+d1ghr5w==
-X-Google-Smtp-Source: ABdhPJyLEoO9TqbRdzYO3/RqV8Z0KJsWYrf5iArEZceq5Iy3ycfsuT7lhtdsiuQ3sweEkrYu2lqGDQ==
-X-Received: by 2002:aa7:8f04:0:b029:1f7:d71b:6a51 with SMTP id
- x4-20020aa78f040000b02901f7d71b6a51mr12027600pfr.4.1616209638842; 
- Fri, 19 Mar 2021 20:07:18 -0700 (PDT)
+ bh=HjSxLMi4FqS/qzo0lVYtjWE9yG9xs7gBOC1lsslwOro=;
+ b=BgfNTuTKQGAEhaj4CuL8X89k33B6WfzQ8TJKblmGfap5q6mFSVJyCkgm/bzHS7AZ2x
+ jfgC1HBY0LkvZoTh7WvJp8BMrNrEsAZiOToFNZI+UD3hyC32F7nmoBdUDcrYuOAgNhQf
+ A23AdhuVALLudVdTvKdetR8KuozOxTLNxSi/tUIlqIEIpkDloTj8bupnrG/MRYiTcVlv
+ EH3F7spiSUF8xevPcrkHVf+yCtxtsA8DsOxxq84z2ZP3mqPUJXGgdTm/dapHD2U/1VPQ
+ eZEmQeiOb/EvHKDp3GxtgEvtGKp4WBO9UZFayzbyzhfLnplFRdPaV2OzQ3iZ2p+SsEJg
+ KfQg==
+X-Gm-Message-State: AOAM530fpx5iSNHJgvmFTmESOBFevEmNZXRWp0RLhtX37a8+mDkJ6tzh
+ 018kr2vYen+sRKpIH/59yHGfW6dMpi5ZJg==
+X-Google-Smtp-Source: ABdhPJw/ZZ0RmuRXLQtBtyVFMPs4poOUncpx18DC9gI+CDnUxrqORzVcbkuFrR4RjigBhvwndDJovQ==
+X-Received: by 2002:a17:902:d893:b029:e6:7a98:6919 with SMTP id
+ b19-20020a170902d893b02900e67a986919mr17026620plz.58.1616209642194; 
+ Fri, 19 Mar 2021 20:07:22 -0700 (PDT)
 Received: from localhost.localdomain
  ([2605:a601:ab16:db00:2328:d973:f35b:5c6b])
- by smtp.gmail.com with ESMTPSA id a20sm7096092pfl.97.2021.03.19.20.07.15
+ by smtp.gmail.com with ESMTPSA id a20sm7096092pfl.97.2021.03.19.20.07.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 19 Mar 2021 20:07:18 -0700 (PDT)
+ Fri, 19 Mar 2021 20:07:21 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 3/4] misc: Allow selective disabling of debug conditionals
-Date: Fri, 19 Mar 2021 22:06:48 -0500
-Message-Id: <6afb0bfd50583e12cfbdb147e18794234402fed4.1616208843.git.development@efficientek.com>
+Subject: [PATCH 4/4] misc: Change grub_strword to return a string like
+ grub_strstr
+Date: Fri, 19 Mar 2021 22:06:49 -0500
+Message-Id: <19653f6ac4a0d9bc87554096b0ceb12ac00eeb9f.1616208843.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1616208843.git.development@efficientek.com>
 References: <cover.1616208843.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::434;
- envelope-from=development@efficientek.com; helo=mail-pf1-x434.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x1032.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,44 +80,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Mar 2021 03:07:23 -0000
+X-List-Received-Date: Sat, 20 Mar 2021 03:07:25 -0000
 
-Sometimes you know only know which debug logging conditionals you want to
-turn off.  Now debug log messages can be excluded by specifying the
-conditional in the $debug string with a prepended dash.  So say you want
-all debug logging on except for btrfs and scripting, then set
-debug=all,-btrfs,-scripting.
+This makes grub_strword more versatile. All code as of this change using
+grub_strword uses it in a conditional or boolean operator context where its
+return value would be silently converted to a 1 or 0, so this does not
+affect current usage. A few lines in loader/xnu.c have been changed to
+enhance clarity there.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/kern/misc.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ grub-core/kern/misc.c  | 6 +++---
+ grub-core/loader/xnu.c | 7 ++++---
+ include/grub/misc.h    | 2 +-
+ 3 files changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-index 11b8592c8..73563b59b 100644
+index 73563b59b..31f169291 100644
 --- a/grub-core/kern/misc.c
 +++ b/grub-core/kern/misc.c
-@@ -168,7 +168,19 @@ grub_debug_enabled (const char * condition)
-   if (!debug)
-     return 0;
+@@ -320,7 +320,7 @@ grub_strrchr (const char *s, int c)
+   return p;
+ }
  
--  if (grub_strword (debug, "all") || grub_strword (debug, condition))
-+  if (grub_strword (debug, "all"))
-+    {
-+      if (debug[3] == '\0')
-+          return 1;
-+      const char *ptr = NULL;
-+      ptr = grub_strstr (debug, condition);
-+      if (ptr > debug && *(ptr-1) == '-'
-+	  && (*(ptr + grub_strlen (condition)) == '\0'
-+	      || grub_iswordseparator (*(ptr + grub_strlen (condition)))))
-+	return 0;
-+      return 1;
-+    }
-+  else if (grub_strword (debug, condition))
-     return 1;
+-int
++char *
+ grub_strword (const char *haystack, const char *needle)
+ {
+   const char *n_pos = needle;
+@@ -343,7 +343,7 @@ grub_strword (const char *haystack, const char *needle)
+       next word (or the end of string) and "reset" the needle.  */
+       if ( (!*haystack || grub_iswordseparator (*haystack))
+          && (!*n_pos || grub_iswordseparator (*n_pos)))
+-        return 1;
++        return (char *)(haystack - (n_pos - needle));
+       else
+         {
+           n_pos = needle;
+@@ -354,7 +354,7 @@ grub_strword (const char *haystack, const char *needle)
+         }
+     }
  
-   return 0;
+-  return 0;
++  return NULL;
+ }
+ 
+ int
+diff --git a/grub-core/loader/xnu.c b/grub-core/loader/xnu.c
+index 1c0cf6a43..ce35600d9 100644
+--- a/grub-core/loader/xnu.c
++++ b/grub-core/loader/xnu.c
+@@ -975,7 +975,8 @@ grub_xnu_check_os_bundle_required (char *plistname,
+ 
+   /* Set the return value for the case when no OSBundleRequired tag is found. */
+   if (osbundlereq)
+-    ret = grub_strword (osbundlereq, "all") || grub_strword (osbundlereq, "-");
++    ret = grub_strword (osbundlereq, "all") != 0
++      || grub_strword (osbundlereq, "-") != 0;
+   else
+     ret = 1;
+ 
+@@ -996,8 +997,8 @@ grub_xnu_check_os_bundle_required (char *plistname,
+ 	  {
+ 	    for (ptr2 = stringptr; *ptr2; ptr2++)
+ 	      *ptr2 = grub_tolower (*ptr2);
+-	    ret = grub_strword (osbundlereq, stringptr)
+-	      || grub_strword (osbundlereq, "all");
++	    ret = grub_strword (osbundlereq, stringptr) != 0
++	      || grub_strword (osbundlereq, "all") != 0;
+ 	  }
+ 	if (stringptr && binnamekeyfound && binname && depth == 4)
+ 	  {
+diff --git a/include/grub/misc.h b/include/grub/misc.h
+index 7d2b55196..c2cbc8f5d 100644
+--- a/include/grub/misc.h
++++ b/include/grub/misc.h
+@@ -85,7 +85,7 @@ int EXPORT_FUNC(grub_strncmp) (const char *s1, const char *s2, grub_size_t n);
+ 
+ char *EXPORT_FUNC(grub_strchr) (const char *s, int c);
+ char *EXPORT_FUNC(grub_strrchr) (const char *s, int c);
+-int EXPORT_FUNC(grub_strword) (const char *s, const char *w);
++char *EXPORT_FUNC(grub_strword) (const char *s, const char *w);
+ 
+ /* Copied from gnulib.
+    Written by Bruno Haible <bruno@clisp.org>, 2005. */
 -- 
 2.27.0
 
