@@ -1,65 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lO4LZ-0002vH-Q6
-	for mharc-grub-devel@gnu.org; Sun, 21 Mar 2021 16:06:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34482)
+	id 1lO4ao-000693-Jy
+	for mharc-grub-devel@gnu.org; Sun, 21 Mar 2021 16:22:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36350)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lO4LX-0002p3-03
- for grub-devel@gnu.org; Sun, 21 Mar 2021 16:06:47 -0400
-Received: from mail-qv1-xf2d.google.com ([2607:f8b0:4864:20::f2d]:36520)
+ id 1lO4an-00068u-If
+ for grub-devel@gnu.org; Sun, 21 Mar 2021 16:22:33 -0400
+Received: from mail-qk1-x72a.google.com ([2607:f8b0:4864:20::72a]:42767)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lO4LM-0002SW-PB
- for grub-devel@gnu.org; Sun, 21 Mar 2021 16:06:46 -0400
-Received: by mail-qv1-xf2d.google.com with SMTP id x16so7722431qvk.3
- for <grub-devel@gnu.org>; Sun, 21 Mar 2021 13:06:36 -0700 (PDT)
+ id 1lO4al-0000xP-C3
+ for grub-devel@gnu.org; Sun, 21 Mar 2021 16:22:33 -0400
+Received: by mail-qk1-x72a.google.com with SMTP id y5so7057437qkl.9
+ for <grub-devel@gnu.org>; Sun, 21 Mar 2021 13:22:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=taCQcZYos3u8ix70y/QDSB46+i4188wO3AIEXaYDQ8U=;
- b=0y3TD+CLlslPwZzmSAgeYVV0mJTzkZuJaJiSbF7TnJ9czNLh0V9A9UEeSSWgx5qZrU
- fLdIxbnkcUgTsXUVeVveFHwW3SO7oVGlzMACEIwZXEYzSSAIARIirYiwE/zjFLRFn4Wh
- KIqLoyDFwN+eIdUDpmlpCW+X2OOHjhQfU9ML25RpNDJtmQFC4uW51A8eGs9YEAAEq1Bh
- v5wNA0A/+FjIqCIRGrsZzTCHTYrBZZ/I+0jOnXDNskIO2qWI3QCyKyquNvYIkNZu6JY9
- QYYCMKOu7pOAzEE6uP5wTeEdk0LdnaFp0mntz9BHsbQKx4xFsEz5+BKYkIi0YqdcskvR
- iZJQ==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=ETY+CGOqfLrotlOMsslLc2DbGjkDpu3DxfToyx1l9EM=;
+ b=EDbL75X7VFunpvaZqLmZEfsCLVKyktUjTA5DLDjakhCFkJoLIG20j9h4plqCCg1Kii
+ FbEncBuUFVkKqAr/ah0NWMGH2TcHZUZKx1qjw+RM5NoRpQGqvWV4CVi5VhPxoO+jEd56
+ 4k9CzYfxQd+3BfSQdq3npaV8edvMOos1O+hcYeBBeixIwCscAka0XSdAt3ZqxYDOFsiT
+ LhUXtQWTC5Z2xco0ROxuOtmNKaSQ5DX2RuqJp+nmUPtDFRlwphsaKeU/StnGtbdSTTST
+ C3KPz37Sdj1bM5OsM4h6pKJeHwbQ6OsR9HSev+wI56Q7tQNkXoYvQxVzTkhzloAUl1Fx
+ DZlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=taCQcZYos3u8ix70y/QDSB46+i4188wO3AIEXaYDQ8U=;
- b=do9LN0bwKjW6w98m1cXLdtEgz+jZL9PCxjZqxhDXRX0v1defIRS93ZIf2FGvF+HBZa
- 2VVLmxZV66xwbz6JYzyU8W+4yIvgavw4WFZyhVCCernIUY9kekvf/mbTyQATDXqI9oyd
- KeEI1p/O9gidbJUjoJ3BEFR9Uo0k0eh6nVchwguykqTagFbkILzD8pmKNcHn1KEN7CRA
- 4pG7lJ1wINdo2Z1N/mSlePm/x6Ru60Ar+/4gKqXMEhiSNHG74694yztTl8hyOOnOci5Q
- AhqLWRX9Q0o2dMCy65qgnpbj+d9ImSW8VS5MbHAzLW4kpWNPBPsXjUdBPgleBGvREU0I
- KrkQ==
-X-Gm-Message-State: AOAM530AKKOU/1qBYmHLM2dv8+/djBQGeKmK5jruzqf9oSH4bAp5ZIId
- VLHA7O1POlXqkYB6gWmodmVEEaBj8tR2jw==
-X-Google-Smtp-Source: ABdhPJysxRFgenEDHG8nRQU2PCqYIR1VHNacAs90t9sBw2ekeRo/Qaoqzjk7ljbO2oBnLx7iNrBf+g==
-X-Received: by 2002:a0c:e148:: with SMTP id c8mr18485102qvl.56.1616357195307; 
- Sun, 21 Mar 2021 13:06:35 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=ETY+CGOqfLrotlOMsslLc2DbGjkDpu3DxfToyx1l9EM=;
+ b=l5w9bMeLF7ZEXBuG1voF9T3KXFSbbTQp2haoB+IBLFqRNub/c5+iXg3jvGQmr2gISU
+ QZYK5eQucvpYXWYO2x2arlHsxYTRjOyrssTbjvQYONQsng96sXGMbMrZ91g8wrrVLJ67
+ fNzSAO3cK7pma1tHBBJHakdIaeb1WAo9V1GsVg+Qly5R5zvgpzapWPjngOUEiDN5Gi4C
+ ismJZ0e6GE4MQZy7SiMZxzRzudcB8nz1tOxp/IAzxF0TbyNvr88njC8nI0rNqDMed/hL
+ JExBQkV7sQ13nPYvq/pIaz6hpnKvdNdI7l5spUhCfMe1Cw3dbiGxFy00G56TqTcqu2nO
+ VaBw==
+X-Gm-Message-State: AOAM531M0c8315kTNQ7wA+NxP2H+h0ExiS5MnpDvejsW8Qdb7XvvEcm2
+ eKQHCiPYGCKtzLBVxJVFkgUTkmkA0lmyNA==
+X-Google-Smtp-Source: ABdhPJynCO3lJkGW+zhVuqHjGnWTEfssrBSb5Ap8RM9MA+bW1EjQSyVctZxkU21DC5iNn+H93eI6HQ==
+X-Received: by 2002:a37:a0ca:: with SMTP id j193mr8207350qke.242.1616358149739; 
+ Sun, 21 Mar 2021 13:22:29 -0700 (PDT)
 Received: from localhost.localdomain
  ([2605:a601:ab16:db00:23af:6780:efd4:8e25])
- by smtp.gmail.com with ESMTPSA id q15sm7643284qtx.47.2021.03.21.13.06.34
+ by smtp.gmail.com with ESMTPSA id j15sm7677577qtr.34.2021.03.21.13.22.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 21 Mar 2021 13:06:34 -0700 (PDT)
+ Sun, 21 Mar 2021 13:22:29 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 2/2] cryptodisk: Allows UUIDs to be compared in a
- dash-insensitive manner
-Date: Sun, 21 Mar 2021 15:06:22 -0500
-Message-Id: <cf656dc9d18f687feffb2c3c55136d9915353f1f.1616356604.git.development@efficientek.com>
+Subject: [PATCH] command: Add silent mode to read command to suppress input
+ echo
+Date: Sun, 21 Mar 2021 15:22:19 -0500
+Message-Id: <20210321202219.1947765-1-development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1616356604.git.development@efficientek.com>
-References: <cover.1616356604.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2d;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72a;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,200 +76,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Mar 2021 20:06:47 -0000
+X-List-Received-Date: Sun, 21 Mar 2021 20:22:33 -0000
 
-A user can now specify UUID strings with dashes, instead of having to remove
-dashes. This is backwards-compatability preserving and also fixes a source
-of user confusion over the inconsistency with how UUIDs are specified
-between file system UUIDs and cryptomount UUIDs. Since cryptsetup, the
-reference implementation for LUKS, displays and generates UUIDs with dashes
-there has been additional confusion when using the UUID strings from
-cryptsetup as exact input into GRUB does not find the expected cryptodisk.
+This conforms to the behavior of the -s option of the bash read command.
 
-A new function grub_uuidcasecmp is added that is general enough to be used
-other places where UUIDs are being compared.
+docs/grub: Document the -s option for the read command.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/cryptodisk.c |  4 ++--
- grub-core/disk/geli.c       |  2 +-
- grub-core/disk/luks.c       | 21 ++++-----------------
- grub-core/disk/luks2.c      | 13 +++----------
- include/grub/misc.h         | 27 +++++++++++++++++++++++++++
- 5 files changed, 37 insertions(+), 30 deletions(-)
+ docs/grub.texi            |  5 +++--
+ grub-core/commands/read.c | 29 +++++++++++++++++++----------
+ 2 files changed, 22 insertions(+), 12 deletions(-)
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 90f82b2d3..f1a30d80c 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -678,7 +678,7 @@ grub_cryptodisk_open (const char *name, grub_disk_t disk)
-   if (grub_memcmp (name, "cryptouuid/", sizeof ("cryptouuid/") - 1) == 0)
-     {
-       for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
--	if (grub_strcasecmp (name + sizeof ("cryptouuid/") - 1, dev->uuid) == 0)
-+	if (grub_uuidcasecmp (name + sizeof ("cryptouuid/") - 1, dev->uuid, sizeof (dev->uuid)) == 0)
- 	  break;
-     }
-   else
-@@ -908,7 +908,7 @@ grub_cryptodisk_get_by_uuid (const char *uuid)
- {
-   grub_cryptodisk_t dev;
-   for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
--    if (grub_strcasecmp (dev->uuid, uuid) == 0)
-+    if (grub_uuidcasecmp (dev->uuid, uuid, sizeof (dev->uuid)) == 0)
-       return dev;
-   return NULL;
- }
-diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-index 2f34a35e6..f7fac73df 100644
---- a/grub-core/disk/geli.c
-+++ b/grub-core/disk/geli.c
-@@ -304,7 +304,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-       return NULL;
-     }
+diff --git a/docs/grub.texi b/docs/grub.texi
+index eeb3118eb..5f5b67e3b 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4924,10 +4924,11 @@ and the system will reboot.
+ @node read
+ @subsection read
  
--  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-+  if (check_uuid && grub_uuidcasecmp (check_uuid, uuid, sizeof (uuid)) != 0)
-     {
-       grub_dprintf ("geli", "%s != %s\n", uuid, check_uuid);
-       return NULL;
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 9a7323920..eed0345b4 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -69,10 +69,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
- 		   int check_boot)
- {
-   grub_cryptodisk_t newdev;
--  const char *iptr;
-   struct grub_luks_phdr header;
--  char *optr;
--  char uuid[sizeof (header.uuid) + 1];
-   char ciphername[sizeof (header.cipherName) + 1];
-   char ciphermode[sizeof (header.cipherMode) + 1];
-   char hashspec[sizeof (header.hashSpec) + 1];
-@@ -98,19 +95,9 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-       || grub_be_to_cpu16 (header.version) != 1)
-     return NULL;
+-@deffn Command read [var]
++@deffn Command read [-s] [var]
+ Read a line of input from the user.  If an environment variable @var{var} is
+ given, set that environment variable to the line of input that was read,
+-with no terminating newline.
++with no terminating newline.  If the parameter @option{-s} is used, enable
++silent mode where input is not printed to the terminal.
+ @end deffn
  
--  grub_memset (uuid, 0, sizeof (uuid));
--  optr = uuid;
--  for (iptr = header.uuid; iptr < &header.uuid[ARRAY_SIZE (header.uuid)];
--       iptr++)
-+  if (check_uuid && grub_uuidcasecmp (check_uuid, header.uuid, sizeof (header.uuid)) != 0)
-     {
--      if (*iptr != '-')
--	*optr++ = *iptr;
--    }
--  *optr = 0;
--
--  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
--    {
--      grub_dprintf ("luks", "%s != %s\n", uuid, check_uuid);
-+      grub_dprintf ("luks", "%s != %s\n", header.uuid, check_uuid);
-       return NULL;
-     }
  
-@@ -129,7 +116,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-   newdev->source_disk = NULL;
-   newdev->log_sector_size = GRUB_LUKS1_LOG_SECTOR_SIZE;
-   newdev->total_sectors = grub_disk_native_sectors (disk) - newdev->offset_sectors;
--  grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
-+  grub_memcpy (newdev->uuid, header.uuid, sizeof (header.uuid));
-   newdev->modname = "luks";
- 
-   /* Configure the hash used for the AF splitter and HMAC.  */
-@@ -149,7 +136,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-       return NULL;
-     }
- 
--  COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= sizeof (uuid));
-+  COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= sizeof (header.uuid));
-   return newdev;
- }
- 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index a7e614470..e723977ee 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -355,8 +355,6 @@ luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
- {
-   grub_cryptodisk_t cryptodisk;
-   grub_luks2_header_t header;
--  char uuid[sizeof (header.uuid) + 1];
--  grub_size_t i, j;
- 
-   if (check_boot)
-     return NULL;
-@@ -367,20 +365,15 @@ luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
-       return NULL;
-     }
- 
--  for (i = 0, j = 0; i < sizeof (header.uuid); i++)
--    if (header.uuid[i] != '-')
--      uuid[j++] = header.uuid[i];
--  uuid[j] = '\0';
--
--  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-+  if (check_uuid && grub_uuidcasecmp (check_uuid, header.uuid, sizeof (header.uuid)) != 0)
-     return NULL;
- 
-   cryptodisk = grub_zalloc (sizeof (*cryptodisk));
-   if (!cryptodisk)
-     return NULL;
- 
--  COMPILE_TIME_ASSERT (sizeof (cryptodisk->uuid) >= sizeof (uuid));
--  grub_memcpy (cryptodisk->uuid, uuid, sizeof (uuid));
-+  COMPILE_TIME_ASSERT (sizeof (cryptodisk->uuid) >= sizeof (header.uuid));
-+  grub_memcpy (cryptodisk->uuid, header.uuid, sizeof (header.uuid));
- 
-   cryptodisk->modname = "luks2";
-   return cryptodisk;
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index 7d2b55196..f0141a6cf 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -27,6 +27,8 @@
+diff --git a/grub-core/commands/read.c b/grub-core/commands/read.c
+index fe3e88b15..0fba58996 100644
+--- a/grub-core/commands/read.c
++++ b/grub-core/commands/read.c
+@@ -23,13 +23,19 @@
+ #include <grub/env.h>
+ #include <grub/term.h>
+ #include <grub/types.h>
+-#include <grub/command.h>
++#include <grub/extcmd.h>
  #include <grub/i18n.h>
- #include <grub/compiler.h>
  
-+#define GRUB_MAX_UUID_LENGTH 71
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
++static const struct grub_arg_option options[] =
++  {
++    {"silent", 's', 0, N_("Do not echo input"), 0, 0},
++    {0, 0, 0, 0, 0, 0}
++  };
 +
- #define ALIGN_UP(addr, align) \
- 	(((addr) + (typeof (addr)) (align) - 1) & ~((typeof (addr)) (align) - 1))
- #define ALIGN_UP_OVERHEAD(addr, align) ((-(addr)) & ((typeof (addr)) (align) - 1))
-@@ -243,6 +245,31 @@ grub_strncasecmp (const char *s1, const char *s2, grub_size_t n)
-     - (int) grub_tolower ((grub_uint8_t) *s2);
+ static char *
+-grub_getline (void)
++grub_getline (int silent)
+ {
+   int i;
+   char *line;
+@@ -48,7 +54,7 @@ grub_getline (void)
+ 	break;
+ 
+       line[i] = c;
+-      if (grub_isprint (c))
++      if (!silent && grub_isprint (c))
+ 	grub_printf ("%c", c);
+       i++;
+       tmp = grub_realloc (line, 1 + i + sizeof('\0'));
+@@ -65,9 +71,12 @@ grub_getline (void)
  }
  
-+/*
-+ * Do a case insensitive compare of two UUID strings by first stripping out
-+ * all dashes from both UUID arguments and then doing a regular
-+ * grub_strncasecmp.
-+ */
-+static inline int
-+grub_uuidcasecmp (const char *uuid1, const char *uuid2, grub_size_t n)
-+{
-+  char *ptr;
-+  char ruuid1[GRUB_MAX_UUID_LENGTH + 1];
-+  char ruuid2[GRUB_MAX_UUID_LENGTH + 1];
+ static grub_err_t
+-grub_cmd_read (grub_command_t cmd __attribute__ ((unused)), int argc, char **args)
++grub_cmd_read (grub_extcmd_context_t ctxt, int argc, char **args)
+ {
+-  char *line = grub_getline ();
 +
-+  for (ptr = ruuid1; *uuid1; uuid1++)
-+    if (*uuid1 != '-')
-+      *(ptr++) = *uuid1;
-+  *ptr = '\0';
++  struct grub_arg_list *state = ctxt->state;
 +
-+  for (ptr = ruuid2; *uuid2; uuid2++)
-+    if (*uuid2 != '-')
-+      *(ptr++) = *uuid2;
-+  *ptr = '\0';
-+
-+  return grub_strncasecmp (ruuid1, ruuid2, n);
-+}
-+
- /*
-  * Note that these differ from the C standard's definitions of strtol,
-  * strtoul(), and strtoull() by the addition of two const qualifiers on the end
++  char *line = grub_getline (state[0].set);
+   if (! line)
+     return grub_errno;
+   if (argc > 0)
+@@ -77,16 +86,16 @@ grub_cmd_read (grub_command_t cmd __attribute__ ((unused)), int argc, char **arg
+   return 0;
+ }
+ 
+-static grub_command_t cmd;
++static grub_extcmd_t cmd;
+ 
+ GRUB_MOD_INIT(read)
+ {
+-  cmd = grub_register_command ("read", grub_cmd_read,
+-			       N_("[ENVVAR]"),
+-			       N_("Set variable with user input."));
++  cmd = grub_register_extcmd ("read", grub_cmd_read, 0,
++			       N_("[-s] [ENVVAR]"),
++			       N_("Set variable with user input."), options);
+ }
+ 
+ GRUB_MOD_FINI(read)
+ {
+-  grub_unregister_command (cmd);
++  grub_unregister_extcmd (cmd);
+ }
 -- 
 2.27.0
 
