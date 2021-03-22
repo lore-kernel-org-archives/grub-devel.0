@@ -1,51 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOMrh-0006Cx-W1
-	for mharc-grub-devel@gnu.org; Mon, 22 Mar 2021 11:53:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41122)
+	id 1lOMym-0005bU-Cd
+	for mharc-grub-devel@gnu.org; Mon, 22 Mar 2021 12:00:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43606)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOMrf-00069t-8s
- for grub-devel@gnu.org; Mon, 22 Mar 2021 11:53:11 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:36951)
+ id 1lOMyf-0005X6-5b
+ for grub-devel@gnu.org; Mon, 22 Mar 2021 12:00:27 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:36994)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOMrb-0003CR-E1
- for grub-devel@gnu.org; Mon, 22 Mar 2021 11:53:10 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42294 "EHLO
+ id 1lOMyc-0007Yh-M8
+ for grub-devel@gnu.org; Mon, 22 Mar 2021 12:00:24 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42302 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2093886AbhCVPuZ (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 22 Mar 2021 16:50:25 +0100
+ id S2097534AbhCVQAR (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 22 Mar 2021 17:00:17 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 22 Mar 2021 16:50:22 +0100
+Date: Mon, 22 Mar 2021 17:00:15 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- Darren Kenny <darren.kenny@oracle.com>, 93sam@debian.org,
- alexander.burmashev@oracle.com, chrco@microsoft.com,
- chris.coulson@canonical.com, cjwatson@debian.org,
- corsac@debian.org, cperry@redhat.com, dja@axtens.net,
- eric.snowberg@oracle.com, ilya.okomin@oracle.com,
- ivansprundel@ioactive.com, jan.setjeeilers@oracle.com,
- jaredz@redhat.com, javierm@redhat.com, jerecox@microsoft.com,
- john.haxby@oracle.com, joseph.tartaro@ioactive.com,
- julian.klode@canonical.com, kanth.ghatraju@oracle.com,
- km@mkukri.xyz, konrad.wilk@oracle.com, mario.limonciello@dell.com,
- mbenatto@redhat.com, mjg59@google.com, noamr@ssd-disclosure.com,
- nyanko@10x.moe, pfsmorigo@canonical.com, phcoder@gmail.com,
- pjones@redhat.com, rhughes@redhat.com, sajacobu@microsoft.com,
- teddy.reed@gmail.com, tf@miray.de, u.bauer@miray.de,
- xnox@ubuntu.com, grub-devel@gnu.org
-Subject: Re: [SECURITY PATCH 000/117] Multiple GRUB2 vulnerabilities -
- 2021/03/02 round
-Message-ID: <20210322155022.3jfnwf7rwzrc2tam@tomti.i.net-space.pl>
-References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
- <248a100b-d4ff-ec0e-e1a8-29adfb1b5820@molgen.mpg.de>
+To: Vincent =?iso-8859-1?Q?Stehl=E9?= <vincent.stehle@laposte.net>
+Cc: grub-devel@gnu.org, Grant Likely <grant.likely@arm.com>,
+ Peter Jones <pjones@redhat.com>, Leif Lindholm <leif@nuviainc.com>
+Subject: Re: [PATCH] arm/efi: fix ram base detection
+Message-ID: <20210322160015.sfpzc52twysubybe@tomti.i.net-space.pl>
+References: <20210312165455.22346-1-vincent.stehle@laposte.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <248a100b-d4ff-ec0e-e1a8-29adfb1b5820@molgen.mpg.de>
+In-Reply-To: <20210312165455.22346-1-vincent.stehle@laposte.net>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -66,29 +50,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Mar 2021 15:53:11 -0000
+X-List-Received-Date: Mon, 22 Mar 2021 16:00:27 -0000
 
-On Thu, Mar 18, 2021 at 09:58:23AM +0100, Paul Menzel wrote:
-> Dear Darren, dear Darren,
+On Fri, Mar 12, 2021 at 05:54:55PM +0100, Vincent Stehlé via Grub-devel wrote:
+> On 32b Arm platforms, grub allocates memory for the initrd in the first
+> 512MB of DRAM. To do so, the grub_efi_get_ram_base() function will be
+> called to compute the DRAM base. Currently this function returns the lowest
+> start address of all memory regions with attribute write-back.
 >
-> Am 02.03.21 um 19:00 schrieb Daniel Kiper:
+> However, if for example a small memory region with type reserved and
+> attribute write-back is present at the bottom of the memory map, it will be
+> chosen as DRAM base and initrd memory allocation will fail with:
 >
-> Thank you very much for finding and fixing all these issues, and
-> coordinating the publication.
+>   error: out of memory.
 >
-> [â€¦]
+>   Press any key to continue...
 >
-> >   .../lib/gnulib-patches/fix-null-state-deref.patch  |  12 +
-> >   .../gnulib-patches/fix-regcomp-uninit-token.patch  |  15 +
-> >   .../gnulib-patches/fix-regexec-null-deref.patch    |  12 +
-> >   .../lib/gnulib-patches/fix-uninit-structure.patch  |  11 +
-> >   .../lib/gnulib-patches/fix-unused-value.patch      |  14 +
-> Just a small question, if all these fixes were sent and applied upstream.
+> This is indeed the case with qemu arm machine virt when the secure world is
+> enabled and TF-A and OP-TEE are used. The secure world firmware will
+> reserve secure memory, resulting in the following EFI memory map:
+>
+>   Type      Physical start  - end             #Pages        Size Attributes
+>   reserved  000000000e100000-000000000effffff 00000f00     15MiB WB
+>   conv-mem  0000000040000000-0000000047ef9fff 00007efa 130024KiB WB
+>   ACPI-rec  0000000047efa000-0000000047f05fff 0000000c     48KiB WB
+>   conv-mem  0000000047f06000-000000006d4f9fff 000255f4 612304KiB WB
+>   ldr-data  000000006d4fa000-000000006d4fafff 00000001      4KiB WB
+>  ...
+>
+> In this case, the DRAM base is computed as 0xe100000, while it should be
+> 0x40000000 instead.
+>
+> Fix this issue by considering only conventional memory with attribute
+> write-back for DRAM base computation.
+>
+> This is similar to what is done by Peter Jones in commit 3c1a5d940be5
+> ("arm/arm64 loader: Better memory allocation and error messages.") in
+> Fedora's grub[1]. This patch reduces the modifications to a minimum.
+>
+> [1]: https://github.com/rhboot/grub2.git
+>
+> Fixes: bad144c60f66 ("efi: Add grub_efi_get_ram_base() function for arm64")
+> Suggested-by: Grant Likely <grant.likely@arm.com>
+> Signed-off-by: Vincent Stehlé <vincent.stehle@laposte.net>
+> Cc: Peter Jones <pjones@redhat.com>
+> Cc: Leif Lindholm <leif.lindholm@linaro.org>
 
-I am going to send all of these fixes upstream and bump the gnulib
-version when they are applied or the issues are fixed in the other way.
-Though after release. However, if you want to do it earlier go ahead.
-Just keep me in the loop...
+s/leif.lindholm@linaro.org/leif@nuviainc.com/
 
-Daniel
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+> ---
+>  grub-core/kern/efi/mm.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> index 0cdb063bb..abf8772bc 100644
+> --- a/grub-core/kern/efi/mm.c
+> +++ b/grub-core/kern/efi/mm.c
+> @@ -677,7 +677,8 @@ grub_efi_get_ram_base(grub_addr_t *base_addr)
+>    for (desc = memory_map, *base_addr = GRUB_EFI_MAX_USABLE_ADDRESS;
+>         (grub_addr_t) desc < ((grub_addr_t) memory_map + memory_map_size);
+>         desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
+> -    if (desc->attribute & GRUB_EFI_MEMORY_WB)
+> +    if (desc->type == GRUB_EFI_CONVENTIONAL_MEMORY &&
+> +        desc->attribute & GRUB_EFI_MEMORY_WB)
+>        *base_addr = grub_min (*base_addr, desc->physical_start);
+>
+>    grub_free(memory_map);
+> --
+> 2.30.0
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
