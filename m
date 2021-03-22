@@ -1,35 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOMa5-0004kb-0M
-	for mharc-grub-devel@gnu.org; Mon, 22 Mar 2021 11:35:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35738)
+	id 1lOMrh-0006Cx-W1
+	for mharc-grub-devel@gnu.org; Mon, 22 Mar 2021 11:53:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41122)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOMa3-0004kC-EI
- for grub-devel@gnu.org; Mon, 22 Mar 2021 11:34:59 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:36920)
+ id 1lOMrf-00069t-8s
+ for grub-devel@gnu.org; Mon, 22 Mar 2021 11:53:11 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:36951)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOMa1-00014s-H6
- for grub-devel@gnu.org; Mon, 22 Mar 2021 11:34:59 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42270 "EHLO
+ id 1lOMrb-0003CR-E1
+ for grub-devel@gnu.org; Mon, 22 Mar 2021 11:53:10 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42294 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2093886AbhCVPUI (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 22 Mar 2021 16:20:08 +0100
+ id S2093886AbhCVPuZ (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 22 Mar 2021 16:50:25 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 22 Mar 2021 16:20:00 +0100
+Date: Mon, 22 Mar 2021 16:50:22 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: mchang@suse.com
-Cc: grub-devel@gnu.org, Colin Watson <cjwatson@debian.org>,
- Marco A Benatto <mbenatto@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: Re: [PATCH v2] i386-pc: build verifiers API as module
-Message-ID: <20210322152000.ebheegnkkhpqa4d3@tomti.i.net-space.pl>
-References: <20210318113026.24963-1-mchang@suse.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ Darren Kenny <darren.kenny@oracle.com>, 93sam@debian.org,
+ alexander.burmashev@oracle.com, chrco@microsoft.com,
+ chris.coulson@canonical.com, cjwatson@debian.org,
+ corsac@debian.org, cperry@redhat.com, dja@axtens.net,
+ eric.snowberg@oracle.com, ilya.okomin@oracle.com,
+ ivansprundel@ioactive.com, jan.setjeeilers@oracle.com,
+ jaredz@redhat.com, javierm@redhat.com, jerecox@microsoft.com,
+ john.haxby@oracle.com, joseph.tartaro@ioactive.com,
+ julian.klode@canonical.com, kanth.ghatraju@oracle.com,
+ km@mkukri.xyz, konrad.wilk@oracle.com, mario.limonciello@dell.com,
+ mbenatto@redhat.com, mjg59@google.com, noamr@ssd-disclosure.com,
+ nyanko@10x.moe, pfsmorigo@canonical.com, phcoder@gmail.com,
+ pjones@redhat.com, rhughes@redhat.com, sajacobu@microsoft.com,
+ teddy.reed@gmail.com, tf@miray.de, u.bauer@miray.de,
+ xnox@ubuntu.com, grub-devel@gnu.org
+Subject: Re: [SECURITY PATCH 000/117] Multiple GRUB2 vulnerabilities -
+ 2021/03/02 round
+Message-ID: <20210322155022.3jfnwf7rwzrc2tam@tomti.i.net-space.pl>
+References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
+ <248a100b-d4ff-ec0e-e1a8-29adfb1b5820@molgen.mpg.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20210318113026.24963-1-mchang@suse.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <248a100b-d4ff-ec0e-e1a8-29adfb1b5820@molgen.mpg.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,41 +66,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Mar 2021 15:34:59 -0000
+X-List-Received-Date: Mon, 22 Mar 2021 15:53:11 -0000
 
-On Thu, Mar 18, 2021 at 07:30:26PM +0800, Michael Chang via Grub-devel wrote:
-> Given no core functions on i386-pc would require verifiers to work and
-> the only consumer of the verifier API is the pgp module, it looks good
-> to me that we can move the verifiers out of the kernel image and let
-> moddep.lst to auto-load it when pgp is loaded on i386-pc platform.
+On Thu, Mar 18, 2021 at 09:58:23AM +0100, Paul Menzel wrote:
+> Dear Darren, dear Darren,
 >
-> This helps to reduce the size of core image and thus can relax the
-> tension of exploding on some i386-pc system with very short MBR gap
-> size. See also a very comprehensive summary from Colin [1] about the
-> details.
+> Am 02.03.21 um 19:00 schrieb Daniel Kiper:
 >
-> [1] https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00240.html
+> Thank you very much for finding and fixing all these issues, and
+> coordinating the publication.
 >
-> V2:
-> Drop COND_NOT_i386_pc and use !COND_i386_pc.
-> Add comment in kern/verifiers.c to help understanding what's going on
-> without digging into the commit history.
+> […]
 >
-> Reported-by: Colin Watson <cjwatson@debian.org>
-> Reviewed-by: Colin Watson <cjwatson@debian.org>
-> Signed-off-by: Michael Chang <mchang@suse.com>
+> >   .../lib/gnulib-patches/fix-null-state-deref.patch  |  12 +
+> >   .../gnulib-patches/fix-regcomp-uninit-token.patch  |  15 +
+> >   .../gnulib-patches/fix-regexec-null-deref.patch    |  12 +
+> >   .../lib/gnulib-patches/fix-uninit-structure.patch  |  11 +
+> >   .../lib/gnulib-patches/fix-unused-value.patch      |  14 +
+> Just a small question, if all these fixes were sent and applied upstream.
 
-NAK for this patch and others "fixing" small MBR gaps. I am not going to
-deal with this kind of issues any longer because a few folks in the
-world cannot/do not want/... reinstall their systems. Sorry guys.
-
-Additionally, the commit 5fd18f77e (mbr: Warn if MBR gap is small and
-user uses advanced modules) and 505d92f5e (mbr: Document new limitations
-on MBR gap support) are pretty clear we do not support advanced configs
-with small MBR gaps any longer.
+I am going to send all of these fixes upstream and bump the gnulib
+version when they are applied or the issues are fixed in the other way.
+Though after release. However, if you want to do it earlier go ahead.
+Just keep me in the loop...
 
 Daniel
-
-PS FYI, I am not sure anybody cares but I think patch is not fully correct
-   because lockdown part of kernel calls into verifiers module on i386-pc.
 
