@@ -1,59 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOF6K-0001FR-GU
-	for mharc-grub-devel@gnu.org; Mon, 22 Mar 2021 03:35:48 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36998)
+	id 1lOMWn-00046y-BB
+	for mharc-grub-devel@gnu.org; Mon, 22 Mar 2021 11:31:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34624)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thomas.frauendorfer@gmail.com>)
- id 1lOF6J-0001EN-8f
- for grub-devel@gnu.org; Mon, 22 Mar 2021 03:35:47 -0400
-Received: from mail-lf1-x12f.google.com ([2a00:1450:4864:20::12f]:46707)
+ (Exim 4.90_1) (envelope-from <rosen644835@gmail.com>)
+ id 1lOMWm-00046r-3S
+ for grub-devel@gnu.org; Mon, 22 Mar 2021 11:31:36 -0400
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c]:43937)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <thomas.frauendorfer@gmail.com>)
- id 1lOF6H-0006u6-N1
- for grub-devel@gnu.org; Mon, 22 Mar 2021 03:35:47 -0400
-Received: by mail-lf1-x12f.google.com with SMTP id w37so19650074lfu.13
- for <grub-devel@gnu.org>; Mon, 22 Mar 2021 00:35:44 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <rosen644835@gmail.com>)
+ id 1lOMWh-0007Xj-OA
+ for grub-devel@gnu.org; Mon, 22 Mar 2021 11:31:35 -0400
+Received: by mail-wr1-x42c.google.com with SMTP id e9so17590788wrw.10
+ for <grub-devel@gnu.org>; Mon, 22 Mar 2021 08:31:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=mOplGFv6Nr9lO+WZVtlUdDYRmEXc2K7Pnzqs6qBNGk8=;
- b=ke1+q8RLW5+ePNHaywLkx0ULLRSqDhVVXCIHUU4HWd6jBxeBc8znPucsvc0/L5c7dF
- 7jqSK6qswLf3O+ENAJOksdPJ0NIkO3fzml8/6kil0VJhFV0QJlzwpujL3kviJsU6ks5q
- j2ATtvinHhPhjZ3/awMElL1S9GVPH8qLU+Yh2CqACSBRPs+X9YkRHXfiv01CjSqZhvmg
- qzhLbw1mkuFgDMFUp8xmZYmFy+WPko7H3CbAZiUMGSv6YIYZuZu5FI/6JjGpLmZXwaZh
- posCd/I7NuWihXoZaZcdH77tMftCGgCA25MsqvXtMl56Ae8k16Upl9BBqigywxtUSk+e
- YsfQ==
+ h=from:to:cc:subject:references:date:in-reply-to:message-id
+ :user-agent:mime-version;
+ bh=1uhN05C8jVZDo6BQHZX31ZlJB+9iBhFqiPUEnQxKeHU=;
+ b=kFdRStKjt0GlPhzOZKLQaLfk76Aya2VtTDiwcnw7axENy6fQ6llkm3fgrMjcv3EssA
+ eBWZQt6dO3WVwCng/BdfKvZc3ZKAC+z1CEIjVBE1WhFJpuLvF8Gg+BGQiviJwPwtdXbH
+ +uTQUiYuTRns8cTUT8Ugtgnv+mE96BRb+EyVkGHdidG8/FR+hUHyAkdWea/H2MiRyn/M
+ Sk1MOuMMxgmMFpIMJyiRoMaCSg6VZVX48nNH7X8zBO1L8gh1R1gTw9iC08KAxFeoA/RI
+ jkFmkVwBlNizbMX7r4k0t6cG9ecTVj9M3o3fHNtZ1nHWlcIVABuhmy48JWzWHqNEotE6
+ MMOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=mOplGFv6Nr9lO+WZVtlUdDYRmEXc2K7Pnzqs6qBNGk8=;
- b=th9ihxR/Nrm4QNvnNr4AAqqwBB9EJkqpzK9t/oqHyeJSZPIhHrlJHct2SsH6voeosH
- mpSTjG1jsqBmKk6/91deLHeWt4fMtR0fy1TyRaj6h77IE+1Z9brIQAOlYNBS6SYMC9ZY
- SSBuemaF8NSypxl9FaZb3PjneXqN/VFGvncQUr4dAa84PDs3If7OKbVF++gzlyKaGAG2
- Ypf9k9lbQkap3HjfHjxxfVVevs++q/aHcgTK2vvlhyb1Fuj75044pq8MIzVx0K3IwZrv
- aNz/bTRCQyIICZ0YmD3LNJCoD3nvk22Eq5a50X1FgISKCSDAhwmniWqyQUOgZ2rij2tl
- WUwA==
-X-Gm-Message-State: AOAM533ul6V4YuW9YffRqAyhi47ei4GV4iFaKX9acTyfXKXTwuEX6Bze
- nZWb7XI7vrYsRK/mgWXNoBH2V/YS3q060IWWGYBxrmMv
-X-Google-Smtp-Source: ABdhPJwZPFyFxpDuiC4GFS/qiZDy7+tG5cfgKWptwGeV8yInYhWhtjqg1+m/2e8h8+jtWHNdr+uGChQX4OswYUzFhFo=
-X-Received: by 2002:ac2:55ad:: with SMTP id y13mr8612247lfg.246.1616398543248; 
- Mon, 22 Mar 2021 00:35:43 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:references:date:in-reply-to
+ :message-id:user-agent:mime-version;
+ bh=1uhN05C8jVZDo6BQHZX31ZlJB+9iBhFqiPUEnQxKeHU=;
+ b=tfOX1AZJXQTqC9JDBmFUOJ7304XG6Erqreq8HtyBFUiHsTuSHuyzjFj+EmzNryqHU4
+ wlg/v8yaBArwaX2XJGXyIh+aj7FMP/6spt+E7SXoJt6gNdqE7PIDQvL+MNl9AowLApY/
+ Xz1o8KE+mRgEqQQ9WD0BW1Cl1Gko96xyvbT52IP/ASIF2Jj6iSwptlMzP+YF9y3sQkGu
+ bfC4GqSH547z+SYfupInB8ezkNdrtPN+v5d+Id38rSiOEyKJQoEfPk6SqyE4004roAil
+ ir1cj4EW4ETBGVmGNd1ACbTrzRgYNzPPAjKG96/S9umoQxrlC7wT7zXC/rL/18tzhUN4
+ IAyA==
+X-Gm-Message-State: AOAM53383UtB7+QoAd8M1S1TMlw4UjWfXAIJSZLRN9D+tFMm/8k8Qd5J
+ 5uSVluRFLE8eA1llJ4Y1VI3FzY6z7e0=
+X-Google-Smtp-Source: ABdhPJz8ZFgjTm9sGhwrgeg472yFUfa/eqv8LvqbRD9X3U4N2OXx0Xu/qNXUxhArzC89V7YBJWGsaQ==
+X-Received: by 2002:a05:600c:4154:: with SMTP id
+ h20mr353213wmm.149.1616427089473; 
+ Mon, 22 Mar 2021 08:31:29 -0700 (PDT)
+Received: from unfall (25.22.220.87.dynamic.jazztel.es. [87.220.22.25])
+ by smtp.gmail.com with ESMTPSA id b15sm19398558wmd.41.2021.03.22.08.31.28
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 22 Mar 2021 08:31:28 -0700 (PDT)
+From: =?utf-8?Q?Miguel_=C3=81ngel_Arruga_Vivas?= <rosen644835@gmail.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>, Glenn Washburn
+ <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: GRUB 2.06~rc1 released
+References: <20210312195745.42xh57cmbk5lxspd@tomti.i.net-space.pl>
+Date: Mon, 22 Mar 2021 16:31:19 +0100
+In-Reply-To: <20210312195745.42xh57cmbk5lxspd@tomti.i.net-space.pl> (Daniel
+ Kiper's message of "Fri, 12 Mar 2021 20:57:45 +0100")
+Message-ID: <87ft0nryrc.fsf@gmail.com>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/27.1 (gnu/linux)
 MIME-Version: 1.0
-References: <20210320002023.GB14754@riva.ucam.org>
-In-Reply-To: <20210320002023.GB14754@riva.ucam.org>
-From: Thomas Frauendorfer <thomas.frauendorfer@gmail.com>
-Date: Mon, 22 Mar 2021 08:35:32 +0100
-Message-ID: <CAChj19Pc4kJCCLfeH3oMiVKtNseMKaDyKJdNuwVPwpmCKr1V7w@mail.gmail.com>
-Subject: Re: [PATCH] kern/misc: Move grub_printf_fmt_check to gfxmenu
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2a00:1450:4864:20::12f;
- envelope-from=thomas.frauendorfer@gmail.com; helo=mail-lf1-x12f.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+Content-Type: multipart/signed; boundary="==-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=2a00:1450:4864:20::42c;
+ envelope-from=rosen644835@gmail.com; helo=mail-wr1-x42c.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -68,19 +80,267 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Mar 2021 07:35:47 -0000
+X-List-Received-Date: Mon, 22 Mar 2021 15:31:36 -0000
 
-On Sat, Mar 20, 2021 at 1:22 AM Colin Watson <cjwatson@debian.org> wrote:
->
-> This function is only used by gfxmenu.  Moving it there is unfortunately
-> a bit messy, but it frees up a fairly substantial amount (in relative
-> terms) of precious core image space on i386-pc.
->
->   DOWN: obj/i386-pc/grub-core/kernel.img (31740 > 31528) - change: -212
->   UP:   obj/i386-pc/grub-core/gfxmenu.mod (39816 < 40216) - change: 400
->   DOWN: i386-pc core image (biosdisk ext2 part_msdos) (27453 > 27351) - change: -102
->   DOWN: i386-pc core image (biosdisk ext2 part_msdos diskfilter mdraid09) (32367 > 32259) - change: -108
+--==-=-=
+Content-Type: multipart/mixed; boundary="=-=-="
 
-Thank you for the size analysis. Size constraints on i386-pc was
-something I had not considered when I wrote the original patch.
+--=-=-=
+Content-Type: text/plain
+
+Hi,
+
+Daniel Kiper <daniel.kiper@oracle.com> writes:
+
+> Translators can use http://alpha.gnu.org/pub/gnu/grub/grub-2.06~rc1.pot for translation.
+> The pot signature is available at http://alpha.gnu.org/pub/gnu/grub/grub-2.06~rc1.pot.sig
+
+Sorry for the delay to report, but during translation I noticed that two
+messages from the POT file have a problem related to the usage of
+PRI[ux]GRUB_UINT64_T on format strings. This isn't supported by GNU
+Gettext as explained on its manual[1], therefore the strings aren't
+extracted properly by xgettext.
+
+The attached patch provides a trivial solution close to the one proposed
+by the manual.
+
+--=-=-=
+Content-Type: text/x-patch
+Content-Disposition: attachment;
+ filename=0001-i18n-Format-large-integers-before-the-translation-me.patch
+Content-Transfer-Encoding: quoted-printable
+Content-Description: i18n-patch
+
+From=20750ab1afaf54c61d14419b7a5610856879f4851c Mon Sep 17 00:00:00 2001
+From: =3D?UTF-8?q?Miguel=3D20=3DC3=3D81ngel=3D20Arruga=3D20Vivas?=3D
+ <rosen644835@gmail.com>
+Date: Mon, 22 Mar 2021 16:12:41 +0100
+Subject: [PATCH] i18n: Format large integers before the translation message.
+
+GNU gettext only supports C99 macros for integral types, more specific
+macros should be used to format the number to a string before the
+internationalization, as explained on the section of gettext's manual
+"Preparing Strings":
+<http://www.gnu.org/software/gettext/manual/html_node/Preparing-Strings.htm=
+l#No-string-concatenation>
+=2D--
+ grub-core/disk/luks2.c             |  5 ++++-
+ grub-core/efiemu/i386/loadcore64.c | 14 ++++++++++----
+ grub-core/kern/arm64/dl.c          | 12 ++++++++----
+ grub-core/kern/ia64/dl.c           | 12 ++++++++----
+ grub-core/kern/riscv/dl.c          | 13 +++++++++----
+ grub-core/kern/sparc64/dl.c        | 11 +++++++----
+ grub-core/kern/x86_64/dl.c         | 12 ++++++++----
+ 7 files changed, 54 insertions(+), 25 deletions(-)
+
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+index 125e8609a..5525e3c66 100644
+=2D-- a/grub-core/disk/luks2.c
++++ b/grub-core/disk/luks2.c
+@@ -612,6 +612,7 @@ luks2_recover_key (grub_disk_t source,
+   /* Try all keyslot */
+   for (json_idx =3D 0; json_idx < size; json_idx++)
+     {
++      char indexstr[21]; /* log10 (2^64) ~ 20, plus nul character.  */
+       typeof (source->total_sectors) max_crypt_sectors =3D 0;
+=20
+       grub_errno =3D GRUB_ERR_NONE;
+@@ -732,11 +733,13 @@ luks2_recover_key (grub_disk_t source,
+ 	  continue;
+ 	}
+=20
++      grub_snprintf (indexstr, sizeof (indexstr) - 1, "%" PRIuGRUB_UINT64_=
+T,
++		     keyslot.idx);
+       /*
+        * TRANSLATORS: It's a cryptographic key slot: one element of an arr=
+ay
+        * where each element is either empty or holds a key.
+        */
+=2D      grub_printf_ (N_("Slot \"%" PRIuGRUB_UINT64_T "\" opened\n"), keys=
+lot.idx);
++      grub_printf_ (N_("Slot \"%s\" opened\n"), indexstr);
+=20
+       candidate_key_len =3D keyslot.key_size;
+       break;
+diff --git a/grub-core/efiemu/i386/loadcore64.c b/grub-core/efiemu/i386/loa=
+dcore64.c
+index 7316efc39..ea0b207c2 100644
+=2D-- a/grub-core/efiemu/i386/loadcore64.c
++++ b/grub-core/efiemu/i386/loadcore64.c
+@@ -121,10 +121,16 @@ grub_arch_efiemu_relocate_symbols64 (grub_efiemu_segm=
+ent_t segs,
+ 		      return err;
+                     break;
+ 		  default:
+=2D		    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+=2D				       N_("relocation 0x%" PRIxGRUB_UINT64_T
+=2D					  " is not implemented yet"),
+=2D				       ELF_R_TYPE (rel->r_info));
++		    {
++		      char rel_info[17]; /* log16 (2^64) =3D 16, plus nul.  */
++		      grub_snprintf (rel_info, sizeof (rel_info) - 1,
++				     "%" PRIxGRUB_UINT64_T,
++				     ELF_R_TYPE (rel->r_info));
++		      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++					 N_("relocation 0x%s"
++					    " is not implemented yet"),
++					 rel_info);
++		    }
+ 		  }
+ 	      }
+ 	  }
+diff --git a/grub-core/kern/arm64/dl.c b/grub-core/kern/arm64/dl.c
+index 401672374..566bb84e0 100644
+=2D-- a/grub-core/kern/arm64/dl.c
++++ b/grub-core/kern/arm64/dl.c
+@@ -183,10 +183,14 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *e=
+hdr,
+ 	  break;
+=20
+ 	default:
+=2D	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+=2D			     N_("relocation 0x%" PRIxGRUB_UINT64_T
+=2D				" is not implemented yet"),
+=2D			     ELF_R_TYPE (rel->r_info));
++	  {
++	    char rel_info[17]; /* log16 (2^64) =3D 16, plus nul.  */
++	    grub_snprintf (rel_info, sizeof (rel_info) - 1,
++			   "%" PRIxGRUB_UINT64_T, ELF_R_TYPE (rel->r_info));
++	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++			       N_("relocation 0x%s is not implemented yet"),
++			       rel_info);
++	  }
+ 	}
+     }
+=20
+diff --git a/grub-core/kern/ia64/dl.c b/grub-core/kern/ia64/dl.c
+index b19706c50..248e35e2c 100644
+=2D-- a/grub-core/kern/ia64/dl.c
++++ b/grub-core/kern/ia64/dl.c
+@@ -136,10 +136,14 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *e=
+hdr,
+ 	case R_IA64_LDXMOV:
+ 	  break;
+ 	default:
+=2D	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+=2D			     N_("relocation 0x%" PRIxGRUB_UINT64_T
+=2D				" is not implemented yet"),
+=2D			     ELF_R_TYPE (rel->r_info));
++	  {
++	    char rel_info[17]; /* log16 (2^64) =3D 16, plus nul.  */
++	    grub_snprintf (rel_info, sizeof (rel_info) - 1,
++			   "%" PRIxGRUB_UINT64_T, ELF_R_TYPE (rel->r_info));
++	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++			       N_("relocation 0x%s is not implemented yet"),
++			       rel_info);
++	  }
+ 	}
+     }
+   return GRUB_ERR_NONE;
+diff --git a/grub-core/kern/riscv/dl.c b/grub-core/kern/riscv/dl.c
+index d78297eee..024486bda 100644
+=2D-- a/grub-core/kern/riscv/dl.c
++++ b/grub-core/kern/riscv/dl.c
+@@ -330,10 +330,15 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *e=
+hdr,
+ 	case R_RISCV_RELAX:
+ 	  break;
+ 	default:
+=2D	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+=2D			     N_("relocation 0x%" PRIxGRUB_UINT64_T
+=2D				" is not implemented yet"),
+=2D			     (grub_uint64_t) ELF_R_TYPE (rel->r_info));
++	  {
++	    char rel_info[17]; /* log16 (2^64) =3D 16, plus nul.  */
++	    grub_snprintf (rel_info, sizeof (rel_info) - 1,
++			   "%" PRIxGRUB_UINT64_T,
++			   (grub_uint64_t) ELF_R_TYPE (rel->r_info));
++	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++			       N_("relocation 0x%s is not implemented yet"),
++			       rel_info);
++	  }
+ 	}
+     }
+=20
+diff --git a/grub-core/kern/sparc64/dl.c b/grub-core/kern/sparc64/dl.c
+index bbcce8ed5..a20171f1a 100644
+=2D-- a/grub-core/kern/sparc64/dl.c
++++ b/grub-core/kern/sparc64/dl.c
+@@ -176,10 +176,13 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *e=
+hdr,
+ 	       & 0x1fff);
+ 	  break;
+ 	default:
+=2D	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+=2D			     N_("relocation 0x%" PRIxGRUB_UINT64_T
+=2D				" is not implemented yet"),
+=2D			     ELF_R_TYPE (rel->r_info));
++	  {
++	    char rel_info[17]; /* log16 (2^64) =3D 16, plus nul.  */
++	    grub_snprintf (rel_info, sizeof (rel_info) - 1,
++			   "%" PRIxGRUB_UINT64_T, ELF_R_TYPE (rel->r_info));
++	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++			       N_("relocation 0x%s is not implemented yet"),
++			       rel_info);
+ 	}
+     }
+=20
+diff --git a/grub-core/kern/x86_64/dl.c b/grub-core/kern/x86_64/dl.c
+index 1af5a0eeb..a8c8e90b1 100644
+=2D-- a/grub-core/kern/x86_64/dl.c
++++ b/grub-core/kern/x86_64/dl.c
+@@ -106,10 +106,14 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *e=
+hdr,
+ 	  break;
+=20
+ 	default:
+=2D	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+=2D			     N_("relocation 0x%" PRIxGRUB_UINT64_T
+=2D			        " is not implemented yet"),
+=2D			     ELF_R_TYPE (rel->r_info));
++	  {
++	    char rel_info[17]; /* log16 (2^64) =3D 16, plus nul.  */
++	    grub_snprintf (rel_info, sizeof (rel_info) - 1,
++			   "%" PRIxGRUB_UINT64_T, ELF_R_TYPE (rel->r_info));
++	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++			       N_("relocation 0x%s is not implemented yet"),
++			       rel_info);
++	  }
+ 	}
+     }
+=20
+=2D-=20
+2.30.0
+
+
+--=-=-=
+Content-Type: text/plain
+
+
+Best regards,
+Miguel
+
+[1] http://www.gnu.org/software/gettext/manual/html_node/Preparing-Strings.html#No-string-concatenation
+
+--=-=-=--
+
+--==-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAEBCgAdFiEEiIeExBRZrMuD5+hMY0xuiXn6vsIFAmBYuEcACgkQY0xuiXn6
+vsK8aAv+Jfx5M0zQbFC4MDG4xBq8sQLzF2Gxa0Ng0Mz6EjUur10DFC3GGN7NTPZK
+9oW43Imr6ri2OCFyKnyINeg9QDZhhxH2DEGyq98HRMpxJXf7exGXxgx9CZT5vjJI
+Ob7TRp0IxzyPFgNLQfXcz1dm0Du9uSSJ6Tgq49zU/RitzcpBK30r+C7sVjludilg
+Hcg73+IrxV/eEHPZmK0KMCDDmdgIYNH3+dS3QY2PFVJ5fpqawUtYU8W9dt5yMd0u
+1UF6EOI2FSha+/ox1mOoF8iKeWjv1uE4Zdgkt3woor9D3FXJDshvHYs+nc9jmurK
+qCpdnjpwoahxdlEbVNzIvzKSLeRSjYRyTkvjtxJxyY33dLELV9dxXqgciDiSYukP
+EOVkw2tKOi2gE1Nkxdc8LN0Xa7toj9FmhFOZN6Nf1aahykAZhMvcHxF7oYSGO9mu
+H1yUReMwHj2XVX+hcpdDhieh+t5RQ43EApCuWf3JIiY68SPiMvcahrPwY/kyrfGL
+T8EerOpR
+=QRKj
+-----END PGP SIGNATURE-----
+--==-=-=--
 
