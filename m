@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOkyx-0005fS-97
-	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 13:38:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41804)
+	id 1lOl4i-0004tM-2x
+	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 13:44:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43498)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOkyt-0005Z3-Gv
- for grub-devel@gnu.org; Tue, 23 Mar 2021 13:38:15 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:38684)
+ id 1lOl4g-0004oz-ER
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 13:44:14 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38690)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOkyq-00022f-OZ
- for grub-devel@gnu.org; Tue, 23 Mar 2021 13:38:15 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44018 "EHLO
+ id 1lOl4a-0004jL-DZ
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 13:44:14 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44022 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1116721AbhCWRiJ (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 23 Mar 2021 18:38:09 +0100
+ id S2094093AbhCWRoD (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 23 Mar 2021 18:44:03 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 23 Mar 2021 18:38:06 +0100
+Date: Tue, 23 Mar 2021 18:43:59 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH] usb: Use GRUB_USB_MAX_CONF macro instead of literal in
- hub for maximum configs
-Message-ID: <20210323173806.x55n4ubd6yylanqt@tomti.i.net-space.pl>
-References: <20210319013546.1397001-1-development@efficientek.com>
+Subject: Re: [PATCH 0/4] Various LUKS2 improvements
+Message-ID: <20210323174359.uznlj7x5nfha6kwy@tomti.i.net-space.pl>
+References: <cover.1616198999.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20210319013546.1397001-1-development@efficientek.com>
+In-Reply-To: <cover.1616198999.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,12 +48,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Mar 2021 17:38:15 -0000
+X-List-Received-Date: Tue, 23 Mar 2021 17:44:14 -0000
 
-On Thu, Mar 18, 2021 at 08:35:46PM -0500, Glenn Washburn wrote:
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+On Fri, Mar 19, 2021 at 07:14:47PM -0500, Glenn Washburn wrote:
+> Patch #1: Allows GRUB to be more resilient in the fact or unexpected json
+>   data, thus allowing access to LUKS2 volumes in cases where currently it
+>   would be inaccessible
+> Patch #2-3: Add some text to go along with the error in case it gets
+>   bubbled up to the user
+> Patch #4: Simplifies some error handling and makes the code a little easier
+>   to read
+>
+> Glenn
+>
+> Glenn Washburn (4):
+>   luks2: Continue trying all keyslots even if there are some failures
+>   luks2: Add error message strings to crypto errors
+>   luks2: Add error message strings to errors in luks2_read_header
+>   luks2: Fix potential grub_free with NULL pointer
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Are there any of these patches critical and should be applied before release?
 
 Daniel
 
