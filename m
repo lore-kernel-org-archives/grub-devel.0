@@ -1,51 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOh48-0002Yu-UR
-	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 09:27:24 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57876)
+	id 1lOh78-00050z-SG
+	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 09:30:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58592)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cjwatson@debian.org>)
- id 1lOh47-0002Yg-4g
- for grub-devel@gnu.org; Tue, 23 Mar 2021 09:27:23 -0400
-Received: from b-painless.mh.aa.net.uk ([2001:8b0:0:30::52]:55713)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cjwatson@debian.org>)
- id 1lOh44-0006cN-KE
- for grub-devel@gnu.org; Tue, 23 Mar 2021 09:27:22 -0400
-Received: from
- f.b.1.7.2.1.e.f.f.f.a.c.5.0.a.6.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
- ([2001:8b0:bff2:eb14:6a05:caff:fe12:71bf] helo=riva.pelham.vpn.ucam.org)
- by painless-b.tch.aa.net.uk with esmtps
- (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.92)
- (envelope-from <cjwatson@debian.org>)
- id 1lOh41-00064B-62; Tue, 23 Mar 2021 13:27:17 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
- by riva.pelham.vpn.ucam.org with esmtp (Exim 4.92)
- (envelope-from <cjwatson@debian.org>)
- id 1lOh3z-0003vg-Tp; Tue, 23 Mar 2021 13:27:15 +0000
-Date: Tue, 23 Mar 2021 13:27:15 +0000
-From: Colin Watson <cjwatson@debian.org>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: Michael Chang <mchang@suse.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Marco A Benatto <mbenatto@redhat.com>
-Subject: Re: [PATCH v2] i386-pc: build verifiers API as module
-Message-ID: <20210323132715.GP26923@riva.ucam.org>
-References: <20210318113026.24963-1-mchang@suse.com>
- <20210322152000.ebheegnkkhpqa4d3@tomti.i.net-space.pl>
- <20210323041621.GA4480@mercury>
- <000fc9a9-25cd-4d8c-5472-ac16358d888b@redhat.com>
+ (Exim 4.90_1) (envelope-from <cmaiolino@redhat.com>)
+ id 1lOh73-0004zT-A0
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 09:30:26 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:31492)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
+ (Exim 4.90_1) (envelope-from <cmaiolino@redhat.com>)
+ id 1lOh6z-0008S4-TH
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 09:30:25 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1616506221;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=5rwTgBzi3VTgdaOx4WndNcOUmoi+XyVhsbOFVnx//kg=;
+ b=Cj4tOHdQVkXusLk8KaoWIS43o4WgHYMbnynMZia+zGDABQXiD1ZdUDgkCbE1TkDH+MOmLg
+ HmbWXHMflC5s7Skz7pF0wzdzhczPBTni8JJjmxjEcc3sPUUGcqgk9TrTZTJeg0NWYRuPCe
+ foGUrDvL7QcBFyVS6jctdTZllfkbeo0=
+Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
+ [209.132.183.4]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-537-64tw3uXyMoGWRaP66Hv86Q-1; Tue, 23 Mar 2021 09:30:18 -0400
+X-MC-Unique: 64tw3uXyMoGWRaP66Hv86Q-1
+Received: from smtp.corp.redhat.com (int-mx02.intmail.prod.int.phx2.redhat.com
+ [10.5.11.12])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 2952E881D79;
+ Tue, 23 Mar 2021 13:30:17 +0000 (UTC)
+Received: from andromeda.redhat.com (unknown [10.40.193.225])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 4FDC02AC83;
+ Tue, 23 Mar 2021 13:30:11 +0000 (UTC)
+From: Carlos Maiolino <cmaiolino@redhat.com>
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com,
+	javierm@redhat.com
+Subject: [PATCH 1/2] Add bigtime support for xfs driver
+Date: Tue, 23 Mar 2021 14:29:58 +0100
+Message-Id: <20210323132959.1594989-2-cmaiolino@redhat.com>
+In-Reply-To: <20210323132959.1594989-1-cmaiolino@redhat.com>
+References: <20210323132959.1594989-1-cmaiolino@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <000fc9a9-25cd-4d8c-5472-ac16358d888b@redhat.com>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-Received-SPF: none client-ip=2001:8b0:0:30::52;
- envelope-from=cjwatson@debian.org; helo=b-painless.mh.aa.net.uk
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.12
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=cmaiolino@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"
+Received-SPF: pass client-ip=216.205.24.124; envelope-from=cmaiolino@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -23
+X-Spam_score: -2.4
+X-Spam_bar: --
+X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -58,135 +72,170 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Mar 2021 13:27:23 -0000
+X-List-Received-Date: Tue, 23 Mar 2021 13:30:27 -0000
 
-On Tue, Mar 23, 2021 at 12:37:20PM +0100, Javier Martinez Canillas wrote:
-> On 3/23/21 5:16 AM, Michael Chang wrote
-> > Afterall, keeping existing running system to survive update (NOT new
-> > install) is really an important thing as many can't afford that to
-> > happen. If we can make it any better to reduce the cost please consider
-> > to do it. It doesn't conflict with the purpose to stop the short mbr gap
-> > support, given we all know the broken system can be avoided in the first
-> > place ...
-> 
-> My take on this is that we are conflating the need for distros to prevent an
-> update to break their users' existing installs, with a new GRUB release that
-> ships a set of CVE fixes (among other things).
-> 
-> I do agree that distros should avoid breaking users' installs, but don't think
-> that upstream should keep supporting the 63 sectors embedding are size forever
-> just to facilitate that. Otherwise it is a race to the bottom, since GRUB will
-> have to pile up workarounds and massage the code just to keep this constraint.
+XFS filesystem now supports bigtime feature, to overcome y2038 problem.
+This patch makes grub able to support xfs filesystems with this feature
+enabled.
 
-We don't need to take this out of proportion, though: the actual
-workarounds being discussed here are not that complicated, and certainly
-*far* less complicated than some of the existing workarounds that exist
-only for i386-pc.
+xfs counter for bigtime enable timestamps starts on 0, which translates
+to INT32_MIN (Dec 31 20:45:52 UTC 1901) in the legacy timestamps. The
+conversion to unix timestamps is made before passing the value to
+grub-core.
 
-> In the past, we posted other patches that we had been carrying for a long time
-> downstream (i.e: "kern: Make grub_error() more verbose" [0]) and were told it
-> couldn't be accepted due increasing the core.img size. It's really hard to add
-> new stuff by keeping this constraint, without having a lot of ifdefery in GRUB.
+For this to work properly, grub requires to access flags2 field in the
+xfs ondisk inode, so, the grub_xfs_inode structure has been updated to
+the full ondisk inode size.
 
-This has been an issue in some form or another for as long as I've been
-working on GRUB.  It's not clear to me why it's particularly urgent to
-break things now, when patches to make things work again exist and
-aren't of unreasonable complexity compared to the rest of GRUB.  (To be
-clear, I would be perfectly happy to be told that particular details of
-some particular patch are problematic; it's the blanket refusal even for
-simple and innocuous patches that don't add complexity or in some cases
-might even remove complexity that I find unreasonable.)
+This patch is enough to make grub work properly with files with
+timestamps up to INT32_MAX (y2038), any file with timestamps bigger than
+this will overflow the counter, causing grub to show wrong timestamps
+(not really much difference on current situation).
 
-I agree that the size constraints can be difficult at times, but well,
-that's boot loaders for you; they're a constrained environment.  After
-all, as I understand it, the entire system of a core GRUB image with
-loadable modules originally came into existence due to this kind of size
-constraint.
+Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
+---
+ grub-core/fs/xfs.c | 69 ++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 54 insertions(+), 15 deletions(-)
 
-For those pointing to the documentation change as justification of
-unilaterally ignoring certain constraints, I'd say that the number of
-users who'll actually have seen that in advance of their systems being
-broken is likely to be a pretty good approximation to zero.  I support
-the basic idea of the documentation change, but it needs a *much* longer
-deprecation cycle.  Yes, that may be inconvenient for us as GRUB
-developers.
-
-Zooming out a bit, it's in the interest of the whole free software
-ecosystem for security updates to be reliable and not break existing use
-cases.  I don't think any of us want users to be any more hesitant about
-installing security updates than they already are: the world is
-generally better off if we can deploy security updates as quickly as
-possible.
-
-The argument I'm making here is, I think, the same sort of argument by
-which Torvalds famously has a very low tolerance for userspace
-regressions in the Linux kernel.  The argument there runs something like
-this: perhaps userspace is being objectively unreasonable, but
-nevertheless, it exists in the real world and nobody is helped by having
-to solve n-dimensional simultaneous equations in order to work out
-whether they can install a given new kernel version.  Maintaining an
-intolerance of regressions reduces the friction for installing updates.
-
-> Also, most partitions tools have been aligning to a MiB boundary for quite some
-> time by now. So I don't believe is the correct trade-off for upstream to support
-> the 31 KiB embedding gap, in detriment of the 1 MiB case that's much more common.
-
-Right, I remember working on changes to improve alignment handling as
-far back as 2010.  That's a good thing, but unfortunately the nature of
-the beast here is that old mistakes stick around for a long time.
-
-> Yes, it's a bummer to have to carry downstream patches (and we have a bunch in
-> our distro) just to support existing users. But it's up to each distro to decide
-> what's the proper action to take for their supported OS releases (e.g: rebase to
-> the latest 2.06 version with some patches, only backport security fixes, etc).
-> 
-> For this particular case, it might be better for distros to just revert commit
-> 9e95f45ceee ("verifiers: Move verifiers API to kernel image") instead of making
-> it conditional for i386-pc, adding complexity to the GRUB upstream code IMO.
-
-That would also mean skipping or substantially modifying your lockdown
-patch that followed it, which requires great care.  I did something like
-this in various forms for our security updates because there wasn't much
-choice there, but I'm not keen on it as a long-term solution.
-
-In the long term, we do seem to want to have the verifiers API in the
-kernel image at least for EFI platforms, don't we?  So reverting that
-patch entirely seems like a bad move, and Michael's approach seems a
-reasonable compromise.
-
-> As mentioned, not every upstream change may work for all distros. For example,
-> we had to revert e346414725a ("templates: Disable the os-prober by default")
-> since otherwise users that don't have anything set in their /etc/default/grub
-> wouldn't have entries for other OS in their GRUB config file anymore.
-
-I'm very substantially less concerned about distro divergence in things
-like grub-mkconfig.  While it can introduce confusion, it's typically
-much less security-critical.
-
-
-Let me be clear here: I'm no newcomer to the business of maintaining
-large distro patch stacks for GRUB, far from it.  I've been doing it for
-over a decade and I'm well aware of the trade-offs.  Often it's either
-the right thing to do or at least the path of least resistance.  Some of
-the patches I shepherd make it upstream, some never really do, some need
-significant reworking; that's life.  I'm not expecting Debian to get to
-zero upstream patches against GRUB before I hit retirement age, and I
-don't think that's the point here.
-
-Rather, I don't believe that the existence of distros as intermediaries
-means that upstream can simply declare a whole class of regressions to
-be a distro problem, with a mere handful of months of notice in the form
-of a documentation change in an unreleased version before (no doubt
-unintentionally) landing patches that break some of the systems in
-question, and not expect at least some pushback about that.
-
-Finally, I also notice that the person who sent the patch at the head of
-this thread is also the same person who sent
-https://lists.gnu.org/archive/html/grub-devel/2020-03/msg00059.html, so
-it seems quite ironic to reject the patch on that basis ...
-
-Thanks,
-
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index 43023e03f..2ce76ec70 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -75,10 +75,15 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ 	 XFS_SB_VERSION2_PROJID32BIT | \
+ 	 XFS_SB_VERSION2_FTYPE)
+ 
++/* Inode flags2 flags */
++#define XFS_DIFLAG2_BIGTIME_BIT	3
++#define XFS_DIFLAG2_BIGTIME	(1 << XFS_DIFLAG2_BIGTIME_BIT)
++
+ /* incompat feature flags */
+-#define XFS_SB_FEAT_INCOMPAT_FTYPE      (1 << 0)        /* filetype in dirent */
+-#define XFS_SB_FEAT_INCOMPAT_SPINODES   (1 << 1)        /* sparse inode chunks */
+-#define XFS_SB_FEAT_INCOMPAT_META_UUID  (1 << 2)        /* metadata UUID */
++#define XFS_SB_FEAT_INCOMPAT_FTYPE	(1 << 0)	/* filetype in dirent */
++#define XFS_SB_FEAT_INCOMPAT_SPINODES	(1 << 1)	/* sparse inode chunks */
++#define XFS_SB_FEAT_INCOMPAT_META_UUID	(1 << 2)	/* metadata UUID */
++#define XFS_SB_FEAT_INCOMPAT_BIGTIME	(1 << 3)	/* large timestamps */
+ 
+ /*
+  * Directory entries with ftype are explicitly handled by GRUB code.
+@@ -92,7 +97,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ #define XFS_SB_FEAT_INCOMPAT_SUPPORTED \
+ 	(XFS_SB_FEAT_INCOMPAT_FTYPE | \
+ 	 XFS_SB_FEAT_INCOMPAT_SPINODES | \
+-	 XFS_SB_FEAT_INCOMPAT_META_UUID)
++	 XFS_SB_FEAT_INCOMPAT_META_UUID | \
++	 XFS_SB_FEAT_INCOMPAT_BIGTIME)
+ 
+ struct grub_xfs_sblock
+ {
+@@ -177,7 +183,7 @@ struct grub_xfs_btree_root
+   grub_uint64_t keys[1];
+ } GRUB_PACKED;
+ 
+-struct grub_xfs_time
++struct grub_xfs_time_legacy
+ {
+   grub_uint32_t sec;
+   grub_uint32_t nanosec;
+@@ -190,20 +196,23 @@ struct grub_xfs_inode
+   grub_uint8_t version;
+   grub_uint8_t format;
+   grub_uint8_t unused2[26];
+-  struct grub_xfs_time atime;
+-  struct grub_xfs_time mtime;
+-  struct grub_xfs_time ctime;
++  grub_uint64_t atime;
++  grub_uint64_t mtime;
++  grub_uint64_t ctime;
+   grub_uint64_t size;
+   grub_uint64_t nblocks;
+   grub_uint32_t extsize;
+   grub_uint32_t nextents;
+   grub_uint16_t unused3;
+   grub_uint8_t fork_offset;
+-  grub_uint8_t unused4[17];
++  grub_uint8_t unused4[37];
++  grub_uint64_t flags2;
++  grub_uint8_t unused5[48];
+ } GRUB_PACKED;
+ 
+-#define XFS_V2_INODE_SIZE sizeof(struct grub_xfs_inode)
+-#define XFS_V3_INODE_SIZE (XFS_V2_INODE_SIZE + 76)
++#define XFS_V3_INODE_SIZE sizeof(struct grub_xfs_inode)
++/* Size of struct grub_xfs_inode until fork_offset (included)*/
++#define XFS_V2_INODE_SIZE (XFS_V3_INODE_SIZE - 92)
+ 
+ struct grub_xfs_dirblock_tail
+ {
+@@ -233,8 +242,6 @@ struct grub_xfs_data
+ 
+ static grub_dl_t my_mod;
+ 
+-
+-
+ static int grub_xfs_sb_hascrc(struct grub_xfs_data *data)
+ {
+   return (data->sblock.version & grub_cpu_to_be16_compile_time(XFS_SB_VERSION_NUMBITS)) ==
+@@ -950,7 +957,6 @@ grub_xfs_mount (grub_disk_t disk)
+   return 0;
+ }
+ 
+-
+ /* Context for grub_xfs_dir.  */
+ struct grub_xfs_dir_ctx
+ {
+@@ -958,6 +964,39 @@ struct grub_xfs_dir_ctx
+   void *hook_data;
+ };
+ 
++/* Bigtime inodes helpers */
++
++#define NSEC_PER_SEC 1000000000L
++#define XFS_BIGTIME_EPOCH_OFFSET (-(grub_int64_t)GRUB_INT32_MIN)
++
++static int grub_xfs_inode_has_bigtime(const struct grub_xfs_inode *inode)
++{
++  return inode->version >= 3 &&
++	(inode->flags2 & grub_cpu_to_be64_compile_time(XFS_DIFLAG2_BIGTIME));
++}
++
++static grub_int64_t
++grub_xfs_bigtime_to_unix(grub_uint64_t time)
++{
++  grub_uint64_t rem;
++  grub_int64_t nsec = NSEC_PER_SEC;
++  grub_int64_t seconds = grub_divmod64((grub_int64_t)time, nsec, &rem);
++
++  return seconds - XFS_BIGTIME_EPOCH_OFFSET;
++}
++
++static grub_int64_t
++grub_xfs_get_inode_time(struct grub_xfs_inode *inode)
++{
++  struct grub_xfs_time_legacy *lts;
++
++  if (grub_xfs_inode_has_bigtime(inode))
++    return grub_xfs_bigtime_to_unix(grub_be_to_cpu64(inode->mtime));
++
++  lts = (struct grub_xfs_time_legacy *)&inode->mtime;
++  return grub_be_to_cpu32(lts->sec);
++}
++
+ /* Helper for grub_xfs_dir.  */
+ static int
+ grub_xfs_dir_iter (const char *filename, enum grub_fshelp_filetype filetype,
+@@ -970,7 +1009,7 @@ grub_xfs_dir_iter (const char *filename, enum grub_fshelp_filetype filetype,
+   if (node->inode_read)
+     {
+       info.mtimeset = 1;
+-      info.mtime = grub_be_to_cpu32 (node->inode.mtime.sec);
++      info.mtime = grub_xfs_get_inode_time(&node->inode);
+     }
+   info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+   grub_free (node);
 -- 
-Colin Watson (he/him)                              [cjwatson@debian.org]
+2.29.2
+
 
