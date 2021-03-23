@@ -1,63 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOh7F-00054U-Em
-	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 09:30:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58630)
+	id 1lOhzx-0006ZF-9C
+	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 10:27:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46004)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cmaiolino@redhat.com>)
- id 1lOh77-000504-CN
- for grub-devel@gnu.org; Tue, 23 Mar 2021 09:30:30 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:39312)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <cmaiolino@redhat.com>)
- id 1lOh74-0008TU-Sv
- for grub-devel@gnu.org; Tue, 23 Mar 2021 09:30:29 -0400
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1lOhzq-0006W9-V2
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 10:27:04 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:49094)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1lOhzk-00079M-2p
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 10:27:00 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1616506225;
+ s=mimecast20190719; t=1616509614;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=tbrppXfxvhrFexKb0ZLHnW/vu1akVPsmGIcPt7LYYOg=;
- b=cRu+0qKcDdxQIatwz4q216lcHudqGk6X7WMdwzHLTmuCdx602TztlaP5Mj+aRLNtXrxEdu
- lN1tyJ3OEYt6BOSXoRDx9cAq+RHvI9znVfpvnzNvRcdTPFCE+aAt47eDFNniyaPuWdKsZx
- If4H/97nlXwtvQh/08ghMLVi6ux+Ozg=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-479-mg_8gteuOKS_RzGr0hKpdw-1; Tue, 23 Mar 2021 09:30:21 -0400
-X-MC-Unique: mg_8gteuOKS_RzGr0hKpdw-1
-Received: from smtp.corp.redhat.com (int-mx02.intmail.prod.int.phx2.redhat.com
- [10.5.11.12])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id D98CD1084D83;
- Tue, 23 Mar 2021 13:30:19 +0000 (UTC)
-Received: from andromeda.redhat.com (unknown [10.40.193.225])
- by smtp.corp.redhat.com (Postfix) with ESMTP id CD410610F3;
- Tue, 23 Mar 2021 13:30:18 +0000 (UTC)
-From: Carlos Maiolino <cmaiolino@redhat.com>
-To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com,
-	javierm@redhat.com
-Subject: [PATCH 2/2] Use 64bit type for filesystem timestamp
-Date: Tue, 23 Mar 2021 14:29:59 +0100
-Message-Id: <20210323132959.1594989-3-cmaiolino@redhat.com>
-In-Reply-To: <20210323132959.1594989-1-cmaiolino@redhat.com>
-References: <20210323132959.1594989-1-cmaiolino@redhat.com>
+ bh=g6m9ITYSEYNEZpyOM7owupaePYxFSAUiWafcRND+efQ=;
+ b=C3bhTTTTMGumLjweKpiXx9cXEM+84kWRt83XCjLtRvPN0H3yxzU+0nxf6wJpsPNuVpVq7/
+ y3sgKabi1N80+iqcc2Ix4SGaiEfNzscjdtIHnYRyevsT4QmXdDfUhzdcqcMIrIOVlg8Cwf
+ eayIoiRj0WBQ0kzq/ZEoJO/a6DmdG1M=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-364-AFEkwANEOD67-RxxB4jf-w-1; Tue, 23 Mar 2021 10:26:51 -0400
+X-MC-Unique: AFEkwANEOD67-RxxB4jf-w-1
+Received: by mail-wr1-f69.google.com with SMTP id x9so1173142wro.9
+ for <grub-devel@gnu.org>; Tue, 23 Mar 2021 07:26:51 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=g6m9ITYSEYNEZpyOM7owupaePYxFSAUiWafcRND+efQ=;
+ b=a8vlA2PD62F8/9HeI+3JtJ4Authf8wf/n4ja1jscJg116Hj6ZKwFuGN1zLCtgm59Mv
+ YA7TW4m6GXy6EjyIv6ZBmOfmmrmJTJSIkxqhF/R+d9wWeEq3kRALgpNiF+6VTs1azK/e
+ ZsiP1b/lFUQrNx/qJpzc/TitvA+0ShF9FVXs1k9TY55m2314P4xLvERzCnprNIhCBx+b
+ nLbNuFaAZvrGTA4WCl2N/DnokSUhNs06h3Rg3zXeUkiFpRs9a0eeJza1z2QkHbs4y0Cl
+ QOore4VuHoTmYW6YX8JBQgCOG/UeaI9nErb010x5m89KR79dvIFMCAjmaIS6lUJ0U61u
+ QntA==
+X-Gm-Message-State: AOAM531X9SOhBZWfODhNGrMPf+hvwKcB0dmosHegUYbrf21IgjYyqedQ
+ mUHdGOk+S/eF3Ga1zpR4jAOy4W1QV839DvTMfqG9F98xnvypKN/in66W+JUq/LPLWHOoRYlhNEj
+ 54utodQiwT70=
+X-Received: by 2002:a7b:c242:: with SMTP id b2mr3779538wmj.119.1616509610179; 
+ Tue, 23 Mar 2021 07:26:50 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJzyoSq2nIv+/qTmASqWZjCnswk+RBSNzh7xNWqB98POtmxCtSQoMPxqxRHXNegSTFI5p6Zo6Q==
+X-Received: by 2002:a7b:c242:: with SMTP id b2mr3779524wmj.119.1616509610043; 
+ Tue, 23 Mar 2021 07:26:50 -0700 (PDT)
+Received: from [192.168.1.101] ([92.176.231.106])
+ by smtp.gmail.com with ESMTPSA id j136sm2911578wmj.35.2021.03.23.07.26.48
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 23 Mar 2021 07:26:48 -0700 (PDT)
+Subject: Re: [PATCH v2] i386-pc: build verifiers API as module
+To: Colin Watson <cjwatson@debian.org>
+Cc: Michael Chang <mchang@suse.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ Marco A Benatto <mbenatto@redhat.com>
+References: <20210318113026.24963-1-mchang@suse.com>
+ <20210322152000.ebheegnkkhpqa4d3@tomti.i.net-space.pl>
+ <20210323041621.GA4480@mercury>
+ <000fc9a9-25cd-4d8c-5472-ac16358d888b@redhat.com>
+ <20210323132715.GP26923@riva.ucam.org>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <7d608009-76cf-68fe-afac-dfa2c739e041@redhat.com>
+Date: Tue, 23 Mar 2021 15:26:47 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.8.0
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.12
+In-Reply-To: <20210323132715.GP26923@riva.ucam.org>
 Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=cmaiolino@redhat.com
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=216.205.24.124; envelope-from=cmaiolino@redhat.com;
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -23
-X-Spam_score: -2.4
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
  RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -72,324 +97,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Mar 2021 13:30:30 -0000
+X-List-Received-Date: Tue, 23 Mar 2021 14:27:04 -0000
 
-Some filesystems nowadays uses 64bit timestamps for timestamps, so,
-update grub_dirhook_info struct to use an int64 type to store mtime.
-This also updates grub_unixtime2datetime() to receive a 64-bit timestamp
-argument and do 64bit-safe divisions.
+On 3/23/21 2:27 PM, Colin Watson wrote:
+> On Tue, Mar 23, 2021 at 12:37:20PM +0100, Javier Martinez Canillas wrote:
 
-Both changes enables grub to support dates beyond y2038.
+[snip]
 
-Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
----
- grub-core/fs/affs.c          |  2 +-
- grub-core/fs/ext2.c          |  2 +-
- grub-core/fs/fat.c           |  4 ++--
- grub-core/fs/hfs.c           |  2 +-
- grub-core/fs/hfsplus.c       |  2 +-
- grub-core/fs/iso9660.c       |  6 +++---
- grub-core/fs/nilfs2.c        |  2 +-
- grub-core/fs/squash4.c       |  2 +-
- grub-core/fs/ufs.c           |  2 +-
- grub-core/fs/zfs/zfs.c       |  2 +-
- grub-core/lib/datetime.c     | 15 ++++++++++++---
- grub-core/net/bootp.c        |  2 +-
- grub-core/normal/misc.c      |  2 +-
- grub-core/tests/sleep_test.c |  4 ++--
- include/grub/datetime.h      |  4 ++--
- include/grub/fs.h            |  4 ++--
- 16 files changed, 33 insertions(+), 24 deletions(-)
+>>
+>> For this particular case, it might be better for distros to just revert commit
+>> 9e95f45ceee ("verifiers: Move verifiers API to kernel image") instead of making
+>> it conditional for i386-pc, adding complexity to the GRUB upstream code IMO.
+> 
+> That would also mean skipping or substantially modifying your lockdown
+> patch that followed it, which requires great care.  I did something like
+> this in various forms for our security updates because there wasn't much
+> choice there, but I'm not keen on it as a long-term solution.
+> 
+> In the long term, we do seem to want to have the verifiers API in the
+> kernel image at least for EFI platforms, don't we?  So reverting that
+> patch entirely seems like a bad move, and Michael's approach seems a
+> reasonable compromise.
+> 
 
-diff --git a/grub-core/fs/affs.c b/grub-core/fs/affs.c
-index 230e26af0..cafcd0fba 100644
---- a/grub-core/fs/affs.c
-+++ b/grub-core/fs/affs.c
-@@ -641,7 +641,7 @@ grub_affs_label (grub_device_t device, char **label)
- }
- 
- static grub_err_t
--grub_affs_mtime (grub_device_t device, grub_int32_t *t)
-+grub_affs_mtime (grub_device_t device, grub_int64_t *t)
- {
-   struct grub_affs_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c
-index 848bf939d..e7dd78e66 100644
---- a/grub-core/fs/ext2.c
-+++ b/grub-core/fs/ext2.c
-@@ -1055,7 +1055,7 @@ grub_ext2_uuid (grub_device_t device, char **uuid)
- 
- /* Get mtime.  */
- static grub_err_t
--grub_ext2_mtime (grub_device_t device, grub_int32_t *tm)
-+grub_ext2_mtime (grub_device_t device, grub_int64_t *tm)
- {
-   struct grub_ext2_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-index 7f775a170..dd82e4ee3 100644
---- a/grub-core/fs/fat.c
-+++ b/grub-core/fs/fat.c
-@@ -737,7 +737,7 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
-  * https://docs.microsoft.com/en-us/windows/win32/fileio/exfat-specification
-  */
- static int
--grub_exfat_timestamp (grub_uint32_t field, grub_uint8_t msec, grub_int32_t *nix) {
-+grub_exfat_timestamp (grub_uint32_t field, grub_uint8_t msec, grub_int64_t *nix) {
-   struct grub_datetime datetime = {
-     .year   = (field >> 25) + 1980,
-     .month  = (field & 0x01E00000) >> 21,
-@@ -891,7 +891,7 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
-  * https://www.ecma-international.org/publications/files/ECMA-ST/Ecma-107.pdf
-  */
- static int
--grub_fat_timestamp (grub_uint16_t time, grub_uint16_t date, grub_int32_t *nix) {
-+grub_fat_timestamp (grub_uint16_t time, grub_uint16_t date, grub_int64_t *nix) {
-   struct grub_datetime datetime = {
-     .year   = (date >> 9) + 1980,
-     .month  = (date & 0x01E0) >> 5,
-diff --git a/grub-core/fs/hfs.c b/grub-core/fs/hfs.c
-index 9a5b7bbe9..f419965d1 100644
---- a/grub-core/fs/hfs.c
-+++ b/grub-core/fs/hfs.c
-@@ -1374,7 +1374,7 @@ grub_hfs_label (grub_device_t device, char **label)
- }
- 
- static grub_err_t
--grub_hfs_mtime (grub_device_t device, grub_int32_t *tm)
-+grub_hfs_mtime (grub_device_t device, grub_int64_t *tm)
- {
-   struct grub_hfs_data *data;
- 
-diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
-index 2a69055c7..19c7b3367 100644
---- a/grub-core/fs/hfsplus.c
-+++ b/grub-core/fs/hfsplus.c
-@@ -1083,7 +1083,7 @@ grub_hfsplus_label (grub_device_t device, char **label)
- 
- /* Get mtime.  */
- static grub_err_t
--grub_hfsplus_mtime (grub_device_t device, grub_int32_t *tm)
-+grub_hfsplus_mtime (grub_device_t device, grub_int64_t *tm)
- {
-   struct grub_hfsplus_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-index 5ec4433b8..ac011950a 100644
---- a/grub-core/fs/iso9660.c
-+++ b/grub-core/fs/iso9660.c
-@@ -178,7 +178,7 @@ static grub_dl_t my_mod;
- 
- 
- static grub_err_t
--iso9660_to_unixtime (const struct grub_iso9660_date *i, grub_int32_t *nix)
-+iso9660_to_unixtime (const struct grub_iso9660_date *i, grub_int64_t *nix)
- {
-   struct grub_datetime datetime;
-   
-@@ -206,7 +206,7 @@ iso9660_to_unixtime (const struct grub_iso9660_date *i, grub_int32_t *nix)
- }
- 
- static int
--iso9660_to_unixtime2 (const struct grub_iso9660_date2 *i, grub_int32_t *nix)
-+iso9660_to_unixtime2 (const struct grub_iso9660_date2 *i, grub_int64_t *nix)
- {
-   struct grub_datetime datetime;
- 
-@@ -1107,7 +1107,7 @@ grub_iso9660_uuid (grub_device_t device, char **uuid)
- 
- /* Get writing time of filesystem. */
- static grub_err_t 
--grub_iso9660_mtime (grub_device_t device, grub_int32_t *timebuf)
-+grub_iso9660_mtime (grub_device_t device, grub_int64_t *timebuf)
- {
-   struct grub_iso9660_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/nilfs2.c b/grub-core/fs/nilfs2.c
-index 9b76982b3..3c248a910 100644
---- a/grub-core/fs/nilfs2.c
-+++ b/grub-core/fs/nilfs2.c
-@@ -1186,7 +1186,7 @@ grub_nilfs2_uuid (grub_device_t device, char **uuid)
- 
- /* Get mtime.  */
- static grub_err_t
--grub_nilfs2_mtime (grub_device_t device, grub_int32_t * tm)
-+grub_nilfs2_mtime (grub_device_t device, grub_int64_t * tm)
- {
-   struct grub_nilfs2_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/squash4.c b/grub-core/fs/squash4.c
-index a5f35c10e..6dd731e23 100644
---- a/grub-core/fs/squash4.c
-+++ b/grub-core/fs/squash4.c
-@@ -1003,7 +1003,7 @@ grub_squash_close (grub_file_t file)
- }
- 
- static grub_err_t
--grub_squash_mtime (grub_device_t dev, grub_int32_t *tm)
-+grub_squash_mtime (grub_device_t dev, grub_int64_t *tm)
- {
-   struct grub_squash_data *data = 0;
- 
-diff --git a/grub-core/fs/ufs.c b/grub-core/fs/ufs.c
-index fca46baa1..34a698b71 100644
---- a/grub-core/fs/ufs.c
-+++ b/grub-core/fs/ufs.c
-@@ -837,7 +837,7 @@ grub_ufs_uuid (grub_device_t device, char **uuid)
- 
- /* Get mtime.  */
- static grub_err_t
--grub_ufs_mtime (grub_device_t device, grub_int32_t *tm)
-+grub_ufs_mtime (grub_device_t device, grub_int64_t *tm)
- {
-   struct grub_ufs_data *data = 0;
- 
-diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
-index f9e755197..cf4d2ab18 100644
---- a/grub-core/fs/zfs/zfs.c
-+++ b/grub-core/fs/zfs/zfs.c
-@@ -3771,7 +3771,7 @@ zfs_uuid (grub_device_t device, char **uuid)
- }
- 
- static grub_err_t 
--zfs_mtime (grub_device_t device, grub_int32_t *mt)
-+zfs_mtime (grub_device_t device, grub_int64_t *mt)
- {
-   struct grub_zfs_data *data;
-   grub_zfs_endian_t ub_endian = GRUB_ZFS_UNKNOWN_ENDIAN;
-diff --git a/grub-core/lib/datetime.c b/grub-core/lib/datetime.c
-index 95b8c9ff5..3e84fa1db 100644
---- a/grub-core/lib/datetime.c
-+++ b/grub-core/lib/datetime.c
-@@ -19,6 +19,7 @@
- 
- #include <grub/datetime.h>
- #include <grub/i18n.h>
-+#include <grub/misc.h>
- 
- static const char *const grub_weekday_names[] =
- {
-@@ -60,9 +61,10 @@ grub_get_weekday_name (struct grub_datetime *datetime)
- 
- 
- void
--grub_unixtime2datetime (grub_int32_t nix, struct grub_datetime *datetime)
-+grub_unixtime2datetime (grub_int64_t nix, struct grub_datetime *datetime)
- {
-   int i;
-+  grub_uint64_t rem;
-   grub_uint8_t months[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-   /* In the period of validity of unixtime all years divisible by 4
-      are bissextile*/
-@@ -75,9 +77,16 @@ grub_unixtime2datetime (grub_int32_t nix, struct grub_datetime *datetime)
-   unsigned secs_in_day;
-   /* Transform C divisions and modulos to mathematical ones */
-   if (nix < 0)
--    days_epoch = -(((unsigned) (SECPERDAY-nix-1)) / SECPERDAY);
-+    /*
-+     * the division here shouldn't be larger than INT_MAX,
-+     * so, it's safe to store the result back in an int
-+     */
-+    days_epoch = -(grub_divmod64(((grub_int64_t)(SECPERDAY) - nix - 1),
-+			        SECPERDAY,
-+				&rem));
-   else
--    days_epoch = ((unsigned) nix) / SECPERDAY;
-+    days_epoch = grub_divmod64(nix, SECPERDAY, &rem);
-+
-   secs_in_day = nix - days_epoch * SECPERDAY;
-   days = days_epoch + 69 * DAYSPERYEAR + 17;
- 
-diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index e33be51f8..6fb562702 100644
---- a/grub-core/net/bootp.c
-+++ b/grub-core/net/bootp.c
-@@ -468,7 +468,7 @@ send_dhcp_packet (struct grub_net_network_level_interface *iface)
-   grub_err_t err;
-   struct grub_net_bootp_packet *pack;
-   struct grub_datetime date;
--  grub_int32_t t = 0;
-+  grub_int64_t t = 0;
-   struct grub_net_buff *nb;
-   struct udphdr *udph;
-   grub_net_network_level_address_t target;
-diff --git a/grub-core/normal/misc.c b/grub-core/normal/misc.c
-index 8bb6da31f..f7e9e3ac4 100644
---- a/grub-core/normal/misc.c
-+++ b/grub-core/normal/misc.c
-@@ -136,7 +136,7 @@ grub_normal_print_device_info (const char *name)
- 	    }
- 	  if (fs->fs_mtime)
- 	    {
--	      grub_int32_t tm;
-+	      grub_int64_t tm;
- 	      struct grub_datetime datetime;
- 	      (fs->fs_mtime) (dev, &tm);
- 	      if (grub_errno == GRUB_ERR_NONE)
-diff --git a/grub-core/tests/sleep_test.c b/grub-core/tests/sleep_test.c
-index 3d11c717c..63f671316 100644
---- a/grub-core/tests/sleep_test.c
-+++ b/grub-core/tests/sleep_test.c
-@@ -32,7 +32,7 @@ static void
- sleep_test (void)
- {
-   struct grub_datetime st, en;
--  grub_int32_t stu = 0, enu = 0;
-+  grub_int64_t stu = 0, enu = 0;
-   int is_delayok;
-   grub_test_assert (!grub_get_datetime (&st), "Couldn't retrieve start time");
-   grub_millisleep (10000);
-@@ -45,7 +45,7 @@ sleep_test (void)
-   if (enu - stu >= 15 && enu - stu <= 17)
-     is_delayok = 1;
- #endif
--  grub_test_assert (is_delayok, "Interval out of range: %d", enu-stu);
-+  grub_test_assert (is_delayok, "Interval out of range: %lld", enu-stu);
- 
- }
- 
-diff --git a/include/grub/datetime.h b/include/grub/datetime.h
-index fef281404..23ae0791c 100644
---- a/include/grub/datetime.h
-+++ b/include/grub/datetime.h
-@@ -48,11 +48,11 @@ grub_err_t grub_set_datetime (struct grub_datetime *datetime);
- int grub_get_weekday (struct grub_datetime *datetime);
- const char *grub_get_weekday_name (struct grub_datetime *datetime);
- 
--void grub_unixtime2datetime (grub_int32_t nix,
-+void grub_unixtime2datetime (grub_int64_t nix,
- 			     struct grub_datetime *datetime);
- 
- static inline int
--grub_datetime2unixtime (const struct grub_datetime *datetime, grub_int32_t *nix)
-+grub_datetime2unixtime (const struct grub_datetime *datetime, grub_int64_t *nix)
- {
-   grub_int32_t ret;
-   int y4, ay;
-diff --git a/include/grub/fs.h b/include/grub/fs.h
-index 302e48d4b..026bc3bb8 100644
---- a/include/grub/fs.h
-+++ b/include/grub/fs.h
-@@ -39,7 +39,7 @@ struct grub_dirhook_info
-   unsigned mtimeset:1;
-   unsigned case_insensitive:1;
-   unsigned inodeset:1;
--  grub_int32_t mtime;
-+  grub_int64_t mtime;
-   grub_uint64_t inode;
- };
- 
-@@ -81,7 +81,7 @@ struct grub_fs
-   grub_err_t (*fs_uuid) (grub_device_t device, char **uuid);
- 
-   /* Get writing time of filesystem. */
--  grub_err_t (*fs_mtime) (grub_device_t device, grub_int32_t *timebuf);
-+  grub_err_t (*fs_mtime) (grub_device_t device, grub_int64_t *timebuf);
- 
- #ifdef GRUB_UTIL
-   /* Determine sectors available for embedding.  */
+Yes, that's a good point. Accepting Michael's patch to fix the issue for
+i386-pc but start pushing back other patches whose goal is to keep the
+GRUB core image minimal seems to be a good middle ground for this topic.
+
+Best regards,
 -- 
-2.29.2
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
 
