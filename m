@@ -1,89 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOhzx-0006ZF-9C
-	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 10:27:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46004)
+	id 1lOi4I-0004rj-MC
+	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 10:31:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47548)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lOhzq-0006W9-V2
- for grub-devel@gnu.org; Tue, 23 Mar 2021 10:27:04 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:49094)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lOhzk-00079M-2p
- for grub-devel@gnu.org; Tue, 23 Mar 2021 10:27:00 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1616509614;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=g6m9ITYSEYNEZpyOM7owupaePYxFSAUiWafcRND+efQ=;
- b=C3bhTTTTMGumLjweKpiXx9cXEM+84kWRt83XCjLtRvPN0H3yxzU+0nxf6wJpsPNuVpVq7/
- y3sgKabi1N80+iqcc2Ix4SGaiEfNzscjdtIHnYRyevsT4QmXdDfUhzdcqcMIrIOVlg8Cwf
- eayIoiRj0WBQ0kzq/ZEoJO/a6DmdG1M=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-364-AFEkwANEOD67-RxxB4jf-w-1; Tue, 23 Mar 2021 10:26:51 -0400
-X-MC-Unique: AFEkwANEOD67-RxxB4jf-w-1
-Received: by mail-wr1-f69.google.com with SMTP id x9so1173142wro.9
- for <grub-devel@gnu.org>; Tue, 23 Mar 2021 07:26:51 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=g6m9ITYSEYNEZpyOM7owupaePYxFSAUiWafcRND+efQ=;
- b=a8vlA2PD62F8/9HeI+3JtJ4Authf8wf/n4ja1jscJg116Hj6ZKwFuGN1zLCtgm59Mv
- YA7TW4m6GXy6EjyIv6ZBmOfmmrmJTJSIkxqhF/R+d9wWeEq3kRALgpNiF+6VTs1azK/e
- ZsiP1b/lFUQrNx/qJpzc/TitvA+0ShF9FVXs1k9TY55m2314P4xLvERzCnprNIhCBx+b
- nLbNuFaAZvrGTA4WCl2N/DnokSUhNs06h3Rg3zXeUkiFpRs9a0eeJza1z2QkHbs4y0Cl
- QOore4VuHoTmYW6YX8JBQgCOG/UeaI9nErb010x5m89KR79dvIFMCAjmaIS6lUJ0U61u
- QntA==
-X-Gm-Message-State: AOAM531X9SOhBZWfODhNGrMPf+hvwKcB0dmosHegUYbrf21IgjYyqedQ
- mUHdGOk+S/eF3Ga1zpR4jAOy4W1QV839DvTMfqG9F98xnvypKN/in66W+JUq/LPLWHOoRYlhNEj
- 54utodQiwT70=
-X-Received: by 2002:a7b:c242:: with SMTP id b2mr3779538wmj.119.1616509610179; 
- Tue, 23 Mar 2021 07:26:50 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJzyoSq2nIv+/qTmASqWZjCnswk+RBSNzh7xNWqB98POtmxCtSQoMPxqxRHXNegSTFI5p6Zo6Q==
-X-Received: by 2002:a7b:c242:: with SMTP id b2mr3779524wmj.119.1616509610043; 
- Tue, 23 Mar 2021 07:26:50 -0700 (PDT)
-Received: from [192.168.1.101] ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id j136sm2911578wmj.35.2021.03.23.07.26.48
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 23 Mar 2021 07:26:48 -0700 (PDT)
-Subject: Re: [PATCH v2] i386-pc: build verifiers API as module
-To: Colin Watson <cjwatson@debian.org>
-Cc: Michael Chang <mchang@suse.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Marco A Benatto <mbenatto@redhat.com>
-References: <20210318113026.24963-1-mchang@suse.com>
- <20210322152000.ebheegnkkhpqa4d3@tomti.i.net-space.pl>
- <20210323041621.GA4480@mercury>
- <000fc9a9-25cd-4d8c-5472-ac16358d888b@redhat.com>
- <20210323132715.GP26923@riva.ucam.org>
-From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <7d608009-76cf-68fe-afac-dfa2c739e041@redhat.com>
-Date: Tue, 23 Mar 2021 15:26:47 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.8.0
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1lOi4C-0004oW-52
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 10:31:32 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38390)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1lOi49-0001GT-Vz
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 10:31:31 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43812 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S170390AbhCWObY (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 23 Mar 2021 15:31:24 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 23 Mar 2021 15:31:21 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Miguel =?iso-8859-1?Q?=C1ngel?= Arruga Vivas 
+	<rosen644835@gmail.com>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org
+Subject: Re: GRUB 2.06~rc1 released
+Message-ID: <20210323143121.ir7kr46jfmjopxjk@tomti.i.net-space.pl>
+References: <20210312195745.42xh57cmbk5lxspd@tomti.i.net-space.pl>
+ <87ft0nryrc.fsf@gmail.com>
 MIME-Version: 1.0
-In-Reply-To: <20210323132715.GP26923@riva.ucam.org>
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
- RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87ft0nryrc.fsf@gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -97,37 +52,136 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Mar 2021 14:27:04 -0000
+X-List-Received-Date: Tue, 23 Mar 2021 14:31:32 -0000
 
-On 3/23/21 2:27 PM, Colin Watson wrote:
-> On Tue, Mar 23, 2021 at 12:37:20PM +0100, Javier Martinez Canillas wrote:
+Hey,
 
-[snip]
+On Mon, Mar 22, 2021 at 04:31:19PM +0100, Miguel Ángel Arruga Vivas wrote:
+> Hi,
+>
+> Daniel Kiper <daniel.kiper@oracle.com> writes:
+>
+> > Translators can use http://alpha.gnu.org/pub/gnu/grub/grub-2.06~rc1.pot for translation.
+> > The pot signature is available at http://alpha.gnu.org/pub/gnu/grub/grub-2.06~rc1.pot.sig
+>
+> Sorry for the delay to report, but during translation I noticed that two
+> messages from the POT file have a problem related to the usage of
+> PRI[ux]GRUB_UINT64_T on format strings. This isn't supported by GNU
+> Gettext as explained on its manual[1], therefore the strings aren't
+> extracted properly by xgettext.
 
->>
->> For this particular case, it might be better for distros to just revert commit
->> 9e95f45ceee ("verifiers: Move verifiers API to kernel image") instead of making
->> it conditional for i386-pc, adding complexity to the GRUB upstream code IMO.
-> 
-> That would also mean skipping or substantially modifying your lockdown
-> patch that followed it, which requires great care.  I did something like
-> this in various forms for our security updates because there wasn't much
-> choice there, but I'm not keen on it as a long-term solution.
-> 
-> In the long term, we do seem to want to have the verifiers API in the
-> kernel image at least for EFI platforms, don't we?  So reverting that
-> patch entirely seems like a bad move, and Michael's approach seems a
-> reasonable compromise.
-> 
+Thank you for the report!
 
-Yes, that's a good point. Accepting Michael's patch to fix the issue for
-i386-pc but start pushing back other patches whose goal is to keep the
-GRUB core image minimal seems to be a good middle ground for this topic.
+> The attached patch provides a trivial solution close to the one proposed
+> by the manual.
 
-Best regards,
--- 
-Javier Martinez Canillas
-Software Engineer - Desktop Hardware Enablement
-Red Hat
+Could you send this patch using "git send-email"?
 
+> From 750ab1afaf54c61d14419b7a5610856879f4851c Mon Sep 17 00:00:00 2001
+> From: =?UTF-8?q?Miguel=20=C3=81ngel=20Arruga=20Vivas?=
+>  <rosen644835@gmail.com>
+> Date: Mon, 22 Mar 2021 16:12:41 +0100
+> Subject: [PATCH] i18n: Format large integers before the translation message.
+>
+> GNU gettext only supports C99 macros for integral types, more specific
+> macros should be used to format the number to a string before the
+> internationalization, as explained on the section of gettext's manual
+> "Preparing Strings":
+> <http://www.gnu.org/software/gettext/manual/html_node/Preparing-Strings.html#No-string-concatenation>
+
+Could you add your SOB here?
+
+...and some nits below...
+
+> ---
+>  grub-core/disk/luks2.c             |  5 ++++-
+>  grub-core/efiemu/i386/loadcore64.c | 14 ++++++++++----
+>  grub-core/kern/arm64/dl.c          | 12 ++++++++----
+>  grub-core/kern/ia64/dl.c           | 12 ++++++++----
+>  grub-core/kern/riscv/dl.c          | 13 +++++++++----
+>  grub-core/kern/sparc64/dl.c        | 11 +++++++----
+>  grub-core/kern/x86_64/dl.c         | 12 ++++++++----
+>  7 files changed, 54 insertions(+), 25 deletions(-)
+>
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index 125e8609a..5525e3c66 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -612,6 +612,7 @@ luks2_recover_key (grub_disk_t source,
+>    /* Try all keyslot */
+>    for (json_idx = 0; json_idx < size; json_idx++)
+>      {
+> +      char indexstr[21]; /* log10 (2^64) ~ 20, plus nul character.  */
+>        typeof (source->total_sectors) max_crypt_sectors = 0;
+>
+>        grub_errno = GRUB_ERR_NONE;
+> @@ -732,11 +733,13 @@ luks2_recover_key (grub_disk_t source,
+>  	  continue;
+>  	}
+>
+> +      grub_snprintf (indexstr, sizeof (indexstr) - 1, "%" PRIuGRUB_UINT64_T,
+> +		     keyslot.idx);
+>        /*
+>         * TRANSLATORS: It's a cryptographic key slot: one element of an array
+>         * where each element is either empty or holds a key.
+>         */
+> -      grub_printf_ (N_("Slot \"%" PRIuGRUB_UINT64_T "\" opened\n"), keyslot.idx);
+> +      grub_printf_ (N_("Slot \"%s\" opened\n"), indexstr);
+>
+>        candidate_key_len = keyslot.key_size;
+>        break;
+> diff --git a/grub-core/efiemu/i386/loadcore64.c b/grub-core/efiemu/i386/loadcore64.c
+> index 7316efc39..ea0b207c2 100644
+> --- a/grub-core/efiemu/i386/loadcore64.c
+> +++ b/grub-core/efiemu/i386/loadcore64.c
+> @@ -121,10 +121,16 @@ grub_arch_efiemu_relocate_symbols64 (grub_efiemu_segment_t segs,
+>  		      return err;
+>                      break;
+>  		  default:
+> -		    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> -				       N_("relocation 0x%" PRIxGRUB_UINT64_T
+> -					  " is not implemented yet"),
+> -				       ELF_R_TYPE (rel->r_info));
+> +		    {
+> +		      char rel_info[17]; /* log16 (2^64) = 16, plus nul.  */
+
+Please add empty line here and s/nul/NUL/.
+
+> +		      grub_snprintf (rel_info, sizeof (rel_info) - 1,
+> +				     "%" PRIxGRUB_UINT64_T,
+> +				     ELF_R_TYPE (rel->r_info));
+> +		      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> +					 N_("relocation 0x%s"
+> +					    " is not implemented yet"),
+> +					 rel_info);
+
+Please merge all these 3 lines into one, i.e:
+  N_("relocation 0x%s" is not implemented yet"), rel_info);
+
+> +		    }
+>  		  }
+>  	      }
+>  	  }
+> diff --git a/grub-core/kern/arm64/dl.c b/grub-core/kern/arm64/dl.c
+> index 401672374..566bb84e0 100644
+> --- a/grub-core/kern/arm64/dl.c
+> +++ b/grub-core/kern/arm64/dl.c
+> @@ -183,10 +183,14 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+>  	  break;
+>
+>  	default:
+> -	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> -			     N_("relocation 0x%" PRIxGRUB_UINT64_T
+> -				" is not implemented yet"),
+> -			     ELF_R_TYPE (rel->r_info));
+> +	  {
+> +	    char rel_info[17]; /* log16 (2^64) = 16, plus nul.  */
+
+Ditto and below please...
+
+Does this patch fix all PRI* translation issues?
+
+When I get next version of patch from you I will rebuild and update pot file.
+
+Daniel
 
