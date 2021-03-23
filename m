@@ -1,42 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOmtx-00029Q-GV
-	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 15:41:18 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36096)
+	id 1lOnhW-0004qI-DX
+	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 16:32:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52982)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOmtq-00026Y-9Y
- for grub-devel@gnu.org; Tue, 23 Mar 2021 15:41:11 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:38855)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOmto-0000On-5G
- for grub-devel@gnu.org; Tue, 23 Mar 2021 15:41:09 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:47328 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2097735AbhCWTlE (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 23 Mar 2021 20:41:04 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 23 Mar 2021 20:41:02 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 0/4] Various LUKS2 improvements
-Message-ID: <20210323194102.7opygkm75socaflo@tomti.i.net-space.pl>
-References: <cover.1616198999.git.development@efficientek.com>
- <20210323174359.uznlj7x5nfha6kwy@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lOnhS-0004nF-KE
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 16:32:28 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:34687)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lOnhQ-0007Ef-JY
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 16:32:26 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lOnhH-002dHu-I6; Tue, 23 Mar 2021 21:32:15 +0100
+Received: from p57bd9564.dip0.t-ipconnect.de ([87.189.149.100]
+ helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
+ with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1lOnhH-000is5-BZ; Tue, 23 Mar 2021 21:32:15 +0100
+Subject: Re: [SECURITY PATCH 108/117] util/mkimage: Refactor section setup to
+ use a helper
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Peter Jones <pjones@redhat.com>, debian-ia64 <debian-ia64@lists.debian.org>,
+ Sergei Trofimovich <slyfox@gentoo.org>, Jessica Clarke <jrtc27@debian.org>
+References: <20210302180056.zq4bk2w2cuqhbvx3@tomti.i.net-space.pl>
+ <20210302180204.23887-108-daniel.kiper@oracle.com>
+ <ebc578e5-a679-db58-9e83-8a2da28918f8@physik.fu-berlin.de>
+ <7bd6a124-e1fc-515e-6e92-01b8b8de3ecc@physik.fu-berlin.de>
+ <20210323193523.n4sx4wyhwjpekciu@tomti.i.net-space.pl>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <fd340944-48eb-58de-c866-794af7ccdc34@physik.fu-berlin.de>
+Date: Tue, 23 Mar 2021 21:32:13 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.8.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210323174359.uznlj7x5nfha6kwy@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20210323193523.n4sx4wyhwjpekciu@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 87.189.149.100
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -49,30 +64,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Mar 2021 19:41:11 -0000
+X-List-Received-Date: Tue, 23 Mar 2021 20:32:28 -0000
 
-On Tue, Mar 23, 2021 at 06:43:59PM +0100, Daniel Kiper wrote:
-> On Fri, Mar 19, 2021 at 07:14:47PM -0500, Glenn Washburn wrote:
-> > Patch #1: Allows GRUB to be more resilient in the fact or unexpected json
-> >   data, thus allowing access to LUKS2 volumes in cases where currently it
-> >   would be inaccessible
-> > Patch #2-3: Add some text to go along with the error in case it gets
-> >   bubbled up to the user
-> > Patch #4: Simplifies some error handling and makes the code a little easier
-> >   to read
-> >
-> > Glenn
-> >
-> > Glenn Washburn (4):
-> >   luks2: Continue trying all keyslots even if there are some failures
-> >   luks2: Add error message strings to crypto errors
-> >   luks2: Add error message strings to errors in luks2_read_header
-> >   luks2: Fix potential grub_free with NULL pointer
->
-> Are there any of these patches critical and should be applied before release?
+Hi Daniel!
 
-...and may I ask you to send me links to the patches which you send to
-the grub-devel recently which should be taken into 2.06 release?
+On 3/23/21 8:35 PM, Daniel Kiper wrote:
+>> Any chance someone could have a look at this? As explained in the follow-up mails,
+>> the problem is that the pointer pointing to the modules location in the core image
+>> deviate from the actual modules location as the former was updated but the former
+>> not.
+> 
+> I chatted about that with Javier yesterday. He told me he will take
+> a look at the issue...
 
-Daniel
+Great, thanks.
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+
 
