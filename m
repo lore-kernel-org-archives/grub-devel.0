@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOlON-00021D-6G
-	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 14:04:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49304)
+	id 1lOlSv-0006Zo-CG
+	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2021 14:09:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50526)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOlO5-0001rw-Vl
- for grub-devel@gnu.org; Tue, 23 Mar 2021 14:04:22 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:38711)
+ id 1lOlSm-0006TZ-Tt
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 14:09:09 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38721)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lOlO3-0007IQ-TZ
- for grub-devel@gnu.org; Tue, 23 Mar 2021 14:04:17 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44040 "EHLO
+ id 1lOlSk-0001Ic-SU
+ for grub-devel@gnu.org; Tue, 23 Mar 2021 14:09:08 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44048 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2093903AbhCWSED (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 23 Mar 2021 19:04:03 +0100
+ id S2097718AbhCWSJD (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 23 Mar 2021 19:09:03 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 23 Mar 2021 19:04:00 +0100
+Date: Tue, 23 Mar 2021 19:09:01 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-Cc: grub-devel@gnu.org, Matthias Lange <matthias.lange@kernkonzept.com>
-Subject: Re: [PATCH 0/5] serial: Add MMIO & SPCR support for AWS EC2 metal
- instances
-Message-ID: <20210323180400.u62z67z6ab3b7hd2@tomti.i.net-space.pl>
-References: <20210318220728.495970-1-benh@kernel.crashing.org>
+To: Carlos Maiolino <cmaiolino@redhat.com>
+Cc: grub-devel@gnu.org, daniel.kiper@oracle.com, javierm@redhat.com
+Subject: Re: [PATCH 0/2] Enable bigtime feature for xfs driver
+Message-ID: <20210323180901.jovj6ccyxxk3ekpf@tomti.i.net-space.pl>
+References: <20210323132959.1594989-1-cmaiolino@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20210318220728.495970-1-benh@kernel.crashing.org>
+In-Reply-To: <20210323132959.1594989-1-cmaiolino@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,16 +48,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Mar 2021 18:04:29 -0000
+X-List-Received-Date: Tue, 23 Mar 2021 18:09:13 -0000
 
-Hi Benjamin,
+Hey Carlos,
 
-On Fri, Mar 19, 2021 at 09:07:23AM +1100, Benjamin Herrenschmidt wrote:
-> (Apologies if that got sent twice, there was an issue with my setup
-> yesterday causing it to be sent with the wrong From: line)
+On Tue, Mar 23, 2021 at 02:29:57PM +0100, Carlos Maiolino wrote:
+> Hello.
+> First, my apologies if I messed up with code styling here somehow, it's the
+> first time I send a patch to grub.
 >
-> This series adds support for the serial console of AWS EC2 "metal" x86
-> instances to grub. This requires two improvements:
+> This series enable grub's xfs driver to recognize new xfs's feature bigtime,
+> which aims to fix the y2038 timestamps problems.
 
 Thank you for your patches. Sadly we are in code freeze stage before
 release. So, your patch set does not count as a release material at this
