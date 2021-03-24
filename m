@@ -1,66 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOui4-0006e5-HU
-	for mharc-grub-devel@gnu.org; Wed, 24 Mar 2021 00:01:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39148)
+	id 1lOv47-0006jd-Rw
+	for mharc-grub-devel@gnu.org; Wed, 24 Mar 2021 00:24:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43590)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lOui2-0006do-Ku
- for grub-devel@gnu.org; Wed, 24 Mar 2021 00:01:30 -0400
-Received: from mail-oo1-xc35.google.com ([2607:f8b0:4864:20::c35]:38411)
+ id 1lOv43-0006i9-Me
+ for grub-devel@gnu.org; Wed, 24 Mar 2021 00:24:16 -0400
+Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331]:42577)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lOuhx-0004Yr-Pb
- for grub-devel@gnu.org; Wed, 24 Mar 2021 00:01:30 -0400
-Received: by mail-oo1-xc35.google.com with SMTP id
- n12-20020a4ad12c0000b02901b63e7bc1b4so5497500oor.5
- for <grub-devel@gnu.org>; Tue, 23 Mar 2021 21:01:24 -0700 (PDT)
+ id 1lOv3z-0001cE-Vu
+ for grub-devel@gnu.org; Wed, 24 Mar 2021 00:24:13 -0400
+Received: by mail-ot1-x331.google.com with SMTP id
+ 31-20020a9d00220000b02901b64b9b50b1so21760902ota.9
+ for <grub-devel@gnu.org>; Tue, 23 Mar 2021 21:24:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=PRWZpK3FqS2GMs0V/u9c9wEqwTZWtZ/BmxqJZWEi1XY=;
- b=acI+m8K5X+/LIF2HH0GVG2pIoebxyDEklzV6WBv6JHY1d8kNeDzgr74DZWpg+3OmZm
- 1vSXilqv9GfOGd9Vq6M7V9TndkUUKX1F2JvJmHlFZ1Q00IvP/SkBA6/wL1J8SDFp4X1V
- 98yNZb0c2IV+0r6NfzkpelUjgJYUbfsMmWcqXnsou5qR3j+fQmTIbuDmWhtobk9OrAS9
- bnResIGQrdnkpSKNmEVg5mfek8Eehyoy8AAPqkBVvGt0vBP+nfa2MU9yY1Z/mC6+AjMW
- k5jmmgoCRq20Nj5AXoMPDlDbSUxXsFcCWY0Ak/gJ8JQDnnXUTLvLEsX9HxIMNTmUDayY
- gFCA==
+ bh=bRqGnBmQnZ8oLhP/1POcAhltExq4QSfn0CgNp4FfxLE=;
+ b=TQeOZ/7FAJlh7AeuiCg5WbVkne1SEGzpQFwQW0qTKKvn3+2WFM5mXpU2Xxi+GJa4aw
+ EgemFZ64YCjWYLyj1Ud66/vluuK9itbhMEufMtlIiaojYc9HABUslj1i9WVQ2+hD6AHu
+ 9P/YAgDjG28kaeix3GSbdK3T9rB4JBk4nSkln7D5qh2vrhCd5yxWGLBBdO9+eNOrBqEQ
+ V/1YaHLGYBOoe5PQ3WmINDn0J06QbhrWyI4Jx7tXkiQqqSmCM2UOhjjE6T8h8mU5wmjK
+ lRQUZ1s7lNQ1l/Kgjf9AS5+q2/lU+A+rhfGGaBKW2NLtAKcC4HZpSXKKTlzrvm+cmFzg
+ CWKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=PRWZpK3FqS2GMs0V/u9c9wEqwTZWtZ/BmxqJZWEi1XY=;
- b=Taopf6LdvDDMBl9U5aEteS5K1f+2/kg2IWtMOuSYvjucvx64zR/HyN/UkSIjUGri3d
- aWZP/kCILGzVgGFINSSduintxAHYJCeHwg92PM64v8IDkoGtT9Jo9lUEFkNMNwKukO4g
- ZRHZAVhBHYpMxeJ9w3f7rxqUD6XLqMjP9CwKTO4EATGpmuZmorYK3r3N4Dp/w+dDR6qd
- UZJWize9eqAAB5LbSB9UGtUUxWsR/Z74o327vm6T3ycjPKChtBKuHWZ7NaQulHoPO332
- Xmj82vWUkPxz6lQ2I7Yo4Jm9G5qaatgktc4NyqdfqXSs4QJfcwKN/248zKET1Xlm2Plr
- K85w==
-X-Gm-Message-State: AOAM533dWfy8MKPZQJIn4aM7DresRjhQ4z6qw+OjZ/uoSdP+Di+lLp9J
- 0VgxPMQSD7RrmkpM3AEpV7TNMA==
-X-Google-Smtp-Source: ABdhPJxPUo6QGicYZ41C4NRep0TBAJS8nQAnlc0TjUqPrwP4dAG2RO7ZPKHQfb9ZeT+ySYpxJ7tfCg==
-X-Received: by 2002:a4a:ab08:: with SMTP id i8mr1042728oon.40.1616558483318;
- Tue, 23 Mar 2021 21:01:23 -0700 (PDT)
+ bh=bRqGnBmQnZ8oLhP/1POcAhltExq4QSfn0CgNp4FfxLE=;
+ b=jQ9yR+Q7jI9VZdp6Na5p5j34Dgma6x1yXlvrZWswnfjiVcY7ap1b+Prx/UQJlfGFpi
+ 2DEBK3Ue+LltWiT4hcAhYRAoeeAiKWgYuhlzd4YSTYMXmJ/9rNyoP/ZgN4Ksccj+FAW/
+ Dlc6HgrBZPbhsxvNHpFhr+jAwXg3gksryIIx5hvuxINJuxJzvSuE0RL423PutfxTWe7K
+ sHNYyInVC4QDUqZmLbwADAmo4XvQ/PQqV7QiUjDNl7i7Oc5iSYR7IGB3gDkSVBdy5jez
+ c1Htk+Mv/wsAxJRMkJXVWNhlmoEd9+qXNPJP0cCFxYwUp0CB3mHPQOshyNbGqSC+Kw6p
+ PvhQ==
+X-Gm-Message-State: AOAM533MAJSX0YVUImvyJDbxw0GayJiszw8383ajt9TmMDH+Hpx/x7Zh
+ BFyTUpS7/iHg5bpGB0TSoyKgvS/X4nwnGw==
+X-Google-Smtp-Source: ABdhPJxiP2bUzkOeu/1fgXY3ydB/7/wfy5QnVGcQpIk38l+pwkUK27Gh2HUgHx3iHnp6l9aekAU2mA==
+X-Received: by 2002:a05:6830:118c:: with SMTP id
+ u12mr1453533otq.86.1616559850497; 
+ Tue, 23 Mar 2021 21:24:10 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([2605:a601:ab16:db00:d839:8624:68ad:69fe])
- by smtp.gmail.com with ESMTPSA id r10sm269361ots.33.2021.03.23.21.01.22
+ by smtp.gmail.com with ESMTPSA id g18sm257822otl.16.2021.03.23.21.24.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 23 Mar 2021 21:01:22 -0700 (PDT)
-Date: Tue, 23 Mar 2021 23:01:20 -0500
+ Tue, 23 Mar 2021 21:24:10 -0700 (PDT)
+Date: Tue, 23 Mar 2021 23:24:06 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 0/4] Various LUKS2 improvements
-Message-ID: <20210323230120.3a66ba87@crass-HP-ZBook-15-G2>
-In-Reply-To: <20210323174359.uznlj7x5nfha6kwy@tomti.i.net-space.pl>
-References: <cover.1616198999.git.development@efficientek.com>
- <20210323174359.uznlj7x5nfha6kwy@tomti.i.net-space.pl>
+To: Mihai Moldovan <ionic@ionic.de>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
+ <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v2 0/2] cryptodisk: Allows UUIDs to be compared in a
+ dash-insensitive manner
+Message-ID: <20210323232406.7c93d7f0@crass-HP-ZBook-15-G2>
+In-Reply-To: <aec796d4-2d30-7701-ef49-d26de4bd778f@ionic.de>
+References: <cover.1616356604.git.development@efficientek.com>
+ <aec796d4-2d30-7701-ef49-d26de4bd778f@ionic.de>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::c35;
- envelope-from=development@efficientek.com; helo=mail-oo1-xc35.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::331;
+ envelope-from=development@efficientek.com; helo=mail-ot1-x331.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,43 +82,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Mar 2021 04:01:31 -0000
+X-List-Received-Date: Wed, 24 Mar 2021 04:24:17 -0000
 
-On Tue, 23 Mar 2021 18:43:59 +0100
-Daniel Kiper <dkiper@net-space.pl> wrote:
+On Mon, 22 Mar 2021 23:53:16 +0100
+Mihai Moldovan <ionic@ionic.de> wrote:
 
-> On Fri, Mar 19, 2021 at 07:14:47PM -0500, Glenn Washburn wrote:
-> > Patch #1: Allows GRUB to be more resilient in the fact or
-> > unexpected json data, thus allowing access to LUKS2 volumes in
-> > cases where currently it would be inaccessible
-> > Patch #2-3: Add some text to go along with the error in case it gets
-> >   bubbled up to the user
-> > Patch #4: Simplifies some error handling and makes the code a
-> > little easier to read
-> >
-> > Glenn
-> >
-> > Glenn Washburn (4):
-> >   luks2: Continue trying all keyslots even if there are some
-> > failures luks2: Add error message strings to crypto errors
-> >   luks2: Add error message strings to errors in luks2_read_header
-> >   luks2: Fix potential grub_free with NULL pointer
+> * On 3/21/21 9:06 PM, Glenn Washburn wrote:
+> > I have another version of grub_uuidcasecmp which is more efficient
+> > by not copying the UUID bytes to another buffer to strip out the
+> > dashes. [...]
 > 
-> Are there any of these patches critical and should be applied before
-> release?
+> At first, I didn't understand why you would need to copy the original
+> UUIDs in the first place, but then ...
+> 
+> 
+> > However, I'm not sure we're so memory constrained that the added
+> > complexity (its not trivial to verify correctness) is worth it
+> > here, so I've chosen to submit this simpler version.
+> 
+> I don't think that memory is so scarce that allocating two tiny
+> string buffers on the stack would be problematic, but ...
+> 
+> 
+> > If that assumption isn't valid, I can submit
+> > the more complex version. This current version uses an extra buffer
+> > copy in grub_uuidcasecmp to strip out dashes so that
+> > grub_strncasecmp can be called.
+> 
+> Do you do all of that just to be able to use grub_strncasecmp()?
+> 
+> 
+> Wouldn't it make more sense to just duplicate a bit of code in this
+> case and do away with all additional buffers and complexities?
+> 
+> 
+> Untested, written from the top of my head without any syntax check or
+> the like:
+> 
+> 
+> static inline int
+> grub_uuidcasecmp (const char *uuid1, const char *uuid2, grub_size_t n)
+> {
+>   const char *s1 = uuid1,
+>              *s2 = uuid2;
+> 
+>   /*
+>    * Assume that n is the number of valid non-dash characters in a
+> UUID
+>    * and that both UUIDs are sized the same.
+>    */
+>   for (grub_size_t i = 0; i < n; ++i)
+>   {
+>     /* Skip forward to non-dash on both UUIDs. */
+>     while ('-' == *s1)
+>     {
+>       ++s1;
+>     }
+> 
+>     while ('-' == *s2)
+>     {
+>       ++s2;
+>     }
+> 
+>     if (grub_tolower (*s1) != grub_tolower (*s2))
+>     {
+>       break;
+>     }
+> 
+>     ++s1;
+>     ++s2;
+>   }
+> 
+>   return (int) grub_tolower ((grub_uint8_t) *s1)
+>     - (int) grub_tolower ((grub_uint8_t) *s2);
+> }
 
-None of these are critical. Considering the length of time between grub
-releases, the first one might be worth considering. If there is a
-non-standard key slot (eg. Someone adds their own KDF) that is before a
-standard key slot, we will currently bail and not even check further
-keyslots. This can be mitigated by the user making sure that
-non-standard keyslots are after standard ones (but that may not
-necessarily mean that the key index is larger depending if the json
-writer is not sorting keys).
+Aside from the fact that this doesn't handle negative values of n, this
+would be fine. 
 
-I'm fine with it not being included too. I would guess this use-case is
-very improbable.
+> That is, admittedly, copying the actual part of grub_strncasecmp(),
+> but we're doing away with all copies and additional buffers and it's
+> different enough to warrant being a different function, I figure.
+
+I don't think its as big a deal as it sounds. There are just two extra
+arrays on the stack, so not memory management issues. Partly I chose to
+implement it the way I did by using grub_strncasecmp because its pretty
+trivial to see just by looking at the patches that I'm not changing any
+core logic. But I'm not wedded to my implementation, I just want this
+functionality. If I get time, I'll make a new version taking this in to
+account.
 
 Glenn
-
 
