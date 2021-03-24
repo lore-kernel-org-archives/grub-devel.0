@@ -1,50 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lOwJM-0004iE-TL
-	for mharc-grub-devel@gnu.org; Wed, 24 Mar 2021 01:44:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58388)
+	id 1lP19q-0001UZ-N0
+	for mharc-grub-devel@gnu.org; Wed, 24 Mar 2021 06:54:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44286)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1lOwJL-0004go-J5
- for grub-devel@gnu.org; Wed, 24 Mar 2021 01:44:07 -0400
-Received: from ionic.de ([87.98.244.45]:51771 helo=mail.ionic.de)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <ionic@ionic.de>) id 1lOwIu-0008Rx-B7
- for grub-devel@gnu.org; Wed, 24 Mar 2021 01:44:07 -0400
-Authentication-Results: root24.eu; spf=softfail (domain owner 
- discourages use of this host) smtp.mailfrom=ionic.de 
- (client-ip=217.92.117.31; helo=home.ionic.de; 
- envelope-from=ionic@ionic.de; receiver=<UNKNOWN>)
-Received: from [192.168.0.46] (home.ionic.de [217.92.117.31])
- by mail.ionic.de (Postfix) with ESMTPSA id 701DD4F0046E
- for <grub-devel@gnu.org>; Wed, 24 Mar 2021 05:43:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ionic.de; s=default;
- t=1616564615; bh=cz4nkXNzl3byTAwDG+MC9Xr30OiHVIRsW42LanV5+/w=;
- h=To:References:From:Subject:Date:In-Reply-To:From;
- b=Q78bUyMdAtDEm9lf1iLNFUACgykPXYVNwFOw567RnV1bPKu6ast8xQgm3ifnQ03zI
- XnS74QoOMrtyBy718NHn2NCQ646FS751GEAlYxwWUx1XTPcKOawbz1GdNVZUjKOYaU
- E71EbQlZyHRsfd7XX5KNheEo+FGHpOz9tqnyL7sU=
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <cover.1616356604.git.development@efficientek.com>
- <aec796d4-2d30-7701-ef49-d26de4bd778f@ionic.de>
- <20210323232406.7c93d7f0@crass-HP-ZBook-15-G2>
-From: Mihai Moldovan <ionic@ionic.de>
-Subject: Re: [PATCH v2 0/2] cryptodisk: Allows UUIDs to be compared in a
- dash-insensitive manner
-Message-ID: <8e9f6d32-5d2c-3f1f-1286-5e402011f611@ionic.de>
-Date: Wed, 24 Mar 2021 06:43:34 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.6.0
+ (Exim 4.90_1) (envelope-from <cmaiolino@redhat.com>)
+ id 1lP19p-0001S6-2G
+ for grub-devel@gnu.org; Wed, 24 Mar 2021 06:54:37 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:51924)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
+ (Exim 4.90_1) (envelope-from <cmaiolino@redhat.com>)
+ id 1lP19l-00066G-0s
+ for grub-devel@gnu.org; Wed, 24 Mar 2021 06:54:35 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1616583270;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=3kJaFJ5F/POWhWbYYueU9BLniyb8W9eZ6wCPnXGHVVU=;
+ b=GYqmtNszX1ch3UQsOxRksxZTaapruFoMRXHUun4jqgqI25Atc7QBDnSftqRoozv/CJH6KI
+ 8RXxiIFe9LzpK0D1eMOuNS4h99dYX74FyZWux024slUUPojPCzkfvpzYkKORFtDefBEN2c
+ 5pMwToiDUemS3JXGoAsf2tzGrRX75i0=
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
+ [209.85.218.70]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-495-75YRtmyrMzCs5sIGM-UgiQ-1; Wed, 24 Mar 2021 06:54:28 -0400
+X-MC-Unique: 75YRtmyrMzCs5sIGM-UgiQ-1
+Received: by mail-ej1-f70.google.com with SMTP id sa29so735497ejb.4
+ for <grub-devel@gnu.org>; Wed, 24 Mar 2021 03:54:28 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to;
+ bh=3kJaFJ5F/POWhWbYYueU9BLniyb8W9eZ6wCPnXGHVVU=;
+ b=cIFTQTg4W0M14cJVJqZJO9niHub103C2KmQMDN/mJFh1qjuI8Jqlk7X4i8X1Zztw+W
+ /dxzuPBHIfQ8xKPsNhZvJ7/Gr1bcaRApzMxDkg4n6D8NZcdBSdH2+WYFYinVyLalI5pA
+ gwVmqoiwh23WMWIU9PqO6jOSxjF1+k+YHIVjy1wsYGYdCdyvvezgU08/uZvZ6A1sNZ+r
+ z3CknJwiRnP3MJAfPvkeGy5nfVzdlO5bUzt0Q8YgEw63W7wSuABpsYxgThQiBnD+qomd
+ Kj6gUA2ug9/fXcipx9s5WqtFgT2sVLwCY7S8I8Q9k0/qqO1Gxl8IqnUWZtbm+adPaiHo
+ zZ3w==
+X-Gm-Message-State: AOAM531agYPq1XhrkB/dAjclrixrnZyMIYKmaptxFBbSUVnMffnkb7XC
+ 4hh1TI8CnnjL1vwkEg2t8G0nZf/cTEHHWonWVnnE1eixzR19rr4hVCsJFwR1ofr6k6EV0igLwn1
+ p6cpQ5TzpfD4=
+X-Received: by 2002:a17:906:b846:: with SMTP id
+ ga6mr2941940ejb.542.1616583267877; 
+ Wed, 24 Mar 2021 03:54:27 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJwjNaLQ5T4ZEGXFRGpxQ6UaaXH0NiX0/7SNae+0a+xnYILfpc8CFnqsPfcJy1bYe0zARSUKNw==
+X-Received: by 2002:a17:906:b846:: with SMTP id
+ ga6mr2941929ejb.542.1616583267726; 
+ Wed, 24 Mar 2021 03:54:27 -0700 (PDT)
+Received: from andromeda.lan (ip4-46-39-172-19.cust.nbox.cz. [46.39.172.19])
+ by smtp.gmail.com with ESMTPSA id dg26sm942104edb.88.2021.03.24.03.54.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 24 Mar 2021 03:54:27 -0700 (PDT)
+Date: Wed, 24 Mar 2021 11:54:25 +0100
+From: Carlos Maiolino <cmaiolino@redhat.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, daniel.kiper@oracle.com, javierm@redhat.com
+Subject: Re: [PATCH 0/2] Enable bigtime feature for xfs driver
+Message-ID: <20210324105425.vem5wohp76jaj2tx@andromeda.lan>
+References: <20210323132959.1594989-1-cmaiolino@redhat.com>
+ <20210323180901.jovj6ccyxxk3ekpf@tomti.i.net-space.pl>
 MIME-Version: 1.0
-In-Reply-To: <20210323232406.7c93d7f0@crass-HP-ZBook-15-G2>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="xyGgyi8RUOBJ9FG85UW0M0pQSoB9vVxKu"
-Received-SPF: pass client-ip=87.98.244.45; envelope-from=ionic@ionic.de;
- helo=mail.ionic.de
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+In-Reply-To: <20210323180901.jovj6ccyxxk3ekpf@tomti.i.net-space.pl>
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=cmaiolino@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Received-SPF: pass client-ip=216.205.24.124; envelope-from=cmaiolino@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -58,106 +88,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Mar 2021 05:44:08 -0000
+X-List-Received-Date: Wed, 24 Mar 2021 10:54:37 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---xyGgyi8RUOBJ9FG85UW0M0pQSoB9vVxKu
-Content-Type: multipart/mixed; boundary="xbV0jjrxcruR5xlCTIpJlPkxcU5XnPO1C";
- protected-headers="v1"
-From: Mihai Moldovan <ionic@ionic.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <8e9f6d32-5d2c-3f1f-1286-5e402011f611@ionic.de>
-Subject: Re: [PATCH v2 0/2] cryptodisk: Allows UUIDs to be compared in a
- dash-insensitive manner
-References: <cover.1616356604.git.development@efficientek.com>
- <aec796d4-2d30-7701-ef49-d26de4bd778f@ionic.de>
- <20210323232406.7c93d7f0@crass-HP-ZBook-15-G2>
-In-Reply-To: <20210323232406.7c93d7f0@crass-HP-ZBook-15-G2>
+On Tue, Mar 23, 2021 at 07:09:01PM +0100, Daniel Kiper wrote:
+> Hey Carlos,
+> 
+> On Tue, Mar 23, 2021 at 02:29:57PM +0100, Carlos Maiolino wrote:
+> > Hello.
+> > First, my apologies if I messed up with code styling here somehow, it's the
+> > first time I send a patch to grub.
+> >
+> > This series enable grub's xfs driver to recognize new xfs's feature bigtime,
+> > which aims to fix the y2038 timestamps problems.
+> 
+> Thank you for your patches. Sadly we are in code freeze stage before
+> release. So, your patch set does not count as a release material at this
+> point. I will take a look at it after release. Sorry for the inconvenience.
+> 
 
---xbV0jjrxcruR5xlCTIpJlPkxcU5XnPO1C
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+Thanks Daniel. I don't know much about grub schedule, thanks for letting me
+know.
 
-* On 3/24/21 5:24 AM, Glenn Washburn wrote:
-> Aside from the fact that this doesn't handle negative values of n, this=
+> Daniel
+> 
 
-> would be fine.
+-- 
+Carlos
 
-Neither do the original version or grub_strncasecmp()... and if you *can*=
- get n
-to be negative, I'd be highly impressed!
-
-Jokes aside, it's unsigned, so there's no way for it to become negative. =
-It
-should probably handle 0 =3D=3D n in a different way like grub_strncasecm=
-p() does,
-but that's easily added.
-
-
-> I don't think its as big a deal as it sounds. There are just two extra
-> arrays on the stack, so not memory management issues.
-
-Agree.
-
-
-> Partly I chose to implement it the way I did by using grub_strncasecmp
-> because its pretty trivial to see just by looking at the patches that I=
-'m
-> not changing any core logic.
-
-Yeah, that's pretty obvious by it using grub_strncasecmp() in the end, bu=
-t my
-arguments would be that we don't need two passes over the input strings i=
-nstead
-of just one and could avoid the copies entirely. (Yes, these arguments ar=
-e
-clearly over-optimizations.)
-
-Also, semantically, UUID parsing *is* different from simple string parsin=
-g,
-which is also better reflected there.
-
-
-> But I'm not wedded to my implementation, I just want this
-> functionality. If I get time, I'll make a new version taking this in to=
-
-> account.
-
-I'm not in any way authoritative, just adding my thoughts. :)
-
-I don't really care which version gets in, but I figured that since it mi=
-ght be
-a while until this lands in grub proper, I could still offer some insight=
-s.
-
-
-
-Mihai
-
-
---xbV0jjrxcruR5xlCTIpJlPkxcU5XnPO1C--
-
---xyGgyi8RUOBJ9FG85UW0M0pQSoB9vVxKu
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature"
-
------BEGIN PGP SIGNATURE-----
-
-wsF5BAABCAAjFiEEbhHQj3UzgcdE8cg8H9Yu2W4lOocFAmBa0YYFAwAAAAAACgkQH9Yu2W4lOodf
-XhAA0krgQUkaNlso8p0oTJTyr2UE1TTn2DHTrU1LEVGDg49n59bAaNfTFK4fBzYLOqGRwDJLvpN9
-XzNeKF0UcNenvs8j1tciEr7snzZHZIsufMvlpIxkP1k4WNO/9jC7w9y/UbN/7aGUwI/6ReEch2xW
-6Ji8r5BiZ7l8mMsaWai2RU819qfBsFAtf9FYH3RYGJg67Zigdzyb/0EpVgiyDA9XhoKpBN3P+MMe
-tEMLlcimaZvT5ocCIaqMTfA8RemfO1RaQ3ho0/Fg5qmDCDWUh141MkLkYnAbetSfclVOTuV0WEKz
-a2nLlC2iFb+EiTMyxemfuXpWsq1nLHQwjolblHXnAzA4q05IXSrqIKK/BGFhQUhvNbqIZuLC59NW
-cR2fV3RIQLBl5TU6Fb2bVKHDNzdVKIuLZ9m2khgnLvT2W4bNkreDBBqwS0XPMESCxmPFqKQk+0Cw
-TimVZ6KzK+LCkPgAcH7X8FFe8aRBP+QKSJ3deUj/kX7nE1M0OAFCxYfGFOo8y/eFQMsIdoSS3Z/F
-vBY/s8qzb4rxLh9+xYN679LJepVtZ2DUYAf5+Jwspc6Kjx2KWkE8S1XTN/P8isFXX1cXNbb9A+Z+
-qityVMaHfvJtW8vt4JYCWWuThKTwPyYohszfu0qOtXTtYJuj3IWsxQyh47BPfMSKhXUaOI8I+uXZ
-dNU=
-=/c5A
------END PGP SIGNATURE-----
-
---xyGgyi8RUOBJ9FG85UW0M0pQSoB9vVxKu--
 
