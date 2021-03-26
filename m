@@ -1,40 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lPrTK-0005vQ-3N
-	for mharc-grub-devel@gnu.org; Fri, 26 Mar 2021 14:46:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38414)
+	id 1lPrk7-0003oM-3I
+	for mharc-grub-devel@gnu.org; Fri, 26 Mar 2021 15:03:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44128)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lPrTI-0005su-Hf
- for grub-devel@gnu.org; Fri, 26 Mar 2021 14:46:12 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:44058)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lPrTG-0003XT-Lu
- for grub-devel@gnu.org; Fri, 26 Mar 2021 14:46:12 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:55150 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2098322AbhCZSnT (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 26 Mar 2021 19:43:19 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 26 Mar 2021 19:43:15 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Sergei Trofimovich <slyfox@gentoo.org>,
- debian-ia64 <debian-ia64@lists.debian.org>
-Subject: Re: GRUB error: unknown filesystem on ia64
-Message-ID: <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
-References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
- <20210326180133.z5qjvtwt7loxvuqt@tomti.i.net-space.pl>
- <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
+ (Exim 4.90_1) (envelope-from <arei@altlinux.org>) id 1lPrk5-0003mv-75
+ for grub-devel@gnu.org; Fri, 26 Mar 2021 15:03:33 -0400
+Received: from air.basealt.ru ([194.107.17.39]:57508)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <arei@altlinux.org>) id 1lPrk2-00068C-Vx
+ for grub-devel@gnu.org; Fri, 26 Mar 2021 15:03:32 -0400
+Received: by air.basealt.ru (Postfix, from userid 490)
+ id 97B30589441; Fri, 26 Mar 2021 19:03:27 +0000 (UTC)
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com
+ [209.85.167.51])
+ by air.basealt.ru (Postfix) with ESMTPSA id 6E83E589425
+ for <grub-devel@gnu.org>; Fri, 26 Mar 2021 19:03:25 +0000 (UTC)
+Received: by mail-lf1-f51.google.com with SMTP id b4so9168701lfi.6
+ for <grub-devel@gnu.org>; Fri, 26 Mar 2021 12:03:25 -0700 (PDT)
+X-Gm-Message-State: AOAM532NthSpEJMSLbEk7QGZgKVAMpAdoce6jWD8plpkvgRe2LMuRRLR
+ egD8cTCJnoTqFe5Vj3v2itbql5gvvMc/BrxYB4s=
+X-Google-Smtp-Source: ABdhPJz/GY6LAjT5ulTTWGg10vYVqV2I4OXRM6RtScmI09qS+3Y3sdu7d0tEQ9EJhv106t4dtOSrmvTHcSFhQNwkFPA=
+X-Received: by 2002:a19:7402:: with SMTP id v2mr8793530lfe.58.1616785405114;
+ Fri, 26 Mar 2021 12:03:25 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+References: <20210324145028.2867714-1-arei@altlinux.org>
+ <20210326170708.4x6ssymu6hpglm4f@tomti.i.net-space.pl>
+In-Reply-To: <20210326170708.4x6ssymu6hpglm4f@tomti.i.net-space.pl>
+From: Nikita Ermakov <arei@altlinux.org>
+Date: Fri, 26 Mar 2021 22:02:49 +0300
+X-Gmail-Original-Message-ID: <CANA1cBKEHKLeOxK_V_Ag0j-9EuNZNw7HJmFf5T9HP08YcvUtog@mail.gmail.com>
+Message-ID: <CANA1cBKEHKLeOxK_V_Ag0j-9EuNZNw7HJmFf5T9HP08YcvUtog@mail.gmail.com>
+Subject: Re: [PATCH 0/2] Linux loader for riscv64
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=194.107.17.39; envelope-from=arei@altlinux.org;
+ helo=air.basealt.ru
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -52,32 +53,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Mar 2021 18:46:12 -0000
+X-List-Received-Date: Fri, 26 Mar 2021 19:03:33 -0000
 
-On Fri, Mar 26, 2021 at 07:28:37PM +0100, John Paul Adrian Glaubitz wrote:
-> Hi Daniel!
+Hi Daniel,
+
+On Fri, 26 Mar 2021 at 20:07, Daniel Kiper <dkiper@net-space.pl> wrote:
 >
-> On 3/26/21 7:01 PM, Daniel Kiper wrote:
-> >> I have not bisected the issue yet, but maybe anyone has got any idea?
+> Hi Nikita,
+>
+> On Wed, Mar 24, 2021 at 05:50:26PM +0300, Nikita Ermakov wrote:
+> > Hello.
 > >
-> > May I ask you to do a bisect for us?
+> > In this patch series I would like to add a possibility to load Linux kernel
+> > with a EFI stub on riscv64 platform.
 >
-> The issue was introduced by this patch as discussed here [1]:
+> Thank you for your patches. Sadly we are in code freeze stage before
+> release. So, your patch set does not count as a release material at this
+> point. I will take a look at it after release. Sorry for the inconvenience.
 >
-> From: Peter Jones <pjones@redhat.com>
->
-> Add a init_pe_section() helper function to setup PE sections. This makes
-> the code simpler and easier to read.
->
-> Signed-off-by: Peter Jones <pjones@redhat.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
->
-> The address pointing to the modules within the GRUB core.img no longer matches
-> the actual position of the modules. Hence, GRUB can't load the built-in modules
-> anymore.
 
-Ahhh... OK, great. So, only one bug to fix... :-)
+No problem. Thanks for the answer!
 
-Daniel
+-- 
+Thanks,
+Nikita
+B8 00 4C CD 21
 
