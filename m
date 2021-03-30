@@ -1,60 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lRF3L-0002Hg-4y
-	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2021 10:09:07 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53514)
+	id 1lRF3S-0002XR-PR
+	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2021 10:09:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53572)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRF3J-0002Eo-Tm
- for grub-devel@gnu.org; Tue, 30 Mar 2021 10:09:05 -0400
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629]:46062)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRF3R-0002U1-8V
+ for grub-devel@gnu.org; Tue, 30 Mar 2021 10:09:13 -0400
+Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d]:39710)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRF3F-0004kv-QD
- for grub-devel@gnu.org; Tue, 30 Mar 2021 10:09:05 -0400
-Received: by mail-pl1-x629.google.com with SMTP id l1so6223749plg.12
- for <grub-devel@gnu.org>; Tue, 30 Mar 2021 07:09:01 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRF3N-0004pM-Om
+ for grub-devel@gnu.org; Tue, 30 Mar 2021 10:09:12 -0400
+Received: by mail-pj1-x102d.google.com with SMTP id
+ ot17-20020a17090b3b51b0290109c9ac3c34so9518259pjb.4
+ for <grub-devel@gnu.org>; Tue, 30 Mar 2021 07:09:09 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=5IOlhGBSc0HX1GhdDURZq1kSt6XaFmFjvgkITSeHLfY=;
- b=XiLnO2GXDiHu+sWrKftIF6Pm69/5iN0ZqjdbeoLmkoTKAa4VdCZ3O4xs17BQpoG8Z1
- vxXDJJoTA/UGyTNMMYUPFWVpNGdloTS/5nswra14a5YJnV+Pb0ccloCRVm5gR4aH+boY
- SRgMFey1f/opu9qN9H0mm1vpJQE8mwpp7uFgw=
+ bh=pprINJD/2gE7qo8yb/crzttrG29RkJM4OjvtRwi7I6I=;
+ b=RUYzCcJjiXQge3huRoKwcpWBWBVNlaA2Zf3vxO7hDkvL7GhoWPnqq42sAdY3VqSjYJ
+ vYB6T/ky/F0sfwWkgiFN1YRvkTS2RO+4DJVNXGXygr+XREf6uC1TTXiY3YB6evMRc+9T
+ ZrvRhrxWso3/aKhpq0BHYiOaE6XqF+VGuFYCc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=5IOlhGBSc0HX1GhdDURZq1kSt6XaFmFjvgkITSeHLfY=;
- b=NlXN08f0jUTxiPCm1xjNnbhRH81QelQUSyeEgFph6tZEVqVAXZxjQjcDxwFbB+uQQt
- /JW2UlXEJNwB6pHE+N1Vy3ShFYxTsjX7Dn0REMrPLCHfMTwrMS6hbbpi+fyxbqlnCyzO
- J5TxH+yvL7Tviq4QFe1cCR31IKNhLlepfWBbvzUhhh4Veuj7N6s2VuzYIX67pNUvAJpO
- KOaCX1/wvJQL8XOkrDH1wwaBs0D2iwYa5Fcx3b4pM9VbA1AufH91SHXm6TjwwbMpP9tu
- tZHcNEvvpK3+gSXpg7AtRZAlIiruyyRgcXiPSijwhdtsE+r1uDuXR6U1sv7rm4OkUn/H
- wb2Q==
-X-Gm-Message-State: AOAM530DvLHOyioTL27cmZhhSFWIdg4YnJmWOdzTGA48HYC5hgQbVD3i
- DDF94bPbAG3iXSPkmYc6fQM+1U1gvZygCw==
-X-Google-Smtp-Source: ABdhPJx/rP5hdBilRRsf/2pBMubUB14vdIL20RaxxjVSDN8l5NFTwQG1WEj7N/9lqgT0XyoPX1aWug==
-X-Received: by 2002:a17:90a:6906:: with SMTP id
- r6mr4546602pjj.235.1617113339801; 
- Tue, 30 Mar 2021 07:08:59 -0700 (PDT)
+ bh=pprINJD/2gE7qo8yb/crzttrG29RkJM4OjvtRwi7I6I=;
+ b=Ldq+f4l1gvSCvDk71E4/3lsBc60yaNb2kTbEmRXspkhLcDJKcg30KZPPhU5O4YrqNW
+ kk557T4A1lnK3ZosXi6MeP/koR7U659W7W6iLv0ygx0CvFKhyDQKhKqDixSqPejRBY+t
+ RpNP89T5OofZYt/PKR3yLtRF4DR8GtiSzwEoB+k4rDWKiWseUW5tnsV7DGg6MOnj/eqy
+ t7fDYFp4cfdbS4TJIKYxY3Li7T7g93lSL9wvk4/QsZHikaK7ryzc+8NZj9HxMSbBTOjQ
+ bOha/Cg3a915q9hbFkWR1eZGJYp/lSsSOIxjJfaNDnYYTfbjezuY5RbDC6Mf6DJhruNI
+ klWg==
+X-Gm-Message-State: AOAM532CZW4NVKc72f+Ig5C2rgHb/fNv6I8YxNuGFlswd6gA7+fRXSY/
+ FUrU8VsSQOTr2qcscdtHNBlhmYhPfgLVRw==
+X-Google-Smtp-Source: ABdhPJzFf0hAypUG1XKj+IB0gttMyY8nSlBzEPxzLzV6QY+SvoQ3cjmZxjoC0PQyhgWaoXvgvhfx2w==
+X-Received: by 2002:a17:902:d2c7:b029:e6:dd9e:d652 with SMTP id
+ n7-20020a170902d2c7b02900e6dd9ed652mr34480925plc.1.1617113347985; 
+ Tue, 30 Mar 2021 07:09:07 -0700 (PDT)
 Received: from localhost
  (2001-44b8-111e-5c00-cc4e-3d4e-f51c-bb52.static.ipv6.internode.on.net.
  [2001:44b8:111e:5c00:cc4e:3d4e:f51c:bb52])
- by smtp.gmail.com with ESMTPSA id r184sm20724834pfc.107.2021.03.30.07.08.58
+ by smtp.gmail.com with ESMTPSA id y193sm20999721pfc.72.2021.03.30.07.09.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 30 Mar 2021 07:08:59 -0700 (PDT)
+ Tue, 30 Mar 2021 07:09:07 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 16/19] appended signatures: support verifying appended
- signatures
-Date: Wed, 31 Mar 2021 01:07:41 +1100
-Message-Id: <20210330140744.176698-17-dja@axtens.net>
+Subject: [PATCH 18/19] appended signatures: documentation
+Date: Wed, 31 Mar 2021 01:07:43 +1100
+Message-Id: <20210330140744.176698-19-dja@axtens.net>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20210330140744.176698-1-dja@axtens.net>
 References: <20210330140744.176698-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
- envelope-from=dja@axtens.net; helo=mail-pl1-x629.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102d;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x102d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -74,719 +74,338 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Mar 2021 14:09:06 -0000
+X-List-Received-Date: Tue, 30 Mar 2021 14:09:13 -0000
 
-Building on the parsers and the ability to embed x509 certificates, as
-well as the existing gcrypt functionality, add a module for verifying
-appended signatures.
-
-This includes a verifier that requires that Linux kernels and grub modules
-have appended signatures, and commands to manage the list of trusted
-certificates for verification.
-
-Verification must be enabled by setting check_appended_signatures. If
-GRUB is locked down when the module is loaded, verification will be
-enabled and locked automatically.
-
-As with the PGP verifier, it is not a complete secure-boot solution:
-other mechanisms, such as a password or lockdown, must be used to ensure
-that a user cannot drop to the grub shell and disable verification.
+This explains how appended signatures can be used to form part of
+a secure boot chain, and documents the commands and variables
+introduced.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/Makefile.core.def                  |  12 +
- grub-core/commands/appendedsig/appendedsig.c | 645 +++++++++++++++++++
- include/grub/file.h                          |   2 +
- 3 files changed, 659 insertions(+)
- create mode 100644 grub-core/commands/appendedsig/appendedsig.c
+ docs/grub.texi | 193 ++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 176 insertions(+), 17 deletions(-)
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index d63f216111ca..049c83b82018 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -946,6 +946,18 @@ module = {
-   cppflags = '-I$(srcdir)/lib/posix_wrap';
- };
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 34a2708bc070..9a737683e64f 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3209,6 +3209,7 @@ These variables have special meaning to GRUB.
  
-+module = {
-+  name = appendedsig;
-+  common = commands/appendedsig/appendedsig.c;
-+  common = commands/appendedsig/x509.c;
-+  common = commands/appendedsig/pkcs7.c;
-+  common = commands/appendedsig/asn1util.c;
-+  common = commands/appendedsig/gnutls_asn1_tab.c;
-+  common = commands/appendedsig/pkix_asn1_tab.c;
-+  cflags = '$(CFLAGS_POSIX)';
-+  cppflags = '-I$(srcdir)/lib/posix_wrap';
-+};
-+
- module = {
-   name = hdparm;
-   common = commands/hdparm.c;
-diff --git a/grub-core/commands/appendedsig/appendedsig.c b/grub-core/commands/appendedsig/appendedsig.c
-new file mode 100644
-index 000000000000..1b8a80780615
---- /dev/null
-+++ b/grub-core/commands/appendedsig/appendedsig.c
-@@ -0,0 +1,645 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2020-2021  IBM Corporation.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/types.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <grub/err.h>
-+#include <grub/dl.h>
-+#include <grub/file.h>
-+#include <grub/command.h>
-+#include <grub/crypto.h>
-+#include <grub/pkcs1_v15.h>
-+#include <grub/i18n.h>
-+#include <grub/gcrypt/gcrypt.h>
-+#include <grub/kernel.h>
-+#include <grub/extcmd.h>
-+#include <grub/verify.h>
-+#include <grub/libtasn1.h>
-+#include <grub/env.h>
-+#include <grub/lockdown.h>
-+
-+#include "appendedsig.h"
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+const char magic[] = "~Module signature appended~\n";
-+
-+/*
-+ * This structure is extracted from scripts/sign-file.c in the linux kernel
-+ * source. It was licensed as LGPLv2.1+, which is GPLv3+ compatible.
-+ */
-+struct module_signature
-+{
-+  grub_uint8_t algo;		/* Public-key crypto algorithm [0] */
-+  grub_uint8_t hash;		/* Digest algorithm [0] */
-+  grub_uint8_t id_type;		/* Key identifier type [PKEY_ID_PKCS7] */
-+  grub_uint8_t signer_len;	/* Length of signer's name [0] */
-+  grub_uint8_t key_id_len;	/* Length of key identifier [0] */
-+  grub_uint8_t __pad[3];
-+  grub_uint32_t sig_len;	/* Length of signature data */
-+} GRUB_PACKED;
-+
-+
-+/* This represents an entire, parsed, appended signature */
-+struct grub_appended_signature
-+{
-+  grub_size_t signature_len;		/* Length of PKCS#7 data +
-+                                         * metadata + magic */
-+
-+  struct module_signature sig_metadata;	/* Module signature metadata */
-+  struct pkcs7_signedData pkcs7;	/* Parsed PKCS#7 data */
-+};
-+
-+/* Trusted certificates for verifying appended signatures */
-+struct x509_certificate *grub_trusted_key;
-+
-+/*
-+ * Force gcry_rsa to be a module dependency.
-+ *
-+ * If we use grub_crypto_pk_rsa, then then the gcry_rsa module won't be built
-+ * in if you add 'appendedsig' to grub-install --modules. You would need to
-+ * add 'gcry_rsa' too. That's confusing and seems suboptimal, especially when
-+ * we only support RSA.
-+ *
-+ * Dynamic loading also causes some concerns. We can't load gcry_rsa from the
-+ * the filesystem after we install the verifier - we won't be able to verify
-+ * it without having it already present. We also shouldn't load it before we
-+ * install the verifier, because that would mean it wouldn't be verified - an
-+ * attacker could insert any code they wanted into the module.
-+ *
-+ * So instead, reference the internal symbol from gcry_rsa. That creates a
-+ * direct dependency on gcry_rsa, so it will be built in when this module
-+ * is built in. Being built in (assuming the core image is itself signed!)
-+ * also resolves our concerns about loading from the filesystem.
-+ */
-+extern gcry_pk_spec_t _gcry_pubkey_spec_rsa;
-+
-+static int check_sigs = 0;
-+
-+static const char *
-+grub_env_read_sec (struct grub_env_var *var __attribute__ ((unused)),
-+                   const char *val __attribute__ ((unused)))
-+{
-+  if (check_sigs == 2)
-+    return "forced";
-+  else if (check_sigs == 1)
-+    return "enforce";
-+  else
-+    return "no";
-+}
-+
-+static char *
-+grub_env_write_sec (struct grub_env_var *var __attribute__((unused)),
-+		    const char *val)
-+{
-+  /* Do not allow the value to be changed if set to forced */
-+  if (check_sigs == 2)
-+    return grub_strdup ("forced");
-+
-+  if ((*val == '2') || (*val == 'f'))
-+    check_sigs = 2;
-+  else if ((*val == '1') || (*val == 'e'))
-+    check_sigs = 1;
-+  else if ((*val == '0') || (*val == 'n'))
-+    check_sigs = 0;
-+
-+  return grub_strdup (grub_env_read_sec (NULL, NULL));
-+}
-+
-+static grub_err_t
-+read_cert_from_file (grub_file_t f, struct x509_certificate *certificate)
-+{
-+  grub_err_t err;
-+  grub_uint8_t *buf = NULL;
-+  grub_ssize_t read_size;
-+  grub_off_t total_read_size = 0;
-+  grub_off_t file_size = grub_file_size (f);
-+
-+
-+  if (file_size == GRUB_FILE_SIZE_UNKNOWN)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+		       N_("Cannot parse a certificate file of unknown size"));
-+
-+  buf = grub_zalloc (file_size);
-+  if (!buf)
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		       N_("Could not allocate buffer for certificate file contents"));
-+
-+  while (total_read_size < file_size)
-+    {
-+      read_size =
-+	grub_file_read (f, &buf[total_read_size],
-+			file_size - total_read_size);
-+      if (read_size < 0)
-+	{
-+	  err = grub_error (GRUB_ERR_READ_ERROR,
-+			    N_("Error reading certificate file"));
-+	  goto cleanup_buf;
-+	}
-+      total_read_size += read_size;
-+    }
-+
-+  err = certificate_import (buf, total_read_size, certificate);
-+  if (err != GRUB_ERR_NONE)
-+    goto cleanup_buf;
-+
-+  return GRUB_ERR_NONE;
-+
-+cleanup_buf:
-+  grub_free (buf);
-+  return err;
-+}
-+
-+static grub_err_t
-+extract_appended_signature (grub_uint8_t * buf, grub_size_t bufsize,
-+			    struct grub_appended_signature *sig)
-+{
-+  grub_err_t err;
-+  grub_size_t pkcs7_size;
-+  grub_size_t remaining_len;
-+  grub_uint8_t *appsigdata = buf + bufsize - grub_strlen (magic);
-+
-+  if (bufsize < grub_strlen (magic))
-+    return grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		       N_("File too short for signature magic"));
-+
-+  if (grub_memcmp (appsigdata, (grub_uint8_t *) magic, grub_strlen (magic)))
-+    return grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		       N_("Missing or invalid signature magic"));
-+
-+  remaining_len = bufsize - grub_strlen (magic);
-+
-+  if (remaining_len < sizeof (struct module_signature))
-+    return grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		       N_("File too short for signature metadata"));
-+
-+  appsigdata -= sizeof (struct module_signature);
-+
-+  /* extract the metadata */
-+  grub_memcpy (&(sig->sig_metadata), appsigdata,
-+	       sizeof (struct module_signature));
-+
-+  remaining_len -= sizeof (struct module_signature);
-+
-+  if (sig->sig_metadata.id_type != 2)
-+    return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("Wrong signature type"));
-+
-+#ifdef GRUB_TARGET_WORDS_BIGENDIAN
-+  pkcs7_size = sig->sig_metadata.sig_len;
-+#else
-+  pkcs7_size = __builtin_bswap32 (sig->sig_metadata.sig_len);
-+#endif
-+
-+  if (pkcs7_size > remaining_len)
-+    return grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		       N_("File too short for PKCS#7 message"));
-+
-+  grub_dprintf ("appendedsig", "sig len %" PRIuGRUB_SIZE "\n", pkcs7_size);
-+
-+  sig->signature_len =
-+    grub_strlen (magic) + sizeof (struct module_signature) + pkcs7_size;
-+
-+  /* rewind pointer and parse pkcs7 data */
-+  appsigdata -= pkcs7_size;
-+
-+  err = parse_pkcs7_signedData (appsigdata, pkcs7_size, &sig->pkcs7);
-+  if (err != GRUB_ERR_NONE)
-+    return err;
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_verify_appended_signature (grub_uint8_t * buf, grub_size_t bufsize)
-+{
-+  grub_err_t err = GRUB_ERR_NONE;
-+  grub_size_t datasize;
-+  void *context;
-+  unsigned char *hash;
-+  gcry_mpi_t hashmpi;
-+  gcry_err_code_t rc;
-+  struct x509_certificate *pk;
-+  struct grub_appended_signature sig;
-+
-+  if (!grub_trusted_key)
-+    return grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		       N_("No trusted keys to verify against"));
-+
-+  err = extract_appended_signature (buf, bufsize, &sig);
-+  if (err != GRUB_ERR_NONE)
-+    return err;
-+
-+  datasize = bufsize - sig.signature_len;
-+
-+  context = grub_zalloc (sig.pkcs7.hash->contextsize);
-+  if (!context)
-+    return grub_errno;
-+
-+  sig.pkcs7.hash->init (context);
-+  sig.pkcs7.hash->write (context, buf, datasize);
-+  sig.pkcs7.hash->final (context);
-+  hash = sig.pkcs7.hash->read (context);
-+  grub_dprintf ("appendedsig",
-+		"data size %" PRIxGRUB_SIZE ", hash %02x%02x%02x%02x...\n",
-+		datasize, hash[0], hash[1], hash[2], hash[3]);
-+
-+  err = GRUB_ERR_BAD_SIGNATURE;
-+  for (pk = grub_trusted_key; pk; pk = pk->next)
-+    {
-+      rc = grub_crypto_rsa_pad (&hashmpi, hash, sig.pkcs7.hash, pk->mpis[0]);
-+      if (rc)
-+	{
-+	  err = grub_error (GRUB_ERR_BAD_SIGNATURE,
-+			    N_("Error padding hash for RSA verification: %d"),
-+			    rc);
-+	  goto cleanup;
-+	}
-+
-+      rc = _gcry_pubkey_spec_rsa.verify (0, hashmpi, &sig.pkcs7.sig_mpi,
-+					 pk->mpis, NULL, NULL);
-+      gcry_mpi_release (hashmpi);
-+
-+      if (rc == 0)
-+	{
-+	  grub_dprintf ("appendedsig", "verify with key '%s' succeeded\n",
-+			pk->subject);
-+	  err = GRUB_ERR_NONE;
-+	  break;
-+	}
-+
-+      grub_dprintf ("appendedsig", "verify with key '%s' failed with %d\n",
-+		    pk->subject, rc);
-+    }
-+
-+  /* If we didn't verify, provide a neat message */
-+  if (err != GRUB_ERR_NONE)
-+      err = grub_error (GRUB_ERR_BAD_SIGNATURE,
-+			N_("Failed to verify signature against a trusted key"));
-+
-+cleanup:
-+  grub_free (context);
-+  pkcs7_signedData_release (&sig.pkcs7);
-+
-+  return err;
-+}
-+
-+static grub_err_t
-+grub_cmd_verify_signature (grub_command_t cmd __attribute__((unused)),
-+			   int argc, char **args)
-+{
-+  grub_file_t f;
-+  grub_err_t err = GRUB_ERR_NONE;
-+  grub_uint8_t *data;
-+  grub_ssize_t read_size;
-+  grub_off_t file_size, total_read_size = 0;
-+
-+  if (argc < 1)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
-+
-+  grub_dprintf ("appendedsig", "verifying %s\n", args[0]);
-+
-+  f = grub_file_open (args[0], GRUB_FILE_TYPE_VERIFY_SIGNATURE);
-+  if (!f)
-+    {
-+      err = grub_errno;
-+      goto cleanup;
-+    }
-+
-+  file_size = grub_file_size (f);
-+  if (file_size == GRUB_FILE_SIZE_UNKNOWN)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+		       N_("Cannot verify the signature of a file of unknown size"));
-+
-+  data = grub_malloc (file_size);
-+  if (!data)
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		       N_("Could not allocate data buffer size %"
-+		       PRIuGRUB_UINT64_T " for verification"), file_size);
-+
-+  while (total_read_size < file_size)
-+    {
-+      read_size =
-+	grub_file_read (f, &data[total_read_size],
-+			file_size - total_read_size);
-+      if (read_size < 0)
-+	{
-+	  err = grub_error (GRUB_ERR_READ_ERROR,
-+			    N_("Error reading file to verify"));
-+	  goto cleanup_data;
-+	}
-+      total_read_size += read_size;
-+    }
-+
-+  err = grub_verify_appended_signature (data, file_size);
-+
-+cleanup_data:
-+  grub_free (data);
-+cleanup:
-+  if (f)
-+    grub_file_close (f);
-+  return err;
-+}
-+
-+static grub_err_t
-+grub_cmd_distrust (grub_command_t cmd __attribute__((unused)),
-+		   int argc, char **args)
-+{
-+  unsigned long cert_num, i;
-+  struct x509_certificate *cert, *prev;
-+
-+  if (argc != 1)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("One argument expected"));
-+
-+  grub_errno = GRUB_ERR_NONE;
-+  cert_num = grub_strtoul (args[0], NULL, 10);
-+  if (grub_errno != GRUB_ERR_NONE)
-+    return grub_errno;
-+
-+  if (cert_num < 1)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+		       N_("Certificate number too small - numbers start at 1"));
-+
-+  if (cert_num == 1)
-+    {
-+      cert = grub_trusted_key;
-+      grub_trusted_key = cert->next;
-+
-+      certificate_release (cert);
-+      grub_free (cert);
-+      return GRUB_ERR_NONE;
-+    }
-+  i = 2;
-+  prev = grub_trusted_key;
-+  cert = grub_trusted_key->next;
-+  while (cert)
-+    {
-+      if (i == cert_num)
-+	{
-+	  prev->next = cert->next;
-+	  certificate_release (cert);
-+	  grub_free (cert);
-+	  return GRUB_ERR_NONE;
-+	}
-+      i++;
-+      prev = cert;
-+      cert = cert->next;
-+    }
-+
-+  return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+		     N_("No certificate number %lu found - only %lu certificates in the store"),
-+		     cert_num, i - 1);
-+}
-+
-+static grub_err_t
-+grub_cmd_trust (grub_command_t cmd __attribute__((unused)),
-+		int argc, char **args)
-+{
-+  grub_file_t certf;
-+  struct x509_certificate *cert = NULL;
-+  grub_err_t err;
-+
-+  if (argc != 1)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
-+
-+  certf = grub_file_open (args[0],
-+			  GRUB_FILE_TYPE_CERTIFICATE_TRUST
-+			  | GRUB_FILE_TYPE_NO_DECOMPRESS);
-+  if (!certf)
-+    return grub_errno;
-+
-+
-+  cert = grub_zalloc (sizeof (struct x509_certificate));
-+  if (!cert)
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		       N_("Could not allocate memory for certificate"));
-+
-+  err = read_cert_from_file (certf, cert);
-+  grub_file_close (certf);
-+  if (err != GRUB_ERR_NONE)
-+    {
-+      grub_free (cert);
-+      return err;
-+    }
-+  grub_dprintf ("appendedsig", "Loaded certificate with CN: %s\n",
-+		cert->subject);
-+
-+  cert->next = grub_trusted_key;
-+  grub_trusted_key = cert;
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_cmd_list (grub_command_t cmd __attribute__((unused)),
-+	       int argc __attribute__((unused)),
-+	       char **args __attribute__((unused)))
-+{
-+  struct x509_certificate *cert;
-+  int cert_num = 1;
-+  grub_size_t i;
-+
-+  for (cert = grub_trusted_key; cert; cert = cert->next)
-+    {
-+      grub_printf (N_("Certificate %d:\n"), cert_num);
-+
-+      grub_printf (N_("\tSerial: "));
-+      for (i = 0; i < cert->serial_len - 1; i++)
-+	{
-+	  grub_printf ("%02x:", cert->serial[i]);
-+	}
-+      grub_printf ("%02x\n", cert->serial[cert->serial_len - 1]);
-+
-+      grub_printf ("\tCN: %s\n\n", cert->subject);
-+      cert_num++;
-+
-+    }
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+appendedsig_init (grub_file_t io __attribute__((unused)),
-+		  enum grub_file_type type,
-+		  void **context __attribute__((unused)),
-+		  enum grub_verify_flags *flags)
-+{
-+  if (!check_sigs)
-+    {
-+      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
-+      return GRUB_ERR_NONE;
-+    }
-+
-+  switch (type & GRUB_FILE_TYPE_MASK)
-+    {
-+    case GRUB_FILE_TYPE_CERTIFICATE_TRUST:
-+      /*
-+       * This is a certificate to add to trusted keychain.
-+       *
-+       * This needs to be verified or blocked. Ideally we'd write an x509
-+       * verifier, but we lack the hubris required to take this on. Instead,
-+       * require that it have an appended signature.
-+       */
-+
-+      /* Fall through */
-+
-+    case GRUB_FILE_TYPE_LINUX_KERNEL:
-+    case GRUB_FILE_TYPE_GRUB_MODULE:
-+      /*
-+       * Appended signatures are only defined for ELF binaries.
-+       * Out of an abundance of caution, we only verify Linux kernels and
-+       * GRUB modules at this point.
-+       */
-+      *flags = GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
-+      return GRUB_ERR_NONE;
-+
-+    case GRUB_FILE_TYPE_ACPI_TABLE:
-+    case GRUB_FILE_TYPE_DEVICE_TREE_IMAGE:
-+      /*
-+       * It is possible to use appended signature verification without
-+       * lockdown - like the PGP verifier. When combined with an embedded
-+       * config file in a signed grub binary, this could still be a meaningful
-+       * secure-boot chain - so long as it isn't subverted by something like a
-+       * rouge ACPI table or DT image. Defer them explicitly.
-+       */
-+      *flags = GRUB_VERIFY_FLAGS_DEFER_AUTH;
-+      return GRUB_ERR_NONE;
-+
-+    default:
-+      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
-+      return GRUB_ERR_NONE;
-+    }
-+}
-+
-+static grub_err_t
-+appendedsig_write (void *ctxt __attribute__((unused)),
-+		   void *buf, grub_size_t size)
-+{
-+  return grub_verify_appended_signature (buf, size);
-+}
-+
-+struct grub_file_verifier grub_appendedsig_verifier = {
-+  .name = "appendedsig",
-+  .init = appendedsig_init,
-+  .write = appendedsig_write,
-+};
-+
-+static grub_ssize_t
-+pseudo_read (struct grub_file *file, char *buf, grub_size_t len)
-+{
-+  grub_memcpy (buf, (grub_uint8_t *) file->data + file->offset, len);
-+  return len;
-+}
-+
-+/* Filesystem descriptor.  */
-+static struct grub_fs pseudo_fs = {
-+  .name = "pseudo",
-+  .fs_read = pseudo_read
-+};
-+
-+static grub_command_t cmd_verify, cmd_list, cmd_distrust, cmd_trust;
-+
-+GRUB_MOD_INIT (appendedsig)
-+{
-+  int rc;
-+  struct grub_module_header *header;
-+
-+  /* If in lockdown, immediately enter forced mode */
-+  if (grub_is_lockdown () == GRUB_LOCKDOWN_ENABLED)
-+    check_sigs = 2;
-+
-+  grub_trusted_key = NULL;
-+
-+  grub_register_variable_hook ("check_appended_signatures",
-+  			       grub_env_read_sec,
-+			       grub_env_write_sec);
-+  grub_env_export ("check_appended_signatures");
-+
-+  rc = asn1_init ();
-+  if (rc)
-+    grub_fatal ("Error initing ASN.1 data structures: %d: %s\n", rc,
-+		asn1_strerror (rc));
-+
-+  FOR_MODULES (header)
-+  {
-+    struct grub_file pseudo_file;
-+    struct x509_certificate *pk = NULL;
-+    grub_err_t err;
-+
-+    /* Not an ELF module, skip.  */
-+    if (header->type != OBJ_TYPE_X509_PUBKEY)
-+      continue;
-+
-+    grub_memset (&pseudo_file, 0, sizeof (pseudo_file));
-+    pseudo_file.fs = &pseudo_fs;
-+    pseudo_file.size = header->size - sizeof (struct grub_module_header);
-+    pseudo_file.data = (char *) header + sizeof (struct grub_module_header);
-+
-+    grub_dprintf ("appendedsig",
-+		  "Found an x509 key, size=%" PRIuGRUB_UINT64_T "\n",
-+		  pseudo_file.size);
-+
-+    pk = grub_zalloc (sizeof (struct x509_certificate));
-+    if (!pk)
-+      {
-+	grub_fatal ("Out of memory loading initial certificates");
-+      }
-+
-+    err = read_cert_from_file (&pseudo_file, pk);
-+    if (err != GRUB_ERR_NONE)
-+      grub_fatal ("Error loading initial key: %s", grub_errmsg);
-+
-+    grub_dprintf ("appendedsig", "loaded certificate CN='%s'\n", pk->subject);
-+
-+    pk->next = grub_trusted_key;
-+    grub_trusted_key = pk;
-+  }
-+
-+  cmd_trust =
-+    grub_register_command ("trust_certificate", grub_cmd_trust,
-+			   N_("X509_CERTIFICATE"),
-+			   N_("Add X509_CERTIFICATE to trusted certificates."));
-+  cmd_list =
-+    grub_register_command ("list_certificates", grub_cmd_list, 0,
-+			   N_("Show the list of trusted x509 certificates."));
-+  cmd_verify =
-+    grub_register_command ("verify_appended", grub_cmd_verify_signature,
-+			   N_("FILE"),
-+			   N_("Verify FILE against the trusted x509 certificates."));
-+  cmd_distrust =
-+    grub_register_command ("distrust_certificate", grub_cmd_distrust,
-+			   N_("CERT_NUMBER"),
-+			   N_("Remove CERT_NUMBER (as listed by list_certificates) from trusted certificates."));
-+
-+  grub_verifier_register (&grub_appendedsig_verifier);
-+  grub_dl_set_persistent (mod);
-+}
-+
-+GRUB_MOD_FINI (appendedsig)
-+{
-+  /*
-+   * grub_dl_set_persistent should prevent this from actually running, but
-+   * it does still run under emu.
-+   */
-+
-+  grub_verifier_unregister (&grub_appendedsig_verifier);
-+  grub_unregister_command (cmd_verify);
-+  grub_unregister_command (cmd_list);
-+  grub_unregister_command (cmd_trust);
-+  grub_unregister_command (cmd_distrust);
-+}
-diff --git a/include/grub/file.h b/include/grub/file.h
-index 31567483ccfc..96827a4f8961 100644
---- a/include/grub/file.h
-+++ b/include/grub/file.h
-@@ -80,6 +80,8 @@ enum grub_file_type
-     GRUB_FILE_TYPE_PUBLIC_KEY,
-     /* File holding public key to add to trused keys.  */
-     GRUB_FILE_TYPE_PUBLIC_KEY_TRUST,
-+    /* File holding x509 certificiate to add to trusted keys.  */
-+    GRUB_FILE_TYPE_CERTIFICATE_TRUST,
-     /* File of which we intend to print a blocklist to the user.  */
-     GRUB_FILE_TYPE_PRINT_BLOCKLIST,
-     /* File we intend to use for test loading or testing speed.  */
+ @menu
+ * biosnum::
++* check_appended_signatures::
+ * check_signatures::
+ * chosen::
+ * cmdpath::
+@@ -3268,11 +3269,18 @@ For an alternative approach which also changes BIOS drive mappings for the
+ chain-loaded system, @pxref{drivemap}.
+ 
+ 
++@node check_appended_signatures
++@subsection check_appended_signatures
++
++This variable controls whether GRUB enforces appended signature validation on
++certain loaded files. @xref{Using appended signatures}.
++
++
+ @node check_signatures
+ @subsection check_signatures
+ 
+-This variable controls whether GRUB enforces digital signature
+-validation on loaded files. @xref{Using digital signatures}.
++This variable controls whether GRUB enforces GPG-style digital signature
++validation on loaded files. @xref{Using GPG-style digital signatures}.
+ 
+ @node chosen
+ @subsection chosen
+@@ -3987,6 +3995,7 @@ you forget a command, you can run the command @command{help}
+ * date::                        Display or set current date and time
+ * devicetree::                  Load a device tree blob
+ * distrust::                    Remove a pubkey from trusted keys
++* distrust_certificate::        Remove a certificate from the list of trusted certificates
+ * drivemap::                    Map a drive to another
+ * echo::                        Display a line of text
+ * eval::                        Evaluate agruments as GRUB commands
+@@ -4003,6 +4012,7 @@ you forget a command, you can run the command @command{help}
+ * keystatus::                   Check key modifier status
+ * linux::                       Load a Linux kernel
+ * linux16::                     Load a Linux kernel (16-bit mode)
++* list_certificates::           List trusted certificates
+ * list_env::                    List variables in environment block
+ * list_trusted::                List trusted public keys
+ * load_env::                    Load variables from environment block
+@@ -4040,8 +4050,10 @@ you forget a command, you can run the command @command{help}
+ * test::                        Check file types and compare values
+ * true::                        Do nothing, successfully
+ * trust::                       Add public key to list of trusted keys
++* trust_certificate::           Add an x509 certificate to the list of trusted certificates
+ * unset::                       Unset an environment variable
+ @comment * vbeinfo::                     List available video modes
++* verify_appended::             Verify appended digital signature
+ * verify_detached::             Verify detached digital signature
+ * videoinfo::                   List available video modes
+ @comment * xen_*::              Xen boot commands for AArch64
+@@ -4366,9 +4378,28 @@ These keys are used to validate signatures when environment variable
+ @code{check_signatures} is set to @code{enforce}
+ (@pxref{check_signatures}), and by some invocations of
+ @command{verify_detached} (@pxref{verify_detached}).  @xref{Using
+-digital signatures}, for more information.
++GPG-style digital signatures}, for more information.
++@end deffn
++
++
++@node distrust_certificate
++@subsection distrust_certificate
++
++@deffn Command distrust_certificate cert_number
++Remove the x509 certificate numbered @var{cert_number} from GRUB's keyring of
++trusted x509 certificates for verifying appended signatures.
++
++@var{cert_number} is the certificate number as listed by
++@command{list_certificates} (@pxref{list_certificates}).
++
++These certificates are used to validate appended signatures when environment
++variable @code{check_appended_signatures} is set to @code{enforce}
++(@pxref{check_appended_signatures}), and by @command{verify_appended}
++(@pxref{verify_appended}). See @xref{Using appended signatures} for more
++information.
+ @end deffn
+ 
++
+ @node drivemap
+ @subsection drivemap
+ 
+@@ -4626,6 +4657,21 @@ This command is only available on x86 systems.
+ @end deffn
+ 
+ 
++@node list_certificates
++@subsection list_certificates
++
++@deffn Command list_certificates
++List all x509 certificates trusted by GRUB for validating appended signatures.
++The output is a numbered list of certificates, showing the certificate's serial
++number and Common Name.
++
++The certificate number can be used as an argument to
++@command{distrust_certificate} (@pxref{distrust_certificate}).
++
++See @xref{Using appended signatures} for more information.
++@end deffn
++
++
+ @node list_env
+ @subsection list_env
+ 
+@@ -4645,7 +4691,7 @@ The output is in GPG's v4 key fingerprint format (i.e., the output of
+ @code{gpg --fingerprint}).  The least significant four bytes (last
+ eight hexadecimal digits) can be used as an argument to
+ @command{distrust} (@pxref{distrust}).
+-@xref{Using digital signatures}, for more information about uses for
++@xref{Using GPG-style digital signatures}, for more information about uses for
+ these keys.
+ @end deffn
+ 
+@@ -4680,8 +4726,12 @@ When used with care, @option{--skip-sig} and the whitelist enable an
+ administrator to configure a system to boot only signed
+ configurations, but to allow the user to select from among multiple
+ configurations, and to enable ``one-shot'' boot attempts and
+-``savedefault'' behavior.  @xref{Using digital signatures}, for more
++``savedefault'' behavior.  @xref{Using GPG-style digital signatures}, for more
+ information.
++
++Extra care should be taken when combining this command with appended signatures
++(@pxref{Using appended signatures}), as this file is not validated by an
++appended signature and could set @code{check_appended_signatures=no}.
+ @end deffn
+ 
+ 
+@@ -4977,7 +5027,7 @@ read.  It is possible to modify a digitally signed environment block
+ file from within GRUB using this command, such that its signature will
+ no longer be valid on subsequent boots.  Care should be taken in such
+ advanced configurations to avoid rendering the system
+-unbootable. @xref{Using digital signatures}, for more information.
++unbootable. @xref{Using GPG-style digital signatures}, for more information.
+ @end deffn
+ 
+ 
+@@ -5377,11 +5427,31 @@ signatures when environment variable @code{check_signatures} is set to
+ must itself be properly signed.  The @option{--skip-sig} option can be
+ used to disable signature-checking when reading @var{pubkey_file}
+ itself. It is expected that @option{--skip-sig} is useful for testing
+-and manual booting. @xref{Using digital signatures}, for more
++and manual booting. @xref{Using GPG-style digital signatures}, for more
+ information.
+ @end deffn
+ 
+ 
++@node trust_certificate
++@subsection trust_certificate
++
++@deffn Command trust_certificate x509_certificate
++Read an DER-formatted x509 certificate from the file @var{x509_certificate}
++and add it to GRUB's internal list of trusted x509 certificates. These
++certificates are used to validate appended signatures when the environment
++variable @code{check_appended_signatures} is set to @code{enforce}.
++
++Note that if @code{check_appended_signatures} is set to @code{enforce}
++when @command{trust_certificate} is executed, then @var{x509_certificate}
++must itself bear an appended signature. (It is not sufficient that
++@var{x509_certificate} be signed by a trusted certificate according to the
++x509 rules: grub does not include support for validating signatures within x509
++certificates themselves.)
++
++See @xref{Using appended signatures} for more information.
++@end deffn
++
++
+ @node unset
+ @subsection unset
+ 
+@@ -5400,6 +5470,18 @@ only on PC BIOS platforms.
+ @end deffn
+ @end ignore
+ 
++@node verify_appended
++@subsection verify_appended
++
++@deffn Command verify_appended file
++Verifies an appended signature on @var{file} against the trusted certificates
++known to GRUB (See @pxref{list_certificates}, @pxref{trust_certificate}, and
++@pxref{distrust_certificate}).
++
++Exit code @code{$?} is set to 0 if the signature validates
++successfully.  If validation fails, it is set to a non-zero value.
++See @xref{Using appended signatures}, for more information.
++@end deffn
+ 
+ @node verify_detached
+ @subsection verify_detached
+@@ -5418,7 +5500,7 @@ tried.
+ 
+ Exit code @code{$?} is set to 0 if the signature validates
+ successfully.  If validation fails, it is set to a non-zero value.
+-@xref{Using digital signatures}, for more information.
++@xref{Using GPG-style digital signatures}, for more information.
+ @end deffn
+ 
+ @node videoinfo
+@@ -5784,13 +5866,14 @@ environment variables and commands are listed in the same order.
+ @chapter Security
+ 
+ @menu
+-* Authentication and authorisation:: Users and access control
+-* Using digital signatures::         Booting digitally signed code
+-* UEFI secure boot and shim::        Booting digitally signed PE files
+-* Secure Boot Advanced Targeting::   Embedded information for generation number based revocation
+-* Measured Boot::                    Measuring boot components
+-* Lockdown::                         Lockdown when booting on a secure setup
+-* Signing GRUB itself::              Ensuring the integrity of the GRUB core image
++* Authentication and authorisation::   Users and access control
++* Using GPG-style digital signatures:: Booting digitally signed code
++* Using appended signatures::          An alternative approach to booting digitally signed code
++* UEFI secure boot and shim::          Booting digitally signed PE files
++* Secure Boot Advanced Targeting::     Embedded information for generation number based revocation
++* Measured Boot::                      Measuring boot components
++* Lockdown::                           Lockdown when booting on a secure setup
++* Signing GRUB itself::                Ensuring the integrity of the GRUB core image
+ @end menu
+ 
+ @node Authentication and authorisation
+@@ -5864,8 +5947,8 @@ generating configuration files with authentication.  You can use
+ adding @kbd{set superusers=} and @kbd{password} or @kbd{password_pbkdf2}
+ commands.
+ 
+-@node Using digital signatures
+-@section Using digital signatures in GRUB
++@node Using GPG-style digital signatures
++@section Using GPG-style digital signatures in GRUB
+ 
+ GRUB's @file{core.img} can optionally provide enforcement that all files
+ subsequently read from disk are covered by a valid digital signature.
+@@ -5948,6 +6031,82 @@ or BIOS) configuration to cause the machine to boot from a different
+ (attacker-controlled) device.  GRUB is at best only one link in a
+ secure boot chain.
+ 
++@node Using appended signatures
++@section Using appended signatures in GRUB
++
++GRUB supports verifying Linux-style 'appended signatures' for secure boot.
++Appended signatures are PKCS#7 messages containing a signature over the
++contents of a file, plus some metadata, appended to the end of a file. A file
++with an appended signature ends with the magic string:
++
++@example
++~Module signature appended~\n
++@end example
++
++where @code{\n} represents the carriage-return character, @code{0x0a}.
++
++To enable appended signature verification, load the appendedsig module and an
++x509 certificate for verification. Building the appendedsig module into the
++core grub image is recommended.
++
++Certificates can be managed at boot time using the @pxref{trust_certificate},
++@pxref{distrust_certificate} and @pxref{list_certificates} commands.
++Certificates can also be built in to the core image using the @code{--x509}
++parameter to @command{grub-install} or @command{grub-mkimage}.
++
++A file can be explictly verified using the @pxref{verify_appended} command.
++
++Only signatures made with the SHA-256 or SHA-512 hash algorithm are supported,
++and only RSA signatures are supported.
++
++A file can be signed with the @command{sign-file} utility supplied with the
++Linux kernel source. For example, if you have @code{signing.key} as the private
++key and @code{certificate.der} as the x509 certificate containing the public key:
++
++@example
++sign-file SHA256 signing.key certificate.der vmlinux vmlinux.signed
++@end example
++
++Enforcement of signature verification is controlled by the
++@code{check_appended_signatures} variable. Verification will only take place
++when files are loaded if the variable is set to @code{enforce}. If a
++certificate is built into the grub core image with the @code{--x509} parameter,
++the variable will be automatically set to @code{enforce} when the appendedsig
++module is loaded.
++
++Unlike GPG-style signatures, not all files loaded by GRUB are required to be
++signed. Once verification is turned on, the following file types must carry
++appended signatures:
++
++@enumerate
++@item Linux, Multiboot, BSD, XNU and Plan9 kernels
++@item Grub modules, except those built in to the core image
++@item Any new certificate files to be trusted
++@end enumerate
++
++ACPI tables and Device Tree images will not be checked for appended signatures
++but must be verified by another mechanism such as GPG-style signatures before
++they will be loaded.
++
++No attempt is made to validate any other file type. In particular,
++chain-loaded binaries are not verified - if your platform supports
++chain-loading and this cannot be disabled, consider an alternative secure
++boot mechanism.
++
++As with GPG-style appended signatures, signature checking does @strong{not}
++stop an attacker with console access from dropping manually to the GRUB
++console and executing:
++
++@example
++set check_appended_signatures=no
++@end example
++
++Refer to the section on password-protecting GRUB (@pxref{Authentication
++and authorisation}) for more information on preventing this.
++
++Additionally, special care must be taken around the @command{loadenv} command,
++which can be used to turn off @code{check_appended_signature}.
++
+ @node UEFI secure boot and shim
+ @section UEFI secure boot and shim support
+ 
 -- 
 2.27.0
 
