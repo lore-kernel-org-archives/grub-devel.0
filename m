@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lRF2X-0000rR-H8
-	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2021 10:08:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53244)
+	id 1lRF2c-00015G-NZ
+	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2021 10:08:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53270)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRF2W-0000p3-Jx
- for grub-devel@gnu.org; Tue, 30 Mar 2021 10:08:16 -0400
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d]:37646)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRF2a-0000yw-6V
+ for grub-devel@gnu.org; Tue, 30 Mar 2021 10:08:20 -0400
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c]:34795)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRF2U-0004Lv-B7
- for grub-devel@gnu.org; Tue, 30 Mar 2021 10:08:16 -0400
-Received: by mail-pg1-x52d.google.com with SMTP id k8so2640938pgf.4
- for <grub-devel@gnu.org>; Tue, 30 Mar 2021 07:08:13 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRF2Y-0004OM-Ew
+ for grub-devel@gnu.org; Tue, 30 Mar 2021 10:08:19 -0400
+Received: by mail-pl1-x62c.google.com with SMTP id o2so6225291plg.1
+ for <grub-devel@gnu.org>; Tue, 30 Mar 2021 07:08:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=rBw92kPh2CNS3ZL0LmSs8ZZr0woC4tRI8p4txGlC7fg=;
- b=iUOLEXGAzK73ggM1PGPvhoMGMaOg5oGvt9zGw9wb56w9eB1Wx1tAhQIEjKP3MwU6j1
- McI/BfhsPWU+X0fdz9YBb4KLlhwE3CM970u/s+XxmpDVKYCf5zQwEM+ljHZE735h9CUs
- 8kprT+agP3uFe44KBLHZ7zTcd/+KlV4mFu9xw=
+ bh=cyL3DusrJHePR3FTFAb2aqs95LK63lK4HlXn3jghy/Y=;
+ b=n3BvHT1SdlEqtUm7b4dU2UgXHww7ooI7ZSldQa3agEYs3KNbWOqPNx0RHK0j1c7jJt
+ 4AWyTvM28EK64+OGS3BLEidH9xx4s6zrYuAGcXv0iuucT0wRBexelMFApKvyz5Dq2T9U
+ rpWVwbFrcqOuarRAcg/KEVbAz4kUeui7Y9oC8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=rBw92kPh2CNS3ZL0LmSs8ZZr0woC4tRI8p4txGlC7fg=;
- b=II7TBJrZDOmVhG+su1Sbx+JuwkyYN4o+eCrtc4Wbdxo2cSCGkiaZJ1hl9iFgsY+CEU
- 1hspEGCQ6806Yj/kVK01iFoTKK77y5pCDFlS6AgNjvNVku1/PiFikbo5YE6rTuzrK+qY
- syCX2F1L1C0maz143a7KfvSbEAecVVSDnUWUoPaD2kSdHSOTAiXkmPy0SJVuQglCgU+T
- 0YBvLjzoJHHjPwTAG3EO4ZYqXvYU9TDu7q6kHU6StmRmeD2MQrTezUvkA+oXHbMlkuJ1
- 89GpEx/BS6fQX5+HdOAPKOYI1VX74+6DRWXlEF191CryK4+XkBvVCAUvtvxvIQYQ1vqR
- r2JA==
-X-Gm-Message-State: AOAM532EnprmpytHzfSbJOK3bU1PUDvI0F1cMb0kSrgzKU3ym1ypyc33
- LE+6853Pya1r8erHKHtD8q+2zNX0vgVtYA==
-X-Google-Smtp-Source: ABdhPJz98OSBEblJ+srN4yoJQZgAozz4yFFYxouui8cKN2JhiiMbgZuSAqvwPCGfmiXQxvLjc72zHg==
-X-Received: by 2002:a05:6a00:72b:b029:218:6603:a6a9 with SMTP id
- 11-20020a056a00072bb02902186603a6a9mr29297111pfm.78.1617113292672; 
- Tue, 30 Mar 2021 07:08:12 -0700 (PDT)
+ bh=cyL3DusrJHePR3FTFAb2aqs95LK63lK4HlXn3jghy/Y=;
+ b=GeQMdsCnj+wMQr4ncqkNV62MOUaqlx+DEf47D9F7NmV5ZlaCIaQ9j0/tNtM2MkL3oi
+ /2CCRgtyBN4jqVnCHbXy0WKbGsDYyjKBHLROIZQezcPVHwnFmcW2W0hPyURy6eTdE647
+ gqjMRtx65X8akVjh1Oj0GekCrJfDHErtBwbHsE7wRsUIz08bogf149it25xl8rspstwo
+ mWOWv6M2nPnv0M44YfKyOMZjTq+rJF6z9FAxmthzsy8CLFjlsVjgNUEj5NItssC9BPYm
+ lLQFz+EgC0Qvns64RTGlHh7dFC7VzxBqN19p79XRcHyeCkZlyqhxIn1WcqGYH/Zjwpnt
+ PWoQ==
+X-Gm-Message-State: AOAM530oa1vRpzyRehPJ3MAeBZ+smUAHUbLE9PtXoasXY/Uh/AXdJQKe
+ QOMR1lJIBK4Tcjgoow3+ZtbBQtWCI7Ahvg==
+X-Google-Smtp-Source: ABdhPJwgQP3BE49ng1u8MW0yUygO9CMw/fpAXU7o3eXkLCzTXzUZsBRqUr23jtnvnlik26B6JNIeZg==
+X-Received: by 2002:a17:90a:c087:: with SMTP id
+ o7mr4529825pjs.38.1617113296868; 
+ Tue, 30 Mar 2021 07:08:16 -0700 (PDT)
 Received: from localhost
  (2001-44b8-111e-5c00-cc4e-3d4e-f51c-bb52.static.ipv6.internode.on.net.
  [2001:44b8:111e:5c00:cc4e:3d4e:f51c:bb52])
- by smtp.gmail.com with ESMTPSA id n24sm19760767pgl.27.2021.03.30.07.08.11
+ by smtp.gmail.com with ESMTPSA id x25sm5392512pfn.81.2021.03.30.07.08.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 30 Mar 2021 07:08:12 -0700 (PDT)
+ Tue, 30 Mar 2021 07:08:16 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 05/19] pgp: factor out rsa_pad
-Date: Wed, 31 Mar 2021 01:07:30 +1100
-Message-Id: <20210330140744.176698-6-dja@axtens.net>
+Subject: [PATCH 06/19] crypto: move storage for grub_crypto_pk_* to crypto.c
+Date: Wed, 31 Mar 2021 01:07:31 +1100
+Message-Id: <20210330140744.176698-7-dja@axtens.net>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20210330140744.176698-1-dja@axtens.net>
 References: <20210330140744.176698-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
- envelope-from=dja@axtens.net; helo=mail-pg1-x52d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x62c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -73,194 +73,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Mar 2021 14:08:16 -0000
+X-List-Received-Date: Tue, 30 Mar 2021 14:08:20 -0000
 
-rsa_pad does the PKCS#1 v1.5 padding for the RSA signature scheme.
-We want to use it in other RSA signature verification applications.
+The way gcry_rsa and friends (the asymmetric ciphers) are loaded for the
+pgp module is a bit quirky.
 
-I considered and rejected putting it in lib/crypto.c. That file doesn't
-currently require any MPI functions, but rsa_pad does. That's not so
-much of a problem for the grub kernel and modules, but crypto.c also
-gets built into all the grub utilities. So - despite the utils not
-using any asymmetric ciphers -  we would need to built the entire MPI
-infrastructure in to them.
+include/grub/crypto.h contains:
+  extern struct gcry_pk_spec *grub_crypto_pk_rsa;
 
-A better and simpler solution is just to spin rsa_pad out into its own
-PKCS#1 v1.5 module.
+commands/pgp.c contains the actual storage:
+  struct gcry_pk_spec *grub_crypto_pk_rsa;
+
+And the module itself saves to the storage in pgp.c:
+  GRUB_MOD_INIT(gcry_rsa)
+  {
+    grub_crypto_pk_rsa = &_gcry_pubkey_spec_rsa;
+  }
+
+This is annoying: gcry_rsa now has a dependency on pgp!
+
+We want to be able to bring in gcry_rsa without bringing in PGP,
+so move the storage to crypto.c.
+
+Previously, gcry_rsa depended on pgp and mpi. Now it depends on
+crypto and mpi. As pgp depends on crypto, this doesn't add any new
+module dependencies using the PGP verfier.
+
+[FWIW, the story is different for the symmetric ciphers. cryptodisk
+and friends (zfs encryption etc) use grub_crypto_lookup_cipher_by_name()
+to get a cipher handle. That depends on grub_ciphers being populated
+by people calling grub_cipher_register. import_gcry.py ensures that the
+symmetric ciphers call it.]
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/Makefile.core.def |  8 +++++
- grub-core/commands/pgp.c    | 28 ++----------------
- grub-core/lib/pkcs1_v15.c   | 59 +++++++++++++++++++++++++++++++++++++
- include/grub/pkcs1_v15.h    | 27 +++++++++++++++++
- 4 files changed, 96 insertions(+), 26 deletions(-)
- create mode 100644 grub-core/lib/pkcs1_v15.c
- create mode 100644 include/grub/pkcs1_v15.h
+ grub-core/commands/pgp.c | 4 ----
+ grub-core/lib/crypto.c   | 4 ++++
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 8022e1c0a794..915287d44c13 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2469,6 +2469,14 @@ module = {
-   cppflags = '$(CPPFLAGS_GCRY)';
- };
- 
-+module = {
-+  name = pkcs1_v15;
-+  common = lib/pkcs1_v15.c;
-+
-+  cflags = '$(CFLAGS_GCRY) -Wno-redundant-decls -Wno-sign-compare';
-+  cppflags = '$(CPPFLAGS_GCRY)';
-+};
-+
- module = {
-   name = all_video;
-   common = lib/fake_module.c;
 diff --git a/grub-core/commands/pgp.c b/grub-core/commands/pgp.c
-index 5daa1e9d00c7..2408db4994f6 100644
+index 2408db4994f6..355a43844acc 100644
 --- a/grub-core/commands/pgp.c
 +++ b/grub-core/commands/pgp.c
-@@ -24,6 +24,7 @@
- #include <grub/file.h>
- #include <grub/command.h>
- #include <grub/crypto.h>
-+#include <grub/pkcs1_v15.h>
- #include <grub/i18n.h>
- #include <grub/gcrypt/gcrypt.h>
- #include <grub/pubkey.h>
-@@ -411,32 +412,7 @@ static int
- rsa_pad (gcry_mpi_t *hmpi, grub_uint8_t *hval,
- 	 const gcry_md_spec_t *hash, struct grub_public_subkey *sk)
- {
--  grub_size_t tlen, emlen, fflen;
--  grub_uint8_t *em, *emptr;
--  unsigned nbits = gcry_mpi_get_nbits (sk->mpis[0]);
--  int ret;
--  tlen = hash->mdlen + hash->asnlen;
--  emlen = (nbits + 7) / 8;
--  if (emlen < tlen + 11)
--    return 1;
+@@ -147,10 +147,6 @@ const char *hashes[] = {
+   [0x0b] = "sha224"
+ };
+ 
+-struct gcry_pk_spec *grub_crypto_pk_dsa;
+-struct gcry_pk_spec *grub_crypto_pk_ecdsa;
+-struct gcry_pk_spec *grub_crypto_pk_rsa;
 -
--  em = grub_malloc (emlen);
--  if (!em)
--    return 1;
--
--  em[0] = 0x00;
--  em[1] = 0x01;
--  fflen = emlen - tlen - 3;
--  for (emptr = em + 2; emptr < em + 2 + fflen; emptr++)
--    *emptr = 0xff;
--  *emptr++ = 0x00;
--  grub_memcpy (emptr, hash->asnoid, hash->asnlen);
--  emptr += hash->asnlen;
--  grub_memcpy (emptr, hval, hash->mdlen);
--
--  ret = gcry_mpi_scan (hmpi, GCRYMPI_FMT_USG, em, emlen, 0);
--  grub_free (em);
--  return ret;
-+  return grub_crypto_rsa_pad(hmpi, hval, hash, sk->mpis[0]);
+ static int
+ dsa_pad (gcry_mpi_t *hmpi, grub_uint8_t *hval,
+ 	 const gcry_md_spec_t *hash, struct grub_public_subkey *sk);
+diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
+index ca334d5a40e0..c578128a59db 100644
+--- a/grub-core/lib/crypto.c
++++ b/grub-core/lib/crypto.c
+@@ -121,6 +121,10 @@ grub_md_unregister (gcry_md_spec_t *cipher)
+       }
  }
  
- struct grub_pubkey_context
-diff --git a/grub-core/lib/pkcs1_v15.c b/grub-core/lib/pkcs1_v15.c
-new file mode 100644
-index 000000000000..dbacd563d014
---- /dev/null
-+++ b/grub-core/lib/pkcs1_v15.c
-@@ -0,0 +1,59 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2013  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
++struct gcry_pk_spec *grub_crypto_pk_dsa;
++struct gcry_pk_spec *grub_crypto_pk_ecdsa;
++struct gcry_pk_spec *grub_crypto_pk_rsa;
 +
-+#include <grub/dl.h>
-+#include <grub/gcrypt/gcrypt.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+/*
-+ * Given a hash value 'hval', of hash specification 'hash', perform
-+ * the EMSA-PKCS1-v1_5 padding suitable for a key with modulus 'mod'
-+ * (see RFC 8017 s 9.2) and place the result in 'hmpi'.
-+ */
-+gcry_err_code_t
-+grub_crypto_rsa_pad (gcry_mpi_t * hmpi, grub_uint8_t * hval,
-+		     const gcry_md_spec_t * hash, gcry_mpi_t mod)
-+{
-+  grub_size_t tlen, emlen, fflen;
-+  grub_uint8_t *em, *emptr;
-+  unsigned nbits = gcry_mpi_get_nbits (mod);
-+  int ret;
-+  tlen = hash->mdlen + hash->asnlen;
-+  emlen = (nbits + 7) / 8;
-+  if (emlen < tlen + 11)
-+    return GPG_ERR_TOO_SHORT;
-+
-+  em = grub_malloc (emlen);
-+  if (!em)
-+    return 1;
-+
-+  em[0] = 0x00;
-+  em[1] = 0x01;
-+  fflen = emlen - tlen - 3;
-+  for (emptr = em + 2; emptr < em + 2 + fflen; emptr++)
-+    *emptr = 0xff;
-+  *emptr++ = 0x00;
-+  grub_memcpy (emptr, hash->asnoid, hash->asnlen);
-+  emptr += hash->asnlen;
-+  grub_memcpy (emptr, hval, hash->mdlen);
-+
-+  ret = gcry_mpi_scan (hmpi, GCRYMPI_FMT_USG, em, emlen, 0);
-+  grub_free (em);
-+  return ret;
-+}
-diff --git a/include/grub/pkcs1_v15.h b/include/grub/pkcs1_v15.h
-new file mode 100644
-index 000000000000..5c338c84a158
---- /dev/null
-+++ b/include/grub/pkcs1_v15.h
-@@ -0,0 +1,27 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2013  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+/*
-+ * Given a hash value 'hval', of hash specification 'hash', perform
-+ * the EMSA-PKCS1-v1_5 padding suitable for a key with modulus 'mod'
-+ * (See RFC 8017 s 9.2)
-+ */
-+gcry_err_code_t
-+grub_crypto_rsa_pad (gcry_mpi_t * hmpi, grub_uint8_t * hval,
-+		     const gcry_md_spec_t * hash, gcry_mpi_t mod);
-+
+ void
+ grub_crypto_hash (const gcry_md_spec_t *hash, void *out, const void *in,
+ 		  grub_size_t inlen)
 -- 
 2.27.0
 
