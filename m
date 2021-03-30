@@ -1,157 +1,190 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lRJj0-0004yR-PO
-	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2021 15:08:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50206)
+	id 1lRKBz-0001JG-DM
+	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2021 15:38:23 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44658)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Andrew.Cooper3@citrix.com>)
- id 1lRJiz-0004yE-MR
- for grub-devel@gnu.org; Tue, 30 Mar 2021 15:08:25 -0400
-Received: from esa1.hc3370-68.iphmx.com ([216.71.145.142]:5830)
+ (Exim 4.90_1) (envelope-from <Narendra.K@dell.com>)
+ id 1lRIOr-0005Lm-JQ
+ for grub-devel@gnu.org; Tue, 30 Mar 2021 13:43:35 -0400
+Received: from mx0a-00154904.pphosted.com ([148.163.133.20]:23346)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Andrew.Cooper3@citrix.com>)
- id 1lRJix-0001J9-88
- for grub-devel@gnu.org; Tue, 30 Mar 2021 15:08:25 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
- d=citrix.com; s=securemail; t=1617131303;
- h=to:references:from:subject:message-id:date:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=9VD8Ex+jjCHS1bOeQS6HAdC2uGW47/bL6H+BbZGc01g=;
- b=g0Q/aKfFasLI21tYoSriaJd01OcvUrpuJ4AU7z5NSL0giRmDiZomzLu9
- nVWdZd2EwFn6nYmelhqte5f9AfTFL4apmz0cHrp1B8GE4S15Gx4HzeK+O
- I9oBbMa0KSHq0t6Ch1SET/FENKuiy+KY866m9A9LMr8yeEyl75c7SP5by s=;
-Authentication-Results: esa1.hc3370-68.iphmx.com;
- dkim=pass (signature verified)
- header.i=@citrix.onmicrosoft.com
-IronPort-SDR: 4PosuCBROH/TQ6vUGGFTMt5KIJDw5ldNHfJQ4hZB5MHltDraIquN7gnyLS4q6SO7ZGSOOxwpcW
- AYBUhPYkUKRzsHfL8HG9K0OaJmTWDdi/tS1zmh+ABfkvLo4fJUxUL5UFUpzmv5HdjeOqf279wM
- ItpKdmRZRrZflmkiUNTz2mGL5fIG2IbQpBama/R0YXxCsZ8oYgFXHCeQ+pQA4Q5rj/MevaYo9l
- c0zkMKvHAYyWHwHal/Sgafomp3WTr3TuRTbHHHxtjywFmXky4OkXFMzv0LAl8tp/RBj4gNY1y/
- K6Y=
-X-SBRS: 5.2
-X-MesageID: 40845127
-X-Ironport-Server: esa1.hc3370-68.iphmx.com
-X-Remote-IP: 162.221.156.83
-X-Policy: $RELAYED
-IronPort-HdrOrdr: A9a23:lETBSK8WwodC7MzRPWpuk+FJcL1zdoIgy1knxilNYDRvWIixi9
- 2ukPMH1RX9lTYWXzUalcqdPbSbKEmyybdc2qNUGbu5RgHptC+TLI9k5Zb/2DGIIUHD38Zn/+
- Nbf6B6YeecMXFTkdv67A6kE9wp3dmA9+SSif3Dymp2JDsKV4hL6QBlBgGHVmh/QwdbDZQ0fa
- DsmvZvjTymZHgRc4CHHXEDRefOvJnmk5jhbB4ACXccmXSzpBmv76P3FAXd4wcGX1p0sM0f2E
- Xmsyi83KWstPmn1gTRvlW80716kMbso+EzffCkpdMSLlzX+2KVTaRnH4aPpTUk5NyogWxa6+
- XkhzcFE4BN52jKfmezyCGdqzXI9Do18XftxRu5rBLY0KrEbQk3AcZAmo5VGyGxgyFL3KAeod
- B29lmUuJZNARTLkD6V3amsazhQmlepun1nqOYPjhVkIPojQYVMpo8S9l49KuZmIAvG7ukcYY
- tTJf3H6O0TWV2XaG2xhBgW/PWcGl43HhuAX3EYvN2U3zV8jBlCvjUl7f1asXEa+J0nTZ5Yo8
- zCL6RzjblLCvQbdKRnGY46MIaKI12IZSiJHHOZIFzhGq1CE3XRq6Tv6LFwwO2xYpQHwLY7hZ
- ypaiIViUcCP2bVTeGe1pxC9R7ABE+nWy72981Y759l/pXhWbvCK0S4ORETuvrlh89aLtzQWv
- 61Np4TKeTkN3HSFYFA2BC7c4VOKEMZTNYetr8AKhyzi/OODrevmv3Qcf7VKraoOy0jQHnDDn
- wKWyW2C95H6mytR3/kkDncU37gYSXEjNFNOZmf29JW5JkGN4VKvARQo0++/Nu3JTpLtbFzXE
- YWGsKkroqL4U2NuUrY5WRgPRRQSmxP5q/7bn9MrQgWd2f9cbMJvcSjaXlftUH3YyNXfofzKk
- pytl538aW4I9i73iY5Ee+qNWqckj81qG+VSYwf3omO/93sdJ99LptOYt0/KSz7UzhO3Sp6om
- ZKbwEJAmXFECn1tKmjhJsIQMfFd9d9hw+vCdVOqW3WsHidoc1HfApaYxeeFeqsxSo+TTtdgV
- N8t4UFhqCbpDqpIWwjxNgjPEZ0c2SRCrJeBAGjbIFZ84qbPD1YfCOvv3i3mhszcm3l+wE3in
- b6JSOZQ/3NH2FQo2tVyKrs7VNyeFiMZk4YUAEIjaRNUUD9/lpj2+6CYaS+l1GcbVYP2ckxGj
- DIazl6GHIn+/mHkDqu3BqSH3QvwZsjetHHBLM4arfJxzeGM4uTj5wLGPdS4bdoPN3jqfUwTO
- qaYgOZRQmITN8B6kiwnDICNyZ1onV/zq+t9x3h8WSi3HkwRdDVO09rQrkHI9eaq0joLsz4pK
- lRvJYQh6+XNG60V/utjYfwRBRHIgnIoWG3Q/ozwKok9J4ahf9WJd3jTTDM1Ht7xx0wI8f/qV
- MGTM1AkcX8E74qW/ZXRjlQ8VUonumeNUcHsgT5BeklYFEm5kWrSO+h0v7tqbA1BFeGqxa1EV
- 6D8zdF9/OtZVrJ6ZcqT4YxK39Rck4y9TBL+/6DbZTZDEGPe/tY9FS3dl+7f7k1ctnOJZwg6j
- J76cqPhemZam7R3x3RpyJyJuZ2yFmcKPnCdj6kKKpv6Ny1OVOFn6us7oqStV7MOESGQnVdo5
- ZEe0wWZtlEkR84guQMo26PdpA=
-X-IronPort-AV: E=Sophos;i="5.81,291,1610427600"; d="scan'208";a="40845127"
+ (Exim 4.90_1) (envelope-from <Narendra.K@dell.com>)
+ id 1lRIOl-0005nU-Hf
+ for grub-devel@gnu.org; Tue, 30 Mar 2021 13:43:33 -0400
+Received: from pps.filterd (m0170390.ppops.net [127.0.0.1])
+ by mx0a-00154904.pphosted.com (8.16.0.43/8.16.0.43) with SMTP id
+ 12UHgFvZ028809; Tue, 30 Mar 2021 13:43:20 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dell.com;
+ h=from : to : cc :
+ subject : date : message-id : references : in-reply-to : content-type :
+ content-transfer-encoding : mime-version; s=smtpout1;
+ bh=eNVrxksVZ+T2KExpYv4QGQRyTgOyjlS69XMf92XE9z4=;
+ b=nBHH1DLQNFBhe182+SgrtRzr5xByKHhYO0nulMRVa/3fLTsxQ0zRqXz0GrczArCi7ZIu
+ yMidS+jczxrSipC72L8SWBRc40IzMckAkm+EVXSfxZufFERvQon7x/ikmcow2h+bYW/K
+ rwbhAasDfFn/qlGHKiEHbo3xRwOcaRhRaLuzREwNYeNLgJj4SxNlnBupAcxfUpm3vBDA
+ Afklpcns04zgWa3TIyo7MlS5SpVmv22iS3z3plle7C1XolXAhp4k2HOIyVuTR47mPDm5
+ e1dFq0EDc4Nz4ydPCR2LvgKXMZ+PXvGWIOlgMsu4/qZeiOHqsXmMeISQ9mEK1BGYGPx4 hQ== 
+Received: from mx0b-00154901.pphosted.com (mx0b-00154901.pphosted.com
+ [67.231.157.37])
+ by mx0a-00154904.pphosted.com with ESMTP id 37kkj04fyg-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Tue, 30 Mar 2021 13:43:20 -0400
+Received: from pps.filterd (m0144103.ppops.net [127.0.0.1])
+ by mx0b-00154901.pphosted.com (8.16.0.43/8.16.0.43) with SMTP id
+ 12UHfGYh119534; Tue, 30 Mar 2021 13:43:19 -0400
+Received: from nam04-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam08lp2045.outbound.protection.outlook.com [104.47.73.45])
+ by mx0b-00154901.pphosted.com with ESMTP id 37jhkqw2ke-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 30 Mar 2021 13:43:19 -0400
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=nyoNqieBytD2H2J3JisUHocXLkpis7ZVcK9OUk5ObDXa/lNBffnDTK8PhFFd7+5jRkIC38CDZREn9v3ruIL43uYQOaar0G+ABHzoMcN+mf70hzuSQVMxVO4hdcdFXWYmhwrA8bBY/VaZ8J0yr6N6Rq/LAsX4fVQXXVq3FP0E2cnSrvgOpz7HWIEjTApv2HXsNHk1mcLGGUgrzoYT3kB0WuFzzUrq9DhRcpv57oggJ1MpMK0JJAAOzEpiFZWBESwaz3Dhb2Zh4eAKyXB51E33wpoHr/FqVudEQuoIVzkTKWWZ3dK+nuiROMr09s0tk5DTZ/FpBIxEjC7WlNN2I1Jqmw==
+ b=Gp3dp/t0e/lktIK1ULpllJ25QGhi6dxoSpcVZ3iUPb8E3d7qIk6AnC2bKi4GuwjjXn4H1u+m4cZoInsS6Lby+csNvhVzQhK9pr6qisTTPAaME1XuPZ/iAlX1JI3PoxVIvknN0FUU50qLX1hItgGy66TYmqlaQ8a4MSsFZ0LwK/UvBJkv1fNMyRzzVDfBIftWkrSNetz3UEBAEd7/RurFkYfkDs70W7IhRpgvdMnWHaw61C0e9kxy1j++zz3gkyowg3AAhpIK255mEShon4QO2yjfvHhiN/ieKtQEFWiofPxvlUoGdGdpo08DGBaozjGywFk2ujKtm1r8EiSskFVMJA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9VD8Ex+jjCHS1bOeQS6HAdC2uGW47/bL6H+BbZGc01g=;
- b=W+cOWjAP/RzlCJb/BNhNaPgsqZgkaP2quHOlaje31hOmH9WNGhpKE35ZxUttsHHonN6PuOvknRFXNgafjwBQxixZtinJRjATUEIMfThyCKHedOuk8UH63TpelZOE2G1sC15s7TXX67MOvJJHRNCyOG562izAQzvrLI+tODQF2cSaNNxovA+LRE5GRepzQCbvkwEJv2aLeb2+X87QJEoed3UEkIJdLZLsZbGpjjQCz+L5zecNHLd4UZRRmU7lndjb0bqS97gW4PnaDSpduOfQsL3muDHcpH4hJbRJvg7fxfs9ve1h1KfWDwqeVH7mq3McbhVEr0I0tNkPyAdSL9v3tA==
+ bh=eNVrxksVZ+T2KExpYv4QGQRyTgOyjlS69XMf92XE9z4=;
+ b=Xe+xgPK7D5OZvbFh9bJIbbMy6g0BMogf33gR4Q1wkAH5PdDGMsLU/8Ig4asQOXbI3wqNHEW1EWYeTdF+kWEuhsNz8PXABoB1DQ4PdtgXza/emFvZr7ai0vN/oRDtT3PKQe9+otPvMClgB+cIvn7L99hd+mzIVlm3tYAP2+h9H5EyxF9solZCBUfINEUKI3V6x7yYH2wqX1eF6Uz85v/6DTCZO4n6SI3qTrSxGqBIPjCRVi4J5A+fp7ggufp9ZW3Ts6sWlGRu+BNjz/N43Ae3vDW9m40jJFwH5AhhmENleOYiWUe3gdHeSWyGpw8hRhj54NgLQXol/IRrAbY4qkvXQw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=citrix.onmicrosoft.com; s=selector2-citrix-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9VD8Ex+jjCHS1bOeQS6HAdC2uGW47/bL6H+BbZGc01g=;
- b=nk3lpC4Ivu4Nu/V5iyO/5e0AM2kc7Xpe0/myeejGpN/HCnhv5kkZXQSGS8Sc8PJqQNh1esManarWulO2ZVfijoCSWone4EwsvNQgtoSJoEq3K4SqPOUDYbYYOhBz0+3LQVVN7StYOUQzPcGzLJevYHToG6JXXUxNZ/+kRH6XtJo=
-To: Roman Shaposhnik <roman@zededa.com>, Xen-devel
- <xen-devel@lists.xenproject.org>, <grub-devel@gnu.org>
-References: <CAMmSBy8Wpwgj3V0U8OhsZCgyAxOjTeHDMt-Vw+om1koopmxTsg@mail.gmail.com>
-From: Andrew Cooper <andrew.cooper3@citrix.com>
-Subject: Re: multiboot2 and module2 boot issues via GRUB2
-Message-ID: <23baec07-a3ae-949a-a1fb-09100efd53e5@citrix.com>
-Date: Tue, 30 Mar 2021 20:08:13 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.8.1
-In-Reply-To: <CAMmSBy8Wpwgj3V0U8OhsZCgyAxOjTeHDMt-Vw+om1koopmxTsg@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Content-Language: en-GB
-X-ClientProxiedBy: LO4P123CA0481.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:1a8::18) To BN7PR03MB3618.namprd03.prod.outlook.com
- (2603:10b6:406:c3::27)
-MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 908e81c5-d58a-4e5f-267f-08d8f3af2d52
-X-MS-TrafficTypeDiagnostic: BN6PR03MB2516:
-X-Microsoft-Antispam-PRVS: <BN6PR03MB25162D3344F76B0BE5893FB4BA7D9@BN6PR03MB2516.namprd03.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: tjPNhBFYmHjBbKKdAaBE9F8xLOvegH7UtMNDQDms5oU6pcFVYKyMEW1rCC3fJLUYZ48MnxBhkhsyNikgz54O11f0gI2Ev/KH9gpdifndXuClIZ4k7UXYv81Ur4s/2z6LxU1051wHR3Wr+Ukck7TGPdC2NQb7Lx6jt6kwBo9blgx/CmqV/O9hgUHwfJUIWuSWDAT0atLtLCOaUFf3NWjomdSJSx76fZZ8UH+95tHUq8qd88LuL1pYVvDs8+r4/Y6WQZMn+MnUR/KZLz2XsWL49dbQ1c3LcIwj59Nb2sDmjc6nQYyf3CU9z16X5oFeCYphS8tJNGLYDEl6MlGNw+tyYNdKfhK/+6mZK8wvBtgeNxKFpVJ4ON7uuQYTQF04Cvm48CPVDvrtA5lg6iISk7PREzabgbzZ1L3DlD0SjvoyWLSpLYPXrzRmmDOWw2j8zlUdXmI+qJgvfz0WgN0XG4wllDAa1pzZtjYM+yVZdQlC9qEPugcf0p/Jgbt7OMVCo+VU+2y8h1NT+xAIhZvW/Jv16ktisiLVs7RAodczfQmQEleSA9AXACrf313oAZmq14XaV/JTfC40D2duQvsVVxcUXM7LdLdQmevaWk1JUJVrxGgWFnPzUgwCEewJRZZJCtHfJoggdr4eyZUVuMLkl/EhJvyaL8mokoldQAUCG4wLjZaxx8bWb+2yvhyDAV1di8Td1jE13W8p/d/00Y8UAn6w1+NjUqbAtGMLRGxvzrr14A8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BN7PR03MB3618.namprd03.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(4636009)(136003)(366004)(396003)(376002)(39850400004)(346002)(31686004)(5660300002)(38100700001)(16526019)(2616005)(16576012)(36756003)(26005)(186003)(956004)(478600001)(8936002)(6666004)(6486002)(66946007)(31696002)(2906002)(53546011)(66556008)(316002)(8676002)(110136005)(66476007)(86362001)(43740500002)(45980500001);
+ smtp.mailfrom=dell.com; dmarc=pass action=none header.from=dell.com;
+ dkim=pass header.d=dell.com; arc=none
+Received: from BYAPR19MB4711.namprd19.prod.outlook.com (2603:10b6:a03:9b::15)
+ by BYAPR19MB2808.namprd19.prod.outlook.com (2603:10b6:a03:b0::27)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3977.29; Tue, 30 Mar
+ 2021 17:43:16 +0000
+Received: from BYAPR19MB4711.namprd19.prod.outlook.com
+ ([fe80::9c43:6339:1219:688f]) by BYAPR19MB4711.namprd19.prod.outlook.com
+ ([fe80::9c43:6339:1219:688f%2]) with mapi id 15.20.3977.033; Tue, 30 Mar 2021
+ 17:43:16 +0000
+From: "K, Narendra" <Narendra.K@dell.com>
+To: Guilherme Piccoli <gpiccoli@canonical.com>, "Limonciello, Mario"
+ <Mario.Limonciello@dell.com>
+CC: "Barabash, Alexander" <Alexander.Barabash@dell.com>, "Engel, Amit"
+ <Amit.Engel@Dell.com>, "Guilherme G. Piccoli" <kernel@gpiccoli.net>,
+ "halves@canonical.com" <halves@canonical.com>, Jay Vosburgh
+ <jay.vosburgh@canonical.com>, Dan Streetman <ddstreet@canonical.com>, Gavin
+ Guo <gavin.guo@canonical.com>, "x86@kernel.org" <x86@kernel.org>,
+ "grub-devel@gnu.org" <grub-devel@gnu.org>, "K, Narendra"
+ <Narendra.K@dell.com>
+Subject: RE: Dell BIOS issue reading Disk Extended data
+Thread-Topic: Dell BIOS issue reading Disk Extended data
+Thread-Index: AQHW8O1kX0+QzphaaUubCsaEKvZb3Koz+nMAgEzQzwCAHGbj8A==
+Date: Tue, 30 Mar 2021 17:43:16 +0000
+Message-ID: <BYAPR19MB47111EEF68658E9E3B1AFED1817D9@BYAPR19MB4711.namprd19.prod.outlook.com>
+References: <aa4ab0c5-76b3-7b0d-ee61-f2df4e28b689@canonical.com>
+ <SA1PR19MB4926F137272CF5AB3FB788A6FAA09@SA1PR19MB4926.namprd19.prod.outlook.com>
+ <CAHD1Q_ymyoN5rFmmcA4JseGsb_2sesHCwPoAcBPrdYDFvXWfGQ@mail.gmail.com>
+In-Reply-To: <CAHD1Q_ymyoN5rFmmcA4JseGsb_2sesHCwPoAcBPrdYDFvXWfGQ@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_7de70ee2-0cb4-4d60-aee5-75ef2c4c8a90_Enabled=True;
+ MSIP_Label_7de70ee2-0cb4-4d60-aee5-75ef2c4c8a90_SiteId=945c199a-83a2-4e80-9f8c-5a91be5752dd;
+ MSIP_Label_7de70ee2-0cb4-4d60-aee5-75ef2c4c8a90_Owner=Narendra_K@Dell.com;
+ MSIP_Label_7de70ee2-0cb4-4d60-aee5-75ef2c4c8a90_SetDate=2021-03-30T17:43:08.6383910Z;
+ MSIP_Label_7de70ee2-0cb4-4d60-aee5-75ef2c4c8a90_Name=Internal Use;
+ MSIP_Label_7de70ee2-0cb4-4d60-aee5-75ef2c4c8a90_Application=Microsoft Azure
+ Information Protection;
+ MSIP_Label_7de70ee2-0cb4-4d60-aee5-75ef2c4c8a90_ActionId=31748dbf-239e-4c0d-85eb-eb92b8e851e8;
+ MSIP_Label_7de70ee2-0cb4-4d60-aee5-75ef2c4c8a90_Extended_MSFT_Method=Manual;
+ MSIP_Label_da6fab74-d5af-4af7-a9a4-78d84655a626_Enabled=True;
+ MSIP_Label_da6fab74-d5af-4af7-a9a4-78d84655a626_SiteId=945c199a-83a2-4e80-9f8c-5a91be5752dd;
+ MSIP_Label_da6fab74-d5af-4af7-a9a4-78d84655a626_Owner=Narendra_K@Dell.com;
+ MSIP_Label_da6fab74-d5af-4af7-a9a4-78d84655a626_SetDate=2021-03-30T17:43:08.6383910Z;
+ MSIP_Label_da6fab74-d5af-4af7-a9a4-78d84655a626_Name=Visual Marking;
+ MSIP_Label_da6fab74-d5af-4af7-a9a4-78d84655a626_Application=Microsoft Azure
+ Information Protection;
+ MSIP_Label_da6fab74-d5af-4af7-a9a4-78d84655a626_ActionId=31748dbf-239e-4c0d-85eb-eb92b8e851e8;
+ MSIP_Label_da6fab74-d5af-4af7-a9a4-78d84655a626_Parent=7de70ee2-0cb4-4d60-aee5-75ef2c4c8a90;
+ MSIP_Label_da6fab74-d5af-4af7-a9a4-78d84655a626_Extended_MSFT_Method=Manual
+authentication-results: canonical.com; dkim=none (message not signed)
+ header.d=none;canonical.com; dmarc=none action=none header.from=Dell.com;
+x-originating-ip: [157.46.215.130]
+x-ms-publictraffictype: Email
+x-ms-office365-filtering-correlation-id: f630a993-6601-43cb-ed32-08d8f3a34c89
+x-ms-traffictypediagnostic: BYAPR19MB2808:
+x-ms-exchange-transport-forked: True
+x-microsoft-antispam-prvs: <BYAPR19MB2808B13C4780A957B1EE7059817D9@BYAPR19MB2808.namprd19.prod.outlook.com>
+x-exotenant: 2khUwGVqB6N9v58KS13ncyUmMJd8q4
+x-ms-oob-tlc-oobclassifiers: OLM:10000;
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam: BCL:0;
+x-microsoft-antispam-message-info: RlIjG3poPZio+zcmOpj3QL8RxTwWCj7ESJJ8GbzVeaSCX1iCiGY+5J6koLmqhMMWajJ9pbOmNg7/PY8KpArAxZIFQbDkBIIt5uLKbWuqSsd7soWTPOlySxz5I1iyBsTpayIQch/Js3K1kB/xQjPTKMhZTqnqmoYnVaUU7kmBnlvo0YjWR9i7zxF6BqxDjIpXDo2GxDJn6DOaJ8uXepmjD1SJZ4b9w0cKVgVl9LY4tK9GNQr9O/nmbeQZaTXIBcQV4GhYncnDKjYoc86FFX3NN98u9HoGYEV8T68XGXd/e4DSLn0OPt+dn5eS+9W7MMPENIuoT9GwTuXx3aYucEB+wyjBvbHSKqvQBOBQphLqpHBzjjjmcT61cEgtPngzhN0+R7Id1k2s0SEKSfxmTGrPQdBDOUmqRryp0FVZWI299RbAMPsoCwE2t49l2wWDZf55V66SGrelt5l6TENGpvkrWf6Ci+L1hW5Or4ebE/wUQ1nuJI6/76/GwIynPXtse/zuz1sz1dAGqxrOFCFeZ3dz42DH30999BHVejqCGWnGPjVkKkBdc6/RhiePYaiJYKu3+VZoI1OpdHLk5c2xXtRoVXU+wyVYirJRt2InPmW1rVYTEtWGg9guC3PIG+HIRtkgo6/EKvsk1bwZqpIuTa1rsXvpooXz0HchneH0HR6sKHU=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BYAPR19MB4711.namprd19.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(4636009)(376002)(346002)(366004)(39860400002)(396003)(136003)(8676002)(33656002)(7696005)(26005)(54906003)(8936002)(66946007)(110136005)(66446008)(64756008)(76116006)(66476007)(55016002)(316002)(38100700001)(478600001)(71200400001)(107886003)(83380400001)(2906002)(4326008)(786003)(6506007)(186003)(6636002)(52536014)(9686003)(5660300002)(86362001)(66556008)(53546011);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?utf-8?B?c0IwbFdJNVhNbllEUGxNZDF5Mk1oSjJkTHFKZDd3bGVvNkpkOTFuek04OWx2?=
- =?utf-8?B?dUpPVTk3UmZVaVdIZksvNEVqaWY0TXBPUVNXNll0MkRCOVkydmVHa1cvNkhz?=
- =?utf-8?B?UVA5b0RFRzhCazljZHlFNHlTWjZEdnl6TU9BU1pCdWFKYStHaURIWnNsZkVP?=
- =?utf-8?B?d2pVcUloRXdUbVk3NHZmdENYN2FScklINUFxS3JPYlB4cDB1QUJiaGpYM3Y5?=
- =?utf-8?B?RlRnb3V6LzJ4Ym5LKzhZemIwOE9FLytWYTFwWG01eUZvVVFzMWErbitENk1H?=
- =?utf-8?B?cVFrYktmNGlnVmRBU1pVTCtObXkraWkxU1lSVnJXVU1OakZ6eitLckxsK0NB?=
- =?utf-8?B?bnJtMWJiRWVwTjlTa2Z6Wm5xUmNEMmdLVnJjRjlyK0VBMGRseGZaMFZzR1hI?=
- =?utf-8?B?dEsxZTVJMU5obGt6N05Cc2xXVVJDVjduSzVqeWZWVkFVUHBJeis4bkhHb0RE?=
- =?utf-8?B?TWNwS1BTeXZaSjdwbFJxWHVvWG9kRldocE5zUGxFc1U1ajNzQWxkV2dIbGFn?=
- =?utf-8?B?REhKRTZqS1R2NkZKMXpGTmxUNW1YMk9LcEw3UHIyK3BjbEY3ZmtmV2hWWjFk?=
- =?utf-8?B?UEl4WUxDeS9jakRhYWRzYjluWDE0Qyt6cDRRVnF1ZmMwQmZ1ZTExL0s3WExu?=
- =?utf-8?B?cHpVRlFJRmNacHlLWHZjclE3U3E0QUJPMml6eTlKOTZEeHRhY21OV09Melpx?=
- =?utf-8?B?ZXl0UitvMmJBamVlL3ZsTTBXTnErZys0TzRhRnE4SGtpdDhTdEU4ZnlSMG55?=
- =?utf-8?B?NmpuVVFkYTczcFRWeWxiTlVEN2N2ZWdzRXRyOFRPRndwVkZ5RmtaTHkrTmdm?=
- =?utf-8?B?RFdlVW9CKzZKbjJRM3hpZURaMzloZDd5UDEvdzBLTWRvMldway9KMkxWVmNz?=
- =?utf-8?B?bTYvWWdhUEVZRVlXSjhSUWFTNXdVdjRmVHZ0MVJmemhTNXkzY2hmS095TGs1?=
- =?utf-8?B?S2VyZ1d3QkVTaHBOZ1JwQks1SUdDM0JtejA0bTJyRzZvdndBaUFJV3kzMnhN?=
- =?utf-8?B?cVZJSzNBbElxdFlsS2oxSDhPTVZUT1lHT1dISEJpMHNjTTBvLzNaSHlGUHI3?=
- =?utf-8?B?clRLeGs1SFAxU240SHp3TE01bVExRFkvZHFUZE1XOWRhRHV2NVJOTnlUYWNV?=
- =?utf-8?B?UnZKRHBFNzBJdUtLdnZrbnQvS3QrYTh4YnVLRC93MWpWcnhEcldOdGxCaUY3?=
- =?utf-8?B?eXd5dmdyWmt4R1JVL0RQL291SzFoMEVzaGFYNEhxdnJRSmExS2trZTlmNE9o?=
- =?utf-8?B?ZlcvRzFvKytvWWdxUG1KNkVLUjRPczdaQjVIR0dEUW5jREpmVVRIakNuVnpx?=
- =?utf-8?B?NFhmMWY2UGZaYkZrblBQSTV4N1ZrTFczd3hXTXRNMTh4NFM2VC9ob2ZyZFF3?=
- =?utf-8?B?K0F1ZUhISHJjcytpc0NpWWxpVnlYaTRlVTNjWXdOd2JZSmg0elorYjd6UWR1?=
- =?utf-8?B?ZEN3MEcrdUtjNERZbENHZkVYa0VrVWpzSThKaEZGbVU2bVAxQzYwTVZsMStI?=
- =?utf-8?B?VURaQlNRWmxaVHFVWHRaaURybGdKUTBvMDFNQnN6N014MG93M3BrVy8wTmI5?=
- =?utf-8?B?c0pMekM0cmR1dStEcWxva21uRzNodWdvMnhLMWpZZE9MYVNWMTV2blU2Nmdl?=
- =?utf-8?B?b1ppdUVTZ293MVBYY3RmWTdDZ2xqS1NuRGM3RnRZRlVCd3d5SThESVExNW9k?=
- =?utf-8?B?QnR4djB1UStlNjllOXc1WWhMRUpteWt5T1JGcnMzMm1uMmNnejlYR3ZGREJw?=
- =?utf-8?Q?2lFCorjaA7RMw1rGSq9LsrUNIjbTZucuW9cHQwU?=
-X-MS-Exchange-CrossTenant-Network-Message-Id: 908e81c5-d58a-4e5f-267f-08d8f3af2d52
-X-MS-Exchange-CrossTenant-AuthSource: BN7PR03MB3618.namprd03.prod.outlook.com
+x-ms-exchange-antispam-messagedata: =?utf-8?B?NTZDdDAwa1V5Qm84SnFET0NuN1U4Y0pJYXVwb1hSODhST29LcXZLUzZ2SjJo?=
+ =?utf-8?B?SlhEUm9tQUF4MHNYamdTYmZzbzYxZktWTGJOOTdsdUFIbjBTeThXeHBXdXlw?=
+ =?utf-8?B?VXJDaENBT0ZoamNSUW51RkRiemVQejJOZk1YUUZ6dHNkWWhzK1B0ZzNqRjhy?=
+ =?utf-8?B?TGFPOEJTK3hLSlc1bnErK1BDWDIvclIzcitlNmgrNHNYMWJOcThxck56Z1VT?=
+ =?utf-8?B?enAxd0g4ZytwdTQ4RTd2UVA0NnNhZ0Y3eGpON1lYS2YxZ2c4L01ndlo5eVY1?=
+ =?utf-8?B?enNtaEZrQ3NWS1pLRmduczhnb05jN2xKenV1WktUQU1Mdk9hcDRKWTZiOC82?=
+ =?utf-8?B?aFRtZ0pSQWVWcXRzTUY4SkJ1SE1mWnFqUmh2RjFWRG9qT3hWQ09RbFVvMFRW?=
+ =?utf-8?B?TkNoa2dEOVI3Nkt6V0IyMEZPYTJNR0NULyt0elpkMEVndkVUQ3luMzBnTE1U?=
+ =?utf-8?B?STNkbCtUaFRhN3N0VE5Va0c4MjFEOHpqbDZoWnMyKy91NjcvT3JTam5tdCto?=
+ =?utf-8?B?NFROQUtNWUVyZW9JUWIwbkhYYWFqa0tER2E0cVphcXJYR09DcWJqWFA0bHdj?=
+ =?utf-8?B?SklWclgxZnJPcFFwTmc1Z2RVWUVSQzg3VGx5Y3ZjTXhlcmtpb3J2SU1pbUps?=
+ =?utf-8?B?TkhMcEdQKy9iR3YzSEEvSkRrQUtLd0hTOCtuVXhRWDZTbTVjNDNEWmNlS05t?=
+ =?utf-8?B?dXpscVMxeCtGeGsydGlaWVloSHVKWWFNa1pJdmZCeHRuK0RoLzRqMEsvbmp2?=
+ =?utf-8?B?YUJTelVkSmJacE5PRW5vZDdNejZsYTY3VFlCb1FWNHJmOFpYOHA5V2o0dldK?=
+ =?utf-8?B?RFR1M2VBLzQ1eDg0K0VJdkQrQUYvOVNUVFE2T3ZYVjBkdXVWNlRQWUNCZDhE?=
+ =?utf-8?B?VVpQQzVCSk9hUHF4N3lMTmdGTWthYlhWdDh4ZzBqY1FhWUdKaXJERzVrSWs2?=
+ =?utf-8?B?RVh3bkp4QXluSkR6Z1lCSWExTldsYnpQY3pnVjJnb3hiRy9XaHRaUWZIR1p2?=
+ =?utf-8?B?eDAwdGRhRWhCUHpSN3YrQjMrUENsaldIN2REWmtwRkppNjhzUGZtZjUyb1h0?=
+ =?utf-8?B?WmlpNTV3MDNUc2pJNi9pMWpzdy9YN2VSK3QrQzN0TzFERHFwVGY1Q013Mjlw?=
+ =?utf-8?B?c3BQV1VCZFdxTzlDSGkya3B2aXdnYUFzeTBVRExBUWZQQU1ZY0t3MlkzMWdj?=
+ =?utf-8?B?YVlyMnBqekUyVmNlSlZjNmZhMjFscUtobnRHdnlENEFWWjB0Znd2d1MzVXM1?=
+ =?utf-8?B?bnB1S0xtTjI1ZGRHaTFyQy92VUJyTTNlWmlhNi92dnN2UEcyMVAwdHhNMTNx?=
+ =?utf-8?B?MHNTZWFmd2lDb3hsMldRN2t6YUFOUE5qSmQvSnZkRWZibDRueWFmZlViUkRU?=
+ =?utf-8?B?S09IRWdvSUlvV3dYZkNsUUxkQUo0RmVZbUtDTVJYNUtBZlFKTHo0bEtRbDNk?=
+ =?utf-8?B?MmV3THdhRnBKd1NGOVJ1V21JOWZXVUlhU254aVVZNTVldVNlakkyUlI0NmxK?=
+ =?utf-8?B?dG0rUm16L1djN216SytKY0RKd2hzRHEvZlFvL05vMmRqZERqY1U1ZjEzZFdP?=
+ =?utf-8?B?aExHeE5LZFJEVDA4bzI3UTVNWFdBVXJLL0ZnazB3Y2pFRitIRU1zeXIvUm42?=
+ =?utf-8?B?VElhTC9qUnh3TzJEU3BKM2NORTgzKzMzYWFPV1l3RFZBOXk3QnBDNzJ0ZHg4?=
+ =?utf-8?B?dEtmRC9vV3ROVVJ6Y1ZtZjNCbm9GQjM1bWR3NDNiV2dzRGQvZHFBT2VkMmZD?=
+ =?utf-8?Q?YnaXRV96mS6iv60NxR0JadfnPOWORQlMFoy1eL1?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-OriginatorOrg: Dell.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Mar 2021 19:08:18.1098 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sMrqGZSGY7WTZ7svm1jZw/4BB72PVt3rcZUVDwInOdSbYNOYlEkDm1iAl4ifWIyQeZOXsnhEejfmSCX1gaef50eWGk4HABg4KHOGVyI87zg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN6PR03MB2516
-X-OriginatorOrg: citrix.com
-Received-SPF: pass client-ip=216.71.145.142;
- envelope-from=Andrew.Cooper3@citrix.com; helo=esa1.hc3370-68.iphmx.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-MS-Exchange-CrossTenant-AuthSource: BYAPR19MB4711.namprd19.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f630a993-6601-43cb-ed32-08d8f3a34c89
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Mar 2021 17:43:16.0482 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 945c199a-83a2-4e80-9f8c-5a91be5752dd
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: XZxUquC5WpT9JUExuXmFcNTjT9VsMQxboGvOsL4qxvk7APnnnTyZlg/Xg+OEm0+QzcP/l39a7+eovg8vtmxD0Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BYAPR19MB2808
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.369, 18.0.761
+ definitions=2021-03-30_08:2021-03-30,
+ 2021-03-30 signatures=0
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0
+ priorityscore=1501 suspectscore=0 lowpriorityscore=0 clxscore=1011
+ impostorscore=0 mlxlogscore=852 bulkscore=0 malwarescore=0 mlxscore=0
+ spamscore=0 phishscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2103250000 definitions=main-2103300128
+X-Proofpoint-GUID: GDVQvD_Pxuhn5l53JIANmzbUgNY4Tqcc
+X-Proofpoint-ORIG-GUID: GDVQvD_Pxuhn5l53JIANmzbUgNY4Tqcc
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
+ mlxlogscore=987 adultscore=0
+ bulkscore=0 phishscore=0 spamscore=0 malwarescore=0 suspectscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2103250000
+ definitions=main-2103300128
+Received-SPF: pass client-ip=148.163.133.20; envelope-from=Narendra.K@dell.com;
+ helo=mx0a-00154904.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Tue, 30 Mar 2021 15:38:22 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -163,57 +196,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Mar 2021 19:08:25 -0000
+X-List-Received-Date: Tue, 30 Mar 2021 17:43:35 -0000
 
-On 30/03/2021 19:28, Roman Shaposhnik wrote:
-> Hi!
->
-> seems like I've run into an issue with multiboot2=C2=A0and module2
-> commands that I can't quite explain. Since it may be something
-> super simply and silly -- I wanted to reach out here before I do
-> a GRUB/Xen/LK source deepdive.
->
-> So here's the deal: whenever I boot straight up Linux kernel
-> I can do the following sequence of commands:
-> =C2=A0 =C2=A0linux /kernel
-> =C2=A0 =C2=A0initrd foo.cpio.gz bar.cpio.gz
-> and have linux kernel effectively stack content of bar.cpio.gz
-> on top of foo.cpio.gz and present a unified initramfs that way.
->
-> I'm trying to replicate it with Xen, but:
-> =C2=A0 =C2=A0 =C2=A0multiboot2 /boot/xen.gz
-> =C2=A0 =C2=A0 =C2=A0module2 /kernel
-> =C2=A0 =C2=A0 =C2=A0module2 foo.cpio.gz
-> =C2=A0 =C2=A0 =C2=A0module2 bar.cpio.gz
-> only seems to be picking up foo.cpio.gz
->
-> Has anyone run into this=C2=A0issue before?
-
-I can explain why that happens.=C2=A0 Not sure if it counts as a feature, b=
-ug
-or mis-expectation, but CC'ing grub-devel for their input.
-
-The initrd command is presumably concatenating those two files together
-in memory, and presenting Linux a single initrd pointer.
-
-For the module2 example, you're putting 3 distinct files in memory, and
-giving Xen a list 3 modules.
-
-Xen is capable of taking various things via modules, such as an
-XSM/Flask policy, or microcode, so has logic to identify these if
-present and separate them from "other stuff".=C2=A0 However, there is a
-hardcoded expectation that the first module is the dom0 kernel, and the
-next unrecognised module, if present, is *the* initrd.
-
-I expect that Xen isn't handing bar.cpio.gz on to dom0, but I'm not sure
-whether passing two distinct initrd-like-things to Linux is even possible.
-
-What you presumably want is some `initrd` side effect in Grub so you can
-write `module2 foo.cpio.gz bar.cpio.gz` and have it concatenate things
-together in memory and present one MB2 module, but I suspect that exact
-syntax might be ambiguous with command line handling.=C2=A0 I have no idea
-whether such a command currently exists.
-
-~Andrew
-
+SW50ZXJuYWwgVXNlIC0gQ29uZmlkZW50aWFsDQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0t
+LS0NCj4gRnJvbTogR3VpbGhlcm1lIFBpY2NvbGkgPGdwaWNjb2xpQGNhbm9uaWNhbC5jb20+DQo+
+IFNlbnQ6IEZyaWRheSwgTWFyY2ggMTIsIDIwMjEgOToxNCBQTQ0KPiBUbzogTGltb25jaWVsbG8s
+IE1hcmlvOyBLLCBOYXJlbmRyYQ0KPiBDYzogQmFyYWJhc2gsIEFsZXhhbmRlcjsgRW5nZWwsIEFt
+aXQ7IEd1aWxoZXJtZSBHLiBQaWNjb2xpOw0KPiBoYWx2ZXNAY2Fub25pY2FsLmNvbTsgSmF5IFZv
+c2J1cmdoOyBEYW4gU3RyZWV0bWFuOyBHYXZpbiBHdW87DQo+IHg4NkBrZXJuZWwub3JnOyBncnVi
+LWRldmVsQGdudS5vcmcNCj4gU3ViamVjdDogUmU6IERlbGwgQklPUyBpc3N1ZSByZWFkaW5nIERp
+c2sgRXh0ZW5kZWQgZGF0YQ0KPiANCj4gDQo+IFtFWFRFUk5BTCBFTUFJTF0NCj4gDQo+IE9uIEZy
+aSwgSmFuIDIyLCAyMDIxIGF0IDM6NDEgUE0gTGltb25jaWVsbG8sIE1hcmlvDQo+IDxNYXJpby5M
+aW1vbmNpZWxsb0BkZWxsLmNvbT4gd3JvdGU6DQo+ID4NCj4gPiA+DQo+ID4gPiBIZWxsbyBEZWxs
+IGZvbGtzLCBJJ20gR3VpbGhlcm1lIFBpY2NvbGkgZnJvbSBDYW5vbmljYWwgLSBmaXJzdCBvZg0K
+PiA+ID4gYWxsLCBhcG9sb2dpZXMgZm9yIHRoZSBvdXQtb2Ytbm93aGVyZSBjb21tdW5pY2F0aW9u
+LiBXZSd2ZSBiZWVuDQo+ID4gPiBpbnZlc3RpZ2F0aW5nIGFuIGlzc3VlIHRoYXQgc2VlbXMgdG8g
+ZGF0ZSBsb25nIHRpbWUgYWdvLCBhbmQNCj4gPiA+IGV2ZW50dWFsbHkgd2UgY291bGQgbmFycm93
+IGl0IHRvIHdoYXQgYXBwZWFycyB0byBiZSBhIERlbGwgQklPUyBidWcuDQo+ID4gPiBOb3RpY2Ug
+SSdtIGFsc28gbG9vcGluZyBhIGtlcm5lbCB4ODYgTUwgYW5kIGdydWItZGV2ZWwsIGp1c3QgZm9y
+IHRoZQ0KPiA+ID4gcHVycG9zZSBvZiBhcmNoaXZpbmcgc3VjaCBkaXNjdXNzaW9uIGluIHB1Ymxp
+YyBsaXN0cywgdG8gaGVscCBvdGhlcnMNCj4gPiA+IHRoYXQgbWF5IGZpbmQgc3VjaCBhbiBpc3N1
+ZSBpbiB0aGUgZnV0dXJlLg0KPiA+ID4NCj4gPiA+IFNpbmNlIEkgZG9uJ3QgaGF2ZSBjb250YWN0
+cyBvZiBEZWxsIHJlcHJlc2VudGF0aXZlcywgSSd2ZSBqdXN0DQo+ID4gPiByYWlzZWQgYSBsaXN0
+IG9mIHBlb3BsZSBmcm9tIERlbGwgY29udHJpYnV0aW5nIHRvIGtlcm5lbCBpbiB0aGUgbGFzdA0K
+PiA+ID4gMiB5ZWFycyAtIG1heWJlIG9uZSBvZiB5b3UgY291bGQgcG9pbnQgbWUgdG93YXJkcyB0
+aGUgcGF0aCBvZiBhDQo+ID4gPiBwcm9wZXIgY29udGFjdC9jaGFubmVsIHRvIGRpc2N1c3Mgc3Vj
+aCBhbiBpc3N1ZS4gSWYgbm90LCBJJ20gc29ycnkgZm9yIHRoZQ0KPiBub2lzZS4NCj4gPiA+IExl
+dCBtZSBkZXRhaWwgdGhlIHByb2JsZW0gd2UncmUgb2JzZXJ2aW5nIC0gbm90aWNlIGFsbCBvZiB0
+aGlzIGlzDQo+ID4gPiBhYm91dCBsZWdhY3kgQklPUyBtb2RlLCBub3QgVUVGSS4NCj4gPg0KPiA+
+IE1vc3Qgb2YgdGhlIGd1eXMgeW91IENDJ2VkIGZyb20gRGVsbCB3b3JrIG9uIGNsaWVudCByZWxh
+dGVkIHRoaW5ncywNCj4gPiBub3Qgc2VydmVycy4gIFNvIEknbGwgbW92ZSBzb21lIG9mIHRoZSBj
+bGllbnQgZ3V5cyBvZmYgb2YgdGhpcyB0aHJlYWQgaW50byBCQ0MuDQo+ID4gQEssIE5hcmVuZHJh
+IGNhbiB5b3UgcGxlYXNlIHJhaXNlIHRoaXMgd2l0aCB0aGUgYXBwcm9wcmlhdGUgdGVhbT8NCj4g
+Pg0KPiANCj4gVGhhbmtzIE1hcmlvIGFuZCBLLCBOYXJlbmRyYSAtIGRvIHdlIGhhdmUgYW55IG5l
+d3MgYWJvdXQgdGhhdD8NCj4gQ2hlZXJzLA0KDQpIaSBHdWlsaGVybWUsDQoNClNvcnJ5IGZvciB0
+aGUgZGVsYXkgaW4gcmVzcG9uZGluZy4gIA0KDQpJIGNoZWNrZWQgd2l0aCB0aGUgdGVhbSBhYm91
+dCB0aGUgZmluZGluZ3Mgc2hhcmVkIGluIHRoaXMgdGhyZWFkLiBQbGVhc2UgZmluZCB0aGUgZGV0
+YWlscyAtDQoNClRoZSBiZWhhdmlvciBzZWVtcyB0byBiZSB3b3JraW5nIGFzIGRlc2lnbmVkLiBM
+ZWdhY3kgQklPUyBPcHRpb24gUk9NIGltcGxlbWVudHMgbG9naWNhbCBibG9jayBhZGRyZXNzaW5n
+IHN1cHBvcnQgb25seSB1cCB0byAyVEIuIA0KVGhlIG9wdGlvbiBST00gd2lsbCByZXNwb25kIHdp
+dGggMlRCIGFzIHRoZSBzaXplIHdoZW4gcXVlcmllZCBieSBJTlQxM2ggZnVuY3Rpb24gNDhoLiBG
+b3IgYm9vdGluZyBmcm9tIHZvbHVtZXMgPiAyVEIsIFVFRkkgaXMgbmVlZGVkLg0KDQpXaXRoIHJl
+Z2FyZHMsDQpOYXJlbmRyYSBLDQo=
 
