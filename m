@@ -1,66 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lRKYW-0001Qx-5p
-	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2021 16:01:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34870)
+	id 1lRc5B-00046s-Cd
+	for mharc-grub-devel@gnu.org; Wed, 31 Mar 2021 10:44:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38568)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <vincent.stehle@laposte.net>)
- id 1lRKYU-0001Ql-Fr
- for grub-devel@gnu.org; Tue, 30 Mar 2021 16:01:38 -0400
-Received: from smtp-outgoing-1701.laposte.net ([160.92.124.99]:40767)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <vincent.stehle@laposte.net>)
- id 1lRKYR-0000la-LR
- for grub-devel@gnu.org; Tue, 30 Mar 2021 16:01:38 -0400
-X-mail-filterd: {"version":"1.2.2", "queueID":"4F90h432GFzPjdP",
- "contextId":"a56b176e-093d-456b-b905-dee26bb937ae"}
-Received: from outgoing-mail.laposte.net (localhost.localdomain [127.0.0.1])
- by mlpnf0117.laposte.net (SMTP Server) with ESMTP id 4F90h432GFzPjdP;
- Tue, 30 Mar 2021 22:01:24 +0200 (CEST)
-X-mail-filterd: {"version":"1.2.2", "queueID":"4F90h364fZzPjdK",
- "contextId":"1926e901-3e7d-4027-a64e-8e5c2c2cc48c"}
-X-lpn-mailing: LEGIT
-X-lpn-spamrating: 36
-X-lpn-spamlevel: not-spam
-X-lpn-spamcause: OK,
- (-100)(0000)gggruggvucftvghtrhhoucdtuddrgeduledrudeitddgudeghecutefuodetggdotefrodftvfcurfhrohhfihhlvgemucfntefrqffuvffgpdfqfgfvpdggtfgfnhhsuhgsshgtrhhisggvnecuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenucfjughrpeffhffvuffkfhggtggujgesthdttddttddtvdenucfhrhhomhepgghinhgtvghnthcuufhtvghhlhoruceovhhinhgtvghnthdrshhtvghhlhgvsehlrghpohhsthgvrdhnvghtqeenucggtffrrghtthgvrhhnpeelvdegveegieejudelieehteffjeffieeffeeileehhfetffdvveeljeevveejieenucfkphepkeekrdduvddurddugeelrdegleenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhephhgvlhhopehrohhmuhgrlhgurdgsvghrghgvrhhivgdpihhnvghtpeekkedruddvuddrudegledrgeelpdhmrghilhhfrhhomhepvhhinhgtvghnthdrshhtvghhlhgvsehlrghpohhsthgvrdhnvghtpdhrtghpthhtohepghhrrghnthdrlhhikhgvlhihsegrrhhmrdgtohhmpdhrtghpthhtohepghhruhgsqdguvghvvghlsehgnhhurdhorhhgpdhrtghpthhtohepughkihhpvghrsehnvghtqdhsphgrtggvrdhplhdprhgtphhtthhopehlvghifhesnhhuvhhirghinhgtrdgtohhmpdhrtghpthhtohepphhjohhnvghssehrvgguhhgrthdrtghomh
-Received: from romuald.bergerie (unknown [88.121.149.49])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by mlpnf0117.laposte.net (SMTP Server) with ESMTPSA id 4F90h364fZzPjdK;
- Tue, 30 Mar 2021 22:01:23 +0200 (CEST)
-Received: by romuald.bergerie (Postfix, from userid 1000)
- id 561A5402607C; Tue, 30 Mar 2021 22:01:23 +0200 (CEST)
-Date: Tue, 30 Mar 2021 22:01:23 +0200
-From: Vincent =?iso-8859-1?Q?Stehl=E9?= <vincent.stehle@laposte.net>
-To: Leif Lindholm <leif@nuviainc.com>
-Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
- Grant Likely <grant.likely@arm.com>, Peter Jones <pjones@redhat.com>
-Subject: Re: [PATCH] arm/efi: fix ram base detection
-Message-ID: <YGODk/UWCg5JJvBR@romuald.bergerie>
-Mail-Followup-To: Leif Lindholm <leif@nuviainc.com>,
- Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
- Grant Likely <grant.likely@arm.com>,
- Peter Jones <pjones@redhat.com>
-References: <20210312165455.22346-1-vincent.stehle@laposte.net>
- <20210322160015.sfpzc52twysubybe@tomti.i.net-space.pl>
- <20210322182851.GY1664@vanye>
+ (Exim 4.90_1) (envelope-from <guilherme.piccoli@canonical.com>)
+ id 1lRc59-00046T-D0
+ for grub-devel@gnu.org; Wed, 31 Mar 2021 10:44:31 -0400
+Received: from youngberry.canonical.com ([91.189.89.112]:41713)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_CBC_SHA1:128)
+ (Exim 4.90_1) (envelope-from <guilherme.piccoli@canonical.com>)
+ id 1lRc53-0007Mt-8T
+ for grub-devel@gnu.org; Wed, 31 Mar 2021 10:44:31 -0400
+Received: from mail-pl1-f198.google.com ([209.85.214.198])
+ by youngberry.canonical.com with esmtps
+ (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.86_2)
+ (envelope-from <guilherme.piccoli@canonical.com>) id 1lRc50-0001NP-2a
+ for grub-devel@gnu.org; Wed, 31 Mar 2021 14:44:22 +0000
+Received: by mail-pl1-f198.google.com with SMTP id b13so1239277plh.19
+ for <grub-devel@gnu.org>; Wed, 31 Mar 2021 07:44:22 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=u1h4ehhtNKKISOe5D4OwlDXRwthFdjcXtzDNWWnXonQ=;
+ b=m2h+bLXX615lBGgrxWDeQ9bnOixf5b6BH1J+Gfr872q9q5tYENKY4lfpQAxBli2vpy
+ rEM72+kuh381QND1f3wJqQRLWOxX1uC9jfe6UOWPWk2JtGfjdWkhoqBKilRR7Dwi5HW5
+ 9Zre0dDD58idavRGGAVKL5i1wiENHB/jZq4RJ80LlmwUAFjyw+PW1BEChOu7HOU9abVv
+ or37gKBcYN1yTX66x9Y9XfoROzjUZUJD/hKvNcQqz7tuySTnBs+O97f+GPzrMKFoZdo7
+ WQ6P0EShV2olGcD9oUecohUDjWDmEs35kDxpbYvHc3IRj9yQ3MVome3qK1XUReBCBWYz
+ o2Jw==
+X-Gm-Message-State: AOAM532I2HB7Loj9mk3TkciVGKH0EC1Ornj8VR8E605ZWB72aHmUQI74
+ aGt8z7AnhHNOG1IhL4sxPWnCoxwcSExXgHb+ERVhYJoRKB6rqKgwHZ8IspitWk4fxY7SWPNQ5yd
+ YOctsVmJuQ5i0XHRnKoCWIeVnzKUkFBZd+SdZNeByfsA/
+X-Received: by 2002:a63:1562:: with SMTP id 34mr3457483pgv.71.1617201860731;
+ Wed, 31 Mar 2021 07:44:20 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJwRArbGYeatVN/KNpMGITCk3E15UPdeRpQDPUXG5E1+9idhfAvajijpoS6CZC9qtxwtldgelnedLkCYeHbyPZA=
+X-Received: by 2002:a63:1562:: with SMTP id 34mr3457452pgv.71.1617201860357;
+ Wed, 31 Mar 2021 07:44:20 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210322182851.GY1664@vanye>
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=laposte.net; s=lpn-wlmd;
- t=1617134485; bh=0C5PPog9yKXgoT8PGXlesYpoCgVX1r8dhAhhJXRvA60=;
- h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
- b=SPZ9RoG7OVEIiEZsNNmqlLIYwY8Hy3CPwmTlK5Stm/p5Z87E+1zff4qIW3B14RGtX4elUo5uQk3QW2Be/KOQHxiIu1z+GXYabiHK5FYJTPN9TGcn0Ca66/3kKB0dBEoz+ienUd8ugSlWZ553Mm/tsiSs/mwiFCgo9xw6kk01xt4jo1qY6t3tl24PgOO7XXHt+dYuCOKIFMs9Btz8cNXZRAjLXWMZfJnEClxOfJuSMFrSDjsUcvsSlE4Nd4CL+MnjUTT9BCBoIk03m7VQEF+G5zpUud0XY1EpFUPVWbn9NzdgeW2agT40+zX53xrVtrgUoqqCDELxDgkii9g+aqUB8w==;
-Received-SPF: pass client-ip=160.92.124.99;
- envelope-from=vincent.stehle@laposte.net; helo=smtp-outgoing-1701.laposte.net
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <aa4ab0c5-76b3-7b0d-ee61-f2df4e28b689@canonical.com>
+ <SA1PR19MB4926F137272CF5AB3FB788A6FAA09@SA1PR19MB4926.namprd19.prod.outlook.com>
+ <CAHD1Q_ymyoN5rFmmcA4JseGsb_2sesHCwPoAcBPrdYDFvXWfGQ@mail.gmail.com>
+ <BYAPR19MB47111EEF68658E9E3B1AFED1817D9@BYAPR19MB4711.namprd19.prod.outlook.com>
+In-Reply-To: <BYAPR19MB47111EEF68658E9E3B1AFED1817D9@BYAPR19MB4711.namprd19.prod.outlook.com>
+From: Guilherme Piccoli <gpiccoli@canonical.com>
+Date: Wed, 31 Mar 2021 11:43:44 -0300
+Message-ID: <CAHD1Q_wtOh-+4EYZ7MzOS_sW16k+QhuG04nan5duJsdo-0s0tg@mail.gmail.com>
+Subject: Re: Dell BIOS issue reading Disk Extended data
+To: "K, Narendra" <Narendra.K@dell.com>
+Cc: "Limonciello, Mario" <Mario.Limonciello@dell.com>, 
+ "Barabash, Alexander" <Alexander.Barabash@dell.com>, "Engel,
+ Amit" <Amit.Engel@dell.com>, "Guilherme G. Piccoli" <kernel@gpiccoli.net>,
+ "halves@canonical.com" <halves@canonical.com>, 
+ Jay Vosburgh <jay.vosburgh@canonical.com>,
+ Dan Streetman <ddstreet@canonical.com>, 
+ Gavin Guo <gavin.guo@canonical.com>, "x86@kernel.org" <x86@kernel.org>, 
+ "grub-devel@gnu.org" <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: none client-ip=91.189.89.112;
+ envelope-from=guilherme.piccoli@canonical.com; helo=youngberry.canonical.com
+X-Spam_score_int: -68
+X-Spam_score: -6.9
+X-Spam_bar: ------
+X-Spam_report: (-6.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_HI=-5,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -73,36 +77,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Mar 2021 20:01:38 -0000
+X-List-Received-Date: Wed, 31 Mar 2021 14:44:31 -0000
 
-On Mon, Mar 22, 2021 at 06:28:51PM +0000, Leif Lindholm wrote:
-..
-> > > diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-> > > index 0cdb063bb..abf8772bc 100644
-> > > --- a/grub-core/kern/efi/mm.c
-> > > +++ b/grub-core/kern/efi/mm.c
-> > > @@ -677,7 +677,8 @@ grub_efi_get_ram_base(grub_addr_t *base_addr)
-> > >    for (desc = memory_map, *base_addr = GRUB_EFI_MAX_USABLE_ADDRESS;
-> > >         (grub_addr_t) desc < ((grub_addr_t) memory_map + memory_map_size);
-> > >         desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
-> > > -    if (desc->attribute & GRUB_EFI_MEMORY_WB)
-> > > +    if (desc->type == GRUB_EFI_CONVENTIONAL_MEMORY &&
-> > > +        desc->attribute & GRUB_EFI_MEMORY_WB)
-> 
-> Can we safely assume we don't also need to check against
-> GRUB_EFI_PERSISTENT_MEMORY? If so, this is fine.
+On Tue, Mar 30, 2021 at 2:43 PM K, Narendra <Narendra.K@dell.com> wrote:
+> > On Fri, Jan 22, 2021 at 3:41 PM Limonciello, Mario
+> > <Mario.Limonciello@dell.com> wrote:
+> > >
+> > > >
+> > > > Hello Dell folks, I'm Guilherme Piccoli from Canonical - first of
+> > > > all, apologies for the out-of-nowhere communication. We've been
+> > > > investigating an issue that seems to date long time ago, and
+> > > > eventually we could narrow it to what appears to be a Dell BIOS bug.
+> > > > Notice I'm also looping a kernel x86 ML and grub-devel, just for the
+> > > > purpose of archiving such discussion in public lists, to help others
+> > > > that may find such an issue in the future.
+> > > >
+> > > > Since I don't have contacts of Dell representatives, I've just
+> > > > raised a list of people from Dell contributing to kernel in the last
+> > > > 2 years - maybe one of you could point me towards the path of a
+> > > > proper contact/channel to discuss such an issue. If not, I'm sorry for the
+> > noise.
+> > > > Let me detail the problem we're observing - notice all of this is
+> > > > about legacy BIOS mode, not UEFI.
+> > >
+> > > Most of the guys you CC'ed from Dell work on client related things,
+> > > not servers.  So I'll move some of the client guys off of this thread into BCC.
+> > > @K, Narendra can you please raise this with the appropriate team?
+> > >
+> >
+> > Thanks Mario and K, Narendra - do we have any news about that?
+> > Cheers,
+>
+> Hi Guilherme,
+>
+> Sorry for the delay in responding.
+>
 
-Hi Leif,
+No problem Narendra K, thanks for your response!
 
-Thanks for the review.
+> I checked with the team about the findings shared in this thread. Please find the details -
+>
+> The behavior seems to be working as designed. Legacy BIOS Option ROM implements logical block addressing support only up to 2TB.
+> The option ROM will respond with 2TB as the size when queried by INT13h function 48h. For booting from volumes > 2TB, UEFI is needed.
 
-This is a good question about persistent memory; I don't know if we should
-check it or not.
+So, just confirming, Dell doesn't support > 2TB offsets even using the
+extended 64-bit offset from service 48h? I just want to confirm that
+is a support limitation from Dell, I've tested another vendor and that
+works in their machine, I could address > 2TB devices.
 
-I am "fighting" with qemu to add an nvdimm above or below the first normal
-memory region to see how this behaves. I will let you know when I have
-succeeded.
+In case this is unsupported by Dell, do you have an official
+documentation I can refer, to our customer?
+Thanks again,
 
-Best regards,
-Vincent.
+Guilherme
 
