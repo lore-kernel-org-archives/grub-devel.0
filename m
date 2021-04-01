@@ -1,72 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lRmbM-0006yd-Qi
-	for mharc-grub-devel@gnu.org; Wed, 31 Mar 2021 21:58:28 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51178)
+	id 1lRrna-0000Qa-PG
+	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2021 03:31:26 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53654)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lRmbH-0006l1-KS
- for grub-devel@gnu.org; Wed, 31 Mar 2021 21:58:23 -0400
-Received: from mail-ot1-x32f.google.com ([2607:f8b0:4864:20::32f]:33287)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lRmb5-0007KF-Q1
- for grub-devel@gnu.org; Wed, 31 Mar 2021 21:58:23 -0400
-Received: by mail-ot1-x32f.google.com with SMTP id
- s11-20020a056830124bb029021bb3524ebeso816895otp.0
- for <grub-devel@gnu.org>; Wed, 31 Mar 2021 18:58:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=5KWZtJnExBivsd4l7weck3gjYozbdc4g8eak+e2MaiE=;
- b=aihOJHJIbpZboMp3h7kpFsna3AbrP1MM+zi2IqY4UNf1VikZ9PnJEKgBh6BV3XBfwv
- AIKIjeJLOPEORqmrqf6gq29EXF3MTK9Czl3BKUWCmc/mPZPh+IKRW67UXhGNptARDVoV
- AXX7yEu/0Nw/IsLLo2oAg+bNMsi6kStrVZIGMX8zMHYNF9/7goCTfEW0GqnBx+pFGNcC
- 8Y9Z5iatasNkLEGNVEnqdbjQHRGgP54Xt2UBwTC43TCx1H7TqxVg/ij5N52W1eYxN6Lh
- xD5fRtWzJfkrMB8Hvv9CB8e/Cgsvk7IKQp0eBmIYtJ76K0IToFoiLyysY3d/CX23VFj9
- 826w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=5KWZtJnExBivsd4l7weck3gjYozbdc4g8eak+e2MaiE=;
- b=ULw6TpgF2wphQml3dY4fEUmx3qZPFbqVY4QDHpyARhS9a4HJDt+DeyOchuT0IDdwGk
- tQ/IZ0MaDvLjTTEiqHdwe2kv23xsy4aNO4JdgqkX9wMzDZQ4iDtGL+VgK5vD5oN8Bb2R
- p2ZoW+VqNLiQ/JKGpW41qspd/bNKLkbZw0BmuheCG0PqNKYFM8OoioC2T3v4ra83NGSJ
- CvPrdyzyPCDx5Cw/5yarEtCFZEBwC3+L5MKKMDEtBknY40oHcLLbgxJNJ1QCML/A61P0
- 0HYAGZDnJBNc5zfuAc8BXGkTV0/NxIXWiGVrYiG7YxNxrrLH0eYp3IakfwWW8hZGfgTV
- cZPA==
-X-Gm-Message-State: AOAM532329VphYpkaPadGzfZQsneGYFyAeUOwyF1rVP7vSEyPUjq6NJT
- UEdLH06y4DKtbdaJ+RaDlT4HlAYK/Iqd5w==
-X-Google-Smtp-Source: ABdhPJyBSB7yMu7M9UwkmwwFfukDxlpzfGxN/OTNGb/nGP5/R+YXSt1XUbdMZ+biUb53y2cq4dLz2A==
-X-Received: by 2002:a9d:5c9:: with SMTP id 67mr4875896otd.28.1617242289814;
- Wed, 31 Mar 2021 18:58:09 -0700 (PDT)
-Received: from localhost.localdomain
- ([2605:a601:ab16:db00:1cb0:2038:b70a:65b5])
- by smtp.gmail.com with ESMTPSA id z25sm902960otj.68.2021.03.31.18.58.09
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 31 Mar 2021 18:58:09 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 09/12] grub-shell: Add --verbose to mkrescue when $debug is
- greater than 2
-Date: Wed, 31 Mar 2021 20:57:48 -0500
-Message-Id: <856877947b632ea2f219fd31ca65dbe49e2035c4.1617240986.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1617240986.git.development@efficientek.com>
-References: <cover.1617240986.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <jbeulich@suse.com>) id 1lRrnT-0000OV-5p
+ for grub-devel@gnu.org; Thu, 01 Apr 2021 03:31:19 -0400
+Received: from mx2.suse.de ([195.135.220.15]:44138)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <jbeulich@suse.com>) id 1lRrnP-0006Cj-UK
+ for grub-devel@gnu.org; Thu, 01 Apr 2021 03:31:18 -0400
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+ t=1617262268; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=VlvKU9J+T+KwoivZaZ0SLwGW3IXl34XrRCMhiAm7cto=;
+ b=dVFKMh8eIHxMCyRVhQpwn1AiYwKxzIgHq2lzRqT1eGMFV4b+BIOsFmAe4a0w5oabvmxiTe
+ elIc8fxTF17E3H9VNRD/gwM0MMtbwWiHV5riaVnFmfLBv2aRNNTRgKRiJpLbl/NFmtD8nt
+ tcwYKlrvljpGxMNWvz9TJifoCHR96sE=
+Received: from relay2.suse.de (unknown [195.135.221.27])
+ by mx2.suse.de (Postfix) with ESMTP id EE0E9B119;
+ Thu,  1 Apr 2021 07:31:07 +0000 (UTC)
+Subject: Re: multiboot2 and module2 boot issues via GRUB2
+To: Roman Shaposhnik <roman@zededa.com>
+Cc: Xen-devel <xen-devel@lists.xenproject.org>, grub-devel@gnu.org,
+ Andrew Cooper <andrew.cooper3@citrix.com>
+References: <CAMmSBy8Wpwgj3V0U8OhsZCgyAxOjTeHDMt-Vw+om1koopmxTsg@mail.gmail.com>
+ <23baec07-a3ae-949a-a1fb-09100efd53e5@citrix.com>
+ <CAMmSBy96=FwR0zZy199e0YhFefgZj_PFOMiaB2nKjqdQvKufow@mail.gmail.com>
+From: Jan Beulich <jbeulich@suse.com>
+Message-ID: <b5ed3a53-5152-aba1-820d-ccab72a82c61@suse.com>
+Date: Thu, 1 Apr 2021 09:31:07 +0200
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.9.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::32f;
- envelope-from=development@efficientek.com; helo=mail-ot1-x32f.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <CAMmSBy96=FwR0zZy199e0YhFefgZj_PFOMiaB2nKjqdQvKufow@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=195.135.220.15; envelope-from=jbeulich@suse.com;
+ helo=mx2.suse.de
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -79,29 +60,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Apr 2021 01:58:23 -0000
+X-List-Received-Date: Thu, 01 Apr 2021 07:31:19 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/util/grub-shell.in | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+On 01.04.2021 03:06, Roman Shaposhnik wrote:
+> And the obvious next question: is my EVE usecase esoteric enough that
+> I should just go ahead and do a custom GRUB patch or is there a more
+> general interest in this?
 
-diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-index 198b03057..854508750 100644
---- a/tests/util/grub-shell.in
-+++ b/tests/util/grub-shell.in
-@@ -404,7 +404,9 @@ fi
- 
- if [ x$boot != xnet ] && [ x$boot != xemu ]; then
-     pkgdatadir="@builddir@" \
--    exec_show_error "@builddir@/grub-mkrescue" "--output=${isofile}" \
-+    exec_show_error "@builddir@/grub-mkrescue" \
-+	${debug:+$([ "$debug" -gt 2 ] && echo -n "--verbose")} \
-+	"--output=${isofile}" \
- 	"--override-directory=${builddir}/grub-core" \
- 	--rom-directory="${rom_directory}" \
- 	--locale-directory="@srcdir@/po" \
--- 
-2.27.0
+Not sure if it ought to be a grub patch - the issue could as well
+be dealt with in Xen, by concatenating modules to form a monolithic
+initrd.
 
+Jan
 
