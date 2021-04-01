@@ -1,72 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lRkx1-0007lj-4w
-	for mharc-grub-devel@gnu.org; Wed, 31 Mar 2021 20:12:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33640)
+	id 1lRlvF-0001eb-Kz
+	for mharc-grub-devel@gnu.org; Wed, 31 Mar 2021 21:14:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43188)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lRkww-0007h7-OE
- for grub-devel@gnu.org; Wed, 31 Mar 2021 20:12:38 -0400
-Received: from mail-oi1-x230.google.com ([2607:f8b0:4864:20::230]:43683)
+ (Exim 4.90_1) (envelope-from <roman@zededa.com>) id 1lRlnK-0007zS-VY
+ for grub-devel@gnu.org; Wed, 31 Mar 2021 21:06:46 -0400
+Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835]:45636)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1lRkwv-0001M3-2P
- for grub-devel@gnu.org; Wed, 31 Mar 2021 20:12:38 -0400
-Received: by mail-oi1-x230.google.com with SMTP id n8so26392oie.10
- for <grub-devel@gnu.org>; Wed, 31 Mar 2021 17:12:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=tFfGeal1yUGj2TZxAhhR8HhPbDRZKjbdQRL0LfGHNTo=;
- b=GgCd4134DYEfYiHtQxkfXtLNK6QXji0wt2+q9goqdYZWwQQXLybB04ECea72FDhc4V
- HSY9/gB0rUlLOypkZj0tMdSo0p8UUtKyfNZf1/5dg3j6obrI8tcuBzeoYseMAz1cEIpc
- ScuBp5ELZSAjuEKSpNABmz1969Z8qNkdQrTScsbtVG1RmFXqCa0p6LJGsRlgGkHmmbgg
- bZ278V9x/Geux+CdsTxurtDxdY+kFflY8ZlaN5WKuK3mYJpGXAAQABA+Zk8Qu85ELwnk
- WHqwR6sk79t9ih2q8HDutw216WbYO8d77izTrdfYpQuWHQ0GMDn+QYn6/driPofVnEyE
- mmZA==
+ (Exim 4.90_1) (envelope-from <roman@zededa.com>) id 1lRlnG-0000M7-If
+ for grub-devel@gnu.org; Wed, 31 Mar 2021 21:06:46 -0400
+Received: by mail-qt1-x835.google.com with SMTP id u8so369628qtq.12
+ for <grub-devel@gnu.org>; Wed, 31 Mar 2021 18:06:38 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zededa.com; s=google;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=I4XnTBqWaNHfJM0uifctrfC1GtW1564zJxX4MuGrMVI=;
+ b=j4JCaWgTgHeE9hNCyf3zLgLl3NZvmOoLiw4Ep/EC6ix7jX0/TAzMjB+byX+ZGjleg1
+ tlNWElFHsnba0WSpmSvZVrmBUBLfaeYKGv3Mc8ilJN6xtyu/5Jt9XvWQbvt0PXJpvx95
+ jYOogg0fpdsx6ZmBvcrEa70SERHP4L6GMG4AQZm3ejWOFjLPGEy9gTUj76prrx6RccTT
+ a14OEn6o3qJwbyRWZT5BJw5TUimbm3lXCtkhpPKCKJeEGZCB9w/T8Qp+ybP9yht/6RBD
+ B4DlodB28DAGjJVdFlWDy4P57Yb3RaWiE+gTVk08iOh92euQ/XYTWh8wKOGJHUsDQkId
+ rBlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=tFfGeal1yUGj2TZxAhhR8HhPbDRZKjbdQRL0LfGHNTo=;
- b=hmzloRLpaZ74If7+2dzIa8YCArm2PyJhpdqhW2UIV0JquL485UgyOEPyI5gtMmCJRF
- gFHP5ieSMm7nyJLbj7+LBFV8ImdaQBkvSNwnHNwOt+BRKFcIgdrPzjAj1LEaPmCtN4Ox
- b88wFX43GS4VNJOVkbt4URLYwUDMQ8Ha0KzaVmHi9VmPLtk4zg7MzwDSk172Io6Gm4j8
- S2+Mb18/W6OFVUA958aLKUmesZlrLJ/A6tu6ZSFhGAzaHwr7fsbskmmgfjTQK8+Ooyp7
- BeFQsO97bRmeuvjgEEiMC/BE5+UaRFffctAg8EA8jQ8T5ANzyQLNy/4pPllT95zv87o4
- G5UA==
-X-Gm-Message-State: AOAM530FXM5mX1rFMUivJmJ74Td4tTTmjIgI839rPNmFwdgW8loumRxt
- ExvwXfHtNAWJDqBBW16WTa5fOY1PPHk+8g==
-X-Google-Smtp-Source: ABdhPJxbZSftm83n4geOvYprBF77/Um2fnheVt+hRCzV+07AL3PtUy8T4d49Y66vq0fxvzrErDu/nA==
-X-Received: by 2002:aca:eb82:: with SMTP id j124mr3959508oih.57.1617235955733; 
- Wed, 31 Mar 2021 17:12:35 -0700 (PDT)
-Received: from localhost.localdomain
- ([2605:a601:ab16:db00:1cb0:2038:b70a:65b5])
- by smtp.gmail.com with ESMTPSA id h18sm746900oov.43.2021.03.31.17.12.34
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 31 Mar 2021 17:12:35 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/2] docs: Conform badmem and cutmem description indentations
- with other commands
-Date: Wed, 31 Mar 2021 19:11:53 -0500
-Message-Id: <0fbdbd3a737afe5f8d4fb2534a8154d813c6def9.1617235760.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1617235760.git.development@efficientek.com>
-References: <cover.1617235760.git.development@efficientek.com>
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=I4XnTBqWaNHfJM0uifctrfC1GtW1564zJxX4MuGrMVI=;
+ b=Ci7Pu6zNL2knk9cZ2DokmEjzal7+6IkqTPAs0l01DYDZbB9/lqty1dWnngbdwPdx43
+ gaSa3BhBm/sUsJ8eEmxAxosWUslZz6bBNcQ+LU5payOhdI5eq7BLFE/htX8uNCGq7c/5
+ yY3sOGMeJ9IPXLIfWPuvY4VmFpACTCD4HzHuMqSu6v46X5r66Tuj3C0YjO601laAIlXz
+ GT1cusHsSVUjc2gzLNfSV0Vugqz9NFaEdWDLO50jKbV78N3Xv/LC4WJQXd2Ugv2K68il
+ Qum6B4LHnvNWPb/7674JyemI0dWwxMCsrjYuENNwXo6M2G9pecUUxDKu7fxz2FxahzUT
+ wrdg==
+X-Gm-Message-State: AOAM532BW5HAx7Bq+0kBDsnCHwM0R7FultswiKDjlPe3UQUheC8bbVFp
+ dPWApiZD7LYuOnrtBGLWXg6Fdi87sDhto1Na6eo2vg==
+X-Google-Smtp-Source: ABdhPJwGa4irE89lKL5j7+qT7fRWuH62QG8dMMrr/BtnompBjfBQ5fQ3cVmy8GlUz5hnj8n23BMFDOCaDyC0diXaLjY=
+X-Received: by 2002:ac8:1093:: with SMTP id a19mr5064689qtj.365.1617239197376; 
+ Wed, 31 Mar 2021 18:06:37 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::230;
- envelope-from=development@efficientek.com; helo=mail-oi1-x230.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+References: <CAMmSBy8Wpwgj3V0U8OhsZCgyAxOjTeHDMt-Vw+om1koopmxTsg@mail.gmail.com>
+ <23baec07-a3ae-949a-a1fb-09100efd53e5@citrix.com>
+In-Reply-To: <23baec07-a3ae-949a-a1fb-09100efd53e5@citrix.com>
+From: Roman Shaposhnik <roman@zededa.com>
+Date: Wed, 31 Mar 2021 18:06:31 -0700
+Message-ID: <CAMmSBy96=FwR0zZy199e0YhFefgZj_PFOMiaB2nKjqdQvKufow@mail.gmail.com>
+Subject: Re: multiboot2 and module2 boot issues via GRUB2
+To: Andrew Cooper <andrew.cooper3@citrix.com>
+Cc: Xen-devel <xen-devel@lists.xenproject.org>, grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="000000000000e0809d05beded750"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
+ envelope-from=roman@zededa.com; helo=mail-qt1-x835.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 31 Mar 2021 21:14:53 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -78,50 +69,165 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Apr 2021 00:12:38 -0000
+X-List-Received-Date: Thu, 01 Apr 2021 01:06:47 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- docs/grub.texi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+--000000000000e0809d05beded750
+Content-Type: text/plain; charset="UTF-8"
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 93ae12a88..e2c58415a 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -4125,7 +4125,6 @@ can be changed only when using @samp{gfxterm} for terminal output.
- 
- @deffn Command badram addr,mask[,addr,mask...]
- Filter out bad RAM.
--@end deffn
- 
- This command notifies the memory manager that specified regions of
- RAM ought to be filtered out (usually, because they're damaged).  This
-@@ -4147,6 +4146,7 @@ The command is similar to @command{cutmem} command.
- Note: The command is not allowed when lockdown is enforced (@pxref{Lockdown}).
-       This prevents removing EFI memory regions to potentially subvert the
-       security mechanisms provided by the UEFI secure boot.
-+@end deffn
- 
- @node blocklist
- @subsection blocklist
-@@ -4317,7 +4317,6 @@ specified without dash separators.
- 
- @deffn Command cutmem from[K|M|G] to[K|M|G]
- Remove any memory regions in specified range.
--@end deffn
- 
- This command notifies the memory manager that specified regions of RAM ought to
- be filtered out. This remains in effect after a payload kernel has been loaded
-@@ -4330,6 +4329,7 @@ The command is similar to @command{badram} command.
- Note: The command is not allowed when lockdown is enforced (@pxref{Lockdown}).
-       This prevents removing EFI memory regions to potentially subvert the
-       security mechanisms provided by the UEFI secure boot.
-+@end deffn
- 
- @node date
- @subsection date
--- 
-2.27.0
+Hi Andrew!
 
+first of all -- thanks for pointing me in the right direction. So after
+reading relevant sources: comments inline.
+
+On Tue, Mar 30, 2021 at 12:08 PM Andrew Cooper <andrew.cooper3@citrix.com>
+wrote:
+
+> On 30/03/2021 19:28, Roman Shaposhnik wrote:
+> > Hi!
+> >
+> > seems like I've run into an issue with multiboot2 and module2
+> > commands that I can't quite explain. Since it may be something
+> > super simply and silly -- I wanted to reach out here before I do
+> > a GRUB/Xen/LK source deepdive.
+> >
+> > So here's the deal: whenever I boot straight up Linux kernel
+> > I can do the following sequence of commands:
+> >    linux /kernel
+> >    initrd foo.cpio.gz bar.cpio.gz
+> > and have linux kernel effectively stack content of bar.cpio.gz
+> > on top of foo.cpio.gz and present a unified initramfs that way.
+> >
+> > I'm trying to replicate it with Xen, but:
+> >      multiboot2 /boot/xen.gz
+> >      module2 /kernel
+> >      module2 foo.cpio.gz
+> >      module2 bar.cpio.gz
+> > only seems to be picking up foo.cpio.gz
+> >
+> > Has anyone run into this issue before?
+>
+> I can explain why that happens.  Not sure if it counts as a feature, bug
+> or mis-expectation, but CC'ing grub-devel for their input.
+>
+> The initrd command is presumably concatenating those two files together
+> in memory, and presenting Linux a single initrd pointer.
+>
+
+It is indeed what seems to be happening.
+
+
+> For the module2 example, you're putting 3 distinct files in memory, and
+> giving Xen a list 3 modules.
+>
+
+And that is also correct -- nothing like that is possible with modules.
+Kernel actually needs to be aware of them. So the question then
+becomes...
+
+
+> Xen is capable of taking various things via modules, such as an
+> XSM/Flask policy, or microcode, so has logic to identify these if
+> present and separate them from "other stuff".  However, there is a
+> hardcoded expectation that the first module is the dom0 kernel, and the
+> next unrecognised module, if present, is *the* initrd.
+
+I expect that Xen isn't handing bar.cpio.gz on to dom0, but I'm not sure
+> whether passing two distinct initrd-like-things to Linux is even possible.
+>
+> What you presumably want is some `initrd` side effect in Grub so you can
+> write `module2 foo.cpio.gz bar.cpio.gz` and have it concatenate things
+> together in memory and present one MB2 module, but I suspect that exact
+> syntax might be ambiguous with command line handling.  I have no idea
+> whether such a command currently exists.
+>
+
+...I guess there's no mechanism out-of-the box to achieve what I want?
+
+And the obvious next question: is my EVE usecase esoteric enough that
+I should just go ahead and do a custom GRUB patch or is there a more
+general interest in this?
+
+Thanks,
+Roman.
+
+--000000000000e0809d05beded750
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr">Hi Andrew!<div><br></div=
+><div>first of all -- thanks for pointing me in the right direction. So aft=
+er reading relevant sources: comments inline.</div></div><br><div class=3D"=
+gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Mar 30, 2021 at =
+12:08 PM Andrew Cooper &lt;<a href=3D"mailto:andrew.cooper3@citrix.com">and=
+rew.cooper3@citrix.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_q=
+uote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,2=
+04);padding-left:1ex">On 30/03/2021 19:28, Roman Shaposhnik wrote:<br>
+&gt; Hi!<br>
+&gt;<br>
+&gt; seems like I&#39;ve run into an issue with multiboot2=C2=A0and module2=
+<br>
+&gt; commands that I can&#39;t quite explain. Since it may be something<br>
+&gt; super simply and silly -- I wanted to reach out here before I do<br>
+&gt; a GRUB/Xen/LK source deepdive.<br>
+&gt;<br>
+&gt; So here&#39;s the deal: whenever I boot straight up Linux kernel<br>
+&gt; I can do the following sequence of commands:<br>
+&gt; =C2=A0 =C2=A0linux /kernel<br>
+&gt; =C2=A0 =C2=A0initrd foo.cpio.gz bar.cpio.gz<br>
+&gt; and have linux kernel effectively stack content of bar.cpio.gz<br>
+&gt; on top of foo.cpio.gz and present a unified initramfs that way.<br>
+&gt;<br>
+&gt; I&#39;m trying to replicate it with Xen, but:<br>
+&gt; =C2=A0 =C2=A0 =C2=A0multiboot2 /boot/xen.gz<br>
+&gt; =C2=A0 =C2=A0 =C2=A0module2 /kernel<br>
+&gt; =C2=A0 =C2=A0 =C2=A0module2 foo.cpio.gz<br>
+&gt; =C2=A0 =C2=A0 =C2=A0module2 bar.cpio.gz<br>
+&gt; only seems to be picking up foo.cpio.gz<br>
+&gt;<br>
+&gt; Has anyone run into this=C2=A0issue before?<br>
+<br>
+I can explain why that happens.=C2=A0 Not sure if it counts as a feature, b=
+ug<br>
+or mis-expectation, but CC&#39;ing grub-devel for their input.<br>
+<br>
+The initrd command is presumably concatenating those two files together<br>
+in memory, and presenting Linux a single initrd pointer.<br></blockquote><d=
+iv><br></div><div>It is indeed what seems to be happening.</div><div>=C2=A0=
+</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;b=
+order-left:1px solid rgb(204,204,204);padding-left:1ex">
+For the module2 example, you&#39;re putting 3 distinct files in memory, and=
+<br>
+giving Xen a list 3 modules.<br></blockquote><div><br></div><div>And that i=
+s also correct -- nothing like that is possible with modules.</div><div>Ker=
+nel actually needs to be aware of them. So the question then</div><div>beco=
+mes...</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"mar=
+gin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1=
+ex">
+Xen is capable of taking various things via modules, such as an<br>
+XSM/Flask policy, or microcode, so has logic to identify these if<br>
+present and separate them from &quot;other stuff&quot;.=C2=A0 However, ther=
+e is a<br>
+hardcoded expectation that the first module is the dom0 kernel, and the<br>
+next unrecognised module, if present, is *the* initrd.=C2=A0</blockquote><b=
+lockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-le=
+ft:1px solid rgb(204,204,204);padding-left:1ex">I expect that Xen isn&#39;t=
+ handing bar.cpio.gz on to dom0, but I&#39;m not sure<br>
+whether passing two distinct initrd-like-things to Linux is even possible.<=
+br>
+<br>
+What you presumably want is some `initrd` side effect in Grub so you can<br=
+>
+write `module2 foo.cpio.gz bar.cpio.gz` and have it concatenate things<br>
+together in memory and present one MB2 module, but I suspect that exact<br>
+syntax might be ambiguous with command line handling.=C2=A0 I have no idea<=
+br>
+whether such a command currently exists.<br></blockquote><div><br></div><di=
+v><div>...I guess there&#39;s no mechanism out-of-the box to achieve=C2=A0w=
+hat I want?</div><div></div></div><div>=C2=A0</div><div>And the obvious nex=
+t question: is my EVE usecase esoteric enough that</div><div>I should just =
+go ahead and do a custom=C2=A0GRUB patch or is there a more</div><div>gener=
+al interest in this?</div><div><br></div><div>Thanks,<br>Roman.</div></div>=
+</div></div>
+
+--000000000000e0809d05beded750--
 
