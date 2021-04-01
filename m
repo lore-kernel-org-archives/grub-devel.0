@@ -1,56 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lRtAx-0000wV-RN
-	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2021 04:59:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46390)
+	id 1lRz9G-000200-IW
+	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2021 11:22:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45676)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1lRtAv-0000vG-1g
- for grub-devel@gnu.org; Thu, 01 Apr 2021 04:59:37 -0400
-Received: from 3.mo69.mail-out.ovh.net ([188.165.52.203]:32819)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1lRtAr-0001iW-G1
- for grub-devel@gnu.org; Thu, 01 Apr 2021 04:59:36 -0400
-Received: from player714.ha.ovh.net (unknown [10.109.138.54])
- by mo69.mail-out.ovh.net (Postfix) with ESMTP id 65CB4AF387
- for <grub-devel@gnu.org>; Thu,  1 Apr 2021 10:59:23 +0200 (CEST)
-Received: from 3mdeb.com (231.85-237-190.tkchopin.pl [85.237.190.231])
- (Authenticated sender: krystian.hebel@3mdeb.com)
- by player714.ha.ovh.net (Postfix) with ESMTPSA id D64991C99BF2C
- for <grub-devel@gnu.org>; Thu,  1 Apr 2021 08:59:22 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-105G0061f8d25b5-e8a4-4882-b9cd-c821e1f1c6d2,
- 546C606D26E8B5630638B3CC085B274DCC8FA9C7) smtp.auth=krystian.hebel@3mdeb.com
-X-OVh-ClientIp: 85.237.190.231
-Subject: Re: multiboot2 and module2 boot issues via GRUB2
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRz9E-0001x1-MC
+ for grub-devel@gnu.org; Thu, 01 Apr 2021 11:22:16 -0400
+Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536]:45052)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lRz9C-0006Ir-PK
+ for grub-devel@gnu.org; Thu, 01 Apr 2021 11:22:16 -0400
+Received: by mail-pg1-x536.google.com with SMTP id y32so1714745pga.11
+ for <grub-devel@gnu.org>; Thu, 01 Apr 2021 08:22:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=vBnygFzRcF5keZ0ORJsPQRlKNpUd/fhr8eGwoykILro=;
+ b=WWADA3gM0K4iIlsbKKmHk7fj1FU/WIpVoteEG3+9Fo7iBpXaX3bobK+b0MkIXmkkuW
+ qMbKhpQe+B1geG9rH2WHWGnybCkRtoVGKtFWhqus4Vwb7NxtfzypvD16ke5Bu7i6TBoJ
+ 1w4l1iPI39N2FWGFkLDferADw5XEtTFQWcJkc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=vBnygFzRcF5keZ0ORJsPQRlKNpUd/fhr8eGwoykILro=;
+ b=HbV8jfgMrMlab5u2CSZ6UNTtX5HloL6edoo0cwT0BXHWXcn4/aAIgWhxk1uiATIyg0
+ i9cl/KS+bsd8e4JKAcLsChd/zCPY8iS1nmang08pFntGiRWPZ8HZhd+KcgiumL0ClEuH
+ 5/QfYqBQrtGkZH1PqZn+wDCwwVhO9UOeMhJMHSPsTuzWHTrEvF2aiYH21Ze0HNCjM7Uo
+ VY03HPUgacJ6QCCeAAfU8x/jOcSxz5iQ5/M1GFs6Adxi3GQRSQcKXfo52rXzA/AwAs3Q
+ jac3lZHCO7lU5JDDQNSOkd8DusPbBPSQIEPpJoPx/seV7XbOiifiCtHVsQVqcwBJAwjZ
+ OUJg==
+X-Gm-Message-State: AOAM5322FmxnpnURG+FJImLW2DB3pNHML5EB53gk1d1uyQXlTohfO9bY
+ KCJgSLN9dueD9RcgqUgsECwrXv6C9ABmEQ==
+X-Google-Smtp-Source: ABdhPJwFrLRNC3wdhUb2eqToFh2EeJ7vOWWNx5+iB/9OGOgoLqFuRcK6IgsVBxhMXW5zkfMblT9h1w==
+X-Received: by 2002:a62:d45a:0:b029:218:669c:4f37 with SMTP id
+ u26-20020a62d45a0000b0290218669c4f37mr8129346pfl.48.1617290529360; 
+ Thu, 01 Apr 2021 08:22:09 -0700 (PDT)
+Received: from localhost
+ (2001-44b8-1113-6700-e887-9584-858d-f393.static.ipv6.internode.on.net.
+ [2001:44b8:1113:6700:e887:9584:858d:f393])
+ by smtp.gmail.com with ESMTPSA id 190sm5831871pgh.61.2021.04.01.08.22.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 01 Apr 2021 08:22:08 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
-References: <CAMmSBy8Wpwgj3V0U8OhsZCgyAxOjTeHDMt-Vw+om1koopmxTsg@mail.gmail.com>
- <23baec07-a3ae-949a-a1fb-09100efd53e5@citrix.com>
- <CAMmSBy96=FwR0zZy199e0YhFefgZj_PFOMiaB2nKjqdQvKufow@mail.gmail.com>
- <b5ed3a53-5152-aba1-820d-ccab72a82c61@suse.com>
- <YGWH89ubVe104Tnl@Air-de-Roger>
-From: Krystian Hebel <krystian.hebel@3mdeb.com>
-Message-ID: <d83ca259-dc42-f85f-ba2d-19cb7a28154f@3mdeb.com>
-Date: Thu, 1 Apr 2021 10:59:21 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.7.1
+Cc: Daniel Axtens <dja@axtens.net>
+Subject: [PATCH for 2.06] video/fbfill: use unsigned integers for width/height
+Date: Fri,  2 Apr 2021 02:22:04 +1100
+Message-Id: <20210401152204.944340-1-dja@axtens.net>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-In-Reply-To: <YGWH89ubVe104Tnl@Air-de-Roger>
-Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Language: en-US
-X-Ovh-Tracer-Id: 10046123397553445773
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgeduledrudeigedgtdeiucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucenucfjughrpefuvfhfhffkffgfgggjtgfgsehtkeertddtfeejnecuhfhrohhmpefmrhihshhtihgrnhcujfgvsggvlhcuoehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomheqnecuggftrfgrthhtvghrnhepgfetgeekkeevtdekueetiedtteeukeeffeeltdehfffhuddvgfduueehkeevhfegnecuffhomhgrihhnpeefmhguvggsrdgtohhmpdhgnhhurdhorhhgnecukfhppedtrddtrddtrddtpdekhedrvdefjedrudeltddrvdefudenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhhouggvpehsmhhtphdqohhuthdphhgvlhhopehplhgrhigvrhejudegrdhhrgdrohhvhhdrnhgvthdpihhnvghtpedtrddtrddtrddtpdhmrghilhhfrhhomhepkhhrhihsthhirghnrdhhvggsvghlseefmhguvggsrdgtohhmpdhrtghpthhtohepghhruhgsqdguvghvvghlsehgnhhurdhorhhg
-Received-SPF: pass client-ip=188.165.52.203;
- envelope-from=krystian.hebel@3mdeb.com; helo=3.mo69.mail-out.ovh.net
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::536;
+ envelope-from=dja@axtens.net; helo=mail-pg1-x536.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -63,39 +71,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Apr 2021 08:59:37 -0000
+X-List-Received-Date: Thu, 01 Apr 2021 15:22:17 -0000
 
-On 01.04.2021 10:44, Roger Pau Monné via Grub-devel wrote:
-> On Thu, Apr 01, 2021 at 09:31:07AM +0200, Jan Beulich wrote:
->> On 01.04.2021 03:06, Roman Shaposhnik wrote:
->>> And the obvious next question: is my EVE usecase esoteric enough that
->>> I should just go ahead and do a custom GRUB patch or is there a more
->>> general interest in this?
->> Not sure if it ought to be a grub patch - the issue could as well
->> be dealt with in Xen, by concatenating modules to form a monolithic
->> initrd.
-> I would rather have it done in the loader than Xen, mostly because
-> it's a Linux boot specific format, and hence I don't think Xen should
-> have any knowledge about it.
-Keep in mind that loader is loading Xen, using multiboot2 which is kind of
-generic boot protocol, not Linux with its specific protocol. There may be
-other multiboot2 kernels that depend on modules being _not_ concatenated,
-such change would most likely break those.
+Since commit 7ce3259f67ac ("video/fb/fbfill: Fix potential integer
+overflow"), clang builds of grub-emu have failed with messages like:
 
-Best regards,
+/usr/bin/ld: libgrubmods.a(libgrubmods_a-fbfill.o): in function `grub_video_fbfill_direct24':
+fbfill.c:(.text+0x28e): undefined reference to `__muloti4'
 
+This appears to be due to a weird quirk in how clang compiles
+
+  grub_mul (dst->mode_info->bytes_per_pixel, width, &rowskip)
+
+which is grub_mul (unsigned int, int, &grub_size_t).
+
+It looks like clang somewhere promotes everything to 128-bit maths
+before ultimately reducing down to 64 bit for grub_size_t. I think
+this is because width is signed, and indeed converting width to an
+unsigned int makes the problem go away.
+
+This conversion also makes more sense generally:
+ - the caller of all the fbfill_directN functions is
+   grub_video_fb_fill_dispatch and it takes width and height as
+   unsigned ints already,
+ - it doesn't make sense to fill a negative width or height.
+
+Convert the width and height arguments and associated loop counters
+to unsigned ints.
+
+Fixes: 7ce3259f67ac ("video/fb/fbfill: Fix potential integer overflow")
+Signed-off-by: Daniel Axtens <dja@axtens.net>
+
+---
+
+This should go in for 2.06, otherwise the Clang build will be broken.
+---
+ grub-core/video/fb/fbfill.c | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/grub-core/video/fb/fbfill.c b/grub-core/video/fb/fbfill.c
+index a37acd1e2939..51b1f6557007 100644
+--- a/grub-core/video/fb/fbfill.c
++++ b/grub-core/video/fb/fbfill.c
+@@ -38,10 +38,10 @@
+ static void
+ grub_video_fbfill (struct grub_video_fbblit_info *dst,
+ 		   grub_video_color_t color, int x, int y,
+-		   int width, int height)
++		   unsigned int width, unsigned int height)
+ {
+-  int i;
+-  int j;
++  unsigned int i;
++  unsigned int j;
+ 
+   for (j = 0; j < height; j++)
+     for (i = 0; i < width; i++)
+@@ -53,10 +53,10 @@ grub_video_fbfill (struct grub_video_fbblit_info *dst,
+ static void
+ grub_video_fbfill_direct32 (struct grub_video_fbblit_info *dst,
+ 			    grub_video_color_t color, int x, int y,
+-			    int width, int height)
++			    unsigned int width, unsigned int height)
+ {
+-  int i;
+-  int j;
++  unsigned int i;
++  unsigned int j;
+   grub_uint32_t *dstptr;
+   grub_size_t rowskip;
+ 
+@@ -84,10 +84,10 @@ grub_video_fbfill_direct32 (struct grub_video_fbblit_info *dst,
+ static void
+ grub_video_fbfill_direct24 (struct grub_video_fbblit_info *dst,
+ 			    grub_video_color_t color, int x, int y,
+-			    int width, int height)
++			    unsigned int width, unsigned int height)
+ {
+-  int i;
+-  int j;
++  unsigned int i;
++  unsigned int j;
+   grub_size_t rowskip;
+   grub_uint8_t *dstptr;
+ #ifndef GRUB_CPU_WORDS_BIGENDIAN
+@@ -127,10 +127,10 @@ grub_video_fbfill_direct24 (struct grub_video_fbblit_info *dst,
+ static void
+ grub_video_fbfill_direct16 (struct grub_video_fbblit_info *dst,
+ 			    grub_video_color_t color, int x, int y,
+-			    int width, int height)
++			    unsigned int width, unsigned int height)
+ {
+-  int i;
+-  int j;
++  unsigned int i;
++  unsigned int j;
+   grub_size_t rowskip;
+   grub_uint16_t *dstptr;
+ 
+@@ -158,10 +158,10 @@ grub_video_fbfill_direct16 (struct grub_video_fbblit_info *dst,
+ static void
+ grub_video_fbfill_direct8 (struct grub_video_fbblit_info *dst,
+ 			   grub_video_color_t color, int x, int y,
+-			   int width, int height)
++			   unsigned int width, unsigned int height)
+ {
+-  int i;
+-  int j;
++  unsigned int i;
++  unsigned int j;
+   grub_size_t rowskip;
+   grub_uint8_t *dstptr;
+   grub_uint8_t fill = (grub_uint8_t)color & 0xFF;
 -- 
-Krystian Hebel
-Firmware Engineer
-https://3mdeb.com | @3mdeb_com
+2.27.0
 
-> If it turns out to be impossible to implement on the loader side we
-> should consider doing it in Xen, but that's not my first option.
->
-> Thanks, Roger.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
