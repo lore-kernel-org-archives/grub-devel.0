@@ -1,48 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lSoV6-0001eq-5w
-	for mharc-grub-devel@gnu.org; Sat, 03 Apr 2021 18:12:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33180)
+	id 1lSylQ-0006nl-Jk
+	for mharc-grub-devel@gnu.org; Sun, 04 Apr 2021 05:09:48 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50252)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1lSoV4-0001ek-VG
- for grub-devel@gnu.org; Sat, 03 Apr 2021 18:12:15 -0400
-Received: from ionic.de ([87.98.244.45]:35105 helo=mail.ionic.de)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <ionic@ionic.de>) id 1lSoV1-0003EM-Vo
- for grub-devel@gnu.org; Sat, 03 Apr 2021 18:12:14 -0400
-Authentication-Results: root24.eu; spf=softfail (domain owner 
- discourages use of this host) smtp.mailfrom=ionic.de 
- (client-ip=217.92.117.31; helo=home.ionic.de; 
- envelope-from=ionic@ionic.de; receiver=<UNKNOWN>)
-Received: from [192.168.0.46] (home.ionic.de [217.92.117.31])
- by mail.ionic.de (Postfix) with ESMTPSA id 576CA4F0009B
- for <grub-devel@gnu.org>; Sat,  3 Apr 2021 22:12:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ionic.de; s=default;
- t=1617487923; bh=wcHDlbu9d6e3DQRuAmh7EwrosfRQoHrvTrRh3VhN7+E=;
- h=To:References:From:Subject:Date:In-Reply-To:From;
- b=IoO7U70YjGHPiu9WHG09JwrEEZ0P6Ap5jC70VKz+iImahxa5rJIBUcl5vLNehj8Yk
- Te6M9dNTTFJaaX5IuqFo1DWjVMEafly0bcUoYSf92snUQ2f/bGGaMGx9VETeOvHV5o
- rVBw/zJtf/HYKi31m1F11mTSOwyovHzaacCEGGDQ=
-To: grub-devel@gnu.org
-References: <20210403133333.25955-1-rosen644835@gmail.com>
-From: Mihai Moldovan <ionic@ionic.de>
-Subject: Re: [PATCH 0/1] PRI* translation issues.
-Message-ID: <6e0264a8-68b7-d9a5-29f9-a3a0f83c6d46@ionic.de>
-Date: Sun, 4 Apr 2021 00:12:02 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.6.0
+ (Exim 4.90_1) (envelope-from <arei@altlinux.org>) id 1lSylN-0006nZ-Qd
+ for grub-devel@gnu.org; Sun, 04 Apr 2021 05:09:46 -0400
+Received: from air.basealt.ru ([194.107.17.39]:38520)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <arei@altlinux.org>) id 1lSylK-0007Y3-Ol
+ for grub-devel@gnu.org; Sun, 04 Apr 2021 05:09:45 -0400
+Received: by air.basealt.ru (Postfix, from userid 490)
+ id 2869558951E; Sun,  4 Apr 2021 09:09:36 +0000 (UTC)
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com
+ [209.85.208.173])
+ by air.basealt.ru (Postfix) with ESMTPSA id 3E03C589425
+ for <grub-devel@gnu.org>; Sun,  4 Apr 2021 09:09:31 +0000 (UTC)
+Received: by mail-lj1-f173.google.com with SMTP id z8so9806662ljm.12
+ for <grub-devel@gnu.org>; Sun, 04 Apr 2021 02:09:31 -0700 (PDT)
+X-Gm-Message-State: AOAM530NWdM4NF2orQCZcm0HWR3l5t4zvf1+FuTwAnlptMXvp+d2njqP
+ h4GFV1biR5S8Omi57xw7MMhk1FwqwIAdj1z1OQc=
+X-Google-Smtp-Source: ABdhPJw8IOyksy/kNcCbkY+j4+18sP4J8TKH7tod0DQZdDWt+TIbeyUGz/m1h8Le6NOmsEQ8adKKVD1M0At9Wh0xq1Y=
+X-Received: by 2002:a2e:b54b:: with SMTP id a11mr12771902ljn.240.1617527370997; 
+ Sun, 04 Apr 2021 02:09:30 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <20210403133333.25955-1-rosen644835@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="R5ta1nlaKzxs1O36LWlPy602imUQqBEbT"
-Received-SPF: pass client-ip=87.98.244.45; envelope-from=ionic@ionic.de;
- helo=mail.ionic.de
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <2b4e5ee2-397e-e96e-0072-be2556827879@gmx.de>
+In-Reply-To: <2b4e5ee2-397e-e96e-0072-be2556827879@gmx.de>
+From: Nikita Ermakov <arei@altlinux.org>
+Date: Sun, 4 Apr 2021 12:08:55 +0300
+X-Gmail-Original-Message-ID: <CANA1cBJ+HeY+i3c4VJsd1J4P5XNR6Y_OfE+QBvLCVnK8UxuVTw@mail.gmail.com>
+Message-ID: <CANA1cBJ+HeY+i3c4VJsd1J4P5XNR6Y_OfE+QBvLCVnK8UxuVTw@mail.gmail.com>
+Subject: Re: GRUB loader support for RISC-V Linux
+To: Heinrich Schuchardt <xypron.glpk@gmx.de>, Atish Patra <atish.patra@wdc.com>
+Cc: GRUB development mailing list <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=194.107.17.39; envelope-from=arei@altlinux.org;
+ helo=air.basealt.ru
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -55,62 +52,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Apr 2021 22:12:15 -0000
+X-List-Received-Date: Sun, 04 Apr 2021 09:09:46 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---R5ta1nlaKzxs1O36LWlPy602imUQqBEbT
-Content-Type: multipart/mixed; boundary="Gu5g6emDuxwchIyQDJ77YUQayVzFribhk";
- protected-headers="v1"
-From: Mihai Moldovan <ionic@ionic.de>
-To: grub-devel@gnu.org
-Message-ID: <6e0264a8-68b7-d9a5-29f9-a3a0f83c6d46@ionic.de>
-Subject: Re: [PATCH 0/1] PRI* translation issues.
-References: <20210403133333.25955-1-rosen644835@gmail.com>
-In-Reply-To: <20210403133333.25955-1-rosen644835@gmail.com>
+Hello!
 
---Gu5g6emDuxwchIyQDJ77YUQayVzFribhk
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+On Fri, 2 Apr 2021 at 18:06, Heinrich Schuchardt <xypron.glpk@gmx.de> wrote:
+>
+> I have seen these alternative patch series implementing launching Linux
+> via the RISC-V EFI stub.
+>
+> Nikita Ermakov, 2021/03/24
+> [PATCH 0/2] Linux loader for riscv64
+> https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00343.html
+>
+> Atish Patra, 2020/04/26
+> [PATCH RFC/RFT 0/3] Add grub loader support for RISC-V Linux
+> https://lists.gnu.org/archive/html/grub-devel/2020-04/msg00203.html
+>
 
-* On 4/3/21 3:33 PM, Miguel =C3=81ngel Arruga Vivas wrote:
-> Daniel Kiper <dkiper@net-space.pl> writes:
-> I have some doubts regarding this acryonym:
->=20
->> Could you add your SOB here?
->=20
-> I added a description of the change there too instead of only making
-> the reference to the manual, but certainly I don't know what SOB means
-> in this context, sorry. :-(
+I'm sorry, I overlooked the patch series by Atish and the discussion thread.
+I guess the series by Atish is better than mine because it uses the
+single loader (efi/linux.c) for arm and riscv.
+Also, I didn't implement the suggestions from this thread:
+https://lists.gnu.org/archive/html/grub-devel/2020-04/msg00203.html
 
-SOB means Signed-Off-By. See the -s flag to git-commit(1).
-
-
-Mihai
-
-
---Gu5g6emDuxwchIyQDJ77YUQayVzFribhk--
-
---R5ta1nlaKzxs1O36LWlPy602imUQqBEbT
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature"
-
------BEGIN PGP SIGNATURE-----
-
-wsF5BAABCAAjFiEEbhHQj3UzgcdE8cg8H9Yu2W4lOocFAmBo6DIFAwAAAAAACgkQH9Yu2W4lOofA
-wg/+NflRflALFnwuNVDzkzUEfVZvIot+YVbwsWHLef35Y/Nt2Aep3d73hTihweU2v8FJjTnYqsGb
-KzbAT24R0Afz1GRgM6WBx59RQv+jh5dxHywMVyocPNl30LIOiBTgimn7XRM4Hfh78gMoxjEUY3Qh
-Mtth98bzpZwwi9Mgf2AgPIMq+CCTknA/ATxHSwKov86XdRuazljR5V0rlvq/ui70Hr50aJmsZjQg
-3hHX2YNJvpf0rUDf/iYa+PZA2w9DB5Sqyhln6nTiUaQsePjss+fYFrz61LUZtQbKdW/7/UgDoCCk
-TPSKqdtHqxJ7y7eFI0Mxhly44Z98K0rmDIXoY9txwHI6Ahf5ZIGpnjSzPbeCbNgMolpRxIsv8w7A
-79xDuDLmQy+X8sRA7vM+urEP58FIuPZtdw3PSdWJvx230ckEEp7xOmlZHZpkRwziLd04AQ1+0UEz
-SsN12+8toY06c/OlE+ZIjXItihXvbVeSrOmfa4NvfUSWZne93xvtT3hLaZBQWwdzdjCgt2bMPSF6
-DJMQHzJpcGtfcsR/D2Ah+5nRq0Z4fGLtfdWyQhEH28MpXD75Wqg35is0+4er8Qio6fYAL59Zl3m+
-DnwOAojglJKPHwgwh0nKEWZClcXZnkPA1qzVFwjejSfUXWR6A4ozS+4WLUcMJyD//mHCFlYi7mpr
-t2k=
-=X7bV
------END PGP SIGNATURE-----
-
---R5ta1nlaKzxs1O36LWlPy602imUQqBEbT--
+-- 
+Thanks,
+Nikita
+B8 00 4C CD 21
 
