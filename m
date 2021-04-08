@@ -1,55 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lUXnT-0006yF-JB
-	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 12:46:23 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52218)
+	id 1lUXpz-0000eF-OH
+	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 12:48:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52698)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lUXnP-0006ww-Ip
- for grub-devel@gnu.org; Thu, 08 Apr 2021 12:46:19 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:33019)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lUXnM-0000vA-Af
- for grub-devel@gnu.org; Thu, 08 Apr 2021 12:46:19 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lUXms-0008ZE-6b; Thu, 08 Apr 2021 18:45:46 +0200
-Received: from p57bd96af.dip0.t-ipconnect.de ([87.189.150.175]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1lUXmr-003WUl-So; Thu, 08 Apr 2021 18:45:46 +0200
-Subject: Re: GRUB error: unknown filesystem on ia64
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>
-Cc: Sergei Trofimovich <slyfox@gentoo.org>,
- debian-ia64 <debian-ia64@lists.debian.org>
-References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
- <20210326180133.z5qjvtwt7loxvuqt@tomti.i.net-space.pl>
- <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
- <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <c13ee7b5-3c32-67de-593a-219bd5653fb9@physik.fu-berlin.de>
-Date: Thu, 8 Apr 2021 18:45:45 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.8.1
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1lUXpv-0000cE-44
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 12:48:55 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:36023)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1lUXpt-0002dz-I9
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 12:48:54 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58848 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2096011AbhDHQsq (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 8 Apr 2021 18:48:46 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 8 Apr 2021 18:48:39 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Roman Shaposhnik <roman@zededa.com>
+Cc: grub-devel@gnu.org,
+ Roger Pau =?iso-8859-1?Q?Monn=E9?= <roger.pau@citrix.com>,
+ Jan Beulich <jbeulich@suse.com>, Andrew Cooper <andrew.cooper3@citrix.com>,
+ Xen-devel <xen-devel@lists.xenproject.org>
+Subject: Re: multiboot2 and module2 boot issues via GRUB2
+Message-ID: <20210408164839.t5ulhjswnypbqpnz@tomti.i.net-space.pl>
+References: <CAMmSBy8Wpwgj3V0U8OhsZCgyAxOjTeHDMt-Vw+om1koopmxTsg@mail.gmail.com>
+ <23baec07-a3ae-949a-a1fb-09100efd53e5@citrix.com>
+ <CAMmSBy96=FwR0zZy199e0YhFefgZj_PFOMiaB2nKjqdQvKufow@mail.gmail.com>
+ <b5ed3a53-5152-aba1-820d-ccab72a82c61@suse.com>
+ <YGWH89ubVe104Tnl@Air-de-Roger>
+ <a8c7fb60-7a95-1a99-4005-b04bcac4c2be@citrix.com>
 MIME-Version: 1.0
-In-Reply-To: <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 87.189.150.175
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <a8c7fb60-7a95-1a99-4005-b04bcac4c2be@citrix.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -62,27 +57,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Apr 2021 16:46:19 -0000
+X-List-Received-Date: Thu, 08 Apr 2021 16:48:55 -0000
 
-Hi Daniel!
+On Thu, Apr 01, 2021 at 08:43:46PM +0100, Andrew Cooper via Grub-devel wrote:
+> On 01/04/2021 09:44, Roger Pau Monné wrote:
+> > On Thu, Apr 01, 2021 at 09:31:07AM +0200, Jan Beulich wrote:
+> >> On 01.04.2021 03:06, Roman Shaposhnik wrote:
+> >>> And the obvious next question: is my EVE usecase esoteric enough that
+> >>> I should just go ahead and do a custom GRUB patch or is there a more
+> >>> general interest in this?
+> >> Not sure if it ought to be a grub patch - the issue could as well
+> >> be dealt with in Xen, by concatenating modules to form a monolithic
+> >> initrd.
+> > I would rather have it done in the loader than Xen, mostly because
+> > it's a Linux boot specific format, and hence I don't think Xen should
+> > have any knowledge about it.
+> >
+> > If it turns out to be impossible to implement on the loader side we
+> > should consider doing it in Xen, but that's not my first option.
+>
+> Concatenating random things which may or may not be initrds is
+> absolutely not something Xen should do.  We don't have enough context to
+> do it safely/sensibly.
+>
+> Honestly, I like the idea of supporting something like this generally in
+> grub.  Linux already commonly has initrd preparation prepending an
+> uncompressed microcode CPIO archive, and I can see a usability advantage
+> from maintaining the initrd fragments separately.
+>
+> Looking at the grub manual, this behaviour of the `initrd` command isn't
+> even documented.  Perhaps that should be fixed first, and then maybe
+> `module2_multi` added too?
 
-On 3/26/21 7:43 PM, Daniel Kiper wrote:
->> The address pointing to the modules within the GRUB core.img no longer matches
->> the actual position of the modules. Hence, GRUB can't load the built-in modules
->> anymore.
-> 
-> Ahhh... OK, great. So, only one bug to fix... :-)
+I am OK with additional Multiboot2 command. Though I would do
+s/module2_multi/module2_concat/. Additionally, it should look for "--"
+and interpret everything after it as a command line argument for
+a concatenated module.
 
-Any news on this? I assume this should be trivial to fix when considering just the
-addresses where the modules get loaded to and the pointer is pointing to needs to
-be fixed.
-
-Adrian
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
-
+Daniel
 
