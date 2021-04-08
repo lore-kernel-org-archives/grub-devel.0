@@ -1,37 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lUWYE-0005hz-Ae
-	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 11:26:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60548)
+	id 1lUWsx-0003Fn-NB
+	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 11:47:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37664)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lUWYD-0005hr-0h
- for grub-devel@gnu.org; Thu, 08 Apr 2021 11:26:33 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:35955)
+ id 1lUWsv-0003D9-PD
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 11:47:57 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:35977)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lUWYB-0003m1-CB
- for grub-devel@gnu.org; Thu, 08 Apr 2021 11:26:32 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58798 "EHLO
+ id 1lUWst-0008Hn-84
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 11:47:57 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58816 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2095877AbhDHP0Y (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 8 Apr 2021 17:26:24 +0200
+ id S2095877AbhDHPru (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 8 Apr 2021 17:47:50 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 8 Apr 2021 17:26:21 +0200
+Date: Thu, 8 Apr 2021 17:47:46 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Nikita Ermakov <arei@altlinux.org>
-Cc: Atish Patra <Atish.Patra@wdc.com>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>,
- GRUB development mailing list <grub-devel@gnu.org>
-Subject: Re: GRUB loader support for RISC-V Linux
-Message-ID: <20210408152621.vnmteb3v7wzzl5i7@tomti.i.net-space.pl>
-References: <38C8B1A2-FCC0-4472-BE47-2A4AABD355F7@wdc.com>
- <CANA1cB+8yO-T-GMU7naFf2PozZjoyM-0zzAQL+Bz1tZL8VjyWg@mail.gmail.com>
+To: Daniel Axtens <dja@axtens.net>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH for 2.06] video/fbfill: use unsigned integers for
+ width/height
+Message-ID: <20210408154746.a6pf4prhw6oawsqz@tomti.i.net-space.pl>
+References: <20210401152204.944340-1-dja@axtens.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANA1cB+8yO-T-GMU7naFf2PozZjoyM-0zzAQL+Bz1tZL8VjyWg@mail.gmail.com>
+In-Reply-To: <20210401152204.944340-1-dja@axtens.net>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,35 +49,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Apr 2021 15:26:33 -0000
+X-List-Received-Date: Thu, 08 Apr 2021 15:47:58 -0000
 
-Hey,
-
-On Wed, Apr 07, 2021 at 06:48:54PM +0300, Nikita Ermakov wrote:
-> Hi Atish,
+On Fri, Apr 02, 2021 at 02:22:04AM +1100, Daniel Axtens wrote:
+> Since commit 7ce3259f67ac ("video/fb/fbfill: Fix potential integer
+> overflow"), clang builds of grub-emu have failed with messages like:
 >
-> Thank you for the answer.
+> /usr/bin/ld: libgrubmods.a(libgrubmods_a-fbfill.o): in function `grub_video_fbfill_direct24':
+> fbfill.c:(.text+0x28e): undefined reference to `__muloti4'
 >
-> On Sun, 4 Apr 2021 at 18:42, Atish Patra <Atish.Patra@wdc.com> wrote:
-> > Hi Nikita,
-> > Yes. It was discussed earlier that we should consolidate riscv &
-> > ARM64 implementation as the ARM64 has a very generic implementation.
-> > RISC-V should also use LOAD_FILE2 always.
-
-I was going to ask about it at some point. So, I am happy that you
-brought this up guys.
-
-> > However, I couldn’t get time to revise the patches. I am on leave
-> > until May. Is it possible to revise your patch series based on above
-> > suggestions ? You can takeover my patches if you want or just start
-> > from the scratch.
+> This appears to be due to a weird quirk in how clang compiles
 >
-> Yes, I will try to implement these suggestions.
+>   grub_mul (dst->mode_info->bytes_per_pixel, width, &rowskip)
+>
+> which is grub_mul (unsigned int, int, &grub_size_t).
+>
+> It looks like clang somewhere promotes everything to 128-bit maths
+> before ultimately reducing down to 64 bit for grub_size_t. I think
 
-May I ask you to take a look at [1] too? This patch set waits for review
-but I think it is good starting point. Or at least reference point...
+Excerpt from [1]: These built-in functions promote the first two
+operands into infinite precision signed type and perform addition on
+those promoted operands. The result is then cast to the type the third
+pointer argument points to and stored there.
+
+Of course s/addition/multiplication/...
+
+> this is because width is signed, and indeed converting width to an
+> unsigned int makes the problem go away.
+>
+> This conversion also makes more sense generally:
+>  - the caller of all the fbfill_directN functions is
+>    grub_video_fb_fill_dispatch and it takes width and height as
+>    unsigned ints already,
+>  - it doesn't make sense to fill a negative width or height.
+>
+> Convert the width and height arguments and associated loop counters
+> to unsigned ints.
+>
+> Fixes: 7ce3259f67ac ("video/fb/fbfill: Fix potential integer overflow")
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
+
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2020-10/msg00124.html
+[1] https://gcc.gnu.org/onlinedocs/gcc/Integer-Overflow-Builtins.html
 
