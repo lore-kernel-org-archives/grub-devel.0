@@ -1,42 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lUWsx-0003Fn-NB
-	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 11:47:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37664)
+	id 1lUXnT-0006yF-JB
+	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 12:46:23 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52218)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lUWsv-0003D9-PD
- for grub-devel@gnu.org; Thu, 08 Apr 2021 11:47:57 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:35977)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lUWst-0008Hn-84
- for grub-devel@gnu.org; Thu, 08 Apr 2021 11:47:57 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58816 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2095877AbhDHPru (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 8 Apr 2021 17:47:50 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 8 Apr 2021 17:47:46 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Daniel Axtens <dja@axtens.net>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH for 2.06] video/fbfill: use unsigned integers for
- width/height
-Message-ID: <20210408154746.a6pf4prhw6oawsqz@tomti.i.net-space.pl>
-References: <20210401152204.944340-1-dja@axtens.net>
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lUXnP-0006ww-Ip
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 12:46:19 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:33019)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lUXnM-0000vA-Af
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 12:46:19 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lUXms-0008ZE-6b; Thu, 08 Apr 2021 18:45:46 +0200
+Received: from p57bd96af.dip0.t-ipconnect.de ([87.189.150.175]
+ helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
+ with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1lUXmr-003WUl-So; Thu, 08 Apr 2021 18:45:46 +0200
+Subject: Re: GRUB error: unknown filesystem on ia64
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>
+Cc: Sergei Trofimovich <slyfox@gentoo.org>,
+ debian-ia64 <debian-ia64@lists.debian.org>
+References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
+ <20210326180133.z5qjvtwt7loxvuqt@tomti.i.net-space.pl>
+ <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
+ <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <c13ee7b5-3c32-67de-593a-219bd5653fb9@physik.fu-berlin.de>
+Date: Thu, 8 Apr 2021 18:45:45 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.8.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210401152204.944340-1-dja@axtens.net>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 87.189.150.175
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -49,49 +62,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Apr 2021 15:47:58 -0000
+X-List-Received-Date: Thu, 08 Apr 2021 16:46:19 -0000
 
-On Fri, Apr 02, 2021 at 02:22:04AM +1100, Daniel Axtens wrote:
-> Since commit 7ce3259f67ac ("video/fb/fbfill: Fix potential integer
-> overflow"), clang builds of grub-emu have failed with messages like:
->
-> /usr/bin/ld: libgrubmods.a(libgrubmods_a-fbfill.o): in function `grub_video_fbfill_direct24':
-> fbfill.c:(.text+0x28e): undefined reference to `__muloti4'
->
-> This appears to be due to a weird quirk in how clang compiles
->
->   grub_mul (dst->mode_info->bytes_per_pixel, width, &rowskip)
->
-> which is grub_mul (unsigned int, int, &grub_size_t).
->
-> It looks like clang somewhere promotes everything to 128-bit maths
-> before ultimately reducing down to 64 bit for grub_size_t. I think
+Hi Daniel!
 
-Excerpt from [1]: These built-in functions promote the first two
-operands into infinite precision signed type and perform addition on
-those promoted operands. The result is then cast to the type the third
-pointer argument points to and stored there.
+On 3/26/21 7:43 PM, Daniel Kiper wrote:
+>> The address pointing to the modules within the GRUB core.img no longer matches
+>> the actual position of the modules. Hence, GRUB can't load the built-in modules
+>> anymore.
+> 
+> Ahhh... OK, great. So, only one bug to fix... :-)
 
-Of course s/addition/multiplication/...
+Any news on this? I assume this should be trivial to fix when considering just the
+addresses where the modules get loaded to and the pointer is pointing to needs to
+be fixed.
 
-> this is because width is signed, and indeed converting width to an
-> unsigned int makes the problem go away.
->
-> This conversion also makes more sense generally:
->  - the caller of all the fbfill_directN functions is
->    grub_video_fb_fill_dispatch and it takes width and height as
->    unsigned ints already,
->  - it doesn't make sense to fill a negative width or height.
->
-> Convert the width and height arguments and associated loop counters
-> to unsigned ints.
->
-> Fixes: 7ce3259f67ac ("video/fb/fbfill: Fix potential integer overflow")
-> Signed-off-by: Daniel Axtens <dja@axtens.net>
+Adrian
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
-Daniel
-
-[1] https://gcc.gnu.org/onlinedocs/gcc/Integer-Overflow-Builtins.html
 
