@@ -1,49 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lUYSY-0002sC-HY
-	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 13:28:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33990)
+	id 1lUYUR-0003zO-Cr
+	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 13:30:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34462)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1lUYSW-0002rX-MM
- for grub-devel@gnu.org; Thu, 08 Apr 2021 13:28:48 -0400
-Received: from darkstar.slint.fr ([172.105.89.79]:54124)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <didier@slint.fr>) id 1lUYST-0008Cn-JY
- for grub-devel@gnu.org; Thu, 08 Apr 2021 13:28:47 -0400
-Received: from ici.slint.fr (sfa89-1-78-208-157-71.fbx.proxad.net
- [78.208.157.71])
- by darkstar.slint.fr (Postfix) with ESMTPSA id EEFE6A1D12
- for <grub-devel@gnu.org>; Thu,  8 Apr 2021 18:28:36 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
- t=1617899317; bh=Mh/R8gby4duTGsT+gsEEL+Ied+qN8DmTCZYBCHA9wOQ=;
- h=Subject:To:References:From:Date:In-Reply-To:From;
- b=ek5G+kfytqACnl1fWPjR9jJW3s4xdX8fevoCkLR/5q0okhLiRyD79x66wowbIrtUV
- LmO2bHjLu+8G7bA6lGfVGWQFcoMRFt2Ov0p5r0jhZXuIpQvFiNcBEgSEAUIeoOj0cB
- pYNvtmzyvr3PtxxbX4sZ5SIOKRy9dtD1Ut426IGWaTzt8Q9Fj7+orjOkK2lqcdBH6u
- AgsxuSUOhcXFRY6npI2XCVhhdP50s1npUUEzwZhpzFNBWyo17A62FEWV3GGoGnN7GQ
- /3ciLhEkI0mW+YQrDV6uZkW8EK73OdsW6oGiSpkl+dyVk99rMYkrWZuABy8ZksxOkH
- DqfWT8c6zweOA==
-Subject: GRUB 2.06
-To: grub-devel@gnu.org
-References: <cover.1617235760.git.development@efficientek.com>
- <20210408165349.otipx6gohm64bsud@tomti.i.net-space.pl>
-From: Didier Spaier <didier@slint.fr>
-Message-ID: <aaa36793-cf9b-2539-f614-f9e24232eb8f@slint.fr>
-Date: Thu, 8 Apr 2021 21:28:40 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.12.0
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lUYUP-0003ya-Ba
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 13:30:45 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:54505)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lUYUF-0000k0-RU
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 13:30:43 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lUYU6-000N9u-1s; Thu, 08 Apr 2021 19:30:26 +0200
+Received: from p57bd96af.dip0.t-ipconnect.de ([87.189.150.175]
+ helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
+ with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1lUYU5-003eeJ-Nz; Thu, 08 Apr 2021 19:30:26 +0200
+Subject: Re: GRUB error: unknown filesystem on ia64
+To: Javier Martinez Canillas <fmartine@redhat.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>
+Cc: Sergei Trofimovich <slyfox@gentoo.org>,
+ debian-ia64 <debian-ia64@lists.debian.org>, Peter Jones <pjones@redhat.com>
+References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
+ <20210326180133.z5qjvtwt7loxvuqt@tomti.i.net-space.pl>
+ <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
+ <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
+ <c13ee7b5-3c32-67de-593a-219bd5653fb9@physik.fu-berlin.de>
+ <d4801d36-7f5e-add9-152d-dcc2b4612860@redhat.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <e504dcd3-ea25-41a2-a859-8b5608bc9ad2@physik.fu-berlin.de>
+Date: Thu, 8 Apr 2021 19:30:25 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.8.1
 MIME-Version: 1.0
-In-Reply-To: <20210408165349.otipx6gohm64bsud@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
+In-Reply-To: <d4801d36-7f5e-add9-152d-dcc2b4612860@redhat.com>
+Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.105.89.79; envelope-from=didier@slint.fr;
- helo=darkstar.slint.fr
-X-Spam_score_int: -16
-X-Spam_score: -1.7
-X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 87.189.150.175
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -56,47 +65,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Apr 2021 17:28:48 -0000
+X-List-Received-Date: Thu, 08 Apr 2021 17:30:45 -0000
 
-I am fine with shipping GRUB up to some commit in Slint, but not all
-distributions accept to do that, or to carry a zillion patches as does 
-Debian.
-
-As result, end users complain "GRUB is broken" whereas a patch that fix the
-issue of which they suffer of has been committed upstream a long time ago.
-
-An example that comes to mind is:
-6643507ce30f775008e093580f0c9499dfb2c485
-
-Folks running Slackware-current also suffer of it:
-https://https://www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544
-
-Best regards
-Didier
-
-Le 08/04/2021 à 18:53, Daniel Kiper a écrit :
-> On Wed, Mar 31, 2021 at 07:11:51PM -0500, Glenn Washburn wrote:
->> The first patch adds a long overdue note to the cryptomount command that UUIDs
->> should be specified without dash, differently than how fs uuids are specified.
->>
->> The second patch makes the indentation of command description text for cutmem
->> and badmem conform with the indentation of the rest of the commands.
->>
->> Glenn
->>
->> Glenn Washburn (2):
->>    docs: Add note to cryptomount that UUIDs should be specified without
->>      dashes
->>    docs: Conform badmem and cutmem description indentations with other
->>      commands
+On 4/8/21 7:10 PM, Javier Martinez Canillas wrote:
+>> Any news on this? I assume this should be trivial to fix when considering just the
 > 
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+> Not yet, sorry. I discussed a little bit with Peter yesterday but it's strange
+> that only affects ia64 and not x64. I'll try to take a look at this next week.
+
+It's probably caused by different natural alignment which causes the code on x86_64
+to land at the right position automatically.
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+
 
