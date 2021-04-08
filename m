@@ -1,74 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lUZpz-0001j1-3w
-	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 14:57:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57940)
+	id 1lUaII-0004Mv-O6
+	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 15:26:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36730)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1lUZpt-0001io-RF
- for grub-devel@gnu.org; Thu, 08 Apr 2021 14:57:01 -0400
-Received: from mout.gmx.net ([212.227.17.20]:50623)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1lUZpr-00071F-Nj
- for grub-devel@gnu.org; Thu, 08 Apr 2021 14:57:01 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1617908211;
- bh=go5L+dyOzXYvB1n7vP7B5XZdndXUP0wMC8Zi/yo/B/M=;
- h=X-UI-Sender-Class:Subject:To:Cc:References:From:Date:In-Reply-To;
- b=QYEnr0m3lf8RYPOA8NPtbzV1AnS11qBRkBIe1mHbznrf1EzelUXpbHsrMLFci5e97
- rLY7YTX32U/5mztnM8WoII5FiRA6ESl9srkNymQPKW/5sKtAf4xBVTGixpDjWcJ31A
- kva6DdCRBrjo96y1F9VdEteoieSgqI3ryP1eOhtY=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.123.35] ([62.143.247.63]) by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MfYPY-1m66RP2vqi-00g14b; Thu, 08
- Apr 2021 20:56:51 +0200
-Subject: Re: [PATCH v2 5/8] linux/arm: account for COFF headers appearing at
- unexpected offsets
-To: Ard Biesheuvel <ard.biesheuvel@arm.com>, linux-efi@vger.kernel.org
-Cc: grub-devel@gnu.org, daniel.kiper@oracle.com, leif@nuviainc.com
-References: <20201025134941.4805-1-ard.biesheuvel@arm.com>
- <20201025134941.4805-6-ard.biesheuvel@arm.com>
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Message-ID: <70b3f147-b6d6-013e-fc65-e7228486d911@gmx.de>
-Date: Thu, 8 Apr 2021 20:56:50 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.9.0
+ (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1lUaIC-0004ML-Ps
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 15:26:18 -0400
+Received: from darkstar.slint.fr ([172.105.89.79]:54132)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <didier@slint.fr>) id 1lUaIA-0006hL-Eb
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 15:26:15 -0400
+Received: from ici.slint.fr (sfa89-1-78-208-157-71.fbx.proxad.net
+ [78.208.157.71])
+ by darkstar.slint.fr (Postfix) with ESMTPSA id E3F10A3E90
+ for <grub-devel@gnu.org>; Thu,  8 Apr 2021 20:26:05 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
+ t=1617906366; bh=eKH0yBbV5IKPgfJXn5odiWkym2sSWfrlxOvDIikO+10=;
+ h=Subject:To:References:From:Date:In-Reply-To:From;
+ b=ty9nPUzPy0mBNfUMJglr2D0rnfdNU9z8pDlJ4HVYS2BaNqPqeZ+3mvBtfMOdhG1c1
+ tMInjfK52jd3tKQMF3p4zklodI63KpHV88XYARNYLWJZQy3PsdUzzrLpP8pQi8g5bb
+ 2zTs5JQ/UtmNMrvQP7DZeMt3zKW0EUXDXdnHZrg8kAo70x9+p5Io3hW/OQOHkckkmz
+ ba0JHQ/5yoNXPEurGhV82wlGpE8K9HAWRtLIsFutbtyocfyf2fQ8PPfA7vUbe7TOFJ
+ Lap8VSFiertymQMuGCXkVuQjEd/iPia0Xtng9Y+JdXGT7UQry0myONmXBhicE2qKGN
+ +Dd1USTNpJO1Q==
+Subject: Re: GRUB 2.06
+To: grub-devel@gnu.org
+References: <cover.1617235760.git.development@efficientek.com>
+ <20210408165349.otipx6gohm64bsud@tomti.i.net-space.pl>
+ <aaa36793-cf9b-2539-f614-f9e24232eb8f@slint.fr>
+From: Didier Spaier <didier@slint.fr>
+Message-ID: <ab89f445-2c34-436b-11a5-943f07046de1@slint.fr>
+Date: Thu, 8 Apr 2021 23:26:08 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.12.0
 MIME-Version: 1.0
-In-Reply-To: <20201025134941.4805-6-ard.biesheuvel@arm.com>
+In-Reply-To: <aaa36793-cf9b-2539-f614-f9e24232eb8f@slint.fr>
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:QbYgtSCmoB0ciRMXaIysLClLn1DGBIXuLYZe7NFK19ZE/StoY5p
- ygV/rk6qdSa+AbAP/LxLVdu5nEc3++nt3JL96MXbVueIM7cZCgLbm5dO1ObwSD0fxggHY9j
- aWr66e9ezfMEpziRznESnw0cONNdOTZnTjZBQfTSRk6LpaevAEzDS+A1UZz0aj6TbSKDDRS
- Me9Sv7A2UPXxtBTkr+83Q==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:G61KIiny5Cc=:di8FXEvytg4UbfMjwZ8vHr
- qfBeHSjYSVxfHtL025xQ37T6+EHLumYj/ynO4y4NphTQwN5xCdU+X4+1HT/pYr8GZMUybWWkc
- HxDbKXKkEmiDPFcgE7wCsa3COwFIAi3BKh+yKg93ifZpNYiL8krXpQTfohVF8HqvGlJM24EOF
- ncnPJ+wNbuZRzPAGu1IMj6Hxwo7ipEnsfF73rN3Y7YzoNvjTeO6aKJgfIfX2rwK4494UhD0fj
- jQ/ruybil7yQch5wDdjzTDIQscR8C3AJxZ6iy6sMr6zKShTK+9EfOuN/7KiLOSnO4NBHsh8wR
- CWcHOvXcvAbiSSANN3sgoG9cJIdag40Rriv4ZL/hxPOpnrcfXwCHjxg6eK1J76FwZup3nDuCM
- hREfb52V6R7fX1ZQni9uj6dv9Wmk7zbNmTj3X+RFCusH3OtuyHa1PbV756JR8nhm796BM3+Jx
- PM/Fk8LxPs3Gi5Ac9hLO0aOfOKRPRBf+wEEv7R2ec1HaA6hX6TYzVmpFuSPzLHkA1mmiBzpfN
- TAVpnlZk81CUeXQW61VGaMlsh1qVsuDqqnB/bfVRKFIFeDtvjlGw6AlYkCyjsr9raFB8YQ0QK
- +XozXiMbZAxShivvAktzvUy+NbpSjoyJ9Guysv8se1ni2ag4diV1LGA9264FHxXfuezbLc/Qf
- HxsiGZCZ9hpPnQNZPMpySpAqnhDVtVzXZlOmktBPRND/OYvBN3uNPhGHBhb4yTQ+SvyoiceIw
- aMqv8dUiMG7FPlUaGadHie1m4zohpjdTWUSFF7U6VtJBbbcpWvqzTrAmpqsySkk0BCbfRXqp9
- X3ZJ+KIbvK4JI3DPG8KPxgvGz+mhf0DCHiZYoaatLhqcB3BRr46erZZo2qZTpVQVLuzAi0kEt
- Cp6SVwI52nFD8MfsXQtsaiV7x2gyNF1K++EGbvS3wdlX+VAsiUxnKia414w4hFA9Cseq7UO+X
- EtzOZsCwjY3iw9zHyGK/gSCCCtnkXWZySHf6d45bLxR5ExdL9UT5ox7EWBDgxSh8ZVX8BVOoF
- HrPbQPXFhjeUj6lJ9w9J8R5Z/GGnW9K7PTO2TzwDQa3s/nwcoIpzVziLfjGoLrmtBmpSe9BwB
- YhBgPp5vOoufZQA1N+wg+9ID0+hqy5a0vRBiSHPFtnZOZY/rlCt9r54PK566EJ/+muPoi6kmJ
- A/rGRMYe1eJuZ3DfPtvN4/5ZEqQms2wuZQIrW7PZy1UtQUPFCrvg0OlVNrBWbpF1Z4egc=
-Received-SPF: pass client-ip=212.227.17.20; envelope-from=xypron.glpk@gmx.de;
- helo=mout.gmx.net
-X-Spam_score_int: -25
-X-Spam_score: -2.6
-X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=172.105.89.79; envelope-from=didier@slint.fr;
+ helo=darkstar.slint.fr
+X-Spam_score_int: -16
+X-Spam_score: -1.7
+X-Spam_bar: -
+X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, NICE_REPLY_A=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -81,65 +57,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Apr 2021 18:57:02 -0000
+X-List-Received-Date: Thu, 08 Apr 2021 19:26:18 -0000
 
-On 10/25/20 2:49 PM, Ard Biesheuvel wrote:
-> The way we load the Linux and PE/COFF image headers depends on a fixed
-> placement of the COFF header at offset 0x40 into the file. This is a
-> reasonable default, given that this is where Linux emits it today.
-> However, in order to comply with the PE/COFF spec, which permits this
-> header to appear anywhere in the file, let's ensure that we read the
-> header from where it actually appears in the file if it is not located
-> at offset 0x40.
->
-> Signed-off-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
-> ---
->   grub-core/loader/arm64/linux.c | 15 +++++++++++++++
->   1 file changed, 15 insertions(+)
->
-> diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/lin=
-ux.c
-> index 915b6ad7292d..28ff8584a3b5 100644
-> --- a/grub-core/loader/arm64/linux.c
-> +++ b/grub-core/loader/arm64/linux.c
-> @@ -66,6 +66,21 @@ grub_arch_efi_linux_load_image_header (grub_file_t fi=
-le,
->     grub_dprintf ("linux", "UEFI stub kernel:\n");
->     grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
->
-> +  /*
-> +   * The PE/COFF spec permits the COFF header to appear anywhere in the=
- file, so
-> +   * we need to double check whether it was where we expected it, and i=
-f not, we
-> +   * must load it from the correct offset into the coff_image_header fi=
-eld of
-> +   * struct linux_arch_kernel_header.
-> +   */
-> +  if ((grub_uint8_t *) lh + lh->hdr_offset !=3D (grub_uint8_t *) &lh->c=
-off_image_header)
-> +    {
-> +      grub_file_seek (file, lh->hdr_offset);
 
-Isn't this overly complicated? Why don't we first read the whole file
-into memory and then analyze it instead of using multiple accesses which
-only slows down the process?
+Le 08/04/2021 à 21:28, Didier Spaier a écrit :
+> I am fine with shipping GRUB up to some commit in Slint, but not all
+> distributions accept to do that, or to carry a zillion patches as does 
+> Debian.
+> 
+> As result, end users complain "GRUB is broken" whereas a patch that fix the
+> issue of which they suffer of has been committed upstream a long time ago.
+> 
+> An example that comes to mind is:
+> 6643507ce30f775008e093580f0c9499dfb2c485
+> 
+> Folks running Slackware-current also suffer of it:
+> https://https://www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544 
 
-Best regards
+Sorry, wrong link, read:
+https://www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544 
 
-Heinrich
 
-> +
-> +      if (grub_file_read (file, &lh->coff_image_header, sizeof(struct g=
-rub_coff_image_header))
-> +	  !=3D sizeof(struct grub_coff_image_header))
-> +	return grub_error(GRUB_ERR_FILE_READ_ERROR, "failed to read COFF image=
- header");
-> +    }
-> +
->     return GRUB_ERR_NONE;
->   }
->
->
+And sorry to have appended by mistake a quote from another thread.
 
+Didier
 
