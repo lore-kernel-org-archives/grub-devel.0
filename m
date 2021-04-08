@@ -1,35 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lUTxS-0006VR-Fr
-	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 08:40:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46518)
+	id 1lUWYE-0005hz-Ae
+	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2021 11:26:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60548)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lUTxP-0006Uh-8V
- for grub-devel@gnu.org; Thu, 08 Apr 2021 08:40:23 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:35791)
+ id 1lUWYD-0005hr-0h
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 11:26:33 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:35955)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lUTxN-00038i-J5
- for grub-devel@gnu.org; Thu, 08 Apr 2021 08:40:23 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58628 "EHLO
+ id 1lUWYB-0003m1-CB
+ for grub-devel@gnu.org; Thu, 08 Apr 2021 11:26:32 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58798 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2095877AbhDHMkK (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 8 Apr 2021 14:40:10 +0200
+ id S2095877AbhDHP0Y (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 8 Apr 2021 17:26:24 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 8 Apr 2021 14:40:06 +0200
+Date: Thu, 8 Apr 2021 17:26:21 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Miguel =?iso-8859-1?Q?=C1ngel?= Arruga Vivas 
-	<rosen644835@gmail.com>
-Cc: grub-devel@gnu.org, Glenn Washburn <development@efficientek.com>
-Subject: Re: [PATCH 0/1] PRI* translation issues.
-Message-ID: <20210408124006.c53jdut2xtcdtapd@tomti.i.net-space.pl>
-References: <20210403133333.25955-1-rosen644835@gmail.com>
+To: Nikita Ermakov <arei@altlinux.org>
+Cc: Atish Patra <Atish.Patra@wdc.com>,
+ Heinrich Schuchardt <xypron.glpk@gmx.de>,
+ GRUB development mailing list <grub-devel@gnu.org>
+Subject: Re: GRUB loader support for RISC-V Linux
+Message-ID: <20210408152621.vnmteb3v7wzzl5i7@tomti.i.net-space.pl>
+References: <38C8B1A2-FCC0-4472-BE47-2A4AABD355F7@wdc.com>
+ <CANA1cB+8yO-T-GMU7naFf2PozZjoyM-0zzAQL+Bz1tZL8VjyWg@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20210403133333.25955-1-rosen644835@gmail.com>
+In-Reply-To: <CANA1cB+8yO-T-GMU7naFf2PozZjoyM-0zzAQL+Bz1tZL8VjyWg@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,80 +52,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Apr 2021 12:40:23 -0000
+X-List-Received-Date: Thu, 08 Apr 2021 15:26:33 -0000
 
 Hey,
 
-On Sat, Apr 03, 2021 at 03:33:32PM +0200, Miguel Ángel Arruga Vivas wrote:
-> Hi,
+On Wed, Apr 07, 2021 at 06:48:54PM +0300, Nikita Ermakov wrote:
+> Hi Atish,
 >
-> Daniel Kiper <dkiper@net-space.pl> writes:
-> [...]
-> > Thank you for the report!
+> Thank you for the answer.
 >
-> You're welcome! Sorry for the delay again, I've been a bit busy.
+> On Sun, 4 Apr 2021 at 18:42, Atish Patra <Atish.Patra@wdc.com> wrote:
+> > Hi Nikita,
+> > Yes. It was discussed earlier that we should consolidate riscv &
+> > ARM64 implementation as the ARM64 has a very generic implementation.
+> > RISC-V should also use LOAD_FILE2 always.
 
-No problem.
+I was going to ask about it at some point. So, I am happy that you
+brought this up guys.
 
-> [...]
-> > Could you send this patch using "git send-email"?
+> > However, I couldnâ€™t get time to revise the patches. I am on leave
+> > until May. Is it possible to revise your patch series based on above
+> > suggestions ? You can takeover my patches if you want or just start
+> > from the scratch.
 >
-> I hope the updated patch works fine.
+> Yes, I will try to implement these suggestions.
 
-LGTM, so, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-> I have some doubts regarding this acryonym:
->
-> > Could you add your SOB here?
-
-Signed-off-by: Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
-
-I can add this for you before committing the patch.
-
-> I added a description of the change there too instead of only making
-> the reference to the manual, but certainly I don't know what SOB means
-
-Great! Though I will tweak it a bit before committing.
-
-> in this context, sorry. :-(
-
-No worries.
-
-> Regarding the patch:
->
-> >> +		      char rel_info[17]; /* log16 (2^64) = 16, plus nul.  */
-> >
-> > Please add empty line here and s/nul/NUL/.
->
-> I've added the empty line and modified the NUL as requested.
->
-> >> +		      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-> >> +					 N_("relocation 0x%s"
-> >> +					    " is not implemented yet"),
-> >> +					 rel_info);
-> >
-> > Please merge all these 3 lines into one, i.e:
-> >   N_("relocation 0x%s" is not implemented yet"), rel_info);
->
-> I wasn't quite sure about this, as the column count goes high on my
-> Emacs, should I remove some indentation?  Perhaps three lines could be
-> another compromise with N_ and rel_info on separate lines as the other
-> code?
-
-Yep.
-
-> > Does this patch fix all PRI* translation issues?
->
-> I think all PRI* issues facing up the user are covered; I grep'ed the
-> code and they seem to be only used for internal messages.
-
-Perfect!
-
-> > When I get next version of patch from you I will rebuild and update pot file.
->
-> Sorry again for the delay, and thank you very much for your support.
-
-You are welcome!
+May I ask you to take a look at [1] too? This patch set waits for review
+but I think it is good starting point. Or at least reference point...
 
 Daniel
+
+[1] https://lists.gnu.org/archive/html/grub-devel/2020-10/msg00124.html
 
