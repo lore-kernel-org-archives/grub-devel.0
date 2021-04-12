@@ -1,59 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lVqWV-0005jT-VS
-	for mharc-grub-devel@gnu.org; Mon, 12 Apr 2021 02:58:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41360)
+	id 1lVwI5-0004Xg-Tg
+	for mharc-grub-devel@gnu.org; Mon, 12 Apr 2021 09:07:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47934)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lVqWU-0005fq-Hg
- for grub-devel@gnu.org; Mon, 12 Apr 2021 02:58:14 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:43449)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lVqWS-00071M-4C
- for grub-devel@gnu.org; Mon, 12 Apr 2021 02:58:14 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94)
- for grub-devel@gnu.org with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lVqW6-00352Z-Pf; Mon, 12 Apr 2021 08:57:50 +0200
-Received: from p5b13aaa4.dip0.t-ipconnect.de ([91.19.170.164]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- for grub-devel@gnu.org with esmtpsa (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1lVqW6-002eQd-F9; Mon, 12 Apr 2021 08:57:50 +0200
-Subject: Re: GRUB error: unknown filesystem on ia64
-To: grub-devel@gnu.org
-References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
- <20210326180133.z5qjvtwt7loxvuqt@tomti.i.net-space.pl>
- <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
- <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
- <c13ee7b5-3c32-67de-593a-219bd5653fb9@physik.fu-berlin.de>
- <d4801d36-7f5e-add9-152d-dcc2b4612860@redhat.com>
- <e504dcd3-ea25-41a2-a859-8b5608bc9ad2@physik.fu-berlin.de>
- <5b041746-09e9-0557-9f2a-ac3b37837728@physik.fu-berlin.de>
- <CABxcv=ne-wPeJXsJsAiWO0ZgYNF69XZ+e0qTPFRiPQuoGqWogQ@mail.gmail.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <b9ea9533-f51b-3be3-5032-1da9d232a103@physik.fu-berlin.de>
-Date: Mon, 12 Apr 2021 08:57:49 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.9.0
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1lVwI4-0004Wc-E0
+ for grub-devel@gnu.org; Mon, 12 Apr 2021 09:07:44 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:37092)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1lVwI2-0007dJ-5Q
+ for grub-devel@gnu.org; Mon, 12 Apr 2021 09:07:44 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55810 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2099367AbhDLNH1 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 12 Apr 2021 15:07:27 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 12 Apr 2021 15:07:19 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Khem Raj <raj.khem@gmail.com>
+Cc: grub-devel@gnu.org, Andreas Schwab <schwab@suse.de>,
+ Chester Lin <clin@suse.com>, Nikita Ermakov <arei@altlinux.org>,
+ Alistair Francis <alistair.francis@wdc.com>
+Subject: Re: [PATCH] RISC-V: Restore the typcast to 64bit type
+Message-ID: <20210412130719.qpfcetlvywvztcyq@tomti.i.net-space.pl>
+References: <20210328224913.799167-1-raj.khem@gmail.com>
+ <mvm5z1a5kbs.fsf@suse.de>
+ <CAMKF1sqPqiehMOHNi26SN7qOFX86A1dfJyQGTDbgONhXEdLhEQ@mail.gmail.com>
+ <20210329222956.ewfwfajz7w5el342@tomti.i.net-space.pl>
 MIME-Version: 1.0
-In-Reply-To: <CABxcv=ne-wPeJXsJsAiWO0ZgYNF69XZ+e0qTPFRiPQuoGqWogQ@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 91.19.170.164
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20210329222956.ewfwfajz7w5el342@tomti.i.net-space.pl>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -66,49 +54,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Apr 2021 06:58:14 -0000
+X-List-Received-Date: Mon, 12 Apr 2021 13:07:44 -0000
 
-Hi Javier!
+On Tue, Mar 30, 2021 at 12:29:56AM +0200, Daniel Kiper wrote:
+> On Mon, Mar 29, 2021 at 11:33:11AM -0700, Khem Raj wrote:
+> > On Mon, Mar 29, 2021 at 3:24 AM Andreas Schwab <schwab@suse.de> wrote:
+> > > On Mär 28 2021, Khem Raj wrote:
+> > > > this makes the type promotions clear and explicit
+> > > > It was already typecasted to long but was accidentally dropped in [1]
+> > >
+> > > Note that long is 32-bit on riscv32, so the title is misleading (there
+> > > was no cast to 64-bit type before).  The cast really was a no-op, as it
+> > > didn't change the resulting type.  The issue is that the types of
+> > > sym_addr, target_section_addr and offset are Elf_Addr (aka Elf32_Addr),
+> > > which is an unsigned type (image_target->vaddr_offset is signed, but not
+> > > wider than Elf32_Addr, so it doesn't change the overall type).  Thus
+> > > when the result of the expression is extended to grub_int64_t it is
+> > > always a positive value instead of the desired sign-extended one.
+> > >
+> >
+> > This is right I think, I initially typecasted it to long and then
+> > changed to using grub_int64_t
+> > and could have done better on commit message. Do you prefer a new revision with
+> > better commit msg.
+>
+> If long is 32-bit on riscv32 should not we cast to grub_int32_t then?
+>
+> And then next question: Why off is defined as grub_int64_t?
 
-On 4/12/21 8:21 AM, Javier Martinez Canillas wrote:
-> Interesting, thanks for the input.
-> 
-> Could you please share a both GRUB binary that works and one that
-> fails to compare ?
+Ping? I want get that fixed in 2.06 release...
 
-Here are both the EFI as well as the GRUB directory for the broken
-and working cases:
-
-> https://people.debian.org/~glaubitz/grub-ia64/
-
-If you compare the two core.efi images, you will see the issue immediately:
-
-glaubitz@epyc:..glaubitz/grub-ia64> xxd grub-broken/ia64-efi/core.efi > broken.txt
-glaubitz@epyc:..glaubitz/grub-ia64> xxd grub-working/ia64-efi/core.efi > working.txt
-glaubitz@epyc:..glaubitz/grub-ia64> diff -u broken.txt working.txt 
---- broken.txt  2021-04-12 08:57:07.292897158 +0200
-+++ working.txt 2021-04-12 08:57:14.888838768 +0200
-@@ -25,10 +25,10 @@
- 00000180: 0000 0000 0000 0000 2e74 6578 7400 0000  .........text...
- 00000190: 00e0 0100 0010 0000 00e0 0100 0010 0000  ................
- 000001a0: 0000 0000 0000 0000 0000 0000 2000 0060  ............ ..`
--000001b0: 2e64 6174 6100 0000 00a0 0100 00f0 0100  .data...........
--000001c0: 00a0 0100 00f0 0100 0000 0000 0000 0000  ................
-+000001b0: 2e64 6174 6100 0000 e094 0100 00f0 0100  .data...........
-+000001c0: e094 0100 00f0 0100 0000 0000 0000 0000  ................
- 000001d0: 0000 0000 4000 00c0 6d6f 6473 0000 0000  ....@...mods....
--000001e0: 0060 0000 0090 0300 0060 0000 0090 0300  .`.......`......
-+000001e0: 206b 0000 e084 0300 206b 0000 e084 0300   k...... k......
- 000001f0: 0000 0000 0000 0000 0000 0000 4000 00c0  ............@...
- 00000200: 2e72 656c 6f63 0000 0010 0000 00f0 0300  .reloc..........
- 00000210: 0010 0000 00f0 0300 0000 0000 0000 0000  ................
-glaubitz@epyc:..glaubitz/grub-ia64>
-
-Adrian
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Daniel
 
