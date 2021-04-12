@@ -1,39 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lVwI5-0004Xg-Tg
-	for mharc-grub-devel@gnu.org; Mon, 12 Apr 2021 09:07:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47934)
+	id 1lVwQG-0008RA-IE
+	for mharc-grub-devel@gnu.org; Mon, 12 Apr 2021 09:16:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50340)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lVwI4-0004Wc-E0
- for grub-devel@gnu.org; Mon, 12 Apr 2021 09:07:44 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:37092)
+ id 1lVwQF-0008QK-5q
+ for grub-devel@gnu.org; Mon, 12 Apr 2021 09:16:11 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:37111)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lVwI2-0007dJ-5Q
- for grub-devel@gnu.org; Mon, 12 Apr 2021 09:07:44 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:55810 "EHLO
+ id 1lVwQC-0003gV-SB
+ for grub-devel@gnu.org; Mon, 12 Apr 2021 09:16:10 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55822 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2099367AbhDLNH1 (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 12 Apr 2021 15:07:27 +0200
+ id S2093442AbhDLNP6 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 12 Apr 2021 15:15:58 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 12 Apr 2021 15:07:19 +0200
+Date: Mon, 12 Apr 2021 15:15:53 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Khem Raj <raj.khem@gmail.com>
-Cc: grub-devel@gnu.org, Andreas Schwab <schwab@suse.de>,
- Chester Lin <clin@suse.com>, Nikita Ermakov <arei@altlinux.org>,
- Alistair Francis <alistair.francis@wdc.com>
-Subject: Re: [PATCH] RISC-V: Restore the typcast to 64bit type
-Message-ID: <20210412130719.qpfcetlvywvztcyq@tomti.i.net-space.pl>
-References: <20210328224913.799167-1-raj.khem@gmail.com>
- <mvm5z1a5kbs.fsf@suse.de>
- <CAMKF1sqPqiehMOHNi26SN7qOFX86A1dfJyQGTDbgONhXEdLhEQ@mail.gmail.com>
- <20210329222956.ewfwfajz7w5el342@tomti.i.net-space.pl>
+To: Michael Chang <mchang@suse.com>
+Cc: grub-devel@gnu.org, Colin Watson <cjwatson@debian.org>,
+ Glenn Washburn <development@efficientek.com>,
+ Marco A Benatto <mbenatto@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: Re: [PATCH v2] i386-pc: build verifiers API as module
+Message-ID: <20210412131553.xd7qejacnadm2nwn@tomti.i.net-space.pl>
+References: <20210318113026.24963-1-mchang@suse.com>
+ <20210322152000.ebheegnkkhpqa4d3@tomti.i.net-space.pl>
+ <20210322161626.GN26923@riva.ucam.org>
+ <20210322151906.5946fb23@crass-HP-ZBook-15-G2>
+ <20210322204527.GO26923@riva.ucam.org>
+ <20210323163312.xmhzcsxfqovgm27y@tomti.i.net-space.pl>
+ <20210324044452.GB4620@mercury>
+ <20210326170101.bjup2bcu3trlyh6v@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20210329222956.ewfwfajz7w5el342@tomti.i.net-space.pl>
+In-Reply-To: <20210326170101.bjup2bcu3trlyh6v@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -54,35 +58,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Apr 2021 13:07:44 -0000
+X-List-Received-Date: Mon, 12 Apr 2021 13:16:11 -0000
 
-On Tue, Mar 30, 2021 at 12:29:56AM +0200, Daniel Kiper wrote:
-> On Mon, Mar 29, 2021 at 11:33:11AM -0700, Khem Raj wrote:
-> > On Mon, Mar 29, 2021 at 3:24 AM Andreas Schwab <schwab@suse.de> wrote:
-> > > On Mär 28 2021, Khem Raj wrote:
-> > > > this makes the type promotions clear and explicit
-> > > > It was already typecasted to long but was accidentally dropped in [1]
-> > >
-> > > Note that long is 32-bit on riscv32, so the title is misleading (there
-> > > was no cast to 64-bit type before).  The cast really was a no-op, as it
-> > > didn't change the resulting type.  The issue is that the types of
-> > > sym_addr, target_section_addr and offset are Elf_Addr (aka Elf32_Addr),
-> > > which is an unsigned type (image_target->vaddr_offset is signed, but not
-> > > wider than Elf32_Addr, so it doesn't change the overall type).  Thus
-> > > when the result of the expression is extended to grub_int64_t it is
-> > > always a positive value instead of the desired sign-extended one.
-> > >
+On Fri, Mar 26, 2021 at 06:01:01PM +0100, Daniel Kiper wrote:
+> On Wed, Mar 24, 2021 at 12:44:52PM +0800, Michael Chang via Grub-devel wrote:
+> > On Tue, Mar 23, 2021 at 05:33:12PM +0100, Daniel Kiper wrote:
+> > > On Mon, Mar 22, 2021 at 08:45:27PM +0000, Colin Watson wrote:
 > >
-> > This is right I think, I initially typecasted it to long and then
-> > changed to using grub_int64_t
-> > and could have done better on commit message. Do you prefer a new revision with
-> > better commit msg.
+> > [snip]
+> >
+> > > > rounds of security megapatches we've also seen that the amount of
+> > > > divergence between upstream and various distributions in
+> > > > security-critical code is in fact a serious problem that needs to be
+> > > > addressed, and so I'm not happy about adding more to it for things that
+> > > > touch e.g. the verifiers framework - obviously a security-critical
+> > > > component.
+> > > >
+> > > > However, we probably won't have any choice.  Bugs of the form "I
+> > > > couldn't upgrade without reinstalling my entire system" are quite likely
+> > > > to be considered critical by any distribution worth its salt, regardless
+> > >
+> > > How long are you going to support such systems? 1, 5 or 10 years? This
+> > > approach makes GRUB upstream as a hostage of small MBR gaps users.
+> > > Anyway, I think we have to make users aware that small MBR gaps are not
+> > > supported any longer. Otherwise we will be playing whack-a-mole game
+> > > which we will loose sooner or later.
+> >
+> > IMHO It is doing the right thing to declare MBR gap is not supported, it
+> > is also doing the right thing to not breaking updates. We are yet to
+> > seek out or arrive at right time to have short MBR gap completely out of
+> > the game. Maybe a few years later nobody would care as the legacy pc
+> > bios is diminishing, or at some point of time everyone here would agree
+> > that we really have to blow up the limit in order to move on and convey
+> > a clear message that people who is running short mbr gap won't receive
+> > grub updates any longer unless they change it - given we have give
+> > acceptable grace period for them to do the migration ...
 >
-> If long is 32-bit on riscv32 should not we cast to grub_int32_t then?
+> After some thinking it seems to me we can do this. I can take "i386-pc:
+> build verifiers API as module", "kern/misc: Move grub_printf_fmt_check
+> to gfxmenu" and similar patches into 2.06. I will revert after the
+> release all the patches which adds ifdefery or make code ugly and do not
+> benefit other platforms than i386-pc. This way you will have support for
+> small MBR gaps in 2.06 and I will have clean code after 2.06 release.
 >
-> And then next question: Why off is defined as grub_int64_t?
+> Does it work for you guys?
 
-Ping? I want get that fixed in 2.06 release...
+Does anybody care?
 
 Daniel
 
