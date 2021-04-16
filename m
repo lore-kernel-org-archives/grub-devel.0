@@ -1,27 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lXRZO-0002MF-Qj
-	for mharc-grub-devel@gnu.org; Fri, 16 Apr 2021 12:43:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50092)
+	id 1lXRkc-0004Em-GZ
+	for mharc-grub-devel@gnu.org; Fri, 16 Apr 2021 12:55:26 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52066)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lXRZN-0002IS-0d
- for grub-devel@gnu.org; Fri, 16 Apr 2021 12:43:49 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:56271)
+ id 1lXRkY-00049y-RZ
+ for grub-devel@gnu.org; Fri, 16 Apr 2021 12:55:23 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:44625)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lXRZK-0007yW-9o
- for grub-devel@gnu.org; Fri, 16 Apr 2021 12:43:48 -0400
+ id 1lXRkV-0004j4-Sh
+ for grub-devel@gnu.org; Fri, 16 Apr 2021 12:55:22 -0400
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
  by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
  tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
  (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lXRYs-0047Xp-Mc; Fri, 16 Apr 2021 18:43:18 +0200
+ id 1lXRkP-004B74-04; Fri, 16 Apr 2021 18:55:13 +0200
 Received: from p5b13a1ac.dip0.t-ipconnect.de ([91.19.161.172]
  helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
  with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
  (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1lXRYs-000qFA-Ba; Fri, 16 Apr 2021 18:43:18 +0200
+ id 1lXRkO-000rcZ-M1; Fri, 16 Apr 2021 18:55:12 +0200
 Subject: Re: GRUB error: unknown filesystem on ia64
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>,
  Javier Martinez Canillas <fmartine@redhat.com>
 Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>
@@ -36,13 +37,13 @@ References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
  <CABxcv=ne-wPeJXsJsAiWO0ZgYNF69XZ+e0qTPFRiPQuoGqWogQ@mail.gmail.com>
  <b9ea9533-f51b-3be3-5032-1da9d232a103@physik.fu-berlin.de>
  <8affe4f2-5e8d-1bd5-35e2-6ef108086009@redhat.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <d34f511e-1108-8047-c73c-cb231c158b04@physik.fu-berlin.de>
-Date: Fri, 16 Apr 2021 18:43:17 +0200
+ <d34f511e-1108-8047-c73c-cb231c158b04@physik.fu-berlin.de>
+Message-ID: <2b2d1558-ad3b-afe8-3e96-c150533ae59f@physik.fu-berlin.de>
+Date: Fri, 16 Apr 2021 18:55:12 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
  Thunderbird/78.9.0
 MIME-Version: 1.0
-In-Reply-To: <8affe4f2-5e8d-1bd5-35e2-6ef108086009@redhat.com>
+In-Reply-To: <d34f511e-1108-8047-c73c-cb231c158b04@physik.fu-berlin.de>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -68,106 +69,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Apr 2021 16:43:49 -0000
+X-List-Received-Date: Fri, 16 Apr 2021 16:55:23 -0000
 
-Hi Javier!
+Hi!
 
-On 4/16/21 5:21 PM, Javier Martinez Canillas wrote:
-> Thanks for the binaries, as you said the ".data" and "mods" sections had
-> wrong size and content. Could you please try the following patch [0] ?
-> 
-> It's an RFC since I'm not really an expert on binary formats, but there
-> were a few problems with the patch you mentioned as far as I can tell.
-> 
-> I Cc'ed Daniel and Peter so they can correct me if I got anything wrong.
-> 
-> Best regards,
-> Javier
-> 
-> [0]
-> From 31c9864ff6543b624d404d8fabc9c517756a470a Mon Sep 17 00:00:00 2001
-> From: Javier Martinez Canillas <javierm@redhat.com>
-> Date: Fri, 16 Apr 2021 17:01:44 +0200
-> Subject: [RFC PATCH] util/mkimage: Some fixes to PE binaries section size
->  calculation
-> 
-> Commit f60ba9e5945 (util/mkimage: Refactor section setup to use a helper)
-> added a helper function to setup PE sections, but it caused regressions
-> in some arches where the natural alignment lead to wrong section sizes.
-> 
-> This patch fixes a few things that were caused the section sizes to be
-> calculated wrongly. These fixes are:
-> 
->  * Only align the virtual memory addresses but not the raw data offsets.
->  * Use aligned sizes for virtual memory sizes but not for raw data sizes.
->  * Always align the sizes to set the virtual memory sizes.
-> 
-> These seems to not cause problems for x64 and aa64 EFI platforms but was
-> a problem for ia64. Because the size of the ".data" and "mods" sections
-> were wrong and didn't have the correct content. Which lead to GRUB not
-> being able to load any built-in module.
-> 
-> Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> ---
->  util/mkimage.c | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
-> 
-> diff --git a/util/mkimage.c b/util/mkimage.c
-> index 8b475a69109..0d33f0e9766 100644
-> --- a/util/mkimage.c
-> +++ b/util/mkimage.c
-> @@ -841,7 +841,7 @@ init_pe_section(const struct grub_install_image_target_desc *image_target,
->  
->    section->raw_data_offset = grub_host_to_target32 (*rda);
->    section->raw_data_size = grub_host_to_target32 (rsz);
-> -  (*rda) = ALIGN_UP (*rda + rsz, GRUB_PE32_FILE_ALIGNMENT);
-> +  (*rda) = *rda + rsz;
->  
->    section->characteristics = grub_host_to_target32 (characteristics);
->  
-> @@ -1389,26 +1389,26 @@ grub_install_generate_image (const char *dir, const char *prefix,
->  
->  	section = init_pe_section (image_target, section, ".data",
->  				   &vma, scn_size, image_target->section_align,
-> -				   &raw_data, scn_size,
-> +				   &raw_data, layout.kernel_size - layout.exec_size,
->  				   GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
->  				   GRUB_PE32_SCN_MEM_READ |
->  				   GRUB_PE32_SCN_MEM_WRITE);
->  
-> -	scn_size = pe_size - layout.reloc_size - raw_data;
-> +	scn_size = ALIGN_UP (pe_size - layout.reloc_size - raw_data, GRUB_PE32_FILE_ALIGNMENT);
->  	section = init_pe_section (image_target, section, "mods",
->  				   &vma, scn_size, image_target->section_align,
-> -				   &raw_data, scn_size,
-> +				   &raw_data, pe_size - layout.reloc_size - raw_data,
->  				   GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
->  				   GRUB_PE32_SCN_MEM_READ |
->  				   GRUB_PE32_SCN_MEM_WRITE);
->  
-> -	scn_size = layout.reloc_size;
-> +	scn_size = ALIGN_UP (layout.reloc_size, GRUB_PE32_FILE_ALIGNMENT);
->  	PE_OHDR (o32, o64, base_relocation_table.rva) = grub_host_to_target32 (vma);
->  	PE_OHDR (o32, o64, base_relocation_table.size) = grub_host_to_target32 (scn_size);
->  	memcpy (pe_img + raw_data, layout.reloc_section, scn_size);
->  	init_pe_section (image_target, section, ".reloc",
->  			 &vma, scn_size, image_target->section_align,
-> -			 &raw_data, scn_size,
-> +			 &raw_data, layout.reloc_size,
->  			 GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
->  			 GRUB_PE32_SCN_MEM_DISCARDABLE |
->  			 GRUB_PE32_SCN_MEM_READ);
-> 
+On 4/16/21 6:43 PM, John Paul Adrian Glaubitz wrote:
+> It seems the patch no longer applies due to the changes introduced by the --sbat
+> option [1].
 
-It seems the patch no longer applies due to the changes introduced by the --sbat
-option [1].
+I have manually rebased the patch like this. Rebuilding GRUB with that change
+fixes the problem for me. So you'll just have to rebase your patch and we should
+be good to go.
 
-Could you rebase your patch? Meanwhile I'm testing it with a manual rebase applied.
+--- a/util/mkimage.c
++++ b/util/mkimage.c
+@@ -841,7 +841,7 @@ init_pe_section(const struct grub_install_image_target_desc *image_target,
+ 
+   section->raw_data_offset = grub_host_to_target32 (*rda);
+   section->raw_data_size = grub_host_to_target32 (rsz);
+-  (*rda) = ALIGN_UP (*rda + rsz, GRUB_PE32_FILE_ALIGNMENT);
++  (*rda) = *rda + rsz;
+ 
+   section->characteristics = grub_host_to_target32 (characteristics);
+ 
+@@ -1418,15 +1418,15 @@ grub_install_generate_image (const char *dir, const char *prefix,
+ 
+        section = init_pe_section (image_target, section, ".data",
+                                   &vma, scn_size, image_target->section_align,
+-                                  &raw_data, scn_size,
++                                  &raw_data, layout.kernel_size - layout.exec_size,
+                                   GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
+                                   GRUB_PE32_SCN_MEM_READ |
+                                   GRUB_PE32_SCN_MEM_WRITE);
+ 
+-       scn_size = pe_size - layout.reloc_size - sbat_size - raw_data;
++       scn_size = ALIGN_UP (pe_size - layout.reloc_size - sbat_size - raw_data, GRUB_PE32_FILE_ALIGNMENT);
+        section = init_pe_section (image_target, section, "mods",
+                                   &vma, scn_size, image_target->section_align,
+-                                  &raw_data, scn_size,
++                                  &raw_data, pe_size - layout.reloc_size - raw_data,
+                                   GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
+                                   GRUB_PE32_SCN_MEM_READ |
+                                   GRUB_PE32_SCN_MEM_WRITE);
+@@ -1444,13 +1444,13 @@ grub_install_generate_image (const char *dir, const char *prefix,
+                                       GRUB_PE32_SCN_MEM_READ);
+          }
+ 
+-       scn_size = layout.reloc_size;
++       scn_size = ALIGN_UP (layout.reloc_size, GRUB_PE32_FILE_ALIGNMENT);
+        PE_OHDR (o32, o64, base_relocation_table.rva) = grub_host_to_target32 (vma);
+        PE_OHDR (o32, o64, base_relocation_table.size) = grub_host_to_target32 (scn_size);
+        memcpy (pe_img + raw_data, layout.reloc_section, scn_size);
+        init_pe_section (image_target, section, ".reloc",
+                         &vma, scn_size, image_target->section_align,
+-                        &raw_data, scn_size,
++                        &raw_data, layout.reloc_size,
+                         GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
+                         GRUB_PE32_SCN_MEM_DISCARDABLE |
+                         GRUB_PE32_SCN_MEM_READ);
 
 Adrian
-
-> [1] http://git.savannah.gnu.org/cgit/grub.git/commit/util?id=b11547137703bbc642114a816233a5b6fed61b06
 
 -- 
  .''`.  John Paul Adrian Glaubitz
