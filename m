@@ -1,64 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lXV9I-0005IC-IV
-	for mharc-grub-devel@gnu.org; Fri, 16 Apr 2021 16:33:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38258)
+	id 1lXVwn-0000W9-Ve
+	for mharc-grub-devel@gnu.org; Fri, 16 Apr 2021 17:24:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48530)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lXV9G-0005I4-JI
- for grub-devel@gnu.org; Fri, 16 Apr 2021 16:33:06 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:49925)
+ (Exim 4.90_1) (envelope-from <cjwatson@debian.org>)
+ id 1lXVwj-0000UR-Pg
+ for grub-devel@gnu.org; Fri, 16 Apr 2021 17:24:15 -0400
+Received: from painless-a.thn.aa.net.uk ([2001:8b0:62::26]:51774
+ helo=alt2.a-painless.mh.aa.net.uk)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lXV9E-0008FS-4P
- for grub-devel@gnu.org; Fri, 16 Apr 2021 16:33:06 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lXV95-000kbz-3H; Fri, 16 Apr 2021 22:32:55 +0200
-Received: from p5b13a1ac.dip0.t-ipconnect.de ([91.19.161.172]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1lXV94-001GBU-La; Fri, 16 Apr 2021 22:32:55 +0200
-Subject: Re: GRUB error: unknown filesystem on ia64
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Javier Martinez Canillas <fmartine@redhat.com>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>
-References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
- <20210326180133.z5qjvtwt7loxvuqt@tomti.i.net-space.pl>
- <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
- <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
- <c13ee7b5-3c32-67de-593a-219bd5653fb9@physik.fu-berlin.de>
- <d4801d36-7f5e-add9-152d-dcc2b4612860@redhat.com>
- <e504dcd3-ea25-41a2-a859-8b5608bc9ad2@physik.fu-berlin.de>
- <5b041746-09e9-0557-9f2a-ac3b37837728@physik.fu-berlin.de>
- <CABxcv=ne-wPeJXsJsAiWO0ZgYNF69XZ+e0qTPFRiPQuoGqWogQ@mail.gmail.com>
- <b9ea9533-f51b-3be3-5032-1da9d232a103@physik.fu-berlin.de>
- <8affe4f2-5e8d-1bd5-35e2-6ef108086009@redhat.com>
- <d34f511e-1108-8047-c73c-cb231c158b04@physik.fu-berlin.de>
- <2b2d1558-ad3b-afe8-3e96-c150533ae59f@physik.fu-berlin.de>
- <35141d37-a745-eaae-5c1d-d23ed2d3ae09@redhat.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <5cea909a-5ea9-1910-2ef1-86472195feb5@physik.fu-berlin.de>
-Date: Fri, 16 Apr 2021 22:32:53 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.9.0
+ (Exim 4.90_1) (envelope-from <cjwatson@debian.org>)
+ id 1lXVwh-0004QK-T1
+ for grub-devel@gnu.org; Fri, 16 Apr 2021 17:24:13 -0400
+Received: from
+ f.b.1.7.2.1.e.f.f.f.a.c.5.0.a.6.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+ ([2001:8b0:bff2:eb14:6a05:caff:fe12:71bf] helo=riva.pelham.vpn.ucam.org)
+ by painless-a.thn.aa.net.uk with esmtps
+ (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.92)
+ (envelope-from <cjwatson@debian.org>)
+ id 1lXVwg-0002fs-OZ; Fri, 16 Apr 2021 22:24:10 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+ by riva.pelham.vpn.ucam.org with esmtp (Exim 4.92)
+ (envelope-from <cjwatson@debian.org>)
+ id 1lXVwB-0006Sq-7r; Fri, 16 Apr 2021 22:23:39 +0100
+Date: Fri, 16 Apr 2021 22:23:39 +0100
+From: Colin Watson <cjwatson@debian.org>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Michael Chang <mchang@suse.com>,
+ Glenn Washburn <development@efficientek.com>,
+ Marco A Benatto <mbenatto@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: Re: [PATCH v2] i386-pc: build verifiers API as module
+Message-ID: <20210416212339.GV26923@riva.ucam.org>
+References: <20210322152000.ebheegnkkhpqa4d3@tomti.i.net-space.pl>
+ <20210322161626.GN26923@riva.ucam.org>
+ <20210322151906.5946fb23@crass-HP-ZBook-15-G2>
+ <20210322204527.GO26923@riva.ucam.org>
+ <20210323163312.xmhzcsxfqovgm27y@tomti.i.net-space.pl>
+ <20210324044452.GB4620@mercury>
+ <20210326170101.bjup2bcu3trlyh6v@tomti.i.net-space.pl>
+ <20210412131553.xd7qejacnadm2nwn@tomti.i.net-space.pl>
+ <20210413041302.GA24779@mercury>
+ <20210414132235.pr3jl32qb3op2e57@tomti.i.net-space.pl>
 MIME-Version: 1.0
-In-Reply-To: <35141d37-a745-eaae-5c1d-d23ed2d3ae09@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 91.19.161.172
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210414132235.pr3jl32qb3op2e57@tomti.i.net-space.pl>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+Received-SPF: none client-ip=2001:8b0:62::26; envelope-from=cjwatson@debian.org;
+ helo=alt2.a-painless.mh.aa.net.uk
+X-Spam_score_int: -14
+X-Spam_score: -1.5
+X-Spam_bar: -
+X-Spam_report: (-1.5 / 5.0 requ) BAYES_00=-1.9, KHOP_HELO_FCRDNS=0.399,
+ SPF_HELO_NONE=0.001, SPF_NONE=0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -71,160 +66,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Apr 2021 20:33:06 -0000
+X-List-Received-Date: Fri, 16 Apr 2021 21:24:15 -0000
 
-Hi Javier!
+On Wed, Apr 14, 2021 at 03:22:35PM +0200, Daniel Kiper wrote:
+> On Tue, Apr 13, 2021 at 12:13:02PM +0800, Michael Chang via Grub-devel wrote:
+> > On Mon, Apr 12, 2021 at 03:15:53PM +0200, Daniel Kiper wrote:
+> > > On Fri, Mar 26, 2021 at 06:01:01PM +0100, Daniel Kiper wrote:
+> > > > After some thinking it seems to me we can do this. I can take "i386-pc:
+> > > > build verifiers API as module", "kern/misc: Move grub_printf_fmt_check
+> > > > to gfxmenu" and similar patches into 2.06. I will revert after the
+> > > > release all the patches which adds ifdefery or make code ugly and do not
+> > > > benefit other platforms than i386-pc. This way you will have support for
+> > > > small MBR gaps in 2.06 and I will have clean code after 2.06 release.
+> > > >
+> > > > Does it work for you guys?
+> > >
+> > > Does anybody care?
+> >
+> > Could you please consider not reverting them ? For me it is worse than
+> > keeping them as distribution specific patch, as we will have a hard time
+> > to explain what's going on when we have to reintroduce them in rebasing
+> > to commits later to 2.06.
+> 
+> Colin, Michael, how long are you going to support small MBR gaps?
 
-On 4/16/21 10:14 PM, Javier Martinez Canillas wrote:
-> On 4/16/21 6:55 PM, John Paul Adrian Glaubitz wrote:
->> Hi!
->>
->> On 4/16/21 6:43 PM, John Paul Adrian Glaubitz wrote:
->>> It seems the patch no longer applies due to the changes introduced by the --sbat
->>> option [1].
->>
->> I have manually rebased the patch like this. Rebuilding GRUB with that change
->> fixes the problem for me. So you'll just have to rebase your patch and we should
->> be good to go.
->>
-> 
-> Oh, sorry about that. I checked out the problematic commit and then forgot that was
-> not in the latest HEAD.
->  
-> [snip]
-> 
->> -       scn_size = pe_size - layout.reloc_size - sbat_size - raw_data;
->> +       scn_size = ALIGN_UP (pe_size - layout.reloc_size - sbat_size - raw_data, GRUB_PE32_FILE_ALIGNMENT);
->>         section = init_pe_section (image_target, section, "mods",
->>                                    &vma, scn_size, image_target->section_align,
->> -                                  &raw_data, scn_size,
->> +                                  &raw_data, pe_size - layout.reloc_size - raw_data,
-> 
-> I think this should to be:
-> 
->> +                                  &raw_data, pe_size - layout.reloc_size - sbat_size - raw_data,
-> 
-> but I've forward ported to current master branch now and also made the
-> patch more clear. I've only tested on x64 so it would be great if can
-> test it on ia64:
-> 
-> From 767fdee805ce4bdd19c23c15c1f29a314282eaaf Mon Sep 17 00:00:00 2001
-> From: Javier Martinez Canillas <javierm@redhat.com>
-> Date: Fri, 16 Apr 2021 21:37:23 +0200
-> Subject: [PATCH] util/mkimage: Some fixes to PE binaries section size
->  calculation
-> 
-> Commit f60ba9e5945 (util/mkimage: Refactor section setup to use a helper)
-> added a helper function to setup PE sections, but it caused regressions
-> in some arches where the natural alignment lead to wrong section sizes.
-> 
-> This patch fixes a few things that were caused the section sizes to be
-> calculated wrongly. These fixes are:
-> 
->  * Only align the virtual memory addresses but not the raw data offsets.
->  * Use aligned sizes for virtual memory sizes but not for raw data sizes.
->  * Always align the sizes to set the virtual memory sizes.
-> 
-> These seems to not cause problems for x64 and aa64 EFI platforms but was
-> a problem for ia64. Because the size of the ".data" and "mods" sections
-> were wrong and didn't have the correct content. Which lead to GRUB not
-> being able to load any built-in module.
-> 
-> Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> ---
->  util/mkimage.c | 21 ++++++++++++---------
->  1 file changed, 12 insertions(+), 9 deletions(-)
-> 
-> diff --git a/util/mkimage.c b/util/mkimage.c
-> index a26cf76f72f..b84311f1ffb 100644
-> --- a/util/mkimage.c
-> +++ b/util/mkimage.c
-> @@ -841,7 +841,7 @@ init_pe_section(const struct grub_install_image_target_desc *image_target,
->  
->    section->raw_data_offset = grub_host_to_target32 (*rda);
->    section->raw_data_size = grub_host_to_target32 (rsz);
-> -  (*rda) = ALIGN_UP (*rda + rsz, GRUB_PE32_FILE_ALIGNMENT);
-> +  (*rda) = *rda + rsz;
->  
->    section->characteristics = grub_host_to_target32 (characteristics);
->  
-> @@ -1309,7 +1309,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
->  	char *pe_img, *pe_sbat, *header;
->  	struct grub_pe32_section_table *section;
->  	size_t n_sections = 4;
-> -	size_t scn_size;
-> +	size_t scn_size, raw_size;
->  	grub_uint32_t vma, raw_data;
->  	size_t pe_size, header_size;
->  	struct grub_pe32_coff_header *c;
-> @@ -1410,7 +1410,8 @@ grub_install_generate_image (const char *dir, const char *prefix,
->  				   GRUB_PE32_SCN_MEM_EXECUTE |
->  				   GRUB_PE32_SCN_MEM_READ);
->  
-> -	scn_size = ALIGN_UP (layout.kernel_size - layout.exec_size, GRUB_PE32_FILE_ALIGNMENT);
-> +	raw_size = layout.kernel_size - layout.exec_size;
-> +	scn_size = ALIGN_UP (raw_size, GRUB_PE32_FILE_ALIGNMENT);
->  	/* ALIGN_UP (sbat_size, GRUB_PE32_FILE_ALIGNMENT) is done earlier. */
->  	PE_OHDR (o32, o64, data_size) = grub_host_to_target32 (scn_size + sbat_size +
->  							       ALIGN_UP (total_module_size,
-> @@ -1418,15 +1419,16 @@ grub_install_generate_image (const char *dir, const char *prefix,
->  
->  	section = init_pe_section (image_target, section, ".data",
->  				   &vma, scn_size, image_target->section_align,
-> -				   &raw_data, scn_size,
-> +				   &raw_data, raw_size,
->  				   GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
->  				   GRUB_PE32_SCN_MEM_READ |
->  				   GRUB_PE32_SCN_MEM_WRITE);
->  
-> -	scn_size = pe_size - layout.reloc_size - sbat_size - raw_data;
-> +	raw_size = pe_size - layout.reloc_size - sbat_size - raw_data;
-> +	scn_size = ALIGN_UP (raw_size, GRUB_PE32_FILE_ALIGNMENT);
->  	section = init_pe_section (image_target, section, "mods",
->  				   &vma, scn_size, image_target->section_align,
-> -				   &raw_data, scn_size,
-> +				   &raw_data, raw_size,
->  				   GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
->  				   GRUB_PE32_SCN_MEM_READ |
->  				   GRUB_PE32_SCN_MEM_WRITE);
-> @@ -1436,21 +1438,22 @@ grub_install_generate_image (const char *dir, const char *prefix,
->  	    pe_sbat = pe_img + raw_data;
->  	    grub_util_load_image (sbat_path, pe_sbat);
->  
-> +	    scn_size = ALIGN_UP (sbat_size, GRUB_PE32_FILE_ALIGNMENT);
->  	    section = init_pe_section (image_target, section, ".sbat",
-> -				       &vma, sbat_size,
-> +				       &vma, scn_size,
->  				       image_target->section_align,
->  				       &raw_data, sbat_size,
->  				       GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
->  				       GRUB_PE32_SCN_MEM_READ);
->  	  }
->  
-> -	scn_size = layout.reloc_size;
-> +	scn_size = ALIGN_UP (layout.reloc_size, GRUB_PE32_FILE_ALIGNMENT);
->  	PE_OHDR (o32, o64, base_relocation_table.rva) = grub_host_to_target32 (vma);
->  	PE_OHDR (o32, o64, base_relocation_table.size) = grub_host_to_target32 (scn_size);
->  	memcpy (pe_img + raw_data, layout.reloc_section, scn_size);
->  	init_pe_section (image_target, section, ".reloc",
->  			 &vma, scn_size, image_target->section_align,
-> -			 &raw_data, scn_size,
-> +			 &raw_data, layout.reloc_size,
->  			 GRUB_PE32_SCN_CNT_INITIALIZED_DATA |
->  			 GRUB_PE32_SCN_MEM_DISCARDABLE |
->  			 GRUB_PE32_SCN_MEM_READ);
-> 
+Quite honestly?  My intention is to continue supporting them until
+there's no viable technical alternative, or until somebody figures out
+how to effectively (and ethically!) collect data indicating that the
+number of affected users is negligible.  Given the complexity of fixing
+affected systems, and Debian's long-standing commitment to incremental
+upgrades, I find myself unable to justify breaking systems in this state
+when it's something I can avoid.  Clean code is a noble enough goal, but
+I rank it lower than maintaining the ability for real systems in the
+wild to upgrade.
 
-I can confirm that this fixes the issue and makes GRUB work again on ia64.
+I certainly expect that the number of affected systems will decrease
+organically over time, though I have little intuition for the absolute
+numbers involved.  The only real (anec)data point I have is that any
+time I release packages that unintentionally break this I get several
+bug reports about it in quick succession, and I generally work on the
+assumption that only a smallish percentage of users are engaged enough
+to file bug reports and so each report probably represents many more
+affected users; but I know this is very fuzzy.
 
-Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+I have on my to-do list an item to add something to the Debian release
+notes about this, since that's a way to reach less-engaged users who
+won't read the GRUB manual or mailing lists.  That will likely help to
+some extent, although I can't say how much.
 
-Adrian
+(That said: for various reasons my available time to contribute to GRUB
+has been pretty low for some years anyway, particularly since it stopped
+being something I did on work time, and Debian would probably be served
+better by a more active maintainer, so I expect to be looking around for
+somebody to gradually replace me over the coming months and years.  So
+maybe it won't be me whom you need to persuade anyway ...)
+
+Cheers,
 
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Colin Watson (he/him)                              [cjwatson@debian.org]
 
