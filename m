@@ -1,57 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lXQHZ-0000VU-4H
-	for mharc-grub-devel@gnu.org; Fri, 16 Apr 2021 11:21:21 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59442)
+	id 1lXQHm-0000ie-1I
+	for mharc-grub-devel@gnu.org; Fri, 16 Apr 2021 11:21:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59466)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fmartine@redhat.com>)
- id 1lXQHY-0000SW-2n
- for grub-devel@gnu.org; Fri, 16 Apr 2021 11:21:20 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:29180)
+ id 1lXQHf-0000fJ-L6
+ for grub-devel@gnu.org; Fri, 16 Apr 2021 11:21:29 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:30184)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fmartine@redhat.com>)
- id 1lXQHU-0003jR-5s
- for grub-devel@gnu.org; Fri, 16 Apr 2021 11:21:18 -0400
+ id 1lXQHd-0003oB-Pl
+ for grub-devel@gnu.org; Fri, 16 Apr 2021 11:21:27 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1618586474;
+ s=mimecast20190719; t=1618586485;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
  bh=pzL1nP1l72yUCf1TS26BAm2gXUq/eFBB0ZDFOf4nASU=;
- b=HPHfkjNew/VPbHZhWrM1YiBzKKCYVZX9kemXy5ML37nUHge8bH8DoogdSqDjiGfXG1M/DK
- DQDhuJGgkk8FcAgbggBrvJSJznxkcethYjroW5YSx3O8jTS5hePHHaEKJUXByrmzEanPur
- hZHsG4Gbkm5x81PBnF6JwFihI9/29H4=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-306-tYinG163M6CisCGhuiw0ow-1; Fri, 16 Apr 2021 11:21:12 -0400
-X-MC-Unique: tYinG163M6CisCGhuiw0ow-1
-Received: by mail-wr1-f71.google.com with SMTP id
- j16-20020adfd2100000b02901022328749eso4590624wrh.4
- for <grub-devel@gnu.org>; Fri, 16 Apr 2021 08:21:12 -0700 (PDT)
+ b=NNqwwAorAu84rWIPZFoc/BPvsI+DPQJQY7XHUEFfjuhOxzzFAS+wvoShtxn2aIeX6FO3We
+ 5bnDAcbWkW9ws14YQ0uPnixeqZFVQ93OaUk2b5Nk9nFLNtYc57v2QMzA7g+0G3SYaRG6HJ
+ oFwbvYiyBMBADuRiOaBo/vfBigNNT0w=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-326-GAR6olUaPDOhCTc9ndAeqg-1; Fri, 16 Apr 2021 11:21:23 -0400
+X-MC-Unique: GAR6olUaPDOhCTc9ndAeqg-1
+Received: by mail-wm1-f70.google.com with SMTP id
+ 26-20020a05600c021ab029012e366eff83so1094543wmi.4
+ for <grub-devel@gnu.org>; Fri, 16 Apr 2021 08:21:23 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:subject:to:references:cc:from:message-id:date
  :user-agent:mime-version:in-reply-to:content-language
  :content-transfer-encoding;
  bh=pzL1nP1l72yUCf1TS26BAm2gXUq/eFBB0ZDFOf4nASU=;
- b=ifEhKsBMgCJYIA0cYkrY09uhiAugtIp13lUcYOK4YGKrQzE1RHBk+/VYSU5pbeyHSr
- dF5OGv4suBDksdm95fm30x5PBUwt7TnoSvsDTZKwfQYoTEDWRDKBxYBD/w74NbVsMt7t
- l5qDP3pLbPxrUG5oSq9/+jqWkPabtEMPS1nrnN1Qd5nFfIo5SEncZLBfdRzNqXAzHnFo
- qCHuJSV5l/2swszJQFlkDxdAM0G6Zkk93mdupU/IlpuWosnjZ+0rx8El0iX2qjNFlCAs
- n8GRP3XCaPx2e+lThQC+Ar5q/bN4ZC72+Cgz/FzK/9ntMGXShFizJWV/1swtjVYcW5Ry
- ZIuQ==
-X-Gm-Message-State: AOAM533nnF6De9rnMTb1jIOCj1AIKe4SyvMZKbs3WTmtuZhsAebEwvHB
- 1rZv+LrUkenOWYoIsUKU0GiF1iS4Dw7L0D2f2YbiblPIgRl9GmuO13WYw0vrDZKjfFvE6/+rGQI
- Yq/pFNpzBSwU=
-X-Received: by 2002:a5d:424f:: with SMTP id s15mr9840773wrr.356.1618586471445; 
- Fri, 16 Apr 2021 08:21:11 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJzsRh9pWSB+41tI8mOdDsJY9MAbynwxD+8m9unrc1Kx6Cfr29XYHq6XlRawEcFta5PvkOJCzA==
-X-Received: by 2002:a5d:424f:: with SMTP id s15mr9840752wrr.356.1618586471259; 
- Fri, 16 Apr 2021 08:21:11 -0700 (PDT)
+ b=fayHDeTmCG2M5UAdduuMSrqDu1rNbyrZ7odR8Sld1XexDop/+fcnzRzITPSIrM3LrW
+ 6/kImgTGidjSG4XzZj2WrvIHo+/8BnGNA+8+cqMAUhtzosaSY39KUfwl+U02d3dzj5FT
+ TpC17vhe/XijC4mvBFzsVnMhIIukPYfnviFwyp3SOxY3Wd/Mp+t/VgkzQEf+CKOgHmtt
+ ejn8x6rQkmpcL2TPdRKIKGzguLLFoXbfb/u5BaFXUbKVCTCm02c0Y8CdZjkxufVTVGnq
+ ljk503p9HaahPSK3hFjfoZRGlXAD30tPP9O5rsKMnulVyBlAQIyulDjYsVVQ5AY8ZFlp
+ qqPA==
+X-Gm-Message-State: AOAM531MAY2LV1lg6Ts2EBbOJ+XTRMZnOQAhi2VKHCfH9JKFZ1s7uJ4n
+ BXfWd9Qa8InD6pvC8GPoQK6oh/LXWLeHyrUsv3S1YiqxeKA3bAwoUzaT+ojx2JbxIkwRsvL32is
+ TNyL4Lx11dCw=
+X-Received: by 2002:a5d:6182:: with SMTP id j2mr9607957wru.317.1618586482286; 
+ Fri, 16 Apr 2021 08:21:22 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJygZJeIsbrtCcHWi4xd8Qv81L7zjyMXh3rvvuTEzu3i35S13Mp4O2LZR0wEUGIHvYnppjTi2Q==
+X-Received: by 2002:a5d:6182:: with SMTP id j2mr9607945wru.317.1618586482138; 
+ Fri, 16 Apr 2021 08:21:22 -0700 (PDT)
 Received: from [192.168.1.101] ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id o12sm2876438wmq.21.2021.04.16.08.21.09
+ by smtp.gmail.com with ESMTPSA id l9sm10810926wrz.7.2021.04.16.08.21.21
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 16 Apr 2021 08:21:10 -0700 (PDT)
+ Fri, 16 Apr 2021 08:21:21 -0700 (PDT)
 Subject: Re: GRUB error: unknown filesystem on ia64
 To: The development of GNU GRUB <grub-devel@gnu.org>,
  John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
@@ -67,8 +67,8 @@ References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
  <b9ea9533-f51b-3be3-5032-1da9d232a103@physik.fu-berlin.de>
 Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>
 From: Javier Martinez Canillas <fmartine@redhat.com>
-Message-ID: <8affe4f2-5e8d-1bd5-35e2-6ef108086009@redhat.com>
-Date: Fri, 16 Apr 2021 17:21:09 +0200
+Message-ID: <1105e718-55bd-e276-e531-fa55a07c262d@redhat.com>
+Date: Fri, 16 Apr 2021 17:21:19 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
  Thunderbird/78.8.1
 MIME-Version: 1.0
@@ -102,7 +102,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Apr 2021 15:21:20 -0000
+X-List-Received-Date: Fri, 16 Apr 2021 15:21:29 -0000
 
 Hello Adrian,
 
