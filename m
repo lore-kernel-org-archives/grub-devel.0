@@ -1,67 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lYVuP-0007dL-Fo
-	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2021 11:33:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55226)
+	id 1lYXIn-0002Qr-W4
+	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2021 13:03:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47182)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lYVuN-0007cJ-NZ
- for grub-devel@gnu.org; Mon, 19 Apr 2021 11:33:55 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:58697)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lYVuL-0001Fe-9N
- for grub-devel@gnu.org; Mon, 19 Apr 2021 11:33:55 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lYVtx-001y6N-FZ; Mon, 19 Apr 2021 17:33:29 +0200
-Received: from dynamic-089-014-162-060.89.14.pool.telefonica.de
- ([89.14.162.60] helo=[192.168.1.10])
- by inpost2.zedat.fu-berlin.de (Exim 4.94) with esmtpsa (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1lYVtx-000NRr-3V; Mon, 19 Apr 2021 17:33:29 +0200
-Subject: Re: GRUB error: unknown filesystem on ia64
-To: Javier Martinez Canillas <fmartine@redhat.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>
-References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
- <20210326180133.z5qjvtwt7loxvuqt@tomti.i.net-space.pl>
- <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
- <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
- <c13ee7b5-3c32-67de-593a-219bd5653fb9@physik.fu-berlin.de>
- <d4801d36-7f5e-add9-152d-dcc2b4612860@redhat.com>
- <e504dcd3-ea25-41a2-a859-8b5608bc9ad2@physik.fu-berlin.de>
- <5b041746-09e9-0557-9f2a-ac3b37837728@physik.fu-berlin.de>
- <CABxcv=ne-wPeJXsJsAiWO0ZgYNF69XZ+e0qTPFRiPQuoGqWogQ@mail.gmail.com>
- <b9ea9533-f51b-3be3-5032-1da9d232a103@physik.fu-berlin.de>
- <8affe4f2-5e8d-1bd5-35e2-6ef108086009@redhat.com>
- <d34f511e-1108-8047-c73c-cb231c158b04@physik.fu-berlin.de>
- <2b2d1558-ad3b-afe8-3e96-c150533ae59f@physik.fu-berlin.de>
- <35141d37-a745-eaae-5c1d-d23ed2d3ae09@redhat.com>
- <5cea909a-5ea9-1910-2ef1-86472195feb5@physik.fu-berlin.de>
- <fd09266b-2c37-9992-99f2-14c3d58e31ca@redhat.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <6d125e48-ce0e-f6cb-7024-66ef942077ed@physik.fu-berlin.de>
-Date: Mon, 19 Apr 2021 17:33:28 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.9.1
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lYXIk-0002Oh-Kp
+ for grub-devel@gnu.org; Mon, 19 Apr 2021 13:03:11 -0400
+Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b]:38571)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lYXIe-0003oI-A4
+ for grub-devel@gnu.org; Mon, 19 Apr 2021 13:03:10 -0400
+Received: by mail-pj1-x102b.google.com with SMTP id
+ k23-20020a17090a5917b02901043e35ad4aso20742778pji.3
+ for <grub-devel@gnu.org>; Mon, 19 Apr 2021 10:03:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=lRg0GtUsyC5y81P3kPF7gcjz2/mT8FKktG55QfKdh+0=;
+ b=NwCHfV/67zA8LLgMG8SKqT1cDXYvAxlMEPlBIMO4zvxioIcJeW5jx8KwmN7J86UKrV
+ r0SL1DVDhC8oHFpGw8eXwJ2mCVXubHgq09thkTRaK5FqBzO+f1bxW3+oTaa970jCwMtL
+ APe+Urn8F1B6XYMhBZLff269IzNQvZQrqLvEA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=lRg0GtUsyC5y81P3kPF7gcjz2/mT8FKktG55QfKdh+0=;
+ b=DcCtSwYnwLx0wIe1M22QkOqfSk5SCd3yFIm8yuDbrkTVg/X3M0pZJa99c1vnrcTSEx
+ +pzdr1bTUB0G9TdZzlwx/WAeqNTugVWSTmN9itQP5c/42r/COFtV22iUKTlx9nHxMWmd
+ 0VqErU5dBT/VkBruxbhYlMh5l+OcE+/yyt63y1av0yok7Fnz4uKwXL5b4rQ+3k96BQOk
+ 9lKlmoBg8QgPFoVtA0BGCdrtD9NX1nOWwppN12sHPmkd1N5j0AUS1/NZjYH7iws9peFW
+ S0FLMXBZALGzyIsmi3bnRtqsURGm60oId1lMmCy+ofLOx3UrEtw+bqJbMFTQXSe2cLof
+ 7E/g==
+X-Gm-Message-State: AOAM533ECdcsvyArT4hd5RzfnxSM7KkDG3yXsXoH87d0vCM3iHYO44Jz
+ 3Tkem1sjZ5sa6pjVOBn04f5Y4Ck03Ejiug==
+X-Google-Smtp-Source: ABdhPJzrk6M/8txLQRYCWd8HNo1vvRp3Db4CJymKjFAblQ13sOkMsjKNksI+tcfCjs6wdaQRk+E3tw==
+X-Received: by 2002:a17:90a:e2d7:: with SMTP id
+ fr23mr51796pjb.29.1618851781145; 
+ Mon, 19 Apr 2021 10:03:01 -0700 (PDT)
+Received: from localhost
+ (2001-44b8-111e-5c00-72e1-b42d-8acd-3b87.static.ipv6.internode.on.net.
+ [2001:44b8:111e:5c00:72e1:b42d:8acd:3b87])
+ by smtp.gmail.com with ESMTPSA id u7sm53599pjx.8.2021.04.19.10.03.00
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 19 Apr 2021 10:03:00 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
+To: grub-devel@gnu.org
+Cc: ruscur@russell.cc,
+	Daniel Axtens <dja@axtens.net>
+Subject: [PATCH 0/3] ieee1275: find and claim more memory
+Date: Tue, 20 Apr 2021 03:02:53 +1000
+Message-Id: <20210419170256.3434868-1-dja@axtens.net>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-In-Reply-To: <fd09266b-2c37-9992-99f2-14c3d58e31ca@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 89.14.162.60
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x102b.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -74,29 +73,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Apr 2021 15:33:55 -0000
+X-List-Received-Date: Mon, 19 Apr 2021 17:03:12 -0000
 
-Hi Javier1
+I've posted a couple of RFC patches that attempted to claim some more
+memory on ieee1275 platforms, which is necessary for the verifiers to
+do their work. The RFCs were a bit unsatisfactory and also it turns
+out they broke in some corner cases.
 
-On 4/16/21 11:32 PM, Javier Martinez Canillas wrote:
->> I can confirm that this fixes the issue and makes GRUB work again on ia64.
->>
->> Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
->>
-> 
-> Great, thanks a lot for the quick testing!
+This, I believe, is a proper, upstream-worthy solution for getting
+more memory on ieee1275 platforms and powerpc-ieee1275 in
+particular. It is also, sadly, an set of quite complex solutions, as
+the commit messages for patches 2 and 3 show! It seems this is the
+cost of broad platform support and backwards compatibility.
 
-Could you send the patch to the mailing list separately with git send-email
-or so that it doesn't get overlooked in the longer discussion we had?
+There's no reason for this to go into 2.06.
 
-I want to make sure Daniel picks up the fix for the 2.06 release.
+Kind regards,
+Daniel
 
-Thanks,
-Adrian
+Daniel Axtens (3):
+  ieee1275: drop HEAP_MAX_ADDR, HEAP_MIN_SIZE
+  ieee1275: claim more memory
+  ieee1275: request memory with ibm,client-architecture-support
+
+ docs/grub-dev.texi               |   6 +-
+ grub-core/kern/ieee1275/cmain.c  |   5 +-
+ grub-core/kern/ieee1275/init.c   | 238 ++++++++++++++++++++++++++-----
+ include/grub/ieee1275/ieee1275.h |   6 +
+ 4 files changed, 219 insertions(+), 36 deletions(-)
 
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+2.27.0
+
 
