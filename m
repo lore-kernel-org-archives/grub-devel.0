@@ -1,79 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lYVe7-00072k-4U
-	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2021 11:17:09 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50012)
+	id 1lYVuP-0007dL-Fo
+	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2021 11:33:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55226)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lYVe4-000715-U4
- for grub-devel@gnu.org; Mon, 19 Apr 2021 11:17:04 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:58209)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lYVuN-0007cJ-NZ
+ for grub-devel@gnu.org; Mon, 19 Apr 2021 11:33:55 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:58697)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lYVdz-0001rk-WB
- for grub-devel@gnu.org; Mon, 19 Apr 2021 11:17:04 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1618845417;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=ZRSZtoFtL25mXBp3I11iovudlJY6rX+r83BSQIxz/pY=;
- b=W131b+AxCJ980EVzVzEU+eiEC4ET4+B01bbHbWbaBA1zdHvabpe9TB8d+/Ys7bje/O2hXq
- PfhpJyHVVFo2Y9uv/kgTByNfPyFigBIaStJzYb3z+ZOFF5McKWO3fizFIbcMChALOfF/P+
- fuR8+l9Z0mGZL7Xc+KvXB27R4oKALDU=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-1-izFCS2ANOzS0hB7pOOfRWw-1; Mon, 19 Apr 2021 11:16:56 -0400
-X-MC-Unique: izFCS2ANOzS0hB7pOOfRWw-1
-Received: by mail-wm1-f72.google.com with SMTP id
- x20-20020a7bc2140000b029012bb4d2b5d6so4618316wmi.1
- for <grub-devel@gnu.org>; Mon, 19 Apr 2021 08:16:55 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=ZRSZtoFtL25mXBp3I11iovudlJY6rX+r83BSQIxz/pY=;
- b=LQ4ioWwLWcH28e9ZtoXQYSZCJ46b/mGujaue69F6y2AXrFySZow7kwnrnpy/WBbr7B
- l4a1Q2uqBAxejRIX//8Yygoex+lvrr2td8EBck9mLoFJgOV1930hguBkrTDpotO3Qj2V
- T86pt+01Q4jnJ4vDGH9TkxcDyNpRCbhcJ2kFBiZYJSxB4+f+tMgwp+0iqRAMYARj62WZ
- Z/CkyE59dSomzYvUZiqyGZksi4GHSc80BUGsp5P0Nx5bJ48R7R4eAyFZKj+mliBWdP2x
- 7Z8lnK3+lYlc2973dL5A2ZeI4gB+7u4O37UB1ldH0mSV1dSFGCEqNF5heataYllMoHVB
- ynsA==
-X-Gm-Message-State: AOAM533jgamI3prUyBlQb7enLfrkAd/emP6KhchBJMAzFsavxFAypPoB
- MtC/Xsgsf6QDHUZy5st91Yz1bW1R42u43Sze70XgxgzIdcJnvRd8Ry4gdpnZON0TG8wOEm55kyB
- uLJd6XH3Y8euY3DXt93O8PSQ6FtBKzH2JtrYjN+IWyKULbm5ERb+3vas8gC4wZw==
-X-Received: by 2002:adf:a40f:: with SMTP id d15mr14781268wra.375.1618845414608; 
- Mon, 19 Apr 2021 08:16:54 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJxFq4dLpF3Uzjd6ldU3EzMtfmOIhowbhyl9zldXbjhWsYQ/+12V/XxlWqxqXNppHW0pS/Fhnw==
-X-Received: by 2002:adf:a40f:: with SMTP id d15mr14781242wra.375.1618845414391; 
- Mon, 19 Apr 2021 08:16:54 -0700 (PDT)
-Received: from minerva.redhat.com ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id c15sm13290605wrr.3.2021.04.19.08.16.53
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 19 Apr 2021 08:16:53 -0700 (PDT)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Javier Martinez Canillas <javierm@redhat.com>,
- Eric Sandeen <esandeen@redhat.com>, Carlos Maiolino <cmaiolino@redhat.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH] xfs: Print a warning if the filesystem needs to be repaired
-Date: Mon, 19 Apr 2021 17:16:50 +0200
-Message-Id: <20210419151650.207380-1-javierm@redhat.com>
-X-Mailer: git-send-email 2.31.1
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lYVuL-0001Fe-9N
+ for grub-devel@gnu.org; Mon, 19 Apr 2021 11:33:55 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lYVtx-001y6N-FZ; Mon, 19 Apr 2021 17:33:29 +0200
+Received: from dynamic-089-014-162-060.89.14.pool.telefonica.de
+ ([89.14.162.60] helo=[192.168.1.10])
+ by inpost2.zedat.fu-berlin.de (Exim 4.94) with esmtpsa (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1lYVtx-000NRr-3V; Mon, 19 Apr 2021 17:33:29 +0200
+Subject: Re: GRUB error: unknown filesystem on ia64
+To: Javier Martinez Canillas <fmartine@redhat.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>
+References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
+ <20210326180133.z5qjvtwt7loxvuqt@tomti.i.net-space.pl>
+ <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
+ <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
+ <c13ee7b5-3c32-67de-593a-219bd5653fb9@physik.fu-berlin.de>
+ <d4801d36-7f5e-add9-152d-dcc2b4612860@redhat.com>
+ <e504dcd3-ea25-41a2-a859-8b5608bc9ad2@physik.fu-berlin.de>
+ <5b041746-09e9-0557-9f2a-ac3b37837728@physik.fu-berlin.de>
+ <CABxcv=ne-wPeJXsJsAiWO0ZgYNF69XZ+e0qTPFRiPQuoGqWogQ@mail.gmail.com>
+ <b9ea9533-f51b-3be3-5032-1da9d232a103@physik.fu-berlin.de>
+ <8affe4f2-5e8d-1bd5-35e2-6ef108086009@redhat.com>
+ <d34f511e-1108-8047-c73c-cb231c158b04@physik.fu-berlin.de>
+ <2b2d1558-ad3b-afe8-3e96-c150533ae59f@physik.fu-berlin.de>
+ <35141d37-a745-eaae-5c1d-d23ed2d3ae09@redhat.com>
+ <5cea909a-5ea9-1910-2ef1-86472195feb5@physik.fu-berlin.de>
+ <fd09266b-2c37-9992-99f2-14c3d58e31ca@redhat.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <6d125e48-ce0e-f6cb-7024-66ef942077ed@physik.fu-berlin.de>
+Date: Mon, 19 Apr 2021 17:33:28 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.9.1
 MIME-Version: 1.0
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+In-Reply-To: <fd09266b-2c37-9992-99f2-14c3d58e31ca@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 89.14.162.60
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -87,75 +74,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Apr 2021 15:17:05 -0000
+X-List-Received-Date: Mon, 19 Apr 2021 15:33:55 -0000
 
-XFS now has an incompat feature flag to indicate that the filesystem needs
-to be repaired. The Linux kernel refuses to mount a filesystem that has it
-set and only the xfs_repair tool is able to clear that flag.
+Hi Javier1
 
-One option is to make the GRUB behaviour consistent with the Linux kernel,
-and don't allow to mount a XFS filesystem that needs to be repaired. But
-that will prevent to even boot to a rescue environment for the OS in order
-to repair the filesystem.
+On 4/16/21 11:32 PM, Javier Martinez Canillas wrote:
+>> I can confirm that this fixes the issue and makes GRUB work again on ia64.
+>>
+>> Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+>>
+> 
+> Great, thanks a lot for the quick testing!
 
-To prevent this situation, let's GRUB attempt to mount the filesystem even
-when needs to be repaired. Since after all, it currently attempts to mount
-even if is in an inconsistent state without trying to replay the jornal.
+Could you send the patch to the mailing list separately with git send-email
+or so that it doesn't get overlooked in the longer discussion we had?
 
-For this reason, make it a best effort but print an error message when the
-filesystem is mounted if needs to be repaired. That way, if booting fails
-later due the inconsistencies when traversing the filesystem, the user can
-understand why that and take any needed action.
+I want to make sure Daniel picks up the fix for the 2.06 release.
 
-Suggested-by: Eric Sandeen <esandeen@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
----
+Thanks,
+Adrian
 
- grub-core/fs/xfs.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-index 43023e03fb3..22e7e61d574 100644
---- a/grub-core/fs/xfs.c
-+++ b/grub-core/fs/xfs.c
-@@ -79,6 +79,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
- #define XFS_SB_FEAT_INCOMPAT_FTYPE      (1 << 0)        /* filetype in dirent */
- #define XFS_SB_FEAT_INCOMPAT_SPINODES   (1 << 1)        /* sparse inode chunks */
- #define XFS_SB_FEAT_INCOMPAT_META_UUID  (1 << 2)        /* metadata UUID */
-+#define XFS_SB_FEAT_INCOMPAT_NEEDSREPAIR (1 << 4)        /* needs xfs_repair */
- 
- /*
-  * Directory entries with ftype are explicitly handled by GRUB code.
-@@ -300,6 +301,16 @@ static int grub_xfs_sb_valid(struct grub_xfs_data *data)
-   return 0;
- }
- 
-+static int
-+grub_xfs_sb_needsrepair(struct grub_xfs_data *data)
-+{
-+  return ((data->sblock.version &
-+           grub_cpu_to_be16_compile_time(XFS_SB_VERSION_NUMBITS)) ==
-+          grub_cpu_to_be16_compile_time(XFS_SB_VERSION_5) &&
-+          data->sblock.sb_features_incompat &
-+          grub_cpu_to_be32_compile_time(XFS_SB_FEAT_INCOMPAT_NEEDSREPAIR));
-+}
-+
- /* Filetype information as used in inodes.  */
- #define FILETYPE_INO_MASK	0170000
- #define FILETYPE_INO_REG	0100000
-@@ -915,6 +926,11 @@ grub_xfs_mount (grub_disk_t disk)
-   if (!grub_xfs_sb_valid(data))
-     goto fail;
- 
-+  if (grub_xfs_sb_needsrepair(data))
-+    {
-+      grub_printf (N_("Filesystem needs repair. Please run a XFS repair tool"));
-+    }
-+
-   if (grub_add (grub_xfs_inode_size (data),
-       sizeof (struct grub_xfs_data) - sizeof (struct grub_xfs_inode) + 1, &sz))
-     goto fail;
 -- 
-2.31.1
-
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
