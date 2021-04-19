@@ -1,59 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lYXIn-0002Qr-W4
-	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2021 13:03:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47182)
+	id 1lYXIp-0002Sf-4S
+	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2021 13:03:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47204)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lYXIk-0002Oh-Kp
- for grub-devel@gnu.org; Mon, 19 Apr 2021 13:03:11 -0400
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b]:38571)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lYXIm-0002Ot-Cw
+ for grub-devel@gnu.org; Mon, 19 Apr 2021 13:03:12 -0400
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633]:36625)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lYXIe-0003oI-A4
- for grub-devel@gnu.org; Mon, 19 Apr 2021 13:03:10 -0400
-Received: by mail-pj1-x102b.google.com with SMTP id
- k23-20020a17090a5917b02901043e35ad4aso20742778pji.3
- for <grub-devel@gnu.org>; Mon, 19 Apr 2021 10:03:02 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lYXIk-0003pn-7X
+ for grub-devel@gnu.org; Mon, 19 Apr 2021 13:03:12 -0400
+Received: by mail-pl1-x633.google.com with SMTP id g16so1218233plq.3
+ for <grub-devel@gnu.org>; Mon, 19 Apr 2021 10:03:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=lRg0GtUsyC5y81P3kPF7gcjz2/mT8FKktG55QfKdh+0=;
- b=NwCHfV/67zA8LLgMG8SKqT1cDXYvAxlMEPlBIMO4zvxioIcJeW5jx8KwmN7J86UKrV
- r0SL1DVDhC8oHFpGw8eXwJ2mCVXubHgq09thkTRaK5FqBzO+f1bxW3+oTaa970jCwMtL
- APe+Urn8F1B6XYMhBZLff269IzNQvZQrqLvEA=
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=6fMVPZsDmverrCsMWxmKJVensNfICwNhcZjpG6bueIk=;
+ b=ZFjrvYkYh7RQWeyrUScEcAA/cgBE+27xqoAEGw7dUpK4Pp8m7Y/shkaqPJhGq1AfcU
+ be1IkwNBgoq5AlHyMRHqOsKBLcxDBXlMfAW4lR0cxccn+KK/fE2GAKhg1P7x8fnnil3n
+ cMf+hjb+n8O5J7q+83DesYFB5l4oosmnJy+IY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=lRg0GtUsyC5y81P3kPF7gcjz2/mT8FKktG55QfKdh+0=;
- b=DcCtSwYnwLx0wIe1M22QkOqfSk5SCd3yFIm8yuDbrkTVg/X3M0pZJa99c1vnrcTSEx
- +pzdr1bTUB0G9TdZzlwx/WAeqNTugVWSTmN9itQP5c/42r/COFtV22iUKTlx9nHxMWmd
- 0VqErU5dBT/VkBruxbhYlMh5l+OcE+/yyt63y1av0yok7Fnz4uKwXL5b4rQ+3k96BQOk
- 9lKlmoBg8QgPFoVtA0BGCdrtD9NX1nOWwppN12sHPmkd1N5j0AUS1/NZjYH7iws9peFW
- S0FLMXBZALGzyIsmi3bnRtqsURGm60oId1lMmCy+ofLOx3UrEtw+bqJbMFTQXSe2cLof
- 7E/g==
-X-Gm-Message-State: AOAM533ECdcsvyArT4hd5RzfnxSM7KkDG3yXsXoH87d0vCM3iHYO44Jz
- 3Tkem1sjZ5sa6pjVOBn04f5Y4Ck03Ejiug==
-X-Google-Smtp-Source: ABdhPJzrk6M/8txLQRYCWd8HNo1vvRp3Db4CJymKjFAblQ13sOkMsjKNksI+tcfCjs6wdaQRk+E3tw==
-X-Received: by 2002:a17:90a:e2d7:: with SMTP id
- fr23mr51796pjb.29.1618851781145; 
- Mon, 19 Apr 2021 10:03:01 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=6fMVPZsDmverrCsMWxmKJVensNfICwNhcZjpG6bueIk=;
+ b=b3xsoOn+EJpwMOTBDyBV0cBHC5nJIpoz2/Glm6AR3KbpkTuU+MZW3huI4zQv3+C7LN
+ IM5nac+CoPtMGg+ZHWBfgP/KrSlt+b4xXPph7IxtPuZumwqitSuL0/5rh8vTuptor2Cy
+ ulgGtiSWtG66wf02VpPIp5AkzAWrvgmW9kB03pnYQgOa/QV4r0hwYflc39f/hLM+YgS9
+ mCXKyK79Q95pUor0jmhCrtMJabCZny06CxLKJC3q3x4XhAzwIsH94kEQibggirfZvMAM
+ T3ovn34Pc7tT2NzXNL0lhN+oznZMJU4pOaGnQFjaQbb/EGePLL3/0X3jpH5v7jYhCrep
+ cJlw==
+X-Gm-Message-State: AOAM533xjCtDs52L22vTnwkPHTpHOuOQgB9ZEQ5BZ/LxiyHoja3AuZKZ
+ oGLRqJ8rQhUrGc6aVMB5s4Ww1BXuIEemjA==
+X-Google-Smtp-Source: ABdhPJy6HBUgqYDsHPUrswxqc9wv0KEpMASftxE/Gir0l5BRgpz9Jt/4oTWZD673IJHJ1rR+6oyGiQ==
+X-Received: by 2002:a17:902:760b:b029:e9:8bda:ae44 with SMTP id
+ k11-20020a170902760bb02900e98bdaae44mr24351077pll.26.1618851785234; 
+ Mon, 19 Apr 2021 10:03:05 -0700 (PDT)
 Received: from localhost
  (2001-44b8-111e-5c00-72e1-b42d-8acd-3b87.static.ipv6.internode.on.net.
  [2001:44b8:111e:5c00:72e1:b42d:8acd:3b87])
- by smtp.gmail.com with ESMTPSA id u7sm53599pjx.8.2021.04.19.10.03.00
+ by smtp.gmail.com with ESMTPSA id u16sm5002673pfi.158.2021.04.19.10.03.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 19 Apr 2021 10:03:00 -0700 (PDT)
+ Mon, 19 Apr 2021 10:03:04 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: ruscur@russell.cc,
 	Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 0/3] ieee1275: find and claim more memory
-Date: Tue, 20 Apr 2021 03:02:53 +1000
-Message-Id: <20210419170256.3434868-1-dja@axtens.net>
+Subject: [PATCH 1/3] ieee1275: drop HEAP_MAX_ADDR, HEAP_MIN_SIZE
+Date: Tue, 20 Apr 2021 03:02:54 +1000
+Message-Id: <20210419170256.3434868-2-dja@axtens.net>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <20210419170256.3434868-1-dja@axtens.net>
+References: <20210419170256.3434868-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
- envelope-from=dja@axtens.net; helo=mail-pj1-x102b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x633.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -75,33 +76,76 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 19 Apr 2021 17:03:12 -0000
 
-I've posted a couple of RFC patches that attempted to claim some more
-memory on ieee1275 platforms, which is necessary for the verifiers to
-do their work. The RFCs were a bit unsatisfactory and also it turns
-out they broke in some corner cases.
+HEAP_MAX_ADDR is confusing. Currently it is set to 32MB, except
+on ieee1275 on x86, where it is 64MB.
 
-This, I believe, is a proper, upstream-worthy solution for getting
-more memory on ieee1275 platforms and powerpc-ieee1275 in
-particular. It is also, sadly, an set of quite complex solutions, as
-the commit messages for patches 2 and 3 show! It seems this is the
-cost of broad platform support and backwards compatibility.
+There is a comment which purports to explain it:
 
-There's no reason for this to go into 2.06.
+/* If possible, we will avoid claiming heap above this address, because it
+   seems to cause relocation problems with OSes that link at 4 MiB */
 
-Kind regards,
-Daniel
+This doesn't make a lot of sense when the constants are well above 4MB
+already. It was not always this way. Prior to
+commit 7b5d0fe4440c ("Increase heap limit") in 2010, HEAP_MAX_SIZE and
+HEAP_MAX_ADDR were indeed 4MB. However, when the constants were increased
+the comment was left unchanged.
 
-Daniel Axtens (3):
-  ieee1275: drop HEAP_MAX_ADDR, HEAP_MIN_SIZE
-  ieee1275: claim more memory
-  ieee1275: request memory with ibm,client-architecture-support
+It's been over a decade. It doesn't seem like we have problems with
+claims over 4MB on powerpc or x86 ieee1275. (sparc does things completely
+differently and never used the constant.)
 
- docs/grub-dev.texi               |   6 +-
- grub-core/kern/ieee1275/cmain.c  |   5 +-
- grub-core/kern/ieee1275/init.c   | 238 ++++++++++++++++++++++++++-----
- include/grub/ieee1275/ieee1275.h |   6 +
- 4 files changed, 219 insertions(+), 36 deletions(-)
+Drop the constant and the check.
 
+The only use of HEAP_MIN_SIZE was to potentially override the
+HEAP_MAX_ADDR check. It is now unused. Remove it.
+
+Signed-off-by: Daniel Axtens <dja@axtens.net>
+---
+ grub-core/kern/ieee1275/init.c | 17 -----------------
+ 1 file changed, 17 deletions(-)
+
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index d483e35eed2b..c5d091689f29 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -45,9 +45,6 @@
+ #include <grub/machine/kernel.h>
+ #endif
+ 
+-/* The minimal heap size we can live with. */
+-#define HEAP_MIN_SIZE		(unsigned long) (2 * 1024 * 1024)
+-
+ /* The maximum heap size we're going to claim */
+ #ifdef __i386__
+ #define HEAP_MAX_SIZE		(unsigned long) (64 * 1024 * 1024)
+@@ -55,14 +52,6 @@
+ #define HEAP_MAX_SIZE		(unsigned long) (32 * 1024 * 1024)
+ #endif
+ 
+-/* If possible, we will avoid claiming heap above this address, because it
+-   seems to cause relocation problems with OSes that link at 4 MiB */
+-#ifdef __i386__
+-#define HEAP_MAX_ADDR		(unsigned long) (64 * 1024 * 1024)
+-#else
+-#define HEAP_MAX_ADDR		(unsigned long) (32 * 1024 * 1024)
+-#endif
+-
+ extern char _start[];
+ extern char _end[];
+ 
+@@ -183,12 +172,6 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+   if (*total + len > HEAP_MAX_SIZE)
+     len = HEAP_MAX_SIZE - *total;
+ 
+-  /* Avoid claiming anything above HEAP_MAX_ADDR, if possible. */
+-  if ((addr < HEAP_MAX_ADDR) &&				/* if it's too late, don't bother */
+-      (addr + len > HEAP_MAX_ADDR) &&				/* if it wasn't available anyway, don't bother */
+-      (*total + (HEAP_MAX_ADDR - addr) > HEAP_MIN_SIZE))	/* only limit ourselves when we can afford to */
+-     len = HEAP_MAX_ADDR - addr;
+-
+   /* In theory, firmware should already prevent this from happening by not
+      listing our own image in /memory/available.  The check below is intended
+      as a safeguard in case that doesn't happen.  However, it doesn't protect
 -- 
 2.27.0
 
