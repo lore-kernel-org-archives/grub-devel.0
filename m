@@ -1,55 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lYwW3-0002Wl-MM
-	for mharc-grub-devel@gnu.org; Tue, 20 Apr 2021 15:58:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56712)
+	id 1lYx4F-0002TS-09
+	for mharc-grub-devel@gnu.org; Tue, 20 Apr 2021 16:33:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36048)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
- id 1lYwW1-0002WG-U9
- for grub-devel@gnu.org; Tue, 20 Apr 2021 15:58:33 -0400
-Received: from mail.archlinux.org ([95.216.189.61]:56234)
+ id 1lYx49-0002TJ-52
+ for grub-devel@gnu.org; Tue, 20 Apr 2021 16:33:50 -0400
+Received: from mail.archlinux.org ([95.216.189.61]:59936)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
- id 1lYwVv-0007DM-MG
- for grub-devel@gnu.org; Tue, 20 Apr 2021 15:58:33 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Didier Spaier <didier@slint.fr>
+ id 1lYx45-0003PJ-0q
+ for grub-devel@gnu.org; Tue, 20 Apr 2021 16:33:48 -0400
+To: grub-devel@gnu.org
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=archlinux.org;
- s=dkim-rsa; t=1618948703;
+ s=dkim-rsa; t=1618950822;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=QfU/ca317/lZbBCQqp4UlwuGhmvPIdJLVMvvnG/9II0=;
- b=gL0bPs/njEI/C65izklVaNSgI3zT23p+VfIL2JFT0voU/5+zaTNX+QNUSv1I1oFeFI51y1
- GROTG1XEmnHjylktHhU2c/Pltdi6q91Kizh2ahs7/zIefkyH4zgGKqxllrBmiy3ofyNshy
- wv8yi56PjaT6s8xOPHHt3ia5B1j/K08GPZj0W+qEbPnmBo4POLEM6MUBhYw3V3kuyq7BTX
- JLVDSx1i4UZdV7Xy/dZq8RSF0ydeNgJ85ApcHaOhJOkQTJZ6X+WVmGiz60egPKY1jzC/I9
- cPFSK/oNhxkEogjYuyrYsb0hal3zqQGIvOzPIqeqwBXAmdK09O/tmhr7ys7eysHDPqspV/
- cqIg6oriCf4HmffuIgkE1w1efRQ3jf+ZPtX8Gt4rhyqLJm+TrasCzg6CmlfmmsPwzXNPdF
- Nd21TzyIkixRUWsoWLmlnKoEyoihI/ntgr0FZzLcNY7OnQOuryQ4ptKpGtLTI6zPXBZBUw
- G7qLPFeIMCSsQIPpfiIHoimoDeKkWxIm+lOJuChTghUu81GxwDouoGMOyEc2M0deqNjWeG
- kVW9P9HJHGZUYx1ywo4I+xo3n47ECIACm6e7hVJvQDDpblnkELYcvtFfh9hBF1xDtQ8Zp1
- +1PXH4PGoLGhzhDLSENqA+OzZZfH8ESWWMJgnXamKHTszk9r+7nRU=
+ bh=8sGhXMUcWbPkCsbLJAeOS8cGhD+iAteaOaYOcPpNm00=;
+ b=iM+Oey+Qmx89zmKcy9dIqAOLfFjzbncAUODhZck6fWldk444fszbI48edu/1osXGNVmb3r
+ QKkCchvUgHgE8jnrRZHC7RWqnyPXz9GjA2pGHmSLrHK3pwtuCsneLg80Pu3tbJoUbvjoSG
+ 2G5sJg62L0zhVt1yOYVT5BljGzNjigPUGXAWyNjJ6FtOjUrKRMDCGrGKfuWB/OIadTS8K4
+ yYDLtsPqq6zZjM9BhtOq4UHcjcesdLVbue/E/pUYC7vEQja58RUrjhCUema0p6skQbwj++
+ oCA/BW8lleBtNoiS+WG3n1+sDR7zqA1LLM3ONoMet3ZwNZS4Gr61y9hf43ikXEPAoUYWSW
+ pYN313vlBmRwApgGfvyWUvCy5nEH/sMZ5ZsZNXgEXmmq+iwrjrZXtuyENJVJ8DwdOJBT7l
+ 08lLOuzLsYh3tYG6Z0yHUTlsz4BGviM/LL3YlNUfuBg9vnxCenc6vSbs3EhlDs3pSB80QO
+ rT7VXwPX9nlYAdeA6lgBEOGW3mjnZC2s6WZAcKVU7kuOibdNov7pv8coJ4l8QqLT8mciDa
+ fC2DLjmiVIWiyuz5j4q4dJDU1ZZpOi7SamHEbCWqDK5R9TR+UnTgN4HL99dZ8DA5qCCVdA
+ GOU50TpMj/3AZndTv6euayVPrvFykFdOz1mUdd7sGy3tvSBhrUV5A=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=archlinux.org;
- s=dkim-ed25519; t=1618948703;
+ s=dkim-ed25519; t=1618950822;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=QfU/ca317/lZbBCQqp4UlwuGhmvPIdJLVMvvnG/9II0=;
- b=CU321t4/Nod90mA742Oba7f5iNC9XhAk0Pc5nj1ut2cWsEqRZlpqKAv+GVz3TUSux+0JJs
- fM5BuQHYULq5Z+DQ==
+ bh=8sGhXMUcWbPkCsbLJAeOS8cGhD+iAteaOaYOcPpNm00=;
+ b=YEMRHo2BzetPOUzjXKBW8HoHPuh0fZRK05YIR6o90n0ILeKURbqeO/1fWCrUJpNrti75OO
+ LTENdMDjUaknwMCQ==
 References: <cover.1617235760.git.development@efficientek.com>
  <20210408165349.otipx6gohm64bsud@tomti.i.net-space.pl>
  <aaa36793-cf9b-2539-f614-f9e24232eb8f@slint.fr>
+ <ab89f445-2c34-436b-11a5-943f07046de1@slint.fr>
+ <20210420135316.z5y4hukixhgkkp6w@tomti.i.net-space.pl>
+ <3159d36f-be1c-5d8e-e5f5-3a1a5acac4a2@slint.fr>
+ <f7a9cebc-fa0f-27d1-5de9-d80e5938eb6c@physik.fu-berlin.de>
 From: Eli Schwartz <eschwartz@archlinux.org>
 Subject: Re: GRUB 2.06
 X-Clacks-Overhead: GNU Terry Pratchett
-Message-ID: <37a49ee9-f684-2c6c-5f58-c1d48f55cfe3@archlinux.org>
-Date: Tue, 20 Apr 2021 15:58:18 -0400
+Message-ID: <8f09b519-c8fb-a1af-0daa-3a249c0538da@archlinux.org>
+Date: Tue, 20 Apr 2021 16:33:37 -0400
 MIME-Version: 1.0
-In-Reply-To: <aaa36793-cf9b-2539-f614-f9e24232eb8f@slint.fr>
+In-Reply-To: <f7a9cebc-fa0f-27d1-5de9-d80e5938eb6c@physik.fu-berlin.de>
 Content-Type: multipart/signed; micalg=pgp-sha256;
  protocol="application/pgp-signature";
- boundary="frrttCxvjJrcyZ7xnlGCgsYybd0RMiEjV"
+ boundary="MGXP46YKCRwuUxJLzzH2uREYQEaHm0y57"
 Authentication-Results: mail.archlinux.org;
  auth=pass smtp.auth=eschwartz smtp.mailfrom=eschwartz@archlinux.org
 Received-SPF: pass client-ip=95.216.189.61;
@@ -73,102 +76,133 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Apr 2021 19:58:34 -0000
+X-List-Received-Date: Tue, 20 Apr 2021 20:33:51 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---frrttCxvjJrcyZ7xnlGCgsYybd0RMiEjV
-Content-Type: multipart/mixed; boundary="IWrYDokTs9I3qqhU78vyjYDbPnM7mCf6x";
+--MGXP46YKCRwuUxJLzzH2uREYQEaHm0y57
+Content-Type: multipart/mixed; boundary="nXNuj99Jngq1Yl5ZTN39ODOUysMpftvQ3";
  protected-headers="v1"
 From: Eli Schwartz <eschwartz@archlinux.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Didier Spaier <didier@slint.fr>
-Message-ID: <37a49ee9-f684-2c6c-5f58-c1d48f55cfe3@archlinux.org>
+To: grub-devel@gnu.org
+Message-ID: <8f09b519-c8fb-a1af-0daa-3a249c0538da@archlinux.org>
 Subject: Re: GRUB 2.06
 References: <cover.1617235760.git.development@efficientek.com>
  <20210408165349.otipx6gohm64bsud@tomti.i.net-space.pl>
  <aaa36793-cf9b-2539-f614-f9e24232eb8f@slint.fr>
-In-Reply-To: <aaa36793-cf9b-2539-f614-f9e24232eb8f@slint.fr>
+ <ab89f445-2c34-436b-11a5-943f07046de1@slint.fr>
+ <20210420135316.z5y4hukixhgkkp6w@tomti.i.net-space.pl>
+ <3159d36f-be1c-5d8e-e5f5-3a1a5acac4a2@slint.fr>
+ <f7a9cebc-fa0f-27d1-5de9-d80e5938eb6c@physik.fu-berlin.de>
+In-Reply-To: <f7a9cebc-fa0f-27d1-5de9-d80e5938eb6c@physik.fu-berlin.de>
 
---IWrYDokTs9I3qqhU78vyjYDbPnM7mCf6x
+--nXNuj99Jngq1Yl5ZTN39ODOUysMpftvQ3
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US-large
 Content-Transfer-Encoding: quoted-printable
 
-On 4/8/21 3:28 PM, Didier Spaier wrote:
-> I am fine with shipping GRUB up to some commit in Slint, but not all
-> distributions accept to do that, or to carry a zillion patches as does
-> Debian.
->=20
-> As result, end users complain "GRUB is broken" whereas a patch that fix=20
-the
-> issue of which they suffer of has been committed upstream a long time a=
-go.
->=20
-> An example that comes to mind is:
-> 6643507ce30f775008e093580f0c9499dfb2c485
->=20
-> Folks running Slackware-current also suffer of it:
-> https://https://www.linuxquestions.org/questions/slackware-14/requests-=
-for-current-14-2-15-0-a-4175620463/#post6236544www.linuxquestions.org/que=
-stions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236=
-544
+On 4/20/21 1:48 PM, John Paul Adrian Glaubitz wrote:
+> I think it's reasonable to expect from a distribution that they
+> backport upstream fixes, at least in Debian, openSUSE and Fedora, it
+> isn't a problem.
 
-Can you *please* not do this?
+I think it is unreasonable -- backporting upstream fixes is a sign that
+upstream software has failed to be usable out of the box, and needs to
+release more often.
 
-References: <cover.1617235760.git.development@efficientek.com>
- <20210408165349.otipx6gohm64bsud@tomti.i.net-space.pl>
-In-Reply-To: <20210408165349.otipx6gohm64bsud@tomti.i.net-space.pl>
+If a distro is being *forced* to backport 200+ patches, we've officially
+entered the Madness Place:
 
-And randomly top-posting on top of a completely unrelated thread that
-you've hit "reply to" despite having no connection to your actual reply.
+https://build.opensuse.org/package/view_file/Base:System/grub2/grub2.spec=
 
-There is zero benefit to this, and it's seriously inconvenient to people
-who have seemingly disappearing emails due to threading.
+lines 174 - 395 (9 pages of source files, most named 0001?)
 
+https://src.fedoraproject.org/rpms/grub2/tree/rawhide
+carefully numbered list of patches 0001 - 0198
+
+https://salsa.debian.org/grub-team/grub/-/blob/master/debian/patches/seri=
+es
+patch series of 219 patches
 
 =2E..
 
-Now, on to your actual discussion. Seems to me like you're using a very
-confusing way of saying:
+I'm sorry? Claiming that distros "are capable of backporting, therefore
+it's reasonable to expect it is their job to do so" is completely
+missing the point.
 
-"It would be very nice if grub would commit to creating a maintenance
-branch and publish periodic 2.04.1, 2.04.2, 2.04.3 style releases when
-the most recent stable release is completely unsuitable for use. As a
-distro maintainer, it's really awkward to have to hunt down dozens of
-patches that fix important bugs, which the grub developers know are
-critical, but every distro needs to painfully rediscover through the
-brute force approach because no one is publicizing a list of
-FYI-these-patches-are-really-important-and-you-really-should-backport-the=
-m".
+Claiming that for these distros "it isn't a problem" to roll a patchset
+for elaborate backport lists, based on I guess the evidence that they've
+done so, unjustly conflates "we like doing this" with "we were forced to
+do this with much gnashing of teeth".
+
+I can't point to citations where either one has been said, but I somehow
+doubt the former viewpoint is the one distro maintainers are holding.
+(Well, I'm given to understand Debian maintainers seem to actively enjoy
+having many patches. So I guess I shouldn't be *too* surprised that a
+Debian Developer is insisting that people maintain downstream patches.)
+
+"Basically insulting except not outright" a person who would like to see
+more frequent (read: any) maintenance releases because I dunno, clearly
+they're just irresponsible at running a distro if they're afraid of
+importing 200 patches in one go, is kind of really bad.
+
+This is a real problem that grub really has. Whyever that might be a
+problem (the standard reason is lack of developer time) can be seen as
+forgivable, because software development is hard and all too often
+unrewarding, and demanding more releases may not actually be feasible in
+practice.
+
+But I'd really, really, really like to NOT see victim blaming and
+holding the current state of affairs as some kind of joyous ideal which
+must be held sacred, because pooh-pooh anyone who dares post to the list
+merely asking if such a thing might be possible -- it's your own darned
+job, noob, stop being unreasonable and lern2patch, reasonable distros
+will reasonably patch.
+
+(I think it bears mentioning again -- 200+ patches. *200*. At what point
+is there more patches than source code?)
+
+=2E..
+
+Anyway, a grub 2.04.1 would have been fantastic 6 months or a year ago.
+At this point, people should just use 2.06-rc1, there is not much point
+in trying to stabilize a maintenance release in the middle of the
+freeze/RC cycle for 2.06 as the same effort is better spent getting 2.06
+out the door.
+
+But I'm pretty sure there have been previous threads discussing the hope
+of maintenance releases, and a tentative statement by the project
+maintainers that they will try to do so going forward.
+
+So hopefully the situation will be better going forward.
 
 --=20
 Eli Schwartz
 Arch Linux Bug Wrangler and Trusted User
 
 
---IWrYDokTs9I3qqhU78vyjYDbPnM7mCf6x--
+--nXNuj99Jngq1Yl5ZTN39ODOUysMpftvQ3--
 
---frrttCxvjJrcyZ7xnlGCgsYybd0RMiEjV
+--MGXP46YKCRwuUxJLzzH2uREYQEaHm0y57
 Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="OpenPGP_signature"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEYEETBMCdNmKDQO7/zrFn77VyK9YFAmB/MlsACgkQzrFn77Vy
-K9YsLRAAo3WVYywFN+HynRLouxygFG3eqqeVAAgmtlTHONp6pKAoAWPo1ahZZITB
-MTJJr/TXON3lru1ML9sbsnQ4hH4P4f5eAvWGfkdmm9eGK6nsCYAJ3ZnFiwakmH5P
-kU8xIZ8CEJQrTEQsYf6PxCpYJH++TjWKSb4BANfAB7SVSLNZd56glqEUYAoFgNTA
-KAbFEHhB19Zm9kwTDo/g7ugyItQPiypqKnMwCsdjX1Far+2YR8VW6MDMfu+slQL4
-ypIdoMx0I+Ixyvk3rMwwaVtYSXp1Qx17Oi5djafYkGzmDSppLmaPeu1Zx5N091g1
-btvURd+6PADqpMc+gBljP1rkXNzVvB09oABY4yL6HqwDvuWh22R8nzLTlW7yo3Dw
-OmQX2AQfXp3c4+0p2X1Avn5biPpiCDBlY1aQXH1jmKZK8bv7Hh1BjHNkUSh7quH7
-JSQV1Ut5yjP4YCvXBHlQ0K0UJJB36JD2RDE95wodVLnd/KwsE+9L97RTJCHKcvWL
-Ts9i8rFQ4t9TPQVm6C98m8Roy/9Jn75aQKOGE522iSrQ72VY6z2A9Q1cFtNpAUul
-DDhQKsuEONqqQDXQXFGW1x0uy+TjIWzwyyXFZnRURF6TPW2TxS4Y7sGPE89Xoe3V
-0Uj0pwJBOu9eW9j6k4JmAl1PIGf36ul/I0HLdmVkop/VfPYIdZ0=
-=cQDj
+iQIzBAEBCgAdFiEEYEETBMCdNmKDQO7/zrFn77VyK9YFAmB/OqIACgkQzrFn77Vy
+K9a/Lw/8Cou1kyb7sEXg1Z2fj4cGZh4BWfd8NwBozRl9ckzSelAdg4Mep+CQRlrs
+sbY3fv3TCF2YcJt++hS6RkpcfLsOxjDFv7y8sE2zX2gYAxYkepRnvp7+A2DloW99
+TmEDuYxy+4YdWIZHgBVyHhjdTo/3xUwTw8eDDx6cpkohTORFxeRtOE/L/C8IaniP
+6oIcMn5AJcbmCARd7EBR7U1dmN+JW4pfbmAUOeTFzvlK8TdpZchmMv63FxtHwvWY
+ckRGHZU30KbCVZgxwCcrG8glMCGA62A4n2ggtVToGnkPqj4JxXtYRquOHzA1m3qW
+vIGJaJlHs5XKumpV0H0nxQP7oXv4x60/csmfPHuRxIQfFDpgPy8ZMkI2fqISegRC
+ySZfK7FgxX9Z/zotaM81zSgXEfqS2fS1gVTdwtCIxv4u6VYjAeXD+ROlQiZekVf5
+rZWc0BZifiXpH9juoSfFrUy3ZGps8tJp4J3oKigrTBSbnoWDTYaf5qwAF0TzE+1b
+L6E1ff2GHGYBz66SnEr6LYvMFjNCJAf6TMcIamI/6WmH+XkDWWXhCMKsplc32CAH
+zzH9TugrUtPQyryYOwZGZqWrlVG4uNH7+KDbBlEQJVbApsqCYy1OF5Zi048UdGIj
+RcD6i67cAoSKt0fAmtDBszEOEJ5hQgnfNzqHqNkcW9sNjfk9vGU=
+=L6+U
 -----END PGP SIGNATURE-----
 
---frrttCxvjJrcyZ7xnlGCgsYybd0RMiEjV--
+--MGXP46YKCRwuUxJLzzH2uREYQEaHm0y57--
 
