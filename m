@@ -1,45 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lYqom-0007jX-Em
-	for mharc-grub-devel@gnu.org; Tue, 20 Apr 2021 09:53:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47468)
+	id 1lYqvP-0004nW-1N
+	for mharc-grub-devel@gnu.org; Tue, 20 Apr 2021 10:00:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50402)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lYqoj-0007iD-1p
- for grub-devel@gnu.org; Tue, 20 Apr 2021 09:53:29 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:51061)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lYqoh-0000GV-5V
- for grub-devel@gnu.org; Tue, 20 Apr 2021 09:53:28 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:48364 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2088429AbhDTNxU (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 20 Apr 2021 15:53:20 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 20 Apr 2021 15:53:16 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Didier Spaier <didier@slint.fr>
-Cc: grub-devel@gnu.org
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lYqvM-0004lJ-5G
+ for grub-devel@gnu.org; Tue, 20 Apr 2021 10:00:20 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:37091)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lYqvB-0004YH-3C
+ for grub-devel@gnu.org; Tue, 20 Apr 2021 10:00:18 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lYqv5-0022kS-8L; Tue, 20 Apr 2021 16:00:03 +0200
+Received: from dynamic-077-011-011-198.77.11.pool.telefonica.de
+ ([77.11.11.198] helo=[192.168.1.10])
+ by inpost2.zedat.fu-berlin.de (Exim 4.94) with esmtpsa (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1lYqv4-002tKT-Tg; Tue, 20 Apr 2021 16:00:03 +0200
 Subject: Re: GRUB 2.06
-Message-ID: <20210420135316.z5y4hukixhgkkp6w@tomti.i.net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>, Didier Spaier <didier@slint.fr>
 References: <cover.1617235760.git.development@efficientek.com>
  <20210408165349.otipx6gohm64bsud@tomti.i.net-space.pl>
  <aaa36793-cf9b-2539-f614-f9e24232eb8f@slint.fr>
  <ab89f445-2c34-436b-11a5-943f07046de1@slint.fr>
+ <20210420135316.z5y4hukixhgkkp6w@tomti.i.net-space.pl>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <0530e75e-a090-f531-3d73-42d5c65e7fbb@physik.fu-berlin.de>
+Date: Tue, 20 Apr 2021 16:00:02 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.9.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ab89f445-2c34-436b-11a5-943f07046de1@slint.fr>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20210420135316.z5y4hukixhgkkp6w@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 77.11.11.198
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -52,30 +62,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Apr 2021 13:53:29 -0000
+X-List-Received-Date: Tue, 20 Apr 2021 14:00:20 -0000
 
-Hi Didier,
+Hello!
 
-On Thu, Apr 08, 2021 at 11:26:08PM +0200, Didier Spaier wrote:
-> Le 08/04/2021 à 21:28, Didier Spaier a écrit :
-> > I am fine with shipping GRUB up to some commit in Slint, but not all
-> > distributions accept to do that, or to carry a zillion patches as does
-> > Debian.
-> >
-> > As result, end users complain "GRUB is broken" whereas a patch that fix the
-> > issue of which they suffer of has been committed upstream a long time ago.
-> >
-> > An example that comes to mind is:
-> > 6643507ce30f775008e093580f0c9499dfb2c485
-> >
-> > Folks running Slackware-current also suffer of it:
-> > https://https://www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544
->
-> Sorry, wrong link, read:
-> https://www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/#post6236544
+On 4/20/21 3:53 PM, Daniel Kiper wrote:
+> I tried a few times but I am not able to open this link. Sorry...
+> Could you explain your problem here?
 
-I tried a few times but I am not able to open this link. Sorry...
-Could you explain your problem here?
+The correct link seems to point to this thread:
 
-Daniel
+> https://www.linuxquestions.org/questions/slackware-14/requests-for-current-14-2-15-0-a-4175620463/
+
+But it's not opening for me either although I can see the Slackware forum:
+
+> https://www.linuxquestions.org/questions/slackware-14/
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
