@@ -1,41 +1,101 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lZDw8-0004ZY-WE
-	for mharc-grub-devel@gnu.org; Wed, 21 Apr 2021 10:34:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51936)
+	id 1lZH3j-0003UV-1q
+	for mharc-grub-devel@gnu.org; Wed, 21 Apr 2021 13:54:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53940)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lZDw7-0004ZR-1h
- for grub-devel@gnu.org; Wed, 21 Apr 2021 10:34:39 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:53460)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lZDw2-0001hD-Mv
- for grub-devel@gnu.org; Wed, 21 Apr 2021 10:34:38 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:51508 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2088429AbhDUOe2 (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 21 Apr 2021 16:34:28 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 21 Apr 2021 16:34:25 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Dimitri John Ledkov <xnox@ubuntu.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCHv2] grub-install: Add backup and restore
-Message-ID: <20210421143425.kbj5kcibsesvum6m@tomti.i.net-space.pl>
-References: <20200825233820.315098-1-xnox@ubuntu.com>
- <20201207123728.100393-1-xnox@ubuntu.com>
+ (Exim 4.90_1) (envelope-from <fmartine@redhat.com>)
+ id 1lZH3h-0003Rl-J2
+ for grub-devel@gnu.org; Wed, 21 Apr 2021 13:54:41 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:46046)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <fmartine@redhat.com>)
+ id 1lZH3e-00067P-1f
+ for grub-devel@gnu.org; Wed, 21 Apr 2021 13:54:41 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1619027676;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=72lSU5oYA+XTZJm/BeuPj2Bpl1PXVqkkmRO15hAEzLM=;
+ b=U986ILDkCqzZZwgKt88CD0ZCH8M1OJI3T4sIOoXOoELF8gECqnhmdwn5YvBdAe8GvOQ2wN
+ KrS4bJq3f5/omcdBRPHehQ4mb4x3cikZHRomKEZu4FvZXZiFhvcBIAMYyDzz7jihvnz0Vb
+ XYnjF+Zvj+/E81JrkaNT1kfLS/rMxi4=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-116-DzGGz-YgO0WAyVy-6wx4SA-1; Wed, 21 Apr 2021 13:54:35 -0400
+X-MC-Unique: DzGGz-YgO0WAyVy-6wx4SA-1
+Received: by mail-wr1-f72.google.com with SMTP id
+ h60-20020adf90420000b029010418c4cd0cso12119057wrh.12
+ for <grub-devel@gnu.org>; Wed, 21 Apr 2021 10:54:34 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:subject:from:to:cc:references:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=72lSU5oYA+XTZJm/BeuPj2Bpl1PXVqkkmRO15hAEzLM=;
+ b=W7aY13ldv3NKaKLk6emV9AOtTC1gNCREMEjF5AgyDVMEYQLM8aPJD7sDYcKSPzkAjF
+ 0nwvdm9e9Yh7uOoYKb4TmycuY/O9D//gCkkICGq+3/x77+uM+jg+zr/s3ItowAGeZSHg
+ J4Ot4nT5/jhD65wKniAvHSV5OkOu11ocW0kTi6mdH8zomVOP1GHrocHtDc5rUClvHpbz
+ rfmCSKrmuxLgW7cejwiAt6tz3FIItEP+Kwx7d7DDBfvKOlAsyypifx1bXLBTdf35PVsc
+ +q9Jt06IqFS/XJS31AxT5a9Y2NJHAcBAkJ7IIav+uJaYQc1J6EnxQEZUJ/vN07LNViSP
+ PF9A==
+X-Gm-Message-State: AOAM531bOwGHUP+U3fm38RiaQ6zUTZMIM/RwV884aaGmj6VIE9LdIaRO
+ +1deIwdPnI9NAvoYBqI+jq1Xd1yAvye+SichkP4S6oZYPrSVtmoJYOPZIRkjWK/Igp6zvwxEBrM
+ i819xrOIx9Sg=
+X-Received: by 2002:a5d:4010:: with SMTP id n16mr28669104wrp.225.1619027674006; 
+ Wed, 21 Apr 2021 10:54:34 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJySOcWuMENcm48eqZfC0sghRT2QJM9DIfACqVUcpXYWY0zyZ8o7YnXspPA1hO/11KQHHodDxw==
+X-Received: by 2002:a5d:4010:: with SMTP id n16mr28669089wrp.225.1619027673822; 
+ Wed, 21 Apr 2021 10:54:33 -0700 (PDT)
+Received: from [192.168.1.101] ([92.176.231.106])
+ by smtp.gmail.com with ESMTPSA id b15sm2852933wmj.46.2021.04.21.10.54.32
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 21 Apr 2021 10:54:32 -0700 (PDT)
+Subject: Re: GRUB error: unknown filesystem on ia64
+From: Javier Martinez Canillas <fmartine@redhat.com>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>
+References: <c71dabe0-797f-b9bf-72e9-743099923be8@physik.fu-berlin.de>
+ <db423fc8-2cfd-4485-eff5-a3b725223294@physik.fu-berlin.de>
+ <20210326184315.awfdlparysi3hqii@tomti.i.net-space.pl>
+ <c13ee7b5-3c32-67de-593a-219bd5653fb9@physik.fu-berlin.de>
+ <d4801d36-7f5e-add9-152d-dcc2b4612860@redhat.com>
+ <e504dcd3-ea25-41a2-a859-8b5608bc9ad2@physik.fu-berlin.de>
+ <5b041746-09e9-0557-9f2a-ac3b37837728@physik.fu-berlin.de>
+ <CABxcv=ne-wPeJXsJsAiWO0ZgYNF69XZ+e0qTPFRiPQuoGqWogQ@mail.gmail.com>
+ <b9ea9533-f51b-3be3-5032-1da9d232a103@physik.fu-berlin.de>
+ <8affe4f2-5e8d-1bd5-35e2-6ef108086009@redhat.com>
+ <d34f511e-1108-8047-c73c-cb231c158b04@physik.fu-berlin.de>
+ <2b2d1558-ad3b-afe8-3e96-c150533ae59f@physik.fu-berlin.de>
+ <35141d37-a745-eaae-5c1d-d23ed2d3ae09@redhat.com>
+ <5cea909a-5ea9-1910-2ef1-86472195feb5@physik.fu-berlin.de>
+ <fd09266b-2c37-9992-99f2-14c3d58e31ca@redhat.com>
+ <6d125e48-ce0e-f6cb-7024-66ef942077ed@physik.fu-berlin.de>
+ <3bfc2c36-c57f-f31b-0279-ca8aa3515e41@redhat.com>
+Message-ID: <da72e60a-8333-46a4-3626-59886760b7b0@redhat.com>
+Date: Wed, 21 Apr 2021 19:54:32 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.8.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20201207123728.100393-1-xnox@ubuntu.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+In-Reply-To: <3bfc2c36-c57f-f31b-0279-ca8aa3515e41@redhat.com>
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=fmartine@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=fmartine@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -49,211 +109,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Apr 2021 14:34:39 -0000
+X-List-Received-Date: Wed, 21 Apr 2021 17:54:41 -0000
 
-Hi,
+On 4/19/21 7:56 PM, Javier Martinez Canillas wrote:
 
-On Michael request I am considering this as 2.06 release material...
+[snip]
 
-On Mon, Dec 07, 2020 at 12:37:28PM +0000, Dimitri John Ledkov wrote:
-> Refactor clean_grub_dir to create a backup of all the files, instead
-> of just irrevocably removing them as the first action. If available,
-> register on_exit handle to restore the backup if any errors occur, or
-> remove the backup if everything was successful. If on_exit is not
-> available, the backup remains on disk for manual recovery.
->
-> This allows safer upgrades of MBR & modules, such that
-> modules/images/fonts/translations are consistent with MBR in case of
-> errors. For example accidental grub-install /dev/non-existent-disk
-> currently clobbers and upgrades modules in /boot/grub, despite not
-> actually updating any MBR. This increases peak disk-usage slightly, by
-> requiring temporarily twice the disk space to complete grub-install.
->
-> Also add modinfo.sh to the cleanup/backup/restore codepath, to ensure
-> it is also cleaned / backed up / restored.
->
-> Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
-> ---
->
->  Changes since v1: as reported on linux-ext4 mailing list and debugged
->  by Colin Watson, the grub_util_path_concat_ext call was incorrect in
->  the restore backup case as there was no extention needed. Instead the
->  call is corrected to just grub_util_path_concat.
->
->  This patch is now shipped in Ubuntu & Debian in multiple series. It
->  would be nice to have this merged upstream, as it greatly improves
->  grub upgrades and prevents missmatches of MBR & modules.
->
->  configure.ac               |   2 +-
->  util/grub-install-common.c | 105 +++++++++++++++++++++++++++++++------
->  2 files changed, 91 insertions(+), 16 deletions(-)
->
-> diff --git a/configure.ac b/configure.ac
-> index 7c10a4db7..71cd414c3 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -419,7 +419,7 @@ else
->  fi
->
->  # Check for functions and headers.
-> -AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
-> +AC_CHECK_FUNCS(posix_memalign memalign getextmntent on_exit)
+>>
+>> Could you send the patch to the mailing list separately with git send-email
+>> or so that it doesn't get overlooked in the longer discussion we had?
+>>
+> 
+> Yes, I was waiting for someone else more familiar with the COFF/PE binary
+> format to chime in. But I'll post it as a proper patch in a couple of days
+> if no one complains.
+>  
 
-I think we should use atexit() instead of on_exit(). The mans say former
-is more portable...
+Daniel pointed me out that my patch was wrong. Instead proper padding has to
+be added by grub-mkimage for the sections in the actual PE32+ binary file.
 
->  AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
->
->  # glibc 2.25 still includes sys/sysmacros.h in sys/types.h but emits deprecation
-> diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-> index 277eaf4e2..74584b92b 100644
-> --- a/util/grub-install-common.c
-> +++ b/util/grub-install-common.c
-> @@ -185,38 +185,113 @@ grub_install_mkdir_p (const char *dst)
->    free (t);
->  }
->
-> +static int
-> +strcmp_ext (const char *a, const char *b, const char *ext)
-> +{
-> +  char *bsuffix = grub_util_path_concat_ext (1, b, ext);
-> +  int r = strcmp (a, bsuffix);
+That indeed makes more sense to me and I'll post a different RFC patch now.
 
-Please add empty line here.
+Best regards,
+Javier
 
-> +  free (bsuffix);
-> +  return r;
-> +}
-> +
-> +enum clean_grub_dir_mode
-> +{
-> +  CLEAN = 0,
-> +  CLEAN_BACKUP = 1,
-> +  CREATE_BACKUP = 2,
-> +  RESTORE_BACKUP = 3,
-
-Do we need these assignments? I do not think so...
-
-> +};
-> +
->  static void
-> -clean_grub_dir (const char *di)
-> +clean_grub_dir_real (const char *di, enum clean_grub_dir_mode mode)
->  {
->    grub_util_fd_dir_t d;
->    grub_util_fd_dirent_t de;
-> +  char suffix[2] = "";
-> +
-> +  if ((mode == CLEAN_BACKUP) || (mode == RESTORE_BACKUP))
-> +    {
-> +      strcpy (suffix, "-");
-
-It seems to me "~" is more common as backup marker. I would use it
-instead of "-"...
-
-> +    }
-
-Please drop these curly brackets...
-
->    d = grub_util_fd_opendir (di);
->    if (!d)
-> -    grub_util_error (_("cannot open directory `%s': %s"),
-> -		     di, grub_util_fd_strerror ());
-> +    {
-> +      if (mode == CLEAN_BACKUP)
-> +	return;
-> +      grub_util_error (_("cannot open directory `%s': %s"),
-> +		       di, grub_util_fd_strerror ());
-> +    }
->
->    while ((de = grub_util_fd_readdir (d)))
->      {
->        const char *ext = strrchr (de->d_name, '.');
-
-Please add empty line here...
-
-> -      if ((ext && (strcmp (ext, ".mod") == 0
-> -		   || strcmp (ext, ".lst") == 0
-> -		   || strcmp (ext, ".img") == 0
-> -		   || strcmp (ext, ".mo") == 0)
-> -	   && strcmp (de->d_name, "menu.lst") != 0)
-> -	  || strcmp (de->d_name, "efiemu32.o") == 0
-> -	  || strcmp (de->d_name, "efiemu64.o") == 0)
-> +      if ((ext && (strcmp_ext (ext, ".mod", suffix) == 0
-> +		   || strcmp_ext (ext, ".lst", suffix) == 0
-> +		   || strcmp_ext (ext, ".img", suffix) == 0
-> +		   || strcmp_ext (ext, ".mo", suffix) == 0)
-> +	   && strcmp_ext (de->d_name, "menu.lst", suffix) != 0)
-> +	  || strcmp_ext (de->d_name, "modinfo.sh", suffix) == 0
-> +	  || strcmp_ext (de->d_name, "efiemu32.o", suffix) == 0
-> +	  || strcmp_ext (de->d_name, "efiemu64.o", suffix) == 0)
->  	{
-> -	  char *x = grub_util_path_concat (2, di, de->d_name);
-> -	  if (grub_util_unlink (x) < 0)
-> -	    grub_util_error (_("cannot delete `%s': %s"), x,
-> -			     grub_util_fd_strerror ());
-> -	  free (x);
-> +	  char *srcf = grub_util_path_concat (2, di, de->d_name);
-> +
-> +	  if (mode == CREATE_BACKUP)
-> +	    {
-> +	      char *dstf = grub_util_path_concat_ext (2, di, de->d_name, "-");
-
-s/"-"/"~"/?
-
-...and please add empty line after variable definitions...
-
-> +	      if (grub_util_rename (srcf, dstf) < 0)
-> +		grub_util_error (_("cannot backup `%s': %s"), srcf,
-> +				 grub_util_fd_strerror ());
-> +	      free (dstf);
-> +	    }
-> +	  else if (mode == RESTORE_BACKUP)
-> +	    {
-> +	      char *dstf = grub_util_path_concat (2, di, de->d_name);
-
-Ditto...
-
-> +	      dstf[strlen (dstf) - 1] = 0;
-> +	      if (grub_util_rename (srcf, dstf) < 0)
-> +		grub_util_error (_("cannot restore `%s': %s"), dstf,
-> +				 grub_util_fd_strerror ());
-> +	      free (dstf);
-> +	    }
-> +	  else
-> +	    {
-> +	      if (grub_util_unlink (srcf) < 0)
-> +		grub_util_error (_("cannot delete `%s': %s"), srcf,
-> +				 grub_util_fd_strerror ());
-> +	    }
-> +	  free (srcf);
->  	}
->      }
->    grub_util_fd_closedir (d);
->  }
->
-> +static void
-> +restore_backup_on_exit (int status, void *arg)
-> +{
-> +  if (status == 0)
-> +    {
-> +      clean_grub_dir_real ((char *) arg, CLEAN_BACKUP);
-
-Do we need this (char *) cast?
-
-> +    }
-
-Please drop this curly brackets.
-
-> +  else
-> +    {
-> +      clean_grub_dir_real ((char *) arg, CLEAN);
-> +      clean_grub_dir_real ((char *) arg, RESTORE_BACKUP);
-> +    }
-> +  free (arg);
-> +  arg = NULL;
-
-I think you can drop this NULL assignment.
-
-Daniel
 
