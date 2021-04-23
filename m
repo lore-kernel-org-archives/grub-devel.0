@@ -1,72 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lZxxO-00066S-HE
-	for mharc-grub-devel@gnu.org; Fri, 23 Apr 2021 11:43:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44904)
+	id 1lZy46-0002B9-Tw
+	for mharc-grub-devel@gnu.org; Fri, 23 Apr 2021 11:49:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47580)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lZxxN-00066E-LL
- for grub-devel@gnu.org; Fri, 23 Apr 2021 11:43:01 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:41936)
+ id 1lZy45-000273-05
+ for grub-devel@gnu.org; Fri, 23 Apr 2021 11:49:57 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:52357)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lZxxK-000540-VM
- for grub-devel@gnu.org; Fri, 23 Apr 2021 11:43:01 -0400
+ id 1lZy43-0007aL-7X
+ for grub-devel@gnu.org; Fri, 23 Apr 2021 11:49:56 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1619192578;
+ s=mimecast20190719; t=1619192994;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=rSfJrL1NKCOiacCO5l3ETWlSGePez2Voh7zPIlMPPiQ=;
- b=Pal8XXKb8iYj7QryDVNKTayz+5MqN34ax9gKc9axmYoI/hRapQIZRyqN6Z+Bhx3qnxX7b5
- yawaFnAoeqcyu0hNoFUFg9uUlzJma2LHDEo6ZxEOWL0dXYOyFYJHv4lYDAALRr4xy3Ru9r
- H3X5UiYYKCnRXeCZBOCEfqf/pfLn0tA=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-592-LVBRcFeRPJKhQ869HY9m6g-1; Fri, 23 Apr 2021 11:42:56 -0400
-X-MC-Unique: LVBRcFeRPJKhQ869HY9m6g-1
-Received: by mail-wm1-f70.google.com with SMTP id
- z135-20020a1c7e8d0000b02901297f50f20dso2392833wmc.0
- for <grub-devel@gnu.org>; Fri, 23 Apr 2021 08:42:55 -0700 (PDT)
+ bh=eQyquD7VpLomuAMFGvCqRAh96Z0QyY9Xsn7jp/sMMiw=;
+ b=KD4pr4lYfjdT1xyLGy0gs30gJpM0cMjUe1b95TGTxjALfpkjkoxNEgAPalmfoE9PfzQx9Y
+ B3vQJloOBbl0y5plznT1fGlepVKFCOaLRg0517PHgJEf/drtV5C/vAiFXmxIaowoaw43hO
+ NbTfvGkIs0ujx0cuqWF5BHX1bFBBqyY=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-417-3fvISmCmP26lQvmYpKy24Q-1; Fri, 23 Apr 2021 11:49:51 -0400
+X-MC-Unique: 3fvISmCmP26lQvmYpKy24Q-1
+Received: by mail-wr1-f70.google.com with SMTP id
+ y13-20020adfdf0d0000b02901029a3bf796so15272648wrl.15
+ for <grub-devel@gnu.org>; Fri, 23 Apr 2021 08:49:51 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:subject:to:cc:references:from:message-id:date
  :user-agent:mime-version:in-reply-to:content-language
  :content-transfer-encoding;
- bh=rSfJrL1NKCOiacCO5l3ETWlSGePez2Voh7zPIlMPPiQ=;
- b=c4/jdADjjPJJgTPiV42JW1l6cxnTFOoNvFSrFpiZi4qBmNKkBnGVT+3mcyE9csjsIl
- dLLQSxICIrazFxDT/o6jgfMlBaVWLwzW6oWf+Moe9seNElC8o2l6LVwA8fN8sYn+7QtB
- exCUZLfUWEhL50TTkAN3hKhmkWE6DoEpHoIta3rhTPhJ07bqLMd6s2NAx0yilVtYxpA+
- KYLwIIgMtG6mD9sA2tKlWk40sxVxoNAfa1jtj2Q2gMrhgQO5sbA2vjsoPDMcjy0ps/B2
- SvoXS8ke+IWjP2dfEmY5EFn8FhI4trsxDr5evWlBSpTSs+XvWAfjAA+kpSZhFPSkyABA
- PJUw==
-X-Gm-Message-State: AOAM533OoItP7149VVV7OjiBw/N9YW+oGCJRR26wPC/glbM3A9yWljG1
- GYUrIRMCX+a9D+qlYeNF+WRGdWGPLF0kRimZyssKyc9hkAelDw69Lpd+pP6IYrDSj/0pM2Ygiog
- Ine05z1VjMoo=
-X-Received: by 2002:a05:6000:1b0e:: with SMTP id
- f14mr5713112wrz.250.1619192574959; 
- Fri, 23 Apr 2021 08:42:54 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJzWesUQ8SwT5JGjbMj7BG6p/VvVwoLhHhkNgZoY1iIxjKwOUUvbtZaPvOwa/zBwnbzrjptjvQ==
-X-Received: by 2002:a05:6000:1b0e:: with SMTP id
- f14mr5713097wrz.250.1619192574804; 
- Fri, 23 Apr 2021 08:42:54 -0700 (PDT)
+ bh=eQyquD7VpLomuAMFGvCqRAh96Z0QyY9Xsn7jp/sMMiw=;
+ b=aQyMmyGXwMAUVwcjtvEaIAdlnMdwu2Dgs5kk0NCM+iE2x3pTW1dBN9nnfx+UbnYNrb
+ d3V3WeYgLqcf/QsBZUUe4uteQxVR+VrcpIuNxS3o1b2q9G5Qhhaqnm8q0AmUUBtzVgc4
+ MR6q39N7uJS9AvfcPEoF9RkZeHphwyr4wo/ZU1F6yrmDOhXp25T9zBE/yeAw74d5iSBE
+ iCBSA/l0/0SA5CJxIWObrZAEwjtv9YxizAelhWS838RSYNhPbr6sAsMTJzSh9xtl1sUf
+ 6VpSiNLTuz7OMm0Ttjf1az0a0uyqXrSX3TZlW8IaRJiqYQ7xQ/xQf/sCsn2/EpoGB6t2
+ Y6Vw==
+X-Gm-Message-State: AOAM531+QOWPkr5qTvNHnvk6a1YIgJUrl1E4/Y5X+HfIZN/FgfXwFBIK
+ gCENnZSovQee3Nd8lk5sDvPgZWvLbAyDvbsehjjisWu/mUyYY6l3hHFqdG4cfGRIGKkPsBOVNQO
+ nFJsk3eF8+wo=
+X-Received: by 2002:a1c:9d85:: with SMTP id g127mr6269500wme.62.1619192990474; 
+ Fri, 23 Apr 2021 08:49:50 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJz5dlq2H1tUfobgzn6sT+h7hFp7PBvgerIaFIaZle4napboRwcH5umICO3jER7lK+zWoC4txw==
+X-Received: by 2002:a1c:9d85:: with SMTP id g127mr6269487wme.62.1619192990306; 
+ Fri, 23 Apr 2021 08:49:50 -0700 (PDT)
 Received: from [192.168.1.101] ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id z66sm12258279wmc.4.2021.04.23.08.42.54
+ by smtp.gmail.com with ESMTPSA id v2sm9425189wrr.26.2021.04.23.08.49.49
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 23 Apr 2021 08:42:54 -0700 (PDT)
-Subject: Re: [PATCH 2.06 RELEASE 1/3] i18n: Format large integers before the
- translation message - take 2
+ Fri, 23 Apr 2021 08:49:49 -0700 (PDT)
+Subject: Re: [PATCH 2.06 RELEASE 2/3] i18n: Align N_() formatting with the
+ rest of GRUB code
 To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
 Cc: phcoder@gmail.com
 References: <20210414154813.11103-1-daniel.kiper@oracle.com>
- <20210414154813.11103-2-daniel.kiper@oracle.com>
+ <20210414154813.11103-3-daniel.kiper@oracle.com>
 From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <c178cb5f-831e-a413-75e1-62b5077d9a4e@redhat.com>
-Date: Fri, 23 Apr 2021 17:42:53 +0200
+Message-ID: <659276a3-183f-e06b-9726-89f70ced1de4@redhat.com>
+Date: Fri, 23 Apr 2021 17:49:49 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
  Thunderbird/78.8.1
 MIME-Version: 1.0
-In-Reply-To: <20210414154813.11103-2-daniel.kiper@oracle.com>
+In-Reply-To: <20210414154813.11103-3-daniel.kiper@oracle.com>
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
 X-Mimecast-Spam-Score: 0
@@ -74,7 +72,7 @@ X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
+Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -96,15 +94,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Apr 2021 15:43:01 -0000
+X-List-Received-Date: Fri, 23 Apr 2021 15:49:57 -0000
 
 On 4/14/21 5:48 PM, Daniel Kiper wrote:
-> This is an additional fix which has been missing from the commit 837fe48de
-> (i18n: Format large integers before the translation message).
-> 
 > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 > ---
-Looks good to me.
+>  grub-core/commands/ls.c       |  2 +-
+>  grub-core/commands/terminal.c | 10 +++++-----
+>  2 files changed, 6 insertions(+), 6 deletions(-)
+> 
+> diff --git a/grub-core/commands/ls.c b/grub-core/commands/ls.c
+> index 326d2d6b4..8e98c73cc 100644
+> --- a/grub-core/commands/ls.c
+> +++ b/grub-core/commands/ls.c
+> @@ -70,7 +70,7 @@ grub_ls_list_devices (int longlist)
+>      FOR_NET_APP_LEVEL (proto)
+>      {
+>        if (first)
+> -	grub_puts_ (N_ ("Network protocols:"));
+> +	grub_puts_ (N_("Network protocols:"));
+
+Is part of the coding style that functions calls should have a space between
+the function name and the parenthesis but not when using macros ? I haven't
+found anything about it in the docs/grub-dev.texi file.
+
+But it's true that this change makes it consistent with the rest of the GRUB
+codebase, so the patch looks good to me.
 
 Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 
