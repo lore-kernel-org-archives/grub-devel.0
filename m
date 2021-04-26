@@ -1,53 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lb3DC-00030g-9J
-	for mharc-grub-devel@gnu.org; Mon, 26 Apr 2021 11:31:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45678)
+	id 1lb4t9-0005tK-Cr
+	for mharc-grub-devel@gnu.org; Mon, 26 Apr 2021 13:19:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54408)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lb3D8-0002yU-Kb
- for grub-devel@gnu.org; Mon, 26 Apr 2021 11:31:46 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:43227)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lb3D6-0005ZO-14
- for grub-devel@gnu.org; Mon, 26 Apr 2021 11:31:46 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lb3D2-0020Fr-V6; Mon, 26 Apr 2021 17:31:40 +0200
-Received: from p5b13a1ac.dip0.t-ipconnect.de ([91.19.161.172]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1lb3D2-002XoF-L5; Mon, 26 Apr 2021 17:31:40 +0200
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1lb4t8-0005r4-6e
+ for grub-devel@gnu.org; Mon, 26 Apr 2021 13:19:14 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:60545)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1lb4t6-0003WR-Cz
+ for grub-devel@gnu.org; Mon, 26 Apr 2021 13:19:13 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:38948 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2097528AbhDZRS6 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 26 Apr 2021 19:18:58 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 26 Apr 2021 19:18:31 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Subject: Re: [RFC PATCH v2] util/mkimage: Fix wrong PE32+ section sizes for
  some arches
-To: Javier Martinez Canillas <javierm@redhat.com>, grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
+Message-ID: <20210426171831.dkct5xzu7jahlgde@tomti.i.net-space.pl>
 References: <20210426072102.1531425-1-javierm@redhat.com>
- <3649d593-bd1b-b6ac-a5db-3fc2eff55f2d@physik.fu-berlin.de>
- <9705ee8b-5b40-b063-793a-f9d9f58fbc2f@redhat.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <9abe3477-b7fe-c3e1-1ae8-1c112fac6070@physik.fu-berlin.de>
-Date: Mon, 26 Apr 2021 17:31:40 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.10.0
 MIME-Version: 1.0
-In-Reply-To: <9705ee8b-5b40-b063-793a-f9d9f58fbc2f@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 91.19.161.172
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210426072102.1531425-1-javierm@redhat.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -60,43 +50,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Apr 2021 15:31:47 -0000
+X-List-Received-Date: Mon, 26 Apr 2021 17:19:14 -0000
 
-Hi Javier!
+On Mon, Apr 26, 2021 at 09:21:02AM +0200, Javier Martinez Canillas wrote:
+> Commit f60ba9e5945 (util/mkimage: Refactor section setup to use a helper)
+> added a helper function to setup PE sections. But it also changed how the
+> raw data offsets were calculated since all the section sizes are aligned.
+>
+> But for some platforms (i.e: ia64 and aa64) the kernel image size wasn't
 
-On 4/26/21 10:05 AM, Javier Martinez Canillas wrote:
-> On 4/26/21 9:52 AM, John Paul Adrian Glaubitz wrote:
-> 
-> [snip]
-> 
->>> +
->>> +      if (image_target->id == IMAGE_EFI)
->>> +        layout->kernel_size = ALIGN_UP (layout->kernel_size + image_target->vaddr_offset,
->>> +                                        image_target->section_align)
->>> +          - image_target->vaddr_offset;
->>>      }
->>>    else
->>>      {
->>>
->>
->> Verified to fix the issue on ia64.
->>
->> Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
->>
-> 
-> Thanks again for testing this so quickly! I really appreciate it
-> since don't have access to an Itanium system to verify the patch.
+s/But/However, /
+s/(i.e: ia64 and aa64)/, i.e ia64-efi and arm64-efi,/
+s/wasn't/is not/
 
-You're absolutely welcome. And I also appreciate the great work so many people have
-already delivered to get the next release of GRUB ready. I'm really looking forward
-to version 2.06 and the swath of patches which distributions will be able to drop
-because they have all been merged upstream :-).
+> aligned using the section alignment, which causes the PE section headers
 
-Adrian
+s/, which causes the PE section headers/./
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+> to not match the actual section sizes in the PE32+ binary file.
+
+s/to not match the actual section sizes in the PE32+ binary file./
+ /This leads to the situation in which the mods section offset in its
+  PE section header does not match its real placement in the PE file.
+  So, finally the GRUB is not able to locate and load built-in modules./
+
+The problem surfaces on ia64-efi and arm64-efi because both platforms
+require additional relocation data which is added behind .bss section.
+So, we have to add some padding behind this extra data to make the
+beginning of mods section properly aligned in the PE file.
+
+> This caused problems on ia64 EFI machines, since the .data section size
+> is bigger than the actual section in the PE32+ binary, overlapping with
+> part of the mods section. That leads to GRUB not being able to load any
+> built-in module.
+
+Please drop this paragraph...
+
+> Fix it by aligning the kernel_size to the section alignment, that makes
+
+s/, t/. T/
+
+> the sizes and offsets in the PE section headers to match the sections
+
+s/the sections/relevant sections/
+
+> in the PE32+ binary file.
+>
+> Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> ---
+>
+> Changes in v2:
+> - Align up for any arch in the is_relocatable (image_target) patch and
+>   not only for MKIMAGE_ELF64 or EM_AARCH64 (suggested by Daniel Kiper).
+>
+>  util/grub-mkimagexx.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>
+> diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+> index 00f49ccaaaf..73646f12f14 100644
+> --- a/util/grub-mkimagexx.c
+> +++ b/util/grub-mkimagexx.c
+> @@ -2388,6 +2388,11 @@ SUFFIX (grub_mkimage_load_image) (const char *kernel_path,
+>  	  layout->kernel_size += ALIGN_UP (layout->got_size, 16);
+>  	}
+>  #endif
+> +
+> +      if (image_target->id == IMAGE_EFI)
+> +        layout->kernel_size = ALIGN_UP (layout->kernel_size + image_target->vaddr_offset,
+> +                                        image_target->section_align)
+> +          - image_target->vaddr_offset;
+
+I think this should be:
+  layout->kernel_size = ALIGN_UP (layout->kernel_size, GRUB_PE32_FILE_ALIGNMENT);
+
+Here we care about alignment in the PE file not in the memory. So,
+I think we have to use GRUB_PE32_FILE_ALIGNMENT instead. Though
+the result is the same...
+
+Daniel
 
