@@ -1,87 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lZy5T-0003Xa-V3
-	for mharc-grub-devel@gnu.org; Fri, 23 Apr 2021 11:51:24 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49076)
+	id 1lavYc-0002VG-C0
+	for mharc-grub-devel@gnu.org; Mon, 26 Apr 2021 03:21:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44060)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lZy5R-0003WW-Ue
- for grub-devel@gnu.org; Fri, 23 Apr 2021 11:51:21 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:29631)
+ id 1lavYX-0002Um-6P
+ for grub-devel@gnu.org; Mon, 26 Apr 2021 03:21:21 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:50785)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lZy5M-0008PG-0Z
- for grub-devel@gnu.org; Fri, 23 Apr 2021 11:51:21 -0400
+ id 1lavYT-0005xy-5q
+ for grub-devel@gnu.org; Mon, 26 Apr 2021 03:21:19 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1619193075;
+ s=mimecast20190719; t=1619421675;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=FPiYjMzlbbQRntWknlZKcLR8n2Pe8wbxet65IQ9setc=;
- b=R0r69L2Ev0JKr8cZlaWydQ67wsVG1hXYVxhrTeYtOLLa5cvO3/4sp77xp2yWYHL6pp+EOe
- 5Cjx2XEOtSaQMrZssCpltOiO/PKFEMFDmhsVUlEDGDuVRQ8VBiimqeokXDRrfPmDIB/aMk
- QuyESstqCR0i4bbxojopWkdlsSLGP2Q=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-156-wi92ApThPiiA1C9zBnoWwA-1; Fri, 23 Apr 2021 11:51:13 -0400
-X-MC-Unique: wi92ApThPiiA1C9zBnoWwA-1
-Received: by mail-wr1-f72.google.com with SMTP id
- d15-20020a5d538f0000b02901027c18c581so15117570wrv.3
- for <grub-devel@gnu.org>; Fri, 23 Apr 2021 08:51:13 -0700 (PDT)
+ content-transfer-encoding:content-transfer-encoding;
+ bh=e3lIqFG4sIDBpJbmODzwWChNIvZEargF1bP7gveKOgw=;
+ b=AuJCH3xobDrtfzemgL18OwDP09wtXX4HpX6KyrZcqbPo9ju79sS8UnRnMlE1qv4wVE3v/R
+ LZOQHAnwUSb+nNL5JeFHkFmnKr6bZJ6o4sWeDfGWbgq0cy429wW5Smk6m8HyFJ6VLsazJd
+ Av9Y0asl8Q88JQvJBojeNDaWc/1uzO0=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-577-wmNeRouxPYCSeSrQ8qqC0g-1; Mon, 26 Apr 2021 03:21:13 -0400
+X-MC-Unique: wmNeRouxPYCSeSrQ8qqC0g-1
+Received: by mail-wm1-f72.google.com with SMTP id
+ g67-20020a1cb6460000b029014297bda128so29062wmf.1
+ for <grub-devel@gnu.org>; Mon, 26 Apr 2021 00:21:13 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=FPiYjMzlbbQRntWknlZKcLR8n2Pe8wbxet65IQ9setc=;
- b=Z2eRoKp7riGMihWCt4waTmZJGNed3GY5NQCgodDOQ6uDLDJITlpcJP8zHTkdPUE/MR
- G6dcpNo4gUA5DT6eDjBXlkrWuH/Rw2ksWKgbjqWVaYnjFrIEk3k7dbhd/aH06PWwtaOI
- iym1omha9G5w6PybohYUsB2vkXKMpCRdf9CAA48pC7YAm3xqCS/hOGL8iwasg0wDm9K3
- dgbjava3cDVVYyyG7UEdI7dLzAfQwx81NFASPL/9+bYxANoZSWCW11Hwf6y8nO/zgkhZ
- pnSweFk5I6wtONbl7v7jrQjyQGgpu8kAVKHmJKfNnynMxfitazFF+MfyvbH1tZjuWFJb
- BJAA==
-X-Gm-Message-State: AOAM5314myV9MEJOXr9v0MC0Y81NROTioZt5a3H4vBxoVAwqLwC9u/s3
- /2BP/tjwgwqUJzGPD4mRrOCSr/6Qmh+LHb8ERAjJQjyQRPZIz7BBksVHyWucrP6nkKja6qiLTII
- tIbQAlfJqMp0=
-X-Received: by 2002:a5d:6a89:: with SMTP id s9mr5588791wru.157.1619193072395; 
- Fri, 23 Apr 2021 08:51:12 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJwl9fb3rHo6CQ38wBveTjXNMx/5m0Zu01wAdA7iNwceqE4U9Q/mVAvLuqw64MEVZsWQevb22Q==
-X-Received: by 2002:a5d:6a89:: with SMTP id s9mr5588782wru.157.1619193072267; 
- Fri, 23 Apr 2021 08:51:12 -0700 (PDT)
-Received: from [192.168.1.101] ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id p13sm10863661wrt.0.2021.04.23.08.51.11
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 23 Apr 2021 08:51:11 -0700 (PDT)
-Subject: Re: [PATCH 2.06 RELEASE 3/3] term/terminfo: Fix the terminfo command
- help and documentation
-To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
-Cc: phcoder@gmail.com
-References: <20210414154813.11103-1-daniel.kiper@oracle.com>
- <20210414154813.11103-4-daniel.kiper@oracle.com>
+ bh=e3lIqFG4sIDBpJbmODzwWChNIvZEargF1bP7gveKOgw=;
+ b=jlExi3p0+B/ZUaf41MJq0g/psXsTOQIDIUsyrphENBgANPcsS5VaVLZAZ32X0ENTv5
+ P0pXRWHDkaB2EKzsWLoRAcI4IVCu5NgHE5gyh/kahq5ObU2F7SesOfJAGhCnEnW1+liX
+ eYFxzTYaGnd5QIO6wF+5cUNCJZw5nFG82r6TMEXuhutlQEoW7KesFM/JmkmAvTMdno+r
+ pOqc7OWcYcRuY6Mij+IEIr/voCp3QGIG1bUdlpQ3ElzL7O77vcgOyVmnRvHYPUiO4i8N
+ VKCjye6yl+Wdwi1IjMnglgeLBzcX7X8kZgCk7LXt61oUOILlAVjGTk9sBzUW1t0jNbJx
+ e+Pw==
+X-Gm-Message-State: AOAM530yDnJSPhJKPSX3BnB8dSG8kdNp06wD3TSqWe0L9jnlJQv8az5+
+ Bu4um8U7S3LoGeeBC9tsgfxCiDGPFWEWE561UTYkx4Oz6ccQbfDZakd8SlNuzXObbQqVTBwB1+r
+ XSwOp6YibtYrAqoEmhESsGamQzb977cDp8UJWic8qgPm5sAOcPcA1DXq/WaAbdQ==
+X-Received: by 2002:adf:e60d:: with SMTP id p13mr11334732wrm.326.1619421671893; 
+ Mon, 26 Apr 2021 00:21:11 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJwvqorLxQPmtUE2kBEIeDYuNpCr21a64qEHNdZWNHbd2/LYaeWCIH0MDRE7V4ovfKyRqpCEzg==
+X-Received: by 2002:adf:e60d:: with SMTP id p13mr11334703wrm.326.1619421671645; 
+ Mon, 26 Apr 2021 00:21:11 -0700 (PDT)
+Received: from minerva.redhat.com ([92.176.231.106])
+ by smtp.gmail.com with ESMTPSA id t206sm16393144wmb.11.2021.04.26.00.21.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 26 Apr 2021 00:21:11 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <b1c41340-a704-2e2b-c815-86ab4a991080@redhat.com>
-Date: Fri, 23 Apr 2021 17:51:11 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.8.1
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: [RFC PATCH v2] util/mkimage: Fix wrong PE32+ section sizes for some
+ arches
+Date: Mon, 26 Apr 2021 09:21:02 +0200
+Message-Id: <20210426072102.1531425-1-javierm@redhat.com>
+X-Mailer: git-send-email 2.31.1
 MIME-Version: 1.0
-In-Reply-To: <20210414154813.11103-4-daniel.kiper@oracle.com>
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"
+Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+X-Spam_score_int: -29
+X-Spam_score: -3.0
+X-Spam_bar: ---
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.219,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
- RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -94,20 +88,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Apr 2021 15:51:22 -0000
+X-List-Received-Date: Mon, 26 Apr 2021 07:21:21 -0000
 
-On 4/14/21 5:48 PM, Daniel Kiper wrote:
-> Additionally, fix the terminfo spelling mistake in
-> the GRUB development documentation.
-> 
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+Commit f60ba9e5945 (util/mkimage: Refactor section setup to use a helper)
+added a helper function to setup PE sections. But it also changed how the
+raw data offsets were calculated since all the section sizes are aligned.
 
-Best regards,
+But for some platforms (i.e: ia64 and aa64) the kernel image size wasn't
+aligned using the section alignment, which causes the PE section headers
+to not match the actual section sizes in the PE32+ binary file.
+
+This caused problems on ia64 EFI machines, since the .data section size
+is bigger than the actual section in the PE32+ binary, overlapping with
+part of the mods section. That leads to GRUB not being able to load any
+built-in module.
+
+Fix it by aligning the kernel_size to the section alignment, that makes
+the sizes and offsets in the PE section headers to match the sections
+in the PE32+ binary file.
+
+Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
+
+Changes in v2:
+- Align up for any arch in the is_relocatable (image_target) patch and
+  not only for MKIMAGE_ELF64 or EM_AARCH64 (suggested by Daniel Kiper).
+
+ util/grub-mkimagexx.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index 00f49ccaaaf..73646f12f14 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -2388,6 +2388,11 @@ SUFFIX (grub_mkimage_load_image) (const char *kernel_path,
+ 	  layout->kernel_size += ALIGN_UP (layout->got_size, 16);
+ 	}
+ #endif
++
++      if (image_target->id == IMAGE_EFI)
++        layout->kernel_size = ALIGN_UP (layout->kernel_size + image_target->vaddr_offset,
++                                        image_target->section_align)
++          - image_target->vaddr_offset;
+     }
+   else
+     {
 -- 
-Javier Martinez Canillas
-Software Engineer - Desktop Hardware Enablement
-Red Hat
+2.31.1
 
 
