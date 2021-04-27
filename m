@@ -1,52 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lbLGi-0000Vy-H9
-	for mharc-grub-devel@gnu.org; Tue, 27 Apr 2021 06:48:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43500)
+	id 1lbLWk-0003A4-8F
+	for mharc-grub-devel@gnu.org; Tue, 27 Apr 2021 07:05:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46518)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lbLGg-0000UJ-MU
- for grub-devel@gnu.org; Tue, 27 Apr 2021 06:48:38 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:57311)
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1lbLWi-000388-IC
+ for grub-devel@gnu.org; Tue, 27 Apr 2021 07:05:12 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:27840)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lbLGe-0001IW-DX
- for grub-devel@gnu.org; Tue, 27 Apr 2021 06:48:38 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lbLGY-003Eao-Qh; Tue, 27 Apr 2021 12:48:30 +0200
-Received: from p5b13a1ac.dip0.t-ipconnect.de ([91.19.161.172]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1lbLGY-000eLo-GH; Tue, 27 Apr 2021 12:48:30 +0200
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1lbLWg-0002U5-9P
+ for grub-devel@gnu.org; Tue, 27 Apr 2021 07:05:12 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1619521509;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=QonIyTUef/F76Gvx2tpVPAdG1R7OHv4BIXXeLH2pyfQ=;
+ b=gXXEoyLOFMLXCjAQ/gfbWRhWETBnkU7HTZliWI9TwpmQtSczsALJ02GnAyeNvdjL8Y/Thn
+ 3BqL4WZvFiplyCt6hgMSuzs6bP0jmB0k9aOpV7m3AkKFOA9DQEIg3ePXQatvdYd9TMNAMe
+ Gjg6sxJ5RZals2xWhfLh0K6pd5yFoS8=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-445-CwVSUSwBPPyz-MD2rrCijQ-1; Tue, 27 Apr 2021 07:05:07 -0400
+X-MC-Unique: CwVSUSwBPPyz-MD2rrCijQ-1
+Received: by mail-wr1-f71.google.com with SMTP id
+ 89-20020adf83e20000b029010c35eb9917so2606291wre.1
+ for <grub-devel@gnu.org>; Tue, 27 Apr 2021 04:05:07 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=QonIyTUef/F76Gvx2tpVPAdG1R7OHv4BIXXeLH2pyfQ=;
+ b=TCQvJTYhfBnDrc3cB5vWqrBczD6cQyx0iNKUAEOtuDs8f6GeTjzJzWK9r54nO1Hcco
+ tTmBvp45TN6naOStfzKVsLFf/cLFaCuC36Tm0UcxwTrzayweTpVZV/aoiNnxureEcTTL
+ 7avohgkasvqHKh0MS3Gwo61MV6Ty6YIzMKtQU/gKRigwuGWGs1mgk0lB2/prwerYjHMj
+ dL/XZXNLzO/IFjA4qJZUUuhmBUAD4SoE2gBfIvYKtWD+LvxH9pAJH3uOCO/LvrkwRuV6
+ aQtmnxCVndhETKztC4NWQmWYi9CkmKl/6wemixO0FiKjxTnFLGonFxwcBlmzYMbRoH5E
+ Xr2w==
+X-Gm-Message-State: AOAM533/Se9RJOB8ol4QcD4dc4eL1V5DNpdiWVyqnSmQ+VSTw1swNage
+ hlwh0m5EWoT6BzZWmsr248VJgKMTej5wfjPJm7g/hiWm8aZBjc8GpZDBR1BPaVrZB+k9H5d0wXz
+ VBdsd21aE9Js=
+X-Received: by 2002:a5d:4d02:: with SMTP id z2mr28151496wrt.190.1619521506281; 
+ Tue, 27 Apr 2021 04:05:06 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJy+/hOFPWZ1B4uESVgauzE+Gz1n16oQ9mMS8zdeFWEJBMF6Q6e4k9BrHkOMLKs5Opzj39ZVwQ==
+X-Received: by 2002:a5d:4d02:: with SMTP id z2mr28151473wrt.190.1619521506053; 
+ Tue, 27 Apr 2021 04:05:06 -0700 (PDT)
+Received: from [192.168.1.101] ([92.176.231.106])
+ by smtp.gmail.com with ESMTPSA id r24sm2234987wmh.8.2021.04.27.04.05.05
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 27 Apr 2021 04:05:05 -0700 (PDT)
 Subject: Re: [PATCH v3] util/mkimage: Fix wrong PE32+ section sizes for some
  arches
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Javier Martinez Canillas <javierm@redhat.com>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Daniel Kiper <daniel.kiper@oracle.com>
 References: <20210427102508.1721280-1-javierm@redhat.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <570ea405-341d-11ed-c5e4-ac260e48a1ef@physik.fu-berlin.de>
-Date: Tue, 27 Apr 2021 12:48:29 +0200
+ <570ea405-341d-11ed-c5e4-ac260e48a1ef@physik.fu-berlin.de>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <0973e349-eae7-9107-966d-47e38613aba8@redhat.com>
+Date: Tue, 27 Apr 2021 13:05:05 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.10.0
+ Thunderbird/78.8.1
 MIME-Version: 1.0
-In-Reply-To: <20210427102508.1721280-1-javierm@redhat.com>
+In-Reply-To: <570ea405-341d-11ed-c5e4-ac260e48a1ef@physik.fu-berlin.de>
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 91.19.161.172
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -29
+X-Spam_score: -3.0
+X-Spam_bar: ---
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.218,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -59,70 +95,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Apr 2021 10:48:38 -0000
+X-List-Received-Date: Tue, 27 Apr 2021 11:05:12 -0000
 
-On 4/27/21 12:25 PM, Javier Martinez Canillas wrote:
-> Commit f60ba9e5945 (util/mkimage: Refactor section setup to use a helper)
-> added a helper function to setup PE sections. But it also changed how the
-> raw data offsets were calculated since all the section sizes are aligned.
+On 4/27/21 12:48 PM, John Paul Adrian Glaubitz wrote:
+> On 4/27/21 12:25 PM, Javier Martinez Canillas wrote:
+
+[snip]
+
+>>  	}
+>>  #endif
+>> +
+>> +      if (image_target->id == IMAGE_EFI)
+>> +        layout->kernel_size = ALIGN_UP (layout->kernel_size,
+>> +                                        GRUB_PE32_FILE_ALIGNMENT);
+>>      }
+>>    else
+>>      {
+>>
 > 
-> However, for some platforms, i.e ia64-efi and arm64-efi, the kernel image
-> size is not aligned using the section alignment.
+> Works on my ia64 machine.
 > 
-> This leads to the situation in which the mods section offset in its PE
-> section header does not match its real placement in the PE file.
-> So, finally the GRUB is not able to locate and load built-in modules.
-> 
-> The problem surfaces on ia64-efi and arm64-efi because both platforms
-> require additional relocation data which is added behind .bss section.
-> So, we have to add some padding behind this extra data to make the
-> beginning of mods section properly aligned in the PE file.
-> 
-> Fix it by aligning the kernel_size to the section alignment. That makes
-> the sizes and offsets in the PE section headers to match relevant sections
-> in the PE32+ binary file.
-> 
-> Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> ---
-> 
-> Changes in v3:
-> - Drop the RFC prefix since I'm confident now about the solution.
-> - Improve commit message (suggested by Daniel Kiper).
-> - Don't use virtual memory addresses to calculate the kernel size,
->   but instead use the raw data sizes (suggested by Daniel Kiper).
-> 
-> Changes in v2:
-> - Align up for any arch in the is_relocatable (image_target) patch and
->   not only for MKIMAGE_ELF64 or EM_AARCH64 (suggested by Daniel Kiper).
-> 
->  util/grub-mkimagexx.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-> index 00f49ccaaaf..d78fa3e5330 100644
-> --- a/util/grub-mkimagexx.c
-> +++ b/util/grub-mkimagexx.c
-> @@ -2388,6 +2388,10 @@ SUFFIX (grub_mkimage_load_image) (const char *kernel_path,
->  	  layout->kernel_size += ALIGN_UP (layout->got_size, 16);
->  	}
->  #endif
-> +
-> +      if (image_target->id == IMAGE_EFI)
-> +        layout->kernel_size = ALIGN_UP (layout->kernel_size,
-> +                                        GRUB_PE32_FILE_ALIGNMENT);
->      }
->    else
->      {
+> Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 > 
 
-Works on my ia64 machine.
+Thanks for testing it again! Hopefully this could be the last version
+of this patch.
 
-Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-
+Best regards,
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
+
 
