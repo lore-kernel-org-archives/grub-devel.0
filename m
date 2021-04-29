@@ -1,41 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lc7ix-0007fX-ML
-	for mharc-grub-devel@gnu.org; Thu, 29 Apr 2021 10:33:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48200)
+	id 1lc7uB-0004mW-DS
+	for mharc-grub-devel@gnu.org; Thu, 29 Apr 2021 10:44:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50900)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lc7iu-0007ep-RM
- for grub-devel@gnu.org; Thu, 29 Apr 2021 10:33:00 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:34801)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lc7iq-0007YW-Hy
- for grub-devel@gnu.org; Thu, 29 Apr 2021 10:33:00 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43834 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2088894AbhD2Ocs (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 29 Apr 2021 16:32:48 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 29 Apr 2021 16:32:45 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Carlos Maiolino <cmaiolino@redhat.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>, javierm@redhat.com
-Subject: Re: [PATCH] xfs: Print a warning if the filesystem needs to be
- repaired
-Message-ID: <20210429143245.6jdapteb4ilklsqm@tomti.i.net-space.pl>
-References: <20210419151650.207380-1-javierm@redhat.com>
- <CAEaD8JOmo2ncD9uguLexpxZaG83kOuj5WqVXADR3Y_8xxfbq=Q@mail.gmail.com>
- <a2f7bc9e-be97-edf0-3301-b175a17143a9@redhat.com>
- <20210429090520.zryruetjqn6yw4pz@omega.lan>
+ (Exim 4.90_1) (envelope-from <egori@altlinux.org>)
+ id 1lc7u7-0004kw-Uy
+ for grub-devel@gnu.org; Thu, 29 Apr 2021 10:44:35 -0400
+Received: from air.basealt.ru ([194.107.17.39]:53390)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <egori@altlinux.org>)
+ id 1lc7u5-0005ys-Mf
+ for grub-devel@gnu.org; Thu, 29 Apr 2021 10:44:35 -0400
+Received: by air.basealt.ru (Postfix, from userid 490)
+ id 1A29C58951E; Thu, 29 Apr 2021 14:44:30 +0000 (UTC)
+Received: from EGORI-MACHINE.malta.altlinux.ru (obninsk.basealt.ru
+ [217.15.195.17])
+ by air.basealt.ru (Postfix) with ESMTPSA id 60A53589438
+ for <grub-devel@gnu.org>; Thu, 29 Apr 2021 14:44:28 +0000 (UTC)
+From: Egor Ignatov <egori@altlinux.org>
+To: grub-devel@gnu.org
+Subject: [PATCH] Fix backspace in the username login prompt
+Date: Thu, 29 Apr 2021 17:43:48 +0300
+Message-Id: <20210429144348.7950-1-egori@altlinux.org>
+X-Mailer: git-send-email 2.29.3
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210429090520.zryruetjqn6yw4pz@omega.lan>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=194.107.17.39; envelope-from=egori@altlinux.org;
+ helo=air.basealt.ru
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -53,31 +44,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Apr 2021 14:33:01 -0000
+X-List-Received-Date: Thu, 29 Apr 2021 14:44:36 -0000
 
-On Thu, Apr 29, 2021 at 11:05:20AM +0200, Carlos Maiolino wrote:
-> On Thu, Apr 22, 2021 at 05:15:31PM +0200, Javier Martinez Canillas wrote:
-> > Hello Vladimir,
-> >
-> > On 4/22/21 4:56 PM, Vladimir 'phcoder' Serbinenko wrote:
-> > > Filesystems are not mounted in GRUB. This patch will result in GRUB
-> > > outputting a warning on every access to any XFS that has this flag set,
-> > > even if it is not related to further booting. It will create an excessive
-> > > noise. FS drivers shouldn't print anything except dprintf's
->
-> I see. Good to know, thanks for the information.
->
-> > Do you think we should just ignore the flag then and drop this patch or it is
-> > worth to have some debugging printouts with grub_dprintf("xfs", ... ) ?
->
-> If I understand this correctly, grub can simply ignore the flag, which will make
-> it attempt to read the filesystem anyway.
->
-> Although, if it fails to read the FS for 'some reason', maybe it can print out
-> a debug message then saying such flag was set in the filesystem? This may give
-> some extra information to the user?!
+This patch fixes an old bug when backspace key does not work in the
+username login prompt. It allows BIDI type BN characters (control
+chars like '\b') in the visual line. And when grub_gfxterm_putchar
+recieves this line it successfully processes backspace.
 
-I think it is good idea. Could you prepare a patch?
+Signed-off-by: Egor Ignatov <egori@altlinux.org>
+---
+Hi, I'd like to try to propose this patch again. I'm new to the open
+source community, so any feedback and suggestions will be appreciated.
 
-Daniel
+ grub/grub-core/normal/charset.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/grub/grub-core/normal/charset.c b/grub/grub-core/normal/charset.c
+index b0ab47d73..30e819bdf 100644
+--- a/grub/grub-core/normal/charset.c
++++ b/grub/grub-core/normal/charset.c
+@@ -925,6 +925,7 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+ 	    pop_stack ();
+ 	    break;
+ 	  case GRUB_BIDI_TYPE_BN:
++	    visual_len++;
+ 	    break;
+ 	  case GRUB_BIDI_TYPE_R:
+ 	  case GRUB_BIDI_TYPE_AL:
+-- 
+2.25.4
 
