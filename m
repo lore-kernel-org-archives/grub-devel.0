@@ -1,82 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lc2c3-0005I8-4F
-	for mharc-grub-devel@gnu.org; Thu, 29 Apr 2021 05:05:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56800)
+	id 1lc4wY-00056H-CM
+	for mharc-grub-devel@gnu.org; Thu, 29 Apr 2021 07:34:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59996)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cmaiolino@redhat.com>)
- id 1lc2c1-0005F3-1K
- for grub-devel@gnu.org; Thu, 29 Apr 2021 05:05:33 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:46728)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cmaiolino@redhat.com>)
- id 1lc2bx-000448-QH
- for grub-devel@gnu.org; Thu, 29 Apr 2021 05:05:31 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1619687127;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=kwCd0ypE1UXhgSUeogry9ouIhWoacnK4ONIZXmAt/UI=;
- b=gi18lanj1PA/b/IlkY3I6nQasTh+/pTKAjK0izvrswTLPnCIzcej3KDzrYzNVFey6m8bz/
- qlQLlEj9F/n8cRZgwMhchVzBTSVGCsPli4Dvjp88R+TN4S/NZ+0FFTyQD8evIv7pdENXC0
- gGsfjSEYX4/mFCNE+Bzsae0j76kWxns=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-296-fqj6OPc7NeiLkmkRUflfuw-1; Thu, 29 Apr 2021 05:05:25 -0400
-X-MC-Unique: fqj6OPc7NeiLkmkRUflfuw-1
-Received: by mail-wr1-f71.google.com with SMTP id
- o14-20020a5d474e0000b029010298882dadso23752701wrs.2
- for <grub-devel@gnu.org>; Thu, 29 Apr 2021 02:05:24 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dimitri.ledkov@surgut.co.uk>)
+ id 1lc4wS-00053W-9e
+ for grub-devel@gnu.org; Thu, 29 Apr 2021 07:34:52 -0400
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f]:38603)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dimitri.ledkov@surgut.co.uk>)
+ id 1lc4wP-00074M-9u
+ for grub-devel@gnu.org; Thu, 29 Apr 2021 07:34:46 -0400
+Received: by mail-wr1-x42f.google.com with SMTP id k14so16622685wrv.5
+ for <grub-devel@gnu.org>; Thu, 29 Apr 2021 04:34:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=surgut.co.uk; s=google;
+ h=sender:from:to:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=QAHJPuWU2IFIpbR109QikJF4Zmj1z7dvotcmXk7o9/c=;
+ b=dGiwlAD0aFmPXxYQ1T6UMiC0OplTrXQqwFruspWOuHN+f98PHGwvNlNCFktR3/Vt/t
+ N7uD7Q6am5CvAg0lUNHNJqtbKX/W6a1HOYy6hY0xTT/qRa6a95+5qLz6hawbyiKaQEIJ
+ 2kBw8SD50rOK4BDlA7tpkKMCfbde2JCkL8Te8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:references
- :mime-version:content-disposition:in-reply-to;
- bh=kwCd0ypE1UXhgSUeogry9ouIhWoacnK4ONIZXmAt/UI=;
- b=kZnU9Cxtir4RiBrnNSjBEmcx1ZdlVaDT9XF3IpX2KIufFSR0CCRkDbGLlXOQYaiO4U
- vR9GyHC4P+l+OS/vouc35YuQUwhZv4qiKIkGDoAB7YwyjT+/wDkytWqgU/lGHEUXaEM6
- T1dFmtZNJ8i16GBuzvJIrJjyLQ7rOn4MhtHya50Y4FnDRRNSnhzX1MInS5Mxt5rHnee1
- 7hcOgkqBZZ4XUcV8kwqJhlS15/3OJrbn9rBsK43J6a5lOwh+fQYZ/mij+wCduHvN8HlL
- 6oVLQFKtHVMixZL6QxBEMQvuNAzixQqrd3Mpc7SIYHyc+8mu8v5Cd82QZgJ3GnhbJ33Y
- fA0A==
-X-Gm-Message-State: AOAM533pGkroywLnfrf4Rg5TB64CbrJNf10TpU2jvaVbzlNsi2vh6uQT
- u3XtabvntvrsYWDuUbZUpGma34YW2gxp16WLlg+cgP9L8xZxlA3hlflem79R0E51oQGy9n9AuTw
- JkcYa6XxiJmR/16EndzFfTe5bK+9EZyiyAPZMb4QTTNkz0b40z5C3vwYniKfktAi5
-X-Received: by 2002:a5d:6544:: with SMTP id z4mr34607730wrv.246.1619687123413; 
- Thu, 29 Apr 2021 02:05:23 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJwk095AeW1FiX1zlIpBwD/GUGtLRU3+Z6dWVlWYrKKk5pCczDh1m64ARTFk1kkqKKs+IIIeLA==
-X-Received: by 2002:a5d:6544:: with SMTP id z4mr34607711wrv.246.1619687123165; 
- Thu, 29 Apr 2021 02:05:23 -0700 (PDT)
-Received: from omega.lan (ip4-46-39-172-19.cust.nbox.cz. [46.39.172.19])
- by smtp.gmail.com with ESMTPSA id t10sm6801473wmf.16.2021.04.29.02.05.22
+ h=x-gm-message-state:sender:from:to:subject:date:message-id
+ :mime-version:content-transfer-encoding;
+ bh=QAHJPuWU2IFIpbR109QikJF4Zmj1z7dvotcmXk7o9/c=;
+ b=BBrTl+Fn7eogdp7DnL25xkhkNkSbtVORctkQud4hcR1iwmapeME8Z/tOSSaDo4FRI8
+ Lasdmo3cCJlyqBWU3zjYSjYLXhYQu5S3rsPMV91GgWLkQwF7CRcAbwtGdAj6E1l4zRru
+ arE9adlka5HhnMk7q16boAAWp4eznebeYhljhL1Bm5UoTXmyAYgW9PDPVmE+Zif3RiTl
+ LLhWxdT0IKQWSCw2o2SJuetRJMpojOqNJWTPeQPOwFLyLNrJTIMqJsB5K9oD4U/WxFka
+ TkfJHfTw7XItWGIwdpeHjHPIVZQxtZOqhw8qQPJbrJiFOR2m0Xvv5S3g58Lxhu+Q8Ms8
+ /SJA==
+X-Gm-Message-State: AOAM5323fdVFKBV8vqG5l68VriKrJht2amR65+Mj93tcSnNjX9TSbkNq
+ psvGF1DPDWjoMQCJsuLcZi7NZal8RJnyBg==
+X-Google-Smtp-Source: ABdhPJzX1EesaxnUcPApR2A48uxUzoLzWJNGwGxB1I88TwFuxm3fAdggNY3MJf1ENgDQWOK3ucVgkw==
+X-Received: by 2002:a5d:47ad:: with SMTP id 13mr43198390wrb.56.1619696080832; 
+ Thu, 29 Apr 2021 04:34:40 -0700 (PDT)
+Received: from localhost ([2a01:4b00:85fd:d700:fd94:eea5:c82d:4c74])
+ by smtp.gmail.com with ESMTPSA id c2sm3416191wmr.22.2021.04.29.04.34.39
+ for <grub-devel@gnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 29 Apr 2021 02:05:22 -0700 (PDT)
-Date: Thu, 29 Apr 2021 11:05:20 +0200
-From: Carlos Maiolino <cmaiolino@redhat.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH] xfs: Print a warning if the filesystem needs to be
- repaired
-Message-ID: <20210429090520.zryruetjqn6yw4pz@omega.lan>
-References: <20210419151650.207380-1-javierm@redhat.com>
- <CAEaD8JOmo2ncD9uguLexpxZaG83kOuj5WqVXADR3Y_8xxfbq=Q@mail.gmail.com>
- <a2f7bc9e-be97-edf0-3301-b175a17143a9@redhat.com>
+ Thu, 29 Apr 2021 04:34:40 -0700 (PDT)
+Sender: Dimitri John Ledkov <dimitri.ledkov@surgut.co.uk>
+From: Dimitri John Ledkov <xnox@ubuntu.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] unix exec: avoid atexit handlers when child execvp fails
+Date: Thu, 29 Apr 2021 12:34:34 +0100
+Message-Id: <20210429113434.25353-1-xnox@ubuntu.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-In-Reply-To: <a2f7bc9e-be97-edf0-3301-b175a17143a9@redhat.com>
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=cmaiolino@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=cmaiolino@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -29
-X-Spam_score: -3.0
-X-Spam_bar: ---
-X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.22,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
+ envelope-from=dimitri.ledkov@surgut.co.uk; helo=mail-wr1-x42f.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, HEADER_FROM_DIFFERENT_DOMAINS=0.25,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -89,34 +71,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Apr 2021 09:05:33 -0000
+X-List-Received-Date: Thu, 29 Apr 2021 11:34:53 -0000
 
-On Thu, Apr 22, 2021 at 05:15:31PM +0200, Javier Martinez Canillas wrote:
-> Hello Vladimir,
-> 
-> On 4/22/21 4:56 PM, Vladimir 'phcoder' Serbinenko wrote:
-> > Filesystems are not mounted in GRUB. This patch will result in GRUB
-> > outputting a warning on every access to any XFS that has this flag set,
-> > even if it is not related to further booting. It will create an excessive
-> > noise. FS drivers shouldn't print anything except dprintf's
+Functions `grub_util_exec_pipe()` and `grub_util_exec_pipe_stderr()`
+currently call `execvp()`. If the call fails for any reason, the child
+currently calls `exit(127)`. This in turn executes the parents
+`atexit()` handlers from the forked child, and then the same handlers
+are called again from parent. This is usually not desired, and can
+lead to deadlocks, and undesired behaviour.
 
-I see. Good to know, thanks for the information.
+This patch fixes up "unix exec: avoid atexit handlers when child
+exits" further.
 
+Fixes e75cf4a58b5eaf482804e5e1b2cc7d4399df350e
 
-> Do you think we should just ignore the flag then and drop this patch or it is
-> worth to have some debugging printouts with grub_dprintf("xfs", ... ) ?
+Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
+---
+ grub-core/osdep/unix/exec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-If I understand this correctly, grub can simply ignore the flag, which will make
-it attempt to read the filesystem anyway.
-
-Although, if it fails to read the FS for 'some reason', maybe it can print out
-a debug message then saying such flag was set in the filesystem? This may give
-some extra information to the user?!
-
-Cheers.
-
-
+diff --git a/grub-core/osdep/unix/exec.c b/grub-core/osdep/unix/exec.c
+index db3259f650..e8db9202fb 100644
+--- a/grub-core/osdep/unix/exec.c
++++ b/grub-core/osdep/unix/exec.c
+@@ -188,7 +188,7 @@ grub_util_exec_pipe (const char *const *argv, int *fd)
+       close (pipe_fd[1]);
+ 
+       execvp ((char *) argv[0], (char **) argv);
+-      exit (127);
++      _exit (127);
+     }
+   else
+     {
+@@ -234,7 +234,7 @@ grub_util_exec_pipe_stderr (const char *const *argv, int *fd)
+       close (pipe_fd[1]);
+ 
+       execvp ((char *) argv[0], (char **) argv);
+-      exit (127);
++      _exit (127);
+     }
+   else
+     {
 -- 
-Carlos
+2.27.0
 
 
