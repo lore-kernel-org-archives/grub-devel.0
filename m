@@ -1,84 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1leCxr-0007yT-2v
-	for mharc-grub-devel@gnu.org; Wed, 05 May 2021 04:33:03 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36214)
+	id 1leHap-0006Av-1C
+	for mharc-grub-devel@gnu.org; Wed, 05 May 2021 09:29:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55480)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1leCxo-0007vO-Td
- for grub-devel@gnu.org; Wed, 05 May 2021 04:33:00 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:28220)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1leCxm-0001bW-7i
- for grub-devel@gnu.org; Wed, 05 May 2021 04:33:00 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1620203577;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=K0TmfrxbduMQEfI8LZxBDLSPytjbNa64Uol5h1wwI2k=;
- b=GhxUojPoWbBqKJsXYogXIH6T5phKSYz80hBs73QLpe9IjnzIoWoyRzxtsWepft5ZU0yR/G
- MSjBxtniwuMjvDZhLxTEfZQzio1s14rJHHKLcyljKq8SfZ4EyFqx7ii0zpwO9rOZ+sRtzl
- Z7NMw8zzm1p7NVhgCKwrg8y3Eg1x4hQ=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-20-zHahNZbLOjWsj-tZFNS2zA-1; Wed, 05 May 2021 04:32:52 -0400
-X-MC-Unique: zHahNZbLOjWsj-tZFNS2zA-1
-Received: by mail-wr1-f70.google.com with SMTP id
- t5-20020adfb7c50000b029010dd0bb24cfso415094wre.2
- for <grub-devel@gnu.org>; Wed, 05 May 2021 01:32:52 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <w.proxy.m@gmail.com>)
+ id 1leE0p-000899-3Q
+ for grub-devel@gnu.org; Wed, 05 May 2021 05:40:11 -0400
+Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a]:53123)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <w.proxy.m@gmail.com>)
+ id 1leE0l-0006tw-1t
+ for grub-devel@gnu.org; Wed, 05 May 2021 05:40:10 -0400
+Received: by mail-pj1-x102a.google.com with SMTP id ge1so507891pjb.2
+ for <grub-devel@gnu.org>; Wed, 05 May 2021 02:40:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:reply-to:from:date:message-id
+ :subject:to; bh=EKyeyIOjVcSYTykgngjjhznxHZbSLRdLihhF2BjOhUA=;
+ b=jcMTeEECuFaT1sMOd5jMocx+gcuPwbWAQVPNfP0X+Tp62G8EDUHda5DlqWFt1MQj3F
+ 4975cyNLs/GgAhscMzGddaNYDsJq5VHDqj0QkM73QiRn0LorGc+Hkrcjv56MbFZnyiJU
+ dpgV6XvYfPu65vCerLzy/hGm52k96GdlEmWrFoA/isVOGIZsp3/6lZxWzw6d1EJLxzLQ
+ h3mz/OEePQBoyzluyZfXqU04BPP+SDaF84x6iIq4FD/r4RtxsAE6Hhu9vX+eTUETEYcR
+ Cuao/TXXX3kYqCBJyMaxYuF0dldNHgTBiYLK5Emo4WR5eVf6xlu/u+Net0mR+5+BYCWF
+ /z4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=uiSRC/Gj/DK07sISc0/opMHxy9H4MCaGKMCJ4k5G89o=;
- b=KXUGVqnVcj/5obgzIt5JWkJpV592S4pmxlRNfNPuTK5wercNsLHOXaH482fQNDvarN
- ziyoth+nANDjK5RY5VA2o43pcrR5cO7OK5I5udzsdBiDBQ2jWmhGePmMTCjSdc7BcdSs
- GE0Hbc7etWIDxruO3HTaw/jMhbGNJQcZCCZgi1USpZew5euJeLrdpYiit7gDO9eLycYe
- DCh6i7OSVSDzUL1IjwbqR9G4yNmD/yg0ArVlDd2Ifa8UZfyyqSRLABG2LZEHBPlClTTs
- wmX/h45i2yQkBGxnvruYEEuXOWrTN0t799Wu5yv4icRkHNGk2n371wMF1okTBTtvBK0t
- Ljmg==
-X-Gm-Message-State: AOAM533Ch9wSP0beb2R64vwgq5mG/j+bYeJvvWyZ6aYkecIHraeXci5H
- exfgLWP3owQTj+QkG6L4WPUvROwn1WeVn/JWU4WxRFob16Trs5acBCr1XYsUdquJwNuTAPGThNw
- uTF9ULevkkB0fTXjOD+nep3di5wiQ4aa4vTv3Ph7X1o5hTxsBYs3HTvTJK+pcAQ==
-X-Received: by 2002:a1c:7c1a:: with SMTP id x26mr8691663wmc.22.1620203570173; 
- Wed, 05 May 2021 01:32:50 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJz5PRMxc8mgnaMrcW+b0Ay0+8lOifqegKfVXefXADeNT7GgA/9NEPuWzWO/mjzvmjNmLDU24g==
-X-Received: by 2002:a1c:7c1a:: with SMTP id x26mr8691634wmc.22.1620203569880; 
- Wed, 05 May 2021 01:32:49 -0700 (PDT)
-Received: from minerva.redhat.com ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id d9sm9902441wrp.47.2021.05.05.01.32.48
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 05 May 2021 01:32:49 -0700 (PDT)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Eric Sandeen <esandeen@redhat.com>,
- Carlos Maiolino <cmaiolino@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: [2.06 RELEASE PATCH 1/3] fs: Use 64bit type for filesystem timestamp
-Date: Wed,  5 May 2021 10:32:31 +0200
-Message-Id: <20210505083233.332691-2-javierm@redhat.com>
-X-Mailer: git-send-email 2.31.1
-In-Reply-To: <20210505083233.332691-1-javierm@redhat.com>
-References: <20210505083233.332691-1-javierm@redhat.com>
+ h=x-gm-message-state:mime-version:references:in-reply-to:reply-to
+ :from:date:message-id:subject:to;
+ bh=EKyeyIOjVcSYTykgngjjhznxHZbSLRdLihhF2BjOhUA=;
+ b=rvxPwodT1avPdeFSW3ww4nmmGEO8VQlWjsrfD0Wq1+0y4ugXxneDEjZRkaVQlTrygR
+ dl03JvMdWRrcv9/FxLPHgxxoJtikAiVQDaT+xx3NvMLzwthOGriRdc1WspAW6PBM7B3Y
+ yQsXQ5mtBOByKY3zRIfNJec+U8tkAtIntZSrARpN/lk3UQoz8p8IYlurmY8kYn6u4E8H
+ /Gdbsmpwc57806gXeTxKrjvDeANoAwkYuGojeBJlBwrYx2stemNaaTqUYOTMmQcO6dUH
+ xAypRL+qmch5EHCgWNsvJj535nHQ/bbdmEgH+qBwNDH7MSrQjhW2ZwpjeMV5PVGNOY+M
+ 1l6Q==
+X-Gm-Message-State: AOAM533hJ7QXwftWVmQLDGi1LGCA+g/X7zAh7pGUyMsJQKNbvPbkF1F2
+ hJJWv4tkyZkuVOiQQjv1pHhb9/uk9R3vTfPtzretAKOBmm0=
+X-Google-Smtp-Source: ABdhPJzVZNh6a6AS1BMwFMx4AMJ2nPzmxZ5V8uK/xe/jLpr4/1bcUUyOl9Prpc50wsRPPtkC7WBIWZuddy+zeTGTvS0=
+X-Received: by 2002:a17:90a:4298:: with SMTP id
+ p24mr10354309pjg.144.1620207604554; 
+ Wed, 05 May 2021 02:40:04 -0700 (PDT)
 MIME-Version: 1.0
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -23
-X-Spam_score: -2.4
-X-Spam_bar: --
-X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
- RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+References: <CANTg=Qj3vMern005jEMmUs2dWvi0oJ9Y3aoS4ocsrD91KoXW5Q@mail.gmail.com>
+In-Reply-To: <CANTg=Qj3vMern005jEMmUs2dWvi0oJ9Y3aoS4ocsrD91KoXW5Q@mail.gmail.com>
+Reply-To: w.proxy.m@gmail.com
+From: "Mikhail B. WproxyM" <w.proxy.m@gmail.com>
+Date: Wed, 5 May 2021 12:39:53 +0300
+Message-ID: <CANTg=QgWdsyQJqA43txuS_wsrYcJt0UVQsfS-d_1Q59oKkWL9w@mail.gmail.com>
+Subject: Fwd: boot/grub2: grub-core-build-fixes-for-i386 (grub-2.04 +
+ binutils-2.35.2 + pseudo-op .code64)
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="000000000000bb6ec005c191fa79"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
+ envelope-from=w.proxy.m@gmail.com; helo=mail-pj1-x102a.google.com
+X-Spam_score_int: -6
+X-Spam_score: -0.7
+X-Spam_bar: /
+X-Spam_report: (-0.7 / 5.0 requ) BAYES_05=-0.5, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 05 May 2021 09:29:32 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -90,335 +72,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 May 2021 08:33:01 -0000
+X-List-Received-Date: Wed, 05 May 2021 09:40:11 -0000
 
-From: Carlos Maiolino <cmaiolino@redhat.com>
+--000000000000bb6ec005c191fa79
+Content-Type: text/plain; charset="UTF-8"
 
-Some filesystems nowadays uses 64bit types for timestamps, so, update
-grub_dirhook_info struct to use an int64 type to store mtime. This also
-updates grub_unixtime2datetime() to receive a 64-bit timestamp
-argument and do 64bit-safe divisions.
+We are using binutils-2.35.2+ (later then 2.29.1), grub-2.04,
+cross-compiling on recent buildroot under i386/i686 and getting error:
 
-All the remaining conversion from 32 to 64 should be safe, as 32 to 64
-attributions will be implicitly casted. The most crictical part in the
-32 to 64bits conversion is on grub_unixtime2datetime() where it needs
-to deal with the 64bit type, specially with division in x86_architectures,
-so, for that, the grub_divmod64() helper has been used.
+> lib/i386/relocator64.S:66: Error: unknown pseudo-op: `.code64'
 
-These changes enables grub to support dates beyond y2038.
+So, the working patch is attached. Please add it to grub2.
 
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
----
+Sources:
+1) https://debbugs.gnu.org/cgi/bugreport.cgi?bug=41982 (Jul 2020)
+2) http://archive.linuxfromscratch.org/mail-archives/lfs-support/2018-January/051723.html
 
- grub-core/fs/affs.c          |  2 +-
- grub-core/fs/ext2.c          |  2 +-
- grub-core/fs/fat.c           |  4 ++--
- grub-core/fs/hfs.c           |  2 +-
- grub-core/fs/hfsplus.c       |  2 +-
- grub-core/fs/iso9660.c       |  6 +++---
- grub-core/fs/nilfs2.c        |  2 +-
- grub-core/fs/squash4.c       |  2 +-
- grub-core/fs/ufs.c           |  2 +-
- grub-core/fs/zfs/zfs.c       |  2 +-
- grub-core/lib/datetime.c     | 15 ++++++++++++---
- grub-core/net/bootp.c        |  2 +-
- grub-core/normal/misc.c      |  2 +-
- grub-core/tests/sleep_test.c |  4 ++--
- include/grub/datetime.h      |  4 ++--
- include/grub/fs.h            |  4 ++--
- 16 files changed, 33 insertions(+), 24 deletions(-)
+--
+Best regards
 
-diff --git a/grub-core/fs/affs.c b/grub-core/fs/affs.c
-index 230e26af0f8..cafcd0fba91 100644
---- a/grub-core/fs/affs.c
-+++ b/grub-core/fs/affs.c
-@@ -641,7 +641,7 @@ grub_affs_label (grub_device_t device, char **label)
- }
- 
- static grub_err_t
--grub_affs_mtime (grub_device_t device, grub_int32_t *t)
-+grub_affs_mtime (grub_device_t device, grub_int64_t *t)
- {
-   struct grub_affs_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c
-index 848bf939dba..e7dd78e6635 100644
---- a/grub-core/fs/ext2.c
-+++ b/grub-core/fs/ext2.c
-@@ -1055,7 +1055,7 @@ grub_ext2_uuid (grub_device_t device, char **uuid)
- 
- /* Get mtime.  */
- static grub_err_t
--grub_ext2_mtime (grub_device_t device, grub_int32_t *tm)
-+grub_ext2_mtime (grub_device_t device, grub_int64_t *tm)
- {
-   struct grub_ext2_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-index 7f775a17038..dd82e4ee35d 100644
---- a/grub-core/fs/fat.c
-+++ b/grub-core/fs/fat.c
-@@ -737,7 +737,7 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
-  * https://docs.microsoft.com/en-us/windows/win32/fileio/exfat-specification
-  */
- static int
--grub_exfat_timestamp (grub_uint32_t field, grub_uint8_t msec, grub_int32_t *nix) {
-+grub_exfat_timestamp (grub_uint32_t field, grub_uint8_t msec, grub_int64_t *nix) {
-   struct grub_datetime datetime = {
-     .year   = (field >> 25) + 1980,
-     .month  = (field & 0x01E00000) >> 21,
-@@ -891,7 +891,7 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
-  * https://www.ecma-international.org/publications/files/ECMA-ST/Ecma-107.pdf
-  */
- static int
--grub_fat_timestamp (grub_uint16_t time, grub_uint16_t date, grub_int32_t *nix) {
-+grub_fat_timestamp (grub_uint16_t time, grub_uint16_t date, grub_int64_t *nix) {
-   struct grub_datetime datetime = {
-     .year   = (date >> 9) + 1980,
-     .month  = (date & 0x01E0) >> 5,
-diff --git a/grub-core/fs/hfs.c b/grub-core/fs/hfs.c
-index 9a5b7bbe906..f419965d154 100644
---- a/grub-core/fs/hfs.c
-+++ b/grub-core/fs/hfs.c
-@@ -1374,7 +1374,7 @@ grub_hfs_label (grub_device_t device, char **label)
- }
- 
- static grub_err_t
--grub_hfs_mtime (grub_device_t device, grub_int32_t *tm)
-+grub_hfs_mtime (grub_device_t device, grub_int64_t *tm)
- {
-   struct grub_hfs_data *data;
- 
-diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
-index 2a69055c7ec..19c7b336798 100644
---- a/grub-core/fs/hfsplus.c
-+++ b/grub-core/fs/hfsplus.c
-@@ -1083,7 +1083,7 @@ grub_hfsplus_label (grub_device_t device, char **label)
- 
- /* Get mtime.  */
- static grub_err_t
--grub_hfsplus_mtime (grub_device_t device, grub_int32_t *tm)
-+grub_hfsplus_mtime (grub_device_t device, grub_int64_t *tm)
- {
-   struct grub_hfsplus_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-index 5ec4433b8f8..ac011950a64 100644
---- a/grub-core/fs/iso9660.c
-+++ b/grub-core/fs/iso9660.c
-@@ -178,7 +178,7 @@ static grub_dl_t my_mod;
- 
- 
- static grub_err_t
--iso9660_to_unixtime (const struct grub_iso9660_date *i, grub_int32_t *nix)
-+iso9660_to_unixtime (const struct grub_iso9660_date *i, grub_int64_t *nix)
- {
-   struct grub_datetime datetime;
-   
-@@ -206,7 +206,7 @@ iso9660_to_unixtime (const struct grub_iso9660_date *i, grub_int32_t *nix)
- }
- 
- static int
--iso9660_to_unixtime2 (const struct grub_iso9660_date2 *i, grub_int32_t *nix)
-+iso9660_to_unixtime2 (const struct grub_iso9660_date2 *i, grub_int64_t *nix)
- {
-   struct grub_datetime datetime;
- 
-@@ -1107,7 +1107,7 @@ grub_iso9660_uuid (grub_device_t device, char **uuid)
- 
- /* Get writing time of filesystem. */
- static grub_err_t 
--grub_iso9660_mtime (grub_device_t device, grub_int32_t *timebuf)
-+grub_iso9660_mtime (grub_device_t device, grub_int64_t *timebuf)
- {
-   struct grub_iso9660_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/nilfs2.c b/grub-core/fs/nilfs2.c
-index 9b76982b3b0..3c248a910b4 100644
---- a/grub-core/fs/nilfs2.c
-+++ b/grub-core/fs/nilfs2.c
-@@ -1186,7 +1186,7 @@ grub_nilfs2_uuid (grub_device_t device, char **uuid)
- 
- /* Get mtime.  */
- static grub_err_t
--grub_nilfs2_mtime (grub_device_t device, grub_int32_t * tm)
-+grub_nilfs2_mtime (grub_device_t device, grub_int64_t * tm)
- {
-   struct grub_nilfs2_data *data;
-   grub_disk_t disk = device->disk;
-diff --git a/grub-core/fs/squash4.c b/grub-core/fs/squash4.c
-index a5f35c10e2f..6dd731e231e 100644
---- a/grub-core/fs/squash4.c
-+++ b/grub-core/fs/squash4.c
-@@ -1003,7 +1003,7 @@ grub_squash_close (grub_file_t file)
- }
- 
- static grub_err_t
--grub_squash_mtime (grub_device_t dev, grub_int32_t *tm)
-+grub_squash_mtime (grub_device_t dev, grub_int64_t *tm)
- {
-   struct grub_squash_data *data = 0;
- 
-diff --git a/grub-core/fs/ufs.c b/grub-core/fs/ufs.c
-index fca46baa19d..34a698b71b8 100644
---- a/grub-core/fs/ufs.c
-+++ b/grub-core/fs/ufs.c
-@@ -837,7 +837,7 @@ grub_ufs_uuid (grub_device_t device, char **uuid)
- 
- /* Get mtime.  */
- static grub_err_t
--grub_ufs_mtime (grub_device_t device, grub_int32_t *tm)
-+grub_ufs_mtime (grub_device_t device, grub_int64_t *tm)
- {
-   struct grub_ufs_data *data = 0;
- 
-diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
-index f9e755197c5..cf4d2ab189a 100644
---- a/grub-core/fs/zfs/zfs.c
-+++ b/grub-core/fs/zfs/zfs.c
-@@ -3771,7 +3771,7 @@ zfs_uuid (grub_device_t device, char **uuid)
- }
- 
- static grub_err_t 
--zfs_mtime (grub_device_t device, grub_int32_t *mt)
-+zfs_mtime (grub_device_t device, grub_int64_t *mt)
- {
-   struct grub_zfs_data *data;
-   grub_zfs_endian_t ub_endian = GRUB_ZFS_UNKNOWN_ENDIAN;
-diff --git a/grub-core/lib/datetime.c b/grub-core/lib/datetime.c
-index 95b8c9ff5e3..3e84fa1dbc4 100644
---- a/grub-core/lib/datetime.c
-+++ b/grub-core/lib/datetime.c
-@@ -19,6 +19,7 @@
- 
- #include <grub/datetime.h>
- #include <grub/i18n.h>
-+#include <grub/misc.h>
- 
- static const char *const grub_weekday_names[] =
- {
-@@ -60,9 +61,10 @@ grub_get_weekday_name (struct grub_datetime *datetime)
- 
- 
- void
--grub_unixtime2datetime (grub_int32_t nix, struct grub_datetime *datetime)
-+grub_unixtime2datetime (grub_int64_t nix, struct grub_datetime *datetime)
- {
-   int i;
-+  grub_uint64_t rem;
-   grub_uint8_t months[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-   /* In the period of validity of unixtime all years divisible by 4
-      are bissextile*/
-@@ -75,9 +77,16 @@ grub_unixtime2datetime (grub_int32_t nix, struct grub_datetime *datetime)
-   unsigned secs_in_day;
-   /* Transform C divisions and modulos to mathematical ones */
-   if (nix < 0)
--    days_epoch = -(((unsigned) (SECPERDAY-nix-1)) / SECPERDAY);
-+    /*
-+     * the division here shouldn't be larger than INT_MAX,
-+     * so, it's safe to store the result back in an int
-+     */
-+    days_epoch = -(grub_divmod64(((grub_int64_t)(SECPERDAY) - nix - 1),
-+			        SECPERDAY,
-+				&rem));
-   else
--    days_epoch = ((unsigned) nix) / SECPERDAY;
-+    days_epoch = grub_divmod64(nix, SECPERDAY, &rem);
-+
-   secs_in_day = nix - days_epoch * SECPERDAY;
-   days = days_epoch + 69 * DAYSPERYEAR + 17;
- 
-diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index e33be51f83b..6fb5627025d 100644
---- a/grub-core/net/bootp.c
-+++ b/grub-core/net/bootp.c
-@@ -468,7 +468,7 @@ send_dhcp_packet (struct grub_net_network_level_interface *iface)
-   grub_err_t err;
-   struct grub_net_bootp_packet *pack;
-   struct grub_datetime date;
--  grub_int32_t t = 0;
-+  grub_int64_t t = 0;
-   struct grub_net_buff *nb;
-   struct udphdr *udph;
-   grub_net_network_level_address_t target;
-diff --git a/grub-core/normal/misc.c b/grub-core/normal/misc.c
-index 8bb6da31fb3..f7e9e3ac4a1 100644
---- a/grub-core/normal/misc.c
-+++ b/grub-core/normal/misc.c
-@@ -136,7 +136,7 @@ grub_normal_print_device_info (const char *name)
- 	    }
- 	  if (fs->fs_mtime)
- 	    {
--	      grub_int32_t tm;
-+	      grub_int64_t tm;
- 	      struct grub_datetime datetime;
- 	      (fs->fs_mtime) (dev, &tm);
- 	      if (grub_errno == GRUB_ERR_NONE)
-diff --git a/grub-core/tests/sleep_test.c b/grub-core/tests/sleep_test.c
-index 3d11c717cb7..63f6713165f 100644
---- a/grub-core/tests/sleep_test.c
-+++ b/grub-core/tests/sleep_test.c
-@@ -32,7 +32,7 @@ static void
- sleep_test (void)
- {
-   struct grub_datetime st, en;
--  grub_int32_t stu = 0, enu = 0;
-+  grub_int64_t stu = 0, enu = 0;
-   int is_delayok;
-   grub_test_assert (!grub_get_datetime (&st), "Couldn't retrieve start time");
-   grub_millisleep (10000);
-@@ -45,7 +45,7 @@ sleep_test (void)
-   if (enu - stu >= 15 && enu - stu <= 17)
-     is_delayok = 1;
- #endif
--  grub_test_assert (is_delayok, "Interval out of range: %d", enu-stu);
-+  grub_test_assert (is_delayok, "Interval out of range: %lld", enu-stu);
- 
- }
- 
-diff --git a/include/grub/datetime.h b/include/grub/datetime.h
-index fef281404d7..23ae0791ced 100644
---- a/include/grub/datetime.h
-+++ b/include/grub/datetime.h
-@@ -48,11 +48,11 @@ grub_err_t grub_set_datetime (struct grub_datetime *datetime);
- int grub_get_weekday (struct grub_datetime *datetime);
- const char *grub_get_weekday_name (struct grub_datetime *datetime);
- 
--void grub_unixtime2datetime (grub_int32_t nix,
-+void grub_unixtime2datetime (grub_int64_t nix,
- 			     struct grub_datetime *datetime);
- 
- static inline int
--grub_datetime2unixtime (const struct grub_datetime *datetime, grub_int32_t *nix)
-+grub_datetime2unixtime (const struct grub_datetime *datetime, grub_int64_t *nix)
- {
-   grub_int32_t ret;
-   int y4, ay;
-diff --git a/include/grub/fs.h b/include/grub/fs.h
-index 302e48d4b50..026bc3bb861 100644
---- a/include/grub/fs.h
-+++ b/include/grub/fs.h
-@@ -39,7 +39,7 @@ struct grub_dirhook_info
-   unsigned mtimeset:1;
-   unsigned case_insensitive:1;
-   unsigned inodeset:1;
--  grub_int32_t mtime;
-+  grub_int64_t mtime;
-   grub_uint64_t inode;
- };
- 
-@@ -81,7 +81,7 @@ struct grub_fs
-   grub_err_t (*fs_uuid) (grub_device_t device, char **uuid);
- 
-   /* Get writing time of filesystem. */
--  grub_err_t (*fs_mtime) (grub_device_t device, grub_int32_t *timebuf);
-+  grub_err_t (*fs_mtime) (grub_device_t device, grub_int64_t *timebuf);
- 
- #ifdef GRUB_UTIL
-   /* Determine sectors available for embedding.  */
--- 
-2.31.1
+--000000000000bb6ec005c191fa79
+Content-Type: application/x-patch; 
+	name="0150-grub-core-build-fixes-for-i386.patch"
+Content-Disposition: attachment; 
+	filename="0150-grub-core-build-fixes-for-i386.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_knptzl9r0>
+X-Attachment-Id: f_knptzl9r0
 
+RnJvbSAyNzA2Njc1NDAxNDZmOGVmOWVhN2E0NDI1OGE3MWIzODM3YTdhZjRhIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiAiSmFuIChqYW5uZWtlKSBOaWV1d2VuaHVpemVuIiA8amFubmVr
+ZUBnbnUub3JnPgpEYXRlOiBTdW4sIDIxIEp1biAyMDIwIDE1OjEwOjQwICswMjAwClN1YmplY3Q6
+IFtQQVRDSF0gZ3J1Yi1jb3JlOiBCdWlsZCBmaXhlcyBmb3IgaTM4NgoKKiBncnViLWNvcmUvbGli
+L2kzODYvcmVsb2NhdG9yNjQuUzogQXZvaWQgeDg2XzY0IGluc3RydWN0aW9ucyBvbiBpMzg2Lgot
+LS0KIGdydWItY29yZS9saWIvaTM4Ni9yZWxvY2F0b3I2NC5TIHwgMjYgKysrKysrKysrKysrKysr
+KysrKysrKysrKy0KIDEgZmlsZSBjaGFuZ2VkLCAyNSBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9u
+KC0pCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2xpYi9pMzg2L3JlbG9jYXRvcjY0LlMgYi9ncnVi
+LWNvcmUvbGliL2kzODYvcmVsb2NhdG9yNjQuUwppbmRleCAxNDhmMzhhZGIuLjQ1ZmVkOTQ0NCAx
+MDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2xpYi9pMzg2L3JlbG9jYXRvcjY0LlMKKysrIGIvZ3J1Yi1j
+b3JlL2xpYi9pMzg2L3JlbG9jYXRvcjY0LlMKQEAgLTYzLDcgKzYzLDkgQEAgVkFSSUFCTEUoZ3J1
+Yl9yZWxvY2F0b3I2NF9jcjMpCiAJbW92cQklcmF4LCAlY3IzCiAjZW5kaWYKIAorI2lmZGVmIF9f
+eDg2XzY0X18KIAkuY29kZTY0CisjZW5kaWYKIAogCS8qIG1vdiBpbW02NCwgJXJheCAqLwogCS5i
+eXRlIAkweDQ4CkBAIC03MSw3ICs3MywxNCBAQCBWQVJJQUJMRShncnViX3JlbG9jYXRvcjY0X2Ny
+MykKIFZBUklBQkxFKGdydWJfcmVsb2NhdG9yNjRfcnNwKQogCS5xdWFkCTAKIAorI2lmbmRlZiBf
+X3g4Nl82NF9fCisJLyogbW92cQklcmF4LCAlcnNwICovCisJLmJ5dGUgCTB4NDgKKwkuYnl0ZQkw
+eDg5CisJLmJ5dGUJMHhjNAorI2Vsc2UKIAltb3ZxCSVyYXgsICVyc3AKKyNlbmRpZgogCiAjaWZk
+ZWYgR1JVQl9NQUNISU5FX0VGSQogCWptcAlMT0NBTChza2lwX2VmaV9zdGFja19hbGlnbikKQEAg
+LTk1LDggKzEwNCwxNSBAQCBMT0NBTChza2lwX2VmaV9zdGFja19hbGlnbik6CiBWQVJJQUJMRShn
+cnViX3JlbG9jYXRvcjY0X3JzaSkKIAkucXVhZAkwCiAKKyNpZm5kZWYJX194ODZfNjRfXworCS8q
+IG1vdnEJJXJheCwgJXJzaSAqLworCS5ieXRlIAkweDQ4CisJLmJ5dGUJMHg4OQorCS5ieXRlIAkw
+eGM2CisjZWxzZQogCW1vdnEJJXJheCwgJXJzaQotCQorI2VuZGlmCisKIAkvKiBtb3YgaW1tNjQs
+ICVyYXggKi8KIAkuYnl0ZSAJMHg0OAogCS5ieXRlCTB4YjgKQEAgLTEyOCw2ICsxNDQsMTQgQEAg
+VkFSSUFCTEUoZ3J1Yl9yZWxvY2F0b3I2NF9yZHgpCiAjaWZkZWYgX19BUFBMRV9fCiAJLmJ5dGUg
+MHhmZiwgMHgyNQogCS5xdWFkIDAKKyNlbGlmICFkZWZpbmVkIChfX3g4Nl82NF9fKQorCS8qIGpt
+cCAqTE9DQUwoanVtcF9hZGRyKSAoJXJpcCkgKi8KKwkuYnl0ZSAweGZmCisgICAgICAgIC5ieXRl
+IDB4MjUKKwkuYnl0ZSAwCisJLmJ5dGUgMAorCS5ieXRlIDAKKwkuYnl0ZSAwCiAjZWxzZQogCWpt
+cCAqTE9DQUwoanVtcF9hZGRyKSAoJXJpcCkKICNlbmRpZgotLSAKSmFuIE5pZXV3ZW5odWl6ZW4g
+PGphbm5la2VAZ251Lm9yZz4gfCBHTlUgTGlseVBvbmQgaHR0cDovL2xpbHlwb25kLm9yZwpGcmVl
+bGFuY2UgSVQgaHR0cDovL0pveW9mU291cmNlLmNvbSB8IEF2YXRhcsKuIGh0dHA6Ly9BdmF0YXJB
+Y2FkZW15LmNvbQoK
+--000000000000bb6ec005c191fa79--
 
