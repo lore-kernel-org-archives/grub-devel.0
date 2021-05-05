@@ -1,40 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ldz1y-00086y-U8
-	for mharc-grub-devel@gnu.org; Tue, 04 May 2021 13:40:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51490)
+	id 1leCxn-0007tH-Tl
+	for mharc-grub-devel@gnu.org; Wed, 05 May 2021 04:32:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36192)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ldz1v-00086q-23
- for grub-devel@gnu.org; Tue, 04 May 2021 13:40:20 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:39682)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ldz1i-0005SL-QR
- for grub-devel@gnu.org; Tue, 04 May 2021 13:40:13 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:41176 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2092090AbhEDRkB (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 4 May 2021 19:40:01 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 4 May 2021 19:39:57 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Dimitri John Ledkov <xnox@ubuntu.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] grub-install: Add backup and restore
-Message-ID: <20210504173957.cmm7xhkhdlahhjbd@tomti.i.net-space.pl>
-References: <20210429113637.25476-1-xnox@ubuntu.com>
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1leCxm-0007pi-2v
+ for grub-devel@gnu.org; Wed, 05 May 2021 04:32:58 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:20492)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1leCxj-0001ZK-8C
+ for grub-devel@gnu.org; Wed, 05 May 2021 04:32:57 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1620203574;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=X1PGHtoz/IJ8GEEbIt7eVqLqIrUMTS2bU7xrWIC2svg=;
+ b=SDsMyG9PcEcMsDqXXT7Qih2oxWDMr4yYJnVpUr/L7LW9VxsDVulflxS/pY7ndmssgRSwh8
+ ge2T28/jVUCXbhsvdM+WIcg4wjrIrHutGTJqA/l2c22d6Hr/q+wm5pys2or8B9LWXa+thz
+ WO9aVmIvVVKeywAxXJrh4pfgTGJ81eo=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-411-iYkxP01KPIO9rJFIZmUzuA-1; Wed, 05 May 2021 04:32:52 -0400
+X-MC-Unique: iYkxP01KPIO9rJFIZmUzuA-1
+Received: by mail-wr1-f70.google.com with SMTP id
+ u5-20020adf9e050000b029010df603f280so392310wre.18
+ for <grub-devel@gnu.org>; Wed, 05 May 2021 01:32:52 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=GIPdxMMRY3EF7Fo8n4gydroTWBwYB2yP+8jTSfAVhEg=;
+ b=FR0UCIN4s0QzI0ttRrEK17n/XzZ9k0iw6dNrcc0wiglhvDgbOmM4joGYA2oh3H90kj
+ cwPU0vpugTs3TyL0v6AGQ5FuEJjRD4VTrt066aR1Wi7U4CBLxj85M43tqhBLX75Sg2zA
+ DTge1De6n01xS/L5zG2Q7cXuTPIK2U6shktGWH/ykPW0s8pLbScAARRnohlROFnwawaH
+ r/JXPML5eI7xN/Ja0YDkx38ZU/VgeBQbzw/7Vpy9bIwMAi0qrIh8aFZS4u4Qf18I3JI1
+ a4pyl7WRYWmuiXHLa2j4BqGSPSg4F1fm+G/vpbw6EAjUeX1hkMIhvc0kPZqbB9ylin5J
+ UBaQ==
+X-Gm-Message-State: AOAM530qYnF+7HveZk0AfkT6G/VGJAUIgp9KnJ4YBoH8WAkk+IUCBSdL
+ ZEkf4fqHFpoVRWXjqCit4Ago8I+K5oUQjlG7q9Yd86MwnRk+fSRWGhkKsIs1/+8tk4F+Pf5hCUI
+ oih3fxgzePjJw/bB1KN8tTe5KgwR2LDy7QO4I6bBRq6QdcssULLN3lytdKn0uLQ==
+X-Received: by 2002:a1c:b342:: with SMTP id c63mr32031266wmf.162.1620203570931; 
+ Wed, 05 May 2021 01:32:50 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJzWcRE+ayeU8rWg0j7AvGGOKXT3M9AyPAKoWcGnRuzNYoHuBC9JMmjF7CmDv+6Jd4E0Fg3vrg==
+X-Received: by 2002:a1c:b342:: with SMTP id c63mr32031250wmf.162.1620203570726; 
+ Wed, 05 May 2021 01:32:50 -0700 (PDT)
+Received: from minerva.redhat.com ([92.176.231.106])
+ by smtp.gmail.com with ESMTPSA id d9sm9902441wrp.47.2021.05.05.01.32.50
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 05 May 2021 01:32:50 -0700 (PDT)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Eric Sandeen <esandeen@redhat.com>,
+ Carlos Maiolino <cmaiolino@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: [2.06 RELEASE PATCH 2/3] fs/xfs: Add bigtime incompat feature support
+Date: Wed,  5 May 2021 10:32:32 +0200
+Message-Id: <20210505083233.332691-3-javierm@redhat.com>
+X-Mailer: git-send-email 2.31.1
+In-Reply-To: <20210505083233.332691-1-javierm@redhat.com>
+References: <20210505083233.332691-1-javierm@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210429113637.25476-1-xnox@ubuntu.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"
+Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -23
+X-Spam_score: -2.4
+X-Spam_bar: --
+X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -48,393 +90,175 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 May 2021 17:40:20 -0000
+X-List-Received-Date: Wed, 05 May 2021 08:32:58 -0000
 
-Hey,
+From: Carlos Maiolino <cmaiolino@redhat.com>
 
-In general much better but...
+XFS filesystem now supports bigtime feature, to overcome y2038 problem.
+This patch makes grub able to support xfs filesystems with this feature
+enabled.
 
-On Thu, Apr 29, 2021 at 12:36:37PM +0100, Dimitri John Ledkov wrote:
-> Refactor clean_grub_dir to create a backup of all the files, instead
-> of just irrevocably removing them as the first action. If available,
-> register atexit handle to restore the backup if errors occur before
-> point of no return, or remove the backup if everything was
-> successful. If atexit is not available, the backup remains on disk for
-> manual recovery.
->
-> Some platforms defined a point of no return, i.e. after modules & core
-> images were updated. Failures from any commands after that stage are
-> ignored, and backup is cleanedup. For example, on EFI platforms update
-> is not reverted when efibootmgr fails.
->
-> Extra care is taken to ensure atexit handler is only invoked by the
-> parent process and not any children forks. Some older grub codebases
-> can invoke parent atexit hooks from forks, which can mess up the
-> backup.
->
-> This allows safer upgrades of MBR & modules, such that
-> modules/images/fonts/translations are consistent with MBR in case of
-> errors. For example accidental grub-install /dev/non-existent-disk
-> currently clobbers and upgrades modules in /boot/grub, despite not
-> actually updating any MBR. This increases peak disk-usage slightly, by
-> requiring temporarily twice the disk space to complete grub-install.
+xfs counter for bigtime enable timestamps starts on 0, which translates
+to INT32_MIN (Dec 31 20:45:52 UTC 1901) in the legacy timestamps. The
+conversion to unix timestamps is made before passing the value to
+grub-core.
 
-I think this last sentence does not parse with the rest of paragraph.
+For this to work properly, grub requires to access flags2 field in the
+xfs ondisk inode, so, the grub_xfs_inode structure has been updated to
+the full ondisk inode size.
 
-Additionally, may I ask you to add a blurb here about the blocklist?
-I think about most important things from the email exchange between
-Micheal and you.
+This patch is enough to make grub work properly with files with
+timestamps up to INT32_MAX (y2038), any file with timestamps bigger than
+this will overflow the counter, causing grub to show wrong timestamps
+(not really much difference on current situation).
 
-> Also add modinfo.sh and *.efi to the cleanup/backup/restore codepath,
-> to ensure it is also cleaned / backed up / restored.
->
-> Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
-> ---
->
->  Changes since v2:
->  - switch from on_exit, to atexit
->  - introduce point of no return flag, as atexit doesn't know about
->    exit status and at times it is desired to declare point of no
->    return earlier and ignore some error.
->  - address review feedback wrt styling
->  - improve reliablity, verify that only parent process calls atexit
->    hook
->
->  configure.ac                |   2 +-
->  include/grub/util/install.h |  11 +++
->  util/grub-install-common.c  | 142 ++++++++++++++++++++++++++++++++----
->  util/grub-install.c         |  33 +++++++--
->  util/grub-mknetdir.c        |   3 +
->  util/grub-mkrescue.c        |   3 +
->  util/grub-mkstandalone.c    |   2 +
->  7 files changed, 172 insertions(+), 24 deletions(-)
->
-> diff --git a/configure.ac b/configure.ac
-> index 74719416c4..a5e94f360e 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -419,7 +419,7 @@ else
->  fi
->
->  # Check for functions and headers.
-> -AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
-> +AC_CHECK_FUNCS(posix_memalign memalign getextmntent atexit)
->  AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
->
->  # glibc 2.25 still includes sys/sysmacros.h in sys/types.h but emits deprecation
-> diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-> index b93c73caac..d729060ce7 100644
-> --- a/include/grub/util/install.h
-> +++ b/include/grub/util/install.h
-> @@ -275,4 +275,15 @@ extern char *grub_install_copy_buffer;
->  int
->  grub_install_is_short_mbrgap_supported (void);
->
-> +/* grub-install-common tries to make backups of modules & auxilary
-> +files, and restore the backup upon failure to install core.img. There
-> +are platforms with additional actions after modules & core got
-> +installed in place. It is a point of no return, as core.img cannot be
-> +reverted from this point onwards, and new modules should be kept
-> +installed. Before performing these additional actions raise
-> +grub_install_backup_ponr flag, this way failure to perform additional
-> +actions will not result in reverting new modules to the old
-> +ones. (i.e. in case efivars updates fails) */
+Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
 
-Could you format comments like it is documented here:
-  https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Comments
+ grub-core/fs/xfs.c | 69 ++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 54 insertions(+), 15 deletions(-)
 
-> +extern size_t grub_install_backup_ponr;
-> +
->  #endif
-> diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-> index b4f28840f1..db7feae7d3 100644
-> --- a/util/grub-install-common.c
-> +++ b/util/grub-install-common.c
-> @@ -185,38 +185,150 @@ grub_install_mkdir_p (const char *dst)
->    free (t);
->  }
->
-> +static int
-> +strcmp_ext (const char *a, const char *b, const char *ext)
-> +{
-> +  char *bsuffix = grub_util_path_concat_ext (1, b, ext);
-> +  int r = strcmp (a, bsuffix);
-> +
-> +  free (bsuffix);
-> +  return r;
-> +}
-> +
-> +enum clean_grub_dir_mode
-> +{
-> +  CLEAN,
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index 43023e03fb3..2ce76ec70f9 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -75,10 +75,15 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ 	 XFS_SB_VERSION2_PROJID32BIT | \
+ 	 XFS_SB_VERSION2_FTYPE)
+ 
++/* Inode flags2 flags */
++#define XFS_DIFLAG2_BIGTIME_BIT	3
++#define XFS_DIFLAG2_BIGTIME	(1 << XFS_DIFLAG2_BIGTIME_BIT)
++
+ /* incompat feature flags */
+-#define XFS_SB_FEAT_INCOMPAT_FTYPE      (1 << 0)        /* filetype in dirent */
+-#define XFS_SB_FEAT_INCOMPAT_SPINODES   (1 << 1)        /* sparse inode chunks */
+-#define XFS_SB_FEAT_INCOMPAT_META_UUID  (1 << 2)        /* metadata UUID */
++#define XFS_SB_FEAT_INCOMPAT_FTYPE	(1 << 0)	/* filetype in dirent */
++#define XFS_SB_FEAT_INCOMPAT_SPINODES	(1 << 1)	/* sparse inode chunks */
++#define XFS_SB_FEAT_INCOMPAT_META_UUID	(1 << 2)	/* metadata UUID */
++#define XFS_SB_FEAT_INCOMPAT_BIGTIME	(1 << 3)	/* large timestamps */
+ 
+ /*
+  * Directory entries with ftype are explicitly handled by GRUB code.
+@@ -92,7 +97,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ #define XFS_SB_FEAT_INCOMPAT_SUPPORTED \
+ 	(XFS_SB_FEAT_INCOMPAT_FTYPE | \
+ 	 XFS_SB_FEAT_INCOMPAT_SPINODES | \
+-	 XFS_SB_FEAT_INCOMPAT_META_UUID)
++	 XFS_SB_FEAT_INCOMPAT_META_UUID | \
++	 XFS_SB_FEAT_INCOMPAT_BIGTIME)
+ 
+ struct grub_xfs_sblock
+ {
+@@ -177,7 +183,7 @@ struct grub_xfs_btree_root
+   grub_uint64_t keys[1];
+ } GRUB_PACKED;
+ 
+-struct grub_xfs_time
++struct grub_xfs_time_legacy
+ {
+   grub_uint32_t sec;
+   grub_uint32_t nanosec;
+@@ -190,20 +196,23 @@ struct grub_xfs_inode
+   grub_uint8_t version;
+   grub_uint8_t format;
+   grub_uint8_t unused2[26];
+-  struct grub_xfs_time atime;
+-  struct grub_xfs_time mtime;
+-  struct grub_xfs_time ctime;
++  grub_uint64_t atime;
++  grub_uint64_t mtime;
++  grub_uint64_t ctime;
+   grub_uint64_t size;
+   grub_uint64_t nblocks;
+   grub_uint32_t extsize;
+   grub_uint32_t nextents;
+   grub_uint16_t unused3;
+   grub_uint8_t fork_offset;
+-  grub_uint8_t unused4[17];
++  grub_uint8_t unused4[37];
++  grub_uint64_t flags2;
++  grub_uint8_t unused5[48];
+ } GRUB_PACKED;
+ 
+-#define XFS_V2_INODE_SIZE sizeof(struct grub_xfs_inode)
+-#define XFS_V3_INODE_SIZE (XFS_V2_INODE_SIZE + 76)
++#define XFS_V3_INODE_SIZE sizeof(struct grub_xfs_inode)
++/* Size of struct grub_xfs_inode until fork_offset (included)*/
++#define XFS_V2_INODE_SIZE (XFS_V3_INODE_SIZE - 92)
+ 
+ struct grub_xfs_dirblock_tail
+ {
+@@ -233,8 +242,6 @@ struct grub_xfs_data
+ 
+ static grub_dl_t my_mod;
+ 
+-
+-
+ static int grub_xfs_sb_hascrc(struct grub_xfs_data *data)
+ {
+   return (data->sblock.version & grub_cpu_to_be16_compile_time(XFS_SB_VERSION_NUMBITS)) ==
+@@ -950,7 +957,6 @@ grub_xfs_mount (grub_disk_t disk)
+   return 0;
+ }
+ 
+-
+ /* Context for grub_xfs_dir.  */
+ struct grub_xfs_dir_ctx
+ {
+@@ -958,6 +964,39 @@ struct grub_xfs_dir_ctx
+   void *hook_data;
+ };
+ 
++/* Bigtime inodes helpers */
++
++#define NSEC_PER_SEC 1000000000L
++#define XFS_BIGTIME_EPOCH_OFFSET (-(grub_int64_t)GRUB_INT32_MIN)
++
++static int grub_xfs_inode_has_bigtime(const struct grub_xfs_inode *inode)
++{
++  return inode->version >= 3 &&
++	(inode->flags2 & grub_cpu_to_be64_compile_time(XFS_DIFLAG2_BIGTIME));
++}
++
++static grub_int64_t
++grub_xfs_bigtime_to_unix(grub_uint64_t time)
++{
++  grub_uint64_t rem;
++  grub_int64_t nsec = NSEC_PER_SEC;
++  grub_int64_t seconds = grub_divmod64((grub_int64_t)time, nsec, &rem);
++
++  return seconds - XFS_BIGTIME_EPOCH_OFFSET;
++}
++
++static grub_int64_t
++grub_xfs_get_inode_time(struct grub_xfs_inode *inode)
++{
++  struct grub_xfs_time_legacy *lts;
++
++  if (grub_xfs_inode_has_bigtime(inode))
++    return grub_xfs_bigtime_to_unix(grub_be_to_cpu64(inode->mtime));
++
++  lts = (struct grub_xfs_time_legacy *)&inode->mtime;
++  return grub_be_to_cpu32(lts->sec);
++}
++
+ /* Helper for grub_xfs_dir.  */
+ static int
+ grub_xfs_dir_iter (const char *filename, enum grub_fshelp_filetype filetype,
+@@ -970,7 +1009,7 @@ grub_xfs_dir_iter (const char *filename, enum grub_fshelp_filetype filetype,
+   if (node->inode_read)
+     {
+       info.mtimeset = 1;
+-      info.mtime = grub_be_to_cpu32 (node->inode.mtime.sec);
++      info.mtime = grub_xfs_get_inode_time(&node->inode);
+     }
+   info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+   grub_free (node);
+-- 
+2.31.1
 
-CLEAN what? s/CLEAN/CLEAN_NEW/?
-
-> +  CLEAN_BACKUP,
-> +  CREATE_BACKUP,
-> +  RESTORE_BACKUP,
-
-Please drop this redundant "," at the end.
-
-> +};
-> +
-> +static size_t backup_dirs_len = 0;
-
-s/backup_dirs_len/backup_dirs_nr/?
-
-or
-
-s/backup_dirs_len/backup_dirs_size/?
-
-> +static char **backup_dirs;
-> +static pid_t backup_process = 0;
-> +size_t grub_install_backup_ponr = 0;
-> +
->  static void
-> -clean_grub_dir (const char *di)
-> +clean_grub_dir_real (const char *di, enum clean_grub_dir_mode mode)
->  {
->    grub_util_fd_dir_t d;
->    grub_util_fd_dirent_t de;
-> +  char suffix[2] = "";
-
-const char *suffix = "";
-
-> +  if ((mode == CLEAN_BACKUP) || (mode == RESTORE_BACKUP))
-> +    strcpy (suffix, "~");
-
-suffix = "~";
-
->    d = grub_util_fd_opendir (di);
->    if (!d)
-> -    grub_util_error (_("cannot open directory `%s': %s"),
-> -		     di, grub_util_fd_strerror ());
-> +    {
-> +      if (mode == CLEAN_BACKUP)
-> +	return;
-> +      grub_util_error (_("cannot open directory `%s': %s"),
-> +		       di, grub_util_fd_strerror ());
-> +    }
->
->    while ((de = grub_util_fd_readdir (d)))
->      {
->        const char *ext = strrchr (de->d_name, '.');
-> -      if ((ext && (strcmp (ext, ".mod") == 0
-> -		   || strcmp (ext, ".lst") == 0
-> -		   || strcmp (ext, ".img") == 0
-> -		   || strcmp (ext, ".mo") == 0)
-> -	   && strcmp (de->d_name, "menu.lst") != 0)
-> -	  || strcmp (de->d_name, "efiemu32.o") == 0
-> -	  || strcmp (de->d_name, "efiemu64.o") == 0)
-> +
-> +      if ((ext && (strcmp_ext (ext, ".mod", suffix) == 0
-> +		   || strcmp_ext (ext, ".lst", suffix) == 0
-> +		   || strcmp_ext (ext, ".img", suffix) == 0
-> +		   || strcmp_ext (ext, ".efi", suffix) == 0
-> +		   || strcmp_ext (ext, ".mo", suffix) == 0)
-> +	   && strcmp_ext (de->d_name, "menu.lst", suffix) != 0)
-> +	  || strcmp_ext (de->d_name, "modinfo.sh", suffix) == 0
-> +	  || strcmp_ext (de->d_name, "efiemu32.o", suffix) == 0
-> +	  || strcmp_ext (de->d_name, "efiemu64.o", suffix) == 0)
->  	{
-> -	  char *x = grub_util_path_concat (2, di, de->d_name);
-> -	  if (grub_util_unlink (x) < 0)
-> -	    grub_util_error (_("cannot delete `%s': %s"), x,
-> -			     grub_util_fd_strerror ());
-> -	  free (x);
-> +	  char *srcf = grub_util_path_concat (2, di, de->d_name);
-> +
-> +	  if (mode == CREATE_BACKUP)
-> +	    {
-> +	      char *dstf = grub_util_path_concat_ext (2, di, de->d_name, "~");
-> +
-> +	      if (grub_util_rename (srcf, dstf) < 0)
-> +		grub_util_error (_("cannot backup `%s': %s"), srcf,
-> +				 grub_util_fd_strerror ());
-> +	      free (dstf);
-> +	    }
-> +	  else if (mode == RESTORE_BACKUP)
-> +	    {
-> +	      char *dstf = grub_util_path_concat (2, di, de->d_name);
-> +
-> +	      dstf[strlen (dstf) - 1] = 0;
-
-s/0/'\0'/
-
-The final result is the same but it is a bit clearer what you mean...
-
-> +	      if (grub_util_rename (srcf, dstf) < 0)
-> +		grub_util_error (_("cannot restore `%s': %s"), dstf,
-> +				 grub_util_fd_strerror ());
-> +	      free (dstf);
-> +	    }
-> +	  else
-> +	    {
-> +	      if (grub_util_unlink (srcf) < 0)
-> +		grub_util_error (_("cannot delete `%s': %s"), srcf,
-> +				 grub_util_fd_strerror ());
-> +	    }
-> +	  free (srcf);
->  	}
->      }
->    grub_util_fd_closedir (d);
->  }
->
-> +static void
-> +restore_backup_atexit (void)
-> +{
-> +  /* some child inherited atexit handler, did not clear it, and
-> +   * called it, skip clean or restore logic */
-
-Please fix this comment as I mentioned above...
-
-> +  if (backup_process != getpid ())
-> +    return;
-> +
-> +  for (size_t i = 0; i < backup_dirs_len; i++)
-> +    {
-> +      /* if past point of no return simply clean the
-> +         backups.  Otherwise cleanup newly installed files,
-> +         and restore the backups */
-> +      if (grub_install_backup_ponr == 1)
-
-I would drop "== 1" here.
-
-> +	clean_grub_dir_real (backup_dirs[i], CLEAN_BACKUP);
-> +      else
-> +	{
-> +	  clean_grub_dir_real (backup_dirs[i], CLEAN);
-> +	  clean_grub_dir_real (backup_dirs[i], RESTORE_BACKUP);
-> +	}
-> +      free (backup_dirs[i]);
-> +    }
-> +
-> +  backup_dirs_len = 0;
-> +
-> +  free (backup_dirs);
-> +}
-> +
-> +static void
-> +append_to_backup_dirs (const char *dir)
-> +{
-> +  if (backup_dirs_len == 0)
-> +    backup_dirs = xmalloc (sizeof (char *) * (backup_dirs_len + 1));
-> +  else
-> +    backup_dirs =
-> +      xrealloc (backup_dirs, sizeof (char *) * (backup_dirs_len + 1));
-
-backup_dirs = xrealloc (backup_dirs, sizeof (char *) * (backup_dirs_len + 1));
-
-You do not need "if (backup_dirs_len == 0)" because xrealloc() is able
-to serve you properly in both cases you care about. And even more... :-)
-
-> +  backup_dirs[backup_dirs_len] = strdup (dir);
-> +  backup_dirs_len++;
-> +  if (backup_process == 0)
-
-if (!backup_process)
-
-> +    {
-> +      atexit (restore_backup_atexit);
-> +      backup_process = getpid ();
-> +    }
-> +}
-> +
-> +static void
-> +clean_grub_dir (const char *di)
-> +{
-> +  clean_grub_dir_real (di, CLEAN_BACKUP);
-> +  clean_grub_dir_real (di, CREATE_BACKUP);
-> +#if defined(HAVE_ATEXIT)
-> +  append_to_backup_dirs (di);
-> +#endif
-> +}
-> +
->  struct install_list
->  {
->    int is_default;
-> diff --git a/util/grub-install.c b/util/grub-install.c
-> index a0babe3eff..f85cf473ff 100644
-> --- a/util/grub-install.c
-> +++ b/util/grub-install.c
-> @@ -1719,10 +1719,14 @@ main (int argc, char *argv[])
->
->  	/*  Now perform the installation.  */
->  	if (install_bootsector)
-> -	  grub_util_bios_setup (platdir, "boot.img", "core.img",
-> -				install_drive, force,
-> -				fs_probe, allow_floppy, add_rs_codes,
-> -				!grub_install_is_short_mbrgap_supported ());
-> +	  {
-> +	    grub_util_bios_setup (platdir, "boot.img", "core.img",
-> +				  install_drive, force,
-> +				  fs_probe, allow_floppy, add_rs_codes,
-> +				  !grub_install_is_short_mbrgap_supported ());
-> +
-> +	    grub_install_backup_ponr = 1;
-> +	  }
->  	break;
->        }
->      case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
-> @@ -1746,10 +1750,14 @@ main (int argc, char *argv[])
->
->  	/*  Now perform the installation.  */
->  	if (install_bootsector)
-> -	  grub_util_sparc_setup (platdir, "boot.img", "core.img",
-> -				 install_drive, force,
-> -				 fs_probe, allow_floppy,
-> -				 0 /* unused */, 0 /* unused */ );
-> +	  {
-> +	    grub_util_sparc_setup (platdir, "boot.img", "core.img",
-> +				   install_drive, force,
-> +				   fs_probe, allow_floppy,
-> +				   0 /* unused */, 0 /* unused */ );
-> +
-> +	    grub_install_backup_ponr = 1;
-> +	  }
->  	break;
->        }
->
-> @@ -1776,6 +1784,8 @@ main (int argc, char *argv[])
->  	  grub_elf = grub_util_path_concat (2, core_services, "grub.elf");
->  	  grub_install_copy_file (imgfile, grub_elf, 1);
->
-> +	  grub_install_backup_ponr = 1;
-> +
->  	  f = grub_util_fopen (mach_kernel, "a+");
->  	  if (!f)
->  	    grub_util_error (_("Can't create file: %s"), strerror (errno));
-> @@ -1878,6 +1888,8 @@ main (int argc, char *argv[])
->  	  boot_efi = grub_util_path_concat (2, core_services, "boot.efi");
->  	  grub_install_copy_file (imgfile, boot_efi, 1);
->
-> +	  grub_install_backup_ponr = 1;
-> +
->  	  f = grub_util_fopen (mach_kernel, "r+");
->  	  if (!f)
->  	    grub_util_error (_("Can't create file: %s"), strerror (errno));
-> @@ -1916,6 +1928,9 @@ main (int argc, char *argv[])
->        {
->  	char *dst = grub_util_path_concat (2, efidir, efi_file);
->  	grub_install_copy_file (imgfile, dst, 1);
-> +
-> +	grub_install_backup_ponr = 1;
-> +
->  	free (dst);
->        }
->        if (!removable && update_nvram)
-> @@ -1967,6 +1982,8 @@ main (int argc, char *argv[])
->        break;
->      }
->
-> +  grub_install_backup_ponr = 1;
-> +
-
-Do we really need this one?
-
->    fprintf (stderr, "%s\n", _("Installation finished. No error reported."));
->
->    /* Free resources.  */
-
-Daniel
 
