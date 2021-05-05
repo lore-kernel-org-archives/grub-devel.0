@@ -1,64 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1leCxo-0007tn-5L
-	for mharc-grub-devel@gnu.org; Wed, 05 May 2021 04:33:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36188)
+	id 1leCxp-0007vj-Cs
+	for mharc-grub-devel@gnu.org; Wed, 05 May 2021 04:33:01 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36208)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1leCxm-0007oo-3y
- for grub-devel@gnu.org; Wed, 05 May 2021 04:32:58 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:45619)
+ id 1leCxn-0007sf-Ic
+ for grub-devel@gnu.org; Wed, 05 May 2021 04:32:59 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:24727)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1leCxi-0001YD-Ja
- for grub-devel@gnu.org; Wed, 05 May 2021 04:32:57 -0400
+ id 1leCxl-0001b6-KV
+ for grub-devel@gnu.org; Wed, 05 May 2021 04:32:59 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1620203572;
+ s=mimecast20190719; t=1620203577;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=Z59iVGiPAP0WXVA34eKjZgdkiYzAwedbbaQKSa6c+d4=;
- b=BYg6vGzZdm42gJldZXJ4fW4hUMbCZKPoeO99GAY3esHTxltp5Ksk2/bs3AfU7b5PTShmae
- Xxk1bfNgi+uajus5EBjOpRM9x2ZJ53wbhcZSppqDH964Lyw6ZaSIRIRTimfrkN6rskHXRU
- 4JBeRmhDZAg/CNqE2fGSNW9zBEe2NCE=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-196-nwUNV2u8MH6T0Lyol_dPUw-1; Wed, 05 May 2021 04:32:50 -0400
-X-MC-Unique: nwUNV2u8MH6T0Lyol_dPUw-1
-Received: by mail-wm1-f70.google.com with SMTP id
- o10-20020a05600c4fcab029014ae7fdec90so201520wmq.5
- for <grub-devel@gnu.org>; Wed, 05 May 2021 01:32:49 -0700 (PDT)
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=qWSb8t65XpimX9/SxMgNywq2AyXIuhBILF6ZyXxVAfU=;
+ b=ZUmtGrRqTcpOiv3okwVRx9OCWSo9zUcEtIEVifnxmfqOzpgNPRXYz2/fy0+CACXhxZzGNy
+ cMuZpRCCbXGsmFpJpnEQO49fcdjZTsuVGoLgtnR4aKQbDwyCYzVfVXqK+aNxiYyfXcIG/0
+ 3Oi7LgoIqprqF5npLrqRoPToRBwsaL8=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-416-ELC1b335O-GyOhxCB32QwQ-1; Wed, 05 May 2021 04:32:54 -0400
+X-MC-Unique: ELC1b335O-GyOhxCB32QwQ-1
+Received: by mail-wm1-f72.google.com with SMTP id
+ j3-20020a1c55030000b029012e7c06101aso339419wmb.5
+ for <grub-devel@gnu.org>; Wed, 05 May 2021 01:32:54 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Z59iVGiPAP0WXVA34eKjZgdkiYzAwedbbaQKSa6c+d4=;
- b=oI20GBIK/i6tpH7Vi825XD8nv1cCo1qFA2ij+VJGLt4z1GuXpVQEZ+mjcIGaGGn5gV
- wShaJ5RWL+Ju3lAsVAOEP+IZduF7ziz/GKUa3WGyXogG0mkmA+U3qV63DKq6iltCRTfv
- pKUeEBC6keyb97p/bKFwUy2mDTVM93rkNVMMAJl1+lKcwWDCd4z6N91IObujC7gh9RpG
- t1r8YbiJ6jvyAkuLT4R25wb/fXU/A1+Tegjv6Zn7BvSQE98WMpFnRE2J1Mk2olM2muiH
- bO7tPUY7i3DleY1YegfnAJ+5xiYU9UTGuA/+1JI4xEEOeGlVLEekMPyau33K52lI+N6X
- liwQ==
-X-Gm-Message-State: AOAM531OE4XNSDldZyejx8jT+mE8ENpy54HgDyGf2jHianhkpnYRTklZ
- So7o7csgOK8bhH6wS+xX20lNncCUb4VVIDYhWHL3DDmMujsd+6fpDsRh/HF7YQHyrObsB14KOyo
- k4n1nMy1HN9ElXe8nYmTmdwGwwNGk9iEhfkx3qkSXJgQorZiTs+Ii+w4JE/STtg==
-X-Received: by 2002:a5d:4acd:: with SMTP id y13mr36219163wrs.185.1620203568184; 
- Wed, 05 May 2021 01:32:48 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJw0Pz9m10GLtiYJvIumFLZhEmTifXZEFVkigK9YdMKruTsQgIt/+S7fhwclIdyhQayJZGVjHw==
-X-Received: by 2002:a5d:4acd:: with SMTP id y13mr36219132wrs.185.1620203567911; 
- Wed, 05 May 2021 01:32:47 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=qWSb8t65XpimX9/SxMgNywq2AyXIuhBILF6ZyXxVAfU=;
+ b=h+J2kqkivGLp0z5D69oc+9TSo5vOyJ0OyRDi8jlS4Gn/wq6UJYC9+e4UP+dWqD0hAZ
+ f9A9B1a3z3MUAvi3B2o4mZgI+1q9YPcud4uDt4vHIAMdgSJBYWPpzSd8F1BYaH/rWnZi
+ 726s0zFIG/jkXozFvGdMcGCPJJh8+xBPHOeeORHKrhlkw0SWLJxPdPZuzQTwB3S7WHgW
+ Wu/C9xLYz9tivs8n03s+HQJBweEuIL3GAICc6qhAfg5Th6DoH2yFNseaBwhLo2nDhaXb
+ dQIfbqpm+uqO7tjHgUmJV3OOmhb3n63JKgaMFTPtrAd9jhlDWasPztvxne1QYJM2Chpz
+ yFYw==
+X-Gm-Message-State: AOAM532d+PALIxMx8pwQeD0qwxCQqh13LSI4HoS8/6DuYS8JKJeAp/I/
+ 3HmeFuhMLfTTCG0zrtL4+kznqao+jMB5pcyCbBt84QIThX8YhKLIIG9YyP3VCJZSbVBDAIqNnCl
+ NhlFMUgMWohNACBbDtbRV5zpSMuVjfZSR8BjhmvQJJ1NBaYuuenVO46D6OWt7kA==
+X-Received: by 2002:a1c:2c0a:: with SMTP id s10mr8500232wms.158.1620203572851; 
+ Wed, 05 May 2021 01:32:52 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJw3Sa+wpfzbpKbauGSC4VF1/nBPCJyTNlQA8aZXaCe2vWrJY3cv49lQiGPiSEth0ebOoihb8w==
+X-Received: by 2002:a1c:2c0a:: with SMTP id s10mr8500206wms.158.1620203572634; 
+ Wed, 05 May 2021 01:32:52 -0700 (PDT)
 Received: from minerva.redhat.com ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id d9sm9902441wrp.47.2021.05.05.01.32.47
+ by smtp.gmail.com with ESMTPSA id d9sm9902441wrp.47.2021.05.05.01.32.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 05 May 2021 01:32:47 -0700 (PDT)
+ Wed, 05 May 2021 01:32:52 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>, Eric Sandeen <esandeen@redhat.com>,
  Carlos Maiolino <cmaiolino@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [2.06 RELEASE PATCH 0/3] Add XFS bigtime and needsrepair support
-Date: Wed,  5 May 2021 10:32:30 +0200
-Message-Id: <20210505083233.332691-1-javierm@redhat.com>
+Subject: [2.06 RELEASE PATCH 3/3] fs/xfs: Add needsrepair incompat feature
+ support
+Date: Wed,  5 May 2021 10:32:33 +0200
+Message-Id: <20210505083233.332691-4-javierm@redhat.com>
 X-Mailer: git-send-email 2.31.1
+In-Reply-To: <20210505083233.332691-1-javierm@redhat.com>
+References: <20210505083233.332691-1-javierm@redhat.com>
 MIME-Version: 1.0
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
@@ -87,60 +91,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 May 2021 08:32:58 -0000
+X-List-Received-Date: Wed, 05 May 2021 08:32:59 -0000
 
-Hello,
+XFS now has an incompat feature flag to indicate that the filesystem needs
+to be repaired. The Linux kernel refuses to mount a filesystem that has it
+set and only the xfs_repair tool is able to clear that flag.
 
-This series contains patches to support incompat feature flags that were
-recently added to the XFS filesystem. This is needed because GRUB checks
-if the super block .sb_features_incompat field contains incompat feature
-flags that are not supported, and if that's the case it considers the SB
-invalid and fails to read any data.
+The GRUB doesn't have the concept of mounting filesystems and just attempt
+to read the files. But it does some sanity checking, before attempting to
+read from a filesystem.
 
-Since having a XFS filesystem with the bigtime or needsrepair flag would
-lead to GRUB failing to access it, and due the fact that some distros are
-going to turn them on by default (i.e: in the mkfs.xfs tool) I think that
-these are 2.06 material.
+Among the things that are tested, is if the super block only has set the
+incompatible features flags that are supported by GRUB. If it contains any
+flags that are not listed as supported, reading the XFS filesystem fails.
 
-The series is just a collection of patches posted before separately in [0]
-and [1], with only changing issues that were pointed out in these patches.
+Since GRUB doesn't attempt to detect if the filesystem is inconsistent nor
+replays the journal, just ignore if a filesystem needs to be repaired too.
 
-I'm posting them as a single patch-set for convenience and to indicate in
-the subject that the patches are meant to be included in the 2.06 release.
+But print a message if grub_xfs_mount() fails, to give more information to
+the user about why that could had been the case.
 
-[0]: https://www.mail-archive.com/grub-devel@gnu.org/msg32079.html
-[1]: https://www.mail-archive.com/grub-devel@gnu.org/msg32158.html
+Suggested-by: Eric Sandeen <esandeen@redhat.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
 
-Best regards,
-Javier
+ grub-core/fs/xfs.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-
-Carlos Maiolino (2):
-  fs: Use 64bit type for filesystem timestamp
-  fs/xfs: Add bigtime incompat feature support
-
-Javier Martinez Canillas (1):
-  fs/xfs: Add needsrepair incompat feature support
-
- grub-core/fs/affs.c          |  2 +-
- grub-core/fs/ext2.c          |  2 +-
- grub-core/fs/fat.c           |  4 +-
- grub-core/fs/hfs.c           |  2 +-
- grub-core/fs/hfsplus.c       |  2 +-
- grub-core/fs/iso9660.c       |  6 +--
- grub-core/fs/nilfs2.c        |  2 +-
- grub-core/fs/squash4.c       |  2 +-
- grub-core/fs/ufs.c           |  2 +-
- grub-core/fs/xfs.c           | 84 +++++++++++++++++++++++++++++-------
- grub-core/fs/zfs/zfs.c       |  2 +-
- grub-core/lib/datetime.c     | 15 +++++--
- grub-core/net/bootp.c        |  2 +-
- grub-core/normal/misc.c      |  2 +-
- grub-core/tests/sleep_test.c |  4 +-
- include/grub/datetime.h      |  4 +-
- include/grub/fs.h            |  4 +-
- 17 files changed, 102 insertions(+), 39 deletions(-)
-
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index 2ce76ec70f9..9e290a144a0 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -84,6 +84,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ #define XFS_SB_FEAT_INCOMPAT_SPINODES	(1 << 1)	/* sparse inode chunks */
+ #define XFS_SB_FEAT_INCOMPAT_META_UUID	(1 << 2)	/* metadata UUID */
+ #define XFS_SB_FEAT_INCOMPAT_BIGTIME	(1 << 3)	/* large timestamps */
++#define XFS_SB_FEAT_INCOMPAT_NEEDSREPAIR (1 << 4)	/* needs xfs_repair */
+ 
+ /*
+  * Directory entries with ftype are explicitly handled by GRUB code.
+@@ -98,7 +99,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ 	(XFS_SB_FEAT_INCOMPAT_FTYPE | \
+ 	 XFS_SB_FEAT_INCOMPAT_SPINODES | \
+ 	 XFS_SB_FEAT_INCOMPAT_META_UUID | \
+-	 XFS_SB_FEAT_INCOMPAT_BIGTIME)
++	 XFS_SB_FEAT_INCOMPAT_BIGTIME | \
++	 XFS_SB_FEAT_INCOMPAT_NEEDSREPAIR)
+ 
+ struct grub_xfs_sblock
+ {
+@@ -307,6 +309,16 @@ static int grub_xfs_sb_valid(struct grub_xfs_data *data)
+   return 0;
+ }
+ 
++static int
++grub_xfs_sb_needs_repair (struct grub_xfs_data *data)
++{
++  return ((data->sblock.version &
++           grub_cpu_to_be16_compile_time (XFS_SB_VERSION_NUMBITS)) ==
++          grub_cpu_to_be16_compile_time (XFS_SB_VERSION_5) &&
++          (data->sblock.sb_features_incompat &
++           grub_cpu_to_be32_compile_time (XFS_SB_FEAT_INCOMPAT_NEEDSREPAIR)));
++}
++
+ /* Filetype information as used in inodes.  */
+ #define FILETYPE_INO_MASK	0170000
+ #define FILETYPE_INO_REG	0100000
+@@ -922,6 +934,9 @@ grub_xfs_mount (grub_disk_t disk)
+   if (!grub_xfs_sb_valid(data))
+     goto fail;
+ 
++  if (grub_xfs_sb_needs_repair (data))
++    grub_dprintf ("xfs", "Filesystem needs repair, could cause reads to fail\n");
++
+   if (grub_add (grub_xfs_inode_size (data),
+       sizeof (struct grub_xfs_data) - sizeof (struct grub_xfs_inode) + 1, &sz))
+     goto fail;
 -- 
 2.31.1
 
