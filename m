@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lg7Qu-0003Se-9q
-	for mharc-grub-devel@gnu.org; Mon, 10 May 2021 11:02:56 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44924)
+	id 1lgMGr-0008V8-0S
+	for mharc-grub-devel@gnu.org; Tue, 11 May 2021 02:53:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45364)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lg7Qs-0003QX-Uv
- for grub-devel@gnu.org; Mon, 10 May 2021 11:02:54 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:49658)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lg7Qn-0006UQ-OZ
- for grub-devel@gnu.org; Mon, 10 May 2021 11:02:54 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58304 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2102229AbhEJPCr (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 10 May 2021 17:02:47 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Mon, 10 May 2021 17:02:42 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: grub-devel@gnu.org
-Cc: javierm@redhat.com, xnox@ubuntu.com
-Subject: GRUB 2.06 release is nearing
-Message-ID: <20210510150242.zxw7kdndgmuc43om@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <egori@altlinux.org>)
+ id 1lgMGl-0008Sl-AJ
+ for grub-devel@gnu.org; Tue, 11 May 2021 02:53:28 -0400
+Received: from air.basealt.ru ([194.107.17.39]:38490)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <egori@altlinux.org>)
+ id 1lgMGh-0001TU-Sp
+ for grub-devel@gnu.org; Tue, 11 May 2021 02:53:26 -0400
+Received: by air.basealt.ru (Postfix, from userid 490)
+ id 8096158951E; Tue, 11 May 2021 06:53:19 +0000 (UTC)
+Received: from EGORI-MACHINE.malta.altlinux.ru (obninsk.basealt.ru
+ [217.15.195.17])
+ by air.basealt.ru (Postfix) with ESMTPSA id B7EA258951C;
+ Tue, 11 May 2021 06:53:17 +0000 (UTC)
+From: Egor Ignatov <egori@altlinux.org>
+To: dkiper@net-space.pl
+Cc: grub-devel@gnu.org
+Subject: [PATCH v2] Fix backspace in the username login prompt
+Date: Tue, 11 May 2021 09:52:39 +0300
+Message-Id: <20210511065239.163350-1-egori@altlinux.org>
+X-Mailer: git-send-email 2.29.3
+In-Reply-To: <20210507151010.7fzbexpdg4y7og73@tomti.i.net-space.pl>
+References: <20210507151010.7fzbexpdg4y7og73@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=194.107.17.39; envelope-from=egori@altlinux.org;
+ helo=air.basealt.ru
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -46,14 +47,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 May 2021 15:02:55 -0000
+X-List-Received-Date: Tue, 11 May 2021 06:53:28 -0000
 
-Hi all,
+This patch fixes a bug when backspace key does not work in the
+username login prompt. It allows backspace characters in the BIDI
+visual line. Thus grub_gfxterm_putchar receives '\b' chars that
+were previously ignored.
 
-The GRUB 2.06 release is nearing. I have just pushed all the fixes
-targeted to the release. I am waiting for final versions of XFS and
-grub-install fixes. If you think we are still missing important fixes,
-beside mentioned above, please drop me a line immediately...
+Signed-off-by: Egor Ignatov <egori@altlinux.org>
+---
+> Did you test this patch with other BIDI type BN characters [1]? I am not
 
-Daniel
+You are right, I added a check to handle only backspace characters
+
+> convinced it works with them as expected. I think earlier version of your
+> patch was more promising...
+
+Earlier versions of my patch included workaround for special case when
+the password is longer than one line. This scenario is not very
+realistic and I dont think it's worth complicating the codebase.
+
+Thank you for your response.
+Let me know if you have any concerns about this version.
+
+Egor
+
+ grub-core/normal/charset.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/grub-core/normal/charset.c b/grub-core/normal/charset.c
+index 4dfcc3107..8e7add1f8 100644
+--- a/grub-core/normal/charset.c
++++ b/grub-core/normal/charset.c
+@@ -931,6 +931,8 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+ 	    pop_stack ();
+ 	    break;
+ 	  case GRUB_BIDI_TYPE_BN:
++	    if (visual[visual_len].base == '\b')
++	      visual_len++;
+ 	    break;
+ 	  case GRUB_BIDI_TYPE_R:
+ 	  case GRUB_BIDI_TYPE_AL:
+-- 
+2.29.3
+
 
