@@ -1,68 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lgr4B-0007pb-Dg
-	for mharc-grub-devel@gnu.org; Wed, 12 May 2021 11:46:31 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52716)
+	id 1lgr4V-0007uv-4a
+	for mharc-grub-devel@gnu.org; Wed, 12 May 2021 11:46:57 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52738)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lgr49-0007lU-Or
- for grub-devel@gnu.org; Wed, 12 May 2021 11:46:29 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:48115)
+ id 1lgr4B-0007p4-7P
+ for grub-devel@gnu.org; Wed, 12 May 2021 11:46:31 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:33663)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lgr48-00012u-2T
- for grub-devel@gnu.org; Wed, 12 May 2021 11:46:29 -0400
+ id 1lgr49-00012C-5v
+ for grub-devel@gnu.org; Wed, 12 May 2021 11:46:30 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1620834386;
+ s=mimecast20190719; t=1620834383;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=aqeOPrdGdrillrlBH2GByOVcV1DU+jeedWjmwCb/a2I=;
- b=E3kgvisyuKQY01RWcyP29t2ofK6DRTRRfsiqQjNmL5DfW5Yv7rnHxvKdQyaXEaMIdOTkxq
- 1QVoLKQX/YytoCIK2L/OxE6LshYgM20GEjVs4mpghryK+XoMBzmGlccn6gHSyGI6Xe2eKn
- TeHnkvUNwChjM2FmV2QLpqfTtnFT47o=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-527-qL-kx5tAOoS0AQWIceo7Yw-1; Wed, 12 May 2021 11:46:23 -0400
-X-MC-Unique: qL-kx5tAOoS0AQWIceo7Yw-1
-Received: by mail-wm1-f70.google.com with SMTP id
- b128-20020a1c1b860000b029015b52bdb65aso804667wmb.5
- for <grub-devel@gnu.org>; Wed, 12 May 2021 08:46:23 -0700 (PDT)
+ content-transfer-encoding:content-transfer-encoding;
+ bh=ewo7gP6of5O/x1wA5pOJ42puppNJ8SX/qQBAJ7xfLYU=;
+ b=UjjUDcaaEbbZbqOj5l7eqStzoHeSMFZJ6Jt+D1YdeYZPoz1sUwULtY4Zht83gewVnYepkZ
+ NCVRYYIVmNukxmXCptaMH7F8rcnYrgIBE162rNbxTnNi2F5sAjU7VIM7KT2ZXkZnHkPGnu
+ coKK+s4lzya8I8OMhoBdWKMxB30+ii0=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-203-fjHPLlTpNK-Q2fpnNHqKwg-1; Wed, 12 May 2021 11:46:22 -0400
+X-MC-Unique: fjHPLlTpNK-Q2fpnNHqKwg-1
+Received: by mail-wm1-f72.google.com with SMTP id
+ y184-20020a1ce1c10000b0290143299f39d7so804288wmg.4
+ for <grub-devel@gnu.org>; Wed, 12 May 2021 08:46:22 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=aqeOPrdGdrillrlBH2GByOVcV1DU+jeedWjmwCb/a2I=;
- b=kpUpnSqLPT+49Eg3MKOmMYZzZYCqK6SHvuw4H7WVDH602tlWoZXNpduhPSs0elxxYf
- i04b+uO9nJq3mdGU8g/2JulBJtCDmJ9i5LfMaQBt7E7wUJzX4RX+yMJzGtM5DjZpdDgr
- 9PhZ6yFbJzgJIm/O0QQ+I4IFte8OrmGAKa3vHwtHdLqDZSbDy0v0z8safFfe3ffK7G3o
- TTQR460QMMJxHv7CMVKTLXDiwam2fxhscNtBfLKkGo6Lq+adpLu86eAuvr3f8V9ft+YS
- 5joR40SbM1EiYXnoswUlmiF1LqyBKVE1SDv6X9ZTI6SzPA4+h1ij+7LI6q1yb56OWMmJ
- wq1w==
-X-Gm-Message-State: AOAM533f/fmmMuSfgRVEtZMAOJuPoxE9FbphQV0sxwBwZQcqzoidoRsw
- dqQtBt6WEOlYRgJnUIBBneajTNYZyRjOrU6FigH3hMd0GtlvPVbPP9Dvlm/zR/WKKdQf44Sw9nH
- tcPMh4TFa/Gl3t31EbGQKsu0pjQo8DS6dyIbNTF0FXMMQpgys5JX5WkXRzyZoYg==
-X-Received: by 2002:adf:fa06:: with SMTP id m6mr46863557wrr.387.1620834382210; 
- Wed, 12 May 2021 08:46:22 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJyQeFi1tskukyUycVpxaHih7rrSheVoiD1xPSuXvn6NFm5+K4YUADmfgE9hRLzZ9xN4UaZ3MQ==
-X-Received: by 2002:adf:fa06:: with SMTP id m6mr46863520wrr.387.1620834381966; 
- Wed, 12 May 2021 08:46:21 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=ewo7gP6of5O/x1wA5pOJ42puppNJ8SX/qQBAJ7xfLYU=;
+ b=iu9iT5Jwx5J4xjzl80nSA0fN7mkS5OSszuezH160fMAZmv2+onF8E6W3GbxzVAv0kE
+ SCjbjOLeUCqThW8EMHrfcVrRlusiUJR75K4dDIwsTgKZHUNQCIfL5XGLpw4s6J0vyG1Z
+ QxcUqzKTz8WoEHDm0mNtKl3Sj8KXltm3kNUux95z7djn79QYX77InHqqUx9f+zrwl9s8
+ kN+4HHsj4FdeXnUuewL7eX1/O1zV63YpX4v6eYi6wq73F8su8RwHcjqXYAtbZbieTXp2
+ LHITriJe3T0Wt+wTRQOo72/dKUy6XEzOWk1+1LQx3zn0WSAWN3F/HbLz+0QCimDCDnnk
+ 1ZYA==
+X-Gm-Message-State: AOAM532iBa2+leTnAKmOgVi2vKSR1nA2JziP6TTGza08CETIqP5Rwj0L
+ L4kIaHrahGYNpKzVcFKB6lzDNjbGVatJbONhjXV79BkmGXpVWhFacjpcw2b0KWkEeffPe0eHrXR
+ b6LEcJNyMU/Vdoa/dAJm2lkYHZyaRtLnBt+96oGxkIZJhu8svg5E74HpoO9xAqQ==
+X-Received: by 2002:a05:600c:28d0:: with SMTP id
+ h16mr16715403wmd.52.1620834380911; 
+ Wed, 12 May 2021 08:46:20 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJz8RfsiS68LF60il6ieTvGx98GA+kZKujFgu7dIOvetk+qS+r8BgPXr1LezWLR4O9mnIqm2/g==
+X-Received: by 2002:a05:600c:28d0:: with SMTP id
+ h16mr16715367wmd.52.1620834380598; 
+ Wed, 12 May 2021 08:46:20 -0700 (PDT)
 Received: from minerva.redhat.com ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id w7sm46285wru.51.2021.05.12.08.46.20
+ by smtp.gmail.com with ESMTPSA id w7sm46285wru.51.2021.05.12.08.46.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 12 May 2021 08:46:21 -0700 (PDT)
+ Wed, 12 May 2021 08:46:19 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Carlos Maiolino <cmaiolino@redhat.com>,
  Daniel Kiper <daniel.kiper@oracle.com>, Eric Sandeen <esandeen@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [2.06 RELEASE PATCH v2 1/4] types: Define PRI{x, d}GRUB_INT{32,
- 64}_T format specifiers
-Date: Wed, 12 May 2021 17:46:13 +0200
-Message-Id: <20210512154616.998242-2-javierm@redhat.com>
+Subject: [2.06 RELEASE PATCH v2 0/4] Add XFS bigtime and needsrepair support
+Date: Wed, 12 May 2021 17:46:12 +0200
+Message-Id: <20210512154616.998242-1-javierm@redhat.com>
 X-Mailer: git-send-email 2.31.1
-In-Reply-To: <20210512154616.998242-1-javierm@redhat.com>
-References: <20210512154616.998242-1-javierm@redhat.com>
 MIME-Version: 1.0
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
@@ -91,41 +89,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 May 2021 15:46:30 -0000
+X-List-Received-Date: Wed, 12 May 2021 15:46:31 -0000
 
-There are already constant macros defined for unsigned integers but no for
-signed integers. Add macro constants for format specifiers of the latter.
+Hello,
 
-Suggested-by: Daniel Kiper <daniel.kiper@oracle.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
----
+This series contains patches to support incompat feature flags that were
+recently added to the XFS filesystem. This is needed because GRUB checks
+if the super block .sb_features_incompat field contains incompat feature
+flags that are not supported, and if that's the case it considers the SB
+invalid and fails to read any data.
 
-(no changes since v1)
+Since having a XFS filesystem with the bigtime or needsrepair flag would
+lead to GRUB failing to access it, and due the fact that some distros are
+going to turn them on by default (i.e: in the mkfs.xfs tool) I think that
+these are 2.06 material.
 
- include/grub/types.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+This series is v2 of a collection of patches posted before separately to
+the mailing list. It addresses the issues pointed out by Daniel on v1.
 
-diff --git a/include/grub/types.h b/include/grub/types.h
-index b36b26a79d4..f460ef18c71 100644
---- a/include/grub/types.h
-+++ b/include/grub/types.h
-@@ -86,10 +86,16 @@
- typedef signed char		grub_int8_t;
- typedef short			grub_int16_t;
- typedef int			grub_int32_t;
-+# define PRIxGRUB_INT32_T	"x"
-+# define PRIuGRUB_INT32_T	"d"
- #if GRUB_CPU_SIZEOF_LONG == 8
- typedef long			grub_int64_t;
-+# define PRIxGRUB_INT64_T	"lx"
-+# define PRIdGRUB_INT64_T	"ld"
- #else
- typedef long long		grub_int64_t;
-+# define PRIxGRUB_INT64_T	"llx"
-+# define PRIdGRUB_INT64_T	"lld"
- #endif
- 
- typedef unsigned char		grub_uint8_t;
+Best regards,
+Javier
+
+Changes in v2:
+- Improve commit message for patch #2  (dkiper).
+- Drop Reviewed-by tag from patch #2 (dkiper).
+- A few code cleanups for patch #2 (dkiper).
+- Improve the commit message of patch #3 (dkiper).
+- Drop Reviewed-by tag from patch #3 (dkiper).
+_ Drop unrelated changes in patch #3 (dkiper).
+- Improve commit message of patch #4 (dkiper).
+- Fix typo in debug message of patch #4 (dkiper).
+
+Carlos Maiolino (2):
+  fs: Use 64-bit type for filesystem timestamp
+  fs/xfs: Add bigtime incompat feature support
+
+Javier Martinez Canillas (2):
+  types: Define PRI{x,d}GRUB_INT{32,64}_T format specifiers
+  fs/xfs: Add needsrepair incompat feature support
+
+ grub-core/fs/affs.c          |  2 +-
+ grub-core/fs/ext2.c          |  2 +-
+ grub-core/fs/fat.c           |  4 +-
+ grub-core/fs/hfs.c           |  2 +-
+ grub-core/fs/hfsplus.c       |  2 +-
+ grub-core/fs/iso9660.c       |  6 +--
+ grub-core/fs/nilfs2.c        |  2 +-
+ grub-core/fs/squash4.c       |  2 +-
+ grub-core/fs/ufs.c           |  2 +-
+ grub-core/fs/xfs.c           | 78 ++++++++++++++++++++++++++++++------
+ grub-core/fs/zfs/zfs.c       |  2 +-
+ grub-core/lib/datetime.c     | 14 +++++--
+ grub-core/net/bootp.c        |  2 +-
+ grub-core/normal/misc.c      |  2 +-
+ grub-core/tests/sleep_test.c |  4 +-
+ include/grub/datetime.h      |  4 +-
+ include/grub/fs.h            |  4 +-
+ include/grub/types.h         |  6 +++
+ 18 files changed, 104 insertions(+), 36 deletions(-)
+
 -- 
 2.31.1
 
