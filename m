@@ -1,89 +1,162 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1liePU-0003tR-R5
-	for mharc-grub-devel@gnu.org; Mon, 17 May 2021 10:39:56 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59812)
+	id 1lig75-0001iR-Gp
+	for mharc-grub-devel@gnu.org; Mon, 17 May 2021 12:29:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34178)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1liePT-0003op-Pa
- for grub-devel@gnu.org; Mon, 17 May 2021 10:39:55 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:51277)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1lig73-0001ZF-JH
+ for grub-devel@gnu.org; Mon, 17 May 2021 12:29:01 -0400
+Received: from aserp2120.oracle.com ([141.146.126.78]:60612)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1liePP-0005j9-30
- for grub-devel@gnu.org; Mon, 17 May 2021 10:39:55 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1621262389;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=wZS/GrsBmIysfhfLmwGCBZUEm8XeSuHOJf3Eic0TepU=;
- b=c5rg7QfVhOTDaep6tQjdBTtIPK8PSrF25ve72dYHV9Er39d6tUBTfkI5CMBWYRwv0TLrwb
- N/g9DtLjuezvQxBvHsq6aHs3hkZCqITEaXP9XtUt1YetL9HucbGtrWNUefleoN2/Ev+/vU
- 9XNPQrZDwDwL6ulgETwqyB/O+Ing2fo=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-428-5VTzo-5iPEeU5gm-gFYf3g-1; Mon, 17 May 2021 10:39:47 -0400
-X-MC-Unique: 5VTzo-5iPEeU5gm-gFYf3g-1
-Received: by mail-wr1-f69.google.com with SMTP id
- 4-20020adf80040000b029010cab735fdeso3895275wrk.14
- for <grub-devel@gnu.org>; Mon, 17 May 2021 07:39:46 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=lJAX/qReG5Lquw0OB0F9092glBVCOlszpQP8Arb3H3E=;
- b=mmL0pAHKayKStDQkYWWVnLKaxjX2bkT3vxZ4JYfKADER26aIg8fh3ghxYGz3jUqCnG
- CSyok1N709nPuAFkPTw4BPTlpsHzhKUWijGcEdrTl8nkqJPf0n21Xw2v7jsTSF+wKyiE
- POCuC7FNThEn18XrIqYkabz3Lhw5ZtjAD2y2D8ichcUzu5z+BRLrRdzXemWtCyNZeuz5
- r5i1D5vyMPGl3i/YEHNGrsM0IlZOYQWqnDm4BY6Fu3CVgyrTLNnAD1zE3aUMYuta4Cnw
- C/5IRfYiDFg9QoOvK9M+81ac2vXkXWx+X+xcbAa4QOJ/lYt5P3lRY9b9aPcNFzZTWTI2
- 29MA==
-X-Gm-Message-State: AOAM533lyHyyOalEupeDIea9byKMgoADWac50jIWcOytcNtWIcZ7Pciq
- MhiXeWSdadi8YT25r5oQuMB/s/aEx7Os5cHFDP++UPNzw31Uy3h1+o0Bk3yJsD6yAcdC1LLqeph
- AMTRdE4jzdfo=
-X-Received: by 2002:a05:6000:108f:: with SMTP id
- y15mr20450wrw.115.1621262385848; 
- Mon, 17 May 2021 07:39:45 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJy0EQFFDs4bbhiSCH1aQM0P9VrsoLErZgL+de6KkKwYNPX56Z/XV5Hpdf/F0hL3IbJXuLgsgQ==
-X-Received: by 2002:a05:6000:108f:: with SMTP id
- y15mr20441wrw.115.1621262385614; 
- Mon, 17 May 2021 07:39:45 -0700 (PDT)
-Received: from [192.168.1.101] ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id f20sm17037117wmh.41.2021.05.17.07.39.44
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 17 May 2021 07:39:44 -0700 (PDT)
-Subject: Re: [2.06 RELEASE PATCH v2 3/4] fs/xfs: Add bigtime incompat feature
- support
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, Carlos Maiolino <cmaiolino@redhat.com>,
- Eric Sandeen <esandeen@redhat.com>
-References: <20210512154616.998242-1-javierm@redhat.com>
- <20210512154616.998242-4-javierm@redhat.com>
- <20210517140952.6fqyjzikhkmneshr@tomti.i.net-space.pl>
-From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <58925a49-ee30-ce8b-2803-260481772c54@redhat.com>
-Date: Mon, 17 May 2021 16:39:44 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.10.1
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1lig71-0005a5-EX
+ for grub-devel@gnu.org; Mon, 17 May 2021 12:29:01 -0400
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+ by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 14HGStRL129103;
+ Mon, 17 May 2021 16:28:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : content-type : in-reply-to :
+ mime-version; s=corp-2020-01-29;
+ bh=RoagbjS+ktv3uOAAvAw5AM7WaTAX4Q/mLTq4Doqc4NQ=;
+ b=G23yhAIAHqFzDV+63kfCBS3cUwA5bwHjc1xEtaXyt7nonuhiuBkCFui61L65/LkS5NbL
+ TsIJqGhK+2ZQ60nQlgwhpF2jLRJAlsNdbLTl16v1wuTyvbzbKCIylWbfA4VtovNOkl2f
+ o/BulXqdeEZ3zaSaXQHRbC7P2rYgY79h8HrqKomQsr2o7uaKgO9R29vcu5wz8lq7LAg3
+ FQStsUG/PV7TFdvoMbeid7NASH1jEtcOGLzfP6Uj9GtYULZwKKtwT2eeqIkSTBNUKSfh
+ u396V7ULVeSJQnjYay0HwGRaA3IcPKEWURP+2GfHmE+oDwwbWXn9+vhZ3QuqGsjltxGG Kg== 
+Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
+ by aserp2120.oracle.com with ESMTP id 38j68mbs80-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 17 May 2021 16:28:57 +0000
+Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
+ by userp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 14HGK09c110799;
+ Mon, 17 May 2021 16:28:56 GMT
+Received: from nam11-co1-obe.outbound.protection.outlook.com
+ (mail-co1nam11lp2174.outbound.protection.outlook.com [104.47.56.174])
+ by userp3030.oracle.com with ESMTP id 38j3dtfuf8-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 17 May 2021 16:28:56 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=ZtjPiS0WfxqjdIaQXFl05Y43NJwEVxljrBIu3tF6VlBtPJSsts+rrhmyC6hf6tSgQ2f97YiBtjzhmL2z+yPAxbvcLXz2LV7xVEjDHJaRQ3qOmNRr4re5+wbT+8T6e+c1lxuTAD6t0lMadYa+0p4Eq21eXtAK/aDmLaq6kAOZ5vC21MNgounVohKNO3UU8IFROqcRaH8uJb2kpRTFoBfA+slzzNietTDd1odN0QgGyhtr95djWZIHRDFGkptTa8VDwVBgkAN8EJssc7F2J49EGj1mV1oKuTYs3byZJIMqPnl0CHrl8v05THu5Ehz6aV1p/On4wPSvWBLKzkLIGOcwug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RoagbjS+ktv3uOAAvAw5AM7WaTAX4Q/mLTq4Doqc4NQ=;
+ b=MXvOaVet4Ztn2f72bVZerZPWLKauKd7UAZItooUBo5O727FcH4jwt6kj7OSFtCPNN8ZeGoTYuZpFUK5sp2pH91OKFycnUlfIqI/A/w/2TMOJvbibmXF1pUISquM9wt61mzPJGhG0d0Srk52QfLkG8IwZgIb119FFRLM0G81i1+Lyzav23kPySjKjp9YzXzhx9xkscjE2JpAltvnQNtHKKkB3sIvLlNrH8K9jyDLOyL1GG0cZMfT9ojdTjPaKKdVAV8YvYdqfVcnwT3tGZBze+vMY6UqRUQfD1VQ4tueyNRn0/wh1z+gtyiRk1DdbyJY86gcNGUYHiaqDqIoBBtXXXA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RoagbjS+ktv3uOAAvAw5AM7WaTAX4Q/mLTq4Doqc4NQ=;
+ b=f+KVUJq0RUP9viv/PKkj1k+pTOTBuaMhPupO/Y+H9EhUG3Khxf5muP3vXspapSpd8QbDDxYY7D5qTNZynHMzkImPh3PxUrXND3mJe6S2idFmRzrKTLm+Hp4javQioz9HR2NuqWj7gT9UF7/BeT3+SI1m2h27iZOSEgjj0QUnoSg=
+Authentication-Results: linux.alibaba.com; dkim=none (message not signed)
+ header.d=none;linux.alibaba.com; dmarc=none action=none
+ header.from=oracle.com;
+Received: from CY4PR1001MB2230.namprd10.prod.outlook.com
+ (2603:10b6:910:46::36) by CY4PR10MB1751.namprd10.prod.outlook.com
+ (2603:10b6:910:b::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4129.26; Mon, 17 May
+ 2021 16:28:54 +0000
+Received: from CY4PR1001MB2230.namprd10.prod.outlook.com
+ ([fe80::71d1:56f1:d7fb:bb8f]) by CY4PR1001MB2230.namprd10.prod.outlook.com
+ ([fe80::71d1:56f1:d7fb:bb8f%7]) with mapi id 15.20.4065.039; Mon, 17 May 2021
+ 16:28:54 +0000
+Date: Mon, 17 May 2021 18:28:46 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] kern/efi/sb: Remove duplicate variables efi_shim_lock_guid
+Message-ID: <20210517162846.262f3nrldxcadyfj@tomti.i.net-space.pl>
+References: <20210517125730.54387-1-tianjia.zhang@linux.alibaba.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210517125730.54387-1-tianjia.zhang@linux.alibaba.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Originating-IP: [84.10.22.86]
+X-ClientProxiedBy: AM5PR0601CA0030.eurprd06.prod.outlook.com
+ (2603:10a6:203:68::16) To CY4PR1001MB2230.namprd10.prod.outlook.com
+ (2603:10b6:910:46::36)
 MIME-Version: 1.0
-In-Reply-To: <20210517140952.6fqyjzikhkmneshr@tomti.i.net-space.pl>
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -23
-X-Spam_score: -2.4
-X-Spam_bar: --
-X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-MS-Exchange-MessageSentRepresentingType: 1
+Received: from tomti.i.net-space.pl (84.10.22.86) by
+ AM5PR0601CA0030.eurprd06.prod.outlook.com (2603:10a6:203:68::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4108.25 via Frontend
+ Transport; Mon, 17 May 2021 16:28:53 +0000
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: b2a50215-e962-4de4-2117-08d91950dcbe
+X-MS-TrafficTypeDiagnostic: CY4PR10MB1751:
+X-MS-Exchange-Transport-Forked: True
+X-Microsoft-Antispam-PRVS: <CY4PR10MB175106928A4121906BB469B2E32D9@CY4PR10MB1751.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:2331;
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: xNYijdMM8tcbqkxo7vMoLTE4unzO4JVGhQfKtreaXekPMWKhmRN2icn/3qOrbwjS/V2fSOk8Y2nMR1TJ1lJvOzSMvM414I7Bo44G4qv9dcK2vIXmbGRPNNY2q3pSLsTsmQ2Hz91FzbLpO5W6vRKaegw3/Zp4SmkUiSxzzKu2jp97WmCwjUjfW/y7ExfP2tHTx2T3Ec2N3DdKjpqy/+QNH7kqxTdv9yXXPe59LTzeYIoSf725Fk/S7l55218X5cHKwno2VYGigWkHeCMwFiLcIoNid3ZQi8C5i5yj+SP+2lEArgNCxAroNJylQTL1R1MJ10NYSQsLxqyHT/iryeTH793cA8FynNJp1nIQ5DvNRiC9E/ak4mkc2jcJhbJl+Ce/+jlWVBwY/YbEJ9oMqynpG+4D1z/RYU3bmHZ5TMn133c122BK6sE/UfRZMZ9BNxpo5hVY/ozOz6PzlQ7bnEn9tOTdd3TG0Oov20YVV3lDBkwn2p8waHsn8fSR+EzR7SybsDPs1+VqkWhAdrrFQf0BdEdTHW/Ru4hgTSPFJj7TH1I9DPZGxQTfAASyU01v75HF6GiewBjnqt3X/B3A8e1iXKSqEPEzU/5HwNhHcirzT6lYNXLx2a4Uxjqx0HWf2eZbl9qDNNGBRRMo/KdMcyaVwg==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CY4PR1001MB2230.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(39860400002)(366004)(396003)(346002)(376002)(136003)(83380400001)(6506007)(38100700002)(1076003)(26005)(44832011)(4744005)(316002)(6666004)(86362001)(9686003)(38350700002)(66946007)(4326008)(55016002)(956004)(52116002)(7696005)(2906002)(8676002)(478600001)(8936002)(6916009)(186003)(16526019)(66556008)(66476007)(5660300002);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?VwBPGOW7Hq1clTYDHf8W/a3+/z0lvqS4Y7/9C8lcceYY4l0p06eW9hA7E7jG?=
+ =?us-ascii?Q?+svipjvz8WyaukzXOK6hCpPrnsU4z1VmF4ogjvJBiB4rUQ77h30F/y8b3Ycc?=
+ =?us-ascii?Q?VFBVkHKJ3DNzPd2BjldXhnyA1z9zbafOdhGdZxA0ppm6eedtFzwIZyISUtBa?=
+ =?us-ascii?Q?9m8iGs5RiP24m+KXEh8DZiu5HgvrwO+6HSDXkUpg01Fk/rggxDT52ODcN+s7?=
+ =?us-ascii?Q?z60k/BKJCi6gieP3UutvhofgcbVPK4XA5/YPPMyTsaNb0LqPips/bnq6WQKt?=
+ =?us-ascii?Q?VifR1g7j04cO7O5TV+x+EYjeQOG6CSzysWntUOktPV+DJWnWcJ/Z6VKm6Tbj?=
+ =?us-ascii?Q?1GxSTb/TmsK07bvfMIIm8n2SA436IYqzM5O6MtAjvBQYQ1+HAN4E35u2cina?=
+ =?us-ascii?Q?NW5TQ2dWWH73wLX5hhDdVO7xRnLNd7dCDGor0Vi4Va4eXlXSzDHmxe12ODi7?=
+ =?us-ascii?Q?zs2IA6cZpb2tH4A2Cw0VeWhTSRd1Z19BfWmKB1aFWIZNgDsxIRB8yu5T7lJL?=
+ =?us-ascii?Q?NKgpWgib/6UXc5tfyf/btQ0dUbTiOt6ALkKK8gwKxrdrJWTRNbDkwq567vpB?=
+ =?us-ascii?Q?ayMUcnvGX4aXmgMkqKTD5s5Xp8K11esSV44lZUvFdepVjoXre1JBuDDCCwhq?=
+ =?us-ascii?Q?8Aclbg7ZaYk4AL/XHldZ7KOITM8NGNgy5l4+Us2ygawWczvhjS1g2b3Qqzt6?=
+ =?us-ascii?Q?Urq51L/q2/6KxBtLTUpjx8ItBin0DaB/i/K4u8Up2kTT+LUXGRCy8DFVJ+Pi?=
+ =?us-ascii?Q?0wQyK3oY4wlwyrWNsxGm1iA7sMG0i1Y11pyFBquD5golbhdN5bkEeEjsxWgy?=
+ =?us-ascii?Q?3JuVsrBbE2y8r/uWFnQMqDZDo+FXIrrUQfGO3EOApTTygOeyTpjroGPHQDJD?=
+ =?us-ascii?Q?9YGP0kBkeikxhOK8muu2BYacLLv4T0qMhJrKesvyJxXe1LPQjy76UvYuci9W?=
+ =?us-ascii?Q?r5y9/GC2Lyw5wefVCWM44I6R4/GB1F+E70W31MLpBhMNxW2dW8wdhoKEUG4o?=
+ =?us-ascii?Q?zP8qDaOqELqH+kEEpvOlK984vR+bHTIsQI0rtDaBqTlIpVkP2n9hiwJlLGGI?=
+ =?us-ascii?Q?kn0bL8OxHouCRziliqxL1K+Wk/bo7L14mjQlE6PYaK2AoNIjWNLw86T1VtcK?=
+ =?us-ascii?Q?188AKfhFw/kWGl/Cm8g4L/IajNlaQBqYD0CAc0oLWE54k1UsYImE+G/JNb5l?=
+ =?us-ascii?Q?cgbrIQsL/h8jFhv5dmAe2DXryn8BABsvtUDLMHFLQ2rtyQV68HXrDRtSJQmX?=
+ =?us-ascii?Q?X8g9QXFJL/lgRb1Y76Vlz7J3YZ3IysO1LeuSnK+4P6cayN1BsWsLKxTSZowp?=
+ =?us-ascii?Q?Ks11TgPJVYWMEkXlkDMLxUjD?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b2a50215-e962-4de4-2117-08d91950dcbe
+X-MS-Exchange-CrossTenant-AuthSource: CY4PR1001MB2230.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 May 2021 16:28:54.3322 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: uT4hOnWw3eqmeJQGS0sCEyypIDyXNaZ/+2m0C5rLgCBNQPuFVxhQOAfhye2bGOiTnUqftChMqP0GihADBZ5lvA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY4PR10MB1751
+X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9987
+ signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ spamscore=0 mlxlogscore=999
+ mlxscore=0 adultscore=0 malwarescore=0 suspectscore=0 phishscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2104190000
+ definitions=main-2105170112
+X-Proofpoint-ORIG-GUID: SCfnDSUzcmS6cFEUCr8xG8rX-8eb_vz5
+X-Proofpoint-GUID: SCfnDSUzcmS6cFEUCr8xG8rX-8eb_vz5
+X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=9987
+ signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
+ mlxlogscore=999
+ priorityscore=1501 impostorscore=0 suspectscore=0 clxscore=1011
+ adultscore=0 bulkscore=0 phishscore=0 spamscore=0 malwarescore=0
+ lowpriorityscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2104190000 definitions=main-2105170113
+Received-SPF: pass client-ip=141.146.126.78;
+ envelope-from=daniel.kiper@oracle.com; helo=aserp2120.oracle.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_BL=0.001,
+ RCVD_IN_MSPIKE_L3=0.001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -97,99 +170,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 May 2021 14:39:56 -0000
+X-List-Received-Date: Mon, 17 May 2021 16:29:02 -0000
 
-Hello Daniel,
-
-On 5/17/21 4:09 PM, Daniel Kiper wrote:
-> On Wed, May 12, 2021 at 05:46:15PM +0200, Javier Martinez Canillas wrote:
->> From: Carlos Maiolino <cmaiolino@redhat.com>
->>
->> The XFS filesystem supports a bigtime feature to overcome y2038 problem.
->> This patch makes the GRUB able to support the XFS filesystems with this
->> feature enabled.
->>
->> The XFS counter for the bigtime enabled timestamps starts on 0, which
->> translates to GRUB_INT32_MIN (Dec 31 20:45:52 UTC 1901) in the legacy
->> timestamps. The conversion to unix timestamps is made before passing the
->> value to other GRUB functions.
->>
->> For this to work properly, GRUB requires to access flags2 field in the
->> XFS ondisk inode. So, the grub_xfs_inode structure has been updated to
->> the full ondisk inode size.
-> 
-> s/the full ondisk inode size/cover full ondisk inode/?
+On Mon, May 17, 2021 at 08:57:30PM +0800, Tianjia Zhang wrote:
+> The variable efi_shim_lock_guid and the static variable
+> shim_lock_guid have the same GUID value, only the global
+> variable shim_lock_guid is retained.
 >
+> Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 
-Ok.
- 
->> This patch is enough to make the GRUB work properly with files that have
->> timestamps with values up to GRUB_INT32_MAX (Jan 19 03:14:07 UTC 2038).
-> 
-> This paragraph contradicts a bit what was said in the first paragraph...
->
->> Any file with a timestamps bigger than this will overflow the counter,
->> causing GRUB to show wrong timestamps. This is not really different than
->> the current situation, since the timestamps in GRUB are 32-bit values.
-> 
-> Err... I think this is incorrect right now because the patch before this
-> one fixed the issue. So, this paragraph should be dropped. There is only
-> one question: are the changes here sufficient to have full XFS bigtime
-> support in the GRUB? I think they are...
->
+Good catch! Thanks!
 
-Yes, sorry about that. Originally Carlos' series had this patch before 1/4
-and I re-arranged them in the series because made more sense to first add
-the 64-bit support in GRUB core and then the XFS support. I'll drop this.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-[snip]
-
->>
->>  static grub_dl_t my_mod;
->>
->> -
->> -
->
-
-Ok.
- 
-> Could you drop this change?
-> 
->>  static int grub_xfs_sb_hascrc(struct grub_xfs_data *data)
->>  {
->>    return (data->sblock.version & grub_cpu_to_be16_compile_time(XFS_SB_VERSION_NUMBITS)) ==
->> @@ -950,7 +957,6 @@ grub_xfs_mount (grub_disk_t disk)
->>    return 0;
->>  }
->>
->> -
-> 
-> Ditto...
->
-
-Ok.
- 
->>  /* Context for grub_xfs_dir.  */
->>  struct grub_xfs_dir_ctx
->>  {
->> @@ -958,6 +964,39 @@ struct grub_xfs_dir_ctx
->>    void *hook_data;
->>  };
->>
->> +/* Bigtime inodes helpers */
->> +
->> +#define NSEC_PER_SEC 1000000000L
->> +#define XFS_BIGTIME_EPOCH_OFFSET (-(grub_int64_t)GRUB_INT32_MIN)
-> 
-> I think starting from here you forgot to take into account my comments...
->
-
-Oh, I did indeed miss these comments... sorry, I'll fix them in v3.
-
-Best regards, -- 
-Javier Martinez Canillas
-Software Engineer
-New Platform Technologies Enablement team
-RHEL Engineering
-
+Daniel
 
