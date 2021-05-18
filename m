@@ -1,40 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lixJc-0002Vz-I4
-	for mharc-grub-devel@gnu.org; Tue, 18 May 2021 06:51:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54268)
+	id 1lixQV-0002et-DR
+	for mharc-grub-devel@gnu.org; Tue, 18 May 2021 06:58:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55726)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <egori@altlinux.org>)
- id 1lixJa-0002T4-Ht
- for grub-devel@gnu.org; Tue, 18 May 2021 06:51:06 -0400
-Received: from air.basealt.ru ([194.107.17.39]:41772)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lixQT-0002az-Uo
+ for grub-devel@gnu.org; Tue, 18 May 2021 06:58:13 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:55389)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <egori@altlinux.org>)
- id 1lixJW-0007ZN-JT
- for grub-devel@gnu.org; Tue, 18 May 2021 06:51:05 -0400
-Received: by air.basealt.ru (Postfix, from userid 490)
- id 1626C589433; Tue, 18 May 2021 10:50:58 +0000 (UTC)
-Received: from EGORI-MACHINE.malta.altlinux.ru (obninsk.basealt.ru
- [217.15.195.17])
- by air.basealt.ru (Postfix) with ESMTPSA id 8A69158942B;
- Tue, 18 May 2021 10:50:56 +0000 (UTC)
-From: egori@altlinux.org
-To: dkiper@net-space.pl
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2] Fix backspace in the username login prompt
-Date: Tue, 18 May 2021 13:50:42 +0300
-Message-Id: <20210518105042.19443-1-egori@altlinux.org>
-X-Mailer: git-send-email 2.29.3
-In-Reply-To: <20210517163455.emaaayainypah2r4@tomti.i.net-space.pl>
-References: <20210517163455.emaaayainypah2r4@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lixQR-0003V7-Nj; Tue, 18 May 2021 06:58:13 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1lixQO-003ose-LO; Tue, 18 May 2021 12:58:08 +0200
+Received: from p5b13a0fe.dip0.t-ipconnect.de ([91.19.160.254]
+ helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
+ with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1lixQO-001TDL-8t; Tue, 18 May 2021 12:58:08 +0200
+Subject: Re: [PATCH v2] grub-core: Build fixes for i386
+To: "Jan (janneke) Nieuwenhuizen" <janneke@gnu.org>
+References: <20210518104733.23391-1-janneke@gnu.org>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <0192eab1-1035-694b-0656-8d59b4352dd5@physik.fu-berlin.de>
+Date: Tue, 18 May 2021 12:58:07 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.10.1
 MIME-Version: 1.0
+In-Reply-To: <20210518104733.23391-1-janneke@gnu.org>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=194.107.17.39; envelope-from=egori@altlinux.org;
- helo=air.basealt.ru
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 91.19.160.254
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -47,13 +56,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 May 2021 10:51:07 -0000
+X-List-Received-Date: Tue, 18 May 2021 10:58:14 -0000
 
-Indeed I tested it with both CLI and menu entry editing and it works fine.
+Hello Jan!
 
-Thank you for taking the time to answer me.
+On 5/18/21 12:47 PM, Jan (janneke) Nieuwenhuizen wrote:
+> or install an x86 cross-build environment on x86-linux (32bit!) and
+> configure to cross build and make, e.g., do something like
 
-PS Sorry if you received this message more than once.
+Are we talking about a toolchain which exclusively supports 32-bit builds
+only? If yes, wouldn't it make sense to exclude the whole file relocator64.S?
 
-Egor
+I think hacking the opcodes into the assembly sources directly to allow assembling
+the assembly source file with a pure 32-bit assembler seems like a crude workaround
+that I wouldn't use in an upstream source tree.
+
+It seems the issue is more that you are trying to build 64-bit code with a toolchain
+which exclusively supports 32-bit code which I'm not sure is something that can be
+officially supported.
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
