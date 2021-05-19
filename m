@@ -1,55 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ljDrk-0002Kd-Gq
-	for mharc-grub-devel@gnu.org; Wed, 19 May 2021 00:31:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37998)
+	id 1ljDru-0002Ox-Pr
+	for mharc-grub-devel@gnu.org; Wed, 19 May 2021 00:31:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38022)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1ljDre-0002J7-Az
- for grub-devel@gnu.org; Wed, 19 May 2021 00:31:23 -0400
-Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536]:42832)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1ljDrj-0002KP-Ux
+ for grub-devel@gnu.org; Wed, 19 May 2021 00:31:28 -0400
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530]:37821)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1ljDrc-00052z-FZ
- for grub-devel@gnu.org; Wed, 19 May 2021 00:31:22 -0400
-Received: by mail-pg1-x536.google.com with SMTP id f22so7604905pgb.9
- for <grub-devel@gnu.org>; Tue, 18 May 2021 21:31:18 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1ljDrh-00057G-Oh
+ for grub-devel@gnu.org; Wed, 19 May 2021 00:31:27 -0400
+Received: by mail-pg1-x530.google.com with SMTP id t193so8561264pgb.4
+ for <grub-devel@gnu.org>; Tue, 18 May 2021 21:31:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=EbRo21QcRSHCTxzSKdVgo0KLYEpo/FizwK7bv0iL/JM=;
- b=fSP0Ib/X4FjaDu3aTwjt1gg04wLMFNvS7fGzT9jAzXj7w7/8APZzqTqzsENrS1rZTY
- kQHdKfxUaWZqX/FPweDvdWR6BkXRr0L+A6qux6mxohrMMEiT4CteWKHNoibYw1+jA1kr
- bS7dinHfw7PgTK5v7H3D/fhF7SbQRYyu0Fs2M=
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=XTVVxXJh4zlxXFjtdXaJMxlQ0GKmNMcX8DXxk4595ME=;
+ b=I4pptCbLCHDYk4+Ek7nDmIh8bs9Ub6Qg8urelqUGgp9VzwZCmKnFMUy/Y8QcN0/ldZ
+ UUrk2U7RxRd1S4GLET5Z4mB8foNIZgfeBtw9H4H1Xm73hLYw4kGKMqWN2KtPpElmP3SC
+ ZSdq3Zht4GUyLm9UqPdebofBRo9cBy8qyuS9k=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=EbRo21QcRSHCTxzSKdVgo0KLYEpo/FizwK7bv0iL/JM=;
- b=Z/yN+CYJQvlg0+v3w0b6/HYXCnzqf2Gz6CwjLcK8l7ewtALEW+MSQVZyPXo7VY7rEc
- L9XF0FlUhXLI8V0id78Pg3m57H/058uXj5mOQeOZFVU0fhLkA0o3b/EB/te8pLbqlDgH
- p3MfbzC3BPH0h6/e7dhxDGWiiIQPVBEJ+r6CsgC8Ego6Mtas0qiBBrpMiSav5UjwNPkL
- 5exXV05dIU4xetB/73GVdJL8jLUa18jgYG2bdXWiYI71NKFsbokS8XJis+MCUaPu2SR0
- SGzJrZ4aS+J0LF1UdX2VzP9lhRR6Dw8DZK99bag2V6qo/mzY1/AHVYGxOo0mqkHzfhLk
- a+YQ==
-X-Gm-Message-State: AOAM531CD+/hHhqWYuIIcPCR9ByrnQcodEU7T65ZPQa7Goyg11nxLrNS
- cCVg0zPKiNu4O/Xx/TpB/yTKNL47Xz+1sw==
-X-Google-Smtp-Source: ABdhPJx28PIMiUDkeILznO4fipq+6M0WKh2QXEJVLSnLsYkCZvsCnCPwZqyL5hvsOl5Zl3RL/qiESg==
-X-Received: by 2002:a63:231a:: with SMTP id j26mr8867781pgj.77.1621398677615; 
- Tue, 18 May 2021 21:31:17 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=XTVVxXJh4zlxXFjtdXaJMxlQ0GKmNMcX8DXxk4595ME=;
+ b=gXB0Y32VGEuach2xOETQ3yifLhbvRtKLsAUvhDek+q7UJsRNH3I/H97A3HB2IZNc4g
+ BQEKr+4/vmdG8uc4HanFeRE7qPcO7C7WouJGvCcLMVKtXfjTV6IcADCh1HhaO8ubN+Jv
+ b62nMsjhYbZmgAjeJiG1gCqJVHmCNt31ZNjOYIt7D2p31n4qydhXaVGDhJ1esbbb8SAN
+ qX+6f2H/xcPdh9M7ynEOCkF+JGULnBid+/wRhfnMU0mfdkiiOa6XO3gmpTHqdQOB0PSw
+ mcuXdsvps7ka3q3ZS2OwQmetcs0CJbLtTRpcNylw7WIOuqaA69qleui3dK3mkM8hIaxz
+ bb/g==
+X-Gm-Message-State: AOAM532m7mLw6gyY8OtSlLHQhIg4DbIopTBQ6w6lFhQF+EqPB2igS3t8
+ PhrQ3sOwDZJ+KJoH+BkCqfgbilJobmmndg==
+X-Google-Smtp-Source: ABdhPJy0TSqcNxt0ENVFBJUNIw5QQM6JIJZo9Wk4tID0oPrWJrE8C2e2jj6z9CMSJWaZ+bXIjdwIGA==
+X-Received: by 2002:a63:fe0e:: with SMTP id p14mr8808943pgh.116.1621398684052; 
+ Tue, 18 May 2021 21:31:24 -0700 (PDT)
 Received: from localhost (110-175-254-242.static.tpgi.com.au.
  [110.175.254.242])
- by smtp.gmail.com with ESMTPSA id b2sm3045882pji.28.2021.05.18.21.31.16
+ by smtp.gmail.com with ESMTPSA id h26sm294273pfk.19.2021.05.18.21.31.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 18 May 2021 21:31:16 -0700 (PDT)
+ Tue, 18 May 2021 21:31:23 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 0/3] ieee1275: find and claim more memory
-Date: Wed, 19 May 2021 14:31:08 +1000
-Message-Id: <20210519043111.667796-1-dja@axtens.net>
+Subject: [PATCH v2 2/3] ieee1275: claim more memory
+Date: Wed, 19 May 2021 14:31:10 +1000
+Message-Id: <20210519043111.667796-3-dja@axtens.net>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <20210519043111.667796-1-dja@axtens.net>
+References: <20210519043111.667796-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::536;
- envelope-from=dja@axtens.net; helo=mail-pg1-x536.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
+ envelope-from=dja@axtens.net; helo=mail-pg1-x530.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -69,37 +71,255 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 May 2021 04:31:24 -0000
+X-List-Received-Date: Wed, 19 May 2021 04:31:28 -0000
 
-I've posted a couple of RFC patches that attempted to claim some more
-memory on ieee1275 platforms, which is necessary for the verifiers to
-do their work. The RFCs were a bit unsatisfactory and also it turns
-out they broke in some corner cases.
+On powerpc-ieee1275, we are running out of memory trying to verify
+anything. This is because:
 
-This, I believe, is a proper, upstream-worthy solution for getting
-more memory on ieee1275 platforms and powerpc-ieee1275 in
-particular. It is also, sadly, an set of quite complex solutions, as
-the commit messages for patches 2 and 3 show! It seems this is the
-cost of broad platform support and backwards compatibility.
+ - we have to load an entire file into memory to verify it. This is
+   extremely difficult to change with appended signatures.
+ - We only have 32MB of heap.
+ - Distro kernels are now often around 30MB.
 
-There's no reason for this to go into 2.06.
+So we want to claim more memory from OpenFirmware for our heap.
 
-Kind regards,
-Daniel
+There are some complications:
 
-v2: fix the bug where I mixed up model and compatible.
+ - The grub mm code isn't the only thing that will make claims on
+   memory from OpenFirmware:
 
-Daniel Axtens (3):
-  ieee1275: drop HEAP_MAX_ADDR, HEAP_MIN_SIZE
-  ieee1275: claim more memory
-  ieee1275: request memory with ibm,client-architecture-support
+    * PFW/SLOF will have claimed some for their own use.
 
- docs/grub-dev.texi               |   6 +-
- grub-core/kern/ieee1275/cmain.c  |   3 +
- grub-core/kern/ieee1275/init.c   | 238 ++++++++++++++++++++++++++-----
- include/grub/ieee1275/ieee1275.h |   6 +
- 4 files changed, 218 insertions(+), 35 deletions(-)
+    * The ieee1275 loader will try to find other bits of memory that we
+      haven't claimed to place the kernel and initrd when we go to boot.
 
+    * Once we load Linux, it will also try to claim memory. It claims
+      memory without any reference to /memory/available, it just starts
+      at min(top of RMO, 768MB) and works down. So we need to avoid this
+      area. See arch/powerpc/kernel/prom_init.c as of v5.11.
+
+ - The smallest amount of memory a ppc64 KVM guest can have is 256MB.
+   It doesn't work with distro kernels but can work with custom kernels.
+   We should maintain support for that. (ppc32 can boot with even less,
+   and we shouldn't break that either.)
+
+ - Even if a VM has more memory, the memory OpenFirmware makes available
+   as Real Memory Area can be restricted. A freshly created LPAR on a
+   PowerVM machine is likely to have only 256MB available to OpenFirmware
+   even if it has many gigabytes of memory allocated.
+
+EFI systems will attempt to allocate 1/4th of the available memory,
+clamped to between 1M and 1600M. That seems like a good sort of
+approach, we just need to figure out if 1/4 is the right fraction
+for us.
+
+We don't know in advance how big the kernel and initrd are going to be,
+which makes figuring out how much memory we can take a bit tricky.
+
+To figure out how much memory we should leave unused, I looked at:
+
+ - an Ubuntu 20.04.1 ppc64le pseries KVM guest:
+    vmlinux: ~30MB
+    initrd:  ~50MB
+
+ - a RHEL8.2 ppc64le pseries KVM guest:
+    vmlinux: ~30MB
+    initrd:  ~30MB
+
+Ubuntu VMs struggle to boot with just 256MB under SLOF.
+RHEL likewise has a higher minimum supported memory figure.
+So lets first consider a distro kernel and 512MB of addressible memory.
+(This is the default case for anything booting under PFW.) Say we lose
+131MB to PFW (based on some tests). This leaves us 381MB. 1/4 of 381MB
+is ~95MB. That should be enough to verify a 30MB vmlinux and should
+leave plenty of space to load Linux and the initrd.
+
+If we consider 256MB of RMA under PFW, we have just 125MB remaining. 1/4
+of that is a smidge under 32MB, which gives us very poor odds of verifying
+a distro-sized kernel. However, if we need 80MB just to put the kernel
+and initrd in memory, we can't claim any more than 45MB anyway. So 1/4
+will do. We'll come back to this later.
+
+grub is always built as a 32-bit binary, even if it's loading a ppc64
+kernel. So we can't address memory beyond 4GB. This gives a natural cap
+of 1GB for powerpc-ieee1275.
+
+Also apply this 1/4 approach to i386-ieee1275, but keep the 32MB cap.
+
+make check still works for both i386 and powerpc and I've booted
+powerpc grub with this change under SLOF and PFW.
+
+Signed-off-by: Daniel Axtens <dja@axtens.net>
+---
+ docs/grub-dev.texi             |  6 ++-
+ grub-core/kern/ieee1275/init.c | 81 +++++++++++++++++++++++++++-------
+ 2 files changed, 69 insertions(+), 18 deletions(-)
+
+diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+index a834b3a9c32c..5dc7c285cf87 100644
+--- a/docs/grub-dev.texi
++++ b/docs/grub-dev.texi
+@@ -1047,7 +1047,9 @@ space is limited to 4GiB. GRUB allocates pages from EFI for its heap, at most
+ 1.6 GiB.
+ 
+ On i386-ieee1275 and powerpc-ieee1275 GRUB uses same stack as IEEE1275.
+-It allocates at most 32MiB for its heap.
++
++On i386-ieee1275, GRUB allocates at most 32MiB for its heap. On
++powerpc-ieee1275, GRUB allocates up to 1GiB.
+ 
+ On sparc64-ieee1275 stack is 256KiB and heap is 2MiB.
+ 
+@@ -1075,7 +1077,7 @@ In short:
+ @item i386-qemu               @tab 60 KiB  @tab < 4 GiB
+ @item *-efi                   @tab ?       @tab < 1.6 GiB
+ @item i386-ieee1275           @tab ?       @tab < 32 MiB
+-@item powerpc-ieee1275        @tab ?       @tab < 32 MiB
++@item powerpc-ieee1275        @tab ?       @tab < 1 GiB
+ @item sparc64-ieee1275        @tab 256KiB  @tab 2 MiB
+ @item arm-uboot               @tab 256KiB  @tab 2 MiB
+ @item mips(el)-qemu_mips      @tab 2MiB    @tab 253 MiB
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index c81cfc0320ae..3053a59fe9e1 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -46,11 +46,12 @@
+ #endif
+ #include <grub/lockdown.h>
+ 
+-/* The maximum heap size we're going to claim */
++/* The maximum heap size we're going to claim. Not used by sparc.
++   We allocate 1/4 of the available memory under 4G, up to this limit. */
+ #ifdef __i386__
+ #define HEAP_MAX_SIZE		(unsigned long) (64 * 1024 * 1024)
+-#else
+-#define HEAP_MAX_SIZE		(unsigned long) (32 * 1024 * 1024)
++#else // __powerpc__
++#define HEAP_MAX_SIZE		(unsigned long) (1 * 1024 * 1024 * 1024)
+ #endif
+ 
+ extern char _start[];
+@@ -146,16 +147,45 @@ grub_claim_heap (void)
+ 				 + GRUB_KERNEL_MACHINE_STACK_SIZE), 0x200000);
+ }
+ #else
+-/* Helper for grub_claim_heap.  */
++/* Helper for grub_claim_heap on powerpc. */
++static int
++heap_size (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
++	   void *data)
++{
++  grub_uint32_t total = *(grub_uint32_t *)data;
++
++  if (type != GRUB_MEMORY_AVAILABLE)
++    return 0;
++
++  /* Do not consider memory beyond 4GB */
++  if (addr > 0xffffffffUL)
++    return 0;
++
++  if (addr + len > 0xffffffffUL)
++    len = 0xffffffffUL - addr;
++
++  total += len;
++  *(grub_uint32_t *)data = total;
++
++  return 0;
++}
++
+ static int
+ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+ 	   void *data)
+ {
+-  unsigned long *total = data;
++  grub_uint32_t total = *(grub_uint32_t *)data;
+ 
+   if (type != GRUB_MEMORY_AVAILABLE)
+     return 0;
+ 
++  /* Do not consider memory beyond 4GB */
++  if (addr > 0xffffffffUL)
++    return 0;
++
++  if (addr + len > 0xffffffffUL)
++    len = 0xffffffffUL - addr;
++
+   if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_PRE1_5M_CLAIM))
+     {
+       if (addr + len <= 0x180000)
+@@ -169,10 +199,6 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+     }
+   len -= 1; /* Required for some firmware.  */
+ 
+-  /* Never exceed HEAP_MAX_SIZE  */
+-  if (*total + len > HEAP_MAX_SIZE)
+-    len = HEAP_MAX_SIZE - *total;
+-
+   /* In theory, firmware should already prevent this from happening by not
+      listing our own image in /memory/available.  The check below is intended
+      as a safeguard in case that doesn't happen.  However, it doesn't protect
+@@ -184,6 +210,18 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+       len = 0;
+     }
+ 
++  /* If this block contains 0x30000000 (768MB), do not claim below that.
++     Linux likes to claim memory at min(RMO top, 768MB) and works down
++     without reference to /memory/available. */
++  if ((addr < 0x30000000) && ((addr + len) > 0x30000000))
++    {
++      len = len - (0x30000000 - addr);
++      addr = 0x30000000;
++    }
++
++  if (len > total)
++    len = total;
++
+   if (len)
+     {
+       grub_err_t err;
+@@ -192,10 +230,12 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+       if (err)
+ 	return err;
+       grub_mm_init_region ((void *) (grub_addr_t) addr, len);
++      total -= len;
+     }
+ 
+-  *total += len;
+-  if (*total >= HEAP_MAX_SIZE)
++  *(grub_uint32_t *)data = total;
++
++  if (total == 0)
+     return 1;
+ 
+   return 0;
+@@ -204,13 +244,22 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+ static void 
+ grub_claim_heap (void)
+ {
+-  unsigned long total = 0;
++  grub_uint32_t total = 0;
+ 
+   if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_FORCE_CLAIM))
+-    heap_init (GRUB_IEEE1275_STATIC_HEAP_START, GRUB_IEEE1275_STATIC_HEAP_LEN,
+-	       1, &total);
+-  else
+-    grub_machine_mmap_iterate (heap_init, &total);
++    {
++      heap_init (GRUB_IEEE1275_STATIC_HEAP_START, GRUB_IEEE1275_STATIC_HEAP_LEN,
++		 1, &total);
++      return;
++    }
++
++  grub_machine_mmap_iterate (heap_size, &total);
++
++  total = total / 4;
++  if (total > HEAP_MAX_SIZE)
++    total = HEAP_MAX_SIZE;
++
++  grub_machine_mmap_iterate (heap_init, &total);
+ }
+ #endif
+ 
 -- 
 2.27.0
 
