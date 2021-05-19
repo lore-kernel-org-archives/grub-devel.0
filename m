@@ -1,32 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ljEii-0005hs-2t
+	id 1ljEii-0005jY-PO
 	for mharc-grub-devel@gnu.org; Wed, 19 May 2021 01:26:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47924)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47958)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jacob@smtp-1.87k.net>)
- id 1ljEig-0005gg-7q
- for grub-devel@gnu.org; Wed, 19 May 2021 01:26:10 -0400
-Received: from 162-245.23-133.public.monkeybrains.net ([162.245.23.133]:51777
+ id 1ljEih-0005gw-9L
+ for grub-devel@gnu.org; Wed, 19 May 2021 01:26:11 -0400
+Received: from 162-245.23-133.public.monkeybrains.net ([162.245.23.133]:51776
  helo=smtp-1.87k.net)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jacob@smtp-1.87k.net>)
- id 1ljEie-0008PK-QG
- for grub-devel@gnu.org; Wed, 19 May 2021 01:26:09 -0400
+ id 1ljEif-0008PL-82
+ for grub-devel@gnu.org; Wed, 19 May 2021 01:26:11 -0400
 Received: by smtp-1.87k.net (Postfix, from userid 501)
- id BD6351C7EACC; Tue, 18 May 2021 22:16:10 -0700 (PDT)
+ id 52F001C7EAED; Tue, 18 May 2021 22:16:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=87k.net; s=mail;
- t=1621401370; bh=nmCO/qoELWnDgdLvA2O/fLO8SPbURxU6p3Pn3t986hA=;
+ t=1621401378; bh=yardIXkdm3DneY4rl4sflIEGQLlA9l0HojqsU9EYRy8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=CZWHO21JB6bSfMJNSqf3la9LeBmUgtDXsSqr/J71mQ14Lj2RFIFqaAe1fjeTPDt74
- IZYIwD9wjsg22ZgM4T03B4h7jNYt1k11HCaYtUEwcUUyyYhnf4AGa9lhEB2GvhRuT6
- j3DrBC4x28N7v1JIhy95ZGfyT9HwOMYLknb9Cu8w=
+ b=mftJWrADZKWhB5uy4R1FGHcSVZO9lK/ZRo+M/Ql0rEuaF8rHy3rIkp4gat6IVOwQl
+ XCGkH/m2kZUllgu7nistOfdPhJHCoRf4pzA5mfSmukiUe4YpPXbtxsq7+aSLfTB6xo
+ YncjTekm6eICw8BKtNSD54D99N2NHzu+cjDSJs9Q=
 From: jacob berkman <jacob@87k.net>
 To: grub-devel@gnu.org
 Cc: jacob berkman <jacob@87k.net>
-Subject: [PATCH 1/3] Do not fail configure if Python is missing. It's only
- required for developement of GRUB.
-Date: Tue, 18 May 2021 22:14:13 -0700
-Message-Id: <20210519051415.847-2-jacob@87k.net>
+Subject: [PATCH 3/3] Use size_t printf format to match type
+Date: Tue, 18 May 2021 22:14:15 -0700
+Message-Id: <20210519051415.847-4-jacob@87k.net>
 X-Mailer: git-send-email 2.30.1 (Apple Git-130)
 In-Reply-To: <20210519051415.847-1-jacob@87k.net>
 References: <20210519051415.847-1-jacob@87k.net>
@@ -53,25 +52,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 May 2021 05:26:10 -0000
+X-List-Received-Date: Wed, 19 May 2021 05:26:11 -0000
 
 ---
- configure.ac | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ grub-core/fs/zfs/zfs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/configure.ac b/configure.ac
-index 74719416c..dba38d731 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -362,7 +362,7 @@ gl_EARLY
- AC_PROG_CXX
- AM_PROG_CC_C_O
- AM_PROG_AS
--AM_PATH_PYTHON([2.6])
-+AM_PATH_PYTHON([2.6],, [:])
+diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
+index f9e755197..a29db8827 100644
+--- a/grub-core/fs/zfs/zfs.c
++++ b/grub-core/fs/zfs/zfs.c
+@@ -1881,8 +1881,8 @@ zio_read (blkptr_t *bp, grub_zfs_endian_t endian, void **buf,
+ 	        << SPA_MINBLOCKSHIFT));
+       psize = get_psize (bp, endian);
+     }
+-  grub_dprintf("zfs", "zio_read: E %d: size %" PRIdGRUB_SSIZE "/%"
+-	       PRIdGRUB_SSIZE "\n", (int)BP_IS_EMBEDDED(bp), lsize, psize);
++  grub_dprintf("zfs", "zio_read: E %d: size %" PRIuGRUB_SIZE "/%"
++	       PRIuGRUB_SIZE "\n", (int)BP_IS_EMBEDDED(bp), lsize, psize);
  
- # Must be GCC.
- test "x$GCC" = xyes || AC_MSG_ERROR([GCC is required])
+   if (size)
+     *size = lsize;
 -- 
 2.30.1 (Apple Git-130)
 
