@@ -1,32 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ljEe0-0003Ni-Gd
-	for mharc-grub-devel@gnu.org; Wed, 19 May 2021 01:21:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47310)
+	id 1ljEih-0005h4-JD
+	for mharc-grub-devel@gnu.org; Wed, 19 May 2021 01:26:11 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47922)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jacob@smtp-1.87k.net>)
- id 1ljEdz-0003NZ-JT
- for grub-devel@gnu.org; Wed, 19 May 2021 01:21:19 -0400
-Received: from 162-245.23-133.public.monkeybrains.net ([162.245.23.133]:51666
+ id 1ljEig-0005gf-4O
+ for grub-devel@gnu.org; Wed, 19 May 2021 01:26:10 -0400
+Received: from 162-245.23-133.public.monkeybrains.net ([162.245.23.133]:51774
  helo=smtp-1.87k.net)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jacob@smtp-1.87k.net>)
- id 1ljEdw-0004EM-MZ
- for grub-devel@gnu.org; Wed, 19 May 2021 01:21:19 -0400
+ id 1ljEie-0008PJ-Pt
+ for grub-devel@gnu.org; Wed, 19 May 2021 01:26:09 -0400
 Received: by smtp-1.87k.net (Postfix, from userid 501)
- id 8D83F1C7EA80; Tue, 18 May 2021 22:14:45 -0700 (PDT)
+ id 39E5D1C7EAE1; Tue, 18 May 2021 22:16:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=87k.net; s=mail;
- t=1621401285; bh=Yclu1t+X6FCdxOajohryEfAtQFTYeUG0fTteoop8YjU=;
- h=From:To:Cc:Subject:Date;
- b=xK6PviX2crjNAuUOHG2+0T/8pVzNhloONFUGbOuQvbzhY6T5wN5Y6PThxlJ50wlSl
- MI/P5piZtWYFFttnU4ja6+qkFXhbSs3G5chxQw4c0vKDnJxgNNwVDc6uWe7J2d5cQc
- TsWsRx+xbRldXXZ8USvxtBXysV2dPZwVX2rq+WkA=
+ t=1621401377; bh=LsZkz4hQNGHSrnWl4rg0yRIhxAkbj4lEVU+pGEdgpEQ=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=MLb6dJ1s3UBTOcjlACLWhdek8+KAaZL3iI1ZulqGSJIKwBPDHTS5GAcNuym5KO8Dw
+ o6LnWEpe1S/b+2EQNz86mB9WD8UrHrJIhw6WfSW56qEdzq8kO0ddPgtRk9grzdvnQO
+ UyateScwr2+SP1A9LNabGOHNmAa9Z7lmx8SSpFNE=
 From: jacob berkman <jacob@87k.net>
 To: grub-devel@gnu.org
 Cc: jacob berkman <jacob@87k.net>
-Subject: [PATCH 0/3] A few small OpenBSD-ish fixes
-Date: Tue, 18 May 2021 22:14:12 -0700
-Message-Id: <20210519051415.847-1-jacob@87k.net>
+Subject: [PATCH 2/3] Fix warning about misleading indentation on OpenBSD 6.9
+ with -Werror enabled (which is the default).
+Date: Tue, 18 May 2021 22:14:14 -0700
+Message-Id: <20210519051415.847-3-jacob@87k.net>
 X-Mailer: git-send-email 2.30.1 (Apple Git-130)
+In-Reply-To: <20210519051415.847-1-jacob@87k.net>
+References: <20210519051415.847-1-jacob@87k.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Received-SPF: none client-ip=162.245.23.133; envelope-from=jacob@smtp-1.87k.net;
@@ -50,38 +53,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 May 2021 05:21:19 -0000
+X-List-Received-Date: Wed, 19 May 2021 05:26:10 -0000
 
-Hello,
-
-I built GRUB on OpenBSD 6.9 over the weekend, and ran into a few
-issues. The minor ones attached were easy enough to
-fix. Unfortunately, once installed, it merely prints "Grub Loading"
-(or something similar) and reboots. In trying to recover from this, I
-wiped out the MBR and that's when I gave up and figured maybe I should
-do this in a VM instead.
-
-One other issue I ran into was that setjmp.mod would fail to build
-because it didn't export any symbols. No other modules seemed to
-depend on it. I just removed it from Makefile, but I'm not familiar
-enough with GRUB to know whether that's a reasonable enough solution,
-or if that's related to the inability to boot.
-
-Cheers,
- // jacob
-
-jacob berkman (3):
-  Do not fail configure if Python is missing. It's only required for
-    developement of GRUB.
-  Fix warning about misleading indentation on OpenBSD 6.9 with -Werror
-    enabled (which is the default).
-  Use size_t printf format to match type
-
- configure.ac            | 2 +-
- grub-core/fs/zfs/zfs.c  | 4 ++--
+---
  grub-core/lib/LzmaEnc.c | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/grub-core/lib/LzmaEnc.c b/grub-core/lib/LzmaEnc.c
+index 52b331558..4636a9ffe 100644
+--- a/grub-core/lib/LzmaEnc.c
++++ b/grub-core/lib/LzmaEnc.c
+@@ -1358,7 +1358,7 @@ static UInt32 GetOptimum(CLzmaEnc *p, UInt32 position, UInt32 *backRes)
+       if (repIndex == 0)
+         startLen = lenTest + 1;
+ 
+-      /* if (_maxMode) */
++      if (True /* _maxMode */)
+       {
+           UInt32 lenTest2 = lenTest + 1;
+           UInt32 limit = lenTest2 + p->numFastBytes;
 -- 
 2.30.1 (Apple Git-130)
 
