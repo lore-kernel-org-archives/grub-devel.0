@@ -1,64 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1llEYy-00008x-JB
-	for mharc-grub-devel@gnu.org; Mon, 24 May 2021 13:40:24 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57170)
+	id 1llEZ2-0000Ok-SS
+	for mharc-grub-devel@gnu.org; Mon, 24 May 2021 13:40:29 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57214)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1llEYx-00004t-9J
- for grub-devel@gnu.org; Mon, 24 May 2021 13:40:23 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:25294)
+ id 1llEZ1-0000Jd-C0
+ for grub-devel@gnu.org; Mon, 24 May 2021 13:40:27 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:53598)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1llEYt-0004Wp-8f
- for grub-devel@gnu.org; Mon, 24 May 2021 13:40:23 -0400
+ id 1llEYz-0004cu-Ax
+ for grub-devel@gnu.org; Mon, 24 May 2021 13:40:27 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1621878018;
+ s=mimecast20190719; t=1621878024;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=eOiE/liXlsDUED9LjyfrC22y5u5C5KsEg6cypeT4DEU=;
- b=Wui/BOGppU6nRpDorcYrvO5Z5yi856StWnKqI0NzXwYWTf2OP9dKSa+GDq+Auqauta1HVh
- BRqkrXNbwgJayvk2Z6W6b9/5PDBKvPcw/XljFeR2CR2eeqJY4UtOWbhBxlzF5tCaQYmWM2
- Fmn5FOL7R94fc3is8enyuQhNoLZIwwU=
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=zdn7txGuTsITBFEGi1uyJU+PY6WfHnZtAx4Ds5JTsiw=;
+ b=c66Ir8nuRI+ODbK0l6diJOd3ooKpGf0AvM6TnVvhLkEVLXOLO33XbGhZcoLgjtvfOSCnVf
+ B7MYBjOF0THI95wckxq01qNlG8sy177WAp+H7rQqN32VgIIEVSQgF0HrAcnqAx34YwG9MG
+ sivG1R2Zr7N47Ahcjo5cEfzEGjuDc2M=
 Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
  [209.85.221.71]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-518-jPkldtzvMlOVepZuObFhQQ-1; Mon, 24 May 2021 13:40:16 -0400
-X-MC-Unique: jPkldtzvMlOVepZuObFhQQ-1
+ us-mta-319-weHmLFv9MdWVJyotCL6TQg-1; Mon, 24 May 2021 13:40:21 -0400
+X-MC-Unique: weHmLFv9MdWVJyotCL6TQg-1
 Received: by mail-wr1-f71.google.com with SMTP id
- d12-20020adfc3cc0000b029011166e2f1a7so12376298wrg.19
- for <grub-devel@gnu.org>; Mon, 24 May 2021 10:40:16 -0700 (PDT)
+ 1-20020adf93810000b029010fd5ac4ed7so13420146wrp.15
+ for <grub-devel@gnu.org>; Mon, 24 May 2021 10:40:20 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=eOiE/liXlsDUED9LjyfrC22y5u5C5KsEg6cypeT4DEU=;
- b=YqM2w/xA2j3kdvqKY51zUxf71ccw5KptA56/LVT+gkLFDF9noea+k8KhnzYJjGA8u5
- laXLGRBsJKiLqoKDXc9HFp0wHBsyr+3eHqs7BZGGFFmimPOtTNb3HLNJwF9bJz5N/ntr
- BHbKPY/TZ2m+1Y2eAg1z53UEl9c3d6wq4ed+43TrlSp0QCSzEfuDeenVhn+7LZHtEhI+
- keJcHmBkG1TsBbKcieJAOXg3JW3AiYkh5yxCSbZtOW84g1+1hFtHo6fc1SrNoPR2N2VB
- XkeUmEn+DurcARBT4xWC2Do4D8jmdbIo6XJIDdyz1Eofn7zIeoKF9yQ0bPzBzv9yVFTq
- 4j9Q==
-X-Gm-Message-State: AOAM530DShrHZFiX9NWCE9spACb6k2I41LJ3fslyP1KmRMyp6BiRH/Z3
- eQgkuZ1cFXMVISen74q/Ryk323N0BanpsWopKzuF2CLANBC5Wc4HsApU8h6v+tAYI2dkiz35dau
- SeZ6UTHEwwqre2H479fKRJ4rcxYFMqK2+d/R0CBDWwdJfpD4V/aFJJISYqulTkQ==
-X-Received: by 2002:a1c:f019:: with SMTP id a25mr20874341wmb.64.1621878015055; 
- Mon, 24 May 2021 10:40:15 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJwehbIENkcdnjijzHJ2+O89QsNhspxSvntWl07s7buUmzQppLjks9QCLF6E69mnU6XRg/BJgw==
-X-Received: by 2002:a1c:f019:: with SMTP id a25mr20874323wmb.64.1621878014829; 
- Mon, 24 May 2021 10:40:14 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=zdn7txGuTsITBFEGi1uyJU+PY6WfHnZtAx4Ds5JTsiw=;
+ b=MuelJ/KTz5oB3L10by9PVMjC2VK517Frh+M3LQGzXPWMGCdadFwSWI8c84iOfxVvmr
+ /3hULfTCnTPd1YQ4KMgSjLdDZC9dqE94CloC5Vdgo9mJZS3iZ5Ud81sUqPV1tyL9Rba2
+ LfTyWBPFJ+zSnUxOL3c4ayorzhaBPnHNuwLMkvolMEhqweSTGNvDLZJWQr9Ut74Uqb0n
+ K5Ro83AXK1AQi/b1t6LyOFYNCC7YMiHIHYAjaGvepRjZzkuqcqpsjtOVTXJorFUrafx+
+ tP5KLp2oKd2wPVXPAwWk6nD277gAwSO537Oqnj8MmicghUk6JqZyCsZGGHpyfeaqZhil
+ fWqw==
+X-Gm-Message-State: AOAM531rl5j0Dsc2VZhYi89bfNz0/7P7hT/w7wnNDbWScPjs65kW383d
+ 9YsVzqqYXRSDxxaLsF+Zqt5jsO5X6EkVzchtHFhGV3IQPn0n+ynS4ApsGfU644NnUXFqX7LDAwQ
+ pDEJ8lUWY7YNnr4pS4u4rGSZcQX70xCSpOyLc5hx6/XcYmVJ8qz138CEjDCXPFg==
+X-Received: by 2002:a5d:68ca:: with SMTP id p10mr23826170wrw.30.1621878019615; 
+ Mon, 24 May 2021 10:40:19 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJwIKw4aebfIyIBjLMcMCTdjsq4UJ0d2siOU21l0cMZj56k37tC/IA9djqE1mm8GQxXPQXGCDQ==
+X-Received: by 2002:a5d:68ca:: with SMTP id p10mr23826150wrw.30.1621878019426; 
+ Mon, 24 May 2021 10:40:19 -0700 (PDT)
 Received: from minerva.home ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id d3sm13004717wrs.41.2021.05.24.10.40.13
+ by smtp.gmail.com with ESMTPSA id d3sm13004717wrs.41.2021.05.24.10.40.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 24 May 2021 10:40:14 -0700 (PDT)
+ Mon, 24 May 2021 10:40:18 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Carlos Maiolino <cmaiolino@redhat.com>, Eric Sandeen <esandeen@redhat.com>,
  Daniel Kiper <daniel.kiper@oracle.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [2.06 RELEASE PATCH v3 0/4] Add XFS bigtime and needsrepair support
-Date: Mon, 24 May 2021 19:40:03 +0200
-Message-Id: <20210524174007.3201036-1-javierm@redhat.com>
+Subject: [2.06 RELEASE PATCH v3 3/4] fs/xfs: Add bigtime incompat feature
+ support
+Date: Mon, 24 May 2021 19:40:06 +0200
+Message-Id: <20210524174007.3201036-4-javierm@redhat.com>
 X-Mailer: git-send-email 2.31.1
+In-Reply-To: <20210524174007.3201036-1-javierm@redhat.com>
+References: <20210524174007.3201036-1-javierm@redhat.com>
 MIME-Version: 1.0
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
@@ -66,7 +70,7 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
+Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -31
 X-Spam_score: -3.2
@@ -87,77 +91,174 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 May 2021 17:40:23 -0000
+X-List-Received-Date: Mon, 24 May 2021 17:40:27 -0000
 
-Hello,
+From: Carlos Maiolino <cmaiolino@redhat.com>
 
-This series contains patches to support incompat feature flags that were
-recently added to the XFS filesystem. This is needed because GRUB checks
-if the super block .sb_features_incompat field contains incompat feature
-flags that are not supported, and if that's the case it considers the SB
-invalid and fails to read any data.
+The XFS filesystem supports a bigtime feature to overcome y2038 problem.
+This patch makes the GRUB able to support the XFS filesystems with this
+feature enabled.
 
-Since having a XFS filesystem with the bigtime or needsrepair flag would
-lead to GRUB failing to access it, and due the fact that some distros are
-going to turn them on by default (i.e: in the mkfs.xfs tool) I think that
-these are 2.06 material.
+The XFS counter for the bigtime enabled timestamps starts on 0, which
+translates to GRUB_INT32_MIN (Dec 31 20:45:52 UTC 1901) in the legacy
+timestamps. The conversion to unix timestamps is made before passing the
+value to other GRUB functions.
 
-This series is v3 of a collection of patches posted before separately to
-the mailing list. It addresses the issues pointed out by Daniel on v2.
+For this to work properly, GRUB requires to access flags2 field in the
+XFS ondisk inode. So, the grub_xfs_inode structure has been updated to
+cover full ondisk inode.
 
-Best regards,
-Javier
+Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
 
 Changes in v3:
-- Add dkiper Reviewed-by tag.
-- Fix PRIuGRUB_INT32_T typo.
-- Add dkiper Reviewed-by tag to patch #2.
-- Include grub/mm.h instead of the stdef.h header (dkiper).
 - Fix commit message in patch #3 (dkiper).
 - Drop unrelated cleanups in patch #3 (dkiper).
 - Fix issues pointed out in v1 that were missed on v2 (dkiper).
-- Improved commit message in patch #4 (dkiper).
-- Make the debug message more clear (dkiper).
 
 Changes in v2:
-- Improve commit message for patch #2  (dkiper).
-- Drop Reviewed-by tag from patch #2 (dkiper).
-- A few code cleanups for patch #2 (dkiper).
 - Improve the commit message of patch #3 (dkiper).
 - Drop Reviewed-by tag from patch #3 (dkiper).
 _ Drop unrelated changes in patch #3 (dkiper).
-- Improve commit message of patch #4 (dkiper).
-- Fix typo in debug message of patch #4 (dkiper).
 
-Carlos Maiolino (2):
-  fs: Use 64-bit type for filesystem timestamp
-  fs/xfs: Add bigtime incompat feature support
+ grub-core/fs/xfs.c  | 55 +++++++++++++++++++++++++++++++++++++--------
+ include/grub/time.h |  2 ++
+ 2 files changed, 48 insertions(+), 9 deletions(-)
 
-Javier Martinez Canillas (2):
-  types: Define PRI{x,d}GRUB_INT{32,64}_T format specifiers
-  fs/xfs: Add needsrepair incompat feature support
-
- grub-core/fs/affs.c          |  2 +-
- grub-core/fs/ext2.c          |  2 +-
- grub-core/fs/fat.c           |  4 +--
- grub-core/fs/hfs.c           |  2 +-
- grub-core/fs/hfsplus.c       |  2 +-
- grub-core/fs/iso9660.c       |  6 ++--
- grub-core/fs/nilfs2.c        |  2 +-
- grub-core/fs/squash4.c       |  2 +-
- grub-core/fs/ufs.c           |  2 +-
- grub-core/fs/xfs.c           | 70 +++++++++++++++++++++++++++++++-----
- grub-core/fs/zfs/zfs.c       |  2 +-
- grub-core/lib/datetime.c     | 14 ++++++--
- grub-core/net/bootp.c        |  2 +-
- grub-core/normal/misc.c      |  2 +-
- grub-core/tests/sleep_test.c |  4 +--
- include/grub/datetime.h      |  4 +--
- include/grub/fs.h            |  4 +--
- include/grub/time.h          |  2 ++
- include/grub/types.h         |  6 ++++
- 19 files changed, 101 insertions(+), 33 deletions(-)
-
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index 43023e03fb3..2e6a24d034a 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -23,6 +23,7 @@
+ #include <grub/misc.h>
+ #include <grub/disk.h>
+ #include <grub/dl.h>
++#include <grub/time.h>
+ #include <grub/types.h>
+ #include <grub/fshelp.h>
+ #include <grub/safemath.h>
+@@ -75,10 +76,15 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ 	 XFS_SB_VERSION2_PROJID32BIT | \
+ 	 XFS_SB_VERSION2_FTYPE)
+ 
++/* Inode flags2 flags */
++#define XFS_DIFLAG2_BIGTIME_BIT	3
++#define XFS_DIFLAG2_BIGTIME		(1 << XFS_DIFLAG2_BIGTIME_BIT)
++
+ /* incompat feature flags */
+ #define XFS_SB_FEAT_INCOMPAT_FTYPE      (1 << 0)        /* filetype in dirent */
+ #define XFS_SB_FEAT_INCOMPAT_SPINODES   (1 << 1)        /* sparse inode chunks */
+ #define XFS_SB_FEAT_INCOMPAT_META_UUID  (1 << 2)        /* metadata UUID */
++#define XFS_SB_FEAT_INCOMPAT_BIGTIME    (1 << 3)        /* large timestamps */
+ 
+ /*
+  * Directory entries with ftype are explicitly handled by GRUB code.
+@@ -92,7 +98,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ #define XFS_SB_FEAT_INCOMPAT_SUPPORTED \
+ 	(XFS_SB_FEAT_INCOMPAT_FTYPE | \
+ 	 XFS_SB_FEAT_INCOMPAT_SPINODES | \
+-	 XFS_SB_FEAT_INCOMPAT_META_UUID)
++	 XFS_SB_FEAT_INCOMPAT_META_UUID | \
++	 XFS_SB_FEAT_INCOMPAT_BIGTIME)
+ 
+ struct grub_xfs_sblock
+ {
+@@ -177,7 +184,7 @@ struct grub_xfs_btree_root
+   grub_uint64_t keys[1];
+ } GRUB_PACKED;
+ 
+-struct grub_xfs_time
++struct grub_xfs_time_legacy
+ {
+   grub_uint32_t sec;
+   grub_uint32_t nanosec;
+@@ -190,20 +197,23 @@ struct grub_xfs_inode
+   grub_uint8_t version;
+   grub_uint8_t format;
+   grub_uint8_t unused2[26];
+-  struct grub_xfs_time atime;
+-  struct grub_xfs_time mtime;
+-  struct grub_xfs_time ctime;
++  grub_uint64_t atime;
++  grub_uint64_t mtime;
++  grub_uint64_t ctime;
+   grub_uint64_t size;
+   grub_uint64_t nblocks;
+   grub_uint32_t extsize;
+   grub_uint32_t nextents;
+   grub_uint16_t unused3;
+   grub_uint8_t fork_offset;
+-  grub_uint8_t unused4[17];
++  grub_uint8_t unused4[37];
++  grub_uint64_t flags2;
++  grub_uint8_t unused5[48];
+ } GRUB_PACKED;
+ 
+-#define XFS_V2_INODE_SIZE sizeof(struct grub_xfs_inode)
+-#define XFS_V3_INODE_SIZE (XFS_V2_INODE_SIZE + 76)
++#define XFS_V3_INODE_SIZE sizeof(struct grub_xfs_inode)
++/* Size of struct grub_xfs_inode until fork_offset (included)*/
++#define XFS_V2_INODE_SIZE (XFS_V3_INODE_SIZE - 92)
+ 
+ struct grub_xfs_dirblock_tail
+ {
+@@ -958,6 +968,33 @@ struct grub_xfs_dir_ctx
+   void *hook_data;
+ };
+ 
++/* Bigtime inodes helpers */
++#define XFS_BIGTIME_EPOCH_OFFSET (-(grub_int64_t) GRUB_INT32_MIN)
++
++static int grub_xfs_inode_has_bigtime(const struct grub_xfs_inode *inode)
++{
++  return inode->version >= 3 &&
++	(inode->flags2 & grub_cpu_to_be64_compile_time (XFS_DIFLAG2_BIGTIME));
++}
++
++static grub_int64_t
++grub_xfs_bigtime_to_unix (grub_uint64_t time)
++{
++  return grub_divmod64 (time, NSEC_PER_SEC, NULL) - XFS_BIGTIME_EPOCH_OFFSET;
++}
++
++static grub_int64_t
++grub_xfs_get_inode_time (struct grub_xfs_inode *inode)
++{
++  struct grub_xfs_time_legacy *lts;
++
++  if (grub_xfs_inode_has_bigtime (inode))
++    return grub_xfs_bigtime_to_unix (grub_be_to_cpu64 (inode->mtime));
++
++  lts = (struct grub_xfs_time_legacy *) &inode->mtime;
++  return grub_be_to_cpu32 (lts->sec);
++}
++
+ /* Helper for grub_xfs_dir.  */
+ static int
+ grub_xfs_dir_iter (const char *filename, enum grub_fshelp_filetype filetype,
+@@ -970,7 +1007,7 @@ grub_xfs_dir_iter (const char *filename, enum grub_fshelp_filetype filetype,
+   if (node->inode_read)
+     {
+       info.mtimeset = 1;
+-      info.mtime = grub_be_to_cpu32 (node->inode.mtime.sec);
++      info.mtime = grub_xfs_get_inode_time (&node->inode);
+     }
+   info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+   grub_free (node);
+diff --git a/include/grub/time.h b/include/grub/time.h
+index c919c1f0b8f..32f0afaf809 100644
+--- a/include/grub/time.h
++++ b/include/grub/time.h
+@@ -30,6 +30,8 @@ grub_cpu_idle(void)
+ }
+ #endif
+ 
++#define NSEC_PER_SEC ((grub_int64_t) 1000000000)
++
+ void EXPORT_FUNC(grub_millisleep) (grub_uint32_t ms);
+ grub_uint64_t EXPORT_FUNC(grub_get_time_ms) (void);
+ 
 -- 
 2.31.1
 
