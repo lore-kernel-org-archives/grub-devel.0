@@ -1,53 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ljO6h-0002Xi-Ge
-	for mharc-grub-devel@gnu.org; Wed, 19 May 2021 11:27:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44884)
+	id 1llAc1-0002IZ-Pf
+	for mharc-grub-devel@gnu.org; Mon, 24 May 2021 09:27:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37906)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <arei@altlinux.org>) id 1ljO6b-0002Qt-Ac
- for grub-devel@gnu.org; Wed, 19 May 2021 11:27:29 -0400
-Received: from air.basealt.ru ([194.107.17.39]:33176)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <arei@altlinux.org>) id 1ljO6Y-0005eu-Iq
- for grub-devel@gnu.org; Wed, 19 May 2021 11:27:28 -0400
-Received: by air.basealt.ru (Postfix, from userid 490)
- id EEBB3589883; Wed, 19 May 2021 15:27:21 +0000 (UTC)
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com
- [209.85.208.178])
- by air.basealt.ru (Postfix) with ESMTPSA id 06A0A589431
- for <grub-devel@gnu.org>; Wed, 19 May 2021 15:27:19 +0000 (UTC)
-Received: by mail-lj1-f178.google.com with SMTP id 131so16128178ljj.3
- for <grub-devel@gnu.org>; Wed, 19 May 2021 08:27:19 -0700 (PDT)
-X-Gm-Message-State: AOAM531Uc/ESkUj8PQm9lg7xmhndyVOqcRw3y67KrAXKIhBDwwbkXmsl
- XeeVMQqeuD7XuHcOdX8Q5KxyqLgis2hIq3aXVkU=
-X-Google-Smtp-Source: ABdhPJx/yK4AQ6coJr7WAURJ8TrPmYnH6aRAdinD5F240bFWhckVTw1N6VvkMaAUy6JY8A9EPkFVJvsN4NGNsRuIzoM=
-X-Received: by 2002:a05:651c:2cd:: with SMTP id
- f13mr9382213ljo.76.1621438038686; 
- Wed, 19 May 2021 08:27:18 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dimitri.ledkov@surgut.co.uk>)
+ id 1ll7NF-0005tU-Cd
+ for grub-devel@gnu.org; Mon, 24 May 2021 05:59:49 -0400
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435]:46835)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dimitri.ledkov@surgut.co.uk>)
+ id 1ll7N8-0000zf-20
+ for grub-devel@gnu.org; Mon, 24 May 2021 05:59:48 -0400
+Received: by mail-wr1-x435.google.com with SMTP id y14so25803813wrm.13
+ for <grub-devel@gnu.org>; Mon, 24 May 2021 02:59:40 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=surgut.co.uk; s=google;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=wfXjBwvZyZjEJooBvlvDxlbkfroS4AwlTcOWtglryhA=;
+ b=eP7T3OyMiEYan9SXW2cr1bWANxm0wXkKp4uGtcTdw8/K8+aQIEXTzbz2jJhlj29XLJ
+ znFIMKcmGxEgvU43FWp7pgEWd2zuwhPrQfWEm5nUUPimhmkMpPkvN/3Ua8SXv9zStqf8
+ 4aAANIYjGudis1Gc8Y0qHffSU9W2Za8ASWmPg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=wfXjBwvZyZjEJooBvlvDxlbkfroS4AwlTcOWtglryhA=;
+ b=HCLJNlVWOjLiW2j2aFMcCZDX6az95N4ajIMll1rsu8Hk36DTpZV1OnuiQ09BgldHkI
+ FznazM8UrSOLEQmOo32vQfEtpbvioOmJ93WMUGXPvNu4k/QU7o/jKIgolgpoGjuv7DBP
+ sVlHo2h64uF1F1B9+Fl5vtddnPSUffx1PMQz3heOWbTYqDZk5tIu95jf3Yhl8fp9BHQb
+ 7CG79EflPbvGyaFtxI75V7bLVw210slkArU6kFX8vrFVQcwRAvm5Pb4TgEWPR6TVhor1
+ UgkrSymq74GftwCLNtNyFdZsjN/tDtLenxAn9nRwOVg5sBfwhf+sAphigClqq+gTpl+Z
+ Cijw==
+X-Gm-Message-State: AOAM532DnmcHB3GFuCiMHJPAq9eBJECPYLrqMN/oHBlNLE4+1rb51bDR
+ ECRqeq0SOwXobxqycKBbMgtV6W6tW/XGYg==
+X-Google-Smtp-Source: ABdhPJxdG1ScKleCN8YMO3nJO7I/tT8TH78vxx9qeMhU4bbljnF07XXtdbwmJn4AbnCt8KZcyWirFw==
+X-Received: by 2002:adf:db42:: with SMTP id f2mr21307901wrj.5.1621850378514;
+ Mon, 24 May 2021 02:59:38 -0700 (PDT)
+Received: from localhost ([2a01:4b00:85fd:d700:c063:9827:dad0:868c])
+ by smtp.gmail.com with ESMTPSA id i12sm5480921wrr.1.2021.05.24.02.59.37
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 24 May 2021 02:59:37 -0700 (PDT)
+From: Dimitri John Ledkov <dimitri.ledkov@surgut.co.uk>
+X-Google-Original-From: Dimitri John Ledkov <dimitri.ledkov@canonical.com>
+To: grub-devel@gnu.org
+Cc: Dimitri John Ledkov <xnox@ubuntu.com>
+Subject: [PATCHv5] grub-install: Add backup and restore
+Date: Mon, 24 May 2021 10:59:34 +0100
+Message-Id: <20210524095934.290800-1-dimitri.ledkov@canonical.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-References: <38C8B1A2-FCC0-4472-BE47-2A4AABD355F7@wdc.com>
- <CANA1cB+8yO-T-GMU7naFf2PozZjoyM-0zzAQL+Bz1tZL8VjyWg@mail.gmail.com>
- <20210408152621.vnmteb3v7wzzl5i7@tomti.i.net-space.pl>
- <CANA1cBLs5rSpCYL971=3eBxb5h-wEMwZdPWkt_WA_+EDmc01Lg@mail.gmail.com>
-In-Reply-To: <CANA1cBLs5rSpCYL971=3eBxb5h-wEMwZdPWkt_WA_+EDmc01Lg@mail.gmail.com>
-From: Nikita Ermakov <arei@altlinux.org>
-Date: Wed, 19 May 2021 18:26:42 +0300
-X-Gmail-Original-Message-ID: <CANA1cBL7cL2KbyJyfh_D9y+0DX+Y16y7_7totZcJ6kKTcaCZ3A@mail.gmail.com>
-Message-ID: <CANA1cBL7cL2KbyJyfh_D9y+0DX+Y16y7_7totZcJ6kKTcaCZ3A@mail.gmail.com>
-Subject: Re: GRUB loader support for RISC-V Linux
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>,
- GRUB development mailing list <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=194.107.17.39; envelope-from=arei@altlinux.org;
- helo=air.basealt.ru
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::435;
+ envelope-from=dimitri.ledkov@surgut.co.uk; helo=mail-wr1-x435.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 24 May 2021 09:27:16 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -59,111 +72,394 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 May 2021 15:27:29 -0000
+X-List-Received-Date: Mon, 24 May 2021 09:59:49 -0000
 
-Hi!
+From: Dimitri John Ledkov <xnox@ubuntu.com>
 
-I'm sorry for such a long delay.
-I rebased Ard's patches to the current master branch and then rebased
-Atish's patches on top of the Ard's patches. It almost worked, except
-that load_file2 and device_path GUIDs were allocated on a stack and
-therefore were overridden outside of the function scope. This [1]
-commit fixes that.
-The branch with the work could be found here [2].
+Refactor clean_grub_dir to create a backup of all the files, instead
+of just irrevocably removing them as the first action. If available,
+register atexit handle to restore the backup if errors occur before
+point of no return, or remove the backup if everything was
+successful. If atexit is not available, the backup remains on disk for
+manual recovery.
 
-I prepared a QEMU image with this GRUB for demonstration.
-The QEMU image could be found here [3] (SHA1:
-911270c583248c656b9a105910344b96e8c6ad02).
-The default password for root is:
-Login: root
-Password: alt
+Some platforms defined a point of no return, i.e. after modules & core
+images were updated. Failures from any commands after that stage are
+ignored, and backup is cleanedup. For example, on EFI platforms update
+is not reverted when efibootmgr fails.
 
-For convenience one could use the OpenSBI+U-Boot payload for QEMU from
-this RPM package [4].
-$ rpm2cpio opensbi-firmware-generic-0.9-alt1.noarch.rpm | cpio -idv
-./usr/share/opensbi/generic/firmware/fw_payload.bin
-$ qemu-system-riscv64 -nographic -machine virt -bios
-./usr/share/opensbi/generic/firmware/fw_payload.bin -m 2G -smp cpus=3D4
--drive file=3Dregular-jeos-systemd-alpha20210519-riscv64.qcow2c,id=3Dhd0
--device virtio-blk-device,drive=3Dhd0 -netdev
-user,id=3Deth0,hostfwd=3Dtcp::6660-:22 -device
-virtio-net-device,netdev=3Deth0
+Extra care is taken to ensure atexit handler is only invoked by the
+parent process and not any children forks. Some older grub codebases
+can invoke parent atexit hooks from forks, which can mess up the
+backup.
 
-A little snippet from the Linux kernel booting:
+This allows safer upgrades of MBR & modules, such that
+modules/images/fonts/translations are consistent with MBR in case of
+errors. For example accidental grub-install /dev/non-existent-disk
+currently clobbers and upgrades modules in /boot/grub, despite not
+actually updating any MBR.
 
-Loading Linux vmlinuz ...
-Loading initial ramdisk ...
-EFI stub: Booting Linux Kernel...
-EFI stub: Using DTB from configuration table
-EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
-EFI stub: Exiting boot services and installing virtual address map...
-[    0.000000] Linux version 5.11.8-un-def-alt1.rv64
-(builder@localhost.localdomain) (gcc-9 (GCC) 9.2.1 20190827 (ALT
-9.2.1-alt3), GNU ld (GNU Binutils) 2.31.1.20181202) #1 SMP Thu Apr 8
-12:07:41 UTC 2021
-[    0.000000] OF: fdt: Ignoring memory range 0x80000000 - 0x80200000
-[    0.000000] efi: EFI v2.80 by Das U-Boot
-[    0.000000] efi: RTPROP=3D0xfe72f020 SMBIOS=3D0xfe72b000 MEMRESERVE=3D0x=
-dcb31020
-[    0.000000] OF: fdt: Ignoring memory block 0x80000000 - 0x80020000
-[    0.000000] OF: fdt: Ignoring memory range 0x80020000 - 0x80200000
-[    0.000000] Initial ramdisk at: 0x(____ptrval____) (4009984 bytes)
+This patch only handles backup and restore of files copied to
+/boot/grub. This patch does not perform backup (or restoration) of MBR
+itself or blocklists. Thus when installing i386-pc platform,
+corruption may still occur with MBR and blocklists which will not be
+attempted to be automatically recovered.
 
+Also add modinfo.sh and *.efi to the cleanup/backup/restore codepath,
+to ensure it is also cleaned / backed up / restored.
 
-[1] http://git.altlinux.org/people/arei/public/grub.git?p=3Dgrub.git;a=3Dco=
-mmit;h=3Dcd03f6d285c91d39b819fe635c592602265ef6ce
-[2] http://git.altlinux.org/people/arei/public/grub.git?p=3Dgrub.git;a=3Dsh=
-ortlog;h=3Drefs/heads/wip-efi
-[3] http://ftp.altlinux.org/pub/people/arei/images/grub-efi/regular-jeos-sy=
-stemd-alpha20210519-riscv64.qcow2c
-[4] http://ftp.altlinux.org/pub/distributions/ALTLinux/ports/riscv64/Sisyph=
-us/noarch/RPMS.classic/opensbi-firmware-generic-0.9-alt1.noarch.rpm
+Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
+---
 
-On Sat, 10 Apr 2021 at 11:18, Nikita Ermakov <arei@altlinux.org> wrote:
->
-> Hei,
->
-> On Thu, 8 Apr 2021 at 18:26, Daniel Kiper <dkiper@net-space.pl> wrote:
-> >
-> > Hey,
-> >
-> > On Wed, Apr 07, 2021 at 06:48:54PM +0300, Nikita Ermakov wrote:
-> > > Hi Atish,
-> > >
-> > > Thank you for the answer.
-> > >
-> > > On Sun, 4 Apr 2021 at 18:42, Atish Patra <Atish.Patra@wdc.com> wrote:
-> > > > Hi Nikita,
-> > > > Yes. It was discussed earlier that we should consolidate riscv &
-> > > > ARM64 implementation as the ARM64 has a very generic implementation=
-.
-> > > > RISC-V should also use LOAD_FILE2 always.
-> >
-> > I was going to ask about it at some point. So, I am happy that you
-> > brought this up guys.
-> >
-> > > > However, I couldn=E2=80=99t get time to revise the patches. I am on=
- leave
-> > > > until May. Is it possible to revise your patch series based on abov=
-e
-> > > > suggestions ? You can takeover my patches if you want or just start
-> > > > from the scratch.
-> > >
-> > > Yes, I will try to implement these suggestions.
-> >
-> > May I ask you to take a look at [1] too? This patch set waits for revie=
-w
-> > but I think it is good starting point. Or at least reference point...
-> >
-> Sure!
->
-> > Daniel
-> >
-> > [1] https://lists.gnu.org/archive/html/grub-devel/2020-10/msg00124.html
->
+changes since v4:
+ + change ponr from size_t to int (there is no bool in grub yet)
+ + declare loop variable at the start of the function
+ + format one more comment correctly
+ + add comment about significance to set ponr
 
---
-Thanks,
-Nikita
-B8 00 4C CD 21
+ configure.ac                |   2 +-
+ include/grub/util/install.h |  13 ++++
+ util/grub-install-common.c  | 143 ++++++++++++++++++++++++++++++++----
+ util/grub-install.c         |  40 ++++++++--
+ util/grub-mknetdir.c        |   3 +
+ util/grub-mkrescue.c        |   3 +
+ util/grub-mkstandalone.c    |   2 +
+ 7 files changed, 182 insertions(+), 24 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index 74719416c4..a5e94f360e 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -419,7 +419,7 @@ else
+ fi
+ 
+ # Check for functions and headers.
+-AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
++AC_CHECK_FUNCS(posix_memalign memalign getextmntent atexit)
+ AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
+ 
+ # glibc 2.25 still includes sys/sysmacros.h in sys/types.h but emits deprecation
+diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+index b93c73caac..b2a0175374 100644
+--- a/include/grub/util/install.h
++++ b/include/grub/util/install.h
+@@ -275,4 +275,17 @@ extern char *grub_install_copy_buffer;
+ int
+ grub_install_is_short_mbrgap_supported (void);
+ 
++/*
++ * grub-install-common tries to make backups of modules & auxilary
++ * files, and restore the backup upon failure to install core.img. There
++ * are platforms with additional actions after modules & core got
++ * installed in place. It is a point of no return, as core.img cannot be
++ * reverted from this point onwards, and new modules should be kept
++ * installed. Before performing these additional actions raise
++ * grub_install_backup_ponr flag, this way failure to perform additional
++ * actions will not result in reverting new modules to the old
++ * ones. (i.e. in case efivars updates fails)
++ */
++extern int grub_install_backup_ponr;
++
+ #endif
+diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+index b4f28840f1..d493e4a119 100644
+--- a/util/grub-install-common.c
++++ b/util/grub-install-common.c
+@@ -185,38 +185,151 @@ grub_install_mkdir_p (const char *dst)
+   free (t);
+ }
+ 
++static int
++strcmp_ext (const char *a, const char *b, const char *ext)
++{
++  char *bsuffix = grub_util_path_concat_ext (1, b, ext);
++  int r = strcmp (a, bsuffix);
++
++  free (bsuffix);
++  return r;
++}
++
++enum clean_grub_dir_mode
++{
++  CLEAN_NEW,
++  CLEAN_BACKUP,
++  CREATE_BACKUP,
++  RESTORE_BACKUP
++};
++
++static size_t backup_dirs_size = 0;
++static char **backup_dirs = NULL;
++static pid_t backup_process = 0;
++int grub_install_backup_ponr = 0;
++
+ static void
+-clean_grub_dir (const char *di)
++clean_grub_dir_real (const char *di, enum clean_grub_dir_mode mode)
+ {
+   grub_util_fd_dir_t d;
+   grub_util_fd_dirent_t de;
++  const char *suffix = "";
++
++  if ((mode == CLEAN_BACKUP) || (mode == RESTORE_BACKUP))
++    suffix = "~";
+ 
+   d = grub_util_fd_opendir (di);
+   if (!d)
+-    grub_util_error (_("cannot open directory `%s': %s"),
+-		     di, grub_util_fd_strerror ());
++    {
++      if (mode == CLEAN_BACKUP)
++	return;
++      grub_util_error (_("cannot open directory `%s': %s"),
++		       di, grub_util_fd_strerror ());
++    }
+ 
+   while ((de = grub_util_fd_readdir (d)))
+     {
+       const char *ext = strrchr (de->d_name, '.');
+-      if ((ext && (strcmp (ext, ".mod") == 0
+-		   || strcmp (ext, ".lst") == 0
+-		   || strcmp (ext, ".img") == 0
+-		   || strcmp (ext, ".mo") == 0)
+-	   && strcmp (de->d_name, "menu.lst") != 0)
+-	  || strcmp (de->d_name, "efiemu32.o") == 0
+-	  || strcmp (de->d_name, "efiemu64.o") == 0)
++
++      if ((ext && (strcmp_ext (ext, ".mod", suffix) == 0
++		   || strcmp_ext (ext, ".lst", suffix) == 0
++		   || strcmp_ext (ext, ".img", suffix) == 0
++		   || strcmp_ext (ext, ".efi", suffix) == 0
++		   || strcmp_ext (ext, ".mo", suffix) == 0)
++	   && strcmp_ext (de->d_name, "menu.lst", suffix) != 0)
++	  || strcmp_ext (de->d_name, "modinfo.sh", suffix) == 0
++	  || strcmp_ext (de->d_name, "efiemu32.o", suffix) == 0
++	  || strcmp_ext (de->d_name, "efiemu64.o", suffix) == 0)
+ 	{
+-	  char *x = grub_util_path_concat (2, di, de->d_name);
+-	  if (grub_util_unlink (x) < 0)
+-	    grub_util_error (_("cannot delete `%s': %s"), x,
+-			     grub_util_fd_strerror ());
+-	  free (x);
++	  char *srcf = grub_util_path_concat (2, di, de->d_name);
++
++	  if (mode == CREATE_BACKUP)
++	    {
++	      char *dstf = grub_util_path_concat_ext (2, di, de->d_name, "~");
++
++	      if (grub_util_rename (srcf, dstf) < 0)
++		grub_util_error (_("cannot backup `%s': %s"), srcf,
++				 grub_util_fd_strerror ());
++	      free (dstf);
++	    }
++	  else if (mode == RESTORE_BACKUP)
++	    {
++	      char *dstf = grub_util_path_concat (2, di, de->d_name);
++
++	      dstf[strlen (dstf) - 1] = '\0';
++	      if (grub_util_rename (srcf, dstf) < 0)
++		grub_util_error (_("cannot restore `%s': %s"), dstf,
++				 grub_util_fd_strerror ());
++	      free (dstf);
++	    }
++	  else
++	    {
++	      if (grub_util_unlink (srcf) < 0)
++		grub_util_error (_("cannot delete `%s': %s"), srcf,
++				 grub_util_fd_strerror ());
++	    }
++	  free (srcf);
+ 	}
+     }
+   grub_util_fd_closedir (d);
+ }
+ 
++static void
++restore_backup_atexit (void)
++{
++  size_t i;
++  /*
++   * some child inherited atexit handler, did not clear it, and called
++   * it; thus skip clean or restore logic.
++   */
++  if (backup_process != getpid ())
++    return;
++
++  for (i = 0; i < backup_dirs_size; i++)
++    {
++      /*
++       * if past point of no return simply clean the backups.
++       * Otherwise cleanup newly installed files, and restore the
++       * backups
++       */
++      if (grub_install_backup_ponr)
++	clean_grub_dir_real (backup_dirs[i], CLEAN_BACKUP);
++      else
++	{
++	  clean_grub_dir_real (backup_dirs[i], CLEAN_NEW);
++	  clean_grub_dir_real (backup_dirs[i], RESTORE_BACKUP);
++	}
++      free (backup_dirs[i]);
++    }
++
++  backup_dirs_size = 0;
++
++  free (backup_dirs);
++}
++
++static void
++append_to_backup_dirs (const char *dir)
++{
++  backup_dirs = xrealloc (backup_dirs, sizeof (char *) * (backup_dirs_size + 1));
++  backup_dirs[backup_dirs_size] = strdup (dir);
++  backup_dirs_size++;
++  if (!backup_process)
++    {
++      atexit (restore_backup_atexit);
++      backup_process = getpid ();
++    }
++}
++
++static void
++clean_grub_dir (const char *di)
++{
++  clean_grub_dir_real (di, CLEAN_BACKUP);
++  clean_grub_dir_real (di, CREATE_BACKUP);
++#if defined(HAVE_ATEXIT)
++  append_to_backup_dirs (di);
++#endif
++}
++
+ struct install_list
+ {
+   int is_default;
+diff --git a/util/grub-install.c b/util/grub-install.c
+index a0babe3eff..e3c06c3b73 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -1719,10 +1719,14 @@ main (int argc, char *argv[])
+ 			
+ 	/*  Now perform the installation.  */
+ 	if (install_bootsector)
+-	  grub_util_bios_setup (platdir, "boot.img", "core.img",
+-				install_drive, force,
+-				fs_probe, allow_floppy, add_rs_codes,
+-				!grub_install_is_short_mbrgap_supported ());
++	  {
++	    grub_util_bios_setup (platdir, "boot.img", "core.img",
++				  install_drive, force,
++				  fs_probe, allow_floppy, add_rs_codes,
++				  !grub_install_is_short_mbrgap_supported ());
++
++	    grub_install_backup_ponr = 1;
++	  }
+ 	break;
+       }
+     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
+@@ -1746,10 +1750,14 @@ main (int argc, char *argv[])
+ 			
+ 	/*  Now perform the installation.  */
+ 	if (install_bootsector)
+-	  grub_util_sparc_setup (platdir, "boot.img", "core.img",
+-				 install_drive, force,
+-				 fs_probe, allow_floppy,
+-				 0 /* unused */, 0 /* unused */ );
++	  {
++	    grub_util_sparc_setup (platdir, "boot.img", "core.img",
++				   install_drive, force,
++				   fs_probe, allow_floppy,
++				   0 /* unused */, 0 /* unused */ );
++
++	    grub_install_backup_ponr = 1;
++	  }
+ 	break;
+       }
+ 
+@@ -1776,6 +1784,8 @@ main (int argc, char *argv[])
+ 	  grub_elf = grub_util_path_concat (2, core_services, "grub.elf");
+ 	  grub_install_copy_file (imgfile, grub_elf, 1);
+ 
++	  grub_install_backup_ponr = 1;
++
+ 	  f = grub_util_fopen (mach_kernel, "a+");
+ 	  if (!f)
+ 	    grub_util_error (_("Can't create file: %s"), strerror (errno));
+@@ -1878,6 +1888,8 @@ main (int argc, char *argv[])
+ 	  boot_efi = grub_util_path_concat (2, core_services, "boot.efi");
+ 	  grub_install_copy_file (imgfile, boot_efi, 1);
+ 
++	  grub_install_backup_ponr = 1;
++
+ 	  f = grub_util_fopen (mach_kernel, "r+");
+ 	  if (!f)
+ 	    grub_util_error (_("Can't create file: %s"), strerror (errno));
+@@ -1916,6 +1928,9 @@ main (int argc, char *argv[])
+       {
+ 	char *dst = grub_util_path_concat (2, efidir, efi_file);
+ 	grub_install_copy_file (imgfile, dst, 1);
++
++	grub_install_backup_ponr = 1;
++
+ 	free (dst);
+       }
+       if (!removable && update_nvram)
+@@ -1967,6 +1982,15 @@ main (int argc, char *argv[])
+       break;
+     }
+ 
++  /*
++   * Either there are no platform specific code, or it didn't raise
++   * ponr. Raise it here, because usually this is already past point
++   * of no return. If we leave this flag false, atexit all the modules
++   * will be removed from the prefix which would be very confusing.
++   *
++   */
++  grub_install_backup_ponr = 1;
++
+   fprintf (stderr, "%s\n", _("Installation finished. No error reported."));
+ 
+   /* Free resources.  */
+diff --git a/util/grub-mknetdir.c b/util/grub-mknetdir.c
+index 602574d52e..c9ea345b37 100644
+--- a/util/grub-mknetdir.c
++++ b/util/grub-mknetdir.c
+@@ -159,6 +159,9 @@ process_input_dir (const char *input_dir, enum grub_install_plat platform)
+   grub_install_make_image_wrap (input_dir, prefix, output,
+ 				0, load_cfg,
+ 				targets[platform].mkimage_target, 0);
++
++  grub_install_backup_ponr = 1;
++
+   grub_install_pop_module ();
+ 
+   /* TRANSLATORS: First %s is replaced by platform name. Second one by filename.  */
+diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
+index 51831027f7..cc87fde38e 100644
+--- a/util/grub-mkrescue.c
++++ b/util/grub-mkrescue.c
+@@ -530,6 +530,9 @@ main (int argc, char *argv[])
+ 			       boot_grub, plat);
+       source_dirs[plat] = xstrdup (grub_install_source_directory);
+     }
++
++  grub_install_backup_ponr = 1;
++
+   if (system_area == SYS_AREA_AUTO || grub_install_source_directory)
+     {
+       if (source_dirs[GRUB_INSTALL_PLATFORM_I386_PC]
+diff --git a/util/grub-mkstandalone.c b/util/grub-mkstandalone.c
+index edf309717c..3d23ee71e5 100644
+--- a/util/grub-mkstandalone.c
++++ b/util/grub-mkstandalone.c
+@@ -318,6 +318,8 @@ main (int argc, char *argv[])
+   grub_install_copy_files (grub_install_source_directory,
+ 			   boot_grub, plat);
+ 
++  grub_install_backup_ponr = 1;
++
+   char *memdisk_img = grub_util_make_temporary_file ();
+ 
+   memdisk = grub_util_fopen (memdisk_img, "wb");
+-- 
+2.27.0
+
 
