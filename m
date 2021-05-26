@@ -1,41 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1llv5i-00013I-Eo
-	for mharc-grub-devel@gnu.org; Wed, 26 May 2021 11:05:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49058)
+	id 1lly6j-0006xC-LF
+	for mharc-grub-devel@gnu.org; Wed, 26 May 2021 14:18:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58888)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1llv5g-000133-S3
- for grub-devel@gnu.org; Wed, 26 May 2021 11:05:01 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:55331)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1llv5e-0004mu-Ll; Wed, 26 May 2021 11:05:00 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:37128 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2101231AbhEZPEw (ORCPT <rfc822;grub-devel@gnu.org> + 1 other);
- Wed, 26 May 2021 17:04:52 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 26 May 2021 17:04:48 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: "Jan (janneke) Nieuwenhuizen" <janneke@gnu.org>
+ (Exim 4.90_1) (envelope-from <janneke@gnu.org>) id 1lly6i-0006vn-6F
+ for grub-devel@gnu.org; Wed, 26 May 2021 14:18:16 -0400
+Received: from fencepost.gnu.org ([2001:470:142:3::e]:42104)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <janneke@gnu.org>)
+ id 1lly6g-0000T2-PI; Wed, 26 May 2021 14:18:14 -0400
+Received: from [2001:980:1b4f:1:42d2:832d:bb59:862] (port=55134
+ helo=dundal.janneke.lilypond.org)
+ by fencepost.gnu.org with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <janneke@gnu.org>)
+ id 1lly6f-0003wB-Fd; Wed, 26 May 2021 14:18:14 -0400
+From: Jan Nieuwenhuizen <janneke@gnu.org>
+To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org
 Subject: Re: [PATCH v2] grub-core: Build fixes for i386
-Message-ID: <20210526150448.2xqk6k2vpmxovgi6@tomti.i.net-space.pl>
+Organization: AvatarAcademy.nl
 References: <20210518104733.23391-1-janneke@gnu.org>
+ <20210526150448.2xqk6k2vpmxovgi6@tomti.i.net-space.pl>
+X-Url: http://AvatarAcademy.nl
+Date: Wed, 26 May 2021 20:18:11 +0200
+In-Reply-To: <20210526150448.2xqk6k2vpmxovgi6@tomti.i.net-space.pl> (Daniel
+ Kiper's message of "Wed, 26 May 2021 17:04:48 +0200")
+Message-ID: <87v9751hr0.fsf@gnu.org>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/27.2 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210518104733.23391-1-janneke@gnu.org>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
-X-Spam_action: no action
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -47,116 +41,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 May 2021 15:05:01 -0000
+X-List-Received-Date: Wed, 26 May 2021 18:18:16 -0000
 
-Mostly nits... Please take a look below...
+Daniel Kiper writes:
 
-On Tue, May 18, 2021 at 12:47:33PM +0200, Jan (janneke) Nieuwenhuizen wrote:
-> This fixes cross-compiling to x86 (e.g., the Hurd) from x86-linux.
+Hello,
+
+> Mostly nits... Please take a look below...
+
+Great!
+
+> On Tue, May 18, 2021 at 12:47:33PM +0200, Jan (janneke) Nieuwenhuizen wro=
+te:
+>> To reproduce, update the Grub source description in your local Guix
 >
-> To reproduce, update the Grub source description in your local Guix
+> s/Grub/GRUB/
 
-s/Grub/GRUB/
+Ok.
 
-> archive and run
+>> or install an x86 cross-build environment on x86-linux (32bit!) and
 >
->    ./pre-inst-env guix build --system=i686-linux --target=i586-pc-gnu grub
+> s/32bit/32-bit/
+
+Ok.
+
+>> configure to cross build and make, e.g., do something like
+>>
+>>     ./configure \
+>>        CC_FOR_BUILD=3Dgcc \
+>>        --build=3Di686-unknown-linux-gnu
 >
-> or install an x86 cross-build environment on x86-linux (32bit!) and
+> Missing "\" at the end of the line...
 
-s/32bit/32-bit/
+Fixed.
 
-> configure to cross build and make, e.g., do something like
+>> * grub-core/lib/i386/relocator64.S: Avoid x86_64 instructions on i386.
 >
->     ./configure \
->        CC_FOR_BUILD=gcc \
->        --build=i686-unknown-linux-gnu
+> Hmmm... What is this?
 
-Missing "\" at the end of the line...
+The "gitlog-to-changelog" scripts needs entries like this in order to
+generate a GNU-compliant ChangeLog, see Emacs, LilyPond, Guile, Guix,
+etc.  GRUB is the first GNU project that I encounter that has a
+different take on this; sorry for missing that!
 
->        --host=i586-pc-gnu
->     make
+I have changed it to
+
+--8<---------------cut here---------------start------------->8---
+This fixes cross-compiling to x86 (e.g., the Hurd) from x86-linux of
+
+    grub-core/lib/i386/relocator64.S
+
+This file has six sections that only build with a 64-bit assembler,
+yet only the first two sections had support for a 32-bit assembler;
+this patch completes this for the remaining sections.
+--8<---------------cut here---------------end--------------->8---
+
+> And you should add your SOB at the end of commit message:
 >
-> * grub-core/lib/i386/relocator64.S: Avoid x86_64 instructions on i386.
+> Signed-off-by: Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
 
-Hmmm... What is this?
+Done.
 
-And you should add your SOB at the end of commit message:
+And sorry; you asked that before.  I failed to do so because I only ever
+encountered this use (e.g., quoting the Guix manual)
 
-Signed-off-by: Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
+       When pushing a commit on behalf of somebody else, please add a
+    =E2=80=98Signed-off-by=E2=80=99 line at the end of the commit log messa=
+ge=E2=80=94e.g., with
+    =E2=80=98git am --signoff=E2=80=99.  This improves tracking of who did =
+what.
 
-> ---
->  grub-core/lib/i386/relocator64.S | 27 +++++++++++++++++++++++++--
->  1 file changed, 25 insertions(+), 2 deletions(-)
+and as I am the author, that would be redundant.
+
+>> ---
+>>  grub-core/lib/i386/relocator64.S | 27 +++++++++++++++++++++++++--
+>>  1 file changed, 25 insertions(+), 2 deletions(-)
+[..]
+>> +	.byte 0x48
+>> +        .byte 0x83
+>> +        .byte 0xe4
+>> +        .byte 0xf0
 >
-> diff --git a/grub-core/lib/i386/relocator64.S b/grub-core/lib/i386/relocator64.S
-> index 148f38adb..b4675dd16 100644
-> --- a/grub-core/lib/i386/relocator64.S
-> +++ b/grub-core/lib/i386/relocator64.S
-> @@ -63,8 +63,10 @@ VARIABLE(grub_relocator64_cr3)
->  	movq	%rax, %cr3
->  #endif
->
->
-> +#ifdef __x86_64__
->  	.code64
-> +#endif
->
->  	/* mov imm64, %rax */
->  	.byte 	0x48
-> @@ -71,7 +73,14 @@ VARIABLE(grub_relocator64_cr3)
->  VARIABLE(grub_relocator64_rsp)
->  	.quad	0
->
-> +#ifdef __x86_64__
->  	movq	%rax, %rsp
-> +#else
-> +	/* movq	%rax, %rsp */
-> +	.byte 	0x48
-> +	.byte	0x89
-> +	.byte	0xc4
-> +#endif
->
->  #ifdef GRUB_MACHINE_EFI
->  	jmp	LOCAL(skip_efi_stack_align)
-> @@ -85,7 +94,14 @@ VARIABLE(grub_relocator64_rsp)
->  	 */
->  VARIABLE(grub_relocator64_efi_start)
->  	/* Align the stack as UEFI spec requires. */
-> +#ifdef __x86_64__
->  	andq	$~15, %rsp
-> +#else
-> +	.byte 0x48
-> +        .byte 0x83
-> +        .byte 0xe4
-> +        .byte 0xf0
+> Formatting is broken here...
 
-Formatting is broken here...
+Oops!  Apparently GRUB uses TAB characters.  Fixed!
 
-> +#endif
+(A .dir-locals.el file at the project root is often to avoid such
+mistakes.)
+
+>> +#ifdef	__x86_64__
+>>  	movq	%rax, %rsi
+>> -
 >
->  LOCAL(skip_efi_stack_align):
->  #endif
-> @@ -95,8 +111,15 @@ LOCAL(skip_efi_stack_align):
->  VARIABLE(grub_relocator64_rsi)
->  	.quad	0
+> This and...
 >
-> +#ifdef	__x86_64__
->  	movq	%rax, %rsi
-> -
+>> +#else
+>> +	/* movq	%rax, %rsi */
+>> +	.byte 	0x48
+>> +	.byte	0x89
+>> +	.byte 	0xc6
+>> +#endif
+>> +
+>
+> ... this change look strange. Could you fix it? Or explain in the
+> commit message you are doing a cleanup by the way...
 
-This and...
+Hmm...what is it that looks strange here?  Obviously the MOV %RAX..
+statement must be guarded and get a 32-bit alternative, and the empty
+line after the move instruction now moves to the end of the block?
 
-> +#else
-> +	/* movq	%rax, %rsi */
-> +	.byte 	0x48
-> +	.byte	0x89
-> +	.byte 	0xc6
-> +#endif
-> +
+Greetings,
+Janneke
 
-... this change look strange. Could you fix it? Or explain in the
-commit message you are doing a cleanup by the way...
-
-Daniel
+--=20
+Jan Nieuwenhuizen <janneke@gnu.org> | GNU LilyPond http://lilypond.org
+Freelance IT http://JoyofSource.com | Avatar=C2=AE http://AvatarAcademy.com
 
