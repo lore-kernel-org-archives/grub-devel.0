@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lmcBB-0007eg-Fs
-	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 09:05:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49428)
+	id 1lmcBW-0007s2-Pi
+	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 09:05:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49516)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcB9-0007eW-IG
- for grub-devel@gnu.org; Fri, 28 May 2021 09:05:31 -0400
-Received: from mail-lf1-f48.google.com ([209.85.167.48]:43989)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBS-0007qG-Jr
+ for grub-devel@gnu.org; Fri, 28 May 2021 09:05:50 -0400
+Received: from mail-lf1-f52.google.com ([209.85.167.52]:42978)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcB7-00024i-8Q
- for grub-devel@gnu.org; Fri, 28 May 2021 09:05:30 -0400
-Received: by mail-lf1-f48.google.com with SMTP id x38so5185134lfa.10
- for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:25 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBL-0002E5-VG
+ for grub-devel@gnu.org; Fri, 28 May 2021 09:05:50 -0400
+Received: by mail-lf1-f52.google.com with SMTP id a2so5191821lfc.9
+ for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:42 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=H2XpwL5laQz4mV/YLcS/68OdkPDGI/HZyYbRm2vVU+4=;
- b=g2utjA033f8+fOTMHL2NJBLdMLggyQKfw9cfYqIe6yRbrLNlvetf6qdS8WB43+WQnp
- Uic93dQKy6S6FoKBE7IF4aFWOfSIf1IjCIllRKMir/70yL579O4fJkUH7Sa1No9tGfYV
- 7Y605tmYqdJ25qhjYrqpKKVDwNufdVsk00JejfjbZOkYoRvi1hscnKVyOhlk6oJDnXJw
- Kz4cikGUL7x36bquJysSmQh8wpVyyuwl5rUtJv/BtwPBaQIjJ7B8nn8qXSdG4cjEIHl2
- EGXpioq1SHdg5lw5AqZiYTCrKRVrYwco6oW8kV0grWPVjcNgdKCdb/VHN516l6agDb2R
- cc7A==
-X-Gm-Message-State: AOAM530x4LKQfExMplb02UGZZRzsyYguk83cvNIZpR9oX3acWW/qhvOO
- 2OofOfV/VFLKJj5EraW2I15El5ibbV94dsEpwDZyew==
-X-Google-Smtp-Source: ABdhPJzvPGiAXwSUFDuDARalpVsQ8JdpMlJpbf0+88FEw+Dkvz7wOFQarwiZ7uVOttK755D9e0KHTg==
-X-Received: by 2002:ac2:4550:: with SMTP id j16mr5777630lfm.15.1622207123271; 
- Fri, 28 May 2021 06:05:23 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=EX/K3vcV21Hcr7AM8HDb7WioL8YNulPjBji5SKea93s=;
+ b=LQTs2n/MOiQzLD5P2MFjTncuBqqRQArxUbIgWmV58gA2f0AUtnQL2tkaY55BClJgRI
+ 8Urbv7nBcqYSmmUF8I/F8RGaoLHyEBYsHTUapaCQWj/ZswTAUmbVNo797aXAsMjN8fY9
+ rkuGd9CpME8QRBzWYP1B3yLYFPvVhHw6zZsBj4RE2RrHd/VHtHGc6aq2V80HJsIqj8wQ
+ 6/7FtkIWPA8Qy+TGK41vm80Mp8F7zu7yzINicQrwkbTVbYQguueenRfbtSH/WRuWZUWE
+ wa/O6AwOEIqVhl9B17hZDLRcY499CtUeBuzq2WNTSuuRdwnVTExsnJYzCIWMRz0oEp/9
+ q/tA==
+X-Gm-Message-State: AOAM530JiJ0bhPi4dWSd2I4t/DaBww3VWukLu0v6iFW305oPgc+bhHct
+ ymFjIwf25T9j4w+omPCDUrzqBrucOT5tra955g+OFg==
+X-Google-Smtp-Source: ABdhPJzd8p8t4LCGjtSl10SEa0R9BUnI7IhEPetZQaVK8h6Dm31ZUqNL6Jezi23xaVO34ym/vmWWCA==
+X-Received: by 2002:a05:6512:21a:: with SMTP id
+ a26mr5940096lfo.468.1622207140579; 
+ Fri, 28 May 2021 06:05:40 -0700 (PDT)
 Received: from localhost.localdomain (109-252-124-217.nat.spd-mgts.ru.
  [109.252.124.217])
- by smtp.gmail.com with ESMTPSA id m25sm468129lfr.288.2021.05.28.06.05.22
+ by smtp.gmail.com with ESMTPSA id m25sm468129lfr.288.2021.05.28.06.05.40
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Fri, 28 May 2021 06:05:22 -0700 (PDT)
+ Fri, 28 May 2021 06:05:40 -0700 (PDT)
 From: Nikita Ermakov <arei@altlinux.org>
 To: GRUB development mailing list <grub-devel@gnu.org>
 Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
@@ -39,14 +40,17 @@ Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Leif Lindholm <leif.lindholm@linaro.org>,
  Nikita Ermakov <arei@altlinux.org>
-Subject: [PATCH 0/8] Add LoadFile2 and riscv Linux loader
-Date: Fri, 28 May 2021 16:04:49 +0300
-Message-Id: <20210528130457.13501-1-arei@altlinux.org>
+Subject: [PATCH 1/8] loader/linux: permit NULL argument for argv[] in
+ grub_initrd_load()
+Date: Fri, 28 May 2021 16:04:50 +0300
+Message-Id: <20210528130457.13501-2-arei@altlinux.org>
 X-Mailer: git-send-email 2.31.1
+In-Reply-To: <20210528130457.13501-1-arei@altlinux.org>
+References: <20210528130457.13501-1-arei@altlinux.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=209.85.167.48; envelope-from=coffe92@gmail.com;
- helo=mail-lf1-f48.google.com
+Received-SPF: pass client-ip=209.85.167.52; envelope-from=coffe92@gmail.com;
+ helo=mail-lf1-f52.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -67,44 +71,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 May 2021 13:05:31 -0000
+X-List-Received-Date: Fri, 28 May 2021 13:05:50 -0000
 
-Hi,
+From: Ard Biesheuvel <ard.biesheuvel@arm.com>
 
-This series contains patches to add support for LoadFile2 protocol to load
-initrd on EFI systems. Also it contains patches to load Linux kernel with EFI
-stub on riscv platforms and unites arm and riscv codes together into common
-loader code for EFI systems.
+grub_initrd_load() takes a char *argv[] argument which is only used
+when an error occurs, to print the name of the file that caused the
+error. In order to be able to split initrd loading from handling the
+initrd command, let's permit argv to be NULL, and fall back to the
+file names recorded in the file handles.
 
-Ard Biesheuvel (4):
-  loader/linux: permit NULL argument for argv[] in grub_initrd_load()
-  efi: add definition of LoadFile2 protocol
-  efi: implemented LoadFile2 initrd loading protocol for Linux
-  linux: ignore FDT unless we need to modify it
+Signed-off-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
+---
+ grub-core/loader/linux.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Atish Patra (3):
-  loader: Move arm64 linux loader to common code
-  RISC-V: Update image header
-  RISC-V: Use common linux loader
-
-Nikita Ermakov (1):
-  linux: Make load_file2_guid and device_path_guid static
-
- grub-core/Makefile.core.def             |   8 +-
- grub-core/commands/efi/lsefi.c          |   1 +
- grub-core/loader/efi/fdt.c              |   7 +-
- grub-core/loader/{arm64 => efi}/linux.c | 141 +++++++++++++++++++++---
- grub-core/loader/linux.c                |   2 +-
- grub-core/loader/riscv/linux.c          |  59 ----------
- include/grub/arm/linux.h                |   2 +-
- include/grub/arm64/linux.h              |   2 +-
- include/grub/efi/api.h                  |  15 +++
- include/grub/riscv32/linux.h            |  16 +--
- include/grub/riscv64/linux.h            |  16 +--
- 11 files changed, 174 insertions(+), 95 deletions(-)
- rename grub-core/loader/{arm64 => efi}/linux.c (72%)
- delete mode 100644 grub-core/loader/riscv/linux.c
-
+diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+index 3fe390f17..8c0138177 100644
+--- a/grub-core/loader/linux.c
++++ b/grub-core/loader/linux.c
+@@ -317,7 +317,7 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
+ 	{
+ 	  if (!grub_errno)
+ 	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
+-			argv[i]);
++			argv ? argv[i] : initrd_ctx->components[i].file->name);
+ 	  grub_initrd_close (initrd_ctx);
+ 	  return grub_errno;
+ 	}
 -- 
 2.31.1
 
