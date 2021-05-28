@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lmcBb-0007yZ-QZ
-	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 09:06:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49580)
+	id 1lmcBg-00086v-7R
+	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 09:06:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49594)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBX-0007tN-RP
- for grub-devel@gnu.org; Fri, 28 May 2021 09:05:56 -0400
-Received: from mail-lf1-f54.google.com ([209.85.167.54]:33627)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBZ-0007uU-2D
+ for grub-devel@gnu.org; Fri, 28 May 2021 09:05:57 -0400
+Received: from mail-lj1-f171.google.com ([209.85.208.171]:33595)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBT-0002G5-99
- for grub-devel@gnu.org; Fri, 28 May 2021 09:05:55 -0400
-Received: by mail-lf1-f54.google.com with SMTP id a5so5300595lfm.0
- for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:50 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBU-0002H6-CB
+ for grub-devel@gnu.org; Fri, 28 May 2021 09:05:56 -0400
+Received: by mail-lj1-f171.google.com with SMTP id o8so5235471ljp.0
+ for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:51 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=TQUSwgxWNdEJPZI6Tz2tfMLi2IQWXyzzWJqq1OC2v68=;
- b=dlTDCAYubEXMsRIYG6ncYX93x/pnwUEg+GcTlinRABOiq4tjYIAAkN5bzggQO2muK1
- eWuYBKev8gzP8hA7bREtCnSysQOj4gnX/7WYChtn0+MSZYzvw3GjxIdnxclpyByedLDK
- PuEiATG43vb+XidXWnsYquPaVX80O1l2yK95n1f0jkTsKmPnUHYk/1vGL90TLpHK61Nu
- 23bU1kn+KKTMka6QY6i43nDY/1g5wugbQyLeDqhpt8298OuzbSe2NtcIDvUhnDmA8/2x
- 3rowXqu7+H4CTDQEGqjRnXfb3GDHCn/4DR5C50XPIS22Gwscl55jHByUotU6NOmz++qs
- IKbQ==
-X-Gm-Message-State: AOAM533hHw1S+NrD25IfeTXCyO6mYb++es2BnkB6uyZa/n0rp7yeTgMQ
- a7yXW+v9waN1Tf7lXUDUJCMQO3JgCHD61p7GWandcQ==
-X-Google-Smtp-Source: ABdhPJzyAfW8CkOABlQz9yCQcYrYsYzRLRGcB4ZzB1ueF1cv4HtwGdJ0+sF0kPsWK977nMNem2sE+g==
-X-Received: by 2002:ac2:563a:: with SMTP id b26mr5779685lff.501.1622207148761; 
- Fri, 28 May 2021 06:05:48 -0700 (PDT)
+ bh=7CWDsIV+iByjJYTwho9acMKkS3ZBfGvwQUbR+JMES8o=;
+ b=e6j0xpwaJg19vwU1BgY3VuMgktcATV2/sjESe9Gz7Fq/3nKxMXDPqpzBRxtWJ6tWrv
+ IRaIPYY9fdL191L0ygeP2rM4GeCQhXo5dgyk6QlLiYP/+swrLCptvZG83sDoknlCcm1b
+ yWKiNW1yc/OBCS7EvI6fshsgvgJTXp48zlw9+VUsGUrz4J5xm7CtGSHtpnRb0OYyuJ/U
+ 9QQlxqgNTWZehtD2a0OtW8er1wGjdvB+hj2vHKH6Vy9fkukk8ePO+JcP406ZFvRuXPN4
+ EfVh41f/arP6hs+k1y4dx4es3x60gqNKh7aMPeOqslvKrjF0kqcjjJAlVo5gsbTFtFak
+ wY0Q==
+X-Gm-Message-State: AOAM530R+RBEF4DPt9MEZxRThybV05cTd03PJVegctXjurPTht+YEQb7
+ nMlbRSs7MAbT3WFXAH8PnGhTzaixc04AXgRvzdxiaA==
+X-Google-Smtp-Source: ABdhPJxdjV1fRVrq+m/MD5p/KSLEvPJlQS16sPTn5PXb0bMbe4r2gjQLGzfGbhhUGm3S8n49/zNtdg==
+X-Received: by 2002:a05:651c:1408:: with SMTP id
+ u8mr6372458lje.401.1622207149447; 
+ Fri, 28 May 2021 06:05:49 -0700 (PDT)
 Received: from localhost.localdomain (109-252-124-217.nat.spd-mgts.ru.
  [109.252.124.217])
  by smtp.gmail.com with ESMTPSA id m25sm468129lfr.288.2021.05.28.06.05.48
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Fri, 28 May 2021 06:05:48 -0700 (PDT)
+ Fri, 28 May 2021 06:05:49 -0700 (PDT)
 From: Nikita Ermakov <arei@altlinux.org>
 To: GRUB development mailing list <grub-devel@gnu.org>
 Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
@@ -39,17 +40,16 @@ Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Leif Lindholm <leif.lindholm@linaro.org>,
  Nikita Ermakov <arei@altlinux.org>
-Subject: [PATCH 3/8] efi: implemented LoadFile2 initrd loading protocol for
- Linux
-Date: Fri, 28 May 2021 16:04:52 +0300
-Message-Id: <20210528130457.13501-4-arei@altlinux.org>
+Subject: [PATCH 4/8] linux: ignore FDT unless we need to modify it
+Date: Fri, 28 May 2021 16:04:53 +0300
+Message-Id: <20210528130457.13501-5-arei@altlinux.org>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <20210528130457.13501-1-arei@altlinux.org>
 References: <20210528130457.13501-1-arei@altlinux.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=209.85.167.54; envelope-from=coffe92@gmail.com;
- helo=mail-lf1-f54.google.com
+Received-SPF: pass client-ip=209.85.208.171; envelope-from=coffe92@gmail.com;
+ helo=mail-lj1-f171.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -70,186 +70,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 May 2021 13:05:56 -0000
+X-List-Received-Date: Fri, 28 May 2021 13:05:57 -0000
 
 From: Ard Biesheuvel <ard.biesheuvel@arm.com>
 
-Recent Linux kernels will invoke the LoadFile2 protocol installed on
-a well-known vendor media path to load the initrd if it is exposed by
-the firmware. Using this method is preferred for two reasons:
-- the Linux kernel is in charge of allocating the memory, and so it can
-  implement any placement policy it wants (given that these tend to
-  change between kernel versions),
-- it is no longer necessary to modify the device tree provided by the
-  firmware.
+Now that we implemented supported for the LoadFile2 protocol for initrd
+loading, there is no longer a need to pass the initrd parameters via
+the device tree. This means there is no longer a reason to update the
+device tree in the first place, and so we can ignore it entirely.
 
-So let's install this protocol when handling the 'initrd' command if
-such a recent kernel was detected (based on the PE/COFF image version),
-and defer loading the initrd contents until the point where the kernel
-invokes the LoadFile2 protocol.
+The only remaining reason to deal with the devicetree is if we are
+using the 'devicetree' command to load one from disk, so tweak the
+logic in grub_fdt_install() to take that into account.
 
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
 ---
- grub-core/loader/arm64/linux.c | 117 ++++++++++++++++++++++++++++++++-
- 1 file changed, 116 insertions(+), 1 deletion(-)
+ grub-core/loader/arm64/linux.c | 22 +++++++++++-----------
+ grub-core/loader/efi/fdt.c     |  7 +++++--
+ 2 files changed, 16 insertions(+), 13 deletions(-)
 
 diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-index ef3e9f944..285422c7b 100644
+index 285422c7b..9e282b666 100644
 --- a/grub-core/loader/arm64/linux.c
 +++ b/grub-core/loader/arm64/linux.c
-@@ -48,9 +48,16 @@ static grub_uint32_t cmdline_size;
- static grub_addr_t initrd_start;
- static grub_addr_t initrd_end;
+@@ -93,21 +93,21 @@ finalize_params_linux (void)
  
-+static struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
-+static grub_efi_handle_t initrd_lf2_handle;
-+static int initrd_use_loadfile2;
-+
- grub_err_t
- grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
- {
-+  struct grub_pe32_coff_header *coff_header;
-+  struct grub_pe32_optional_header *optional_header;
-+
-   if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
-     return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
+   void *fdt;
  
-@@ -61,6 +68,21 @@ grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
-   grub_dprintf ("linux", "UEFI stub kernel:\n");
-   grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
+-  fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
++  /* Set initrd info */
++  if (initrd_start && initrd_end > initrd_start)
++    {
++      fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
  
-+  coff_header = (struct grub_pe32_coff_header *)((unsigned long)lh + lh->hdr_offset);
-+  optional_header = (struct grub_pe32_optional_header *)(coff_header + 1);
+-  if (!fdt)
+-    goto failure;
++      if (!fdt)
++	goto failure;
+ 
+-  node = grub_fdt_find_subnode (fdt, 0, "chosen");
+-  if (node < 0)
+-    node = grub_fdt_add_subnode (fdt, 0, "chosen");
++      node = grub_fdt_find_subnode (fdt, 0, "chosen");
++      if (node < 0)
++	node = grub_fdt_add_subnode (fdt, 0, "chosen");
+ 
+-  if (node < 1)
+-    goto failure;
++      if (node < 1)
++	goto failure;
+ 
+-  /* Set initrd info */
+-  if (initrd_start && initrd_end > initrd_start)
+-    {
+       grub_dprintf ("linux", "Initrd @ %p-%p\n",
+ 		    (void *) initrd_start, (void *) initrd_end);
+ 
+diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
+index c86f283d7..771d455c7 100644
+--- a/grub-core/loader/efi/fdt.c
++++ b/grub-core/loader/efi/fdt.c
+@@ -89,13 +89,16 @@ grub_fdt_install (void)
+   grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
+   grub_efi_status_t status;
+ 
++  if (!fdt && !loaded_fdt)
++    return GRUB_ERR_NONE;
 +
-+  /*
-+   * Linux kernels built for any architecture are guaranteed to support the
-+   * LoadFile2 based initrd loading protocol if the image version is >= 1.
-+   */
-+  if (optional_header->major_image_version >= 1)
-+    initrd_use_loadfile2 = 1;
-+   else
-+    initrd_use_loadfile2 = 0;
-+
-+  grub_dprintf ("linux", "LoadFile2 initrd loading %sabled\n",
-+		initrd_use_loadfile2 ? "en" : "dis");
-+
+   b = grub_efi_system_table->boot_services;
+-  status = b->install_configuration_table (&fdt_guid, fdt);
++  status = b->install_configuration_table (&fdt_guid, fdt ?: loaded_fdt);
+   if (status != GRUB_EFI_SUCCESS)
+     return grub_error (GRUB_ERR_IO, "failed to install FDT");
+ 
+   grub_dprintf ("fdt", "Installed/updated FDT configuration table @ %p\n",
+-		fdt);
++		fdt ?: loaded_fdt);
    return GRUB_ERR_NONE;
  }
- 
-@@ -230,13 +252,88 @@ allocate_initrd_mem (int initrd_pages)
- 				       GRUB_EFI_LOADER_DATA);
- }
- 
-+struct initrd_media_device_path {
-+  grub_efi_vendor_media_device_path_t	vendor;
-+  grub_efi_device_path_t		end;
-+} GRUB_PACKED;
-+
-+#define LINUX_EFI_INITRD_MEDIA_GUID  \
-+  { 0x5568e427, 0x68fc, 0x4f3d, \
-+    { 0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68 } \
-+  }
-+
-+static struct initrd_media_device_path initrd_lf2_device_path = {
-+  {
-+    {
-+      GRUB_EFI_MEDIA_DEVICE_PATH_TYPE,
-+      GRUB_EFI_VENDOR_MEDIA_DEVICE_PATH_SUBTYPE,
-+      sizeof(grub_efi_vendor_media_device_path_t),
-+    },
-+    LINUX_EFI_INITRD_MEDIA_GUID
-+  }, {
-+    GRUB_EFI_END_DEVICE_PATH_TYPE,
-+    GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE,
-+    sizeof(grub_efi_device_path_t)
-+  }
-+};
-+
-+static grub_efi_status_t
-+grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
-+                           grub_efi_device_path_t *device_path,
-+                           grub_efi_boolean_t boot_policy,
-+                           grub_efi_uintn_t *buffer_size,
-+                           void *buffer);
-+
-+static grub_efi_load_file2_t initrd_lf2 = {
-+  grub_efi_initrd_load_file2
-+};
-+
-+static grub_efi_status_t
-+grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
-+			   grub_efi_device_path_t *device_path,
-+			   grub_efi_boolean_t boot_policy,
-+			   grub_efi_uintn_t *buffer_size,
-+			   void *buffer)
-+{
-+  grub_efi_status_t status = GRUB_EFI_SUCCESS;
-+  grub_efi_uintn_t initrd_size;
-+
-+  if (!this || this != &initrd_lf2 || !buffer_size)
-+    return GRUB_EFI_INVALID_PARAMETER;
-+
-+  if (device_path->type != GRUB_EFI_END_DEVICE_PATH_TYPE ||
-+      device_path->subtype != GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE)
-+    return GRUB_EFI_NOT_FOUND;
-+
-+  if (boot_policy)
-+    return GRUB_EFI_UNSUPPORTED;
-+
-+  initrd_size = grub_get_initrd_size (&initrd_ctx);
-+  if (!buffer || *buffer_size < initrd_size)
-+    {
-+      *buffer_size = initrd_size;
-+      return GRUB_EFI_BUFFER_TOO_SMALL;
-+    }
-+
-+  grub_dprintf ("linux", "Loading initrd via LOAD_FILE2_PROTOCOL\n");
-+
-+  if (grub_initrd_load (&initrd_ctx, NULL, buffer))
-+    status = GRUB_EFI_LOAD_ERROR;
-+
-+  grub_initrd_close (&initrd_ctx);
-+  return status;
-+}
-+
- static grub_err_t
- grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
- 		 int argc, char *argv[])
- {
--  struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
-   int initrd_size, initrd_pages;
-   void *initrd_mem = NULL;
-+  grub_efi_guid_t load_file2_guid = GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID;
-+  grub_efi_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
-+  grub_efi_boot_services_t *b;
-+  grub_efi_status_t status;
- 
-   if (argc == 0)
-     {
-@@ -254,6 +351,24 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-   if (grub_initrd_init (argc, argv, &initrd_ctx))
-     goto fail;
- 
-+  if (initrd_use_loadfile2 && !initrd_lf2_handle)
-+    {
-+      b = grub_efi_system_table->boot_services;
-+      status = b->install_multiple_protocol_interfaces (&initrd_lf2_handle,
-+							&load_file2_guid,
-+							&initrd_lf2,
-+							&device_path_guid,
-+							&initrd_lf2_device_path,
-+							NULL);
-+      if (status == GRUB_EFI_OUT_OF_RESOURCES)
-+        {
-+	  grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+	  return grub_errno;
-+	}
-+      grub_dprintf ("linux", "LoadFile2 initrd loading protocol installed\n");
-+      return GRUB_ERR_NONE;
-+    }
-+
-   initrd_size = grub_get_initrd_size (&initrd_ctx);
-   grub_dprintf ("linux", "Loading initrd\n");
  
 -- 
 2.31.1
