@@ -1,38 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lmcBX-0007tO-Um
-	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 09:05:56 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49554)
+	id 1lmcBb-0007yZ-QZ
+	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 09:06:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49580)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBW-0007rH-7u
- for grub-devel@gnu.org; Fri, 28 May 2021 09:05:54 -0400
-Received: from mail-lf1-f53.google.com ([209.85.167.53]:46989)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBX-0007tN-RP
+ for grub-devel@gnu.org; Fri, 28 May 2021 09:05:56 -0400
+Received: from mail-lf1-f54.google.com ([209.85.167.54]:33627)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBR-0002Fx-Lc
- for grub-devel@gnu.org; Fri, 28 May 2021 09:05:53 -0400
-Received: by mail-lf1-f53.google.com with SMTP id i9so5165706lfe.13
- for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:49 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBT-0002G5-99
+ for grub-devel@gnu.org; Fri, 28 May 2021 09:05:55 -0400
+Received: by mail-lf1-f54.google.com with SMTP id a5so5300595lfm.0
+ for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:50 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=m5anhQW1XGllLqECgjYhF3B4fkMdK8iAdlL1ESxXX7I=;
- b=IYvgzJLSe8tuk2tSsP96U14+2mmRgalNUUV5A6ItvCdFXiuQXun0bSNxuHgDAgw5jr
- Jjfezt3U6h1GeL4lmbSrjC/2+0SqilEA/bgy4zoTnQs3AKIThuLBqZMETd+fMSHYm9Ec
- foDGuTYhwJVvshZIyJ3TL/N/fe82U/5OySGIPdr6TQPatME3bszUYC6v9lk5ZadAnRYO
- oMykdlYBFUzrXXMq24fruRoxo202Gl/Sd7BJaK4F8NzeB5oe8wA+F6WshiT63Lb1lVgb
- VagXNNg0EeA9LEC7sRE2Sq3c+zBf0R0Ya5Bw4UwmgL/PsFhfWSwv3g1N0sLLOcpAkivz
- /UsQ==
-X-Gm-Message-State: AOAM533SU/3ViaI4b/hjAfOYiqjNI5tuxodvrnHD7jU5zbp0FewY0grN
- ovMd8Mn0hLxQRNVTzY+K2/dGxBDK7LGyTas2+r2kHA==
-X-Google-Smtp-Source: ABdhPJyhG9Ol3Dcb7XbxgjCwhXVFr61rAt6Bwga9e0wUuLFfLRFmwJ+gCyGUt9GjrGHKPNmGcD+nfA==
-X-Received: by 2002:a05:6512:2393:: with SMTP id
- c19mr5320956lfv.652.1622207147989; 
- Fri, 28 May 2021 06:05:47 -0700 (PDT)
+ bh=TQUSwgxWNdEJPZI6Tz2tfMLi2IQWXyzzWJqq1OC2v68=;
+ b=dlTDCAYubEXMsRIYG6ncYX93x/pnwUEg+GcTlinRABOiq4tjYIAAkN5bzggQO2muK1
+ eWuYBKev8gzP8hA7bREtCnSysQOj4gnX/7WYChtn0+MSZYzvw3GjxIdnxclpyByedLDK
+ PuEiATG43vb+XidXWnsYquPaVX80O1l2yK95n1f0jkTsKmPnUHYk/1vGL90TLpHK61Nu
+ 23bU1kn+KKTMka6QY6i43nDY/1g5wugbQyLeDqhpt8298OuzbSe2NtcIDvUhnDmA8/2x
+ 3rowXqu7+H4CTDQEGqjRnXfb3GDHCn/4DR5C50XPIS22Gwscl55jHByUotU6NOmz++qs
+ IKbQ==
+X-Gm-Message-State: AOAM533hHw1S+NrD25IfeTXCyO6mYb++es2BnkB6uyZa/n0rp7yeTgMQ
+ a7yXW+v9waN1Tf7lXUDUJCMQO3JgCHD61p7GWandcQ==
+X-Google-Smtp-Source: ABdhPJzyAfW8CkOABlQz9yCQcYrYsYzRLRGcB4ZzB1ueF1cv4HtwGdJ0+sF0kPsWK977nMNem2sE+g==
+X-Received: by 2002:ac2:563a:: with SMTP id b26mr5779685lff.501.1622207148761; 
+ Fri, 28 May 2021 06:05:48 -0700 (PDT)
 Received: from localhost.localdomain (109-252-124-217.nat.spd-mgts.ru.
  [109.252.124.217])
- by smtp.gmail.com with ESMTPSA id m25sm468129lfr.288.2021.05.28.06.05.47
+ by smtp.gmail.com with ESMTPSA id m25sm468129lfr.288.2021.05.28.06.05.48
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Fri, 28 May 2021 06:05:47 -0700 (PDT)
+ Fri, 28 May 2021 06:05:48 -0700 (PDT)
 From: Nikita Ermakov <arei@altlinux.org>
 To: GRUB development mailing list <grub-devel@gnu.org>
 Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
@@ -40,16 +39,17 @@ Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Leif Lindholm <leif.lindholm@linaro.org>,
  Nikita Ermakov <arei@altlinux.org>
-Subject: [PATCH 2/8] efi: add definition of LoadFile2 protocol
-Date: Fri, 28 May 2021 16:04:51 +0300
-Message-Id: <20210528130457.13501-3-arei@altlinux.org>
+Subject: [PATCH 3/8] efi: implemented LoadFile2 initrd loading protocol for
+ Linux
+Date: Fri, 28 May 2021 16:04:52 +0300
+Message-Id: <20210528130457.13501-4-arei@altlinux.org>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <20210528130457.13501-1-arei@altlinux.org>
 References: <20210528130457.13501-1-arei@altlinux.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=209.85.167.53; envelope-from=coffe92@gmail.com;
- helo=mail-lf1-f53.google.com
+Received-SPF: pass client-ip=209.85.167.54; envelope-from=coffe92@gmail.com;
+ helo=mail-lf1-f54.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -70,64 +70,187 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 May 2021 13:05:54 -0000
+X-List-Received-Date: Fri, 28 May 2021 13:05:56 -0000
 
 From: Ard Biesheuvel <ard.biesheuvel@arm.com>
 
-Incorporate the EFI_LOAD_FILE2_PROTOCOL GUID and C types from the
-UEFI spec.
+Recent Linux kernels will invoke the LoadFile2 protocol installed on
+a well-known vendor media path to load the initrd if it is exposed by
+the firmware. Using this method is preferred for two reasons:
+- the Linux kernel is in charge of allocating the memory, and so it can
+  implement any placement policy it wants (given that these tend to
+  change between kernel versions),
+- it is no longer necessary to modify the device tree provided by the
+  firmware.
+
+So let's install this protocol when handling the 'initrd' command if
+such a recent kernel was detected (based on the PE/COFF image version),
+and defer loading the initrd contents until the point where the kernel
+invokes the LoadFile2 protocol.
 
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
 ---
- grub-core/commands/efi/lsefi.c |  1 +
- include/grub/efi/api.h         | 15 +++++++++++++++
- 2 files changed, 16 insertions(+)
+ grub-core/loader/arm64/linux.c | 117 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 116 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/efi/lsefi.c
-index d1ce99af4..145cbfcda 100644
---- a/grub-core/commands/efi/lsefi.c
-+++ b/grub-core/commands/efi/lsefi.c
-@@ -55,6 +55,7 @@ struct known_protocol
-     { GRUB_EFI_ABSOLUTE_POINTER_PROTOCOL_GUID, "absolute pointer" },
-     { GRUB_EFI_DRIVER_BINDING_PROTOCOL_GUID, "EFI driver binding" },
-     { GRUB_EFI_LOAD_FILE_PROTOCOL_GUID, "load file" },
-+    { GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID, "load file 2" },
-     { GRUB_EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_GUID, "simple FS" },
-     { GRUB_EFI_TAPE_IO_PROTOCOL_GUID, "tape I/O" },
-     { GRUB_EFI_UNICODE_COLLATION_PROTOCOL_GUID, "unicode collation" },
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index f1a52210c..3de0a7d12 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -149,6 +149,11 @@
-     { 0x8E, 0x3F, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B } \
-   }
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index ef3e9f944..285422c7b 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -48,9 +48,16 @@ static grub_uint32_t cmdline_size;
+ static grub_addr_t initrd_start;
+ static grub_addr_t initrd_end;
  
-+#define GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID \
-+  { 0x4006c0c1, 0xfcb3, 0x403e, \
-+    { 0x99, 0x6d, 0x4a, 0x6c, 0x87, 0x24, 0xe0, 0x6d } \
++static struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
++static grub_efi_handle_t initrd_lf2_handle;
++static int initrd_use_loadfile2;
++
+ grub_err_t
+ grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
+ {
++  struct grub_pe32_coff_header *coff_header;
++  struct grub_pe32_optional_header *optional_header;
++
+   if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
+     return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
+ 
+@@ -61,6 +68,21 @@ grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
+   grub_dprintf ("linux", "UEFI stub kernel:\n");
+   grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
+ 
++  coff_header = (struct grub_pe32_coff_header *)((unsigned long)lh + lh->hdr_offset);
++  optional_header = (struct grub_pe32_optional_header *)(coff_header + 1);
++
++  /*
++   * Linux kernels built for any architecture are guaranteed to support the
++   * LoadFile2 based initrd loading protocol if the image version is >= 1.
++   */
++  if (optional_header->major_image_version >= 1)
++    initrd_use_loadfile2 = 1;
++   else
++    initrd_use_loadfile2 = 0;
++
++  grub_dprintf ("linux", "LoadFile2 initrd loading %sabled\n",
++		initrd_use_loadfile2 ? "en" : "dis");
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -230,13 +252,88 @@ allocate_initrd_mem (int initrd_pages)
+ 				       GRUB_EFI_LOADER_DATA);
+ }
+ 
++struct initrd_media_device_path {
++  grub_efi_vendor_media_device_path_t	vendor;
++  grub_efi_device_path_t		end;
++} GRUB_PACKED;
++
++#define LINUX_EFI_INITRD_MEDIA_GUID  \
++  { 0x5568e427, 0x68fc, 0x4f3d, \
++    { 0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68 } \
 +  }
 +
- #define GRUB_EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_GUID \
-   { 0x0964e5b22, 0x6459, 0x11d2, \
-     { 0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } \
-@@ -1729,6 +1734,16 @@ struct grub_efi_rng_protocol
- };
- typedef struct grub_efi_rng_protocol grub_efi_rng_protocol_t;
- 
-+struct grub_efi_load_file2
-+{
-+  grub_efi_status_t (*load_file)(struct grub_efi_load_file2 *this,
-+				 grub_efi_device_path_t *file_path,
-+				 grub_efi_boolean_t boot_policy,
-+				 grub_efi_uintn_t *buffer_size,
-+				 void *buffer);
++static struct initrd_media_device_path initrd_lf2_device_path = {
++  {
++    {
++      GRUB_EFI_MEDIA_DEVICE_PATH_TYPE,
++      GRUB_EFI_VENDOR_MEDIA_DEVICE_PATH_SUBTYPE,
++      sizeof(grub_efi_vendor_media_device_path_t),
++    },
++    LINUX_EFI_INITRD_MEDIA_GUID
++  }, {
++    GRUB_EFI_END_DEVICE_PATH_TYPE,
++    GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE,
++    sizeof(grub_efi_device_path_t)
++  }
 +};
-+typedef struct grub_efi_load_file2 grub_efi_load_file2_t;
 +
- #if (GRUB_TARGET_SIZEOF_VOID_P == 4) || defined (__ia64__) \
-   || defined (__aarch64__) || defined (__MINGW64__) || defined (__CYGWIN__) \
-   || defined(__riscv)
++static grub_efi_status_t
++grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
++                           grub_efi_device_path_t *device_path,
++                           grub_efi_boolean_t boot_policy,
++                           grub_efi_uintn_t *buffer_size,
++                           void *buffer);
++
++static grub_efi_load_file2_t initrd_lf2 = {
++  grub_efi_initrd_load_file2
++};
++
++static grub_efi_status_t
++grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
++			   grub_efi_device_path_t *device_path,
++			   grub_efi_boolean_t boot_policy,
++			   grub_efi_uintn_t *buffer_size,
++			   void *buffer)
++{
++  grub_efi_status_t status = GRUB_EFI_SUCCESS;
++  grub_efi_uintn_t initrd_size;
++
++  if (!this || this != &initrd_lf2 || !buffer_size)
++    return GRUB_EFI_INVALID_PARAMETER;
++
++  if (device_path->type != GRUB_EFI_END_DEVICE_PATH_TYPE ||
++      device_path->subtype != GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE)
++    return GRUB_EFI_NOT_FOUND;
++
++  if (boot_policy)
++    return GRUB_EFI_UNSUPPORTED;
++
++  initrd_size = grub_get_initrd_size (&initrd_ctx);
++  if (!buffer || *buffer_size < initrd_size)
++    {
++      *buffer_size = initrd_size;
++      return GRUB_EFI_BUFFER_TOO_SMALL;
++    }
++
++  grub_dprintf ("linux", "Loading initrd via LOAD_FILE2_PROTOCOL\n");
++
++  if (grub_initrd_load (&initrd_ctx, NULL, buffer))
++    status = GRUB_EFI_LOAD_ERROR;
++
++  grub_initrd_close (&initrd_ctx);
++  return status;
++}
++
+ static grub_err_t
+ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+ 		 int argc, char *argv[])
+ {
+-  struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
+   int initrd_size, initrd_pages;
+   void *initrd_mem = NULL;
++  grub_efi_guid_t load_file2_guid = GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID;
++  grub_efi_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
++  grub_efi_boot_services_t *b;
++  grub_efi_status_t status;
+ 
+   if (argc == 0)
+     {
+@@ -254,6 +351,24 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+   if (grub_initrd_init (argc, argv, &initrd_ctx))
+     goto fail;
+ 
++  if (initrd_use_loadfile2 && !initrd_lf2_handle)
++    {
++      b = grub_efi_system_table->boot_services;
++      status = b->install_multiple_protocol_interfaces (&initrd_lf2_handle,
++							&load_file2_guid,
++							&initrd_lf2,
++							&device_path_guid,
++							&initrd_lf2_device_path,
++							NULL);
++      if (status == GRUB_EFI_OUT_OF_RESOURCES)
++        {
++	  grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
++	  return grub_errno;
++	}
++      grub_dprintf ("linux", "LoadFile2 initrd loading protocol installed\n");
++      return GRUB_ERR_NONE;
++    }
++
+   initrd_size = grub_get_initrd_size (&initrd_ctx);
+   grub_dprintf ("linux", "Loading initrd\n");
+ 
 -- 
 2.31.1
 
