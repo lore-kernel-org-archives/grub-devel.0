@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lmcBg-00088x-Lw
+	id 1lmcBg-00089x-TB
 	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 09:06:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49612)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49604)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBa-0007wc-Aq
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBZ-0007wW-Qp
  for grub-devel@gnu.org; Fri, 28 May 2021 09:05:59 -0400
-Received: from mail-lf1-f52.google.com ([209.85.167.52]:43579)
+Received: from mail-lj1-f182.google.com ([209.85.208.182]:34621)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBV-0002I7-Oq
- for grub-devel@gnu.org; Fri, 28 May 2021 09:05:58 -0400
-Received: by mail-lf1-f52.google.com with SMTP id x38so5187340lfa.10
- for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:53 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBV-0002I2-AZ
+ for grub-devel@gnu.org; Fri, 28 May 2021 09:05:57 -0400
+Received: by mail-lj1-f182.google.com with SMTP id b12so5189139ljp.1
+ for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:52 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=Gbr0A7dXe1c9OWZO04m7lkI9j/4TOJzJUXGwHY9FRzY=;
- b=c0bui1f3AFhdm0JAljVt0dnqDwsnaHpbwKYH3EwWLGDz63y+jgBXi2saKU2Q2fwI42
- GP/SU6J3w3xfu5S+JZWDO+UZbiZMs/OQhCMrqgx8pHj4mdtdPXZ/B9PiyL4zeLe2/6jC
- ZNbqlwsfhRMP1oKK0yYAuttHNeBSE62hnfpyvRhdNcmpQzmAnK/nokhwbnKPCWa8ztTn
- jyYitaQjpxzI0FrH+jcAPEyjLIXzHicgfU6vAs16P5wNjOYblSdyGitNqQmWkZ/Yw8Un
- X3PvE+KlDJypTmrR2t4MzRE+sR8u6WJ1J/NY7NPP6B+R3zmRU+fsVU/Uyb4cbM/uR16f
- 9krw==
-X-Gm-Message-State: AOAM533kSzzknqohWu1vQ1ygXyXPuVihhXVU2dInCGCrR+DnOsR34FuN
- EFPqMKLeLRTe+H76ygY5PVkkEBiUq/hTAxRZkgu9lQ==
-X-Google-Smtp-Source: ABdhPJyDUqfzxza/DmTY6VbOVPoRhxj0AJep9jKHL1MFS1P7Ty+CwoVT8kSBVdQb6rvBUErwYxKHPg==
-X-Received: by 2002:ac2:4e84:: with SMTP id o4mr725080lfr.306.1622207150836;
+ bh=OrXUBrrN+iOuAIPgJbb2PEjJmL6syon/qHiFwtmX4Pk=;
+ b=BQUSob8UbIGEEAxhjaRH1LmKby+oe2tPAqDH7mlQpZG0SIa5wmJECmc/Yg9PjCXx6J
+ QceYNmzqmA+l66Bg4fume11WdeZPZSiU/qbiuVCnGSvqF4H5+oWSiRoM5OB1lXmfbJtK
+ pbTNlnmY1Bv98d3ksctW4YMPUBGD8Wmx0F2plSmnOs5HCoYNSCc4It7VkZH5fsHIMzZz
+ vkm08xPA6BNu/6TaYaGf+fp6oF7HQlwYfZaTsT9Ys+CUoBpWK4OVYOr63FAoq5mzpXEx
+ yw0IGaNiY6gllnqE2C1FfRmbCvNSGM2cjzhBxngHRPs23p/dasZbrv4ZnXzDlkjjS/tP
+ /rmw==
+X-Gm-Message-State: AOAM530svI7udJcOo+WjFUUl92UUMyMa8MYxQXLwPf8945CquwNbWKe1
+ 41TKZK+aWFFYipVuw+QSeffSSgsLC3i8ZVYbb3T5pQ==
+X-Google-Smtp-Source: ABdhPJz8bsh3GlEJB035gH751650oQB8GlmUbW+uT2WMb1NCmHP2Dqs5V878EIvx8kJTyRW5Uh7jEQ==
+X-Received: by 2002:a05:651c:2ca:: with SMTP id
+ f10mr6439774ljo.236.1622207150174; 
  Fri, 28 May 2021 06:05:50 -0700 (PDT)
 Received: from localhost.localdomain (109-252-124-217.nat.spd-mgts.ru.
  [109.252.124.217])
- by smtp.gmail.com with ESMTPSA id m25sm468129lfr.288.2021.05.28.06.05.50
+ by smtp.gmail.com with ESMTPSA id m25sm468129lfr.288.2021.05.28.06.05.49
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Fri, 28 May 2021 06:05:50 -0700 (PDT)
+ Fri, 28 May 2021 06:05:49 -0700 (PDT)
 From: Nikita Ermakov <arei@altlinux.org>
 To: GRUB development mailing list <grub-devel@gnu.org>
 Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
@@ -39,16 +40,16 @@ Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Leif Lindholm <leif.lindholm@linaro.org>,
  Nikita Ermakov <arei@altlinux.org>, Atish Patra <atish.patra@wdc.com>
-Subject: [PATCH 6/8] RISC-V: Update image header
-Date: Fri, 28 May 2021 16:04:55 +0300
-Message-Id: <20210528130457.13501-7-arei@altlinux.org>
+Subject: [PATCH 5/8] loader: Move arm64 linux loader to common code
+Date: Fri, 28 May 2021 16:04:54 +0300
+Message-Id: <20210528130457.13501-6-arei@altlinux.org>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <20210528130457.13501-1-arei@altlinux.org>
 References: <20210528130457.13501-1-arei@altlinux.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=209.85.167.52; envelope-from=coffe92@gmail.com;
- helo=mail-lf1-f52.google.com
+Received-SPF: pass client-ip=209.85.208.182; envelope-from=coffe92@gmail.com;
+ helo=mail-lj1-f182.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -73,84 +74,76 @@ X-List-Received-Date: Fri, 28 May 2021 13:05:59 -0000
 
 From: Atish Patra <atish.patra@wdc.com>
 
-Update the RISC-V Linux kernel image headers as per the current header.
-
-Reference:
-<Linux kernel source>/Documentation/riscv/boot-image-header.rst
+ARM64 linux loader code is written in such a way that it can be reused
+across different architectures without much change. Move it to common
+code so that RISC-V doesn't have to define a separate loader.
 
 Signed-off-by: Atish Patra <atish.patra@wdc.com>
 ---
- include/grub/riscv32/linux.h | 15 ++++++++-------
- include/grub/riscv64/linux.h | 15 ++++++++-------
- 2 files changed, 16 insertions(+), 14 deletions(-)
+ grub-core/Makefile.core.def             | 4 ++--
+ grub-core/loader/{arm64 => efi}/linux.c | 2 +-
+ include/grub/arm/linux.h                | 2 +-
+ include/grub/arm64/linux.h              | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+ rename grub-core/loader/{arm64 => efi}/linux.c (99%)
 
-diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
-index 512b777c8..de0dbdcd1 100644
---- a/include/grub/riscv32/linux.h
-+++ b/include/grub/riscv32/linux.h
-@@ -19,20 +19,21 @@
- #ifndef GRUB_RISCV32_LINUX_HEADER
- #define GRUB_RISCV32_LINUX_HEADER 1
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 8022e1c0a..b36cf663a 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1806,9 +1806,9 @@ module = {
+   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
+   ia64_efi = loader/ia64/efi/linux.c;
+   arm_coreboot = loader/arm/linux.c;
+-  arm_efi = loader/arm64/linux.c;
++  arm_efi = loader/efi/linux.c;
+   arm_uboot = loader/arm/linux.c;
+-  arm64 = loader/arm64/linux.c;
++  arm64 = loader/efi/linux.c;
+   riscv32 = loader/riscv/linux.c;
+   riscv64 = loader/riscv/linux.c;
+   common = loader/linux.c;
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/efi/linux.c
+similarity index 99%
+rename from grub-core/loader/arm64/linux.c
+rename to grub-core/loader/efi/linux.c
+index 9e282b666..7c71d0336 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/efi/linux.c
+@@ -58,7 +58,7 @@ grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
+   struct grub_pe32_coff_header *coff_header;
+   struct grub_pe32_optional_header *optional_header;
  
--#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-+#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
+-  if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
++  if (lh->magic != GRUB_LINUX_ARCH_MAGIC_SIGNATURE)
+     return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
  
--/* From linux/Documentation/riscv/booting.txt */
-+/* From linux/Documentation/riscv/boot-image-header.rst */
- struct linux_riscv_kernel_header
- {
-   grub_uint32_t code0;		/* Executable code */
-   grub_uint32_t code1;		/* Executable code */
--  grub_uint64_t text_offset;	/* Image load offset */
--  grub_uint64_t res0;		/* reserved */
--  grub_uint64_t res1;		/* reserved */
-+  grub_uint64_t text_offset;	/* Image load offset, little endian */
-+  grub_uint64_t image_size;	/* Effective Image size, little endian */
-+  grub_uint64_t flags;		/* kernel flags, little endian */
-+  grub_uint32_t version;	/* Version of this header */
-+  grub_uint32_t res1;		/* reserved */
-   grub_uint64_t res2;		/* reserved */
-   grub_uint64_t res3;		/* reserved */
--  grub_uint64_t res4;		/* reserved */
--  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
-+  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
-   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+   if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
+diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
+index bcd5a7eb1..8c13978d2 100644
+--- a/include/grub/arm/linux.h
++++ b/include/grub/arm/linux.h
+@@ -35,7 +35,7 @@ struct linux_arm_kernel_header {
  };
  
-diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
-index 3630c30fb..7c28bc922 100644
---- a/include/grub/riscv64/linux.h
-+++ b/include/grub/riscv64/linux.h
-@@ -19,22 +19,23 @@
- #ifndef GRUB_RISCV64_LINUX_HEADER
- #define GRUB_RISCV64_LINUX_HEADER 1
+ #if defined(__arm__)
+-# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
++# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
+ # define linux_arch_kernel_header linux_arm_kernel_header
+ #endif
  
--#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-+#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
- 
- #define GRUB_EFI_PE_MAGIC	0x5A4D
- 
--/* From linux/Documentation/riscv/booting.txt */
-+/* From linux/Documentation/riscv/boot-image-header.rst */
- struct linux_riscv_kernel_header
- {
-   grub_uint32_t code0;		/* Executable code */
-   grub_uint32_t code1;		/* Executable code */
--  grub_uint64_t text_offset;	/* Image load offset */
--  grub_uint64_t res0;		/* reserved */
--  grub_uint64_t res1;		/* reserved */
-+  grub_uint64_t text_offset;	/* Image load offset, little endian */
-+  grub_uint64_t image_size;	/* Effective Image size, little endian */
-+  grub_uint64_t flags;		/* kernel flags, little endian */
-+  grub_uint32_t version;	/* Version of this header */
-+  grub_uint32_t res1;		/* reserved */
-   grub_uint64_t res2;		/* reserved */
-   grub_uint64_t res3;		/* reserved */
--  grub_uint64_t res4;		/* reserved */
--  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
-+  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
-   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
+index 7e22b4ab6..effd870ef 100644
+--- a/include/grub/arm64/linux.h
++++ b/include/grub/arm64/linux.h
+@@ -39,7 +39,7 @@ struct linux_arm64_kernel_header
  };
+ 
+ #if defined(__aarch64__)
+-# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
++# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
+ # define linux_arch_kernel_header linux_arm64_kernel_header
+ #endif
  
 -- 
 2.31.1
