@@ -1,42 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lme11-0001jb-4E
-	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 11:03:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51374)
+	id 1lmhzq-00057h-Vv
+	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 15:18:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55712)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lme0z-0001jF-NT
- for grub-devel@gnu.org; Fri, 28 May 2021 11:03:09 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:57469)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lme0y-0002Tl-70
- for grub-devel@gnu.org; Fri, 28 May 2021 11:03:09 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39484 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2101498AbhE1PDF (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 28 May 2021 17:03:05 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 28 May 2021 17:03:00 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: grub-devel@gnu.org
-Cc: javierm@redhat.com, xnox@ubuntu.com
-Subject: Re: GRUB 2.06 release is nearing
-Message-ID: <20210528150300.nu7mkmjkpfw4egsd@tomti.i.net-space.pl>
-References: <20210510150242.zxw7kdndgmuc43om@tomti.i.net-space.pl>
- <20210525160946.nhczgj3t263yla6g@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
+ id 1lmhzn-00057P-VH
+ for grub-devel@gnu.org; Fri, 28 May 2021 15:18:12 -0400
+Received: from mout.gmx.net ([212.227.17.20]:43521)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
+ id 1lmhzj-0005IY-7o
+ for grub-devel@gnu.org; Fri, 28 May 2021 15:18:10 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1622229478;
+ bh=AEDkSJnCfNKYjmFmlJ1wSMO0pUZGmNxo/QqalClqkMY=;
+ h=X-UI-Sender-Class:Subject:To:Cc:References:From:Date:In-Reply-To;
+ b=lBaS/zSDNARAXiEyeJMy6ktuLlz+cWTjZ8FxPe83sWH414GoQJm8X8gHZKsHMzb/Z
+ meFTlyJSF5xiaTGRVtzo+s3P0bwTzv7pvhZ6iKZfKSRJ10GGi2omd/NWZFYLavwGh4
+ NIPEfeg4GQ70L9U7TSxE5rTH9x79ZsrWDUd/fp9E=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [192.168.123.35] ([62.143.247.63]) by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MwQXN-1lW0Q72AmD-00sLQ0; Fri, 28
+ May 2021 21:17:58 +0200
+Subject: Re: [PATCH 1/8] loader/linux: permit NULL argument for argv[] in
+ grub_initrd_load()
+To: Nikita Ermakov <arei@altlinux.org>, Ard Biesheuvel <ard.biesheuvel@arm.com>
+Cc: Atish Patra <Atish.Patra@wdc.com>, Daniel Kiper <dkiper@net-space.pl>,
+ Leif Lindholm <leif.lindholm@linaro.org>,
+ GRUB development mailing list <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>
+References: <20210528130457.13501-1-arei@altlinux.org>
+ <20210528130457.13501-2-arei@altlinux.org>
+From: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Message-ID: <cc99e559-41aa-e823-b19b-bc82589928c1@gmx.de>
+Date: Fri, 28 May 2021 21:17:57 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.10.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210525160946.nhczgj3t263yla6g@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20210528130457.13501-2-arei@altlinux.org>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:4594VwxIdIRSS6lHQNg0uXCABmJo+WXdlJNJt02klrPmSFRffV0
+ 33Cc6nH5DHXV9W8LZU+aQMFRnmiBew8dVMN/9qr75KD4P37H+EhM0N2NVvaCOWrtfp+XFkJ
+ N7wBUP6YPlImtT3mITRSfZrzoExN7dBNc60IzwLYvqF6p1J5rph60ttzeY6GOW2HFIkO3H9
+ jtfBD1h6o95rdJ+S+hitA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:Y6m0oEmHcL4=:68qUf+hYKJNeqDGlThOYUD
+ 9tx7LroJJ6QIwN01U5+9LXXr7BiNZ2DAQLIKwvSn1tzb3QJqZ2hu/U6Bx1fNaMBIRlN25bF5T
+ u1YEEEgGhNe4bdA4oCbsxaeG81qsDHWzs/wUwu6N0zmYBeh/6RJoaFA7N5Gbg9y7bxZC6yzBl
+ mmX93F9k5jb5FS5oy2QtsQGpXaQMsRKwf7HPNCpdEQslmuKPe5TBrUjvgPB6A0k59S30weGJ7
+ wV2F0fJY01sXftlKPipksLfopkpZ1vgYqXezsF7+OHX4qjex0AmZ0nqp3gpAnL1Q7XeQT3c4v
+ YzIpSbIOGpujrp6u14kxTM7oH/0Hd9OfVzYZ9Cila0GTf2gAFSWa9Vt+mbOSGA4+ZceQg7AhF
+ sddtxIJWpZ7QO3o3J6g6Wbj4wb6/D0CzpY9YVDGn47W5kfzHT4IrGH25WAsvXyNek4vvpSC7F
+ lQ4+4nSpduD1PfKjRfe5t/+l19BRcRchrMR1OZQJyUyMLviBlFY8Awi4/HXbHjVg8Hnot/boH
+ cXeYagHCfO/WVHfbSxmLIzBZ84FjTukCdtVrNsxHyOT8Eaf2hYe35r6eVTHYU07d2KA9Xgik9
+ EuavdOhvAf76unBkU4V4uqkqhI2qoT0J0SWBuohWbvEhBhoDgx47SEOv1pTtnUKlEsr5oP+bj
+ lgByIaBNevZVCuJP+7tX4POrsDF70XauM6rG44e4N3kxBQosQOwZNJK2qmGJ7jUHbiv64H2Ea
+ VLOGUXPBkz+MG93tDnbF+MyM0PL6iSJ4Gu3CcofLb6Y0w4HS+LrK3wMxpWgcyxfR97X2I7wuB
+ pW49zJGXEnT0JgecFMcz5Rze9+SLToEMkqGmgq3qabw8bycLSNbUqXg0jtiU1qkfz22sUJ+eJ
+ r+ibO7muU2U7GytqjrOPJWpt82w1fGjPekcJERVS78Aez3NA1ZgldV6JRzyNlJ0iu71YS3492
+ CFweYMAqsR31CL7BAgSNoj4b0EgAnaGxIeyJRn0vsrxo0SEAHUGeahYUFSiJdGcLXKeT2Dmfx
+ DH+VoJNc1LYkBQfTQORrAxQYd+ozS4MNvGzDk3Y3ymqL6ruKnZBFwpltUgyMMPQVbUU+RHqRG
+ pgUMi5JGDzrJ3sR8NbutNkIjqFmlrCFW5zV
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=xypron.glpk@gmx.de;
+ helo=mout.gmx.net
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -49,35 +83,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 May 2021 15:03:09 -0000
+X-List-Received-Date: Fri, 28 May 2021 19:18:12 -0000
 
-On Tue, May 25, 2021 at 06:09:46PM +0200, Daniel Kiper wrote:
-> Hey,
+On 5/28/21 3:04 PM, Nikita Ermakov wrote:
+> From: Ard Biesheuvel <ard.biesheuvel@arm.com>
 >
-> On Mon, May 10, 2021 at 05:02:42PM +0200, Daniel Kiper wrote:
-> > Hi all,
-> >
-> > The GRUB 2.06 release is nearing. I have just pushed all the fixes
-> > targeted to the release. I am waiting for final versions of XFS and
-> > grub-install fixes. If you think we are still missing important fixes,
+> grub_initrd_load() takes a char *argv[] argument which is only used
+> when an error occurs, to print the name of the file that caused the
+> error. In order to be able to split initrd loading from handling the
+> initrd command, let's permit argv to be NULL, and fall back to the
+> file names recorded in the file handles.
 >
-> Both fixes got my RB and are ready for merging...
-
-I have discovered two issues during merging the patches. Waiting for fixes...
-
-> > beside mentioned above, please drop me a line immediately...
+> Signed-off-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
+> ---
+>   grub-core/loader/linux.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> This is final call! I am waiting for the patches until Thursday,
-> 27th of May 23:59:59 UTC. Everything sent after that date will not be
-> considered as release material...
+> diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+> index 3fe390f17..8c0138177 100644
+> --- a/grub-core/loader/linux.c
+> +++ b/grub-core/loader/linux.c
+> @@ -317,7 +317,7 @@ grub_initrd_load (struct grub_linux_initrd_context *=
+initrd_ctx,
+>   	{
+>   	  if (!grub_errno)
+>   	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %=
+s"),
+> -			argv[i]);
+> +			argv ? argv[i] : initrd_ctx->components[i].file->name);
 
-No more patches will be accepted at this point except XFS, grub-install
-and other critical fixes.
+Why do we need the argv[] argument at all? Can't we always print
+initrd_ctx->components[i].file->name?
 
-> All the patches which got my RB will be merged on Friday or Monday.
-> Then week later or so the GRUB 2.06 will be released.
+Best regards
 
-I still hope we will be able to release GRUB 2.06 in second week of June...
+Heinrich
 
-Daniel
+>   	  grub_initrd_close (initrd_ctx);
+>   	  return grub_errno;
+>   	}
+>
+
 
