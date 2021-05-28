@@ -1,38 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lmcBg-00089x-TB
-	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 09:06:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49604)
+	id 1lmcBh-0008Ax-3w
+	for mharc-grub-devel@gnu.org; Fri, 28 May 2021 09:06:05 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49620)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBZ-0007wW-Qp
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBb-0007wd-4Y
  for grub-devel@gnu.org; Fri, 28 May 2021 09:05:59 -0400
-Received: from mail-lj1-f182.google.com ([209.85.208.182]:34621)
+Received: from mail-lj1-f175.google.com ([209.85.208.175]:36555)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBV-0002I2-AZ
- for grub-devel@gnu.org; Fri, 28 May 2021 09:05:57 -0400
-Received: by mail-lj1-f182.google.com with SMTP id b12so5189139ljp.1
- for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:52 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1lmcBW-0002Il-Q2
+ for grub-devel@gnu.org; Fri, 28 May 2021 09:05:58 -0400
+Received: by mail-lj1-f175.google.com with SMTP id 131so5187195ljj.3
+ for <grub-devel@gnu.org>; Fri, 28 May 2021 06:05:54 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=OrXUBrrN+iOuAIPgJbb2PEjJmL6syon/qHiFwtmX4Pk=;
- b=BQUSob8UbIGEEAxhjaRH1LmKby+oe2tPAqDH7mlQpZG0SIa5wmJECmc/Yg9PjCXx6J
- QceYNmzqmA+l66Bg4fume11WdeZPZSiU/qbiuVCnGSvqF4H5+oWSiRoM5OB1lXmfbJtK
- pbTNlnmY1Bv98d3ksctW4YMPUBGD8Wmx0F2plSmnOs5HCoYNSCc4It7VkZH5fsHIMzZz
- vkm08xPA6BNu/6TaYaGf+fp6oF7HQlwYfZaTsT9Ys+CUoBpWK4OVYOr63FAoq5mzpXEx
- yw0IGaNiY6gllnqE2C1FfRmbCvNSGM2cjzhBxngHRPs23p/dasZbrv4ZnXzDlkjjS/tP
- /rmw==
-X-Gm-Message-State: AOAM530svI7udJcOo+WjFUUl92UUMyMa8MYxQXLwPf8945CquwNbWKe1
- 41TKZK+aWFFYipVuw+QSeffSSgsLC3i8ZVYbb3T5pQ==
-X-Google-Smtp-Source: ABdhPJz8bsh3GlEJB035gH751650oQB8GlmUbW+uT2WMb1NCmHP2Dqs5V878EIvx8kJTyRW5Uh7jEQ==
-X-Received: by 2002:a05:651c:2ca:: with SMTP id
- f10mr6439774ljo.236.1622207150174; 
- Fri, 28 May 2021 06:05:50 -0700 (PDT)
+ bh=J9tJ613Q7s/jzIwau+g47XzfasGLZxT96ju/i+IZyis=;
+ b=bZL6rAWPFHevAY15FFPIwXL2x9wgidzc8SnZGx+egPQOMWeq1pgTaFka5Mq22l9nDP
+ XuT5O7HAtj8rrZaVR94Vv/K95EFy0+KbRjBGn3AXkQ2+NhIhfWwMkQo7B8xCdf1h0Pz2
+ kMe69p9z598Ode4UDpG2n0fENg62E1BknaEEPCUY/8gBjktGFFB0EmVSuyPwfQLsw3cy
+ hjHEWgXb93OFJVh/LKjPE5Qw4BLu8yOsWkrSW17An5r++J6VcyKhP+AfWuPWvMhJyEO5
+ AFGMyW8WOc89Zs2aJ0mJ9HeMDy8fcAJjw6LlX1XmeZRcExR7KXD5jzBKWGI0vIPXOWYN
+ Kzgw==
+X-Gm-Message-State: AOAM530WlYwhAlzbTfJh61fy81x3+1DhGbRxOlqAasveVbMfF2mFq2MM
+ kpDIN/vxY4VPkdq94p3nxTd/fvyQObQsZ0/ZPB/TsA==
+X-Google-Smtp-Source: ABdhPJxP1yQ1GNsdBEOg6BkOWROjKCf82x+LtfQ5xCDxBqi6c+PFdm0TuMAsXFhmqar0c0XgVOP99g==
+X-Received: by 2002:a2e:9912:: with SMTP id v18mr6535161lji.42.1622207151567; 
+ Fri, 28 May 2021 06:05:51 -0700 (PDT)
 Received: from localhost.localdomain (109-252-124-217.nat.spd-mgts.ru.
  [109.252.124.217])
- by smtp.gmail.com with ESMTPSA id m25sm468129lfr.288.2021.05.28.06.05.49
+ by smtp.gmail.com with ESMTPSA id m25sm468129lfr.288.2021.05.28.06.05.50
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Fri, 28 May 2021 06:05:49 -0700 (PDT)
+ Fri, 28 May 2021 06:05:51 -0700 (PDT)
 From: Nikita Ermakov <arei@altlinux.org>
 To: GRUB development mailing list <grub-devel@gnu.org>
 Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
@@ -40,16 +39,16 @@ Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Leif Lindholm <leif.lindholm@linaro.org>,
  Nikita Ermakov <arei@altlinux.org>, Atish Patra <atish.patra@wdc.com>
-Subject: [PATCH 5/8] loader: Move arm64 linux loader to common code
-Date: Fri, 28 May 2021 16:04:54 +0300
-Message-Id: <20210528130457.13501-6-arei@altlinux.org>
+Subject: [PATCH 7/8] RISC-V: Use common linux loader
+Date: Fri, 28 May 2021 16:04:56 +0300
+Message-Id: <20210528130457.13501-8-arei@altlinux.org>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <20210528130457.13501-1-arei@altlinux.org>
 References: <20210528130457.13501-1-arei@altlinux.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=209.85.208.182; envelope-from=coffe92@gmail.com;
- helo=mail-lj1-f182.google.com
+Received-SPF: pass client-ip=209.85.208.175; envelope-from=coffe92@gmail.com;
+ helo=mail-lj1-f175.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -74,77 +73,121 @@ X-List-Received-Date: Fri, 28 May 2021 13:05:59 -0000
 
 From: Atish Patra <atish.patra@wdc.com>
 
-ARM64 linux loader code is written in such a way that it can be reused
-across different architectures without much change. Move it to common
-code so that RISC-V doesn't have to define a separate loader.
+RISC-V doesn't have to do anything very different from other architectures
+to loader EFI stub linux kernel. As a result, just use the common linux
+loader instead of defining a RISC-V specific linux loader.
 
 Signed-off-by: Atish Patra <atish.patra@wdc.com>
 ---
- grub-core/Makefile.core.def             | 4 ++--
- grub-core/loader/{arm64 => efi}/linux.c | 2 +-
- include/grub/arm/linux.h                | 2 +-
- include/grub/arm64/linux.h              | 2 +-
- 4 files changed, 5 insertions(+), 5 deletions(-)
- rename grub-core/loader/{arm64 => efi}/linux.c (99%)
+ grub-core/Makefile.core.def    |  4 +--
+ grub-core/loader/riscv/linux.c | 59 ----------------------------------
+ include/grub/riscv32/linux.h   |  1 +
+ include/grub/riscv64/linux.h   |  1 +
+ 4 files changed, 4 insertions(+), 61 deletions(-)
+ delete mode 100644 grub-core/loader/riscv/linux.c
 
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 8022e1c0a..b36cf663a 100644
+index b36cf663a..0536575bc 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -1806,9 +1806,9 @@ module = {
-   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
-   ia64_efi = loader/ia64/efi/linux.c;
-   arm_coreboot = loader/arm/linux.c;
--  arm_efi = loader/arm64/linux.c;
-+  arm_efi = loader/efi/linux.c;
+@@ -1809,8 +1809,8 @@ module = {
+   arm_efi = loader/efi/linux.c;
    arm_uboot = loader/arm/linux.c;
--  arm64 = loader/arm64/linux.c;
-+  arm64 = loader/efi/linux.c;
-   riscv32 = loader/riscv/linux.c;
-   riscv64 = loader/riscv/linux.c;
+   arm64 = loader/efi/linux.c;
+-  riscv32 = loader/riscv/linux.c;
+-  riscv64 = loader/riscv/linux.c;
++  riscv32 = loader/efi/linux.c;
++  riscv64 = loader/efi/linux.c;
    common = loader/linux.c;
-diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/efi/linux.c
-similarity index 99%
-rename from grub-core/loader/arm64/linux.c
-rename to grub-core/loader/efi/linux.c
-index 9e282b666..7c71d0336 100644
---- a/grub-core/loader/arm64/linux.c
-+++ b/grub-core/loader/efi/linux.c
-@@ -58,7 +58,7 @@ grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
-   struct grub_pe32_coff_header *coff_header;
-   struct grub_pe32_optional_header *optional_header;
- 
--  if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
-+  if (lh->magic != GRUB_LINUX_ARCH_MAGIC_SIGNATURE)
-     return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
- 
-   if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
-diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-index bcd5a7eb1..8c13978d2 100644
---- a/include/grub/arm/linux.h
-+++ b/include/grub/arm/linux.h
-@@ -35,7 +35,7 @@ struct linux_arm_kernel_header {
+   common = lib/cmdline.c;
+   enable = noemu;
+diff --git a/grub-core/loader/riscv/linux.c b/grub-core/loader/riscv/linux.c
+deleted file mode 100644
+index d17c488e1..000000000
+--- a/grub-core/loader/riscv/linux.c
++++ /dev/null
+@@ -1,59 +0,0 @@
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2018  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- */
+-
+-#include <grub/command.h>
+-#include <grub/dl.h>
+-#include <grub/lib/cmdline.h>
+-
+-GRUB_MOD_LICENSE ("GPLv3+");
+-
+-static grub_err_t
+-grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+-		 int argc __attribute__ ((unused)),
+-		 char *argv[] __attribute__ ((unused)))
+-{
+-  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
+-
+-  return grub_errno;
+-}
+-
+-static grub_err_t
+-grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+-		int argc __attribute__ ((unused)),
+-		char *argv[] __attribute__ ((unused)))
+-{
+-  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
+-
+-  return grub_errno;
+-}
+-
+-static grub_command_t cmd_linux, cmd_initrd;
+-
+-GRUB_MOD_INIT (linux)
+-{
+-  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0,
+-				     N_("Load Linux."));
+-  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
+-				      N_("Load initrd."));
+-}
+-
+-GRUB_MOD_FINI (linux)
+-{
+-  grub_unregister_command (cmd_linux);
+-  grub_unregister_command (cmd_initrd);
+-}
+diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
+index de0dbdcd1..706c69087 100644
+--- a/include/grub/riscv32/linux.h
++++ b/include/grub/riscv32/linux.h
+@@ -38,5 +38,6 @@ struct linux_riscv_kernel_header
  };
  
- #if defined(__arm__)
--# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
-+# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
- # define linux_arch_kernel_header linux_arm_kernel_header
- #endif
+ #define linux_arch_kernel_header linux_riscv_kernel_header
++# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_RISCV_MAGIC_SIGNATURE
  
-diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-index 7e22b4ab6..effd870ef 100644
---- a/include/grub/arm64/linux.h
-+++ b/include/grub/arm64/linux.h
-@@ -39,7 +39,7 @@ struct linux_arm64_kernel_header
+ #endif /* ! GRUB_RISCV32_LINUX_HEADER */
+diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
+index 7c28bc922..88d5df781 100644
+--- a/include/grub/riscv64/linux.h
++++ b/include/grub/riscv64/linux.h
+@@ -40,5 +40,6 @@ struct linux_riscv_kernel_header
  };
  
- #if defined(__aarch64__)
--# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
-+# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
- # define linux_arch_kernel_header linux_arm64_kernel_header
- #endif
+ #define linux_arch_kernel_header linux_riscv_kernel_header
++# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_RISCV_MAGIC_SIGNATURE
  
+ #endif /* ! GRUB_RISCV64_LINUX_HEADER */
 -- 
 2.31.1
 
