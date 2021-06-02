@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1loYB0-0005s4-CZ
-	for mharc-grub-devel@gnu.org; Wed, 02 Jun 2021 17:13:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55252)
+	id 1loYB2-0005yO-5M
+	for mharc-grub-devel@gnu.org; Wed, 02 Jun 2021 17:13:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55288)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1loYAz-0005p6-71
- for grub-devel@gnu.org; Wed, 02 Jun 2021 17:13:21 -0400
-Received: from mail-lf1-f48.google.com ([209.85.167.48]:46900)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1loYB0-0005ta-Rc
+ for grub-devel@gnu.org; Wed, 02 Jun 2021 17:13:22 -0400
+Received: from mail-lf1-f51.google.com ([209.85.167.51]:38700)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1loYAx-00046E-LE
- for grub-devel@gnu.org; Wed, 02 Jun 2021 17:13:20 -0400
-Received: by mail-lf1-f48.google.com with SMTP id i9so5446263lfe.13
- for <grub-devel@gnu.org>; Wed, 02 Jun 2021 14:13:19 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1loYAz-00047K-76
+ for grub-devel@gnu.org; Wed, 02 Jun 2021 17:13:22 -0400
+Received: by mail-lf1-f51.google.com with SMTP id r5so5513533lfr.5
+ for <grub-devel@gnu.org>; Wed, 02 Jun 2021 14:13:20 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=juxVgWYoovkPWWAyxRrqCdZkQXMmVnee/cFl23KUJ+o=;
- b=jxK1zDi3ClUAj4ywNR7ce+y8w+gWBYXZL3/0mvRpzIiTIl2oWxxK8Mwovef+pQWNr+
- b4wzPxDKZ5W2kfCTh36SWvbu0p83Xe7hdAmOiPLJZdbinQFQfaf8V3U+/+cmiL/Zt2Vw
- b9uz0L+5CuJp1RARo1FziJqCnJBInk48B54KMrocYVo61uaRqj67w6Y5QGO61X79QOm0
- U4o4zwHXESUSJLF4iV+XstTuL1reHU8ajSqXhFdizWVAZW2YIJQEDiFWEDqmTj15/dv+
- KC2Ft4Q90WOt5qcJ5QBawD+VXX3+c29XY695JGvHKseXqy1mViuHSb4rFY31yM3q+aRr
- PtsQ==
-X-Gm-Message-State: AOAM533j+yStAvRWYMwKDnW2hMjkCri/8gvK4lpNaUectJhhioZoG61B
- 8QbyhSu2RnE2G04ouGOnlfFHDs9VcPQcBCEu
-X-Google-Smtp-Source: ABdhPJxX7QH+E6e4c2nWJLFMYXZ2RQY4uFhII6sDc6bcHc0wAOp/Bdpc4XPpfAPvcikAAkTUrz0cTQ==
-X-Received: by 2002:a05:6512:3f1a:: with SMTP id
- y26mr22358639lfa.662.1622668397872; 
- Wed, 02 Jun 2021 14:13:17 -0700 (PDT)
+ bh=ZFqfqCc8FX/Sy03i0jbmyCt8cfgbrxEzroMLeu7gnmA=;
+ b=YzwbJqm5G1a4wJPovsanfxxcRUo/Hg4YCrCJfNabiyWbIg9KUlKkdsHB6ztDuSq+wO
+ mt9YuYyhlMxc9nVkXhKlkMUNTamjjx0SxWXZCl8LKOQSK2SM6qXdkFeazP65wbj4oNzY
+ 7V9X7S4hEH/FRH9cwiDS4eA9iBTstSnoxlH1mOmYa7jKDd6mThdY8KsnEeCtamd03NUl
+ 1i/7MaVDa1CMzkCbQJR24B2HJqwfiCFl3S/R/APhLWlVzBGdO2OzhFtu66qWQ1ATsxxJ
+ 4O3oJ5wv723uXGWIDcz830rusQu2nocSDYnQfqOz1avJtaVplSGL8nHT5Ghs/Z4igNvw
+ +4QA==
+X-Gm-Message-State: AOAM531Eft4x9fqTvS9vYD/KEYjDdZ00L/6nbqphMByhcl/nIW2wL2hF
+ gRZWCA7N1c6CinGhG/NiXwTAiF4484PO2e05
+X-Google-Smtp-Source: ABdhPJwoJvga0QwvRnVFPIMc2bZJUVGAMZTJQhEUowWySjKJy0mHwiDswgEm48f0A/hDQGeAULZqwg==
+X-Received: by 2002:a05:6512:3703:: with SMTP id
+ z3mr15131898lfr.468.1622668399349; 
+ Wed, 02 Jun 2021 14:13:19 -0700 (PDT)
 Received: from localhost.localdomain ([2a00:1370:811f:4a8d:2d8:61ff:fed1:d10a])
- by smtp.gmail.com with ESMTPSA id p3sm101361lfa.116.2021.06.02.14.13.17
+ by smtp.gmail.com with ESMTPSA id p3sm101361lfa.116.2021.06.02.14.13.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Jun 2021 14:13:17 -0700 (PDT)
+ Wed, 02 Jun 2021 14:13:19 -0700 (PDT)
 From: Nikita Ermakov <arei@altlinux.org>
 To: GRUB development mailing list <grub-devel@gnu.org>
 Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
  Daniel Kiper <dkiper@net-space.pl>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Leif Lindholm <leif.lindholm@linaro.org>,
- Nikita Ermakov <arei@altlinux.org>
-Subject: [PATCH v2 4/7] linux: ignore FDT unless we need to modify it
-Date: Thu,  3 Jun 2021 00:12:32 +0300
-Message-Id: <20210602211235.377366-5-arei@altlinux.org>
+ Nikita Ermakov <arei@altlinux.org>, Atish Patra <atish.patra@wdc.com>
+Subject: [PATCH v2 6/7] RISC-V: Update image header
+Date: Thu,  3 Jun 2021 00:12:34 +0300
+Message-Id: <20210602211235.377366-7-arei@altlinux.org>
 X-Mailer: git-send-email 2.29.3
 In-Reply-To: <20210602211235.377366-1-arei@altlinux.org>
 References: <20210602211235.377366-1-arei@altlinux.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=209.85.167.48; envelope-from=coffe92@gmail.com;
- helo=mail-lf1-f48.google.com
+Received-SPF: pass client-ip=209.85.167.51; envelope-from=coffe92@gmail.com;
+ helo=mail-lf1-f51.google.com
 X-Spam_score_int: -11
 X-Spam_score: -1.2
 X-Spam_bar: -
@@ -69,84 +69,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jun 2021 21:13:21 -0000
+X-List-Received-Date: Wed, 02 Jun 2021 21:13:23 -0000
 
-From: Ard Biesheuvel <ard.biesheuvel@arm.com>
+From: Atish Patra <atish.patra@wdc.com>
 
-Now that we implemented supported for the LoadFile2 protocol for initrd
-loading, there is no longer a need to pass the initrd parameters via
-the device tree. This means there is no longer a reason to update the
-device tree in the first place, and so we can ignore it entirely.
+Update the RISC-V Linux kernel image headers as per the current header.
 
-The only remaining reason to deal with the devicetree is if we are
-using the 'devicetree' command to load one from disk, so tweak the
-logic in grub_fdt_install() to take that into account.
+Reference:
+<Linux kernel source>/Documentation/riscv/boot-image-header.rst
 
-Signed-off-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
+Signed-off-by: Atish Patra <atish.patra@wdc.com>
 ---
- grub-core/loader/arm64/linux.c | 22 +++++++++++-----------
- grub-core/loader/efi/fdt.c     |  7 +++++--
- 2 files changed, 16 insertions(+), 13 deletions(-)
+ include/grub/riscv32/linux.h | 15 ++++++++-------
+ include/grub/riscv64/linux.h | 15 ++++++++-------
+ 2 files changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-index 6b03455d1..65f1275fb 100644
---- a/grub-core/loader/arm64/linux.c
-+++ b/grub-core/loader/arm64/linux.c
-@@ -95,21 +95,21 @@ finalize_params_linux (void)
+diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
+index 512b777c8..de0dbdcd1 100644
+--- a/include/grub/riscv32/linux.h
++++ b/include/grub/riscv32/linux.h
+@@ -19,20 +19,21 @@
+ #ifndef GRUB_RISCV32_LINUX_HEADER
+ #define GRUB_RISCV32_LINUX_HEADER 1
  
-   void *fdt;
+-#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
++#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
  
--  fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
-+  /* Set initrd info */
-+  if (initrd_start && initrd_end > initrd_start)
-+    {
-+      fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
+-/* From linux/Documentation/riscv/booting.txt */
++/* From linux/Documentation/riscv/boot-image-header.rst */
+ struct linux_riscv_kernel_header
+ {
+   grub_uint32_t code0;		/* Executable code */
+   grub_uint32_t code1;		/* Executable code */
+-  grub_uint64_t text_offset;	/* Image load offset */
+-  grub_uint64_t res0;		/* reserved */
+-  grub_uint64_t res1;		/* reserved */
++  grub_uint64_t text_offset;	/* Image load offset, little endian */
++  grub_uint64_t image_size;	/* Effective Image size, little endian */
++  grub_uint64_t flags;		/* kernel flags, little endian */
++  grub_uint32_t version;	/* Version of this header */
++  grub_uint32_t res1;		/* reserved */
+   grub_uint64_t res2;		/* reserved */
+   grub_uint64_t res3;		/* reserved */
+-  grub_uint64_t res4;		/* reserved */
+-  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
++  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
+   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+ };
  
--  if (!fdt)
--    goto failure;
-+      if (!fdt)
-+	goto failure;
+diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
+index 3630c30fb..7c28bc922 100644
+--- a/include/grub/riscv64/linux.h
++++ b/include/grub/riscv64/linux.h
+@@ -19,22 +19,23 @@
+ #ifndef GRUB_RISCV64_LINUX_HEADER
+ #define GRUB_RISCV64_LINUX_HEADER 1
  
--  node = grub_fdt_find_subnode (fdt, 0, "chosen");
--  if (node < 0)
--    node = grub_fdt_add_subnode (fdt, 0, "chosen");
-+      node = grub_fdt_find_subnode (fdt, 0, "chosen");
-+      if (node < 0)
-+	node = grub_fdt_add_subnode (fdt, 0, "chosen");
+-#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
++#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
  
--  if (node < 1)
--    goto failure;
-+      if (node < 1)
-+	goto failure;
+ #define GRUB_EFI_PE_MAGIC	0x5A4D
  
--  /* Set initrd info */
--  if (initrd_start && initrd_end > initrd_start)
--    {
-       grub_dprintf ("linux", "Initrd @ %p-%p\n",
- 		    (void *) initrd_start, (void *) initrd_end);
- 
-diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
-index c86f283d7..771d455c7 100644
---- a/grub-core/loader/efi/fdt.c
-+++ b/grub-core/loader/efi/fdt.c
-@@ -89,13 +89,16 @@ grub_fdt_install (void)
-   grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-   grub_efi_status_t status;
- 
-+  if (!fdt && !loaded_fdt)
-+    return GRUB_ERR_NONE;
-+
-   b = grub_efi_system_table->boot_services;
--  status = b->install_configuration_table (&fdt_guid, fdt);
-+  status = b->install_configuration_table (&fdt_guid, fdt ?: loaded_fdt);
-   if (status != GRUB_EFI_SUCCESS)
-     return grub_error (GRUB_ERR_IO, "failed to install FDT");
- 
-   grub_dprintf ("fdt", "Installed/updated FDT configuration table @ %p\n",
--		fdt);
-+		fdt ?: loaded_fdt);
-   return GRUB_ERR_NONE;
- }
+-/* From linux/Documentation/riscv/booting.txt */
++/* From linux/Documentation/riscv/boot-image-header.rst */
+ struct linux_riscv_kernel_header
+ {
+   grub_uint32_t code0;		/* Executable code */
+   grub_uint32_t code1;		/* Executable code */
+-  grub_uint64_t text_offset;	/* Image load offset */
+-  grub_uint64_t res0;		/* reserved */
+-  grub_uint64_t res1;		/* reserved */
++  grub_uint64_t text_offset;	/* Image load offset, little endian */
++  grub_uint64_t image_size;	/* Effective Image size, little endian */
++  grub_uint64_t flags;		/* kernel flags, little endian */
++  grub_uint32_t version;	/* Version of this header */
++  grub_uint32_t res1;		/* reserved */
+   grub_uint64_t res2;		/* reserved */
+   grub_uint64_t res3;		/* reserved */
+-  grub_uint64_t res4;		/* reserved */
+-  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
++  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
+   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+ };
  
 -- 
 2.29.3
