@@ -1,43 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lo7NS-0005nI-P6
-	for mharc-grub-devel@gnu.org; Tue, 01 Jun 2021 12:36:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42398)
+	id 1loYAo-0005Tx-Ch
+	for mharc-grub-devel@gnu.org; Wed, 02 Jun 2021 17:13:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55172)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lo7NQ-0005mx-TZ
- for grub-devel@gnu.org; Tue, 01 Jun 2021 12:36:24 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:32891)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1lo7NO-0008W4-Sg
- for grub-devel@gnu.org; Tue, 01 Jun 2021 12:36:24 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44410 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1805001AbhFAQgT (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 1 Jun 2021 18:36:19 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 1 Jun 2021 18:36:16 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: grub-devel@gnu.org
-Cc: javierm@redhat.com, xnox@ubuntu.com
-Subject: Re: GRUB 2.06 release is nearing
-Message-ID: <20210601163616.tvqqnmhfmhnhsdve@tomti.i.net-space.pl>
-References: <20210510150242.zxw7kdndgmuc43om@tomti.i.net-space.pl>
- <20210525160946.nhczgj3t263yla6g@tomti.i.net-space.pl>
- <20210528150300.nu7mkmjkpfw4egsd@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1loYAm-0005Tm-Bb
+ for grub-devel@gnu.org; Wed, 02 Jun 2021 17:13:08 -0400
+Received: from mail-lj1-f173.google.com ([209.85.208.173]:37619)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1loYAk-0003w8-HO
+ for grub-devel@gnu.org; Wed, 02 Jun 2021 17:13:08 -0400
+Received: by mail-lj1-f173.google.com with SMTP id e2so4405344ljk.4
+ for <grub-devel@gnu.org>; Wed, 02 Jun 2021 14:13:05 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=72wPLU6raBJXafeJeQrDysKkqiai0gt/vrAEgNLz84Y=;
+ b=H2DsPQ6ZYkQRABxavZQ+3CElabpMGp/nnZTxmZnlDTg8SW65U2Amw64iNKATmSXLzv
+ JTWpMT4DM6SZ2aqZxWQ4KPMXIGbv/NfCaDzoW0Bg2D/RELKYB5y+z9eHqIJAOtoy22F3
+ 75Dyhh2AkxpPWTCvLHKVbBn4LLJ4aFKIDJi828CIdArfzBNWdArdpQE3d+kzwXT9fDxa
+ vbwb0npbGrlh0FpjGF4oN2r8oC78nebbZw3CfWcbZnJhKyOXXGRUb9+tn+eOhSS4baCG
+ T1HNZ4bue8iwnhQyjEfPWA0EBZPCmXDov0XauLUzyYiDPFH1q4IZIQU9DclcUB9KyoVj
+ E6ew==
+X-Gm-Message-State: AOAM531US3GEqcsT0399sHPS4IW8hy31kXzViYDhM2sK5aLNqtSpbmaF
+ stoHEhZispGYzybEuqcf44aczzyVo++QMJYQ
+X-Google-Smtp-Source: ABdhPJwL1WbOzvN94bakDHa05vC+LkTJTc2YQCFYuo/PzTZupXw5sPPCIN/yaW/LPzNf9Aws98lCMw==
+X-Received: by 2002:a2e:2f09:: with SMTP id v9mr25969456ljv.152.1622668383547; 
+ Wed, 02 Jun 2021 14:13:03 -0700 (PDT)
+Received: from localhost.localdomain ([2a00:1370:811f:4a8d:2d8:61ff:fed1:d10a])
+ by smtp.gmail.com with ESMTPSA id p3sm101361lfa.116.2021.06.02.14.13.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Jun 2021 14:13:03 -0700 (PDT)
+From: Nikita Ermakov <arei@altlinux.org>
+To: GRUB development mailing list <grub-devel@gnu.org>
+Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
+ Daniel Kiper <dkiper@net-space.pl>,
+ Heinrich Schuchardt <xypron.glpk@gmx.de>,
+ Leif Lindholm <leif.lindholm@linaro.org>,
+ Nikita Ermakov <arei@altlinux.org>
+Subject: [PATCH v2 0/7] Add LoadFile2 and riscv Linux loader
+Date: Thu,  3 Jun 2021 00:12:28 +0300
+Message-Id: <20210602211235.377366-1-arei@altlinux.org>
+X-Mailer: git-send-email 2.29.3
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210528150300.nu7mkmjkpfw4egsd@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=209.85.208.173; envelope-from=coffe92@gmail.com;
+ helo=mail-lj1-f173.google.com
+X-Spam_score_int: -11
+X-Spam_score: -1.2
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.2 / 5.0 requ) BAYES_00=-1.9, FREEMAIL_ENVFROM_END_DIGIT=0.25,
+ FREEMAIL_FORGED_FROMDOMAIN=0.248, FREEMAIL_FROM=0.001,
+ HEADER_FROM_DIFFERENT_DOMAINS=0.249, RCVD_IN_DNSWL_NONE=-0.0001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -50,47 +66,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jun 2021 16:36:25 -0000
+X-List-Received-Date: Wed, 02 Jun 2021 21:13:08 -0000
 
-On Fri, May 28, 2021 at 05:03:00PM +0200, Daniel Kiper wrote:
-> On Tue, May 25, 2021 at 06:09:46PM +0200, Daniel Kiper wrote:
-> > Hey,
-> >
-> > On Mon, May 10, 2021 at 05:02:42PM +0200, Daniel Kiper wrote:
-> > > Hi all,
-> > >
-> > > The GRUB 2.06 release is nearing. I have just pushed all the fixes
-> > > targeted to the release. I am waiting for final versions of XFS and
-> > > grub-install fixes. If you think we are still missing important fixes,
-> >
-> > Both fixes got my RB and are ready for merging...
->
-> I have discovered two issues during merging the patches. Waiting for fixes...
->
-> > > beside mentioned above, please drop me a line immediately...
-> >
-> > This is final call! I am waiting for the patches until Thursday,
-> > 27th of May 23:59:59 UTC. Everything sent after that date will not be
-> > considered as release material...
->
-> No more patches will be accepted at this point except XFS, grub-install
-> and other critical fixes.
+Hello,
 
-All fixes and cleanups queued for 2.06 release have been pushed. Please test...
+This is the second version of the patch series. The patch series is almost the
+same as the previous one except that the Heinrich's suggestions were
+implemented.
 
-I have posted patches adding MAINTAINERS and SECURITY files to the 2.06
-release [1]. We are looking for your comments...
+This series contains patches to add support for LoadFile2 protocol to load
+initrd on EFI systems. Also it contains patches to load Linux kernel with EFI
+stub on riscv platforms and unites arm and riscv codes together into common
+loader code for EFI systems.
 
-At this point only critical fixes are accepted. If we do not receive any
-reports about grave bugs by the end of this week we are going to cut the
-GRUB 2.06 release after the weekend...
+Ard Biesheuvel (3):
+  efi: add definition of LoadFile2 protocol
+  efi: implemented LoadFile2 initrd loading protocol for Linux
+  linux: ignore FDT unless we need to modify it
 
-> > All the patches which got my RB will be merged on Friday or Monday.
-> > Then week later or so the GRUB 2.06 will be released.
->
-> I still hope we will be able to release GRUB 2.06 in second week of June...
+Atish Patra (3):
+  loader: Move arm64 linux loader to common code
+  RISC-V: Update image header
+  RISC-V: Use common linux loader
 
-Daniel
+Nikita Ermakov (1):
+  loader: drop argv[] argument in grub_initrd_load()
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2021-06/msg00003.html
+ grub-core/Makefile.core.def               |   8 +-
+ grub-core/commands/efi/lsefi.c            |   1 +
+ grub-core/loader/arm/linux.c              |   2 +-
+ grub-core/loader/efi/fdt.c                |   7 +-
+ grub-core/loader/{arm64 => efi}/linux.c   | 143 +++++++++++++++++++---
+ grub-core/loader/i386/linux.c             |   2 +-
+ grub-core/loader/i386/pc/linux.c          |   2 +-
+ grub-core/loader/i386/xen.c               |   3 +-
+ grub-core/loader/ia64/efi/linux.c         |   2 +-
+ grub-core/loader/linux.c                  |   4 +-
+ grub-core/loader/mips/linux.c             |   2 +-
+ grub-core/loader/powerpc/ieee1275/linux.c |   2 +-
+ grub-core/loader/riscv/linux.c            |  59 ---------
+ grub-core/loader/sparc64/ieee1275/linux.c |   2 +-
+ include/grub/arm/linux.h                  |   2 +-
+ include/grub/arm64/linux.h                |   2 +-
+ include/grub/efi/api.h                    |  15 +++
+ include/grub/linux.h                      |   2 +-
+ include/grub/riscv32/linux.h              |  16 +--
+ include/grub/riscv64/linux.h              |  16 +--
+ 20 files changed, 185 insertions(+), 107 deletions(-)
+ rename grub-core/loader/{arm64 => efi}/linux.c (72%)
+ delete mode 100644 grub-core/loader/riscv/linux.c
+
+-- 
+2.29.3
+
 
