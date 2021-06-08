@@ -1,51 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lqffG-0000kC-85
-	for mharc-grub-devel@gnu.org; Tue, 08 Jun 2021 13:37:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48258)
+	id 1lqfwB-0001ky-Bh
+	for mharc-grub-devel@gnu.org; Tue, 08 Jun 2021 13:54:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52042)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lqffE-0000gh-31
- for grub-devel@gnu.org; Tue, 08 Jun 2021 13:37:20 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:42363)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lqffC-0007Sz-7Y
- for grub-devel@gnu.org; Tue, 08 Jun 2021 13:37:19 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1lqfer-003H6H-76; Tue, 08 Jun 2021 19:36:57 +0200
-Received: from p5b13a0fe.dip0.t-ipconnect.de ([91.19.160.254]
- helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1lqfer-0012j9-0L; Tue, 08 Jun 2021 19:36:57 +0200
+ (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1lqfwA-0001kq-AT
+ for grub-devel@gnu.org; Tue, 08 Jun 2021 13:54:50 -0400
+Received: from darkstar.slint.fr ([172.105.89.79]:38592)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <didier@slint.fr>) id 1lqfw8-0005gI-FX
+ for grub-devel@gnu.org; Tue, 08 Jun 2021 13:54:49 -0400
+Received: from ici.slint.fr (men75-h08-176-172-247-100.dsl.sta.abo.bbox.fr
+ [176.172.247.100])
+ by darkstar.slint.fr (Postfix) with ESMTPSA id E3DC7A4215
+ for <grub-devel@gnu.org>; Tue,  8 Jun 2021 18:54:23 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
+ t=1623171263; bh=gtc/f+fVt7XAUAWbmXE+x/lsbtQWNu1FPq3m9j7Z77s=;
+ h=Subject:To:References:From:Date:In-Reply-To:From;
+ b=krKVbXGOwT9Fh9G3zw09tcnZ+vpSv5SzIK3vpZlzLv0MCzABT6ozdUzqdCdaJAHwT
+ 6rA1ilPQGQswfMpXygwn5mNJMFW3yXBuGx6BZ7s2yYj7cxd0ItKGCp9rDiAfrCs3Ny
+ bp37F3uyXik/X7FbqRB0z1UVbn5Z3j08kwepBhSfgTrgFBS874dUwHm9muc052XGji
+ ZoUdYZxCyeLt9vBBj1gAKIBE112RjvjVBD5AyRMzxmc/Uq6wCBNlUOuc4+7CLrdwGf
+ JFnEa7SIDTm+/QMFLpjIGA1EqestmyZY4pE3FlX4SiJSMXLvpdWQJdkxsNYfkhcLQQ
+ o4NYBt+VIU8kw==
 Subject: Re: GRUB 2.06 released
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Cc: alexander.burmashev@oracle.com, phcoder@gmail.com
+To: grub-devel@gnu.org
 References: <20210608173415.wfzcvysid5rnkdnw@tomti.i.net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <ad1ec7b5-82ac-67b9-d6e0-851f1b12b9d8@physik.fu-berlin.de>
-Date: Tue, 8 Jun 2021 19:36:56 +0200
+ <ad1ec7b5-82ac-67b9-d6e0-851f1b12b9d8@physik.fu-berlin.de>
+From: Didier Spaier <didier@slint.fr>
+Message-ID: <2d3595cf-aa20-52b8-8a4e-c5aff552b002@slint.fr>
+Date: Tue, 8 Jun 2021 19:54:40 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.10.2
+ Thunderbird/78.11.0
 MIME-Version: 1.0
-In-Reply-To: <20210608173415.wfzcvysid5rnkdnw@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
+In-Reply-To: <ad1ec7b5-82ac-67b9-d6e0-851f1b12b9d8@physik.fu-berlin.de>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 91.19.160.254
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=172.105.89.79; envelope-from=didier@slint.fr;
+ helo=darkstar.slint.fr
+X-Spam_score_int: -16
+X-Spam_score: -1.7
+X-Spam_bar: -
+X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, NICE_REPLY_A=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -58,26 +56,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jun 2021 17:37:20 -0000
+X-List-Received-Date: Tue, 08 Jun 2021 17:54:50 -0000
 
-Hi Daniel!
+Le 08/06/2021 à 19:36, John Paul Adrian Glaubitz a écrit :
+> Hi Daniel!
+> 
+> On 6/8/21 7:34 PM, Daniel Kiper wrote:
+>> GRUB maintainers are proud to announce GRUB 2.06 that has been just released.
+>> You can find list of new features and major fixes since release 2.04 in the
+>> NEWS file.
+> 
+> Congratulations. I'm glad the new release is finally out.
+> 
+>> We would like to thank all the people who have contributed to the project.
+> 
+> I concur. Thanks a lot to everyone helping to make this happen!
+> 
+> Adrian
 
-On 6/8/21 7:34 PM, Daniel Kiper wrote:
-> GRUB maintainers are proud to announce GRUB 2.06 that has been just released.
-> You can find list of new features and major fixes since release 2.04 in the
-> NEWS file.
+Congratulations and thanks from me too!
 
-Congratulations. I'm glad the new release is finally out.
-
-> We would like to thank all the people who have contributed to the project.
-
-I concur. Thanks a lot to everyone helping to make this happen!
-
-Adrian
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Cheers,
+Didier
 
