@@ -1,83 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lrmxJ-0006PI-TA
-	for mharc-grub-devel@gnu.org; Fri, 11 Jun 2021 15:36:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59196)
+	id 1ls47P-0006cI-Gl
+	for mharc-grub-devel@gnu.org; Sat, 12 Jun 2021 09:56:11 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42500)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lrmxI-0006Ou-6J
- for grub-devel@gnu.org; Fri, 11 Jun 2021 15:36:36 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:55810)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1lrmx6-0007i8-9w
- for grub-devel@gnu.org; Fri, 11 Jun 2021 15:36:35 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1623440182;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=kBrUiAMs/7OYFnIAO/szLKyg3L8I4k5t6iaiza/oH1U=;
- b=bAzD2PHocP6H4os4g9Gl7Qlf+Sl3zDg6I99USJQpXRRE2XFpnnrQTehN6fAHb8/FCKr36r
- rkTH5GcjiTXGssBSRbJkA3QOH2ntfsjjg8K7TLMv2syWKmI8TmBB/yCvLBIyypBzKjOHej
- F1BubnyQBthBnIvQ5Ou8JlJnrzBzICY=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-187-am-1cQpgPb6ANGKz4SIhJw-1; Fri, 11 Jun 2021 15:36:20 -0400
-X-MC-Unique: am-1cQpgPb6ANGKz4SIhJw-1
-Received: by mail-wm1-f72.google.com with SMTP id
- a25-20020a7bc1d90000b029019dd2ac7025so4645310wmj.1
- for <grub-devel@gnu.org>; Fri, 11 Jun 2021 12:36:20 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=kBrUiAMs/7OYFnIAO/szLKyg3L8I4k5t6iaiza/oH1U=;
- b=CjDeb6zFzVlSD3gHLOFHF97lkw5vAeXZMJdspAcGTukjvSWcqhvYXCAjE5jHWErwxC
- 4KyI0qo/O8q98qiCgPvFsgWxJeJYmUfokaleqXVXutVWpPcW7MsVrICwh7uYhSZca5Ss
- tWJcEZgU7Ob9QKwZKBA3Eed32V181/dOjYPfKUdGgmyCPwvWvAD/3P0QC6EGyF5yeNyG
- 3MNfpW6w3kheBSltj69mTFqHzjEr7VwcONka50DDhvnhUZaZP0S79lQE+bgjwN20hJmn
- fxJfAywM5Zo2M+k89ubuCk2N3a2JdxEQ+rkacieGoz9um3iVXQIxVNBXH4+HnBXeIF4J
- mKbQ==
-X-Gm-Message-State: AOAM532OOFEMkvXgv2bfId2smFU5so7rcYh8oWM5qFzQ4X0nsYbC31sW
- JcJ0KWwhix4ceKhAKbW7ppcwtw5AWWYNVXv8XzKdPFhCNl1mMVMbmwej0rbZAFdyG3idw4nkW+x
- 6Dm4DtZavhAfBXeB6bshdypwTE5CNrj26eUcdY4kK8hb+8utKFyPjjpa/THs8HA==
-X-Received: by 2002:a05:6000:18f:: with SMTP id
- p15mr5745621wrx.102.1623440179540; 
- Fri, 11 Jun 2021 12:36:19 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJxbNuYtcLC0Iwsw/pJizu4HLATWGLMifbleRjOsng90KFQXyI0lk9T10/b4oM5ZaaX+vlpxjA==
-X-Received: by 2002:a05:6000:18f:: with SMTP id
- p15mr5745604wrx.102.1623440179358; 
- Fri, 11 Jun 2021 12:36:19 -0700 (PDT)
-Received: from minerva.home ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id q3sm8074727wrz.71.2021.06.11.12.36.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Jun 2021 12:36:18 -0700 (PDT)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Javier Martinez Canillas <javierm@redhat.com>,
- Eric Sandeen <esandeen@redhat.com>, Lukas Czerner <lczerner@redhat.com>,
- Colin Walters <walters@redhat.com>, Dusty Mabe <dustymabe@redhat.com>,
- Jonathan Lebon <jlebon@redhat.com>, Peter Jones <pjones@redhat.com>
-Subject: [PATCH] fs/ext2: Ignore checksum seed incompat feature support
-Date: Fri, 11 Jun 2021 21:36:16 +0200
-Message-Id: <20210611193616.2596290-1-javierm@redhat.com>
-X-Mailer: git-send-email 2.31.1
+ (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1ls47N-0006c4-6J
+ for grub-devel@gnu.org; Sat, 12 Jun 2021 09:56:09 -0400
+Received: from ionic.de ([145.239.234.145]:41625 helo=mail.ionic.de)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <ionic@ionic.de>) id 1ls47H-0007uV-Hl
+ for grub-devel@gnu.org; Sat, 12 Jun 2021 09:56:08 -0400
+Authentication-Results: root24.eu; spf=softfail (domain owner 
+ discourages use of this host) smtp.mailfrom=ionic.de 
+ (client-ip=217.92.117.31; helo=home.ionic.de; 
+ envelope-from=ionic@ionic.de; receiver=<UNKNOWN>)
+Received: from [192.168.0.46] (home.ionic.de [217.92.117.31])
+ by mail.ionic.de (Postfix) with ESMTPSA id 0348C1487181;
+ Sat, 12 Jun 2021 13:55:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ionic.de; s=default;
+ t=1623506158; bh=0Ws/9l2NBz6QMkgbjtLQ/4Xtdm7FatyfoK0j4Sxdp/A=;
+ h=To:References:From:Subject:Date:In-Reply-To:From;
+ b=ReXhM5RsBDS7uG4eSSDdnkDx4J+qNwUp5ZCXC/Fqj/INTolvZdPOx/Y5aTl3el+n+
+ Tq7IBgJ+Xiwpk55UpF69q9lS2kxKEIcKpc003H5wi0ownO1G7Ko4i9GuSbcvFFIWEd
+ 4pZncIGVD8RCi5scr4oxNnD4s1j3izZnMHiOFw9Y=
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Javier Martinez Canillas <javierm@redhat.com>
+References: <20210611193616.2596290-1-javierm@redhat.com>
+From: Mihai Moldovan <ionic@ionic.de>
+Subject: Re: [PATCH] fs/ext2: Ignore checksum seed incompat feature support
+Message-ID: <5025fe63-d7db-210e-f66e-8e0982c22301@ionic.de>
+Date: Sat, 12 Jun 2021 15:55:57 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.7.1
 MIME-Version: 1.0
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -29
-X-Spam_score: -3.0
-X-Spam_bar: ---
-X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.199,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+In-Reply-To: <20210611193616.2596290-1-javierm@redhat.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="lgVeUANH58zx45upBu8JNO9lhvMPD7ME0"
+Received-SPF: pass client-ip=145.239.234.145; envelope-from=ionic@ionic.de;
+ helo=mail.ionic.de
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -90,59 +56,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Jun 2021 19:36:36 -0000
+X-List-Received-Date: Sat, 12 Jun 2021 13:56:09 -0000
 
-This incompat feature is used to denote that the filesystem stored its
-metadata checksum seed in the superblock. This is used to allow tune2fs
-to change the UUID on a mounted metadata_csum filesystem without having
-to rewrite all the disk metadata.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--lgVeUANH58zx45upBu8JNO9lhvMPD7ME0
+Content-Type: multipart/mixed; boundary="7uEEoF7vXFVIaESobx2NLpKfk5R4aB3Dk";
+ protected-headers="v1"
+From: Mihai Moldovan <ionic@ionic.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <5025fe63-d7db-210e-f66e-8e0982c22301@ionic.de>
+Subject: Re: [PATCH] fs/ext2: Ignore checksum seed incompat feature support
+References: <20210611193616.2596290-1-javierm@redhat.com>
+In-Reply-To: <20210611193616.2596290-1-javierm@redhat.com>
 
-But GRUB doesn't use the metadata checksum in anyway, so can just ignore
-this feature if is enabled. This is consistent with GRUB filesystem code
-in general which just does a best effort to access the filesystem's data.
+--7uEEoF7vXFVIaESobx2NLpKfk5R4aB3Dk
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
 
-It may be removed from the ignored list in the future if supports to do
-metadata checksumming verification is added to the read-only FS driver.
+* On 6/11/21 9:36 PM, Javier Martinez Canillas wrote:
+> This incompat feature is used to denote that the filesystem stored its
+> metadata checksum seed in the superblock. This is used to allow tune2fs=
 
-Suggested-by: Eric Sandeen <esandeen@redhat.com>
-Suggested-by: Lukas Czerner <lczerner@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
----
+> to change the UUID on a mounted metadata_csum filesystem without having=
 
- grub-core/fs/ext2.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> to rewrite all the disk metadata.
+>=20
+> But GRUB doesn't use the metadata checksum in anyway, so can just ignor=
+e
+                                                 any way
+> this feature if is enabled. This is consistent with GRUB filesystem cod=
+e
+                if it is
+> in general which just does a best effort to access the filesystem's dat=
+a.
+>=20
+> It may be removed from the ignored list in the future if supports to do=
 
-diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c
-index 848bf939dba..238b2d76e38 100644
---- a/grub-core/fs/ext2.c
-+++ b/grub-core/fs/ext2.c
-@@ -103,6 +103,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
- #define EXT4_FEATURE_INCOMPAT_64BIT		0x0080
- #define EXT4_FEATURE_INCOMPAT_MMP		0x0100
- #define EXT4_FEATURE_INCOMPAT_FLEX_BG		0x0200
-+#define EXT4_FEATURE_INCOMPAT_CSUM_SEED		0x2000
- #define EXT4_FEATURE_INCOMPAT_ENCRYPT          0x10000
- 
- /* The set of back-incompatible features this driver DOES support. Add (OR)
-@@ -123,9 +124,16 @@ GRUB_MOD_LICENSE ("GPLv3+");
-  * mmp:            Not really back-incompatible - was added as such to
-  *                 avoid multiple read-write mounts. Safe to ignore for this
-  *                 RO driver.
-+ * checksum seed:  Not really back-incompatible - was added to allow tools
-+ *                 such as tune2fs to change the UUID on a mounted metadata
-+ *                 checksummed filesystem. Safe to ignore for now since the
-+ *                 driver doesn't support checksum verification. But it must
-+ *                 be removed from this list if that support is added later.
-+ *
-  */
- #define EXT2_DRIVER_IGNORED_INCOMPAT ( EXT3_FEATURE_INCOMPAT_RECOVER \
--				     | EXT4_FEATURE_INCOMPAT_MMP)
-+				     | EXT4_FEATURE_INCOMPAT_MMP \
-+				     | EXT4_FEATURE_INCOMPAT_CSUM_SEED)
- 
- 
- #define EXT3_JOURNAL_MAGIC_NUMBER	0xc03b3998U
--- 
-2.31.1
+> metadata checksumming verification is added to the read-only FS driver.=
 
+                                                            support
+or better yet:
+                                                            support for
+  metadata checksum verification
+
+
+
+Mihai
+
+
+--7uEEoF7vXFVIaESobx2NLpKfk5R4aB3Dk--
+
+--lgVeUANH58zx45upBu8JNO9lhvMPD7ME0
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature"
+
+-----BEGIN PGP SIGNATURE-----
+
+wsF5BAABCAAjFiEEbhHQj3UzgcdE8cg8H9Yu2W4lOocFAmDEvO0FAwAAAAAACgkQH9Yu2W4lOoez
+Tg/+PJICM5iTxQ+F2z38A78hMNUDU+m4BMDb1oDQQ8D4EUyh0MtNNAsAPvrATSLfCG5glK2cK5Zd
+To4qgy5XjCS8P/nnb05jxWgpqp0IHS5Wh/XfcCvN5PVwMyzppT58c+G0b1S2huX78jzDnYW0U/1s
+YXy1d4TW9QQuYvcx9j3nPt7IvX6J0P1FXu62tNXyu//g8rifKyE6k61Lzn/9Ko9lWWrDdTJsDq2q
+8AWa98Uo1awKzdiQmztPBRRulycirDvmh7i2CqNhh73jSyLDh6qunrCSyhSY37mVnDdEndYT5YW9
+9qo4fWBbvhZ6vAutO/zw3IZNoMzZf6nOSr4I0eqdItNaalhdlPLaDVPseFtc//ZA2xd6oSzuDz6K
+I7YlSK4yrvPFYazG6WCK/C+D92qUSYDA2aDx9Z0D876Z7lWQU4SZMewExfP7+seYWfB3j15A+580
+Mw+twk6lHCpM/uBobZSPLuL/yuoxadXOyoomORA/iZahPD/kHme8BlxotxHwCmU5nmciVmWQBOLR
+I2306OlBZTNwIfDmClYlFDh4zgCXvL+D4ifBdxrTRxwyUOR3jLK4kVE0uuRu9urSwq8/ulicro2u
+OOvO7+HusrBrbxOHeFObt1OFQ9YTVZ+gEf/HqbD/3/5iBy3WHrwbtiWcmqYGJz8/0UVls4a7bx55
+agg=
+=N8e4
+-----END PGP SIGNATURE-----
+
+--lgVeUANH58zx45upBu8JNO9lhvMPD7ME0--
 
