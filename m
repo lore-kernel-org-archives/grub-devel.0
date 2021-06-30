@@ -1,59 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lyVnO-0003cm-CL
-	for mharc-grub-devel@gnu.org; Wed, 30 Jun 2021 04:42:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54134)
+	id 1lyVnT-0003oo-Qc
+	for mharc-grub-devel@gnu.org; Wed, 30 Jun 2021 04:42:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54172)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVnK-0003UX-Fb
- for grub-devel@gnu.org; Wed, 30 Jun 2021 04:42:06 -0400
-Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631]:39719)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVnS-0003kh-T1
+ for grub-devel@gnu.org; Wed, 30 Jun 2021 04:42:14 -0400
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033]:39463)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVnG-0004Wi-S0
- for grub-devel@gnu.org; Wed, 30 Jun 2021 04:42:06 -0400
-Received: by mail-pl1-x631.google.com with SMTP id d1so1050550plg.6
- for <grub-devel@gnu.org>; Wed, 30 Jun 2021 01:42:01 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVnP-0004cG-Fp
+ for grub-devel@gnu.org; Wed, 30 Jun 2021 04:42:14 -0400
+Received: by mail-pj1-x1033.google.com with SMTP id
+ in17-20020a17090b4391b0290170ba0ec7fcso3471183pjb.4
+ for <grub-devel@gnu.org>; Wed, 30 Jun 2021 01:42:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=2+n9LUC6OxK43C3HJzXlFCyFfwMt06cA3KYp4lp+FXE=;
- b=Z0Dd8gxzt06Yk7ZrT/wnpW56aV+nE3p/ubUB24SkuaZ6Rz2b2XGdoaUqy2suYItEPi
- B2ro9RE7v6dROaiWg8GdhFQjmt3C4d/qDp+0D8UVQxJYxxhM0J9XDwpFt/wjsrxNp67T
- tQjwTHDkc2CTvO2IPp/g5NKgzFYhtk1EXL+98=
+ bh=eZQIu07BnQCY1mIN6Ru9OUCcyPtSVB2LnYN0nX9s7kM=;
+ b=AmV/fPRMI30ZynnlZU1s3AZ+59/iEbaaC1DyIaEUX0CYK+rvw2op9ZGwfRBcSfR5H0
+ 1n5W7/g2LzcECuGOKSbDOh/FJOJLUtsZbAP7FXIC757xZF9PRhZXUVUJvrvfvOemg/1/
+ RIyzhcOSvbfCrZ0SIBclKR1gOyT0aIk6tXbXk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=2+n9LUC6OxK43C3HJzXlFCyFfwMt06cA3KYp4lp+FXE=;
- b=pXRxosGeOujplyyFE32uUyygURfrv7lruqSFa1GpS1r+ZWYyIHd2ph6WL0OB9Fgp/0
- MxSMiwYfcARqOrgqPejtw5BC+sOSAPacHgxBYLD9toxlitLA+kZeTWdXQCBDkmzTs+/h
- 0C7tCa5sEdEVgw4xVSdCCaRDMcMEO2u03FjhechZ1DBMt9jLO9bUBd5VeRAIGwGa2kiL
- cnwhKRGUNegyApZ2UekELeb6ZbSOhIUO7FI8gDyKz2Ja475lzcDOTJf63Ou+MdG5F2li
- OlYV4OY35HkjlEVVrN43RbOpAw65xLu71RKesG26LcVYu0WQYhMvLHbVLiRAFJRcb3vo
- Csow==
-X-Gm-Message-State: AOAM5314fFM8IMId42M1lFuqqJ5903vOD1DhZTD45LWYh8VMs1QaM3PO
- aKkFFWXEvR8mZVcNVXE0eeh3O1D5H0Vf3A==
-X-Google-Smtp-Source: ABdhPJzSMiuI1BP4pJT4sSmoVxvpqk2BPu0JIvZAppKQ1e5FVQZHHOQKKDYr6rdi8Pf2U5QAS8XQDA==
-X-Received: by 2002:a17:90b:4f44:: with SMTP id
- pj4mr21895992pjb.100.1625042520422; 
- Wed, 30 Jun 2021 01:42:00 -0700 (PDT)
+ bh=eZQIu07BnQCY1mIN6Ru9OUCcyPtSVB2LnYN0nX9s7kM=;
+ b=NaJdFapOVBlqIpJviH6CCfdqo1yKYtiLCzJaVmMp0Hi29XzBk7REb5RbfyfDzf8WWM
+ tj//0uqWSyNyRqL8jBeqTcB/YXs0PSDyCU6dICTYa980ORLuXBTdFUMY6OMmKwmINPl0
+ U5gldrhUmsZjVjH05WUBcaktvd3bBXfJZPpyWJLr0+q1MIbW5O6URMjjkJTLZPp377hy
+ bFuGS/eTQPFjGUSp5rcJG/sfwo6StarM39rzhyE6tOwZiN42luUmhpjniNUIDHkShZWH
+ nVM1S87wGv0r2A6Lmls0I5oybDULVH54rvNQlAorJp9kLVl6SFncmI5jWpzPLDJaLeNJ
+ mPfQ==
+X-Gm-Message-State: AOAM533UfPzDd0HvBlYoscdFnc5ZXpu2IHWbwc6bsr0L5iqrVRZ6Sipp
+ q3k0P2aaNKxqCLjzjXBYM1I4V9fE2uePtA==
+X-Google-Smtp-Source: ABdhPJzUiY0bWwtyoIRBTFALDIvefzIdy9QCVbQH7NVauycHPpjQquYPr5aQb/WVElRQlNbaZu8n0A==
+X-Received: by 2002:a17:90a:d509:: with SMTP id
+ t9mr1615165pju.180.1625042529946; 
+ Wed, 30 Jun 2021 01:42:09 -0700 (PDT)
 Received: from localhost ([203.206.29.204])
- by smtp.gmail.com with ESMTPSA id 133sm19189114pfx.39.2021.06.30.01.41.59
+ by smtp.gmail.com with ESMTPSA id s1sm21644631pgg.49.2021.06.30.01.42.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Jun 2021 01:42:00 -0700 (PDT)
+ Wed, 30 Jun 2021 01:42:09 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
  Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 17/22] appended signatures: import GNUTLS's ASN.1
- description files
-Date: Wed, 30 Jun 2021 18:40:26 +1000
-Message-Id: <20210630084031.2663622-18-dja@axtens.net>
+Subject: [PATCH v2 19/22] appended signatures: support verifying appended
+ signatures
+Date: Wed, 30 Jun 2021 18:40:28 +1000
+Message-Id: <20210630084031.2663622-20-dja@axtens.net>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20210630084031.2663622-1-dja@axtens.net>
 References: <20210630084031.2663622-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
- envelope-from=dja@axtens.net; helo=mail-pl1-x631.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1033;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1033.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -73,642 +74,763 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jun 2021 08:42:06 -0000
+X-List-Received-Date: Wed, 30 Jun 2021 08:42:15 -0000
 
-In order to parse PKCS#7 messages and X.509 certificates with libtasn1,
-we need some information about how they are encoded.
+Building on the parsers and the ability to embed x509 certificates, as
+well as the existing gcrypt functionality, add a module for verifying
+appended signatures.
 
-We get these from GNUTLS, which has the benefit that they support the
-features we need and are well tested.
+This includes a verifier that requires that Linux kernels and grub modules
+have appended signatures, and commands to manage the list of trusted
+certificates for verification.
 
-The GNUTLS license is LGPLv2.1+, which is GPLv3 compatible, allowing
-us to import it without issue.
+Verification must be enabled by setting check_appended_signatures. If
+GRUB is locked down when the module is loaded, verification will be
+enabled and locked automatically.
+
+As with the PGP verifier, it is not a complete secure-boot solution:
+other mechanisms, such as a password or lockdown, must be used to ensure
+that a user cannot drop to the grub shell and disable verification.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
----
- .../commands/appendedsig/gnutls_asn1_tab.c    | 121 +++++
- .../commands/appendedsig/pkix_asn1_tab.c      | 484 ++++++++++++++++++
- 2 files changed, 605 insertions(+)
- create mode 100644 grub-core/commands/appendedsig/gnutls_asn1_tab.c
- create mode 100644 grub-core/commands/appendedsig/pkix_asn1_tab.c
 
-diff --git a/grub-core/commands/appendedsig/gnutls_asn1_tab.c b/grub-core/commands/appendedsig/gnutls_asn1_tab.c
-new file mode 100644
-index 000000000000..ddd1314e63b6
---- /dev/null
-+++ b/grub-core/commands/appendedsig/gnutls_asn1_tab.c
-@@ -0,0 +1,121 @@
-+#include <grub/mm.h>
-+#include <grub/libtasn1.h>
+---
+
+v2 changes:
+
+ - Improve x509 parser function name
+ - Constify data parameters in function signatures
+ - Support multiple signers
+ - Use an enum rather than 0, 1 and 2 for various signature
+    enforcement states.
+ - Spin out a file reading function that was duplicated.
+ - Fix some code style and clarity issues.
+
+Thanks to Nayna Jain and Stefan Berger for their reviews.
+
+Revert "fixups so that you can build pkcs7 without posixly"
+
+This reverts commit 676a19fa8a7f9cca7a58ce2180110f609185b2bd.
+---
+ grub-core/Makefile.core.def                  |  14 +
+ grub-core/commands/appendedsig/appendedsig.c | 669 +++++++++++++++++++
+ include/grub/file.h                          |   2 +
+ 3 files changed, 685 insertions(+)
+ create mode 100644 grub-core/commands/appendedsig/appendedsig.c
+
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index d63f216111ca..beeedd8ca356 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -946,6 +946,20 @@ module = {
+   cppflags = '-I$(srcdir)/lib/posix_wrap';
+ };
+ 
++module = {
++  name = appendedsig;
++  common = commands/appendedsig/appendedsig.c;
++  common = commands/appendedsig/x509.c;
++  common = commands/appendedsig/pkcs7.c;
++  common = commands/appendedsig/asn1util.c;
++  common = commands/appendedsig/gnutls_asn1_tab.c;
++  common = commands/appendedsig/pkix_asn1_tab.c;
 +
-+const asn1_static_node gnutls_asn1_tab[] = {
-+  { "GNUTLS", 536872976, NULL },
-+  { NULL, 1073741836, NULL },
-+  { "RSAPublicKey", 1610612741, NULL },
-+  { "modulus", 1073741827, NULL },
-+  { "publicExponent", 3, NULL },
-+  { "RSAPrivateKey", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "modulus", 1073741827, NULL },
-+  { "publicExponent", 1073741827, NULL },
-+  { "privateExponent", 1073741827, NULL },
-+  { "prime1", 1073741827, NULL },
-+  { "prime2", 1073741827, NULL },
-+  { "exponent1", 1073741827, NULL },
-+  { "exponent2", 1073741827, NULL },
-+  { "coefficient", 1073741827, NULL },
-+  { "otherPrimeInfos", 16386, "OtherPrimeInfos"},
-+  { "ProvableSeed", 1610612741, NULL },
-+  { "algorithm", 1073741836, NULL },
-+  { "seed", 7, NULL },
-+  { "OtherPrimeInfos", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "OtherPrimeInfo"},
-+  { "OtherPrimeInfo", 1610612741, NULL },
-+  { "prime", 1073741827, NULL },
-+  { "exponent", 1073741827, NULL },
-+  { "coefficient", 3, NULL },
-+  { "AlgorithmIdentifier", 1610612741, NULL },
-+  { "algorithm", 1073741836, NULL },
-+  { "parameters", 541081613, NULL },
-+  { "algorithm", 1, NULL },
-+  { "DigestInfo", 1610612741, NULL },
-+  { "digestAlgorithm", 1073741826, "DigestAlgorithmIdentifier"},
-+  { "digest", 7, NULL },
-+  { "DigestAlgorithmIdentifier", 1073741826, "AlgorithmIdentifier"},
-+  { "DSAPublicKey", 1073741827, NULL },
-+  { "DSAParameters", 1610612741, NULL },
-+  { "p", 1073741827, NULL },
-+  { "q", 1073741827, NULL },
-+  { "g", 3, NULL },
-+  { "DSASignatureValue", 1610612741, NULL },
-+  { "r", 1073741827, NULL },
-+  { "s", 3, NULL },
-+  { "DSAPrivateKey", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "p", 1073741827, NULL },
-+  { "q", 1073741827, NULL },
-+  { "g", 1073741827, NULL },
-+  { "Y", 1073741827, NULL },
-+  { "priv", 3, NULL },
-+  { "DHParameter", 1610612741, NULL },
-+  { "prime", 1073741827, NULL },
-+  { "base", 1073741827, NULL },
-+  { "privateValueLength", 16387, NULL },
-+  { "ECParameters", 1610612754, NULL },
-+  { "namedCurve", 12, NULL },
-+  { "ECPrivateKey", 1610612741, NULL },
-+  { "Version", 1073741827, NULL },
-+  { "privateKey", 1073741831, NULL },
-+  { "parameters", 1610637314, "ECParameters"},
-+  { NULL, 2056, "0"},
-+  { "publicKey", 536895494, NULL },
-+  { NULL, 2056, "1"},
-+  { "PrincipalName", 1610612741, NULL },
-+  { "name-type", 1610620931, NULL },
-+  { NULL, 2056, "0"},
-+  { "name-string", 536879115, NULL },
-+  { NULL, 1073743880, "1"},
-+  { NULL, 27, NULL },
-+  { "KRB5PrincipalName", 1610612741, NULL },
-+  { "realm", 1610620955, NULL },
-+  { NULL, 2056, "0"},
-+  { "principalName", 536879106, "PrincipalName"},
-+  { NULL, 2056, "1"},
-+  { "RSAPSSParameters", 1610612741, NULL },
-+  { "hashAlgorithm", 1610637314, "AlgorithmIdentifier"},
-+  { NULL, 2056, "0"},
-+  { "maskGenAlgorithm", 1610637314, "AlgorithmIdentifier"},
-+  { NULL, 2056, "1"},
-+  { "saltLength", 1610653699, NULL },
-+  { NULL, 1073741833, "20"},
-+  { NULL, 2056, "2"},
-+  { "trailerField", 536911875, NULL },
-+  { NULL, 1073741833, "1"},
-+  { NULL, 2056, "3"},
-+  { "GOSTParameters", 1610612741, NULL },
-+  { "publicKeyParamSet", 1073741836, NULL },
-+  { "digestParamSet", 16396, NULL },
-+  { "GOSTParametersOld", 1610612741, NULL },
-+  { "publicKeyParamSet", 1073741836, NULL },
-+  { "digestParamSet", 1073741836, NULL },
-+  { "encryptionParamSet", 16396, NULL },
-+  { "GOSTPrivateKey", 1073741831, NULL },
-+  { "GOSTPrivateKeyOld", 1073741827, NULL },
-+  { "IssuerSignTool", 1610612741, NULL },
-+  { "signTool", 1073741858, NULL },
-+  { "cATool", 1073741858, NULL },
-+  { "signToolCert", 1073741858, NULL },
-+  { "cAToolCert", 34, NULL },
-+  { "Gost28147-89-EncryptedKey", 1610612741, NULL },
-+  { "encryptedKey", 1073741831, NULL },
-+  { "maskKey", 1610637319, NULL },
-+  { NULL, 4104, "0"},
-+  { "macKey", 7, NULL },
-+  { "SubjectPublicKeyInfo", 1610612741, NULL },
-+  { "algorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "subjectPublicKey", 6, NULL },
-+  { "GostR3410-TransportParameters", 1610612741, NULL },
-+  { "encryptionParamSet", 1073741836, NULL },
-+  { "ephemeralPublicKey", 1610637314, "SubjectPublicKeyInfo"},
-+  { NULL, 4104, "0"},
-+  { "ukm", 7, NULL },
-+  { "GostR3410-KeyTransport", 536870917, NULL },
-+  { "sessionEncryptedKey", 1073741826, "Gost28147-89-EncryptedKey"},
-+  { "transportParameters", 536895490, "GostR3410-TransportParameters"},
-+  { NULL, 4104, "0"},
-+  { NULL, 0, NULL }
++  // posix wrapper required for gcry to get sys/types.h
++  cflags = '$(CFLAGS_POSIX)';
++  cppflags = '-I$(srcdir)/lib/posix_wrap';
 +};
-diff --git a/grub-core/commands/appendedsig/pkix_asn1_tab.c b/grub-core/commands/appendedsig/pkix_asn1_tab.c
-new file mode 100644
-index 000000000000..adef69d95ced
---- /dev/null
-+++ b/grub-core/commands/appendedsig/pkix_asn1_tab.c
-@@ -0,0 +1,484 @@
-+#include <grub/mm.h>
-+#include <grub/libtasn1.h>
 +
-+const asn1_static_node pkix_asn1_tab[] = {
-+  { "PKIX1", 536875024, NULL },
-+  { NULL, 1073741836, NULL },
-+  { "PrivateKeyUsagePeriod", 1610612741, NULL },
-+  { "notBefore", 1610637349, NULL },
-+  { NULL, 4104, "0"},
-+  { "notAfter", 536895525, NULL },
-+  { NULL, 4104, "1"},
-+  { "AuthorityKeyIdentifier", 1610612741, NULL },
-+  { "keyIdentifier", 1610637319, NULL },
-+  { NULL, 4104, "0"},
-+  { "authorityCertIssuer", 1610637314, "GeneralNames"},
-+  { NULL, 4104, "1"},
-+  { "authorityCertSerialNumber", 536895490, "CertificateSerialNumber"},
-+  { NULL, 4104, "2"},
-+  { "SubjectKeyIdentifier", 1073741831, NULL },
-+  { "KeyUsage", 1073741830, NULL },
-+  { "DirectoryString", 1610612754, NULL },
-+  { "teletexString", 1612709918, NULL },
-+  { "MAX", 524298, "1"},
-+  { "printableString", 1612709919, NULL },
-+  { "MAX", 524298, "1"},
-+  { "universalString", 1612709920, NULL },
-+  { "MAX", 524298, "1"},
-+  { "utf8String", 1612709922, NULL },
-+  { "MAX", 524298, "1"},
-+  { "bmpString", 1612709921, NULL },
-+  { "MAX", 524298, "1"},
-+  { "ia5String", 538968093, NULL },
-+  { "MAX", 524298, "1"},
-+  { "SubjectAltName", 1073741826, "GeneralNames"},
-+  { "GeneralNames", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "GeneralName"},
-+  { "GeneralName", 1610612754, NULL },
-+  { "otherName", 1610620930, "AnotherName"},
-+  { NULL, 4104, "0"},
-+  { "rfc822Name", 1610620957, NULL },
-+  { NULL, 4104, "1"},
-+  { "dNSName", 1610620957, NULL },
-+  { NULL, 4104, "2"},
-+  { "x400Address", 1610620941, NULL },
-+  { NULL, 4104, "3"},
-+  { "directoryName", 1610620939, NULL },
-+  { NULL, 1073743880, "4"},
-+  { NULL, 2, "RelativeDistinguishedName"},
-+  { "ediPartyName", 1610620941, NULL },
-+  { NULL, 4104, "5"},
-+  { "uniformResourceIdentifier", 1610620957, NULL },
-+  { NULL, 4104, "6"},
-+  { "iPAddress", 1610620935, NULL },
-+  { NULL, 4104, "7"},
-+  { "registeredID", 536879116, NULL },
-+  { NULL, 4104, "8"},
-+  { "AnotherName", 1610612741, NULL },
-+  { "type-id", 1073741836, NULL },
-+  { "value", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "type-id", 1, NULL },
-+  { "IssuerAltName", 1073741826, "GeneralNames"},
-+  { "BasicConstraints", 1610612741, NULL },
-+  { "cA", 1610645508, NULL },
-+  { NULL, 131081, NULL },
-+  { "pathLenConstraint", 537411587, NULL },
-+  { "0", 10, "MAX"},
-+  { "CRLDistributionPoints", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "DistributionPoint"},
-+  { "DistributionPoint", 1610612741, NULL },
-+  { "distributionPoint", 1610637314, "DistributionPointName"},
-+  { NULL, 2056, "0"},
-+  { "reasons", 1610637314, "ReasonFlags"},
-+  { NULL, 4104, "1"},
-+  { "cRLIssuer", 536895490, "GeneralNames"},
-+  { NULL, 4104, "2"},
-+  { "DistributionPointName", 1610612754, NULL },
-+  { "fullName", 1610620930, "GeneralNames"},
-+  { NULL, 4104, "0"},
-+  { "nameRelativeToCRLIssuer", 536879106, "RelativeDistinguishedName"},
-+  { NULL, 4104, "1"},
-+  { "ReasonFlags", 1073741830, NULL },
-+  { "ExtKeyUsageSyntax", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 12, NULL },
-+  { "AuthorityInfoAccessSyntax", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "AccessDescription"},
-+  { "AccessDescription", 1610612741, NULL },
-+  { "accessMethod", 1073741836, NULL },
-+  { "accessLocation", 2, "GeneralName"},
-+  { "Attribute", 1610612741, NULL },
-+  { "type", 1073741836, NULL },
-+  { "values", 536870927, NULL },
-+  { NULL, 13, NULL },
-+  { "AttributeTypeAndValue", 1610612741, NULL },
-+  { "type", 1073741836, NULL },
-+  { "value", 13, NULL },
-+  { "Name", 1610612754, NULL },
-+  { "rdnSequence", 536870923, NULL },
-+  { NULL, 2, "RelativeDistinguishedName"},
-+  { "DistinguishedName", 1610612747, NULL },
-+  { NULL, 2, "RelativeDistinguishedName"},
-+  { "RelativeDistinguishedName", 1612709903, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "AttributeTypeAndValue"},
-+  { "Certificate", 1610612741, NULL },
-+  { "tbsCertificate", 1073741826, "TBSCertificate"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 6, NULL },
-+  { "TBSCertificate", 1610612741, NULL },
-+  { "version", 1610653699, NULL },
-+  { NULL, 1073741833, "0"},
-+  { NULL, 2056, "0"},
-+  { "serialNumber", 1073741826, "CertificateSerialNumber"},
-+  { "signature", 1073741826, "AlgorithmIdentifier"},
-+  { "issuer", 1073741826, "Name"},
-+  { "validity", 1073741826, "Validity"},
-+  { "subject", 1073741826, "Name"},
-+  { "subjectPublicKeyInfo", 1073741826, "SubjectPublicKeyInfo"},
-+  { "issuerUniqueID", 1610637314, "UniqueIdentifier"},
-+  { NULL, 4104, "1"},
-+  { "subjectUniqueID", 1610637314, "UniqueIdentifier"},
-+  { NULL, 4104, "2"},
-+  { "extensions", 536895490, "Extensions"},
-+  { NULL, 2056, "3"},
-+  { "CertificateSerialNumber", 1073741827, NULL },
-+  { "Validity", 1610612741, NULL },
-+  { "notBefore", 1073741826, "Time"},
-+  { "notAfter", 2, "Time"},
-+  { "Time", 1610612754, NULL },
-+  { "utcTime", 1073741860, NULL },
-+  { "generalTime", 37, NULL },
-+  { "UniqueIdentifier", 1073741830, NULL },
-+  { "SubjectPublicKeyInfo", 1610612741, NULL },
-+  { "algorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "subjectPublicKey", 6, NULL },
-+  { "Extensions", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "Extension"},
-+  { "Extension", 1610612741, NULL },
-+  { "extnID", 1073741836, NULL },
-+  { "critical", 1610645508, NULL },
-+  { NULL, 131081, NULL },
-+  { "extnValue", 7, NULL },
-+  { "CertificateList", 1610612741, NULL },
-+  { "tbsCertList", 1073741826, "TBSCertList"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 6, NULL },
-+  { "TBSCertList", 1610612741, NULL },
-+  { "version", 1073758211, NULL },
-+  { "signature", 1073741826, "AlgorithmIdentifier"},
-+  { "issuer", 1073741826, "Name"},
-+  { "thisUpdate", 1073741826, "Time"},
-+  { "nextUpdate", 1073758210, "Time"},
-+  { "revokedCertificates", 1610629131, NULL },
-+  { NULL, 536870917, NULL },
-+  { "userCertificate", 1073741826, "CertificateSerialNumber"},
-+  { "revocationDate", 1073741826, "Time"},
-+  { "crlEntryExtensions", 16386, "Extensions"},
-+  { "crlExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "0"},
-+  { "AlgorithmIdentifier", 1610612741, NULL },
-+  { "algorithm", 1073741836, NULL },
-+  { "parameters", 541081613, NULL },
-+  { "algorithm", 1, NULL },
-+  { "Dss-Sig-Value", 1610612741, NULL },
-+  { "r", 1073741827, NULL },
-+  { "s", 3, NULL },
-+  { "Dss-Parms", 1610612741, NULL },
-+  { "p", 1073741827, NULL },
-+  { "q", 1073741827, NULL },
-+  { "g", 3, NULL },
-+  { "pkcs-7-ContentInfo", 1610612741, NULL },
-+  { "contentType", 1073741836, NULL },
-+  { "content", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "contentType", 1, NULL },
-+  { "pkcs-7-DigestInfo", 1610612741, NULL },
-+  { "digestAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "digest", 7, NULL },
-+  { "pkcs-7-SignedData", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "digestAlgorithms", 1073741826, "pkcs-7-DigestAlgorithmIdentifiers"},
-+  { "encapContentInfo", 1073741826, "pkcs-7-EncapsulatedContentInfo"},
-+  { "certificates", 1610637314, "pkcs-7-CertificateSet"},
-+  { NULL, 4104, "0"},
-+  { "crls", 1610637314, "pkcs-7-CertificateRevocationLists"},
-+  { NULL, 4104, "1"},
-+  { "signerInfos", 2, "pkcs-7-SignerInfos"},
-+  { "pkcs-7-DigestAlgorithmIdentifiers", 1610612751, NULL },
-+  { NULL, 2, "AlgorithmIdentifier"},
-+  { "pkcs-7-EncapsulatedContentInfo", 1610612741, NULL },
-+  { "eContentType", 1073741836, NULL },
-+  { "eContent", 536895501, NULL },
-+  { NULL, 2056, "0"},
-+  { "pkcs-7-CertificateRevocationLists", 1610612751, NULL },
-+  { NULL, 13, NULL },
-+  { "pkcs-7-CertificateChoices", 1610612754, NULL },
-+  { "certificate", 13, NULL },
-+  { "pkcs-7-CertificateSet", 1610612751, NULL },
-+  { NULL, 2, "pkcs-7-CertificateChoices"},
-+  { "IssuerAndSerialNumber", 1610612741, NULL },
-+  { "issuer", 1073741826, "Name"},
-+  { "serialNumber", 2, "CertificateSerialNumber"},
-+  { "pkcs-7-SignerInfo", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "sid", 1073741826, "SignerIdentifier"},
-+  { "digestAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signedAttrs", 1610637314, "SignedAttributes"},
-+  { NULL, 4104, "0"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 1073741831, NULL },
-+  { "unsignedAttrs", 536895490, "SignedAttributes"},
-+  { NULL, 4104, "1"},
-+  { "SignedAttributes", 1612709903, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "Attribute"},
-+  { "SignerIdentifier", 1610612754, NULL },
-+  { "issuerAndSerialNumber", 1073741826, "IssuerAndSerialNumber"},
-+  { "subjectKeyIdentifier", 536879111, NULL },
-+  { NULL, 4104, "0"},
-+  { "pkcs-7-SignerInfos", 1610612751, NULL },
-+  { NULL, 2, "pkcs-7-SignerInfo"},
-+  { "pkcs-10-CertificationRequestInfo", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "subject", 1073741826, "Name"},
-+  { "subjectPKInfo", 1073741826, "SubjectPublicKeyInfo"},
-+  { "attributes", 536879106, "Attributes"},
-+  { NULL, 4104, "0"},
-+  { "Attributes", 1610612751, NULL },
-+  { NULL, 2, "Attribute"},
-+  { "pkcs-10-CertificationRequest", 1610612741, NULL },
-+  { "certificationRequestInfo", 1073741826, "pkcs-10-CertificationRequestInfo"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 6, NULL },
-+  { "pkcs-9-at-challengePassword", 1879048204, NULL },
-+  { "iso", 1073741825, "1"},
-+  { "member-body", 1073741825, "2"},
-+  { "us", 1073741825, "840"},
-+  { "rsadsi", 1073741825, "113549"},
-+  { "pkcs", 1073741825, "1"},
-+  { NULL, 1073741825, "9"},
-+  { NULL, 1, "7"},
-+  { "pkcs-9-challengePassword", 1610612754, NULL },
-+  { "printableString", 1073741855, NULL },
-+  { "utf8String", 34, NULL },
-+  { "pkcs-9-localKeyId", 1073741831, NULL },
-+  { "pkcs-8-PrivateKeyInfo", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "privateKeyAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "privateKey", 1073741831, NULL },
-+  { "attributes", 536895490, "Attributes"},
-+  { NULL, 4104, "0"},
-+  { "pkcs-8-EncryptedPrivateKeyInfo", 1610612741, NULL },
-+  { "encryptionAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "encryptedData", 2, "pkcs-8-EncryptedData"},
-+  { "pkcs-8-EncryptedData", 1073741831, NULL },
-+  { "pkcs-5-des-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "8"},
-+  { "pkcs-5-des-EDE3-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "8"},
-+  { "pkcs-5-aes128-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "16"},
-+  { "pkcs-5-aes192-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "16"},
-+  { "pkcs-5-aes256-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "16"},
-+  { "Gost28147-89-Parameters", 1610612741, NULL },
-+  { "iv", 1073741831, NULL },
-+  { "encryptionParamSet", 12, NULL },
-+  { "pkcs-5-PBE-params", 1610612741, NULL },
-+  { "salt", 1073741831, NULL },
-+  { "iterationCount", 3, NULL },
-+  { "pkcs-5-PBES2-params", 1610612741, NULL },
-+  { "keyDerivationFunc", 1073741826, "AlgorithmIdentifier"},
-+  { "encryptionScheme", 2, "AlgorithmIdentifier"},
-+  { "pkcs-5-PBKDF2-params", 1610612741, NULL },
-+  { "salt", 1610612754, NULL },
-+  { "specified", 1073741831, NULL },
-+  { "otherSource", 2, "AlgorithmIdentifier"},
-+  { "iterationCount", 1611137027, NULL },
-+  { "1", 10, "MAX"},
-+  { "keyLength", 1611153411, NULL },
-+  { "1", 10, "MAX"},
-+  { "prf", 16386, "AlgorithmIdentifier"},
-+  { "pkcs-12-PFX", 1610612741, NULL },
-+  { "version", 1610874883, NULL },
-+  { "v3", 1, "3"},
-+  { "authSafe", 1073741826, "pkcs-7-ContentInfo"},
-+  { "macData", 16386, "pkcs-12-MacData"},
-+  { "pkcs-12-PbeParams", 1610612741, NULL },
-+  { "salt", 1073741831, NULL },
-+  { "iterations", 3, NULL },
-+  { "pkcs-12-MacData", 1610612741, NULL },
-+  { "mac", 1073741826, "pkcs-7-DigestInfo"},
-+  { "macSalt", 1073741831, NULL },
-+  { "iterations", 536903683, NULL },
-+  { NULL, 9, "1"},
-+  { "pkcs-12-AuthenticatedSafe", 1610612747, NULL },
-+  { NULL, 2, "pkcs-7-ContentInfo"},
-+  { "pkcs-12-SafeContents", 1610612747, NULL },
-+  { NULL, 2, "pkcs-12-SafeBag"},
-+  { "pkcs-12-SafeBag", 1610612741, NULL },
-+  { "bagId", 1073741836, NULL },
-+  { "bagValue", 1614815245, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "badId", 1, NULL },
-+  { "bagAttributes", 536887311, NULL },
-+  { NULL, 2, "Attribute"},
-+  { "pkcs-12-CertBag", 1610612741, NULL },
-+  { "certId", 1073741836, NULL },
-+  { "certValue", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "certId", 1, NULL },
-+  { "pkcs-12-CRLBag", 1610612741, NULL },
-+  { "crlId", 1073741836, NULL },
-+  { "crlValue", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "crlId", 1, NULL },
-+  { "pkcs-12-SecretBag", 1610612741, NULL },
-+  { "secretTypeId", 1073741836, NULL },
-+  { "secretValue", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "secretTypeId", 1, NULL },
-+  { "pkcs-7-Data", 1073741831, NULL },
-+  { "pkcs-7-EncryptedData", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "encryptedContentInfo", 1073741826, "pkcs-7-EncryptedContentInfo"},
-+  { "unprotectedAttrs", 536895490, "pkcs-7-UnprotectedAttributes"},
-+  { NULL, 4104, "1"},
-+  { "pkcs-7-EncryptedContentInfo", 1610612741, NULL },
-+  { "contentType", 1073741836, NULL },
-+  { "contentEncryptionAlgorithm", 1073741826, "pkcs-7-ContentEncryptionAlgorithmIdentifier"},
-+  { "encryptedContent", 536895495, NULL },
-+  { NULL, 4104, "0"},
-+  { "pkcs-7-ContentEncryptionAlgorithmIdentifier", 1073741826, "AlgorithmIdentifier"},
-+  { "pkcs-7-UnprotectedAttributes", 1612709903, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "Attribute"},
-+  { "ProxyCertInfo", 1610612741, NULL },
-+  { "pCPathLenConstraint", 1611153411, NULL },
-+  { "0", 10, "MAX"},
-+  { "proxyPolicy", 2, "ProxyPolicy"},
-+  { "ProxyPolicy", 1610612741, NULL },
-+  { "policyLanguage", 1073741836, NULL },
-+  { "policy", 16391, NULL },
-+  { "certificatePolicies", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "PolicyInformation"},
-+  { "PolicyInformation", 1610612741, NULL },
-+  { "policyIdentifier", 1073741836, NULL },
-+  { "policyQualifiers", 538984459, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "PolicyQualifierInfo"},
-+  { "PolicyQualifierInfo", 1610612741, NULL },
-+  { "policyQualifierId", 1073741836, NULL },
-+  { "qualifier", 541065229, NULL },
-+  { "policyQualifierId", 1, NULL },
-+  { "CPSuri", 1073741853, NULL },
-+  { "UserNotice", 1610612741, NULL },
-+  { "noticeRef", 1073758210, "NoticeReference"},
-+  { "explicitText", 16386, "DisplayText"},
-+  { "NoticeReference", 1610612741, NULL },
-+  { "organization", 1073741826, "DisplayText"},
-+  { "noticeNumbers", 536870923, NULL },
-+  { NULL, 3, NULL },
-+  { "DisplayText", 1610612754, NULL },
-+  { "ia5String", 1612709917, NULL },
-+  { "200", 524298, "1"},
-+  { "visibleString", 1612709923, NULL },
-+  { "200", 524298, "1"},
-+  { "bmpString", 1612709921, NULL },
-+  { "200", 524298, "1"},
-+  { "utf8String", 538968098, NULL },
-+  { "200", 524298, "1"},
-+  { "OCSPRequest", 1610612741, NULL },
-+  { "tbsRequest", 1073741826, "TBSRequest"},
-+  { "optionalSignature", 536895490, "Signature"},
-+  { NULL, 2056, "0"},
-+  { "TBSRequest", 1610612741, NULL },
-+  { "version", 1610653699, NULL },
-+  { NULL, 1073741833, "0"},
-+  { NULL, 2056, "0"},
-+  { "requestorName", 1610637314, "GeneralName"},
-+  { NULL, 2056, "1"},
-+  { "requestList", 1610612747, NULL },
-+  { NULL, 2, "Request"},
-+  { "requestExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "2"},
-+  { "Signature", 1610612741, NULL },
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 1073741830, NULL },
-+  { "certs", 536895499, NULL },
-+  { NULL, 1073743880, "0"},
-+  { NULL, 2, "Certificate"},
-+  { "Request", 1610612741, NULL },
-+  { "reqCert", 1073741826, "CertID"},
-+  { "singleRequestExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "0"},
-+  { "CertID", 1610612741, NULL },
-+  { "hashAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "issuerNameHash", 1073741831, NULL },
-+  { "issuerKeyHash", 1073741831, NULL },
-+  { "serialNumber", 2, "CertificateSerialNumber"},
-+  { "OCSPResponse", 1610612741, NULL },
-+  { "responseStatus", 1073741826, "OCSPResponseStatus"},
-+  { "responseBytes", 536895490, "ResponseBytes"},
-+  { NULL, 2056, "0"},
-+  { "OCSPResponseStatus", 1610874901, NULL },
-+  { "successful", 1073741825, "0"},
-+  { "malformedRequest", 1073741825, "1"},
-+  { "internalError", 1073741825, "2"},
-+  { "tryLater", 1073741825, "3"},
-+  { "sigRequired", 1073741825, "5"},
-+  { "unauthorized", 1, "6"},
-+  { "ResponseBytes", 1610612741, NULL },
-+  { "responseType", 1073741836, NULL },
-+  { "response", 7, NULL },
-+  { "BasicOCSPResponse", 1610612741, NULL },
-+  { "tbsResponseData", 1073741826, "ResponseData"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 1073741830, NULL },
-+  { "certs", 536895499, NULL },
-+  { NULL, 1073743880, "0"},
-+  { NULL, 2, "Certificate"},
-+  { "ResponseData", 1610612741, NULL },
-+  { "version", 1610653699, NULL },
-+  { NULL, 1073741833, "0"},
-+  { NULL, 2056, "0"},
-+  { "responderID", 1073741826, "ResponderID"},
-+  { "producedAt", 1073741861, NULL },
-+  { "responses", 1610612747, NULL },
-+  { NULL, 2, "SingleResponse"},
-+  { "responseExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "1"},
-+  { "ResponderID", 1610612754, NULL },
-+  { "byName", 1610620939, NULL },
-+  { NULL, 1073743880, "1"},
-+  { NULL, 2, "RelativeDistinguishedName"},
-+  { "byKey", 536879111, NULL },
-+  { NULL, 2056, "2"},
-+  { "SingleResponse", 1610612741, NULL },
-+  { "certID", 1073741826, "CertID"},
-+  { "certStatus", 1073741826, "CertStatus"},
-+  { "thisUpdate", 1073741861, NULL },
-+  { "nextUpdate", 1610637349, NULL },
-+  { NULL, 2056, "0"},
-+  { "singleExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "1"},
-+  { "CertStatus", 1610612754, NULL },
-+  { "good", 1610620948, NULL },
-+  { NULL, 4104, "0"},
-+  { "revoked", 1610620930, "RevokedInfo"},
-+  { NULL, 4104, "1"},
-+  { "unknown", 536879106, "UnknownInfo"},
-+  { NULL, 4104, "2"},
-+  { "RevokedInfo", 1610612741, NULL },
-+  { "revocationTime", 1073741861, NULL },
-+  { "revocationReason", 537157653, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "unspecified", 1, "0"},
-+  { "UnknownInfo", 1073741844, NULL },
-+  { "NameConstraints", 1610612741, NULL },
-+  { "permittedSubtrees", 1610637314, "GeneralSubtrees"},
-+  { NULL, 4104, "0"},
-+  { "excludedSubtrees", 536895490, "GeneralSubtrees"},
-+  { NULL, 4104, "1"},
-+  { "GeneralSubtrees", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "GeneralSubtree"},
-+  { "GeneralSubtree", 1610612741, NULL },
-+  { "base", 1073741826, "GeneralName"},
-+  { "minimum", 1610653699, NULL },
-+  { NULL, 1073741833, "0"},
-+  { NULL, 4104, "0"},
-+  { "maximum", 536895491, NULL },
-+  { NULL, 4104, "1"},
-+  { "TlsFeatures", 536870923, NULL },
-+  { NULL, 3, NULL },
-+  { NULL, 0, NULL }
+ module = {
+   name = hdparm;
+   common = commands/hdparm.c;
+diff --git a/grub-core/commands/appendedsig/appendedsig.c b/grub-core/commands/appendedsig/appendedsig.c
+new file mode 100644
+index 000000000000..e63ad1ac645a
+--- /dev/null
++++ b/grub-core/commands/appendedsig/appendedsig.c
+@@ -0,0 +1,669 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020-2021  IBM Corporation.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/types.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/err.h>
++#include <grub/dl.h>
++#include <grub/file.h>
++#include <grub/command.h>
++#include <grub/crypto.h>
++#include <grub/pkcs1_v15.h>
++#include <grub/i18n.h>
++#include <grub/gcrypt/gcrypt.h>
++#include <grub/kernel.h>
++#include <grub/extcmd.h>
++#include <grub/verify.h>
++#include <grub/libtasn1.h>
++#include <grub/env.h>
++#include <grub/lockdown.h>
++
++#include "appendedsig.h"
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++const char magic[] = "~Module signature appended~\n";
++
++/*
++ * This structure is extracted from scripts/sign-file.c in the linux kernel
++ * source. It was licensed as LGPLv2.1+, which is GPLv3+ compatible.
++ */
++struct module_signature
++{
++  grub_uint8_t algo;		/* Public-key crypto algorithm [0] */
++  grub_uint8_t hash;		/* Digest algorithm [0] */
++  grub_uint8_t id_type;		/* Key identifier type [PKEY_ID_PKCS7] */
++  grub_uint8_t signer_len;	/* Length of signer's name [0] */
++  grub_uint8_t key_id_len;	/* Length of key identifier [0] */
++  grub_uint8_t __pad[3];
++  grub_uint32_t sig_len;	/* Length of signature data */
++} GRUB_PACKED;
++
++
++/* This represents an entire, parsed, appended signature */
++struct grub_appended_signature
++{
++  grub_size_t signature_len;		/* Length of PKCS#7 data +
++                                         * metadata + magic */
++
++  struct module_signature sig_metadata;	/* Module signature metadata */
++  struct pkcs7_signedData pkcs7;	/* Parsed PKCS#7 data */
 +};
++
++/* Trusted certificates for verifying appended signatures */
++struct x509_certificate *grub_trusted_key;
++
++/*
++ * Force gcry_rsa to be a module dependency.
++ *
++ * If we use grub_crypto_pk_rsa, then then the gcry_rsa module won't be built
++ * in if you add 'appendedsig' to grub-install --modules. You would need to
++ * add 'gcry_rsa' too. That's confusing and seems suboptimal, especially when
++ * we only support RSA.
++ *
++ * Dynamic loading also causes some concerns. We can't load gcry_rsa from the
++ * the filesystem after we install the verifier - we won't be able to verify
++ * it without having it already present. We also shouldn't load it before we
++ * install the verifier, because that would mean it wouldn't be verified - an
++ * attacker could insert any code they wanted into the module.
++ *
++ * So instead, reference the internal symbol from gcry_rsa. That creates a
++ * direct dependency on gcry_rsa, so it will be built in when this module
++ * is built in. Being built in (assuming the core image is itself signed!)
++ * also resolves our concerns about loading from the filesystem.
++ */
++extern gcry_pk_spec_t _gcry_pubkey_spec_rsa;
++
++static enum
++{ check_sigs_no = 0,
++  check_sigs_enforce = 1,
++  check_sigs_forced = 2
++} check_sigs = check_sigs_no;
++
++static const char *
++grub_env_read_sec (struct grub_env_var *var __attribute__((unused)),
++		   const char *val __attribute__((unused)))
++{
++  if (check_sigs == check_sigs_forced)
++    return "forced";
++  else if (check_sigs == check_sigs_enforce)
++    return "enforce";
++  else
++    return "no";
++}
++
++static char *
++grub_env_write_sec (struct grub_env_var *var __attribute__((unused)),
++		    const char *val)
++{
++  /* Do not allow the value to be changed if set to forced */
++  if (check_sigs == check_sigs_forced)
++    return grub_strdup ("forced");
++
++  if ((*val == '2') || (*val == 'f'))
++    check_sigs = check_sigs_forced;
++  else if ((*val == '1') || (*val == 'e'))
++    check_sigs = check_sigs_enforce;
++  else if ((*val == '0') || (*val == 'n'))
++    check_sigs = check_sigs_no;
++
++  return grub_strdup (grub_env_read_sec (NULL, NULL));
++}
++
++static grub_err_t
++file_read_all (grub_file_t file, grub_uint8_t **buf, grub_size_t *len)
++{
++  grub_off_t full_file_size;
++  grub_size_t file_size, total_read_size = 0;
++  grub_ssize_t read_size;
++
++  full_file_size = grub_file_size (file);
++  if (full_file_size == GRUB_FILE_SIZE_UNKNOWN)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		       N_("Cannot read a file of unknown size into a buffer"));
++
++  if (full_file_size > GRUB_SIZE_MAX)
++    return grub_error (GRUB_ERR_OUT_OF_RANGE,
++		       N_("File is too large to read: %" PRIuGRUB_UINT64_T
++			  " bytes"), full_file_size);
++
++  file_size = (grub_size_t) full_file_size;
++
++  *buf = grub_malloc (file_size);
++  if (!*buf)
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++		       N_("Could not allocate file data buffer size %"
++			  PRIuGRUB_SIZE), file_size);
++
++  while (total_read_size < file_size)
++    {
++      read_size =
++	grub_file_read (file, *buf + total_read_size,
++			file_size - total_read_size);
++
++      if (read_size < 0)
++	{
++	  grub_free (*buf);
++	  return grub_errno;
++	}
++      else if (read_size == 0)
++	{
++	  grub_free (*buf);
++	  return grub_error (GRUB_ERR_IO,
++			     N_("Could not read full file size (%"
++				PRIuGRUB_SIZE "), only %" PRIuGRUB_SIZE
++				" bytes read"), file_size, total_read_size);
++	}
++
++      total_read_size += read_size;
++    }
++  *len = file_size;
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++read_cert_from_file (grub_file_t f, struct x509_certificate *certificate)
++{
++  grub_err_t err;
++  grub_uint8_t *buf;
++  grub_size_t file_size;
++
++  err = file_read_all (f, &buf, &file_size);
++  if (err != GRUB_ERR_NONE)
++    return err;
++
++  err = parse_x509_certificate (buf, file_size, certificate);
++  if (err != GRUB_ERR_NONE)
++    {
++      grub_free (buf);
++      return err;
++    }
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++extract_appended_signature (const grub_uint8_t *buf, grub_size_t bufsize,
++			    struct grub_appended_signature *sig)
++{
++  grub_err_t err;
++  grub_size_t pkcs7_size;
++  grub_size_t remaining_len;
++  const grub_uint8_t *appsigdata = buf + bufsize - grub_strlen (magic);
++
++  if (bufsize < grub_strlen (magic))
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("File too short for signature magic"));
++
++  if (grub_memcmp (appsigdata, (grub_uint8_t *) magic, grub_strlen (magic)))
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("Missing or invalid signature magic"));
++
++  remaining_len = bufsize - grub_strlen (magic);
++
++  if (remaining_len < sizeof (struct module_signature))
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("File too short for signature metadata"));
++
++  appsigdata -= sizeof (struct module_signature);
++
++  /* extract the metadata */
++  grub_memcpy (&(sig->sig_metadata), appsigdata,
++	       sizeof (struct module_signature));
++
++  remaining_len -= sizeof (struct module_signature);
++
++  if (sig->sig_metadata.id_type != 2)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("Wrong signature type"));
++
++  pkcs7_size = grub_be_to_cpu32 (sig->sig_metadata.sig_len);
++
++  if (pkcs7_size > remaining_len)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("File too short for PKCS#7 message"));
++
++  grub_dprintf ("appendedsig", "sig len %" PRIuGRUB_SIZE "\n", pkcs7_size);
++
++  sig->signature_len =
++    grub_strlen (magic) + sizeof (struct module_signature) + pkcs7_size;
++
++  /* rewind pointer and parse pkcs7 data */
++  appsigdata -= pkcs7_size;
++
++  err = parse_pkcs7_signedData (appsigdata, pkcs7_size, &sig->pkcs7);
++  if (err != GRUB_ERR_NONE)
++    return err;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_verify_appended_signature (const grub_uint8_t *buf, grub_size_t bufsize)
++{
++  grub_err_t err = GRUB_ERR_NONE;
++  grub_size_t datasize;
++  void *context;
++  unsigned char *hash;
++  gcry_mpi_t hashmpi;
++  gcry_err_code_t rc;
++  struct x509_certificate *pk;
++  struct grub_appended_signature sig;
++  struct pkcs7_signerInfo *si;
++  int i;
++
++  if (!grub_trusted_key)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("No trusted keys to verify against"));
++
++  err = extract_appended_signature (buf, bufsize, &sig);
++  if (err != GRUB_ERR_NONE)
++    return err;
++
++  datasize = bufsize - sig.signature_len;
++
++  for (i = 0; i < sig.pkcs7.signerInfo_count; i++)
++    {
++      /* This could be optimised in a couple of ways:
++	  - we could only compute hashes once per hash type
++	  - we could track signer information and only verify where IDs match
++	 For now we do the naive O(trusted keys * pkcs7 signers) approach.
++	*/
++      si = &sig.pkcs7.signerInfos[i];
++      context = grub_zalloc (si->hash->contextsize);
++      if (!context)
++	return grub_errno;
++    
++      si->hash->init (context);
++      si->hash->write (context, buf, datasize);
++      si->hash->final (context);
++      hash = si->hash->read (context);
++
++      grub_dprintf ("appendedsig",
++		    "data size %" PRIxGRUB_SIZE ", signer %d hash %02x%02x%02x%02x...\n",
++		    datasize, i, hash[0], hash[1], hash[2], hash[3]);
++    
++      err = GRUB_ERR_BAD_SIGNATURE;
++      for (pk = grub_trusted_key; pk; pk = pk->next)
++	{
++	  rc = grub_crypto_rsa_pad (&hashmpi, hash, si->hash, pk->mpis[0]);
++	  if (rc)
++	    {
++	      err = grub_error (GRUB_ERR_BAD_SIGNATURE,
++    				N_("Error padding hash for RSA verification: %d"),
++    				rc);
++	      grub_free (context);
++	      goto cleanup;
++	    }
++
++	  rc = _gcry_pubkey_spec_rsa.verify (0, hashmpi, &si->sig_mpi,
++					     pk->mpis, NULL, NULL);
++	  gcry_mpi_release (hashmpi);
++
++	  if (rc == 0)
++	    {
++	      grub_dprintf ("appendedsig",
++			    "verify signer %d with key '%s' succeeded\n", i,
++			    pk->subject);
++	      err = GRUB_ERR_NONE;
++	      break;
++	    }
++
++	  grub_dprintf ("appendedsig",
++			"verify signer %d with key '%s' failed with %d\n", i,
++			pk->subject, rc);
++	}
++
++      grub_free (context);
++
++      if (err == GRUB_ERR_NONE)
++	break;
++    }
++
++  /* If we didn't verify, provide a neat message */
++  if (err != GRUB_ERR_NONE)
++    err = grub_error (GRUB_ERR_BAD_SIGNATURE,
++		      N_("Failed to verify signature against a trusted key"));
++
++cleanup:
++  pkcs7_signedData_release (&sig.pkcs7);
++
++  return err;
++}
++
++static grub_err_t
++grub_cmd_verify_signature (grub_command_t cmd __attribute__((unused)),
++			   int argc, char **args)
++{
++  grub_file_t f;
++  grub_err_t err = GRUB_ERR_NONE;
++  grub_uint8_t *data;
++  grub_size_t file_size;
++
++  if (argc < 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
++
++  grub_dprintf ("appendedsig", "verifying %s\n", args[0]);
++
++  f = grub_file_open (args[0], GRUB_FILE_TYPE_VERIFY_SIGNATURE);
++  if (!f)
++    {
++      err = grub_errno;
++      goto cleanup;
++    }
++
++  err = file_read_all (f, &data, &file_size);
++  if (err != GRUB_ERR_NONE)
++    goto cleanup;
++
++  err = grub_verify_appended_signature (data, file_size);
++
++  grub_free (data);
++
++cleanup:
++  if (f)
++    grub_file_close (f);
++  return err;
++}
++
++static grub_err_t
++grub_cmd_distrust (grub_command_t cmd __attribute__((unused)),
++		   int argc, char **args)
++{
++  unsigned long cert_num, i;
++  struct x509_certificate *cert, *prev;
++
++  if (argc != 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("One argument expected"));
++
++  grub_errno = GRUB_ERR_NONE;
++  cert_num = grub_strtoul (args[0], NULL, 10);
++  if (grub_errno != GRUB_ERR_NONE)
++    return grub_errno;
++
++  if (cert_num < 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		       N_("Certificate number too small - numbers start at 1"));
++
++  if (cert_num == 1)
++    {
++      cert = grub_trusted_key;
++      grub_trusted_key = cert->next;
++
++      certificate_release (cert);
++      grub_free (cert);
++      return GRUB_ERR_NONE;
++    }
++  i = 2;
++  prev = grub_trusted_key;
++  cert = grub_trusted_key->next;
++  while (cert)
++    {
++      if (i == cert_num)
++	{
++	  prev->next = cert->next;
++	  certificate_release (cert);
++	  grub_free (cert);
++	  return GRUB_ERR_NONE;
++	}
++      i++;
++      prev = cert;
++      cert = cert->next;
++    }
++
++  return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		     N_("No certificate number %lu found - only %lu certificates in the store"),
++		     cert_num, i - 1);
++}
++
++static grub_err_t
++grub_cmd_trust (grub_command_t cmd __attribute__((unused)),
++		int argc, char **args)
++{
++  grub_file_t certf;
++  struct x509_certificate *cert = NULL;
++  grub_err_t err;
++
++  if (argc != 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
++
++  certf = grub_file_open (args[0],
++			  GRUB_FILE_TYPE_CERTIFICATE_TRUST
++			  | GRUB_FILE_TYPE_NO_DECOMPRESS);
++  if (!certf)
++    return grub_errno;
++
++
++  cert = grub_zalloc (sizeof (struct x509_certificate));
++  if (!cert)
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++		       N_("Could not allocate memory for certificate"));
++
++  err = read_cert_from_file (certf, cert);
++  grub_file_close (certf);
++  if (err != GRUB_ERR_NONE)
++    {
++      grub_free (cert);
++      return err;
++    }
++  grub_dprintf ("appendedsig", "Loaded certificate with CN: %s\n",
++		cert->subject);
++
++  cert->next = grub_trusted_key;
++  grub_trusted_key = cert;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_list (grub_command_t cmd __attribute__((unused)),
++	       int argc __attribute__((unused)),
++	       char **args __attribute__((unused)))
++{
++  struct x509_certificate *cert;
++  int cert_num = 1;
++  grub_size_t i;
++
++  for (cert = grub_trusted_key; cert; cert = cert->next)
++    {
++      grub_printf (N_("Certificate %d:\n"), cert_num);
++
++      grub_printf (N_("\tSerial: "));
++      for (i = 0; i < cert->serial_len - 1; i++)
++	{
++	  grub_printf ("%02x:", cert->serial[i]);
++	}
++      grub_printf ("%02x\n", cert->serial[cert->serial_len - 1]);
++
++      grub_printf ("\tCN: %s\n\n", cert->subject);
++      cert_num++;
++
++    }
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++appendedsig_init (grub_file_t io __attribute__((unused)),
++		  enum grub_file_type type,
++		  void **context __attribute__((unused)),
++		  enum grub_verify_flags *flags)
++{
++  if (check_sigs == check_sigs_no)
++    {
++      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
++      return GRUB_ERR_NONE;
++    }
++
++  switch (type & GRUB_FILE_TYPE_MASK)
++    {
++    case GRUB_FILE_TYPE_CERTIFICATE_TRUST:
++      /*
++       * This is a certificate to add to trusted keychain.
++       *
++       * This needs to be verified or blocked. Ideally we'd write an x509
++       * verifier, but we lack the hubris required to take this on. Instead,
++       * require that it have an appended signature.
++       */
++
++      /* Fall through */
++
++    case GRUB_FILE_TYPE_LINUX_KERNEL:
++    case GRUB_FILE_TYPE_GRUB_MODULE:
++      /*
++       * Appended signatures are only defined for ELF binaries.
++       * Out of an abundance of caution, we only verify Linux kernels and
++       * GRUB modules at this point.
++       */
++      *flags = GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
++      return GRUB_ERR_NONE;
++
++    case GRUB_FILE_TYPE_ACPI_TABLE:
++    case GRUB_FILE_TYPE_DEVICE_TREE_IMAGE:
++      /*
++       * It is possible to use appended signature verification without
++       * lockdown - like the PGP verifier. When combined with an embedded
++       * config file in a signed grub binary, this could still be a meaningful
++       * secure-boot chain - so long as it isn't subverted by something like a
++       * rouge ACPI table or DT image. Defer them explicitly.
++       */
++      *flags = GRUB_VERIFY_FLAGS_DEFER_AUTH;
++      return GRUB_ERR_NONE;
++
++    default:
++      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
++      return GRUB_ERR_NONE;
++    }
++}
++
++static grub_err_t
++appendedsig_write (void *ctxt __attribute__((unused)),
++		   void *buf, grub_size_t size)
++{
++  return grub_verify_appended_signature (buf, size);
++}
++
++struct grub_file_verifier grub_appendedsig_verifier = {
++  .name = "appendedsig",
++  .init = appendedsig_init,
++  .write = appendedsig_write,
++};
++
++static grub_ssize_t
++pseudo_read (struct grub_file *file, char *buf, grub_size_t len)
++{
++  grub_memcpy (buf, (grub_uint8_t *) file->data + file->offset, len);
++  return len;
++}
++
++/* Filesystem descriptor.  */
++static struct grub_fs pseudo_fs = {
++  .name = "pseudo",
++  .fs_read = pseudo_read
++};
++
++static grub_command_t cmd_verify, cmd_list, cmd_distrust, cmd_trust;
++
++GRUB_MOD_INIT (appendedsig)
++{
++  int rc;
++  struct grub_module_header *header;
++
++  /* If in lockdown, immediately enter forced mode */
++  if (grub_is_lockdown () == GRUB_LOCKDOWN_ENABLED)
++    check_sigs = check_sigs_forced;
++
++  grub_trusted_key = NULL;
++
++  grub_register_variable_hook ("check_appended_signatures",
++			       grub_env_read_sec, grub_env_write_sec);
++  grub_env_export ("check_appended_signatures");
++
++  rc = asn1_init ();
++  if (rc)
++    grub_fatal ("Error initing ASN.1 data structures: %d: %s\n", rc,
++		asn1_strerror (rc));
++
++  FOR_MODULES (header)
++  {
++    struct grub_file pseudo_file;
++    struct x509_certificate *pk = NULL;
++    grub_err_t err;
++
++    /* Not an ELF module, skip.  */
++    if (header->type != OBJ_TYPE_X509_PUBKEY)
++      continue;
++
++    grub_memset (&pseudo_file, 0, sizeof (pseudo_file));
++    pseudo_file.fs = &pseudo_fs;
++    pseudo_file.size = header->size - sizeof (struct grub_module_header);
++    pseudo_file.data = (char *) header + sizeof (struct grub_module_header);
++
++    grub_dprintf ("appendedsig",
++		  "Found an x509 key, size=%" PRIuGRUB_UINT64_T "\n",
++		  pseudo_file.size);
++
++    pk = grub_zalloc (sizeof (struct x509_certificate));
++    if (!pk)
++      {
++	grub_fatal ("Out of memory loading initial certificates");
++      }
++
++    err = read_cert_from_file (&pseudo_file, pk);
++    if (err != GRUB_ERR_NONE)
++      grub_fatal ("Error loading initial key: %s", grub_errmsg);
++
++    grub_dprintf ("appendedsig", "loaded certificate CN='%s'\n", pk->subject);
++
++    pk->next = grub_trusted_key;
++    grub_trusted_key = pk;
++  }
++
++  cmd_trust =
++    grub_register_command ("trust_certificate", grub_cmd_trust,
++			   N_("X509_CERTIFICATE"),
++			   N_("Add X509_CERTIFICATE to trusted certificates."));
++  cmd_list =
++    grub_register_command ("list_certificates", grub_cmd_list, 0,
++			   N_("Show the list of trusted x509 certificates."));
++  cmd_verify =
++    grub_register_command ("verify_appended", grub_cmd_verify_signature,
++			   N_("FILE"),
++			   N_("Verify FILE against the trusted x509 certificates."));
++  cmd_distrust =
++    grub_register_command ("distrust_certificate", grub_cmd_distrust,
++			   N_("CERT_NUMBER"),
++			   N_("Remove CERT_NUMBER (as listed by list_certificates) from trusted certificates."));
++
++  grub_verifier_register (&grub_appendedsig_verifier);
++  grub_dl_set_persistent (mod);
++}
++
++GRUB_MOD_FINI (appendedsig)
++{
++  /*
++   * grub_dl_set_persistent should prevent this from actually running, but
++   * it does still run under emu.
++   */
++
++  grub_verifier_unregister (&grub_appendedsig_verifier);
++  grub_unregister_command (cmd_verify);
++  grub_unregister_command (cmd_list);
++  grub_unregister_command (cmd_trust);
++  grub_unregister_command (cmd_distrust);
++}
+diff --git a/include/grub/file.h b/include/grub/file.h
+index 31567483ccfc..96827a4f8961 100644
+--- a/include/grub/file.h
++++ b/include/grub/file.h
+@@ -80,6 +80,8 @@ enum grub_file_type
+     GRUB_FILE_TYPE_PUBLIC_KEY,
+     /* File holding public key to add to trused keys.  */
+     GRUB_FILE_TYPE_PUBLIC_KEY_TRUST,
++    /* File holding x509 certificiate to add to trusted keys.  */
++    GRUB_FILE_TYPE_CERTIFICATE_TRUST,
+     /* File of which we intend to print a blocklist to the user.  */
+     GRUB_FILE_TYPE_PRINT_BLOCKLIST,
+     /* File we intend to use for test loading or testing speed.  */
 -- 
 2.30.2
 
