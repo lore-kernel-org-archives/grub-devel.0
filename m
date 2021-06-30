@@ -1,59 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lyVmT-0000pG-BT
-	for mharc-grub-devel@gnu.org; Wed, 30 Jun 2021 04:41:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53798)
+	id 1lyVmX-00011v-HF
+	for mharc-grub-devel@gnu.org; Wed, 30 Jun 2021 04:41:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53840)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVmR-0000kv-Sw
- for grub-devel@gnu.org; Wed, 30 Jun 2021 04:41:11 -0400
-Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434]:39655)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVmW-0000xQ-73
+ for grub-devel@gnu.org; Wed, 30 Jun 2021 04:41:16 -0400
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035]:33292)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVmO-0003ik-Sg
- for grub-devel@gnu.org; Wed, 30 Jun 2021 04:41:11 -0400
-Received: by mail-pf1-x434.google.com with SMTP id b12so641903pfv.6
- for <grub-devel@gnu.org>; Wed, 30 Jun 2021 01:41:08 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVmT-0003lb-A7
+ for grub-devel@gnu.org; Wed, 30 Jun 2021 04:41:15 -0400
+Received: by mail-pj1-x1035.google.com with SMTP id
+ mn20-20020a17090b1894b02901707fc074e8so3458502pjb.0
+ for <grub-devel@gnu.org>; Wed, 30 Jun 2021 01:41:12 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=9SxfKe8q27cp4NzsJGMoqhHcBHU0oeDFHux40AKtqdc=;
- b=UFig1L3470ooZ6C/dYsJrE5j2jw5VCe6r5HU9A5RaF7w6MYLcHskKe+XYNicjd+D6b
- hreogkJXaE/BWYw1wVQ+7D6ALSlr5bVrftuwK1VoTHC37A1pyiY1mAlWy0R4tKmQWAhg
- aJBhxH65hDQf90Bo5qPIvHxfaPsAt1+fp5mI0=
+ bh=eZc0LVaC+sZeOK9iTmNVFjYWf6xeogsIA3FSHr/XVHg=;
+ b=RZbk+ybEYyDM2fSyGnlMDsMCnW/UFdJRDsAeeyhO3PjuNp4NehA8SPhDVZV4jQ8n5n
+ UwD04eoh7AgD+d6oZdMxhr2CM2Wywcqprbzfq/hqyJSzVkHw1VS0UFQRyvkWwik4nEyT
+ 1dar6+GVYLu0PQ7vBg6VQl8mtMTAV2lneu440=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=9SxfKe8q27cp4NzsJGMoqhHcBHU0oeDFHux40AKtqdc=;
- b=fDFPR1RiCaX3ljOD9BiqnqDpvsIkQ5i6GdgpKAbPTwki7cS9JbOt41f6j8veQRwfao
- Gjtin93GfSRB19XhpK3nIymkDJX6u3UMLiDFfdeJ8f5HA5EVYPFGwgc5b11LNxYyettr
- P7pWekwo6UMhO4qEslyWPqDB6i+hPGehZEbLFs5NLJYx91vIng7G3u9gXsc4agJLzJpw
- Jx4qe9PriF/PyXrpLmnA+BKrPRnx/JMIxH6nt0BKP5cw/TNqPJFKHlbpRxlqqNiWwZyv
- ebTNgxCLQUbIXQDVeIFSn1YAFXvWFucaNedAuKRzwNb14E+Gi4gKjlYrKStOMX8WvF7w
- oNbA==
-X-Gm-Message-State: AOAM531rF9yOdlqECNYyi62c+MHwPjB7LXgi2YIPCh50R8QXOwChCi3B
- 4ow/GDQ4m7rwHv5riHKZRbB0TrfEdDrCPw==
-X-Google-Smtp-Source: ABdhPJym5Aj5Jo6X9bgd4JBUA+JGgTxeggjHRNxCO1R7weyc/vfeTu9MtX7ytxugv47o8MpgWzKx4A==
-X-Received: by 2002:a05:6a00:1348:b029:30f:201d:6b76 with SMTP id
- k8-20020a056a001348b029030f201d6b76mr5029932pfu.55.1625042467407; 
- Wed, 30 Jun 2021 01:41:07 -0700 (PDT)
+ bh=eZc0LVaC+sZeOK9iTmNVFjYWf6xeogsIA3FSHr/XVHg=;
+ b=OVPh+KX4J3jJkzwdlhBFMGa7w5ktO/1p/2bonP11A11ZPaIZMJEWJhoHZrrer48Dbl
+ V+OIB3foLy95LP3BA4SA48o++RJbNKBpawMU/atUA8vGJMGMhD73+9fnkEVxgy2qxlqi
+ GLVVUvbFlZJ5VQv2Otry54rEVpAReYssWPuCyoDM5th1Xwu3peCuXKUMzdxmJ9kfWLfj
+ P7FUrMy0GUWrrraE85gudlCQPb/vEcWjPXyXfkE6QwdRJbbzO07qLrbMFRLya92TIkj0
+ Sdee8GC1pkvBPxE0OSXx2mQzxmgdtA6n4qRHd1RUK89W7ukjEKoNewQ+xoTlq0BJEoJK
+ 2sDg==
+X-Gm-Message-State: AOAM531WyLFo/Yrf0qVS06mForV509MvSWZMRscyOPiiphXlLzZuiqqL
+ 4RBfXHaioLtWFcH+y2An32E7gmqYo13p8w==
+X-Google-Smtp-Source: ABdhPJz4/iigApiPHb1+nM3AHhqikWQKLKoZMqndwZCKbVp8gPRuDJMR81k6F9Odg/KEpwjAL9Vfxg==
+X-Received: by 2002:a17:90a:28f:: with SMTP id
+ w15mr10110814pja.70.1625042471833; 
+ Wed, 30 Jun 2021 01:41:11 -0700 (PDT)
 Received: from localhost ([203.206.29.204])
- by smtp.gmail.com with ESMTPSA id u24sm21388196pfm.200.2021.06.30.01.41.06
+ by smtp.gmail.com with ESMTPSA id s42sm20570815pfw.184.2021.06.30.01.41.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Jun 2021 01:41:07 -0700 (PDT)
+ Wed, 30 Jun 2021 01:41:11 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
  Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 06/22] docs/grub: Document signing grub with an appended
- signature
-Date: Wed, 30 Jun 2021 18:40:15 +1000
-Message-Id: <20210630084031.2663622-7-dja@axtens.net>
+Subject: [PATCH v2 07/22] dl: provide a fake grub_dl_set_persistent for the
+ emu target
+Date: Wed, 30 Jun 2021 18:40:16 +1000
+Message-Id: <20210630084031.2663622-8-dja@axtens.net>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20210630084031.2663622-1-dja@axtens.net>
 References: <20210630084031.2663622-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::434;
- envelope-from=dja@axtens.net; helo=mail-pf1-x434.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1035.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -73,70 +74,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jun 2021 08:41:12 -0000
+X-List-Received-Date: Wed, 30 Jun 2021 08:41:16 -0000
 
-Signing grub for firmware that verifies an appended signature is a
-bit fiddly. I don't want people to have to figure it out from scratch
-so document it here.
+Trying to start grub-emu with a module that calls grub_dl_set_persistent
+will crash because grub-emu fakes modules and passes NULL to the module
+init function.
 
+Provide an empty function for the emu case.
+
+Fixes: ee7808e2197c (dl: Add support for persistent modules)
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- docs/grub.texi | 42 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+ include/grub/dl.h | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 2ffc3b417312..bed565371460 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -6055,6 +6055,48 @@ image works under UEFI secure boot and can maintain the secure-boot chain. It
- will also be necessary to enrol the public key used into a relevant firmware
- key database.
+diff --git a/include/grub/dl.h b/include/grub/dl.h
+index b3753c9ca262..5decbe2f2fb9 100644
+--- a/include/grub/dl.h
++++ b/include/grub/dl.h
+@@ -243,11 +243,22 @@ grub_dl_get (const char *name)
+   return 0;
+ }
  
-+@section Signing GRUB with an appended signature
-+
-+The @file{core.img} itself can be signed with a Linux kernel module-style
-+appended signature.
-+
-+To support IEEE1275 platforms where the boot image is often loaded directly
-+from a disk partition rather than from a file system, the @file{core.img}
-+can specify the size and location of the appended signature with an ELF
-+note added by @command{grub-install}.
-+
-+An image can be signed this way using the @command{sign-file} command from
-+the Linux kernel:
-+
-+@example
-+@group
-+# grub.key is your private key and certificate.der is your public key
-+
-+# Determine the size of the appended signature. It depends on the signing
-+# certificate and the hash algorithm
-+touch empty
-+sign-file SHA256 grub.key certificate.der empty empty.sig
-+SIG_SIZE=`stat -c '%s' empty.sig`
-+rm empty empty.sig
-+
-+# Build a grub image with $SIG_SIZE reserved for the signature
-+grub-install --appended-signature-size $SIG_SIZE --modules="..." ...
-+
-+# Replace the reserved size with a signature:
-+# cut off the last $SIG_SIZE bytes with truncate's minus modifier
-+truncate -s -$SIG_SIZE /boot/grub/powerpc-ieee1275/core.elf core.elf.unsigned
-+# sign the trimmed file with an appended signature, restoring the correct size
-+sign-file SHA256 grub.key certificate.der core.elf.unsigned core.elf.signed
-+
-+# Don't forget to install the signed image as required
-+# (e.g. on powerpc-ieee1275, to the PReP partition)
-+@end group
-+@end example
-+
-+As with UEFI secure boot, it is necessary to build in the required modules,
-+or sign them separately.
-+
-+
- @node Platform limitations
- @chapter Platform limitations
++#ifdef GRUB_MACHINE_EMU
++/*
++ * Under grub-emu, modules are faked and NULL is passed to GRUB_MOD_INIT.
++ * So we fake this out to avoid a NULL deref.
++ */
++static inline void
++grub_dl_set_persistent (grub_dl_t mod __attribute__((unused)))
++{
++}
++#else
+ static inline void
+ grub_dl_set_persistent (grub_dl_t mod)
+ {
+   mod->persistent = 1;
+ }
++#endif
  
+ static inline int
+ grub_dl_is_persistent (grub_dl_t mod)
 -- 
 2.30.2
 
