@@ -1,64 +1,172 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lyVnn-0004Wr-3j
-	for mharc-grub-devel@gnu.org; Wed, 30 Jun 2021 04:42:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54252)
+	id 1lyyXA-0003ht-4E
+	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2021 11:23:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52200)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVnh-0004Rt-6I
- for grub-devel@gnu.org; Wed, 30 Jun 2021 04:42:29 -0400
-Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d]:41585)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1lyVnY-0004jZ-PH
- for grub-devel@gnu.org; Wed, 30 Jun 2021 04:42:28 -0400
-Received: by mail-pf1-x42d.google.com with SMTP id c5so1751924pfv.8
- for <grub-devel@gnu.org>; Wed, 30 Jun 2021 01:42:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=l1eCuu+SK85ugLDfB9geuHjmbahibLOiBCEQfQb4EJo=;
- b=q5wlCmjI9sd8qGwe5qeIs7x6BNEREbt/KGONE6LZgPquNMCVVnfC8MC5monTHqJ4J+
- nYMyIjI6lqjcm3d5rY4rfYN/WJnoFBQzb84noZcOwFWrAYlCRDaexkvLJ/34nixdvHm/
- jRGJn8IsOCESUBELqJaO22jqNpxVt2LdMuRww=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=l1eCuu+SK85ugLDfB9geuHjmbahibLOiBCEQfQb4EJo=;
- b=q4c+hKlL9y+5nTkkTRgP7H5c7n7s7jJUacraKCBQy3rR+/GgJCMXN7mlo/MvndT0Sp
- eejt8zZsP5xocKPv9PeNvwicP7gPf3I0iMi8vmetMGL03MVtlTdIjQYyl5hjfc4fqxrC
- J0LmX3WXSy6mmzrCS/Di5BQ1bPCdu80lMEhWBztaMslP0j9oRhx3DC2HPF0A6l8Qnl61
- X6eeFEtylXgFauqnzI6qk/mbM0lVLrDDiBM1U2nXURZ8rmmXMu8445IZsOlErkxxWhNm
- wFrfoq+uIzId2Pz//tgAXio9AcRzaB6gygiIWk7pWV+wVSACIpDSJDF6XxsMcLrMh79U
- cK3Q==
-X-Gm-Message-State: AOAM5310n6XSVxbtuzzzaJqwQEx1WLO5gqr2ybyhQKgxYwO0Ht0578kN
- QL6ptx/d5hCanOz6rNgpYHmj+w50zihaIw==
-X-Google-Smtp-Source: ABdhPJwOAUUwvn/JqJr0eFoZIL7fT9oOFdkjr22FOs4gZ+znaVlrrcz6W8Q/g6SHh18LKoZVZAnMpQ==
-X-Received: by 2002:a63:4650:: with SMTP id v16mr8529917pgk.90.1625042539317; 
- Wed, 30 Jun 2021 01:42:19 -0700 (PDT)
-Received: from localhost ([203.206.29.204])
- by smtp.gmail.com with ESMTPSA id y10sm11713032pjy.18.2021.06.30.01.42.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Jun 2021 01:42:18 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
-Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
- Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 21/22] appended signatures: documentation
-Date: Wed, 30 Jun 2021 18:40:30 +1000
-Message-Id: <20210630084031.2663622-22-dja@axtens.net>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20210630084031.2663622-1-dja@axtens.net>
-References: <20210630084031.2663622-1-dja@axtens.net>
+ (Exim 4.90_1) (envelope-from <Sayanta.Pattanayak@arm.com>)
+ id 1lyyX8-0003hF-6G
+ for grub-devel@gnu.org; Thu, 01 Jul 2021 11:23:18 -0400
+Received: from mail-db8eur05on2044.outbound.protection.outlook.com
+ ([40.107.20.44]:30720 helo=EUR05-DB8-obe.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <Sayanta.Pattanayak@arm.com>)
+ id 1lyyX5-0006cH-8q
+ for grub-devel@gnu.org; Thu, 01 Jul 2021 11:23:17 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=armh.onmicrosoft.com; 
+ s=selector2-armh-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1VT0UWUxCx606yKpl09iUwFRSqlxa6reu8MMsfmLbeo=;
+ b=wVR0dkg7+HGQdUO69QNvsIOpEFq5f0k3ev+ESuXqX7stZFa21DPME8M/FzPFh4R2lRjjDJ8pMFJWl6w3+rUYKn3mkeow27TYg2ML6AjCGHZaHhCsgRuW3F9JRpcwgOjJKh1KDR0PEoPdGqwTM/xHlhZ+i8SqFKrtinXHr7hIMbE=
+Received: from AM6P195CA0070.EURP195.PROD.OUTLOOK.COM (2603:10a6:209:87::47)
+ by VE1PR08MB5117.eurprd08.prod.outlook.com (2603:10a6:803:109::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4287.23; Thu, 1 Jul
+ 2021 15:23:11 +0000
+Received: from VE1EUR03FT043.eop-EUR03.prod.protection.outlook.com
+ (2603:10a6:209:87:cafe::64) by AM6P195CA0070.outlook.office365.com
+ (2603:10a6:209:87::47) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4287.22 via Frontend
+ Transport; Thu, 1 Jul 2021 15:23:11 +0000
+X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 63.35.35.123)
+ smtp.mailfrom=arm.com; gnu.org; dkim=pass (signature was verified)
+ header.d=armh.onmicrosoft.com;gnu.org; dmarc=pass action=none
+ header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 63.35.35.123 as permitted sender) receiver=protection.outlook.com;
+ client-ip=63.35.35.123; helo=64aa7808-outbound-1.mta.getcheckrecipient.com;
+Received: from 64aa7808-outbound-1.mta.getcheckrecipient.com (63.35.35.123) by
+ VE1EUR03FT043.mail.protection.outlook.com (10.152.19.122) with
+ Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.4287.22 via Frontend Transport; Thu, 1 Jul 2021 15:23:11 +0000
+Received: ("Tessian outbound f29a5a293366:v97");
+ Thu, 01 Jul 2021 15:23:11 +0000
+X-CR-MTA-TID: 64aa7808
+Received: from 5458b900964e.1
+ by 64aa7808-outbound-1.mta.getcheckrecipient.com id
+ 849D9394-537E-48C2-81E8-6E3E0A4D8651.1; 
+ Thu, 01 Jul 2021 15:23:05 +0000
+Received: from EUR02-VE1-obe.outbound.protection.outlook.com
+ by 64aa7808-outbound-1.mta.getcheckrecipient.com with ESMTPS id 5458b900964e.1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384);
+ Thu, 01 Jul 2021 15:23:05 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=AyTpRdVI02nJrHeGTSHmaZMJnDnYlDuiDXRbcajx4T9f2cERNwAyU6f9OKcrMkdWPevCE9z4ibmUoff8x3KGWassoNNoD0IlncyitSFN2e4l25lrmSMkoF7TENwvLRUdSREwX40V2bq5ou726pVV6WMyoODrSIznMDHf9h3LdtElhbSCHFD/D+CvZJMCi7USW9THe2tRmbeve/Myer3sEGzeHJ2Z8oji4lRev1gPoC6+QNArDS1XpbaXIM3XhLnMJ9H95RIXKlJQhuV/35ZOYLNcIrt7yH5HuEqXycCopxujWP7d3z5tBLAWA5tI1QFubV3KNi/zFjwhjx9k2caacw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1VT0UWUxCx606yKpl09iUwFRSqlxa6reu8MMsfmLbeo=;
+ b=MaN9asTiYs9ciq/oYXPKXwFubaDJPzzl9lRgXAPcrGy/R31ITHJEPRrwUSUKIaF0QFAcnx/jy152OIw2Vpb9WwYzb3wEbQzGrr/uqahsvjQ1bYhFYNwWdvQ/DNYwPCYWyWoJDvsjDkUB/6wAb26tCK1d4s6zwl4m2Jrq2+rXKrcVrBWwQOV8jCXbDUwYqvMsz66AwlWa78aR7Y5v6mdgX0Nd9HcSP3hXnScZv5ekwxOgrp+kp6WeV1PSgxelFGNB6H8UCNP1ZKx6w6t83uMORt7VLK3xmU4xHFyq/hJz3zvzZFbHGd0akC+ogyCFc8uWdASQ4OUCh1bwUlmwz4z+Dw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=armh.onmicrosoft.com; 
+ s=selector2-armh-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1VT0UWUxCx606yKpl09iUwFRSqlxa6reu8MMsfmLbeo=;
+ b=wVR0dkg7+HGQdUO69QNvsIOpEFq5f0k3ev+ESuXqX7stZFa21DPME8M/FzPFh4R2lRjjDJ8pMFJWl6w3+rUYKn3mkeow27TYg2ML6AjCGHZaHhCsgRuW3F9JRpcwgOjJKh1KDR0PEoPdGqwTM/xHlhZ+i8SqFKrtinXHr7hIMbE=
+Received: from VI1PR08MB4477.eurprd08.prod.outlook.com (2603:10a6:803:fb::22)
+ by VI1PR0801MB1630.eurprd08.prod.outlook.com (2603:10a6:800:59::9)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4287.23; Thu, 1 Jul
+ 2021 15:23:03 +0000
+Received: from VI1PR08MB4477.eurprd08.prod.outlook.com
+ ([fe80::880a:c057:37d4:2774]) by VI1PR08MB4477.eurprd08.prod.outlook.com
+ ([fe80::880a:c057:37d4:2774%4]) with mapi id 15.20.4264.026; Thu, 1 Jul 2021
+ 15:23:03 +0000
+From: Sayanta Pattanayak <Sayanta.Pattanayak@arm.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+CC: nd <nd@arm.com>
+Subject: UEFI Secureboot not succeeding with Grub 2.06 and later version 
+Thread-Topic: UEFI Secureboot not succeeding with Grub 2.06 and later version 
+Thread-Index: AddujAttcJOp6dtDRiq/nOgSjaBQgA==
+Date: Thu, 1 Jul 2021 15:23:03 +0000
+Message-ID: <VI1PR08MB4477494D36C2590032C9BA6798009@VI1PR08MB4477.eurprd08.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ts-tracking-id: 9FBFAF7614EEE24488482B7721C9ED68.0
+x-checkrecipientchecked: true
+Authentication-Results-Original: gnu.org; dkim=none (message not signed)
+ header.d=none;gnu.org; dmarc=none action=none header.from=arm.com;
+x-originating-ip: [49.37.82.50]
+x-ms-publictraffictype: Email
+X-MS-Office365-Filtering-Correlation-Id: 172e47b2-44a5-423e-db98-08d93ca42370
+x-ms-traffictypediagnostic: VI1PR0801MB1630:|VE1PR08MB5117:
+X-Microsoft-Antispam-PRVS: <VE1PR08MB511771B5AE71D2CC4C673EB398009@VE1PR08MB5117.eurprd08.prod.outlook.com>
+x-checkrecipientrouted: true
+nodisclaimer: true
+x-ms-oob-tlc-oobclassifiers: OLM:9508;OLM:9508;
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam-Untrusted: BCL:0;
+X-Microsoft-Antispam-Message-Info-Original: r5DlDAGDa8nxzv4hQ7sTmdyZTGIMrK8KYNAAayNftLNKUIlezWs8/fPZ1IzNXieCO6IZ6NSKqaFWGxhJeUjVUbPSJjoOt3WDrD9hiGmJB8YrVQLwN+184mhMTxtcoo7MdBylvaspUHdTVy+cFpiGxsOO+uKoXoWSe/uZolshuScPCgpA/+Ryky899yaylZnLIXkzDGmOnRMxd0HN/fM0Zm90V/dVrihW+R74FcUkcKOc7D4PFqZ/qV3bf7HH1Au95k7k+WC+cUdAsvmQ6QKb0VzZif8bxTr445zii9BPhoBYUYA651B7E5paKLsFKKuppI0ht0C1BalUGWu2b/qPB1VrVLOQtsedIRtW80exxvcRWrlAKJ/5PvL55JyHqE4X2qkl2e5d5unZJnBZ10QKJtxm8EXXyAO6qNomkuMvCr8p99zqBXWHSITWj9LdGs0LQPZ0GmcEgC/ib2RbZZZ7J17djKkGCijBzqD5rcngGJxWNtGHpuQy4LCUdf8MksoJ7x/iNDrG2QpcWA4PKPVeanWbQO24zPeu8KlFRLqL2ln5Z73V0Dq+kses9ISJViMjMqPCkW/2o+6R5g2rmQLPz4QDC8GGk6lwLIBD59ATs4O5KntePDk9fTYMD3EKSjX7olfZC4kkcKyPKJxzCEj/fiDAULQynY47W2a5ithYqUjip0lnSkuKLnQp12DgI0WM5r7/l8KvHbpEFA9uwme1bWcy2bkMb3wVz3COK6Gg2hitAacw9Y5KxzDXniXqsCT8
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255; CTRY:; LANG:en;
+ SCL:1; SRV:; IPV:NLI; SFV:NSPM; H:VI1PR08MB4477.eurprd08.prod.outlook.com;
+ PTR:; CAT:NONE;
+ SFS:(4636009)(396003)(346002)(376002)(136003)(366004)(39860400002)(83380400001)(4743002)(71200400001)(478600001)(55016002)(52536014)(9686003)(6916009)(26005)(8936002)(186003)(6506007)(7696005)(66946007)(4326008)(76116006)(86362001)(2906002)(316002)(33656002)(38100700002)(5660300002)(122000001)(64756008)(8676002)(66556008)(66446008)(66476007);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?guMmcmLe0EROCDD8SrLw/4h4F8h2irpfr8G0q6jRNoK+gnOBJS3YqJYsYi4u?=
+ =?us-ascii?Q?8Rxknqi+PoonGc/S4pnyBEpDeS8FKUPdiJxMia9Cv++4BaoKZyN0Y3GCMAul?=
+ =?us-ascii?Q?W07Npp5OgE8OLmqbqwMrWBVRwvV3YeVidteg9ELIF+vp5kQv3wInXYa7KXlY?=
+ =?us-ascii?Q?VGGok8si5etP7nZcSZ+md190Y4T/k7snxOVbkFcymNcKZykatkdFLCuLfVJW?=
+ =?us-ascii?Q?gHqur15TUVGwcRcC1QnfMy1W6aqWDOLfTd3ZH38qge0Ujr0BbohiqbXM0cEC?=
+ =?us-ascii?Q?hIlpVwwl0KAbcdNeYN+okWsFpYmCtJUiv3RGf401SBeQeGIBIvQQc2RjETvD?=
+ =?us-ascii?Q?OZlAnuW9iSFOJi8fb0FLt8vgj/Jbtd+fkYpGoLOTFgBszBOvwOBMdhQTL3Ef?=
+ =?us-ascii?Q?5P4uR1MQjyXE8H7QMdJdN9AKZTHVd8EqDZlW51ndfz9eTq6TDV3i3esc2Sll?=
+ =?us-ascii?Q?A+OhtjaZTrnqb3DZbY7/V7FOaBsuPsbjvcsBzXUmP8N/mvvYh86UPTNBkWcy?=
+ =?us-ascii?Q?bD+NBPJJ+ta49/qLcHLqDKkSfav2urT2JVcyxpoxDpptQnSJur/MJDf+1gCS?=
+ =?us-ascii?Q?W/5mnYOahK7vMWYlpV9HTGFHcza84E/UGdGduMiNGT6BcrARH5ILhzhcOCu/?=
+ =?us-ascii?Q?YDyLgLEePSgpVXgLZ1C2rWVOuwN3cQ2Poxh6NtToODZ3rmHH0e+sfYNT9mtW?=
+ =?us-ascii?Q?Lu7rOEzL8Lvt/72d/yVtqFrUQALCeDjF9rt0t8azsdT/E/Kgj4Ncqd+K0gvI?=
+ =?us-ascii?Q?WghOXemQSiEsarJdZg9RtchR538ZjbmGlYO4wnZsHyETeENgQ7dGy2+l2Cwx?=
+ =?us-ascii?Q?CPdfCYOZEpAPfPhpT4pCzIlmltDcVFLUkAd2XPBQHo3NOCp8rzNXPJBuW2YB?=
+ =?us-ascii?Q?aI5MCQBtL5YqYIttnEokClnpqmLQjSOwOv5fgrB9b1QJ8O1sGuEM2Bm/2jmr?=
+ =?us-ascii?Q?nOrEnW2vBKqDLD9pwIBYdl6v3mj2892N6EaCXb+bKbdevGRR/xSmngaNNavP?=
+ =?us-ascii?Q?2NBA5Cb6Lkw1QVUVwrhu4Bted/ulUxBdfBUv0AV5CzVdiUHyHxxaxAm2vuRZ?=
+ =?us-ascii?Q?N0b0Wq2UViJ5jcjAk9RBvbkVgyGivWXcdLTPdEUJn+jSx3o4wK5w/pmdKyBb?=
+ =?us-ascii?Q?sZ7qlIwq4t+vQmmj+a2YImsudGqfzGcNZZoUNTRl8NNqhYSx9rGdP1h09vvf?=
+ =?us-ascii?Q?gAR2u0cYXdxyIzehZExxaPVtXZei5gUcA0ifTXYH1+/ibKYsSOoP2tenqgtq?=
+ =?us-ascii?Q?MrC4W8GZLFpe4RAzKLfAHrncI6WwO5qVgw1o27/eNWvVXaLlI1yLjLSH3fRq?=
+ =?us-ascii?Q?+7s=3D?=
+x-ms-exchange-transport-forked: True
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
- envelope-from=dja@axtens.net; helo=mail-pf1-x42d.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR0801MB1630
+Original-Authentication-Results: gnu.org; dkim=none (message not signed)
+ header.d=none;gnu.org; dmarc=none action=none header.from=arm.com;
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: VE1EUR03FT043.eop-EUR03.prod.protection.outlook.com
+X-MS-Office365-Filtering-Correlation-Id-Prvs: cd13c630-d271-48ed-39ad-08d93ca41e76
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: qDAz+lAKqYSnLUGs+GudwYchNqCx2Tj6TLM8NBopX/e4JlAZjpIUexS9oUgs2en+workJOLlbU9YV1ieV0Ci1gVDgNm+Uz9LRlGBWFee5EGUotjjudrBUfKVEqpIeB1JgnKIqk5POuVAU3Cdp8yvtfZN0CQB0c6IAPGWHtnGtrQRldrhcqlueCLFrhJUBTIPD4uejH7X3jvr26uGyruU7TPnj2LYCiR2ga7N2g5pSSwZ1oEF7hoj2eRdQGABVdp7gSQpYAg5MMivT7oHlV43WDOSo8znEMOvDq3J82CkrLePjtVsCG0JBwMSvhnSyp4baPIYHtgRvibTA6F/LX0uh7I9+t912i3tJG/rNKhscsF9nGIgUIdSfO2bG1D0ysLUh0AB/xGJKUTZDhpKCAW4xoXqbqjFJXIXSd7Q2Mr0NmIk4GhQwcIXODaqSS9AtXTAc2UiI3oH9vxCP1F6k5jXyRSIrheLk3CbTsBsRKS5RIeZNz6EtUoNr+qkDpEJsymZHSjM1VVt/SQmKjx+TeOTwhH3dNk5nG3Q9sGmwyZjjHT+NM/RfXOyzqd1tsq+BJHn70Zvm0XylU+3SB/8mC+vEZaTlcWlXQuzfwmoN5yYF2C8HK0T6ovnhxDnP6X69z1Pjhe91kiot//To2LS/jHsG/NK5vrIvzx+fY7f0BCbKV7HOtO+/F/YOFcf5gNpqxaLOfW3m5Rt12fPv5YIPmX4OegOE89aiJyBZCq/32XRy/Xv/gfc2Rg/kkZNML5VODMRpGaUo6TO0XrbKlzY3S1YqeSTBQt0bHec+p9y7rABvkv344aJG84qB45lBGDdVQnZ
+X-Forefront-Antispam-Report: CIP:63.35.35.123; CTRY:IE; LANG:en; SCL:1; SRV:;
+ IPV:CAL; SFV:NSPM; H:64aa7808-outbound-1.mta.getcheckrecipient.com;
+ PTR:ec2-63-35-35-123.eu-west-1.compute.amazonaws.com; CAT:NONE;
+ SFS:(4636009)(46966006)(36840700001)(55016002)(33656002)(9686003)(2906002)(4743002)(70206006)(47076005)(8936002)(70586007)(4326008)(86362001)(81166007)(186003)(356005)(6916009)(83380400001)(7696005)(8676002)(498600001)(36860700001)(52536014)(5660300002)(26005)(336012)(82310400003)(6506007);
+ DIR:OUT; SFP:1101; 
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jul 2021 15:23:11.5348 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 172e47b2-44a5-423e-db98-08d93ca42370
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d; Ip=[63.35.35.123];
+ Helo=[64aa7808-outbound-1.mta.getcheckrecipient.com]
+X-MS-Exchange-CrossTenant-AuthSource: VE1EUR03FT043.eop-EUR03.prod.protection.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR08MB5117
+Received-SPF: pass client-ip=40.107.20.44;
+ envelope-from=Sayanta.Pattanayak@arm.com;
+ helo=EUR05-DB8-obe.outbound.protection.outlook.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -71,343 +179,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jun 2021 08:42:31 -0000
+X-List-Received-Date: Thu, 01 Jul 2021 15:23:18 -0000
 
-This explains how appended signatures can be used to form part of
-a secure boot chain, and documents the commands and variables
-introduced.
+Hi All,
+I am new to grub and UEFI secure boot and so a beginners question. UEFI sec=
+ureboot on a Arm64 platform works fine with Grub 2.04 version. The linux ke=
+rnel image is authenticated and loaded. But the same with Grub 2.06 version=
+ does not progress - following error messages are displayed.
 
-Signed-off-by: Daniel Axtens <dja@axtens.net>
+error: shim_lock protocol not found.
+error: you need to load the kernel first.
 
----
+With reference of "https://www.mail-archive.com/help-grub@gnu.org/msg05375.=
+html", created Grub image with "--disable-shim-lock" option. This change so=
+lved the "shim_lock" error but then the following error message started app=
+earing-
 
-v2: fix a grammar issue, thanks Stefan Berger.
----
- docs/grub.texi | 193 ++++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 176 insertions(+), 17 deletions(-)
+error: verification requested but nobody cares: /Image.
+error: you need to load the kernel first.
+Press any key to continue...
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index bed565371460..02fcda11e3bd 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3209,6 +3209,7 @@ These variables have special meaning to GRUB.
- 
- @menu
- * biosnum::
-+* check_appended_signatures::
- * check_signatures::
- * chosen::
- * cmdpath::
-@@ -3268,11 +3269,18 @@ For an alternative approach which also changes BIOS drive mappings for the
- chain-loaded system, @pxref{drivemap}.
- 
- 
-+@node check_appended_signatures
-+@subsection check_appended_signatures
-+
-+This variable controls whether GRUB enforces appended signature validation on
-+certain loaded files. @xref{Using appended signatures}.
-+
-+
- @node check_signatures
- @subsection check_signatures
- 
--This variable controls whether GRUB enforces digital signature
--validation on loaded files. @xref{Using digital signatures}.
-+This variable controls whether GRUB enforces GPG-style digital signature
-+validation on loaded files. @xref{Using GPG-style digital signatures}.
- 
- @node chosen
- @subsection chosen
-@@ -3989,6 +3997,7 @@ you forget a command, you can run the command @command{help}
- * date::                        Display or set current date and time
- * devicetree::                  Load a device tree blob
- * distrust::                    Remove a pubkey from trusted keys
-+* distrust_certificate::        Remove a certificate from the list of trusted certificates
- * drivemap::                    Map a drive to another
- * echo::                        Display a line of text
- * eval::                        Evaluate agruments as GRUB commands
-@@ -4005,6 +4014,7 @@ you forget a command, you can run the command @command{help}
- * keystatus::                   Check key modifier status
- * linux::                       Load a Linux kernel
- * linux16::                     Load a Linux kernel (16-bit mode)
-+* list_certificates::           List trusted certificates
- * list_env::                    List variables in environment block
- * list_trusted::                List trusted public keys
- * load_env::                    Load variables from environment block
-@@ -4042,8 +4052,10 @@ you forget a command, you can run the command @command{help}
- * test::                        Check file types and compare values
- * true::                        Do nothing, successfully
- * trust::                       Add public key to list of trusted keys
-+* trust_certificate::           Add an x509 certificate to the list of trusted certificates
- * unset::                       Unset an environment variable
- @comment * vbeinfo::                     List available video modes
-+* verify_appended::             Verify appended digital signature
- * verify_detached::             Verify detached digital signature
- * videoinfo::                   List available video modes
- @comment * xen_*::              Xen boot commands for AArch64
-@@ -4371,9 +4383,28 @@ These keys are used to validate signatures when environment variable
- @code{check_signatures} is set to @code{enforce}
- (@pxref{check_signatures}), and by some invocations of
- @command{verify_detached} (@pxref{verify_detached}).  @xref{Using
--digital signatures}, for more information.
-+GPG-style digital signatures}, for more information.
-+@end deffn
-+
-+
-+@node distrust_certificate
-+@subsection distrust_certificate
-+
-+@deffn Command distrust_certificate cert_number
-+Remove the x509 certificate numbered @var{cert_number} from GRUB's keyring of
-+trusted x509 certificates for verifying appended signatures.
-+
-+@var{cert_number} is the certificate number as listed by
-+@command{list_certificates} (@pxref{list_certificates}).
-+
-+These certificates are used to validate appended signatures when environment
-+variable @code{check_appended_signatures} is set to @code{enforce}
-+(@pxref{check_appended_signatures}), and by @command{verify_appended}
-+(@pxref{verify_appended}). See @xref{Using appended signatures} for more
-+information.
- @end deffn
- 
-+
- @node drivemap
- @subsection drivemap
- 
-@@ -4631,6 +4662,21 @@ This command is only available on x86 systems.
- @end deffn
- 
- 
-+@node list_certificates
-+@subsection list_certificates
-+
-+@deffn Command list_certificates
-+List all x509 certificates trusted by GRUB for validating appended signatures.
-+The output is a numbered list of certificates, showing the certificate's serial
-+number and Common Name.
-+
-+The certificate number can be used as an argument to
-+@command{distrust_certificate} (@pxref{distrust_certificate}).
-+
-+See @xref{Using appended signatures} for more information.
-+@end deffn
-+
-+
- @node list_env
- @subsection list_env
- 
-@@ -4650,7 +4696,7 @@ The output is in GPG's v4 key fingerprint format (i.e., the output of
- @code{gpg --fingerprint}).  The least significant four bytes (last
- eight hexadecimal digits) can be used as an argument to
- @command{distrust} (@pxref{distrust}).
--@xref{Using digital signatures}, for more information about uses for
-+@xref{Using GPG-style digital signatures}, for more information about uses for
- these keys.
- @end deffn
- 
-@@ -4685,8 +4731,12 @@ When used with care, @option{--skip-sig} and the whitelist enable an
- administrator to configure a system to boot only signed
- configurations, but to allow the user to select from among multiple
- configurations, and to enable ``one-shot'' boot attempts and
--``savedefault'' behavior.  @xref{Using digital signatures}, for more
-+``savedefault'' behavior.  @xref{Using GPG-style digital signatures}, for more
- information.
-+
-+Extra care should be taken when combining this command with appended signatures
-+(@pxref{Using appended signatures}), as this file is not validated by an
-+appended signature and could set @code{check_appended_signatures=no}.
- @end deffn
- 
- 
-@@ -4982,7 +5032,7 @@ read.  It is possible to modify a digitally signed environment block
- file from within GRUB using this command, such that its signature will
- no longer be valid on subsequent boots.  Care should be taken in such
- advanced configurations to avoid rendering the system
--unbootable. @xref{Using digital signatures}, for more information.
-+unbootable. @xref{Using GPG-style digital signatures}, for more information.
- @end deffn
- 
- 
-@@ -5382,11 +5432,31 @@ signatures when environment variable @code{check_signatures} is set to
- must itself be properly signed.  The @option{--skip-sig} option can be
- used to disable signature-checking when reading @var{pubkey_file}
- itself. It is expected that @option{--skip-sig} is useful for testing
--and manual booting. @xref{Using digital signatures}, for more
-+and manual booting. @xref{Using GPG-style digital signatures}, for more
- information.
- @end deffn
- 
- 
-+@node trust_certificate
-+@subsection trust_certificate
-+
-+@deffn Command trust_certificate x509_certificate
-+Read a DER-formatted x509 certificate from the file @var{x509_certificate}
-+and add it to GRUB's internal list of trusted x509 certificates. These
-+certificates are used to validate appended signatures when the environment
-+variable @code{check_appended_signatures} is set to @code{enforce}.
-+
-+Note that if @code{check_appended_signatures} is set to @code{enforce}
-+when @command{trust_certificate} is executed, then @var{x509_certificate}
-+must itself bear an appended signature. (It is not sufficient that
-+@var{x509_certificate} be signed by a trusted certificate according to the
-+x509 rules: grub does not include support for validating signatures within x509
-+certificates themselves.)
-+
-+See @xref{Using appended signatures} for more information.
-+@end deffn
-+
-+
- @node unset
- @subsection unset
- 
-@@ -5405,6 +5475,18 @@ only on PC BIOS platforms.
- @end deffn
- @end ignore
- 
-+@node verify_appended
-+@subsection verify_appended
-+
-+@deffn Command verify_appended file
-+Verifies an appended signature on @var{file} against the trusted certificates
-+known to GRUB (See @pxref{list_certificates}, @pxref{trust_certificate}, and
-+@pxref{distrust_certificate}).
-+
-+Exit code @code{$?} is set to 0 if the signature validates
-+successfully.  If validation fails, it is set to a non-zero value.
-+See @xref{Using appended signatures}, for more information.
-+@end deffn
- 
- @node verify_detached
- @subsection verify_detached
-@@ -5423,7 +5505,7 @@ tried.
- 
- Exit code @code{$?} is set to 0 if the signature validates
- successfully.  If validation fails, it is set to a non-zero value.
--@xref{Using digital signatures}, for more information.
-+@xref{Using GPG-style digital signatures}, for more information.
- @end deffn
- 
- @node videoinfo
-@@ -5789,13 +5871,14 @@ environment variables and commands are listed in the same order.
- @chapter Security
- 
- @menu
--* Authentication and authorisation:: Users and access control
--* Using digital signatures::         Booting digitally signed code
--* UEFI secure boot and shim::        Booting digitally signed PE files
--* Secure Boot Advanced Targeting::   Embedded information for generation number based revocation
--* Measured Boot::                    Measuring boot components
--* Lockdown::                         Lockdown when booting on a secure setup
--* Signing GRUB itself::              Ensuring the integrity of the GRUB core image
-+* Authentication and authorisation::   Users and access control
-+* Using GPG-style digital signatures:: Booting digitally signed code
-+* Using appended signatures::          An alternative approach to booting digitally signed code
-+* UEFI secure boot and shim::          Booting digitally signed PE files
-+* Secure Boot Advanced Targeting::     Embedded information for generation number based revocation
-+* Measured Boot::                      Measuring boot components
-+* Lockdown::                           Lockdown when booting on a secure setup
-+* Signing GRUB itself::                Ensuring the integrity of the GRUB core image
- @end menu
- 
- @node Authentication and authorisation
-@@ -5869,8 +5952,8 @@ generating configuration files with authentication.  You can use
- adding @kbd{set superusers=} and @kbd{password} or @kbd{password_pbkdf2}
- commands.
- 
--@node Using digital signatures
--@section Using digital signatures in GRUB
-+@node Using GPG-style digital signatures
-+@section Using GPG-style digital signatures in GRUB
- 
- GRUB's @file{core.img} can optionally provide enforcement that all files
- subsequently read from disk are covered by a valid digital signature.
-@@ -5953,6 +6036,82 @@ or BIOS) configuration to cause the machine to boot from a different
- (attacker-controlled) device.  GRUB is at best only one link in a
- secure boot chain.
- 
-+@node Using appended signatures
-+@section Using appended signatures in GRUB
-+
-+GRUB supports verifying Linux-style 'appended signatures' for secure boot.
-+Appended signatures are PKCS#7 messages containing a signature over the
-+contents of a file, plus some metadata, appended to the end of a file. A file
-+with an appended signature ends with the magic string:
-+
-+@example
-+~Module signature appended~\n
-+@end example
-+
-+where @code{\n} represents the carriage-return character, @code{0x0a}.
-+
-+To enable appended signature verification, load the appendedsig module and an
-+x509 certificate for verification. Building the appendedsig module into the
-+core grub image is recommended.
-+
-+Certificates can be managed at boot time using the @pxref{trust_certificate},
-+@pxref{distrust_certificate} and @pxref{list_certificates} commands.
-+Certificates can also be built in to the core image using the @code{--x509}
-+parameter to @command{grub-install} or @command{grub-mkimage}.
-+
-+A file can be explictly verified using the @pxref{verify_appended} command.
-+
-+Only signatures made with the SHA-256 or SHA-512 hash algorithm are supported,
-+and only RSA signatures are supported.
-+
-+A file can be signed with the @command{sign-file} utility supplied with the
-+Linux kernel source. For example, if you have @code{signing.key} as the private
-+key and @code{certificate.der} as the x509 certificate containing the public key:
-+
-+@example
-+sign-file SHA256 signing.key certificate.der vmlinux vmlinux.signed
-+@end example
-+
-+Enforcement of signature verification is controlled by the
-+@code{check_appended_signatures} variable. Verification will only take place
-+when files are loaded if the variable is set to @code{enforce}. If a
-+certificate is built into the grub core image with the @code{--x509} parameter,
-+the variable will be automatically set to @code{enforce} when the appendedsig
-+module is loaded.
-+
-+Unlike GPG-style signatures, not all files loaded by GRUB are required to be
-+signed. Once verification is turned on, the following file types must carry
-+appended signatures:
-+
-+@enumerate
-+@item Linux, Multiboot, BSD, XNU and Plan9 kernels
-+@item Grub modules, except those built in to the core image
-+@item Any new certificate files to be trusted
-+@end enumerate
-+
-+ACPI tables and Device Tree images will not be checked for appended signatures
-+but must be verified by another mechanism such as GPG-style signatures before
-+they will be loaded.
-+
-+No attempt is made to validate any other file type. In particular,
-+chain-loaded binaries are not verified - if your platform supports
-+chain-loading and this cannot be disabled, consider an alternative secure
-+boot mechanism.
-+
-+As with GPG-style appended signatures, signature checking does @strong{not}
-+stop an attacker with console access from dropping manually to the GRUB
-+console and executing:
-+
-+@example
-+set check_appended_signatures=no
-+@end example
-+
-+Refer to the section on password-protecting GRUB (@pxref{Authentication
-+and authorisation}) for more information on preventing this.
-+
-+Additionally, special care must be taken around the @command{loadenv} command,
-+which can be used to turn off @code{check_appended_signature}.
-+
- @node UEFI secure boot and shim
- @section UEFI secure boot and shim support
- 
--- 
-2.30.2
+A large set of patches addressing bootHole vulnerability (https://lists.gnu=
+.org/archive/html/grub-devel/2021-03/msg00007.html) have been merged in the=
+ Grub 2.06 version. Does this change the way images are signed or is there =
+any other change introduced that required UEFI secure boot to be handled di=
+fferently on the platform.
 
+Request any suggestion that would help validate UEFI secure boot with Grub =
+2.06 and later version.
+
+Thanks,
+Sayanta
 
