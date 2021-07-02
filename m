@@ -1,172 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1lyyXA-0003ht-4E
-	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2021 11:23:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52200)
+	id 1lzODL-0006ci-DL
+	for mharc-grub-devel@gnu.org; Fri, 02 Jul 2021 14:48:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46258)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Sayanta.Pattanayak@arm.com>)
- id 1lyyX8-0003hF-6G
- for grub-devel@gnu.org; Thu, 01 Jul 2021 11:23:18 -0400
-Received: from mail-db8eur05on2044.outbound.protection.outlook.com
- ([40.107.20.44]:30720 helo=EUR05-DB8-obe.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Sayanta.Pattanayak@arm.com>)
- id 1lyyX5-0006cH-8q
- for grub-devel@gnu.org; Thu, 01 Jul 2021 11:23:17 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=armh.onmicrosoft.com; 
- s=selector2-armh-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1VT0UWUxCx606yKpl09iUwFRSqlxa6reu8MMsfmLbeo=;
- b=wVR0dkg7+HGQdUO69QNvsIOpEFq5f0k3ev+ESuXqX7stZFa21DPME8M/FzPFh4R2lRjjDJ8pMFJWl6w3+rUYKn3mkeow27TYg2ML6AjCGHZaHhCsgRuW3F9JRpcwgOjJKh1KDR0PEoPdGqwTM/xHlhZ+i8SqFKrtinXHr7hIMbE=
-Received: from AM6P195CA0070.EURP195.PROD.OUTLOOK.COM (2603:10a6:209:87::47)
- by VE1PR08MB5117.eurprd08.prod.outlook.com (2603:10a6:803:109::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4287.23; Thu, 1 Jul
- 2021 15:23:11 +0000
-Received: from VE1EUR03FT043.eop-EUR03.prod.protection.outlook.com
- (2603:10a6:209:87:cafe::64) by AM6P195CA0070.outlook.office365.com
- (2603:10a6:209:87::47) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4287.22 via Frontend
- Transport; Thu, 1 Jul 2021 15:23:11 +0000
-X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 63.35.35.123)
- smtp.mailfrom=arm.com; gnu.org; dkim=pass (signature was verified)
- header.d=armh.onmicrosoft.com;gnu.org; dmarc=pass action=none
- header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 63.35.35.123 as permitted sender) receiver=protection.outlook.com;
- client-ip=63.35.35.123; helo=64aa7808-outbound-1.mta.getcheckrecipient.com;
-Received: from 64aa7808-outbound-1.mta.getcheckrecipient.com (63.35.35.123) by
- VE1EUR03FT043.mail.protection.outlook.com (10.152.19.122) with
- Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.4287.22 via Frontend Transport; Thu, 1 Jul 2021 15:23:11 +0000
-Received: ("Tessian outbound f29a5a293366:v97");
- Thu, 01 Jul 2021 15:23:11 +0000
-X-CR-MTA-TID: 64aa7808
-Received: from 5458b900964e.1
- by 64aa7808-outbound-1.mta.getcheckrecipient.com id
- 849D9394-537E-48C2-81E8-6E3E0A4D8651.1; 
- Thu, 01 Jul 2021 15:23:05 +0000
-Received: from EUR02-VE1-obe.outbound.protection.outlook.com
- by 64aa7808-outbound-1.mta.getcheckrecipient.com with ESMTPS id 5458b900964e.1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384);
- Thu, 01 Jul 2021 15:23:05 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=AyTpRdVI02nJrHeGTSHmaZMJnDnYlDuiDXRbcajx4T9f2cERNwAyU6f9OKcrMkdWPevCE9z4ibmUoff8x3KGWassoNNoD0IlncyitSFN2e4l25lrmSMkoF7TENwvLRUdSREwX40V2bq5ou726pVV6WMyoODrSIznMDHf9h3LdtElhbSCHFD/D+CvZJMCi7USW9THe2tRmbeve/Myer3sEGzeHJ2Z8oji4lRev1gPoC6+QNArDS1XpbaXIM3XhLnMJ9H95RIXKlJQhuV/35ZOYLNcIrt7yH5HuEqXycCopxujWP7d3z5tBLAWA5tI1QFubV3KNi/zFjwhjx9k2caacw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1VT0UWUxCx606yKpl09iUwFRSqlxa6reu8MMsfmLbeo=;
- b=MaN9asTiYs9ciq/oYXPKXwFubaDJPzzl9lRgXAPcrGy/R31ITHJEPRrwUSUKIaF0QFAcnx/jy152OIw2Vpb9WwYzb3wEbQzGrr/uqahsvjQ1bYhFYNwWdvQ/DNYwPCYWyWoJDvsjDkUB/6wAb26tCK1d4s6zwl4m2Jrq2+rXKrcVrBWwQOV8jCXbDUwYqvMsz66AwlWa78aR7Y5v6mdgX0Nd9HcSP3hXnScZv5ekwxOgrp+kp6WeV1PSgxelFGNB6H8UCNP1ZKx6w6t83uMORt7VLK3xmU4xHFyq/hJz3zvzZFbHGd0akC+ogyCFc8uWdASQ4OUCh1bwUlmwz4z+Dw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=armh.onmicrosoft.com; 
- s=selector2-armh-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1VT0UWUxCx606yKpl09iUwFRSqlxa6reu8MMsfmLbeo=;
- b=wVR0dkg7+HGQdUO69QNvsIOpEFq5f0k3ev+ESuXqX7stZFa21DPME8M/FzPFh4R2lRjjDJ8pMFJWl6w3+rUYKn3mkeow27TYg2ML6AjCGHZaHhCsgRuW3F9JRpcwgOjJKh1KDR0PEoPdGqwTM/xHlhZ+i8SqFKrtinXHr7hIMbE=
-Received: from VI1PR08MB4477.eurprd08.prod.outlook.com (2603:10a6:803:fb::22)
- by VI1PR0801MB1630.eurprd08.prod.outlook.com (2603:10a6:800:59::9)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4287.23; Thu, 1 Jul
- 2021 15:23:03 +0000
-Received: from VI1PR08MB4477.eurprd08.prod.outlook.com
- ([fe80::880a:c057:37d4:2774]) by VI1PR08MB4477.eurprd08.prod.outlook.com
- ([fe80::880a:c057:37d4:2774%4]) with mapi id 15.20.4264.026; Thu, 1 Jul 2021
- 15:23:03 +0000
-From: Sayanta Pattanayak <Sayanta.Pattanayak@arm.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-CC: nd <nd@arm.com>
-Subject: UEFI Secureboot not succeeding with Grub 2.06 and later version 
-Thread-Topic: UEFI Secureboot not succeeding with Grub 2.06 and later version 
-Thread-Index: AddujAttcJOp6dtDRiq/nOgSjaBQgA==
-Date: Thu, 1 Jul 2021 15:23:03 +0000
-Message-ID: <VI1PR08MB4477494D36C2590032C9BA6798009@VI1PR08MB4477.eurprd08.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ts-tracking-id: 9FBFAF7614EEE24488482B7721C9ED68.0
-x-checkrecipientchecked: true
-Authentication-Results-Original: gnu.org; dkim=none (message not signed)
- header.d=none;gnu.org; dmarc=none action=none header.from=arm.com;
-x-originating-ip: [49.37.82.50]
-x-ms-publictraffictype: Email
-X-MS-Office365-Filtering-Correlation-Id: 172e47b2-44a5-423e-db98-08d93ca42370
-x-ms-traffictypediagnostic: VI1PR0801MB1630:|VE1PR08MB5117:
-X-Microsoft-Antispam-PRVS: <VE1PR08MB511771B5AE71D2CC4C673EB398009@VE1PR08MB5117.eurprd08.prod.outlook.com>
-x-checkrecipientrouted: true
-nodisclaimer: true
-x-ms-oob-tlc-oobclassifiers: OLM:9508;OLM:9508;
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam-Untrusted: BCL:0;
-X-Microsoft-Antispam-Message-Info-Original: r5DlDAGDa8nxzv4hQ7sTmdyZTGIMrK8KYNAAayNftLNKUIlezWs8/fPZ1IzNXieCO6IZ6NSKqaFWGxhJeUjVUbPSJjoOt3WDrD9hiGmJB8YrVQLwN+184mhMTxtcoo7MdBylvaspUHdTVy+cFpiGxsOO+uKoXoWSe/uZolshuScPCgpA/+Ryky899yaylZnLIXkzDGmOnRMxd0HN/fM0Zm90V/dVrihW+R74FcUkcKOc7D4PFqZ/qV3bf7HH1Au95k7k+WC+cUdAsvmQ6QKb0VzZif8bxTr445zii9BPhoBYUYA651B7E5paKLsFKKuppI0ht0C1BalUGWu2b/qPB1VrVLOQtsedIRtW80exxvcRWrlAKJ/5PvL55JyHqE4X2qkl2e5d5unZJnBZ10QKJtxm8EXXyAO6qNomkuMvCr8p99zqBXWHSITWj9LdGs0LQPZ0GmcEgC/ib2RbZZZ7J17djKkGCijBzqD5rcngGJxWNtGHpuQy4LCUdf8MksoJ7x/iNDrG2QpcWA4PKPVeanWbQO24zPeu8KlFRLqL2ln5Z73V0Dq+kses9ISJViMjMqPCkW/2o+6R5g2rmQLPz4QDC8GGk6lwLIBD59ATs4O5KntePDk9fTYMD3EKSjX7olfZC4kkcKyPKJxzCEj/fiDAULQynY47W2a5ithYqUjip0lnSkuKLnQp12DgI0WM5r7/l8KvHbpEFA9uwme1bWcy2bkMb3wVz3COK6Gg2hitAacw9Y5KxzDXniXqsCT8
-X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255; CTRY:; LANG:en;
- SCL:1; SRV:; IPV:NLI; SFV:NSPM; H:VI1PR08MB4477.eurprd08.prod.outlook.com;
- PTR:; CAT:NONE;
- SFS:(4636009)(396003)(346002)(376002)(136003)(366004)(39860400002)(83380400001)(4743002)(71200400001)(478600001)(55016002)(52536014)(9686003)(6916009)(26005)(8936002)(186003)(6506007)(7696005)(66946007)(4326008)(76116006)(86362001)(2906002)(316002)(33656002)(38100700002)(5660300002)(122000001)(64756008)(8676002)(66556008)(66446008)(66476007);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?guMmcmLe0EROCDD8SrLw/4h4F8h2irpfr8G0q6jRNoK+gnOBJS3YqJYsYi4u?=
- =?us-ascii?Q?8Rxknqi+PoonGc/S4pnyBEpDeS8FKUPdiJxMia9Cv++4BaoKZyN0Y3GCMAul?=
- =?us-ascii?Q?W07Npp5OgE8OLmqbqwMrWBVRwvV3YeVidteg9ELIF+vp5kQv3wInXYa7KXlY?=
- =?us-ascii?Q?VGGok8si5etP7nZcSZ+md190Y4T/k7snxOVbkFcymNcKZykatkdFLCuLfVJW?=
- =?us-ascii?Q?gHqur15TUVGwcRcC1QnfMy1W6aqWDOLfTd3ZH38qge0Ujr0BbohiqbXM0cEC?=
- =?us-ascii?Q?hIlpVwwl0KAbcdNeYN+okWsFpYmCtJUiv3RGf401SBeQeGIBIvQQc2RjETvD?=
- =?us-ascii?Q?OZlAnuW9iSFOJi8fb0FLt8vgj/Jbtd+fkYpGoLOTFgBszBOvwOBMdhQTL3Ef?=
- =?us-ascii?Q?5P4uR1MQjyXE8H7QMdJdN9AKZTHVd8EqDZlW51ndfz9eTq6TDV3i3esc2Sll?=
- =?us-ascii?Q?A+OhtjaZTrnqb3DZbY7/V7FOaBsuPsbjvcsBzXUmP8N/mvvYh86UPTNBkWcy?=
- =?us-ascii?Q?bD+NBPJJ+ta49/qLcHLqDKkSfav2urT2JVcyxpoxDpptQnSJur/MJDf+1gCS?=
- =?us-ascii?Q?W/5mnYOahK7vMWYlpV9HTGFHcza84E/UGdGduMiNGT6BcrARH5ILhzhcOCu/?=
- =?us-ascii?Q?YDyLgLEePSgpVXgLZ1C2rWVOuwN3cQ2Poxh6NtToODZ3rmHH0e+sfYNT9mtW?=
- =?us-ascii?Q?Lu7rOEzL8Lvt/72d/yVtqFrUQALCeDjF9rt0t8azsdT/E/Kgj4Ncqd+K0gvI?=
- =?us-ascii?Q?WghOXemQSiEsarJdZg9RtchR538ZjbmGlYO4wnZsHyETeENgQ7dGy2+l2Cwx?=
- =?us-ascii?Q?CPdfCYOZEpAPfPhpT4pCzIlmltDcVFLUkAd2XPBQHo3NOCp8rzNXPJBuW2YB?=
- =?us-ascii?Q?aI5MCQBtL5YqYIttnEokClnpqmLQjSOwOv5fgrB9b1QJ8O1sGuEM2Bm/2jmr?=
- =?us-ascii?Q?nOrEnW2vBKqDLD9pwIBYdl6v3mj2892N6EaCXb+bKbdevGRR/xSmngaNNavP?=
- =?us-ascii?Q?2NBA5Cb6Lkw1QVUVwrhu4Bted/ulUxBdfBUv0AV5CzVdiUHyHxxaxAm2vuRZ?=
- =?us-ascii?Q?N0b0Wq2UViJ5jcjAk9RBvbkVgyGivWXcdLTPdEUJn+jSx3o4wK5w/pmdKyBb?=
- =?us-ascii?Q?sZ7qlIwq4t+vQmmj+a2YImsudGqfzGcNZZoUNTRl8NNqhYSx9rGdP1h09vvf?=
- =?us-ascii?Q?gAR2u0cYXdxyIzehZExxaPVtXZei5gUcA0ifTXYH1+/ibKYsSOoP2tenqgtq?=
- =?us-ascii?Q?MrC4W8GZLFpe4RAzKLfAHrncI6WwO5qVgw1o27/eNWvVXaLlI1yLjLSH3fRq?=
- =?us-ascii?Q?+7s=3D?=
-x-ms-exchange-transport-forked: True
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+ (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
+ id 1lzODK-0006cY-1w
+ for grub-devel@gnu.org; Fri, 02 Jul 2021 14:48:34 -0400
+Received: from mail-yb1-xb32.google.com ([2607:f8b0:4864:20::b32]:46792)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
+ id 1lzODG-0002Jt-Un
+ for grub-devel@gnu.org; Fri, 02 Jul 2021 14:48:33 -0400
+Received: by mail-yb1-xb32.google.com with SMTP id i18so17808707yba.13
+ for <grub-devel@gnu.org>; Fri, 02 Jul 2021 11:48:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=atishpatra.org; s=google;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=W7yQdmrhcU8c+WR0vvR+9Bcgt6CtyI5bNSB6/eeOKuQ=;
+ b=f7GGgQ1bTxviA4LE8MNDCeS7GtgJeK8Ym6Z9TFjrLFOV4t7uE9joOb/z+41yzCuo3J
+ 2p1yl2Sw0SgYc2pAMMM6XCLTSYtsuWIWVIYxAhe4w2pUe4iFD03u93bLlC9zBP32W+Fh
+ k/MXdo55wj05CdPNtCqzh0/hwXu6/KWlt2YOY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=W7yQdmrhcU8c+WR0vvR+9Bcgt6CtyI5bNSB6/eeOKuQ=;
+ b=md4fwH4oXjD/WRn1/CqQbu0AbTo+w+NDlDUXZgcA1pBONfAP2W/VkqmG+90N4/S4S/
+ yAnSI4pK+BQpWezGPwVcyFK9awkCqw0oFqhwiQbPCq7MjBKme5u2f/p2AXL1jUZHUTur
+ gVxCCuuaJhKv0HNTF7kxrzDkce9cRxiFcCm1EPj6rNpn7+WLe3mn+6CMM8PRGuwiAowc
+ 9q5H2hK4P24eXr2HIiJiDk8ItGH875wwpETGX4Bsu2sG+oTUhhwv2zjTkLLsqp5hjnE3
+ ZlWavmq8mXJ1pn4cO0MEuhZrGy7FiDdnSYGVO+F7VzF6hinnPtdvsiTVfF0uYM+3dYdp
+ qD0A==
+X-Gm-Message-State: AOAM533wJ2X2T7GvQKSPiQ7WAa9E4OpcmGf1lg/dpFGUbVyty6T+pjWJ
+ +vd8BqJgw4NTh9f+vxWeFuXMpiTKMYORBXyX3fWc
+X-Google-Smtp-Source: ABdhPJzU7LNCBIG1H7G0ZhSBAWgi0yv56CQgaYkli7lmXI2NexnP4cbsxGkSF9biuaJmopmPpRMYDcQARRZXtvHJiAU=
+X-Received: by 2002:a25:3bcb:: with SMTP id i194mr1025047yba.442.1625251708514; 
+ Fri, 02 Jul 2021 11:48:28 -0700 (PDT)
 MIME-Version: 1.0
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR0801MB1630
-Original-Authentication-Results: gnu.org; dkim=none (message not signed)
- header.d=none;gnu.org; dmarc=none action=none header.from=arm.com;
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: VE1EUR03FT043.eop-EUR03.prod.protection.outlook.com
-X-MS-Office365-Filtering-Correlation-Id-Prvs: cd13c630-d271-48ed-39ad-08d93ca41e76
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: qDAz+lAKqYSnLUGs+GudwYchNqCx2Tj6TLM8NBopX/e4JlAZjpIUexS9oUgs2en+workJOLlbU9YV1ieV0Ci1gVDgNm+Uz9LRlGBWFee5EGUotjjudrBUfKVEqpIeB1JgnKIqk5POuVAU3Cdp8yvtfZN0CQB0c6IAPGWHtnGtrQRldrhcqlueCLFrhJUBTIPD4uejH7X3jvr26uGyruU7TPnj2LYCiR2ga7N2g5pSSwZ1oEF7hoj2eRdQGABVdp7gSQpYAg5MMivT7oHlV43WDOSo8znEMOvDq3J82CkrLePjtVsCG0JBwMSvhnSyp4baPIYHtgRvibTA6F/LX0uh7I9+t912i3tJG/rNKhscsF9nGIgUIdSfO2bG1D0ysLUh0AB/xGJKUTZDhpKCAW4xoXqbqjFJXIXSd7Q2Mr0NmIk4GhQwcIXODaqSS9AtXTAc2UiI3oH9vxCP1F6k5jXyRSIrheLk3CbTsBsRKS5RIeZNz6EtUoNr+qkDpEJsymZHSjM1VVt/SQmKjx+TeOTwhH3dNk5nG3Q9sGmwyZjjHT+NM/RfXOyzqd1tsq+BJHn70Zvm0XylU+3SB/8mC+vEZaTlcWlXQuzfwmoN5yYF2C8HK0T6ovnhxDnP6X69z1Pjhe91kiot//To2LS/jHsG/NK5vrIvzx+fY7f0BCbKV7HOtO+/F/YOFcf5gNpqxaLOfW3m5Rt12fPv5YIPmX4OegOE89aiJyBZCq/32XRy/Xv/gfc2Rg/kkZNML5VODMRpGaUo6TO0XrbKlzY3S1YqeSTBQt0bHec+p9y7rABvkv344aJG84qB45lBGDdVQnZ
-X-Forefront-Antispam-Report: CIP:63.35.35.123; CTRY:IE; LANG:en; SCL:1; SRV:;
- IPV:CAL; SFV:NSPM; H:64aa7808-outbound-1.mta.getcheckrecipient.com;
- PTR:ec2-63-35-35-123.eu-west-1.compute.amazonaws.com; CAT:NONE;
- SFS:(4636009)(46966006)(36840700001)(55016002)(33656002)(9686003)(2906002)(4743002)(70206006)(47076005)(8936002)(70586007)(4326008)(86362001)(81166007)(186003)(356005)(6916009)(83380400001)(7696005)(8676002)(498600001)(36860700001)(52536014)(5660300002)(26005)(336012)(82310400003)(6506007);
- DIR:OUT; SFP:1101; 
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jul 2021 15:23:11.5348 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 172e47b2-44a5-423e-db98-08d93ca42370
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d; Ip=[63.35.35.123];
- Helo=[64aa7808-outbound-1.mta.getcheckrecipient.com]
-X-MS-Exchange-CrossTenant-AuthSource: VE1EUR03FT043.eop-EUR03.prod.protection.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR08MB5117
-Received-SPF: pass client-ip=40.107.20.44;
- envelope-from=Sayanta.Pattanayak@arm.com;
- helo=EUR05-DB8-obe.outbound.protection.outlook.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
+References: <20210602211235.377366-1-arei@altlinux.org>
+ <8735t4lct1.fsf@igel.home>
+ <cddb3cba-1e6e-1002-5b21-7489c34ed2e9@gmx.de>
+ <cdfa11dd-a170-b8e7-6952-139d663bd6d3@gmx.de>
+ <CAOnJCUJ0LuDvE12-Fw_NjWf2PViWvf3HLj3ZkbJBsXWum=TBxA@mail.gmail.com>
+ <CAMj1kXHGMdzO1NMCFB9o1-fBF2y_TaO4yEDppHaVhdbAHX8Gcg@mail.gmail.com>
+In-Reply-To: <CAMj1kXHGMdzO1NMCFB9o1-fBF2y_TaO4yEDppHaVhdbAHX8Gcg@mail.gmail.com>
+From: Atish Patra <atishp@atishpatra.org>
+Date: Fri, 2 Jul 2021 11:48:17 -0700
+Message-ID: <CAOnJCUKNQXS2BrBONsvRUvWYTygQ6dAbjE2f8suYpgwacgQPtA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/7] Add LoadFile2 and riscv Linux loader
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Andreas Schwab <schwab@linux-m68k.org>, 
+ Atish Patra <Atish.Patra@wdc.com>, Daniel Kiper <dkiper@net-space.pl>, 
+ Leif Lindholm <leif.lindholm@linaro.org>, Nikita Ermakov <arei@altlinux.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b32;
+ envelope-from=atishp@atishpatra.org; helo=mail-yb1-xb32.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -179,35 +76,257 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jul 2021 15:23:18 -0000
+X-List-Received-Date: Fri, 02 Jul 2021 18:48:34 -0000
 
-Hi All,
-I am new to grub and UEFI secure boot and so a beginners question. UEFI sec=
-ureboot on a Arm64 platform works fine with Grub 2.04 version. The linux ke=
-rnel image is authenticated and loaded. But the same with Grub 2.06 version=
- does not progress - following error messages are displayed.
+On Wed, Jun 30, 2021 at 12:26 AM Ard Biesheuvel <ardb@kernel.org> wrote:
+>
+> On Tue, 29 Jun 2021 at 21:13, Atish Patra <atishp@atishpatra.org> wrote:
+> >
+> > On Mon, Jun 28, 2021 at 2:24 PM Heinrich Schuchardt <xypron.glpk@gmx.de> wrote:
+> > >
+> > >
+> > > +cc Ard Biesheuvel <ardb@kernel.org>
+> > >
+> > > Ard, please see question for you below.
+> > >
+> > > On 6/27/21 11:01 PM, Heinrich Schuchardt wrote:
+> > > > On 6/26/21 8:07 PM, Andreas Schwab wrote:
+> > > >> On Jun 03 2021, Nikita Ermakov wrote:
+> > > >>
+> > > >>> This series contains patches to add support for LoadFile2 protocol to
+> > > >>> load
+> > > >>> initrd on EFI systems. Also it contains patches to load Linux kernel
+> > > >>> with EFI
+> > > >>> stub on riscv platforms and unites arm and riscv codes together into
+> > > >>> common
+> > > >>> loader code for EFI systems.
+> > > >>
+> > > >> That doesn't work with a CD image.  When I try to run
+> > > >> http://download.opensuse.org/ports/riscv/tumbleweed/iso/openSUSE-Tumbleweed-NET-riscv64-Media.iso
+> > > >>
+> > > >> with qemu, the initrd fails to load.
+> > > >
+> > > > Please, indicate how you built u-boot.bin.
+> > > >
+> > > >>
+> > > >> $ qemu-system-riscv64 -M virt -nographic -serial mon:stdio -smp 4 -m
+> > > >> 8g -kernel u-boot.bin -drive
+> > > >> format=raw,if=virtio,media=cdrom,file=openSUSE-Tumbleweed-NET-riscv64-Media.iso
+> > > >>
+> > > >
+> > > > This command results in an error
+> > > >
+> > > > qemu-system-riscv64: warning:
+> > > > No -bios option specified. Not loading a firmware.
+> > > >
+> > > > Please, provide a repo with the GRUB code you have been compiling.
+> > > >
+> > > >>
+> > > >> OpenSBI v0.9
+> > > >>     ____                    _____ ____ _____
+> > > >>    / __ \                  / ____|  _ \_   _|
+> > > >>   | |  | |_ __   ___ _ __ | (___ | |_) || |
+> > > >>   | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+> > > >>   | |__| | |_) |  __/ | | |____) | |_) || |_
+> > > >>    \____/| .__/ \___|_| |_|_____/|____/_____|
+> > > >>          | |
+> > > >>          |_|
+> > > >>
+> > > >> Platform Name             : riscv-virtio,qemu
+> > > >> Platform Features         : timer,mfdeleg
+> > > >> Platform HART Count       : 4
+> > > >> Firmware Base             : 0x80000000
+> > > >> Firmware Size             : 124 KB
+> > > >> Runtime SBI Version       : 0.2
+> > > >>
+> > > >> Domain0 Name              : root
+> > > >> Domain0 Boot HART         : 1
+> > > >> Domain0 HARTs             : 0*,1*,2*,3*
+> > > >> Domain0 Region00          : 0x0000000080000000-0x000000008001ffff ()
+> > > >> Domain0 Region01          : 0x0000000000000000-0xffffffffffffffff (R,W,X)
+> > > >> Domain0 Next Address      : 0x0000000080200000
+> > > >> Domain0 Next Arg1         : 0x00000000bf000000
+> > > >> Domain0 Next Mode         : S-mode
+> > > >> Domain0 SysReset          : yes
+> > > >>
+> > > >> Boot HART ID              : 1
+> > > >> Boot HART Domain          : root
+> > > >> Boot HART ISA             : rv64imafdcsu
+> > > >> Boot HART Features        : scounteren,mcounteren,time
+> > > >> Boot HART PMP Count       : 16
+> > > >> Boot HART PMP Granularity : 4
+> > > >> Boot HART PMP Address Bits: 54
+> > > >> Boot HART MHPM Count      : 0
+> > > >> Boot HART MHPM Count      : 0
+> > > >> Boot HART MIDELEG         : 0x0000000000000222
+> > > >> Boot HART MEDELEG         : 0x000000000000b109
+> > > >>
+> > > >>
+> > > >> U-Boot 2021.04 (Jun 09 2021 - 00:00:00 +0000)
+> > > >>
+> > > >> CPU:   rv64imafdcsu
+> > > >> Model: riscv-virtio,qemu
+> > > >> DRAM:  8 GiB
+> > > >> In:    uart@10000000
+> > > >> Out:   uart@10000000
+> > > >> Err:   uart@10000000
+> > > >> Net:   No ethernet found.
+> > > >> Hit any key to stop autoboot:  0
+> > > >>
+> > > >> Device 0: 1af4 VirtIO Block Device
+> > > >>              Type: Hard Disk
+> > > >>              Capacity: 225.7 MB = 0.2 GB (462376 x 512)
+> > > >> ... is now current device
+> > > >> ** Invalid partition 3 **
+> > > >> ** Invalid partition 4 **
+> > > >> ** Invalid partition 2 **
+> > > >> Scanning virtio 0:1...
+> > > >> ** Unable to read file / **
+> > > >> Failed to load '/'
+> > > >> libfdt fdt_check_header(): FDT_ERR_BADMAGIC
+> > > >> Scanning disk virtio-blk#8...
+> > > >> Found 2 disks
+> > > >> No EFI system partition
+> > > >> BootOrder not defined
+> > > >> EFI boot manager: Cannot load any image
+> > > >> Found EFI removable media binary efi/boot/bootriscv64.efi
+> > > >
+> > > > When I press 'e' in GRUB I see:
+> > > >
+> > > > setparams 'Installation'
+> > > > set gfxpayload=keep
+> > > > echo 'Loading kernel ...'
+> > > > linux /boot/riscv64/linux splash=silent
+> > > >                                                        echo 'Loading
+> > > > initial ramdisk ...'                                         initrd
+> > > > /boot/riscv64/initrd
+> > > >
+> > > > With debug=all I get as output:
+> > > >
+> > > > kern/verifiers.c:88: file: /boot/riscv64/initrd type: 131076
+> > > > loader/efi/linux.c:368: LoadFile2 initrd loading protocol installed
+> > > >
+> > > > With a bit of debugging enabled in U-Boot:
+> > > >
+> > > >        EFI: Call: image_obj->entry(image_handle, &systab)
+> > > >          EFI: Entry efi_open_protocol(00000000ff751310,
+> > > > EFI_LOADED_IMAGE_PROTOCOL_GUID, 00000000ff73a6e0, 00000000ff750050,
+> > > > 0000000000000000, 0x1)
+> > > >          EFI: Exit: efi_open_protocol: 0
+> > > > EFI stub: Booting Linux Kernel...
+> > > >          EFI: Entry efi_locate_handle_ext(2,
+> > > > EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID, 0000000000000000, 00000000ff73a740,
+> > > > 0000000000000000)
+> > > >          EFI: Exit: efi_locate_handle_ext: 14
+> > > >          EFI: Entry efi_locate_protocol(EFI_TPM2_GUID, 0000000000000000,
+> > > > 00000000ff73a648)
+> > > >          EFI: Exit: efi_locate_protocol: 14
+> > > > EFI stub: Using DTB from configuration table
+> > > >          EFI: Entry efi_locate_device_path(EFI_LOAD_FILE2_PROTOCOL_GUID,
+> > > > 00000000ff73a648, 00000000ff73a668)
+> > > >            EFI: Call: efi_locate_handle_buffer(BY_PROTOCOL, protocol,
+> > > > NULL, &no_handles, &handles)
+> > > >              EFI: Entry efi_locate_handle_buffer(2,
+> > > > EFI_LOAD_FILE2_PROTOCOL_GUID, 0000000000000000, 00000000ff73a5d8,
+> > > > 00000000ff73a5d0)
+> > > >              EFI: Exit: efi_locate_handle_buffer: 0
+> > > >            EFI: 0 returned by efi_locate_handle_buffer(BY_PROTOCOL,
+> > > > protocol, NULL, &no_handles, &handles)
+> > > >          EFI: Exit: efi_locate_device_path: 0
+> > > >          EFI: Entry efi_open_protocol(00000000ff74c8b0,
+> > > > EFI_LOAD_FILE2_PROTOCOL_GUID, 00000000ff73a650, 00000000ff750050,
+> > > > 0000000000000000, 0x1)
+> > > >          EFI: Exit: efi_open_protocol: 0
+> > > >          EFI: Exit: efi_open_protocol: 0
+> > > >          EFI: Entry efi_allocate_pages_ext(AllocateMaxAddress,
+> > > > EfiLoaderData, 0xc024, 00000000ff73a618)
+> > > >          EFI: Exit: efi_allocate_pages_ext: 9 (EFI_OUT_OF_RESOURCES)
+> > > >
+> > > > EFI stub: ERROR: Failed to load initrd!
+> > > >
+> > > > The LOAD_FILE2 protocol was successfully opened on the handle ff74c8b0
+> > > > where it was installed by GRUB.
+> > > >
+> > > > *Allocating memory for the initrd fails.*
+> > > >
+> > > > 0xC024 pages are requested below 0x901fffff.
+> > > >
+> > > > This is the memory map when the call is executed:
+> > > >
+> > > > Type             Start            End              Attributes
+> > > > ================ ================ ================ ==========
+> > > > BOOT DATA        0000000100000000-0000000280000000 WB
+> > > > LOADER DATA      00000000fff62000-0000000100000000 WB
+> > > > RUNTIME CODE     00000000fff61000-00000000fff62000 WB|RT
+> > > > LOADER DATA      00000000fe73f000-00000000fff61000 WB
+> > > > BOOT DATA        00000000fe73d000-00000000fe73f000 WB
+> > > > RESERVED         00000000fe73c000-00000000fe73d000 WB
+> > > > BOOT DATA        00000000fe73a000-00000000fe73c000 WB
+> > > > RESERVED         00000000fe739000-00000000fe73a000 WB
+> > > > RUNTIME DATA     00000000fe735000-00000000fe739000 WB|RT
+> > > > BOOT DATA        00000000fe734000-00000000fe735000 WB
+> > > > RUNTIME DATA     00000000fe730000-00000000fe734000 WB|RT
+> > > > BOOT DATA        00000000fe72f000-00000000fe730000 WB
+> > > > RESERVED         00000000fe728000-00000000fe72f000 WB
+> > > > LOADER CODE      00000000fe4aa000-00000000fe728000 WB
+> > > > LOADER DATA      00000000fe4a9000-00000000fe4aa000 WB
+> > > > BOOT DATA        00000000fe4a8000-00000000fe4a9000 WB
+> > > > RESERVED         00000000fe4a6000-00000000fe4a8000 WB
+> > > > LOADER DATA      00000000fe4a3000-00000000fe4a6000 WB
+> > > > LOADER CODE      00000000deb8d000-00000000fe4a3000 WB
+> > > > LOADER DATA      00000000dd620000-00000000deb8d000 WB
+> > > > LOADER CODE      00000000dbfc3000-00000000dd620000 WB
+> > > > BOOT DATA        00000000dbfc2000-00000000dbfc3000 WB
+> > > > CONVENTIONAL     0000000087f05000-00000000dbfc2000 WB
+> > > > ACPI RECLAIM MEM 0000000087efb000-0000000087f05000 WB
+> > > > CONVENTIONAL     000000008185d000-0000000087efb000 WB
+> > > > LOADER DATA      0000000080200000-000000008185d000 WB
+> > > > CONVENTIONAL     0000000080040000-0000000080200000 WB
+> > > > BOOT DATA        0000000080000000-0000000080040000 WB
+> > > >
+> > > > 0x901fffff - 0x1000 * 0xC024 = 0x841DBFFF
+> > > >
+> > > > So U-Boot is correct in indicating that the memory is not available at
+> > > > the required low address.
+> > > >
+> > > > In Linux efi_load_initrd() is called with parameter hard_limit being the
+> > > > 'minimum size of allocated memory'. But this parameter is passed to
+> >
+> > The function comment header should be updated to reflect the correct usage. No ?
+> >
+>
+> Agreed. The allocation limits are physical upper bounds, not sizes.
+>
 
-error: shim_lock protocol not found.
-error: you need to load the kernel first.
+I will send the patch.
 
-With reference of "https://www.mail-archive.com/help-grub@gnu.org/msg05375.=
-html", created Grub image with "--disable-shim-lock" option. This change so=
-lved the "shim_lock" error but then the following error message started app=
-earing-
+> > > > efi_load_initrd_dev_path() as 'upper limit for the initrd memory
+> > > > allocation' and further to efi_allocate_pages() as 'the address that the
+> > > > last allocated memory page shall not exceed'.
+> > > >
+> > > > @Ard
+> > > > Why does Linux require allocating the memory below 0x901fffff which is
+> > > > the value of 'minimum size of allocated memory'? I think initrd can be
+> > > > allocated anywhere in memory even above 4GiB.
+> > > >
+> >
+> > That should be fine. I think this bug was present during initial
+> > porting but never got exposed because I never used
+> > such a big initrd. Thanks for providing the fix.
+> >
+>
+> I don't know about RISC-V in particular, but in general, there are
+> limits to where the initrd can be loaded, depending on how the
+> architecture organizes its linear mapping of DRAM. If no such
+> limitation exists for RISC-V, the code should be updated accordingly.
 
-error: verification requested but nobody cares: /Image.
-error: you need to load the kernel first.
-Press any key to continue...
+I am not aware of any such limitation for RISC-V as long as the initrd
+is placed somewhere that
+doesn't overwrite fdt or kernel image. I believe the U-boot/EDK2 will
+take care of that during allocation itself.
 
-A large set of patches addressing bootHole vulnerability (https://lists.gnu=
-.org/archive/html/grub-devel/2021-03/msg00007.html) have been merged in the=
- Grub 2.06 version. Does this change the way images are signed or is there =
-any other change introduced that required UEFI secure boot to be handled di=
-fferently on the platform.
-
-Request any suggestion that would help validate UEFI secure boot with Grub =
-2.06 and later version.
-
-Thanks,
-Sayanta
+I will cross-check anyways in case I missed something.
+-- 
+Regards,
+Atish
 
