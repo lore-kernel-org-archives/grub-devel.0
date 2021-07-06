@@ -1,68 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m0gyS-0007kp-9S
-	for mharc-grub-devel@gnu.org; Tue, 06 Jul 2021 05:02:36 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57806)
+	id 1m0gyT-0007qJ-W4
+	for mharc-grub-devel@gnu.org; Tue, 06 Jul 2021 05:02:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57812)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1m0gyP-0007dy-Uf
- for grub-devel@gnu.org; Tue, 06 Jul 2021 05:02:33 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:29160)
+ id 1m0gyR-0007j8-Op
+ for grub-devel@gnu.org; Tue, 06 Jul 2021 05:02:35 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:39982)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1m0gyM-00028f-GY
- for grub-devel@gnu.org; Tue, 06 Jul 2021 05:02:33 -0400
+ id 1m0gyM-00028S-4R
+ for grub-devel@gnu.org; Tue, 06 Jul 2021 05:02:35 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1625562149;
+ s=mimecast20190719; t=1625562148;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=MqfiJ1PaInSGkkh9ryodhkRdAuVr5emXt28vX8Y3rHo=;
- b=VgxMh30GPpfZPUWX6ExHJiSHQuy4d/2eQU4ark1/y609JW4LxFldPEKqPcskb8lGznViEL
- Iqp+E0vjXUGWnJ1Z2RC1f6fAUyk2j/NDYpP3BRs/ARzkDlHqltZafm74zfRTx8jKi1gkUF
- CVwn+x4cslL78zzNbWaDvO8mK+a9gmY=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-112-E-EMHe_LMY-mHkH2DdpRUw-1; Tue, 06 Jul 2021 05:02:28 -0400
-X-MC-Unique: E-EMHe_LMY-mHkH2DdpRUw-1
-Received: by mail-wm1-f72.google.com with SMTP id
- m5-20020a05600c3b05b029020c34fd31cfso832899wms.4
- for <grub-devel@gnu.org>; Tue, 06 Jul 2021 02:02:28 -0700 (PDT)
+ bh=mnLHYgXHtt50Xs1ngR+e1+tNeXwjRrjGMXpMHRoF0QE=;
+ b=ED6EzKCfe3MOLbyJslLce2dLL0lbFom2oXWOejYTdj3L2BpCxvdOzgKSfZ0hLFTZyqo9rh
+ KcQTQMwDW05WCxt4WJSSIPoJx+BctPdiM+cIFzoGma4qDGD7UZ5avWQbfIGwqticGiAzGC
+ Z6YkeTOBDLBPNqTcVp/Ai4+MavGBtFo=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-604-PhzCTyQsNqS32Fy3gdMZRA-1; Tue, 06 Jul 2021 05:02:27 -0400
+X-MC-Unique: PhzCTyQsNqS32Fy3gdMZRA-1
+Received: by mail-wr1-f69.google.com with SMTP id
+ l12-20020a5d410c0000b029012b4f055c9bso6701725wrp.4
+ for <grub-devel@gnu.org>; Tue, 06 Jul 2021 02:02:27 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=MqfiJ1PaInSGkkh9ryodhkRdAuVr5emXt28vX8Y3rHo=;
- b=M7n5JSmiuD3A9JDz3qyuLDaJbwRA5FspLHONOWmInRL+pHjCkQxeqH9VjMHjdR1XsH
- LVyokd9GrpR2YkkVIQLOSC01zWCmi2AMW5IcF9tu5X/sjqjH3ilAur/FYaX4/+zhSoZt
- IyqgxYJKuXhMsBuKDIewOHvugu6kPyxleMOxVrkIh3cckRVwr96umRpoFR/a7yeUgeij
- gYwOF91p1vatzdADX4U56QYS1qUq5IUurw78u3dS7LnExxvzM/PSk+D1XH/5x90zIEFx
- fzs4xe00D0xZoZ4S6MlcM+OO55Wwa50ktX6bya5I9HewkQ4rPJ8cE8p0MJy2VyZuDfiJ
- lK9Q==
-X-Gm-Message-State: AOAM532qZhDNudiun38cK9FfEh9pD8HX+xfps8Ysxt+Glylo0rd3aqWb
- TXgC9mwtBcS63f9uxabyy9UHborf5cYcZFOWavSX0Yamtu1BJarcCAxRE/T6AyF+elqam6H6JI8
- w19iRhb0obxQ/bfB6pV80d5zUeQFjOXNhNbA0SDfd7OsH3vhXsN6VF2/az22pNQ==
-X-Received: by 2002:a05:6000:1a8f:: with SMTP id
- f15mr20703011wry.260.1625562147416; 
- Tue, 06 Jul 2021 02:02:27 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJw0pkrbZAP17RMaAWpz6B7CxirEbw+WmkG6RGxjkV75anzBdkT29LbeofuNCFktyXGqlvCw8g==
-X-Received: by 2002:a05:6000:1a8f:: with SMTP id
- f15mr20702985wry.260.1625562147249; 
- Tue, 06 Jul 2021 02:02:27 -0700 (PDT)
-Received: from minerva.redhat.com ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id g15sm12224705wmh.16.2021.07.06.02.02.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ bh=mnLHYgXHtt50Xs1ngR+e1+tNeXwjRrjGMXpMHRoF0QE=;
+ b=Pn8uZrWXzJgbVnglgDHS9Dxb39zFAHF4VKsRxxt60JgqaouzqQlLtLL8FjXAZUrVU0
+ +TvoNVdBgRfKkfCXsImUwtQ46L5LqYjLkeMm0D4NNeBo6s8HRvvXJ59VT/j+yz9JcXPO
+ qNgoEPiNt9HJIDsuyvVC/rbeuhqddK+VhZuPrXAIxOVQ19WdOpNE0vqDTezzaac7PSpq
+ NB6ZEw50/YKgYAWga+NRB+gCsDo/6pHQr5tln6XZncmPVgCsMUZs0sE7mGAfMJVWgrGt
+ O0lBk4M777vqs4kXs3jDIBqihtmVhb8xBWKdSmytWWEpui2uLBc8/MIA/nh8R6tQ6Kmp
+ Tj3g==
+X-Gm-Message-State: AOAM5301cieDn/jWhUa4EL9fU62zXqXVH/+t0yaH7g5/8zR8nVozNhB2
+ LtRs6+L9dUGXS156N3aoEP31F51MsdWFMBavFkgRnsxjZDuOnssANqoHz0A6ldlBRH34Yz8P077
+ KFJg72jqdUbkT7ij9Ha4Bv9E40+ajC13GbTDW4PTeclOR62li9eCirQsDKy/ggA==
+X-Received: by 2002:adf:d214:: with SMTP id j20mr15966752wrh.392.1625562146346; 
  Tue, 06 Jul 2021 02:02:26 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJxRR6XmbokQIPykcr84N+ltEwu8YosK03EPMuzn05pTcr7h/uStUss5+hgHjhNaE1b+OTbQDA==
+X-Received: by 2002:adf:d214:: with SMTP id j20mr15966731wrh.392.1625562146118; 
+ Tue, 06 Jul 2021 02:02:26 -0700 (PDT)
+Received: from minerva.redhat.com ([92.176.231.106])
+ by smtp.gmail.com with ESMTPSA id g15sm12224705wmh.16.2021.07.06.02.02.24
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 06 Jul 2021 02:02:25 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Peter Robinson <pbrobinson@gmail.com>, Alberto Ruiz <aruiz@gnome.org>,
  Daniel Kiper <daniel.kiper@oracle.com>,
  Paul Whalen <pwhalen@fedoraproject.org>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH 2/2] efi: Print an error if boot to firmware setup is not
- supported
-Date: Tue,  6 Jul 2021 11:02:15 +0200
-Message-Id: <20210706090215.3724658-3-javierm@redhat.com>
+Subject: [PATCH 1/2] templates: Check for EFI at runtime instead of config
+ generation time
+Date: Tue,  6 Jul 2021 11:02:14 +0200
+Message-Id: <20210706090215.3724658-2-javierm@redhat.com>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <20210706090215.3724658-1-javierm@redhat.com>
 References: <20210706090215.3724658-1-javierm@redhat.com>
@@ -94,93 +92,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Jul 2021 09:02:34 -0000
+X-List-Received-Date: Tue, 06 Jul 2021 09:02:36 -0000
 
-The "fwsetup" command is only registered if the firmware supports booting
-to the firmware setup UI. But it could be possible that the GRUB config
-already contains a "fwsetup" entry, because it was generated in a machine
-that has support for this feature.
+The 30_uefi-firmware template checks if an OsIndicationsSupported UEFI var
+exists and EFI_OS_INDICATIONS_BOOT_TO_FW_UI bit is set, to decide whether
+a "fwsetup" menu entry would be added or not to the GRUB menu.
 
-To prevent users getting a "can't find command `fwsetup`" error if it is
-not supported by the firmware, let's just always register the command but
-print a more accurate message if the firmware doesn't support this option.
+But this has the problem that it will only work if the configuration file
+was created on an UEFI machine that supports booting to a firmware UI.
+
+This for example doesn't support creating GRUB config files when executing
+on systems that support both UEFI and legacy BIOS booting. Since creating
+the config file from legacy BIOS wouldn't allow to access the firmware UI.
+
+To prevent this, make the template to unconditionally create the grub.cfg
+snippet but check at runtime if was booted through UEFI to decide if this
+entry should be added. That way it won't be added when booting with BIOS.
+
+There's no need to check if EFI_OS_INDICATIONS_BOOT_TO_FW_UI bit is set,
+since that's already done by the "fwsetup" command when is executed.
 
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
 
- grub-core/commands/efi/efifwsetup.c | 43 +++++++++++++++--------------
- 1 file changed, 23 insertions(+), 20 deletions(-)
+ util/grub.d/30_uefi-firmware.in | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
-index eaca0328388..328c45e82e0 100644
---- a/grub-core/commands/efi/efifwsetup.c
-+++ b/grub-core/commands/efi/efifwsetup.c
-@@ -27,6 +27,25 @@
+diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware.in
+index d344d3883d7..b6041b55e2a 100644
+--- a/util/grub.d/30_uefi-firmware.in
++++ b/util/grub.d/30_uefi-firmware.in
+@@ -26,19 +26,14 @@ export TEXTDOMAINDIR="@localedir@"
  
- GRUB_MOD_LICENSE ("GPLv3+");
+ . "$pkgdatadir/grub-mkconfig_lib"
  
-+static grub_efi_boolean_t
-+efifwsetup_is_supported (void)
-+{
-+  grub_efi_uint64_t *os_indications_supported = NULL;
-+  grub_size_t oi_size = 0;
-+  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-+
-+  grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
-+			 (void **) &os_indications_supported);
-+
-+  if (!os_indications_supported)
-+    return 0;
-+
-+  if (*os_indications_supported & GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI)
-+    return 1;
-+
-+  return 0;
-+}
-+
- static grub_err_t
- grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
- 		  int argc __attribute__ ((unused)),
-@@ -38,6 +57,10 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
-   grub_size_t oi_size;
-   grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+-EFI_VARS_DIR=/sys/firmware/efi/efivars
+-EFI_GLOBAL_VARIABLE=8be4df61-93ca-11d2-aa0d-00e098032b8c
+-OS_INDICATIONS="$EFI_VARS_DIR/OsIndicationsSupported-$EFI_GLOBAL_VARIABLE"
++LABEL="UEFI Firmware Settings"
  
-+  if (!efifwsetup_is_supported ())
-+	  return grub_error (GRUB_ERR_INVALID_COMMAND,
-+			     N_("Reboot to firmware setup is not supported"));
-+
-   grub_efi_get_variable ("OsIndications", &global, &oi_size,
- 			 (void **) &old_os_indications);
+-if [ -e "$OS_INDICATIONS" ] && \
+-   [ "$(( $(printf 0x%x \'"$(cat $OS_INDICATIONS | cut -b5)"\') & 1 ))" = 1 ]; then
+-  LABEL="UEFI Firmware Settings"
++gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
  
-@@ -56,28 +79,8 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
- 
- static grub_command_t cmd = NULL;
- 
--static grub_efi_boolean_t
--efifwsetup_is_supported (void)
--{
--  grub_efi_uint64_t *os_indications_supported = NULL;
--  grub_size_t oi_size = 0;
--  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+-  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
 -
--  grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
--			 (void **) &os_indications_supported);
--
--  if (!os_indications_supported)
--    return 0;
--
--  if (*os_indications_supported & GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI)
--    return 1;
--
--  return 0;
+-  cat << EOF
+-menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
+-	fwsetup
 -}
--
- GRUB_MOD_INIT (efifwsetup)
- {
--  if (efifwsetup_is_supported ())
-     cmd = grub_register_command ("fwsetup", grub_cmd_fwsetup, NULL,
- 				 N_("Reboot into firmware setup menu."));
- 
+-EOF
++cat << EOF
++if [ "\$grub_platform" = "efi" ]; then
++	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
++		fwsetup
++	}
+ fi
++EOF
 -- 
 2.31.1
 
