@@ -1,37 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m17pg-0007Vk-4J
-	for mharc-grub-devel@gnu.org; Wed, 07 Jul 2021 09:43:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44848)
+	id 1m17y3-00064y-BQ
+	for mharc-grub-devel@gnu.org; Wed, 07 Jul 2021 09:51:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46906)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m17pd-0007O2-QJ
- for grub-devel@gnu.org; Wed, 07 Jul 2021 09:43:17 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:36693)
+ id 1m17y2-00064o-0F
+ for grub-devel@gnu.org; Wed, 07 Jul 2021 09:51:58 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:36705)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m17pc-00064x-47
- for grub-devel@gnu.org; Wed, 07 Jul 2021 09:43:17 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35964 "EHLO
+ id 1m17y0-0006rZ-Fu; Wed, 07 Jul 2021 09:51:57 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35972 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2100282AbhGGNnB (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 7 Jul 2021 15:43:01 +0200
+ id S2108397AbhGGNvy (ORCPT <rfc822;grub-devel@gnu.org> + 1 other);
+ Wed, 7 Jul 2021 15:51:54 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 7 Jul 2021 15:42:58 +0200
+Date: Wed, 7 Jul 2021 15:51:50 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org, Peter Robinson <pbrobinson@gmail.com>,
- Alberto Ruiz <aruiz@gnome.org>, Daniel Kiper <daniel.kiper@oracle.com>,
- Paul Whalen <pwhalen@fedoraproject.org>
-Subject: Re: [PATCH 2/2] efi: Print an error if boot to firmware setup is not
- supported
-Message-ID: <20210707134258.n5p3h5fj3ubouqug@tomti.i.net-space.pl>
-References: <20210706090215.3724658-1-javierm@redhat.com>
- <20210706090215.3724658-3-javierm@redhat.com>
+To: Marius Bakke <marius@gnu.org>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] Adjust deprecated QEMU device name.
+Message-ID: <20210707135150.fhb2oxfzcwijkzw6@tomti.i.net-space.pl>
+References: <20210613131151.16607-1-marius@gnu.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20210706090215.3724658-3-javierm@redhat.com>
+In-Reply-To: <20210613131151.16607-1-marius@gnu.org>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,73 +47,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Jul 2021 13:43:18 -0000
+X-List-Received-Date: Wed, 07 Jul 2021 13:51:58 -0000
 
-On Tue, Jul 06, 2021 at 11:02:15AM +0200, Javier Martinez Canillas wrote:
-> The "fwsetup" command is only registered if the firmware supports booting
-> to the firmware setup UI. But it could be possible that the GRUB config
-> already contains a "fwsetup" entry, because it was generated in a machine
-> that has support for this feature.
->
-> To prevent users getting a "can't find command `fwsetup`" error if it is
-> not supported by the firmware, let's just always register the command but
-> print a more accurate message if the firmware doesn't support this option.
->
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+On Sun, Jun 13, 2021 at 03:11:51PM +0200, Marius Bakke wrote:
+> The 'ide-drive' device was removed in QEMU 6.0.
+
+Could you add your Signed-off-by?
+
+> * tests/ahci_test.in (outfile): s/ide-drive/ide-hd/
+
+Please drop this.
+
 > ---
+>  tests/ahci_test.in | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
->  grub-core/commands/efi/efifwsetup.c | 43 +++++++++++++++--------------
->  1 file changed, 23 insertions(+), 20 deletions(-)
+> diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+> index 7df560462..d844fe680 100644
+> --- a/tests/ahci_test.in
+> +++ b/tests/ahci_test.in
+> @@ -41,7 +41,7 @@ echo "hello" > "$outfile"
 >
-> diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
-> index eaca0328388..328c45e82e0 100644
-> --- a/grub-core/commands/efi/efifwsetup.c
-> +++ b/grub-core/commands/efi/efifwsetup.c
-> @@ -27,6 +27,25 @@
+>  tar cf "$imgfile" "$outfile"
 >
->  GRUB_MOD_LICENSE ("GPLv3+");
->
-> +static grub_efi_boolean_t
-> +efifwsetup_is_supported (void)
-> +{
-> +  grub_efi_uint64_t *os_indications_supported = NULL;
-> +  grub_size_t oi_size = 0;
-> +  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+> -if [ "$(echo "nativedisk; source '(ahci0)/$outfile';" | "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none -device ahci,id=ahci -device ide-drive,drive=disk,bus=ahci.0 " | tail -n 1)" != "Hello World" ]; then
+> +if [ "$(echo "nativedisk; source '(ahci0)/$outfile';" | "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none -device ahci,id=ahci -device ide-hd,drive=disk,bus=ahci.0 " | tail -n 1)" != "Hello World" ]; then
 
-static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-
-AFAICT this should generate smaller code. Hmmm... I think we should add
-a preparatory patch which changes all GUID assignments like that one to
-"static". Could you do that?
-
-> +  grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
-> +			 (void **) &os_indications_supported);
-> +
-> +  if (!os_indications_supported)
-> +    return 0;
-> +
-> +  if (*os_indications_supported & GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI)
-> +    return 1;
-> +
-
-grub_free(os_indications_supported) call is missing in this function.
-So, we need an additional patch which fixes this up front.
-
-> +  return 0;
-> +}
-> +
->  static grub_err_t
->  grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
->  		  int argc __attribute__ ((unused)),
-> @@ -38,6 +57,10 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
->    grub_size_t oi_size;
->    grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
->
-> +  if (!efifwsetup_is_supported ())
-> +	  return grub_error (GRUB_ERR_INVALID_COMMAND,
-> +			     N_("Reboot to firmware setup is not supported"));
-
-Most error messages start with lower case. Please fix this.
+Is it possible to check QEMU version here and use correct variant then?
 
 Daniel
 
