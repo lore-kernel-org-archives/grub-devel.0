@@ -1,45 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m1U7h-00041k-Ud
-	for mharc-grub-devel@gnu.org; Thu, 08 Jul 2021 09:31:25 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53068)
+	id 1m1WNo-0005rL-Ln
+	for mharc-grub-devel@gnu.org; Thu, 08 Jul 2021 11:56:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34036)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m1U7g-00041T-GE
- for grub-devel@gnu.org; Thu, 08 Jul 2021 09:31:24 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:38645)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m1U7f-00066X-10
- for grub-devel@gnu.org; Thu, 08 Jul 2021 09:31:24 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:38052 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1968259AbhGHNbS (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 8 Jul 2021 15:31:18 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 8 Jul 2021 15:31:15 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <mchang@suse.com>
-Cc: grub-devel@gnu.org, Sayanta Pattanayak <Sayanta.Pattanayak@arm.com>,
- nd <nd@arm.com>
-Subject: Re: UEFI Secureboot not succeeding with Grub 2.06 and later version
-Message-ID: <20210708133115.p5bbmcoi3ms5bs6m@tomti.i.net-space.pl>
-References: <VI1PR08MB4477494D36C2590032C9BA6798009@VI1PR08MB4477.eurprd08.prod.outlook.com>
- <20210707131447.os4pkb6jgyevhfd6@tomti.i.net-space.pl>
- <VI1PR08MB4477E7B4FCEB1C7B1A7DF63198199@VI1PR08MB4477.eurprd08.prod.outlook.com>
- <CANBHLUiSpy0AAobdv7RvH4iRE6HkLm2fooz+GDQiFjrO39_Z3A@mail.gmail.com>
- <20210708120131.GA15135@mercury>
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1m1WNm-0005kF-Qd
+ for grub-devel@gnu.org; Thu, 08 Jul 2021 11:56:10 -0400
+Received: from smtp-out2.suse.de ([195.135.220.29]:57600)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1m1WNl-0003NZ-1v
+ for grub-devel@gnu.org; Thu, 08 Jul 2021 11:56:10 -0400
+Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id F0E382020A;
+ Thu,  8 Jul 2021 15:56:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1625759764; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=O6yJMU6nPfwIQmKthj92fFYQ2YeyzVGpzEJWHEXduiI=;
+ b=0Iqh9zOxv81QaENEM/2TZ7OdmuXB1VMWv0CoP062GzeqBm8Yjla79JOKKdABXXTF8i00M/
+ dDoW0dSF30tnHqfJ0SvZXHyme4J0+bz2XYsIwI4uSeo3GOl5Mm620Cv7cVKBNT5W0wMeMA
+ UejWiTNOfN9Xn9cb0rDcclH6OM9A2OU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1625759764;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=O6yJMU6nPfwIQmKthj92fFYQ2YeyzVGpzEJWHEXduiI=;
+ b=ZFGlYxFRvMLNe/3xvUhIvjdlqAdImlgOVc3d8NqiiLcHWtuKkJnPuaw7UFa+FMc5qfjXuk
+ Oel2q8Xa7oJoh2BA==
+Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
+ (No client certificate requested)
+ by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id A643513B00;
+ Thu,  8 Jul 2021 15:56:04 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([192.168.254.65])
+ by imap2.suse-dmz.suse.de with ESMTPSA id pCDoJhQg52DlGQAAMHmgww
+ (envelope-from <pvorel@suse.cz>); Thu, 08 Jul 2021 15:56:04 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: grub-devel@gnu.org
+Cc: Petr Vorel <pvorel@suse.cz>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Michael Chang <mchang@suse.com>, Mike Gilbert <floppym@gentoo.org>,
+ Jeff Mahoney <jeffm@suse.com>
+Subject: [PATCH 0/2] linux: use stat instead of udevadm for partition lookup +
+ cleanup
+Date: Thu,  8 Jul 2021 17:55:56 +0200
+Message-Id: <20210708155558.26466-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.32.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210708120131.GA15135@mercury>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=195.135.220.29; envelope-from=pvorel@suse.cz;
+ helo=smtp-out2.suse.de
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -53,24 +71,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Jul 2021 13:31:24 -0000
+X-List-Received-Date: Thu, 08 Jul 2021 15:56:11 -0000
 
-On Thu, Jul 08, 2021 at 08:01:31PM +0800, Michael Chang via Grub-devel wrote:
-> Hi Dimitri,
->
-> On Thu, Jul 08, 2021 at 11:51:25AM +0100, Dimitri John Ledkov wrote:
-> > Hi,
-> >
-> > The below mentioned commands are useful. Hence we need to debug this
-> > further and establish further details about your setup.
->
-> I think the problem here is that arm64 already uses LoadImage to verify
-> the kernel image so the shim lock is not really required. IMHO the
-> lockdown verifier should be relaxed for the arm platform as always will
-> be a verifier (LoadImage) used to booting the kernel.
+Hi,
 
-To some extent you are right. However, please do not forget about
-detached PGP signatures case.
+I'm backporting Jeff's patch from openSUSE + adding little cleanup.
 
-Daniel
+Kind regards,
+Petr
+
+Jeff Mahoney (1):
+  grub2: use stat instead of udevadm for partition lookup
+
+Petr Vorel (1):
+  osdep: Introduce major.h and use it
+
+ grub-core/osdep/devmapper/getroot.c  |  7 +------
+ grub-core/osdep/devmapper/hostdisk.c |  7 +------
+ grub-core/osdep/linux/getroot.c      |  7 +------
+ grub-core/osdep/linux/hostdisk.c     |  8 ++++++++
+ grub-core/osdep/unix/getroot.c       |  7 +------
+ include/grub/osdep/major.h           | 30 ++++++++++++++++++++++++++++
+ 6 files changed, 42 insertions(+), 24 deletions(-)
+ create mode 100644 include/grub/osdep/major.h
+
+-- 
+2.32.0
+
 
