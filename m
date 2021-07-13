@@ -1,38 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m3EZD-0003zA-9E
-	for mharc-grub-devel@gnu.org; Tue, 13 Jul 2021 05:19:03 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50918)
+	id 1m3Efw-0005T6-VK
+	for mharc-grub-devel@gnu.org; Tue, 13 Jul 2021 05:26:01 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52012)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1m3EZ8-0003yx-B1
- for grub-devel@gnu.org; Tue, 13 Jul 2021 05:18:58 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:42297 helo=mx1.molgen.mpg.de)
+ id 1m3Efu-0005Sy-TI
+ for grub-devel@gnu.org; Tue, 13 Jul 2021 05:25:59 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:33865 helo=mx1.molgen.mpg.de)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1m3EZ6-0008S0-8f
- for grub-devel@gnu.org; Tue, 13 Jul 2021 05:18:58 -0400
+ id 1m3Efn-0005Od-OU
+ for grub-devel@gnu.org; Tue, 13 Jul 2021 05:25:58 -0400
 Received: from [141.14.220.45] (g45.guest.molgen.mpg.de [141.14.220.45])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits))
  (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id C6F3D61E64846;
- Tue, 13 Jul 2021 11:18:42 +0200 (CEST)
-Subject: Re: [PATCH 2/2] efi: Print an error if boot to firmware setup is not
- supported
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: Peter Robinson <pbrobinson@gmail.com>, Alberto Ruiz <aruiz@gnome.org>,
- Daniel Kiper <daniel.kiper@oracle.com>,
- Paul Whalen <pwhalen@fedoraproject.org>,
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 0A77861E64876;
+ Tue, 13 Jul 2021 11:25:50 +0200 (CEST)
+Subject: Re: [PATCH 2/2] grub2: use stat instead of udevadm for partition
+ lookup
+To: Petr Vorel <pvorel@suse.cz>
+Cc: Jeff Mahoney <jeffm@suse.com>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Michael Chang <mchang@suse.com>, Mike Gilbert <floppym@gentoo.org>,
  The development of GNU GRUB <grub-devel@gnu.org>
-References: <20210706090215.3724658-1-javierm@redhat.com>
- <20210706090215.3724658-3-javierm@redhat.com>
+References: <20210708155558.26466-1-pvorel@suse.cz>
+ <20210708155558.26466-3-pvorel@suse.cz>
 From: Paul Menzel <pmenzel@molgen.mpg.de>
-Message-ID: <5e07b8fd-fd14-0ab5-b3e6-ec5cd83a3858@molgen.mpg.de>
-Date: Tue, 13 Jul 2021 11:18:41 +0200
+Message-ID: <33f16d1e-162c-6eb1-b0d0-fa69d4a2dbe4@molgen.mpg.de>
+Date: Tue, 13 Jul 2021 11:25:49 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
  Thunderbird/78.11.0
 MIME-Version: 1.0
-In-Reply-To: <20210706090215.3724658-3-javierm@redhat.com>
+In-Reply-To: <20210708155558.26466-3-pvorel@suse.cz>
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
 Content-Transfer-Encoding: 8bit
@@ -56,110 +55,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jul 2021 09:18:58 -0000
+X-List-Received-Date: Tue, 13 Jul 2021 09:26:00 -0000
 
-Dear Javier,
-
-
-Thank you for this patch.
+Dear Petr, dear Jeff,
 
 
-Am 06.07.21 um 11:02 schrieb Javier Martinez Canillas:
-> The "fwsetup" command is only registered if the firmware supports booting
-> to the firmware setup UI. But it could be possible that the GRUB config
-> already contains a "fwsetup" entry, because it was generated in a machine
-> that has support for this feature.
+Am 08.07.21 um 17:55 schrieb Petr Vorel:
+> From: Jeff Mahoney <jeffm@suse.com>
 > 
-> To prevent users getting a "can't find command `fwsetup`" error if it is
-> not supported by the firmware, let's just always register the command but
-> print a more accurate message if the firmware doesn't support this option.
+> sysfs_partition_path calls udevadm to resolve the sysfs path for
+> a block device. That can be accomplished by stating the device node
+> and using the major/minor to follow the symlinks in /sys/dev/block/.
+> 
+> This cuts the execution time of grub2-mkconfig from 10s to 2s on
+> my system.
 
-(I’d always paste the message in the commit message too.)
+Petr, where you able to reproduce this issue? Could the specifications 
+of Jeff’s system be added to the commit message?
 
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> Signed-off-by: Jeff Mahoney <jeffm@suse.com>
+> [ pvorel: include grub/osdep/major.h ]
+> Signed-off-by: Petr Vorel <pvorel@suse.cz>
 > ---
+>   grub-core/osdep/linux/hostdisk.c | 8 ++++++++
+>   1 file changed, 8 insertions(+)
 > 
->   grub-core/commands/efi/efifwsetup.c | 43 +++++++++++++++--------------
->   1 file changed, 23 insertions(+), 20 deletions(-)
-> 
-> diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
-> index eaca0328388..328c45e82e0 100644
-> --- a/grub-core/commands/efi/efifwsetup.c
-> +++ b/grub-core/commands/efi/efifwsetup.c
-> @@ -27,6 +27,25 @@
+> diff --git a/grub-core/osdep/linux/hostdisk.c b/grub-core/osdep/linux/hostdisk.c
+> index da62f924e..43dc4b0ba 100644
+> --- a/grub-core/osdep/linux/hostdisk.c
+> +++ b/grub-core/osdep/linux/hostdisk.c
+> @@ -31,6 +31,7 @@
+>   #include <grub/misc.h>
+>   #include <grub/i18n.h>
+>   #include <grub/list.h>
+> +#include <grub/osdep/major.h>
 >   
->   GRUB_MOD_LICENSE ("GPLv3+");
+>   #include <stdio.h>
+>   #include <stdlib.h>
+> @@ -105,6 +106,13 @@ sysfs_partition_path (const char *dev, const char *entry)
+>     char *buf = NULL;
+>     size_t len = 0;
+>     char *path = NULL;
+> +  struct stat st;
+> +  int ret;
+> +
+> +  ret = stat(dev, &st);
+> +  if (ret == 0 && S_ISBLK(st.st_mode))
+> +    return xasprintf ("/sys/dev/block/%u:%u/%s",
+> +		      major (st.st_rdev), minor (st.st_rdev), entry);
 >   
-> +static grub_efi_boolean_t
-> +efifwsetup_is_supported (void)
-> +{
-> +  grub_efi_uint64_t *os_indications_supported = NULL;
-> +  grub_size_t oi_size = 0;
-> +  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-> +
-> +  grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
-> +			 (void **) &os_indications_supported);
-> +
-> +  if (!os_indications_supported)
-> +    return 0;
-> +
-> +  if (*os_indications_supported & GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI)
-> +    return 1;
-> +
-> +  return 0;
-> +}
-> +
->   static grub_err_t
->   grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
->   		  int argc __attribute__ ((unused)),
-> @@ -38,6 +57,10 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
->     grub_size_t oi_size;
->     grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
->   
-> +  if (!efifwsetup_is_supported ())
-> +	  return grub_error (GRUB_ERR_INVALID_COMMAND,
-> +			     N_("Reboot to firmware setup is not supported"));
-> +
+>     argv[0] = "udevadm";
+>     argv[1] = "info";
 
-I’d add: “… by the current firmware”, so it’s clear where to look.
+Now the non-block device case has one stat call more executed each time.
 
 
 Kind regards,
 
 Paul
-
-
->     grub_efi_get_variable ("OsIndications", &global, &oi_size,
->   			 (void **) &old_os_indications);
->   
-> @@ -56,28 +79,8 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
->   
->   static grub_command_t cmd = NULL;
->   
-> -static grub_efi_boolean_t
-> -efifwsetup_is_supported (void)
-> -{
-> -  grub_efi_uint64_t *os_indications_supported = NULL;
-> -  grub_size_t oi_size = 0;
-> -  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-> -
-> -  grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
-> -			 (void **) &os_indications_supported);
-> -
-> -  if (!os_indications_supported)
-> -    return 0;
-> -
-> -  if (*os_indications_supported & GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI)
-> -    return 1;
-> -
-> -  return 0;
-> -}
-> -
->   GRUB_MOD_INIT (efifwsetup)
->   {
-> -  if (efifwsetup_is_supported ())
->       cmd = grub_register_command ("fwsetup", grub_cmd_fwsetup, NULL,
->   				 N_("Reboot into firmware setup menu."));
->   
-> 
 
