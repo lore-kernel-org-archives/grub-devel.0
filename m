@@ -1,69 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m43Op-0006fw-Q3
-	for mharc-grub-devel@gnu.org; Thu, 15 Jul 2021 11:35:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39572)
+	id 1m43Ot-0006kW-DB
+	for mharc-grub-devel@gnu.org; Thu, 15 Jul 2021 11:35:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39586)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1m43On-0006er-OA
- for grub-devel@gnu.org; Thu, 15 Jul 2021 11:35:41 -0400
-Received: from smtp-out2.suse.de ([195.135.220.29]:44814)
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1m43Os-0006if-HS
+ for grub-devel@gnu.org; Thu, 15 Jul 2021 11:35:46 -0400
+Received: from smtp-out1.suse.de ([195.135.220.28]:47258)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1m43Om-000850-28
- for grub-devel@gnu.org; Thu, 15 Jul 2021 11:35:41 -0400
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1m43Om-00084v-0P
+ for grub-devel@gnu.org; Thu, 15 Jul 2021 11:35:46 -0400
 Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
  (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id ADB061FE43;
+ by smtp-out1.suse.de (Postfix) with ESMTPS id 6318922A32;
  Thu, 15 Jul 2021 15:35:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
  t=1626363336; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=sJI+6HuMMxYMZmB702zmpoa8NAgy88VW7Z/t+SpLkUU=;
- b=gIlPz5O2gCAXImQqmEwS0yPt7GM83PEvQdife/UvuTA2Dws4wBfLmwMPywgI9ydM0RN8tt
- 8ymTchIGNZyRD17qYLQUYMN3QnmQjh5kp7pRtCpr1fgHSupRcfeYjRgfWLnBA//D/N+owH
- TiEUlL8hZWklIY65RfQreFYr376lFaA=
+ bh=rWCkUxR/gOiHV1Qg8U/P9rxniqGbXpAyPhdlAvKU8oY=;
+ b=TxSJMEogMDVrhughcHzxcdMe+6uER4+vJr/vaPu4I+SSWZeQ+3e/HwuhgD+B0VhLPPHFxB
+ n7eDbo7Zd1tMMl3bcvxrspWFlEkrEq5IQrCO1rp/rdR2F6iFX1Qg028QwutCpq50pMU7q6
+ gb0pS5qVZCyvDlIDtXmT2xnltKhMu6A=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
  s=susede2_ed25519; t=1626363336;
  h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=sJI+6HuMMxYMZmB702zmpoa8NAgy88VW7Z/t+SpLkUU=;
- b=5BYAFucoBTMlGGsI2gd75MDHDiJ58laWTpPeDXoX8OBcFqQ1jWeiCBbzycii2M3ZUWWC35
- KMeMNs1RIq8hUaBQ==
+ bh=rWCkUxR/gOiHV1Qg8U/P9rxniqGbXpAyPhdlAvKU8oY=;
+ b=dJoWopOxoNqReGXSNjSN6KxZ8+QOuoijNc0P6ML6tXBlasboG1N4pVXY21KbCRhrDxvE/n
+ MU+1NhBepsCkhpCw==
 Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
  (No client certificate requested)
- by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id 6B95913C3B;
+ by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id 1E1AE13C3B;
  Thu, 15 Jul 2021 15:35:36 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([192.168.254.65])
- by imap2.suse-dmz.suse.de with ESMTPSA id yKGWGMhV8GA+dQAAMHmgww
+ by imap2.suse-dmz.suse.de with ESMTPSA id 0H7dBchV8GA+dQAAMHmgww
  (envelope-from <pvorel@suse.cz>); Thu, 15 Jul 2021 15:35:36 +0000
 From: Petr Vorel <pvorel@suse.cz>
 To: grub-devel@gnu.org
-Cc: Jeff Mahoney <jeffm@suse.com>, Daniel Kiper <daniel.kiper@oracle.com>,
+Cc: Petr Vorel <pvorel@suse.cz>, Daniel Kiper <daniel.kiper@oracle.com>,
  Michael Chang <mchang@suse.com>, Mike Gilbert <floppym@gentoo.org>,
- Petr Vorel <pvorel@suse.cz>
-Subject: [PATCH v2 2/2] linux/hostdisk: use stat() instead of udevadm for
- partition lookup
-Date: Thu, 15 Jul 2021 17:35:28 +0200
-Message-Id: <20210715153528.16233-3-pvorel@suse.cz>
+ Jeff Mahoney <jeffm@suse.com>
+Subject: [PATCH v2 1/2] osdep: Introduce major.h and use it
+Date: Thu, 15 Jul 2021 17:35:27 +0200
+Message-Id: <20210715153528.16233-2-pvorel@suse.cz>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20210715153528.16233-1-pvorel@suse.cz>
 References: <20210715153528.16233-1-pvorel@suse.cz>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=195.135.220.29; envelope-from=pvorel@suse.cz;
- helo=smtp-out2.suse.de
-X-Spam_score_int: -24
-X-Spam_score: -2.5
-X-Spam_bar: --
-X-Spam_report: (-2.5 / 5.0 requ) DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=195.135.220.28; envelope-from=pvorel@suse.cz;
+ helo=smtp-out1.suse.de
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -76,37 +76,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Jul 2021 15:35:42 -0000
+X-List-Received-Date: Thu, 15 Jul 2021 15:35:46 -0000
 
-From: Jeff Mahoney <jeffm@suse.com>
+to factor out fix for glibc 2.25 introduced in 7a5b301e3 ("build: Use
+AC_HEADER_MAJOR to find device macros").
 
-sysfs_partition_path() calls udevadm to resolve the sysfs path for
-a block device. That can be accomplished by stating the device node
-and using the major/minor to follow the symlinks in /sys/dev/block/.
+NOTE: Once glibc 2.25 is old enough and this fix is not needed also
+AC_HEADER_MAJOR in configure.ac should be removed.
 
-This cuts the execution time of grub-mkconfig to somewhere near 55% on
-system without LVM (which uses libdevmapper instead sysfs_partition_path()).
-
-Signed-off-by: Jeff Mahoney <jeffm@suse.com>
-[ pvorel: remove udevadm fallback as it does not help us more than
-calling stat() directly; include <grub/osdep/major.h>, update commit
-message. ]
 Signed-off-by: Petr Vorel <pvorel@suse.cz>
 ---
 changes v1->v2:
-* remove udevadm fallback from sysfs_partition_path() as we agreed it
-  does not bring any advantage over plain stat() call.
+* improve comment in major.h
+* adjust comment in configure.ac
 * improve commit message
-* fix code style (spaces)
 
- grub-core/osdep/linux/hostdisk.c | 52 ++++----------------------------
- 1 file changed, 6 insertions(+), 46 deletions(-)
+ configure.ac                         |  2 +-
+ grub-core/osdep/devmapper/getroot.c  |  7 +------
+ grub-core/osdep/devmapper/hostdisk.c |  7 +------
+ grub-core/osdep/linux/getroot.c      |  7 +------
+ grub-core/osdep/unix/getroot.c       |  7 +------
+ include/grub/osdep/major.h           | 30 ++++++++++++++++++++++++++++
+ 6 files changed, 35 insertions(+), 25 deletions(-)
+ create mode 100644 include/grub/osdep/major.h
 
-diff --git a/grub-core/osdep/linux/hostdisk.c b/grub-core/osdep/linux/hostdisk.c
-index da62f924e..d3326d095 100644
---- a/grub-core/osdep/linux/hostdisk.c
-+++ b/grub-core/osdep/linux/hostdisk.c
-@@ -31,6 +31,7 @@
+diff --git a/configure.ac b/configure.ac
+index b025e1e84..09ba4ba2b 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -424,7 +424,7 @@ AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
+ 
+ # glibc 2.25 still includes sys/sysmacros.h in sys/types.h but emits deprecation
+ # warning which causes compilation failure later with -Werror. So use -Werror here
+-# as well to force proper sys/sysmacros.h detection.
++# as well to force proper sys/sysmacros.h detection. Used in major.h.
+ SAVED_CFLAGS="$CFLAGS"
+ CFLAGS="$HOST_CFLAGS -Werror"
+ AC_HEADER_MAJOR
+diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
+index a13a39c96..9ba5c9865 100644
+--- a/grub-core/osdep/devmapper/getroot.c
++++ b/grub-core/osdep/devmapper/getroot.c
+@@ -40,12 +40,7 @@
+ #include <limits.h>
+ #endif
+ 
+-#if defined(MAJOR_IN_MKDEV)
+-#include <sys/mkdev.h>
+-#elif defined(MAJOR_IN_SYSMACROS)
+-#include <sys/sysmacros.h>
+-#endif
+-
++#include <grub/osdep/major.h>
+ #include <libdevmapper.h>
+ 
+ #include <grub/types.h>
+diff --git a/grub-core/osdep/devmapper/hostdisk.c b/grub-core/osdep/devmapper/hostdisk.c
+index a8afc0c94..c8053728b 100644
+--- a/grub-core/osdep/devmapper/hostdisk.c
++++ b/grub-core/osdep/devmapper/hostdisk.c
+@@ -11,6 +11,7 @@
  #include <grub/misc.h>
  #include <grub/i18n.h>
  #include <grub/list.h>
@@ -114,66 +143,91 @@ index da62f924e..d3326d095 100644
  
  #include <stdio.h>
  #include <stdlib.h>
-@@ -98,54 +99,13 @@ grub_util_get_fd_size_os (grub_util_fd_t fd, const char *name, unsigned *log_sec
- static char *
- sysfs_partition_path (const char *dev, const char *entry)
- {
--  const char *argv[7];
--  int fd;
--  pid_t pid;
--  FILE *udevadm;
--  char *buf = NULL;
--  size_t len = 0;
--  char *path = NULL;
--
--  argv[0] = "udevadm";
--  argv[1] = "info";
--  argv[2] = "--query";
--  argv[3] = "path";
--  argv[4] = "--name";
--  argv[5] = dev;
--  argv[6] = NULL;
--
--  pid = grub_util_exec_pipe (argv, &fd);
--
--  if (!pid)
--    return NULL;
--
--  /* Parent.  Read udevadm's output.  */
--  udevadm = fdopen (fd, "r");
--  if (!udevadm)
--    {
--      grub_util_warn (_("Unable to open stream from %s: %s"),
--		      "udevadm", strerror (errno));
--      close (fd);
--      goto out;
--    }
--
--  if (getline (&buf, &len, udevadm) > 0)
--    {
--      char *newline;
--
--      newline = strchr (buf, '\n');
--      if (newline)
--	*newline = '\0';
--      path = xasprintf ("/sys%s/%s", buf, entry);
--    }
-+  struct stat st;
+@@ -24,12 +25,6 @@
+ #include <errno.h>
+ #include <limits.h>
  
--out:
--  if (udevadm)
--    fclose (udevadm);
--  waitpid (pid, NULL, 0);
--  free (buf);
-+  if (stat (dev, &st) == 0 && S_ISBLK (st.st_mode))
-+    return xasprintf ("/sys/dev/block/%u:%u/%s",
-+		      major (st.st_rdev), minor (st.st_rdev), entry);
+-#if defined(MAJOR_IN_MKDEV)
+-#include <sys/mkdev.h>
+-#elif defined(MAJOR_IN_SYSMACROS)
+-#include <sys/sysmacros.h>
+-#endif
+-
+ #ifdef HAVE_DEVICE_MAPPER
+ # include <libdevmapper.h>
  
--  return path;
-+  return NULL;
- }
+diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroot.c
+index 001b818fe..cd588588e 100644
+--- a/grub-core/osdep/linux/getroot.c
++++ b/grub-core/osdep/linux/getroot.c
+@@ -35,12 +35,7 @@
+ #include <limits.h>
+ #endif
  
- static int
+-#if defined(MAJOR_IN_MKDEV)
+-#include <sys/mkdev.h>
+-#elif defined(MAJOR_IN_SYSMACROS)
+-#include <sys/sysmacros.h>
+-#endif
+-
++#include <grub/osdep/major.h>
+ #include <grub/types.h>
+ #include <sys/ioctl.h>         /* ioctl */
+ #include <sys/mount.h>
+diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.c
+index 46d7116c6..74f69116d 100644
+--- a/grub-core/osdep/unix/getroot.c
++++ b/grub-core/osdep/unix/getroot.c
+@@ -51,12 +51,7 @@
+ #endif /* ! FLOPPY_MAJOR */
+ #endif
+ 
+-#include <sys/types.h>
+-#if defined(MAJOR_IN_MKDEV)
+-#include <sys/mkdev.h>
+-#elif defined(MAJOR_IN_SYSMACROS)
+-#include <sys/sysmacros.h>
+-#endif
++#include <grub/osdep/major.h>
+ 
+ #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
+ # include <grub/util/libzfs.h>
+diff --git a/include/grub/osdep/major.h b/include/grub/osdep/major.h
+new file mode 100644
+index 000000000..cb468351d
+--- /dev/null
++++ b/include/grub/osdep/major.h
+@@ -0,0 +1,30 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2021  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++/*
++ * Fix for glibc 2.25 which is deprecating the namespace pollution of
++ * sys/types.h injecting major(), minor(), and makedev() into the compilation
++ * environment.
++*/
++
++#include <sys/types.h>
++#ifdef MAJOR_IN_MKDEV
++# include <sys/mkdev.h>
++#elif defined(MAJOR_IN_SYSMACROS)
++# include <sys/sysmacros.h>
++#endif
 -- 
 2.32.0
 
