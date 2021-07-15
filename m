@@ -1,96 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m432Z-00030Y-1o
-	for mharc-grub-devel@gnu.org; Thu, 15 Jul 2021 11:12:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34888)
+	id 1m43Op-0006fw-Q3
+	for mharc-grub-devel@gnu.org; Thu, 15 Jul 2021 11:35:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39572)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1m432T-0002yL-Pj
- for grub-devel@gnu.org; Thu, 15 Jul 2021 11:12:38 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:58054)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1m432R-0000hW-Nd
- for grub-devel@gnu.org; Thu, 15 Jul 2021 11:12:37 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1626361954;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1m43On-0006er-OA
+ for grub-devel@gnu.org; Thu, 15 Jul 2021 11:35:41 -0400
+Received: from smtp-out2.suse.de ([195.135.220.29]:44814)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1m43Om-000850-28
+ for grub-devel@gnu.org; Thu, 15 Jul 2021 11:35:41 -0400
+Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id ADB061FE43;
+ Thu, 15 Jul 2021 15:35:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1626363336; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=B2ReLCepMHb2i5N5GdtvXrh40v1kKbnaaIR356aOPcQ=;
- b=jEJrHTmFQNtsQdU7914uHSUXblFW7P0q/jI1sC1tZhYHql1/1NfRev86MsmeE352Ec18pc
- EGu/GdtNlYDrTECEjDaMYqJYesbKXgg5sDCG6Q6MlUGHRi7MkYIyv+Tt6eeIXMuIR/HpAo
- smpM6ZYx82OiFrrK3Rf4VB2bclqZ00U=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-545-w4PnNEWDPPq5M_slA837pA-1; Thu, 15 Jul 2021 11:12:32 -0400
-X-MC-Unique: w4PnNEWDPPq5M_slA837pA-1
-Received: by mail-wr1-f70.google.com with SMTP id
- h11-20020adffa8b0000b029013a357d7bdcso3465110wrr.18
- for <grub-devel@gnu.org>; Thu, 15 Jul 2021 08:12:32 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=B2ReLCepMHb2i5N5GdtvXrh40v1kKbnaaIR356aOPcQ=;
- b=unyAyx0UDWX47AWdUQDnnuqc3onKLkbwgL2lDcisnykvEJ6LG9ufSbf9ndif+S3vp6
- 9vc56E3LWwYz+rTrkaWWoFQtOa+3AN6jPaZT2nC8AzNThvkUI+vljG8Z5ceKp7dZiqHG
- UjzPqlG/L2Yu6rpRPAAs7IZgi84MueAq4pvs6v7xzKc/Xz53Od8gFN53shyClmZ3G5IH
- lbvBBIQlmzliENzxcKsbV4rdSY5HxMf4cIZ2gztUc0QAfNuNK7QGO00Kd6OiqweNUK4R
- lf27atd3SlvNphTqy1g9WS1psDPUZxPRaRf7BVLOzs64DZt6/Gyofz6lefqDhWw4H1UL
- nUNw==
-X-Gm-Message-State: AOAM532y+rtRH8Yy76G8GAo/9FPSD0VRbbg4z2OW60AMH2sfebLKqjla
- tZWHIWicXbaANuFdMvuo7uL6DR5xOcWtokWnT9i+aleT0DfxOZld0o+c7FbmKU+ZiWNv2ix/4JG
- nHyyq1XLgQHs=
-X-Received: by 2002:a5d:6501:: with SMTP id x1mr6142535wru.169.1626361951851; 
- Thu, 15 Jul 2021 08:12:31 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJxcXFEAVTVr9wcrcvDwKgvMBfydk6YLpND5Ej02O7g4MbGCTp0OEIkcs24ZRu2QhMdcHeZJJQ==
-X-Received: by 2002:a5d:6501:: with SMTP id x1mr6142481wru.169.1626361951526; 
- Thu, 15 Jul 2021 08:12:31 -0700 (PDT)
-Received: from [192.168.1.101] ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id v11sm6632664wrs.4.2021.07.15.08.12.30
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 15 Jul 2021 08:12:31 -0700 (PDT)
-Subject: Re: UEFI Secureboot not succeeding with Grub 2.06 and later version
-To: Sayanta Pattanayak <Sayanta.Pattanayak@arm.com>,
- Daniel Kiper <dkiper@net-space.pl>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, nd <nd@arm.com>,
- "xnox@ubuntu.com" <xnox@ubuntu.com>, "pjones@redhat.com"
- <pjones@redhat.com>, "leif@nuviainc.com" <leif@nuviainc.com>
-References: <VI1PR08MB4477494D36C2590032C9BA6798009@VI1PR08MB4477.eurprd08.prod.outlook.com>
- <20210707131447.os4pkb6jgyevhfd6@tomti.i.net-space.pl>
- <VI1PR08MB4477E7B4FCEB1C7B1A7DF63198199@VI1PR08MB4477.eurprd08.prod.outlook.com>
- <20210708132754.pknmrmxagargolgn@tomti.i.net-space.pl>
- <VI1PR08MB4477F7CF8BFA37C5C2E143B498159@VI1PR08MB4477.eurprd08.prod.outlook.com>
- <20210714131439.ktsmyquecahencs6@tomti.i.net-space.pl>
- <VI1PR08MB4477BB2A083EEF9A1EE288DA98129@VI1PR08MB4477.eurprd08.prod.outlook.com>
- <023eb9b2-ac39-46e2-ea98-8daf103a1fcc@redhat.com>
- <VI1PR08MB4477DA99C613EC40D5BE46B998129@VI1PR08MB4477.eurprd08.prod.outlook.com>
-From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <2f6b9426-43be-8c3d-2b29-9b653ec94e47@redhat.com>
-Date: Thu, 15 Jul 2021 17:12:30 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.11.0
+ bh=sJI+6HuMMxYMZmB702zmpoa8NAgy88VW7Z/t+SpLkUU=;
+ b=gIlPz5O2gCAXImQqmEwS0yPt7GM83PEvQdife/UvuTA2Dws4wBfLmwMPywgI9ydM0RN8tt
+ 8ymTchIGNZyRD17qYLQUYMN3QnmQjh5kp7pRtCpr1fgHSupRcfeYjRgfWLnBA//D/N+owH
+ TiEUlL8hZWklIY65RfQreFYr376lFaA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1626363336;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=sJI+6HuMMxYMZmB702zmpoa8NAgy88VW7Z/t+SpLkUU=;
+ b=5BYAFucoBTMlGGsI2gd75MDHDiJ58laWTpPeDXoX8OBcFqQ1jWeiCBbzycii2M3ZUWWC35
+ KMeMNs1RIq8hUaBQ==
+Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
+ (No client certificate requested)
+ by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id 6B95913C3B;
+ Thu, 15 Jul 2021 15:35:36 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([192.168.254.65])
+ by imap2.suse-dmz.suse.de with ESMTPSA id yKGWGMhV8GA+dQAAMHmgww
+ (envelope-from <pvorel@suse.cz>); Thu, 15 Jul 2021 15:35:36 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: grub-devel@gnu.org
+Cc: Jeff Mahoney <jeffm@suse.com>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Michael Chang <mchang@suse.com>, Mike Gilbert <floppym@gentoo.org>,
+ Petr Vorel <pvorel@suse.cz>
+Subject: [PATCH v2 2/2] linux/hostdisk: use stat() instead of udevadm for
+ partition lookup
+Date: Thu, 15 Jul 2021 17:35:28 +0200
+Message-Id: <20210715153528.16233-3-pvorel@suse.cz>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20210715153528.16233-1-pvorel@suse.cz>
+References: <20210715153528.16233-1-pvorel@suse.cz>
 MIME-Version: 1.0
-In-Reply-To: <VI1PR08MB4477DA99C613EC40D5BE46B998129@VI1PR08MB4477.eurprd08.prod.outlook.com>
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -34
-X-Spam_score: -3.5
-X-Spam_bar: ---
-X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.698,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
- RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=195.135.220.29; envelope-from=pvorel@suse.cz;
+ helo=smtp-out2.suse.de
+X-Spam_score_int: -24
+X-Spam_score: -2.5
+X-Spam_bar: --
+X-Spam_report: (-2.5 / 5.0 requ) DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_MED=-2.3,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -103,119 +76,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Jul 2021 15:12:38 -0000
+X-List-Received-Date: Thu, 15 Jul 2021 15:35:42 -0000
 
-On 7/15/21 4:43 PM, Sayanta Pattanayak wrote:
-> Hi Javier,
-> 
-> I tried with your suggested change, but observing Exception as following - 
->
+From: Jeff Mahoney <jeffm@suse.com>
 
-Thanks for testing.
+sysfs_partition_path() calls udevadm to resolve the sysfs path for
+a block device. That can be accomplished by stating the device node
+and using the major/minor to follow the symlinks in /sys/dev/block/.
 
-[snip]
- 
-> 
-> Synchronous Exception at 0x00000000F92699DC
-> Synchronous Exception at 0x00000000F92699DC
+This cuts the execution time of grub-mkconfig to somewhere near 55% on
+system without LVM (which uses libdevmapper instead sysfs_partition_path()).
 
-Hmm, I found another bug in the patch since the error was returned inside
-the for loop and not after that. So may lead to a NULL pointer dereference
-error if not using the --disable-shim-lock option but booting without shim.
-
-[snip]
-
-> 
-> Another doubt, should the Image be detected as "UEFI stub kernel", as happened with experimental suggestion by Daniel?
->
-
-I don't think is needed but I'll leave that to Daniel.
- 
-> One minor addition in your patch, added below.
->
-
-Thanks for that. That happen when I write a patch without even build
-testing it....
-
-Can you give it a try to this one now? I built tested this time but
-still couldn't test it. I should be able to do that but no earlier
-than next week.
-
-From a7c205faef72df4dd6decb114b35b53941c17014 Mon Sep 17 00:00:00 2001
-From: Javier Martinez Canillas <javierm@redhat.com>
-Date: Thu, 15 Jul 2021 13:08:11 +0200
-Subject: [RFC PATCH v2] kern/efi/sb: Allow validation to be done by the UEFI firmware
-
-The shim_lock protocol is used to delegate that PE32+ binaries have been
-signed with a trusted key. This is done because GRUB currently lacks the
-ability to do the validation itself.
-
-But in certain configurations a user may not want to use shim for this,
-and either delegate on a different verifier (i.e: pgp) or just leave it
-to the UEFI firmware. The latter can be done if both GRUB and the Linux
-kernel have been signed by a key trusted by the UEFI firmware.
-
-There's an grub-mkimage --disable-shim-lock option that could be used to
-avoid using he shim_lock protocol and rely on another verifier, but that
-will not work for the latter case. Since the lockdown verifier defers it
-to another verifier but no verifier validates the Linux kernel images.
-
-To workaround that, let's make the shim_lock verifier always validate a
-kernel file type if the --disable-shim-lock option has been enabled.
-
-Reported-by: Sayanta Pattanayak <Sayanta.Pattanayak@arm.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+Signed-off-by: Jeff Mahoney <jeffm@suse.com>
+[ pvorel: remove udevadm fallback as it does not help us more than
+calling stat() directly; include <grub/osdep/major.h>, update commit
+message. ]
+Signed-off-by: Petr Vorel <pvorel@suse.cz>
 ---
- grub-core/kern/efi/sb.c | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+changes v1->v2:
+* remove udevadm fallback from sysfs_partition_path() as we agreed it
+  does not bring any advantage over plain stat() call.
+* improve commit message
+* fix code style (spaces)
 
-diff --git a/grub-core/kern/efi/sb.c b/grub-core/kern/efi/sb.c
-index c52ec6226a6..479f4adcba4 100644
---- a/grub-core/kern/efi/sb.c
-+++ b/grub-core/kern/efi/sb.c
-@@ -141,10 +141,19 @@ shim_lock_verifier_init (grub_file_t io __attribute__ ((unused)),
- static grub_err_t
- shim_lock_verifier_write (void *context __attribute__ ((unused)), void *buf, grub_size_t size)
+ grub-core/osdep/linux/hostdisk.c | 52 ++++----------------------------
+ 1 file changed, 6 insertions(+), 46 deletions(-)
+
+diff --git a/grub-core/osdep/linux/hostdisk.c b/grub-core/osdep/linux/hostdisk.c
+index da62f924e..d3326d095 100644
+--- a/grub-core/osdep/linux/hostdisk.c
++++ b/grub-core/osdep/linux/hostdisk.c
+@@ -31,6 +31,7 @@
+ #include <grub/misc.h>
+ #include <grub/i18n.h>
+ #include <grub/list.h>
++#include <grub/osdep/major.h>
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -98,54 +99,13 @@ grub_util_get_fd_size_os (grub_util_fd_t fd, const char *name, unsigned *log_sec
+ static char *
+ sysfs_partition_path (const char *dev, const char *entry)
  {
-+  struct grub_module_header *header;
-   grub_efi_shim_lock_protocol_t *sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
- 
-   if (!sl)
--    return grub_error (GRUB_ERR_ACCESS_DENIED, N_("shim_lock protocol not found"));
-+    {
-+      /* shim_lock is missing, check if GRUB image is built with --disable-shim-lock. */
-+      FOR_MODULES (header)
-+        {
-+          if (header->type == OBJ_TYPE_DISABLE_SHIM_LOCK)
-+            return GRUB_ERR_NONE;
-+        }
-+      return grub_error (GRUB_ERR_ACCESS_DENIED, N_("shim_lock protocol not found"));
-+    }
- 
-   if (sl->verify (buf, size) != GRUB_EFI_SUCCESS)
-     return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad shim signature"));
-@@ -162,20 +171,9 @@ struct grub_file_verifier shim_lock_verifier =
- void
- grub_shim_lock_verifier_setup (void)
- {
--  struct grub_module_header *header;
-   grub_efi_shim_lock_protocol_t *sl =
-     grub_efi_locate_protocol (&shim_lock_guid, 0);
- 
--  /* shim_lock is missing, check if GRUB image is built with --disable-shim-lock. */
--  if (!sl)
+-  const char *argv[7];
+-  int fd;
+-  pid_t pid;
+-  FILE *udevadm;
+-  char *buf = NULL;
+-  size_t len = 0;
+-  char *path = NULL;
+-
+-  argv[0] = "udevadm";
+-  argv[1] = "info";
+-  argv[2] = "--query";
+-  argv[3] = "path";
+-  argv[4] = "--name";
+-  argv[5] = dev;
+-  argv[6] = NULL;
+-
+-  pid = grub_util_exec_pipe (argv, &fd);
+-
+-  if (!pid)
+-    return NULL;
+-
+-  /* Parent.  Read udevadm's output.  */
+-  udevadm = fdopen (fd, "r");
+-  if (!udevadm)
 -    {
--      FOR_MODULES (header)
--	{
--	  if (header->type == OBJ_TYPE_DISABLE_SHIM_LOCK)
--	    return;
--	}
+-      grub_util_warn (_("Unable to open stream from %s: %s"),
+-		      "udevadm", strerror (errno));
+-      close (fd);
+-      goto out;
 -    }
 -
-   /* Secure Boot is off. Do not load shim_lock. */
-   if (grub_efi_get_secureboot () != GRUB_EFI_SECUREBOOT_MODE_ENABLED)
-     return;
+-  if (getline (&buf, &len, udevadm) > 0)
+-    {
+-      char *newline;
+-
+-      newline = strchr (buf, '\n');
+-      if (newline)
+-	*newline = '\0';
+-      path = xasprintf ("/sys%s/%s", buf, entry);
+-    }
++  struct stat st;
+ 
+-out:
+-  if (udevadm)
+-    fclose (udevadm);
+-  waitpid (pid, NULL, 0);
+-  free (buf);
++  if (stat (dev, &st) == 0 && S_ISBLK (st.st_mode))
++    return xasprintf ("/sys/dev/block/%u:%u/%s",
++		      major (st.st_rdev), minor (st.st_rdev), entry);
+ 
+-  return path;
++  return NULL;
+ }
+ 
+ static int
 -- 
-2.31.1
+2.32.0
 
 
