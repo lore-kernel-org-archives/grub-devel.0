@@ -1,88 +1,99 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m4F0k-00005K-BD
-	for mharc-grub-devel@gnu.org; Thu, 15 Jul 2021 23:59:38 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58472)
+	id 1m4JdC-0001AS-La
+	for mharc-grub-devel@gnu.org; Fri, 16 Jul 2021 04:55:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36212)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1m4F0j-000059-3r
- for grub-devel@gnu.org; Thu, 15 Jul 2021 23:59:37 -0400
-Received: from wnew2-smtp.messagingengine.com ([64.147.123.27]:33207)
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1m4JdB-000183-2N
+ for grub-devel@gnu.org; Fri, 16 Jul 2021 04:55:37 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:59977)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1m4F0h-0002Yd-1c
- for grub-devel@gnu.org; Thu, 15 Jul 2021 23:59:36 -0400
-Received: from compute2.internal (compute2.nyi.internal [10.202.2.42])
- by mailnew.west.internal (Postfix) with ESMTP id 8C80F2B0153E;
- Thu, 15 Jul 2021 23:59:29 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute2.internal (MEProxy); Thu, 15 Jul 2021 23:59:30 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=GS2MBM20tnRNDxV1AE3tZCqxhue
- J4ejCFWOS1Lrpiis=; b=Uxn8dJ9tiGT+3CWWLN6uQcw7t5wAuoP+NBwNKRnrPkB
- xWw5Hmh+S+t7Fvd5YaXAtCOcyZMUEMYg8pdFIVan+BvZBMpfNUbL/QjgdmO/88v0
- uTMH5HHHZUCamSBzn9M9RZMXsk7sZDqv3eGHau26Hvuf4B7YNSgOOuks6WZ/gE29
- DLCKKGoK7vsU34+/3wnXaLhp8m1PnFeM3M2UiWKQlu2NJNRfpzF2yhZL9pk2sZRH
- FaZDzPNkv+8z9ijd9FkVXnHjuoM8vxvDk2nsX9FeZeYxqJa4S6cr78Fom0+7AZvi
- hG5RH3q8WXMg3co6fJ8S24HvLa+htsyLsYgPBQhON8g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=GS2MBM
- 20tnRNDxV1AE3tZCqxhueJ4ejCFWOS1Lrpiis=; b=CnaDnGCFxcDFsn0+0OT4PW
- fVpQEDznioB2/f1bvCDTesVMh1q96LDlHeRaZjb4QCgp5wkZ8LNvKd6Tavltt8r2
- SYu5wzLg38QN/LBnu+dvTYIZpUQnZxjvRpDMfRlzAwu6gjVEQ3PS3LQjkFoL+e2B
- 7CN8wMyhn+P+ZGtRmQ2uUnbs0M/8uVCWpk8BNFuVlUa22AQN3l+oBf/h6xqilkWY
- Hg6HYewOlcKKtmTQK99pvttHDMP5U0IfwPnj++Ux60PvxQ4GgaszFt5DK850JrJd
- eKNMOggd/DRB5t6hZfL8bXk6DN8M/4nS415N1H7mkqdRvlZrls9pMgUTOkier2KQ
- ==
-X-ME-Sender: <xms:HwTxYH_ylAJ_v1z9XvbCoUvo6-6lRescoZdL7VoZ1sScmjp-L0qPiA>
- <xme:HwTxYDt2U-KWNO9nACHveHXyARNaqRuBjMf3CWkdRQA_IpdxxLetpt52cyaBvxd84
- Dwc93dxCssK0iqMOg>
-X-ME-Received: <xmr:HwTxYFCxhnk4jtln_1aC9GfbtgOAOKZzn1c_ReJ5l0klLgl-Maf8Sncjxf9DHThf3K5WKVxkxcwklCmhywxxcS3LdJuLyaebzIej8XWYojYXBS-GpJVs>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrvddvgdejudcutefuodetggdotefrodftvf
- curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
- uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
- khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
- epudegieeuffefgfegudeiueduhfdvffelvdfhkedvleetfeffudegveekieejieeinecu
- ffhomhgrihhnpehgnhhurdhorhhgnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrg
- hmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:HwTxYDfLStytIIu33vpPkd-7go72NDNMpCax4vPr9SMJRAr0GW3t_Q>
- <xmx:HwTxYMO0Y0Psl5uA3qkZ0rTZOQKDaIIzQOKgag_7-iBGu5xLXve73g>
- <xmx:HwTxYFnFhYS76nSqZv1bgKzDYNbvm4HUlmap97lPgTvHC-MZSWED4Q>
- <xmx:IQTxYDkNnEcuX9p1BQ_O7C_toqQBUIXIsA8lwKjLtBZFjS7XpdbKwjXUiDc>
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 15 Jul 2021 23:59:25 -0400 (EDT)
-Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id b2425e38
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Fri, 16 Jul 2021 03:59:23 +0000 (UTC)
-Date: Fri, 16 Jul 2021 05:59:20 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
- rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
- chris.coulson@canonical.com, hanson.char@gmail.com,
- hchar@amazon.com, javierm@redhat.com, leif@nuviainc.com,
- phcoder@gmail.com, pjones@redhat.com, pmenzel@molgen.mpg.de,
- stefanb@linux.ibm.com, xnox@ubuntu.com
-Subject: Re: [PATCH v2 02/22] ieee1275: claim more memory
-Message-ID: <YPEEGFjUJAFE4/tc@ncase>
-References: <20210630084031.2663622-1-dja@axtens.net>
- <20210630084031.2663622-3-dja@axtens.net>
- <20210715215104.dgcfefezytxq6exe@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1m4Jd8-00061s-KN
+ for grub-devel@gnu.org; Fri, 16 Jul 2021 04:55:36 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1626425733;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=z2zYyll66JRWNaxsVlQfbglHcrofDZNoText9IrsLDY=;
+ b=Y/vQiCB8dyQ83/cK0IfIyqA3QB6Ba3s4Xv1vcEexUBLNsNVkdzDM28MFxnxexEiXGmny7S
+ QKgYV57/AnIyNfEdM6goAeIs0blmt3Ru65dCDEIIMsTYma+6SX9g/xGJPtdgbil3pASg4i
+ kv7PLWup165Crp5qaOVs/KOvMDkj2Ro=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-248-58IWewnsNaiWHEPPT7gz-w-1; Fri, 16 Jul 2021 04:55:32 -0400
+X-MC-Unique: 58IWewnsNaiWHEPPT7gz-w-1
+Received: by mail-wr1-f69.google.com with SMTP id
+ y15-20020a5d614f0000b029013cd60e9baaso4546424wrt.7
+ for <grub-devel@gnu.org>; Fri, 16 Jul 2021 01:55:32 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=z2zYyll66JRWNaxsVlQfbglHcrofDZNoText9IrsLDY=;
+ b=UXQO2VNzmfnjF/9eoKd9hXrWo2oXKlAMO8rrSGwhgcjO8Cwjqqp6p+5+lZEc1lgmBS
+ 6OCE/Lx2q7DyXc6jxmxJG69ZolCkpFkf76h9lhBj2/ytULsflE/bQlReg/mCkwXJk3k1
+ Eu219sttjIyng/K7nl6Dt2s4nEc6kWnvpXofIq60ROyI/e9x66DqC6+S/GATZVYDJwH5
+ Tj2mg/3RlJwXpbVpUHeqORwnvqjSEkMQMG9bG/bKoNG6UB6d4e7SDct/5hsQlh8vqiJg
+ zEA6rHAchjT0P1ogxsWSjETB2UW2iTnkOXz021x7tx4SVPlaEqhDegdSa6DalhbGASWL
+ BLFg==
+X-Gm-Message-State: AOAM532Yby/KkoonzBNDTxcagnJfEoz/a/VWztBiUth7rTC4ZSKtT/OR
+ H+Ti0AbfTP9ldEo7cfJ8xvgixb5qDidDRfjGDkLriybcXD+dzCECxQDPVtQBYXp2Y6zI0YkRHzx
+ EU8hGKYvEbqQ=
+X-Received: by 2002:a05:600c:1d04:: with SMTP id
+ l4mr1999474wms.130.1626425731111; 
+ Fri, 16 Jul 2021 01:55:31 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJxiT9wT17hVDVxfI8pWOb5s8x9nlCsnQqfI71vAZqzo/NNiwXQS1aDJkQgwbbjUjg9fD6s8tA==
+X-Received: by 2002:a05:600c:1d04:: with SMTP id
+ l4mr1999454wms.130.1626425730908; 
+ Fri, 16 Jul 2021 01:55:30 -0700 (PDT)
+Received: from [192.168.1.101] ([92.176.231.106])
+ by smtp.gmail.com with ESMTPSA id r4sm9628197wre.84.2021.07.16.01.55.29
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 16 Jul 2021 01:55:30 -0700 (PDT)
+Subject: Re: UEFI Secureboot not succeeding with Grub 2.06 and later version
+To: Sayanta Pattanayak <Sayanta.Pattanayak@arm.com>,
+ Daniel Kiper <dkiper@net-space.pl>
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, nd <nd@arm.com>,
+ "xnox@ubuntu.com" <xnox@ubuntu.com>, "pjones@redhat.com"
+ <pjones@redhat.com>, "leif@nuviainc.com" <leif@nuviainc.com>
+References: <VI1PR08MB4477494D36C2590032C9BA6798009@VI1PR08MB4477.eurprd08.prod.outlook.com>
+ <20210707131447.os4pkb6jgyevhfd6@tomti.i.net-space.pl>
+ <VI1PR08MB4477E7B4FCEB1C7B1A7DF63198199@VI1PR08MB4477.eurprd08.prod.outlook.com>
+ <20210708132754.pknmrmxagargolgn@tomti.i.net-space.pl>
+ <VI1PR08MB4477F7CF8BFA37C5C2E143B498159@VI1PR08MB4477.eurprd08.prod.outlook.com>
+ <20210714131439.ktsmyquecahencs6@tomti.i.net-space.pl>
+ <VI1PR08MB4477BB2A083EEF9A1EE288DA98129@VI1PR08MB4477.eurprd08.prod.outlook.com>
+ <023eb9b2-ac39-46e2-ea98-8daf103a1fcc@redhat.com>
+ <VI1PR08MB4477DA99C613EC40D5BE46B998129@VI1PR08MB4477.eurprd08.prod.outlook.com>
+ <2f6b9426-43be-8c3d-2b29-9b653ec94e47@redhat.com>
+ <VI1PR08MB4477B883CA540B66FD23DD5798129@VI1PR08MB4477.eurprd08.prod.outlook.com>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <8b22d78e-e265-b4e7-ee24-a5c332409a4c@redhat.com>
+Date: Fri, 16 Jul 2021 10:55:29 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.11.0
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="slnPJVnzEYw1+a8Q"
-Content-Disposition: inline
-In-Reply-To: <20210715215104.dgcfefezytxq6exe@tomti.i.net-space.pl>
-Received-SPF: pass client-ip=64.147.123.27; envelope-from=ps@pks.im;
- helo=wnew2-smtp.messagingengine.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001,
+In-Reply-To: <VI1PR08MB4477B883CA540B66FD23DD5798129@VI1PR08MB4477.eurprd08.prod.outlook.com>
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -34
+X-Spam_score: -3.5
+X-Spam_bar: ---
+X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.698,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -96,72 +107,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Jul 2021 03:59:37 -0000
+X-List-Received-Date: Fri, 16 Jul 2021 08:55:37 -0000
 
+On 7/15/21 8:11 PM, Sayanta Pattanayak wrote:
+> Thanks for your quick response.
+> I did try with the latest change, but still observing  "shim_lock protocol not found" error.  For " grub-mkimage", the option " --disable-shim-lock" is used.
+>
 
---slnPJVnzEYw1+a8Q
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thanks for testing.
 
-On Thu, Jul 15, 2021 at 11:51:04PM +0200, Daniel Kiper wrote:
-> CC-in a few people who can be interested in this...
->=20
-> On Wed, Jun 30, 2021 at 06:40:11PM +1000, Daniel Axtens wrote:
-> > On powerpc-ieee1275, we are running out of memory trying to verify
-> > anything. This is because:
-> >
-> >  - we have to load an entire file into memory to verify it. This is
-> >    extremely difficult to change with appended signatures.
-> >  - We only have 32MB of heap.
-> >  - Distro kernels are now often around 30MB.
-> >
-> > So we want to claim more memory from OpenFirmware for our heap.
->=20
-> AFAICT it is common problem in the GRUB right now. Please take a look at
-> [1], [2]. It would be nice to find general solution for all. Of course
-> if possible. So, if somebody could take a look at memory management in
-> the GRUB and propose a solution for the problem that would be perfect.
-> Any volunteers?
->=20
-> Daniel
->=20
-> [1] https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00009.html
-> [2] https://lists.gnu.org/archive/html/grub-devel/2021-01/msg00031.html
+Dmitry, any idea why header->type == OBJ_TYPE_DISABLE_SHIM_LOCK won't be
+true when the for loop happens in shim_lock_verifier_write() ?
 
-I think that my [1] should solve the issue generically. Instead of
-bumping any of the static limits we have in place, we just drop them
-altogether in favor of dynamically requesting additional EFI regions
-whenever we realize that the currently mapped regions cannot satisfy our
-needs. Like this, we can lower the initially requested regions, but
-scale them to the specific needs if need be.
+But in any case, Daniel does not agree with this approach. We would need
+a different solution for this.
 
-I had planned to revisit this patch series much earlier, but somehow I
-didn't yet find the time. Any comments on my approach would be welcome
-though, and if we agree that this may be a viable route to go down then
-I'd be happy to further pursue it.
+Best regards,
+-- 
+Javier Martinez Canillas
+Linux Engineering
 
-Patrick
-
---slnPJVnzEYw1+a8Q
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmDxBBcACgkQVbJhu7ck
-PpR0LhAAq3oFKA3/T0iUI1AN4zQiJmDWtETrfiA010HBkb04bUewx0R/iT70LfA4
-9Gjjcktd6BZ/QHV8wxw4nRbzNil/CLo21XE2djH62BBUHaaT6VWBpw2DbAlI7QRT
-QfcC1uMjDx+FV7jtNzOgmjX4ejlF4rOZXCQYRP6qj0eRrG6eXPJLoM4XqiZ77fmu
-hN7ty7PcpDTCraUgKJ64WpEY5iKWu0R7Eos5//qz2nrrd/kLfx3sCtoOQJ3s6Wmt
-al5wu+q+1L4qkV3Zud3RS0KyLPYoB3r1J7gpIfNhOttxaICI7kTI6gVlAB2cqRNc
-I3XpIGcBYHGFpfEFTOI573wtfoN7qRL+A+zIX7bmW3OCaUREF/LhZ/7l411S+fNy
-3VhEGtHrtZvqP8HX+i6J+r8zsa3Dirl1oyUy5oeoe+CIGZ7wC5ARTWGG8btcy5JM
-vCal2Frm/6TAuio9d7rwYbqW17kRz8Z2ZrhstqyG96Qg6VpPxqZuOWfNXz25pjkH
-VOyTS1zu1GRb8R7aPO5GyWGzYxpClGeBlH7YbiAawuz4Y5Zf6QqjYdxPX4PNlhmz
-oPsJbaGhhkouKkxtvtnB6kuIFZQPcCdDV/8bclSpNCAmk9B7NtJndEa/ZbmXKivz
-PnDWmQ4Ue7lPewQ/GFticSJ4OA5T4u/prfC6NDLfzOBEOj0aj/c=
-=OS/9
------END PGP SIGNATURE-----
-
---slnPJVnzEYw1+a8Q--
 
