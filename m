@@ -1,109 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m6E5X-00046n-Hw
-	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2021 11:24:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59222)
+	id 1m6IuK-0002r0-6E
+	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2021 16:33:32 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45720)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1m6E5U-00045G-Fc
- for grub-devel@gnu.org; Wed, 21 Jul 2021 11:24:45 -0400
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:27366
- helo=mx0a-001b2d01.pphosted.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1m6E5Q-0002OM-Tp
- for grub-devel@gnu.org; Wed, 21 Jul 2021 11:24:44 -0400
-Received: from pps.filterd (m0098416.ppops.net [127.0.0.1])
- by mx0b-001b2d01.pphosted.com (8.16.0.43/8.16.0.43) with SMTP id
- 16LF47VM053295; Wed, 21 Jul 2021 11:24:37 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=subject : to : cc :
- references : from : message-id : date : in-reply-to : content-type :
- content-transfer-encoding : mime-version; s=pp1;
- bh=vt9wgUJZjMqRZ75t7CyvKRGZ3f829XdipWksu0ASlJc=;
- b=RdlgrmI13zV2LWrPyC1LBbcoUmGfGUTg/tL6cCxjfpcSaaMsvDa3dJPlhhF8r01xqKn4
- yTWQH//TP7Hz+L2Pfm4aHK+YOrIIfOeiChdhcV7rocuj1A6QfxkKr0c0gTSFA9/uAz5r
- QgRZ13kEzfEVkFP3/fE6yTNrwCVlRGcWSDlMQF55BOLF2HlrQTsbi5tcJTGyoANsmcSu
- 7EtOGATw6TJl01WX7klV4iatpZ3X+WqWmi8TaSHrM7agsUTJkU5Pf498Me9rzOj8pofG
- PzYQZq5BfLe/WHBWOIv4oUSBCAUrV12Ua65eM4DlZjAAGHOC+nxkSzLMYO690GgtlR8P 4w== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0b-001b2d01.pphosted.com with ESMTP id 39xk7geceq-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 21 Jul 2021 11:24:36 -0400
-Received: from m0098416.ppops.net (m0098416.ppops.net [127.0.0.1])
- by pps.reinject (8.16.0.43/8.16.0.43) with SMTP id 16LF4Gj7054280;
- Wed, 21 Jul 2021 11:24:36 -0400
-Received: from ppma04dal.us.ibm.com (7a.29.35a9.ip4.static.sl-reverse.com
- [169.53.41.122])
- by mx0b-001b2d01.pphosted.com with ESMTP id 39xk7gece9-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 21 Jul 2021 11:24:36 -0400
-Received: from pps.filterd (ppma04dal.us.ibm.com [127.0.0.1])
- by ppma04dal.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 16LFLFW3014520;
- Wed, 21 Jul 2021 15:24:35 GMT
-Received: from b03cxnp07027.gho.boulder.ibm.com
- (b03cxnp07027.gho.boulder.ibm.com [9.17.130.14])
- by ppma04dal.us.ibm.com with ESMTP id 39upudcgvk-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 21 Jul 2021 15:24:35 +0000
-Received: from b03ledav003.gho.boulder.ibm.com
- (b03ledav003.gho.boulder.ibm.com [9.17.130.234])
- by b03cxnp07027.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 16LFOYHX26607976
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 21 Jul 2021 15:24:34 GMT
-Received: from b03ledav003.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 233A36A04F;
- Wed, 21 Jul 2021 15:24:34 +0000 (GMT)
-Received: from b03ledav003.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 4A76A6A054;
- Wed, 21 Jul 2021 15:24:33 +0000 (GMT)
-Received: from [9.47.158.152] (unknown [9.47.158.152])
- by b03ledav003.gho.boulder.ibm.com (Postfix) with ESMTP;
- Wed, 21 Jul 2021 15:24:32 +0000 (GMT)
-Subject: Re: [PATCH v2 02/22] ieee1275: claim more memory
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>, Patrick Steinhardt <ps@pks.im>
-Cc: Daniel Axtens <dja@axtens.net>, rashmica.g@gmail.com, alastair@d-silva.org,
- nayna@linux.ibm.com, chris.coulson@canonical.com,
- hanson.char@gmail.com, hchar@amazon.com, javierm@redhat.com,
- leif@nuviainc.com, phcoder@gmail.com, pjones@redhat.com,
- pmenzel@molgen.mpg.de, xnox@ubuntu.com
-References: <20210630084031.2663622-1-dja@axtens.net>
- <20210630084031.2663622-3-dja@axtens.net>
- <20210715215104.dgcfefezytxq6exe@tomti.i.net-space.pl>
- <YPEEGFjUJAFE4/tc@ncase>
- <20210721144532.y4lutwqg5mwr3dko@tomti.i.net-space.pl>
-From: Stefan Berger <stefanb@linux.ibm.com>
-Message-ID: <d8f43332-8136-cd8e-e27f-3eacbdc3bf61@linux.ibm.com>
-Date: Wed, 21 Jul 2021 11:24:32 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.11.0
-In-Reply-To: <20210721144532.y4lutwqg5mwr3dko@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: 9MLpu7f7x-RKVgrIaxBbbqPnriz1yIeW
-X-Proofpoint-GUID: 0CycRAyOwH3fxt8K_YoNQEOYHwtMZdiI
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+ (Exim 4.90_1) (envelope-from <lennox84@gmail.com>)
+ id 1m6IuI-0002oG-Qe
+ for grub-devel@gnu.org; Wed, 21 Jul 2021 16:33:30 -0400
+Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d]:46798)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <lennox84@gmail.com>)
+ id 1m6IuH-00035i-13
+ for grub-devel@gnu.org; Wed, 21 Jul 2021 16:33:30 -0400
+Received: by mail-ej1-x62d.google.com with SMTP id c17so5092960ejk.13
+ for <grub-devel@gnu.org>; Wed, 21 Jul 2021 13:33:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=W6omAA7YjkEW84KuZxPIpCBtrOqPYxH1gIZO1tMGmaY=;
+ b=o5Z5PQf0mUcP/YTjySRK9iAxVlSTXw3eFpOraVy/MvwAUAS6sXv8QzZjHP4ISplZQ5
+ lVQ8vDfi3QIR10KkMHGgNYCodLYKGQlX1kkGGUUn6BGqP26B+hxPloP13lwSt3vvZLVy
+ BO9R4l7hheVQOxOpnme8nBT7nkxgf/QZXPjacCyGn3V2fqH+XmsUibIfq5M4krdz4IpW
+ MTfbcAcox52dW6p3VpFiTCEMXFTFaVVkRSTEMurVbkOuKpSE5tNu/2XI7ep6QRvnKljs
+ WzK2cMSck9WOGkxLwv+RIbghbglyhzefjQPkPIRp7CxVunXlTZ1Lw8yrhzI1KV9fEnFi
+ Cw7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=W6omAA7YjkEW84KuZxPIpCBtrOqPYxH1gIZO1tMGmaY=;
+ b=ZiHHazP104ekkb+fXemxEsB4zoVqeU6D0uk+UQBV+4h1GQp21Jfs3qJG+/ZHFGTUmi
+ BQnkbT7Iczl2Qr9EgVEjIfiQXuJ0yUYJtjTA6ccwbONAp6bkFv5Vk6XrNkkZxdJXzYGG
+ hGqOTF78j/CUn/cRIWQlo4yp0NUxDUlpL3XayReogGeOepnnnAbiIOdkHUfW2ba1G9oG
+ XYsPukbekXhJvGOZAly8qKsvRvrDHsg/lWp48LEw0WPaxqiu2yARShMgj1WbHn/PwP+J
+ ICUXdQLUIE26duOF5WjgIDOgTc7Fq5kTRAtODu02Osl/8hBzR/3tEKZW7bSg2yZ6sLn0
+ b0Tg==
+X-Gm-Message-State: AOAM531g3GhMWTa4t5n/tjo9o4rFdIDEGR8resFlxxfwFufm7rQubiQt
+ pKhxj3wed8ViDa6x6lMSLoFts6pb/pRmx3ZVj20=
+X-Google-Smtp-Source: ABdhPJymYkQGxUoi3j+LaMZhSJo/OTHb5FdwrZuHYkGrmOaeYYzKuYPIpYSaSJq+E2UEKY2dZjOnAcV3o1xN1pecqeA=
+X-Received: by 2002:a17:907:62a1:: with SMTP id
+ nd33mr40420764ejc.303.1626899607067; 
+ Wed, 21 Jul 2021 13:33:27 -0700 (PDT)
 MIME-Version: 1.0
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.391, 18.0.790
- definitions=2021-07-21_09:2021-07-21,
- 2021-07-21 signatures=0
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501
- impostorscore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0
- malwarescore=0 clxscore=1011 mlxscore=0 adultscore=0 mlxlogscore=999
- bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2104190000 definitions=main-2107210088
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.117,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+References: <CAMfRhKKPn5ov+M0RBLM2m3WgYjM2=vvady0CtSbfq+-1E0321A@mail.gmail.com>
+ <20210721150522.uhemyhatjtb3e5su@tomti.i.net-space.pl>
+In-Reply-To: <20210721150522.uhemyhatjtb3e5su@tomti.i.net-space.pl>
+From: Bruno Parisi <lennox84@gmail.com>
+Date: Thu, 22 Jul 2021 06:33:16 +1000
+Message-ID: <CAMfRhKJE679qCM-ZsDq2Lg4D0goetObvOjQzA71GL+1aNCmkoQ@mail.gmail.com>
+Subject: Re: Bug 1900233 - Grub fails to boot with tpm.c errors
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, james.bottomley@hansenpartnership.com, 
+ javierm@redhat.com
+Content-Type: multipart/alternative; boundary="0000000000002a226205c7a81538"
+Received-SPF: pass client-ip=2a00:1450:4864:20::62d;
+ envelope-from=lennox84@gmail.com; helo=mail-ej1-x62d.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -117,63 +73,134 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Jul 2021 15:24:45 -0000
+X-List-Received-Date: Wed, 21 Jul 2021 20:33:31 -0000
 
+--0000000000002a226205c7a81538
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 7/21/21 10:45 AM, Daniel Kiper wrote:
-> On Fri, Jul 16, 2021 at 05:59:20AM +0200, Patrick Steinhardt wrote:
->> On Thu, Jul 15, 2021 at 11:51:04PM +0200, Daniel Kiper wrote:
->>> CC-in a few people who can be interested in this...
->>>
->>> On Wed, Jun 30, 2021 at 06:40:11PM +1000, Daniel Axtens wrote:
->>>> On powerpc-ieee1275, we are running out of memory trying to verify
->>>> anything. This is because:
->>>>
->>>>   - we have to load an entire file into memory to verify it. This is
->>>>     extremely difficult to change with appended signatures.
->>>>   - We only have 32MB of heap.
->>>>   - Distro kernels are now often around 30MB.
->>>>
->>>> So we want to claim more memory from OpenFirmware for our heap.
->>> AFAICT it is common problem in the GRUB right now. Please take a look at
->>> [1], [2]. It would be nice to find general solution for all. Of course
->>> if possible. So, if somebody could take a look at memory management in
->>> the GRUB and propose a solution for the problem that would be perfect.
->>> Any volunteers?
->>>
->>> Daniel
->>>
->>> [1] https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00009.html
->>> [2] https://lists.gnu.org/archive/html/grub-devel/2021-01/msg00031.html
->> I think that my [1] should solve the issue generically. Instead of
->> bumping any of the static limits we have in place, we just drop them
->> altogether in favor of dynamically requesting additional EFI regions
->> whenever we realize that the currently mapped regions cannot satisfy our
->> needs. Like this, we can lower the initially requested regions, but
->> scale them to the specific needs if need be.
->>
->> I had planned to revisit this patch series much earlier, but somehow I
->> didn't yet find the time. Any comments on my approach would be welcome
->> though, and if we agree that this may be a viable route to go down then
->> I'd be happy to further pursue it.
-> Patrick, thanks a lot! I will take a look at the [1] patchset next week.
+Hi! Thank you so much for getting back to me so quickly. I'd be more than
+happy to try the patch out, unfortunately I'm not familiar with how to
+apply it. Would you have instruction for me to follow?
+
+I see + & - element so I'm guessing I'm to remove/replace these lines in a
+file but I see Git commands so am I supposed to download a Git repo and
+modify the files and then compile?
+
+I'm a long time Linux user but only recently started to learn about Git and
+manual installs. I'm happy to learn and be more helpful in the community
+but if you could point me in the right direction to understand the how to
+do this I'd appreciate it =F0=9F=98=85=F0=9F=98=84.
+
+Apologies for my lack of knowledge.
+
+Kind regards,
+Bruno
+
+On Thu, 22 Jul 2021, 1:05 am Daniel Kiper, <dkiper@net-space.pl> wrote:
+
+> CC-ing James and Javier...
 >
-> Daniel A., Stefan, may I ask you to take a look at the [1] too and tell
-> us how it will work in your cases?
-
-
-I will try this later today by replacing Daniel A.'s 3 patches with 
-those in [1] and see what happens. I see a lot of _efi_ in the functions 
-in the 3 patches in [1] ...
-
-
+> On Wed, Jul 21, 2021 at 09:53:48PM +1000, Bruno Parisi wrote:
+> > Hi all,
+> >
+> > Apologies if I'm doing this wrong but I've never had to contact you
+> before.
+> > There is a bug that was logged on RedHat Bugzilla
+> https://bugzilla.redhat.com/
+> > show_bug.cgi?id=3D1900233
+> >
+> > Which a user and myself both have the same issue. I'm running a Lenovo
+> C940 and
+> > if I recall he has a C740.
+> > The poster thepiguy did a fair bit of back and forth with the Fedora
+> team to
+> > identify where and how this was happening but deemed it not a Fedora
+> specific
+> > issue as with the right conditions the same issue was present in Arch.
+> >
+> > I wanted to bring this to your attention as I'd like to help solve this
+> issue
+> > if possible as it's a very annoying issue and I don't want to disable m=
+y
+> TPM to
+> > work around it (As some have suggested on another post in the Fedora
+> forum)
+> >
+> https://ask.fedoraproject.org/t/grub-core-error-you-need-to-load-the-kern=
+el-
+> > first/14405
+>
+> May I ask you to try this patch [1] out.
 >
 > Daniel
 >
-> [1] https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00009.html
+> [1] https://lists.gnu.org/archive/html/grub-devel/2021-02/msg00107.html
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+--0000000000002a226205c7a81538
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Hi! Thank you so much for getting back to me so quickly. =
+I&#39;d be more than happy to try the patch out, unfortunately I&#39;m not =
+familiar with how to apply it. Would you have instruction for me to follow?=
+<div dir=3D"auto"><br></div><div dir=3D"auto">I see + &amp; - element so I&=
+#39;m guessing I&#39;m to remove/replace these lines in a file but I see Gi=
+t commands so am I supposed to download a Git repo and modify the files and=
+ then compile?</div><div dir=3D"auto"><br></div><div dir=3D"auto">I&#39;m a=
+ long time Linux user but only recently started to learn about Git and manu=
+al installs. I&#39;m happy to learn and be more helpful in the community bu=
+t if you could point me in the right direction to understand the how to do =
+this I&#39;d appreciate it =F0=9F=98=85=F0=9F=98=84.</div><div dir=3D"auto"=
+><br></div><div dir=3D"auto">Apologies for my lack of knowledge.</div><div =
+dir=3D"auto"><br></div><div dir=3D"auto">Kind regards,</div><div dir=3D"aut=
+o">Bruno</div></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=
+=3D"gmail_attr">On Thu, 22 Jul 2021, 1:05 am Daniel Kiper, &lt;<a href=3D"m=
+ailto:dkiper@net-space.pl">dkiper@net-space.pl</a>&gt; wrote:<br></div><blo=
+ckquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #c=
+cc solid;padding-left:1ex">CC-ing James and Javier...<br>
+<br>
+On Wed, Jul 21, 2021 at 09:53:48PM +1000, Bruno Parisi wrote:<br>
+&gt; Hi all,<br>
+&gt;<br>
+&gt; Apologies if I&#39;m doing this wrong but I&#39;ve never had to contac=
+t you before.<br>
+&gt; There is a bug that was logged on RedHat Bugzilla <a href=3D"https://b=
+ugzilla.redhat.com/" rel=3D"noreferrer noreferrer" target=3D"_blank">https:=
+//bugzilla.redhat.com/</a><br>
+&gt; show_bug.cgi?id=3D1900233<br>
+&gt;<br>
+&gt; Which a user and myself both have the same issue. I&#39;m running a Le=
+novo C940 and<br>
+&gt; if I recall he has a C740.<br>
+&gt; The poster thepiguy did a fair bit of back and forth with the Fedora t=
+eam to<br>
+&gt; identify where and how this was happening but deemed it not a Fedora s=
+pecific<br>
+&gt; issue as with the right conditions the same issue was present in Arch.=
+<br>
+&gt;<br>
+&gt; I wanted to bring this to your attention as I&#39;d like to help solve=
+ this issue<br>
+&gt; if possible as it&#39;s a very annoying issue and I don&#39;t want to =
+disable my TPM to<br>
+&gt; work around it (As some have suggested on another post in the Fedora f=
+orum)<br>
+&gt; <a href=3D"https://ask.fedoraproject.org/t/grub-core-error-you-need-to=
+-load-the-kernel-" rel=3D"noreferrer noreferrer" target=3D"_blank">https://=
+ask.fedoraproject.org/t/grub-core-error-you-need-to-load-the-kernel-</a><br=
+>
+&gt; first/14405<br>
+<br>
+May I ask you to try this patch [1] out.<br>
+<br>
+Daniel<br>
+<br>
+[1] <a href=3D"https://lists.gnu.org/archive/html/grub-devel/2021-02/msg001=
+07.html" rel=3D"noreferrer noreferrer" target=3D"_blank">https://lists.gnu.=
+org/archive/html/grub-devel/2021-02/msg00107.html</a><br>
+</blockquote></div>
+
+--0000000000002a226205c7a81538--
 
