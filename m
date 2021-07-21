@@ -1,35 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m6DL7-0002fs-GC
-	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2021 10:36:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48908)
+	id 1m6DU4-00016n-AB
+	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2021 10:46:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50376)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m6DL5-0002eP-UP
- for grub-devel@gnu.org; Wed, 21 Jul 2021 10:36:47 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:57903)
+ id 1m6DU2-00014z-Qz
+ for grub-devel@gnu.org; Wed, 21 Jul 2021 10:46:02 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:57928)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m6DL4-0003Wb-9F
- for grub-devel@gnu.org; Wed, 21 Jul 2021 10:36:47 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58676 "EHLO
+ id 1m6DU1-00017Q-2d
+ for grub-devel@gnu.org; Wed, 21 Jul 2021 10:46:02 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58690 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2109611AbhGUOgi (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 21 Jul 2021 16:36:38 +0200
+ id S2109613AbhGUOpe (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 21 Jul 2021 16:45:34 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 21 Jul 2021 16:36:35 +0200
+Date: Wed, 21 Jul 2021 16:45:32 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Stefan Berger <stefanb@linux.vnet.ibm.com>
-Cc: grub-devel@gnu.org, Daniel Axtens <dja@axtens.net>,
- Stefan Berger <stefanb@linux.ibm.com>
-Subject: Re: [PATCH v2 1/4] ieee1275: drop HEAP_MAX_ADDR, HEAP_MIN_SIZE
-Message-ID: <20210721143635.uekavdbrq4xszp3p@tomti.i.net-space.pl>
-References: <20210720211449.572356-1-stefanb@linux.vnet.ibm.com>
- <20210720211449.572356-2-stefanb@linux.vnet.ibm.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
+ rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
+ chris.coulson@canonical.com, hanson.char@gmail.com,
+ hchar@amazon.com, javierm@redhat.com, leif@nuviainc.com,
+ phcoder@gmail.com, pjones@redhat.com, pmenzel@molgen.mpg.de,
+ stefanb@linux.ibm.com, xnox@ubuntu.com
+Subject: Re: [PATCH v2 02/22] ieee1275: claim more memory
+Message-ID: <20210721144532.y4lutwqg5mwr3dko@tomti.i.net-space.pl>
+References: <20210630084031.2663622-1-dja@axtens.net>
+ <20210630084031.2663622-3-dja@axtens.net>
+ <20210715215104.dgcfefezytxq6exe@tomti.i.net-space.pl>
+ <YPEEGFjUJAFE4/tc@ncase>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20210720211449.572356-2-stefanb@linux.vnet.ibm.com>
+In-Reply-To: <YPEEGFjUJAFE4/tc@ncase>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,41 +56,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Jul 2021 14:36:48 -0000
+X-List-Received-Date: Wed, 21 Jul 2021 14:46:03 -0000
 
-On Tue, Jul 20, 2021 at 05:14:46PM -0400, Stefan Berger wrote:
-> From: Daniel Axtens <dja@axtens.net>
+On Fri, Jul 16, 2021 at 05:59:20AM +0200, Patrick Steinhardt wrote:
+> On Thu, Jul 15, 2021 at 11:51:04PM +0200, Daniel Kiper wrote:
+> > CC-in a few people who can be interested in this...
+> >
+> > On Wed, Jun 30, 2021 at 06:40:11PM +1000, Daniel Axtens wrote:
+> > > On powerpc-ieee1275, we are running out of memory trying to verify
+> > > anything. This is because:
+> > >
+> > >  - we have to load an entire file into memory to verify it. This is
+> > >    extremely difficult to change with appended signatures.
+> > >  - We only have 32MB of heap.
+> > >  - Distro kernels are now often around 30MB.
+> > >
+> > > So we want to claim more memory from OpenFirmware for our heap.
+> >
+> > AFAICT it is common problem in the GRUB right now. Please take a look at
+> > [1], [2]. It would be nice to find general solution for all. Of course
+> > if possible. So, if somebody could take a look at memory management in
+> > the GRUB and propose a solution for the problem that would be perfect.
+> > Any volunteers?
+> >
+> > Daniel
+> >
+> > [1] https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00009.html
+> > [2] https://lists.gnu.org/archive/html/grub-devel/2021-01/msg00031.html
 >
-> HEAP_MAX_ADDR is confusing. Currently it is set to 32MB, except
-> on ieee1275 on x86, where it is 64MB.
+> I think that my [1] should solve the issue generically. Instead of
+> bumping any of the static limits we have in place, we just drop them
+> altogether in favor of dynamically requesting additional EFI regions
+> whenever we realize that the currently mapped regions cannot satisfy our
+> needs. Like this, we can lower the initially requested regions, but
+> scale them to the specific needs if need be.
 >
-> There is a comment which purports to explain it:
->
-> /* If possible, we will avoid claiming heap above this address, because it
->    seems to cause relocation problems with OSes that link at 4 MiB */
->
-> This doesn't make a lot of sense when the constants are well above 4MB
-> already. It was not always this way. Prior to
-> commit 7b5d0fe4440c ("Increase heap limit") in 2010, HEAP_MAX_SIZE and
-> HEAP_MAX_ADDR were indeed 4MB. However, when the constants were increased
-> the comment was left unchanged.
->
-> It's been over a decade. It doesn't seem like we have problems with
-> claims over 4MB on powerpc or x86 ieee1275. (sparc does things completely
-> differently and never used the constant.)
->
-> Drop the constant and the check.
->
-> The only use of HEAP_MIN_SIZE was to potentially override the
-> HEAP_MAX_ADDR check. It is now unused. Remove it.
->
-> Signed-off-by: Daniel Axtens <dja@axtens.net>
-> Tested-by: Stefan Berger <stefanb@linux.ibm.com>
+> I had planned to revisit this patch series much earlier, but somehow I
+> didn't yet find the time. Any comments on my approach would be welcome
+> though, and if we agree that this may be a viable route to go down then
+> I'd be happy to further pursue it.
 
-Nit, you should add your Signed-off-by after Daniel's one. I can make it
-for you if you do not object.
+Patrick, thanks a lot! I will take a look at the [1] patchset next week.
 
-Otherwise: Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Daniel A., Stefan, may I ask you to take a look at the [1] too and tell
+us how it will work in your cases?
 
 Daniel
+
+[1] https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00009.html
 
