@@ -1,48 +1,93 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m6DU4-00016n-AB
-	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2021 10:46:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50376)
+	id 1m6DUc-00025z-HZ
+	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2021 10:46:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50522)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m6DU2-00014z-Qz
- for grub-devel@gnu.org; Wed, 21 Jul 2021 10:46:02 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:57928)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m6DU1-00017Q-2d
- for grub-devel@gnu.org; Wed, 21 Jul 2021 10:46:02 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58690 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2109613AbhGUOpe (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 21 Jul 2021 16:45:34 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 21 Jul 2021 16:45:32 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
- rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
- chris.coulson@canonical.com, hanson.char@gmail.com,
- hchar@amazon.com, javierm@redhat.com, leif@nuviainc.com,
- phcoder@gmail.com, pjones@redhat.com, pmenzel@molgen.mpg.de,
- stefanb@linux.ibm.com, xnox@ubuntu.com
-Subject: Re: [PATCH v2 02/22] ieee1275: claim more memory
-Message-ID: <20210721144532.y4lutwqg5mwr3dko@tomti.i.net-space.pl>
-References: <20210630084031.2663622-1-dja@axtens.net>
- <20210630084031.2663622-3-dja@axtens.net>
- <20210715215104.dgcfefezytxq6exe@tomti.i.net-space.pl>
- <YPEEGFjUJAFE4/tc@ncase>
+ (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
+ id 1m6DUW-00023c-MX
+ for grub-devel@gnu.org; Wed, 21 Jul 2021 10:46:32 -0400
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:3504)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
+ id 1m6DUU-0001RQ-IC
+ for grub-devel@gnu.org; Wed, 21 Jul 2021 10:46:32 -0400
+Received: from pps.filterd (m0098417.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.16.0.43/8.16.0.43) with SMTP id
+ 16LEWxaZ133277; Wed, 21 Jul 2021 10:46:29 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=subject : to : cc :
+ references : from : message-id : date : mime-version : in-reply-to :
+ content-type : content-transfer-encoding; s=pp1;
+ bh=2Cnr/c5mAA6Im7YzXG+yYX5kkMvUP66Lo3aLmNVbn8s=;
+ b=IVkGv+e4+aWcp8Pa21t26QS3MaJHH0I76TFbUqmtQdmAHRuKoZQsiuj1XUYBcR+N5uQ1
+ CxxA7QCx7mfMYVf21kygpnsuhMWUpXYnk8cs04BNa+3cNi9sJlXo2stzrXSSpXRV0wnE
+ n2jN0uETMGZovNybx98AM9QFid65fR57uHxM3Ck2Hn4DDZSBDcLKUgbRBr3pnfUBWOgR
+ RGgZv5BJTp/5nQ9DMQHIozBsWzFuREipq9itqjSuzWPl3ZBiEKuIW6N1QVOfi42StLRs
+ VQOhhps+PJd+GZzHOyZW/eF9Iix8SuEYumkTbdEM5ElqzQQ0CCDxVtJCvBlw4ewWkjxk vA== 
+Received: from ppma03wdc.us.ibm.com (ba.79.3fa9.ip4.static.sl-reverse.com
+ [169.63.121.186])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 39xmv5hp6b-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 21 Jul 2021 10:46:25 -0400
+Received: from pps.filterd (ppma03wdc.us.ibm.com [127.0.0.1])
+ by ppma03wdc.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 16LEfXen005969;
+ Wed, 21 Jul 2021 14:46:20 GMT
+Received: from b01cxnp23032.gho.pok.ibm.com (b01cxnp23032.gho.pok.ibm.com
+ [9.57.198.27]) by ppma03wdc.us.ibm.com with ESMTP id 39vqdvey21-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 21 Jul 2021 14:46:20 +0000
+Received: from b01ledav004.gho.pok.ibm.com (b01ledav004.gho.pok.ibm.com
+ [9.57.199.109])
+ by b01cxnp23032.gho.pok.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 16LEkJDF25952674
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 21 Jul 2021 14:46:20 GMT
+Received: from b01ledav004.gho.pok.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id B9CF0112062;
+ Wed, 21 Jul 2021 14:46:19 +0000 (GMT)
+Received: from b01ledav004.gho.pok.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id B2985112067;
+ Wed, 21 Jul 2021 14:46:19 +0000 (GMT)
+Received: from [9.47.158.152] (unknown [9.47.158.152])
+ by b01ledav004.gho.pok.ibm.com (Postfix) with ESMTP;
+ Wed, 21 Jul 2021 14:46:19 +0000 (GMT)
+Subject: Re: [PATCH v2 1/4] ieee1275: drop HEAP_MAX_ADDR, HEAP_MIN_SIZE
+To: Daniel Kiper <dkiper@net-space.pl>,
+ Stefan Berger <stefanb@linux.vnet.ibm.com>
+Cc: grub-devel@gnu.org, Daniel Axtens <dja@axtens.net>
+References: <20210720211449.572356-1-stefanb@linux.vnet.ibm.com>
+ <20210720211449.572356-2-stefanb@linux.vnet.ibm.com>
+ <20210721143635.uekavdbrq4xszp3p@tomti.i.net-space.pl>
+From: Stefan Berger <stefanb@linux.ibm.com>
+Message-ID: <efbf9011-1824-5494-61ba-99c54e74a37c@linux.ibm.com>
+Date: Wed, 21 Jul 2021 10:46:19 -0400
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.11.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <YPEEGFjUJAFE4/tc@ncase>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+In-Reply-To: <20210721143635.uekavdbrq4xszp3p@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Language: en-US
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: zv1lyQ36ITrQ6RBXpxw86mX546G_HD_H
+X-Proofpoint-GUID: zv1lyQ36ITrQ6RBXpxw86mX546G_HD_H
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.391, 18.0.790
+ definitions=2021-07-21_09:2021-07-21,
+ 2021-07-21 signatures=0
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0
+ lowpriorityscore=0 spamscore=0 malwarescore=0 phishscore=0 suspectscore=0
+ priorityscore=1501 mlxscore=0 bulkscore=0 mlxlogscore=999 adultscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2104190000
+ definitions=main-2107210084
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.117,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -56,52 +101,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Jul 2021 14:46:03 -0000
+X-List-Received-Date: Wed, 21 Jul 2021 14:46:34 -0000
 
-On Fri, Jul 16, 2021 at 05:59:20AM +0200, Patrick Steinhardt wrote:
-> On Thu, Jul 15, 2021 at 11:51:04PM +0200, Daniel Kiper wrote:
-> > CC-in a few people who can be interested in this...
-> >
-> > On Wed, Jun 30, 2021 at 06:40:11PM +1000, Daniel Axtens wrote:
-> > > On powerpc-ieee1275, we are running out of memory trying to verify
-> > > anything. This is because:
-> > >
-> > >  - we have to load an entire file into memory to verify it. This is
-> > >    extremely difficult to change with appended signatures.
-> > >  - We only have 32MB of heap.
-> > >  - Distro kernels are now often around 30MB.
-> > >
-> > > So we want to claim more memory from OpenFirmware for our heap.
-> >
-> > AFAICT it is common problem in the GRUB right now. Please take a look at
-> > [1], [2]. It would be nice to find general solution for all. Of course
-> > if possible. So, if somebody could take a look at memory management in
-> > the GRUB and propose a solution for the problem that would be perfect.
-> > Any volunteers?
-> >
-> > Daniel
-> >
-> > [1] https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00009.html
-> > [2] https://lists.gnu.org/archive/html/grub-devel/2021-01/msg00031.html
+
+On 7/21/21 10:36 AM, Daniel Kiper wrote:
+> On Tue, Jul 20, 2021 at 05:14:46PM -0400, Stefan Berger wrote:
+>> From: Daniel Axtens <dja@axtens.net>
+>>
+>> HEAP_MAX_ADDR is confusing. Currently it is set to 32MB, except
+>> on ieee1275 on x86, where it is 64MB.
+>>
+>> There is a comment which purports to explain it:
+>>
+>> /* If possible, we will avoid claiming heap above this address, because it
+>>     seems to cause relocation problems with OSes that link at 4 MiB */
+>>
+>> This doesn't make a lot of sense when the constants are well above 4MB
+>> already. It was not always this way. Prior to
+>> commit 7b5d0fe4440c ("Increase heap limit") in 2010, HEAP_MAX_SIZE and
+>> HEAP_MAX_ADDR were indeed 4MB. However, when the constants were increased
+>> the comment was left unchanged.
+>>
+>> It's been over a decade. It doesn't seem like we have problems with
+>> claims over 4MB on powerpc or x86 ieee1275. (sparc does things completely
+>> differently and never used the constant.)
+>>
+>> Drop the constant and the check.
+>>
+>> The only use of HEAP_MIN_SIZE was to potentially override the
+>> HEAP_MAX_ADDR check. It is now unused. Remove it.
+>>
+>> Signed-off-by: Daniel Axtens <dja@axtens.net>
+>> Tested-by: Stefan Berger <stefanb@linux.ibm.com>
+> Nit, you should add your Signed-off-by after Daniel's one. I can make it
+> for you if you do not object.
+I do not object.
+> Otherwise: Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Thanks.
+
+
 >
-> I think that my [1] should solve the issue generically. Instead of
-> bumping any of the static limits we have in place, we just drop them
-> altogether in favor of dynamically requesting additional EFI regions
-> whenever we realize that the currently mapped regions cannot satisfy our
-> needs. Like this, we can lower the initially requested regions, but
-> scale them to the specific needs if need be.
->
-> I had planned to revisit this patch series much earlier, but somehow I
-> didn't yet find the time. Any comments on my approach would be welcome
-> though, and if we agree that this may be a viable route to go down then
-> I'd be happy to further pursue it.
-
-Patrick, thanks a lot! I will take a look at the [1] patchset next week.
-
-Daniel A., Stefan, may I ask you to take a look at the [1] too and tell
-us how it will work in your cases?
-
-Daniel
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00009.html
+> Daniel
 
