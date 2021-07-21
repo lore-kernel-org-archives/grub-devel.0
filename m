@@ -1,102 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m5xar-0006n1-Mb
-	for mharc-grub-devel@gnu.org; Tue, 20 Jul 2021 17:48:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51986)
+	id 1m6C7k-0002aV-NI
+	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2021 09:18:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40318)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1m5xap-0006ji-Er
- for grub-devel@gnu.org; Tue, 20 Jul 2021 17:47:59 -0400
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:36948)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1m5xan-00074E-V0
- for grub-devel@gnu.org; Tue, 20 Jul 2021 17:47:59 -0400
-Received: from pps.filterd (m0098393.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.16.0.43/8.16.0.43) with SMTP id
- 16KLYdWU106319; Tue, 20 Jul 2021 17:47:56 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=subject : to : cc :
- references : from : message-id : date : mime-version : in-reply-to :
- content-type : content-transfer-encoding; s=pp1;
- bh=HrCc6Bd48Y4cihsSUPfYvquqdd7lieD3RCR5fPdc4xc=;
- b=RyVHiHxD3Un4Td2NhP6BCuqu+CJ+D2DBPeuOX7uR1GjtoSd3c+vPoHzhbNq7DODgVXxl
- quhGSvS06rameMFeQWgNqA1+Pggh5mTseMYUlY1Z+AhAM1ix4yWDUXK0/kaiTpFxANtx
- lAvSwlhUkSpYrmU+QqkftizPNg9hvbqMdCvme78vvInqDD3/9WDwo1qjBjtOzs5ktdaM
- 4VsTAjQEtQFkh+LszbgCqrKUpp5+fyLPnAdmdkb+mTFufkwWAj2s9SLMW2ZJTLI/dvY7
- 9PNEZWOOj6SY2CWRBV/kpcT+mHsnxgIpYMx08nhjSkY4fqYRQtGtyv7ntrSqbF8z+Xd8 1A== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com with ESMTP id 39wy71yfs6-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 20 Jul 2021 17:47:55 -0400
-Received: from m0098393.ppops.net (m0098393.ppops.net [127.0.0.1])
- by pps.reinject (8.16.0.43/8.16.0.43) with SMTP id 16KLYqtq107189;
- Tue, 20 Jul 2021 17:47:55 -0400
-Received: from ppma01dal.us.ibm.com (83.d6.3fa9.ip4.static.sl-reverse.com
- [169.63.214.131])
- by mx0a-001b2d01.pphosted.com with ESMTP id 39wy71yfs0-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 20 Jul 2021 17:47:55 -0400
-Received: from pps.filterd (ppma01dal.us.ibm.com [127.0.0.1])
- by ppma01dal.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 16KLgRtM031601;
- Tue, 20 Jul 2021 21:47:54 GMT
-Received: from b03cxnp08028.gho.boulder.ibm.com
- (b03cxnp08028.gho.boulder.ibm.com [9.17.130.20])
- by ppma01dal.us.ibm.com with ESMTP id 39upucnk0x-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 20 Jul 2021 21:47:54 +0000
-Received: from b03ledav002.gho.boulder.ibm.com
- (b03ledav002.gho.boulder.ibm.com [9.17.130.233])
- by b03cxnp08028.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 16KLlrO226280358
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 20 Jul 2021 21:47:53 GMT
-Received: from b03ledav002.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 51DDF136051;
- Tue, 20 Jul 2021 21:47:53 +0000 (GMT)
-Received: from b03ledav002.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id EB02713604F;
- Tue, 20 Jul 2021 21:47:52 +0000 (GMT)
-Received: from [9.47.158.152] (unknown [9.47.158.152])
- by b03ledav002.gho.boulder.ibm.com (Postfix) with ESMTP;
- Tue, 20 Jul 2021 21:47:52 +0000 (GMT)
-Subject: Re: [PATCH v2 12/22] libtasn1: disable code not needed in grub
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Axtens <dja@axtens.net>
-Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com
-References: <20210630084031.2663622-1-dja@axtens.net>
- <20210630084031.2663622-13-dja@axtens.net>
-From: Stefan Berger <stefanb@linux.ibm.com>
-Message-ID: <01b9a6df-f434-73a4-5905-c8f6734ac2e4@linux.ibm.com>
-Date: Tue, 20 Jul 2021 17:47:52 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.11.0
+ (Exim 4.90_1) (envelope-from <lennox84@gmail.com>)
+ id 1m6Ana-000735-TQ
+ for grub-devel@gnu.org; Wed, 21 Jul 2021 07:54:02 -0400
+Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532]:38806)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <lennox84@gmail.com>)
+ id 1m6AnZ-0003Rq-8C
+ for grub-devel@gnu.org; Wed, 21 Jul 2021 07:54:02 -0400
+Received: by mail-ed1-x532.google.com with SMTP id ee25so2033529edb.5
+ for <grub-devel@gnu.org>; Wed, 21 Jul 2021 04:54:00 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:from:date:message-id:subject:to;
+ bh=po1NaldmNeDpBtslatuITnKR9h3itRXJI6i4sSnzF1c=;
+ b=od5G4PnZjGuHWr6umNMPtQOhmajbGJ/kzh6KZV24qWf/iVpKTEayOt4fM6sl4jghJN
+ ZqcIbOADZ6B8eMGx+XtK9cntOY5zVfwEUKrCsf5sQsFTE27Qojr+8fCVIQapH2jzvnrH
+ r6JLI5GWnmQPJvtwQ+piBkb58AcUHZsY8m0+yQDnmYlgRpe3llEjZlKIAD45E51I9xNy
+ 0T1frjUJDKlOAxSASBQoQPG6mtrS7Do3p2FedNUp9LBmv9jEw8tqT1nRB2OunxxKBMyJ
+ Met28aTZSouiB8t3f6KsPqECRC7LnoSz4uzG92UJ9eew9H/CYxc68WpHkEQPJD370K/2
+ lgLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+ bh=po1NaldmNeDpBtslatuITnKR9h3itRXJI6i4sSnzF1c=;
+ b=RyaAtgsVrRa+I4nK0y7mroQQnKuEri8oXsZW7PaherPnZtDZ4YtGkVdRrzQoZzoDmH
+ a14P5o2kF87ayeyhwfHCf0q2ldVDwrP3aIkVPIuVG1HLTemwJ4c8vkJnXOrta7vQsMJe
+ O7gH89ADR5UZaH+zOLgEmwTNvyKJwFvW9KMfCPV/9+7Nlclqw4dXW74NKLhU+/sB0c4I
+ RXlzqwhf9hdIM87CUXy2AYJMYtbEk7TU5+RzWLmAtg/c2mt/2rnkHDzhJ9BNQoZfcyCR
+ f96bRdAb8JNfWc8V8u0nyTtuftwT5a0r8hOHp5hkx6tiCdnCCCApCzu+N3+gnO27QOn4
+ Vy1Q==
+X-Gm-Message-State: AOAM531BtXyIahdm1+PVlTXze6Cz3USUdclU3SNwUvs2LL2t6ARogXzL
+ NWgTndDsNognxVLrj5BGz2l2G11lA8C0O7Eg9EM5ZnL2me0=
+X-Google-Smtp-Source: ABdhPJyOmSPPCVsoAqxULKCutdDvzkv3+xyfrDfnHGcAxdsfWq2/sxB3o2Xgl55bmt5DVHL7fWKiyd7EaiTusFyYI5I=
+X-Received: by 2002:a05:6402:b8a:: with SMTP id
+ cf10mr47738796edb.61.1626868438929; 
+ Wed, 21 Jul 2021 04:53:58 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <20210630084031.2663622-13-dja@axtens.net>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Language: en-US
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: qYIlB9zOQY2LBdp2qid3Lsb8pGETOzjA
-X-Proofpoint-ORIG-GUID: ORCecrHco2mmAS5u9w2RMArlednsY_GE
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.391, 18.0.790
- definitions=2021-07-20_14:2021-07-19,
- 2021-07-20 signatures=0
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501
- lowpriorityscore=0 clxscore=1015 suspectscore=0 mlxlogscore=999
- spamscore=0 mlxscore=0 malwarescore=0 adultscore=0 phishscore=0
- impostorscore=0 bulkscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.12.0-2104190000 definitions=main-2107200134
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+From: Bruno Parisi <lennox84@gmail.com>
+Date: Wed, 21 Jul 2021 21:53:48 +1000
+Message-ID: <CAMfRhKKPn5ov+M0RBLM2m3WgYjM2=vvady0CtSbfq+-1E0321A@mail.gmail.com>
+Subject: Bug 1900233 - Grub fails to boot with tpm.c errors
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="00000000000066165405c7a0d32d"
+Received-SPF: pass client-ip=2a00:1450:4864:20::532;
+ envelope-from=lennox84@gmail.com; helo=mail-ed1-x532.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 21 Jul 2021 09:18:54 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -108,24 +68,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Jul 2021 21:47:59 -0000
+X-List-Received-Date: Wed, 21 Jul 2021 11:54:03 -0000
 
+--00000000000066165405c7a0d32d
+Content-Type: text/plain; charset="UTF-8"
 
-On 6/30/21 4:40 AM, Daniel Axtens wrote:
-> We don't expect to be able to write ASN.1, only read it,
-> so we can disable some code.
->
-> Do that with #if 0/#endif, rather than deletion. This means
-> that the difference between upstream and grub is smaller,
-> which should make updating libtasn1 easier in the future.
->
-> With these exclusions we also avoid the need for minmax.h,
-> which is convenient because it means we don't have to
-> import it from gnulib.
->
-> Signed-off-by: Daniel Axtens <dja@axtens.net>
+Hi all,
 
-Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+Apologies if I'm doing this wrong but I've never had to contact you before.
+There is a bug that was logged on RedHat Bugzilla
+https://bugzilla.redhat.com/show_bug.cgi?id=1900233
 
+Which a user and myself both have the same issue. I'm running a Lenovo C940
+and if I recall he has a C740.
+The poster thepiguy did a fair bit of back and forth with the Fedora team
+to identify where and how this was happening but deemed it not a Fedora
+specific issue as with the right conditions the same issue was present in
+Arch.
 
+I wanted to bring this to your attention as I'd like to help solve this
+issue if possible as it's a very annoying issue and I don't want to disable
+my TPM to work around it (As some have suggested on another post in the
+Fedora forum)
+https://ask.fedoraproject.org/t/grub-core-error-you-need-to-load-the-kernel-first/14405
+
+Again apologies if I've raised this with you incorrectly and please let me
+know if there's anything I can do to assist.
+
+Kind regards,
+Bruno
+
+--00000000000066165405c7a0d32d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hi all,</div><div><br></div><div>Apologies if I&#39;m=
+ doing this wrong but I&#39;ve never had to contact you before.</div><div>T=
+here is a bug that was logged on RedHat Bugzilla <a href=3D"https://bugzill=
+a.redhat.com/show_bug.cgi?id=3D1900233">https://bugzilla.redhat.com/show_bu=
+g.cgi?id=3D1900233</a></div><div><br></div><div>Which a user and myself bot=
+h have the same issue. I&#39;m running a Lenovo C940 and if I recall he has=
+ a C740.</div><div>The poster thepiguy did a fair bit of back and forth wit=
+h the Fedora team to identify where and how this was happening but deemed i=
+t not a Fedora specific issue as with the right conditions the same issue w=
+as present in Arch.</div><div><br></div><div>I wanted to bring this to your=
+ attention as I&#39;d like to help solve this issue if possible as it&#39;s=
+ a very annoying issue and I don&#39;t want to disable my TPM to work aroun=
+d it (As some have suggested on another post in the Fedora forum) <a href=
+=3D"https://ask.fedoraproject.org/t/grub-core-error-you-need-to-load-the-ke=
+rnel-first/14405">https://ask.fedoraproject.org/t/grub-core-error-you-need-=
+to-load-the-kernel-first/14405</a></div><div><br></div><div>Again apologies=
+ if I&#39;ve raised this with you incorrectly and please let me know if the=
+re&#39;s anything I can do to assist.</div><div><br></div><div>Kind regards=
+,</div><div>Bruno<br></div></div>
+
+--00000000000066165405c7a0d32d--
 
