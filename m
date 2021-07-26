@@ -1,108 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m6cEP-0001Hz-7G
-	for mharc-grub-devel@gnu.org; Thu, 22 Jul 2021 13:11:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52408)
+	id 1m84L5-0003qB-TL
+	for mharc-grub-devel@gnu.org; Mon, 26 Jul 2021 13:24:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50900)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1m6cEN-0001EZ-8A
- for grub-devel@gnu.org; Thu, 22 Jul 2021 13:11:31 -0400
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:3432)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1m6cEL-0007X0-6e
- for grub-devel@gnu.org; Thu, 22 Jul 2021 13:11:31 -0400
-Received: from pps.filterd (m0127361.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.16.0.43/8.16.0.43) with SMTP id
- 16MH6F7x142373; Thu, 22 Jul 2021 13:11:21 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=subject : to : cc :
- references : from : message-id : date : in-reply-to : content-type :
- content-transfer-encoding : mime-version; s=pp1;
- bh=mCB7qg3I6aYYHHc6Ev+v2+ZIYq2KFSvodZKt9B5Dmxo=;
- b=jt6Y8Eg/xl5oZfVbnnK5O1seGAX96gMELDT8v7sCUg4lgofK0+KZdJrYus2qGaqNidR+
- fq6Ckb5na807QkbVbEZzL2coRQrgA06PDmrD7DhUjYnPiUB6eoSHHIf9mNYTHIo55RU0
- CxYRte3Y5rssNkSYRUVWl2Oar2nBpjjOoYuC24181iPLR2FW84XEUbxEGOUlv3zu6RZE
- +JWU/WLQYOhsF+Uy4K6pgf7+UL3TsKXceq1/tt4Zz1pNZ0V0b8piZF53Qt2dHSMOfwzx
- dygzDIsyWDqy+NAPzW50E7lEIo8Ot0OauEPs9K/db0fRyFFVmUqPntyBBWIno6B2YnR1 kA== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com with ESMTP id 39yca9s93s-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 22 Jul 2021 13:11:21 -0400
-Received: from m0127361.ppops.net (m0127361.ppops.net [127.0.0.1])
- by pps.reinject (8.16.0.43/8.16.0.43) with SMTP id 16MH6GHD142416;
- Thu, 22 Jul 2021 13:11:20 -0400
-Received: from ppma02dal.us.ibm.com (a.bd.3ea9.ip4.static.sl-reverse.com
- [169.62.189.10])
- by mx0a-001b2d01.pphosted.com with ESMTP id 39yca9s928-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 22 Jul 2021 13:11:20 -0400
-Received: from pps.filterd (ppma02dal.us.ibm.com [127.0.0.1])
- by ppma02dal.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 16MH7aLC032015;
- Thu, 22 Jul 2021 17:11:18 GMT
-Received: from b03cxnp07027.gho.boulder.ibm.com
- (b03cxnp07027.gho.boulder.ibm.com [9.17.130.14])
- by ppma02dal.us.ibm.com with ESMTP id 39vuk80n7v-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 22 Jul 2021 17:11:17 +0000
-Received: from b03ledav006.gho.boulder.ibm.com
- (b03ledav006.gho.boulder.ibm.com [9.17.130.237])
- by b03cxnp07027.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 16MHBGP520513256
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 22 Jul 2021 17:11:16 GMT
-Received: from b03ledav006.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 8FBD4C606C;
- Thu, 22 Jul 2021 17:11:16 +0000 (GMT)
-Received: from b03ledav006.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id C0C10C6062;
- Thu, 22 Jul 2021 17:11:15 +0000 (GMT)
-Received: from [9.47.158.152] (unknown [9.47.158.152])
- by b03ledav006.gho.boulder.ibm.com (Postfix) with ESMTP;
- Thu, 22 Jul 2021 17:11:15 +0000 (GMT)
-Subject: Re: [PATCH v2 02/22] ieee1275: claim more memory
-To: Daniel Kiper <dkiper@net-space.pl>, Patrick Steinhardt <ps@pks.im>
-Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org, rashmica.g@gmail.com, 
- alastair@d-silva.org, nayna@linux.ibm.com, chris.coulson@canonical.com,
- hanson.char@gmail.com, hchar@amazon.com, javierm@redhat.com,
- leif@nuviainc.com, phcoder@gmail.com, pjones@redhat.com,
- pmenzel@molgen.mpg.de, xnox@ubuntu.com
-References: <20210630084031.2663622-1-dja@axtens.net>
- <20210630084031.2663622-3-dja@axtens.net>
- <20210715215104.dgcfefezytxq6exe@tomti.i.net-space.pl>
- <YPEEGFjUJAFE4/tc@ncase>
- <20210721144532.y4lutwqg5mwr3dko@tomti.i.net-space.pl>
-From: Stefan Berger <stefanb@linux.ibm.com>
-Message-ID: <69df0696-06e1-9165-c357-a367992be202@linux.ibm.com>
-Date: Thu, 22 Jul 2021 13:11:15 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.11.0
-In-Reply-To: <20210721144532.y4lutwqg5mwr3dko@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: z2MGcp0NWuxaf5ILN7SZKoz1RhPcvbNo
-X-Proofpoint-ORIG-GUID: MyPOkeewa5wzeJsFmg9Vj25gRv2-t_l-
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+ (Exim 4.90_1) (envelope-from <jam_roma@yahoo.com>)
+ id 1m84L3-0003pp-TI
+ for grub-devel@gnu.org; Mon, 26 Jul 2021 13:24:26 -0400
+Received: from sonic303-24.consmr.mail.gq1.yahoo.com ([98.137.64.205]:39815)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <jam_roma@yahoo.com>)
+ id 1m84L1-0005Ji-Ba
+ for grub-devel@gnu.org; Mon, 26 Jul 2021 13:24:25 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1627320260; bh=C5VdPO9WXaDiIymn4ECDdlrtc8iEHIxOs3NADm1qebw=;
+ h=Date:From:Reply-To:To:Subject:References:From:Subject:Reply-To;
+ b=edTPtauaU+Hv1LDTFcbinRJlPXP1jKuJVzLsROnuGL+xHzIqqeGxAi2YncaiAXnzeN7roJ5tGAo2VrG7KeUhQP9QTJxR/EpanXUPmdJOeuvjMcwSNHyO8YzmrzU2qyK2Y76QU1T6BGBpNjKfmL1e7jzNNy7AmLtvAleKOmHSn/FRdXyMLnkettKVkVzDYUjwagka2Cs7+j32m0Kv1gMh3S//kQ6wYTuMRosaB2jvEqlvw4HcI8177JFNxiv5rI3RFRlYqneoVyajvswShlIAcbqFKn287Ld8rmb5L0VR2qR7eZCwIMXBS1FzR+zuqzrnj7tQJuGVtd0VH+zKf8nH5A==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1627320260; bh=I75Rq9g2uRypifllcDAnX8psCsP+xfidG1WiNbk1zze=;
+ h=X-Sonic-MF:Date:From:To:Subject:From:Subject;
+ b=kkRKXlNm4A+LD6VoAcUwVqxKSPSV8TnG262nD1u2W7mL++x9iXJgwtV4EjpJS26ufB8f7Y0PWi4H18b08bA7MPF1blds9iAP36sTUScsWJrhfAwQNKH6c4SHtboszwKyioqOq5TYnVHA6PLT5EH5JFtgi9TEzyA1xOVk0wwWcZbXO2k2MqT3kO0MEo0ghdKKjAfM/2N3Dm5NyUEZ1SiEyMRfWBVTRkK/mGUxZgc9Y7Kw0F7wGh5YylqepLPiYGanIFSS60AY6KX6N20G+p823rQVwR+HOJpfdTS3fvRa/HIA09fjBAeOlS/yQwg2+OJsRXS3bFG9D5I9Nr30PEZW/w==
+X-YMail-OSG: NUL77pkVM1mJgz.0ACf3a2bvta3eQJGg79XQrSUbesG.it15BRHjnlhNHjtIzpg
+ lSzXt1ZJkCM2.MFYy4nnE0XbPn..FaVNnEzXGalpvdNVzjK.QmCncWPafYWTqi4Af4mSDIXluCbx
+ UokkRB3HxUMDgnCwrz4JbJRoIWX5YelfoOExeN7.GZhuo3VQf7lXV6_.sT7nG1T2Eq_krhFU_h.d
+ IEDkANn4wdZWcurTd6Nxi3rwYXtGO4ktBXp28SYWCWWCfXlNOEERfvrF9nV_ggrEFc70atXStUhl
+ xLvTP5.M1e1nvcotvbk7m5peIuycKcMVEiJb9RNyXTvqu0RYI0rBqfxeBQAtrYBdoAoy939Jmz9M
+ jLhRrmgTWvXyUYD9nBVtxnLpxRpH73koacnEtEHFULoesg8nWGJUKPpM0qscyVKsX4cgmQPzkK3a
+ dwcq_b7FFqiI8vUgQ7BMMr997gVtKJoO3gtlxsUAo9bsPmfJpHfTzruOYxvl9Z._VmXQYCR.DF.B
+ 1_bTQFD6n_Ppm9a4OAa7yqLHJlv0F.GktJ7UgLkiPxYhCY1nA0YK7b0J3gTKFVa8ZMXWsSd.vf2Q
+ n7lFDoWUJGqltNQbHPFMUPYtfKBplALT0Ybgpa53_zgoDEBjIkP4hmwFZyGuTBxW.fx.ogqoeDA_
+ GJse6tXgxqDe4Gm6Y2Lb_sRR6BPkJ1avyu6g.iq41VVFxTXRVz3xRORjqsmVc9EPPz_OytKA2C8L
+ ooGUe9sDIZwn_kmPCeA93EtM1LKGfWhKEnLAWSdoRtm5IlYV418DpLhxVrCADQT5RElyUvw_hAqS
+ 9lgastHfOTS27OytKwL.gT9cV_6ehU7SSl7cY4dIb3t2XQPVSH31qYvJe7CddDPtTm4NLqVmK.xW
+ JBhFbRsjVugTUX3IyCzZUMet4MUKmifvTuEnQ3DFaakywHAiqtDuZ8Bb3KmQuKDDaP0tDO4s9QJb
+ Uf.Fj1rf1KVmtDdPRRNdoS_o8ACJWjfvDw770eE1kdzJd5rE3uc7yp.v1DUBJVSZhquLAYFs_pUJ
+ lLtzsCj4pRzSNf9zAbYKkjm172SGAjA_D_5r9PqqCvkkPVIvQS.mxJkiXWA91pbWR_zQn1yX0kYr
+ DITeiLp5nTiZUON5WrbVdElZfbQAIi7.GTn.8xCMkmPpm7HRkAxoHMixIPq1DkL7eVGUq_3KpFEI
+ RmWIvQHMO7Ic7WDXoF3dVHZ5eDlmKomZJw16hIyulx1rQ2o6RGOyWHkryHg_BAlKaFPMb9GOHOtb
+ sPZOi89E4NN.WpXXC1GRjHKHsBkTj6iY1pXJHYR1UxW0NMDwSEf3244waeO07SG_uhgFAve7n5zP
+ gYv_gZr5AbaNu1pCuaSfiXCYKjFyl1TE.f.TN8qcMu9rYgyJISg0.guqFJaVjfEang93uzWpdyQ9
+ 9YOxlDhJ207.SRQWFLzqoNTbvM43YYjEb9Rg_daWSXuskxxJ3b8Yx5UTBoxXoqV.GWIWm1daYFbw
+ 21l56BRd4ItzIf86YiNwkQh_h7grQSD6eEck2On4l0GePtkdR_zQnJAZQFGc1zwJyTgp4JCePlwW
+ NTrl_XY3itvVF1f7qxokuEvhHsqo9dX7hS7ncfQZJVeFFlJiD3PbBMyXGLYypXR8D.xA2aQTKUdt
+ ToTpuIqfnNUSlB_yBHsuP2GwCRGYLToMgFsAoCI5B1No.Th0tqo77OgJLutp_LT2FraNBFKH6svb
+ v1oRIhiyd4J5NmaUv1pK1FIFZha5uI8b89GPxgeB7aR35n_oOlcsSFaX3lEQpYkcGrPdNDT6hGAw
+ NTH9Q4d1I5MqgqQlB5CpgNjLBiHxERd7QRLVC3nsynciz4e27tU2IKjgT1MCy1QPGXUgpphRBdsy
+ VwQ_m57DddMLyWnakORl3uZbeJXa0ph1Vgyc4pfGpVxVUA3Xzcpm6aCY1DmeHdJcCOYqEx__lrgl
+ _B9Dc9acgiVTekdBjd7iZz2PAGoHhDocTJW399wsLPk323M8o5orsT2dPSJW9NSHkwQ7Gd_alAsH
+ tUcu8M3L7QD9alNSaETHs5GgFIbb4i7wEgjvEC1HtSv34wuJUxko_C0k7oyY0AnXu1_OY6.UfJn0
+ pdxPK192EFxf9hTp8TDQWLw2heoaVLIMzbHrlWPXE8fcR4l13jBAeHQ3DEcf2bd8dpEpAcLfSnER
+ GUWHMLcUEOyvikE7hvSH6C81JV8AVenyIqfYMYO_HHWVok_P8l2cG6akerSaXYUa90dGHd_LOlHd
+ QvIkSxaKUZDq6xXZJ4lDiY4xRC2plOy7dML6N.4Xn.QEt9nQU75NSAjRrIt0a9XmxDYDSvsjDxsN
+ aHdBbEyOHhMa0XMhPDR4bcrlLo4Y8d2Y.DvMRTINQA3S0i47hg2CfHMHTK6coGaRRXQ2iCEZ7rKK
+ gpxOGxurQyTXpNaC6AozDQagy3.WomSWcZPcrfAUjkEMQ3Lg2
+X-Sonic-MF: <jam_roma@yahoo.com>
+Received: from sonic.gate.mail.ne1.yahoo.com by
+ sonic303.consmr.mail.gq1.yahoo.com with HTTP; Mon, 26 Jul 2021 17:24:20 +0000
+Date: Mon, 26 Jul 2021 17:24:17 +0000 (UTC)
+From: Roma Jam <jam_roma@yahoo.com>
+Reply-To: Roma Jam <jam_roma@yahoo.com>
+To: The Development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <1997824.1141070.1627320257386@mail.yahoo.com>
+Subject: grub2 - get drive parameters
 MIME-Version: 1.0
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.391, 18.0.790
- definitions=2021-07-22_12:2021-07-22,
- 2021-07-22 signatures=0
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- mlxscore=0 suspectscore=0
- adultscore=0 mlxlogscore=999 clxscore=1015 malwarescore=0 spamscore=0
- impostorscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
- bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2104190000 definitions=main-2107220114
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -21
-X-Spam_score: -2.2
-X-Spam_bar: --
-X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.203,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: multipart/alternative; 
+ boundary="----=_Part_1141069_2008682324.1627320257385"
+References: <1997824.1141070.1627320257386.ref@mail.yahoo.com>
+X-Mailer: WebService/1.1.18736 YMailNorrin
+Received-SPF: pass client-ip=98.137.64.205; envelope-from=jam_roma@yahoo.com;
+ helo=sonic303-24.consmr.mail.gq1.yahoo.com
+X-Spam_score_int: 6
+X-Spam_score: 0.6
+X-Spam_bar: /
+X-Spam_report: (0.6 / 5.0 requ) BAYES_50=0.8, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -115,38 +87,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Jul 2021 17:11:31 -0000
+X-List-Received-Date: Mon, 26 Jul 2021 17:24:26 -0000
 
+------=_Part_1141069_2008682324.1627320257385
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 7/21/21 10:45 AM, Daniel Kiper wrote:
-> On Fri, Jul 16, 2021 at 05:59:20AM +0200, Patrick Steinhardt wrote:
->>
->> I think that my [1] should solve the issue generically. Instead of
->> bumping any of the static limits we have in place, we just drop them
->> altogether in favor of dynamically requesting additional EFI regions
->> whenever we realize that the currently mapped regions cannot satisfy our
->> needs. Like this, we can lower the initially requested regions, but
->> scale them to the specific needs if need be.
->>
->> I had planned to revisit this patch series much earlier, but somehow I
->> didn't yet find the time. Any comments on my approach would be welcome
->> though, and if we agree that this may be a viable route to go down then
->> I'd be happy to further pursue it.
-> Patrick, thanks a lot! I will take a look at the [1] patchset next week.
->
-> Daniel A., Stefan, may I ask you to take a look at the [1] too and tell
-> us how it will work in your cases?
->
-> Daniel
->
-> [1] https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00009.html
+Dear Grub-devel Subscribers,
 
+Hi everyone!
 
-I tried to apply these patches now. 2/3 and 3/3 need forward porting. 
-The file grub-core/kern/efi/mm.c that they touch is EFI-specific and not 
-even compiled when building for/on [IBM IEEE1275] PowerPC, so I don't 
-see how they would help on that platform.
+Is there any option to get information of disks in system from grub2?=C2=A0
+I'm looking for disk parameters such as name, product and serial which is r=
+eturned with INQUIRY scsi request.=C2=A0
+Are there any other options but to use nativedisk with my own implementatio=
+n of custom (extended) INQUIRY response parsing?
+Anyway, I'll be gratefull for any sugestions and thankfull for any reply to=
+ me via this emal.
 
-   Stefan
+Sincerely,
+Roman.
 
+------=_Part_1141069_2008682324.1627320257385
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head></head><body><div class=3D"yahoo-style-wrap" style=3D"font-fami=
+ly:lucida console, sans-serif;font-size:16px;"><div dir=3D"ltr" data-setdir=
+=3D"false"><div><div dir=3D"ltr" style=3D"font-family: &quot;Helvetica Neue=
+&quot;, Helvetica, Arial, sans-serif;">Dear Grub-devel Subscribers,<br></di=
+v><div dir=3D"ltr" style=3D"font-family: &quot;Helvetica Neue&quot;, Helvet=
+ica, Arial, sans-serif;"><br></div><div dir=3D"ltr" style=3D"font-family: &=
+quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;">Hi everyone!<br><=
+/div><div dir=3D"ltr" style=3D"font-family: &quot;Helvetica Neue&quot;, Hel=
+vetica, Arial, sans-serif;"><br></div><div dir=3D"ltr" style=3D"font-family=
+: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;" data-setdir=3D=
+"false">Is there any option to get information of disks in system from grub=
+2?&nbsp;</div><div dir=3D"ltr" style=3D"font-family: &quot;Helvetica Neue&q=
+uot;, Helvetica, Arial, sans-serif;" data-setdir=3D"false"><br></div><div d=
+ir=3D"ltr" style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Ari=
+al, sans-serif;" data-setdir=3D"false">I'm looking for disk parameters such=
+ as name, product and serial which is returned with INQUIRY scsi request.&n=
+bsp;</div><div dir=3D"ltr" style=3D"font-family: &quot;Helvetica Neue&quot;=
+, Helvetica, Arial, sans-serif;" data-setdir=3D"false"><br></div><div dir=
+=3D"ltr" style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial=
+, sans-serif;" data-setdir=3D"false">Are there any other options but to use=
+ nativedisk with my own implementation of custom (extended) INQUIRY respons=
+e parsing?</div><div dir=3D"ltr" style=3D"font-family: &quot;Helvetica Neue=
+&quot;, Helvetica, Arial, sans-serif;" data-setdir=3D"false"><br></div><div=
+ dir=3D"ltr" style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, A=
+rial, sans-serif;">Anyway, I'll be gratefull for any sugestions and thankfu=
+ll for any reply to me via this emal.<br></div><div dir=3D"ltr" style=3D"fo=
+nt-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;"><br><=
+/div><div dir=3D"ltr" style=3D"font-family: &quot;Helvetica Neue&quot;, Hel=
+vetica, Arial, sans-serif;">Sincerely,<br></div><div dir=3D"ltr" style=3D"f=
+ont-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;">Roma=
+n.</div></div><br></div></div></body></html>
+------=_Part_1141069_2008682324.1627320257385--
 
