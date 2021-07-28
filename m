@@ -1,41 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m8hZt-000520-Qv
-	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2021 07:18:21 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50094)
+	id 1m8ibI-0006iH-E2
+	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2021 08:23:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34616)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m8hZs-00051q-K4
- for grub-devel@gnu.org; Wed, 28 Jul 2021 07:18:20 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:42359)
+ id 1m8ibH-0006i7-KN
+ for grub-devel@gnu.org; Wed, 28 Jul 2021 08:23:51 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:42461)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m8hZq-0004yg-2K
- for grub-devel@gnu.org; Wed, 28 Jul 2021 07:18:20 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45492 "EHLO
+ id 1m8ibE-0005RN-WE
+ for grub-devel@gnu.org; Wed, 28 Jul 2021 08:23:51 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45582 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2106472AbhG1LR6 (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 28 Jul 2021 13:17:58 +0200
+ id S2105936AbhG1MXj (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 28 Jul 2021 14:23:39 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 28 Jul 2021 13:17:56 +0200
+Date: Wed, 28 Jul 2021 14:23:34 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
- rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
- chris.coulson@canonical.com, hanson.char@gmail.com,
- hchar@amazon.com, javierm@redhat.com, leif@nuviainc.com,
- phcoder@gmail.com, pjones@redhat.com, pmenzel@molgen.mpg.de,
- stefanb@linux.ibm.com, xnox@ubuntu.com
-Subject: Re: [PATCH v2 02/22] ieee1275: claim more memory
-Message-ID: <20210728111756.i6x5sbopqxurimbp@tomti.i.net-space.pl>
-References: <20210630084031.2663622-1-dja@axtens.net>
- <20210630084031.2663622-3-dja@axtens.net>
- <20210715215104.dgcfefezytxq6exe@tomti.i.net-space.pl>
- <YPEEGFjUJAFE4/tc@ncase>
+To: Chris Murphy <lists@colorremedies.com>
+Cc: grub-devel@gnu.org, behlendorf1@llnl.gov,
+ chris.coulson@canonical.com, george.wilson@delphix.com,
+ javierm@redhat.com, konrad.wilk@oracle.com,
+ lists@colorremedies.com, luizluca@gmail.com, mahrens@delphix.com,
+ mchang@suse.com, pcd@delphix.com, phcoder@gmail.com,
+ pjones@redhat.com, sebastien.roy@delphix.com, tsoome@me.com,
+ xnox@ubuntu.com
+Subject: Re: RFC: A partition for grubenv, etc.
+Message-ID: <20210728122334.zl5obnjymlq626zy@tomti.i.net-space.pl>
+References: <CAJCQCtRkJ+LJB2CMg=meqn4jsV08wWPwf26DtBFAvOFcGYfH5A@mail.gmail.com>
+ <20210526091621.GB3985@mercury>
+ <CAJCQCtS5yOvX3b232efi2OnmR7Ss4Sz5tjptnCnf=k-0d8pOTw@mail.gmail.com>
+ <20210527085942.GA8422@mercury>
+ <CAJCQCtSRspHMcw0CG06F3VL5uheJr7rC+3=h4B5wk5AW=9KVLw@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <YPEEGFjUJAFE4/tc@ncase>
+In-Reply-To: <CAJCQCtSRspHMcw0CG06F3VL5uheJr7rC+3=h4B5wk5AW=9KVLw@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -56,53 +58,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jul 2021 11:18:20 -0000
+X-List-Received-Date: Wed, 28 Jul 2021 12:23:51 -0000
 
-On Fri, Jul 16, 2021 at 05:59:20AM +0200, Patrick Steinhardt wrote:
-> On Thu, Jul 15, 2021 at 11:51:04PM +0200, Daniel Kiper wrote:
-> > CC-in a few people who can be interested in this...
+CC-ing a few folks who may be interested in this thread...
+
+First of all, sorry for late reply but I am really busy. I hope I will
+be able to reply in more timely manner starting from now.
+
+On Thu, May 27, 2021 at 04:08:45PM -0600, Chris Murphy wrote:
+> On Thu, May 27, 2021 at 2:59 AM Michael Chang <mchang@suse.com> wrote:
 > >
-> > On Wed, Jun 30, 2021 at 06:40:11PM +1000, Daniel Axtens wrote:
-> > > On powerpc-ieee1275, we are running out of memory trying to verify
-> > > anything. This is because:
-> > >
-> > >  - we have to load an entire file into memory to verify it. This is
-> > >    extremely difficult to change with appended signatures.
-> > >  - We only have 32MB of heap.
-> > >  - Distro kernels are now often around 30MB.
-> > >
-> > > So we want to claim more memory from OpenFirmware for our heap.
+> > On Wed, May 26, 2021 at 08:36:05PM -0600, Chris Murphy wrote:
+> > > So is the next era going to be we recommend /boot on FAT?
 > >
-> > AFAICT it is common problem in the GRUB right now. Please take a look at
-> > [1], [2]. It would be nice to find general solution for all. Of course
-> > if possible. So, if somebody could take a look at memory management in
-> > the GRUB and propose a solution for the problem that would be perfect.
-> > Any volunteers?
-> >
-> > Daniel
-> >
-> > [1] https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00009.html
-> > [2] https://lists.gnu.org/archive/html/grub-devel/2021-01/msg00031.html
+> > No. I meant a new partition type only for grubenv files and keep
+> > everything else as is. The filesystem can be extX or FAT whichever is
+> > writable by grub.  For efi, we probably don't need to define new
+> > partition, as we can reuse the efi system partition.
 >
-> I think that my [1] should solve the issue generically. Instead of
-> bumping any of the static limits we have in place, we just drop them
-> altogether in favor of dynamically requesting additional EFI regions
-> whenever we realize that the currently mapped regions cannot satisfy our
-> needs. Like this, we can lower the initially requested regions, but
-> scale them to the specific needs if need be.
+> Or use the same partition for consistency instead of yet another exception?
 >
-> I had planned to revisit this patch series much earlier, but somehow I
-> didn't yet find the time. Any comments on my approach would be welcome
-> though, and if we agree that this may be a viable route to go down then
-> I'd be happy to further pursue it.
+> But also, GRUB strictly speaking doesn't write to any file system.
+> It's overwriting a sector or two, no file system metadata is updated,
+> hence the problem.
+>
+> > It is easier to handle in script as we only need to point to the new
+> > writable location if available, the concern to admin is that we also
+> > have to define mount point for linux (eg /boot/grubenv).
+>
+> That'd be three partitions needed by BIOS GRUB: BIOS Boot, grubenv,
+> and /boot. Plus ~440 bytes on LBA 0, quasi-partition. Seems like a
+> lot.
+>
+> What about a FAT formatted file system at /boot/grub and everything
+> just lives there? Deprecate BIOS Boot, use blocklists instead. Grubenv
+> partition proposal isn't needed, it can just stay where it is,
+> unchanged and can be reliably written to. And whether UEFI or BIOS,
+> grub looks to /boot/grub/ for all modules and configuration files?
 
-Patrick, I went quickly through the patches and I like the idea. I found
-some minor issues there but they are not important at this point. If you
-could rebase your patch set on current master that would be nice. Though
-please remember that the interface should be sufficiently generic to
-make use of it on the other architectures and platforms.
+At this point I am not fully convinced the /boot/grub should be on
+a separate filesystem. Though after going through this thread it seems
+to me we should add full write support to the GRUB for a simple file
+system. The FAT looks like a good candidate. Does not it? This way we
+will be able to support writable grubenv without any limitations and have
+flexibility to add other writable files without bigger hassle if needed.
 
-When you send new patch set please CC all people who are CC-ed in this email.
+Additionally, it is worth mentioning the [1] work which adds a save_env
+redirection layer. It allows us to choose target for grubenv. However,
+if we want make it more generic then we could redirect any writes to any
+target which can be potentially useful.
+
+Last but not least, I think we do not need to change anything in current
+partitions usage. In particular it seems to me the BIOS Boot Partition
+usage should stay as is.
 
 Daniel
+
+[1] https://lists.gnu.org/archive/html/grub-devel/2020-03/msg00126.html
 
