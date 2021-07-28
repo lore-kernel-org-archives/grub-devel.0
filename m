@@ -1,43 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m8ibI-0006iH-E2
-	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2021 08:23:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34616)
+	id 1m8jZd-0007AZ-W9
+	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2021 09:26:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46984)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m8ibH-0006i7-KN
- for grub-devel@gnu.org; Wed, 28 Jul 2021 08:23:51 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:42461)
+ id 1m8jZZ-000743-1l
+ for grub-devel@gnu.org; Wed, 28 Jul 2021 09:26:09 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:42561)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1m8ibE-0005RN-WE
- for grub-devel@gnu.org; Wed, 28 Jul 2021 08:23:51 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45582 "EHLO
+ id 1m8jZW-0007VY-Qr
+ for grub-devel@gnu.org; Wed, 28 Jul 2021 09:26:08 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45662 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2105936AbhG1MXj (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 28 Jul 2021 14:23:39 +0200
+ id S2106079AbhG1NZ6 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 28 Jul 2021 15:25:58 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 28 Jul 2021 14:23:34 +0200
+Date: Wed, 28 Jul 2021 15:25:56 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Chris Murphy <lists@colorremedies.com>
-Cc: grub-devel@gnu.org, behlendorf1@llnl.gov,
- chris.coulson@canonical.com, george.wilson@delphix.com,
- javierm@redhat.com, konrad.wilk@oracle.com,
- lists@colorremedies.com, luizluca@gmail.com, mahrens@delphix.com,
- mchang@suse.com, pcd@delphix.com, phcoder@gmail.com,
- pjones@redhat.com, sebastien.roy@delphix.com, tsoome@me.com,
- xnox@ubuntu.com
-Subject: Re: RFC: A partition for grubenv, etc.
-Message-ID: <20210728122334.zl5obnjymlq626zy@tomti.i.net-space.pl>
-References: <CAJCQCtRkJ+LJB2CMg=meqn4jsV08wWPwf26DtBFAvOFcGYfH5A@mail.gmail.com>
- <20210526091621.GB3985@mercury>
- <CAJCQCtS5yOvX3b232efi2OnmR7Ss4Sz5tjptnCnf=k-0d8pOTw@mail.gmail.com>
- <20210527085942.GA8422@mercury>
- <CAJCQCtSRspHMcw0CG06F3VL5uheJr7rC+3=h4B5wk5AW=9KVLw@mail.gmail.com>
+To: Stefan Berger <stefanb@linux.vnet.ibm.com>
+Cc: grub-devel@gnu.org, Stefan Berger <stefanb@linux.ibm.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>
+Subject: Re: [PATCH v2 4/4] ibmvtpm: Add support for trusted boot using a
+ vTPM 2.0
+Message-ID: <20210728132556.xxcu5ua3w6jekcro@tomti.i.net-space.pl>
+References: <20210720211449.572356-1-stefanb@linux.vnet.ibm.com>
+ <20210720211449.572356-5-stefanb@linux.vnet.ibm.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAJCQCtSRspHMcw0CG06F3VL5uheJr7rC+3=h4B5wk5AW=9KVLw@mail.gmail.com>
+In-Reply-To: <20210720211449.572356-5-stefanb@linux.vnet.ibm.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -58,61 +51,272 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jul 2021 12:23:51 -0000
+X-List-Received-Date: Wed, 28 Jul 2021 13:26:09 -0000
 
-CC-ing a few folks who may be interested in this thread...
-
-First of all, sorry for late reply but I am really busy. I hope I will
-be able to reply in more timely manner starting from now.
-
-On Thu, May 27, 2021 at 04:08:45PM -0600, Chris Murphy wrote:
-> On Thu, May 27, 2021 at 2:59 AM Michael Chang <mchang@suse.com> wrote:
-> >
-> > On Wed, May 26, 2021 at 08:36:05PM -0600, Chris Murphy wrote:
-> > > So is the next era going to be we recommend /boot on FAT?
-> >
-> > No. I meant a new partition type only for grubenv files and keep
-> > everything else as is. The filesystem can be extX or FAT whichever is
-> > writable by grub.  For efi, we probably don't need to define new
-> > partition, as we can reuse the efi system partition.
+On Tue, Jul 20, 2021 at 05:14:49PM -0400, Stefan Berger wrote:
+> From: Stefan Berger <stefanb@linux.ibm.com>
 >
-> Or use the same partition for consistency instead of yet another exception?
+> Add support for trusted boot using a vTPM 2.0 on the IBM IEEE1275
+> PowerPC platform. With this patch grub now measures text and binary data
+> into the TPM's PCRs 8 and 9 in the same way as the x86_64 platform
+> does.
 >
-> But also, GRUB strictly speaking doesn't write to any file system.
-> It's overwriting a sector or two, no file system metadata is updated,
-> hence the problem.
+> Cc: Eric Snowberg <eric.snowberg@oracle.com>
+> Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
+> ---
+>  docs/grub.texi                        |   3 +-
+>  grub-core/Makefile.core.def           |   7 ++
+>  grub-core/commands/ieee1275/ibmvtpm.c | 169 ++++++++++++++++++++++++++
+>  3 files changed, 178 insertions(+), 1 deletion(-)
+>  create mode 100644 grub-core/commands/ieee1275/ibmvtpm.c
 >
-> > It is easier to handle in script as we only need to point to the new
-> > writable location if available, the concern to admin is that we also
-> > have to define mount point for linux (eg /boot/grubenv).
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index f8b4b3b21..23d2f2d90 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -6023,7 +6023,8 @@ tpm module is loaded. As such it is recommended that the tpm module be built
+>  into @file{core.img} in order to avoid a potential gap in measurement between
+>  @file{core.img} being loaded and the tpm module being loaded.
 >
-> That'd be three partitions needed by BIOS GRUB: BIOS Boot, grubenv,
-> and /boot. Plus ~440 bytes on LBA 0, quasi-partition. Seems like a
-> lot.
+> -Measured boot is currently only supported on EFI platforms.
+> +Measured boot is currently only supported on EFI and IBM IEEE1275 PowerPC
+> +platforms.
 >
-> What about a FAT formatted file system at /boot/grub and everything
-> just lives there? Deprecate BIOS Boot, use blocklists instead. Grubenv
-> partition proposal isn't needed, it can just stay where it is,
-> unchanged and can be reliably written to. And whether UEFI or BIOS,
-> grub looks to /boot/grub/ for all modules and configuration files?
+>  @node Lockdown
+>  @section Lockdown when booting on a secure setup
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 8022e1c0a..e6ac50704 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -1118,6 +1118,13 @@ module = {
+>    enable = powerpc_ieee1275;
+>  };
+>
+> +module = {
+> +  name = tpm;
+> +  common = commands/tpm.c;
+> +  ieee1275 = commands/ieee1275/ibmvtpm.c;
+> +  enable = powerpc_ieee1275;
+> +};
+> +
+>  module = {
+>    name = terminal;
+>    common = commands/terminal.c;
+> diff --git a/grub-core/commands/ieee1275/ibmvtpm.c b/grub-core/commands/ieee1275/ibmvtpm.c
+> new file mode 100644
+> index 000000000..d61cb111a
+> --- /dev/null
+> +++ b/grub-core/commands/ieee1275/ibmvtpm.c
+> @@ -0,0 +1,169 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2021  Free Software Foundation, Inc.
+> + *  Copyright (C) 2021  IBM Corporation
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + *
+> + *  IBM vTPM support code.
+> + */
+> +
+> +#include <grub/err.h>
+> +#include <grub/types.h>
+> +#include <grub/tpm.h>
+> +#include <grub/ieee1275/ieee1275.h>
+> +#include <grub/mm.h>
+> +#include <grub/misc.h>
+> +
+> +struct tpm_2hash_ext_log
+> +{
+> +  struct grub_ieee1275_common_hdr common;
+> +  grub_ieee1275_cell_t method;
+> +  grub_ieee1275_cell_t ihandle;
+> +  grub_ieee1275_cell_t size;
+> +  grub_ieee1275_cell_t buf;
+> +  grub_ieee1275_cell_t description_size;
+> +  grub_ieee1275_cell_t description;
+> +  grub_ieee1275_cell_t eventtype;
+> +  grub_ieee1275_cell_t pcrindex;
+> +  grub_ieee1275_cell_t catch_result;
+> +  grub_ieee1275_cell_t rc;
+> +};
 
-At this point I am not fully convinced the /boot/grub should be on
-a separate filesystem. Though after going through this thread it seems
-to me we should add full write support to the GRUB for a simple file
-system. The FAT looks like a good candidate. Does not it? This way we
-will be able to support writable grubenv without any limitations and have
-flexibility to add other writable files without bigger hassle if needed.
+Huh! It looks that the struct should be defined in ibmvtpm_2hash_ext_log()
+as it is done in the similar GRUB IEEE1275 code. Please move it back there.
+Sorry for the confusion.
 
-Additionally, it is worth mentioning the [1] work which adds a save_env
-redirection layer. It allows us to choose target for grubenv. However,
-if we want make it more generic then we could redirect any writes to any
-target which can be potentially useful.
+> +#define IEEE1275_CELL_TRUE     ((grub_ieee1275_cell_t) -1)
 
-Last but not least, I think we do not need to change anything in current
-partitions usage. In particular it seems to me the BIOS Boot Partition
-usage should stay as is.
+This smells like global constant. Does not it? If yes could you define it
+in a global header and use it? Maybe even replace existing comparisons
+in the IEEE1275 code with IEEE1275_CELL_TRUE. But probably then
+s/IEEE1275_CELL_TRUE/GRUB_IEEE1275_CELL_TRUE/...
+
+> +static grub_ieee1275_ihandle_t tpm_ihandle;
+> +static grub_uint8_t tpm_version;
+> +
+> +static grub_ieee1275_ihandle_t
+> +tpm_init (void)
+> +{
+> +  static int init_called = 0;
+> +
+> +  if (!init_called)
+> +    {
+> +      init_called = 1;
+
+I would move this behind grub_ieee1275_open() call.
+
+> +      grub_ieee1275_open ("/vdevice/vtpm", &tpm_ihandle);
+
+Why do you ignore status returned by grub_ieee1275_open()?
+
+> +    }
+> +
+> +  return tpm_ihandle;
+> +}
+> +
+> +static void
+> +tpm_get_tpm_version (void)
+> +{
+> +  static int version_probed = 0;
+> +  grub_ieee1275_phandle_t vtpm;
+> +  char buffer[20];
+> +  grub_ssize_t buffer_size;
+> +
+> +  if (!version_probed)
+> +    {
+> +      version_probed = 1;
+
+I would move version_probed behind this if.
+
+> +      if (!grub_ieee1275_finddevice ("/vdevice/vtpm", &vtpm) &&
+> +	  !grub_ieee1275_get_property (vtpm, "compatible", buffer,
+> +				       sizeof buffer, &buffer_size) &&
+
+s/sizeof buffer/sizeof (buffer)/
+
+And you can use NULL instead of buffer_size.
+
+> +	  !grub_strcmp (buffer, "IBM,vtpm20"))
+> +	{
+> +	  tpm_version = 2;
+> +	}
+
+Please drop these curly brackets.
+
+> +    }
+> +}
+> +
+> +static grub_err_t
+> +tpm_handle_find (grub_ieee1275_ihandle_t *tpm_handle)
+> +{
+> +  *tpm_handle = tpm_init ();
+> +  if (*tpm_handle == 0)
+> +      return GRUB_ERR_UNKNOWN_DEVICE;
+> +
+> +  tpm_get_tpm_version ();
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static int
+> +ibmvtpm_2hash_ext_log (grub_uint32_t ihandle,
+> +		       grub_uint8_t pcrindex,
+> +		       grub_uint32_t eventtype,
+> +		       const char *description,
+> +		       grub_size_t description_size,
+> +		       void *buf, grub_size_t size)
+> +{
+> +  struct tpm_2hash_ext_log args;
+> +
+> +  INIT_IEEE1275_COMMON (&args.common, "call-method", 8, 2);
+> +  args.method = (grub_ieee1275_cell_t) "2hash-ext-log";
+> +  args.ihandle = ihandle;
+> +  args.pcrindex = pcrindex;
+> +  args.eventtype = eventtype;
+> +  args.description = (grub_ieee1275_cell_t) description;
+> +  args.description_size = description_size;
+> +  args.buf = (grub_ieee1275_cell_t) buf;
+> +  args.size = (grub_ieee1275_cell_t) size;
+> +
+> +  if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+> +      return -1;
+
+Incorrect alignment of return.
+
+> +  /*
+> +   * catch_result is set if firmware does not support 2hash-ext-log
+> +   * rc is TRUE (-1) on success
+> +   */
+> +  if ((args.catch_result) || args.rc != IEEE1275_CELL_TRUE)
+> +      return -1;
+
+Ditto.
+
+> +  return 0;
+> +}
+> +
+> +static grub_err_t
+> +tpm2_log_event (grub_ieee1275_ihandle_t tpm_handle, unsigned char *buf,
+> +		     grub_size_t size, grub_uint8_t pcr,
+> +		     const char *description)
+> +{
+> +  static int error_displayed;
+
+static int error_displayed = 0;
+
+> +  int err;
+> +
+> +  err = ibmvtpm_2hash_ext_log (tpm_handle,
+> +			       pcr, EV_IPL,
+> +			       description,
+> +			       grub_strlen(description) + 1,
+> +			       buf, size);
+> +  if (err && error_displayed < 1)
+
+s/error_displayed < 1/!error_displayed/
+
+> +    {
+> +      error_displayed++;
+> +      grub_error (GRUB_ERR_BAD_DEVICE,
+
+s/grub_error/return grub_error/
+
+> +	      "2HASH-EXT-LOG failed: Firmware is likely too old.\n");
+> +    }
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+> +		  const char *description)
+> +{
+> +  grub_ieee1275_ihandle_t tpm_handle;
+> +
+> +  /* Absence of a TPM isn't a failure. */
+> +  if (tpm_handle_find (&tpm_handle) != GRUB_ERR_NONE)
+> +      return GRUB_ERR_NONE;
+
+Incorrect alignment of return.
+
+> +  grub_dprintf ("tpm", "log_event, pcr = %d, size = 0x%" PRIxGRUB_SIZE ", %s\n",
+> +		pcr, size, description);
+> +
+> +  if (tpm_version == 2)
+> +      return tpm2_log_event (tpm_handle, buf, size, pcr, description);
+
+Ditto.
 
 Daniel
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2020-03/msg00126.html
 
