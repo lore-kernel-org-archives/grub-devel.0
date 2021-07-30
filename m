@@ -1,80 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1m9Uhv-0001f8-Ix
-	for mharc-grub-devel@gnu.org; Fri, 30 Jul 2021 11:45:55 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57770)
+	id 1m9Uhw-0001iT-Qs
+	for mharc-grub-devel@gnu.org; Fri, 30 Jul 2021 11:45:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57786)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.vnet.ibm.com>)
- id 1m9Uht-0001aq-RQ
- for grub-devel@gnu.org; Fri, 30 Jul 2021 11:45:53 -0400
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:15734)
+ id 1m9Uhw-0001gQ-2F
+ for grub-devel@gnu.org; Fri, 30 Jul 2021 11:45:56 -0400
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:39332)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.vnet.ibm.com>)
- id 1m9Uhp-0002hq-4F
- for grub-devel@gnu.org; Fri, 30 Jul 2021 11:45:53 -0400
-Received: from pps.filterd (m0098404.ppops.net [127.0.0.1])
+ id 1m9Uhu-0002lU-0W
+ for grub-devel@gnu.org; Fri, 30 Jul 2021 11:45:55 -0400
+Received: from pps.filterd (m0098396.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.16.0.43/8.16.0.43) with SMTP id
- 16UFXwJf151874; Fri, 30 Jul 2021 11:45:46 -0400
+ 16UFXudB128746; Fri, 30 Jul 2021 11:45:52 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
  h=from : to : cc : subject
  : date : message-id : in-reply-to : references : mime-version :
  content-transfer-encoding; s=pp1;
- bh=OefqlnteOFSLmejSCTX8T/nV+08y5HitQsJj1XaFPrc=;
- b=Mgvy0L4Tny5R2v2ufzwBEU+UdrT7pVYYRSQZRcqGvtC3Ozk1muiq8ovdtY4Tn/uttIIE
- VqCjWGgmSlnHY3fAWlbHJGJEQlwmbqAfPu3B0WIkKcCdg7jlubALsbxcW/eZxuelw4Mf
- ybjWvmd2KyRnQ/j8+BBOzOnMaD6WQrXHfKK/gvoagp/DaAAkB+1oy6Pv3XOro7pFpHx6
- Wqb4ocTsggqCz9SzJidag7M6t2I9YELXevOCod0aO6MP2dSHbc9K9n9bHjiQxljuXejE
- /QSNnU8if2dO7EgqwAxO79lkxcSQKOYMeanPDpxIAKC7M8XFYAR51Z6EkHBi4qVJ+aiP Vw== 
-Received: from ppma01wdc.us.ibm.com (fd.55.37a9.ip4.static.sl-reverse.com
- [169.55.85.253])
- by mx0a-001b2d01.pphosted.com with ESMTP id 3a4kydrney-1
+ bh=SXE/tmy015RlAn1oaNckIWpudhQd/TKicwUCd6qGO14=;
+ b=iVWXAX5ba4msI0vJJ7Fn9CCqKnN/Ld6gkMxKhBCMOpMHlQzId/+kkUINl1QASJ1GNTaI
+ 8iWcanzBT0UYE0zRqs5dNkGFIi/6T3wVtt7hVBoULEmT1wtW4JXL+NzYlsfWzP2CV/xH
+ RKELgX1DljcJxG90me9VUVQpsDFbgO1UdkN186+bn0PfxoQKchnc6CY1iQ2w4lOkEeNn
+ ev5+1OQ0DGoaO4ND7wYKpb6mXv+k11+pnHYtgIRPntl1wvbig0P/N9Vu0JTeCdIJuut8
+ SD04Dpp4ShvCQTTEx4qkht21GUl/75dNVORpObvGvSLZEJsbRIJK0DQ9/68MgY1yjUMa ew== 
+Received: from ppma04dal.us.ibm.com (7a.29.35a9.ip4.static.sl-reverse.com
+ [169.53.41.122])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 3a4m0tgju6-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 30 Jul 2021 11:45:46 -0400
-Received: from pps.filterd (ppma01wdc.us.ibm.com [127.0.0.1])
- by ppma01wdc.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 16UFhaiZ004710;
- Fri, 30 Jul 2021 15:45:45 GMT
+ Fri, 30 Jul 2021 11:45:52 -0400
+Received: from pps.filterd (ppma04dal.us.ibm.com [127.0.0.1])
+ by ppma04dal.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 16UFggJr010808;
+ Fri, 30 Jul 2021 15:45:51 GMT
 Received: from b01cxnp22035.gho.pok.ibm.com (b01cxnp22035.gho.pok.ibm.com
- [9.57.198.25]) by ppma01wdc.us.ibm.com with ESMTP id 3a2364xhq7-1
+ [9.57.198.25]) by ppma04dal.us.ibm.com with ESMTP id 3a235suhgf-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 30 Jul 2021 15:45:45 +0000
+ Fri, 30 Jul 2021 15:45:51 +0000
 Received: from b01ledav001.gho.pok.ibm.com (b01ledav001.gho.pok.ibm.com
  [9.57.199.106])
  by b01cxnp22035.gho.pok.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 16UFjiPc38273420
+ 16UFjimP30802248
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
  Fri, 30 Jul 2021 15:45:44 GMT
 Received: from b01ledav001.gho.pok.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id B23632805A;
+ by IMSVA (Postfix) with ESMTP id 87B4E2805A;
  Fri, 30 Jul 2021 15:45:44 +0000 (GMT)
 Received: from b01ledav001.gho.pok.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 92EF82805C;
+ by IMSVA (Postfix) with ESMTP id 77E8F28064;
  Fri, 30 Jul 2021 15:45:44 +0000 (GMT)
 Received: from sbct-2.. (unknown [9.47.158.152])
  by b01ledav001.gho.pok.ibm.com (Postfix) with ESMTP;
  Fri, 30 Jul 2021 15:45:44 +0000 (GMT)
 From: Stefan Berger <stefanb@linux.vnet.ibm.com>
 To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl, Daniel Axtens <dja@axtens.net>,
- Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v3 2/4] ieee1275: claim more memory
-Date: Fri, 30 Jul 2021 11:45:38 -0400
-Message-Id: <20210730154540.3085221-3-stefanb@linux.vnet.ibm.com>
+Cc: dkiper@net-space.pl, Stefan Berger <stefanb@linux.ibm.com>
+Subject: [PATCH v3 1/4] ieee1275: Move #defines into common ieee1275.h header
+Date: Fri, 30 Jul 2021 11:45:37 -0400
+Message-Id: <20210730154540.3085221-2-stefanb@linux.vnet.ibm.com>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <20210730154540.3085221-1-stefanb@linux.vnet.ibm.com>
 References: <20210730154540.3085221-1-stefanb@linux.vnet.ibm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: bS-su1cHnpwi4lpSflFH1qQZ329pslz0
-X-Proofpoint-ORIG-GUID: bS-su1cHnpwi4lpSflFH1qQZ329pslz0
+X-Proofpoint-GUID: HYriW9L5laDHWTrxqWs7X8I7rdnDXzFV
+X-Proofpoint-ORIG-GUID: HYriW9L5laDHWTrxqWs7X8I7rdnDXzFV
 X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.391, 18.0.790
  definitions=2021-07-30_08:2021-07-30,
  2021-07-30 signatures=0
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0
- malwarescore=0 bulkscore=0 mlxlogscore=999 phishscore=0 priorityscore=1501
- impostorscore=0 mlxscore=0 adultscore=0 suspectscore=0 lowpriorityscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2107140000
- definitions=main-2107300103
+ clxscore=1015 bulkscore=0
+ adultscore=0 mlxlogscore=999 suspectscore=0 impostorscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 mlxscore=0 spamscore=0
+ malwarescore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2107140000 definitions=main-2107300103
 Received-SPF: none client-ip=148.163.156.1;
  envelope-from=stefanb@linux.vnet.ibm.com; helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -19
@@ -96,258 +95,158 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Jul 2021 15:45:54 -0000
+X-List-Received-Date: Fri, 30 Jul 2021 15:45:56 -0000
 
-From: Daniel Axtens <dja@axtens.net>
+From: Stefan Berger <stefanb@linux.ibm.com>
 
-On powerpc-ieee1275, we are running out of memory trying to verify
-anything. This is because:
+Move some #defines from ieee1275.c into the common ieee1275.h
+header file. Adjust the case used in IHANDLE_INVALID to use
+proper ihandle_t.
 
- - we have to load an entire file into memory to verify it. This is
-   extremely difficult to change with appended signatures.
- - We only have 32MB of heap.
- - Distro kernels are now often around 30MB.
-
-So we want to claim more memory from OpenFirmware for our heap.
-
-There are some complications:
-
- - The grub mm code isn't the only thing that will make claims on
-   memory from OpenFirmware:
-
-    * PFW/SLOF will have claimed some for their own use.
-
-    * The ieee1275 loader will try to find other bits of memory that we
-      haven't claimed to place the kernel and initrd when we go to boot.
-
-    * Once we load Linux, it will also try to claim memory. It claims
-      memory without any reference to /memory/available, it just starts
-      at min(top of RMO, 768MB) and works down. So we need to avoid this
-      area. See arch/powerpc/kernel/prom_init.c as of v5.11.
-
- - The smallest amount of memory a ppc64 KVM guest can have is 256MB.
-   It doesn't work with distro kernels but can work with custom kernels.
-   We should maintain support for that. (ppc32 can boot with even less,
-   and we shouldn't break that either.)
-
- - Even if a VM has more memory, the memory OpenFirmware makes available
-   as Real Memory Area can be restricted. A freshly created LPAR on a
-   PowerVM machine is likely to have only 256MB available to OpenFirmware
-   even if it has many gigabytes of memory allocated.
-
-EFI systems will attempt to allocate 1/4th of the available memory,
-clamped to between 1M and 1600M. That seems like a good sort of
-approach, we just need to figure out if 1/4 is the right fraction
-for us.
-
-We don't know in advance how big the kernel and initrd are going to be,
-which makes figuring out how much memory we can take a bit tricky.
-
-To figure out how much memory we should leave unused, I looked at:
-
- - an Ubuntu 20.04.1 ppc64le pseries KVM guest:
-    vmlinux: ~30MB
-    initrd:  ~50MB
-
- - a RHEL8.2 ppc64le pseries KVM guest:
-    vmlinux: ~30MB
-    initrd:  ~30MB
-
-Ubuntu VMs struggle to boot with just 256MB under SLOF.
-RHEL likewise has a higher minimum supported memory figure.
-So lets first consider a distro kernel and 512MB of addressible memory.
-(This is the default case for anything booting under PFW.) Say we lose
-131MB to PFW (based on some tests). This leaves us 381MB. 1/4 of 381MB
-is ~95MB. That should be enough to verify a 30MB vmlinux and should
-leave plenty of space to load Linux and the initrd.
-
-If we consider 256MB of RMA under PFW, we have just 125MB remaining. 1/4
-of that is a smidge under 32MB, which gives us very poor odds of verifying
-a distro-sized kernel. However, if we need 80MB just to put the kernel
-and initrd in memory, we can't claim any more than 45MB anyway. So 1/4
-will do. We'll come back to this later.
-
-grub is always built as a 32-bit binary, even if it's loading a ppc64
-kernel. So we can't address memory beyond 4GB. This gives a natural cap
-of 1GB for powerpc-ieee1275.
-
-Also apply this 1/4 approach to i386-ieee1275, but keep the 32MB cap.
-
-make check still works for both i386 and powerpc and I've booted
-powerpc grub with this change under SLOF and PFW.
-
-Signed-off-by: Daniel Axtens <dja@axtens.net>
-Tested-by: Stefan Berger <stefanb@linux.ibm.com>
+Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
 ---
- docs/grub-dev.texi             |  6 ++-
- grub-core/kern/ieee1275/init.c | 81 +++++++++++++++++++++++++++-------
- 2 files changed, 69 insertions(+), 18 deletions(-)
+ grub-core/kern/ieee1275/ieee1275.c | 29 ++++++++++++-----------------
+ include/grub/ieee1275/ieee1275.h   |  3 +++
+ 2 files changed, 15 insertions(+), 17 deletions(-)
 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index 6c629a23e..c11f1ac46 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -1047,7 +1047,9 @@ space is limited to 4GiB. GRUB allocates pages from EFI for its heap, at most
- 1.6 GiB.
+diff --git a/grub-core/kern/ieee1275/ieee1275.c b/grub-core/kern/ieee1275/ieee1275.c
+index 86f81a3c4..8fe92274d 100644
+--- a/grub-core/kern/ieee1275/ieee1275.c
++++ b/grub-core/kern/ieee1275/ieee1275.c
+@@ -21,11 +21,6 @@
+ #include <grub/types.h>
+ #include <grub/misc.h>
  
- On i386-ieee1275 and powerpc-ieee1275 GRUB uses same stack as IEEE1275.
--It allocates at most 32MiB for its heap.
-+
-+On i386-ieee1275, GRUB allocates at most 32MiB for its heap. On
-+powerpc-ieee1275, GRUB allocates up to 1GiB.
- 
- On sparc64-ieee1275 stack is 256KiB and heap is 2MiB.
- 
-@@ -1075,7 +1077,7 @@ In short:
- @item i386-qemu               @tab 60 KiB  @tab < 4 GiB
- @item *-efi                   @tab ?       @tab < 1.6 GiB
- @item i386-ieee1275           @tab ?       @tab < 32 MiB
--@item powerpc-ieee1275        @tab ?       @tab < 32 MiB
-+@item powerpc-ieee1275        @tab ?       @tab < 1 GiB
- @item sparc64-ieee1275        @tab 256KiB  @tab 2 MiB
- @item arm-uboot               @tab 256KiB  @tab 2 MiB
- @item mips(el)-qemu_mips      @tab 2MiB    @tab 253 MiB
-diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index c5d091689..4162b5949 100644
---- a/grub-core/kern/ieee1275/init.c
-+++ b/grub-core/kern/ieee1275/init.c
-@@ -45,11 +45,12 @@
- #include <grub/machine/kernel.h>
- #endif
- 
--/* The maximum heap size we're going to claim */
-+/* The maximum heap size we're going to claim. Not used by sparc.
-+   We allocate 1/4 of the available memory under 4G, up to this limit. */
- #ifdef __i386__
- #define HEAP_MAX_SIZE		(unsigned long) (64 * 1024 * 1024)
--#else
--#define HEAP_MAX_SIZE		(unsigned long) (32 * 1024 * 1024)
-+#else // __powerpc__
-+#define HEAP_MAX_SIZE		(unsigned long) (1 * 1024 * 1024 * 1024)
- #endif
- 
- extern char _start[];
-@@ -145,16 +146,45 @@ grub_claim_heap (void)
- 				 + GRUB_KERNEL_MACHINE_STACK_SIZE), 0x200000);
- }
- #else
--/* Helper for grub_claim_heap.  */
-+/* Helper for grub_claim_heap on powerpc. */
-+static int
-+heap_size (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
-+	   void *data)
-+{
-+  grub_uint32_t total = *(grub_uint32_t *)data;
-+
-+  if (type != GRUB_MEMORY_AVAILABLE)
-+    return 0;
-+
-+  /* Do not consider memory beyond 4GB */
-+  if (addr > 0xffffffffUL)
-+    return 0;
-+
-+  if (addr + len > 0xffffffffUL)
-+    len = 0xffffffffUL - addr;
-+
-+  total += len;
-+  *(grub_uint32_t *)data = total;
-+
-+  return 0;
-+}
-+
- static int
- heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
- 	   void *data)
- {
--  unsigned long *total = data;
-+  grub_uint32_t total = *(grub_uint32_t *)data;
- 
-   if (type != GRUB_MEMORY_AVAILABLE)
-     return 0;
- 
-+  /* Do not consider memory beyond 4GB */
-+  if (addr > 0xffffffffUL)
-+    return 0;
-+
-+  if (addr + len > 0xffffffffUL)
-+    len = 0xffffffffUL - addr;
-+
-   if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_PRE1_5M_CLAIM))
-     {
-       if (addr + len <= 0x180000)
-@@ -168,10 +198,6 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
-     }
-   len -= 1; /* Required for some firmware.  */
- 
--  /* Never exceed HEAP_MAX_SIZE  */
--  if (*total + len > HEAP_MAX_SIZE)
--    len = HEAP_MAX_SIZE - *total;
+-#define IEEE1275_PHANDLE_INVALID  ((grub_ieee1275_cell_t) -1)
+-#define IEEE1275_IHANDLE_INVALID  ((grub_ieee1275_cell_t) 0)
+-#define IEEE1275_CELL_INVALID     ((grub_ieee1275_cell_t) -1)
 -
-   /* In theory, firmware should already prevent this from happening by not
-      listing our own image in /memory/available.  The check below is intended
-      as a safeguard in case that doesn't happen.  However, it doesn't protect
-@@ -183,6 +209,18 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
-       len = 0;
-     }
+-
  
-+  /* If this block contains 0x30000000 (768MB), do not claim below that.
-+     Linux likes to claim memory at min(RMO top, 768MB) and works down
-+     without reference to /memory/available. */
-+  if ((addr < 0x30000000) && ((addr + len) > 0x30000000))
-+    {
-+      len = len - (0x30000000 - addr);
-+      addr = 0x30000000;
-+    }
-+
-+  if (len > total)
-+    len = total;
-+
-   if (len)
-     {
-       grub_err_t err;
-@@ -191,10 +229,12 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
-       if (err)
- 	return err;
-       grub_mm_init_region ((void *) (grub_addr_t) addr, len);
-+      total -= len;
-     }
- 
--  *total += len;
--  if (*total >= HEAP_MAX_SIZE)
-+  *(grub_uint32_t *)data = total;
-+
-+  if (total == 0)
-     return 1;
- 
+ int
+ grub_ieee1275_finddevice (const char *name, grub_ieee1275_phandle_t *phandlep)
+@@ -44,8 +39,7 @@ grub_ieee1275_finddevice (const char *name, grub_ieee1275_phandle_t *phandlep)
+   if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+     return -1;
+   *phandlep = args.phandle;
+-  if (args.phandle == IEEE1275_PHANDLE_INVALID)
+-    return -1;
++  if (args.phandle == GRUB_IEEE1275_PHANDLE_INVALID) return -1;
    return 0;
-@@ -203,13 +243,22 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
- static void 
- grub_claim_heap (void)
- {
--  unsigned long total = 0;
-+  grub_uint32_t total = 0;
- 
-   if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_FORCE_CLAIM))
--    heap_init (GRUB_IEEE1275_STATIC_HEAP_START, GRUB_IEEE1275_STATIC_HEAP_LEN,
--	       1, &total);
--  else
--    grub_machine_mmap_iterate (heap_init, &total);
-+    {
-+      heap_init (GRUB_IEEE1275_STATIC_HEAP_START, GRUB_IEEE1275_STATIC_HEAP_LEN,
-+		 1, &total);
-+      return;
-+    }
-+
-+  grub_machine_mmap_iterate (heap_size, &total);
-+
-+  total = total / 4;
-+  if (total > HEAP_MAX_SIZE)
-+    total = HEAP_MAX_SIZE;
-+
-+  grub_machine_mmap_iterate (heap_init, &total);
  }
- #endif
  
+@@ -75,7 +69,7 @@ grub_ieee1275_get_property (grub_ieee1275_phandle_t phandle,
+     return -1;
+   if (actual)
+     *actual = (grub_ssize_t) args.size;
+-  if (args.size == IEEE1275_CELL_INVALID)
++  if (args.size == GRUB_IEEE1275_CELL_INVALID)
+     return -1;
+   return 0;
+ }
+@@ -146,7 +140,7 @@ grub_ieee1275_get_property_length (grub_ieee1275_phandle_t phandle,
+   if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+     return -1;
+   *length = args.length;
+-  if (args.length == IEEE1275_CELL_INVALID)
++  if (args.length == GRUB_IEEE1275_CELL_INVALID)
+     return -1;
+   return 0;
+ }
+@@ -169,7 +163,7 @@ grub_ieee1275_instance_to_package (grub_ieee1275_ihandle_t ihandle,
+   if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+     return -1;
+   *phandlep = args.phandle;
+-  if (args.phandle == IEEE1275_PHANDLE_INVALID)
++  if (args.phandle == GRUB_IEEE1275_PHANDLE_INVALID)
+     return -1;
+   return 0;
+ }
+@@ -198,7 +192,7 @@ grub_ieee1275_package_to_path (grub_ieee1275_phandle_t phandle,
+     return -1;
+   if (actual)
+     *actual = args.actual;
+-  if (args.actual == IEEE1275_CELL_INVALID)
++  if (args.actual == GRUB_IEEE1275_CELL_INVALID)
+     return -1;
+   return 0;
+ }
+@@ -227,7 +221,7 @@ grub_ieee1275_instance_to_path (grub_ieee1275_ihandle_t ihandle,
+     return -1;
+   if (actual)
+     *actual = args.actual;
+-  if (args.actual == IEEE1275_CELL_INVALID)
++  if (args.actual == GRUB_IEEE1275_CELL_INVALID)
+     return -1;
+   return 0;
+ }
+@@ -355,7 +349,7 @@ grub_ieee1275_child (grub_ieee1275_phandle_t node,
+ 
+   INIT_IEEE1275_COMMON (&args.common, "child", 1, 1);
+   args.node = node;
+-  args.result = IEEE1275_PHANDLE_INVALID;
++  args.result = GRUB_IEEE1275_PHANDLE_INVALID;
+ 
+   if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+     return -1;
+@@ -379,7 +373,7 @@ grub_ieee1275_parent (grub_ieee1275_phandle_t node,
+ 
+   INIT_IEEE1275_COMMON (&args.common, "parent", 1, 1);
+   args.node = node;
+-  args.result = IEEE1275_PHANDLE_INVALID;
++  args.result = GRUB_IEEE1275_PHANDLE_INVALID;
+ 
+   if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+     return -1;
+@@ -459,7 +453,7 @@ grub_ieee1275_open (const char *path, grub_ieee1275_ihandle_t *result)
+   if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+     return -1;
+   *result = args.result;
+-  if (args.result == IEEE1275_IHANDLE_INVALID)
++  if (args.result == GRUB_IEEE1275_IHANDLE_INVALID)
+     return -1;
+   return 0;
+ }
+@@ -591,7 +585,7 @@ grub_ieee1275_claim (grub_addr_t addr, grub_size_t size, unsigned int align,
+     return -1;
+   if (result)
+     *result = args.base;
+-  if (args.base == IEEE1275_CELL_INVALID)
++  if (args.base == GRUB_IEEE1275_CELL_INVALID)
+     return -1;
+   return 0;
+ }
+@@ -641,7 +635,8 @@ grub_ieee1275_set_property (grub_ieee1275_phandle_t phandle,
+   if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+     return -1;
+   *actual = args.actual;
+-  if ((args.actual == IEEE1275_CELL_INVALID) || (args.actual != args.size))
++  if ((args.actual == GRUB_IEEE1275_CELL_INVALID) ||
++      (args.actual != args.size))
+     return -1;
+   return 0;
+ }
+diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
+index 73e2f4644..b963ee830 100644
+--- a/include/grub/ieee1275/ieee1275.h
++++ b/include/grub/ieee1275/ieee1275.h
+@@ -24,6 +24,8 @@
+ #include <grub/types.h>
+ #include <grub/machine/ieee1275.h>
+ 
++#define GRUB_IEEE1275_CELL_INVALID     ((grub_ieee1275_cell_t) -1)
++
+ struct grub_ieee1275_mem_region
+ {
+   unsigned int start;
+@@ -58,6 +60,7 @@ typedef grub_uint32_t grub_ieee1275_ihandle_t;
+ typedef grub_uint32_t grub_ieee1275_phandle_t;
+ 
+ #define GRUB_IEEE1275_PHANDLE_INVALID  ((grub_ieee1275_phandle_t) -1)
++#define GRUB_IEEE1275_IHANDLE_INVALID  ((grub_ieee1275_ihandle_t) 0)
+ 
+ struct grub_ieee1275_devalias
+ {
 -- 
 2.25.1
 
