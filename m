@@ -1,113 +1,113 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mAURk-0006jj-2m
-	for mharc-grub-devel@gnu.org; Mon, 02 Aug 2021 05:41:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57456)
+	id 1mAUS8-0007RT-B0
+	for mharc-grub-devel@gnu.org; Mon, 02 Aug 2021 05:41:44 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57494)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mAURi-0006gb-1H
- for grub-devel@gnu.org; Mon, 02 Aug 2021 05:41:18 -0400
-Received: from de-smtp-delivery-102.mimecast.com ([194.104.109.102]:58073)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mAUS7-0007Pl-8G
+ for grub-devel@gnu.org; Mon, 02 Aug 2021 05:41:43 -0400
+Received: from de-smtp-delivery-102.mimecast.com ([194.104.109.102]:39123)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mAURg-0002q6-DJ
- for grub-devel@gnu.org; Mon, 02 Aug 2021 05:41:17 -0400
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mAUS3-0003AZ-JT
+ for grub-devel@gnu.org; Mon, 02 Aug 2021 05:41:43 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1627897272;
+ s=mimecast20200619; t=1627897298;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding;
- bh=QaVt0wODXQPpWmW7U6njA6TA0dFIDt/i0KEjfs5yje4=;
- b=dkkMra4IKmdLC8yAN6th3dSaPYyk7uyHxuk5LTvVECasRQaIJWIFnf2I0I+JyxZYDcHwDB
- W6CCSMncfHpB85wAdXLfTs2wuUVdrCoeFkONNSCQ3941Ly1ypcdHRf0/ck3kW5LTCYFcwC
- lfziXp322RwjijG40VEmRRWUQt0ZT2g=
-Received: from EUR02-AM5-obe.outbound.protection.outlook.com
- (mail-am5eur02lp2059.outbound.protection.outlook.com [104.47.4.59]) (Using
- TLS) by relay.mimecast.com with ESMTP id
- de-mta-17-MLqIvGSuPFiih83dhMQb1Q-1; Mon, 02 Aug 2021 11:41:11 +0200
-X-MC-Unique: MLqIvGSuPFiih83dhMQb1Q-1
+ bh=Ja9O0KUJkWqMvFmZW/j9Gtc3Ee1GrSXw8RWErp4q3eE=;
+ b=EY9XdfEzdozeM9TAqiw1CRcdp2nJeMaVhPBxE/UnfWvz/skDHG7KdCetbB7ogpTWJIRp7s
+ EKFsBobD8rYrRUFpaQsB1serSzFISri9eMZO8wH7FoK3NpBRg+pGbFdeJOnhn8zBiDdzg0
+ VD6oMHgDLTeuhk+NHkYgcN4AbAOhkXM=
+Received: from EUR05-VI1-obe.outbound.protection.outlook.com
+ (mail-vi1eur05lp2174.outbound.protection.outlook.com [104.47.17.174])
+ (Using TLS) by relay.mimecast.com with ESMTP id
+ de-mta-27-SzkZUI-xOGKR_1-qSjMtGA-1; Mon, 02 Aug 2021 11:41:33 +0200
+X-MC-Unique: SzkZUI-xOGKR_1-qSjMtGA-1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=oFLGp+qsRBfExxo+u9+CxajxJNV2gQD47e2W9Ntc6liZgIZUZWIGhnEP2pJrjeJbHcvVIbManl6uT82LfEzjSwC53ZDvqyRNBhrwDErML6hGbRhbUq4ubW1dBL4kdKwyq9pJfYHZKnLLRAAdvtsEUtn9LBgVLct1SZEH3cod9zQSVnEDd6Q+5VzfaaxPjubafpIsZHAg1WzBSKTACVRkvBEsNW4EAw+LIh5c80EZgqHolcQLyf4Evr1r48CeUJ1rpJdzSF2JC8xoouNXVR0CtvtelKVN6q4HiSK9VF3Gt3AXUVKbgSiF+js/WYht78xU6tZxEzxymPJ6anu+DFTPOQ==
+ b=fpZ3ik+mB48Zj4T1ek2S/0P+hDLC+4wg6PJjTEpTRf43Vsak2QpDUYgu7zU2UQervktTrZ0vA3suUYZu0gQwymJqGGWNxxy7VALe0fO/QvPnUPEjKJIEjTRA++rKSAzSFB9DITPa47C+vTYlNt/IE8DlcSpT4gYR1JiagdykNrhfZoRLVhYfF1zZQkd+vko+iqEPh9a3lklUrHgr21NIzE4xNjU4OhQb4npWUPicUAZTEOtl1Kcazz+V86nKsmTl0epPwTtGrbIUyZ0EIGWnww36DYty6TWHC1+si8NlnC3qyg9HQuME3TEgFApHw+TToCxZhjzgMHoXXSALILXa2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WlEYLyUxiEowev72hgo7MtIQGdJdvzb/yD/VQ8qnONE=;
- b=ixI6Hab8RW5bmwBZSjvlfqUiykL75g97oIE6RxgBjq2qu7RIkOBo575jPUcImNABh03Mq76xgnyr9M38+snSX8OhwkU8RimLeyAuP9MU+MXfsod0++iB8w7EV7E/U6rsdb+2KgYz4+7fqYrJYSdkNXgYVMPr4/tXVKcFbFlhK6RG3dRi/JAYmVX7mQF34lO5e9hw03vQ7Jcry9y57J8y9hDuDHhfmRuFyHbNqZis5xRLiY9b/Zn+jSGzTzWSqlDPuc2xBk9nhzVO7BBYzq4sCRFhO3vZ6WKDPy4MbKfOANjd8shBOLj2vhS/yKagYCT+UtosMRzgVOlMsU3lpj+UWw==
+ bh=gHKXYADWBQT96QsBo1gPapkiGXVnJFsngCP+GHXB/cg=;
+ b=Oiq5RPjn7J50zjaUg2g+pYqauP6jVs0Z1bTsOw+DvQ3vqaMcLKAmD8sJhmkQqMvAQ2sJKZemHxgRTm1LQM+yrrtKQOeqMifZ6GKFO7TbyNLcQiZpiPadX/pw7li9Z+WpJSu6eZG8KlhpXXwUUHj5UbcGcZ08ndI2/wuw2tFN3I41UkqnpPlJ2QwDWooz7WDlHaOnsyNDq6a+ICId7dYu9xVb30VGl21LJRfNApdkq6M6WOhGwZEqUk8qq5z50Sb6uId45skIxROYjLPhshNXCr1pg8vAybE1Wg7OYI4oFwrIFH3Pq+bGbWb++FmvF2d3GojEcnFEFJpEb30CkFLVhA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
 Received: from DU2PR04MB8648.eurprd04.prod.outlook.com (2603:10a6:10:2df::21)
- by DU2PR04MB8760.eurprd04.prod.outlook.com (2603:10a6:10:2e3::23)
- with Microsoft SMTP Server (version=TLS1_2,
+ by DU2PR04MB8903.eurprd04.prod.outlook.com (2603:10a6:10:2e2::9) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4373.21; Mon, 2 Aug
- 2021 09:41:10 +0000
+ 2021 09:41:32 +0000
 Received: from DU2PR04MB8648.eurprd04.prod.outlook.com
  ([fe80::245b:a7da:fcc:25a1]) by DU2PR04MB8648.eurprd04.prod.outlook.com
  ([fe80::245b:a7da:fcc:25a1%5]) with mapi id 15.20.4373.026; Mon, 2 Aug 2021
- 09:41:10 +0000
+ 09:41:32 +0000
 From: Michael Chang <mchang@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH] emu: fix executable stack marking
-Date: Mon,  2 Aug 2021 17:40:57 +0800
-Message-ID: <20210802094057.19319-1-mchang@suse.com>
+Subject: [PATCH] Fix build error in binutils 2.36
+Date: Mon,  2 Aug 2021 17:41:15 +0800
+Message-ID: <20210802094115.19377-1-mchang@suse.com>
 X-Mailer: git-send-email 2.31.1
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain
-X-ClientProxiedBy: HK0PR03CA0117.apcprd03.prod.outlook.com
- (2603:1096:203:b0::33) To DU2PR04MB8648.eurprd04.prod.outlook.com
+X-ClientProxiedBy: HK0PR03CA0108.apcprd03.prod.outlook.com
+ (2603:1096:203:b0::24) To DU2PR04MB8648.eurprd04.prod.outlook.com
  (2603:10a6:10:2df::21)
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 Received: from localhost (114.44.49.216) by
- HK0PR03CA0117.apcprd03.prod.outlook.com (2603:1096:203:b0::33) with Microsoft
+ HK0PR03CA0108.apcprd03.prod.outlook.com (2603:1096:203:b0::24) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.4373.18 via Frontend Transport; Mon, 2 Aug 2021 09:41:09 +0000
+ 15.20.4373.18 via Frontend Transport; Mon, 2 Aug 2021 09:41:32 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: fbf61330-02bf-4a65-584d-08d95599a904
-X-MS-TrafficTypeDiagnostic: DU2PR04MB8760:
-X-Microsoft-Antispam-PRVS: <DU2PR04MB87604667E27CF8A06B416B57ABEF9@DU2PR04MB8760.eurprd04.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:2657;
+X-MS-Office365-Filtering-Correlation-Id: f32e29d5-5d4f-4286-5b66-08d95599b65b
+X-MS-TrafficTypeDiagnostic: DU2PR04MB8903:
+X-Microsoft-Antispam-PRVS: <DU2PR04MB8903C0CA3241C709E9466637ABEF9@DU2PR04MB8903.eurprd04.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: jcvn5V3u1QoXZilzXYS1bjqghWtI4Z/WWCfwWWKESqgdGjtnU48pBG//QBY7JhcSxo40Ul9nAq6EkM/tukxgzpNHy+JxQP0bUztaFjClxBog+kK9iQiZykfeqKYidkUSSoDwbqN/poAL1QxFkKPxLyITEF1G57i7DnrivH5n0E6nitwvJQJ4buDiiAk2W/b8GDzHLp7edYdqSJVOujiaoUBuRYtrjYqR9ZC0MyEq7EHRnAanpp9tVYRc76iq9Kg678IpZe6wzAbmQThnxBa3xnKClTVmQfQ6N68oWNXV3hjZc5AvivVsmzGwUZbO2p33J4a+Bz3KfGrD9GQA4WkDzYQNejEyPG9zifVAku4kCwJXybETCOi8YpPItBUmx2mWkIZqNeHnTzOKr7T4J7PhhCk4PRu6mOHBWMawrP7D8B+eyiW4qpVejtxvjBswAzmbi5O/W8VbJUEXBrzmwPVyFwqN4dT6cv+XSDf5aw37RNIJpQMMErUXCHhb3AFYDCp8XINYJVsl6vgrOmPb7p0EC8NpAm1bE/UyI4uKxe/NDUCnUNekvtsaEj4v5EAc5efv876MdMNgusf2i30wMzV5RNsIgi+L1pd/moZPfIhr98yrXNmFJ3dIeeKANTxy76E6fpRkL/28LUC4HtevaUqaPTjOR7hrGrH2GxBM4jTO5AH3eFoFQPREHjs/i7SKPxTs
+X-Microsoft-Antispam-Message-Info: 4joclwlmQdoEks0lcYESkj5in8x8Xcp7FJiqWAgbPca9tZFH0Ye+915uL98vXg398X5c/IpiaWSqAApi2/RACA1dXUQqbADxlXuuoqpeKieQacCn4t+OxNvA4WE3hwLIDQ3x0FIyNRD4mcubuIyYDfgd3bz0i9Mv9DYwM1Wl4D5Czf1pFfkhKm+N1kkgpVEJhdOT1UwzB6PmIKRWwWqT0grI2kxZCXUSOpS2ABuiw7usn7I06/RZRuU3+pfcw7cmQvGk9HG9Xwy2iKp8MAirHfokeTbNVp54Up1VZcKSM0facxd/1pCLBcjtSQb+PU/gSd7xY2pyM5Ddc1oks22/ywHinUAtvfEwPnVs46HqRULNlS6ao4IocXRr2ZhCNKS03x48YOlNZw7n7lqmc39a+AlVHfKRNMH6P35opiaTv64RpraXFvuY/ay+dzQ5D8lC4A9QbpEXoAuk78dTzdvEckcAT+hLyLIUuiTAooA38p/AiMJRmIDeRoFQVl+SS0RDvfNsik+n4VhU1oUqZbpStAPIdNkEwMUei3l86al/gu4wEcR7O355wrA3JrxYczPPttGlu+ZKqMxjORQSeq16uWz3+INYPO9LrqtqbRSsnR0Qne7FaldDWg/j66smTJcG6xy5iM8xPIWTdaqlP8jiHNAxre1EWL7mb1tLgHj1o84pvChpf3Bbh3M26RDSo2ij
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DU2PR04MB8648.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(39850400004)(346002)(376002)(136003)(396003)(366004)(86362001)(8936002)(1076003)(8676002)(66556008)(66476007)(186003)(66946007)(26005)(6916009)(6666004)(83380400001)(36756003)(316002)(38100700002)(6496006)(2906002)(956004)(2616005)(6486002)(478600001)(5660300002)(11716005);
+ SFS:(376002)(136003)(39850400004)(396003)(366004)(346002)(956004)(2616005)(26005)(66946007)(2906002)(5660300002)(6666004)(316002)(83380400001)(478600001)(6916009)(1076003)(6496006)(186003)(8936002)(6486002)(36756003)(8676002)(66556008)(86362001)(38100700002)(66476007)(11716005);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?a7G3Kb0p7+kp8xIRvqGQFQqv3QSAh4FbVuScOO+vXRaIUvTKEgz7DJ08exbT?=
- =?us-ascii?Q?QrcwBV1tpcbZ7LeJrgUC3TYLiEodTclsCyKFLiC1EmoP3Zyin5cvypWqOmAv?=
- =?us-ascii?Q?FvNec15FxoNFOR0u+9E8kKQX0e0PzdKV5Rmzi+EAIiRBwYXw39cYxnmdTbtx?=
- =?us-ascii?Q?GzeO2pDpd4dZe69MIuGWr6BoXBqQmFHtZfyBc6vR/vD/6GYNJNYlHJXPmpoq?=
- =?us-ascii?Q?atI94k4CmLutW9p7sMWZ72Rmk5cD4G69luh+D8YD/s8Ow8xgB6Ad1CvJscDj?=
- =?us-ascii?Q?iG2Zn8/kWYOXh50tV3nPj0LUp6rPhmlRHo9fWGNrhq7EXBgJzJIIYrNkO+qK?=
- =?us-ascii?Q?UrbVtSFq5Zp8mMqZcKuGkyjG47ytGnU6pqkeUdUFf2fbXdcM2RZSDTRGoMc6?=
- =?us-ascii?Q?SB6XtPxQtfDLcL0z1WtKDw7yN2SBpErsZVB9DVcG/mBu2JPOsu6K3iLzWYme?=
- =?us-ascii?Q?z9axZsmFsh7FWuihbzZi9xEE9Yq2sipTvb1Q2ZfrPZwcfcEa9b2zPe+RdVdo?=
- =?us-ascii?Q?Dtm55xOUGPJGNmnVlMSNxrLqtZJSEkNme639gwl070n0pA8seCejBiSYJ4JT?=
- =?us-ascii?Q?GF0i/7J4Na0pWGlnnO2/CmRsNXURyWlWqjTZ+k8+dwPakQLYmDtHqwVCg+KA?=
- =?us-ascii?Q?7p9lBO7tlX0UTF+6umkBwggSMkHRYs26QVOAbXjUXVShhbGH+rzD8cJvbT+S?=
- =?us-ascii?Q?fS9jITMb7vU9ekJB5ZAvPB77kEO4E4TR7o5pVBBQMQu2k+HYtf5xyekuMXsq?=
- =?us-ascii?Q?okJquMQM1jVko1L0RuFxgKX+sqbuiz0fPch/qH/eZ6Rul+Pdc6Z2prp17zzu?=
- =?us-ascii?Q?iYbHNByWQXqJKbgkIwGIpsthkvQ9D/krvdXmS0dO+lsBJCEZznX4FK9g3LbW?=
- =?us-ascii?Q?KMtcarNU1nIc21SssExRqU7jhBHtIvIZJxJ2iZ2BlOd9/arNXQa51dB/HHEc?=
- =?us-ascii?Q?osERkctvQMqsA3YKNnXpCKUSlyEpA7xifLA/NTw+OdXPOxs2Xgigrm7fxaFk?=
- =?us-ascii?Q?9OXQUXQiv38qF7uqvklCcNm+mtQdn140UKrOoF2SQk8E0zTvpHzJ/E9v8FqT?=
- =?us-ascii?Q?+XV8RfH4JK/iI0/QfSUj+fsMksYa0zbtoTmwGLhJU8xk1i76zjzERT5vZ9r9?=
- =?us-ascii?Q?0YeOJYBl/XGh3oy0qClMCQ/DasLKxF0jhxZfHyuxgquWIw0+VG7byw4oOjcF?=
- =?us-ascii?Q?eLEL0tnbSya19/DQWXdIwUJbjy/Kva2coFJ/OOrzhMtcc1RmrMwZ3dgw4BUw?=
- =?us-ascii?Q?A9bKyDRKlH9ZC4L3Ce9x2ohDBeRSjxZxYVSv8fzRRJ5dJcZcmAkPgEs7w5Pd?=
- =?us-ascii?Q?92qHmT7kRp0cYuJjyQ+JlREu?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?z2Cykw78rJWLdEAfbF1fgc8NpCwsXBYDDsdeB0EpYoRrtjQEtDYXCRP/c+Wu?=
+ =?us-ascii?Q?7e1InbxwUrcZP31JYI+9vXFLrRlTDMPO7fyovEpehN/5KtDYyqpFKS2nT53H?=
+ =?us-ascii?Q?C/xSb1xg9oC2h9+6KeVmn1qL8bujrA8x+EIsJCyW0/W9OV+kyqlKYT8inu56?=
+ =?us-ascii?Q?NUSbHHHg1gdxvNILzsKwdcsVJOp+UOkwguTHtRJ8hrop+2Ai/wCQ3qjRX9XQ?=
+ =?us-ascii?Q?OC0vnybWEiZqOu2QP6IY5qx1E/v7GDFptyPvV6A/zttn+sWGZISr0JnT+/Ft?=
+ =?us-ascii?Q?IYcn6N63RBWoL0P/cg28ZcL/3yDe1wrJ5BeH0ZX0jHGWytPQbQOi76fDXZr1?=
+ =?us-ascii?Q?Lm2kJ3vSE+O9P3M06UQ1IHisa/btbY92whAucwB1h3JBmMBNJHxCSqAQl0nj?=
+ =?us-ascii?Q?qYxRso9nQw/m1YqEpKfkox/7f9DtWz2ITIv6uC/YhWJfuLCtmAreGbxYNG43?=
+ =?us-ascii?Q?6v1VCPYYKRWlAeilBUwnJq64VTijUs0/wlN2ZqQEsyPBZi9D0isYd4dkpnaz?=
+ =?us-ascii?Q?O7nsS4cfx+pl9wS5GyYff9GOFSIcxg8QM/mIlGySi/mwnEubMQM4NAj63CXK?=
+ =?us-ascii?Q?/YPgEmx42GBT3O1JOudshZpJusqhLq+d72RBzMCrOEVeyjhPehpMJthhm5Pk?=
+ =?us-ascii?Q?4fS8RFnLeRyPbJcjc66tqfAEEZDTH2A/LYje2AZUJ3zlUBrXW5Ov7MEeliYt?=
+ =?us-ascii?Q?jETg8HGast6vqNWPRGVuhtLRCUq/VvSL/Zo76lH5nQbyBt34lM53hKu74ejT?=
+ =?us-ascii?Q?Ojj+PXC6v5V8O7Ge8ddRXojZ8F7Nic233C4RrHFSRl8w/eTu1FF2sR8ai97A?=
+ =?us-ascii?Q?4ewhl2bJxH47uJpLJkrat/OloUUZFkiWda+79urH6+8Omew6HPAsr4hK5OGZ?=
+ =?us-ascii?Q?JTyDvXRceTq8TFY19JZHXFvUYlFXro/2YN1lgqwCJqRIduxW1sKF0CU6rZQc?=
+ =?us-ascii?Q?jp5m/wOrhH9YbNJRaqBgkHN+3iEGN4U5HX55+pZYlQ0pGyfoMyo0GA7xdnzQ?=
+ =?us-ascii?Q?y+0vQelNZiGY4OdVvJSDzOBr/XOKd57GXz9bbqcYHjzLVzIhXbdN5lGz+stN?=
+ =?us-ascii?Q?GrwfkdB34qW6PZYwqoQABm+HrPWL0QsZZtiCAUf4DxxfBJfYxARmH1TrxF+F?=
+ =?us-ascii?Q?1qbLEIagA3evPzQpbJE/0GAWQ8jgVM+iL/SpwgBXHR3aUqc9LTkjRILkRCoV?=
+ =?us-ascii?Q?gpEnc0jAyyvUIEA6URC9LPjwpKi9xqckwb4Fl69I8HvUgHW7GfvHPh7c00QA?=
+ =?us-ascii?Q?aMC0P0ch5z+XfnlF8t0Z/mAcvWfMWfHImtrdZ82Ki1hr50Q3tzcyp3McTdTe?=
+ =?us-ascii?Q?CBXN2pMzVHUv3WigDgKQCsUl?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fbf61330-02bf-4a65-584d-08d95599a904
+X-MS-Exchange-CrossTenant-Network-Message-Id: f32e29d5-5d4f-4286-5b66-08d95599b65b
 X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB8648.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Aug 2021 09:41:10.4523 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Aug 2021 09:41:32.8369 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: oBR3GaeYnKNdLBZdZnYXW6atzzaRwSiSmVZVwQrkaAtRcVZXkMAF49xUdAKz0hTW
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8760
+X-MS-Exchange-CrossTenant-UserPrincipalName: LLfFSisQbWJk+OOr7ukE8wJt1NHjxmltuYb7p/tnvTFrCGcYIVsIcokHrfDEpdGR
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8903
 Received-SPF: pass client-ip=194.104.109.102; envelope-from=mchang@suse.com;
  helo=de-smtp-delivery-102.mimecast.com
 X-Spam_score_int: -27
@@ -130,73 +130,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Aug 2021 09:41:18 -0000
+X-List-Received-Date: Mon, 02 Aug 2021 09:41:43 -0000
 
-The gcc by default assumes executable stack is required if the source
-object file doesn't have .note.GNU-stack section in place. If any of the
-source objects doesn't incorporate the GNU-stack note, the resulting
-program will have executable stack flag set in PT_GNU_STACK program
-header to instruct program loader or kernel to set up the exeutable
-stack when program loads to memory.
+The xen build fails on binutils 2.36 with the following error.
 
-Usually the .note.GNU-stack section will be generated by gcc
-automatically if it finds that executable stack is not required. However
-it doesn't take care of generating .note.GNU-stack section for those
-object files built from assembler sources. This leads to unnecessary
-risk of security of exploiting the executable stack because those
-assembler sources don't actually require stack to be executable to work.
+/usr/lib64/gcc/x86_64-suse-linux/10/../../../../x86_64-suse-linux/bin/ld:
+section .note.gnu.property VMA [0000000000400158,0000000000400187]
+overlaps section .bss VMA [000000000000f000,000000000041e1af]
 
-The grub-emu and grub-emu-lite are found to flag stack as executable
-revealed by execstack tool.
+The most significant factor is that new assembler (gnu as) generates the
+.note.gnu.property section as default. This note section overlaps with
+.bss because it doesn't reposition with -Wl,-Ttext,0 with which the base
+address of .text section is set, rather the address of
+.note.gnu.property is calculated for some reason from 0x400000 where the
+elf executable defaults to start.
 
- $ mkdir -p build-emu && cd build-emu
- $ ../configure --with-platform=3Demu && make
- $ execstack -q grub-core/grub-emu grub-core/grub-emu-lite
- X grub-core/grub-emu
- X grub-core/grub-emu-lite
+Using -Ttext-segment doesn't help either, though it is said to set the
+address of the first byte of the text segment according to "man ld".
+What it actually does is to override the default 0x400000, aka the image
+base address, to something else. The entire process can be observed in
+the default linker script used by gcc [1]. Therefore we can't expect it
+to achieve the same thing as -Ttext given that the first segment where
+.text resides is offset by SIZEOF_HEADERS plus some sections may be
+preceding it within the first segment.  The end result is .text always
+has to start with non-zero address with -Wl,-Ttext-segment,0 if using
+default linker script.
 
-This patch will add the missing GNU-stack note to the assembler source
-used by both utilities, therefore the result doesn't count on gcc
-default behavior and the executable stack is disabled.
+As long as grub didn't use ISA information encoded in
+.note.gnu.property, we can safely drop it via -Wa,-mx86-used-note=3Dno
+assembler option to fix the linker error here.
 
- $ execstack -q grub-core/grub-emu grub-core/grub-emu-lite
- - grub-core/grub-emu
- - grub-core/grub-emu-lite
+[1] In /usr/lib64/ldscripts/elf_x86_64.x or use 'gcc -Wl,--verbose ...'
+PROVIDE (__executable_start =3D SEGMENT_START("text-segment", 0x400000));
+. =3D SEGMENT_START("text-segment", 0x400000) + SIZEOF_HEADERS;
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 ---
- grub-core/kern/emu/cache_s.S | 5 +++++
- grub-core/lib/setjmp.S       | 4 ++++
- 2 files changed, 9 insertions(+)
+ configure.ac | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/grub-core/kern/emu/cache_s.S b/grub-core/kern/emu/cache_s.S
-index 2245cddc3..c35926f6b 100644
---- a/grub-core/kern/emu/cache_s.S
-+++ b/grub-core/kern/emu/cache_s.S
-@@ -2,6 +2,11 @@
- #error "This source is only meant for grub-emu platform"
- #endif
+diff --git a/configure.ac b/configure.ac
+index bee28dbeb..cf0a64378 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -836,6 +836,20 @@ if ( test "x$target_cpu" =3D xi386 || test "x$target_c=
+pu" =3D xx86_64 ) && test "x$p
+   TARGET_CFLAGS=3D"$TARGET_CFLAGS -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -m=
+no-3dnow"
+ fi
 =20
-+/* An executable stack is not required for these functions */
-+#if defined (__linux__) && defined (__ELF__)
-+.section .note.GNU-stack,"",%progbits
-+#endif
++if ( test "x$target_cpu" =3D xi386 || test "x$target_cpu" =3D xx86_64 ); t=
+hen
++  AC_CACHE_CHECK([whether -Wa,-mx86-used-note works], [grub_cv_cc_mx86_use=
+d_note], [
++    CFLAGS=3D"$TARGET_CFLAGS -Wa,-mx86-used-note=3Dno -Werror"
++    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
++	[grub_cv_cc_mx86_used_note=3Dyes],
++	[grub_cv_cc_mx86_used_note=3Dno])
++  ])
 +
- #if defined(__i386__) || defined(__x86_64__)
- /* Nothing is necessary.  */
- #elif defined(__sparc__)
-diff --git a/grub-core/lib/setjmp.S b/grub-core/lib/setjmp.S
-index aa297ab0a..e6c3608e1 100644
---- a/grub-core/lib/setjmp.S
-+++ b/grub-core/lib/setjmp.S
-@@ -1,3 +1,7 @@
-+/* An executable stack is not required for these functions */
-+#if defined (__linux__) && defined (__ELF__)
-+.section .note.GNU-stack,"",%progbits
-+#endif
- #if defined(__i386__)
- #include "./i386/setjmp.S"
- #elif defined(__x86_64__)
++  if test "x$grub_cv_cc_mx86_used_note" =3D xyes; then
++    TARGET_CFLAGS=3D"$TARGET_CFLAGS -Wa,-mx86-used-note=3Dno"
++    TARGET_CCASFLAGS=3D"$TARGET_CCASFLAGS -Wa,-mx86-used-note=3Dno"
++  fi
++fi
++
+ # GRUB doesn't use float or doubles at all. Yet some toolchains may decide
+ # that floats are a good fit to run instead of what's written in the code.
+ # Given that floating point unit is disabled (if present to begin with)
 --=20
 2.31.1
 
