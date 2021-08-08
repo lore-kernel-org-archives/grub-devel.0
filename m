@@ -1,72 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mCiuD-0002Vd-R4
-	for mharc-grub-devel@gnu.org; Sun, 08 Aug 2021 09:31:57 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37174)
+	id 1mCiuF-0002Ya-3E
+	for mharc-grub-devel@gnu.org; Sun, 08 Aug 2021 09:31:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37190)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCiuB-0002TL-EP
- for grub-devel@gnu.org; Sun, 08 Aug 2021 09:31:55 -0400
-Received: from out5-smtp.messagingengine.com ([66.111.4.29]:49255)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCiuE-0002WP-61
+ for grub-devel@gnu.org; Sun, 08 Aug 2021 09:31:58 -0400
+Received: from out5-smtp.messagingengine.com ([66.111.4.29]:36753)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCiu9-0002ci-EH
- for grub-devel@gnu.org; Sun, 08 Aug 2021 09:31:55 -0400
-Received: from compute2.internal (compute2.nyi.internal [10.202.2.42])
- by mailout.nyi.internal (Postfix) with ESMTP id 3038B5C0099;
- Sun,  8 Aug 2021 09:31:52 -0400 (EDT)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCiuC-0002fh-Kp
+ for grub-devel@gnu.org; Sun, 08 Aug 2021 09:31:57 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.nyi.internal (Postfix) with ESMTP id 2FA215C00D9;
+ Sun,  8 Aug 2021 09:31:56 -0400 (EDT)
 Received: from mailfrontend1 ([10.202.2.162])
- by compute2.internal (MEProxy); Sun, 08 Aug 2021 09:31:52 -0400
+ by compute3.internal (MEProxy); Sun, 08 Aug 2021 09:31:56 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=l3GdGaC8C+2pSwbqI7D61t5PqpD
- RwXVM3Dve4UulCk0=; b=LhlSRZJPPNgaxB7Aha3LEKLyk4hnEyfD9+pJwK3BmP2
- 0g0pnY9B1LEaByOP3veYFnwJE390lpNjeEHEnvMc+37RLEKXm/5uaSjOaXI763Qy
- 16ysWjV/rPUQMsfcCJDFmwz7klIhDriz6FiaNQ4RwQCyum3LhQg4h50fNccocOI7
- SMMFCdvNrNXTDcuYxkicT0nEWXhZfN0DSHnIXD+ubPcyB94PkEZQi7KK/prna8Gc
- 8WzTA/q/Nj0SIPILwOFlBRGRIzgfK8fRY0BZk335h+UhYMdLkFSh9EObTbLq0EqZ
- vMLrvGWY/j98TjD/cTnPQbt0VOO7SKz5lONgloFmqPg==
+ :content-type:in-reply-to; s=fm1; bh=58aRQucOgQ1H2paWmpsPidxidAh
+ DhkG0qx6vLXhmzjc=; b=EeAbZXep8Z8ihlK+TKpbItsEIEGOBPMsbHPEeaqbAY5
+ 5koZgoPIkbRCIzJD1MjwoyUxGyQXEpev/H1PgEzqibTmNrztufo2nzUTcc9u9ffp
+ Jq10ZuQ0bGaWe/MH9V2c2ZOR9HIXZPTKnklwDm2OwslSEdxwJkEYupVcNIH+ES5t
+ i0ZX/HheRi2Uh0JrW6y5d68eJF3ScTfBmzbxLd07sm0UP+xv+rRN4aHBtw6NmPDb
+ DjtnuZaabX8Wp2yNPZKlEd+82kGSZBnJ5fR6zAbAiHEDEDExi47TQbPX0x6i3EYI
+ 8IwjWmnfAK/KvuNnzL9kWVJbZ1cKBJdDpr9h6GAW4Gg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=l3GdGa
- C8C+2pSwbqI7D61t5PqpDRwXVM3Dve4UulCk0=; b=gWJgDKNbQZFA4JeZpPuZ72
- H52E7B5UZJJecCJSnS9BJN1+L2gr0rIh6ZAjEI0JA61wach2u7xuJ3oWkQdK1myw
- VWY9Hb5ldyrBivUJ4Atuk5Jqt1YWx0kyW8tAS3BZ2+wWSQo4KPHrubnkXYaFEplr
- wHWOPub0Z/CufW9bwtAeUqFi0cj2zepgTx0rs+HnXqGIorM9w66Y+sQ73dJldthK
- dB1wYIkcpbjXVNmljKMgLLqPBjeksUwCHMhGabQqlWjiEvWIlnC6PsBUov/JmLks
- mNxs/32i7k+vMYWL19FaSnAU39cIqZRol1EnL0rqicdh2jLawXfsSuNqtyLpwOdA
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=58aRQu
+ cOgQ1H2paWmpsPidxidAhDhkG0qx6vLXhmzjc=; b=iQQKgsSCekpIUVO/Oi5mUG
+ xqYd8Fe59RUW3d6B8ptnmTEJoZqmTFbxXg1onE/eOAzBECITzvQVaXxPpAhHTDIJ
+ yL6BblMwa5uZrYD6U1P8IFcG8zD1R7GSgMzXHxJR4qvYavXJMOAz0eyqspEeHUyc
+ mPXVwGStwXqKKGpnL3By8sHJrhr9/yAKKrgZwku4tRqCkiyTSjmzumxm2HgArH3c
+ Lr98X+GIgiVREBlj4KF+ERxn40K5GIk5MfuB0aJRHXT1FiK+r8vtkLNnZNh3SfSM
+ 02DeeGPFtMSsIyZ66c9zWu4pgv23XiRDIYD0KQajp+gVAUKh/CxcJvqEwd2xeadg
  ==
-X-ME-Sender: <xms:x9wPYUHS8ENGz7muIPavj6GW9NbORHyyfOqFcmPD4Gg9GZfAKJavng>
- <xme:x9wPYdUHUsRWhUqtBGDfRj5h0P2zYOxKp0CXI_SzSiH0hZMNFKkcDHw3LH16MpeEW
- QbNjbZa7PtSCUU2hQ>
-X-ME-Received: <xmr:x9wPYeILsy_3ie0NG80d5Oykw7SdOaUVQE1Z1WEukuKCDBjA4cAnzZInP6hA4TX8Me8cjiBezWaxGCdp-5Mn-5csmMjGMCysagtDmHDTVzN2M9-QLLz8Bg>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrjeehgdeihecutefuodetggdotefrodftvf
+X-ME-Sender: <xms:zNwPYYfo8PmiNJuYzEUwrO7QQmgyaajjirKRIt-l9S01jH3nWlv8Mg>
+ <xme:zNwPYaNn5pJCYZWsj8nrPiDFCQ_w5rshAphaMeSuSjBOZ6i4AdFMwGNS0yJHGSPuU
+ UeoO6EkTs97lv-J6w>
+X-ME-Received: <xmr:zNwPYZjq2mhLQadKKz8zTPyCzXNDfdCSWz8BgGKApSW5Ycvq1mdkZJKSdyLfDMnF_ZtH9-zJcWN1cPWw6GTEGaVOwlu7mn_XWrNmq34Fg2TxC3hc3f24zQ>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrjeehgdeigecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
  fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
  khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
  epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
- vehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkh
+ vehluhhsthgvrhfuihiivgepudenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkh
  hsrdhimh
-X-ME-Proxy: <xmx:x9wPYWGHJGFUSNtLZReLQzS5Y7B3zuCHNZGPcRZnZ1OfgbBeZQmvdQ>
- <xmx:x9wPYaWO3lWvSBD3hR3mOekGjqDVXEtoGl8iVQotICsWS11Kba6a5A>
- <xmx:x9wPYZOW7ZqDLquUa6-jRR8Oc0dCA4ck2fKf61GZZIBlqxudQ7HjXA>
- <xmx:yNwPYXjr7CHxIX7v_xBpWPXraJ95_F1pOMtNri6iaWuAhXXlFH3mNQ>
+X-ME-Proxy: <xmx:zNwPYd_e_ayn3nYhvWdOET-YKkzG053lbVwsoeKEFC-dh5DUK6iCcQ>
+ <xmx:zNwPYUsDLNKHgRgOVlZ3DCf9_lv46N2H-_BKZOz_OSxB3OOfzvWf0Q>
+ <xmx:zNwPYUFlvZvM16fyQ_1fRKc0yWjmOs0Ae9H8vKzAGVHhNYURE3Q7Yw>
+ <xmx:zNwPYd4OWjlWJFC-AzV1DabTenykTLY8MYlC6KyrHaTQxMZ974Qw7w>
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 8 Aug 2021 09:31:51 -0400 (EDT)
+ 8 Aug 2021 09:31:55 -0400 (EDT)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id d2826f16
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 1408610d
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 8 Aug 2021 13:31:50 +0000 (UTC)
-Date: Sun, 8 Aug 2021 15:31:49 +0200
+ Sun, 8 Aug 2021 13:31:55 +0000 (UTC)
+Date: Sun, 8 Aug 2021 15:31:53 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Leif Lindholm <leif@nuviainc.com>, Daniel Kiper <dkiper@net-space.pl>,
  Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v2 3/4] efi: mm: Pass up errors from `add_memory_regions ()`
-Message-ID: <ff7e5be9f3b9ebbd1df2e6df0ae1a071ea54acf5.1628429274.git.ps@pks.im>
+Subject: [PATCH v2 4/4] efi: mm: Implement runtime addition of pages
+Message-ID: <a27f5b047d84a25665f5487f17f7ef9d1722bf01.1628429274.git.ps@pks.im>
 References: <cover.1591040037.git.ps@pks.im> <cover.1628429274.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="LJy1yserQZ7Qp1z/"
+ protocol="application/pgp-signature"; boundary="3wpDEm/tBSL351ZK"
 Content-Disposition: inline
 In-Reply-To: <cover.1628429274.git.ps@pks.im>
 Received-SPF: pass client-ip=66.111.4.29; envelope-from=ps@pks.im;
@@ -90,117 +90,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Aug 2021 13:31:55 -0000
+X-List-Received-Date: Sun, 08 Aug 2021 13:31:58 -0000
 
 
---LJy1yserQZ7Qp1z/
+--3wpDEm/tBSL351ZK
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-The function `add_memory_regions ()` is currently only called on system
-initialization to allocate a fixed amount of pages. As such, it didn't
-need to return any errors: in case it failed, we cannot proceed anyway.
-This will change with the upcoming support for requesting more memory
-=66rom the firmware at runtime, where it doesn't make sense anymore to
-fail hard.
-
-Refactor the function to return an error to prepare for this.
+Adjust the interface of `grub_efi_mm_add_regions ()` to take a set of
+`GRUB_MM_REGION_*` flags, which most notably is currently only the
+`CONSECUTVE` flag. This allows us to set the function up as callback for
+the memory subsystem and have it call out to us in case there's not
+enough pages available in the current heap.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- grub-core/kern/efi/mm.c | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ grub-core/kern/efi/mm.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index ec64c08c0..376af10af 100644
+index 376af10af..bf7102f9c 100644
 --- a/grub-core/kern/efi/mm.c
 +++ b/grub-core/kern/efi/mm.c
-@@ -478,7 +478,7 @@ filter_memory_map (grub_efi_memory_descriptor_t *memory=
-_map,
- }
-=20
- /* Add memory regions.  */
--static void
-+static grub_err_t
+@@ -482,7 +482,8 @@ static grub_err_t
  add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
  		    grub_efi_uintn_t desc_size,
  		    grub_efi_memory_descriptor_t *memory_map_end,
-@@ -506,9 +506,9 @@ add_memory_regions (grub_efi_memory_descriptor_t *memor=
-y_map,
- 					   GRUB_EFI_ALLOCATE_ADDRESS,
- 					   GRUB_EFI_LOADER_CODE);
-       if (! addr)
--	grub_fatal ("cannot allocate conventional memory %p with %u pages",
--		    (void *) ((grub_addr_t) start),
--		    (unsigned) pages);
-+	return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			    "cannot allocate conventional memory %p with %u pages",
-+			    (void *) ((grub_addr_t) start), (unsigned) pages);
+-		    grub_efi_uint64_t required_pages)
++		    grub_efi_uint64_t required_pages,
++		    char consecutive)
+ {
+   grub_efi_memory_descriptor_t *desc;
 =20
-       grub_mm_init_region (addr, PAGES_TO_BYTES (pages));
+@@ -496,6 +497,10 @@ add_memory_regions (grub_efi_memory_descriptor_t *memo=
+ry_map,
 =20
-@@ -518,7 +518,9 @@ add_memory_regions (grub_efi_memory_descriptor_t *memor=
-y_map,
-     }
-=20
-   if (required_pages > 0)
--    grub_fatal ("too little memory");
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "too little memory");
+       start =3D desc->physical_start;
+       pages =3D desc->num_pages;
 +
-+  return GRUB_ERR_NONE;
++      if (pages < required_pages && consecutive)
++	continue;
++
+       if (pages > required_pages)
+ 	{
+ 	  start +=3D PAGES_TO_BYTES (pages - required_pages);
+@@ -559,7 +564,7 @@ print_memory_map (grub_efi_memory_descriptor_t *memory_=
+map,
+ #endif
+=20
+ static grub_err_t
+-grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes)
++grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes, unsigned flags)
+ {
+   grub_efi_memory_descriptor_t *memory_map;
+   grub_efi_memory_descriptor_t *memory_map_end;
+@@ -614,7 +619,8 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_byt=
+es)
+   /* Allocate memory regions for GRUB's memory management.  */
+   err =3D add_memory_regions (filtered_memory_map, desc_size,
+ 			    filtered_memory_map_end,
+-			    BYTES_TO_PAGES (required_bytes));
++			    BYTES_TO_PAGES (required_bytes),
++			    flags & GRUB_MM_REGION_CONSECUTIVE);
+   if (err !=3D GRUB_ERR_NONE)
+     return err;
+=20
+@@ -641,8 +647,9 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_byt=
+es)
+ void
+ grub_efi_mm_init (void)
+ {
+-  if (grub_efi_mm_add_regions (DEFAULT_HEAP_SIZE) !=3D GRUB_ERR_NONE)
++  if (grub_efi_mm_add_regions (DEFAULT_HEAP_SIZE, 0) !=3D GRUB_ERR_NONE)
+     grub_fatal (grub_errmsg);
++  grub_mm_region_fn =3D grub_efi_mm_add_regions;
  }
 =20
- void
-@@ -565,6 +567,7 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_byt=
-es)
-   grub_efi_memory_descriptor_t *filtered_memory_map_end;
-   grub_efi_uintn_t map_size;
-   grub_efi_uintn_t desc_size;
-+  grub_err_t err;
-   int mm_status;
-=20
-   /* Prepare a memory region to store two memory maps.  */
-@@ -609,9 +612,11 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_by=
-tes)
-   sort_memory_map (filtered_memory_map, desc_size, filtered_memory_map_end=
-);
-=20
-   /* Allocate memory regions for GRUB's memory management.  */
--  add_memory_regions (filtered_memory_map, desc_size,
--		      filtered_memory_map_end,
--		      BYTES_TO_PAGES (required_bytes));
-+  err =3D add_memory_regions (filtered_memory_map, desc_size,
-+			    filtered_memory_map_end,
-+			    BYTES_TO_PAGES (required_bytes));
-+  if (err !=3D GRUB_ERR_NONE)
-+    return err;
-=20
- #if 0
-   /* For debug.  */
+ #if defined (__aarch64__) || defined (__arm__) || defined (__riscv)
 --=20
 2.32.0
 
 
---LJy1yserQZ7Qp1z/
+--3wpDEm/tBSL351ZK
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmEP3MQACgkQVbJhu7ck
-PpSDrQ/5AfR1H7iRqdmcsll3SfOJciVn8e5HqDbS0QJPLTCgWrcULqVEUWJ6xxjP
-9derCeK6hHJsqF5+/vtaByoYHVRXuJjnTa5VT5Br82Qtu4x11OiMaG+uYdWLqOZG
-c/Bw+CyD40XpK5dvmagkYxhgk0RWDqwstcR/Dv7LwDRWQwXNFRBenUzLjmLx5lHR
-DIXffjslbcwCByyH+71zNYwWi0cFEA0wYOcAEFN2lPdYjBXxaQIsh8N3gKqr+Qen
-iItulcuGNp9LqfyWwM2BtJeI58Y7OXxVfKQ8hpgozycNPyV/Co/bMuNgYl2t/887
-WYdEbrvEiESXT+nVa0jq0bFMgXFu7joeblexgwSSgCqvm1Ua1CfEuyIURD5re1uG
-b+/pq12JWLdP9Rxa7SBZp9H4JjCLwUpHwFRrlJeBSIP3P2Fklcf88lFSSwFJXgo8
-6QTOZyoOmE7LeD3PKUu7pap8d+dUu9VapEMU0fkO3ICG7tBJ1i/+DZXgkJau8cHd
-OCU5tPLn4n6SluYlH6vSjLO51fmkEeOcI2OKcmPfO1qjwFev9wH9evM8X2EjV61H
-POl7VRjXyVqkKA4yPNXpGE7qNrUU2CM2wbWHB8m+9R98wvOHvwzMlK5yD3uJ0Dgo
-F3my5AYOSrnn8Jjq/E74OlzaGQvmWN9ZJdzy60t642lT9Q3lAKo=
-=YEtD
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmEP3MkACgkQVbJhu7ck
+PpRR4w/9FzhkH/nDCFjA67qTYnsMwocYlzPkcXlKhwY21RjPWVmnvIIdWClGBqVy
+EHgL/ZXRFNYj37HI/+fIl1H+ex8wIAmLEb84TS528b6CtsaUis/5EaDLmL34hX/y
+VDAdLK5CmXn1ux5sY6VPlVSFkm3yUgMBTzdFxz/99hj9YMFf7BjIn5RfLj4uhe9L
+nnkmYuVmKaUyVhn1FYRiL2lOQvAV459usIlhfezMZL3ijtNBcoQhyWndP3fHaBSU
+CaLQF41FSN8c8VeYV2Ztxofx7pYCnabiZSdqAXuFd4REJhQpE1qYHT/rSOMH/PrA
+NmdDZV1v7bS4v0bLCbJbqVQKyDeEZ1xIJ/cEjix32aw6InCAm4D0vtVvBNt7e6Uq
+QZpQC4HBad/e4CdrwOV2Fn47kN8XYi6Zvy3N7UnLw1g3n5GQgbdLp/VciQWOVu3w
+oNVYLSMYEv0a8s1tzgysc1vEVfEFt9MSnFWKUxY9esUxDJJS25DI8NOEekjTm6an
+9LoCZNmEunG4xgDv6IWUmc3CnhcZbORRIQx+a4MMA6RITMA+o3TsPVjew54ou2XY
+jdcsrr5nJb/FuXWTzInfMq6g6FTK62/vH5E5+2PaxTPgqHK8RPQyIcCotTubDrk4
+hUyN/pZIdM86ROvt3VOSbvWGXFmLBCOoC3h7WJg5uJPK9d7X5Hg=
+=DPDn
 -----END PGP SIGNATURE-----
 
---LJy1yserQZ7Qp1z/--
+--3wpDEm/tBSL351ZK--
 
