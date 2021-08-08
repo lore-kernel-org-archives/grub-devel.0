@@ -1,78 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mCiJB-0004qq-5C
-	for mharc-grub-devel@gnu.org; Sun, 08 Aug 2021 08:53:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60904)
+	id 1mCiu6-0002Pg-Pp
+	for mharc-grub-devel@gnu.org; Sun, 08 Aug 2021 09:31:50 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37134)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCiJA-0004qh-4V
- for grub-devel@gnu.org; Sun, 08 Aug 2021 08:53:40 -0400
-Received: from out5-smtp.messagingengine.com ([66.111.4.29]:52137)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCiu2-0002OM-14
+ for grub-devel@gnu.org; Sun, 08 Aug 2021 09:31:46 -0400
+Received: from out5-smtp.messagingengine.com ([66.111.4.29]:42769)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCiJ8-0001ie-9v
- for grub-devel@gnu.org; Sun, 08 Aug 2021 08:53:39 -0400
-Received: from compute2.internal (compute2.nyi.internal [10.202.2.42])
- by mailout.nyi.internal (Postfix) with ESMTP id DE4705C00D8;
- Sun,  8 Aug 2021 08:53:36 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute2.internal (MEProxy); Sun, 08 Aug 2021 08:53:36 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCiu0-0002Wn-92
+ for grub-devel@gnu.org; Sun, 08 Aug 2021 09:31:45 -0400
+Received: from compute6.internal (compute6.nyi.internal [10.202.2.46])
+ by mailout.nyi.internal (Postfix) with ESMTP id 50DCE5C00D9;
+ Sun,  8 Aug 2021 09:31:43 -0400 (EDT)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute6.internal (MEProxy); Sun, 08 Aug 2021 09:31:43 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=++H8ms7gSx+BgnXmPscPnE6mtr/
- izB1bGSyoQpiBpjg=; b=ZELEg1WR3UP5nuA1mCcW32yWR+FI80aMVev8NQHtDup
- bUxGvba9Wz/SmkoMAvpwtVV+w+pdbQKOdJGqZ0ud+s79dwnkhW9t5wuxkL7VXc6t
- Au9x2y5XYHrHgFhS5iPGUEDCftkNwCkxmLnw6yJt64pZQfaN7cOZH1aD3bGm26g4
- 6HfQqxcedw7XpdYOseuBV9cdAJEakAsLQVY+GE0ZBZoODE1wVa6L2uRTdjk8SJHI
- biTa97JC/NFf0su3O2QB9nrDTaMM/CPUodfOhIfR8nAcHLLyCaD/hD+QrVM+qWTv
- 8RjM3sSQwNB4Zodg1S1WENibo+8oRc6JjxGhCMWy8PA==
+ :content-type:in-reply-to; s=fm1; bh=9vMhq7x7Lr78gpPfVnJhU8EWdnc
+ 4kICNvcEZN9MZsXE=; b=BOCI7mJCLQCNE0zOET/xJxVd7OSu1ejq2GK60ljzIT8
+ 6a5ysLK7aO+oysAySVdEQN7LPGoesysw1pPopfjwTO3Vx77R5KwyfZNPhdP0YHCF
+ fVJr/0V5LJ7+L1QPHxwXjXwN0F0RFmz/T6tEFgDWaInD7A9t42yfpeIAzk42MBym
+ RfYGE8tRrJzbZr+AkQThFsMfWG2UWb6N0dwfeANiegexECtNHZO1QgU2h0XCLa1T
+ rsWzA0BuK4LAxJ+c4YUM2S/UBuneelwNSa99XebTPra13VZk1ZKIW8fEsaXE6qng
+ 8aPf6Tk4Y0rHyno/yt481nkEhv/1NtPLALc8KuEHBhw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=++H8ms
- 7gSx+BgnXmPscPnE6mtr/izB1bGSyoQpiBpjg=; b=p6sEFk/pVG8LItkHxZYo4G
- theo1X6M7mDl8S1Y93xLahLxZKR43QP/9eSf3aQWCI0+ziE+5AZaob2gAdFDcFMu
- XnVpISV61VnY/EOt/Uybe4E6XTK/82lq/2UYlP56sGfnsNYmrcz6IroBYUmWULOO
- hiZWq9NqwDKB/zaN2KzIJAcmMFBegCXT0gHtLkJtVVC352nBMHlRp2mRbtVV7Ttu
- b1JDGRUyJ7Q6bVO31jC2rrgpNkR6t2f8Seness30ERzACPRsEG5R++DdAVllm0Bg
- ABqjb+7QBQwhL1xhMNb+qKc2AQkbt9/ylyPdw8DtyGG9tTM9r5gUpNGvoGHYKLhQ
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=9vMhq7
+ x7Lr78gpPfVnJhU8EWdnc4kICNvcEZN9MZsXE=; b=rHWdaLWxSNOq5c2u23d2Oo
+ +N3dJZbOCekevdb0CYidOIk10tk1AFNufjUFWEHZnMX7pFz1GZK5BgyuPuIq7+2D
+ 1w/TIAf8D2iyZmxhC0Lv21x09q5AcRDRnSPjvFytUnrDZorgvaRXrAgxeFI4YhEk
+ h1b3nSTGePeUOQeHDrot3zO86bzye9dIaUtVuqknLyDV+J6eUscGo5f8Alj149ZB
+ TDjykV9yzvWK8Qg07fRbjAhAzyOCj8BxjFYvf+5/tO7J3Bz1a7lEPLetx4/Ybin7
+ 5wfBtTNoe8WhIPRBuL75VZEDYNcV0Y4rTjspYtt8Lr/Qe61wXSj0Bell0Zc2Tz3Q
  ==
-X-ME-Sender: <xms:z9MPYWI7Z53GTsbqaJrmB8dGcCDBFlPsDLPUbhxGpvNqyQyrL40nQA>
- <xme:z9MPYeJwnMatGFTMXjDS8tOkK53noFDHyFeF84UCJQanl_6QPt4zWF4IexVYBNyVO
- CKG6fGz-axzSUZ8nA>
-X-ME-Received: <xmr:z9MPYWt0vyHGZ2LnoZgcoNnn2EFHifLKbMpn8DMYGyYf-IDvGN7dld0xlS9y6lWe2EY8tIbN9RiJFnLPT5GgeOhbPcNiVQVKxrUo3V3xfYl3aPx9iQfHrg>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrjeehgdehjecutefuodetggdotefrodftvf
+X-ME-Sender: <xms:vtwPYWh_RrMpeE3ATVXuMpa1NNViwoWWFS9jDTh53f5qgDsfxu-p7A>
+ <xme:vtwPYXDLUZddr3Bhr5WHz2nom05SmfGWeIuRSHWlKST61DoKqV3wgXs4T4-sOmlb5
+ zIo_5dqRIwET-SNdQ>
+X-ME-Received: <xmr:vtwPYeGWOo0OXqE2wiFw3OUCPfUQSAswFJNnWY0dfMYaZQZiFGJyGzFrCLTxLZ6OWZ6HiP4FfNSGzgKfFKX69RnxBBXmkJaGWUNlOWYxYjN69vZO_OHn5g>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrjeehgdeihecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvuffkfhggtggujgesghdtreertddtudenucfhrhhomheprfgrthhrihgt
+ fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
  khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
- eptdffjeeiudduleehvdfgteeifeelheejtedvteduiedttedvtdffffefhfdvgffgnecu
+ epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
  vehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkh
  hsrdhimh
-X-ME-Proxy: <xmx:z9MPYbYfpMLkHJTzn7WJzcF7laESOq2_g2Paw94J_jef67eeBpFGJw>
- <xmx:z9MPYdbIaqC30sjZBW_509Bt2wnWN426MvKJB0pIbc15SCSZ7zdXMg>
- <xmx:z9MPYXBjFniXnr8Oh_DhOmVMafItV-9ob7fNszXmd4_1VmaRgPR-ow>
- <xmx:0NMPYRHHfTfPYX7sgQTMaSPzUq72EjRWE6CXTO0TVk1Y-Srnosl7yQ>
+X-ME-Proxy: <xmx:vtwPYfTPzz-n8SrYDGF8saG-p67FzP19DQx6FVgGC7lj8_ogArURnA>
+ <xmx:vtwPYTyHhGnxDaBYFx0xz-Fyz_BYrvVYYPQ28cwlfAvwIlAS3Q2IRQ>
+ <xmx:vtwPYd4YJDONxvvVV4XZShx-0SmmYaxvt8II8b4Ip9j1_DoVzDpW2Q>
+ <xmx:v9wPYe-_inYQYghbKmleXk54TVgt7nHeuTNCPossa7cUhP5eqyDCBg>
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 8 Aug 2021 08:53:34 -0400 (EDT)
+ 8 Aug 2021 09:31:41 -0400 (EDT)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id bf61f657
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id e20d1dc7
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 8 Aug 2021 12:53:32 +0000 (UTC)
-Date: Sun, 8 Aug 2021 14:53:31 +0200
+ Sun, 8 Aug 2021 13:31:38 +0000 (UTC)
+Date: Sun, 8 Aug 2021 15:31:37 +0200
 From: Patrick Steinhardt <ps@pks.im>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Stefan Berger <stefanb@linux.ibm.com>, Daniel Kiper <dkiper@net-space.pl>,
- Stefan Berger <stefanb@linux.vnet.ibm.com>, Daniel Axtens <dja@axtens.net>
-Subject: Re: [PATCH v3 2/4] ieee1275: claim more memory
-Message-ID: <YQ/Tvyt2DUSauHPM@ncase>
-References: <20210730154540.3085221-1-stefanb@linux.vnet.ibm.com>
- <20210730154540.3085221-3-stefanb@linux.vnet.ibm.com>
- <20210804111911.2zfwccl5zaqngr4v@tomti.i.net-space.pl>
- <bc87f13a-9781-061b-db9e-154586de1cdb@linux.ibm.com>
- <YQ6wnY+gjUr2bIyF@ncase>
+To: grub-devel@gnu.org
+Cc: Leif Lindholm <leif@nuviainc.com>, Daniel Kiper <dkiper@net-space.pl>,
+ Stefan Berger <stefanb@linux.ibm.com>
+Subject: [PATCH v2 0/4] Runtime allocation of memory regions
+Message-ID: <cover.1628429274.git.ps@pks.im>
+References: <cover.1591040037.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="8z/Bhjmmqoy2q3jz"
+ protocol="application/pgp-signature"; boundary="0J2GMRUsFyCWpDkZ"
 Content-Disposition: inline
-In-Reply-To: <YQ6wnY+gjUr2bIyF@ncase>
+In-Reply-To: <cover.1591040037.git.ps@pks.im>
 Received-SPF: pass client-ip=66.111.4.29; envelope-from=ps@pks.im;
  helo=out5-smtp.messagingengine.com
 X-Spam_score_int: -27
@@ -94,71 +90,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Aug 2021 12:53:40 -0000
+X-List-Received-Date: Sun, 08 Aug 2021 13:31:46 -0000
 
 
---8z/Bhjmmqoy2q3jz
-Content-Type: text/plain; charset=iso-8859-1
+--0J2GMRUsFyCWpDkZ
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Aug 07, 2021 at 06:11:09PM +0200, Patrick Steinhardt wrote:
-> On Wed, Aug 04, 2021 at 08:40:01AM -0400, Stefan Berger wrote:
-> >=20
-> > On 8/4/21 7:19 AM, Daniel Kiper wrote:
-> > > CC-ing Patrick.
-> > >
-> > > On Fri, Jul 30, 2021 at 11:45:38AM -0400, Stefan Berger wrote:
-> > >> From: Daniel Axtens <dja@axtens.net>
-> > >>
-> > >> On powerpc-ieee1275, we are running out of memory trying to verify
-> > >> anything. This is because:
-> > >>
-> > >>   - we have to load an entire file into memory to verify it. This is
-> > >>     extremely difficult to change with appended signatures.
-> > >>   - We only have 32MB of heap.
-> > >>   - Distro kernels are now often around 30MB.
-> > >>
-> > >> So we want to claim more memory from OpenFirmware for our heap.
-> > > Stefan, Patrick, Daniel, may I ask one of you to work on the [1]
-> > > proposal. I want to have this solution implemented.
-> >=20
-> > Is the design in [1] correct just that the patches need forward-porting?
-> >=20
-> >  =A0 Stefan
->=20
-> Honestly, I don't quite recall the state back when I was working on it.
-> Forward-porting the patch set is trivial to do, there aren't really any
-> conflicts. I may try to invest some time into it tomorrow to see whether
-> it did work as advertised.
->=20
-> Patrick
+Hi,
 
-So I've checked with my LUKS2/Argon2 patch set, and it does work as
-expected with a memory hardness parameter of 1GB. I'll send out a
-revised patch series of those patches for review.
+this is version two of the patch series which implements allocation of
+new memory regions at runtime for EFI-based systems. The goal is to be
+able to allocate big chunks of memory, which is currently not possible
+given that GRUB only allocates a fixed amount of bytes.
+
+This version has been rebased on top of the current master. The only
+change compared to v1 is a the patch 3/4, which changes the signature of
+`add_memory_regions ()` to pass up any errors instead of raising a fatal
+error.
+
+I've tested this change with my Argon2 support for LUKS2. Due to Argon2
+being memory hard, it requires us to allocate a consecutive 1GB chunk in
+which the resulting key will be computed.
 
 Patrick
 
---8z/Bhjmmqoy2q3jz
+Patrick Steinhardt (4):
+  mm: Allow dynamically requesting additional memory regions
+  efi: mm: Extract function to add memory regions
+  efi: mm: Pass up errors from `add_memory_regions ()`
+  efi: mm: Implement runtime addition of pages
+
+ grub-core/kern/efi/mm.c | 83 +++++++++++++++++++----------------------
+ grub-core/kern/mm.c     | 11 +++++-
+ include/grub/mm.h       | 13 +++++++
+ 3 files changed, 61 insertions(+), 46 deletions(-)
+
+Range-diff against v1:
+1:  ba8127734 =3D 1:  cf709a8a1 mm: Allow dynamically requesting additional=
+ memory regions
+2:  b18710852 =3D 2:  2a9ccee9e efi: mm: Extract function to add memory reg=
+ions
+-:  --------- > 3:  ff7e5be9f efi: mm: Pass up errors from `add_memory_regi=
+ons ()`
+3:  f29c60962 ! 4:  a27f5b047 efi: mm: Implement runtime addition of pages
+    @@ Commit message
+         Signed-off-by: Patrick Steinhardt <ps@pks.im>
+    =20
+      ## grub-core/kern/efi/mm.c ##
+    -@@ grub-core/kern/efi/mm.c: static void
+    +@@ grub-core/kern/efi/mm.c: static grub_err_t
+      add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+      		    grub_efi_uintn_t desc_size,
+      		    grub_efi_memory_descriptor_t *memory_map_end,
+    @@ grub-core/kern/efi/mm.c: print_memory_map (grub_efi_memory_descripto=
+r_t *memory_
+        grub_efi_memory_descriptor_t *memory_map_end;
+     @@ grub-core/kern/efi/mm.c: grub_efi_mm_add_regions (grub_efi_uint64_t=
+ required_bytes)
+        /* Allocate memory regions for GRUB's memory management.  */
+    -   add_memory_regions (filtered_memory_map, desc_size,
+    - 		      filtered_memory_map_end,
+    --		      BYTES_TO_PAGES (required_bytes));
+    -+		      BYTES_TO_PAGES (required_bytes),
+    -+		      flags & GRUB_MM_REGION_CONSECUTIVE);
+    +   err =3D add_memory_regions (filtered_memory_map, desc_size,
+    + 			    filtered_memory_map_end,
+    +-			    BYTES_TO_PAGES (required_bytes));
+    ++			    BYTES_TO_PAGES (required_bytes),
+    ++			    flags & GRUB_MM_REGION_CONSECUTIVE);
+    +   if (err !=3D GRUB_ERR_NONE)
+    +     return err;
+     =20
+    - #if 0
+    -   /* For debug.  */
+     @@ grub-core/kern/efi/mm.c: grub_efi_mm_add_regions (grub_efi_uint64_t=
+ required_bytes)
+      void
+      grub_efi_mm_init (void)
+--=20
+2.32.0
+
+
+--0J2GMRUsFyCWpDkZ
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmEP08oACgkQVbJhu7ck
-PpQF0A//WDCzcGeYvJc34syKsWv4QlXIngh9dGMZXiTHIV05TRQ7cIVDq9EsWHEC
-/dZ+tgEEFG+mMC3XRJuccP+1W2XHaH47EEAekXqRSTAVHgwZ18rpcEzZ486HQ8G2
-NxyVnmYukQoJ8HonE6dLUVo6pWsjPdMIWlplUsS2L5WS0fjFBk/hNPi6FnG9DbRL
-ypC5pPkZm4A41oN8riI+UYKd+5YuLwp8xw6rDUC/mY4jBB/DfcqTftajAgvpfb/E
-0AhZ5Y+lCd1Vf83pWeI7bHDCkmqBzs+zJOzXl7ikj+Ts2C1cZ65Zvkql8xVaWeiz
-ZLZufa5nK7a59n/+qdMl7vj+ceImrc+ewHUxo6//+rF0Kubm7/W9SdRm0yYy+BHT
-kaAZs7hIeHH1iEblzpMkCcHfP99OJ4MiL87GjV9pRQmrK2kwvlt5/b7fH9xb02px
-fEIxHzuQQx4yfGsDoh0f2AmF9QLKycwJu2x+go3TvfVys/hE+LD+RP+lfRp9Bv0V
-2l+Od7WhBREVbUQPrmDatSrdCz3q/Hvd0MTCXThWatqkcdN2g3n0zFi1GsP/DIZD
-DQZ9WKrCUTp6m+i3VJsxPbXfem2XfYtmtJ69GnubbmJnRz4vm7WIJYD0GxAK5ThH
-OUdI3uBrQyI5C+7HkK2JI77VIBpxe/zdUsxajQyABVPOrdvV16w=
-=WfYT
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmEP3LgACgkQVbJhu7ck
+PpRoUg/+Ny9Qf44PNTRUoowB+FP/HJpmwQosWduRK26YRRLq3ATyNo9P7eTTRJJy
+7YYDOEqyM0fN3O25BvVk/ZjTzwDAnDt6R7p184Nu1QVO+G8igefleHkkb40mwHwr
+XA3uRdOh7H4Oa4hRiwfRy1P35VY4C7fO4y4WIxiA3zWB50EVQ82gXmiZTKh3zazT
+rCVfvlDVBJHdPSFbXAUyQZhVlsQINmH3brfB++/BIJGiSYMZcBKBWnN2wThL8gWg
+OEKmsyiIQGOGTQkRKsGX1LAV/dlZPWZqWY1yTDYJIyNZZpkHUf9zrMKEKiBdfSnh
+t/57+xtmoPa9NNTzDcdKPWETGRYEEa5vM5XRwvdRU8Oc10o4+vjeiOvyw317QhCY
+276bwbFNKetiKFEhLBy3iAvGH7RrVjPyaTmJUmIvZBdpEp4RbRq4Wm8LsG+EYcmd
+im5uxwD9Cpy3FbLaUw/nuzJjCTy01RwHR2Alfjd05xni9X+zcldAxWR4HkQROwBQ
+j3XmaKABpl+KTPidwGDHCoTzXKeFeVKii7uZsVMUtnBjZPF1UB5B211OG9PURNvG
+LLUxbvV4xHeUwH1Slb6XDuMmu5fDlth/eNCtuZYMSawdROqf91YZ7EXd8cUsww6i
+Y+S3gBfrNp2DQV2G5yxzNHBGrXYBhgzIuRqPW6WvX/RM3LD0UvA=
+=ia2z
 -----END PGP SIGNATURE-----
 
---8z/Bhjmmqoy2q3jz--
+--0J2GMRUsFyCWpDkZ--
 
