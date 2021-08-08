@@ -1,44 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mCjKr-0003dR-2u
-	for mharc-grub-devel@gnu.org; Sun, 08 Aug 2021 09:59:29 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43442)
+	id 1mCjf5-0007LB-TX
+	for mharc-grub-devel@gnu.org; Sun, 08 Aug 2021 10:20:23 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53978)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCjKk-0003Sx-7L
- for grub-devel@gnu.org; Sun, 08 Aug 2021 09:59:22 -0400
-Received: from out1-smtp.messagingengine.com ([66.111.4.25]:48755)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCjf4-0007Jd-87
+ for grub-devel@gnu.org; Sun, 08 Aug 2021 10:20:22 -0400
+Received: from out1-smtp.messagingengine.com ([66.111.4.25]:36181)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCjKQ-0004VP-D3
- for grub-devel@gnu.org; Sun, 08 Aug 2021 09:59:21 -0400
-Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.nyi.internal (Postfix) with ESMTP id 77C1A5C012B;
- Sun,  8 Aug 2021 09:59:00 -0400 (EDT)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mCjf1-00045L-07
+ for grub-devel@gnu.org; Sun, 08 Aug 2021 10:20:22 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.nyi.internal (Postfix) with ESMTP id A2A165C0125;
+ Sun,  8 Aug 2021 10:20:17 -0400 (EDT)
 Received: from mailfrontend1 ([10.202.2.162])
- by compute1.internal (MEProxy); Sun, 08 Aug 2021 09:59:00 -0400
+ by compute3.internal (MEProxy); Sun, 08 Aug 2021 10:20:17 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=W2NNr/HuwSSs7D0CdGgjtZ1F+Q6
- it8esibuubQZWtNU=; b=AaPVkV/nuL/2y+KPhoQ1yNOrnq25hKMp7+NE1E9/7aI
- oiz0rVzdGRhXevqEWxHPWBgeD5HAKXdZFKjEL4aFOErvowNhzurQkoIs6jQWg1Uv
- lgAriASpLY/7ijnc9jq+NtiiHkWtxyfL1ongaflgaSHfjzSDF5s2I4ZZfwMlv/a2
- FAQBPr1JBmjMqD6EtDFakvoDr00v+0Et4HqOjiopyRcFyd1IkBilTrDEBTABHxXD
- U1F2P/wD7/akvSAf7Qvhh4Z7DS/vsWCjNmlk+xQKD709VUQL5NaSi6l0qyvAe8Wx
- JzCqVIe9RcwzW4nKFzwHvpi7/PCGUG7Ez+MrajIIqdA==
+ :content-type:in-reply-to; s=fm1; bh=miEYi8LuiWRctM1PZkVMsNdYCDv
+ xmYd6o4N5tKrQ67Y=; b=GgBN9JMHXAo84clDumvTHRvNDE5iBHiu9eVkGdjhmTo
+ 3LRNmDP62KrH2Qk/Pxzq3RPWZZHcQbaCGcuXNZlhna5IIBwdCjoCfLK0BX7g74Xy
+ WBUgjOJzZ8BsNPoKw7wbVdmprClm608tOz+euHgoveZztpfXtY+zLPKqjwAOKZIm
+ DTal3KrwoPZIT/Xpve+sGtl5tL+BEHxv0KmKk6zocTEaSNFX5LsLd2LhTFFff9un
+ jmTf1SMNpTAKn4rXNj+lLsDUd6xL7sjFfNEJgvtBfi7mQm3Kd3O7mJ6kzGDTBTRm
+ qYaSdKwf8nGhFlLMF68w3EJb1SqBjD3KKXScFxtV2Jw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=W2NNr/
- HuwSSs7D0CdGgjtZ1F+Q6it8esibuubQZWtNU=; b=AGG9h5FHNVJAwZ+kM+F7tI
- lZiXN6S9Tt8GHeZbZ5YsRWxH7SikM0CWNd1KFj87dfPgfy0UIsMZW76yRzi+0XeB
- 6SaNMa6fmkdNTBTYzp33XAcHcKtsi10K/Pllft/z/uIRvahLkyOVYwTPAdIVflUi
- qWbuvXtNZvPpYpki4wZki5L8O6pMDwN+Uu18dTlXKjdznpn2R47pIvK83rbr1Hm+
- gn/oOUtA42YNj+WsL6jnD14vl5rNQmuXv9xF92jaTmAeYBnilRw/e14NBrPpCJND
- zsjX633iHgMZ21Ms1YeyMQrpTVhVzsnkI4UcMTKTOQhU7iDgQN9ReXYdXOLtMmtw
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=miEYi8
+ LuiWRctM1PZkVMsNdYCDvxmYd6o4N5tKrQ67Y=; b=T96mq3P31+eWhdNns55Qll
+ Dek8mkOW3vTmxmbxSm/9uDKDewOffl1033U4nm24CgicpZ9cinLOBcfinTD0V8jI
+ ny2AqStEEwHDcuvDOvLOHUoffd2RfBcSQDWuNi8AmdecUSl4hUSi1q2I1i2qI0OO
+ EkrAYYP2k1wWY6LDo7cbvK4M60/VcWGsoUGp+2HbYECKmHngpJSBX2RGvvIgCOZr
+ heUm74I5NdBwwhEakkz/8fcES7PUEHq+Ptk56eo8CO/6H61FRsmVIrOT6cbWFkFF
+ JvWgwiKZSn6Y9BBpehKj0gLuBqoqbRg/Bmg/4nhQjCXxHLubLXSS6I4HraVX2YFA
  ==
-X-ME-Sender: <xms:JOMPYdlR5M5feq2xpTJnI2MJbWWxsw-zKOpDiAk217wMNVKXEzTqMQ>
- <xme:JOMPYY3rwSK2WlYRTuzUa4GN-wk3jUrM8E0gETV2apIVd2mrmprALE9u-GQyn7fIS
- Mqf1VhCSBkHRYZ5bA>
-X-ME-Received: <xmr:JOMPYTpRjmnQ_2IU8bemROp3vQIsjSHpWYLez6wgBwiGY0vyapTpBBHAbjWWIFGvxiSI_Xdds963NVJEzQ1kOfsURz4c9oysiDsgylxRwhOnU3-iwxuZJQ>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrjeehgdejudcutefuodetggdotefrodftvf
+X-ME-Sender: <xms:IOgPYdeDB-sF3JduRfHvrI_X7LsO1eEyO1kKqAjRE-zFy5THKU9QMw>
+ <xme:IOgPYbNo0BZyRrbDUHjZxvBcFjeYKxDqQ1uq9G8l4hA0TPtm9v0ZBOcX7KK4PjPOC
+ z0X8R5vLjfvGQ8oCA>
+X-ME-Received: <xmr:IOgPYWi-MavjYnKsBxE4dvWBpAUSS2lylvQZ_NFGYbhrCHAiIeXv8tE2z5QjCpsWA925-DS9lXxUoRo7AHNfCgX3J88s0g4lSgOQ7NbfVYaRF080kG2gfg>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrjeehgdejgecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
  fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
@@ -46,32 +46,30 @@ X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrjeehgdejudcutefuodetggdote
  epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
  vehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkh
  hsrdhimh
-X-ME-Proxy: <xmx:JOMPYdkd7kBEauTppCZELbjzCeuUDBaDt9R2NycWOCFvjreEb40x9A>
- <xmx:JOMPYb1vg4K5M3NbAdP-_T8JBVtjZA0hXo0bnDJ3UspP9MpW75DJRg>
- <xmx:JOMPYcv9fBFZAb9ehg6aC5cpoPiNtEyrTytElc_2-BI6Ds3O5zTukQ>
- <xmx:JOMPYUL8u6_ryDxbwmhEFju5jQYvsZbIdUVcL2hPayXb14sul-x6HQ>
+X-ME-Proxy: <xmx:IOgPYW_uApLVlpZz4IVxwXtvbvHRb58wMIfrKt-WmE5KOjvC7KWn6g>
+ <xmx:IOgPYZsDDxoJZtI4zyiESXZn3tM4M9VaLa0tvm6Af-6iX5HJM-5m4A>
+ <xmx:IOgPYVFnbNO10Zs00Yb8tTWeDvyKVp7LC98OAEbXHFf0uGkd6KQ4lQ>
+ <xmx:IegPYaW42SbT6d75nopVWZYry4wuzt4QDhj2VVjLde6rt7CxXjBF5g>
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 8 Aug 2021 09:58:58 -0400 (EDT)
+ 8 Aug 2021 10:20:16 -0400 (EDT)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 096126fb
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 6b668885
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 8 Aug 2021 13:58:58 +0000 (UTC)
-Date: Sun, 8 Aug 2021 15:58:56 +0200
+ Sun, 8 Aug 2021 14:20:13 +0000 (UTC)
+Date: Sun, 8 Aug 2021 16:20:12 +0200
 From: Patrick Steinhardt <ps@pks.im>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>, Leif Lindholm <leif@nuviainc.com>,
- agraf@csgraf.de, pjones@redhat.com, mjg59@google.com,
- phcoder@gmail.com, Milan Broz <gmazyland@gmail.com>,
- petr.vorel@gmail.com, Dmitry <reagentoo@gmail.com>
-Subject: [PATCH v4 4/5] luks2: Discern Argon2i and Argon2id
-Message-ID: <e4063587851cad556a2845afaa14a31f1ffcb271.1628430731.git.ps@pks.im>
-References: <eadc4bcd89070ec5468a9224bbf5fdb708d3d269.1583866610.git.ps@pks.im>
- <cover.1628430731.git.ps@pks.im>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Michael Chang <mchang@suse.com>, Fabian Vogt <fvogt@suse.de>
+Subject: Re: [PATCH 3/4] luks2: set up dummy sector size during scan
+Message-ID: <YQ/oHMKe4bX3fDOA@ncase>
+References: <cover.1590840835.git.ps@pks.im>
+ <c8be399e5749446b644b84cfb2929e73f190d593.1590840835.git.ps@pks.im>
+ <20210806045110.GA4099@mercury>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="yE3KUpx2BukYrdOy"
+ protocol="application/pgp-signature"; boundary="BFKbS0H+GnTH4qeq"
 Content-Disposition: inline
-In-Reply-To: <cover.1628430731.git.ps@pks.im>
+In-Reply-To: <20210806045110.GA4099@mercury>
 Received-SPF: pass client-ip=66.111.4.25; envelope-from=ps@pks.im;
  helo=out1-smtp.messagingengine.com
 X-Spam_score_int: -27
@@ -93,94 +91,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Aug 2021 13:59:23 -0000
+X-List-Received-Date: Sun, 08 Aug 2021 14:20:22 -0000
 
 
---yE3KUpx2BukYrdOy
+--BFKbS0H+GnTH4qeq
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-While GRUB is already able to parse both Argon2i and Argon2id parameters
-=66rom the LUKS2 header, it doesn't discern both types. This commit
-introduces a new KDF type for Argon2id and sets up the parsed KDF's type
-accordingly.
+On Fri, Aug 06, 2021 at 12:51:10PM +0800, Michael Chang via Grub-devel wrot=
+e:
+[snip]
+> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> index 90f82b2d3..c2bb2b6eb 100644
+> --- a/grub-core/disk/cryptodisk.c
+> +++ b/grub-core/disk/cryptodisk.c
+> @@ -1040,6 +1040,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev,=
+ const char *cheat)
+>    grub_cryptodisk_t dev;
+>    grub_cryptodisk_dev_t cr;
+>    grub_disk_t source;
+> +  unsigned int cheat_sector_size;
+> =20
+>    /* Try to open disk.  */
+>    source =3D grub_disk_open (sourcedev);
+> @@ -1062,6 +1063,25 @@ grub_cryptodisk_cheat_mount (const char *sourcedev=
+, const char *cheat)
+>      if (!dev)
+>        continue;
+> =20
+> +    /* Use the sector size and count of the cheat device */
+> +    dev->cheat_fd =3D grub_util_fd_open (cheat, GRUB_UTIL_FD_O_RDONLY);
+> +    if (!GRUB_UTIL_FD_IS_VALID (dev->cheat_fd))
+> +      {
+> +        grub_free (dev);
+> +        return grub_errno;
+> +      }
+> +    dev->total_sectors =3D grub_util_get_fd_size (dev->cheat_fd, cheat, =
+&cheat_sector_size);
+> +    if (dev->total_sectors =3D=3D -1)
+> +      {
+> +        grub_util_fd_close (dev->cheat_fd);
+> +        grub_free (dev);
+> +        return grub_errno;
+> +      }
 
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
----
- grub-core/disk/luks2.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+We may want to print error messages for both error cases. Otherwise it's
+hard to tell why cheat mounting might've failed.
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 371a53b83..02822c777 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -40,6 +40,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
- enum grub_luks2_kdf_type
- {
-   LUKS2_KDF_TYPE_ARGON2I,
-+  LUKS2_KDF_TYPE_ARGON2ID,
-   LUKS2_KDF_TYPE_PBKDF2
- };
- typedef enum grub_luks2_kdf_type grub_luks2_kdf_type_t;
-@@ -92,7 +93,7 @@ struct grub_luks2_keyslot
- 	grub_int64_t time;
- 	grub_int64_t memory;
- 	grub_int64_t cpus;
--      } argon2i;
-+      } argon2;
-       struct
-       {
- 	const char   *hash;
-@@ -162,10 +163,11 @@ luks2_parse_keyslot (grub_luks2_keyslot_t *out, const=
- grub_json_t *keyslot)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing or invalid KDF");
-   else if (!grub_strcmp (type, "argon2i") || !grub_strcmp (type, "argon2id=
-"))
-     {
--      out->kdf.type =3D LUKS2_KDF_TYPE_ARGON2I;
--      if (grub_json_getint64 (&out->kdf.u.argon2i.time, &kdf, "time") ||
--	  grub_json_getint64 (&out->kdf.u.argon2i.memory, &kdf, "memory") ||
--	  grub_json_getint64 (&out->kdf.u.argon2i.cpus, &kdf, "cpus"))
-+      out->kdf.type =3D !grub_strcmp (type, "argon2i")
-+		      ? LUKS2_KDF_TYPE_ARGON2I : LUKS2_KDF_TYPE_ARGON2ID;
-+      if (grub_json_getint64 (&out->kdf.u.argon2.time, &kdf, "time") ||
-+	  grub_json_getint64 (&out->kdf.u.argon2.memory, &kdf, "memory") ||
-+	  grub_json_getint64 (&out->kdf.u.argon2.cpus, &kdf, "cpus"))
- 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing Argon2i parameters");
-     }
-   else if (!grub_strcmp (type, "pbkdf2"))
-@@ -445,6 +447,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
-   switch (k->kdf.type)
-     {
-       case LUKS2_KDF_TYPE_ARGON2I:
-+      case LUKS2_KDF_TYPE_ARGON2ID:
- 	ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "Argon2 not supported");
- 	goto err;
-       case LUKS2_KDF_TYPE_PBKDF2:
---=20
-2.32.0
+> +    dev->log_sector_size =3D cheat_sector_size;
+> +    dev->total_sectors >>=3D dev->log_sector_size;
+> +    grub_util_fd_close (dev->cheat_fd);
+> +    dev->cheat_fd =3D GRUB_UTIL_FD_INVALID;
 
+Wouldn't it make more sense to just use a separate variable for the FD?
+Feels kind of weird to put it into `dev->cheat_fd`, only to clone and
+unset the member variable immediately after we're done again.
 
---yE3KUpx2BukYrdOy
+In any case, thanks for the patch. It does look a lot more sensible
+compared to what I'd been doing. Do you want to keep owning the patch
+and try to upstream it, or shall I pick it up as part of this patch
+series? I'd of course retain author information.
+
+Patrick
+
+--BFKbS0H+GnTH4qeq
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmEP4x8ACgkQVbJhu7ck
-PpQ/1g/9EM6PVsjbyTdgy3rNWWEuk2VJrjagm4+qwr2Nt1d69NvsyQIzGw4wTnI3
-ZgDQW3ddn4KhWioBusD8XOgZEySc3Q0wOh2tbjGVV235bmxUTu22Z6vhnj34BN/2
-0sOFjSjRtRNh5LmfR+7HP39id2ZppljDaDNzDeRZzCEXUymt3xKtGNlASAe1IW6G
-PKIYkols3GsYp406P/Fjqvu8YRJuAGv6VyrS4QineAR1Iv70pBWkQTtE7JgWBmv4
-+cCs+MD88kSwxf40DEo5o0AVjrsAv6VqMp89yi3z8TRbDTtMERPr0zP5hWCkkuXd
-st8FqPCunHv+afEk3q8Xn9LlJ65wXJ7XflIwbBEsdSf4cL03rx3WgPGu1sK+s8o+
-JxjkYKH+GJUbDZ+uw7ngcNKUnsWNxe0Lpu+zEakkJmoWQ/GIhFf93G2yJag7mKMP
-q0A/oh6+z6L2+pg91jPwAatisICYks1S5MpWKiNP+EnEGHrr2dnjfOEWq9W0Qghx
-ixJtltwfVh3EIcLwitGrRhQykL1E1DG8yJyjWzsaf+6moF9uvZSHN/7JxEw3oOtB
-9NQi7m4okMe3ACqLAp2z2VcvVZ1hVCp7HlTp5tK6j2FCQJYsku8tuaxuYrJ/qThz
-iOraDrwHv/wo84K5J20na/xEroQYZvVudRJZj/cjBdgzjzqFAUA=
-=wl50
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmEP6BsACgkQVbJhu7ck
+PpRzog/+OviuWuXRT1DDVe2JHTeIQV6EnwO0XKnHqN+gxpXsYJq7jqzN2o0zFjv+
+xwJlBsexK4pJeDGcVU2zVU/Jv9JuVKF++v8DVbKcJB7U4p679wxwRZcoMpER3Jpb
+tuGD8O0u3l3YTqJYr/FygdkNjxkg7aa7UIXdw1x8L/1Y0TnhjBCR6O1CZCwPFfxm
+aBp4qboQiobIAg/sv2uRB1BOUdZQ6rNtjdPIG+xeVWI45sF9pJakmpNfc0Z+G9vD
+8OM4eizX2yylOjVvjaJwfbZmg8f4NfpGAgVvFN/F2Vh1gmQAtPWTaIhXA09VU9w0
+VsvK3MPWudvbgddL1/0sRvFShdd72kd02++6aQLhLNx2AMWXv7HrHZUMCYq5LnIB
+4uWohDw3r/2r8XJ8RlP/9IfuRq4/GkVxHZSM7ssQDezLhl0NP6QMRPZLuxEyOzsT
+rd2tn3oL9Sa4oMY5Ix+ygTljNXU6WBih1yRd23NUD7VB7ZaGR4ol6uwpmOt/F/vD
+K50P1hFbl6BV9Z0uduc7J3V25BI8c9i5Emrigk1c0F/k0ZSE0tknEVP9oAKUChVY
+qNOF5liFuSY0rc3kybtKnXwgCNQa/A+aUOvhRGS+W8o9p9/DatnBMmKf44I2edrl
+yGLQgQCDt0DhvzNp5z4nr8S10i4uCWuQIO63vdR+wCbrdfCLwS4=
+=RMqr
 -----END PGP SIGNATURE-----
 
---yE3KUpx2BukYrdOy--
+--BFKbS0H+GnTH4qeq--
 
