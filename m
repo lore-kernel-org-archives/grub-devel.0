@@ -1,35 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mD7Il-0006Zq-9q
-	for mharc-grub-devel@gnu.org; Mon, 09 Aug 2021 11:34:55 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40510)
+	id 1mD7aF-0007iu-TB
+	for mharc-grub-devel@gnu.org; Mon, 09 Aug 2021 11:52:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45016)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mD7Ij-0006YP-74
- for grub-devel@gnu.org; Mon, 09 Aug 2021 11:34:53 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:45622)
+ id 1mD7aE-0007ij-73
+ for grub-devel@gnu.org; Mon, 09 Aug 2021 11:52:58 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:45640)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mD7Ih-0003Yj-Av
- for grub-devel@gnu.org; Mon, 09 Aug 2021 11:34:53 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60622 "EHLO
+ id 1mD7aB-0008GW-Ck
+ for grub-devel@gnu.org; Mon, 09 Aug 2021 11:52:57 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60630 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2108058AbhHIPep (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 9 Aug 2021 17:34:45 +0200
+ id S2106355AbhHIPww (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 9 Aug 2021 17:52:52 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 9 Aug 2021 17:34:41 +0200
+Date: Mon, 9 Aug 2021 17:52:49 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <mchang@suse.com>, Michael Chang <mchang@suse.de>
-Cc: grub-devel@gnu.org, Olav Reinert <seroton10@gmail.com>
-Subject: Re: [PATCH] diskfilter: use nodes in logical volume's segment as
- member device
-Message-ID: <20210809153441.sqtvqktjkedeld27@tomti.i.net-space.pl>
-References: <20210802094020.19258-1-mchang@suse.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Leif Lindholm <leif@nuviainc.com>,
+ Stefan Berger <stefanb@linux.ibm.com>
+Subject: Re: [PATCH v2 1/4] mm: Allow dynamically requesting additional
+ memory regions
+Message-ID: <20210809155249.cjm2bah7xjbukhll@tomti.i.net-space.pl>
+References: <cover.1591040037.git.ps@pks.im> <cover.1628429274.git.ps@pks.im>
+ <cf709a8a1962e5047a667d79b7df1e255c4b5016.1628429274.git.ps@pks.im>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20210802094020.19258-1-mchang@suse.com>
+In-Reply-To: <cf709a8a1962e5047a667d79b7df1e255c4b5016.1628429274.git.ps@pks.im>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,142 +51,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Aug 2021 15:34:53 -0000
+X-List-Received-Date: Mon, 09 Aug 2021 15:52:58 -0000
 
-On Mon, Aug 02, 2021 at 05:40:20PM +0800, Michael Chang via Grub-devel wrote:
-> Currently the grub_diskfilter_memberlist function returns all physical
-> volumes added to a volume group to which a logical volume (LV) belongs.
-> However this is suboptimal as it doesn't fit the intended behavior of
-> returning underlying devices that make up the LV. To give a clear
-> picture, the result should be identical to running commands below to
-> display the logical volumes with underlying physical volumes in use.
->
->   lvs -o +devices /dev/system/root
->   lvdisplay --maps /dev/system/root
+On Sun, Aug 08, 2021 at 03:31:41PM +0200, Patrick Steinhardt wrote:
+> Currently, all platforms will set up their heap on initialization of the
+> platform code. While this works mostly fine, it poses some limitations
+> on memory management on us. Most notably, allocating big chunks of
+> memory in the gigabyte range would require us to pre-request this many
+> bytes from the firmware and add it to the heap from the beginning on
+> some platforms like EFI. As this isn't needed for most configurations,
+> it is inefficient and may even negatively impact some usecases when
 
-May I ask you to provide output from these two commands too? Additionally,
-I think it would be useful to have output from "pvs" and "lvs" commands
-in the commit message. I know "lsblk" shows you most information but
-I think both "pvs" and "lvs" are giving more readable output.
+s/when/when, e.g.,/
 
-> This change is required if any part of the PV not used by root LV is
-> encrypted. Using this lvm setup as an example:
+> chainloading. Nonetheless, allocating big chunks of memory is required
+> sometimes, where one example is the upcoming support for the Argon2 key
+> derival function in LUKS2.
 >
->   localhost:~ # lsblk
->   NAME            MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINT
->   vda             253:0    0   20G  0 disk
->   ├─vda1          253:1    0    8M  0 part
->   └─vda2          253:2    0   20G  0 part
->     ├─system-swap 254:0    0  1.4G  0 lvm   [SWAP]
->     └─system-root 254:1    0 18.6G  0 lvm   /
->   vdb             253:16   0   10M  0 disk
->   └─data          254:2    0    8M  0 crypt
->     └─system-data 254:3    0    4M  0 lvm   /data
->
-> Running grub-install would end up with error because "system" VG
-> contains /dev/vdb which is encrypted.
->
->   error: attempt to install to encrypted disk without cryptodisk
->   enabled. Set `GRUB_ENABLE_CRYPTODISK=y' in file `/etc/default/grub'.
->
-> Certainly we can enable GRUB_ENABLE_CRYPTODISK=y and move on, but that
-> is not always acceptable since the server may need to boot unattended,
+> In order to avoid pre-allocating big chunks of memory, this commit
+> implements a runtime mechanism to add more pages to the system. When
+> a given allocation cannot be currently be satisfied, we'll call a given
 
-s/,/./
+s/currently be/currently/
 
-> in addition typing passphase for every system startup can be a big
-
-s/in addition/Additionally,/
-
-> hassle of which most users would like to avoid.
+> callback set up by the platform's own memory management subsystem,
+> asking it to add a memory area with at least `n` bytes. If this
+> succeeds, we retry searching for a valid memory region, which should now
+> succeed.
 >
-> This patch solves the problem by returning physical volumes, /dev/vda2,
-> rightly used by system-root in the example above, thus changing how
-> grub-install perceives the underlying block device to boot and avoids
-> the error from happening.
->
-> Signed-off-by: Michael Chang <mchang@suse.de>
-> Tested-by: Olav Reinert <seroton10@gmail.com>
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
 > ---
->  grub-core/disk/diskfilter.c | 44 +++++++++++++++++++++++--------------
->  1 file changed, 27 insertions(+), 17 deletions(-)
+>  grub-core/kern/mm.c | 11 ++++++++++-
+>  include/grub/mm.h   | 13 +++++++++++++
+>  2 files changed, 23 insertions(+), 1 deletion(-)
 >
-> diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
-> index 6eb2349a6..595f5f70f 100644
-> --- a/grub-core/disk/diskfilter.c
-> +++ b/grub-core/disk/diskfilter.c
-> @@ -300,6 +300,8 @@ grub_diskfilter_memberlist (grub_disk_t disk)
->    grub_disk_dev_t p;
->    struct grub_diskfilter_vg *vg;
->    struct grub_diskfilter_lv *lv2 = NULL;
-> +  struct grub_diskfilter_segment *seg;
-> +  unsigned int i, j;
+> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+> index c070afc62..3c003a2f9 100644
+> --- a/grub-core/kern/mm.c
+> +++ b/grub-core/kern/mm.c
+> @@ -81,6 +81,7 @@
+>  
 >
->    if (!lv->vg->pvs)
->      return NULL;
-> @@ -331,25 +333,33 @@ grub_diskfilter_memberlist (grub_disk_t disk)
->  	    }
->      }
+>  grub_mm_region_t grub_mm_base;
+> +grub_mm_region_func_t grub_mm_region_fn;
 >
-> -  for (pv = lv->vg->pvs; pv; pv = pv->next)
-> -    {
-> -      if (!pv->disk)
-> +  for (i = 0, seg = lv->segments; i < lv->segment_count; i++, seg++)
-> +    for (j =0; j < seg->node_count; ++j)
-
-s/=0/= 0/
-
-> +      if ((pv = seg->nodes[j].pv))
-
-if (seg->nodes[j].pv != NULL)
-
-...and then later...
-
-  pv = seg->nodes[j].pv
-
->  	{
-> -	  /* TRANSLATORS: This message kicks in during the detection of
-> -	     which modules needs to be included in core image. This happens
-> -	     in the case of degraded RAID and means that autodetection may
-> -	     fail to include some of modules. It's an installation time
-> -	     message, not runtime message.  */
-> -	  grub_util_warn (_("Couldn't find physical volume `%s'."
-> -			    " Some modules may be missing from core image."),
-> -			  pv->name);
-> -	  continue;
+>  /* Get a header from the pointer PTR, and set *P and *R to a pointer
+>     to the header and a pointer to its region, respectively. PTR must
+> @@ -360,8 +361,16 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>        count++;
+>        goto again;
+>
+> -#if 0
+>      case 1:
+> +      /* Request additional pages.  */
+> +      count++;
 > +
-> +	  if (!pv->disk)
-> +	    {
-> +	      /* TRANSLATORS: This message kicks in during the detection of
-> +		 which modules needs to be included in core image. This happens
-> +		 in the case of degraded RAID and means that autodetection may
-> +		 fail to include some of modules. It's an installation time
-> +		 message, not runtime message.  */
-
-Please fix this comment formatting if you move it.
-
-> +	      grub_util_warn (_("Couldn't find physical volume `%s'."
-> +				" Some modules may be missing from core image."),
-> +			      pv->name);
-> +	      continue;
-> +	    }
+> +      if (grub_mm_region_fn && grub_mm_region_fn (size, GRUB_MM_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+> +	goto again;
 > +
-> +	  for (tmp = list; tmp; tmp = tmp->next)
+> +      /* fallthrough */
+> +#if 0
+> +    case 2:
+>        /* Unload unneeded modules.  */
+>        grub_dl_unload_unneeded ();
 
-tmp != NULL please...
+Please drop this dead code together with grub_dl_unload_unneeded()
+function in a preparatory patch.
 
-> +	    if (grub_strcmp (tmp->disk->name, pv->disk->name) == 0)
+>        count++;
+> diff --git a/include/grub/mm.h b/include/grub/mm.h
+> index 9c38dd3ca..deff15f17 100644
+> --- a/include/grub/mm.h
+> +++ b/include/grub/mm.h
+> @@ -20,6 +20,7 @@
+>  #ifndef GRUB_MM_H
+>  #define GRUB_MM_H	1
+>
+> +#include <grub/err.h>
+>  #include <grub/types.h>
+>  #include <grub/symbol.h>
+>  #include <config.h>
+> @@ -28,6 +29,18 @@
+>  # define NULL	((void *) 0)
+>  #endif
+>
+> +enum {
+> +  GRUB_MM_REGION_CONSECUTIVE = 1 << 0,
+> +};
 
-!grub_strcmp() instead of grub_strcmp() == 0
+I prefer define instead of enum here.
 
-> +	      continue;
+> +/* Function used to request memory regions of `grub_size_t` bytes. The second
+> + * parameter is a bitfield of `GRUB_MM_REGION` flags.  */
 
-I know what you mean but this "continue" does not make much sense here...
+Please format comments according to [1].
 
+> +typedef grub_err_t (*grub_mm_region_func_t) (grub_size_t, unsigned);
+
+s/unsigned/unsigned int/
+
+> +/* Set this function pointer to enable adding memory-regions at runtime in case
+> + * a memory allocation cannot be satisfied with existing regions.  */
+> +extern grub_mm_region_func_t EXPORT_VAR(grub_mm_region_fn);
 > +
-> +	  tmp = grub_malloc (sizeof (*tmp));
-
-Please do not ignore grub_malloc() failures.
+>  void grub_mm_init_region (void *addr, grub_size_t size);
+>  void *EXPORT_FUNC(grub_calloc) (grub_size_t nmemb, grub_size_t size);
+>  void *EXPORT_FUNC(grub_malloc) (grub_size_t size);
 
 Daniel
+
+[1] https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Comments
 
