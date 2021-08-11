@@ -1,166 +1,129 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mD8GJ-00058d-Qa
-	for mharc-grub-devel@gnu.org; Mon, 09 Aug 2021 12:36:28 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54092)
+	id 1mDgk1-0002ol-7E
+	for mharc-grub-devel@gnu.org; Wed, 11 Aug 2021 01:25:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57688)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1mD8GG-00057e-SJ
- for grub-devel@gnu.org; Mon, 09 Aug 2021 12:36:25 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:49680)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mDgjz-0002nw-US
+ for grub-devel@gnu.org; Wed, 11 Aug 2021 01:25:23 -0400
+Received: from de-smtp-delivery-102.mimecast.com ([194.104.111.102]:60298)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1mD8GD-0004HB-TS
- for grub-devel@gnu.org; Mon, 09 Aug 2021 12:36:24 -0400
-Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.16.0.43/8.16.0.43) with SMTP id
- 179GWPRT017616; Mon, 9 Aug 2021 16:36:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2021-07-09;
- bh=pG/uu1Hnx4jIK50pCtMM1o6FnwuF1PpPqDuo5K8smlw=;
- b=Bp2sIRzntyuDOepdOdJEKlfBcoqIR1/Adt0PHaN1rha+Typ7IXlIWR7Lb36YKlF7ITFT
- PF/p+uKtJjP4JUl+k80yahh8rRqjHw4BsMLv3MzY2aeM5CGQLxhWMCjtgNo/Aw8g07Vt
- xc7D/KzHFl3N8fiVmFVeRZ2827YfRQ+eDEUYBX5QUwKIF5mjLjxcWF2fMJukKXR8g4+o
- j2RaL9hsyevIsjc203/i1A7tYoSFjNDCDZNFJsrm9O8G5mSSgBttOgKUxfZxhvRRobrR
- yDUZ2dFmPTqo5RjnharQz6vTxKpCa2sMiK7/OFXZyWOK/YH802Q771Zmcv++WS5ZFM3N QQ== 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2020-01-29;
- bh=pG/uu1Hnx4jIK50pCtMM1o6FnwuF1PpPqDuo5K8smlw=;
- b=lc5yqsvN/jp+TzaWsU1XOuc2SXB2NF8yqrp9cHg+Kk2BGgWnEjmb2Ip8VolBAjgaFZoB
- zUb+qb3oRBpnFnXOSE50/XPZhoqYtWIXvTJDSAf48lGdQJJOdh/KAOvGyR12JE+/q4Mo
- YMARcXYaOakVvCATsrkWkXB7AFfIwUtgKgYBbVR4iCZXMAPypRozUVjipJDEIrxS84TO
- mRWo2MDuTcKVky1KUb2Sk/1edkRKz6c/ie6VO07hPPngkoid9M0lkINwNhnTKdEpUVC4
- tQx/WT4hLS3p3fFoQh+M/pg8fpmeruEDKfdal1iDTnZvBZyQcaGG7OOSwnwmz+xlCB6g Yg== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by mx0b-00069f02.pphosted.com with ESMTP id 3aaq8a9svh-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 09 Aug 2021 16:36:14 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 179GUaE8066312;
- Mon, 9 Aug 2021 16:36:13 GMT
-Received: from nam04-dm6-obe.outbound.protection.outlook.com
- (mail-dm6nam08lp2048.outbound.protection.outlook.com [104.47.73.48])
- by aserp3020.oracle.com with ESMTP id 3a9vv38dss-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 09 Aug 2021 16:36:13 +0000
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mDgjv-0008L1-41
+ for grub-devel@gnu.org; Wed, 11 Aug 2021 01:25:23 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
+ s=mimecast20200619; t=1628659515;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=ok0DMLO8gIBRYm8F9xnguM3XFlpyzcrvFghb1ohmqK0=;
+ b=Aiysv4M21Dq5FPYvR4662jx4uuvI3cEAfuc6uzGKyQWby13j/AgTpVGkD1bI9+UjvHDY/P
+ gC2YaXbZBg7VuZ4IJGqn30CJoMKUUuyuKcQFNqv9O0EQssO8Dz+TyRpZH4nXwmG0biQUb7
+ yEw2hAnNs8wBzS2s+z9W2s7k7dCkg6o=
+Received: from EUR02-VE1-obe.outbound.protection.outlook.com
+ (mail-ve1eur02lp2050.outbound.protection.outlook.com [104.47.6.50]) (Using
+ TLS) by relay.mimecast.com with ESMTP id de-mta-8-Oy-Djjr4PWWlCATq7egUNw-1;
+ Wed, 11 Aug 2021 07:25:14 +0200
+X-MC-Unique: Oy-Djjr4PWWlCATq7egUNw-1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=NvD9+4jD9efJB/GPsYnFXp6E122KTqsai9lEcB5sn9rKH52is1gUW1CblSfuF9cH7+677FcdCPvJgsAvrasr3BYKAECNCAYtW7l9qR6vD1k4lqG+76EnjbTSHZjaQFppkUPV9BqXKMAQGl0kY3Q2pf05j0QXQp42ieySLOibT+gm3fQH60RDQtqXg3THSNfAxQpIJ4O+K1hCw1htHPuAeUMdSYmVI8wp8+WvFKYLX9WuKZNP/g8iapTzaTESOtTIrxcnd0CJwKdL0+dfiNXPuENpU0VVa7mowN20BG3atcjQooZcXy0o1TpXK1nqseoCBTrYY2PgHh2tIvQY4KenDQ==
+ b=iJhTsEf1Gvce2e1IK0092yLxGkXazjG4vKfz8U5ErxE1HwqjAaGH9pt+GTJUSOQFblfxHPTLb+UDT8TCDfCcM/jfjF1mD/np/NnqCP2qHP9ke5m5XJHiUM6Bq94K8ALAZZXT0vSQdUwb5/4m+pkKD3eG9tXhbclj14FQA5ZDjfnFXqNLylG11LGNfTUUGOSKOzcseP9aLzILFVpxI1u3WF8Wqk+BoJz95upsqEkUigVKBRuwTnm/nVgt6RyUgLNWPYYosnyl5U/uyV6L+JleR+YyMa85EPvMo+6om/R9XoUGqSRkh05FTevopJGz8hIu5JJeeSDSXfRozp1kxxlq2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pG/uu1Hnx4jIK50pCtMM1o6FnwuF1PpPqDuo5K8smlw=;
- b=FFVEg7ldh2WjaMfaq5gThlSEgWg//9BR+s8l3RZg5xoXM3omcm8YtUKT+jLxcmx3CiRwuWztMv3TN0LsM4kVGMOiosMmKGKI/S6I3zToRz0Jrs98Lo+L0PWnmdwJYjohaiz+Wkzesa7qVxb5CIfX1zjQ+onHYrJoF8gw2X1wgBTswndeZo/FAHw0kBq2KzZuAj2yL8VQLjCrscNUJS9WhfexZk0Ju5kOIN6H1acxt6dQw4pH1SSzPVVuIN7FnvXeQJbcdxAxOByjbhdtf0bDSz/Y+osz6g6ARLOEyAwHppVTonwmkdLcFKVKBBH8PL2TlQBEK54LCa1RmoH1/YwzMA==
+ bh=7L7yryJ/Sb14o0QtAvkvYCA1QQsYxLe0ABt38rro3jU=;
+ b=ZpijrPmg6EqGtSucpC0mhay5hfFbcKBxomA4RD6btcxo27HsN8d+XgwIqL49sd9ISG6f6S2xViVMGeT5KUUHJQTnw9rj0BYfSogXLdWdVVM5Ab8uZcrZZflEgQOn9mfv6CyGcPhy+/V3HotrWOcfRDjsmCneS4YFjYrjTHD/iBCfwcLVuK5Uk37OhKK89+u1OwsgSf9RosrtMcjmcA6eXVsLtHdBymS0R9MXW6liwY3ByThkcxFt+UVjpLqECVs0Wo/+vajmVuzXF0Dtbp4TAJbWoQ0iRyRUP/h0YDZPKDN0gWZcl6vCzMKOvNJ+yuUZHxikDiFCXv7ul/VoAl6byA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pG/uu1Hnx4jIK50pCtMM1o6FnwuF1PpPqDuo5K8smlw=;
- b=HAe6O4HAJSJigAt9hCWwZ7e0sV6XCsbd2CwX20sVmMsNwM+GVYgQmsc52AfiA+DIT1P+YfZr3/YLbybjU4SmVgHD4rQ1jwNDP4clYmHVakFbuCRwr0qAWjIpuBHDqlMfut7YSD6KUosWe5EruI3ESGgK5luyRI4Gd9jY7c+bYHg=
-Authentication-Results: suse.cz; dkim=none (message not signed)
- header.d=none;suse.cz; dmarc=none action=none header.from=oracle.com;
-Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
- (2603:10b6:405:2e::38) by BN0PR10MB5205.namprd10.prod.outlook.com
- (2603:10b6:408:116::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4394.15; Mon, 9 Aug
- 2021 16:36:12 +0000
-Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
- ([fe80::50f1:baca:b51e:a240]) by BN6PR1001MB2228.namprd10.prod.outlook.com
- ([fe80::50f1:baca:b51e:a240%7]) with mapi id 15.20.4373.026; Mon, 9 Aug 2021
- 16:36:12 +0000
-Date: Mon, 9 Aug 2021 18:36:05 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Petr Vorel <pvorel@suse.cz>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/2] autogen.sh: Detect python
-Message-ID: <20210809163605.bwmvx3cfn5zaiv4p@tomti.i.net-space.pl>
-References: <20210806064508.4489-1-pvorel@suse.cz>
- <20210806064508.4489-2-pvorel@suse.cz>
- <20210809115229.toe34etovoul62ss@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=us-ascii
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+Authentication-Results: gnu.org; dkim=none (message not signed)
+ header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
+Received: from DU2PR04MB8648.eurprd04.prod.outlook.com (2603:10a6:10:2df::21)
+ by DU2PR04MB8597.eurprd04.prod.outlook.com (2603:10a6:10:2d8::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4394.19; Wed, 11 Aug
+ 2021 05:25:12 +0000
+Received: from DU2PR04MB8648.eurprd04.prod.outlook.com
+ ([fe80::5586:d75d:b656:b85]) by DU2PR04MB8648.eurprd04.prod.outlook.com
+ ([fe80::5586:d75d:b656:b85%5]) with mapi id 15.20.4394.023; Wed, 11 Aug 2021
+ 05:25:12 +0000
+Date: Wed, 11 Aug 2021 13:25:06 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+CC: Michael Chang <mchang@suse.de>, Olav Reinert <seroton10@gmail.com>
+Subject: Re: [PATCH] diskfilter: use nodes in logical volume's segment as
+ member device
+Message-ID: <20210811052506.GA7941@mercury>
+References: <20210802094020.19258-1-mchang@suse.com>
+ <20210809153441.sqtvqktjkedeld27@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20210809115229.toe34etovoul62ss@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-ClientProxiedBy: AM6PR0502CA0067.eurprd05.prod.outlook.com
- (2603:10a6:20b:56::44) To BN6PR1001MB2228.namprd10.prod.outlook.com
- (2603:10b6:405:2e::38)
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20210809153441.sqtvqktjkedeld27@tomti.i.net-space.pl>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-ClientProxiedBy: HKAPR03CA0016.apcprd03.prod.outlook.com
+ (2603:1096:203:c8::21) To DU2PR04MB8648.eurprd04.prod.outlook.com
+ (2603:10a6:10:2df::21)
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from tomti.i.net-space.pl (84.10.22.86) by
- AM6PR0502CA0067.eurprd05.prod.outlook.com (2603:10a6:20b:56::44) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4394.15 via Frontend
- Transport; Mon, 9 Aug 2021 16:36:11 +0000
+Received: from localhost (114.36.80.193) by
+ HKAPR03CA0016.apcprd03.prod.outlook.com (2603:1096:203:c8::21) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.4415.5 via Frontend Transport; Wed, 11 Aug 2021 05:25:11 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 7594f55a-51b5-4fc0-0d35-08d95b53cc7a
-X-MS-TrafficTypeDiagnostic: BN0PR10MB5205:
-X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <BN0PR10MB5205FC02B7D34023A2C401B4E3F69@BN0PR10MB5205.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:8273;
+X-MS-Office365-Filtering-Correlation-Id: 216bd009-7fd8-4fb7-387a-08d95c88646b
+X-MS-TrafficTypeDiagnostic: DU2PR04MB8597:
+X-Microsoft-Antispam-PRVS: <DU2PR04MB8597CE2EA53A539C58158EACABF89@DU2PR04MB8597.eurprd04.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:7219;
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: Mkpdxfn36b6jaODboz8JNmhAbgTIyE1G54b0jZ/lkLEnqAlh53ok1G+KTFTCOvixojquZ0EDYtIx8VF2ClVaVZW06nn0Xz31piS1EHTsWDt37O4xP8JZLdfdgizVHFRv7G9hrN7/tBOkIaAZhxG9qYIKJj/EBIA/Py3GKXP+yLVTRDBM/irsiECYEn6Ee47nsmcEkJ5Qr/fHE1bmQKY1OSwiiz/7PRKlMIo8XlY40sBsWQuqdEr/56ddCwn9dbRmafFr4QAkWoGsPWBFKGROHfnvrQfdIWDj+Bu6ZdqS10DEXr0Flfu/gKQ2P9XEmqd5uPYRlTScSlvOKnwTJmwIB1C0S+TpJruBDHKW6uGt4mPDAALfcTCvSzA8/DWg83P9SFBuGHsVW94OvM57k3HK3bPoowRGqGOImNzta5c3X4CXVzD4zxiEd7brDsx9tlU8uEY3I+tQJf2ZUJOHHdkxDdcFw73SwqHAek6j0IbCYPV+9nVV94t2ZsCGX5wDG1GEgcKI6xL628Mc91N7o3cBmhfBEGGJWkRgrJIeRFX71FL8dNOxbzq1CDiIDjJwoLlyHOumUqeXTvsM6YRTS4OzraviTkIyJPSY3SCu6dpxLsoj/ZOVW9G76SoTMzrYKP5mAJtTo/KeXGLcoh4mWPM8EVDOgUNk35+KVfNL3/h/TBIeYn6lGyW0wuQDwS0RGzjV9KZUDP3/PnV1LtsYZmAr3Q==
+X-Microsoft-Antispam-Message-Info: FhcJB+aMPw+ALkhtR4QWVE6UiHli4T7+8fEUVSR7JZiM2mCx6MqyNrrA3adJnFxNyBUGlnbCQyuwfQHdFWIFSSjQkUU0pmjLZBG0+30ZOLMTFsqfyi2a5E8nTnkK9GDu/kgglP4zgZvZL4M/+ze66uDMv1+3NjP3anPPIESeglieZkaPFCoW7CGxXkuBoctlyeZujUsh3cg2mj+WzScowaz6OU0sQ3cQ6RGQ5tysJmUa65DyOZkZZPqYyO4io6qBlVyIIzauVx4YFL6H8XbJBi5ZBwFvhWb0LVNmE9r1zrkmBYQrWPnmUdVtAwZKs1Qq237fFhwIBkAjyAptmQeyGLji1bMxCrSJkjPgvRApCoJMwFsv/WmUzdZ7kVJ/uVJjNJiwfNmr9cqRGHU673366ddOTmI1SwLXdcgAs4TfqEUo6IfrOoFAwgcbuwiqiPdl2lmSloIH6LLw/y3ezdYzjP0YbxmVl762xxh9sEiH9/O3A1nzCgbjaKpVupji6/SkpIhCZC9zHeSYOWZuYxDKT1KPkDqZV+BSyYGhcw31HpE8VRO4WKsb9sK0pB2wNCc/5DDkKrAi/xaj2/Y850QumIh2tN4T70W9EAY+RoPq42lpMqYnNe+tZvBqi+zSJoLN9Iju0UBEHSI6biXPotkwnfZxZt8a4rDZi9/USYP/risuRFIRMZRIsckC3enSgEnGrLdPUbXFdaqUHVCRUBYB8tN4D3Y9FPvbys5TTuaeBtETYaWt+rbXXK8KS5vT2jL94Fhg5K2+EkDNR6Bt6mwAVA==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(4326008)(8936002)(38100700002)(38350700002)(956004)(44832011)(6506007)(2906002)(9686003)(55016002)(52116002)(7696005)(4744005)(8676002)(508600001)(1076003)(316002)(83380400001)(6916009)(6666004)(5660300002)(186003)(26005)(66476007)(66556008)(86362001)(66946007);
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB8648.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(7916004)(366004)(39850400004)(136003)(376002)(346002)(396003)(1076003)(8676002)(26005)(54906003)(956004)(8936002)(5660300002)(4326008)(38100700002)(2906002)(6916009)(6496006)(86362001)(186003)(316002)(478600001)(83380400001)(33656002)(33716001)(66476007)(9686003)(6666004)(66946007)(6486002)(66556008)(966005)(11716005);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?n/tnSEsZ1aMmATR60w150W2lGdY66809T4s0u6joEDcrfsPflOctYAZnm9or?=
- =?us-ascii?Q?fkDvSsptogJCwsozBOrGqQxzYvCgNSLlm+JC2QTtupzXeTBwzSqW8drOnXk6?=
- =?us-ascii?Q?Mh0cWW8Dbb/hWn+Ed05jWUgS5UrM26RE/JPNTcAyjrwq86lkUCzxsB+Q4uAa?=
- =?us-ascii?Q?XYQU0nXILKTfFSVyquzw7697xj3ZIvAKNYnq4H7QcG7Cpaw0f6XHuZKqkbEc?=
- =?us-ascii?Q?RtwLIYi4VGJKV0tmT80I5qD1iTGLZS4VAaNOIxuVXMmXXIBt+GS+aC9yaftr?=
- =?us-ascii?Q?9VQyagH4aHZdyc6LR2oMxRkAb9X9ABGDmc9BUCQu0c9imNwN63zCG0dFZKWL?=
- =?us-ascii?Q?JlBW1Cp8RWdwsf+KdmBIfEoCvVbsFmq4BWu5iX8CCCk0DCes0rfTNR2Lw4yU?=
- =?us-ascii?Q?9Lw7PkJ7Dw+4/9Og+xSGs0XzfP2wL1TjNqjBs15hBi9B6eNdlOlQIJMtABNv?=
- =?us-ascii?Q?CA+WzbrdW1SKR4rTyos6Wn8kD7C0Z7KB4Xsg0SUP/2PgFNwRxfcaIXnHmIzh?=
- =?us-ascii?Q?QHBGSOJWSoyx9V7RqvfMcd0/74KL27S84LAMSNkK2ZX+EMK0oyoxgZS4gPA9?=
- =?us-ascii?Q?CmRykUjfvU5TVjEVxAE+UCfFLfuajHnFFJtbTktfZMICmZuu34zazsjnkv+L?=
- =?us-ascii?Q?7TtzmMh096Cy5ltFFlVrj3KaQChHRSU2ZVRfsJ31pz3p0kmelQpm0dBH2o/D?=
- =?us-ascii?Q?FS6v0i1yahFV2Rfcv7BVvADXl9ymbe8nyrc1P3HzwxmK3f/u4nDmyx1DKRII?=
- =?us-ascii?Q?NPBxy8cymW3a+/ScHINOl7MRoYY33hPyQSv6VJHHyZGT/eCpHtQr2KBPkjhL?=
- =?us-ascii?Q?1PKE3myHl4F/la0IdgxgWmlpt67t1XLtX/JqZO426ym878/Bhld2iaYUwOB8?=
- =?us-ascii?Q?QnAvCn+LZlnUemv0ZTieE4pxpmvD78dFVddjyJDjYjLSAqPejIX4EwKh8CXz?=
- =?us-ascii?Q?/q10R+mHJ5msqtC8TllUl/7c5jCPZEyQETiWvNQq34zWXRFqAGuMlTIFG3jR?=
- =?us-ascii?Q?UCn6oZI73l22I8AT9BExOtCZfRg814trOL3AGY8ierFm+wJELhVWiD+qWx3Y?=
- =?us-ascii?Q?ruGpsvgAZBucYqZ4+MSUr9xRmkDswD07sV4tdMbjoK7E4qhkgCLFDgBFbXLM?=
- =?us-ascii?Q?DOdy9dVjePI7kfD5wStuuC92VTFgf4OkkYIxhayDjwPpnDjL3/KoycOw0wkc?=
- =?us-ascii?Q?BfyRVdFJ2ub1JNpiNAj8Sx5EdaswMUKiwjCIbf52r1YIT8/gtKUobzi8JS1F?=
- =?us-ascii?Q?Dm3foQT158f3jYgBZKWjxkm612Ai9rbADBM+KeeJcAwwg+BK7HecWUZmk6RS?=
- =?us-ascii?Q?cppTv6B1+IVbLl+HnJ3+7YmA?=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7594f55a-51b5-4fc0-0d35-08d95b53cc7a
-X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?1w8u/tdBiJ+Rk6RFpYh1ARwNEO5kD5sg1eOgZXPegeYpzXqwqeauZGaV6UQg?=
+ =?us-ascii?Q?X8jWXOw0C0Hpc1lwvkPuG/hR0Ahv7unWMg4g8iyzwfWmXJ6xP34V2NtVXfU1?=
+ =?us-ascii?Q?CkAY6ckBb4pK/nBi1CvvrrPkheXaH5eyIeyNvTJQyJYS45vjRRi9IFhSKBzo?=
+ =?us-ascii?Q?9J39vQhI6zNmjAOfREbGFHbW7QDSIDk4hdQj4mLjD+QaRfUGAf4DvH737n8h?=
+ =?us-ascii?Q?ZAUZV2S5YDALY7t+oYV5oeojVcRHovp1RTiLX0MIcbvp2gvozXVJclG52OH3?=
+ =?us-ascii?Q?4aKzc5/GDdWGhtyGiLB9DnQ4xbwE5qOlLFfXXuk2qItvuugHx+H3AuAIjSvh?=
+ =?us-ascii?Q?3caalbfs4wkPaHMCBF9KMofxx+wS/w4/16z8bnGG1l2GxusKIQNJ4JUapb5v?=
+ =?us-ascii?Q?NZu4N5QLvL+wcCOISYRgZAOJCJazHyCQ6E4e9rxt3f4FK2MZqrmaG8Y9gigq?=
+ =?us-ascii?Q?RDLWM+NSppKu3pKTl2vPCsYutgwVxsri5Xgxud/bcMsVofnb6y/SrgUNz1UQ?=
+ =?us-ascii?Q?7K23LuGpQc8XazagUXwJ9bbAr0TwDi2hC8UODj7V93ubIye4l9eBYw/zuaum?=
+ =?us-ascii?Q?S3T0+GlrPwTG4UFzTufdqN1iVFeOAYy+ns9n7bwxphDBdG6gW56a/mHQ1/0u?=
+ =?us-ascii?Q?t52t1JWtlKh2NbcWBtXYLADx1hh5qvjnLFdI/WWa38pQn8DqhHAbya3oA/XG?=
+ =?us-ascii?Q?TqedrlpC9FZLvuN9v00xif5kqa94dERcyllSBoXsyVjuR2NTOsB5KfJc+upC?=
+ =?us-ascii?Q?Cn+r73b9j/mFJ7D9XMeKVj7PjTrOeEoGkytVixqa0gUj+B7FN93xtheUz8Ed?=
+ =?us-ascii?Q?plbVAsjCz9FVX6dGAkaC8thJdueN+Mz34B3RQCQkX3EMu37XcGPPR4IKGbD0?=
+ =?us-ascii?Q?4yfxMpyovzh9xsNpBHlFkkPN4Ubml1YoJrOIFjoHqUYE8ACrwiozbZS9MBKT?=
+ =?us-ascii?Q?gbVhTIsRxQxxWTQP/udw7RsUmz+PZiBgzvaIo4fZD6jhhbaRjt61z41doNwV?=
+ =?us-ascii?Q?vn4Q4JmP5l9Jh85vERzUbwD23kaFtjvfellfDoSBVAWHNgg4bc0lV2jtkwOh?=
+ =?us-ascii?Q?COPNbU6j+oDi6phOFlETnMCwyAS0xG5yhXxGh+oN+LKSVuw/9ipXkRv8YTIY?=
+ =?us-ascii?Q?g6RFdUJdIvxgZJW4rxkhr4ZuhLoks+Z1FFiI4hI3Vpxm18/JfnuG1qsKGLGN?=
+ =?us-ascii?Q?iczhTOYGrvc4UKITCCKGDl/zZrHQGhkdKlrD6svyI0LgMJVPsfuWKELaWrTz?=
+ =?us-ascii?Q?yz81B0N1Y2rY4/JfeSRywDwoEl7p0uxT1muRx3Cm8nGXaUIF0w9HVuNEFogW?=
+ =?us-ascii?Q?oU2D4XwBH3voKYzLc8HjeqGn?=
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 216bd009-7fd8-4fb7-387a-08d95c88646b
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB8648.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Aug 2021 16:36:12.2988 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Aug 2021 05:25:12.0836 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FDZy1z/fr3FlEhxYBnAFUCgkc9UNP8ifiXU5GUXG/vghG5SSaxz6SJhrD8P7TSISY5h7NSf7Ph1PVyZxfRaRqA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0PR10MB5205
-X-Proofpoint-Virus-Version: vendor=nai engine=6200 definitions=10071
- signatures=668682
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- suspectscore=0 mlxscore=0
- phishscore=0 spamscore=0 mlxlogscore=794 malwarescore=0 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2107140000
- definitions=main-2108090119
-X-Proofpoint-ORIG-GUID: ECXzDkwqug-7mL1ZAGID8GNs-oit-T1-
-X-Proofpoint-GUID: ECXzDkwqug-7mL1ZAGID8GNs-oit-T1-
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8DdC5mR+1L+DqPLf1dGuEYEGeJb1L6eK4cVrIwq73XX0b2IzBsJY0nCI1Yruq/on
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8597
+Received-SPF: pass client-ip=194.104.111.102; envelope-from=mchang@suse.com;
+ helo=de-smtp-delivery-102.mimecast.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -173,24 +136,198 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Aug 2021 16:36:26 -0000
+X-List-Received-Date: Wed, 11 Aug 2021 05:25:24 -0000
 
-On Mon, Aug 09, 2021 at 01:52:29PM +0200, Daniel Kiper wrote:
-> On Fri, Aug 06, 2021 at 08:45:08AM +0200, Petr Vorel wrote:
-> > It help to avoid error on distros which has only python3 binary:
-> > ./autogen.sh: line 20: python: command not found
+On Mon, Aug 09, 2021 at 05:34:41PM +0200, Daniel Kiper wrote:
+> On Mon, Aug 02, 2021 at 05:40:20PM +0800, Michael Chang via Grub-devel wr=
+ote:
+> > Currently the grub_diskfilter_memberlist function returns all physical
+> > volumes added to a volume group to which a logical volume (LV) belongs.
+> > However this is suboptimal as it doesn't fit the intended behavior of
+> > returning underlying devices that make up the LV. To give a clear
+> > picture, the result should be identical to running commands below to
+> > display the logical volumes with underlying physical volumes in use.
 > >
-> > Using bash builtin 'command -v' to avoid requiring which as extra
-> > dependency (usable on containers).
->
-> It looks the bash dependency is not specified in the INSTALL file in
-> "The Requirements" section. May I ask you to add it?
+> >   lvs -o +devices /dev/system/root
+> >   lvdisplay --maps /dev/system/root
+>=20
+> May I ask you to provide output from these two commands too? Additionally=
+,
+> I think it would be useful to have output from "pvs" and "lvs" commands
+> in the commit message. I know "lsblk" shows you most information but
+> I think both "pvs" and "lvs" are giving more readable output.
 
-...and python requirement is missing from the list too. Additionally,
-please update autogen.sh python usage in the INSTALL file.
+It sounds good as that helps better understanding. I'll add these
+information to next version.
 
-Last but not least, patch tool requirement is missing from INSTALL file too.
-Of course this requires update to patch #1 in this series.
+>=20
+> > This change is required if any part of the PV not used by root LV is
+> > encrypted. Using this lvm setup as an example:
+> >
+> >   localhost:~ # lsblk
+> >   NAME            MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINT
+> >   vda             253:0    0   20G  0 disk
+> >   =E2=94=9C=E2=94=80vda1          253:1    0    8M  0 part
+> >   =E2=94=94=E2=94=80vda2          253:2    0   20G  0 part
+> >     =E2=94=9C=E2=94=80system-swap 254:0    0  1.4G  0 lvm   [SWAP]
+> >     =E2=94=94=E2=94=80system-root 254:1    0 18.6G  0 lvm   /
+> >   vdb             253:16   0   10M  0 disk
+> >   =E2=94=94=E2=94=80data          254:2    0    8M  0 crypt
+> >     =E2=94=94=E2=94=80system-data 254:3    0    4M  0 lvm   /data
+> >
+> > Running grub-install would end up with error because "system" VG
+> > contains /dev/vdb which is encrypted.
+> >
+> >   error: attempt to install to encrypted disk without cryptodisk
+> >   enabled. Set `GRUB_ENABLE_CRYPTODISK=3Dy' in file `/etc/default/grub'=
+.
+> >
+> > Certainly we can enable GRUB_ENABLE_CRYPTODISK=3Dy and move on, but tha=
+t
+> > is not always acceptable since the server may need to boot unattended,
+>=20
+> s/,/./
 
-Daniel
+OK.
+
+>=20
+> > in addition typing passphase for every system startup can be a big
+>=20
+> s/in addition/Additionally,/
+
+OK.
+
+>=20
+> > hassle of which most users would like to avoid.
+> >
+> > This patch solves the problem by returning physical volumes, /dev/vda2,
+> > rightly used by system-root in the example above, thus changing how
+> > grub-install perceives the underlying block device to boot and avoids
+> > the error from happening.
+> >
+> > Signed-off-by: Michael Chang <mchang@suse.de>
+> > Tested-by: Olav Reinert <seroton10@gmail.com>
+> > ---
+> >  grub-core/disk/diskfilter.c | 44 +++++++++++++++++++++++--------------
+> >  1 file changed, 27 insertions(+), 17 deletions(-)
+> >
+> > diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
+> > index 6eb2349a6..595f5f70f 100644
+> > --- a/grub-core/disk/diskfilter.c
+> > +++ b/grub-core/disk/diskfilter.c
+> > @@ -300,6 +300,8 @@ grub_diskfilter_memberlist (grub_disk_t disk)
+> >    grub_disk_dev_t p;
+> >    struct grub_diskfilter_vg *vg;
+> >    struct grub_diskfilter_lv *lv2 =3D NULL;
+> > +  struct grub_diskfilter_segment *seg;
+> > +  unsigned int i, j;
+> >
+> >    if (!lv->vg->pvs)
+> >      return NULL;
+> > @@ -331,25 +333,33 @@ grub_diskfilter_memberlist (grub_disk_t disk)
+> >  	    }
+> >      }
+> >
+> > -  for (pv =3D lv->vg->pvs; pv; pv =3D pv->next)
+> > -    {
+> > -      if (!pv->disk)
+> > +  for (i =3D 0, seg =3D lv->segments; i < lv->segment_count; i++, seg+=
++)
+> > +    for (j =3D0; j < seg->node_count; ++j)
+>=20
+> s/=3D0/=3D 0/
+
+OK.
+
+>=20
+> > +      if ((pv =3D seg->nodes[j].pv))
+>=20
+> if (seg->nodes[j].pv !=3D NULL)
+>=20
+> ...and then later...
+>=20
+>   pv =3D seg->nodes[j].pv
+
+OK.
+
+>=20
+> >  	{
+> > -	  /* TRANSLATORS: This message kicks in during the detection of
+> > -	     which modules needs to be included in core image. This happens
+> > -	     in the case of degraded RAID and means that autodetection may
+> > -	     fail to include some of modules. It's an installation time
+> > -	     message, not runtime message.  */
+> > -	  grub_util_warn (_("Couldn't find physical volume `%s'."
+> > -			    " Some modules may be missing from core image."),
+> > -			  pv->name);
+> > -	  continue;
+> > +
+> > +	  if (!pv->disk)
+> > +	    {
+> > +	      /* TRANSLATORS: This message kicks in during the detection of
+> > +		 which modules needs to be included in core image. This happens
+> > +		 in the case of degraded RAID and means that autodetection may
+> > +		 fail to include some of modules. It's an installation time
+> > +		 message, not runtime message.  */
+>=20
+> Please fix this comment formatting if you move it.
+
+May I ask what is wrong as it looks good to the indention that has been
+adjusted to the new place ?
+
+>=20
+> > +	      grub_util_warn (_("Couldn't find physical volume `%s'."
+> > +				" Some modules may be missing from core image."),
+> > +			      pv->name);
+> > +	      continue;
+> > +	    }
+> > +
+> > +	  for (tmp =3D list; tmp; tmp =3D tmp->next)
+>=20
+> tmp !=3D NULL please...
+
+OK.
+
+>=20
+> > +	    if (grub_strcmp (tmp->disk->name, pv->disk->name) =3D=3D 0)
+>=20
+> !grub_strcmp() instead of grub_strcmp() =3D=3D 0
+
+OK.
+
+Well. It appears "grub_strcmp() =3D=3D 0" more popular as it has more
+grep hits . But I am fine in doing either way. :)
+
+ grep -R '!grub_strcmp' | wc -l
+ 26
+ grep -R 'grub_strcmp.*=3D=3D 0' | wc -l
+ 385
+
+>=20
+> > +	      continue;
+>=20
+> I know what you mean but this "continue" does not make much sense here...
+
+Indeed this looks bogus. I will fix this in next version.
+
+>=20
+> > +
+> > +	  tmp =3D grub_malloc (sizeof (*tmp));
+>=20
+> Please do not ignore grub_malloc() failures.
+
+OK.
+
+Thanks a lot for review.
+
+Michael
+
+>=20
+> Daniel
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
 
