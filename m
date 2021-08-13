@@ -1,52 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mEcCV-0006mQ-3T
-	for mharc-grub-devel@gnu.org; Fri, 13 Aug 2021 14:46:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46852)
+	id 1mEdhu-0006A3-1d
+	for mharc-grub-devel@gnu.org; Fri, 13 Aug 2021 16:23:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58764)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1mEcCT-0006mD-1L
- for grub-devel@gnu.org; Fri, 13 Aug 2021 14:46:37 -0400
-Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120]:58322)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1mEcCP-0003U3-C7
- for grub-devel@gnu.org; Fri, 13 Aug 2021 14:46:36 -0400
-Received: from workstation5.fritz.box
- (ip-88-152-144-157.hsi03.unitymediagroup.de [88.152.144.157])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id A1C0F3F346; 
- Fri, 13 Aug 2021 18:46:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1628880390;
- bh=u4ayp5twTLLxxBTrqOMKD1Wqpy1miS6PWuNCS+QcgxQ=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=q6mx05aHMc2KIeD92N5iFfoIoTv+5qUlx84ZTdxnLVc18K+Rlv19/7iB2ljNADoge
- XHnN+UuccPW7I01B0k5WN7xRQu4a1/9NKEb/n+52iHBAEBgrIyLaeECb+PRiTrqSMz
- L0zEQAkhkJP4mTFzZeZ/IzJUs2t3Aj1QrO1cxpnMQPZqDJYt3DrEh5Xj3AJHzF2DTN
- KRzF1DfVUsmHGBhMABPF9OKTBrKWhvKN6hVuYvMOXbASnxAg6BSkf3sZ4CzfM4/rBw
- ajLcOLS6afe2db2LkL2sQyOkpU+uGWws0M5ZVuNG182ssyRJuMuL1oBQEdrYVLL8cR
- VcdsiiVTID4Hg==
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Heinrich Schuchardt <xypron.glpk@gmx.de>, grub-devel@gnu.org,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Subject: [PATCH 1/1] autogen.sh: detect python3
-Date: Fri, 13 Aug 2021 20:46:24 +0200
-Message-Id: <20210813184624.90578-1-heinrich.schuchardt@canonical.com>
-X-Mailer: git-send-email 2.30.2
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mEdhs-00069t-AV
+ for grub-devel@gnu.org; Fri, 13 Aug 2021 16:23:08 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:50710)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mEdhq-0001BG-Hd
+ for grub-devel@gnu.org; Fri, 13 Aug 2021 16:23:08 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41510 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2095105AbhHMUWw (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 13 Aug 2021 22:22:52 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 13 Aug 2021 22:22:49 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: Leif Lindholm <leif@nuviainc.com>,
+ Grant Likely <grant.likely@arm.com>, grub-devel@gnu.org,
+ Heinrich Schuchardt <xypron.glpk@gmx.de>, Ard Biesheuvel <ardb@kernel.org>,
+ Nikita Ermakov <arei@altlinux.org>
+Subject: Re: [PATCH 0/2] efi: device tree fix-up
+Message-ID: <20210813202249.zwknppfd4lyoxmym@tomti.i.net-space.pl>
+References: <20210204131558.1048-1-xypron.glpk@gmx.de>
+ <175518e1-9d7a-0f69-41c7-042ba55bf87d@canonical.com>
+ <20210802151842.2ycunjvbuulvwb34@tomti.i.net-space.pl>
+ <67c43f0c-ff15-26d3-06a1-e00a553c0a07@canonical.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.120;
- envelope-from=heinrich.schuchardt@canonical.com;
- helo=smtp-relay-canonical-0.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <67c43f0c-ff15-26d3-06a1-e00a553c0a07@canonical.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -60,36 +54,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Aug 2021 18:46:37 -0000
+X-List-Received-Date: Fri, 13 Aug 2021 20:23:08 -0000
 
-On some current distributions there is no /usr/bin/python. The Python
-binary is /usr/bin/python3. If a command python3 is available, use it
-instead.
+On Fri, Aug 13, 2021 at 06:22:49PM +0200, Heinrich Schuchardt wrote:
+> On 8/2/21 5:18 PM, Daniel Kiper wrote:
+> > Hi Heinrich,
+> >
+> > On Mon, Aug 02, 2021 at 03:00:55PM +0200, Heinrich Schuchardt wrote:
+> > > Hello Daniel,
+> > >
+> > > I sent this series when you were in the middle of getting GRUB-2.06 out.
+> > > Unfortunately I did not see any feedback yet. Could you, please, share your
+> > > thoughts.
+> >
+> > Sure, I will try to do that next week.
+> >
+> > Daniel
+> >
+>
+> The series conflicts with the RISC-V series patch
+> "linux: ignore FDT unless we need to modify it"
+> https://lists.gnu.org/archive/html/grub-devel/2021-06/msg00010.html
+>
+> My priority would be to have the RISC-V series merged first. Then I can
+> rebase my series upon it.
 
-Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
----
- autogen.sh | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+OK...
 
-diff --git a/autogen.sh b/autogen.sh
-index 31b0ced7e..c95df3bf0 100755
---- a/autogen.sh
-+++ b/autogen.sh
-@@ -7,8 +7,12 @@ if [ ! -e grub-core/lib/gnulib/stdlib.in.h ]; then
-   exit 1
- fi
- 
--# Set ${PYTHON} to plain 'python' if not set already
-+# Set ${PYTHON} to 'python3' or plain 'python' if not set already
-+if python3 --version 2>/dev/null; then
-+: ${PYTHON:=python3}
-+else
- : ${PYTHON:=python}
-+fi
- 
- export LC_COLLATE=C
- unset LC_ALL
--- 
-2.30.2
+> But anyhow feedback for the concept of devicetree fixups will be helpful.
 
+At first sight it looks good to me. Though it would be nice if somebody
+more familiar with DT than I would check the patches too. Leif?
+
+Heinrich, are you aware that devicetree command is disabled when UEFI
+Secure Boot is enabled? I think you should take into account that
+somehow in the next version of the patches.
+
+Daniel
 
