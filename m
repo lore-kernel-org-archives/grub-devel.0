@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mEWbW-0004Ym-TP
-	for mharc-grub-devel@gnu.org; Fri, 13 Aug 2021 08:48:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41092)
+	id 1mEWcm-0005Ic-Rt
+	for mharc-grub-devel@gnu.org; Fri, 13 Aug 2021 08:49:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41304)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1mEWbU-0004YN-EC
- for grub-devel@gnu.org; Fri, 13 Aug 2021 08:48:04 -0400
-Received: from smtp-relay-canonical-1.canonical.com ([185.125.188.121]:50640)
+ id 1mEWci-0005I2-Du
+ for grub-devel@gnu.org; Fri, 13 Aug 2021 08:49:21 -0400
+Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120]:56226)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1mEWbS-0007SU-Cb
- for grub-devel@gnu.org; Fri, 13 Aug 2021 08:48:04 -0400
+ id 1mEWcc-0007lq-9i
+ for grub-devel@gnu.org; Fri, 13 Aug 2021 08:49:17 -0400
 Received: from workstation5.fritz.box
  (ip-88-152-144-157.hsi03.unitymediagroup.de [88.152.144.157])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-relay-canonical-1.canonical.com (Postfix) with ESMTPSA id AF46B3F102; 
- Fri, 13 Aug 2021 12:47:58 +0000 (UTC)
+ by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id AF4EC3F092; 
+ Fri, 13 Aug 2021 12:49:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1628858878;
- bh=01aAGLgKrbbKqGNoevGitZ2VeOV6TYEuQmDp5LcyBIA=;
+ s=20210705; t=1628858951;
+ bh=4ndzg1RyryjB8PlYsBOKKLO7nOnqZoe83VIxiSsNItg=;
  h=From:To:Cc:Subject:Date:Message-Id:MIME-Version:Content-Type;
- b=g/IHQbSFrTqI6GuhWeT+9vpKZH4X2Y0u0Xe8HQJAq0SSEVAfqIW9nD3rvPT0SwhtW
- TeXJQbkKhU5PELli82BRfw0VMHhKqD/p3WbIa7S3sFhof7u5UPvicVOok9GZhrnC6x
- s1EG1kRXuiyoaq75CxiXsFeRTaX5WNoh1fKQ7hnV9IVnsMZGTAQHklhgXYia2xWg/t
- BSXBx2FQXMSY+oWwG4+MUWMVXGKrX6lHhn5vDL26rhdIctt8oscwzCVEit6Jf9nGIj
- 8L8sKmTFOoGhBH/pDfE1r6NeoJnamPl4T5Ss2kUXfka347rECDE8tjfdj2p++IRfJ6
- tD3DZP0waeOHQ==
+ b=ZJi/Co9439LAa3ZtCNGbI4s8eP0DH4OHuO783wTkqAEzNinMTm/emjuqoiAFXsu7f
+ OT5dtFtzBdFEgryfPiIZuzXuwCjaFiArxwL0qBl9qlujWlkGK4e7XlOnCo8T6DuFj9
+ SOOtDpvMNPPa7J/KTfg8hRAMpI9P0bkdRSXrOQXCn2ipVoy4BNUUQr5DPe5J453mFi
+ AbcMwwEAGICx4igKVjViMW0n1SlzojPGpitUg4ODxrFWBcBO55CRsT5W+jvBqy4q/m
+ NuhSTxWuYpWNBlMxyWbqrz4I/QtPI9qDcKZ9viiZW+7ofB4p92Qz9rNPKggW2tgTJg
+ tt3Z1qB6czwbA==
 From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
 To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel <grub-devel@gnu.org>,
- "heinrich . schuchardt" <xypron.glpk@gmx.de>,
+Cc: grub-devel <grub-devel@gnu.org>, Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Subject: [PATCH 1/1] libgcrypt: avoid -Wsign-compare in rijndael do_setkey
-Date: Fri, 13 Aug 2021 14:47:45 +0200
-Message-Id: <20210813124745.267013-1-heinrich.schuchardt@canonical.com>
+Subject: [PATCH 1/1] libgcrypt: avoid -Wempty-body in rijndael do_setkey
+Date: Fri, 13 Aug 2021 14:49:10 +0200
+Message-Id: <20210813124910.267163-1-heinrich.schuchardt@canonical.com>
 X-Mailer: git-send-email 2.30.2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.121;
+Received-SPF: pass client-ip=185.125.188.120;
  envelope-from=heinrich.schuchardt@canonical.com;
- helo=smtp-relay-canonical-1.canonical.com
+ helo=smtp-relay-canonical-0.canonical.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -62,35 +61,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Aug 2021 12:48:04 -0000
+X-List-Received-Date: Fri, 13 Aug 2021 12:49:21 -0000
 
 Avoid a warning
 
-lib/libgcrypt-grub/cipher/rijndael.c:352:21: warning:
-comparison of integer expressions of different signedness:
-‘int’ and ‘unsigned int’ [-Wsign-compare]
-  352 |       for (i = 0; i < keylen; i++)
-      |
+lib/libgcrypt-grub/cipher/rijndael.c:229:9:
+warning: suggest braces around empty body in an ‘if’ statement [-Wempty-body]
+  229 |         ;
+      |         ^
 
 Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
 ---
- grub-core/lib/libgcrypt/cipher/rijndael.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ grub-core/lib/libgcrypt/cipher/rijndael.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/lib/libgcrypt/cipher/rijndael.c b/grub-core/lib/libgcrypt/cipher/rijndael.c
-index 9d884c9d3..acb6ca66e 100644
+index 559550b50..9d884c9d3 100644
 --- a/grub-core/lib/libgcrypt/cipher/rijndael.c
 +++ b/grub-core/lib/libgcrypt/cipher/rijndael.c
-@@ -181,7 +181,8 @@ do_setkey (RIJNDAEL_context *ctx, const byte *key, const unsigned keylen)
-   static int initialized = 0;
-   static const char *selftest_failed=0;
-   int rounds;
--  int i,j, r, t, rconpointer = 0;
-+  unsigned i;
-+  int j, r, t, rconpointer = 0;
-   int KC;
-   union
-   {
+@@ -227,7 +227,9 @@ do_setkey (RIJNDAEL_context *ctx, const byte *key, const unsigned keylen)
+       KC = 4;
+ 
+       if (0)
+-        ;
++        {
++          ;
++        }
+ #ifdef USE_PADLOCK
+       else if ((_gcry_get_hw_features () & HWF_PADLOCK_AES))
+         {
 -- 
 2.30.2
 
