@@ -1,39 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mEdhu-0006A3-1d
-	for mharc-grub-devel@gnu.org; Fri, 13 Aug 2021 16:23:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58764)
+	id 1mEdzm-0008U0-If
+	for mharc-grub-devel@gnu.org; Fri, 13 Aug 2021 16:41:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33052)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mEdhs-00069t-AV
- for grub-devel@gnu.org; Fri, 13 Aug 2021 16:23:08 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:50710)
+ id 1mEdzj-0008S8-Ua
+ for grub-devel@gnu.org; Fri, 13 Aug 2021 16:41:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:50744)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mEdhq-0001BG-Hd
- for grub-devel@gnu.org; Fri, 13 Aug 2021 16:23:08 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:41510 "EHLO
+ id 1mEdzi-0005a1-FY
+ for grub-devel@gnu.org; Fri, 13 Aug 2021 16:41:35 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41542 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2095105AbhHMUWw (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 13 Aug 2021 22:22:52 +0200
+ id S2099698AbhHMUl3 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 13 Aug 2021 22:41:29 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 13 Aug 2021 22:22:49 +0200
+Date: Fri, 13 Aug 2021 22:41:27 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: Leif Lindholm <leif@nuviainc.com>,
- Grant Likely <grant.likely@arm.com>, grub-devel@gnu.org,
- Heinrich Schuchardt <xypron.glpk@gmx.de>, Ard Biesheuvel <ardb@kernel.org>,
- Nikita Ermakov <arei@altlinux.org>
-Subject: Re: [PATCH 0/2] efi: device tree fix-up
-Message-ID: <20210813202249.zwknppfd4lyoxmym@tomti.i.net-space.pl>
-References: <20210204131558.1048-1-xypron.glpk@gmx.de>
- <175518e1-9d7a-0f69-41c7-042ba55bf87d@canonical.com>
- <20210802151842.2ycunjvbuulvwb34@tomti.i.net-space.pl>
- <67c43f0c-ff15-26d3-06a1-e00a553c0a07@canonical.com>
+To: Wouter van Kesteren <woutershep@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] commands/setpci: honor write mask argument
+Message-ID: <20210813204127.6yc72humcmb7bsvg@tomti.i.net-space.pl>
+References: <20210812145613.2474649-1-woutershep@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <67c43f0c-ff15-26d3-06a1-e00a553c0a07@canonical.com>
+In-Reply-To: <20210812145613.2474649-1-woutershep@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -54,41 +48,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Aug 2021 20:23:08 -0000
+X-List-Received-Date: Fri, 13 Aug 2021 20:41:36 -0000
 
-On Fri, Aug 13, 2021 at 06:22:49PM +0200, Heinrich Schuchardt wrote:
-> On 8/2/21 5:18 PM, Daniel Kiper wrote:
-> > Hi Heinrich,
-> >
-> > On Mon, Aug 02, 2021 at 03:00:55PM +0200, Heinrich Schuchardt wrote:
-> > > Hello Daniel,
-> > >
-> > > I sent this series when you were in the middle of getting GRUB-2.06 out.
-> > > Unfortunately I did not see any feedback yet. Could you, please, share your
-> > > thoughts.
-> >
-> > Sure, I will try to do that next week.
-> >
-> > Daniel
-> >
+On Thu, Aug 12, 2021 at 04:56:13PM +0200, Wouter van Kesteren wrote:
+> In the case that one passes a write mask with :
+> the write_mask is obtained from grub_strtoul and then
+> promptly overwritten by 0xffffffff three lines later.
 >
-> The series conflicts with the RISC-V series patch
-> "linux: ignore FDT unless we need to modify it"
-> https://lists.gnu.org/archive/html/grub-devel/2021-06/msg00010.html
->
-> My priority would be to have the RISC-V series merged first. Then I can
-> rebase my series upon it.
+> This appears to have been so since the initial version of setpci in 2009.
+> I'm suprised no one else has hit this issue in the past 12 years...
 
-OK...
+May I add "Signed-off-by: Wouter van Kesteren <woutershep@gmail.com>" to
+this patch?
 
-> But anyhow feedback for the concept of devicetree fixups will be helpful.
-
-At first sight it looks good to me. Though it would be nice if somebody
-more familiar with DT than I would check the patches too. Leif?
-
-Heinrich, are you aware that devicetree command is disabled when UEFI
-Secure Boot is enabled? I think you should take into account that
-somehow in the next version of the patches.
+Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
