@@ -1,66 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mEC8B-0000dJ-DI
-	for mharc-grub-devel@gnu.org; Thu, 12 Aug 2021 10:56:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58508)
+	id 1mEWbW-0004Ym-TP
+	for mharc-grub-devel@gnu.org; Fri, 13 Aug 2021 08:48:06 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41092)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <woutershep@gmail.com>)
- id 1mEC89-0000d6-VX
- for grub-devel@gnu.org; Thu, 12 Aug 2021 10:56:25 -0400
-Received: from mail-ed1-x52c.google.com ([2a00:1450:4864:20::52c]:35611)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <woutershep@gmail.com>)
- id 1mEC85-0008V1-0D
- for grub-devel@gnu.org; Thu, 12 Aug 2021 10:56:25 -0400
-Received: by mail-ed1-x52c.google.com with SMTP id dj8so2255641edb.2
- for <grub-devel@gnu.org>; Thu, 12 Aug 2021 07:56:19 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=from:to:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=YZy0VhfZC/Q+ElssKG+uQaH/Zqm3tDvNmCDfx0KTKI4=;
- b=PPcCm67AHyJPVpiCE1gaT00Ma9b+xPBwKS30eAkFh9sTtd23HRGlPgJCkqTKO/IhTV
- elYWEgoZKCe25mPW8OSy5gyiluB+TiJoT3H4n1GIR9BDfZZBClJT90O+/F7mQYYO8qTR
- ygQMA0e7LJxXE0zXcq2EkvnAlF6vQZtffKdb3PD+CqIFahOF+6J0bWVeaIfFttK9V3lM
- +ipDjklQHQPTuZag7oUlsz/HB3GKAIjPfYMXnwQmZnj2NLcDaTwPpoiu33MpIWBoKQ96
- JgPS/s5ZmiD3vMTmelg07dXu0uQ6Vt13vqlZ1H/9XVshVAIffrdNgUvXeliZgNh/731O
- 6luA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=YZy0VhfZC/Q+ElssKG+uQaH/Zqm3tDvNmCDfx0KTKI4=;
- b=jwQ1S7kSPPZDTLo4kXSRiZl1kCRadqZqWKaIM4IMNYle/2vAYWv8glz6J4EVv58X3J
- 8rdaSk8nXRmrYhC5UJKjeW+txdQaFKc+aGu4vWxcAV9bYgLGqSVsQRIGS6Lv0PiVVk+y
- 0hjgUSdh6b7pkbC+a2Dslfc/ZZurKqEGhe6v6VqLJCIAZVuIQLtWL/bLsV48BaFIEZW/
- 0isTvIwzu4/rwvCNOhHNTiY+2RBjg5Glh8wj/8hL4UuKebxcH/Ggnq4kJiAPHO1St9qR
- 2ANrU2C6wtylZSpDAdn9gR26wMQG02AglsBGIS+jnCMep+1S1odS7meCqbseBCe5+DQv
- A5fg==
-X-Gm-Message-State: AOAM531CiCESOi3t2/B1iz1vJvqtas7Qvi5NBvbqKzTrdZQN0LxKQ3WO
- lDx4yx0/bfSEfzwK1hNGV/j1hsk8B0CX
-X-Google-Smtp-Source: ABdhPJxF07MgXoDm7K9/W0qHsY4f3TCzgzw0X/4MGojog+ee5T/FMMNm4jE1QX0AWay3kXAtkmUfYQ==
-X-Received: by 2002:a05:6402:34d5:: with SMTP id
- w21mr6063547edc.210.1628780178493; 
- Thu, 12 Aug 2021 07:56:18 -0700 (PDT)
-Received: from HELIOS500.dhcp.waf.dog ([2001:470:1f14:97e::47c3])
- by smtp.gmail.com with ESMTPSA id v24sm1233525edt.41.2021.08.12.07.56.18
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 12 Aug 2021 07:56:18 -0700 (PDT)
-From: Wouter van Kesteren <woutershep@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] commands/setpci: honor write mask argument
-Date: Thu, 12 Aug 2021 16:56:13 +0200
-Message-Id: <20210812145613.2474649-1-woutershep@gmail.com>
-X-Mailer: git-send-email 2.32.0
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1mEWbU-0004YN-EC
+ for grub-devel@gnu.org; Fri, 13 Aug 2021 08:48:04 -0400
+Received: from smtp-relay-canonical-1.canonical.com ([185.125.188.121]:50640)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1mEWbS-0007SU-Cb
+ for grub-devel@gnu.org; Fri, 13 Aug 2021 08:48:04 -0400
+Received: from workstation5.fritz.box
+ (ip-88-152-144-157.hsi03.unitymediagroup.de [88.152.144.157])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-canonical-1.canonical.com (Postfix) with ESMTPSA id AF46B3F102; 
+ Fri, 13 Aug 2021 12:47:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1628858878;
+ bh=01aAGLgKrbbKqGNoevGitZ2VeOV6TYEuQmDp5LcyBIA=;
+ h=From:To:Cc:Subject:Date:Message-Id:MIME-Version:Content-Type;
+ b=g/IHQbSFrTqI6GuhWeT+9vpKZH4X2Y0u0Xe8HQJAq0SSEVAfqIW9nD3rvPT0SwhtW
+ TeXJQbkKhU5PELli82BRfw0VMHhKqD/p3WbIa7S3sFhof7u5UPvicVOok9GZhrnC6x
+ s1EG1kRXuiyoaq75CxiXsFeRTaX5WNoh1fKQ7hnV9IVnsMZGTAQHklhgXYia2xWg/t
+ BSXBx2FQXMSY+oWwG4+MUWMVXGKrX6lHhn5vDL26rhdIctt8oscwzCVEit6Jf9nGIj
+ 8L8sKmTFOoGhBH/pDfE1r6NeoJnamPl4T5Ss2kUXfka347rECDE8tjfdj2p++IRfJ6
+ tD3DZP0waeOHQ==
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel <grub-devel@gnu.org>,
+ "heinrich . schuchardt" <xypron.glpk@gmx.de>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Subject: [PATCH 1/1] libgcrypt: avoid -Wsign-compare in rijndael do_setkey
+Date: Fri, 13 Aug 2021 14:47:45 +0200
+Message-Id: <20210813124745.267013-1-heinrich.schuchardt@canonical.com>
+X-Mailer: git-send-email 2.30.2
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::52c;
- envelope-from=woutershep@gmail.com; helo=mail-ed1-x52c.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=185.125.188.121;
+ envelope-from=heinrich.schuchardt@canonical.com;
+ helo=smtp-relay-canonical-1.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -74,31 +62,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Aug 2021 14:56:26 -0000
+X-List-Received-Date: Fri, 13 Aug 2021 12:48:04 -0000
 
-In the case that one passes a write mask with :
-the write_mask is obtained from grub_strtoul and then
-promptly overwritten by 0xffffffff three lines later.
+Avoid a warning
 
-This appears to have been so since the initial version of setpci in 2009.
-I'm suprised no one else has hit this issue in the past 12 years...
+lib/libgcrypt-grub/cipher/rijndael.c:352:21: warning:
+comparison of integer expressions of different signedness:
+‘int’ and ‘unsigned int’ [-Wsign-compare]
+  352 |       for (i = 0; i < keylen; i++)
+      |
+
+Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
 ---
- grub-core/commands/setpci.c | 1 -
- 1 file changed, 1 deletion(-)
+ grub-core/lib/libgcrypt/cipher/rijndael.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/commands/setpci.c b/grub-core/commands/setpci.c
-index 8a0c91f02..5917625f8 100644
---- a/grub-core/commands/setpci.c
-+++ b/grub-core/commands/setpci.c
-@@ -311,7 +311,6 @@ grub_cmd_setpci (grub_extcmd_context_t ctxt, int argc, char **argv)
- 	  write_mask = grub_strtoul (ptr, &ptr, 16);
- 	  if (grub_errno)
- 	    return grub_errno;
--	  write_mask = 0xffffffff;
- 	}
-       regwrite &= write_mask;
-     }
+diff --git a/grub-core/lib/libgcrypt/cipher/rijndael.c b/grub-core/lib/libgcrypt/cipher/rijndael.c
+index 9d884c9d3..acb6ca66e 100644
+--- a/grub-core/lib/libgcrypt/cipher/rijndael.c
++++ b/grub-core/lib/libgcrypt/cipher/rijndael.c
+@@ -181,7 +181,8 @@ do_setkey (RIJNDAEL_context *ctx, const byte *key, const unsigned keylen)
+   static int initialized = 0;
+   static const char *selftest_failed=0;
+   int rounds;
+-  int i,j, r, t, rconpointer = 0;
++  unsigned i;
++  int j, r, t, rconpointer = 0;
+   int KC;
+   union
+   {
 -- 
-2.32.0
+2.30.2
 
 
