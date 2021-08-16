@@ -1,54 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mFe6I-0002Ec-Nr
-	for mharc-grub-devel@gnu.org; Mon, 16 Aug 2021 11:00:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40166)
+	id 1mFhwk-00088t-2s
+	for mharc-grub-devel@gnu.org; Mon, 16 Aug 2021 15:06:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46266)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tk@the-tk.com>) id 1mFe66-0002BD-NL
- for grub-devel@gnu.org; Mon, 16 Aug 2021 11:00:19 -0400
-Received: from erebus.the-tk.com ([2a01:7e00:e000:24e:109:74:205:187]:34282)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tk@the-tk.com>) id 1mFe64-0005Ax-F5
- for grub-devel@gnu.org; Mon, 16 Aug 2021 11:00:18 -0400
-Received: from erebus.the-tk.com (localhost [127.0.0.1])
- by erebus.the-tk.com (OpenSMTPD) with ESMTP id cfdec812;
- Mon, 16 Aug 2021 15:00:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=the-tk.com; h=from:to:cc
- :subject:date:message-id:mime-version:content-type
- :content-transfer-encoding; s=sel0; bh=mUH26PnfIpGzYK7QNO6ZVW3HQ
- 3c=; b=IGGhKa/3ccUMaJN90ueT1IVQzVKyD2wtUj2ktc8Gn6a7hrMfyJ+PsFQ5g
- yRDKMB1yl6bi4CxM76pYY9S0KDwn/zXYs/HXsSrWCLF1YeP5K6uHYLzl02uEKOIj
- HA9g5sEAY6Rez6tXrlIWFYhJ6o8zTw5Te4kc5ZtMM44QkRt/MA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=the-tk.com; h=from:to:cc
- :subject:date:message-id:mime-version:content-type
- :content-transfer-encoding; q=dns; s=sel0; b=a1Jv6W17QIuBMMc93c+
- YmwPTVqSDw95gIC0c5T7RP1OIY29o6/O38gWH/oBnO2cLqha+tRtV/saIVuxXZli
- Wnh9VtmnvUmMzkabCs2SfJNUbKLCaJGwKbsVsk77jr6lTDi+BeQ8W874fCwWBlFG
- Uv2LX5m+QxUsYTE2UInS9AE0=
-Received: from localhost (cpc96438-basf13-2-0-cust186.12-3.cable.virginm.net
- [80.0.24.187])
- by erebus.the-tk.com (OpenSMTPD) with ESMTPSA id 966af8bf
- (TLSv1.3:AEAD-AES256-GCM-SHA384:256:NO); 
- Mon, 16 Aug 2021 15:00:07 +0000 (UTC)
-From: Tomasz Kramkowski <tk@the-tk.com>
+ (Exim 4.90_1) (envelope-from
+ <3R7caYQcKCjAYMeWdMkSaaSXQ.OaYSdgN-PQhQXSZg.adS@flex--maskray.bounces.google.com>)
+ id 1mFhwj-00088A-45
+ for grub-devel@gnu.org; Mon, 16 Aug 2021 15:06:53 -0400
+Received: from mail-qk1-x74a.google.com ([2607:f8b0:4864:20::74a]:49081)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from
+ <3R7caYQcKCjAYMeWdMkSaaSXQ.OaYSdgN-PQhQXSZg.adS@flex--maskray.bounces.google.com>)
+ id 1mFhwf-0006d8-Ac
+ for grub-devel@gnu.org; Mon, 16 Aug 2021 15:06:52 -0400
+Received: by mail-qk1-x74a.google.com with SMTP id
+ p14-20020a05620a22eeb02903b94aaa0909so13848076qki.15
+ for <grub-devel@gnu.org>; Mon, 16 Aug 2021 12:06:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
+ h=date:message-id:mime-version:subject:from:to:cc;
+ bh=l/HJCj8LB4Vo4BKEpudrzdYTDL0gBP6E/dC9hi70TGs=;
+ b=UsU4cgYwE6/CVCaETIAijA8S/yHLetRKNSKeoSXOqtjPFx+ByLKC2osUZ7pA0liW/U
+ ruVKfTqzBNckrVY3NkVdGAg6qjfKdbPsbrwuM3zXIwHKlUhdXZZpbFXPp7KR3vSUCgSm
+ DRpkaYjzHwTw41WoWXpMhti9H4WKZ2a16z3/l5Vf58h5ItrtYBt1TXO5inskW+Lb5yDL
+ 6XRdeCG4bpCB8ShxHgqOyQLbPWgNA+Bpxu7qTfHAli9D/o6nPcOvi+HWfAIV+0O6AUJG
+ 9j61J1zU50q7xLY3FEakqnhNaP9io92sMMWMXISOe58y++EuPllIzI0Ff6kGNzkSX/Fu
+ hb0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:message-id:mime-version:subject:from:to:cc;
+ bh=l/HJCj8LB4Vo4BKEpudrzdYTDL0gBP6E/dC9hi70TGs=;
+ b=GLmeA5IlygofXYtJLx/da4bKG1CcZTFo2ZBVfGsfH2jBRxrxkzVyTInnc+0PMu5Hsa
+ VKpdlcBZCG0+z4ewOc8gGo++6o72vPWoSoEm5ao1hxi5cTKrapQZklmM4l/g24Z91ZLC
+ htzwqp8987cYKq3uM9X8IfGa+UB+VQ8QKhNht3dFB4smt62JQ15x0+DxMR5ikjHa5K1A
+ TOUA8BTW9OtTafizFv51GSk37VLs6UFFfImbktmYOXPpdtNfQQ10xbxeTqu0J7Zm1P2I
+ olKAAEg9QNM5Zw0daMF3TBFfZO0OK1W65DjTJ9tjoxDNOtNS3r33hTSHbpDAZ5gwWSzj
+ 8xPg==
+X-Gm-Message-State: AOAM531LTn7GDPCEbgBCblxTZWbyB/6KVacdMIlFutu9QKsZXpobyUzd
+ M6RzOP/aI2/zZMYFwBmmSU3ZHQ1BUbydnrdX5lV2Oun62xmpyPi6Cu0pGzwdbfJDp3nUXoU00xq
+ fP0XwYyduZ6MsURfSV0J7e8brDLRBHJA9jaxx/2LZWYvLOrt7wXLwSUCqrfg=
+X-Google-Smtp-Source: ABdhPJzMJVRIMnoeSmaiwuz6w9J5V3wV+zv0P+qTf3dOv4TChZ3oWiqlZnkXktFdtDLCUtiAo4hCmkl4mCuD
+X-Received: from maskray1.svl.corp.google.com
+ ([2620:15c:2ce:200:3b0d:d236:8e9c:7f59])
+ (user=maskray job=sendgmr) by 2002:ad4:4973:: with SMTP id
+ p19mr304574qvy.30.1629140807584; Mon, 16 Aug 2021 12:06:47 -0700 (PDT)
+Date: Mon, 16 Aug 2021 12:06:25 -0700
+Message-Id: <20210816190625.2878309-1-maskray@google.com>
+Mime-Version: 1.0
+Subject: [PATCH] configure: Check -falign-jumps=1 -falign-functions=1 beside
+ -falign-loops=1
+From: Fangrui Song <maskray@google.com>
 To: grub-devel@gnu.org
-Cc: Tomasz Kramkowski <tk@the-tk.com>,
- =?UTF-8?q?Na=C3=AFm=20Favier?= <n+grub@monade.li>
-Subject: [PATCH] fat: Allow out-of-range FAT modification timestamps
-Date: Mon, 16 Aug 2021 15:59:28 +0100
-Message-Id: <20210816145928.10518-1-tk@the-tk.com>
-X-Mailer: git-send-email 2.32.0
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a01:7e00:e000:24e:109:74:205:187;
- envelope-from=tk@the-tk.com; helo=erebus.the-tk.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Cc: Fangrui Song <maskray@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::74a;
+ envelope-from=3R7caYQcKCjAYMeWdMkSaaSXQ.OaYSdgN-PQhQXSZg.adS@flex--maskray.bounces.google.com;
+ helo=mail-qk1-x74a.google.com
+X-Spam_score_int: -95
+X-Spam_score: -9.6
+X-Spam_bar: ---------
+X-Spam_report: (-9.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ USER_IN_DEF_DKIM_WL=-7.5 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -61,58 +74,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Aug 2021 15:00:28 -0000
+X-List-Received-Date: Mon, 16 Aug 2021 19:06:53 -0000
 
-20def1a3c introduced support for file modification times to allow
-comparison of file ages on EFI systems. This patch used
-grub_datetime2unixtime which uses a 32 bit unix timestamp and as a
-result did not allow the full range of times that FAT timestamps do.
+Clang 14.0.0 has implemented -falign-loops=1 but -falign-jumps=1 is
+still unsupported. The check should test all flags which may be added
+into CFLAGS.
 
-In some situations a file with a timestamp of 1970-01-01 gets
-transferred to a FAT partition, the timestamp ends up as 2098-01-01
-because of FAT's use of the 1980-01-01 DOS epoch and lack of negative
-timestamps.
-
-Since 2098 is after 2038, this date cannot fit in a 32 bit timestamp.
-
-Ideally grub should use 64 bit timestamps but I have not investigated
-what kind of work would be required to support this.
-
-This fixes bug #60565.
-
-Reported-by: Naïm Favier <n+grub@monade.li>
-Tested-by: Naïm Favier <n+grub@monade.li>
-Signed-off-by: Tomasz Kramkowski <tk@the-tk.com>
+Signed-off-by: Fangrui Song <maskray@google.com>
 ---
- grub-core/fs/fat.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ configure.ac | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-index dd82e4ee3..34589d7db 100644
---- a/grub-core/fs/fat.c
-+++ b/grub-core/fs/fat.c
-@@ -1020,16 +1020,17 @@ grub_fat_dir (grub_device_t device, const char *path, grub_fs_dir_hook_t hook,
-       info.mtimeset = grub_exfat_timestamp (grub_le_to_cpu32 (ctxt.entry.type_specific.file.m_time),
- 					    ctxt.entry.type_specific.file.m_time_tenth,
- 					    &info.mtime);
-+      if (info.mtimeset == 0)
-+	grub_dprintf("exfat", "invalid modification timestamp for %s\n", path);
- #else
-       if (ctxt.dir.attr & GRUB_FAT_ATTR_VOLUME_ID)
- 	continue;
-       info.mtimeset = grub_fat_timestamp (grub_le_to_cpu16 (ctxt.dir.w_time),
- 					  grub_le_to_cpu16 (ctxt.dir.w_date),
- 					  &info.mtime);
--#endif
-       if (info.mtimeset == 0)
--	grub_error (GRUB_ERR_OUT_OF_RANGE,
--		    "invalid modification timestamp for %s", path);
-+	grub_dprintf("fat", "invalid modification timestamp for %s\n", path);
-+#endif
+diff --git a/configure.ac b/configure.ac
+index bee28dbeb..b2fd0c3e4 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -799,14 +799,14 @@ fi
+ # Force no alignment to save space on i386.
+ if test "x$target_cpu" = xi386; then
+   AC_CACHE_CHECK([whether -falign-loops works], [grub_cv_cc_falign_loop], [
+-    CFLAGS="$TARGET_CFLAGS -falign-loops=1 -Werror"
++    CFLAGS="$TARGET_CFLAGS -falign-jumps=1 -falign-loops=1 -falign-functions=1 -Werror"
+     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+         [grub_cv_cc_falign_loop=yes],
+ 	[grub_cv_cc_falign_loop=no])
+   ])
  
-       if (hook (ctxt.filename, &info, hook_data))
- 	break;
+   AC_CACHE_CHECK([whether -malign-loops works], [grub_cv_cc_malign_loop], [
+-    CFLAGS="$TARGET_CFLAGS -malign-loops=1 -Werror"
++    CFLAGS="$TARGET_CFLAGS -malign-jumps=1 -malign-loops=1 -malign-functions=1 -Werror"
+     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+         [grub_cv_cc_malign_loop=yes],
+ 	[grub_cv_cc_malign_loop=no])
 -- 
-2.32.0
+2.33.0.rc1.237.g0d66db33f3-goog
 
 
