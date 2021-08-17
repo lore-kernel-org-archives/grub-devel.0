@@ -1,67 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mFhwk-00088t-2s
-	for mharc-grub-devel@gnu.org; Mon, 16 Aug 2021 15:06:54 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46266)
+	id 1mG7aS-0006z7-SX
+	for mharc-grub-devel@gnu.org; Tue, 17 Aug 2021 18:29:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56616)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <3R7caYQcKCjAYMeWdMkSaaSXQ.OaYSdgN-PQhQXSZg.adS@flex--maskray.bounces.google.com>)
- id 1mFhwj-00088A-45
- for grub-devel@gnu.org; Mon, 16 Aug 2021 15:06:53 -0400
-Received: from mail-qk1-x74a.google.com ([2607:f8b0:4864:20::74a]:49081)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from
- <3R7caYQcKCjAYMeWdMkSaaSXQ.OaYSdgN-PQhQXSZg.adS@flex--maskray.bounces.google.com>)
- id 1mFhwf-0006d8-Ac
- for grub-devel@gnu.org; Mon, 16 Aug 2021 15:06:52 -0400
-Received: by mail-qk1-x74a.google.com with SMTP id
- p14-20020a05620a22eeb02903b94aaa0909so13848076qki.15
- for <grub-devel@gnu.org>; Mon, 16 Aug 2021 12:06:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
- h=date:message-id:mime-version:subject:from:to:cc;
- bh=l/HJCj8LB4Vo4BKEpudrzdYTDL0gBP6E/dC9hi70TGs=;
- b=UsU4cgYwE6/CVCaETIAijA8S/yHLetRKNSKeoSXOqtjPFx+ByLKC2osUZ7pA0liW/U
- ruVKfTqzBNckrVY3NkVdGAg6qjfKdbPsbrwuM3zXIwHKlUhdXZZpbFXPp7KR3vSUCgSm
- DRpkaYjzHwTw41WoWXpMhti9H4WKZ2a16z3/l5Vf58h5ItrtYBt1TXO5inskW+Lb5yDL
- 6XRdeCG4bpCB8ShxHgqOyQLbPWgNA+Bpxu7qTfHAli9D/o6nPcOvi+HWfAIV+0O6AUJG
- 9j61J1zU50q7xLY3FEakqnhNaP9io92sMMWMXISOe58y++EuPllIzI0Ff6kGNzkSX/Fu
- hb0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:message-id:mime-version:subject:from:to:cc;
- bh=l/HJCj8LB4Vo4BKEpudrzdYTDL0gBP6E/dC9hi70TGs=;
- b=GLmeA5IlygofXYtJLx/da4bKG1CcZTFo2ZBVfGsfH2jBRxrxkzVyTInnc+0PMu5Hsa
- VKpdlcBZCG0+z4ewOc8gGo++6o72vPWoSoEm5ao1hxi5cTKrapQZklmM4l/g24Z91ZLC
- htzwqp8987cYKq3uM9X8IfGa+UB+VQ8QKhNht3dFB4smt62JQ15x0+DxMR5ikjHa5K1A
- TOUA8BTW9OtTafizFv51GSk37VLs6UFFfImbktmYOXPpdtNfQQ10xbxeTqu0J7Zm1P2I
- olKAAEg9QNM5Zw0daMF3TBFfZO0OK1W65DjTJ9tjoxDNOtNS3r33hTSHbpDAZ5gwWSzj
- 8xPg==
-X-Gm-Message-State: AOAM531LTn7GDPCEbgBCblxTZWbyB/6KVacdMIlFutu9QKsZXpobyUzd
- M6RzOP/aI2/zZMYFwBmmSU3ZHQ1BUbydnrdX5lV2Oun62xmpyPi6Cu0pGzwdbfJDp3nUXoU00xq
- fP0XwYyduZ6MsURfSV0J7e8brDLRBHJA9jaxx/2LZWYvLOrt7wXLwSUCqrfg=
-X-Google-Smtp-Source: ABdhPJzMJVRIMnoeSmaiwuz6w9J5V3wV+zv0P+qTf3dOv4TChZ3oWiqlZnkXktFdtDLCUtiAo4hCmkl4mCuD
-X-Received: from maskray1.svl.corp.google.com
- ([2620:15c:2ce:200:3b0d:d236:8e9c:7f59])
- (user=maskray job=sendgmr) by 2002:ad4:4973:: with SMTP id
- p19mr304574qvy.30.1629140807584; Mon, 16 Aug 2021 12:06:47 -0700 (PDT)
-Date: Mon, 16 Aug 2021 12:06:25 -0700
-Message-Id: <20210816190625.2878309-1-maskray@google.com>
-Mime-Version: 1.0
-Subject: [PATCH] configure: Check -falign-jumps=1 -falign-functions=1 beside
- -falign-loops=1
-From: Fangrui Song <maskray@google.com>
-To: grub-devel@gnu.org
-Cc: Fangrui Song <maskray@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::74a;
- envelope-from=3R7caYQcKCjAYMeWdMkSaaSXQ.OaYSdgN-PQhQXSZg.adS@flex--maskray.bounces.google.com;
- helo=mail-qk1-x74a.google.com
-X-Spam_score_int: -95
-X-Spam_score: -9.6
-X-Spam_bar: ---------
-X-Spam_report: (-9.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- USER_IN_DEF_DKIM_WL=-7.5 autolearn=ham autolearn_force=no
+ (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
+ id 1mG7aR-0006xZ-QT
+ for grub-devel@gnu.org; Tue, 17 Aug 2021 18:29:35 -0400
+Received: from cyberdimension.org ([2001:910:1314:ffff::1]:45416
+ helo=gnutoo.cyberdimension.org)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
+ id 1mG7aP-0006s5-VD
+ for grub-devel@gnu.org; Tue, 17 Aug 2021 18:29:35 -0400
+Received: from gnutoo.cyberdimension.org (localhost [127.0.0.1])
+ by cyberdimension.org (OpenSMTPD) with ESMTP id 45d5481e;
+ Tue, 17 Aug 2021 22:20:33 +0000 (UTC)
+Received: from primarylaptop.localdomain (localhost.localdomain [::1])
+ by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id 41b11d67;
+ Tue, 17 Aug 2021 22:20:32 +0000 (UTC)
+Date: Wed, 18 Aug 2021 00:30:26 +0200
+From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+To: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Glenn Washburn <development@efficientek.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: v7 for detached headers and key files
+Message-ID: <20210818003026.50c526af@primarylaptop.localdomain>
+In-Reply-To: <20201210091459.11154-1-GNUtoo@cyberdimension.org>
+References: <20201210091459.11154-1-GNUtoo@cyberdimension.org>
+X-Mailer: Claws Mail 4.0.0 (GTK+ 3.24.30; i686-pc-linux-gnu)
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/uTfFWhrsiP5Jlsy6h4Y10MN";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Received-SPF: pass client-ip=2001:910:1314:ffff::1;
+ envelope-from=GNUtoo@cyberdimension.org; helo=gnutoo.cyberdimension.org
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -74,39 +50,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Aug 2021 19:06:53 -0000
+X-List-Received-Date: Tue, 17 Aug 2021 22:29:36 -0000
 
-Clang 14.0.0 has implemented -falign-loops=1 but -falign-jumps=1 is
-still unsupported. The check should test all flags which may be added
-into CFLAGS.
+--Sig_/uTfFWhrsiP5Jlsy6h4Y10MN
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Fangrui Song <maskray@google.com>
----
- configure.ac | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi,
 
-diff --git a/configure.ac b/configure.ac
-index bee28dbeb..b2fd0c3e4 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -799,14 +799,14 @@ fi
- # Force no alignment to save space on i386.
- if test "x$target_cpu" = xi386; then
-   AC_CACHE_CHECK([whether -falign-loops works], [grub_cv_cc_falign_loop], [
--    CFLAGS="$TARGET_CFLAGS -falign-loops=1 -Werror"
-+    CFLAGS="$TARGET_CFLAGS -falign-jumps=1 -falign-loops=1 -falign-functions=1 -Werror"
-     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-         [grub_cv_cc_falign_loop=yes],
- 	[grub_cv_cc_falign_loop=no])
-   ])
- 
-   AC_CACHE_CHECK([whether -malign-loops works], [grub_cv_cc_malign_loop], [
--    CFLAGS="$TARGET_CFLAGS -malign-loops=1 -Werror"
-+    CFLAGS="$TARGET_CFLAGS -malign-jumps=1 -malign-loops=1 -malign-functions=1 -Werror"
-     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-         [grub_cv_cc_malign_loop=yes],
- 	[grub_cv_cc_malign_loop=no])
--- 
-2.33.0.rc1.237.g0d66db33f3-goog
+Since the last time where I sent this patch serie (December 2020), GRUB
+2.06 is out and many of the security issues have now been fixed, so I
+hope it's a good time to ping again for this patch now.
 
+So far all the concerns found in the previous reviews have been
+addressed, and no new issues were found in the v7, but it still
+needed a more in depth review.
+
+The v7 patch set also still applies on top of master as of today.
+
+Denis.
+
+--Sig_/uTfFWhrsiP5Jlsy6h4Y10MN
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEeC+d2+Nrp/PU3kkGX138wUF34mMFAmEcOIIACgkQX138wUF3
+4mPMlA/+IEttRVOHJKROisnC9nZ3vsGMNY18IfPmy74Mbn3PRFiJV1SOGWls8fOe
+9DpG0dDIQXio0IJ3yrkCm8V0ZPLuokE/UIEmwcgcsqPq9lZGaQ2cyl1gQK5vG4Lj
+WKzwKe0hli3Pno73el9vkHfhFQe+EvZWfIWkv42Pwz87NLqiNaoDCKG9Lky+q1ZU
+Lg3HB6twagawGL0+DDw3A7hwutZZc8Z5qJBWb4ibAUj1JaFZ3F9qXsQED26t790w
+Y8GtJwQ6Qh8jC6KbkIeQeeKBke28nZebllQ+Wh55vz/qd1WvXThtRc0guVq/Z2Lw
+w31v2ajhM3E5iyHLBl9JzZIzA59tO503anPcziXKW4He/DH7aCeTLw+bdrTjj+he
+f78O1XnRk4NELVPL4GCJMpTXycfVld/4oQd7VcNE4S2FQfiwA/WckeuqYATuCr/f
+s+iXt25H9kQqV1eBGtPStpgUpcd0PDzF61UmP91J4AFirO8OLYxzEVuxX+LUF06c
+UCsMFhY/YeipfUtV5dCwF7+jSoIPgoqu6OzsEC41h8dEkzEUvXy8r8D+EasL+ETn
+WmKuSK9OuCwEYtobEZ2DWGcMcMyWj629k5nVillNr6a6zIyDFN7JjBHIBY2GnMcQ
+eWRRO9WNxKd/gXZZPhQdjoYI0qcxZUzLdXqBoVvqXASKBmC5B9c=
+=11ZY
+-----END PGP SIGNATURE-----
+
+--Sig_/uTfFWhrsiP5Jlsy6h4Y10MN--
 
