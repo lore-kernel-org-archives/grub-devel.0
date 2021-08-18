@@ -1,61 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mGFrI-0001QV-R5
-	for mharc-grub-devel@gnu.org; Wed, 18 Aug 2021 03:19:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56630)
+	id 1mGG9R-0001SC-UD
+	for mharc-grub-devel@gnu.org; Wed, 18 Aug 2021 03:38:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60718)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mGFrG-0001Q4-CC
- for grub-devel@gnu.org; Wed, 18 Aug 2021 03:19:30 -0400
-Received: from smtp-out1.suse.de ([195.135.220.28]:44510)
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mGG9Q-0001RR-RS
+ for grub-devel@gnu.org; Wed, 18 Aug 2021 03:38:16 -0400
+Received: from smtp-out1.suse.de ([195.135.220.28]:47064)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mGFrD-0000Oc-Jw
- for grub-devel@gnu.org; Wed, 18 Aug 2021 03:19:29 -0400
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mGG9O-0008He-G6
+ for grub-devel@gnu.org; Wed, 18 Aug 2021 03:38:16 -0400
 Received: from imap1.suse-dmz.suse.de (imap1.suse-dmz.suse.de [192.168.254.73])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
  (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id 72D7022041;
- Wed, 18 Aug 2021 07:19:25 +0000 (UTC)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id D60C322039;
+ Wed, 18 Aug 2021 07:38:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1629271165;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
+ t=1629272292;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:cc:
+ mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=1ocLoq6nPbXAQJku0xyJ2nORXlMNDrkYru1s0SjvMao=;
- b=fsPqBpeiqCEnAId5D5d2+XNE7XtnUiuD0VppjJEnRjGHrsr+0xEgtc10c8zgEYxGJMOndI
- UtMNWfh0OqTCLzIfPB5momSv5a5S08o4A3EFrrRjh3IxitNPKrb+3GYiFUZfK8S7THeSac
- 0JrNhfYNADKy/Nb6j1AtTsI7881ZPGc=
+ bh=aD7FW9izhlR650bq8qPoOvi4h4R+6Huf4Dbys1vaSw0=;
+ b=Esiyl7zGrkLGyxbF/FA+1W3XmekuolfNziPSEITz2fsg9qEdJkIS0Dg6LFzCxQ3idi8Bwn
+ VSfS4TMYid82qOV/iXXBnq1Qs0D0BIDz2KgL7Uk7FQG7EqNB5WSkyuyKL7gS4sIJ6+kyVs
+ s8FGkT6oaGYL12ssVixWFWVrZZ2Pl2M=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1629271165;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
+ s=susede2_ed25519; t=1629272292;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:cc:
+ mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=1ocLoq6nPbXAQJku0xyJ2nORXlMNDrkYru1s0SjvMao=;
- b=uuV18IY3bgEJvxvbT6TPp4ONlOQOFnJSqYjWe4nh3G21RZkfYnRsQsn7wM/+WfC8RbLYpO
- 9jnkuQzGzsD0mkDQ==
+ bh=aD7FW9izhlR650bq8qPoOvi4h4R+6Huf4Dbys1vaSw0=;
+ b=135WGZe7z7O65MBnLtn3t2yF6E4sAu8WhatQbyWT8fgKuzcPltWjNnW2T+SZItsjNTgUgl
+ AO2g1pJJTChQUkDg==
 Received: from imap1.suse-dmz.suse.de (imap1.suse-dmz.suse.de [192.168.254.73])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
  (No client certificate requested)
- by imap1.suse-dmz.suse.de (Postfix) with ESMTPS id 47784134B1;
- Wed, 18 Aug 2021 07:19:25 +0000 (UTC)
+ by imap1.suse-dmz.suse.de (Postfix) with ESMTPS id AC81713357;
+ Wed, 18 Aug 2021 07:38:12 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([192.168.254.65])
- by imap1.suse-dmz.suse.de with ESMTPSA id DE09D320HGG0ewAAGKfGzw
- (envelope-from <pvorel@suse.cz>); Wed, 18 Aug 2021 07:19:25 +0000
-Date: Wed, 18 Aug 2021 09:19:23 +0200
+ by imap1.suse-dmz.suse.de with ESMTPSA id dPXwJ+S4HGEwAQAAGKfGzw
+ (envelope-from <pvorel@suse.cz>); Wed, 18 Aug 2021 07:38:12 +0000
+Date: Wed, 18 Aug 2021 09:38:11 +0200
 From: Petr Vorel <pvorel@suse.cz>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org
+To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
 Subject: Re: [PATCH 2/2] autogen.sh: Detect python
-Message-ID: <YRy0e3V21J+x/WSN@pevik>
+Message-ID: <YRy44yiQ9exXhRfy@pevik>
 Reply-To: Petr Vorel <pvorel@suse.cz>
 References: <20210806064508.4489-1-pvorel@suse.cz>
  <20210806064508.4489-2-pvorel@suse.cz>
  <20210809115229.toe34etovoul62ss@tomti.i.net-space.pl>
- <20210809163605.bwmvx3cfn5zaiv4p@tomti.i.net-space.pl>
+ <YRyxxZtY3zM+dMe3@pevik>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20210809163605.bwmvx3cfn5zaiv4p@tomti.i.net-space.pl>
+In-Reply-To: <YRyxxZtY3zM+dMe3@pevik>
 Received-SPF: pass client-ip=195.135.220.28; envelope-from=pvorel@suse.cz;
  helo=smtp-out1.suse.de
 X-Spam_score_int: -43
@@ -77,36 +76,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Aug 2021 07:19:30 -0000
+X-List-Received-Date: Wed, 18 Aug 2021 07:38:17 -0000
 
-> On Mon, Aug 09, 2021 at 01:52:29PM +0200, Daniel Kiper wrote:
+> Hi Daniel,
+
+> sorry for longer time to reply (vacation).
+
 > > On Fri, Aug 06, 2021 at 08:45:08AM +0200, Petr Vorel wrote:
 > > > It help to avoid error on distros which has only python3 binary:
 > > > ./autogen.sh: line 20: python: command not found
 
 > > > Using bash builtin 'command -v' to avoid requiring which as extra
 > > > dependency (usable on containers).
-
-> > It looks the bash dependency is not specified in the INSTALL file in
-> > "The Requirements" section. May I ask you to add it?
-
-> ...and python requirement is missing from the list too. Additionally,
-> please update autogen.sh python usage in the INSTALL file.
-There is Python 2.6 or later, not sure if it still works on 2.6 (which is EOL)
-or it requires now 2.7).
-
-Also "If you use a development snapshot or want to hack on GRUB you may
-need the following." is obsolete (from 2009), I'll move python, autoconf and
-automake to the list on the top.
-
-> Last but not least, patch tool requirement is missing from INSTALL file too.
-> Of course this requires update to patch #1 in this series.
-I first thought "Other standard GNU/Unix tools" would cover it, but it does not
-harm to mention it (for those who compile on containers which have minimal
-dependencies).
+> command -v is supported in other common shells (busybox sh and dash),
+> I'll add it to the commit message.
+> IMHO it's non-POSIX extension, but because it's support we use it in LTP shell
+> API, where we expect very minimal shell tools (i.e. no bash, no core utils).
+Actually "command -v" [1] and "type" [2] are POSIX.
 
 Kind regards,
 Petr
 
-> Daniel
+[1] https://pubs.opengroup.org/onlinepubs/9699919799/utilities/command.html
+[2] https://pubs.opengroup.org/onlinepubs/9699919799/utilities/type.html
 
