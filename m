@@ -1,67 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mIPlr-00019J-UU
-	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2021 02:18:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47380)
+	id 1mIPlu-0001GW-Fr
+	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2021 02:18:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47396)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <3RY8kYQcKCgYsgyqxg4muumrk.iusmx0h-jk1krmt0.uxm@flex--maskray.bounces.google.com>)
- id 1mIPlp-00015s-5L
- for grub-devel@gnu.org; Tue, 24 Aug 2021 02:18:49 -0400
-Received: from mail-qv1-xf49.google.com ([2607:f8b0:4864:20::f49]:42625)
+ <3SI8kYQcKCgkvj1t0j7pxxpun.lxvp03k-mn4nupw3.x0p@flex--maskray.bounces.google.com>)
+ id 1mIPlr-00018K-8B
+ for grub-devel@gnu.org; Tue, 24 Aug 2021 02:18:51 -0400
+Received: from mail-qk1-x74a.google.com ([2607:f8b0:4864:20::74a]:47800)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from
- <3RY8kYQcKCgYsgyqxg4muumrk.iusmx0h-jk1krmt0.uxm@flex--maskray.bounces.google.com>)
- id 1mIPln-00037y-C5
- for grub-devel@gnu.org; Tue, 24 Aug 2021 02:18:48 -0400
-Received: by mail-qv1-xf49.google.com with SMTP id
- h14-20020a0cffce000000b00372ea3f12a5so451144qvv.9
- for <grub-devel@gnu.org>; Mon, 23 Aug 2021 23:18:45 -0700 (PDT)
+ <3SI8kYQcKCgkvj1t0j7pxxpun.lxvp03k-mn4nupw3.x0p@flex--maskray.bounces.google.com>)
+ id 1mIPlp-0003AT-OC
+ for grub-devel@gnu.org; Tue, 24 Aug 2021 02:18:51 -0400
+Received: by mail-qk1-x74a.google.com with SMTP id
+ b4-20020a3799040000b02903b899a4309cso13544784qke.14
+ for <grub-devel@gnu.org>; Mon, 23 Aug 2021 23:18:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
  h=date:in-reply-to:message-id:mime-version:references:subject:from:to
- :cc:content-transfer-encoding;
- bh=9P8FqE9iRC6ym5E7LQGZSA3EM3ZUxCiYgo7GzB6bTtI=;
- b=DbbyExliRq0lMQ/jNmjTqx4846FM1Cs/eO6TqIn0e2IA1k3pu9DilKGAvqieAB454l
- 8mXh+6pWQmAdYbhXHWiZlY8n0nsNK8yZOIbT2xJNB2kr0rvrSM8QeGht4mJIpSIPUgIj
- lJNzRXr+tdHzxXJFxpw7Gzs9Ya7QCTSSfLvh7LhwM2xC7pyYkiHZ5ifxB4Y0b6hBcNJX
- 0BqnrCFe9cwsd+1oQ/91jEPBSo9bOM4uZ+V4bnGWmbBv5gfjYvZXlproZ/SkotqFWaJp
- oi/n8i3t2RfNVgksE2G2kWiVzujf5Afo1FezzyZOtdnK/H7U1elvClH5UPRG0oFArfwa
- FfJw==
+ :cc; bh=cCIc7Ipg8DSNSDOU0SnbbjeofQwK0F+lE4sGgz4X84o=;
+ b=Y0veGrU0fpP0yWniqNjqqhDYsC0b+VHIDHqvOkNEeikptmtZtPUqCR1uQz+GgvBDo9
+ HyIsTSQ8VDmYdhgb2IWkmtCfd5B8WxTWVNoAuy85R8Bop6xYT4/ZYzvr7GJl+HdafCt/
+ NQ0q1x8qcNU2aVogUijzgnA5Jbi9239qKeTEWHH4J4J3WOPcM1BNEQDWo5EUL47eaVCo
+ 1G3KNsmY2OTM6gdFXRnOkGE9rrMc32BjY0X5fWQBWba6Oiyn7gRXPiOey10e3RoTwL2o
+ jjE5li0Lig4oTlmo/tc7Xoigpj7U7qWZuvWQhfKJ264e7tj4BZVBrIh3zKz94yoDkM3+
+ Wyfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:in-reply-to:message-id:mime-version
- :references:subject:from:to:cc:content-transfer-encoding;
- bh=9P8FqE9iRC6ym5E7LQGZSA3EM3ZUxCiYgo7GzB6bTtI=;
- b=MxTKz+5Ilp/TNEjfGCfQBH21TxB/C6rYr3h5j1/aVU2L1xoiqCUwfIOx4tCpv75hs+
- 4ch7G1iucmoD7AFIR/xRMi5vifleOovsR+a/+KVWb8QJzKbDcl/DbxmrGDRl8wzUmMq5
- 5k6M6yDI66GOWw3/bU0DsS2CJ+YwSTWH3YQoC1PpmVkHKr1b70OJrGquH63Ju5ycNtsO
- v04fGoJXEHy8eO/Kdw21f9zagPNEUhqqnfOMdYPOM1dsZv7joOSxrSLivGZREpGCVagu
- lYYKN7vLpFKUEM3GaCOg4b8kmYmPKtjzbg8MttdHL8mqTl1p4U5KebZILkBgBU6VThfa
- 2sJg==
-X-Gm-Message-State: AOAM530j8i0jpkWZGYga4BiwNOJrBoflNPCW6T/9KhbPAH/vcAPlyKHI
- vWLBMHH31qtEJoRMueV3aYThBygnWl8+RKQyg3dIeYjGgSoWaWEVXbrIRZ4gkbfb1ZUGzlY4Lus
- gglXNrWzcyzdFhSlQNE1H8uCP15w7HA9gf9gnMZ/5/lPc44KzdkaiGsk8FsA=
-X-Google-Smtp-Source: ABdhPJw5t+MuCWDTMznA/+7pVAuhQOK6C4zcrd2IWE6gRsUDMcKvJgVkH1OHF56Gj8n/1mI294feXD6GnJI0
+ :references:subject:from:to:cc;
+ bh=cCIc7Ipg8DSNSDOU0SnbbjeofQwK0F+lE4sGgz4X84o=;
+ b=R+xVXf9pZ0xiYCJCmp6KUe/isvkW+atoDTEnaQuNBEsDYTCAcqwBtI/Er3/VTnvs4u
+ uvj2GkxJY9QgSziD0W4puHeEJ1s5WIvvmwEzn5sp6XlBUEdPmhIWrnwLrCGWb1Ku1pWV
+ PDZPLQa64jPPghoqAHVEC3k5Snwl5beazCyPA61eka+Kvdkwo9TUaAZUuQteWCQzwVus
+ h8tG80b5PB5GoyoPglpFTOQXxd/NJHxp/fB36/PmDc6tRVtAeTKEIYS76nb81FDOBK+q
+ JLctL6kqanRxS70lXugqT6TtqrA8PPVawZpdWiu7WsA8E58rltbGblErtKI+gwKuO4sQ
+ AnWw==
+X-Gm-Message-State: AOAM533qoQ6BX2XFWrX9g+bbBoxiS0inlfX9UK9sIKfl4BTeTxb1BJoc
+ PNi2VOp+d8AykUThY46S5FrkzS+NQOOmXvIhBpZlpx3KLj0Q0RKTqzNGivZpbwvMgi6qwB69o8i
+ HQ7Sk8dyUtI/oMUNXHn9R4Gep0fckGtgfAHUuJYSRVN5pnUpYfZHprXaJbWM=
+X-Google-Smtp-Source: ABdhPJytK1B53ILV2e/QvMybiwB0LJ2eKG2alHlvBkXIErfVUqtA25TxN2kSqmNa7I7MTmC5bmL5MOYzYxx1
 X-Received: from maskray1.svl.corp.google.com
  ([2620:15c:2ce:200:196f:5297:b0e8:1313])
- (user=maskray job=sendgmr) by 2002:a05:6214:dac:: with SMTP id
- h12mr36957265qvh.36.1629785925336; Mon, 23 Aug 2021 23:18:45 -0700 (PDT)
-Date: Mon, 23 Aug 2021 23:18:37 -0700
+ (user=maskray job=sendgmr) by 2002:a05:6214:20e6:: with SMTP id
+ 6mr37065947qvk.20.1629785928229; Mon, 23 Aug 2021 23:18:48 -0700 (PDT)
+Date: Mon, 23 Aug 2021 23:18:38 -0700
 In-Reply-To: <20210824061838.3569412-1-maskray@google.com>
-Message-Id: <20210824061838.3569412-2-maskray@google.com>
+Message-Id: <20210824061838.3569412-3-maskray@google.com>
 Mime-Version: 1.0
 References: <20210824061838.3569412-1-maskray@google.com>
-Subject: [PATCH 1/2] configure: Remove obsoleted -malign-{jumps, loops,
- functions}
+Subject: [PATCH 2/2] configure: Check -falign-jumps=1 -falign-functions=1
+ beside -falign-loops=1
 From: Fangrui Song <maskray@google.com>
 To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>, 
  Alex Burmashev <alexander.burmashev@oracle.com>, 
  "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 Cc: Fangrui Song <maskray@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f49;
- envelope-from=3RY8kYQcKCgYsgyqxg4muumrk.iusmx0h-jk1krmt0.uxm@flex--maskray.bounces.google.com;
- helo=mail-qv1-xf49.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::74a;
+ envelope-from=3SI8kYQcKCgkvj1t0j7pxxpun.lxvp03k-mn4nupw3.x0p@flex--maskray.bounces.google.com;
+ helo=mail-qk1-x74a.google.com
 X-Spam_score_int: -95
 X-Spam_score: -9.6
 X-Spam_bar: ---------
@@ -81,46 +79,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Aug 2021 06:18:49 -0000
+X-List-Received-Date: Tue, 24 Aug 2021 06:18:51 -0000
 
-GCC warns `cc1: warning: =E2=80=98-malign-loops=E2=80=99 is obsolete, use =
-=E2=80=98-falign-loops=E2=80=99`.
-Clang silently ignores -malign-{jumps,loops,functions}.
+Clang does not support -falign-jumps and only recently gained support
+for -falign-loops. Test all the alignment options to avoid passing
+unrecognized options to Clang:
 
-The preferred -falign-* forms have been supported since GCC 3.2, so just
-remove -malign-{jumps,loops,functions}.
+    clang-14: error: optimization flag '-falign-jumps=1' is not supported [-Werror,-Wignored-optimization-argument]
+
+When compiled with older Clang, the alignment options are not added, so
+just avoid the complexity for each option.
 
 Signed-off-by: Fangrui Song <maskray@google.com>
 ---
- configure.ac | 9 ---------
- 1 file changed, 9 deletions(-)
+ configure.ac | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/configure.ac b/configure.ac
-index bee28dbeb..9a12151bd 100644
+index 9a12151bd..8625e6776 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -805,17 +805,8 @@ if test "x$target_cpu" =3D xi386; then
- 	[grub_cv_cc_falign_loop=3Dno])
-   ])
-=20
--  AC_CACHE_CHECK([whether -malign-loops works], [grub_cv_cc_malign_loop], =
-[
--    CFLAGS=3D"$TARGET_CFLAGS -malign-loops=3D1 -Werror"
--    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
--        [grub_cv_cc_malign_loop=3Dyes],
--	[grub_cv_cc_malign_loop=3Dno])
--  ])
--
-   if test "x$grub_cv_cc_falign_loop" =3D xyes; then
-     TARGET_CFLAGS=3D"$TARGET_CFLAGS -falign-jumps=3D1 -falign-loops=3D1 -f=
-align-functions=3D1"
--  elif test "x$grub_cv_cc_malign_loop" =3D xyes; then
--    TARGET_CFLAGS=3D"$TARGET_CFLAGS -malign-jumps=3D1 -malign-loops=3D1 -m=
-align-functions=3D1"
-   fi
- fi
-=20
---=20
+@@ -798,8 +798,9 @@ fi
+ 
+ # Force no alignment to save space on i386.
+ if test "x$target_cpu" = xi386; then
+-  AC_CACHE_CHECK([whether -falign-loops works], [grub_cv_cc_falign_loop], [
+-    CFLAGS="$TARGET_CFLAGS -falign-loops=1 -Werror"
++  AC_CACHE_CHECK([whether -falign-jumps=1 -falign-loops=1 -falign-functions=1 works],
++    [grub_cv_cc_falign_loop], [
++    CFLAGS="$TARGET_CFLAGS -falign-jumps=1 -falign-loops=1 -falign-functions=1 -Werror"
+     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+         [grub_cv_cc_falign_loop=yes],
+ 	[grub_cv_cc_falign_loop=no])
+-- 
 2.33.0.rc2.250.ged5fa647cd-goog
 
 
