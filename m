@@ -1,57 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mIWYC-0008CS-T5
-	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2021 09:33:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40790)
+	id 1mIWYF-0008OQ-MK
+	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2021 09:33:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40814)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mIWYA-00085l-VV
- for grub-devel@gnu.org; Tue, 24 Aug 2021 09:33:10 -0400
-Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f]:37573)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mIWYE-0008IY-Ba
+ for grub-devel@gnu.org; Tue, 24 Aug 2021 09:33:14 -0400
+Received: from mail-pg1-x535.google.com ([2607:f8b0:4864:20::535]:40728)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mIWY6-0003G2-LP
- for grub-devel@gnu.org; Tue, 24 Aug 2021 09:33:10 -0400
-Received: by mail-pg1-x52f.google.com with SMTP id 17so19780375pgp.4
- for <grub-devel@gnu.org>; Tue, 24 Aug 2021 06:33:06 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mIWYA-0003IR-4a
+ for grub-devel@gnu.org; Tue, 24 Aug 2021 09:33:14 -0400
+Received: by mail-pg1-x535.google.com with SMTP id y23so19774241pgi.7
+ for <grub-devel@gnu.org>; Tue, 24 Aug 2021 06:33:09 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=Z/gzQvt0ZtdVdo1JkN823h4ctN0c7lr+DvP4GxyTw9U=;
- b=FU04GwL3hAZF+6b1iQrOceF80F0JWUArM01zuaqbOswfH6F6tlHmt9EcDP2Vp7uMny
- F3z4qZHFLJ0xyAARYo21AMMuB4CchmaFxDQpD6H+VSYrP7E1SYEH6GV9w3pmQt75CI6d
- 2km4G78wpaOdG3R7Aft5us7BzbRAA7NXYcttQ=
+ bh=Oq3G9UWtwl8Kv8XqPXNBIb1Iaf8+Lb86D6hF0DJFEaA=;
+ b=kO1Pxjj7jPmJM7wjd4rHRD2GkFNJBxDOgB1mJucmEbXy0iFpRsAs7lVmAdkb4VQg2w
+ biQkt5QoG1qkTfzKbLIa0dxoBx4lnhtLZ2gIqVDGjDhf+eaM8VEb640Xe7z33DnF9xp5
+ rGZ/ae121vcN/6Xh9S/+MB35laVPS89g/uQDw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=Z/gzQvt0ZtdVdo1JkN823h4ctN0c7lr+DvP4GxyTw9U=;
- b=fhFzvPd3x2L5DQEMu1wtJgLdqIlgORdEjowK/5/GGnlDu2Zms2CTv4ggna+f5qbYdS
- P7I3gDEEdX6a0l7KrymHGkfyYgOVelMYm3XchOPocvhlacuwxC6LAOPAFtLenZvWgsau
- 00ptfMo/lvmUiM0sJfnYlLc9+7hYOGTQ9hnS+VYm+gafqQTKUzN3b25uL29WrGp7DNbX
- /WJOhxtTNyy7LNjPp8OuIvTVf6HOBMttf3Qd4tAE07Z50C1tmanQKfgWVQRMiInumtxJ
- veEu5+/iDlkd9odvt9zfDZr5tJvsTxpuoWmoT5hBsQkwmLgJu99unFi2lws/8XvY/w7F
- 1GIw==
-X-Gm-Message-State: AOAM530JE6Q1+AXr/3SsoIn1nmyBz55R0hqZinBKVtxJi+kkVtqquekh
- 3ua8p5RrR52qQ6LtaDHAzk1+BUczKBkWZA==
-X-Google-Smtp-Source: ABdhPJwkEVpC2xhLhTYZG0R9oUsQSjoTcZqdQXe0yBdM7zp5fQWJY1NkageJmESyQ6yJKB6PNFjvew==
-X-Received: by 2002:aa7:8754:0:b0:3e2:1de:4f92 with SMTP id
- g20-20020aa78754000000b003e201de4f92mr39407652pfo.16.1629811985210; 
- Tue, 24 Aug 2021 06:33:05 -0700 (PDT)
+ bh=Oq3G9UWtwl8Kv8XqPXNBIb1Iaf8+Lb86D6hF0DJFEaA=;
+ b=dFIrWPZRaf+d1VOhp8BPQ9mzozjtZ3n6BlFRBbWSjqBuPv93dfF0U6KYNIAjq5gviN
+ PIXoS4Lfs/1yEXP+H+4MdTvFOBowtYVgMlDaZl8cyBoXJKXRCEnG/78nSQOs7lYHVVmU
+ PDibXWAZb7cyb+vIUNPjVyCWkKCG7pSRUEsybJj/qsBX05QW2h0DBssKbvVYkTcwiXaC
+ uRSFr4zTkgnyWsQOkCLFlQGx6OVLTQSRv1X91nggmwFe6uyBLxZ/2CXoohP/klgxp9C9
+ 3VYoSa5pD6gYoriKJLwNkFrwK6DWn+Xy6y9s+sif8S4t3SPH4qxzsBDHkfbrqGgc7/nh
+ 0vCQ==
+X-Gm-Message-State: AOAM531vzafB8x6pYNogKYXH5ZazsCDWmHx1xQgU1C1IjRkH/s1um/nH
+ tYFgi6KZidpK9Rg9vE1Iuuv0+LIE7nKvWA==
+X-Google-Smtp-Source: ABdhPJxqzyHU+6s5rL94GekvILKhox2Ru42HgkyyiDVlMST0WuFbtDS57DlrMXODyUHNrtTgRK12Dw==
+X-Received: by 2002:a65:41c6:: with SMTP id b6mr37105608pgq.206.1629811988608; 
+ Tue, 24 Aug 2021 06:33:08 -0700 (PDT)
 Received: from localhost ([2001:4479:e200:df00:90ee:2749:b9b1:fb92])
- by smtp.gmail.com with ESMTPSA id n21sm1055742pfo.61.2021.08.24.06.33.04
+ by smtp.gmail.com with ESMTPSA id w9sm2725616pjc.14.2021.08.24.06.33.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 24 Aug 2021 06:33:04 -0700 (PDT)
+ Tue, 24 Aug 2021 06:33:08 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: Daniel Axtens <dja@axtens.net>
-Subject: [RFC PATCH 5/7] powerpc: Support Rust
-Date: Tue, 24 Aug 2021 23:32:41 +1000
-Message-Id: <20210824133243.3296813-6-dja@axtens.net>
+Subject: [RFC PATCH 6/7] x86_64-efi: Support Rust
+Date: Tue, 24 Aug 2021 23:32:42 +1000
+Message-Id: <20210824133243.3296813-7-dja@axtens.net>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20210824133243.3296813-1-dja@axtens.net>
 References: <20210824133243.3296813-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
- envelope-from=dja@axtens.net; helo=mail-pg1-x52f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::535;
+ envelope-from=dja@axtens.net; helo=mail-pg1-x535.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -71,56 +70,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Aug 2021 13:33:11 -0000
+X-List-Received-Date: Tue, 24 Aug 2021 13:33:14 -0000
 
-This is all required to get Rust working with powerpc.
-
-Again based mostly on the rustc target.json emitter with a few tweaks
-for grub.
-
-To get the rust toolchain:
-
-rustup target add powerpc-unknown-linux-gnu --toolchain nightly
+Only tested in qemu, not on real hardware.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- .../lib/rust/targets/powerpc-ieee1275.json    | 28 +++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 grub-core/lib/rust/targets/powerpc-ieee1275.json
+ grub-core/lib/rust/targets/x86_64-efi.json | 27 ++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 grub-core/lib/rust/targets/x86_64-efi.json
 
-diff --git a/grub-core/lib/rust/targets/powerpc-ieee1275.json b/grub-core/lib/rust/targets/powerpc-ieee1275.json
+diff --git a/grub-core/lib/rust/targets/x86_64-efi.json b/grub-core/lib/rust/targets/x86_64-efi.json
 new file mode 100644
-index 000000000000..9ed363373527
+index 000000000000..00f1a2b6badf
 --- /dev/null
-+++ b/grub-core/lib/rust/targets/powerpc-ieee1275.json
-@@ -0,0 +1,28 @@
++++ b/grub-core/lib/rust/targets/x86_64-efi.json
+@@ -0,0 +1,27 @@
 +{
-+  "arch": "powerpc",
-+  "data-layout": "E-m:e-p:32:32-i64:64-n32",
-+  "dynamic-linking": true,
++  "arch": "x86_64",
++  "cpu": "x86-64",
 +  "env": "gnu",
-+  "llvm-target": "powerpc-unknown-linux-gnu",
-+  "max-atomic-width": 32,
++  "data-layout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128",
++  "dynamic-linking": true,
++  "llvm-target": "x86_64-unknown-linux-gnu",
++  "max-atomic-width": 64,
 +  "os": "none",
 +  "position-independent-executables": true,
 +  "pre-link-args": {
 +    "gcc": [
-+      "-m32"
++      "-m64"
 +    ]
 +  },
-+  "target-endian": "big",
-+  "target-family": [
-+    "unix"
-+  ],
-+  "target-mcount": "_mcount",
-+  "target-pointer-width": "32",
-+  "features": "-altivec,-vsx,-hard-float",
++  "target-pointer-width": "64",
++  "features": "-mmx,-sse,+soft-float",
 +  "relocation-model": "static",
 +  "code-model": "large",
 +  "disable-redzone": true,
 +  "panic-strategy": "abort",
 +  "singlethread": true,
-+  "no-builtins": true
++  "no-builtins": true,
++  "stack-probes": {
++    "kind": "none"
++  }
 +}
 -- 
 2.30.2
