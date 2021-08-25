@@ -1,63 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mIumM-0003hr-2Q
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 11:25:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52546)
+	id 1mIvrb-0005Ol-MV
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 12:34:55 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40902)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mIumK-0003he-0I
- for grub-devel@gnu.org; Wed, 25 Aug 2021 11:25:24 -0400
-Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b]:43734)
+ (Exim 4.90_1) (envelope-from <maskray@google.com>)
+ id 1mIvrZ-0005OZ-U7
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 12:34:54 -0400
+Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f]:35340)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mIumF-0004NM-Ne
- for grub-devel@gnu.org; Wed, 25 Aug 2021 11:25:23 -0400
-Received: by mail-pl1-x62b.google.com with SMTP id n12so3106029plk.10
- for <grub-devel@gnu.org>; Wed, 25 Aug 2021 08:25:18 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:subject:in-reply-to:references:date:message-id:mime-version;
- bh=fZKvnCthGGsCkalhherZtSuco++H/08VrFUX9puCp7Y=;
- b=E6m4RS1NTOGnBzpx7hOdvwLq0cPtH+YOUtjG7rk0zqBOewQ+6UFxrlWVXNLskAoEPD
- RckNWWmD2hLn/b9ZcXWuEQdP9fc24GrttiEYCAiXgpi/FOGCeh1x7N8jSf7o7fvkcTO9
- 6j0hqWsoVUW1fWETZQ61Z/Igq2gnvBcqUMCfc=
+ (Exim 4.90_1) (envelope-from <maskray@google.com>)
+ id 1mIvrU-0000sl-S8
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 12:34:53 -0400
+Received: by mail-pg1-x52f.google.com with SMTP id e7so284481pgk.2
+ for <grub-devel@gnu.org>; Wed, 25 Aug 2021 09:34:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
+ h=date:from:to:cc:subject:message-id:references:mime-version
+ :content-disposition:in-reply-to;
+ bh=+nWbVnq6PcuQnMe9wqzeLiNQkhM1zQLO2G8NStmWU8I=;
+ b=MHXk0NXF++y0ApTJbzICHjrJXs8LBJGgwwTECcW/YDd1hSKaEf/s040GC9OyplAEYH
+ rrPDyiBfkhTIv7Kws0WJWQpZeZqXHHZiq8d7+Va/MBY3fiX8O2ufd79GMweskqti+qrL
+ +o3r5RbfBjdWsbdihCsEbf9q9JX1V/2W3B7ttvcv7EamosWm8anKofNKtzkVKQ9LkggE
+ YqbDbpGJ3LGTMtn4zTMkUXertqhI4XRo1h3fDExUndO2F0ZPqsoxcCWtUYN4Zn7okLyR
+ ynuJyCCdYgZhD/q/MSzqW123p1CrCrTUJy6lvYPnwbqogHfryLPxYoqgztr5REIL9L/I
+ vK5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=fZKvnCthGGsCkalhherZtSuco++H/08VrFUX9puCp7Y=;
- b=fZcx567A3XAXTikECs29YSF3VoJYj3dF1HWFojBid7hXFQS3XNOlp1EAsdl/SOgYlE
- xRBLDMDdirzfHImaZj1sucLRhnD7cuBJouOfaIrGRvElVg1e6FARaXquIZIj89DIR0Bi
- xEeQKTy6xO5zY++NbePoGjG3QSOrZrQfhqo+u66nwAfL441YOJ3S/2omO60YNfbY2Kf0
- j7MdUyIK4OxAWifLnI15s6T2xmxzeJLH2MUuXMvF74PSV9w/BPpIwV+KOlN1pn2Sxdby
- IgY5WH990AHfb2OyGaQmlofnWV/LVc/z+SdGmRYnKr1AesXNu8exVDZq8CBtrQlmRcuh
- QbIQ==
-X-Gm-Message-State: AOAM530KXQCnyKFDJcRdOXQMA0GFb7idWapej86Mbgb/hP1er4/uqdVQ
- 948Jg9eonLQEPxjUwEwKQXDBAA==
-X-Google-Smtp-Source: ABdhPJxptewObsiDzGlk/A9P3nagzlXv2GBz2TTrnwB4ujMjaEE0s1D2l2aTPq2FUoQ46/FuLIzHlQ==
-X-Received: by 2002:a17:903:10d:b0:136:df1:74ed with SMTP id
- y13-20020a170903010d00b001360df174edmr8856699plc.11.1629905117705; 
- Wed, 25 Aug 2021 08:25:17 -0700 (PDT)
-Received: from localhost ([2001:4479:e200:df00:f194:dcad:4a94:3d9])
- by smtp.gmail.com with ESMTPSA id o6sm50592pjk.4.2021.08.25.08.25.16
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to;
+ bh=+nWbVnq6PcuQnMe9wqzeLiNQkhM1zQLO2G8NStmWU8I=;
+ b=r5OooYwi5hV+2g8t7KSDtrNoJKelk+Qo7oD+x33nxXjzYrBhkOWgv2tO5TVcKMVHw1
+ vxZs6XMMCgi2iQrNb12PjjAqlxQxnLwuxxUPZE6+U36/nWMXiyo5AzkgT8pIuinlQkOc
+ vnoq8hrvfJ8XEGtf0DH4/Xxpu1bTuu/gYl72GzS02QlAwGRUcJLEaXdq66TnXhHN5M8g
+ zlOLBgpqwxWzeL+UYzUxlOWBZee5g2Cutl93mfWGUpeYabc+rFsPsNRfEZ3klpOOLLx2
+ oAiW0LcdmMQX6XQXny5kt407PmngkEpjrrUEfaJaOKsymknXSI8qaQ/2fbslm9mWbOm5
+ slUA==
+X-Gm-Message-State: AOAM531viiKKG6MjYSt6ks8YtvHOl0VFcNBtLZ1i8rW4HvVR8Mccsf4D
+ HBV4B8wFPJPh6acRdI1jxjmNjg==
+X-Google-Smtp-Source: ABdhPJxqpvEtI704YzYshtzB9HV8EtxUpAmmx2h6LHSRNMEt5TVddXn3uH/DqEdj7mpRLHYR53HVHQ==
+X-Received: by 2002:a63:5024:: with SMTP id e36mr42907774pgb.66.1629909286355; 
+ Wed, 25 Aug 2021 09:34:46 -0700 (PDT)
+Received: from google.com ([2620:15c:2ce:200:2cb4:c19d:325d:c05c])
+ by smtp.gmail.com with ESMTPSA id x189sm343776pfx.99.2021.08.25.09.34.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 25 Aug 2021 08:25:16 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: Heinrich Schuchardt <xypron.glpk@gmx.de>, The development of GNU GRUB
- <grub-devel@gnu.org>
-Subject: Re: [RFC PATCH 0/7] Support writing grub modules in Rust
-In-Reply-To: <6a29dff2-0361-b252-2da8-0d2e5d3ced8f@gmx.de>
-References: <20210824133243.3296813-1-dja@axtens.net>
- <6a29dff2-0361-b252-2da8-0d2e5d3ced8f@gmx.de>
-Date: Thu, 26 Aug 2021 01:25:13 +1000
-Message-ID: <875yvt8s2u.fsf@dja-thinkpad.axtens.net>
+ Wed, 25 Aug 2021 09:34:45 -0700 (PDT)
+Date: Wed, 25 Aug 2021 09:34:41 -0700
+From: Fangrui Song <maskray@google.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, Alex Burmashev <alexander.burmashev@oracle.com>,
+ Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Subject: Re: [PATCH 2/2] configure: Check -falign-jumps=1 -falign-functions=1
+ beside -falign-loops=1
+Message-ID: <20210825163441.vfzgujarnnq2rs4l@google.com>
+References: <20210824061838.3569412-1-maskray@google.com>
+ <20210824061838.3569412-3-maskray@google.com>
+ <20210825132408.owyrc2gm72zgg5s6@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
- envelope-from=dja@axtens.net; helo=mail-pl1-x62b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: multipart/mixed; boundary="76bczto7elvrjgxk"
+Content-Disposition: inline
+In-Reply-To: <20210825132408.owyrc2gm72zgg5s6@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
+ envelope-from=maskray@google.com; helo=mail-pg1-x52f.google.com
+X-Spam_score_int: -175
+X-Spam_score: -17.6
+X-Spam_bar: -----------------
+X-Spam_report: (-17.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ ENV_AND_HDR_SPF_MATCH=-0.5, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, USER_IN_DEF_DKIM_WL=-7.5,
+ USER_IN_DEF_SPF_WL=-7.5 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -70,148 +80,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2021 15:25:24 -0000
+X-List-Received-Date: Wed, 25 Aug 2021 16:34:54 -0000
 
-Heinrich Schuchardt <xypron.glpk@gmx.de> writes:
 
-> On 8/24/21 3:32 PM, Daniel Axtens wrote:
->> grub is a trusted component of the secure boot process, including
->> "traditional" GPG-based secure boot, UEFI-based secure boot, and the
->> WIP secure boot process using appended signatures. Most of grub is
->> written in C and has suffered from a number of memory-unsafety issues
->> in the past, something about which many of us have very distinct and
->> unpleasant memories!
+--76bczto7elvrjgxk
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+
+On 2021-08-25, Daniel Kiper wrote:
+>On Mon, Aug 23, 2021 at 11:18:38PM -0700, Fangrui Song wrote:
+>> Clang does not support -falign-jumps and only recently gained support
+>> for -falign-loops. Test all the alignment options to avoid passing
+>> unrecognized options to Clang:
 >>
->> Rust is a systems programming language suitable for low-level
->> code. Rust can provide strong compile-time guarantees about memory
->> safety. It also is reasonably easy for Rust code to interoperate with
->> C.
+>>     clang-14: error: optimization flag '-falign-jumps=1' is not supported [-Werror,-Wignored-optimization-argument]
 >>
->> Grub's modular design may work in our favour here. Potentially
->> vulnerable components such as image and file-system parsers are
->> written as individual modules. Can we progressively rewrite these
->> modules in a safer language?
+>> When compiled with older Clang, the alignment options are not added, so
+>> just avoid the complexity for each option.
 >>
->> This patch set provides my efforts so far in making this possible.
+>> Signed-off-by: Fangrui Song <maskray@google.com>
+>> ---
+>>  configure.ac | 5 +++--
+>>  1 file changed, 3 insertions(+), 2 deletions(-)
 >>
->> It allows a module written almost entirely in Rust to be built and
->> run (in qemu) on x86_64-{emu,efi}, arm64-efi and powerpc-ieee1275.
+>> diff --git a/configure.ac b/configure.ac
+>> index 9a12151bd..8625e6776 100644
+>> --- a/configure.ac
+>> +++ b/configure.ac
+>> @@ -798,8 +798,9 @@ fi
 >>
->> It still needs work, but it's at the stage where it's not entirely
->> trivial, and where I want to start getting more feedback on it.
->>
->> There are a few comments on things that need to be changed further on
->> in the series, but I think the biggest overarching change we probably
->> want to move towards doing more of what the Rust for Linux (kernel)
->> project has done: drop Cargo and build everything (except tests)
->> directly with rustc. This is a pain because Cargo is magic, but it
->> will resolve some hairy issues.
->>
->> (For example, currently on x86_64 platforms you can't have multiple
->> Rust modules because each defines a __rust_probestack intrinsic
->> despite my attempts to disable it. IMO that's a rustc bug and I have
->> reported it. But, there are other intrinsics that Rust code could
->> validly call, and we don't want implementations linked into each
->> module, we want the modules to call into the kernel. This is - as far
->> as I can tell - impossible to do with Cargo builds; we need finer
->> control.)
->>
->> Another big issue where we want to follow the Rust for Linux project
->> is how to handle failing allocations: by default in Rust that kills
->> your program (!), a situation which is entirely unacceptable for the
->> linux kernel. It's also unacceptable in Grub, so we should figure out
->> how they avoid it and learn from them.
->>
->> I have proposed a Linux Plumbers talk in the systems boot stream to
->> discuss this further. I'd also welcome on-list discussions.
->>
->> (Now, back to addressing the review comments on my previous patch
->> series!)
+>>  # Force no alignment to save space on i386.
+>>  if test "x$target_cpu" = xi386; then
+>> -  AC_CACHE_CHECK([whether -falign-loops works], [grub_cv_cc_falign_loop], [
+>> -    CFLAGS="$TARGET_CFLAGS -falign-loops=1 -Werror"
+>> +  AC_CACHE_CHECK([whether -falign-jumps=1 -falign-loops=1 -falign-functions=1 works],
+>> +    [grub_cv_cc_falign_loop], [
+>> +    CFLAGS="$TARGET_CFLAGS -falign-jumps=1 -falign-loops=1 -falign-functions=1 -Werror"
 >
-> Hello Daniel,
+>I would prefer if you add a separate check for every -falign-* option.
 >
-> riscv64 is one of the architectures supported by GRUB. Why is it missing
-> in your series?
+>Daniel
 
-I simply didn't try it. I figured the 4 platforms I tried were
-sufficient to demonstrate things and that people who were interested in
-other platforms could create their own target.json files and post them.
+The attached patch checks both -falign-jumps=1 and -falign-loops=1
 
-It's probably easy enough to add support as LLVM and Rust support riscv64.
+--76bczto7elvrjgxk
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment;
+	filename="0001-configure-Check-falign-jumps-1-beside-falign-loops-1.patch"
 
-You could try creating a riscv64-efi.json yourself based on:
+From fbef8198d26babeb402b480d333a4a5212069afb Mon Sep 17 00:00:00 2001
+From: Fangrui Song <maskray@google.com>
+Date: Wed, 25 Aug 2021 09:28:46 -0700
+Subject: [PATCH] configure: Check -falign-jumps=1 beside -falign-loops=1
 
-rustc +nightly -Z unstable-options --target=riscv64-unknown-linux-gnu \
---print target-spec-json > grub-core/lib/rust/targets/riscv64-efi.json
+Clang does not support -falign-jumps and only recently gained support
+for -falign-loops. -falign-jumps=1 should be tested beside
+-fliang-loops=1 to avoid passing unrecognized options to Clang:
 
-and then modify the resultant json file to disable hard float etc, set
-singlethread mode, set necessary code model flags, etc. (You can compare
-the target.json files for other targets to see what I mean.)
+    clang-14: error: optimization flag '-falign-jumps=1' is not supported [-Werror,-Wignored-optimization-argument]
 
-Kind regards,
-Daniel
+-falign-functions=1 is supported by GCC 5.1.0/Clang 3.8.0, so just add
+the option unconditionally.
 
->
-> Best regards
->
-> Heinrich
->
->>
->> Daniel Axtens (7):
->>    emu: support grub_memalign
->>    Rust: module build infrastructure
->>    Rust: add a slightly more idiomatic wrapper around command handling
->>    Rust: add the rust_hello module
->>    powerpc: Support Rust
->>    x86_64-efi: Support Rust
->>    arm64-efi: Support Rust
->>
->>   .gitignore                                    |  1 +
->>   Makefile.util.def                             |  6 ++
->>   conf/Makefile.common                          |  1 +
->>   configure.ac                                  | 71 +++++++++++++++++++
->>   gentpl.py                                     | 28 +++++++-
->>   grub-core/Makefile.am                         | 20 ++++++
->>   grub-core/Makefile.core.def                   |  9 +++
->>   grub-core/commands/rust-hello/.gitignore      |  1 +
->>   grub-core/commands/rust-hello/Cargo.lock      | 24 +++++++
->>   grub-core/commands/rust-hello/Cargo.toml      | 16 +++++
->>   grub-core/commands/rust-hello/src/lib.rs      | 57 +++++++++++++++
->>   grub-core/commands/rust-hello/wrap.c          |  8 +++
->>   grub-core/kern/emu/mm.c                       |  6 ++
->>   grub-core/lib/rust/bindings.h                 |  4 ++
->>   grub-core/lib/rust/conftest/Cargo.lock        |  7 ++
->>   grub-core/lib/rust/conftest/Cargo.toml        | 10 +++
->>   grub-core/lib/rust/conftest/src/lib.rs        | 10 +++
->>   grub-core/lib/rust/grub/.gitignore            |  1 +
->>   grub-core/lib/rust/grub/Cargo.toml            |  8 +++
->>   grub-core/lib/rust/grub/src/command.rs        | 50 +++++++++++++
->>   grub-core/lib/rust/grub/src/lib.rs            | 64 +++++++++++++++++
->>   grub-core/lib/rust/targets/arm64-efi.json     | 27 +++++++
->>   .../lib/rust/targets/powerpc-ieee1275.json    | 28 ++++++++
->>   grub-core/lib/rust/targets/x86_64-efi.json    | 27 +++++++
->>   grub-core/lib/rust/targets/x86_64-emu.json    | 27 +++++++
->>   include/grub/dl.h                             | 21 +++++-
->>   include/grub/mm.h                             |  2 -
->>   tests/test_rust.in                            | 19 +++++
->>   28 files changed, 547 insertions(+), 6 deletions(-)
->>   create mode 100644 grub-core/commands/rust-hello/.gitignore
->>   create mode 100644 grub-core/commands/rust-hello/Cargo.lock
->>   create mode 100644 grub-core/commands/rust-hello/Cargo.toml
->>   create mode 100644 grub-core/commands/rust-hello/src/lib.rs
->>   create mode 100644 grub-core/commands/rust-hello/wrap.c
->>   create mode 100644 grub-core/lib/rust/bindings.h
->>   create mode 100644 grub-core/lib/rust/conftest/Cargo.lock
->>   create mode 100644 grub-core/lib/rust/conftest/Cargo.toml
->>   create mode 100644 grub-core/lib/rust/conftest/src/lib.rs
->>   create mode 100644 grub-core/lib/rust/grub/.gitignore
->>   create mode 100644 grub-core/lib/rust/grub/Cargo.toml
->>   create mode 100644 grub-core/lib/rust/grub/src/command.rs
->>   create mode 100644 grub-core/lib/rust/grub/src/lib.rs
->>   create mode 100644 grub-core/lib/rust/targets/arm64-efi.json
->>   create mode 100644 grub-core/lib/rust/targets/powerpc-ieee1275.json
->>   create mode 100644 grub-core/lib/rust/targets/x86_64-efi.json
->>   create mode 100644 grub-core/lib/rust/targets/x86_64-emu.json
->>   create mode 100644 tests/test_rust.in
->>
+Signed-off-by: Fangrui Song <maskray@google.com>
+---
+ configure.ac | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/configure.ac b/configure.ac
+index 9a12151bd..91a6ef128 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -798,6 +798,8 @@ fi
+ 
+ # Force no alignment to save space on i386.
+ if test "x$target_cpu" = xi386; then
++  TARGET_CFLAGS="$TARGET_CFLAGS -falign-functions=1"
++
+   AC_CACHE_CHECK([whether -falign-loops works], [grub_cv_cc_falign_loop], [
+     CFLAGS="$TARGET_CFLAGS -falign-loops=1 -Werror"
+     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+@@ -806,7 +808,18 @@ if test "x$target_cpu" = xi386; then
+   ])
+ 
+   if test "x$grub_cv_cc_falign_loop" = xyes; then
+-    TARGET_CFLAGS="$TARGET_CFLAGS -falign-jumps=1 -falign-loops=1 -falign-functions=1"
++    TARGET_CFLAGS="$TARGET_CFLAGS -falign-loops=1"
++  fi
++
++  AC_CACHE_CHECK([whether -falign-jumps works], [grub_cv_cc_falign_jumps], [
++    CFLAGS="$TARGET_CFLAGS -falign-jumps=1 -Werror"
++    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
++        [grub_cv_cc_falign_jumps=yes],
++	[grub_cv_cc_falign_jumps=no])
++  ])
++
++  if test "x$grub_cv_cc_falign_jumps" = xyes; then
++    TARGET_CFLAGS="$TARGET_CFLAGS -falign-jumps=1"
+   fi
+ fi
+ 
+-- 
+2.33.0.rc2.250.ged5fa647cd-goog
+
+
+--76bczto7elvrjgxk--
 
