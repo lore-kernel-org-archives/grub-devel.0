@@ -1,65 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mIzzl-0004Lw-8u
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 16:59:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:32828)
+	id 1mJ1yk-0003Lj-L9
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 19:06:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50198)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mIzzj-0004JV-Oa
- for grub-devel@gnu.org; Wed, 25 Aug 2021 16:59:35 -0400
-Received: from mail-qv1-xf2b.google.com ([2607:f8b0:4864:20::f2b]:37665)
+ id 1mJ1yi-0003LW-MZ
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 19:06:40 -0400
+Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c]:41742)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mIzzh-0001Yt-Qt
- for grub-devel@gnu.org; Wed, 25 Aug 2021 16:59:35 -0400
-Received: by mail-qv1-xf2b.google.com with SMTP id j9so788240qvt.4
- for <grub-devel@gnu.org>; Wed, 25 Aug 2021 13:59:32 -0700 (PDT)
+ id 1mJ1yg-00037B-SH
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 19:06:40 -0400
+Received: by mail-qk1-x72c.google.com with SMTP id bk29so1284589qkb.8
+ for <grub-devel@gnu.org>; Wed, 25 Aug 2021 16:06:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ h=date:from:to:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=t39ds4ovkaRIqiswOt6urxMHVoqoBM3CY+g8D0ozaOY=;
- b=gjG53LBQIwdo3fXtFdA3P4v3cgwKDd7W/Y55NMTl9J7qRZbGICX0dmjRxYw72P/YY/
- //jwFoWyxEEnAji9Em2tE55wnu5mFmypHxo1gN74W8emaRa6l94PgcQTbmgmsURmgrbC
- 5cVD4PQiPy8jNiPs2lQn8/LiTiKDEB1HyME+XaAt2z9uvLfo+6d5oS/f6sm2K94OLqtO
- T8Y4j64R/yLmBzRMFx3wZ3rlIMsNIKSc8s0PzrOJygfRwP1K3c6BZ653SlAFpZOrz1N6
- +KsTCLbCjoPhZJo52uKxz/d8dKKekT9EtfZE/s4vMNHWQBwRnqWJnAgXzSRpOdcBnAOC
- 13Iw==
+ bh=YEk8nICQ0L0jM1ckFprhFMIWR2CP08GvIugoj4DZYuQ=;
+ b=mMrXZ83Lod3JaubdtbKTpQpTWAfbqCEAQuAbLzcj4bx1SVC8xti5VQMY10cf5YEHVi
+ N60iXYFzYs3GTNKYjry7wa2YHukeowBFZz7e5YEqCc5PjGLLLOELBLB7Tt6yR+s7ajuv
+ 4VFSrlURs43P7Y7PmuS1/V2lSRx8G+6OOaNULYF6AMtHyblUP617hk54imEni8OfE87q
+ A1ydpuPJIFCvACFBG/6Xhua/0wAhVZ1BoElAsjqFonLjY+bQgu+26Tw6ooWBNW41VQ4x
+ oIzW4cT5bArkM6E6abH2VB/krkRLtI3YAeEa/p+B5RFrxjqhnGJoSijzDOoLu4ra2RFh
+ fIWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=t39ds4ovkaRIqiswOt6urxMHVoqoBM3CY+g8D0ozaOY=;
- b=A6QLal1xXj7/anabVPSLJ0L5POgWitz+nHYUFFUe0z+nUi66jjm03jVBlbcRV5ONK9
- L15gRnxfcr0VnIK/Fp9GPBaRZcRnA2V7nryr+b6a9dyLMuk2Rry16bnazPj/EMHmkjRA
- 7Qj2Wx7ZIZyfx7fdZ2sTwl12Fy4LinEa43diH8P6SJSS0sgHnBhemX0bisHX3KW0NL7i
- phg1gFE/tc0yiJD0jA4t0yt9ysshWoWAVDyufvCiND32QO1zhLPubd7+LcOo5bMKVQaF
- 2Vzivfws3YCDGKRx3SVPqBVKk1AymuG5p3s/bxAbneYm7kWaqMPItzIcBHZrJsoZxHR7
- sAeQ==
-X-Gm-Message-State: AOAM532CmPnPU9PEr8A7PZG25UAp8aOZHn0+jcPdD3P/eXAMMNwFM+iR
- 8qXgXDWwCWLroUGIpLW1zbb6ug==
-X-Google-Smtp-Source: ABdhPJz3aKKXFdjvoo9FxgTsIpa4ibO81BEt4mkzW8Fe65k9OLd3xyteqkE/trTPl3CvEUsO3FBLrA==
-X-Received: by 2002:a05:6214:1d25:: with SMTP id
- f5mr293323qvd.26.1629925172212; 
- Wed, 25 Aug 2021 13:59:32 -0700 (PDT)
+ bh=YEk8nICQ0L0jM1ckFprhFMIWR2CP08GvIugoj4DZYuQ=;
+ b=GuoV0Tfh12AxcsxylXAn+GOb1FO71SuJTJ54xFgiPUSDLBgf7kML0T8wU4CLpT7bpX
+ mrmSHtwYl6IzG6PHGH80f8j/AqhOC4NmxZ77kEADWZoy3hBLx60ibW3XtZyxKdsNoEIP
+ FwEmpgh21P/tB2xI62YBd1QSrtCCwrZ5gNYxNkodKTqvz21BeRgVjXDKVH6H9LogHT/w
+ g3We5o2bCYNXlaDN1Yz4UA41eo6EKw2xl64ZHRIUteFmtTlcFX4qjRO7TaSkd6KE8WEl
+ 4LmclBLgwCwMGUQasswrn69ZJ3D17VlItcUiqZCe+UmVxbTZocqfEArbRVsXGpGPMS9W
+ aKsg==
+X-Gm-Message-State: AOAM53089eUXKfUYC64v7LbrjuaNLNo5uqSybLphxOARVWSbdkn//db1
+ gAenHcjpzy3+U+Zy0HGalHM2YmPTNvwdfg==
+X-Google-Smtp-Source: ABdhPJxu0vNhOrYJRcqEyapwhV1124QTOTkgmpZoQ6/JimuNXXXNlaErMn0Z/svq8toA6S5yd+H72Q==
+X-Received: by 2002:a37:681:: with SMTP id 123mr982565qkg.53.1629932797352;
+ Wed, 25 Aug 2021 16:06:37 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([199.58.83.11])
- by smtp.gmail.com with ESMTPSA id f3sm593198qti.65.2021.08.25.13.59.30
+ by smtp.gmail.com with ESMTPSA id k186sm1133067qkd.47.2021.08.25.16.06.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 25 Aug 2021 13:59:32 -0700 (PDT)
-Date: Wed, 25 Aug 2021 15:59:23 -0500
+ Wed, 25 Aug 2021 16:06:37 -0700 (PDT)
+Date: Wed, 25 Aug 2021 18:06:30 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: "Thomas Schmitt" <scdbackup@gmx.net>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [grub-fs-tester.in] zisofs test looks unsuitable
-Message-ID: <20210825155923.567a411d@crass-HP-ZBook-15-G2>
-In-Reply-To: <13604360919200184315@scdbackup.webframe.org>
-References: <13604360919200184315@scdbackup.webframe.org>
+To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 00/12] Grub-shell improvements
+Message-ID: <20210825180630.5378bb5c@crass-HP-ZBook-15-G2>
+In-Reply-To: <cover.1617240986.git.development@efficientek.com>
+References: <cover.1617240986.git.development@efficientek.com>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.8 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2b;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2b.google.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,108 +76,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2021 20:59:36 -0000
+X-List-Received-Date: Wed, 25 Aug 2021 23:06:41 -0000
 
-On Wed, 25 Aug 2021 12:29:48 +0200
-"Thomas Schmitt" <scdbackup@gmx.net> wrote:
+Hi Daniel,
 
-> Hi,
->=20
-> the xorriso run for testing zisofs in
->=20
->   tests/util/grub-fs-tester.in
->=20
-> looks not like it would cause any zisofs compression in the ISO.
->=20
-> Line 1024:
->=20
->       xorriso -compliance rec_mtime -set_filter_r --zisofs -- -zisofs
-> default -as mkisofs ... some options ... --
->               -set_filter_r --zisofs -- -zisofs default -add
-> /=3D"$MASTER" ;;
->=20
-> should probably become
->=20
->       xorriso -compliance rec_mtime \
->               -as mkisofs ... same options as above ... -- \
->               -add /=3D"$MASTER" -- \
->               -zisofs default \
->               -set_filter_r --zisofs / --
->               ;;
->=20
-> In the current run, both times when "-set_filter_r --zisofs" is
-> executed in xorriso's native command mode, the emerging root
-> directory is still empty. So -set_filter_r cannot yet affect the
-> files of "$MASTER" which get added only later.
->=20
-> Command -zisofs sets parameters for -set_filter_r. So it must be
-> executed before any successful -set_filter_r. Only the lack of any
-> installed compression filters keeps the existing run from failing with
->   libisofs: FAILURE : Cannot set global zisofs parameters while
-> filters exist
->=20
-> Further:
-> Command -set_filter_r expects one or more paths in the ISO as
-> parameters. The empty path list defaults to "/" indeed, but that's
-> not a documented feature.
-> Command -add has a variable length parameter list and should thus be
-> terminated by '--'. In my proposal it has to be terminated because
-> more commands follow.
->=20
->=20
-> Experiment:
->=20
-> Currently the run is essentially like
->=20
->   xorriso -compliance rec_mtime \
->           -as mkisofs -o test.iso --graft-points -- \
->           -add /=3Dtest -- -set_filter_r --zisofs / --
->=20
-> My test directory contains
->=20
->   -rw-r--r-- 1 thomas thomas 51200 Aug 25 11:51 zeros
->   -rw-r--r-- 1 thomas thomas     6 Aug 25 09:37 =C3=84=C3=96=C3=9C=C3=9F
->=20
-> No zisofs compression gets applied by above run to the files, as can
-> be seen by a subsequent run of
->=20
->   xorriso -indev test.iso -find / -exec show_stream --
->=20
-> which reports
->=20
->   '/zeros' < image:'/zeros'
->   '/=C3=84=C3=96=C3=9C=C3=9F' < image:'/=C3=84=C3=96=C3=9C=C3=9F'
->=20
-> In contrast, my proposed xorriso run causes compression of file
-> "zeros", which then causes the xorriso run with -indev to install a
-> decompression filter to that file:
->=20
->   '/zeros' < --zisofs-decode:pz:32k < image:'/zeros'
->   '/=C3=84=C3=96=C3=9C=C3=9F' < image:'/=C3=84=C3=96=C3=9C=C3=9F'
->=20
-> The small "=C3=84=C3=96=C3=9C=C3=9F" staid uncompressed, because compress=
-ion yielded no
-> gain in terms of 2048 byte blocks.
-
-If I'm not mistaken, there is currently no test which actually
-exercises that code, ie no test runs "grub-fs-tester ziso9660". I think
-it could be a good idea to have one though.
-
-However, when attempting to run the test manually, I'm getting a
-failure probably related to what you've found.
-
-$ ./grub-fs-tester ziso9660
-xorriso 1.5.2 : RockRidge filesystem manipulator, libburnia project.
-
-Drive current: -outdev
-'stdio:/tmp/tmp.82yFdjU5NO/ziso9660_512_512_1_0.img' Media current:
-stdio file, overwriteable Media status : is blank
-Media summary: 0 sessions, 0 data blocks, 0 data, 4621m free
-xorriso : FAILURE : -volid: Text too long (1650 > 32)
-xorriso : aborting : -abort_on 'FAILURE' encountered 'FAILURE'
-
-I haven't dug very far, but I'm unsure if GRUB currently is supposed to
-support this.
+What are the chances this patch series can be reviewed in the near
+future? Some feedback would be greatly appreciated. 
 
 Glenn
+
+On Wed, 31 Mar 2021 20:57:39 -0500
+Glenn Washburn <development@efficientek.com> wrote:
+
+> I've extracted this patch series from the GitLab CI patch series,
+> which some minor modifications. Mostly these are improvements to
+> grub-shell to facilitate debugging.
+> 
+> The only patch that might be considered a fix, as opposed to an
+> improvement, would be patch #11, which fixes the issue where
+> qemu-mips is given a non-existant machine type. And while this was
+> discussed here on the list as a possible solution, I couldn't get the
+> mips tests working, so I'm not sure it's the right fix.
+> 
+> Glenn
+> 
+> Glenn Washburn (12):
+>   grub-shell: Allow specifying non-default trim line contents
+>   grub-shell: Trim line should always be matched from the beginning of
+>     the line
+>   grub-shell: Only show grub-mkrescue output if it returns an error
+>   grub-shell: Allow setting default timeout via
+>     GRUB_SHELL_DEFAULT_TIMEOUT envvar
+>   grub-shell: Put all generated files into working dir and use better
+>     file names
+>   grub-shell: Add grub output logfile with grub-shell --debug
+>   grub-shell: Set exit status to qemu exit status
+>   tests: Allow turning on shell tracing from environment variables
+>   grub-shell: Add --verbose to mkrescue when $debug is greater than 2
+>   grub-shell: Only turn on qemu head when large debug value is
+> specified grub-shell: Use malta qemu-mips machine type instead off
+> non-existant indy
+>   grub-shell: Update qemu UEFI firmware names to be more generic
+> 
+>  tests/util/grub-fs-tester.in |  2 +
+>  tests/util/grub-shell.in     | 89
+> ++++++++++++++++++++++++------------ 2 files changed, 63
+> insertions(+), 28 deletions(-)
+> 
 
