@@ -1,69 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mImyG-0002xM-Vn
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 03:05:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54650)
+	id 1mIpIQ-00010P-LD
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 05:34:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36458)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mImy6-0002mC-RH
- for grub-devel@gnu.org; Wed, 25 Aug 2021 03:05:05 -0400
-Received: from mail-qk1-x735.google.com ([2607:f8b0:4864:20::735]:36593)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mImy4-0002gG-On
- for grub-devel@gnu.org; Wed, 25 Aug 2021 03:05:02 -0400
-Received: by mail-qk1-x735.google.com with SMTP id e14so26035442qkg.3
- for <grub-devel@gnu.org>; Wed, 25 Aug 2021 00:05:00 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=zwgXBwALTslsqpA+u21wBraltWGKLSJgUIupJto2UoE=;
- b=F+DGqbAUkdjBN/eaxzt/D/0s72WGE7kUhuqH8+M9VwjvCgT10782lgNV+y1l4t9OG9
- aVB4l5guvLVEA72HdX2xcW2Hwh97u+ggt+XQQ6mCSGI0zu3fbJZjOZliuWym1eSi2PTP
- RZx2Uetq5iMgxq0HSDdHTdZrWLtk0GqIKMhRAk9aUBlog+L2mOa+pxqTI8Ep0JqB3QMJ
- KXoCEPgB1o7bZ9Tg+nahcw15XVAL7cWpHCrh/puGzyVOcjeVtR6ERMNuDKRVmlvq6eyG
- xVru/oa/h2XmiPIKX4n4hTZaGsVthvH69wg4yINvUfQ1lkaFBvK4Qvj1F+HORueOGUvt
- U1vg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=zwgXBwALTslsqpA+u21wBraltWGKLSJgUIupJto2UoE=;
- b=VcQaWf3aBc538L5w2DvAbb1AsEUVjvIcljBHThKehzomTdHE46Dl9lmVFMi3rot/lp
- KFOgpl8oVyyefZEtFoloxQxQ3VVbEIbbnCMJrmkIx1uLiGsCDnBanjLi9m0HloR9gOSb
- GKa4mbD3mJol0bTiVOJeCxniB7OY+D9TUzEVcMbU5fTX9A2qkwgfHT6hkaSvS9Amcr6R
- Zp9RVGPXTRce4p2ClRnFC3kD1Ymh2jpVS3K9NxW5n9fKR0MXdnC2ALo0kJ4Z8r2WfyOz
- 4Nu7thFowejL8Pw1nDoJFbh6yBK+mPKXkeN0T6CBMiZzkfPlmQWXHZay9o27cjJ8Ymu+
- vdaw==
-X-Gm-Message-State: AOAM532Ac3xZySebJVG1G8+wDQGP9Q4ySnrFgn37WQcyl653CVcfKdnG
- iPUZMdOMLsDc4D4Z2VgJ1x79Bo/hBAZJa4/d
-X-Google-Smtp-Source: ABdhPJzhFZ6LQsEGO2RXr9jVc3ab0z8pE4X1oEyFdBl5dYWSNXXZmQrWYlOsGc2d6hHdC76QFh/cXg==
-X-Received: by 2002:a37:7103:: with SMTP id m3mr30547440qkc.178.1629875099501; 
- Wed, 25 Aug 2021 00:04:59 -0700 (PDT)
-Received: from localhost.localdomain ([199.58.83.11])
- by smtp.gmail.com with ESMTPSA id g1sm12444585qkd.89.2021.08.25.00.04.57
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 25 Aug 2021 00:04:59 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 7/8] tests: Exit with skipped exit code when test not
- performed
-Date: Wed, 25 Aug 2021 02:04:01 -0500
-Message-Id: <47afc3569a32b3890c3b80028ee1c67d29aaf2cc.1629874373.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1629874373.git.development@efficientek.com>
-References: <cover.1629874373.git.development@efficientek.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::735;
- envelope-from=development@efficientek.com; helo=mail-qk1-x735.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mIpIO-0000zQ-LX
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 05:34:08 -0400
+Received: from mout.gmx.net ([212.227.17.22]:55823)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mIpIM-0004ww-RS
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 05:34:08 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1629884043;
+ bh=+X6RDONexp2YNE9UYhEZIPguipBjI00w9J7Zc497JTw=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=bRCaJcQyP63YGEGF72HetPAvRlxQONOx70ghX3f19RE5dxU+Nj6TOZ2KQsteZGpz4
+ f0R8ADKgLu1oeeLB9vGZL4sTrd38Vzd5mqt1vk3lJB2BrvXKswgIUtgKyR1EEqZTcf
+ iKHXKQqZvFCfoE/+ChrF7UAgmvvqvx4Ewaw7XOYQ=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([84.179.233.243]) by mail.gmx.net
+ (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
+ 1M1HZi-1mKSv32usc-002stg for <grub-devel@gnu.org>; Wed, 25 Aug 2021 11:34:03
+ +0200
+Date: Wed, 25 Aug 2021 11:34:47 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH v2 1/8] tests: Make sure LANG is set properly for
+ iso9660_test
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Cc: development@efficientek.com
+References: <17ddccb2ea35790b2effaf6bbe7d9acc4628f48c.1629874373.git.development@efficientek.com>
+In-Reply-To: <17ddccb2ea35790b2effaf6bbe7d9acc4628f48c.1629874373.git.development@efficientek.com>
+Message-Id: <18749360916363390519@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:Y5LwX6vFLVuhHiSLw/sinPg9Vg/7weMtVx+ezLaN+OChJmpni3u
+ J4dg7xXFH6L11MRDOD+R5ZuK6M8lLpu4oP0EFFXZtLYdWGhdAnM5UXz1pECv/eKri6vzl64
+ aoBg8UUr1sWRAi6Rudc2fM8nEHb4PdkZTzSf1Z2RtdIktMiWJIoBN+ojwsplCl6sn5Q4Fhb
+ BVvVuMeyfPO9pJekTUDFQ==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:V+RCQqXb9lI=:IkUGb6uAQnmXmR2KD1FsiY
+ scfW9bOLBvj26DPNBQNTf/xWLQ6TobJEsi56lb/7alQOtYPiDpvU5JbH6+YUTcmNrhtPDX6L7
+ P4iRFD7LGaDEjk7gBKrY6yAJlJL9EmRFbBX8rJLdON0IzenJYwfRsgQfgwKtRSeEXIGkLHa1f
+ x4o3w2BaljCox61lG89MqKpE/1nNf801dGsN+1XWUci2obfiBy1oMTBqnbnx0RD/h769cLO+A
+ Z3cAlYhBahn2Ie7jy9zrjUuWsseYTnLTSHyLDFXYfaR1Xa6nc/3kpzEFj4GWsTLp1GAXmKBMg
+ q2lusc0sJVg7UrQCOsa6JpNpP52SOH0AroPpeUvuQSVz+Gmn65z1ImeKJXiQPzOHxIJEpxZHY
+ zb/u9Ty3HJ8rfAobOJp8f1rYxCAxtjOuf9WqXdf/wuwJm2pUEAcHPcK7P/dnjgdPBqp4B/FsB
+ TF6aJ/WqBCX8z4tUL/+SoyzkNN5DljqiqJm/3Vygwjj9k7SOciPSwNyAuHmJSXtm8Qfitg4+f
+ E50voFZD24I1e8FzatzHfQ1IsjQHOX7p86ZnGKTLxQ615l0anQosd7F1vzknopCp7aweexRic
+ +ayYgBO8nGR1G4NdTqUE1huclg+5Uw6L5tq2PwW7emhMJVPxbzotOU9idKOVHuaK76RBEaZ4e
+ onYibYpvfyWBfXUTxWvq1UidClep/pINKiVPgEqiSZydVEi21Nq/lGlG8iedP05PHeFnsG868
+ XV608nQ6+kE0REg0MQLqz91ZNfza2kwJ8+3lVl/NOS6Hls1kNlXBA1UbGGn9Xzig6NWUNlQ42
+ uEsM8ZmItuzrHnW4BcDbCacR+h4cDnPdl0b+kJ/PZlwqGZHOn5A20TAT/nu3buU2MsjYZ3Dr+
+ +SIDc/wG/mhmYZcQX+9zVKOQl//4t2IiOMr0xi4QpD7qAHeAQYgKp+URRnBmIQwPbTdNBMq1k
+ 6U1mzSX1Wbay4YjL4baSlPfI8RZZrqdhQ54ugZJVq4Rj/DWFs+Do80saVZBKUlVxxtOtmw4YG
+ IaP5N2zcKYpucRdEpF0IxkViBuvR59+IHVkLzoDMELa74kLn89bmc2bewBi+pk8cXc9vadP/Y
+ UEAtax/9AV+zfO4ZJmcmVB79pbYpmfpz2RdwNf2u9NupBaONLdHOV3Tvw==
+Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -77,364 +74,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2021 07:05:06 -0000
+X-List-Received-Date: Wed, 25 Aug 2021 09:34:08 -0000
 
-These tests were not performed and therefore did not pass, nor fail. This
-fixes misleading test exit code where, for instance, the pseries_test will
-pass on i386-pc, which is not a pseries architecture.
+Hi,
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/ahci_test.in          |  8 ++++----
- tests/cdboot_test.in        |  8 ++++----
- tests/core_compress_test.in |  2 +-
- tests/ehci_test.in          |  8 ++++----
- tests/fddboot_test.in       | 16 ++++++++--------
- tests/grub_cmd_date.in      |  2 +-
- tests/grub_cmd_set_date.in  |  6 +++---
- tests/hddboot_test.in       |  6 +++---
- tests/netboot_test.in       | 12 ++++++------
- tests/ohci_test.in          |  8 ++++----
- tests/partmap_test.in       |  8 ++++----
- tests/pata_test.in          |  6 +++---
- tests/pseries_test.in       |  2 +-
- tests/uhci_test.in          |  8 ++++----
- 14 files changed, 50 insertions(+), 50 deletions(-)
+Glenn Washburn wrote:
+> LANG must be set to something that supports international characters,
+> otherwise xorriso will refuse to include the file with name having
+> international characters, causing the test to fail.
 
-diff --git a/tests/ahci_test.in b/tests/ahci_test.in
-index a2bcff6b9..0e1c3679b 100644
---- a/tests/ahci_test.in
-+++ b/tests/ahci_test.in
-@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: Don't mess with real devices when OS is active
-     *-emu)
--	exit 0;;
-+	exit 77;;
-     # FIXME: qemu gets bonito DMA wrong
-     mipsel-loongson)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: no AHCI on ARC and qemu-mips platforms
-     mips*-arc | mips*-qemu_mips)
--	exit 0;;
-+	exit 77;;
-     # FIXME: No native drivers are available for those
-     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
--	exit 0;;
-+	exit 77;;
- esac
- 
- imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
-diff --git a/tests/cdboot_test.in b/tests/cdboot_test.in
-index 7229f79fb..c0a5212ff 100644
---- a/tests/cdboot_test.in
-+++ b/tests/cdboot_test.in
-@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: emu is different
-     *-emu)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: Flash targets
-     i386-qemu | i386-coreboot | mips-qemu_mips | mipsel-qemu_mips)
--	exit 0;;
-+	exit 77;;
-     # FIXME: currently grub-shell uses only -kernel for loongson
-     mipsel-loongson)
--	exit 0;;
-+	exit 77;;
-     # FIXME: OFW fails to open CD-ROM
-     i386-ieee1275)
--	exit 0;;
-+	exit 77;;
- esac
- 
- v=`echo hello | "${grubshell}" --boot=cd`
-diff --git a/tests/core_compress_test.in b/tests/core_compress_test.in
-index 90dd00607..72d2eca7d 100644
---- a/tests/core_compress_test.in
-+++ b/tests/core_compress_test.in
-@@ -22,7 +22,7 @@ grubshell=@builddir@/grub-shell
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # FIXME: Only mips currently supports configurable core compression
-     *-emu | i386-* | x86_64-* | sparc64-* | ia64-*)
--	exit 0
-+	exit 77
- 	;;
- esac
- 
-diff --git a/tests/ehci_test.in b/tests/ehci_test.in
-index da7652bd3..bd80f93d4 100644
---- a/tests/ehci_test.in
-+++ b/tests/ehci_test.in
-@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: Don't mess with real devices when OS is active
-     *-emu)
--	exit 0;;
-+	exit 77;;
-     # FIXME: qemu gets bonito DMA wrong
-     mipsel-loongson)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: no USB on ARC and qemu-mips platforms
-     mips*-arc | mips*-qemu_mips)
--	exit 0;;
-+	exit 77;;
-     # FIXME: No native drivers are available for those
-     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
--	exit 0;;
-+	exit 77;;
- esac
- 
- imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
-diff --git a/tests/fddboot_test.in b/tests/fddboot_test.in
-index 1bbe60ee5..5348ac56b 100644
---- a/tests/fddboot_test.in
-+++ b/tests/fddboot_test.in
-@@ -22,28 +22,28 @@ grubshell=@builddir@/grub-shell
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: emu is different
-     *-emu)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: Flash targets
-     i386-qemu | i386-coreboot | mips-qemu_mips | mipsel-qemu_mips)
--	exit 0;;
-+	exit 77;;
-     # FIXME: currently grub-shell uses only -kernel for loongson
-     mipsel-loongson)
--	exit 0;;
-+	exit 77;;
-     # FIXME: We don't support EFI floppy boot in grub-mkrescue
-     *-efi)
--	exit 0;;
-+	exit 77;;
-     # FIXME: no floppy support
-     i386-multiboot)
--	exit 0;;
-+	exit 77;;
-     # FIXME: QEMU firmware crashes when trying to boot from floppy
-     sparc64-ieee1275)
--	exit 0;;
-+	exit 77;;
-     # FIXME: QEMU doesn't emulate SCSI floppies
-     mipsel-arc | mips-arc)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: powerpc doesn't boot from floppy except OldWorld Macs which we don't support anyway
-     powerpc-ieee1275)
--	exit 0;;
-+	exit 77;;
- esac
- 
- v=`echo hello | "${grubshell}" --boot=fd --mkrescue-arg="--compress=xz --fonts= --locales= --themes= -no-pad"`
-diff --git a/tests/grub_cmd_date.in b/tests/grub_cmd_date.in
-index f9156691e..409cb684a 100644
---- a/tests/grub_cmd_date.in
-+++ b/tests/grub_cmd_date.in
-@@ -5,7 +5,7 @@ set -e
- 
- # FIXME: OpenBIOS on sparc64 doesn't implement RTC
- if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = sparc64-ieee1275 ]; then
--    exit 0
-+    exit 77
- fi
- 
- pdt="$(date -u +%s)"
-diff --git a/tests/grub_cmd_set_date.in b/tests/grub_cmd_set_date.in
-index aac120a6c..17673cd8a 100644
---- a/tests/grub_cmd_set_date.in
-+++ b/tests/grub_cmd_set_date.in
-@@ -6,15 +6,15 @@ set -e
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # FIXME: OpenBIOS on sparc64 doesn't implement RTC
-     sparc64-ieee1275)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: ARC doesn't provide any way to set time
-     *-arc)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: EMU doesn't provide any way to set time
-     # Even if it did we'd need some kind of sandbox to avoid
-     # modifying real system time.
-     *-emu)
--	exit 0;;
-+	exit 77;;
- esac
- 
- out=$(cat <<EOF | @builddir@/grub-shell
-diff --git a/tests/hddboot_test.in b/tests/hddboot_test.in
-index abe3e0ae1..110c70950 100644
---- a/tests/hddboot_test.in
-+++ b/tests/hddboot_test.in
-@@ -22,13 +22,13 @@ grubshell=@builddir@/grub-shell
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: emu is different
-     *-emu)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: Flash targets
-     i386-qemu | i386-coreboot | mips-qemu_mips | mipsel-qemu_mips)
--	exit 0;;
-+	exit 77;;
-     # FIXME: currently grub-shell uses only -kernel for loongson
-     mipsel-loongson)
--	exit 0;;
-+	exit 77;;
- esac
- 
- v=`echo hello | "${grubshell}" --boot=hd`
-diff --git a/tests/netboot_test.in b/tests/netboot_test.in
-index 6a1d95a22..e0b2c9d25 100644
---- a/tests/netboot_test.in
-+++ b/tests/netboot_test.in
-@@ -22,22 +22,22 @@ grubshell=@builddir@/grub-shell
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: emu is different
-     *-emu)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: Flash targets
-     i386-qemu | i386-coreboot | mips-qemu_mips | mipsel-qemu_mips)
--	exit 0;;
-+	exit 77;;
-     # FIXME: currently grub-shell uses only -kernel for loongson
-     mipsel-loongson)
--	exit 0;;
-+	exit 77;;
-     # FIXME: no rtl8139 support
-     i386-multiboot)
--	exit 0;;
-+	exit 77;;
-     # FIXME: We don't fully support netboot on ARC
-     *-arc)
--	exit 0;;
-+	exit 77;;
-     # FIXME: Many QEMU firmware have no netboot capability
-     *-efi | i386-ieee1275 | powerpc-ieee1275 | sparc64-ieee1275)
--	exit 0;;
-+	exit 77;;
- esac
- 
- v=`echo hello | "${grubshell}" --boot=net`
-diff --git a/tests/ohci_test.in b/tests/ohci_test.in
-index c55aad4ad..105220856 100644
---- a/tests/ohci_test.in
-+++ b/tests/ohci_test.in
-@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: Don't mess with real devices when OS is active
-     *-emu)
--	exit 0;;
-+	exit 77;;
-     # FIXME: qemu gets bonito DMA wrong
-     mipsel-loongson)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: no USB on ARC and qemu-mips platforms
-     mips*-arc | mips*-qemu_mips)
--	exit 0;;
-+	exit 77;;
-     # FIXME: No native drivers are available for those
-     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
--	exit 0;;
-+	exit 77;;
- esac
- 
- imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
-diff --git a/tests/partmap_test.in b/tests/partmap_test.in
-index 7906db43d..e72af9ce4 100644
---- a/tests/partmap_test.in
-+++ b/tests/partmap_test.in
-@@ -70,21 +70,21 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     powerpc-ieee1275)
- 	disk=ieee1275//pci@80000000/mac-io@4/ata-3@20000/disk@0
- 	# FIXME: QEMU firmware has bugs which prevent it from accessing hard disk w/o recognised label.
--	exit 0
-+	exit 77
- 	;;
-     sparc64-ieee1275)
- 	disk=ieee1275//pci@1fe\,0/pci-ata@5/ide0@500/disk@0
- 	# FIXME: QEMU firmware has bugs which prevent it from accessing hard disk w/o recognised label.
--	exit 0
-+	exit 77
- 	;;
-     i386-ieee1275)
- 	disk=ieee1275/d
- 	# FIXME: QEMU firmware has bugs which prevent it from accessing hard disk w/o recognised label.
--	exit 0
-+	exit 77
- 	;;
-     mips-arc)
- 	# FIXME: ARC firmware has bugs which prevent it from accessing hard disk w/o dvh disklabel.
--	exit 0 ;;
-+	exit 77 ;;
-     mipsel-arc)
- 	disk=arc/scsi0/disk0/rdisk0
- 	;;
-diff --git a/tests/pata_test.in b/tests/pata_test.in
-index 0db4778d7..4a9c68ae4 100644
---- a/tests/pata_test.in
-+++ b/tests/pata_test.in
-@@ -25,13 +25,13 @@ indisk=ata0
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: Don't mess with real devices when OS is active
-     *-emu)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: no ATA on ARC platforms (they use SCSI)
-     *-arc)
--	exit 0;;
-+	exit 77;;
-     # FIXME: No native drivers are available for those
-     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
--	exit 0;;
-+	exit 77;;
-     i386-ieee1275)
- 	disk=hdb
- 	indisk=ata1
-diff --git a/tests/pseries_test.in b/tests/pseries_test.in
-index 655eb4f3a..9b4090cf5 100644
---- a/tests/pseries_test.in
-+++ b/tests/pseries_test.in
-@@ -20,7 +20,7 @@ grubshell=@builddir@/grub-shell
- . "@builddir@/grub-core/modinfo.sh"
- 
- if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" != powerpc-ieee1275 ]; then
--   exit 0
-+   exit 77
- fi
- 
- if [ "$(echo hello | "${grubshell}" --pseries --timeout=180 --boot=cd)" != "Hello World" ]; then
-diff --git a/tests/uhci_test.in b/tests/uhci_test.in
-index 193129687..2984283c0 100644
---- a/tests/uhci_test.in
-+++ b/tests/uhci_test.in
-@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: Don't mess with real devices when OS is active
-     *-emu)
--	exit 0;;
-+	exit 77;;
-     # FIXME: qemu gets bonito DMA wrong
-     mipsel-loongson)
--	exit 0;;
-+	exit 77;;
-     # PLATFORM: no USB on ARC and qemu-mips platforms
-     mips*-arc | mips*-qemu_mips)
--	exit 0;;
-+	exit 77;;
-     # FIXME: No native drivers are available for those
-     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
--	exit 0;;
-+	exit 77;;
- esac
- 
- imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
--- 
-2.27.0
+Can you tell me the exact error message from xorriso ?
+I have some difficulties with reproducing the situation.
+
+Your description is plausible, because libisofs takes its character set
+default from nl_langinfo(3) with item CODESET and uses iconv(3) to
+convert the file names to the output charset.
+
+I would like to bring up for discussion an alternative remedy by these
+xorrisofs options:
+
+  -input-charset UTF-8 -output-charset UTF-8
+
+=2D----------------------------------------------------------------------
+
+I am quite sure that it will work, but have problems with creating the
+situation where it shall be the remedy.
+On a system with configured LANG=3Den_US.UTF-8 i fail to reproduce
+the issue with LANG=3DC or LANG=3D"" unless i add the explicit demand to
+convert to UTF-8.
+
+My disappointingly unproblematic xorriso test run is
+
+  ( LANG=3D  xorrisofs -o test.iso '=C3=84=C3=96=C3=9C=C3=9F' )
+
+with various attempts to set the locale charset away from UTF-8:
+LANG, LANGUAGE, LC_ALL set to empty text or to "C".
+LANG=3D causes nl_langinfo(CODESET) to return "ANSI_X3.4-1968" but iconv(3=
+)
+throws no error when it shall convert "\303\204\303\226\303\234\303\237".
+
+I get warning messages if i tell xorriso to aim for output charset UTF-8
+while LANG is empty and the file name contains non-ASCII characters:
+
+  (LANG=3D xorrisofs -o test.iso -output-charset UTF-8 '=C3=84=C3=96=C3=9C=
+=C3=9F')
+
+yields three times
+
+  libisofs: WARNING : Charset conversion error. Cannot convert =C3=84=C3=
+=96=C3=9C=C3=9F from ANSI_X3.4-1968 to UTF-8
+  libisofs: NOTE :  > Caused by: Charset conversion error
+
+Inspection of test.iso shows that the file name '=C3=84=C3=96=C3=9C=C3=9F'=
+ was defaulted to
+name '________'.
+
+Adding the other charset option
+
+  (LANG=3D xorrisofs -o test.iso \
+            -input-charset UTF-8 -output-charset UTF-8 '=C3=84=C3=96=C3=9C=
+=C3=9F')
+
+yields a run without warning messages resulting in Rock Ridge file name
+'=C3=84=C3=96=C3=9C=C3=9F'.
+
+So i assume that my proposal is a valid alternative to setting LANG=3DUTF-=
+8.
+Whether it is preferrable over setting LANG to UTF-8 would have to be
+discussed.
+At least it would be nice for me to know why LANG=3D causes trouble in
+the GRUB tests but not on my command line.
+(I see nothing in the xorriso runs of tests/util/grub-fs-tester.in which
+would be equivalent to the run which fails to convert '=C3=84=C3=96=C3=9C=
+=C3=9F' here.)
+
+
+Have a nice day :)
+
+Thomas
 
 
