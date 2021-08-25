@@ -1,72 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mImks-0005Ci-4A
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 02:51:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50442)
+	id 1mImy0-0002f3-Qk
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 03:04:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54526)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1mImkq-0005Ca-Sy
- for grub-devel@gnu.org; Wed, 25 Aug 2021 02:51:20 -0400
-Received: from mout.gmx.net ([212.227.17.22]:35725)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1mImko-0007Y7-Un
- for grub-devel@gnu.org; Wed, 25 Aug 2021 02:51:20 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1629874270;
- bh=IIzNujDLRU33yfhONaiGb8uBLzDrTh3hUNiKplNzWCU=;
- h=X-UI-Sender-Class:Subject:To:Cc:References:From:Date:In-Reply-To;
- b=THhTi1YkzSkGqnqpM3H122pEXcN3pP64gTJ9AFQjkU0Ea/RQPEa6HsPiz1u7bxFaj
- HBHQ4wsk6GdSCVECpsBah9zrzacodGtgyL8bA4p3TZVIicncSGtgZm+NIQUZl0p2Ud
- WSVQzAt2DpN3BigS8mcuyTc6Oo8C/54FdGsiehsc=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.123.35] ([88.152.144.157]) by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1M6ll8-1mOqki1eEY-008Nac; Wed, 25
- Aug 2021 08:51:10 +0200
-Subject: Re: [PATCH] fat: Allow out-of-range FAT modification timestamps
-To: Tomasz Kramkowski <tk@the-tk.com>
-Cc: =?UTF-8?Q?Na=c3=afm_Favier?= <n+grub@monade.li>,
- Daniel Kiper <dkiper@net-space.pl>,
- The development of GNU GRUB <grub-devel@gnu.org>
-References: <20210816145928.10518-1-tk@the-tk.com>
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Message-ID: <1a0f8d22-49e6-be03-6315-5ebcfff277b8@gmx.de>
-Date: Wed, 25 Aug 2021 08:51:09 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.13.0
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mImxz-0002eb-2v
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 03:04:55 -0400
+Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732]:42929)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mImxx-0002Xw-AY
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 03:04:54 -0400
+Received: by mail-qk1-x732.google.com with SMTP id t4so11646758qkb.9
+ for <grub-devel@gnu.org>; Wed, 25 Aug 2021 00:04:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=GhKkhfj5xzdinNc0LmLGLbUc24VE/KbeI4dWAdvXAyY=;
+ b=iGlmB7PPuZOoOGp7Gy+u2NGNYL/YL+khYLkVWjLpbQ4CMQ/L80KG9G3bR34TXUhF6j
+ OmhHJH5H+H+biQ0XSDRMTa/Ig8Q5TtXuxE2pK/svG/gpEknGeRtIQ2HqkHmKqajzuTLa
+ aKY++58XinNmiwtUljiOWj87Q0uYmJdWSuosmHSPeJk3zvmSpPbgL+hQTBw9ooo2j7Jn
+ P7zSfH3WfvKHeFSP9pHy41kiEzkysXVyukvV2SAPWB1EoTNhmQ3A2sdRUIs2FtT6ueNz
+ IVFeaeWTIR4ljAi3FCi2FiYFNdxwlE+w3zuQUlto+14jAd4hQ6xGws/nvh1H7B9Dt8rZ
+ se5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=GhKkhfj5xzdinNc0LmLGLbUc24VE/KbeI4dWAdvXAyY=;
+ b=TKEF8AXNuyLZxfGVtag/JfiWZOA2t/xDQIDwLBdYiyYkQ2y5KBwH3T9NgnMMrROzQ1
+ IzikoIDY1imkiHX41uQF/3mRUIsGmATwV+sX0S94M5IcOiWLHwkz91NmcVV86NyqgwCP
+ D94q53Rgey0FTTD0ALdARouAYc5c8VRa5WJLb696VXRVXycAvaEzBuzLLYai04HA9zjV
+ jZio80xNcnrBhKhqYLKeyv/rZYQyru9K1SjGl8i6QLrU9/wxyBPJ1xImdfc83FzKSGH3
+ Qt9sZC1kxW6e66GKNdkK0nN6id6t1WIRdAyq0Y4LO0dKe4bzF7o5y0PEFIZVKYwZ0Xhq
+ IDnA==
+X-Gm-Message-State: AOAM530fiHZuwdxbI+YJxPhfvb/6cXQBp3HOmstXunsZiRSvPlY1jH3f
+ 9kpYGDo31RAQ7ltfccgegRoJXBmJHWTIF1ee
+X-Google-Smtp-Source: ABdhPJzS87Ds+48vZjJmX4Ipz1lEor3zbLRfue/PgMO+rQTqv3E0kb04hslh/q0kYXDbNKK6Aimp8w==
+X-Received: by 2002:a37:8f44:: with SMTP id r65mr31134739qkd.20.1629875091637; 
+ Wed, 25 Aug 2021 00:04:51 -0700 (PDT)
+Received: from localhost.localdomain ([199.58.83.11])
+ by smtp.gmail.com with ESMTPSA id g1sm12444585qkd.89.2021.08.25.00.04.50
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 25 Aug 2021 00:04:51 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v2 2/8] tests: Fix partmap_test for arm*-efi,
+ disk numbering has changed
+Date: Wed, 25 Aug 2021 02:03:56 -0500
+Message-Id: <62ed781c88e60aee1048737e4e06557476f9659f.1629874373.git.development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1629874373.git.development@efficientek.com>
+References: <cover.1629874373.git.development@efficientek.com>
 MIME-Version: 1.0
-In-Reply-To: <20210816145928.10518-1-tk@the-tk.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:Q9qFk0qZJx1eM31/kJ6YQp8ALn3z6kWe/fPNN8NZMzMRMHyTVyR
- 6aQ4N5QUBD93DBxg5YTnZkwI5fV3RWFVtmc1eJB4zwvNZsikyUjRbUA+9/abSoQPfpVPots
- 5jBYz5jYZdo77nxGJndDtaA5P4sHwwAlYLHUWjZiB1spU4lY8QS/FN1AZi7a8pLlAdRcIPz
- c/YpPZT/4In9nC1NnC9CA==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:DsHH8PJmim8=:oB6OhNFEEIYCgBs695dKvA
- cz5PxadgnXhOP6zmE5mDw9rhsIknnO7jcGhwt2eGfL7jrj3bxzbMH6njS5Eh9BGrfljzS7qMH
- 9bAvC7zk2rhwa3ZEPN3iUnN3aarmFWw7A18hruJnA8R95YDsX5Y1ut9xy/BQs0x4l8l5Fr19z
- MuYw5nH37hOl1BZQVRSW+jm9iJFiTvoVtluH97QuPmAmNpmlaTi+1zkexPaIb9gP4QOBXaiaP
- 1raTSqDvtzhcVFV8hizjWXNsJ8eWSfjrx/W+1PVfzqjhrh/cLIa+ulic3WUCd6OEr+x5Mf8td
- Tznav1WaVV+0szmHOqHzzys0NOzVjUGckxJ8f+TztsmFjTltExFmqKNtNatmhntXO+MTQ/dxc
- yZSlJLtYKaN1uJQ7/2PaisR/PWxSVW41ovnyMbTpUsHruHeqegrwQeyqOxKoq8emWT2MlsuvE
- kv8icuUrx6D0Kk+h8/iqoDHdVAUjucfQb+g1/XQpP6h9xwRyazsJ7+SqM8ZBHk8ZL8+ppG/21
- jWmWCNz4o/+Tqe9eCmMWPAIiqNeB8a7SxaGKy296S64x6Am638grHVHay0WsnyF+60NF+qjU1
- ET2XLcMrS/CUI50L3Hvy9gQflnaIiRIK2E+e7ODoRiTmcFUD6+sgF6E/hkKnCYF/9l4Eca23w
- k4sCAsfzMIyNiaZsEHYaYrRr1EvoCPLnc3eoWsPbbpGwlOjeaTjuoecM+/6VEYrBU/IB+EfHM
- jJzARUxvskN6jk8d9k+0llgJtpXoqZDjpk4gayiDuYoZxz2NfowrpR8jTLNNnwP714yF/6Slw
- Z0rJUZraoFmeutDRlV32Y00afsPEDpYmyg6hiWHrmRuKGkXer9zB2qq5R2fsOGpUFqfRXaXa6
- FHWqp7ERCLEqVaiWS88Fy4/b/juJS+yHWZGgwmk0xDPMb7DdNhLhlD9vK4RXKJ1XIPyLrHWi5
- qHASqCeqmbcJVwTYstUxee+A7n37eYk8ERYdz6KkUWoABVfGyS5wHKIlEyTVnEeql8iW2gWxy
- EmkQ52r3Bd8iFc9t399dLsrbNTcU3oaIZ2Z0Lu0ClDN6n+4f8bfmVRgvLKxNHpI7iv24j0UH9
- XhGjzGpKn/BSLdqIR2JlroPGECsnoTLYSFfZMDmxwy4sj258U6ebpgVKQ==
-Received-SPF: pass client-ip=212.227.17.22; envelope-from=xypron.glpk@gmx.de;
- helo=mout.gmx.net
-X-Spam_score_int: -31
-X-Spam_score: -3.2
-X-Spam_bar: ---
-X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-1.305,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x732.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -80,88 +77,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2021 06:51:21 -0000
+X-List-Received-Date: Wed, 25 Aug 2021 07:04:55 -0000
 
-On 8/16/21 4:59 PM, Tomasz Kramkowski via Grub-devel wrote:
-> 20def1a3c introduced support for file modification times to allow
-> comparison of file ages on EFI systems. This patch used
-> grub_datetime2unixtime which uses a 32 bit unix timestamp and as a
-> result did not allow the full range of times that FAT timestamps do.
->
-> In some situations a file with a timestamp of 1970-01-01 gets
-> transferred to a FAT partition, the timestamp ends up as 2098-01-01
-> because of FAT's use of the 1980-01-01 DOS epoch and lack of negative
-> timestamps.
->
-> Since 2098 is after 2038, this date cannot fit in a 32 bit timestamp.
->
-> Ideally grub should use 64 bit timestamps but I have not investigated
-> what kind of work would be required to support this.
+Perhaps using a newer UEFI firmware is the reason for the created test disk
+showing up as hd2 instead of hd3.
 
-Field mtime of struct grub_dirhook_info is already 64bit. See commit
-81f1962393f4 ("fs: Use 64-bit type for filesystem timestamp"). Function
-grub_datetime2unixtime needs to be fixed: The 2037 check should be
-removed and the code has to be adjusted to correctly treat year 2100.
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ tests/partmap_test.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-grub_unixtime2datetime already handles 64bit timestamps but ignores that
-year 2100 is not a leap year:
-
-grub_unixtime2datetime(4107585600) =3D 2100-02-29 12:00:00
-
->
-> This fixes bug #60565.
->
-> Reported-by: Na=C3=AFm Favier <n+grub@monade.li>
-> Tested-by: Na=C3=AFm Favier <n+grub@monade.li>
-> Signed-off-by: Tomasz Kramkowski <tk@the-tk.com>
-> ---
->   grub-core/fs/fat.c | 7 ++++---
->   1 file changed, 4 insertions(+), 3 deletions(-)
->
-> diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-> index dd82e4ee3..34589d7db 100644
-> --- a/grub-core/fs/fat.c
-> +++ b/grub-core/fs/fat.c
-> @@ -1020,16 +1020,17 @@ grub_fat_dir (grub_device_t device, const char *=
-path, grub_fs_dir_hook_t hook,
->         info.mtimeset =3D grub_exfat_timestamp (grub_le_to_cpu32 (ctxt.e=
-ntry.type_specific.file.m_time),
->   					    ctxt.entry.type_specific.file.m_time_tenth,
->   					    &info.mtime);
-> +      if (info.mtimeset =3D=3D 0)
-> +	grub_dprintf("exfat", "invalid modification timestamp for %s\n", path)=
-;
-
-According to the commit message there is nothing invalid about the
-modification timestamp. It is a GRUB deficiency that it cannot handle
-the same date range as FAT and exFAT.
-
-So the message could be:
-"GRUB cannot handle the modification timestamp for %s".
-
->   #else
->         if (ctxt.dir.attr & GRUB_FAT_ATTR_VOLUME_ID)
->   	continue;
->         info.mtimeset =3D grub_fat_timestamp (grub_le_to_cpu16 (ctxt.dir=
-.w_time),
->   					  grub_le_to_cpu16 (ctxt.dir.w_date),
->   					  &info.mtime);
-> -#endif
->         if (info.mtimeset =3D=3D 0)
-> -	grub_error (GRUB_ERR_OUT_OF_RANGE,
-> -		    "invalid modification timestamp for %s", path);
-> +	grub_dprintf("fat", "invalid modification timestamp for %s\n", path);
-
-I suggest to use grub_error() for both messages.
-
-Best regards
-
-Heinrich
-
-> +#endif
->
->         if (hook (ctxt.filename, &info, hook_data))
->   	break;
->
+diff --git a/tests/partmap_test.in b/tests/partmap_test.in
+index 6ef518b0a..7353dc70e 100644
+--- a/tests/partmap_test.in
++++ b/tests/partmap_test.in
+@@ -89,7 +89,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	disk=arc/scsi0/disk0/rdisk0
+ 	;;
+     arm*-efi)
+-	disk=hd3
++	disk=hd2
+ 	;;
+     *)
+ 	disk=hd0
+-- 
+2.27.0
 
 
