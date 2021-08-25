@@ -1,69 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mImy6-0002m7-1w
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 03:05:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54558)
+	id 1mImyA-0002mj-5b
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 03:05:06 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54588)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mImy1-0002fL-2L
- for grub-devel@gnu.org; Wed, 25 Aug 2021 03:04:57 -0400
-Received: from mail-qk1-x72f.google.com ([2607:f8b0:4864:20::72f]:37761)
+ id 1mImy3-0002gn-6V
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 03:04:59 -0400
+Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829]:34392)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mImxx-0002WT-AZ
- for grub-devel@gnu.org; Wed, 25 Aug 2021 03:04:56 -0400
-Received: by mail-qk1-x72f.google.com with SMTP id 14so26038092qkc.4
- for <grub-devel@gnu.org>; Wed, 25 Aug 2021 00:04:50 -0700 (PDT)
+ id 1mImy0-0002bI-Br
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 03:04:58 -0400
+Received: by mail-qt1-x829.google.com with SMTP id e15so19039414qtx.1
+ for <grub-devel@gnu.org>; Wed, 25 Aug 2021 00:04:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=EwnzFyJiznmn8A1Ijvtz10MaQSW20eSRvmWmheyJfco=;
- b=DNK9frjwITx+GhdstzN4EwJurNTV5bNQQJwcfBXYtvPZGXS8pKwKaXvJkS00bgVANU
- B653JazE/tGchhAErlAqrapgmdcHq5iatsFGvmcsv1BMy5jZBo/7GpjanKDj68uYBkd6
- YY8fCf9oE6O84Mg+qGLEoDnEwhxcX2Ab4A5ztUTkRMahmwv3loK+4FDFxpN7/d6rS9VY
- 0rjTnfVC8VTPGFgYGKU2tB7uKDioIwQUoBJ+HDCy0/NDn91XBZhXDZdDxXd5EqGCzIYV
- Eu9QRhw40I3n+XVMXlKlS+1S0Day/CbKiLXKRcbE1VfxMURl+2Sauvfb+of0mdD/zi8R
- pPpg==
+ bh=LZDl8aov0fW3uuNaUhm+NeN5KWCzv4TvF7/Ys1mbsYI=;
+ b=rvpRDz2sUUrU3vnXDufTzc3a2gqkGI0VaNsTdArthS/GFoIz6PPlpGz8vShztMUyE0
+ 3x5WfzqpENfOHvyEsJXC9W742Aj160r+vzK7Ys62i3kIia8WhfcJEY4vIF2UDQUNGwxj
+ mu5CuTlqsJ+jhS6rSOJDJacsbKxoDbpzDkCc9tbtR3UB+A80WIRUevEnimblzuTbIVbe
+ mgnzzV0ICPDUSaDiOGxpGlh2uKK4w3psGc9WeKol3eShHsMPxfdRin5pw2aIOlp3KKC6
+ cMumjUQRyEK6psWoMD0fnM5O9gAY5fZLkqpzjV/Dgd+noBpF1G1MAHCAjNOn47lipzRS
+ Jo7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=EwnzFyJiznmn8A1Ijvtz10MaQSW20eSRvmWmheyJfco=;
- b=UKZhhaVdIRCfdHdSf6GK24BfY0Z/rQpNDhFkuxMcqzTKhLklpCYuftW8LUH7x6yq2D
- Og8Fp4gg970MY8wp5MvQ6OayHAGvNMZvlWj07yOzFsd2+m/f6iThjeoA3kQ3E2hN31E6
- b1uQWG5YZeyqmAYoRr5sGsiGg3o3LqAkDQy3KcXJNSFzKi2opy8wnFpFyzhFg53KjDOp
- AOaDzb8qEir/ooz8if7T56204llTB4XUpGcIcQ5a75+ktuI3BITfnJgj3GRA4KSVkK9o
- dhOc4rX17BPrGghLxad1HpZqvgFNDFc7WrfnrhsClDTFBRNv3shBkHyHb9hwqKCMifiQ
- hKvg==
-X-Gm-Message-State: AOAM5325j8D8z72+a2LSEs6ikNicd/6Jq/IujNyf15w7AyEmBv07LVmt
- KSS8lIKw6YmDO67FUDlNtNTy4VJTzV0Qe5A0
-X-Google-Smtp-Source: ABdhPJwvxsqBf/wHOXnlBI3ltwDdEA8jckuRJ0tzC6RistqFDb2MS+3mXj2MVS1sGVUuAVfxC8dnLw==
-X-Received: by 2002:a05:620a:1aa6:: with SMTP id
- bl38mr30670591qkb.36.1629875090163; 
- Wed, 25 Aug 2021 00:04:50 -0700 (PDT)
+ bh=LZDl8aov0fW3uuNaUhm+NeN5KWCzv4TvF7/Ys1mbsYI=;
+ b=tsemCijuT9ac6+n2iBi3YPwTzyHz0uyx9EintG9SpyA7RZc5g0tGNS+xAoRExwCJaz
+ k8j1OR6a4hOp4bbAvgQsR480wnwmyU8zmBswfGGq7S5pWJ7N+MKn7xu3FTjo5hvwo7dS
+ rGAizL3Xjvw5S3N1KRkTuuik1UKnu/xllmr+SBrUOWDdJBkwiCyIipgYq7Gla0zrdtid
+ 2XVHdnCGL4acSS5xWeFslDzfpD5KgSemNeRWWlPVJfRiu3Bd/QHoXbwOIaEA4xJY2oFv
+ fmgRprB8BOUHARSgGznWGTIOH++4moJO6le7WhEVPKA5PykFGn7/fcWkgG+JBQFsFb16
+ kB2g==
+X-Gm-Message-State: AOAM530tfiYgT6jRWfI+ewNaizU5vSRpa4rzPHedOmN8SmfJVjAk9tgu
+ yd/smfbyTHuPJOO5F30A2EQOltputnK1GUOy
+X-Google-Smtp-Source: ABdhPJy1ffKoYmEqWpacgdc8FFpfSHcd0GYFrt2ytYNFCyVz3T88z5ctAA7qODyOCy9q1TLUz3AUpA==
+X-Received: by 2002:ac8:4e48:: with SMTP id e8mr38316254qtw.366.1629875094808; 
+ Wed, 25 Aug 2021 00:04:54 -0700 (PDT)
 Received: from localhost.localdomain ([199.58.83.11])
- by smtp.gmail.com with ESMTPSA id g1sm12444585qkd.89.2021.08.25.00.04.48
+ by smtp.gmail.com with ESMTPSA id g1sm12444585qkd.89.2021.08.25.00.04.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 25 Aug 2021 00:04:49 -0700 (PDT)
+ Wed, 25 Aug 2021 00:04:54 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 1/8] tests: Make sure LANG is set properly for iso9660_test
-Date: Wed, 25 Aug 2021 02:03:55 -0500
-Message-Id: <17ddccb2ea35790b2effaf6bbe7d9acc4628f48c.1629874373.git.development@efficientek.com>
+Subject: [PATCH v2 4/8] tests: Fail immediately when grub-shell fails and do
+ not occlude the error code
+Date: Wed, 25 Aug 2021 02:03:58 -0500
+Message-Id: <562d74a49a2beb7c68e1a9e4cf96fb9c9873defc.1629874373.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1629874373.git.development@efficientek.com>
 References: <cover.1629874373.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72f;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72f.google.com
-X-Spam_score_int: 0
-X-Spam_score: 0.0
-X-Spam_bar: /
-X-Spam_report: (0.0 / 5.0 requ) DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::829;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x829.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -77,37 +77,305 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2021 07:04:57 -0000
+X-List-Received-Date: Wed, 25 Aug 2021 07:04:59 -0000
 
-LANG must be set to something that supports international characters,
-otherwise xorriso will refuse to include the file with name having
-international characters, causing the test to fail. So if LANG is not set,
-set it to en_US.UTF-8, a very common UTF-8 locale. And if it is set, but
-does not look like a UTF-8 locale, print a warning so the user will have a
-clue as to why the iso9660_test might be failing.
+If grub-shell fails, that means that whatever was being tested was not
+actually tested. So fail immediately. Sometimes grub-shell is not the last
+command in a pipeline of several commands, and in this case the failed error
+code can be hidden by a later failing command or hidden when 'set -e' is not
+set and there are subsequent successful commands. When the test script fails
+because of a failure in grub-shell, then test script should exit with the
+failed exit code of grub-shell.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/iso9660_test.in | 6 ++++++
- 1 file changed, 6 insertions(+)
+ tests/ahci_test.in             | 6 +++++-
+ tests/cdboot_test.in           | 3 ++-
+ tests/core_compress_test.in    | 6 ++++--
+ tests/ehci_test.in             | 6 +++++-
+ tests/fddboot_test.in          | 3 ++-
+ tests/grub_cmd_date.in         | 3 ++-
+ tests/grub_cmd_test.in         | 1 +
+ tests/grub_script_blockarg.in  | 2 +-
+ tests/grub_script_expansion.in | 3 ++-
+ tests/gzcompress_test.in       | 3 ++-
+ tests/hddboot_test.in          | 3 ++-
+ tests/lzocompress_test.in      | 3 ++-
+ tests/netboot_test.in          | 3 ++-
+ tests/ohci_test.in             | 6 +++++-
+ tests/partmap_test.in          | 4 ++--
+ tests/pata_test.in             | 3 ++-
+ tests/test_sha512sum.in        | 1 +
+ tests/uhci_test.in             | 6 +++++-
+ tests/xzcompress_test.in       | 3 ++-
+ 19 files changed, 49 insertions(+), 19 deletions(-)
 
-diff --git a/tests/iso9660_test.in b/tests/iso9660_test.in
-index 571b938d7..37b1d30af 100644
---- a/tests/iso9660_test.in
-+++ b/tests/iso9660_test.in
-@@ -7,6 +7,12 @@ if ! which xorriso >/dev/null 2>&1; then
+diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+index d844fe680..30dc9d31a 100644
+--- a/tests/ahci_test.in
++++ b/tests/ahci_test.in
+@@ -41,7 +41,11 @@ echo "hello" > "$outfile"
+ 
+ tar cf "$imgfile" "$outfile"
+ 
+-if [ "$(echo "nativedisk; source '(ahci0)/$outfile';" | "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none -device ahci,id=ahci -device ide-hd,drive=disk,bus=ahci.0 " | tail -n 1)" != "Hello World" ]; then
++echo "nativedisk; source '(ahci0)/$outfile';" |
++    "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none
++				-device ahci,id=ahci
++				-device ide-hd,drive=disk,bus=ahci.0" >$outfile
++if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
+    rm "$imgfile"
+    rm "$outfile"
+    exit 1
+diff --git a/tests/cdboot_test.in b/tests/cdboot_test.in
+index 75acdfedb..7229f79fb 100644
+--- a/tests/cdboot_test.in
++++ b/tests/cdboot_test.in
+@@ -34,6 +34,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	exit 0;;
+ esac
+ 
+-if [ "$(echo hello | "${grubshell}" --boot=cd)" != "Hello World" ]; then
++v=`echo hello | "${grubshell}" --boot=cd`
++if [ "$v" != "Hello World" ]; then
+    exit 1
+ fi
+diff --git a/tests/core_compress_test.in b/tests/core_compress_test.in
+index 9d216ebcf..90dd00607 100644
+--- a/tests/core_compress_test.in
++++ b/tests/core_compress_test.in
+@@ -27,10 +27,12 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ esac
+ 
+ 
+-if [ "$(echo hello | "${grubshell}" --grub-mkimage-extra=--compress=xz)" != "Hello World" ]; then
++v=`echo hello | "${grubshell}" --grub-mkimage-extra=--compress=xz`
++if [ "$v" != "Hello World" ]; then
+    exit 1
+ fi
+ 
+-if [ "$(echo hello | "${grubshell}" --grub-mkimage-extra=--compress=none)" != "Hello World" ]; then
++v=`echo hello | "${grubshell}" --grub-mkimage-extra=--compress=none`
++if [ "$v" != "Hello World" ]; then
+    exit 1
+ fi
+diff --git a/tests/ehci_test.in b/tests/ehci_test.in
+index b197f8cdc..64bd80070 100644
+--- a/tests/ehci_test.in
++++ b/tests/ehci_test.in
+@@ -41,7 +41,11 @@ echo "hello" > "$outfile"
+ 
+ tar cf "$imgfile" "$outfile"
+ 
+-if [ "$(echo "nativedisk; source '(usb0)/$outfile';" | "${grubshell}" --qemu-opts="-device ich9-usb-ehci1 -drive id=my_usb_disk,file=$imgfile,if=none -device usb-storage,drive=my_usb_disk" | tail -n 1)" != "Hello World" ]; then
++echo "nativedisk; source '(usb0)/$outfile';" |
++    "${grubshell}" --qemu-opts="-device ich9-usb-ehci1
++				-drive id=my_usb_disk,file=$imgfile,if=none
++				-device usb-storage,drive=my_usb_disk" >$outfile
++if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
+    rm "$imgfile"
+    rm "$outfile"
+    exit 1
+diff --git a/tests/fddboot_test.in b/tests/fddboot_test.in
+index 2d7dfc889..1bbe60ee5 100644
+--- a/tests/fddboot_test.in
++++ b/tests/fddboot_test.in
+@@ -46,6 +46,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	exit 0;;
+ esac
+ 
+-if [ "$(echo hello | "${grubshell}" --boot=fd --mkrescue-arg="--compress=xz --fonts= --locales= --themes= -no-pad")" != "Hello World" ]; then
++v=`echo hello | "${grubshell}" --boot=fd --mkrescue-arg="--compress=xz --fonts= --locales= --themes= -no-pad"`
++if [ "$v" != "Hello World" ]; then
+    exit 1
+ fi
+diff --git a/tests/grub_cmd_date.in b/tests/grub_cmd_date.in
+index f7c9ca004..f9156691e 100644
+--- a/tests/grub_cmd_date.in
++++ b/tests/grub_cmd_date.in
+@@ -9,7 +9,8 @@ if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = sparc64-ieee1275 ];
+ fi
+ 
+ pdt="$(date -u +%s)"
+-dt=`echo date | @builddir@/grub-shell | sed 's, [A-Z][a-z]*$,,'`
++dt=`echo date | @builddir@/grub-shell`
++dt=`echo "$dt" | sed 's, [A-Z][a-z]*$,,'`
+ dtg="$(date -u -d "$dt" +%s)"
+ ndt="$(date -u +%s)"
+ 
+diff --git a/tests/grub_cmd_test.in b/tests/grub_cmd_test.in
+index 3399eb292..dac6f7d6a 100644
+--- a/tests/grub_cmd_test.in
++++ b/tests/grub_cmd_test.in
+@@ -1,4 +1,5 @@
+ #! @BUILD_SHEBANG@
++set -e
+ 
+ # create a randome file
+ empty="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+diff --git a/tests/grub_script_blockarg.in b/tests/grub_script_blockarg.in
+index 6ea9b8c3d..6152cc141 100644
+--- a/tests/grub_script_blockarg.in
++++ b/tests/grub_script_blockarg.in
+@@ -1,4 +1,4 @@
+-#! @BUILD_SHEBANG@
++#! @BUILD_SHEBANG@ -e
+ 
+ # Run GRUB script in a Qemu instance
+ # Copyright (C) 2010  Free Software Foundation, Inc.
+diff --git a/tests/grub_script_expansion.in b/tests/grub_script_expansion.in
+index 9d0dcdd29..98d5a9068 100644
+--- a/tests/grub_script_expansion.in
++++ b/tests/grub_script_expansion.in
+@@ -17,7 +17,8 @@ set -e
+ # You should have received a copy of the GNU General Public License
+ # along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+ 
+-disks=`echo ls | @builddir@/grub-shell| grep -av '^Network protocols:$'| grep -av '^tftp http $'`
++disks=`echo ls | @builddir@/grub-shell`
++disks=`echo "$disks"| grep -av '^Network protocols:$'| grep -av '^tftp http $'`
+ other=`echo insmod regexp\; echo \* | @builddir@/grub-shell`
+ for d in $disks; do
+     if echo "$d" |grep ',' >/dev/null; then
+diff --git a/tests/gzcompress_test.in b/tests/gzcompress_test.in
+index 42c8fe7c4..572b2a1a5 100644
+--- a/tests/gzcompress_test.in
++++ b/tests/gzcompress_test.in
+@@ -24,6 +24,7 @@ if ! which gzip >/dev/null 2>&1; then
     exit 77
  fi
  
-+if [ -z "$LANG" ]; then
-+   export LANG=en_US.UTF-8
-+elif [ -n "${LANG##*UTF*}" ]; then
-+   echo "WARNING: LANG=$LANG appears to not be unicode, international file test may fail."
-+fi
-+
- "@builddir@/grub-fs-tester" joliet
- "@builddir@/grub-fs-tester" rockridge
- "@builddir@/grub-fs-tester" rockridge_joliet
+-if [ "$(echo hello | "${grubshell}" --mkrescue-arg=--compress=gz)" != "Hello World" ]; then
++v=`echo hello | "${grubshell}" --mkrescue-arg=--compress=gz`
++if [ "$v" != "Hello World" ]; then
+    exit 1
+ fi
+diff --git a/tests/hddboot_test.in b/tests/hddboot_test.in
+index 6d70847a5..abe3e0ae1 100644
+--- a/tests/hddboot_test.in
++++ b/tests/hddboot_test.in
+@@ -31,7 +31,8 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	exit 0;;
+ esac
+ 
+-if [ "$(echo hello | "${grubshell}" --boot=hd)" != "Hello World" ]; then
++v=`echo hello | "${grubshell}" --boot=hd`
++if [ "$v" != "Hello World" ]; then
+    exit 1
+ fi
+ 
+diff --git a/tests/lzocompress_test.in b/tests/lzocompress_test.in
+index 4e5f7e078..8f08a8046 100644
+--- a/tests/lzocompress_test.in
++++ b/tests/lzocompress_test.in
+@@ -24,6 +24,7 @@ if ! which lzop >/dev/null 2>&1; then
+    exit 77
+ fi
+ 
+-if [ "$(echo hello | "${grubshell}" --mkrescue-arg=--compress=lzo)" != "Hello World" ]; then
++v=`echo hello | "${grubshell}" --mkrescue-arg=--compress=lzo`
++if [ "$v" != "Hello World" ]; then
+    exit 1
+ fi
+diff --git a/tests/netboot_test.in b/tests/netboot_test.in
+index 9f71e3d88..6a1d95a22 100644
+--- a/tests/netboot_test.in
++++ b/tests/netboot_test.in
+@@ -40,6 +40,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	exit 0;;
+ esac
+ 
+-if [ "$(echo hello | "${grubshell}" --boot=net)" != "Hello World" ]; then
++v=`echo hello | "${grubshell}" --boot=net`
++if [ "$v" != "Hello World" ]; then
+    exit 1
+ fi
+diff --git a/tests/ohci_test.in b/tests/ohci_test.in
+index 8693f8c47..cc35f67a9 100644
+--- a/tests/ohci_test.in
++++ b/tests/ohci_test.in
+@@ -41,7 +41,11 @@ echo "hello" > "$outfile"
+ 
+ tar cf "$imgfile" "$outfile"
+ 
+-if [ "$(echo "nativedisk; source '(usb0)/$outfile';" | "${grubshell}" --qemu-opts="-device pci-ohci -drive id=my_usb_disk,file=$imgfile,if=none -device usb-storage,drive=my_usb_disk" | tail -n 1)" != "Hello World" ]; then
++echo "nativedisk; source '(usb0)/$outfile';" |
++    "${grubshell}" --qemu-opts="-device pci-ohci
++				-drive id=my_usb_disk,file=$imgfile,if=none
++				-device usb-storage,drive=my_usb_disk" >$outfile
++if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
+    rm "$imgfile"
+    rm "$outfile"
+    exit 1
+diff --git a/tests/partmap_test.in b/tests/partmap_test.in
+index 7353dc70e..5f18ab51c 100644
+--- a/tests/partmap_test.in
++++ b/tests/partmap_test.in
+@@ -58,8 +58,8 @@ list_parts () {
+     shift
+ 
+     echo ls | "${grubshell}" --disk="${imgfile}" \
+-	--modules=$mod | tr -d "\n\r" > "${outfile}"
+-    cat "${outfile}"
++	--modules=$mod > "${outfile}"
++    cat "${outfile}" | tr -d "\n\r"
+     echo
+ }
+ 
+diff --git a/tests/pata_test.in b/tests/pata_test.in
+index 4b18fdef3..3d19cecde 100644
+--- a/tests/pata_test.in
++++ b/tests/pata_test.in
+@@ -45,7 +45,8 @@ echo "hello" > "$outfile"
+ 
+ tar cf "$imgfile" "$outfile"
+ 
+-if [ "$(echo "nativedisk; source '($indisk)/$outfile';" | "${grubshell}" --qemu-opts="-$disk $imgfile")" != "Hello World" ]; then
++v=`echo "nativedisk; source '($indisk)/$outfile';" | "${grubshell}" --qemu-opts="-$disk $imgfile"`
++if [ "$v" != "Hello World" ]; then
+    rm "$imgfile"
+    rm "$outfile"
+    exit 1
+diff --git a/tests/test_sha512sum.in b/tests/test_sha512sum.in
+index 027092a8b..d97b7ae2c 100644
+--- a/tests/test_sha512sum.in
++++ b/tests/test_sha512sum.in
+@@ -1,4 +1,5 @@
+ #! @BUILD_SHEBANG@
++set -e
+ 
+ # create a randome file
+ file="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+diff --git a/tests/uhci_test.in b/tests/uhci_test.in
+index f0eec5032..6aab10ba6 100644
+--- a/tests/uhci_test.in
++++ b/tests/uhci_test.in
+@@ -41,7 +41,11 @@ echo "hello" > "$outfile"
+ 
+ tar cf "$imgfile" "$outfile"
+ 
+-if [ "$(echo "nativedisk; source '(usb0)/$outfile';" | "${grubshell}" --qemu-opts="-device ich9-usb-uhci1 -drive id=my_usb_disk,file=$imgfile,if=none -device usb-storage,drive=my_usb_disk" | tail -n 1)" != "Hello World" ]; then
++echo "nativedisk; source '(usb0)/$outfile';" |
++    "${grubshell}" --qemu-opts="-device ich9-usb-uhci1
++				-drive id=my_usb_disk,file=$imgfile,if=none
++				-device usb-storage,drive=my_usb_disk" >$outfile
++if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
+    rm "$imgfile"
+    rm "$outfile"
+    exit 1
+diff --git a/tests/xzcompress_test.in b/tests/xzcompress_test.in
+index 03bfb5e95..61acba33b 100644
+--- a/tests/xzcompress_test.in
++++ b/tests/xzcompress_test.in
+@@ -24,6 +24,7 @@ if ! which xz >/dev/null 2>&1; then
+    exit 77
+ fi
+ 
+-if [ "$(echo hello | "${grubshell}" --mkrescue-arg=--compress=xz)" != "Hello World" ]; then
++v=`echo hello | "${grubshell}" --mkrescue-arg=--compress=xz`
++if [ "$v" != "Hello World" ]; then
+    exit 1
+ fi
 -- 
 2.27.0
 
