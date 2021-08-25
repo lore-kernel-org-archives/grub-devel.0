@@ -1,63 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mImyF-0002wa-Ld
+	id 1mImyG-0002wt-Im
 	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 03:05:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54590)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54618)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mImy3-0002gy-8r
- for grub-devel@gnu.org; Wed, 25 Aug 2021 03:04:59 -0400
-Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834]:37628)
+ id 1mImy4-0002lJ-Rj
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 03:05:01 -0400
+Received: from mail-qt1-x836.google.com ([2607:f8b0:4864:20::836]:40815)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mImy1-0002d4-AE
- for grub-devel@gnu.org; Wed, 25 Aug 2021 03:04:58 -0400
-Received: by mail-qt1-x834.google.com with SMTP id l24so19036453qtj.4
- for <grub-devel@gnu.org>; Wed, 25 Aug 2021 00:04:56 -0700 (PDT)
+ id 1mImy2-0002ej-VF
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 03:05:00 -0400
+Received: by mail-qt1-x836.google.com with SMTP id c19so8169788qte.7
+ for <grub-devel@gnu.org>; Wed, 25 Aug 2021 00:04:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=yuon8aeI1hp3/+XhQyOgq7lTAjV+WvSWQqF/VXeewMs=;
- b=pCGlPHp/r/k4RcOe+zYoLNIM8D6HX1+PpQZMQDgRK7oGLBEHuVmN/G/DDGFAuuxqrU
- ZGMCDEjski270zbUq/yK9j35UFRY7prkhdm5qH8WeUZOOgM/P1Q7XjWcKoOorDpqCwxM
- ZV+8qRtFN1LqWc6ZnSkSbV8UzHQvHr5WqvtxHlQY48DtqM/9Aa0TRxyYh4Q//nZ+qnbN
- Smw4oKtF3lm9Zc75OjE9OcShzRXeANdg+NBkbO+x73PKIRQexsxu9cal0YOl2sMXtXqG
- 71TNbAm/San9vNtDbD4UhkbBkaYauztvAMuaJAfoawfG627TXUjzUv/WEPytySfX66TZ
- vQ/Q==
+ bh=/+y9fjj9nEPmO3NX+2vnnUmx+z73fpy8P0V9CCQgaAA=;
+ b=Nkdk1KFQL1sPBM2uK2VlnIzjVcFKdqZ/ahU9w6KE3COM1lbRVCy4T3m/TglP05z9sq
+ yoUkGU/fUESngjhFb57fGm76x4ok/LQMTRL2B1rW3zqZCH/IHwaPJho2Sxm9vSqL6tMH
+ e3O/6V4ZZojx1vjAoqwPu4lTSi59f9OS8xwvMtbWqqx6dJgt+AT7uw0OLYJ/ZdXRa913
+ XNbxOBx2w5ZT+/WAhflfqL9KNYMqAOLk1L9q0kdx/Njy2rcPWH5ZnAD4S9acZlEa5rEU
+ lztVzZGXzvSUKRVMCuUyDrYtwCaNfrEv6+mhzrKn5dOYPJlA0rDiJUF4S04Z9ouyarrW
+ 4S2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=yuon8aeI1hp3/+XhQyOgq7lTAjV+WvSWQqF/VXeewMs=;
- b=sM05BI4+ZjmX4lxFQSI5B7r/0vWakreDWt7uaxEoKULmB0ioUSOAUf1h4/XJbkgcv6
- 08hSc0ixA4+4ktqpPLVHuhaNj1Z8HaHdMpX8qlMUMVB4BpDonbEY7S0HmgtiiPRCziKD
- h2LcOqQ0OtzQ2G4EvBpPbvEtGuv/JWwEgB1Hxcjwyo3Tz7HXjqYnkpUNEeDMuZGTzBtK
- lOyWdwdQi4K6tZ4IDpMybAi1iNCkA4SGISet8xgSVZoQMiC9vVL6lnuhxAZ5sYEAmi+M
- wNyewpLic7PMbVaWxamNCuPtI1BqQGqzpxn6QJxkH7G/O7teLN/UmemETHW7DViDjyJg
- eORQ==
-X-Gm-Message-State: AOAM532EmXw33GhCDOEz3pZA2O51cMwe1GEtYhHlbOtO8E8A0agyJ8Bp
- qjBJ0gPRKUcp9TjLDutjvIja9dus/xl04gYN
-X-Google-Smtp-Source: ABdhPJx2l3BgUji7ce5At+YJe3YRq6mAqSgPfA1onngqYgRIwcPJKjX9FVvbpHBXZkEMKrQoSt8F2A==
-X-Received: by 2002:ac8:59c4:: with SMTP id f4mr38676273qtf.334.1629875096288; 
- Wed, 25 Aug 2021 00:04:56 -0700 (PDT)
+ bh=/+y9fjj9nEPmO3NX+2vnnUmx+z73fpy8P0V9CCQgaAA=;
+ b=NiPTejYAM2BkTgWoZgKwP4q7vC3vXQkRJWKpIO1JZJsoogdwmMsBUQATuHKQM2valB
+ Z5S8WBgylnl2Yt9GdShxhj75+2C2r+1atCqWZJ1fu3h9fo2duadR7vUDQ9LyFxGlhZeD
+ /G47Wd36Stgof6MOkl4TcazugHZwE6xXH/TRySG5IjkJCsFr0BdVHFPZRTTr5LR+64CZ
+ fBvIFiL9QoyDutZqBxC1qCal6MlzSb2+B05F/svM8lII4QiPqYDSiA9sdRNqE44QsbUl
+ HJnamjSAKUPESedz11l0cUoZJob/rSpbfXVCiEZW1w5X8Kjx1y7M4gQeEEZTrY1Jm9V1
+ hMog==
+X-Gm-Message-State: AOAM533ppqAu3dtTUgf6kJa0nO3y52Zax8CNWLO4DHI/0OXWPsFvtzi5
+ X5I/tth+OfgTu0nGkuBmWe7ROYaIG3//30Qz
+X-Google-Smtp-Source: ABdhPJxoBsganMAZ6xwuMeEimYw4vkinJ9XI8eng+70Sqd2s5TKeHdMK2t/HI3Z531F9G0JnGSfqJA==
+X-Received: by 2002:ac8:53d6:: with SMTP id c22mr31420478qtq.38.1629875097748; 
+ Wed, 25 Aug 2021 00:04:57 -0700 (PDT)
 Received: from localhost.localdomain ([199.58.83.11])
- by smtp.gmail.com with ESMTPSA id g1sm12444585qkd.89.2021.08.25.00.04.55
+ by smtp.gmail.com with ESMTPSA id g1sm12444585qkd.89.2021.08.25.00.04.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 25 Aug 2021 00:04:55 -0700 (PDT)
+ Wed, 25 Aug 2021 00:04:57 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 5/8] tests: Make setup errors in grub-fs-tester hard errors
-Date: Wed, 25 Aug 2021 02:03:59 -0500
-Message-Id: <af85ae97f6776e22540bca60b314810dc38b3ec3.1629874373.git.development@efficientek.com>
+Subject: [PATCH v2 6/8] tests: A failure of mktemp should cause the test
+ script to exit with code 99
+Date: Wed, 25 Aug 2021 02:04:00 -0500
+Message-Id: <fcb2b7a066caf2cff38eebace616e293fd9c4e70.1629874373.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1629874373.git.development@efficientek.com>
 References: <cover.1629874373.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::834;
- envelope-from=development@efficientek.com; helo=mail-qt1-x834.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::836;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x836.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -76,69 +77,207 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2021 07:04:59 -0000
+X-List-Received-Date: Wed, 25 Aug 2021 07:05:06 -0000
 
-When a test program fails because it failed to setup the test properly, this
-does not indicate a failure in what is attempting to be tested because the
-test is never run. So exit with a hard error exit status to note this
-difference. This will allow easier detection of tests that are not actually
-being run and those that are really failing.
+A test exiting with code 99 means that there was an error in the test itself
+and not a failure in the thing being tested (also known as a hard error).
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-fs-tester.in | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ tests/ahci_test.in            | 4 ++--
+ tests/ehci_test.in            | 4 ++--
+ tests/gettext_strings_test.in | 2 +-
+ tests/grub_cmd_test.in        | 6 +++---
+ tests/grub_script_blockarg.in | 2 +-
+ tests/ohci_test.in            | 4 ++--
+ tests/partmap_test.in         | 4 ++--
+ tests/pata_test.in            | 4 ++--
+ tests/syslinux_test.in        | 2 +-
+ tests/test_sha512sum.in       | 6 +++---
+ tests/uhci_test.in            | 4 ++--
+ 11 files changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index 4213b7bfc..eacb1e0a7 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -6,7 +6,8 @@ fs="$1"
+diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+index 30dc9d31a..a2bcff6b9 100644
+--- a/tests/ahci_test.in
++++ b/tests/ahci_test.in
+@@ -34,8 +34,8 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	exit 0;;
+ esac
  
- GRUBFSTEST="@builddir@/grub-fstest"
+-imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+-outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
++outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
  
--tempdir=`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
-+tempdir=`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` ||
-+{ echo "Failed to make temporary directory"; exit 99; }
+ echo "hello" > "$outfile"
  
- # This wrapper is to ease insertion of valgrind or time statistics
- run_it () {
-@@ -273,7 +274,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 	    done
- 	    if test "$CFILESRC" = "" ; then
- 		echo "Couldn't find compressible file" >&2
--		exit 1
-+		exit 99
- 	    fi
- 	    case x"$fs" in
- 		    # FS LIMITATION: 8.3 names
-@@ -616,7 +617,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		    mkdir -p "$MNTPOINTRO"
- 		    for i in $(range 0 $((NDEVICES-1)) 1); do
- 			dd if=/dev/zero of="$FSIMAGEP${i}.img" count=1 bs=1 seek=$((DISKSIZE-1)) &> /dev/null
--			LODEVICE=$(losetup --find --show "$FSIMAGEP${i}.img")
-+			LODEVICE=$(losetup --find --show "$FSIMAGEP${i}.img") || exit 99
- 			LODEVICES="$LODEVICES $LODEVICE"
- 			if test "$i" = 0; then
- 			    MOUNTDEVICE="$LODEVICE"
-@@ -820,7 +821,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		    "mkfs.xfs" -m crc=1 -b size=$BLKSIZE -s size=$SECSIZE -L "$FSLABEL" -q "${MOUNTDEVICE}" ;;
- 		*)
- 		    echo "Add appropriate mkfs command here"
--		    exit 1
-+		    exit 99
- 		    ;;
- 	    esac
- 	    BASEFILE="1.img"
-@@ -926,7 +927,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 			for i in $(range 0 $((NDEVICES-1)) 1); do
- 			    rm "$FSIMAGEP${i}.img"
- 			done
--			exit 1;
-+			exit 99;
- 		    fi
- 		    ;;
- 	    esac
+diff --git a/tests/ehci_test.in b/tests/ehci_test.in
+index 64bd80070..da7652bd3 100644
+--- a/tests/ehci_test.in
++++ b/tests/ehci_test.in
+@@ -34,8 +34,8 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	exit 0;;
+ esac
+ 
+-imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+-outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
++outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ 
+ echo "hello" > "$outfile"
+ 
+diff --git a/tests/gettext_strings_test.in b/tests/gettext_strings_test.in
+index 813999ebe..1c37fe41b 100644
+--- a/tests/gettext_strings_test.in
++++ b/tests/gettext_strings_test.in
+@@ -2,7 +2,7 @@
+ 
+ cd '@srcdir@'
+ 
+-tdir="$(mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX")"
++tdir="$(mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX")" || exit 99
+ 
+ xgettext -f po/POTFILES.in -L C -o "$tdir/"skip.pot -x po/grub.pot --keyword=grub_util_info --keyword=grub_dprintf:1,2 --keyword=grub_register_command --keyword=grub_register_extcmd --keyword=grub_efiemu_resolve_symbol --keyword=grub_efiemu_register_symbol --keyword=grub_dl_load --keyword=grub_crypto_lookup_md_by_name --keyword=grub_crypto_lookup_cipher_by_name --keyword=grub_efiemu_resolve_symbol --keyword=alias --keyword=grub_ieee1275_get_property:2 --keyword=grub_ieee1275_find_device --keyword=grub_ieee1275_get_integer_property:2 --keyword=INIT_IEEE1275_COMMON:2  --keyword=grub_boot_time --keyword=grub_env_get --keyword=grub_env_set --keyword=grub_register_variable_hook --keyword=grub_fatal --keyword=__asm__ --keyword=volatile --keyword=__volatile__  --keyword=grub_error:2 --from-code=iso-8859-1
+ xgettext -f po/POTFILES.in -L C -o "$tdir/"skip2.pot -x po/grub.pot --keyword=volatile:2 --keyword=__volatile__:2 --keyword=grub_dprintf:2 --from-code=iso-8859-1
+diff --git a/tests/grub_cmd_test.in b/tests/grub_cmd_test.in
+index dac6f7d6a..043c3a634 100644
+--- a/tests/grub_cmd_test.in
++++ b/tests/grub_cmd_test.in
+@@ -2,8 +2,8 @@
+ set -e
+ 
+ # create a randome file
+-empty="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+-non_empty="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++empty="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
++non_empty="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ cat >$non_empty <<EOF
+ hello world!
+ EOF
+@@ -21,7 +21,7 @@ else
+ fi
+ 
+ 
+-outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ @builddir@/grub-shell --files=$grub_empty=$empty  --files=$grub_non_empty=$non_empty>$outfile <<EOF
+ if ! test -f $grub_empty; then
+   echo FAIL1
+diff --git a/tests/grub_script_blockarg.in b/tests/grub_script_blockarg.in
+index 6152cc141..6d63a345a 100644
+--- a/tests/grub_script_blockarg.in
++++ b/tests/grub_script_blockarg.in
+@@ -27,7 +27,7 @@ cmd='test_blockarg { true }'
+ v=`echo "$cmd" | @builddir@/grub-shell`
+ error_if_not "$v" '{ true }'
+ 
+-tmp=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
++tmp=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 99
+ cmd='test_blockarg { test_blockarg { true } }'
+ echo "$cmd" | @builddir@/grub-shell >$tmp
+ error_if_not "`head -n1 $tmp|tail -n1`" '{ test_blockarg { true } }'
+diff --git a/tests/ohci_test.in b/tests/ohci_test.in
+index cc35f67a9..c55aad4ad 100644
+--- a/tests/ohci_test.in
++++ b/tests/ohci_test.in
+@@ -34,8 +34,8 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	exit 0;;
+ esac
+ 
+-imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+-outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
++outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ 
+ echo "hello" > "$outfile"
+ 
+diff --git a/tests/partmap_test.in b/tests/partmap_test.in
+index 5f18ab51c..7906db43d 100644
+--- a/tests/partmap_test.in
++++ b/tests/partmap_test.in
+@@ -101,8 +101,8 @@ if ! which parted >/dev/null 2>&1; then
+    exit 77
+ fi
+ 
+-imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+-outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
++outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ 
+ #
+ # MSDOS partition types
+diff --git a/tests/pata_test.in b/tests/pata_test.in
+index 3d19cecde..0db4778d7 100644
+--- a/tests/pata_test.in
++++ b/tests/pata_test.in
+@@ -38,8 +38,8 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	;;
+ esac
+ 
+-imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+-outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
++outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ 
+ echo "hello" > "$outfile"
+ 
+diff --git a/tests/syslinux_test.in b/tests/syslinux_test.in
+index 4ea86390e..44d3cdf7a 100644
+--- a/tests/syslinux_test.in
++++ b/tests/syslinux_test.in
+@@ -2,7 +2,7 @@
+ 
+ set -e
+ 
+-outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ 
+ "@builddir@/grub-syslinux2cfg" -r "@abs_top_srcdir@/tests/syslinux/ubuntu10.04" "@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/isolinux.cfg" -o "$outfile"
+ 
+diff --git a/tests/test_sha512sum.in b/tests/test_sha512sum.in
+index d97b7ae2c..b2bd89609 100644
+--- a/tests/test_sha512sum.in
++++ b/tests/test_sha512sum.in
+@@ -2,7 +2,7 @@
+ set -e
+ 
+ # create a randome file
+-file="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++file="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ cat >$file <<EOF
+ hello world!
+ EOF
+@@ -16,12 +16,12 @@ else
+ fi
+ 
+ 
+-outfile1="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++outfile1="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ @builddir@/grub-shell --files=/boot/grub/file=$file >$outfile1 <<EOF
+ sha512sum $grub_file
+ EOF
+ 
+-outfile2="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++outfile2="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ sha512sum $file >$outfile2
+ 
+ SHA1=`cat $outfile1 | tr -d '\n' | cut -f1 -d\ `
+diff --git a/tests/uhci_test.in b/tests/uhci_test.in
+index 6aab10ba6..193129687 100644
+--- a/tests/uhci_test.in
++++ b/tests/uhci_test.in
+@@ -34,8 +34,8 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	exit 0;;
+ esac
+ 
+-imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+-outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
++outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+ 
+ echo "hello" > "$outfile"
+ 
 -- 
 2.27.0
 
