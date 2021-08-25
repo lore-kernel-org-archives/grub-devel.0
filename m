@@ -1,67 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mIpIQ-00010P-LD
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 05:34:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36458)
+	id 1mIq9e-0006ed-Bz
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 06:29:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47430)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mIpIO-0000zQ-LX
- for grub-devel@gnu.org; Wed, 25 Aug 2021 05:34:08 -0400
-Received: from mout.gmx.net ([212.227.17.22]:55823)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mIq9c-0006eU-Mn
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 06:29:08 -0400
+Received: from mout.gmx.net ([212.227.15.19]:46157)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mIpIM-0004ww-RS
- for grub-devel@gnu.org; Wed, 25 Aug 2021 05:34:08 -0400
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mIq9a-0000nr-Rd
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 06:29:08 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1629884043;
- bh=+X6RDONexp2YNE9UYhEZIPguipBjI00w9J7Zc497JTw=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=bRCaJcQyP63YGEGF72HetPAvRlxQONOx70ghX3f19RE5dxU+Nj6TOZ2KQsteZGpz4
- f0R8ADKgLu1oeeLB9vGZL4sTrd38Vzd5mqt1vk3lJB2BrvXKswgIUtgKyR1EEqZTcf
- iKHXKQqZvFCfoE/+ChrF7UAgmvvqvx4Ewaw7XOYQ=
+ s=badeba3b8450; t=1629887345;
+ bh=vMau7ZjL+VqeEiB1DrzhsUnPHO4XOjgEsXi+UQkaKhs=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc;
+ b=VhW4Pg0oV7rjJIWeVBH/aigqdTG0QefSHjeccd9NrWvI2feTumT5DfX3qhiACEXYL
+ tuKoP1ekrYN03aMMRHOateaorlCZgYsHUUwpo62dubi7y08UJN6DUXif8CEMfZFMNC
+ 47CQ0L4qS41wutK4goTHxIkpJGp5qz5GoI7Dk6xQ=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
 Received: from scdbackup.webframe.org ([84.179.233.243]) by mail.gmx.net
- (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1M1HZi-1mKSv32usc-002stg for <grub-devel@gnu.org>; Wed, 25 Aug 2021 11:34:03
+ (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1MtfJd-1nAf1y0GVD-00vAIh for <grub-devel@gnu.org>; Wed, 25 Aug 2021 12:29:05
  +0200
-Date: Wed, 25 Aug 2021 11:34:47 +0200
+Date: Wed, 25 Aug 2021 12:29:48 +0200
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH v2 1/8] tests: Make sure LANG is set properly for
- iso9660_test
+Subject: [grub-fs-tester.in] zisofs test looks unsuitable
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 Cc: development@efficientek.com
-References: <17ddccb2ea35790b2effaf6bbe7d9acc4628f48c.1629874373.git.development@efficientek.com>
-In-Reply-To: <17ddccb2ea35790b2effaf6bbe7d9acc4628f48c.1629874373.git.development@efficientek.com>
-Message-Id: <18749360916363390519@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:Y5LwX6vFLVuhHiSLw/sinPg9Vg/7weMtVx+ezLaN+OChJmpni3u
- J4dg7xXFH6L11MRDOD+R5ZuK6M8lLpu4oP0EFFXZtLYdWGhdAnM5UXz1pECv/eKri6vzl64
- aoBg8UUr1sWRAi6Rudc2fM8nEHb4PdkZTzSf1Z2RtdIktMiWJIoBN+ojwsplCl6sn5Q4Fhb
- BVvVuMeyfPO9pJekTUDFQ==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:V+RCQqXb9lI=:IkUGb6uAQnmXmR2KD1FsiY
- scfW9bOLBvj26DPNBQNTf/xWLQ6TobJEsi56lb/7alQOtYPiDpvU5JbH6+YUTcmNrhtPDX6L7
- P4iRFD7LGaDEjk7gBKrY6yAJlJL9EmRFbBX8rJLdON0IzenJYwfRsgQfgwKtRSeEXIGkLHa1f
- x4o3w2BaljCox61lG89MqKpE/1nNf801dGsN+1XWUci2obfiBy1oMTBqnbnx0RD/h769cLO+A
- Z3cAlYhBahn2Ie7jy9zrjUuWsseYTnLTSHyLDFXYfaR1Xa6nc/3kpzEFj4GWsTLp1GAXmKBMg
- q2lusc0sJVg7UrQCOsa6JpNpP52SOH0AroPpeUvuQSVz+Gmn65z1ImeKJXiQPzOHxIJEpxZHY
- zb/u9Ty3HJ8rfAobOJp8f1rYxCAxtjOuf9WqXdf/wuwJm2pUEAcHPcK7P/dnjgdPBqp4B/FsB
- TF6aJ/WqBCX8z4tUL/+SoyzkNN5DljqiqJm/3Vygwjj9k7SOciPSwNyAuHmJSXtm8Qfitg4+f
- E50voFZD24I1e8FzatzHfQ1IsjQHOX7p86ZnGKTLxQ615l0anQosd7F1vzknopCp7aweexRic
- +ayYgBO8nGR1G4NdTqUE1huclg+5Uw6L5tq2PwW7emhMJVPxbzotOU9idKOVHuaK76RBEaZ4e
- onYibYpvfyWBfXUTxWvq1UidClep/pINKiVPgEqiSZydVEi21Nq/lGlG8iedP05PHeFnsG868
- XV608nQ6+kE0REg0MQLqz91ZNfza2kwJ8+3lVl/NOS6Hls1kNlXBA1UbGGn9Xzig6NWUNlQ42
- uEsM8ZmItuzrHnW4BcDbCacR+h4cDnPdl0b+kJ/PZlwqGZHOn5A20TAT/nu3buU2MsjYZ3Dr+
- +SIDc/wG/mhmYZcQX+9zVKOQl//4t2IiOMr0xi4QpD7qAHeAQYgKp+URRnBmIQwPbTdNBMq1k
- 6U1mzSX1Wbay4YjL4baSlPfI8RZZrqdhQ54ugZJVq4Rj/DWFs+Do80saVZBKUlVxxtOtmw4YG
- IaP5N2zcKYpucRdEpF0IxkViBuvR59+IHVkLzoDMELa74kLn89bmc2bewBi+pk8cXc9vadP/Y
- UEAtax/9AV+zfO4ZJmcmVB79pbYpmfpz2RdwNf2u9NupBaONLdHOV3Tvw==
-Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
+Message-Id: <13604360919200184315@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:9fOR57ZUGlbPlxqdVV7xTuA5UHZwYW8bZ4EsBn8nV/NfD/tzvdu
+ Zfp3uziy+R98/l8YqwN6N/EQuCkHhIZc1BXbUfPF5szL7GCLSOphYQIudXvzX/w3GrDgXJn
+ lXq5kTwQc8Z43yHAZRl15rDBWdA67IyqQ77XwAQiZaH3djRNzIIE68HYk+o6wm7Mfo78onE
+ 3+skX2tJMfwSCsbzdgI/Q==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:EBUS7ODf9uo=:GMZ/QOaTgLGi5e+Kk975q2
+ wcvkYepWQ1xuwcbMlO1Y98Ysyox1ihVNs2HNmo0J4KUmAmLpgQJFjKhB5hhGKWb+7QXpdS6VZ
+ V/5MU7VQwQxJHv+xutOiYVT+ujQpyyRqBL8qmJQfMKayBELCq8owebzbKIMT7d5/0P+Y3/86z
+ a8v91kEs7nziTNPAukVf+lWYh7UL6suUBGYLIkAl7gwrlZn19ZLWv/eE1/AfH6mHOmlbbRhtv
+ EPzAeTr4VPYpE3Hjq/POyMyc3vIgL9zrRplTFOCk6s5o9KLlVuAtkQP7vrrOzUrsJYi7tF9kX
+ BtzZD3CuAzXxRupZiUBaRxtGF2eosIt2EIWBc2SQEVJ1WL0Sk1N+zer6EKqG7tM5/Q3mjVuYj
+ joibRe5eER/6igOCgRJGftSuLoVaM5HBoRu/S1T3eaNKh8hBG6Kix+QWAgHx+BLUvDq42NkgX
+ H/DtxjFLm3Oa/ADTApXH723iHEDqOrA6Ldr9c5LBaJyFckeou+1ge7SuJUO2mKiYl3yo2A5e4
+ i9UWtPh4pxSipfXVukZAFrXaiC1z63zZRFrdG3pj3AzvM6vLMbf4oZx0kus9Nj5m+VOrx+7n7
+ 6oi/PmmSzgHS4tmVL8bMyvNpJ5xQ7S+NdeUw+nrMr9psaaBprZczjuT+aXGJaL9D/eivBSqX7
+ lH6ygKJ9pFNMpNkA9nx7BpxfJvhq5igaFVp/QYDmt3sl4mMRhAqFPP1zIHXqmM8AreLYFMqz0
+ zViXCpIOApOMW8ZqCKUEvkkqeoS4vl8yLNO5SFQ+jfZihKIW7oW6BVGE0cuogMRAYvuHXqTMf
+ 6xyAkZFq0vbNeGi9hgUdz8RvPBWGAciIezj5iuAqBm1lKJC2s8m01T9qzwigRaOxG1RJikBDZ
+ bXjYX7yV59xF8Y3bgbtISNwJIZDGAbCVmeIo8B6L4Yk7QdEKPzghsIqdYRCZqk4RpR44FMuMA
+ FFsfAKjD8zNerjwijFo+SoyLyx5RglhlH9xT48zsN+nYDNQHl+n1zudqQGLv1ix0BE+DnA2Ke
+ g5GZaPCeyaCROMeQfz7pgFCZaTcaErcxxiIITypwEAS2M0E7z+b8/W0667GSskPsGN6sPSaOU
+ V9oNCwoyj4oWr//BwltpvUg8SzMq9l5pdZPzw9m9Rgd4hEuPx0Vf70vVg==
+Received-SPF: pass client-ip=212.227.15.19; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -74,79 +71,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2021 09:34:08 -0000
+X-List-Received-Date: Wed, 25 Aug 2021 10:29:08 -0000
 
 Hi,
 
-Glenn Washburn wrote:
-> LANG must be set to something that supports international characters,
-> otherwise xorriso will refuse to include the file with name having
-> international characters, causing the test to fail.
+the xorriso run for testing zisofs in
 
-Can you tell me the exact error message from xorriso ?
-I have some difficulties with reproducing the situation.
+  tests/util/grub-fs-tester.in
 
-Your description is plausible, because libisofs takes its character set
-default from nl_langinfo(3) with item CODESET and uses iconv(3) to
-convert the file names to the output charset.
+looks not like it would cause any zisofs compression in the ISO.
 
-I would like to bring up for discussion an alternative remedy by these
-xorrisofs options:
+Line 1024:
 
-  -input-charset UTF-8 -output-charset UTF-8
+      xorriso -compliance rec_mtime -set_filter_r --zisofs -- -zisofs defa=
+ult
+              -as mkisofs ... some options ... --
+              -set_filter_r --zisofs -- -zisofs default -add /=3D"$MASTER"=
+ ;;
 
-=2D----------------------------------------------------------------------
+should probably become
 
-I am quite sure that it will work, but have problems with creating the
-situation where it shall be the remedy.
-On a system with configured LANG=3Den_US.UTF-8 i fail to reproduce
-the issue with LANG=3DC or LANG=3D"" unless i add the explicit demand to
-convert to UTF-8.
+      xorriso -compliance rec_mtime \
+              -as mkisofs ... same options as above ... -- \
+              -add /=3D"$MASTER" -- \
+              -zisofs default \
+              -set_filter_r --zisofs / --
+              ;;
 
-My disappointingly unproblematic xorriso test run is
+In the current run, both times when "-set_filter_r --zisofs" is executed
+in xorriso's native command mode, the emerging root directory is still emp=
+ty.
+So -set_filter_r cannot yet affect the files of "$MASTER" which get added
+only later.
 
-  ( LANG=3D  xorrisofs -o test.iso '=C3=84=C3=96=C3=9C=C3=9F' )
+Command -zisofs sets parameters for -set_filter_r. So it must be executed
+before any successful -set_filter_r. Only the lack of any installed
+compression filters keeps the existing run from failing with
+  libisofs: FAILURE : Cannot set global zisofs parameters while filters ex=
+ist
 
-with various attempts to set the locale charset away from UTF-8:
-LANG, LANGUAGE, LC_ALL set to empty text or to "C".
-LANG=3D causes nl_langinfo(CODESET) to return "ANSI_X3.4-1968" but iconv(3=
-)
-throws no error when it shall convert "\303\204\303\226\303\234\303\237".
+Further:
+Command -set_filter_r expects one or more paths in the ISO as parameters.
+The empty path list defaults to "/" indeed, but that's not a documented
+feature.
+Command -add has a variable length parameter list and should thus be
+terminated by '--'. In my proposal it has to be terminated because more
+commands follow.
 
-I get warning messages if i tell xorriso to aim for output charset UTF-8
-while LANG is empty and the file name contains non-ASCII characters:
 
-  (LANG=3D xorrisofs -o test.iso -output-charset UTF-8 '=C3=84=C3=96=C3=9C=
-=C3=9F')
+Experiment:
 
-yields three times
+Currently the run is essentially like
 
-  libisofs: WARNING : Charset conversion error. Cannot convert =C3=84=C3=
-=96=C3=9C=C3=9F from ANSI_X3.4-1968 to UTF-8
-  libisofs: NOTE :  > Caused by: Charset conversion error
+  xorriso -compliance rec_mtime \
+          -as mkisofs -o test.iso --graft-points -- \
+          -add /=3Dtest -- -set_filter_r --zisofs / --
 
-Inspection of test.iso shows that the file name '=C3=84=C3=96=C3=9C=C3=9F'=
- was defaulted to
-name '________'.
+My test directory contains
 
-Adding the other charset option
+  -rw-r--r-- 1 thomas thomas 51200 Aug 25 11:51 zeros
+  -rw-r--r-- 1 thomas thomas     6 Aug 25 09:37 =C3=84=C3=96=C3=9C=C3=9F
 
-  (LANG=3D xorrisofs -o test.iso \
-            -input-charset UTF-8 -output-charset UTF-8 '=C3=84=C3=96=C3=9C=
-=C3=9F')
+No zisofs compression gets applied by above run to the files, as can be
+seen by a subsequent run of
 
-yields a run without warning messages resulting in Rock Ridge file name
-'=C3=84=C3=96=C3=9C=C3=9F'.
+  xorriso -indev test.iso -find / -exec show_stream --
 
-So i assume that my proposal is a valid alternative to setting LANG=3DUTF-=
-8.
-Whether it is preferrable over setting LANG to UTF-8 would have to be
-discussed.
-At least it would be nice for me to know why LANG=3D causes trouble in
-the GRUB tests but not on my command line.
-(I see nothing in the xorriso runs of tests/util/grub-fs-tester.in which
-would be equivalent to the run which fails to convert '=C3=84=C3=96=C3=9C=
-=C3=9F' here.)
+which reports
+
+  '/zeros' < image:'/zeros'
+  '/=C3=84=C3=96=C3=9C=C3=9F' < image:'/=C3=84=C3=96=C3=9C=C3=9F'
+
+In contrast, my proposed xorriso run causes compression of file "zeros",
+which then causes the xorriso run with -indev to install a decompression
+filter to that file:
+
+  '/zeros' < --zisofs-decode:pz:32k < image:'/zeros'
+  '/=C3=84=C3=96=C3=9C=C3=9F' < image:'/=C3=84=C3=96=C3=9C=C3=9F'
+
+The small "=C3=84=C3=96=C3=9C=C3=9F" staid uncompressed, because compressi=
+on yielded no gain in
+terms of 2048 byte blocks.
 
 
 Have a nice day :)
