@@ -1,62 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mIlYP-00079r-SW
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 01:34:25 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36092)
+	id 1mImks-0005Ci-4A
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 02:51:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50442)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1mIlYN-00078r-T2
- for grub-devel@gnu.org; Wed, 25 Aug 2021 01:34:23 -0400
-Received: from mout.gmx.net ([212.227.17.22]:38009)
+ id 1mImkq-0005Ca-Sy
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 02:51:20 -0400
+Received: from mout.gmx.net ([212.227.17.22]:35725)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1mIlYL-0001Hz-Bj
- for grub-devel@gnu.org; Wed, 25 Aug 2021 01:34:23 -0400
+ id 1mImko-0007Y7-Un
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 02:51:20 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1629869657;
- bh=CB60EqZ18VVATOCLkL6ZCQQuultV9s2aX0i2rKcQbzc=;
- h=X-UI-Sender-Class:Subject:To:References:From:Date:In-Reply-To;
- b=C/L6NKRlSZlJlHJg0GoVz0yk4ylmG+QBAH8L3Gu1ajeT1jmHzjcfAfghoLgcJ6Lbx
- MXwDu+0fxcRMPYTiH0n/H6qapc/qizIvodxIba/ZNYtbhOm3BxzA21hW+BSwogkh2N
- WVO4AliSrF3hwghUkuaaGBh0Zka53YgRusCAXbPM=
+ s=badeba3b8450; t=1629874270;
+ bh=IIzNujDLRU33yfhONaiGb8uBLzDrTh3hUNiKplNzWCU=;
+ h=X-UI-Sender-Class:Subject:To:Cc:References:From:Date:In-Reply-To;
+ b=THhTi1YkzSkGqnqpM3H122pEXcN3pP64gTJ9AFQjkU0Ea/RQPEa6HsPiz1u7bxFaj
+ HBHQ4wsk6GdSCVECpsBah9zrzacodGtgyL8bA4p3TZVIicncSGtgZm+NIQUZl0p2Ud
+ WSVQzAt2DpN3BigS8mcuyTc6Oo8C/54FdGsiehsc=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.123.35] ([88.152.144.157]) by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MowKc-1mp62B0tSQ-00qQt9; Wed, 25
- Aug 2021 07:34:17 +0200
-Subject: Re: [RFC PATCH 0/7] Support writing grub modules in Rust
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Axtens <dja@axtens.net>
-References: <20210824133243.3296813-1-dja@axtens.net>
+Received: from [192.168.123.35] ([88.152.144.157]) by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1M6ll8-1mOqki1eEY-008Nac; Wed, 25
+ Aug 2021 08:51:10 +0200
+Subject: Re: [PATCH] fat: Allow out-of-range FAT modification timestamps
+To: Tomasz Kramkowski <tk@the-tk.com>
+Cc: =?UTF-8?Q?Na=c3=afm_Favier?= <n+grub@monade.li>,
+ Daniel Kiper <dkiper@net-space.pl>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+References: <20210816145928.10518-1-tk@the-tk.com>
 From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Message-ID: <6a29dff2-0361-b252-2da8-0d2e5d3ced8f@gmx.de>
-Date: Wed, 25 Aug 2021 07:34:16 +0200
+Message-ID: <1a0f8d22-49e6-be03-6315-5ebcfff277b8@gmx.de>
+Date: Wed, 25 Aug 2021 08:51:09 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
  Thunderbird/78.13.0
 MIME-Version: 1.0
-In-Reply-To: <20210824133243.3296813-1-dja@axtens.net>
+In-Reply-To: <20210816145928.10518-1-tk@the-tk.com>
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:+wszJSpjnuBC8gIaHRHh4ANQrSYnCdftow/7R8OyIHf0SVmEk0g
- lmIVrmRwj8od/HIArWhxrLOKrKNo4ht3ST7AcZK1B4YmnFnwO7EebZzWBgKxLW0ilOB5HY6
- mPPXPmV9przcOmbc6e0QHSLDo14eaCCp/kGIa+Hv+wG+Bljrck7eG/aBuaRcrPJ6kU59aMv
- hhkixlmVZ26N3eXUt2WtA==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:/hzIq7YAlVc=:Mun9oW7rYR8AZCJoIjbJ8r
- ueBtaw2so+dmrMjtodXcwWo+PVVGSVMzRw1gp7S0p/kULxRoEsVcCW2nOVr8xCBAFFAuq1EU9
- 7ZuERd328bMfIzheFjOqFXs2faehKewCC66hDJvUiGUEgFN6YdD5aFKB3X2Iq2OrgtPRAZsyf
- 8dskCV0gZMz3tTAJEUEArBNJ4vIe6VcIKCZUJUf6y+/KVi8xSFK20MQnMuwCnvkypNzFswJhi
- RwIt0NmrGR8Y8H6QWGJ4dosQf354VWDr79Geo1BVBYdwQO8KEP8lLgt2qJB9TRgEh0gL505/7
- ZcRhDAoE4vWdj6V4UYmn457iyz4s3aOFGKp3FQpuHwq4AcB0HlERxRICBgvrXkMQwg8nVo32l
- sGdAgBJYy/jC+wD8h4Nk5o6xH0Ygn9JiLYlxHvMt6zhfs9uh7aipn0Ra3aH1Tig86yZy7AdF9
- K7XvcGuzZYAaAppZWk0OLbPkkxvXKL9Hw3yLYJXZOJjWG0HAYuQqzGHxXTAXwp+RPBIoCNHN7
- cd3toPIpAIJdszjJWxup3qzLw4ZlHMGi1MekZwToDVPsctlOeFQo09IpO08hbeP7HQZ7/TPju
- chJYpYwCarP2NXxGPWz9Nxwi/OH7v1VDqdO69XHhKwa1TczBB2/pOznDA2GWsVhAWcsPOVasH
- GgH2LxDx/Jq00/yJjA1pi/v/riuMDX34V7/LyqRTajY7THEKUYzCZODgi9BdPlD1VB/Ox15Tv
- QEppvdiaIDFtYkcy87ftWbolr0GguIhgz8wh40aL3ziwHwsb+1nSEiWI34qW+RMTD0aE49Qj+
- zYKPUxc7IGZbaoPJ7fRXkKuRIudE3RZ/LJ5RGRholgpy6jK/06/jcQeQP6oTJ1RjJmPLzqoB4
- eznC2IzS89FwwTXg8x81SVI/zLTfDE96gjarDjpqHkFE2CcA2dSGMeIRew0AcHboA3D60/G1a
- aE4ELJ6K/ep8Dw/iUq2mKtXyYxScMXwE/2s02RApNfc2ZKDOuwGi4JMS1eFV86RT4R2BTRYIf
- 4bHV2l0chv4ir1P/otf0cPm2uefzg+mVDz8WEaonJb7cX9/z5Ov82+hI/aEjxAASQFkyR0WId
- WRQeU02A9EyPPO+eOL609qpb7X7v2egXdncbcOJmqUVWKqhnEGbwOsAQw==
+X-Provags-ID: V03:K1:Q9qFk0qZJx1eM31/kJ6YQp8ALn3z6kWe/fPNN8NZMzMRMHyTVyR
+ 6aQ4N5QUBD93DBxg5YTnZkwI5fV3RWFVtmc1eJB4zwvNZsikyUjRbUA+9/abSoQPfpVPots
+ 5jBYz5jYZdo77nxGJndDtaA5P4sHwwAlYLHUWjZiB1spU4lY8QS/FN1AZi7a8pLlAdRcIPz
+ c/YpPZT/4In9nC1NnC9CA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:DsHH8PJmim8=:oB6OhNFEEIYCgBs695dKvA
+ cz5PxadgnXhOP6zmE5mDw9rhsIknnO7jcGhwt2eGfL7jrj3bxzbMH6njS5Eh9BGrfljzS7qMH
+ 9bAvC7zk2rhwa3ZEPN3iUnN3aarmFWw7A18hruJnA8R95YDsX5Y1ut9xy/BQs0x4l8l5Fr19z
+ MuYw5nH37hOl1BZQVRSW+jm9iJFiTvoVtluH97QuPmAmNpmlaTi+1zkexPaIb9gP4QOBXaiaP
+ 1raTSqDvtzhcVFV8hizjWXNsJ8eWSfjrx/W+1PVfzqjhrh/cLIa+ulic3WUCd6OEr+x5Mf8td
+ Tznav1WaVV+0szmHOqHzzys0NOzVjUGckxJ8f+TztsmFjTltExFmqKNtNatmhntXO+MTQ/dxc
+ yZSlJLtYKaN1uJQ7/2PaisR/PWxSVW41ovnyMbTpUsHruHeqegrwQeyqOxKoq8emWT2MlsuvE
+ kv8icuUrx6D0Kk+h8/iqoDHdVAUjucfQb+g1/XQpP6h9xwRyazsJ7+SqM8ZBHk8ZL8+ppG/21
+ jWmWCNz4o/+Tqe9eCmMWPAIiqNeB8a7SxaGKy296S64x6Am638grHVHay0WsnyF+60NF+qjU1
+ ET2XLcMrS/CUI50L3Hvy9gQflnaIiRIK2E+e7ODoRiTmcFUD6+sgF6E/hkKnCYF/9l4Eca23w
+ k4sCAsfzMIyNiaZsEHYaYrRr1EvoCPLnc3eoWsPbbpGwlOjeaTjuoecM+/6VEYrBU/IB+EfHM
+ jJzARUxvskN6jk8d9k+0llgJtpXoqZDjpk4gayiDuYoZxz2NfowrpR8jTLNNnwP714yF/6Slw
+ Z0rJUZraoFmeutDRlV32Y00afsPEDpYmyg6hiWHrmRuKGkXer9zB2qq5R2fsOGpUFqfRXaXa6
+ FHWqp7ERCLEqVaiWS88Fy4/b/juJS+yHWZGgwmk0xDPMb7DdNhLhlD9vK4RXKJ1XIPyLrHWi5
+ qHASqCeqmbcJVwTYstUxee+A7n37eYk8ERYdz6KkUWoABVfGyS5wHKIlEyTVnEeql8iW2gWxy
+ EmkQ52r3Bd8iFc9t399dLsrbNTcU3oaIZ2Z0Lu0ClDN6n+4f8bfmVRgvLKxNHpI7iv24j0UH9
+ XhGjzGpKn/BSLdqIR2JlroPGECsnoTLYSFfZMDmxwy4sj258U6ebpgVKQ==
 Received-SPF: pass client-ip=212.227.17.22; envelope-from=xypron.glpk@gmx.de;
  helo=mout.gmx.net
 X-Spam_score_int: -31
@@ -78,128 +80,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2021 05:34:24 -0000
+X-List-Received-Date: Wed, 25 Aug 2021 06:51:21 -0000
 
-On 8/24/21 3:32 PM, Daniel Axtens wrote:
-> grub is a trusted component of the secure boot process, including
-> "traditional" GPG-based secure boot, UEFI-based secure boot, and the
-> WIP secure boot process using appended signatures. Most of grub is
-> written in C and has suffered from a number of memory-unsafety issues
-> in the past, something about which many of us have very distinct and
-> unpleasant memories!
+On 8/16/21 4:59 PM, Tomasz Kramkowski via Grub-devel wrote:
+> 20def1a3c introduced support for file modification times to allow
+> comparison of file ages on EFI systems. This patch used
+> grub_datetime2unixtime which uses a 32 bit unix timestamp and as a
+> result did not allow the full range of times that FAT timestamps do.
 >
-> Rust is a systems programming language suitable for low-level
-> code. Rust can provide strong compile-time guarantees about memory
-> safety. It also is reasonably easy for Rust code to interoperate with
-> C.
+> In some situations a file with a timestamp of 1970-01-01 gets
+> transferred to a FAT partition, the timestamp ends up as 2098-01-01
+> because of FAT's use of the 1980-01-01 DOS epoch and lack of negative
+> timestamps.
 >
-> Grub's modular design may work in our favour here. Potentially
-> vulnerable components such as image and file-system parsers are
-> written as individual modules. Can we progressively rewrite these
-> modules in a safer language?
+> Since 2098 is after 2038, this date cannot fit in a 32 bit timestamp.
 >
-> This patch set provides my efforts so far in making this possible.
->
-> It allows a module written almost entirely in Rust to be built and
-> run (in qemu) on x86_64-{emu,efi}, arm64-efi and powerpc-ieee1275.
->
-> It still needs work, but it's at the stage where it's not entirely
-> trivial, and where I want to start getting more feedback on it.
->
-> There are a few comments on things that need to be changed further on
-> in the series, but I think the biggest overarching change we probably
-> want to move towards doing more of what the Rust for Linux (kernel)
-> project has done: drop Cargo and build everything (except tests)
-> directly with rustc. This is a pain because Cargo is magic, but it
-> will resolve some hairy issues.
->
-> (For example, currently on x86_64 platforms you can't have multiple
-> Rust modules because each defines a __rust_probestack intrinsic
-> despite my attempts to disable it. IMO that's a rustc bug and I have
-> reported it. But, there are other intrinsics that Rust code could
-> validly call, and we don't want implementations linked into each
-> module, we want the modules to call into the kernel. This is - as far
-> as I can tell - impossible to do with Cargo builds; we need finer
-> control.)
->
-> Another big issue where we want to follow the Rust for Linux project
-> is how to handle failing allocations: by default in Rust that kills
-> your program (!), a situation which is entirely unacceptable for the
-> linux kernel. It's also unacceptable in Grub, so we should figure out
-> how they avoid it and learn from them.
->
-> I have proposed a Linux Plumbers talk in the systems boot stream to
-> discuss this further. I'd also welcome on-list discussions.
->
-> (Now, back to addressing the review comments on my previous patch
-> series!)
+> Ideally grub should use 64 bit timestamps but I have not investigated
+> what kind of work would be required to support this.
 
-Hello Daniel,
+Field mtime of struct grub_dirhook_info is already 64bit. See commit
+81f1962393f4 ("fs: Use 64-bit type for filesystem timestamp"). Function
+grub_datetime2unixtime needs to be fixed: The 2037 check should be
+removed and the code has to be adjusted to correctly treat year 2100.
 
-riscv64 is one of the architectures supported by GRUB. Why is it missing
-in your series?
+grub_unixtime2datetime already handles 64bit timestamps but ignores that
+year 2100 is not a leap year:
+
+grub_unixtime2datetime(4107585600) =3D 2100-02-29 12:00:00
+
+>
+> This fixes bug #60565.
+>
+> Reported-by: Na=C3=AFm Favier <n+grub@monade.li>
+> Tested-by: Na=C3=AFm Favier <n+grub@monade.li>
+> Signed-off-by: Tomasz Kramkowski <tk@the-tk.com>
+> ---
+>   grub-core/fs/fat.c | 7 ++++---
+>   1 file changed, 4 insertions(+), 3 deletions(-)
+>
+> diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
+> index dd82e4ee3..34589d7db 100644
+> --- a/grub-core/fs/fat.c
+> +++ b/grub-core/fs/fat.c
+> @@ -1020,16 +1020,17 @@ grub_fat_dir (grub_device_t device, const char *=
+path, grub_fs_dir_hook_t hook,
+>         info.mtimeset =3D grub_exfat_timestamp (grub_le_to_cpu32 (ctxt.e=
+ntry.type_specific.file.m_time),
+>   					    ctxt.entry.type_specific.file.m_time_tenth,
+>   					    &info.mtime);
+> +      if (info.mtimeset =3D=3D 0)
+> +	grub_dprintf("exfat", "invalid modification timestamp for %s\n", path)=
+;
+
+According to the commit message there is nothing invalid about the
+modification timestamp. It is a GRUB deficiency that it cannot handle
+the same date range as FAT and exFAT.
+
+So the message could be:
+"GRUB cannot handle the modification timestamp for %s".
+
+>   #else
+>         if (ctxt.dir.attr & GRUB_FAT_ATTR_VOLUME_ID)
+>   	continue;
+>         info.mtimeset =3D grub_fat_timestamp (grub_le_to_cpu16 (ctxt.dir=
+.w_time),
+>   					  grub_le_to_cpu16 (ctxt.dir.w_date),
+>   					  &info.mtime);
+> -#endif
+>         if (info.mtimeset =3D=3D 0)
+> -	grub_error (GRUB_ERR_OUT_OF_RANGE,
+> -		    "invalid modification timestamp for %s", path);
+> +	grub_dprintf("fat", "invalid modification timestamp for %s\n", path);
+
+I suggest to use grub_error() for both messages.
 
 Best regards
 
 Heinrich
 
+> +#endif
 >
-> Daniel Axtens (7):
->    emu: support grub_memalign
->    Rust: module build infrastructure
->    Rust: add a slightly more idiomatic wrapper around command handling
->    Rust: add the rust_hello module
->    powerpc: Support Rust
->    x86_64-efi: Support Rust
->    arm64-efi: Support Rust
->
->   .gitignore                                    |  1 +
->   Makefile.util.def                             |  6 ++
->   conf/Makefile.common                          |  1 +
->   configure.ac                                  | 71 +++++++++++++++++++
->   gentpl.py                                     | 28 +++++++-
->   grub-core/Makefile.am                         | 20 ++++++
->   grub-core/Makefile.core.def                   |  9 +++
->   grub-core/commands/rust-hello/.gitignore      |  1 +
->   grub-core/commands/rust-hello/Cargo.lock      | 24 +++++++
->   grub-core/commands/rust-hello/Cargo.toml      | 16 +++++
->   grub-core/commands/rust-hello/src/lib.rs      | 57 +++++++++++++++
->   grub-core/commands/rust-hello/wrap.c          |  8 +++
->   grub-core/kern/emu/mm.c                       |  6 ++
->   grub-core/lib/rust/bindings.h                 |  4 ++
->   grub-core/lib/rust/conftest/Cargo.lock        |  7 ++
->   grub-core/lib/rust/conftest/Cargo.toml        | 10 +++
->   grub-core/lib/rust/conftest/src/lib.rs        | 10 +++
->   grub-core/lib/rust/grub/.gitignore            |  1 +
->   grub-core/lib/rust/grub/Cargo.toml            |  8 +++
->   grub-core/lib/rust/grub/src/command.rs        | 50 +++++++++++++
->   grub-core/lib/rust/grub/src/lib.rs            | 64 +++++++++++++++++
->   grub-core/lib/rust/targets/arm64-efi.json     | 27 +++++++
->   .../lib/rust/targets/powerpc-ieee1275.json    | 28 ++++++++
->   grub-core/lib/rust/targets/x86_64-efi.json    | 27 +++++++
->   grub-core/lib/rust/targets/x86_64-emu.json    | 27 +++++++
->   include/grub/dl.h                             | 21 +++++-
->   include/grub/mm.h                             |  2 -
->   tests/test_rust.in                            | 19 +++++
->   28 files changed, 547 insertions(+), 6 deletions(-)
->   create mode 100644 grub-core/commands/rust-hello/.gitignore
->   create mode 100644 grub-core/commands/rust-hello/Cargo.lock
->   create mode 100644 grub-core/commands/rust-hello/Cargo.toml
->   create mode 100644 grub-core/commands/rust-hello/src/lib.rs
->   create mode 100644 grub-core/commands/rust-hello/wrap.c
->   create mode 100644 grub-core/lib/rust/bindings.h
->   create mode 100644 grub-core/lib/rust/conftest/Cargo.lock
->   create mode 100644 grub-core/lib/rust/conftest/Cargo.toml
->   create mode 100644 grub-core/lib/rust/conftest/src/lib.rs
->   create mode 100644 grub-core/lib/rust/grub/.gitignore
->   create mode 100644 grub-core/lib/rust/grub/Cargo.toml
->   create mode 100644 grub-core/lib/rust/grub/src/command.rs
->   create mode 100644 grub-core/lib/rust/grub/src/lib.rs
->   create mode 100644 grub-core/lib/rust/targets/arm64-efi.json
->   create mode 100644 grub-core/lib/rust/targets/powerpc-ieee1275.json
->   create mode 100644 grub-core/lib/rust/targets/x86_64-efi.json
->   create mode 100644 grub-core/lib/rust/targets/x86_64-emu.json
->   create mode 100644 tests/test_rust.in
+>         if (hook (ctxt.filename, &info, hook_data))
+>   	break;
 >
 
 
