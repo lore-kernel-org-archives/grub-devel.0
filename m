@@ -1,62 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mIWYI-00009R-Tn
-	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2021 09:33:18 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40836)
+	id 1mIlYP-00079r-SW
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 01:34:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36092)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mIWYH-0008WM-Mx
- for grub-devel@gnu.org; Tue, 24 Aug 2021 09:33:17 -0400
-Received: from mail-pg1-x52c.google.com ([2607:f8b0:4864:20::52c]:35490)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mIWYD-0003Kr-FQ
- for grub-devel@gnu.org; Tue, 24 Aug 2021 09:33:17 -0400
-Received: by mail-pg1-x52c.google.com with SMTP id e7so19785291pgk.2
- for <grub-devel@gnu.org>; Tue, 24 Aug 2021 06:33:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=178o0bfSzknpMH+s7XfRcTIE7sHfzNCeRawwixH/+wo=;
- b=BiEnKO07WDFgdYzD/3qTir6jgFlG+M6ALq0/22cDjjWTj02wZddYZcH0Kt+iIfZw+g
- S0UWl8DKu/l9llY3zyIfNOT2vEeUZxggiAFUt4s8OZzLEZoYBcXC/GPFp6rVBuN5y4VF
- Y3KsUZOtiWW4VPCwTcN50O9K8eqtYKqhiUNek=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=178o0bfSzknpMH+s7XfRcTIE7sHfzNCeRawwixH/+wo=;
- b=LWKioOwIcNCchWB/DlB8BPexDd/hV3ImjAtASFlJDl9iH+AR8UMck1Xhb58YwebGLi
- XGd+rYuGSqabLIX5ziaEwM6dTGfji79EcoesP41sGerMKlLTL9kLYFSSmexs9kgyl4Sj
- ArnmTDs9caC0FvVc68A7D7ABYHnIzC42f1kjxoP3PdJgSIyatCqKFgCoZKEnnl1uEBjn
- JumlhiYxIpYnbrENtAJWcFI0sbGOqas743NlFrmK61rxFboqG9AOowO3XqyWGi0nQs4o
- 06UcaDfBuo0nkfJPOoZU0iP/BW6Z/eSPogQsPvJtSb62Db0r+iKJiSp0AwcnuWXIORHb
- Cv8A==
-X-Gm-Message-State: AOAM533Uc6nYUyjUzNTkpEDQu0lqdjldDmcAy2tWAM1tHFUjHOY5BfbR
- ZlvddsRYlKQtVBcLRI9IobfCA/uVWszRbw==
-X-Google-Smtp-Source: ABdhPJxgcKSrmCHZc5KVbSj7bGuoXsfr1tnEan0RtR3f/+IQ84DpnjxgZenU9erDO5XR2OvLk5sKJg==
-X-Received: by 2002:a63:f050:: with SMTP id s16mr37362822pgj.258.1629811992045; 
- Tue, 24 Aug 2021 06:33:12 -0700 (PDT)
-Received: from localhost ([2001:4479:e200:df00:90ee:2749:b9b1:fb92])
- by smtp.gmail.com with ESMTPSA id 23sm22059842pgk.89.2021.08.24.06.33.11
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 24 Aug 2021 06:33:11 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
-Cc: Daniel Axtens <dja@axtens.net>
-Subject: [RFC PATCH 7/7] arm64-efi: Support Rust
-Date: Tue, 24 Aug 2021 23:32:43 +1000
-Message-Id: <20210824133243.3296813-8-dja@axtens.net>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20210824133243.3296813-1-dja@axtens.net>
+ (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
+ id 1mIlYN-00078r-T2
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 01:34:23 -0400
+Received: from mout.gmx.net ([212.227.17.22]:38009)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
+ id 1mIlYL-0001Hz-Bj
+ for grub-devel@gnu.org; Wed, 25 Aug 2021 01:34:23 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1629869657;
+ bh=CB60EqZ18VVATOCLkL6ZCQQuultV9s2aX0i2rKcQbzc=;
+ h=X-UI-Sender-Class:Subject:To:References:From:Date:In-Reply-To;
+ b=C/L6NKRlSZlJlHJg0GoVz0yk4ylmG+QBAH8L3Gu1ajeT1jmHzjcfAfghoLgcJ6Lbx
+ MXwDu+0fxcRMPYTiH0n/H6qapc/qizIvodxIba/ZNYtbhOm3BxzA21hW+BSwogkh2N
+ WVO4AliSrF3hwghUkuaaGBh0Zka53YgRusCAXbPM=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [192.168.123.35] ([88.152.144.157]) by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MowKc-1mp62B0tSQ-00qQt9; Wed, 25
+ Aug 2021 07:34:17 +0200
+Subject: Re: [RFC PATCH 0/7] Support writing grub modules in Rust
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Axtens <dja@axtens.net>
 References: <20210824133243.3296813-1-dja@axtens.net>
+From: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Message-ID: <6a29dff2-0361-b252-2da8-0d2e5d3ced8f@gmx.de>
+Date: Wed, 25 Aug 2021 07:34:16 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.13.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52c;
- envelope-from=dja@axtens.net; helo=mail-pg1-x52c.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+In-Reply-To: <20210824133243.3296813-1-dja@axtens.net>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:+wszJSpjnuBC8gIaHRHh4ANQrSYnCdftow/7R8OyIHf0SVmEk0g
+ lmIVrmRwj8od/HIArWhxrLOKrKNo4ht3ST7AcZK1B4YmnFnwO7EebZzWBgKxLW0ilOB5HY6
+ mPPXPmV9przcOmbc6e0QHSLDo14eaCCp/kGIa+Hv+wG+Bljrck7eG/aBuaRcrPJ6kU59aMv
+ hhkixlmVZ26N3eXUt2WtA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:/hzIq7YAlVc=:Mun9oW7rYR8AZCJoIjbJ8r
+ ueBtaw2so+dmrMjtodXcwWo+PVVGSVMzRw1gp7S0p/kULxRoEsVcCW2nOVr8xCBAFFAuq1EU9
+ 7ZuERd328bMfIzheFjOqFXs2faehKewCC66hDJvUiGUEgFN6YdD5aFKB3X2Iq2OrgtPRAZsyf
+ 8dskCV0gZMz3tTAJEUEArBNJ4vIe6VcIKCZUJUf6y+/KVi8xSFK20MQnMuwCnvkypNzFswJhi
+ RwIt0NmrGR8Y8H6QWGJ4dosQf354VWDr79Geo1BVBYdwQO8KEP8lLgt2qJB9TRgEh0gL505/7
+ ZcRhDAoE4vWdj6V4UYmn457iyz4s3aOFGKp3FQpuHwq4AcB0HlERxRICBgvrXkMQwg8nVo32l
+ sGdAgBJYy/jC+wD8h4Nk5o6xH0Ygn9JiLYlxHvMt6zhfs9uh7aipn0Ra3aH1Tig86yZy7AdF9
+ K7XvcGuzZYAaAppZWk0OLbPkkxvXKL9Hw3yLYJXZOJjWG0HAYuQqzGHxXTAXwp+RPBIoCNHN7
+ cd3toPIpAIJdszjJWxup3qzLw4ZlHMGi1MekZwToDVPsctlOeFQo09IpO08hbeP7HQZ7/TPju
+ chJYpYwCarP2NXxGPWz9Nxwi/OH7v1VDqdO69XHhKwa1TczBB2/pOznDA2GWsVhAWcsPOVasH
+ GgH2LxDx/Jq00/yJjA1pi/v/riuMDX34V7/LyqRTajY7THEKUYzCZODgi9BdPlD1VB/Ox15Tv
+ QEppvdiaIDFtYkcy87ftWbolr0GguIhgz8wh40aL3ziwHwsb+1nSEiWI34qW+RMTD0aE49Qj+
+ zYKPUxc7IGZbaoPJ7fRXkKuRIudE3RZ/LJ5RGRholgpy6jK/06/jcQeQP6oTJ1RjJmPLzqoB4
+ eznC2IzS89FwwTXg8x81SVI/zLTfDE96gjarDjpqHkFE2CcA2dSGMeIRew0AcHboA3D60/G1a
+ aE4ELJ6K/ep8Dw/iUq2mKtXyYxScMXwE/2s02RApNfc2ZKDOuwGi4JMS1eFV86RT4R2BTRYIf
+ 4bHV2l0chv4ir1P/otf0cPm2uefzg+mVDz8WEaonJb7cX9/z5Ov82+hI/aEjxAASQFkyR0WId
+ WRQeU02A9EyPPO+eOL609qpb7X7v2egXdncbcOJmqUVWKqhnEGbwOsAQw==
+Received-SPF: pass client-ip=212.227.17.22; envelope-from=xypron.glpk@gmx.de;
+ helo=mout.gmx.net
+X-Spam_score_int: -31
+X-Spam_score: -3.2
+X-Spam_bar: ---
+X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-1.305,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -70,54 +78,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Aug 2021 13:33:18 -0000
+X-List-Received-Date: Wed, 25 Aug 2021 05:34:24 -0000
 
-Only tested on qemu, not real hardware.
+On 8/24/21 3:32 PM, Daniel Axtens wrote:
+> grub is a trusted component of the secure boot process, including
+> "traditional" GPG-based secure boot, UEFI-based secure boot, and the
+> WIP secure boot process using appended signatures. Most of grub is
+> written in C and has suffered from a number of memory-unsafety issues
+> in the past, something about which many of us have very distinct and
+> unpleasant memories!
+>
+> Rust is a systems programming language suitable for low-level
+> code. Rust can provide strong compile-time guarantees about memory
+> safety. It also is reasonably easy for Rust code to interoperate with
+> C.
+>
+> Grub's modular design may work in our favour here. Potentially
+> vulnerable components such as image and file-system parsers are
+> written as individual modules. Can we progressively rewrite these
+> modules in a safer language?
+>
+> This patch set provides my efforts so far in making this possible.
+>
+> It allows a module written almost entirely in Rust to be built and
+> run (in qemu) on x86_64-{emu,efi}, arm64-efi and powerpc-ieee1275.
+>
+> It still needs work, but it's at the stage where it's not entirely
+> trivial, and where I want to start getting more feedback on it.
+>
+> There are a few comments on things that need to be changed further on
+> in the series, but I think the biggest overarching change we probably
+> want to move towards doing more of what the Rust for Linux (kernel)
+> project has done: drop Cargo and build everything (except tests)
+> directly with rustc. This is a pain because Cargo is magic, but it
+> will resolve some hairy issues.
+>
+> (For example, currently on x86_64 platforms you can't have multiple
+> Rust modules because each defines a __rust_probestack intrinsic
+> despite my attempts to disable it. IMO that's a rustc bug and I have
+> reported it. But, there are other intrinsics that Rust code could
+> validly call, and we don't want implementations linked into each
+> module, we want the modules to call into the kernel. This is - as far
+> as I can tell - impossible to do with Cargo builds; we need finer
+> control.)
+>
+> Another big issue where we want to follow the Rust for Linux project
+> is how to handle failing allocations: by default in Rust that kills
+> your program (!), a situation which is entirely unacceptable for the
+> linux kernel. It's also unacceptable in Grub, so we should figure out
+> how they avoid it and learn from them.
+>
+> I have proposed a Linux Plumbers talk in the systems boot stream to
+> discuss this further. I'd also welcome on-list discussions.
+>
+> (Now, back to addressing the review comments on my previous patch
+> series!)
 
-To get the rust toolchain:
+Hello Daniel,
 
-rustup target add aarch64-unknown-linux-gnu --toolchain nightly
+riscv64 is one of the architectures supported by GRUB. Why is it missing
+in your series?
 
-Signed-off-by: Daniel Axtens <dja@axtens.net>
----
- grub-core/lib/rust/targets/arm64-efi.json | 27 +++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 grub-core/lib/rust/targets/arm64-efi.json
+Best regards
 
-diff --git a/grub-core/lib/rust/targets/arm64-efi.json b/grub-core/lib/rust/targets/arm64-efi.json
-new file mode 100644
-index 000000000000..8508ae3e3a31
---- /dev/null
-+++ b/grub-core/lib/rust/targets/arm64-efi.json
-@@ -0,0 +1,27 @@
-+{
-+  "arch": "aarch64",
-+  "data-layout": "e-m:e-i8:8:32-i16:16:32-i64:64-i128:128-n32:64-S128",
-+  "dynamic-linking": true,
-+  "env": "gnu",
-+  "llvm-target": "aarch64-unknown-linux-gnu",
-+  "max-atomic-width": 128,
-+  "os": "none",
-+  "position-independent-executables": true,
-+  "supported-sanitizers": [
-+    "address",
-+    "leak",
-+    "memory",
-+    "thread",
-+    "hwaddress"
-+  ],
-+  "target-mcount": "\u0001_mcount",
-+  "target-pointer-width": "64",
-+  "features": "-fp,-neon",
-+  "disable-redzone": true,
-+  "panic-strategy": "abort",
-+  "singlethread": true,
-+  "no-builtins": true,
-+  "stack-probes": {
-+    "kind": "none"
-+  }
-+}
--- 
-2.30.2
+Heinrich
+
+>
+> Daniel Axtens (7):
+>    emu: support grub_memalign
+>    Rust: module build infrastructure
+>    Rust: add a slightly more idiomatic wrapper around command handling
+>    Rust: add the rust_hello module
+>    powerpc: Support Rust
+>    x86_64-efi: Support Rust
+>    arm64-efi: Support Rust
+>
+>   .gitignore                                    |  1 +
+>   Makefile.util.def                             |  6 ++
+>   conf/Makefile.common                          |  1 +
+>   configure.ac                                  | 71 +++++++++++++++++++
+>   gentpl.py                                     | 28 +++++++-
+>   grub-core/Makefile.am                         | 20 ++++++
+>   grub-core/Makefile.core.def                   |  9 +++
+>   grub-core/commands/rust-hello/.gitignore      |  1 +
+>   grub-core/commands/rust-hello/Cargo.lock      | 24 +++++++
+>   grub-core/commands/rust-hello/Cargo.toml      | 16 +++++
+>   grub-core/commands/rust-hello/src/lib.rs      | 57 +++++++++++++++
+>   grub-core/commands/rust-hello/wrap.c          |  8 +++
+>   grub-core/kern/emu/mm.c                       |  6 ++
+>   grub-core/lib/rust/bindings.h                 |  4 ++
+>   grub-core/lib/rust/conftest/Cargo.lock        |  7 ++
+>   grub-core/lib/rust/conftest/Cargo.toml        | 10 +++
+>   grub-core/lib/rust/conftest/src/lib.rs        | 10 +++
+>   grub-core/lib/rust/grub/.gitignore            |  1 +
+>   grub-core/lib/rust/grub/Cargo.toml            |  8 +++
+>   grub-core/lib/rust/grub/src/command.rs        | 50 +++++++++++++
+>   grub-core/lib/rust/grub/src/lib.rs            | 64 +++++++++++++++++
+>   grub-core/lib/rust/targets/arm64-efi.json     | 27 +++++++
+>   .../lib/rust/targets/powerpc-ieee1275.json    | 28 ++++++++
+>   grub-core/lib/rust/targets/x86_64-efi.json    | 27 +++++++
+>   grub-core/lib/rust/targets/x86_64-emu.json    | 27 +++++++
+>   include/grub/dl.h                             | 21 +++++-
+>   include/grub/mm.h                             |  2 -
+>   tests/test_rust.in                            | 19 +++++
+>   28 files changed, 547 insertions(+), 6 deletions(-)
+>   create mode 100644 grub-core/commands/rust-hello/.gitignore
+>   create mode 100644 grub-core/commands/rust-hello/Cargo.lock
+>   create mode 100644 grub-core/commands/rust-hello/Cargo.toml
+>   create mode 100644 grub-core/commands/rust-hello/src/lib.rs
+>   create mode 100644 grub-core/commands/rust-hello/wrap.c
+>   create mode 100644 grub-core/lib/rust/bindings.h
+>   create mode 100644 grub-core/lib/rust/conftest/Cargo.lock
+>   create mode 100644 grub-core/lib/rust/conftest/Cargo.toml
+>   create mode 100644 grub-core/lib/rust/conftest/src/lib.rs
+>   create mode 100644 grub-core/lib/rust/grub/.gitignore
+>   create mode 100644 grub-core/lib/rust/grub/Cargo.toml
+>   create mode 100644 grub-core/lib/rust/grub/src/command.rs
+>   create mode 100644 grub-core/lib/rust/grub/src/lib.rs
+>   create mode 100644 grub-core/lib/rust/targets/arm64-efi.json
+>   create mode 100644 grub-core/lib/rust/targets/powerpc-ieee1275.json
+>   create mode 100644 grub-core/lib/rust/targets/x86_64-efi.json
+>   create mode 100644 grub-core/lib/rust/targets/x86_64-emu.json
+>   create mode 100644 tests/test_rust.in
+>
 
 
