@@ -1,66 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mJ9Ft-0007Nf-Uu
-	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 02:52:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52450)
+	id 1mJ9ts-0004HS-PC
+	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 03:34:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60020)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJ9Fp-0007NS-Ry
- for grub-devel@gnu.org; Thu, 26 Aug 2021 02:52:49 -0400
-Received: from mout.gmx.net ([212.227.17.21]:47555)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJ9tr-0004HJ-7c
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 03:34:11 -0400
+Received: from mout.gmx.net ([212.227.15.18]:52843)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJ9Fn-0007EV-NI
- for grub-devel@gnu.org; Thu, 26 Aug 2021 02:52:49 -0400
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJ9to-0008Ly-Pa
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 03:34:10 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1629960766;
- bh=swSFzCcaZUcAyVhHIFX6dZ8opmnamywH+fNWcU5lYxg=;
+ s=badeba3b8450; t=1629963246;
+ bh=dMhoZTwPOKN5/AKNQF0qhhJa/UfBQxz+pEZMKMeQSNE=;
  h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=VPJw0AsnBkivZVKYdvbDgCKKfNUYiXoMMzlJpdHdWNh4s4tPl2h26S8Hl46gFVkfL
- L7QrZ9gqsaME9nC+/caKaXSN3CT1BfD+9XKvow/LRGUlhb0tdiP/iFjLs5eLROyv84
- GZ1p6oNWor7uvnCu0+1AIWsJnutShIMJp5fYrbDY=
+ b=W8Vz7izp9iGZEbvDG9kQWtp2cF5dQqyMx+d1rFyBUmQji6tslNQA2j+ozoFAHw95U
+ I2I9hl/ov2NofoM7uzVpG6JXzXRTs5/eCqNgeLjPJ4AAs+iyxGQ7ZDXxrbc4zAHytR
+ GxuS4GBB0OgnWfeAK+Fv1MkgjFK0JcQFZSEAx7R8=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
 Received: from scdbackup.webframe.org ([84.179.233.243]) by mail.gmx.net
- (mrgmx105 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MhD6g-1mwJYN3iKY-00eHyV for <grub-devel@gnu.org>; Thu, 26 Aug 2021 08:52:45
+ (mrgmx004 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1MhlGk-1mwuVC2umW-00dlzq for <grub-devel@gnu.org>; Thu, 26 Aug 2021 09:34:06
  +0200
-Date: Thu, 26 Aug 2021 08:53:31 +0200
+Date: Thu, 26 Aug 2021 09:34:52 +0200
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH v2 1/8] tests: Make sure LANG is set properly for
- iso9660_test
+Subject: Re: [grub-fs-tester.in] zisofs test looks unsuitable
 Content-Type: text/plain; charset="utf-8"
 Cc: development@efficientek.com
-References: <20210825144909.25959b8a@crass-HP-ZBook-15-G2>
-In-Reply-To: <20210825144909.25959b8a@crass-HP-ZBook-15-G2>
-Message-Id: <25689360845655887275@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:q50y83XHRTlsMlHnPGOs77ajD7wsxaahBL3TSMOt/5u4a2/Em7m
- 8yGT4NYBaSapq/9xPz+JWzs0R0zVxVK7/EN5/nE9n1VvfJwrsakePJ+CUadpYv32egfnc84
- kQE+BXO+8FliJnFUbi8Uka1i2nOSFwENEMN63jLC9Wyp8pSxRv4pnS1Edaka23hvTh4lQ9w
- 85L47K5m5qm5lKu0H32ZQ==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:d3SUNMCTFBk=:xsIanBpWlVak1q099/MAuV
- IxhDrR4mvDVyZu8HnIgzUHx6sv1UMTKqUeX8+BBrpK1VRaaYnn0H+j9+p+5jmC4zMTfFkQfsc
- px6BqbsQ1q1pUq6aLP0AbmZYFSgyI+DNMYYbu88wJ5z+vw9f0kX3tgSaz4MluMB3NzO25GKQc
- O/GRzd7btWf/t8uI+b8z4LTkjdPB5usNQ5zXzVYUikTyu1yB861Fkrc4iRZ58XVQ+vVjvV2VQ
- QrBtf5Fc44arRLHR8VlUxKp9hEW94N+Udp1VvLRvwuR2QePERKeJhxlniE9+vrzriDvQyofzb
- 9Nysh677XudmsyPQd2587POYPoWF+ksU1BTI4lIz9IcEgIiTn4Tqsar4bZyGgiQFvLv0gT9qu
- 1CeFhRuUfQOgDjQWKpWV/Bcd1YsrWS9G2PvVIL1IP2lZdK9tGpr3fRtDXLircN3AA6dZ648XT
- 8n5XNr44OCbi3aPwvAsQ0hm1uEHd8LDYpIDc80lCC4whg0hDfN9G2s3dvmsvXj3MRwWOGmN8b
- 7QDSh03yVH4IvhZWCJFEzlaNIXqmnlUqCXmORGGEzTZ9+AGkMiSBSPSQVyJ096MddSoQnLzr1
- yWEcvDw5oG71S6g9cd615gb4C1UmNJXOflWo2M2MqyW4hCIFVVrmxnU2tseCOEy7Oacb+GXfv
- tHspDzXLIXvo3uNzXqFElQ/eJsq5ZOjoCGzedtsQT81YWgle2GINJSL6m+DPjCrl5kwwPv9+t
- z1O8y6ImzbIys6lrL8J8rlFkIFxSePxJEo9mHXciZzQxbdj4dy6LaSkYxyAa3MSSqu2ziKytu
- d56qRhcYdumdTlLW9JCKUGbf/mJir16HSmkmOzPPLZJg8YprbiZWy0OffE+1zF+3UOtLwT64/
- WWP4Z5Vdq5Bxa9bMgBqua/4CuggL//zQt9iKmOmUNaSWClCJdq7OqXp42ziVS8ByPx4IkD8Mx
- i/P3rtly6UluwTahHump2OwXxfXHtnCNjsnqOSF0PuSHHVAbTU9MLADsa6mWnxg3x9gRmzoKM
- DpGbg9nCegCsT5HsqLpXv3EybmdLsecm8WEYpzQPcNzGL6whVuUY6v4vGEjCjzantUqQu0lXA
- +wW8SNuCFrCzmIol7VxrsjygMFnmZPBerip0AoZsgAJGaE0piIVmU3PwQ==
-Received-SPF: pass client-ip=212.227.17.21; envelope-from=scdbackup@gmx.net;
+References: <20210825155923.567a411d@crass-HP-ZBook-15-G2>
+In-Reply-To: <20210825155923.567a411d@crass-HP-ZBook-15-G2>
+Message-Id: <26478360869664256672@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:mL1ycbJYIhvqbO2JOc1O9119t8NqZEYjsVzmZj3/9D/EOxqWcV6
+ ijy4rnlwOBpeh6XgjqIsxZKhbcNKto3gBzhb6Hv8fzGRD2Bxz0UUUY4zabvyw7k8SSMQ9bZ
+ e6xTo2EcYuzJaO1lOu0siFus/+y/pcCMTVRdz7+fczEKHQ5s8uuPNgryawUJSLZvOgK3Z5c
+ OdqonZB9m7XZgKMp8+k1g==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:Uo6H5Qlw1vU=:u1tsQ+G+mZWXE4zvG82ImF
+ eUJb2dZhsO+MHlkCOFe61cZuDKjSAdCRw2W8rjoXq+zFMgGs+v9rXxlnRUsodZXYi0+c6qjWk
+ 6xrWNcPfTEkWIipjMiBgpit7HtIy74YG2ptpBHQVtRzOqtMjCsWF7cWrSkaUK9WtDxjhH/sUK
+ mxKLifzxpOfcMYTAOfx6b5Sdz//TabSojCQU05rFMfH0hN8frYnzE0ViTeBcewISL1j/mN95x
+ xlnKEdNUZyVnUBeDKhqi0M+PBrXhh0EHKf39Z5rV3DVSDhrjLlkp/dcAQIl/lSMWiIa8fHu0f
+ UAiWmSY/pKHcv2B7HiTD/plcs/hCmk7MIT1W4btD/UN+31Qdhia+Gg1PCGvtPbXFPDt37Uaqf
+ I3TmwjN2qY1T4wRnV0m2ol+7TSLyjKUFSRS5MWMde2uk25HzaPf0GcFMM5ojsG1/Yhh/qUgtI
+ BUedk06dQpxwTjYkrU4fcG7v6khZzfnFq2Vpr5GMftStBTL79yOM7A+AQHG+4fkv7cmLLXxAj
+ JpdxVIFKO6y6irZinWzes9tpJLYpkG7yPCmrx/vuxzHrFA2P3Vs31vskqSA3GS4530gNMnilO
+ jJTGVcFRamgmVGWlcwne5l4fp4h9CTLaBxCdyVbpNcw6TgzdApaBkuZ0iJ6Iv0LhGsiQHpAnC
+ mFMPVX02tdPu3dpqBqVjNywoQWddbGNS3qJ0gruUbQ48fCfmlJRuyQbTS/i20r/YW69Mip4s2
+ cdf6T6BLsC+y2+uJoXvtGtS5H+DWpYkF3KirgTmd3ytjcrP6BTFMaCZRKWIzrX7HTKNmxn8oT
+ 1jwOzSScd9bu57/ZBLP4pCd3EnPd2szf9+GFRW1sIzCyBN0il/BmUte06HHvm5lrKuI5ElJ6B
+ Q73ud2RfoW00vrSQGaHgs4q8nqv7S+6HJ5a76V5LahMRiaO4IDTo7CMb2R9MYlIBRxP43myoL
+ l23kxw3vRpBG6W83t4/vszmF/4uxJF85CbLcwKf5Zf7NWbYG/2TzDpXQ1pm2Afn0NOgP/UmTP
+ GSJBXj/r2r+htuye/R4/LPsbQkI43SnxNKE+qsSKTeqjZEENRVMI6Syz2prKWsaIKXNodFPeA
+ 2RGKK+FK8BrpkFZAtn4xV7kT4zzGtlVLpXeIeqRZrqlRG4SpGdOSWIo1w==
+Received-SPF: pass client-ip=212.227.15.18; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -73,34 +72,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Aug 2021 06:52:50 -0000
+X-List-Received-Date: Thu, 26 Aug 2021 07:34:11 -0000
 
 Hi,
 
 Glenn Washburn wrote:
->  Despite having an alternative approach, do you have concerns or
-> objections to my patch?
+> If I'm not mistaken, there is currently no test which actually
+> exercises that code, ie no test runs "grub-fs-tester ziso9660". I think
+> it could be a good idea to have one though.
 
-Not specifically. I initially only wanted to mention that there is
-a xorriso alternative to setting LANG. Both ways have different
-implications in detail. (LANG is global to the test code. The
-xorriso charset commands would affect only the xorriso run.)
-
-But my attempt to reproduce the problem failed and i do not yet know why
-exactly your xorriso run had conversion problems although no explicit
-character set conversion was demanded. So i hoped for an enlightening
-error message.
+So we should get this to work. zisofs can be helpful to squeeze more
+operating system into a size limited ISO image.
 
 
-> So unless I'm
-> mistaken, you are confirming the issue this patch resolves.
+> However, when attempting to run the test manually, I'm getting a
+> failure probably related to what you've found.
+> $ ./grub-fs-tester ziso9660
+> [...]
+> xorriso : FAILURE : -volid: Text too long (1650 > 32)
 
-It happens only if i tell xorriso explicitely that it shall convert to
-UTF-8. In the next step it vanishes when i also tell xorriso to also
-convert from UTF-8.
+This is something different.
+"-volid" is the native xorriso command that's behind mkisofs emulation
+option -V. In
+  https://git.savannah.gnu.org/cgit/grub.git/tree/tests/util/grub-fs-tester.in#n1024
+i see
 
-I will investigate further for the sake of a better xorriso.
-If i find something of interest for GRUB then i will report.
+  -V "$FSLABEL"
+
+which is also used with the case x"iso9660").
+
+So i assume that it is not curbed to 32 bytes by the code after line 315
+
+  # FS LIMITATION: afs and iso9660 label is at most 32 UTF-8 characters
+
+It seems that line 317 should be extended by a new line 318
+
+-                     | xiso9660_1999 | xrockridge_1999 | xrockridge_joliet_1999)
++                     | xiso9660_1999 | xrockridge_1999 | xrockridge_joliet_1999\
++                     | xziso9660)
+
+Nitpicking:
+The comment speaks of "32 UTF-8 characters" but it must be at most 32 bytes.
+(Wisely the code does not truncate the long UTF-8 string but rather creates
+a new string, which seems to have 31 bytes. I'm unsure whether my desktop
+properly copies and pastes those [02F 99x] characters from line 318.)
 
 
 Have a nice day :)
