@@ -1,63 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mJ1yk-0003Lj-L9
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2021 19:06:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50198)
+	id 1mJ7dm-00031V-81
+	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 01:09:26 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40386)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mJ1yi-0003LW-MZ
- for grub-devel@gnu.org; Wed, 25 Aug 2021 19:06:40 -0400
-Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c]:41742)
+ id 1mJ7dk-000318-QP
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 01:09:24 -0400
+Received: from mail-qv1-xf33.google.com ([2607:f8b0:4864:20::f33]:38755)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mJ1yg-00037B-SH
- for grub-devel@gnu.org; Wed, 25 Aug 2021 19:06:40 -0400
-Received: by mail-qk1-x72c.google.com with SMTP id bk29so1284589qkb.8
- for <grub-devel@gnu.org>; Wed, 25 Aug 2021 16:06:38 -0700 (PDT)
+ id 1mJ7di-0006iO-W7
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 01:09:24 -0400
+Received: by mail-qv1-xf33.google.com with SMTP id ew6so1360778qvb.5
+ for <grub-devel@gnu.org>; Wed, 25 Aug 2021 22:09:22 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=YEk8nICQ0L0jM1ckFprhFMIWR2CP08GvIugoj4DZYuQ=;
- b=mMrXZ83Lod3JaubdtbKTpQpTWAfbqCEAQuAbLzcj4bx1SVC8xti5VQMY10cf5YEHVi
- N60iXYFzYs3GTNKYjry7wa2YHukeowBFZz7e5YEqCc5PjGLLLOELBLB7Tt6yR+s7ajuv
- 4VFSrlURs43P7Y7PmuS1/V2lSRx8G+6OOaNULYF6AMtHyblUP617hk54imEni8OfE87q
- A1ydpuPJIFCvACFBG/6Xhua/0wAhVZ1BoElAsjqFonLjY+bQgu+26Tw6ooWBNW41VQ4x
- oIzW4cT5bArkM6E6abH2VB/krkRLtI3YAeEa/p+B5RFrxjqhnGJoSijzDOoLu4ra2RFh
- fIWg==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=CBfdK0+zSDnSxCJ1HCYRxk4hw8Wio0eqR54Wzdxf8TM=;
+ b=lw4ESfR70Urmq0z1RN1fDSFPdf78R302r7wMEnyhIwnylmFBNoT202juQbiBaADkBr
+ GJA4oLSifeJ7roe0nXbNLisw43jPv0BIBezFulhkQzNlBq+/D8El8uXwRjbxmmLyW39P
+ 5nWP9kTjIXjebOtGAluEmYYpdZSh7FJMOU5OntzIlTBli2JmdQsWrI3yWZdNHAa7tNSr
+ GrApvwxzeiWKDoDpK0RH3+lx+aD4mF8a1Kll/4haVJnGqOsiDRitjqYjojBw8qoawsDY
+ I2Txzt0bc/yaKmD3bs8T8T34+360cJ0JxZ8x4ORfSLol2PihcuRIASV1tCiuZf4vgDdf
+ QMJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=YEk8nICQ0L0jM1ckFprhFMIWR2CP08GvIugoj4DZYuQ=;
- b=GuoV0Tfh12AxcsxylXAn+GOb1FO71SuJTJ54xFgiPUSDLBgf7kML0T8wU4CLpT7bpX
- mrmSHtwYl6IzG6PHGH80f8j/AqhOC4NmxZ77kEADWZoy3hBLx60ibW3XtZyxKdsNoEIP
- FwEmpgh21P/tB2xI62YBd1QSrtCCwrZ5gNYxNkodKTqvz21BeRgVjXDKVH6H9LogHT/w
- g3We5o2bCYNXlaDN1Yz4UA41eo6EKw2xl64ZHRIUteFmtTlcFX4qjRO7TaSkd6KE8WEl
- 4LmclBLgwCwMGUQasswrn69ZJ3D17VlItcUiqZCe+UmVxbTZocqfEArbRVsXGpGPMS9W
- aKsg==
-X-Gm-Message-State: AOAM53089eUXKfUYC64v7LbrjuaNLNo5uqSybLphxOARVWSbdkn//db1
- gAenHcjpzy3+U+Zy0HGalHM2YmPTNvwdfg==
-X-Google-Smtp-Source: ABdhPJxu0vNhOrYJRcqEyapwhV1124QTOTkgmpZoQ6/JimuNXXXNlaErMn0Z/svq8toA6S5yd+H72Q==
-X-Received: by 2002:a37:681:: with SMTP id 123mr982565qkg.53.1629932797352;
- Wed, 25 Aug 2021 16:06:37 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([199.58.83.11])
- by smtp.gmail.com with ESMTPSA id k186sm1133067qkd.47.2021.08.25.16.06.36
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=CBfdK0+zSDnSxCJ1HCYRxk4hw8Wio0eqR54Wzdxf8TM=;
+ b=d37fU4leysJ8WuqYlNRfaL2l9V7UwIOMp/ghypilUVcY7Iuj+OhTH80YHa5Rlg6aMA
+ Et/MyOKYFjecY+MAClp4BR8MNrq+nf35Jf7vB6pOaWaZEYpKVyAppKnc2JNeX+WkSHZJ
+ CpoX8EnO0SC3kaC2FL13JsHRqOR/vWvgRHypzFA1yaPE0CGVmJR4FF8qilKFjiEBMNRY
+ T8hA9zpj1lL0Ht1lJi9iorh6n8MABBZRdchc0p65Ibq4fV0lCMaI1cgOt9pMEBzdrUO3
+ EoKKR3ull/RLqmhhss0OcUP1ucAub7iWMTnIGBdVaX9CjZXiuI8Hzhjc/AZbesFbJf1K
+ sz8Q==
+X-Gm-Message-State: AOAM531xk5UQB/7S9Xm+u5N3bpJnRKuaYi1sgeRgdaM8sz0RAvJaOKVZ
+ 3Dliw/q6B/vLDAcn6AsX6htyXmaB1etpkQ==
+X-Google-Smtp-Source: ABdhPJxq4qpduiEHwe96x+ZlSFjjehx3STi9+7qe+JKl5L6gtSKY5w5YhLyGh7lSnXbXdsAQE4dOCQ==
+X-Received: by 2002:a05:6214:a94:: with SMTP id
+ ev20mr1861118qvb.53.1629954561570; 
+ Wed, 25 Aug 2021 22:09:21 -0700 (PDT)
+Received: from localhost.localdomain ([199.58.83.11])
+ by smtp.gmail.com with ESMTPSA id z6sm1243676qtq.78.2021.08.25.22.09.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 25 Aug 2021 16:06:37 -0700 (PDT)
-Date: Wed, 25 Aug 2021 18:06:30 -0500
+ Wed, 25 Aug 2021 22:09:21 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 00/12] Grub-shell improvements
-Message-ID: <20210825180630.5378bb5c@crass-HP-ZBook-15-G2>
-In-Reply-To: <cover.1617240986.git.development@efficientek.com>
-References: <cover.1617240986.git.development@efficientek.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.8 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
+ Patrick Steinhardt <ps@pks.im>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH 0/3] Refactor/improve cryptomount data passing to crypto
+ modules
+Date: Thu, 26 Aug 2021 00:08:49 -0500
+Message-Id: <cover.1629950544.git.development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72c.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f33;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf33.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -76,51 +76,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2021 23:06:41 -0000
+X-List-Received-Date: Thu, 26 Aug 2021 05:09:25 -0000
 
-Hi Daniel,
+This patch series refactors the way cryptomount passes data to the crypto
+modules. Currently, the method has been by global variable and function call
+argument, neither of which are ideal. This method passes data via a
+grub_cryptomount_args struct, which can be added to over time as opposed to
+continually adding arguments to the cryptodisk recover_key (as is being
+proposed in the keyfile and detached header patches).
 
-What are the chances this patch series can be reviewed in the near
-future? Some feedback would be greatly appreciated. 
+The infrastructure is implemented in patch #1 along with adding a new -p
+parameter to cryptomount partly as an example to show how a password would be
+passed to the crypto module backends. The backends do nothing with this data
+in this patch, but print a message saying that sending a password is
+unimplemented.
+
+Patch #2 takes advantage of this new data passing mechanism to refactor the
+essentially duplicated code in each crypto backend module for inputting the
+password and puts that functionality in the cryptodisk code. Conceptually,
+the crypto backends should not be getting user input anyway.
+
+Finally patch #3, gets rid of some long time globals in cryptodisk, moving them
+into the passed struct.
+
+My intention is for this patch series to lay the foundation for an improved
+patch series providing detached header and keyfile support (I already have
+the series updated and ready to send once this is accepted). I also believe
+tha this will somewhat simplify the patch series by James Bottomley in
+passing secrets to the crypto backends.
 
 Glenn
 
-On Wed, 31 Mar 2021 20:57:39 -0500
-Glenn Washburn <development@efficientek.com> wrote:
+Glenn Washburn (3):
+  cryptodisk: Add infrastructure to pass data from cryptomount to
+    cryptodisk modules
+  cryptodisk: Refactor password input out of crypto dev modules into
+    cryptodisk
+  cryptodisk: Move global variables into grub_cryptomount_args struct
 
-> I've extracted this patch series from the GitLab CI patch series,
-> which some minor modifications. Mostly these are improvements to
-> grub-shell to facilitate debugging.
-> 
-> The only patch that might be considered a fix, as opposed to an
-> improvement, would be patch #11, which fixes the issue where
-> qemu-mips is given a non-existant machine type. And while this was
-> discussed here on the list as a possible solution, I couldn't get the
-> mips tests working, so I'm not sure it's the right fix.
-> 
-> Glenn
-> 
-> Glenn Washburn (12):
->   grub-shell: Allow specifying non-default trim line contents
->   grub-shell: Trim line should always be matched from the beginning of
->     the line
->   grub-shell: Only show grub-mkrescue output if it returns an error
->   grub-shell: Allow setting default timeout via
->     GRUB_SHELL_DEFAULT_TIMEOUT envvar
->   grub-shell: Put all generated files into working dir and use better
->     file names
->   grub-shell: Add grub output logfile with grub-shell --debug
->   grub-shell: Set exit status to qemu exit status
->   tests: Allow turning on shell tracing from environment variables
->   grub-shell: Add --verbose to mkrescue when $debug is greater than 2
->   grub-shell: Only turn on qemu head when large debug value is
-> specified grub-shell: Use malta qemu-mips machine type instead off
-> non-existant indy
->   grub-shell: Update qemu UEFI firmware names to be more generic
-> 
->  tests/util/grub-fs-tester.in |  2 +
->  tests/util/grub-shell.in     | 89
-> ++++++++++++++++++++++++------------ 2 files changed, 63
-> insertions(+), 28 deletions(-)
-> 
+ grub-core/disk/cryptodisk.c | 109 ++++++++++++++++++++++++------------
+ grub-core/disk/geli.c       |  24 ++------
+ grub-core/disk/luks.c       |  25 ++-------
+ grub-core/disk/luks2.c      |  24 ++------
+ include/grub/cryptodisk.h   |  12 ++++
+ 5 files changed, 102 insertions(+), 92 deletions(-)
+
+-- 
+2.27.0
+
 
