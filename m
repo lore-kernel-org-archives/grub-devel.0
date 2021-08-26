@@ -1,64 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mJNcz-0005FG-Ub
-	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 18:13:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56080)
+	id 1mJNtm-0008KX-Df
+	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 18:31:02 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60130)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJNcw-0005D1-4C
- for grub-devel@gnu.org; Thu, 26 Aug 2021 18:13:39 -0400
-Received: from mout.gmx.net ([212.227.15.19]:55291)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJNcs-0004e5-Uu
- for grub-devel@gnu.org; Thu, 26 Aug 2021 18:13:37 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1630016013;
- bh=uA4yNzr0izuFIox8DJrJALmPDAPoRgWvjCtZG2H/lag=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=iAPpsJLFVeACCPMCh+iNu7QiteHkbBqyE/XlVtrHi9UyH3+IslKQMBGi2z/tf4IKq
- 7/mIrNVBs/UcuuCCrL+UXSyi7pppnpJgO8+BlS3yNzQ8InvEL8pejpmPUwYoqUEDcP
- +HIeQRsc5PKEhM5PE8ESvywl7GYPIq+ozpan/4Go=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from scdbackup.webframe.org ([84.179.233.243]) by mail.gmx.net
- (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
- 1M42nS-1mJNcr12Om-00031Y for <grub-devel@gnu.org>; Fri, 27 Aug 2021 00:13:33
- +0200
-Date: Fri, 27 Aug 2021 00:14:20 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: [grub-fs-tester.in] zisofs test looks unsuitable
-Content-Type: text/plain; charset="utf-8"
-Cc: development@efficientek.com
-References: <20210826161837.5438ced7@crass-HP-ZBook-15-G2>
-In-Reply-To: <20210826161837.5438ced7@crass-HP-ZBook-15-G2>
-Message-Id: <6218361576704902201@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:/tWhMmrW4589JdpoJPZEkjlRaOErA7l9QEl3NPxXXHzsAwI1Lod
- 9bLjPgajefpdI4hXkmGUV6GIllovU26vOOGE4ye95hps33pkOQ6b3HKDtYjQTU+aXrK8XgY
- DLYcb1v8a5cuGbeVUoagRzvhymLvxSbSEp+Gmb5oTEC5OBnKWH+++KKKui+fIwhDGBrJx8G
- z0Cb8uhIJkhC+44/YEs4w==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:FgO4vP6VJ2I=:DxjSt9wO3xdy7kN4fbpIAS
- NIi8qBGkGQy8+uFvDUWqACN52S4ig97oehbV/3lif+mns87+q2JN2KGsr1WmI6KjsBMBB00r8
- 6kafMUR06fjW3Som3LGa9eS+c+aBFJYii54h7ZrDfbOT8l1VdDgogGXZS3z1nPvd/SVB0+FQZ
- zRINHYXeP7vSwVciCxsvXFrimtRHEEAtkjxb8bMPj9tMHVTPxcBqd0SRPbS4FwbGsX4FmN8wp
- w568ruc9cV/hd1CwqREkiqdYACgRFqd2QpWy6LJrHpab6aNVHSo0XboUmRCnsq7hR13jFv2nJ
- k+yF2Bbfd2PyfbQkOO6hOukE5JfkNOdrP63v9OeWNANCdOjuex6Gc/l/C4m4+2+UoHF+gs/eZ
- BnZEgmfmHbo7FddrryOH50oMltRyXeYXmIsvwn/5a6hmoI9K+wco05ljkiHmeubNWdCNRkMRX
- aTo3/JebtkqKbf8uKs73F1gQDbmAT+AKjkl2lGfxuOR43UNL5AajglVNmIUAc4N2wDLQaHUFt
- 2CBJguMxz4uie3TmsH6ZSngs6yCSQWG397Deyn8jE8d5AZLic0oMkLYEQVbuLJWhbKKGfsGht
- 7ytrJgOZqVBm1HUxRlsDI1fzxLM86CaNei2mxYOis2CquzMWXngWrd1T6rEjDZ4oYCDIajrh6
- 1hOcjkLQ8N/SGGYXq2SFa8Cr/r+eXcAe7//p441YYPMBZq5tJSNyOpvGz5bXtabTa2k0NH+6b
- xy7P7a4K1padi5N/zlzLMrsYRDPSo5QYNzCDrI2a2ffDu+HCD6Sz6toeZSTe9nNtvbB580Qpz
- GpMMlwytePTz2Lp8OD+Ea6lWa0/aQAZOPIkWOFkKf6YL1NIXwy0EK2FVDGeKSCEWLxmjITEXI
- H6Xxsw0dMydckvnxuQvMNaZB+SMEBePxkd+Tm1Lwi1LUABrsfehsCag95OWkmS9AP+X3b5cJp
- hXanVM8JzwH9LAZqE/KShHRhWKZrABmG4mmSI4sL8p2gmLuQPUXbJtvfhBOT+IZazJ+6shcm0
- YN7Ch8ulk6OC9IPgRM+TROZHgVxbf+r7+h5xBCOY82P7DFguCEkc2RLnSXrG4GuKq/TXYEJ0d
- Ooo1RTtEITCGYbOj2asg+RKo/1gpgBnoxICn+NgItgTa+d8ABf2g3cqQg==
-Received-SPF: pass client-ip=212.227.15.19; envelope-from=scdbackup@gmx.net;
- helo=mout.gmx.net
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mJNtk-0008D8-4d
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 18:31:00 -0400
+Received: from mail-qk1-x72a.google.com ([2607:f8b0:4864:20::72a]:38588)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mJNtg-0007ax-Jn
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 18:30:59 -0400
+Received: by mail-qk1-x72a.google.com with SMTP id f22so5230365qkm.5
+ for <grub-devel@gnu.org>; Thu, 26 Aug 2021 15:30:55 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=J7Ao3PWXIEITpemzAdg/joLlhKBTHx6Gg6Y+USLA43E=;
+ b=aSH+0z95wHa/Kgv0/TH4V2ktPxUqxzSi6RPGvHuJlS4nSoN4HVbWdzc+L5cCX4t0RZ
+ k8mqG4aEe5IYz2LzsnsBpukRwg0Avn7TuenmJ9lkdwkXFDtVAmxFJP0h2KISjYHbFXIW
+ sdXlBdvhrVj9OlWmho8jUKRdVw1UjPa3lY9PJ0QUg1E+ceVnBbQkHhzlpWw+rCTPdisO
+ HKPSlVJaWnEUBm8A0xA0/mWBGoWkw2QpdEh5By8wkoIPPbJhXjCthqYweKCdiapubN4B
+ QcG4M8PiXfvlVyYI/AnpBshRERoDaZdK75O7nhvwpJdJ+0/j1Azy3aOJluKoRJEQcukz
+ mC0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=J7Ao3PWXIEITpemzAdg/joLlhKBTHx6Gg6Y+USLA43E=;
+ b=h6/UtkryzrWXfPI5cyPZBopn1H4fP5HxwmOYpOGU7WkWLQTBZzzz1LhqpUbuCzapqU
+ 0cL67ZXup0539ohg80Fvqx/loe+6/76eH7n9jYkyqe25f+2MmCOo+WB5xxoq1vsEJOFG
+ zw2eCDNbNg585STO3WoZrzOuJeSv042c/3MBj65twbXV9BnXtFluDFVj0n72b7iayk6h
+ OZPhmKd5ZVhvk0IXwycQ1EWKu9//lgqOzB6n+gsDBhU6iWEjpF+KxcjCDND8UE9IPf5b
+ p+mmZzkWGL7AMMcMAulqYQqYGRJZ3e0KPh/GYaGGm15RWTf4atLqQKMBDuDfI6IYwSKx
+ KW7g==
+X-Gm-Message-State: AOAM532VEqdQWtMllOGU+4m25Za01Li6LJiob+w61+ynu9VzCwMvx7mE
+ mKzGPxzMON17PX+f3ntFtZrVPg==
+X-Google-Smtp-Source: ABdhPJw6XuZ7VEbfbPMZa1xBb6fJIzudrIQHAnKxsLjT//NeXxZhLtCtcEEhPcYHblFtc265jGg00A==
+X-Received: by 2002:a37:a2c6:: with SMTP id l189mr6211225qke.109.1630017055076; 
+ Thu, 26 Aug 2021 15:30:55 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([199.58.83.11])
+ by smtp.gmail.com with ESMTPSA id f12sm2579311qtj.40.2021.08.26.15.30.54
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 26 Aug 2021 15:30:54 -0700 (PDT)
+Date: Thu, 26 Aug 2021 17:30:48 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: "Thomas Schmitt" <scdbackup@gmx.net>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH v2 1/8] tests: Make sure LANG is set properly for
+ iso9660_test
+Message-ID: <20210826173048.3cdea06b@crass-HP-ZBook-15-G2>
+In-Reply-To: <7863361573464381110@scdbackup.webframe.org>
+References: <20210826151640.45f9fe81@crass-HP-ZBook-15-G2>
+ <7863361573464381110@scdbackup.webframe.org>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.8 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72a;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72a.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -72,56 +79,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Aug 2021 22:13:39 -0000
+X-List-Received-Date: Thu, 26 Aug 2021 22:31:00 -0000
 
-Hi.
+On Thu, 26 Aug 2021 23:28:04 +0200
+"Thomas Schmitt" <scdbackup@gmx.net> wrote:
 
-Glenn Washburn wrote:
-> I think the changes to get the test
-> working are worthy of inclusion so that the tests are ready when this
-> feature gets implemented.
+> > If yes, then I should probably remove this patch altogether and put
+> > this code elsewhere.
+> 
+> I think it can be justified to hardcode UTF-8 in grub-fs-tester
+> regardless whether higher levels of the test empire or the user have
+> own interests in locale settings.
+> The code in grub-fs-tester is a good example for the situation that
+> the file names on disk might belong to users with differing locales.
+> We expect UTF-8 to be the common base of all those nowadays.
+> 
+> So i'd vote for something like
+> 
+>   if [ -n "${LANG##*UTF*}" ]; then
+>      echo "NOTE: LANG=$LANG appears to not be UTF-8."
+>      echo "NOTE: Setting LANG=en_US.UTF-8 to match the test file
+> names." export LANG=en_US.UTF-8
+>   fi
+> 
+> at the start of grub-fs-tester.in.
 
-Do you think my draft of a commit message is ok ?
+Sounds good to me, please add this to the patch.
 
-Probably i should mention that this test will fail until zisofs is
-implemented.
+> > Would you submit a patch with the changes you've
+> > outlined that would fix this issue for when LANG is empty?
+> 
+> I'd go farer and smack down everything that does not claim to be
+> UTF-8.
+> 
+> Is a git diff enough or has it to be git format-patch from a local
+> commit ? Is git send-email necessary ?
 
+I'm not sure that it has to be git format-patch then git send-email,
+but that's the desired method. The following commands may help you get
+to speed quickly (since its only one patch things are less complicated).
 
-> I'm not familiar with that code nor the
-> format details, but it sounds like you might be able to determine if
-> its something somewhat easy to add to GRUB.
+git format-patch -s <git commit hash>
 
-Well, i wrote an implementation as libisofs filter (which differs much
-from a filesystem driver) and a documentation of the format:
-  https://sources.debian.org/src/libisofs/1.5.2-1/doc/zisofs_format.txt
-(Since noon our project web server is down. I need to pester the web
-master to check which useless piece of software crashed it this time.)
+Now you should have a patch file ready for sending. Setting up git
+send-email isn't that hard, but I'd refer you to the man page since it
+depends on your setup. Daniel might find it acceptable to send that
+patch as an attachment since its just a single patch.
 
-Implementing SUSP entry "ZF" would be a substantial change to
-grub-core/fs/iso9660.c including a new dependency on zlib.
-The adventure would probably begin at function susp_iterate_dir()
-which interprets some Rock Ridge SUSP entries.
-Then i'd need to know which functions tell the file size and do the
-reading of file content data and how to make the info from the ZF entry
-known to them.
-
-The Linux kernel has an implementation from the inventor, H.Peter Anvin.
-(With a bug for machines with PAGE_SIZE > 32 KB
-  https://lore.kernel.org/linux-scsi/20201120140633.1673-1-scdbackup@gmx.net/T/#u
-and a dire need for a readahead implementation.)
-
-And there is the successor format zisofs2, not yet in the kernel
-  https://fossies.org/linux/misc/xorriso-1.5.4.pl02.tar.gz/xorriso-1.5.4/doc/zisofs2_format.txt?m=t
-(Thanks to all the sites which store what i write.)
-Last november a zisofs2 patch of ~200 lines enabled the then actual 5.10.0
-release candidate to read the new format. But nearly a year of bitrot
-already devalued my readahead patch. So my local test kernel is the only
-one in the world which can read giant zisofs2 compressed files at high
-speed.
-
-
-Have a nice day :)
-
-Thomas
-
+Glenn
 
