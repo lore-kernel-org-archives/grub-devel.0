@@ -1,167 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mJJm5-0001pB-Fi
-	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 14:06:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58308)
+	id 1mJLeH-0004sp-U7
+	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 16:06:53 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51940)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1mJJm4-0001kU-8H
- for grub-devel@gnu.org; Thu, 26 Aug 2021 14:06:48 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:30402)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJLeB-0004qc-4f
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 16:06:49 -0400
+Received: from mout.gmx.net ([212.227.15.15]:60849)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1mJJm1-0008UW-SV
- for grub-devel@gnu.org; Thu, 26 Aug 2021 14:06:47 -0400
-Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.0.43) with SMTP id 17QI117U014512;
- Thu, 26 Aug 2021 18:06:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2021-07-09;
- bh=/GeklPd+TfjY7lqp4VoQO0ZQVCqzwnasiUZnssUB4iY=;
- b=NXgtqdQmr4D3L05jDSV1T59W0SzqwY1IaPoYX9WzRgCMSFFyotrR9Ynd3RTVo1j/c1dh
- TgEQkJ34jfRqtxWIIk8GbDerdG8r9nl9iMqazzZ9Cqi+0VmpW7HGYq4IiXpB+pMEYU0p
- oCP9HfxhsQy6pnGP/aHBttM4PQFBLvEc3T8uHA+JvgDOgBUKA4/7jhPPXHBN7PhQidXo
- dqvEbwbRF23PtT1VznpczK/7KX2N2RLT7NtFnadzZc/0xIAR8mBqZTwZQy2DzWinzPBb
- SSP4xnkOMFvtWLtRWVMBWWvsitH0p5GuhL3Mmzl/63HGqYF/C1EE70W+Ov0blqdVgjoB FA== 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2020-01-29;
- bh=/GeklPd+TfjY7lqp4VoQO0ZQVCqzwnasiUZnssUB4iY=;
- b=GDi81eQGFB1cBGI7lkYxYW195bIUBgD6bbehx4UswbhuhUaY0pOns42jTjZMuuAzC7Vl
- 7+mgnYIvrMgfrQbGexvGythaOHI+GH+q438e10v/jVD0wgUaT/F7Me9Kj+U9aLz5f9jj
- RBIrbk5PN/K0Wx/XHabVq7ataUQj5Rw1j6uwGjgivaHkyBj9ao6jK2eQdu0vIPsF6fqm
- Joa+/jyuAm6karqvEqEJgjhxJb7OJvu8ppKP4cbtJgW/liBfkSgp0F38QU833mlhg8iu
- +8i+gY9/lBcCX3odDVG2URxxvOtlpZdcOgn8JLqOIy9eWDDJ/l4gYdooIZJ/frWz/D89 PA== 
-Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
- by mx0b-00069f02.pphosted.com with ESMTP id 3ap1r5hyey-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 26 Aug 2021 18:06:38 +0000
-Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
- by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 17QHvVe1162722;
- Thu, 26 Aug 2021 18:06:36 GMT
-Received: from nam11-bn8-obe.outbound.protection.outlook.com
- (mail-bn8nam11lp2169.outbound.protection.outlook.com [104.47.58.169])
- by userp3020.oracle.com with ESMTP id 3akb90g98a-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 26 Aug 2021 18:06:36 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=j/D8b3qyb6RXWeazwwmYk2cYxUMGQXAyKkUMm7ixaytbOFTAkw1Y1wtbLI6VGdEN5LyVmdYa+tjtepZep0BXk45Okrnqn5OaP3Lob+mCblWol38SiPCKigiEmS85cjz2iaSyyjLAEEp1IToObR/Fzrzy5ZNTznX5UNawKFs8p5P8unXVRneop5RXPHTLimII4UeG2iWGv5PeNhhpZypRwWvwgQ5TK6Z++RpDDhZ2bn4gvSX/qHqqDaqNdt1jWgYfKPgKzB5A/ol1OtQs/DIk4bGUMv2yPL9n9gC/IwCYHgW0+NnnE5lQBtpVzIfL5ZEbUP5O4DgRjox35fyysZ7lkA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/GeklPd+TfjY7lqp4VoQO0ZQVCqzwnasiUZnssUB4iY=;
- b=lm1nK/gRmjf0/rrSerwlNqrY6/WU7yMrri4uRNft/2pNKJizLVMuxeOEdtStmKeQhjGrTS9qyG0X8pqHCUxetAf6t3jOWTUTRbR9GuVcmfsvbOO9ezHGfoE6VjUl2nvaB5S7juFacQwqRDye73s00mYniAfagdgc3AVRnHAqA3u3bfMTxGar1RJx8WR0XLWdSLqB52t/3+ZxNy+4ZNqGxA9SS48IhJmKugTfZ0Q1ZC97BzIDlul8wFYGcz1b0AaVp+DJTpkGo6MxJib88xeXXpclmql5m0ZD3cpycKcL7EexqnF0Pm2tEAzGDuvfe+vRMMpKneyz5zH3axnhRzukfQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/GeklPd+TfjY7lqp4VoQO0ZQVCqzwnasiUZnssUB4iY=;
- b=w7/tY8By0yZhnacEgpzLYKVlMhjzr3+HoaHTviwJsS7RlyofEM+gj6q/kN+S8TvhADskjdufvzn8q/s9T+xn0h6f6t9sjhwiNYUemSljx71Tn8huIdgaHWcNUD4SHfog6iG4XH2op7bZF3bfCxSdgS/Wklan/+SyDRlvA9v81S0=
-Authentication-Results: cyberdimension.org; dkim=none (message not signed)
- header.d=none;cyberdimension.org; dmarc=none action=none
- header.from=oracle.com;
-Received: from CY4PR1001MB2230.namprd10.prod.outlook.com
- (2603:10b6:910:46::36) by CY4PR1001MB2358.namprd10.prod.outlook.com
- (2603:10b6:910:4a::32) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4436.23; Thu, 26 Aug
- 2021 18:06:33 +0000
-Received: from CY4PR1001MB2230.namprd10.prod.outlook.com
- ([fe80::e0a6:ce87:61ef:b0ba]) by CY4PR1001MB2230.namprd10.prod.outlook.com
- ([fe80::e0a6:ce87:61ef:b0ba%7]) with mapi id 15.20.4436.024; Thu, 26 Aug 2021
- 18:06:33 +0000
-Date: Thu, 26 Aug 2021 20:06:26 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-Cc: Patrick Steinhardt <ps@pks.im>,
- Glenn Washburn <development@efficientek.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: v7 for detached headers and key files
-Message-ID: <20210826180626.a7l6vax6zt2au4mt@tomti.i.net-space.pl>
-References: <20201210091459.11154-1-GNUtoo@cyberdimension.org>
- <20210818003026.50c526af@primarylaptop.localdomain>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210818003026.50c526af@primarylaptop.localdomain>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-ClientProxiedBy: AM6P191CA0082.EURP191.PROD.OUTLOOK.COM
- (2603:10a6:209:8a::23) To CY4PR1001MB2230.namprd10.prod.outlook.com
- (2603:10b6:910:46::36)
-MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from tomti.i.net-space.pl (84.10.22.86) by
- AM6P191CA0082.EURP191.PROD.OUTLOOK.COM (2603:10a6:209:8a::23) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.4457.20 via Frontend Transport; Thu, 26 Aug 2021 18:06:32 +0000
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 656993c0-3e2d-451b-d830-08d968bc3ce5
-X-MS-TrafficTypeDiagnostic: CY4PR1001MB2358:
-X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <CY4PR1001MB23585FD0A5EBEF8EFC3EF425E3C79@CY4PR1001MB2358.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:6108;
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: B9Yz8e3iVLlzuca0OhWjP0AaocrhxtPsWOD1u/wxJeolqqjQXHyT0eLcTJztdoxlKT17zWv414S3j2sQohjP9doIRCqzWuls5H3xxhYqVBPGTXzcEVdZObA1BOT/xEghWEQn78d502RKyyxgkv76CRQ+OCZKppwLeBWR19oyziOwCyV2LlG7Q2H6dZ9oQRYl5FMU2TzjEwRLYyStLgA6hhLNua2LNumuaQ/yc9qJn0W3dWkSKARAiorhsnEphDdqFFJSAeqS6CiUpFanEnSaD5L/LOgtMknt+VZ8frnJG8yomazCWAPRirK+0erDMK0Zi2JqzkNKfE4XlbQ6+3CrzTslt05uDV8TDDkAj5wHQbf3Z26nhzwkrnpfI4a4u4+sf1VdqZKFXOCzaK5KxxarBhGjZq39cpXAkspjQRf183Bzy7FYkonl0/MBBXazgoMthJ91MHYBCW+I6tC0XefZAD1f9+BQxcDHomiGlm4gr2oQe/o0VhC0Q6TIwJtaB+CG7y8NILk4fYIYMG85XEpUTS+P3Mzj7w9hrh5Z0r7LhGpaWkp3Ycnxmi5AjD5wALgzySSvt52D+CjqaKlEozZ+Re7b/HxSPlIx2ZYyhmTY+fkytGmTc/rAoeNpsHs54QhJIvYlU3aPNrt7AuRfU2TLkBCpdH021kOh9KEOeIDImu6qg/HOgLOi1MPLKcHo3D4yWfF//7RM66DUdA/68NZuAg==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CY4PR1001MB2230.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(376002)(39860400002)(136003)(346002)(396003)(186003)(38100700002)(956004)(38350700002)(86362001)(54906003)(478600001)(9686003)(6916009)(55016002)(44832011)(5660300002)(316002)(8676002)(66946007)(83380400001)(6506007)(4326008)(4744005)(7696005)(2906002)(52116002)(8936002)(66476007)(26005)(1076003)(66556008)(6666004);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?OEtktm5IU0PNTFJfUBktVULRXFI7Ak4/hlcBen+gYR4K7sVyBa5bE9OmMjeW?=
- =?us-ascii?Q?E2d/KNwUo5QmK0D4MskLqhXSVLS8kOPKESePX8hrSQPDo74RHneB+i8TzEJB?=
- =?us-ascii?Q?nLxVEOhmI6OQ81OH6HybT9ANSSUu9VoVkr4cmIDcGcbyP0Rn0yhsRqA42iXP?=
- =?us-ascii?Q?fj7+YDb3+vYVjPdQXgc1Q1Y3ApBkl9pGPQqGc3lvl8AgzSCRwNkP86gHQkp2?=
- =?us-ascii?Q?crKed95DllFnymxVcrNkx6oSpA0kgw5r9m2llwabdqO1Zw/SjWgEKNsEj2pb?=
- =?us-ascii?Q?lpl33y7pAPGRySBb88qMDXhMu8xXOfP2DJHqRjVz1ge3yfnmjYcNp2dbpd7/?=
- =?us-ascii?Q?7JnQZnrEqMgugr4LkK1c693j1tCC+hv/6QlY6BAtUfrgXzxKH7IBSfEPPFwi?=
- =?us-ascii?Q?muP9pVu3TP6iPgKw/W9OhBepvaRv250wzpw/X7p1A1swOIZ7AxV450n+TF1T?=
- =?us-ascii?Q?8xmZuAkSR+A8lzWX/aU4mEFMX0EFBK5VOpy6weVqmociQlRg1tFJb0oY17L0?=
- =?us-ascii?Q?khIxVwmoolXt+KcOeSUD9csGPPkBzwuT6LY9mtV0SluTiz6iFiGNCJFfiDm+?=
- =?us-ascii?Q?ZOk9LptHS85iGIgbXAppfa4RnIZTdMAQZUUU8KvWYjWuGNBuhxv+Sj3VVMOd?=
- =?us-ascii?Q?9jUPPb3WlHToCFtLUJ9fA1AwDTahSi0gRQNgdKVN6V/Sj0Yy86Oi6LmG/w/X?=
- =?us-ascii?Q?dl1e3zDVxmoqXkiQIuQfOM5D7durfGijxWEI42mkRxqF277KlZhPcwFg5B5d?=
- =?us-ascii?Q?RoGEsnvCKG6IBReZPhYyR5A6/WEJeOCrVKf5QKp+O4YSRLJKTEX4NxAk9hj+?=
- =?us-ascii?Q?+jSZGGT6yeEm0BRiSO7LfAZtejUNS6ab7XxJ8W0i1ouiBi6pRpNpVSJeXQcT?=
- =?us-ascii?Q?YfenQinby0UsGzkz9DlrrA4KPq/aZID/xVUhL/DbksjNIdtmIlXddixH1N/3?=
- =?us-ascii?Q?kdD8dOxPCvRH1raMRDzkKxL3kW3rT+R4fa4Uwax4yqBHat5hOMIhoxcLPOMt?=
- =?us-ascii?Q?MEkJaTkMjQludszh0A2P58DeWAELpo++ywabnsPJWNWXA7T2rgMa3MuWX6Di?=
- =?us-ascii?Q?/uwYkxoXNtEyi0VfP57qMvqEUcKw9CKp9UPG12q2kggJg0odOWrfrodpyeb7?=
- =?us-ascii?Q?LI8mkn/cVnfPksikfBG6BooNLWFRS4l36z/yfj0ww515WTodGRZ27qwtCTdi?=
- =?us-ascii?Q?+dFgfwjmhLTOt9/kBwkQkUeOCcI63irAQg2SYGqtHKwKdVkGsYxhorIcugRo?=
- =?us-ascii?Q?+el9xrwF96xjyUHYZxtH+gR3uJkrahHmgUTBdZswB4W2NMIvXoMxULDE9G+1?=
- =?us-ascii?Q?QjAKOg8CD4skL+6ZLp9ncV1I?=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 656993c0-3e2d-451b-d830-08d968bc3ce5
-X-MS-Exchange-CrossTenant-AuthSource: CY4PR1001MB2230.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Aug 2021 18:06:33.6014 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pxIFZz0g21y9qZaPBPD7TXB/IXvKzogTFVrN7JyaZ1hPp7NbDIt4UfQA84pGBchR8vzF4XGx3HkV0hRoAcPIkg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY4PR1001MB2358
-X-Proofpoint-Virus-Version: vendor=nai engine=6300 definitions=10088
- signatures=668682
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- phishscore=0 spamscore=0
- bulkscore=0 mlxlogscore=825 malwarescore=0 adultscore=0 mlxscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2107140000
- definitions=main-2108260100
-X-Proofpoint-GUID: 9RNXFGUvqKTmsHo1rIMtj1RbOqUrWpOU
-X-Proofpoint-ORIG-GUID: 9RNXFGUvqKTmsHo1rIMtj1RbOqUrWpOU
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJLe8-00059o-RZ
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 16:06:46 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1630008402;
+ bh=UPyPRPP4NxOY5J72eJe2JxcU8UnERBbZDrr/aZWHYPI=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=jGIGcCSPb10cixNn0qa2CJyJrS9JB6MxIJBrjVUMSYzNyfMlI1/aq6JLp5Qlt51wj
+ TDhFASg0awFslmIw3oAj1lFxb8CVnqOCmV7ICYz21ul20hCsUWqy2q+hBr6CW8fFbs
+ 5eJNaSBCN0dqIoVDMYxloNtuZCse22OBB8HonNIk=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([84.179.233.243]) by mail.gmx.net
+ (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1MhlKs-1mwn7y2v32-00dnMA for <grub-devel@gnu.org>; Thu, 26 Aug 2021 22:06:42
+ +0200
+Date: Thu, 26 Aug 2021 22:07:29 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: [grub-fs-tester.in] zisofs test looks unsuitable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Cc: development@efficientek.com
+References: <26478360869664256672@scdbackup.webframe.org>
+In-Reply-To: <26478360869664256672@scdbackup.webframe.org>
+Message-Id: <4162360898493653930@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:QlkJrRlvuyAZBzUB8GJYU14C8D3I9e1kFju9QnCRTuIEQXSpo38
+ KKfCgKMhd3RzlFZYu4ywo13mCbXClcXQNC1I2ljffVDNKXQlmBLCXMRwJ0AoVDhFsmysHH0
+ fW8tx22IsdS0GqTv+tbFK5lTDXp6GLgqtTH1Hn7VAle3y29PpgRiUHPDHI8ieAciUkk9GSO
+ WIUa6KU0M+dxypY/HJ1Aw==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:6veEyfny8zU=:bFWjKRHB/MtD1grRT19fu3
+ 1+BGbKUvRBrhrN/uYk5yIY/iziVXfkREXN2j0+8dP5OChMNeKafjJcC6ocTEdyMf8/aT5s0oc
+ 87JT3T5CUQzTqU4q8dxoRKEAolfZ1hvJJDUHt5Zi5lL4mmNDvyWWwv8ZckZpU3DM6zLegdSq7
+ jfG5q0thbhGKLZYCPvDlw9gin58mdApSl6RFPsnNyBBz51zL4335YhhQU6UgD+BdQ0K7bbzn7
+ 1j1KoB8H5hYsK4IgcXlM/4dOSfh6RODBUU68KSi0CzclUwurRYrl8R5jIfUFfrqYaFDPO+Q27
+ 84i7mJNi3aOIlmAji3biiL74DUhGHMVkasDevkG88uYR5HHr/1YwUmpa6A1dRKBQ4uQMQtPvw
+ q4fJ5IFdZsiZV2he801aLQzE2vkVi2YSH4YfdN0WOU1wQghbrmEvgB0zLMRawOrBypR2IXtKb
+ mlLl/7xdRjqXoA5BKYR/mzNYbr5GgKwUQxLckyDmT1tKEhb4JtYgLaBc6CihSUJeW5RuaYqAH
+ M1b2QyBHsMSNtqTkd6GvaE2FMHcBTZShETyFnQBeKmSr5K2JBZzqGRL/KoWmy01JGSq7j+f+w
+ 7H8KFAfzMss5t8bbvRXYkR1lWjT2bsDj4q8Py+sem44cDD9UjY3q2b4tqFvR3UsDHSd95QRCJ
+ Tqzr69EceZOPQ3/wJdk+ShayLjZ7gX9CBCOyhXedQ5MgRPQhoxUIDkdRU+8XlxtfcJqRdkxn3
+ TL2EcQIUhHroQ9g6E89fQ3ya/Ct63jcLLBLiU1FcnY80qq4NPkJ6NODo51yPfxce1Kj9KP8mi
+ tBiimTxBLr0LVPaQ3OH50BmacfpKi84imXGE6FcR1K3IEuItgNv5yU8yzj0NlXTX8JfpSDhbE
+ 7b77+2MARdHE1DOlJh+amn9pF5+UpqsDbIddpNXMm9qy8ySwJza7U6MtdZFWJQ/nyeCwcngVV
+ +8YvJn9K9iNMeUO5JkFnZ7HVAXa1SV1HO28Y+OfAaEBOhZoLj5WCdWEetQyL1g56u4dOxFTJh
+ qs3K2zgC//mBKKvEbLnLmH8Uhh1mblnFv8J31t72iTEA+ItjIHDADcCFYHaJ+rPgJP96c/e1b
+ 7ZTiapa46OTGy/y3Aawahcnrsk9NZta9KfD3LRb9Fh0JAakjxxArUTncA==
+Received-SPF: pass client-ip=212.227.15.15; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -174,24 +73,226 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Aug 2021 18:06:48 -0000
+X-List-Received-Date: Thu, 26 Aug 2021 20:06:49 -0000
 
-Hey Denis,
+Hi,
 
-On Wed, Aug 18, 2021 at 12:30:26AM +0200, Denis 'GNUtoo' Carikli wrote:
-> Hi,
->
-> Since the last time where I sent this patch serie (December 2020), GRUB
-> 2.06 is out and many of the security issues have now been fixed, so I
-> hope it's a good time to ping again for this patch now.
->
-> So far all the concerns found in the previous reviews have been
-> addressed, and no new issues were found in the v7, but it still
-> needed a more in depth review.
->
-> The v7 patch set also still applies on top of master as of today.
+i managed to get the ziso9660 test running with actual compression.
 
-Adding to my TODO list. Expect a review in the following weeks...
+  ./grub-fs-tester ziso9660
 
-Daniel
+now produces an ISO image but seems not to be happy with it.
+
+If i get it right then it sees the compressed size 1124519 of file "1.img"
+but expects its uncompressed size 5242879.
+Linux mount sees
+  -rw-r--r-- 2 thomas thomas 5242879 Aug 26 21:52 1.img
+
+So grub-fstest.c CMD_LS seems not yet ready for dealing with zisofs.
+
+This is the change which brought me that far, including a draft for a
+commit message:
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+
+The grub-fs-tester test "ziso9660" failed early with a xorriso error
+because it was not in the list of tests which tolerate at most 32 bytes
+of FSLABEL.
+The xorriso run of ziso9660 did not actually compress the data files becau=
+se
+the xorriso command for installing zisofs filters was applied before any
+files had populated the emerging ISO image.
+So add "ziso9660" where other ISO 9660 tests get a shorter FSLABEL and
+re-arrange the commands of the xorriso run to bring -add and -zisofs befor=
+e
+-set_filter_r.
+
+Signed-off-by: Thomas Schmitt <scdbackup@gmx.net>
+
+diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+index bfc425e1f..834c05728 100644
+=2D-- a/tests/util/grub-fs-tester.in
++++ b/tests/util/grub-fs-tester.in
+@@ -314,7 +314,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSEC=
+SIZE" 1); do
+ 		    FSLABEL=3D"grub_;/test=C3=A9=D1=82i u=F0=9F=98=81=F0=AF=A6=9D=F0=AF=
+=A6=99=D0=BA=D0=B8=D1=80=D0=B8rewfceniuewruevrewnuuireurevueurnievrewfne";=
+;
+  	            # FS LIMITATION: afs and iso9660 label is at most 32 UTF-8 =
+characters
+ 		x"afs" | xiso9660 | xrockridge | xrockridge_joliet\
+-                     | xiso9660_1999 | xrockridge_1999 | xrockridge_jolie=
+t_1999)
++		      | xiso9660_1999 | xrockridge_1999\
++		      | xrockridge_joliet_1999 | xziso9660)
+ 		     FSLABEL=3D"gr_;/=C3=A9=F0=AF=A6=9B=F0=AF=A6=9D=F0=9F=98=81=D0=BA=
+=D0=B8=D1=80=D0=B8=D1=82 u";;
+  	            # FS LIMITATION: bfs label is at most 32 UTF-8 characters
+  	            # OS LIMITATION: bfs label can't contain ; or /
+@@ -1020,7 +1021,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGS=
+ECSIZE" 1); do
+ 		    (cd "$MASTER"; find . | cpio -o -H "$(echo ${fs} | sed 's@^cpio_@@'=
+)" > "${FSIMAGEP}0.img" ) ;;
+ 		x"ziso9660")
+ 		    FSUUID=3D$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso -compliance rec_mtime -set_filter_r --zisofs -- -zisofs def=
+ault -as mkisofs -iso-level 3 -graft-points -R -J -joliet-long -V "$FSLABE=
+L" --modification-date=3D$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}=
+0.img"  -- -set_filter_r --zisofs -- -zisofs default -add /=3D"$MASTER" ;;
++		    xorriso -compliance rec_mtime -as mkisofs -iso-level 3 -graft-point=
+s -R -J -joliet-long -V "$FSLABEL" --modification-date=3D$(echo ${FSUUID} =
+| sed 's/-//g;') -o "${FSIMAGEP}0.img" -- -add /=3D"$MASTER" -- -zisofs de=
+fault -set_filter_r --zisofs / -- ;;
+ 		x"iso9660")
+ 		    FSUUID=3D$(date -u +%Y-%m-%d-%H-%M-%S-00);
+ 		    xorriso --rockridge off -compliance rec_mtime -as mkisofs -iso-leve=
+l 3 -graft-points -V "$FSLABEL" --modification-date=3D$(echo ${FSUUID} | s=
+ed 's/-//g;') -o "${FSIMAGEP}0.img" /=3D"$MASTER"  ;;
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+
+Here is a run with this change:
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+
+$ ./grub-fs-tester ziso9660
+GNU xorriso 1.5.4.pl02 : RockRidge filesystem manipulator, libburnia proje=
+ct.
+
+Drive current: -outdev 'stdio:/tmp/tmp.iIXC5zIfEd/ziso9660_512_512_1_0.img=
+'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  400g free
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text is too long for Joliet (31 > 16)
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rul=
+es
+Added to ISO image: directory '/'=3D'/tmp/tmp.iIXC5zIfEd/master'
+xorriso : UPDATE :     227 files added in 1 seconds
+xorriso : UPDATE :      10 file filters processed in 1 seconds
+libisofs: WARNING : Cannot add /longsym to Joliet tree. Symlinks can only =
+be added to a Rock Ridge tree.
+libisofs: WARNING : Cannot add /psym to Joliet tree. Symlinks can only be =
+added to a Rock Ridge tree.
+libisofs: WARNING : Cannot add /sdir/ssym to Joliet tree. Symlinks can onl=
+y be added to a Rock Ridge tree.
+libisofs: WARNING : Cannot add /sdir/usym to Joliet tree. Symlinks can onl=
+y be added to a Rock Ridge tree.
+libisofs: WARNING : Cannot add /sym to Joliet tree. Symlinks can only be a=
+dded to a Rock Ridge tree.
+libisofs: WARNING : Filename not suitable for Joliet character set UCS-2 :=
+ "=C3=A9=C3=A0=C3=A8=C3=BC=C3=B6=C3=A4=C3=AB=C3=B1=D0=BA=D0=B8=D1=80=D0=B8=
+=D0=BB=D0=B8=D1=86=D0=B0=F0=AF=A6=9B=F0=AF=A6=9D=F0=AF=A6=99=CE=95=CE=BB=
+=CE=BB=CE=B7=CE=BD=CE=B9=CE=BA=CE=AC=F0=9F=98=81=F0=9F=98=9C=F0=9F=98=92"
+libisofs: WARNING : Filename not suitable for Joliet character set UCS-2 :=
+ "=CE=95=CE=BB=CE=BB=CE=B7=CE=BD=CE=B9=CE=BA=CE=AC=D0=BA=D0=B8=D1=80=D0=B8=
+=D0=BB=D0=B8=D1=86=D0=B0=F0=9F=98=81=F0=9F=98=9C=F0=9F=98=92=C3=A9=C3=A0=
+=C3=A8=C3=BC=C3=B6=C3=A4=C3=AB=C3=B1=F0=AF=A6=9B=F0=AF=A6=9D=F0=AF=A6=99"
+libisofs: WARNING : Cannot add /=CE=95=CE=BB=CE=BB=CE=B7=CE=BD=CE=B9=CE=BA=
+=CE=AC=D0=BA=D0=B8=D1=80=D0=B8=D0=BB=D0=B8=D1=86=D0=B0=F0=9F=98=81=F0=9F=
+=98=9C=F0=9F=98=92=C3=A9=C3=A0=C3=A8=C3=BC=C3=B6=C3=A4=C3=AB=C3=B1=F0=AF=
+=A6=9B=F0=AF=A6=9D=F0=AF=A6=99 to Joliet tree. Symlinks can only be added =
+to a Rock Ridge tree.
+xorriso : UPDATE : Writing:       1658s   32.2%   fifo   0%  buf  50%
+libisofs: WARNING : Sum of filenames not suitable for Joliet character set=
+ UCS-2: 2
+ISO image produced: 4978 sectors
+Written to medium : 5152 sectors at LBA 32
+Writing to 'stdio:/tmp/tmp.iIXC5zIfEd/ziso9660_512_512_1_0.img' completed =
+successfully.
+
+Device proc: Filesystem type procfs - Sector size 512B - Total size 0KiB
+Device loop0: Filesystem type iso9660 - Label `gr_;/=C3=A9=F0=AF=A6=9B=F0=
+=AF=A6=9D=F0=9F=98=81=D0=BA=D0=B8=D1=80=D0=B8=D1=82 u' - Last modifition t=
+ime 2021-08-26 19:17:46 Thursday, UUID 2021-08-26-19-17-46-00 - Sector siz=
+e 512B - Total size 10368KiB
+Device host: Filesystem type hostfs - Sector size 512B - Total size 0KiB
+
+LIST FAIL
+DIR          20210826191746 ./
+DIR          20210826191746 ../
+DIR          20210826191745 0/
+1124311      20210826191746 1.img
+257343       20210826191746 american-english
+1124219      20210826191746 CaSe
+1124683      20210826191746 cAsE
+1124311      20210826191746 hard
+1124653      20210826191746 longsym
+1124353      20210826191746 psym
+1124653      20210826191746 qwertzuiopasdfghjklyxcvbnm1234567890qwertzuiop=
+asdfghjklyxcvbnm1234567890oiewqfiewioqoiqoiurqruewqoiuwoieoiiuewqroreqiufi=
+eiuwrnureweriuvceoiroiewqoiricdsalkcndsakfirefoiwqeoircorejwoijfreoijojoie=
+wjfwnfcoirenfoirefnreoifenoiwfnoi
+DIR          20210826191746 sdir/
+1124311      20210826191746 sym
+1124813      20210826191746 .?*\!"#%@$%&'()+ ,-.:;<=3D>^{_}[]`|~.
+1124638      20210826191746 =C3=A9=C3=A0=C3=A8=C3=BC=C3=B6=C3=A4=C3=AB=C3=
+=B1=D0=BA=D0=B8=D1=80=D0=B8=D0=BB=D0=B8=D1=86=D0=B0=F0=AF=A6=9B=F0=AF=A6=
+=9D=F0=AF=A6=99=CE=95=CE=BB=CE=BB=CE=B7=CE=BD=CE=B9=CE=BA=CE=AC=F0=9F=98=
+=81=F0=9F=98=9C=F0=9F=98=92
+1124638      20210826191746 =CE=95=CE=BB=CE=BB=CE=B7=CE=BD=CE=B9=CE=BA=CE=
+=AC=D0=BA=D0=B8=D1=80=D0=B8=D0=BB=D0=B8=D1=86=D0=B0=F0=9F=98=81=F0=9F=98=
+=9C=F0=9F=98=92=C3=A9=C3=A0=C3=A8=C3=BC=C3=B6=C3=A4=C3=AB=C3=B1=F0=AF=A6=
+=9B=F0=AF=A6=9D=F0=AF=A6=99
+total 31692
+drwxr-xr-x 3 thomas thomas    4096 Aug 26 19:17 0
+-rw-r--r-- 2 thomas thomas 5242879 Aug 26 19:17 1.img
+-rw-r--r-- 1 thomas thomas 5242879 Aug 26 19:17 CaSe
+-rw-r--r-- 1 thomas thomas  972398 Aug 26 19:17 american-english
+-rw-r--r-- 1 thomas thomas 5242879 Aug 26 19:17 cAsE
+-rw-r--r-- 2 thomas thomas 5242879 Aug 26 19:17 hard
+lrwxrwxrwx 1 thomas thomas     227 Aug 26 19:17 longsym -> qwertzuiopasdfg=
+hjklyxcvbnm1234567890qwertzuiopasdfghjklyxcvbnm1234567890oiewqfiewioqoiqoi=
+urqruewqoiuwoieoiiuewqroreqiufieiuwrnureweriuvceoiroiewqoiricdsalkcndsakfi=
+refoiwqeoircorejwoijfreoijojoiewjfwnfcoirenfoirefnreoifenoiwfnoi
+lrwxrwxrwx 1 thomas thomas     806 Aug 26 19:17 psym -> /0//1/2/3//4/5/6//=
+7/8/9//10/11/12//13/14/15//16/17/18//19/20/21//22/23/24//25/26/27//28/29/3=
+0//31/32/33//34/35/36//37/38/39//40/41/42//43/44/45//46/47/48//49/50/51//5=
+2/53/54//55/56/57//58/59/60//61/62/63//64/65/66//67/68/69//70/71/72//73/74=
+/75//76/77/78//79/80/81//82/83/84//85/86/87//88/89/90//91/92/93//94/95/96/=
+/97/98/99//100/101/102//103/104/105//106/107/108//109/110/111//112/113/114=
+//115/116/117//118/119/120//121/122/123//124/125/126//127/128/129//130/131=
+/132//133/134/135//136/137/138//139/140/141//142/143/144//145/146/147//148=
+/149/150//151/152/153//154/155/156//157/158/159//160/161/162//163/164/165/=
+/166/167/168//169/170/171//172/173/174//175/176/177//178/179/180//181/182/=
+183//184/185/186//187/188/189//190/191/192//193/194/195//196/197/198//199/=
+200/201//202/203/204//205/206/207//208/209/p.img
+-rw-r--r-- 1 thomas thomas 5242879 Aug 26 19:17 qwertzuiopasdfghjklyxcvbnm=
+1234567890qwertzuiopasdfghjklyxcvbnm1234567890oiewqfiewioqoiqoiurqruewqoiu=
+woieoiiuewqroreqiufieiuwrnureweriuvceoiroiewqoiricdsalkcndsakfirefoiwqeoir=
+corejwoijfreoijojoiewjfwnfcoirenfoirefnreoifenoiwfnoi
+drwxr-xr-x 2 thomas thomas    4096 Aug 26 19:17 sdir
+lrwxrwxrwx 1 thomas thomas       5 Aug 26 19:17 sym -> 1.img
+-rw-r--r-- 1 thomas thomas 5242879 Aug 26 19:17 =C3=A9=C3=A0=C3=A8=C3=BC=
+=C3=B6=C3=A4=C3=AB=C3=B1=D0=BA=D0=B8=D1=80=D0=B8=D0=BB=D0=B8=D1=86=D0=B0=
+=F0=AF=A6=9B=F0=AF=A6=9D=F0=AF=A6=99=CE=95=CE=BB=CE=BB=CE=B7=CE=BD=CE=B9=
+=CE=BA=CE=AC=F0=9F=98=81=F0=9F=98=9C
+lrwxrwxrwx 1 thomas thomas      72 Aug 26 19:17 =CE=95=CE=BB=CE=BB=CE=B7=
+=CE=BD=CE=B9=CE=BA=CE=AC=D0=BA=D0=B8=D1=80=D0=B8=D0=BB=D0=B8=D1=86=D0=B0=
+=F0=9F=98=81=F0=9F=98=9C=F0=9F=98=92=C3=A9=C3=A0=C3=A8=C3=BC=C3=B6=C3=A4=
+=C3=AB=C3=B1=F0=AF=A6=9B=F0=AF=A6=9D=F0=AF=A6=99 -> =C3=A9=C3=A0=C3=A8=C3=
+=BC=C3=B6=C3=A4=C3=AB=C3=B1=D0=BA=D0=B8=D1=80=D0=B8=D0=BB=D0=B8=D1=86=D0=
+=B0=F0=AF=A6=9B=F0=AF=A6=9D=F0=AF=A6=99=CE=95=CE=BB=CE=BB=CE=B7=CE=BD=CE=
+=B9=CE=BA=CE=AC=F0=9F=98=81=F0=9F=98=9C=F0=9F=98=92
+$ echo $?
+1
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+
+
+Have a nice day :)
+
+Thomas
+
 
