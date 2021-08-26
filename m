@@ -1,67 +1,165 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mJJUn-0004za-2y
-	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 13:48:57 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54758)
+	id 1mJJgL-0006RZ-LI
+	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 14:00:53 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56970)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJJUl-0004so-GG
- for grub-devel@gnu.org; Thu, 26 Aug 2021 13:48:55 -0400
-Received: from mout.gmx.net ([212.227.17.20]:35345)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1mJJgI-0006N7-D0
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 14:00:50 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:50286)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJJUj-0004z1-J9
- for grub-devel@gnu.org; Thu, 26 Aug 2021 13:48:55 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1630000130;
- bh=ZZgtobaoxyqOgT0l2qlUH9MssXDozi0HMQD6ScBGz1o=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=RMtLrl2996JOBoiebUxJ+JiCY9F/9EeyM5o0GDvmOPuJ+uZd3DrBO2OqPJVXhiBjH
- aFDfiFKm1/28S8cU6OKq853gs4Nk36vis27WxIwzjA8MsmGuLlzfJQivMB1eC6vwxY
- QpON2D5cQdTg7Mo+OVIpSEqkyRJVHb7LLdZ7Acac=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from scdbackup.webframe.org ([84.179.233.243]) by mail.gmx.net
- (mrgmx105 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MvbG2-1n8Fim1EAg-00sgCi for <grub-devel@gnu.org>; Thu, 26 Aug 2021 19:48:50
- +0200
-Date: Thu, 26 Aug 2021 19:49:37 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH v2 1/8] tests: Make sure LANG is set properly for
- iso9660_test
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Cc: development@efficientek.com
-References: <25689360845655887275@scdbackup.webframe.org>
-In-Reply-To: <25689360845655887275@scdbackup.webframe.org>
-Message-Id: <11704360906509513569@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:ii1SGtguqCts6zF8z70ejjmMCzJpiU9cITKSAr9XTHxOanqwfbP
- /fl+QgGhO08+vBE4kkwQ0BrG+ETNan4Y8rfULHuG3iorRULtKrJ+n/cK8NwmKplmnQNftPT
- oFPNCgU4Ij9EsMcCeeaB7S1HPbduWUC+4VvybsmAy9rc15OvIcphcfjHeZZWEJnNvyCEAtP
- YpTcYvyAM0mxyO0eknGEg==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:lPpnwThkObc=:jlZs4YG4D1nGaRrdKDdmrc
- 08/q0Qhe+fEUJDL/BJ3ZQSb0JzMPBUGFG5dOWH1yuyHspaUim7J0jdrotPM+tPPfE3mEz3Df0
- 1fINulqc2LUUeIl88Xi6ICFCKxwxU4hwNZXDmhIBlXWHhT4o8MqUh6J4y6uK5MZkzIncXeAHF
- GNNtTOynAqd0lLsBtj4msnIz2jlqKiz9hwKQO2v8UBfEdPmhhyqUVzZWNgeSIPAYJnAenL8b9
- xutx5wQC+y3GpFnXsTLxtOPZ1jcmlntE6HDB18f/ttZ1HdaR/dS8ieii4LEui8IaL4/mYGTV0
- ev0LPDK0sM64JRK3Obgyfp6j/5sHF0weyNjMIqcRERuCztmTwLldAYI1cyKaBxTtkQkodKW/h
- YlelbYQFU2lr4/n1kxl3A2wcF2O0459+f6p1xVjOvGdysQhp5sFZgJTKs9hlfdQUGRHUHu34L
- g8XakgA+vUI58b+r6GKNXpLkNQNsuHAxdTjRaXRm8rei7o9Lv0ZBTB65Bonkq6RYHmBV0DWpn
- cfBaMGNCaBQwnRrKYzrT5OVMJ8JvUZZ7rEFySqhI9Jk3yJTx6BQpt63KxTC6990hGlzn7DuNx
- PFlUO/RbZMRkX0kSUks70FOSfVCSIh0llFGya+DAs5tbYfGwuwAxpgmq/rbPByyFfImp2clfw
- fbbZjRfyF31Dbxqu+86rjx8c1+nyUja/Q5HhrOHpZi4J66sZbf7G+1I1a+K5V9uiAcBzRmjn/
- 2BDVSmW6JYFnqdgfWx70Jc4YuWPSbbAby0prCxmuUq9qOjmcD0iLfyTsxceaDdvvN3fGgKDha
- 2iU88NnG4vWD0NluDP3TgCOc16uuGHuTC/7sJlgJ+UKXfkMRdogWICGcb60tGOoAE9v3yyyZH
- gobg2kK/+s3g1ljrOwE/fnuvcy/OygzweSBVnQm1ptE0YEEzLvMWsEm42gYtQ5/Q4vtH7L5Sv
- 2ggbMyEzYbVJyCnWNhXzzlqB+YRemaNn36uALe+SBGFBRY+rzQvZ4F3GvKSJZyptlbGQ+8Plb
- VgjDZumTM+dvHSgZe+jdoV6NYefIlsDqSi60O7Vx8w9YvisAm1KDFftHDBgp0GVLgHSS3KnAC
- fT/CE4QAIAAyGbTxWLZ82x9F9Ws6i9F9wDL0YbUM5TJeTqDo/eKTCf6EQ==
-Received-SPF: pass client-ip=212.227.17.20; envelope-from=scdbackup@gmx.net;
- helo=mout.gmx.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1mJJgE-0003yc-1l
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 14:00:48 -0400
+Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.0.43) with SMTP id 17QExtPx004948;
+ Thu, 26 Aug 2021 18:00:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : content-type : in-reply-to :
+ mime-version; s=corp-2021-07-09;
+ bh=B6sm7mD/fYk83d2bVHFLAKKDN0SQGxlg3rALAAP+RXE=;
+ b=eT0in5ZMifOW1fBwPtMw7h005cQMQ3jk++7Bav98WebnrQK5SjSK8NpnhfBTlL6qPMM6
+ 8ZUWtLBFtPkP8+7WwjyhFX/pzLOjsilN09ffukAqgycCEjJ8fughVfFidtaaoIA+BZKv
+ kFLlOkdtIl/QLJG3qngbWwlITOOcYyAqXVSgUioJAjrBptfgDpjukiI+A8btT6l+7dRV
+ gFExhWB9LdR1PHOYC46B9QNaPshD0tzlHAofq7KKGh1W+GYtsK7ZU/rkbnrn0DRsOqWc
+ e+sSpMimGuKQEuijTH1EWEWBu59kaqj+YUe/ESf9Q7P4erxppKljy2FKb2RJ2lI+rbhv mg== 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : content-type : in-reply-to :
+ mime-version; s=corp-2020-01-29;
+ bh=B6sm7mD/fYk83d2bVHFLAKKDN0SQGxlg3rALAAP+RXE=;
+ b=l93yAYy9DXNdItyi5z3JKn3ctiP2/s6JMnSSJM9Czs/vd0JsseBiuV0db34jLIuLV5nQ
+ Ma2bKt9o+vQt63HS+6Z3vclcx+1HEOaeQdrgVvpmvfkQ9zBA+8Sv1Uxn72ku9cTbMHg0
+ pw035+ak6Sh8Fjm/UXmgBp0aT7dsKyRSZPi14yQ7vSjzvHfFFUEr3kiHtZ/vYMr924Kt
+ LvDGFy/JftgjguPy3KOom3ubhU+YJzdyV0jfZ/yi5Vi2RdiQKepZ0kXicl4YeabnBxsl
+ nI2YD4KFSAmCU8lJ2K9A/IMe1c0B4yU+ztNTSflaGt6X7XC2epmCa7yfHwrr4m+WgIN5 HQ== 
+Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
+ by mx0b-00069f02.pphosted.com with ESMTP id 3ap3easu95-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 26 Aug 2021 18:00:44 +0000
+Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
+ by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 17QHupGS146250;
+ Thu, 26 Aug 2021 18:00:43 GMT
+Received: from nam12-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam12lp2174.outbound.protection.outlook.com [104.47.59.174])
+ by aserp3030.oracle.com with ESMTP id 3ajqhk1pyp-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 26 Aug 2021 18:00:42 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=DsjiIBPeLOrljfvXBISdFKnlPFOkEUn+GizSNVRLkAyYVhl2RCbJ/kjtCluKyHPjP/Zz6j1cn1TQd/cpLT6YH6tgAI0UExR6vtK4DfLSHKWhCxf4ydrqSsIoVmRyeouIXBesyLWqaB05IMcu+ZB+v+U6JDzlEB0qL0Q+wkABLt+AU/yzajqWGJfVuLdCQlKBXwUNn6z9GmzZEi8dmnHVNfskkP5sCzvS9TWVe/nYquZUcXQniSV0GK34cidXGctITMZvfMYs/EPwTEYJsofHjKdhTwnJd4aT0rpdWgu+I2dCjKhBeQj2eSCxt8mnxMQWhuT1uD2onOlJWNJydrCM2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=B6sm7mD/fYk83d2bVHFLAKKDN0SQGxlg3rALAAP+RXE=;
+ b=JKuvhDJ8/8yJPYAeow215s4GUVUC0E68Qwsp9xuUqxpbM42QJkqnTykzo77A/N/beUF2PDPZEX52oYK3vcinA8BiqDjOU4DO2i4FxKE7NYCUtOEK0euRSMB0lraHFrK+KG10eEyPZYEF86796occVdBQ2MIPmeZu7Nrc6aEqU5XPiIh5s33grxoPJu95jJI+IWP5oMxMlTQKsEVrbsO8gT0AxzomIeDNFXD3f4gCjN3Zw6ZetnyvCULB7wMrsWeFOXyPKkVIBrJwrvep+Pt+IuOcQnwzkdiXeIA5acPqZvlVtNrEEHorP5evt92dtVsw0KH7BKepOuaIJrZHY5KJiA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=B6sm7mD/fYk83d2bVHFLAKKDN0SQGxlg3rALAAP+RXE=;
+ b=vLXUlCqluyqJ2Og/r+ymLIufiCq1tjGnC0xVfVz3QXVr0g0TlBHfeWXXEhqB5G9FpbeKPxb4wmRV/sT+bopSNkEzrqSdxb5xjx9RAzQzGsIj30JJyKLCMd4TaFFYRXPniFEPGJ4sG2WAF2gQ4+wVVQihXBi04/fNnfjfc+MNj0w=
+Authentication-Results: efficientek.com; dkim=none (message not signed)
+ header.d=none; efficientek.com; dmarc=none action=none header.from=oracle.com; 
+Received: from CY4PR1001MB2230.namprd10.prod.outlook.com
+ (2603:10b6:910:46::36) by CY4PR1001MB2264.namprd10.prod.outlook.com
+ (2603:10b6:910:43::33) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4436.19; Thu, 26 Aug
+ 2021 18:00:40 +0000
+Received: from CY4PR1001MB2230.namprd10.prod.outlook.com
+ ([fe80::e0a6:ce87:61ef:b0ba]) by CY4PR1001MB2230.namprd10.prod.outlook.com
+ ([fe80::e0a6:ce87:61ef:b0ba%7]) with mapi id 15.20.4436.024; Thu, 26 Aug 2021
+ 18:00:40 +0000
+Date: Thu, 26 Aug 2021 20:00:32 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 00/12] Grub-shell improvements
+Message-ID: <20210826180032.qf7z5ybrizro3wdt@tomti.i.net-space.pl>
+References: <cover.1617240986.git.development@efficientek.com>
+ <20210825180630.5378bb5c@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210825180630.5378bb5c@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-ClientProxiedBy: AM6PR0202CA0068.eurprd02.prod.outlook.com
+ (2603:10a6:20b:3a::45) To CY4PR1001MB2230.namprd10.prod.outlook.com
+ (2603:10b6:910:46::36)
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+Received: from tomti.i.net-space.pl (84.10.22.86) by
+ AM6PR0202CA0068.eurprd02.prod.outlook.com (2603:10a6:20b:3a::45) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4457.20 via Frontend
+ Transport; Thu, 26 Aug 2021 18:00:39 +0000
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: f4b31689-b457-4adf-67f5-08d968bb6a27
+X-MS-TrafficTypeDiagnostic: CY4PR1001MB2264:
+X-MS-Exchange-Transport-Forked: True
+X-Microsoft-Antispam-PRVS: <CY4PR1001MB226480F1CC92529F5AD498B5E3C79@CY4PR1001MB2264.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: 4TtmRuLLBCi6d68+ante+klhQIlnOk7cwlGsVBsDU3yPLqonKxrXy8WIJ4Efgij1M8vgde0hcBl3i0VzlcGdbhX26vEJGpeX0UZYcSodb8hPwll01iQxIfMqB17yZAbUB6OF34FFB6jh+dfVkwWyXqRUVvbWzzF1Nn2hlAxwhPLA8f6gyp2aIR0ML+N28M2DtnlZ7aQcHjxBVNn9fLPHzlBDoKn8w8tU6I1+xTGhBzebYQMgxSgXcwPZ0OELW9N23hxkLM38mQxfk2mZV2sElnIIhqNt2DPNhYwd6gB0CJMEOE8V2IDi+Mtm2m49oi3Ai7DSufOiSMVqP4Ybf+7dh9zaVgTf0xFy1hS5CN073SpaJys26j9GZFj71EZErnr/Q96QfVE5TzlT7zIhRjpcFgHO90FQy74OLehmfPt+NNlFzk27t5F5QFyFZ6T/4sv2Bc4nWvykqz26VwqcyrKBGLmrSx2ZfoYBlxGDjLdXfSTuzAtdHkc4uzfGk+0m13HW4rkYyE/WvFJayUbW2/65Q8B9zq/L65yqyBW3wmHgamXSK5b7T7tkILe6guT7+vj6Vp1cXVqpnQiYaD3WcK+9uP4xXH0yupqdVndOgv+dtUxUKqncotQRCkuPNyueAaLgCu4lIXpKYvlx12dppCbR+RNaYcRBz6x5hMeoPo124RZAA60qVj6urIs0G970fBQ+ONtXgznaVvmD31hsNzV3sgtSRqx/6+jjfn6cThSIER5ee6hmN83MlhVPziuj4ml9+vmINAKw5cWAR7NGTC21cUqRs1IgxwIrjTThlcyUi1mIvVpT9Qe71AMpcn25NCjGG1Ko/3thpqjsnVBWQD86ew==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CY4PR1001MB2230.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(366004)(136003)(376002)(39860400002)(396003)(346002)(6666004)(1076003)(8936002)(4326008)(8676002)(478600001)(316002)(5660300002)(52116002)(55016002)(186003)(7696005)(966005)(2906002)(9686003)(83380400001)(956004)(66476007)(66556008)(38100700002)(66946007)(86362001)(38350700002)(6916009)(26005)(6506007)(44832011);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KLCzO9kADYkaIn2j/tY6Ml38wkxGO5Ji3TLUMAoGy6bod+8SyJflucTZ+TSj?=
+ =?us-ascii?Q?maWCEYuydnF0SHIKzPQnmDaWhPbR7MvOrOIQ71XkRTp55t3NJ9XwtqUO3Wi7?=
+ =?us-ascii?Q?oBg1IL8ZM675AHmLCjwBlq2bMJF9qV6q0w2fsjk6jgxbkPGuS00KzXXLk74T?=
+ =?us-ascii?Q?hHpX4BSVJuDifQ55t18Yiu8al4SWlsRKVPXzrwxNDIHrJ25CBIkLwxMPaEL0?=
+ =?us-ascii?Q?Z35Kw6/FfwsDYGOtSZMfHTazoMAUPkZsQWl7tgujUIiBBW+4+jzFvb98+MsG?=
+ =?us-ascii?Q?Fe98+95J9jAv5/4BO5d23eU5gJWKr3J75r1oUr65E06Wly4lNCN/INK0B3AU?=
+ =?us-ascii?Q?UxSgVM5/jn959CciZ76O+V8ZA39NM2dsiRVO4sfXQz8DbTQHwHuAja9+kFTE?=
+ =?us-ascii?Q?kgpSjkM23CkDK7guWdDSiyD/potlTlr44IHHGovZnK7WpdnX/yUS0EgbILZk?=
+ =?us-ascii?Q?2hPkH2jgCbLoiAaHtHLjqssrhzqp1eaT7NKlTxjeDXS0O622ItlUpXMvvf+A?=
+ =?us-ascii?Q?b0FHX8IJqncNHFTjbKwnkKxzIgpBi/YH1s6qlrG2HYUOBHzTvlf65+dd5dEI?=
+ =?us-ascii?Q?SKn70YL2xKIuo1jTEJp0RhHhEP3n1HDEfZmboUpE7edgAX2PkcIu6GukbM/w?=
+ =?us-ascii?Q?bH/KAHB7Ddo2iYc9FNb5t7yaV9FgXDEgPj8f8vrA+90qFQW/FPTFhEJTPRl7?=
+ =?us-ascii?Q?XYUfltrTxBons2TBeUO1rDvMiA+JtUb7PeJw/4RiTWwLVnH/87zI6tY0d+7h?=
+ =?us-ascii?Q?eNncGfTpNlXGIVDSr4NIqfd4lOSA6vA2AwO2I2u0/O786UGFLcWakC3wJPBt?=
+ =?us-ascii?Q?FHctye8WeBiRE5pdMpEGvnFhFoAk1VdFVcm1jLon4FDLbIwYeFqCwoETLlFy?=
+ =?us-ascii?Q?i6PsJa8tNc7gUkNTYImqfiquNO7nk42eMdGdlVgZ+X+EM7ScC+FtjSOIRobf?=
+ =?us-ascii?Q?mH4myHziIs/GGSR47RKO4KeM3R6hBzi7YBwUn0HDBFcAmNFQhg/gK1gjhIrq?=
+ =?us-ascii?Q?sj1alhm7b0J04T4iR8yhaWi2HAN+gx+eYWTiZaBgT+diuhLySp6OdaHufAZ/?=
+ =?us-ascii?Q?HmuVlZm6o7vUhbw1SheGpui/GA6FNhrXGEMkVcKCoffdlLNbA5Y40v94bGk7?=
+ =?us-ascii?Q?o1GKeKRpST5gYfnvI3b54UHobn2igJh2bg5WjC/HdLi1R5gK5bVVcY+y1y4A?=
+ =?us-ascii?Q?bwrRH1R6LBE7hw961OLd5aDAoLbvIc3+KFAAbwaWzc0L1j435RUUOy/IDRX5?=
+ =?us-ascii?Q?2JHGAem9pNlU8Izv/T8hkHnCZZ0rjD7Oe5R7/vEqV9nHksJbpz3iTEEA5EyG?=
+ =?us-ascii?Q?NjrRExigRQ2VD5GczFMPgfOj?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f4b31689-b457-4adf-67f5-08d968bb6a27
+X-MS-Exchange-CrossTenant-AuthSource: CY4PR1001MB2230.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Aug 2021 18:00:40.2150 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nSpI8FvJN1PVuvMOspsbsBm4kotUXb1B+VdVq1IfG8wvTri6g2rwDgdAOyWyPIrPlA+URybcE6Hv+VnfFwugpw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY4PR1001MB2264
+X-Proofpoint-Virus-Version: vendor=nai engine=6300 definitions=10088
+ signatures=668682
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ bulkscore=0 malwarescore=0
+ spamscore=0 adultscore=0 mlxlogscore=999 suspectscore=0 mlxscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2107140000
+ definitions=main-2108260100
+X-Proofpoint-ORIG-GUID: YwAFbZM_9WTqwO6GGDO9SeIuO9m3VbQm
+X-Proofpoint-GUID: YwAFbZM_9WTqwO6GGDO9SeIuO9m3VbQm
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -74,98 +172,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Aug 2021 17:48:55 -0000
+X-List-Received-Date: Thu, 26 Aug 2021 18:00:51 -0000
 
-Hi,
+Hi Glenn,
 
-now i know that i should have asked for the test-suite.log file.
+On Wed, Aug 25, 2021 at 06:06:30PM -0500, Glenn Washburn wrote:
+> Hi Daniel,
+>
+> What are the chances this patch series can be reviewed in the near
+> future? Some feedback would be greatly appreciated.
 
-The problem turned out to be in Joliet, not in ISO 9660.
-Because Joliet gets its file names and other texts encoded as UCS-2
-16-bit characters it is indeed inavoidable to define the meaning of the
-bytes in a Unix file name.
-The UTF-8 sequence \303\251 has no meaning as ANSI_X3.4-1968 characters
-(which are what we learned to love as 7-bit ASCII). So iconv fails.
+I can see the following patches from you waiting in my review queue:
+  - [CRYPTO-LUKS v1 00/19] Fixes and improvements for cryptodisks+luks2 and a few other things.
+    https://lists.gnu.org/archive/html/grub-devel/2020-07/msg00088.html
+  - [CRYPTOMOUNT-TEST 0/7] Add LUKS1/2 tests for cryptomount
+    https://lists.gnu.org/archive/html/grub-devel/2020-08/msg00010.html
+  - [PATCH 0/5] Testing improvements
+    https://lists.gnu.org/archive/html/grub-devel/2020-12/msg00246.html
+  - [CI 00/17] Gitlab CI and test framework improvements
+    https://lists.gnu.org/archive/html/grub-devel/2021-02/msg00071.html
+  - [PROCFS 0/5] Add and improve (proc) entries
+    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00264.html
+  - [PATCH 0/4] Various LUKS2 improvements
+    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00272.html
+  - [PATCH 0/4] Miscellaneous changes to aid in troubleshooting
+    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00279.html
+  - [PATCH] fs: Allow number of blocks in block list to be optional, defaulting length to device length
+    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00286.html
+  - [PATCH v2 0/2] cryptodisk: Allows UUIDs to be compared in a dash-insensitive manner
+    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00344.html
+  - [PATCH] command: Add silent mode to read command to suppress input echo
+    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00291.html
+  - [PATCH 0/2] Allow overriding commands
+    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00292.html
+  - [PATCH 00/12] Grub-shell improvements
+    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00390.html
+  - [PATCH v2 0/8] Various fixes/improvements for tests
+    https://lists.gnu.org/archive/html/grub-devel/2021-08/msg00110.html
+  - [PATCH 0/3] Refactor/improve cryptomount data passing to crypto modules
+    https://lists.gnu.org/archive/html/grub-devel/2021-08/msg00129.html
 
-My remedy proposal
+Please sort them in the order of importance/preference/... Then I will be
+looking at them (more or less) in that order, one patch set at a time.
 
-  xorriso ... -as mkisofs -input-charset UTF-8 -output-charset UTF-8 ...
+I hope I did not miss any of your patches.
 
-turned out to be a valid alternative to
-
-  LANG=3Den_US.UTF-8
-
-Using above charset options unconditionally would make obsolete the
-warning in Glenn Washburn's patch at least for the xorriso runs:
-
-  +elif [ -n "${LANG##*UTF*}" ]; then
-  +   echo "WARNING: LANG=3D$LANG appears to not be unicode, international=
- file test may fail."
-
-It would still be beneficial to default LANG=3D"" to LANG=3Den_US.UTF-8
-because 7-bit ASCII is really an odd character interpretation for Unix
-filenames. (HP-UX from 1986 maybe ...)
-
-=2D-----------------------------------------------------------------------=
---
-
-Noob question:
-How can i force "make check" to do something at its second run ?
-
-=2D-----------------------------------------------------------------------=
---
-Long story:
-
-On a Debian 10 with a freshly made GRUB git clone i see indeed a failure
-of iso9660_test with mutilated volume id and a mutilated exotic filename
-after
-
-  make SUBDIRS=3D LANG=3D TESTS=3Diso9660_test check
-
-On the same machine with the same xorriso, the same file name from the
-log and the volume id taken from the script, i get with
-
-  LANG=3D xorriso -as mkisofs -o test.iso -V "...exotic.characters..." tes=
-t_tree
-
-a somewhat confused xterm (or libreadline) but
-
-  xorriso -indev test.iso -find / --
-
-reports the exotic volume id and the exotic filename.
-
-The "make ... check" run says on the second try
-  make[3]: 'iso9660_test' is up to date.
-but i can reproduce the problem by
-
-  LANG=3D ./grub-fs-tester joliet
-
-The trigger for the file name mutilation seems to be the mkisofs
-emulation option for creating a Joliet tree
-  -J
-With default settings of mount(8) or xorriso's file name display the
-problem becomes visible only if no Rock Ridge info was added to the
-ISO 9660 tree. This is caused by xorriso command
-  --rockridge off
-
-Nevertheless file(1) and xorriso still see the exotic volume id.
-Binary inspection shows that the ISO 9660 volume id (at offset 32768 + 40)
-is originally exotic, but the Joliet volume id (at offset 34816 + 40) was
-mutilated.
-
-So obviously the problem sits in the Joliet name conversion to UCS-2.
-It is inavoidable if the file names do not match the input character set
-(defaulted from locale) because the Unix file names cannot be just copied
-to Joliet directory records.
-
-Now that i can reproduce the problem i can also confirm that my remedy
-proposal would work as expected. It preservies the exotic names in the
-Joliet tree and the exotic volume id in the Joliet supplementary volume
-descriptor.
-
-
-Have a nice day :)
-
-Thomas
-
+Daniel
 
