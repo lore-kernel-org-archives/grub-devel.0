@@ -1,58 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mJ7dq-00036U-ES
-	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 01:09:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40402)
+	id 1mJ7dr-00039j-L3
+	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 01:09:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40426)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mJ7dm-00032A-J1
- for grub-devel@gnu.org; Thu, 26 Aug 2021 01:09:26 -0400
-Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c]:38813)
+ id 1mJ7do-00033g-Jz
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 01:09:29 -0400
+Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c]:45012)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mJ7dk-0006kn-Lq
- for grub-devel@gnu.org; Thu, 26 Aug 2021 01:09:26 -0400
-Received: by mail-qk1-x72c.google.com with SMTP id f22so2078559qkm.5
- for <grub-devel@gnu.org>; Wed, 25 Aug 2021 22:09:24 -0700 (PDT)
+ id 1mJ7dm-0006lb-8H
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 01:09:28 -0400
+Received: by mail-qk1-x72c.google.com with SMTP id c10so2021696qko.11
+ for <grub-devel@gnu.org>; Wed, 25 Aug 2021 22:09:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=v8F4V8XhVnmUq2cDuY3+HVjOD86qGA7rS2jaP1+Qg9A=;
- b=ztOh9u6HXS9pLaKNrE3XiEjzSNNZpE1C05ohsF5QY83PiFU3xF8raEe+xOOBtu45N9
- 2f3gMHc7usXsLq2RJe+6W0YsqJpsKXKHqpUZmdj0k3anC3+pqsxwJm21wCheWmnXuJQu
- xaPXCG035XRvJHAOXzYQbHSo//dHy30DRE+zhoycs1VMMy5ZLTNE0svdpifWPuJQIgwx
- bqIjM8lwW3AWqV+GrJbCag/YyjThV+dV4GwMvIjvw9G6amOQoqo6OuhQfD6zVOTB5dnl
- 8h32wzZAE1omoulZFEXYd6V1kzIugywWDPS1Q+kl+d/f+gl/VGF0TZsed9RseT4B8p7J
- RdAg==
+ bh=Z11U3K85WYY2KAon/treR0fnjI/+DwiLo52PXq51l0I=;
+ b=nwaMWAxxY6j5PHYQoSTg4OAQrRsXlJrSuIa5/102zZ0s2CS/6kihM+E05h/fSXTxkX
+ 2upWw0WbPa9kJP+HGASWkuPW0h1aO5rBGXeT7F7l4GC0eTlJ3zTXuYGbSLUd4BlEO7iN
+ GWinjbZVvyCRmiLWl5KZI/WWRsx6JZPb55axqU9+qs1LEUK2IRGOJZZXkJ2/vyDz/tPq
+ JyEY3bqfBzW65o919GhaWgK6Q94UhCbk7x8Ypv7QWuD2ihV4ph588reCMHEAxHBK6W2D
+ liBiKuSrc9nU8VW3Qy1Mrt2NkGb+MRUzaK9+X122EuHQTSWvDnaWWlT3DMCBFnpoVYPF
+ mYjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=v8F4V8XhVnmUq2cDuY3+HVjOD86qGA7rS2jaP1+Qg9A=;
- b=FAmGsoByKauDsxzOjs5TwhD5JFQ9JtoNXgzgrGufDog0T8HfhhpBefDnPQMEfpzjy0
- NCHJGeEheo8ddgH+I0t9e5jzpF7hOBLlp6YKEvaioQmRXfqm8fxEeU0c4POdULWEQAi/
- B0dwOoBeiZav/4vM1/u/izUGtSQq80po9MQ/YlWuUzYYTDugmAxxlvA302D3QmSUP6pX
- jNE2I/viVNYRJjju3bsmC8DNXRk2BCkNxjEw3NQecMw2JtMSiXbuXpNMXJqyd0AscuCc
- xHSFdfiTLhahDgjP23PXjj/wPzO82MAKfiqsfOlKdR7WNb4+2La5+RHwCCalIzouep8a
- YaWA==
-X-Gm-Message-State: AOAM533Jv0U3rSIoLN219aLWq3gtDApvG2NSu7reH0hyUmuBuYbmW4fO
- +DkizgcPKizBQIA0986kHY+ASNwbpA6h+w==
-X-Google-Smtp-Source: ABdhPJw2u4n1WYpKWGS9Hk3PvJXIbfxHYqvzZDKPjkojc+1s2t5xkmtzbx0e09GZivYuKXF+KVzQag==
-X-Received: by 2002:a05:620a:1658:: with SMTP id
- c24mr1983522qko.354.1629954563429; 
- Wed, 25 Aug 2021 22:09:23 -0700 (PDT)
+ bh=Z11U3K85WYY2KAon/treR0fnjI/+DwiLo52PXq51l0I=;
+ b=WXGfcixXNJ4ZqwRan9VdSvk1vp7R+yBcvhxBgsAmMqNyxqvZz28YZEDRzd5IAWUM+F
+ RJDNnMtiDhUqwztpRXVeHKvbpMtVdLrrxnbmrPRS4sEwfxaLskBewWwWfkifLPb/450V
+ 5lnVnyvx5Eob4wVmdpyecde7ssFxjA43UcTd1zPUyC4OVuJ+m8BTPg0IORJw+9sbt54N
+ MwNo/FbzcRQP74sM7kXkXU9eMcK7/PfxjVHpmlR97IR4KxYLi+AVA6aMWQxLDwPZGXJe
+ 390P4CRZ0vUWkdWI+4M0BUORydZ4SZACinFsHXV0ab2rUOSY2fTxGMSrsztw47k24ooP
+ JdxA==
+X-Gm-Message-State: AOAM532wxKlE6qCMI6byDM1Dq5qSbHuHp5cxtm89D1CYZnDvgHrsQ+2a
+ Ix2KS7MROU4UWR1BWqQkL/489tigm7rQKw==
+X-Google-Smtp-Source: ABdhPJzKKk215GTqN70sql2LgUkkEt+9v0bTM7gwLVH5hHC+4kNgg78roor4JTp0mUxXwZuN/D3waA==
+X-Received: by 2002:a05:620a:2089:: with SMTP id
+ e9mr1956820qka.298.1629954565169; 
+ Wed, 25 Aug 2021 22:09:25 -0700 (PDT)
 Received: from localhost.localdomain ([199.58.83.11])
- by smtp.gmail.com with ESMTPSA id z6sm1243676qtq.78.2021.08.25.22.09.21
+ by smtp.gmail.com with ESMTPSA id z6sm1243676qtq.78.2021.08.25.22.09.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 25 Aug 2021 22:09:23 -0700 (PDT)
+ Wed, 25 Aug 2021 22:09:24 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
  Patrick Steinhardt <ps@pks.im>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 1/3] cryptodisk: Add infrastructure to pass data from
- cryptomount to cryptodisk modules
-Date: Thu, 26 Aug 2021 00:08:50 -0500
-Message-Id: <cc8ccc83ba6655e029a1a5f487576a8449e0f81e.1629950544.git.development@efficientek.com>
+Subject: [PATCH 2/3] cryptodisk: Refactor password input out of crypto dev
+ modules into cryptodisk
+Date: Thu, 26 Aug 2021 00:08:51 -0500
+Message-Id: <f5564f4d4cb672b7608efc62cd69212f53050b14.1629950544.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1629950544.git.development@efficientek.com>
 References: <cover.1629950544.git.development@efficientek.com>
@@ -78,207 +78,317 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Aug 2021 05:09:26 -0000
+X-List-Received-Date: Thu, 26 Aug 2021 05:09:29 -0000
 
-As an example, passing a password as a cryptomount argument is implemented.
-However, the backends are not implemented, so testing this will return a not
-implemented error.
+The crypto device modules should only be setting up the crypto devices and
+not getting user input. This has the added benefit of simplifying the code
+such that three essentially duplicate pieces of code are merged into one.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/cryptodisk.c | 31 ++++++++++++++++++++++---------
- grub-core/disk/geli.c       |  4 ++++
- grub-core/disk/luks.c       |  4 ++++
- grub-core/disk/luks2.c      |  4 ++++
- include/grub/cryptodisk.h   |  8 ++++++++
- 5 files changed, 42 insertions(+), 9 deletions(-)
+ grub-core/disk/cryptodisk.c | 52 ++++++++++++++++++++++++++++++-------
+ grub-core/disk/geli.c       | 26 ++++---------------
+ grub-core/disk/luks.c       | 27 +++----------------
+ grub-core/disk/luks2.c      | 26 ++++---------------
+ include/grub/cryptodisk.h   |  1 +
+ 5 files changed, 57 insertions(+), 75 deletions(-)
 
 diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 90f82b2d3..b966b19ab 100644
+index b966b19ab..b6cf1835d 100644
 --- a/grub-core/disk/cryptodisk.c
 +++ b/grub-core/disk/cryptodisk.c
-@@ -41,6 +41,7 @@ static const struct grub_arg_option options[] =
-     /* TRANSLATORS: It's still restricted to cryptodisks only.  */
-     {"all", 'a', 0, N_("Mount all."), 0, 0},
-     {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
-+    {"password", 'p', 0, N_("Password to open volumes."), 0, ARG_TYPE_STRING},
-     {0, 0, 0, 0, 0, 0}
-   };
- 
-@@ -996,7 +997,9 @@ cryptodisk_close (grub_cryptodisk_t dev)
- }
- 
- static grub_err_t
--grub_cryptodisk_scan_device_real (const char *name, grub_disk_t source)
-+grub_cryptodisk_scan_device_real (const char *name,
-+				  grub_disk_t source,
-+				  grub_cryptomount_args_t cargs)
+@@ -1001,9 +1001,11 @@ grub_cryptodisk_scan_device_real (const char *name,
+ 				  grub_disk_t source,
+ 				  grub_cryptomount_args_t cargs)
  {
-   grub_err_t err;
+-  grub_err_t err;
++  grub_err_t ret = GRUB_ERR_NONE;
    grub_cryptodisk_t dev;
-@@ -1015,7 +1018,9 @@ grub_cryptodisk_scan_device_real (const char *name, grub_disk_t source)
+   grub_cryptodisk_dev_t cr;
++  int askpass = 0;
++  char *part = NULL;
+ 
+   dev = grub_cryptodisk_get_by_source_disk (source);
+ 
+@@ -1017,23 +1019,53 @@ grub_cryptodisk_scan_device_real (const char *name,
+       return grub_errno;
      if (!dev)
        continue;
-     
-+    *dev->cargs = *cargs;
-     err = cr->recover_key (source, dev);
-+    *dev->cargs = NULL;
-     if (err)
-     {
-       cryptodisk_close (dev);
-@@ -1080,10 +1085,11 @@ grub_cryptodisk_cheat_mount (const char *sourcedev, const char *cheat)
- 
- static int
- grub_cryptodisk_scan_device (const char *name,
--			     void *data __attribute__ ((unused)))
-+			     void *data)
- {
-   grub_err_t err;
-   grub_disk_t source;
-+  grub_cryptomount_args_t cargs = data;
- 
-   /* Try to open disk.  */
-   source = grub_disk_open (name);
-@@ -1093,7 +1099,7 @@ grub_cryptodisk_scan_device (const char *name,
-       return 0;
-     }
- 
--  err = grub_cryptodisk_scan_device_real (name, source);
-+  err = grub_cryptodisk_scan_device_real (name, source, cargs);
- 
-   grub_disk_close (source);
-   
-@@ -1106,12 +1112,19 @@ static grub_err_t
- grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- {
-   struct grub_arg_list *state = ctxt->state;
-+  struct grub_cryptomount_args cargs = {0};
- 
-   if (argc < 1 && !state[1].set && !state[2].set)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "device name required");
- 
-+  if (state[3].set) /* password */
-+    {
-+      cargs.key_data = (grub_uint8_t *) state[3].arg;
-+      cargs.key_len = grub_strlen(state[3].arg);
-+    }
+-    
 +
-   have_it = 0;
--  if (state[0].set)
-+  if (state[0].set) /* uuid */
-     {
-       grub_cryptodisk_t dev;
++    if (cargs->key_len == 0)
++      {
++	/* Get the passphrase from the user, if no key data. */
++	askpass = 1;
++	if (source->partition)
++	  part = grub_partition_get_name (source->partition);
++	grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
++		     source->partition ? "," : "", part ? : "",
++		     dev->uuid);
++	grub_free (part);
++
++	cargs->key_data = grub_malloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
++	if (!cargs->key_data)
++	  return grub_errno;
++
++	if (!grub_password_get ((char *) cargs->key_data, GRUB_CRYPTODISK_MAX_PASSPHRASE))
++	  {
++	    ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
++	    goto error;
++	  }
++	cargs->key_len = grub_strlen((char *) cargs->key_data);
++      }
++
+     *dev->cargs = *cargs;
+-    err = cr->recover_key (source, dev);
++    ret = cr->recover_key (source, dev);
+     *dev->cargs = NULL;
+-    if (err)
+-    {
+-      cryptodisk_close (dev);
+-      return err;
+-    }
++    if (ret)
++      goto error;
  
-@@ -1125,18 +1138,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+     grub_cryptodisk_insert (dev, name, source);
  
-       check_boot = state[2].set;
-       search_uuid = args[0];
--      grub_device_iterate (&grub_cryptodisk_scan_device, NULL);
-+      grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-       search_uuid = NULL;
+     have_it = 1;
  
-       if (!have_it)
- 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such cryptodisk found");
-       return GRUB_ERR_NONE;
-     }
--  else if (state[1].set || (argc == 0 && state[2].set))
-+  else if (state[1].set || (argc == 0 && state[2].set)) /* -a|-b */
-     {
-       search_uuid = NULL;
-       check_boot = state[2].set;
--      grub_device_iterate (&grub_cryptodisk_scan_device, NULL);
-+      grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-       search_uuid = NULL;
-       return GRUB_ERR_NONE;
-     }
-@@ -1178,7 +1191,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 	  return GRUB_ERR_NONE;
- 	}
- 
--      err = grub_cryptodisk_scan_device_real (diskname, disk);
-+      err = grub_cryptodisk_scan_device_real (diskname, disk, &cargs);
- 
-       grub_disk_close (disk);
-       if (disklast)
-@@ -1317,7 +1330,7 @@ GRUB_MOD_INIT (cryptodisk)
- {
-   grub_disk_dev_register (&grub_cryptodisk_dev);
-   cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
--			      N_("SOURCE|-u UUID|-a|-b"),
-+			      N_("[-p password] <SOURCE|-u UUID|-a|-b>"),
- 			      N_("Mount a crypto device."), options);
-   grub_procfs_register ("luks_script", &luks_script);
+-    return GRUB_ERR_NONE;
++    goto cleanup;
+   }
+-  return GRUB_ERR_NONE;
++  goto cleanup;
++
++error:
++  cryptodisk_close (dev);
++cleanup:
++  if (askpass)
++    {
++      cargs->key_len = 0;
++      grub_free(cargs->key_data);
++    }
++  return ret;
  }
+ 
+ #ifdef GRUB_UTIL
 diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-index 2f34a35e6..0a7bd90da 100644
+index 0a7bd90da..b4525ed48 100644
 --- a/grub-core/disk/geli.c
 +++ b/grub-core/disk/geli.c
-@@ -414,6 +414,10 @@ recover_key (grub_disk_t source, grub_cryptodisk_t dev)
+@@ -135,8 +135,6 @@ const char *algorithms[] = {
+   [0x16] = "aes"
+ };
+ 
+-#define MAX_PASSPHRASE 256
+-
+ static gcry_err_code_t
+ geli_rekey (struct grub_cryptodisk *dev, grub_uint64_t zoneno)
+ {
+@@ -406,17 +404,14 @@ recover_key (grub_disk_t source, grub_cryptodisk_t dev)
+   grub_uint8_t verify_key[GRUB_CRYPTO_MAX_MDLEN];
+   grub_uint8_t zero[GRUB_CRYPTO_MAX_CIPHER_BLOCKSIZE];
+   grub_uint8_t geli_cipher_key[64];
+-  char passphrase[MAX_PASSPHRASE] = "";
+   unsigned i;
+   gcry_err_code_t gcry_err;
+   struct grub_geli_phdr header;
+-  char *tmp;
    grub_disk_addr_t sector;
    grub_err_t err;
  
-+  /* Keyfiles are not implemented yet */
-+  if (dev->cargs->key_data || dev->cargs->key_len)
-+     return GRUB_ERR_NOT_IMPLEMENTED_YET;
-+
+-  /* Keyfiles are not implemented yet */
+-  if (dev->cargs->key_data || dev->cargs->key_len)
+-     return GRUB_ERR_NOT_IMPLEMENTED_YET;
++  if (dev->cargs->key_data == NULL || dev->cargs->key_len == 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "No key data");
+ 
    if (dev->cipher->cipher->blocksize > GRUB_CRYPTO_MAX_CIPHER_BLOCKSIZE)
      return grub_error (GRUB_ERR_BUG, "cipher block is too long");
+@@ -438,23 +433,12 @@ recover_key (grub_disk_t source, grub_cryptodisk_t dev)
  
+   grub_puts_ (N_("Attempting to decrypt master key..."));
+ 
+-  /* Get the passphrase from the user.  */
+-  tmp = NULL;
+-  if (source->partition)
+-    tmp = grub_partition_get_name (source->partition);
+-  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+-		source->partition ? "," : "", tmp ? : "",
+-		dev->uuid);
+-  grub_free (tmp);
+-  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
+-    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
+-
+   /* Calculate the PBKDF2 of the user supplied passphrase.  */
+   if (grub_le_to_cpu32 (header.niter) != 0)
+     {
+       grub_uint8_t pbkdf_key[64];
+-      gcry_err = grub_crypto_pbkdf2 (dev->hash, (grub_uint8_t *) passphrase,
+-				     grub_strlen (passphrase),
++      gcry_err = grub_crypto_pbkdf2 (dev->hash, dev->cargs->key_data,
++				     dev->cargs->key_len,
+ 				     header.salt,
+ 				     sizeof (header.salt),
+ 				     grub_le_to_cpu32 (header.niter),
+@@ -477,7 +461,7 @@ recover_key (grub_disk_t source, grub_cryptodisk_t dev)
+ 	return grub_crypto_gcry_error (GPG_ERR_OUT_OF_MEMORY);
+ 
+       grub_crypto_hmac_write (hnd, header.salt, sizeof (header.salt));
+-      grub_crypto_hmac_write (hnd, passphrase, grub_strlen (passphrase));
++      grub_crypto_hmac_write (hnd, dev->cargs->key_data, dev->cargs->key_len);
+ 
+       gcry_err = grub_crypto_hmac_fini (hnd, geomkey);
+       if (gcry_err)
 diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 13103ea6a..e2a4a3bf5 100644
+index e2a4a3bf5..e6ff0631e 100644
 --- a/grub-core/disk/luks.c
 +++ b/grub-core/disk/luks.c
-@@ -165,6 +165,10 @@ luks_recover_key (grub_disk_t source,
-   grub_size_t max_stripes = 1;
-   char *tmp;
+@@ -29,8 +29,6 @@
  
-+  /* Keyfiles are not implemented yet */
-+  if (dev->cargs->key_data || dev->cargs->key_len)
-+     return GRUB_ERR_NOT_IMPLEMENTED_YET;
-+
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+-#define MAX_PASSPHRASE 256
+-
+ #define LUKS_KEY_ENABLED  0x00AC71F3
+ 
+ /* On disk LUKS header */
+@@ -157,17 +155,14 @@ luks_recover_key (grub_disk_t source,
+   struct grub_luks_phdr header;
+   grub_size_t keysize;
+   grub_uint8_t *split_key = NULL;
+-  char passphrase[MAX_PASSPHRASE] = "";
+   grub_uint8_t candidate_digest[sizeof (header.mkDigest)];
+   unsigned i;
+   grub_size_t length;
+   grub_err_t err;
+   grub_size_t max_stripes = 1;
+-  char *tmp;
+ 
+-  /* Keyfiles are not implemented yet */
+-  if (dev->cargs->key_data || dev->cargs->key_len)
+-     return GRUB_ERR_NOT_IMPLEMENTED_YET;
++  if (dev->cargs->key_data == NULL || dev->cargs->key_len == 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "No key data");
+ 
    err = grub_disk_read (source, 0, 0, sizeof (header), &header);
    if (err)
-     return err;
+@@ -187,20 +182,6 @@ luks_recover_key (grub_disk_t source,
+   if (!split_key)
+     return grub_errno;
+ 
+-  /* Get the passphrase from the user.  */
+-  tmp = NULL;
+-  if (source->partition)
+-    tmp = grub_partition_get_name (source->partition);
+-  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+-	       source->partition ? "," : "", tmp ? : "",
+-	       dev->uuid);
+-  grub_free (tmp);
+-  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
+-    {
+-      grub_free (split_key);
+-      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
+-    }
+-
+   /* Try to recover master key from each active keyslot.  */
+   for (i = 0; i < ARRAY_SIZE (header.keyblock); i++)
+     {
+@@ -215,8 +196,8 @@ luks_recover_key (grub_disk_t source,
+       grub_dprintf ("luks", "Trying keyslot %d\n", i);
+ 
+       /* Calculate the PBKDF2 of the user supplied passphrase.  */
+-      gcry_err = grub_crypto_pbkdf2 (dev->hash, (grub_uint8_t *) passphrase,
+-				     grub_strlen (passphrase),
++      gcry_err = grub_crypto_pbkdf2 (dev->hash, dev->cargs->key_data,
++				     dev->cargs->key_len,
+ 				     header.keyblock[i].passwordSalt,
+ 				     sizeof (header.keyblock[i].passwordSalt),
+ 				     grub_be_to_cpu32 (header.keyblock[i].
 diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 371a53b83..e0de902c9 100644
+index e0de902c9..e4afa4156 100644
 --- a/grub-core/disk/luks2.c
 +++ b/grub-core/disk/luks2.c
-@@ -556,6 +556,10 @@ luks2_recover_key (grub_disk_t source,
+@@ -35,8 +35,6 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ #define LUKS_MAGIC_1ST "LUKS\xBA\xBE"
+ #define LUKS_MAGIC_2ND "SKUL\xBA\xBE"
+ 
+-#define MAX_PASSPHRASE 256
+-
+ enum grub_luks2_kdf_type
+ {
+   LUKS2_KDF_TYPE_ARGON2I,
+@@ -545,8 +543,8 @@ luks2_recover_key (grub_disk_t source,
+ 		   grub_cryptodisk_t crypt)
+ {
+   grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
+-  char passphrase[MAX_PASSPHRASE], cipher[32];
+-  char *json_header = NULL, *part = NULL, *ptr;
++  char cipher[32];
++  char *json_header = NULL, *ptr;
+   grub_size_t candidate_key_len = 0, json_idx, size;
+   grub_luks2_header_t header;
+   grub_luks2_keyslot_t keyslot;
+@@ -556,9 +554,8 @@ luks2_recover_key (grub_disk_t source,
    grub_json_t *json = NULL, keyslots;
    grub_err_t ret;
  
-+  /* Keyfiles are not implemented yet */
-+  if (crypt->cargs->key_data || crypt->cargs->key_len)
-+     return GRUB_ERR_NOT_IMPLEMENTED_YET;
-+
+-  /* Keyfiles are not implemented yet */
+-  if (crypt->cargs->key_data || crypt->cargs->key_len)
+-     return GRUB_ERR_NOT_IMPLEMENTED_YET;
++  if (crypt->cargs->key_data == NULL || crypt->cargs->key_len == 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "No key data");
+ 
    ret = luks2_read_header (source, &header);
    if (ret)
-     return ret;
+@@ -585,18 +582,6 @@ luks2_recover_key (grub_disk_t source,
+       goto err;
+     }
+ 
+-  /* Get the passphrase from the user. */
+-  if (source->partition)
+-    part = grub_partition_get_name (source->partition);
+-  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+-		source->partition ? "," : "", part ? : "",
+-		crypt->uuid);
+-  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
+-    {
+-      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
+-      goto err;
+-    }
+-
+   if (grub_json_getvalue (&keyslots, json, "keyslots") ||
+       grub_json_getsize (&size, &keyslots))
+     {
+@@ -721,7 +706,7 @@ luks2_recover_key (grub_disk_t source,
+ 	}
+ 
+       ret = luks2_decrypt_key (candidate_key, source, crypt, &keyslot,
+-			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
++			       crypt->cargs->key_data, crypt->cargs->key_len);
+       if (ret)
+ 	{
+ 	  grub_dprintf ("luks2", "Decryption with keyslot \"%" PRIuGRUB_UINT64_T "\" failed: %s\n",
+@@ -773,7 +758,6 @@ luks2_recover_key (grub_disk_t source,
+     }
+ 
+  err:
+-  grub_free (part);
+   grub_free (json_header);
+   grub_json_free (json);
+   return ret;
 diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index dcf17fbb3..433c75426 100644
+index 433c75426..1070140d9 100644
 --- a/include/grub/cryptodisk.h
 +++ b/include/grub/cryptodisk.h
-@@ -66,6 +66,13 @@ typedef gcry_err_code_t
- (*grub_cryptodisk_rekey_func_t) (struct grub_cryptodisk *dev,
- 				 grub_uint64_t zoneno);
+@@ -59,6 +59,7 @@ typedef enum
+ #define GRUB_CRYPTODISK_GF_LOG_BYTES (GRUB_CRYPTODISK_GF_LOG_SIZE - 3)
+ #define GRUB_CRYPTODISK_GF_BYTES (1U << GRUB_CRYPTODISK_GF_LOG_BYTES)
+ #define GRUB_CRYPTODISK_MAX_KEYLEN 128
++#define GRUB_CRYPTODISK_MAX_PASSPHRASE 256
  
-+struct grub_cryptomount_args
-+{
-+  grub_uint8_t *key_data;
-+  grub_size_t key_len;
-+};
-+typedef struct grub_cryptomount_args *grub_cryptomount_args_t;
-+
- struct grub_cryptodisk
- {
-   struct grub_cryptodisk *next;
-@@ -109,6 +116,7 @@ struct grub_cryptodisk
-   grub_uint64_t last_rekey;
-   int rekey_derived_size;
-   grub_disk_addr_t partition_start;
-+  grub_cryptomount_args_t cargs;
- };
- typedef struct grub_cryptodisk *grub_cryptodisk_t;
+ struct grub_cryptodisk;
  
 -- 
 2.27.0
