@@ -1,72 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mJNY1-0003sk-KN
-	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 18:08:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54604)
+	id 1mJNcz-0005FG-Ub
+	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2021 18:13:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56080)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mJNY0-0003sc-Fh
- for grub-devel@gnu.org; Thu, 26 Aug 2021 18:08:32 -0400
-Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832]:36377)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mJNXx-0001S0-Uj
- for grub-devel@gnu.org; Thu, 26 Aug 2021 18:08:32 -0400
-Received: by mail-qt1-x832.google.com with SMTP id t32so3814142qtc.3
- for <grub-devel@gnu.org>; Thu, 26 Aug 2021 15:08:29 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=Ahyy6ttaM9kTJPZoYXp+9h9R8CX4eYW1V6sABNdHSBg=;
- b=SUlIQ5KYo25YSoKIY89S/vlLB4E6yWfvV3U/sMaM3qcp+idMnPbb6gVGSZTQzxnKWy
- FfP6fvzjIYZprhL1oF1VS8npcomI8tkWdLP+ZImGv2ZbQL5fGDUaAJ4YDqqfrIUQRYJ8
- IELUtON9K4YyeyQb5oA7pTSfIvqhKNkTZDHiPZZG++EQAz2/fBQD4umQ0fpGXW46HqAK
- 6eAhnn5pL0ygovl6FMNiUUF34qupssnR3WRfZH6YikEz/w4RkoYAipBMysZyJZWbBBWS
- dhIMPDLPgF9f8myCj6AE/LGVFwAHm4ma7V1vs8uX27He7XZSNTrKBGNtb8/K6UUYjmyV
- kivw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=Ahyy6ttaM9kTJPZoYXp+9h9R8CX4eYW1V6sABNdHSBg=;
- b=UcxTDq0zsBCa7F5blen/8w376HBfT7efkbL2vyk4SJkkalhy9S9uakAbCBL7H58GVl
- xFYEhOQb5O8cP6rM0i4xNw+WlE/ZGSf/p7kTNDW3M7JzsrpsM0C8iiUlskFh9ILKzGJk
- B5xlAv5KuoFMzFL3jZGlKFGn8FzooQkIEWj+RcffnW3gG4QISB853B33eq0fKDn/XHk1
- rfy9AZerj9KBsCMv3mJX1XT3gjUNvjDQzH/UwIs89VMRARncA1ocARo7rKXFEKqo4VFq
- 2tk1z6VR27g0ypE6T3gBVGD3bgLb4ceR8z344yR6FZyqZrGT7QIbNMJ2ac1md1o9jQp4
- 9+GQ==
-X-Gm-Message-State: AOAM531ncGIqaLPAEYpZcQ646vQ+s3swNk2ywRM2wywf6fy9rZ1JQ8ud
- eUiH8PuNf/hdkT4nmSJ8/bbMAA==
-X-Google-Smtp-Source: ABdhPJyOf1P5s0NGdAQ4aB/OsLy0awXZWKtAz0uk6+Fhy1ccWI0fxR/PpgOaaQYm8GkYbXWrQeCR5g==
-X-Received: by 2002:a05:622a:138c:: with SMTP id
- o12mr5545829qtk.346.1630015708663; 
- Thu, 26 Aug 2021 15:08:28 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([199.58.83.11])
- by smtp.gmail.com with ESMTPSA id n20sm3487754qkk.135.2021.08.26.15.08.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 26 Aug 2021 15:08:28 -0700 (PDT)
-Date: Thu, 26 Aug 2021 17:08:21 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 00/12] Grub-shell improvements
-Message-ID: <20210826170821.040d202b@crass-HP-ZBook-15-G2>
-In-Reply-To: <20210826180032.qf7z5ybrizro3wdt@tomti.i.net-space.pl>
-References: <cover.1617240986.git.development@efficientek.com>
- <20210825180630.5378bb5c@crass-HP-ZBook-15-G2>
- <20210826180032.qf7z5ybrizro3wdt@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.8 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::832;
- envelope-from=development@efficientek.com; helo=mail-qt1-x832.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJNcw-0005D1-4C
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 18:13:39 -0400
+Received: from mout.gmx.net ([212.227.15.19]:55291)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mJNcs-0004e5-Uu
+ for grub-devel@gnu.org; Thu, 26 Aug 2021 18:13:37 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1630016013;
+ bh=uA4yNzr0izuFIox8DJrJALmPDAPoRgWvjCtZG2H/lag=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=iAPpsJLFVeACCPMCh+iNu7QiteHkbBqyE/XlVtrHi9UyH3+IslKQMBGi2z/tf4IKq
+ 7/mIrNVBs/UcuuCCrL+UXSyi7pppnpJgO8+BlS3yNzQ8InvEL8pejpmPUwYoqUEDcP
+ +HIeQRsc5PKEhM5PE8ESvywl7GYPIq+ozpan/4Go=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([84.179.233.243]) by mail.gmx.net
+ (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1M42nS-1mJNcr12Om-00031Y for <grub-devel@gnu.org>; Fri, 27 Aug 2021 00:13:33
+ +0200
+Date: Fri, 27 Aug 2021 00:14:20 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: [grub-fs-tester.in] zisofs test looks unsuitable
+Content-Type: text/plain; charset="utf-8"
+Cc: development@efficientek.com
+References: <20210826161837.5438ced7@crass-HP-ZBook-15-G2>
+In-Reply-To: <20210826161837.5438ced7@crass-HP-ZBook-15-G2>
+Message-Id: <6218361576704902201@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:/tWhMmrW4589JdpoJPZEkjlRaOErA7l9QEl3NPxXXHzsAwI1Lod
+ 9bLjPgajefpdI4hXkmGUV6GIllovU26vOOGE4ye95hps33pkOQ6b3HKDtYjQTU+aXrK8XgY
+ DLYcb1v8a5cuGbeVUoagRzvhymLvxSbSEp+Gmb5oTEC5OBnKWH+++KKKui+fIwhDGBrJx8G
+ z0Cb8uhIJkhC+44/YEs4w==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:FgO4vP6VJ2I=:DxjSt9wO3xdy7kN4fbpIAS
+ NIi8qBGkGQy8+uFvDUWqACN52S4ig97oehbV/3lif+mns87+q2JN2KGsr1WmI6KjsBMBB00r8
+ 6kafMUR06fjW3Som3LGa9eS+c+aBFJYii54h7ZrDfbOT8l1VdDgogGXZS3z1nPvd/SVB0+FQZ
+ zRINHYXeP7vSwVciCxsvXFrimtRHEEAtkjxb8bMPj9tMHVTPxcBqd0SRPbS4FwbGsX4FmN8wp
+ w568ruc9cV/hd1CwqREkiqdYACgRFqd2QpWy6LJrHpab6aNVHSo0XboUmRCnsq7hR13jFv2nJ
+ k+yF2Bbfd2PyfbQkOO6hOukE5JfkNOdrP63v9OeWNANCdOjuex6Gc/l/C4m4+2+UoHF+gs/eZ
+ BnZEgmfmHbo7FddrryOH50oMltRyXeYXmIsvwn/5a6hmoI9K+wco05ljkiHmeubNWdCNRkMRX
+ aTo3/JebtkqKbf8uKs73F1gQDbmAT+AKjkl2lGfxuOR43UNL5AajglVNmIUAc4N2wDLQaHUFt
+ 2CBJguMxz4uie3TmsH6ZSngs6yCSQWG397Deyn8jE8d5AZLic0oMkLYEQVbuLJWhbKKGfsGht
+ 7ytrJgOZqVBm1HUxRlsDI1fzxLM86CaNei2mxYOis2CquzMWXngWrd1T6rEjDZ4oYCDIajrh6
+ 1hOcjkLQ8N/SGGYXq2SFa8Cr/r+eXcAe7//p441YYPMBZq5tJSNyOpvGz5bXtabTa2k0NH+6b
+ xy7P7a4K1padi5N/zlzLMrsYRDPSo5QYNzCDrI2a2ffDu+HCD6Sz6toeZSTe9nNtvbB580Qpz
+ GpMMlwytePTz2Lp8OD+Ea6lWa0/aQAZOPIkWOFkKf6YL1NIXwy0EK2FVDGeKSCEWLxmjITEXI
+ H6Xxsw0dMydckvnxuQvMNaZB+SMEBePxkd+Tm1Lwi1LUABrsfehsCag95OWkmS9AP+X3b5cJp
+ hXanVM8JzwH9LAZqE/KShHRhWKZrABmG4mmSI4sL8p2gmLuQPUXbJtvfhBOT+IZazJ+6shcm0
+ YN7Ch8ulk6OC9IPgRM+TROZHgVxbf+r7+h5xBCOY82P7DFguCEkc2RLnSXrG4GuKq/TXYEJ0d
+ Ooo1RTtEITCGYbOj2asg+RKo/1gpgBnoxICn+NgItgTa+d8ABf2g3cqQg==
+Received-SPF: pass client-ip=212.227.15.19; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -80,138 +72,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Aug 2021 22:08:32 -0000
+X-List-Received-Date: Thu, 26 Aug 2021 22:13:39 -0000
 
-Hi Daniel,
+Hi.
 
-On Thu, 26 Aug 2021 20:00:32 +0200
-Daniel Kiper <daniel.kiper@oracle.com> wrote:
+Glenn Washburn wrote:
+> I think the changes to get the test
+> working are worthy of inclusion so that the tests are ready when this
+> feature gets implemented.
 
-> Hi Glenn,
-> 
-> On Wed, Aug 25, 2021 at 06:06:30PM -0500, Glenn Washburn wrote:
-> > Hi Daniel,
-> >
-> > What are the chances this patch series can be reviewed in the near
-> > future? Some feedback would be greatly appreciated.
-> 
-> I can see the following patches from you waiting in my review queue:
->   - [CRYPTO-LUKS v1 00/19] Fixes and improvements for
-> cryptodisks+luks2 and a few other things.
-> https://lists.gnu.org/archive/html/grub-devel/2020-07/msg00088.html
->   - [CRYPTOMOUNT-TEST 0/7] Add LUKS1/2 tests for cryptomount
->     https://lists.gnu.org/archive/html/grub-devel/2020-08/msg00010.html
->   - [PATCH 0/5] Testing improvements
->     https://lists.gnu.org/archive/html/grub-devel/2020-12/msg00246.html
->   - [CI 00/17] Gitlab CI and test framework improvements
->     https://lists.gnu.org/archive/html/grub-devel/2021-02/msg00071.html
->   - [PROCFS 0/5] Add and improve (proc) entries
->     https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00264.html
->   - [PATCH 0/4] Various LUKS2 improvements
->     https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00272.html
->   - [PATCH 0/4] Miscellaneous changes to aid in troubleshooting
->     https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00279.html
->   - [PATCH] fs: Allow number of blocks in block list to be optional,
-> defaulting length to device length
-> https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00286.html
->   - [PATCH v2 0/2] cryptodisk: Allows UUIDs to be compared in a
-> dash-insensitive manner
-> https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00344.html
->   - [PATCH] command: Add silent mode to read command to suppress
-> input echo
-> https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00291.html
->   - [PATCH 0/2] Allow overriding commands
->     https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00292.html
->   - [PATCH 00/12] Grub-shell improvements
->     https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00390.html
->   - [PATCH v2 0/8] Various fixes/improvements for tests
->     https://lists.gnu.org/archive/html/grub-devel/2021-08/msg00110.html
->   - [PATCH 0/3] Refactor/improve cryptomount data passing to crypto
-> modules
-> https://lists.gnu.org/archive/html/grub-devel/2021-08/msg00129.html
-> 
-> Please sort them in the order of importance/preference/... Then I
-> will be looking at them (more or less) in that order, one patch set
-> at a time.
-> 
-> I hope I did not miss any of your patches.
+Do you think my draft of a commit message is ok ?
 
-As far as I can tell, this is the full list.
+Probably i should mention that this test will fail until zisofs is
+implemented.
 
-My order preference is as follows:
 
-These two patches are only first because it should be a quick review.
-  - [PATCH] command: Add silent mode to read command to suppress
-    input echo
-    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00291.html
-  - [PATCH] fs: Allow number of blocks in block list to be optional,
-    defaulting length to device length
-    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00286.html
+> I'm not familiar with that code nor the
+> format details, but it sounds like you might be able to determine if
+> its something somewhat easy to add to GRUB.
 
-This is a high priority because I think it should be merged before the
-keyfile and detached header support patch series. If this is merged,
-I'll submit and updated keyfile and detached header patch series that
-works with this patch series.
-  - [PATCH 0/3] Refactor/improve cryptomount data passing to crypto
-    modules
-    https://lists.gnu.org/archive/html/grub-devel/2021-08/msg00129.html
+Well, i wrote an implementation as libisofs filter (which differs much
+from a filesystem driver) and a documentation of the format:
+  https://sources.debian.org/src/libisofs/1.5.2-1/doc/zisofs_format.txt
+(Since noon our project web server is down. I need to pester the web
+master to check which useless piece of software crashed it this time.)
 
-Based on discussion with Thomas Schmitt, I think the first patch of
-this series should be dropped. Should I make a v3, or would you review
-it and if acceptable drop the first patch?
-  - [PATCH v2 0/8] Various fixes/improvements for tests
-    https://lists.gnu.org/archive/html/grub-devel/2021-08/msg00110.html
+Implementing SUSP entry "ZF" would be a substantial change to
+grub-core/fs/iso9660.c including a new dependency on zlib.
+The adventure would probably begin at function susp_iterate_dir()
+which interprets some Rock Ridge SUSP entries.
+Then i'd need to know which functions tell the file size and do the
+reading of file content data and how to make the info from the ZF entry
+known to them.
 
-Then these in this order.
-  - [PATCH 00/12] Grub-shell improvements
-    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00390.html
-  - [PATCH 0/4] Various LUKS2 improvements
-    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00272.html
-  - [PROCFS 0/5] Add and improve (proc) entries
-    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00264.html
-  - [PATCH v2 0/2] cryptodisk: Allows UUIDs to be compared in a
-    dash-insensitive manner
-    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00344.html
-  - [PATCH 0/4] Miscellaneous changes to aid in troubleshooting
-    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00279.html
-  - [PATCH 0/2] Allow overriding commands
-    https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00292.html
+The Linux kernel has an implementation from the inventor, H.Peter Anvin.
+(With a bug for machines with PAGE_SIZE > 32 KB
+  https://lore.kernel.org/linux-scsi/20201120140633.1673-1-scdbackup@gmx.net/T/#u
+and a dire need for a readahead implementation.)
 
-====================================================================
-Patch series with dependencies
+And there is the successor format zisofs2, not yet in the kernel
+  https://fossies.org/linux/misc/xorriso-1.5.4.pl02.tar.gz/xorriso-1.5.4/doc/zisofs2_format.txt?m=t
+(Thanks to all the sites which store what i write.)
+Last november a zisofs2 patch of ~200 lines enabled the then actual 5.10.0
+release candidate to read the new format. But nearly a year of bitrot
+already devalued my readahead patch. So my local test kernel is the only
+one in the world which can read giant zisofs2 compressed files at high
+speed.
 
-This patch series requires keyfile support via the -k argument for
-cryptomount. So it must be reviewed after a patch series implementing
-this. Also, iirc, this series relies on "Grub-shell improvements".
-Ideally this would get reviewed soon after its prerequisites get
-merged, so that we can be testing LUKS support. I'll probably also need
-to update it for changes, so let's hold off on this until I resubmit an
-updated version.
-  - [CRYPTOMOUNT-TEST 0/7] Add LUKS1/2 tests for cryptomount
-    https://lists.gnu.org/archive/html/grub-devel/2020-08/msg00010.html
 
-====================================================================
-Excluded/Discarded patch series
+Have a nice day :)
 
-I'm excluding the following patch series because most of it has already
-been accepted or is in one of the above patch series. So no need to
-review this one.
-  - [CRYPTO-LUKS v1 00/19] Fixes and improvements for cryptodisks+luks2
-    and a few other things.
-    https://lists.gnu.org/archive/html/grub-devel/2020-07/msg00088.html
+Thomas
 
-Likewise this patch series is mostly a subset of "Various
-fixes/improvements for tests", and can be discarded.
-  - [PATCH 0/5] Testing improvements
-    https://lists.gnu.org/archive/html/grub-devel/2020-12/msg00246.html
-
-This patch series is the patch series "Testing improvements" combined
-with "Grub-shell improvements" with the CI patch on top. It makes sense
-to first deal with the patch series as separate, then the CI patch,
-which I'll submit at a later date. So let's ignore this one also.
-  - [CI 00/17] Gitlab CI and test framework improvements
-    https://lists.gnu.org/archive/html/grub-devel/2021-02/msg00071.html
-
-Much appreciated,
-Glenn
 
