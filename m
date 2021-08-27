@@ -1,58 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mJdiE-0000cn-NB
-	for mharc-grub-devel@gnu.org; Fri, 27 Aug 2021 11:24:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59316)
+	id 1mJecm-0008Tx-Lt
+	for mharc-grub-devel@gnu.org; Fri, 27 Aug 2021 12:22:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41492)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mJdiD-0000bj-3G
- for grub-devel@gnu.org; Fri, 27 Aug 2021 11:24:09 -0400
-Received: from mail-vs1-xe2f.google.com ([2607:f8b0:4864:20::e2f]:44026)
+ (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
+ id 1mJeck-0008TZ-JM
+ for grub-devel@gnu.org; Fri, 27 Aug 2021 12:22:34 -0400
+Received: from mail-yb1-xb34.google.com ([2607:f8b0:4864:20::b34]:38424)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mJdiB-0006s4-F2
- for grub-devel@gnu.org; Fri, 27 Aug 2021 11:24:08 -0400
-Received: by mail-vs1-xe2f.google.com with SMTP id m19so4829955vsj.10
- for <grub-devel@gnu.org>; Fri, 27 Aug 2021 08:24:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=y4Yh2OOOYaxj4IEJiIFVsSFWayhn1z3L6eim2LdAvqE=;
- b=aAa8z3TVzBBcWs/eoV5aRpcYOVaKpKvwQSS99NNTXniX35s8nLSxK/5kKF0ytnURXP
- jXxUyvZ30uoZin8LrJV8072gqtvlg0aalsPzfwUbAxCDU6vCheejAauX2qi0MzQyLrvF
- 6U8xO5yciAs4y+tcYOZvTl2HpbWSb9pqdyVh1HctPh7CneRcflxf2IzcHIZJ2doZkZ1T
- jyRxyl2nD5ddGi13W3rh6Ludl+Zx0UJdLrY7U0mcTITqKMbiuQvBSfgDta/lEfmNYoud
- 05wPLZuYXu6xtXrp4PJPNol5PP6LF2hPQpZKKn+RdWq4YUyLw4U3dWW9cEx2HmwPK3ZK
- 5Y0Q==
+ (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
+ id 1mJecf-0004cc-MS
+ for grub-devel@gnu.org; Fri, 27 Aug 2021 12:22:33 -0400
+Received: by mail-yb1-xb34.google.com with SMTP id e129so13542583yba.5
+ for <grub-devel@gnu.org>; Fri, 27 Aug 2021 09:22:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=atishpatra.org; s=google;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=+enhCjxbhlcxSNCFVFSIJMris4gocpMongrN78RGUq4=;
+ b=P8QV1iETJHebLDIvRnT2k4X9H/JgTXyHEzbZVboCLg7lmWp21QoIoRr8xHJewBeckI
+ rXm8PBVRBQJC+U0A5qD6AHTYAUG5lUka1uuBEw81FEKNB83WEf1qHn6snLgar5JGsdbR
+ fABrZ3FTq/uixElzTYUqO2mUSegZqcIcDJY9k=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=y4Yh2OOOYaxj4IEJiIFVsSFWayhn1z3L6eim2LdAvqE=;
- b=qR5QxAO/u74xNv8AC4+u7VZzXkb5yOkEMXc/xXaq5V+enCBlLeFYaz1UqzRhlUPZzp
- h62TmY9UwJwIOmH6JUFryUwJytnLjJ05uRZw6jscK1NvEHdlMS59hj5+bT1Kfk9FPae5
- n6AMmI7pjPthhlBufOfLJRgBfXaU3WhU/W+CZYbQ93bhYP7Nl39fh7bCOJ635B6eJjJe
- mwKaKNjmoJ7J5Me+ryJsUOrhYxYnVwJ1PaoSpprhWOZmng+/cXq/JJ0RISwOqBbsYZ9o
- A/wEsIqPCQVZyCZ6bgg/v34HLhthXVlLm0mEOjjbo31sPceUENqxlPXHKd9uBN3udiHm
- YBwg==
-X-Gm-Message-State: AOAM533ZT7yMzS655BXZ+K/kSkpOZzxMGf1PWr/C/eQ+/3/F5Ya05y7a
- anW6qWV+oafiIQILGPLN1y9cY1Q0xBaRCih7P6H16BaKCUc=
-X-Google-Smtp-Source: ABdhPJzP5eOzYhty+0qVgU4JEI+xCe0fPwD9z2lSYYQ0kbA5RYpTeDXnqK9hfteRgiY/SYsNfRRiXWx2LlcmlTwp6eY=
-X-Received: by 2002:a05:6102:5f4:: with SMTP id
- w20mr7447293vsf.34.1630077845304; 
- Fri, 27 Aug 2021 08:24:05 -0700 (PDT)
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=+enhCjxbhlcxSNCFVFSIJMris4gocpMongrN78RGUq4=;
+ b=lqLFvuQXiedM3iwILEb78/5dhuDb9Vf8l7NBxlmQK3kHNkunYkyX/yZsweNAYIGZeN
+ fdEBLnwEx8QEC7fBy1V8QTBGt4xafpyM25RxAYNvSj4Rqo02R+7TVzAM9ZTtyQIALKiT
+ kBfk22jZ1zjV4X7ur1bmMlNuOySZWy2buZrdwG6ooDqRhNYBdh07eNW5412fc3B1wrTw
+ 7P/+JfqicudBZj9psiZUNupLskbaZAZ+MhpQTDxOh+93K90ADvihqksEooI5usKQulLy
+ OTE/M5C93SddO9iDkOBtn7MQAIA3IDKE6EXEyJH3motrgHLQiOR0CKVkoX91wLKzLJpY
+ 9Llg==
+X-Gm-Message-State: AOAM533kiDFARH420c856rNJgOhtUIkresfo64g1Zs4L8G5SXwwDToKK
+ J1unQ50XjYcRvknqsRSUJAlr82cpw9t9wZApgmWn7LH3GyGt
+X-Google-Smtp-Source: ABdhPJyH0YNLIVwHliMP2Jjmn3yExhDxytioeGcHUblBhiA3wYJIs8OpAL7YxKCVkbjZv38rgSRytispzjYnW5JkaZg=
+X-Received: by 2002:a25:7005:: with SMTP id l5mr6532102ybc.288.1630081345717; 
+ Fri, 27 Aug 2021 09:22:25 -0700 (PDT)
 MIME-Version: 1.0
-From: Erwan Velu <erwanaliasr1@gmail.com>
-Date: Fri, 27 Aug 2021 17:23:54 +0200
-Message-ID: <CAL2Jzuz5UBn5CN3F+wBQ6p1LnooY_VUYC-xgULe+4KkNpmt12w@mail.gmail.com>
-Subject: Resurrecting the UEFI Watchdog
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="000000000000ecf92405ca8c1266"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e2f;
- envelope-from=erwanaliasr1@gmail.com; helo=mail-vs1-xe2f.google.com
-X-Spam_score_int: 1
-X-Spam_score: 0.1
-X-Spam_bar: /
-X-Spam_report: (0.1 / 5.0 requ) BAYES_40=-0.001, DKIM_SIGNED=0.1,
+References: <20210602211235.377366-1-arei@altlinux.org>
+In-Reply-To: <20210602211235.377366-1-arei@altlinux.org>
+From: Atish Patra <atishp@atishpatra.org>
+Date: Fri, 27 Aug 2021 09:22:15 -0700
+Message-ID: <CAOnJCU+SPskjrvrypSMe6A9wRCuZEtDTy86D1WwY=+2xXvrQmg@mail.gmail.com>
+Subject: Re: [PATCH v2 0/7] Add LoadFile2 and riscv Linux loader
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Wei Fu <tekkamanninja@gmail.com>
+Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
+ Daniel Kiper <dkiper@net-space.pl>, Heinrich Schuchardt <xypron.glpk@gmx.de>, 
+ Leif Lindholm <leif.lindholm@linaro.org>, Nikita Ermakov <arei@altlinux.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b34;
+ envelope-from=atishp@atishpatra.org; helo=mail-yb1-xb34.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -67,47 +70,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Aug 2021 15:24:09 -0000
+X-List-Received-Date: Fri, 27 Aug 2021 16:22:34 -0000
 
---000000000000ecf92405ca8c1266
-Content-Type: text/plain; charset="UTF-8"
+On Wed, Jun 2, 2021 at 2:13 PM Nikita Ermakov <arei@altlinux.org> wrote:
+>
+> Hello,
+>
+> This is the second version of the patch series. The patch series is almost the
+> same as the previous one except that the Heinrich's suggestions were
+> implemented.
+>
+> This series contains patches to add support for LoadFile2 protocol to load
+> initrd on EFI systems. Also it contains patches to load Linux kernel with EFI
+> stub on riscv platforms and unites arm and riscv codes together into common
+> loader code for EFI systems.
 
-Hey list,
++ Wei Fu who tested this series on Beagleboard.
 
-I'd like to share again a patch that got posted a long while ago here and
-never seen to get attention on it:
-https://lists.gnu.org/archive/html/grub-devel/2015-09/msg00065.html
+According to Wei we do another patch to add a boot-hartid entry in the
+chosen node if DTB is
+loaded from grub instead of U-Boot [1].
 
-I found this patch useful as it allows my servers to reboot automatically
-if grub is unable to boots within a defined time. Yes, some of my servers
-don't have the hardware bios watchdog.
+[1] https://github.com/tekkamanninja/grub/commit/99c5dc1ba897e506f185eb19d4dadc6d41937214
+>
+> Ard Biesheuvel (3):
+>   efi: add definition of LoadFile2 protocol
+>   efi: implemented LoadFile2 initrd loading protocol for Linux
+>   linux: ignore FDT unless we need to modify it
+>
+> Atish Patra (3):
+>   loader: Move arm64 linux loader to common code
+>   RISC-V: Update image header
+>   RISC-V: Use common linux loader
+>
+> Nikita Ermakov (1):
+>   loader: drop argv[] argument in grub_initrd_load()
+>
+>  grub-core/Makefile.core.def               |   8 +-
+>  grub-core/commands/efi/lsefi.c            |   1 +
+>  grub-core/loader/arm/linux.c              |   2 +-
+>  grub-core/loader/efi/fdt.c                |   7 +-
+>  grub-core/loader/{arm64 => efi}/linux.c   | 143 +++++++++++++++++++---
+>  grub-core/loader/i386/linux.c             |   2 +-
+>  grub-core/loader/i386/pc/linux.c          |   2 +-
+>  grub-core/loader/i386/xen.c               |   3 +-
+>  grub-core/loader/ia64/efi/linux.c         |   2 +-
+>  grub-core/loader/linux.c                  |   4 +-
+>  grub-core/loader/mips/linux.c             |   2 +-
+>  grub-core/loader/powerpc/ieee1275/linux.c |   2 +-
+>  grub-core/loader/riscv/linux.c            |  59 ---------
+>  grub-core/loader/sparc64/ieee1275/linux.c |   2 +-
+>  include/grub/arm/linux.h                  |   2 +-
+>  include/grub/arm64/linux.h                |   2 +-
+>  include/grub/efi/api.h                    |  15 +++
+>  include/grub/linux.h                      |   2 +-
+>  include/grub/riscv32/linux.h              |  16 +--
+>  include/grub/riscv64/linux.h              |  16 +--
+>  20 files changed, 185 insertions(+), 107 deletions(-)
+>  rename grub-core/loader/{arm64 => efi}/linux.c (72%)
+>  delete mode 100644 grub-core/loader/riscv/linux.c
+>
+> --
+> 2.29.3
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-I can share here the patch is working fine on the infra I'm working on,
-using it for 8 months in production. 50K servers are using it with success.
 
-I get the patch downstream but think it would have its place upstream too.
 
-If anyone wants to get a look at it, I'd be happy to help.
-
-Erwan,
-
---000000000000ecf92405ca8c1266
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>Hey list,</div><div><br></div><div>I&#39;d like to sh=
-are again a patch that got posted a long while ago here and never seen to g=
-et attention on it: <a href=3D"https://lists.gnu.org/archive/html/grub-deve=
-l/2015-09/msg00065.html">https://lists.gnu.org/archive/html/grub-devel/2015=
--09/msg00065.html</a></div><div><br></div><div>I found this patch useful as=
- it allows my servers to reboot automatically if grub is unable to boots wi=
-thin a defined time. Yes, some of my servers don&#39;t have the hardware bi=
-os watchdog.<br></div><div><br></div><div>I can share here the patch is wor=
-king fine on the infra I&#39;m working on, using it for 8 months in product=
-ion. 50K servers are using it with success.</div><div><br></div><div>I get =
-the patch downstream but think it would have its place upstream too.</div><=
-div><br></div><div>If anyone wants to get a look at it, I&#39;d be happy to=
- help.</div><div><br></div><div>Erwan,<br></div></div>
-
---000000000000ecf92405ca8c1266--
+-- 
+Regards,
+Atish
 
