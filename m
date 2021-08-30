@@ -1,43 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mKlZO-0005De-4J
-	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2021 13:59:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36514)
+	id 1mKlcN-0001U7-Qf
+	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2021 14:02:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37286)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mKlZL-00057T-Q0
- for grub-devel@gnu.org; Mon, 30 Aug 2021 13:59:39 -0400
-Received: from out3-smtp.messagingengine.com ([66.111.4.27]:33465)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mKlcM-0001Tu-9h
+ for grub-devel@gnu.org; Mon, 30 Aug 2021 14:02:46 -0400
+Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:49439)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mKlZJ-00012A-JG
- for grub-devel@gnu.org; Mon, 30 Aug 2021 13:59:39 -0400
-Received: from compute6.internal (compute6.nyi.internal [10.202.2.46])
- by mailout.nyi.internal (Postfix) with ESMTP id 25CF65C018D;
- Mon, 30 Aug 2021 13:59:37 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute6.internal (MEProxy); Mon, 30 Aug 2021 13:59:37 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mKlcK-0003d4-Jr
+ for grub-devel@gnu.org; Mon, 30 Aug 2021 14:02:46 -0400
+Received: from compute2.internal (compute2.nyi.internal [10.202.2.42])
+ by mailout.west.internal (Postfix) with ESMTP id 4B03632009FE;
+ Mon, 30 Aug 2021 14:02:42 -0400 (EDT)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute2.internal (MEProxy); Mon, 30 Aug 2021 14:02:42 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=KpzPATZlTapxRNsz+U1UWwr5tx2
- YVzVgRdpkgm4rF2E=; b=KzvAXoi76T8z2YB2AwNlNCOzgPSPUFHw0UMyO2zjQva
- pQZBhPr6oHMQae/a+23NM64Km9kmmCM/KK/DgJhggTakKtL5SbE+TchIW7JSnIkW
- BLKlaEXVRadh4p4aUdFB9zVcJU+gb1dUFc/N0DtPfLGKIoszcQWiQLeHu3wI5anK
- jDdrBmNJFvl57XMAE0A+HM0LGMfszBb7BLW/Onq6nD0vKZJ3GPvMQDywHNh/iTYC
- FtRxWr0j/qqJ5ecuT77sxK844NwM3OS1hwHoSkR8Y+WJXpw90nc+K3kCxmyUuYzh
- qd67sS/mJwbwa859ucXPaJcG//QURuODdOMTaoqrB5g==
+ :content-type:in-reply-to; s=fm1; bh=LGA7jmeRr9jLCxakQrWSZSJ1lky
+ EiuNueD1blE4Fs1k=; b=EHAMyWBOsdBmnU8x5IAfj6XI1+zL+CriY2YMxJGqfqd
+ fFLbt45ADQxyO1/DY8CMf25Jj4ht2CvOIxotTv0vzHwKx9I9KE+9oXhNH/l+kzzF
+ 3Dyo+b6mJq3WqIgpWLfApBujRiXSXoWf/9g4PGIud07Ws0jtYpN4yvSu6l13fcKJ
+ SKOpsOgynkY9xcYYZBr09DCu1Aa7OWme0a7f9tMc5c82yqYw3wi8rsO2LzEA6jFI
+ cRfQyv88ikiRdmhwjozaM1aXFArliil4QK33Te6SGdEd8cGhMQCcB6H+4Kp/4Ezh
+ 3Ea6aEvvtBUiaq2sXVirNfUotjsQ4LvMbxNijoWnpNw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=KpzPAT
- ZlTapxRNsz+U1UWwr5tx2YVzVgRdpkgm4rF2E=; b=lJQnVRv1lYzP87EHMzSY7t
- 9Us9yBNnPt8uuw2KxJzzR1BdfVlF8ICvouyf3V4KG4XCdzSLFnPRyyKktVSLJg9a
- pOAxpuqyY9G648LigRgAZ+WAZ8NKjsqy/c7lhTizNgNuIjPYj+G6FU1dItLWPUe4
- rFE0BvBTtLFAUY5bKo+NsQPnUKhO+rTov4UaQnJfdE19nEM3gkug5o45CSeFIxjU
- TeYdJu2DyIC57RG2Hp5ftIKh5q2m519vS2XMlRVkuFZ2hxGoK7kySIX6d+JpXT9U
- fKexYKh4AOPLNPs2uL5CBLeuBdkY7C/DWVL1lkRyoEnH8dxU/FyYWIeHT2CLyktw
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=LGA7jm
+ eRr9jLCxakQrWSZSJ1lkyEiuNueD1blE4Fs1k=; b=axgkjldP0/PCxYvIRBtgnc
+ G3To88YProhJq2hzkRLoCCoeYGYt2mPzhWvjxYFVU7rIEj4nkFljcMvO2wlcIUau
+ vT6jYbYNW3sIepV5yV46ABc40RTu7AMcPe46oxqTNes4CgJ3bs0GlrFTt1qrmMIX
+ QYG3OvTvL6DvlGH+aHEMLEzMRBiDM8wjX+pb8Lf9OGVkE3PNUBBwJg8Tl6oLFmIv
+ Z966y+BvySuEgfwGC9vFmkhvqwKTvLOKbvnw5yBOMSVQyQMsQmZ+051QxRuIFjOP
+ Cdy251afUAQUeSb2MmFM/IBskkeEyJTeOjvbQbVTI2j/rnpcRpvqTqmC8L6YSQGg
  ==
-X-ME-Sender: <xms:iBwtYWiycENfQleCNBIwNfgt3WFv1MLdOG2S64qKJegc5iJ525jg4g>
- <xme:iBwtYXCCG-fgy4uhFMBSNm7rnRYBMrK3fseRCnYBAiT2pyH6JdDsIRUryaA_Smf3O
- e1WbUBOM7VcHGLIKg>
-X-ME-Received: <xmr:iBwtYeGBh3QXcaNtIyFK8-RFTsQE0G8BD16y4fU_dqgQ7OWzBGIlLCjlYfybeFg2uTKDYOm2fI9EQDD3wJmOvNK0B1oi_iEs4Ig4Ug4y8UgfKMH9ewWwj0o>
+X-ME-Sender: <xms:Px0tYe4G0HPy0LDMtz9vVTZWMfI2tZbmTx5WW54JiDsKEPVufMwcHQ>
+ <xme:Px0tYX7jKkXfj4AwUJUeEkBaVP7ez9BSxozYSYfRkWcgKXTW5LJTj26VXwV05Rt48
+ ug143ONYLEngH9_kg>
+X-ME-Received: <xmr:Px0tYddoLu_Im3LfBdTWqUS2FzH4UmHHpN44gMUtep-eJQDMHr1c55oK_qwpqpLsvB3ny2ih4yoMXBN9X20l62SVXUCy85QdpzgfOfHqSIlIkJoR_0aHeV0>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrudduledguddvtdcutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
@@ -46,32 +46,34 @@ X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrudduledguddvtdcutefuodetgg
  hrnhepheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfh
  necuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhsse
  hpkhhsrdhimh
-X-ME-Proxy: <xmx:iBwtYfTesXpYKVUujEP41sysrXdDT3sgX1sLgV3xSipPIuffuwIgiw>
- <xmx:iBwtYTzqPmmb9r96I7VjoaLEDM-BpR4s6oV8KKuq-gUcb_PzAUnU5Q>
- <xmx:iBwtYd4_cs6D8iv3DKTBzqLs0n_NkNpbr4dhiDpnPWWyq1KBzvNmXA>
- <xmx:iRwtYcpUAiuFABr8hONaJj4wS_5CSY06JeQBx2Ovrmojg0Tpb-cuTw>
+X-ME-Proxy: <xmx:Px0tYbI5C-YJ4NpyBE8ZwSggGOGE4UPMkW10tPo1N01duo6dr4GXAw>
+ <xmx:Px0tYSJB-dAOkCJlYsKh4SmIu_RZG11FiCuGzSaNBvb6n0AgUaWx6Q>
+ <xmx:Px0tYczj4_JgT2cDvF5HNQyaPSG1w1Qyuu-OE7l2jj0wIHAiyIFHwA>
+ <xmx:QR0tYZWQSgSvIfhNuaM6skiDRxT7WKY1qzLJYiClLVFRS3vgk2R2CA>
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Aug 2021 13:59:35 -0400 (EDT)
+ 30 Aug 2021 14:02:38 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 565ed87e
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 3a0c630a
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Mon, 30 Aug 2021 17:59:33 +0000 (UTC)
-Date: Mon, 30 Aug 2021 20:02:26 +0200
+ Mon, 30 Aug 2021 18:02:36 +0000 (UTC)
+Date: Mon, 30 Aug 2021 20:05:29 +0200
 From: Patrick Steinhardt <ps@pks.im>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 3/3] cryptodisk: Move global variables into
- grub_cryptomount_args struct
-Message-ID: <YS0dMlguPOgAqwwu@tanuki>
-References: <cover.1629950544.git.development@efficientek.com>
- <f06dfae49b9f1038dc8685a53374d95382f452fa.1629950544.git.development@efficientek.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Axtens <dja@axtens.net>, Leif Lindholm <leif@nuviainc.com>,
+ Stefan Berger <stefanb@linux.ibm.com>
+Subject: Re: [PATCH v3 0/6] Runtime allocation of memory regions
+Message-ID: <YS0d6ZqcYDvJCIB3@tanuki>
+References: <cover.1629025332.git.ps@pks.im>
+ <20210826151232.zo2embyicdlpotrz@tomti.i.net-space.pl>
+ <87wno77e06.fsf@dja-thinkpad.axtens.net>
+ <20210830174907.mhvzxxinxeugdhca@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="czTmnMwaVPUeivvb"
+ protocol="application/pgp-signature"; boundary="B4OKSS4s4tV0YO7n"
 Content-Disposition: inline
-In-Reply-To: <f06dfae49b9f1038dc8685a53374d95382f452fa.1629950544.git.development@efficientek.com>
-Received-SPF: pass client-ip=66.111.4.27; envelope-from=ps@pks.im;
- helo=out3-smtp.messagingengine.com
+In-Reply-To: <20210830174907.mhvzxxinxeugdhca@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=64.147.123.21; envelope-from=ps@pks.im;
+ helo=wout5-smtp.messagingengine.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -91,160 +93,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Aug 2021 17:59:40 -0000
+X-List-Received-Date: Mon, 30 Aug 2021 18:02:46 -0000
 
 
---czTmnMwaVPUeivvb
+--B4OKSS4s4tV0YO7n
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Aug 26, 2021 at 12:08:52AM -0500, Glenn Washburn wrote:
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/disk/cryptodisk.c | 26 +++++++++-----------------
->  include/grub/cryptodisk.h   |  3 +++
->  2 files changed, 12 insertions(+), 17 deletions(-)
+On Mon, Aug 30, 2021 at 07:49:07PM +0200, Daniel Kiper wrote:
+> On Fri, Aug 27, 2021 at 01:39:05PM +1000, Daniel Axtens wrote:
+> > Daniel Kiper <dkiper@net-space.pl> writes:
+> >
+> > > Hey,
+> > >
+> > > Adding Daniel Axtens...
+> > >
+> > > On Sun, Aug 15, 2021 at 01:09:06PM +0200, Patrick Steinhardt wrote:
+> > >> Hi,
+> > >>
+> > >> this is the third version of my patch set to implement runtime
+> > >> allocation of additional memory regions.
+> > >>
+> > >> Changes compared to v2:
+> > >>
+> > >>     - A new preparatory patch was added to remove unused code which
+> > >>       unloaded modules on OOM.
+> > >>
+> > >>     - Patch 2/4 has been split up into two patches: one to drop the
+> > >>       logic where we request a quarter of available memory and then
+> > >>       put bounds to it, and one to split apart request of additional
+> > >>       regions and initialization of the EFI MM system.
+> > >>
+> > >>     - Flags are now `unsigned int` instead of `unsigned`.
+> > >>
+> > >>     - `add_memory_regions ()` now gets all flags instead of only a
+> > >>       single flag `consecutive`.
+> > >>
+> > >>     - Flags are now defines and not an enum anymore.
+> > >>
+> > >>     - The callback function is now called `grub_mm_add_region_func_t`
+> > >>       instead of `grub_mm_region_func_t`. Flags and its variable have
+> > >>       been renamed accordingly.
+> > >>
+> > >> Patrick
+> > >>
+> > >> Patrick Steinhardt (6):
+> > >>   mm: Drop unused unloading of modules on OOM
+> > >>   mm: Allow dynamically requesting additional memory regions
+> > >>   efi: mm: Always request a fixed number of pages on init
+> > >>   efi: mm: Extract function to add memory regions
+> > >>   efi: mm: Pass up errors from `add_memory_regions ()`
+> > >>   efi: mm: Implement runtime addition of pages
+> > >>
+> > >>  grub-core/kern/dl.c     | 20 ----------
+> > >>  grub-core/kern/efi/mm.c | 83 +++++++++++++++++++-------------------=
+---
+> > >>  grub-core/kern/mm.c     | 12 +++---
+> > >>  include/grub/dl.h       |  1 -
+> > >>  include/grub/mm.h       | 16 ++++++++
+> > >>  5 files changed, 61 insertions(+), 71 deletions(-)
+> > >
+> > > Patrick, I went quickly through this patch series and in general it
+> > > LGTM. There are some minor issues but we can fix them later. Thank
+> > > you for doing this work.
+> > >
+> > > Stefan and/or Daniel Axtens, may I ask you to test these patches with
+> > > your use case? If it works for you please repost this patch series wi=
+th
+> > > your changes added. Then I will merge it after final review.
+> >
+> > Sure, I'll have a look.
+> >
+> > My initial thoughts are:
+> >
+> >  - with the CAS support patch. We would still need that, and would want
+> >    to do that call early as possible because it will cause the partition
+> >    to be rebooted.
+> >
+> >  - We have to be careful where we ask for memory because the kernel
+> >    assumes that there will be some free memory below a particular addre=
+ss.
+> >
+> >   - I'd also want to verify what the performance impact would be - not
+> >     just on powerpc-ieee1275 but also on efi - of going out to
+> >     OpenFirmware/UEFI for each new zone...
 >=20
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index b6cf1835d..00a671a59 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
-> =20
->  #endif
-> =20
-> -static int check_boot, have_it;
-> -static char *search_uuid;
-> -
->  static void
->  cryptodisk_close (grub_cryptodisk_t dev)
->  {
-> @@ -1014,7 +1011,7 @@ grub_cryptodisk_scan_device_real (const char *name,
-> =20
->    FOR_CRYPTODISK_DEVS (cr)
->    {
-> -    dev =3D cr->scan (source, search_uuid, check_boot);
-> +    dev =3D cr->scan (source, cargs->search_uuid, cargs->check_boot);
->      if (grub_errno)
->        return grub_errno;
->      if (!dev)
-> @@ -1051,7 +1048,7 @@ grub_cryptodisk_scan_device_real (const char *name,
-> =20
->      grub_cryptodisk_insert (dev, name, source);
-> =20
-> -    have_it =3D 1;
-> +    cargs->found_uuid =3D 1;
-> =20
->      goto cleanup;
->    }
-> @@ -1093,7 +1090,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev,=
- const char *cheat)
-> =20
->    FOR_CRYPTODISK_DEVS (cr)
->    {
-> -    dev =3D cr->scan (source, search_uuid, check_boot);
-> +    dev =3D cr->scan (source, NULL, 0);
->      if (grub_errno)
->        return grub_errno;
->      if (!dev)
-> @@ -1137,7 +1134,7 @@ grub_cryptodisk_scan_device (const char *name,
->   =20
->    if (err)
->      grub_print_error ();
-> -  return have_it && search_uuid ? 1 : 0;
-> +  return (cargs->found_uuid && cargs->search_uuid) ? 1 : 0;
->  }
-> =20
->  static grub_err_t
-> @@ -1155,7 +1152,6 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, i=
-nt argc, char **args)
->        cargs.key_len =3D grub_strlen(state[3].arg);
->      }
-> =20
-> -  have_it =3D 0;
->    if (state[0].set) /* uuid */
->      {
->        grub_cryptodisk_t dev;
-> @@ -1168,21 +1164,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt,=
- int argc, char **args)
->  	  return GRUB_ERR_NONE;
->  	}
-> =20
-> -      check_boot =3D state[2].set;
-> -      search_uuid =3D args[0];
-> +      cargs.check_boot =3D state[2].set;
-> +      cargs.search_uuid =3D args[0];
->        grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-> -      search_uuid =3D NULL;
-> =20
-> -      if (!have_it)
-> +      if (!cargs.found_uuid)
->  	return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such cryptodisk found");
->        return GRUB_ERR_NONE;
->      }
->    else if (state[1].set || (argc =3D=3D 0 && state[2].set)) /* -a|-b */
->      {
-> -      search_uuid =3D NULL;
-> -      check_boot =3D state[2].set;
-> +      cargs.check_boot =3D state[2].set;
->        grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-> -      search_uuid =3D NULL;
->        return GRUB_ERR_NONE;
->      }
->    else
-> @@ -1194,8 +1187,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, i=
-nt argc, char **args)
->        char *disklast =3D NULL;
->        grub_size_t len;
-> =20
-> -      search_uuid =3D NULL;
-> -      check_boot =3D state[2].set;
-> +      cargs.check_boot =3D state[2].set;
->        diskname =3D args[0];
->        len =3D grub_strlen (diskname);
->        if (len && diskname[0] =3D=3D '(' && diskname[len - 1] =3D=3D ')')
-> diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-> index 1070140d9..11062f43a 100644
-> --- a/include/grub/cryptodisk.h
-> +++ b/include/grub/cryptodisk.h
-> @@ -69,6 +69,9 @@ typedef gcry_err_code_t
-> =20
->  struct grub_cryptomount_args
->  {
-> +  grub_uint32_t check_boot : 1;
-> +  grub_uint32_t found_uuid : 1;
-> +  char *search_uuid;
->    grub_uint8_t *key_data;
->    grub_size_t key_len;
->  };
+> Good point! I was thinking about performance at some point too. Sadly
+> I forgot to say something about that... Patrick, did you compare
+> performance before and after you patch series? If the impact is
+> significant maybe we should not change initial allocation strategy
+> and add a function to allocate more memory during runtime only...
+>=20
+> > I'll test this early next week and report back.
+>=20
+> Cool! Thanks a lot!
+>=20
+> Daniel
 
-Aren't these parameters in a different scope than the key data? These
-are only used for device discovery via `scan()`, while the other ones
-are for decrypting the key. Do we want to split those up into two
-different structs?
+The question is how to measure performance. Are there any benchmarks
+that result in somewhat reproducible results?
 
 Patrick
 
---czTmnMwaVPUeivvb
+--B4OKSS4s4tV0YO7n
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmEtHTEACgkQVbJhu7ck
-PpRZhg//WwVWFQ8nKdVfS71IdR38HHx50drwbqGoAyJXdRceYz4xyZS3zubZw/QO
-J7PK5Wi/MsUDI1TnifZSvde6XqSxwsql74qJF+JKj+wqS7iJQjut85Atp969zxL2
-qJrtymrRZlJBCegkkM/ikj2OrdQn3y58eJN00QbmcyFvcPM2GA1aDK9nftFP8VYI
-xUmv9XOa9Y4GqmrFfxcUhY90nRaEXOCH+5Y35OX3CdL/kraAMFoENHUClGwPxQNV
-d3rXk65jIkL/ld7AntD1LlpvvYWQ8K3f1ZGYucmWGMU2+rNOfbvCtOtCRM4e1Mw/
-u3tNvIa7WwyDxmRbuWB1ZE2Dipt5L7XopfnGO3LdHHwg+dxszssT4zyRwniaS9OX
-tHWqYzNXWgF+GgKT8cwWPgKbrY60KS7NunPBWiSNYnUWYxO16njhAjuOWUntemKE
-+m2Kr/hRwAKzee9h8i/5zBzGUXhZmSAIBlI0baywli9kEBtOlxGSj8LxrYBRM80+
-/HuczXe1iQHEuf7K8+FPTEq/84EOPBMxgktKI6il/O0CVkfTlINGSsNoqKvL8/9E
-PxfsMM4E2xw+6idekojFiG3nk4+PNMdav+eTWuujqUW6B+2vvmG1+/DitomZbyWo
-gWh0SLJ1s4LbCH/OKZRcSjOFlFr2Xc4p+eUX6iwYZ4Ax78ojO7U=
-=9eIf
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmEtHegACgkQVbJhu7ck
+PpSJOw//VeE94dGupjT+fgYDrrFtlYERNR4w1cBC2MU1uGOsGcK9qKaBo7Nh0aUa
+5dhclf1RHIobfXe/EO93NUVb3EfGODb8Wcl1CVDpW5JPgFEJPyzNYV7O/7u/fi+X
+MQCfdAK8fVuSlkbU8zo1jeNDLZJ+W2w37PCWxX5uGOe0JeGANJXoICJVRd0a0Z+F
+QHQHkwdyC//lYgIVWyFbb6rDg+w7M4X80DhlxkOCBcUrtYsHWgluLntqxl/M/i5J
+taUW8SFLVyDg9l2Y07ASEq68ry9gwE1806UDLktliwVkdb9zFuMRcDT+oS9obA57
+8jKOGyugB8h0O9pwd5RQueC2v75b1E5QIEAyzcU3zO837xE7kEM93srRpfcn8T08
++ieY9ME/NMWNzBaPtzGMd0TJrK8eu9ivExqCPmdoiAeBKq4khkAcinHyimykTJxl
+K/u+lz2CLBZGCamZad0f41LeonUY4T55g/iNf89mdlfwIDSy8YMdDyAGllbImd7Z
+onH5juZGJNsRpqA79wn8i6H2jBD4KVG49GcjzmypLVaxHlI3vafNF9xIfHO2VxTO
+yG2iqG8HCNK4gEY0juntHnRLQgwq7U5xODAq1D+5kbe/d8Bhjs0ikhNwXTIHNW4I
+FHVoXnsg9gJL1qYVutUhGtWZka1rQ2F0EsOvofgkvZzCtEe43dY=
+=9Zyt
 -----END PGP SIGNATURE-----
 
---czTmnMwaVPUeivvb--
+--B4OKSS4s4tV0YO7n--
 
