@@ -1,66 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mKdz4-00039D-59
-	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2021 05:53:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52258)
+	id 1mKe8A-0001lF-7J
+	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2021 06:03:06 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54046)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mKdz2-000366-DF
- for grub-devel@gnu.org; Mon, 30 Aug 2021 05:53:40 -0400
-Received: from smtp-out1.suse.de ([195.135.220.28]:40830)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mKdyw-0005wp-B5
- for grub-devel@gnu.org; Mon, 30 Aug 2021 05:53:36 -0400
-Received: from imap1.suse-dmz.suse.de (imap1.suse-dmz.suse.de [192.168.254.73])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id CA71D2210B;
- Mon, 30 Aug 2021 09:53:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1630317212; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=QPcjcu7+JMqiNtcZW01n9vM3f7WvGTtrlljrnoIrhUA=;
- b=lOGbAvHg28to7z7gysNaowMqtH2UJIGGrRo+D6dOIkcMeqjKDJrKbR53EbdGvoRIkeBZhY
- c7HVJpD1vWl7dMtA9Kn//bM+wNfQa9uzfKYpNEbz1SIAnjKzNGKmL1yB3n6w/g8H79jTgj
- Fpyv9bjbFnvSrcG1CJxNl90GR5FmVw0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1630317212;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=QPcjcu7+JMqiNtcZW01n9vM3f7WvGTtrlljrnoIrhUA=;
- b=8T8agUUZOHvBupL/6qhiNtGZVEtyvcUukQWtcWJ+hKZVtE6xZ3BFGy4HrwIUWok/QoqLrd
- wXSPqUzPPH0ZmsCg==
-Received: from imap1.suse-dmz.suse.de (imap1.suse-dmz.suse.de [192.168.254.73])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by imap1.suse-dmz.suse.de (Postfix) with ESMTPS id A9AE913670;
- Mon, 30 Aug 2021 09:53:32 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([192.168.254.65])
- by imap1.suse-dmz.suse.de with ESMTPSA id MPEfKJyqLGENPQAAGKfGzw
- (envelope-from <pvorel@suse.cz>); Mon, 30 Aug 2021 09:53:32 +0000
-From: Petr Vorel <pvorel@suse.cz>
-To: grub-devel@gnu.org
-Cc: Petr Vorel <pvorel@suse.cz>,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v2 2/2] autogen.sh: Detect python
-Date: Mon, 30 Aug 2021 11:53:17 +0200
-Message-Id: <20210830095317.15290-2-pvorel@suse.cz>
-X-Mailer: git-send-email 2.33.0
-In-Reply-To: <20210830095317.15290-1-pvorel@suse.cz>
-References: <20210830095317.15290-1-pvorel@suse.cz>
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1mKe84-0001jg-Vj
+ for grub-devel@gnu.org; Mon, 30 Aug 2021 06:03:00 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:53927 helo=mx1.molgen.mpg.de)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1mKe81-0005Hv-9R
+ for grub-devel@gnu.org; Mon, 30 Aug 2021 06:03:00 -0400
+Received: from [192.168.0.4] (ip5f5aed94.dynamic.kabel-deutschland.de
+ [95.90.237.148])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits))
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id CD82F61E64761;
+ Mon, 30 Aug 2021 12:02:52 +0200 (CEST)
+Subject: Re: Resurrecting the UEFI Watchdog
+To: Erwan Velu <erwanaliasr1@gmail.com>
+Cc: dkiper@net-space.pl, daniel.kiper@oracle.com,
+ alexander.burmashev@oracle.com, phcoder@gmail.com, grub-devel@gnu.org
+References: <CAL2Jzuz5UBn5CN3F+wBQ6p1LnooY_VUYC-xgULe+4KkNpmt12w@mail.gmail.com>
+ <CAL2Jzuxp30E3ireXhVsYqehnx_5mR4J-tqYSwiX11RmebE10tg@mail.gmail.com>
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Message-ID: <6276585f-4731-73ed-8487-ad7dd327e16a@molgen.mpg.de>
+Date: Mon, 30 Aug 2021 12:02:52 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.13.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=195.135.220.28; envelope-from=pvorel@suse.cz;
- helo=smtp-out1.suse.de
-X-Spam_score_int: -43
-X-Spam_score: -4.4
+In-Reply-To: <CAL2Jzuxp30E3ireXhVsYqehnx_5mR4J-tqYSwiX11RmebE10tg@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
+ helo=mx1.molgen.mpg.de
+X-Spam_score_int: -47
+X-Spam_score: -4.8
 X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+X-Spam_report: (-4.8 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.58,
  RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -75,89 +54,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Aug 2021 09:53:40 -0000
+X-List-Received-Date: Mon, 30 Aug 2021 10:03:01 -0000
 
-It help to avoid error on distros which has only python3 binary:
-./autogen.sh: line 20: python: command not found
+Dear Erwan,
 
-Use python3 as the default as python2 is EOL since Jan 2020, but check
-also python which is on most distros if not all python2 because
-code still works on python2.
 
-Although it should not be needed keep the possibility to define PYTHON.
+Am 30.08.21 um 11:14 schrieb Erwan Velu:
+> As per Paul Menzel email, I'm adding the 4 maintainers in CC of this
+> original email.
 
-For detection use "command -v" which is POSIX [3] and supported on all
-common shells (bash, zsh, dash, busybox sh, mksh) instead requiring
-"which" as extra dependency (usable on containers).
+I am sorry for the misunderstanding. *it* referred to the patch.
 
-Update INSTALL.
+> I can offer to refresh & resent this patch to the mailing list if this
+> helps its adoption.
 
-Signed-off-by: Petr Vorel <pvorel@suse.cz>
----
-Changes v1->v2:
-* update INSTALL (Require python 3, but still note python 2.6)
-NOTE: 2.6 is dead most people who still use python 2 use python 2.7,
-but I suggest to keep it ()
-* drop python2
+Yes, that is what I meant and would be preferred.
 
- INSTALL    |  7 +++----
- autogen.sh | 17 +++++++++++++++--
- 2 files changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/INSTALL b/INSTALL
-index 3270743b7..bf7695e21 100644
---- a/INSTALL
-+++ b/INSTALL
-@@ -42,7 +42,7 @@ To build GRUB's graphical terminal (gfxterm), you need:
- If you use a development snapshot or want to hack on GRUB you may
- need the following.
- 
--* Python 2.6 or later
-+* Python 3 (NOTE: python 2.6 should still work, but it's not tested)
- * Autoconf 2.63 or later
- * Automake 1.11 or later
- 
-@@ -87,9 +87,8 @@ The simplest way to compile this package is:
-   
-   3. Type `./bootstrap'.
- 
--     * autogen.sh (called by bootstrap) uses python. By default the
--       invocation is "python", but it can be overridden by setting the
--       variable $PYTHON.
-+	 * autogen.sh (called by bootstrap) uses python. By default autodetect
-+       it, but it can be overridden by setting the $PYTHON variable.
- 
-   4. Type `./configure' to configure the package for your system.
-      If you're using `csh' on an old version of System V, you might
-diff --git a/autogen.sh b/autogen.sh
-index 31b0ced7e..81df21816 100755
---- a/autogen.sh
-+++ b/autogen.sh
-@@ -7,8 +7,21 @@ if [ ! -e grub-core/lib/gnulib/stdlib.in.h ]; then
-   exit 1
- fi
- 
--# Set ${PYTHON} to plain 'python' if not set already
--: ${PYTHON:=python}
-+# Detect python
-+if [ -z "$PYTHON" ]; then
-+  for i in python3 python; do
-+    if command -v "$i" > /dev/null 2>&1; then
-+      PYTHON="$i"
-+      echo "Using $PYTHON" >&2
-+      break
-+    fi
-+  done
-+
-+  if [ -z "$PYTHON" ]; then
-+    echo "python not found" >&2
-+    exit 1
-+  fi
-+fi
- 
- export LC_COLLATE=C
- unset LC_ALL
--- 
-2.33.0
+Kind regards,
 
+Paul
 
