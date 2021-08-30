@@ -1,65 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mKdh2-0002wJ-0h
-	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2021 05:35:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48764)
+	id 1mKdz3-00037J-Cg
+	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2021 05:53:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52254)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mKdh0-0002uY-Fb
- for grub-devel@gnu.org; Mon, 30 Aug 2021 05:35:02 -0400
-Received: from smtp-out2.suse.de ([195.135.220.29]:43852)
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mKdyy-00034X-0E
+ for grub-devel@gnu.org; Mon, 30 Aug 2021 05:53:36 -0400
+Received: from smtp-out1.suse.de ([195.135.220.28]:40828)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mKdgv-0006nF-FF
- for grub-devel@gnu.org; Mon, 30 Aug 2021 05:35:02 -0400
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1mKdyw-0005wo-A9
+ for grub-devel@gnu.org; Mon, 30 Aug 2021 05:53:35 -0400
 Received: from imap1.suse-dmz.suse.de (imap1.suse-dmz.suse.de [192.168.254.73])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
  (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id EDF961FDE9;
- Mon, 30 Aug 2021 09:34:53 +0000 (UTC)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id A1CC82210A;
+ Mon, 30 Aug 2021 09:53:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1630316093;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=W8HmWfRbJzTperP10NQawlGoPNm/IlOQKyemUWUhHik=;
- b=TOMCMPHyn8FdsieIRa0MKnana6yONf95GbkWGCnnS2AsTXKfAMCaIZuPoeVGlwguinxpYe
- /sHMwA/jGZ87/y/jEVlNA6NZFr37Mp9Xh2LacXzJJ5iDrxJVYGOFsxxjvl9xbMZPLivuQ3
- APkOEnsVaNuwIOg6TTLcoyQ9dtaI/Q4=
+ t=1630317212; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=54t4SjK4UFsiKLd7Y0txd2RHZKWvnH3r2SukQ21hVjQ=;
+ b=pSrqmSurLCWLQFVye5aPj5WNmR990rKwS6Eh9GVVwfw4hjiWts66gt8LXaueabOP0OR0gk
+ RffyBM6716v12XCXYsY0JTW5EYFGDIoPS77HSfSR4bfBENyTj0svjC9plriQ1ExJAmOasB
+ buFaBp5390ZJIbLvgEL26j6CiSPaLnw=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1630316093;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=W8HmWfRbJzTperP10NQawlGoPNm/IlOQKyemUWUhHik=;
- b=pnu8cVZztLkx9oNUOXuPoKtdAeq2+3hdFhuAcvshN1nXMSEr2Bv1VyjO2R6O8ZqkD2ySAm
- EfgkVWngYH60A5Dg==
+ s=susede2_ed25519; t=1630317212;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=54t4SjK4UFsiKLd7Y0txd2RHZKWvnH3r2SukQ21hVjQ=;
+ b=sInhS4cA7befeeysixJwuUEXqepHc6kafZTchlsRvB8TWRy0/M1VQdwCsrdXqiSjikbQyF
+ ph7ss2N5Q9i39uDA==
 Received: from imap1.suse-dmz.suse.de (imap1.suse-dmz.suse.de [192.168.254.73])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
  (No client certificate requested)
- by imap1.suse-dmz.suse.de (Postfix) with ESMTPS id CF9D91365E;
- Mon, 30 Aug 2021 09:34:53 +0000 (UTC)
+ by imap1.suse-dmz.suse.de (Postfix) with ESMTPS id 7CD0013670;
+ Mon, 30 Aug 2021 09:53:32 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([192.168.254.65])
- by imap1.suse-dmz.suse.de with ESMTPSA id Xjd2MT2mLGHBNwAAGKfGzw
- (envelope-from <pvorel@suse.cz>); Mon, 30 Aug 2021 09:34:53 +0000
-Date: Mon, 30 Aug 2021 11:34:52 +0200
+ by imap1.suse-dmz.suse.de with ESMTPSA id GIrfHJyqLGENPQAAGKfGzw
+ (envelope-from <pvorel@suse.cz>); Mon, 30 Aug 2021 09:53:32 +0000
 From: Petr Vorel <pvorel@suse.cz>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/2] autogen.sh: Detect python
-Message-ID: <YSymPF0GHmHo5eQm@pevik>
-Reply-To: Petr Vorel <pvorel@suse.cz>
-References: <20210806064508.4489-1-pvorel@suse.cz>
- <20210806064508.4489-2-pvorel@suse.cz>
- <20210809115229.toe34etovoul62ss@tomti.i.net-space.pl>
- <20210809163605.bwmvx3cfn5zaiv4p@tomti.i.net-space.pl>
- <YRy0e3V21J+x/WSN@pevik>
- <20210826143028.ridofxcpljgfbeee@tomti.i.net-space.pl>
+To: grub-devel@gnu.org
+Cc: Petr Vorel <pvorel@suse.cz>,
+	Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v2 1/2] bootstrap: INSTALL: Require GNU patch
+Date: Mon, 30 Aug 2021 11:53:16 +0200
+Message-Id: <20210830095317.15290-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.33.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210826143028.ridofxcpljgfbeee@tomti.i.net-space.pl>
-Received-SPF: pass client-ip=195.135.220.29; envelope-from=pvorel@suse.cz;
- helo=smtp-out2.suse.de
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=195.135.220.28; envelope-from=pvorel@suse.cz;
+ helo=smtp-out1.suse.de
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -79,51 +69,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Aug 2021 09:35:02 -0000
+X-List-Received-Date: Mon, 30 Aug 2021 09:53:36 -0000
 
-Hi Daniel,
+bootstrap.conf uses patch, let's require it.
 
-> On Wed, Aug 18, 2021 at 09:19:23AM +0200, Petr Vorel wrote:
-> > > On Mon, Aug 09, 2021 at 01:52:29PM +0200, Daniel Kiper wrote:
-> > > > On Fri, Aug 06, 2021 at 08:45:08AM +0200, Petr Vorel wrote:
-> > > > > It help to avoid error on distros which has only python3 binary:
-> > > > > ./autogen.sh: line 20: python: command not found
+Better than multiple messages:
+./bootstrap.conf: line 84: patch: command not found
 
-> > > > > Using bash builtin 'command -v' to avoid requiring which as extra
-> > > > > dependency (usable on containers).
+Mention it also in INSTALL.
 
-> > > > It looks the bash dependency is not specified in the INSTALL file in
-> > > > "The Requirements" section. May I ask you to add it?
+Signed-off-by: Petr Vorel <pvorel@suse.cz>
+---
+Changes v1->v2:
+* mention patch in INSTALL
 
-> > > ...and python requirement is missing from the list too. Additionally,
-> > > please update autogen.sh python usage in the INSTALL file.
-> > There is Python 2.6 or later, not sure if it still works on 2.6 (which is EOL)
-> > or it requires now 2.7).
+ INSTALL        | 1 +
+ bootstrap.conf | 1 +
+ 2 files changed, 2 insertions(+)
 
-> I think we should update this requirement to "Python 3.0.0 or later".
-I'll just note Python 3, because 1) IMHO it would not work on 3.0, first
-reasonable python 3 version which allowed 2 and 3 reasonably easily coexist
-together was IMHO 3.3, 2) no distro uses 3.0, they either use match higher 3
-version (3.6 at least) or 2.7 (or 2.6 the oldest ones).
+diff --git a/INSTALL b/INSTALL
+index 79a0af7d9..3270743b7 100644
+--- a/INSTALL
++++ b/INSTALL
+@@ -20,6 +20,7 @@ configuring the GRUB.
+ * GNU binutils 2.9.1.0.23 or later
+ * Flex 2.5.35 or later
+ * pkg-config
++* GNU patch
+ * Other standard GNU/Unix tools
+ * a libc with large file support (e.g. glibc 2.1 or later)
+ 
+diff --git a/bootstrap.conf b/bootstrap.conf
+index 6b043fc35..0dd893c5c 100644
+--- a/bootstrap.conf
++++ b/bootstrap.conf
+@@ -70,6 +70,7 @@ autoconf   2.63
+ automake   1.11
+ gettext    0.18.3
+ git        1.5.5
++patch      -
+ tar        -
+ "
+ 
+-- 
+2.33.0
 
-> > Also "If you use a development snapshot or want to hack on GRUB you may
-> > need the following." is obsolete (from 2009), I'll move python, autoconf and
-> > automake to the list on the top.
-
-> OK...
-
-> There is also:
-
->   3. Type `./bootstrap'.
-
->      * autogen.sh (called by bootstrap) uses python. By default the
->        invocation is "python", but it can be overridden by setting the
->        variable $PYTHON.
-
-> I think this should be updated too.
-
-+1.
-
-Kind regards,
-Petr
 
