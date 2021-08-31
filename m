@@ -1,123 +1,164 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mKxwv-0000YF-B5
-	for mharc-grub-devel@gnu.org; Tue, 31 Aug 2021 03:12:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44442)
+	id 1mL8GI-0003y3-Ob
+	for mharc-grub-devel@gnu.org; Tue, 31 Aug 2021 14:13:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35066)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mKxwr-0000WH-JE
- for grub-devel@gnu.org; Tue, 31 Aug 2021 03:12:45 -0400
-Received: from de-smtp-delivery-102.mimecast.com ([194.104.111.102]:25665)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1mL8GG-0003rp-Ot
+ for grub-devel@gnu.org; Tue, 31 Aug 2021 14:13:28 -0400
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:41042)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mKxwo-00022D-Cr
- for grub-devel@gnu.org; Tue, 31 Aug 2021 03:12:45 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1630393958;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=Eg1khg2FGchwu2tx2Mz5804Ku2BaIB1zQ6AzQzINd7M=;
- b=k20usQGq8HhaU6YmqMFjI8rWu6T+AunHe+3/iYnRx4pDNdDPsN3jg982uoHWuTs6s4OuOa
- eAgbFouvSXL2Dvu4EXamWcAs0kks4si9sMmDf4eg9Z3bVOz2mo5DNNGYmfuB8nTje2A3TA
- ZqLo968u/ROBlPkKEzBn3QP8aAiUGP8=
-Received: from EUR04-DB3-obe.outbound.protection.outlook.com
- (mail-db3eur04lp2052.outbound.protection.outlook.com [104.47.12.52]) (Using
- TLS) by relay.mimecast.com with ESMTP id
- de-mta-16-t19KIzBQPpaeSTSlKCO1Eg-1; Tue, 31 Aug 2021 09:12:37 +0200
-X-MC-Unique: t19KIzBQPpaeSTSlKCO1Eg-1
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1mL8GE-00066M-PV
+ for grub-devel@gnu.org; Tue, 31 Aug 2021 14:13:28 -0400
+Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 17VFqMf0013065; 
+ Tue, 31 Aug 2021 18:13:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : content-type : in-reply-to :
+ mime-version; s=corp-2021-07-09;
+ bh=KUGE/fwDtqV1KLvddgb1X0ESXMt+kW9VyUNHhFBBrto=;
+ b=i2fI3tX5oRSdtgMDzS30nTFmbL6Wtt+f7By3IFfbyv31Q0CO/XN3OJYjTwgGscsJjk8A
+ 3NGohyay891IGvcpCwhcwxJZSxqsLrkaVDqqBVjegfSEvaruP9lK8f7jMs6ldaHFx90F
+ e8abMn/KvRsjBU15E8ZjxeI7wjq0c8P7nRAExi35kfgsIPcnTvcRtAGdpjFpRXPQziW4
+ pfaq5Ltrb63r96BijqCFmwqZ8sK7EkVZfKlJy0EQGmrfo0s0o/QuNw5c9uytoEqueaNt
+ vVzMyVe4vtEoYmGygbJr7Doua0ap74ULx3jgXkm8E7LiXGWqNSwEl90jA97MzfGjZNPz tw== 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : content-type : in-reply-to :
+ mime-version; s=corp-2020-01-29;
+ bh=KUGE/fwDtqV1KLvddgb1X0ESXMt+kW9VyUNHhFBBrto=;
+ b=CWMPbTrg7Cm1toCAUPcFKcNhXMbxzjkzI0shXLefUoiTWLCOZzjlncI89dsraHNAVM64
+ 70Ptz2dAQQH/cm2pSwBOHSLXQUfwm5Y957QPn0Legu3GNsRqEf7dloHtw490bt1apO4v
+ v+gDhCUR/16BiatAni23fl+lWjTqrxU4p7EsGc1HK5dDhtjdH3X3+1UB0I70MRzCH3+b
+ bym0f11jq72hSvfo2wAUg13ArFhfbFJgfGW/JPqtKkrkGBhMCnT0bCmnkhvP0LwhGNzu
+ ygq+3RDM/+DrcPobbyszoCQ/2pbSyNiv53bJAlf3oPK/fK/9A+RPBl6Ica9rg3LEdY5o xw== 
+Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
+ by mx0b-00069f02.pphosted.com with ESMTP id 3ase02a1ja-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 31 Aug 2021 18:13:23 +0000
+Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
+ by userp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 17VIAIPh062295;
+ Tue, 31 Aug 2021 18:13:22 GMT
+Received: from nam10-mw2-obe.outbound.protection.outlook.com
+ (mail-mw2nam10lp2103.outbound.protection.outlook.com [104.47.55.103])
+ by userp3030.oracle.com with ESMTP id 3arpf4uqxj-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 31 Aug 2021 18:13:22 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=UIzr4UdNOQFLnemV48m7BJmT/jq/3sueBWD9fxa7zw3Iz4RUOwNTHnD8o2PGGjOOO3yC1oOrHxsDouWM0CU3p1ugMYQxpfirkWuGOWf9ytFGMjrN944z4pW6qSZb/CUsVrWBwFB7V3DOOqV0lhjJaslQHv7awQd18xr0a+xgCdV12loXlYNM0zTV0/pHqDGDMkvp+jNzHL0eXEwGZdAgkxXhyPYQzFEA1cLg+RomQa96b6mw2ZH0NU4d+qRUj92vFVsJHoQOlpjzPlwqi7v1JA+YZ8f+DTDZ/nAoLtnGFUSvBGP/Y+1GRzcSrYVOW8zPDClHNUJMRf4Rks0i/DM+nQ==
+ b=IuyRGNARn/AaV7QbOV+HYoJAnq2M8GBin2hgDNj5RZu61Odu3pcUzLFZQZzM+bL3qFnZ2QRgE/8gFbYVKfWCW0JF7ikP75hYZUeR2TCLx7Oz2dTGfPlZMeNfN15P1sVxhlaadxT3IN0MxcOvhD4dlYn7vTi9ruXeC/aj44DS+c3x/NcXChld9/kUlzXrHVritEBAhIAeU/AGpRoie14ojcJ1cHVPtR5ytaQYQidXoBDODmF/uAsb0M8kSrP2grgT8Arh23qJExMbu8vylwvDrgCDSKHb+eGxiyXgYhr126Ia3mTkRwFB6B+vLIBIWbhcLDgXa65dalX9/PcyHFqS7Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version; 
- bh=au91c8/j+bmWwThP5kCLdvcNkt8udKAim5mwvffr6wA=;
- b=nLaPEAknS3RjviHnHUoLc6+p/J39N4K+fnhffVAgeHUuhZrqYELQGugABpPcDwMlhEjR6gxUKhyPf4VAU8KacTNZ0hXhhxqt1Qf01ZJyNTM4XeCTz/wePnGIdcMCowmImGktJd/Bs5SWI8Y5E0DAeYA3E4EHyCp+SbU6l+LkW4UZrioFzTFnhD7UYpNq7AZdRaikwM2oscBXf2mPhCraS+SnL0K+w3tCupQT6zy6pBkUsMKF9Z33uUM+QHEZE4KJsAUSmIV+5391ksJrt1yb8XBKbb1kBDupzoYI2WVtMqT0bN0TEYU/PvWXQ6xvV9wj9wzb931x5hSufNe/d6kq0A==
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KUGE/fwDtqV1KLvddgb1X0ESXMt+kW9VyUNHhFBBrto=;
+ b=P2teY71vyrXQP0//p5+4ZsIqV+qTZJT4tShwWU5KUVkUJsbl/Mqs/jt5c1BXq7K1tbZ6CWkdKDb8STDg7AtNEVMPOOuQ5e14sGFfNrj0Kw4g/JFn3ASe22lPB9Iv/mU2u+TdNeBatGD4qwhss0lBCOhVzWtso0SDP8LMXhZ+wAikD/7/Jm4aVp6gruwjn0Kk5Pbdv4lMCMRv07u8OGXLAUtKjXXWtRY7/yHmCSjJt3QQhNCXgGlxKNzfVXzEBMc6joG5jCnuubjS7uArrV1HCV9NzHWH/wOkWFfe2eXH77k1CHCYrRCZ5tPYgkfU3dO87XI0Z/ZzknRxjWg5gVc6RQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: gnu.org; dkim=none (message not signed)
- header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
-Received: from DU2PR04MB8648.eurprd04.prod.outlook.com (2603:10a6:10:2df::21)
- by DB9PR04MB8493.eurprd04.prod.outlook.com (2603:10a6:10:2c5::18)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4478.17; Tue, 31 Aug
- 2021 07:12:35 +0000
-Received: from DU2PR04MB8648.eurprd04.prod.outlook.com
- ([fe80::5586:d75d:b656:b85]) by DU2PR04MB8648.eurprd04.prod.outlook.com
- ([fe80::5586:d75d:b656:b85%5]) with mapi id 15.20.4457.024; Tue, 31 Aug 2021
- 07:12:35 +0000
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH] i386-pc: build btrfs zstd support into separate module
-Date: Tue, 31 Aug 2021 15:12:28 +0800
-Message-ID: <20210831071228.8282-1-mchang@suse.com>
-X-Mailer: git-send-email 2.31.1
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: HK2PR04CA0084.apcprd04.prod.outlook.com
- (2603:1096:202:15::28) To DU2PR04MB8648.eurprd04.prod.outlook.com
- (2603:10a6:10:2df::21)
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KUGE/fwDtqV1KLvddgb1X0ESXMt+kW9VyUNHhFBBrto=;
+ b=e/GvHDVs4ZX0+4pGNWfg4ybKXP6qpDhsTt309H1lxmj/v8U7kI13NGcaSNZTxc68FedWMvYgwFBc7+ErPdowfFGfF56UJ+IE+3TvTpW+3oGw5HWfrcqY/AEdZUqH00nFJnaN7lrmn7PJoS2fq5XHFREN41JY9gfrZJ1Lv0GMIVo=
+Authentication-Results: suse.cz; dkim=none (message not signed)
+ header.d=none;suse.cz; dmarc=none action=none header.from=oracle.com;
+Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
+ (2603:10b6:405:2e::38) by BN0PR10MB5255.namprd10.prod.outlook.com
+ (2603:10b6:408:12f::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4457.19; Tue, 31 Aug
+ 2021 18:13:20 +0000
+Received: from BN6PR1001MB2228.namprd10.prod.outlook.com
+ ([fe80::d542:dea0:e49e:26c2]) by BN6PR1001MB2228.namprd10.prod.outlook.com
+ ([fe80::d542:dea0:e49e:26c2%6]) with mapi id 15.20.4457.024; Tue, 31 Aug 2021
+ 18:13:19 +0000
+Date: Tue, 31 Aug 2021 20:13:13 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Petr Vorel <pvorel@suse.cz>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2 2/2] autogen.sh: Detect python
+Message-ID: <20210831181313.chklf43hfcnh6cp3@tomti.i.net-space.pl>
+References: <20210830095317.15290-1-pvorel@suse.cz>
+ <20210830095317.15290-2-pvorel@suse.cz>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210830095317.15290-2-pvorel@suse.cz>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-ClientProxiedBy: BE0P281CA0026.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:b10:14::13) To BN6PR1001MB2228.namprd10.prod.outlook.com
+ (2603:10b6:405:2e::38)
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from localhost (2001:b011:30d0:3976:6600:6aff:fe77:a7be) by
- HK2PR04CA0084.apcprd04.prod.outlook.com (2603:1096:202:15::28) with Microsoft
+Received: from tomti.i.net-space.pl (84.10.22.86) by
+ BE0P281CA0026.DEUP281.PROD.OUTLOOK.COM (2603:10a6:b10:14::13) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.4457.19 via Frontend Transport; Tue, 31 Aug 2021 07:12:34 +0000
+ 15.20.4478.8 via Frontend Transport; Tue, 31 Aug 2021 18:13:19 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 5ceb5f5b-fe87-4801-0e90-08d96c4eb507
-X-MS-TrafficTypeDiagnostic: DB9PR04MB8493:
-X-Microsoft-Antispam-PRVS: <DB9PR04MB84939F8522DBB99CB7841C05ABCC9@DB9PR04MB8493.eurprd04.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:549;
+X-MS-Office365-Filtering-Correlation-Id: 75165127-0a93-439f-b490-08d96cab0329
+X-MS-TrafficTypeDiagnostic: BN0PR10MB5255:
+X-MS-Exchange-Transport-Forked: True
+X-Microsoft-Antispam-PRVS: <BN0PR10MB5255E7A3EBE26B00871520BEE3CC9@BN0PR10MB5255.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:8273;
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: MVqTRylrBjsRkP+mBVFYlQwT0PAjNBBExf3nLgfrv1Ha6qIUw+ql/p3N5rUVGNlVK86veFAZdMvZGUxw93Z8YdVZXP93WkSWuNIIO0KwN8v+9cEIhvYurjRjqPiRHIzySRAD195+ntmQfdYfp2kobeC12YPZQor7PKx8XFSnBXHeUbw46MJFyWpewJY5RBXSxdHJq5q5LoZApTapF3EdujpjqMukr7ZAjuz7o37QQ/oOLHhT/8iZMYqzhEaZCEg5lj4uGTT8tWcbxvFhbg/aofmgMEvyCDFJGQp4lvuh7LF9AQgrgt2kVGpWTiGLJMgQJjXloqnPiGYVoINiHjr0Ktsj341js/HozzhkVZi1WtlY+X3YPKT7PG098izH6m8Vn3QWQqvnE3zagD6PeiwHmUfsoqquTTtCFxG5fSF/JrNH9sRf5sfsVD9WDB/M669kxFLZY1Ul5ycv6ysfPkcda/EZIB9vzQ8zsDJMZOc4Kkm3n2X4a+FofUvPflpw/2ADlBg03j3BSH44ofYYrUcpxWWmIM8shYnce3eS1aaWR0PZV+NX8w1+rYivUGUDKHrMl/ZXGfd9f/fwPWS2FZX6brdSQhE/JLob24xGKGcPQeBp2JQ+cSAbGi5mZ3eQbY1rM7vHAfVMnO4PAzzgPQbnMp/ANa9owmFk6j8f4/snPfUUVr9CGuSeSprDVIO2Tmxzi5yR3d5uSa2yKKX2RGaPdogmh1aNsQmOylJxKbi8YEDiEZZfpVmezeisSGEcNRvFW54feyJ0kD+KgNOmdEjHaw==
+X-Microsoft-Antispam-Message-Info: EitPQnlh5nBzRXmxXnLGxNrKCFm+Xf7EIMRRIq5PaWGHrxae9S2S84aiu/Ll4Qd0k1FO+2iQ+Wr9WhY/++cEFbgcs6txzXRwgT+fEiRAUoPH7qtwxH8XWbknscfOiHobB1Pnt1KLmmPAexAFmrqdzVlXgHcjH3XdkENlHZKt15J5INaU5Xde7/20EpWd3dDjIVNrfVuHg6CpAG+23qgEQEswymZqqF2/G30q9GGlxDtpp25Kxl4ZCDjKGQg34PiQOmABqcQfr8TiStiTGgISUVwHxYPvcR3byWmLB/1t5BK7A012RUaCxGqG31YE02pacbRFzuXlD9zMeiUVH3CDwCZdwpvUOVMCr662qCt+isYsPDHaQDu1ruj9TDO7EBp2nDQ+blZXrH9SAC+MKOqaw6RB81q2NI6CX7gyCMsn6zzcMCmN8kDV3bArhuPiam4IkrShyG5hPrDaoGFKzjdEcWE/XUyh6otje/yJe/DsB4X/LmzAmGXI8PgeQSJKKf1bpFhEFuuDyCH2cICf2cSUoEYu0aK8IV1T4yegO2aLGWHX31PEzXVuNTaxGHKC0MqtZopt0xiTQ9xxQSR+2H8/KoZsBQecmcNHRLlMR0y2XKJ327TtHLriIpuqV8dYkSphS84vuT7JO16PHCi20TTQoC1wQvHiBEKuevCm1iXzsU7A81vOamWaZylGqZAp95GsAlPGaujr9TWLO3QhqD39hA==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DU2PR04MB8648.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(39860400002)(396003)(376002)(366004)(136003)(346002)(86362001)(2616005)(6496006)(36756003)(5660300002)(66556008)(66476007)(66946007)(316002)(186003)(6666004)(8936002)(30864003)(83380400001)(6486002)(38100700002)(8676002)(478600001)(2906002)(1076003)(6916009)(2004002);
+ IPV:NLI; SFV:NSPM; H:BN6PR1001MB2228.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(376002)(346002)(136003)(39860400002)(396003)(366004)(5660300002)(186003)(9686003)(38350700002)(83380400001)(956004)(1076003)(316002)(86362001)(6916009)(44832011)(66946007)(38100700002)(478600001)(4744005)(2906002)(66476007)(66556008)(26005)(55016002)(6666004)(52116002)(8676002)(7696005)(4326008)(6506007)(8936002);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?9J57XXeZmozG3zG3NkMEuk+Q8Z9Pakr2DO6kDg0u7FfG43VMnZJpr9d/rs4P?=
- =?us-ascii?Q?Z7kfP7SKA47YsnNIM+yErHjkT0/Gsf0H29W0LkN+0sNrHtYkTBKSJnJXF/ML?=
- =?us-ascii?Q?p0UrSAmhbwOgPnpVcNO4Jf922sXvkvzzVFTMrp/OvZBU6qkAf07eBnWY9fuG?=
- =?us-ascii?Q?nwc3HuTyMYNxDud/QWKlaFMmmLqXlhNrj0vNwjzPxFHbznpPAEkC5T8eWGGe?=
- =?us-ascii?Q?wWyk/ncKLuH84D+liHVPFh1CXtrwZdfIOZ97Fs9Ojo28S0mGUbTMBiG6yIHP?=
- =?us-ascii?Q?+6zN0aTqLUurYB1ll+EF/TZXyeH4R5tA5uNWg9JD0apqt/ZCNn1h2esj9Jlr?=
- =?us-ascii?Q?vWoPxUgXmg1AKsKSeqM3nNrMJtDemMgefBSTps0iTzSJc+MvsJIBNgW0sgpn?=
- =?us-ascii?Q?Sqogzf+2AicOQCtPuRU9V5jkddveg6tSIo5jOClmtzk7rDnFROuKE3hJHH9O?=
- =?us-ascii?Q?cm71ZgGwx9QwzGLyxHwNgW1NufilbDiO1eWElDbl+Hn18rXTIMCsCH/0rYxh?=
- =?us-ascii?Q?iEOmBEsMIz6+euCi+dmwPvlI1yJrz3eo/KLjvbbqzdVToBoy+TaNVUwmiR+f?=
- =?us-ascii?Q?08zoQOM4E6y50gdserAG0K8IpQVtsVhnqc46gY9BMIg0L3oVafrkCwnh5xMU?=
- =?us-ascii?Q?4Fqbi5RMymDSPQuz1UXJx1GLBO+8RCVBf5QGzW3I6lz5l0B+elQlmeijK8oH?=
- =?us-ascii?Q?ryk/uvs1171fB+1CQ04nBuWq1hcZhQt87qfUTeEirZRphB8bPxGupHBKWBy4?=
- =?us-ascii?Q?UnyhJsQoANOZX4JT+KKWVzo5ywbmIPiDW9BlJyCxhKSsj7WAxLoRKf82Ls0O?=
- =?us-ascii?Q?FmkEsvn6NrKJSrn/nbGH6lpkN/gx1iZ3LmQTuTFt0ArBzTdw5TrjRdlZJeaI?=
- =?us-ascii?Q?MDQY2SCRQLyNxmxIauGxYETBiHCrtoXmysgjKcJevmf6LM0+3IJSjsIqZeNY?=
- =?us-ascii?Q?gxdxlvG9Ws51Lw6uKGUQLSvep+Yo4Y4CkOuvnXeMK5eUAIrS7MFqX/V+KxeI?=
- =?us-ascii?Q?hYwho7rWJ6ZgXLmBWVPyivRHyFtTGPKEMp9wswNQGFMHmqxsetF1tztEdu5+?=
- =?us-ascii?Q?5D4cAacv0x3oTEuXKnyWqjnqFM4M7Df+ZVpyBRH3VfrB2En1gELqU6YZj9RJ?=
- =?us-ascii?Q?WEteume1LebM3FThB8dlq4VSyfYV4XTx9pyC1WW/m+ZxLZsS5OqyzP94rw/w?=
- =?us-ascii?Q?cZnrLhwOpcHeeWvhMDaFWKW2ihBidTbizrqEDvbyFzUh9Po4/OQTnaIC6bk6?=
- =?us-ascii?Q?NXETWwi/T+vGosBXOvwGFOt2r0/t0Y5csU5A0MX7b+MaX65LzkBEXlQ6KFy2?=
- =?us-ascii?Q?cKP35jZVQVjOoxNsdDXCU8j4cMjY3oEjfzPCYcNDp7PjpvKYKRaXUU21Ob77?=
- =?us-ascii?Q?Zyv2ECF2NNLWqY2R26fGRkPukpqu?=
-X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5ceb5f5b-fe87-4801-0e90-08d96c4eb507
-X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB8648.eurprd04.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?r2efLProsRFtQNkoBUUo90/I2Pdp2G7XQVTRqwDb8U4vlD/GnT7lNF03Rs8/?=
+ =?us-ascii?Q?O7UC6to69+4V3KXYCKdlnUzfwtQWbteBulAhwMYIZT8C911zJ9Xa/KTf35iE?=
+ =?us-ascii?Q?yQdr8ACcegkHsLo9AsVp0bnEU3aTnHk8Mg8kVF1dsUg6lGmz4MJ9cmAiQJLF?=
+ =?us-ascii?Q?NMfEHIPpiSr+YRlS9pIUHCng6hcLAjaWKKhHlg5TRKyv/zx2VWSaCKHlynxN?=
+ =?us-ascii?Q?xKnZbFtci7xpEzuj93K4Bd/mDEcx2YIyXo4GpBIyCr20SnGpYoD1C394qKwD?=
+ =?us-ascii?Q?eM8OiYyam7V0Fk5M2sXL/OimRUnHKmF8LkRvub2sEKkt6zlc3aVoIS1/SoxC?=
+ =?us-ascii?Q?DZFK1gAdZOkmva1JT0zuayPK/BwjIngq0Tx8+K/AB1qkPETwLSo6SQGz6d7S?=
+ =?us-ascii?Q?20Q3BYxIkTN1A/pkn0zfItCm4E3Zi/8Ul6IPLhmxv0sAn20ibSDij3db8WVO?=
+ =?us-ascii?Q?l3S3oUOxNSD1RzhCvSSV/HCTnv4nqikbnjqmOnpLDxcGEW0MBUHTZH8o9rVr?=
+ =?us-ascii?Q?gggDdIDt4h7s41UweOlVgvemIXBx0txe+n4r6OGUB1K96rzo657bTmShuOaQ?=
+ =?us-ascii?Q?JYNUrJCS7dmarWj6qpcpdTM/RN3YMQ4EYJsMmJ8+IA5aUFwNAaMCOJjtOZUe?=
+ =?us-ascii?Q?AEgTDiE7IB7ASELNMEHhLGNCd3pSWUyQmzVymPr7Xk0/SE8MZxF3zrEwesPx?=
+ =?us-ascii?Q?+ZgAX5yLOO7mW0l6pvfMiwwwo99jcMb0LD0WHqh1/KKzebleXCaZAT7hGdxo?=
+ =?us-ascii?Q?iVsOl027WzOeCSqtxMudWuhzle2J4w+7IwD8GXqCb99GYYP7NDE+yaKwLRUA?=
+ =?us-ascii?Q?VV+0J7W9HjgUq8u7VwcZsFI2A5PT7jsghRSJpQxERMj6VZ3xUF0BbHQa/29Q?=
+ =?us-ascii?Q?fAtJtgeC/Wr6vBUBAorejMRKaUojRnOnmG/6FuP5velxMFUBZ6p0mwouK0Ep?=
+ =?us-ascii?Q?BntwaL+tFksvqMT550yTRtqV/AycS4lC2sZDTOUxZwCvelRjnXWjSbi7Rjda?=
+ =?us-ascii?Q?OTkEMaestivSXns+GOH050Elw+7f/hO9czW1kxTJOb33NJ/z/vLB8xdHgEyJ?=
+ =?us-ascii?Q?rLfIWAR8dL1ccuZpEfacjkWv5ntoWIB5rROlqg6C5JxkaBKi2fN2wzVI/J2s?=
+ =?us-ascii?Q?O+0yzIgkGZsFRUlhEHsgGQjPGCVTN7h3hccG43CzFlDKJJRokLiL4ybZ1ZU4?=
+ =?us-ascii?Q?CEUlrbR4sRBZXe/JcaGqavgvdy5dPbB7W6BXwj6v/ePS0NGwclUOi8YjF3G8?=
+ =?us-ascii?Q?qtlE7BfuCx1iFnKo4qXDltvpZL0OodL4aIxJUaSv0/M4gdpu/vRC+yKrRdlV?=
+ =?us-ascii?Q?qtZ7utLgF8QN8vYORxHCfK26?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 75165127-0a93-439f-b490-08d96cab0329
+X-MS-Exchange-CrossTenant-AuthSource: BN6PR1001MB2228.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Aug 2021 07:12:35.1745 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Aug 2021 18:13:19.9007 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lNu0BVQjdyX61vcs7itiRyX2o1+wybmtCFuhp3hD+td1VhhEJ2DXne2k8R5XmWpH
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8493
-Received-SPF: pass client-ip=194.104.111.102; envelope-from=mchang@suse.com;
- helo=de-smtp-delivery-102.mimecast.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: lq/warvXLK8cQZhNgLGHTIbYtyFoq1sKzhHshfkMssGI0c14DuGWf9WxIQNzkv78V+iGL5s6If4jQcjZ8y9mCg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0PR10MB5255
+X-Proofpoint-Virus-Version: vendor=nai engine=6300 definitions=10093
+ signatures=668682
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
+ bulkscore=0 phishscore=0
+ spamscore=0 mlxlogscore=999 adultscore=0 suspectscore=0 mlxscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2107140000
+ definitions=main-2108310101
+X-Proofpoint-GUID: Lr7xVGrnNRSlZ5TfOCjPmqOWIiCBx-dp
+X-Proofpoint-ORIG-GUID: Lr7xVGrnNRSlZ5TfOCjPmqOWIiCBx-dp
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -130,572 +171,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Aug 2021 07:12:45 -0000
+X-List-Received-Date: Tue, 31 Aug 2021 18:13:29 -0000
 
-The zstd support in btrfs brings significant size increment to the
-on-disk image that it can no longer fit into btrfs bootloader area and
-short mbr gap.
+On Mon, Aug 30, 2021 at 11:53:17AM +0200, Petr Vorel wrote:
+> It help to avoid error on distros which has only python3 binary:
+> ./autogen.sh: line 20: python: command not found
+>
+> Use python3 as the default as python2 is EOL since Jan 2020, but check
+> also python which is on most distros if not all python2 because
+> code still works on python2.
+>
+> Although it should not be needed keep the possibility to define PYTHON.
+>
+> For detection use "command -v" which is POSIX [3] and supported on all
+> common shells (bash, zsh, dash, busybox sh, mksh) instead requiring
+> "which" as extra dependency (usable on containers).
+>
+> Update INSTALL.
+>
+> Signed-off-by: Petr Vorel <pvorel@suse.cz>
 
-In order to support grub update on outstanding i386-pc setup with these
-size constraints remain in place, here we build the zstd suppprt of
-btrfs into a separate module, named btrfs_zstd, to alleviate the size
-change. Please note this only makes it's way to i386-pc, other
-architecture is not affected.
+I think you missed some minor requests from previous review. I can fix
+them before committing. Anyway, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+for both patches...
 
-Therefore if the system has enough space of embedding area for grub then
-zstd support for btrfs will be enabled automatically in the process of
-running grub-install through inserting btrfs_zstd module to the on-disk
-image, otherwise a warning will be logged on screen to indicate user
-that zstd support for btrfs is disabled due to the size limit.
+Thank you for fixing these issues.
 
-Signed-off-by: Michael Chang <mchang@suse.com>
----
- Makefile.util.def           |   1 +
- grub-core/Makefile.core.def |  11 ++++
- grub-core/fs/btrfs.c        | 114 +++++---------------------------
- grub-core/fs/btrfs_zstd.c   |  36 +++++++++++
- grub-core/lib/zstd.c        | 126 ++++++++++++++++++++++++++++++++++++
- include/grub/btrfs.h        |   6 ++
- include/grub/lib/zstd.h     |  26 ++++++++
- include/grub/util/install.h |   2 +
- util/grub-install.c         |  20 ++++++
- util/setup.c                |  43 ++++++++++++
- 10 files changed, 288 insertions(+), 97 deletions(-)
- create mode 100644 grub-core/fs/btrfs_zstd.c
- create mode 100644 grub-core/lib/zstd.c
- create mode 100644 include/grub/lib/zstd.h
-
-diff --git a/Makefile.util.def b/Makefile.util.def
-index 2f2881cb7..ac2b6aab1 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -176,6 +176,7 @@ library =3D {
-   common =3D grub-core/lib/zstd/xxhash.c;
-   common =3D grub-core/lib/zstd/zstd_common.c;
-   common =3D grub-core/lib/zstd/zstd_decompress.c;
-+  common =3D grub-core/lib/zstd.c;
- };
-=20
- program =3D {
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index dd1777bd3..b5328d7a0 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1370,10 +1370,21 @@ module =3D {
-   name =3D btrfs;
-   common =3D fs/btrfs.c;
-   common =3D lib/crc.c;
-+  nopc =3D lib/zstd.c;
-   cflags =3D '$(CFLAGS_POSIX) -Wno-undef';
-+  i386_pc_cppflags =3D '-I$(srcdir)/lib/posix_wrap -I$(srcdir)/lib/minilzo=
- -DMINILZO_HAVE_CONFIG_H';
-   cppflags =3D '-I$(srcdir)/lib/posix_wrap -I$(srcdir)/lib/minilzo -I$(src=
-dir)/lib/zstd -DMINILZO_HAVE_CONFIG_H';
- };
-=20
-+module =3D {
-+  name =3D btrfs_zstd;
-+  common =3D fs/btrfs_zstd.c;
-+  common =3D lib/zstd.c;
-+  cflags =3D '$(CFLAGS_POSIX) -Wno-undef';
-+  cppflags =3D '-I$(srcdir)/lib/posix_wrap -I$(srcdir)/lib/zstd';
-+  enable =3D i386_pc;
-+};
-+
- module =3D {
-   name =3D archelp;
-   common =3D fs/archelp.c;
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index c908b460f..9625bdf16 100644
---- a/grub-core/fs/btrfs.c
-+++ b/grub-core/fs/btrfs.c
-@@ -17,14 +17,6 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
-=20
--/*
-- * Tell zstd to expose functions that aren't part of the stable API, which
-- * aren't safe to use when linking against a dynamic library. We vendor in=
- a
-- * specific zstd version, so we know what we're getting. We need these uns=
-table
-- * functions to provide our own allocator, which uses grub_malloc(), to zs=
-td.
-- */
--#define ZSTD_STATIC_LINKING_ONLY
--
- #include <grub/err.h>
- #include <grub/file.h>
- #include <grub/mm.h>
-@@ -35,7 +27,9 @@
- #include <grub/lib/crc.h>
- #include <grub/deflate.h>
- #include <minilzo.h>
--#include <zstd.h>
-+#ifndef GRUB_MACHINE_PCBIOS
-+#include <grub/lib/zstd.h>
-+#endif
- #include <grub/i18n.h>
- #include <grub/btrfs.h>
- #include <grub/crypto.h>
-@@ -61,12 +55,15 @@ GRUB_MOD_LICENSE ("GPLv3+");
- #define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \
- 				     (GRUB_BTRFS_LZO_BLOCK_SIZE / 16) + 64 + 3)
-=20
--#define ZSTD_BTRFS_MAX_WINDOWLOG 17
--#define ZSTD_BTRFS_MAX_INPUT     (1 << ZSTD_BTRFS_MAX_WINDOWLOG)
--
- typedef grub_uint8_t grub_btrfs_checksum_t[0x20];
- typedef grub_uint16_t grub_btrfs_uuid_t[8];
-=20
-+#ifdef GRUB_MACHINE_PCBIOS
-+grub_ssize_t (*grub_btrfs_zstd_decompress_func) (char *ibuf,
-+	grub_size_t isize, grub_off_t off,
-+	char *obuf, grub_size_t osize) =3D NULL;
-+#endif
-+
- struct grub_btrfs_device
- {
-   grub_uint64_t device_id;
-@@ -1392,94 +1389,17 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data=
-,
-   return grub_btrfs_read_logical (data, elemaddr, inode, sizeof (*inode), =
-0);
- }
-=20
--static void *grub_zstd_malloc (void *state __attribute__((unused)), size_t=
- size)
--{
--  return grub_malloc (size);
--}
--
--static void grub_zstd_free (void *state __attribute__((unused)), void *add=
-ress)
--{
--  return grub_free (address);
--}
--
--static ZSTD_customMem grub_zstd_allocator (void)
--{
--  ZSTD_customMem allocator;
--
--  allocator.customAlloc =3D &grub_zstd_malloc;
--  allocator.customFree =3D &grub_zstd_free;
--  allocator.opaque =3D NULL;
--
--  return allocator;
--}
--
--static grub_ssize_t
-+static inline grub_ssize_t
- grub_btrfs_zstd_decompress (char *ibuf, grub_size_t isize, grub_off_t off,
- 			    char *obuf, grub_size_t osize)
- {
--  void *allocated =3D NULL;
--  char *otmpbuf =3D obuf;
--  grub_size_t otmpsize =3D osize;
--  ZSTD_DCtx *dctx =3D NULL;
--  grub_size_t zstd_ret;
--  grub_ssize_t ret =3D -1;
--
--  /*
--   * Zstd will fail if it can't fit the entire output in the destination
--   * buffer, so if osize isn't large enough, allocate a temporary buffer.
--   */
--  if (otmpsize < ZSTD_BTRFS_MAX_INPUT)
--    {
--      allocated =3D grub_malloc (ZSTD_BTRFS_MAX_INPUT);
--      if (!allocated)
--	{
--	  grub_error (GRUB_ERR_OUT_OF_MEMORY, "failed allocate a zstd buffer");
--	  goto err;
--	}
--      otmpbuf =3D (char *) allocated;
--      otmpsize =3D ZSTD_BTRFS_MAX_INPUT;
--    }
--
--  /* Create the ZSTD_DCtx. */
--  dctx =3D ZSTD_createDCtx_advanced (grub_zstd_allocator ());
--  if (!dctx)
--    {
--      /* ZSTD_createDCtx_advanced() only fails if it is out of memory. */
--      grub_error (GRUB_ERR_OUT_OF_MEMORY, "failed to create a zstd context=
-");
--      goto err;
--    }
--
--  /*
--   * Get the real input size, there may be junk at the
--   * end of the frame.
--   */
--  isize =3D ZSTD_findFrameCompressedSize (ibuf, isize);
--  if (ZSTD_isError (isize))
--    {
--      grub_error (GRUB_ERR_BAD_COMPRESSED_DATA, "zstd data corrupted");
--      goto err;
--    }
--
--  /* Decompress and check for errors. */
--  zstd_ret =3D ZSTD_decompressDCtx (dctx, otmpbuf, otmpsize, ibuf, isize);
--  if (ZSTD_isError (zstd_ret))
--    {
--      grub_error (GRUB_ERR_BAD_COMPRESSED_DATA, "zstd data corrupted");
--      goto err;
--    }
--
--  /*
--   * Move the requested data into the obuf. obuf may be equal
--   * to otmpbuf, which is why grub_memmove() is required.
--   */
--  grub_memmove (obuf, otmpbuf + off, osize);
--  ret =3D osize;
--
--err:
--  grub_free (allocated);
--  ZSTD_freeDCtx (dctx);
--
--  return ret;
-+#ifdef GRUB_MACHINE_PCBIOS
-+  if (!grub_btrfs_zstd_decompress_func)
-+    return -1;
-+  return grub_btrfs_zstd_decompress_func (ibuf, isize, off, obuf, osize);
-+#else
-+  return grub_zstd_decompress (ibuf, isize, off, obuf, osize);
-+#endif
- }
-=20
- static grub_ssize_t
-diff --git a/grub-core/fs/btrfs_zstd.c b/grub-core/fs/btrfs_zstd.c
-new file mode 100644
-index 000000000..d5d1e013c
---- /dev/null
-+++ b/grub-core/fs/btrfs_zstd.c
-@@ -0,0 +1,36 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2008  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/types.h>
-+#include <grub/dl.h>
-+/* For NULL.  */
-+#include <grub/mm.h>
-+#include <grub/btrfs.h>
-+#include <grub/lib/zstd.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+GRUB_MOD_INIT (btrfs_zstd)
-+{
-+  grub_btrfs_zstd_decompress_func =3D grub_zstd_decompress;
-+}
-+
-+GRUB_MOD_FINI (btrfs_zstd)
-+{
-+  grub_btrfs_zstd_decompress_func =3D NULL;
-+}
-diff --git a/grub-core/lib/zstd.c b/grub-core/lib/zstd.c
-new file mode 100644
-index 000000000..643e90d84
---- /dev/null
-+++ b/grub-core/lib/zstd.c
-@@ -0,0 +1,126 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2008  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+/*
-+ * Tell zstd to expose functions that aren't part of the stable API, which
-+ * aren't safe to use when linking against a dynamic library. We vendor in=
- a
-+ * specific zstd version, so we know what we're getting. We need these uns=
-table
-+ * functions to provide our own allocator, which uses grub_malloc(), to zs=
-td.
-+ */
-+#define ZSTD_STATIC_LINKING_ONLY
-+
-+#include <grub/types.h>
-+#include <grub/misc.h>
-+#include <grub/err.h>
-+#include <grub/mm.h>
-+#include <grub/lib/zstd.h>
-+#include <zstd.h>
-+
-+#define ZSTD_MAX_WINDOWLOG 17
-+#define ZSTD_MAX_INPUT     (1 << ZSTD_MAX_WINDOWLOG)
-+
-+static void *grub_zstd_malloc (void *state __attribute__((unused)), size_t=
- size)
-+{
-+  return grub_malloc (size);
-+}
-+
-+static void grub_zstd_free (void *state __attribute__((unused)), void *add=
-ress)
-+{
-+  return grub_free (address);
-+}
-+
-+static ZSTD_customMem grub_zstd_allocator (void)
-+{
-+  ZSTD_customMem allocator;
-+
-+  allocator.customAlloc =3D &grub_zstd_malloc;
-+  allocator.customFree =3D &grub_zstd_free;
-+  allocator.opaque =3D NULL;
-+
-+  return allocator;
-+}
-+
-+grub_ssize_t
-+grub_zstd_decompress (char *ibuf, grub_size_t isize, grub_off_t off,
-+		 char *obuf, grub_size_t osize)
-+{
-+  void *allocated =3D NULL;
-+  char *otmpbuf =3D obuf;
-+  grub_size_t otmpsize =3D osize;
-+  ZSTD_DCtx *dctx =3D NULL;
-+  grub_size_t zstd_ret;
-+  grub_ssize_t ret =3D -1;
-+
-+  /*
-+   * Zstd will fail if it can't fit the entire output in the destination
-+   * buffer, so if osize isn't large enough, allocate a temporary buffer.
-+   */
-+  if (otmpsize < ZSTD_MAX_INPUT)
-+    {
-+      allocated =3D grub_malloc (ZSTD_MAX_INPUT);
-+      if (!allocated)
-+	{
-+	  grub_error (GRUB_ERR_OUT_OF_MEMORY, "failed allocate a zstd buffer");
-+	  goto err;
-+	}
-+      otmpbuf =3D (char *) allocated;
-+      otmpsize =3D ZSTD_MAX_INPUT;
-+    }
-+
-+  /* Create the ZSTD_DCtx. */
-+  dctx =3D ZSTD_createDCtx_advanced (grub_zstd_allocator ());
-+  if (!dctx)
-+    {
-+      /* ZSTD_createDCtx_advanced() only fails if it is out of memory. */
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, "failed to create a zstd context=
-");
-+      goto err;
-+    }
-+
-+  /*
-+   * Get the real input size, there may be junk at the
-+   * end of the frame.
-+   */
-+  isize =3D ZSTD_findFrameCompressedSize (ibuf, isize);
-+  if (ZSTD_isError (isize))
-+    {
-+      grub_error (GRUB_ERR_BAD_COMPRESSED_DATA, "zstd data corrupted");
-+      goto err;
-+    }
-+
-+  /* Decompress and check for errors. */
-+  zstd_ret =3D ZSTD_decompressDCtx (dctx, otmpbuf, otmpsize, ibuf, isize);
-+  if (ZSTD_isError (zstd_ret))
-+    {
-+      grub_error (GRUB_ERR_BAD_COMPRESSED_DATA, "zstd data corrupted");
-+      goto err;
-+    }
-+
-+  /*
-+   * Move the requested data into the obuf. obuf may be equal
-+   * to otmpbuf, which is why grub_memmove() is required.
-+   */
-+  grub_memmove (obuf, otmpbuf + off, osize);
-+  ret =3D osize;
-+
-+err:
-+  grub_free (allocated);
-+  ZSTD_freeDCtx (dctx);
-+
-+  return ret;
-+}
-+
-diff --git a/include/grub/btrfs.h b/include/grub/btrfs.h
-index 234ad9767..f8e551982 100644
---- a/include/grub/btrfs.h
-+++ b/include/grub/btrfs.h
-@@ -69,4 +69,10 @@ struct grub_btrfs_inode_ref
-   char name[0];
- };
-=20
-+#ifdef GRUB_MACHINE_PCBIOS
-+extern grub_ssize_t (*EXPORT_VAR (grub_btrfs_zstd_decompress_func)) (char =
-*ibuf,
-+		grub_size_t isize, grub_off_t off,
-+		char *obuf, grub_size_t osize);
-+#endif
-+
- #endif
-diff --git a/include/grub/lib/zstd.h b/include/grub/lib/zstd.h
-new file mode 100644
-index 000000000..0867b0c34
---- /dev/null
-+++ b/include/grub/lib/zstd.h
-@@ -0,0 +1,26 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2008  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_ZSTD_HEADER
-+#define GRUB_ZSTD_HEADER	1
-+
-+grub_ssize_t
-+grub_zstd_decompress (char *ibuf, grub_size_t isize, grub_off_t off,
-+		 char *obuf, grub_size_t osize);
-+
-+#endif /* ! GRUB_ZSTD_HEADER */
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index faf9ff1ab..9e83e1339 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -208,6 +208,8 @@ grub_util_sparc_setup (const char *dir,
- 		       const char *dest, int force,
- 		       int fs_probe, int allow_floppy,
- 		       int add_rs_codes, int warn_short_mbr_gap);
-+int
-+grub_util_try_partmap_embed (const char *dest, unsigned int *nsec);
-=20
- char *
- grub_install_get_image_targets_string (void);
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 891e3ced8..a2286b3dd 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -1482,6 +1482,26 @@ main (int argc, char *argv[])
- 	}
-     }
-=20
-+  if (install_drive
-+      && platform =3D=3D GRUB_INSTALL_PLATFORM_I386_PC
-+      && grub_strcmp (grub_fs->name, "btrfs") =3D=3D 0)
-+    {
-+      char *mod;
-+      mod =3D grub_util_path_concat (2, grub_install_source_directory, "bt=
-rfs_zstd.mod");
-+      if (grub_util_is_regular (mod))
-+	{
-+          unsigned int nsec =3D GRUB_MIN_RECOMMENDED_MBR_GAP;
-+	  int ret =3D grub_util_try_partmap_embed (install_drive, &nsec);
-+	  if (ret =3D=3D 0)
-+	    grub_install_push_module ("btrfs_zstd");
-+	  else if (ret =3D=3D 1)
-+	    grub_util_warn ("%s", _("btrfs zstd compression is disabled, please c=
-hange install device to disk"));
-+	  else
-+	    grub_util_warn ("%s", _("btrfs zstd compression is disabled due to no=
-t enough space to embed image"));
-+	}
-+      grub_free (mod);
-+    }
-+
-   if (!have_abstractions)
-     {
-       if ((disk_module && grub_strcmp (disk_module, "biosdisk") !=3D 0)
-diff --git a/util/setup.c b/util/setup.c
-index 980e74374..6604d86bb 100644
---- a/util/setup.c
-+++ b/util/setup.c
-@@ -241,6 +241,49 @@ identify_partmap (grub_disk_t disk __attribute__ ((unu=
-sed)),
-   return 1;
- }
-=20
-+#ifdef GRUB_SETUP_BIOS
-+int
-+grub_util_try_partmap_embed (const char *dest, unsigned int *nsec)
-+{
-+  grub_device_t dest_dev;
-+
-+  dest_dev =3D grub_device_open (dest);
-+  if (! dest_dev)
-+    grub_util_error ("%s", grub_errmsg);
-+
-+  struct identify_partmap_ctx ctx =3D {
-+    .dest_partmap =3D NULL,
-+    .container =3D dest_dev->disk->partition,
-+    .multiple_partmaps =3D 0
-+  };
-+
-+  grub_partition_iterate (dest_dev->disk, identify_partmap, &ctx);
-+
-+  if (ctx.dest_partmap && ctx.dest_partmap->embed)
-+    {
-+      grub_err_t err;
-+
-+      grub_disk_addr_t *sectors =3D NULL;
-+
-+      err =3D ctx.dest_partmap->embed (dest_dev->disk, nsec, *nsec,
-+			GRUB_EMBED_PCBIOS, &sectors, 0);
-+      if (err)
-+	{
-+	  grub_errno =3D GRUB_ERR_NONE;
-+          goto no_embed;
-+	}
-+      grub_free (sectors);
-+      return 0;
-+    }
-+
-+no_embed:
-+  grub_device_close (dest_dev);
-+  if (ctx.container)
-+    return 1;
-+  return 2;
-+}
-+#endif
-+
- #ifdef GRUB_SETUP_BIOS
- #define SETUP grub_util_bios_setup
- #elif GRUB_SETUP_SPARC64
---=20
-2.31.1
-
+Daniel
 
