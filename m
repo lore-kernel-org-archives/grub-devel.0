@@ -1,34 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mLPMd-0008JF-Ne
-	for mharc-grub-devel@gnu.org; Wed, 01 Sep 2021 08:29:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35928)
+	id 1mLPaP-0008WN-Si
+	for mharc-grub-devel@gnu.org; Wed, 01 Sep 2021 08:43:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39248)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mLPMa-0008Ep-JM
- for grub-devel@gnu.org; Wed, 01 Sep 2021 08:29:08 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:35802)
+ id 1mLPaK-0008Lt-OI
+ for grub-devel@gnu.org; Wed, 01 Sep 2021 08:43:20 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:35825)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mLPMW-0005of-MH
- for grub-devel@gnu.org; Wed, 01 Sep 2021 08:29:06 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:49266 "EHLO
+ id 1mLPaJ-0002ic-6s
+ for grub-devel@gnu.org; Wed, 01 Sep 2021 08:43:20 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:49280 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1966956AbhIAM3A (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 1 Sep 2021 14:29:00 +0200
+ id S2111765AbhIAMk6 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 1 Sep 2021 14:40:58 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 1 Sep 2021 14:28:58 +0200
+Date: Wed, 1 Sep 2021 14:40:57 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] fs: Allow number of blocks in block list to be optional, 
- defaulting length to device length
-Message-ID: <20210901122858.rhhbpn7pxvamtwka@tomti.i.net-space.pl>
-References: <20210321180910.1828890-1-development@efficientek.com>
+To: Carlos Maiolino <cmaiolino@redhat.com>
+Cc: Erwan Velu <erwanaliasr1@gmail.com>, grub-devel@gnu.org,
+ a.rougemont@criteo.com, Erwan Velu <e.velu@criteo.com>,
+ daniel.kiper@oracle.com, alexander.burmashev@oracle.com,
+ phcoder@gmail.com, javierm@redhat.com
+Subject: Re: [PATCH] fs/xfs: Avoid unreadble filesystem if V4 superblock
+Message-ID: <20210901124057.qqmqkjh7k3dkgnsv@tomti.i.net-space.pl>
+References: <20210825133152.1165682-1-e.velu@criteo.com>
+ <CAL2JzuxvRL+P3V9XyPk8zgetF9Soy0E7XeMM2x8RPiLpihLtVQ@mail.gmail.com>
+ <20210826132616.dhhiwdowapcolrdr@omega.lan>
+ <CAL2JzuzjSN06CmJd_HhF7R5t-CTXo-2XJ0DYEprm=0HiB2hMkA@mail.gmail.com>
+ <20210830114850.kemzuknbe4nwzkip@omega.lan>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20210321180910.1828890-1-development@efficientek.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20210830114850.kemzuknbe4nwzkip@omega.lan>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,20 +56,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Sep 2021 12:29:08 -0000
+X-List-Received-Date: Wed, 01 Sep 2021 12:43:21 -0000
 
-On Sun, Mar 21, 2021 at 01:09:10PM -0500, Glenn Washburn wrote:
-> This is primarily useful to do something like "loopback newdev (dev)8+" to
-> create a device that skips the first 4K, which may contain a container
-> header, eg. a non-standard RAID1 header, that grub does not recognize. This
-> would allow that container data to be potentially accessed up to the end of
-> container, which may be necessary for some layouts that store data at the
-> end. There is currently not a good way to programmatically get the number
-> of sectors on a disk to set the appropriate length of the blocklist.
+CC-ing Javier...
+
+On Mon, Aug 30, 2021 at 01:48:50PM +0200, Carlos Maiolino wrote:
+> Hi.
+> On Mon, Aug 30, 2021 at 11:18:31AM +0200, Erwan Velu wrote:
+> >    Good day list,
+> >    Le jeu. 26 août 2021 à 15:26, Carlos Maiolino <[1]cmaiolino@redhat.com>
+> >    a écrit :
+> >
+> >      [..]
+> >      Thanks for spotting this!
+> >
+> >    I'm adding the maintainers in CC. Carlos who commit the patch I'm
+> >    fixing, agreed on the content.
 >
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> I didn't test the patch itself yet, but I've reproduced the issue. I was quite
+> sure I had tested this patch on a V4 fs, but looks like I miscalculated the
+> sizing. Thanks again. I'll try to test the patch here asap.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Did you test this patch? If yes may I add your Tested-by to it?
 
 Daniel
 
