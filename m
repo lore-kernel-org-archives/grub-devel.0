@@ -1,66 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mLltx-0000It-KY
-	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 08:33:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33716)
+	id 1mLm10-0004sC-Fd
+	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 08:40:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35094)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mLltv-0000I0-Ru
- for grub-devel@gnu.org; Thu, 02 Sep 2021 08:33:03 -0400
-Received: from mail-vs1-xe34.google.com ([2607:f8b0:4864:20::e34]:39818)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mLltt-0004uE-3W
- for grub-devel@gnu.org; Thu, 02 Sep 2021 08:33:03 -0400
-Received: by mail-vs1-xe34.google.com with SMTP id m190so1292379vsm.6
- for <grub-devel@gnu.org>; Thu, 02 Sep 2021 05:33:00 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=nMuBEGTbj1iGLy8TjaP6zKUp0zoQ5cSuV+73Y6TV5oY=;
- b=AUOeRuHTwqAU2I1ZfB+yi5k6wVd10NbkiTh5IibmUHQhu2tWL3Fp7ygQxdWbkUVvET
- p4nWrxOQYy40UZudl4BNnUEI7oTs2/mgTR8i4dZ4cXT508ukh8dsHsRNVsZnW9ixiYpR
- KimUrBnZJctNL67LeaXfT7iMUFVN9WP5DM76X1S7YJqvp9PtZ5IlIoDnbQJYiqQPv3Pk
- r1ivvpDEL9LvxK6OIu6yRrPkg1cSUdd77JHlZnIjMGmBlRLgTv+ftv9Ags04N9pa9IRb
- dRLyvjFSWUouEKduUjtD+tw1j4fEc/A7rm68srkVCTaU9hrNlRCD2NP9q+N1fg7TvdH1
- X3uA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=nMuBEGTbj1iGLy8TjaP6zKUp0zoQ5cSuV+73Y6TV5oY=;
- b=JUg/2MFul62cZRUzUzIz0oe39HghbxdBlFOGGbuNzoYP+CreG9bw89gERA5gI9UkuG
- +nsTyRO3Waw5HiNff4hJlJLAhgKymSC0OMJclypy6bRX4uEaEFongTevo6UDhpD4Jv68
- fW4l5vlWmiCkInvgNGfjsX9z3Yhcu+AdbHyL2nnyaxHjIbBX1JT5wFUPrp7YFz10GAy1
- FqLmbTacZtQsmVAdrC1xGRVbmoH0uSyhu6wauWo6mgcnHJXeH3CRC1271+1Ryg1SS1Ex
- lBWscGJmJjph/vbRZf456kbtPorvLV2ePZVKJXt1y3RK16AUEa0JlGerPEmhOkzDLoL4
- NHLg==
-X-Gm-Message-State: AOAM5304PKVz/noxvu5oYHJvlMjoe5MyV3QW8TY4h3P/RbBpGy/VNPFD
- IpGT24WKQ0DCnBaAY5ClxPV98EUeAcu0nBU9ye0=
-X-Google-Smtp-Source: ABdhPJyD9H5LOKBWf9Wm2s7dsX4gmrS9uNbDL94oJoevvaJWi/AdzCODEhQ3IJplV5KE5/h4zB3XTmT2YHxcG8mdFOc=
-X-Received: by 2002:a67:2dd7:: with SMTP id t206mr1558326vst.29.1630585980152; 
- Thu, 02 Sep 2021 05:33:00 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mLm0y-0004s2-Rr
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 08:40:20 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:37215)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mLm0x-0005lo-5j
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 08:40:20 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50410 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1966956AbhIBMkO (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 2 Sep 2021 14:40:14 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 2 Sep 2021 14:40:12 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Daniel Axtens <dja@axtens.net>
+Cc: Patrick Steinhardt <ps@pks.im>, grub-devel@gnu.org,
+ Leif Lindholm <leif@nuviainc.com>, Stefan Berger <stefanb@linux.ibm.com>
+Subject: Re: [PATCH v3 2/6] mm: Allow dynamically requesting additional
+ memory regions
+Message-ID: <20210902124012.jg672of3psba4ie3@tomti.i.net-space.pl>
+References: <cover.1629025332.git.ps@pks.im>
+ <3f0ec2a76c1b3aa722efdd540b4d3ecce1789750.1629025332.git.ps@pks.im>
+ <87sfyo5p3b.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
-References: <20210830140807.1328406-1-e.velu@criteo.com>
- <20210901162437.m3olfo74edbwxi5g@tomti.i.net-space.pl>
- <2199b508-68e8-f935-0f07-8d9dc14c869c@criteo.com>
- <20210902114222.otqopynjwbnixtwp@tomti.i.net-space.pl>
-In-Reply-To: <20210902114222.otqopynjwbnixtwp@tomti.i.net-space.pl>
-From: Erwan Velu <erwanaliasr1@gmail.com>
-Date: Thu, 2 Sep 2021 14:32:48 +0200
-Message-ID: <CAL2JzuwcNvtr6mn9ZAbdESDNoW_zN8B9PMAPq_CRMK-tDRqbfw@mail.gmail.com>
-Subject: Re: [PATCH] kern/efi: Adding efi-watchdog command
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Erwan Velu <e.velu@criteo.com>, grub-devel@gnu.org,
- alexander.burmashev@oracle.com, phcoder@gmail.com
-Content-Type: multipart/alternative; boundary="0000000000001f6fd505cb0262e9"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e34;
- envelope-from=erwanaliasr1@gmail.com; helo=mail-vs1-xe34.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87sfyo5p3b.fsf@dja-thinkpad.axtens.net>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -74,79 +52,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Sep 2021 12:33:04 -0000
+X-List-Received-Date: Thu, 02 Sep 2021 12:40:21 -0000
 
---0000000000001f6fd505cb0262e9
-Content-Type: text/plain; charset="UTF-8"
-
-[...]
-The ext_cmd change is cool except the linker isn't happy as it cannot find
-the associated symbols.
-I asked a question on the IRC channel on this point.
-I'm not familiar with the dependencies definition in this project, where
-should I work to get ext_cmd being linked with kern/efi ?
-I tried inside grub-core/Makefile.core.def without much luck for now. I
-even wonder if we can linked modules with kern.
-If you can point me in the right direction for this. I checked some other
-commits around ext_cmd but none changes the makefiles.
-
-I also forgot to mention, your review was high quality for a newcomer. You
-point to the sample commits and that's very useful to see the expectations.
-Thanks for that.
-
-
+On Thu, Sep 02, 2021 at 12:48:24AM +1000, Daniel Axtens wrote:
+> Patrick Steinhardt <ps@pks.im> writes:
 >
-> > [...]
-> > > Here you should add Signed-off-by of original author.
+> > Currently, all platforms will set up their heap on initialization of the
+> > platform code. While this works mostly fine, it poses some limitations
+> > on memory management on us. Most notably, allocating big chunks of
+> > memory in the gigabyte range would require us to pre-request this many
+> > bytes from the firmware and add it to the heap from the beginning on
+> > some platforms like EFI. As this isn't needed for most configurations,
+> > it is inefficient and may even negatively impact some usecases when,
+> > e.g., chainloading. Nonetheless, allocating big chunks of memory is
+> > required sometimes, where one example is the upcoming support for the
+> > Argon2 key derival function in LUKS2.
 > >
-> > Yeah, I was wondering that but the only email I have was from his
-> previous
-> > company.
+> > In order to avoid pre-allocating big chunks of memory, this commit
+> > implements a runtime mechanism to add more pages to the system. When a
+> > given allocation cannot be currently satisfied, we'll call a given
+> > callback set up by the platform's own memory management subsystem,
+> > asking it to add a memory area with at least `n` bytes. If this
+> > succeeds, we retry searching for a valid memory region, which should now
+> > succeed.
 > >
-> > I have no idea what email I should use so its useful.
 >
-> I thought you know where he works. So, maybe you will be able to find
-> his current email address too. If you find it please ask him which
-> address should be used in this patch. If you are not able to get his
-> current email address please use one from original patch.
+> I implemented this for ieee1275-powerpc. I set the initial memory claim
+> to 1MB to match EFI and to exercise the code.
 >
-> I just have his linked profile but locked as I'm not premium.
-I'll use the one I found.
+> Thoughts as I progressed:
+>
+>  - You probably need to think about how to satisfy requests with
+>    particular alignments: currently there is no way to specify that with
+>    the current interface, and I saw powerpc-ieee1275 return bunch of
+>    allocations at e.g 0x2a561e which is not particularly well aligned!
 
---0000000000001f6fd505cb0262e9
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+I think at "firmware memory allocation" level we could always allocate
+page aligned regions. Of course this may not satisfy allocations
+aligned at larger values than a page. Though I think we can solve this
+by allocating larger regions from firmware. Please look below for more
+details...
 
-<div dir=3D"ltr"><div>[...]</div><div>The ext_cmd change is cool except the=
- linker isn&#39;t happy as it cannot find the associated symbols.</div><div=
->I asked a question on the IRC channel on this point.</div><div>I&#39;m not=
- familiar with the dependencies definition in this project, where should I =
-work to get ext_cmd being linked with kern/efi ?</div><div>I tried inside g=
-rub-core/Makefile.core.def without much luck for now. I even wonder if we c=
-an linked modules with kern.</div><div>If you can point me in the right dir=
-ection for this. I checked some other commits around ext_cmd but none chang=
-es the makefiles.</div><div><br></div><div>I also forgot to mention, your r=
-eview was high quality for a newcomer. You point to the sample commits and =
-that&#39;s very useful to see the expectations.</div><div>Thanks for that.<=
-br></div>=C2=A0<div class=3D"gmail_quote"><blockquote class=3D"gmail_quote"=
- style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);p=
-adding-left:1ex">
-<br>
-&gt; [...]<br>
-&gt; &gt; Here you should add Signed-off-by of original author.<br>
-&gt;<br>
-&gt; Yeah, I was wondering that but the only email I have was from his prev=
-ious<br>
-&gt; company.<br>
-&gt;<br>
-&gt; I have no idea what email I should use so its useful.<br>
-<br>
-I thought you know where he works. So, maybe you will be able to find<br>
-his current email address too. If you find it please ask him which<br>
-address should be used in this patch. If you are not able to get his<br>
-current email address please use one from original patch.<br>
-<br></blockquote><div>I just have his linked profile but locked as I&#39;m =
-not premium.</div><div>I&#39;ll use the one I found.<br></div></div></div>
+>  - You haven't included in the calculations the extra space required for
+>    mm housekeeping. For example, I'm seeing an allocation for 32kB be
+>    requested via grub_mm_add_region_fn. I dutifully allocate 32kB, with
+>    no alignment requirements, and pass that pointer to
+>    grub_mm_init_region. grub_mm_init_region throws away bytes at the
+>    start to get to GRUB_MM_ALIGN, then uses some bytes for the
+>    grub_mm_header_t, then any actual allocation uses bytes for the
+>    malloc metadata. So the actual underlying allocation cannot be
+>    satisfied.
+>
+>    I think you get away with this on EFI because you use BYTES_TO_PAGES
+>    and get page-aligned memory, but I think you should probably round up
+>    to the next power of 2 for smaller allocations or to the next page or
+>    so for larger allocations.
 
---0000000000001f6fd505cb0262e9--
+I think we could allocate at least e.g. 128 MiB from firmware if there is
+not enough memory available in the GRUB mm. This way we would avoid frequent
+calls to firmware and could satisfy requests for larger alignments.
+
+>  - After fixing that in the ieee1275 code, all_functional_test
+>    hangs trying to run the cmdline_cat test. I think this is from a slow
+>    algorithm somewhere - the grub allocator isn't exactly optimised for
+>    a proliferation of regions.
+
+Could you try the solution proposed above? Maybe it will solve problem of
+frequent additions of memory to the GRUB mm.
+
+>  - I noticed that nearly all the allocations were under 1MB. This seems
+>    inefficient for a trip out to firmware. So I made the ieee1275 code
+>    allocate at least max(4MB, (size of allocation rounded up nearest
+>    1MB) + 4kB). This makes the tests run with only the usual failures,
+>    at least on pseries with debug on... still chasing some bugs beyond
+>    that.
+
+Yeah, this is similar to what I proposed above. Though I would want to see
+larger numbers tested as I said earlier.
+
+>  - The speed impact depends on the allocation size. I'll post something
+>    on that tomorrow, hopefully, but larger minimum allocations work
+>    noticably better.
+>
+>  - We only have 4GB max to play with because (at least) powerpc-ieee1275
+>    is technically defined to be 32 bit. So I'm a bit nervous about
+>    further large allocations unless we have a way to release them back
+>    to _firmware_, not just to grub.
+
+Ugh... This can be difficult. I am not sure the GRUB mm is smart enough
+to release memory regions if they are not used anymore by it.
+
+> I would think a better overall approach would be to allocate the 1/4 of
+> ram when grub starts, and create a whole new interface for large slabs
+
+I am not very happy with allocating 1/4 of memory at start of the day.
+I think allocating larger chunks of memory from firmware should be
+enough to make things working as expected.
+
+> of memory that are directly allocated from, and directly returned to,
+> the firmware.
+
+Daniel
 
