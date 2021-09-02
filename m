@@ -1,38 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mLm8f-0002BB-CI
-	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 08:48:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37190)
+	id 1mLm9s-00057M-RA
+	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 08:49:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37706)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mLm8d-00022M-8h
- for grub-devel@gnu.org; Thu, 02 Sep 2021 08:48:15 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:37228)
+ id 1mLm9i-00054T-Pk
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 08:49:24 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:37234)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mLm8b-0006su-J9
- for grub-devel@gnu.org; Thu, 02 Sep 2021 08:48:15 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50416 "EHLO
+ id 1mLm9g-00071B-MR
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 08:49:21 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50418 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2104723AbhIBMsI (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 2 Sep 2021 14:48:08 +0200
+ id S2114187AbhIBMtP (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 2 Sep 2021 14:49:15 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 2 Sep 2021 14:48:06 +0200
+Date: Thu, 2 Sep 2021 14:49:12 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Erwan Velu <erwanaliasr1@gmail.com>
-Cc: Erwan Velu <e.velu@criteo.com>, grub-devel@gnu.org,
- alexander.burmashev@oracle.com, phcoder@gmail.com
-Subject: Re: [PATCH] kern/efi: Adding efi-watchdog command
-Message-ID: <20210902124806.wrr35pjsusmxw6bn@tomti.i.net-space.pl>
-References: <20210830140807.1328406-1-e.velu@criteo.com>
- <20210901162437.m3olfo74edbwxi5g@tomti.i.net-space.pl>
- <2199b508-68e8-f935-0f07-8d9dc14c869c@criteo.com>
- <20210902114222.otqopynjwbnixtwp@tomti.i.net-space.pl>
- <CAL2JzuwcNvtr6mn9ZAbdESDNoW_zN8B9PMAPq_CRMK-tDRqbfw@mail.gmail.com>
+Cc: Carlos Maiolino <cmaiolino@redhat.com>, grub-devel@gnu.org,
+ Erwan Velu <e.velu@criteo.com>, javierm@redhat.com
+Subject: Re: [PATCH] fs/xfs: Avoid unreadble filesystem if V4 superblock
+Message-ID: <20210902124912.ry56gkykav5yd5tf@tomti.i.net-space.pl>
+References: <20210825133152.1165682-1-e.velu@criteo.com>
+ <CAL2JzuxvRL+P3V9XyPk8zgetF9Soy0E7XeMM2x8RPiLpihLtVQ@mail.gmail.com>
+ <20210826132616.dhhiwdowapcolrdr@omega.lan>
+ <CAL2JzuzjSN06CmJd_HhF7R5t-CTXo-2XJ0DYEprm=0HiB2hMkA@mail.gmail.com>
+ <20210830114850.kemzuknbe4nwzkip@omega.lan>
+ <20210901124057.qqmqkjh7k3dkgnsv@tomti.i.net-space.pl>
+ <20210902085649.zucibvxhnez2meys@omega.lan>
+ <20210902113358.hk4d52v3dowkgwt3@tomti.i.net-space.pl>
+ <CAL2Jzux24bc_sxWyQCmXbf7azEvMXXkq51Kghuim5bUs9Kvmqw@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAL2JzuwcNvtr6mn9ZAbdESDNoW_zN8B9PMAPq_CRMK-tDRqbfw@mail.gmail.com>
+In-Reply-To: <CAL2Jzux24bc_sxWyQCmXbf7azEvMXXkq51Kghuim5bUs9Kvmqw@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -53,28 +57,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Sep 2021 12:48:15 -0000
+X-List-Received-Date: Thu, 02 Sep 2021 12:49:26 -0000
 
-On Thu, Sep 02, 2021 at 02:32:48PM +0200, Erwan Velu wrote:
-> [...]
-> The ext_cmd change is cool except the linker isn't happy as it cannot find the
-> associated symbols.
-> I asked a question on the IRC channel on this point.
-> I'm not familiar with the dependencies definition in this project, where should
-> I work to get ext_cmd being linked with kern/efi ?
-> I tried inside grub-core/Makefile.core.def without much luck for now. I even
-> wonder if we can linked modules with kern.
-> If you can point me in the right direction for this. I checked some other
-> commits around ext_cmd but none changes the makefiles.
+On Thu, Sep 02, 2021 at 01:39:43PM +0200, Erwan Velu wrote:
+>      Cool! Thanks a lot!
+>
+> I have a question about this. Considering the impact of this issue, does this
+> trigger a point-release of GRUB ?
 
-Ugh... Sorry, I forgot extcmd interface is not available in the GRUB kernel.
-So, please ignore this comment.
-
-> I also forgot to mention, your review was high quality for a newcomer. You
-> point to the sample commits and that's very useful to see the expectations.
-> Thanks for that.
-
-Nice to hear that. Thank you!
+Nope...
 
 Daniel
 
