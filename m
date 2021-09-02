@@ -1,37 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mLl75-0000Up-29
-	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 07:42:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51144)
+	id 1mLlab-0008LZ-HF
+	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 08:13:05 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56906)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mLl71-0000QM-PM
- for grub-devel@gnu.org; Thu, 02 Sep 2021 07:42:31 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:37123)
+ id 1mLlaa-0008Ji-3f
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 08:13:04 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:37167)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mLl70-0005p0-4i
- for grub-devel@gnu.org; Thu, 02 Sep 2021 07:42:31 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50362 "EHLO
+ id 1mLlaX-0001NO-RY
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 08:13:03 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50380 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2102098AbhIBLmZ (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 2 Sep 2021 13:42:25 +0200
+ id S2100232AbhIBMMz (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 2 Sep 2021 14:12:55 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 2 Sep 2021 13:42:22 +0200
+Date: Thu, 2 Sep 2021 14:12:52 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Erwan Velu <e.velu@criteo.com>
-Cc: Erwan Velu <erwanaliasr1@gmail.com>, grub-devel@gnu.org,
- alexander.burmashev@oracle.com, phcoder@gmail.com
-Subject: Re: [PATCH] kern/efi: Adding efi-watchdog command
-Message-ID: <20210902114222.otqopynjwbnixtwp@tomti.i.net-space.pl>
-References: <20210830140807.1328406-1-e.velu@criteo.com>
- <20210901162437.m3olfo74edbwxi5g@tomti.i.net-space.pl>
- <2199b508-68e8-f935-0f07-8d9dc14c869c@criteo.com>
+To: Michael Chang <mchang@suse.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] i386-pc: build btrfs zstd support into separate module
+Message-ID: <20210902121252.fa3heoxb6afza7tq@tomti.i.net-space.pl>
+References: <20210831071228.8282-1-mchang@suse.com>
+ <20210901163822.5vq766pc2wdjveef@tomti.i.net-space.pl>
+ <20210902054830.GA9354@mazu>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2199b508-68e8-f935-0f07-8d9dc14c869c@criteo.com>
+In-Reply-To: <20210902054830.GA9354@mazu>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,27 +50,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Sep 2021 11:42:32 -0000
+X-List-Received-Date: Thu, 02 Sep 2021 12:13:04 -0000
 
-On Thu, Sep 02, 2021 at 11:08:47AM +0200, Erwan Velu wrote:
-> Le 01/09/2021 à 18:24, Daniel Kiper a écrit :
+On Thu, Sep 02, 2021 at 01:48:30PM +0800, Michael Chang via Grub-devel wrote:
+> On Wed, Sep 01, 2021 at 06:38:22PM +0200, Daniel Kiper wrote:
+> > On Tue, Aug 31, 2021 at 03:12:28PM +0800, Michael Chang via Grub-devel wrote:
+> > > The zstd support in btrfs brings significant size increment to the
+> > > on-disk image that it can no longer fit into btrfs bootloader area and
+> > > short mbr gap.
+> > >
+> > > In order to support grub update on outstanding i386-pc setup with these
+> > > size constraints remain in place, here we build the zstd suppprt of
+> > > btrfs into a separate module, named btrfs_zstd, to alleviate the size
+> > > change. Please note this only makes it's way to i386-pc, other
+> > > architecture is not affected.
+> >
+> > I am OK with extracting zstd code from btrfs code. However, I want that be
+> > done for all architectures and platforms. No exceptions.
 >
-> First of all, thanks for your extensive review, I'll fix all this in a V2.
+> May I ask for more background about this decision ?
 
-Cool!
+Yes, I want the same code and behavior for all architectures and
+platforms if possible.
 
-> [...]
-> > Here you should add Signed-off-by of original author.
->
-> Yeah, I was wondering that but the only email I have was from his previous
-> company.
->
-> I have no idea what email I should use so its useful.
+> Given that btrfs compression is per file property and can be
+> recompressed on the fly, there is no way to detect it beforehand thus
+> the safest bet is to assume that it is always needed. In other words if
+> the platform has no known limitation on the size of image, the zstd code
+> should be indivisible to btrfs.mo.
 
-I thought you know where he works. So, maybe you will be able to find
-his current email address too. If you find it please ask him which
-address should be used in this patch. If you are not able to get his
-current email address please use one from original patch.
+Wait, you said this in the commit message too:
+
+  Therefore if the system has enough space of embedding area for grub then
+  zstd support for btrfs will be enabled automatically in the process of
+  running grub-install through inserting btrfs_zstd module to the on-disk
+  image, otherwise a warning will be logged on screen to indicate user
+  that zstd support for btrfs is disabled due to the size limit.
+
+So, I thought this may work in the same way in all cases. If this is not
+true you have to fix this. Otherwise I cannot take this patch.
+
+TBH, I should reject this patch immediately because this is "small MBR
+gap stuff". And as I said a few months ago, I want to stop to pay
+attention to "small MBR gap stuff" in upstream. Sorry for being blunt
+but it is full can of worms, i.e., each patch like that one adds more
+cruft which we have to take care because a few folks in the wild could
+not spend a few hours to repartition their systems. I think distros
+should start putting more effort in educating their users WRT to small
+MBR gap and problems related to it instead of pushing again and again
+upstream patches which make the GRUB code more complicated.
 
 Daniel
 
