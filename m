@@ -1,143 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mLnNj-0003eL-NL
-	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 10:07:55 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48552)
+	id 1mLpw0-0002ud-5e
+	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 12:51:29 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49896)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <e.velu@criteo.com>) id 1mLmrg-00038r-Nc
- for grub-devel@gnu.org; Thu, 02 Sep 2021 09:34:48 -0400
-Received: from mail-eopbgr70100.outbound.protection.outlook.com
- ([40.107.7.100]:9686 helo=EUR04-HE1-obe.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <e.velu@criteo.com>) id 1mLmrc-0005xA-73
- for grub-devel@gnu.org; Thu, 02 Sep 2021 09:34:47 -0400
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=MOHiYRlOT7DB1K/0M/cp9dUW9VYj9DOxmc3nDqiMVYUJZ6XIdZWfl3kGTTkVgbHtF5c34HgUZBjgcsOHU7J/DtUnjthhEMh8m1o7qYMR8zkAtXCf1mQAkkmFP1MJJyXi4FYrfUNiujFj+Io4gfKsdfCxu4BWYZqb1HUHasB5QnpijjuraX0xAa/tZeS0R7JQT2DI0Pm8Hv/CMyTwUxO4WdAF0dEYDXdEi9BzYi1jvGgIwCxZhHSgItwOt9i2RCOYMnH3xqTWp+PIkFQJyA4WaqlaOTDwa4EaOrL9fjAMMY0OHEEtzWIpT3vB6tdW7ocew9f3eJI0cGuEnk9UpnE9WQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version; 
- bh=9Ceyc8Ys3uH2fAMCf+NjTJVGNPCKdQcJKSzDy1DmLwA=;
- b=NhzCFSVsLpuKePq2xmRpsD9/c6QMMdVrpPQu6gofmMcDbA0T7e4OBR+23QQHAkqPncHCsr+DOoiJieLbphJT0Z9cwGpw1igNE9dpYUzF2LJyvz3nufhmSqcdxk3WfiQQCCkBZx0EnVRzP7WoXHkKy1xwCE9DMXzgpxVXThCwUn8rCGAyFbaDSGskO37+cTKdnl/f43kK1gYYzQ/6u+rg1BDIjz/kejkv+NzxJ/TyGnK9H5DynvT/LXwDzUtVYB61+a1M0k2+9B/V6Eakg1ASf6H5nHecD2snSEZIJgBGAzvR+H4/zOLITgx7ZIO59NFRgLS8UI0v7BDCc/ZzGmSbfQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=criteo.com; dmarc=pass action=none header.from=criteo.com;
- dkim=pass header.d=criteo.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=criteo.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9Ceyc8Ys3uH2fAMCf+NjTJVGNPCKdQcJKSzDy1DmLwA=;
- b=S4zVAoUp4tar3VDzjXy3FSi1C0VZgXx4t6qFmWLg799Rr557fajf2RJEhhG2zMteHOyNfOF5Gm/JMvC8e+jXlem0eTHjIXS7He9DtIU39PzSxDEfYaMyQsl+FyNey4yedEkXv0h6TRp6pDahsQ4luxnEjw78/dYfA9CGKRDzZj0=
-Authentication-Results: redhat.com; dkim=none (message not signed)
- header.d=none;redhat.com; dmarc=none action=none header.from=criteo.com;
-Received: from DB9PR04MB8345.eurprd04.prod.outlook.com (2603:10a6:10:246::14)
- by DB6PR0401MB2518.eurprd04.prod.outlook.com (2603:10a6:4:36::17)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4478.20; Thu, 2 Sep
- 2021 13:34:39 +0000
-Received: from DB9PR04MB8345.eurprd04.prod.outlook.com
- ([fe80::b1cf:8619:db4a:e15b]) by DB9PR04MB8345.eurprd04.prod.outlook.com
- ([fe80::b1cf:8619:db4a:e15b%2]) with mapi id 15.20.4478.021; Thu, 2 Sep 2021
- 13:34:39 +0000
-Subject: Re: [PATCH] fs/xfs: Avoid unreadble filesystem if V4 superblock
-To: Daniel Kiper <dkiper@net-space.pl>, Erwan Velu <erwanaliasr1@gmail.com>
-Cc: Carlos Maiolino <cmaiolino@redhat.com>, grub-devel@gnu.org,
- javierm@redhat.com
-References: <CAL2JzuxvRL+P3V9XyPk8zgetF9Soy0E7XeMM2x8RPiLpihLtVQ@mail.gmail.com>
- <20210826132616.dhhiwdowapcolrdr@omega.lan>
- <CAL2JzuzjSN06CmJd_HhF7R5t-CTXo-2XJ0DYEprm=0HiB2hMkA@mail.gmail.com>
- <20210830114850.kemzuknbe4nwzkip@omega.lan>
- <20210901124057.qqmqkjh7k3dkgnsv@tomti.i.net-space.pl>
- <20210902085649.zucibvxhnez2meys@omega.lan>
- <20210902113358.hk4d52v3dowkgwt3@tomti.i.net-space.pl>
- <CAL2Jzux24bc_sxWyQCmXbf7azEvMXXkq51Kghuim5bUs9Kvmqw@mail.gmail.com>
- <20210902124912.ry56gkykav5yd5tf@tomti.i.net-space.pl>
- <CAL2Jzuza18dena0cpwFhAz+OnA-ruwXKOiZZJOMDTV-s52cPAg@mail.gmail.com>
- <20210902133157.wkfxggpnz34p2bx2@tomti.i.net-space.pl>
-From: Erwan Velu <e.velu@criteo.com>
-Message-ID: <72b2f9c4-ee17-12b0-66f3-2107f9ac7480@criteo.com>
-Date: Thu, 2 Sep 2021 15:34:37 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.11.0
-In-Reply-To: <20210902133157.wkfxggpnz34p2bx2@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Content-Language: en-US
-X-ClientProxiedBy: MR2P264CA0031.FRAP264.PROD.OUTLOOK.COM (2603:10a6:500::19)
- To DB9PR04MB8345.eurprd04.prod.outlook.com
- (2603:10a6:10:246::14)
+ (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
+ id 1mLpvw-0002rR-TN
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 12:51:25 -0400
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335]:42857)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
+ id 1mLpvu-0000un-Fw
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 12:51:24 -0400
+Received: by mail-wm1-x335.google.com with SMTP id
+ k20-20020a05600c0b5400b002e87ad6956eso1821582wmr.1
+ for <grub-devel@gnu.org>; Thu, 02 Sep 2021 09:51:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=YUneAXfcBo81zhxlQBzM2DqYBIMQU11RCCBc43P232M=;
+ b=I+y6V21+zLPUTnRCE8EFC1RSbDZNos0KGP17Ygil2X1WXfuRxwpG9JhWGW8r9Li0V9
+ gxZ/aQTTDF00qUpxtFInr7a5AUK7gY0PcIg4Oicx5m9dCufThlEmyLioJbYanYrW+fsA
+ rTxVwm/921AnuQR/MqXRqt4m/NlA4PjGeCTYsDYoeowFCy5AogRFqslQi4DIUSKH9nI5
+ ldwVAgNFvusfkw8GHSwucWAXtgzpnUhyswGlsr45ei57wY0vH2GQjDLrT1mypQmd9sm1
+ ooDym+bsdDOPa+IhkdSa+taNZB+Ll92/03NbK5ytTFuJraMQ5s6AgfX6xVKzV2JTxszY
+ 1cXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=YUneAXfcBo81zhxlQBzM2DqYBIMQU11RCCBc43P232M=;
+ b=XJZaVJGQIoMxf+UmScYiyJqb54fIhAXw36qgiDNcxndtDA5jvasYmNjSPvQqcP6KJj
+ lf8WfF/x8sXyp1dnYMHsSk3Pp9eqGEW50+P5A0eTzdGu0GqVquJHBvX/4vxtsHWV1lyY
+ fDBKKY4XzDmdVZQDkuBB4k9H7oyZxzoR43JcWGRgSGnYp+/zcC8BHnXubKEL9LMx48tq
+ IzNDuGpWJwfElM+PCZqgSBXYnS8muORY6hba5jZhoqVJ5Ivyc9RZGnKAekgciu1BGegD
+ 9y4thZk0RXfbnLZ+xYWLcSDAcd/2CkGAUYrf5LVVLIz9tGiyBZDwSXuK6cR045KU0VL7
+ j65A==
+X-Gm-Message-State: AOAM532StEH3zz4sg+wh/6RWvFCSqChS06CdDjrizX+u2uPxPFBtkjZY
+ 0T70gG6LYwYKFmVtk4t1jkkwFdBl59OeCw==
+X-Google-Smtp-Source: ABdhPJxEcUgClroQSjK6NKT2wTSWpv89kVZ6Yd3kAxh042+an0uaW4+lK8Z5tf0IkCVRzSNiJqDQyA==
+X-Received: by 2002:a05:600c:4ece:: with SMTP id
+ g14mr4175132wmq.6.1630601480800; 
+ Thu, 02 Sep 2021 09:51:20 -0700 (PDT)
+Received: from R90YT7WC.crto.in
+ (2a01cb000de88800931d396877b644c6.ipv6.abo.wanadoo.fr.
+ [2a01:cb00:de8:8800:931d:3968:77b6:44c6])
+ by smtp.gmail.com with ESMTPSA id r20sm2425484wrr.47.2021.09.02.09.51.19
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 02 Sep 2021 09:51:20 -0700 (PDT)
+From: Erwan Velu <erwanaliasr1@gmail.com>
+X-Google-Original-From: Erwan Velu <e.velu@criteo.com>
+To: grub-devel@gnu.org
+Cc: dkiper@net-space.pl, daniel.kiper@oracle.com,
+ alexander.burmashev@oracle.com, phcoder@gmail.com,
+ Erwan Velu <e.velu@criteo.com>, Arthur Mesh <amesh@juniper.net>
+Subject: [PATCH v2] kern/efi: Adding efi-watchdog command
+Date: Thu,  2 Sep 2021 18:50:35 +0200
+Message-Id: <20210902165035.1986540-1-e.velu@criteo.com>
+X-Mailer: git-send-email 2.25.1
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from [IPv6:2a01:cb00:de8:8800:931d:3968:77b6:44c6]
- (2a01:cb00:de8:8800:931d:3968:77b6:44c6) by
- MR2P264CA0031.FRAP264.PROD.OUTLOOK.COM (2603:10a6:500::19) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.4478.17 via Frontend Transport; Thu, 2 Sep 2021 13:34:38 +0000
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 2feee4bf-213f-429c-84d0-08d96e166984
-X-MS-TrafficTypeDiagnostic: DB6PR0401MB2518:
-X-Microsoft-Antispam-PRVS: <DB6PR0401MB2518650FF793AA44216AE88BF2CE9@DB6PR0401MB2518.eurprd04.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: nDn1IfcZpBAwbFHDgMP4PBWkuSWtLP8BUNsqSlarL4KzWNXBvLl2F2XiRqY4XkusZC5UoKJz5OlMEJGsqCYipRTz6uV9UGOowFE7yjaA5kvFdx4JJSRYy+N19BHGzI0/8Hlz2UE9wSIi3nXFdWz6Rj3ODKAaeIsPob/8Hfxy7L/K8kc+pJT1fgnROXQHHDTdimOOHUR/STxOZXEMLDL01mLZD3s28NC384chPB2ydgRqGeNhuV+9ZY7Ws4HvNDh+YEg7GPGCgND6fANiFtubEcnIJoy4+0D+N4OOXy7jtaCJHOEHIgWysADbm+ULTeFcOc0yibBcuLBLMlO+3QAnVu6gwSpP+tAzWhrISL72xSx7pyH1fbOwwyKmUPq8fzQjxCh689hbC+beaiI2qj7QrPMMNszFNr4Yd//dfhHai3V5fjaHk7iKvE7l7lCrk++NCc3CexZ5O/iqeGz7SWC3JhLX48ACfy/QgP+1ios9TQnIjckPL3iXJxbnzSNA9gfTPseZzZqYtqIno4oG674eHybWya1cvQsQCNvh0xZAO71BfKK4LARXd/OqMusouqRoWT7M45lEjp3kZnQB5NnB4YLyTAHuUBnS16KvEQrj4xg2By4zEDh1oEpYdt1i6KoMHiFKjjPhP12iODXaJzdekKhwPF8HTDhGz5CLKEABn66kNxmjrhfX8cvTrqlOR8OaZEnjoVaqI/0ff9ozzg2Gtr2XHRjxdZQrxAYnjZdvkAU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DB9PR04MB8345.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(4636009)(396003)(136003)(346002)(366004)(39860400002)(376002)(5660300002)(2906002)(38100700002)(2616005)(8676002)(6486002)(4326008)(52116002)(31686004)(478600001)(66556008)(186003)(66476007)(83380400001)(86362001)(36756003)(110136005)(66946007)(8936002)(31696002)(316002)(4744005)(43740500002)(45980500001);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TzBVTVF4QjdhR3BNVVVPVktQRjJrZjFpV2VWRXhaTmlBRysrOUtYSEVSWS9p?=
- =?utf-8?B?VGFFajd6OUthTGljbUJWZFpieUxCNFBtN3JkYlVPNHZrMkcrOXh5M2trKzR3?=
- =?utf-8?B?LzdCTFUrcGFrNVlxMnBPS2FFUjFOY0ROcTVmZUtXNy9SdTBoeG9pUnJ3aHg1?=
- =?utf-8?B?VUV5Mjg3dlZ1NU1zbWR1RG51R0pZRFU2RU1WUndQVHhSY01Bd25lR3hibHN4?=
- =?utf-8?B?aXI3M1c3cjBYVTJiL1Y0TlNheWFQRVZ4eWtrSE5kaUc3VzVpVnIwS3NMV3Q1?=
- =?utf-8?B?RG42SlhjblRVMEQ2REVwNGh2V203d0M3NjdVNUxsSDkzaXNSbnNxOVpWUVFX?=
- =?utf-8?B?MmxvZHFxSnhOL01IWUlNMXNmQUFzMEpaQVlCMHc4OEF2bi9QOEhjZWVmU1pC?=
- =?utf-8?B?Z2dSYnVSdVBlbno0OHJtUWcvYUg5alhrUFdzcEhVclo5QnBQTDN6T094UlJt?=
- =?utf-8?B?R0N2OFA1d2VOUnJCb0pucnh3a0FKTGRyVmJFbm92Um1YRE82WkQveXEzZ2xn?=
- =?utf-8?B?eFlUR01NQ2h5WUNjblJoenphUnlub0R4dUg1M3UvZjB4UWZqZW16M0ZRSll0?=
- =?utf-8?B?eXp5K2ZTZFhpVlEvMVZFTU5STTZwOENOdFhrQjdhVUZhQkV1a3BJa0JUMUt1?=
- =?utf-8?B?Z1pTYkdJWittTXIwWEZ5azJ0SWtBMVkrU3ppWTl1VEk5WVl6OWlCOUlIVy94?=
- =?utf-8?B?eVdzY29NWDlza3FJL0VtekZUSlBKUEhBQUxKWFd4ZVVsamNNRkVSMVI2RU41?=
- =?utf-8?B?SUM3VDN4bGw5WmEwVFNwWmFmck5nV200cnljaWNodDJiOTVDYnAvVU9SQll6?=
- =?utf-8?B?byt5SE9FWlNudkYxNFVaMlpDTlBmY3FzbDJHRy85dEsyYnlNejBjVkh5N2NK?=
- =?utf-8?B?ZlVxeFdrSkxsaCtKVy80aUpLL1dKOWphNGQ2U1hMcDJZVzBEdTh0VWo1US84?=
- =?utf-8?B?TnZJMlpGVm5pZDk3WlRSdWFSeFY2N3VmZ0xiZmNHS0prK0d2UVh1V3ZZNzB6?=
- =?utf-8?B?cm8ybFdkdUsvVElrOTkyNm1uamtnRFFhMm5oNDdsVGlEbU16b3gwWk1uaTM4?=
- =?utf-8?B?b2VBRDJNeXk3NVlPSXEvejBBR0x4bnJkdGgremEzSldiMVFDM2Q5UjdRKzR6?=
- =?utf-8?B?Z05USTJSRVprVkRZRDZjL3dhTThpZ0h3TUVVVXBIUWVPUENVZy9aYndNdXJJ?=
- =?utf-8?B?akVDcWhvbFN0MkRnenBzNGM4M2dlcGxOdEM3dCs4bXBxaG9OZjhUbVVvUElz?=
- =?utf-8?B?SlRORFFlZFhsRGFzZ3BFb00xeUFYSFdEWTFGN2ZtKytUL2xUaVpneGJKUGVk?=
- =?utf-8?B?ZjBKa2dOSU9jR2tJOS90SmQwTmpRY3FkTXpGU1BtVDdXVGsrMG84QlIyekZR?=
- =?utf-8?B?V0hqTGRUcHFSS09IVjB5bldVK2Mwb1NkM0RoeStNOTNtUXVVYWp2UlFJY0dh?=
- =?utf-8?B?NGdOVTRKYkhQVWNOemN3dFBGeTdtVG1FNUhqZ1B1NC9FbjhaR3UzMjY2eUVP?=
- =?utf-8?B?NjAzRTgvaGxONnlXVHJtYmxwamNHSHpkUEVaQ3VybFNob2FkZ0htTkVOVTEz?=
- =?utf-8?B?LzlqN1ZPVlNQWW1lUGZ5aExwN3ljdlY1Vzk3VHh1WWttSmJpV3RBU1RzZTF0?=
- =?utf-8?B?OG9YT0djUDgrZytEM0RGRS9JZy9ZYXRieVluRFd4YXVVSnIyN3BadlBBYnV2?=
- =?utf-8?B?MENyQ0tCSks3dTBZbHZGUzZBbXFIa3B4OWFMcnZOK0dkT2k3UTJaTU96aHlr?=
- =?utf-8?B?MGFadEc3SGNYbjBXRUpaZWJ5dTVxcEVaN2VBRS9hZHY0YUtFZGQ5alowbmIx?=
- =?utf-8?B?Y1MrSkVUajhxMWNFVmJ6UkNKV2Q5aURoRVh5NVZoYUpPdXU2MzZ0QmZYbDNU?=
- =?utf-8?Q?YNyhkpixCDB04?=
-X-OriginatorOrg: criteo.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2feee4bf-213f-429c-84d0-08d96e166984
-X-MS-Exchange-CrossTenant-AuthSource: DB9PR04MB8345.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Sep 2021 13:34:38.9508 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 2a35d8fd-574d-48e3-927c-8c398e225a01
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DVSw+XHfdhCjiMnV8SNDBK2mUtLQw+e8ZGYdMhd+VxVdXKyDl9kLTGCAGoZsVqykm/Hq4wn/B26+SjNVdHU/vQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB6PR0401MB2518
-Received-SPF: pass client-ip=40.107.7.100; envelope-from=e.velu@criteo.com;
- helo=EUR04-HE1-obe.outbound.protection.outlook.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::335;
+ envelope-from=erwanaliasr1@gmail.com; helo=mail-wm1-x335.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, NICE_REPLY_A=-2.225, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 02 Sep 2021 10:07:54 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -149,20 +81,423 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Sep 2021 13:34:48 -0000
+X-List-Received-Date: Thu, 02 Sep 2021 16:51:26 -0000
 
+This patch got written by Arthur Mesh from Juniper (now at Apple Sec team).
+It was extracted from https://lists.gnu.org/archive/html/grub-devel/2015-09/msg00065.html
 
-Le 02/09/2021 à 15:31, Daniel Kiper a écrit :
-> Making a release is a big hassle for the project right now. I hope it
-> will change in the future but it is what it is. I think distros will
-> take this patch immediately. If that helps I can announce here in
-> separate thread when patch lands in the git repository.
+Since this email, the this patch was :
+- rebased against the current tree
+- added a default timeout value
+- reworked to be controlled via mkimage
+- reworked to simplify the command line
 
-Yeah, if we can at least point this to distro maintainers that would be 
-a great workaround if releasing is too complex.
+This commit adds a new command efi-watchdog to manage efi watchdogs.
 
-Thanks,
+On server platforms, this allows GRUB to reset the host automatically
+if it wasn't able to succeed at booting in a given timeframe.
+This usually covers the following issues :
+- net boot is too slow and never ends
+- the GRUB is unable to find a proper configuration and fails
 
-Erwan
+Using --efi-watchdog-timeout option at mknetdir time allow users
+controlling the default value of the timer.
+This set the watchdog behavior at the early init of GRUB meaning that
+even if grub is not able to load its configuration file,
+the watchdog will be triggered automatically.
+
+Please note that watchdog only covers GRUB itself.
+As per the UEFI specification :
+	The watchdog timer is only used during boot services. On successful completion of
+	EFI_BOOT_SERVICES.ExitBootServices() the watchdog timer is disabled.
+
+This implies this watchdog doesn't cover the the OS loading.
+If you want to cover this phase of the boot,
+an additional hardware watchdog is required (usually set in the BIOS).
+
+On the command line, a single argument is enough to control the watchdog.
+This argument defines the timeout of the watchdog (in seconds).
+	- If 0 > argument < 0xFFFF, the watchdog is armed with the associate timeout.
+	- If argument is set to 0, the watchdog is disarmed.
+
+By default GRUB disable the watchdog and so this patch.
+Therefore, this commit have no impact on the default GRUB's behavior.
+
+This patch is used in production for month on a 50K server platform with success.
+
+Signed-off-by: Erwan Velu <e.velu@criteo.com>
+Signed-off-by: Arthur Mesh <amesh@juniper.net>
+---
+ docs/grub.texi              | 13 ++++++
+ grub-core/kern/efi/init.c   | 85 ++++++++++++++++++++++++++++++++++++-
+ include/grub/efi/efi.h      |  2 +
+ include/grub/kernel.h       |  3 +-
+ include/grub/util/install.h |  8 +++-
+ util/grub-install-common.c  | 12 +++++-
+ util/grub-mkimage.c         | 11 ++++-
+ util/mkimage.c              | 23 +++++++++-
+ 8 files changed, 147 insertions(+), 10 deletions(-)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index f8b4b3b21a7f..f012e9537306 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3991,6 +3991,7 @@ you forget a command, you can run the command @command{help}
+ * distrust::                    Remove a pubkey from trusted keys
+ * drivemap::                    Map a drive to another
+ * echo::                        Display a line of text
++* efi-watchdog::                Manipulate EFI watchdog
+ * eval::                        Evaluate agruments as GRUB commands
+ * export::                      Export an environment variable
+ * false::                       Do nothing, unsuccessfully
+@@ -4442,6 +4443,18 @@ When interpreting backslash escapes, backslash followed by any other
+ character will print that character.
+ @end deffn
+ 
++@node efi-watchdog
++@subsection efi-watchdog
++
++@deffn Command efi-watchdog @var{timeout}
++Control the EFI system's watchdog timer.
++Only available in EFI targeted GRUB.
++
++When the watchdog exceed @var{timeout}, the system is reset.
++
++If @var{timeout} is set to 0, the watchdog is disarmed.
++
++@end deffn
+ 
+ @node eval
+ @subsection eval
+diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+index 7facacf09c7b..532e8533426e 100644
+--- a/grub-core/kern/efi/init.c
++++ b/grub-core/kern/efi/init.c
+@@ -28,6 +28,8 @@
+ #include <grub/mm.h>
+ #include <grub/kernel.h>
+ #include <grub/stack_protector.h>
++#include <grub/extcmd.h>
++#include <grub/command.h>
+ 
+ #ifdef GRUB_STACK_PROTECTOR
+ 
+@@ -82,6 +84,82 @@ stack_protector_init (void)
+ 
+ grub_addr_t grub_modbase;
+ 
++static grub_command_t cmd_list;
++
++
++static grub_err_t grub_efi_set_watchdog_timer(unsigned long timeout)
++{
++  /* User defined code, set to BOOT (B007) for GRUB
++  UEFI SPEC 2.6 reports :
++    The numeric code to log on a watchdog timer timeout event.
++    The firmware reserves codes 0x0000 to 0xFFFF.
++    Loaders and operating systems may use other timeout codes.
++  */
++  grub_efi_uint64_t code = 0xB007;
++  grub_efi_status_t status = 0;
++
++  if (timeout >= 0xFFFF)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("efi-watchdog: timeout must be lower than 65535"));
++
++  if (timeout > 0)
++    grub_printf("grub %s: Arming EFI watchdog at %lu seconds\n", PACKAGE_VERSION, timeout);
++  else {
++    grub_printf("grub %s: Disarming EFI watchdog\n", PACKAGE_VERSION);
++    code = 0;
++  }
++
++  status = efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer, timeout, code, sizeof(L"GRUB"), L"GRUB");
++
++  if (status != GRUB_EFI_SUCCESS)
++    return grub_error (GRUB_ERR_BUG, N_("Unexpected UEFI SetWatchdogTimer() error"));
++  else
++    return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_efi_watchdog (grub_command_t cmd  __attribute__ ((unused)),
++                      int argc, char **args)
++{
++  unsigned long timeout = 0;
++
++
++  if (argc < 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("usage: efi-watchdog <timeout>"));
++
++  const char *ptr = args[0];
++  timeout = grub_strtoul (ptr, &ptr, 0);
++  if (grub_errno)
++    return grub_errno;
++
++  return grub_efi_set_watchdog_timer(timeout);
++}
++
++static void
++grub_efi_watchdog_timer_init(void)
++{
++  struct grub_module_header *header;
++  unsigned long efi_watchdog_timeout = 0;
++
++  FOR_MODULES (header)
++  if (header->type == OBJ_TYPE_EFI_WATCHDOG_TIMEOUT)
++    {
++      char *efi_wdt_orig_addr;
++      static char *efi_wdt_addr;
++      static grub_off_t efi_wdt_size = 0;
++
++      efi_wdt_orig_addr = (char *) header + sizeof (struct grub_module_header);
++      efi_wdt_size = header->size - sizeof (struct grub_module_header);
++      efi_wdt_addr = grub_malloc (efi_wdt_size);
++
++      grub_memmove (efi_wdt_addr, efi_wdt_orig_addr, efi_wdt_size);
++      efi_watchdog_timeout = (unsigned long) *efi_wdt_addr;
++      break;
++    }
++
++  grub_efi_set_watchdog_timer(efi_watchdog_timeout);
++}
++
++
+ void
+ grub_efi_init (void)
+ {
+@@ -105,10 +183,12 @@ grub_efi_init (void)
+       grub_shim_lock_verifier_setup ();
+     }
+ 
+-  efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
+-	      0, 0, 0, NULL);
++  grub_efi_watchdog_timer_init();
+ 
+   grub_efidisk_init ();
++
++  cmd_list = grub_register_command ("efi-watchdog", grub_cmd_efi_watchdog, 0,
++     N_("Enable/Disable system's watchdog timer."));
+ }
+ 
+ void (*grub_efi_net_config) (grub_efi_handle_t hnd, 
+@@ -146,4 +226,5 @@ grub_efi_fini (void)
+ {
+   grub_efidisk_fini ();
+   grub_console_fini ();
++  grub_unregister_command (cmd_list);
+ }
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 83d958f9945e..372f995b74f4 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -124,4 +124,6 @@ struct grub_net_card;
+ grub_efi_handle_t
+ grub_efinet_get_device_handle (struct grub_net_card *card);
+ 
++/* EFI Watchdog armed by grub, in minutes */
++#define EFI_WATCHDOG_MINUTES 0
+ #endif /* ! GRUB_EFI_EFI_HEADER */
+diff --git a/include/grub/kernel.h b/include/grub/kernel.h
+index abbca5ea3359..172599c58b23 100644
+--- a/include/grub/kernel.h
++++ b/include/grub/kernel.h
+@@ -30,7 +30,8 @@ enum
+   OBJ_TYPE_PREFIX,
+   OBJ_TYPE_PUBKEY,
+   OBJ_TYPE_DTB,
+-  OBJ_TYPE_DISABLE_SHIM_LOCK
++  OBJ_TYPE_DISABLE_SHIM_LOCK,
++  OBJ_TYPE_EFI_WATCHDOG_TIMEOUT,
+ };
+ 
+ /* The module header.  */
+diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+index 7df3191f47ef..1276742d09e6 100644
+--- a/include/grub/util/install.h
++++ b/include/grub/util/install.h
+@@ -67,6 +67,8 @@
+       N_("SBAT metadata"), 0 },						\
+   { "disable-shim-lock", GRUB_INSTALL_OPTIONS_DISABLE_SHIM_LOCK, 0, 0,	\
+       N_("disable shim_lock verifier"), 0 },				\
++  { "efi-watchdog-timeout", GRUB_INSTALL_OPTIONS_EFI_WATCHDOG_TIMEOUT, N_("EFI_WATCHDOG_TIMEOUT"), 0, \
++      N_("arm efi watchdog at EFI_WATCHDOG_TIMEOUT seconds"), 0 }, \
+   { "verbose", 'v', 0, 0,						\
+     N_("print verbose messages."), 1 }
+ 
+@@ -128,7 +130,8 @@ enum grub_install_options {
+   GRUB_INSTALL_OPTIONS_INSTALL_CORE_COMPRESS,
+   GRUB_INSTALL_OPTIONS_DTB,
+   GRUB_INSTALL_OPTIONS_SBAT,
+-  GRUB_INSTALL_OPTIONS_DISABLE_SHIM_LOCK
++  GRUB_INSTALL_OPTIONS_DISABLE_SHIM_LOCK,
++  GRUB_INSTALL_OPTIONS_EFI_WATCHDOG_TIMEOUT
+ };
+ 
+ extern char *grub_install_source_directory;
+@@ -190,7 +193,8 @@ grub_install_generate_image (const char *dir, const char *prefix,
+ 			     const struct grub_install_image_target_desc *image_target,
+ 			     int note,
+ 			     grub_compression_t comp, const char *dtb_file,
+-			     const char *sbat_path, const int disable_shim_lock);
++			     const char *sbat_path, const int disable_shim_lock,
++			     unsigned long efi_watchdog_timeout);
+ 
+ const struct grub_install_image_target_desc *
+ grub_install_get_image_target (const char *arg);
+diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+index 4e212e690c52..dab94799a6c3 100644
+--- a/util/grub-install-common.c
++++ b/util/grub-install-common.c
+@@ -460,11 +460,13 @@ static char **pubkeys;
+ static size_t npubkeys;
+ static char *sbat;
+ static int disable_shim_lock;
++static unsigned long efi_watchdog_timeout;
+ static grub_compression_t compression;
+ 
+ int
+ grub_install_parse (int key, char *arg)
+ {
++  const char *const_arg = arg;
+   switch (key)
+     {
+     case 'C':
+@@ -562,6 +564,11 @@ grub_install_parse (int key, char *arg)
+       grub_util_error (_("Unrecognized compression `%s'"), arg);
+     case GRUB_INSTALL_OPTIONS_GRUB_MKIMAGE:
+       return 1;
++    case GRUB_INSTALL_OPTIONS_EFI_WATCHDOG_TIMEOUT:
++      efi_watchdog_timeout = grub_strtoul (arg, &const_arg, 0);
++      if (grub_errno)
++        grub_util_error (_("timeout argument must be an integer : %s"), arg);
++      return 1;
+     default:
+       return 0;
+     }
+@@ -661,9 +668,10 @@ grub_install_make_image_wrap_file (const char *dir, const char *prefix,
+ 		  " --output '%s' "
+ 		  " --dtb '%s' "
+ 		  "--sbat '%s' "
++		  "--efi-watchdog-timeout '%lu' "
+ 		  "--format '%s' --compression '%s' %s %s %s\n",
+ 		  dir, prefix,
+-		  outname, dtb ? : "", sbat ? : "", mkimage_target,
++		  outname, dtb ? : "", sbat ? : "", efi_watchdog_timeout, mkimage_target,
+ 		  compnames[compression], note ? "--note" : "",
+ 		  disable_shim_lock ? "--disable-shim-lock" : "", s);
+   free (s);
+@@ -676,7 +684,7 @@ grub_install_make_image_wrap_file (const char *dir, const char *prefix,
+ 			       modules.entries, memdisk_path,
+ 			       pubkeys, npubkeys, config_path, tgt,
+ 			       note, compression, dtb, sbat,
+-			       disable_shim_lock);
++			       disable_shim_lock, efi_watchdog_timeout);
+   while (dc--)
+     grub_install_pop_module ();
+ }
+diff --git a/util/grub-mkimage.c b/util/grub-mkimage.c
+index c0d559937020..fce7941a58fe 100644
+--- a/util/grub-mkimage.c
++++ b/util/grub-mkimage.c
+@@ -83,6 +83,7 @@ static struct argp_option options[] = {
+   {"compression",  'C', "(xz|none|auto)", 0, N_("choose the compression to use for core image"), 0},
+   {"sbat", 's', N_("FILE"), 0, N_("SBAT metadata"), 0},
+   {"disable-shim-lock", GRUB_INSTALL_OPTIONS_DISABLE_SHIM_LOCK, 0, 0, N_("disable shim_lock verifier"), 0},
++  {"efi-watchdog-timeout", GRUB_INSTALL_OPTIONS_EFI_WATCHDOG_TIMEOUT, 0, 0, N_("efi watchdog timeout"), 0},
+   {"verbose",     'v', 0,      0, N_("print verbose messages."), 0},
+   { 0, 0, 0, 0, 0, 0 }
+ };
+@@ -128,6 +129,7 @@ struct arguments
+   char *sbat;
+   int note;
+   int disable_shim_lock;
++  unsigned long efi_watchdog_timeout;
+   const struct grub_install_image_target_desc *image_target;
+   grub_compression_t comp;
+ };
+@@ -138,6 +140,7 @@ argp_parser (int key, char *arg, struct argp_state *state)
+   /* Get the input argument from argp_parse, which we
+      know is a pointer to our arguments structure. */
+   struct arguments *arguments = state->input;
++  const char *const_arg = arg;
+ 
+   switch (key)
+     {
+@@ -239,6 +242,12 @@ argp_parser (int key, char *arg, struct argp_state *state)
+       arguments->disable_shim_lock = 1;
+       break;
+ 
++    case GRUB_INSTALL_OPTIONS_EFI_WATCHDOG_TIMEOUT:
++      arguments->efi_watchdog_timeout = grub_strtoul (arg, &const_arg, 0);
++      if (grub_errno)
++        grub_util_error (_("timeout argument must be an integer : %s"), arg);
++      break;
++
+     case 'v':
+       verbosity++;
+       break;
+@@ -325,7 +334,7 @@ main (int argc, char *argv[])
+ 			       arguments.npubkeys, arguments.config,
+ 			       arguments.image_target, arguments.note,
+ 			       arguments.comp, arguments.dtb,
+-			       arguments.sbat, arguments.disable_shim_lock);
++			       arguments.sbat, arguments.disable_shim_lock, arguments.efi_watchdog_timeout);
+ 
+   if (grub_util_file_sync (fp) < 0)
+     grub_util_error (_("cannot sync `%s': %s"), arguments.output ? : "stdout",
+diff --git a/util/mkimage.c b/util/mkimage.c
+index a26cf76f72f2..91b03801e628 100644
+--- a/util/mkimage.c
++++ b/util/mkimage.c
+@@ -870,12 +870,12 @@ grub_install_generate_image (const char *dir, const char *prefix,
+ 			     size_t npubkeys, char *config_path,
+ 			     const struct grub_install_image_target_desc *image_target,
+ 			     int note, grub_compression_t comp, const char *dtb_path,
+-			     const char *sbat_path, int disable_shim_lock)
++			     const char *sbat_path, int disable_shim_lock, unsigned long efi_watchdog_timeout)
+ {
+   char *kernel_img, *core_img;
+   size_t total_module_size, core_size;
+   size_t memdisk_size = 0, config_size = 0;
+-  size_t prefix_size = 0, dtb_size = 0, sbat_size = 0;
++  size_t prefix_size = 0, dtb_size = 0, sbat_size = 0, efi_watchdog_timeout_size = 0;
+   char *kernel_path;
+   size_t offset;
+   struct grub_util_path_list *path_list, *p;
+@@ -929,6 +929,12 @@ grub_install_generate_image (const char *dir, const char *prefix,
+   if (sbat_path != NULL && image_target->id != IMAGE_EFI)
+     grub_util_error (_(".sbat section can be embedded into EFI images only"));
+ 
++  if (efi_watchdog_timeout)
++    {
++      efi_watchdog_timeout_size = ALIGN_ADDR(sizeof (efi_watchdog_timeout));
++      total_module_size += efi_watchdog_timeout_size + sizeof (struct grub_module_header);
++    }
++
+   if (disable_shim_lock)
+     total_module_size += sizeof (struct grub_module_header);
+ 
+@@ -1078,6 +1084,19 @@ grub_install_generate_image (const char *dir, const char *prefix,
+       offset += sizeof (*header);
+     }
+ 
++  if (efi_watchdog_timeout)
++    {
++      struct grub_module_header *header;
++
++      header = (struct grub_module_header *) (kernel_img + offset);
++      header->type = grub_host_to_target32 (OBJ_TYPE_EFI_WATCHDOG_TIMEOUT);
++      header->size = grub_host_to_target32 (efi_watchdog_timeout_size + sizeof (*header));
++      offset += sizeof (*header);
++
++      grub_memcpy(kernel_img + offset, &efi_watchdog_timeout, sizeof(efi_watchdog_timeout));
++      offset += efi_watchdog_timeout_size;
++    }
++
+   if (config_path)
+     {
+       struct grub_module_header *header;
+-- 
+2.25.1
 
 
