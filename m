@@ -1,72 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mLmPL-0004uf-UJ
-	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 09:05:31 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41430)
+	id 1mLmSo-0004oa-6M
+	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2021 09:09:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42022)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mLmPG-0004ok-Um
- for grub-devel@gnu.org; Thu, 02 Sep 2021 09:05:26 -0400
-Received: from mail-vk1-xa34.google.com ([2607:f8b0:4864:20::a34]:40692)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mLmPF-0000uE-6W
- for grub-devel@gnu.org; Thu, 02 Sep 2021 09:05:26 -0400
-Received: by mail-vk1-xa34.google.com with SMTP id 3so591673vkg.7
- for <grub-devel@gnu.org>; Thu, 02 Sep 2021 06:05:24 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=2yAIf/yVPtiqAAp+znwK1iqN9Rb5SjIX1Pl94xiQq5U=;
- b=iHlYBjLkZIuJ7NoaUKX5HCkj+2rTXzup3GWX5mOslOj8nXcYX0culuKnV0l/eOaVUw
- SeLRiVWEilQpkyC6khQRFogB8ZJAu8mrK+PqDu5OQqNj6ZeFzfxYViCcOJr5ep3oP0xK
- bfZk5PBOO32k/4ssox5ZhX0Thc6TevpvKauBeWeW47Z4mMVJXcqWBeNozJMJkxBw1vDH
- 5JfR3cYoibjNgFmy0GqgrATTXMFS2D3zEjrIh2ZZjjrsoxtg0l56MeEde0Y8YzpG24Bg
- 5kPKkrDzq3SkoTLb3fL2rgd7yMYa+RVdY85qgSolC2YMRIeIt4vkOtKK6HfbiImDJ0cq
- n4rA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=2yAIf/yVPtiqAAp+znwK1iqN9Rb5SjIX1Pl94xiQq5U=;
- b=HyNizCn+1w5ij9LmtjRPuNJhhRQdxyqmnUVP8jExgJpJtb1hexFmuO1EXix/nqJdCW
- KrlsMvdYHbugQtfOYPBwXbyIuf+xX+ZdFeU9Bvjpt3K7j6pKIq1YK4KzB8Fg/RhJ/NAM
- pjPcSIXBsWvN+L/vfdbF3l5Kpdkd8jkCdUUIIMtD2k0bJyNWjZw3CFDpjslFrnsTx8gA
- gohXhcyBRgJKSzLkTl7QOoNJ5NB7+pgHVMyYmFsM7C/y09rgCLVMLvnzIbCUslaPh39K
- 1EC7pYG/Fcm5SItIqfZYYeZnvgXVMdrrQx1eDYOhWa+5dRnNU750PM2oZoJbNU/CvE6X
- Pf1Q==
-X-Gm-Message-State: AOAM531eTu9qLKQIiziq4T5+lgr4OGowht/sQstWx6PpiI1MfA2JFFE2
- Ny4T1WXsVtiP89/ZTUHXtSOs9XKDss5q0vn0z0A=
-X-Google-Smtp-Source: ABdhPJxGGAlURyWilrq8/hZNrxz96elVUyJeD+aP+uUxsWT95e6LY8yMku/dB+Pd6Mye71OccpzTyUMvY5WVjOQL3XI=
-X-Received: by 2002:a1f:aa88:: with SMTP id t130mr1668038vke.18.1630587924131; 
- Thu, 02 Sep 2021 06:05:24 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mLmSm-0004hQ-3w
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 09:09:04 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:37260)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mLmSk-0001O5-Cd
+ for grub-devel@gnu.org; Thu, 02 Sep 2021 09:09:03 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50434 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2105241AbhIBNFt (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 2 Sep 2021 15:05:49 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 2 Sep 2021 15:05:47 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Cc: Tomasz Kramkowski <tk@the-tk.com>,
+ =?iso-8859-1?Q?Na=EFm?= Favier <n+grub@monade.li>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] fat: Allow out-of-range FAT modification timestamps
+Message-ID: <20210902130547.ck6c2igdtjxmkzkm@tomti.i.net-space.pl>
+References: <20210816145928.10518-1-tk@the-tk.com>
+ <1a0f8d22-49e6-be03-6315-5ebcfff277b8@gmx.de>
 MIME-Version: 1.0
-References: <20210825133152.1165682-1-e.velu@criteo.com>
- <CAL2JzuxvRL+P3V9XyPk8zgetF9Soy0E7XeMM2x8RPiLpihLtVQ@mail.gmail.com>
- <20210826132616.dhhiwdowapcolrdr@omega.lan>
- <CAL2JzuzjSN06CmJd_HhF7R5t-CTXo-2XJ0DYEprm=0HiB2hMkA@mail.gmail.com>
- <20210830114850.kemzuknbe4nwzkip@omega.lan>
- <20210901124057.qqmqkjh7k3dkgnsv@tomti.i.net-space.pl>
- <20210902085649.zucibvxhnez2meys@omega.lan>
- <20210902113358.hk4d52v3dowkgwt3@tomti.i.net-space.pl>
- <CAL2Jzux24bc_sxWyQCmXbf7azEvMXXkq51Kghuim5bUs9Kvmqw@mail.gmail.com>
- <20210902124912.ry56gkykav5yd5tf@tomti.i.net-space.pl>
-In-Reply-To: <20210902124912.ry56gkykav5yd5tf@tomti.i.net-space.pl>
-From: Erwan Velu <erwanaliasr1@gmail.com>
-Date: Thu, 2 Sep 2021 15:05:13 +0200
-Message-ID: <CAL2Jzuza18dena0cpwFhAz+OnA-ruwXKOiZZJOMDTV-s52cPAg@mail.gmail.com>
-Subject: Re: [PATCH] fs/xfs: Avoid unreadble filesystem if V4 superblock
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Carlos Maiolino <cmaiolino@redhat.com>, grub-devel@gnu.org, 
- Erwan Velu <e.velu@criteo.com>, javierm@redhat.com
-Content-Type: multipart/alternative; boundary="000000000000fe33a405cb02d575"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a34;
- envelope-from=erwanaliasr1@gmail.com; helo=mail-vk1-xa34.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1a0f8d22-49e6-be03-6315-5ebcfff277b8@gmx.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -80,47 +52,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Sep 2021 13:05:27 -0000
+X-List-Received-Date: Thu, 02 Sep 2021 13:09:04 -0000
 
---000000000000fe33a405cb02d575
-Content-Type: text/plain; charset="UTF-8"
-
-[...]
-
-> Nope...
+On Wed, Aug 25, 2021 at 08:51:09AM +0200, Heinrich Schuchardt wrote:
+> On 8/16/21 4:59 PM, Tomasz Kramkowski via Grub-devel wrote:
+> > 20def1a3c introduced support for file modification times to allow
+> > comparison of file ages on EFI systems. This patch used
+> > grub_datetime2unixtime which uses a 32 bit unix timestamp and as a
+> > result did not allow the full range of times that FAT timestamps do.
+> >
+> > In some situations a file with a timestamp of 1970-01-01 gets
+> > transferred to a FAT partition, the timestamp ends up as 2098-01-01
+> > because of FAT's use of the 1980-01-01 DOS epoch and lack of negative
+> > timestamps.
+> >
+> > Since 2098 is after 2038, this date cannot fit in a 32 bit timestamp.
+> >
+> > Ideally grub should use 64 bit timestamps but I have not investigated
+> > what kind of work would be required to support this.
 >
-> I'm pretty new at contributing to see project but I really wonder what's
-the rational being this.
-I mean, 2.06 is very recent, debuting its life cycle and its now known as
-totally broken on XFS V4 and we have here a very simple patch.
-How can we prevent users from installing this release ?
-Can't we get a point release or even maybe a 2.07 and a statement reporting
-that 2.06 is not suitable for XFS v4 based system.
-I'm very uncomfortable knowing the release is broken on some config
-(including mine) and new people will be caught in the same trap.
-Sorry to ask maybe a question that got asked zillion times, but that sounds
-important to me that we can project users that didn't reboot yet with this
-release.
+> Field mtime of struct grub_dirhook_info is already 64bit. See commit
+> 81f1962393f4 ("fs: Use 64-bit type for filesystem timestamp"). Function
+> grub_datetime2unixtime needs to be fixed: The 2037 check should be
+> removed and the code has to be adjusted to correctly treat year 2100.
+>
+> grub_unixtime2datetime already handles 64bit timestamps but ignores that
+> year 2100 is not a leap year:
+>
+> grub_unixtime2datetime(4107585600) = 2100-02-29 12:00:00
+>
+> >
+> > This fixes bug #60565.
+> >
+> > Reported-by: Naïm Favier <n+grub@monade.li>
+> > Tested-by: Naïm Favier <n+grub@monade.li>
+> > Signed-off-by: Tomasz Kramkowski <tk@the-tk.com>
+> > ---
+> >   grub-core/fs/fat.c | 7 ++++---
+> >   1 file changed, 4 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
+> > index dd82e4ee3..34589d7db 100644
+> > --- a/grub-core/fs/fat.c
+> > +++ b/grub-core/fs/fat.c
+> > @@ -1020,16 +1020,17 @@ grub_fat_dir (grub_device_t device, const char *path, grub_fs_dir_hook_t hook,
+> >         info.mtimeset = grub_exfat_timestamp (grub_le_to_cpu32 (ctxt.entry.type_specific.file.m_time),
+> >   					    ctxt.entry.type_specific.file.m_time_tenth,
+> >   					    &info.mtime);
+> > +      if (info.mtimeset == 0)
+> > +	grub_dprintf("exfat", "invalid modification timestamp for %s\n", path);
+>
+> According to the commit message there is nothing invalid about the
+> modification timestamp. It is a GRUB deficiency that it cannot handle
+> the same date range as FAT and exFAT.
+>
+> So the message could be:
+> "GRUB cannot handle the modification timestamp for %s".
+>
+> >   #else
+> >         if (ctxt.dir.attr & GRUB_FAT_ATTR_VOLUME_ID)
+> >   	continue;
+> >         info.mtimeset = grub_fat_timestamp (grub_le_to_cpu16 (ctxt.dir.w_time),
+> >   					  grub_le_to_cpu16 (ctxt.dir.w_date),
+> >   					  &info.mtime);
+> > -#endif
+> >         if (info.mtimeset == 0)
+> > -	grub_error (GRUB_ERR_OUT_OF_RANGE,
+> > -		    "invalid modification timestamp for %s", path);
+> > +	grub_dprintf("fat", "invalid modification timestamp for %s\n", path);
+>
+> I suggest to use grub_error() for both messages.
 
---000000000000fe33a405cb02d575
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Tomasz, I agree with Heinrich. I am happy to take updated patch.
+Could you make it?
 
-<div dir=3D"ltr">[...]<br><div class=3D"gmail_quote"><blockquote class=3D"g=
-mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204=
-,204,204);padding-left:1ex">
-Nope...<br>
-<br></blockquote><div>I&#39;m pretty new at contributing to see project but=
- I really wonder what&#39;s the rational being this.</div><div>I mean, 2.06=
- is very recent, debuting its life cycle and its now known as totally broke=
-n on XFS V4 and we have here a very simple patch.</div><div>How can we prev=
-ent users from installing this release ?</div><div>Can&#39;t we get a point=
- release or even maybe a 2.07 and a statement reporting that 2.06 is not su=
-itable for XFS v4 based system.</div><div>I&#39;m very uncomfortable knowin=
-g the release is broken on some config (including mine) and new people will=
- be caught in the same trap.</div><div>Sorry to ask maybe a question that g=
-ot asked zillion times, but that sounds important to me that we can project=
- users that didn&#39;t reboot yet with this release.<br></div></div></div>
-
---000000000000fe33a405cb02d575--
+Daniel
 
