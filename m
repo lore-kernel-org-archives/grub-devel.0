@@ -1,54 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mN7Sj-0005Zg-9o
-	for mharc-grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45720)
+	id 1mN7Sj-0005Zk-Fu
+	for mharc-grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45730)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN7Se-0005Um-C9
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN7Se-0005VD-HN
  for grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:29 -0400
-Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530]:36567)
+Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d]:38441)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN7SY-0004ET-G3
- for grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:27 -0400
-Received: by mail-pg1-x530.google.com with SMTP id t1so5657793pgv.3
- for <grub-devel@gnu.org>; Sun, 05 Sep 2021 22:46:21 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN7Sb-0004Je-3J
+ for grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:28 -0400
+Received: by mail-pf1-x42d.google.com with SMTP id s29so4768860pfw.5
+ for <grub-devel@gnu.org>; Sun, 05 Sep 2021 22:46:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=gDQ1PtdBSUmAcQBrCdZKvgGaMjxLgRmOBFe7ZWWSuDQ=;
- b=SW90rTKpJMw38maA3NL1KI640waa9UBe/OaicI4A14NA/5SBK57CJ+HO3myC+R6zUL
- 0yZ/Lt9TdjRpqC9H8zO82xd5RdRdWny/R4FBj03v2IC15eEPBYwf12CmTeuLnho5VWZs
- PNJ486ELMeVi5mHyUzkbVem6FETEsXEOkFwqk=
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=CKELD7f8bHZEBaiO5dtxHo4ZImge5r5hHzpYzfj/lRU=;
+ b=paGLeggJls4k4mK2hH1BMrBHNBoNTV1ut5ixir4dZ2ACY+DW9rJr4Yo4j1L9QThPJ4
+ 3552KMjt0/aINeUA1a/8RMMMQXAYptULFeI+Dn1KtUd5Byd7QqdrDHTBw1Uj1pBxHdoe
+ 3ZHopnVvhKuadEGmuubnyeRjBMn8CqKw2CE9s=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=gDQ1PtdBSUmAcQBrCdZKvgGaMjxLgRmOBFe7ZWWSuDQ=;
- b=AjJQQlejOMnkRA3Ej6cNSba1V08V0IDkaIKu37BO2mdFMT9+uNBUNkwmH3jKPn869u
- 8YptyF9QJicG4cBOLNMs8/5HycJpv+uPpY/A5HumMyV2K44v/OL0ahwTUrQF+L8GixB4
- WIeofZBxZY3dhZfY5vNKAmAtZko6kIIs3HT2JX5AZhfjfkVWmI8pzKOVR1dyfYJHp30Z
- xNHk8OrIOB4tEkEdjvYgcx7CY2H/SRhzK1gkYmVs+dv2IHrgh94OzUbqEYnZz9MQHkX2
- vs7lZJE7RFVdwK5AGq9D36Yx71tT+qZmFOYz1K6yrwQpkwUzESG/zCtFrr+1SRBgVrJ3
- zvYA==
-X-Gm-Message-State: AOAM531sjGChs4K1CCpB8VV6MCbQZ+YrMQpZbyBHpckAah58PfoDrT/a
- 5Ea8dQl3/MB+qMo7VKg25XJR9dWXVnvj0A==
-X-Google-Smtp-Source: ABdhPJy2p3lA38n9Mh5PXzs/wEKWxwgvCgxzaYYc+okOaMTyQfPlgk7FcDNG4yHTjLEZKA4OM7Kx4w==
-X-Received: by 2002:a63:1e0e:: with SMTP id e14mr10797346pge.5.1630907179965; 
- Sun, 05 Sep 2021 22:46:19 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=CKELD7f8bHZEBaiO5dtxHo4ZImge5r5hHzpYzfj/lRU=;
+ b=QAsRT8LzsFvuSaAdQZ6sRCkZNT1b9RD6yOsW+amFoAtG0zOGCZQws0sFzEjvJTdT8H
+ uifd7njjkff27pc4IIsWArIt29QWcARYAu2D/tJP4GpUUZq0pyj8a1Hcv3zlevYyWg/j
+ mM7BLmIe2YfxozhU5+vZDvu+jy8EkmhnAtkyCQF1YXNRo+NMqaWaEA0EYylfnd0XLnWH
+ smKmJddbEGkF4Am3VmfLp6CAIPtyS6X6CVJf6RIUYKScY4lFmYVq4sR7PYTrZna47eVX
+ 8h/RQ0NIzLQIbbQzHOmyIe+HjvP4nxI/OS7YqcFSFxhoBJofydJXaJmYhsvNvJiwwaTS
+ oaMg==
+X-Gm-Message-State: AOAM532kGWCy/K/xF0cDUmtTPdf45FWBTYVM7cW7d/rqNza/mFsIpAaO
+ O939IBKX/Qd3ctV5ChLsiTTMEfTUuSoKvw==
+X-Google-Smtp-Source: ABdhPJyCJXMGpKcdIFbqZLuJenODgcTZHPj97NwdU2R2fM3ThUWJ6tz/c67tvy2f2gqL9ebM3PHKmQ==
+X-Received: by 2002:a63:4917:: with SMTP id w23mr10603053pga.344.1630907183474; 
+ Sun, 05 Sep 2021 22:46:23 -0700 (PDT)
 Received: from localhost ([2001:4479:e200:df00:dadc:1c0c:1283:1cdb])
- by smtp.gmail.com with ESMTPSA id g18sm8152508pge.33.2021.09.05.22.46.18
+ by smtp.gmail.com with ESMTPSA id t15sm7302546pgk.13.2021.09.05.22.46.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 05 Sep 2021 22:46:19 -0700 (PDT)
+ Sun, 05 Sep 2021 22:46:23 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 1/5] powerpc: drop Open Hack'Ware
-Date: Mon,  6 Sep 2021 15:46:11 +1000
-Message-Id: <20210906054615.217738-1-dja@axtens.net>
+Subject: [PATCH 2/5] powerpc: remove GRUB_IEEE1275_FLAG_FORCE_CLAIM
+Date: Mon,  6 Sep 2021 15:46:12 +1000
+Message-Id: <20210906054615.217738-2-dja@axtens.net>
 X-Mailer: git-send-email 2.30.2
+In-Reply-To: <20210906054615.217738-1-dja@axtens.net>
+References: <20210906054615.217738-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
- envelope-from=dja@axtens.net; helo=mail-pg1-x530.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
+ envelope-from=dja@axtens.net; helo=mail-pf1-x42d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -70,68 +72,108 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 06 Sep 2021 05:46:30 -0000
 
-Open Hack'Ware was an alternative firmware of powerpc under qemu.
-
-The last commit to any Open Hack'Ware repo I can find is from 2014.[1]
-
-Open Hack'Ware was used for the qemu "prep" machine type, which was
-deprecated in qemu in commit 54c86f5a4844 ("hw/ppc: deprecate the
-machine type 'prep', replaced by '40p'") in qemu v3.1, and had reportedly
-been broken for years before without anyone noticing. Support was removed
-in Feburary 2020 by commit b2ce76a0730e ("hw/ppc/prep: Remove the
-deprecated "prep" machine and the OpenHackware BIOS").
-
-Open Hack'Ware's limitations require some messy code in grub. This
-complexity is not worth carrying any more.
-
-Remove detection of Open Hack'Ware. We will clean up the feature flags
-in following commits.
-
-[1]: https://github.com/qemu/openhackware and
-     https://repo.or.cz/w/openhackware.git are qemu submodules. They have
-     only small changes on top of OHW v0.4.1, which was imported into
-     qemu SCM in 2010. I can't find anything resembling an official repo
-     any more.
+Open Hack'Ware was the only user. It added a lot of complexity.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/kern/ieee1275/cmain.c | 16 ----------------
- 1 file changed, 16 deletions(-)
+ grub-core/kern/ieee1275/init.c            |  6 +-----
+ grub-core/lib/ieee1275/relocator.c        |  4 ----
+ grub-core/loader/powerpc/ieee1275/linux.c | 14 --------------
+ include/grub/ieee1275/ieee1275.h          | 10 ----------
+ 4 files changed, 1 insertion(+), 33 deletions(-)
 
-diff --git a/grub-core/kern/ieee1275/cmain.c b/grub-core/kern/ieee1275/cmain.c
-index 20cbbd761ec3..4442b6a83193 100644
---- a/grub-core/kern/ieee1275/cmain.c
-+++ b/grub-core/kern/ieee1275/cmain.c
-@@ -49,7 +49,6 @@ grub_ieee1275_find_options (void)
-   grub_ieee1275_phandle_t root;
-   grub_ieee1275_phandle_t options;
-   grub_ieee1275_phandle_t openprom;
--  grub_ieee1275_phandle_t bootrom;
-   int rc;
-   grub_uint32_t realmode = 0;
-   char tmp[256];
-@@ -190,21 +189,6 @@ grub_ieee1275_find_options (void)
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index c5d091689f29..8d944dae083e 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -205,11 +205,7 @@ grub_claim_heap (void)
+ {
+   unsigned long total = 0;
  
-       grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_HAS_CURSORONOFF);
-     }
--
--  if (! grub_ieee1275_finddevice ("/rom/boot-rom", &bootrom)
--      || ! grub_ieee1275_finddevice ("/boot-rom", &bootrom))
--    {
--      rc = grub_ieee1275_get_property (bootrom, "model", tmp, sizeof (tmp), 0);
--      if (rc >= 0 && !grub_strncmp (tmp, "PPC Open Hack'Ware",
--				    sizeof ("PPC Open Hack'Ware") - 1))
--	{
--	  grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_BROKEN_OUTPUT);
--	  grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_CANNOT_SET_COLORS);
--	  grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_CANNOT_INTERPRET);
--	  grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_FORCE_CLAIM);
--	  grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_NO_ANSI);
--	}
--    }
+-  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_FORCE_CLAIM))
+-    heap_init (GRUB_IEEE1275_STATIC_HEAP_START, GRUB_IEEE1275_STATIC_HEAP_LEN,
+-	       1, &total);
+-  else
+-    grub_machine_mmap_iterate (heap_init, &total);
++  grub_machine_mmap_iterate (heap_init, &total);
  }
+ #endif
  
- void
+diff --git a/grub-core/lib/ieee1275/relocator.c b/grub-core/lib/ieee1275/relocator.c
+index c6dd8facb02a..d1bb45c75e69 100644
+--- a/grub-core/lib/ieee1275/relocator.c
++++ b/grub-core/lib/ieee1275/relocator.c
+@@ -38,8 +38,6 @@ grub_relocator_firmware_get_max_events (void)
+ {
+   int counter = 0;
+ 
+-  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_FORCE_CLAIM))
+-    return 0;
+   grub_machine_mmap_iterate (count, &counter);
+   return 2 * counter;
+ }
+@@ -92,8 +90,6 @@ grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
+     .counter = 0
+   };
+ 
+-  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_FORCE_CLAIM))
+-    return 0;
+   grub_machine_mmap_iterate (grub_relocator_firmware_fill_events_iter, &ctx);
+   return ctx.counter;
+ }
+diff --git a/grub-core/loader/powerpc/ieee1275/linux.c b/grub-core/loader/powerpc/ieee1275/linux.c
+index 818b2a86d1ac..6fdd86313083 100644
+--- a/grub-core/loader/powerpc/ieee1275/linux.c
++++ b/grub-core/loader/powerpc/ieee1275/linux.c
+@@ -111,20 +111,6 @@ grub_linux_claimmap_iterate (grub_addr_t target, grub_size_t size,
+     .found_addr = (grub_addr_t) -1
+   };
+ 
+-  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_FORCE_CLAIM))
+-    {
+-      grub_uint64_t addr = target;
+-      if (addr < GRUB_IEEE1275_STATIC_HEAP_START
+-	  + GRUB_IEEE1275_STATIC_HEAP_LEN)
+-	addr = GRUB_IEEE1275_STATIC_HEAP_START
+-	  + GRUB_IEEE1275_STATIC_HEAP_LEN;
+-      addr = ALIGN_UP (addr, align);
+-      if (grub_claimmap (addr, size) == GRUB_ERR_NONE)
+-	return addr;
+-      return (grub_addr_t) -1;
+-    }
+-	
+-
+   grub_machine_mmap_iterate (alloc_mem, &ctx);
+ 
+   return ctx.found_addr;
+diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
+index 73e2f4644751..17cfc898e3ee 100644
+--- a/include/grub/ieee1275/ieee1275.h
++++ b/include/grub/ieee1275/ieee1275.h
+@@ -85,13 +85,6 @@ extern grub_ieee1275_ihandle_t EXPORT_VAR(grub_ieee1275_mmu);
+ 
+ extern int (* EXPORT_VAR(grub_ieee1275_entry_fn)) (void *) GRUB_IEEE1275_ENTRY_FN_ATTRIBUTE;
+ 
+-/* Static heap, used only if FORCE_CLAIM is set,
+-   happens on Open Hack'Ware. Should be in platform-specific
+-   header but is used only on PPC anyway.
+-*/
+-#define GRUB_IEEE1275_STATIC_HEAP_START 0x1000000
+-#define GRUB_IEEE1275_STATIC_HEAP_LEN   0x1000000
+-
+ 
+ enum grub_ieee1275_flag
+ {
+@@ -119,9 +112,6 @@ enum grub_ieee1275_flag
+   /* Open Hack'Ware stops when grub_ieee1275_interpret is used.  */
+   GRUB_IEEE1275_FLAG_CANNOT_INTERPRET,
+ 
+-  /* Open Hack'Ware has no memory map, just claim what we need.  */
+-  GRUB_IEEE1275_FLAG_FORCE_CLAIM,
+-
+   /* Open Hack'Ware don't support the ANSI sequence.  */
+   GRUB_IEEE1275_FLAG_NO_ANSI,
+ 
 -- 
 2.30.2
 
