@@ -1,57 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mN7So-0005hh-Nt
-	for mharc-grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45792)
+	id 1mN7Sr-0005mC-U5
+	for mharc-grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45828)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN7Sl-0005as-4y
- for grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:35 -0400
-Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631]:42548)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN7Sn-0005ec-F4
+ for grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:37 -0400
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035]:56244)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN7Si-0004Qh-EQ
- for grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:34 -0400
-Received: by mail-pl1-x631.google.com with SMTP id n4so3246171plh.9
- for <grub-devel@gnu.org>; Sun, 05 Sep 2021 22:46:31 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN7Sl-0004Tm-RN
+ for grub-devel@gnu.org; Mon, 06 Sep 2021 01:46:37 -0400
+Received: by mail-pj1-x1035.google.com with SMTP id i13so3578774pjv.5
+ for <grub-devel@gnu.org>; Sun, 05 Sep 2021 22:46:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=VtLhJ9YISm+Yq8TIBOl6NlWMsXCRZs4bk40Tk3EdVQc=;
- b=IDP+0SHQFL1LUfcNFx3S15uj3eZcC9SsWaCRG6NIkKY+r7GX4xkL18IkwhiaRjOaWf
- AW3HW1wjfY4oGz+0hjoFAYjI7zkTWSbUoJuGD0Dem/LYBcvTlQQWcOy8UbFyflNTkbjU
- gcCsCt0yrkZ08tr5GoSn6Trixs8Xx8diOOPqw=
+ bh=MZkw5IEByftTzYZqDIwWSWrW4aUtGRmQfG9vmU47KiE=;
+ b=jdLHJLp0CX9Z6bbRtFGgNvq4EMLwKVC0puCSJrOLf1qGGBO2HHKXoFTFZz+mjtKhDF
+ ijN1FWM1UFSqfxmCnE5hkg/qWy+HuaY41ccANAqOSpw0Iqf8aeEAuZtlwNC6vBVe24RW
+ xWdJ/Ea5DlCCciNjTehX12Ak6InS2kbeNSDb0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=VtLhJ9YISm+Yq8TIBOl6NlWMsXCRZs4bk40Tk3EdVQc=;
- b=jcBIt0h7trPddS9mDCwVt/aYmxGp/BanZRVxKSxda30DmB238Km2owbPP3zQRDk9BK
- moA13AZFc1Rl4Bpjg2rwGJ7hJRz8I1zTIwmpwwPTTjknPQqpAjtJhXSdrDk5OheCRYBJ
- TIIHvoOOk2u3HAPWNxoV7FpZR7AlPzGrc+UhHYcw8u2pEcql3PsD8CmCG6W7gVVSwx4e
- mbt2mILBjbeNdmy0bfyoehjIyszZ2o/p4vrFOiw3DHe20NlIpKrSh7pv/kQrZNCWJF/c
- Wn4SDjwt/Kf0Wlh+6qrKyaEv8VM47A9wJrERumRxv9ZlauYnG+9tD6WrpawBys8NMOII
- oUaA==
-X-Gm-Message-State: AOAM5329WeglEh+ldFBv18wFEX/aU/wG8extszvgTbLNLQNxQGqTVmrS
- x3R9bVUopZXXtlMSUUkPbHA9mWCJrL7IUw==
-X-Google-Smtp-Source: ABdhPJysa8O4P/rZ2EyWPp+dcjhQpxgtFFy4Ac6619JBPm3CeHf9i3+Zn6JZoI9ZR1SxxMhHJXQ6ew==
-X-Received: by 2002:a17:902:7602:b0:13a:2968:a37 with SMTP id
- k2-20020a170902760200b0013a29680a37mr535062pll.30.1630907190888; 
- Sun, 05 Sep 2021 22:46:30 -0700 (PDT)
+ bh=MZkw5IEByftTzYZqDIwWSWrW4aUtGRmQfG9vmU47KiE=;
+ b=tM3Fng5ewV4ToeEz5aQpx1WzHaD15QpsdQrgiLSQGrY/ZUJqzmDFdoa+d4ZAWXGmGz
+ 5oJChLGIGJPhXDFOJsxrd2l8FBA2lvP0buLBRF14wBBl944AD99LB9DKemCZ7eu/D3in
+ iwGnTJyw/FglR3r/qRJU1VNLc4u4hwrM2xYFocYFwye59oakFa+j3SdLFz1nGys2Q1y0
+ JJrbg2C5iyWiqw6P3hNvlXwzC+MC3+qEXR5e3DNUNqXQeySqmbPbM44px1c2BX+T73Up
+ iLNc1Lf8hxHcDZ4w96zJOYrIGQ7/dm9uEjkaJnHez8uxULdCv0DPUSoRQQqoebBEjqUg
+ cWrQ==
+X-Gm-Message-State: AOAM533fNM5iik+A9SrjqkDtALlNgDtmLixt5Dtvpi8Hv2MHXDWeejlT
+ nT2qV2os2uPcfF8WpqnGOPKrMOmPVsqBbg==
+X-Google-Smtp-Source: ABdhPJzAwfZ0AmINKiXuUqIYyszSVJrNQEW9x9ZxKqbv9c5vBNZsZtW8mBYxCZzcrMGp/iyx4GnZ3A==
+X-Received: by 2002:a17:90b:1d02:: with SMTP id
+ on2mr12514898pjb.204.1630907194284; 
+ Sun, 05 Sep 2021 22:46:34 -0700 (PDT)
 Received: from localhost ([2001:4479:e200:df00:dadc:1c0c:1283:1cdb])
- by smtp.gmail.com with ESMTPSA id v23sm6034670pff.155.2021.09.05.22.46.29
+ by smtp.gmail.com with ESMTPSA id b27sm7369076pge.52.2021.09.05.22.46.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 05 Sep 2021 22:46:30 -0700 (PDT)
+ Sun, 05 Sep 2021 22:46:33 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 4/5] powerpc: remove GRUB_IEEE1275_FLAG_CANNOT_INTERPRET
-Date: Mon,  6 Sep 2021 15:46:14 +1000
-Message-Id: <20210906054615.217738-4-dja@axtens.net>
+Subject: [PATCH 5/5] powerpc: remove GRUB_IEEE1275_FLAG_NO_ANSI
+Date: Mon,  6 Sep 2021 15:46:15 +1000
+Message-Id: <20210906054615.217738-5-dja@axtens.net>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20210906054615.217738-1-dja@axtens.net>
 References: <20210906054615.217738-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
- envelope-from=dja@axtens.net; helo=mail-pl1-x631.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1035.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -71,74 +71,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Sep 2021 05:46:35 -0000
+X-List-Received-Date: Mon, 06 Sep 2021 05:46:38 -0000
 
 Open Hack'Ware was the only user.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/kern/ieee1275/ieee1275.c     |  3 ---
- grub-core/net/drivers/ieee1275/ofnet.c | 12 ------------
- include/grub/ieee1275/ieee1275.h       |  3 ---
- 3 files changed, 18 deletions(-)
+ grub-core/term/ieee1275/console.c | 4 +---
+ include/grub/ieee1275/ieee1275.h  | 3 ---
+ 2 files changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/grub-core/kern/ieee1275/ieee1275.c b/grub-core/kern/ieee1275/ieee1275.c
-index 86f81a3c4671..b7cf09c64ca2 100644
---- a/grub-core/kern/ieee1275/ieee1275.c
-+++ b/grub-core/kern/ieee1275/ieee1275.c
-@@ -398,9 +398,6 @@ grub_ieee1275_interpret (const char *command, grub_ieee1275_cell_t *catch)
-   }
-   args;
+diff --git a/grub-core/term/ieee1275/console.c b/grub-core/term/ieee1275/console.c
+index ad2574d65086..0664dfd8a3c3 100644
+--- a/grub-core/term/ieee1275/console.c
++++ b/grub-core/term/ieee1275/console.c
+@@ -248,9 +248,7 @@ grub_console_init_lately (void)
+ {
+   const char *type;
  
--  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CANNOT_INTERPRET))
--    return -1;
--
-   INIT_IEEE1275_COMMON (&args.common, "interpret", 1, 1);
-   args.command = (grub_ieee1275_cell_t) command;
- 
-diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
-index ac4e62a95c95..8f038660228d 100644
---- a/grub-core/net/drivers/ieee1275/ofnet.c
-+++ b/grub-core/net/drivers/ieee1275/ofnet.c
-@@ -321,12 +321,6 @@ grub_ieee1275_alloc_mem (grub_size_t len)
-   }
-   args;
- 
--  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CANNOT_INTERPRET))
--    {
--      grub_error (GRUB_ERR_UNKNOWN_COMMAND, N_("interpret is not supported"));
--      return NULL;
--    }
--
-   INIT_IEEE1275_COMMON (&args.common, "interpret", 2, 2);
-   args.len = len;
-   args.method = (grub_ieee1275_cell_t) "alloc-mem";
-@@ -354,12 +348,6 @@ grub_ieee1275_free_mem (void *addr, grub_size_t len)
-   }
-   args;
- 
--  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CANNOT_INTERPRET))
--    {
--      grub_error (GRUB_ERR_UNKNOWN_COMMAND, N_("interpret is not supported"));
--      return grub_errno;
--    }
--
-   INIT_IEEE1275_COMMON (&args.common, "interpret", 3, 1);
-   args.addr = (grub_ieee1275_cell_t)addr;
-   args.len = len;
+-  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_ANSI))
+-    type = "dumb";
+-  else if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CURSORONOFF_ANSI_BROKEN))
++  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CURSORONOFF_ANSI_BROKEN))
+     type = "ieee1275-nocursor";
+   else
+     type = "ieee1275";
 diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
-index 3d0f21ce1173..6ce347e1ce30 100644
+index 6ce347e1ce30..b24505295bca 100644
 --- a/include/grub/ieee1275/ieee1275.h
 +++ b/include/grub/ieee1275/ieee1275.h
 @@ -106,9 +106,6 @@ enum grub_ieee1275_flag
    /* OLPC / XO firmware hangs when accessing USB devices.  */
    GRUB_IEEE1275_FLAG_OFDISK_SDCARD_ONLY,
  
--  /* Open Hack'Ware stops when grub_ieee1275_interpret is used.  */
--  GRUB_IEEE1275_FLAG_CANNOT_INTERPRET,
+-  /* Open Hack'Ware don't support the ANSI sequence.  */
+-  GRUB_IEEE1275_FLAG_NO_ANSI,
 -
-   /* Open Hack'Ware don't support the ANSI sequence.  */
-   GRUB_IEEE1275_FLAG_NO_ANSI,
+   /* OpenFirmware hangs on qemu if one requests any memory below 1.5 MiB.  */
+   GRUB_IEEE1275_FLAG_NO_PRE1_5M_CLAIM,
  
 -- 
 2.30.2
