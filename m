@@ -1,67 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mN9uc-0004tn-15
-	for mharc-grub-devel@gnu.org; Mon, 06 Sep 2021 04:23:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46874)
+	id 1mNC9U-0000Nw-HE
+	for mharc-grub-devel@gnu.org; Mon, 06 Sep 2021 06:47:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53752)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN9uZ-0004m9-D7
- for grub-devel@gnu.org; Mon, 06 Sep 2021 04:23:27 -0400
-Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530]:43722)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mN9uX-0003yv-BH
- for grub-devel@gnu.org; Mon, 06 Sep 2021 04:23:26 -0400
-Received: by mail-pg1-x530.google.com with SMTP id r2so6030163pgl.10
- for <grub-devel@gnu.org>; Mon, 06 Sep 2021 01:23:24 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=8PGEY0gdcOE9yD810WfXgDs+NSisn6wF4qweLofwBk8=;
- b=n3dgFt0itR3iy9ZPW3MC0TSyUoxgrdVTEmncpYPUTUidvL1kyJR3+LGoYpZA7EPvpz
- ubXe1I/BlUk2SX42hYFn9aEioyn3qtxz/lqHLZSjfGW5YS7XxRUAjc1L2T8gRUfgfDbJ
- 5wTGwKeH9c5QRG8xxpjCQMi1ez1JoQMdsi/s8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=8PGEY0gdcOE9yD810WfXgDs+NSisn6wF4qweLofwBk8=;
- b=kq9JgsNA7FgEWjuKkNOpbDXEj7azKZ9BG0TYPVRnXGQJTGBGMwv/DFWr1Gilnkn6vC
- 6xrmDCOuRQUNtS11/36uN+WCEJtvnjMmFScHyJKAzJA9UVJvpxqjsTrBKr2pnCTbRA5x
- kPo+Vje54jZGZjc8PNba50MR9+9IAsMBkGtsLedAh1L6Hu+Ok6CXR2WovbVjRk7d36ey
- P9z3C7fODNycf78tABlovuppMmRIU24iSqv93VVzZghEVlCK9i8v8oiUJMVmyxKBeupD
- vF8p4llu5xjpkqxl/QG4xe71nh0MtXOv6QPVwTOEwq4L5GFbkDgr25CIAXW3kwEjexZp
- DQsw==
-X-Gm-Message-State: AOAM533bsf3k3wgP9DUb62EYXxH4BxVqco4B7zCLybkbLGF5oClmPUdk
- OadoqN498fW6y+s8yQiwsVtiQ5lX/JzFsQ==
-X-Google-Smtp-Source: ABdhPJy26GIL9/xvl5Tp1tIUc3XxZdy9dFuO3S5wXxGgEAKtETKbilhWA61ZsO56u23q9+twO06j2g==
-X-Received: by 2002:aa7:85d8:0:b0:408:78f4:a5fe with SMTP id
- z24-20020aa785d8000000b0040878f4a5femr10946715pfn.2.1630916603407; 
- Mon, 06 Sep 2021 01:23:23 -0700 (PDT)
-Received: from localhost ([2001:4479:e200:df00:dadc:1c0c:1283:1cdb])
- by smtp.gmail.com with ESMTPSA id y126sm4025604pfy.88.2021.09.06.01.23.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 06 Sep 2021 01:23:22 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Patrick Steinhardt <ps@pks.im>, grub-devel@gnu.org, Leif Lindholm
- <leif@nuviainc.com>, Stefan Berger <stefanb@linux.ibm.com>
-Subject: Re: [PATCH v3 2/6] mm: Allow dynamically requesting additional
- memory regions
-In-Reply-To: <20210902124012.jg672of3psba4ie3@tomti.i.net-space.pl>
-References: <cover.1629025332.git.ps@pks.im>
- <3f0ec2a76c1b3aa722efdd540b4d3ecce1789750.1629025332.git.ps@pks.im>
- <87sfyo5p3b.fsf@dja-thinkpad.axtens.net>
- <20210902124012.jg672of3psba4ie3@tomti.i.net-space.pl>
-Date: Mon, 06 Sep 2021 18:23:19 +1000
-Message-ID: <87pmtm3yfc.fsf@dja-thinkpad.axtens.net>
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1mNC9Q-0000K7-RG
+ for grub-devel@gnu.org; Mon, 06 Sep 2021 06:46:58 -0400
+Received: from mo4-p00-ob.smtp.rzone.de ([81.169.146.217]:25772)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1mNC9O-0008Qp-NJ
+ for grub-devel@gnu.org; Mon, 06 Sep 2021 06:46:56 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1630925210;
+ s=strato-dkim-0002; d=aepfle.de;
+ h=Message-ID:Subject:To:From:Date:Cc:Date:From:Subject:Sender;
+ bh=+fqqs/6bd3d3LHFC2BOSFrbU0VJIS/BhUr9Vhb0um54=;
+ b=W7D/x+2fcWho69o2KNvT65CDtGFNzetEvNPFXk/sKHhywsc/VIi5e5Vl0sx7tb7JbB
+ poxPbwTyO9Et12gfwG/dx03XJWFE9+dI9VIluNi82lbsFSNDhlPJxMP47BvS6XvQQKgw
+ mdPRKiFraq0cr+TOSddSEdYAoiGLq7e4RyQcAUZRrUc8QoZu2HprVrrcLlJV0BTzhFak
+ KFF1VRTSQkn/nKaOJmnaCqf00Z6IPIoqcauyNmWNu/4WG4NgQ3YRrK53s721wXF1EnT4
+ xyGCSB9gXtqm2KaXyMM3tasehfGKQoK/X6sG79hsHM/UH1DgHrswl0G9TmLzhJac/3Km
+ iwVA==
+Authentication-Results: strato.com;
+    dkim=none
+X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QLpd5ylWvMDX3y/OuD5rXVisF9VR6LP03sETycYLp9JiID7M/cel3Wgp97Gqyo"
+X-RZG-CLASS-ID: mo00
+Received: from sender by smtp.strato.de (RZmta 47.33.0 AUTH)
+ with ESMTPSA id d02295x86AkoJcu
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate) for <grub-devel@gnu.org>;
+ Mon, 6 Sep 2021 12:46:50 +0200 (CEST)
+Date: Mon, 6 Sep 2021 12:46:43 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: grub-devel@gnu.org
+Subject: submenu fails to see variables
+Message-ID: <20210906124637.48eb8af5.olaf@aepfle.de>
+X-Mailer: Claws Mail 2021.09.03 (GTK+ 2.24.32; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
- envelope-from=dja@axtens.net; helo=mail-pg1-x530.google.com
+Content-Type: multipart/signed; boundary="Sig_/OCM6./_QMPWf9wI6zxvc27A";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Received-SPF: none client-ip=81.169.146.217; envelope-from=olaf@aepfle.de;
+ helo=mo4-p00-ob.smtp.rzone.de
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -74,78 +58,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Sep 2021 08:23:27 -0000
+X-List-Received-Date: Mon, 06 Sep 2021 10:46:58 -0000
 
->>    I think you get away with this on EFI because you use BYTES_TO_PAGES
->>    and get page-aligned memory, but I think you should probably round up
->>    to the next power of 2 for smaller allocations or to the next page or
->>    so for larger allocations.
->
-> I think we could allocate at least e.g. 128 MiB from firmware if there is
-> not enough memory available in the GRUB mm. This way we would avoid frequent
-> calls to firmware and could satisfy requests for larger alignments.
+--Sig_/OCM6./_QMPWf9wI6zxvc27A
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-128 MiB and 64 MiB cause some tests to fail (cannot allocate memory in echo1
-or compression tests because there isn't enough free memory to get a
-64MiB chunk). 32 MiB chunk size seems to work and seems fast enough.
+For some reason global variables are not seen in a submenu {} section.
+Does anyone happen to know why this behavior is useful?
 
-[It's a bit hard to tell because at some point in time time the powerpc
-machine stopped shutting down when we got to the end of the tests. oh
-well.]
+Pseudocode:
 
->>  - After fixing that in the ieee1275 code, all_functional_test
->>    hangs trying to run the cmdline_cat test. I think this is from a slow
->>    algorithm somewhere - the grub allocator isn't exactly optimised for
->>    a proliferation of regions.
->
-> Could you try the solution proposed above? Maybe it will solve problem of
-> frequent additions of memory to the GRUB mm.
->
->>  - I noticed that nearly all the allocations were under 1MB. This seems
->>    inefficient for a trip out to firmware. So I made the ieee1275 code
->>    allocate at least max(4MB, (size of allocation rounded up nearest
->>    1MB) + 4kB). This makes the tests run with only the usual failures,
->>    at least on pseries with debug on... still chasing some bugs beyond
->>    that.
->
-> Yeah, this is similar to what I proposed above. Though I would want to see
-> larger numbers tested as I said earlier.
->
->>  - The speed impact depends on the allocation size. I'll post something
->>    on that tomorrow, hopefully, but larger minimum allocations work
->>    noticably better.
->>
->>  - We only have 4GB max to play with because (at least) powerpc-ieee1275
->>    is technically defined to be 32 bit. So I'm a bit nervous about
->>    further large allocations unless we have a way to release them back
->>    to _firmware_, not just to grub.
->
-> Ugh... This can be difficult. I am not sure the GRUB mm is smart enough
-> to release memory regions if they are not used anymore by it.
->
->> I would think a better overall approach would be to allocate the 1/4 of
->> ram when grub starts, and create a whole new interface for large slabs
->
-> I am not very happy with allocating 1/4 of memory at start of the day.
-> I think allocating larger chunks of memory from firmware should be
-> enough to make things working as expected.
+set var=3Dval
+menuentry "me" {
+ set
+ echo "var ${var}"
+ sleep 3
+}
 
-Maybe the per-platform memory chunk allocator just needs to be smart
-enough to make sure that there is enough memory left over to load a
-"normal sized" kernel and initrd... although the sizes of distro images
-keep going up so that's going to be a bit fraught.
+submenu "sm" {
+ set
+ echo "var ${var}"
+ sleep 3
+}
 
->> of memory that are directly allocated from, and directly returned to,
->> the firmware.
+Seen with grub 2.02 and 2.04.
 
-I still would really prefer to bypass grub mm completely as described in
-my other mail. If we are able to give memory back to fw, we can claim
-1GB chunks (on SLOF, PFW is going to be another issue) without having to
-worry about where we put them and if we have enough memory to load a
-kernel or initrd. It makes it much harder accidentally render your
-system unbootable.
 
-Kind regards,
-Daniel
+Thanks,
+Olaf
 
+--Sig_/OCM6./_QMPWf9wI6zxvc27A
+Content-Type: application/pgp-signature
+Content-Description: Digitale Signatur von OpenPGP
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmE18ZMACgkQ86SN7mm1
+DoBS9A/+Mb+Ol9ZbHFaBF4OjQTfBkqyPoGgnyHlbRrHoRv+rww4L+Uzjo29UfGml
+KNBMii03QxY6oXk2Nxv5eoyqgQGpnhlu79jssT+vYJX67k9UuOTmL/3geT/Kxp7r
+lcYiCcSca4Io6iBu3a6xpRuQ7a8TWHNoF4eWhjUfIF/hMnl5R7ZMgQtIZPKuez2f
+4Fr0ClY7qDMNEiMv2TuGhbNcWehJl7edP9lrwC5FeeohtuXgZW1r0WE3I1hB0Vqi
+3iXAVnWsVYHpzkO9RgLnEhETMMVKVl7bFWv24T2CnlIugPjtruLGjbMsv4+hghrh
+FuYZYFb+rdWZUoS6CQL19eveaVAzDe/HWmxNW84q53VLalSLNc9qMxwWDXPpCoGQ
+enr8r/Q064up+O870zZuBjlqBe7iW/msUJRLen2EEl+WZj9DfKDN2T81eIw6BOK3
+xv4McP8aga0ZT3AnaPe2WIkp5grmn+O3qCqbWeU66mymRLWwrr2rGVN8bVddN7jE
+jQesCvZokdbhc8iDwQG+04s75MP1NLBfSEG0tFpH71UXOWYUxhbm4d5H+Q7RsRzt
+V4yIA40f0BcbKQS4ON4EBpellZdct5McyX31pj0hAd65IrBS8xfzGqyhUiurvUud
+yGIR4UclxjI7tGWSxrYFXZ2Wy5srtowjCWQL6NQFyT5w13I3PkQ=
+=UtPq
+-----END PGP SIGNATURE-----
+
+--Sig_/OCM6./_QMPWf9wI6zxvc27A--
 
