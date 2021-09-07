@@ -1,68 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mNfpe-0004cP-4q
-	for mharc-grub-devel@gnu.org; Tue, 07 Sep 2021 14:28:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56202)
+	id 1mNiU3-0006M5-1W
+	for mharc-grub-devel@gnu.org; Tue, 07 Sep 2021 17:18:23 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57710)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mNfpa-0004bN-Ox
- for grub-devel@gnu.org; Tue, 07 Sep 2021 14:28:27 -0400
-Received: from mail-ua1-x932.google.com ([2607:f8b0:4864:20::932]:44814)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mNiU1-0006Lf-3N
+ for grub-devel@gnu.org; Tue, 07 Sep 2021 17:18:21 -0400
+Received: from mail-io1-xd31.google.com ([2607:f8b0:4864:20::d31]:40672)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mNfpY-0007s4-C4
- for grub-devel@gnu.org; Tue, 07 Sep 2021 14:28:25 -0400
-Received: by mail-ua1-x932.google.com with SMTP id e20so2539451uam.11
- for <grub-devel@gnu.org>; Tue, 07 Sep 2021 11:28:22 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=ZHroNkuPGeAlQa1l3a4Y/TfB1FBzXvkXfMMZZ48ISzQ=;
- b=agtVVRtbHNepYIT1AGS8dOMREUXtISAnoQJiXCrZIAUYA/2Du9Ew0CgPUXapGVB5qN
- HwesH0Gpx+7dlmZOlOsio+QnWoIUDfvhL1j4Qy/ZK5tUEitSe3ypDxzbFupeSAXcIw7X
- D+VUd6/xK4Q5vuNSYNwGfwfTh8Y0khw6to/JKKHKKCx4Xmg0rWs3ZuyGD5lM+W5xFfgY
- 6yRtMyP2qJTVFJvGiyTWufgpvtENvI9at2kIT2Kdqg/wv4uE2XsM9CEOqapISUsBcwfc
- KKws6IMWnvC7CJZYoQNe2o51WyLb2NMhzPfRQFgq34QnskYlFBnRH0uQnny/DDlEqtgD
- Zcng==
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mNiTx-0001rL-7D
+ for grub-devel@gnu.org; Tue, 07 Sep 2021 17:18:19 -0400
+Received: by mail-io1-xd31.google.com with SMTP id z1so344818ioh.7
+ for <grub-devel@gnu.org>; Tue, 07 Sep 2021 14:18:16 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=ABiWL6bUOfK9uOuNE/wpWxTnbserj2bITlqvxDCMchs=;
+ b=S5URBdKWYEdFE9lC3YzQ0t7uYy/XZkkPXg47npVC5e38Uw0L8k2TR55bMWcRoQMVqv
+ /8vTrKLDpJxbk1MSaCumOkDP7JSHEn0f6jMMsqYmyEPfShW9d95vGrjsRV2weQXgLG1k
+ 1+585BT+Y6JPGzEQdblSMaU7u2EaXwcA1QMoA1SyQvCazQoeY0kmsdHCfOh2rseycRJx
+ eIX1JZ3VywcZ4MSlF3MsfHieAAwafJiyR5Oc5Kp3zMUQXZrnv8lNASdBktjAlB8tJEWJ
+ w7E4LFayFinjUpRa1YudIPD9HJo4rHYJtTt47fDzvPwOGcbgvemAaj/o/u2Gcy4trSQB
+ ysIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=ZHroNkuPGeAlQa1l3a4Y/TfB1FBzXvkXfMMZZ48ISzQ=;
- b=FH+NBaRPAvGdNTlYDM7fWPyCZiBPpbQLPBWtQ1w7BWKrAgbUgYOosELzlfYj0O4oE8
- iOeukR+PJT5aONJcM+wV+imyRaDmctq1My0BSPXJUegejJkE2oO15LiE8TeLX7FFLdQJ
- JPF+Yygtei6e3XRkGOeAKF3U+0qxQq65JVBet6Fejt88M+P/myNE7hbgGhNcjBfaopsg
- hNP49yuSiR/wIN0FdWFtvmCFBqbQzaHp/4yMu3Uk/eQVvqDGwLbJqpqcjhJfATRCkEfw
- N4pzBq5JaL7MmCwcuMko9C4ch5hPedCjxQMHtlaw3AYKUkBHuy4S9rMxnznbiKFYouqT
- sz3w==
-X-Gm-Message-State: AOAM532LnhlsqqtwKiINIZGraqHRlhw6NHBXgvZ8X0vYOoDaVf+ppn8/
- t+xmoWh836iX87/bLlyCz90tXs5KQ/4XsWy3xfM=
-X-Google-Smtp-Source: ABdhPJynVzcXSk+vJoJuB4CH5XdwR4ohWKE6Cbh5ukyrIUkSDmGiA5NAWatblAdYfS9fN5i5FPx6D+cr8GjxqQbvGys=
-X-Received: by 2002:ab0:496b:: with SMTP id a40mr10030966uad.33.1631039302357; 
- Tue, 07 Sep 2021 11:28:22 -0700 (PDT)
-MIME-Version: 1.0
-References: <20210902165035.1986540-1-e.velu@criteo.com>
- <20210903020920.GA10996@mazu>
- <430b82c2-cda3-07ad-4050-f6f5456027ef@criteo.com>
- <CAL2JzuzbSSW6dkrRx1EF0-ZofCpBdrV9XZiRth-_8b3u2xff7Q@mail.gmail.com>
- <20210907180138.fk545wdojmzhpppk@tomti.i.net-space.pl>
-In-Reply-To: <20210907180138.fk545wdojmzhpppk@tomti.i.net-space.pl>
-From: Erwan Velu <erwanaliasr1@gmail.com>
-Date: Tue, 7 Sep 2021 20:28:10 +0200
-Message-ID: <CAL2JzuzQe3j6TxKn6JctiJhSJtkUF-rMOKB3EcpiMr_6ccM1UA@mail.gmail.com>
-Subject: Re: [PATCH v2] kern/efi: Adding efi-watchdog command
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=ABiWL6bUOfK9uOuNE/wpWxTnbserj2bITlqvxDCMchs=;
+ b=YwWuEYj6lxaSacjbz4yBnFDF+mRfLUFf6LGMS6/XsXzoNrd8YIefLJwWYenM5+vIC+
+ ikwuVWJyUc3tXZ7ZYN9Y03T9PyO6mtICuF8CLZfz9oSH9KgbMQhKJ+OWZ3UbcD4jqhGJ
+ DFFJAdm6WzjY1utztWqyq6ehPs9wWSgoxmfz/XlZVQN9IArgQsUmHzyPN27ARsXfLKoq
+ drzH0BJorsxNMLxxxEakuje9YINHODOdS8NWH2495NcYLWCWkOLc9ku27SxxZJ583QPe
+ fK/UnTgT/ov8qz5PAlLXf9+3uXq0DrHRERXrkYddM5H3LpSsmYKk+j/0JghE4Ph6u+Zq
+ ajIQ==
+X-Gm-Message-State: AOAM5313U23cjbQxs1PkOEWbQ/dFUS0Ba7GIPvOesZiCCHEAWwSAKu34
+ jE5Gj7m+xaAOEXQDxKKK6U8U0w==
+X-Google-Smtp-Source: ABdhPJxmA0bXGWf3rmJEBhiQWPmUXgI0zZQdtZCRpg4seI01OpLzqiCn3q6ENN/MIPib6Zxpc25kEg==
+X-Received: by 2002:a5e:c903:: with SMTP id z3mr167237iol.61.1631049495379;
+ Tue, 07 Sep 2021 14:18:15 -0700 (PDT)
+Received: from ubuntu ([185.220.103.12])
+ by smtp.gmail.com with ESMTPSA id l15sm72279iow.4.2021.09.07.14.18.13
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 07 Sep 2021 14:18:14 -0700 (PDT)
+Date: Tue, 7 Sep 2021 21:15:58 +0000
+From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Michael Chang <mchang@suse.com>, alexander.burmashev@oracle.com, 
- phcoder@gmail.com, Arthur Mesh <amesh@juniper.net>
-Content-Type: multipart/alternative; boundary="0000000000003b567405cb6bee41"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::932;
- envelope-from=erwanaliasr1@gmail.com; helo=mail-ua1-x932.google.com
-X-Spam_score_int: 1
-X-Spam_score: 0.1
-X-Spam_bar: /
-X-Spam_report: (0.1 / 5.0 requ) BAYES_20=-0.001, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Cc: Thomas Schmitt <scdbackup@gmx.net>, grub-devel@gnu.org
+Subject: Re: [PATCH] tests: Let xorriso fixely assume UTF-8 as local
+ character set
+Message-ID: <20210907211346.7d0dd9e8@ubuntu>
+In-Reply-To: <20210901131138.iymzlg6wquxwei3m@tomti.i.net-space.pl>
+References: <20210827210506.17586-1-scdbackup@gmx.net>
+ <20210901131138.iymzlg6wquxwei3m@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.8 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d31;
+ envelope-from=development@efficientek.com; helo=mail-io1-xd31.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -76,42 +79,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Sep 2021 18:28:27 -0000
+X-List-Received-Date: Tue, 07 Sep 2021 21:18:21 -0000
 
---0000000000003b567405cb6bee41
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Wed, 1 Sep 2021 15:11:38 +0200
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-Thanks !
+> On Fri, Aug 27, 2021 at 11:05:06PM +0200, Thomas Schmitt wrote:
+> > iso9660_test fails if the effective locale is not UTF-8. This
+> > happens because xorriso needs to convert file names and FSLABEL to
+> > UCS-2 when preparing a Joliet tree. grub-fs-tester obviously
+> > intends to use UTF-8 as character set, but xorriso assumes by
+> > default the result of nl_langinfo(3) with item CODESET.
+> > So override the result of nl_langinfo(CODESET) by options of
+> > xorriso -as mkisofs.
+> >
+> > Signed-off-by: Thomas Schmitt <scdbackup@gmx.net>
+> 
+> Thomas, Glenn, thank you for doing such deep investigation!
+> 
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> 
+> Glenn, did you test this patch?
 
-Le mar. 7 sept. 2021 =C3=A0 20:01, Daniel Kiper <dkiper@net-space.pl> a =C3=
-=A9crit :
+Coming to this late, had some issues which kept me away. I notice that
+the patch is already in master, but for what its worth, I have now
+tested with the patch and LANG unset and the test now succeeds. Thanks
+Thomas.
 
-> On Tue, Sep 07, 2021 at 01:20:05PM +0200, Erwan Velu wrote:
-> > Daniel, anything more about this V2 before I prepare the V3 ?
->
-> I will be looking at it this week.
->
-> Daniel
->
-
---0000000000003b567405cb6bee41
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>Thanks !</div></div><br><div class=3D"gmail_quote"><d=
-iv dir=3D"ltr" class=3D"gmail_attr">Le=C2=A0mar. 7 sept. 2021 =C3=A0=C2=A02=
-0:01, Daniel Kiper &lt;<a href=3D"mailto:dkiper@net-space.pl">dkiper@net-sp=
-ace.pl</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quot=
-e" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204)=
-;padding-left:1ex">On Tue, Sep 07, 2021 at 01:20:05PM +0200, Erwan Velu wro=
-te:<br>
-&gt; Daniel, anything more about this V2 before I prepare the V3 ?<br>
-<br>
-I will be looking at it this week.<br>
-<br>
-Daniel<br>
-</blockquote></div>
-
---0000000000003b567405cb6bee41--
+Glenn
 
