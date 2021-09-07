@@ -1,77 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mNYkm-00040v-GJ
-	for mharc-grub-devel@gnu.org; Tue, 07 Sep 2021 06:55:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49738)
+	id 1mNZ9K-00026k-8D
+	for mharc-grub-devel@gnu.org; Tue, 07 Sep 2021 07:20:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56494)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
- id 1mNYkk-00040k-6D
- for grub-devel@gnu.org; Tue, 07 Sep 2021 06:54:58 -0400
-Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123]:44852)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
- id 1mNYkh-0005WO-VZ
- for grub-devel@gnu.org; Tue, 07 Sep 2021 06:54:57 -0400
-Received: from mail-il1-f198.google.com (mail-il1-f198.google.com
- [209.85.166.198])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 773883F322
- for <grub-devel@gnu.org>; Tue,  7 Sep 2021 10:54:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1631012091;
- bh=STjqP75nfqptZpGUgjcohoWmOwAE0iDamd0oy3gVQbI=;
- h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
- To:Content-Type;
- b=qPWi9MBMKjw9OZyfT7kEpEnvdUNKZeiJs/SPEoKbVkbGLwjK58wV0FTF/+IPqM6GX
- LokX/vgGzTeB1zepaersM0vm427MOCcQO11pNkEU7F6UUeWZ10KxmBQfQsGJNUnCX0
- 2DMcAQg/zD2kpXRDLC5hDHsaBpIp1lGpwUyE6ADEahuzg7hhSsREUTJkaKaBftwAa7
- XUmFGhYIPv5Ff+ZGdjeR9Tmk4PHY88kyqDoQtw+5NybKd2dxQ4gmDDDR4tMY0tKBNo
- jEep2yL5odS7qnLmUnhNDA/P9LWE+6vXGUjzuO2TQXXc1MEZgt1Ld6airnT7YxguE2
- 8LfvCm8HJv7Jg==
-Received: by mail-il1-f198.google.com with SMTP id
- w15-20020a056e021a6f00b0022b284d1de4so5818015ilv.13
- for <grub-devel@gnu.org>; Tue, 07 Sep 2021 03:54:51 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
+ id 1mNZ9H-00022T-KN
+ for grub-devel@gnu.org; Tue, 07 Sep 2021 07:20:20 -0400
+Received: from mail-vk1-xa36.google.com ([2607:f8b0:4864:20::a36]:44736)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
+ id 1mNZ9F-0007Ym-Lp
+ for grub-devel@gnu.org; Tue, 07 Sep 2021 07:20:19 -0400
+Received: by mail-vk1-xa36.google.com with SMTP id g34so3152606vkd.11
+ for <grub-devel@gnu.org>; Tue, 07 Sep 2021 04:20:16 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=7AeTmkgNLS+aPTXqIa2qSCHysRWV+cQzdptqy+VQtcc=;
+ b=mbOJnIPk4oVbi4snnwayqMzjIysJrp6dx+XO2knS5prrcrLuHGjKBUjdfwq/atiJt3
+ LOw6iA3jsNlYxLhUFu6ury4kjLK+98RTcvnnh4d44kFz4m/0S3cvP+QwlptbTXHJ9uPY
+ pwbCpq7GDsTOQo6ALwcsroMbJYonJwnSv/Hv84xf+X0hpnsy/0q0IGQIA4ujAqzyHyLv
+ jCwJVszytiJ3wS6LaE095Ux0Yel8S03pQ7ioava/3o71/u4AAMbFhe4aL2HySuNM18uL
+ RINz4eDO4uSt2FOFWuD2YXHQ8oPAcoT01dh+QPrEwwTttFsb542Toj7RD+jJCrynTDR+
+ iGfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:content-transfer-encoding;
- bh=STjqP75nfqptZpGUgjcohoWmOwAE0iDamd0oy3gVQbI=;
- b=OBQsx4nYNAmbDtW1Fyt/4CZyyhygSgO0SmdVcZ0jVeHzHIvwePR4v9v0coI4IUJZBK
- 77+sWkwLaGRdFHxXFGGGQDhn3fMqCvnEsYq2UF/qWKEIvZ7K3qZaDxoxwj6sa5xM/iVp
- jVerhEoKRnp4luOb30tGAjjBHjFREgqp45prFchE/9eN6J1oIDCM24RXIxMgx/uyFMro
- PLjTjxysAl8xsswQa43QWS02T6PtwiG+75iX0ioGm9QgvDYl7R6r0SguoWLsAzakRkrh
- MktPDaXzE6cgzt8QJ6d41ax7qiN9sfxUM+RAGQGWQ+Z0T1yrbdOE2mb02jEe3xscR0Kt
- bOVA==
-X-Gm-Message-State: AOAM533EYHuEpJNABWUivJDzChErt2sb9HQk8DlNfjCg7zAIHyaH3pkl
- CGQ9KZWIJCsXtzLrrme+MsBnrvfuBkY/d0Js7pCGiT25x7Q37M2/tWKQFt5abcmOgP5sMBeL/q1
- qVXzcGnNFpDoyRf5gTZbTTfYcBieXv/7VeX8R2lFynivf
-X-Received: by 2002:a02:a1c3:: with SMTP id o3mr15002462jah.59.1631012089850; 
- Tue, 07 Sep 2021 03:54:49 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJyHjjqmxzk82M1fwDfIYSnECqq0kXg/hosirbEZe+7Yo25KU2KyXZQZeGgaRB9njUQaLGfADkKIp/MgQKfc16Y=
-X-Received: by 2002:a02:a1c3:: with SMTP id o3mr15002426jah.59.1631012089451; 
- Tue, 07 Sep 2021 03:54:49 -0700 (PDT)
+ :message-id:subject:to:cc;
+ bh=7AeTmkgNLS+aPTXqIa2qSCHysRWV+cQzdptqy+VQtcc=;
+ b=bjbFeVUcp6V7mSje01PbnFx9Ge4jn6MvHhTLjv46Z9jGXy5yABTdaM57Od0hYxmQJ6
+ fJ08BKJ7GZaDaK+GkKshq3MG++KB2LMITI6UGOkTX21jxMpzAffNSpRIaR82BFcVVp80
+ 66Vxu5JwDG8sY4bVd8Csv+XCGhAtaC82TsfK4Q08Z3NTyNk+NihZNe2meLkpg0utxxpg
+ u6ftGlcXx6zpsSnx1apf6FOMa0avcK6sjhcxNp6d98NBpVJ9fojxuNTzgOvu/SViLFLE
+ kJeh6wmtm2LxSXpexATulGMAIb8wI/nwvdVapYWj899zDUztD0k7INs9MGZgK0Epn/Ye
+ E37g==
+X-Gm-Message-State: AOAM531YNauJQTnoGbPkOH8rK5P3Yt0ap8wulUf1V/PXxnU1uojhQdr/
+ tqX1ooPnsQo2Azzc/v3FF1+Q+VYJ0Q9hpLH+LYDrVwqX
+X-Google-Smtp-Source: ABdhPJxqIIS2olsUS1iL8lX8cLMKMH6Tv13JxjrjV93XahYMHpIrBgDLKyn82RDUmyCUpbSJwi8qMt3rvavQD2YjdZM=
+X-Received: by 2002:a1f:a883:: with SMTP id r125mr7527264vke.23.1631013616044; 
+ Tue, 07 Sep 2021 04:20:16 -0700 (PDT)
 MIME-Version: 1.0
-References: <20210906124637.48eb8af5.olaf@aepfle.de>
- <CAEaD8JPOEeAkrpWZAG-VyaaqXAbX3ca4L1pQeJiEc4wiZ2XWcw@mail.gmail.com>
- <20210907093001.GA19874@aepfle.de>
-In-Reply-To: <20210907093001.GA19874@aepfle.de>
-From: Dimitri John Ledkov <dimitri.ledkov@canonical.com>
-Date: Tue, 7 Sep 2021 11:54:13 +0100
-Message-ID: <CADWks+Ziy_XEXR3U2hoNx1Uzqf9rRhGBOjU3c4q3kSQHK4bLpw@mail.gmail.com>
-Subject: Re: submenu fails to see variables
+References: <20210902165035.1986540-1-e.velu@criteo.com>
+ <20210903020920.GA10996@mazu>
+ <430b82c2-cda3-07ad-4050-f6f5456027ef@criteo.com>
+In-Reply-To: <430b82c2-cda3-07ad-4050-f6f5456027ef@criteo.com>
+From: Erwan Velu <erwanaliasr1@gmail.com>
+Date: Tue, 7 Sep 2021 13:20:05 +0200
+Message-ID: <CAL2JzuzbSSW6dkrRx1EF0-ZofCpBdrV9XZiRth-_8b3u2xff7Q@mail.gmail.com>
+Subject: Re: [PATCH v2] kern/efi: Adding efi-watchdog command
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=185.125.188.123;
- envelope-from=dimitri.ledkov@canonical.com;
- helo=smtp-relay-internal-1.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Cc: Michael Chang <mchang@suse.com>, dkiper@net-space.pl,
+ daniel.kiper@oracle.com, 
+ alexander.burmashev@oracle.com, phcoder@gmail.com, 
+ Arthur Mesh <amesh@juniper.net>
+Content-Type: multipart/alternative; boundary="00000000000035509e05cb65f356"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a36;
+ envelope-from=erwanaliasr1@gmail.com; helo=mail-vk1-xa36.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -85,29 +75,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Sep 2021 10:54:58 -0000
+X-List-Received-Date: Tue, 07 Sep 2021 11:20:20 -0000
 
-On Tue, Sep 7, 2021 at 10:30 AM Olaf Hering <olaf@aepfle.de> wrote:
->
-> On Mon, Sep 06, Vladimir 'phcoder' Serbinenko wrote:
->
-> > Le lun. 6 sept. 2021 =C3=A0 12:49, Olaf Hering <olaf@aepfle.de> a =C3=
-=A9crit :
-> >     For some reason global variables are not seen in a submenu {} secti=
-on.
-> >     Does anyone happen to know why this behavior is useful?
-> > You need to export variable to make it visible in submenu
->
-> Thanks. This was less than obvious. I did not expect a command named 'exp=
-ort' in the context of grub.
->
-> The documentation needs to be updated to state what the difference betwee=
-n 'set key=3Dval', 'export key=3Dval' and plain 'key=3Dval' actually is.
+--00000000000035509e05cb65f356
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-I have seen somewhere that some distros applied a patch to simply
-export all variables always; or like not to create new contexts for
-submenus, to keep the variable space the same.
+Daniel, anything more about this V2 before I prepare the V3 ?
 
-Imho keeping variable space global, and exported by default seems to
-lead to least surprises. But it is a behaviour change/break.
+Le ven. 3 sept. 2021 =C3=A0 08:34, Erwan Velu <e.velu@criteo.com> a =C3=A9c=
+rit :
+
+> Le 03/09/2021 =C3=A0 04:09, Michael Chang a =C3=A9crit :
+> [...]
+> > I'd suggest to move this efi-watchdog command registration to
+> > grub_register_core_commands() in grub-core/kern/corecmd.c as that helps
+> > us tracing or knowing available commands in grub's rescue mode.
+> >
+> > Also it would be great to see the explaination why this command needs t=
+o
+> > be in the core. To my understandng it could be that users may want to
+> > disarm the watchdog to not interrupt their work in rescue mode during a
+> > troubleshooting or debug session, but I am not fully clear about the
+> > purpose.
+>
+> Hey Michael,
+>
+> I'm waiting for other reviews and will add your points into a V3.
+>
+>
+> You are perfectly right on the aim.
+>
+> To be efficient, the watchdog must be enabled at soon as possible and so
+>
+> cannot be set into the configuration file as we are far too late and issu=
+es
+>
+> could have already hit GRUB (aka unable to read the filesystem).
+>
+> So, once the option is set, every-time GRUB will boots the watchdog is
+> enabled.
+>
+>
+> And yes, if you need to perform a debug session, you need being in a
+> position to disable it.
+>
+> That's why we need this commands in the low-level command sets of grub.
+>
+> I'm not very familiar with GRUB internals, so if the corecmd is a better
+> place and other agree on that,
+>
+> I'll make the move in V3.
+>
+>
+> Erwan,
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--00000000000035509e05cb65f356
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Daniel, anything more about this V2 before I prepare the V=
+3 ? <br></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmai=
+l_attr">Le=C2=A0ven. 3 sept. 2021 =C3=A0=C2=A008:34, Erwan Velu &lt;<a href=
+=3D"mailto:e.velu@criteo.com">e.velu@criteo.com</a>&gt; a =C3=A9crit=C2=A0:=
+<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8=
+ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">Le 03/09/2021 =
+=C3=A0 04:09, Michael Chang a =C3=A9crit=C2=A0:<br>
+[...]<br>
+&gt; I&#39;d suggest to move this efi-watchdog command registration to<br>
+&gt; grub_register_core_commands() in grub-core/kern/corecmd.c as that help=
+s<br>
+&gt; us tracing or knowing available commands in grub&#39;s rescue mode.<br=
+>
+&gt;<br>
+&gt; Also it would be great to see the explaination why this command needs =
+to<br>
+&gt; be in the core. To my understandng it could be that users may want to<=
+br>
+&gt; disarm the watchdog to not interrupt their work in rescue mode during =
+a<br>
+&gt; troubleshooting or debug session, but I am not fully clear about the<b=
+r>
+&gt; purpose.<br>
+<br>
+Hey Michael,<br>
+<br>
+I&#39;m waiting for other reviews and will add your points into a V3.<br>
+<br>
+<br>
+You are perfectly right on the aim.<br>
+<br>
+To be efficient, the watchdog must be enabled at soon as possible and so<br=
+>
+<br>
+cannot be set into the configuration file as we are far too late and issues=
+<br>
+<br>
+could have already hit GRUB (aka unable to read the filesystem).<br>
+<br>
+So, once the option is set, every-time GRUB will boots the watchdog is <br>
+enabled.<br>
+<br>
+<br>
+And yes, if you need to perform a debug session, you need being in a <br>
+position to disable it.<br>
+<br>
+That&#39;s why we need this commands in the low-level command sets of grub.=
+<br>
+<br>
+I&#39;m not very familiar with GRUB internals, so if the corecmd is a bette=
+r <br>
+place and other agree on that,<br>
+<br>
+I&#39;ll make the move in V3.<br>
+<br>
+<br>
+Erwan,<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
+
+--00000000000035509e05cb65f356--
 
