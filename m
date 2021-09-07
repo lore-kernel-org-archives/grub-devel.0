@@ -1,59 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mNEr2-0008Md-1l
-	for mharc-grub-devel@gnu.org; Mon, 06 Sep 2021 09:40:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35186)
+	id 1mNQyx-0002L5-VV
+	for mharc-grub-devel@gnu.org; Mon, 06 Sep 2021 22:37:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47638)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1mNEqz-0008Kc-Vv
- for grub-devel@gnu.org; Mon, 06 Sep 2021 09:40:06 -0400
-Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b]:41603)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mNQyw-0002Ji-Qb
+ for grub-devel@gnu.org; Mon, 06 Sep 2021 22:37:06 -0400
+Received: from mail-io1-xd2d.google.com ([2607:f8b0:4864:20::d2d]:42675)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1mNEqy-0006J5-BR
- for grub-devel@gnu.org; Mon, 06 Sep 2021 09:40:05 -0400
-Received: by mail-ed1-x52b.google.com with SMTP id eb14so9567589edb.8
- for <grub-devel@gnu.org>; Mon, 06 Sep 2021 06:40:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=d4eNCcFnz8XFz7iNPdV6TCmBtsu7ZjzxBrRmm7amt0U=;
- b=DPI4+AuGGvVUdXn4aPabzqs5yjOK/MaNVhqX2oG18FHAQFkZC0SDitUdq50+mlJw7V
- 2+8e+MEFxzFspyH7YQuN4n+3YD4RH7sOK/JC5pCnf6dkNpdRXQgTWb4XdskF4JOJ84R/
- 6dMcF6dOwMYt6uIP7bcXivUgjFM56dYijFCv9/+D/uloCl4VQiEsI1WA718xvIvv8mxQ
- gSmjto/3ScH7bWH2ue1IoSlH86+evyhO8NLBBC11q5V4aW5TSMjWXtKv564Cbv7zFZQf
- 28Yy2aGFO04oEL6VpVBsNLyLZ0+ABMlgdUp5VrlbFzwKMaV643bdWZqcbw9fszrWt/Ao
- mVLg==
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mNQyu-0000Od-F9
+ for grub-devel@gnu.org; Mon, 06 Sep 2021 22:37:06 -0400
+Received: by mail-io1-xd2d.google.com with SMTP id b10so10846344ioq.9
+ for <grub-devel@gnu.org>; Mon, 06 Sep 2021 19:37:03 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=QIGNGlP7xuh1YpQrt8nKCadP8+mm6b7v1eR+eryWOLs=;
+ b=euVU2QH7ep1NqhbZCjaXoqUCLsX8f03nqTRHvv7u6083kJpEq+B9Yp9ddvbwQjZpFz
+ 5x7+Mkkz3RABlL+BRN6Y+/gviM3Ci01v/63w8r+CA/VL3qmstRl3wyeRakf7M9YjLuQT
+ 6UG/u4bBUP1LXKdCME2yt1EUwhl3zV99K+3ayzJNRLuDKIIjaCx+xeoTP7zFOpqgUtoj
+ kbKdXOmyJxq2d8e1Bu06IX/z+NZlEhDn3ZfOEI3JgEM6T49IfGPzFbH/oU9zLrWTrHm2
+ Nf2Uyg30Y5EKAUjGCn7eG59Y57x5mJ5ar4zjlDUC+fiHtWBIQGcO7HZ35LwYhjl42ryO
+ sVag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=d4eNCcFnz8XFz7iNPdV6TCmBtsu7ZjzxBrRmm7amt0U=;
- b=lSAowUXla0Ls6dmY5DWjvYRi6FidEdmvOEZ3uLGroSSReRkpD94eOGccQN4DIMtB/5
- t9QFPHDrw0W1o3Mm8oSYo7+PsxL6D7QpwzaRg/uZDR6SrEZ+0wBNXG4S0r2EiPNF9QgG
- lDJvzJSmSclbgqZtFa/ojneRt7YC4wUquns5ty5bFGO8JM4YK8+Bp9Vp1xR82zPxrikN
- MvmrWpHOZkSsL7yFG0DUNho092z5cw0jX9xJF8vR/H3DU6e1JVo8jJsNiXO26nO7vIyi
- oL+MD47+EBE6xslx+Xbmt/l3oadwe21bgJZyO6J5A6TjRRQ2d2HYZ0Dxpy2kb2gCUBNs
- iV8w==
-X-Gm-Message-State: AOAM533Ylik9QRBnsP7v8EH9dawdrSdyfwXr7MQCbD2QRk+4TEGiZ9GO
- S+dWOieNPMI5K5CP8eHfgOSM8yVhwBic0Ci/5859xqr8wF4=
-X-Google-Smtp-Source: ABdhPJzWmbmt0oFIsXa53uxSWL8e4indcIAREp0Z7wrigu5x85NTkDYYrpYzVJd1RW2QVB0w3cxhfG1V3DVAKuXzdpw=
-X-Received: by 2002:a05:6402:714:: with SMTP id
- w20mr13253426edx.62.1630935602712; 
- Mon, 06 Sep 2021 06:40:02 -0700 (PDT)
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=QIGNGlP7xuh1YpQrt8nKCadP8+mm6b7v1eR+eryWOLs=;
+ b=MnN0oIkpytMS2bcnP/KudaiUgviJkyPwip9hadf4VY1ylYinnpwoPAZqp8KbiZf7Zz
+ QNBgz1BUU6nA1HaZGJ0Fxh4EaI1p3WYYvwK63tOrwRTAWWEKclH088sAEg3q/mEHEnRK
+ CstDQIAdolADbtmHvJZLFFNSdGZeZZlMugg5hgY6cR/Z2/VFzz+MlWeNWTjUs5klIWj/
+ VvDys8oVwD/BApnwuEDJHesVvU0FuOLI0dk13O+I5BlhDpttpfdRroKUBsYpqJ/oQJD8
+ LCYDeBFTosApzLyYwjZ1IjrE+K64iVTXSMq8Gt1X3Mr1/oWerla2K8J2fTZAPgEAsIT0
+ bT3Q==
+X-Gm-Message-State: AOAM533uizBrCUkQsY5tArXq7hJ6cZ4zKP6W4SYaiI9rBkCMzfobspmO
+ dsHuqw9onFGon+3xcuGBq7CVPw==
+X-Google-Smtp-Source: ABdhPJzrfFA8p9OPI0tVfxJ1kDUm7tGZtdxzBcqYdnZ10z8Jd6d1nStGkVs0BHGCW6muVZ0kf+1KWA==
+X-Received: by 2002:a5d:9409:: with SMTP id v9mr11897566ion.170.1630982222381; 
+ Mon, 06 Sep 2021 19:37:02 -0700 (PDT)
+Received: from ubuntu (public-nat-04.vpngate.v4.open.ad.jp. [219.100.37.236])
+ by smtp.gmail.com with ESMTPSA id
+ g14sm5667135ila.28.2021.09.06.19.36.58
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 06 Sep 2021 19:37:02 -0700 (PDT)
+Date: Tue, 7 Sep 2021 02:34:30 +0000
+From: Glenn Washburn <development@efficientek.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 3/3] cryptodisk: Move global variables into
+ grub_cryptomount_args struct
+Message-ID: <20210907023430.2eaff8a1@ubuntu>
+In-Reply-To: <YS0dMlguPOgAqwwu@tanuki>
+References: <cover.1629950544.git.development@efficientek.com>
+ <f06dfae49b9f1038dc8685a53374d95382f452fa.1629950544.git.development@efficientek.com>
+ <YS0dMlguPOgAqwwu@tanuki>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.8 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-References: <20210906124637.48eb8af5.olaf@aepfle.de>
-In-Reply-To: <20210906124637.48eb8af5.olaf@aepfle.de>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 6 Sep 2021 15:39:50 +0200
-Message-ID: <CAEaD8JPOEeAkrpWZAG-VyaaqXAbX3ca4L1pQeJiEc4wiZ2XWcw@mail.gmail.com>
-Subject: Re: submenu fails to see variables
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="00000000000040546005cb53c970"
-Received-SPF: pass client-ip=2a00:1450:4864:20::52b;
- envelope-from=phcoder@gmail.com; helo=mail-ed1-x52b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d2d;
+ envelope-from=development@efficientek.com; helo=mail-io1-xd2d.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -67,91 +81,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Sep 2021 13:40:06 -0000
+X-List-Received-Date: Tue, 07 Sep 2021 02:37:07 -0000
 
---00000000000040546005cb53c970
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Mon, 30 Aug 2021 20:02:26 +0200
+Patrick Steinhardt <ps@pks.im> wrote:
 
-Le lun. 6 sept. 2021 =C3=A0 12:49, Olaf Hering <olaf@aepfle.de> a =C3=A9cri=
-t :
+> On Thu, Aug 26, 2021 at 12:08:52AM -0500, Glenn Washburn wrote:
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/disk/cryptodisk.c | 26 +++++++++-----------------
+> >  include/grub/cryptodisk.h   |  3 +++
+> >  2 files changed, 12 insertions(+), 17 deletions(-)
+> > 
+> > diff --git a/grub-core/disk/cryptodisk.c
+> > b/grub-core/disk/cryptodisk.c index b6cf1835d..00a671a59 100644
+> > --- a/grub-core/disk/cryptodisk.c
+> > +++ b/grub-core/disk/cryptodisk.c
+> > @@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
+> >  
+> >  #endif
+> >  
+> > -static int check_boot, have_it;
+> > -static char *search_uuid;
+> > -
+> >  static void
+> >  cryptodisk_close (grub_cryptodisk_t dev)
+> >  {
+> > @@ -1014,7 +1011,7 @@ grub_cryptodisk_scan_device_real (const char
+> > *name, 
+> >    FOR_CRYPTODISK_DEVS (cr)
+> >    {
+> > -    dev = cr->scan (source, search_uuid, check_boot);
+> > +    dev = cr->scan (source, cargs->search_uuid, cargs->check_boot);
+> >      if (grub_errno)
+> >        return grub_errno;
+> >      if (!dev)
+> > @@ -1051,7 +1048,7 @@ grub_cryptodisk_scan_device_real (const char
+> > *name, 
+> >      grub_cryptodisk_insert (dev, name, source);
+> >  
+> > -    have_it = 1;
+> > +    cargs->found_uuid = 1;
+> >  
+> >      goto cleanup;
+> >    }
+> > @@ -1093,7 +1090,7 @@ grub_cryptodisk_cheat_mount (const char
+> > *sourcedev, const char *cheat) 
+> >    FOR_CRYPTODISK_DEVS (cr)
+> >    {
+> > -    dev = cr->scan (source, search_uuid, check_boot);
+> > +    dev = cr->scan (source, NULL, 0);
+> >      if (grub_errno)
+> >        return grub_errno;
+> >      if (!dev)
+> > @@ -1137,7 +1134,7 @@ grub_cryptodisk_scan_device (const char *name,
+> >    
+> >    if (err)
+> >      grub_print_error ();
+> > -  return have_it && search_uuid ? 1 : 0;
+> > +  return (cargs->found_uuid && cargs->search_uuid) ? 1 : 0;
+> >  }
+> >  
+> >  static grub_err_t
+> > @@ -1155,7 +1152,6 @@ grub_cmd_cryptomount (grub_extcmd_context_t
+> > ctxt, int argc, char **args) cargs.key_len =
+> > grub_strlen(state[3].arg); }
+> >  
+> > -  have_it = 0;
+> >    if (state[0].set) /* uuid */
+> >      {
+> >        grub_cryptodisk_t dev;
+> > @@ -1168,21 +1164,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t
+> > ctxt, int argc, char **args) return GRUB_ERR_NONE;
+> >  	}
+> >  
+> > -      check_boot = state[2].set;
+> > -      search_uuid = args[0];
+> > +      cargs.check_boot = state[2].set;
+> > +      cargs.search_uuid = args[0];
+> >        grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
+> > -      search_uuid = NULL;
+> >  
+> > -      if (!have_it)
+> > +      if (!cargs.found_uuid)
+> >  	return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such
+> > cryptodisk found"); return GRUB_ERR_NONE;
+> >      }
+> >    else if (state[1].set || (argc == 0 && state[2].set)) /* -a|-b */
+> >      {
+> > -      search_uuid = NULL;
+> > -      check_boot = state[2].set;
+> > +      cargs.check_boot = state[2].set;
+> >        grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
+> > -      search_uuid = NULL;
+> >        return GRUB_ERR_NONE;
+> >      }
+> >    else
+> > @@ -1194,8 +1187,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t
+> > ctxt, int argc, char **args) char *disklast = NULL;
+> >        grub_size_t len;
+> >  
+> > -      search_uuid = NULL;
+> > -      check_boot = state[2].set;
+> > +      cargs.check_boot = state[2].set;
+> >        diskname = args[0];
+> >        len = grub_strlen (diskname);
+> >        if (len && diskname[0] == '(' && diskname[len - 1] == ')')
+> > diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+> > index 1070140d9..11062f43a 100644
+> > --- a/include/grub/cryptodisk.h
+> > +++ b/include/grub/cryptodisk.h
+> > @@ -69,6 +69,9 @@ typedef gcry_err_code_t
+> >  
+> >  struct grub_cryptomount_args
+> >  {
+> > +  grub_uint32_t check_boot : 1;
+> > +  grub_uint32_t found_uuid : 1;
+> > +  char *search_uuid;
+> >    grub_uint8_t *key_data;
+> >    grub_size_t key_len;
+> >  };
+> 
+> Aren't these parameters in a different scope than the key data? These
+> are only used for device discovery via `scan()`, while the other ones
+> are for decrypting the key. Do we want to split those up into two
+> different structs?
 
-> For some reason global variables are not seen in a submenu {} section.
-> Does anyone happen to know why this behavior is useful?
->
-You need to export variable to make it visible in submenu
+This struct is meant to be used for any data passed to the crypto
+backend from cryptomount. All of those members are affected by
+cryptomount options. So this struct isn't about anything in particular,
+just a common set of data passed to the crypto backends via
+cryptomount. So I don't think two structs would improve anything here.
+Am I missing something?
 
->
-> Pseudocode:
->
-> set var=3Dval
-> menuentry "me" {
->  set
->  echo "var ${var}"
->  sleep 3
-> }
->
-> submenu "sm" {
->  set
->  echo "var ${var}"
->  sleep 3
-> }
->
-> Seen with grub 2.02 and 2.04.
->
->
-> Thanks,
-> Olaf
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Glenn
 
---00000000000040546005cb53c970
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le lun. 6 sept. 2021 =C3=A0 12:49, Olaf Hering &lt;<a =
-href=3D"mailto:olaf@aepfle.de">olaf@aepfle.de</a>&gt; a =C3=A9crit=C2=A0:<b=
-r></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
--left:1px #ccc solid;padding-left:1ex">For some reason global variables are=
- not seen in a submenu {} section.<br>
-Does anyone happen to know why this behavior is useful?<br></blockquote></d=
-iv></div><div dir=3D"auto">You need to export variable to make it visible i=
-n submenu</div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote cla=
-ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
-dding-left:1ex">
-<br>
-Pseudocode:<br>
-<br>
-set var=3Dval<br>
-menuentry &quot;me&quot; {<br>
-=C2=A0set<br>
-=C2=A0echo &quot;var ${var}&quot;<br>
-=C2=A0sleep 3<br>
-}<br>
-<br>
-submenu &quot;sm&quot; {<br>
-=C2=A0set<br>
-=C2=A0echo &quot;var ${var}&quot;<br>
-=C2=A0sleep 3<br>
-}<br>
-<br>
-Seen with grub 2.02 and 2.04.<br>
-<br>
-<br>
-Thanks,<br>
-Olaf<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
-
---00000000000040546005cb53c970--
 
