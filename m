@@ -1,72 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mNtkt-0001wQ-0T
-	for mharc-grub-devel@gnu.org; Wed, 08 Sep 2021 05:20:31 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58164)
+	id 1mNvUC-0000kH-6u
+	for mharc-grub-devel@gnu.org; Wed, 08 Sep 2021 07:11:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53264)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mNtkm-0001t5-Qx
- for grub-devel@gnu.org; Wed, 08 Sep 2021 05:20:27 -0400
-Received: from mail-vk1-xa2f.google.com ([2607:f8b0:4864:20::a2f]:33605)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <erwanaliasr1@gmail.com>)
- id 1mNtkk-0007RI-0H
- for grub-devel@gnu.org; Wed, 08 Sep 2021 05:20:24 -0400
-Received: by mail-vk1-xa2f.google.com with SMTP id j5so538266vki.0
- for <grub-devel@gnu.org>; Wed, 08 Sep 2021 02:20:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=LVfjuOWqc6HWsBEZijKpCBCmOgeeoJotIc9fdwILOKY=;
- b=nMLUc/GuJ+E5sXtWxBzMr/lES/Y8+IzGKmnEsYTFbaAj2mz5d1wLyQ9LIPu6YuNbWR
- tyHCg82nOWxXlCFXQ2pmiwn0jDFXWPGod6ptrKJZXHJ8upWw8Kwt2675xS682WZgOzzG
- GsIdM23mhq8K9mv49/ag2rJONW53THeZGWHNwg8lHQLTTCHRPhzK53tHxek61L1FFTRp
- 3I7R4s2amVu03ACQGzXCrpBRXQ0x08+iH0peyBkw6xDUw6XvvifInQfI62iTSRRTO9xs
- Y95FK2xMmph0Os+2o4DiSDInPoQqcdHH3JPhPW9ggueFLYmvKVaePx/tADOA/8xBnRkG
- CY+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=LVfjuOWqc6HWsBEZijKpCBCmOgeeoJotIc9fdwILOKY=;
- b=nQC990JDD6HL1pLY1wmruY9/L1vLgsKRLLPIuAqs35q3EOF4lM7oHJ3onR8RLdJ9uI
- x04w+XkfasHSb1loABfsiK6IAvM4G4XmWF1w2ybMaSfXEIaAy5+2hFHGPtyMbljlUN/e
- hLp25PeIBOTrx+fQgug6LS6m512vMziRhETjeAo2WeyiLPIf4HRC1oTUsnOde7+Hkp+W
- QB2B8hHVM/l0hYEe50KMZuhUlHJJt41ne8M3SFnG6hKbcY8S7O8FhsYT20rcTZtchYED
- zhAPl2cM9Lt2S7WEq4D8/CCoCULMZdcWCENOBcQ1i24h9phU6nOe95KXcis2/edwc8nF
- +lEg==
-X-Gm-Message-State: AOAM533EnemdRZvnvaBC0M2ruPdXefCD/z0wOpj6p7qXJYIj+7Tj5jan
- 8WAFPCxxvYDJNh81WZV58XOqmP0yykwiNTlJ/gA=
-X-Google-Smtp-Source: ABdhPJxceKEP+qUWJbZaQ6g/XDMizGF9/HuVrjOiKLiZ4QO8vTdtji+3R9AO670UN+h2jjVPlwKWX+GPTP+g8Wny6ME=
-X-Received: by 2002:a1f:a883:: with SMTP id r125mr1315813vke.23.1631092819938; 
- Wed, 08 Sep 2021 02:20:19 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mNvUA-0000k5-Mx
+ for grub-devel@gnu.org; Wed, 08 Sep 2021 07:11:22 -0400
+Received: from mout.gmx.net ([212.227.17.22]:55853)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mNvU6-0007ac-8o
+ for grub-devel@gnu.org; Wed, 08 Sep 2021 07:11:19 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1631099468;
+ bh=g2cnJSRoQEHQ4UWH4aeDms3AP4PUG6mxtnDRavJcbI0=;
+ h=X-UI-Sender-Class:From:To:Cc:Subject:Date;
+ b=OSBpSo0TPbLYNQLZxKgpQutMeCMwyn0xwAP3wOYPISyl3zYTd0F06Bc4S+XwR+Vyi
+ kANm5PuG6zonbXzeSAx/oYKxfkru9Ph/e4o9kUrOkJOTIsL+SlQ7XnjKJIttpDSpT5
+ gUfC04bkgKgCA3R4kBcsVjtJCLXLvMY2hAjFkY3U=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from ts7.local ([79.222.32.79]) by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MHXBp-1mB1KP2KSf-00DXux; Wed, 08
+ Sep 2021 13:11:08 +0200
+From: Thomas Schmitt <scdbackup@gmx.net>
+To: grub-devel@gnu.org, daniel.kiper@oracle.com, development@efficientek.com
+Cc: Thomas Schmitt <scdbackup@gmx.net>
+Subject: [PATCH] [PATCH] tests: Keep grub-fs-tester ziso9660 from failing for
+ wrong reasons
+Date: Wed,  8 Sep 2021 13:10:55 +0200
+Message-Id: <20210908111055.28915-1-scdbackup@gmx.net>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-References: <20210825133152.1165682-1-e.velu@criteo.com>
- <CAL2JzuxvRL+P3V9XyPk8zgetF9Soy0E7XeMM2x8RPiLpihLtVQ@mail.gmail.com>
- <20210826132616.dhhiwdowapcolrdr@omega.lan>
- <CAL2JzuzjSN06CmJd_HhF7R5t-CTXo-2XJ0DYEprm=0HiB2hMkA@mail.gmail.com>
- <20210830114850.kemzuknbe4nwzkip@omega.lan>
- <20210901124057.qqmqkjh7k3dkgnsv@tomti.i.net-space.pl>
- <20210902085649.zucibvxhnez2meys@omega.lan> <20210908012220.60a34a2a@ubuntu>
-In-Reply-To: <20210908012220.60a34a2a@ubuntu>
-From: Erwan Velu <erwanaliasr1@gmail.com>
-Date: Wed, 8 Sep 2021 11:20:08 +0200
-Message-ID: <CAL2JzuzswpVXtGodmKiNaUHN0MxMK2PnCivDGWvg-wgWOWSnfw@mail.gmail.com>
-Subject: Re: Where is the testing? (was: Re: [PATCH] fs/xfs: Avoid unreadble
- filesystem if V4 superblock)
-To: development@efficientek.com
-Cc: Carlos Maiolino <cmaiolino@redhat.com>,
- The development of GNU GRUB <grub-devel@gnu.org>, 
- Daniel Kiper <dkiper@net-space.pl>, Erwan Velu <e.velu@criteo.com>,
- javierm@redhat.com
-Content-Type: multipart/alternative; boundary="00000000000020d31e05cb7864c0"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a2f;
- envelope-from=erwanaliasr1@gmail.com; helo=mail-vk1-xa2f.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:ci5O7p7qjIO0p6YmTPMFbZ8LcnOGvADJSLPAb0QJXlLn3vwRAI/
+ K4zF6Gqq9vHxJJnrxf7fBH/88AJ8XzCpeAiXIdI27CPUfzQ3s4zX8pyiuaNOCcUUYjzZ3iP
+ iQSPv2dyv3LvbuzceNFqRkDl+Q6qVg4HMygGlqB2Jva0PhTi1jT6XdTTxkQahhMAiBjeiWZ
+ AQnnQFj9efFbjfloRoTqg==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:37khZEExIbg=:LhWnE1EmAjMr4XC3CFt5Cs
+ a0khtWONhzZNesMtknwwfeOggrZtxb9D4inu4k/JycutqhhOsldgzMekhE7u/tO3aRELF9txL
+ IizfvblwXVyDtaQGgDZrm+Pn+cMudljh7pjYelOUKlTJS4sloCp1QDRuHVTi2uPJdKz1BT9e2
+ 9mZk2/Kpq2uNDZXTlwJU0egABcCWiZeNmtrRc4G5IBu+mJasD72Jlt3bqiIlMNCcCo5OVazxV
+ pfcuyZoRY5OHqd1w1QygN68xedZ4BpVPcjHt+A0B0h7G/3PqGXc/4EECa7SQo1N2U6D2LmWRQ
+ sRWCuIW2QQ33Nm7yyaLJDYVJoEGQjupOpmWNp1AsO5riQV6nM9gE51duvC4p2jmFQ6iOF1lhO
+ M9G+tldd29XQrzKEijemLlHqbP/y8vV5kExaAZBLI4RvpM0eao1eusWZElvAIhPInO1uh875U
+ B8Atd/ocRiiLc5j1qqYPe+9OO+MlwleEeDAlGn3bAouKX23pdVJtszuaqf4if12XZ5MlyeEZ5
+ rbdC0PQTTbzTq3m2sGZ8Yhgh7TWfRoKazOGrJ+wa8FSk51p9VWofVNAkyA63IGkFIY0fe8pQh
+ dWWWva0hXYXTyNgxFhVAu6579xvCtIA9gUmyVzNkB2G/IlsnUlzUe50thYo+glCRnppkk+YEk
+ 28uOhc8jP9ep2WkCrDXIQBIBdI08a3b83oIEIG0fGEuKDmTuG1pNPRSuaF1mi1H9BFJ95l8gg
+ 9XJcxymvWR9hTb6E5LyXWhtIl0gZeQRAmIf1/3RQNW+QlAZblAlwBBIRPvmdgtcAtRDxy8xDW
+ nn1SSqSkQC62u8So4OTsGiIFaHAb9W7FK1NXTtWMCvzyi4EcVJyEZrIORGfWtCS3UamHa0gOS
+ hQR+f9d086aFwaP2WFEHB7Ztqy8QAYZ/u6tC3iVd77xwaSjzqI4/9eU8fYNMZDr/gjmU7ghW+
+ u8ddasjAhIYgd+T48+M9nC6xo37Kin3z2zyZs+dYsVh4eQZOYW33scvqwXkwiv49vyYBLscKD
+ eFLWToTf2cHBfIhyK2Ver0PgvKQE/zYkxMNKUrc/Fy2dUUxcI8YPJbsiu81rQ0kq1ITlXEbfI
+ CPEMtRPBf6xgBmaMsswM7X+LM1sVu/GGzgwrn/BjimM0qgFTXDAbyFaaQ==
+Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -80,176 +73,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Sep 2021 09:20:28 -0000
+X-List-Received-Date: Wed, 08 Sep 2021 11:11:23 -0000
 
---00000000000020d31e05cb7864c0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+The test for the ability to decompress zisofs encoded files is supposed
+to fail due to the lack of this ability in GRUB. But it fails early with
+  xorriso : FAILURE : -volid: Text too long (1650 > 32)
+because "ziso9660" is not in the list of filesystems which accept at most
+32 bytes in their FSLABEL. If this is fixed, the test returns false succes=
+s
+because the xorriso run does not produce any zisofs compressed files. A bu=
+g
+in xorriso causes a distracting warning about FSLABEL being too long for
+Joliet. Shortcommings of Joliet cause warnings about symbolic links.
 
-Le mer. 8 sept. 2021 =C3=A0 03:24, Glenn Washburn <development@efficientek.=
-com>
-a =C3=A9crit :
+So add "ziso9660" to the 32-byte FSLABEL list. Fix the xorriso run to
+produce compressed files which for now cause righteous failure of the test=
+.
+Remove the option to produce a Joliet filesystem tree in order to
+concentrate on testing zisofs decompression.
 
-> On Thu, 2 Sep 2021 10:56:49 +0200
-> Carlos Maiolino <cmaiolino@redhat.com> wrote:
->
-> > On Wed, Sep 01, 2021 at 02:40:57PM +0200, Daniel Kiper wrote:
-> > > CC-ing Javier...
-> > >
-> > > On Mon, Aug 30, 2021 at 01:48:50PM +0200, Carlos Maiolino wrote:
-> > > > Hi.
-> > > > On Mon, Aug 30, 2021 at 11:18:31AM +0200, Erwan Velu wrote:
-> > > > >    Good day list,
-> > > > >    Le jeu. 26 ao=C3=BBt 2021 =C3=A0 15:26, Carlos Maiolino
-> > > > > <[1]cmaiolino@redhat.com> a =C3=A9crit :
-> > > > >
-> > > > >      [..]
-> > > > >      Thanks for spotting this!
-> > > > >
-> > > > >    I'm adding the maintainers in CC. Carlos who commit the
-> > > > > patch I'm fixing, agreed on the content.
-> > > >
-> > > > I didn't test the patch itself yet, but I've reproduced the
-> > > > issue. I was quite sure I had tested this patch on a V4 fs, but
-> > > > looks like I miscalculated the sizing. Thanks again. I'll try to
-> > > > test the patch here asap.
-> > >
-> > > Did you test this patch? If yes may I add your Tested-by to it?
-> >
-> > Yup, patch works fine, just finished testing it, I was just trying to
-> > understand where/why I miscalculated the inode size on V4
-> > filesystems, and the reason was the same why Erwan split the
-> > last/first members of inode v2/v3 in two different unused structs.
-> >
-> > Feel free to add to the patch:
-> >
-> > Tested-by: Carlos Maiolino <cmaiolino@redhat.com>
->
-> It looks like the xfs_test test succeeds with tag grub-2.06-rc1a, fails
-> with tag grub-2.06, and succeeds with current master. Yes, as expected.
-> However, what this tells me is that no "make check" tests were done
-> before finalizing the 2.06 release. I was under the impression that that
-> was part of the release procedure. If its not, it would seem that we're
-> not using the tests at a time when they would have the most impact.
->
-> It is my understanding that we have travis-ci tests that get run (at
-> some point?), however they are only build tests and so would not have
-> caught this. It was precisely this scenario that I hoped to avoid by
-> doing more thorough continuous integration, which runs the extensive
-> array of "make check" tests, when I submitted the Gitlab-CI patch
-> series (which would've caught this automatically if it had been merged).
-> To me this scenario is the poster child for taking action on this
-> front. Can we make this a priority?
->
->
-That also triggers to me the question of the difficulty to make a release.
-I'm pretty new to this project but from my other experiences, I'm missing
-what prevents doing a stable branch per release to perform critical updates
-on them.
-I'm a big fan of how the Linux kernel manages this: once the commit is
-merged in master, it can be backported into the stable branches if the
-patch makes sense.
-Then, the stable branch can be released whenever it makes sense.
-This increases the maintenance burden (but can be delegated to dedicated
-people)  but gives users the insurance of having an up to date & secured
-product.
+Signed-off-by: Thomas Schmitt <scdbackup@gmx.net>
+=2D--
+ tests/util/grub-fs-tester.in | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-This topic was probably already addressed or questioned by the past
-soplease receive this as a simple questioning and not a straight criticism
-of the project maintenance.
+diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+index 4f581b638..a28e07295 100644
+=2D-- a/tests/util/grub-fs-tester.in
++++ b/tests/util/grub-fs-tester.in
+@@ -318,7 +318,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSEC=
+SIZE" 1); do
+ 		    FSLABEL=3D"grub_;/test=C3=A9=D1=82i u=F0=9F=98=81=F0=AF=A6=9D=F0=AF=
+=A6=99=D0=BA=D0=B8=D1=80=D0=B8rewfceniuewruevrewnuuireurevueurnievrewfne";=
+;
+  	            # FS LIMITATION: afs and iso9660 label is at most 32 UTF-8 =
+characters
+ 		x"afs" | xiso9660 | xrockridge | xrockridge_joliet\
+-                     | xiso9660_1999 | xrockridge_1999 | xrockridge_jolie=
+t_1999)
++		     | xiso9660_1999 | xrockridge_1999\
++		     | xrockridge_joliet_1999 | xziso9660)
+ 		     FSLABEL=3D"gr_;/=C3=A9=F0=AF=A6=9B=F0=AF=A6=9D=F0=9F=98=81=D0=BA=
+=D0=B8=D1=80=D0=B8=D1=82 u";;
+  	            # FS LIMITATION: bfs label is at most 32 UTF-8 characters
+  	            # OS LIMITATION: bfs label can't contain ; or /
+@@ -1024,7 +1025,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGS=
+ECSIZE" 1); do
+ 		    (cd "$MASTER"; find . | cpio -o -H "$(echo ${fs} | sed 's@^cpio_@@'=
+)" > "${FSIMAGEP}0.img" ) ;;
+ 		x"ziso9660")
+ 		    FSUUID=3D$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso -compliance rec_mtime -set_filter_r --zisofs -- -zisofs def=
+ault -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -R -J -joli=
+et-long -V "$FSLABEL" --modification-date=3D$(echo ${FSUUID} | sed 's/-//g=
+;') -o "${FSIMAGEP}0.img"  -- -set_filter_r --zisofs -- -zisofs default -a=
+dd /=3D"$MASTER" ;;
++		    xorriso -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-l=
+evel 3 -graft-points -R -V "$FSLABEL" --modification-date=3D$(echo ${FSUUI=
+D} | sed 's/-//g;') -o "${FSIMAGEP}0.img" -- -add /=3D"$MASTER" -- -zisofs=
+ default -set_filter_r --zisofs / -- ;;
+ 		x"iso9660")
+ 		    FSUUID=3D$(date -u +%Y-%m-%d-%H-%M-%S-00);
+ 		    xorriso --rockridge off -compliance rec_mtime -as mkisofs $XORRISOF=
+S_CHARSET -iso-level 3 -graft-points -V "$FSLABEL" --modification-date=3D$=
+(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /=3D"$MASTER"  ;;
+=2D-
+2.20.1
 
---00000000000020d31e05cb7864c0
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote">=
-<div dir=3D"ltr" class=3D"gmail_attr">Le=C2=A0mer. 8 sept. 2021 =C3=A0=C2=
-=A003:24, Glenn Washburn &lt;<a href=3D"mailto:development@efficientek.com"=
->development@efficientek.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquo=
-te class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px =
-solid rgb(204,204,204);padding-left:1ex">On Thu, 2 Sep 2021 10:56:49 +0200<=
-br>
-Carlos Maiolino &lt;<a href=3D"mailto:cmaiolino@redhat.com" target=3D"_blan=
-k">cmaiolino@redhat.com</a>&gt; wrote:<br>
-<br>
-&gt; On Wed, Sep 01, 2021 at 02:40:57PM +0200, Daniel Kiper wrote:<br>
-&gt; &gt; CC-ing Javier...<br>
-&gt; &gt; <br>
-&gt; &gt; On Mon, Aug 30, 2021 at 01:48:50PM +0200, Carlos Maiolino wrote:<=
-br>
-&gt; &gt; &gt; Hi.<br>
-&gt; &gt; &gt; On Mon, Aug 30, 2021 at 11:18:31AM +0200, Erwan Velu wrote:<=
-br>
-&gt; &gt; &gt; &gt;=C2=A0 =C2=A0 Good day list,<br>
-&gt; &gt; &gt; &gt;=C2=A0 =C2=A0 Le jeu. 26 ao=C3=BBt 2021 =C3=A0 15:26, Ca=
-rlos Maiolino<br>
-&gt; &gt; &gt; &gt; &lt;[1]<a href=3D"mailto:cmaiolino@redhat.com" target=
-=3D"_blank">cmaiolino@redhat.com</a>&gt; a =C3=A9crit :<br>
-&gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt;=C2=A0 =C2=A0 =C2=A0 [..]<br>
-&gt; &gt; &gt; &gt;=C2=A0 =C2=A0 =C2=A0 Thanks for spotting this!<br>
-&gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt;=C2=A0 =C2=A0 I&#39;m adding the maintainers in CC. Carl=
-os who commit the<br>
-&gt; &gt; &gt; &gt; patch I&#39;m fixing, agreed on the content.<br>
-&gt; &gt; &gt;<br>
-&gt; &gt; &gt; I didn&#39;t test the patch itself yet, but I&#39;ve reprodu=
-ced the<br>
-&gt; &gt; &gt; issue. I was quite sure I had tested this patch on a V4 fs, =
-but<br>
-&gt; &gt; &gt; looks like I miscalculated the sizing. Thanks again. I&#39;l=
-l try to<br>
-&gt; &gt; &gt; test the patch here asap.<br>
-&gt; &gt; <br>
-&gt; &gt; Did you test this patch? If yes may I add your Tested-by to it?<b=
-r>
-&gt; <br>
-&gt; Yup, patch works fine, just finished testing it, I was just trying to<=
-br>
-&gt; understand where/why I miscalculated the inode size on V4<br>
-&gt; filesystems, and the reason was the same why Erwan split the<br>
-&gt; last/first members of inode v2/v3 in two different unused structs.<br>
-&gt; <br>
-&gt; Feel free to add to the patch:<br>
-&gt; <br>
-&gt; Tested-by: Carlos Maiolino &lt;<a href=3D"mailto:cmaiolino@redhat.com"=
- target=3D"_blank">cmaiolino@redhat.com</a>&gt;<br>
-<br>
-It looks like the xfs_test test succeeds with tag grub-2.06-rc1a, fails<br>
-with tag grub-2.06, and succeeds with current master. Yes, as expected.<br>
-However, what this tells me is that no &quot;make check&quot; tests were do=
-ne<br>
-before finalizing the 2.06 release. I was under the impression that that<br=
->
-was part of the release procedure. If its not, it would seem that we&#39;re=
-<br>
-not using the tests at a time when they would have the most impact.<br>
-<br>
-It is my understanding that we have travis-ci tests that get run (at<br>
-some point?), however they are only build tests and so would not have<br>
-caught this. It was precisely this scenario that I hoped to avoid by<br>
-doing more thorough continuous integration, which runs the extensive<br>
-array of &quot;make check&quot; tests, when I submitted the Gitlab-CI patch=
-<br>
-series (which would&#39;ve caught this automatically if it had been merged)=
-.<br>
-To me this scenario is the poster child for taking action on this<br>
-front. Can we make this a priority?<br>
-<br></blockquote></div><div class=3D"gmail_quote"><br></div><div class=3D"g=
-mail_quote">That also triggers to me the question of the difficulty to make=
- a release.</div><div class=3D"gmail_quote">I&#39;m pretty new to this proj=
-ect but from my other experiences, I&#39;m missing what prevents doing a st=
-able branch per release to perform critical updates on them.</div><div clas=
-s=3D"gmail_quote">I&#39;m a big fan of how the Linux kernel manages this: o=
-nce the commit is merged in master, it can be backported into the stable br=
-anches if the patch makes sense.</div><div class=3D"gmail_quote">Then, the =
-stable branch can be released whenever it makes sense.</div><div class=3D"g=
-mail_quote">This increases the maintenance burden (but can be delegated to =
-dedicated people)=C2=A0 but gives users the insurance of having an up to da=
-te &amp; secured product.</div><div class=3D"gmail_quote"><br></div><div cl=
-ass=3D"gmail_quote">This topic was probably already addressed or questioned=
- by the past soplease receive this as a simple questioning and not a straig=
-ht criticism of the project maintenance.<br></div></div>
-
---00000000000020d31e05cb7864c0--
 
