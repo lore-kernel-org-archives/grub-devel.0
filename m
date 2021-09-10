@@ -1,46 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mOU1Z-0001go-F6
-	for mharc-grub-devel@gnu.org; Thu, 09 Sep 2021 20:04:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53356)
+	id 1mObN3-0001TQ-6B
+	for mharc-grub-devel@gnu.org; Fri, 10 Sep 2021 03:54:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37976)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mOU1T-0001fm-0j
- for grub-devel@gnu.org; Thu, 09 Sep 2021 20:04:05 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:35148)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mOU1Q-0008Qq-4T
- for grub-devel@gnu.org; Thu, 09 Sep 2021 20:04:02 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50812 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2114763AbhIJADv (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 10 Sep 2021 02:03:51 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 10 Sep 2021 02:03:45 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Daniel Axtens <dja@axtens.net>
-Cc: Patrick Steinhardt <ps@pks.im>, grub-devel@gnu.org,
- Leif Lindholm <leif@nuviainc.com>, Stefan Berger <stefanb@linux.ibm.com>
-Subject: Re: [PATCH v3 2/6] mm: Allow dynamically requesting additional
- memory regions
-Message-ID: <20210910000345.oyrb4g3vqv7c43h7@tomti.i.net-space.pl>
-References: <cover.1629025332.git.ps@pks.im>
- <3f0ec2a76c1b3aa722efdd540b4d3ecce1789750.1629025332.git.ps@pks.im>
- <87sfyo5p3b.fsf@dja-thinkpad.axtens.net>
- <20210902124012.jg672of3psba4ie3@tomti.i.net-space.pl>
- <87pmtm3yfc.fsf@dja-thinkpad.axtens.net>
+ (Exim 4.90_1) (envelope-from <krzysztof.a.nowicki@gmail.com>)
+ id 1mObN1-0001Qs-14
+ for grub-devel@gnu.org; Fri, 10 Sep 2021 03:54:47 -0400
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630]:35780)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <krzysztof.a.nowicki@gmail.com>)
+ id 1mObMz-0004Ik-EG
+ for grub-devel@gnu.org; Fri, 10 Sep 2021 03:54:46 -0400
+Received: by mail-pl1-x630.google.com with SMTP id bb10so636348plb.2
+ for <grub-devel@gnu.org>; Fri, 10 Sep 2021 00:54:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=M9Lk1sto9XVQyqVL3yWCFloHJ65WD8TB3kBkQADWysM=;
+ b=BGLo4caxlEToBWBmHEgIJfVX6o/AVu5ePNR+50eJ9IvHx1mrFbI1Dv51AQHe3y48c8
+ qobbBMRvbEzhEpJygUuceEsXoLVUjJUzZfUYlfP05zQm0uhN7GaGLC8UsRIte0WbpyBa
+ 4b4ML2nEuz4pvfygc1zUOoUYZbj+KjzyfM2tcBlgWEJy+fs/oq/F7yV9301aPOoWcdv9
+ k9InL4dp5zaM35YfPXjH3/UtXXVvPDgZ/olKKKScovOntWNebn2kGfTEPGME2N4NRm0f
+ pMxIH5SxS4Nd3yIk6NcCVwR2yYnn9uDnrqTrP48B8SuNH7ZfiKQeOrEHAPi6xVs9nyYP
+ HIHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=M9Lk1sto9XVQyqVL3yWCFloHJ65WD8TB3kBkQADWysM=;
+ b=zXvIRuZhsuGiJuvJkwiAGDPHZGCBI/u7QuurtIAVW356k3c5yjacVIxN8HB/fr3E/c
+ 725LQFPxgPOKCgbwbxS1KbeegYGUW6Z4pqybpKmu88jjmXNU1P8xVJDFennwUhq3BAW5
+ QC3cqfKfI6ZHroDrdLFe5VTqmvrQe+EcpGKi+3VwcSW/2xUn8MfY2tfjvlTHBeVLyr/y
+ QzkWEwuRLqYIyBhbv4FQCMnSSV0Rmo0x3N5US2F/Z5jO2uS0cJ5qv9eVSw2PU/WVgMPL
+ LCFEi/bdfLmRp6YbzCTpT6AHdUVzXDit4UJN+aV3SvDPDAhjaSs2ktM9SJXcoTwHZ8xS
+ 6keA==
+X-Gm-Message-State: AOAM530RaPJmpt3oXKd6x/kg/4C+hJregQrt9wyg/FJhUoGGpA0Xd6hF
+ XqILFIzynlV7CzPfyndd/iJR/fgMito=
+X-Google-Smtp-Source: ABdhPJzLYi3Kq6eZ338jylnDOIr9rYowvMQzQAsYXLz9OdDckC2XksTv3fYGO6n8QTUXjpS8A3DI+g==
+X-Received: by 2002:a17:902:bb10:b0:13a:3cc4:8242 with SMTP id
+ im16-20020a170902bb1000b0013a3cc48242mr6385870plb.58.1631260481314; 
+ Fri, 10 Sep 2021 00:54:41 -0700 (PDT)
+Received: from fozzie.emea.nsn-net.net
+ (178.43.233.44.ipv4.supernova.orange.pl. [178.43.233.44])
+ by smtp.gmail.com with ESMTPSA id w17sm4176046pfq.111.2021.09.10.00.54.38
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 10 Sep 2021 00:54:41 -0700 (PDT)
+From: Krzysztof Nowicki <krzysztof.a.nowicki@gmail.com>
+X-Google-Original-From: Krzysztof Nowicki <krzysztof.nowicki@nokia.com>
+To: grub-devel@gnu.org
+Cc: Krzysztof Nowicki <krzysztof.nowicki@nokia.com>
+Subject: [PATCH] fs/ext2.c: fix handling of missing sparse extent leafs
+Date: Fri, 10 Sep 2021 09:54:31 +0200
+Message-Id: <20210910075431.3029074-1-krzysztof.nowicki@nokia.com>
+X-Mailer: git-send-email 2.31.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87pmtm3yfc.fsf@dja-thinkpad.axtens.net>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::630;
+ envelope-from=krzysztof.a.nowicki@gmail.com; helo=mail-pl1-x630.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -54,101 +76,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Sep 2021 00:04:06 -0000
+X-List-Received-Date: Fri, 10 Sep 2021 07:54:47 -0000
 
-On Mon, Sep 06, 2021 at 06:23:19PM +1000, Daniel Axtens wrote:
-> >>    I think you get away with this on EFI because you use BYTES_TO_PAGES
-> >>    and get page-aligned memory, but I think you should probably round up
-> >>    to the next power of 2 for smaller allocations or to the next page or
-> >>    so for larger allocations.
-> >
-> > I think we could allocate at least e.g. 128 MiB from firmware if there is
-> > not enough memory available in the GRUB mm. This way we would avoid frequent
-> > calls to firmware and could satisfy requests for larger alignments.
->
-> 128 MiB and 64 MiB cause some tests to fail (cannot allocate memory in echo1
-> or compression tests because there isn't enough free memory to get a
-> 64MiB chunk). 32 MiB chunk size seems to work and seems fast enough.
+When a file on ext4 is stored as sparse the data belonging to
+zero-filled blocks is not written to storage and the extent map is
+missing entries for these blocks. Such case can happen both for depth
+0 extents (leafs) as well as higher-level tables.
 
-Nice...
+Consider a scenario of a file which has a zero-filled
+beginning (e.g. ISO image). In such case real data starts at block
+8. If such a file is stored using 2-level extent structure the extent
+list in the inode will be depth 1 and will have an entry to a depth
+0 (leaf) extent header for blocks 8-n.
 
-> [It's a bit hard to tell because at some point in time time the powerpc
-> machine stopped shutting down when we got to the end of the tests. oh
-> well.]
+Unfortunately existing GRUB2 ext2 driver is only able to handle
+missing entries in leaf extent tables, for which the
+grub_ext2_read_block() function returns 0. In case the whole leaf
+extent list is missing for a block the function fails with "invalid
+extent" error.
 
-Ohhh... :-(
+The fix for this problem relies on the grub_ext4_find_leaf() helper
+function to distinguish two error cases: missing extent and error
+walking through the extent tree. The existing error message is raised
+only for the latter case, while for the missing leaf extent zero is
+returned from grub_ext2_read_block() indicating a sparse block.
 
-> >>  - After fixing that in the ieee1275 code, all_functional_test
-> >>    hangs trying to run the cmdline_cat test. I think this is from a slow
-> >>    algorithm somewhere - the grub allocator isn't exactly optimised for
-> >>    a proliferation of regions.
-> >
-> > Could you try the solution proposed above? Maybe it will solve problem of
-> > frequent additions of memory to the GRUB mm.
-> >
-> >>  - I noticed that nearly all the allocations were under 1MB. This seems
-> >>    inefficient for a trip out to firmware. So I made the ieee1275 code
-> >>    allocate at least max(4MB, (size of allocation rounded up nearest
-> >>    1MB) + 4kB). This makes the tests run with only the usual failures,
-> >>    at least on pseries with debug on... still chasing some bugs beyond
-> >>    that.
-> >
-> > Yeah, this is similar to what I proposed above. Though I would want to see
-> > larger numbers tested as I said earlier.
-> >
-> >>  - The speed impact depends on the allocation size. I'll post something
-> >>    on that tomorrow, hopefully, but larger minimum allocations work
-> >>    noticably better.
-> >>
-> >>  - We only have 4GB max to play with because (at least) powerpc-ieee1275
-> >>    is technically defined to be 32 bit. So I'm a bit nervous about
-> >>    further large allocations unless we have a way to release them back
-> >>    to _firmware_, not just to grub.
-> >
-> > Ugh... This can be difficult. I am not sure the GRUB mm is smart enough
-> > to release memory regions if they are not used anymore by it.
-> >
-> >> I would think a better overall approach would be to allocate the 1/4 of
-> >> ram when grub starts, and create a whole new interface for large slabs
-> >
-> > I am not very happy with allocating 1/4 of memory at start of the day.
-> > I think allocating larger chunks of memory from firmware should be
-> > enough to make things working as expected.
->
-> Maybe the per-platform memory chunk allocator just needs to be smart
-> enough to make sure that there is enough memory left over to load a
-> "normal sized" kernel and initrd... although the sizes of distro images
-> keep going up so that's going to be a bit fraught.
->
-> >> of memory that are directly allocated from, and directly returned to,
-> >> the firmware.
->
-> I still would really prefer to bypass grub mm completely as described in
-> my other mail. If we are able to give memory back to fw, we can claim
-> 1GB chunks (on SLOF, PFW is going to be another issue) without having to
-> worry about where we put them and if we have enough memory to load a
-> kernel or initrd. It makes it much harder accidentally render your
-> system unbootable.
+Signed-off-by: Krzysztof Nowicki <krzysztof.nowicki@nokia.com>
+---
+ grub-core/fs/ext2.c | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-I like your approach because you can return memory to the firmware (the
-situation in the UEFI is simpler because all memory allocated by the
-GRUB and in general by UEFI applications should be marked, usually, as
-"loader data" in UEFI memory map; then after EBS "loader data" should be
-treated as free memory; so, we do not need to return allocated memory
-regions to the UEFI explicitly; I am not sure it is possible in IEEE 1275
-firmware). However, I think your solution have at least two problems:
-  - if you skip GRUB mm you cannot use relocator which means you cannot
-    load and use big initrds,
-  - you add third family of memory management functions to the GRUB.
+diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c
+index ac33bcd68..884ffaa97 100644
+--- a/grub-core/fs/ext2.c
++++ b/grub-core/fs/ext2.c
+@@ -407,13 +407,15 @@ grub_ext2_blockgroup (struct grub_ext2_data *data, grub_uint64_t group,
+ 			 sizeof (struct grub_ext2_block_group), blkgrp);
+ }
+ 
+-static struct grub_ext4_extent_header *
++static grub_err_t
+ grub_ext4_find_leaf (struct grub_ext2_data *data,
+                      struct grub_ext4_extent_header *ext_block,
+-                     grub_uint32_t fileblock)
++                     grub_uint32_t fileblock,
++                     struct grub_ext4_extent_header **leaf)
+ {
+   struct grub_ext4_extent_idx *index;
+   void *buf = NULL;
++  *leaf = NULL;
+ 
+   while (1)
+     {
+@@ -426,7 +428,10 @@ grub_ext4_find_leaf (struct grub_ext2_data *data,
+ 	goto fail;
+ 
+       if (ext_block->depth == 0)
+-        return ext_block;
++        {
++          *leaf = ext_block;
++          return GRUB_ERR_NONE;
++        }
+ 
+       for (i = 0; i < grub_le_to_cpu16 (ext_block->entries); i++)
+         {
+@@ -435,7 +440,10 @@ grub_ext4_find_leaf (struct grub_ext2_data *data,
+         }
+ 
+       if (--i < 0)
+-	goto fail;
++        {
++          grub_free (buf);
++          return GRUB_ERR_NONE;
++        }
+ 
+       block = grub_le_to_cpu16 (index[i].leaf_hi);
+       block = (block << 32) | grub_le_to_cpu32 (index[i].leaf);
+@@ -452,7 +460,7 @@ grub_ext4_find_leaf (struct grub_ext2_data *data,
+     }
+  fail:
+   grub_free (buf);
+-  return 0;
++  return GRUB_ERR_BAD_FS;
+ }
+ 
+ static grub_disk_addr_t
+@@ -474,13 +482,16 @@ grub_ext2_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+       int i;
+       grub_disk_addr_t ret;
+ 
+-      leaf = grub_ext4_find_leaf (data, (struct grub_ext4_extent_header *) inode->blocks.dir_blocks, fileblock);
+-      if (! leaf)
++      if (grub_ext4_find_leaf (data, (struct grub_ext4_extent_header *) inode->blocks.dir_blocks, fileblock, &leaf))
+         {
+           grub_error (GRUB_ERR_BAD_FS, "invalid extent");
+           return -1;
+         }
+ 
++      if (!leaf)
++        /* Leaf for the given block is absent (i.e. sparse) */
++        return 0;
++
+       ext = (struct grub_ext4_extent *) (leaf + 1);
+       for (i = 0; i < grub_le_to_cpu16 (leaf->entries); i++)
+         {
+-- 
+2.31.1
 
-So, I would still try to use mm. However, maybe we should improve
-algorithm which allocates memory at the GRUB init. In general we should
-have after init enough memory in the GRUB to store <handwaving> mm
-structures which describe whole or most of system memory plus an amount
-of RAM needed to run loaded core.img </handwaving>. Then I think we
-should stop seeing "firmware allocation" failures in later phases. The
-tricky part here is an algorithm which properly estimates initial memory
-requirements.
-
-Daniel
 
