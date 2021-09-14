@@ -1,73 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mQD1V-00033M-AG
-	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2021 14:19:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54912)
+	id 1mQE4Q-0000S8-HU
+	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2021 15:26:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41024)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mQD1S-00030M-Pg
- for grub-devel@gnu.org; Tue, 14 Sep 2021 14:19:11 -0400
-Received: from mail-ot1-x334.google.com ([2607:f8b0:4864:20::334]:43779)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mQD1Q-0003zF-52
- for grub-devel@gnu.org; Tue, 14 Sep 2021 14:19:10 -0400
-Received: by mail-ot1-x334.google.com with SMTP id
- x10-20020a056830408a00b004f26cead745so19821773ott.10
- for <grub-devel@gnu.org>; Tue, 14 Sep 2021 11:19:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=vpc9I2rj5/+z5H1hW5ZC1G5PESKPjiGC1Ooo3ShydoU=;
- b=IAR2+AsmhVH/TEyKcmMXP7DGNFIvFntAkhmGpc1X1v2qsA8urKHAvMi0uTlI6MTaOX
- UWaOnWwPza3pyV9bj+TYsJpOY+Rp3vlTgytkbQxbFZNA9mhhKG9UQy4uTlQs7z6p72Rf
- 2XQl5zQq7COCdbbMOtpd3WEq38WvUZw4EpxD+hRTZKGVXv7xUzQFKhb3ajl/UCD+lxzW
- D/o7TpKvpuqyjxY1EgRqQ3RPnK7XqJ8M9QAcj1ep7Co8k5s/+3Lvoxq06iTrd9ZHS1+V
- eiJflUHyDZVIMbdMZypiLWIwIRyUngXC+IDkoQz3FgAB6bDWRr6XpdQoE7TdIvWLvGk8
- AMEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=vpc9I2rj5/+z5H1hW5ZC1G5PESKPjiGC1Ooo3ShydoU=;
- b=yfY+cp73ohQRvncB/S0gY/CFoAQlotrDAtFLEkDzqZNRvOzd02+ikN2Cb9FUeh3nel
- 99ziJ3fA3qMFc8a7oA5KFG4iDXk/WJ09QveROJcnUMg1HwT55TacptqYcfF4+fc8OIKo
- T6QPyApQb7Tr5k5EMFc8dR3hCb1FGvmV1kOCF3NWkQbkBxuQKE15152JVgnjdl2EyV7E
- rTr05W6Zbl6MFUtSvPbwxCSltZEE10IGtfPfrTmISJrwYGW8Zdap28vY1pK/rq3VYL46
- wbJkWzbav1Za067x15u904WDbxBD1GQmfnGvGy1a9d5GH5BGIiRIYzMIU+jDQCV+h6Ji
- cCBQ==
-X-Gm-Message-State: AOAM530OmOcr/Vcj3dBNQAP/W9PX23QoDrdD7lTtZMoTlyZFyLKbuh9Y
- XfPbXgSLWVI+PNONkozYlecT5Q==
-X-Google-Smtp-Source: ABdhPJyVjAnc0CL/aPVuyAFDvfeaC8I8tX0i3urDfzZlg+iR9EnI6iI9mOiRvtrnjhz/xbXrtgZuyg==
-X-Received: by 2002:a05:6830:438d:: with SMTP id
- s13mr16134944otv.308.1631643546513; 
- Tue, 14 Sep 2021 11:19:06 -0700 (PDT)
-Received: from ubuntu ([2806:103e:1d:2421:bf4a:e8ea:b57:7e94])
- by smtp.gmail.com with ESMTPSA id w10sm2512454oiv.14.2021.09.14.11.19.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 14 Sep 2021 11:19:06 -0700 (PDT)
-Date: Tue, 14 Sep 2021 18:19:03 +0000
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
- Peter Jones <pjones@redhat.com>
-Subject: Re: [PATCH] udf: Fix regression which is preventing symlink access
-Message-ID: <20210914181903.79ee0ee2@ubuntu>
-In-Reply-To: <20210914142755.mraorb7nhh3tzbfr@tomti.i.net-space.pl>
-References: <20210910160323.1247372-1-development@efficientek.com>
- <20210914142755.mraorb7nhh3tzbfr@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.8 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <chris@z9.de>) id 1mQE4O-0000Nv-Vc
+ for grub-devel@gnu.org; Tue, 14 Sep 2021 15:26:16 -0400
+Received: from mx.link-goe.de ([185.199.217.181]:34255)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <chris@z9.de>) id 1mQE4M-0006Sg-9h
+ for grub-devel@gnu.org; Tue, 14 Sep 2021 15:26:16 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=ween.de;
+ s=mx; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:
+ From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:
+ List-Owner:List-Archive; bh=SWFaS4HyMiig8wiZLVk70gdwbFbbQ/cvzYF18AlIJP4=; b=V
+ JGtZiagIt+4QQSPOMcvbMXYbG3N3gWsTrSjEzgVEpS3TJpFl2sH1k4o2l5fL5kfWUdXrSkpaDOIqB
+ L+TfBPIiYIJol0MwZyfVT0pTL79zLBMWoLYdG+/SjcyZv7XhFUPcHPBqojjbEZYcqwVPSsKAV9OkB
+ R5QOapY/TCYOKGFQ=;
+From: chris@z9.de
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, alexander.burmashev@oracle.com, phcoder@gmail.com,
+ Chris Vogel <chris@z9.de>
+Subject: [PATCH] templates: Add GRUB_CMDLINE_LINUX_RECOVERY
+Date: Tue, 14 Sep 2021 21:25:06 +0200
+Message-Id: <20210914192506.64480-1-chris@z9.de>
+X-Mailer: git-send-email 2.30.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::334;
- envelope-from=development@efficientek.com; helo=mail-ot1-x334.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=185.199.217.181; envelope-from=chris@z9.de;
+ helo=mx.link-goe.de
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -81,135 +48,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Sep 2021 18:19:11 -0000
+X-List-Received-Date: Tue, 14 Sep 2021 19:26:17 -0000
 
-On Tue, 14 Sep 2021 16:27:55 +0200
-Daniel Kiper <dkiper@net-space.pl> wrote:
+From: Chris Vogel <chris@z9.de>
 
-> On Fri, Sep 10, 2021 at 04:03:23PM +0000, Glenn Washburn wrote:
-> > This code was broken by commit 3f05d693 ("malloc: Use overflow
-> > checking primitives where we do complex allocations"), which added
-> > overflow checking in many areas. The problem here is that the
-> > changes update the local variable sz, which was already in use and
-> > which was not updated before the change. So the code using sz was
-> > getting a different value of than it would have previously for the
-> > same UDF image. This causes the logic getting the destination of
-> > the symlink to not realize that its gotten the full destination,
-> > but keeps trying to read past the end of the destination. The bytes
-> > after the end are generally NULL padding bytes, but that's not a
-> > valid component type (ECMA-167 14.16.1.1). So grub_udf_read_symlink
-> > branches to error logic, returning NULL, instead of the symlink
-> > destination path.
-> >
-> > The result of this bug is that the UDF filesystem tests were
-> > failing in the symlink test with the grub-fstest error message:
-> >
-> >     grub-fstest: error: cannot open `(loop0)/sym': invalid symlink.
-> >
-> > This change stores the result of doubling sz in another local
-> > variable s, so as not to modify sz. Also remove unnecessary
-> > grub_add, which increased the output by 1 to account for a NULL
-> > byte. This isn't needed because an output buffer of size twice sz
-> > is already guaranteed to be more than enough to contain the path
-> > components converted to UTF-8. The worst case upper- bound for the
-> > needed output buffer size is (sz-4)*1.5, where 4 is the size
-> 
-> I think 4 comes from ECMA-167 spec. Could you add a reference to it
-> here? The number of paragraph would be perfect...
+When generating grub.cfg using grub-mkconfig and the scripts 10_linux and
+20_linux_xen there is no way to add kernel command line parameters _only_ to
+the recovery entries generated.
 
-Its 14.16.1 basically in the same place as the reference earlier, which
-is why I didn't include it. But, yes, I can include it.
+This is needed to e.g. start a debug shell in installations using systemd
+using the kernel command line parameter "systemd.debug-shell" or to recover
+in a system with encrypted root in situations where the decryption of the
+root filesystem per crypttab in the intiramfs image is broken and the recovery
+entry should contain informations about how to decrypt the rootfs (cryptopts=).
 
-> > of a path component header and 1.5 is the maximum growth in bytes
-> > when converting from 2-byte unicode code-points to UTF-8 (from 2
-> > bytes to 3).
-> 
-> Could you explain how did you come up with the 1.5 value? It would be
-> nice if you refer to a spec or something like that.
+This patch does not change the default behaviour of grub if
+GRUB_CMDLINE_LINUX_RECOVERY is not set.
 
-There is no spec that I know of (but would be happy to know of one). Its
-something I've deduced based on my understanding of Unicode, UTF-8, and
-UTF-16. All unicode code points less than or equal to 2 bytes (code
-points <0x10000) can be represented in UTF-8 by a maximum of 3 bytes
-[1]. Longer UTF-16 encodings don't matter because those will be 4 bytes
-or longer. The maximum number of bytes for a UTF-8 encoding of a unicode
-code point is 4 bytes. So the longer UTF-16 encodings can only be equal
-to or longer than the UTF-8 encoding, thus the UTF-16 -> UTF-8 would be
-shrinking or maintaining the length of the original byte string. Since
-the worst case growth is 2 bytes to 3, that's 1.5 times the original
-string size. QED.
+If GRUB_CMDLINE_LINUX_RECOVERY is set and the generated recovery entry should
+include the kernel parameter 'single' the parameter must be explicitly included
+in GRUB_CMDLINE_LINUX_RECOVERY.
 
-Do you want all that in there? I could just remove that part about the
-1.5 too.
+As far as I know all credits for the idea and the initial implementation go to
+Kyle Ranking of Purism.
 
-Here's an SO question that addresses this. Yes, unofficial, but I think
-adds some weight as to the correctness of the logic above.
+Signed-off-by: Chris Vogel <chris@z9.de>
+---
+ docs/grub.texi              | 8 ++++++++
+ util/grub-mkconfig.in       | 1 +
+ util/grub.d/10_linux.in     | 6 +++++-
+ util/grub.d/20_linux_xen.in | 6 +++++-
+ 4 files changed, 19 insertions(+), 2 deletions(-)
 
-https://stackoverflow.com/questions/55056322/maximum-utf-8-string-size-given-utf-16-size
+diff --git a/docs/grub.texi b/docs/grub.texi
+index f8b4b3b21..8b5482ee1 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1411,6 +1411,14 @@ entry for recovery mode.  This option lists command-line arguments to add
+ only to the default menu entry, after those listed in
+ @samp{GRUB_CMDLINE_LINUX}.
+ 
++@item GRUB_CMDLINE_LINUX_RECOVERY
++Unless @samp{GRUB_DISABLE_RECOVERY} is set to @samp{true}, two menu
++entries will be generated for each Linux kernel: one default entry and one
++entry for recovery mode.
++This option lists command-line arguments to add only to the recovery menu
++entry, before those listed in @samp{GRUB_CMDLINE_LINUX}.
++The default is @samp{single}.
++
+ @item GRUB_CMDLINE_NETBSD
+ @itemx GRUB_CMDLINE_NETBSD_DEFAULT
+ As @samp{GRUB_CMDLINE_LINUX} and @samp{GRUB_CMDLINE_LINUX_DEFAULT}, but for
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index f8cbb8d7a..c3ea7612e 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -225,6 +225,7 @@ export GRUB_DEFAULT \
+   GRUB_DISTRIBUTOR \
+   GRUB_CMDLINE_LINUX \
+   GRUB_CMDLINE_LINUX_DEFAULT \
++  GRUB_CMDLINE_LINUX_RECOVERY \
+   GRUB_CMDLINE_XEN \
+   GRUB_CMDLINE_XEN_DEFAULT \
+   GRUB_CMDLINE_LINUX_XEN_REPLACE \
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index e8b01c0d0..af51ae2f7 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -43,6 +43,10 @@ case ${GRUB_DEVICE} in
+   ;;
+ esac
+ 
++if [ "x${GRUB_CMDLINE_LINUX_RECOVERY}" = "x" ] ; then
++  GRUB_CMDLINE_LINUX_RECOVERY='single'
++fi
++
+ # Default to disabling partition uuid support to maintian compatibility with
+ # older kernels.
+ GRUB_DISABLE_LINUX_PARTUUID=${GRUB_DISABLE_LINUX_PARTUUID-true}
+@@ -287,7 +291,7 @@ while [ "x$list" != "x" ] ; do
+               "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
+   if [ "x${GRUB_DISABLE_RECOVERY}" != "xtrue" ]; then
+     linux_entry "${OS}" "${version}" recovery \
+-                "single ${GRUB_CMDLINE_LINUX}"
++                "${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}"
+   fi
+ 
+   list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
+diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+index 3b1f47049..992363c3e 100644
+--- a/util/grub.d/20_linux_xen.in
++++ b/util/grub.d/20_linux_xen.in
+@@ -43,6 +43,10 @@ case ${GRUB_DEVICE} in
+   ;;
+ esac
+ 
++if [ "x${GRUB_CMDLINE_LINUX_RECOVERY}" = "x" ] ; then
++  GRUB_CMDLINE_LINUX_RECOVERY='single'
++fi
++
+ # Default to disabling partition uuid support to maintian compatibility with
+ # older kernels.
+ GRUB_DISABLE_LINUX_PARTUUID=${GRUB_DISABLE_LINUX_PARTUUID-true}
+@@ -343,7 +347,7 @@ while [ "x${xen_list}" != "x" ] ; do
+ 	    "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}" "${GRUB_CMDLINE_XEN} ${GRUB_CMDLINE_XEN_DEFAULT}"
+ 	if [ "x${GRUB_DISABLE_RECOVERY}" != "xtrue" ]; then
+ 	    linux_entry "${OS}" "${version}" "${xen_version}" recovery \
+-		"single ${GRUB_CMDLINE_LINUX}" "${GRUB_CMDLINE_XEN}"
++		"${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}" "${GRUB_CMDLINE_XEN}"
+ 	fi
+ 
+ 	list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
+-- 
+2.30.2
 
-Glenn
-
-[1] https://en.wikipedia.org/wiki/UTF-8#Encoding
-
-> 
-> Daniel
-> 
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/fs/udf.c | 17 ++++++++++++-----
-> >  1 file changed, 12 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/grub-core/fs/udf.c b/grub-core/fs/udf.c
-> > index 2ac5c1d00..197e60d12 100644
-> > --- a/grub-core/fs/udf.c
-> > +++ b/grub-core/fs/udf.c
-> > @@ -1022,7 +1022,7 @@ grub_udf_iterate_dir (grub_fshelp_node_t dir,
-> >  static char *
-> >  grub_udf_read_symlink (grub_fshelp_node_t node)
-> >  {
-> > -  grub_size_t sz = U64 (node->block.fe.file_size);
-> > +  grub_size_t s, sz = U64 (node->block.fe.file_size);
-> >    grub_uint8_t *raw;
-> >    const grub_uint8_t *ptr;
-> >    char *out = NULL, *optr;
-> > @@ -1035,11 +1035,19 @@ grub_udf_read_symlink (grub_fshelp_node_t
-> > node) if (grub_udf_read_file (node, NULL, NULL, 0, sz, (char *)
-> > raw) < 0) goto fail_1;
-> >
-> > -  if (grub_mul (sz, 2, &sz) ||
-> > -      grub_add (sz, 1, &sz))
-> > +  /*
-> > +   * Local sz is the size of the symlink file data, which contains
-> > a sequence
-> > +   * of path components (ECMA-167 14.16.1) representing the link
-> > destination.
-> > +   * This size is an upper-bound on the number of bytes of a
-> > contained and
-> > +   * potentially compressed 2-byte character string. Allocate 2*sz
-> > for the
-> > +   * output buffer contained the string converted to UTF-8 because
-> > the
-> > +   * resulting string can not be more than double the size (2-byte
-> > unicode
-> > +   * points will be converted to a maximum of 3 bytes in UTF-8).
-> > +   */
-> > +  if (grub_mul (sz, 2, &s))
-> >      goto fail_0;
-> >
-> > -  out = grub_malloc (sz);
-> > +  out = grub_malloc (s);
-> >    if (!out)
-> >      {
-> >   fail_0:
-> > @@ -1051,7 +1059,6 @@ grub_udf_read_symlink (grub_fshelp_node_t
-> > node)
-> >
-> >    for (ptr = raw; ptr < raw + sz; )
-> >      {
-> > -      grub_size_t s;
-> >        if ((grub_size_t) (ptr - raw + 4) > sz)
-> >  	goto fail_1;
-> >        if (!(ptr[2] == 0 && ptr[3] == 0))
-> > --
-> > 2.32.0
 
