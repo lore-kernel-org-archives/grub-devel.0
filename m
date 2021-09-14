@@ -1,54 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mQ7UM-0000r0-EB
-	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2021 08:24:38 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55388)
+	id 1mQ9CG-0000jR-Sq
+	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2021 10:14:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59970)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mQ7UL-0000pu-3B
- for grub-devel@gnu.org; Tue, 14 Sep 2021 08:24:37 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:40182)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mQ7UI-0005GS-4x
- for grub-devel@gnu.org; Tue, 14 Sep 2021 08:24:36 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:56932 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2100249AbhINMYZ (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 14 Sep 2021 14:24:25 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 14 Sep 2021 14:24:21 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: Carlos Maiolino <cmaiolino@redhat.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Erwan Velu <erwanaliasr1@gmail.com>,
- Erwan Velu <e.velu@criteo.com>, javierm@redhat.com
-Subject: Re: Where is the testing? (was: Re: [PATCH] fs/xfs: Avoid unreadble
- filesystem if V4 superblock)
-Message-ID: <20210914122421.rtnylac4amiwqjfw@tomti.i.net-space.pl>
-References: <20210825133152.1165682-1-e.velu@criteo.com>
- <CAL2JzuxvRL+P3V9XyPk8zgetF9Soy0E7XeMM2x8RPiLpihLtVQ@mail.gmail.com>
- <20210826132616.dhhiwdowapcolrdr@omega.lan>
- <CAL2JzuzjSN06CmJd_HhF7R5t-CTXo-2XJ0DYEprm=0HiB2hMkA@mail.gmail.com>
- <20210830114850.kemzuknbe4nwzkip@omega.lan>
- <20210901124057.qqmqkjh7k3dkgnsv@tomti.i.net-space.pl>
- <20210902085649.zucibvxhnez2meys@omega.lan>
- <20210908012220.60a34a2a@ubuntu>
- <20210908160350.farvryv6xyrodua7@tomti.i.net-space.pl>
- <20210908195753.5f388dad@ubuntu>
+ (Exim 4.90_1) (envelope-from <floppym@gentoo.org>)
+ id 1mQ9CE-0000j6-Ss
+ for grub-devel@gnu.org; Tue, 14 Sep 2021 10:14:02 -0400
+Received: from woodpecker.gentoo.org
+ ([2001:470:ea4a:1:5054:ff:fec7:86e4]:37973 helo=smtp.gentoo.org)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <floppym@gentoo.org>)
+ id 1mQ9CB-0006P9-2h
+ for grub-devel@gnu.org; Tue, 14 Sep 2021 10:14:01 -0400
+Received: by mail-yb1-f177.google.com with SMTP id v10so28495720ybq.7
+ for <grub-devel@gnu.org>; Tue, 14 Sep 2021 07:13:49 -0700 (PDT)
+X-Gm-Message-State: AOAM530+x5woskcYwsDAeNTM6nK3/71WVXMeORHZ/6/NwFxMBvCuLx93
+ Ktik2896RzAakZSM2ZSUb6ICo5UUPllCgt6JVO8=
+X-Google-Smtp-Source: ABdhPJy2io75j61UghYL7IcQ0P+piZAOc0dEsWE5W4qB9CdZEtA58JX5BL6m/FaDUIIjHbze0vTCseAd5c6PE7K106Q=
+X-Received: by 2002:a25:afd3:: with SMTP id d19mr22490204ybj.78.1631628827303; 
+ Tue, 14 Sep 2021 07:13:47 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210908195753.5f388dad@ubuntu>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20210802094115.19377-1-mchang@suse.com>
+ <20210805130721.ajskggdw6ma6emzj@tomti.i.net-space.pl>
+ <20210809043759.GA13488@mercury>
+In-Reply-To: <20210809043759.GA13488@mercury>
+From: Mike Gilbert <floppym@gentoo.org>
+Date: Tue, 14 Sep 2021 10:13:36 -0400
+X-Gmail-Original-Message-ID: <CAJ0EP40U+0VJ39Er9PHBOB4mL9Yq_SgSEjLq+ASy9UjafzMSeA@mail.gmail.com>
+Message-ID: <CAJ0EP40U+0VJ39Er9PHBOB4mL9Yq_SgSEjLq+ASy9UjafzMSeA@mail.gmail.com>
+Subject: Re: [PATCH] Fix build error in binutils 2.36
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Michael Chang <mchang@suse.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2001:470:ea4a:1:5054:ff:fec7:86e4;
+ envelope-from=floppym@gentoo.org; helo=smtp.gentoo.org
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -61,121 +51,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Sep 2021 12:24:37 -0000
+X-List-Received-Date: Tue, 14 Sep 2021 14:14:03 -0000
 
-On Wed, Sep 08, 2021 at 07:57:53PM +0000, Glenn Washburn wrote:
-> On Wed, 8 Sep 2021 18:03:50 +0200
-> Daniel Kiper <dkiper@net-space.pl> wrote:
+On Mon, Aug 9, 2021 at 12:37 AM Michael Chang via Grub-devel
+<grub-devel@gnu.org> wrote:
 >
-> > On Wed, Sep 08, 2021 at 01:22:20AM +0000, Glenn Washburn wrote:
-> > > It looks like the xfs_test test succeeds with tag grub-2.06-rc1a,
-> > > fails with tag grub-2.06, and succeeds with current master. Yes, as
-> > > expected. However, what this tells me is that no "make check" tests
-> > > were done before finalizing the 2.06 release. I was under the
-> > > impression that that was part of the release procedure. If its not,
-> > > it would seem that we're not using the tests at a time when they
-> > > would have the most impact.
+> On Thu, Aug 05, 2021 at 03:07:21PM +0200, Daniel Kiper wrote:
+> > On Mon, Aug 02, 2021 at 05:41:15PM +0800, Michael Chang via Grub-devel wrote:
+> > > The xen build fails on binutils 2.36 with the following error.
+> > >
+> > > /usr/lib64/gcc/x86_64-suse-linux/10/../../../../x86_64-suse-linux/bin/ld:
+> > > section .note.gnu.property VMA [0000000000400158,0000000000400187]
+> > > overlaps section .bss VMA [000000000000f000,000000000041e1af]
 > >
-> > Currently I run build tests for all architectures and platforms and
-> > Coverity for x86_64 EFI before every push and release. I know this is
-> > not enough but I tried "make check" at least once and got the
-> > impression that the tests are not reliable. Sadly I have not time to
-> > dive deeper and fix this and that. If someone, you?, wants to verify
-> > all tests and fix broken ones I will be more than happy to start
-> > using it (it seems to me your "[PATCH v2 0/8] Various
-> > fixes/improvements for tests" patch set fixes some issues but I am
-> > not sure if all of them).
+> > Could you send us full command which is failing?
 >
-> I suspect the problem you're running into with the tests is more a
-> matter of setting up the expected environment than the tests
-> themselves. From my experience, most of the tests work once everything
-> is setup right. My gitlab patch shows how to do this on Ubuntu 20.04.
+> It is reproducible on xen platfrom with all defaults.
 >
-> Due to not being able to load kernel modules on the shared gitlab
-> runners, I was not able to run all the tests either, and there are some
-> tests that fail. The failures that come to mind are on Sparc and some
-> of the functional tests, and I've notified the list, but no one came
-> forward to fix them. So what I've done is have a list of known failing
-> tests and ignore those in determining whether the test suite as a whole
-> has succeeded. I'm not convinced that that behavior is something we
-> should include in the test framework itself.
+>  git clone https://git.savannah.gnu.org/git/grub.git
+>  cd grub
+>  ./bootstrap
+>  mkdir build-xen
+>  cd build-xen
+>  ../configure --with-platform=xen
+>  make
 >
-> So to my mind, I have verified (nearly) all tests on most platforms. I
-> have fixed the ones I could. I think the biggest low hanging fruit (for
-> me), is to get the tests running on a system with all the needed kernel
-> fs drivers loaded. Perhaps to your point, the filesystem tests failing
-> due to not having a kernel module loaded should be marked as skipped
-> because the test isn't really run.
+> > Anyway, I would consider writing our own linker script which is dropping
+> > .note.gnu.property if we do not need it.
 >
-> Here is an example of a successfully completed pipeline
-> https://gitlab.com/gwashburn/grub/-/pipelines/258561619
+> Dropping it from the assembler output is a cleaner cleanup than linker
+> script IMHO. We also faced similar issue in the past to stripping off
+> this section from soruces of objcopy to produce correct binary.
 >
-> And here is the raw log for the x86_64-efi build and test (search for
-> "Testsuite summary" and look at the lines above for individual test
-> pass/fail):
-> https://storage.googleapis.com/gitlab-gprd-artifacts/0e/0d/0e0d2ccc27a1e9a121b3d4ef831c56b5fd81cc8b565a3dbc5fa09b9a58edbcb7/2021_02_19/1042905700/1137549157/job.log?response-content-type=text%2Fplain%3B%20charset%3Dutf-8&response-content-disposition=inline&GoogleAccessId=gitlab-object-storage-prd@gitlab-production.iam.gserviceaccount.com&Signature=ewpRWBqWWorOXak6hFkb5kUEfefU1biAtu6xY2Rtyds3%2BduM6q0kiFIKe4A5%0A8wS%2FPbd8Al3AwF45Q22KcpYyZ87UBkryQHjispAj%2B3tBQrnnyOYSRKGNV%2Bbz%0A4iaKAdYn4onIcJM9Ro4RkJ%2FCAY2tBxWmmLoEZ%2FQzWLvbhH%2BJSmuNqtEZXfuD%0AI1tXD1ZKgoLcYCCLNz8iaMFpgB32NfR2W6sDDuFb24ZFSy0X7H02KRVAMIor%0Akhj5QXdXGqoqFFXXMM9r8ZGv34Kh4GdDbVjMmJ%2FaDhvLPgmZF3UKnhcDYJoB%0AiMj%2BbimYNoiQW0SLg4hHA11PkKNn4KPAFqhLVscsCw%3D%3D&Expires=1631130462
+>  6643507ce build: Fix GRUB i386-pc build with Ubuntu gcc
 >
-> This is all to show that the tests are (mostly) working. There's some
-> post-processing on the pass/fail status of some tests to ignore
-> expected failures (eg. zfs_test). Occasionally there are spurious test
-> failures, I think due to the VM getting starved at times (eg. why
-> grub_cmd_sleep fails and is ignored).
+> To avoid falling into such trap again when manipulating on object files
+> we'd better use assmbler option as the fix once and for all.
 >
-> No as far as you personally using the tests, based on the above what do
-> we need to get that to happen? I don't know the setup that you plan on
-> doing the tests on (is it debian based?). Do you want a script that
-> sets up the environment for you? Perhaps a docker or lxd setup
-> (probably better in the long run)?
->
-> A word about why I haven't verified the fs tests that require kernel
-> modules not loaded in gitlab shared runner, I could run these on my
-> system. However, I've had some strange experiences in the past with the
-> fs tests not cleaning up well and causing some issues with the rest of
-> the system. So I'm not keen on running all the fs tests on my daily
-> driver. Perhaps in a container (a virtual machine would work, but I
-> suspect really slow, because many of the tests use virtual machines for
-> testing, so there would be VMs in a VM).
->
-> I'd be curious to know what specific issues you had with the test, if
-> you can remember or reproduce them.
->
-> > > It is my understanding that we have travis-ci tests that get run (at
-> > > some point?), however they are only build tests and so would not
-> > > have caught this. It was precisely this scenario that I hoped to
-> > > avoid by doing more thorough continuous integration, which runs the
-> > > extensive array of "make check" tests, when I submitted the
-> > > Gitlab-CI patch series (which would've caught this automatically if
-> > > it had been merged). To me this scenario is the poster child for
-> > > taking action on this front. Can we make this a priority?
+> > > The most significant factor is that new assembler (gnu as) generates the
 > >
-> > I think I can take a closer look at patch set mentioned above in a
-> > week or two. If "make check" works as expected and can be run locally
-> > then we can think about automating the testing.
+> > Could you give us gas version which does that?
 >
-> I think the requirement to "run locally" should be more precisely
-> defined. Is that all tests for all architectures? Running it reliably
-> on an local machine might be difficult due to the variability of
-> configurations. Perhaps in a docker or lxd container would be the best
-> route for that. Thoughts?
+>  # as --version
+>  GNU assembler (GNU Binutils; openSUSE Tumbleweed) 2.36.1.20210326-4
+>  Copyright (C) 2021 Free Software Foundation, Inc.
+>  This program is free software; you may redistribute it under the terms of
+>  the GNU General Public License version 3 or later.
+>  This program has absolutely no warranty.
+>  This assembler was configured for a target of `x86_64-suse-linux'.
+>
+> > > .note.gnu.property section as default. This note section overlaps with
+> > > .bss because it doesn't reposition with -Wl,-Ttext,0 with which the base
+> > > address of .text section is set, rather the address of
+> > > .note.gnu.property is calculated for some reason from 0x400000 where the
+> > > elf executable defaults to start.
+> >
+> > Is not it linker bug?
+>
+> The binutils upstream apparently doesn't seem to consider this as a bug ...
+>
+> https://sourceware.org/bugzilla/show_bug.cgi?id=27377
+>
+> Thanks,
+> Michael
 
-First of all, thank you for doing so much experiments and describing the
-results. I believe we can use your knowledge to improve the GRUB testing.
+Just wondering if there has been any progress on this issue.
 
-I think everybody should be able to run all or at least most tests on
-their local machines, baremetal or VM. So, we should have a clear
-description how to do that, e.g., in the INSTALL and maybe docs/grub-dev.texi
-files. It seems to me the reference config should be based on latest Debian
-stable. It should list the packages needed to install, important changes
-needed to make tests work, etc. If some binaries needed to build the GRUB
-for a given platform or run tests are missing from Debian I am OK with
-pointing people to the well known and trusted repositories, e.g. [1] and [2].
-If we know some tests may fail in some situations we have to document it.
-When we are sure this basic setup works then we can think how to use
-containers, if some want to, automate these tests and run them on the
-upstream repository.
+A few people have commented on the related bug [1] for Gentoo Linux
+and a couple have confirmed that this patch fixes the build failure.
+However, I haven't found anyone able to test if the resulting code
+actually works at run time.
 
-Daniel
-
-[1] https://mirrors.kernel.org/pub/tools/crosstool/
-[2] https://toolchains.bootlin.com/
+[1] https://bugs.gentoo.org/787221
 
