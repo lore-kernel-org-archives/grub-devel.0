@@ -1,41 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mQ9Q1-0001eO-0J
-	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2021 10:28:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38388)
+	id 1mQCEI-0006lc-Ku
+	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2021 13:28:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46628)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mQ9Pz-0001Zo-OF
- for grub-devel@gnu.org; Tue, 14 Sep 2021 10:28:15 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:40318)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mQ9Px-0008EV-Nk
- for grub-devel@gnu.org; Tue, 14 Sep 2021 10:28:15 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57082 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2100249AbhINO2F (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 14 Sep 2021 16:28:05 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 14 Sep 2021 16:27:55 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
- Peter Jones <pjones@redhat.com>
-Subject: Re: [PATCH] udf: Fix regression which is preventing symlink access
-Message-ID: <20210914142755.mraorb7nhh3tzbfr@tomti.i.net-space.pl>
-References: <20210910160323.1247372-1-development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mQCE9-0006jK-Tc
+ for grub-devel@gnu.org; Tue, 14 Sep 2021 13:28:13 -0400
+Received: from mail-io1-xd34.google.com ([2607:f8b0:4864:20::d34]:36548)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mQCE3-0002dA-C7
+ for grub-devel@gnu.org; Tue, 14 Sep 2021 13:28:13 -0400
+Received: by mail-io1-xd34.google.com with SMTP id q3so18115873iot.3
+ for <grub-devel@gnu.org>; Tue, 14 Sep 2021 10:28:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=+hsc1DOVrZKquUZgM+Do5lz1nWNI+j2eAxwWPjHYY+k=;
+ b=SA+mV1kFOeYBSv2N66tqJbO4N8ww9J+T0fJtdNl6agfA07KqcP4/SoKe4Bv1EV7BDb
+ o6rcfR013a02HbeGYCMAncqHqUKWoOSetjhTEV6EgBmDna+Av91Bj8MnyAfvryE+Dywr
+ 3jVLEiJLhVdVVtaMXbVqVbDvR8nKXfK3FU+lISK1j9/jR2Do7ScCrchrljjT59T3FFg9
+ vIeTbVCVw7ZF5bMvsMU41E3Oci2NM/X7T7/12MeiVhwl/v9C8RrAr4pY3Ysek/BNOoxg
+ 8KoWKNbUNfX52S25FgNAyO1qpAT/hB2wAWKAWImxmFNIs8X+mty3AcghSdVmNOEoHRuj
+ VZRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=+hsc1DOVrZKquUZgM+Do5lz1nWNI+j2eAxwWPjHYY+k=;
+ b=tM3pd8TZZM7kDWIVTLInPpaf23t67oBrCKDiuX/3lx/nU5zCd+9fZgjBN2Gf6n+07J
+ LHXTyxJGAhwhVEgoUo/5dzc9HjK7x6ZmcmtJHjkPLh5QN9ruIYp1+wh1fZ5hWFcaKSlR
+ 9nduW0RaBf3XTN1DW8HQnAoExZXIGl1Zm1Fnuvdl6HYP1XrjnJ9HKAdlokFKsSFa6jFn
+ iiiILvRwY9R/878w8iWi7HNOyHzHKcmR2kqORd6ODYYtyMwrDf/GW2DK0EwDKi7JXSyo
+ H5GOzF7HAjqAZHUdUb6WMnctGa2whrH8lZ+GdCqa+wAq810fnyffKT6rFOtXdXqvnxll
+ VZNg==
+X-Gm-Message-State: AOAM531KyYw8P1u4D46Fc4W/K6cQiQeqFR6M9lcZ9Plw+k8ULzu7I1vK
+ 1NpeLN5PPZyHVTXqFYEs/rv+PQ==
+X-Google-Smtp-Source: ABdhPJzSa91b9fVnjHfzSh0vsFTUeiZGUXCn87gn/TMqv1X+t8K/w6JBo0Nqp6voM9fgWgISbU6Hig==
+X-Received: by 2002:a5e:990e:: with SMTP id t14mr14822826ioj.75.1631640485849; 
+ Tue, 14 Sep 2021 10:28:05 -0700 (PDT)
+Received: from ubuntu ([2806:103e:1d:2421:bf4a:e8ea:b57:7e94])
+ by smtp.gmail.com with ESMTPSA id e13sm6969885iod.36.2021.09.14.10.28.04
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 14 Sep 2021 10:28:05 -0700 (PDT)
+Date: Tue, 14 Sep 2021 17:27:55 +0000
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, GNUtoo@cyberdimension.org, ps@pks.im
+Subject: Re: IS: Glenn's patches status WAS: Re: [PATCH 00/12] Grub-shell
+ improvements
+Message-ID: <20210914172755.6f1e5cc9@ubuntu>
+In-Reply-To: <20210914110431.hhsjqcrl7xghm3ad@tomti.i.net-space.pl>
+References: <cover.1617240986.git.development@efficientek.com>
+ <20210825180630.5378bb5c@crass-HP-ZBook-15-G2>
+ <20210826180032.qf7z5ybrizro3wdt@tomti.i.net-space.pl>
+ <20210826170821.040d202b@crass-HP-ZBook-15-G2>
+ <20210830152344.v6rgven6wnpnygcg@tomti.i.net-space.pl>
+ <20210914110431.hhsjqcrl7xghm3ad@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.8 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210910160323.1247372-1-development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d34;
+ envelope-from=development@efficientek.com; helo=mail-io1-xd34.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -49,93 +83,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Sep 2021 14:28:16 -0000
+X-List-Received-Date: Tue, 14 Sep 2021 17:28:14 -0000
 
-On Fri, Sep 10, 2021 at 04:03:23PM +0000, Glenn Washburn wrote:
-> This code was broken by commit 3f05d693 ("malloc: Use overflow checking
-> primitives where we do complex allocations"), which added overflow checking
-> in many areas. The problem here is that the changes update the local
-> variable sz, which was already in use and which was not updated before the
-> change. So the code using sz was getting a different value of than it would
-> have previously for the same UDF image. This causes the logic getting the
-> destination of the symlink to not realize that its gotten the full
-> destination, but keeps trying to read past the end of the destination. The
-> bytes after the end are generally NULL padding bytes, but that's not a
-> valid component type (ECMA-167 14.16.1.1). So grub_udf_read_symlink branches
-> to error logic, returning NULL, instead of the symlink destination path.
->
-> The result of this bug is that the UDF filesystem tests were failing in the
-> symlink test with the grub-fstest error message:
->
->     grub-fstest: error: cannot open `(loop0)/sym': invalid symlink.
->
-> This change stores the result of doubling sz in another local variable s,
-> so as not to modify sz. Also remove unnecessary grub_add, which increased
-> the output by 1 to account for a NULL byte. This isn't needed because an
-> output buffer of size twice sz is already guaranteed to be more than enough
-> to contain the path components converted to UTF-8. The worst case upper-
-> bound for the needed output buffer size is (sz-4)*1.5, where 4 is the size
+On Tue, 14 Sep 2021 13:04:31 +0200
+Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-I think 4 comes from ECMA-167 spec. Could you add a reference to it here?
-The number of paragraph would be perfect...
+> On Mon, Aug 30, 2021 at 05:23:44PM +0200, Daniel Kiper wrote:
+> > CC-ing Denis and Patrick...
+> >
+> > On Thu, Aug 26, 2021 at 05:08:21PM -0500, Glenn Washburn wrote:
+> > > Hi Daniel,
+> > >
+> > > On Thu, 26 Aug 2021 20:00:32 +0200
+> > > Daniel Kiper <daniel.kiper@oracle.com> wrote:
+> > >
+> > > > Hi Glenn,
+> > > >
+> > > > On Wed, Aug 25, 2021 at 06:06:30PM -0500, Glenn Washburn wrote:
+> > > > > Hi Daniel,
+> 
+> [...]
+> 
+> > > As far as I can tell, this is the full list.
+> >
+> > Great!
+> 
+> It looks I missed at least this one:
+>   - [PATCH 00/17] Fixes and improvements for cryptodisks+luks2 and a
+> few other things.
+> https://lists.gnu.org/archive/html/grub-devel/2020-07/msg00050.html
+> 
+> Do you still care about it?
 
-> of a path component header and 1.5 is the maximum growth in bytes when
-> converting from 2-byte unicode code-points to UTF-8 (from 2 bytes to 3).
+No, these can be skipped. The changes in that patch series that aren't
+integrated, are in other patch series or I'll send to the list in the
+future.
 
-Could you explain how did you come up with the 1.5 value? It would be
-nice if you refer to a spec or something like that.
+> > > My order preference is as follows:
+> > >
+> > > These two patches are only first because it should be a quick
+> > > review.
+> > >   - [PATCH] command: Add silent mode to read command to suppress
+> > >     input echo
+> > >     https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00291.html
+> > >   - [PATCH] fs: Allow number of blocks in block list to be
+> > > optional, defaulting length to device length
+> > >     https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00286.html
+> >
+> > OK.
+> 
+> I merged them yesterday.
 
-Daniel
+Thanks!
 
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/fs/udf.c | 17 ++++++++++++-----
->  1 file changed, 12 insertions(+), 5 deletions(-)
->
-> diff --git a/grub-core/fs/udf.c b/grub-core/fs/udf.c
-> index 2ac5c1d00..197e60d12 100644
-> --- a/grub-core/fs/udf.c
-> +++ b/grub-core/fs/udf.c
-> @@ -1022,7 +1022,7 @@ grub_udf_iterate_dir (grub_fshelp_node_t dir,
->  static char *
->  grub_udf_read_symlink (grub_fshelp_node_t node)
->  {
-> -  grub_size_t sz = U64 (node->block.fe.file_size);
-> +  grub_size_t s, sz = U64 (node->block.fe.file_size);
->    grub_uint8_t *raw;
->    const grub_uint8_t *ptr;
->    char *out = NULL, *optr;
-> @@ -1035,11 +1035,19 @@ grub_udf_read_symlink (grub_fshelp_node_t node)
->    if (grub_udf_read_file (node, NULL, NULL, 0, sz, (char *) raw) < 0)
->      goto fail_1;
->
-> -  if (grub_mul (sz, 2, &sz) ||
-> -      grub_add (sz, 1, &sz))
-> +  /*
-> +   * Local sz is the size of the symlink file data, which contains a sequence
-> +   * of path components (ECMA-167 14.16.1) representing the link destination.
-> +   * This size is an upper-bound on the number of bytes of a contained and
-> +   * potentially compressed 2-byte character string. Allocate 2*sz for the
-> +   * output buffer contained the string converted to UTF-8 because the
-> +   * resulting string can not be more than double the size (2-byte unicode
-> +   * points will be converted to a maximum of 3 bytes in UTF-8).
-> +   */
-> +  if (grub_mul (sz, 2, &s))
->      goto fail_0;
->
-> -  out = grub_malloc (sz);
-> +  out = grub_malloc (s);
->    if (!out)
->      {
->   fail_0:
-> @@ -1051,7 +1059,6 @@ grub_udf_read_symlink (grub_fshelp_node_t node)
->
->    for (ptr = raw; ptr < raw + sz; )
->      {
-> -      grub_size_t s;
->        if ((grub_size_t) (ptr - raw + 4) > sz)
->  	goto fail_1;
->        if (!(ptr[2] == 0 && ptr[3] == 0))
-> --
-> 2.32.0
+> > > This is a high priority because I think it should be merged
+> > > before the keyfile and detached header support patch series. If
+> > > this is merged, I'll submit and updated keyfile and detached
+> > > header patch series that works with this patch series.
+> > >   - [PATCH 0/3] Refactor/improve cryptomount data passing to
+> > > crypto modules
+> > >     https://lists.gnu.org/archive/html/grub-devel/2021-08/msg00129.html
+> >
+> > Denis, Patrick, are you both OK with this?
+> 
+> I can see a discussion about this patch set. Should I wait for a new
+> version for review?
+
+Yes, there will be a new version of the patch series coming. I'm
+waiting to tie up the last concern of Patrick's.
+
+> > > Based on discussion with Thomas Schmitt, I think the first patch
+> > > of this series should be dropped. Should I make a v3, or would
+> > > you review it and if acceptable drop the first patch?
+> > >   - [PATCH v2 0/8] Various fixes/improvements for tests
+> > >     https://lists.gnu.org/archive/html/grub-devel/2021-08/msg00110.html
+> 
+> Next on my list for review...
+> 
+> Daniel
+
+Great! I also have some more testing fixes / changes coming in this
+vein.
+
+Glenn
 
