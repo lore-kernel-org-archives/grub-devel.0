@@ -1,44 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mQ9CG-0000jR-Sq
-	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2021 10:14:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59970)
+	id 1mQ9Q1-0001eO-0J
+	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2021 10:28:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38388)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <floppym@gentoo.org>)
- id 1mQ9CE-0000j6-Ss
- for grub-devel@gnu.org; Tue, 14 Sep 2021 10:14:02 -0400
-Received: from woodpecker.gentoo.org
- ([2001:470:ea4a:1:5054:ff:fec7:86e4]:37973 helo=smtp.gentoo.org)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
- (Exim 4.90_1) (envelope-from <floppym@gentoo.org>)
- id 1mQ9CB-0006P9-2h
- for grub-devel@gnu.org; Tue, 14 Sep 2021 10:14:01 -0400
-Received: by mail-yb1-f177.google.com with SMTP id v10so28495720ybq.7
- for <grub-devel@gnu.org>; Tue, 14 Sep 2021 07:13:49 -0700 (PDT)
-X-Gm-Message-State: AOAM530+x5woskcYwsDAeNTM6nK3/71WVXMeORHZ/6/NwFxMBvCuLx93
- Ktik2896RzAakZSM2ZSUb6ICo5UUPllCgt6JVO8=
-X-Google-Smtp-Source: ABdhPJy2io75j61UghYL7IcQ0P+piZAOc0dEsWE5W4qB9CdZEtA58JX5BL6m/FaDUIIjHbze0vTCseAd5c6PE7K106Q=
-X-Received: by 2002:a25:afd3:: with SMTP id d19mr22490204ybj.78.1631628827303; 
- Tue, 14 Sep 2021 07:13:47 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mQ9Pz-0001Zo-OF
+ for grub-devel@gnu.org; Tue, 14 Sep 2021 10:28:15 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:40318)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mQ9Px-0008EV-Nk
+ for grub-devel@gnu.org; Tue, 14 Sep 2021 10:28:15 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57082 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2100249AbhINO2F (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 14 Sep 2021 16:28:05 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 14 Sep 2021 16:27:55 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+ Peter Jones <pjones@redhat.com>
+Subject: Re: [PATCH] udf: Fix regression which is preventing symlink access
+Message-ID: <20210914142755.mraorb7nhh3tzbfr@tomti.i.net-space.pl>
+References: <20210910160323.1247372-1-development@efficientek.com>
 MIME-Version: 1.0
-References: <20210802094115.19377-1-mchang@suse.com>
- <20210805130721.ajskggdw6ma6emzj@tomti.i.net-space.pl>
- <20210809043759.GA13488@mercury>
-In-Reply-To: <20210809043759.GA13488@mercury>
-From: Mike Gilbert <floppym@gentoo.org>
-Date: Tue, 14 Sep 2021 10:13:36 -0400
-X-Gmail-Original-Message-ID: <CAJ0EP40U+0VJ39Er9PHBOB4mL9Yq_SgSEjLq+ASy9UjafzMSeA@mail.gmail.com>
-Message-ID: <CAJ0EP40U+0VJ39Er9PHBOB4mL9Yq_SgSEjLq+ASy9UjafzMSeA@mail.gmail.com>
-Subject: Re: [PATCH] Fix build error in binutils 2.36
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Michael Chang <mchang@suse.com>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2001:470:ea4a:1:5054:ff:fec7:86e4;
- envelope-from=floppym@gentoo.org; helo=smtp.gentoo.org
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210910160323.1247372-1-development@efficientek.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -51,76 +49,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Sep 2021 14:14:03 -0000
+X-List-Received-Date: Tue, 14 Sep 2021 14:28:16 -0000
 
-On Mon, Aug 9, 2021 at 12:37 AM Michael Chang via Grub-devel
-<grub-devel@gnu.org> wrote:
+On Fri, Sep 10, 2021 at 04:03:23PM +0000, Glenn Washburn wrote:
+> This code was broken by commit 3f05d693 ("malloc: Use overflow checking
+> primitives where we do complex allocations"), which added overflow checking
+> in many areas. The problem here is that the changes update the local
+> variable sz, which was already in use and which was not updated before the
+> change. So the code using sz was getting a different value of than it would
+> have previously for the same UDF image. This causes the logic getting the
+> destination of the symlink to not realize that its gotten the full
+> destination, but keeps trying to read past the end of the destination. The
+> bytes after the end are generally NULL padding bytes, but that's not a
+> valid component type (ECMA-167 14.16.1.1). So grub_udf_read_symlink branches
+> to error logic, returning NULL, instead of the symlink destination path.
 >
-> On Thu, Aug 05, 2021 at 03:07:21PM +0200, Daniel Kiper wrote:
-> > On Mon, Aug 02, 2021 at 05:41:15PM +0800, Michael Chang via Grub-devel wrote:
-> > > The xen build fails on binutils 2.36 with the following error.
-> > >
-> > > /usr/lib64/gcc/x86_64-suse-linux/10/../../../../x86_64-suse-linux/bin/ld:
-> > > section .note.gnu.property VMA [0000000000400158,0000000000400187]
-> > > overlaps section .bss VMA [000000000000f000,000000000041e1af]
-> >
-> > Could you send us full command which is failing?
+> The result of this bug is that the UDF filesystem tests were failing in the
+> symlink test with the grub-fstest error message:
 >
-> It is reproducible on xen platfrom with all defaults.
+>     grub-fstest: error: cannot open `(loop0)/sym': invalid symlink.
 >
->  git clone https://git.savannah.gnu.org/git/grub.git
->  cd grub
->  ./bootstrap
->  mkdir build-xen
->  cd build-xen
->  ../configure --with-platform=xen
->  make
->
-> > Anyway, I would consider writing our own linker script which is dropping
-> > .note.gnu.property if we do not need it.
->
-> Dropping it from the assembler output is a cleaner cleanup than linker
-> script IMHO. We also faced similar issue in the past to stripping off
-> this section from soruces of objcopy to produce correct binary.
->
->  6643507ce build: Fix GRUB i386-pc build with Ubuntu gcc
->
-> To avoid falling into such trap again when manipulating on object files
-> we'd better use assmbler option as the fix once and for all.
->
-> > > The most significant factor is that new assembler (gnu as) generates the
-> >
-> > Could you give us gas version which does that?
->
->  # as --version
->  GNU assembler (GNU Binutils; openSUSE Tumbleweed) 2.36.1.20210326-4
->  Copyright (C) 2021 Free Software Foundation, Inc.
->  This program is free software; you may redistribute it under the terms of
->  the GNU General Public License version 3 or later.
->  This program has absolutely no warranty.
->  This assembler was configured for a target of `x86_64-suse-linux'.
->
-> > > .note.gnu.property section as default. This note section overlaps with
-> > > .bss because it doesn't reposition with -Wl,-Ttext,0 with which the base
-> > > address of .text section is set, rather the address of
-> > > .note.gnu.property is calculated for some reason from 0x400000 where the
-> > > elf executable defaults to start.
-> >
-> > Is not it linker bug?
->
-> The binutils upstream apparently doesn't seem to consider this as a bug ...
->
-> https://sourceware.org/bugzilla/show_bug.cgi?id=27377
->
-> Thanks,
-> Michael
+> This change stores the result of doubling sz in another local variable s,
+> so as not to modify sz. Also remove unnecessary grub_add, which increased
+> the output by 1 to account for a NULL byte. This isn't needed because an
+> output buffer of size twice sz is already guaranteed to be more than enough
+> to contain the path components converted to UTF-8. The worst case upper-
+> bound for the needed output buffer size is (sz-4)*1.5, where 4 is the size
 
-Just wondering if there has been any progress on this issue.
+I think 4 comes from ECMA-167 spec. Could you add a reference to it here?
+The number of paragraph would be perfect...
 
-A few people have commented on the related bug [1] for Gentoo Linux
-and a couple have confirmed that this patch fixes the build failure.
-However, I haven't found anyone able to test if the resulting code
-actually works at run time.
+> of a path component header and 1.5 is the maximum growth in bytes when
+> converting from 2-byte unicode code-points to UTF-8 (from 2 bytes to 3).
 
-[1] https://bugs.gentoo.org/787221
+Could you explain how did you come up with the 1.5 value? It would be
+nice if you refer to a spec or something like that.
+
+Daniel
+
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  grub-core/fs/udf.c | 17 ++++++++++++-----
+>  1 file changed, 12 insertions(+), 5 deletions(-)
+>
+> diff --git a/grub-core/fs/udf.c b/grub-core/fs/udf.c
+> index 2ac5c1d00..197e60d12 100644
+> --- a/grub-core/fs/udf.c
+> +++ b/grub-core/fs/udf.c
+> @@ -1022,7 +1022,7 @@ grub_udf_iterate_dir (grub_fshelp_node_t dir,
+>  static char *
+>  grub_udf_read_symlink (grub_fshelp_node_t node)
+>  {
+> -  grub_size_t sz = U64 (node->block.fe.file_size);
+> +  grub_size_t s, sz = U64 (node->block.fe.file_size);
+>    grub_uint8_t *raw;
+>    const grub_uint8_t *ptr;
+>    char *out = NULL, *optr;
+> @@ -1035,11 +1035,19 @@ grub_udf_read_symlink (grub_fshelp_node_t node)
+>    if (grub_udf_read_file (node, NULL, NULL, 0, sz, (char *) raw) < 0)
+>      goto fail_1;
+>
+> -  if (grub_mul (sz, 2, &sz) ||
+> -      grub_add (sz, 1, &sz))
+> +  /*
+> +   * Local sz is the size of the symlink file data, which contains a sequence
+> +   * of path components (ECMA-167 14.16.1) representing the link destination.
+> +   * This size is an upper-bound on the number of bytes of a contained and
+> +   * potentially compressed 2-byte character string. Allocate 2*sz for the
+> +   * output buffer contained the string converted to UTF-8 because the
+> +   * resulting string can not be more than double the size (2-byte unicode
+> +   * points will be converted to a maximum of 3 bytes in UTF-8).
+> +   */
+> +  if (grub_mul (sz, 2, &s))
+>      goto fail_0;
+>
+> -  out = grub_malloc (sz);
+> +  out = grub_malloc (s);
+>    if (!out)
+>      {
+>   fail_0:
+> @@ -1051,7 +1059,6 @@ grub_udf_read_symlink (grub_fshelp_node_t node)
+>
+>    for (ptr = raw; ptr < raw + sz; )
+>      {
+> -      grub_size_t s;
+>        if ((grub_size_t) (ptr - raw + 4) > sz)
+>  	goto fail_1;
+>        if (!(ptr[2] == 0 && ptr[3] == 0))
+> --
+> 2.32.0
 
