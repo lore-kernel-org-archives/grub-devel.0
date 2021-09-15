@@ -1,40 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mQX3g-0005SC-4Z
-	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2021 11:42:48 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46800)
+	id 1mQXL2-0003qX-Bd
+	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2021 12:00:44 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51340)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris@z9.de>) id 1mQX3e-0005P5-Ji
- for grub-devel@gnu.org; Wed, 15 Sep 2021 11:42:46 -0400
-Received: from mx.link-goe.de ([185.199.217.181]:39603)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris@z9.de>) id 1mQX3a-0005FZ-S1
- for grub-devel@gnu.org; Wed, 15 Sep 2021 11:42:45 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=ween.de;
- s=mx; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:
- From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:
- List-Owner:List-Archive; bh=SWFaS4HyMiig8wiZLVk70gdwbFbbQ/cvzYF18AlIJP4=; b=Y
- C3t937ER+xGrCEGsU5mb2TaSWesgey/rdx7hd5rWAEX+k6g6JaE/5VMIyXq7MRkOdIrgTSJMMLObN
- Thu4XjZ+kxj7N9GRVk9O9hnXtfpGZ3adB+f4D8nEPluQg+i/4Lb+3dO/Oel5qEj48dcuAxphIVU5J
- u+sqUgjp1TRKjtPw=;
-From: chris@z9.de
-To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, alexander.burmashev@oracle.com, phcoder@gmail.com,
- kyle.rankin@puri.sm, Chris Vogel <chris@z9.de>
-Subject: [PATCH] templates: Add GRUB_CMDLINE_LINUX_RECOVERY
-Date: Wed, 15 Sep 2021 17:42:29 +0200
-Message-Id: <20210915154229.64650-1-chris@z9.de>
-X-Mailer: git-send-email 2.30.2
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mQXL0-0003la-74
+ for grub-devel@gnu.org; Wed, 15 Sep 2021 12:00:42 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:41628)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mQXKw-0003o4-Im
+ for grub-devel@gnu.org; Wed, 15 Sep 2021 12:00:41 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58746 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S171596AbhIOQAe (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 15 Sep 2021 18:00:34 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 15 Sep 2021 18:00:09 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Michael Chang <mchang@suse.com>
+Cc: Olav Reinert <seroton10@gmail.com>, grub-devel@gnu.org
+Subject: Re: [PATCH v2] diskfilter: use nodes in logical volume's segment as
+ member device
+Message-ID: <20210915160009.mr6th5ndqabwvpap@tomti.i.net-space.pl>
+References: <20210909130229.24756-1-mchang@suse.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.199.217.181; envelope-from=chris@z9.de;
- helo=mx.link-goe.de
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210909130229.24756-1-mchang@suse.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: 0
+X-Spam_score: 0.0
+X-Spam_bar: /
+X-Spam_report: (0.0 / 5.0 requ) SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -48,118 +49,190 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Sep 2021 15:42:47 -0000
+X-List-Received-Date: Wed, 15 Sep 2021 16:00:42 -0000
 
-From: Chris Vogel <chris@z9.de>
+On Thu, Sep 09, 2021 at 09:02:29PM +0800, Michael Chang via Grub-devel wrote:
+> Currently the grub_diskfilter_memberlist function returns all physical
+> volumes added to a volume group to which a logical volume (LV) belongs.
+> However this is suboptimal as it doesn't fit the intended behavior of
+> returning underlying devices that make up the LV. To give a clear
+> picture, the result should be identical to running commands below to
+> display the logical volumes with underlying physical volumes in use.
+>
+>   localhost:~ # lvs -o lv_name,vg_name,devices /dev/system/root
+>     LV   VG     Devices
+>     root system /dev/vda2(512)
+>
+>   localhost:~ # lvdisplay --maps /dev/system/root
+>     --- Logical volume ---
+>       ...
+>     --- Segments ---
+>     Logical extents 0 to 4604:
+>       Type                linear
+>       Physical volume     /dev/vda2
+>       Physical extents    512 to 5116
+>
+> As shown above, we can know system-root lv uses only /dev/vda2 to
+> allocate it's extents, or we can say that /dev/vda2 is the member device
+> comprising the system-root lv.
+>
+> It is important to be precise on the member devices, because that helps
+> to avoid pulling in excessive dependency. Let's use an example to
+> demonstrate why it is needed.
+>
+>   localhost:~ # findmnt /
+>   TARGET SOURCE                  FSTYPE OPTIONS
+>   /      /dev/mapper/system-root ext4   rw,relatime
+>
+>   localhost:~ # pvs
+>     PV               VG     Fmt  Attr PSize    PFree
+>     /dev/mapper/data system lvm2 a--  1020.00m    0
+>     /dev/vda2        system lvm2 a--    19.99g    0
+>
+>   localhost:~ # cryptsetup status /dev/mapper/data
+>   /dev/mapper/data is active and is in use.
+>     type:    LUKS1
+>     cipher:  aes-xts-plain64
+>     keysize: 512 bits
+>     key location: dm-crypt
+>     device:  /dev/vdb
+>     sector size:  512
+>     offset:  4096 sectors
+>     size:    2093056 sectors
+>     mode:    read/write
+>
+>   localhost:~ # vgs
+>     VG     #PV #LV #SN Attr   VSize  VFree
+>     system   2   3   0 wz--n- 20.98g    0
+>
+>   localhost:~ # lvs -o lv_name,vg_name,devices
+>     LV   VG     Devices
+>     data system /dev/mapper/data(0)
+>     root system /dev/vda2(512)
+>     swap system /dev/vda2(0)
+>
+> We can learn from above that /dev/mapper/data is an encrypted volume and
+> also gets assigned to volume group 'system' as one of it's physical
+> volumes. And also it is not used by root device,
+> /dev/mapper/system-root, for allocating extents, so it shouldn't be
+> taking part in the process of setting up grub to access root device.
+>
+> However running grub-install reports error as volume group 'system'
+> contains encrypted volume.
+>
+>   error: attempt to install to encrypted disk without cryptodisk
+>   enabled. Set `GRUB_ENABLE_CRYPTODISK=y' in file `/etc/default/grub'.
+>
+> Certainly we can enable GRUB_ENABLE_CRYPTODISK=y and move on, but that
+> is not always acceptable since the server may need to be booted
+> unattended. Additionally, typing passphase for every system startup can
+> be a big hassle of which most users would like to avoid.
+>
+> This patch solves the problem by returning exact physical volume,
+> /dev/vda2, rightly used by system-root from the example above, thus
+> grub-install will not error out because the excessive encrypted device
+> to boot the root device is not configured.
+>
+> Signed-off-by: Michael Chang <mchang@suse.com>
+> Tested-by: Olav Reinert <seroton10@gmail.com>
+> ---
+>  grub-core/disk/diskfilter.c | 60 ++++++++++++++++++++++++++-----------
+>  1 file changed, 43 insertions(+), 17 deletions(-)
+>
+> diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
+> index 6eb2349a6..3d02d56ec 100644
+> --- a/grub-core/disk/diskfilter.c
+> +++ b/grub-core/disk/diskfilter.c
+> @@ -300,6 +300,8 @@ grub_diskfilter_memberlist (grub_disk_t disk)
+>    grub_disk_dev_t p;
+>    struct grub_diskfilter_vg *vg;
+>    struct grub_diskfilter_lv *lv2 = NULL;
+> +  struct grub_diskfilter_segment *seg;
+> +  unsigned int i, j;
+>
+>    if (!lv->vg->pvs)
+>      return NULL;
+> @@ -331,27 +333,51 @@ grub_diskfilter_memberlist (grub_disk_t disk)
+>  	    }
+>      }
+>
+> -  for (pv = lv->vg->pvs; pv; pv = pv->next)
+> -    {
+> -      if (!pv->disk)
+> +  for (i = 0, seg = lv->segments; i < lv->segment_count; i++, seg++)
+> +    for (j = 0; j < seg->node_count; ++j)
+> +      if (seg->nodes[j].pv != NULL)
+>  	{
+> -	  /* TRANSLATORS: This message kicks in during the detection of
+> -	     which modules needs to be included in core image. This happens
+> -	     in the case of degraded RAID and means that autodetection may
+> -	     fail to include some of modules. It's an installation time
+> -	     message, not runtime message.  */
+> -	  grub_util_warn (_("Couldn't find physical volume `%s'."
+> -			    " Some modules may be missing from core image."),
+> -			  pv->name);
+> -	  continue;
+> +	  pv = seg->nodes[j].pv;
+> +
+> +	  if (!pv->disk)
+> +	    {
+> +	      /* TRANSLATORS: This message kicks in during the detection of
+> +		 which modules needs to be included in core image. This happens
+> +		 in the case of degraded RAID and means that autodetection may
+> +		 fail to include some of modules. It's an installation time
+> +		 message, not runtime message.  */
 
-When generating grub.cfg using grub-mkconfig and the scripts 10_linux and
-20_linux_xen there is no way to add kernel command line parameters _only_ to
-the recovery entries generated.
+Again, please fix formatting of this comment if you are moving it [1].
 
-This is needed to e.g. start a debug shell in installations using systemd
-using the kernel command line parameter "systemd.debug-shell" or to recover
-in a system with encrypted root in situations where the decryption of the
-root filesystem per crypttab in the intiramfs image is broken and the recovery
-entry should contain informations about how to decrypt the rootfs (cryptopts=).
+> +	      grub_util_warn (_("Couldn't find physical volume `%s'."
+> +				" Some modules may be missing from core image."),
+> +			      pv->name);
+> +	      continue;
+> +	    }
+> +
+> +	  for (tmp = list; tmp != NULL; tmp = tmp->next)
+> +	    if (!grub_strcmp (tmp->disk->name, pv->disk->name))
+> +	      break;
+> +	  if (tmp != NULL)
+> +	    continue;
+> +
+> +	  tmp = grub_malloc (sizeof (*tmp));
+> +	  if (!tmp)
+> +	    goto fail;
 
-This patch does not change the default behaviour of grub if
-GRUB_CMDLINE_LINUX_RECOVERY is not set.
+Please call grub_error() here.
 
-If GRUB_CMDLINE_LINUX_RECOVERY is set and the generated recovery entry should
-include the kernel parameter 'single' the parameter must be explicitly included
-in GRUB_CMDLINE_LINUX_RECOVERY.
+> +	  tmp->disk = pv->disk;
+> +	  tmp->next = list;
+> +	  list = tmp;
+>  	}
+> -      tmp = grub_malloc (sizeof (*tmp));
+> -      tmp->disk = pv->disk;
+> -      tmp->next = list;
+> -      list = tmp;
+> -    }
+>
+>    return list;
+> +
+> +fail:
 
-As far as I know all credits for the idea and the initial implementation go to
-Kyle Ranking of Purism.
+Please add a space before label.
 
-Signed-off-by: Chris Vogel <chris@z9.de>
----
- docs/grub.texi              | 8 ++++++++
- util/grub-mkconfig.in       | 1 +
- util/grub.d/10_linux.in     | 6 +++++-
- util/grub.d/20_linux_xen.in | 6 +++++-
- 4 files changed, 19 insertions(+), 2 deletions(-)
+> +
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index f8b4b3b21..8b5482ee1 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1411,6 +1411,14 @@ entry for recovery mode.  This option lists command-line arguments to add
- only to the default menu entry, after those listed in
- @samp{GRUB_CMDLINE_LINUX}.
- 
-+@item GRUB_CMDLINE_LINUX_RECOVERY
-+Unless @samp{GRUB_DISABLE_RECOVERY} is set to @samp{true}, two menu
-+entries will be generated for each Linux kernel: one default entry and one
-+entry for recovery mode.
-+This option lists command-line arguments to add only to the recovery menu
-+entry, before those listed in @samp{GRUB_CMDLINE_LINUX}.
-+The default is @samp{single}.
-+
- @item GRUB_CMDLINE_NETBSD
- @itemx GRUB_CMDLINE_NETBSD_DEFAULT
- As @samp{GRUB_CMDLINE_LINUX} and @samp{GRUB_CMDLINE_LINUX_DEFAULT}, but for
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index f8cbb8d7a..c3ea7612e 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -225,6 +225,7 @@ export GRUB_DEFAULT \
-   GRUB_DISTRIBUTOR \
-   GRUB_CMDLINE_LINUX \
-   GRUB_CMDLINE_LINUX_DEFAULT \
-+  GRUB_CMDLINE_LINUX_RECOVERY \
-   GRUB_CMDLINE_XEN \
-   GRUB_CMDLINE_XEN_DEFAULT \
-   GRUB_CMDLINE_LINUX_XEN_REPLACE \
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index e8b01c0d0..af51ae2f7 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -43,6 +43,10 @@ case ${GRUB_DEVICE} in
-   ;;
- esac
- 
-+if [ "x${GRUB_CMDLINE_LINUX_RECOVERY}" = "x" ] ; then
-+  GRUB_CMDLINE_LINUX_RECOVERY='single'
-+fi
-+
- # Default to disabling partition uuid support to maintian compatibility with
- # older kernels.
- GRUB_DISABLE_LINUX_PARTUUID=${GRUB_DISABLE_LINUX_PARTUUID-true}
-@@ -287,7 +291,7 @@ while [ "x$list" != "x" ] ; do
-               "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
-   if [ "x${GRUB_DISABLE_RECOVERY}" != "xtrue" ]; then
-     linux_entry "${OS}" "${version}" recovery \
--                "single ${GRUB_CMDLINE_LINUX}"
-+                "${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}"
-   fi
- 
-   list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
-diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index 3b1f47049..992363c3e 100644
---- a/util/grub.d/20_linux_xen.in
-+++ b/util/grub.d/20_linux_xen.in
-@@ -43,6 +43,10 @@ case ${GRUB_DEVICE} in
-   ;;
- esac
- 
-+if [ "x${GRUB_CMDLINE_LINUX_RECOVERY}" = "x" ] ; then
-+  GRUB_CMDLINE_LINUX_RECOVERY='single'
-+fi
-+
- # Default to disabling partition uuid support to maintian compatibility with
- # older kernels.
- GRUB_DISABLE_LINUX_PARTUUID=${GRUB_DISABLE_LINUX_PARTUUID-true}
-@@ -343,7 +347,7 @@ while [ "x${xen_list}" != "x" ] ; do
- 	    "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}" "${GRUB_CMDLINE_XEN} ${GRUB_CMDLINE_XEN_DEFAULT}"
- 	if [ "x${GRUB_DISABLE_RECOVERY}" != "xtrue" ]; then
- 	    linux_entry "${OS}" "${version}" "${xen_version}" recovery \
--		"single ${GRUB_CMDLINE_LINUX}" "${GRUB_CMDLINE_XEN}"
-+		"${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}" "${GRUB_CMDLINE_XEN}"
- 	fi
- 
- 	list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
--- 
-2.30.2
+Please drop this empty line.
 
+> +  while (list != NULL)
+> +    {
+> +      tmp = list;
+> +      list = list->next;
+> +      grub_free (tmp);
+> +    }
+> +
+> +  return NULL;
+>  }
+
+Daniel
+
+[1] https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Comments
 
