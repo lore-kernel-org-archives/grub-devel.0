@@ -1,44 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mQUoW-00035f-Eh
-	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2021 09:19:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50312)
+	id 1mQWHL-000888-IX
+	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2021 10:52:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55440)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1mQUoS-00032a-0L
- for grub-devel@gnu.org; Wed, 15 Sep 2021 09:18:56 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:52427 helo=mx1.molgen.mpg.de)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1mQUoP-0003yG-3R
- for grub-devel@gnu.org; Wed, 15 Sep 2021 09:18:55 -0400
-Received: from [141.14.220.45] (g45.guest.molgen.mpg.de [141.14.220.45])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits))
- (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id C9EB261E64760;
- Wed, 15 Sep 2021 15:18:40 +0200 (CEST)
-Subject: Re: [PATCH] templates: Add GRUB_CMDLINE_LINUX_RECOVERY
-To: chris@z9.de
-Cc: daniel.kiper@oracle.com, alexander.burmashev@oracle.com,
- phcoder@gmail.com, Kyle Rankin <kyle.rankin@puri.sm>, grub-devel@gnu.org
-References: <20210914192506.64480-1-chris@z9.de>
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Message-ID: <5e6bda1b-8a86-8d9a-9e45-62314f3cdb68@molgen.mpg.de>
-Date: Wed, 15 Sep 2021 15:18:40 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.14.0
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mQWHJ-00081a-HW
+ for grub-devel@gnu.org; Wed, 15 Sep 2021 10:52:49 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:41545)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mQWHC-0002gr-9V
+ for grub-devel@gnu.org; Wed, 15 Sep 2021 10:52:49 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58636 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2100144AbhIOOwb (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 15 Sep 2021 16:52:31 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 15 Sep 2021 16:52:28 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+ Peter Jones <pjones@redhat.com>
+Subject: Re: [PATCH] udf: Fix regression which is preventing symlink access
+Message-ID: <20210915145228.xyu2za42raq5zjby@tomti.i.net-space.pl>
+References: <20210910160323.1247372-1-development@efficientek.com>
+ <20210914142755.mraorb7nhh3tzbfr@tomti.i.net-space.pl>
+ <20210914181903.79ee0ee2@ubuntu>
 MIME-Version: 1.0
-In-Reply-To: <20210914192506.64480-1-chris@z9.de>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
- helo=mx1.molgen.mpg.de
-X-Spam_score_int: -58
-X-Spam_score: -5.9
-X-Spam_bar: -----
-X-Spam_report: (-5.9 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-1.698,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210914181903.79ee0ee2@ubuntu>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -52,119 +51,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Sep 2021 13:18:56 -0000
+X-List-Received-Date: Wed, 15 Sep 2021 14:52:49 -0000
 
-[Cc: +Kyle]
+On Tue, Sep 14, 2021 at 06:19:03PM +0000, Glenn Washburn wrote:
+> On Tue, 14 Sep 2021 16:27:55 +0200
+> Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> > On Fri, Sep 10, 2021 at 04:03:23PM +0000, Glenn Washburn wrote:
+> > > This code was broken by commit 3f05d693 ("malloc: Use overflow
+> > > checking primitives where we do complex allocations"), which added
+> > > overflow checking in many areas. The problem here is that the
+> > > changes update the local variable sz, which was already in use and
+> > > which was not updated before the change. So the code using sz was
+> > > getting a different value of than it would have previously for the
+> > > same UDF image. This causes the logic getting the destination of
+> > > the symlink to not realize that its gotten the full destination,
+> > > but keeps trying to read past the end of the destination. The bytes
+> > > after the end are generally NULL padding bytes, but that's not a
+> > > valid component type (ECMA-167 14.16.1.1). So grub_udf_read_symlink
+> > > branches to error logic, returning NULL, instead of the symlink
+> > > destination path.
+> > >
+> > > The result of this bug is that the UDF filesystem tests were
+> > > failing in the symlink test with the grub-fstest error message:
+> > >
+> > >     grub-fstest: error: cannot open `(loop0)/sym': invalid symlink.
+> > >
+> > > This change stores the result of doubling sz in another local
+> > > variable s, so as not to modify sz. Also remove unnecessary
+> > > grub_add, which increased the output by 1 to account for a NULL
+> > > byte. This isn't needed because an output buffer of size twice sz
+> > > is already guaranteed to be more than enough to contain the path
+> > > components converted to UTF-8. The worst case upper- bound for the
+> > > needed output buffer size is (sz-4)*1.5, where 4 is the size
+> >
+> > I think 4 comes from ECMA-167 spec. Could you add a reference to it
+> > here? The number of paragraph would be perfect...
+>
+> Its 14.16.1 basically in the same place as the reference earlier, which
+> is why I didn't include it. But, yes, I can include it.
 
-Am 14.09.21 um 21:25 schrieb chris@z9.de:
-> From: Chris Vogel <chris@z9.de>
-> 
-> When generating grub.cfg using grub-mkconfig and the scripts 10_linux and
-> 20_linux_xen there is no way to add kernel command line parameters _only_ to
-> the recovery entries generated.
-> 
-> This is needed to e.g. start a debug shell in installations using systemd
-> using the kernel command line parameter "systemd.debug-shell" or to recover
-> in a system with encrypted root in situations where the decryption of the
-> root filesystem per crypttab in the intiramfs image is broken and the recovery
-> entry should contain informations about how to decrypt the rootfs (cryptopts=).
-> 
-> This patch does not change the default behaviour of grub if
-> GRUB_CMDLINE_LINUX_RECOVERY is not set.
-> 
-> If GRUB_CMDLINE_LINUX_RECOVERY is set and the generated recovery entry should
-> include the kernel parameter 'single' the parameter must be explicitly included
-> in GRUB_CMDLINE_LINUX_RECOVERY.
-> 
-> As far as I know all credits for the idea and the initial implementation go to
-> Kyle Ranking of Purism.
-> 
-> Signed-off-by: Chris Vogel <chris@z9.de>
-> ---
->   docs/grub.texi              | 8 ++++++++
->   util/grub-mkconfig.in       | 1 +
->   util/grub.d/10_linux.in     | 6 +++++-
->   util/grub.d/20_linux_xen.in | 6 +++++-
->   4 files changed, 19 insertions(+), 2 deletions(-)
-> 
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index f8b4b3b21..8b5482ee1 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -1411,6 +1411,14 @@ entry for recovery mode.  This option lists command-line arguments to add
->   only to the default menu entry, after those listed in
->   @samp{GRUB_CMDLINE_LINUX}.
->   
-> +@item GRUB_CMDLINE_LINUX_RECOVERY
-> +Unless @samp{GRUB_DISABLE_RECOVERY} is set to @samp{true}, two menu
-> +entries will be generated for each Linux kernel: one default entry and one
-> +entry for recovery mode.
-> +This option lists command-line arguments to add only to the recovery menu
-> +entry, before those listed in @samp{GRUB_CMDLINE_LINUX}.
-> +The default is @samp{single}.
-> +
->   @item GRUB_CMDLINE_NETBSD
->   @itemx GRUB_CMDLINE_NETBSD_DEFAULT
->   As @samp{GRUB_CMDLINE_LINUX} and @samp{GRUB_CMDLINE_LINUX_DEFAULT}, but for
-> diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-> index f8cbb8d7a..c3ea7612e 100644
-> --- a/util/grub-mkconfig.in
-> +++ b/util/grub-mkconfig.in
-> @@ -225,6 +225,7 @@ export GRUB_DEFAULT \
->     GRUB_DISTRIBUTOR \
->     GRUB_CMDLINE_LINUX \
->     GRUB_CMDLINE_LINUX_DEFAULT \
-> +  GRUB_CMDLINE_LINUX_RECOVERY \
->     GRUB_CMDLINE_XEN \
->     GRUB_CMDLINE_XEN_DEFAULT \
->     GRUB_CMDLINE_LINUX_XEN_REPLACE \
-> diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-> index e8b01c0d0..af51ae2f7 100644
-> --- a/util/grub.d/10_linux.in
-> +++ b/util/grub.d/10_linux.in
-> @@ -43,6 +43,10 @@ case ${GRUB_DEVICE} in
->     ;;
->   esac
->   
-> +if [ "x${GRUB_CMDLINE_LINUX_RECOVERY}" = "x" ] ; then
-> +  GRUB_CMDLINE_LINUX_RECOVERY='single'
-> +fi
-> +
->   # Default to disabling partition uuid support to maintian compatibility with
->   # older kernels.
->   GRUB_DISABLE_LINUX_PARTUUID=${GRUB_DISABLE_LINUX_PARTUUID-true}
-> @@ -287,7 +291,7 @@ while [ "x$list" != "x" ] ; do
->                 "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
->     if [ "x${GRUB_DISABLE_RECOVERY}" != "xtrue" ]; then
->       linux_entry "${OS}" "${version}" recovery \
-> -                "single ${GRUB_CMDLINE_LINUX}"
-> +                "${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}"
->     fi
->   
->     list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
-> diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-> index 3b1f47049..992363c3e 100644
-> --- a/util/grub.d/20_linux_xen.in
-> +++ b/util/grub.d/20_linux_xen.in
-> @@ -43,6 +43,10 @@ case ${GRUB_DEVICE} in
->     ;;
->   esac
->   
-> +if [ "x${GRUB_CMDLINE_LINUX_RECOVERY}" = "x" ] ; then
-> +  GRUB_CMDLINE_LINUX_RECOVERY='single'
-> +fi
-> +
->   # Default to disabling partition uuid support to maintian compatibility with
->   # older kernels.
->   GRUB_DISABLE_LINUX_PARTUUID=${GRUB_DISABLE_LINUX_PARTUUID-true}
-> @@ -343,7 +347,7 @@ while [ "x${xen_list}" != "x" ] ; do
->   	    "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}" "${GRUB_CMDLINE_XEN} ${GRUB_CMDLINE_XEN_DEFAULT}"
->   	if [ "x${GRUB_DISABLE_RECOVERY}" != "xtrue" ]; then
->   	    linux_entry "${OS}" "${version}" "${xen_version}" recovery \
-> -		"single ${GRUB_CMDLINE_LINUX}" "${GRUB_CMDLINE_XEN}"
-> +		"${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}" "${GRUB_CMDLINE_XEN}"
->   	fi
->   
->   	list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
-> 
+Yes, please.
+
+> > > of a path component header and 1.5 is the maximum growth in bytes
+> > > when converting from 2-byte unicode code-points to UTF-8 (from 2
+> > > bytes to 3).
+> >
+> > Could you explain how did you come up with the 1.5 value? It would be
+> > nice if you refer to a spec or something like that.
+>
+> There is no spec that I know of (but would be happy to know of one). Its
+> something I've deduced based on my understanding of Unicode, UTF-8, and
+> UTF-16. All unicode code points less than or equal to 2 bytes (code
+> points <0x10000) can be represented in UTF-8 by a maximum of 3 bytes
+> [1]. Longer UTF-16 encodings don't matter because those will be 4 bytes
+> or longer. The maximum number of bytes for a UTF-8 encoding of a unicode
+
+The [1] says: Since Errata DCN-5157, the range of code points was
+expanded to all code points from Unicode 4.0 (or any newer or older
+version), which includes Plane 1-16 characters such as Emoji.
+
+So, I think your assumption about longer encodings is incorrect for the UDF.
+
+> code point is 4 bytes. So the longer UTF-16 encodings can only be equal
+> to or longer than the UTF-8 encoding, thus the UTF-16 -> UTF-8 would be
+> shrinking or maintaining the length of the original byte string. Since
+> the worst case growth is 2 bytes to 3, that's 1.5 times the original
+> string size. QED.
+>
+> Do you want all that in there? I could just remove that part about the
+> 1.5 too.
+>
+> Here's an SO question that addresses this. Yes, unofficial, but I think
+> adds some weight as to the correctness of the logic above.
+>
+> https://stackoverflow.com/questions/55056322/maximum-utf-8-string-size-given-utf-16-size
+>
+> Glenn
+>
+> [1] https://en.wikipedia.org/wiki/UTF-8#Encoding
+
+Daniel
+
+[1] https://en.wikipedia.org/wiki/Universal_Disk_Format#Character_set
 
