@@ -1,50 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mQXcC-0003lv-AC
-	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2021 12:18:28 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56892)
+	id 1mQYis-0001tH-CN
+	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2021 13:29:26 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45070)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mQXc8-0003ka-KP
- for grub-devel@gnu.org; Wed, 15 Sep 2021 12:18:25 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:41663)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mQXc7-0002KM-8T
- for grub-devel@gnu.org; Wed, 15 Sep 2021 12:18:24 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58768 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2115170AbhIOQSU (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 15 Sep 2021 18:18:20 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 15 Sep 2021 18:18:17 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, GNUtoo@cyberdimension.org, ps@pks.im
-Subject: Re: IS: Glenn's patches status WAS: Re: [PATCH 00/12] Grub-shell
- improvements
-Message-ID: <20210915161817.tynb7vnqiq5q3ra4@tomti.i.net-space.pl>
-References: <cover.1617240986.git.development@efficientek.com>
- <20210825180630.5378bb5c@crass-HP-ZBook-15-G2>
- <20210826180032.qf7z5ybrizro3wdt@tomti.i.net-space.pl>
- <20210826170821.040d202b@crass-HP-ZBook-15-G2>
- <20210830152344.v6rgven6wnpnygcg@tomti.i.net-space.pl>
- <20210914110431.hhsjqcrl7xghm3ad@tomti.i.net-space.pl>
- <20210914172755.6f1e5cc9@ubuntu>
- <20210915161551.56dedbsheqsomkmv@tomti.i.net-space.pl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+ (Exim 4.90_1) (envelope-from <kyle.rankin@puri.sm>)
+ id 1mQWwr-0007iK-C6
+ for grub-devel@gnu.org; Wed, 15 Sep 2021 11:35:45 -0400
+Received: from comms.puri.sm ([159.203.221.185]:41676)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <kyle.rankin@puri.sm>)
+ id 1mQWwo-0007hB-Gc
+ for grub-devel@gnu.org; Wed, 15 Sep 2021 11:35:45 -0400
+Received: from localhost (localhost [127.0.0.1])
+ by comms.puri.sm (Postfix) with ESMTP id 911C9DFA4F;
+ Wed, 15 Sep 2021 08:35:39 -0700 (PDT)
+Received: from comms.puri.sm ([127.0.0.1])
+ by localhost (comms.puri.sm [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id h8psfsw2T6Ve; Wed, 15 Sep 2021 08:35:38 -0700 (PDT)
+Date: Wed, 15 Sep 2021 08:35:36 -0700
+From: Kyle Rankin <kyle.rankin@puri.sm>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: chris@z9.de, alexander.burmashev@oracle.com, pmenzel@molgen.mpg.de,
+ phcoder@gmail.com, grub-devel@gnu.org
+Subject: Re: [PATCH] templates: Add GRUB_CMDLINE_LINUX_RECOVERY
+Message-ID: <20210915153536.GK965@disp7009>
+References: <20210914192506.64480-1-chris@z9.de>
+ <5e6bda1b-8a86-8d9a-9e45-62314f3cdb68@molgen.mpg.de>
+ <20210915151210.lneu6b4tf6s3vsxv@tomti.i.net-space.pl>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="6lCXDTVICvIQMz0h"
 Content-Disposition: inline
-In-Reply-To: <20210915161551.56dedbsheqsomkmv@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+In-Reply-To: <20210915151210.lneu6b4tf6s3vsxv@tomti.i.net-space.pl>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+Received-SPF: pass client-ip=159.203.221.185; envelope-from=kyle.rankin@puri.sm;
+ helo=comms.puri.sm
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 15 Sep 2021 13:29:25 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -56,35 +52,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Sep 2021 16:18:25 -0000
+X-List-Received-Date: Wed, 15 Sep 2021 15:35:45 -0000
 
-On Wed, Sep 15, 2021 at 06:15:51PM +0200, Daniel Kiper wrote:
-> On Tue, Sep 14, 2021 at 05:27:55PM +0000, Glenn Washburn wrote:
-> > On Tue, 14 Sep 2021 13:04:31 +0200
-> > Daniel Kiper <daniel.kiper@oracle.com> wrote:
->
-> [...]
->
-> > > > > This is a high priority because I think it should be merged
-> > > > > before the keyfile and detached header support patch series. If
-> > > > > this is merged, I'll submit and updated keyfile and detached
-> > > > > header patch series that works with this patch series.
-> > > > >   - [PATCH 0/3] Refactor/improve cryptomount data passing to
-> > > > > crypto modules
-> > > > >     https://lists.gnu.org/archive/html/grub-devel/2021-08/msg00129.html
-> > > >
-> > > > Denis, Patrick, are you both OK with this?
-> > >
-> > > I can see a discussion about this patch set. Should I wait for a new
-> > > version for review?
+
+--6lCXDTVICvIQMz0h
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Wed, Sep 15, 2021 at 05:12:10PM +0200, Daniel Kiper wrote:
+> On Wed, Sep 15, 2021 at 03:18:40PM +0200, Paul Menzel wrote:
+> > [Cc: +Kyle]
 > >
-> > Yes, there will be a new version of the patch series coming. I'm
-> > waiting to tie up the last concern of Patrick's.
->
-> May I ask you to add James Bottomley to the list of recipients of this
-> patch series?
+> > Am 14.09.21 um 21:25 schrieb chris@z9.de:
+> > > From: Chris Vogel <chris@z9.de>
+> > >
+> > > When generating grub.cfg using grub-mkconfig and the scripts 10_linux=
+ and
+> > > 20_linux_xen there is no way to add kernel command line parameters _o=
+nly_ to
+> > > the recovery entries generated.
+> > >
+> > > This is needed to e.g. start a debug shell in installations using sys=
+temd
+> > > using the kernel command line parameter "systemd.debug-shell" or to r=
+ecover
+> > > in a system with encrypted root in situations where the decryption of=
+ the
+> > > root filesystem per crypttab in the intiramfs image is broken and the=
+ recovery
+> > > entry should contain informations about how to decrypt the rootfs (cr=
+yptopts=3D).
+> > >
+> > > This patch does not change the default behaviour of grub if
+> > > GRUB_CMDLINE_LINUX_RECOVERY is not set.
+> > >
+> > > If GRUB_CMDLINE_LINUX_RECOVERY is set and the generated recovery entr=
+y should
+> > > include the kernel parameter 'single' the parameter must be explicitl=
+y included
+> > > in GRUB_CMDLINE_LINUX_RECOVERY.
+> > >
+> > > As far as I know all credits for the idea and the initial implementat=
+ion go to
+> > > Kyle Ranking of Purism.
+> > >
+>=20
+> "Signed-off-by: Kyle Rankin <kyle.rankin@puri.sm>" is missing here.
+> I can add it before committing the patch if Kyle does not object of
+> course... :-)
+>=20
 
-... and Denis 'GNUtoo' Carikli...
+Signed-off-by: Kyle Rankin <kyle.rankin@puri.sm>
 
-Daniel
+-Kyle
+
+> > > Signed-off-by: Chris Vogel <chris@z9.de>
+>=20
+> Otherwise: Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+>=20
+> Daniel
+
+--6lCXDTVICvIQMz0h
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEETW6NlIuQhx75ri+skasyRbHRSr0FAmFCEsMACgkQkasyRbHR
+Sr1IMhAAq7D4Fdr+dDxNjweHqENh3Hj/3Ij6vhknc8Dr7GR/gaKyiAP34fhAY7Pv
+hORg7CRoM2aSc/SloGd7BraSjalInisJwHNQYyOz85dfjBvsJxUsR49Hg8nrymum
+wJPoZMpxcxW/JSdzhva6yz3FKUhTV8g1s277ES7pIHqxmAJVZ0dfH5FMeAD1V7yv
+HICwBowthuJXvO0iR3rrWwY+g1gThA6ewd1Qixac6Q+75aBlEG05a3N3+H0drJBw
+OIYlRwHlK/G9fhpbfNEEO7heVsjSwDomU3dYsi7hmbhRQeJvEyoTQwOtjcsgJDfv
+JdfHogAEQhkqNSnhsK13blpWGbYxWt5phwD84mVoj0le5bV9G519jOwNu8vW4ek+
+pCWhqb4pKwqRdI98uAvuHvUfAwJ7A05WWTI8go14HuHQhU4smCsy9QsrohvIyIZ9
+NFSCZiIkuETMBGS0Hld8G0Bl3PMzD6z62pLgRdckfBjSjpN89mn9zxqAwcNvEvXU
+Zd8pxef7pfvhz+efX4TF7UNkJR+t+LQOUee0vkLbsr65G0EWY7U0XgPMItJkwZ0W
+WgIGE3lBSkQYPndyCC73COdkX1umwbA3RGUUcbDnAJblbuAIhdLD6F6Nx+aDzKA1
+/Pf89Whke4DPPYcqBkymjs1Q0/B8X/a5CWS+rbXuY+y5nHG5CXM=
+=YIjG
+-----END PGP SIGNATURE-----
+
+--6lCXDTVICvIQMz0h--
 
