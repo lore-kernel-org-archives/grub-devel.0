@@ -1,69 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mRMuI-0005Vp-R4
-	for mharc-grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59220)
+	id 1mRMuK-0005YA-0y
+	for mharc-grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59230)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mRMuH-0005UE-S9
- for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:33 -0400
-Received: from mail-io1-xd30.google.com ([2607:f8b0:4864:20::d30]:44874)
+ id 1mRMuI-0005Vk-SC
+ for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:34 -0400
+Received: from mail-io1-xd2c.google.com ([2607:f8b0:4864:20::d2c]:37407)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mRMuF-0005nL-RJ
- for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:33 -0400
-Received: by mail-io1-xd30.google.com with SMTP id y197so488547iof.11
- for <grub-devel@gnu.org>; Fri, 17 Sep 2021 16:04:31 -0700 (PDT)
+ id 1mRMuF-0005n2-PZ
+ for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:34 -0400
+Received: by mail-io1-xd2c.google.com with SMTP id s20so5539307ioa.4
+ for <grub-devel@gnu.org>; Fri, 17 Sep 2021 16:04:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=ZP5FYN0LJD3hMTfWnMEUPEkX9w7xvp9xq+S/p+kAvwg=;
- b=g6co97CRNXgobbx4Kvm7JyHWdktt2MExEex82t0z8XgRvgrYvKAAGVcOBcjnHrEP37
- JcHxkhtLRHitu5GoLTZKpCx7eatWTAZhR7W8NiMVceGx8Zgm3qNgOwc4PH03CyKBlT1u
- C5Yy6JBllk8k2fwkizmifWK7yfycwuefASffhKMOQZ8mbV3bu/XFpUVWXG+EyPPtIeX6
- CSYpriXEcgOe9ingZVPZHQ6gLyD5LB5H11khsdjnPZEjN4WWGL/OR3amwdbr8VcQpW3O
- LXYgZHqVAoizJAj40ygtZF0SJ6D51MSZJmMScfJZ9UQ6koG9cLZ9xXc+AfL5Jq8ow2VF
- R9Pg==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=tuHEp+H55pIi1k29j3MfKjnZTn6BIAwLhMHY33ZMpM4=;
+ b=zDsV+bHx4e8WFvWXt0t8vWTb9KLnnL+Ar3+elLIvV2n6piYgjHWQyVW9TG9vmbUikK
+ D5d7SE/zJyBnUBn7NdmmyvryXYjR9BSQ3/mVdMwajjm31ycu+kyrug8jhcucD4PyEZV2
+ L33McfkcnGV94q6xloIJnNp/ZnKDUjC8vafKtRbWb4UzJXdjJaC0k8LjoW//zA/bJi9W
+ E1dy3G2MpYEgvDeUvPZdLEnp08uE4dhErKN8ycixhF9fE4HKQUQD29fw8N4lGe2vvyEB
+ /nw547KBqIRYEJLBFNSj64HEgzsDx/w8OGN4OAl9tSDAIe/BmE7zgnYLF0HGZa+ut6t0
+ IkuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=ZP5FYN0LJD3hMTfWnMEUPEkX9w7xvp9xq+S/p+kAvwg=;
- b=LAphToQ7C0Hvh8h6L1T7M+huzuC3QPOptrpWJqM81/FMiVmOKDMprOpympysqbBRFW
- 1KXrO8GqnTINAqRj4GJ2RbzZiFLqLKr2F/HMIJ3MAYmNpsHmRKwqur+dzhFZ4Uu8R7Ch
- GeoQcjWhOam3Z4LIdf1faavpO/dEiRu+hYJF+tXwaJWw3c8nZB2LDAFiQyvDcbuKiVzG
- bJ4j/Jijo0zTjptVDHN3xwUEFRRyPymp8xruMbyL/4cAH3wnCQBs0wzK5+z3foY/cPx6
- BzkLbgY5ulazxvTNyk4/3itD7lw9fCXTnukFWffVzruULuor7Nwhli5M/7zL4BpwwYCE
- BPcA==
-X-Gm-Message-State: AOAM530KGMBs2DQ9T+M3Trj1h4jFvEx27ZZ/QLLXRoorg1IOI3peJurj
- CToaxpHx3HWHwTru0GHeVUIpTt+0cUhyS8Ek
-X-Google-Smtp-Source: ABdhPJw8o2rdtycmZvgv7XybqP7tgv4ydn1k8YQiyqyfKiDpQW2bO6BZHKD1GAp72NjZzHuoVCZ+8w==
-X-Received: by 2002:a02:a46:: with SMTP id 67mr10619636jaw.142.1631919870346; 
- Fri, 17 Sep 2021 16:04:30 -0700 (PDT)
-Received: from localhost.localdomain ([2806:103e:1d:2421:9e05:7c55:51:e84b])
- by smtp.gmail.com with ESMTPSA id s7sm4218127ioc.42.2021.09.17.16.04.29
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=tuHEp+H55pIi1k29j3MfKjnZTn6BIAwLhMHY33ZMpM4=;
+ b=km19WcN6QiRuvc1cP93ljS5WrFfcRav8RO1r8kwvwfwp9JTJVbP5LB28w7t5NJegfv
+ sUMR8AELX5kC7Ve5jb6hOGw6CJ4fPMM5pppb2clIfGJirdNRf1cwr807yw5VvMUT0auY
+ VZ/FhW/UdU1G51JbltAvvZ/iG3ICaWK7d4SMfFsK+j6l+EM56xsCiyZaHn9srviUKLhB
+ XWM3hIKV8K1PhliXgzztr7yrjtVLl45HVda2IyfCOGs9hAmHbzFdYPcJKbETApTQTWBG
+ 9dH1Gp22jP85iUbQ6QSBsa51X2boA7iQN8hQrm7pA/njh0vuEKTH9Kor/LGMBcyZ8Z3R
+ At6Q==
+X-Gm-Message-State: AOAM532axIop8kx71rbZ/x2WMDjY3YN0edDVAMzCIrOJd5iLnWRS+tne
+ 0ti5y9fldwSI/5VSoihcKmxk7jZueXQvjMiS
+X-Google-Smtp-Source: ABdhPJwZftAURqoeTZq073JLLFMPtB+Ad5A2UGg+uRG5CYbAEj6bv8OdxMgWipcT/HpAS8y1FetNdA==
+X-Received: by 2002:a05:6638:339e:: with SMTP id
+ h30mr4157264jav.148.1631919869048; 
  Fri, 17 Sep 2021 16:04:29 -0700 (PDT)
+Received: from localhost.localdomain ([2806:103e:1d:2421:9e05:7c55:51:e84b])
+ by smtp.gmail.com with ESMTPSA id s7sm4218127ioc.42.2021.09.17.16.04.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 17 Sep 2021 16:04:28 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH 01/10] tests: Rename variable filtime -> filetime as its meant
- to be
-Date: Fri, 17 Sep 2021 23:03:55 +0000
-Message-Id: <20210917230404.1587915-2-development@efficientek.com>
+Subject: [PATCH 00/10] More test fixes/improvements
+Date: Fri, 17 Sep 2021 23:03:54 +0000
+Message-Id: <20210917230404.1587915-1-development@efficientek.com>
 X-Mailer: git-send-email 2.32.0
-In-Reply-To: <20210917230404.1587915-1-development@efficientek.com>
-References: <20210917230404.1587915-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d30;
- envelope-from=development@efficientek.com; helo=mail-io1-xd30.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d2c;
+ envelope-from=development@efficientek.com; helo=mail-io1-xd2c.google.com
+X-Spam_score_int: 0
+X-Spam_score: 0.0
+X-Spam_bar: /
+X-Spam_report: (0.0 / 5.0 requ) DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -77,39 +75,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Sep 2021 23:04:34 -0000
+X-List-Received-Date: Fri, 17 Sep 2021 23:04:35 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/util/grub-fs-tester.in | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Here is another patch series of changes needed to get the make check tests
+passing on fairly recent Ubuntu/Debian systems, though most of the fixes
+are for issues on fairly old systems as well (eg. reiser fixes). The FAT
+volume label change is only needed on fairly recent systems because up until
+very recently a fairly old version of dosfstools has been used which didn't
+do invalid character checking.
 
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index 7c22cf882..9f6f26f26 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -1170,8 +1170,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 	    fi
- 
- 	    if [ x$NOFILETIME != xy ]; then
--		filtime=$(TZ=UTC ls --time-style=+%Y%m%d%H%M%S -l -d "$MNTPOINTRO/$OSDIR/$BASEFILE"|awk '{print $6; }')
--		if echo "$LSROUT" | grep -F "$filtime $BASEFILE" > /dev/null; then
-+		filetime=$(TZ=UTC ls --time-style=+%Y%m%d%H%M%S -l -d "$MNTPOINTRO/$OSDIR/$BASEFILE"|awk '{print $6; }')
-+		if echo "$LSROUT" | grep -F "$filetime $BASEFILE" > /dev/null; then
- 		    :
- 		else
- 		    echo TIME FAIL
-@@ -1180,8 +1180,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		    exit 1
- 		fi
- 
--		filtime=$(TZ=UTC ls --time-style=+%Y%m%d%H%M%S -l -d "$MNTPOINTRO/$OSDIR/$LONGNAME"|awk '{print $6; }')
--		if echo "$LSROUT" | grep -F "$filtime $LONGNAME" > /dev/null; then
-+		filetime=$(TZ=UTC ls --time-style=+%Y%m%d%H%M%S -l -d "$MNTPOINTRO/$OSDIR/$LONGNAME"|awk '{print $6; }')
-+		if echo "$LSROUT" | grep -F "$filetime $LONGNAME" > /dev/null; then
- 		    :
- 		else
- 		    echo LONG TIME FAIL
+Glenn
+
+Glenn Washburn (10):
+  tests: Rename variable filtime -> filetime as its meant to be
+  tests: mkreiserfs only supports 4096 block size
+  tests: Disable reiserfs tests for old format because newer kernels do
+    not support them
+  tests: mkfs.btrfs now supports only 4k sector sizes and above
+  tests: Only test minix3 volumes of 1k block size
+  tests: Change FAT volume label to be with in the valid character range
+  tests: Skip hfs test only when mac_roman module is not loaded and not
+    loadable
+  grub-shell: Boot PowerPC using PMU instead of CUDA for power
+    management
+  tests: Output list of devices when partmap fails
+  tests: Do not delete filesystem images on error
+
+ tests/hfs_test.in            |  2 +-
+ tests/minixfs_test.in        |  5 -----
+ tests/partmap_test.in        |  2 +-
+ tests/reiserfs_test.in       |  4 +++-
+ tests/util/grub-fs-tester.in | 28 ++++++++++++++--------------
+ tests/util/grub-shell.in     |  1 +
+ 6 files changed, 20 insertions(+), 22 deletions(-)
+
 -- 
 2.32.0
 
