@@ -1,66 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mRLdU-0000xD-9U
-	for mharc-grub-devel@gnu.org; Fri, 17 Sep 2021 17:43:09 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46648)
+	id 1mRMuI-0005Vp-R4
+	for mharc-grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59220)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mRLdS-0000wp-0i
- for grub-devel@gnu.org; Fri, 17 Sep 2021 17:43:06 -0400
-Received: from mail-il1-x12f.google.com ([2607:f8b0:4864:20::12f]:38708)
+ id 1mRMuH-0005UE-S9
+ for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:33 -0400
+Received: from mail-io1-xd30.google.com ([2607:f8b0:4864:20::d30]:44874)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mRLdO-0003Rm-Mu
- for grub-devel@gnu.org; Fri, 17 Sep 2021 17:43:05 -0400
-Received: by mail-il1-x12f.google.com with SMTP id q14so11791696ils.5
- for <grub-devel@gnu.org>; Fri, 17 Sep 2021 14:43:01 -0700 (PDT)
+ id 1mRMuF-0005nL-RJ
+ for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:33 -0400
+Received: by mail-io1-xd30.google.com with SMTP id y197so488547iof.11
+ for <grub-devel@gnu.org>; Fri, 17 Sep 2021 16:04:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:subject:message-id:in-reply-to:references:reply-to
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=i2JzapCb9Mszd8MjyLcCxn/k12IC8DUR2/5L5JriQV4=;
- b=mr76svyaLn7ijnwTSx/6WmpcfWji59TwUa8pHKdIrQAsad0+GeKlDY5skDppLXzOXG
- DA/KbxNlxkEnWdpSEAdQh4yGZff1s5S3npypKQvlzfLT49jPA3bbpZKznK83q7T8evd8
- 2PYPGS/IL73xHNNiThrVvqbgdZftciVGl77i03nQii2O/zoOvRt3xv+AZsXyBAuzcQwf
- ExWKfROiki9Qwo2A6FucT25Fzp4iY6SIxM/ujDRxX61Rs8A8cO5NAyOERm3vus8h7jOv
- d0nA7D2nq8TD4yO6qcCHDyBf5vwjS5QlQdGoEq5AoQm+y6i0mQ7SedccbnBIDdosEOms
- aavQ==
+ bh=ZP5FYN0LJD3hMTfWnMEUPEkX9w7xvp9xq+S/p+kAvwg=;
+ b=g6co97CRNXgobbx4Kvm7JyHWdktt2MExEex82t0z8XgRvgrYvKAAGVcOBcjnHrEP37
+ JcHxkhtLRHitu5GoLTZKpCx7eatWTAZhR7W8NiMVceGx8Zgm3qNgOwc4PH03CyKBlT1u
+ C5Yy6JBllk8k2fwkizmifWK7yfycwuefASffhKMOQZ8mbV3bu/XFpUVWXG+EyPPtIeX6
+ CSYpriXEcgOe9ingZVPZHQ6gLyD5LB5H11khsdjnPZEjN4WWGL/OR3amwdbr8VcQpW3O
+ LXYgZHqVAoizJAj40ygtZF0SJ6D51MSZJmMScfJZ9UQ6koG9cLZ9xXc+AfL5Jq8ow2VF
+ R9Pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=i2JzapCb9Mszd8MjyLcCxn/k12IC8DUR2/5L5JriQV4=;
- b=Tnx9tuKCwCuMVAsEyWVHQO8lnEsON1rL/S06Sik0Mmvn59Fwf5Gcb7UvFDbOC7szpq
- O/uY6SDsT2h+Sykpe5Cgooyfu2082QIzwl6ZZTn3i8ruEksiINYa6iXtZvtU5tbeZBcv
- MZt+FpBpLnMKDB3c0xWy/QVpn6Seqsb/OGZ7H0xntGzXL2aEgShSALGahASIe8mB1f6H
- xNvKundZ+dDjQCcRpjvasM6++dGLr5SbGBv6tnaDl2UCbACrWZZBxG3B9vpcv9Sgm6uE
- xD2owjNdgHUprB56vlryj6Ica6AV/4gRl4mJ8jPDI4A1WvASA0HcwZYpwvMjJ4Z76OLr
- 1hgg==
-X-Gm-Message-State: AOAM532UH5rSqIK/80DZsqe57e0FcFzzO5hZLUaZSDq26S0IKsRrHe4m
- Qw1FBjjcUOj7a1gOQdEMRMV0P+ijhlPC6edk
-X-Google-Smtp-Source: ABdhPJyAakq/JTqel+3OLafjtD+fJRj7u3UXJxFxKe+DYxuc6NToK2pkDMUFgU4krjAL/yDUK1V2zw==
-X-Received: by 2002:a05:6e02:2167:: with SMTP id
- s7mr9370652ilv.314.1631914980932; 
- Fri, 17 Sep 2021 14:43:00 -0700 (PDT)
-Received: from ubuntu ([2806:103e:1d:2421:9e05:7c55:51:e84b])
- by smtp.gmail.com with ESMTPSA id e6sm4357984ilc.15.2021.09.17.14.43.00
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=ZP5FYN0LJD3hMTfWnMEUPEkX9w7xvp9xq+S/p+kAvwg=;
+ b=LAphToQ7C0Hvh8h6L1T7M+huzuC3QPOptrpWJqM81/FMiVmOKDMprOpympysqbBRFW
+ 1KXrO8GqnTINAqRj4GJ2RbzZiFLqLKr2F/HMIJ3MAYmNpsHmRKwqur+dzhFZ4Uu8R7Ch
+ GeoQcjWhOam3Z4LIdf1faavpO/dEiRu+hYJF+tXwaJWw3c8nZB2LDAFiQyvDcbuKiVzG
+ bJ4j/Jijo0zTjptVDHN3xwUEFRRyPymp8xruMbyL/4cAH3wnCQBs0wzK5+z3foY/cPx6
+ BzkLbgY5ulazxvTNyk4/3itD7lw9fCXTnukFWffVzruULuor7Nwhli5M/7zL4BpwwYCE
+ BPcA==
+X-Gm-Message-State: AOAM530KGMBs2DQ9T+M3Trj1h4jFvEx27ZZ/QLLXRoorg1IOI3peJurj
+ CToaxpHx3HWHwTru0GHeVUIpTt+0cUhyS8Ek
+X-Google-Smtp-Source: ABdhPJw8o2rdtycmZvgv7XybqP7tgv4ydn1k8YQiyqyfKiDpQW2bO6BZHKD1GAp72NjZzHuoVCZ+8w==
+X-Received: by 2002:a02:a46:: with SMTP id 67mr10619636jaw.142.1631919870346; 
+ Fri, 17 Sep 2021 16:04:30 -0700 (PDT)
+Received: from localhost.localdomain ([2806:103e:1d:2421:9e05:7c55:51:e84b])
+ by smtp.gmail.com with ESMTPSA id s7sm4218127ioc.42.2021.09.17.16.04.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 17 Sep 2021 14:43:00 -0700 (PDT)
-Date: Fri, 17 Sep 2021 21:42:49 +0000
+ Fri, 17 Sep 2021 16:04:29 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v2 7/8] tests: Exit with skipped exit code when test not
- performed
-Message-ID: <20210917214249.0bf788fd@ubuntu>
-In-Reply-To: <47afc3569a32b3890c3b80028ee1c67d29aaf2cc.1629874373.git.development@efficientek.com>
-References: <cover.1629874373.git.development@efficientek.com>
- <47afc3569a32b3890c3b80028ee1c67d29aaf2cc.1629874373.git.development@efficientek.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.8 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org
+Cc: Glenn Washburn <development@efficientek.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH 01/10] tests: Rename variable filtime -> filetime as its meant
+ to be
+Date: Fri, 17 Sep 2021 23:03:55 +0000
+Message-Id: <20210917230404.1587915-2-development@efficientek.com>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20210917230404.1587915-1-development@efficientek.com>
+References: <20210917230404.1587915-1-development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::12f;
- envelope-from=development@efficientek.com; helo=mail-il1-x12f.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d30;
+ envelope-from=development@efficientek.com; helo=mail-io1-xd30.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,37 +77,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Sep 2021 21:43:06 -0000
+X-List-Received-Date: Fri, 17 Sep 2021 23:04:34 -0000
 
-On Wed, 25 Aug 2021 02:04:01 -0500
-Glenn Washburn <development@efficientek.com> wrote:
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ tests/util/grub-fs-tester.in | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> These tests were not performed and therefore did not pass, nor fail.
-> This fixes misleading test exit code where, for instance, the
-> pseries_test will pass on i386-pc, which is not a pseries
-> architecture.
-> 
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  tests/ahci_test.in          |  8 ++++----
->  tests/cdboot_test.in        |  8 ++++----
->  tests/core_compress_test.in |  2 +-
->  tests/ehci_test.in          |  8 ++++----
->  tests/fddboot_test.in       | 16 ++++++++--------
->  tests/grub_cmd_date.in      |  2 +-
->  tests/grub_cmd_set_date.in  |  6 +++---
->  tests/hddboot_test.in       |  6 +++---
->  tests/netboot_test.in       | 12 ++++++------
->  tests/ohci_test.in          |  8 ++++----
->  tests/partmap_test.in       |  8 ++++----
->  tests/pata_test.in          |  6 +++---
->  tests/pseries_test.in       |  2 +-
->  tests/uhci_test.in          |  8 ++++----
->  14 files changed, 50 insertions(+), 50 deletions(-)
+diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+index 7c22cf882..9f6f26f26 100644
+--- a/tests/util/grub-fs-tester.in
++++ b/tests/util/grub-fs-tester.in
+@@ -1170,8 +1170,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 	    fi
+ 
+ 	    if [ x$NOFILETIME != xy ]; then
+-		filtime=$(TZ=UTC ls --time-style=+%Y%m%d%H%M%S -l -d "$MNTPOINTRO/$OSDIR/$BASEFILE"|awk '{print $6; }')
+-		if echo "$LSROUT" | grep -F "$filtime $BASEFILE" > /dev/null; then
++		filetime=$(TZ=UTC ls --time-style=+%Y%m%d%H%M%S -l -d "$MNTPOINTRO/$OSDIR/$BASEFILE"|awk '{print $6; }')
++		if echo "$LSROUT" | grep -F "$filetime $BASEFILE" > /dev/null; then
+ 		    :
+ 		else
+ 		    echo TIME FAIL
+@@ -1180,8 +1180,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		    exit 1
+ 		fi
+ 
+-		filtime=$(TZ=UTC ls --time-style=+%Y%m%d%H%M%S -l -d "$MNTPOINTRO/$OSDIR/$LONGNAME"|awk '{print $6; }')
+-		if echo "$LSROUT" | grep -F "$filtime $LONGNAME" > /dev/null; then
++		filetime=$(TZ=UTC ls --time-style=+%Y%m%d%H%M%S -l -d "$MNTPOINTRO/$OSDIR/$LONGNAME"|awk '{print $6; }')
++		if echo "$LSROUT" | grep -F "$filetime $LONGNAME" > /dev/null; then
+ 		    :
+ 		else
+ 		    echo LONG TIME FAIL
+-- 
+2.32.0
 
-I missed that the test for grub_cmd_sleep.in on sparc64-ieee1275 should
-be skipped as well. Its a trivial change and will add it on the next
-revision of this series after review.
-
-Glenn
 
