@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mRMuP-0005ke-99
-	for mharc-grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59280)
+	id 1mRMuR-0005qr-0i
+	for mharc-grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59296)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mRMuN-0005g8-Vo
- for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:39 -0400
-Received: from mail-io1-xd32.google.com ([2607:f8b0:4864:20::d32]:40497)
+ id 1mRMuP-0005lA-DH
+ for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:41 -0400
+Received: from mail-il1-x135.google.com ([2607:f8b0:4864:20::135]:37573)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mRMuM-0005ss-Cr
- for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:39 -0400
-Received: by mail-io1-xd32.google.com with SMTP id z1so14156688ioh.7
- for <grub-devel@gnu.org>; Fri, 17 Sep 2021 16:04:37 -0700 (PDT)
+ id 1mRMuN-0005uZ-Rm
+ for grub-devel@gnu.org; Fri, 17 Sep 2021 19:04:41 -0400
+Received: by mail-il1-x135.google.com with SMTP id i13so11929564ilm.4
+ for <grub-devel@gnu.org>; Fri, 17 Sep 2021 16:04:39 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=wU5d7Nsk0jM9UtK0fhtSizuQS2uB0py5PMH4OdJAnqI=;
- b=Xou4xRG7IIRlAFbi5ewYz6QCoJZ+GlfUVUW4tX6GJ9Ix4TOvwyIp5pDRHCzyzUNdy1
- AqDUI/lzPKrftCFFsZyIsCBS4kS8HJrJtDwEMHH8J+mmJIUizHBWRGhpVpWQ9C5Dk0E6
- WFsLpmYT2jhFQdCJ7j3u/+0mwP7Av/WfwNb24zCFc4SheGqVaZB6HtqiK7X6d+1XifgZ
- dbyunw9ABkHlLlh3OQWPv18YPpbnBurtBH4LgGySaJ62sMsDh6MXrf5ZumRzO6pmMC4E
- d4c1D+ajipSxGfgfdmq2AMVn8P6qRyIs9EouIyil2ruPFU52apN57xx2UWUONnhqbi35
- ltJg==
+ bh=o2gFxHSM4L05SeqjEzZdRr25yVs+6oqhOKzswNFEymA=;
+ b=mGbiF9xOlZgqWpaGgJv2Ymdeyj1hAysc4m9RKAr5eYqwVfnc/CXka+u8kEibrgw/9F
+ ITyv3Jsp+vfU6XSaV6SmHuerONTShHNt0trTVlSuLveSfpsC1tzuYHeo78/Qu6qpxbQx
+ Mbk6lvajubWLnkQwBAjeutEX+oWtOnFsnyzYRnnvmXO3y4T3qH1T5+SGEYKDZAmpf2tW
+ MB3dWIwILZYHw1xUqbnfm4+BiGTaH5486+S8ylhNnyP3Ct+RvQbuF5rctIIFLqU6R+WQ
+ PUgORiIM1k6x3CGbg+Bt24KqXMkgqMU4jjHfXVneqYBTiEeC6IASu0DgNMOwc60J3lJe
+ a/kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=wU5d7Nsk0jM9UtK0fhtSizuQS2uB0py5PMH4OdJAnqI=;
- b=iyovSsOLM2ojkq29PXzTGbzXseXVkE+GeTSz8PPv0CT2MA8l0OT/l73+C8/iWEy8kg
- 2nOtEgHPPSI1iE5XECuN1nY+CRXv/U4cG3Z+nGeeaLuDwYBkV/nswT0FPffjWKyEBLkd
- Xsc4fJkGKXrq3YntCFP+KVxLnkCwa4AcE2jedPAFuLk+Qh9ZUZtFqqffLNk2G8qDh8cv
- wsmqzjL4LJ2HQUGM23sahiCVwDK482gc1/IXcWJjStI9ol0GZScnMXXHGN6P3beGnROw
- lnb49/MvUiGsUVH0hpxlKTPHpoIQEnem3Vy17ZtxEYUSXoV1+fg/IeoGhoIhCONqun2F
- oDaQ==
-X-Gm-Message-State: AOAM533DRArzRL5dtA59tukLCOJ4ulzWCzqQcKpfWymZeXEpzoavUXiB
- NgOgDMMnr0X2kYlxhO+v3bBHf1dIEbCsXH61
-X-Google-Smtp-Source: ABdhPJwsUUjMu62ldsVNakZzI7ydLWnVUeyKDkPo4m+BYl53aeqlfoe2rXuVRLiLj0FLLxzlAPuh5w==
-X-Received: by 2002:a5d:9ad2:: with SMTP id x18mr10511908ion.182.1631919877229; 
- Fri, 17 Sep 2021 16:04:37 -0700 (PDT)
+ bh=o2gFxHSM4L05SeqjEzZdRr25yVs+6oqhOKzswNFEymA=;
+ b=39jNH5lhWrJu7IaWKp6rg3x5hf8wqsrnALqALSudg5ZfcZGLcgk0xzp6MqleoGy7T+
+ Y+wj+jUJQrSxKPtRiQVaqiryfpG3BT2nNeLIMaLA2QukqQEetk8FFhAmIdspQaZ+BI10
+ OAwJgsNq5/0YvHZEf9faM7qAUY/a3GQKZuaKRJYlnZITnVI36wJ+MR3s/vwOEBVcbJfQ
+ DVgjiYQ1UhUliv21dF5O/J2ZMxYQVKatUEK3v1X//smTN+qCMuh4eeNLSocGQE1+2f2u
+ 1VgTxAjsDZwd6WgAAemCAtVPL44ztOKUMWJLFQQpA0A75/7fqjousaqqdaQ5/7hGFhmS
+ avXg==
+X-Gm-Message-State: AOAM5318B6nIQhzo1Jc2HS2RY4kK6qFiek5F91uU2FY/EHp7QKtsaR4N
+ Hyf/Udy+/hmvEZ2TrbnXaqwFA2UOgUAFuVsp
+X-Google-Smtp-Source: ABdhPJyKoPm/n4usDOzl1OTy2sw0z0gpJZ+l5nnfpOrz3QvhuF8Kn7HEA6FkMSXfSKmn6nz5li0WhQ==
+X-Received: by 2002:a05:6e02:1c81:: with SMTP id
+ w1mr9596982ill.112.1631919878680; 
+ Fri, 17 Sep 2021 16:04:38 -0700 (PDT)
 Received: from localhost.localdomain ([2806:103e:1d:2421:9e05:7c55:51:e84b])
- by smtp.gmail.com with ESMTPSA id s7sm4218127ioc.42.2021.09.17.16.04.35
+ by smtp.gmail.com with ESMTPSA id s7sm4218127ioc.42.2021.09.17.16.04.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 17 Sep 2021 16:04:36 -0700 (PDT)
+ Fri, 17 Sep 2021 16:04:38 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH 06/10] tests: Change FAT volume label to be with in the valid
- character range
-Date: Fri, 17 Sep 2021 23:04:00 +0000
-Message-Id: <20210917230404.1587915-7-development@efficientek.com>
+Subject: [PATCH 07/10] tests: Skip hfs test only when mac_roman module is not
+ loaded and not loadable
+Date: Fri, 17 Sep 2021 23:04:01 +0000
+Message-Id: <20210917230404.1587915-8-development@efficientek.com>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20210917230404.1587915-1-development@efficientek.com>
 References: <20210917230404.1587915-1-development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d32;
- envelope-from=development@efficientek.com; helo=mail-io1-xd32.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::135;
+ envelope-from=development@efficientek.com; helo=mail-il1-x135.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,36 +78,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Sep 2021 23:04:40 -0000
+X-List-Received-Date: Fri, 17 Sep 2021 23:04:41 -0000
 
-The ';', semi-colon, character is not a valid character for a FAT filesystem
-label. This test used to succeed because prior to v4.2 of dosfstools
-mkfs.vfat did not enforce the character restrictions for volume labels. So
-change the volume label string to be valid but contain symbol characters to
-test odd volume labels.
+Allow the hfs tests to not be skipped if the mac_roman modules is loaded in
+the kernel, but not accessible to modprobe.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-fs-tester.in | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ tests/hfs_test.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index 96b204590..537cdd48b 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -343,9 +343,10 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 	    # FS LIMITATION: XFS label is at most 12 UTF-8 characters
- 		x"xfs"|x"xfs_crc")
- 		    FSLABEL="géт 😁к";;
--            # FS LIMITATION: FAT labels limited to 11 characters, no  international characters or lowercase
-+            # FS LIMITATION: FAT labels limited to 11 characters, no international characters or lowercase
-+	    # and excluding the restricted characters in "*?.,;:/\|+=<>[]"
- 		x"vfat"* | xmsdos*)
--		    FSLABEL="GRUBTEST ;_";;
-+		    FSLABEL="G~!@#\$%^&(_";;
- 	    # FS LIMITATION: AFFS is latin1. At most 29 characters
- 		x"affs" | xaffs_intl)
- 		    FSLABEL="grub_tt? #*w;/e£@¡¤½¾{[]}<>.,";;
+diff --git a/tests/hfs_test.in b/tests/hfs_test.in
+index d7ec56bef..5b0c5e33e 100644
+--- a/tests/hfs_test.in
++++ b/tests/hfs_test.in
+@@ -15,7 +15,7 @@ if ! which mkfs.hfs >/dev/null 2>&1; then
+    exit 77
+ fi
+ 
+-if ! modprobe mac-roman; then
++if ! grep -q mac_roman /proc/modules && ! modprobe mac_roman; then
+    echo "no mac-roman support; cannot test HFS."
+    exit 77
+ fi
 -- 
 2.32.0
 
