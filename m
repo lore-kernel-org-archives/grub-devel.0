@@ -1,85 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mSiKC-00006c-IE
-	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2021 12:08:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36478)
+	id 1mSiWp-0003q0-Ra
+	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2021 12:21:55 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44924)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter@stuge.se>) id 1mShsm-0005YD-6D
- for grub-devel@gnu.org; Tue, 21 Sep 2021 11:40:36 -0400
-Received: from foo.stuge.se ([212.116.89.98]:40420)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1mSiWn-0003pq-HA
+ for grub-devel@gnu.org; Tue, 21 Sep 2021 12:21:53 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:43821 helo=mx1.molgen.mpg.de)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter@stuge.se>) id 1mShsj-0008HU-Lt
- for grub-devel@gnu.org; Tue, 21 Sep 2021 11:40:31 -0400
-Received: (qmail 19290 invoked by uid 1000); 21 Sep 2021 15:40:21 -0000
-Message-ID: <20210921154021.19289.qmail@stuge.se>
-Date: Tue, 21 Sep 2021 15:40:20 +0000
-From: Peter Stuge <peter@stuge.se>
-To: Alec Brown <alec.r.brown@oracle.com>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>
-Cc: "coreboot@coreboot.org" <coreboot@coreboot.org>,
- "grub-devel@gnu.org" <grub-devel@gnu.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "systemd-devel@lists.freedesktop.org" <systemd-devel@lists.freedesktop.org>,
- "trenchboot-devel@googlegroups.com" <trenchboot-devel@googlegroups.com>,
- "u-boot@lists.denx.de" <u-boot@lists.denx.de>,
- "x86@kernel.org" <x86@kernel.org>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
- Aleksandr Burmashev <alexander.burmashev@oracle.com>,
- "allen.cryptic@gmail.com" <allen.cryptic@gmail.com>,
- "andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
- "andy.shevchenko@gmail.com" <andy.shevchenko@gmail.com>,
- "ardb@kernel.org" <ardb@kernel.org>,
- "btrotter@gmail.com" <btrotter@gmail.com>,
- Daniel Kiper <daniel.kiper@oracle.com>,
- "dpsmith@apertussolutions.com" <dpsmith@apertussolutions.com>,
- Eric DeVolder <eric.devolder@oracle.com>,
- Eric Snowberg <eric.snowberg@oracle.com>,
- "frowand.list@gmail.com" <frowand.list@gmail.com>,
- "hpa@zytor.com" <hpa@zytor.com>,
- "hun@n-dimensional.de" <hun@n-dimensional.de>,
- "james.dutton@gmail.com" <james.dutton@gmail.com>,
- "javierm@redhat.com" <javierm@redhat.com>,
- Joao Martins <joao.m.martins@oracle.com>,
- "jwerner@chromium.org" <jwerner@chromium.org>,
- Kanth Ghatraju <kanth.ghatraju@oracle.com>,
- Konrad Wilk <konrad.wilk@oracle.com>,
- "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
- "leif@nuviainc.co m" <leif@nuviainc.com>,
- "lukasz.hawrylko@intel.com" <lukasz.hawrylko@intel.com>,
- "luto@amacapital.net" <luto@amacapital.net>,
- "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>,
- "mjg59@google.com" <mjg59@google.com>,
- "mtottenh@akamai.com" <mtottenh@akamai.com>,
- "phcoder@gmail.com" <phcoder@gmail.com>,
- "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>,
- "pjones@redhat.com" <pjones@redhat.com>,
- "pmenzel@molgen.mpg.de" <pmenzel@molgen.mpg.de>,
- "rasmus.villemoes@prevas.dk" <rasmus.villemoes@prevas.dk>,
- "rdunlap@infradead.org" <rdunlap@infradead.org>,
- "roger.pau@citrix.com" <roger.pau@citrix.com>,
- Ross Philipson <ross.philipson@oracle.com>,
- "sjg@chromium.org" <sjg@chromium.org>,
- "trini@konsulko.com" <trini@konsulko.com>,
- "tyhicks@linux.microsoft.com" <tyhicks@linux.microsoft.com>,
- "ulrich.windl@rz.uni-regensburg.de" <ulrich.windl@rz.uni-regensburg.de>,
- "wvervoorn@eltan.com" <wvervoorn@eltan.com>,
- "rharwood@redhat.com" <rharwood@redhat.com>
-Subject: Re: [SPECIFICATION RFC v3] The firmware and bootloader log
- specification
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1mSiWl-0005Ej-9g
+ for grub-devel@gnu.org; Tue, 21 Sep 2021 12:21:53 -0400
+Received: from [192.168.178.35] (unknown [88.130.155.181])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 5F25D61E5FE33;
+ Tue, 21 Sep 2021 18:21:38 +0200 (CEST)
+Subject: Re: [PATCH 08/10] grub-shell: Boot PowerPC using PMU instead of CUDA
+ for power management
+To: Glenn Washburn <development@efficientek.com>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
+References: <20210917230404.1587915-1-development@efficientek.com>
+ <20210917230404.1587915-9-development@efficientek.com>
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Message-ID: <cb192697-7c90-c651-b338-73bbc7b96fbb@molgen.mpg.de>
+Date: Tue, 21 Sep 2021 18:21:37 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.14.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <A7F710D3-5148-4E92-9E3D-5D850AD0245F@gmx.de>
- <DM6PR10MB2986A960E859A744FDC3875ABCDE9@DM6PR10MB2986.namprd10.prod.outlook.com>
-Received-SPF: pass client-ip=212.116.89.98; envelope-from=peter@stuge.se;
- helo=foo.stuge.se
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+In-Reply-To: <20210917230404.1587915-9-development@efficientek.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
+ helo=mx1.molgen.mpg.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 21 Sep 2021 12:08:51 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -91,124 +53,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Sep 2021 15:40:38 -0000
+X-List-Received-Date: Tue, 21 Sep 2021 16:21:53 -0000
 
-Alec Brown wrote:
-> Below is how the layout of these logs would store their data.
->=20
-> bf_log_header:
->                +-------------------+
-> u32            | version           |
-> u32            | size              |
-> u8[64]         | producer          |
-> u8[64]         | log_format        |
-> u64            | flags             |
-> u64            | next_bflh_addr    |
-> u64            | log_addr          |
-> u32            | log_size          |
->                +-------------------+
-
-I suggest to include a .magic at least in bf_log_header and an
-=2Exor_checksum or .crc32 only in bf_log_header.
-
-=2Emagic doubles as endianess indicator when the structures are
-stored on movable media. (Pick an asymmetric magic bit pattern!)
-
-I suggest renaming .next_bflh_addr to .next_log_header and .log_addr
-to .log_buffer_addr.
-
-I suggest to remove .size and .log_size:
-
-The rationale for .size is "to allow for backward compatibility" but
-that seems redundant thanks to .version.
-
-=2Elog_size can be calculated from the subordinate data and is thus
-mostly an unneccessary source of potential inconsistency.
+Dear Glenn,
 
 
-> bf_log_buffer:
->                +-------------------+
-> u32            | version           |
-> u32            | size              |
-> u8[64]         | producer          |
-> u32            | next_msg_off      |
-> bf_log_msg[l]  | msgs              |
->                +-------------------+
+Thank you. I noticed two small typos.
 
-I suggest replacing .size and .next_msg_off with .messages containing l:
+Am 18.09.21 um 01:04 schrieb Glenn Washburn:
+> At some point it looks like the defualt machine for qemu-system-ppc started
 
-=2Esize can then be calculated from .messages; again, reliably avoiding
-inconsistency between .size and .next_msg_off.
+default
 
-Allocated size doesn't seem useful if writers must anyway maintain state
-containing the starting address. If writers must be allowed to be completely
-stateless then maybe at least rename .size to .allocated_size and see below
-for discovery.
+> using CUDA as a backend for power management. This causes the machine to
+> throw an exception and not actually power down the VM[1]. Switching to PMU
+> allows power downs and reboots to work as expceted.
 
-Having .messages also eliminates the need for an end-of-messages marker
-when the allocated space is not yet filled.
+expected
 
+> [1] https://gitlab.com/qemu-project/qemu/-/issues/624
 
-> bf_log_msg:
->                +-------------------+
-> u32            | size              |
-> u64            | ts_nsec           |
-> u32            | level             |
-> u32            | facility          |
-> u32            | msg_off           |
-> u8[n]          | type              |
-> u8[m]          | msg               |
->                +-------------------+
+Thank you for reporting this upstream.
 
-It seems inconsistent that log_header.size and log_msg.size cover only
-the respective struct itself while log_buffer.size also covers all
-subordinate messages. Skipping all .size in this version fixes that.
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>   tests/util/grub-shell.in | 1 +
+>   1 file changed, 1 insertion(+)
+> 
+> diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+> index 93e9f5148..5354d8678 100644
+> --- a/tests/util/grub-shell.in
+> +++ b/tests/util/grub-shell.in
+> @@ -84,6 +84,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>   	serial_null="-serial null"
+>   	netbootext=elf
+>   	trim=1
+> +	qemuopts="-M mac99,via=pmu $qemuopts"
+>   	;;
+>   
+>       sparc64-ieee1275)
+> 
 
-And log_msg.size is not very useful since both .type and .msg have variable
-length; it's not possible to access .msg without scanning .type. Please at
-a minimum add .type_size but better yet replace .size with .type_size and
-=2Emsg_size.
+Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
 
 
-> There is still the outstanding issue of how the logs will be sent to the =
-OS. If
-> UEFI is used, we can use config tables. If ACPI or Device Tree is used, w=
-e can
-> use bf_log_header.next_bflh_addr to present the logs. If none of these pl=
-atforms
-> are used, it becomes a lot trickier to solve this issue.
->=20
-> Any suggestions are much appreciated and will be taken into consideration.
+Kind regards,
 
-Having bf_log_header.magic and some bf_log_header.$checksum, a strict rule
-for bf_log_header start address granularity and a strict maximum offset
-for the first header from top and/or bottom of memory allows to quickly
-discover a log in memory without explicit handover.
-
-
-> LPC System Boot and Security Micro-conference on the 22nd of September
-> at 7:50 AM PDT (14:50 UTC).
-
-Have fun! :)
-
-
-Heinrich Schuchardt wrote:
-> We already the EFI_TCG2_PROTOCOL and RFC 5424 (The syslog protocol).
-> Why do we need to start from scratch?
-
-That's a good question. I guess noone wants to settle for a standard
-=66rom somewhere else. ;)
-
-I wouldn't mind if log_msg was a syslog transport, but I can understand
-if that's rejected because syslog messages require a lot of parsing for
-presentation while Alec's proposal seems focused on efficiency and simplici=
-ty.
-
-It's also nice to be able to strictly mandate UTF-8 for all fields.
-(RFC 5424 allows MSG to be anything.)
-
-
-Kind regards
-
-//Peter
+Paul
 
