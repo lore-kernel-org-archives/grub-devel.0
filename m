@@ -1,35 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mSyyd-0006eI-5R
-	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2021 05:55:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40332)
+	id 1mT1Gz-0001C9-UL
+	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2021 08:22:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39948)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Mislav.Stublic@logicbricks.com>)
- id 1mSyyW-0006dF-Dn
- for grub-devel@gnu.org; Wed, 22 Sep 2021 05:55:36 -0400
-Received: from mail.logicbricks.com ([89.201.165.134]:38356)
- by eggs.gnu.org with esmtps (TLS1.2:RSA_AES_128_CBC_SHA1:128)
- (Exim 4.90_1) (envelope-from <Mislav.Stublic@logicbricks.com>)
- id 1mSyyT-0006Iz-KS
- for grub-devel@gnu.org; Wed, 22 Sep 2021 05:55:35 -0400
-From: =?utf-8?B?TWlzbGF2IFN0dWJsacSH?= <Mislav.Stublic@logicbricks.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: [PATCH] loader/i386/linux: Add device tree support
-Thread-Topic: [PATCH] loader/i386/linux: Add device tree support
-Thread-Index: Adeu/MqjJoLaQ/koRkCfQ2kh8dtrVwADheOAAB+/SqA=
-Date: Wed, 22 Sep 2021 09:55:27 +0000
-Message-ID: <6DF2B90AE826754EAEE52A5F86D6E41C787D7985@mail.xylon.local>
-References: <6DF2B90AE826754EAEE52A5F86D6E41C787D78CF@mail.xylon.local>
- <CAEaD8JOjFNkZDmE85Uo0xMEUSc_SKRTeOWfgrtM9XDgTM4KpQw@mail.gmail.com>
-In-Reply-To: <CAEaD8JOjFNkZDmE85Uo0xMEUSc_SKRTeOWfgrtM9XDgTM4KpQw@mail.gmail.com>
-Accept-Language: en-US, hr-HR
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mT1Gx-00018f-Vr
+ for grub-devel@gnu.org; Wed, 22 Sep 2021 08:22:47 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:49374)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mT1Gv-0000xy-DI
+ for grub-devel@gnu.org; Wed, 22 Sep 2021 08:22:47 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:39584 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2115875AbhIVMWf (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 22 Sep 2021 14:22:35 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 22 Sep 2021 14:22:30 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Daniel Axtens <dja@axtens.net>
+Cc: grub-devel@gnu.org, phcoder@gmail.com
+Subject: Re: [PATCH 1/5] powerpc: drop Open Hack'Ware
+Message-ID: <20210922122230.ufiq7ugw5vkitptm@tomti.i.net-space.pl>
+References: <20210906054615.217738-1-dja@axtens.net>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=89.201.165.134;
- envelope-from=Mislav.Stublic@logicbricks.com; helo=mail.logicbricks.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210906054615.217738-1-dja@axtens.net>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -47,63 +48,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Sep 2021 09:55:36 -0000
+X-List-Received-Date: Wed, 22 Sep 2021 12:22:48 -0000
 
-PiA+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUvTWFrZWZpbGUuY29yZS5kZWYgYi9ncnViLWNvcmUv
-TWFrZWZpbGUuY29yZS5kZWYNCj4gPiBpbmRleCA4MDIyZTFjLi5lNDk5MDU3IDEwMDY0NA0KPiA+
-IC0tLSBhL2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZg0KPiA+ICsrKyBiL2dydWItY29yZS9N
-YWtlZmlsZS5jb3JlLmRlZg0KPiA+IEBAIC0yMjcsNyArMjI3LDkgQEAga2VybmVsID0gew0KPiA+
-ICAgIHg4Nl82NF94ZW4gPSBrZXJuL3g4Nl82NC9kbC5jOw0KPiA+ICAgIHg4Nl82NF9lZmkgPSBr
-ZXJuL3g4Nl82NC9lZmkvY2FsbHdyYXAuUzsNCj4gPiAgICB4ODZfNjRfZWZpID0ga2Vybi9pMzg2
-L2VmaS9pbml0LmM7DQo+ID4gKyAgeDg2XzY0X2VmaSA9IGtlcm4vZWZpL2ZkdC5jOw0KPiA+ICAg
-IHg4Nl82NF9lZmkgPSBidXMvcGNpLmM7DQo+ID4gKyAgeDg2XzY0X2VmaSA9IGxpYi9mZHQuYzsN
-Cj4gQW55IHJlYXNvbiB0byBwdXQgaXQgaW50byBrZXJuZWwgcmF0aGVyIHRoYW4gZW5hYmxpbmcg
-ZmR0IG1vZHVsZSBvbiB4ODY/DQpJIGZvbGxvd2VkICBhIHNpbWlsYXIgc2V0dXAgdGhhdCBpcyBk
-b25lIGZvciBhcm0gY29yZWJvb3QsIGl0IGxvb2tzIGFzIGlmIGl0J3MganVzdCBhIGNvbW1vbiBs
-aWIgdG8gYmUgaW5jbHVkZWQuIEFyZSBtb2R1bGVzIGFkZGVkIHRocm91Z2ggR1JPVVBTIGluIGdl
-bnRwbC5weS4gTWFrZWZpbGUuYW0gZ2VuZXJhdG9yIGluIGdydWIgaXMgYSBiaXQgb3BhcXVlIHRv
-IG1lLg0KDQo+ID4gICNpZmRlZiBHUlVCX01BQ0hJTkVfRUZJDQo+ID4gICAgew0KPiA+ICAgICAg
-Z3J1Yl9lZmlfdWludG5fdCBlZmlfZGVzY19zaXplOw0KPiA+IEBAIC01OTEsOSArNjgwLDkgQEAg
-Z3J1Yl9saW51eF9ib290ICh2b2lkKQ0KPiA+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgJmVmaV9kZXNjX3NpemUsICZlZmlfZGVzY192ZXJzaW9uKTsNCj4gPiAgICAg
-IGlmIChlcnIpDQo+ID4gICAgICAgIHJldHVybiBlcnI7DQo+ID4gLQ0KPiA+ICsNCj4gUGxlYXNl
-IGRvbid0IGluY2x1ZGUgZW1wdHkgbGluZSBjaGFuZ2VzDQpIZXJlIEkgYW0gY2xlYW5pbmcgdXAg
-d2hpdGVzcGFjZSwgZW1wdHkgbGluZSBhbHJlYWR5IGV4aXN0ZWQuDQoNCj4gPiArICBpZiAoY3Vy
-cmVudF9mZHQpDQo+ID4gKyAgICBncnViX2ZyZWUgKGN1cnJlbnRfZmR0KTsNCj4gPiArICBjdXJy
-ZW50X2ZkdCA9IE5VTEw7DQo+ID4gKw0KPiA+ICsjaWZkZWYgR1JVQl9NQUNISU5FX0VGSQ0KPiA+
-ICsgIC8qIG5vIGR0YiBmaWxlLCB0cnkgZmlybXdhcmUgKi8NCj4gPiArICBpZiAoYXJnYyA9PSAw
-KQ0KPiA+ICsgICAgew0KPiA+ICsgICAgICBjdXJyZW50X2ZkdCA9IGdydWJfZWZpX2dldF9maXJt
-d2FyZV9mZHQoKTsNCj4gWW91IG1heSB3YW50IHRvIGhhdmUgYW4gaW1wbGVtZW50YXRpb24gdGhh
-biBhbHdheXMgcmV0dXJucyBOVUxMIG9uDQo+IG90aGVyIHBsYXRmb3Jtcw0KWW91IG1lYW4gdG8g
-bGltaXQgdGhlIHNjb3BlIG9mIEVGSSBpZmRlZiB0byBqdXN0IGZpcm13YXJlIGNhbGwgYW5kIG90
-aGVyd2lzZSBqdXN0IHNldC9sZWF2ZSBjdXJyZW50X2R0YiB0byBOVUxMPyBTdXJlLg0KDQo+ID4g
-QEAgLTExMzEsNiArMTI3OSw5IEBAIEdSVUJfTU9EX0lOSVQobGludXgpDQo+ID4gICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgIDAsIE5fKCJMb2FkIExpbnV4LiIpKTsNCj4gPiAg
-ICBjbWRfaW5pdHJkID0gZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kICgiaW5pdHJkIiwgZ3J1Yl9jbWRf
-aW5pdHJkLA0KPiA+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgMCwgTl8o
-IkxvYWQgaW5pdHJkLiIpKTsNCj4gPiArICBjbWRfZGV2aWNldHJlZSA9IGdydWJfcmVnaXN0ZXJf
-Y29tbWFuZF9sb2NrZG93biAoImRldmljZXRyZWUiLA0KPiBncnViX2NtZF9kZXZpY2V0cmVlLA0K
-PiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8q
-IFRSQU5TTEFUT1JTOiBEVEIgc3RhbmRzIGZvciBkZXZpY2UgdHJlZQ0KPiBibG9iLiAgKi8NCj4g
-PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAwLCBO
-XygiTG9hZCBEVEIgZmlsZS4iKSk7DQo+IFBsZWFzZSB1c2UgdGhlIHNhbWUgc2VudGVuY2UgYXMg
-aW4gYW5vdGhlciBsb2FkZXJzDQpIbSwgdGhpcyB3YXMgYy9wIGZyb20gYW5vdGhlciBsb2FkZXIg
-c28gaXQgbXVzdCBoYXZlIGdvdHRlbiBtZXNzZWQgdXAgYXQgc29tZSBwb2ludC4NCg0KTWlzbGF2
-DQoNCg0KLS0tLS0gRGlzY2xhaW1lciAtLS0tLQ0KVGhpcyBlLW1haWwgbWVzc2FnZSBhbmQgaXRz
-IGF0dGFjaG1lbnRzIG1heSBjb250YWluIHByaXZpbGVnZWQgYW5kL29yIGNvbmZpZGVudGlhbCBp
-bmZvcm1hdGlvbi4gUGxlYXNlIGRvIG5vdCByZWFkIHRoZSBtZXNzYWdlIGlmIFlvdSBhcmUgbm90
-IGl0cyBkZXNpZ25hdGVkIHJlY2lwaWVudC4gSWYgWW91IGhhdmUgcmVjZWl2ZWQgdGhpcyBtZXNz
-YWdlIGJ5IG1pc3Rha2UsIHBsZWFzZSBpbmZvcm0gaXRzIHNlbmRlciBhbmQgZGVzdHJveSB0aGUg
-b3JpZ2luYWwgbWVzc2FnZSBhbmQgaXRzIGF0dGFjaG1lbnRzIHdpdGhvdXQgcmVhZGluZyBvciBz
-dG9yaW5nIG9mIGFueSBraW5kLiBBbnkgdW5hdXRob3JpemVkIHVzZSwgZGlzdHJpYnV0aW9uLCBy
-ZXByb2R1Y3Rpb24gb3IgcHVibGljYXRpb24gb2YgdGhpcyBtZXNzYWdlIGlzIGZvcmJpZGRlbi4N
-Cg0KLS0tLS0gUHJhdm5lIG5hcG9tZW5lIC0tLS0tDQpPdmEgZWxla3Ryb25pY2thIHBvcnVrYSBp
-IG5qZW5pIHByaWxvemkgbW9ndSBzYWRyemF2YXRpIHBvdmxhc3RlbmUgaW5mb3JtYWNpamUgaS9p
-bGkgcG92amVybGppdmUgaW5mb3JtYWNpamUuIE1vbGltbyBWYXMgZGEgcG9ydWt1IG5lIGNpdGF0
-ZSBha28gbmlzdGUgbmplbiBuYXpuYWNlbmkgcHJpbWF0ZWxqLiBBa28gc3RlIG92dSBwb3J1a3Ug
-cHJpbWlsaSBncmVza29tLCBtb2xpbW8gVmFzIGRhIG8gdG9tZSBvYmF2aWplc3RpdGUgcG9zaWxq
-YXRlbGphIGkgZGEgaXp2b3JudSBwb3J1a3UgaSBuamVuZSBwcml2aXRrZSB1bmlzdGl0ZSBiZXog
-Y2l0YW5qYSBpbGkgYmlsbyBrYWt2b2cgcG9ocmFuaml2YW5qYS4gU3Zha2EgbmVvdmxhc3RlbmEg
-dXBvdHJlYmEsIGRpc3RyaWJ1Y2lqYSwgcmVwcm9kdWtjaWphIGlsaSBwcmlvcGNhdmFuamUgb3Zl
-IHBvcnVrZSB6YWJyYW5qZW5hIGplLg0K
+On Mon, Sep 06, 2021 at 03:46:11PM +1000, Daniel Axtens wrote:
+> Open Hack'Ware was an alternative firmware of powerpc under qemu.
+>
+> The last commit to any Open Hack'Ware repo I can find is from 2014.[1]
+>
+> Open Hack'Ware was used for the qemu "prep" machine type, which was
+> deprecated in qemu in commit 54c86f5a4844 ("hw/ppc: deprecate the
+> machine type 'prep', replaced by '40p'") in qemu v3.1, and had reportedly
+> been broken for years before without anyone noticing. Support was removed
+> in Feburary 2020 by commit b2ce76a0730e ("hw/ppc/prep: Remove the
+> deprecated "prep" machine and the OpenHackware BIOS").
+>
+> Open Hack'Ware's limitations require some messy code in grub. This
+> complexity is not worth carrying any more.
+>
+> Remove detection of Open Hack'Ware. We will clean up the feature flags
+> in following commits.
+>
+> [1]: https://github.com/qemu/openhackware and
+>      https://repo.or.cz/w/openhackware.git are qemu submodules. They have
+>      only small changes on top of OHW v0.4.1, which was imported into
+>      qemu SCM in 2010. I can't find anything resembling an official repo
+>      any more.
+>
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
+
+For all the patches: Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+I agreed Open Hack'Ware removal with Vladimir.
+
+Daniel
 
