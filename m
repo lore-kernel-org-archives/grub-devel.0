@@ -1,62 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mTNgm-0006Gg-M2
-	for mharc-grub-devel@gnu.org; Thu, 23 Sep 2021 08:18:57 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49510)
+	id 1mTQRS-00042A-BU
+	for mharc-grub-devel@gnu.org; Thu, 23 Sep 2021 11:15:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34484)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <whitebox@nefkom.net>)
- id 1mTNge-0006FE-Je
- for grub-devel@gnu.org; Thu, 23 Sep 2021 08:18:50 -0400
-Received: from mail-out.m-online.net ([2001:a60:0:28:0:1:25:1]:45798)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <whitebox@nefkom.net>)
- id 1mTNgc-0005Vb-2d
- for grub-devel@gnu.org; Thu, 23 Sep 2021 08:18:47 -0400
-Received: from frontend01.mail.m-online.net (unknown [192.168.8.182])
- by mail-out.m-online.net (Postfix) with ESMTP id 4HFZ2R3wW6z1sFFM;
- Thu, 23 Sep 2021 14:18:39 +0200 (CEST)
-Received: from localhost (dynscan1.mnet-online.de [192.168.6.70])
- by mail.m-online.net (Postfix) with ESMTP id 4HFZ2R2NhXz1qqkG;
- Thu, 23 Sep 2021 14:18:39 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at mnet-online.de
-Received: from mail.mnet-online.de ([192.168.8.182])
- by localhost (dynscan1.mail.m-online.net [192.168.6.70]) (amavisd-new,
- port 10024)
- with ESMTP id W4KtTYNHUz3J; Thu, 23 Sep 2021 14:18:38 +0200 (CEST)
-X-Auth-Info: vLoXBuG0rfc2nCZhZ/zhYONYi1v2otnrCpm8f4UHCuJrJ7OTdPRSwjxUOKS5wsLv
-Received: from igel.home (ppp-46-244-170-224.dynamic.mnet-online.de
- [46.244.170.224])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by mail.mnet-online.de (Postfix) with ESMTPSA;
- Thu, 23 Sep 2021 14:18:38 +0200 (CEST)
-Received: by igel.home (Postfix, from userid 1000)
- id D98FB2C2820; Thu, 23 Sep 2021 14:18:37 +0200 (CEST)
-From: Andreas Schwab <schwab@linux-m68k.org>
-To: Nikita Ermakov <arei@altlinux.org>
-Cc: GRUB development mailing list <grub-devel@gnu.org>,  Ard Biesheuvel
- <ard.biesheuvel@arm.com>,  Atish Patra <Atish.Patra@wdc.com>,  Daniel
- Kiper <dkiper@net-space.pl>,  Heinrich Schuchardt <xypron.glpk@gmx.de>,
- Leif Lindholm <leif.lindholm@linaro.org>
-Subject: Re: [PATCH v2 3/7] efi: implemented LoadFile2 initrd loading
- protocol for Linux
-References: <20210602211235.377366-1-arei@altlinux.org>
- <20210602211235.377366-4-arei@altlinux.org>
-X-Yow: Darling, my ELBOW is FLYING over FRANKFURT, Germany..
-Date: Thu, 23 Sep 2021 14:18:37 +0200
-In-Reply-To: <20210602211235.377366-4-arei@altlinux.org> (Nikita Ermakov's
- message of "Thu, 3 Jun 2021 00:12:31 +0300")
-Message-ID: <87zgs3h4de.fsf@igel.home>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/27.2 (gnu/linux)
+ (Exim 4.90_1) (envelope-from <nickel@shell.ipa.basealt.ru>)
+ id 1mTQRG-0003yw-P4
+ for grub-devel@gnu.org; Thu, 23 Sep 2021 11:15:07 -0400
+Received: from [176.12.98.74] (port=52888 helo=shell.ipa.basealt.ru)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <nickel@shell.ipa.basealt.ru>) id 1mTQRE-0005vR-T4
+ for grub-devel@gnu.org; Thu, 23 Sep 2021 11:15:06 -0400
+Received: by shell.ipa.basealt.ru (Postfix, from userid 709000081)
+ id 4CF5A29077; Thu, 23 Sep 2021 18:06:16 +0300 (MSK)
+From: Nikolai Kostrigin <nickel@basealt.ru>
+To: grub-devel@gnu.org
+Cc: nickel@altlinux.org
+Subject: [PATCH] docs/grub-dev.texi: fix typos
+Date: Thu, 23 Sep 2021 18:06:03 +0300
+Message-Id: <20210923150603.807894-2-nickel@basealt.ru>
+X-Mailer: git-send-email 2.33.0
+In-Reply-To: <20210923150603.807894-1-nickel@basealt.ru>
+References: <20210923150603.807894-1-nickel@basealt.ru>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2001:a60:0:28:0:1:25:1;
- envelope-from=whitebox@nefkom.net; helo=mail-out.m-online.net
-X-Spam_score_int: -23
-X-Spam_score: -2.4
-X-Spam_bar: --
-X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9,
- HEADER_FROM_DIFFERENT_DOMAINS=0.248, RCVD_IN_DNSWL_LOW=-0.7,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 176.12.98.74 (failed)
+Received-SPF: none client-ip=176.12.98.74;
+ envelope-from=nickel@shell.ipa.basealt.ru; helo=shell.ipa.basealt.ru
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, RDNS_NONE=0.793,
+ SPF_HELO_NONE=0.001, SPF_NONE=0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -69,27 +43,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Sep 2021 12:18:51 -0000
+X-List-Received-Date: Thu, 23 Sep 2021 15:15:08 -0000
 
-That appears to have issues with loading the initrd over network.  I can
-see the RRQ packet for the initrd arriving at the tftp server, the first
-DATA packet sent out by the sever, which is acknowleged by the client.
-But all subsequent DATA packages are never acknowleged by the client,
-which just times out.  The kernel is loaded without problem.
+From: Nikolai Kostrigin <nickel@altlinux.org>
 
-Loading kernel ...
-Loading initial ramdisk ...
-EFI stub: Booting Linux Kernel...
-EFI stub: Using DTB from configuration table
-error: ../../grub-core/net/drivers/efi/efinet.c:81:couldn't send network
-packet.
-EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
-EFI stub: Exiting boot services and installing virtual address map...
+Signed-off-by: Nikolai Kostrigin <nickel@altlinux.org>
+---
+ docs/grub-dev.texi | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Andreas.
-
+diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+index 6c629a23e..fb2cc965e 100644
+--- a/docs/grub-dev.texi
++++ b/docs/grub-dev.texi
+@@ -760,7 +760,7 @@ void grub_arch_sync_caches (void *address, grub_size_t len) (cache.S). They
+ won't be used for now.
+ 
+ You will need to create directory include/$cpu/$platform and a file
+-include/$cpu/types.h. The later folowing this template:
++include/$cpu/types.h. The latter following this template:
+ 
+ @example
+ #ifndef GRUB_TYPES_CPU_HEADER
+@@ -1034,15 +1034,15 @@ On emu stack and heap are just normal host OS stack and heap. Stack is typically
+ On i386-pc, i386-coreboot, i386-qemu and i386-multiboot the stack is 60KiB.
+ All available space between 1MiB and 4GiB marks is part of heap.
+ 
+-On *-xen stack is 4MiB. If compiled for x86-64 with GCC 4.4 or later adressable
+-space is unlimited. When compiled for x86-64 with older GCC version adressable
+-space is limited to 2GiB. When compiling for i386 adressable space is limited
+-to 4GiB. All adressable pages except the ones for stack, GRUB binary, special
++On *-xen stack is 4MiB. If compiled for x86-64 with GCC 4.4 or later addressable
++space is unlimited. When compiled for x86-64 with older GCC version addressable
++space is limited to 2GiB. When compiling for i386 addressable space is limited
++to 4GiB. All addressable pages except the ones for stack, GRUB binary, special
+ pages and page table are in the heap.
+ 
+ On *-efi GRUB uses same stack as EFI. If compiled for x86-64 with GCC 4.4 or
+-later adressable space is unlimited. When compiled for x86-64 with older GCC
+-version adressable space is limited to 2GiB. For all other platforms adressable
++later addressable space is unlimited. When compiled for x86-64 with older GCC
++version addressable space is limited to 2GiB. For all other platforms addressable
+ space is limited to 4GiB. GRUB allocates pages from EFI for its heap, at most
+ 1.6 GiB.
+ 
+@@ -2036,7 +2036,7 @@ functions (defined in @file{gfxmenu/gui_util.c}) that are particularly useful:
+ 
+ @item @code{grub_gui_find_by_id (root, id, callback, userdata)}:
+ 
+-This function ecursively traverses the component tree rooted at @var{root}, and
++This function recursively traverses the component tree rooted at @var{root}, and
+ for every component that has an ID equal to @var{id}, calls the function pointed
+ to by @var{callback} with the matching component and the void pointer @var{userdata}
+ as arguments.  The callback function can do whatever is desired to use the
 -- 
-Andreas Schwab, schwab@linux-m68k.org
-GPG Key fingerprint = 7578 EB47 D4E5 4D69 2510  2552 DF73 E780 A9DA AEC1
-"And now for something completely different."
+2.33.0
+
 
