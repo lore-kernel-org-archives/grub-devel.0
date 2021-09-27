@@ -1,115 +1,113 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mUn7O-00087q-0L
-	for mharc-grub-devel@gnu.org; Mon, 27 Sep 2021 05:40:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55438)
+	id 1mUn8h-0001SJ-Sq
+	for mharc-grub-devel@gnu.org; Mon, 27 Sep 2021 05:41:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55698)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mUn7M-00087g-Lb
- for grub-devel@gnu.org; Mon, 27 Sep 2021 05:40:12 -0400
-Received: from de-smtp-delivery-102.mimecast.com ([194.104.111.102]:29705)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mUn8g-0001Q8-DQ
+ for grub-devel@gnu.org; Mon, 27 Sep 2021 05:41:34 -0400
+Received: from de-smtp-delivery-102.mimecast.com ([194.104.111.102]:58158)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mUn7K-0001yq-3I
- for grub-devel@gnu.org; Mon, 27 Sep 2021 05:40:11 -0400
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mUn8c-000385-2n
+ for grub-devel@gnu.org; Mon, 27 Sep 2021 05:41:34 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1632735604;
+ s=mimecast20200619; t=1632735688;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding;
- bh=XXWDpJChedul0VmBgmzRFBKbnjGfcb5reS+29i+Esjw=;
- b=ZgLF6bEGirBPlm0oHezxP+pKE2iMW9wam3g8LGA6SACKfe4KAbsw7uWCuj8owqGPQn/aEK
- Nx+bJe8ROASLqEri3zVAW0xkTltInsew4F1QxBhJc1Lf9rpofqbg46O0dDcLQEn9cq2gi5
- /ep/0yy9WFSFQkpFiDiEpyACRhUYC6U=
-Received: from EUR02-AM5-obe.outbound.protection.outlook.com
- (mail-am5eur02lp2053.outbound.protection.outlook.com [104.47.4.53]) (Using
- TLS) by relay.mimecast.com with ESMTP id
- de-mta-22-qOKpDIBYMJeGQ0bNBE4rlg-1; Mon, 27 Sep 2021 11:40:03 +0200
-X-MC-Unique: qOKpDIBYMJeGQ0bNBE4rlg-1
+ bh=g+heA7HlZqGTVh+fNBKDaj2ri0XjweTU5aJo9XIV3Po=;
+ b=le0a88bv0HwNYqggKIDzzy8CnPjDiqZsgM1kBGD3EUK7HJHKsuz0YQkQkJ0bGP6uKPr0Sk
+ d4TkdBFdBOX64EqiJ8SGJ4oBXGh4IoBH6qClC2HTlPNca9fCW4GBjMO7t8ix1UgXjq/H7+
+ GTI2UJbcw0ov9QLHv4TfGPumYZ/bo/k=
+Received: from EUR05-AM6-obe.outbound.protection.outlook.com
+ (mail-am6eur05lp2109.outbound.protection.outlook.com [104.47.18.109])
+ (Using TLS) by relay.mimecast.com with ESMTP id
+ de-mta-22-8DXHVFIHNUWxCDaoVqY7Tg-1; Mon, 27 Sep 2021 11:41:27 +0200
+X-MC-Unique: 8DXHVFIHNUWxCDaoVqY7Tg-1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=c49ci/o9CODH4bfOcodPRKwy2ROpNskQC17ZuhoxrhTAkfFtiNs/UgS0vtubDOTSMc4WKrzf+3qha2EnrBFd3jFbi/yQgwPsYhX5ytNPjfwgUnBD2xqJQ0BDsb57kt3RRj8qMl0QKjW+qWHkFhJdYv1Wf17VJMqL2LQu0UlaEHSVF16bpIC+pDuZzuLm4mwd/jnAKBh42gFLGJl+sy0WC7/lEAGkWoBTa5f8jQgdNbozLqiUc2NohQ+n119zvK1cVWvFukSSjJ1R7s3n9oJA0tb5Sl9I4Hj7pLJEqnHjKSbIj0ZT7QeVwTls/lpRLhIn9tpLcr7/a12mJKKVsl55+w==
+ b=aOAy3zWUE7r/OddjuENWjXcxyT5ZRbzUQhYUbOz5/gj18zWMVjWl1eJ+6faSyPgl/6okA7QKSsrYH6seul7SfO2DPdD4d8nYINywq8gJPSzJf5R4RwWi3VxGdDq3f31Efm6YNJ4mldhNDkO+nYIgH9ehU/hxOG6vVyIeRU+COcPKw3Gc2dZkEisw3xWIJrtxrYTizyZCJyavgEUsoertP6x62Q8llYt8yCNHNY9QuicJ9Z3H/aMeuxN/mabuvzmhzNFC1dlzXsDiIYHHMNODzfOiH8rzHMAfUjvITZUQYmv4leyIo4Hk3Jh+VLj0cxs3zebdtABSCM+KA5NvnRZxqw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version; 
- bh=G0N6dLC4u7RaGBoXHx5dC8BlNdyS0oEzySLIqC6hM/s=;
- b=ITlYaz2XI2e/j6nWE6RLoKCt4tbkZTbcnFOT8owiNanFYgbQ20xe6kEd8XCmQVMjU/KxaC1s1oXhg9Oc0f/01NrwycJzQYrbPkMcaQJVXzKSjTsV3ojUn9NIp6wb9bAjmSD4LTKd8MQ5rvYckK/XmwAKsLWc/GA4EhBu+6GFVWT8KceV1VwxcynsqWx7FAWC46z1kEZDH5yj1ZBRu/DR8bvntniJuAPetg0UTtIv0iAjmNcHdRzHF142Q4w5jrFYyx1b1bedOCSWDOkfaCnSWrHr5Tdad4Ov49WT1Ccn4BX9zhkAO5cHvSHOG89UUwb+xsSQxITHdmUXCI8V65yjOA==
+ bh=RqGMZHRxGocK3Lb3FV4Fe3SarenvQp9edkj6+fo6qws=;
+ b=YAJLaEuptlbnJjPHDxxSqI8Cw72xTZt0C3RVwl3v0G5umDfI3eXUJyJi3ln2oIB1BmE7dAqMuzb2FrotMItPT6QgdCProQvH/siAoIq+4dHvb3Xs82/g60yd4ItxndZmaay8bY6/oA13KBUFAc0qaIW/UahEcQDdY2C7DvJbYZie2Bw0x6hGKLTjQrX7rOW1r6nEx8AFU72pTX4DffR8lbuzhTnvMH2WXYWpni35XKaPK1+trZTu8T4u/fuS4j4YyhaG7Yts6oCWuquwlegNbO+cuFtvBvvJln9wlKybVp4LU9AgyNBVFyyTKk8I0u3dTjFjspnb1i7Neyj+dJMXEQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 Authentication-Results: gnu.org; dkim=none (message not signed)
  header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
 Received: from DU2PR04MB8648.eurprd04.prod.outlook.com (2603:10a6:10:2df::21)
- by DU2PR04MB9020.eurprd04.prod.outlook.com (2603:10a6:10:2e3::9) with
- Microsoft SMTP Server (version=TLS1_2,
+ by DU2PR04MB8773.eurprd04.prod.outlook.com (2603:10a6:10:2e0::10)
+ with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4544.13; Mon, 27 Sep
- 2021 09:40:02 +0000
+ 2021 09:41:26 +0000
 Received: from DU2PR04MB8648.eurprd04.prod.outlook.com
  ([fe80::7c78:3729:f82b:6802]) by DU2PR04MB8648.eurprd04.prod.outlook.com
  ([fe80::7c78:3729:f82b:6802%8]) with mapi id 15.20.4544.021; Mon, 27 Sep 2021
- 09:40:02 +0000
+ 09:41:26 +0000
 From: Michael Chang <mchang@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-CC: Olav Reinert <seroton10@gmail.com>
-Subject: [PATCH v3] diskfilter: use nodes in logical volume's segment as
- member device
-Date: Mon, 27 Sep 2021 17:39:56 +0800
-Message-ID: <20210927093956.12489-1-mchang@suse.com>
+Subject: [PATCH v2] Fix build error in binutils 2.36
+Date: Mon, 27 Sep 2021 17:41:21 +0800
+Message-ID: <20210927094121.12646-1-mchang@suse.com>
 X-Mailer: git-send-email 2.31.1
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain
-X-ClientProxiedBy: HK2PR02CA0205.apcprd02.prod.outlook.com
- (2603:1096:201:20::17) To DU2PR04MB8648.eurprd04.prod.outlook.com
+X-ClientProxiedBy: HK2PR02CA0160.apcprd02.prod.outlook.com
+ (2603:1096:201:1f::20) To DU2PR04MB8648.eurprd04.prod.outlook.com
  (2603:10a6:10:2df::21)
 MIME-Version: 1.0
 Received: from localhost (2001:b011:30d0:199c:6600:6aff:fe77:a7be) by
- HK2PR02CA0205.apcprd02.prod.outlook.com (2603:1096:201:20::17) with Microsoft
+ HK2PR02CA0160.apcprd02.prod.outlook.com (2603:1096:201:1f::20) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.4544.13 via Frontend Transport; Mon, 27 Sep 2021 09:40:01 +0000
+ 15.20.4544.13 via Frontend Transport; Mon, 27 Sep 2021 09:41:25 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: c283e219-f9ac-48fc-e1c5-08d9819ac774
-X-MS-TrafficTypeDiagnostic: DU2PR04MB9020:
-X-Microsoft-Antispam-PRVS: <DU2PR04MB90206A671C08ECEDC6F5613BABA79@DU2PR04MB9020.eurprd04.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:4125;
+X-MS-Office365-Filtering-Correlation-Id: 77944f46-e93d-472c-d02a-08d9819af9a9
+X-MS-TrafficTypeDiagnostic: DU2PR04MB8773:
+X-Microsoft-Antispam-PRVS: <DU2PR04MB877374F57C0B1B51D3DB1C14ABA79@DU2PR04MB8773.eurprd04.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:3276;
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: TvpB8yQpG7OjmO++uxK9QfCObRYcTHtstuxWa8H7wdbJDxcEKOR0B23s8e2yVwo7QLqLMIk59i2fQ/eFj1s/8JEQKh4QgtYg8UCnMND+cYUim7vn4bd7kpdUmMwwNc3zs5ejQ6Y1VsGUXEI5u5P5l9cAY+Ln3KUmxunTyImTrA4NJfa2sRL+tECsVj+2hO0x8ZQMMr2/Zmegh0UEluSZV3s/lGh6YBkSOlq819Xwj339NX1AYeukom102iop7PA24E13RqIaR/ndHYO2lJ41AYVoo64jFCTQ0w4A2vvM8C1vOnWeCVw8Mk5zThW1yxyak0Tsno/0l8iClxNa0vM5p+PN8SKVqiIdsht7XPY1t95fyttbaGfn4migWWv2Dy9VlII6S6Xpa/5bMDT5qP+R3QoHo+sAs6PL6XoIK2dvyQYX9K/ORNZrB3Cbw7/zLE2R/Toh4NIHeScPutaS3W04poZ36FJ/x0RSUxaY+WzIv+rQ5c5RAJrGvxh34V759TAu0qGPpnZvskbvj1eKrbXuqNy7ZrmIMJHCXNbWiAiDIqEYGFWXB4e7T2taqJtDP0ovoMTnRc+U/XpTZjR5tFksEKCbE6jFYpyyRhjIQA/6iaGH3a0J7fDW6K3IjOsHmKu9uJVNW+feJBTQfJj1U7IZ6Q==
+X-Microsoft-Antispam-Message-Info: 0IBEqgR72pAoHp4ayK+hlM2/nHuSG65YQLqsBRw/ATL+kMv2i01FbpJTM13+FcOnLtM8BA0jQSbslQUavV2PQ8xOyzfFsGP6HLDraB8W4OHDqeAwP5CCmVL9FErnVVHtRRDGDlqwBgcm+aHENXPg5CwlYZC6hGFikdV8SCxoZSd8WzkAr+AizmrvpJ7/mM+joghLI7vCVyVHUfNxwgc2HVQ9W3UPF/oNLLvMv0KeTJkdYT1op5wPe/ixRi/jN0UNjcjmbCLzWBDONBF2blpknKw9gcUbzUZhQcSz7cPylt/Qf8XuVCm6taWCc8zhIZg8QcZ8Ih+krEw6rKz5KRxMxk79Dp8SldzeXeUi8FvSzsZ+S0Q1ax5VkHauwHuU8shipRrNAvEtHjNVJgjAsTdkYj1nH0PXep85sMz5tHOnv0MP0OJJ2wgbHKzNKuD2Qt27sO85Fub1EXkdJzS8fi8mVsjfBCeTui361kqXccCfaL88ODUBCE3OMpbaMUvily1YxuVroxtbmqRWQ9K8JI/1lV/hrthz9zqEQDK6vlsHz1OVcHRzl77Q6RFKhEG0ZqQ2W9vYj0bXIVetc+DlRlmgSUzO4AG/GX9sXxVhx8Y9WziSjyLmljhiX02xCFr9Hzfnn1uALwbrBoVSnmYy0UNYdvCwW+KKPO8FdcWq0KOoNJyf2faGo57KN8LzBy2XcgeQ1X8fmdbFg5mdMGSsc5+bG6BBOu3P2cbf6kwHqCNTMnEnDjm8+5izrxiyVs534m9qYjr6mPohQMtNuKLnL81X0Q==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DU2PR04MB8648.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(66556008)(508600001)(8676002)(8936002)(186003)(36756003)(2906002)(6916009)(38100700002)(6486002)(316002)(2616005)(83380400001)(1076003)(6666004)(66476007)(5660300002)(6496006)(4326008)(66946007)(86362001);
+ SFS:(366004)(2906002)(8936002)(966005)(6916009)(6486002)(8676002)(6496006)(508600001)(316002)(38100700002)(186003)(5660300002)(86362001)(66556008)(36756003)(66946007)(2616005)(6666004)(83380400001)(1076003)(66476007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?YZu3zG6EoJbaf/eqEKpm5HXq2id1UGo2FzdQNG2lQvYZrV9G6J1iTIvTCLDJ?=
- =?us-ascii?Q?DSr9VFPTfXONemRvj6kK6jKRPZNKGMYIi3m9tHCV+XyLNjZ6PhKmiuDvyEIv?=
- =?us-ascii?Q?1A5ez1iow1Q7YMcUTxfSQKskOfODp76kj/6bGBtCpXK+KC/rnwoHrokWLlLl?=
- =?us-ascii?Q?T3mg+mjXqloTT4TVs82SK7nqXStElN7jjAOHBB5uSdewgfkckgnxjCvqkQ6k?=
- =?us-ascii?Q?n9TNtdgswBdLRF9aQCpnnDCINHTV5eCldub9Ke1627/oVhlWJfNJRNCUIWJd?=
- =?us-ascii?Q?qYmjsdhKsbFNpaEC7AXW+X6kYeDgx8Wa6URjTM56YOT1WDvr8uHw++1wzGSW?=
- =?us-ascii?Q?GJoFjegvx3pjphC5Wab34snWoR7awkv3OEgs0jBfo1jZHo9inYnloXDdUANi?=
- =?us-ascii?Q?dcICnvN10BsKPFlAlOXPC56ByQdbqhTiMoAU7qU403lPTChHn5x9KIJYpeaz?=
- =?us-ascii?Q?TxFs64RvS+drFR2h1Sgc0IiM5aK/9CuETMgCycv61I561sE4CW2OhKWs1Bvi?=
- =?us-ascii?Q?+kd2H28qFDWX6sIqH7PFreg5BxXwzLjL87iYBAjBDvfzLXW0z834kzvJh/W8?=
- =?us-ascii?Q?UljU2Nqo2RFl/ufzWLTEDfcPSQGfMdkZbOLiu4NO6CP+IpSHdt1quEXba0UF?=
- =?us-ascii?Q?/g/ofK7L0zQk/InZ/tQCi4xbbq6U5YCEK6YwozWVF9hT7Ghc7t+VDNqoPEuZ?=
- =?us-ascii?Q?HuOOlf0ZQV0KPSI9l5KNvWwGDf+CVyt9SwpLyHDmn04XyHWcaBpwoU+CWH/J?=
- =?us-ascii?Q?MXm6Ref1Sj62IbGGQLIdum2ctVDPJQ6TuGEGMKuRC01RkBaN4/Rj80fvZzBX?=
- =?us-ascii?Q?PK0+leNkghRDTv2jzuM7WOFpx9q3zvO9ALWIOxen2Ws3CCFT0XzPmv8q/2wD?=
- =?us-ascii?Q?W6GqFkkNo1nAjYm0pe36vZhZ4Ut33ODCuKBq2jFizN/6IYI7N0JuMmIVJiH5?=
- =?us-ascii?Q?XVzwkG+Xge2YFrbrBysVB9ZfDBhhO91HQFXb6KDPQtTQhdIdMBvWYhPvJWOC?=
- =?us-ascii?Q?qPddXPoDgtQF15o8JNTVacvtFOgFBPk7JYgJX+yY+uxSWaPyBrcXl6dMX9Cd?=
- =?us-ascii?Q?xtcQ4B9l8gePLrKbrm6/X3MQHg+ddKYf46ReFk19G6+G7i8L5Zaw/fUVIvWS?=
- =?us-ascii?Q?a0usUMdqo/en5Lj9WpozPApJ08xyUYe7LsvOn0Gscsuz7mkn8JICmMIWVcvz?=
- =?us-ascii?Q?2EyiHEKA/NdTTryA4bpGd0Plq9AVB/CqjjjYaPoaEiXKdNVTQ2pRmLNccr1s?=
- =?us-ascii?Q?GjPdO3A3hfepHLBrt8OT+gUwuAD1+nQSwACUUgT9mApzifl+8qYboyx0jZ+f?=
- =?us-ascii?Q?ssMyK8ZlVr9gfIN1HlMUE1Hlw/6cq88DA623EGq+Aw+hX2omuEcpQfPU4/k5?=
- =?us-ascii?Q?LxTcvtP3LIqiSJvtWODh0S5lcOae?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?H5w/sNwBX6gA2pbLGnyvgtJQo9WXcx1SBiKxnAF2QRlu4fxRMpIQ0A/KoYXS?=
+ =?us-ascii?Q?NUcEFTAaZ6YeOJcSFdIbPqFbCo6h/dN13cauPctCwzUQYSyNTd/EkyF8XAq2?=
+ =?us-ascii?Q?XQK+Ame7Y1Hrny6sIpe5iQXfTk9AM3V8N4dsQLQr09mkkfA34JgP6vBBpN7F?=
+ =?us-ascii?Q?r8wFt1thkJVh/e35KLGbf4kaxrB4p+aQcVgJTK/jgD8aB0uzblahPqPq09bO?=
+ =?us-ascii?Q?/JFyIZO8C+k1YnbieN4TzCnQ0bpLfruhC5/2Kvga2limO/Pd874qCtMi9JqR?=
+ =?us-ascii?Q?rXaxu8Ha7JebSgJn0iVfS0LbJ1ziiq2yVS3AXyqX80YNCPSxWTvIoA+tk8+X?=
+ =?us-ascii?Q?kuy88bRi3/DjlWn9XxoBuBwKqc1T9BTV/TBURZtffPG2ywFon/wbf+AEUzco?=
+ =?us-ascii?Q?O/XQUMUP7A2zBWN4z6diG+rsWtHIDbOrNs/eHjzQYlfvP5Y+CxFxYMcMbl4e?=
+ =?us-ascii?Q?OE/LnykT9h6+GXZiCcIZO+H6FPl1ltz6p/hGZLbJXz38cedakRHAuuSQa8eg?=
+ =?us-ascii?Q?SoeJ+7U3fBZAUJB6xlpMktuWwK+eUT6fMF8lnVurUs8ZTEp9XfV43Uks3uML?=
+ =?us-ascii?Q?0HqF+kCTcef8LZDLgYJ3TjyOSjjik5Cl7ps9jvFlsbq7rBXLUXASwN9I6oHB?=
+ =?us-ascii?Q?j8nKxVrPG0u1juwO1W5AHv7cKKzCTXkzVtiRWoCObs2h4bvvrPss3Y+Atuq7?=
+ =?us-ascii?Q?xASlVmSdm6oK4ZGLSlfaIb4aYjW0YBRhHbAma5+m1QjysfomQ4BS5216pM6q?=
+ =?us-ascii?Q?BUrzCyNO5ljMmo/3IhEvT56efiDlhtf7lvU3zEO/N4ChKsD1BVorOwGLI1V7?=
+ =?us-ascii?Q?4cwJu2A0h+cMzngx0Grmrf8ZzR4wpme+XowJGhaNa/Hg/TgkKn50mL08vI1d?=
+ =?us-ascii?Q?+zlRGEYbSuiQy3mZiyLISH+qqHlgBrhtBV1HL0KoZiRTCZ169LnHvII5B3pJ?=
+ =?us-ascii?Q?ZhBijE5pDAM5sgnVv8W/YjiSi9OvKmOwRwuFi0D8Rh44r+4Y6qKj9Rvsc9f6?=
+ =?us-ascii?Q?q795QV+g0OoL4gQWFUyB9bxiSzQDznN3fYWq+4i8Ra49LD/ZWGjDkycueJXv?=
+ =?us-ascii?Q?caqQEMHA7I/IVvT4rdebgB0Tofh7EPlHnLGjzdHMTtmg+Age9LfZmfIpZ6+7?=
+ =?us-ascii?Q?8ZnXwzwTHMrypt020nhwPbDr0s8je5XiTp/YgQFD3PjLpXcdxA/kKCDMXq8D?=
+ =?us-ascii?Q?dvDsJIZFQkYQBgm/Jd+sS1D3NbP0MjjKpd6Lm+jkQLEa1SsvcLSStjLIUUw2?=
+ =?us-ascii?Q?1pnYG/tZ8C5TENVlrH+eO5UJ87Z2XxlDbpLNAiSFRL9DE9LJ3NTwS3Epw0mE?=
+ =?us-ascii?Q?VyAd/Zs+cLBNYvjcjLGRVtl0AS+C37Pq6SBQ66XAECRcTSZTWs279j6osmxI?=
+ =?us-ascii?Q?lQ60S/vEPs/WdcFgxdtYFIxhptSc?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c283e219-f9ac-48fc-e1c5-08d9819ac774
+X-MS-Exchange-CrossTenant-Network-Message-Id: 77944f46-e93d-472c-d02a-08d9819af9a9
 X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB8648.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Sep 2021 09:40:02.2103 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Sep 2021 09:41:26.4174 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: A99Pj4fvQ8WrS6VMk7DIYsWUM1PZT0nvU+JblWC/cLZxaMEbGkXd3jbdp75SonUU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB9020
+X-MS-Exchange-CrossTenant-UserPrincipalName: sCv28UOwhlR6kI16WINy4CxNFgUVK8f3YOa/ig4O1BMUd1g1kh/hRvEdpl5khetf
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8773
 Received-SPF: pass client-ip=194.104.111.102; envelope-from=mchang@suse.com;
  helo=de-smtp-delivery-102.mimecast.com
 X-Spam_score_int: -27
@@ -131,178 +129,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Sep 2021 09:40:12 -0000
+X-List-Received-Date: Mon, 27 Sep 2021 09:41:34 -0000
 
-Currently the grub_diskfilter_memberlist function returns all physical
-volumes added to a volume group to which a logical volume (LV) belongs.
-However this is suboptimal as it doesn't fit the intended behavior of
-returning underlying devices that make up the LV. To give a clear
-picture, the result should be identical to running commands below to
-display the logical volumes with underlying physical volumes in use.
+The following procedure to build xen/pvgrub is broken.
 
-  localhost:~ # lvs -o lv_name,vg_name,devices /dev/system/root
-    LV   VG     Devices
-    root system /dev/vda2(512)
+  git clone https://git.savannah.gnu.org/git/grub.git
+  cd grub
+  ./bootstrap
+  mkdir build-xen
+  cd build-xen
+  ../configure --with-platform=3Dxen
+  make
 
-  localhost:~ # lvdisplay --maps /dev/system/root
-    --- Logical volume ---
-      ...
-    --- Segments ---
-    Logical extents 0 to 4604:
-      Type                linear
-      Physical volume     /dev/vda2
-      Physical extents    512 to 5116
+It fails with the message:
 
-As shown above, we can know system-root lv uses only /dev/vda2 to
-allocate it's extents, or we can say that /dev/vda2 is the member device
-comprising the system-root lv.
+  /usr/lib64/gcc/x86_64-suse-linux/10/../../../../x86_64-suse-linux/bin/ld:
+  section .note.gnu.property VMA [0000000000400158,0000000000400187]
+  overlaps section .bss VMA [000000000000f000,000000000041e1af]
 
-It is important to be precise on the member devices, because that helps
-to avoid pulling in excessive dependency. Let's use an example to
-demonstrate why it is needed.
+The most significant factor is that new assembler (gnu as) generates the
+.note.gnu.property section as default. This note section overlaps with
+.bss because it doesn't reposition with -Wl,-Ttext,0 with which the base
+address of .text section is set, rather the address of
+.note.gnu.property is calculated for some reason from 0x400000 where the
+elf executable defaults to start.
 
-  localhost:~ # findmnt /
-  TARGET SOURCE                  FSTYPE OPTIONS
-  /      /dev/mapper/system-root ext4   rw,relatime
+Using -Ttext-segment doesn't help either, though it is said to set the
+address of the first byte of the text segment according to "man ld".
+What it actually does is to override the default 0x400000, aka the image
+base address, to something else. The entire process can be observed in
+the default linker script used by gcc [1]. Therefore we can't expect it
+to achieve the same thing as -Ttext given that the first segment where
+.text resides is offset by SIZEOF_HEADERS plus some sections may be
+preceding it within the first segment. The end result is .text always
+has to start with non-zero address with -Wl,-Ttext-segment,0 if using
+default linker script.
 
-  localhost:~ # pvs
-    PV               VG     Fmt  Attr PSize    PFree
-    /dev/mapper/data system lvm2 a--  1020.00m    0
-    /dev/vda2        system lvm2 a--    19.99g    0
+It is also worth mentioning that binutils upstream apparently doesn't
+seem to consider this as a bug [2] and proposed to use
+-Wl,-Ttext-segment,0 which's not fruitful as what has been tested by
+gentoo [3].
 
-  localhost:~ # cryptsetup status /dev/mapper/data
-  /dev/mapper/data is active and is in use.
-    type:    LUKS1
-    cipher:  aes-xts-plain64
-    keysize: 512 bits
-    key location: dm-crypt
-    device:  /dev/vdb
-    sector size:  512
-    offset:  4096 sectors
-    size:    2093056 sectors
-    mode:    read/write
+As long as grub didn't use ISA information encoded in
+.note.gnu.property, we can safely drop it via -Wa,-mx86-used-note=3Dno
+assembler option to fix the linker error above.
 
-  localhost:~ # vgs
-    VG     #PV #LV #SN Attr   VSize  VFree
-    system   2   3   0 wz--n- 20.98g    0
+This is considered a better approach than using custom linker script to
+drop the .note.gnu.property section because object file manipulation can
+also be hampered one way or the other in that linker script may not be
+helpful. See also this commit removing the section in the process of
+objcopy.
 
-  localhost:~ # lvs -o lv_name,vg_name,devices
-    LV   VG     Devices
-    data system /dev/mapper/data(0)
-    root system /dev/vda2(512)
-    swap system /dev/vda2(0)
+  6643507ce build: Fix GRUB i386-pc build with Ubuntu gcc
 
-We can learn from above that /dev/mapper/data is an encrypted volume and
-also gets assigned to volume group 'system' as one of it's physical
-volumes. And also it is not used by root device,
-/dev/mapper/system-root, for allocating extents, so it shouldn't be
-taking part in the process of setting up grub to access root device.
+[1] In /usr/lib64/ldscripts/elf_x86_64.x or use 'gcc -Wl,--verbose ...'
+PROVIDE (__executable_start =3D SEGMENT_START("text-segment", 0x400000));
+. =3D SEGMENT_START("text-segment", 0x400000) + SIZEOF_HEADERS;
 
-However running grub-install reports error as volume group 'system'
-contains encrypted volume.
-
-  error: attempt to install to encrypted disk without cryptodisk
-  enabled. Set `GRUB_ENABLE_CRYPTODISK=3Dy' in file `/etc/default/grub'.
-
-Certainly we can enable GRUB_ENABLE_CRYPTODISK=3Dy and move on, but that
-is not always acceptable since the server may need to be booted
-unattended. Additionally, typing passphase for every system startup can
-be a big hassle of which most users would like to avoid.
-
-This patch solves the problem by returning exact physical volume,
-/dev/vda2, rightly used by system-root from the example above, thus
-grub-install will not error out because the excessive encrypted device
-to boot the root device is not configured.
+[2] Ref: https://bugs.gentoo.org/787221
+[3] Ref: https://sourceware.org/bugzilla/show_bug.cgi?id=3D27377
 
 Signed-off-by: Michael Chang <mchang@suse.com>
-Tested-by: Olav Reinert <seroton10@gmail.com>
 ---
- grub-core/disk/diskfilter.c | 61 ++++++++++++++++++++++++++-----------
- 1 file changed, 44 insertions(+), 17 deletions(-)
+ configure.ac | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
-index 032011566..1eafc2dc3 100644
---- a/grub-core/disk/diskfilter.c
-+++ b/grub-core/disk/diskfilter.c
-@@ -300,6 +300,8 @@ grub_diskfilter_memberlist (grub_disk_t disk)
-   grub_disk_dev_t p;
-   struct grub_diskfilter_vg *vg;
-   struct grub_diskfilter_lv *lv2 =3D NULL;
-+  struct grub_diskfilter_segment *seg;
-+  unsigned int i, j;
+diff --git a/configure.ac b/configure.ac
+index eeb5d2211..8d1c81a73 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -840,6 +840,20 @@ if ( test "x$target_cpu" =3D xi386 || test "x$target_c=
+pu" =3D xx86_64 ) && test "x$p
+   TARGET_CFLAGS=3D"$TARGET_CFLAGS -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -m=
+no-3dnow"
+ fi
 =20
-   if (!lv->vg->pvs)
-     return NULL;
-@@ -331,27 +333,52 @@ grub_diskfilter_memberlist (grub_disk_t disk)
- 	    }
-     }
-=20
--  for (pv =3D lv->vg->pvs; pv; pv =3D pv->next)
--    {
--      if (!pv->disk)
-+  for (i =3D 0, seg =3D lv->segments; i < lv->segment_count; i++, seg++)
-+    for (j =3D 0; j < seg->node_count; ++j)
-+      if (seg->nodes[j].pv !=3D NULL)
- 	{
--	  /* TRANSLATORS: This message kicks in during the detection of
--	     which modules needs to be included in core image. This happens
--	     in the case of degraded RAID and means that autodetection may
--	     fail to include some of modules. It's an installation time
--	     message, not runtime message.  */
--	  grub_util_warn (_("Couldn't find physical volume `%s'."
--			    " Some modules may be missing from core image."),
--			  pv->name);
--	  continue;
-+	  pv =3D seg->nodes[j].pv;
++if ( test "x$target_cpu" =3D xi386 || test "x$target_cpu" =3D xx86_64 ); t=
+hen
++  AC_CACHE_CHECK([whether -Wa,-mx86-used-note works], [grub_cv_cc_mx86_use=
+d_note], [
++    CFLAGS=3D"$TARGET_CFLAGS -Wa,-mx86-used-note=3Dno -Werror"
++    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
++	[grub_cv_cc_mx86_used_note=3Dyes],
++	[grub_cv_cc_mx86_used_note=3Dno])
++  ])
 +
-+	  if (!pv->disk)
-+	    {
-+	      /*
-+	       * TRANSLATORS: This message kicks in during the detection of
-+	       * which modules needs to be included in core image. This happens
-+	       * in the case of degraded RAID and means that autodetection may
-+	       * fail to include some of modules. It's an installation time
-+	       * message, not runtime message.
-+	       */
-+	      grub_util_warn (_("Couldn't find physical volume `%s'."
-+				" Some modules may be missing from core image."),
-+			      pv->name);
-+	      continue;
-+	    }
++  if test "x$grub_cv_cc_mx86_used_note" =3D xyes; then
++    TARGET_CFLAGS=3D"$TARGET_CFLAGS -Wa,-mx86-used-note=3Dno"
++    TARGET_CCASFLAGS=3D"$TARGET_CCASFLAGS -Wa,-mx86-used-note=3Dno"
++  fi
++fi
 +
-+	  for (tmp =3D list; tmp !=3D NULL; tmp =3D tmp->next)
-+	    if (!grub_strcmp (tmp->disk->name, pv->disk->name))
-+	      break;
-+	  if (tmp !=3D NULL)
-+	    continue;
-+
-+	  tmp =3D grub_malloc (sizeof (*tmp));
-+	  if (!tmp)
-+	    goto fail;
-+	  tmp->disk =3D pv->disk;
-+	  tmp->next =3D list;
-+	  list =3D tmp;
- 	}
--      tmp =3D grub_malloc (sizeof (*tmp));
--      tmp->disk =3D pv->disk;
--      tmp->next =3D list;
--      list =3D tmp;
--    }
-=20
-   return list;
-+
-+ fail:
-+  while (list !=3D NULL)
-+    {
-+      tmp =3D list;
-+      list =3D list->next;
-+      grub_free (tmp);
-+    }
-+
-+  return NULL;
- }
-=20
- void
+ # GRUB doesn't use float or doubles at all. Yet some toolchains may decide
+ # that floats are a good fit to run instead of what's written in the code.
+ # Given that floating point unit is disabled (if present to begin with)
 --=20
 2.31.1
 
