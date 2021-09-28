@@ -1,74 +1,127 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mUzpv-0005am-BG
-	for mharc-grub-devel@gnu.org; Mon, 27 Sep 2021 19:15:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37280)
+	id 1mV5vm-0000EU-Qv
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2021 01:45:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57752)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mUzpp-0005Xu-5F
- for grub-devel@gnu.org; Mon, 27 Sep 2021 19:14:57 -0400
-Received: from mail-qv1-xf34.google.com ([2607:f8b0:4864:20::f34]:43929)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mUzpn-0004qZ-IA
- for grub-devel@gnu.org; Mon, 27 Sep 2021 19:14:56 -0400
-Received: by mail-qv1-xf34.google.com with SMTP id et16so3009556qvb.10
- for <grub-devel@gnu.org>; Mon, 27 Sep 2021 16:14:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=Qpoj2PhB5U0PaGcQjqMFTk6mCdew5uWhagfdktabDJY=;
- b=RyyBlEpn3oA1lVkidA4NNP5j0gLV6Io38ykdoUkr5eWISHN2tx5G7ZxH2fM/L7AH2O
- OGORLZbrQFPOP/m4MVpetOdBuUUa2KQLXJabz9tvlFglQl0Rz4h8hl5NrWltvyZu6IT6
- Y8gW/+XvLxs82JtWH5MeKDlVBhbGCchPaHo0qdd70BmOB1CSE1qZb6/nUKSaWKIy9aOa
- GEiGo77wRUj/bvMu+ohuq8e6P2FCUAQiGVr7eVfn0qBeEw416JCzyHhU+bojTwpGDYae
- 2hhldTERKNnHjqNsoM8qSaD+VGIfllDPZ2SwSdwSGgNfslwbzwkH121z/o43C4rLwYm2
- Aafw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=Qpoj2PhB5U0PaGcQjqMFTk6mCdew5uWhagfdktabDJY=;
- b=eVdYhKRTuQclWcSr7u5klTbHr94NtHoIj4djpX5A2pyY4KF+jKMZPLQebkgtjuZ1fF
- 4wzhLtrbIwdFm9iCO/Au3rR3oOPgXfZEAQ1LLJTVUGRtvAAydw7q+p0o5whXafQD49Jx
- OfsPzBJX8C/juLZ+B8mCwHqOc3QdazKJqrXJ38+D6+8LIMkQg6MGqb9SEQ+7mtC5ieWU
- tE3dOB54Kdotl4IwzdQp+7+jwMuEMwP7x+MW3R/H2gChHYyUWzVIkZku0gbvJ5yil3g5
- vpNmI2XBHut7rAKuiZ8Djb7vhrfr4ZqD8lF6Siz/bdws7oEWbryvbLOawTkFYAC4/SdY
- cEKw==
-X-Gm-Message-State: AOAM530DKAFMYw1OU6U541OgB3RxGfOtRW2A+wVm5E4IoPMY5Z03kibQ
- 9JLU/UrzX3TFFYe4/zu1zIvfPLUItPG7fg==
-X-Google-Smtp-Source: ABdhPJxhIZplOXP+DViPW5j1e30UHIuuq5H/dLnMrK3g2A1QBFmNi//7yCGKPA2nyPfijZRCsOFtmg==
-X-Received: by 2002:a05:6214:554:: with SMTP id
- ci20mr2443897qvb.24.1632784494473; 
- Mon, 27 Sep 2021 16:14:54 -0700 (PDT)
-Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id n16sm11671214qta.51.2021.09.27.16.14.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 27 Sep 2021 16:14:54 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
- Patrick Steinhardt <ps@pks.im>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 4/4] cryptodisk: Remove unneeded found_uuid from
- cryptomount args
-Date: Mon, 27 Sep 2021 18:14:03 -0500
-Message-Id: <20210927231403.642857-5-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <20210927231403.642857-1-development@efficientek.com>
-References: <20210927231403.642857-1-development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mV5vh-0000E1-L6
+ for grub-devel@gnu.org; Tue, 28 Sep 2021 01:45:25 -0400
+Received: from de-smtp-delivery-102.mimecast.com ([194.104.109.102]:22160)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mV5ve-00073w-M1
+ for grub-devel@gnu.org; Tue, 28 Sep 2021 01:45:24 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
+ s=mimecast20200619; t=1632807920;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=Eikqf83cn58P0uPc+i+rNsjg1zI+QDUOWsPr5kvoRD4=;
+ b=TqAlPLFH3gBCKn2BgnZxwkCGrY1eTSJ7LRzUiQvPk5URegW4yCYSHFBjmKi6XsXT4IePah
+ tBiHXlpVy95jh2h2fsLYzGLJLLKvIuhR5da5XUWTR1BIJX4Cbg43NeIRKIt6ggxhqPCN8t
+ fv1XVq5dUotHIU/hohxWn1mNDEChly8=
+Received: from EUR04-DB3-obe.outbound.protection.outlook.com
+ (mail-db3eur04lp2058.outbound.protection.outlook.com [104.47.12.58]) (Using
+ TLS) by relay.mimecast.com with ESMTP id
+ de-mta-35-jb06gcMONfmxGRGa57SwsQ-1; Tue, 28 Sep 2021 07:45:19 +0200
+X-MC-Unique: jb06gcMONfmxGRGa57SwsQ-1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=CXr3Oa3j9WPYIYwt86x5yIyoNUQ9a5uIT0+nmhzlCGFdn1/M9c4cNVfkaAMicdh32rvKpXcunTfdo1gzkmzHTR+7+BEIeAkQl3xi4ZVLAe04LxvPJBKrUchIrh6/x4PJLCe12w+CFMwQ5J6WdwId0W8F9SFVAaLNok73a8F5Jy9nPjv3hlPRbtpqpgZyH73Q7no1V531AmTzcznmLMYu6nIq9qA7gKmKe9K3ueDnWYdqLGFrYPQ0jyrTmwzgnB6YLgp+ry9Rq6lN4iy7sTDxJ/PE/OvRTl6IfNoTjTR1Kfv36BgLD76gz+sCEKHKuazDLN6Esuu+PjiHtmpOVHzwpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version; 
+ bh=Eikqf83cn58P0uPc+i+rNsjg1zI+QDUOWsPr5kvoRD4=;
+ b=NB3BwvXQ4+Hi4dceuThaLdoBdD+3A9dQjimvGSwF+0ZJdtre2pGnRPUSNTePF0Wr80AVTBUM2BvuTWEu6ft6iDQnWZfdAP66b+RaDoSple61cNv4/zLN9Xib4dk7yY3Z2uU6En55ijP8m/G4ZVl6i+jowGf1TOhIPoxju6h35Bs0iwGf7djsh0tYIrLB6LrjA2lsu23a+HUA84HF4Qi/7q2lvSiZvSVBZDGxVD3YXLqwnu1xblJkgYgV07vfbyo4SinB8UOLIHrC1lGfe7Cv6k2yhVFTcalOgXy2NyByI8X9TXX+udV4JsZGcaP7X13KRQ0tSXTeiwvTX1K+rVilXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+Authentication-Results: gnu.org; dkim=none (message not signed)
+ header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
+Received: from DU2PR04MB8648.eurprd04.prod.outlook.com (2603:10a6:10:2df::21)
+ by DU2PR04MB8694.eurprd04.prod.outlook.com (2603:10a6:10:2dd::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4544.16; Tue, 28 Sep
+ 2021 05:45:17 +0000
+Received: from DU2PR04MB8648.eurprd04.prod.outlook.com
+ ([fe80::7c78:3729:f82b:6802]) by DU2PR04MB8648.eurprd04.prod.outlook.com
+ ([fe80::7c78:3729:f82b:6802%8]) with mapi id 15.20.4544.022; Tue, 28 Sep 2021
+ 05:45:17 +0000
+Date: Tue, 28 Sep 2021 13:45:11 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Mike Gilbert <floppym@gentoo.org>
+Subject: Re: [PATCH v2] Fix build error in binutils 2.36
+Message-ID: <20210928054511.GA25755@mazu>
+References: <20210927094121.12646-1-mchang@suse.com>
+ <CAJ0EP41O2SA2DBvuXouBGYDuzwpSY9oEmsBPn3smoim9ayaJJQ@mail.gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJ0EP41O2SA2DBvuXouBGYDuzwpSY9oEmsBPn3smoim9ayaJJQ@mail.gmail.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-ClientProxiedBy: HKAPR03CA0025.apcprd03.prod.outlook.com
+ (2603:1096:203:c9::12) To DU2PR04MB8648.eurprd04.prod.outlook.com
+ (2603:10a6:10:2df::21)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f34;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf34.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received: from localhost (2001:b011:30d0:199c:6600:6aff:fe77:a7be) by
+ HKAPR03CA0025.apcprd03.prod.outlook.com (2603:1096:203:c9::12) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.4566.8 via Frontend Transport; Tue, 28 Sep 2021 05:45:16 +0000
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 08300b93-de0a-4c94-0f47-08d98243269a
+X-MS-TrafficTypeDiagnostic: DU2PR04MB8694:
+X-MS-Exchange-Transport-Forked: True
+X-Microsoft-Antispam-PRVS: <DU2PR04MB8694E1B21F6E385E3094B881ABA89@DU2PR04MB8694.eurprd04.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:4941;
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: nmkF7IPo9+z6/t1KfhgNL/YGOu7U+IXy59UjkGrCpSlWg7DF+WpHq5y6g60Ohoa538ivGOjD3S9i1P2j6T511AVp/D6x7AwNtFr1EyuafwCTKLsL4UQD7TibubnUYNxguTv/okruojfCHDFbKeF1qn0sKPlAVTuLSGaaULJ8NmyqGnFpQR89VKdcw0tPlpAePG/6GRBgtrQcB7kIgzVChY+gk1rnmEaGE1yE8NeZdZl4ZENZb8ovZZHtg0Z4r8A35ZllXqW3uVLWnghCTyc9NOhr0vYnhnnHQLwKAnuqaLgzPI2X70b9W6XvjHmiyr6htVLn2h/tLUiXWPNTeWvCy1yKsAhqJ5a61NpPwVFYjelHCW2K/KIXm0gIfCKH7K6W/8jzy4Snm8UE6W9cw6nxwMqCOHdrLjyYq4ka4DqVotVYUPQrV+Wm+Y8i/nYUEAF1e21TUe+xhAmqR1Iymh1RtH2dKnoUu3AX9wctmMrIJnJZCeYZbfwGeyVfwbrTmj51GfD66Hh7z0wCAIirJIVaP1rz32p65/TocdO5xarSYXNL7yYl//DcLE5Y53hEWK9/LsNSE2Hg1s+tcUW6r8jPny1xI+pfMT6SoM/VgVREACOoyrZ7WpvULxOITSm3by+aaq371BdcgcdiwQVrmcuT1+n/tj/UUzO5vCOw+eZUyHD87a7G5fazQHkr5pgw6t36KovY0fx797LHhXCo/ZnxW8xPFypDZxyOiiz8Qu85yy4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB8648.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(7916004)(366004)(1076003)(6486002)(5660300002)(33716001)(508600001)(6666004)(2906002)(38100700002)(966005)(6916009)(4326008)(4744005)(9686003)(53546011)(66556008)(66946007)(8676002)(316002)(66476007)(8936002)(86362001)(6496006)(33656002)(186003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/+7tUInjXzt8g8cTX10zCBt3KL2CtzK2FmWjrnBvun8ZTJeTkaX7khizfGsr?=
+ =?us-ascii?Q?s73cg70WUv7ikqVUApPImFX6GnflAe7LZlIZdlLchLEwZRjENHftEUHathYN?=
+ =?us-ascii?Q?zd9xKOq2GEn+wUU0dI8GQN1IMPFyRKoJv3nawOBhOQTO2neyaqDDS0ghhDpb?=
+ =?us-ascii?Q?fl8D0PFt2vUub6f4//a38ksuu1zGwVeFsDr7aeB4oXiRMmuc1jYWbH+7cb5W?=
+ =?us-ascii?Q?vrb0aeGghpsrDNvpW7GsUdSeuB0KusnvGIZvHjQAi+EL9uIHxImAi4daTYqS?=
+ =?us-ascii?Q?sCkp67dbeiv0ERuFtWU4TeLZqhq6hnWF7SSQcHsX2UFj8GrZyk9WWRBU+f8y?=
+ =?us-ascii?Q?rGhcPPqKqr+flvuDwNCvMoWB2ulDUOvyN7JpMVOnEbrOZSA/gXKsa856hQ8h?=
+ =?us-ascii?Q?OZlJ8kAh5MLFFtgZPRYvcces3T4OjhQQiPjfBmesTnjs68OwmtBfAJWfWrjm?=
+ =?us-ascii?Q?Y5fBGNEHOoa07Dqv9d8BaDN6QjB6tDzWpkfk26Iy3mgrVRghDONy4AcuiGHY?=
+ =?us-ascii?Q?Z3NmeM77EQWqXC+IEq3ckBoHKcqeyqYuymEe/uQyX15NeJmme9KufLNu3+HM?=
+ =?us-ascii?Q?bZhfuIgVV6sMmW1OxulLEaT+TX/veqBFmCneG6D2YNsb2dvRUg/hYAhROva4?=
+ =?us-ascii?Q?mpp2KRGHzJXBSFGR2ws58KLuOwfXi1fBzFhjmKDd8pCCOIe7AjyJ2fcOOGer?=
+ =?us-ascii?Q?am3aKULIKfeVX0EMPuoSlgZeSX0H0oCWzoRBB4RpzQCIbgevEG9UhCWO9sM+?=
+ =?us-ascii?Q?/rMxPyhkVa7J2VyHcan/dG4f6PGzgJGMahIxua8/CVwZl5ecfnm16J7nPXUq?=
+ =?us-ascii?Q?vhC/GdEhaFNUaxa15CTwuxAP8RVyB1WihEae6gZY83LIPqsUQDuJzyEi9QDf?=
+ =?us-ascii?Q?dIdPO/HZzd9hOsen62+B1PIbfxgLPhYEQfle8dHhv7iQzBq1T8/YvZWxbb9+?=
+ =?us-ascii?Q?I8P1x66r885Aj5hmemdezY/EQa0YWkM7V4+jt/Fc/ml+/vjTehNQ60MDar4Q?=
+ =?us-ascii?Q?jWFMOiIuNOEBny0mbQZWj8pBNnMmMljc+3p66ZD/YcalVqKGRKydPHw5t1dB?=
+ =?us-ascii?Q?0rFofKN+DRpFHMWTAq1QTGkkwKVetrKVR97Q2kR5Q4bUE/4oudPJdEtwpGNB?=
+ =?us-ascii?Q?+9oaa9TJkQuopCxhPKaC1+cjX7prXxPC+eEiCaCRNUhkHI1pXegu1YJHxABH?=
+ =?us-ascii?Q?B2HHeUkqTRG0R7xqQPaqUgO/oOoKeJOsT8kVPdwKY1o9SGbx/DxhnswTmn2v?=
+ =?us-ascii?Q?yzZU4zuNdu4X2Fv0kEcK0ikF8AvvYl64ai8Av4y0m8YLr/Y33LhFelqR7QpO?=
+ =?us-ascii?Q?Vo8xvoheCqpMyvy8RQBukcAHNmsPiL76MACXMUw2Mkotwr3q0kUkfG85ch4b?=
+ =?us-ascii?Q?rS3tHCi7QxSRD7ULn0OYHTFvziW6?=
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 08300b93-de0a-4c94-0f47-08d98243269a
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB8648.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Sep 2021 05:45:17.3836 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Zf87amLlUIcQUbzHN+xE+Ev4VvqQyNDYtLem05wsIEd25Ut5jVlJ2mTmuEEIAqxO
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8694
+Received-SPF: pass client-ip=194.104.109.102; envelope-from=mchang@suse.com;
+ helo=de-smtp-delivery-102.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -81,77 +134,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Sep 2021 23:14:57 -0000
+X-List-Received-Date: Tue, 28 Sep 2021 05:45:26 -0000
 
-The member found_uuid was never used by the crypto-backends, but was used to
-determine if a crypto-backend successfully mounted a cryptodisk with a given
-uuid. This is not needed however, because grub_device_iterate will return 1
-iff grub_cryptodisk_scan_device returns 1. And grub_cryptodisk_scan_device
-will only return 1 if a search_uuid has been specified and a cryptodisk was
-successfully setup by a crypto-backend. So the return value of
-grub_cryptodisk_scan_device is equivalent to found_uuid.
+On Mon, Sep 27, 2021 at 10:18:49AM -0400, Mike Gilbert wrote:
+> On Mon, Sep 27, 2021 at 5:41 AM Michael Chang via Grub-devel
+> <grub-devel@gnu.org> wrote:
+> > It is also worth mentioning that binutils upstream apparently doesn't
+> > seem to consider this as a bug [2] and proposed to use
+> > -Wl,-Ttext-segment,0 which's not fruitful as what has been tested by
+> > gentoo [3].
+> > ...
+> > [2] Ref: https://bugs.gentoo.org/787221
+> > [3] Ref: https://sourceware.org/bugzilla/show_bug.cgi?id=27377
+> 
+> I think these references are reversed.
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/disk/cryptodisk.c | 9 ++++-----
- include/grub/cryptodisk.h   | 1 -
- 2 files changed, 4 insertions(+), 6 deletions(-)
+Thanks for spotting this. I will send a new version for correcting this.
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 5e153ee0a..033894257 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -1046,8 +1046,6 @@ grub_cryptodisk_scan_device_real (const char *name,
- 
-     grub_cryptodisk_insert (dev, name, source);
- 
--    cargs->found_uuid = 1;
--
-     goto cleanup;
-   }
-   goto cleanup;
-@@ -1132,7 +1130,7 @@ grub_cryptodisk_scan_device (const char *name,
-   
-   if (err)
-     grub_print_error ();
--  return (cargs->found_uuid && cargs->search_uuid) ? 1 : 0;
-+  return (!err && cargs->search_uuid) ? 1 : 0;
- }
- 
- static grub_err_t
-@@ -1152,6 +1150,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 
-   if (state[0].set) /* uuid */
-     {
-+      int found_uuid = 0;
-       grub_cryptodisk_t dev;
- 
-       dev = grub_cryptodisk_get_by_uuid (args[0]);
-@@ -1164,9 +1163,9 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 
-       cargs.check_boot = state[2].set;
-       cargs.search_uuid = args[0];
--      grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-+      found_uuid = grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
- 
--      if (!cargs.found_uuid)
-+      if (!found_uuid)
- 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such cryptodisk found");
-       return GRUB_ERR_NONE;
-     }
-diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index 230167ab0..f4afb9cbd 100644
---- a/include/grub/cryptodisk.h
-+++ b/include/grub/cryptodisk.h
-@@ -70,7 +70,6 @@ typedef gcry_err_code_t
- struct grub_cryptomount_args
- {
-   grub_uint32_t check_boot : 1;
--  grub_uint32_t found_uuid : 1;
-   char *search_uuid;
-   grub_uint8_t *key_data;
-   grub_size_t key_len;
--- 
-2.32.0
+Regards,
+Michael
 
 
