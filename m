@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mVDAA-0001S1-IA
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2021 09:28:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46300)
+	id 1mVDTg-0007Rg-Ls
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2021 09:49:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51296)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mVDA9-0001MU-Am
- for grub-devel@gnu.org; Tue, 28 Sep 2021 09:28:49 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58253)
+ id 1mVDTf-0007Pf-SC
+ for grub-devel@gnu.org; Tue, 28 Sep 2021 09:48:59 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58284)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mVDA5-0000E6-Ip
- for grub-devel@gnu.org; Tue, 28 Sep 2021 09:28:48 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:49994 "EHLO
+ id 1mVDTc-0000W8-8s
+ for grub-devel@gnu.org; Tue, 28 Sep 2021 09:48:59 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50022 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2115642AbhI1N2e (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 28 Sep 2021 15:28:34 +0200
+ id S2116054AbhI1Nsw (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 28 Sep 2021 15:48:52 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 28 Sep 2021 15:28:29 +0200
+Date: Tue, 28 Sep 2021 15:48:49 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Michael Chang <mchang@suse.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v3] Fix build error in binutils 2.36
-Message-ID: <20210928132829.ydv4qqpks6njjpn4@tomti.i.net-space.pl>
-References: <20210928055047.27144-1-mchang@suse.com>
+Cc: grub-devel@gnu.org, Olav Reinert <seroton10@gmail.com>
+Subject: Re: [PATCH v3] diskfilter: use nodes in logical volume's segment as
+ member device
+Message-ID: <20210928134849.hjrijzxdklruwgkz@tomti.i.net-space.pl>
+References: <20210927093956.12489-1-mchang@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20210928055047.27144-1-mchang@suse.com>
+In-Reply-To: <20210927093956.12489-1-mchang@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,68 +49,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Sep 2021 13:28:49 -0000
+X-List-Received-Date: Tue, 28 Sep 2021 13:49:00 -0000
 
-On Tue, Sep 28, 2021 at 01:50:47PM +0800, Michael Chang via Grub-devel wrote:
-> The following procedure to build xen/pvgrub is broken.
+On Mon, Sep 27, 2021 at 05:39:56PM +0800, Michael Chang via Grub-devel wrote:
+> Currently the grub_diskfilter_memberlist function returns all physical
+> volumes added to a volume group to which a logical volume (LV) belongs.
+> However this is suboptimal as it doesn't fit the intended behavior of
+> returning underlying devices that make up the LV. To give a clear
+> picture, the result should be identical to running commands below to
+> display the logical volumes with underlying physical volumes in use.
 >
->   git clone https://git.savannah.gnu.org/git/grub.git
->   cd grub
->   ./bootstrap
->   mkdir build-xen
->   cd build-xen
->   ../configure --with-platform=xen
->   make
+>   localhost:~ # lvs -o lv_name,vg_name,devices /dev/system/root
+>     LV   VG     Devices
+>     root system /dev/vda2(512)
 >
-> It fails with the message:
+>   localhost:~ # lvdisplay --maps /dev/system/root
+>     --- Logical volume ---
+>       ...
+>     --- Segments ---
+>     Logical extents 0 to 4604:
+>       Type                linear
+>       Physical volume     /dev/vda2
+>       Physical extents    512 to 5116
 >
->   /usr/lib64/gcc/x86_64-suse-linux/10/../../../../x86_64-suse-linux/bin/ld:
->   section .note.gnu.property VMA [0000000000400158,0000000000400187]
->   overlaps section .bss VMA [000000000000f000,000000000041e1af]
+> As shown above, we can know system-root lv uses only /dev/vda2 to
+> allocate it's extents, or we can say that /dev/vda2 is the member device
+> comprising the system-root lv.
 >
-> The most significant factor is that new assembler (gnu as) generates the
-> .note.gnu.property section as default. This note section overlaps with
-> .bss because it doesn't reposition with -Wl,-Ttext,0 with which the base
-> address of .text section is set, rather the address of
-> .note.gnu.property is calculated for some reason from 0x400000 where the
-> elf executable defaults to start.
+> It is important to be precise on the member devices, because that helps
+> to avoid pulling in excessive dependency. Let's use an example to
+> demonstrate why it is needed.
 >
-> Using -Ttext-segment doesn't help either, though it is said to set the
-> address of the first byte of the text segment according to "man ld".
-> What it actually does is to override the default 0x400000, aka the image
-> base address, to something else. The entire process can be observed in
-> the default linker script used by gcc [1]. Therefore we can't expect it
-> to achieve the same thing as -Ttext given that the first segment where
-> .text resides is offset by SIZEOF_HEADERS plus some sections may be
-> preceding it within the first segment. The end result is .text always
-> has to start with non-zero address with -Wl,-Ttext-segment,0 if using
-> default linker script.
+>   localhost:~ # findmnt /
+>   TARGET SOURCE                  FSTYPE OPTIONS
+>   /      /dev/mapper/system-root ext4   rw,relatime
 >
-> It is also worth mentioning that binutils upstream apparently doesn't
-> seem to consider this as a bug [2] and proposed to use
-> -Wl,-Ttext-segment,0 which's not fruitful as what has been tested by
-> gentoo [3].
+>   localhost:~ # pvs
+>     PV               VG     Fmt  Attr PSize    PFree
+>     /dev/mapper/data system lvm2 a--  1020.00m    0
+>     /dev/vda2        system lvm2 a--    19.99g    0
 >
-> As long as grub didn't use ISA information encoded in
-> .note.gnu.property, we can safely drop it via -Wa,-mx86-used-note=no
-> assembler option to fix the linker error above.
+>   localhost:~ # cryptsetup status /dev/mapper/data
+>   /dev/mapper/data is active and is in use.
+>     type:    LUKS1
+>     cipher:  aes-xts-plain64
+>     keysize: 512 bits
+>     key location: dm-crypt
+>     device:  /dev/vdb
+>     sector size:  512
+>     offset:  4096 sectors
+>     size:    2093056 sectors
+>     mode:    read/write
 >
-> This is considered a better approach than using custom linker script to
-> drop the .note.gnu.property section because object file manipulation can
-> also be hampered one way or the other in that linker script may not be
-> helpful. See also this commit removing the section in the process of
-> objcopy.
+>   localhost:~ # vgs
+>     VG     #PV #LV #SN Attr   VSize  VFree
+>     system   2   3   0 wz--n- 20.98g    0
 >
->   6643507ce build: Fix GRUB i386-pc build with Ubuntu gcc
+>   localhost:~ # lvs -o lv_name,vg_name,devices
+>     LV   VG     Devices
+>     data system /dev/mapper/data(0)
+>     root system /dev/vda2(512)
+>     swap system /dev/vda2(0)
 >
-> [1] In /usr/lib64/ldscripts/elf_x86_64.x or use 'gcc -Wl,--verbose ...'
-> PROVIDE (__executable_start = SEGMENT_START("text-segment", 0x400000));
-> . = SEGMENT_START("text-segment", 0x400000) + SIZEOF_HEADERS;
+> We can learn from above that /dev/mapper/data is an encrypted volume and
+> also gets assigned to volume group 'system' as one of it's physical
+> volumes. And also it is not used by root device,
+> /dev/mapper/system-root, for allocating extents, so it shouldn't be
+> taking part in the process of setting up grub to access root device.
 >
-> [2] Ref: https://sourceware.org/bugzilla/show_bug.cgi?id=27377
-> [3] Ref: https://bugs.gentoo.org/787221
+> However running grub-install reports error as volume group 'system'
+> contains encrypted volume.
+>
+>   error: attempt to install to encrypted disk without cryptodisk
+>   enabled. Set `GRUB_ENABLE_CRYPTODISK=y' in file `/etc/default/grub'.
+>
+> Certainly we can enable GRUB_ENABLE_CRYPTODISK=y and move on, but that
+> is not always acceptable since the server may need to be booted
+> unattended. Additionally, typing passphase for every system startup can
+> be a big hassle of which most users would like to avoid.
+>
+> This patch solves the problem by returning exact physical volume,
+> /dev/vda2, rightly used by system-root from the example above, thus
+> grub-install will not error out because the excessive encrypted device
+> to boot the root device is not configured.
 >
 > Signed-off-by: Michael Chang <mchang@suse.com>
+> Tested-by: Olav Reinert <seroton10@gmail.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
