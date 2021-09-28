@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mVE5M-0004IV-HX
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2021 10:27:56 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60742)
+	id 1mVEx0-0004RG-Rd
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2021 11:23:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49352)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mVE5K-0004IM-Lc
- for grub-devel@gnu.org; Tue, 28 Sep 2021 10:27:55 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58349)
+ id 1mVEwy-0004PN-Tb
+ for grub-devel@gnu.org; Tue, 28 Sep 2021 11:23:21 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58424)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mVE5J-0008J5-2o
- for grub-devel@gnu.org; Tue, 28 Sep 2021 10:27:54 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50078 "EHLO
+ id 1mVEww-0004Z6-T0
+ for grub-devel@gnu.org; Tue, 28 Sep 2021 11:23:20 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50134 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2116367AbhI1O1u (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 28 Sep 2021 16:27:50 +0200
+ id S2116394AbhI1PNN (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 28 Sep 2021 17:13:13 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 28 Sep 2021 16:27:47 +0200
+Date: Tue, 28 Sep 2021 17:13:10 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Stephen Balousek <sbalousek@wickedloop.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] net: Allow use of non-standard TCP/IP ports for HTTP
- protocol.
-Message-ID: <20210928142747.gsqbvoni3jjnpijy@tomti.i.net-space.pl>
-References: <20210905225742.15458-1-sbalousek@wickedloop.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, development@efficientek.com
+Subject: Re: [PATCH] luks2: Fix decoding of digests and salts with escaped
+ chars
+Message-ID: <20210928151310.zundjcaeleek4o4t@tomti.i.net-space.pl>
+References: <b3e53ade997e56fb7d611816d9d93bc0788d1e22.1628708038.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20210905225742.15458-1-sbalousek@wickedloop.com>
+In-Reply-To: <b3e53ade997e56fb7d611816d9d93bc0788d1e22.1628708038.git.ps@pks.im>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,115 +49,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Sep 2021 14:27:55 -0000
+X-List-Received-Date: Tue, 28 Sep 2021 15:23:21 -0000
 
-On Sun, Sep 05, 2021 at 03:57:42PM -0700, Stephen Balousek wrote:
-> Allow the use of HTTP servers listening on ports other 80. This is done
-> with an extension to the http notation of either:
+CC-ing Glenn...
+
+On Wed, Aug 11, 2021 at 08:55:32PM +0200, Patrick Steinhardt wrote:
+> It was reported in the #grub IRC channel that decryption of LUKS2
+
+Which IRC network?
+
+> partitions fails with errors about invalid digests and/or salts. In all
+> of these cases, what failed was decoding the Base64 representation of
+> these, where the encoded data contained invalid characters.
 >
->   (http[,server[,port]])
+> As it turns out, the root cause is that json-c, which is used by
+> cryptsetup to read and write the JSON header, will escape some
+> characters by prepending a backslash when writing JSON strings. Most
+> importantly, this also includes the forward slash, which is part of the
+
+Wait, is not it jsmn lib bug? If it is should not we take updated version
+of jsmn? Or if it is not fixed there propose jsmn upstream patch?
+
+> Base64 alphabet and which may optionally be escaped. Because GRUB
+> doesn't know to unescape such characters, decoding this string will
+> rightfully fail.
 >
->  - or -
+> Fix the issue by stripping the escape character for forward slashes.
+> There is no need to do so for any other escaped character given that
+> valid Base64 does not contain anything else.
 >
->   (http[,server[:port]])
->
-> Signed-off-by: Stephen Balousek <sbalousek@wickedloop.com>
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> Reported-by: Afdal
+
+Reported-by should go before SOB. And it would be nice if you could get
+Afdal's email address...
+
 > ---
->  grub-core/net/http.c | 43 +++++++++++++++++++++++++++++++++++++++----
->  1 file changed, 39 insertions(+), 4 deletions(-)
+>  grub-core/disk/luks2.c | 34 ++++++++++++++++++++++++++++++----
+>  1 file changed, 30 insertions(+), 4 deletions(-)
 >
-> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-> index b616cf40b..87e496e7f 100644
-> --- a/grub-core/net/http.c
-> +++ b/grub-core/net/http.c
-> @@ -312,6 +312,9 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
->    int i;
->    struct grub_net_buff *nb;
->    grub_err_t err;
-> +  char *server_name;
-> +  char *port_string;
-> +  long port_number;
-
-s/long/unsigned long/g
-
->    nb = grub_netbuff_alloc (GRUB_NET_TCP_RESERVE_SIZE
->  			   + sizeof ("GET ") - 1
-> @@ -390,10 +393,42 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
->    grub_netbuff_put (nb, 2);
->    grub_memcpy (ptr, "\r\n", 2);
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index 371a53b83..7e596f90d 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -383,6 +383,32 @@ luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
+>    return cryptodisk;
+>  }
 >
-> -  data->sock = grub_net_tcp_open (file->device->net->server,
-> -				  HTTP_PORT, http_receive,
-> -				  http_err, NULL,
-> -				  file);
-> +  port_string = grub_strrchr(file->device->net->server, ',');
+> +static int luks2_base64_decode (const char *in, size_t inlen, char *decoded, size_t *decodedlen)
 
-Missing space between grub_strrchr and "(". Same thing should be fixed
-in the functions calls below.
+static int
+luks2_base64_decode (...
 
-> +  if (!port_string)
+> +{
+> +  char *unescaped = NULL;
 
-if (port_string == NULL)
+I think you can drop this initialization.
 
-> +    {
-> +      port_string = grub_strrchr(file->device->net->server, ':');
-> +      if (grub_strchr(port_string + 1, ']'))
-
-You blindly assume port_string is not NULL here.
-
-> +        {
-> +          port_string = 0;
-
-port_string = NULL;
-
-> +        }
-
-You do not need these curly brackets.
-
-> +    }
-> +  if (port_string)
-
-if (port_string != NULL)
-
-> +    {
-> +      port_number = grub_strtol(port_string + 1, 0, 10);
-
-Please use grub_strtoul() instead of grub_strtol() and handle all errors
-properly. The strtoul man page is your friend.
-
-> +      if (port_number <= 0 || port_number > 65535)
-> +        {
-> +          return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("invalid port number `%s'"), port_string + 1);
-> +        }
-
-Please drop these curly brackets.
-
-> +      server_name = grub_strdup(file->device->net->server);
-
-grub_strdup() may return NULL...
-
-> +      server_name[port_string - file->device->net->server] = 0;
-
-s/0/'\0'/
-
-> +    }
-> +  else
-> +    {
-> +      port_number = HTTP_PORT;
-> +      server_name = file->device->net->server;
-> +    }
+> +  size_t i, j;
+> +  int err;
 > +
-> +  data->sock = grub_net_tcp_open (server_name,
-> +           port_number, http_receive,
-> +           http_err, NULL,
-> +           file);
-> +
-> +  if (server_name != file->device->net->server)
-> +    {
-> +      grub_free(server_name);
-> +    }
+> +  unescaped = grub_malloc (inlen);
 
-Please drop these curly brackets.
+The grub_malloc() may return NULL. Please do not ignore that...
+
+> +  grub_memmove (unescaped, in, inlen);
+> +
+> +  /*
+> +   * JSON strings can escape some characters. Given that we expect
+> +   * Base64-encoded input here, the only character from the Base64 alphabet
+> +   * which may optionally be escaped is the forward slash. We thus strip away
+> +   * the escape character if we see '\/' in the input.
+> +   */
+> +  for (i = j = 0; i < inlen; i++) {
+> +    if (i + 1 < inlen && unescaped[i] == '\\' && unescaped[i + 1] == '/')
+> +      continue;
+> +    unescaped[j++] = unescaped[i];
+> +  }
+> +
+> +  err = base64_decode (unescaped, j, decoded, decodedlen);
+> +  grub_free (unescaped);
+> +  return err;
+> +}
+> +
+>  static grub_err_t
+>  luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
+>  		  grub_size_t candidate_key_len)
+> @@ -394,9 +420,9 @@ luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
+>    gcry_err_code_t gcry_ret;
+>
+>    /* Decode both digest and salt */
+> -  if (!base64_decode (d->digest, grub_strlen (d->digest), (char *)digest, &digestlen))
+> +  if (!luks2_base64_decode (d->digest, grub_strlen (d->digest), (char *)digest, &digestlen))
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest");
+> -  if (!base64_decode (d->salt, grub_strlen (d->salt), (char *)salt, &saltlen))
+> +  if (!luks2_base64_decode (d->salt, grub_strlen (d->salt), (char *)salt, &saltlen))
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest salt");
+>
+>    /* Configure the hash used for the digest. */
+> @@ -434,8 +460,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+>    gcry_err_code_t gcry_ret;
+>    grub_err_t ret;
+>
+> -  if (!base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
+> -		     (char *)salt, &saltlen))
+> +  if (!luks2_base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
+> +			    (char *)salt, &saltlen))
+>      {
+>        ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot salt");
+>        goto err;
 
 Daniel
 
