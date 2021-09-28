@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mVDhl-0007HZ-IH
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2021 10:03:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54486)
+	id 1mVE5M-0004IV-HX
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2021 10:27:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60742)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mVDhj-0007Dk-Gz
- for grub-devel@gnu.org; Tue, 28 Sep 2021 10:03:31 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58318)
+ id 1mVE5K-0004IM-Lc
+ for grub-devel@gnu.org; Tue, 28 Sep 2021 10:27:55 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58349)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mVDhh-0004HL-9t
- for grub-devel@gnu.org; Tue, 28 Sep 2021 10:03:31 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50046 "EHLO
+ id 1mVE5J-0008J5-2o
+ for grub-devel@gnu.org; Tue, 28 Sep 2021 10:27:54 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50078 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2116367AbhI1ODZ (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 28 Sep 2021 16:03:25 +0200
+ id S2116367AbhI1O1u (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 28 Sep 2021 16:27:50 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 28 Sep 2021 16:03:22 +0200
+Date: Tue, 28 Sep 2021 16:27:47 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Krzysztof Nowicki <krzysztof.a.nowicki@gmail.com>
-Cc: grub-devel@gnu.org, Krzysztof Nowicki <krzysztof.nowicki@nokia.com>
-Subject: Re: [PATCH] fs/ext2.c: fix handling of missing sparse extent leafs
-Message-ID: <20210928140322.hxpfacpdbkieweb2@tomti.i.net-space.pl>
-References: <20210910075431.3029074-1-krzysztof.nowicki@nokia.com>
+To: Stephen Balousek <sbalousek@wickedloop.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] net: Allow use of non-standard TCP/IP ports for HTTP
+ protocol.
+Message-ID: <20210928142747.gsqbvoni3jjnpijy@tomti.i.net-space.pl>
+References: <20210905225742.15458-1-sbalousek@wickedloop.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20210910075431.3029074-1-krzysztof.nowicki@nokia.com>
+In-Reply-To: <20210905225742.15458-1-sbalousek@wickedloop.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,121 +49,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Sep 2021 14:03:31 -0000
+X-List-Received-Date: Tue, 28 Sep 2021 14:27:55 -0000
 
-On Fri, Sep 10, 2021 at 09:54:31AM +0200, Krzysztof Nowicki wrote:
-> When a file on ext4 is stored as sparse the data belonging to
-> zero-filled blocks is not written to storage and the extent map is
-> missing entries for these blocks. Such case can happen both for depth
-> 0 extents (leafs) as well as higher-level tables.
+On Sun, Sep 05, 2021 at 03:57:42PM -0700, Stephen Balousek wrote:
+> Allow the use of HTTP servers listening on ports other 80. This is done
+> with an extension to the http notation of either:
 >
-> Consider a scenario of a file which has a zero-filled
-> beginning (e.g. ISO image). In such case real data starts at block
-> 8. If such a file is stored using 2-level extent structure the extent
-> list in the inode will be depth 1 and will have an entry to a depth
-> 0 (leaf) extent header for blocks 8-n.
+>   (http[,server[,port]])
 >
-> Unfortunately existing GRUB2 ext2 driver is only able to handle
-> missing entries in leaf extent tables, for which the
-> grub_ext2_read_block() function returns 0. In case the whole leaf
-> extent list is missing for a block the function fails with "invalid
-> extent" error.
+>  - or -
 >
-> The fix for this problem relies on the grub_ext4_find_leaf() helper
-> function to distinguish two error cases: missing extent and error
-> walking through the extent tree. The existing error message is raised
-> only for the latter case, while for the missing leaf extent zero is
-> returned from grub_ext2_read_block() indicating a sparse block.
+>   (http[,server[:port]])
 >
-> Signed-off-by: Krzysztof Nowicki <krzysztof.nowicki@nokia.com>
-
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> except two nitpicks
-below which I fix before committing...
-
+> Signed-off-by: Stephen Balousek <sbalousek@wickedloop.com>
 > ---
->  grub-core/fs/ext2.c | 25 ++++++++++++++++++-------
->  1 file changed, 18 insertions(+), 7 deletions(-)
+>  grub-core/net/http.c | 43 +++++++++++++++++++++++++++++++++++++++----
+>  1 file changed, 39 insertions(+), 4 deletions(-)
 >
-> diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c
-> index ac33bcd68..884ffaa97 100644
-> --- a/grub-core/fs/ext2.c
-> +++ b/grub-core/fs/ext2.c
-> @@ -407,13 +407,15 @@ grub_ext2_blockgroup (struct grub_ext2_data *data, grub_uint64_t group,
->  			 sizeof (struct grub_ext2_block_group), blkgrp);
->  }
+> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> index b616cf40b..87e496e7f 100644
+> --- a/grub-core/net/http.c
+> +++ b/grub-core/net/http.c
+> @@ -312,6 +312,9 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+>    int i;
+>    struct grub_net_buff *nb;
+>    grub_err_t err;
+> +  char *server_name;
+> +  char *port_string;
+> +  long port_number;
+
+s/long/unsigned long/g
+
+>    nb = grub_netbuff_alloc (GRUB_NET_TCP_RESERVE_SIZE
+>  			   + sizeof ("GET ") - 1
+> @@ -390,10 +393,42 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+>    grub_netbuff_put (nb, 2);
+>    grub_memcpy (ptr, "\r\n", 2);
 >
-> -static struct grub_ext4_extent_header *
-> +static grub_err_t
->  grub_ext4_find_leaf (struct grub_ext2_data *data,
->                       struct grub_ext4_extent_header *ext_block,
-> -                     grub_uint32_t fileblock)
-> +                     grub_uint32_t fileblock,
-> +                     struct grub_ext4_extent_header **leaf)
->  {
->    struct grub_ext4_extent_idx *index;
->    void *buf = NULL;
-> +  *leaf = NULL;
->
->    while (1)
->      {
-> @@ -426,7 +428,10 @@ grub_ext4_find_leaf (struct grub_ext2_data *data,
->  	goto fail;
->
->        if (ext_block->depth == 0)
-> -        return ext_block;
+> -  data->sock = grub_net_tcp_open (file->device->net->server,
+> -				  HTTP_PORT, http_receive,
+> -				  http_err, NULL,
+> -				  file);
+> +  port_string = grub_strrchr(file->device->net->server, ',');
+
+Missing space between grub_strrchr and "(". Same thing should be fixed
+in the functions calls below.
+
+> +  if (!port_string)
+
+if (port_string == NULL)
+
+> +    {
+> +      port_string = grub_strrchr(file->device->net->server, ':');
+> +      if (grub_strchr(port_string + 1, ']'))
+
+You blindly assume port_string is not NULL here.
+
 > +        {
-> +          *leaf = ext_block;
-> +          return GRUB_ERR_NONE;
+> +          port_string = 0;
+
+port_string = NULL;
+
 > +        }
->
->        for (i = 0; i < grub_le_to_cpu16 (ext_block->entries); i++)
->          {
-> @@ -435,7 +440,10 @@ grub_ext4_find_leaf (struct grub_ext2_data *data,
->          }
->
->        if (--i < 0)
-> -	goto fail;
+
+You do not need these curly brackets.
+
+> +    }
+> +  if (port_string)
+
+if (port_string != NULL)
+
+> +    {
+> +      port_number = grub_strtol(port_string + 1, 0, 10);
+
+Please use grub_strtoul() instead of grub_strtol() and handle all errors
+properly. The strtoul man page is your friend.
+
+> +      if (port_number <= 0 || port_number > 65535)
 > +        {
-> +          grub_free (buf);
-> +          return GRUB_ERR_NONE;
+> +          return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("invalid port number `%s'"), port_string + 1);
 > +        }
->
->        block = grub_le_to_cpu16 (index[i].leaf_hi);
->        block = (block << 32) | grub_le_to_cpu32 (index[i].leaf);
-> @@ -452,7 +460,7 @@ grub_ext4_find_leaf (struct grub_ext2_data *data,
->      }
->   fail:
->    grub_free (buf);
-> -  return 0;
-> +  return GRUB_ERR_BAD_FS;
->  }
->
->  static grub_disk_addr_t
-> @@ -474,13 +482,16 @@ grub_ext2_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
->        int i;
->        grub_disk_addr_t ret;
->
-> -      leaf = grub_ext4_find_leaf (data, (struct grub_ext4_extent_header *) inode->blocks.dir_blocks, fileblock);
-> -      if (! leaf)
-> +      if (grub_ext4_find_leaf (data, (struct grub_ext4_extent_header *) inode->blocks.dir_blocks, fileblock, &leaf))
 
-if (grub_ext4_find_leaf (...) != GRUB_ERR_NONE)
+Please drop these curly brackets.
 
->          {
->            grub_error (GRUB_ERR_BAD_FS, "invalid extent");
->            return -1;
->          }
->
-> +      if (!leaf)
+> +      server_name = grub_strdup(file->device->net->server);
 
-if (leaf == NULL)
+grub_strdup() may return NULL...
 
-> +        /* Leaf for the given block is absent (i.e. sparse) */
-> +        return 0;
+> +      server_name[port_string - file->device->net->server] = 0;
+
+s/0/'\0'/
+
+> +    }
+> +  else
+> +    {
+> +      port_number = HTTP_PORT;
+> +      server_name = file->device->net->server;
+> +    }
 > +
->        ext = (struct grub_ext4_extent *) (leaf + 1);
->        for (i = 0; i < grub_le_to_cpu16 (leaf->entries); i++)
->          {
+> +  data->sock = grub_net_tcp_open (server_name,
+> +           port_number, http_receive,
+> +           http_err, NULL,
+> +           file);
+> +
+> +  if (server_name != file->device->net->server)
+> +    {
+> +      grub_free(server_name);
+> +    }
+
+Please drop these curly brackets.
 
 Daniel
 
