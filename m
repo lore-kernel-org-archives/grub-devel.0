@@ -1,44 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mX6nz-0000wG-8W
-	for mharc-grub-devel@gnu.org; Sun, 03 Oct 2021 15:05:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35890)
+	id 1mX6tx-0003AI-5e
+	for mharc-grub-devel@gnu.org; Sun, 03 Oct 2021 15:11:57 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37430)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mX6nx-0000w7-Nh
- for grub-devel@gnu.org; Sun, 03 Oct 2021 15:05:45 -0400
-Received: from out5-smtp.messagingengine.com ([66.111.4.29]:43751)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mX6tv-0003A9-FK
+ for grub-devel@gnu.org; Sun, 03 Oct 2021 15:11:55 -0400
+Received: from out5-smtp.messagingengine.com ([66.111.4.29]:58857)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mX6nw-0001bF-50
- for grub-devel@gnu.org; Sun, 03 Oct 2021 15:05:45 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mX6tt-0007W0-II
+ for grub-devel@gnu.org; Sun, 03 Oct 2021 15:11:55 -0400
 Received: from compute5.internal (compute5.nyi.internal [10.202.2.45])
- by mailout.nyi.internal (Postfix) with ESMTP id 9B0415C0143;
- Sun,  3 Oct 2021 15:05:43 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute5.internal (MEProxy); Sun, 03 Oct 2021 15:05:43 -0400
+ by mailout.nyi.internal (Postfix) with ESMTP id A805A5C0045;
+ Sun,  3 Oct 2021 15:11:52 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute5.internal (MEProxy); Sun, 03 Oct 2021 15:11:52 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=xpSy3vE/FTdzLaU7h/w/eiN/SuL
- 8M1nPTvbxJo3ONdM=; b=VvFcax/VeJA5gY/lEzFQpl6GBaqnzDz2eu1uviiY67Q
- 3u4xq+LajAzr6VZWtco2qEP1kzviyfCQOEusWogD4IHqD+wv6AJaZo5o76k31KAw
- 1vS+u+Cx/CFVGbCcqtJb2/l6htqMA86xF4019PT0jQJoIs5x8HkMeesWig455GVo
- zPrbdUe6ch4JXCoknkGFROUczreRpV5DRKY3TFSAz54LtHog4oOMi15VpK5SHcie
- aGJ2daSyTuDpM3kBD04DkpW5NkN6ZM97+W77g9xH/OEXRmdcGCgXTvm477davToG
- LD2Rn1xims0W9Aet+Xkx+3qNxYIHFhS6ZANTaQeHpTA==
+ :content-type:in-reply-to; s=fm2; bh=DHfQKI/bfojnxK3+2OQPv0Kpqqy
+ 7k6qguH49+PmpTsg=; b=JjD7NFAK1WplFMDpEZTOGaxiQiAWDU0jNkDGmwzL2Tu
+ YkHE+WkWsjtlgFM6lBwSeexbfh8leEv0i9SOvDLhfcMpFiK5WT7TSd2j4kBazmpk
+ cR+mcKMfEk0xwEJdxG+2n9d+oXf/s7QfgG0jb5LxYLFHRUWnZSWeoVkNxcyRJnvP
+ dJSifTuV5FRzSAT/YTE7Hxf0SplcBlWuED2bSLYJct4zqAsaqG+ANzdttNLqHnWH
+ 7AWi3ibZnA7TMxCb+48JKeQJkhZgoiEgxa9SdWiZzaz5JZ4L0N1240d8OqdwmyiJ
+ Qt5YbndRFEjTIhKfcQZyn39VMgTDXPFBhvI+JLYLdgQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=xpSy3v
- E/FTdzLaU7h/w/eiN/SuL8M1nPTvbxJo3ONdM=; b=CCKhrgHBMS7RDO9KDAxS2a
- cOw4/21OLxjrdNyaeeLGbFJM/VkquOUhnSBdVAA/+V7ClMd51QXSyN/wYL0Gt3ti
- T+VJe/e5n+YcE3HVMylDBart0vKwmc9fJYeX+NmhMH+vVL5b2dzpIobEKw4U4oI+
- kFqhKBPm9T/r6kqT1s/T0Q2ob0Tv1a3U/LvFEq3x4i0ZnznQx2fCH51c3DeoFApN
- G4MhTXWLCmtRUiEyyyXBu8f6esrh2K8obcIZ6IW2Rx4cibw1SBqbA9odPBaE7DI2
- WNdrXam2zAPkJTQZaX4hZC6Yccgqu7iTWs0c1dRfIz2aMQLfvbdO0+YXRhC60jLg
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=DHfQKI
+ /bfojnxK3+2OQPv0Kpqqy7k6qguH49+PmpTsg=; b=fT6hdMF9r6rskx8IBR5iPm
+ 6Z4jeCG5YlCjRP8D+wgKxy9+KmQVjNlJu7N8He1QL47Nlb5sOM33b4SCVPcwVG3x
+ WLoBDLYS96kllsE+fgNijdVzsdF7XPx9U1NQieTiLscUN+u0LpB6YOQf39HJRDBa
+ E2903MJKTlHoz3cWcInP0bqgrCWk3Iwn7bX1kGtUbgPKuiSgkSO6dQ+dr26qTWqt
+ CATs/LN34ZfP1KBxPT1K9ZZetJgG26Kdhx2wbVpVKwteeCyZBFqiRvtxFB7kS1S+
+ qbG31qkC3wqLlWsuYFpnJEVBHbvaZBFxbJDOSCKVHSy4F15dOECFWof6M9WmB9pg
  ==
-X-ME-Sender: <xms:B_9ZYafYZ7HL9fbt-Sa8gAoiYLLlwCBaQh-XvCFmr9UDjN4qWOCazg>
- <xme:B_9ZYUNlx6mzZfdDIpbwbqAwyKiEVhEcFJSvck3v_IYV5NePRXXmmeK6aTD4pZJL6
- IGUpBiMkJ5g5-JT7A>
-X-ME-Received: <xmr:B_9ZYbinBNq9gNQBH-MCmW_9GrUP0yq9ZnYO7gECx-IoTUV6LaQdp_9gDzx1DttvHwuCQa43Cd1eA36WtcK6YkR8uCr5>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrudeltddgudeftdcutefuodetggdotefrod
+X-ME-Sender: <xms:eABaYRc2nGaqN49ccOM-vv6T2ZOGbfBDgcalB_gRN3kfR6Knmz1EWQ>
+ <xme:eABaYfPNRSB6I2MAofEXn4G0MJm3oCswuklJ2zRvDDQ7PgccOtIfx3VJZyVMzy6bN
+ VfAkJDpDpfeJKmFVA>
+X-ME-Received: <xmr:eABaYahaJQKGEe9Vua6QAuyJGtckssCySgyCTwPnCzU7Mr9rHbYjoPLDMtAH8dVtiqfjfo69lvUVq-7xmtZ5vwVC0LoR>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrudeltddgudefvdcutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
  enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
@@ -46,32 +46,32 @@ X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrudeltddgudeftdcutefuodetgg
  hrnhepheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfh
  necuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhsse
  hpkhhsrdhimh
-X-ME-Proxy: <xmx:B_9ZYX8lLnXDOAcVLcPkzbemjdcXA7rtuy2oC3XL5YgfOcirh9lT-w>
- <xmx:B_9ZYWvVrUmZz9DeYxzeA-8brzpKvvT9I8I-Xx292JgiCFJq7kz4Ig>
- <xmx:B_9ZYeGcTJbALVMmdSh6SXCdMiBl_1QOHnAvMcu8geBcsjPT80edIg>
- <xmx:B_9ZYaJdfUYf7zweiL-SwYKRVjZQ84i4WXk8hlP8I5Jgj1Jwq65wig>
+X-ME-Proxy: <xmx:eABaYa_1HQGdLD7OdM9MF8DqLH0iQ1hVJIOmiFf0Yjbx5J4nw7KBMg>
+ <xmx:eABaYduZFOC_6kCDBk5DCNC8QAqXnf_LS3gp_gxy3BmQQTMYxCKxeg>
+ <xmx:eABaYZHgyivIQ17Din0oJFrCH_TsheO_XrJ3FIAfBwg4nm-uAoilGA>
+ <xmx:eABaYVJnPhA0pxPHuDTx7hyeMAtA6cuPyKUyL6A9_F5pu22w90P6vA>
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 3 Oct 2021 15:05:42 -0400 (EDT)
+ 3 Oct 2021 15:11:51 -0400 (EDT)
 Received: from localhost (xps [10.192.0.12])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 985e49e4
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id f04eb2fd
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 3 Oct 2021 19:05:41 +0000 (UTC)
-Date: Sun, 3 Oct 2021 21:10:01 +0200
+ Sun, 3 Oct 2021 19:11:49 +0000 (UTC)
+Date: Sun, 3 Oct 2021 21:16:09 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
  Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  James Bottomley <James.Bottomley@HansenPartnership.com>
-Subject: Re: [PATCH v2 2/4] cryptodisk: Refactor password input from crypto
- dev modules into cryptodisk
-Message-ID: <YVoACfj+0AZbO+Zy@xps>
+Subject: Re: [PATCH v2 3/4] cryptodisk: Move global variables into
+ grub_cryptomount_args struct
+Message-ID: <YVoBeamE+frBb+f+@xps>
 References: <20210927231403.642857-1-development@efficientek.com>
- <20210927231403.642857-3-development@efficientek.com>
+ <20210927231403.642857-4-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="g+PcQfD0mi8TfS2M"
+ protocol="application/pgp-signature"; boundary="iTug0nP/wpC7RzNg"
 Content-Disposition: inline
-In-Reply-To: <20210927231403.642857-3-development@efficientek.com>
+In-Reply-To: <20210927231403.642857-4-development@efficientek.com>
 Received-SPF: pass client-ip=66.111.4.29; envelope-from=ps@pks.im;
  helo=out5-smtp.messagingengine.com
 X-Spam_score_int: -27
@@ -93,131 +93,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Oct 2021 19:05:45 -0000
+X-List-Received-Date: Sun, 03 Oct 2021 19:11:55 -0000
 
 
---g+PcQfD0mi8TfS2M
+--iTug0nP/wpC7RzNg
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Sep 27, 2021 at 06:14:01PM -0500, Glenn Washburn wrote:
-> The crypto device modules should only be setting up the crypto devices and
-> not getting user input. This has the added benefit of simplifying the code
-> such that three essentially duplicate pieces of code are merged into one.
->=20
+On Mon, Sep 27, 2021 at 06:14:02PM -0500, Glenn Washburn wrote:
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 > ---
->  grub-core/disk/cryptodisk.c | 52 ++++++++++++++++++++++++++++++-------
->  grub-core/disk/geli.c       | 26 ++++---------------
->  grub-core/disk/luks.c       | 27 +++----------------
->  grub-core/disk/luks2.c      | 26 ++++---------------
->  include/grub/cryptodisk.h   |  1 +
->  5 files changed, 57 insertions(+), 75 deletions(-)
+>  grub-core/disk/cryptodisk.c | 26 +++++++++-----------------
+>  grub-core/disk/geli.c       |  9 ++++-----
+>  grub-core/disk/luks.c       | 11 +++++------
+>  grub-core/disk/luks2.c      |  6 +++---
+>  include/grub/cryptodisk.h   |  6 ++++--
+>  5 files changed, 25 insertions(+), 33 deletions(-)
 >=20
 > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index ca034859e..86eaabe60 100644
+> index 86eaabe60..5e153ee0a 100644
 > --- a/grub-core/disk/cryptodisk.c
 > +++ b/grub-core/disk/cryptodisk.c
-> @@ -1001,9 +1001,11 @@ grub_cryptodisk_scan_device_real (const char *name,
->  				  grub_disk_t source,
->  				  grub_cryptomount_args_t cargs)
+> @@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
+> =20
+>  #endif
+> =20
+> -static int check_boot, have_it;
+
+We should really just get rid of `have_it`. It's only used in three
+locations, and we only require it because
+`grub_cryptodisk_scan_device_real` doesn't properly tell us whether it
+was found or not. Using a parameter struct to pass back this value to
+the caller feels like a code smell, and only papers over this weird
+usage.
+
+Anyway, your patch doesn't make it any worse, so we may just as well fix
+it after this series has landed.
+
+[snip]
+> diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+> index 5bd970692..230167ab0 100644
+> --- a/include/grub/cryptodisk.h
+> +++ b/include/grub/cryptodisk.h
+> @@ -69,6 +69,9 @@ typedef gcry_err_code_t
+> =20
+>  struct grub_cryptomount_args
 >  {
-> -  grub_err_t err;
-> +  grub_err_t ret =3D GRUB_ERR_NONE;
->    grub_cryptodisk_t dev;
->    grub_cryptodisk_dev_t cr;
-> +  int askpass =3D 0;
-> +  char *part =3D NULL;
-> =20
->    dev =3D grub_cryptodisk_get_by_source_disk (source);
-> =20
-> @@ -1017,21 +1019,51 @@ grub_cryptodisk_scan_device_real (const char *nam=
-e,
->        return grub_errno;
->      if (!dev)
->        continue;
-> -   =20
-> -    err =3D cr->recover_key (source, dev, cargs);
-> -    if (err)
-> -    {
-> -      cryptodisk_close (dev);
-> -      return err;
-> -    }
-> +
-> +    if (cargs->key_len =3D=3D 0)
-> +      {
-> +	/* Get the passphrase from the user, if no key data. */
-> +	askpass =3D 1;
-> +	if (source->partition)
-> +	  part =3D grub_partition_get_name (source->partition);
-> +	grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-> +		     source->partition ? "," : "", part ? : "",
-> +		     dev->uuid);
-> +	grub_free (part);
-> +
-> +	cargs->key_data =3D grub_malloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
-> +	if (!cargs->key_data)
-> +	  return grub_errno;
-> +
-> +	if (!grub_password_get ((char *) cargs->key_data, GRUB_CRYPTODISK_MAX_P=
-ASSPHRASE))
-> +	  {
-> +	    ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied=
-");
-> +	    goto error;
-> +	  }
-> +	cargs->key_len =3D grub_strlen((char *) cargs->key_data);
+> +  grub_uint32_t check_boot : 1;
+> +  grub_uint32_t found_uuid : 1;
+> +  char *search_uuid;
+>    grub_uint8_t *key_data;
+>    grub_size_t key_len;
+>  };
 
-Missing space.
-
-> +      }
-> +
-> +    ret =3D cr->recover_key (source, dev, cargs);
-> +    if (ret)
-> +      goto error;
-> =20
->      grub_cryptodisk_insert (dev, name, source);
-> =20
->      have_it =3D 1;
-> =20
-> -    return GRUB_ERR_NONE;
-> +    goto cleanup;
->    }
-> -  return GRUB_ERR_NONE;
-> +  goto cleanup;
-> +
-> +error:
-> +  cryptodisk_close (dev);
-> +cleanup:
-> +  if (askpass)
-> +    {
-> +      cargs->key_len =3D 0;
-> +      grub_free(cargs->key_data);
-
-Here, too. Otherwise, the patch looks good to me.
+Would be nice to have comments here which explain what these parameters
+do. for `key_data` and `key_len` it's obvious enough, but as a reader I
+wouldn't really know what `check_boot` ought to indicate.
 
 Patrick
 
---g+PcQfD0mi8TfS2M
+--iTug0nP/wpC7RzNg
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmFaAAgACgkQVbJhu7ck
-PpQGrw/8C/GNP8DjwH3wSx+ZvzYLDXHvAF342Mo1pPKXNuh4HzmGHFJyc/0XhLB7
-W7N/FcJilMk0r+SqquSeIpwTFdxX62rAqs94oq5+SF3KI611O/S3z1cIgXcsgumL
-uSlpM3EtQO61IA5oAhVoxyfigGpow2WT6sQUI5XB8vbi5OxehE94DCPp1XgLcSqb
-hiVXrc13kcehRu6UzdgVql7t3hs6lkD0RKxvveaHHDYQ8YpjepQMu6lrW/VOD4I+
-5VUO0ORX761AwsuyQpehpdM+4UVRR4ynP2X5yDioDip+0YHsrbzzhVHL5GL8Emv3
-uUO6qa/tMrCHQbdFCDonryNZ+nqaX6Akw1Z3nCP26+JOIJy6sBMRLgrnqmEPP/WB
-BMUcxbsUkcDVpyjufGLsi5/gc0eR3xNUvXx2kZDJhjOhQhLe3ibTNF3o+F40DE/A
-9P3yiy2h8taYXl1GWh7q4NR7wq4hWGerkBMgyQJIE3EdhIP60PGuPVD/d65qaW+Y
-hGYAjYSkais5z1j71qTCA2lVgwCWv4hOlL99nNcKy7DzfWV8KCvDh2SrZXl3B9mz
-0vTJFjsJZpGQTBcuMXFYZQg46EfStZJN5ZIxCpXt/ys++qulGcWdL5VC8bEFZf8T
-OR2EIZlzHYaUYep570LaJHkkj1Xel3vcm0WtTfFt+z+bQbe4k/c=
-=MO4a
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmFaAXgACgkQVbJhu7ck
+PpRA9g/+IgRIQ9LJppU1UQWU288Cml8LRqwJ2sf6shWNB8ubwFtaBpz48u/iDkeq
+UYzcqGDhOIwvz2a0oUdfqBNqZuEH+zCsK/EcMTBa/FPanR9XKdLnninG4e4cAIUU
+1pLt1NpbhxWX2tNDscwLMv9jXJoNs+4MX88TSp5TUyR0ArJhZUyTlJn+c4Jkwx7Q
+nh4NilCFxCbX5R8s+VUEsnUcEWtV4zZ9b93G5dd0mGXVZkriUCHsTIaeM4L7gE8i
+IF1cb0YVyjaNPsx+STJkWpbBQV5pSsLsDMdbsqDFQaFNYCKOJrM48EBztGNtM9Ac
+1zScl/f5KW8qFSqzyhch7TZnQCM9EAESaaw8d73oSnoFrYMF02mdQuCmIR9EXq9D
+9Gs7jzKUQ6CRbH0X63RsqVR+6tEhIJVXjL51zAaVB30e7g4Rxa2uv4L6IOUw4Ccq
+/3xJVl2+maT5O6VjSQmXRNW2A9z66nGaRFyuPSAwtkOfbqzov8/nELx9V+raBq+Z
+hpAIulI4F1qM/+/0spsDLr6XItbvnhcx6trARY6O5ydeV4cq2ztnRrEXiV4V2nQL
+EsyJiCXRgrFwIQY0NWrUX+Jrk8JuS2Icnvedlcr0MQ0ISJdtLcRd7MVxiASWuWIY
+68/I1ujEyJ8oGtoBsPdpMrqbngvfdxVO7vrO2BuIpIDbdtWeDi8=
+=OxPP
 -----END PGP SIGNATURE-----
 
---g+PcQfD0mi8TfS2M--
+--iTug0nP/wpC7RzNg--
 
