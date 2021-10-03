@@ -1,69 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mXBMC-0002bp-UG
-	for mharc-grub-devel@gnu.org; Sun, 03 Oct 2021 19:57:24 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39850)
+	id 1mXBMj-0003IO-Na
+	for mharc-grub-devel@gnu.org; Sun, 03 Oct 2021 19:57:57 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39884)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mXBMB-0002af-Cg
- for grub-devel@gnu.org; Sun, 03 Oct 2021 19:57:23 -0400
-Received: from mail-qk1-x72f.google.com ([2607:f8b0:4864:20::72f]:46656)
+ id 1mXBMh-0003Hs-IO
+ for grub-devel@gnu.org; Sun, 03 Oct 2021 19:57:55 -0400
+Received: from mail-qt1-x82c.google.com ([2607:f8b0:4864:20::82c]:41617)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mXBM8-0002dk-UR
- for grub-devel@gnu.org; Sun, 03 Oct 2021 19:57:23 -0400
-Received: by mail-qk1-x72f.google.com with SMTP id b65so14833961qkc.13
- for <grub-devel@gnu.org>; Sun, 03 Oct 2021 16:57:19 -0700 (PDT)
+ id 1mXBMf-0003a0-1A
+ for grub-devel@gnu.org; Sun, 03 Oct 2021 19:57:55 -0400
+Received: by mail-qt1-x82c.google.com with SMTP id t2so14426443qtx.8
+ for <grub-devel@gnu.org>; Sun, 03 Oct 2021 16:57:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=c7qE6k0zOEA4u+WFZGypYq8NRhITOB+xcetwOGMM8yo=;
- b=kGhLv87XdaFApK8652EDOd81sxcoWqxa8Q9C8HIXSAcQMKUXaDJgsvVxTfan1ZhFCq
- CyVxw5kQv3qUxrQKIesZBlgC4sndvnFJ7UAr45ZG8qftCoCjmtUbiMv33yukWWlen0Ga
- uAHJzL9l81gJbcGoSCbVDIYE7L1hMsiC/X7/Xc6RdbaDpgrDn/ggszXPu4ckFCJyTAfG
- ik5C3K6p+G6r+IqqWaFsxh3B2N/A/F3Q2/60hov/WHBEDQ80E/Lf3IyLw01Ihlw9HP39
- zIiyviANYEbIutGd5wKLNv72ltTJiDzwG06Nwqok5RE3mE2pbUmIbg1CZNmPBrQ/OvzH
- VcVQ==
+ bh=PBRrbksltIvPIteratbqgi6FqTW2W2AaKj1JKRty7eU=;
+ b=bP16Mbj3ag2tvwLr5qGIV/e+KP31O/RPM1JYdBJ/5XvBLXDWULlnUcy+dj4mExpS5l
+ 9MKYvRsu2X+pgQrwuAVBOlvk+IQgPTrzB+WnxLYSAgcoGTVmr0ArSRxGUh5yxi4RXvbP
+ ZnYl0+1PcWszgvid/E+czYqoHrubeA0AhqE469NJdNzb2uwbFgMCakJ88046gfKwqwPd
+ QO/lwNGWTnww1aCq37Qz2jhdpcTA/HedWxudCVW0RsQd3bNZ+GOQiQnliWvqcyTmCWh4
+ e3p07C6ZLsQW12VIHg+r8Q3FjX5OJzB6Vv279VXtrnX0GjpvoT7Jz0l3MEotOwVnU/j+
+ vyRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=c7qE6k0zOEA4u+WFZGypYq8NRhITOB+xcetwOGMM8yo=;
- b=pKzQypNgE08o29dZjuk3ZKW8FTwYzqmKN+pMp9us3O6ieNeTUJnNBevp8tUVhpahVj
- /AqkB+nMLlhwSIeh/7Ow9ka0rlG4HMXOrt7ycZnWhS9qDtzkigB7zhfLuhcKywo5PDhE
- EgitctQsKReZiwV/bpKKHkPgigzLW+7MH/OOzqjJ1gFtBIfWLeHWft1hLq/PtZjfJ2S7
- /xIxl4rh8Oa42aI//cq+dh+9eRaVgET3XHDhpbhGGNGSuI5uRj7D9Ey+Fsn07HZtZv5T
- YHCokX1hAxawWFHeqqqy9NcZen+ShzcR7NAD+63AnWY3igclnAVX+YCzGuqa7LWq5Ou6
- sSqQ==
-X-Gm-Message-State: AOAM5312L1pNi6RaiUNh0fszxojvWGT/uINEOtXmepQOOEpv/fLtLF0k
- uNlYUf2K5YqLJ3ox3WviRKEFcZFAmYboZQ==
-X-Google-Smtp-Source: ABdhPJwQGc2VTQ4KbyXV49rlbhOmjvyVXHA/6RDkTq6x+rij5bRlGMqIXSgIcM0fni6NpIWDiYUF9Q==
-X-Received: by 2002:a37:9d54:: with SMTP id g81mr7584074qke.124.1633305438617; 
- Sun, 03 Oct 2021 16:57:18 -0700 (PDT)
+ bh=PBRrbksltIvPIteratbqgi6FqTW2W2AaKj1JKRty7eU=;
+ b=0XxmHkrw0fAw0pTW1vihPXR/fbfjDw7agFwHBM+cPctsUjVyotRH7LSqT9HeVSQ6W2
+ cROSttvy8QUeIeFP8i4FtL9LtwaSV2OYCuzd4qt0JveaNQBrDSSxlNoEWe1UvyAMZ9x9
+ DJJ4IhzDbYDv0WHBzmkaW2ajCNhKreKVIz3n6lfsV4SJiieVvRyzMWrhPuqYh3x7TXsU
+ nIDedrREx+KBD+pfDYpx8d0a4bcZONS6C9JSZuHiJFWXJTe4ljJGTYNwEEOXmUWH7CoA
+ m6LCJbVjxY2bk/xpXVXb2Myldw8dGjI1yfMj+72RfNI80e4eCV8jQydNpsM2Y7S3lNwx
+ 6P9w==
+X-Gm-Message-State: AOAM532sJ4BRK6yzZ8NZUD/gX1CXQeafG+4lSL6FjVriq1nnPySuMmTu
+ WZZq6TpZ2W/1GkWUdzQpJ1UOyA==
+X-Google-Smtp-Source: ABdhPJyX/gN56RtrIe7lSujply28FF8w9pKafzPV3rr/EwhKo+2qaPcsjD1pzOJujb7xDTF+mpdr6A==
+X-Received: by 2002:a05:622a:1a0b:: with SMTP id
+ f11mr10424798qtb.194.1633305471878; 
+ Sun, 03 Oct 2021 16:57:51 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id v201sm6886676qkb.29.2021.10.03.16.57.17
+ by smtp.gmail.com with ESMTPSA id f5sm6756315qkk.96.2021.10.03.16.57.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 03 Oct 2021 16:57:18 -0700 (PDT)
-Date: Sun, 3 Oct 2021 18:57:11 -0500
+ Sun, 03 Oct 2021 16:57:51 -0700 (PDT)
+Date: Sun, 3 Oct 2021 18:57:45 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Patrick Steinhardt <ps@pks.im>
 Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>, Denis 'GNUtoo'
  Carikli <GNUtoo@cyberdimension.org>, James Bottomley
  <James.Bottomley@HansenPartnership.com>
-Subject: Re: [PATCH v2 4/4] cryptodisk: Remove unneeded found_uuid from
- cryptomount args
-Message-ID: <20211003185711.472f2158@crass-HP-ZBook-15-G2>
-In-Reply-To: <YVoRECn/0eKkdFYJ@tanuki>
+Subject: Re: [PATCH v2 3/4] cryptodisk: Move global variables into
+ grub_cryptomount_args struct
+Message-ID: <20211003185745.454aa5f7@crass-HP-ZBook-15-G2>
+In-Reply-To: <YVoBeamE+frBb+f+@xps>
 References: <20210927231403.642857-1-development@efficientek.com>
- <20210927231403.642857-5-development@efficientek.com>
- <YVoRECn/0eKkdFYJ@tanuki>
+ <20210927231403.642857-4-development@efficientek.com>
+ <YVoBeamE+frBb+f+@xps>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72f;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82c;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,106 +83,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Oct 2021 23:57:24 -0000
+X-List-Received-Date: Sun, 03 Oct 2021 23:57:55 -0000
 
-On Sun, 3 Oct 2021 22:22:40 +0200
+On Sun, 3 Oct 2021 21:16:09 +0200
 Patrick Steinhardt <ps@pks.im> wrote:
 
-> On Mon, Sep 27, 2021 at 06:14:03PM -0500, Glenn Washburn wrote:
-> > The member found_uuid was never used by the crypto-backends, but was used to
-> > determine if a crypto-backend successfully mounted a cryptodisk with a given
-> > uuid. This is not needed however, because grub_device_iterate will return 1
-> > iff grub_cryptodisk_scan_device returns 1. And grub_cryptodisk_scan_device
-> > will only return 1 if a search_uuid has been specified and a cryptodisk was
-> > successfully setup by a crypto-backend. So the return value of
-> > grub_cryptodisk_scan_device is equivalent to found_uuid.
-> 
-> Is that always the case though? Most notably, `scan_device_real` will
-> only set `have_it = 1` in case we have recovered the key. If the
-> cryptodisk existed before and was found via `get_by_source_disk`, then
-> we wouldn't set `have_it` at all. This essentially means that we'd only
-> set `have_it` in case we found a new cryptodisk, but not if we return a
-> preexisting one.
-> 
-> I don't know whether this behaviour is something we rely on. My gut
-> feeling says it's rather a bug in the current code, which seems to be
-> confirmed by the error message in the `if (!have_it)` case, which says
-> "no such cryptodisk found". We did find one, but it's not a new one.
-> 
-> So in total I think your patch makes sense and fixes a bug, but the
-> description doesn't quite match reality.
-
-Good catch, I actually hadn't thought about this case, and
-inadvertently fixed this bug. I'll update the commit message to reflect
-this. I don't believe the behavior of this "bug" is relied on anywhere
-either.
-
-Glenn
-
-> 
-> Patrick
-> 
+> On Mon, Sep 27, 2021 at 06:14:02PM -0500, Glenn Washburn wrote:
 > > Signed-off-by: Glenn Washburn <development@efficientek.com>
 > > ---
-> >  grub-core/disk/cryptodisk.c | 9 ++++-----
-> >  include/grub/cryptodisk.h   | 1 -
-> >  2 files changed, 4 insertions(+), 6 deletions(-)
+> >  grub-core/disk/cryptodisk.c | 26 +++++++++-----------------
+> >  grub-core/disk/geli.c       |  9 ++++-----
+> >  grub-core/disk/luks.c       | 11 +++++------
+> >  grub-core/disk/luks2.c      |  6 +++---
+> >  include/grub/cryptodisk.h   |  6 ++++--
+> >  5 files changed, 25 insertions(+), 33 deletions(-)
 > > 
 > > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> > index 5e153ee0a..033894257 100644
+> > index 86eaabe60..5e153ee0a 100644
 > > --- a/grub-core/disk/cryptodisk.c
 > > +++ b/grub-core/disk/cryptodisk.c
-> > @@ -1046,8 +1046,6 @@ grub_cryptodisk_scan_device_real (const char *name,
+> > @@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
 > >  
-> >      grub_cryptodisk_insert (dev, name, source);
+> >  #endif
 > >  
-> > -    cargs->found_uuid = 1;
-> > -
-> >      goto cleanup;
-> >    }
-> >    goto cleanup;
-> > @@ -1132,7 +1130,7 @@ grub_cryptodisk_scan_device (const char *name,
-> >    
-> >    if (err)
-> >      grub_print_error ();
-> > -  return (cargs->found_uuid && cargs->search_uuid) ? 1 : 0;
-> > +  return (!err && cargs->search_uuid) ? 1 : 0;
-> >  }
-> >  
-> >  static grub_err_t
-> > @@ -1152,6 +1150,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-> >  
-> >    if (state[0].set) /* uuid */
-> >      {
-> > +      int found_uuid = 0;
-> >        grub_cryptodisk_t dev;
-> >  
-> >        dev = grub_cryptodisk_get_by_uuid (args[0]);
-> > @@ -1164,9 +1163,9 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-> >  
-> >        cargs.check_boot = state[2].set;
-> >        cargs.search_uuid = args[0];
-> > -      grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-> > +      found_uuid = grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-> >  
-> > -      if (!cargs.found_uuid)
-> > +      if (!found_uuid)
-> >  	return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such cryptodisk found");
-> >        return GRUB_ERR_NONE;
-> >      }
+> > -static int check_boot, have_it;
+> 
+> We should really just get rid of `have_it`. It's only used in three
+> locations, and we only require it because
+> `grub_cryptodisk_scan_device_real` doesn't properly tell us whether it
+> was found or not. Using a parameter struct to pass back this value to
+> the caller feels like a code smell, and only papers over this weird
+> usage.
+> 
+> Anyway, your patch doesn't make it any worse, so we may just as well fix
+> it after this series has landed.
+
+I guess you wrote this before taknig a look at the next patch in this
+series, which does get rid of have_it (renamed to found_uuid). The
+intent of this patch was not to change the existing behavior, just get
+rid of the globals. I could've moved the following patch before this
+one, in which case have_it wouldn't exist here. But for historical
+reasons it was easier not too.
+
+> 
+> [snip]
 > > diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-> > index 230167ab0..f4afb9cbd 100644
+> > index 5bd970692..230167ab0 100644
 > > --- a/include/grub/cryptodisk.h
 > > +++ b/include/grub/cryptodisk.h
-> > @@ -70,7 +70,6 @@ typedef gcry_err_code_t
+> > @@ -69,6 +69,9 @@ typedef gcry_err_code_t
+> >  
 > >  struct grub_cryptomount_args
 > >  {
-> >    grub_uint32_t check_boot : 1;
-> > -  grub_uint32_t found_uuid : 1;
-> >    char *search_uuid;
+
+  /* Flag to indicate that only bootable volumes should be decrypted */ 
+
+> > +  grub_uint32_t check_boot : 1;
+> > +  grub_uint32_t found_uuid : 1;
+
+  /* Only volumes matching this UUID should be decrpyted */
+
+> > +  char *search_uuid;
+
+  /* Key data used to decrypt voume */
+
 > >    grub_uint8_t *key_data;
+
+  /* Length of key_data */
+
 > >    grub_size_t key_len;
-> > -- 
-> > 2.32.0
-> > 
+> >  };
+> 
+> Would be nice to have comments here which explain what these parameters
+> do. for `key_data` and `key_len` it's obvious enough, but as a reader I
+> wouldn't really know what `check_boot` ought to indicate.
+
+I was trying to use the same names to provide continuity (except for
+have_it which is badly named). check_boot might better be named as
+only_boot. I can add some comments. I agree that as a reader I like to
+see descriptions of struct fields. How do the comments above look? I
+didn't add one for found_uuid because the next patch gets rid of it
+anyway.
+
+Glenn
 
