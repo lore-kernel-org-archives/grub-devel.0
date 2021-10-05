@@ -1,33 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mXmzm-0005kB-Fp
-	for mharc-grub-devel@gnu.org; Tue, 05 Oct 2021 12:08:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49164)
+	id 1mXnSS-00064w-TD
+	for mharc-grub-devel@gnu.org; Tue, 05 Oct 2021 12:38:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43766)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mXmzb-0005hW-2Q
- for grub-devel@gnu.org; Tue, 05 Oct 2021 12:08:35 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:41467)
+ id 1mXnSQ-0005vL-Ct
+ for grub-devel@gnu.org; Tue, 05 Oct 2021 12:38:22 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:41505)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mXmzY-000287-RE
- for grub-devel@gnu.org; Tue, 05 Oct 2021 12:08:34 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:34828 "EHLO
+ id 1mXnSO-0004MD-58
+ for grub-devel@gnu.org; Tue, 05 Oct 2021 12:38:22 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:34866 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2113271AbhJEQIR (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 5 Oct 2021 18:08:17 +0200
+ id S2106108AbhJEQiP (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 5 Oct 2021 18:38:15 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 5 Oct 2021 18:08:10 +0200
+Date: Tue, 5 Oct 2021 18:38:13 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2] docs: Add fuller accounting of make check prerequisites
-Message-ID: <20211005160810.sp7qonjc3h7j2cou@tomti.i.net-space.pl>
-References: <20211005054504.9990-1-development@efficientek.com>
+To: kees@ubuntu.com
+Cc: Petr Vorel <pvorel@suse.cz>, grub-devel@gnu.org
+Subject: Re: [PATCH] osdep/linux: Fix md array device enumeration
+Message-ID: <20211005163813.3osmfiey5icpltrf@tomti.i.net-space.pl>
+References: <20210926020335.2346634-1-kees@ubuntu.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20211005054504.9990-1-development@efficientek.com>
+In-Reply-To: <20210926020335.2346634-1-kees@ubuntu.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,138 +48,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Oct 2021 16:08:37 -0000
+X-List-Received-Date: Tue, 05 Oct 2021 16:38:22 -0000
 
-On Tue, Oct 05, 2021 at 12:45:04AM -0500, Glenn Washburn wrote:
-> Many of the prerequisites for exercising the full `make check' test suite
-
-I would prefer if you are more consistent and use "" instead of `' or '' everywhere.
-
-> have not been documented. This adds them along with a note that some tests
-> require elevated privileges to run.
+On Sat, Sep 25, 2021 at 07:03:35PM -0700, kees@ubuntu.com wrote:
+> From: Kees Cook <kees@ubuntu.com>
 >
-> Also add documentation on trusted sources for finding cross compiling tool
-> chains.
+> GET_ARRAY_INFO's info.nr_disks does not map to GET_DISK_INFO's
+> disk.number, which is an internal kernel index. If an array has had drives
+> added, removed, etc, there may be gaps in GET_DISK_INFO's results. But
+> since the consumer of devicelist cannot tolerate gaps (it expects to walk
+> a NULL-terminated list of device name strings), the devicelist index (j)
+> must be tracked separately from the disk.number index (i). But grub
+> wants to only examine active (i.e. present and non-failed) disks, so how
+> many disks are left to be queried must be also separately tracked
+> (remaining).
 >
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> Fixes: 49de079bbe1c ("... (grub_util_raid_getmembers): Handle "removed" disks")
+> Fixes: 2b00217369ac ("... Added support for RAID and LVM")
+> Fixes: https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1912043
+> Fixes: https://savannah.gnu.org/bugs/index.php?59887
+
+Please add empty line here.
+
+> Signed-off-by: Kees Cook <kees@ubuntu.com>
 > ---
-> Changes since v1
->
-> * Add section on where to find cross compiling tool chains per Daniel's request.
-> * Missed needed modules loop and we need fuse for ntfs and exfat (though on
->   very recent kernels the exfat module would be better to use).
-> * Also, romfs, isofs, and squashfs are not required either because we don't
->   mount or use these images in loopback devices.
-> * Need exfat-fuse for all but recent kernels. And exfatprogs is better
->   than exfat-utils (more compete support). But its a newer package, so
->   may not be available on older systems.
-> * g++ package is needed to build some tests.
-> * Gawk is not strictly needed, in that testing will work, but the process
->   will complain without it.
->
+> Hi, this is a resend. Petr reviewed an earlier version back in Jan[1],
+> but given the changes[2] I didn't want to assume that still stood. :)
+> Regardless, I'd still like to see this merged so I don't have to
+> trip over this bug again. ;)
+> [1] https://lists.gnu.org/archive/html/grub-devel/2021-01/msg00040.html
+> [2] https://lists.gnu.org/archive/html/grub-devel/2021-01/msg00030.html
 > ---
-> Interdiff against v1:
->   diff --git a/INSTALL b/INSTALL
->   index 25e3740ff..bb086a902 100644
->   --- a/INSTALL
->   +++ b/INSTALL
->   @@ -46,6 +46,11 @@ need the following.
->    * Autoconf 2.63 or later
->    * Automake 1.11 or later
+>  grub-core/osdep/linux/getroot.c | 27 +++++++++++++++++++--------
+>  1 file changed, 19 insertions(+), 8 deletions(-)
 >
->   +Cross compiling tool chains can be found at the following trusted sites:
->   +
->   +* https://mirrors.kernel.org/pub/tools/crosstool/
->   +* https://toolchains.bootlin.com/
->   +
->    Prerequisites for make-check:
+> diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroot.c
+> index cd588588eecf..a359d749fef5 100644
+> --- a/grub-core/osdep/linux/getroot.c
+> +++ b/grub-core/osdep/linux/getroot.c
+> @@ -130,10 +130,18 @@ struct mountinfo_entry
+>    char fstype[ESCAPED_PATH_MAX + 1], device[ESCAPED_PATH_MAX + 1];
+>  };
 >
->    * qemu, specifically the binary 'qemu-system-ARCH' where ARCH is the
->   @@ -57,14 +62,17 @@ Prerequisites for make-check:
->    * mtools, FAT tools for EFI platforms
->
->    * If running a Linux kernel the following modules must be loaded:
->   -  - minix, hfs, mac-roman, hfsplus, exfat, reiserfs, xfs, f2fs, btrfs,
->   -    nilfs2, jfs, fat, ext4, udf, romfs, isofs, squashfs
->   +  - fuse, loop, minix, hfs, mac-roman, hfsplus, reiserfs, xfs, f2fs, btrfs,
->   +    nilfs2, jfs, fat, ext4, udf
->   +  - On newer kernels, the exfat kernel modules may be used instead of the
->   +    exfat FUSE filesystem.
->    * The following are debian named packages required mostly for the full
->      suite of filesystem testing (but some are needed by other tests as well
->      - tar, cpio, gzip, lzop, xz-utils, parted, util-linux, squashfs-tools,
->   -    zfs-fuse, dosfstools, exfat-utils, ntfs-3g, e2fsprogs, btrfs-progs,
->   +    zfs-fuse, dosfstools, exfatprogs, ntfs-3g, e2fsprogs, btrfs-progs,
->        xfsprogs, hfsprogs, recode, jfsutils, reiserfsprogs, udftools,
->   -    nilfs-tools, f2fs-tools, genromfs, attr
->   +    nilfs-tools, f2fs-tools, genromfs, attr, g++, gawk
->   +  - exfat-fuse, if not using the exfat kernel module
->
->    Note that `make check' will run and many tests may complete successfully
->    with only a subset of these prerequisites. However, some tests may be
->
->  INSTALL | 32 ++++++++++++++++++++++++++++++--
->  1 file changed, 30 insertions(+), 2 deletions(-)
->
-> diff --git a/INSTALL b/INSTALL
-> index 5e152b71f..bb086a902 100644
-> --- a/INSTALL
-> +++ b/INSTALL
-> @@ -46,10 +46,37 @@ need the following.
->  * Autoconf 2.63 or later
->  * Automake 1.11 or later
->
+> +/* GET_DISK_INFO nr_disks (total count) does not map to disk.number,
+> +   which is an internal kernel index. Instead, do what mdadm does
+> +   and keep scanning until we find enough valid disks. The limit is
+> +   copied from there, which notes that it is sufficiently high given
+> +   that the on-disk metadata for v1.x can only support 1920.  */
 
-I think you should add a sentence at the beginning of the file that packages
-names are for Debian X and can be different for other distros.
+Please format comments according to this [1].
 
-> +Cross compiling tool chains can be found at the following trusted sites:
-
-Could you list names of cross compiling packages for Debian X too?
-I know at least gcc-aarch64-linux-gnu, gcc-arm-linux-gnueabihf,
-gcc-mipsel-linux-gnu and mingw-w64.
-
-The sites below should be listed as an option if the cross compilers are
-not available for some architectures in a given distro.
-
-> +* https://mirrors.kernel.org/pub/tools/crosstool/
-> +* https://toolchains.bootlin.com/
+> +#define MD_MAX_DISKS       4096
 > +
->  Prerequisites for make-check:
+>  static char **
+>  grub_util_raid_getmembers (const char *name, int bootable)
+>  {
+>    int fd, ret, i, j;
+> +  int remaining;
+>    char **devicelist;
+>    mdu_version_t version;
+>    mdu_array_info_t info;
+> @@ -165,22 +173,25 @@ grub_util_raid_getmembers (const char *name, int bootable)
 >
-> -* qemu, specifically the binary 'qemu-system-i386'
-> +* qemu, specifically the binary 'qemu-system-ARCH' where ARCH is the
-
-Again, could you name relevant qemu packages...
-
-> +  architecture GRUB has been built for
-> +* OVMF, for EFI platforms
-
-IIRC the packages are called simply "ovmf" for amd64 and "ovmf-ia32" for x86.
-
-> +* OpenBIOS, for ieee1275 platforms
-
-Could name OpenBIOS package?
-
->  * xorriso 1.2.9 or later, for grub-mkrescue and grub-shell
-> +* wamerican, for grub-fs-tester
-> +* mtools, FAT tools for EFI platforms
+>    devicelist = xcalloc (info.nr_disks + 1, sizeof (char *));
+>
+> -  for (i = 0, j = 0; j < info.nr_disks; i++)
+> +  remaining = info.nr_disks;
+> +  for (i = 0, j = 0; i < MD_MAX_DISKS && remaining > 0; i++)
+>      {
+>        disk.number = i;
+>        ret = ioctl (fd, GET_DISK_INFO, &disk);
+>        if (ret != 0)
+>  	grub_util_error (_("ioctl GET_DISK_INFO error: %s"), strerror (errno));
+> -
 > +
-> +* If running a Linux kernel the following modules must be loaded:
-> +  - fuse, loop, minix, hfs, mac-roman, hfsplus, reiserfs, xfs, f2fs, btrfs,
-> +    nilfs2, jfs, fat, ext4, udf
-> +  - On newer kernels, the exfat kernel modules may be used instead of the
-> +    exfat FUSE filesystem.
-> +* The following are debian named packages required mostly for the full
-> +  suite of filesystem testing (but some are needed by other tests as well
-> +  - tar, cpio, gzip, lzop, xz-utils, parted, util-linux, squashfs-tools,
-> +    zfs-fuse, dosfstools, exfatprogs, ntfs-3g, e2fsprogs, btrfs-progs,
-> +    xfsprogs, hfsprogs, recode, jfsutils, reiserfsprogs, udftools,
-> +    nilfs-tools, f2fs-tools, genromfs, attr, g++, gawk
-> +  - exfat-fuse, if not using the exfat kernel module
 
-I am OK with the grouping but I would prefer if you sort the names of
-packages in alphabetical order in each group.
+I am OK with this change but please mention in the commit message that
+you are fixing this on the occasion.
+
+> +      /* Skip empty slot: MD_DISK_REMOVED slots don't count toward nr_disks. */
+>        if (disk.state & (1 << MD_DISK_REMOVED))
+>  	continue;
+> +      remaining--;
+>
+> -      if (disk.state & (1 << MD_DISK_ACTIVE))
+> -	devicelist[j] = grub_find_device (NULL,
+> -					  makedev (disk.major, disk.minor));
+> -      else
+> -	devicelist[j] = NULL;
+> -      j++;
+> +      /* Only examine disks that are actively participating in the array. */
+> +      if (!(disk.state & (1 << MD_DISK_ACTIVE)))
+> +	continue;
+> +
+> +      devicelist[j++] = grub_find_device (NULL, makedev (disk.major,
+> +							 disk.minor));
+
+I would prefer if you leave original if statement as is and update
+grub_find_device() call accordingly... And of course drop else as
+needed... :-)
 
 Daniel
+
+[1] https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Comments
 
