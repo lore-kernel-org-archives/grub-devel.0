@@ -1,74 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mXh1m-00073D-RW
-	for mharc-grub-devel@gnu.org; Tue, 05 Oct 2021 05:46:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42052)
+	id 1mXhK3-0004PU-33
+	for mharc-grub-devel@gnu.org; Tue, 05 Oct 2021 06:05:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46778)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1mXh1V-00070n-0S
- for grub-devel@gnu.org; Tue, 05 Oct 2021 05:46:14 -0400
-Received: from mout.gmx.net ([212.227.15.19]:52023)
+ (Exim 4.90_1) (envelope-from <whitebox@nefkom.net>)
+ id 1mXhJz-0004LA-Es
+ for grub-devel@gnu.org; Tue, 05 Oct 2021 06:05:15 -0400
+Received: from mail-out.m-online.net ([212.18.0.9]:52382)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1mXh1S-0007EJ-7p
- for grub-devel@gnu.org; Tue, 05 Oct 2021 05:46:08 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1633427153;
- bh=KzkJqAPQ7wep+fVCM6sQzReoNRkpa0PDvWdCKcEG3XA=;
- h=X-UI-Sender-Class:Date:Subject:To:Cc:References:From:In-Reply-To;
- b=hUWWRAugjHiOS9ZWUd+43JM32UNE111s/wU/U1NvtAsEgn7bJo5vfnEdkMCL+6xcI
- NGBMq7v+cDhgHzZutFsStwLLXdIgXAWdAZziFaiwNGyJ2Gh21gapj0mQHkXEyRuh7g
- Kb96F6Q44f35VHnSnjIIziPNhvmPMjUck9O0wz28=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.123.55] ([88.152.144.157]) by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MaJ3n-1mJkdo0tN7-00WDUb; Tue, 05
- Oct 2021 11:45:53 +0200
-Message-ID: <2cd1f905-8b96-131d-ccbb-34e535a030c5@gmx.de>
-Date: Tue, 5 Oct 2021 11:45:48 +0200
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.1.2
-Subject: Re: [PATCH v2 3/7] efi: implemented LoadFile2 initrd loading protocol
- for Linux
-Content-Language: en-US
-To: Andreas Schwab <schwab@linux-m68k.org>, Nikita Ermakov <arei@altlinux.org>
-Cc: GRUB development mailing list <grub-devel@gnu.org>,
- Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
- Daniel Kiper <dkiper@net-space.pl>, Leif Lindholm <leif.lindholm@linaro.org>
+ (Exim 4.90_1) (envelope-from <whitebox@nefkom.net>)
+ id 1mXhJx-0002tl-3y
+ for grub-devel@gnu.org; Tue, 05 Oct 2021 06:05:15 -0400
+Received: from frontend02.mail.m-online.net (unknown [192.168.8.183])
+ by mail-out.m-online.net (Postfix) with ESMTP id 4HNtVq3ttcz1qwHK;
+ Tue,  5 Oct 2021 12:05:07 +0200 (CEST)
+Received: from localhost (dynscan2.mnet-online.de [192.168.6.68])
+ by mail.m-online.net (Postfix) with ESMTP id 4HNtVq2gHqz1qqkK;
+ Tue,  5 Oct 2021 12:05:07 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at mnet-online.de
+Received: from mail.mnet-online.de ([192.168.8.182])
+ by localhost (dynscan2.mail.m-online.net [192.168.6.68]) (amavisd-new,
+ port 10024)
+ with ESMTP id vQ9DWBpuCOQ9; Tue,  5 Oct 2021 12:05:06 +0200 (CEST)
+X-Auth-Info: R8CmUDmBc3VW/gwOVESvjGwYTJY109x+orDNSbtoPqOYd3Rzm5rtaRism38RfOnU
+Received: from igel.home (ppp-46-244-189-170.dynamic.mnet-online.de
+ [46.244.189.170])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by mail.mnet-online.de (Postfix) with ESMTPSA;
+ Tue,  5 Oct 2021 12:05:06 +0200 (CEST)
+Received: by igel.home (Postfix, from userid 1000)
+ id CBA472C0EBF; Tue,  5 Oct 2021 12:05:05 +0200 (CEST)
+From: Andreas Schwab <schwab@linux-m68k.org>
+To: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Cc: Nikita Ermakov <arei@altlinux.org>,  GRUB development mailing list
+ <grub-devel@gnu.org>,  Ard Biesheuvel <ard.biesheuvel@arm.com>,  Atish
+ Patra <Atish.Patra@wdc.com>,  Daniel Kiper <dkiper@net-space.pl>,  Leif
+ Lindholm <leif.lindholm@linaro.org>
+Subject: Re: [PATCH v2 3/7] efi: implemented LoadFile2 initrd loading
+ protocol for Linux
 References: <20210602211235.377366-1-arei@altlinux.org>
  <20210602211235.377366-4-arei@altlinux.org> <87zgs3h4de.fsf@igel.home>
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-In-Reply-To: <87zgs3h4de.fsf@igel.home>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:kdbcMCyPkbEIdsOox77rVflY/v2+flFv2q5RcgZntSZHRqI1C5t
- YkvIZ1d+7tVs3qrCvTDVVyys0Nq0PmkdSqSyToqrAgBMud5Qusyjv3tj9KenV+XBf1rLrAQ
- dWTpCDln/1B4HagQWfQQ//Ske6X/+ZcQkGD6x5xByeDNhVlCgUtY3Y8yga7q5xPFLht/3pp
- H3APokM16gwicaJYe5/wg==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:N1OEIIS2YLk=:L8UbKkc33Uhr1enNQNOSS6
- q6BIDh2rsK9D7PbZW7hkmb5uiigpcI0QBKZT1Zr3yqUYbttbd8ZDHVcaibKDGmPFQK5I9NW6z
- lzrTD3dYJ3tnxaKeeX/1wLwbaW6tcwcIB4TxDAquby2xRfsfOVSkZgYOeIAdYZKVdayoqcYWL
- TDF5Ii5ekm6tY3UjTtaij41bQBPt12WnP61D9AWloxWcWUSxd4gIddQ/dj7d/c314B0x+t5Ql
- cJwhR2TvY+Ph8x/RL5rJFchLof/PkkxMh3depoMMW9YgLF91WFW06GZNp1q4bZvPigdSlqj+D
- xtI7MxMFB+Z5Cr6zwgzIcQsC/fiT1eE0O4/BGQ6+DeSjbqgU59PLXGftDMdNV4sea/ohucBUF
- gfNC7QqOzgPmGrGDy3r0Jokf1BSTFBMU17LA8LS/ogTKSLNcl3ly7iSsymfgEyGOLlOs39Beu
- itxMLQoRxwMIErSbXt48JapSw+j2j0qIXbJ4Mym+QHNAdgVEP/NLqK44swvxcKA/7ekKh5wpK
- UOguL+3zE5JnosXpWspnOqa5l7qB2rexe41ZVEk1zWP/CwF0JUhtAyaL14akBMKnx7wT2uFlu
- AphICwi6I8rW6UN2ZjHZmDNvv89AhfxQyhvmG0Yhp/gA0KDVpSLL8OW9mCfHU8NcLS3bCgfAW
- bvAShVEbQAsjOzwHvKmSmHCGVibaG6RseQI5TvpsjpyG8bsMk9jya+XUQeQnW5kxOa1uXkXmz
- y/Wtx0zGCHAGBMiR1WXJ43gt6kwiLK1J00VJ84YESyz5wUHwkuUEVgOE1FYqESq7n6XCoKwK5
- OzgxjH+ANvizEXrnDNCv/dgrsE/RYV8SD/LIU+A0XRfl7vI7QRVyF92tojeVPWzKjTlqEk6xf
- c9aRv4uuzpWQ1yPiPSinWVPf00+geW2wjhKRPKtxUAZDH0aTkbVPe8nBmYV1TAEC9yrl6cniX
- bkU2NdYtCVQkoVDpR3zdRS47hCxk6e2XCVeP5W9T+bGwtZ21I4JxWWdDSqlVoU8mMHwl7164k
- AwPUBhcBlpVEdP89mYDAa1/JgJhDI6ygx5Uf8CULExom+EPsTfxsYGrnKODARqA643Eu3fU+H
- UsLHt94PuaP+ls=
-Received-SPF: pass client-ip=212.227.15.19; envelope-from=xypron.glpk@gmx.de;
- helo=mout.gmx.net
-X-Spam_score_int: -25
-X-Spam_score: -2.6
+ <2cd1f905-8b96-131d-ccbb-34e535a030c5@gmx.de>
+X-Yow: Did you move a lot of KOREAN STEAK KNIVES this trip, Dingy?
+Date: Tue, 05 Oct 2021 12:05:05 +0200
+In-Reply-To: <2cd1f905-8b96-131d-ccbb-34e535a030c5@gmx.de> (Heinrich
+ Schuchardt's message of "Tue, 5 Oct 2021 11:45:48 +0200")
+Message-ID: <87ee8zkcry.fsf@igel.home>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/27.2 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain
+Received-SPF: pass client-ip=212.18.0.9; envelope-from=whitebox@nefkom.net;
+ helo=mail-out.m-online.net
+X-Spam_score_int: -22
+X-Spam_score: -2.3
 X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.3 / 5.0 requ) BAYES_00=-1.9,
+ HEADER_FROM_DIFFERENT_DOMAINS=0.249, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -82,41 +71,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Oct 2021 09:46:14 -0000
+X-List-Received-Date: Tue, 05 Oct 2021 10:05:15 -0000
 
+On Okt 05 2021, Heinrich Schuchardt wrote:
 
+> Do you think this problem is RISC-V specific
 
-On 9/23/21 14:18, Andreas Schwab wrote:
-> That appears to have issues with loading the initrd over network.  I can
-> see the RRQ packet for the initrd arriving at the tftp server, the first
-> DATA packet sent out by the sever, which is acknowleged by the client.
-> But all subsequent DATA packages are never acknowleged by the client,
-> which just times out.  The kernel is loaded without problem.
->
-> Loading kernel ...
-> Loading initial ramdisk ...
-> EFI stub: Booting Linux Kernel...
-> EFI stub: Using DTB from configuration table
-> error: ../../grub-core/net/drivers/efi/efinet.c:81:couldn't send network
-> packet.
-> EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
-> EFI stub: Exiting boot services and installing virtual address map...
->
-> Andreas.
->
+No, I don't think so.
 
-Hello Andreas,
+> and related to the series?
 
-Do you think this problem is RISC-V specific and related to the series?
-Cf. https://gist.github.com/kvaps/4a61233e4427740c636a0cbd885e54cd
+Since network download of the kernel works, this seems to be related to
+the use of the LoadFile2 protocol.
 
-Should the problem in the network driver stop merging this series?
+Andreas.
 
-Booting on RISC-V works fine on block devices with this series. I would
-be happy if this series were merged as is.
-
-Best regards
-
-Heinrich
-
+-- 
+Andreas Schwab, schwab@linux-m68k.org
+GPG Key fingerprint = 7578 EB47 D4E5 4D69 2510  2552 DF73 E780 A9DA AEC1
+"And now for something completely different."
 
