@@ -1,42 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mY7QO-0000EK-4d
-	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2021 09:57:36 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55186)
+	id 1mY7ur-0004Qx-69
+	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2021 10:29:05 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36484)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mY7QM-0000AK-Oy
- for grub-devel@gnu.org; Wed, 06 Oct 2021 09:57:34 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:42730)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mY7QL-0004Yc-6g
- for grub-devel@gnu.org; Wed, 06 Oct 2021 09:57:34 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36218 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2102098AbhJFN52 (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 6 Oct 2021 15:57:28 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 6 Oct 2021 15:57:24 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 4/8] tests: Fail immediately when grub-shell fails and
- do not occlude the error code
-Message-ID: <20211006135724.eauduywkvwfuuyxq@tomti.i.net-space.pl>
-References: <cover.1629874373.git.development@efficientek.com>
- <562d74a49a2beb7c68e1a9e4cf96fb9c9873defc.1629874373.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <whitebox@nefkom.net>)
+ id 1mY7uo-0004LW-TS
+ for grub-devel@gnu.org; Wed, 06 Oct 2021 10:29:02 -0400
+Received: from mail-out.m-online.net ([212.18.0.10]:52738)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <whitebox@nefkom.net>)
+ id 1mY7um-0003Ei-49
+ for grub-devel@gnu.org; Wed, 06 Oct 2021 10:29:02 -0400
+Received: from frontend02.mail.m-online.net (unknown [192.168.8.183])
+ by mail-out.m-online.net (Postfix) with ESMTP id 4HPcJj6DpCz1s8dB;
+ Wed,  6 Oct 2021 16:28:53 +0200 (CEST)
+Received: from localhost (dynscan2.mnet-online.de [192.168.6.68])
+ by mail.m-online.net (Postfix) with ESMTP id 4HPcJj4d7Cz1qqkK;
+ Wed,  6 Oct 2021 16:28:53 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at mnet-online.de
+Received: from mail.mnet-online.de ([192.168.8.182])
+ by localhost (dynscan2.mail.m-online.net [192.168.6.68]) (amavisd-new,
+ port 10024)
+ with ESMTP id OplwNzPWiEIj; Wed,  6 Oct 2021 16:28:52 +0200 (CEST)
+X-Auth-Info: 8+EvoQONvFHxtF5LT2Rvx4ScdUCG7fRotxv8hMrQ08VRX+8VUSURwLVYGp7aA6eK
+Received: from igel.home (ppp-46-244-184-42.dynamic.mnet-online.de
+ [46.244.184.42])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by mail.mnet-online.de (Postfix) with ESMTPSA;
+ Wed,  6 Oct 2021 16:28:52 +0200 (CEST)
+Received: by igel.home (Postfix, from userid 1000)
+ id B0ACA2C28AD; Wed,  6 Oct 2021 16:28:51 +0200 (CEST)
+From: Andreas Schwab <schwab@linux-m68k.org>
+To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>,  Andrei Borzenkov
+ <arvidjaar@gmail.com>,  Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+ Nikita Ermakov <arei@altlinux.org>,  Ard Biesheuvel
+ <ard.biesheuvel@arm.com>,  Atish Patra <Atish.Patra@wdc.com>,  Leif
+ Lindholm <leif.lindholm@linaro.org>,  GRUB development mailing list
+ <grub-devel@gnu.org>
+Subject: Re: [PATCH 0/2] efinet: correct closing of SNP protocol
+References: <20211006083043.9313-1-heinrich.schuchardt@canonical.com>
+X-Yow: Now my EMOTIONAL RESOURCES are heavily committed to 23% of the
+ SMELTING and REFINING industry of the state of NEVADA!!
+Date: Wed, 06 Oct 2021 16:28:51 +0200
+In-Reply-To: <20211006083043.9313-1-heinrich.schuchardt@canonical.com>
+ (Heinrich Schuchardt's message of "Wed, 6 Oct 2021 10:30:41 +0200")
+Message-ID: <87ee8yb524.fsf@igel.home>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/27.2 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <562d74a49a2beb7c68e1a9e4cf96fb9c9873defc.1629874373.git.development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Content-Type: text/plain
+Received-SPF: pass client-ip=212.18.0.10; envelope-from=whitebox@nefkom.net;
+ helo=mail-out.m-online.net
+X-Spam_score_int: -22
+X-Spam_score: -2.3
+X-Spam_bar: --
+X-Spam_report: (-2.3 / 5.0 requ) BAYES_00=-1.9,
+ HEADER_FROM_DIFFERENT_DOMAINS=0.249, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -50,90 +71,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Oct 2021 13:57:35 -0000
+X-List-Received-Date: Wed, 06 Oct 2021 14:29:03 -0000
 
-On Wed, Aug 25, 2021 at 02:03:58AM -0500, Glenn Washburn wrote:
-> If grub-shell fails, that means that whatever was being tested was not
-> actually tested. So fail immediately. Sometimes grub-shell is not the last
-> command in a pipeline of several commands, and in this case the failed error
-> code can be hidden by a later failing command or hidden when 'set -e' is not
-> set and there are subsequent successful commands. When the test script fails
-> because of a failure in grub-shell, then test script should exit with the
-> failed exit code of grub-shell.
->
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  tests/ahci_test.in             | 6 +++++-
->  tests/cdboot_test.in           | 3 ++-
->  tests/core_compress_test.in    | 6 ++++--
->  tests/ehci_test.in             | 6 +++++-
->  tests/fddboot_test.in          | 3 ++-
->  tests/grub_cmd_date.in         | 3 ++-
->  tests/grub_cmd_test.in         | 1 +
->  tests/grub_script_blockarg.in  | 2 +-
->  tests/grub_script_expansion.in | 3 ++-
->  tests/gzcompress_test.in       | 3 ++-
->  tests/hddboot_test.in          | 3 ++-
->  tests/lzocompress_test.in      | 3 ++-
->  tests/netboot_test.in          | 3 ++-
->  tests/ohci_test.in             | 6 +++++-
->  tests/partmap_test.in          | 4 ++--
->  tests/pata_test.in             | 3 ++-
->  tests/test_sha512sum.in        | 1 +
->  tests/uhci_test.in             | 6 +++++-
->  tests/xzcompress_test.in       | 3 ++-
->  19 files changed, 49 insertions(+), 19 deletions(-)
->
-> diff --git a/tests/ahci_test.in b/tests/ahci_test.in
-> index d844fe680..30dc9d31a 100644
-> --- a/tests/ahci_test.in
-> +++ b/tests/ahci_test.in
-> @@ -41,7 +41,11 @@ echo "hello" > "$outfile"
->
->  tar cf "$imgfile" "$outfile"
->
-> -if [ "$(echo "nativedisk; source '(ahci0)/$outfile';" | "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none -device ahci,id=ahci -device ide-hd,drive=disk,bus=ahci.0 " | tail -n 1)" != "Hello World" ]; then
-> +echo "nativedisk; source '(ahci0)/$outfile';" |
-> +    "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none
-> +				-device ahci,id=ahci
-> +				-device ide-hd,drive=disk,bus=ahci.0" >$outfile
-> +if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
+On Okt 06 2021, Heinrich Schuchardt wrote:
 
-This change is in line with the commit message...
-
->     rm "$imgfile"
->     rm "$outfile"
->     exit 1
-> diff --git a/tests/cdboot_test.in b/tests/cdboot_test.in
-> index 75acdfedb..7229f79fb 100644
-> --- a/tests/cdboot_test.in
-> +++ b/tests/cdboot_test.in
-> @@ -34,6 +34,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->  	exit 0;;
->  esac
+> In the context of the implementation of the EFI_LOAD_FILE2_PROTOCOL for
+> the initial ramdisk it was observed that opening the SNP protocol failed
+> (https://lists.gnu.org/archive/html/grub-devel/2021-10/msg00020.html).
+> This is due to an incorrect call to CloseProtocol().
 >
-> -if [ "$(echo hello | "${grubshell}" --boot=cd)" != "Hello World" ]; then
-> +v=`echo hello | "${grubshell}" --boot=cd`
-> +if [ "$v" != "Hello World" ]; then
-
-... but this one is not. The grub-shell call is last one here. Hmmm...
-Am I missing something?
-
->     exit 1
->  fi
-> diff --git a/tests/core_compress_test.in b/tests/core_compress_test.in
-> index 9d216ebcf..90dd00607 100644
-> --- a/tests/core_compress_test.in
-> +++ b/tests/core_compress_test.in
-> @@ -27,10 +27,12 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->  esac
+> This is corrected in the first patch.
 >
->
-> -if [ "$(echo hello | "${grubshell}" --grub-mkimage-extra=--compress=xz)" != "Hello World" ]; then
-> +v=`echo hello | "${grubshell}" --grub-mkimage-extra=--compress=xz`
-> +if [ "$v" != "Hello World" ]; then
+> The second patch provides a new function grub_efi_close_protocol() to
+> simplify the coding.
 
-Ditto... And a few similar things below...
+Sucessfully tested with
+https://download.opensuse.org/ports/riscv/tumbleweed/iso/openSUSE-Tumbleweed-NET-riscv64-Media.iso
+on the Hifive Unmatched.
 
-Daniel
+Andreas.
+
+-- 
+Andreas Schwab, schwab@linux-m68k.org
+GPG Key fingerprint = 7578 EB47 D4E5 4D69 2510  2552 DF73 E780 A9DA AEC1
+"And now for something completely different."
 
