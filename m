@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mY7GB-0002bm-3F
-	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2021 09:47:03 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52004)
+	id 1mY7QO-0000EK-4d
+	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2021 09:57:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55186)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mY7G8-0002Xm-QP
- for grub-devel@gnu.org; Wed, 06 Oct 2021 09:47:00 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:42720)
+ id 1mY7QM-0000AK-Oy
+ for grub-devel@gnu.org; Wed, 06 Oct 2021 09:57:34 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:42730)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mY7G7-0006UT-HB
- for grub-devel@gnu.org; Wed, 06 Oct 2021 09:47:00 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36208 "EHLO
+ id 1mY7QL-0004Yc-6g
+ for grub-devel@gnu.org; Wed, 06 Oct 2021 09:57:34 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36218 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2114353AbhJFNq5 (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 6 Oct 2021 15:46:57 +0200
+ id S2102098AbhJFN52 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 6 Oct 2021 15:57:28 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 6 Oct 2021 15:46:53 +0200
+Date: Wed, 6 Oct 2021 15:57:24 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 3/8] tests: When checking squashfs fstime, use
- superblock last modified time
-Message-ID: <20211006134653.7hakjcrgiddsejmy@tomti.i.net-space.pl>
+Subject: Re: [PATCH v2 4/8] tests: Fail immediately when grub-shell fails and
+ do not occlude the error code
+Message-ID: <20211006135724.eauduywkvwfuuyxq@tomti.i.net-space.pl>
 References: <cover.1629874373.git.development@efficientek.com>
- <066486e22c757aada6ec05914f900923cbddfd07.1629874373.git.development@efficientek.com>
+ <562d74a49a2beb7c68e1a9e4cf96fb9c9873defc.1629874373.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <066486e22c757aada6ec05914f900923cbddfd07.1629874373.git.development@efficientek.com>
+In-Reply-To: <562d74a49a2beb7c68e1a9e4cf96fb9c9873defc.1629874373.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,20 +50,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Oct 2021 13:47:01 -0000
+X-List-Received-Date: Wed, 06 Oct 2021 13:57:35 -0000
 
-On Wed, Aug 25, 2021 at 02:03:57AM -0500, Glenn Washburn wrote:
-> Currently, the filesystem timestamp check in grub-fs-tester uses the
-> squashfs image file's last modified timestamp and checks to see if that
-> time stamp is within 3 seconds of the superblock timestamp as determined by
-> grub. The image file's timestamp could be more than 3 seconds off if
-> mksquashfs takes more than 3 seconds to generate the image, as is the case
-> on a virtual machine. Instead use squashfs tools to get the filesystem
-> timestamp directly.
+On Wed, Aug 25, 2021 at 02:03:58AM -0500, Glenn Washburn wrote:
+> If grub-shell fails, that means that whatever was being tested was not
+> actually tested. So fail immediately. Sometimes grub-shell is not the last
+> command in a pipeline of several commands, and in this case the failed error
+> code can be hidden by a later failing command or hidden when 'set -e' is not
+> set and there are subsequent successful commands. When the test script fails
+> because of a failure in grub-shell, then test script should exit with the
+> failed exit code of grub-shell.
 >
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  tests/ahci_test.in             | 6 +++++-
+>  tests/cdboot_test.in           | 3 ++-
+>  tests/core_compress_test.in    | 6 ++++--
+>  tests/ehci_test.in             | 6 +++++-
+>  tests/fddboot_test.in          | 3 ++-
+>  tests/grub_cmd_date.in         | 3 ++-
+>  tests/grub_cmd_test.in         | 1 +
+>  tests/grub_script_blockarg.in  | 2 +-
+>  tests/grub_script_expansion.in | 3 ++-
+>  tests/gzcompress_test.in       | 3 ++-
+>  tests/hddboot_test.in          | 3 ++-
+>  tests/lzocompress_test.in      | 3 ++-
+>  tests/netboot_test.in          | 3 ++-
+>  tests/ohci_test.in             | 6 +++++-
+>  tests/partmap_test.in          | 4 ++--
+>  tests/pata_test.in             | 3 ++-
+>  tests/test_sha512sum.in        | 1 +
+>  tests/uhci_test.in             | 6 +++++-
+>  tests/xzcompress_test.in       | 3 ++-
+>  19 files changed, 49 insertions(+), 19 deletions(-)
+>
+> diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+> index d844fe680..30dc9d31a 100644
+> --- a/tests/ahci_test.in
+> +++ b/tests/ahci_test.in
+> @@ -41,7 +41,11 @@ echo "hello" > "$outfile"
+>
+>  tar cf "$imgfile" "$outfile"
+>
+> -if [ "$(echo "nativedisk; source '(ahci0)/$outfile';" | "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none -device ahci,id=ahci -device ide-hd,drive=disk,bus=ahci.0 " | tail -n 1)" != "Hello World" ]; then
+> +echo "nativedisk; source '(ahci0)/$outfile';" |
+> +    "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none
+> +				-device ahci,id=ahci
+> +				-device ide-hd,drive=disk,bus=ahci.0" >$outfile
+> +if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+This change is in line with the commit message...
+
+>     rm "$imgfile"
+>     rm "$outfile"
+>     exit 1
+> diff --git a/tests/cdboot_test.in b/tests/cdboot_test.in
+> index 75acdfedb..7229f79fb 100644
+> --- a/tests/cdboot_test.in
+> +++ b/tests/cdboot_test.in
+> @@ -34,6 +34,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>  	exit 0;;
+>  esac
+>
+> -if [ "$(echo hello | "${grubshell}" --boot=cd)" != "Hello World" ]; then
+> +v=`echo hello | "${grubshell}" --boot=cd`
+> +if [ "$v" != "Hello World" ]; then
+
+... but this one is not. The grub-shell call is last one here. Hmmm...
+Am I missing something?
+
+>     exit 1
+>  fi
+> diff --git a/tests/core_compress_test.in b/tests/core_compress_test.in
+> index 9d216ebcf..90dd00607 100644
+> --- a/tests/core_compress_test.in
+> +++ b/tests/core_compress_test.in
+> @@ -27,10 +27,12 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>  esac
+>
+>
+> -if [ "$(echo hello | "${grubshell}" --grub-mkimage-extra=--compress=xz)" != "Hello World" ]; then
+> +v=`echo hello | "${grubshell}" --grub-mkimage-extra=--compress=xz`
+> +if [ "$v" != "Hello World" ]; then
+
+Ditto... And a few similar things below...
 
 Daniel
 
