@@ -1,72 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mYDB4-0007xQ-Ks
-	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2021 16:06:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55442)
+	id 1mYPiV-0004mO-6O
+	for mharc-grub-devel@gnu.org; Thu, 07 Oct 2021 05:29:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35516)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mYDB2-0007tS-Ry
- for grub-devel@gnu.org; Wed, 06 Oct 2021 16:06:08 -0400
-Received: from mail-qt1-x836.google.com ([2607:f8b0:4864:20::836]:41491)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mYDAz-00020Y-2S
- for grub-devel@gnu.org; Wed, 06 Oct 2021 16:06:08 -0400
-Received: by mail-qt1-x836.google.com with SMTP id t2so3922765qtx.8
- for <grub-devel@gnu.org>; Wed, 06 Oct 2021 13:06:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=Dn+pIdvaPMbIiZgqoE1HBv0YN1uXjip4OsCSsvpfJV0=;
- b=U18P/hs/w6n2IRU+Rgp9LGHEVRxu8Nvr12ogArlptXcY8pViqEkiIVmFGRi7081w9g
- c82VSPMwbanJzOQJ05A7M72/qNpiEoMGRDxjwrHoDCmLtpjbBXNDvJLElT5LXQ1GMzup
- mBDvyEgEhvbgXr4zdRKckzIxg9DHyMo8iD+0MbSgiPrlhHaF6nm81Vxbs63iwuUAjrFG
- ziL+E143vZxDARvdnAdV0GPbiThLODLrmgacriV2F6ppdARMUQymNQLIkDTwS+x6R0GS
- zcinyYdEbBoXGsdnGTEnwXZH26NZL6Cfri4J0+62WfxOCGVyp0ANtHpIjwYlkZ807zEX
- fgzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=Dn+pIdvaPMbIiZgqoE1HBv0YN1uXjip4OsCSsvpfJV0=;
- b=ui2iYr2gHr8RsmL7M3GziI4sP8V5lthuWVz1ahMTgQq3oT+MkyF2565GorCnXVSoJP
- NhPbB10pWzv2ar+OPnLrRsPuyqGcMHod7PKqqrAEUAsuZUI/Vn7lsKh9YbdE7LOKaIm7
- v0UrnWyF7Gv/t5fPtdYX9zcEo91m5wOeAfTBOcAn7sWW2cJYKPt+pvGCRueJ7iazzUI8
- 6yJNYry3evHL3d+4UlEV419jyII5Ww/tsJ4nGt1x4PQic1l5i0npwbMdxD3Uk/8mu3qB
- LYyxUkIO7lKz0VlDBla/gVeL4HhUYsdds2YdjkLRWy/Vd0Bg1LIMIDw78eKSYELqzzbU
- 8Y/g==
-X-Gm-Message-State: AOAM532eW5XUAaFBL+IHR8KToPXWC8Di9z3F4WPk9p47JToy+x6xuq3r
- OeWSogL/Z9IPNujTL0wN6vAqXmf1y32Q2w==
-X-Google-Smtp-Source: ABdhPJwiclGcRs+8J51FkEQi8+uD9AA3HDffimNwckL9w5BDDrJfv3zm/+hXHMJ5eOoNZieh1k/bxg==
-X-Received: by 2002:ac8:4111:: with SMTP id q17mr130262qtl.407.1633550763478; 
- Wed, 06 Oct 2021 13:06:03 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id p15sm13811893qti.70.2021.10.06.13.06.02
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 06 Oct 2021 13:06:03 -0700 (PDT)
-Date: Wed, 6 Oct 2021 15:05:57 -0500
-From: Glenn Washburn <development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <Mislav.Stublic@logicbricks.com>)
+ id 1mYPiT-0004mE-Qk
+ for grub-devel@gnu.org; Thu, 07 Oct 2021 05:29:29 -0400
+Received: from mail.logicbricks.com ([89.201.165.134]:19785)
+ by eggs.gnu.org with esmtps (TLS1.2:RSA_AES_128_CBC_SHA1:128)
+ (Exim 4.90_1) (envelope-from <Mislav.Stublic@logicbricks.com>)
+ id 1mYPiR-0003p5-Fo
+ for grub-devel@gnu.org; Thu, 07 Oct 2021 05:29:29 -0400
+From: =?utf-8?B?TWlzbGF2IFN0dWJsacSH?= <Mislav.Stublic@logicbricks.com>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 4/8] tests: Fail immediately when grub-shell fails
- and do not occlude the error code
-Message-ID: <20211006150557.61ece94a@crass-HP-ZBook-15-G2>
-In-Reply-To: <20211006135724.eauduywkvwfuuyxq@tomti.i.net-space.pl>
-References: <cover.1629874373.git.development@efficientek.com>
- <562d74a49a2beb7c68e1a9e4cf96fb9c9873defc.1629874373.git.development@efficientek.com>
- <20211006135724.eauduywkvwfuuyxq@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+CC: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: RE: [PATCH] loader/i386/linux: Add device tree support
+Thread-Topic: [PATCH] loader/i386/linux: Add device tree support
+Thread-Index: Adeu/MqjJoLaQ/koRkCfQ2kh8dtrVwLoD6wAAC84+OA=
+Date: Thu, 7 Oct 2021 09:23:14 +0000
+Message-ID: <6DF2B90AE826754EAEE52A5F86D6E41C7B776F39@mail.xylon.local>
+References: <6DF2B90AE826754EAEE52A5F86D6E41C787D78CF@mail.xylon.local>
+ <20211006122926.px3xu6vly35x7umq@tomti.i.net-space.pl>
+In-Reply-To: <20211006122926.px3xu6vly35x7umq@tomti.i.net-space.pl>
+Accept-Language: en-US, hr-HR
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::836;
- envelope-from=development@efficientek.com; helo=mail-qt1-x836.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=89.201.165.134;
+ envelope-from=Mislav.Stublic@logicbricks.com; helo=mail.logicbricks.com
+X-Spam_score_int: 0
+X-Spam_score: -0.0
+X-Spam_bar: /
+X-Spam_report: (-0.0 / 5.0 requ) BAYES_20=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -80,112 +48,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Oct 2021 20:06:09 -0000
+X-List-Received-Date: Thu, 07 Oct 2021 09:29:30 -0000
 
-On Wed, 6 Oct 2021 15:57:24 +0200
-Daniel Kiper <dkiper@net-space.pl> wrote:
-
-> On Wed, Aug 25, 2021 at 02:03:58AM -0500, Glenn Washburn wrote:
-> > If grub-shell fails, that means that whatever was being tested was not
-> > actually tested. So fail immediately. Sometimes grub-shell is not the last
-> > command in a pipeline of several commands, and in this case the failed error
-> > code can be hidden by a later failing command or hidden when 'set -e' is not
-> > set and there are subsequent successful commands. When the test script fails
-> > because of a failure in grub-shell, then test script should exit with the
-> > failed exit code of grub-shell.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  tests/ahci_test.in             | 6 +++++-
-> >  tests/cdboot_test.in           | 3 ++-
-> >  tests/core_compress_test.in    | 6 ++++--
-> >  tests/ehci_test.in             | 6 +++++-
-> >  tests/fddboot_test.in          | 3 ++-
-> >  tests/grub_cmd_date.in         | 3 ++-
-> >  tests/grub_cmd_test.in         | 1 +
-> >  tests/grub_script_blockarg.in  | 2 +-
-> >  tests/grub_script_expansion.in | 3 ++-
-> >  tests/gzcompress_test.in       | 3 ++-
-> >  tests/hddboot_test.in          | 3 ++-
-> >  tests/lzocompress_test.in      | 3 ++-
-> >  tests/netboot_test.in          | 3 ++-
-> >  tests/ohci_test.in             | 6 +++++-
-> >  tests/partmap_test.in          | 4 ++--
-> >  tests/pata_test.in             | 3 ++-
-> >  tests/test_sha512sum.in        | 1 +
-> >  tests/uhci_test.in             | 6 +++++-
-> >  tests/xzcompress_test.in       | 3 ++-
-> >  19 files changed, 49 insertions(+), 19 deletions(-)
-> >
-> > diff --git a/tests/ahci_test.in b/tests/ahci_test.in
-> > index d844fe680..30dc9d31a 100644
-> > --- a/tests/ahci_test.in
-> > +++ b/tests/ahci_test.in
-> > @@ -41,7 +41,11 @@ echo "hello" > "$outfile"
-> >
-> >  tar cf "$imgfile" "$outfile"
-> >
-> > -if [ "$(echo "nativedisk; source '(ahci0)/$outfile';" | "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none -device ahci,id=ahci -device ide-hd,drive=disk,bus=ahci.0 " | tail -n 1)" != "Hello World" ]; then
-> > +echo "nativedisk; source '(ahci0)/$outfile';" |
-> > +    "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none
-> > +				-device ahci,id=ahci
-> > +				-device ide-hd,drive=disk,bus=ahci.0" >$outfile
-> > +if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
-> 
-> This change is in line with the commit message...
-> 
-> >     rm "$imgfile"
-> >     rm "$outfile"
-> >     exit 1
-> > diff --git a/tests/cdboot_test.in b/tests/cdboot_test.in
-> > index 75acdfedb..7229f79fb 100644
-> > --- a/tests/cdboot_test.in
-> > +++ b/tests/cdboot_test.in
-> > @@ -34,6 +34,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-> >  	exit 0;;
-> >  esac
-> >
-> > -if [ "$(echo hello | "${grubshell}" --boot=cd)" != "Hello World" ]; then
-> > +v=`echo hello | "${grubshell}" --boot=cd`
-> > +if [ "$v" != "Hello World" ]; then
-> 
-> ... but this one is not. The grub-shell call is last one here. Hmmm...
-> Am I missing something?
-
-This is the case where the error code is hidden, so 'set -e' doesn't
-fail as it should.
-
-Note how this will not cause the script to error:
-
-$ bash -e -c 'if [ "$(echo XXX | ( cat; false ))" == "XXX" ]; then echo
-`echo $$`; fi'
-
-But this will, which is what we want.
-
-$ bash -e -c 'v=`echo XXX | ( cat; false )`; if [ "$v" == "XXX" ]; then
-echo `echo $$`; fi'
-
-So yes, this case, where error code is occluded with 'set -e', is not
-described in the commit message. Should I update the commit message?
-
-> 
-> >     exit 1
-> >  fi
-> > diff --git a/tests/core_compress_test.in b/tests/core_compress_test.in
-> > index 9d216ebcf..90dd00607 100644
-> > --- a/tests/core_compress_test.in
-> > +++ b/tests/core_compress_test.in
-> > @@ -27,10 +27,12 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-> >  esac
-> >
-> >
-> > -if [ "$(echo hello | "${grubshell}" --grub-mkimage-extra=--compress=xz)" != "Hello World" ]; then
-> > +v=`echo hello | "${grubshell}" --grub-mkimage-extra=--compress=xz`
-> > +if [ "$v" != "Hello World" ]; then
-> 
-> Ditto... And a few similar things below...
-> 
-> Daniel
-
-Glenn
+SGksDQoNClRoZXJlIGlzIGEgbG90IG9mIGR1cGxpY2F0aW9uIGFzIEkgaGF2ZSB1c2VkIGV4aXN0
+aW5nIGltcGxlbWVudGF0aW9uIGFzIGEgcmVmZXJlbmNlIChhcm0sIGFhcmNoNjQgYW5kIGZkdCku
+IEJ1dCByZWZhY3RvcmluZyBleGlzdGluZyBpbXBsZW1lbnRhdGlvbiBhdG9wIG9mIGltcGxlbWVu
+dGluZyB4ODYgZGlkbuKAmXQgc2VlbSByZWFsaXN0aWMgYXMgdGhvc2UgbW9kdWxlcyBhcmUgcXVp
+dGUgZGlmZmVyZW50Li4uIGF0IGxlYXN0IHdoZW4gSSBmaXJzdCBsb29rZWQgYXQgdGhpcy4gTXkg
+YmlnZ2VzdCBxdWVzdGlvbiBpcyBob3cgdG8gdW5pZnkgZXhpc3RpbmcgbWVtb3J5IGFsbG9jYXRp
+b24gcHJvY2VkdXJlcyBhcyB0aG9zZSBhcmUgZGlmZmVyZW50LCBhdCBsZWFzdCAgaW4gYSBzZW5z
+ZSB4ODYgaGFzIHJlbG9jYXRvciBhbmQgdGhlIHNldHVwIGFyb3VuZCBpdCAob3IgY2FuL3Nob3Vs
+ZCB0aGlzIHVuaWZpY2F0aW9uIGJlIGF2b2lkZWQpLiBBbHNvLCBpdCBzZWVtcyB0aGVyZSBpcyBh
+IGxvdCBvZiBkaXZlcmdlbmNlIGluIFVFRkkgaW1wbGVtZW50YXRpb25zIGZvciB3aGljaCBJJ20g
+bm90IHN1cmUgaXQgY2FuIGJlIGF2b2lkZWQgd2l0aG91dCBiaWdnZXIgcmVmYWN0b3Igb2YgYm90
+aCBVRUZJIGFuZCB4ODYgY29kZS4gQnV0IEkgd291bGQgbmVlZCB0byB0aGluayBzb21lIG1vcmUg
+b24geW91ciBzdWdnZXN0aW9uLCBtYXliZSBpdCdzIG5vdCBzbyBjb21wbGljYXRlZC4NCg0KTWlz
+bGF2DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogRGFuaWVsIEtpcGVy
+IFttYWlsdG86ZGtpcGVyQG5ldC1zcGFjZS5wbF0NCj4gU2VudDogV2VkbmVzZGF5LCBPY3RvYmVy
+IDA2LCAyMDIxIDI6MjkgUE0NCj4gVG86IE1pc2xhdiBTdHVibGnEhw0KPiBDYzogZ3J1Yi1kZXZl
+bEBnbnUub3JnDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0hdIGxvYWRlci9pMzg2L2xpbnV4OiBBZGQg
+ZGV2aWNlIHRyZWUgc3VwcG9ydA0KPg0KPiBIaSBNaXNsYXYsDQo+DQo+IE9uIFR1ZSwgU2VwIDIx
+LCAyMDIxIGF0IDAzOjM3OjQ1UE0gKzAwMDAsIE1pc2xhdiBTdHVibGnEhyB3cm90ZToNCj4gPiBI
+aSwNCj4gPg0KPiA+IFRoaXMgaW1wbGVtZW50cyBkZXZpY2UgdHJlZSBzdXBwb3J0IGZvciB4ODYu
+IFVuZm9ydHVuYXRlbHkgSSBoYXZlbid0DQo+ID4gYmVlbiBhYmxlIHRvIHRlc3QgdGhpcyBvbiBs
+YXRlc3QgbWFzdGVyIGJ1dCBJIGhhdmUgdGVzdGVkIGFnYWluc3QgMi4wNA0KPiA+IGFuZCBpdCB3
+b3JrcyBmaW5lLiBJIHdpbGwgdGVzdCBvbiBtYXN0ZXIgbGF0ZXIgYnV0IEkgd2FudGVkIHRvIGdl
+dA0KPiA+IHNvbWUgaW5pdGlhbCBjb21tZW50cyBpZiB0aGlzIGlzIGdvaW5nIGluIHRoZSByaWdo
+dCBkaXJlY3Rpb24uIFdoYXQgSQ0KPiA+IGhhdmVuJ3QgdGVzdGVkIGlzIGZpcm13YXJlIERUQiBs
+b2FkaW5nIHN1cHBvcnQgd2hpY2ggb25seSBjYWxscw0KPiA+IGdydWJfZWZpX2dldF9maXJtd2Fy
+ZV9mZHQgZnJvbSBrZXJuL2VmaSBpbXBsZW1lbnRhdGlvbiBhcyBJIGRvbid0IGhhdmUNCj4gPiBo
+YXJkd2FyZSB0byB0ZXN0IHRoaXMgc2NlbmFyaW8uDQo+DQo+IEkgc2tpbW1lZCB0aHJvdWdoIHlv
+dXIgcGF0Y2ggYW5kIGl0IHNlZW1zIHRvIG1lIHlvdSBhcmUgZHVwbGljYXRpbmcgYXQNCj4gbGVh
+c3Qgc29tZSBjb2RlIGZyb20gZ3J1Yi1jb3JlL2xvYWRlci9hcm0vbGludXguYy4gSSB3b3VsZCBk
+byB0aGlzIGEgYml0DQo+IGRpZmZlcmVudGx5LiBGaXJzdCBvZiBhbGwgSSB3b3VsZCBmYWN0b3Ig
+b3V0IG5vbi1VRUZJIGRldmljZSB0cmVlIGNvZGUNCj4gZnJvbSBncnViLWNvcmUvbG9hZGVyL2Fy
+bS9saW51eC5jIHRvIGEgc2VwYXJhdGUgbW9kdWxlLiBUaGlzIHNob3VsZCBiZQ0KPiBhIHNlcGFy
+YXRlIHBhdGNoLiBUaGVuIEkgd291bGQgdHJ5IHRvIHVuaWZ5IHRoZSBpbnRlcmZhY2UgZm9yIFVF
+RkkgYW5kDQo+IG5vbi1VRUZJIGRldmljZSB0cmVlIGNvZGUgKGFnYWluLCBzZXBhcmF0ZSBwYXRj
+aCkuIE9mIGNvdXJzZSBpZiBuZWVkZWQuDQo+IFRoZW4gdGhlIGxhc3QgcGF0Y2ggc2hvdWxkIGFk
+ZCBkZXZpY2UgdHJlZSBzdXBwb3J0IHRvIHRoZSB4ODYuIElmIHlvdQ0KPiBoYXZlIGFueSBxdWVz
+dGlvbnMgZHJvcCBtZSBhIGxpbmUuDQo+DQo+IEFueXdheSwgdGhhbmsgeW91IGZvciB0YWtpbmcg
+YSBzdGFiIGF0IHRoaXMuDQo+DQo+IERhbmllbA0KDQoNCi0tLS0tIERpc2NsYWltZXIgLS0tLS0N
+ClRoaXMgZS1tYWlsIG1lc3NhZ2UgYW5kIGl0cyBhdHRhY2htZW50cyBtYXkgY29udGFpbiBwcml2
+aWxlZ2VkIGFuZC9vciBjb25maWRlbnRpYWwgaW5mb3JtYXRpb24uIFBsZWFzZSBkbyBub3QgcmVh
+ZCB0aGUgbWVzc2FnZSBpZiBZb3UgYXJlIG5vdCBpdHMgZGVzaWduYXRlZCByZWNpcGllbnQuIElm
+IFlvdSBoYXZlIHJlY2VpdmVkIHRoaXMgbWVzc2FnZSBieSBtaXN0YWtlLCBwbGVhc2UgaW5mb3Jt
+IGl0cyBzZW5kZXIgYW5kIGRlc3Ryb3kgdGhlIG9yaWdpbmFsIG1lc3NhZ2UgYW5kIGl0cyBhdHRh
+Y2htZW50cyB3aXRob3V0IHJlYWRpbmcgb3Igc3RvcmluZyBvZiBhbnkga2luZC4gQW55IHVuYXV0
+aG9yaXplZCB1c2UsIGRpc3RyaWJ1dGlvbiwgcmVwcm9kdWN0aW9uIG9yIHB1YmxpY2F0aW9uIG9m
+IHRoaXMgbWVzc2FnZSBpcyBmb3JiaWRkZW4uDQoNCi0tLS0tIFByYXZuZSBuYXBvbWVuZSAtLS0t
+LQ0KT3ZhIGVsZWt0cm9uaWNrYSBwb3J1a2EgaSBuamVuaSBwcmlsb3ppIG1vZ3Ugc2FkcnphdmF0
+aSBwb3ZsYXN0ZW5lIGluZm9ybWFjaWplIGkvaWxpIHBvdmplcmxqaXZlIGluZm9ybWFjaWplLiBN
+b2xpbW8gVmFzIGRhIHBvcnVrdSBuZSBjaXRhdGUgYWtvIG5pc3RlIG5qZW4gbmF6bmFjZW5pIHBy
+aW1hdGVsai4gQWtvIHN0ZSBvdnUgcG9ydWt1IHByaW1pbGkgZ3Jlc2tvbSwgbW9saW1vIFZhcyBk
+YSBvIHRvbWUgb2JhdmlqZXN0aXRlIHBvc2lsamF0ZWxqYSBpIGRhIGl6dm9ybnUgcG9ydWt1IGkg
+bmplbmUgcHJpdml0a2UgdW5pc3RpdGUgYmV6IGNpdGFuamEgaWxpIGJpbG8ga2Frdm9nIHBvaHJh
+bmppdmFuamEuIFN2YWthIG5lb3ZsYXN0ZW5hIHVwb3RyZWJhLCBkaXN0cmlidWNpamEsIHJlcHJv
+ZHVrY2lqYSBpbGkgcHJpb3BjYXZhbmplIG92ZSBwb3J1a2UgemFicmFuamVuYSBqZS4NCg==
 
