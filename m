@@ -1,69 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mYVRN-0008Bt-N8
-	for mharc-grub-devel@gnu.org; Thu, 07 Oct 2021 11:36:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37996)
+	id 1mYa5d-0000Z5-TS
+	for mharc-grub-devel@gnu.org; Thu, 07 Oct 2021 16:34:05 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37618)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mYVRL-0008Bc-5X
- for grub-devel@gnu.org; Thu, 07 Oct 2021 11:36:11 -0400
-Received: from mail-qv1-xf32.google.com ([2607:f8b0:4864:20::f32]:44827)
+ id 1mYa5c-0000Uz-Do
+ for grub-devel@gnu.org; Thu, 07 Oct 2021 16:34:04 -0400
+Received: from mail-qt1-x82c.google.com ([2607:f8b0:4864:20::82c]:38591)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mYVRH-0003MB-3Z
- for grub-devel@gnu.org; Thu, 07 Oct 2021 11:36:10 -0400
-Received: by mail-qv1-xf32.google.com with SMTP id 11so4385550qvd.11
- for <grub-devel@gnu.org>; Thu, 07 Oct 2021 08:36:06 -0700 (PDT)
+ id 1mYa5Z-0003BQ-N2
+ for grub-devel@gnu.org; Thu, 07 Oct 2021 16:34:04 -0400
+Received: by mail-qt1-x82c.google.com with SMTP id d8so7535259qtd.5
+ for <grub-devel@gnu.org>; Thu, 07 Oct 2021 13:34:00 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=a8E7DOwtWhQTlpiRGRrbWmwExogVKFiVCeRW+y0uNdM=;
- b=HFpafF/BPliny457F3941Zvj4gZW04NDPoD6d3OWzxiFfNNZxfAOnCEvpNa1VuseV5
- TVyOUDu1fIM5P+5rjFuPrmJ+TzT5/kc8OFO1rGJEvoIoD57E2jhnTPvXzl9qyhlDxRk1
- fjkeJcuNyLFyfVv8LnAVf5VK2p37w0mFb4+jKrpfwLs6I6gWpJK9AEj1M3rys05uOjxp
- VIQBWm6HhuNOjqoZNI6RgN64xEyb221EO/gLkFACFav/8VIaILmggzGcNcv7h2LnSxZG
- 7rTabJZqul6522Am8e9Uhktkeeqlw6uT52u1D81m35+EhWRqwufrEnudRnIu/sopEuHO
- Odyw==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=NUEnxioyr36QOlT6fnvQxLjP/JIbCUAcIZN7Rn49S7k=;
+ b=oZJDAv012kR2OBftnMEgOt59G3wCLRMf5MP7xuebhFqskF7N0i9gpPu2UW4kOTGr41
+ 4Nzp198yPiMfUFogXNDXnTw2o3UjSgEp3cy86VmXnKH+MFvfIkYJ/6JrW9yxl2/GUgRb
+ 00uIwuAKIV6fQcsEWpi9/w/2x0aXuILhJiGuqAmaHhBy4/zHXtlRpm1bnaXlxfNq+Qnv
+ 9zR67UxBJsxUhxhTPy1y57XyQ8Yc2OtT7MG2R7Qvyu/nFmhrA0sHcMjIATQru6sffRjh
+ +qnHFDo/TgO75Xc2NEMeZnh+nSknjn6spak28rTUzT7ZS1HR/sPKqjk50jmC4N7Fw4HQ
+ FGkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=a8E7DOwtWhQTlpiRGRrbWmwExogVKFiVCeRW+y0uNdM=;
- b=OO9a1gWQlGcQLu05FVOYhjLoc62RwavYY4ZK9jZxByziWtQZy8bu2OKHq9NAIurAF8
- kVDx5VIrcxHbc6SUvIO6JcbSOpSgwo27y1cBhyh/sPHVbczQ0EAfYcqGVEUqJxraIUeJ
- 0I4Eo6837UkgMwDdtH7V56HIp0s3PuNJaG31liG0ctZRxFxGRrNW9s+VZkhpNs5do4sh
- JYsgZ9ryT0srA68cKDWKX156MdzjQ/mDoBvozovfCwMXS8KJgO/ONPnxqBI38Ny4zTFe
- YTZI7ofpOHNKfKrantI03LFtuQn4XpLwFDnC/KAOe0MPeBzNLDRPYS4hk/scBVy0liJe
- D9+Q==
-X-Gm-Message-State: AOAM5306DnazfEv6pkeA/68GGY2u4+ngfReuYnMeM5SqfqRAseo2fvhP
- jmncYYYmoqCSu9j+gfLnLUyOpU8x8dr99w==
-X-Google-Smtp-Source: ABdhPJzhbnGxyEuzmklvPqd5bLb90HARV5f45B6bUnaXiC7AVLWujiv0EXcScv9SKNNqZHZeyAJfSg==
-X-Received: by 2002:ad4:4b6c:: with SMTP id m12mr4714179qvx.46.1633620965317; 
- Thu, 07 Oct 2021 08:36:05 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id 101sm955049qta.17.2021.10.07.08.36.04
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=NUEnxioyr36QOlT6fnvQxLjP/JIbCUAcIZN7Rn49S7k=;
+ b=VlQ3JVx7iErghVBsvLQ7anqKvQhd+PJWIHkWUtRvnzhxlzN65KK5bEItuPzBEqkHTd
+ 64/zi2Y7bGX3+DfEQ01xqakBPYZoNrV5k8T827llEiNLEsVuijiebiXkpuOSqMCijnhL
+ x1oY2u19sitPA8QIJy5m5Rr+Jo8VG+95Q4JI3F0BIxdhPoSE+cqtkJL6Z6Lh9t0KaiPD
+ OZl6+lOl2vZy9qRHEZ7JeisPasQ2WWESbAeEWNDfdSvN0zuO03/TotBfr9bm2vVI1Gmd
+ ewYAbEcMKJMt2tQ4k5qUB0urNMXm1xalXfgBzqTUtWbQkVVV55VvV+ZO3y2yXKRBIT0D
+ I3+g==
+X-Gm-Message-State: AOAM533in0rKF9uy5V3vmdRx7wBbbiJxnu16WgeEGpzgqrneJlaBLxJW
+ wpzFSPGvm0rUAnIQEWW/Xdlv6QOcPVxBnQ==
+X-Google-Smtp-Source: ABdhPJyrEEgxONkpU7BwLGEOtw38mRnKXL7G2lPTHZFW6ioP3OZaC1XpzqeHoVu7ZvpOAO3pVt1w4g==
+X-Received: by 2002:ac8:60c5:: with SMTP id i5mr3844377qtm.413.1633638839957; 
+ Thu, 07 Oct 2021 13:33:59 -0700 (PDT)
+Received: from localhost.localdomain ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id p187sm374106qkd.101.2021.10.07.13.33.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 07 Oct 2021 08:36:05 -0700 (PDT)
-Date: Thu, 7 Oct 2021 10:35:58 -0500
+ Thu, 07 Oct 2021 13:33:59 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 4/8] tests: Fail immediately when grub-shell fails
- and do not occlude the error code
-Message-ID: <20211007103558.6eb0ce3f@crass-HP-ZBook-15-G2>
-In-Reply-To: <20211007123716.owgasswltnage6hr@tomti.i.net-space.pl>
-References: <cover.1629874373.git.development@efficientek.com>
- <562d74a49a2beb7c68e1a9e4cf96fb9c9873defc.1629874373.git.development@efficientek.com>
- <20211006135724.eauduywkvwfuuyxq@tomti.i.net-space.pl>
- <20211006150557.61ece94a@crass-HP-ZBook-15-G2>
- <20211007123716.owgasswltnage6hr@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org,
+	Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v3 0/4] Various fixes/improvements for tests
+Date: Thu,  7 Oct 2021 15:33:23 -0500
+Message-Id: <20211007203327.159098-1-development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f32;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf32.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82c;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,120 +74,163 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Oct 2021 15:36:11 -0000
+X-List-Received-Date: Thu, 07 Oct 2021 20:34:04 -0000
 
-On Thu, 7 Oct 2021 14:37:16 +0200
-Daniel Kiper <dkiper@net-space.pl> wrote:
+In this update from the previous patch series, I've only included the patches
+which required changes, which were the previous patches 4 and 7.
 
-> On Wed, Oct 06, 2021 at 03:05:57PM -0500, Glenn Washburn wrote:
-> > On Wed, 6 Oct 2021 15:57:24 +0200
-> > Daniel Kiper <dkiper@net-space.pl> wrote:
-> >
-> > > On Wed, Aug 25, 2021 at 02:03:58AM -0500, Glenn Washburn wrote:
-> > > > If grub-shell fails, that means that whatever was being tested was not
-> > > > actually tested. So fail immediately. Sometimes grub-shell is not the last
-> > > > command in a pipeline of several commands, and in this case the failed error
-> > > > code can be hidden by a later failing command or hidden when 'set -e' is not
-> > > > set and there are subsequent successful commands. When the test script fails
-> > > > because of a failure in grub-shell, then test script should exit with the
-> > > > failed exit code of grub-shell.
-> > > >
-> > > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > > ---
-> > > >  tests/ahci_test.in             | 6 +++++-
-> > > >  tests/cdboot_test.in           | 3 ++-
-> > > >  tests/core_compress_test.in    | 6 ++++--
-> > > >  tests/ehci_test.in             | 6 +++++-
-> > > >  tests/fddboot_test.in          | 3 ++-
-> > > >  tests/grub_cmd_date.in         | 3 ++-
-> > > >  tests/grub_cmd_test.in         | 1 +
-> > > >  tests/grub_script_blockarg.in  | 2 +-
-> > > >  tests/grub_script_expansion.in | 3 ++-
-> > > >  tests/gzcompress_test.in       | 3 ++-
-> > > >  tests/hddboot_test.in          | 3 ++-
-> > > >  tests/lzocompress_test.in      | 3 ++-
-> > > >  tests/netboot_test.in          | 3 ++-
-> > > >  tests/ohci_test.in             | 6 +++++-
-> > > >  tests/partmap_test.in          | 4 ++--
-> > > >  tests/pata_test.in             | 3 ++-
-> > > >  tests/test_sha512sum.in        | 1 +
-> > > >  tests/uhci_test.in             | 6 +++++-
-> > > >  tests/xzcompress_test.in       | 3 ++-
-> > > >  19 files changed, 49 insertions(+), 19 deletions(-)
-> > > >
-> > > > diff --git a/tests/ahci_test.in b/tests/ahci_test.in
-> > > > index d844fe680..30dc9d31a 100644
-> > > > --- a/tests/ahci_test.in
-> > > > +++ b/tests/ahci_test.in
-> > > > @@ -41,7 +41,11 @@ echo "hello" > "$outfile"
-> > > >
-> > > >  tar cf "$imgfile" "$outfile"
-> > > >
-> > > > -if [ "$(echo "nativedisk; source '(ahci0)/$outfile';" | "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none -device ahci,id=ahci -device ide-hd,drive=disk,bus=ahci.0 " | tail -n 1)" != "Hello World" ]; then
-> > > > +echo "nativedisk; source '(ahci0)/$outfile';" |
-> > > > +    "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none
-> > > > +				-device ahci,id=ahci
-> > > > +				-device ide-hd,drive=disk,bus=ahci.0" >$outfile
-> > > > +if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
-> > >
-> > > This change is in line with the commit message...
-> > >
-> > > >     rm "$imgfile"
-> > > >     rm "$outfile"
-> > > >     exit 1
-> > > > diff --git a/tests/cdboot_test.in b/tests/cdboot_test.in
-> > > > index 75acdfedb..7229f79fb 100644
-> > > > --- a/tests/cdboot_test.in
-> > > > +++ b/tests/cdboot_test.in
-> > > > @@ -34,6 +34,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-> > > >  	exit 0;;
-> > > >  esac
-> > > >
-> > > > -if [ "$(echo hello | "${grubshell}" --boot=cd)" != "Hello World" ]; then
-> > > > +v=`echo hello | "${grubshell}" --boot=cd`
-> > > > +if [ "$v" != "Hello World" ]; then
-> > >
-> > > ... but this one is not. The grub-shell call is last one here. Hmmm...
-> > > Am I missing something?
-> >
-> > This is the case where the error code is hidden, so 'set -e' doesn't
-> > fail as it should.
-> >
-> > Note how this will not cause the script to error:
-> >
-> > $ bash -e -c 'if [ "$(echo XXX | ( cat; false ))" == "XXX" ]; then echo
-> > `echo $$`; fi'
-> >
-> > But this will, which is what we want.
-> >
-> > $ bash -e -c 'v=`echo XXX | ( cat; false )`; if [ "$v" == "XXX" ]; then
-> > echo `echo $$`; fi'
-> 
-> OK, AIUI error code is occluded by '['/test. Right?
+Patch 4 was broken up at the Daniel's request, also a little differently than
+requested. It is now the first 3 patches. I've also changed the patch slightly
+as can be seen in the interdiff, but its functionally equivalent to the
+previous patch. The first is just adding missing 'set -e' commands to turn
+on shell's errexit. The second move subshells containing grub-shell such that
+the output goes to a shell variable as opposed to input of another command,
+which occludes the exit code. The third fixes a different error code occlusion
+issue, where if grub-shell is not the last command in a pipeline its exit code
+will be ignored. Another way of preventing this is to use 'set -o pipefail' in
+bash, but this is not recognized in dash and perhaps other shells.
 
-Yes, although its not the fault of test. I believe it would be the case
-for any "simple command" which uses subshells and one of the subshells
-is returning an error exit code. For simple commands, only the exit
-code of the primary command is checked for an error code.
-
-For example:
-
-  bash -e -c 'echo "$(echo XXX | ( cat; false ))"; echo ret=$?'
-
-and
-
-  bash -e -c 'cat <<<"$(echo XXX | ( cat; false ))"; echo ret=$?'
-
-> 
-> > So yes, this case, where error code is occluded with 'set -e', is not
-> > described in the commit message. Should I update the commit message?
-> 
-> I think this patch should be split into two because these issues are two
-> different things.
-> 
-> Daniel
-
-Ok, I'll split it up.
+The fourth patch is the same as the previous patch #7, except that a missing
+skip exit code for the test grub_cmd_sleep was added.
 
 Glenn
+
+Glenn Washburn (4):
+  tests: Add set -e to missing tests
+  tests: Do not occlude subshell error codes
+  tests: Do not occlude grub-shell return code
+  tests: Exit with skipped exit code when test not performed
+
+ tests/ahci_test.in             | 15 ++++++++++-----
+ tests/cdboot_test.in           | 11 ++++++-----
+ tests/core_compress_test.in    |  8 +++++---
+ tests/ehci_test.in             | 15 ++++++++++-----
+ tests/fddboot_test.in          | 19 ++++++++++---------
+ tests/grub_cmd_date.in         |  5 +++--
+ tests/grub_cmd_set_date.in     |  6 +++---
+ tests/grub_cmd_sleep.in        |  2 +-
+ tests/grub_cmd_test.in         |  1 +
+ tests/grub_script_blockarg.in  |  1 +
+ tests/grub_script_expansion.in |  3 ++-
+ tests/gzcompress_test.in       |  3 ++-
+ tests/hddboot_test.in          |  9 +++++----
+ tests/lzocompress_test.in      |  3 ++-
+ tests/netboot_test.in          | 15 ++++++++-------
+ tests/ohci_test.in             | 15 ++++++++++-----
+ tests/partmap_test.in          | 12 ++++++------
+ tests/pata_test.in             |  9 +++++----
+ tests/pseries_test.in          |  2 +-
+ tests/test_sha512sum.in        |  1 +
+ tests/uhci_test.in             | 15 ++++++++++-----
+ tests/xzcompress_test.in       |  3 ++-
+ 22 files changed, 104 insertions(+), 69 deletions(-)
+
+Interdiff against v2:
+diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+index 0e1c3679b..6d2e61d4e 100644
+--- a/tests/ahci_test.in
++++ b/tests/ahci_test.in
+@@ -41,11 +41,12 @@ echo "hello" > "$outfile"
+ 
+ tar cf "$imgfile" "$outfile"
+ 
+-echo "nativedisk; source '(ahci0)/$outfile';" |
++v=$(echo "nativedisk; source '(ahci0)/$outfile';" |
+     "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none
+ 				-device ahci,id=ahci
+-				-device ide-hd,drive=disk,bus=ahci.0" >$outfile
+-if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
++				-device ide-hd,drive=disk,bus=ahci.0")
++v=$(echo "$v" | tail -n 1)
++if [ "$v" != "Hello World" ]; then
+    rm "$imgfile"
+    rm "$outfile"
+    exit 1
+diff --git a/tests/ehci_test.in b/tests/ehci_test.in
+index bd80f93d4..df671b4b6 100644
+--- a/tests/ehci_test.in
++++ b/tests/ehci_test.in
+@@ -41,11 +41,12 @@ echo "hello" > "$outfile"
+ 
+ tar cf "$imgfile" "$outfile"
+ 
+-echo "nativedisk; source '(usb0)/$outfile';" |
++v=$(echo "nativedisk; source '(usb0)/$outfile';" |
+     "${grubshell}" --qemu-opts="-device ich9-usb-ehci1
+ 				-drive id=my_usb_disk,file=$imgfile,if=none
+-				-device usb-storage,drive=my_usb_disk" >$outfile
+-if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
++				-device usb-storage,drive=my_usb_disk")
++v=$(echo "$v" | tail -n 1)
++if [ "$v" != "Hello World" ]; then
+    rm "$imgfile"
+    rm "$outfile"
+    exit 1
+diff --git a/tests/grub_cmd_sleep.in b/tests/grub_cmd_sleep.in
+index 8797f6632..1a57fb388 100644
+--- a/tests/grub_cmd_sleep.in
++++ b/tests/grub_cmd_sleep.in
+@@ -5,7 +5,7 @@ set -e
+ 
+ # FIXME: OpenBIOS on sparc64 doesn't implement RTC
+ if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = sparc64-ieee1275 ]; then
+-    exit 0
++    exit 77
+ fi
+ 
+ # Compare RTC with interval timer.
+diff --git a/tests/grub_script_blockarg.in b/tests/grub_script_blockarg.in
+index 6d63a345a..a91c7ca82 100644
+--- a/tests/grub_script_blockarg.in
++++ b/tests/grub_script_blockarg.in
+@@ -1,4 +1,5 @@
+-#! @BUILD_SHEBANG@ -e
++#! @BUILD_SHEBANG@
++set -e
+ 
+ # Run GRUB script in a Qemu instance
+ # Copyright (C) 2010  Free Software Foundation, Inc.
+diff --git a/tests/ohci_test.in b/tests/ohci_test.in
+index 105220856..741ad881f 100644
+--- a/tests/ohci_test.in
++++ b/tests/ohci_test.in
+@@ -41,11 +41,12 @@ echo "hello" > "$outfile"
+ 
+ tar cf "$imgfile" "$outfile"
+ 
+-echo "nativedisk; source '(usb0)/$outfile';" |
++v=$(echo "nativedisk; source '(usb0)/$outfile';" |
+     "${grubshell}" --qemu-opts="-device pci-ohci
+ 				-drive id=my_usb_disk,file=$imgfile,if=none
+-				-device usb-storage,drive=my_usb_disk" >$outfile
+-if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
++				-device usb-storage,drive=my_usb_disk")
++v=$(echo "$v" | tail -n 1)
++if [ "$v" != "Hello World" ]; then
+    rm "$imgfile"
+    rm "$outfile"
+    exit 1
+diff --git a/tests/uhci_test.in b/tests/uhci_test.in
+index 2984283c0..5aa5eb726 100644
+--- a/tests/uhci_test.in
++++ b/tests/uhci_test.in
+@@ -41,11 +41,12 @@ echo "hello" > "$outfile"
+ 
+ tar cf "$imgfile" "$outfile"
+ 
+-echo "nativedisk; source '(usb0)/$outfile';" |
++v=$(echo "nativedisk; source '(usb0)/$outfile';" |
+     "${grubshell}" --qemu-opts="-device ich9-usb-uhci1
+ 				-drive id=my_usb_disk,file=$imgfile,if=none
+-				-device usb-storage,drive=my_usb_disk" >$outfile
+-if [ "$(cat "$outfile" | tail -n 1)" != "Hello World" ]; then
++				-device usb-storage,drive=my_usb_disk")
++v=$(echo "$v" | tail -n 1)
++if [ "$v" != "Hello World" ]; then
+    rm "$imgfile"
+    rm "$outfile"
+    exit 1
+-- 
+2.27.0
+
 
