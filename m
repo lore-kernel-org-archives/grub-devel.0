@@ -1,63 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mYa5i-0000kw-99
-	for mharc-grub-devel@gnu.org; Thu, 07 Oct 2021 16:34:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37656)
+	id 1mYa5l-0000sV-Fp
+	for mharc-grub-devel@gnu.org; Thu, 07 Oct 2021 16:34:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37670)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mYa5f-0000er-WD
- for grub-devel@gnu.org; Thu, 07 Oct 2021 16:34:08 -0400
-Received: from mail-qt1-x82b.google.com ([2607:f8b0:4864:20::82b]:43937)
+ id 1mYa5j-0000nF-P1
+ for grub-devel@gnu.org; Thu, 07 Oct 2021 16:34:11 -0400
+Received: from mail-qv1-xf35.google.com ([2607:f8b0:4864:20::f35]:36838)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mYa5e-0003UP-11
- for grub-devel@gnu.org; Thu, 07 Oct 2021 16:34:07 -0400
-Received: by mail-qt1-x82b.google.com with SMTP id r17so2219855qtx.10
- for <grub-devel@gnu.org>; Thu, 07 Oct 2021 13:34:05 -0700 (PDT)
+ id 1mYa5f-0003bO-S5
+ for grub-devel@gnu.org; Thu, 07 Oct 2021 16:34:11 -0400
+Received: by mail-qv1-xf35.google.com with SMTP id jo30so5039743qvb.3
+ for <grub-devel@gnu.org>; Thu, 07 Oct 2021 13:34:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=LX6LK9LJh900O2np1/fCIHz/oszyn00Bh9VAgtrrU4E=;
- b=YRZChyc8HHY/s1NkZcSUUPa5VUWq38r7vf39dLHSnPcA6B7DB46S5Op1iLts04d+az
- sODIn/IVMZvbUDfYMB93RbUyvRUBWvipHVW2rmib8t8MTEOs1vo41j2r81jlP+PHSM3E
- YaNXT0lQ+LqlPWnCiudXWkjpUW71ZXjfkb9oYLSAf/QaFTmWy1Vi2NrgyuSeayDNz8EE
- GqQdfFBmZh87IcPCmlmXamEoxvR+5Fu9jjybCwGVo7bnXF+L5lz2SuuKp2C658KFcxu8
- PVqUot3qk8qWea24H7zcA7q9d/80GlPZfVNUgQeeUmIwdZmb7kID+YTTiW3tpRsuCNtq
- qEjQ==
+ bh=ZxzKBDq/jbUmAv0abztNARQCSpCqLnDAacAg7nKeJio=;
+ b=K/GUmHSPVSyoXUS+x2ES6lD6sBf20EEfq9dxqS5wOQIhSIqOS4w0m3a2TBua+2SF/z
+ qEoNt/GbHGT+/yhEDgTLefSPVJoanU8Lt/t4Pk48CuYC4j2RXEGxoITJrjzzyLALpqKP
+ vJDIeLQf4thkR9YKaDKDsLEsLawIPm8Eb/CDJPmjofq3CjaAIIObobpnJQN/O3VLsDBc
+ KzmBzO+Gr1BQuApXuBt+Dl7ZG1bclNAVofGLYxymAC7bL4EBNkJ513xb92GQhSGD4uTc
+ 6DItD+6TG1U+O5y3jcOxfltvZ1wj/KnZsR5enZWw0YK621a9DqbPXQipOIOfFoUGEcxE
+ y8ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=LX6LK9LJh900O2np1/fCIHz/oszyn00Bh9VAgtrrU4E=;
- b=yKGI0dhto8UPN2oWwWZfNiFGbS2BJr7DD0r2m6A3eoaUt/s7FwxzSC475+WibyTwG/
- bmDEkafTQtaos72FDzhdVZan0YqzmPinkr9w59Pzv+wY+QcxRijeStsTkg3fh380A7IW
- UH/12xP7PCIoe9xZf68YnKVBBKhDJCLLicrb9pk41JHHi6VJ+VKFp7Lmcj0bYsjoCkkK
- +gQYk27wXNOsHcRagrKBKYD6Mk0Ds+PwBEvGnJ5XvqKrwmaAu3qEeXdRomNiO8ZPj0K9
- DUGAxIXerns38ElDjCbOd4JnL9s1r+KFlPcOdNrukuAuuIz3C6fW9c7utzw3//GIUhoD
- a6Qg==
-X-Gm-Message-State: AOAM533ffQPXDr0P5LBThup9E2fluDzxlmPE47IDkYLCcYbVRenS7iUw
- CQYf3sVNDlsS/ltNQl7ABeeKbweNMmoOxQ==
-X-Google-Smtp-Source: ABdhPJzleXypyPM6dMg+JuAf85s35wYwYU0YlCrf6Gt4PpBykw+LcM5n+d48Dz0LBt8yztffoo8/gQ==
-X-Received: by 2002:ac8:614b:: with SMTP id d11mr7403913qtm.396.1633638844906; 
- Thu, 07 Oct 2021 13:34:04 -0700 (PDT)
+ bh=ZxzKBDq/jbUmAv0abztNARQCSpCqLnDAacAg7nKeJio=;
+ b=tZejKYqJeG8a4aap9gQIxYZGtJPN9SjsBMO2HfBHuBQlzlAfZvFUJEg7cY0Z+NnMJN
+ STQ7FZsg7WRxQZsQc+uhLA0yiJU3extWQoHErBYoSHnfa3ckZp2n3ppUchmj7uNZArD3
+ toY85GetqRtmR0VOqRCAdcXTQMOK7kF0bZsMRQMQZX0e8UV0LuZ8ttPFR0iEuxOgg8dt
+ GmsY7o3hZ3bHmjzKbpt5swd6vpsL1w5s8DIkHMtwjwtFUI0h+rJJ1/1G2BwQhqz3XQEw
+ eJPU8FM7l/Z+dFAbpKeoF4a+zNv9+hfbkM8STYn86jOUJs9a5z7vklEGhP3vBHd5YRRH
+ +KOA==
+X-Gm-Message-State: AOAM533xwV9iLjA6lnHr0QDggRzj02h2R0TfE+SpiDr1mbhVHpFwe1yt
+ X/Prx5keyW7kwep9gD+EnGnER/scLOJv4g==
+X-Google-Smtp-Source: ABdhPJzmlWtM86d5vgzb4nFFjEsrPeVUZLJWjZn0keKI8owZNZzGqS80ns7OFaMQl1wj4jgpJAnY+g==
+X-Received: by 2002:a05:6214:2026:: with SMTP id
+ 6mr6129656qvf.61.1633638846689; 
+ Thu, 07 Oct 2021 13:34:06 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id p187sm374106qkd.101.2021.10.07.13.34.03
+ by smtp.gmail.com with ESMTPSA id p187sm374106qkd.101.2021.10.07.13.34.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 07 Oct 2021 13:34:04 -0700 (PDT)
+ Thu, 07 Oct 2021 13:34:06 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 3/4] tests: Do not occlude grub-shell return code
-Date: Thu,  7 Oct 2021 15:33:26 -0500
-Message-Id: <20211007203327.159098-4-development@efficientek.com>
+Subject: [PATCH v3 4/4] tests: Exit with skipped exit code when test not
+ performed
+Date: Thu,  7 Oct 2021 15:33:27 -0500
+Message-Id: <20211007203327.159098-5-development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20211007203327.159098-1-development@efficientek.com>
 References: <20211007203327.159098-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f35;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf35.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -76,131 +78,377 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Oct 2021 20:34:08 -0000
+X-List-Received-Date: Thu, 07 Oct 2021 20:34:12 -0000
 
-The script grub-shell does the bulk of the testing. If it returns an error
-code, that means that the test failed and the test should immediately exit
-with that error code. When grub-shell is used as a non-terminating command
-in a pipeline, eg. when data needs to be extracted from its output, its
-error code will be occluded by the last command in the pipeline. Refactor
-tests so that the shell will error with the exit code of grub-shell by
-breaking up pipelines such that grub-shell is always the last command in the
-pipeline that it is used in.
+These tests were not performed and therefore did not pass, nor fail. This
+fixes misleading test exit code where, for instance, the pseries_test will
+pass on i386-pc, which is not a pseries architecture.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/ahci_test.in             | 4 ++--
- tests/ehci_test.in             | 4 ++--
- tests/grub_cmd_date.in         | 3 ++-
- tests/grub_script_expansion.in | 3 ++-
- tests/ohci_test.in             | 4 ++--
- tests/partmap_test.in          | 4 ++--
- tests/uhci_test.in             | 4 ++--
- 7 files changed, 14 insertions(+), 12 deletions(-)
+ tests/ahci_test.in          |  8 ++++----
+ tests/cdboot_test.in        |  8 ++++----
+ tests/core_compress_test.in |  2 +-
+ tests/ehci_test.in          |  8 ++++----
+ tests/fddboot_test.in       | 16 ++++++++--------
+ tests/grub_cmd_date.in      |  2 +-
+ tests/grub_cmd_set_date.in  |  6 +++---
+ tests/grub_cmd_sleep.in     |  2 +-
+ tests/hddboot_test.in       |  6 +++---
+ tests/netboot_test.in       | 12 ++++++------
+ tests/ohci_test.in          |  8 ++++----
+ tests/partmap_test.in       |  8 ++++----
+ tests/pata_test.in          |  6 +++---
+ tests/pseries_test.in       |  2 +-
+ tests/uhci_test.in          |  8 ++++----
+ 15 files changed, 51 insertions(+), 51 deletions(-)
 
 diff --git a/tests/ahci_test.in b/tests/ahci_test.in
-index 1e4e3e443..3f7645ad8 100644
+index 3f7645ad8..6d2e61d4e 100644
 --- a/tests/ahci_test.in
 +++ b/tests/ahci_test.in
-@@ -44,8 +44,8 @@ tar cf "$imgfile" "$outfile"
- v=$(echo "nativedisk; source '(ahci0)/$outfile';" |
-     "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none
- 				-device ahci,id=ahci
--				-device ide-hd,drive=disk,bus=ahci.0" |
--    tail -n 1)
-+				-device ide-hd,drive=disk,bus=ahci.0")
-+v=$(echo "$v" | tail -n 1)
- if [ "$v" != "Hello World" ]; then
-    rm "$imgfile"
-    rm "$outfile"
+@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # PLATFORM: Don't mess with real devices when OS is active
+     *-emu)
+-	exit 0;;
++	exit 77;;
+     # FIXME: qemu gets bonito DMA wrong
+     mipsel-loongson)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: no AHCI on ARC and qemu-mips platforms
+     mips*-arc | mips*-qemu_mips)
+-	exit 0;;
++	exit 77;;
+     # FIXME: No native drivers are available for those
+     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+-	exit 0;;
++	exit 77;;
+ esac
+ 
+ imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+diff --git a/tests/cdboot_test.in b/tests/cdboot_test.in
+index 7229f79fb..c0a5212ff 100644
+--- a/tests/cdboot_test.in
++++ b/tests/cdboot_test.in
+@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # PLATFORM: emu is different
+     *-emu)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: Flash targets
+     i386-qemu | i386-coreboot | mips-qemu_mips | mipsel-qemu_mips)
+-	exit 0;;
++	exit 77;;
+     # FIXME: currently grub-shell uses only -kernel for loongson
+     mipsel-loongson)
+-	exit 0;;
++	exit 77;;
+     # FIXME: OFW fails to open CD-ROM
+     i386-ieee1275)
+-	exit 0;;
++	exit 77;;
+ esac
+ 
+ v=`echo hello | "${grubshell}" --boot=cd`
+diff --git a/tests/core_compress_test.in b/tests/core_compress_test.in
+index 90dd00607..72d2eca7d 100644
+--- a/tests/core_compress_test.in
++++ b/tests/core_compress_test.in
+@@ -22,7 +22,7 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # FIXME: Only mips currently supports configurable core compression
+     *-emu | i386-* | x86_64-* | sparc64-* | ia64-*)
+-	exit 0
++	exit 77
+ 	;;
+ esac
+ 
 diff --git a/tests/ehci_test.in b/tests/ehci_test.in
-index 115e64e29..df408d77a 100644
+index df408d77a..df671b4b6 100644
 --- a/tests/ehci_test.in
 +++ b/tests/ehci_test.in
-@@ -44,8 +44,8 @@ tar cf "$imgfile" "$outfile"
- v=$(echo "nativedisk; source '(usb0)/$outfile';" |
-     "${grubshell}" --qemu-opts="-device ich9-usb-ehci1
- 				-drive id=my_usb_disk,file=$imgfile,if=none
--				-device usb-storage,drive=my_usb_disk" |
--    tail -n 1)
-+				-device usb-storage,drive=my_usb_disk")
-+v=$(echo "$v" | tail -n 1)
- if [ "$v" != "Hello World" ]; then
-    rm "$imgfile"
-    rm "$outfile"
+@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # PLATFORM: Don't mess with real devices when OS is active
+     *-emu)
+-	exit 0;;
++	exit 77;;
+     # FIXME: qemu gets bonito DMA wrong
+     mipsel-loongson)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: no USB on ARC and qemu-mips platforms
+     mips*-arc | mips*-qemu_mips)
+-	exit 0;;
++	exit 77;;
+     # FIXME: No native drivers are available for those
+     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+-	exit 0;;
++	exit 77;;
+ esac
+ 
+ imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
+diff --git a/tests/fddboot_test.in b/tests/fddboot_test.in
+index 1bbe60ee5..5348ac56b 100644
+--- a/tests/fddboot_test.in
++++ b/tests/fddboot_test.in
+@@ -22,28 +22,28 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # PLATFORM: emu is different
+     *-emu)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: Flash targets
+     i386-qemu | i386-coreboot | mips-qemu_mips | mipsel-qemu_mips)
+-	exit 0;;
++	exit 77;;
+     # FIXME: currently grub-shell uses only -kernel for loongson
+     mipsel-loongson)
+-	exit 0;;
++	exit 77;;
+     # FIXME: We don't support EFI floppy boot in grub-mkrescue
+     *-efi)
+-	exit 0;;
++	exit 77;;
+     # FIXME: no floppy support
+     i386-multiboot)
+-	exit 0;;
++	exit 77;;
+     # FIXME: QEMU firmware crashes when trying to boot from floppy
+     sparc64-ieee1275)
+-	exit 0;;
++	exit 77;;
+     # FIXME: QEMU doesn't emulate SCSI floppies
+     mipsel-arc | mips-arc)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: powerpc doesn't boot from floppy except OldWorld Macs which we don't support anyway
+     powerpc-ieee1275)
+-	exit 0;;
++	exit 77;;
+ esac
+ 
+ v=`echo hello | "${grubshell}" --boot=fd --mkrescue-arg="--compress=xz --fonts= --locales= --themes= -no-pad"`
 diff --git a/tests/grub_cmd_date.in b/tests/grub_cmd_date.in
-index f7c9ca004..f9156691e 100644
+index f9156691e..409cb684a 100644
 --- a/tests/grub_cmd_date.in
 +++ b/tests/grub_cmd_date.in
-@@ -9,7 +9,8 @@ if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = sparc64-ieee1275 ];
+@@ -5,7 +5,7 @@ set -e
+ 
+ # FIXME: OpenBIOS on sparc64 doesn't implement RTC
+ if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = sparc64-ieee1275 ]; then
+-    exit 0
++    exit 77
  fi
  
  pdt="$(date -u +%s)"
--dt=`echo date | @builddir@/grub-shell | sed 's, [A-Z][a-z]*$,,'`
-+dt=`echo date | @builddir@/grub-shell`
-+dt=`echo "$dt" | sed 's, [A-Z][a-z]*$,,'`
- dtg="$(date -u -d "$dt" +%s)"
- ndt="$(date -u +%s)"
+diff --git a/tests/grub_cmd_set_date.in b/tests/grub_cmd_set_date.in
+index aac120a6c..17673cd8a 100644
+--- a/tests/grub_cmd_set_date.in
++++ b/tests/grub_cmd_set_date.in
+@@ -6,15 +6,15 @@ set -e
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # FIXME: OpenBIOS on sparc64 doesn't implement RTC
+     sparc64-ieee1275)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: ARC doesn't provide any way to set time
+     *-arc)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: EMU doesn't provide any way to set time
+     # Even if it did we'd need some kind of sandbox to avoid
+     # modifying real system time.
+     *-emu)
+-	exit 0;;
++	exit 77;;
+ esac
  
-diff --git a/tests/grub_script_expansion.in b/tests/grub_script_expansion.in
-index 9d0dcdd29..98d5a9068 100644
---- a/tests/grub_script_expansion.in
-+++ b/tests/grub_script_expansion.in
-@@ -17,7 +17,8 @@ set -e
- # You should have received a copy of the GNU General Public License
- # along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+ out=$(cat <<EOF | @builddir@/grub-shell
+diff --git a/tests/grub_cmd_sleep.in b/tests/grub_cmd_sleep.in
+index 8797f6632..1a57fb388 100644
+--- a/tests/grub_cmd_sleep.in
++++ b/tests/grub_cmd_sleep.in
+@@ -5,7 +5,7 @@ set -e
  
--disks=`echo ls | @builddir@/grub-shell| grep -av '^Network protocols:$'| grep -av '^tftp http $'`
-+disks=`echo ls | @builddir@/grub-shell`
-+disks=`echo "$disks"| grep -av '^Network protocols:$'| grep -av '^tftp http $'`
- other=`echo insmod regexp\; echo \* | @builddir@/grub-shell`
- for d in $disks; do
-     if echo "$d" |grep ',' >/dev/null; then
+ # FIXME: OpenBIOS on sparc64 doesn't implement RTC
+ if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = sparc64-ieee1275 ]; then
+-    exit 0
++    exit 77
+ fi
+ 
+ # Compare RTC with interval timer.
+diff --git a/tests/hddboot_test.in b/tests/hddboot_test.in
+index abe3e0ae1..110c70950 100644
+--- a/tests/hddboot_test.in
++++ b/tests/hddboot_test.in
+@@ -22,13 +22,13 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # PLATFORM: emu is different
+     *-emu)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: Flash targets
+     i386-qemu | i386-coreboot | mips-qemu_mips | mipsel-qemu_mips)
+-	exit 0;;
++	exit 77;;
+     # FIXME: currently grub-shell uses only -kernel for loongson
+     mipsel-loongson)
+-	exit 0;;
++	exit 77;;
+ esac
+ 
+ v=`echo hello | "${grubshell}" --boot=hd`
+diff --git a/tests/netboot_test.in b/tests/netboot_test.in
+index 6a1d95a22..e0b2c9d25 100644
+--- a/tests/netboot_test.in
++++ b/tests/netboot_test.in
+@@ -22,22 +22,22 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # PLATFORM: emu is different
+     *-emu)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: Flash targets
+     i386-qemu | i386-coreboot | mips-qemu_mips | mipsel-qemu_mips)
+-	exit 0;;
++	exit 77;;
+     # FIXME: currently grub-shell uses only -kernel for loongson
+     mipsel-loongson)
+-	exit 0;;
++	exit 77;;
+     # FIXME: no rtl8139 support
+     i386-multiboot)
+-	exit 0;;
++	exit 77;;
+     # FIXME: We don't fully support netboot on ARC
+     *-arc)
+-	exit 0;;
++	exit 77;;
+     # FIXME: Many QEMU firmware have no netboot capability
+     *-efi | i386-ieee1275 | powerpc-ieee1275 | sparc64-ieee1275)
+-	exit 0;;
++	exit 77;;
+ esac
+ 
+ v=`echo hello | "${grubshell}" --boot=net`
 diff --git a/tests/ohci_test.in b/tests/ohci_test.in
-index 9b9a853d6..c72618656 100644
+index c72618656..741ad881f 100644
 --- a/tests/ohci_test.in
 +++ b/tests/ohci_test.in
-@@ -44,8 +44,8 @@ tar cf "$imgfile" "$outfile"
- v=$(echo "nativedisk; source '(usb0)/$outfile';" |
-     "${grubshell}" --qemu-opts="-device pci-ohci
- 				-drive id=my_usb_disk,file=$imgfile,if=none
--				-device usb-storage,drive=my_usb_disk" |
--    tail -n 1)
-+				-device usb-storage,drive=my_usb_disk")
-+v=$(echo "$v" | tail -n 1)
- if [ "$v" != "Hello World" ]; then
-    rm "$imgfile"
-    rm "$outfile"
+@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # PLATFORM: Don't mess with real devices when OS is active
+     *-emu)
+-	exit 0;;
++	exit 77;;
+     # FIXME: qemu gets bonito DMA wrong
+     mipsel-loongson)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: no USB on ARC and qemu-mips platforms
+     mips*-arc | mips*-qemu_mips)
+-	exit 0;;
++	exit 77;;
+     # FIXME: No native drivers are available for those
+     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+-	exit 0;;
++	exit 77;;
+ esac
+ 
+ imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
 diff --git a/tests/partmap_test.in b/tests/partmap_test.in
-index cf82b4f98..7906db43d 100644
+index 7906db43d..e72af9ce4 100644
 --- a/tests/partmap_test.in
 +++ b/tests/partmap_test.in
-@@ -58,8 +58,8 @@ list_parts () {
-     shift
+@@ -70,21 +70,21 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     powerpc-ieee1275)
+ 	disk=ieee1275//pci@80000000/mac-io@4/ata-3@20000/disk@0
+ 	# FIXME: QEMU firmware has bugs which prevent it from accessing hard disk w/o recognised label.
+-	exit 0
++	exit 77
+ 	;;
+     sparc64-ieee1275)
+ 	disk=ieee1275//pci@1fe\,0/pci-ata@5/ide0@500/disk@0
+ 	# FIXME: QEMU firmware has bugs which prevent it from accessing hard disk w/o recognised label.
+-	exit 0
++	exit 77
+ 	;;
+     i386-ieee1275)
+ 	disk=ieee1275/d
+ 	# FIXME: QEMU firmware has bugs which prevent it from accessing hard disk w/o recognised label.
+-	exit 0
++	exit 77
+ 	;;
+     mips-arc)
+ 	# FIXME: ARC firmware has bugs which prevent it from accessing hard disk w/o dvh disklabel.
+-	exit 0 ;;
++	exit 77 ;;
+     mipsel-arc)
+ 	disk=arc/scsi0/disk0/rdisk0
+ 	;;
+diff --git a/tests/pata_test.in b/tests/pata_test.in
+index 0db4778d7..4a9c68ae4 100644
+--- a/tests/pata_test.in
++++ b/tests/pata_test.in
+@@ -25,13 +25,13 @@ indisk=ata0
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # PLATFORM: Don't mess with real devices when OS is active
+     *-emu)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: no ATA on ARC platforms (they use SCSI)
+     *-arc)
+-	exit 0;;
++	exit 77;;
+     # FIXME: No native drivers are available for those
+     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+-	exit 0;;
++	exit 77;;
+     i386-ieee1275)
+ 	disk=hdb
+ 	indisk=ata1
+diff --git a/tests/pseries_test.in b/tests/pseries_test.in
+index 655eb4f3a..9b4090cf5 100644
+--- a/tests/pseries_test.in
++++ b/tests/pseries_test.in
+@@ -20,7 +20,7 @@ grubshell=@builddir@/grub-shell
+ . "@builddir@/grub-core/modinfo.sh"
  
-     echo ls | "${grubshell}" --disk="${imgfile}" \
--	--modules=$mod | tr -d "\n\r" > "${outfile}"
--    cat "${outfile}"
-+	--modules=$mod > "${outfile}"
-+    cat "${outfile}" | tr -d "\n\r"
-     echo
- }
+ if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" != powerpc-ieee1275 ]; then
+-   exit 0
++   exit 77
+ fi
  
+ if [ "$(echo hello | "${grubshell}" --pseries --timeout=180 --boot=cd)" != "Hello World" ]; then
 diff --git a/tests/uhci_test.in b/tests/uhci_test.in
-index 11689d23c..7b8892c63 100644
+index 7b8892c63..5aa5eb726 100644
 --- a/tests/uhci_test.in
 +++ b/tests/uhci_test.in
-@@ -44,8 +44,8 @@ tar cf "$imgfile" "$outfile"
- v=$(echo "nativedisk; source '(usb0)/$outfile';" |
-     "${grubshell}" --qemu-opts="-device ich9-usb-uhci1
- 				-drive id=my_usb_disk,file=$imgfile,if=none
--				-device usb-storage,drive=my_usb_disk" |
--    tail -n 1)
-+				-device usb-storage,drive=my_usb_disk")
-+v=$(echo "$v" | tail -n 1)
- if [ "$v" != "Hello World" ]; then
-    rm "$imgfile"
-    rm "$outfile"
+@@ -22,16 +22,16 @@ grubshell=@builddir@/grub-shell
+ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     # PLATFORM: Don't mess with real devices when OS is active
+     *-emu)
+-	exit 0;;
++	exit 77;;
+     # FIXME: qemu gets bonito DMA wrong
+     mipsel-loongson)
+-	exit 0;;
++	exit 77;;
+     # PLATFORM: no USB on ARC and qemu-mips platforms
+     mips*-arc | mips*-qemu_mips)
+-	exit 0;;
++	exit 77;;
+     # FIXME: No native drivers are available for those
+     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+-	exit 0;;
++	exit 77;;
+ esac
+ 
+ imgfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 99
 -- 
 2.27.0
 
