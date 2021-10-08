@@ -1,76 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mYtm7-0006Wz-1K
-	for mharc-grub-devel@gnu.org; Fri, 08 Oct 2021 13:35:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34696)
+	id 1mYtq0-0000WW-8X
+	for mharc-grub-devel@gnu.org; Fri, 08 Oct 2021 13:39:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35494)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1mYtm4-0006V3-OA
- for grub-devel@gnu.org; Fri, 08 Oct 2021 13:35:13 -0400
-Received: from mout.gmx.net ([212.227.17.21]:48081)
+ id 1mYtpz-0000W7-CO
+ for grub-devel@gnu.org; Fri, 08 Oct 2021 13:39:15 -0400
+Received: from mout.gmx.net ([212.227.17.20]:46949)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1mYtlv-00080w-Qe
- for grub-devel@gnu.org; Fri, 08 Oct 2021 13:35:12 -0400
+ id 1mYtpx-0006wm-JH
+ for grub-devel@gnu.org; Fri, 08 Oct 2021 13:39:15 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1633714494;
- bh=4/MZhIe4QIJWVbwFRT+LHT4LRjZmIJhb3kjPV/uqAyw=;
+ s=badeba3b8450; t=1633714746;
+ bh=YIhqbwR+pKaU5OrdXfxd7RhEQ4FSR8CgHML9DW0Kna0=;
  h=X-UI-Sender-Class:Date:Subject:From:To:Cc:References:In-Reply-To;
- b=BgvDrhc2QADvkP4PL1HEY+wK2sPBAqK+CcidXmMuta5OssKAVWpSE9arc9mDIgAEU
- NNkC6G15rBIMI4/u+aAqZTnOafrGtzPG/WDwi+USedlxl6RUT2gTeGEhmGPzH9LaOt
- WbfHQPhPOCYp4TO8VtqP3IiNqUmcHBfTKAlSMpvE=
+ b=JgppU+FJwOolwY81RnW1CU7QuE3jw8BpZprdpj6bRTcGbogdzSXeUoS7w3eaIFZn/
+ pEPRt1D24SF/BcbPvQ+YFU+crkWBd+9yOhwxazZ05yyXAMm4TGCwVYr5mz4ER8+1du
+ 1DUlKW5VsbLHf3/13sDNjBgSEauFica2dmuSsYAI=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.123.35] ([88.152.144.157]) by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MtfJX-1muZHe48eV-00v7GK; Fri, 08
- Oct 2021 19:34:54 +0200
-Message-ID: <fec0cb7f-17f0-6c4e-4be9-2efbc8a01f2d@gmx.de>
-Date: Fri, 8 Oct 2021 19:34:48 +0200
+Received: from [192.168.123.35] ([88.152.144.157]) by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MkHQX-1n1gCO3Qgj-00kiHK; Fri, 08
+ Oct 2021 19:39:05 +0200
+Message-ID: <17084893-fe07-b809-d574-8bb3dbc312fd@gmx.de>
+Date: Fri, 8 Oct 2021 19:39:04 +0200
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
  Thunderbird/91.1.2
-Subject: Re: [PATCH v2 0/7] Add LoadFile2 and riscv Linux loader
+Subject: Re: [PATCH v2 3/7] efi: implemented LoadFile2 initrd loading protocol
+ for Linux
 Content-Language: en-US
 From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-To: Andreas Schwab <schwab@linux-m68k.org>
-Cc: GRUB development mailing list <grub-devel@gnu.org>,
- Atish Patra <Atish.Patra@wdc.com>, Daniel Kiper <dkiper@net-space.pl>,
- Leif Lindholm <leif.lindholm@linaro.org>, Nikita Ermakov
- <arei@altlinux.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Ard Biesheuvel <ardb@kernel.org>
+To: GRUB development mailing list <grub-devel@gnu.org>
+Cc: Nikita Ermakov <arei@altlinux.org>,
+ Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
+ Daniel Kiper <dkiper@net-space.pl>, Leif Lindholm
+ <leif.lindholm@linaro.org>, Andreas Schwab <schwab@linux-m68k.org>
 References: <20210602211235.377366-1-arei@altlinux.org>
- <8735t4lct1.fsf@igel.home> <cddb3cba-1e6e-1002-5b21-7489c34ed2e9@gmx.de>
- <87sg13c67o.fsf@igel.home> <203dba3a-97bd-a9ad-ffa4-f4fdbe392dbe@gmx.de>
-In-Reply-To: <203dba3a-97bd-a9ad-ffa4-f4fdbe392dbe@gmx.de>
+ <20210602211235.377366-4-arei@altlinux.org> <87zgs3h4de.fsf@igel.home>
+ <2cd1f905-8b96-131d-ccbb-34e535a030c5@gmx.de> <87ee8zkcry.fsf@igel.home>
+ <e4ee1eca-46ff-6b95-a9b9-7190369c9f60@gmx.de> <871r4zjxqb.fsf@igel.home>
+ <94bf1f95-c9a8-fd91-2473-dcbb452db835@gmx.de>
+In-Reply-To: <94bf1f95-c9a8-fd91-2473-dcbb452db835@gmx.de>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:CQOKljXFW6wMQjm5dbtTow8a42OoocxjxAj+vB8C4aWREt4iz/G
- slyw9+qgmp5qP7DGvqAfEfPykWPo1ZOc3hYBUePn5qBXLDHohSwMDsSKz4uqL0AMcojhYXU
- HFJ1rQZ4lyy0YmvGC0eIW6sfLcF0tq0KNwE/k0LQN0tzi/OE5a8wDljCRWWbDBsnA4yH7TN
- cbWRJbXus/yHrZuHUYByA==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:Sw+YUBiRlFc=:mz8EJdSXxzBpUanI3oowf+
- pZOt54nlT1hEuqmkpQW7zpJZXImvaBIbkfjT0x4xAZnaJ0xJmMDDK8lRx8WUh0jIjnheQTRzs
- nvxa/046zt2i92J643dMHS22U5YRi02zDkihERNYiu5lsHo7NWFA5oN0CvtqiV89Tu9QK2gIK
- wcxt3KenKrJK2VG9Kns7NPfTLg87heuvTaUt6IoOuhNGeyWAUq2yK34tv8Gy6qiDKYfsJZZPQ
- 2euGeZYe5Y8Rdd2D5/GR+tnCj5jkKJWe2GEFIMM3s6PAvy5m+7kPd4pe9PLW1dgEg/3aepvxD
- wOnzil7/lR2/ULXVNzsxS1dlAxsht9T7WujEE33qeUS4Zu4uJHkB0F5wMVK7KjlHcgBCXwRjd
- rh75gAYkDW1mZqa+tm3NUOt7TZ/7od+O4Vaep6VvQNleCe33Kyjkv4G1rUYbVuqsWI1QDvgRx
- TKjoIRh7xL0IMD47bAcOuACVjrkjNjtG5N+U72lSllyxsY32P2My6YOIetS0nlAEIRy7wOtg5
- bSyyhDS41SPCWrCcYGRx5sFGaQxd8ObPF7AIUvtfDTU6+3Nfdlq0rLPByXzyXi7oqY8nsElh+
- NRwPct1xw72XY85tTnt5rhU8ulOkmaSWAh7mCg0lHGTlV6TKjLLX3P7gl7rl/NUTeFYMcJJtA
- HlotOrkaBO6aeaexvIrJ4kTjQWk+EgeCoEhv+NZv4X9kYcPqH0YgqqpZ6BBZKB+P9rHrHeb5D
- hsWKXJiBNlZakNCOjT1/n5lSHvppQ9phA3jNk7OMbx3v217kef3pLAvBABJ39mU6Q+o4X32L6
- VEw6qLAqXZKvjyCftgvd4Iwq58Du/6mxPnmHrFmN43j1/chZH/gEIvZY+TQrSn2dXEnkCXSh9
- +0f7xCmekDdMdd+Yb8lKeP59EORcxbGSdfx4facUyHMJeLZHQ899Ytjtzb98dezJQjyULeKoy
- pQJEOjSSZn6ut21OCmgJOjcYWEIKAgma0H+i0yWUtt8K+f8S/2eerPOOE0K2LlSuR/tf3d7xc
- pw35aSWDZi1/wTuUuZZDznO/1P9N2N/GHz+v9tYv9vSmu6JlZLH7wG/ktlP7h6K3hjYtUv6E+
- 5ormqhTNMdPYec=
-Received-SPF: pass client-ip=212.227.17.21; envelope-from=xypron.glpk@gmx.de;
+X-Provags-ID: V03:K1:Y8B/879OMorWCslYn5MsOpGTtzeMZzNSWOqymp2MEMg5tYSdsCG
+ OMgZe66JIA/wAatKPsEv1Cr4FAVV6cX12y9mCuca6AmQoOzP7x7Yc1VYVY+YTMps31sFgr3
+ K8y7yoe3qKFctEE6b+RJQRsIcKqkXeEO+T6XAzxyLV9C9f9bs6iE05eS588ppVX2hCvTkNH
+ tCXDst/IipgOjrvyZH4xA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:AxsWV9zuBb8=:vewmH7dr5MZHP0HaRu2euu
+ RL40hBWSnp9vyzbtQNFzZnbYEvUpTgQy0LG7JuTLr7T77yAEhO/CR21xci8P9a+OsVU7d9M+m
+ eko5Hog9/AWFngepqouI/e0wa8+ZF7LjGxDnF/eNevpyT35o4dN9zdgel3sQoCmoWyZb0Zwl/
+ nmLCaOokgFwZvOw2hwumpEfdDZNCWeLf3yCJQu0X7mGaJvmF7IMVPcROJZ5uboOPOHX6qUMFy
+ yqirMCQgiLsNy6SD89F0wFZTiQ1kyY7q4wd75M+0ML/4jqya4gq51chlHx2H2BHi6fmM3SkYK
+ saOk1yoK1r726B/mmxH92bGAfI2oejoxlPmhrWu5GJwmzTIlfUqAUmZ033x0+MOCkreEMe7xx
+ RfSY2k9U2bzH6512PZ7E1HPuT9Y5loO0RXl+SUy/byPbXUnfuoOudqPzpBuLDOb3xVdb8WwLS
+ FuB6sssiok+SuyuGmXFEqOtd1HcN2/YwI/CUMktxMGPwGzHSQ8Nj3UMVcKCci0f3t9WSC01ll
+ Nmvq71+nlA16b49nsCAAA468f6iC4Yuk56pheiQzESCw4+J1PIGAbbQQD9VCKSClfbdzKyVle
+ yy23Waz6gQeYiG17dWKBbm+cpMcfbrtWTbDhL7lqJJajJQxQzrg5wcoDi/VlUI5pmt1P8XW4N
+ wtLf+1WqOHWwQMiW5edr5r/gaIA4pff98Dzwf3RLTeaJVtem0hFvBezEQvA3kXb1mIny60ZbF
+ X/yPgIVeA/1toTy5UFPb+eGm7W9eO7hQ30m3Ouhvb1ip+Af3TZvvbsD2y0tZnWMZ4boMgpE3K
+ hevA0tRpzN6K+KQYxEBa9a6SCsirGunW7VA38T4l5bkR9JRWabIr3eS0dCvgkbFEmcG6n8JEJ
+ sKTh91s3fJFiUTkdieLhzwB5q8Qg1LZGQrzQ5Qr0r5BHJ6nZyT+Sk2VmH355sPfSzq/gd8i+4
+ r6lkQEIL1jHp4w50l4EmNgNgKBwlyNJ1oSk9HQDbGntgvJy8br2LjlVU4vDgYZJyBt2aTGfyG
+ wMBUfIAMV2Rka0Dn5jQq+7R0piAarafyZ/IRU4igtdCpoClXQaROgsWcxvbRySM5pbFYRUSCq
+ 5ewsWKbd/jdmB0=
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=xypron.glpk@gmx.de;
  helo=mout.gmx.net
-X-Spam_score_int: 0
-X-Spam_score: -0.0
-X-Spam_bar: /
-X-Spam_report: (-0.0 / 5.0 requ) DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -83,68 +86,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Oct 2021 17:35:14 -0000
+X-List-Received-Date: Fri, 08 Oct 2021 17:39:15 -0000
 
 
 
-On 6/29/21 15:44, Heinrich Schuchardt wrote:
-> On 6/28/21 12:07 AM, Andreas Schwab wrote:
->> On Jun 27 2021, Heinrich Schuchardt wrote:
->>
->>> On 6/26/21 8:07 PM, Andreas Schwab wrote:
->>>> On Jun 03 2021, Nikita Ermakov wrote:
->>>>
->>>>> This series contains patches to add support for LoadFile2 protocol
->>>>> to load
->>>>> initrd on EFI systems. Also it contains patches to load Linux
->>>>> kernel with EFI
->>>>> stub on riscv platforms and unites arm and riscv codes together
->>>>> into common
->>>>> loader code for EFI systems.
->>>>
->>>> That doesn't work with a CD image.=C2=A0 When I try to run
->>>> http://download.opensuse.org/ports/riscv/tumbleweed/iso/openSUSE-Tumb=
-leweed-NET-riscv64-Media.iso
->>>>
->>>> with qemu, the initrd fails to load.
->>>
->>> Please, indicate how you built u-boot.bin.
->>
->> With qemu-riscv64_smode_defconfig.
->>
->>>> $ qemu-system-riscv64 -M virt -nographic -serial mon:stdio -smp 4 -m
->>>> 8g -kernel u-boot.bin -drive
->>>> format=3Draw,if=3Dvirtio,media=3Dcdrom,file=3DopenSUSE-Tumbleweed-NET=
--riscv64-Media.iso
->>>>
->>>
->>> This command results in an error
->>>
->>> qemu-system-riscv64: warning:
->>> No -bios option specified. Not loading a firmware.
->>
->> Looks like you use an old qemu.=C2=A0 Nowadays it automatically loads o=
-pensbi
->> as firmware.
->>
->>> Please, provide a repo with the GRUB code you have been compiling.
->>
->> https://build.opensuse.org/package/show/openSUSE:Factory:RISCV/grub2
->>
->> Andreas.
->>
+On 10/6/21 09:58, Heinrich Schuchardt wrote:
 >
-> See
-> [PATCH 1/1] RISC-V: load initrd wherever it fits into memory
-> https://lore.kernel.org/linux-riscv/20210629134018.62859-1-xypron.glpk@g=
-mx.de/
 >
+> On 10/5/21 17:30, Andreas Schwab wrote:
+>> On Okt 05 2021, Heinrich Schuchardt wrote:
+>>
+>>> Before the 'boot' command the communication via TFTP seems to work fin=
+e.
+>>> The init command can identify which file exists on the TFTP server.
+>>>
+>>> The boot command calls ShutDown() and Stop() on the SNP protocol and
+>>> closes it. And then tries to open it again for the LOAD_FILE2 protocol=
+.
+>>>
+>>> The question remains why the protocol cannot be reopened. It is unclea=
+r
+>>> if this is a GRUB or a U-Boot issue.
+>>
+>> The strange thing is that the first two packets+ACK still get through.
+>> Maybe related to the size of the following DATA packet?
+>
+> When the initrd command is issued it checks that the file exists. It is
+> after the boot command that things run awry.
+>
+> There are multiple bugs in efinet.c. I am working on a patch.
 
-With
-http://download.opensuse.org/ports/riscv/tumbleweed/iso/openSUSE-Tumblewee=
-d-DVD-riscv64-Build809.3-Media.iso
-the error does not occur anymore. It uses Linux version 5.14.6 which
-contains the aforementioned patch. So we can mark this issue as closed.
+Andreas has confirmed in
+https://lists.gnu.org/archive/html/grub-devel/2021-10/msg00035.html
+that [PATCH 0/2] efinet: correct closing of SNP protocol
+https://lists.gnu.org/archive/html/grub-devel/2021-10/msg00028.html
+solves the issued.
 
 Best regards
 
