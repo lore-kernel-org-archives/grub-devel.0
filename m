@@ -1,71 +1,87 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mYuK4-0000N2-KS
-	for mharc-grub-devel@gnu.org; Fri, 08 Oct 2021 14:10:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40774)
+	id 1mZTta-0002w6-4u
+	for mharc-grub-devel@gnu.org; Sun, 10 Oct 2021 04:09:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41804)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mYuK2-0000Mt-WA
- for grub-devel@gnu.org; Fri, 08 Oct 2021 14:10:19 -0400
-Received: from mail-qv1-xf2c.google.com ([2607:f8b0:4864:20::f2c]:42706)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mYuK0-0008Rp-Ci
- for grub-devel@gnu.org; Fri, 08 Oct 2021 14:10:18 -0400
-Received: by mail-qv1-xf2c.google.com with SMTP id z3so6907676qvl.9
- for <grub-devel@gnu.org>; Fri, 08 Oct 2021 11:10:15 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=bpfgfCExVGOBqCwwR2U6jo/9cpkFR9KpXVF7KNWqLP8=;
- b=C7SLRrTkOP/2ilDNBHqOzT2kjEipfA8VgX+TiX5TvDlsViQpt2GhCqSrKBmwYxaw4W
- q+f9/LCs2XMATfxX/cDQW21dvFgKkhUhFk5EZrR7OoXd5CYpWuMgUXNn8xgEYvN7r1oO
- jSs8vWwH1wXh1w6m/ZnymkP3V+EXmubx4hbiG6m4okiQWqVUkngzpvNysBMH+smLSvTQ
- 1yznqXlIKQbnON1CJDdigbe/abw10tDw/KRxM6goF/HvxLIPgiciOWe4yALMm6CwD0iW
- ARQnP6aADRsIjDnLXyUVH3A0ggTM4ZBnRvbux1ypeubBJziG9G5Twi3k5Phjwwq7SKWb
- Eaaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=bpfgfCExVGOBqCwwR2U6jo/9cpkFR9KpXVF7KNWqLP8=;
- b=NQt3mbFdniqKIn8mzLGRxY6IhGXb2TmZyl/PgFPkl/5GdZ/xDSCHiZ4YuZmVX2erhC
- PRQt0AxFLVhAAJGkWr/Wq+yeas769HBvP2cpQIy6bnMSFMGxpgidZCjM8H9wRlpQcE4y
- CbZ/q0YOkuo7KlXI1IqeFLV7XRoAYNRW0zDRPTm2pukErqj0tc97T2rFgcWilNImUQnk
- z4/eEcb4WR/DIje1jwXyX+jUu72pcFFTLo0equpfDUuAXzPXQ4eRwXHHVxJOEeE9Xfo7
- Sjtf727BlF4TNTPcE6mrCh0fpEx6V1DohMv+xFXBN13nQTk9ZWTiJD9e5yc7RH5KcjPS
- WAew==
-X-Gm-Message-State: AOAM530cd+ZOPZKUFQZLJg6ueoIGt1Aobp9TZ+6J0qRC7qcVvtjpaufG
- SvJGfaGO2y0YqE8W3BpWsKAOoBqoyjkXnw==
-X-Google-Smtp-Source: ABdhPJwGB/etiIm4XpUEwR9FGDN04XFkm2tuAPRKIxu6bxu3nuF2lFeP7K2/KOnCPjFl8uymG4Km4A==
-X-Received: by 2002:a05:6214:40e:: with SMTP id
- z14mr11720672qvx.61.1633716614688; 
- Fri, 08 Oct 2021 11:10:14 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id b13sm51018qkh.134.2021.10.08.11.10.13
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 08 Oct 2021 11:10:14 -0700 (PDT)
-Date: Fri, 8 Oct 2021 13:10:07 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2] docs: Add fuller accounting of make check prerequisites
-Message-ID: <20211008131007.4cf59289@crass-HP-ZBook-15-G2>
-In-Reply-To: <20211005160810.sp7qonjc3h7j2cou@tomti.i.net-space.pl>
-References: <20211005054504.9990-1-development@efficientek.com>
- <20211005160810.sp7qonjc3h7j2cou@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mZTtY-0002vv-Oy
+ for grub-devel@gnu.org; Sun, 10 Oct 2021 04:09:21 -0400
+Received: from out5-smtp.messagingengine.com ([66.111.4.29]:56153)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mZTtS-0001JD-BA
+ for grub-devel@gnu.org; Sun, 10 Oct 2021 04:09:20 -0400
+Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
+ by mailout.nyi.internal (Postfix) with ESMTP id 905CF5C0105;
+ Sun, 10 Oct 2021 04:09:11 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute1.internal (MEProxy); Sun, 10 Oct 2021 04:09:11 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm2; bh=uSbcdQVg7xGANJApGfl/zt13eTM
+ /MUHK+GMBZCvhSmc=; b=Q5NDs5FGWqJ/82UBh1fW5jywwYdnpnjekhI5UZ5YUfN
+ INNa8QKfRYusEmYzU15tDuAogHDKIlX6z414RLzFzmm4KOQMVf+Se30cO/mLGh1P
+ yCdMxJz1fxNz3bqeq5C6HbqY6Cgni3JvxpjRDm6x8p2uimAfoBKH/gnwScBP3GWM
+ 1AGzLHCTqerevZMM4PQUXgtZZ2fZu45KLmXThbYhsi3qEs8pXLIiGqKQDLnZ4DKG
+ DPdcyNR2oD3bx6FvfPYLyNJx5Jmvnuidup5/nk9mmSG7fZ2lA7476g4wTRlBdocx
+ cF2CGNiF244wOSI8BMmJEHY+p/rQlHuspk5SzO2bN2w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=uSbcdQ
+ Vg7xGANJApGfl/zt13eTM/MUHK+GMBZCvhSmc=; b=S9uDrmSAqBcWCBX/3uQ4Op
+ 8BdI7elO1DI+ynbo1jm2lBvOvsFjDNxvl84TRpRJvkCjQ3JXGl4zFgf+zp7zq9aL
+ Lruj9y2cK6ACLNnmFbg1GipsgzJV0bDup85B08+CvtwOQVUdPJgC3B1s3MNDU996
+ XAPIZujyUdUS19AsKeH7vYW/QfFDqGmQiq6VGvT3s07SAFmGQDtjVjc3HLNoYP75
+ BWXCuJT1mDG3GUNKqUJR61XthhFkUer6MbFp7jodvIR0R4bOcnYyD77JilzfRV23
+ F5qMTrRyhj8kJKnMLO0D5a9yJJ9GJUts/fboldhTEdG6yxtF2WmuljyorOBxfXPg
+ ==
+X-ME-Sender: <xms:pp9iYSVS04mQIFnmvwcpY7t37H6ZYDZ-R4rfgONsZBXjktV1d0CEhg>
+ <xme:pp9iYelT2aKRD9cLEtLEvGILCwm6j4i3an0ncHnZrt4Pu31EFpfYHwU6LXa7Pt-xm
+ jIYvham4XhTkeBSWg>
+X-ME-Received: <xmr:pp9iYWZoGPjqaGUFqJxWGIA7hUeouKZJJ_trYx37UPvzNFz8dKZfk3JQLeX38MTpmklGw-0h7IIufy67QWanSLKmJc9OYA>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvtddrvddtgedgtdduucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
+ hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
+ ucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshesph
+ hkshdrihhm
+X-ME-Proxy: <xmx:pp9iYZWDG4eLRqJnHr-1u4wfn5HTPS4tu0o0phSbHhHIp3WYpnc2Hw>
+ <xmx:pp9iYcmojv7U5EqCrLjngrt-INyEVvzA01Xl4MG5ASc8dPFQXaHF5Q>
+ <xmx:pp9iYecPlfaaOwmkPjmW0xM-iOd0B6YW3sl6KeornDhATOIXDdi-tA>
+ <xmx:p59iYYuMJSxwloR8Ye7ySQshhajIYiUbpeDT8-2b7zgBmuyKrFRj3w>
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 10 Oct 2021 04:09:10 -0400 (EDT)
+Received: from localhost (ncase [10.192.0.11])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 0d829aeb
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Sun, 10 Oct 2021 08:09:06 +0000 (UTC)
+Date: Sun, 10 Oct 2021 10:09:05 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 3/3] cryptodisk: Move global variables into
+ grub_cryptomount_args struct
+Message-ID: <YWKfoZ9+05J5JqnZ@ncase>
+References: <cover.1629950544.git.development@efficientek.com>
+ <f06dfae49b9f1038dc8685a53374d95382f452fa.1629950544.git.development@efficientek.com>
+ <YS0dMlguPOgAqwwu@tanuki> <20210907023430.2eaff8a1@ubuntu>
+ <YT3hySlyb+UI45HD@ncase> <20210913210515.5753cf48@ubuntu>
+ <YVrBeUI/yPIpRDHZ@ncase>
+ <20211004133218.685b2929@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2c;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2c.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="PDwWNm7NLfMtO6Hw"
+Content-Disposition: inline
+In-Reply-To: <20211004133218.685b2929@crass-HP-ZBook-15-G2>
+Received-SPF: pass client-ip=66.111.4.29; envelope-from=ps@pks.im;
+ helo=out5-smtp.messagingengine.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -79,182 +95,294 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Oct 2021 18:10:19 -0000
+X-List-Received-Date: Sun, 10 Oct 2021 08:09:21 -0000
 
-On Tue, 5 Oct 2021 18:08:10 +0200
-Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> On Tue, Oct 05, 2021 at 12:45:04AM -0500, Glenn Washburn wrote:
-> > Many of the prerequisites for exercising the full `make check' test suite
-> 
-> I would prefer if you are more consistent and use "" instead of `' or '' everywhere.
+--PDwWNm7NLfMtO6Hw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I was following a pre-existing convention from the INSTALL file itself.
-I generally prefer '' because its easier and more natural for me. I'll
-update to use ''.
+On Mon, Oct 04, 2021 at 11:51:33PM -0500, Glenn Washburn wrote:
+> On Mon, 4 Oct 2021 10:55:21 +0200
+> Patrick Steinhardt <ps@pks.im> wrote:
+>=20
+> > On Mon, Sep 13, 2021 at 09:05:15PM +0000, Glenn Washburn wrote:
+> > > On Sun, 12 Sep 2021 13:17:29 +0200
+> > > Patrick Steinhardt <ps@pks.im> wrote:
+> > >=20
+> > > > On Tue, Sep 07, 2021 at 02:34:30AM +0000, Glenn Washburn wrote:
+> > > > > On Mon, 30 Aug 2021 20:02:26 +0200
+> > > > > Patrick Steinhardt <ps@pks.im> wrote:
+> > > > >=20
+> > > > > > On Thu, Aug 26, 2021 at 12:08:52AM -0500, Glenn Washburn wrote:
+> > > > > > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > > > > > ---
+> > > > > > >  grub-core/disk/cryptodisk.c | 26 +++++++++-----------------
+> > > > > > >  include/grub/cryptodisk.h   |  3 +++
+> > > > > > >  2 files changed, 12 insertions(+), 17 deletions(-)
+> > > > > > >=20
+> > > > > > > diff --git a/grub-core/disk/cryptodisk.c
+> > > > > > > b/grub-core/disk/cryptodisk.c index b6cf1835d..00a671a59 1006=
+44
+> > > > > > > --- a/grub-core/disk/cryptodisk.c
+> > > > > > > +++ b/grub-core/disk/cryptodisk.c
+> > > > > > > @@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_=
+t disk)
+> > > > > > > =20
+> > > > > > >  #endif
+> > > > > > > =20
+> > > > > > > -static int check_boot, have_it;
+> > > > > > > -static char *search_uuid;
+> > > > > > > -
+> > > > > > >  static void
+> > > > > > >  cryptodisk_close (grub_cryptodisk_t dev)
+> > > > > > >  {
+> > > > > > > @@ -1014,7 +1011,7 @@ grub_cryptodisk_scan_device_real (const=
+ char
+> > > > > > > *name,=20
+> > > > > > >    FOR_CRYPTODISK_DEVS (cr)
+> > > > > > >    {
+> > > > > > > -    dev =3D cr->scan (source, search_uuid, check_boot);
+> > > > > > > +    dev =3D cr->scan (source, cargs->search_uuid, cargs->che=
+ck_boot);
+> > > > > > >      if (grub_errno)
+> > > > > > >        return grub_errno;
+> > > > > > >      if (!dev)
+> > > > > > > @@ -1051,7 +1048,7 @@ grub_cryptodisk_scan_device_real (const=
+ char
+> > > > > > > *name,=20
+> > > > > > >      grub_cryptodisk_insert (dev, name, source);
+> > > > > > > =20
+> > > > > > > -    have_it =3D 1;
+> > > > > > > +    cargs->found_uuid =3D 1;
+> > > > > > > =20
+> > > > > > >      goto cleanup;
+> > > > > > >    }
+> > > > > > > @@ -1093,7 +1090,7 @@ grub_cryptodisk_cheat_mount (const char
+> > > > > > > *sourcedev, const char *cheat)=20
+> > > > > > >    FOR_CRYPTODISK_DEVS (cr)
+> > > > > > >    {
+> > > > > > > -    dev =3D cr->scan (source, search_uuid, check_boot);
+> > > > > > > +    dev =3D cr->scan (source, NULL, 0);
+> > > > > > >      if (grub_errno)
+> > > > > > >        return grub_errno;
+> > > > > > >      if (!dev)
+> > > > > > > @@ -1137,7 +1134,7 @@ grub_cryptodisk_scan_device (const char=
+ *name,
+> > > > > > >   =20
+> > > > > > >    if (err)
+> > > > > > >      grub_print_error ();
+> > > > > > > -  return have_it && search_uuid ? 1 : 0;
+> > > > > > > +  return (cargs->found_uuid && cargs->search_uuid) ? 1 : 0;
+> > > > > > >  }
+> > > > > > > =20
+> > > > > > >  static grub_err_t
+> > > > > > > @@ -1155,7 +1152,6 @@ grub_cmd_cryptomount (grub_extcmd_conte=
+xt_t
+> > > > > > > ctxt, int argc, char **args) cargs.key_len =3D
+> > > > > > > grub_strlen(state[3].arg); }
+> > > > > > > =20
+> > > > > > > -  have_it =3D 0;
+> > > > > > >    if (state[0].set) /* uuid */
+> > > > > > >      {
+> > > > > > >        grub_cryptodisk_t dev;
+> > > > > > > @@ -1168,21 +1164,18 @@ grub_cmd_cryptomount (grub_extcmd_con=
+text_t
+> > > > > > > ctxt, int argc, char **args) return GRUB_ERR_NONE;
+> > > > > > >  	}
+> > > > > > > =20
+> > > > > > > -      check_boot =3D state[2].set;
+> > > > > > > -      search_uuid =3D args[0];
+> > > > > > > +      cargs.check_boot =3D state[2].set;
+> > > > > > > +      cargs.search_uuid =3D args[0];
+> > > > > > >        grub_device_iterate (&grub_cryptodisk_scan_device, &ca=
+rgs);
+> > > > > > > -      search_uuid =3D NULL;
+> > > > > > > =20
+> > > > > > > -      if (!have_it)
+> > > > > > > +      if (!cargs.found_uuid)
+> > > > > > >  	return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such
+> > > > > > > cryptodisk found"); return GRUB_ERR_NONE;
+> > > > > > >      }
+> > > > > > >    else if (state[1].set || (argc =3D=3D 0 && state[2].set)) =
+/* -a|-b */
+> > > > > > >      {
+> > > > > > > -      search_uuid =3D NULL;
+> > > > > > > -      check_boot =3D state[2].set;
+> > > > > > > +      cargs.check_boot =3D state[2].set;
+> > > > > > >        grub_device_iterate (&grub_cryptodisk_scan_device, &ca=
+rgs);
+> > > > > > > -      search_uuid =3D NULL;
+> > > > > > >        return GRUB_ERR_NONE;
+> > > > > > >      }
+> > > > > > >    else
+> > > > > > > @@ -1194,8 +1187,7 @@ grub_cmd_cryptomount (grub_extcmd_conte=
+xt_t
+> > > > > > > ctxt, int argc, char **args) char *disklast =3D NULL;
+> > > > > > >        grub_size_t len;
+> > > > > > > =20
+> > > > > > > -      search_uuid =3D NULL;
+> > > > > > > -      check_boot =3D state[2].set;
+> > > > > > > +      cargs.check_boot =3D state[2].set;
+> > > > > > >        diskname =3D args[0];
+> > > > > > >        len =3D grub_strlen (diskname);
+> > > > > > >        if (len && diskname[0] =3D=3D '(' && diskname[len - 1]=
+ =3D=3D ')')
+> > > > > > > diff --git a/include/grub/cryptodisk.h b/include/grub/cryptod=
+isk.h
+> > > > > > > index 1070140d9..11062f43a 100644
+> > > > > > > --- a/include/grub/cryptodisk.h
+> > > > > > > +++ b/include/grub/cryptodisk.h
+> > > > > > > @@ -69,6 +69,9 @@ typedef gcry_err_code_t
+> > > > > > > =20
+> > > > > > >  struct grub_cryptomount_args
+> > > > > > >  {
+> > > > > > > +  grub_uint32_t check_boot : 1;
+> > > > > > > +  grub_uint32_t found_uuid : 1;
+> > > > > > > +  char *search_uuid;
+> > > > > > >    grub_uint8_t *key_data;
+> > > > > > >    grub_size_t key_len;
+> > > > > > >  };
+> > > > > >=20
+> > > > > > Aren't these parameters in a different scope than the key data?=
+ These
+> > > > > > are only used for device discovery via `scan()`, while the othe=
+r ones
+> > > > > > are for decrypting the key. Do we want to split those up into t=
+wo
+> > > > > > different structs?
+> > > > >=20
+> > > > > This struct is meant to be used for any data passed to the crypto
+> > > > > backend from cryptomount. All of those members are affected by
+> > > > > cryptomount options. So this struct isn't about anything in parti=
+cular,
+> > > > > just a common set of data passed to the crypto backends via
+> > > > > cryptomount. So I don't think two structs would improve anything =
+here.
+> > > > > Am I missing something?
+> > > > >=20
+> > > > > Glenn
+> > > >=20
+> > > > I'm mostly wondering about lifetimes of these parameters. They are =
+used
+> > > > in different phases of the cryptomount: some are used only at the t=
+ime
+> > > > of discovery, while others are used at decryption time, where it's =
+not
+> > > > immediately clear which parameters are used when without having a l=
+ook
+> > > > at the cryptodisk implementations. That's why I was thinking it mig=
+ht
+> > > > make more sense to split them up by those phases such that this bec=
+omes
+> > > > explicit.
+> > > >=20
+> > > > Patrick
+> > >=20
+> > > Okay, I think I see what you're saying. Essentially, as someone wanti=
+ng
+> > > to write a new crypto-backend, when I'm writing by scan function, how
+> > > do I know what fields in the cargs struct are valid (have been
+> > > assigned)? The answer would be to check if they are not NULL, and
+> > > otherwise they're available. I don't really see an issue.
+> > >=20
+> > > Would your objection be alleviated by having cargs be redefined like =
+so:
+> > >=20
+> > > struct grub_cryptomount_args
+> > > {
+> > >   struct {
+> > >     grub_uint32_t check_boot : 1;
+> > >     char *search_uuid;
+> > >   } scan;
+> > >   struct {
+> > >     grub_uint8_t *key_data;
+> > >     grub_size_t key_len;
+> > >   } recover_key;
+> > >   struct {
+> > >     ...
+> > >   } common;
+> > > };
+> > >=20
+> > > Then in scan you know you can only use scan and common structs. I have
+> > > a common because the detached header changes will be such that scan a=
+nd
+> > > recover_key need to be provided with detached header.  I think this w=
+ay
+> > > is more than is needed at the present moment. If I'm still not getting
+> > > it, can you be a little more concrete in what is problematic and how
+> > > you think it could be changed to be better?
+> > >=20
+> > > Glenn
+> >=20
+> > Sorry, took me quite some time to get to this. I like your proposed
+> > approach, and if we sprinkle in some comments about when those structs
+> > should be used then I think it would be easy enough to understand. It
+> > does raise the question whether we should instead define
+> > `grub_cryptomount_args_common` and then embed it in
+> > `grub_cryptomount_args_{scan,recover_key}` structs such that it is
+> > impossible to use args in the wrong phase (e.g. `recover_key` args
+> > during scan). But I feels a bit like bikeshedding, so please feel free
+> > to go with your preferred style.
+>=20
+> I'm gathering that the issue with partitioning the cargs struct is
+> based on a concern about the proper use of the data. Perhaps the reason
+> I don't see the value in partitioning the struct is because I also
+> don't see how the data can be used in "the wrong phase". I'm guessing
+> this is mainly a concern with key_data and key_len and that they might
+> not be set during the scan phase. In that case key_len should be 0 and
+> key_data a NULL pointer. If the scan phase wants to use them, I don't
+> see why not, just make sure to check the values for validity first. Is
+> the concern that a crypto-backend author will try to "unlock" the
+> encrypted volume in scan? Perhaps I should add a couple of comments in
+> the grub_cryptodisk_dev struct briefly describing scan and recover_key
+> instead.
 
-> > have not been documented. This adds them along with a note that some tests
-> > require elevated privileges to run.
-> >
-> > Also add documentation on trusted sources for finding cross compiling tool
-> > chains.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> > Changes since v1
-> >
-> > * Add section on where to find cross compiling tool chains per Daniel's request.
-> > * Missed needed modules loop and we need fuse for ntfs and exfat (though on
-> >   very recent kernels the exfat module would be better to use).
-> > * Also, romfs, isofs, and squashfs are not required either because we don't
-> >   mount or use these images in loopback devices.
-> > * Need exfat-fuse for all but recent kernels. And exfatprogs is better
-> >   than exfat-utils (more compete support). But its a newer package, so
-> >   may not be available on older systems.
-> > * g++ package is needed to build some tests.
-> > * Gawk is not strictly needed, in that testing will work, but the process
-> >   will complain without it.
-> >
-> > ---
-> > Interdiff against v1:
-> >   diff --git a/INSTALL b/INSTALL
-> >   index 25e3740ff..bb086a902 100644
-> >   --- a/INSTALL
-> >   +++ b/INSTALL
-> >   @@ -46,6 +46,11 @@ need the following.
-> >    * Autoconf 2.63 or later
-> >    * Automake 1.11 or later
-> >
-> >   +Cross compiling tool chains can be found at the following trusted sites:
-> >   +
-> >   +* https://mirrors.kernel.org/pub/tools/crosstool/
-> >   +* https://toolchains.bootlin.com/
-> >   +
-> >    Prerequisites for make-check:
-> >
-> >    * qemu, specifically the binary 'qemu-system-ARCH' where ARCH is the
-> >   @@ -57,14 +62,17 @@ Prerequisites for make-check:
-> >    * mtools, FAT tools for EFI platforms
-> >
-> >    * If running a Linux kernel the following modules must be loaded:
-> >   -  - minix, hfs, mac-roman, hfsplus, exfat, reiserfs, xfs, f2fs, btrfs,
-> >   -    nilfs2, jfs, fat, ext4, udf, romfs, isofs, squashfs
-> >   +  - fuse, loop, minix, hfs, mac-roman, hfsplus, reiserfs, xfs, f2fs, btrfs,
-> >   +    nilfs2, jfs, fat, ext4, udf
-> >   +  - On newer kernels, the exfat kernel modules may be used instead of the
-> >   +    exfat FUSE filesystem.
-> >    * The following are debian named packages required mostly for the full
-> >      suite of filesystem testing (but some are needed by other tests as well
-> >      - tar, cpio, gzip, lzop, xz-utils, parted, util-linux, squashfs-tools,
-> >   -    zfs-fuse, dosfstools, exfat-utils, ntfs-3g, e2fsprogs, btrfs-progs,
-> >   +    zfs-fuse, dosfstools, exfatprogs, ntfs-3g, e2fsprogs, btrfs-progs,
-> >        xfsprogs, hfsprogs, recode, jfsutils, reiserfsprogs, udftools,
-> >   -    nilfs-tools, f2fs-tools, genromfs, attr
-> >   +    nilfs-tools, f2fs-tools, genromfs, attr, g++, gawk
-> >   +  - exfat-fuse, if not using the exfat kernel module
-> >
-> >    Note that `make check' will run and many tests may complete successfully
-> >    with only a subset of these prerequisites. However, some tests may be
-> >
-> >  INSTALL | 32 ++++++++++++++++++++++++++++++--
-> >  1 file changed, 30 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/INSTALL b/INSTALL
-> > index 5e152b71f..bb086a902 100644
-> > --- a/INSTALL
-> > +++ b/INSTALL
-> > @@ -46,10 +46,37 @@ need the following.
-> >  * Autoconf 2.63 or later
-> >  * Automake 1.11 or later
-> >
-> 
-> I think you should add a sentence at the beginning of the file that packages
-> names are for Debian X and can be different for other distros.
+It's rather about passing data that we know to be  completely irrelevant
+to the function at this point in time, even if it's unset. But as I said
+above, this really isn't much of a strong concern, but rather feels like
+a small inconsistency in the API design to me.
 
-Sure, I can do that. Perhaps this sentence will suffice:
+> I don't really like the nested struct solution I proposed
+> because then the backend has to use both the phase-specific child
+> struct and the common one, needing to remember which member is in which
+> struct. I don't like embedding the common members in two different
+> structs for, one for each phase, because then we have duplication of
+> data. Or is there a way I'm not thinking of which can define the
+> structs such that they share the common members?
+>=20
+> What about a compromise, which would be to document in the member
+> comment which phase its intented to be used in?
 
-  Where this document refers to packages names, they are named
-  according to the Debian 11 package repositories.
+That's fine with me. I don't want to spend too much time discussing this
+point: in the end it won't really matter anyway given that we only got
+so many backends, and regardless of which way we go with, the end result
+is cleaner than what we've got right now.
 
-> > +Cross compiling tool chains can be found at the following trusted sites:
-> 
-> Could you list names of cross compiling packages for Debian X too?
-> I know at least gcc-aarch64-linux-gnu, gcc-arm-linux-gnueabihf,
-> gcc-mipsel-linux-gnu and mingw-w64.
+So again, please don't take my criticism on this point as a blocker.
 
-I am not familiar with such packages nor have any experience in using
-them. I don't feel comfortable adding them. I can add something saying
-that "your distro may provide you with cross compiling packages and if
-not the following are reputable sites from which to get pre-built
-cross compiling tool chains." If you have experience in this area feel
-free to modify the patch as you deem fit and add yourself as coauthor.
+Patrick
 
-> The sites below should be listed as an option if the cross compilers are
-> not available for some architectures in a given distro.
+--PDwWNm7NLfMtO6Hw
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Personally, I think listing these is fine as is.
+-----BEGIN PGP SIGNATURE-----
 
-> 
-> > +* https://mirrors.kernel.org/pub/tools/crosstool/
-> > +* https://toolchains.bootlin.com/
-> > +
-> >  Prerequisites for make-check:
-> >
-> > -* qemu, specifically the binary 'qemu-system-i386'
-> > +* qemu, specifically the binary 'qemu-system-ARCH' where ARCH is the
-> 
-> Again, could you name relevant qemu packages...
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmFin6AACgkQVbJhu7ck
+PpSrWg/+N/OfsGIDqbsJ9yQkLLDs0JJ/pzPHqumsx6a0z59mq8QV2o2HYlrZaGKJ
+RhJwyO0fJKLZgyC3RYfLA0Wjdq4b4jVKVvaAgWmxvEcS3d5JvKY+/BZFf3vKQSdv
+AZtu7Rs/mscKZxmsuFx268ik3lRRJb9BcLQQLVak7RaVayBOSArOSUmDbUw1PH7/
+AdY+4GW0ejz53ngVwLXRMYw2WVkyEZwNpwvv3Og+On42okcA31W4otBBYsreZVKb
+Gc9n+0aEFSwl1z98erRZ/mSy+m5vo7brkQd3ZPtrsYELG3Np2cCRSSEPXgf9eyyr
+xhCqVt4lfHqfHJmjOhZ7Yke94XjHSlCy9pHUzomG7wL25jthX287Kfc8/Pworlhf
+r3QzpdSb6R+EiTx6XvyLlHeUuVzhAAcfTgHj4e1cI69bgvQIGwaEUU3VVFVPV0pd
+Ydu7ZF6uCWRt3ZIKs35vPxFmqFQOKfKrWMNSkNsoj5cVNckjnZWRgcZR+L7Mpqoa
+RwnNoBERkc2bZTQiakSL21IBv74wXepNSquAGBmRc6nSdYjRwt294vejnfHViwHZ
+WB4NvHldLn5AhjYMe7KpBmzig5+XecMbilBYbkR61lRQgof7+bdj5C1WPntQlbdh
+4ChYK5WWBPtxP884jyseqAfLWzgiyL3OccNwrSWFZR624SM0cJI=
+=WxNk
+-----END PGP SIGNATURE-----
 
-The package qemu-system pulls in the mains ones: qemu-system-arm,
-qemu-system-mips, qemu-system-ppc, qemu-system-sparc, qemu-system-x86,
-and qemu-system-misc. I don't think we need to cater to the segment of
-people who can't figure out how to use the package manager (search for
-qemu packages and find the appropriate one). It might be worth
-mentioning that the 'qemu-system' package pulls in all qemu-system
-architectures.
-
-> 
-> > +  architecture GRUB has been built for
-> > +* OVMF, for EFI platforms
-> 
-> IIRC the packages are called simply "ovmf" for amd64 and "ovmf-ia32" for x86.
-
-OVNM is not a package name, its a project name, just as Autoconf above
-is not a package name. I can append "(eg. Debian packages ovmf,
-ovmf-ia32, qemu-efi-arm, and qemu-efi-aarch64)".
-
-> 
-> > +* OpenBIOS, for ieee1275 platforms
-> 
-> Could name OpenBIOS package?
-
-Again, this is the project name. Debian package names would be
-openbios-ppc and openbios-sparc.
-
-> 
-> >  * xorriso 1.2.9 or later, for grub-mkrescue and grub-shell
-> > +* wamerican, for grub-fs-tester
-> > +* mtools, FAT tools for EFI platforms
-> > +
-> > +* If running a Linux kernel the following modules must be loaded:
-> > +  - fuse, loop, minix, hfs, mac-roman, hfsplus, reiserfs, xfs, f2fs, btrfs,
-> > +    nilfs2, jfs, fat, ext4, udf
-> > +  - On newer kernels, the exfat kernel modules may be used instead of the
-> > +    exfat FUSE filesystem.
-> > +* The following are debian named packages required mostly for the full
-> > +  suite of filesystem testing (but some are needed by other tests as well
-> > +  - tar, cpio, gzip, lzop, xz-utils, parted, util-linux, squashfs-tools,
-> > +    zfs-fuse, dosfstools, exfatprogs, ntfs-3g, e2fsprogs, btrfs-progs,
-> > +    xfsprogs, hfsprogs, recode, jfsutils, reiserfsprogs, udftools,
-> > +    nilfs-tools, f2fs-tools, genromfs, attr, g++, gawk
-> > +  - exfat-fuse, if not using the exfat kernel module
-> 
-> I am OK with the grouping but I would prefer if you sort the names of
-> packages in alphabetical order in each group.
-
-By grouping you mean how tar and cpio are grouped and gzip, lzop, and
-xz-utils are grouped? Or is that all considered one group? They are
-partially ordered, but not lexographically sorted.
-
-Glenn
+--PDwWNm7NLfMtO6Hw--
 
