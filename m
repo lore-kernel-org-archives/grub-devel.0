@@ -1,60 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1maCFL-000722-24
-	for mharc-grub-devel@gnu.org; Tue, 12 Oct 2021 03:30:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42556)
+	id 1maCFN-00076X-9N
+	for mharc-grub-devel@gnu.org; Tue, 12 Oct 2021 03:30:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42574)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1maCFI-0006vD-5r
- for grub-devel@gnu.org; Tue, 12 Oct 2021 03:30:44 -0400
-Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034]:45939)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1maCFM-00074w-5n
+ for grub-devel@gnu.org; Tue, 12 Oct 2021 03:30:48 -0400
+Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d]:39575)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1maCFE-0006Sw-Mk
- for grub-devel@gnu.org; Tue, 12 Oct 2021 03:30:43 -0400
-Received: by mail-pj1-x1034.google.com with SMTP id
- ls14-20020a17090b350e00b001a00e2251c8so1859807pjb.4
- for <grub-devel@gnu.org>; Tue, 12 Oct 2021 00:30:39 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1maCFH-0006Us-Gy
+ for grub-devel@gnu.org; Tue, 12 Oct 2021 03:30:47 -0400
+Received: by mail-pj1-x102d.google.com with SMTP id
+ ls18-20020a17090b351200b001a00250584aso1232897pjb.4
+ for <grub-devel@gnu.org>; Tue, 12 Oct 2021 00:30:43 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=OBW6PmaOEk314fIVEvpzeVa0Znh2h9ZrrXlKBR4jk3I=;
- b=MTvFalqm7BdUlF/VxXZ+tKvuJvM3+wfjFm2ag4hHFPiakxn32jgNGcvfYVqVVtKquf
- cfnBeKgpoApkRCnPXvoU0cfsArbp7CrB0UMtBPDdQ4A32HcfGgmwZzbaRqE6KsI67JpQ
- 2jB5u3sSeNWcKkJQJXQMGn832kctGo6/sJIpo=
+ bh=VE82wXlSgwZxIHlukP1YYyHytUvnpKmPhqKlEspnmPQ=;
+ b=ecj26kbsahq0lMbrcKiuZWth8CQMLhwZWMCWxScZOBIj+W3NQli2S8xWHwTmWBKFbY
+ HuDd1wFLPh60Omrzz3OFs6M5QnHRkowc+w8GCMIyyNZiCQD//G34bBPlOCwrxHos8G4k
+ pdy7ZmqPdoWSAqk8uuZj3BVngxcP4vf108p0M=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=OBW6PmaOEk314fIVEvpzeVa0Znh2h9ZrrXlKBR4jk3I=;
- b=kD7lNnmkO6XleLc8Qpt7wkViwA03BraVsmPvf0MCaIomXDSJY5h/ZU5LOvEjkkuGRg
- VHU/F0gfAniFl5ZAxzfsxBWBRJhOipewAaeacufHCZXB8KWmQRsDweUOyzZ2K+uffxG8
- NgnWBJkLTQM3Y/91S5CG+m0VajdnQo8SrtS5nE/kkg145ojV5Svhv2lzFRKXcn2ftxiz
- JhWLZcH/Il2WgaKf/pFLmH6BhN9fyRYb/cPM4HXvqBtDrmR5l8+T+fhnH9VZUrNEgirV
- QBoRl/yFMxJLYWEowpR9Lmi+JHfFKeP8JBMkVjj6pmLPKo41rinnlLS4O1KCQCGXlBd3
- 2LGg==
-X-Gm-Message-State: AOAM532C368vIbu2GPLdwjdR9f+fOPSIgWD2TuPIvWglompPfndFDZM5
- tNby4RJWF826dov1oA7nVvjmf64Bpf3Mrw==
-X-Google-Smtp-Source: ABdhPJxekhtSq607uslBZS2vLCH7bMMX9F9n9dXSQq5fjkLr34g1ea2YZnvW/MwWlBd5yg1Cf3MdOw==
-X-Received: by 2002:a17:90b:3b44:: with SMTP id
- ot4mr4171288pjb.73.1634023838454; 
- Tue, 12 Oct 2021 00:30:38 -0700 (PDT)
+ bh=VE82wXlSgwZxIHlukP1YYyHytUvnpKmPhqKlEspnmPQ=;
+ b=ycPYfJ03oUB24lY97SzqxJrqqyKYWYGSoGHaTHYLnFUtM4JtzuKs5MYGyFF2igtQhk
+ vnqQp235FYUInuU3Vf+/Iq0+UL7fQeJ8nvLjy3Egs+oNCXprn73F2UNE5HkajHpTcGWK
+ 3WLy/IA18KPsG9s9mu8uRDqYhGgqJGs4WGJNJr7X3+ToOYCbaZvkNvGnBwx5T2e6dfKl
+ twvZyVha+5849HLFLCLf7qMTFh2PJUx7ohJDh6LQi/RYbhc+eiMfDAQI+S5vaaMuqBi3
+ sky53GheBmMAG0+6sBp6zwsMPzH41VpujczgNbXbQLs8zGliNetdjlcTafxpRbDPDRvH
+ XYUw==
+X-Gm-Message-State: AOAM530UExQZcKv5Bl3UVPYNYX879V2wV/B19CDyyQDwPjA5kT0ExhtE
+ ui1NiOabRpZjHa1zvn8MzeKVWBPFUukjsw==
+X-Google-Smtp-Source: ABdhPJzECqXc/C9D8xcSx9g95oLPurVwX4nKVK6l7vDBpS42xUbYm8SfZ34kGj6Rpr8a2Lf+gKkHsg==
+X-Received: by 2002:a17:902:db0e:b0:13e:f4d3:84c with SMTP id
+ m14-20020a170902db0e00b0013ef4d3084cmr28301431plx.2.1634023841953; 
+ Tue, 12 Oct 2021 00:30:41 -0700 (PDT)
 Received: from localhost ([2001:4479:e300:600:41fe:d15:934f:4029])
- by smtp.gmail.com with ESMTPSA id j8sm9422482pfe.105.2021.10.12.00.30.37
+ by smtp.gmail.com with ESMTPSA id d24sm10247893pgv.52.2021.10.12.00.30.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 12 Oct 2021 00:30:38 -0700 (PDT)
+ Tue, 12 Oct 2021 00:30:41 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl,
  Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 05/19] mm: when adding a region,
- merge with region after as well as before
-Date: Tue, 12 Oct 2021 18:29:54 +1100
-Message-Id: <20211012073008.4059133-6-dja@axtens.net>
+Subject: [PATCH 06/19] configure: properly pass through MM_DEBUG
+Date: Tue, 12 Oct 2021 18:29:55 +1100
+Message-Id: <20211012073008.4059133-7-dja@axtens.net>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20211012073008.4059133-1-dja@axtens.net>
 References: <20211012073008.4059133-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
- envelope-from=dja@axtens.net; helo=mail-pj1-x1034.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102d;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x102d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -74,133 +73,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Oct 2021 07:30:44 -0000
+X-List-Received-Date: Tue, 12 Oct 2021 07:30:48 -0000
 
-On x86_64-efi (at least) regions seem to be added from top down. The mm
-code will merge a new region with an existing region that comes
-immediately before the new region. This allows larger allocations to be
-satisfied that would otherwise be the case.
+I noticed that compiling with --enable-mm-debug didn't cause the
+functions in #ifdef MM_DEBUG to be compiled in. Somehow the variable
+wasn't actually being substituted into anything that was built.
 
-On powerpc-ieee1275, however, regions are added from bottom up. So if
-we add 3x 32MB regions, we can still only satisfy a 32MB allocation,
-rather than the 96MB allocation we might otherwise be able to satisfy.
-
- * Define 'post_size' as being bytes lost to the end of an allocation
-   due to being given weird sizes from firmware that are not multiples
-   of GRUB_MM_ALIGN.
-
- * Allow merging of regions immediately _after_ existing regions, not
-   just before. As with the other approach, we create an allocated
-   block to represent the new space and the pass it to grub_free() to
-   get the metadata right.
+Change configure.ac to do AC_SUBST(), and put a substitution into
+config.h.in. This makes MM_DEBUG available to any file which includes
+config.h.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/kern/mm.c       | 55 +++++++++++++++++++++++++--------------
- include/grub/mm_private.h | 15 +++++++++++
- 2 files changed, 51 insertions(+), 19 deletions(-)
+ config.h.in  | 3 +++
+ configure.ac | 6 ++++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index c070afc621f8..835ed8a8f6f9 100644
---- a/grub-core/kern/mm.c
-+++ b/grub-core/kern/mm.c
-@@ -129,25 +129,41 @@ grub_mm_init_region (void *addr, grub_size_t size)
-     size = ((grub_addr_t) -0x1000) - (grub_addr_t) addr;
+diff --git a/config.h.in b/config.h.in
+index 9e8f9911b183..8cf62616cad7 100644
+--- a/config.h.in
++++ b/config.h.in
+@@ -13,6 +13,9 @@
+ #define DISK_CACHE_STATS @DISK_CACHE_STATS@
+ #define BOOT_TIME_STATS @BOOT_TIME_STATS@
  
-   for (p = &grub_mm_base, q = *p; q; p = &(q->next), q = *p)
--    if ((grub_uint8_t *) addr + size + q->pre_size == (grub_uint8_t *) q)
--      {
--	r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
--	*r = *q;
--	r->pre_size += size;
--	
--	if (r->pre_size >> GRUB_MM_ALIGN_LOG2)
--	  {
--	    h = (grub_mm_header_t) (r + 1);
--	    h->size = (r->pre_size >> GRUB_MM_ALIGN_LOG2);
--	    h->magic = GRUB_MM_ALLOC_MAGIC;
--	    r->size += h->size << GRUB_MM_ALIGN_LOG2;
--	    r->pre_size &= (GRUB_MM_ALIGN - 1);
--	    *p = r;
--	    grub_free (h + 1);
--	  }
--	*p = r;
--	return;
--      }
-+    {
-+      /* Does this region come _before_ an existing region? */
-+      if ((grub_uint8_t *) addr + size + q->pre_size == (grub_uint8_t *) q)
-+	{
-+	  r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
-+	  *r = *q;
-+	  r->pre_size += size;
++/* Define to 1 to enable mm debugging */
++#define MM_DEBUG @MM_DEBUG@
 +
-+	  if (r->pre_size >> GRUB_MM_ALIGN_LOG2)
-+	    {
-+	      h = (grub_mm_header_t) (r + 1);
-+	      h->size = (r->pre_size >> GRUB_MM_ALIGN_LOG2);
-+	      h->magic = GRUB_MM_ALLOC_MAGIC;
-+	      r->size += h->size << GRUB_MM_ALIGN_LOG2;
-+	      r->pre_size &= (GRUB_MM_ALIGN - 1);
-+	      *p = r;
-+	      grub_free (h + 1);
-+	    }
-+	  *p = r;
-+	  return;
-+	}
-+
-+      /* Does this region come _after_ an existing region? */
-+      if ((grub_uint8_t *)q + sizeof(*q) + q->size + q->post_size ==
-+	  (grub_uint8_t *) addr)
-+	{
-+	  h = (grub_mm_header_t) ((grub_uint8_t *)addr - q->post_size);
-+	  h->size = (size + q->post_size) >> GRUB_MM_ALIGN_LOG2;
-+	  h->magic = GRUB_MM_ALLOC_MAGIC;
-+	  q->size += h->size << GRUB_MM_ALIGN_LOG2;
-+	  q->post_size = (q->post_size + size) & (GRUB_MM_ALIGN - 1);
-+	  grub_free (h + 1);
-+	  return;
-+	}
-+    }
+ /* We don't need those.  */
+ #define MINILZO_CFG_SKIP_LZO_PTR 1
+ #define MINILZO_CFG_SKIP_LZO_UTIL 1
+diff --git a/configure.ac b/configure.ac
+index 8d1c81a7316e..889d07b3c1d0 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1511,9 +1511,11 @@ AC_ARG_ENABLE([mm-debug],
+ 	      AS_HELP_STRING([--enable-mm-debug],
+                              [include memory manager debugging]))
+ if test x$enable_mm_debug = xyes; then
+-    AC_DEFINE([MM_DEBUG], [1],
+-            [Define to 1 if you enable memory manager debugging.])
++    MM_DEBUG=1
++else
++    MM_DEBUG=0
+ fi
++AC_SUBST([MM_DEBUG])
  
-   /* Allocate a region from the head.  */
-   r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
-@@ -166,6 +182,7 @@ grub_mm_init_region (void *addr, grub_size_t size)
-   r->first = h;
-   r->pre_size = (grub_addr_t) r - (grub_addr_t) addr;
-   r->size = (h->size << GRUB_MM_ALIGN_LOG2);
-+  r->post_size = size - r->size;
- 
-   /* Find where to insert this region. Put a smaller one before bigger ones,
-      to prevent fragmentation.  */
-diff --git a/include/grub/mm_private.h b/include/grub/mm_private.h
-index 533b47173e18..0effbc45a668 100644
---- a/include/grub/mm_private.h
-+++ b/include/grub/mm_private.h
-@@ -74,8 +74,23 @@ typedef struct grub_mm_region
-    */
-   grub_size_t pre_size;
- 
-+  /* Likewise, the post-size is the number of bytes we wasted at the end
-+     of the allocation because it wasn't a multiple of GRUB_MM_ALIGN
-+   */
-+  grub_size_t post_size;
-+
-   /* How many bytes are in this region? (free and allocated) */
-   grub_size_t size;
-+
-+  /* pad to a multiple of cell size */
-+#if GRUB_CPU_SIZEOF_VOID_P == 4
-+  char padding[4+4+4];
-+#elif GRUB_CPU_SIZEOF_VOID_P == 8
-+  char padding[8+8+8];
-+#else
-+# error "unknown word size"
-+#endif
-+
- }
- *grub_mm_region_t;
- 
+ AC_ARG_ENABLE([cache-stats],
+ 	      AS_HELP_STRING([--enable-cache-stats],
 -- 
 2.30.2
 
