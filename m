@@ -1,61 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1maQCE-0003G4-ST
-	for mharc-grub-devel@gnu.org; Tue, 12 Oct 2021 18:24:31 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33872)
+	id 1maRAy-0005Rw-7E
+	for mharc-grub-devel@gnu.org; Tue, 12 Oct 2021 19:27:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47606)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1maQC6-0003BT-9H
- for grub-devel@gnu.org; Tue, 12 Oct 2021 18:24:22 -0400
-Received: from mail-qt1-x831.google.com ([2607:f8b0:4864:20::831]:42665)
+ id 1maRAw-0005Rk-QB
+ for grub-devel@gnu.org; Tue, 12 Oct 2021 19:27:14 -0400
+Received: from mail-qk1-x731.google.com ([2607:f8b0:4864:20::731]:39489)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1maQC0-0003xG-0K
- for grub-devel@gnu.org; Tue, 12 Oct 2021 18:24:21 -0400
-Received: by mail-qt1-x831.google.com with SMTP id z24so833087qtv.9
- for <grub-devel@gnu.org>; Tue, 12 Oct 2021 15:24:15 -0700 (PDT)
+ id 1maRAu-00052y-Fg
+ for grub-devel@gnu.org; Tue, 12 Oct 2021 19:27:14 -0400
+Received: by mail-qk1-x731.google.com with SMTP id 77so617978qkh.6
+ for <grub-devel@gnu.org>; Tue, 12 Oct 2021 16:27:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=XB+NB/F5+S1GTeiiYa4BZMjXjJSRjs0YjTJbwwoVajg=;
- b=oQOzpOUFXtwDwHYjrn0bbB6u6EKVYA4C9Mj5z/0rgbCPXhjKyCsinGo+aukbBSZno4
- 66AMXXz4kh7Oby57eFbWZuJ+62Qc5Lr2GYW4EOI4UVOW0DTkENSYYkGNF1N8qTiLv9yx
- 5yV8BzyRwO/RM2IVlsdSdfI8icKYnRO/yzve2QCAi4qFqoZTwG/B+bynSc/IgAwfPRAW
- B9lHplVhMSIjjDpYtTYFjdaiQ0zxr16FqBCY8RvMb7jmX0924Ri/7cbuFiuE/+cnVlDe
- xfz+3BC1NMdaA+P5959QA6CDf+X7g1QfNf/R0PbumD14MzwV6uY22ktB3RS1igyR26rO
- hhcQ==
+ bh=1JIjlQyYUE7NCRrwCq0STSe0/v5D9TOjWuzcfQ4h4To=;
+ b=t/P+ZZoG7OYN3P8LqDTWaTUrQDv8oksjT+FRkP9OaqGajRHkGYEL+6RfxdB5jcNMjX
+ Ee2/s1Wl+Xpo0B+JvstGJXu6TgcRdRjVFzwPoB1SVXs1YsoPBeWjYmKIVuNRzr8k8IBg
+ qmiVbKogeV5N5k1Jmwj7V5iJ97AgMQz+vdfh26ZAbxJeyoTlWlPXs2Bg+jl/YyAbhkd/
+ 8/onR52r7QkVTV7Qda7z8Vq/LlgsTMttKL4QPE1vMduQz2aYvipbexk2wTUR/u95t0tR
+ bXNCmRLhfMQPZDLiYGGJVozANY1aDjwuFiFfdedceMDfAcqvca/7/297K8TR4Yag/443
+ madA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=XB+NB/F5+S1GTeiiYa4BZMjXjJSRjs0YjTJbwwoVajg=;
- b=A61GjE2ffuWqwBpD+OZgWQls8GRVLRStx2cbWGBcijrsmFU2EpxNPwIsmNkDbF3NCa
- DMkM7/K2HA5ndl6Z1s28FOgk9aAPIn3xrPEd0AC0m+GURZxTtGhJFCoipVMLuOCjxiv4
- MpgMrHLRRoz0ajgOIdpQC+l254u6nhxqd9OiRL5abrv+aojo5XZfI0XNXX8P8exH4d0l
- ydVseweiuliNYrIuLyksev39cr65b5Tw9TKiLGRWXc4JRpwkgPn0VcoHiGQ67Mln13sd
- dYrAZn49PRg2cxa33BLby2fXo6bOzuvs+wRiLBIFTMVfunIgrN/QnrEsuck6Q/70EsYx
- RfBg==
-X-Gm-Message-State: AOAM530f7ceQe9sV86oEnrS5x6GKl/aOrMGcqRisZETfetvICiWY//YJ
- dcfb0PpSr+4R0VzH/tSIHgB382XIIP7akA==
-X-Google-Smtp-Source: ABdhPJxYr8zeur/ojqRckxMAw1dD/nAidzK1XyiTo8tmKAqFLb5HEsTCuT3VlFSeinAX4OPwqUPA/w==
-X-Received: by 2002:ac8:7143:: with SMTP id h3mr25804559qtp.242.1634077454601; 
- Tue, 12 Oct 2021 15:24:14 -0700 (PDT)
+ bh=1JIjlQyYUE7NCRrwCq0STSe0/v5D9TOjWuzcfQ4h4To=;
+ b=5xOYmlxEvS+3ERHJWLmxaI816FQ8JzWX/6WqOr6z5qlokGeWBo7nUre+KdoR5vmI1B
+ apKpPGCZE9imDhiQYy41SFZ/8GnuZbB9f2xmws72rPbevK3HRkPwZg50sDI8qvngap+s
+ qXjALfaKDfsU+cx7PsBlEN5ky+A/Aa3J58tkzxOSaTsLVpmWNfGxk2HMGQsJO6hMyuuW
+ /UOs+OHBxa4AQuOuEe6XGyz+vlLEKJdi9D5WHLeBzVa73oiwqALofclT7X2v+7VDGE1X
+ z2lO3fx04V5bYQ0tRWnH2JEtbTndAawy69xsvmxdEVaKv9z+KuscjTjlT5tetQ9cVwlo
+ irvw==
+X-Gm-Message-State: AOAM532qmlrBNuohyap+eI4GvgtYNxM7yt1u58GrHXbqYnO2vL39Xno3
+ d1gNBjRPSUtAKKKr61cSFAFy+g==
+X-Google-Smtp-Source: ABdhPJw/tY5Z85U0mil68ZHeovOYnYm8HCfyC+5LOXPaGcCgCCnXSNSi02a+b+bdOlbSC85XRfZL2A==
+X-Received: by 2002:ae9:e857:: with SMTP id a84mr21847991qkg.226.1634081230835; 
+ Tue, 12 Oct 2021 16:27:10 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id i14sm6401762qka.19.2021.10.12.15.24.12
+ by smtp.gmail.com with ESMTPSA id 33sm7121642qtc.18.2021.10.12.16.27.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 12 Oct 2021 15:24:14 -0700 (PDT)
+ Tue, 12 Oct 2021 16:27:10 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3] docs: Add fuller accounting of make check prerequisites
-Date: Tue, 12 Oct 2021 17:23:02 -0500
-Message-Id: <20211012222302.157428-1-development@efficientek.com>
+Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v3 0/4] Refactor/improve cryptomount data passing to crypto
+ modules
+Date: Tue, 12 Oct 2021 18:26:25 -0500
+Message-Id: <cover.1634081029.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::831;
- envelope-from=development@efficientek.com; helo=mail-qt1-x831.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::731;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x731.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -74,189 +78,156 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Oct 2021 22:24:28 -0000
+X-List-Received-Date: Tue, 12 Oct 2021 23:27:15 -0000
 
-Many of the prerequisites for exercising the full "make check" test suite
-have not been documented. This adds them along with a note that some tests
-require elevated privileges to run.
-
-Add an incomplete list of cross compiling toolchain packages for Debian
-and trusted sources for other distro.
-
-Add statement at the start of the document to clarify that package names are
-from Debian 11.
-
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
-Changes since v2
-* Add statement noting that package name are from Debian 11.
-* Use double quotes instead of single quotes.
-* Add an incomplete list of debian cross compiler packages.
-* Mention that the qemu-system package installs all needed qemu architecture
-  packages.
-* Add ackage names for OVMF and OpenBIOS packages.
-* Separate big packages list into subgroups as list items and sort
-  alphabetically.
-
-Changes since v1
-
-* Add section on where to find cross compiling tool chains per Daniel's request.
-* Missed needed modules loop and we need fuse for ntfs and exfat (though on
-  very recent kernels the exfat module would be better to use).
-* Also, romfs, isofs, and squashfs are not required either because we don't
-  mount or use these images in loopback devices.
-* Need exfat-fuse for all but recent kernels. And exfatprogs is better
-  than exfat-utils (more compete support). But its a newer package, so
-  may not be available on older systems. 
-* g++ package is needed to build some tests.
-* Gawk is not strictly needed, in that testing will work, but the process
-  will complain without it.
+Updates since v2:
+* Add space after function name in function calls
+* Add comments for members of struct grub_cryptomount_args
+* Correct commit message for patch #4
 
 ---
-Interdiff against v2:
-  diff --git a/INSTALL b/INSTALL
-  index bb086a902..fe09b04ae 100644
-  --- a/INSTALL
-  +++ b/INSTALL
-  @@ -4,6 +4,9 @@ This is the GRUB.  Welcome.
-   
-   This file contains instructions for compiling and installing the GRUB.
-   
-  +Where this document refers to packages names, they are named according to the
-  +Debian 11 package repositories.
-  +
-   The Requirements
-   ================
-   
-  @@ -46,33 +49,41 @@ need the following.
-   * Autoconf 2.63 or later
-   * Automake 1.11 or later
-   
-  -Cross compiling tool chains can be found at the following trusted sites:
-  +Your distro may package cross-compiling toolchains such as the following
-  +incomplete list on Debian: gcc-aarch64-linux-gnu, gcc-arm-linux-gnueabihf,
-  +gcc-mipsel-linux-gnu, and mingw-w64.
-  +
-  +More cross compiling tool chains can be found at the following trusted sites:
-   
-   * https://mirrors.kernel.org/pub/tools/crosstool/
-   * https://toolchains.bootlin.com/
-   
-   Prerequisites for make-check:
-   
-  -* qemu, specifically the binary 'qemu-system-ARCH' where ARCH is the
-  -  architecture GRUB has been built for
-  -* OVMF, for EFI platforms
-  -* OpenBIOS, for ieee1275 platforms
-  +* qemu, specifically the binary "qemu-system-ARCH" where ARCH is the
-  +  architecture GRUB has been built for. The "qemu-system" package on Debian
-  +  will install all needed qemu architectures.
-  +* OVMF, for EFI platforms (packages ovmf, ovmf-ia32, qemu-efi-arm, and
-  +  qemu-efi-aarch64)
-  +* OpenBIOS, for ieee1275 platforms (packages openbios-ppc and openbios-sparc)
-   * xorriso 1.2.9 or later, for grub-mkrescue and grub-shell
-   * wamerican, for grub-fs-tester
-   * mtools, FAT tools for EFI platforms
-   
-   * If running a Linux kernel the following modules must be loaded:
-  -  - fuse, loop, minix, hfs, mac-roman, hfsplus, reiserfs, xfs, f2fs, btrfs,
-  -    nilfs2, jfs, fat, ext4, udf
-  +  - fuse, loop
-  +  - btrfs, ext4, f2fs, fat, hfs, hfsplus, jfs, mac-roman, minix, nilfs2,
-  +    reiserfs, udf, xfs
-     - On newer kernels, the exfat kernel modules may be used instead of the
-       exfat FUSE filesystem.
-   * The following are debian named packages required mostly for the full
-  -  suite of filesystem testing (but some are needed by other tests as well
-  -  - tar, cpio, gzip, lzop, xz-utils, parted, util-linux, squashfs-tools,
-  -    zfs-fuse, dosfstools, exfatprogs, ntfs-3g, e2fsprogs, btrfs-progs,
-  -    xfsprogs, hfsprogs, recode, jfsutils, reiserfsprogs, udftools,
-  -    nilfs-tools, f2fs-tools, genromfs, attr, g++, gawk
-  +  suite of filesystem testing (but some are needed by other tests as well):
-  +  - btrfs-progs, dosfstools, e2fsprogs, exfatprogs, f2fs-tools, genromfs,
-  +    hfsprogs, jfsutils, nilfs-tools, ntfs-3g, reiserfsprogs, squashfs-tools,
-  +    reiserfsprogs, udftools, xfsprogs, zfs-fuse
-     - exfat-fuse, if not using the exfat kernel module
-  +  - gzip, lzop, xz-utils
-  +  - attr, cpio, g++, gawk, parted, recode, tar, util-linux
-   
-   Note that `make check' will run and many tests may complete successfully
-   with only a subset of these prerequisites. However, some tests may be
+This patch series refactors the way cryptomount passes data to the crypto
+modules. Currently, the method has been by global variable and function call
+argument, neither of which are ideal. This method passes data via a
+grub_cryptomount_args struct, which can be added to over time as opposed to
+continually adding arguments to the cryptodisk recover_key (as is being
+proposed in the keyfile and detached header patches).
 
- INSTALL | 43 +++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 41 insertions(+), 2 deletions(-)
+The infrastructure is implemented in patch #1 along with adding a new -p
+parameter to cryptomount partly as an example to show how a password would be
+passed to the crypto module backends. The backends do nothing with this data
+in this patch, but print a message saying that sending a password is
+unimplemented.
 
-diff --git a/INSTALL b/INSTALL
-index 5e152b71f..fe09b04ae 100644
---- a/INSTALL
-+++ b/INSTALL
-@@ -4,6 +4,9 @@ This is the GRUB.  Welcome.
- 
- This file contains instructions for compiling and installing the GRUB.
- 
-+Where this document refers to packages names, they are named according to the
-+Debian 11 package repositories.
-+
- The Requirements
- ================
- 
-@@ -46,10 +49,45 @@ need the following.
- * Autoconf 2.63 or later
- * Automake 1.11 or later
- 
-+Your distro may package cross-compiling toolchains such as the following
-+incomplete list on Debian: gcc-aarch64-linux-gnu, gcc-arm-linux-gnueabihf,
-+gcc-mipsel-linux-gnu, and mingw-w64.
-+
-+More cross compiling tool chains can be found at the following trusted sites:
-+
-+* https://mirrors.kernel.org/pub/tools/crosstool/
-+* https://toolchains.bootlin.com/
-+
- Prerequisites for make-check:
- 
--* qemu, specifically the binary 'qemu-system-i386'
-+* qemu, specifically the binary "qemu-system-ARCH" where ARCH is the
-+  architecture GRUB has been built for. The "qemu-system" package on Debian
-+  will install all needed qemu architectures.
-+* OVMF, for EFI platforms (packages ovmf, ovmf-ia32, qemu-efi-arm, and
-+  qemu-efi-aarch64)
-+* OpenBIOS, for ieee1275 platforms (packages openbios-ppc and openbios-sparc)
- * xorriso 1.2.9 or later, for grub-mkrescue and grub-shell
-+* wamerican, for grub-fs-tester
-+* mtools, FAT tools for EFI platforms
-+
-+* If running a Linux kernel the following modules must be loaded:
-+  - fuse, loop
-+  - btrfs, ext4, f2fs, fat, hfs, hfsplus, jfs, mac-roman, minix, nilfs2,
-+    reiserfs, udf, xfs
-+  - On newer kernels, the exfat kernel modules may be used instead of the
-+    exfat FUSE filesystem.
-+* The following are debian named packages required mostly for the full
-+  suite of filesystem testing (but some are needed by other tests as well):
-+  - btrfs-progs, dosfstools, e2fsprogs, exfatprogs, f2fs-tools, genromfs,
-+    hfsprogs, jfsutils, nilfs-tools, ntfs-3g, reiserfsprogs, squashfs-tools,
-+    reiserfsprogs, udftools, xfsprogs, zfs-fuse
-+  - exfat-fuse, if not using the exfat kernel module
-+  - gzip, lzop, xz-utils
-+  - attr, cpio, g++, gawk, parted, recode, tar, util-linux
-+
-+Note that `make check' will run and many tests may complete successfully
-+with only a subset of these prerequisites. However, some tests may be
-+skipped or fail due to missing prerequisites.
- 
- Configuring the GRUB
- ====================
-@@ -101,7 +139,8 @@ The simplest way to compile this package is:
-   6. Type `make' to compile the package.
- 
-   7. Optionally, type `make check' to run any self-tests that come with
--     the package.
-+     the package.  Note that many of the tests require root privileges in
-+     order to run.
- 
-   8. Type `make install' to install the programs and any data files and
-      documentation.
+Patch #2 takes advantage of this new data passing mechanism to refactor the
+essentially duplicated code in each crypto backend module for inputting the
+password and puts that functionality in the cryptodisk code. Conceptually,
+the crypto backends should not be getting user input anyway.
+
+Patch #3 gets rid of some long time globals in cryptodisk, moving them
+into the passed struct.
+
+Patch #4 removes the found_uuid flag from the cargs struct, which is not
+needed because the same information can be obtained from the return value
+of grub_device_iterate.
+
+My intention is for this patch series to lay the foundation for an improved
+patch series providing detached header and keyfile support (I already have
+the series updated and ready to send once this is accepted). I also believe
+tha this will somewhat simplify the patch series by James Bottomley in
+passing secrets to the crypto backends.
+
+Glenn
+
+Glenn Washburn (4):
+  cryptodisk: Add infrastructure to pass data from cryptomount to
+    cryptodisk modules
+  cryptodisk: Refactor password input out of crypto dev modules into
+    cryptodisk
+  cryptodisk: Move global variables into grub_cryptomount_args struct
+  cryptodisk: Remove unneeded found_uuid from cryptomount args
+
+ grub-core/disk/cryptodisk.c | 108 ++++++++++++++++++++++++------------
+ grub-core/disk/geli.c       |  35 ++++--------
+ grub-core/disk/luks.c       |  37 ++++--------
+ grub-core/disk/luks2.c      |  33 ++++-------
+ include/grub/cryptodisk.h   |  19 ++++++-
+ 5 files changed, 120 insertions(+), 112 deletions(-)
+
+Range-diff against v2:
+1:  475bf7e9e ! 1:  83112518f cryptodisk: Add infrastructure to pass data from cryptomount to cryptodisk modules
+    @@ grub-core/disk/cryptodisk.c: static grub_err_t
+     +  if (state[3].set) /* password */
+     +    {
+     +      cargs.key_data = (grub_uint8_t *) state[3].arg;
+    -+      cargs.key_len = grub_strlen(state[3].arg);
+    ++      cargs.key_len = grub_strlen (state[3].arg);
+     +    }
+     +
+        have_it = 0;
+2:  a0c0694fc ! 2:  65a18c5e8 cryptodisk: Refactor password input out of crypto dev modules into cryptodisk
+    @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_scan_device_real (const char *name,
+     +	    ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
+     +	    goto error;
+     +	  }
+    -+	cargs->key_len = grub_strlen((char *) cargs->key_data);
+    ++	cargs->key_len = grub_strlen ((char *) cargs->key_data);
+     +      }
+     +
+     +    ret = cr->recover_key (source, dev, cargs);
+    @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_scan_device_real (const char *name,
+     +  if (askpass)
+     +    {
+     +      cargs->key_len = 0;
+    -+      grub_free(cargs->key_data);
+    ++      grub_free (cargs->key_data);
+     +    }
+     +  return ret;
+      }
+3:  419f114d8 ! 3:  fed38b3dc cryptodisk: Move global variables into grub_cryptomount_args struct
+    @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_scan_device (const char *name,
+      
+      static grub_err_t
+     @@ grub-core/disk/cryptodisk.c: grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+    -       cargs.key_len = grub_strlen(state[3].arg);
+    +       cargs.key_len = grub_strlen (state[3].arg);
+          }
+      
+     -  have_it = 0;
+    @@ include/grub/cryptodisk.h: typedef gcry_err_code_t
+      
+      struct grub_cryptomount_args
+      {
+    ++  /* scan: Flag to indicate that only bootable volumes should be decrypted */
+     +  grub_uint32_t check_boot : 1;
+     +  grub_uint32_t found_uuid : 1;
+    ++  /* scan: Only volumes matching this UUID should be decrpyted */
+     +  char *search_uuid;
+    ++  /* recover_key: Key data used to decrypt voume */
+        grub_uint8_t *key_data;
+    ++  /* recover_key: Length of key_data */
+        grub_size_t key_len;
+      };
+    + typedef struct grub_cryptomount_args *grub_cryptomount_args_t;
+     @@ include/grub/cryptodisk.h: struct grub_cryptodisk_dev
+        struct grub_cryptodisk_dev *next;
+        struct grub_cryptodisk_dev **prev;
+4:  e6e1e8bc3 ! 4:  854709929 cryptodisk: Remove unneeded found_uuid from cryptomount args
+    @@ Commit message
+         iff grub_cryptodisk_scan_device returns 1. And grub_cryptodisk_scan_device
+         will only return 1 if a search_uuid has been specified and a cryptodisk was
+         successfully setup by a crypto-backend. So the return value of
+    -    grub_cryptodisk_scan_device is equivalent to found_uuid.
+    +    grub_cryptodisk_scan_device is almost equivalent to found_uuid, with the
+    +    exception of the case where a mount is requested or an already opened
+    +    crypto device.
+    +
+    +    With this change grub_device_iterate will return 1 when
+    +    grub_cryptodisk_scan_device when a crypto device is successfully decrypted
+    +    or when the source device has already been successfully opened. Prior to
+    +    this change, trying to mount an already successfully opened device would
+    +    trigger an error with the message "no such cryptodisk found", which is at
+    +    best misleading. The mount should silently succeed in this case, which is
+    +    what happens with this patch.
+     
+      ## grub-core/disk/cryptodisk.c ##
+     @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_scan_device_real (const char *name,
+    @@ grub-core/disk/cryptodisk.c: grub_cmd_cryptomount (grub_extcmd_context_t ctxt, i
+          }
+     
+      ## include/grub/cryptodisk.h ##
+    -@@ include/grub/cryptodisk.h: typedef gcry_err_code_t
+    - struct grub_cryptomount_args
+    +@@ include/grub/cryptodisk.h: struct grub_cryptomount_args
+      {
+    +   /* scan: Flag to indicate that only bootable volumes should be decrypted */
+        grub_uint32_t check_boot : 1;
+     -  grub_uint32_t found_uuid : 1;
+    +   /* scan: Only volumes matching this UUID should be decrpyted */
+        char *search_uuid;
+    -   grub_uint8_t *key_data;
+    -   grub_size_t key_len;
+    +   /* recover_key: Key data used to decrypt voume */
 -- 
 2.27.0
 
