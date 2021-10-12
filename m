@@ -1,154 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1maNeB-000864-4S
-	for mharc-grub-devel@gnu.org; Tue, 12 Oct 2021 15:41:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56524)
+	id 1maOTu-0006de-Pm
+	for mharc-grub-devel@gnu.org; Tue, 12 Oct 2021 16:34:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39176)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1maNe9-00085V-Rv
- for grub-devel@gnu.org; Tue, 12 Oct 2021 15:41:09 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:33480)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1maNe6-0007Rj-Ab
- for grub-devel@gnu.org; Tue, 12 Oct 2021 15:41:09 -0400
-Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 19CItZnC013010; 
- Tue, 12 Oct 2021 19:40:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2021-07-09;
- bh=w9uKuWbYL5duY7ge7kS8/SnCcIXicZIh99YAu/vwd4E=;
- b=BnrvOMElRAe7mV+iHaPKx8ZDI/iaPSwPWiVSdAIGoGBN4eE4OHH2qr+1Ih7URrNWbZcR
- poMC8AO4YflVgCtsIA/r1CSv/cD9n97E+fWhpxRMDEL2NffRyflpp4yLm+m/I4iEzmS5
- xMCpbl1ImPqt4vkyhXgGXSoceNoHVvEXy79uaDdzRvMQ4j52AaU1R6XA/6M5JMqfpgp2
- qSsM1yY7t2vnvPhUbuTmwNKNiCkFyba9+kcc5kMU7uLWEdclxtPOf0QODwm26ccXEULF
- Jdhx5Ns/KNDVxRDKXFiX8cKRnGpVPqK6fNsdh+E3PjVbWk34aSEtv0RaJBBbVSp04brp yA== 
-Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
- by mx0b-00069f02.pphosted.com with ESMTP id 3bmpwnavgj-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 12 Oct 2021 19:40:57 +0000
-Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
- by userp3020.oracle.com (8.16.1.2/8.16.1.2) with SMTP id 19CJV8sD157770;
- Tue, 12 Oct 2021 19:40:56 GMT
-Received: from nam04-mw2-obe.outbound.protection.outlook.com
- (mail-mw2nam08lp2177.outbound.protection.outlook.com [104.47.73.177])
- by userp3020.oracle.com with ESMTP id 3bkyvas38n-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 12 Oct 2021 19:40:55 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=RUoIenCCJkO7DRzo6skhp6P1SyZapEPixjphujI7vKWLvS23ZwLPUtpcP8tQIPPgO4fA1aylLpWOzhFcayhYOjWVcQpAyR47XeWNRcegJl1bE7ewhQvhTtrWx4tREirMKtSBNbQZnpVSPQ3tBllIMxFyJ6uR3bvluH438SyRLqNqyvE+dRF7AeRIe6uQeR5WBfCJUDKhX25v2riM47cRROBp6VX6styUDJbDrUjx2ww31adfsOm0VKpU70zzSIB5yj9Zi5f5Qn8ewcWnqCGwREGeyXjDbjMicAEmqzo4bVoVs4k8FeF/GdePt+6kOpgGoF5JDZ4T+MXNQ1dyGL+oOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w9uKuWbYL5duY7ge7kS8/SnCcIXicZIh99YAu/vwd4E=;
- b=OU4++k0tyWEfQuT1Kwyr11PpN9o4joeA+sz8IxFN8sxzErb+nNLwPvIXXpalTBzmcY1Gvz2qXr+RNibET7/u7ekI8Tsd7fi56Wom6flPxIAZEfd6OqydADt6uKKXrJyaRkYGDOsXN5e+rFv7cY5WXtSwZmGZwinthCLvXTtF1t2uF9uKCq3v2p7CATVochfjKoYSCPOirJFlPBWLsxaS38HW6bHpt/2xzqsX/a1qSNjyzF6JM+4s/p/Oxjm5Zp+dMff2mnaOlC2eo2ADQS4nvqleD7pxBbRixfDGeaSuc64nczh0f20HsbCAb0m6duxtRoM0OwEKH7Mu0lND+gEmFw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1maOTs-0006dT-Pq
+ for grub-devel@gnu.org; Tue, 12 Oct 2021 16:34:36 -0400
+Received: from mail-qt1-x82a.google.com ([2607:f8b0:4864:20::82a]:36718)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1maOTq-0008Ux-5a
+ for grub-devel@gnu.org; Tue, 12 Oct 2021 16:34:36 -0400
+Received: by mail-qt1-x82a.google.com with SMTP id b12so614557qtq.3
+ for <grub-devel@gnu.org>; Tue, 12 Oct 2021 13:34:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=w9uKuWbYL5duY7ge7kS8/SnCcIXicZIh99YAu/vwd4E=;
- b=nGuOP/q7yVI9sqAsOkPJmdF6lnwuRsSuXx3qdO20UUwXVlgWOHlzx7gU+YMF/yEgVhYlrnZf4LaRluNz5teUWFMicq9Q6DalAb0ylpK6T4IDMo4151mFznVt0LqqkB7LhdQ2KL4KKGjE8KHI9xeDsiH3fBMrMzT/NPD7IjT3k6w=
-Authentication-Results: efficientek.com; dkim=none (message not signed)
- header.d=none; efficientek.com; dmarc=none action=none header.from=oracle.com; 
-Received: from CO6PR10MB5426.namprd10.prod.outlook.com (2603:10b6:5:35e::22)
- by MW4PR10MB5837.namprd10.prod.outlook.com (2603:10b6:303:18d::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4608.14; Tue, 12 Oct
- 2021 19:40:53 +0000
-Received: from CO6PR10MB5426.namprd10.prod.outlook.com
- ([fe80::8ce2:5d61:63af:eb84]) by CO6PR10MB5426.namprd10.prod.outlook.com
- ([fe80::8ce2:5d61:63af:eb84%9]) with mapi id 15.20.4587.026; Tue, 12 Oct 2021
- 19:40:53 +0000
-Date: Tue, 12 Oct 2021 21:40:45 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Glenn Washburn <development@efficientek.com>
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=HY9ohuVLY6xB6LwXicaO1a7DLH4B/1yMDsY3upO8dTI=;
+ b=sorG3PKwhas474DU7cRZF6AkkdFvVK4UBLE3wyFwj9WBPjfK4Rt3P8p+41YnMuHbNL
+ oRj90oBpWf8uKrAVlsX9WshxQKHorefzOE9VDTfQQH+lMwerhx5ENTCAh/jp7TPOU8vw
+ kPUU4l3mH6jzAhGOl3gIFrFmBwgDsDc/vJMHpNSjcHEpVBLClqfYeiBhNIz/P0yct1PM
+ Jys+PbVUoxNaMpNgGcEmQ+SebBeHD4yIvzPvwAyoae77/VzfvyTmK1utbRLFrjHrlGNx
+ yFdJA3oxjqyBfpFiAzBmZT6FbrrlQ/Hxr7X4E1gCY5C2B2WfluOgimJSV7+DiVWWQyvt
+ 6cPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=HY9ohuVLY6xB6LwXicaO1a7DLH4B/1yMDsY3upO8dTI=;
+ b=uzErJMZ6Im2LAeaywt8ZfMazCaQGqtXsQrACSQPELco0JIbeNQ4QByxKshPbLvdkuf
+ GfMdQJmlpOkBdAFHUKY0aiy70eYAJ0SvWZktoNd823HG4+I3C+twxgc2FwFyUisTP8vR
+ k/MergMdS7iu0pYR2oF0x69/CZ1rk7ekDLm+QNR8eFJtMdnStCu/6Q62rg6V2pTdiAsX
+ u9t6in/aGdjC4zoy8B1xNN0BZfJ3ea3OwUE/RTUHf2RqMcD17ZihqblVfuLWuJHdW2mp
+ c2mzWSYDluNg3KNUvuYcQAEGzlWMjETX9ngSfvlIZKsHdFpCE28GYURrTJX7x6SuM5S5
+ UuOA==
+X-Gm-Message-State: AOAM5317Ncj6cFNZ3/KqtMpOEvjyxR+LeYqiIipnOtOjQ1F63CvMWTDh
+ 6glYpvnNKFQ7R7QIJq0eG0BwbVi76J7xow==
+X-Google-Smtp-Source: ABdhPJxN4fQ9gCIOgq71oQDlXKAmoUqEfL48JTOhOenfswnBdeWHp7tWlbJo+smsrSwdYpBcTpymxA==
+X-Received: by 2002:a05:622a:130c:: with SMTP id
+ v12mr5594961qtk.120.1634070872469; 
+ Tue, 12 Oct 2021 13:34:32 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id h66sm6270215qkc.5.2021.10.12.13.34.31
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 12 Oct 2021 13:34:32 -0700 (PDT)
+Date: Tue, 12 Oct 2021 15:34:24 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v3 2/4] tests: Do not occlude subshell error codes
-Message-ID: <20211012194045.amuqfv57rivuyrbq@tomti.i.net-space.pl>
-References: <20211007203327.159098-1-development@efficientek.com>
- <20211007203327.159098-3-development@efficientek.com>
- <20211011142046.dgf4bh5mz3znanrk@tomti.i.net-space.pl>
- <20211011130617.5f0368db@crass-HP-ZBook-15-G2>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20211011130617.5f0368db@crass-HP-ZBook-15-G2>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-ClientProxiedBy: AM6P192CA0104.EURP192.PROD.OUTLOOK.COM
- (2603:10a6:209:8d::45) To CO6PR10MB5426.namprd10.prod.outlook.com
- (2603:10b6:5:35e::22)
+Subject: Re: [PATCH v2] docs: Add fuller accounting of make check prerequisites
+Message-ID: <20211012153424.7ce947c0@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211011152718.j6c3agoqjqet7oab@tomti.i.net-space.pl>
+References: <20211005054504.9990-1-development@efficientek.com>
+ <20211005160810.sp7qonjc3h7j2cou@tomti.i.net-space.pl>
+ <20211008131007.4cf59289@crass-HP-ZBook-15-G2>
+ <20211011152718.j6c3agoqjqet7oab@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Received: from tomti.i.net-space.pl (84.10.22.86) by
- AM6P192CA0104.EURP192.PROD.OUTLOOK.COM (2603:10a6:209:8d::45) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.4608.15 via Frontend Transport; Tue, 12 Oct 2021 19:40:51 +0000
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 34484996-5121-4f07-af2e-08d98db83390
-X-MS-TrafficTypeDiagnostic: MW4PR10MB5837:
-X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <MW4PR10MB583704709692B88BF208E282E3B69@MW4PR10MB5837.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: q+qYzNIlUxaf9Egrx+7pWWuiBInf1PL9tXbugH2VxfZtizhDv9FjwUm3bQG37Rq6/eOttCOqNoPxWT+8VOEK2or4mu37pJ8PbcGKESYXKkWHHLu3t0cfi38qDzYYI24DI1i8fcl6giqWNyupFENKiDL/00IvD2xj3JNYOgagxzGD5FZsHQrfJunjB/ZX0srVox/mK/uRilKnyzAAnlbAtookKZE2SrEWGtaWliiR+lvQ7mpUPk6lTWc97mEdErLGplpli9V9veyxAKah3wDjCc+EQsO9Kfy9Kq884xtU6UzJ7BEWtWeYNJDftrUsGjUZizQUUIUEj2D7QbYo1eUrnluyfkPXRGY1n7acJ+16aVU3JURWOSW5Ysz16CIxeFOsUSZEJ/8P/Z4eAvtSslTtDfzUp3j8YBmKADkRJ2mTnzqdzzoOVqtJlFJNGw4H+RdWpNHn30YUSwmcLkNg8ZhPIJvIpIjspwKZ1k9+7A5tMMBPuV/7FQZbRkD+XmppmtmyXAhp+C27wR/SbS9+fAgXaGGgQdWgXZXv4NIrwi0Qu5zhTKT/WbONSB9aOFflhQp++OFeTTeBCJoHHhGet/oz0q41OtJNlnMr+FAOswYW9AGx45Mx+e2TBJhRMgd80d6qVujtISKTrX9pZHI10TTZmeQQxKU3ds4zGPTrNr8DttBcfllD38TVS3HTz156KEeNqMEAMokHsvku1q6ScOOyfA==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO6PR10MB5426.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(38100700002)(186003)(8936002)(38350700002)(956004)(55016002)(6916009)(26005)(6666004)(6506007)(86362001)(508600001)(316002)(66556008)(66946007)(5660300002)(7696005)(52116002)(66476007)(2906002)(83380400001)(8676002)(44832011)(4326008)(1076003)(9686003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?En6M+1lzZNtgCWcl4uLA2zxAB7LXnlWwuRCuZZQUiRJ8yMJt1xjvFU5g4xzb?=
- =?us-ascii?Q?qv7fVu7+bN/ORpVSsP06pOo4bl+jr4r2xb5cfnjouLY6AFwfK/2uN4/d1nOz?=
- =?us-ascii?Q?xoAOioedb8Moy1O4PkAmo8FFM7R9u9UGxR1MnAVrnLAt4wKqhfF1ZTV36t2W?=
- =?us-ascii?Q?7lGtFv17lDE9t8N+5mmMdN+sNiAX9TzklDv18fWepvlC0ESJnPcqTQeRpsje?=
- =?us-ascii?Q?F+8lc0FFGPOGxt70iG2Uchv4kbltMz5QUi57Yy2lHeoSafbq25ceb4NNUZfd?=
- =?us-ascii?Q?hEk2HNiecVmwtKypV4uysBsQlFVxHYkmg2YB/2FE2Cs5NiqHUSBeSTOhiqtF?=
- =?us-ascii?Q?EffMhQwJLACYTtINK25OV1HrRRNKhcLWDAiPVrzBqB/2euRPr13l9NjWrrJe?=
- =?us-ascii?Q?8J1sawrPNEOS/Z3CGsa2eUll2MNRZUYXK5OnkZ8XO9CDi8KmtdXf1x8VECq7?=
- =?us-ascii?Q?VA5j/Ivs7KGztva1uL/V8V+XxvDz2je4dYPnIci3iFJqmlM7mXtt+TqEGcEf?=
- =?us-ascii?Q?mdQtdhZaqIAsevu70vRjk2ncHWpfTVsvkvsmT25ku1KsPh6wUhpSKrFLtrGV?=
- =?us-ascii?Q?VpgHFB9Vs5CMTEJMOy+IATbqhDNv9a8GIB1mDRHOggVOCP8zlu//uzCqQIXU?=
- =?us-ascii?Q?HpX/LP8+ThU43sRPiOEgRYWj2IqG9/d1LyrL+HGIDIko+UCn7JDxexn2+qbL?=
- =?us-ascii?Q?Uk1jveGVj8SJfKZKJgeJlg2NtutXmbJJ6D5xyfXBY1jl6LM7AVOd1Sh2uGJl?=
- =?us-ascii?Q?fxdmFzX6Jj6geSTBzEHW2inkjHAvSKdbouWA1BjXYKH5V+TDwixf+WvF2/Rn?=
- =?us-ascii?Q?9soH3vtfK/rreflQWYvzrQ7f3rB3BWb+6PZ2YBMXHSDL890lD+EEJsV62Ycc?=
- =?us-ascii?Q?xvhKCR7qyAzQRZygfOyFI1Z5ahL/4CI/ftu9rFTbZUmX7uyQ6GgE8F3E0Pi+?=
- =?us-ascii?Q?kLhWPO0C+mjOtSpeJHwEgHjWfVVi/HqR2Dx/EtXPvB1h/HBO8FVEBor6M788?=
- =?us-ascii?Q?5fK6h58nW2FrGouZU8+/bFduorSZea22jPlqfiYgwNwjrpxs/DLkvsqCgXIZ?=
- =?us-ascii?Q?Lh2cS0kWZllfPQedMs3sCtcoBWISah67vsTi0yw3HQKzcCc5TTrYBXavpreA?=
- =?us-ascii?Q?TvoBx3Tv73+9SfqSjRwwj6fWFER+RwSjH2iB4qixKIyK4c3+eCYX9K7JE8LL?=
- =?us-ascii?Q?BdFLT8FDwFTkXjjTdaCVj1ABIQNqknoKTYoSSwd3KzL3AIDi2K3Lu7WCIrzU?=
- =?us-ascii?Q?FM1vrVLZzWrKNc8Q1Py13LR3DaXO/3mfecia6w6TD67IUKZh9GcbbjKEDSd+?=
- =?us-ascii?Q?A0IsSa+0IHsU2x8Y1IcEleZ4?=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34484996-5121-4f07-af2e-08d98db83390
-X-MS-Exchange-CrossTenant-AuthSource: CO6PR10MB5426.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Oct 2021 19:40:52.9997 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Am5wQbiBHrjth4KqNiDNRWaFTJBWDBRselDxvM4ANQTCUCzxhghVhiojlnheOB1ZCOeDydekxLRcj0Bpk6kh8A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR10MB5837
-X-Proofpoint-Virus-Version: vendor=nai engine=6300 definitions=10135
- signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- malwarescore=0
- adultscore=0 bulkscore=0 mlxscore=0 spamscore=0 mlxlogscore=999
- phishscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2109230001 definitions=main-2110120104
-X-Proofpoint-GUID: ikO8v-A1ygnBeI-Mu5qXGfpMRNNQOIdj
-X-Proofpoint-ORIG-GUID: ikO8v-A1ygnBeI-Mu5qXGfpMRNNQOIdj
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -8
-X-Spam_score: -0.9
-X-Spam_bar: /
-X-Spam_report: (-0.9 / 5.0 requ) DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, MSGID_FROM_MTA_HEADER=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -162,100 +81,262 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Oct 2021 19:41:10 -0000
+X-List-Received-Date: Tue, 12 Oct 2021 20:34:37 -0000
 
-On Mon, Oct 11, 2021 at 01:06:17PM -0500, Glenn Washburn wrote:
-> On Mon, 11 Oct 2021 16:20:46 +0200
-> Daniel Kiper <daniel.kiper@oracle.com> wrote:
->
-> > On Thu, Oct 07, 2021 at 03:33:25PM -0500, Glenn Washburn wrote:
-> > > When a subshell's output is used as input to a "simple command", its return
+On Mon, 11 Oct 2021 17:27:19 +0200
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-I think you should move "(usually the test command)" from below here
-and/or add definition of "simple command".
-
-> > > code is not checked. These subshells contain an execution of the grub-shell
-> > > script which does the work of the actual test. If grub-shell returns an
->
-> This "grub-shell" should be "subshell"
->
-> > > error code, the test should fail. So refactor to not have the subshell which
-> > > contains grub-shell be direct input into a simple command (usually the test
->
-> This "grub-shell" is correct, as far as I can tell.
->
-> > > command). Mostly this is accomplished by having the output first go to a
-> > > shell variable, and then using the shell variable in the simple command.
-> > >
-> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > ---
-> > >  tests/ahci_test.in          | 7 ++++++-
-> > >  tests/cdboot_test.in        | 3 ++-
-> > >  tests/core_compress_test.in | 6 ++++--
-> > >  tests/ehci_test.in          | 7 ++++++-
-> > >  tests/fddboot_test.in       | 3 ++-
-> > >  tests/gzcompress_test.in    | 3 ++-
-> > >  tests/hddboot_test.in       | 3 ++-
-> > >  tests/lzocompress_test.in   | 3 ++-
-> > >  tests/netboot_test.in       | 3 ++-
-> > >  tests/ohci_test.in          | 7 ++++++-
-> > >  tests/pata_test.in          | 3 ++-
-> > >  tests/uhci_test.in          | 7 ++++++-
-> > >  tests/xzcompress_test.in    | 3 ++-
-> > >  13 files changed, 44 insertions(+), 14 deletions(-)
-> > >
-> > > diff --git a/tests/ahci_test.in b/tests/ahci_test.in
-> > > index 9b1d85df4..1e4e3e443 100644
-> > > --- a/tests/ahci_test.in
-> > > +++ b/tests/ahci_test.in
-> > > @@ -41,7 +41,12 @@ echo "hello" > "$outfile"
-> > >
-> > >  tar cf "$imgfile" "$outfile"
-> > >
-> > > -if [ "$(echo "nativedisk; source '(ahci0)/$outfile';" | "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none -device ahci,id=ahci -device ide-hd,drive=disk,bus=ahci.0 " | tail -n 1)" != "Hello World" ]; then
-> > > +v=$(echo "nativedisk; source '(ahci0)/$outfile';" |
-> > > +    "${grubshell}" --qemu-opts="-drive id=disk,file=$imgfile,if=none
-> > > +				-device ahci,id=ahci
-> > > +				-device ide-hd,drive=disk,bus=ahci.0" |
-> > > +    tail -n 1)
+> On Fri, Oct 08, 2021 at 01:10:07PM -0500, Glenn Washburn wrote:
+> > On Tue, 5 Oct 2021 18:08:10 +0200
+> > Daniel Kiper <dkiper@net-space.pl> wrote:
 > >
-> > The first change partially contradicts what you said in the commit
-> > message. I had to take a look at the patch #3 to understand why you did
-> > not drop "tail -n 1". I think the commit message should be clarified in
-> > a such way which does not require referring to another patch to
-> > understand this one.
->
-> Yep, mix up. Please see correction above to see if it removes the
-> contradiction you're seeing. The intent was not to refer to a further
-> patch.
-
-I think it improves situation a bit. If you could think how to reword
-this commit message in general that (probably) would be better.
-
-> > > +if [ "$v" != "Hello World" ]; then
-> > >     rm "$imgfile"
-> > >     rm "$outfile"
-> > >     exit 1
-> > > diff --git a/tests/cdboot_test.in b/tests/cdboot_test.in
-> > > index 75acdfedb..7229f79fb 100644
-> > > --- a/tests/cdboot_test.in
-> > > +++ b/tests/cdboot_test.in
-> > > @@ -34,6 +34,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-> > >  	exit 0;;
-> > >  esac
+> > > On Tue, Oct 05, 2021 at 12:45:04AM -0500, Glenn Washburn wrote:
+> > > > Many of the prerequisites for exercising the full `make check' test suite
 > > >
-> > > -if [ "$(echo hello | "${grubshell}" --boot=cd)" != "Hello World" ]; then
-> > > +v=`echo hello | "${grubshell}" --boot=cd`
+> > > I would prefer if you are more consistent and use "" instead of `' or '' everywhere.
 > >
-> > I would prefer if you are more consistent and use "$(...)" instead of "`...`".
-> > The former looks more common in these scripts.
->
-> Yep, I agree and prefer in general the former style. Not sure, why I
-> changed style there. I see its done in a few places. Want me to just
-> resend this patch or the whole series?
+> > I was following a pre-existing convention from the INSTALL file itself.
+> > I generally prefer '' because its easier and more natural for me. I'll
+> > update to use ''.
+> 
+> OK, I understand you are native English speaker. Am I right? So, could
+> you explain to me a difference between "", `' and '' for you guys?
 
-I think it would be easier for me if you could merge v3 with v2 patch
-series and repost as one batch.
+Yes, I'm a native English speaker, and I don't think I can explain the
+difference fully. From what I've gathered the `' is a tradition that
+pre-dates me and seems to only be used in software documentation
+(mostly GNU stuff). I'd be curious to know the rationale behind its use
+as well. A wild guess that just came to me is that `' is used to
+indicate commands because the `` is interpreted as a command by various
+shells. But `` is not used to prevent the command from accidentally be
+run if the test is interpreted by the shell. So just the first ` is
+used to note that it is a command and ' is used to end because its
+visually close to `.
 
-Daniel
+As far as I'm aware, '' isn't used much in normal English text as the
+single quote is used as an apostrophe to indicate possession mostly.
+Double quotes, "", are used to indicate speech or text pulled verbatim
+from another source. As an aside, I do like the idea of use `` for
+commands because it means code in markdown and also
+
+I misread your previous response, and thought you were asking for me to
+choose between `' and '', instead of requesting the use of "". I'm fine
+with using "".
+
+> 
+> > > > have not been documented. This adds them along with a note that some tests
+> > > > require elevated privileges to run.
+> > > >
+> > > > Also add documentation on trusted sources for finding cross compiling tool
+> > > > chains.
+> > > >
+> > > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > > ---
+> > > > Changes since v1
+> > > >
+> > > > * Add section on where to find cross compiling tool chains per Daniel's request.
+> > > > * Missed needed modules loop and we need fuse for ntfs and exfat (though on
+> > > >   very recent kernels the exfat module would be better to use).
+> > > > * Also, romfs, isofs, and squashfs are not required either because we don't
+> > > >   mount or use these images in loopback devices.
+> > > > * Need exfat-fuse for all but recent kernels. And exfatprogs is better
+> > > >   than exfat-utils (more compete support). But its a newer package, so
+> > > >   may not be available on older systems.
+> > > > * g++ package is needed to build some tests.
+> > > > * Gawk is not strictly needed, in that testing will work, but the process
+> > > >   will complain without it.
+> > > >
+> > > > ---
+> > > > Interdiff against v1:
+> > > >   diff --git a/INSTALL b/INSTALL
+> > > >   index 25e3740ff..bb086a902 100644
+> > > >   --- a/INSTALL
+> > > >   +++ b/INSTALL
+> > > >   @@ -46,6 +46,11 @@ need the following.
+> > > >    * Autoconf 2.63 or later
+> > > >    * Automake 1.11 or later
+> > > >
+> > > >   +Cross compiling tool chains can be found at the following trusted sites:
+> > > >   +
+> > > >   +* https://mirrors.kernel.org/pub/tools/crosstool/
+> > > >   +* https://toolchains.bootlin.com/
+> > > >   +
+> > > >    Prerequisites for make-check:
+> > > >
+> > > >    * qemu, specifically the binary 'qemu-system-ARCH' where ARCH is the
+> > > >   @@ -57,14 +62,17 @@ Prerequisites for make-check:
+> > > >    * mtools, FAT tools for EFI platforms
+> > > >
+> > > >    * If running a Linux kernel the following modules must be loaded:
+> > > >   -  - minix, hfs, mac-roman, hfsplus, exfat, reiserfs, xfs, f2fs, btrfs,
+> > > >   -    nilfs2, jfs, fat, ext4, udf, romfs, isofs, squashfs
+> > > >   +  - fuse, loop, minix, hfs, mac-roman, hfsplus, reiserfs, xfs, f2fs, btrfs,
+> > > >   +    nilfs2, jfs, fat, ext4, udf
+> > > >   +  - On newer kernels, the exfat kernel modules may be used instead of the
+> > > >   +    exfat FUSE filesystem.
+> > > >    * The following are debian named packages required mostly for the full
+> > > >      suite of filesystem testing (but some are needed by other tests as well
+> > > >      - tar, cpio, gzip, lzop, xz-utils, parted, util-linux, squashfs-tools,
+> > > >   -    zfs-fuse, dosfstools, exfat-utils, ntfs-3g, e2fsprogs, btrfs-progs,
+> > > >   +    zfs-fuse, dosfstools, exfatprogs, ntfs-3g, e2fsprogs, btrfs-progs,
+> > > >        xfsprogs, hfsprogs, recode, jfsutils, reiserfsprogs, udftools,
+> > > >   -    nilfs-tools, f2fs-tools, genromfs, attr
+> > > >   +    nilfs-tools, f2fs-tools, genromfs, attr, g++, gawk
+> > > >   +  - exfat-fuse, if not using the exfat kernel module
+> > > >
+> > > >    Note that `make check' will run and many tests may complete successfully
+> > > >    with only a subset of these prerequisites. However, some tests may be
+> > > >
+> > > >  INSTALL | 32 ++++++++++++++++++++++++++++++--
+> > > >  1 file changed, 30 insertions(+), 2 deletions(-)
+> > > >
+> > > > diff --git a/INSTALL b/INSTALL
+> > > > index 5e152b71f..bb086a902 100644
+> > > > --- a/INSTALL
+> > > > +++ b/INSTALL
+> > > > @@ -46,10 +46,37 @@ need the following.
+> > > >  * Autoconf 2.63 or later
+> > > >  * Automake 1.11 or later
+> > > >
+> > >
+> > > I think you should add a sentence at the beginning of the file that packages
+> > > names are for Debian X and can be different for other distros.
+> >
+> > Sure, I can do that. Perhaps this sentence will suffice:
+> >
+> >   Where this document refers to packages names, they are named
+> >   according to the Debian 11 package repositories.
+> 
+> Works for me!
+> 
+> > > > +Cross compiling tool chains can be found at the following trusted sites:
+> > >
+> > > Could you list names of cross compiling packages for Debian X too?
+> > > I know at least gcc-aarch64-linux-gnu, gcc-arm-linux-gnueabihf,
+> > > gcc-mipsel-linux-gnu and mingw-w64.
+> >
+> > I am not familiar with such packages nor have any experience in using
+> > them. I don't feel comfortable adding them. I can add something saying
+> > that "your distro may provide you with cross compiling packages and if
+> > not the following are reputable sites from which to get pre-built
+> > cross compiling tool chains." If you have experience in this area feel
+> > free to modify the patch as you deem fit and add yourself as coauthor.
+> 
+> If you do not want or what not to look for more cross compilers packages
+> in the Debian 11 just put the list which I gave you. You can say that it
+> can be incomplete...
+
+Ok, will do.
+
+> 
+> > > The sites below should be listed as an option if the cross compilers are
+> > > not available for some architectures in a given distro.
+> >
+> > Personally, I think listing these is fine as is.
+> 
+> ...and more cross compilers can be found at the sites mentioned below...
+
+Ack.
+
+> 
+> > > > +* https://mirrors.kernel.org/pub/tools/crosstool/
+> > > > +* https://toolchains.bootlin.com/
+> > > > +
+> > > >  Prerequisites for make-check:
+> > > >
+> > > > -* qemu, specifically the binary 'qemu-system-i386'
+> > > > +* qemu, specifically the binary 'qemu-system-ARCH' where ARCH is the
+> > >
+> > > Again, could you name relevant qemu packages...
+> >
+> > The package qemu-system pulls in the mains ones: qemu-system-arm,
+> > qemu-system-mips, qemu-system-ppc, qemu-system-sparc, qemu-system-x86,
+> > and qemu-system-misc. I don't think we need to cater to the segment of
+> > people who can't figure out how to use the package manager (search for
+> > qemu packages and find the appropriate one). It might be worth
+> > mentioning that the 'qemu-system' package pulls in all qemu-system
+> > architectures.
+> 
+> I am fine with listing qemu-system package and saying that it pulls in
+> all supported QEMU architectures on Debian 11.
+
+Ok.
+
+> 
+> > > > +  architecture GRUB has been built for
+> > > > +* OVMF, for EFI platforms
+> > >
+> > > IIRC the packages are called simply "ovmf" for amd64 and "ovmf-ia32" for x86.
+> >
+> > OVNM is not a package name, its a project name, just as Autoconf above
+> 
+> Yeah, I know but giving packages names ease people life. Then they do
+> not need to guess them and just put their names into the installer.
+
+Ack.
+
+> 
+> > is not a package name. I can append "(eg. Debian packages ovmf,
+> > ovmf-ia32, qemu-efi-arm, and qemu-efi-aarch64)".
+> 
+> Yeah, that would be nice...
+
+Ack.
+
+> 
+> > > > +* OpenBIOS, for ieee1275 platforms
+> > >
+> > > Could name OpenBIOS package?
+> >
+> > Again, this is the project name. Debian package names would be
+> > openbios-ppc and openbios-sparc.
+> 
+> Please list them. This can be helpful for people...
+
+Ack.
+
+> 
+> > > >  * xorriso 1.2.9 or later, for grub-mkrescue and grub-shell
+> > > > +* wamerican, for grub-fs-tester
+> > > > +* mtools, FAT tools for EFI platforms
+> > > > +
+> > > > +* If running a Linux kernel the following modules must be loaded:
+> > > > +  - fuse, loop, minix, hfs, mac-roman, hfsplus, reiserfs, xfs, f2fs, btrfs,
+> > > > +    nilfs2, jfs, fat, ext4, udf
+> > > > +  - On newer kernels, the exfat kernel modules may be used instead of the
+> > > > +    exfat FUSE filesystem.
+> > > > +* The following are debian named packages required mostly for the full
+> > > > +  suite of filesystem testing (but some are needed by other tests as well
+> > > > +  - tar, cpio, gzip, lzop, xz-utils, parted, util-linux, squashfs-tools,
+> > > > +    zfs-fuse, dosfstools, exfatprogs, ntfs-3g, e2fsprogs, btrfs-progs,
+> > > > +    xfsprogs, hfsprogs, recode, jfsutils, reiserfsprogs, udftools,
+> > > > +    nilfs-tools, f2fs-tools, genromfs, attr, g++, gawk
+> > > > +  - exfat-fuse, if not using the exfat kernel module
+> > >
+> > > I am OK with the grouping but I would prefer if you sort the names of
+> > > packages in alphabetical order in each group.
+> >
+> > By grouping you mean how tar and cpio are grouped and gzip, lzop, and
+> > xz-utils are grouped? Or is that all considered one group? They are
+> 
+> I consider "tar, ... gawk" as a group. Or bullet point if you prefer but
+> here there is a dash instead of bullet... :-) Dash point? :-)
+
+I guess you consider gawk a part of that group because its something
+you'd likely fine on a base install. I wasn't considering it part of
+the group because its not a file archival program. But its not a big
+deal for me, I'll put it in that group.
+
+As for using the dash, it makes it easier to visually note the
+list heirarchy.
+
+> 
+> > partially ordered, but not lexographically sorted.
+> 
+> I was thinking about alphabetical/lexicographical ordering in a given
+> bullet point.
+
+Yes, I'll add more list items and sort within each item.
+
+Glenn
 
