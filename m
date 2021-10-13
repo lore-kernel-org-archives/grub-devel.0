@@ -1,64 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1maSK9-0006FH-7J
-	for mharc-grub-devel@gnu.org; Tue, 12 Oct 2021 20:40:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36668)
+	id 1maSKB-0006Jk-7s
+	for mharc-grub-devel@gnu.org; Tue, 12 Oct 2021 20:40:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36700)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1maSJw-0005t1-B0
- for grub-devel@gnu.org; Tue, 12 Oct 2021 20:40:38 -0400
-Received: from mail-qk1-x736.google.com ([2607:f8b0:4864:20::736]:44765)
+ id 1maSK0-0005wT-8A
+ for grub-devel@gnu.org; Tue, 12 Oct 2021 20:40:41 -0400
+Received: from mail-qt1-x836.google.com ([2607:f8b0:4864:20::836]:33454)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1maSJr-0000X7-8W
- for grub-devel@gnu.org; Tue, 12 Oct 2021 20:40:35 -0400
-Received: by mail-qk1-x736.google.com with SMTP id bi9so718376qkb.11
- for <grub-devel@gnu.org>; Tue, 12 Oct 2021 17:40:30 -0700 (PDT)
+ id 1maSJy-0000d1-6P
+ for grub-devel@gnu.org; Tue, 12 Oct 2021 20:40:39 -0400
+Received: by mail-qt1-x836.google.com with SMTP id w2so1158296qtn.0
+ for <grub-devel@gnu.org>; Tue, 12 Oct 2021 17:40:37 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=vxIB20zwwqUp7n/xeCvrmcCWeJQJChZqscixLySpIBA=;
- b=2m4Si4em0KGCB9cSq8WttxPFsTveb3cDgX4Zw38jfWSaDA6lLTGelKAvTgf95uj5c0
- SrQXOATrX5mhSu8D2eKnKVQR7amUJ9Yfez13AV5N29+m1VZGgNb40o1Fz5iJssVmaFA0
- 6v7B1Zf6feDE/63Jfjh4VSXmxxaCIlGkKloW7XLDPnkQT9VGaLQ2cw5Z7yFKD3USounn
- DX58UkpnLHMnM6R4mcnwkK9QJqdvQ3ZKvbZhLUPzYYJC0ViM1Q6jCsXdaslKph4dI2tA
- pPRyYQ22/2yIl3gSueWBjdfBkd+f9KnLgtlc5RC3WdK3sfhn0rgfDoZTpmG3DOt394Ct
- 4VNA==
+ bh=6jg7Dp4uB0MWmzk2G31pg0pWzHPmU/JfYU4ywzMAj+M=;
+ b=c98B/fUdvZB/2gxZy2XqvXGznwdnG/LDYHqkKJ1vF8/2oCo9n5Q60LQJ4heVsx2Ioe
+ bTYb+tX3PFHiJHkEn6asIN1SIS8e4IaJqTteH0o3kzFOBj7YdLitV+ef6Wzf71Qy5cJ7
+ BNLu0fzN0elEdMYbCyXeN8k5E+Difht+s9KcUaEu3kuNIIUX5R7QBZQMmTNxbrS8m0aL
+ otlN7dvZrvMBGepNH8HROMi2Iwisoq+UZ236RfemKG7PcCF6zUX8PkvPYCSGifvWK6E8
+ vsWs48uuUnr5xa2pKPyJjXwNMRP05zh4c+yxG4PYFr0y/rM9V7l+tKfVXdJg+Zkrjwxz
+ BJtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=vxIB20zwwqUp7n/xeCvrmcCWeJQJChZqscixLySpIBA=;
- b=UFzWft0Arodnyy1EQBqNd+wHOV3GiA3Xu/45jqZ3rPQVRMO5zUdkNWoxqK06GPQdBM
- 2/M3SVQiPGfneVG/JSr144W7dC4wC92ocKoX+hX4oMRsCnFUnYS7eNA2iAchi8NTWXf4
- WJsTeSYwloMES40WhfwcdVtBHoJDJdoGgZySGfQEgFqLgXRs6KXhI+NKw029PjAaiIF+
- SvieY0tJjVdz/KHp+xwm6r/jiyoyOg/2hZKBcEZUS96s3gLFayN/wBJFaz28PBMspKIn
- f+oqNyj8uDiAEOqnRbZJOr9vw6FRSj3PZSzlCN2YXCTjqLqhTua1046IlScnb7i6kUJY
- 6hxQ==
-X-Gm-Message-State: AOAM532CP6V8Nswd69kZHfv0euq5BKKepwrEy/jfzvyLcWGpCO/lwaOZ
- URVRKYpaYg5siwZU3D3oSZOhr/+DzCTKzQ==
-X-Google-Smtp-Source: ABdhPJzpQMOB/ioISPZ2hRKwOZpCoXBKNqqteAefo3CuS72FMf3JeyzNJCkYC4jPQKZYQ4qfM2yhDw==
-X-Received: by 2002:a37:be87:: with SMTP id
- o129mr22576425qkf.213.1634085629513; 
- Tue, 12 Oct 2021 17:40:29 -0700 (PDT)
+ bh=6jg7Dp4uB0MWmzk2G31pg0pWzHPmU/JfYU4ywzMAj+M=;
+ b=OutTIMfEAuSD5AXU9OA4IMx3e0R21FFpCvYFq7apFyyNdTVL7P19AcZq08hvS3qrLX
+ tag6rTxcMGNI44zCGqndLpL958/kbJ0/3QB8W3OGvqUH2AJbspTVqBEo317CWbFsVmRX
+ R7rVep/5z52hRJbmK0Fj9Y9Gsm6+8uMIkEthI7/BVrCR1apOkASvGVCrWbJzqGSxuNzR
+ T59oIPynBx2hUzAV0qTPFaiWRh//sTF4yZBofXEhsPNIanVnFhJoEtm7hm3pe/jO3tZ1
+ 3cTEG2gl3D9Ks1RNIfEXhyxGvcJ5GO3wUpPIzPn1lTRMQvn5KtfwV+bQi3lCr6nBzDd+
+ 6hmw==
+X-Gm-Message-State: AOAM530u5lN+mf0ld7DUI82hH4DyEUlbPE2HF1nB4uQDkbujDbfHjW0l
+ ePflU+gZj0Db2AtfWzoF/k5+pk3/J77OMw==
+X-Google-Smtp-Source: ABdhPJzxSIbKx1fwRSM5TaOe3DXKO1n9PfYzS6fvUP3trzqxLCzjwIc2+K8lEczsZVuVM3f+jNW97A==
+X-Received: by 2002:ac8:58d6:: with SMTP id u22mr22660199qta.7.1634085637290; 
+ Tue, 12 Oct 2021 17:40:37 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id x18sm6682367qkx.94.2021.10.12.17.40.24
+ by smtp.gmail.com with ESMTPSA id x18sm6682367qkx.94.2021.10.12.17.40.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 12 Oct 2021 17:40:29 -0700 (PDT)
+ Tue, 12 Oct 2021 17:40:36 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v4 6/9] tests: Make setup errors in grub-fs-tester hard errors
-Date: Tue, 12 Oct 2021 19:40:00 -0500
-Message-Id: <c703a1b2f0aa8a9d441ef4b9a5ec5c4a8547c022.1634084103.git.development@efficientek.com>
+Subject: [PATCH v4 9/9] tests: Use @BUILD_SHEBANG@ autoconf var instead of
+ literal shell
+Date: Tue, 12 Oct 2021 19:40:03 -0500
+Message-Id: <a7119dfc443be0e8d1151d0c4bf1e0ade230ebcf.1634084103.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1634084103.git.development@efficientek.com>
 References: <cover.1634084103.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::736;
- envelope-from=development@efficientek.com; helo=mail-qk1-x736.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::836;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x836.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -77,69 +77,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Oct 2021 00:40:40 -0000
+X-List-Received-Date: Wed, 13 Oct 2021 00:40:42 -0000
 
-When a test program fails because it failed to setup the test properly, this
-does not indicate a failure in what is attempting to be tested because the
-test is never run. So exit with a hard error exit status to note this
-difference. This will allow easier detection of tests that are not actually
-being run and those that are really failing.
+This bring this test in line with the rest of the test scripts.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-fs-tester.in | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ tests/f2fs_test.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index cba94233d..9a05a2d26 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -6,7 +6,8 @@ fs="$1"
+diff --git a/tests/f2fs_test.in b/tests/f2fs_test.in
+index 1ea77c826..8c415db61 100644
+--- a/tests/f2fs_test.in
++++ b/tests/f2fs_test.in
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!@BUILD_SHEBANG@
  
- GRUBFSTEST="@builddir@/grub-fstest"
+ set -e
  
--tempdir=`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
-+tempdir=`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` ||
-+{ echo "Failed to make temporary directory"; exit 99; }
- 
- # xorriso -as mkisofs options to ignore locale when processing file names and
- # FSLABEL. This is especially needed for the conversion to Joliet UCS-2.
-@@ -277,7 +278,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 	    done
- 	    if test "$CFILESRC" = "" ; then
- 		echo "Couldn't find compressible file" >&2
--		exit 1
-+		exit 99
- 	    fi
- 	    case x"$fs" in
- 		    # FS LIMITATION: 8.3 names
-@@ -621,7 +622,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		    mkdir -p "$MNTPOINTRO"
- 		    for i in $(range 0 $((NDEVICES-1)) 1); do
- 			dd if=/dev/zero of="$FSIMAGEP${i}.img" count=1 bs=1 seek=$((DISKSIZE-1)) &> /dev/null
--			LODEVICE=$(losetup --find --show "$FSIMAGEP${i}.img")
-+			LODEVICE=$(losetup --find --show "$FSIMAGEP${i}.img") || exit 99
- 			LODEVICES="$LODEVICES $LODEVICE"
- 			if test "$i" = 0; then
- 			    MOUNTDEVICE="$LODEVICE"
-@@ -825,7 +826,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		    "mkfs.xfs" -m crc=1 -b size=$BLKSIZE -s size=$SECSIZE -L "$FSLABEL" -q "${MOUNTDEVICE}" ;;
- 		*)
- 		    echo "Add appropriate mkfs command here"
--		    exit 1
-+		    exit 99
- 		    ;;
- 	    esac
- 	    BASEFILE="1.img"
-@@ -931,7 +932,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 			for i in $(range 0 $((NDEVICES-1)) 1); do
- 			    rm "$FSIMAGEP${i}.img"
- 			done
--			exit 1;
-+			exit 99;
- 		    fi
- 		    ;;
- 	    esac
 -- 
 2.27.0
 
