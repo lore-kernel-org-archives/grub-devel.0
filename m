@@ -1,76 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mb4EY-0006qq-CF
-	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2021 13:09:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44034)
+	id 1mb5RY-0007yg-Kn
+	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2021 14:27:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33154)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mb4EX-0006qa-BB
- for grub-devel@gnu.org; Thu, 14 Oct 2021 13:09:33 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:26552)
+ id 1mb5RR-0007yM-Vz
+ for grub-devel@gnu.org; Thu, 14 Oct 2021 14:26:59 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:60018)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mb4EU-00064S-DZ
- for grub-devel@gnu.org; Thu, 14 Oct 2021 13:09:32 -0400
+ id 1mb5RP-0002mF-17
+ for grub-devel@gnu.org; Thu, 14 Oct 2021 14:26:57 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1634231368;
+ s=mimecast20190719; t=1634236012;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=KKj6PuKLZWVNTyC+S4VXUawZ5uBwI+vot/68MzjE1QY=;
- b=Y3QYuQeTgEZhEdw4KXPj9tY8Vo0l5/wGT2H3iJ1HXpuUmO2ZseAF2z9hdGSwCak/Lmpere
- 8j608fVd0CaDPDiKzBgUrptktnwB98LJ9mpv4xiKEkc4kBqYEldU353Dd8c49PAQAiRx1o
- gb31W9XdJ90xk7l12SYIhhRzmhGFPjE=
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-471-hM4nLPpENsmtI8GQyP4p5w-1; Thu, 14 Oct 2021 13:09:27 -0400
-X-MC-Unique: hM4nLPpENsmtI8GQyP4p5w-1
-Received: by mail-qt1-f200.google.com with SMTP id
- k1-20020ac80c01000000b002a79e319399so3759265qti.8
- for <grub-devel@gnu.org>; Thu, 14 Oct 2021 10:09:27 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=7w9KxhCrWW0DIZ1hiDwo3F8PetEfghlvtZ/WS1S7/1k=;
- b=OsZxq0ks3bMguPcLqjOi4f9ULc+EVlVxC/w58DU6NFLsqOA97pbutPC6iYe3ezBcRg
- RWm6m3vlu9XmXaS3zv5J6kmVHvglOg/UArqCUG9aeQ1kfZEO/y9NLJ7LNANpxcvGSOrZ
- 3xr0JkS+K25wfeqyJB4YSooap5K3bbo2Mr+1UCtPb24PV/CZFs96o4S+p7kuZQsKqWjC
- JFOqHNcxuaMUvb83lS3FVomj1wtBsXDbxiMLQ5XtII4tt0aEt/KkEGUxC/W8hOg/+9U0
- q1jD08Fd5eqwBo1ahX+Cdaa9g+WqBFKU4bsBk4/+SFu2swfjZp10xztPO13fZvF7Dhii
- EM2g==
-X-Gm-Message-State: AOAM533QpNFJBBTUxsdywFbroNrWekS5pRiGDrKkmUuShqrsbNgyC36Q
- vasD5epcaN0CZ88X5XS2shw3k131pGBh48qjDc/2IdTub6TNhM9tT6SHyu1udRt62gqJaNYd7sQ
- 6Z6DP0XYlC8k=
-X-Received: by 2002:a05:622a:4d4:: with SMTP id
- q20mr8052909qtx.57.1634231366710; 
- Thu, 14 Oct 2021 10:09:26 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJzpo8rjAZ2TnnyyFmDv2CJeByK+phA/2vCz7UqwDjElbXiYOdTFkQhuMTIaqfnORjRYTCyYMA==
-X-Received: by 2002:a05:622a:4d4:: with SMTP id
- q20mr8052861qtx.57.1634231366417; 
- Thu, 14 Oct 2021 10:09:26 -0700 (PDT)
-Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
- by smtp.gmail.com with ESMTPSA id x125sm1549316qkd.8.2021.10.14.10.09.25
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 14 Oct 2021 10:09:25 -0700 (PDT)
+ content-transfer-encoding:content-transfer-encoding;
+ bh=xQW6h2pwNi54WtRnXRNDjM8V83DgsRF2Uz1t0aCyt0g=;
+ b=C4qJ/xb+C8ZBeXBQDrvSbzkw4eG9ssg1XQ+VbCzg9+8tPEQ8TkoIY6AVmd7c4obXIP45Bz
+ k5Xdb2RijJbckivZDPp5/kzLocNWI2jI5g9lHfnWDRz0zAA3bJfdAxJT8QYE31fRDG2uUZ
+ J2O5jZyEffT/Tp82PqC7TTwtONcNFeI=
+Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
+ [209.132.183.4]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-238-voQrjCwVMI2YSE8N80mQkQ-1; Thu, 14 Oct 2021 14:26:51 -0400
+X-MC-Unique: voQrjCwVMI2YSE8N80mQkQ-1
+Received: from smtp.corp.redhat.com (int-mx02.intmail.prod.int.phx2.redhat.com
+ [10.5.11.12])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id CA5CF8015C7
+ for <grub-devel@gnu.org>; Thu, 14 Oct 2021 18:26:50 +0000 (UTC)
+Received: from eesha.redhat.com (ovpn-0-14.rdu2.redhat.com [10.22.0.14])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 8AE3A60CC4;
+ Thu, 14 Oct 2021 18:26:45 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Peter Jones
- <pjones@redhat.com>
-Subject: Re: [PATCH 2/2] Make a "gdb" dprintf that tells us load addresses.
-In-Reply-To: <20211012012916.2ebf5e6f@crass-HP-ZBook-15-G2>
-References: <20211011184843.137930-1-rharwood@redhat.com>
- <20211011184843.137930-3-rharwood@redhat.com>
- <20211012012916.2ebf5e6f@crass-HP-ZBook-15-G2>
-Date: Thu, 14 Oct 2021 13:09:21 -0400
-Message-ID: <jlg1r4nzg72.fsf@redhat.com>
+To: grub-devel@gnu.org
+Cc: Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH] Print module name on license check failure
+Date: Thu, 14 Oct 2021 14:26:35 -0400
+Message-Id: <20211014182635.26156-1-rharwood@redhat.com>
 MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.12
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=216.205.24.124; envelope-from=rharwood@redhat.com;
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -28
 X-Spam_score: -2.9
@@ -91,54 +68,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Oct 2021 17:09:33 -0000
+X-List-Received-Date: Thu, 14 Oct 2021 18:27:01 -0000
 
---=-=-=
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+At the very least, this will make it easier to track down the problem
+module - or, if something else has gone wrong, provide more information
+for debugging.
 
-Glenn Washburn <development@efficientek.com> writes:
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ grub-core/kern/dl.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-> I don't agree with suppressing file:line for debug output. I have some
-> changes in the pipeline which will allow selectively disabling
-> conditions when also using "deubg=3Dall". Suppressing file:line makes it
-> harder to figure out where the debug output is coming from to find the
-> condition to disable it.
-
-Grep for add-symbol-file or /usr/lib/debug etc. will get there. =20
-
-> I think solution that we both might find agree able is to prepend "\n"
-> to your format string. That way "add-symbol-file" will still start on
-> a new-line, which seems to be what you're after.
-
-During a boot with this enabled, you don't get just one line - you get
-one for each module (plus the initial one for kernel.exec).  So if
-nothing intersperses, you can do `set confirm off`, then copy/paste the
-block.
-
-Be well,
---Robbie
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmFoZEEUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEIs7w/+Oi5MO9Rr/NeOAFvYNRYLf+cNgu6p
-p/sd2erdn5Fyz32SzDtUhfyhzhswopjq4do56Bl6dmD4oUjkjlgEt/a1cPrbpkVV
-IiCIm8R8qWpEHZejeGwNgag2EbqzSTFRgytDwRdZiHCway+Vt4aeiCGHrwx69+s6
-k/3ZGc5XItneaebQQRnYfl411nWvf7k8vhr3KExgAQeMIsORITwjg2RmimMsXL9T
-0B7JGrViohSYh0uqEWlexkkl9jxcU6UtLxA7P2Vk8EoyYxkr6kyPPJsgguLx1eaL
-ggy2JuUsmZ9fze90XcXdF0j/SjdjZahohFpCmPS+q945Atczy+PehHRz9Bja8PmF
-kSWiDk6TiTdAvuG2PIV+fAeojCpoCcRw2Aql5pxH2UhZGIiIAI79WpRGU8qMFB/a
-RTxFsGEM7LeRi3RrqThm/DNf7z2alMGGi7a+A2pWre7lJcc2/cRteTt53QEeHJDM
-hC5h6nqE5kmZ3KqMEJ4i+LY1nQzsJqYj7Us9Rhapkz7uSSGZ1mQj673MK3aucs4l
-srjGVcfk2fJZPcKEOfsEc7hxArcDcC1edKOA9FRboIzKarsE1/gf+z0cX2etlcB7
-U6078CI918XX/o9kt6/q2ogG3HHeAg+Ph8S6qCaIijxwprMwM5eckKGbRVgCZSW8
-fQ/7Khs1Jwge8WA=
-=+U6p
------END PGP SIGNATURE-----
---=-=-=--
+diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+index 48f8a7907..90e83e4d4 100644
+--- a/grub-core/kern/dl.c
++++ b/grub-core/kern/dl.c
+@@ -457,14 +457,16 @@ grub_dl_find_section (Elf_Ehdr *e, const char *name)
+    Be sure to understand your license obligations.
+ */
+ static grub_err_t
+-grub_dl_check_license (Elf_Ehdr *e)
++grub_dl_check_license (grub_dl_t mod, Elf_Ehdr *e)
+ {
+   Elf_Shdr *s = grub_dl_find_section (e, ".module_license");
+   if (s && (grub_strcmp ((char *) e + s->sh_offset, "LICENSE=GPLv3") == 0
+ 	    || grub_strcmp ((char *) e + s->sh_offset, "LICENSE=GPLv3+") == 0
+ 	    || grub_strcmp ((char *) e + s->sh_offset, "LICENSE=GPLv2+") == 0))
+     return GRUB_ERR_NONE;
+-  return grub_error (GRUB_ERR_BAD_MODULE, "incompatible license");
++  return grub_error (GRUB_ERR_BAD_MODULE,
++		     "incompatible license in module %s: %s", mod->name,
++		     (char *) e + s->sh_offset);
+ }
+ 
+ static grub_err_t
+@@ -641,8 +643,8 @@ grub_dl_load_core_noinit (void *addr, grub_size_t size)
+      constitutes linking) and GRUB core being licensed under GPLv3+.
+      Be sure to understand your license obligations.
+   */
+-  if (grub_dl_check_license (e)
+-      || grub_dl_resolve_name (mod, e)
++  if (grub_dl_resolve_name (mod, e)
++      || grub_dl_check_license (mod, e)
+       || grub_dl_resolve_dependencies (mod, e)
+       || grub_dl_load_segments (mod, e)
+       || grub_dl_resolve_symbols (mod, e)
+-- 
+2.33.0
 
 
