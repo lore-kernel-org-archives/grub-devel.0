@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mb7oD-0004Oj-CJ
-	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2021 16:58:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36540)
+	id 1mb7qt-00083n-4b
+	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2021 17:01:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37022)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mb7oC-0004La-Cs
- for grub-devel@gnu.org; Thu, 14 Oct 2021 16:58:36 -0400
-Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332]:41521)
+ id 1mb7qn-00082A-0J
+ for grub-devel@gnu.org; Thu, 14 Oct 2021 17:01:17 -0400
+Received: from mail-qv1-xf31.google.com ([2607:f8b0:4864:20::f31]:34467)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mb7oA-0000Ga-QW
- for grub-devel@gnu.org; Thu, 14 Oct 2021 16:58:36 -0400
-Received: by mail-ot1-x332.google.com with SMTP id
- v2-20020a05683018c200b0054e3acddd91so9957293ote.8
- for <grub-devel@gnu.org>; Thu, 14 Oct 2021 13:58:34 -0700 (PDT)
+ id 1mb7ql-00049s-Bu
+ for grub-devel@gnu.org; Thu, 14 Oct 2021 17:01:16 -0400
+Received: by mail-qv1-xf31.google.com with SMTP id m13so4542121qvk.1
+ for <grub-devel@gnu.org>; Thu, 14 Oct 2021 14:01:14 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=PclT/a36odjfg+Lf60M6dfXF0HSLJclZ6JKqJGRfRZg=;
- b=5gc1MqMjC+CdQzuOBZUlKWQpuKy2B9hBcSGaIPVYbeXxnDmIv73ryNA02N+uPQ2/SN
- 3jkCsA4GCnAxdBAL30mMUr7xwS4XVrgLB04nJ/82v9Hxek4/r4ASgmT61/ekGHfA2/7+
- jJBCqjykLn+eREqNxLwXhZfTAMGeO6Qv3i9rt4KVG4vwb1TRh110KoNwtdWgMqCRSn34
- pbhwJr2WqFVBg6JkqBI2uXhwLFitgClHH/HYZ6nm9D+Ph2LAsoDyMSxeGAAoT3/YNnrQ
- ZzGL1CJky+y9ePdxmI7gSxbzq0hS2nT3UMK52bK4nL3rjFC5BHVqD6FoXIzte1eZmPTR
- GQtg==
+ bh=wsfWxGYOSDZVEuK9r7w4tth+Oft5VBwvKOkQZk5eL5U=;
+ b=FllIUE1Cd1io0Aj03Yxp3tN8AmxKOmdxdcZr6JKRGDmCK4iQxURRNpIb87OUtGPYGL
+ H43hlSQAWfNcLmC2apLez19dl/fTYse6Kbv2qVP6Ny5YDAxzDp6N61cP646wlWCFynwe
+ kbAuj0ey+teP8rnzPsV2Yye0ShM100TDf/GuiQh2CxTeqDjQODU1LAeHfwftosZIEgaz
+ wYBefRDWacKRpPBou2Iz4fpDOzrnnr35Uxt1UUl1ZP+9Mrsvy2XpUrGtgZvAjl0PuxyC
+ PcZkH2bi/9E2L5VsWUMlZ2IqKjYGi+cBJg0sobUr8fpYh093MEyZbHGpO+XM1Ji+KEdq
+ Jfag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=PclT/a36odjfg+Lf60M6dfXF0HSLJclZ6JKqJGRfRZg=;
- b=4cs39ETSqqTs0ypleuUwsNVKVXu62XQIqezDitcv57NkJnZEoB+1rkzrOVom6bKDB/
- vAI9GvG45Aodzg5dHfpZ6sMQyKAHxrx43XYV+26nzAteS2g15dX2iR+7kpEOYZZj/I0p
- 6TG17pT9ugvoJlO/FCqob5aw/fGZ07rdSx/iTjGmzqd9CBuHhSABHEDiT1DbNY9oLUtp
- WYk9IFb0cMbsMqZR93yzh4w556VVhKyrI/QTbL7dtwSQ/8GTVIhS/5blnbMFCPwgW6/a
- HB24haBM+kU2hSACR+/2KxUQvfg599+8BuM3pwti+AH2PHCTDEb8MFPJCv2Vz0fNRcky
- LnTw==
-X-Gm-Message-State: AOAM532GxDrXTNUvWCzKsMBqJ6jbofUdnKPW+EmxnmIEyIM04DNNcR8q
- BYiP80XgYcDG69TEgZVXfo+hh6pv3jz7fQ==
-X-Google-Smtp-Source: ABdhPJy9/+o+KEXi+nTiBI6IexzLbWxvRsOAjLN1nzp/VQr9OvfDYgWgBFqmlGXQWUCZoOjq7tCDiw==
-X-Received: by 2002:a9d:458d:: with SMTP id x13mr4301712ote.290.1634245113521; 
- Thu, 14 Oct 2021 13:58:33 -0700 (PDT)
-Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id e2sm648255ooa.20.2021.10.14.13.58.31
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=wsfWxGYOSDZVEuK9r7w4tth+Oft5VBwvKOkQZk5eL5U=;
+ b=kJTg0ZA6kUdkGVDrA4BybtK/y8M+uEMNwBgTAbh7mOY3gzMmz5bhkXiZI2+5JZth0I
+ BM/6FJ/lfuquAdDWtfMsv/Np/DDmG2J7BRfHOV8UY1r2Tnza1RSBK6TbR2gPWVgbpZVB
+ jiyMAhg5n7YP3qCwDvbRG1mRqbbV4qWSOrSVb83Y+gtCpVin4AVtn3FIQ7RY+PZXNY5i
+ E5e13q6pbn5oI0/qYBK4SmWfRTcpqJ8o8rkR9Q1dCJyznqmM9MwoTuLB3tCHik8VBVLg
+ 0lGVFmyfqu7L/RVzPPUqHvOtKToSYmj4VJZF0YYltZH3IyB1lPvJ+CoS6fRxkTp4cjfF
+ Cwew==
+X-Gm-Message-State: AOAM531d0pmyYlcBrv8GvAIFY/lftxHHNbh3EdrtCv+tKA/oy3e8l2T5
+ 7NziUrdPXOcKA7cUNOf6cMtqaw==
+X-Google-Smtp-Source: ABdhPJzqlZyZCCChHXoU5obsMIB43GgfqJNkwGPsmOJl7A0dDX1tU3FGlP4EzMXmdee+RwpJ54Dabw==
+X-Received: by 2002:a0c:80e4:: with SMTP id 91mr7653407qvb.57.1634245274414;
+ Thu, 14 Oct 2021 14:01:14 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id d9sm1943915qtd.76.2021.10.14.14.01.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 14 Oct 2021 13:58:33 -0700 (PDT)
+ Thu, 14 Oct 2021 14:01:14 -0700 (PDT)
+Date: Thu, 14 Oct 2021 16:01:06 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 2/2] tests: In partmap_test,
- use ${parted} variable when checking for binary
-Date: Thu, 14 Oct 2021 15:58:08 -0500
-Message-Id: <d1aefde55548460d05768eb526a51cdef3c7ced3.1634244868.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1634244868.git.development@efficientek.com>
-References: <cover.1634244868.git.development@efficientek.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 0/2] More test fixes
+Message-ID: <20211014160106.43a6e9cd@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211014183650.ie7r2y2qykhtj333@tomti.i.net-space.pl>
+References: <20211007210732.160226-1-development@efficientek.com>
+ <20211014183650.ie7r2y2qykhtj333@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::332;
- envelope-from=development@efficientek.com; helo=mail-ot1-x332.google.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f31;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf31.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,29 +78,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Oct 2021 20:58:36 -0000
+X-List-Received-Date: Thu, 14 Oct 2021 21:01:17 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/partmap_test.in | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On Thu, 14 Oct 2021 20:36:50 +0200
+Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-diff --git a/tests/partmap_test.in b/tests/partmap_test.in
-index bc2be78aa..a73c473b0 100644
---- a/tests/partmap_test.in
-+++ b/tests/partmap_test.in
-@@ -96,8 +96,8 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
- 	;;
- esac
- 
--if ! which parted >/dev/null 2>&1; then
--   echo "parted not installed; cannot test partmap"
-+if ! which ${parted} >/dev/null 2>&1; then
-+   echo "${parted} not installed; cannot test partmap"
-    exit 99
- fi
- 
--- 
-2.27.0
+> Hey,
+> 
+> On Thu, Oct 07, 2021 at 04:07:30PM -0500, Glenn Washburn wrote:
+> > The first patch changes the test exit status from skipped to hard error, for
+> > tests which fail due to missing dependencies in the environment.
+> >
+> > The second is a trivial patch to parameterize all uses of parted in the
+> > partmap_test.
+> >
+> > Glenn
+> >
+> > Glenn Washburn (2):
+> >   tests: Test aborts due to missing requirements should be marked as
+> >     error instead of skipped
+> >   tests: In partmap_test, use ${parted} variable when checking for
+> >     binary
+> 
+> I have pushed, I suppose, all your test patches except PowerPC one and
+> two mentioned above. Those two does not apply on top of the other test
+> patches. May I ask you to rebase them on latest master?
 
+Yes, this is due to the changes in the patch series "Various
+fixes/improvements for tests". Rebased and resent.
+
+Glenn
 
