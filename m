@@ -1,152 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mcX3v-00041t-8F
-	for mharc-grub-devel@gnu.org; Mon, 18 Oct 2021 14:08:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60506)
+	id 1mcZGg-000212-Qx
+	for mharc-grub-devel@gnu.org; Mon, 18 Oct 2021 16:29:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34736)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1mcX3s-0003zx-Qb
- for grub-devel@gnu.org; Mon, 18 Oct 2021 14:08:37 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:30094)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1mcX3p-0005nJ-5r
- for grub-devel@gnu.org; Mon, 18 Oct 2021 14:08:34 -0400
-Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 19IHfmQI018514; 
- Mon, 18 Oct 2021 18:08:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2021-07-09;
- bh=68pViX2P8o+gVWsJDXGGV8hqzpwUuiYZUlVErphaPCs=;
- b=UY1cFhQy3z16ZM3nkliva8lhG7VrRD8kbZNxvyt4dExYyO0CQLVfk3n8Ae6IqIz7RdeL
- z44RqAX5+tY1DmAHERLWy14looc9y3iGi3Vn2kjNCJqWvOJHeqFvizqtDd4H+WH2D3p9
- NHTuGTNO8wjNlDadJF7rP1ti8Mm5i9bvFODh8K/fk7jAJ5AMgO2r45dhV/VnqznvDGJZ
- 1uloSrUiPsyXkCLAMuao1C6vUGbbmpSglbyYdmTyk8B8pxwJm1jDmcV5kW26I5GO+o7B
- ORndZaPtPAsmRc5trFq3Dl7tNQ8dy8RMWoOVdY3HM7eN5UCJ7E6PoyapxiwyCqAx93vs FQ== 
-Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
- by mx0b-00069f02.pphosted.com with ESMTP id 3brjxn5q5n-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 18 Oct 2021 18:08:31 +0000
-Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
- by userp3030.oracle.com (8.16.1.2/8.16.1.2) with SMTP id 19II5SRl024460;
- Mon, 18 Oct 2021 18:08:30 GMT
-Received: from nam04-mw2-obe.outbound.protection.outlook.com
- (mail-mw2nam08lp2175.outbound.protection.outlook.com [104.47.73.175])
- by userp3030.oracle.com with ESMTP id 3bqkuvwrcw-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 18 Oct 2021 18:08:30 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=GPK6q8RulTcevMnNSg2EjLsfzblxAXhTgOzrxZ8nzgxDxxmgeD4Gnwxqtk+77fXGVGLdiMrxQHqYJoESJnSIcVJiMG7ZxjX+xYkVgfY/fPXyVk4hbBcuxPn+bk81SSNJug5xLra3qBu7/hc4+/vnzEW+dkp8fqjV6fLYueT8rsNWweLjEpjj+cpngUpMclAy4ofh8rNYj7RWB92+V+P3LoHIySDH6bNOaSZFrAtOZeDcSthszdAcvMiQOZznrVJ/nM8HrytDO3y5280izrmqwsRTw6KtzViMtIofGUhVKnHiIIELbimAlrpCXqh7BpdWngu1wblUNXRtY5M8BZb5eQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=68pViX2P8o+gVWsJDXGGV8hqzpwUuiYZUlVErphaPCs=;
- b=QVdlXJu0rFkeibjngQob/L+8V91XVC5kw9pV6Z/5XeOmoZDmG60I5EDBtkCtxt3lM8/GhG+TKb799m0qX+I3DZddkQQbpIPbTHOrxP8ZGYguwObCzXUgeds+B2YzNeB7gvR8RLjzh+A2apzDrxiz/k1Sh2iYs8f2JGRZCJ0nmBDdyLhzYje4D4rymRySaaXvKfQl9GEnXHMR6yzDAccqBohDqOlxyU1ftxq3WWGTNGgf5iVYlYaGvZa+OKKH4NOvQQBkzJeJamyy5NBsXG/WAtC9tFMXvHfWcGiccgZwGQ4WmErbxVpJSGsnyDuz4q09CyTUPwV7VGXupBql/CpJVg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mcZGf-00020o-5z
+ for grub-devel@gnu.org; Mon, 18 Oct 2021 16:29:57 -0400
+Received: from mail-qt1-x82a.google.com ([2607:f8b0:4864:20::82a]:44844)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mcZGd-00057k-0g
+ for grub-devel@gnu.org; Mon, 18 Oct 2021 16:29:56 -0400
+Received: by mail-qt1-x82a.google.com with SMTP id c28so16397154qtv.11
+ for <grub-devel@gnu.org>; Mon, 18 Oct 2021 13:29:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=68pViX2P8o+gVWsJDXGGV8hqzpwUuiYZUlVErphaPCs=;
- b=zpROi4wLustVF1KgPcgbt2L5GlSb/yuT8YD/iAKw8NwNmzIqp7l+CsShxgeySM/qnH3/O+l36KPNzGM8/FeneIqD4xyQc4EmdbnY8Vt30zQktEuR+K1kuIkkKEkR9TOASfpa6QmkQpl5/es8p3/ViYmYFjV+bF2kH2T8g9SJf8A=
-Authentication-Results: efficientek.com; dkim=none (message not signed)
- header.d=none; efficientek.com; dmarc=none action=none header.from=oracle.com; 
-Received: from CO6PR10MB5426.namprd10.prod.outlook.com (2603:10b6:5:35e::22)
- by MWHPR1001MB2192.namprd10.prod.outlook.com (2603:10b6:301:35::28) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4608.17; Mon, 18 Oct
- 2021 18:08:28 +0000
-Received: from CO6PR10MB5426.namprd10.prod.outlook.com
- ([fe80::8ce2:5d61:63af:eb84]) by CO6PR10MB5426.namprd10.prod.outlook.com
- ([fe80::8ce2:5d61:63af:eb84%9]) with mapi id 15.20.4608.018; Mon, 18 Oct 2021
- 18:08:28 +0000
-Date: Mon, 18 Oct 2021 20:08:21 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 0/2] More test fixes
-Message-ID: <20211018180821.ztkimukjqgzfmywk@tomti.i.net-space.pl>
-References: <cover.1634244868.git.development@efficientek.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1634244868.git.development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-ClientProxiedBy: AS9PR0301CA0052.eurprd03.prod.outlook.com
- (2603:10a6:20b:469::7) To CO6PR10MB5426.namprd10.prod.outlook.com
- (2603:10b6:5:35e::22)
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=/UqNBa3XmleAU8yNWuE4oEU0ONXFa0iCc9HOZ9R3YEA=;
+ b=N7mJlBUUauodb2V5gm+Oov//mg8BgiCBQW2PY3Z389NP0O6ENHdzoRTZLEJwoMSwJx
+ O0zDeOKlVJJUOpuWsbXZrn8kLXNUO2K1YQk/SnRjGjz8CCuUF4uLk7ogyhKC6Qcm7ebS
+ 2KhK5oHzwhktUMlv6VBrD+8e/BtJLw9iXvfvOp0rOkFwVj3L+Z5P2E2bWJOKJ9FRwA6P
+ ITxeDWQkguBPI4Z8qh3iBf0y+UiDtrVgAnF22hYNca87P8yiFwrbhYm8YjdyNV9ZCFsi
+ wiBVVNvEAfG5S2eUEOBkDRKign7bmyV1wHZXe79rta5gyiQCEwxWiJfs5wyUru7buYoG
+ htxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=/UqNBa3XmleAU8yNWuE4oEU0ONXFa0iCc9HOZ9R3YEA=;
+ b=JrYusF/5/TbIrL1z+XAoT60q3yOqhxUxAiQbQG/bZdjEcrr/7KcyDXQ5i1023kXHJJ
+ qEHll1/pkL+nWc/2lte3j7evNSF7iKkxwVnukPgxL0Ky+nNI6ADUUcKjMR9D6W632mql
+ zR2NiPyu+ACYrGZpWesoJmOXrKAHhM2kpDqaV5d7YmG90orC35igoPmHePQFr02JMW80
+ UxC/TVqf/zRI3P4P5PR6A/1TdIIJFSDYA7H97lwotbBVsLE3dSEIKj/Jmtu75ZSLj9jt
+ L6H4kvipQ1udg2k+n63nNBnscY7EX7fhjKOutDjUQ6Od5dHg8c6S0YacHJvQL8zbK8x9
+ l34g==
+X-Gm-Message-State: AOAM532G8pHLRQj1cdN9hyMB9988mqRdnmJWaPDP6A78zebrBfM56SNT
+ 3iAfmTTAfVXwNUSQGZtxyjJg5w==
+X-Google-Smtp-Source: ABdhPJyX7H5N8bC5fqcJM0v8VAb1sqqVSQX+iWC04IeNNSNKULVyGl6Xcydqozlhcff1ld0vsXPwmw==
+X-Received: by 2002:a05:622a:1cf:: with SMTP id
+ t15mr13865756qtw.177.1634588993404; 
+ Mon, 18 Oct 2021 13:29:53 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id h125sm7007446qkc.29.2021.10.18.13.29.51
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 18 Oct 2021 13:29:53 -0700 (PDT)
+Date: Mon, 18 Oct 2021 15:29:32 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Michael Schierl <schierlm@gmx.de>
+Cc: grub-devel@gnu.org, rharwood@redhat.com
+Subject: Re: [PATCH 2/2] Make a "gdb" dprintf that tells us load addresses.
+Message-ID: <20211018152932.116034f5@crass-HP-ZBook-15-G2>
+In-Reply-To: <4843ae84-c53c-cc25-0f51-5f8c98580c30@gmx.de>
+References: <4843ae84-c53c-cc25-0f51-5f8c98580c30@gmx.de>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Received: from tomti.i.net-space.pl (84.10.22.86) by
- AS9PR0301CA0052.eurprd03.prod.outlook.com (2603:10a6:20b:469::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4608.14 via Frontend
- Transport; Mon, 18 Oct 2021 18:08:26 +0000
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 3c205b25-cf8f-4efd-fd9e-08d99262491a
-X-MS-TrafficTypeDiagnostic: MWHPR1001MB2192:
-X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <MWHPR1001MB2192E86FA07E6796F3C6B4FDE3BC9@MWHPR1001MB2192.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:8882;
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 7wJeG1ipCdNLRX5mcTdHW9tQ24o6vXCOTnvHzY6TCWdW9bxjP665DfDmhFphuakz8Vu4KDxjJk6cX9P8qVxEGjDQNAFFLkbnh6sR3LiqklglXHxZTmGhSowKUaHvbCrOTjASUmh+K4Zz0zUFvD7H+e2ySOksW2oS+053zaXir8FWEN7CA9p2jRP3EbiDlPj6NtiSlSf+t5uR7IvxKFFAVbSxrYlrcY7v1APmqEZzjliXatAhDlG+ZvoJDyG0gf0PKNgj35u/8isnFoK3BFfiKZ4PNudEwQurjTwXQveW/ww/wx1dKuBwwWB9NIsdZ4A/2kE+ab6FDyeOdTf+VxlPO7MTm75o3D6j8Kg4PmAHU19eRWqezRkvT6MNv5R85a9h27uLbbEIIoKv7XWtRwD5I8SdVQTX5yrK2Oxh/loG6cSfYv3gVO2l66ql45QLSZHW2xiWvNL7ssNd7nXT/TSiQv57e/1WxeVjALOJykOL28J1G9Z0k7wfWDXF2Uqv+OPHEEKEFbHVUu8UXDo2X769wn8UxGJi5sCHvqD0XQARkBtF/5iTMBc4214HSK//FMwomf+1DtPEfLYRlKTV7V/hT1pG/Q05ta//8zvzzO4M52pR0QfaH6AaozbFlBqMYWgDBeugynM6t7d8N5Wok/Bi5/ASZLCQlXKK1i8pCTBipCj2R3ZV5XsnUbSKHYnyXleLAavUeYMLjkcyU5Ju9DgpCg==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO6PR10MB5426.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(38350700002)(4744005)(38100700002)(8676002)(55016002)(8936002)(1076003)(83380400001)(3716004)(6506007)(66476007)(66946007)(86362001)(26005)(508600001)(9686003)(186003)(44832011)(956004)(4326008)(5660300002)(2906002)(6916009)(7696005)(66556008)(316002)(6666004)(52116002);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/ZjMRkd1J7Yi+ZinQsjYIkUQtBIZ3Cuboca1yXRn3xUC962hnK9nEBJ62w/f?=
- =?us-ascii?Q?2BEUNX7wO5lp5P7EQb5uyOas035SkEekPp489dlV3jSicYV/sAr9YWN0Reks?=
- =?us-ascii?Q?VuBOVk5Wwph5w+kQIyWr5uykNuvR7+T5GFN7ItvJ54BAN4Mw/UbRb6UF+KcB?=
- =?us-ascii?Q?Zl4CkzWmlMyycDxG5AbwAAE2vbij71tqvudjf7dQPgmGYnHhXF0k5fIOzX6f?=
- =?us-ascii?Q?KpWbUAp5GHCmkNaCwhIshaUguAb3LynvpQYYe6fP5VUBHiudhFkPo1OVWIU9?=
- =?us-ascii?Q?4Eb1GGNH/hex4v6Ve55HIRYA/tDkVv7iM3mla19EKz0H1s8DkHZ4/G/LAqsI?=
- =?us-ascii?Q?X7aBvXWx6RASR1ELpTR+JvIdcu87LnVky2Y0Xv+XBX3qpXhpshbSnZWARlih?=
- =?us-ascii?Q?bI7M7YONaGpXMtj8XyEDAyxHiNELH+/rPpBrWTi6+S999NGvcBwv8ozJjL1G?=
- =?us-ascii?Q?bRuwJI9uS6Gl19A7GT0HA8uVyF7q6PT3uYRymlD5Q7EBLmBXV6JxquGYCmvp?=
- =?us-ascii?Q?hzpOyMdBpPANL1mCohFYsG8bpgu61AqaNwOwP1HNhaUAxstAnKAgZEwxq5Ov?=
- =?us-ascii?Q?fmXpe8y0GSguMWGWL6UJEGQGqmQ+CjkXmP/+nkaQobFnyvJDuPnd+gkv8f0Q?=
- =?us-ascii?Q?C/8BwRv31i2PxepreYFtE61Zyk+1ZnIIr9iPMcil6AoH2HAgdIRgJ7/oZq7H?=
- =?us-ascii?Q?N/cqN41FzexQ+avcgHDZPOw90tbr3hE5Bbj1SG8HY0wq3W3v578PCGR1PRDn?=
- =?us-ascii?Q?P7ZJLMTuZh+F4MRVoATR4UcRAYbHE9/quvs0niIYxuQ+4Ywrbbe6eAMrVcm/?=
- =?us-ascii?Q?YlBPKgFpAN4XDkpn6n9qBG1f0Vl+UFNtc6vk9j4I5Boi5TQmZOX962BAMsmj?=
- =?us-ascii?Q?HloumBAkLyw+91e9tnU0bIODLtWwjM9df9XyhbXDpbtL+aWkmtGRrq99ZrjJ?=
- =?us-ascii?Q?4L0tKpZX7TmJQAwD8haRI14uJuwHBedPQXe1XgCArT9+OeoQrhRfHXnb8GuD?=
- =?us-ascii?Q?7mw4S8FPlD3TOlWSc8NKiXbC/UmS++nyMVt1RG7wjFul5FsjyUGRzyyGgkmM?=
- =?us-ascii?Q?KKUsj1RKcWI5OpubTQOLCXHdKLH9mLzdscoAEDjT0Ej0PL6fNQ35rRtZF5JW?=
- =?us-ascii?Q?GedcLC2NYDz3m+CrXJZoemQ/wg5keB1ZoD8YlTqs/0RPelnS2MbiVdC2lso5?=
- =?us-ascii?Q?/bU3kfKIUxX+87wkRYp57E9sMJGGct0jDv2MCcHo5xuzOuEKLMzCF4EEntap?=
- =?us-ascii?Q?C5+uX9hJdqsS983k6ZHLmSCn/7QySRALaADrh/rk7/emS1O4oP0LeKBX9faZ?=
- =?us-ascii?Q?iEU9DYkXeo67rc54oH2vQQFu?=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3c205b25-cf8f-4efd-fd9e-08d99262491a
-X-MS-Exchange-CrossTenant-AuthSource: CO6PR10MB5426.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Oct 2021 18:08:28.1995 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5tj+9Hr35vg4TZsUn73YSSNsb4KhupvQHDJ8P/vunYgfIg1U0QDQr8y7fIWhjP4aTqpDVP69L8Lxt/aD266jyw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MWHPR1001MB2192
-X-Proofpoint-Virus-Version: vendor=nai engine=6300 definitions=10141
- signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- suspectscore=0
- malwarescore=0 bulkscore=0 phishscore=0 adultscore=0 spamscore=0
- mlxscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2109230001 definitions=main-2110180102
-X-Proofpoint-GUID: fy8SRE0m4NJYh7bWlifsqnrUbIUwoHpx
-X-Proofpoint-ORIG-GUID: fy8SRE0m4NJYh7bWlifsqnrUbIUwoHpx
-Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -160,27 +78,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Oct 2021 18:08:37 -0000
+X-List-Received-Date: Mon, 18 Oct 2021 20:29:57 -0000
 
-On Thu, Oct 14, 2021 at 03:58:06PM -0500, Glenn Washburn wrote:
-> Updates since v1:
-> * Rebase onto latest master
->
-> The first patch changes the test exit status from skipped to hard error, for
-> tests which fail due to missing dependencies in the environment.
->
-> The second is a trivial patch to parameterize all uses of parted in the
-> partmap_test.
->
-> Glenn
->
-> Glenn Washburn (2):
->   tests: Test aborts due to missing requirements should be marked as
->     error instead of skipped
->   tests: In partmap_test, use ${parted} variable when checking for
->     binary
+On Sat, 16 Oct 2021 19:48:45 +0200
+Michael Schierl <schierlm@gmx.de> wrote:
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> Glenn Washburn <development@efficientek.com> writes:
+> > Robbie Harwood <rharwood@redhat.com> wrote:
+> >
+> > They turn on debug=all because they don't know in what conditional(s)
+> > would give them useful debug information. This will spew a lot of debug
+> > messages to the screen, including the messages output by this patch.
+> 
+> BTDT.
+> 
+> > message by conditional, allows the user to iteratively pare down debug
+> > log messages so that the ones of value have a greater likelihood of
+> > being on the limited screen realestate. This would look like, for
+> > example:
+> >
+> >   set debug=all,-gdb,-disk,-lexer,-alloc
+> 
+> I would second that.
 
-Daniel
+Great, I'm not the only one. I'll see about submitting that patch
+sooner than later then.
+
+> > Now the patch as is does not show the file:line prefix, and wouldn't
+> > show the conditional after my patch. So the user has no way of knowing
+> > what conditional should be used to disable the gdb output.
+> 
+> In fact, is there even a sensible scenario where having these messages
+> included when debug=all is set? I generally use debug=all to get some
+> first idea about which driver/device may be causing the boot failure,
+> and module load addresses will never help with that.
+> 
+> Maybe do not trigger this message on debug=all, or use a completely
+> different environment variable?
+
+I can't say I'm a fan of another special variable, but I'd also be fine
+with that route. Another route might be a (proc) file, eg. "/gsyms",
+which outputs add-symbol-file lines for all loaded modules. This could
+be put in its own module, eg. gdb-syms, which would address the
+increasing the core image size concern below.
+
+> 
+> I am also unaware how exactly to debug grub in gdb on various platforms,
+> do you need special build flags for it? If yes, this functionality could
+> be limited to that build flags. Especially since if I did not miss
+> anything, this patch only provides value for efi platform (in an obscure
+> edge case, from my point of view), yet increases core image size for all
+> platforms.
+> 
+> > On the otherhand, since you're able to copy paste, I'm guessing you're
+> > on a serial line or VM and not on in the situation I'm describing. In
+> > which case, without the proposed "\n" modification, having the file:line
+> > prefix is an extremely minor inconvenience (you'll have to find the
+> > start of the add-symbol-file, which won't be at the beginning of the
+> > line). And you can copy-paste, you likely can search that output
+> > anyway.
+> 
+> I presume that typical GRUB loads will load dozens of modules, resulting
+> in dozens of debug outputs, which may often end up on adjacent lines. In
+> case of a line prefix, you would need to use sed (or some block editor
+> features) to get rid of the prefixes. In case of a newline after the
+> debug message, one would need to use grep (or remove every second line
+> from the output).
+
+If I understand this correctly, you're thinking I'm talking about
+*appending* a new line to the debug message. I'm talking about
+*prepending*. So we're on the same page, the entire message is
+formatted currently as "file:line:<debug message>".
+
+I'm not sure I understand the last sentence, the debug message as
+proposed in the patch is already a multi-line message.
+
+> > Why do I care? I've been that guy trying to figure out a boot issue
+> > with too much noise in the debug log messages pushing the messages I
+> > needed to see off the screen (and the source wasn't readily available).
+> > And no pager is not always an option if you have hundreds of pages of
+> > log messages to scroll through, it takes forever.
+> 
+> As I have been in the same situation before, too, I second that. I would
+> also like a feature so that debug messages (or all output) get spewn
+> into a file (overwriting existing bytes similar to how grub_env works,
+> acting like a ring buffer on the file). So you could boot some recovery
+> envionment to create a sufficiently large file, set debug=all, let debug
+> logs write into that file, and then analyze them after another reboot
+> into said environment. Or when GRUB is booted from a USB key, the file
+> can be created/analyzed on another machine.
+
+Interesting idea. Also, I had thought of having an in memory ring-buffer
+for playing back debug log on a live grub.
+
+> 
+> This may not help if nothing boots on that machine, but in my experience
+> there is either some non-Linux operating system already installed on
+> that machine that fails to boot Linux from GRUB, or at least a recovery
+> environment from another OS can be booted.
+> 
+> > I don't think we need to agree (that is for you to agree that the issue
+> > I'm describing is something to be concerned about). However, like I
+> > said, I think we can both be satisfied by not leaving out the file:line
+> > and to prepend "\n" to "add-symbol-file" so that it will start on a new
+> > line. So I'll ask again. Is my proposal an acceptable modification for
+> > the need that you have?
+> 
+> Another way (if possible, I don't know GRUB internals enough) would be
+> to provide a module similar to lsmod that shows this output for all
+> loaded modules. Users could load it if they want to use gdb and invoke
+> it during their debug session. Then copy&paste the output in one single
+> block.
+
+That's another idea, a "get-gdb-symbol-file" command.
+
+Glenn
 
