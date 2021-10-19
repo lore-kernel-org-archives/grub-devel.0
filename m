@@ -1,56 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mcx80-0004pD-6V
-	for mharc-grub-devel@gnu.org; Tue, 19 Oct 2021 17:58:36 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56062)
+	id 1mczFd-0001C8-5i
+	for mharc-grub-devel@gnu.org; Tue, 19 Oct 2021 20:14:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48322)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mcx7z-0004oZ-44
- for grub-devel@gnu.org; Tue, 19 Oct 2021 17:58:35 -0400
-Received: from mail-qv1-xf2f.google.com ([2607:f8b0:4864:20::f2f]:40508)
+ id 1mczFc-0001Bx-2T
+ for grub-devel@gnu.org; Tue, 19 Oct 2021 20:14:36 -0400
+Received: from mail-qk1-x730.google.com ([2607:f8b0:4864:20::730]:43848)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mcx7w-0005Ib-Pa
- for grub-devel@gnu.org; Tue, 19 Oct 2021 17:58:34 -0400
-Received: by mail-qv1-xf2f.google.com with SMTP id z15so898516qvj.7
- for <grub-devel@gnu.org>; Tue, 19 Oct 2021 14:58:32 -0700 (PDT)
+ id 1mczFZ-0001pt-MP
+ for grub-devel@gnu.org; Tue, 19 Oct 2021 20:14:35 -0400
+Received: by mail-qk1-x730.google.com with SMTP id b15so1638330qkl.10
+ for <grub-devel@gnu.org>; Tue, 19 Oct 2021 17:14:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
  bh=hdIleZHX1cUiKyAmqQI7ZBLKVlpmtH5mZG382H/w2ZY=;
- b=J3YaXb7SfFS/uZObrcRVTpk85SoEzH0nC3GG9tPIQscolmKK7NuSadLIXGSgV6sG4J
- uQNIx+JlaJvhJVRZ9PEkQgqecuI9uc/3zY3g3+ffxyqNKKJ6NpvFAUP3Mx5AgNzlJGXC
- xNH9I0rrKJPvishnlzn1C9Z2iL1TM32nwD5kAi1qjSiYkKwa3ZRqRf5hIfVRUn9Bd3Ye
- 64Us9pcke4OwYntaD8BLkJQ+kHoEMmc6hZJzcFBEIumGMCdq+1L09OH+NtoRPw6X5Eo9
- 8NZ8bBTu/6cv3DhEXDbwrlO6BWLLlqiDEnctdbJBRoUVdOrBT2mJgSu5iOiGzHS06Xn7
- HXmw==
+ b=Flydid1L2Z02mGO7tY/AvKXKnWn0mKK+JLuMxQbcefQxCm0X6a3oAMf4Jl8QoWY3WN
+ x90I/e2MIUhLkQXqJ7MAF/avyxVTv8k/AgpenNySXlQV9Xt8isKgavkXIHMpvY97b9pc
+ Cp62O1vOFVF88cSbtTDM7MVUsQ5yg7Z0ib3Fui3VUOA9lGGaPz0z+reIkXFRWNpf4GVY
+ NS4WW1Q7Cjqygtm8f3SEnSpeffb5HEePWXj7AD3FC80wjIlJe29Hd7RThMUEFvEns8o6
+ G3p2pGH/1059llFNmHDwO1nLy2ZcHiaW+YO0BORJnb91NmqZ0YI2DHXRXzZjZmNXh0Y0
+ Cm1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
  bh=hdIleZHX1cUiKyAmqQI7ZBLKVlpmtH5mZG382H/w2ZY=;
- b=L7xUSL771Zqk6sZpNDVLh9t6pIqcIaj3mgti6FFV69qiWIbqPCDa+hmABa6tF4YmhZ
- gS7vLCEmk5DcXHOaryFgcMlQWs69j9nKOB16OBptaZ9M7/y98h3DYzGfIJMhM6SUaP4G
- fMttA1mrhRYHqFnZcKgMJMOi13Q3UUz75wmZcH8qLI2ItMiEaLb0PRRGRYRpkpthieA3
- 5xyEHg5MZVZSBOG3KZ9Yu6s0OpEwl0ivaxS4PV1KMRWfbANNRTGDCRJEezv9clgdD8F3
- LHD6AEYWRXlbDIPwDRgxa/5P4vDtOyAo9FKe99Hl0igBmpft0PXrMkOew6Fc5YRgpuB4
- dISQ==
-X-Gm-Message-State: AOAM532zyBiSpbrRJ+EavmPlT7+U8rxk8gYYPa38LwcDTIUtXJTZKnD/
- gknDo3rut6kZEOlwUcQbwMV5/A==
-X-Google-Smtp-Source: ABdhPJz8DnKvuSS9ytB72def0ZIDfKDcOOmg0jpQFxdlThzHyO3LO1XekvuJ6lGsGpMSMLu3HQ7E6A==
-X-Received: by 2002:a0c:f806:: with SMTP id r6mr2462397qvn.49.1634680711586;
- Tue, 19 Oct 2021 14:58:31 -0700 (PDT)
+ b=y8vrGBZqNLHI4jsEguaMdBPSvrieH6AmkTazo+Mf2eG1wxcU53D6eQ3avSDgTNgcgN
+ SFwavVRcxGjsGNBFhxG93t1MAj/KGor6ZYx0In5z3o4xGQBWgIsdrKyknhjcl2ppgHJM
+ krVDMMp/HRQ0JQ9C5Hxo3G5zE8ZCFYKlKY9I/5YiYZi3ViPRA92d6j9jhk6UKLzs9MWh
+ 1yYMJnLofYGxtguzk34PEreAw2DopQDuarviEhtxWs4yeyHYIhCo/I75lMF+Obc2lmr9
+ 1KtWgCTUvQJKjjBw4SMEtBZl5mZwt25xgnN/XhiI+GBskLFirho2a4tQYmfSJbRzp34y
+ iGHw==
+X-Gm-Message-State: AOAM533O7H118XeJUym+oLe3DZdRnSt3592gvX6b7VcUDZktK/M11ud9
+ tEGvMzd//a/M2t1lpqRhIqAyKw==
+X-Google-Smtp-Source: ABdhPJw5W1wKM0HetAlRZE20Iirk7E9ESkXo1NfMqkMMpVUYBI+C5lhLlg8Q8oVgMF0fltvZH6lGuQ==
+X-Received: by 2002:a05:620a:4407:: with SMTP id
+ v7mr2673321qkp.45.1634688872505; 
+ Tue, 19 Oct 2021 17:14:32 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id w6sm119139qtv.79.2021.10.19.14.58.28
+ by smtp.gmail.com with ESMTPSA id bi26sm54113qkb.102.2021.10.19.17.14.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 19 Oct 2021 14:58:31 -0700 (PDT)
-Date: Tue, 19 Oct 2021 16:58:20 -0500
+ Tue, 19 Oct 2021 17:14:32 -0700 (PDT)
+Date: Tue, 19 Oct 2021 16:39:30 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Axtens <dja@axtens.net>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>, leif@nuviainc.com,
  stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl
 Subject: Re: [PATCH 11/19] efi: mm: Extract function to add memory regions
-Message-ID: <20211019165820.10a21feb@crass-HP-ZBook-15-G2>
+Message-ID: <20211019163930.4ca090d9@crass-HP-ZBook-15-G2>
 In-Reply-To: <20211012073008.4059133-12-dja@axtens.net>
 References: <20211012073008.4059133-1-dja@axtens.net>
  <20211012073008.4059133-12-dja@axtens.net>
@@ -59,8 +60,8 @@ X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2f;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::730;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x730.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,7 +80,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Oct 2021 21:58:35 -0000
+X-List-Received-Date: Wed, 20 Oct 2021 00:14:36 -0000
 
 On Tue, 12 Oct 2021 18:30:00 +1100
 Daniel Axtens <dja@axtens.net> wrote:
