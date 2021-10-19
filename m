@@ -1,87 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mcwMD-0004I1-GZ
-	for mharc-grub-devel@gnu.org; Tue, 19 Oct 2021 17:09:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47338)
+	id 1mcwnZ-00070o-3P
+	for mharc-grub-devel@gnu.org; Tue, 19 Oct 2021 17:37:29 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52742)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mcwMB-0004HW-0K
- for grub-devel@gnu.org; Tue, 19 Oct 2021 17:09:11 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:52490)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mcwM7-0008E5-Hp
- for grub-devel@gnu.org; Tue, 19 Oct 2021 17:09:09 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1634677745;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=3vwtZjx0luGw4hKeOZtkgnq7a6djOHPGhmkG4XYk5lc=;
- b=hrLCb3YV9HigLk49I5hp65fkJQ+vgFZsmW7hTZd3JqdC+ARdv3cr9mkBCwL5iM6jAmaiOu
- NbHDAEy7CGY8ZmkMR1SFb7oW+1PZ4NqyJYKtt3Eq4plQelbq4GSu/WlGCaczNhJgLuLyfp
- a46xegcdVqJJ2tfgkQf/OB35N1c9gWo=
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-564-KLjTVm0nMgKZa3DeVG0YLg-1; Tue, 19 Oct 2021 17:09:03 -0400
-X-MC-Unique: KLjTVm0nMgKZa3DeVG0YLg-1
-Received: by mail-qt1-f199.google.com with SMTP id
- 59-20020aed2041000000b002a78c85c668so794032qta.12
- for <grub-devel@gnu.org>; Tue, 19 Oct 2021 14:09:03 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mcwnW-0006yQ-Rc
+ for grub-devel@gnu.org; Tue, 19 Oct 2021 17:37:26 -0400
+Received: from mail-qk1-x730.google.com ([2607:f8b0:4864:20::730]:39575)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mcwnT-0002TF-ON
+ for grub-devel@gnu.org; Tue, 19 Oct 2021 17:37:26 -0400
+Received: by mail-qk1-x730.google.com with SMTP id 77so1342739qkh.6
+ for <grub-devel@gnu.org>; Tue, 19 Oct 2021 14:37:23 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=5M5jo496pOBvrUZ9ibwZOaoZJO590VjipzRnLqCnrHQ=;
+ b=P30ylAXzY+f/TqU+3+DdQ01NK0dQjVlsqMvIr9ABerkgRsrmy5PK6ZUTEQuim63QG0
+ aVmSGANsrnDWT3n9rns3LiDzF1nkzjoWOYtZPYPCItWfIBWYwmyEpF1Qx9te619kX4m4
+ f51yF+wc0veksPSbUcHdQPI6hUyCN1XVmn4OQuK/sFOwPejb3cVLHqubizrtfBDd15bN
+ J2JOKjeQHUz4OmiE2GGVWK5QwmqAoGVK2tbShHOKjr7LhzZUw02vJ4/JcJ2bQtRcEYyd
+ xCf1mxHaQp2rTGBaBFS5nPQj5MtQsC1Pcd3DmJQJlZ/Gy4nFvIQB8PHBUs5RHhgnG5IY
+ Y82g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=3vwtZjx0luGw4hKeOZtkgnq7a6djOHPGhmkG4XYk5lc=;
- b=zCH2SfNSRPTPpu57pws41VzWKf7CbhKvGJo1PsJMxxUSWt2Hu5ZXT1YZZSWfnNIwhg
- x4lRU2EdHLuADQ/Ua1tW/OMgDzTLIiYfesdvhjzz/JSMJP5ziohkkIJm3tCYZxqLrL4N
- l0Al8XElrJUampG8fG96OlFZW5ON9Yxg53avUdZ4STqI9CvjG1keR0LMeejtWZ1h2txt
- j83QsPJDUs2wQCF3Fe/mqqORe9tkh2nENgs0sYCwylULnd1uQR6ey8esdfpZlzc3YwZQ
- IAtpFmk7W7Cym6wRHgnZlXKQjICLTsozn3C1kHxASB3FG0pPLJfEtzSRAABXj+hb0IcQ
- 26Mg==
-X-Gm-Message-State: AOAM532MNULh6pK+U4VYHMSmGk2pu8lxyHcWNtlrMktylShaRA6XJbW4
- 4wtpmY68Uz4sPx9ezy487ENz5MTdvnG5X/24nVnYXh7BR+76jPfBXpOM0ZjpMFe6q2KB5tRGUn2
- 8aTVddpqY7M8=
-X-Received: by 2002:a05:622a:44b:: with SMTP id
- o11mr2632029qtx.359.1634677743370; 
- Tue, 19 Oct 2021 14:09:03 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJw4gq4u0w9HEEHb0vm3onud+BJGXA+yDr7fVhUJwl8RkoJk6WjkM1qOuQ/Fu4MQAAIgqUb+qA==
-X-Received: by 2002:a05:622a:44b:: with SMTP id
- o11mr2632001qtx.359.1634677743051; 
- Tue, 19 Oct 2021 14:09:03 -0700 (PDT)
-Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
- by smtp.gmail.com with ESMTPSA id w17sm74349qts.53.2021.10.19.14.09.02
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=5M5jo496pOBvrUZ9ibwZOaoZJO590VjipzRnLqCnrHQ=;
+ b=zonOGbClfIWeyNHHf9oTL7ocmQ7OuIPDTnu+ZhU2DymrYiKfejeC+xu99moFDLdEpB
+ 2VhLYq+qYvyFVPWeSjaBZh34HuF8pFMdU1upZu0YfgW+HY7jM/tfBM++DSvJak3zuSzJ
+ FWBSRGxP+2BFW+R270pTl63fevnmOuc7v+53wjRN4wlZhtu1HF6WrtvpS5jiAyb+y9Ri
+ 6GZlLSbJj41MYL2bsjPvKXyUDqhCSsC6VtxybJeP6IbkkvEwNaqGZ2WjLgNSoGSVsth9
+ d6A+ARDuUMOhuQxkkeWT6ZifmYYnb1VwHYVTxclKsB0SnEkspf7QJYeQPLpsIQUoQdEG
+ 7p7A==
+X-Gm-Message-State: AOAM532raj5JrN5eMDa5QlYiaWTaElxH88N8mJvuGsP/6a8i0wclgSI6
+ UX+sdhOCZrMfWgDVopsqjd0d+g==
+X-Google-Smtp-Source: ABdhPJx4t8HVJFyYwfY/vDa7BI7nMP7zca6UzVlrEKwqLEqZ56H1YmqRi2HmhS107oJNIfroC57/zA==
+X-Received: by 2002:a37:a058:: with SMTP id j85mr2146432qke.345.1634679442186; 
+ Tue, 19 Oct 2021 14:37:22 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id f29sm108666qtg.42.2021.10.19.14.37.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 19 Oct 2021 14:09:02 -0700 (PDT)
-From: Robbie Harwood <rharwood@redhat.com>
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Peter Jones
- <pjones@redhat.com>
-Subject: Re: [PATCH 2/2] Make a "gdb" dprintf that tells us load addresses.
-In-Reply-To: <20211015222557.4a578efe@crass-HP-ZBook-15-G2>
-References: <20211011184843.137930-1-rharwood@redhat.com>
- <20211011184843.137930-3-rharwood@redhat.com>
- <20211012012916.2ebf5e6f@crass-HP-ZBook-15-G2>
- <jlg1r4nzg72.fsf@redhat.com>
- <20211015152455.0ca5412e@crass-HP-ZBook-15-G2>
- <jlgczo6f1oq.fsf@redhat.com>
- <20211015222557.4a578efe@crass-HP-ZBook-15-G2>
-Date: Tue, 19 Oct 2021 17:08:59 -0400
-Message-ID: <jlglf2o67tg.fsf@redhat.com>
+ Tue, 19 Oct 2021 14:37:22 -0700 (PDT)
+Date: Tue, 19 Oct 2021 16:37:03 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Axtens <dja@axtens.net>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, leif@nuviainc.com,
+ stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl
+Subject: Re: [PATCH 12/19] efi: mm: Pass up errors from `add_memory_regions ()`
+Message-ID: <20211019163703.2d6e803c@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211012073008.4059133-13-dja@axtens.net>
+References: <20211012073008.4059133-1-dja@axtens.net>
+ <20211012073008.4059133-13-dja@axtens.net>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::730;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x730.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -95,64 +79,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Oct 2021 21:09:11 -0000
+X-List-Received-Date: Tue, 19 Oct 2021 21:37:27 -0000
 
---=-=-=
-Content-Type: text/plain
+On Tue, 12 Oct 2021 18:30:01 +1100
+Daniel Axtens <dja@axtens.net> wrote:
 
-Glenn Washburn <development@efficientek.com> writes:
+> From: Patrick Steinhardt <ps@pks.im>
+> 
+> The function `add_memory_regions ()` is currently only called on system
+> initialization to allocate a fixed amount of pages. As such, it didn't
+> need to return any errors: in case it failed, we cannot proceed anyway.
+> This will change with the upcoming support for requesting more memory
+> from the firmware at runtime, where it doesn't make sense anymore to
+> fail hard.
+> 
+> Refactor the function to return an error to prepare for this. Note that
+> this does not change the behaviour when initializing the memory system
+> because `grub_efi_mm_init ()` knows to call `grub_fatal ()` in case
+> `grub_efi_mm_add_regions ()` returns an error.
+> 
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  grub-core/kern/efi/mm.c | 20 +++++++++++++-------
+>  1 file changed, 13 insertions(+), 7 deletions(-)
+> 
+> diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> index cfc6a67fc0cc..ced3ee5e7537 100644
+> --- a/grub-core/kern/efi/mm.c
+> +++ b/grub-core/kern/efi/mm.c
+> @@ -478,7 +478,7 @@ filter_memory_map (grub_efi_memory_descriptor_t *memory_map,
+>  }
+>  
+>  /* Add memory regions.  */
+> -static void
+> +static grub_err_t
+>  add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+>  		    grub_efi_uintn_t desc_size,
+>  		    grub_efi_memory_descriptor_t *memory_map_end,
+> @@ -506,9 +506,9 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+>  					   GRUB_EFI_ALLOCATE_ADDRESS,
+>  					   GRUB_EFI_LOADER_CODE);
+>        if (! addr)
+> -	grub_fatal ("cannot allocate conventional memory %p with %u pages",
+> -		    (void *) ((grub_addr_t) start),
+> -		    (unsigned) pages);
+> +	return grub_error (GRUB_ERR_OUT_OF_MEMORY,
+> +			    "cannot allocate conventional memory %p with %u pages",
+> +			    (void *) ((grub_addr_t) start), (unsigned) pages);
 
-> I don't think we need to agree (that is for you to agree that the issue
-> I'm describing is something to be concerned about). However, like I
-> said, I think we can both be satisfied by not leaving out the file:line
-> and to prepend "\n" to "add-symbol-file" so that it will start on a new
-> line. So I'll ask again. Is my proposal an acceptable modification for
-> the need that you have?
+I wonder if we shouldn't print a debug message here and try the next
+descriptor. Is it possible that grub_efi_allocate_pages_real fails for
+the specified range, but a range further on will succeed? The fact that
+it hasn't mattered so far seems to indicate that either this case is
+very rarely encountered or we should not continue on a failure for some
+reason.
 
-No, this is what I was trying to explain.  There's one add-symbol-file
-line per module.  If there's no file:line, you get something like this:
+>  
+>        grub_mm_init_region (addr, PAGES_TO_BYTES (pages));
+>  
+> @@ -518,7 +518,9 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+>      }
+>  
+>    if (required_pages > 0)
+> -    grub_fatal ("too little memory");
+> +    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "too little memory");
 
-    add-symbol-file ...
-    add-symbol-file ...
-    add-symbol-file ...
+A more descriptive error might be nice here too, perhaps "insufficient 
+memory, require %d more bytes"
 
-This can be directly pasted into gdb.
+> +
+> +  return GRUB_ERR_NONE;
+>  }
+>  
+>  void
+> @@ -565,6 +567,7 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes)
+>    grub_efi_memory_descriptor_t *filtered_memory_map_end;
+>    grub_efi_uintn_t map_size;
+>    grub_efi_uintn_t desc_size;
+> +  grub_err_t err;
+>    int mm_status;
+>  
+>    /* Prepare a memory region to store two memory maps.  */
+> @@ -609,8 +612,11 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes)
+>    sort_memory_map (filtered_memory_map, desc_size, filtered_memory_map_end);
+>  
+>    /* Allocate memory regions for GRUB's memory management.  */
+> -  add_memory_regions (filtered_memory_map, desc_size,
+> -		      filtered_memory_map_end, BYTES_TO_PAGES (required_bytes));
+> +  err = add_memory_regions (filtered_memory_map, desc_size,
+> +			    filtered_memory_map_end,
+> +			    BYTES_TO_PAGES (required_bytes));
+> +  if (err != GRUB_ERR_NONE)
+> +    return err;
+>  
+>  #if 0
+>    /* For debug.  */
 
-Your proposal results in something like:
-
-    dl.c:694:
-    add-symbol-file ...
-    dl.c:694:
-    add-symbol-file ...
-    dl.c:694:
-    add-symbol-file ...
-
-You can't easily copy-paste that into gdb.  It needs to be processed to
-remove the file:line stuff.
-
-Be well,
---Robbie
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmFvM+sUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpELrsRAAgIVIigweg7ec/jFjzNTHxe6riZ0O
-DC9yN1ZOw4UafU1N7Wi/tx3IiaZyW00OZDM9HAhBOYWza8lYeCrHxBJ8GQ561NSn
-oaSbMW/VTpKcP6pc5CXNXjlG9nedsSX+c+ON4F3faRWoXy/Lrvp1WM1/1SBVEhgy
-oI/LhAZznZMNWcM2VDi+W71VfYCSXCezTkfQI5keugaGg7HSjJ/A/PUGeLSpPtba
-PNYt9KkvIZWOqdsmd1b+s6aJzpkxyHzX0VQc3G1gbI0RZGUdNM+p6Lj00biCTapC
-HBcMqOWEVt7s5058JmoJNzGWloOvZewt/YiXRauvNJ6LTmIS49gc/tujm2ZQxAvy
-dWMtxdM0QY6GT1GoOl9jm2OwSG4pjk47bR7w4IsvdEPW2vi5gM4EQTXvIjRXKzx/
-p6Ysv3g8Y18qBQN5M/1OrQZ8MI/1CNcgOWd+7D/34fQJ4GgsNF6qNUfj4+F7k2g2
-bIaSwar/s4BvXLSH8RKjMc6BQFIj2EJsZRrGWjFqF5nFtrgwKBTc0Wl8cNBSdkRE
-EFJN0YAjadb1fJ2cv9w62Z6A2kkI0r1h/J74vaImBKHbIz3vTpVHD7SEsb7jeF2t
-3yVLi3neUuTg5bLp7vrgEiREx6WQYxkjYO271ah8+gOi1XS26NVF1cW+UDswRXQq
-qMkJng9CpvCI7Tc=
-=EKyV
------END PGP SIGNATURE-----
---=-=-=--
-
+Glenn
 
