@@ -1,74 +1,205 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mcv5F-0003xv-2J
-	for mharc-grub-devel@gnu.org; Tue, 19 Oct 2021 15:47:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59642)
+	id 1mcvXM-0002WB-IJ
+	for mharc-grub-devel@gnu.org; Tue, 19 Oct 2021 16:16:40 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33172)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mcv5D-0003xe-68
- for grub-devel@gnu.org; Tue, 19 Oct 2021 15:47:35 -0400
-Received: from mail-qk1-x72f.google.com ([2607:f8b0:4864:20::72f]:38606)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mcv55-00057u-PV
- for grub-devel@gnu.org; Tue, 19 Oct 2021 15:47:32 -0400
-Received: by mail-qk1-x72f.google.com with SMTP id j12so1057824qkk.5
- for <grub-devel@gnu.org>; Tue, 19 Oct 2021 12:47:26 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1mcvEg-0007UM-Um
+ for grub-devel@gnu.org; Tue, 19 Oct 2021 15:57:22 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:13654)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1mcvEd-00050F-NY
+ for grub-devel@gnu.org; Tue, 19 Oct 2021 15:57:22 -0400
+Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 19JJ2aBx027760; 
+ Tue, 19 Oct 2021 19:57:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : content-type : in-reply-to :
+ mime-version; s=corp-2021-07-09;
+ bh=Vm/clMDIfA9tEYzCoD6o89gy6g31+Yrx4MGs463p+uU=;
+ b=ZbYPtLFy9Wzci3PLK9LZhZ6JHgBFRQ2ADvRNNrp6HLwQi75AiPzSvVxN9xCBP7l4VmMc
+ 6e38j2xRYH2dXbnVj0GXlYlBAL52edmES50kvvGzHwOolWOLIob/9ESW6O662DSiw1rw
+ TQbRLagKNoZMxAvnJ8tXtNgGY9K9bgNqtyibjXmo/Pk5tewPQa9IRGiBuiDi1cIYkvqV
+ s4KRQFpAB0NIbI8bbki4nvpJBAsa9e8VYJaNPfRzLsubRkGMihdX7sdCiDK2+E5+2ZPr
+ 2TR5pURAa42/HPmjBq4Qx2e7xOmG+yH6FlOhAUTno6D68FpzynQTXMZwtQaziK0gMy80 CA== 
+Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
+ by mx0b-00069f02.pphosted.com with ESMTP id 3bsn7kn01j-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 19 Oct 2021 19:57:05 +0000
+Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
+ by aserp3030.oracle.com (8.16.1.2/8.16.1.2) with SMTP id 19JJon74079452;
+ Tue, 19 Oct 2021 19:57:00 GMT
+Received: from nam12-bn8-obe.outbound.protection.outlook.com
+ (mail-bn8nam12lp2173.outbound.protection.outlook.com [104.47.55.173])
+ by aserp3030.oracle.com with ESMTP id 3bqmsfb4hm-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 19 Oct 2021 19:57:00 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=exlb7lPIRdcuO1Jimpq3h+wSHXNwRYP/5fksNBKa4yg75hJJZD7SeEB52BiVb9pqI0vzsARCVIqhyavV9APAMM5d/3JdUuFJyYir+SICchekgC+PefEMvAcwt+IeyCQDm2aiGiuueywUVsC5tH5U/+eHf0xCAtwKf5PrvcSqblyHy52LM/bT+jV3mREs1l6o3iaQffe6YCKGVzKywkocjQEgDaR6gCM1FWVWTfJfMYVKVARX4gotRxCUPb7vdfi0HCBLoftj4LC+EPUcVwdVoPmjc3//0OJuthJOiF8wcewfzQ5sIIEVekPVuMa02ik3zY09DIhNwHfGepE0TfV5hQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Vm/clMDIfA9tEYzCoD6o89gy6g31+Yrx4MGs463p+uU=;
+ b=XTZaveQfOKXoLA+Czm3GAm/Qkpb476O4K1yqvSzvC4UrC/lcAAXqNQ92789RGtaG0MdwSWRdTpFlqTRZn5hoHAO9kflsP+saVdBfGa+7Yz8LplXgfUEDvwzqquEe5gNWsLsvwRBQT3jN7sgFBmdfRyS8j3+tO3mIDIW90PF55XT83XeRE3Me7fUP6IsqXlpfbqbV6bPL8ZFPXo26V/A/+kt3pbkYi7TkWAX/igOTXAclZ2YW+L/C3bhS2IBN7EXR4ap7wiWIrGyQrxEpiXtpK5Ew0REtLVoWDOUa9aHCoetrWP4/Hp1oQ7CknM3DqT43pdo6zkpYL2nwGUnWx4uRHA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=NgewYWvHtvyTV/DroJ3Z2HAo2glItoASfCexvQoVXrQ=;
- b=pToV0/XW86IkDIOgrXcfx5e2dPVp7iqV1esVXjlXembLFl6fWRtO8O1BLPPZ/ZIQ/g
- 6gRzlk20dvArhdgYVCwqbwPp560834XKZybkuwL7uEscIrT7masSb544CockfNklj1GB
- rOCFqqTas5p0P0WP76K3mtiikC5d7Lb5A1ddbZoxJZwLfIjkgjpEN4p5mfhNV5HVlAA1
- Cqyc3V8NvknJwS4rdty+x52q/zxC0tvglDhw0NdnAn/XjjP3oEVBlKzmlNp2JX3uce3x
- GiHOLFqTxwF6h/OrCnCvRx0iAoqcASFugrZDO/DQmUfnHcX8KJYNoRlQPUoOBwNVZAi5
- /uQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=NgewYWvHtvyTV/DroJ3Z2HAo2glItoASfCexvQoVXrQ=;
- b=gYqhPbaSpS/5HDN5fm31xwUj4coUdRqMCikY6isvrXc9vMc1QvIwF3W2/H1+sUl39Y
- ikPuA/dgSsSnKztXKGbE24cjpfTUW+GC12DUEUTT6utYezzO2M/xH/t11NyzLs10FTqQ
- 5ElT9Oly/Zg2YCx/boXMYO9o1/AGFdlpZKF9xXd+SSRvuDFHqDXpo7s8UJE1KnMcPGiZ
- ODFvY/EbD87Tx1TCtscr6pzao/9Jdzg40pDzciKO3aQIMGSy1Bwv6syaNCDbDZzL5YBN
- OmPllZec+uityFR28Mt0pzFkPZOT2lEMxGU9fPLrGFRTiQwnHkKTZiWyEgict5miAp55
- HmwQ==
-X-Gm-Message-State: AOAM533Hzdx3exoBbvC71tmWWHt0l8tqjrVmukcIn8qFJiBmwEbY7vow
- E5+M0Ml45Pr0ASyHvGhUZcATjw==
-X-Google-Smtp-Source: ABdhPJzp7mOVhnyg15BL0S4LJVDYr79hKte2+qd0m1pjpq47+GN9/1Es1G2u+wu/90AMyJcvLgP7YA==
-X-Received: by 2002:a37:6856:: with SMTP id d83mr1789118qkc.8.1634672846236;
- Tue, 19 Oct 2021 12:47:26 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id m11sm6157qkp.0.2021.10.19.12.47.24
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 19 Oct 2021 12:47:26 -0700 (PDT)
-Date: Tue, 19 Oct 2021 14:47:09 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Axtens <dja@axtens.net>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, leif@nuviainc.com,
- stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl
-Subject: Re: [PATCH 07/19] Add memtool module with memory allocation
- stress-test
-Message-ID: <20211019144709.397ff6bd@crass-HP-ZBook-15-G2>
-In-Reply-To: <20211012073008.4059133-8-dja@axtens.net>
-References: <20211012073008.4059133-1-dja@axtens.net>
- <20211012073008.4059133-8-dja@axtens.net>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Vm/clMDIfA9tEYzCoD6o89gy6g31+Yrx4MGs463p+uU=;
+ b=q1ifXfZbNIhe63TI1M8Sdw60oGPNIL4sWIiv/74M+g/FrraTo3Npy5EkROD8fYzlA0KcWf7raZLIuoK7SgxhBmqqLB/vq7jMv8B0SrBw8lF0z9zlULeQlcs3cpCu4p5ODCzEOAH2UieOSa4hOsvhEqJIyWHbERJk8CDlQt/HGTk=
+Authentication-Results: stuge.se; dkim=none (message not signed)
+ header.d=none;stuge.se; dmarc=none action=none header.from=oracle.com;
+Received: from DM6PR10MB2986.namprd10.prod.outlook.com (2603:10b6:5:6b::26) by
+ DM5PR1001MB2396.namprd10.prod.outlook.com (2603:10b6:4:30::29) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.4608.18; Tue, 19 Oct 2021 19:56:57 +0000
+Received: from DM6PR10MB2986.namprd10.prod.outlook.com
+ ([fe80::c5da:305e:be30:abac]) by DM6PR10MB2986.namprd10.prod.outlook.com
+ ([fe80::c5da:305e:be30:abac%3]) with mapi id 15.20.4608.018; Tue, 19 Oct 2021
+ 19:56:57 +0000
+Date: Tue, 19 Oct 2021 15:56:52 -0400
+From: Alec Brown <alec.r.brown@oracle.com>
+To: Peter Stuge <peter@stuge.se>
+Cc: Heinrich Schuchardt <xypron.glpk@gmx.de>,
+ "coreboot@coreboot.org" <coreboot@coreboot.org>,
+ "grub-devel@gnu.org" <grub-devel@gnu.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "systemd-devel@lists.freedesktop.org" <systemd-devel@lists.freedesktop.org>,
+ "trenchboot-devel@googlegroups.com" <trenchboot-devel@googlegroups.com>,
+ "u-boot@lists.denx.de" <u-boot@lists.denx.de>,
+ "x86@kernel.org" <x86@kernel.org>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
+ Aleksandr Burmashev <alexander.burmashev@oracle.com>,
+ "allen.cryptic@gmail.com" <allen.cryptic@gmail.com>,
+ "andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
+ "andy.shevchenko@gmail.com" <andy.shevchenko@gmail.com>,
+ "ardb@kernel.org" <ardb@kernel.org>,
+ "btrotter@gmail.com" <btrotter@gmail.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ "dpsmith@apertussolutions.com" <dpsmith@apertussolutions.com>,
+ Eric DeVolder <eric.devolder@oracle.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>,
+ "frowand.list@gmail.com" <frowand.list@gmail.com>,
+ "hpa@zytor.com" <hpa@zytor.com>,
+ "hun@n-dimensional.de" <hun@n-dimensional.de>,
+ "james.dutton@gmail.com" <james.dutton@gmail.com>,
+ "javierm@redhat.com" <javierm@redhat.com>,
+ Joao Martins <joao.m.martins@oracle.com>,
+ "jwerner@chromium.org" <jwerner@chromium.org>,
+ Kanth Ghatraju <kanth.ghatraju@oracle.com>,
+ Konrad Wilk <konrad.wilk@oracle.com>,
+ "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
+ "leif@nuviainc.co m" <leif@nuviainc.com>,
+ "lukasz.hawrylko@intel.com" <lukasz.hawrylko@intel.com>,
+ "luto@amacapital.net" <luto@amacapital.net>,
+ "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>,
+ "mjg59@google.com" <mjg59@google.com>,
+ "mtottenh@akamai.com" <mtottenh@akamai.com>,
+ "phcoder@gmail.com" <phcoder@gmail.com>,
+ "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>,
+ "pjones@redhat.com" <pjones@redhat.com>,
+ "pmenzel@molgen.mpg.de" <pmenzel@molgen.mpg.de>,
+ "rasmus.villemoes@prevas.dk" <rasmus.villemoes@prevas.dk>,
+ "rdunlap@infradead.org" <rdunlap@infradead.org>,
+ "roger.pau@citrix.com" <roger.pau@citrix.com>,
+ Ross Philipson <ross.philipson@oracle.com>,
+ "sjg@chromium.org" <sjg@chromium.org>,
+ "trini@konsulko.com" <trini@konsulko.com>,
+ "tyhicks@linux.microsoft.com" <tyhicks@linux.microsoft.com>,
+ "ulrich.windl@rz.uni-regensburg.de" <ulrich.windl@rz.uni-regensburg.de>,
+ "wvervoorn@eltan.com" <wvervoorn@eltan.com>,
+ "rharwood@redhat.com" <rharwood@redhat.com>
+Subject: Re: [External] : Re: [SPECIFICATION RFC v3] The firmware and
+ bootloader log specification
+Message-ID: <YW8jBOYbFFeYVtDW@alec-orcl>
+References: <A7F710D3-5148-4E92-9E3D-5D850AD0245F@gmx.de>
+ <DM6PR10MB2986A960E859A744FDC3875ABCDE9@DM6PR10MB2986.namprd10.prod.outlook.com>
+ <20210921154021.19289.qmail@stuge.se>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20210921154021.19289.qmail@stuge.se>
+X-ClientProxiedBy: BL1PR13CA0263.namprd13.prod.outlook.com
+ (2603:10b6:208:2ba::28) To DM6PR10MB2986.namprd10.prod.outlook.com
+ (2603:10b6:5:6b::26)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72f;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72f.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received: from alec-orcl (73.61.222.52) by
+ BL1PR13CA0263.namprd13.prod.outlook.com (2603:10b6:208:2ba::28) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4628.8 via Frontend
+ Transport; Tue, 19 Oct 2021 19:56:55 +0000
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 91fd845a-7531-45cb-7c32-08d9933a9b64
+X-MS-TrafficTypeDiagnostic: DM5PR1001MB2396:
+X-MS-Exchange-Transport-Forked: True
+X-Microsoft-Antispam-PRVS: <DM5PR1001MB2396CC2BDF8EFDF8B7552B91BCBD9@DM5PR1001MB2396.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: s4yM0CZL5/N5SdOCySU8DTZZim48QHgV7bELzZjxwRoVix60or/iy5vz1tONVcoEc4JHSYn4FQZj06WlDwBXevWwrp6P50rnfOIAIwZc8qnWjVFV7vg9HXZUj3O11VdgiqRWzwXP1w16QS2WZb2eV7aGonpBz4dqMHBkBEYgFPcF9JNSSotxokly4e3q/OFA3zExwgZiOrJUPZ/LuQE8DK7assqKSs/Jhe1s0IsHHJrvzd87nHM/Q2jYDApTW5XtiZ7zQNZkPTaHcHelGuF/wI3t7sW/IO/4BA0NmO/Pg2lajJ2ymmfljN5eppGYJO79qR3O7N6dqJHVKZmu3DRvSPDEHY0HLOPLz1v2lFzsKWv0QtnzYwQ6jZzqRgaU0Erj3HOe2bAl0DW6sdEMWNtL7BOhGzAAw8Y910UhbAgV5wtF2ArfKYnpVnO4ADK0MuTe02BFHm7niADpHSJ7HbK428xKKiuYDTBSDTvqZXQuYpFJl5D9m97US3xUBORpsw5DQRwYeErhMUTPRTQ0srCNnZDXYa3SF9lqof1j8hzUKyn3KF9U5W8zwco1kii6mERMorX6lENp4KCFtM2sP5CSVLB1E4dq7irw3Aow3jSbGgxgltZEiQ65SpEgoFxzc6dA573FD5TDi/cofwa8y0Grwg==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM6PR10MB2986.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(366004)(33716001)(7416002)(5660300002)(86362001)(8676002)(4326008)(7406005)(9686003)(26005)(55016002)(66946007)(2906002)(6666004)(83380400001)(66476007)(66556008)(316002)(38100700002)(508600001)(54906003)(6496006)(956004)(186003)(8936002)(6916009);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?yQ2lUxqfMcz3alIdGc8m/9fg9zKxgxv9rpp1/A9bPOM29xWJRjG4kIeyxMpu?=
+ =?us-ascii?Q?/CsQkcF9ySq48R0Hpj5EReC2hTuh/ml3MNpbv0BwEPFPFhp42rtGQVvR+O8z?=
+ =?us-ascii?Q?Q5q//UCgpnCGoJDthWt0mRihcdE1TZ1VZs7eFNuemurzytdRf7WI1m3JZPJj?=
+ =?us-ascii?Q?1xgoPjlCnH1SimNcX/RxSucAC+AeGA0oDKSoMef8+fGS2WuuFbsIc9gpjI3u?=
+ =?us-ascii?Q?q9+wsK+HLXhsQYa+KjXVDee/f/Fccs1WTXUy04j7be2pMT8HgpBrVS9pbcYS?=
+ =?us-ascii?Q?MIrK6utCfP3kY+s1J9D8UUMiZu/HLSqibpUeZk8vyfzVYef+CaYvdmODwBo9?=
+ =?us-ascii?Q?flUfaRRydG2armgsddS/n6iCn9WYJAU8+GhNP03kXaUzp1MGb2nGNES8dryc?=
+ =?us-ascii?Q?EgXXV2v9VBJpP5vRFz56dJs4DiJ77xit1FmI3Kfdl/2OCarKoHi1fB4VHMvY?=
+ =?us-ascii?Q?KHGcmJ1TY2JVBq7cadDmX+rdi948R78CmVs/Xm513qtYH9BQbMqxWo3t3d/U?=
+ =?us-ascii?Q?zIG8kAC29/Vq4KuqT/KO0v3Gw0IH8uCwGCyWjca4wXGzVCBC+AJCcHUyQD8P?=
+ =?us-ascii?Q?zOuccXCI4Tvb+PGvzWDvA0IxI3NI14S0hqlZyvQq48XXtd5t17xtH7DlPeju?=
+ =?us-ascii?Q?7DXDMMFHysjP9YzQ+MhsMP8/WgFjy8Pw4zgYOODjGpXelS6VcI7dlQLNi6qb?=
+ =?us-ascii?Q?7q6leyk4cPTsFTIiPkjWXkX9ncGjRPcNevSAJsEnbdhNZN3XWhhdjjP7Mnt7?=
+ =?us-ascii?Q?ZOWqH1x+IGKA7iWBRgCkjMHy8Hu7W8nEk8B0lBHCfXoWVBO1QNxxUpnbTFNh?=
+ =?us-ascii?Q?Y8P6vpcKNLq0Q0/2V+EyghHDk0sclRV5zWiVAxGHk+jJUZki6WDmJW2paHFQ?=
+ =?us-ascii?Q?UiKZfYmGgBtIsrJbu8QS17WXtb9YusshU/aEXOv2Mx2ZHrc5bZC4Hty7B0dJ?=
+ =?us-ascii?Q?lSBtO4dhS3CsYBXQ/VKGrGkOxtckCBM1zijVIbzdOmGT5XP/46KrWpsMF91t?=
+ =?us-ascii?Q?+FrjCcH23MDd4spFAz68MlxA4ILLzqqLh2Zok2lP1wQSrj9Dx9d7F68TuouH?=
+ =?us-ascii?Q?X15q3rRKk2n1ssPfa514iRQuQu1vFo1VwE/sYAUrFMTwSDxcOvW0AZVd/U3L?=
+ =?us-ascii?Q?PKqqOqWIJuPiknKYuoo/s2v3xn7Jd+2XAe38bdni609+GJWObA9GxFkfoOhB?=
+ =?us-ascii?Q?CtfrARTunFRriI8Pf2lpM4D1/oZxTAlhdPQxWb/oLRlHyj57KuNXyL18irCd?=
+ =?us-ascii?Q?ht6PJhWkf7b2/1Hp9jHY+9Qr2ABUNao1P/MFJTVLClpH9qSZyfMx5baxdFmB?=
+ =?us-ascii?Q?18xd19220lkaliOeP+Xx1Ezb?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 91fd845a-7531-45cb-7c32-08d9933a9b64
+X-MS-Exchange-CrossTenant-AuthSource: DM6PR10MB2986.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Oct 2021 19:56:57.6454 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: alec.r.brown@oracle.com
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM5PR1001MB2396
+X-Proofpoint-Virus-Version: vendor=nai engine=6300 definitions=10142
+ signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ adultscore=0 malwarescore=0
+ phishscore=0 mlxlogscore=999 bulkscore=0 suspectscore=0 mlxscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2109230001
+ definitions=main-2110190114
+X-Proofpoint-ORIG-GUID: 8kaSmN8gTiMWgEgYmz3Fd0g8fjiB-dzy
+X-Proofpoint-GUID: 8kaSmN8gTiMWgEgYmz3Fd0g8fjiB-dzy
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Tue, 19 Oct 2021 16:16:35 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -80,301 +211,146 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Oct 2021 19:47:35 -0000
+X-List-Received-Date: Tue, 19 Oct 2021 19:57:23 -0000
 
-On Tue, 12 Oct 2021 18:29:56 +1100
-Daniel Axtens <dja@axtens.net> wrote:
 
-> When working on memory, it's nice to be able to test your work.
+On Tue, Sep 21, 2021 at 03:40:20PM +0000, Peter Stuge wrote:
+> Alec Brown wrote:
+> > Below is how the layout of these logs would store their data.
+> > 
+> > bf_log_header:
+> >                +-------------------+
+> > u32            | version           |
+> > u32            | size              |
+> > u8[64]         | producer          |
+> > u8[64]         | log_format        |
+> > u64            | flags             |
+> > u64            | next_bflh_addr    |
+> > u64            | log_addr          |
+> > u32            | log_size          |
+> >                +-------------------+
 > 
-> Add a memtest module. When compiled with --enable-mm-debug, it exposes
-> 3 commands:
+> I suggest to include a .magic at least in bf_log_header and an
+> .xor_checksum or .crc32 only in bf_log_header.
 > 
->  * lsmem - print all allocations and free space in all regions
->  * lsfreemem - print free space in all regions
-> 
->  * stress_big_allocs - stress test large allocations:
->   - how much memory can we allocate in one chunk?
->   - how many 1MB chunks can we allocate?
->   - check that gap-filling works with a 1MB aligned 900kB alloc + a
->      100kB alloc.
+> .magic doubles as endianess indicator when the structures are
+> stored on movable media. (Pick an asymmetric magic bit pattern!)
 
-Perhaps note here that the questions are "up to 4GB".
-
-> 
-> Signed-off-by: Daniel Axtens <dja@axtens.net>
-> 
-> ---
-> 
-> I've put this as copyright IBM for now - hopefully we can conclude on
-> whether we're still doing FSF copyright assignments?
-> ---
->  grub-core/Makefile.core.def   |   5 ++
->  grub-core/commands/memtools.c | 157 ++++++++++++++++++++++++++++++++++
->  grub-core/kern/mm.c           |   4 +
->  include/grub/mm.h             |   4 +-
->  4 files changed, 168 insertions(+), 2 deletions(-)
->  create mode 100644 grub-core/commands/memtools.c
-> 
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 8022e1c0a794..0cc3a4a500ec 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -2527,3 +2527,8 @@ module = {
->    common = commands/i386/wrmsr.c;
->    enable = x86;
->  };
-> +
-> +module = {
-> +  name = memtools;
-> +  common = commands/memtools.c;
-> +};
-> diff --git a/grub-core/commands/memtools.c b/grub-core/commands/memtools.c
-> new file mode 100644
-> index 000000000000..6d5778f4a1b0
-> --- /dev/null
-> +++ b/grub-core/commands/memtools.c
-> @@ -0,0 +1,157 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2021  IBM Corporation
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <config.h>
-> +#include <grub/dl.h>
-> +#include <grub/misc.h>
-> +#include <grub/command.h>
-> +#include <grub/i18n.h>
-> +#include <grub/memory.h>
-> +#include <grub/mm.h>
-> +
-> +GRUB_MOD_LICENSE ("GPLv3+");
-> +
-> +#ifdef MM_DEBUG
-> +
-> +static grub_err_t
-> +grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
-> +		 int argc __attribute__ ((unused)),
-> +		 char **args __attribute__ ((unused)))
-> +
-> +{
-> +#ifndef GRUB_MACHINE_EMU
-> +  grub_mm_dump(0);
-> +#endif
-> +
-> +  return 0;
-> +}
-> +
-> +static grub_err_t
-> +grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
-> +		    int argc __attribute__ ((unused)),
-> +		    char **args __attribute__ ((unused)))
-> +
-> +{
-> +#ifndef GRUB_MACHINE_EMU
-> +  grub_mm_dump_free();
-> +#endif
-> +
-> +  return 0;
-> +}
-> +
-> +
-> +#define BIG_ALLOC (64 * 1024 * 1024)
-> +#define SMALL_ALLOC 32
-
-Where are these used? A search is coming up with nothing.
-
-> +
-> +static grub_err_t
-> +grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ ((unused)),
-> +			    int argc __attribute__ ((unused)),
-> +			    char **args __attribute__ ((unused)))
-
-I'm thinking this would be valuable to be included in the functional
-tests. What do you think?
-
-> +{
-> +  int i, max_mb, blocks_alloced;
-> +  void *mem;
-> +  void **blocklist;
-> +
-> +  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
-
-Perhaps, "Test 1: Allocate and free up from 1MB to 1GB in 1MB
-increments."
-
-> +  for (i = 1; i < 1024; i++) {
-> +    grub_printf ("%d MB . ", i);
-> +    mem = grub_malloc (i * 1024 * 1024);
-> +    if (mem == NULL)
-> +      {
-> +	grub_printf ("failed\n");
-
-"Failed to allocate a %dMB continuous block of memory.\n"
-
-> +	break;
-> +      }
-> +    else
-> +      grub_free (mem);
-> +
-> +    if (i % 10 == 0)
-> +      grub_printf ("\n");
-
-So every 10Mb a newline is output. That's seems small, if you've got
-generally at least 80 char with terminal. Why not make it 64 and thus
-evenly divide 1024?
-
-> +  }
-> +
-> +  max_mb = i - 1;
-> +  grub_printf ("Max sized allocation we did was %d MB\n", max_mb);
-> +  
-
-Line with just a space, should be empty.
-
-> +  grub_printf ("Test 2: 1MB at a time, max 4GB\n");
-
-"Test 2: Allocate total of 4GB of memory in 1MB chunks"
-
-> +  blocklist = grub_calloc (4096, sizeof (void *));
-> +  for (i = 0; i < 4096; i++)
-> +    {
-> +      blocklist[i] = grub_malloc (1024 * 1024);
-> +      if (!blocklist[i])
-> +	{
-> +	  grub_printf ("Ran out of memory at iteration %d\n", i);
-
-"Failed to allocate 1MB memory chunk on block %d of 4096"
-
-> +	  break;
-> +	}
-> +    }
-> +  blocks_alloced = i;
-> +  for (i = 0; i < blocks_alloced; i++)
-> +    grub_free (blocklist[i]);
-> +
-> +  grub_printf ("\nTest 3: 1MB aligned 900kB + 100kB\n");
-
-"Test 3: Allocate total of 4Gb of memory in 1MB aligned 900kB + 100kB
-chunks"
-
-> +  //grub_mm_debug=1;
-
-Was this comment intended to be included? If so, why here?
-
-> +  for (i = 0; i < 4096; i += 2)
-> +    {
-> +      blocklist[i] = grub_memalign (1024 * 1024, 900 * 1024);
-> +      if (!blocklist[i])
-> +	{
-> +	  grub_printf ("Failed big allocation, iteration %d\n", i);
-> +	  blocks_alloced = i;
-> +	  break;
-> +	}
-> +
-> +      blocklist[i + 1] = grub_malloc (100 * 1024);
-> +      if (!blocklist[i + 1])
-> +	{
-> +	  grub_printf ("Failed small allocation, iteration %d\n", i);
-> +	  blocks_alloced = i + 1;
-> +	  break;
-> +	}
-> +      grub_printf (".");
-> +    }
-> +  for (i = 0; i < blocks_alloced; i++)
-> +    grub_free (blocklist[i]);
-> +
-> +  grub_free (blocklist);
-> +
-> +  grub_errno = GRUB_ERR_NONE;
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;
-> +
-> +#endif /* MM_DEBUG */
-> +
-> +GRUB_MOD_INIT(memtools)
-> +{
-> +#ifdef MM_DEBUG
-> +  cmd_lsmem = grub_register_command ("lsmem", grub_cmd_lsmem,
-> +				     0, N_("List free and allocated memory blocks."));
-> +  cmd_lsfreemem = grub_register_command ("lsfreemem", grub_cmd_lsfreemem,
-> +					 0, N_("List free memory blocks."));
-> +  cmd_sba = grub_register_command ("stress_big_allocs", grub_cmd_stress_big_allocs,
-> +  				   0, N_("Stress test large allocations."));
-
-Leading space characters.
-
-> +#endif
-> +}
-> +
-> +GRUB_MOD_FINI(memtools)
-> +{
-> +#ifdef MM_DEBUG
-> +  grub_unregister_command (cmd_lsmem);
-> +  grub_unregister_command (cmd_lsfreemem);
-> +  grub_unregister_command (cmd_sba);
-> +#endif
-> +}
-> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-> index 835ed8a8f6f9..032c8f71aed2 100644
-> --- a/grub-core/kern/mm.c
-> +++ b/grub-core/kern/mm.c
-> @@ -556,6 +556,8 @@ grub_mm_dump_free (void)
->      {
->        grub_mm_header_t p;
->  
-> +      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
-> +
->        /* Follow the free list.  */
->        p = r->first;
->        do
-> @@ -583,6 +585,8 @@ grub_mm_dump (unsigned lineno)
->      {
->        grub_mm_header_t p;
->  
-> +      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
-> +
->        for (p = (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + 1),
->  					    GRUB_MM_ALIGN);
->  	   (grub_addr_t) p < (grub_addr_t) (r+1) + r->size;
-> diff --git a/include/grub/mm.h b/include/grub/mm.h
-> index 9c38dd3ca5d2..44fde7cb9033 100644
-> --- a/include/grub/mm.h
-> +++ b/include/grub/mm.h
-> @@ -46,8 +46,8 @@ void grub_mm_check_real (const char *file, int line);
->  /* Set this variable to 1 when you want to trace all memory function calls.  */
->  extern int EXPORT_VAR(grub_mm_debug);
->  
-> -void grub_mm_dump_free (void);
-> -void grub_mm_dump (unsigned lineno);
-> +void EXPORT_FUNC(grub_mm_dump_free) (void);
-> +void EXPORT_FUNC(grub_mm_dump) (unsigned lineno);
-
-This makes me wonder if we could easily move grub_mm_dump and
-grub_mm_dump_free to memtools.c, and always have them built and lsmem
-and lsmemfree as well. IOW, lsmem would work without need to compile
-with --enable-mm-debug. If so, since its compiled as a module there's
-not an issue of it increasing the core size.
+This is something we will need to think about.
 
 >  
->  #define grub_calloc(nmemb, size)	\
->    grub_debug_calloc (GRUB_FILE, __LINE__, nmemb, size)
+> I suggest renaming .next_bflh_addr to .next_log_header and .log_addr
+> to .log_buffer_addr.
+> 
+> I suggest to remove .size and .log_size:
+> 
+> The rationale for .size is "to allow for backward compatibility" but
+> that seems redundant thanks to .version.
+> 
+> .log_size can be calculated from the subordinate data and is thus
+> mostly an unneccessary source of potential inconsistency.
 
-Glenn
+Looking back, I agree with removing .size since .version accomplishes the same
+task. I'm not so sure on removing .log_size as it can be very convenient, and
+.log_size won't need to be calculated every time someone wants to know the size
+of the logs generated from the boot component.
 
+> 
+> 
+> > bf_log_buffer:
+> >                +-------------------+
+> > u32            | version           |
+> > u32            | size              |
+> > u8[64]         | producer          |
+> > u32            | next_msg_off      |
+> > bf_log_msg[l]  | msgs              |
+> >                +-------------------+
+> 
+> I suggest replacing .size and .next_msg_off with .messages containing l:
+> 
+> .size can then be calculated from .messages; again, reliably avoiding
+> inconsistency between .size and .next_msg_off.
+> 
+> Allocated size doesn't seem useful if writers must anyway maintain state
+> containing the starting address. If writers must be allowed to be completely
+> stateless then maybe at least rename .size to .allocated_size and see below
+> for discovery.
+> 
+> Having .messages also eliminates the need for an end-of-messages marker
+> when the allocated space is not yet filled.
+> 
+
+After some thinking, it makes sense to replace the meaning of .size with the
+meaning of .next_msg_off and removing .next_msg_off from the structure. This 
+wouldn't be useful to store for the readers of the log.
+
+> 
+> > bf_log_msg:
+> >                +-------------------+
+> > u32            | size              |
+> > u64            | ts_nsec           |
+> > u32            | level             |
+> > u32            | facility          |
+> > u32            | msg_off           |
+> > u8[n]          | type              |
+> > u8[m]          | msg               |
+> >                +-------------------+
+> 
+> It seems inconsistent that log_header.size and log_msg.size cover only
+> the respective struct itself while log_buffer.size also covers all
+> subordinate messages. Skipping all .size in this version fixes that.
+> 
+> And log_msg.size is not very useful since both .type and .msg have variable
+> length; it's not possible to access .msg without scanning .type. Please at
+> a minimum add .type_size but better yet replace .size with .type_size and
+> .msg_size.
+> 
+
+You bring up some good points about the names for the fields and that they need
+to be more consistent. By removing .size in bf_log_header, this should make it
+more consistent.
+
+> 
+> > There is still the outstanding issue of how the logs will be sent to the OS. If
+> > UEFI is used, we can use config tables. If ACPI or Device Tree is used, we can
+> > use bf_log_header.next_bflh_addr to present the logs. If none of these platforms
+> > are used, it becomes a lot trickier to solve this issue.
+> > 
+> > Any suggestions are much appreciated and will be taken into consideration.
+> 
+> Having bf_log_header.magic and some bf_log_header.$checksum, a strict rule
+> for bf_log_header start address granularity and a strict maximum offset
+> for the first header from top and/or bottom of memory allows to quickly
+> discover a log in memory without explicit handover.
+> 
+
+This is something we'll have to think about some more. We aren't convinced about
+using .magic for log discovery and are looking for a more explicit way of doing
+this.
+
+> 
+> > LPC System Boot and Security Micro-conference on the 22nd of September
+> > at 7:50 AM PDT (14:50 UTC).
+> 
+> Have fun! :)
+> 
+> 
+> Heinrich Schuchardt wrote:
+> > We already the EFI_TCG2_PROTOCOL and RFC 5424 (The syslog protocol).
+> > Why do we need to start from scratch?
+> 
+> That's a good question. I guess noone wants to settle for a standard
+> from somewhere else. ;)
+> 
+> I wouldn't mind if log_msg was a syslog transport, but I can understand
+> if that's rejected because syslog messages require a lot of parsing for
+> presentation while Alec's proposal seems focused on efficiency and simplicity.
+> 
+> It's also nice to be able to strictly mandate UTF-8 for all fields.
+> (RFC 5424 allows MSG to be anything.)
+> 
+> 
+> Kind regards
+> 
+> //Peter
 
