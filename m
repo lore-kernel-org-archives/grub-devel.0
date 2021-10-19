@@ -1,70 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mcuVe-0003YK-WB
-	for mharc-grub-devel@gnu.org; Tue, 19 Oct 2021 15:10:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50684)
+	id 1mcv5F-0003xv-2J
+	for mharc-grub-devel@gnu.org; Tue, 19 Oct 2021 15:47:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59642)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1mcuVY-0003X3-6r
- for grub-devel@gnu.org; Tue, 19 Oct 2021 15:10:44 -0400
-Received: from mout.gmx.net ([212.227.15.18]:36919)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1mcuVP-0007dG-8P
- for grub-devel@gnu.org; Tue, 19 Oct 2021 15:10:42 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1634670628;
- bh=a4AiJyNgLrwx2T3bdPJD2VzmASFH5RchiE0SP0PgHXo=;
- h=X-UI-Sender-Class:To:References:From:Subject:Cc:Date:In-Reply-To;
- b=RFPziTATBegIpF5dkpal6Wj5Fch8Pj+uADL4sGdoRu6JsUguNb6By3tDnd/lm81GR
- iLFrZHlKNGO+jmd54Lp4ikr22PDS4C00aeuBoKFuY3JW+LWZfpUNLHLXH1n1f8iZ9m
- hsYbSzyUxf9+SgWf2JjjwvoHAYMZSHRXdRm/bmg8=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.178.23] ([84.130.54.191]) by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1Mz9Yv-1myHFH0lnv-00wENS; Tue, 19
- Oct 2021 21:10:28 +0200
-To: Glenn Washburn <development@efficientek.com>
-References: <cover.1634625674.git.development@efficientek.com>
- <244f7f85841dacaa9eedbd85b6d1a2c8bb717a81.1634625674.git.development@efficientek.com>
-From: Michael Schierl <schierlm@gmx.de>
-Subject: Re: [DEBUG 1/2] misc: Allow selective disabling of debug conditionals
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Message-ID: <6cfaf195-5b65-9d2c-302a-717c5def4cb7@gmx.de>
-Date: Tue, 19 Oct 2021 21:10:27 +0200
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
- Thunderbird/78.14.0
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mcv5D-0003xe-68
+ for grub-devel@gnu.org; Tue, 19 Oct 2021 15:47:35 -0400
+Received: from mail-qk1-x72f.google.com ([2607:f8b0:4864:20::72f]:38606)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mcv55-00057u-PV
+ for grub-devel@gnu.org; Tue, 19 Oct 2021 15:47:32 -0400
+Received: by mail-qk1-x72f.google.com with SMTP id j12so1057824qkk.5
+ for <grub-devel@gnu.org>; Tue, 19 Oct 2021 12:47:26 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=NgewYWvHtvyTV/DroJ3Z2HAo2glItoASfCexvQoVXrQ=;
+ b=pToV0/XW86IkDIOgrXcfx5e2dPVp7iqV1esVXjlXembLFl6fWRtO8O1BLPPZ/ZIQ/g
+ 6gRzlk20dvArhdgYVCwqbwPp560834XKZybkuwL7uEscIrT7masSb544CockfNklj1GB
+ rOCFqqTas5p0P0WP76K3mtiikC5d7Lb5A1ddbZoxJZwLfIjkgjpEN4p5mfhNV5HVlAA1
+ Cqyc3V8NvknJwS4rdty+x52q/zxC0tvglDhw0NdnAn/XjjP3oEVBlKzmlNp2JX3uce3x
+ GiHOLFqTxwF6h/OrCnCvRx0iAoqcASFugrZDO/DQmUfnHcX8KJYNoRlQPUoOBwNVZAi5
+ /uQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=NgewYWvHtvyTV/DroJ3Z2HAo2glItoASfCexvQoVXrQ=;
+ b=gYqhPbaSpS/5HDN5fm31xwUj4coUdRqMCikY6isvrXc9vMc1QvIwF3W2/H1+sUl39Y
+ ikPuA/dgSsSnKztXKGbE24cjpfTUW+GC12DUEUTT6utYezzO2M/xH/t11NyzLs10FTqQ
+ 5ElT9Oly/Zg2YCx/boXMYO9o1/AGFdlpZKF9xXd+SSRvuDFHqDXpo7s8UJE1KnMcPGiZ
+ ODFvY/EbD87Tx1TCtscr6pzao/9Jdzg40pDzciKO3aQIMGSy1Bwv6syaNCDbDZzL5YBN
+ OmPllZec+uityFR28Mt0pzFkPZOT2lEMxGU9fPLrGFRTiQwnHkKTZiWyEgict5miAp55
+ HmwQ==
+X-Gm-Message-State: AOAM533Hzdx3exoBbvC71tmWWHt0l8tqjrVmukcIn8qFJiBmwEbY7vow
+ E5+M0Ml45Pr0ASyHvGhUZcATjw==
+X-Google-Smtp-Source: ABdhPJzp7mOVhnyg15BL0S4LJVDYr79hKte2+qd0m1pjpq47+GN9/1Es1G2u+wu/90AMyJcvLgP7YA==
+X-Received: by 2002:a37:6856:: with SMTP id d83mr1789118qkc.8.1634672846236;
+ Tue, 19 Oct 2021 12:47:26 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id m11sm6157qkp.0.2021.10.19.12.47.24
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 19 Oct 2021 12:47:26 -0700 (PDT)
+Date: Tue, 19 Oct 2021 14:47:09 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Axtens <dja@axtens.net>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, leif@nuviainc.com,
+ stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl
+Subject: Re: [PATCH 07/19] Add memtool module with memory allocation
+ stress-test
+Message-ID: <20211019144709.397ff6bd@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211012073008.4059133-8-dja@axtens.net>
+References: <20211012073008.4059133-1-dja@axtens.net>
+ <20211012073008.4059133-8-dja@axtens.net>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <244f7f85841dacaa9eedbd85b6d1a2c8bb717a81.1634625674.git.development@efficientek.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: de-DE
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:eupJvrMIhdNLs4y6DjmUVpTWsZMi6FwjmVjMnJMP605+ePiTmCX
- GiomWIVbOT3Rg6TQ8wROd83WLP0LcEC5yK9d9Wd0oK+LGWpmjbXVIV4Yno0eXvhg7cCupYJ
- +/sdN2V6WKZeCnJ6g0MaDsBM5fAoAc5Kubhz8kifTjJmKv9Q5Y15ag8niGNqNk+6eLAhq0y
- z6UmF1Y1Bu3h1iYfsR51Q==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:UfNm/JVFqsc=:FZyaiOYlI5J025sJlHYw0m
- T+JYhaWNKHdkS4KUXbgZVyemDLOCcUY2ja0YRFrP1of/Rf/tn+JUf1QW8kEfZp8gWfN8VROCY
- WmEP3zE66ITtAa15B3w18vj/GZkijb0ey61Gh9tolGWxRzr1VZECsaH7maQgxN8QdmWhwu7g8
- bJe0bGWUOGvEIgGhG6UlwNyu/Q1EK9Y/A/Vxk88xHkWjH07jR1bFhHhX2pQy7rqg2D9Jz7HkI
- C2FHYtUUjEWG+htSN/nLUaKiBHF77wgu3EDkN6F2M4Ewvj6I3TZPBJg6r1BwiVXkw1Pv/jco2
- pKPpZcXE55o3FYzxit9qJfWxPk4dioYSL4EjnIgI66EjLE6+OoTD2vW8C99BhmsJHHjV2g3bI
- mMg7gT5rhbCVu++cZSISSYsaQVHLozyBxn+HUXY3l8OHoZEntnWdlihYKTadyRWzEvDxfD+pp
- hCnTQfjPu8prjoP3D8uY7z+II79dnRnrHXkDsJB0Zw1FJzR7BKKadHrWrKr2GimxFsZrvJCjK
- ggUN6HB0gQxibKYCOnr4r/J3LtrQWZ7jNNQZwDnJ22adbulrdCcm1eRl1iae58xF++t4xjKrw
- sFWGIoBNrDo8SUH6PoVI+YklRr1QRd2wy/orK517xC3wYG+YoCt0KGrmloDU3hqrGeKnVzmgb
- GXft2Zx7DTLG7os8kYBNEkDlxKsA6jAirBFcmUgZbWPWScjfmwadXD2ufhxdRBweUoyuminU2
- 3/FyFi9f56sFbFUtYGPpc+pulpev0E4IIhkc3I9Ieka7rCwY5euflRgggRqk1jgKwcx+1vUpX
- +a/xRvETe72n9jfecfhKF+TZdw8Tr8SSHreVBEVfGtUckzeTKWMc3x5SMbL9KelcRsSEtk47x
- Q3eA64+Z3+g5ai9b4cI6yKFoG/whzq475tS0XE5p828AdUOeODMFcWhWrEyCc7JSrFW0aQ8aJ
- DZyCR5r0wSeKKDo/koqam7/zXtwr4gTxIXSLRrxzuvOCiwwAtRjXUD5ug1AFHWSrH0+bw7Z1L
- aKkctjpi6eCK/x4SE94csyuwM0jifz9e+jRA92JZ5zqFMU18eo1u5bk+9kIPzlzn+1ruw2IAD
- Z3OuKS8iIw9iWw=
-Received-SPF: pass client-ip=212.227.15.18; envelope-from=schierlm@gmx.de;
- helo=mout.gmx.net
-X-Spam_score_int: -46
-X-Spam_score: -4.7
-X-Spam_bar: ----
-X-Spam_report: (-4.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-2.074,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72f;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72f.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -77,53 +80,301 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Oct 2021 19:10:48 -0000
+X-List-Received-Date: Tue, 19 Oct 2021 19:47:35 -0000
 
+On Tue, 12 Oct 2021 18:29:56 +1100
+Daniel Axtens <dja@axtens.net> wrote:
 
-Hello,
+> When working on memory, it's nice to be able to test your work.
+> 
+> Add a memtest module. When compiled with --enable-mm-debug, it exposes
+> 3 commands:
+> 
+>  * lsmem - print all allocations and free space in all regions
+>  * lsfreemem - print free space in all regions
+> 
+>  * stress_big_allocs - stress test large allocations:
+>   - how much memory can we allocate in one chunk?
+>   - how many 1MB chunks can we allocate?
+>   - check that gap-filling works with a 1MB aligned 900kB alloc + a
+>      100kB alloc.
 
+Perhaps note here that the questions are "up to 4GB".
 
-Am 19.10.2021 um 08:47 schrieb Glenn Washburn:
->
-> Note, only the first occurance of the conditional is searched for to
-> determine if the conditional is enabled. So simply appending ",-conditio=
-nal"
-> to the $debug variable may not disable that conditional, if, for example=
-,
-> the conditional is already present. To illustrate, the command
-> "set debug=3Dall,btrfs,-scripting,-btrfs" will not disable btrfs.
+> 
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
+> 
+> ---
+> 
+> I've put this as copyright IBM for now - hopefully we can conclude on
+> whether we're still doing FSF copyright assignments?
+> ---
+>  grub-core/Makefile.core.def   |   5 ++
+>  grub-core/commands/memtools.c | 157 ++++++++++++++++++++++++++++++++++
+>  grub-core/kern/mm.c           |   4 +
+>  include/grub/mm.h             |   4 +-
+>  4 files changed, 168 insertions(+), 2 deletions(-)
+>  create mode 100644 grub-core/commands/memtools.c
+> 
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 8022e1c0a794..0cc3a4a500ec 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -2527,3 +2527,8 @@ module = {
+>    common = commands/i386/wrmsr.c;
+>    enable = x86;
+>  };
+> +
+> +module = {
+> +  name = memtools;
+> +  common = commands/memtools.c;
+> +};
+> diff --git a/grub-core/commands/memtools.c b/grub-core/commands/memtools.c
+> new file mode 100644
+> index 000000000000..6d5778f4a1b0
+> --- /dev/null
+> +++ b/grub-core/commands/memtools.c
+> @@ -0,0 +1,157 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2021  IBM Corporation
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#include <config.h>
+> +#include <grub/dl.h>
+> +#include <grub/misc.h>
+> +#include <grub/command.h>
+> +#include <grub/i18n.h>
+> +#include <grub/memory.h>
+> +#include <grub/mm.h>
+> +
+> +GRUB_MOD_LICENSE ("GPLv3+");
+> +
+> +#ifdef MM_DEBUG
+> +
+> +static grub_err_t
+> +grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
+> +		 int argc __attribute__ ((unused)),
+> +		 char **args __attribute__ ((unused)))
+> +
+> +{
+> +#ifndef GRUB_MACHINE_EMU
+> +  grub_mm_dump(0);
+> +#endif
+> +
+> +  return 0;
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
+> +		    int argc __attribute__ ((unused)),
+> +		    char **args __attribute__ ((unused)))
+> +
+> +{
+> +#ifndef GRUB_MACHINE_EMU
+> +  grub_mm_dump_free();
+> +#endif
+> +
+> +  return 0;
+> +}
+> +
+> +
+> +#define BIG_ALLOC (64 * 1024 * 1024)
+> +#define SMALL_ALLOC 32
 
-A sligtly bigger problem of the implementation is that
+Where are these used? A search is coming up with nothing.
 
+> +
+> +static grub_err_t
+> +grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ ((unused)),
+> +			    int argc __attribute__ ((unused)),
+> +			    char **args __attribute__ ((unused)))
 
-set debug=3Dall,-cryptodisk,-crypt,-disk
+I'm thinking this would be valuable to be included in the functional
+tests. What do you think?
 
-will only exclude cryptodisk, as the other two are found as substrings
-first. Same for e.g. fs,xfs or ata,pata.
+> +{
+> +  int i, max_mb, blocks_alloced;
+> +  void *mem;
+> +  void **blocklist;
+> +
+> +  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
 
-But it is probably the best compromise (both performance- and code-size
-wise) when considering grub's built-in string functions, when parsing
-this exact command syntax.
+Perhaps, "Test 1: Allocate and free up from 1MB to 1GB in 1MB
+increments."
 
-As there is no real advantage of both including and excluding
-conditionals (with the exception of "all"), a pragmatic approach may be
-to change the syntax, so that instead of
+> +  for (i = 1; i < 1024; i++) {
+> +    grub_printf ("%d MB . ", i);
+> +    mem = grub_malloc (i * 1024 * 1024);
+> +    if (mem == NULL)
+> +      {
+> +	grub_printf ("failed\n");
 
-set debug=3Dall,-scripting,-btrfs
+"Failed to allocate a %dMB continuous block of memory.\n"
 
-one has to specify
+> +	break;
+> +      }
+> +    else
+> +      grub_free (mem);
+> +
+> +    if (i % 10 == 0)
+> +      grub_printf ("\n");
 
-set debug=3D-scripting,btrfs
+So every 10Mb a newline is output. That's seems small, if you've got
+generally at least 80 char with terminal. Why not make it 64 and thus
+evenly divide 1024?
 
-(i.e. if the first character of the variable is a -, the rest is a list
-of excluded debug conditionals). So after comparing the first character,
-you can skip it and use grub_strword on the rest.
+> +  }
+> +
+> +  max_mb = i - 1;
+> +  grub_printf ("Max sized allocation we did was %d MB\n", max_mb);
+> +  
 
-But probably I'm missing something simple. :)
+Line with just a space, should be empty.
 
+> +  grub_printf ("Test 2: 1MB at a time, max 4GB\n");
 
-Regards,
+"Test 2: Allocate total of 4GB of memory in 1MB chunks"
 
+> +  blocklist = grub_calloc (4096, sizeof (void *));
+> +  for (i = 0; i < 4096; i++)
+> +    {
+> +      blocklist[i] = grub_malloc (1024 * 1024);
+> +      if (!blocklist[i])
+> +	{
+> +	  grub_printf ("Ran out of memory at iteration %d\n", i);
 
-Michael
+"Failed to allocate 1MB memory chunk on block %d of 4096"
+
+> +	  break;
+> +	}
+> +    }
+> +  blocks_alloced = i;
+> +  for (i = 0; i < blocks_alloced; i++)
+> +    grub_free (blocklist[i]);
+> +
+> +  grub_printf ("\nTest 3: 1MB aligned 900kB + 100kB\n");
+
+"Test 3: Allocate total of 4Gb of memory in 1MB aligned 900kB + 100kB
+chunks"
+
+> +  //grub_mm_debug=1;
+
+Was this comment intended to be included? If so, why here?
+
+> +  for (i = 0; i < 4096; i += 2)
+> +    {
+> +      blocklist[i] = grub_memalign (1024 * 1024, 900 * 1024);
+> +      if (!blocklist[i])
+> +	{
+> +	  grub_printf ("Failed big allocation, iteration %d\n", i);
+> +	  blocks_alloced = i;
+> +	  break;
+> +	}
+> +
+> +      blocklist[i + 1] = grub_malloc (100 * 1024);
+> +      if (!blocklist[i + 1])
+> +	{
+> +	  grub_printf ("Failed small allocation, iteration %d\n", i);
+> +	  blocks_alloced = i + 1;
+> +	  break;
+> +	}
+> +      grub_printf (".");
+> +    }
+> +  for (i = 0; i < blocks_alloced; i++)
+> +    grub_free (blocklist[i]);
+> +
+> +  grub_free (blocklist);
+> +
+> +  grub_errno = GRUB_ERR_NONE;
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;
+> +
+> +#endif /* MM_DEBUG */
+> +
+> +GRUB_MOD_INIT(memtools)
+> +{
+> +#ifdef MM_DEBUG
+> +  cmd_lsmem = grub_register_command ("lsmem", grub_cmd_lsmem,
+> +				     0, N_("List free and allocated memory blocks."));
+> +  cmd_lsfreemem = grub_register_command ("lsfreemem", grub_cmd_lsfreemem,
+> +					 0, N_("List free memory blocks."));
+> +  cmd_sba = grub_register_command ("stress_big_allocs", grub_cmd_stress_big_allocs,
+> +  				   0, N_("Stress test large allocations."));
+
+Leading space characters.
+
+> +#endif
+> +}
+> +
+> +GRUB_MOD_FINI(memtools)
+> +{
+> +#ifdef MM_DEBUG
+> +  grub_unregister_command (cmd_lsmem);
+> +  grub_unregister_command (cmd_lsfreemem);
+> +  grub_unregister_command (cmd_sba);
+> +#endif
+> +}
+> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+> index 835ed8a8f6f9..032c8f71aed2 100644
+> --- a/grub-core/kern/mm.c
+> +++ b/grub-core/kern/mm.c
+> @@ -556,6 +556,8 @@ grub_mm_dump_free (void)
+>      {
+>        grub_mm_header_t p;
+>  
+> +      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
+> +
+>        /* Follow the free list.  */
+>        p = r->first;
+>        do
+> @@ -583,6 +585,8 @@ grub_mm_dump (unsigned lineno)
+>      {
+>        grub_mm_header_t p;
+>  
+> +      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
+> +
+>        for (p = (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + 1),
+>  					    GRUB_MM_ALIGN);
+>  	   (grub_addr_t) p < (grub_addr_t) (r+1) + r->size;
+> diff --git a/include/grub/mm.h b/include/grub/mm.h
+> index 9c38dd3ca5d2..44fde7cb9033 100644
+> --- a/include/grub/mm.h
+> +++ b/include/grub/mm.h
+> @@ -46,8 +46,8 @@ void grub_mm_check_real (const char *file, int line);
+>  /* Set this variable to 1 when you want to trace all memory function calls.  */
+>  extern int EXPORT_VAR(grub_mm_debug);
+>  
+> -void grub_mm_dump_free (void);
+> -void grub_mm_dump (unsigned lineno);
+> +void EXPORT_FUNC(grub_mm_dump_free) (void);
+> +void EXPORT_FUNC(grub_mm_dump) (unsigned lineno);
+
+This makes me wonder if we could easily move grub_mm_dump and
+grub_mm_dump_free to memtools.c, and always have them built and lsmem
+and lsmemfree as well. IOW, lsmem would work without need to compile
+with --enable-mm-debug. If so, since its compiled as a module there's
+not an issue of it increasing the core size.
+
+>  
+>  #define grub_calloc(nmemb, size)	\
+>    grub_debug_calloc (GRUB_FILE, __LINE__, nmemb, size)
+
+Glenn
+
 
