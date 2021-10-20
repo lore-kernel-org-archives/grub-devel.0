@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mdDgz-00046V-BV
-	for mharc-grub-devel@gnu.org; Wed, 20 Oct 2021 11:39:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38638)
+	id 1mdDlE-0005X8-SA
+	for mharc-grub-devel@gnu.org; Wed, 20 Oct 2021 11:44:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39586)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mdDgx-00046K-Te
- for grub-devel@gnu.org; Wed, 20 Oct 2021 11:39:47 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:41166)
+ id 1mdDlD-0005Ww-5h
+ for grub-devel@gnu.org; Wed, 20 Oct 2021 11:44:11 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:41186)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mdDgw-0008Gr-7q
- for grub-devel@gnu.org; Wed, 20 Oct 2021 11:39:47 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:55370 "EHLO
+ id 1mdDlB-0004Iq-Jm
+ for grub-devel@gnu.org; Wed, 20 Oct 2021 11:44:10 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55384 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2107920AbhJTPjj (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 20 Oct 2021 17:39:39 +0200
+ id S2107920AbhJTPoG (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 20 Oct 2021 17:44:06 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 20 Oct 2021 17:39:37 +0200
+Date: Wed, 20 Oct 2021 17:43:41 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
-Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
+Cc: Daniel Axtens <dja@axtens.net>,
+ The development of GNU GRUB <grub-devel@gnu.org>,
  leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im
-Subject: Re: [PATCH 01/19] grub-shell: Boot PowerPC using PMU instead of CUDA
- for power management
-Message-ID: <20211020153937.7kdjo5xwr4xscjn6@tomti.i.net-space.pl>
+Subject: Re: [PATCH 02/19] grub-shell: pseries: don't pass fw_opt to qemu
+Message-ID: <20211020154341.jxt5bms3kagi5jfe@tomti.i.net-space.pl>
 References: <20211012073008.4059133-1-dja@axtens.net>
- <20211012073008.4059133-2-dja@axtens.net>
- <20211012121130.5623e064@crass-HP-ZBook-15-G2>
+ <20211012073008.4059133-3-dja@axtens.net>
+ <20211012135743.735beda6@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20211012121130.5623e064@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211012135743.735beda6@crass-HP-ZBook-15-G2>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,55 +52,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Oct 2021 15:39:48 -0000
+X-List-Received-Date: Wed, 20 Oct 2021 15:44:11 -0000
 
-On Tue, Oct 12, 2021 at 12:11:30PM -0500, Glenn Washburn wrote:
-> On Tue, 12 Oct 2021 18:29:50 +1100
+On Tue, Oct 12, 2021 at 01:57:43PM -0500, Glenn Washburn wrote:
+> On Tue, 12 Oct 2021 18:29:51 +1100
 > Daniel Axtens <dja@axtens.net> wrote:
 >
-> > From: Glenn Washburn <development@efficientek.com>
+> > At some point this started to break the test - qemu just rejects the
+> > command line. Just don't pass it in, it's seabios specific.
 > >
-> > A recent refactoring of CUDA command code has exposed a bug in OpenBIOS[1]
-> > which was causing system powerdown and system reset to fail, thus causing
-> > the Qemu instance to hang. This in turn caused the grub-shell command to
-> > timeout causing it to return an error code when the test actually completed
-> > successfully.
-> >
-> > Since it could be a while before the patch fixing this issue in OpenBIOS
-> > filters down to the average distro, switch to PMU to allow powerdowns and
-> > reboots to work as expected.
-> >
-> > [1] https://gitlab.com/qemu-project/qemu/-/issues/624
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > [dja: unbreak pseries]
 > > Signed-off-by: Daniel Axtens <dja@axtens.net>
 > > ---
-> >  tests/util/grub-shell.in | 3 ++-
-> >  1 file changed, 2 insertions(+), 1 deletion(-)
+> >  tests/util/grub-shell.in | 6 +++++-
+> >  1 file changed, 5 insertions(+), 1 deletion(-)
 > >
 > > diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-> > index 93e9f5148408..33590baeb13c 100644
+> > index 33590baeb13c..92c0b6f320c3 100644
 > > --- a/tests/util/grub-shell.in
 > > +++ b/tests/util/grub-shell.in
-> > @@ -84,6 +84,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-> >  	serial_null="-serial null"
-> >  	netbootext=elf
-> >  	trim=1
-> > +	qemuopts="-M mac99,via=pmu $qemuopts"
-> >  	;;
-> >
-> >      sparc64-ieee1275)
-> > @@ -231,7 +232,7 @@ for option in "$@"; do
-> >  	qemu=qemu-system-ppc64
-> >  	serial_port=ieee1275/hvterm
-> >  	serial_null=
-> > -	qemuopts="$qemuopts -M pseries -no-reboot"
-> > +	qemuopts="$(echo $qemuopts | sed -E 's/-M [^ ]+//') -M pseries -no-reboot"
+> > @@ -376,7 +376,11 @@ if test -z "$debug"; then
+> >    # workaround unfortunately causes qemu to issue a warning 'externally
+> >    # provided fw_cfg item names should be prefixed with "opt/"', but there
+> >    # doesn't seem to be a better option.
+> > -  qemuopts="${qemuopts} -fw_cfg name=etc/sercon-port,string=0"
+> > +  #
+> > +  # Don't do this on pseries, it breaks recent qemus.
+> > +  if [ $pseries == n ]; then
+> > +    qemuopts="${qemuopts} -fw_cfg name=etc/sercon-port,string=0"
 >
-> LGTM.
+> I've confirmed that this is an issue on Qemu 5.2 from Debian 11 and
+> that this patch works as advertised. The better solution would only be
+> added on targets using SeaBIOS. This would only be i386, right? There
+> is an HPPA port, but I don't think we support that architecture.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Yeah, I agree, the sercon-port looks like the SeaBIOS specific thing.
+Daniel A., could you rework the patch?
 
 Daniel
 
