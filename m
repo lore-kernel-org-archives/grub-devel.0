@@ -1,60 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mdDNh-0003lz-6J
-	for mharc-grub-devel@gnu.org; Wed, 20 Oct 2021 11:19:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33054)
+	id 1mdDgz-00046V-BV
+	for mharc-grub-devel@gnu.org; Wed, 20 Oct 2021 11:39:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38638)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mdDNa-0003iw-Nx
- for grub-devel@gnu.org; Wed, 20 Oct 2021 11:19:47 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:31266)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mdDNZ-0004fN-1g
- for grub-devel@gnu.org; Wed, 20 Oct 2021 11:19:46 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1634743184;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=pDcxvLligytiLuKQqBqnIAfundIzTU5KZEaVLhpp2OM=;
- b=jF8mxkAf4k1s6xM0wJkWpt+WQOTEn/duG0KcCiFqk50hz/ix7zQGkgidOKEcdLQzXWNAlX
- sKZ7v5n9xnSVzTvW1CARthvcEOooguXTZdtW8t3WafO8NqT6I6r8DtLEB2hEeNsFM/4TbF
- Bdt6wEzNeQERZ7IwnKPIpHyvItpdIdc=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-244-9MZJV7ixOs6fRc2dW5DToQ-1; Wed, 20 Oct 2021 11:19:43 -0400
-X-MC-Unique: 9MZJV7ixOs6fRc2dW5DToQ-1
-Received: from smtp.corp.redhat.com (int-mx07.intmail.prod.int.phx2.redhat.com
- [10.5.11.22])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 1D8421054FB0
- for <grub-devel@gnu.org>; Wed, 20 Oct 2021 15:19:42 +0000 (UTC)
-Received: from eesha.redhat.com (ovpn-0-4.rdu2.redhat.com [10.22.0.4])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 7447910016FC;
- Wed, 20 Oct 2021 15:19:41 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
-To: grub-devel@gnu.org
-Cc: Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v2] Print module name on license check failure
-Date: Wed, 20 Oct 2021 11:19:13 -0400
-Message-Id: <20211020151912.6779-1-rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mdDgx-00046K-Te
+ for grub-devel@gnu.org; Wed, 20 Oct 2021 11:39:47 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:41166)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mdDgw-0008Gr-7q
+ for grub-devel@gnu.org; Wed, 20 Oct 2021 11:39:47 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55370 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2107920AbhJTPjj (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 20 Oct 2021 17:39:39 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 20 Oct 2021 17:39:37 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
+ leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im
+Subject: Re: [PATCH 01/19] grub-shell: Boot PowerPC using PMU instead of CUDA
+ for power management
+Message-ID: <20211020153937.7kdjo5xwr4xscjn6@tomti.i.net-space.pl>
+References: <20211012073008.4059133-1-dja@axtens.net>
+ <20211012073008.4059133-2-dja@axtens.net>
+ <20211012121130.5623e064@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.84 on 10.5.11.22
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20211012121130.5623e064@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -68,54 +52,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Oct 2021 15:19:48 -0000
+X-List-Received-Date: Wed, 20 Oct 2021 15:39:48 -0000
 
-Before performing the license check, resolve the module name so that it
-can be printed if the license check fails.  Prior to this change, grub
-would only indicate that the check had been failed, but not by what
-module.  This made it difficult to track down either the problem module,
-or debug the false positive further.
+On Tue, Oct 12, 2021 at 12:11:30PM -0500, Glenn Washburn wrote:
+> On Tue, 12 Oct 2021 18:29:50 +1100
+> Daniel Axtens <dja@axtens.net> wrote:
+>
+> > From: Glenn Washburn <development@efficientek.com>
+> >
+> > A recent refactoring of CUDA command code has exposed a bug in OpenBIOS[1]
+> > which was causing system powerdown and system reset to fail, thus causing
+> > the Qemu instance to hang. This in turn caused the grub-shell command to
+> > timeout causing it to return an error code when the test actually completed
+> > successfully.
+> >
+> > Since it could be a while before the patch fixing this issue in OpenBIOS
+> > filters down to the average distro, switch to PMU to allow powerdowns and
+> > reboots to work as expected.
+> >
+> > [1] https://gitlab.com/qemu-project/qemu/-/issues/624
+> >
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > [dja: unbreak pseries]
+> > Signed-off-by: Daniel Axtens <dja@axtens.net>
+> > ---
+> >  tests/util/grub-shell.in | 3 ++-
+> >  1 file changed, 2 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+> > index 93e9f5148408..33590baeb13c 100644
+> > --- a/tests/util/grub-shell.in
+> > +++ b/tests/util/grub-shell.in
+> > @@ -84,6 +84,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+> >  	serial_null="-serial null"
+> >  	netbootext=elf
+> >  	trim=1
+> > +	qemuopts="-M mac99,via=pmu $qemuopts"
+> >  	;;
+> >
+> >      sparc64-ieee1275)
+> > @@ -231,7 +232,7 @@ for option in "$@"; do
+> >  	qemu=qemu-system-ppc64
+> >  	serial_port=ieee1275/hvterm
+> >  	serial_null=
+> > -	qemuopts="$qemuopts -M pseries -no-reboot"
+> > +	qemuopts="$(echo $qemuopts | sed -E 's/-M [^ ]+//') -M pseries -no-reboot"
+>
+> LGTM.
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- grub-core/kern/dl.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
-index 48f8a7907..90e83e4d4 100644
---- a/grub-core/kern/dl.c
-+++ b/grub-core/kern/dl.c
-@@ -457,14 +457,16 @@ grub_dl_find_section (Elf_Ehdr *e, const char *name)
-    Be sure to understand your license obligations.
- */
- static grub_err_t
--grub_dl_check_license (Elf_Ehdr *e)
-+grub_dl_check_license (grub_dl_t mod, Elf_Ehdr *e)
- {
-   Elf_Shdr *s = grub_dl_find_section (e, ".module_license");
-   if (s && (grub_strcmp ((char *) e + s->sh_offset, "LICENSE=GPLv3") == 0
- 	    || grub_strcmp ((char *) e + s->sh_offset, "LICENSE=GPLv3+") == 0
- 	    || grub_strcmp ((char *) e + s->sh_offset, "LICENSE=GPLv2+") == 0))
-     return GRUB_ERR_NONE;
--  return grub_error (GRUB_ERR_BAD_MODULE, "incompatible license");
-+  return grub_error (GRUB_ERR_BAD_MODULE,
-+		     "incompatible license in module %s: %s", mod->name,
-+		     (char *) e + s->sh_offset);
- }
- 
- static grub_err_t
-@@ -641,8 +643,8 @@ grub_dl_load_core_noinit (void *addr, grub_size_t size)
-      constitutes linking) and GRUB core being licensed under GPLv3+.
-      Be sure to understand your license obligations.
-   */
--  if (grub_dl_check_license (e)
--      || grub_dl_resolve_name (mod, e)
-+  if (grub_dl_resolve_name (mod, e)
-+      || grub_dl_check_license (mod, e)
-       || grub_dl_resolve_dependencies (mod, e)
-       || grub_dl_load_segments (mod, e)
-       || grub_dl_resolve_symbols (mod, e)
--- 
-2.33.0
-
+Daniel
 
