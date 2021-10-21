@@ -1,43 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mdcnw-0001ue-8G
-	for mharc-grub-devel@gnu.org; Thu, 21 Oct 2021 14:28:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47160)
+	id 1mddPr-0002JK-Nz
+	for mharc-grub-devel@gnu.org; Thu, 21 Oct 2021 15:07:53 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54654)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mdcnu-0001uU-EV
- for grub-devel@gnu.org; Thu, 21 Oct 2021 14:28:38 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:43417)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mdcns-0004NM-Km
- for grub-devel@gnu.org; Thu, 21 Oct 2021 14:28:37 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58250 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2108277AbhJUS2U (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 21 Oct 2021 20:28:20 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 21 Oct 2021 20:28:13 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: Michael Schierl <schierlm@gmx.de>, grub-devel@gnu.org
-Subject: Re: [DEBUG 1/2] misc: Allow selective disabling of debug conditionals
-Message-ID: <20211021182813.mezbh2brl7ucjndv@tomti.i.net-space.pl>
-References: <cover.1634625674.git.development@efficientek.com>
- <244f7f85841dacaa9eedbd85b6d1a2c8bb717a81.1634625674.git.development@efficientek.com>
- <6cfaf195-5b65-9d2c-302a-717c5def4cb7@gmx.de>
- <20211019154532.54a86ac3@crass-HP-ZBook-15-G2>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mddPp-0002J1-99
+ for grub-devel@gnu.org; Thu, 21 Oct 2021 15:07:49 -0400
+Received: from mail-qt1-x833.google.com ([2607:f8b0:4864:20::833]:39815)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1mddPk-0001cz-AW
+ for grub-devel@gnu.org; Thu, 21 Oct 2021 15:07:48 -0400
+Received: by mail-qt1-x833.google.com with SMTP id i1so1454435qtr.6
+ for <grub-devel@gnu.org>; Thu, 21 Oct 2021 12:07:43 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=cdu3qyqxfyGan8OILXQlZj5GHv60VgU2YBNev2XPh1A=;
+ b=j0es3RvL8BuIKIHwHZjKcfX+c4t6ScyTpl1qx2CvGgJ5X1mb5oaufBP3Mb/nOo8JOS
+ pb34TWoMZ5gLvRqcvJUWeFa1uXcQK1fr9UGm32feV74okqMWpUvSYo9DO7AJw5BK1se6
+ NmrfVUk3ttaGzmRNN3aDEuaAV+4yD/ukz/1QLL+cVqqWJTBBozFtPst9yzobvJmrlO1W
+ 8U2+SP0MVyhmqpLASqZ6N/Dv6IDyWNVpPROOFUablvPvDhOYJwYp9jI2zAm08Z1stDIv
+ 3Z+ELwuxYqTJJNocupqeJMqBNG7bwMEU+VpxZRjyCEc/1wFs2I/qXAocrINL8C9Q+Ji0
+ jGiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=cdu3qyqxfyGan8OILXQlZj5GHv60VgU2YBNev2XPh1A=;
+ b=fJicnUZzlw3lwni16/vAFhRlt7cAMhCSv3mGXKkdkzp4zRX1ZgP8aKUdJBmrfA1JW9
+ uGeG2+5osAYibmGFkPWYZ4NzdUtR5pIGu8+Rl+Q4RjLLjP82Ck8KQHnUESoRpO8acZy1
+ YT1rJuwgwxbvPtLOJggDBY1f3BukjopkmdtrOC8qM+BGM4tJIOa838SoJtiPtthGmKUp
+ x5A1hsS30YWBD90gg9lOYoP6CGKjT8kn63nV4b42WiSrdnbxHDwAcyfCxwIlsSqJ+JJR
+ BgTPuz0R/VHzhUYjDm5/nSPR4WCHz75MA2ykjTdmshNdToRtgrzudU5IP8Cd4UrDpdYZ
+ pv5w==
+X-Gm-Message-State: AOAM533QsDpH5VKWLMZoZDRGHwXhLx00EuxYBAkJgdY7PFquSdbMvE3N
+ FWFoQCzACX1GuTq8G5VZ/jP9HjssYP+bAg==
+X-Google-Smtp-Source: ABdhPJwx0AGCRyy9Pj/EV7hWjgYX7R0FnRp/mrCqN/dRhz1D2lTXJlOwMYXRGtQVd2Le3B+QYB8beQ==
+X-Received: by 2002:ac8:59ce:: with SMTP id f14mr7918618qtf.418.1634843262846; 
+ Thu, 21 Oct 2021 12:07:42 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id p187sm2881440qkd.101.2021.10.21.12.07.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 21 Oct 2021 12:07:42 -0700 (PDT)
+Date: Thu, 21 Oct 2021 14:07:30 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH] bootstrap: When a commit hash is specified, do a
+ shallow fetch if possible
+Message-ID: <20211021140730.409faaef@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211021174919.895813-1-development@efficientek.com>
+References: <20211021174919.895813-1-development@efficientek.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20211019154532.54a86ac3@crass-HP-ZBook-15-G2>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -51,67 +77,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Oct 2021 18:28:38 -0000
+X-List-Received-Date: Thu, 21 Oct 2021 19:07:49 -0000
 
-On Tue, Oct 19, 2021 at 03:45:32PM -0500, Glenn Washburn wrote:
-> On Tue, 19 Oct 2021 21:10:27 +0200
-> Michael Schierl <schierlm@gmx.de> wrote:
->
-> > Hello,
-> >
-> > Am 19.10.2021 um 08:47 schrieb Glenn Washburn:
-> > >
-> > > Note, only the first occurance of the conditional is searched for to
-> > > determine if the conditional is enabled. So simply appending ",-conditional"
-> > > to the $debug variable may not disable that conditional, if, for example,
-> > > the conditional is already present. To illustrate, the command
-> > > "set debug=all,btrfs,-scripting,-btrfs" will not disable btrfs.
-> >
-> > A sligtly bigger problem of the implementation is that
-> >
-> > set debug=all,-cryptodisk,-crypt,-disk
-> >
-> > will only exclude cryptodisk, as the other two are found as substrings
-> > first. Same for e.g. fs,xfs or ata,pata.
->
-> Hmm, good catch.
->
-> > But it is probably the best compromise (both performance- and code-size
-> > wise) when considering grub's built-in string functions, when parsing
-> > this exact command syntax.
->
-> Yes, I was trying to avoid a loop, but looks like it really should have
-> one. I think this patch needs another version.
->
-> > As there is no real advantage of both including and excluding
-> > conditionals (with the exception of "all"), a pragmatic approach may be
-> > to change the syntax, so that instead of
-> >
-> > set debug=all,-scripting,-btrfs
+On Thu, 21 Oct 2021 12:49:19 -0500
+Glenn Washburn <development@efficientek.com> wrote:
 
-I prefer this syntax...
+> The gnulib sources are large but more importantly have lots of changes. So
+> initial checkout of the repository can take a long time when network or
+> cpu resources are limited. The later is especially acute in a non-KVM QEMU
+> virtual machine (which can take 40+ minutes compared to <30 seconds with
+> this change[1]). The problem is specific to how GRUB uses gnulib, which is
+> by pegging the desired checkout to a specific git revision. In this case,
 
-> > one has to specify
-> >
-> > set debug=-scripting,btrfs
-> >
-> > (i.e. if the first character of the variable is a -, the rest is a list
-> > of excluded debug conditionals). So after comparing the first character,
-> > you can skip it and use grub_strword on the rest.
->
-> This is not a bad idea, and I like that it makes things simpler. I
-> don't feel great about the implied "all" though and I think the syntax
-> may be confusing for the user at first. Performance wise, I'd say its
-> about the same as me adding a loop to this patch.
->
-> I'm not opposed to this, but I'd want Daniel or others
-> to chime in on their thoughts.
+FWIW, the patch I've upstreamed has removed references to GRUB. I don't
+think its matters here, because we'd have our own patch regardless and
+it doesn't need to be the same as upstream anyway.
 
-I am OK with the idea until it does not impact performance strongly.
-Though it would be nice if last specified conditional is in force,
-e.g. "all,-btrfs,btrfs" should mean btrfs logging is enabled.
+> git can not do a shallow clone by using the --depth option because git does
+> not know ahead of time how deep the revision is from the tip. So git must
+> clone the whole repository.
+> 
+> However, there is an alternate method that requires support from the git
+> server[2], namely by asking for a specific commit on fetch. Refactor to use
+> fetch and fallback to fetching the entire repository if fetching by commit
+> hash fails.
+> 
+> Currently the git server hosting the official gnulib git repository does not
+> support fetch by commit hash[3]. However, there are mirrors which do support
+> this[4], and can be specified by setting the $GNULIB_URL.
+> 
+> [1] https://savannah.nongnu.org/support/index.php?110553#comment1
+> [2] https://stackoverflow.com/a/3489576/2108011
+> [3] https://savannah.nongnu.org/support/index.php?110553
+> [4] https://github.com/coreutils/gnulib
+> 
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  bootstrap | 16 ++++++++++++++--
+>  1 file changed, 14 insertions(+), 2 deletions(-)
+> 
+> diff --git a/bootstrap b/bootstrap
+> index 5b08e7e2d..914f911f8 100755
+> --- a/bootstrap
+> +++ b/bootstrap
+> @@ -665,9 +665,21 @@ if $use_gnulib; then
+>        shallow=
+>        if test -z "$GNULIB_REVISION"; then
+>          git clone -h 2>&1 | grep -- --depth > /dev/null && shallow='--depth 2'
+> +        git clone $shallow ${GNULIB_URL:-$default_gnulib_url} "$gnulib_path" \
+> +          || cleanup_gnulib
+> +      else
+> +        git fetch -h 2>&1 | grep -- --depth > /dev/null && shallow='--depth 2'
+> +        mkdir -p "$gnulib_path"
+> +        git -C "$gnulib_path" init
+> +        git -C "$gnulib_path" remote add origin ${GNULIB_URL:-$default_gnulib_url}
+> +        # Can not do a shallow fetch if fetch by commit hash fails because we
+> +        # do not know how the to go to get to $GNULIB_REVISION, so we must get
 
-Additionally, please do not forget to update docs next time.
+Should be "know how deep to go". Daniel, if this is accepted as is,
+perhaps you could make this change.
 
-Daniel
+Glenn
+
+> +        # all commits.
+> +        git -C "$gnulib_path" fetch $shallow origin "$GNULIB_REVISION" \
+> +          || git -C "$gnulib_path" fetch origin \
+> +          || cleanup_gnulib
+> +        git -C "$gnulib_path" reset --hard FETCH_HEAD
+>        fi
+> -      git clone $shallow ${GNULIB_URL:-$default_gnulib_url} "$gnulib_path" \
+> -        || cleanup_gnulib
+>  
+>        trap - 1 2 13 15
+>      fi
 
