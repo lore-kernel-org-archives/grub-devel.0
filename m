@@ -1,46 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mfLzb-0001cf-7R
-	for mharc-grub-devel@gnu.org; Tue, 26 Oct 2021 08:55:51 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56752)
+	id 1mfMrv-0001Cn-0n
+	for mharc-grub-devel@gnu.org; Tue, 26 Oct 2021 09:51:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41214)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mfLzG-0001bE-To
- for grub-devel@gnu.org; Tue, 26 Oct 2021 08:55:35 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:52272)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mfLzE-0006QV-VP
- for grub-devel@gnu.org; Tue, 26 Oct 2021 08:55:30 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:41066 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2094985AbhJZMzY (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 26 Oct 2021 14:55:24 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 26 Oct 2021 14:55:21 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <mchang@suse.com>
+ (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
+ id 1mfMro-0001CN-EU
+ for grub-devel@gnu.org; Tue, 26 Oct 2021 09:51:52 -0400
+Received: from shcp25.hosting.zen.net.uk ([82.71.204.30]:49258)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
+ id 1mfMrl-0002Z2-4W
+ for grub-devel@gnu.org; Tue, 26 Oct 2021 09:51:51 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=monkeyircd.org; s=default; h=To:In-Reply-To:Cc:References:Message-Id:Date:
+ Subject:Mime-Version:From:Content-Transfer-Encoding:Content-Type:Sender:
+ Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+ :Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=QrzuHjPAIYMDLM02oIi2hDck2ZKsIavJH2MLTdBH6SY=; b=RhYWt21E2eH1hQaSlAHDpBJ4WA
+ gevtJdpAA9KyshgGRpyA4m8gFEceX7hMkPg6VTLc8lHprSHpmH0Pg5hS2QdVAyD4MGydw2AzHYNKc
+ LY3H462CJh0kgEtdGtYvt98TQ4X6Tkfv1RVSe++wbuNBGjBg/N8dXzm5wHlQax8f5QMxnzKj35/Fv
+ IfmGOV0m7aINDA8q/y91ii7yhwcW8wxuRDypg7LrVyNvSzntTgSTr8ZMKAM+6+FeNoi+oE2oSNOHB
+ Ew5tQOsNCaEAK9INFlRQIDSv1qqkWXRFjm26vdif2vuhrExNmLziBtFBf4lIuY61hSP+opf9DPZl5
+ bNTahK3Q==;
+Received: from [213.205.241.226] (port=28399 helo=smtpclient.apple)
+ by shcp25.hosting.zen.net.uk with esmtpsa (TLS1.2) tls
+ TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.94.2)
+ (envelope-from <chris@monkeyircd.org>)
+ id 1mfMrM-000X3E-RG; Tue, 26 Oct 2021 13:51:23 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Chris Plant <chris@monkeyircd.org>
+Mime-Version: 1.0 (1.0)
+Subject: Re: Multiboot ELF Loader - Alignment
+Date: Tue, 26 Oct 2021 14:51:20 +0100
+Message-Id: <6D313D4F-96C8-4852-BA46-89FFD989E761@monkeyircd.org>
+References: <20211026123413.7ykln34h66dvvd3i@tomti.i.net-space.pl>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] i386-pc: build btrfs zstd support into separate module
-Message-ID: <20211026125521.wtggtplqqjul34i2@tomti.i.net-space.pl>
-References: <20210831071228.8282-1-mchang@suse.com>
- <20210901163822.5vq766pc2wdjveef@tomti.i.net-space.pl>
- <20210902054830.GA9354@mazu>
- <20210902121252.fa3heoxb6afza7tq@tomti.i.net-space.pl>
- <20210903012139.GA6661@mazu>
- <20210908193752.u4pkfbkommbjkazq@tomti.i.net-space.pl>
- <20210910092222.GA11439@mazu>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210910092222.GA11439@mazu>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+In-Reply-To: <20211026123413.7ykln34h66dvvd3i@tomti.i.net-space.pl>
+To: Daniel Kiper <dkiper@net-space.pl>
+X-Mailer: iPhone Mail (19A404)
+X-OutGoing-Spam-Status: No, score=-1.0
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - shcp25.hosting.zen.net.uk
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - monkeyircd.org
+X-Get-Message-Sender-Via: shcp25.hosting.zen.net.uk: authenticated_id:
+ chris@monkeyircd.org
+X-Authenticated-Sender: shcp25.hosting.zen.net.uk: chris@monkeyircd.org
+Received-SPF: pass client-ip=82.71.204.30; envelope-from=chris@monkeyircd.org;
+ helo=shcp25.hosting.zen.net.uk
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -54,75 +70,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Oct 2021 12:55:39 -0000
+X-List-Received-Date: Tue, 26 Oct 2021 13:51:52 -0000
 
-On Fri, Sep 10, 2021 at 05:22:22PM +0800, Michael Chang via Grub-devel wrote:
-> On Wed, Sep 08, 2021 at 09:37:52PM +0200, Daniel Kiper wrote:
-> > On Fri, Sep 03, 2021 at 09:21:39AM +0800, Michael Chang via Grub-devel wrote:
-> > > On Thu, Sep 02, 2021 at 02:12:52PM +0200, Daniel Kiper wrote:
-> > > > On Thu, Sep 02, 2021 at 01:48:30PM +0800, Michael Chang via Grub-devel wrote:
-> > > > > On Wed, Sep 01, 2021 at 06:38:22PM +0200, Daniel Kiper wrote:
-> > > > > > On Tue, Aug 31, 2021 at 03:12:28PM +0800, Michael Chang via Grub-devel wrote:
->
-> [snip]
->
-> > > just that I can't resist to fix problem from our users who opted to use
-> > > "btrfs partition" which differs to "short mbr gap" with a lot more user
-> > > base and sensible usecases.
-> > >
-> > > FWIW we want to address this problem, because mbr gap is adjustable via
-> > > re-partitioning but btrfs bootloader area is not.
-> >
-> > Huh! The "btrfs partition" sounds like not resizable MBR gap! I am not
-> > happy with it just at the beginning. Anyway, could you explain your use
-> > case in more details including example commands and why core.img seems
-> > landing in the "btrfs partition". I am especially curious about the
-> > latter because I think the "btrfs partition" and things like that was
-> > designed for something else, e.g., storing grubenv data. And why this
-> > solution is i386 specific?
->
-> Installing to btrfs partition is not something exotic to grub, it is
-> actually a supported usecase by grub for a long time. Also zfs has
-> similar design, see:
->
->   c7ba4f698     Support BtrFS embedding.
->   ba102053c     Support ZFS embedding.
->
-> To make it happen, you just have to point the btrfs device to
-> grub-install and it will setup and embed image there. That worked quite
-> nicely until the zstd support came into play.
->
-> On current git head, the command fails with core.img is too large.
->
-> # ./grub-install -d ./grub-core /dev/vda2
->   Installing for i386-pc platform.
->   ./grub-install: warning: your core.img is unusually large.  It won't fit in the embedding area.
->   ./grub-install: error: filesystem `btrfs' doesn't support blocklists.
->
-> With this patch, the embedding still works but warns the user zstd is
-> disabled, also instructing them to use MBR if they need the zstd feature
-> to work.
->
-> # ./grub-install -d ./grub-core /dev/vda2
-> Installing for i386-pc platform.
-> ./grub-install: warning: btrfs zstd compression is disabled, please change install device to disk.
-> Installation finished. No error reported.
->
-> It is very i386-pc centric, as it is often used by legacy mbr boot code
-> with which active partition is chainloaded. Some people still thinks
-> this is the right thing to do and feels more comfortable this way to
-> manage their multiple distrubution booting, compared with os-prober.
+Thanks for the detailed reply, I think I=E2=80=99ve got to the bottom of thi=
+s now, I realised what I missed just after I sent this email.
 
-I do not like this solution because it is similar to all the patches
-trying to solve small MBR problem. Though, after chatting with Btrfs
-folks in Oracle, it seems to me there is better solution for this issue.
-I think we should make the GRUB installer smarter. If it cannot put the
-core image in first 64 KiB before primary superblock it should install
-the core image behind the primary superblock, i.e. starting from
-64 KiB + 4 KiB but below 1 MiB. Please take a look at [1] which nicely
-explains the Btrfs bootloader support. Does it make sense for you?
+> On 26 Oct 2021, at 13:35, Daniel Kiper <dkiper@net-space.pl> wrote:
+>=20
+> =EF=BB=BFHey,
+>=20
+>> On Thu, Oct 21, 2021 at 08:46:06PM +0100, Chris Plant wrote:
+>> Hello,
+>>=20
+>> I'm continuing to play with Multiboot2 on ARM64 on a Raspberry Pi, and
+>> I've run into something which I'm trying to understand.
+>=20
+> Why do you use Multiboot2 on ARM64?
 
-Daniel
+I guess the question is why wouldn=E2=80=99t I?  Is the assumption that I sh=
+ould use ARM32 and switch after booting?
 
-[1] https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs(5)#BOOTLOADER_SUPPORT
+>=20
+>> I have an ELF file for my kernel which has two segments (I have no idea
+>> why rust is giving me two segments, but it is).  If I boot directly
+>> into the ELF file from the Pi firmware it boots fine, but if I boot via
+>> GRUB I have issues with data corruption in .rodata which is in the
+>> second segment.  The first segment (.text) appears to load correctly.
+>=20
+> Could you share the output from "readelf -Wa <kernel>"? Additionally,
+> how is your Multiboot2 header defined in the kernel?
+
+I don=E2=80=99t have this to hand but I will share when I get back.  The mul=
+tiboot2 header is defined in ASM at the very head of my code.
+
+>=20
+>> Digging into this, the ELF headers specify a load base address of
+>> 0x801060 for the second segment, but GRUB allocates and loads this to
+>> 0x802000.  If I change my linker to align the second segment onto
+>> 0x1000 everything works fine.
+>=20
+> The Multiboot2 protocol does not tolerate "holes" in the image. You can
+> find good explanation what I mean by that here [1].
+
+I=E2=80=99ll look into this.
+
+>=20
+>> Is this alignment to 0x1000 a defined behaviour of the GRUB allocator
+>> or Multiboot2?  I'm assuming it's not a problem with the ELF file as
+>> it's generated by usual means and runs fine otherwise.
+>=20
+> I think you should take closer look at grub-core/loader/multiboot_elfxx.c
+> and especially lines starting from 258. It seems to me something around
+> here overwrites part of the image in the memory.
+>=20
+
+I did this and I now understand what is causing the issue.  The memory alloc=
+ator in grub allocates pages and hence aligns the memory region to 0x1000.  W=
+hen the allocator returns it gives the start of the region allocated and the=
+ segment is loaded to that address, not the address specified by the elf fil=
+e.
+
+The workaround I=E2=80=99ve used is to align your second segment to 0x1000 o=
+r to only use one segment.
+
+Should the defined behaviour be to require segments to be aligned on pages, o=
+r should grub load as per the elf file?
+
+Chris
+
+
+> Daniel
+>=20
+> [1] https://lists.xenproject.org/archives/html/xen-devel/2021-05/msg01003.=
+html
+
 
