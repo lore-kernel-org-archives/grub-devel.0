@@ -1,142 +1,130 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mfzxg-0007K2-Su
-	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 03:36:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52424)
+	id 1mg1hB-0007he-5e
+	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 05:27:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43838)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wqu@suse.com>) id 1mfzxd-0007G8-5W
- for grub-devel@gnu.org; Thu, 28 Oct 2021 03:36:31 -0400
-Received: from de-smtp-delivery-102.mimecast.com ([194.104.111.102]:51067)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mg1h9-0007hW-7V
+ for grub-devel@gnu.org; Thu, 28 Oct 2021 05:27:35 -0400
+Received: from de-smtp-delivery-102.mimecast.com ([194.104.109.102]:55555)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wqu@suse.com>) id 1mfzxa-0005uH-Em
- for grub-devel@gnu.org; Thu, 28 Oct 2021 03:36:28 -0400
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mg1h4-0006Ur-O7
+ for grub-devel@gnu.org; Thu, 28 Oct 2021 05:27:34 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1635406582;
+ s=mimecast20200619; t=1635413247;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=54llsslzTMpi28+8rNOpOA1tomS438AJro76Mp0JkmU=;
- b=NlkvtipDD3qc1ynFRRC+/S1ppQZO7V2r2WLbHjSMpYYtdhng6l+AQQjNaoCF2yyX0Jghu6
- o+EL7YJRkikIemmYyjWLHVjmweTaRZAsjaHIo+2G+d+p+pheR5hoKHcaO4dpba6Q5TBL7X
- lWty9GBLWXPcr11LN2LWTrG80tGbcgo=
-Received: from EUR01-VE1-obe.outbound.protection.outlook.com
- (mail-ve1eur01lp2054.outbound.protection.outlook.com [104.47.1.54]) (Using
- TLS) by relay.mimecast.com with ESMTP id
- de-mta-34-huVKKkLWPgu-K4n5AlMgsA-1; Thu, 28 Oct 2021 09:36:21 +0200
-X-MC-Unique: huVKKkLWPgu-K4n5AlMgsA-1
+ bh=iChSsGCqzhpQTNjDdjxkMGlF5ZwYcIqWhF4MGhytEns=;
+ b=OkFcim9mc0qdh3rJuX/UcxTHgsijlmmAXjRHrXUrXgMnha0lTmlBAMCvJwA+fWOyaSkn8d
+ 4WmdjelikVSsOna06gWIjM7z06iOKiWMqVNGCIN5pVX20vs+aR/svdZ2ASWZ90hkmceKUj
+ Pj/P2LMzSYLUkoQqTa6DRc+Hxx5kHC8=
+Received: from EUR05-VI1-obe.outbound.protection.outlook.com
+ (mail-vi1eur05lp2171.outbound.protection.outlook.com [104.47.17.171])
+ (Using TLS) by relay.mimecast.com with ESMTP id
+ de-mta-21-lR1XN_-tMISMvohaMinfMw-1; Thu, 28 Oct 2021 11:27:25 +0200
+X-MC-Unique: lR1XN_-tMISMvohaMinfMw-1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=fJQkZv4zZJKXuS/LOVD7SgA1STTEE4kFyTEvI4M/5FOolqQJAeIJU9TXmXfU4K862SLaORYlhAdPmhMYIIiz/+LKL0IRnODk5GXpcvvbsPy+tu2kinKA3R6IUSPgukTcYhvZ+Zj6tJBYEJu6WZqJleUPKKBeutCEYYFEdYK6tk708QnmH11yC+XgkF1LvXRac47OrJ2uguLRwtUxOC9MrqW9l1/umQXDmbuxcRwUT5HWGCW+quZAcD3RFXYvUSNeo1ZVv2lwPVhoTa+eCe4XnfnP5U9bAWFYEygjDfUcnJVyUyBfK8yuYe+Hlq7w8OYODTGdCXetF1EW+rX4TX0n8A==
+ b=gSFqg03hnEBI9LBygYqSPi87kGEc7pM8G8s4AqY4OMQ+fb8vwcFjstSbS+ut7YfyXHm2ACxQ4tyRnC0+LR7nPGFif8TXc76g5PuvmTCyMeY8LPPcPKSSBU3JpfHFbzZxmBrc1R/uluulV2wLcFL46lYTC8EwwOfbrXrZLm44JQD+HackmF/iUfmhTTU8P8f2q2CfN+ij9ul2TUjNOdPAC9Cv6msh43vF3XpUbCD+Be2oVKS/4X8T7mP83zeUYIM3tlB2H8qKsgjvzBiqXhCm/XBMmfX1+lWofXUhU+23n8BdDalJQ8xkr3SjDuYlcbaJmB8Nn5cuvSFIGgCf1QYckA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=54llsslzTMpi28+8rNOpOA1tomS438AJro76Mp0JkmU=;
- b=UsYFHVH3R7NyZDXq9OripdxbmYwlJrHySaAqFZ3p13YQVQvV/Lm8IJuMeUfwm4zY83isu5pNc9w7y/MRk/6XJrfiBXkZcI+RecS6jQ5c/vTiuiYm5U6Ev7jdN7ga19yN9is+Y1L3VmE8oorNAq+4b2z6hnE7amFcK37gl66Vtlp1hp6GwhHAjQ0YFxRtzpUIAJr0XsI9uZfkr+s1JzJxtrBL4s/wwXMTEszRQnommCgUnkci+m+j+MON2WGx1gWMYMeOsCxzlfsgeHiS6ANMJtZuSVqKA7S/evpeMo8MXDj/ikvf31w2+eFJPZlxdyWXWUWVGcWAiyeQWN6hjvgzYw==
+ bh=iChSsGCqzhpQTNjDdjxkMGlF5ZwYcIqWhF4MGhytEns=;
+ b=RB7EOn83KqkJH6/x4NhypBwjooBYcqmVvcVtWq5O3Q+uhj5tl2GffaN6tFTy38pyB3m8DQSiR52xIs2Z0LDzOghksJGPj87NjeGD70b54JSLGmSivIYQHaRjkdzXV+phAjo2lPGKgHJrjCQ5U/A3NmnsqHeMc37Lu/Su+RPJro7WoYmz/5FeQmXfTks+IT73ErdBLoQXU09WRnNs+3kfbvStnMzEBGoMFocCxOhZl94HLmWxc5UkbgJnoshPPjXhutz9K3E2cnHzeMRlJ8JmYaHfhorloV1KCG//5+cigXkYhZgytfsUV8+7OJ3yOemE+eEtB+eayaa6YWRBpEG8aw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 Authentication-Results: dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=suse.com;
-Received: from AM7PR04MB6821.eurprd04.prod.outlook.com (2603:10a6:20b:105::22)
- by AM6PR04MB5288.eurprd04.prod.outlook.com (2603:10a6:20b:5::15) with
+Received: from DU2PR04MB8648.eurprd04.prod.outlook.com (2603:10a6:10:2df::21)
+ by DU2PR04MB8742.eurprd04.prod.outlook.com (2603:10a6:10:2e0::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4628.18; Thu, 28 Oct
- 2021 07:36:20 +0000
-Received: from AM7PR04MB6821.eurprd04.prod.outlook.com
- ([fe80::2d84:325b:5918:7a19]) by AM7PR04MB6821.eurprd04.prod.outlook.com
- ([fe80::2d84:325b:5918:7a19%6]) with mapi id 15.20.4628.020; Thu, 28 Oct 2021
- 07:36:20 +0000
-Message-ID: <3845c0be-6ed8-171e-67c2-92a6f80a60cd@suse.com>
-Date: Thu, 28 Oct 2021 15:36:10 +0800
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.2.0
+ 2021 09:27:24 +0000
+Received: from DU2PR04MB8648.eurprd04.prod.outlook.com
+ ([fe80::7c78:3729:f82b:6802]) by DU2PR04MB8648.eurprd04.prod.outlook.com
+ ([fe80::7c78:3729:f82b:6802%8]) with mapi id 15.20.4628.020; Thu, 28 Oct 2021
+ 09:27:24 +0000
+Date: Thu, 28 Oct 2021 17:27:18 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Qu Wenruo <wqu@suse.com>, linux-btrfs@vger.kernel.org
 Subject: Re: [PATCH] fs/btrfs: Make extent item iteration to handle gaps
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-To: grub-devel@gnu.org
-Cc: linux-btrfs@vger.kernel.org
+Message-ID: <20211028092718.GA32643@mazu>
 References: <20211016014049.201556-1-wqu@suse.com>
-In-Reply-To: <20211016014049.201556-1-wqu@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR03CA0336.namprd03.prod.outlook.com
- (2603:10b6:a03:39c::11) To AM7PR04MB6821.eurprd04.prod.outlook.com
- (2603:10a6:20b:105::22)
+ <3845c0be-6ed8-171e-67c2-92a6f80a60cd@suse.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3845c0be-6ed8-171e-67c2-92a6f80a60cd@suse.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-ClientProxiedBy: HKAPR03CA0007.apcprd03.prod.outlook.com
+ (2603:1096:203:c8::12) To DU2PR04MB8648.eurprd04.prod.outlook.com
+ (2603:10a6:10:2df::21)
 MIME-Version: 1.0
-Received: from [0.0.0.0] (149.28.201.231) by
- SJ0PR03CA0336.namprd03.prod.outlook.com (2603:10b6:a03:39c::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4649.15 via Frontend
- Transport; Thu, 28 Oct 2021 07:36:18 +0000
+Received: from localhost (2001:b011:30d0:3ecc:6600:6aff:fe77:a7be) by
+ HKAPR03CA0007.apcprd03.prod.outlook.com (2603:1096:203:c8::12) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.4669.4 via Frontend Transport; Thu, 28 Oct 2021 09:27:23 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: b5716fa0-5eeb-4987-3e2a-08d999e5a248
-X-MS-TrafficTypeDiagnostic: AM6PR04MB5288:
-X-Microsoft-Antispam-PRVS: <AM6PR04MB5288B92F644EE23B805B9C18D6869@AM6PR04MB5288.eurprd04.prod.outlook.com>
+X-MS-Office365-Filtering-Correlation-Id: 36edee60-31bb-47c5-8bcc-08d999f5264b
+X-MS-TrafficTypeDiagnostic: DU2PR04MB8742:
+X-Microsoft-Antispam-PRVS: <DU2PR04MB874282F89C4D6AEEB40949E9AB869@DU2PR04MB8742.eurprd04.prod.outlook.com>
 X-MS-Oob-TLC-OOBClassifiers: OLM:10000;
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: BVpGpu5cZMuEKJPpz6Yh314kPbncFEBQml4F7x936WTnUaQjWRGeWa3X24fJhQZ/e40QlLlNmKoxIEdCWtU8DukIVHANqr36E9RDtYg7aoOKTrtVVhsLx4B7wjc5szI/EJvT6xxA/UF7y/Slp2AW1ntIN7MGA/DCtVfAb0S8dcEBM2mSSjOKxp7d7+ZuA50liwIR3vkFPZICTxP3A0tTffKYDyzsMvi4hRyfdzisP/4TxmOHFjWGAgArghSHZiOOrgNPHjdx2JZqoZwcpAii8MqsRFQUMitK4RfMJxiFX1b/hkd3SJVJpxSIftwM2eQ0tRz0Xlhafwz0Op+0SksuTLxvMBJU+VpRsi3+/SJW89lA4ayPmSoKF410/t3tYdBkbQew3z5Mz7v0rBrKqjq1tkJTsjd0UB9oqIWujQnFzt3fn/5jCv1Wr5wqAypsGURO1zv52O/Fewr6FCV3+dLvxN68nrSYemjECxv1uBTWxr9E6oOTBwVHXc+RUXLgqBtnTpAmNeB1OsXa0HxZRBJj3dNdUJKAxESWERwqNzOjqyc0Gj7Yv7Gm5PsAkvp9jAMHDVTgkw/vzlY2Qw5Xrh6sva3BxofyXqLU4o4iND1sSihruLUnig+ywgS+MqtOgGDNO+VpGTqBfgrszuK4yRwfBoIlnXJK8cnqmp5UGj/wwKd+3sENWN2Nwp7yhlXojbSYqmMawzEtarH1IIYFEv+1KK5xvcmcA73koBXbxNaIY06HPigaZ41OpzNuyxwkiyx+
+X-Microsoft-Antispam-Message-Info: wB/x9pXitpmQTcHEw0vxu0DwoWqiX1tZFcg/lLgTSZY+ot6fr7cMpAs2NCzok3J4+KhCp/Et3B3MQIWmS2E36YNlCKgtTK8x91E1tT+JIZ5evl5KiJxjOVjK+gAoSBGRAjakylVP3RbWdlT4q/j4YAvLTrjdEB5aRGeXJC6I/W5UCqgekrz3tt0vpObxA5yVzPGOIBpLa+dRBkxwny0M9+QSdb2Qc1DcXi0/yRcXB7Hrglx9JDP1pTegXmrMqToAv/de9Otu9oG9nfBmPAg0xB6gnYKZkomIM9+hXSYBNTzUL55TFaIl2dcGpjsKyhB5g45sSWiwSoTycwimAev8CjuItFfrdE04Hi1Gal8Cpsh/lt5ZkVMdQHozILw6JuW930xUrFMILY0Gk50uFiZGEGpGtHBq60w3ngvXi6GP+S29AOJUrAPh/NzRufksOojfsaSQWohvuI8Iy2weIdga4dtVp/GOdiCpSLuiSMP3udHLeBx5ie4WZwrGBU5PyF5P0oQQQnH5DZ/bjwYJcRiIq4xyZKrx0pV+KPFk6AeUkeQve2MVIAGYcV/tU9sOld7wuBQyPV9FpavNglF6uskoYuMQjfMYMR5lZibDC0tP7Glu2D8rNUa61GEd6MupmDqnwS5/X9jdDgFBKIUbr+ljv47mKR+vekc7X/5Ay3mffVLoMCZ3V/ry21eLGSx5o0J4TGU6iFMD0kFYOwXGotacU8AgwSj1cXuxsfEUPUcFbGA=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:AM7PR04MB6821.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(8936002)(956004)(6706004)(2616005)(508600001)(186003)(2906002)(8676002)(38100700002)(6666004)(5660300002)(6916009)(26005)(86362001)(66476007)(66556008)(36756003)(316002)(16576012)(31686004)(4326008)(53546011)(66946007)(6486002)(31696002)(83380400001)(78286007)(43740500002)(45980500001);
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB8648.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(7916004)(366004)(6666004)(5660300002)(2906002)(83380400001)(6916009)(86362001)(33716001)(508600001)(1076003)(53546011)(4326008)(38100700002)(33656002)(66946007)(9686003)(66476007)(6496006)(8676002)(66556008)(966005)(8936002)(6486002)(316002)(186003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bHBWKzFzRnZYOFMrZ0tUTVZId3ZwQVpNdUp3eVBEekdLYnRkRURLaytta3Q1?=
- =?utf-8?B?TzliZEZndTY2eWJ2ckt5QmNTUTc5dHdWb1NhVU9sS0xNdkZyT2lySTFtM0Jp?=
- =?utf-8?B?WjNOenZudmNQZGtJMkxUMFByUmY0K1AzejRLOGU1bXdBbExQMFJwL2RLSGVC?=
- =?utf-8?B?R0Qrc25BVzN5dHJBZUZmd1p6RmlPTm96QjZxcHdOQVVIZjIvNW5ubWZBdU5U?=
- =?utf-8?B?ckZvMzZ2eUdGN1N0VnNZS1lBRW5KK3U2MEt3R0pOVmUrS08xaURFTWZpVWo0?=
- =?utf-8?B?OUxZMTU3NnI5QldMVVBUSzdyZm4zVms5QzZ4TVhCbXZ1Uk8xaXJCTS9TTnQ0?=
- =?utf-8?B?L1RHNnQzUGlGbGJsVUZUOWphdjBFN0FqR1ZkdEtFWEVqc0J4dFZBR1hCck9u?=
- =?utf-8?B?K0psa21ia1JDOXpaVElsWFRYUE9SbEVBREJpeTBTRmVVZVVOb1hMQmFKQTlE?=
- =?utf-8?B?Zi9SUEN5RmdtdlRJbTFJWEhVMzFOb01RUGJST016UTdNNUM4dHlhVHF6bE5Q?=
- =?utf-8?B?dlQ5S2dKTTZGTnNCOUxGdVJ1T1VwKzNOZnlOVncyMUl1RzJJTDhEZzI2Rkw2?=
- =?utf-8?B?NXRaS0ZGVlg5MDZjYmo1dTZhSXlOUG5zWlphcXF5a1NpWW5idWh0M09GOFd3?=
- =?utf-8?B?NGRsYmxpTjdRaTNGUlR3azFpMFJUUXo4dUt4RGlpNlNmL1dYalpqeWNMZGdY?=
- =?utf-8?B?RUdwUE4wRGx6OWltN3pCRWw1WUt1K29QRDR4L3VpQUUyekFIVHZDdUlMV0Mx?=
- =?utf-8?B?RDVva0J4c2xkZ0RvaUJIN3FwRlhERTVQSlBvcS9KbjdPa3RKM1VBZHFnWFl1?=
- =?utf-8?B?UXBPSkJ4WjFsM1RhWWVjdXQ5VitRNWNTUVpzWlJFUDllaTgrcGlGV2JuaHRV?=
- =?utf-8?B?dlhjRlhLWEV0U3pjRVZkb3VKUU1pakcxRU0wd2t5UHpwMTBFeFlyblhKV3My?=
- =?utf-8?B?cEJZeUlCQ2kzV1M5dlQ3UjRPYmM5SXU4TUVJd28yWVcxK3gxVTduOFB3VUlH?=
- =?utf-8?B?aDB6Q3MrQjJBS2ZRejl0U1lNYVNNVXlEaWlLRmdnM3RqUGJRV3owdGsvTGhU?=
- =?utf-8?B?Zmpkb0NyOUtIdnNWWHBacEViMVF0akhjTzROd2Q3Q1EzTHhtNU1sV0pwU2tS?=
- =?utf-8?B?NFZTc2E4QjV4Y0xXV2pLeW1pWmpQbmFBcE1hdzVQSGt3UmJ1WVB0a1BJdXFm?=
- =?utf-8?B?Q2Z4ZXQydGdYNFdNZHdNR0JSblVJczFtSzJiMFZzQTBRZGhFc1RjOXZkVDE1?=
- =?utf-8?B?RnhRNG5VbWYrMDNIQVlXVENkRFY5TE1FWkdRN2V6bUdRY0dNSXRuTXlLL1Qv?=
- =?utf-8?B?dGVKVUc1dXZ6UVdiUDRkRndRU1RpY21MeCtxVWk3alJjMHQxeVVBb0NTUEhP?=
- =?utf-8?B?OEg1VTE3Q2pnY2dzK3Y4LzNFLzdETGNwR2FYSFlldWd2aGJLcU9hK000bk9L?=
- =?utf-8?B?clZRdE8zN3VYTFFLSDdVTkdrMWlaVVluNG5zbGsyZXZSVS9LUFRHVWZMWG9H?=
- =?utf-8?B?M0NMTjRLcTlrNmd0LzE2NmFlKzcyN241ekEzUVp2TXZQYUcxTjlQdUpWM09K?=
- =?utf-8?B?Nzh5QkpxcTc3UGNvQzUvWkNMNFdxVm92WHJUK3VxOW9OQUdUYk52YWQ5Tmkr?=
- =?utf-8?B?RWdSSTFuWVp2aEJzRTI3bXFMNUtCTXhiaUlYN0JEcDhsK0gyVDBlSkdNamNK?=
- =?utf-8?B?cXhBeUZCOUJYdjc0TlZITlhNUVNWSGg1OUIzOG9GNzdxTE9rd0JiK3VJV1Vw?=
- =?utf-8?B?R0ZmRGtBWFdoK1FTbEE1b0ROQmxySEp2SVFTNFFBa0FUYzZ2ODViLzdpdWlI?=
- =?utf-8?B?TmVSNkd3NU9NdkkvMVFIZjF6YlkxTHRaM2RpdUZ5MzJqSHVZbEtjM3owWmph?=
- =?utf-8?B?ZSt4RWZvL0d0dDRHaU9RSEUvZkVoazNqNTNUQm1XM0w0QUNTaDY4eHl5YkEy?=
- =?utf-8?B?bjNCUlZDSERpMzRxM0szK0RMRkdUeHI3MnFjRlR0WUdhY00rMllrL1ZDa1dW?=
- =?utf-8?B?clAyM3puZlFvVWJaTGoyT1ExTDJsZENJem9vMGFuMGJmT01oU0I5ZlR5eDZa?=
- =?utf-8?B?QVZ0Q1k4Rm1CejZ3VzFkSjlXYWl6Q2RxUGtCS3k4NGNSOStoKy9ZK3lVbVly?=
- =?utf-8?Q?RP4Q=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?8TBIOXCM6xwgfj5FLxo6abFCPtS0mA53loFQhVJhpZaeY/J8/zkgnl8YZ2KA?=
+ =?us-ascii?Q?UnXS0yvU3pRcQQwugdDFeGQuDADLQnnwhINxYGIqxqHAiwhGTDnGJ2Df+Mq0?=
+ =?us-ascii?Q?zOzcrEF9m+4wadKe1xvpdzOKp28WSFVs7QvRoWjLYBGS1dO5Tn6Ss+9r2Zfr?=
+ =?us-ascii?Q?kNp+1KB05vD3GvmTZRo9GlkKwmBPvlpUVj8FFC9LYBidJosJ/6Fb3MyXkaj/?=
+ =?us-ascii?Q?i+hgIMqeq4Qh4n7JPcakTxKwskX30pJjPJtILIevBGWcrd4VUgqrOrXWT9TB?=
+ =?us-ascii?Q?aXPgwRYTfGZwsWPDlKH1JmQv5uog7hMAXMijdXTKVsBjT26KvvOAYmsdXxcA?=
+ =?us-ascii?Q?UEv+GOjz/c1ZdiM6L3DGV0ukyRVg2O0CppslL5JYyxH5ZPtfMzz/JeNCDH6W?=
+ =?us-ascii?Q?L7GaDxk8aRaDkAXTNZgsTwMSe4CfQF1rFgW2cXg62iOfAy3DmVSh3bdzDNpy?=
+ =?us-ascii?Q?tq3A1/jpDNEoGsLup+Vc5B9PNT37PdKlfzTXU1sjpr0HmtoVADyBqfd9POkB?=
+ =?us-ascii?Q?b0qclopudqjP1C8sAlR33Def6o+yKiP3Ur7I4t+bHPbSksjN8K1KstGo81tO?=
+ =?us-ascii?Q?Rbkfwn8bYPvpNO4Ic8mZKjB+ikL3d7f46YxEbJRfto5WkQjrIr7hVoMVJspa?=
+ =?us-ascii?Q?czURtTBDH00STX+DmDoYFu4ghcVXQxm6/O4GkCaYQVncpGJqvMsxOHzfXMDF?=
+ =?us-ascii?Q?NNeovUfxuFQ6FESQpXJQRel9g7KczExPDg5LviA3gxs4k/BgTxnWqh7/Mqdn?=
+ =?us-ascii?Q?DdxPxrw0xaOVSnNXzleBUoxgFyPzSXZviUOaudKLesKcVKEPIacRoUA8kZ7B?=
+ =?us-ascii?Q?/zBxWf9k4Ni96hk4WR9w3Y6XHs0opE6Ypuu/mjqKypf0tFC5+SLiEdTgme1/?=
+ =?us-ascii?Q?x5REWrF1rcCoWQkPrDR+1NI6cQi1vwsDYo6WYELDITXi/IU1pAakwbVPGxGA?=
+ =?us-ascii?Q?MbL4kAp2s3FxY4Bc5srsYFSCOAI3VGe8yfxjUs/9SyNZMtjm3t28rNoVda2n?=
+ =?us-ascii?Q?Su+u8pwoY5hl4rp26Ao7RNjNjzLzJ4kgFM5jTGeSOhkx6zPEfncZTlK/BYAP?=
+ =?us-ascii?Q?Rn1eUsiWwjbYkv09ME9dw2tKRWTC6HA1PhJguJkiklNlcdlnrtC4cse/M/vf?=
+ =?us-ascii?Q?e+K6+ctjoDCazDIitUUAar0PnpyvLuktGYFhBR5hIyu+p1zt4ekSIx/F2L6T?=
+ =?us-ascii?Q?24FQUipRfvSz/4GwswR2pBhBo9QtvSjMcGMolh75AVZzqzQVdettyv+Mrc9y?=
+ =?us-ascii?Q?cxzhmAXPDRfgt+GgHxT7va2eo2BRg4SB/yaaSAvQhIZokDZSDOJxIvYlpoHw?=
+ =?us-ascii?Q?I84vyt+IVZ2SZHlTKxiYPJX8x8FgIhVAtskFeGxUheOnQpoBe2MNfjZpf5aO?=
+ =?us-ascii?Q?BP8d7x8J9ryIGAcFaHDxaNZU/0hzNLe2wBNZmyGAIdZ+aD4W8rl7zlBW5jU4?=
+ =?us-ascii?Q?XPskGII6LKLqdQ83yvxGOzN3UlcTLS+9G2q8RqBkdyXF+9IqzPmfEDYhjBEo?=
+ =?us-ascii?Q?cJYAxls2U2HK9vbYV1SjFaCDD4PTY58n0eRbxQUamLsj5ufLRCgrVrlJu93P?=
+ =?us-ascii?Q?nhUWGoedjBRO5jQmU6fy4XAaUO/b9aui5NWLaDNSDak4riErCst5uzCglHKY?=
+ =?us-ascii?Q?QRbq8h56UQL5rBHNR2qqc6U=3D?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b5716fa0-5eeb-4987-3e2a-08d999e5a248
-X-MS-Exchange-CrossTenant-AuthSource: AM7PR04MB6821.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 36edee60-31bb-47c5-8bcc-08d999f5264b
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB8648.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Oct 2021 07:36:20.0880 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Oct 2021 09:27:24.0866 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: y5j9zc80v4BX2oxAPXraPe/MDkho6rW+IUXyN8OGMHC2eh0JHagHRQAoW6LTp9f3
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM6PR04MB5288
-Received-SPF: pass client-ip=194.104.111.102; envelope-from=wqu@suse.com;
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1OOHZKjkczvRzmR47FPi85W4nHh5TMCVgXeExILMRov2qDdpnQ2HglzvAyhe/rXN
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8742
+Received-SPF: pass client-ip=194.104.109.102; envelope-from=mchang@suse.com;
  helo=de-smtp-delivery-102.mimecast.com
-X-Spam_score_int: -55
-X-Spam_score: -5.6
-X-Spam_bar: -----
-X-Spam_report: (-5.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, NICE_REPLY_A=-2.847, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -149,133 +137,154 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Oct 2021 07:36:31 -0000
+X-List-Received-Date: Thu, 28 Oct 2021 09:27:35 -0000
 
-Gentle ping?
+On Thu, Oct 28, 2021 at 03:36:10PM +0800, The development of GNU GRUB wrote:
+> Gentle ping?
+> 
+> Without this patch, the new mkfs.btrfs NO_HOLES feature would break any
+> kernel/initramfs with hole in it.
+> 
+> And considering the modification is already small, I believe this patch is
+> definitely worthy as a bug fix.
 
-Without this patch, the new mkfs.btrfs NO_HOLES feature would break any 
-kernel/initramfs with hole in it.
++1
 
-And considering the modification is already small, I believe this patch 
-is definitely worthy as a bug fix.
+This does worth more attention as booting would have been blocked.
+
+> 
+> Thanks,
+> Qu
+> 
+> On 2021/10/16 09:40, Qu Wenruo wrote:
+> > [BUG]
+> > Grub btrfs implementation can't handle two very basic btrfs file
+> > layouts:
+> > 
+> > 1. Mixed inline/regualr extents
+> >     # mkfs.btrfs -f test.img
+> >     # mount test.img /mnt/btrfs
+> >     # xfs_io -f -c "pwrite 0 1k" -c "sync" -c "falloc 0 4k" \
+> > 	       -c "pwrite 4k 4k" /mnt/btrfs/file
+> >     # umount /mnt/btrfs
+> >     # ./grub-fstest ./grub-fstest --debug=btrfs ~/test.img hex "/file"
+> > 
+> >     Such mixed inline/regular extents case is not recommended layout,
+> >     but all existing tools and kernel can handle it without problem
+> > 
+> > 2. NO_HOLES feature
+> >     # mkfs.btrfs -f test.img -O no_holes
+> >     # mount test.img /mnt/btrfs
+> >     # xfs_io -f -c "pwrite 0 4k" -c "pwrite 8k 4k" /mnt/btrfs/file
+> >     # umount /mnt/btrfs
+> >     # ./grub-fstest ./grub-fstest --debug=btrfs ~/test.img hex "/file"
+> > 
+> >     NO_HOLES feature is going to be the default mkfs feature in the incoming
+> >     v5.15 release, and kernel has support for it since v4.0.
+> > 
+> > [CAUSE]
+> > The way GRUB btrfs code iterates through file extents relies on no gap
+> > between extents.
+> > 
+> > If any gap is hit, then grub btrfs will error out, without any proper
+> > reason to help debug the bug.
+> > 
+> > This is a bad assumption, since a long long time ago btrfs has a new
+> > feature called NO_HOLES to allow btrfs to skip the padding hole extent
+> > to reduce metadata usage.
+> > 
+> > The NO_HOLES feature is already stable since kernel v4.0 and is going to
+> > be the default mkfs feature in the incoming v5.15 btrfs-progs release.
+> > 
+> > [FIX]
+> > When there is a extent gap, instead of error out, just try next item.
+> > 
+> > This is still not ideal, as kernel/progs/U-boot all do the iteration
+> > item by item, not relying on the file offset continuity.
+> > 
+> > But it will be way more time consuming to correct the whole behavior
+> > than starting from scratch to build a proper designed btrfs module for GRUB.
+> > 
+> > Signed-off-by: Qu Wenruo <wqu@suse.com>
+> > ---
+> >   grub-core/fs/btrfs.c | 33 ++++++++++++++++++++++++++++++---
+> >   1 file changed, 30 insertions(+), 3 deletions(-)
+> > 
+> > diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> > index 63203034dfc6..4fbcbec7524a 100644
+> > --- a/grub-core/fs/btrfs.c
+> > +++ b/grub-core/fs/btrfs.c
+> > @@ -1443,6 +1443,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
+> >         grub_size_t csize;
+> >         grub_err_t err;
+> >         grub_off_t extoff;
+> > +      struct grub_btrfs_leaf_descriptor desc;
+> >         if (!data->extent || data->extstart > pos || data->extino != ino
+> >   	  || data->exttree != tree || data->extend <= pos)
+> >   	{
+> > @@ -1455,7 +1456,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
+> >   	  key_in.type = GRUB_BTRFS_ITEM_TYPE_EXTENT_ITEM;
+> >   	  key_in.offset = grub_cpu_to_le64 (pos);
+> >   	  err = lower_bound (data, &key_in, &key_out, tree,
+> > -			     &elemaddr, &elemsize, NULL, 0);
+> > +			     &elemaddr, &elemsize, &desc, 0);
+> >   	  if (err)
+> >   	    return -1;
+> >   	  if (key_out.object_id != ino
+> > @@ -1494,10 +1495,36 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
+> >   			PRIxGRUB_UINT64_T "\n",
+> >   			grub_le_to_cpu64 (key_out.offset),
+> >   			grub_le_to_cpu64 (data->extent->size));
+> > +	  /*
+> > +	   * The way of extent item iteration is pretty bad, it completely
+> > +	   * requires all extents are contiguous, which is not ensured.
+> > +	   *
+> > +	   * Features like NO_HOLE and mixed inline/regular extents can cause
+> > +	   * gaps between file extent items.
+> > +	   *
+> > +	   * The correct way is to follow kernel/U-boot to iterate item by
+> > +	   * item, without any assumption on the file offset continuity.
+> > +	   *
+> > +	   * Here we just manually skip to next item and re-do the verification.
+> > +	   *
+> > +	   * TODO: Rework the whole extent item iteration code, if not the
+> > +	   * whole btrfs implementation.
+> > +	   */
+> >   	  if (data->extend <= pos)
+> >   	    {
+> > -	      grub_error (GRUB_ERR_BAD_FS, "extent not found");
+> > -	      return -1;
+> > +	      err = next(data, &desc, &elemaddr, &elemsize, &key_out);
+> > +	      if (err < 0)
+> > +		return -1;
+> > +	      /* No next item for the inode, we hit the end */
+> > +	      if (err == 0 || key_out.object_id != ino ||
+> > +		  key_out.type != GRUB_BTRFS_ITEM_TYPE_EXTENT_ITEM)
+> > +		      return pos - pos0;
+> > +
+> > +	      csize = grub_le_to_cpu64(key_out.offset) - pos;
+> > +	      buf += csize;
+> > +	      pos += csize;
+> > +	      len -= csize;
+
+Does it make sense to add some sort of range check here to safegard len
+from being underflow ? My justfication is that csize value is read out
+from disk so can be anything wild presumably.
 
 Thanks,
-Qu
+Michael
 
-On 2021/10/16 09:40, Qu Wenruo wrote:
-> [BUG]
-> Grub btrfs implementation can't handle two very basic btrfs file
-> layouts:
+
+> > +	      continue;
+> >   	    }
+> >   	}
+> >         csize = data->extend - pos;
+> > 
 > 
-> 1. Mixed inline/regualr extents
->     # mkfs.btrfs -f test.img
->     # mount test.img /mnt/btrfs
->     # xfs_io -f -c "pwrite 0 1k" -c "sync" -c "falloc 0 4k" \
-> 	       -c "pwrite 4k 4k" /mnt/btrfs/file
->     # umount /mnt/btrfs
->     # ./grub-fstest ./grub-fstest --debug=btrfs ~/test.img hex "/file"
 > 
->     Such mixed inline/regular extents case is not recommended layout,
->     but all existing tools and kernel can handle it without problem
-> 
-> 2. NO_HOLES feature
->     # mkfs.btrfs -f test.img -O no_holes
->     # mount test.img /mnt/btrfs
->     # xfs_io -f -c "pwrite 0 4k" -c "pwrite 8k 4k" /mnt/btrfs/file
->     # umount /mnt/btrfs
->     # ./grub-fstest ./grub-fstest --debug=btrfs ~/test.img hex "/file"
-> 
->     NO_HOLES feature is going to be the default mkfs feature in the incoming
->     v5.15 release, and kernel has support for it since v4.0.
-> 
-> [CAUSE]
-> The way GRUB btrfs code iterates through file extents relies on no gap
-> between extents.
-> 
-> If any gap is hit, then grub btrfs will error out, without any proper
-> reason to help debug the bug.
-> 
-> This is a bad assumption, since a long long time ago btrfs has a new
-> feature called NO_HOLES to allow btrfs to skip the padding hole extent
-> to reduce metadata usage.
-> 
-> The NO_HOLES feature is already stable since kernel v4.0 and is going to
-> be the default mkfs feature in the incoming v5.15 btrfs-progs release.
-> 
-> [FIX]
-> When there is a extent gap, instead of error out, just try next item.
-> 
-> This is still not ideal, as kernel/progs/U-boot all do the iteration
-> item by item, not relying on the file offset continuity.
-> 
-> But it will be way more time consuming to correct the whole behavior
-> than starting from scratch to build a proper designed btrfs module for GRUB.
-> 
-> Signed-off-by: Qu Wenruo <wqu@suse.com>
-> ---
->   grub-core/fs/btrfs.c | 33 ++++++++++++++++++++++++++++++---
->   1 file changed, 30 insertions(+), 3 deletions(-)
-> 
-> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index 63203034dfc6..4fbcbec7524a 100644
-> --- a/grub-core/fs/btrfs.c
-> +++ b/grub-core/fs/btrfs.c
-> @@ -1443,6 +1443,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
->         grub_size_t csize;
->         grub_err_t err;
->         grub_off_t extoff;
-> +      struct grub_btrfs_leaf_descriptor desc;
->         if (!data->extent || data->extstart > pos || data->extino != ino
->   	  || data->exttree != tree || data->extend <= pos)
->   	{
-> @@ -1455,7 +1456,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
->   	  key_in.type = GRUB_BTRFS_ITEM_TYPE_EXTENT_ITEM;
->   	  key_in.offset = grub_cpu_to_le64 (pos);
->   	  err = lower_bound (data, &key_in, &key_out, tree,
-> -			     &elemaddr, &elemsize, NULL, 0);
-> +			     &elemaddr, &elemsize, &desc, 0);
->   	  if (err)
->   	    return -1;
->   	  if (key_out.object_id != ino
-> @@ -1494,10 +1495,36 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
->   			PRIxGRUB_UINT64_T "\n",
->   			grub_le_to_cpu64 (key_out.offset),
->   			grub_le_to_cpu64 (data->extent->size));
-> +	  /*
-> +	   * The way of extent item iteration is pretty bad, it completely
-> +	   * requires all extents are contiguous, which is not ensured.
-> +	   *
-> +	   * Features like NO_HOLE and mixed inline/regular extents can cause
-> +	   * gaps between file extent items.
-> +	   *
-> +	   * The correct way is to follow kernel/U-boot to iterate item by
-> +	   * item, without any assumption on the file offset continuity.
-> +	   *
-> +	   * Here we just manually skip to next item and re-do the verification.
-> +	   *
-> +	   * TODO: Rework the whole extent item iteration code, if not the
-> +	   * whole btrfs implementation.
-> +	   */
->   	  if (data->extend <= pos)
->   	    {
-> -	      grub_error (GRUB_ERR_BAD_FS, "extent not found");
-> -	      return -1;
-> +	      err = next(data, &desc, &elemaddr, &elemsize, &key_out);
-> +	      if (err < 0)
-> +		return -1;
-> +	      /* No next item for the inode, we hit the end */
-> +	      if (err == 0 || key_out.object_id != ino ||
-> +		  key_out.type != GRUB_BTRFS_ITEM_TYPE_EXTENT_ITEM)
-> +		      return pos - pos0;
-> +
-> +	      csize = grub_le_to_cpu64(key_out.offset) - pos;
-> +	      buf += csize;
-> +	      pos += csize;
-> +	      len -= csize;
-> +	      continue;
->   	    }
->   	}
->         csize = data->extend - pos;
-> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
