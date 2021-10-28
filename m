@@ -1,61 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mgAzB-0005qI-1W
-	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 15:22:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41278)
+	id 1mgC56-0006Ws-MX
+	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 16:33:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55860)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mgAz8-0005q7-Q0
- for grub-devel@gnu.org; Thu, 28 Oct 2021 15:22:46 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:60767)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mgAz4-0004WD-Ps
- for grub-devel@gnu.org; Thu, 28 Oct 2021 15:22:45 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1635448960;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=qUBnrt8+AHo5d6RPGSYDD5yEhf9k6BVSm8b81suxAXM=;
- b=Ky/i/s7g887FF4w4juTyujuUn7edOdHpmmlovy+Us6KgcrbqJ7f0Wl9wWfKNf0dyHjGDxg
- rDSepXNsScX5G/NgJJ0BNzPnp3P/fy4VcWvP0Ayl/+dmloH3fwAg6rv2KScg/+eoQfMN0N
- /9iLRHjUOUjPDu5VeKI/W3z8Fqle2Wo=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-536-fnuU3T-CMfKfTbDHXZeQ8Q-1; Thu, 28 Oct 2021 15:22:37 -0400
-X-MC-Unique: fnuU3T-CMfKfTbDHXZeQ8Q-1
-Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
- [10.5.11.11])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id B365E10151E0
- for <grub-devel@gnu.org>; Thu, 28 Oct 2021 19:22:36 +0000 (UTC)
-Received: from eesha.redhat.com (ovpn-0-23.rdu2.redhat.com [10.22.0.23])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 46C7D1981F;
- Thu, 28 Oct 2021 19:22:36 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
-To: grub-devel@gnu.org
-Cc: Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH] Drop gnulib fix-base64.patch
-Date: Thu, 28 Oct 2021 15:22:27 -0400
-Message-Id: <20211028192227.351582-1-rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1mgC4j-0006Tv-CN
+ for grub-devel@gnu.org; Thu, 28 Oct 2021 16:32:40 -0400
+Received: from mail-lf1-f49.google.com ([209.85.167.49]:44936)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <coffe92@gmail.com>) id 1mgC4h-0004VB-Ie
+ for grub-devel@gnu.org; Thu, 28 Oct 2021 16:32:37 -0400
+Received: by mail-lf1-f49.google.com with SMTP id y26so16083802lfa.11
+ for <grub-devel@gnu.org>; Thu, 28 Oct 2021 13:32:34 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=p/Xba/3Ff1qKIJaPo669bzP3k6Mvq5bpa90ekxop2gk=;
+ b=3GMVqJOEP9gQeqNwpE+gWwP6+BBklYo+ucasmTijesDRspNlDfYKX2TAw/Dw9FYBbz
+ LpL1nbRJTEvE8K7EfFF5zLSvuGg+N3+qFqFe/xPer9AeO3mqhEQTzmVB/oIx/1fO+wKX
+ 2t6Dem35SSr8CEBLZFcyX4PwW4prf/8C4obdYnhHuwvtlK4WPgV7WoelJHWNVIId5FV/
+ J6Qx6Hq/CFURHAaF56D/0x0KFgt5bPYqMmoMq9w6saEv8EVKVPQXExpdZYoPatU5sMtn
+ hzOwdu32Ya8RwSDbIqUyWTXMr+1vyRtiwKsO6/JJZICQDmzLOBQADuNRkf4S9yNvWwQz
+ wPQw==
+X-Gm-Message-State: AOAM532pm7Zm7eqKLExmhGfsNg99bAq19zR50isFvbPsxZq6m0126UVh
+ MWNS6kb9/lWFxYCvYZQ1YouoVEcgfrXXUzyb
+X-Google-Smtp-Source: ABdhPJyqSs4PhWmaXe0GD3bFthB3O/5+JsNlv96kBn78TScGZbiTY5FCjvzY+RokTh5IezAnBwXnmA==
+X-Received: by 2002:ac2:5dfa:: with SMTP id z26mr6343160lfq.33.1635453153049; 
+ Thu, 28 Oct 2021 13:32:33 -0700 (PDT)
+Received: from amanita.localdomain ([2a00:1370:811f:5cd1:1618:c3ff:fe69:39f3])
+ by smtp.gmail.com with ESMTPSA id
+ v22sm291719lfr.175.2021.10.28.13.32.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 28 Oct 2021 13:32:32 -0700 (PDT)
+From: Nikita Ermakov <arei@altlinux.org>
+To: GRUB development mailing list <grub-devel@gnu.org>
+Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <Atish.Patra@wdc.com>,
+ Daniel Kiper <dkiper@net-space.pl>,
+ Heinrich Schuchardt <xypron.glpk@gmx.de>,
+ Leif Lindholm <leif.lindholm@linaro.org>, Fu Wei <tekkamanninja@gmail.com>,
+ Nikita Ermakov <arei@altlinux.org>
+Subject: [PATCH v3 0/7] Add LoadFile2 and riscv Linux loader
+Date: Thu, 28 Oct 2021 23:31:12 +0300
+Message-Id: <20211028203118.7908-1-arei@altlinux.org>
+X-Mailer: git-send-email 2.33.1
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=209.85.167.49; envelope-from=coffe92@gmail.com;
+ helo=mail-lf1-f49.google.com
+X-Spam_score_int: -11
+X-Spam_score: -1.2
+X-Spam_bar: -
+X-Spam_report: (-1.2 / 5.0 requ) BAYES_00=-1.9, FREEMAIL_ENVFROM_END_DIGIT=0.25,
+ FREEMAIL_FORGED_FROMDOMAIN=0.249, FREEMAIL_FROM=0.001,
+ HEADER_FROM_DIFFERENT_DOMAINS=0.25, RCVD_IN_DNSWL_NONE=-0.0001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -68,129 +67,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Oct 2021 19:22:47 -0000
+X-List-Received-Date: Thu, 28 Oct 2021 20:32:44 -0000
 
-Originally added in 9fbdec2f6b4fa8b549daa4d49134d1fe89d95ef9 and
-subsequently modified in 552c9fd08122a3036c724ce96dfe68aa2f75705f,
-fix-base64.patch handled two problems we have using gnulib, which are
-exerciesd by the base64 module but not directly caused by it.
+Hello,
 
-First, grub2 defines its own bool type, while gnulib expects the
-equivalent of stdbool.h to be present.  Rather than patching gnulib,
-instead use gnulib's stdbool module to provide a bool type if needed.
-(Suggested by Simon Josefsson.)
+This is the third version of the patch series. In v3 the series was rebased
+on top of the master branch.
 
-Second, our config.h doesn't always inherit config-util.h, which is
-where gnulib-related options like _GL_ATTRIBUTE_CONST end up.
-fix-base64.h worked around this by defining the attribute away, but this
-workaround is better placed in config.h itself, not a gnulib patch.
+This series contains patches to add support for LoadFile2 protocol to load
+initrd on EFI systems. Also it contains patches to load Linux kernel with EFI
+stub on riscv platforms and unites arm and riscv codes together into common
+loader code for EFI systems.
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- bootstrap.conf                                |  3 ++-
- config.h.in                                   |  3 +++
- grub-core/lib/gnulib-patches/fix-base64.patch | 21 -------------------
- grub-core/lib/posix_wrap/sys/types.h          |  7 +++----
- grub-core/lib/xzembed/xz.h                    |  5 +----
- 5 files changed, 9 insertions(+), 30 deletions(-)
- delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+Ard Biesheuvel (3):
+  efi: add definition of LoadFile2 protocol
+  efi: implemented LoadFile2 initrd loading protocol for Linux
+  linux: ignore FDT unless we need to modify it
 
-diff --git a/bootstrap.conf b/bootstrap.conf
-index 0dd893c5c..21a8cf15d 100644
---- a/bootstrap.conf
-+++ b/bootstrap.conf
-@@ -35,6 +35,7 @@ gnulib_modules="
-   realloc-gnu
-   regex
-   save-cwd
-+  stdbool
- "
- 
- gnulib_tool_option_extras="\
-@@ -80,7 +81,7 @@ cp -a INSTALL INSTALL.grub
- 
- bootstrap_post_import_hook () {
-   set -e
--  for patchname in fix-base64 fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
-+  for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
-       fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
-     patch -d grub-core/lib/gnulib -p2 \
-       < "grub-core/lib/gnulib-patches/$patchname.patch"
-diff --git a/config.h.in b/config.h.in
-index 9e8f9911b..2b65c86c4 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -64,4 +64,7 @@
- 
- #define _GNU_SOURCE 1
- 
-+/* For gnulib's base64 code. */
-+#define _GL_ATTRIBUTE_CONST /* empty */
-+
- #endif
-diff --git a/grub-core/lib/gnulib-patches/fix-base64.patch b/grub-core/lib/gnulib-patches/fix-base64.patch
-deleted file mode 100644
-index 985db1279..000000000
---- a/grub-core/lib/gnulib-patches/fix-base64.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/lib/base64.h b/lib/base64.h
--index 9cd0183b8..185a2afa1 100644
----- a/lib/base64.h
--+++ b/lib/base64.h
--@@ -21,8 +21,14 @@
-- /* Get size_t. */
-- # include <stddef.h>
-- 
---/* Get bool. */
---# include <stdbool.h>
--+#ifndef GRUB_POSIX_BOOL_DEFINED
--+typedef enum { false = 0, true = 1 } bool;
--+#define GRUB_POSIX_BOOL_DEFINED 1
--+#endif
--+
--+#ifndef _GL_ATTRIBUTE_CONST
--+# define _GL_ATTRIBUTE_CONST /* empty */
--+#endif
-- 
-- # ifdef __cplusplus
-- extern "C" {
-diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_wrap/sys/types.h
-index 854eb0122..eeda543c4 100644
---- a/grub-core/lib/posix_wrap/sys/types.h
-+++ b/grub-core/lib/posix_wrap/sys/types.h
-@@ -23,11 +23,10 @@
- 
- #include <stddef.h>
- 
-+/* Provided by gnulib if not present. */
-+#include <stdbool.h>
-+
- typedef grub_ssize_t ssize_t;
--#ifndef GRUB_POSIX_BOOL_DEFINED
--typedef enum { false = 0, true = 1 } bool;
--#define GRUB_POSIX_BOOL_DEFINED 1
--#endif
- 
- typedef grub_uint8_t uint8_t;
- typedef grub_uint16_t uint16_t;
-diff --git a/grub-core/lib/xzembed/xz.h b/grub-core/lib/xzembed/xz.h
-index f7b32d800..d1417039a 100644
---- a/grub-core/lib/xzembed/xz.h
-+++ b/grub-core/lib/xzembed/xz.h
-@@ -29,10 +29,7 @@
- #include <unistd.h>
- #include <string.h>
- #include <grub/misc.h>
--
--#ifndef GRUB_POSIX_BOOL_DEFINED
--typedef enum { false = 0, true = 1 } bool;
--#endif
-+#include <stdbool.h>
- 
- /**
-  * enum xz_ret - Return codes
+Atish Patra (3):
+  loader: Move arm64 linux loader to common code
+  RISC-V: Update image header
+  RISC-V: Use common linux loader
+
+Nikita Ermakov (1):
+  loader: drop argv[] argument in grub_initrd_load()
+
+ grub-core/Makefile.core.def               |   8 +-
+ grub-core/commands/efi/lsefi.c            |   1 +
+ grub-core/loader/arm/linux.c              |   2 +-
+ grub-core/loader/efi/fdt.c                |   7 +-
+ grub-core/loader/{arm64 => efi}/linux.c   | 143 +++++++++++++++++++---
+ grub-core/loader/i386/linux.c             |   2 +-
+ grub-core/loader/i386/pc/linux.c          |   2 +-
+ grub-core/loader/i386/xen.c               |   3 +-
+ grub-core/loader/ia64/efi/linux.c         |   2 +-
+ grub-core/loader/linux.c                  |   4 +-
+ grub-core/loader/mips/linux.c             |   2 +-
+ grub-core/loader/powerpc/ieee1275/linux.c |   2 +-
+ grub-core/loader/riscv/linux.c            |  59 ---------
+ grub-core/loader/sparc64/ieee1275/linux.c |   2 +-
+ include/grub/arm/linux.h                  |   2 +-
+ include/grub/arm64/linux.h                |   2 +-
+ include/grub/efi/api.h                    |  15 +++
+ include/grub/linux.h                      |   2 +-
+ include/grub/riscv32/linux.h              |  16 +--
+ include/grub/riscv64/linux.h              |  16 +--
+ 20 files changed, 185 insertions(+), 107 deletions(-)
+ rename grub-core/loader/{arm64 => efi}/linux.c (72%)
+ delete mode 100644 grub-core/loader/riscv/linux.c
+
 -- 
-2.33.0
+2.33.1
 
 
