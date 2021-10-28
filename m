@@ -1,66 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mfzwV-0006HY-Oj
-	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 03:35:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52146)
+	id 1mfzwW-0006IE-58
+	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 03:35:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52148)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mfzwT-0006H4-UE
+ id 1mfzwU-0006H5-7V
  for grub-devel@gnu.org; Thu, 28 Oct 2021 03:35:18 -0400
-Received: from mail-qt1-x82c.google.com ([2607:f8b0:4864:20::82c]:36733)
+Received: from mail-qt1-x830.google.com ([2607:f8b0:4864:20::830]:45634)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mfzwR-0005iC-J2
+ id 1mfzwR-0005iM-NC
  for grub-devel@gnu.org; Thu, 28 Oct 2021 03:35:17 -0400
-Received: by mail-qt1-x82c.google.com with SMTP id h14so4116502qtb.3
- for <grub-devel@gnu.org>; Thu, 28 Oct 2021 00:35:13 -0700 (PDT)
+Received: by mail-qt1-x830.google.com with SMTP id r2so3638386qtw.12
+ for <grub-devel@gnu.org>; Thu, 28 Oct 2021 00:35:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Gk1ITD46hGY0lMOMdqsOpCHLikQR9YiXuFwt1mMTeM0=;
- b=Z/INAIFWNbJOb+kIVHbY2nXOi4gUB9FC9ed46Tk7/YfPX7pyIG5O2Ro5njJm5wJCJU
- oZDTppDhEOAT8CIc9RQmKJ6jYOYilJ+SHao8IR3EpDQ/5XR9sm7vCi335fnkyqYKNqKK
- T8/tmCJoehLTJ7FWXICPupBWqR/LpIL39Jseqs6QPL1CVVpmNgvCOiAwyfywG53wsFN4
- aMhMsmNUuxhq6ZRkVxBC5eR3btBRe27DgZIKCWeIdwCsyadSbQwEMA5imac+1pygdm2Z
- k0DFfz9DiNMKbF2HQYXt1LtjJsyloV/T5S58yoZgoTvKGt0ZxPH0ZF0JwqKfmogvGlAr
- GviA==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=py4g3zdMf1SBAXoN2bPtuWjKXqjWZrg8sDkw1emUjPA=;
+ b=IZU8fPuMtQwAVjAEaGHPPOk/KYGInOMiFv67vBjwqsaWCt1biWK+A5xLoET9tKClFT
+ fqtYc3zfzqOmxDHtdnZ+tyjRHzJYQdt1ancImyBFxCEGu09GRfp8Yvsqw1zlYYaZTyts
+ mRruse2OVZlMZ/PGYle7TtcONG5cxn0ixVBOf0XTV8Z3obs3PbS+WfnmMT6aWm8kZsQv
+ Rpz0oKOJCPSHZy4qOdLqoD2lCIWsJcJ0hex6YLJLlhxRJ2Qtq4PU2hLYqH5GPaUSSjrU
+ PXTIvf96ZX+26ZNRChQ+O64IJ7+Kfdb2xATGm/cajTH7m1RSj+uFbxu4dumjyRDJbr7T
+ AFZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Gk1ITD46hGY0lMOMdqsOpCHLikQR9YiXuFwt1mMTeM0=;
- b=qoV8pO+C5cWManSz8CO+Js5VVNil5MyIdQzBtrmsrckMABW/rvEN1dLZ0Gi6rAYAbB
- d0S8UBUSjlxRM9eqRihGXADJSgx+g2I+Losyj+65Ed3vUwsX+D0rxLHdaUy12dFHNcaK
- mcY00/PsUsVVMYpwbxu0u6Mo3zBVUcxjxS8FCnrML1C81NMr918vQP+1LNzq/wdeIQQp
- xH7Yo9VfBLGFbYbOU/wWRN+FFWZShr1xwZ+ESDK/hhlpgaMEsD05EoDyofl5kM6MFF5U
- s2+gWZn1prMOipsPLxk8gqE27KwxEKzOJDpbi3VzU26yk+Z5GXL8YqqBsEGkjuqXnXPy
- qW5A==
-X-Gm-Message-State: AOAM531BHvdalsXSsHqQYnLyoEVS6zq2HN77j25g8lhsFLR3asntgfFW
- 5GWClMWYK3CBJi9aJCOzwD5zAAByK/X0FA==
-X-Google-Smtp-Source: ABdhPJzWWVs9EtlYtBZ7yhRLrxbk3ELZHoxBagPOc0f5NJkAex8JT3wmSUUzZQB2ORIhMaDjjVpjDg==
-X-Received: by 2002:a05:622a:4:: with SMTP id x4mr2779599qtw.185.1635406512882; 
- Thu, 28 Oct 2021 00:35:12 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=py4g3zdMf1SBAXoN2bPtuWjKXqjWZrg8sDkw1emUjPA=;
+ b=unk/KLlMnZ7zGR1+tqsNb/0hs7hBixejJAFVuZH/q+jxXZjt6LTO3zdF4YP3fqt30Z
+ l0KdAn+D6kTvpr7+rQ4XuFFENZIKi2fIV7nlcWufMl+7QKhIcX6Tcc05DznaSX1p7e8B
+ EluRVkTUswZ2D+EiP0P2kDdJ4h+TJ81egXnk7VHdw1bfK/ysJ/AohcT514KHN4A9wpWz
+ T3o+IDtLg8Sd7APGhOk0FeNMlKvUeC7M2Vd46vOc9gDYn4wEJjJ2DcpSJQNtjt2oAGmN
+ rC0rkvswGhPJ45chvrcZzr3HBqO7qZ+DWuriPgQag9ETNOmRr/FznpKUKRK49qvhxMeA
+ 6F7A==
+X-Gm-Message-State: AOAM533MsoBhj1CadWQMhv092SeqgoMAR7EH6y231FEK9SV0dIrYyq5A
+ q8qfC5qJpFJmQljwgvG1mVCjcfAHCavlSg==
+X-Google-Smtp-Source: ABdhPJwBFnPrw35ulMF1B7+IFSj+0kFEQsvx4ed9JGo5xUP0E5prnBLWxHIJfPhJIpd8KuuAjMs/XA==
+X-Received: by 2002:ac8:5e0a:: with SMTP id h10mr2685788qtx.195.1635406514425; 
+ Thu, 28 Oct 2021 00:35:14 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id k14sm1441086qko.120.2021.10.28.00.35.11
+ by smtp.gmail.com with ESMTPSA id k14sm1441086qko.120.2021.10.28.00.35.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 28 Oct 2021 00:35:12 -0700 (PDT)
+ Thu, 28 Oct 2021 00:35:14 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [LOCAL-CI 0/3] Add support for local automated testing
-Date: Thu, 28 Oct 2021 02:34:44 -0500
-Message-Id: <cover.1635406177.git.development@efficientek.com>
+Subject: [LOCAL-CI 1/3] scripts: Add general scripts to aid automated testing
+Date: Thu, 28 Oct 2021 02:34:45 -0500
+Message-Id: <777f0bb6d954099c7a5f64056ddc649ab5001c6e.1635406177.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1635406177.git.development@efficientek.com>
+References: <cover.1635406177.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82c;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82c.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::830;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x830.google.com
+X-Spam_score_int: 0
+X-Spam_score: 0.0
+X-Spam_bar: /
+X-Spam_report: (0.0 / 5.0 requ) DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -76,90 +78,467 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 28 Oct 2021 07:35:18 -0000
 
-This patch series aims to make automated testing of all supported targets easy.
-Not all targets are actually tested for a variety of reasons, but this series
-covers a significant portion of the target space and should make it easy to
-add more targets as we figure out how do run their tests. All supported targets
-(that I know of) are build tested.
-
-The main work horse is the scripts/local-tester.sh script which ties everything
-together. It is very configurable, but defaults to building and testing as much
-as it can. To start it just run "./scripts/local-tester.sh" from the root of the
-repository. By default a directory named 'grub-tests' in the current working
-directory is created and everything is put in there. See the beginning of
-./scripts/ci/function.sh for available environment variables that can be used
-to configure how you want it to run.
-
-The file ./scripts/ci/function.sh has a bunch of functions most of which are
-for stages in the automated testing. It is intended to be sourced by config
-files for other CI systems so that they can reuse this code.
-
-One might ask, why not just have all CI systems use local-tester.sh and put
-everything in there? The issue is that currently local-tester.sh does not do
-things in parallel (the make subprocess can be made more parallel with the
-JOBS environment variable). So in many CI systems, one could have all targets
-building and testing at the same time, which local-tester.sh only does this
-serially. This makes local-tester.sh a lot slower than it needs to be. Also
-other CI systems allow the CI pipeline to e broken into many stages, each of
-which could be run on a different machine, with the ability to cache the
-output of certain stages.
-
-These scripts have been written and tested on debian based systems, specifically
-the reference system, Debian 11. Some of the stages are debian or debian-
-derivative specific, such as the package install stage which uses apt and dpkg.
-Most of the stages, I believe, are fairly distro agnostic and the ones that
-aren't should be able to be adapted for a specific distro fairly easily.
-
-Also, this patch series is meant to be used on top of the grub-shell patch
-series already submitted to the list. It will run without that series, but
-some of the features may not work or work as well. Noteably, the QEMU tests
-for targets i386-efi, arm-efi and arm64-efi will fail.
-
-Of particular note, there are some knobs that can provide a lot debugging
-output and save the intermediate files of failed tests for later analysis.
-
-local-tester.sh will try to download and install all packages it needs to
-function. Obviously, this will not work when not running as a privileged user.
-A further patch series is intended, which will add support for running the
-system successfully completely as an unprivileged user. If local-tester.sh is
-run as an unprivileged user, it will skip running of privileged commands, like
-the package installer. This means it can continue past the package install
-phase, but it assumes that the needed packages are already installed.
-
-Patch 1: Add general scripts for automated building/testing.
-Patch 2: Add automated building/testing stages and respective configuration
-  variables.
-Patch 3: Add consumer of those stages, local-tester.sh, for running the
-  automated building/testing locally.
-
-I'm not particularly in love with the name "local-tester.sh", so suggestions on
-alternative names are welcome. The same goes for the output, which I think
-could look better.
-
-Glenn
-
-Glenn Washburn (3):
-  scripts: Add general scripts to aid automated testing
-  scripts: Add functions for CI stages and default variables to
-    functions.sh
-  scripts: Add local-tester.sh script to run local CI tests
-
- scripts/ci/build.sh           |  67 +++
- scripts/ci/functions.local.sh |  37 ++
- scripts/ci/functions.sh       | 930 ++++++++++++++++++++++++++++++++++
- scripts/ci/make-images.sh     |  86 ++++
- scripts/ci/process-tests.sh   | 111 ++++
- scripts/ci/test.sh            | 120 +++++
- scripts/local-tester.sh       |  39 ++
- 7 files changed, 1390 insertions(+)
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ scripts/ci/build.sh         |  67 ++++++++++++++++++++
+ scripts/ci/functions.sh     |  33 ++++++++++
+ scripts/ci/make-images.sh   |  86 ++++++++++++++++++++++++++
+ scripts/ci/process-tests.sh | 111 +++++++++++++++++++++++++++++++++
+ scripts/ci/test.sh          | 120 ++++++++++++++++++++++++++++++++++++
+ 5 files changed, 417 insertions(+)
  create mode 100755 scripts/ci/build.sh
- create mode 100644 scripts/ci/functions.local.sh
  create mode 100644 scripts/ci/functions.sh
  create mode 100755 scripts/ci/make-images.sh
  create mode 100755 scripts/ci/process-tests.sh
  create mode 100755 scripts/ci/test.sh
- create mode 100755 scripts/local-tester.sh
 
+diff --git a/scripts/ci/build.sh b/scripts/ci/build.sh
+new file mode 100755
+index 000000000..723dc292f
+--- /dev/null
++++ b/scripts/ci/build.sh
+@@ -0,0 +1,67 @@
++#!/bin/bash
++
++set -eo pipefail
++
++# Environment variables
++# JOBS: Number of concurrent jobs while building, defaults to number of
++#   processors plus 1, unless number of processors is 1 in which case its 2.
++# SRCDIR: Path to source files
++# BUILDDIR: Directory in which to place the build
++# INSTALLDIR: Directory to install binaries
++# ARCH: Architecture to build for
++# PLATFORM: Platform to build for
++# CONFIGURE_OPTS: Extra configure options
++# FONT_SOURCE: Path to unicode font named "unifont.<ext>" where ext is one of:
++#   pcf pcf.gz bdf bdf.gz ttf ttf.gz
++# DJVU_FONT_SOURCE: Path to DejaVu font named "DejaVuSans.<ext>" where ext is
++#   one of: pcf pcf.gz bdf bdf.gz ttf ttf.gz
++# SHELL_TRACE: Set to 'y' to enable shell tracing
++
++[ "x${SHELL_TRACE}" = "xy" ] && set -x
++
++[ -f "$(dirname "$0")/functions.sh" ] &&
++. "$(dirname "$0")/functions.sh"
++
++[ -f "$(dirname "$0")/functions.$CI_TYPE.sh" ] &&
++. "$(dirname "$0")/functions.$CI_TYPE.sh"
++
++JOBS=${JOBS:-`getconf _NPROCESSORS_ONLN 2> /dev/null || echo 2`}
++[ "$JOBS" = 1 ] || JOBS=$(($JOBS + 1))
++
++TARGET="${ARCH}-${PLATFORM}"
++
++mkdir -pv ${BUILDDIR}
++
++RET=0
++cd ${BUILDDIR}
++
++if test -f "$FONT_SOURCE"; then
++  ln -svf "$(realpath -e "$FONT_SOURCE")" ./
++fi
++
++if test -f "$DJVU_FONT_SOURCE"; then
++  ln -svf "$(realpath -e "$DJVU_FONT_SOURCE")" ./
++fi
++
++start_log -c -n "configure-$TARGET" "Configuring $TARGET"
++[ -x "$SRCDIR/configure" ] && $SRCDIR/configure --help
++$SRCDIR/configure --target=$ARCH --with-platform=$PLATFORM \
++  --prefix=${INSTALLDIR} $CONFIGURE_OPTS || RET=$?
++end_log -n "configure-$TARGET"
++
++if [ "$RET" -ne 0 ]; then
++  start_log -c -n "showlogs-$TARGET" "Configuring $TARGET failed, showing logs"
++  cat ${BUILDDIR}/config.log
++  end_log -n "showlogs-$TARGET"
++  exit $RET
++fi
++
++start_log -c -n "build-$TARGET" "Building $TARGET"
++make ${JOBS:+-j$JOBS} || RET=$?
++end_log -n "build-$TARGET"
++[ "$RET" -ne 0 ] && exit $RET
++
++start_log -c -n "install-$TARGET" "Installing $TARGET"
++make ${JOBS:+-j$JOBS} install || RET=$?
++end_log -n "install-$TARGET"
++exit $RET
+diff --git a/scripts/ci/functions.sh b/scripts/ci/functions.sh
+new file mode 100644
+index 000000000..2f4cecaa1
+--- /dev/null
++++ b/scripts/ci/functions.sh
+@@ -0,0 +1,33 @@
++#!/bin/bash
++
++TXT_RED="\e[31m"
++TXT_YELLOW="\e[33m"
++TXT_CLEAR="\e[0m"
++TXT_LOG_COLOR="\e[97;100m"
++
++function start_log() {
++  local LOG_COLLAPSE LOG_NAME
++  while [ "$#" -gt 0 ]; do
++    case "$1" in
++      -c) LOG_COLLAPSE=1; shift;;
++      -n) LOG_NAME="$2"; shift;;
++      *) [ "$#" -eq 1 ] && LOG_MSG="$1"; shift;;
++    esac
++  done
++
++  echo -e "Start:${LOG_NAME} ${LOG_MSG}"
++}
++
++function end_log() {
++  local LOG_NAME
++  while [ "$#" -gt 0 ]; do
++    case "$1" in
++      -n) LOG_NAME=$2; shift;;
++      *) shift;;
++    esac
++  done
++
++  echo -e "End:${LOG_NAME}"
++}
++
++:;
+diff --git a/scripts/ci/make-images.sh b/scripts/ci/make-images.sh
+new file mode 100755
+index 000000000..3c5fd64f8
+--- /dev/null
++++ b/scripts/ci/make-images.sh
+@@ -0,0 +1,86 @@
++#!/bin/bash
++
++set -eo pipefail
++
++# Environment variables
++# SRCDIR: Path to source files
++# BUILDDIR: Directory in which to place the build
++# TARGET: Target to test
++# MAKE_ALL_IMAGE_TARGETS: If set to 'y', then all image targets, even disabled
++#   ones, will be run.
++# DISABLED_IMAGES: String of target formats to disable when building grub
++#   images delimited by new lines.
++# SHELL_TRACE: Set to 'y' to enable shell tracing
++# NUM_FAILED_LOG_LINES: Set to integer number of log lines to display from the
++#   end of a failed log file
++
++if [ "x${SHELL_TRACE}" = "xy" ]; then
++  # If we export SHELL_OPTS, then all shells will be traced, most of which we do not want
++  SHELL_OPTS="-x"
++  set -x
++fi
++
++[ -f "$(dirname "$0")/functions.sh" ] &&
++. "$(dirname "$0")/functions.sh"
++
++[ -f "$(dirname "$0")/functions.$CI_TYPE.sh" ] &&
++. "$(dirname "$0")/functions.$CI_TYPE.sh"
++
++start_log -c -n "images-$TARGET" "Making images for $TARGET"
++
++if [ ! -x "${BUILDDIR}/grub-mkimage" ]; then
++  echo "Aborting, no grub-mkimage found in builddir"
++  exit 1
++fi
++
++function build_tformat() {
++  TARGET=$1
++  FORMATS=$2
++  for fmt in $FORMATS; do
++    if [ -z "${fmt%~*}" ]; then
++      echo "${TARGET}"
++    else
++      echo "${TARGET}-${fmt}"
++    fi
++  done
++}
++
++tformats="~"
++case "$TARGET" in
++  mipsel-loongson)
++    tformats="mipsel-loongson-elf mipsel-yeeloong-flash mipsel-fuloong2f-flash" ;;
++  *)
++    case "$TARGET" in
++      i386-pc) tformats="~ pxe eltorito" ;;
++      sparc64-ieee1275) tformats="aout cdcore raw" ;;
++      mips-qemu_mips | \
++      mipsel-qemu_mips) tformats="elf flash" ;;
++      arm-coreboot) tformats="vexpress veyron" ;;
++    esac
++    tformats=$(build_tformat "${TARGET}" "$tformats")
++    ;;
++esac
++
++RET=0
++mkdir -pv "${BUILDDIR}/images"
++for tfmt in $tformats; do
++  if [ "x${MAKE_ALL_IMAGE_TARGETS}" != "xy" ] && ( echo "${DISABLED_IMAGES}" | grep -qE "^\s*${tfmt}$" ); then
++    echo "Image build disabled for target format $tfmt"
++    continue
++  fi
++
++  echo "Making image for target format: ${tfmt}"
++  ${BUILDDIR}/grub-mkimage -v -p / -O "${tfmt}" -o "${BUILDDIR}/images/grub-${tfmt}.img" echo reboot normal > "${BUILDDIR}/grub-mkimage-${tfmt}.log" 2>&1 || _RET=$?
++  [ "${_RET:-0}" -ne 0 ] && RET=$_RET
++
++  if [ "$RET" -ne 0 ]; then
++    echo -e "${TXT_RED}"'Failed to build image for target format ${tfmt}:' "${TESTNAME}$TXT_CLEAR"
++    echo -e -n "$TXT_LOG_COLOR"
++    echo "Last ${NUM_FAILED_LOG_LINES} lines of grub-mkimage verbose log"
++    tail -n "${NUM_FAILED_LOG_LINES}" "${BUILDDIR}/grub-mkimage-${tfmt}.log"
++    echo -e -n "$TXT_CLEAR"
++  fi
++done
++
++end_log -n "images-$TARGET"
++exit $RET
+diff --git a/scripts/ci/process-tests.sh b/scripts/ci/process-tests.sh
+new file mode 100755
+index 000000000..bdd6c652d
+--- /dev/null
++++ b/scripts/ci/process-tests.sh
+@@ -0,0 +1,111 @@
++#!/bin/bash
++
++set -eo pipefail
++
++# Environment variables
++# SRCDIR: Path to source files
++# BUILDDIR: Directory in which to place the build
++# TARGET: Target to process
++# TEST_ALL_TARGETS: If set to 'y', then all tests, even disabled ones will be
++#   processed.
++# DISABLED_TESTS: String of disabled tests delimited by new lines.
++# SHELL_TRACE: Set to 'y' to enable shell tracing
++# EXPECTED_FAILURES: Multi-line string where each line contains a testname or
++#   target:testname indicating an expected failure. Lines whose first non-space
++#   character is '#' are ignored.
++# EXPECTED_FUNCTIONAL_FAILURES: Same format as EXPECTED_FAILURES applied to the
++#   functional test suite (grub_func_test).
++# FAIL_ON_HARD_ERRORS: Set to 'y' to fail on hard as well as normal errors.
++# IGNORE_TIMEDOUT_TEST_FAILURE: Set to 'y' to ignore test failures due to
++#   test timing out.
++# NUM_FAILED_LOG_LINES: Set to integer number of log lines to display from the
++#   end of a failed log file
++
++[ "x${SHELL_TRACE}" = "xy" ] && set -x
++
++[ -f "$(dirname "$0")/functions.sh" ] &&
++. "$(dirname "$0")/functions.sh"
++
++[ -f "$(dirname "$0")/functions.$CI_TYPE.sh" ] &&
++. "$(dirname "$0")/functions.$CI_TYPE.sh"
++
++# TARGET="${ARCH}-${PLATFORM}"
++NUM_FAILED_LOG_LINES=${NUM_FAILED_LOG_LINES:-100}
++
++if [ -f ${BUILDDIR}/test.success ]; then
++  echo "Not processing test logs because make check ran successfully"
++  exit 0
++elif [ "x${TEST_ALL_TARGETS}" != "xy" ] && ( echo "${DISABLED_TESTS}" | grep -qE "^\s*${TARGET}$" ); then
++  echo "No test output processing because testing was disabled"
++  exit 0
++fi;
++
++start_log -c -n "process-test-$TARGET" "Processing test output of $TARGET"
++: >${BUILDDIR}/test-results.log
++if [ -f ${BUILDDIR}/test-suite.log ]; then
++  ( grep -E "^(FAIL|ERROR|SKIP):" ${BUILDDIR}/test-suite.log || ':' ) |
++  while read STATUS TESTNAME; do
++    STATUS=${STATUS%%:}
++
++    if [ "$STATUS" = "SKIP" ]; then
++      TYPE=skip
++    elif tail -n1 "${BUILDDIR}/${TESTNAME}.log" | grep -qE 'exit status: (124|137)'; then
++      if [ "x${IGNORE_TIMEDOUT_TEST_FAILURE}" = "xy" ]; then
++        echo -e "${TXT_RED}Ignoring Timed-out test: ${TESTNAME}$TXT_CLEAR"
++        echo -e -n "$TXT_LOG_COLOR"
++        echo "Test failed due to a timeout. This is likely due to"
++        echo "insufficient host resources, and NOT a real failure."
++        echo -e -n "$TXT_CLEAR"
++      fi
++      TYPE=timeout
++    elif [ "$STATUS" = "ERROR" ]; then
++      TYPE=error
++    elif echo "${EXPECTED_FAILURES}" | grep -qE "^\s*(${TESTNAME}|${TARGET}:${TESTNAME})$"; then
++      echo "Expected failed test: $TESTNAME"
++      TYPE=expected
++    # If any unexpected failures in the functional tests, count a failure in
++    # grub_func_test as a true failure.
++    elif [ "$TESTNAME" = "grub_func_test" ]; then
++      grep -E 'test: FAIL' ${BUILDDIR}/${TESTNAME}.log | sort -u |
++      while read FTESTNAME STATUS; do
++        FTESTNAME=${FTESTNAME%:*}
++        if echo "${EXPECTED_FUNCTIONAL_FAILURES}" | grep -qE "^\s*(${FTESTNAME}|${TARGET}:${FTESTNAME})$"; then
++          echo "Expected failed functional test: $FTESTNAME"
++          TYPE=expected
++        else
++          echo -e "${TXT_RED}Unexpected failed functional test: ${FTESTNAME}$TXT_CLEAR"
++          TYPE=unexpected
++        fi
++        echo "${TARGET}:${TYPE}:${TESTNAME}:${FTESTNAME}" >> ${BUILDDIR}/test-results.log
++      done
++      continue
++    else
++      echo -e "${TXT_RED}Unexpected failed test: ${TESTNAME}$TXT_CLEAR"
++      echo -e -n "$TXT_LOG_COLOR"
++      echo "Last ${NUM_FAILED_LOG_LINES} lines of ${BUILDDIR}/${TESTNAME}.log"
++      tail -n "${NUM_FAILED_LOG_LINES}" "${BUILDDIR}/${TESTNAME}.log"
++      echo -e -n "$TXT_CLEAR"
++      TYPE=unexpected
++    fi
++    echo "${TARGET}:${TYPE}:${TESTNAME}" >> ${BUILDDIR}/test-results.log
++  done
++else
++  echo "No success canary and no test-suite.log, perhaps tests were not run or was killed."
++  RET=2
++fi
++
++# If there are any unexpected errors return exit with error
++FAILCOND="unexpected"
++if [ "x${FAIL_ON_HARD_ERRORS}" = "xy" ]; then
++  FAILCOND="${FAILCOND}|error"
++fi;
++if [ "x${IGNORE_TIMEDOUT_TEST_FAILURE}" != "xy" ]; then
++  FAILCOND="${FAILCOND}|timeout"
++fi;
++FAILCOND="${TARGET}:(${FAILCOND})"
++
++if grep -E -qs "${FAILCOND}" ${BUILDDIR}/test-results.log; then
++  RET=1
++fi
++end_log -n "process-test-$TARGET"
++exit ${RET:-0}
+diff --git a/scripts/ci/test.sh b/scripts/ci/test.sh
+new file mode 100755
+index 000000000..f70905462
+--- /dev/null
++++ b/scripts/ci/test.sh
+@@ -0,0 +1,120 @@
++#!/bin/bash
++
++set -eo pipefail
++
++# Environment variables
++# SRCDIR: Path to source files
++# BUILDDIR: Directory in which to place the build
++# TARGET: Target to test
++# TEST_ALL_TARGETS: If set to 'y', then all tests, even disabled ones will be
++#   run.
++# DISABLED_TESTS: String of disabled tests delimited by new lines.
++# TESTS_TIMEOUT: Maximum timeout to allow for 'make check'. Set this slightly
++#   below total job timeout to allow for cleanup and log packaging code.
++# TEST_VERBOSITY: Number to set verbosity level to
++# TEST_DATA_PREFIX: Filename prefix to use when saving test data. If not set,
++#   test data will not be saved.
++# STRACE_TESTS: Set to 'y' to strace each test
++# SHELL_TRACE: Set to 'y' to enable shell tracing
++# JOBS: Number of concurrent jobs while building, defaults to number of
++#   processors plus 1, unless number of processors is 1 in which case its 2.
++
++
++if [ "x${SHELL_TRACE}" = "xy" ]; then
++  # If we export SHELL_OPTS, then all shells will be traced, most of which we do not want
++  SHELL_OPTS="-x"
++  set -x
++fi
++
++[ -f "${0%/*}/functions.sh" ] &&
++. "${0%/*}/functions.sh"
++
++[ -f "${0%/*}/functions.$CI_TYPE.sh" ] &&
++. "${0%/*}/functions.$CI_TYPE.sh"
++
++if [ "x${TEST_ALL_TARGETS}" != "xy" ] && ( echo "${DISABLED_TESTS}" | grep -qE "^\s*${TARGET}$" ); then
++  echo "Tests are disabled for target $TARGET"
++  exit 0
++fi
++
++start_log -c -n "test-$TARGET" "Testing $TARGET"
++
++if [ "${TEST_VERBOSITY:-0}" -gt 0 ]; then
++  export GRUB_SHELL_DEFAULT_DEBUG=${TEST_VERBOSITY}
++  export GRUB_TEST_DEFAULT_DEBUG=${TEST_VERBOSITY}
++fi
++
++JOBS="${JOBS:-`getconf _NPROCESSORS_ONLN 2> /dev/null || echo 2`}"
++TESTTMPDIR="${TESTTMPDIR:-${TMPDIR:-/tmp}/grub-test-$TARGET}"
++COMP=xz
++STRACE_LOG="${BUILDDIR}/xxx.strace.$COMP"
++
++if [ "x${STRACE_TESTS}" = "xy" ]; then
++  STRACE="strace -y -yy -f -v -s4096 -o >($COMP -9 > $STRACE_LOG)"
++fi
++
++cat >${BUILDDIR}/log-tester.sh <<EOF
++#!$SHELL $SHELL_OPTS
++set -e
++
++STRACE_LOG="$STRACE_LOG"
++STRACE="$STRACE"
++TESTNAME="\${1##*/}"
++export SHELL_OPTS="$SHELL_OPTS"
++export TMPDIR=$TESTTMPDIR/\$TESTNAME
++mkdir -p "\$TMPDIR"
++
++# if not a shell script, run normally
++if [ "\$(head -c2 \$1)" = "#!" ]; then
++  TEST_SHELL="$(head -n1 "${BUILDDIR}/grub-shell" | tail -c+3 | tr -d ' ')"
++  # Only turn on tracing if the shell is the one used by grub-shell
++  if head -n1 \$1 | grep -q \$TEST_SHELL; then
++    if [ '(' "\${TEST_VERBOSITY:-0}" -gt 0 -o "x\${SHELL_TRACE}" = "xy" ')' \\
++        -a -n "\${TEST_SHELL##*-x*}" ]; then
++      TEST_SHELL="\$TEST_SHELL -x"
++    fi
++  fi
++fi;
++
++TSTART=\$(date +%s)
++eval \$(echo -n "\$STRACE" | sed "s/xxx/\$TESTNAME/g") \$TEST_SHELL "\$@" || RET=\$?
++TEND=\$(date +%s)
++echo "Test duration in seconds: \$((TEND - TSTART))"
++
++if [ "\${RET:-0}" -eq "0" ]; then
++  rm -rf \$(echo -n "\$STRACE_LOG" | sed "s/xxx/\$TESTNAME/g") \$TMPDIR
++elif [ "\${RET:-0}" -eq "124" ] || [ "\${RET:-0}" -eq "137" ]; then
++  # This is these exitcodes are for a timed out process when using timeout
++  # In this case return a hard error, otherwise it will be converted to a
++  # normal error.
++  exit 99
++fi
++
++exit \$RET
++EOF
++export LOG_COMPILER="${BUILDDIR}/log-tester.sh"
++chmod +x ${BUILDDIR}/log-tester.sh
++echo -n -e "${TXT_YELLOW}"
++cat ${BUILDDIR}/log-tester.sh
++echo -n -e "${TXT_CLEAR}"
++
++# Setting debug to greater than 9 turns on the graphical qemu window.
++# But we want to run in headless environments, so make sure debug values
++# do not go above 9.
++[ "${GRUB_SHELL_DEFAULT_DEBUG:-0}" -gt 9 ] && GRUB_SHELL_DEFAULT_DEBUG=9
++[ "${GRUB_TEST_DEFAULT_DEBUG:-0}" -gt 9 ] && GRUB_TEST_DEFAULT_DEBUG=9
++
++TIMEOUT=${TESTS_TIMEOUT}
++
++RET=0
++${TIMEOUT:+timeout $TIMEOUT} make -C ${BUILDDIR} ${JOBS:+-j$JOBS} SUBDIRS= check || RET=$?
++[ "$RET" -eq 124 -o "$RET" -eq 137 ] && echo "ERROR: make check timed out"
++
++end_log -n "test-$TARGET"
++
++[ "$RET" -eq 0 ] && touch ${BUILDDIR}/test.success || :
++if [ -n "$TEST_DATA_PREFIX" ]; then
++  tar -S -cJf "${TEST_DATA_PREFIX}.tar.xz" -C "${TESTTMPDIR%/*}" "${TESTTMPDIR##*/}"
++fi
++
++exit $RET
 -- 
 2.27.0
 
