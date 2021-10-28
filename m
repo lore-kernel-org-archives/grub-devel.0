@@ -1,75 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mg6Tn-00019o-9z
-	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 10:34:07 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46376)
+	id 1mgAzB-0005qI-1W
+	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 15:22:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41278)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quwenruo.btrfs@gmx.com>)
- id 1mg1tt-00069S-CF
- for grub-devel@gnu.org; Thu, 28 Oct 2021 05:40:45 -0400
-Received: from mout.gmx.net ([212.227.17.20]:32807)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1mgAz8-0005q7-Q0
+ for grub-devel@gnu.org; Thu, 28 Oct 2021 15:22:46 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:60767)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quwenruo.btrfs@gmx.com>)
- id 1mg1tp-0001YT-UV
- for grub-devel@gnu.org; Thu, 28 Oct 2021 05:40:44 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1635414037;
- bh=W0Ls7Gofbom4D6torKuqAb4N8USGtltNXsi8r6NgeOM=;
- h=X-UI-Sender-Class:Date:To:Cc:References:From:Subject:In-Reply-To;
- b=AdVzDcW7kic9oBcwRK+fQ2fvPTeaFTjaq47UveiPuGQobk2+W/WPHCf/HSemExpmD
- ISgPK2EzmvA5dAw9ePCEB+sHjjfvaak7VDQmVhhGWCsuwwm2Mais/ayXsq+VVoRpay
- xv0xa3GcYAGyCm5d0H6ZmHrMBKrL7r7NWXfZxIik=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [0.0.0.0] ([149.28.201.231]) by mail.gmx.net (mrgmx104
- [212.227.17.174]) with ESMTPSA (Nemesis) id 1MNKhm-1mHCqk1Rve-00OqJh; Thu, 28
- Oct 2021 11:40:37 +0200
-Message-ID: <efdf5787-35c1-7681-d496-1c9dc4a7c8b3@gmx.com>
-Date: Thu, 28 Oct 2021 17:40:33 +0800
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1mgAz4-0004WD-Ps
+ for grub-devel@gnu.org; Thu, 28 Oct 2021 15:22:45 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1635448960;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=qUBnrt8+AHo5d6RPGSYDD5yEhf9k6BVSm8b81suxAXM=;
+ b=Ky/i/s7g887FF4w4juTyujuUn7edOdHpmmlovy+Us6KgcrbqJ7f0Wl9wWfKNf0dyHjGDxg
+ rDSepXNsScX5G/NgJJ0BNzPnp3P/fy4VcWvP0Ayl/+dmloH3fwAg6rv2KScg/+eoQfMN0N
+ /9iLRHjUOUjPDu5VeKI/W3z8Fqle2Wo=
+Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
+ [209.132.183.4]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-536-fnuU3T-CMfKfTbDHXZeQ8Q-1; Thu, 28 Oct 2021 15:22:37 -0400
+X-MC-Unique: fnuU3T-CMfKfTbDHXZeQ8Q-1
+Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
+ [10.5.11.11])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id B365E10151E0
+ for <grub-devel@gnu.org>; Thu, 28 Oct 2021 19:22:36 +0000 (UTC)
+Received: from eesha.redhat.com (ovpn-0-23.rdu2.redhat.com [10.22.0.23])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 46C7D1981F;
+ Thu, 28 Oct 2021 19:22:36 +0000 (UTC)
+From: Robbie Harwood <rharwood@redhat.com>
+To: grub-devel@gnu.org
+Cc: Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH] Drop gnulib fix-base64.patch
+Date: Thu, 28 Oct 2021 15:22:27 -0400
+Message-Id: <20211028192227.351582-1-rharwood@redhat.com>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.2.0
-Content-Language: en-US
-To: Michael Chang <mchang@suse.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Qu Wenruo <wqu@suse.com>, linux-btrfs@vger.kernel.org
-References: <20211016014049.201556-1-wqu@suse.com>
- <3845c0be-6ed8-171e-67c2-92a6f80a60cd@suse.com> <20211028092718.GA32643@mazu>
-From: Qu Wenruo <quwenruo.btrfs@gmx.com>
-Subject: Re: [PATCH] fs/btrfs: Make extent item iteration to handle gaps
-In-Reply-To: <20211028092718.GA32643@mazu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:a5Mv718xcC8YZUqHhuf08u8hrP/3wL5jbraTIIOLxMs3p+rM/p4
- OojGsu/2bWg7N/IJvtr4NmXMnouIZjkdzpD9QCCkviQVYgS22OnNRMfnEWT8teu0oIiEgbg
- bVh4jDh1MXkunhfBYrkkt0MXFcv04jgyq2cWjHy5MggmehViJDRUVEpyt8J4TCB+baPGoH2
- V8/zynIxQUg/2939NBjsA==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:Ofzkb3Irg14=:d3EgFwNVzOq1OM/fHO77NR
- ntziMCyvkLHxKOWEnlS+9ktQylcMWwsZpJmS66flCZM8ZA7dFBsSHK9arZS0MZfIQv6VArXFW
- QqDHrG0pOXRwL+mi3oJSsuGprXiivlmHZtsfcE7+tQJhEVUggs+o3kOoRH3P453871oUnwulw
- owKjHS+1sJGesnCcEKGIBhPJP+H33HyD/X1h31aVesDx0VkG4/atWjzdupDERS7HXzQpsCaWf
- dV5cipZvvd2TDSPZ/DZceVLkZR8DspxbUC7lo2OUaxiCsNoyiTbLedXNtTDy5fn3oWCR7K9Kk
- ME6U92j22oQr7G82pFQcpr/GJwaWIS7KrRszITNkZ47h8Rc5TmCxFIB+ViCDZAzs6jD0jalZU
- bwJ8DKlFLY7Dce05gbY301styMiHmQoNngSejLKbhRJwd5yn1ag1XARVvHwJSJ0ZnWmJaP3WY
- x9qw/y0wJON6qBU7GD6x6kazNEUXrtnWb4eje1F1NEWgddkZtseEYrNuSjiClEzuRJkBMDzpF
- ywJxMgI3H7+kOaseRnNmeNdHbf0rbRGC7p5vVMTkUl4nRgXhRqVxThHhX4i0xc+KhyqyVgBEZ
- 2c75xY1BtcXE9AMHbNKamgi7YhBoO2JTgjoPQmaQgSn1WzxGhgxkSXGluBz5YxXbt3OY7o8+x
- pHRw0kCfLyJRGnbJDYYQM+YSZK3S9tCyGkxLkUvRF8BUJ83Vki9jNiifniQ/aCConyL3BpQEk
- tJ0uNlDxL0hEsl526XMhDXiyDA4RwKRSLo4AIGpnJ0uRDAvbQJd9tdMETeWthQ/y9QrcgrU5C
- AmysaBgsCAC0zdry41OsOEQ6NLc6ON/krgfD7Ui4uyPlBJCvMc/20AHc7t/7h20uvT0AsOCm6
- 5KR6E5rosIW15GsG1RAkWnwYRHxYOvKWb29qrn+IEifqbsfP9K4lGSb2tUTtpq1XVfCBGdeAe
- mYuZx+TDJpXFSijpEBbB2puYgo1qRi80tQD64+REusNjVESACcjlRFwP1slXJoNzTJFQH5Fld
- OQ7SZAdZDhKt8uMLX2KGWMB6Xr1/KkE4Ik65uIpty12535kvM/jtGKcNZujR/BhqQU+emgXxJ
- mpuFKkQW5Rzcjg=
-Received-SPF: pass client-ip=212.227.17.20;
- envelope-from=quwenruo.btrfs@gmx.com; helo=mout.gmx.net
-X-Spam_score_int: -46
-X-Spam_score: -4.7
-X-Spam_bar: ----
-X-Spam_report: (-4.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-2.847,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 28 Oct 2021 10:34:05 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -81,188 +68,129 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Oct 2021 09:40:45 -0000
+X-List-Received-Date: Thu, 28 Oct 2021 19:22:47 -0000
 
+Originally added in 9fbdec2f6b4fa8b549daa4d49134d1fe89d95ef9 and
+subsequently modified in 552c9fd08122a3036c724ce96dfe68aa2f75705f,
+fix-base64.patch handled two problems we have using gnulib, which are
+exerciesd by the base64 module but not directly caused by it.
 
+First, grub2 defines its own bool type, while gnulib expects the
+equivalent of stdbool.h to be present.  Rather than patching gnulib,
+instead use gnulib's stdbool module to provide a bool type if needed.
+(Suggested by Simon Josefsson.)
 
-On 2021/10/28 17:27, Michael Chang wrote:
-> On Thu, Oct 28, 2021 at 03:36:10PM +0800, The development of GNU GRUB wr=
-ote:
->> Gentle ping?
->>
->> Without this patch, the new mkfs.btrfs NO_HOLES feature would break any
->> kernel/initramfs with hole in it.
->>
->> And considering the modification is already small, I believe this patch=
- is
->> definitely worthy as a bug fix.
->
-> +1
->
-> This does worth more attention as booting would have been blocked.
->
->>
->> Thanks,
->> Qu
->>
->> On 2021/10/16 09:40, Qu Wenruo wrote:
->>> [BUG]
->>> Grub btrfs implementation can't handle two very basic btrfs file
->>> layouts:
->>>
->>> 1. Mixed inline/regualr extents
->>>      # mkfs.btrfs -f test.img
->>>      # mount test.img /mnt/btrfs
->>>      # xfs_io -f -c "pwrite 0 1k" -c "sync" -c "falloc 0 4k" \
->>> 	       -c "pwrite 4k 4k" /mnt/btrfs/file
->>>      # umount /mnt/btrfs
->>>      # ./grub-fstest ./grub-fstest --debug=3Dbtrfs ~/test.img hex "/fi=
-le"
->>>
->>>      Such mixed inline/regular extents case is not recommended layout,
->>>      but all existing tools and kernel can handle it without problem
->>>
->>> 2. NO_HOLES feature
->>>      # mkfs.btrfs -f test.img -O no_holes
->>>      # mount test.img /mnt/btrfs
->>>      # xfs_io -f -c "pwrite 0 4k" -c "pwrite 8k 4k" /mnt/btrfs/file
->>>      # umount /mnt/btrfs
->>>      # ./grub-fstest ./grub-fstest --debug=3Dbtrfs ~/test.img hex "/fi=
-le"
->>>
->>>      NO_HOLES feature is going to be the default mkfs feature in the i=
-ncoming
->>>      v5.15 release, and kernel has support for it since v4.0.
->>>
->>> [CAUSE]
->>> The way GRUB btrfs code iterates through file extents relies on no gap
->>> between extents.
->>>
->>> If any gap is hit, then grub btrfs will error out, without any proper
->>> reason to help debug the bug.
->>>
->>> This is a bad assumption, since a long long time ago btrfs has a new
->>> feature called NO_HOLES to allow btrfs to skip the padding hole extent
->>> to reduce metadata usage.
->>>
->>> The NO_HOLES feature is already stable since kernel v4.0 and is going =
-to
->>> be the default mkfs feature in the incoming v5.15 btrfs-progs release.
->>>
->>> [FIX]
->>> When there is a extent gap, instead of error out, just try next item.
->>>
->>> This is still not ideal, as kernel/progs/U-boot all do the iteration
->>> item by item, not relying on the file offset continuity.
->>>
->>> But it will be way more time consuming to correct the whole behavior
->>> than starting from scratch to build a proper designed btrfs module for=
- GRUB.
->>>
->>> Signed-off-by: Qu Wenruo <wqu@suse.com>
->>> ---
->>>    grub-core/fs/btrfs.c | 33 ++++++++++++++++++++++++++++++---
->>>    1 file changed, 30 insertions(+), 3 deletions(-)
->>>
->>> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
->>> index 63203034dfc6..4fbcbec7524a 100644
->>> --- a/grub-core/fs/btrfs.c
->>> +++ b/grub-core/fs/btrfs.c
->>> @@ -1443,6 +1443,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *=
-data,
->>>          grub_size_t csize;
->>>          grub_err_t err;
->>>          grub_off_t extoff;
->>> +      struct grub_btrfs_leaf_descriptor desc;
->>>          if (!data->extent || data->extstart > pos || data->extino !=
-=3D ino
->>>    	  || data->exttree !=3D tree || data->extend <=3D pos)
->>>    	{
->>> @@ -1455,7 +1456,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *=
-data,
->>>    	  key_in.type =3D GRUB_BTRFS_ITEM_TYPE_EXTENT_ITEM;
->>>    	  key_in.offset =3D grub_cpu_to_le64 (pos);
->>>    	  err =3D lower_bound (data, &key_in, &key_out, tree,
->>> -			     &elemaddr, &elemsize, NULL, 0);
->>> +			     &elemaddr, &elemsize, &desc, 0);
->>>    	  if (err)
->>>    	    return -1;
->>>    	  if (key_out.object_id !=3D ino
->>> @@ -1494,10 +1495,36 @@ grub_btrfs_extent_read (struct grub_btrfs_data=
- *data,
->>>    			PRIxGRUB_UINT64_T "\n",
->>>    			grub_le_to_cpu64 (key_out.offset),
->>>    			grub_le_to_cpu64 (data->extent->size));
->>> +	  /*
->>> +	   * The way of extent item iteration is pretty bad, it completely
->>> +	   * requires all extents are contiguous, which is not ensured.
->>> +	   *
->>> +	   * Features like NO_HOLE and mixed inline/regular extents can caus=
-e
->>> +	   * gaps between file extent items.
->>> +	   *
->>> +	   * The correct way is to follow kernel/U-boot to iterate item by
->>> +	   * item, without any assumption on the file offset continuity.
->>> +	   *
->>> +	   * Here we just manually skip to next item and re-do the verificat=
-ion.
->>> +	   *
->>> +	   * TODO: Rework the whole extent item iteration code, if not the
->>> +	   * whole btrfs implementation.
->>> +	   */
->>>    	  if (data->extend <=3D pos)
->>>    	    {
->>> -	      grub_error (GRUB_ERR_BAD_FS, "extent not found");
->>> -	      return -1;
->>> +	      err =3D next(data, &desc, &elemaddr, &elemsize, &key_out);
->>> +	      if (err < 0)
->>> +		return -1;
->>> +	      /* No next item for the inode, we hit the end */
->>> +	      if (err =3D=3D 0 || key_out.object_id !=3D ino ||
->>> +		  key_out.type !=3D GRUB_BTRFS_ITEM_TYPE_EXTENT_ITEM)
->>> +		      return pos - pos0;
->>> +
->>> +	      csize =3D grub_le_to_cpu64(key_out.offset) - pos;
->>> +	      buf +=3D csize;
->>> +	      pos +=3D csize;
->>> +	      len -=3D csize;
->
-> Does it make sense to add some sort of range check here to safegard len
-> from being underflow ?
+Second, our config.h doesn't always inherit config-util.h, which is
+where gnulib-related options like _GL_ATTRIBUTE_CONST end up.
+fix-base64.h worked around this by defining the attribute away, but this
+workaround is better placed in config.h itself, not a gnulib patch.
 
-Yes, thanks for catching this.
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ bootstrap.conf                                |  3 ++-
+ config.h.in                                   |  3 +++
+ grub-core/lib/gnulib-patches/fix-base64.patch | 21 -------------------
+ grub-core/lib/posix_wrap/sys/types.h          |  7 +++----
+ grub-core/lib/xzembed/xz.h                    |  5 +----
+ 5 files changed, 9 insertions(+), 30 deletions(-)
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
 
-> My justfication is that csize value is read out
-> from disk so can be anything wild presumably.
+diff --git a/bootstrap.conf b/bootstrap.conf
+index 0dd893c5c..21a8cf15d 100644
+--- a/bootstrap.conf
++++ b/bootstrap.conf
+@@ -35,6 +35,7 @@ gnulib_modules="
+   realloc-gnu
+   regex
+   save-cwd
++  stdbool
+ "
+ 
+ gnulib_tool_option_extras="\
+@@ -80,7 +81,7 @@ cp -a INSTALL INSTALL.grub
+ 
+ bootstrap_post_import_hook () {
+   set -e
+-  for patchname in fix-base64 fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
++  for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
+       fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
+     patch -d grub-core/lib/gnulib -p2 \
+       < "grub-core/lib/gnulib-patches/$patchname.patch"
+diff --git a/config.h.in b/config.h.in
+index 9e8f9911b..2b65c86c4 100644
+--- a/config.h.in
++++ b/config.h.in
+@@ -64,4 +64,7 @@
+ 
+ #define _GNU_SOURCE 1
+ 
++/* For gnulib's base64 code. */
++#define _GL_ATTRIBUTE_CONST /* empty */
++
+ #endif
+diff --git a/grub-core/lib/gnulib-patches/fix-base64.patch b/grub-core/lib/gnulib-patches/fix-base64.patch
+deleted file mode 100644
+index 985db1279..000000000
+--- a/grub-core/lib/gnulib-patches/fix-base64.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/lib/base64.h b/lib/base64.h
+-index 9cd0183b8..185a2afa1 100644
+---- a/lib/base64.h
+-+++ b/lib/base64.h
+-@@ -21,8 +21,14 @@
+- /* Get size_t. */
+- # include <stddef.h>
+- 
+--/* Get bool. */
+--# include <stdbool.h>
+-+#ifndef GRUB_POSIX_BOOL_DEFINED
+-+typedef enum { false = 0, true = 1 } bool;
+-+#define GRUB_POSIX_BOOL_DEFINED 1
+-+#endif
+-+
+-+#ifndef _GL_ATTRIBUTE_CONST
+-+# define _GL_ATTRIBUTE_CONST /* empty */
+-+#endif
+- 
+- # ifdef __cplusplus
+- extern "C" {
+diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_wrap/sys/types.h
+index 854eb0122..eeda543c4 100644
+--- a/grub-core/lib/posix_wrap/sys/types.h
++++ b/grub-core/lib/posix_wrap/sys/types.h
+@@ -23,11 +23,10 @@
+ 
+ #include <stddef.h>
+ 
++/* Provided by gnulib if not present. */
++#include <stdbool.h>
++
+ typedef grub_ssize_t ssize_t;
+-#ifndef GRUB_POSIX_BOOL_DEFINED
+-typedef enum { false = 0, true = 1 } bool;
+-#define GRUB_POSIX_BOOL_DEFINED 1
+-#endif
+ 
+ typedef grub_uint8_t uint8_t;
+ typedef grub_uint16_t uint16_t;
+diff --git a/grub-core/lib/xzembed/xz.h b/grub-core/lib/xzembed/xz.h
+index f7b32d800..d1417039a 100644
+--- a/grub-core/lib/xzembed/xz.h
++++ b/grub-core/lib/xzembed/xz.h
+@@ -29,10 +29,7 @@
+ #include <unistd.h>
+ #include <string.h>
+ #include <grub/misc.h>
+-
+-#ifndef GRUB_POSIX_BOOL_DEFINED
+-typedef enum { false = 0, true = 1 } bool;
+-#endif
++#include <stdbool.h>
+ 
+ /**
+  * enum xz_ret - Return codes
+-- 
+2.33.0
 
-It can be even more easier to trigger the underflow.
-
-If the read range ends inside a hole, and NO_HOLES feature is enabled,
-then csize will be larger than len, and underflow.
-
-Thankfully for GRUB it always read the whole file, not part of it.
-So it's fine for GRUB, but definitely not for a generic fs implementation.
-
-So I'll update the patch to do a clamp on the size.
-
-Thanks,
-Qu
-
->
-> Thanks,
-> Michael
->
->
->>> +	      continue;
->>>    	    }
->>>    	}
->>>          csize =3D data->extend - pos;
->>>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
