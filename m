@@ -1,157 +1,207 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mgCy0-0003E2-PX
-	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 17:29:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39142)
+	id 1mgG31-0007gr-Ud
+	for mharc-grub-devel@gnu.org; Thu, 28 Oct 2021 20:47:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40030)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1mgCxy-0003Bc-1w
- for grub-devel@gnu.org; Thu, 28 Oct 2021 17:29:42 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:43336)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1mgFmN-0004qh-03
+ for grub-devel@gnu.org; Thu, 28 Oct 2021 20:29:55 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:15102)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1mgCxv-0007du-5U
- for grub-devel@gnu.org; Thu, 28 Oct 2021 17:29:41 -0400
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1mgFmJ-0007xZ-2P
+ for grub-devel@gnu.org; Thu, 28 Oct 2021 20:29:54 -0400
 Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 19SKGY1J020637
- for <grub-devel@gnu.org>; Thu, 28 Oct 2021 21:29:35 GMT
+ by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 19T021G2020641; 
+ Fri, 29 Oct 2021 00:29:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=date : from : to : cc
  : subject : message-id : references : content-type : in-reply-to :
  mime-version; s=corp-2021-07-09;
- bh=Q4IBsDG7AGBPe4ObSeaKp9SqCJ13ox7QB8FtfMlCC0I=;
- b=dU+mFq1idMgXGmVVzn/ZFxAyYpxuGYnI7Y/364Rdvt3c8JLAKUQavyQxXxiNDaCy0Q3P
- IyBho+nIFJAVrMCK98VlCbaYyfZveFugM27akoEH+8o2g/Dc6lrr/Se9/AyTtdcYCg6U
- nNyrhyRXI0Lmf4olWE7Wq6Bj5ZuhkHoN6+ZEU0qNspbA/HmngrMuu2W963yX3stkj6eZ
- xVKs32/y33rJUsWUbEdac5mfT6fDejx9LscqDGHh5t4NJaNrIAZ4TUOaTZQzAqmF+g76
- 0W5R0xNe4YyHmjtImQVLf4PgFIw9x1i3g3UFtGYhWaXCAkSXlf+eAfg7WhzyrZXsw2oi cQ== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by mx0b-00069f02.pphosted.com with ESMTP id 3byjkf539u-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 28 Oct 2021 21:29:34 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.1.2/8.16.1.2) with SMTP id 19SLFMiE178010
- for <grub-devel@gnu.org>; Thu, 28 Oct 2021 21:29:26 GMT
+ bh=9wUGV/buFXwauNHjy4oujs13zhdzLIE363Ppd2jIzmU=;
+ b=NkD4bO/cC0B43hQe85eIgleq/weSA/mkroVtewPhRmd65R/XtRyJnYDYeFyzO1Dk42k2
+ fHjnIladbSlNYDqWCWz208SypELeKcAKL/NdWZN1NDnPmN0hekTEq2ELWqumGed69MIi
+ CKRdiMCeeqzaH8LXTpO2W5v+huc8929mvtI1KUEPvTAT5SlyyKOGPLmsri4BaTsL9eFe
+ t7SBF5CqkvJQfbXDhJC1mfimVdFF/UG+u9fFTyJujmQ9wy3UL8gWL/Gxh0BQ7tUxJeNU
+ OqO1V3flytl2d5Yf47AsdoCt4Jrc2w8bh8tqv7T202cb7uuNa51UtlJeS+LakFpC7W8A Ow== 
+Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
+ by mx0b-00069f02.pphosted.com with ESMTP id 3byjkf5r3u-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 29 Oct 2021 00:29:21 +0000
+Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
+ by aserp3020.oracle.com (8.16.1.2/8.16.1.2) with SMTP id 19T0Fdvg004874;
+ Fri, 29 Oct 2021 00:29:20 GMT
 Received: from nam02-sn1-obe.outbound.protection.outlook.com
- (mail-sn1anam02lp2040.outbound.protection.outlook.com [104.47.57.40])
- by aserp3030.oracle.com with ESMTP id 3bx4gc6582-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 28 Oct 2021 21:29:25 +0000
+ (mail-sn1anam02lp2047.outbound.protection.outlook.com [104.47.57.47])
+ by aserp3020.oracle.com with ESMTP id 3bx4gf6g03-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 29 Oct 2021 00:29:20 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=ZEASots/SSZO+nBWZatu1bW3NtafAIDgqlmyYaYej8hH3A0jX1nLwrRJtdGOtXFmOLPD5/ev1V8lUL2NQrKi/nHkVqg9mjXFCJFJwITZLFpnK+jEcgjgkDfDBYWNShoQQoMDF/nVRt+B0B9XBoha3xv1l8hInT9hw8n2xbf8QdO3b1aGe8pchAhihfbRGjFSbfZjdkAxXrN5HBGpqkuzIFZoWPv43Vt7NrgAt8UFwHBZEfnbRKS8eF+0Rf/aoJJ0c4A/sEs4+uOc9rNnVeWppYNC6t0o5AjDLBP5E9asb2/Fj0RwEKtV9Ab6WXcolfaDMeE4Q16OK1GMb3Seu+0Opw==
+ b=neOsaePSKc2m3S0xfO2mE76+tPejnvvMIOMvQjQdHlqCdSpshayZcPhZL4UlInw9UX3qC9kA5f4XwjidOf8TSF4mOtkyXoqtRi8/PoJ+QEqyTdW3MF/qwZGgKotd/1xcJNCD+MzeNr70qCeLrbOThgCWxjXS4Efh2EwM5bIcY3/wVKFcdc4Z8cmn/ZmWrwT5VTDlO549gGEswY0njJVv8sUyjMsdCaMbqLqijxKfPC38SMes6/7wz8/K0mGzVtwgVwiHZ3e0Fit9lt9msyk7rHtnwAnuxJP8qtDVAktGf5DgE7srh0CgHEFzbyhtmud0hwkMDsfxDfWQm59qJyDyYQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Q4IBsDG7AGBPe4ObSeaKp9SqCJ13ox7QB8FtfMlCC0I=;
- b=Gx+2Rm7n7MB5yO94EgR7CryEQ/MwZRq33dmgNuKnAvXNanFJPtrBA9fV3iE7168qAJQjXIJMBwS4GfKNDSd/cFMcsn/3h2tUFfAlfz9CCDgW8CdvdivCc2lE/6Y6EafA2K7hmCTASOCu2/KlT4ySTj94X0o3HTxm5i03cf4/adltpM82VcPe1jLv+fpiFyVXctHRQwvJmQxG8wW7fKYUNM9f7z3lrdx1WivEG/d8/y86uQe4vungyb9DlEVaykAv/s3P1WfSgHKv/KTraG0YNed1BDa86BKaEUuRkK5h0WGQr38fEzBKyx+EiiPwnt9Lc2hxOO/nsT+kQIue/BR3gg==
+ bh=9wUGV/buFXwauNHjy4oujs13zhdzLIE363Ppd2jIzmU=;
+ b=F8i7WaaCl173bq70zmVfdXgZ+iX+KtrN9Usg9SP2ZJmWxpeRTyc6hj0iOjDDqJAdB1wIWDi3qZAdBJwgTyypPXB/IBc5Mc9bE0j87af8BNlLV4YuOfdgadKQCvgXo+e7MPhQQb/RBNbQQk594MUeJLeKZYwnbB7joLmjal7d4VemJmL2uoySrs1LiMike/dXGFNovaXPlxy90siE+Z6/7Tus2peBms5m22VBniWg0TvC4CA5mZV+p6sanVGuKqIFkqKkmt3RiJaLX6xWOEwQs0Pfvf9VwaRviGZiAtsq25IEpRh63SPTU8GBXe31y3uGfdbhh81nSGd5vdPKZXav6Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Q4IBsDG7AGBPe4ObSeaKp9SqCJ13ox7QB8FtfMlCC0I=;
- b=Csc3P8k6TbG1XVUin9TelBllnuJVDD6kMMVI6BpmOx0OxkMIDDAFCzjx58ON3yeF8XOyiU2XlkLvoRvs4ErmIrF9+XHx6phf0AmvGszlrg5OsQZKdIe10EWOwK5B0xhVHIRhHki+ARaNhXBSqvqk9TD2xlVEe/8dLcPl5nLBE7k=
-Authentication-Results: oracle.com; dkim=none (message not signed)
- header.d=none;oracle.com; dmarc=none action=none header.from=oracle.com;
-Received: from CO6PR10MB5426.namprd10.prod.outlook.com (2603:10b6:5:35e::22)
- by CO1PR10MB4548.namprd10.prod.outlook.com (2603:10b6:303:97::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4649.15; Thu, 28 Oct
- 2021 21:29:24 +0000
-Received: from CO6PR10MB5426.namprd10.prod.outlook.com
- ([fe80::8ce2:5d61:63af:eb84]) by CO6PR10MB5426.namprd10.prod.outlook.com
- ([fe80::8ce2:5d61:63af:eb84%9]) with mapi id 15.20.4649.015; Thu, 28 Oct 2021
- 21:29:24 +0000
-Date: Thu, 28 Oct 2021 23:29:16 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Darren Kenny <darren.kenny@oracle.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/6] Fix some Coverity low-hanging bugs
-Message-ID: <20211028212916.zwb6obdgft6olw5i@tomti.i.net-space.pl>
-References: <cover.1635260363.git.darren.kenny@oracle.com>
+ bh=9wUGV/buFXwauNHjy4oujs13zhdzLIE363Ppd2jIzmU=;
+ b=eY2jh/F5MEWl1VxkNV0+qAwXaoKmPK/EFs+5pe4mH8ks59RxdUpO8niDM1d8qBLt+5H/N/fj78v9pduZa2hjSzawYnrSnkHEAN+clE14LE+JjqYuibgFCmm5vJmK7HOWH3ibVVg19V/NlDibqvBSB/F3fq4q7oCR1kErAGJhYRw=
+Authentication-Results: chromium.org; dkim=none (message not signed)
+ header.d=none;chromium.org; dmarc=none action=none header.from=oracle.com;
+Received: from DM6PR10MB2986.namprd10.prod.outlook.com (2603:10b6:5:6b::26) by
+ DM6PR10MB4171.namprd10.prod.outlook.com (2603:10b6:5:21f::24) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.4649.15; Fri, 29 Oct 2021 00:29:18 +0000
+Received: from DM6PR10MB2986.namprd10.prod.outlook.com
+ ([fe80::4962:3775:18b3:ccc8]) by DM6PR10MB2986.namprd10.prod.outlook.com
+ ([fe80::4962:3775:18b3:ccc8%6]) with mapi id 15.20.4628.020; Fri, 29 Oct 2021
+ 00:29:18 +0000
+Date: Thu, 28 Oct 2021 20:29:13 -0400
+From: Alec Brown <alec.r.brown@oracle.com>
+To: Julius Werner <jwerner@chromium.org>
+Cc: "coreboot@coreboot.org" <coreboot@coreboot.org>,
+ "grub-devel@gnu.org" <grub-devel@gnu.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "systemd-devel@lists.freedesktop.org" <systemd-devel@lists.freedesktop.org>,
+ "trenchboot-devel@googlegroups.com" <trenchboot-devel@googlegroups.com>,
+ "u-boot@lists.denx.de" <u-boot@lists.denx.de>,
+ "x86@kernel.org" <x86@kernel.org>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
+ Aleksandr Burmashev <alexander.burmashev@oracle.com>,
+ "allen.cryptic@gmail.com" <allen.cryptic@gmail.com>,
+ "andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
+ "andy.shevchenko@gmail.com" <andy.shevchenko@gmail.com>,
+ "ardb@kernel.org" <ardb@kernel.org>,
+ "btrotter@gmail.com" <btrotter@gmail.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ "dpsmith@apertussolutions.com" <dpsmith@apertussolutions.com>,
+ Eric DeVolder <eric.devolder@oracle.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>,
+ "frowand.list@gmail.com" <frowand.list@gmail.com>,
+ "hpa@zytor.com" <hpa@zytor.com>,
+ "hun@n-dimensional.de" <hun@n-dimensional.de>,
+ "james.dutton@gmail.com" <james.dutton@gmail.com>,
+ "javierm@redhat.com" <javierm@redhat.com>,
+ Joao Martins <joao.m.martins@oracle.com>,
+ Kanth Ghatraju <kanth.ghatraju@oracle.com>,
+ Konrad Wilk <konrad.wilk@oracle.com>,
+ "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
+ "leif@nuviainc.com" <leif@nuviainc.com>,
+ "lukasz.hawrylko@intel.com" <lukasz.hawrylko@intel.com>,
+ "luto@amacapital.net" <luto@amacapital.net>,
+ "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>,
+ "mjg59@google.com" <mjg59@google.com>,
+ "mtottenh@akamai.com" <mtottenh@akamai.com>,
+ "nico.h@gmx.de" <nico.h@gmx.de>, "phcoder@gmail.com" <phcoder@gmail.com>,
+ "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>,
+ "pjones@redhat.com" <pjones@redhat.com>,
+ "pmenzel@molgen.mpg.de" <pmenzel@molgen.mpg.de>,
+ "rasmus.villemoes@prevas.dk" <rasmus.villemoes@prevas.dk>,
+ "rdunlap@infradead.org" <rdunlap@infradead.org>,
+ "roger.pau@citrix.com" <roger.pau@citrix.com>,
+ Ross Philipson <ross.philipson@oracle.com>,
+ "sjg@chromium.org" <sjg@chromium.org>,
+ "trini@konsulko.com" <trini@konsulko.com>,
+ "tyhicks@linux.microsoft.com" <tyhicks@linux.microsoft.com>,
+ "ulrich.windl@rz.uni-regensburg.de" <ulrich.windl@rz.uni-regensburg.de>,
+ "wvervoorn@eltan.com" <wvervoorn@eltan.com>,
+ "xypron.glpk@gmx.de" <xypron.glpk@gmx.de>,
+ "rharwood@redhat.com" <rharwood@redhat.com>
+Subject: Re: [External] : Re: [SPECIFICATION RFC v3] The firmware and
+ bootloader log specification
+Message-ID: <YXtAWTHgN6o39Jwj@alec-orcl>
+References: <DM6PR10MB2986A960E859A744FDC3875ABCDE9@DM6PR10MB2986.namprd10.prod.outlook.com>
+ <CAODwPW-bbHp3Nxbr9VRt0hZMX0xRnwbGb07PS=8uysXEKFs61w@mail.gmail.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1635260363.git.darren.kenny@oracle.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-ClientProxiedBy: AM6PR10CA0073.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:209:8c::14) To CO6PR10MB5426.namprd10.prod.outlook.com
- (2603:10b6:5:35e::22)
+In-Reply-To: <CAODwPW-bbHp3Nxbr9VRt0hZMX0xRnwbGb07PS=8uysXEKFs61w@mail.gmail.com>
+X-ClientProxiedBy: BL0PR1501CA0031.namprd15.prod.outlook.com
+ (2603:10b6:207:17::44) To DM6PR10MB2986.namprd10.prod.outlook.com
+ (2603:10b6:5:6b::26)
 MIME-Version: 1.0
-Received: from tomti.i.net-space.pl (84.10.22.86) by
- AM6PR10CA0073.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:209:8c::14) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.4628.22 via Frontend Transport; Thu, 28 Oct 2021 21:29:23 +0000
+Received: from alec-orcl (73.61.222.52) by
+ BL0PR1501CA0031.namprd15.prod.outlook.com (2603:10b6:207:17::44) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4649.15 via Frontend
+ Transport; Fri, 29 Oct 2021 00:29:15 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: fe23d357-97f6-4625-47f5-08d99a5a0369
-X-MS-TrafficTypeDiagnostic: CO1PR10MB4548:
-X-Microsoft-Antispam-PRVS: <CO1PR10MB4548E7CD93EF997BA9F69D57E3869@CO1PR10MB4548.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
+X-MS-Office365-Filtering-Correlation-Id: be0430f2-c87a-48eb-e40f-08d99a7324fc
+X-MS-TrafficTypeDiagnostic: DM6PR10MB4171:
+X-Microsoft-Antispam-PRVS: <DM6PR10MB41719F5A0A6F15424086305EBC879@DM6PR10MB4171.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:8882;
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: O1er/PC+9wp3L9JGIm946cYwpZODTfVNN+lqOEOeuuslppoFwzmFp5IOcoMj9mEmN7EJEvRbuGp9augeTQ5pz+jYB9DhuknrM1Gjj3MA+sZ4ZgT2cf7o5+RdfqzjqPGO0fk8oGagmENNhK5PNmb6DcfQkzzmDR0IGTy8O9twNsJZzNxmUhDhOxeh6eU4VPDgvC5G+wDkP7fQeZ2Y6RB6ApYVxQX5YKQp57fbNJkBvqUK7khpyThSKF7QoyS/38PjPvrF4/VEbpFEaxS59rRnBDIGuunNUABeJNkF8wSBQaSwUMzkQbaUV6LuM9nRoPY9rczZ4rCO6/9K7b2ter/3lD+y+ZExFrb3zc7f4QJpmnpMTzi38a8KwOxbtgLjgqqUSugRkIDjmoql6cBIcvyIjaS9Vga7aTx72fp/Dopg19gjJunr9BPpze8v/yd4HxEhHgGOlLoF13jDFKtK8tlCQV/RdDnou1QS3LBFBSEMKeae0wPBccRQFAqVb5Dp+fI86mvUkhVo57LqUie6ZXojyKL6ii+KvqsI3GOBnCNR6Kn85CKGGrbIwNxALJL95+csb8VZy6O7vY57IK2PyPjjhZeHc18/xx0U2KnQ+z1/HgfpUcAnUyhWPDlN4IhFAByMtuyJSLhl//i1BwArfENJT795/5aPUHPbKzas9HvLLm3epjS0LJPWs/Dr0yh+Z/CTHoToOdl7h5/QlJWiO3s6LA==
+X-Microsoft-Antispam-Message-Info: nRnDl7rzvUiwShsMEJHN207ZiC0/2wlhIwGYWvF3FEnOGJZbDwt2HXxIHmqeDh4WZGRr4C6ZxyNZx8/WVdY5k9B3Kvur6IMNXRfN7rWtTPMIqGAb6+WuJfJz9eBNr0AuC5Vjw7kytVet+A8HC3uhIa6yu3ztWQMGQ1sEsScBqcW1EdkUB53yHLenEZs8kEKWYVOWiKaHzIzNkn++OMiGNNZnRj+baLhNkF65BbeSXwJOMFVZFEE9uhHviSlS0uMtkQy7Vp1Wy9zCBkfxHlfnpmwmcptecqNbJzMB2E6je/BFPKYaEuLuNXOexsuZ6wZU7bXjTMCpszuSm6kDb84kiMW6zFOxhB39QU2kD/pzVh0G+NpbUL4DS2rMaor15ahNjgnR8cGuPoQUjn/N0WAExvuC2XHP+GPXIQSShtLplxZNLrenHYpr5tbalCeoOqt2EZabRDvKzPBq80i9vvIXnrE+V50Uog4QkyU5bUDRrFowmxZlDGA9oIYQIjL9gVbKlMSt3iulzCFm8prArsL0XKP4slG8cZ17Bl+Y+vl+iTwTdfbPTknAY1ggvF6fri3ixX2Gv08p4LEk8sIBoqK4fdqDarz+43X6T8/efxZoeJyoD6Q3B82i1zkOJewUhyMkxm22WLGUO5koyE//WtW/Pg==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO6PR10MB5426.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(66556008)(316002)(5660300002)(1076003)(6666004)(956004)(508600001)(55016002)(6862004)(38100700002)(38350700002)(186003)(66476007)(8936002)(2906002)(4326008)(6636002)(9686003)(66946007)(6506007)(7696005)(26005)(86362001)(44832011)(8676002)(52116002);
+ IPV:NLI; SFV:NSPM; H:DM6PR10MB2986.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(366004)(508600001)(26005)(9686003)(55016002)(186003)(38100700002)(83380400001)(66556008)(66946007)(66476007)(956004)(6916009)(8676002)(7416002)(316002)(8936002)(6496006)(86362001)(4326008)(33716001)(54906003)(5660300002)(7406005)(2906002);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?6VPvSMaf92Uz5PGnp1/mskbgPj3IHUAGryc1MyxetiijFBaYm8jrt9BPcgO7?=
- =?us-ascii?Q?x2NHZYM3EAVLXxvteovZfAJ1fvHgtyxYdGkzaQoiMdEG2pDX37mfXSV/exi8?=
- =?us-ascii?Q?C+ke+BC/IvphL0Byd9SNUr9x0DqSMHwqMVI8xaW6t4aC4qu2p8KBiJlH0b/O?=
- =?us-ascii?Q?b5FQbtXLMabz4WP/8fkxKRfbeZ2ldhLOVEpFtjzxCX/KKbV19Jdxdqkengv7?=
- =?us-ascii?Q?J9YCrjkfBALx9oL1abS2fLOXckbKOy2P6X1rcJ+I0tWH+oiEiDQBrtdhf5jp?=
- =?us-ascii?Q?gXzUNac3wi244jGr51NVxFFAH0qqwvHYHqlitclSMg/7wYzcWqk7kXDrQLey?=
- =?us-ascii?Q?ZkROudi5ACsuj4UDp96cI6JLxyi9zO49C+D5cDYp971QS+ZONgI4g7sLy332?=
- =?us-ascii?Q?hzyYMzkjRrSco/yu6kT0/bIB/pge0/iTSFPupvQMp/X0kjszkXq6Gp498qBu?=
- =?us-ascii?Q?O/06IYRl6dx/kSaUDzaSMvmphYI77eDJ7tzthaUx0zERPB4epNnkCLHJkY6b?=
- =?us-ascii?Q?c9WN9nAEZnTXHND+POHYMUDUm8nIIiqJicL3btrlEhBaZuJu46Ar4GN0JGX7?=
- =?us-ascii?Q?5r60u9NBS+hzncWQJtSKbrtQyu7tJ4wirLC+GZc7T9V+YutKM8lgEapRLayL?=
- =?us-ascii?Q?lur5dbM12m4yeg6quyFB+kkTjhZPO9U+hNy0n4qYIT1yMcj7S1dqpVCzYsni?=
- =?us-ascii?Q?+kUVqlOMcE2LTiJft2PI4O4B9m4djxBFCu+g9y+GeN16VTD0KvFInyBTAIz7?=
- =?us-ascii?Q?1myiu9UJ9VJqMkZ4CJ2KbqRURDrtW8JerCeQ/2h2tGFEfs2csSqQdjL5IIov?=
- =?us-ascii?Q?TuxX0YS3uBrUXuKWEjWBbV9IJtdKgZ4AnzEx4rzOrwHzwcpFWIYz+q45Roye?=
- =?us-ascii?Q?naIY94ODDRt28zyI1wCPLGZMNsGVjn+pWhLFyPgVG9JPssoBmkBZ9RQ7Gf4G?=
- =?us-ascii?Q?NplW+wUcKpIVY7EMx5jPlK1FPjdTyZ3QSiXAXxLb5uFA1owLM1COoK3Bfbwx?=
- =?us-ascii?Q?9Q/X0RlwH4XXd5Ho1vhSFnDebjCP9MzYQsD8ofU6iNbPIVCV66qVgt0LbhnF?=
- =?us-ascii?Q?TmcKbNEAhrIVqx73M5GHRqPXfjJQNekavC2YfFxVJxCfoN+fCkQiD417Qio0?=
- =?us-ascii?Q?TJTX2GwysQEZbg0y6q4+Ew3vF5Hpo6KCqPKjJ6HEsKBqtAtCoBgjfILgTaP7?=
- =?us-ascii?Q?W9nJckgH1b6ezXqqz/A1gZfmAFy7V2DXSnE0t5ahB7/w+YwFlYhyRmZ/cNnM?=
- =?us-ascii?Q?ilFaMuVyoEKJdFyVx2fNauPDxTvsDEq1DLgPGopbQtphUQbdzKlZUCfMzjLg?=
- =?us-ascii?Q?y6KZkh3XTxDJStYc7n1yarXjcvdOUvCmyVG0bzWbpYlHlituZS5Q9jit15BU?=
- =?us-ascii?Q?K+AFvsQVcL/intIhPQ7LZ2S41BRvDz3mdB2rDqOvX0Bx4YmnxBEt0HiMrlUN?=
- =?us-ascii?Q?M2H5RBOZ/CQdjN5rOEJ8FmjAFZz5c1Q5tfBkjiIglJNd+V1nZ+btQ/ffFzlw?=
- =?us-ascii?Q?YvpHGOHsXQTXzP9v3GOUVCenGeFgs7Djxw3LHQDTK/AsQT55znatINhB0nL5?=
- =?us-ascii?Q?38QRnS3fMYXkz91Aa+eRVeDmGfILL/EVUCLGkFAT796g3iAME87RWOGW9EbW?=
- =?us-ascii?Q?SKkXSPDk5C3SUeRtx4gprP8=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3P6oqVrydYTje+cOyHXO3l/3o9KCV0snOBLUPOPu1f5/sVX6jRPJMyNliBSP?=
+ =?us-ascii?Q?nPrax4ups8U/VC1fB10Nu3672baVY+HDrI6WKSv0g+sPwUaZes3/1oN2op4C?=
+ =?us-ascii?Q?b9O8RDaHnfMAcrO0gk4q3t58YVbdE6rnEAdehL07kWa9USdS+mSDjMi3Wkk6?=
+ =?us-ascii?Q?hqsykvLshfZKIKmNGWI9cR3kYmSihcysbwpYdNiTv69eC+ApbsJ6yAgK9wVC?=
+ =?us-ascii?Q?F5RYORecuX/wZl6D8iHDrsm7BfHO9k+FRvBb20wWtyn8IZmAOz+4t0YSOZeJ?=
+ =?us-ascii?Q?rKdNK1Hsqo82/xZtZjco26aCBCGKZWqWvaS9O2drk3wA2OmaTeV7D3B2LFET?=
+ =?us-ascii?Q?NuNRAjspI8CiW1wJVGashDbqRM328RrN9xPRMInMGP2Xr49fBlGCsvBbY9Om?=
+ =?us-ascii?Q?TZ4jHBfQL7heVFP31toOEoLxNp3ir59bfhupG0Fd6xIMLpyPsGQL2CQOOgAu?=
+ =?us-ascii?Q?dC+/Dl6ehUGHjggpRbHnNaf2h9erN9dce5Y7OfhlypOTBTAVktw9k9BbeIOL?=
+ =?us-ascii?Q?FzzMrVqUS6OmjN50mYiwFLTK+rMfEbxw35ygz1pQBbx0+TrmfQIKz9yvYhjW?=
+ =?us-ascii?Q?AikTYSxFZxfMAQYc7KXV73OU0+XImORg1qGJdYmhonsaER4OFulv2Bfov7u0?=
+ =?us-ascii?Q?9fqtJTRt17dupm/Um13D/o7gOccsXgfsGTnnmZVGxTsfVad/axqNI8GtAX85?=
+ =?us-ascii?Q?sJr186xYV/LVVL2qQnewzuNPenEyb9Gi5AI3rIObvH/ApHiFktr5pkpzJL8L?=
+ =?us-ascii?Q?IcrNnNw3VmEGrfHwUUfSN5XLpxzybHpkVKEvQ/yDs0cAEEpGrQtisyBc8eP3?=
+ =?us-ascii?Q?lje8KVaYwYzpF29d5JdsK0T61JcWIQRw6usyEXIJIwzMMle/dNZuCaZDJW0v?=
+ =?us-ascii?Q?51JXJhuQi8q7Eoht/1CGJBWR9yHyy9lYmTWJFfxh5oYfBLwS+t1hPaXZujQA?=
+ =?us-ascii?Q?s4RtoROozyl1sVE3L3w+/qLg27fjoL3tQzK4Sl+OwZaPjrX2hBB5IHZAk1HI?=
+ =?us-ascii?Q?OuvFQd/sLI5kv3KQst1xDxuyWVax0fYrSecuk4QUMHtLi1aekLFErtMdk3Aw?=
+ =?us-ascii?Q?OdQXvPFXM3IFPSp7Nmc7F/FzZjVyPBxM32Rf4RRx0v+d9H2L0/6ec6VoKXoS?=
+ =?us-ascii?Q?WSdkZxrCjhuy7V6OphUzhK8c3Krk9J7kpUe6Yny0TX3t26d5leB8n9Y3UlPP?=
+ =?us-ascii?Q?iygGditpIgnDJYN9uTTjZtF1DGopB5xaalbs/eIOw3cmYdoEFExdoPfbGY2H?=
+ =?us-ascii?Q?YAYTnFBabSJajSWmXyUayQix6HXuzLNfee5SKAVt7710/j/YlSCzc2kL1DSb?=
+ =?us-ascii?Q?kgknopJNkuhcvCkoSt4dXxOzoN4H3blPkCD755GJL2F+E7XXv1aHuaKoXVdc?=
+ =?us-ascii?Q?R4RMVhwAFdGyFzJPClO7NtefpWoKNxjHoMQ7suRJUpDnJkpTrWP6ahh0TaKL?=
+ =?us-ascii?Q?HHtLTIjEtki7ka3Q/l6Y/fChbhykZZXq/Z7ZkSfE04al8t7OJuV/vBdOAw0n?=
+ =?us-ascii?Q?RPwqpbJNVdHWvHHZ5Eg+PD4bxMm6boeBocXmDMt22PC8blEjokBqmRiaWcz5?=
+ =?us-ascii?Q?BSg4MrvaX7h8YDHQE+HESWyaqWnOlYmO4IFJX0q9AvUEQvztZS5WNe+pD4wE?=
+ =?us-ascii?Q?M27wkTPnVdxL0liTZFY89i8=3D?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fe23d357-97f6-4625-47f5-08d99a5a0369
-X-MS-Exchange-CrossTenant-AuthSource: CO6PR10MB5426.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: be0430f2-c87a-48eb-e40f-08d99a7324fc
+X-MS-Exchange-CrossTenant-AuthSource: DM6PR10MB2986.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Oct 2021 21:29:24.7418 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Oct 2021 00:29:18.5473 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: k8kLDU63tf2u3yyalM5Y/OdM7a3zG1BvRVmN/fkf6ozMxo/lgX/XHqXo2j74XaJz811n6SqCwEIzzhB5p4zs+A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR10MB4548
+X-MS-Exchange-CrossTenant-UserPrincipalName: K62zotkXHxCdifU2M+TY5iXEzTqCyLa098SCEH8c1QiVWVgBjaVJDMtlTqryPrdudBoUi6fMfhAixhKeDCorRQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR10MB4171
 X-Proofpoint-Virus-Version: vendor=nai engine=6300 definitions=10151
  signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
- mlxscore=0 phishscore=0
- suspectscore=0 mlxlogscore=999 adultscore=0 bulkscore=0 spamscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2110150000
- definitions=main-2110280111
-X-Proofpoint-ORIG-GUID: P3g7WhhBEgjlpPOGtuhkiWeiSMQPOHxx
-X-Proofpoint-GUID: P3g7WhhBEgjlpPOGtuhkiWeiSMQPOHxx
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ mlxlogscore=999
+ bulkscore=0 phishscore=0 mlxscore=0 spamscore=0 adultscore=0
+ malwarescore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2110150000 definitions=main-2110290000
+X-Proofpoint-ORIG-GUID: oZt1Bea1WYvCpkCBK5SynMwh49YipoXc
+X-Proofpoint-GUID: oZt1Bea1WYvCpkCBK5SynMwh49YipoXc
 Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -8
+X-Spam_score: -0.9
+X-Spam_bar: /
+X-Spam_report: (-0.9 / 5.0 requ) DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, MSGID_FROM_MTA_HEADER=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 28 Oct 2021 20:47:04 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -163,31 +213,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Oct 2021 21:29:42 -0000
+X-List-Received-Date: Fri, 29 Oct 2021 00:29:55 -0000
 
-On Tue, Oct 26, 2021 at 03:02:34PM +0000, Darren Kenny wrote:
-> Coverity has flagged a number of small issues that should be fixed to help in
-> cleaning up the code - these here are primarily memory leaks or uninitialized
-> variables.
+On Tue, Sep 21, 2021 at 03:07:25PM -0700, Julius Werner wrote:
+> > Since it doesn't seem possible to have each boot component using the same log
+> > format, we added a log_format and log_phys_addr fields to give flexibility in
+> > how logs are stored. An example of a different log format that can be used is
+> > the cbmem_console log format used by coreboot:
+> 
+> I am not exactly sure how you expect this interoperability you seem to
+> be suggesting here to work. Are you saying that your bf_log_header can
+> sometimes point to the bf_log_buffer structure you define, and
+> sometimes to a coreboot CBMEM console buffer? But that's a completely
+> different format that requires a different reader implementation, how
+> is that supposed to work? If this proposal is just "we define a
+> wrapper structure that points to everyone's custom firmware log
+> implementation", then I don't really see the point (the only benefit
+> still left then might be discovery of the log buffer, but that's the
+> part you leave open in your design while all those other
+> implementations already have working discovery mechanisms of their own
+> anyway).
 >
-> In theory leaked memory is significant, but for short-lived processes it is
-> minor.
->
-> Similarly for unitinialized variables - some compilers will do the right thing
-> and zero out the value allocated on the stack, but some won't. So it is better
-> to be sure of the content that leave it open for possible misuse.
->
-> Darren Kenny (6):
->   grub-install-common: Fix memory leak in copy_all()
->   grub-mkrescue: Fix memory leak in write_part()
->   grub-fstest: Fix resource leaks in cmd_cmp()
->   grub-mkfont: Fix memory leak in write_font_pf2()
->   zfs: Fix possible insecure use of chunk size in zap_leaf_array_get()
->   gzio: Fix possible use of uninitialized variable in huft_build()
 
-For all the patches: Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Depending on the preferred logging format by the boot component, bf_log_header
+can point to our bf_log_buffer, a Coreboot CBMEM console buffer, or some other
+preferred logging format. We are looking at ways to pass all logs through one
+mechanism to make it simpler to discover all logs along the boot chain. From our
+understanding, the CBMEM console is passed to the OS via a CBMEM table stored in
+lower memory in a forwarding entry and is discovered by a user space tool
+looking through /dev/mem. Is this correct? We aren't entirely sure how other
+implementations of log buffers accomplish this, but we think that an explicit
+mechanism can be beneficial. This is something we'll need to expand upon in the
+specification.
+ 
+> For the other structures you have defined, the same feedback that I
+> think was already mentioned on the last iteration of this thread still
+> applies: it seems incredibly bloated for a simple firmware logging
+> mechanism. You have a whooping 24+n bytes of overhead *per line* which
+> probably comes out to somewhere between 30-50% of total space wasted
+> on overhead for the average log buffer. I guess there are just
+> fundamentally different opinions on how featureful a firmware log
+> mechanism needs to be so we're probably not gonna find a format that
+> makes everyone happy here, but at least for the coreboot project I see
+> little reason for us to implement something like this when we already
+> have a well-working existing solution with tooling and wideranged
+> support.
 
-Thank you for fixing these issues.
-
-Daniel
+Since, the logging format we are proposing won't be the best for each boot
+component environment, we are giving the option for boot components to use other
+logging formats that best suits their environment.
 
