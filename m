@@ -1,67 +1,129 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mgXOB-0000qM-Qn
-	for mharc-grub-devel@gnu.org; Fri, 29 Oct 2021 15:18:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54384)
+	id 1mhot8-00039t-9C
+	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2021 04:11:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51226)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
- id 1mgXO6-0000mG-6g
- for grub-devel@gnu.org; Fri, 29 Oct 2021 15:18:03 -0400
-Received: from shcp25.hosting.zen.net.uk ([82.71.204.30]:50694)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mhot6-00039i-OA
+ for grub-devel@gnu.org; Tue, 02 Nov 2021 04:11:20 -0400
+Received: from de-smtp-delivery-102.mimecast.com ([194.104.109.102]:22462)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
- id 1mgXO1-0005fM-Bs
- for grub-devel@gnu.org; Fri, 29 Oct 2021 15:17:59 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=monkeyircd.org; s=default; h=Content-Transfer-Encoding:MIME-Version:
- Content-Type:References:In-Reply-To:Date:To:From:Subject:Message-ID:Sender:
- Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
- Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
- List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=kQMnF6bcmjgKRtIAoIqxIFjP6BRJ+2I7K0fIEgZlULA=; b=hQr/6Mn5ldF0JKDmWHonN8Ne1x
- DzbZwqEUn0fLHR8ekdMqFaL28DTN2LcLGL/uJQKh04I2B2tWoAHbPXwspn5mRLjFApRRG/NkZaHBs
- PSipNU1B6tUZ2aUr/lxnCgaw78Bsvd8G/2is540hYUpoBP+JnYKEYPoU4gfAQNZ4GdKtwtaaG8A6c
- afvJPuFXWpnkABTfrL7HHZOutS2+8qqsVngufsXVkLGUnI4LwfEH/acqFmWtAhn8xdkj5TVLROT1I
- 6XVMzXUAOkKASkY1mdJYUm1sNEER1JVPCmwAFjnUVS+57yltRxbKIloz1pr9C1HEVWO1TGXh3MgYp
- S79Fld3g==;
-Received: from [82.69.123.44] (port=29704 helo=[172.28.133.230])
- by shcp25.hosting.zen.net.uk with esmtpsa (TLS1.2) tls
- TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.94.2)
- (envelope-from <chris@monkeyircd.org>)
- id 1mgXMq-00D2w0-IF; Fri, 29 Oct 2021 19:16:40 +0000
-Message-ID: <98a3f9feac712cfed2d7377f9f7b1e92df689080.camel@monkeyircd.org>
-Subject: Re: Multiboot ELF Loader - Alignment
-From: Chris Plant <chris@monkeyircd.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>
-Date: Fri, 29 Oct 2021 20:16:36 +0100
-In-Reply-To: <6D313D4F-96C8-4852-BA46-89FFD989E761@monkeyircd.org>
-References: <20211026123413.7ykln34h66dvvd3i@tomti.i.net-space.pl>
- <6D313D4F-96C8-4852-BA46-89FFD989E761@monkeyircd.org>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.38.3-1 
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mhot4-0001qh-Br
+ for grub-devel@gnu.org; Tue, 02 Nov 2021 04:11:20 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
+ s=mimecast20200619; t=1635840674;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=VfCO85cT3wXsCNGVeda07LkUV3ru0XZrIBFPPtnNt/g=;
+ b=Cfpcnd3+NuB4XT0WjEkaQBn3JCwwbZvhL9eEi+JI48SGU5HhgSDt752bujIHjtYQ0EdeAH
+ kni/OutyUp6B8FW4VM27/PV7Tg5ecF7F/KC6H7pMrcIA1HCe0lEzEI2y/4ERJfA9tVQQxC
+ aGN9WLkpqWun/iecPHY/Gl7Ajj9wYHE=
+Received: from EUR03-VE1-obe.outbound.protection.outlook.com
+ (mail-ve1eur03lp2056.outbound.protection.outlook.com [104.47.9.56]) (Using
+ TLS) by relay.mimecast.com with ESMTP id
+ de-mta-13-1Bk_fc_SNLGOP9tNajohyQ-1; Tue, 02 Nov 2021 09:11:13 +0100
+X-MC-Unique: 1Bk_fc_SNLGOP9tNajohyQ-1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=Bn80xnMDwPUt7aw0rPD/EyCEHuMX3v+Zd5DV8sVC/EKwbXJtwv4cPP5YJLQWOSpOA0p47Y7NUDvE03yoULZDWXiyLStQSF7seewondLxRjTeyRZL4X4gRLrYsE8YSR5xYWTvhjx4nSWi3H+PgoIap3mecppqBqQrq2sGNzT2bZYcHVL/5Ax5Wns9+YPKLgIM8WDgaSllNvu0sr5lJ8KOzro/vX56+IOgqkswkN8z1f1p0GoarrRaGOOaSFB+f7VGX39KSBtuKAJjxuJ+WJMMu1DxXP7opScv2FGqQ0IaWe8tvP+cZxpYB0Wn8HGfkLVgCTTh/hMa7OL/3NjmWPHMnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5LuY7r0njo3OHlNwCWTVzSDo/bBm760Pxll4hMILoYY=;
+ b=Ch/hgk/e2AF7BqwifmHRqqCQG8v12S3k+7OFkWsygEaENzsfbrnVOemBjQ0wXY4T5jlegMhV7f6/DetcJiIuNB59P5eJBWpdAYwlAoT7V/ujY+pAJme9ZDvypDcN9txsiHp+uVkMrp/C9XkKTcSJWTp9xUcyyIiRRnxZwYjKl23b4kgt0AI1xyI0uZsLPXrFmiGyWrl4NHRFQr8MCS2sz+CTYBcTdld9pJLQf+TgCJGwC329aIMXXWnolypx9tgB8JsUSg9nZYsj5609yK0VuXb2xA2vkABo5Tx5SmXa60Na7E2ub20P3dALJvFwof6KTH3cVzLpqzTTBY+ee7twdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=suse.com;
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
+ by DU2PR04MB9099.eurprd04.prod.outlook.com (2603:10a6:10:2f2::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4649.14; Tue, 2 Nov
+ 2021 08:11:12 +0000
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::7cd1:e04d:486b:a216]) by DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::7cd1:e04d:486b:a216%6]) with mapi id 15.20.4649.015; Tue, 2 Nov 2021
+ 08:11:12 +0000
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH] Use full btrfs bootloader area
+Date: Tue,  2 Nov 2021 16:11:06 +0800
+Message-ID: <20211102081106.11484-1-mchang@suse.com>
+X-Mailer: git-send-email 2.31.1
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-ClientProxiedBy: HK2PR06CA0005.apcprd06.prod.outlook.com
+ (2603:1096:202:2e::17) To DU2PR04MB9081.eurprd04.prod.outlook.com
+ (2603:10a6:10:2f0::13)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-OutGoing-Spam-Status: No, score=-1.0
-X-AntiAbuse: This header was added to track abuse,
- please include it with any abuse report
-X-AntiAbuse: Primary Hostname - shcp25.hosting.zen.net.uk
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - monkeyircd.org
-X-Get-Message-Sender-Via: shcp25.hosting.zen.net.uk: authenticated_id:
- chris@monkeyircd.org
-X-Authenticated-Sender: shcp25.hosting.zen.net.uk: chris@monkeyircd.org
-Received-SPF: pass client-ip=82.71.204.30; envelope-from=chris@monkeyircd.org;
- helo=shcp25.hosting.zen.net.uk
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Received: from localhost (2001:b011:30d0:1d3b:6600:6aff:fe77:a7be) by
+ HK2PR06CA0005.apcprd06.prod.outlook.com (2603:1096:202:2e::17) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.4649.14 via Frontend Transport; Tue, 2 Nov 2021 08:11:11 +0000
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 125d8b17-00ca-4974-c236-08d99dd8557a
+X-MS-TrafficTypeDiagnostic: DU2PR04MB9099:
+X-Microsoft-Antispam-PRVS: <DU2PR04MB9099F9F40B03BD1C7E71AE14AB8B9@DU2PR04MB9099.eurprd04.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:3276;
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: FscuIUfq9oVJ/l6NBYK1edlfGpqhyLG/a6lNGAS9Cz39oM90RPb1mGWYpT33kmM8Zp22SLD1rLUkg6tGPCwh/l240Q4QMihxxcINGUuuibxeEmEGxdxyA0WOSTCkfeUPVYYHY9ag9CyjB/sqgMgXxtQKkjXCc5ANfzJ1EA3qdo1M9povEmI0y3UwR+F2tQtHPjMCjaC6grLz5QcVgedslp8TVxXKr00gcmvD/oFgZYD0akOF1Neja6rM51smMugmKQqLjsajynuQAr+eS/846GCkAMlAv2mJ0JVYbAGT7hWbooQBZLT/Ud8mFTygnrtIotD2Cfq2DmEtVcXH9gBIVyDVSn96BM3zNeW1Vbkp1GeBNLBqCYfK3LK18Gud81qJtRIvrI2tzYf84jC5swT65hVzoaGRqTJT0yJTcMX85nHIfRIkmzWoV4yWGAFsKUHMEtfjIyumLF3iH2Tp0zfgWR90aH5T/tBeOPBd5osIj6jX48zZML7LlzrMOjJg3nI+C2eaNk9sJIRDBX7Kj4TJ2gfKamfOLySreq5JlBwhvpRUYbKAcKH/Sdu/0dIi2QFcIomlrTSoxSfS/BjWJCagvSNs6q26Gplf0rd2fKCiqo6dpQL5wWmjlVxfWcCV1n16bS0iCzcU1WaiDeJLWUhdkxhhrC9kGVX/w1kWrH56QFJYJYgOny3Ts8FrljkEU8Z7npm5sa7wnNRl2grAVieZxUxj9zk7m92I61VWa3tNNC0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(366004)(5660300002)(8676002)(2616005)(186003)(66946007)(66556008)(1076003)(6486002)(2906002)(316002)(83380400001)(8936002)(66476007)(508600001)(6666004)(6496006)(6916009)(86362001)(16799955002)(38100700002)(966005)(36756003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ty5nnLsfC2bsymDuI3mQ+6gRAAxRH/VNoUptwWzTg0AQZ2+sAzUr59i569mJ?=
+ =?us-ascii?Q?RrhgLWONXdrJt0cqidvpK1ty4AA51IlN1CL7emJ7adR2yPp2GUKUjkQBDU/6?=
+ =?us-ascii?Q?ZzaGiK5iDG/j1B6V7oFzoOilV4s2qMQ8NRTsX6xPJbEw7kN9MDMTKG+nNzqZ?=
+ =?us-ascii?Q?Kblyjz1Kvly4f8hpdML0l4V+HZ5o2GQuPWmQ5fB/iU0RIS/y5PvWb8EopJqH?=
+ =?us-ascii?Q?57Ekr4kV4QWjcHuqNQyGv+H1LnHyrRnhN2gFhV2fzt/YVZ76KIt19QTcxMWD?=
+ =?us-ascii?Q?E82Fgy5hI7LWGzpdhlYIr+QfNnYlL9PT8iwSIGB1Xv+TPiQ82WDgPNcMJBIg?=
+ =?us-ascii?Q?nKVaQaP54B0opBa2pIcmva8n3VhVBh5C9XZNCXAeavlwRARzjSUrkkWR412v?=
+ =?us-ascii?Q?8q0NofUCze1bLGcADwiDHtp5r+y9f1uGxw2LoTaxyrlN18Qxtbr6vJ46Rhf/?=
+ =?us-ascii?Q?/VsD1AH+ofZc0V+5+BqVmUKvBNV7FzVRbaOGm7Dz9M8rcvtMX+wwQnM8Ffxl?=
+ =?us-ascii?Q?natpmfwKau/1CkA+zvLwcEFDAD5nYCqHuUgPozgUL94YAuB4juouzK3gK5Jx?=
+ =?us-ascii?Q?AoEA6QTF9znTUNo1Qd7l7V/C9SZ4HqYU9R5U/OFPKum7CdxuuG35gCHNxwmc?=
+ =?us-ascii?Q?7nCIj1pwktWA0d4wTxjE+qKJr3BGUo4MGyJHo50GiYHs0zfgq64yJnn2bKwu?=
+ =?us-ascii?Q?pYn2OEOO/7GsfQvxkpgKVSOCUa7e3tBUjYw7wUA2O5QN/AIiA/Qu6M0nE0As?=
+ =?us-ascii?Q?mjR1uCcabcUFVLiW6/5L84s5RgUblazsMPej1xsFp2iZZKR+niVFrdqYRMY7?=
+ =?us-ascii?Q?IdNgv6zGP5E1+JN4+8p8wc/Bmvn9SJ2343ILiEYPTww+ANsPJ+KRVvJLLkfc?=
+ =?us-ascii?Q?QRm3Qc7lSpUbx/MabyGhwW2SIODgVIUQ5X/5OFyxWioz57VHzNX+QmCtfbw0?=
+ =?us-ascii?Q?UqCc+LZaRZgzbpZmmF7JL+975xwYMLHZfBf0DBC+uBLzCvIMZlViXFWCTL9y?=
+ =?us-ascii?Q?pq7VGLG2YyaPyMSE7yXf86G5h8JUZzfCiuh8/5+qN9c76fG6rmO2Z7b9QjYk?=
+ =?us-ascii?Q?ycxXHHBGiEdTaQp0Q5zErPU733nFRK1uFFUwPLIL3fczR9mv6vztxHjf6L4B?=
+ =?us-ascii?Q?lC8N/HwjDfa3HGya0kvoHkOdUqLOQ3Tvo0fn+e554dXWSAGr3Ywt7mOyoPjM?=
+ =?us-ascii?Q?J2ZWTAOvax04eVDKYVEW7T6JNWCrJ4gwTLFGl6guQVMzBRl6UOUGw6W+BeNW?=
+ =?us-ascii?Q?+lBVhp124A2k07HRhftbyrknkfQW1pMKA9yMUZowRBorfHCqfB8BhdvmtooR?=
+ =?us-ascii?Q?wMzkuMxWEQS7Q9qpN3K5PNP72cFyYwpUbnZ7+BgGJC1lhal8knUQdRJSrU7W?=
+ =?us-ascii?Q?leV4ylRmuvGtpNxA+fQDR2ckWA2ERNxqkwJkWNXUXg+fIxkBZkrpNNeZJxTK?=
+ =?us-ascii?Q?FihJoiPFPxFuQcoym02MSeLB8iAcMKTdHnE9B/1k9TiSQZCixZIaPR16IB7/?=
+ =?us-ascii?Q?gLaxNcj/bMpAsCgC/jIAaaVtRTz03qMEiH5pAjrDUL9a20EmbOLh7nBCvd5v?=
+ =?us-ascii?Q?dHRTeOkmVpps0C5HL7NUHn17c3fBTKCV9TOvYKjm9e4Z8IhLnB+VjX1+rjAu?=
+ =?us-ascii?Q?Gd/aGLrGcizsoxmxxCxnLmw=3D?=
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 125d8b17-00ca-4974-c236-08d99dd8557a
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Nov 2021 08:11:12.2957 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Uvibc+0FsTLco1wbdGFBIbjrLtFqP6ORmU5dVNZScRR/S6S6V3LGfkrRIM11XV12
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB9099
+Received-SPF: pass client-ip=194.104.109.102; envelope-from=mchang@suse.com;
+ helo=de-smtp-delivery-102.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
-X-Mailman-Version: 2.1.23
+X-Mailman-Version: 2.1.29
 Precedence: list
 List-Id: The development of GNU GRUB <grub-devel.gnu.org>
 List-Unsubscribe: <https://lists.gnu.org/mailman/options/grub-devel>,
@@ -71,204 +133,141 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Oct 2021 19:18:03 -0000
+X-List-Received-Date: Tue, 02 Nov 2021 08:11:20 -0000
 
-Daniel,
+Up to now grub can only embed to the first 64 KiB before primary
+superblock of btrfs, effectively limiting the size that could
+consequently pose restrictions to feature enablement like advancing zstd
+compression.
 
-I'm back home now and I have access to my PC again, so I can answer
-more completely.
+This patch attempts to utilize full unused area reserved by btrfs for
+bootloader outlined in the document [1] where this paragraph quoted.
 
-On Tue, 2021-10-26 at 14:51 +0100, Chris Plant wrote:
-> Thanks for the detailed reply, I think I’ve got to the bottom of this
-> now, I realised what I missed just after I sent this email.
-> 
-> > On 26 Oct 2021, at 13:35, Daniel Kiper <dkiper@net-space.pl> wrote:
-> > 
-> > ﻿Hey,
-> > 
-> > > On Thu, Oct 21, 2021 at 08:46:06PM +0100, Chris Plant wrote:
-> > > Hello,
-> > > 
-> > > I'm continuing to play with Multiboot2 on ARM64 on a Raspberry
-> > > Pi, and
-> > > I've run into something which I'm trying to understand.
-> > 
-> > Why do you use Multiboot2 on ARM64?
-> 
-> I guess the question is why wouldn’t I?  Is the assumption that I
-> should use ARM32 and switch after booting?
-> 
-> > 
-> > > I have an ELF file for my kernel which has two segments (I have
-> > > no idea
-> > > why rust is giving me two segments, but it is).  If I boot
-> > > directly
-> > > into the ELF file from the Pi firmware it boots fine, but if I
-> > > boot via
-> > > GRUB I have issues with data corruption in .rodata which is in
-> > > the
-> > > second segment.  The first segment (.text) appears to load
-> > > correctly.
-> > 
-> > Could you share the output from "readelf -Wa <kernel>"?
-> > Additionally,
-> > how is your Multiboot2 header defined in the kernel?
-> 
-> I don’t have this to hand but I will share when I get back.  The
-> multiboot2 header is defined in ASM at the very head of my code.
+"The first 1MiB on each device is unused with the exception of primary
+superblock that is on the offset 64KiB and spans 4KiB."
 
-I've used readelf -la rather than -Wa to avoid including the debugging
-symbols which I don't believe add any value here.
+Apart from that, adjacent sectors to superblock and first block group
+are not used for embedding in case of overflow and it's tracing.
 
-First, the original, which fails to boot correctly:
+This patch has been tested to provide out of the box support to btrfs
+zstd compression with which grub has been installed to the partition.
 
-Elf file type is EXEC (Executable file)
-Entry point 0x800000
-There are 3 program headers, starting at offset 64
+[1] https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs(5)#BOOTLOADER_SUP=
+PORT
 
-Program Headers:
-  Type           Offset             VirtAddr           PhysAddr
-                 FileSiz            MemSiz              Flags  Align
-  LOAD           0x0000000000000200 0x0000000000800000
-0x0000000000800000
-                 0x0000000000000fd4 0x0000000000000fd4  R E    0x100
-  LOAD           0x00000000000011e0 0x0000000000800fe0
-0x0000000000800fe0
-                 0x00000000000000e0 0x00000000000000e0  R      0x10
-  GNU_STACK      0x0000000000000000 0x0000000000000000
-0x0000000000000000
-                 0x0000000000000000 0x0000000000000000  RW     0x0
+Signed-off-by: Michael Chang <mchang@suse.com>
+---
+ grub-core/fs/btrfs.c | 80 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 67 insertions(+), 13 deletions(-)
 
- Section to Segment mapping:
-  Segment Sections...
-   00     .text
-   01     .rodata
-   02
-
-And the revised, working code, with ld script used to force alignment
-of the second segment to 0x1000 (i.e. page aligned):
-
-Elf file type is EXEC (Executable file)
-Entry point 0x800000
-There are 3 program headers, starting at offset 64
-
-Program Headers:
-  Type           Offset             VirtAddr           PhysAddr
-                 FileSiz            MemSiz              Flags  Align
-  LOAD           0x0000000000000200 0x0000000000800000
-0x0000000000800000
-                 0x0000000000000fd4 0x0000000000000fd4  R E    0x100
-  LOAD           0x00000000000011e0 0x0000000000801000
-0x0000000000801000
-                 0x0000000000001000 0x0000000000001000  R      0x10
-  GNU_STACK      0x0000000000000000 0x0000000000000000
-0x0000000000000000
-                 0x0000000000000000 0x0000000000000000  RW     0x0
-
- Section to Segment mapping:
-  Segment Sections...
-   00     .text
-   01     .rodata
-   02
-> 
-> > 
-> > > Digging into this, the ELF headers specify a load base address of
-> > > 0x801060 for the second segment, but GRUB allocates and loads
-> > > this to
-> > > 0x802000.  If I change my linker to align the second segment onto
-> > > 0x1000 everything works fine.
-> > 
-> > The Multiboot2 protocol does not tolerate "holes" in the image. You
-> > can
-> > find good explanation what I mean by that here [1].
-> 
-> I’ll look into this.
-
-I've read the article and I think my "fixed" linking *is* an image with
-a hole as you describe, since we now ask for loading at 0x800000 - less
-than 0x801000, and then from 0x801000 to whatever.
-
-> 
-> > 
-> > > Is this alignment to 0x1000 a defined behaviour of the GRUB
-> > > allocator
-> > > or Multiboot2?  I'm assuming it's not a problem with the ELF file
-> > > as
-> > > it's generated by usual means and runs fine otherwise.
-> > 
-> > I think you should take closer look at grub-
-> > core/loader/multiboot_elfxx.c
-> > and especially lines starting from 258. It seems to me something
-> > around
-> > here overwrites part of the image in the memory.
-> > 
-> 
-> I did this and I now understand what is causing the issue.  The
-> memory allocator in grub allocates pages and hence aligns the memory
-> region to 0x1000.  When the allocator returns it gives the start of
-> the region allocated and the segment is loaded to that address, not
-> the address specified by the elf file.
-> 
-> The workaround I’ve used is to align your second segment to 0x1000 or
-> to only use one segment.
-> 
-> Should the defined behaviour be to require segments to be aligned on
-> pages, or should grub load as per the elf file?
-
-The issue is in grub-core/loader/multiboot_elfxx.c, line 134:
-
-for (i = 0; i < ehdr->e_phnum; i++)
-
-...
-
-If the image is not relocatable, grub tries to allocate each segment
-individually (line 149) (if it is relocatable, grub allocates the
-entire requested, continuous block in one allocation, line 112)
-  
-err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
-                            phdr(i)->p_paddr, phdr(i)->p_memsz);
-
-Although we ask for the base address to be the segment load address,
-the relocator allocates pages, and hence the result is page aligned.
-
-We then convert this to a virtual address at line 158:
-
-	      source = get_virtual_current_address (ch);
-
-We then load the segment to the allocated region from line 149/158 at
-line 167:
-
-      if (grub_file_read (mld->file, (grub_uint8_t *) source +
-load_offset, phdr(i)->p_filesz)
-		  != (grub_ssize_t) phdr(i)->p_filesz)
-
-So there is no check that the allocated region is the same as the load
-address in the linked file, and because we allocate by page, if there
-is > 1 segment, your segments must be page aligned for this code to
-work.
-
-I'm happy to fix this, mostly by copying the approach used for
-relocatable code, which fits with your comments about there being no
-holes in the image.
-
-Thanks again,
-
-Chris
-
-> 
-> Chris
-> 
-> 
-> > Daniel
-> > 
-> > [1]  
-> > https://lists.xenproject.org/archives/html/xen-devel/2021-05/msg01003.html
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index 63203034d..dcd4635f1 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -2159,6 +2159,35 @@ grub_btrfs_label (grub_device_t device, char **label=
+)
+ }
+=20
+ #ifdef GRUB_UTIL
++
++struct embed_region {
++  unsigned int offset;
++  unsigned int len;
++};
++
++#define KB_TO_SECTOR(x) ((x) << 1)
++
++/*
++ * https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs(5)#BOOTLOADER_SUP=
+PORT
++ * The first 1MiB on each device is unused with the exception of primary
++ * superblock that is on the offset 64KiB and spans 4KiB.
++ */
++
++static const struct {
++  struct embed_region available;
++  struct embed_region used[6];
++} area =3D {
++  .available =3D {0, KB_TO_SECTOR(1024)}, /* The first 1MiB */
++  .used =3D {
++    {0, 1},                              /* boot.S */
++    {KB_TO_SECTOR(64) - 1, 1},           /* overflow guard */
++    {KB_TO_SECTOR(64), KB_TO_SECTOR(4)}, /* 4KiB superblock */
++    {KB_TO_SECTOR(68), 1},               /* overflow guard */
++    {KB_TO_SECTOR(1024) - 1, 1},         /* overflow guard */
++    {0, 0}                               /* array terminator */
++  }
++};
++
+ static grub_err_t
+ grub_btrfs_embed (grub_device_t device __attribute__ ((unused)),
+ 		  unsigned int *nsectors,
+@@ -2166,25 +2195,50 @@ grub_btrfs_embed (grub_device_t device __attribute_=
+_ ((unused)),
+ 		  grub_embed_type_t embed_type,
+ 		  grub_disk_addr_t **sectors)
+ {
+-  unsigned i;
++  unsigned int i, j;
++  const struct embed_region *u;
++  grub_disk_addr_t *map;
++  unsigned int n =3D 0;
+=20
+   if (embed_type !=3D GRUB_EMBED_PCBIOS)
+     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+ 		       "BtrFS currently supports only PC-BIOS embedding");
+=20
+-  if (64 * 2 - 1 < *nsectors)
+-    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+-		       N_("your core.img is unusually large.  "
+-			  "It won't fit in the embedding area"));
+-
+-  *nsectors =3D 64 * 2 - 1;
+-  if (*nsectors > max_nsectors)
+-    *nsectors =3D max_nsectors;
+-  *sectors =3D grub_calloc (*nsectors, sizeof (**sectors));
+-  if (!*sectors)
++  map =3D grub_calloc (area.available.len, sizeof (*map));
++  if (!map)
+     return grub_errno;
+-  for (i =3D 0; i < *nsectors; i++)
+-    (*sectors)[i] =3D i + 1;
++
++  for (u =3D area.used; u->len; ++u)
++    {
++      unsigned int end =3D u->offset + u->len;
++
++      if (end > area.available.len)
++        end =3D area.available.len;
++      for (i =3D u->offset; i < end; ++i)
++        map[i] =3D 1;
++    }
++
++  for (i =3D 0; i < area.available.len; ++i)
++    if (map[i] =3D=3D 0)
++      n++;
++
++  if (n < *nsectors)
++    {
++      grub_free (map);
++      return grub_error (GRUB_ERR_OUT_OF_RANGE,
++		         N_("your core.img is unusually large.  "
++			    "It won't fit in the embedding area"));
++    }
++
++  if (n > max_nsectors)
++    n =3D max_nsectors;
++
++  for (i =3D 0, j =3D 0; i < area.available.len && j < n; ++i)
++    if (map[i] =3D=3D 0)
++      map[j++] =3D area.available.offset + i;
++
++  *nsectors =3D n;
++  *sectors =3D map;
+=20
+   return GRUB_ERR_NONE;
+ }
+--=20
+2.31.1
 
 
