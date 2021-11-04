@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1miKu9-0004jc-PN
-	for mharc-grub-devel@gnu.org; Wed, 03 Nov 2021 14:22:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57908)
+	id 1miY4C-00050o-6k
+	for mharc-grub-devel@gnu.org; Thu, 04 Nov 2021 04:25:48 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44010)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1miKu8-0004fv-CW
- for grub-devel@gnu.org; Wed, 03 Nov 2021 14:22:32 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:28018)
+ (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
+ id 1miY49-00050e-V0
+ for grub-devel@gnu.org; Thu, 04 Nov 2021 04:25:45 -0400
+Received: from shcp25.hosting.zen.net.uk ([82.71.204.30]:33226)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1miKu6-0003PA-Kk
- for grub-devel@gnu.org; Wed, 03 Nov 2021 14:22:32 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1635963750;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=l5q9J20DuRFmKc/rC5EOgNObQUNaliz9+n8StQt/BxQ=;
- b=KqDs1j1/LVpp2LOrLgzhSrR5jsBZuV73JaemQtXX9F/ee78VGyuMPMr+wsz0JIu4CjqDQo
- sn3lhjCUVggvMjI6Sn6EnNVDOB4odfzrpTH5URqccyfJkgJlrLn0Zy3E0R47ZsgJghULuR
- ZxISybqiNXm2RMDI8RAOWDQCrn+tS5o=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-125-jQTORW_tOLWcyGGYQOQ1rw-1; Wed, 03 Nov 2021 14:22:28 -0400
-X-MC-Unique: jQTORW_tOLWcyGGYQOQ1rw-1
-Received: from smtp.corp.redhat.com (int-mx02.intmail.prod.int.phx2.redhat.com
- [10.5.11.12])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id EEAF98066F5
- for <grub-devel@gnu.org>; Wed,  3 Nov 2021 18:22:27 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.48.25])
- by smtp.corp.redhat.com (Postfix) with ESMTP id E117060C81;
- Wed,  3 Nov 2021 18:22:23 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
-To: grub-devel@gnu.org
-Cc: Peter Jones <pjones@redhat.com>,
-	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v2 2/2] Make a "gdb" dprintf that tells us load addresses
-Date: Wed,  3 Nov 2021 14:22:07 -0400
-Message-Id: <20211103182207.118313-3-rharwood@redhat.com>
-In-Reply-To: <20211103182207.118313-1-rharwood@redhat.com>
-References: <20211103182207.118313-1-rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
+ id 1miY46-00029a-Tk
+ for grub-devel@gnu.org; Thu, 04 Nov 2021 04:25:45 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=monkeyircd.org; s=default; h=Content-Transfer-Encoding:MIME-Version:
+ Content-Type:References:In-Reply-To:Date:To:From:Subject:Message-ID:Sender:
+ Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+ Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+ List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=Vsu8FK7S9CiGHykjs/HsJQjm/607wi+b1XkzZQIliWg=; b=CWvBDVCnbUWWtmYQu5ZSaPlpwo
+ bVd6o39bkOHSGviGa1zMWw/n52Zz8OwxeEuGyPCSynpcxtCFmXkXvN0Rlmr8hRIZKrKI0uZtX2Aq/
+ ciqOFlxNSqjIAR7opDtS8juXaPGn9koq6vfYhN2UhvNYgW/uIzftQxWAFbXrWImDX1HMSPmpboTq9
+ z8Kw9G46kwmAM9Ws2l3dknq0FC6rpw1SgcvuMEgbwWt7pf0nCbYV79bJHAFBBvog5u4nBpzvx1107
+ ghoqDtlvSyC/CRZumm5c2IvmF3aRv/XbILMyAYL4QtQGPIC6PsFqJBd21AYY1t/kOtH+tSbWGw/08
+ frO1pANQ==;
+Received: from [82.69.123.44] (port=1272 helo=[172.19.93.228])
+ by shcp25.hosting.zen.net.uk with esmtpsa (TLS1.2) tls
+ TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.94.2)
+ (envelope-from <chris@monkeyircd.org>) id 1miY3Y-004gWC-WD
+ for grub-devel@gnu.org; Thu, 04 Nov 2021 08:25:16 +0000
+Message-ID: <2419544f59eaf0fa32edf66c4f6a51226e76f5ab.camel@monkeyircd.org>
+Subject: Re: Multiboot ELF Loader - Alignment
+From: Chris Plant <chris@monkeyircd.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Thu, 04 Nov 2021 08:25:13 +0000
+In-Reply-To: <20211103163822.fzio266p5i2x5dhp@tomti.i.net-space.pl>
+References: <20211026123413.7ykln34h66dvvd3i@tomti.i.net-space.pl>
+ <6D313D4F-96C8-4852-BA46-89FFD989E761@monkeyircd.org>
+ <98a3f9feac712cfed2d7377f9f7b1e92df689080.camel@monkeyircd.org>
+ <20211103163822.fzio266p5i2x5dhp@tomti.i.net-space.pl>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.38.3-1 
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.12
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -34
-X-Spam_score: -3.5
-X-Spam_bar: ---
-X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.717,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-OutGoing-Spam-Status: No, score=-1.0
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - shcp25.hosting.zen.net.uk
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - monkeyircd.org
+X-Get-Message-Sender-Via: shcp25.hosting.zen.net.uk: authenticated_id:
+ chris@monkeyircd.org
+X-Authenticated-Sender: shcp25.hosting.zen.net.uk: chris@monkeyircd.org
+Received-SPF: pass client-ip=82.71.204.30; envelope-from=chris@monkeyircd.org;
+ helo=shcp25.hosting.zen.net.uk
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -72,186 +72,332 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Nov 2021 18:22:32 -0000
+X-List-Received-Date: Thu, 04 Nov 2021 08:25:46 -0000
 
-From: Peter Jones <pjones@redhat.com>
+On Wed, 2021-11-03 at 17:38 +0100, Daniel Kiper wrote:
+> On Fri, Oct 29, 2021 at 08:16:36PM +0100, Chris Plant wrote:
+> > Daniel,
+> > 
+> > I'm back home now and I have access to my PC again, so I can answer
+> > more completely.
+> > 
+> > On Tue, 2021-10-26 at 14:51 +0100, Chris Plant wrote:
+> > > Thanks for the detailed reply, I think I’ve got to the bottom of
+> > > this
+> > > now, I realised what I missed just after I sent this email.
+> > > 
+> > > > On 26 Oct 2021, at 13:35, Daniel Kiper <dkiper@net-space.pl>
+> > > > wrote:
+> > > > 
+> > > > ﻿Hey,
+> > > > 
+> > > > > On Thu, Oct 21, 2021 at 08:46:06PM +0100, Chris Plant wrote:
+> > > > > Hello,
+> > > > > 
+> > > > > I'm continuing to play with Multiboot2 on ARM64 on a
+> > > > > Raspberry
+> > > > > Pi, and
+> > > > > I've run into something which I'm trying to understand.
+> > > > 
+> > > > Why do you use Multiboot2 on ARM64?
+> > > 
+> > > I guess the question is why wouldn’t I?  Is the assumption that I
+> > > should use ARM32 and switch after booting?
 
-Add a grub_dprintf() call during platform init and during module loading
-that tells us the virtual addresses of the .text and .data sections of
-grub-core/kernel.exec and any modules it loads.
+To tie the two email chains back together (apologies, I was on holiday
+so replied piecemeal), I want to use multiboot (hence grub), and then
+EFI gives me access to the FDT for hardware info across multiple
+hardware platforms, is the idea.  Mostly I'm just playing at this, so
+there is no grand plan, but it might be useful eventually.
 
-Specifically, it displays them in the gdb "add-symbol-file" syntax, with
-the presumption that there's a variable $grubdir that reflects the path
-to any such binaries.
+Hence ARM64 and EFI.  It seems to work and I've patched a few things
+within grub to enable this and fix a couple of bugs (e.g. ELF section
+tag alignment on ARM64 caused by mismatch between GRUB headers and
+multiboot spec).
 
-Signed-off-by: Peter Jones <pjones@redhat.com>
-[rharwood@redhat.com: remove custom function, adjust commit message]
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- grub-core/kern/dl.c       | 50 +++++++++++++++++++++++++++++++++++++++
- grub-core/kern/efi/efi.c  |  4 ++--
- grub-core/kern/efi/init.c | 26 +++++++++++++++++++-
- include/grub/efi/efi.h    |  2 +-
- 4 files changed, 78 insertions(+), 4 deletions(-)
+> > > 
+> > > > 
+> > > > > I have an ELF file for my kernel which has two segments (I
+> > > > > have
+> > > > > no idea
+> > > > > why rust is giving me two segments, but it is).  If I boot
+> > > > > directly
+> > > > > into the ELF file from the Pi firmware it boots fine, but if
+> > > > > I
+> > > > > boot via
+> > > > > GRUB I have issues with data corruption in .rodata which is
+> > > > > in
+> > > > > the
+> > > > > second segment.  The first segment (.text) appears to load
+> > > > > correctly.
+> > > > 
+> > > > Could you share the output from "readelf -Wa <kernel>"?
+> > > > Additionally,
+> > > > how is your Multiboot2 header defined in the kernel?
+> > > 
+> > > I don’t have this to hand but I will share when I get back.  The
+> > > multiboot2 header is defined in ASM at the very head of my code.
+> > 
+> > I've used readelf -la rather than -Wa to avoid including the
+> > debugging
+> > symbols which I don't believe add any value here.
+> > 
+> > First, the original, which fails to boot correctly:
+> > 
+> > Elf file type is EXEC (Executable file)
+> > Entry point 0x800000
+> > There are 3 program headers, starting at offset 64
+> > 
+> > Program Headers:
+> >   Type           Offset             VirtAddr           PhysAddr
+> >                  FileSiz            MemSiz              Flags 
+> > Align
+> >   LOAD           0x0000000000000200 0x0000000000800000
+> > 0x0000000000800000
+> >                  0x0000000000000fd4 0x0000000000000fd4  R E   
+> > 0x100
+> >   LOAD           0x00000000000011e0 0x0000000000800fe0
+> > 0x0000000000800fe0
+> >                  0x00000000000000e0 0x00000000000000e0  R      0x10
+> >   GNU_STACK      0x0000000000000000 0x0000000000000000
+> > 0x0000000000000000
+> >                  0x0000000000000000 0x0000000000000000  RW     0x0
+> > 
+> >  Section to Segment mapping:
+> >   Segment Sections...
+> >    00     .text
+> >    01     .rodata
+> >    02
+> > 
+> > And the revised, working code, with ld script used to force
+> > alignment
+> > of the second segment to 0x1000 (i.e. page aligned):
+> > 
+> > Elf file type is EXEC (Executable file)
+> > Entry point 0x800000
+> > There are 3 program headers, starting at offset 64
+> > 
+> > Program Headers:
+> >   Type           Offset             VirtAddr           PhysAddr
+> >                  FileSiz            MemSiz              Flags 
+> > Align
+> >   LOAD           0x0000000000000200 0x0000000000800000
+> > 0x0000000000800000
+> >                  0x0000000000000fd4 0x0000000000000fd4  R E   
+> > 0x100
+> >   LOAD           0x00000000000011e0 0x0000000000801000
+> > 0x0000000000801000
+> >                  0x0000000000001000 0x0000000000001000  R      0x10
+> >   GNU_STACK      0x0000000000000000 0x0000000000000000
+> > 0x0000000000000000
+> >                  0x0000000000000000 0x0000000000000000  RW     0x0
+> > 
+> >  Section to Segment mapping:
+> >   Segment Sections...
+> >    00     .text
+> >    01     .rodata
+> >    02
+> > > 
+> > > > 
+> > > > > Digging into this, the ELF headers specify a load base
+> > > > > address of
+> > > > > 0x801060 for the second segment, but GRUB allocates and loads
+> > > > > this to
+> > > > > 0x802000.  If I change my linker to align the second segment
+> > > > > onto
+> > > > > 0x1000 everything works fine.
+> > > > 
+> > > > The Multiboot2 protocol does not tolerate "holes" in the image.
+> > > > You
+> > > > can
+> > > > find good explanation what I mean by that here [1].
+> > > 
+> > > I’ll look into this.
+> > 
+> > I've read the article and I think my "fixed" linking *is* an image
+> > with
+> > a hole as you describe, since we now ask for loading at 0x800000 -
+> > less
+> > than 0x801000, and then from 0x801000 to whatever.
+> 
+> Yep!
 
-diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
-index 6a52de168..a5def4ea3 100644
---- a/grub-core/kern/dl.c
-+++ b/grub-core/kern/dl.c
-@@ -447,6 +447,23 @@ grub_dl_find_section (Elf_Ehdr *e, const char *name)
-       return s;
-   return NULL;
- }
-+static long
-+grub_dl_find_section_index (Elf_Ehdr *e, const char *name)
-+{
-+  Elf_Shdr *s;
-+  const char *str;
-+  unsigned i;
-+
-+  s = (Elf_Shdr *) ((char *) e + e->e_shoff + e->e_shstrndx * e->e_shentsize);
-+  str = (char *) e + s->sh_offset;
-+
-+  for (i = 0, s = (Elf_Shdr *) ((char *) e + e->e_shoff);
-+       i < e->e_shnum;
-+       i++, s = (Elf_Shdr *) ((char *) s + e->e_shentsize))
-+    if (grub_strcmp (str + s->sh_name, name) == 0)
-+      return (long)i;
-+  return -1;
-+}
- 
- /* Me, Vladimir Serbinenko, hereby I add this module check as per new
-    GNU module policy. Note that this license check is informative only.
-@@ -607,6 +624,37 @@ grub_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
- 
-   return GRUB_ERR_NONE;
- }
-+static void
-+grub_dl_print_gdb_info (grub_dl_t mod, Elf_Ehdr *e)
-+{
-+  void *text, *data = NULL;
-+  long idx;
-+
-+  idx = grub_dl_find_section_index (e, ".text");
-+  if (idx < 0)
-+    return;
-+
-+  text = grub_dl_get_section_addr (mod, idx);
-+  if (!text)
-+    return;
-+
-+  idx = grub_dl_find_section_index (e, ".data");
-+  if (idx >= 0)
-+    data = grub_dl_get_section_addr (mod, idx);
-+
-+  if (data)
-+    grub_dprintf ("gdb", "add-symbol-file \\\n"
-+		  "/usr/lib/debug/usr/lib/grub/%s-%s/%s.debug "
-+		  "\\\n %p -s .data %p\n",
-+		  GRUB_TARGET_CPU, GRUB_PLATFORM,
-+		  mod->name, text, data);
-+  else
-+    grub_dprintf ("gdb", "add-symbol-file \\\n"
-+		  "/usr/lib/debug/usr/lib/grub/%s-%s/%s.debug "
-+		  "\\\n%p\n",
-+		  GRUB_TARGET_CPU, GRUB_PLATFORM,
-+		  mod->name, text);
-+}
- 
- /* Load a module from core memory.  */
- grub_dl_t
-@@ -666,6 +714,8 @@ grub_dl_load_core_noinit (void *addr, grub_size_t size)
-   grub_dprintf ("modules", "module name: %s\n", mod->name);
-   grub_dprintf ("modules", "init function: %p\n", mod->init);
- 
-+  grub_dl_print_gdb_info (mod, e);
-+
-   if (grub_dl_add (mod))
-     {
-       grub_dl_unload (mod);
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 8cff7be02..f12fd5893 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -291,7 +291,7 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
- /* Search the mods section from the PE32/PE32+ image. This code uses
-    a PE32 header, but should work with PE32+ as well.  */
- grub_addr_t
--grub_efi_modules_addr (void)
-+grub_efi_section_addr (const char *section_name)
- {
-   grub_efi_loaded_image_t *image;
-   struct grub_pe32_header *header;
-@@ -316,7 +316,7 @@ grub_efi_modules_addr (void)
-        i < coff_header->num_sections;
-        i++, section++)
-     {
--      if (grub_strcmp (section->name, "mods") == 0)
-+      if (grub_strcmp (section->name, section_name) == 0)
- 	break;
-     }
- 
-diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-index 7facacf09..35f787915 100644
---- a/grub-core/kern/efi/init.c
-+++ b/grub-core/kern/efi/init.c
-@@ -82,10 +82,33 @@ stack_protector_init (void)
- 
- grub_addr_t grub_modbase;
- 
-+static void
-+grub_efi_print_gdb_info (void)
-+{
-+  grub_addr_t text;
-+  grub_addr_t data;
-+
-+  text = grub_efi_section_addr (".text");
-+  if (!text)
-+    return;
-+
-+  data = grub_efi_section_addr (".data");
-+  if (data)
-+    grub_dprintf ("gdb",
-+		  "add-symbol-file /usr/lib/debug/usr/lib/grub/%s-%s/"
-+		  "kernel.exec %p -s .data %p\n",
-+		  GRUB_TARGET_CPU, GRUB_PLATFORM, (void *)text, (void *)data);
-+  else
-+    grub_dprintf ("gdb",
-+		  "add-symbol-file /usr/lib/debug/usr/lib/grub/%s-%s/"
-+		  "kernel.exec %p\n",
-+		  GRUB_TARGET_CPU, GRUB_PLATFORM, (void *)text);
-+}
-+
- void
- grub_efi_init (void)
- {
--  grub_modbase = grub_efi_modules_addr ();
-+  grub_modbase = grub_efi_section_addr ("mods");
-   /* First of all, initialize the console so that GRUB can display
-      messages.  */
-   grub_console_init ();
-@@ -108,6 +131,7 @@ grub_efi_init (void)
-   efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
- 	      0, 0, 0, NULL);
- 
-+  grub_efi_print_gdb_info ();
-   grub_efidisk_init ();
- }
- 
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 83d958f99..73b754177 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -105,7 +105,7 @@ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-                                            char *args);
- #endif
- 
--grub_addr_t grub_efi_modules_addr (void);
-+grub_addr_t grub_efi_section_addr (const char *section);
- 
- void grub_efi_mm_init (void);
- void grub_efi_mm_fini (void);
--- 
-2.33.0
+
+
+> 
+> > > > > Is this alignment to 0x1000 a defined behaviour of the GRUB
+> > > > > allocator
+> > > > > or Multiboot2?  I'm assuming it's not a problem with the ELF
+> > > > > file
+> > > > > as
+> > > > > it's generated by usual means and runs fine otherwise.
+> > > > 
+> > > > I think you should take closer look at grub-
+> > > > core/loader/multiboot_elfxx.c
+> > > > and especially lines starting from 258. It seems to me
+> > > > something
+> > > > around
+> > > > here overwrites part of the image in the memory.
+> > > > 
+> > > 
+> > > I did this and I now understand what is causing the issue.  The
+> > > memory allocator in grub allocates pages and hence aligns the
+> > > memory
+> > > region to 0x1000.  When the allocator returns it gives the start
+> > > of
+> > > the region allocated and the segment is loaded to that address,
+> > > not
+> > > the address specified by the elf file.
+> > > 
+> > > The workaround I’ve used is to align your second segment to
+> > > 0x1000 or
+> > > to only use one segment.
+> > > 
+> > > Should the defined behaviour be to require segments to be aligned
+> > > on
+> > > pages, or should grub load as per the elf file?
+> > 
+> > The issue is in grub-core/loader/multiboot_elfxx.c, line 134:
+> > 
+> > for (i = 0; i < ehdr->e_phnum; i++)
+> > 
+> > ...
+> > 
+> > If the image is not relocatable, grub tries to allocate each
+> > segment
+> > individually (line 149) (if it is relocatable, grub allocates the
+> > entire requested, continuous block in one allocation, line 112)
+> >   
+> > err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator),
+> > &ch,
+> >                             phdr(i)->p_paddr, phdr(i)->p_memsz);
+> > 
+> > Although we ask for the base address to be the segment load
+> > address,
+> > the relocator allocates pages, and hence the result is page
+> > aligned.
+> 
+> I am not fully convinced. Could you check where exactly this happens
+> in
+> the GRUB memory allocator? Additionally, could you check what happens
+> if you use grub_relocator_alloc_chunk_align() instead of
+> grub_relocator_alloc_chunk_addr() here? Of course the arguments for
+> the
+> grub_relocator_alloc_chunk_align() should in theory lead to the same
+> allocation which should be done by the
+> grub_relocator_alloc_chunk_addr().
+> 
+
+Completely agree, I'll look into this a bit more and confirm the
+behaviour.  
+
+As I say, every ELF image I've built from C has one segment and hence
+I've not seen this issue to date, but for some reason rust makes two
+segments!
+
+> > We then convert this to a virtual address at line 158:
+> > 
+> >               source = get_virtual_current_address (ch);
+> > 
+> > We then load the segment to the allocated region from line 149/158
+> > at
+> > line 167:
+> > 
+> >       if (grub_file_read (mld->file, (grub_uint8_t *) source +
+> > load_offset, phdr(i)->p_filesz)
+> >                   != (grub_ssize_t) phdr(i)->p_filesz)
+> > 
+> > So there is no check that the allocated region is the same as the
+> > load
+> > address in the linked file, and because we allocate by page, if
+> > there
+> > is > 1 segment, your segments must be page aligned for this code to
+> > work.
+> 
+> It seems to me we should introduce checks here which compare
+> allocated
+> address with the requested one. Hmmm...I think the
+> grub_relocator_alloc_chunk_addr() should fail if it is not able to
+> fulfill the request. It should not introduce any alignments because
+> caller
+> asked for exact address. If this does not work in that way it is a
+> bug.
+
+Agreed, I'll include in any patch when I get there
+
+> 
+> > I'm happy to fix this, mostly by copying the approach used for
+> > relocatable code, which fits with your comments about there being
+> > no
+> > holes in the image.
+> 
+> I think you should check [1] first. The most interesting thing is the
+> note at the bottom of this section: This information does not need to
+> be
+> provided if the kernel image is in ELF format, but it must be
+> provided
+> if the image is in a.out format or in some other format. When the
+> address tag is present it must be used in order to load the image,
+> regardless of whether an ELF header is also present. Compliant boot
+> loaders must be able to load images that are either in ELF format or
+> contain the address tag embedded in the Multiboot2 header.
+> 
+> So, my understating is that the ELF header has to be ignored if the
+> address
+> tag of Multiboot2 header is present. If this is not the case this is
+> the
+> bug. Though if both are present they values should be aligned
+> properly
+> to not make any confusion.
+> 
+> I think it would help if you share your Multiboot2 header with us.
+
+See below, not very complex at all and no load address.  The same boot
+header is used for the C kernels and the rust kernels, defined in
+assembly in the initial boot code.  It's lifted from the multiboot2
+specification, and the EFI_BS is commented out.
+
+multiboot2_header:
+	/* Multiboot2 magic for GRUB */
+    .long	MULTIBOOT2_HEADER_MAGIC
+	/* ISA: aarch64 */
+    .long  MULTIBOOT2_ARCHITECTURE_AARCH64 
+	/* Header length */
+    .long  multiboot2_header_end - multiboot2_header
+	/* Checksum */
+	.long	-(MULTIBOOT2_HEADER_MAGIC +
+MULTIBOOT2_ARCHITECTURE_AARCH64 + (multiboot2_header_end -
+multiboot2_header))
+framebuffer_tag_start:
+	.short	MULTIBOOT_HEADER_TAG_FRAMEBUFFER
+	.short	MULTIBOOT_HEADER_TAG_OPTIONAL
+	.long	framebuffer_tag_end - framebuffer_tag_start
+	.long	1024
+	.long	768
+	.long 	32
+framebuffer_tag_end:
+	/* Padding to 8 byte boundary */
+	.long 	0
+end_tag_start:
+	.short	MULTIBOOT_HEADER_TAG_END
+	.short	0
+	.long	8
+multiboot2_header_end:
+
+Thanks,
+
+Chris
+
+> 
+> Daniel
+> 
+> [1]     
+> https://www.gnu.org/software/grub/manual/multiboot2/multiboot.html#Address-header-tag
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
 
 
