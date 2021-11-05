@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mj4ea-0002w7-1z
+	id 1mj4ea-0002wd-8F
 	for mharc-grub-devel@gnu.org; Fri, 05 Nov 2021 15:13:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45762)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45768)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mj4eY-0002qu-4v
+ id 1mj4eY-0002sJ-Ig
  for grub-devel@gnu.org; Fri, 05 Nov 2021 15:13:30 -0400
-Received: from mail-qk1-x735.google.com ([2607:f8b0:4864:20::735]:37690)
+Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c]:33466)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mj4eV-0005ty-Q9
- for grub-devel@gnu.org; Fri, 05 Nov 2021 15:13:29 -0400
-Received: by mail-qk1-x735.google.com with SMTP id r8so9662958qkp.4
- for <grub-devel@gnu.org>; Fri, 05 Nov 2021 12:13:27 -0700 (PDT)
+ id 1mj4eV-0005tM-9K
+ for grub-devel@gnu.org; Fri, 05 Nov 2021 15:13:30 -0400
+Received: by mail-qk1-x72c.google.com with SMTP id p17so8561569qkj.0
+ for <grub-devel@gnu.org>; Fri, 05 Nov 2021 12:13:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=G4c2npTjmDDZDcvTZmOR1TzqhIgbsQfUsH5Spd+sR50=;
- b=JXxPzyQAeZSflEMzBZsVfL9vIoKyyUJAEwqyG3Tbjo20pt2FAVFEyo8M+vnSGkGjKo
- cFrThHGX4l6oIztPvPRm0CVyIpGP0+bbQLt57S48WHoWiIJGEiGFODiXXlUEvmkvI6Ma
- 7I3csIb046OcYN1AXXIFiEwB8cyand6J/5/76dD3X+/SKllU7ZcYxv1s7VQRGZuBoDTs
- dd+TB7kYnuYIR+IuVgXmrIAEPdGosJKOnW1STo9QhWuxo/n2hrC6V2oueJuamL5mpkr1
- rCRvVkL+ZxxLuO6KdxVMmo16nIANsIwcbLjZlfmUL8QvRIzPVbWK41llJ/2vc4YS0G8p
- 76HA==
+ bh=11EBXT4bI9Zdf37xNHgYEd+aF6RSaCeLnNMcT0XdxKQ=;
+ b=FVvOxR9X70FXB+WAWE2ygiP+3oD4vtW9+VJgJs8HL/wXSs0oayX66fQTZpEJ2+Czce
+ EKE2UI1TAcbd6Xdwd3C8mVVxDHnaJWJ2xkVDzQ7e20Z/9FDVBCvbf4hnvU3DodDRrrqr
+ SysqF4QTWFwGfqazfiewNF1YCYOQsLq/6WyC0oMuD9Ivqrin5pgyOpeFzJMuuGZJSlxd
+ x7h+KkU6xWcmcOdMJc5cj5Ihbz/gv+pI2f842BEzWjUaHBiJ9K9qnYEh9/QP4vD8nNjj
+ PNX+RJaxek12XCmKHcFcDlq5b4rS+na7dUMOLp61myIlV7nhtuirHgityMbip2y/UVzt
+ WoVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=G4c2npTjmDDZDcvTZmOR1TzqhIgbsQfUsH5Spd+sR50=;
- b=ySg3/yhlXoxQIH8n4JoDgEGPKF/g/oSTNeRPiYHpRRBPNDC8Ri2jOkzXPFBpdriJ4T
- z+XUdxqpUi4rZxQNfWF21b3VOMZvxOTrwgLlFoZ69uzT61bhOzlGy4Zq2eoqjORH+rsB
- W6tFHi6Ka/0gFOoQ1x5XzBRSBA60BwUHBHVWQYtRRN835MHefaI4ivy/pm7Zv/6ZG5Rw
- tCnlhHXWqe2vtrboeao88oUftA++mjpZC5KRxrzo/iKkflT71sIOa49bFgB+R5y/2/Mb
- vaPPqWEtZtHGdw6/e6RAKATgon11PHIdklrAG6hiGsk4PLc4ZfzBDaJiUGHqBWvvmr3l
- HcoA==
-X-Gm-Message-State: AOAM532zakoknetieE0m87iJYCjtcTITKeSW9KmGO/gGSdqub4Bapgz2
- cckQp7Op1TfJRwBi82WzN7Sz7Q==
-X-Google-Smtp-Source: ABdhPJxBpBaQCB5V7UjBBJAERWfn8WnXKphjJjXdyT+xVkO8fsBvGhQnQGHRMhqHu2/Qshf7HyEsfA==
-X-Received: by 2002:a05:620a:1981:: with SMTP id
- bm1mr7726489qkb.113.1636139606886; 
- Fri, 05 Nov 2021 12:13:26 -0700 (PDT)
+ bh=11EBXT4bI9Zdf37xNHgYEd+aF6RSaCeLnNMcT0XdxKQ=;
+ b=60xGYBy+NhfexAK5wrndEeT7gxkty+aVTzc++TRepqIni+R9xjcBGvU0g5c9cywLp5
+ cPbi9MWhuRYacGysrGZnIgRgl1oM8jADF+2gCXieIzWuvmkbLEisKu/s7Gz65S22J1H8
+ X1wlXehlAaqsq8w6NEBBikQFjLvb4zUkaKVbeqWrqRAfqkI2J9DsIvRDsxlTgWo3DfYb
+ yYg8znbIbUFD4F77Tcf95Nc6iFaDMoaYyeVUaPHy045YKrb0brHo2KCT88/rrx84eufw
+ K3f2XbaAVW6qblYA//MPw9zCkRowzQ+gRUneZYOzkinaE/2KGPq353MDNiw2v3R85vJg
+ ifuQ==
+X-Gm-Message-State: AOAM5318phzbypQkUWoYwHjZC21Rc7uzKK1rGeaCt3mW2b+ScGlWUx4G
+ VMcQ5pqNZraaWBNElfR2vCclnHj2nIAo5g==
+X-Google-Smtp-Source: ABdhPJxGzPFSylr03qDgxc4p3t9EL7ofNF+21/m/vcjsGBpLmzneyLcSffBNl7r63qjayfturniPGw==
+X-Received: by 2002:a05:620a:129b:: with SMTP id
+ w27mr8318929qki.327.1636139603267; 
+ Fri, 05 Nov 2021 12:13:23 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id x7sm6495454qkp.62.2021.11.05.12.13.25
+ by smtp.gmail.com with ESMTPSA id x7sm6495454qkp.62.2021.11.05.12.13.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 05 Nov 2021 12:13:26 -0700 (PDT)
+ Fri, 05 Nov 2021 12:13:22 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 4/4] docs: Add documentation on packages for building
- documentation
-Date: Fri,  5 Nov 2021 14:12:58 -0500
-Message-Id: <508ebd8907773774d816243305d1559ba9c12f24.1636139441.git.development@efficientek.com>
+Subject: [PATCH 2/4] docs: Update development docs to include information on
+ running test suite
+Date: Fri,  5 Nov 2021 14:12:56 -0500
+Message-Id: <396b6110b85dc9bd204c0692a2e213e32158b5ad.1636139441.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1636139441.git.development@efficientek.com>
 References: <cover.1636139441.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::735;
- envelope-from=development@efficientek.com; helo=mail-qk1-x735.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,38 +80,45 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 05 Nov 2021 19:13:30 -0000
 
+Add a section with minimal description on setting up and running the test
+suite with a link to the INSTALL documentation which is a little more
+detailed in terms of package requirements.
+
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- INSTALL | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ docs/grub-dev.texi | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/INSTALL b/INSTALL
-index 8a2b617f3..a64f63723 100644
---- a/INSTALL
-+++ b/INSTALL
-@@ -90,6 +90,10 @@ Note that `make check' will run and many tests may complete successfully
- with only a subset of these prerequisites. However, some tests may be
- skipped or fail due to missing prerequisites.
+diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+index fb2cc965e..1beff25a7 100644
+--- a/docs/grub-dev.texi
++++ b/docs/grub-dev.texi
+@@ -77,6 +77,7 @@ This edition documents version @value{VERSION}.
+ * Coding style::
+ * Finding your way around::
+ * Contributing Changes::
++* Setting up and running test suite::
+ * Updating External Code::
+ * Porting::
+ * Error Handling::
+@@ -483,6 +484,17 @@ If your intention is to just get started, please do not submit a inclusion
+ request. Instead, please subscribe to the mailing list, and communicate first
+ (e.g. sending a patch, asking a question, commenting on another message...).
  
-+To build the documentation you'll need:
-+* texinfo, for the info and html documentation
-+* texlive, for building the dvi and pdf documentation (optional)
++@node Setting up and running test suite
++@chapter Setting up and running test suite
 +
- Configuring the GRUB
- ====================
- 
-@@ -146,7 +150,10 @@ The simplest way to compile this package is:
-   8. Type `make install' to install the programs and any data files and
-      documentation.
- 
--  9. You can remove the program binaries and object files from the
-+  9. Type `make html' or `make pdf' to generate the html or pdf
-+     documentation.  Note, these are not built by default.
++GRUB is basically a tiny operating system with read support for many file
++systems and which has been ported to a variety of architectures. As such, its
++test suite has quite a few dependencies required to fully run the suite.
++These dependencies are currently documented in the
++@uref{http://git.savannah.gnu.org/cgit/grub.git/tree/INSTALL, INSTALL}
++file in the source repository. Once installed, the test suite can be started
++by running the @command{make check} command from the GRUB build directory.
 +
-+ 10. You can remove the program binaries and object files from the
-      source code directory by typing `make clean'.  To also remove the
-      files that `configure' created (so you can compile the package for
-      a different kind of computer), type `make distclean'.  There is
+ @node Updating External Code
+ @chapter Updating external code
+ 
 -- 
 2.27.0
 
