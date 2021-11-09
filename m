@@ -1,100 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mkRc2-00056l-Su
-	for mharc-grub-devel@gnu.org; Tue, 09 Nov 2021 08:56:34 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:42518)
+	id 1mkRcU-0005eh-MI
+	for mharc-grub-devel@gnu.org; Tue, 09 Nov 2021 08:57:02 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:42990)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1mkRbt-0004wX-18
- for grub-devel@gnu.org; Tue, 09 Nov 2021 08:56:27 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:16776)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1mkRbp-0001Mw-Ue
- for grub-devel@gnu.org; Tue, 09 Nov 2021 08:56:24 -0500
-Received: from pps.filterd (m0098404.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 1A9CmNIX022597; 
- Tue, 9 Nov 2021 13:56:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=from : to : cc : subject
- : date : message-id : in-reply-to : references : mime-version :
- content-transfer-encoding; s=pp1;
- bh=z78clIpnn0vv7etuEosBf17yJiBgmSB3DmHRLIN+DHE=;
- b=VuqM6enalhL3BIUNRDtApieiuJKLRjAxCD5i4fAhByt3Rm4w8LLoNLonNxxgbnsQLBBq
- h95gFzmMZY1MoKJOKerGIQj1mszilCbA6kuR7sAhi+OFkIU3Pxlw4wc+B4AvONXrE0a4
- EbCfQmzoRFJRaMC1QKcd32qfXUg69eHScBT9dyJzW6aG64wGQFcn6NPWwh9YGtMgImUw
- ZMmQUpqPz8CSfkTn3x7YDozRQHX4sei9j39GUmdhEX3FsdtimZKtQaTm6eWoAV9SrPKP
- +QgAZ44jICDdpEWl+BnZ/nGKI0lwZ8MxPX121d9NmjRApKCr9aAhCCodmq/DQhy/FqOz yw== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com with ESMTP id 3c7san1nr7-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 09 Nov 2021 13:56:14 +0000
-Received: from m0098404.ppops.net (m0098404.ppops.net [127.0.0.1])
- by pps.reinject (8.16.0.43/8.16.0.43) with SMTP id 1A9DQWJN027257;
- Tue, 9 Nov 2021 13:56:14 GMT
-Received: from ppma05wdc.us.ibm.com (1b.90.2fa9.ip4.static.sl-reverse.com
- [169.47.144.27])
- by mx0a-001b2d01.pphosted.com with ESMTP id 3c7san1nqn-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 09 Nov 2021 13:56:14 +0000
-Received: from pps.filterd (ppma05wdc.us.ibm.com [127.0.0.1])
- by ppma05wdc.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 1A9DrPxE001281;
- Tue, 9 Nov 2021 13:56:12 GMT
-Received: from b01cxnp22033.gho.pok.ibm.com (b01cxnp22033.gho.pok.ibm.com
- [9.57.198.23]) by ppma05wdc.us.ibm.com with ESMTP id 3c5hbb9r3t-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 09 Nov 2021 13:56:12 +0000
-Received: from b01ledav005.gho.pok.ibm.com (b01ledav005.gho.pok.ibm.com
- [9.57.199.110])
- by b01cxnp22033.gho.pok.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 1A9DstOT56492316
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 9 Nov 2021 13:54:56 GMT
-Received: from b01ledav005.gho.pok.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id D48C0AE06D;
- Tue,  9 Nov 2021 13:54:55 +0000 (GMT)
-Received: from b01ledav005.gho.pok.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 5D7CEAE066;
- Tue,  9 Nov 2021 13:54:52 +0000 (GMT)
-Received: from jarvis.int.hansenpartnership.com (unknown [9.211.98.68])
- by b01ledav005.gho.pok.ibm.com (Postfix) with ESMTP;
- Tue,  9 Nov 2021 13:54:52 +0000 (GMT)
-From: James Bottomley <jejb@linux.ibm.com>
-To: grub-devel@gnu.org
-Cc: thomas.lendacky@amd.com, ashish.kalra@amd.com, brijesh.singh@amd.com,
- david.kaplan@amd.com, jejb@linux.ibm.com, jon.grimm@amd.com,
- tobin@ibm.com, frankeh@us.ibm.com,
- "Dr . David Alan Gilbert" <dgilbert@redhat.com>,
- dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: [RESEND v3 1/3] cryptodisk: make the password getter and additional
- argument to recover_key
-Date: Tue,  9 Nov 2021 08:53:54 -0500
-Message-Id: <20211109135356.10695-2-jejb@linux.ibm.com>
-X-Mailer: git-send-email 2.26.2
-In-Reply-To: <20211109135356.10695-1-jejb@linux.ibm.com>
-References: <20211109135356.10695-1-jejb@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mkRcT-0005ag-FX
+ for grub-devel@gnu.org; Tue, 09 Nov 2021 08:57:01 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:47788)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mkRcN-0001XA-11
+ for grub-devel@gnu.org; Tue, 09 Nov 2021 08:57:01 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41174 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2086747AbhKIN4t (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 9 Nov 2021 14:56:49 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 9 Nov 2021 14:56:46 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: Daniel Axtens <dja@axtens.net>,
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im
+Subject: Re: [PATCH 12/19] efi: mm: Pass up errors from `add_memory_regions ()`
+Message-ID: <20211109135646.5fnhthjatn26ke74@tomti.i.net-space.pl>
+References: <20211012073008.4059133-1-dja@axtens.net>
+ <20211012073008.4059133-13-dja@axtens.net>
+ <20211019163703.2d6e803c@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: gaarxcZ54AN56fVHRFxnSjPM9DjYZOX0
-X-Proofpoint-GUID: GCuq_BG1wOSFe-8gY2q7MjfD4mhm8Qd_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.205,Aquarius:18.0.790,Hydra:6.0.425,FMLib:17.0.607.475
- definitions=2021-11-09_03,2021-11-08_02,2020-04-07_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015 mlxscore=0
- impostorscore=0 malwarescore=0 mlxlogscore=999 spamscore=0 suspectscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2110150000
- definitions=main-2111090082
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=jejb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20211019163703.2d6e803c@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -107,207 +52,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Nov 2021 13:56:27 -0000
+X-List-Received-Date: Tue, 09 Nov 2021 13:57:01 -0000
 
-For AMD SEV environments, the grub boot password has to be retrieved
-from a given memory location rather than prompted for.  This means
-that the standard password getter needs to be replaced with one that
-gets the passphrase from the SEV area and uses that instead.  Adding
-the password getter as a passed in argument to recover_key() makes
-this possible.
+On Tue, Oct 19, 2021 at 04:37:03PM -0500, Glenn Washburn wrote:
+> On Tue, 12 Oct 2021 18:30:01 +1100
+> Daniel Axtens <dja@axtens.net> wrote:
+>
+> > From: Patrick Steinhardt <ps@pks.im>
+> >
+> > The function `add_memory_regions ()` is currently only called on system
+> > initialization to allocate a fixed amount of pages. As such, it didn't
+> > need to return any errors: in case it failed, we cannot proceed anyway.
+> > This will change with the upcoming support for requesting more memory
+> > from the firmware at runtime, where it doesn't make sense anymore to
+> > fail hard.
+> >
+> > Refactor the function to return an error to prepare for this. Note that
+> > this does not change the behaviour when initializing the memory system
+> > because `grub_efi_mm_init ()` knows to call `grub_fatal ()` in case
+> > `grub_efi_mm_add_regions ()` returns an error.
+> >
+> > Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> > ---
+> >  grub-core/kern/efi/mm.c | 20 +++++++++++++-------
+> >  1 file changed, 13 insertions(+), 7 deletions(-)
+> >
+> > diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> > index cfc6a67fc0cc..ced3ee5e7537 100644
+> > --- a/grub-core/kern/efi/mm.c
+> > +++ b/grub-core/kern/efi/mm.c
+> > @@ -478,7 +478,7 @@ filter_memory_map (grub_efi_memory_descriptor_t *memory_map,
+> >  }
+> >
+> >  /* Add memory regions.  */
+> > -static void
+> > +static grub_err_t
+> >  add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+> >  		    grub_efi_uintn_t desc_size,
+> >  		    grub_efi_memory_descriptor_t *memory_map_end,
+> > @@ -506,9 +506,9 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+> >  					   GRUB_EFI_ALLOCATE_ADDRESS,
+> >  					   GRUB_EFI_LOADER_CODE);
+> >        if (! addr)
+> > -	grub_fatal ("cannot allocate conventional memory %p with %u pages",
+> > -		    (void *) ((grub_addr_t) start),
+> > -		    (unsigned) pages);
+> > +	return grub_error (GRUB_ERR_OUT_OF_MEMORY,
+> > +			    "cannot allocate conventional memory %p with %u pages",
+> > +			    (void *) ((grub_addr_t) start), (unsigned) pages);
+>
+> I wonder if we shouldn't print a debug message here and try the next
+> descriptor. Is it possible that grub_efi_allocate_pages_real fails for
+> the specified range, but a range further on will succeed? The fact that
+> it hasn't mattered so far seems to indicate that either this case is
+> very rarely encountered or we should not continue on a failure for some
+> reason.
 
-Signed-off-by: James Bottomley <jejb@linux.ibm.com>
+You allocate number of pages of a given UEFI memory region or less. So,
+the grub_efi_allocate_pages_real() may fail only due to bug somewhere.
+Then I do not think we should try next UEFI memory region.
 
----
-
-v2: add conditional prompting to geli.c
-v3: make getter specify prompt requirement
----
- grub-core/disk/cryptodisk.c        |  2 +-
- grub-core/disk/geli.c              | 12 +++++++-----
- grub-core/disk/luks.c              | 12 +++++++-----
- grub-core/disk/luks2.c             | 12 +++++++-----
- grub-core/lib/crypto.c             |  4 ++++
- grub-core/osdep/unix/password.c    |  4 ++++
- grub-core/osdep/windows/password.c |  4 ++++
- include/grub/cryptodisk.h          |  6 +++++-
- 8 files changed, 39 insertions(+), 17 deletions(-)
-
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 90f82b2d3..b52a3cfd6 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -1015,7 +1015,7 @@ grub_cryptodisk_scan_device_real (const char *name, grub_disk_t source)
-     if (!dev)
-       continue;
-     
--    err = cr->recover_key (source, dev);
-+    err = cr->recover_key (source, dev, grub_password_get);
-     if (err)
-     {
-       cryptodisk_close (dev);
-diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-index 2f34a35e6..3d826104d 100644
---- a/grub-core/disk/geli.c
-+++ b/grub-core/disk/geli.c
-@@ -398,7 +398,8 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
- }
- 
- static grub_err_t
--recover_key (grub_disk_t source, grub_cryptodisk_t dev)
-+recover_key (grub_disk_t source, grub_cryptodisk_t dev,
-+	     grub_passwd_cb *password_get)
- {
-   grub_size_t keysize;
-   grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
-@@ -438,11 +439,12 @@ recover_key (grub_disk_t source, grub_cryptodisk_t dev)
-   tmp = NULL;
-   if (source->partition)
-     tmp = grub_partition_get_name (source->partition);
--  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
--		source->partition ? "," : "", tmp ? : "",
--		dev->uuid);
-+  if (password_get (NULL, 0))
-+    grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-+		  source->partition ? "," : "", tmp ? : "",
-+		  dev->uuid);
-   grub_free (tmp);
--  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-+  if (!password_get (passphrase, MAX_PASSPHRASE))
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
- 
-   /* Calculate the PBKDF2 of the user supplied passphrase.  */
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 13103ea6a..13eee2a18 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -152,7 +152,8 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
- 
- static grub_err_t
- luks_recover_key (grub_disk_t source,
--		  grub_cryptodisk_t dev)
-+		  grub_cryptodisk_t dev,
-+		  grub_passwd_cb *password_get)
- {
-   struct grub_luks_phdr header;
-   grub_size_t keysize;
-@@ -187,11 +188,12 @@ luks_recover_key (grub_disk_t source,
-   tmp = NULL;
-   if (source->partition)
-     tmp = grub_partition_get_name (source->partition);
--  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
--	       source->partition ? "," : "", tmp ? : "",
--	       dev->uuid);
-+  if (password_get (NULL, 0))
-+	  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-+			source->partition ? "," : "", tmp ? : "",
-+			dev->uuid);
-   grub_free (tmp);
--  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-+  if (!password_get (passphrase, MAX_PASSPHRASE))
-     {
-       grub_free (split_key);
-       return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 371a53b83..7625c1768 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -542,7 +542,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
- 
- static grub_err_t
- luks2_recover_key (grub_disk_t source,
--		   grub_cryptodisk_t crypt)
-+		   grub_cryptodisk_t crypt,
-+		   grub_passwd_cb *password_get)
- {
-   grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
-   char passphrase[MAX_PASSPHRASE], cipher[32];
-@@ -584,10 +585,11 @@ luks2_recover_key (grub_disk_t source,
-   /* Get the passphrase from the user. */
-   if (source->partition)
-     part = grub_partition_get_name (source->partition);
--  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
--		source->partition ? "," : "", part ? : "",
--		crypt->uuid);
--  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-+  if (password_get (NULL, 0))
-+    grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-+		  source->partition ? "," : "", part ? : "",
-+		  crypt->uuid);
-+  if (!password_get (passphrase, MAX_PASSPHRASE))
-     {
-       ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
-       goto err;
-diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
-index ca334d5a4..34272a7ad 100644
---- a/grub-core/lib/crypto.c
-+++ b/grub-core/lib/crypto.c
-@@ -456,6 +456,10 @@ grub_password_get (char buf[], unsigned buf_size)
-   unsigned cur_len = 0;
-   int key;
- 
-+  if (!buf)
-+    /* want prompt */
-+    return 1;
-+
-   while (1)
-     {
-       key = grub_getkey (); 
-diff --git a/grub-core/osdep/unix/password.c b/grub-core/osdep/unix/password.c
-index 9996b244b..365ac4bad 100644
---- a/grub-core/osdep/unix/password.c
-+++ b/grub-core/osdep/unix/password.c
-@@ -34,6 +34,10 @@ grub_password_get (char buf[], unsigned buf_size)
-   int tty_changed = 0;
-   char *ptr;
- 
-+  if (!buf)
-+    /* want prompt */
-+    return 1;
-+
-   grub_refresh ();
- 
-   /* Disable echoing. Based on glibc.  */
-diff --git a/grub-core/osdep/windows/password.c b/grub-core/osdep/windows/password.c
-index 1d3af0c2c..2a6615611 100644
---- a/grub-core/osdep/windows/password.c
-+++ b/grub-core/osdep/windows/password.c
-@@ -33,6 +33,10 @@ grub_password_get (char buf[], unsigned buf_size)
-   DWORD mode = 0;
-   char *ptr;
- 
-+  if (!buf)
-+    /* want prompt */
-+    return 1;
-+
-   grub_refresh ();
-   
-   GetConsoleMode (hStdin, &mode);
-diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index dcf17fbb3..737487bb4 100644
---- a/include/grub/cryptodisk.h
-+++ b/include/grub/cryptodisk.h
-@@ -112,6 +112,9 @@ struct grub_cryptodisk
- };
- typedef struct grub_cryptodisk *grub_cryptodisk_t;
- 
-+/* must match prototype for grub_password_get */
-+typedef int (grub_passwd_cb)(char buf[], unsigned buf_size);
-+
- struct grub_cryptodisk_dev
- {
-   struct grub_cryptodisk_dev *next;
-@@ -119,7 +122,8 @@ struct grub_cryptodisk_dev
- 
-   grub_cryptodisk_t (*scan) (grub_disk_t disk, const char *check_uuid,
- 			     int boot_only);
--  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev);
-+  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev,
-+			     grub_passwd_cb *get_password);
- };
- typedef struct grub_cryptodisk_dev *grub_cryptodisk_dev_t;
- 
--- 
-2.26.2
-
+Daniel
 
