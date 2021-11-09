@@ -1,70 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mj4ea-0002wd-8F
-	for mharc-grub-devel@gnu.org; Fri, 05 Nov 2021 15:13:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45768)
+	id 1mkQe0-0005kO-1q
+	for mharc-grub-devel@gnu.org; Tue, 09 Nov 2021 07:54:32 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:47724)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mj4eY-0002sJ-Ig
- for grub-devel@gnu.org; Fri, 05 Nov 2021 15:13:30 -0400
-Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c]:33466)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mj4eV-0005tM-9K
- for grub-devel@gnu.org; Fri, 05 Nov 2021 15:13:30 -0400
-Received: by mail-qk1-x72c.google.com with SMTP id p17so8561569qkj.0
- for <grub-devel@gnu.org>; Fri, 05 Nov 2021 12:13:24 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=11EBXT4bI9Zdf37xNHgYEd+aF6RSaCeLnNMcT0XdxKQ=;
- b=FVvOxR9X70FXB+WAWE2ygiP+3oD4vtW9+VJgJs8HL/wXSs0oayX66fQTZpEJ2+Czce
- EKE2UI1TAcbd6Xdwd3C8mVVxDHnaJWJ2xkVDzQ7e20Z/9FDVBCvbf4hnvU3DodDRrrqr
- SysqF4QTWFwGfqazfiewNF1YCYOQsLq/6WyC0oMuD9Ivqrin5pgyOpeFzJMuuGZJSlxd
- x7h+KkU6xWcmcOdMJc5cj5Ihbz/gv+pI2f842BEzWjUaHBiJ9K9qnYEh9/QP4vD8nNjj
- PNX+RJaxek12XCmKHcFcDlq5b4rS+na7dUMOLp61myIlV7nhtuirHgityMbip2y/UVzt
- WoVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=11EBXT4bI9Zdf37xNHgYEd+aF6RSaCeLnNMcT0XdxKQ=;
- b=60xGYBy+NhfexAK5wrndEeT7gxkty+aVTzc++TRepqIni+R9xjcBGvU0g5c9cywLp5
- cPbi9MWhuRYacGysrGZnIgRgl1oM8jADF+2gCXieIzWuvmkbLEisKu/s7Gz65S22J1H8
- X1wlXehlAaqsq8w6NEBBikQFjLvb4zUkaKVbeqWrqRAfqkI2J9DsIvRDsxlTgWo3DfYb
- yYg8znbIbUFD4F77Tcf95Nc6iFaDMoaYyeVUaPHy045YKrb0brHo2KCT88/rrx84eufw
- K3f2XbaAVW6qblYA//MPw9zCkRowzQ+gRUneZYOzkinaE/2KGPq353MDNiw2v3R85vJg
- ifuQ==
-X-Gm-Message-State: AOAM5318phzbypQkUWoYwHjZC21Rc7uzKK1rGeaCt3mW2b+ScGlWUx4G
- VMcQ5pqNZraaWBNElfR2vCclnHj2nIAo5g==
-X-Google-Smtp-Source: ABdhPJxGzPFSylr03qDgxc4p3t9EL7ofNF+21/m/vcjsGBpLmzneyLcSffBNl7r63qjayfturniPGw==
-X-Received: by 2002:a05:620a:129b:: with SMTP id
- w27mr8318929qki.327.1636139603267; 
- Fri, 05 Nov 2021 12:13:23 -0700 (PDT)
-Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id x7sm6495454qkp.62.2021.11.05.12.13.21
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 05 Nov 2021 12:13:22 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>,
-	grub-devel@gnu.org
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/4] docs: Update development docs to include information on
- running test suite
-Date: Fri,  5 Nov 2021 14:12:56 -0500
-Message-Id: <396b6110b85dc9bd204c0692a2e213e32158b5ad.1636139441.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1636139441.git.development@efficientek.com>
-References: <cover.1636139441.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mkQdy-0005cs-6d
+ for grub-devel@gnu.org; Tue, 09 Nov 2021 07:54:30 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:47627)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mkQdv-0006cO-QQ
+ for grub-devel@gnu.org; Tue, 09 Nov 2021 07:54:29 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41038 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2088158AbhKIMyT (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 9 Nov 2021 13:54:19 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 9 Nov 2021 13:54:04 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Daniel Axtens <dja@axtens.net>
+Cc: grub-devel@gnu.org, leif@nuviainc.com, stefanb@linux.ibm.com,
+	ps@pks.im
+Subject: Re: [PATCH 07/19] Add memtool module with memory allocation
+ stress-test
+Message-ID: <20211109125404.x3lfy6zp3ka2b7x2@tomti.i.net-space.pl>
+References: <20211012073008.4059133-1-dja@axtens.net>
+ <20211012073008.4059133-8-dja@axtens.net>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72c.google.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20211012073008.4059133-8-dja@axtens.net>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -78,48 +51,239 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Nov 2021 19:13:30 -0000
+X-List-Received-Date: Tue, 09 Nov 2021 12:54:30 -0000
 
-Add a section with minimal description on setting up and running the test
-suite with a link to the INSTALL documentation which is a little more
-detailed in terms of package requirements.
+On Tue, Oct 12, 2021 at 06:29:56PM +1100, Daniel Axtens wrote:
+> When working on memory, it's nice to be able to test your work.
+>
+> Add a memtest module. When compiled with --enable-mm-debug, it exposes
+> 3 commands:
+>
+>  * lsmem - print all allocations and free space in all regions
+>  * lsfreemem - print free space in all regions
+>
+>  * stress_big_allocs - stress test large allocations:
+>   - how much memory can we allocate in one chunk?
+>   - how many 1MB chunks can we allocate?
+>   - check that gap-filling works with a 1MB aligned 900kB alloc + a
+>      100kB alloc.
+>
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
+>
+> ---
+>
+> I've put this as copyright IBM for now - hopefully we can conclude on
+> whether we're still doing FSF copyright assignments?
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- docs/grub-dev.texi | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+It seems to me we should do it. In the worst case, I think, we can put
+IBM and FSF copyright into the file.
 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index fb2cc965e..1beff25a7 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -77,6 +77,7 @@ This edition documents version @value{VERSION}.
- * Coding style::
- * Finding your way around::
- * Contributing Changes::
-+* Setting up and running test suite::
- * Updating External Code::
- * Porting::
- * Error Handling::
-@@ -483,6 +484,17 @@ If your intention is to just get started, please do not submit a inclusion
- request. Instead, please subscribe to the mailing list, and communicate first
- (e.g. sending a patch, asking a question, commenting on another message...).
- 
-+@node Setting up and running test suite
-+@chapter Setting up and running test suite
-+
-+GRUB is basically a tiny operating system with read support for many file
-+systems and which has been ported to a variety of architectures. As such, its
-+test suite has quite a few dependencies required to fully run the suite.
-+These dependencies are currently documented in the
-+@uref{http://git.savannah.gnu.org/cgit/grub.git/tree/INSTALL, INSTALL}
-+file in the source repository. Once installed, the test suite can be started
-+by running the @command{make check} command from the GRUB build directory.
-+
- @node Updating External Code
- @chapter Updating external code
- 
--- 
-2.27.0
+> ---
+>  grub-core/Makefile.core.def   |   5 ++
+>  grub-core/commands/memtools.c | 157 ++++++++++++++++++++++++++++++++++
+>  grub-core/kern/mm.c           |   4 +
+>  include/grub/mm.h             |   4 +-
+>  4 files changed, 168 insertions(+), 2 deletions(-)
+>  create mode 100644 grub-core/commands/memtools.c
+>
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 8022e1c0a794..0cc3a4a500ec 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -2527,3 +2527,8 @@ module = {
+>    common = commands/i386/wrmsr.c;
+>    enable = x86;
+>  };
+> +
+> +module = {
+> +  name = memtools;
+> +  common = commands/memtools.c;
+> +};
+> diff --git a/grub-core/commands/memtools.c b/grub-core/commands/memtools.c
+> new file mode 100644
+> index 000000000000..6d5778f4a1b0
+> --- /dev/null
+> +++ b/grub-core/commands/memtools.c
+> @@ -0,0 +1,157 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2021  IBM Corporation
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#include <config.h>
+> +#include <grub/dl.h>
+> +#include <grub/misc.h>
+> +#include <grub/command.h>
+> +#include <grub/i18n.h>
+> +#include <grub/memory.h>
+> +#include <grub/mm.h>
+> +
+> +GRUB_MOD_LICENSE ("GPLv3+");
+> +
+> +#ifdef MM_DEBUG
 
+Could we avoid this ifdefery and do everything in Makefile? Then
+non-debug builds will no contain even memtools stub module.
+
+s/memtools/memdebug/?
+
+> +static grub_err_t
+> +grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
+> +		 int argc __attribute__ ((unused)),
+> +		 char **args __attribute__ ((unused)))
+> +
+> +{
+> +#ifndef GRUB_MACHINE_EMU
+> +  grub_mm_dump(0);
+
+Missing space between function name and "(". Please fix the same
+mistakes below.
+
+> +#endif
+> +
+> +  return 0;
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
+> +		    int argc __attribute__ ((unused)),
+> +		    char **args __attribute__ ((unused)))
+> +
+> +{
+> +#ifndef GRUB_MACHINE_EMU
+> +  grub_mm_dump_free();
+
+Ditto...
+
+> +#endif
+> +
+> +  return 0;
+
+return GRUB_ERR_NONE
+
+> +}
+> +
+> +
+> +#define BIG_ALLOC (64 * 1024 * 1024)
+
+s/BIG_ALLOC/STRESS_BIG_ALLOC/?
+
+> +#define SMALL_ALLOC 32
+
+s/SMALL_ALLOC/STRESS_SMALL_ALLOC/?
+
+And could you define these constants immediately behind GRUB_MOD_LICENSE()?
+
+> +static grub_err_t
+> +grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ ((unused)),
+> +			    int argc __attribute__ ((unused)),
+> +			    char **args __attribute__ ((unused)))
+> +{
+> +  int i, max_mb, blocks_alloced;
+> +  void *mem;
+> +  void **blocklist;
+> +
+> +  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
+> +  for (i = 1; i < 1024; i++) {
+> +    grub_printf ("%d MB . ", i);
+> +    mem = grub_malloc (i * 1024 * 1024);
+> +    if (mem == NULL)
+> +      {
+> +	grub_printf ("failed\n");
+> +	break;
+> +      }
+> +    else
+> +      grub_free (mem);
+> +
+> +    if (i % 10 == 0)
+> +      grub_printf ("\n");
+> +  }
+> +
+> +  max_mb = i - 1;
+
+I think i is not incremented when break is executed. So, max_mb value will be wrong.
+
+> +  grub_printf ("Max sized allocation we did was %d MB\n", max_mb);
+> +
+> +  grub_printf ("Test 2: 1MB at a time, max 4GB\n");
+> +  blocklist = grub_calloc (4096, sizeof (void *));
+
+The blocklist can be NULL here.
+
+> +  for (i = 0; i < 4096; i++)
+> +    {
+> +      blocklist[i] = grub_malloc (1024 * 1024);
+> +      if (!blocklist[i])
+
+if (blocklist[i] == NULL)
+
+And please fix similar things below...
+
+> +	{
+> +	  grub_printf ("Ran out of memory at iteration %d\n", i);
+> +	  break;
+
+Should not we print a dot after every 32 or 64 iterations?
+
+> +	}
+> +    }
+> +  blocks_alloced = i;
+
+Again, i value can be wrong after break.
+
+> +  for (i = 0; i < blocks_alloced; i++)
+> +    grub_free (blocklist[i]);
+
+I think each of these tests should have separate command assigned.
+
+> +  grub_printf ("\nTest 3: 1MB aligned 900kB + 100kB\n");
+> +  //grub_mm_debug=1;
+
+Please drop this.
+
+> +  for (i = 0; i < 4096; i += 2)
+> +    {
+> +      blocklist[i] = grub_memalign (1024 * 1024, 900 * 1024);
+> +      if (!blocklist[i])
+> +	{
+> +	  grub_printf ("Failed big allocation, iteration %d\n", i);
+> +	  blocks_alloced = i;
+> +	  break;
+> +	}
+> +
+> +      blocklist[i + 1] = grub_malloc (100 * 1024);
+> +      if (!blocklist[i + 1])
+> +	{
+> +	  grub_printf ("Failed small allocation, iteration %d\n", i);
+> +	  blocks_alloced = i + 1;
+> +	  break;
+> +	}
+> +      grub_printf (".");
+
+Should not we do this every 32 or 64 iterations instead?
+
+> +    }
+> +  for (i = 0; i < blocks_alloced; i++)
+> +    grub_free (blocklist[i]);
+> +
+> +  grub_free (blocklist);
+> +
+> +  grub_errno = GRUB_ERR_NONE;
+> +  return GRUB_ERR_NONE;
+> +}
+
+Daniel
 
