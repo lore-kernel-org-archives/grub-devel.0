@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mkvv7-0000yC-2o
-	for mharc-grub-devel@gnu.org; Wed, 10 Nov 2021 17:18:17 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:48394)
+	id 1mkw6L-0003mK-6w
+	for mharc-grub-devel@gnu.org; Wed, 10 Nov 2021 17:29:53 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:50304)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mkvv5-0000xx-7e
- for grub-devel@gnu.org; Wed, 10 Nov 2021 17:18:15 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:49935)
+ id 1mkw6I-0003kt-Nh
+ for grub-devel@gnu.org; Wed, 10 Nov 2021 17:29:50 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:49959)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mkvv3-000241-A7
- for grub-devel@gnu.org; Wed, 10 Nov 2021 17:18:14 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43872 "EHLO
+ id 1mkw6E-0003Tp-QP
+ for grub-devel@gnu.org; Wed, 10 Nov 2021 17:29:50 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43888 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2116548AbhKJWSE (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 10 Nov 2021 23:18:04 +0100
+ id S2116548AbhKJW3m (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 10 Nov 2021 23:29:42 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 10 Nov 2021 23:17:54 +0100
+Date: Wed, 10 Nov 2021 23:29:39 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
- leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im
-Subject: Re: [PATCH 17/19] [not for merge] print more debug info in mm
-Message-ID: <20211110221754.ekcuhsw4dewo3mod@tomti.i.net-space.pl>
+To: Daniel Axtens <dja@axtens.net>
+Cc: grub-devel@gnu.org, leif@nuviainc.com, stefanb@linux.ibm.com,
+	ps@pks.im
+Subject: Re: [PATCH 07/19] Add memtool module with memory allocation
+ stress-test
+Message-ID: <20211110222939.xqpqire5hlpwn4br@tomti.i.net-space.pl>
 References: <20211012073008.4059133-1-dja@axtens.net>
- <20211012073008.4059133-18-dja@axtens.net>
- <20211110134707.knufmmegnfnq3h2y@tomti.i.net-space.pl>
- <20211110133512.03537798@crass-HP-ZBook-15-G2>
+ <20211012073008.4059133-8-dja@axtens.net>
+ <20211109125404.x3lfy6zp3ka2b7x2@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20211110133512.03537798@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211109125404.x3lfy6zp3ka2b7x2@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,54 +52,208 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Nov 2021 22:18:15 -0000
+X-List-Received-Date: Wed, 10 Nov 2021 22:29:50 -0000
 
-On Wed, Nov 10, 2021 at 01:35:12PM -0600, Glenn Washburn wrote:
-> On Wed, 10 Nov 2021 14:47:07 +0100
-> Daniel Kiper <dkiper@net-space.pl> wrote:
+On Tue, Nov 09, 2021 at 01:54:04PM +0100, Daniel Kiper wrote:
+> On Tue, Oct 12, 2021 at 06:29:56PM +1100, Daniel Axtens wrote:
+> > When working on memory, it's nice to be able to test your work.
+> >
+> > Add a memtest module. When compiled with --enable-mm-debug, it exposes
+> > 3 commands:
+> >
+> >  * lsmem - print all allocations and free space in all regions
+> >  * lsfreemem - print free space in all regions
+> >
+> >  * stress_big_allocs - stress test large allocations:
+> >   - how much memory can we allocate in one chunk?
+> >   - how many 1MB chunks can we allocate?
+> >   - check that gap-filling works with a 1MB aligned 900kB alloc + a
+> >      100kB alloc.
+> >
+> > Signed-off-by: Daniel Axtens <dja@axtens.net>
+> >
+> > ---
+> >
+> > I've put this as copyright IBM for now - hopefully we can conclude on
+> > whether we're still doing FSF copyright assignments?
 >
-> > CC-ing Glenn...
-> >
-> > On Tue, Oct 12, 2021 at 06:30:06PM +1100, Daniel Axtens wrote:
-> > > This is handy for debugging - I'm including it in case anyone else hacking
-> > > on this area finds it helpful.
-> > >
-> > > Signed-off-by: Daniel Axtens <dja@axtens.net>
-> > > ---
-> > >  grub-core/kern/mm.c | 8 ++++++++
-> > >  1 file changed, 8 insertions(+)
-> > >
-> > > diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-> > > index 58d5b89e8860..811df1ab5ebb 100644
-> > > --- a/grub-core/kern/mm.c
-> > > +++ b/grub-core/kern/mm.c
-> > > @@ -135,6 +135,9 @@ grub_mm_init_region (void *addr, grub_size_t size)
-> > >    for (p = &grub_mm_base, q = *p; q; p = &(q->next), q = *p)
-> > >      {
-> > >        /* Does this region come _before_ an existing region? */
-> > > +      grub_printf ("Extending w/ before %p + %" PRIxGRUB_SIZE " + %" PRIxGRUB_SIZE " = %p ? %s\n",
-> > > +		 (grub_uint8_t *)addr, size, q->pre_size, (grub_uint8_t *)q,
-> > > +		 (grub_uint8_t *)addr + size + q->pre_size == (grub_uint8_t *) q ? "yes" : "no");
-> >
-> > I think this kind of messages can be useful. Same applies to patch #18.
-> > Though I would use grub_dprintf() instead which should be wrapped with
-> > #ifdef MM_DEBUG. However, we have to be very careful with printing any
-> > messages from mm and do not exeecec 255 chars message length. If we go
-> > above that limit then we will trigger dynamic allocation in grub_dprintf()
-> > from mm which may lead to a recursion...
-> >
-> > Additionally, I think Glenn's patch allowing us to disable logging from
-> > certain subsystem would be useful here. Glenn, could you take a look at
-> > it once again?
+> It seems to me we should do it. In the worst case, I think, we can put
+> IBM and FSF copyright into the file.
 >
-> Yes, I'm planning on it. Its been low priority for me and this month is
+> > ---
+> >  grub-core/Makefile.core.def   |   5 ++
+> >  grub-core/commands/memtools.c | 157 ++++++++++++++++++++++++++++++++++
+> >  grub-core/kern/mm.c           |   4 +
+> >  include/grub/mm.h             |   4 +-
+> >  4 files changed, 168 insertions(+), 2 deletions(-)
+> >  create mode 100644 grub-core/commands/memtools.c
+> >
+> > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> > index 8022e1c0a794..0cc3a4a500ec 100644
+> > --- a/grub-core/Makefile.core.def
+> > +++ b/grub-core/Makefile.core.def
+> > @@ -2527,3 +2527,8 @@ module = {
+> >    common = commands/i386/wrmsr.c;
+> >    enable = x86;
+> >  };
+> > +
+> > +module = {
+> > +  name = memtools;
+> > +  common = commands/memtools.c;
+> > +};
+> > diff --git a/grub-core/commands/memtools.c b/grub-core/commands/memtools.c
+> > new file mode 100644
+> > index 000000000000..6d5778f4a1b0
+> > --- /dev/null
+> > +++ b/grub-core/commands/memtools.c
+> > @@ -0,0 +1,157 @@
+> > +/*
+> > + *  GRUB  --  GRand Unified Bootloader
+> > + *  Copyright (C) 2021  IBM Corporation
+> > + *
+> > + *  GRUB is free software: you can redistribute it and/or modify
+> > + *  it under the terms of the GNU General Public License as published by
+> > + *  the Free Software Foundation, either version 3 of the License, or
+> > + *  (at your option) any later version.
+> > + *
+> > + *  GRUB is distributed in the hope that it will be useful,
+> > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> > + *  GNU General Public License for more details.
+> > + *
+> > + *  You should have received a copy of the GNU General Public License
+> > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> > + */
+> > +
+> > +#include <config.h>
+> > +#include <grub/dl.h>
+> > +#include <grub/misc.h>
+> > +#include <grub/command.h>
+> > +#include <grub/i18n.h>
+> > +#include <grub/memory.h>
+> > +#include <grub/mm.h>
+> > +
+> > +GRUB_MOD_LICENSE ("GPLv3+");
+> > +
+> > +#ifdef MM_DEBUG
+>
+> Could we avoid this ifdefery and do everything in Makefile? Then
+> non-debug builds will no contain even memtools stub module.
+>
+> s/memtools/memdebug/?
+>
+> > +static grub_err_t
+> > +grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
+> > +		 int argc __attribute__ ((unused)),
+> > +		 char **args __attribute__ ((unused)))
+> > +
+> > +{
+> > +#ifndef GRUB_MACHINE_EMU
+> > +  grub_mm_dump(0);
+>
+> Missing space between function name and "(". Please fix the same
+> mistakes below.
+>
+> > +#endif
+> > +
+> > +  return 0;
+> > +}
+> > +
+> > +static grub_err_t
+> > +grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
+> > +		    int argc __attribute__ ((unused)),
+> > +		    char **args __attribute__ ((unused)))
+> > +
+> > +{
+> > +#ifndef GRUB_MACHINE_EMU
+> > +  grub_mm_dump_free();
+>
+> Ditto...
+>
+> > +#endif
+> > +
+> > +  return 0;
+>
+> return GRUB_ERR_NONE
+>
+> > +}
+> > +
+> > +
+> > +#define BIG_ALLOC (64 * 1024 * 1024)
+>
+> s/BIG_ALLOC/STRESS_BIG_ALLOC/?
+>
+> > +#define SMALL_ALLOC 32
+>
+> s/SMALL_ALLOC/STRESS_SMALL_ALLOC/?
+>
+> And could you define these constants immediately behind GRUB_MOD_LICENSE()?
+>
+> > +static grub_err_t
+> > +grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ ((unused)),
+> > +			    int argc __attribute__ ((unused)),
+> > +			    char **args __attribute__ ((unused)))
+> > +{
+> > +  int i, max_mb, blocks_alloced;
+> > +  void *mem;
+> > +  void **blocklist;
+> > +
+> > +  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
+> > +  for (i = 1; i < 1024; i++) {
+> > +    grub_printf ("%d MB . ", i);
+> > +    mem = grub_malloc (i * 1024 * 1024);
+> > +    if (mem == NULL)
+> > +      {
+> > +	grub_printf ("failed\n");
+> > +	break;
+> > +      }
+> > +    else
+> > +      grub_free (mem);
+> > +
+> > +    if (i % 10 == 0)
+> > +      grub_printf ("\n");
+> > +  }
+> > +
+> > +  max_mb = i - 1;
+>
+> I think i is not incremented when break is executed. So, max_mb value will be wrong.
+>
+> > +  grub_printf ("Max sized allocation we did was %d MB\n", max_mb);
+> > +
+> > +  grub_printf ("Test 2: 1MB at a time, max 4GB\n");
+> > +  blocklist = grub_calloc (4096, sizeof (void *));
+>
+> The blocklist can be NULL here.
+>
+> > +  for (i = 0; i < 4096; i++)
+> > +    {
+> > +      blocklist[i] = grub_malloc (1024 * 1024);
+> > +      if (!blocklist[i])
+>
+> if (blocklist[i] == NULL)
+>
+> And please fix similar things below...
+>
+> > +	{
+> > +	  grub_printf ("Ran out of memory at iteration %d\n", i);
+> > +	  break;
+>
+> Should not we print a dot after every 32 or 64 iterations?
+>
+> > +	}
+> > +    }
+> > +  blocks_alloced = i;
+>
+> Again, i value can be wrong after break.
+>
+> > +  for (i = 0; i < blocks_alloced; i++)
+> > +    grub_free (blocklist[i]);
+>
+> I think each of these tests should have separate command assigned.
 
-Cool! Thanks!
-
-> very busy fo me IRL. I don't think my patches should hold this up
-> though (or would this cause way to much logs if one didn't want them?)
-
-No rush...
+...and then everyone should get some parameters instead of being them
+hard coded. This should ease testing with various memory allocation sizes
+and number of iterations.
 
 Daniel
 
