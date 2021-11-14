@@ -1,77 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mmCFm-00005n-3u
-	for mharc-grub-devel@gnu.org; Sun, 14 Nov 2021 04:56:50 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:40960)
+	id 1mmCGb-0000mD-Ak
+	for mharc-grub-devel@gnu.org; Sun, 14 Nov 2021 04:57:41 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41050)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mmCFk-00005a-BU
- for grub-devel@gnu.org; Sun, 14 Nov 2021 04:56:48 -0500
-Received: from wout4-smtp.messagingengine.com ([64.147.123.20]:42913)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mmCGa-0000m4-89
+ for grub-devel@gnu.org; Sun, 14 Nov 2021 04:57:40 -0500
+Received: from wout4-smtp.messagingengine.com ([64.147.123.20]:39205)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mmCFh-0004hY-Tj
- for grub-devel@gnu.org; Sun, 14 Nov 2021 04:56:48 -0500
-Received: from compute4.internal (compute4.nyi.internal [10.202.2.44])
- by mailout.west.internal (Postfix) with ESMTP id 80FD63200933;
- Sun, 14 Nov 2021 04:56:43 -0500 (EST)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute4.internal (MEProxy); Sun, 14 Nov 2021 04:56:43 -0500
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mmCGY-0004kP-CN
+ for grub-devel@gnu.org; Sun, 14 Nov 2021 04:57:39 -0500
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.west.internal (Postfix) with ESMTP id 1BE143200A1B;
+ Sun, 14 Nov 2021 04:57:36 -0500 (EST)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute3.internal (MEProxy); Sun, 14 Nov 2021 04:57:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=hnE4UHPbyfmXNUMe0nlAicKK8fJ
- zS6Bv1qP1kJH0a8g=; b=cRRLEhgFPtVUwWlKK9L9NxnjmwMkgQtSjATG1QXJM32
- PcBX7tjUh+6FslIeZxnHzev99BwAniobJfhfm/EQuBCLdYRvDFbZ5dZGpf+iwc5w
- uhDiJ4BuekIPvw0XWt4r7CtKolRT2qG4pQtqFKN/5QwZrYXN36pmhin6ccZYiPFE
- c5xGwXRZUrXXMnp7pA5ienePDeFOus0JGIsMW5f89IfU0t9Q0nHXLj4RwDGZyIdE
- 7kxyRfvH6XTaWgolz+7uLUCIR3Z+FmCIze8sy9wyF0CCAiQuc7EgCzvENYJ+OoPy
- X3363sLrf52aAiPkOzgzXLbs3zKOjI/MY2mXr4oluuQ==
+ :content-type:in-reply-to; s=fm2; bh=fPjU1oJGxQxt9VVr5mliVm8hHVi
+ zYZYflRkaarmZ2MY=; b=FQEFdc01SQ0Rmp2DmPs+0BwPKyyCRA1EQPH1vPcwH8s
+ 5HNRP0PaWVXB30YzLEFTkbMq+dJGSnRre2D/haM38dMgESI54ow6mm58LuGldwDr
+ D+od/deqOE7bVEzQvcg7oKsRLFg9Q3qs87rqJY7nnm54yptkZgMWuDROMwc06k0Z
+ V6SoNBQBHjARJCzcKPykfgxcVC/ndeGewwytrOsLGDvJLmQonbWgBcIB1D6JpnUY
+ pviwEKoa0CqkBTX1QSLaH0dxUFPxgU6Ja9KkG+GqCOAZVjpmrD0HibWDhIoGluNK
+ EYNSVlZHadEjsZMHLqssOUZskzUXa89S27xM38QzaWQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=hnE4UH
- PbyfmXNUMe0nlAicKK8fJzS6Bv1qP1kJH0a8g=; b=ZI0lCPxr9i8i6pAM6WWtTg
- VlU1DrX/0MoGVIEbuUinsrtEJGGOQxW/8bHBOTkdi5nTwSMhrczqyjrm7sYmmFhS
- rkGQSAgto7stLLCE7TniuRQ5a5lppDdJXmY6ExX9HH9lyovAScsltlJ2FCbKbEs3
- +yeAVMsPsqlE6GeYjfwDnTM8k6OxxprYj8vetLfN5HZKQhHBtl8eMuZ5VtANugMj
- 1im1XNUHft6aljqv/uFcEbPSOW9bxu0rwpYCTRJcK4JeDMdLo2oACOqtaSfJ7aoa
- MITGvcTa1EqCl+/dXOaqAKX9Kd6MPGHmh0oZu2AtGnTxwvbNfwcL5aU/eR8+KmMQ
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=fPjU1o
+ JGxQxt9VVr5mliVm8hHVizYZYflRkaarmZ2MY=; b=QuwPotiG0098W39vAT1nZJ
+ kuX8G2xhxGHF0xqVEhiiRTjdXZ9h2pSV+z508TITA6mJ2RjAlxwpjX2+IK1pF6f8
+ QS9bvRHQEwWcTzl6ATjewjlFnt2JCTFXnVF7S8RvAtZ8Csq4CchRktQB77nqKm3/
+ ZsZW3TnXWnyqPYBUrBlD0MtGlNEQ1rxhffo2uZkvPKXvLheB9fiCioZwJjCXKKem
+ Z7SCsqws2L46uaIkLmjpmHE7tFmqsCVpoxw8FsdvkT+P+aS4YKShkdHx8KnfgqXc
+ kLPmXYET35roREgFZhq3n4L5jUc9TMsu6uKN0H94YGsa1IU7TDjypJZXkylOVkdw
  ==
-X-ME-Sender: <xms:Wt2QYbV685it1iwS6oTdLIdCp5lw12SrknNrzOZ1Dq1u_THSxXcSvw>
- <xme:Wt2QYTn5uzxCe7D9NJZ83RfgoPbjxKv7x9Mtkdp1bVyefFf_HlXhWCxWr02zLsrBJ
- w93oU5ena5DxhInaA>
-X-ME-Received: <xmr:Wt2QYXar3uOw1nrJNutAJAY7vybh3zFlQKj5XsS1z0QDSEOzxoUxcXpSJZ0DHMEB_JoP5GS5kcsPK1uPHgQJNVU8DTg1ZNuMaVNpNlzRx2a0X6c2DL5fDA0>
+X-ME-Sender: <xms:j92QYSWXygb7PVPgz4HllkpmFkvgNu7KQqHR__T6-oG5jlkZcigohg>
+ <xme:j92QYem0H5y35bGX0Ia6ZW2zjpqdCsBf749OefKkeJSkRuq20A5OWlg6nqFaasZhf
+ 0lccpxRXdtbaM4WTA>
+X-ME-Received: <xmr:j92QYWa1NcJUrZ-0-SXwaxLLeuMoyf7wsWOfwvuZm8i7OPgYl0_YtLbQIjZu72taduy6ymu5vWiCm6vh7Li5FMCyfBkpoKnyKSafAA4z07-Kgjgl_g4p0Dg>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvuddrvdejgddtlecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
+ fjughrpeffhffvuffkfhggtggujgesghdtroertddtvdenucfhrhhomheprfgrthhrihgt
  khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
- epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
+ epvdeffedvhfelheehleeghedtveeiieekffduvedvudetfeffjeffjeelleefvefhnecu
  vehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkh
  hsrdhimh
-X-ME-Proxy: <xmx:Wt2QYWVxhr3k_ki-Qd0x7_f7_SbnPhJp7D0wXzaQ8BM9rfb00N5Y1A>
- <xmx:Wt2QYVnKftda8UaVzgh2mxl2cr5Z91VWssDDwU3zCg_AehQbcacDcw>
- <xmx:Wt2QYTe6uuPvWjokMllhYP3wbERYwISchZ-zLqfY27zREXYbfDsH1Q>
- <xmx:W92QYbiPVU0fG4xKk1uxer_7U627nv2oXaJUhmJ6BAu44ETjTw6QAw>
+X-ME-Proxy: <xmx:j92QYZVMw-RwvncK6bJxgFvtKZM4hA1dsQx-O4vnhpSAcwPJRixKQQ>
+ <xmx:j92QYck9lelS5TFO7Dgx1QmH_91xSETSIzgZzkOWzV1zMtJQXNDhYg>
+ <xmx:j92QYeeAQE5Zj7OO-8R31qvJfkQJoBhDpc_KF4fvHtpuwCZXMu51VA>
+ <xmx:j92QYWh8ayap-XsEeTGsmoyJYpnAa_7yo68RMwPftFiIXloy1-_6sw>
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 14 Nov 2021 04:56:41 -0500 (EST)
+ 14 Nov 2021 04:57:34 -0500 (EST)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id af069b73
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 9fdb989e
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 14 Nov 2021 11:39:56 +0000 (UTC)
-Date: Sun, 14 Nov 2021 10:56:15 +0100
+ Sun, 14 Nov 2021 11:40:49 +0000 (UTC)
+Date: Sun, 14 Nov 2021 10:57:09 +0100
 From: Patrick Steinhardt <ps@pks.im>
 To: Glenn Washburn <development@efficientek.com>
 Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
  Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  James Bottomley <James.Bottomley@HansenPartnership.com>
-Subject: Re: [PATCH v3 3/4] cryptodisk: Move global variables into
- grub_cryptomount_args struct
-Message-ID: <YZDdP9mTMC3XalkB@ncase>
+Subject: Re: [PATCH v3 0/4] Refactor/improve cryptomount data passing to
+ crypto modules
+Message-ID: <YZDddRqIwwekEQnU@ncase>
 References: <cover.1634081029.git.development@efficientek.com>
- <fed38b3dc76fdbc70d4d0907715211c30aa9bc06.1634081029.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="Wa9I4EeDzOsca3+e"
+ protocol="application/pgp-signature"; boundary="AP1wMae7JrURlkAd"
 Content-Disposition: inline
-In-Reply-To: <fed38b3dc76fdbc70d4d0907715211c30aa9bc06.1634081029.git.development@efficientek.com>
+In-Reply-To: <cover.1634081029.git.development@efficientek.com>
 Received-SPF: pass client-ip=64.147.123.20; envelope-from=ps@pks.im;
  helo=wout4-smtp.messagingengine.com
 X-Spam_score_int: -27
@@ -93,90 +92,221 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Nov 2021 09:56:48 -0000
+X-List-Received-Date: Sun, 14 Nov 2021 09:57:40 -0000
 
 
---Wa9I4EeDzOsca3+e
+--AP1wMae7JrURlkAd
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Oct 12, 2021 at 06:26:28PM -0500, Glenn Washburn wrote:
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/disk/cryptodisk.c | 26 +++++++++-----------------
->  grub-core/disk/geli.c       |  9 ++++-----
->  grub-core/disk/luks.c       | 11 +++++------
->  grub-core/disk/luks2.c      |  6 +++---
->  include/grub/cryptodisk.h   | 10 ++++++++--
->  5 files changed, 29 insertions(+), 33 deletions(-)
+On Tue, Oct 12, 2021 at 06:26:25PM -0500, Glenn Washburn wrote:
+> Updates since v2:
+> * Add space after function name in function calls
+> * Add comments for members of struct grub_cryptomount_args
+> * Correct commit message for patch #4
 >=20
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index a5f7b860c..5b38606ed 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
-> =20
->  #endif
-> =20
-> -static int check_boot, have_it;
-> -static char *search_uuid;
-> -
->  static void
->  cryptodisk_close (grub_cryptodisk_t dev)
->  {
-> @@ -1014,7 +1011,7 @@ grub_cryptodisk_scan_device_real (const char *name,
-> =20
->    FOR_CRYPTODISK_DEVS (cr)
->    {
-> -    dev =3D cr->scan (source, search_uuid, check_boot);
-> +    dev =3D cr->scan (source, cargs);
->      if (grub_errno)
->        return grub_errno;
->      if (!dev)
-> @@ -1049,7 +1046,7 @@ grub_cryptodisk_scan_device_real (const char *name,
-> =20
->      grub_cryptodisk_insert (dev, name, source);
-> =20
-> -    have_it =3D 1;
-> +    cargs->found_uuid =3D 1;
-> =20
->      goto cleanup;
->    }
-> @@ -1091,7 +1088,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev,=
- const char *cheat)
-> =20
->    FOR_CRYPTODISK_DEVS (cr)
->    {
-> -    dev =3D cr->scan (source, search_uuid, check_boot);
-> +    dev =3D cr->scan (source, NULL);
+> ---
+> This patch series refactors the way cryptomount passes data to the crypto
+> modules. Currently, the method has been by global variable and function c=
+all
+> argument, neither of which are ideal. This method passes data via a
+> grub_cryptomount_args struct, which can be added to over time as opposed =
+to
+> continually adding arguments to the cryptodisk recover_key (as is being
+> proposed in the keyfile and detached header patches).
+>=20
+> The infrastructure is implemented in patch #1 along with adding a new -p
+> parameter to cryptomount partly as an example to show how a password woul=
+d be
+> passed to the crypto module backends. The backends do nothing with this d=
+ata
+> in this patch, but print a message saying that sending a password is
+> unimplemented.
+>=20
+> Patch #2 takes advantage of this new data passing mechanism to refactor t=
+he
+> essentially duplicated code in each crypto backend module for inputting t=
+he
+> password and puts that functionality in the cryptodisk code. Conceptually,
+> the crypto backends should not be getting user input anyway.
+>=20
+> Patch #3 gets rid of some long time globals in cryptodisk, moving them
+> into the passed struct.
+>=20
+> Patch #4 removes the found_uuid flag from the cargs struct, which is not
+> needed because the same information can be obtained from the return value
+> of grub_device_iterate.
+>=20
+> My intention is for this patch series to lay the foundation for an improv=
+ed
+> patch series providing detached header and keyfile support (I already have
+> the series updated and ready to send once this is accepted). I also belie=
+ve
+> tha this will somewhat simplify the patch series by James Bottomley in
+> passing secrets to the crypto backends.
+>=20
+> Glenn
 
-If I didn't get this wrong, then all scan implementations
-unconditionally dereference the `grub_cryptomount_args_t` pointer.
-So why does this work, and shouldn't we pass down a struct which has the
-`search_uuid` and `check_boot` parameters properly set up?
+A single question for patch 3/4, but all the others look good to me.
+Feel free to add "Reviewed-by: Patrick Steinhardt <ps@pks.im>" to those.
 
 Patrick
 
---Wa9I4EeDzOsca3+e
+> Glenn Washburn (4):
+>   cryptodisk: Add infrastructure to pass data from cryptomount to
+>     cryptodisk modules
+>   cryptodisk: Refactor password input out of crypto dev modules into
+>     cryptodisk
+>   cryptodisk: Move global variables into grub_cryptomount_args struct
+>   cryptodisk: Remove unneeded found_uuid from cryptomount args
+>=20
+>  grub-core/disk/cryptodisk.c | 108 ++++++++++++++++++++++++------------
+>  grub-core/disk/geli.c       |  35 ++++--------
+>  grub-core/disk/luks.c       |  37 ++++--------
+>  grub-core/disk/luks2.c      |  33 ++++-------
+>  include/grub/cryptodisk.h   |  19 ++++++-
+>  5 files changed, 120 insertions(+), 112 deletions(-)
+>=20
+> Range-diff against v2:
+> 1:  475bf7e9e ! 1:  83112518f cryptodisk: Add infrastructure to pass data=
+ from cryptomount to cryptodisk modules
+>     @@ grub-core/disk/cryptodisk.c: static grub_err_t
+>      +  if (state[3].set) /* password */
+>      +    {
+>      +      cargs.key_data =3D (grub_uint8_t *) state[3].arg;
+>     -+      cargs.key_len =3D grub_strlen(state[3].arg);
+>     ++      cargs.key_len =3D grub_strlen (state[3].arg);
+>      +    }
+>      +
+>         have_it =3D 0;
+> 2:  a0c0694fc ! 2:  65a18c5e8 cryptodisk: Refactor password input out of =
+crypto dev modules into cryptodisk
+>     @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_scan_device_real (con=
+st char *name,
+>      +	    ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not sup=
+plied");
+>      +	    goto error;
+>      +	  }
+>     -+	cargs->key_len =3D grub_strlen((char *) cargs->key_data);
+>     ++	cargs->key_len =3D grub_strlen ((char *) cargs->key_data);
+>      +      }
+>      +
+>      +    ret =3D cr->recover_key (source, dev, cargs);
+>     @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_scan_device_real (con=
+st char *name,
+>      +  if (askpass)
+>      +    {
+>      +      cargs->key_len =3D 0;
+>     -+      grub_free(cargs->key_data);
+>     ++      grub_free (cargs->key_data);
+>      +    }
+>      +  return ret;
+>       }
+> 3:  419f114d8 ! 3:  fed38b3dc cryptodisk: Move global variables into grub=
+_cryptomount_args struct
+>     @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_scan_device (const ch=
+ar *name,
+>      =20
+>       static grub_err_t
+>      @@ grub-core/disk/cryptodisk.c: grub_cmd_cryptomount (grub_extcmd_co=
+ntext_t ctxt, int argc, char **args)
+>     -       cargs.key_len =3D grub_strlen(state[3].arg);
+>     +       cargs.key_len =3D grub_strlen (state[3].arg);
+>           }
+>      =20
+>      -  have_it =3D 0;
+>     @@ include/grub/cryptodisk.h: typedef gcry_err_code_t
+>      =20
+>       struct grub_cryptomount_args
+>       {
+>     ++  /* scan: Flag to indicate that only bootable volumes should be de=
+crypted */
+>      +  grub_uint32_t check_boot : 1;
+>      +  grub_uint32_t found_uuid : 1;
+>     ++  /* scan: Only volumes matching this UUID should be decrpyted */
+>      +  char *search_uuid;
+>     ++  /* recover_key: Key data used to decrypt voume */
+>         grub_uint8_t *key_data;
+>     ++  /* recover_key: Length of key_data */
+>         grub_size_t key_len;
+>       };
+>     + typedef struct grub_cryptomount_args *grub_cryptomount_args_t;
+>      @@ include/grub/cryptodisk.h: struct grub_cryptodisk_dev
+>         struct grub_cryptodisk_dev *next;
+>         struct grub_cryptodisk_dev **prev;
+> 4:  e6e1e8bc3 ! 4:  854709929 cryptodisk: Remove unneeded found_uuid from=
+ cryptomount args
+>     @@ Commit message
+>          iff grub_cryptodisk_scan_device returns 1. And grub_cryptodisk_s=
+can_device
+>          will only return 1 if a search_uuid has been specified and a cry=
+ptodisk was
+>          successfully setup by a crypto-backend. So the return value of
+>     -    grub_cryptodisk_scan_device is equivalent to found_uuid.
+>     +    grub_cryptodisk_scan_device is almost equivalent to found_uuid, =
+with the
+>     +    exception of the case where a mount is requested or an already o=
+pened
+>     +    crypto device.
+>     +
+>     +    With this change grub_device_iterate will return 1 when
+>     +    grub_cryptodisk_scan_device when a crypto device is successfully=
+ decrypted
+>     +    or when the source device has already been successfully opened. =
+Prior to
+>     +    this change, trying to mount an already successfully opened devi=
+ce would
+>     +    trigger an error with the message "no such cryptodisk found", wh=
+ich is at
+>     +    best misleading. The mount should silently succeed in this case,=
+ which is
+>     +    what happens with this patch.
+>     =20
+>       ## grub-core/disk/cryptodisk.c ##
+>      @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_scan_device_real (co=
+nst char *name,
+>     @@ grub-core/disk/cryptodisk.c: grub_cmd_cryptomount (grub_extcmd_con=
+text_t ctxt, i
+>           }
+>     =20
+>       ## include/grub/cryptodisk.h ##
+>     -@@ include/grub/cryptodisk.h: typedef gcry_err_code_t
+>     - struct grub_cryptomount_args
+>     +@@ include/grub/cryptodisk.h: struct grub_cryptomount_args
+>       {
+>     +   /* scan: Flag to indicate that only bootable volumes should be de=
+crypted */
+>         grub_uint32_t check_boot : 1;
+>      -  grub_uint32_t found_uuid : 1;
+>     +   /* scan: Only volumes matching this UUID should be decrpyted */
+>         char *search_uuid;
+>     -   grub_uint8_t *key_data;
+>     -   grub_size_t key_len;
+>     +   /* recover_key: Key data used to decrypt voume */
+> --=20
+> 2.27.0
+>=20
+
+--AP1wMae7JrURlkAd
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmGQ3T4ACgkQVbJhu7ck
-PpR8Kg/+L+Arbc+rHUk7U4oF2A+T9QkAX5kwCAUB2xgkCa/DTGFi9TazwzdMa5AI
-Ahkwe5DvpC0WkFncf/Yh7Lvbr8wU0+VPz8EsLbAbOYs2o+PHm0ot0k5T39Mv7l/T
-Td7E0TZE3y5IkAOTC3C8H1A0LncJhhaShfoKsS0BvsqGpA1b5nqT8ZQ/7tzeJr+f
-IWpN6GLVRfLrAyHgTP2r6Ao1MVXTs/mazk9JgxuOFYVMZzy6QDZEUruIec1U3n31
-yK+tZ5DUREzESozGYgth9EW7yHOHycY4tYpmn0P/I2qgXnZ+m+GWszMzAgOq/sBZ
-2ARAR4sHAcrGCpHL4y3PkxTbha+e9oRCv1PZyRED/rxf++RPYaP7MB5Gr879k5RB
-MMg8Hpk92700U+SC7p+pkdMgxZ0ZBusoDLY8Bvefnpx8ZwUN/0JA0JRs5O9q1Hj0
-k6SLYf2Sxm+cZ+f8EopUC55E2+BmYl5Ln6xIMdugKSwUrnEhLYVfRSUlNnNuL2an
-FMe9GWYHbwqr/BvmCOiJMyWnuK3wjSuZNddfNyirtx61x+G49usXTVv4SSrUEZAt
-PhCNEU9D78HkD77HxgM9HvppINrKqdD5g3Hnv40Mb8DBZIiZrZnyJ6MiEcVcZhmO
-gYiFhoyiYbskB1QyOgJTmAPimRtQiN6aaXJvjGauOkVVrxIo/DE=
-=LfFD
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmGQ3XQACgkQVbJhu7ck
+PpR3rxAAlLItgUez2hXr2sVNvI65ZHP8krogth2FJu3ahDFSAV/RScVNvR48qget
+Ipy7Y92Ldm2Vq2SPY+84aCItHNu3rU4Fzyh3rlMQ0ul5z80jkwcyCp8Udjw4pHRb
+iq98rRqboKsot0owNscEDj+oAWOIqBCsGpg+xK9XSh7hsRZmPNak1ArCS1+NpBb6
+3ey7CIDJceKrhob+s0NDXG9gL+ludTlgLBIPvMF3zrXZR2o/cvrXemc9Y4Wp6lul
+hUtLN8XJyb9hkzwyRqv+i/nN20S6cDh5jSqKs/oQySiOdYKgWOXENiY0fi1Ar4Jc
+3RvrpfgF66ySr5BI62ZqLmhWJXmD06FbH9UJp5zXS+qXwQjTVome80sm5s7ejSMx
+Az7KWh69NC7rtkobH5tuKnNk9tCBwDIm8i6xc8nFt8YMDAEVT4a92x3j+Lq/W2DP
+kpRa4xLhMW4TOanvHyR5SZ4WDOcdz7lFOjxCLWotq111VtHhsHcC+DL0gsHMsUgP
+tuloGJ0Qf2GkJfjOB8alZ2BVC3BsY4jYX3tKk0vD8Q6qxXda2Hl0txKPiWldelPE
+CK0mn26L57yKRxklUvp6nfsH85SBfXcQ8CqpLX1BMq7mtFwicQq5A9OIR51vmIHt
+FdXREiuVTnME7qMfV49X1MDoZoHs7e+47SCl80k0bByLV92ZYp0=
+=2r+p
 -----END PGP SIGNATURE-----
 
---Wa9I4EeDzOsca3+e--
+--AP1wMae7JrURlkAd--
 
