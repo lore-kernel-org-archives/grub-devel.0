@@ -1,73 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mmBwX-0008Gf-3e
-	for mharc-grub-devel@gnu.org; Sun, 14 Nov 2021 04:36:57 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:38426)
+	id 1mmCFm-00005n-3u
+	for mharc-grub-devel@gnu.org; Sun, 14 Nov 2021 04:56:50 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:40960)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mmBwV-0008GW-J1
- for grub-devel@gnu.org; Sun, 14 Nov 2021 04:36:55 -0500
-Received: from wout4-smtp.messagingengine.com ([64.147.123.20]:58751)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mmCFk-00005a-BU
+ for grub-devel@gnu.org; Sun, 14 Nov 2021 04:56:48 -0500
+Received: from wout4-smtp.messagingengine.com ([64.147.123.20]:42913)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mmBwT-0002NE-3f
- for grub-devel@gnu.org; Sun, 14 Nov 2021 04:36:55 -0500
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1mmCFh-0004hY-Tj
+ for grub-devel@gnu.org; Sun, 14 Nov 2021 04:56:48 -0500
 Received: from compute4.internal (compute4.nyi.internal [10.202.2.44])
- by mailout.west.internal (Postfix) with ESMTP id 3BB7332009C3;
- Sun, 14 Nov 2021 04:36:43 -0500 (EST)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute4.internal (MEProxy); Sun, 14 Nov 2021 04:36:43 -0500
+ by mailout.west.internal (Postfix) with ESMTP id 80FD63200933;
+ Sun, 14 Nov 2021 04:56:43 -0500 (EST)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute4.internal (MEProxy); Sun, 14 Nov 2021 04:56:43 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=Ewli/GJCRN8wGqTxDeWsZO/r42p
- DifN8boDftJq3tw4=; b=Le9gtiVFJ0OFksUFS5qfS5xPy0F1qtRnvnobMPxxCHX
- 6L4wQbOnNqRD2IMppgbiVTNEphrpresF+SRuOOiZxAckZ56bBPwlex2zHCrnkz5Z
- P+Of63DR0NCiLBvbdEDSPVUIC6i2ZYWDzKnI34xVIUoimf1VZ2X2OzSV4mOO4Sc/
- WqUgm42B6rx6v9V3XOxwQeDeMHft7vfGTyGXxXlFUvrAFVg9ZXjYehAQD6zeGDyL
- RsK7WzB1Gs9QzQoAr8cYIZzE0t7yeNwOnGTkULhUbzeSLn0pJKNFaOicQ0gJB4BV
- XLA/UeT3zrZH9HdhaG14hhTB3X4zLlDtg22pcRItxpg==
+ :content-type:in-reply-to; s=fm2; bh=hnE4UHPbyfmXNUMe0nlAicKK8fJ
+ zS6Bv1qP1kJH0a8g=; b=cRRLEhgFPtVUwWlKK9L9NxnjmwMkgQtSjATG1QXJM32
+ PcBX7tjUh+6FslIeZxnHzev99BwAniobJfhfm/EQuBCLdYRvDFbZ5dZGpf+iwc5w
+ uhDiJ4BuekIPvw0XWt4r7CtKolRT2qG4pQtqFKN/5QwZrYXN36pmhin6ccZYiPFE
+ c5xGwXRZUrXXMnp7pA5ienePDeFOus0JGIsMW5f89IfU0t9Q0nHXLj4RwDGZyIdE
+ 7kxyRfvH6XTaWgolz+7uLUCIR3Z+FmCIze8sy9wyF0CCAiQuc7EgCzvENYJ+OoPy
+ X3363sLrf52aAiPkOzgzXLbs3zKOjI/MY2mXr4oluuQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=Ewli/G
- JCRN8wGqTxDeWsZO/r42pDifN8boDftJq3tw4=; b=WtJ/objlkpFPpOKfEXru+b
- 0j8EH4PV2nG/Yt21/A21wlkXRRdWovJXRdL1YjnDaTfe5X2LoYcQnB+v1oZ44JlX
- EIoY1KmDZPzkzgIZwNkHzZK/YH9QU62LJxthHbcdLp+JsHXhFDcL15vULO7I0R9i
- qjIXAQkqEQlVOVeyHxIvVrMp8b+yv0L7YnW/nc39TW6Il/zx1X11/FADONQJSIkL
- isjAslUC+XXJKYLN4pzmwVfWTAJdJeg0lsjx2a2Dy8it4mWcTskqiRlRZ99cMem4
- x0bUz+Xamz0sBcjIm4MY8lGjnwF6RKccUOX1Ju/tOhgo5d9oXSB1yWepUdlzwtkA
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=hnE4UH
+ PbyfmXNUMe0nlAicKK8fJzS6Bv1qP1kJH0a8g=; b=ZI0lCPxr9i8i6pAM6WWtTg
+ VlU1DrX/0MoGVIEbuUinsrtEJGGOQxW/8bHBOTkdi5nTwSMhrczqyjrm7sYmmFhS
+ rkGQSAgto7stLLCE7TniuRQ5a5lppDdJXmY6ExX9HH9lyovAScsltlJ2FCbKbEs3
+ +yeAVMsPsqlE6GeYjfwDnTM8k6OxxprYj8vetLfN5HZKQhHBtl8eMuZ5VtANugMj
+ 1im1XNUHft6aljqv/uFcEbPSOW9bxu0rwpYCTRJcK4JeDMdLo2oACOqtaSfJ7aoa
+ MITGvcTa1EqCl+/dXOaqAKX9Kd6MPGHmh0oZu2AtGnTxwvbNfwcL5aU/eR8+KmMQ
  ==
-X-ME-Sender: <xms:qtiQYRvYfzSJskc7TUFwFir358EOF4aqpy_zQccjk5TaVFmYgITwvQ>
- <xme:qtiQYadhcSF-ImPmv8FvUf_TavN1lAdgFFweZFowMrE8QmJusnPyov96Pox7VUTY2
- LXGIsWLbDTz9RSj3w>
-X-ME-Received: <xmr:qtiQYUz2VurLoc1PO_WzKJdN0hCeCQm-MIiMQ-kFV5kmZ0n_vglVDN3DuK1wujnCFfj9FK_McICq5Junhip65fPtGpKmGPo7QfAyy6mh9S8PO70vGCamGWg>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvuddrvdejgddthecutefuodetggdotefrodftvf
+X-ME-Sender: <xms:Wt2QYbV685it1iwS6oTdLIdCp5lw12SrknNrzOZ1Dq1u_THSxXcSvw>
+ <xme:Wt2QYTn5uzxCe7D9NJZ83RfgoPbjxKv7x9Mtkdp1bVyefFf_HlXhWCxWr02zLsrBJ
+ w93oU5ena5DxhInaA>
+X-ME-Received: <xmr:Wt2QYXar3uOw1nrJNutAJAY7vybh3zFlQKj5XsS1z0QDSEOzxoUxcXpSJZ0DHMEB_JoP5GS5kcsPK1uPHgQJNVU8DTg1ZNuMaVNpNlzRx2a0X6c2DL5fDA0>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvuddrvdejgddtlecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
  fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
  khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
- epudegieeuffefgfegudeiueduhfdvffelvdfhkedvleetfeffudegveekieejieeinecu
- ffhomhgrihhnpehgnhhurdhorhhgnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrg
- hmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:qtiQYYOSQiNu2si4ppl0DMYBxdgbV0uqYrQ5SBv2tLoFyQVa7tpO8Q>
- <xmx:qtiQYR_YAbqzHBh8Tr3Jxx6Pt7X8gcJgrec6oOyz2U7RXuHbfHJfTA>
- <xmx:qtiQYYV7b3rvcKzr35o8y4TgPAJT_LXFBLGG8e_lncatgvIyhKOrGA>
- <xmx:qtiQYeEQeC3s_fSjJkOGmGOLzJIVVLcH3U6DpzUh_q8i0IcxoDFaIg>
+ epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
+ vehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkh
+ hsrdhimh
+X-ME-Proxy: <xmx:Wt2QYWVxhr3k_ki-Qd0x7_f7_SbnPhJp7D0wXzaQ8BM9rfb00N5Y1A>
+ <xmx:Wt2QYVnKftda8UaVzgh2mxl2cr5Z91VWssDDwU3zCg_AehQbcacDcw>
+ <xmx:Wt2QYTe6uuPvWjokMllhYP3wbERYwISchZ-zLqfY27zREXYbfDsH1Q>
+ <xmx:W92QYbiPVU0fG4xKk1uxer_7U627nv2oXaJUhmJ6BAu44ETjTw6QAw>
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 14 Nov 2021 04:36:41 -0500 (EST)
+ 14 Nov 2021 04:56:41 -0500 (EST)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 705472f7
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id af069b73
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 14 Nov 2021 11:19:57 +0000 (UTC)
-Date: Sun, 14 Nov 2021 10:36:16 +0100
+ Sun, 14 Nov 2021 11:39:56 +0000 (UTC)
+Date: Sun, 14 Nov 2021 10:56:15 +0100
 From: Patrick Steinhardt <ps@pks.im>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Robbie Harwood <rharwood@redhat.com>
-Subject: Re: [PATCH] Drop gnulib fix-base64.patch
-Message-ID: <YZDYkErmtP4dJuu7@ncase>
-References: <20211028192227.351582-1-rharwood@redhat.com>
+To: Glenn Washburn <development@efficientek.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
+ Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>
+Subject: Re: [PATCH v3 3/4] cryptodisk: Move global variables into
+ grub_cryptomount_args struct
+Message-ID: <YZDdP9mTMC3XalkB@ncase>
+References: <cover.1634081029.git.development@efficientek.com>
+ <fed38b3dc76fdbc70d4d0907715211c30aa9bc06.1634081029.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="JRpIW9A+eljbSCs2"
+ protocol="application/pgp-signature"; boundary="Wa9I4EeDzOsca3+e"
 Content-Disposition: inline
-In-Reply-To: <20211028192227.351582-1-rharwood@redhat.com>
+In-Reply-To: <fed38b3dc76fdbc70d4d0907715211c30aa9bc06.1634081029.git.development@efficientek.com>
 Received-SPF: pass client-ip=64.147.123.20; envelope-from=ps@pks.im;
  helo=wout4-smtp.messagingengine.com
 X-Spam_score_int: -27
@@ -89,176 +93,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Nov 2021 09:36:55 -0000
+X-List-Received-Date: Sun, 14 Nov 2021 09:56:48 -0000
 
 
---JRpIW9A+eljbSCs2
+--Wa9I4EeDzOsca3+e
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Oct 28, 2021 at 03:22:27PM -0400, Robbie Harwood wrote:
-> Originally added in 9fbdec2f6b4fa8b549daa4d49134d1fe89d95ef9 and
-> subsequently modified in 552c9fd08122a3036c724ce96dfe68aa2f75705f,
-> fix-base64.patch handled two problems we have using gnulib, which are
-> exerciesd by the base64 module but not directly caused by it.
+On Tue, Oct 12, 2021 at 06:26:28PM -0500, Glenn Washburn wrote:
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  grub-core/disk/cryptodisk.c | 26 +++++++++-----------------
+>  grub-core/disk/geli.c       |  9 ++++-----
+>  grub-core/disk/luks.c       | 11 +++++------
+>  grub-core/disk/luks2.c      |  6 +++---
+>  include/grub/cryptodisk.h   | 10 ++++++++--
+>  5 files changed, 29 insertions(+), 33 deletions(-)
 >=20
-> First, grub2 defines its own bool type, while gnulib expects the
-> equivalent of stdbool.h to be present.  Rather than patching gnulib,
-> instead use gnulib's stdbool module to provide a bool type if needed.
-> (Suggested by Simon Josefsson.)
->=20
-> Second, our config.h doesn't always inherit config-util.h, which is
-> where gnulib-related options like _GL_ATTRIBUTE_CONST end up.
-> fix-base64.h worked around this by defining the attribute away, but this
-> workaround is better placed in config.h itself, not a gnulib patch.
->=20
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> index a5f7b860c..5b38606ed 100644
+> --- a/grub-core/disk/cryptodisk.c
+> +++ b/grub-core/disk/cryptodisk.c
+> @@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
+> =20
+>  #endif
+> =20
+> -static int check_boot, have_it;
+> -static char *search_uuid;
+> -
+>  static void
+>  cryptodisk_close (grub_cryptodisk_t dev)
+>  {
+> @@ -1014,7 +1011,7 @@ grub_cryptodisk_scan_device_real (const char *name,
+> =20
+>    FOR_CRYPTODISK_DEVS (cr)
+>    {
+> -    dev =3D cr->scan (source, search_uuid, check_boot);
+> +    dev =3D cr->scan (source, cargs);
+>      if (grub_errno)
+>        return grub_errno;
+>      if (!dev)
+> @@ -1049,7 +1046,7 @@ grub_cryptodisk_scan_device_real (const char *name,
+> =20
+>      grub_cryptodisk_insert (dev, name, source);
+> =20
+> -    have_it =3D 1;
+> +    cargs->found_uuid =3D 1;
+> =20
+>      goto cleanup;
+>    }
+> @@ -1091,7 +1088,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev,=
+ const char *cheat)
+> =20
+>    FOR_CRYPTODISK_DEVS (cr)
+>    {
+> -    dev =3D cr->scan (source, search_uuid, check_boot);
+> +    dev =3D cr->scan (source, NULL);
 
-I agree this looks a lot cleaner than patching in support for booleans.
-Thanks for the patch!
-
-Reviewed-by: Patrick Steinhardt <ps@pks.im>
+If I didn't get this wrong, then all scan implementations
+unconditionally dereference the `grub_cryptomount_args_t` pointer.
+So why does this work, and shouldn't we pass down a struct which has the
+`search_uuid` and `check_boot` parameters properly set up?
 
 Patrick
 
-> ---
->  bootstrap.conf                                |  3 ++-
->  config.h.in                                   |  3 +++
->  grub-core/lib/gnulib-patches/fix-base64.patch | 21 -------------------
->  grub-core/lib/posix_wrap/sys/types.h          |  7 +++----
->  grub-core/lib/xzembed/xz.h                    |  5 +----
->  5 files changed, 9 insertions(+), 30 deletions(-)
->  delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
->=20
-> diff --git a/bootstrap.conf b/bootstrap.conf
-> index 0dd893c5c..21a8cf15d 100644
-> --- a/bootstrap.conf
-> +++ b/bootstrap.conf
-> @@ -35,6 +35,7 @@ gnulib_modules=3D"
->    realloc-gnu
->    regex
->    save-cwd
-> +  stdbool
->  "
-> =20
->  gnulib_tool_option_extras=3D"\
-> @@ -80,7 +81,7 @@ cp -a INSTALL INSTALL.grub
-> =20
->  bootstrap_post_import_hook () {
->    set -e
-> -  for patchname in fix-base64 fix-null-deref fix-null-state-deref fix-re=
-gcomp-uninit-token \
-> +  for patchname in fix-null-deref fix-null-state-deref fix-regcomp-unini=
-t-token \
->        fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-w=
-idth no-abort; do
->      patch -d grub-core/lib/gnulib -p2 \
->        < "grub-core/lib/gnulib-patches/$patchname.patch"
-> diff --git a/config.h.in b/config.h.in
-> index 9e8f9911b..2b65c86c4 100644
-> --- a/config.h.in
-> +++ b/config.h.in
-> @@ -64,4 +64,7 @@
-> =20
->  #define _GNU_SOURCE 1
-> =20
-> +/* For gnulib's base64 code. */
-> +#define _GL_ATTRIBUTE_CONST /* empty */
-> +
->  #endif
-> diff --git a/grub-core/lib/gnulib-patches/fix-base64.patch b/grub-core/li=
-b/gnulib-patches/fix-base64.patch
-> deleted file mode 100644
-> index 985db1279..000000000
-> --- a/grub-core/lib/gnulib-patches/fix-base64.patch
-> +++ /dev/null
-> @@ -1,21 +0,0 @@
-> -diff --git a/lib/base64.h b/lib/base64.h
-> -index 9cd0183b8..185a2afa1 100644
-> ---- a/lib/base64.h
-> -+++ b/lib/base64.h
-> -@@ -21,8 +21,14 @@
-> - /* Get size_t. */
-> - # include <stddef.h>
-> -=20
-> --/* Get bool. */
-> --# include <stdbool.h>
-> -+#ifndef GRUB_POSIX_BOOL_DEFINED
-> -+typedef enum { false =3D 0, true =3D 1 } bool;
-> -+#define GRUB_POSIX_BOOL_DEFINED 1
-> -+#endif
-> -+
-> -+#ifndef _GL_ATTRIBUTE_CONST
-> -+# define _GL_ATTRIBUTE_CONST /* empty */
-> -+#endif
-> -=20
-> - # ifdef __cplusplus
-> - extern "C" {
-> diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_w=
-rap/sys/types.h
-> index 854eb0122..eeda543c4 100644
-> --- a/grub-core/lib/posix_wrap/sys/types.h
-> +++ b/grub-core/lib/posix_wrap/sys/types.h
-> @@ -23,11 +23,10 @@
-> =20
->  #include <stddef.h>
-> =20
-> +/* Provided by gnulib if not present. */
-> +#include <stdbool.h>
-> +
->  typedef grub_ssize_t ssize_t;
-> -#ifndef GRUB_POSIX_BOOL_DEFINED
-> -typedef enum { false =3D 0, true =3D 1 } bool;
-> -#define GRUB_POSIX_BOOL_DEFINED 1
-> -#endif
-> =20
->  typedef grub_uint8_t uint8_t;
->  typedef grub_uint16_t uint16_t;
-> diff --git a/grub-core/lib/xzembed/xz.h b/grub-core/lib/xzembed/xz.h
-> index f7b32d800..d1417039a 100644
-> --- a/grub-core/lib/xzembed/xz.h
-> +++ b/grub-core/lib/xzembed/xz.h
-> @@ -29,10 +29,7 @@
->  #include <unistd.h>
->  #include <string.h>
->  #include <grub/misc.h>
-> -
-> -#ifndef GRUB_POSIX_BOOL_DEFINED
-> -typedef enum { false =3D 0, true =3D 1 } bool;
-> -#endif
-> +#include <stdbool.h>
-> =20
->  /**
->   * enum xz_ret - Return codes
-> --=20
-> 2.33.0
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
---JRpIW9A+eljbSCs2
+--Wa9I4EeDzOsca3+e
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmGQ2I8ACgkQVbJhu7ck
-PpS60Q//UE6wqR3MLFf8w2QCgN0hOMQFUutYg7gWuh3KJ+qyMnfJU4P3y3xFe8M7
-vybR8H1w4/Vz4NYzrNURpZnUGyaykRNScPZsVArupBH9uVWgUL28z4jQwUeL1Ieg
-Co8nCTukb6immZu7BgUGn1wfWaeIOgjVxsm69524Q17oRmbkX9kG3xI9b5Gj88Xr
-RW7jYtccohZXc9Cnl25JAndIAcp9754xCRDG4tkVg7swIUXvLmtXXhJMnEeqJYwi
-mzLOFHDKoVKRA1PaxNR/BdPVRCYokS4kdSyw6yzw5OGGRkd4+Iqm7fTS8h4Xb54X
-ehF3CB41DUzKXLiQrP4cHfD4WRC4OD/R+Pm5lP1Ru1Ru7CV5ufZ0dEhDXqZkeOEc
-q05UPobeKAjxhFqV/X6J1Y11VtM1xh7FS5lZjcMMtY4/TpmenVQi9Dqt5CfsIfFR
-8SIREFznR8/FrKJSaThSSDaqkI0acGaX/lbxqML10wkffCfYiB+CJp5Xl3dlOb8i
-wG4IfvSFk0H2TwAMKMVzB/8HqcUwz4I3lyeJAc8vLulQtrFmJ01SIMWSosmQ+0O3
-2+8Gj1gaoctJa5p4hiNVCcz2jadYtTQVPOuE/3F3DOjVg3ZED+IbcqMzDyPgz+hp
-HPu4E7PbnOTTDM0qIhHHYFJbGgDnO9kla3LWKxEXIQuIdb49wW0=
-=Aa7A
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmGQ3T4ACgkQVbJhu7ck
+PpR8Kg/+L+Arbc+rHUk7U4oF2A+T9QkAX5kwCAUB2xgkCa/DTGFi9TazwzdMa5AI
+Ahkwe5DvpC0WkFncf/Yh7Lvbr8wU0+VPz8EsLbAbOYs2o+PHm0ot0k5T39Mv7l/T
+Td7E0TZE3y5IkAOTC3C8H1A0LncJhhaShfoKsS0BvsqGpA1b5nqT8ZQ/7tzeJr+f
+IWpN6GLVRfLrAyHgTP2r6Ao1MVXTs/mazk9JgxuOFYVMZzy6QDZEUruIec1U3n31
+yK+tZ5DUREzESozGYgth9EW7yHOHycY4tYpmn0P/I2qgXnZ+m+GWszMzAgOq/sBZ
+2ARAR4sHAcrGCpHL4y3PkxTbha+e9oRCv1PZyRED/rxf++RPYaP7MB5Gr879k5RB
+MMg8Hpk92700U+SC7p+pkdMgxZ0ZBusoDLY8Bvefnpx8ZwUN/0JA0JRs5O9q1Hj0
+k6SLYf2Sxm+cZ+f8EopUC55E2+BmYl5Ln6xIMdugKSwUrnEhLYVfRSUlNnNuL2an
+FMe9GWYHbwqr/BvmCOiJMyWnuK3wjSuZNddfNyirtx61x+G49usXTVv4SSrUEZAt
+PhCNEU9D78HkD77HxgM9HvppINrKqdD5g3Hnv40Mb8DBZIiZrZnyJ6MiEcVcZhmO
+gYiFhoyiYbskB1QyOgJTmAPimRtQiN6aaXJvjGauOkVVrxIo/DE=
+=LfFD
 -----END PGP SIGNATURE-----
 
---JRpIW9A+eljbSCs2--
+--Wa9I4EeDzOsca3+e--
 
