@@ -1,85 +1,130 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mmsvs-00079Y-Sg
-	for mharc-grub-devel@gnu.org; Tue, 16 Nov 2021 02:31:08 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53222)
+	id 1mmtXa-0003Q0-Ka
+	for mharc-grub-devel@gnu.org; Tue, 16 Nov 2021 03:10:06 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:32992)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1mmsvr-00077N-Dy
- for grub-devel@gnu.org; Tue, 16 Nov 2021 02:31:07 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:22945)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mmtXY-0003Ji-0m
+ for grub-devel@gnu.org; Tue, 16 Nov 2021 03:10:04 -0500
+Received: from de-smtp-delivery-102.mimecast.com ([194.104.109.102]:46716)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1mmsvp-0006kl-O0
- for grub-devel@gnu.org; Tue, 16 Nov 2021 02:31:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1637047864;
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mmtXU-0003P9-GG
+ for grub-devel@gnu.org; Tue, 16 Nov 2021 03:10:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
+ s=mimecast20200619; t=1637050197;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=lBGmdtQGTZYZwlDqlWNfoXyw9ddum9DRaePOF0m7tsk=;
- b=fVVHtTeBgrsglVzq0cxdG0BJF7iXAW0kHL1hQgyxmaU24DwoLSkTTeaCTdX7DY1eyvMEkA
- 7h8VLSUyP2nOvHZ/+MPVu88BLSucxYvqGzkt5No9wcEECbBhVzcX5xpJrv5sKRntjP/H1W
- lRLGV2NS6VOHzj+3sHh/mhBAvoxbbQY=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-270-QvcugKp-NqmYlZ56E9_I7Q-1; Tue, 16 Nov 2021 02:29:52 -0500
-X-MC-Unique: QvcugKp-NqmYlZ56E9_I7Q-1
-Received: by mail-wm1-f72.google.com with SMTP id
- g80-20020a1c2053000000b003331a764709so801910wmg.2
- for <grub-devel@gnu.org>; Mon, 15 Nov 2021 23:29:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
- :content-language:to:references:from:in-reply-to
- :content-transfer-encoding;
- bh=lBGmdtQGTZYZwlDqlWNfoXyw9ddum9DRaePOF0m7tsk=;
- b=T8Jcf995W6ve4j8DHwRii2AG0/e7EUAhrdc7C+t9+/Xc4b3wMIkxWAbHppLDGHv5KU
- sf0A9nbu7ZnJfJAbd0pdf9GHmnSEmJAOZw06aSxUtJ/CkGJIPjuJRTITkSBvMgvoB5f3
- z+KJwg0W61LbGgXj+/9jlAdIbgYZRBfMq3N03pm7HRuLfvVDoucFrjXYrS57rMcyzNO5
- Su8QwRIFP84AjUZ7NfPabqg6FdyA6hWocwK1guhyleLRLcSuzliRhr7xdYG/SE87lJFs
- P05LTTEWTXBBToDCdjkMNmmrQg5p6+fAJEy1wbQlLxJpPgji0yjZj+rqF6u2TMD2iYTo
- 3G4A==
-X-Gm-Message-State: AOAM5332DVfGnAmyTGrjYwj85i5zoYYbFomoElvGUftRZeZAAtPcG3hm
- H+5HAhU+flbk9ocyL7OWl9XC3Rfro5fBqT5w9q3zk9HAvgJtqh3Zxl3/f+BhXXTIhyFJHQ6HfGs
- WfDzLyq1E1DkToykIVaTZQYdwJlFVtV/ZO5CeB2sD9wxrfIJHzvjIIWa0e/KKEQ==
-X-Received: by 2002:a1c:4681:: with SMTP id t123mr66406462wma.83.1637047791178; 
- Mon, 15 Nov 2021 23:29:51 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJzwBA4dJqdl9OMq1Ib6WhqxFdjRpquoJTP27rwEL8GAZYqKTVWEfJIs7BKYUHLkPt57T+7kkw==
-X-Received: by 2002:a1c:4681:: with SMTP id t123mr66406435wma.83.1637047790884; 
- Mon, 15 Nov 2021 23:29:50 -0800 (PST)
-Received: from [192.168.1.102] (91.pool90-171-47.dynamic.orange.es.
- [90.171.47.91])
- by smtp.gmail.com with ESMTPSA id v7sm16180850wrq.25.2021.11.15.23.29.50
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 15 Nov 2021 23:29:50 -0800 (PST)
-Message-ID: <efac8f2f-c7e5-2444-4744-30adcf7b13ac@redhat.com>
-Date: Tue, 16 Nov 2021 08:29:49 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.2.0
+ bh=0Ec79D1hMsBCfQt3iAP8KkX4hinqGKFKq9BIBOiGrcE=;
+ b=MFt1zs6qRg3GjDdTEshiWeW+Y+3d4EFGUAJqp5WPOnzbqbmdD7QTzkGVoGVzrHrL7LXh0k
+ rcdEgaIZQ3S+4ZIx0l5V0zWBmbWxYIcZE/Ifaqz4LHjLbQhjko1pAAfCw34NByJIlZt3YG
+ H+YzLfb5ATXKV/c7dhFuXd1wi/M1arQ=
+Received: from EUR04-DB3-obe.outbound.protection.outlook.com
+ (mail-db3eur04lp2054.outbound.protection.outlook.com [104.47.12.54]) (Using
+ TLS) by relay.mimecast.com with ESMTP id de-mta-1-LhTtqaiwN-uEAzCF4OMVjw-1;
+ Tue, 16 Nov 2021 09:09:55 +0100
+X-MC-Unique: LhTtqaiwN-uEAzCF4OMVjw-1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=kAvOUnOAFW7RK8r52ycOuwy3V6ckPVRj5+32VoL6ddy+sqkQe4tCjoS7dloWW32vP8oQYOstXdDnuQymNFN9ErgIGlLcM1HNUvpTrJdUx2DFOM2xVgGwmj24v+kYFhr08LqhFHcvL4meLt4WHu9pSNFWvPz5wSYo385u0b21TICeSL4Xmz402an0ncrMUo6CD0+sN7CY6T8HWX2ySlJP7SIyfSmh9nlyJxE+OTdoGzgFjUo7HCIKJNndanpeXbrDNqei4MwAqvxCZtzqbnbbk7GrD89qugTH0/H3wwWH6E+sCo7rKp9tP/yvojpjZUHIkO1rHWyaYsfantV5Je9aQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0Ec79D1hMsBCfQt3iAP8KkX4hinqGKFKq9BIBOiGrcE=;
+ b=EN0fi6eR8zhxCad/N96CKNHOf0lIXYkE/GyPCdfuy89QJoumvvSGfIHOSakq++5YsFZLCBPGxCUxLDh77XZpdNelrtWjtxLnnevWGZDXLpFsHGCCF9OSBJS3+IEdN13cpvGXt/kghiAXPgrEsAfL5A4poe2FwuXG3rFbj3CogKz3w7m54s9r8vnzW6Ps2n3+jeFg7uXrvGclK0zPML64+9TtRDe+JoseN9ZhQSfmqPrXlW0pcUN5yXDrF/dxuTc++BT6swciAUkz/f5U4LUCCtBju3Zf1ylJJaxtJPS208Eoj6S8XUbTmZjAIrNJYP0fl7nwbWUJL/WTodZeTTF6NA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=suse.com;
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
+ by DU2PR04MB8533.eurprd04.prod.outlook.com (2603:10a6:10:2d4::21)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4690.19; Tue, 16 Nov
+ 2021 08:09:55 +0000
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::a0d2:ba21:3a3f:6478]) by DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::a0d2:ba21:3a3f:6478%3]) with mapi id 15.20.4713.019; Tue, 16 Nov 2021
+ 08:09:55 +0000
+Date: Tue, 16 Nov 2021 16:09:49 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Diego Domingos <diegodo@linux.vnet.ibm.com>
 Subject: Re: [PATCH 0/2] ieee1275/powerpc: implement ofpath to enable hint
  feature for FC and dm devices
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Diego Domingos <diegodo@linux.vnet.ibm.com>
+Message-ID: <20211116080949.GA17545@mazu>
 References: <20201120184344.9281-1-diegodo@linux.vnet.ibm.com>
-From: Javier Martinez Canillas <javierm@redhat.com>
-In-Reply-To: <20201120184344.9281-1-diegodo@linux.vnet.ibm.com>
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -48
-X-Spam_score: -4.9
-X-Spam_bar: ----
-X-Spam_report: (-4.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.697,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- NICE_REPLY_A=-1.446, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
+ <efac8f2f-c7e5-2444-4744-30adcf7b13ac@redhat.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <efac8f2f-c7e5-2444-4744-30adcf7b13ac@redhat.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-ClientProxiedBy: HK2PR02CA0206.apcprd02.prod.outlook.com
+ (2603:1096:201:20::18) To DU2PR04MB9081.eurprd04.prod.outlook.com
+ (2603:10a6:10:2f0::13)
+MIME-Version: 1.0
+Received: from localhost (2001:b011:30d0:3d0b:6600:6aff:fe77:a7be) by
+ HK2PR02CA0206.apcprd02.prod.outlook.com (2603:1096:201:20::18) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.4690.19 via Frontend Transport; Tue, 16 Nov 2021 08:09:54 +0000
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 72b8894b-f443-4195-dc6f-08d9a8d8792c
+X-MS-TrafficTypeDiagnostic: DU2PR04MB8533:
+X-Microsoft-Antispam-PRVS: <DU2PR04MB8533D23655FC4B44098E7C8AAB999@DU2PR04MB8533.eurprd04.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:6790;
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: wh+t0h3eTKND0K2vueo7qOZ7n5tQTKpfCi7FSIgPXCVYnu2AG0L15qltLlK/HxrdUFcM5XM5JZSY6sgmPBfYa9FzPlzXiWdT9vMJO2A+ZfCvsC8TqoOQmzri2VNoPmmJxZiL/tylOMUZZix6b4JgTuN7UNHkVc6saUybn8DsnfDgUxh8tIzCkGntbgJgPlBBCJLhtL7KJHp5Q+IwCvAinG/9do0i6go5WKzQdpbvrHFghDl4OhigSLcp2872iGxLOk2k0E+JsA2PHwKB69bIS1g5MQE4Oo+l6fxx9V5BwBITSLtT8JWt8s78nO7ERwltUYCLu/PDumg58UyXLTP/4nGHPNa1diXYGBvZXdtYoURxjoKONWLR8yGhvXjk1YQOjqmlIQKikjNrNwmGpl9xXw8+D260iGv2R8Tb0J8S0HoFb4XFpSbosk0J67fUdGX+aIK0gB0BTlITedhzeznpNWXbeqtPztorrTRlo6aWYkXRZCbx6hnYvLf3TuoWJ2Nr0Wwb08iBng0umDnoOaA43mo5ERYpr6mv1xE6QJNco30YrgtEpMm/fl8Fg8EA2LRpFnb6LRpUsO0qKa9D/+/JqQJQBLbvlDtn1tX2BEJPHyIl4qT9EI7HErl7kfYXVpSMdyNyCJaZuDVcHto44CZrfRXc/Z6G4fHOu0vHmjPudpgXFfmtrk+/7+nnPsaJTlJ2wTzjBcnJNQNIg4ZGYFEr+kwY083cUTaCH3SjndL8FCY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(7916004)(366004)(4744005)(508600001)(6486002)(4326008)(2906002)(316002)(38100700002)(1076003)(966005)(6666004)(8936002)(53546011)(66946007)(66556008)(66476007)(86362001)(6496006)(186003)(33656002)(5660300002)(9686003)(6916009)(8676002)(33716001);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?dIOA008BdOVpWgbrqWTbkjHzJ/PdNPqLl2WFlZi3xeeJ2LSgdyAvyGl8nuqp?=
+ =?us-ascii?Q?ULtquhVfJ/qxfkRviMyUTJgq81Mfm7jKqqI8k9qdw1xG5mZvUXBOZqDLz5sV?=
+ =?us-ascii?Q?BLeNxlQ3EWReC8hHVJrdlZ+5BUWhioZJOxRfwXGq2IlHEZzxBWeAOubWFmYS?=
+ =?us-ascii?Q?Qu7aZ/YDmoKcq3Aa6YC0Nhrr8j1WpTYZrxKM21U/jiVA7zvxYVZRuZvWWrmz?=
+ =?us-ascii?Q?86nEzgYpW3tKL+f+pPv74713IkdZ+TpJHkp5LM7G8Etct7gUMyLcCBRJsop5?=
+ =?us-ascii?Q?vzhFHlHol90akAs3gTTIlfDK5zgEKsgJwJUeqFyyPOQuhPxnjEJVJmhPCehP?=
+ =?us-ascii?Q?KRsZ6Pqss02aOHnjOTQM/I0yDpu1bp8zRt3N/DCgND5DMTeA4eIrCvO6OAFD?=
+ =?us-ascii?Q?l/TW5Ef2IFMnvy9wB45+60PqXIQ2wXQAnVoz0O62Zr587mWPOOM5w9RiM9TB?=
+ =?us-ascii?Q?dP8x14GruyS08SOvburpUtYlA7GeDvYu4VNp/IaT6CwJWVbno1nzZ1NwPvu3?=
+ =?us-ascii?Q?Ppl/unvitMaTqaa4J6agdCaBaCQNqBbe1i7zmAn+IlEGIpJZk2Z3CLpVd8ao?=
+ =?us-ascii?Q?d0+ArLAjJCYG1yZq9yJMr8rgBw9xBn74eIjXEhVpgtld+oNXu2rzbf3cktL7?=
+ =?us-ascii?Q?wugQZQqNRHNF6uwkh+3ty5z6Kz7OAB3PjqdvHbsl0n/IUC61rFUBwZ2Jzxgo?=
+ =?us-ascii?Q?dZ4LSFdv4hlTZmEe/mofe7PdP4nHbZ/MwIbJhWDPZAI1VaXvww+1iUaxiyuL?=
+ =?us-ascii?Q?S/bk43G1Z3HxLIcRo73qVysukU4ImOLd+zWFJeqsYjLlz2zgW1V5DcXZ91tG?=
+ =?us-ascii?Q?zfDtHaNMhH3BlcO0wu+WAD/n2JAt5+C9bGGNaGehZdTB7TtYuCzUvhnkaEvH?=
+ =?us-ascii?Q?+oVekU4NOVi4KD9RyG4qkmq+kpESdZzejuzVhI5QFwGoII92SXqZZusZbeay?=
+ =?us-ascii?Q?5RzlZ0aVlLWrOIKOKgNTjxkW/LWsgXSlEiec3JRygN7DFSjr9PE1GuMeiYLD?=
+ =?us-ascii?Q?kbMHMUgS0aA4KF2tg4Ia+QNmt4phoki8A/uerAgsXQzZpk2r+xSy6thM/DJ+?=
+ =?us-ascii?Q?y8twylHwgIwFUAluxNkjHcjGDbIu0xgCm3ZzYA9VGbxXoD29Jr4Mutf803qj?=
+ =?us-ascii?Q?9maeJiOsHtC8dzJzo4g2+3wFodEfJ9NimTGTZ+kqcLgAHl857Dux1/gB//KF?=
+ =?us-ascii?Q?Z6jO3js/u4mnLe+EYhiRsMSK/F5ARUJgyBXcdKFNuWF2SGlglznGzIG7ecB+?=
+ =?us-ascii?Q?QV2+4GnVSabQ/9Zej97Ug3Uas2elDMF96hSDl3GbFL+ikADkWh7qRku6wxdp?=
+ =?us-ascii?Q?rOwqrAcWMYc7SXoMsHcq683JGEBxckW7QNzMRDaLcRKK7fPpk12ty2H/IQDr?=
+ =?us-ascii?Q?yWUZ5Zf2fCRi7A/MJQ0PivAboAyHc2wOCIZQyxKIs8oIWCmKFyrenZADBgH9?=
+ =?us-ascii?Q?LE7YNPGN5G890O47SBpwY8SWBHU76Ztd55yZZtRyiZ94mpyRGWjSZ/gh27Lb?=
+ =?us-ascii?Q?OvkMMN2ZDtP2ZAVjzyJuC329RTyiGxTH/h8xIE28AiP1sQ5+6GIKgYPPI1zC?=
+ =?us-ascii?Q?CarQHRi8MpidN/tG/FYA+qATaTOzAGOyTzEFFAYHlrFsc6WXC0gCzd8ahFbT?=
+ =?us-ascii?Q?rCOSSOc6V/w8fFPl7Asl2Fw=3D?=
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 72b8894b-f443-4195-dc6f-08d9a8d8792c
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Nov 2021 08:09:54.9957 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8l9k/ZnlJ5/2yEhj7x7lSAt5i0WwE/GJBJMUHAUA1o6z01/jYaVz0U0iTSdE+FfX
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8533
+Received-SPF: pass client-ip=194.104.109.102; envelope-from=mchang@suse.com;
+ helo=de-smtp-delivery-102.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -93,25 +138,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Nov 2021 07:31:07 -0000
+X-List-Received-Date: Tue, 16 Nov 2021 08:10:04 -0000
 
-Hello Diego,
-
-On 11/20/20 19:43, Diego Domingos wrote:
-> The grub-ofpathname and hint feature for ieee1275 are not working since there is no code implemented to get the information needed about fibre channel devices and device mapper.
+On Tue, Nov 16, 2021 at 08:29:49AM +0100, Javier Martinez Canillas wrote:
+> Hello Diego,
 > 
-> This patch series implements the codes for both groups of devices and with them we can get the --hint-ieee1275 working properly.
+> On 11/20/20 19:43, Diego Domingos wrote:
+> > The grub-ofpathname and hint feature for ieee1275 are not working since there is no code implemented to get the information needed about fibre channel devices and device mapper.
+> > 
+> > This patch series implements the codes for both groups of devices and with them we can get the --hint-ieee1275 working properly.
+> > 
 > 
+> We are using these patches in Fedora and RHEL for some time and
+> it does solve the mentioned issues.
+> 
+> Tested-by: Javier Martinez Canillas <javierm@redhat.com>
 
-We are using these patches in Fedora and RHEL for some time and
-it does solve the mentioned issues.
+Same with SUSE/openSUSE.
 
-Tested-by: Javier Martinez Canillas <javierm@redhat.com>
+Tested-by: Michael Chang <mchang@suse.com>
 
-Best regards,
--- 
-Javier Martinez Canillas
-Linux Engineering
-Red Hat
+Thanks,
+Michael
+
+> 
+> Best regards,
+> -- 
+> Javier Martinez Canillas
+> Linux Engineering
+> Red Hat
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
