@@ -1,60 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mmpMQ-0008L2-AN
-	for mharc-grub-devel@gnu.org; Mon, 15 Nov 2021 22:42:18 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:48284)
+	id 1mmpTG-000243-2E
+	for mharc-grub-devel@gnu.org; Mon, 15 Nov 2021 22:49:22 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:49446)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mmpMP-0008Ks-3J
- for grub-devel@gnu.org; Mon, 15 Nov 2021 22:42:17 -0500
-Received: from [2607:f8b0:4864:20::42c] (port=35642
- helo=mail-pf1-x42c.google.com)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mmpTE-00023n-JD
+ for grub-devel@gnu.org; Mon, 15 Nov 2021 22:49:20 -0500
+Received: from [2607:f8b0:4864:20::929] (port=42825
+ helo=mail-ua1-x929.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mmpMN-00051I-3U
- for grub-devel@gnu.org; Mon, 15 Nov 2021 22:42:16 -0500
-Received: by mail-pf1-x42c.google.com with SMTP id c4so16871781pfj.2
- for <grub-devel@gnu.org>; Mon, 15 Nov 2021 19:42:14 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mmpTC-0005qm-Li
+ for grub-devel@gnu.org; Mon, 15 Nov 2021 22:49:20 -0500
+Received: by mail-ua1-x929.google.com with SMTP id t13so39485388uad.9
+ for <grub-devel@gnu.org>; Mon, 15 Nov 2021 19:49:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=VvbAKoW6xQdhUqgWvE7g2BhTYMFKe59LGMSmEcXa9oo=;
- b=Eh93rRMf+Qq/r142wQ776j4jrYalED+5t3zkeYMKzbWlmL7VbGpoEVscw8G7ZC2XkL
- JLOfbqQpUTYUDJwsO7yL0S9hIGplffJ5N6PYGJZ0tEd4HrCLgdAze3XaQbfbzaSkyLD+
- vd04Pgx5RTebJ/4CX74aMzpbpw6DInKmJ9OAA=
+ bh=D0GjZ+vkCi2KR8JUIsklIEQjp7zV7Yf0jW6CkHSO2Rk=;
+ b=iZ+KhfricYlvAA7GIiClOQpTm33aqLvSgTufBlIYfc+ikGC6l74z9UIAzRHKPWZQ5W
+ C6A/k5xy7eElFcZSoy1ywR4NbHIjL7pMF0u6zzz3GRzuqKa89mmeZ4A5HnXO5zft0y0l
+ qL39bLuytAONRhamFWUB4fSEOXHI3uW/8+dFA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=VvbAKoW6xQdhUqgWvE7g2BhTYMFKe59LGMSmEcXa9oo=;
- b=Z5wYGLqSlISTYmuV4Q/Cmz9HbMMqCgCzbY8TtWvadOF7h+uCI/HjVQwvfhGRmc1nay
- i8OvthP23OTJKhaFis7TrgeMI6AzTOnBWBPklYmu45qmXs8Ds2/AzG0/Co4ZJgUxB3ue
- E1s6jDbHqRn/uJtTDtKcTrIbQ7N1DPTyIp77tOUeX3v0f1I0nAXU1m3enSfAzVY0OW1l
- PfKM7GstKxYksj3SgMGTF6moXFyJf/2i/HirK52RIpRRplufuBywOnIdw0gB/ixJdlpK
- qQ1eLzqqj58N6lN1GqtLc68AwQmrnZ0ik1hK9cSF+rjvHc/LhVEXthghEVho5sVoYQgp
- IDhQ==
-X-Gm-Message-State: AOAM530Y4GvZmjyxa1BhkHjOoqTtwOwL+hGaYw2CSrRY6xAZeqCliLe5
- GTnozxGKubCA0B6hirk27tZFZNPBVU7TOw==
-X-Google-Smtp-Source: ABdhPJx+ZyDeh5R8+uV2XN1UB6BgS71Ru9EVW4txnU/z3h3NSVriy1FtiyFNrSGgEtvHnMPj6pHAVw==
-X-Received: by 2002:a65:40c3:: with SMTP id u3mr2863120pgp.160.1637034132990; 
- Mon, 15 Nov 2021 19:42:12 -0800 (PST)
+ bh=D0GjZ+vkCi2KR8JUIsklIEQjp7zV7Yf0jW6CkHSO2Rk=;
+ b=fgztHgnnPIaz4V4/EznH8dHmP3oDnQR4erOQPLULGoDlMxDJG5BD59kO0RdJusDKQt
+ OmqJKlrLtmT4cqRo1hVAOEethspwVZS3HCERSPZQTF3Z0WF0k0x4qN3fV30ETiLbYr7G
+ 0/g7d1I1knVPML/my87pt6f/7wDgs+RxtQwH8gUcrwYoamjvZj1BS3vuO03etosUcIVt
+ 5ne/Yd+iFvNhqjSkPUAaocZOXRH01YxvBWlWOYItDa+KGYjD+Zo3fgZyU1tC58ROe3y1
+ 7kDzY3CgAS4DoKDTzfaU2745ZZS0K+mKQrqmBdaXsccgafzy1RfPRXQiVQwX2ApPL53J
+ je6g==
+X-Gm-Message-State: AOAM532p0vDfDqeNSy5/s7GUMyLJjDI+I0IWUsBsWG2GmwegfuG/8XGX
+ FcjhKMHrC+PTQFKpYqm2AGh8RUV0yLDCTQ==
+X-Google-Smtp-Source: ABdhPJz41oAxvK+v7k/1qfzYYi37N0hX7xXeHaKNzCMwPL/tY9YisKyN/mlFMQEk02l78kq3dfEvgg==
+X-Received: by 2002:a17:902:7c13:b0:142:3599:74c5 with SMTP id
+ x19-20020a1709027c1300b00142359974c5mr29167914pll.67.1637034136113; 
+ Mon, 15 Nov 2021 19:42:16 -0800 (PST)
 Received: from localhost ([2001:4479:e000:e400:390c:7b17:9641:ce9d])
- by smtp.gmail.com with ESMTPSA id p19sm18675768pfo.92.2021.11.15.19.42.12
+ by smtp.gmail.com with ESMTPSA id o11sm12923887pgh.91.2021.11.15.19.42.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 15 Nov 2021 19:42:12 -0800 (PST)
+ Mon, 15 Nov 2021 19:42:15 -0800 (PST)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 1/2] powerpc-ieee1275: load grub at 8MB, not 2MB
-Date: Tue, 16 Nov 2021 14:42:04 +1100
-Message-Id: <20211116034205.463101-2-dja@axtens.net>
+Subject: [PATCH 2/2] ieee1275: set real-base in the PowerPC IEEE1275 Note to
+ 32MB
+Date: Tue, 16 Nov 2021 14:42:05 +1100
+Message-Id: <20211116034205.463101-3-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20211116034205.463101-1-dja@axtens.net>
 References: <20211116034205.463101-1-dja@axtens.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::42c
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::929
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
- envelope-from=dja@axtens.net; helo=mail-pf1-x42c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::929;
+ envelope-from=dja@axtens.net; helo=mail-ua1-x929.google.com
 X-Spam_score_int: -12
 X-Spam_score: -1.3
 X-Spam_bar: -
@@ -74,171 +75,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Nov 2021 03:42:17 -0000
+X-List-Received-Date: Tue, 16 Nov 2021 03:49:20 -0000
 
-RHEL9.0 builds were failing to boot with bizzare errors about module
-licensing.
+Background
+----------
 
-This was first reported under PFW but reproduces under SLOF.
+Figuring out how to lay out memory in powerpc OpenFirmware is a bit
+of a complicate dance.
 
-What is going wrong?
---------------------
+Firstly, firmware needs to reserve a little bit of space for things
+like interrupt vectors that live at a fixed address. This is usually
+0x4000 bytes. PFW calls this "stage 1" (of the firmware, not the
+bootloader!)
 
-Much debugging later, it turned out that this was because their image was
-greater than 2MB - 16KB in size:
+As discussed in the previous patch, the ELF image is loaded at
+'load-base' before it's unpacked. load-base is, by default, set at the
+end of stage 1. From there, the ELF loader unpacks the binary to
+wherever the program headers say and the program is executed.
 
- - The core.elf was 2126152 = 0x207148 bytes in size with the following
-   program headers (per readelf):
+Next in memory, we need space for the rest of firmware. (PFW calls
+this "stage 2" of firmware.) The starting address begins at
+'real-base'.* We need to not run past real-base when loading our ELF
+binary.
 
-Entry point 0x200000
-There are 4 program headers, starting at offset 52
+load-base and real-base have defaults from firmware, and may be
+configurable in various ways.
 
-Program Headers:
-  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  LOAD           0x000160 0x00200000 0x00200000 0x21f98 0x2971c RWE 0x8
-  GNU_STACK      0x0220f8 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
-  LOAD           0x0220f8 0x00232000 0x00232000 0x1e4e50 0x1e4e50 RWE 0x4
-  NOTE           0x206f48 0x00000000 0x00000000 0x00200 0x00000 R   0x4
+On PFW:
 
- - SLOF places the ELF file at 0x4000 (after the reserved space for
-   interrupt handlers etc.) upwards. The image was 2126152 = 0x207148
-   bytes in size, so it runs from 0x4000 - 0x20b148. We'll call 0x4000 the
-   load address.
+ - real-base defaults to 12MB (0xc00000)
 
-0x0        0x4000         0x20b148
- |----------|--------------|
- | reserved | ELF contents |
+ - real-base is configurable with the IEEE1275 ELF note.
 
- - SLOF then copies the first LOAD program header (for .text). That runs
-   for 0x21f98 bytes. It runs from
-      (load addr + 0x160) to (load addr + 0x160 + 0x21f98)
-    = 0x4160 to 0x260f8
-   and we copy it to 0x200000 to 0x221f98. This overwrites the end of the
-   image:
+ - a proprietary OS bootloader configures real-base to
+   0x2000000 (32MB).
 
-0x0       0x4000     0x200000        0x221f98
- |----------|------------|---------------|
- | reserved | ELF cont.. | .text section |
+On SLOF:
 
- - SLOF zeros the bss up to PhysAddr + MemSize = 0x22971c
+ - real-base is set dynamically towards the end of accessible memory.
 
-0x0       0x4000      0x200000       0x221f98 0x22971c
- |----------|------------|---------------|--------|
- | reserved | ELF cont.. | .text section | bss 0s |
+ - real-base is not configurable.
 
- - SLOF then goes to fulfil the next LOAD header (for mods), which is
-   for 0x1e4e50 bytes. We copy from
-      (load addr + 0x220f8) to (load addr + 0x220f8 + 0x1e4e50)
-    = 0x260f8 to 0x20af48
-   and we copy it to 0x232000 to 0x416e50:
+On 32-bit, I'm not sure quite what the story is. I don't have any
+32-bit Apple hardware to test with. However, with this change, grub
+still loads and runs, including when I hack up the tests to install
+the note by default.
 
-0x0       0x4000      0x200000       0x221f98 0x22971c
- |----------|------------|---------------|--------|
- | reserved | ELF cont.. | .text section | bss 0s |
-               |-------------|
-               | copied area |
-            0x260f8      0x20af48
+* I'm assuming here that the firmware doesn't do virtual mode. This is
+true on Power for both PFW and SLOF; Apple OF implementations may do
+things differently.
 
-   This goes poorly:
+Moving real-base
+----------------
 
-0x0       0x4000      0x200000       0x221f98 0x22971c 0x232000 0x40bf08      0x416e50
- |----------|------------|---------------|--------|-----|-----------|-------------|
- | reserved | ELF cont.. | .text section | bss 0s | pad | some mods | .text start |
+To account for growing grub binary sizes, we want to try to expand the
+amount of memory that we have to work with. We have the following
+constraints and inputs:
 
-This matches the observations on the running system - 0x40bf08 was where
-the contents of memory no longer matched the contents of the ELF file.
+ - A good practical limit for the size of the grub binary is 8MB, as
+   that's about the size of the PReP partition on a number of distro
+   setups. (See previous patch.)
 
-This was reported as a license verification failure on SLOF as the
-last module's .module_license section fell past where the corruption
-began.
+ - We also want things to work if people forget to include the
+   note. Even if distros build it in to signed images, people
+   running grub-install will probably forget to set it and we don't
+   want to break their systems. (Helpfully, if you're running
+   grub-install manually there's a decent chance you're not building
+   in a bunch of modules so things are likely to be smaller anyway.)
 
-load-base
----------
+ - We want to avoid doing anything too novel with enterprise software.
 
-From LoPAR:
+So when the note is included, set real-base to 32MB.
 
-B.10.1 Load Address
+Results
+-------
 
-  The client’s load address is specified by the value of the load-base
-  Configuration Variable. The value of load-base defines the default
-  load address for client programs when using the load
-  method. Load-base shall be a real address in real mode or a virtual
-  address in virtual mode. Note that this address represents the area,
-  within the first LMB, into which the client program file will be
-  read by load; it does not correspond to the addresses at which the
-  program will be executed. All of physical memory from load-base to
-  either the start of OF physical memory or the end of physical
-  memory, whichever comes first, shall be available for loading the
-  client program.
+This means that:
 
-    Note: The load-base address represents the area into which the
-          client program will be read by load and does not correspond
-          to the address at which the program will be executed.
+ - The ELF file will be loaded at 0x4000 and have just short of 8MB to
+   fit into. (This is entirely the work of the previous patch - the
+   8MB limitation is because we now load at 8MB instead of 2MB.)
 
-We can specify load-base via setting a configuration variable, via
-CAS, or via an 1275 PowerPC Note.
+ - Nothing changes on SLOF, because SLOF ignores the note. We have
+   oodles of space in SLOF.
 
-We can indeed override load-base and successfully load such a binary
-in SLOF. Drop to the OF shell and run:
+ - On PFW when the note is not installed, we have about 4MB of space
+   for ELF loader to put the program into (the gap between 8MB and the
+   default real-base of 12MB). This is well more than any current grub
+   image uses.
 
-0 > a000000 to load-base-override
-0 > boot
-
-Sadly, asking people to drop to OF is not a super practical
-solution. SLOF ignores the 1275 PowerPC Note, which is the only thing
-we can (sanely) set in grub rather than in OF.
-
-PFW's load-base also defaults to 0x4000 but will honour the note. (The
-PFW team has been asking me to get grub to include the note and set
-appropriate values. See the next patch.)
-
-Fixing this
------------
-
-Unless I'm mistaken, if we want backwards compat with SLOF, we will
-need to change grub so that we ask the linker instruct the loader to
-load the program data somewhere else, giving us more headroom for the
-ELF image.
-
-This is fairly straight-forward to do. I've picked 8MB as that's a
-fairly common size for the PReP partition. We could potentially pick
-4MB, I think I've seen some partitions that size too.
-
-The tests with powerpc32 using the OpenBIOS OF implementation seem to
-still work. I have no 32-bit Apple hardware to test on.
+ - On PFW when the note _is_ installed, we will have about 24MB of
+   space to put the program bits into. This is well more than we're
+   likely to use unless people start putting very large arrays in BSS,
+   but it means we're aligned with a proprietary bootloader and
+   therefore we can be assured that some testing has been done.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/Makefile.core.def | 2 +-
- include/grub/offsets.h      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ util/grub-mkimagexx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 8022e1c0a794..ce338def0f84 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -89,7 +89,7 @@ kernel = {
-   i386_xen_pvh_ldflags     = '$(TARGET_IMG_BASE_LDOPT),0x100000';
- 
-   mips_loongson_ldflags    = '-Wl,-Ttext,0x80200000';
--  powerpc_ieee1275_ldflags = '-Wl,-Ttext,0x200000';
-+  powerpc_ieee1275_ldflags = '-Wl,-Ttext,0x800000';
-   sparc64_ieee1275_ldflags = '-Wl,-Ttext,0x4400';
-   mips_arc_ldflags    = '-Wl,-Ttext,$(TARGET_LINK_ADDR)';
-   mips_qemu_mips_ldflags    = '-Wl,-Ttext,0x80200000';
-diff --git a/include/grub/offsets.h b/include/grub/offsets.h
-index 871e1cd4c38c..8b2d6ab971be 100644
---- a/include/grub/offsets.h
-+++ b/include/grub/offsets.h
-@@ -63,7 +63,7 @@
- #define GRUB_KERNEL_SPARC64_IEEE1275_LINK_ADDR 0x4400
- 
- #define GRUB_KERNEL_POWERPC_IEEE1275_LINK_ALIGN 4
--#define GRUB_KERNEL_POWERPC_IEEE1275_LINK_ADDR 0x200000
-+#define GRUB_KERNEL_POWERPC_IEEE1275_LINK_ADDR 0x800000
- 
- #define GRUB_KERNEL_MIPS_LOONGSON_LINK_ADDR         0x80200000
- 
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index d78fa3e53308..2ac40b82a22d 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -467,7 +467,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr->header.n_type = grub_host_to_target32 (GRUB_IEEE1275_NOTE_TYPE);
+       strcpy (note_ptr->name, GRUB_IEEE1275_NOTE_NAME);
+       note_ptr->descriptor.real_mode = grub_host_to_target32 (0xffffffff);
+-      note_ptr->descriptor.real_base = grub_host_to_target32 (0x00c00000);
++      note_ptr->descriptor.real_base = grub_host_to_target32 (0x02000000);
+       note_ptr->descriptor.real_size = grub_host_to_target32 (0xffffffff);
+       note_ptr->descriptor.virt_base = grub_host_to_target32 (0xffffffff);
+       note_ptr->descriptor.virt_size = grub_host_to_target32 (0xffffffff);
 -- 
 2.32.0
 
