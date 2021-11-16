@@ -1,66 +1,86 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mmpU4-0002gw-Do
-	for mharc-grub-devel@gnu.org; Mon, 15 Nov 2021 22:50:12 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:49550)
+	id 1mmsvs-00079Y-Sg
+	for mharc-grub-devel@gnu.org; Tue, 16 Nov 2021 02:31:08 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53222)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mmpU3-0002go-Oz
- for grub-devel@gnu.org; Mon, 15 Nov 2021 22:50:11 -0500
-Received: from [2607:f8b0:4864:20::933] (port=42841
- helo=mail-ua1-x933.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mmpU2-0005ur-8d
- for grub-devel@gnu.org; Mon, 15 Nov 2021 22:50:11 -0500
-Received: by mail-ua1-x933.google.com with SMTP id t13so39488762uad.9
- for <grub-devel@gnu.org>; Mon, 15 Nov 2021 19:50:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=R29OxiaE/UWzznokl5RbZlvsolecrggEZgcDFqhAhOQ=;
- b=KtMJuPXOWwMyuhUTWt91ts4GZyisloWAl9zoaWLhdNJ0eJ7l5Ir+IC8wkrzSU4HICO
- pngUGyEechiTc3BtJ8zev6XvgZTsgM7cs1f8CA2pcqCIjnkChVGM3zCYrP2p7lhDyHaQ
- j4EREtbXXNSeEPMPNj+SyPH7zq8ICCDF196j4=
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1mmsvr-00077N-Dy
+ for grub-devel@gnu.org; Tue, 16 Nov 2021 02:31:07 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:22945)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1mmsvp-0006kl-O0
+ for grub-devel@gnu.org; Tue, 16 Nov 2021 02:31:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1637047864;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=lBGmdtQGTZYZwlDqlWNfoXyw9ddum9DRaePOF0m7tsk=;
+ b=fVVHtTeBgrsglVzq0cxdG0BJF7iXAW0kHL1hQgyxmaU24DwoLSkTTeaCTdX7DY1eyvMEkA
+ 7h8VLSUyP2nOvHZ/+MPVu88BLSucxYvqGzkt5No9wcEECbBhVzcX5xpJrv5sKRntjP/H1W
+ lRLGV2NS6VOHzj+3sHh/mhBAvoxbbQY=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-270-QvcugKp-NqmYlZ56E9_I7Q-1; Tue, 16 Nov 2021 02:29:52 -0500
+X-MC-Unique: QvcugKp-NqmYlZ56E9_I7Q-1
+Received: by mail-wm1-f72.google.com with SMTP id
+ g80-20020a1c2053000000b003331a764709so801910wmg.2
+ for <grub-devel@gnu.org>; Mon, 15 Nov 2021 23:29:52 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
+ :content-language:to:references:from:in-reply-to
  :content-transfer-encoding;
- bh=R29OxiaE/UWzznokl5RbZlvsolecrggEZgcDFqhAhOQ=;
- b=UYHdzXkUer0POByPF4HwYRFS6krms6sasA4Um7WCOyZGwN4f+0ZI8EjgEkUl0FnDkJ
- s9I5kao2JZJIDr39+DG6/SCzZnIvUA3q7URr3JtbHSY15932/zPCAQG3xHALcvj2m9yJ
- axJJ5fF/D+z51hL+J1Bz+JTta5WIp/iZAWVnf3trG3cn+0hk2Sh1GinvZdt2Azk2k2Aa
- TKMPGu3u+SwiApIH/1PoAt//NVsDTWZQpjbAkPWX3pluALHy1KwLpGCprYCiOLunQO5I
- J+yAVcSdKx+p3i4aLj0ndDGIcZcnpct/wLKGkm9LgjiPQHYzHDRrxL6xsZu8g1ORiGGm
- b9PQ==
-X-Gm-Message-State: AOAM530Qla0jPJJ7ausTw5JfxAtlJLsfUN5Zeol9aklWTOpcj9y9FOp7
- OgCQSE903fkNNd8ZP88louikH27+/WgABg==
-X-Google-Smtp-Source: ABdhPJwti0OnaYai8CHkg6NTloINg66P8v9nK7ccqzNL5skvj9cwVkTYw5eDZJ8rr5+KBGE5QLBLzQ==
-X-Received: by 2002:a17:902:ba84:b0:142:5514:8dd7 with SMTP id
- k4-20020a170902ba8400b0014255148dd7mr41603203pls.87.1637034129623; 
- Mon, 15 Nov 2021 19:42:09 -0800 (PST)
-Received: from localhost ([2001:4479:e000:e400:390c:7b17:9641:ce9d])
- by smtp.gmail.com with ESMTPSA id p188sm16685760pfg.102.2021.11.15.19.42.08
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 15 Nov 2021 19:42:09 -0800 (PST)
-From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
-Cc: Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 0/2] powerpc-ieee1275: support larger core.elf images
-Date: Tue, 16 Nov 2021 14:42:03 +1100
-Message-Id: <20211116034205.463101-1-dja@axtens.net>
-X-Mailer: git-send-email 2.32.0
+ bh=lBGmdtQGTZYZwlDqlWNfoXyw9ddum9DRaePOF0m7tsk=;
+ b=T8Jcf995W6ve4j8DHwRii2AG0/e7EUAhrdc7C+t9+/Xc4b3wMIkxWAbHppLDGHv5KU
+ sf0A9nbu7ZnJfJAbd0pdf9GHmnSEmJAOZw06aSxUtJ/CkGJIPjuJRTITkSBvMgvoB5f3
+ z+KJwg0W61LbGgXj+/9jlAdIbgYZRBfMq3N03pm7HRuLfvVDoucFrjXYrS57rMcyzNO5
+ Su8QwRIFP84AjUZ7NfPabqg6FdyA6hWocwK1guhyleLRLcSuzliRhr7xdYG/SE87lJFs
+ P05LTTEWTXBBToDCdjkMNmmrQg5p6+fAJEy1wbQlLxJpPgji0yjZj+rqF6u2TMD2iYTo
+ 3G4A==
+X-Gm-Message-State: AOAM5332DVfGnAmyTGrjYwj85i5zoYYbFomoElvGUftRZeZAAtPcG3hm
+ H+5HAhU+flbk9ocyL7OWl9XC3Rfro5fBqT5w9q3zk9HAvgJtqh3Zxl3/f+BhXXTIhyFJHQ6HfGs
+ WfDzLyq1E1DkToykIVaTZQYdwJlFVtV/ZO5CeB2sD9wxrfIJHzvjIIWa0e/KKEQ==
+X-Received: by 2002:a1c:4681:: with SMTP id t123mr66406462wma.83.1637047791178; 
+ Mon, 15 Nov 2021 23:29:51 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJzwBA4dJqdl9OMq1Ib6WhqxFdjRpquoJTP27rwEL8GAZYqKTVWEfJIs7BKYUHLkPt57T+7kkw==
+X-Received: by 2002:a1c:4681:: with SMTP id t123mr66406435wma.83.1637047790884; 
+ Mon, 15 Nov 2021 23:29:50 -0800 (PST)
+Received: from [192.168.1.102] (91.pool90-171-47.dynamic.orange.es.
+ [90.171.47.91])
+ by smtp.gmail.com with ESMTPSA id v7sm16180850wrq.25.2021.11.15.23.29.50
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 15 Nov 2021 23:29:50 -0800 (PST)
+Message-ID: <efac8f2f-c7e5-2444-4744-30adcf7b13ac@redhat.com>
+Date: Tue, 16 Nov 2021 08:29:49 +0100
 MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.2.0
+Subject: Re: [PATCH 0/2] ieee1275/powerpc: implement ofpath to enable hint
+ feature for FC and dm devices
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Diego Domingos <diegodo@linux.vnet.ibm.com>
+References: <20201120184344.9281-1-diegodo@linux.vnet.ibm.com>
+From: Javier Martinez Canillas <javierm@redhat.com>
+In-Reply-To: <20201120184344.9281-1-diegodo@linux.vnet.ibm.com>
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::933
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::933;
- envelope-from=dja@axtens.net; helo=mail-ua1-x933.google.com
-X-Spam_score_int: -12
-X-Spam_score: -1.3
-X-Spam_bar: -
-X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -48
+X-Spam_score: -4.9
+X-Spam_bar: ----
+X-Spam_report: (-4.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.697,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-1.446, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -73,34 +93,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Nov 2021 03:50:12 -0000
+X-List-Received-Date: Tue, 16 Nov 2021 07:31:07 -0000
 
-Red Hat recently experienced an issue which I narrowed down to using a
-grub core.elf image that was too big: the current limit is just under
-2MB.
+Hello Diego,
 
-These are two patches that fix the issue and attempt to future proof
-the area.
+On 11/20/20 19:43, Diego Domingos wrote:
+> The grub-ofpathname and hint feature for ieee1275 are not working since there is no code implemented to get the information needed about fibre channel devices and device mapper.
+> 
+> This patch series implements the codes for both groups of devices and with them we can get the --hint-ieee1275 working properly.
+> 
 
-With these patches, the maximum size will be:
+We are using these patches in Fedora and RHEL for some time and
+it does solve the mentioned issues.
 
- - SLOF, or PFW with the PowerPC IEEE1275 note: just under 8MB
- - PFW without the PowerPC IEEE1275 note: a bit under 4MB
+Tested-by: Javier Martinez Canillas <javierm@redhat.com>
 
-As such, I recommend people building large grub images for Power
-systems (such as secure bootable images) build with the PowerPC
-IEEE1275 note from now on.
-
-Daniel Axtens (2):
-  powerpc-ieee1275: load grub at 8MB, not 2MB
-  ieee1275: set real-base in the PowerPC IEEE1275 Note to 32MB
-
- grub-core/Makefile.core.def | 2 +-
- include/grub/offsets.h      | 2 +-
- util/grub-mkimagexx.c       | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
+Best regards,
 -- 
-2.32.0
+Javier Martinez Canillas
+Linux Engineering
+Red Hat
 
 
