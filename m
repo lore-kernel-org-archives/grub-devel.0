@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mni4F-00008w-7m
-	for mharc-grub-devel@gnu.org; Thu, 18 Nov 2021 09:07:11 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:39446)
+	id 1mniMN-0007Qs-Ea
+	for mharc-grub-devel@gnu.org; Thu, 18 Nov 2021 09:25:55 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:44480)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mni4D-0008VT-HX
- for grub-devel@gnu.org; Thu, 18 Nov 2021 09:07:09 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:33268)
+ id 1mniMM-0007Qg-7q
+ for grub-devel@gnu.org; Thu, 18 Nov 2021 09:25:54 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:33303)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mni4B-0008Oj-Ii
- for grub-devel@gnu.org; Thu, 18 Nov 2021 09:07:09 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58392 "EHLO
+ id 1mniMJ-0003dS-L9
+ for grub-devel@gnu.org; Thu, 18 Nov 2021 09:25:53 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58416 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2116970AbhKROG6 (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 18 Nov 2021 15:06:58 +0100
+ id S2121316AbhKROZq (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 18 Nov 2021 15:25:46 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 18 Nov 2021 15:06:56 +0100
+Date: Thu, 18 Nov 2021 15:25:44 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Patrick Steinhardt <ps@pks.im>,
  James Bottomley <James.Bottomley@HansenPartnership.com>
-Subject: Re: [PATCH v3 3/4] cryptodisk: Move global variables into
- grub_cryptomount_args struct
-Message-ID: <20211118140656.sfwyvqt3nq5ec77g@tomti.i.net-space.pl>
+Subject: Re: [PATCH v3 4/4] cryptodisk: Remove unneeded found_uuid from
+ cryptomount args
+Message-ID: <20211118142544.t3z3fvsrnpca5jfb@tomti.i.net-space.pl>
 References: <cover.1634081029.git.development@efficientek.com>
- <fed38b3dc76fdbc70d4d0907715211c30aa9bc06.1634081029.git.development@efficientek.com>
+ <85470992977ad3ed88903e03f8c38b0ef9784106.1634081029.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <fed38b3dc76fdbc70d4d0907715211c30aa9bc06.1634081029.git.development@efficientek.com>
+In-Reply-To: <85470992977ad3ed88903e03f8c38b0ef9784106.1634081029.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,267 +52,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Nov 2021 14:07:09 -0000
+X-List-Received-Date: Thu, 18 Nov 2021 14:25:54 -0000
 
-On Tue, Oct 12, 2021 at 06:26:28PM -0500, Glenn Washburn wrote:
+On Tue, Oct 12, 2021 at 06:26:29PM -0500, Glenn Washburn wrote:
+> The member found_uuid was never used by the crypto-backends, but was used to
+
+Ha! Could you make this patch second in this patch series? Then we could
+avoid carrying over have_it/found_uuid cruft over succeeding patches.
+
+> determine if a crypto-backend successfully mounted a cryptodisk with a given
+> uuid. This is not needed however, because grub_device_iterate will return 1
+> iff grub_cryptodisk_scan_device returns 1. And grub_cryptodisk_scan_device
+
+s/iff/if/
+
+> will only return 1 if a search_uuid has been specified and a cryptodisk was
+> successfully setup by a crypto-backend. So the return value of
+> grub_cryptodisk_scan_device is almost equivalent to found_uuid, with the
+> exception of the case where a mount is requested or an already opened
+> crypto device.
+>
+> With this change grub_device_iterate will return 1 when
+
+I like if you add "()" to function names in comments, etc.
+
+> grub_cryptodisk_scan_device when a crypto device is successfully decrypted
+
+I think one "when" is redundant here. Or something else is wrong.
+
+> or when the source device has already been successfully opened. Prior to
+> this change, trying to mount an already successfully opened device would
+> trigger an error with the message "no such cryptodisk found", which is at
+> best misleading. The mount should silently succeed in this case, which is
+> what happens with this patch.
+>
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 > ---
->  grub-core/disk/cryptodisk.c | 26 +++++++++-----------------
->  grub-core/disk/geli.c       |  9 ++++-----
->  grub-core/disk/luks.c       | 11 +++++------
->  grub-core/disk/luks2.c      |  6 +++---
->  include/grub/cryptodisk.h   | 10 ++++++++--
->  5 files changed, 29 insertions(+), 33 deletions(-)
+>  grub-core/disk/cryptodisk.c | 9 ++++-----
+>  include/grub/cryptodisk.h   | 1 -
+>  2 files changed, 4 insertions(+), 6 deletions(-)
 >
 > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index a5f7b860c..5b38606ed 100644
+> index 5b38606ed..8e5277314 100644
 > --- a/grub-core/disk/cryptodisk.c
 > +++ b/grub-core/disk/cryptodisk.c
-> @@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
->
->  #endif
->
-> -static int check_boot, have_it;
-> -static char *search_uuid;
-> -
->  static void
->  cryptodisk_close (grub_cryptodisk_t dev)
->  {
-> @@ -1014,7 +1011,7 @@ grub_cryptodisk_scan_device_real (const char *name,
->
->    FOR_CRYPTODISK_DEVS (cr)
->    {
-> -    dev = cr->scan (source, search_uuid, check_boot);
-> +    dev = cr->scan (source, cargs);
->      if (grub_errno)
->        return grub_errno;
->      if (!dev)
-> @@ -1049,7 +1046,7 @@ grub_cryptodisk_scan_device_real (const char *name,
+> @@ -1046,8 +1046,6 @@ grub_cryptodisk_scan_device_real (const char *name,
 >
 >      grub_cryptodisk_insert (dev, name, source);
 >
-> -    have_it = 1;
-> +    cargs->found_uuid = 1;
-
-Please say in the commit message you are changing variable/member name too.
-Or maybe it would be better if you do this in separate patch.
-
+> -    cargs->found_uuid = 1;
+> -
 >      goto cleanup;
 >    }
-> @@ -1091,7 +1088,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev, const char *cheat)
->
->    FOR_CRYPTODISK_DEVS (cr)
->    {
-> -    dev = cr->scan (source, search_uuid, check_boot);
-> +    dev = cr->scan (source, NULL);
->      if (grub_errno)
->        return grub_errno;
->      if (!dev)
-> @@ -1135,7 +1132,7 @@ grub_cryptodisk_scan_device (const char *name,
+>    goto cleanup;
+> @@ -1132,7 +1130,7 @@ grub_cryptodisk_scan_device (const char *name,
 >
 >    if (err)
 >      grub_print_error ();
-> -  return have_it && search_uuid ? 1 : 0;
-> +  return (cargs->found_uuid && cargs->search_uuid) ? 1 : 0;
+> -  return (cargs->found_uuid && cargs->search_uuid) ? 1 : 0;
+> +  return (!err && cargs->search_uuid) ? 1 : 0;
 
-I think this should be enough:
-  return (cargs->found_uuid && cargs->search_uuid != NULL)
+err == GRUB_ERR_NONE && cargs->search_uuid != NULL
 
 >  }
 >
 >  static grub_err_t
-> @@ -1153,7 +1150,6 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
->        cargs.key_len = grub_strlen (state[3].arg);
->      }
+> @@ -1152,6 +1150,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
 >
-> -  have_it = 0;
-
-cargs->found_uuid = 0?
-
 >    if (state[0].set) /* uuid */
 >      {
+> +      int found_uuid = 0;
+
+Zero initialization seems redundant here.
+
 >        grub_cryptodisk_t dev;
-> @@ -1166,21 +1162,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
->  	  return GRUB_ERR_NONE;
->  	}
 >
-> -      check_boot = state[2].set;
-> -      search_uuid = args[0];
-> +      cargs.check_boot = state[2].set;
-> +      cargs.search_uuid = args[0];
->        grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-> -      search_uuid = NULL;
-
-cargs.search_uuid = NULL?
-
-> -      if (!have_it)
-> +      if (!cargs.found_uuid)
+>        dev = grub_cryptodisk_get_by_uuid (args[0]);
+> @@ -1164,9 +1163,9 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>
+>        cargs.check_boot = state[2].set;
+>        cargs.search_uuid = args[0];
+> -      grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
+> +      found_uuid = grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
+>
+> -      if (!cargs.found_uuid)
+> +      if (!found_uuid)
 >  	return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such cryptodisk found");
 >        return GRUB_ERR_NONE;
 >      }
->    else if (state[1].set || (argc == 0 && state[2].set)) /* -a|-b */
->      {
-> -      search_uuid = NULL;
-> -      check_boot = state[2].set;
-> +      cargs.check_boot = state[2].set;
->        grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-> -      search_uuid = NULL;
-
-Ditto. If this is correct then I think it should be shortly explained in
-the commit message why you can drop these assignments.
-
->        return GRUB_ERR_NONE;
->      }
->    else
-> @@ -1192,8 +1185,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
->        char *disklast = NULL;
->        grub_size_t len;
->
-> -      search_uuid = NULL;
-
-Ditto.
-
-> -      check_boot = state[2].set;
-> +      cargs.check_boot = state[2].set;
->        diskname = args[0];
->        len = grub_strlen (diskname);
->        if (len && diskname[0] == '(' && diskname[len - 1] == ')')
-> diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-> index 32f34d5c3..32d35521b 100644
-> --- a/grub-core/disk/geli.c
-> +++ b/grub-core/disk/geli.c
-> @@ -240,8 +240,7 @@ grub_util_get_geli_uuid (const char *dev)
->  #endif
->
->  static grub_cryptodisk_t
-> -configure_ciphers (grub_disk_t disk, const char *check_uuid,
-> -		   int boot_only)
-> +configure_ciphers (grub_disk_t disk, grub_cryptomount_args_t cargs)
->  {
->    grub_cryptodisk_t newdev;
->    struct grub_geli_phdr header;
-> @@ -289,7 +288,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
->        return NULL;
->      }
->
-> -  if (boot_only && !(grub_le_to_cpu32 (header.flags) & GRUB_GELI_FLAGS_BOOT))
-> +  if (cargs->check_boot && !(grub_le_to_cpu32 (header.flags) & GRUB_GELI_FLAGS_BOOT))
->      {
->        grub_dprintf ("geli", "not a boot volume\n");
->        return NULL;
-> @@ -302,9 +301,9 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
->        return NULL;
->      }
->
-> -  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-> +  if (cargs->search_uuid && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
->      {
-> -      grub_dprintf ("geli", "%s != %s\n", uuid, check_uuid);
-> +      grub_dprintf ("geli", "%s != %s\n", uuid, cargs->search_uuid);
->        return NULL;
->      }
->
-> diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-> index 51646cefe..6ced312c7 100644
-> --- a/grub-core/disk/luks.c
-> +++ b/grub-core/disk/luks.c
-> @@ -63,8 +63,7 @@ gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
->  			  grub_size_t blocknumbers);
->
->  static grub_cryptodisk_t
-> -configure_ciphers (grub_disk_t disk, const char *check_uuid,
-> -		   int check_boot)
-> +configure_ciphers (grub_disk_t disk, grub_cryptomount_args_t cargs)
->  {
->    grub_cryptodisk_t newdev;
->    const char *iptr;
-> @@ -76,7 +75,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
->    char hashspec[sizeof (header.hashSpec) + 1];
->    grub_err_t err;
->
-> -  if (check_boot)
-> +  if (cargs->check_boot)
->      return NULL;
->
->    /* Read the LUKS header.  */
-> @@ -103,9 +102,9 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
->      }
->    *optr = 0;
->
-> -  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-> +  if (cargs->search_uuid && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-
-if (cargs->search_uuid != NULL...
-
-Please fix similar things below too.
-
->      {
-> -      grub_dprintf ("luks", "%s != %s\n", uuid, check_uuid);
-> +      grub_dprintf ("luks", "%s != %s\n", uuid, cargs->search_uuid);
->        return NULL;
->      }
->
-> @@ -162,7 +161,7 @@ luks_recover_key (grub_disk_t source,
->    grub_err_t err;
->    grub_size_t max_stripes = 1;
->
-> - if (cargs->key_data == NULL || cargs->key_len == 0)
-> +  if (cargs->key_data == NULL || cargs->key_len == 0)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "No key data");
->    err = grub_disk_read (source, 0, 0, sizeof (header), &header);
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index c77380cbb..28fad54aa 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -346,14 +346,14 @@ luks2_read_header (grub_disk_t disk, grub_luks2_header_t *outhdr)
->  }
->
->  static grub_cryptodisk_t
-> -luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
-> +luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
->  {
->    grub_cryptodisk_t cryptodisk;
->    grub_luks2_header_t header;
->    char uuid[sizeof (header.uuid) + 1];
->    grub_size_t i, j;
->
-> -  if (check_boot)
-> +  if (cargs->check_boot)
->      return NULL;
->
->    if (luks2_read_header (disk, &header))
-> @@ -367,7 +367,7 @@ luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
->        uuid[j++] = header.uuid[i];
->    uuid[j] = '\0';
->
-> -  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-> +  if (cargs->search_uuid && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
->      return NULL;
->
->    cryptodisk = grub_zalloc (sizeof (*cryptodisk));
-> diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-> index 5bd970692..2823fa80f 100644
-> --- a/include/grub/cryptodisk.h
-> +++ b/include/grub/cryptodisk.h
-> @@ -69,7 +69,14 @@ typedef gcry_err_code_t
->
->  struct grub_cryptomount_args
->  {
-> +  /* scan: Flag to indicate that only bootable volumes should be decrypted */
-> +  grub_uint32_t check_boot : 1;
-
-Could you add a comment what found_uuid flags means too?
-
-> +  grub_uint32_t found_uuid : 1;
-> +  /* scan: Only volumes matching this UUID should be decrpyted */
-> +  char *search_uuid;
-> +  /* recover_key: Key data used to decrypt voume */
->    grub_uint8_t *key_data;
-> +  /* recover_key: Length of key_data */
->    grub_size_t key_len;
->  };
-
-Please address Patrick's concern expressed in the other email too.
 
 Daniel
 
