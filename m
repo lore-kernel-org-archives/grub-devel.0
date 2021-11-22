@@ -1,51 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mp5fk-0005zb-Rk
-	for mharc-grub-devel@gnu.org; Mon, 22 Nov 2021 04:31:36 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:35912)
+	id 1mp6Uj-0006ym-Ru
+	for mharc-grub-devel@gnu.org; Mon, 22 Nov 2021 05:24:17 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:47522)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1mp5fi-0005xm-HL
- for grub-devel@gnu.org; Mon, 22 Nov 2021 04:31:34 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:59577)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1mp5fd-0006Ae-Gs
- for grub-devel@gnu.org; Mon, 22 Nov 2021 04:31:34 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1mp5fI-001Ff2-S6; Mon, 22 Nov 2021 10:31:08 +0100
-Received: from p57bd9b76.dip0.t-ipconnect.de ([87.189.155.118]
- helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1mp5fI-0049eu-Lo; Mon, 22 Nov 2021 10:31:08 +0100
-Message-ID: <3733bff5-ff4c-cf0c-3f29-47ff6f818c4a@physik.fu-berlin.de>
-Date: Mon, 22 Nov 2021 10:31:08 +0100
+ (Exim 4.90_1) (envelope-from <lists@e7p.de>) id 1mp6Ue-0006yY-Cx
+ for grub-devel@gnu.org; Mon, 22 Nov 2021 05:24:14 -0500
+Received: from claudia.s7t.de ([136.243.92.159]:34198 helo=mail.claudia.s7t.de)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <lists@e7p.de>) id 1mp6Uc-0004y4-5f
+ for grub-devel@gnu.org; Mon, 22 Nov 2021 05:24:12 -0500
+Received: from localhost (localhost [127.0.0.1])
+ by mail.claudia.s7t.de (Postfix) with ESMTP id A73C341A95
+ for <grub-devel@gnu.org>; Mon, 22 Nov 2021 11:23:48 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at mail01.s7t.de
+Received: from mail.claudia.s7t.de ([127.0.0.1])
+ by localhost (mail01.example.local [127.0.0.1]) (amavisd-new, port 10026)
+ with ESMTP id Zui1iyQucl62 for <grub-devel@gnu.org>;
+ Mon, 22 Nov 2021 11:23:47 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at mail01.s7t.de
+Received: from [10.100.48.237] (cspsrv00-ext.mpi-sp.org [141.5.46.36])
+ (Authenticated sender: mail@e7p.de)
+ by mail.claudia.s7t.de (Postfix) with ESMTPSA id 22B0241A59
+ for <grub-devel@gnu.org>; Mon, 22 Nov 2021 11:23:46 +0100 (CET)
+Subject: Re: Grub dd?
+To: grub-devel@gnu.org
+References: <82323121-3c8a-07ca-6918-ff6a65ea09b5@gmail.com>
+From: Endres <lists@e7p.de>
+Message-ID: <b7b00aa6-3243-7721-6ec1-c52613faee2c@e7p.de>
+Date: Mon, 22 Nov 2021 11:23:45 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.13.0
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.3.0
-Subject: Re: [PATCH 1/2] powerpc-ieee1275: load grub at 8MB, not 2MB
+In-Reply-To: <82323121-3c8a-07ca-6918-ff6a65ea09b5@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-References: <20211116034205.463101-1-dja@axtens.net>
- <20211116034205.463101-2-dja@axtens.net>
- <CAEaD8JPpwPZXU=S+b43_FVpFcWv5Rk-4bg0OZXe8Jc5EgY1nDg@mail.gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-In-Reply-To: <CAEaD8JPpwPZXU=S+b43_FVpFcWv5Rk-4bg0OZXe8Jc5EgY1nDg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 87.189.155.118
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.097,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=136.243.92.159; envelope-from=lists@e7p.de;
+ helo=mail.claudia.s7t.de
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.097,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -59,23 +54,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Nov 2021 09:31:34 -0000
+X-List-Received-Date: Mon, 22 Nov 2021 10:24:14 -0000
 
-Hi!
+Hi,
 
-On 11/16/21 16:31, Vladimir 'phcoder' Serbinenko wrote:
-> Was it tested on powerpc-based Macs? They're still useful for
-> debugging and developpement despite their age
+could mean a possible security vulnerability. In case there are no other
+boot devices available, as well as no custom kernel options allowed in
+the boot line, dd still would offer to dump data from devices.
 
-Fired up my iBook G4 now and updating everything the latest package versions
-in Debian unstable. Will test the patch after that.
+So, I am not sure if that is something that grub should be able to do.
+At least I would recommend to add it as a "default-off" feature.
 
-Adrian
+Cheers,
+Endres
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+On 11/21/21 4:26 AM, Peter Xu wrote:
+> Hi, Grub list,
+>=20
+> I found there's no "dd" command for grub.=C2=A0 Is there a reason?
+>=20
+> Asked because I think it could be really handy to be able to do that
+> with grub.=C2=A0 For example, a simple use case is we can backup root
+> partition somewhere on a backup disk before hand, then if the real root
+> partition corrupted for some reason we can always dd it back within gru=
+b
+> loader.=C2=A0 It could be helpful when it's non-trivial to attach a USB=
+ live
+> image to the system so we can't initiate "dd" in a live Linux distro.
+>=20
+> I'm actually thinking of some way to allow the root fs to be recovered
+> from a "snapshot" by dd-ing from a backup block device before loading
+> linux and everything, for every single time the system boots.=C2=A0 The=
+n we
+> guarantee every time we boot into the system we'll always see the same
+> content for root fs.=C2=A0 Not sure whether that can be easily done wit=
+h
+> current grub.
+>=20
+> Thanks,
+>=20
 
 
