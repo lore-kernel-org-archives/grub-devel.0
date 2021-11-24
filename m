@@ -1,69 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mpu7M-0005jq-Kw
-	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2021 10:23:28 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53602)
+	id 1mpu7N-0005m2-Cz
+	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2021 10:23:29 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53586)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mpu7I-0005fG-8o
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mpu7E-0005f4-U4
  for grub-devel@gnu.org; Wed, 24 Nov 2021 10:23:24 -0500
-Received: from [2607:f8b0:4864:20::1036] (port=44653
- helo=mail-pj1-x1036.google.com)
+Received: from [2607:f8b0:4864:20::1033] (port=44651
+ helo=mail-pj1-x1033.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mpu72-0000cY-3o
- for grub-devel@gnu.org; Wed, 24 Nov 2021 10:23:23 -0500
-Received: by mail-pj1-x1036.google.com with SMTP id
- o6-20020a17090a0a0600b001a64b9a11aeso3015617pjo.3
- for <grub-devel@gnu.org>; Wed, 24 Nov 2021 07:23:05 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mpu76-0000d3-BI
+ for grub-devel@gnu.org; Wed, 24 Nov 2021 10:23:20 -0500
+Received: by mail-pj1-x1033.google.com with SMTP id
+ o6-20020a17090a0a0600b001a64b9a11aeso3015994pjo.3
+ for <grub-devel@gnu.org>; Wed, 24 Nov 2021 07:23:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=+fA8JqCzyhsuG+iZNj9OENQP7Horihw/yPtFpPaBiU4=;
- b=WOJ4oUQwp9MO3+rDjl8WCAWm6PcjfhPsfpT3ke5UBH1lfl/zlBO6ph5S0DTLC+BTLG
- qC6jZFepzd20XRLEqfX304Ti8KYY7Iv9XbtNo+9DhQc3FBXbiJaTi+cOv1XEytj0sTXd
- G7giUXitehfMPBUSkzcgJBhio6ErH/C27poAs=
+ bh=eJVEzbVFguVHH0omemDryadyR/JNe8qS2+a0g6VsPgM=;
+ b=Tm/OSxB4qy4jOz4ppigBtzQ063BK4lCE8HFHISiaPvk8XAWhJAisLE/FRZEIoOaS93
+ qpNT/6i0HfTW6LHRZ8c5yexN8eN7NWbAYxss+vQ4ZZxO3IQFg2ESKNn7OnrLIq57+cmt
+ e1ukn2nv7bnnwnTFUC4rZ6tzPlHwbwlhaNskk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=+fA8JqCzyhsuG+iZNj9OENQP7Horihw/yPtFpPaBiU4=;
- b=iT6O/0l3M/jz0MucIu3WDfa8PVF+BIKgDCIblJ3d5Vdgc107/XmRbwv0z8weNZk0ZB
- /YvMySR0HhBlNJnenOA/nYz38ItKfwsRNNQOJwJK00BI5dwg/fMvH1Cs93HZJ0NtpQKK
- RFWjDFwMPdHtpKLZJ6Jz6ofnZ/DZQYaNKb1QKwhx+/8hzxVeJHW3qicvjoW9O3HJ7h2H
- DID0OfKWSpZSBQEYI45CLsl7fuFgYiqFtNaloZu+dh8z45auKQ8bnUgXeSxl+FFJ6bUP
- 4a4f3B1NTRFSv4pInXiEdRH3HiVcKspEGxtN5ltoJ+zOhI/BsSJ3pDBJoJqyy2+UsJZA
- No7A==
-X-Gm-Message-State: AOAM5303OMWoPeboJkxaGJgee9aKLfztbS8Lt103a0vzg4bLZBW2R+TW
- Uicfx4Y31A7UJkZOAfLFXY9VOkABsXev0g==
-X-Google-Smtp-Source: ABdhPJzTWzkOXX9aObUi6M/z1XSjgyjsi8v47CoGMsn9vlCzMKgbsXrxCicKcAtRmEuaLctMpwx2nA==
-X-Received: by 2002:a17:90b:390a:: with SMTP id
- ob10mr16731417pjb.216.1637767384390; 
- Wed, 24 Nov 2021 07:23:04 -0800 (PST)
+ bh=eJVEzbVFguVHH0omemDryadyR/JNe8qS2+a0g6VsPgM=;
+ b=xfprTaE/DAwRSccCv2uDwok2WO8P2cqTeEA5/U63rXLSJwRVMS/fa4jQBfgtA1fari
+ VNQ/Ya0VAAhRf0gyIoieOuGLGMBo4xew3EYDPl+qqG3gZrfdo/bxpIJyARTtEK+GjyEj
+ fT5MfRzsyFpJRnZOs8VEpZjKf7gsEO5wSsfO7OEavpZrLKDMPIs0vF3QF32oqGtkMkzV
+ abQYxQ5JE3naH3Ujwxo6Ppz1xFbFfiqIgsNSMwiSeMnCWSz/eD3YsuiQBMGx8jv9vSJk
+ lBmuWoMC/yb17fctNPyTzb4npeEqrKQSzIwaTrl8sOMtrwjueu621NxcBFVKDTmiBvxv
+ 6zJg==
+X-Gm-Message-State: AOAM531Zpp6c0AXp0prRViF/LfvQT395AMqUqdJAyQN3/yKThVZtTUQP
+ nn8zRDYaHvK5DPSQN6n+RrWd6LrcXX52DQ==
+X-Google-Smtp-Source: ABdhPJyndrfGqb7WJfTtBJSP8gXEUivQAbee5Kz6Nl6klRXfxpeMYCWCdkqHRTQFfeV/XbLOuIs2IA==
+X-Received: by 2002:a17:902:f68e:b0:142:c60:475 with SMTP id
+ l14-20020a170902f68e00b001420c600475mr19911245plg.8.1637767390865; 
+ Wed, 24 Nov 2021 07:23:10 -0800 (PST)
 Received: from localhost ([2001:4479:e000:e400:9826:f987:bef5:b0c4])
- by smtp.gmail.com with ESMTPSA id a8sm59916pfv.176.2021.11.24.07.23.03
+ by smtp.gmail.com with ESMTPSA id q18sm75763pfn.83.2021.11.24.07.23.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 24 Nov 2021 07:23:04 -0800 (PST)
+ Wed, 24 Nov 2021 07:23:10 -0800 (PST)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: development@efficientek.com, dkiper@net-space.pl,
  Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 3/6] mm: grub_real_malloc: make small allocs comment match code
-Date: Thu, 25 Nov 2021 02:22:47 +1100
-Message-Id: <20211124152250.1040794-4-dja@axtens.net>
+Subject: [PATCH 5/6] mm: document grub_mm_init_region
+Date: Thu, 25 Nov 2021 02:22:49 +1100
+Message-Id: <20211124152250.1040794-6-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20211124152250.1040794-1-dja@axtens.net>
 References: <20211124152250.1040794-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::1036
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::1033
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1036;
- envelope-from=dja@axtens.net; helo=mail-pj1-x1036.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1033;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1033.google.com
 X-Spam_score_int: -12
 X-Spam_score: -1.3
 X-Spam_bar: -
 X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- PDS_HP_HELO_NORDNS=0.001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- T_SPF_TEMPERROR=0.01 autolearn=no autolearn_force=no
+ PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -78,30 +78,71 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 24 Nov 2021 15:23:24 -0000
 
-Small allocations move the region's *first pointer. The comment
-says that this happens for allocations under 64K. The code says
-it's for allocations under 32K. Commit 45bf8b3a7549 changed the
-code intentionally: make the comment match.
+grub_mm_init_region does some things that seem magical, especially
+around region merging. Make it a bit clearer.
 
-Fixes: 45bf8b3a7549 ("  * grub-core/kern/mm.c (grub_real_malloc): Decrease cut-off of moving the")
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/kern/mm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ grub-core/kern/mm.c | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index 6efabe92df0e..ac41cf4aab15 100644
+index bec960c18e2b..ef2025f929de 100644
 --- a/grub-core/kern/mm.c
 +++ b/grub-core/kern/mm.c
-@@ -306,7 +306,7 @@ grub_real_malloc (grub_mm_header_t *first, grub_size_t n, grub_size_t align)
- 	  /* Mark find as a start marker for next allocation to fasten it.
- 	     This will have side effect of fragmenting memory as small
- 	     pieces before this will be un-used.  */
--	  /* So do it only for chunks under 64K.  */
-+	  /* So do it only for chunks under 32K.  */
- 	  if (n < (0x8000 >> GRUB_MM_ALIGN_LOG2)
- 	      || *first == cur)
- 	    *first = prev;
+@@ -128,23 +128,51 @@ grub_mm_init_region (void *addr, grub_size_t size)
+   if (((grub_addr_t) addr + 0x1000) > ~(grub_addr_t) size)
+     size = ((grub_addr_t) -0x1000) - (grub_addr_t) addr;
+ 
++  /* Attempt to merge this region with every existing region */
+   for (p = &grub_mm_base, q = *p; q; p = &(q->next), q = *p)
++    /*
++     * Is the new region immediately below an existing region? That
++     * is, is the address of the memory we're adding now (addr) + size
++     * of the memory we're adding (size) + the bytes we couldn't use
++     * at the start of the region we're considering (q->pre_size)
++     * equal to the address of q? In other words, does the memory
++     * looks like this?
++     *
++     * addr                          q
++     *   |----size-----|-q->pre_size-|<q region>|
++     */
+     if ((grub_uint8_t *) addr + size + q->pre_size == (grub_uint8_t *) q)
+       {
++	/*
++	 * Yes, we can merge. r is our new region, it's address is the
++	 * first GRUB_MM_ALIGNed address above addr.
++	 */
+ 	r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
++	/* Copy the region data across */
+ 	*r = *q;
++	/* Consider all the new size as pre-size */
+ 	r->pre_size += size;
+-	
++
++	/*
++	 * If we have enough pre-size to create a block, create a
++	 * block with it. Mark it as allocated and pass it to
++	 * grub_free (), which will sort out getting it into the free
++	 * list.
++	 */
+ 	if (r->pre_size >> GRUB_MM_ALIGN_LOG2)
+ 	  {
+ 	    h = (grub_mm_header_t) (r + 1);
++	    /* block size is pre-size converted to cells */
+ 	    h->size = (r->pre_size >> GRUB_MM_ALIGN_LOG2);
+ 	    h->magic = GRUB_MM_ALLOC_MAGIC;
++	    /* region size grows by block size converted back to bytes */
+ 	    r->size += h->size << GRUB_MM_ALIGN_LOG2;
++	    /* adjust pre_size to be accurate */
+ 	    r->pre_size &= (GRUB_MM_ALIGN - 1);
+ 	    *p = r;
+ 	    grub_free (h + 1);
+ 	  }
++	/* Replace the old region with the new region */
+ 	*p = r;
+ 	return;
+       }
 -- 
 2.32.0
 
