@@ -1,61 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mpu7I-0005fz-UM
+	id 1mpu7K-0005hi-Fx
 	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2021 10:23:26 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53542)
+Received: from eggs.gnu.org ([209.51.188.92]:53556)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mpu79-0005eL-R6
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mpu7B-0005eP-64
  for grub-devel@gnu.org; Wed, 24 Nov 2021 10:23:17 -0500
-Received: from [2607:f8b0:4864:20::632] (port=43841
- helo=mail-pl1-x632.google.com)
+Received: from [2607:f8b0:4864:20::633] (port=38727
+ helo=mail-pl1-x633.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mpu72-0000ax-3Y
- for grub-devel@gnu.org; Wed, 24 Nov 2021 10:23:15 -0500
-Received: by mail-pl1-x632.google.com with SMTP id m24so2111835pls.10
- for <grub-devel@gnu.org>; Wed, 24 Nov 2021 07:22:59 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mpu73-0000cp-00
+ for grub-devel@gnu.org; Wed, 24 Nov 2021 10:23:16 -0500
+Received: by mail-pl1-x633.google.com with SMTP id o14so2134988plg.5
+ for <grub-devel@gnu.org>; Wed, 24 Nov 2021 07:23:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=jYxk8GJNWnFVKnE1OyyfH9V+sNMz2qI6JXT9TYgZrrg=;
- b=oC/NA3H0nwKfQ/4CBx0kpA7PUVOEjc5bOlE1bxfzsrucGjsyY0om9mCuqxf8MzPOAf
- wUIlNt1wHLoIxdIKm6Mw+HdN5UQxR4GkXFQkCe1zBNIJgZNeDgFu8tw0FUBppf0R/2+O
- bL+XEwDhzWM0Dciu25t04kmsVoAxqcNf26qrk=
+ bh=sFgp+MHQXXQRcveiouolCaaHCHlYS3yTFt3SKTrjgg0=;
+ b=emDGIkGNQHswDclU+IFncyby9eBFzc2TF31oHBy64L/v9zXUxW3CwI85OGtDkpieA/
+ Paf7I4Fez0F77j/aakgVR0q2bdr2gHWKx0IWE2WC0zbYwm+j/ntvRcBewfP1IJczal5r
+ vtmzFCpd2S2krYohkBX3CEUiKar+f6NRd8L0A=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=jYxk8GJNWnFVKnE1OyyfH9V+sNMz2qI6JXT9TYgZrrg=;
- b=Kkm329qwE1/nru7whYkcKUVBDk9Z8c2eLHAjaAFm/jtnpkv+tXi0W/nPkl4w9lRzhZ
- rz27fbV3VUOJTndVvIqTAr0gzVm3Ckv1TvLzT7BvbECSFuSdl/3S622elEnxl9NpHPPA
- MAymdFCWbDFuJq0cVMKbeNfspfClgyQwZhlyHACew7azcwYxMtexEbIg4IysZFk/3Gzb
- xBt2pxJ8pfrt/9JEHnEjqgFTg/SgzvW1s5TNV8mFcYF8oNV2rDGpIsdJpzCYjcbinyjQ
- 8V5DDfSB0959wSMuS/I6sTmFEd2p+tU0uwPDlaSM5d8hUueU4OfEYZwXa7uXvkLEKv3B
- 8rZQ==
-X-Gm-Message-State: AOAM530BTlV+SOwIiODGDp5ZooN58L+pjgW8G8fEX19b0cpOMXkJnTze
- KbRH+WMcovLTUy2UC9i9X9eX117GGxacLA==
-X-Google-Smtp-Source: ABdhPJzD8GA+c8zAlpElw4hyssJNr7A+XJzcRJ5dNK1xOiNS56/taEzPE+y5QO8REjzkBEQKFZ0rZQ==
-X-Received: by 2002:a17:90a:6b44:: with SMTP id
- x4mr10030836pjl.27.1637767377881; 
- Wed, 24 Nov 2021 07:22:57 -0800 (PST)
+ bh=sFgp+MHQXXQRcveiouolCaaHCHlYS3yTFt3SKTrjgg0=;
+ b=elwbxJV/49oq48g6nC/I71JyvECIT7CP8J4ZExvX04j2bVDR+aDxV9dQiXOpN29NER
+ uO82PjRXlvdLMEyrf36zJ1wuxQeZNV5K/q3yjQ4vVQLCmi3vsXhcrFCOoOnxRN+f+GY8
+ PGjW7ZhsUT6sSUe+hWd/BwIwPUJtsFcPHMkNI/8U0kfyxV3MgmtgPaMh3rEBtArMyBSS
+ HuOYOIgFXDC1/wrA33aLcAWuxZgsrMzrFkOuWTLWjTqjj1rwGL4NFQewjU8UGRFRXqS0
+ p0AkWQfDSi2jyFLGCK0QyazbG7/2LZNdC4/Nnw33W2Mu17fesh29sOJ+tUs2ek9apT81
+ zLXg==
+X-Gm-Message-State: AOAM533Pn49SnlpIDGEiHAYbxJKnenJI2QdnYoALk41LuTx7Y8aX3pxK
+ 2bMcLFR9bmQ6i4iuMKTcjzASepAoJEloXA==
+X-Google-Smtp-Source: ABdhPJyn8A+ThrI8+XXTYQltTYDA74TLakQlz1ZLVDpZSCb4rovnOhRlw0RFsvW8gVAtITILfM+PKA==
+X-Received: by 2002:a17:902:b7c8:b0:141:9ddb:33e7 with SMTP id
+ v8-20020a170902b7c800b001419ddb33e7mr19961394plz.60.1637767387631; 
+ Wed, 24 Nov 2021 07:23:07 -0800 (PST)
 Received: from localhost ([2001:4479:e000:e400:9826:f987:bef5:b0c4])
- by smtp.gmail.com with ESMTPSA id o7sm93205pjf.33.2021.11.24.07.22.57
+ by smtp.gmail.com with ESMTPSA id p124sm74909pfg.110.2021.11.24.07.23.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 24 Nov 2021 07:22:57 -0800 (PST)
+ Wed, 24 Nov 2021 07:23:07 -0800 (PST)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: development@efficientek.com, dkiper@net-space.pl,
  Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 1/6] mm: document grub internal memory management structures
-Date: Thu, 25 Nov 2021 02:22:45 +1100
-Message-Id: <20211124152250.1040794-2-dja@axtens.net>
+Subject: [PATCH 4/6] mm: document grub_free
+Date: Thu, 25 Nov 2021 02:22:48 +1100
+Message-Id: <20211124152250.1040794-5-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20211124152250.1040794-1-dja@axtens.net>
 References: <20211124152250.1040794-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::632
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::633
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
- envelope-from=dja@axtens.net; helo=mail-pl1-x632.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x633.google.com
 X-Spam_score_int: -12
 X-Spam_score: -1.3
 X-Spam_bar: -
@@ -77,81 +77,119 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 24 Nov 2021 15:23:18 -0000
 
-I spent more than a trivial quantity of time figuring out pre_size and
-whether a memory region's size contains the header cell or not.
+grub_free () posesses a surprising number of quirks, and also
+uses single-letter variable names confusingly to iterate through
+the free list.
 
-Document the meanings of all the properties. Hopefully now no-one else
-has to figure it out!
+Document what's going on.
+
+Use prev and cur to iterate over the free list.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
-
 ---
+ grub-core/kern/mm.c | 63 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 41 insertions(+), 22 deletions(-)
 
-This version: thanks to Glenn Washburn for catching various issues.
----
- include/grub/mm_private.h | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/include/grub/mm_private.h b/include/grub/mm_private.h
-index c2c4cb1511c6..203533cc3d42 100644
---- a/include/grub/mm_private.h
-+++ b/include/grub/mm_private.h
-@@ -21,15 +21,27 @@
+diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+index ac41cf4aab15..bec960c18e2b 100644
+--- a/grub-core/kern/mm.c
++++ b/grub-core/kern/mm.c
+@@ -446,54 +446,73 @@ grub_free (void *ptr)
+     }
+   else
+     {
+-      grub_mm_header_t q, s;
++      grub_mm_header_t cur, prev;
  
- #include <grub/mm.h>
+ #if 0
+-      q = r->first;
++      cur = r->first;
+       do
+ 	{
+ 	  grub_printf ("%s:%d: q=%p, q->size=0x%x, q->magic=0x%x\n",
+-		       GRUB_FILE, __LINE__, q, q->size, q->magic);
+-	  q = q->next;
++		       GRUB_FILE, __LINE__, cur, cur->size, cur->magic);
++	  cur = cur->next;
+ 	}
+-      while (q != r->first);
++      while (cur != r->first);
+ #endif
+-
+-      for (s = r->first, q = s->next; q <= p || q->next >= p; s = q, q = s->next)
++      /* Iterate over all blocks in the free ring.
++       *
++       * The free ring is arranged from high addresses to low
++       * addresses, modulo wraparound.
++       *
++       * We are looking for a block with a higher address than p or
++       * whose next address is lower than p.
++       */
++      for (prev = r->first, cur = prev->next; cur <= p || cur->next >= p;
++	   prev = cur, cur = prev->next)
+ 	{
+-	  if (q->magic != GRUB_MM_FREE_MAGIC)
+-	    grub_fatal ("free magic is broken at %p: 0x%x", q, q->magic);
++	  if (cur->magic != GRUB_MM_FREE_MAGIC)
++	    grub_fatal ("free magic is broken at %p: 0x%x", cur, cur->magic);
  
-+/* For context, see kern/mm.c */
-+
- /* Magic words.  */
- #define GRUB_MM_FREE_MAGIC	0x2d3c2808
- #define GRUB_MM_ALLOC_MAGIC	0x6db08fa4
+-	  if (q <= q->next && (q > p || q->next < p))
++	  /* Deal with wrap-around */
++	  if (cur <= cur->next && (cur > p || cur->next < p))
+ 	    break;
+ 	}
  
-+/* A header describing a block of memory - either allocated or free */
- typedef struct grub_mm_header
- {
-+  /*
-+   * The 'next' free block in this region's circular free list.
-+   * Only meaningful if the block is free.
-+   */
-   struct grub_mm_header *next;
-+  /* The block size, not in bytes but the number of cells of
-+   * GRUB_MM_ALIGN bytes. Includes the header cell.
-+   */
-   grub_size_t size;
-+  /* either free or alloc magic, depending on the block type. */
-   grub_size_t magic;
-+  /* pad to cell size: see the top of kern/mm.c. */
- #if GRUB_CPU_SIZEOF_VOID_P == 4
-   char padding[4];
- #elif GRUB_CPU_SIZEOF_VOID_P == 8
-@@ -48,11 +60,27 @@ typedef struct grub_mm_header
++      /* mark p as free and insert it between cur and cur->next */
+       p->magic = GRUB_MM_FREE_MAGIC;
+-      p->next = q->next;
+-      q->next = p;
++      p->next = cur->next;
++      cur->next = p;
  
- #define GRUB_MM_ALIGN	(1 << GRUB_MM_ALIGN_LOG2)
++      /*
++       * If the block we are freeing can be merged with the next
++       * free block, do that.
++       */
+       if (p->next + p->next->size == p)
+ 	{
+ 	  p->magic = 0;
  
-+/* A region from which we can make allocations. */
- typedef struct grub_mm_region
- {
-+  /* The first free block in this region. */
-   struct grub_mm_header *first;
-+
-+  /*
-+   * The next region in the linked list of regions. Regions are initially
-+   * sorted in order of increasing size, but can grow, in which case the
-+   * ordering may not be preserved.
-+   */
-   struct grub_mm_region *next;
-+
-+  /*
-+   * A grub_mm_region will always be aligned to cell size. The pre-size is
-+   * the number of bytes we were given but had to skip in order to get that
-+   * alignment.
-+   */
-   grub_size_t pre_size;
-+
-+  /* How many bytes are in this region? (free and allocated) */
-   grub_size_t size;
+ 	  p->next->size += p->size;
+-	  q->next = p->next;
++	  cur->next = p->next;
+ 	  p = p->next;
+ 	}
+ 
+-      r->first = q;
++      r->first = cur;
+ 
+-      if (q == p + p->size)
++      /* Likewise if can be merged with the preceeding free block */
++      if (cur == p + p->size)
+ 	{
+-	  q->magic = 0;
+-	  p->size += q->size;
+-	  if (q == s)
+-	    s = p;
+-	  s->next = p;
+-	  q = s;
++	  cur->magic = 0;
++	  p->size += cur->size;
++	  if (cur == prev)
++	    prev = p;
++	  prev->next = p;
++	  cur = prev;
+ 	}
+ 
+-      r->first = q;
++      /*
++       * Set r->first such that the just free()d block is tried first.
++       * (An allocation is tried from *first->next, and cur->next == p.)
++       */
++      r->first = cur;
+     }
  }
- *grub_mm_region_t;
+ 
 -- 
 2.32.0
 
