@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mqHg8-00072r-FB
-	for mharc-grub-devel@gnu.org; Thu, 25 Nov 2021 11:32:56 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:59942)
+	id 1mqIFI-0005IS-2B
+	for mharc-grub-devel@gnu.org; Thu, 25 Nov 2021 12:09:16 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:45276)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mqHg7-000718-Ax
- for grub-devel@gnu.org; Thu, 25 Nov 2021 11:32:55 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:45372)
+ id 1mqIFG-0005Hi-Nh
+ for grub-devel@gnu.org; Thu, 25 Nov 2021 12:09:14 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:45453)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mqHg5-0006nu-JW
- for grub-devel@gnu.org; Thu, 25 Nov 2021 11:32:55 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45704 "EHLO
+ id 1mqIFE-0000aD-K1
+ for grub-devel@gnu.org; Thu, 25 Nov 2021 12:09:14 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45782 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2093873AbhKYQcr (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 25 Nov 2021 17:32:47 +0100
+ id S2117460AbhKYRJG (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 25 Nov 2021 18:09:06 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 25 Nov 2021 17:32:45 +0100
+Date: Thu, 25 Nov 2021 18:09:04 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Nikita Ermakov <arei@altlinux.org>
-Cc: GRUB development mailing list <grub-devel@gnu.org>,
- Ard Biesheuvel <ard.biesheuvel@arm.com>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>,
- Leif Lindholm <leif.lindholm@linaro.org>, Fu Wei <tekkamanninja@gmail.com>
-Subject: Re: [PATCH v3 7/7] RISC-V: Use common linux loader
-Message-ID: <20211125163245.76cpmne5bdhckd7w@tomti.i.net-space.pl>
-References: <20211028203118.7908-1-arei@altlinux.org>
- <20211028203118.7908-8-arei@altlinux.org>
+To: Robbie Harwood <rharwood@redhat.com>
+Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
+ darren.kenny@oracle.com, ps@pks.im, phcoder@gmail.com
+Subject: Re: [PATCH] Drop gnulib fix-base64.patch
+Message-ID: <20211125170904.j5ivye2atyb44rzm@tomti.i.net-space.pl>
+References: <20211028192227.351582-1-rharwood@redhat.com>
+ <87wnkydgyk.fsf@dja-thinkpad.axtens.net>
+ <jlgr1b6dfc8.fsf@redhat.com>
+ <20211123172038.jnzcb23yq3llaefy@tomti.i.net-space.pl>
+ <jlgczmp39k1.fsf@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20211028203118.7908-8-arei@altlinux.org>
+In-Reply-To: <jlgczmp39k1.fsf@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,128 +53,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Nov 2021 16:32:55 -0000
+X-List-Received-Date: Thu, 25 Nov 2021 17:09:14 -0000
 
-On Thu, Oct 28, 2021 at 11:31:20PM +0300, Nikita Ermakov wrote:
-> From: Atish Patra <atish.patra@wdc.com>
+On Wed, Nov 24, 2021 at 09:36:14AM -0500, Robbie Harwood wrote:
+> Daniel Kiper <dkiper@net-space.pl> writes:
 >
-> RISC-V doesn't have to do anything very different from other architectures
-> to loader EFI stub linux kernel. As a result, just use the common linux
-> loader instead of defining a RISC-V specific linux loader.
+> > CC-ing Daren, Patrick and Vladimir...
+> >
+> > When I started looking at this issue I realized we have bigger problem
+> > here than lack of _GL_ATTRIBUTE_CONST definition. In general all _GL_*
+> > constants land in config-util.h.in and finally in config-util.h. It
+> > does not make a lot of sense because config-util.h is not included
+> > when you build GRUB core. Instead it is included when you build GRUB
+> > utils. Huh!  AFAICT this means the gnulib is deprived of all its
+> > specific constants.  I am not sure how it worked at all in so
+> > far. Anyway, I think we have to fix it properly.
+> >
+> > Robbie, may I ask you to talk to gnulib folks and ask them how we
+> > should solve this problem? Please CC all folks CC-ed in this email.
 >
-> Signed-off-by: Atish Patra <atish.patra@wdc.com>
-> ---
->  grub-core/Makefile.core.def    |  4 +--
->  grub-core/loader/riscv/linux.c | 59 ----------------------------------
->  include/grub/riscv32/linux.h   |  1 +
->  include/grub/riscv64/linux.h   |  1 +
->  4 files changed, 4 insertions(+), 61 deletions(-)
->  delete mode 100644 grub-core/loader/riscv/linux.c
->
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index b36cf663a..0536575bc 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -1809,8 +1809,8 @@ module = {
->    arm_efi = loader/efi/linux.c;
->    arm_uboot = loader/arm/linux.c;
->    arm64 = loader/efi/linux.c;
-> -  riscv32 = loader/riscv/linux.c;
-> -  riscv64 = loader/riscv/linux.c;
-> +  riscv32 = loader/efi/linux.c;
-> +  riscv64 = loader/efi/linux.c;
->    common = loader/linux.c;
->    common = lib/cmdline.c;
->    enable = noemu;
-> diff --git a/grub-core/loader/riscv/linux.c b/grub-core/loader/riscv/linux.c
-> deleted file mode 100644
-> index d17c488e1..000000000
-> --- a/grub-core/loader/riscv/linux.c
-> +++ /dev/null
-> @@ -1,59 +0,0 @@
-> -/*
-> - *  GRUB  --  GRand Unified Bootloader
-> - *  Copyright (C) 2018  Free Software Foundation, Inc.
-> - *
-> - *  GRUB is free software: you can redistribute it and/or modify
-> - *  it under the terms of the GNU General Public License as published by
-> - *  the Free Software Foundation, either version 3 of the License, or
-> - *  (at your option) any later version.
-> - *
-> - *  GRUB is distributed in the hope that it will be useful,
-> - *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> - *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> - *  GNU General Public License for more details.
-> - *
-> - *  You should have received a copy of the GNU General Public License
-> - *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> - */
-> -
-> -#include <grub/command.h>
-> -#include <grub/dl.h>
-> -#include <grub/lib/cmdline.h>
-> -
-> -GRUB_MOD_LICENSE ("GPLv3+");
-> -
-> -static grub_err_t
-> -grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-> -		 int argc __attribute__ ((unused)),
-> -		 char *argv[] __attribute__ ((unused)))
-> -{
-> -  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
-> -
-> -  return grub_errno;
-> -}
-> -
-> -static grub_err_t
-> -grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-> -		int argc __attribute__ ((unused)),
-> -		char *argv[] __attribute__ ((unused)))
-> -{
-> -  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
-> -
-> -  return grub_errno;
-> -}
-> -
-> -static grub_command_t cmd_linux, cmd_initrd;
-> -
-> -GRUB_MOD_INIT (linux)
-> -{
-> -  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0,
-> -				     N_("Load Linux."));
-> -  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
-> -				      N_("Load initrd."));
-> -}
-> -
-> -GRUB_MOD_FINI (linux)
-> -{
-> -  grub_unregister_command (cmd_linux);
-> -  grub_unregister_command (cmd_initrd);
-> -}
-> diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
-> index de0dbdcd1..706c69087 100644
-> --- a/include/grub/riscv32/linux.h
-> +++ b/include/grub/riscv32/linux.h
-> @@ -38,5 +38,6 @@ struct linux_riscv_kernel_header
->  };
->
->  #define linux_arch_kernel_header linux_riscv_kernel_header
-> +# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_RISCV_MAGIC_SIGNATURE
+> I'm not opposed to getting gnulib's opinion, but don't we already know
+> what they suggest from
+> https://lists.gnu.org/archive/html/bug-gnulib/2021-11/msg00009.html
+> (i.e., run configure twice)?
 
-Please put this definition before linux_arch_kernel_header definition.
+Yeah, but I think it would require major overhaul. Does not it? If yes
+then maybe we should consider move to the Kconfig or something like that.
 
->  #endif /* ! GRUB_RISCV32_LINUX_HEADER */
-> diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
-> index 7c28bc922..88d5df781 100644
-> --- a/include/grub/riscv64/linux.h
-> +++ b/include/grub/riscv64/linux.h
-> @@ -40,5 +40,6 @@ struct linux_riscv_kernel_header
->  };
->
->  #define linux_arch_kernel_header linux_riscv_kernel_header
-> +# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_RISCV_MAGIC_SIGNATURE
+> (Though if other folks on CC want to provide more input on
+> https://lists.gnu.org/archive/html/bug-gnulib/2021-11/msg00028.html that
+> would be helpful.)
 
-Ditto.
+Yeah, that would be perfect.
 
 Daniel
 
