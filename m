@@ -1,68 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mrpoQ-0006wc-JQ
-	for mharc-grub-devel@gnu.org; Mon, 29 Nov 2021 18:11:54 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:34382)
+	id 1mrpyG-0002Ka-Aa
+	for mharc-grub-devel@gnu.org; Mon, 29 Nov 2021 18:22:04 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:36448)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mrpoP-0006wT-ST
- for grub-devel@gnu.org; Mon, 29 Nov 2021 18:11:53 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:55347)
+ id 1mrpyC-0002JU-Es
+ for grub-devel@gnu.org; Mon, 29 Nov 2021 18:22:01 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:52304)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1mrpoN-0001t5-6f
- for grub-devel@gnu.org; Mon, 29 Nov 2021 18:11:52 -0500
+ id 1mrpy9-0003Hj-H8
+ for grub-devel@gnu.org; Mon, 29 Nov 2021 18:21:59 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1638227505;
+ s=mimecast20190719; t=1638228115;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=7WLcO8W+kXaKknGnefji489IbNHB5mzHNXrYoNBPTZs=;
- b=MactKPPPJUgRZy5SDst0Mm/a3JzU5cNnQ1h7GStNrh23miPS1I4KBhpwY+q26f5TKEc0+n
- RDYXK03MR93+Cb44qPL6VkrJD7O1lhLGUXoL9uL3K/s54NnSX/JNgA7QeZq+R8zHFqcsYd
- VZZJdsHSzSQZdrawXjmUDUTInDatzCw=
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
- [209.85.219.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=Uu4HJvWOwWc9kMHoMWJDkgLl0gE2byaDlnErQUeoTUA=;
+ b=WWhazwgUjDpLFkAbMF6U5aEh+dNsg7dB8k+FS1ydXA5s7QVXKmwLq4Xy2jq53rKmvdGlM7
+ uzjzqRxe3H/bDZ1aB7PlGwD5rgYJtwmsrszkVscMGNbrSTn6wLRlxzCNgINzj9zbMMk3C8
+ TcAlNNAs+xDoSr+m1/sJN3YqIsvsS98=
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-41--yP8TRu2OP2soqTYFW9ecQ-1; Mon, 29 Nov 2021 18:11:42 -0500
-X-MC-Unique: -yP8TRu2OP2soqTYFW9ecQ-1
-Received: by mail-qv1-f69.google.com with SMTP id
- jn10-20020ad45dea000000b003bd74c93df4so26906505qvb.15
- for <grub-devel@gnu.org>; Mon, 29 Nov 2021 15:11:42 -0800 (PST)
+ us-mta-505-qpyY54CePrOkMldl-VuDKw-1; Mon, 29 Nov 2021 18:21:52 -0500
+X-MC-Unique: qpyY54CePrOkMldl-VuDKw-1
+Received: by mail-qk1-f199.google.com with SMTP id
+ a10-20020a05620a066a00b0046742e40049so26570395qkh.14
+ for <grub-devel@gnu.org>; Mon, 29 Nov 2021 15:21:52 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
  :message-id:mime-version;
- bh=7WLcO8W+kXaKknGnefji489IbNHB5mzHNXrYoNBPTZs=;
- b=aDN3ZDw2XWJTv+26DePAjFPqnHx6+NlbE8bOQ8qvn++mUkp1UJALGYLZfxMo9RVyhr
- WfrHtx/MKvcXqbQf+mb0HBesbSHT7sJy6WJrugwa4oKzAnlOnF8am4Ha9kOJ7FLN748p
- vsn4QtPp0aeurxedS1fY9NLmizW0/LKE4A3rBup2QJCmfHGIMyRf8TSevuPt7zWBMu4T
- heXSc0cccZTDdOkijqTF43tTp3Eo+NdzT6ks8HELKdRZ1RMz25XwnSAyBfi8+rTmNpa/
- FZP92zl7HVkak4VSxxyY64V8yn0aTzMd6WXWjCcb38w5INkmzrCrc1mDmjeiyiU/3o1a
- c5tg==
-X-Gm-Message-State: AOAM532v2leS6wDqGEWF0xZNL5pGmcy+hvIp1SG0v93/VmRm9888bl1f
- kWYahACWBU170sc8VInAhfviCMvIJJFjNTWvFgoDmZ88IAzFOMeYbZCF5Oxqr0wZDercF1wkYoh
- aR9ydltZAsYo=
-X-Received: by 2002:a05:6214:528c:: with SMTP id
- kj12mr45752051qvb.4.1638227501221; 
- Mon, 29 Nov 2021 15:11:41 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJzXjQElhoLTirKVtEuoGFKtoPpZZQZ9XsSxb8K/cylmPEGBnqJVmv5W+xRHmL75kFc1/NJ1nQ==
-X-Received: by 2002:a05:6214:528c:: with SMTP id
- kj12mr45751981qvb.4.1638227500357; 
- Mon, 29 Nov 2021 15:11:40 -0800 (PST)
+ bh=Uu4HJvWOwWc9kMHoMWJDkgLl0gE2byaDlnErQUeoTUA=;
+ b=VF3LQwMn1rdv3p0ExSS9obx3x1Ut4NcpedpJ0b1w/slzJhX23+60MvnvwJUGQohiPa
+ IzaG8kVnOq9LACDKAa7OUot1W/PUnFh+122vZwlMQhzSc5iAQE4vJz0op25szPbDTMRf
+ hm6g/0xEwt7cgh27GIf3aVCnmxl0Z6aZai+oVzAGnnEA0cmdi1zR3i+roA+7/vo1F39d
+ j+7Hg3qZT4bqH+EFi3epsLJ9VFSSTZxiw/n8FYGFPozEsNH1zh3QeRKZbq3UZFXMvTin
+ tZLLjnmf6sXpOhp+EEM3zg11ooi6YSdPSBX0TMFLOpM/PnYjdqR8gv3UUu0R2TSjjMXr
+ B3cg==
+X-Gm-Message-State: AOAM531eAm636tx7F22257JrTs5VB4pDbGBb/32S2kCM9SR8xwHjMi2b
+ sFNGWYAsAVoXGYJxSjnMMxBfw0T2ZkPvKbMSeWTwXtHXcy/Vo0iVtVYhcKAdyaC6azSWwDGz2wP
+ bF6LIxywMhv4=
+X-Received: by 2002:a37:a353:: with SMTP id m80mr42001120qke.7.1638228111143; 
+ Mon, 29 Nov 2021 15:21:51 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJzQKn0syKPl+iKFMbKR/EiH2XC14ooMkxfEP2OCsbft0OoAHpedPCBSPXaMKn+giWXMSCNxOQ==
+X-Received: by 2002:a37:a353:: with SMTP id m80mr42001068qke.7.1638228110391; 
+ Mon, 29 Nov 2021 15:21:50 -0800 (PST)
 Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
- by smtp.gmail.com with ESMTPSA id v2sm9704137qkp.72.2021.11.29.15.11.39
+ by smtp.gmail.com with ESMTPSA id 9sm8686463qkm.5.2021.11.29.15.21.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 29 Nov 2021 15:11:39 -0800 (PST)
+ Mon, 29 Nov 2021 15:21:49 -0800 (PST)
 From: Robbie Harwood <rharwood@redhat.com>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>
-Subject: Re: [PATCH v2 2/2] Make a "gdb" dprintf that tells us load addresses
-In-Reply-To: <20211125171902.r7ihwloarofnw2yz@tomti.i.net-space.pl>
-References: <20211103182207.118313-1-rharwood@redhat.com>
- <20211103182207.118313-3-rharwood@redhat.com>
- <20211125171902.r7ihwloarofnw2yz@tomti.i.net-space.pl>
-Date: Mon, 29 Nov 2021 18:11:36 -0500
-Message-ID: <jlgzgpm7e1j.fsf@redhat.com>
+Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
+ darren.kenny@oracle.com, ps@pks.im, phcoder@gmail.com
+Subject: Re: [PATCH] Drop gnulib fix-base64.patch
+In-Reply-To: <20211125170904.j5ivye2atyb44rzm@tomti.i.net-space.pl>
+References: <20211028192227.351582-1-rharwood@redhat.com>
+ <87wnkydgyk.fsf@dja-thinkpad.axtens.net> <jlgr1b6dfc8.fsf@redhat.com>
+ <20211123172038.jnzcb23yq3llaefy@tomti.i.net-space.pl>
+ <jlgczmp39k1.fsf@redhat.com>
+ <20211125170904.j5ivye2atyb44rzm@tomti.i.net-space.pl>
+Date: Mon, 29 Nov 2021 18:21:46 -0500
+Message-ID: <jlgy2567dkl.fsf@redhat.com>
 MIME-Version: 1.0
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
@@ -91,29 +92,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Nov 2021 23:11:54 -0000
+X-List-Received-Date: Mon, 29 Nov 2021 23:22:02 -0000
 
 --=-=-=
 Content-Type: text/plain
 
 Daniel Kiper <dkiper@net-space.pl> writes:
 
-> On Wed, Nov 03, 2021 at 02:22:07PM -0400, Robbie Harwood wrote:
->> From: Peter Jones <pjones@redhat.com>
->>
->> Add a grub_dprintf() call during platform init and during module loading
->> that tells us the virtual addresses of the .text and .data sections of
->> grub-core/kernel.exec and any modules it loads.
->>
->> Specifically, it displays them in the gdb "add-symbol-file" syntax, with
->> the presumption that there's a variable $grubdir that reflects the path
->> to any such binaries.
->
-> Could you tell us why this thing has to be displayed as a part of debug
-> messages? Could you create a separate command which would do the same?
+> Yeah, but I think it would require major overhaul. Does not it? If yes
+> then maybe we should consider move to the Kconfig or something like
+> that.
 
-I don't follow what you're suggesting.  It's debug output and gdb is a
-debugger.  What would you have it do instead?
+Perhaps, but please don't mistake me as volunteering for build system
+hacking - I'm mostly just here to upstream patches :)
+
+In the end, I submit that you as the upstream maintainer have should
+something you can work with and solve problems in.  If what's there
+isn't that, then something needs to change in order for things to get
+better - and maybe a major overhaul would be worth it.
 
 Be well,
 --Robbie
@@ -123,20 +119,20 @@ Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmGlXigUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpELm8BAAmtvpsiWoGJBzQdaLFvcK5G42Em5/
-cIIO/gTqd4EkxHFup1Ka+I5zlksIgr0+1BGCWup9/Fkpll587ZGkm1tFarn7YG/I
-alblxV9fjvBYrlrVSY9whetLYal92tT/1BqIiYSx1EV6ZCFudsMrx4xP/Ia8pDHu
-t0yU0ht+ic1HxezjCC3NzhtyzuYAuAxNlMdQRbJ92VFXL8O42R77nPsnPAM634BW
-nnFlYNrx22v7a0NHOPh6Y0K21ZN8LXlU7l9s83kUyEqtteH+6Z5CDIUFgRZYVu/2
-IT9Z24RltINoatnO9Nej6uBmJ9+u+i4d3cDc3sl5da78vi5+T9d0v6bnmp4Mn+f0
-V0zJ7elYV8uiGYnlo1vuTOk5RvKUlE/7sN31ewZlu09ePK4GQ+vZs0AapFtmyObp
-ayFmX2s3CwZs/hSeQazbmrP6DLqz8Vk1Cly48k+5KNs/8aQUu3TAD0s+WzhMXylj
-rC6WHd244ME4yOigBHGjIa7j8aUqIH3IccrfsALa2p4NO+gYwhVazi1KzTU3yT2U
-yxcC+GjSblrXPFXL5dTjcby4EU4hPP6kAIgAr+zFQHbHw3y7DKd3c40ytMsfwJOI
-RIeYuRgkIGiYMkjPCLj0CacvVNTOpO08taqBgo34wMRPNT1FnhAFsOxrd/co0U+E
-B/Hmz5nLAopE4Ho=
-=t16+
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmGlYIoUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEJDww/8DTJoZe/ybB1QD87YpAYJVzuAo7y5
+YKHjtN2xRaDcpKuomKzCzeYnbGCO39a/kjy3FvotJqmgU+KXMaRd2FdbLqPf2fNj
+4ablkgYHZdkDcXGL1dcjkk+8I2uMGfzNP2zDNsq6Ysy68d5CyhODRUMrJofoh601
+EHwA5sm+/BkLzyDk06ny9m+Y8b6/FlbRD99b/7UB2/XxRUHWbLjBnqHjUh3xy44i
+6Av11UEF24PgAbLoTw8OEv3UiYsW6INMOTDHkYmznYE2USo6QjlnsNWSEYwIgdFw
+TWo0/UVnaEXofe4yxa5khXi9DLTBZMB6YSCdt6hVuPeA8COc94fNyFcYTnL6NrXm
+mBqQSAAoyXH9Btj75F5psTF1cz5epGbQFeWhJdKdXlrhlHVgRqYPL0ZNYCgtSCQc
+WcyUb8DZ80m6gotcy1kJ16eL1DhCWLG6QASrv/wGsFrSuR5I+PzIKaWcf8sYxr2C
+pt4OLgxMgj0H3xnGn+0VszrslP1xO5ve6Up4+1abSqZa3vHrG+6Q+7gImuQYTudg
+nv+gExVvowrTPoYzg5PJJJBu7uS/V+J/ggGZP0xn709JINQRKZy5aMWbEDkqaNBd
+S389csIBqDc5BwmAJNcseUDe8jl3xdDGFFopCsmCCT2vx7ru5Rj6GVvnlglQJ4Od
+y9AdbT4mntRTu34=
+=6y4F
 -----END PGP SIGNATURE-----
 --=-=-=--
 
