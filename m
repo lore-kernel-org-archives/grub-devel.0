@@ -1,62 +1,84 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mri9X-0007zL-Ko
-	for mharc-grub-devel@gnu.org; Mon, 29 Nov 2021 10:01:11 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:46188)
+	id 1mrpoQ-0006wc-JQ
+	for mharc-grub-devel@gnu.org; Mon, 29 Nov 2021 18:11:54 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:34382)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1mri9S-0007tG-0P
- for grub-devel@gnu.org; Mon, 29 Nov 2021 10:01:08 -0500
-Received: from smtp-relay-canonical-1.canonical.com ([185.125.188.121]:45454)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1mrpoP-0006wT-ST
+ for grub-devel@gnu.org; Mon, 29 Nov 2021 18:11:53 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:55347)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1mri97-0006sO-Kn
- for grub-devel@gnu.org; Mon, 29 Nov 2021 10:00:52 -0500
-Received: from workstation5.fritz.box
- (ip-88-152-144-157.hsi03.unitymediagroup.de [88.152.144.157])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-canonical-1.canonical.com (Postfix) with ESMTPSA id A111A41B8A; 
- Mon, 29 Nov 2021 15:00:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1638198042;
- bh=m+93ksju2ogsrIFYMorBNfiEwNm9IUI22f7RjXF9bUM=;
- h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
- MIME-Version;
- b=HYM7ZB7LCIvsIDaPnwjH0WYFgDgOme2CHclX7pb1mfKbD/YjRIAQXDniZ8URJctoH
- G4UVzALLCkKXKMBofTBRmOZE5gBVR9nvbEnwH+EwyFEO0krEFm2FeFDoo4ndiP/+wa
- 39YQTT2Vq8rAM/6orX5mTBekOfS4G5Mq3i6m2if4s7PC91LG+k+90BCX8mz/KZDcqt
- Nsoo6cuWzW/Gb2ZB8osMVQl2ggkeWxU8ByKQO9Hgm0CYUKBbFbHyN0wVcE3OpUZqb7
- 6pAU8AaMvuapNT4qrPDyggOf4VmTMuRzYJCWqAwlFF+FY5DmJSzk1oaschp7/ecLGK
- 63Rzxu1HRNYsw==
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1mrpoN-0001t5-6f
+ for grub-devel@gnu.org; Mon, 29 Nov 2021 18:11:52 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1638227505;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=7WLcO8W+kXaKknGnefji489IbNHB5mzHNXrYoNBPTZs=;
+ b=MactKPPPJUgRZy5SDst0Mm/a3JzU5cNnQ1h7GStNrh23miPS1I4KBhpwY+q26f5TKEc0+n
+ RDYXK03MR93+Cb44qPL6VkrJD7O1lhLGUXoL9uL3K/s54NnSX/JNgA7QeZq+R8zHFqcsYd
+ VZZJdsHSzSQZdrawXjmUDUTInDatzCw=
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-41--yP8TRu2OP2soqTYFW9ecQ-1; Mon, 29 Nov 2021 18:11:42 -0500
+X-MC-Unique: -yP8TRu2OP2soqTYFW9ecQ-1
+Received: by mail-qv1-f69.google.com with SMTP id
+ jn10-20020ad45dea000000b003bd74c93df4so26906505qvb.15
+ for <grub-devel@gnu.org>; Mon, 29 Nov 2021 15:11:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
+ :message-id:mime-version;
+ bh=7WLcO8W+kXaKknGnefji489IbNHB5mzHNXrYoNBPTZs=;
+ b=aDN3ZDw2XWJTv+26DePAjFPqnHx6+NlbE8bOQ8qvn++mUkp1UJALGYLZfxMo9RVyhr
+ WfrHtx/MKvcXqbQf+mb0HBesbSHT7sJy6WJrugwa4oKzAnlOnF8am4Ha9kOJ7FLN748p
+ vsn4QtPp0aeurxedS1fY9NLmizW0/LKE4A3rBup2QJCmfHGIMyRf8TSevuPt7zWBMu4T
+ heXSc0cccZTDdOkijqTF43tTp3Eo+NdzT6ks8HELKdRZ1RMz25XwnSAyBfi8+rTmNpa/
+ FZP92zl7HVkak4VSxxyY64V8yn0aTzMd6WXWjCcb38w5INkmzrCrc1mDmjeiyiU/3o1a
+ c5tg==
+X-Gm-Message-State: AOAM532v2leS6wDqGEWF0xZNL5pGmcy+hvIp1SG0v93/VmRm9888bl1f
+ kWYahACWBU170sc8VInAhfviCMvIJJFjNTWvFgoDmZ88IAzFOMeYbZCF5Oxqr0wZDercF1wkYoh
+ aR9ydltZAsYo=
+X-Received: by 2002:a05:6214:528c:: with SMTP id
+ kj12mr45752051qvb.4.1638227501221; 
+ Mon, 29 Nov 2021 15:11:41 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJzXjQElhoLTirKVtEuoGFKtoPpZZQZ9XsSxb8K/cylmPEGBnqJVmv5W+xRHmL75kFc1/NJ1nQ==
+X-Received: by 2002:a05:6214:528c:: with SMTP id
+ kj12mr45751981qvb.4.1638227500357; 
+ Mon, 29 Nov 2021 15:11:40 -0800 (PST)
+Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
+ by smtp.gmail.com with ESMTPSA id v2sm9704137qkp.72.2021.11.29.15.11.39
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 29 Nov 2021 15:11:39 -0800 (PST)
+From: Robbie Harwood <rharwood@redhat.com>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
- Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
- Nikita Ermakov <arei@altlinux.org>,
- Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <atishp04@gmail.com>,
- Leif Lindholm <leif.lindholm@linaro.org>,
- Andreas Schwab <schwab@linux-m68k.org>,
- GRUB development mailing list <grub-devel@gnu.org>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Subject: [PATCH v2 1/2] efinet: correct closing of SNP protocol
-Date: Mon, 29 Nov 2021 16:00:28 +0100
-Message-Id: <20211129150029.152010-2-heinrich.schuchardt@canonical.com>
-X-Mailer: git-send-email 2.32.0
-In-Reply-To: <20211129150029.152010-1-heinrich.schuchardt@canonical.com>
-References: <20211129150029.152010-1-heinrich.schuchardt@canonical.com>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>
+Subject: Re: [PATCH v2 2/2] Make a "gdb" dprintf that tells us load addresses
+In-Reply-To: <20211125171902.r7ihwloarofnw2yz@tomti.i.net-space.pl>
+References: <20211103182207.118313-1-rharwood@redhat.com>
+ <20211103182207.118313-3-rharwood@redhat.com>
+ <20211125171902.r7ihwloarofnw2yz@tomti.i.net-space.pl>
+Date: Mon, 29 Nov 2021 18:11:36 -0500
+Message-ID: <jlgzgpm7e1j.fsf@redhat.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.121;
- envelope-from=heinrich.schuchardt@canonical.com;
- helo=smtp-relay-canonical-1.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -34
+X-Spam_score: -3.5
+X-Spam_bar: ---
+X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.717,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -69,113 +91,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Nov 2021 15:01:09 -0000
+X-List-Received-Date: Mon, 29 Nov 2021 23:11:54 -0000
 
-In the context of the implementation of the EFI_LOAD_FILE2_PROTOCOL for
-the initial ramdisk it was observed that opening the SNP protocol failed.
-https://lists.gnu.org/archive/html/grub-devel/2021-10/msg00020.html
-This is due to an incorrect call to CloseProtocol().
+--=-=-=
+Content-Type: text/plain
 
-The first parameter of CloseProtocol() is the handle, not the interface.
+Daniel Kiper <dkiper@net-space.pl> writes:
 
-We call OpenProtocol() with ControllerHandle = NULL. Hence we must also
-call CloseProtcol with ControllerHandel = NULL.
+> On Wed, Nov 03, 2021 at 02:22:07PM -0400, Robbie Harwood wrote:
+>> From: Peter Jones <pjones@redhat.com>
+>>
+>> Add a grub_dprintf() call during platform init and during module loading
+>> that tells us the virtual addresses of the .text and .data sections of
+>> grub-core/kernel.exec and any modules it loads.
+>>
+>> Specifically, it displays them in the gdb "add-symbol-file" syntax, with
+>> the presumption that there's a variable $grubdir that reflects the path
+>> to any such binaries.
+>
+> Could you tell us why this thing has to be displayed as a part of debug
+> messages? Could you create a separate command which would do the same?
 
-Each call of OpenProtocol() for the same network card handle is expected to
-return the same interface pointer. If we want to close the protocol which
-we opened non-exclusively when searching for a card, we have to do this
-before opening the protocol exclusively.
+I don't follow what you're suggesting.  It's debug output and gdb is a
+debugger.  What would you have it do instead?
 
-As there is no guarantee that we successfully open the protocol add checks
-in the transmit and receive functions.
+Be well,
+--Robbie
 
-Reported-by: Andreas Schwab <schwab@linux-m68k.org>
-Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
----
-v2:
-	do not open SNP protocol non-exclusively
-	adjust code style
----
- grub-core/net/drivers/efi/efinet.c | 31 +++++++++++++++++++++---------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
 
-diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
-index 5388f952b..bcd812ff5 100644
---- a/grub-core/net/drivers/efi/efinet.c
-+++ b/grub-core/net/drivers/efi/efinet.c
-@@ -39,6 +39,9 @@ send_card_buffer (struct grub_net_card *dev,
-   grub_uint64_t limit_time = grub_get_time_ms () + 4000;
-   void *txbuf;
- 
-+  if (net == NULL)
-+    return grub_error (GRUB_ERR_IO,
-+		       N_("network protocol not available, can't send packet"));
-   if (dev->txbusy)
-     while (1)
-       {
-@@ -101,6 +104,9 @@ get_card_packet (struct grub_net_card *dev)
-   struct grub_net_buff *nb;
-   int i;
- 
-+  if (net == NULL)
-+    return NULL;
-+
-   for (i = 0; i < 2; i++)
-     {
-       if (!dev->rcvbuf)
-@@ -148,12 +154,20 @@ open_card (struct grub_net_card *dev)
- {
-   grub_efi_simple_network_t *net;
- 
--  /* Try to reopen SNP exlusively to close any active MNP protocol instance
--     that may compete for packet polling
-+  if (dev->efi_net != NULL)
-+    {
-+      efi_call_4 (grub_efi_system_table->boot_services->close_protocol,
-+		  dev->efi_handle, &net_io_guid,
-+		  grub_efi_image_handle, NULL);
-+      dev->efi_net = NULL;
-+    }
-+  /*
-+   * Try to reopen SNP exlusively to close any active MNP protocol instance
-+   * that may compete for packet polling
-    */
-   net = grub_efi_open_protocol (dev->efi_handle, &net_io_guid,
- 				GRUB_EFI_OPEN_PROTOCOL_BY_EXCLUSIVE);
--  if (net)
-+  if (net != NULL)
-     {
-       if (net->mode->state == GRUB_EFI_NETWORK_STOPPED
- 	  && efi_call_1 (net->start, net) != GRUB_EFI_SUCCESS)
-@@ -192,13 +206,12 @@ open_card (struct grub_net_card *dev)
- 	  efi_call_6 (net->receive_filters, net, filters, 0, 0, 0, NULL);
- 	}
- 
--      efi_call_4 (grub_efi_system_table->boot_services->close_protocol,
--		  dev->efi_net, &net_io_guid,
--		  grub_efi_image_handle, dev->efi_handle);
-       dev->efi_net = net;
-+    } else {
-+      return grub_error (GRUB_ERR_NET_NO_CARD, "%s: can't open protocol",
-+			 dev->name);
-     }
- 
--  /* If it failed we just try to run as best as we can */
-   return GRUB_ERR_NONE;
- }
- 
-@@ -208,8 +221,8 @@ close_card (struct grub_net_card *dev)
-   efi_call_1 (dev->efi_net->shutdown, dev->efi_net);
-   efi_call_1 (dev->efi_net->stop, dev->efi_net);
-   efi_call_4 (grub_efi_system_table->boot_services->close_protocol,
--	      dev->efi_net, &net_io_guid,
--	      grub_efi_image_handle, dev->efi_handle);
-+	      dev->efi_handle, &net_io_guid,
-+	      grub_efi_image_handle, 0);
- }
- 
- static struct grub_net_card_driver efidriver =
--- 
-2.32.0
+-----BEGIN PGP SIGNATURE-----
+
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmGlXigUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpELm8BAAmtvpsiWoGJBzQdaLFvcK5G42Em5/
+cIIO/gTqd4EkxHFup1Ka+I5zlksIgr0+1BGCWup9/Fkpll587ZGkm1tFarn7YG/I
+alblxV9fjvBYrlrVSY9whetLYal92tT/1BqIiYSx1EV6ZCFudsMrx4xP/Ia8pDHu
+t0yU0ht+ic1HxezjCC3NzhtyzuYAuAxNlMdQRbJ92VFXL8O42R77nPsnPAM634BW
+nnFlYNrx22v7a0NHOPh6Y0K21ZN8LXlU7l9s83kUyEqtteH+6Z5CDIUFgRZYVu/2
+IT9Z24RltINoatnO9Nej6uBmJ9+u+i4d3cDc3sl5da78vi5+T9d0v6bnmp4Mn+f0
+V0zJ7elYV8uiGYnlo1vuTOk5RvKUlE/7sN31ewZlu09ePK4GQ+vZs0AapFtmyObp
+ayFmX2s3CwZs/hSeQazbmrP6DLqz8Vk1Cly48k+5KNs/8aQUu3TAD0s+WzhMXylj
+rC6WHd244ME4yOigBHGjIa7j8aUqIH3IccrfsALa2p4NO+gYwhVazi1KzTU3yT2U
+yxcC+GjSblrXPFXL5dTjcby4EU4hPP6kAIgAr+zFQHbHw3y7DKd3c40ytMsfwJOI
+RIeYuRgkIGiYMkjPCLj0CacvVNTOpO08taqBgo34wMRPNT1FnhAFsOxrd/co0U+E
+B/Hmz5nLAopE4Ho=
+=t16+
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
