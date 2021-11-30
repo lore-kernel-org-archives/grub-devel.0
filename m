@@ -1,39 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ms6a3-0004Un-VQ
-	for mharc-grub-devel@gnu.org; Tue, 30 Nov 2021 12:06:11 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:55542)
+	id 1ms712-0007Jq-OS
+	for mharc-grub-devel@gnu.org; Tue, 30 Nov 2021 12:34:04 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:43826)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ms6a1-0004Sr-WC
- for grub-devel@gnu.org; Tue, 30 Nov 2021 12:06:10 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:52650)
+ id 1ms70y-0007Dn-7b
+ for grub-devel@gnu.org; Tue, 30 Nov 2021 12:34:00 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:52714)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ms6Zy-0008FE-Jl
- for grub-devel@gnu.org; Tue, 30 Nov 2021 12:06:09 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53606 "EHLO
+ id 1ms70v-0006jJ-M8
+ for grub-devel@gnu.org; Tue, 30 Nov 2021 12:33:59 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53644 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2122799AbhK3RFx (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 30 Nov 2021 18:05:53 +0100
+ id S2122799AbhK3Rdx (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 30 Nov 2021 18:33:53 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 30 Nov 2021 18:05:51 +0100
+Date: Tue, 30 Nov 2021 18:33:20 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
- Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
- Nikita Ermakov <arei@altlinux.org>,
- Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <atishp04@gmail.com>,
- Leif Lindholm <leif.lindholm@linaro.org>,
- Andreas Schwab <schwab@linux-m68k.org>,
- GRUB development mailing list <grub-devel@gnu.org>
-Subject: Re: [PATCH v2 0/2] efinet: correct closing of SNP protocol
-Message-ID: <20211130170551.px3gatpz6yrpobf2@tomti.i.net-space.pl>
-References: <20211129150029.152010-1-heinrich.schuchardt@canonical.com>
+To: Shaun Reitan <shaun.reitan@ndchost.com>
+Cc: Juergen Gross <jgross@suse.com>, grub-devel@gnu.org
+Subject: Re: grub2 + xen + lz4 kernels
+Message-ID: <20211130173320.jkbw4dmkzxv4r7jv@tomti.i.net-space.pl>
+References: <em3db5f780-c842-4b06-9999-dadf523ef054@desktop-19ukaum>
+ <7cc0acc4-34e3-7666-5e39-9470b0f34b4a@suse.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20211129150029.152010-1-heinrich.schuchardt@canonical.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <7cc0acc4-34e3-7666-5e39-9470b0f34b4a@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -54,30 +50,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Nov 2021 17:06:10 -0000
+X-List-Received-Date: Tue, 30 Nov 2021 17:34:00 -0000
 
-On Mon, Nov 29, 2021 at 04:00:27PM +0100, Heinrich Schuchardt wrote:
-> In the context of the implementation of the EFI_LOAD_FILE2_PROTOCOL for
-> the initial ramdisk it was observed that opening the SNP protocol failed
-> (https://lists.gnu.org/archive/html/grub-devel/2021-10/msg00020.html).
-> This is due to an incorrect call to CloseProtocol().
+On Tue, Nov 30, 2021 at 07:21:42AM +0100, Juergen Gross via Grub-devel wrote:
+> On 30.11.21 00:25, Shaun Reitan wrote:
+> > I currently use XEN to boot PV (paravirt) virtual server instances for
+> > our customers. Grub2 introduced support for booting a xen kernel
+> > directly from a guests disk image which has worked great for years. We
+> > use the following command to build our image
+> >
+> > grub-mkstandalone -O x86_64-xen -o grub2-x86_64.gz boot/grub/grub.cfg
+> >
+> > What we have been seeing more and more is newer distros like Ubuntu
+> > 20.04 using lz4 compressed kernel images which will not boot and
+> > displays the error "not xen image."
+> >
+> > If i use the https://raw.githubusercontent.com/torvalds/linux/master/scripts/extract-vmlinux <https://raw.githubusercontent.com/torvalds/linux/master/scripts/extract-vmlinux> utility
+> > to decompress the kernel image I am able to boot it without any issues
+> > using our current grub2 xen loader.
+> >
+> > My question is how can I get lz4 support added into grub2 for xen? We
+> > are willing to pay for a dev to add this support if needed as I have
+> > limited time to really dig into this.
+> >
+> > There are a few workarounds out their, most involve a hook that
+> > decompresses the kernel after an update but I'm not wanting to add
+> > complexity to the kernel update process. It leaves too much room for
+> > error and the possibility of a clients server failing to boot after what
+> > should of been a simple kernel upgrade.
+> >
+> > Any help, even if just pointing me in the right direction would be
+> > appreciated!
 >
-> This is corrected in the first patch.
+> Hmm, Grub2 already supports some compression methods, so adding LZ4
+> shouldn't be that hard. Especially as there already is some LZ4
+> support hidden in the ZFS handling.
 >
-> The second patch provides a new function grub_efi_close_protocol() to
-> simplify the coding.
+> I guess this LZ4 support wants to be put into a grub module of its
+> own and then be added to the filter list.
 >
-> v2:
-> 	do not open SNP protocol non-exclusively
-> 	adjust code style
+> You should have a look at:
 >
-> Heinrich Schuchardt (2):
->   efinet: correct closing of SNP protocol
->   efi: library function grub_efi_close_protocol()
+> - GRUB_FILE_FILTER_GZIO for an example how a compression filter is
+>   added via grub_file_filter_register()
+>
+> - the file grub-core/fs/zfs/zfs_lz4.c for current LZ4 support in
+>   Grub2
+>
+> This should basically do the job.
+>
+> I've added Daniel to Cc: as he might have some more thoughts.
 
-For both Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-Thank you for fixing this issue.
+Yeah, in general I agree. However, I would look for an LZ4 library which
+could be merged with the GRUB code, licensing compatibility is important
+here, and is under active development/maintenance. If there is no such
+we can reuse ZFS LZ4 code.
 
 Daniel
 
