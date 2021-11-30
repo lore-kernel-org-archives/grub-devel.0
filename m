@@ -1,33 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ms6Ow-0001rr-9T
-	for mharc-grub-devel@gnu.org; Tue, 30 Nov 2021 11:54:42 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52414)
+	id 1ms6a3-0004Un-VQ
+	for mharc-grub-devel@gnu.org; Tue, 30 Nov 2021 12:06:11 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:55542)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ms6Ou-0001ri-Rk
- for grub-devel@gnu.org; Tue, 30 Nov 2021 11:54:40 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:52623)
+ id 1ms6a1-0004Sr-WC
+ for grub-devel@gnu.org; Tue, 30 Nov 2021 12:06:10 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:52650)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ms6Oo-0006QC-Od
- for grub-devel@gnu.org; Tue, 30 Nov 2021 11:54:40 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53592 "EHLO
+ id 1ms6Zy-0008FE-Jl
+ for grub-devel@gnu.org; Tue, 30 Nov 2021 12:06:09 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53606 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2119137AbhK3QyW (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 30 Nov 2021 17:54:22 +0100
+ id S2122799AbhK3RFx (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 30 Nov 2021 18:05:53 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 30 Nov 2021 17:54:16 +0100
+Date: Tue, 30 Nov 2021 18:05:51 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Colin Watson <cjwatson@debian.org>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] minilzo: Update to minilzo-2.10
-Message-ID: <20211130165416.cv6bvoujfm6c27u4@tomti.i.net-space.pl>
-References: <YaQWtOFeo+PE6GPr@riva.ucam.org>
+To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
+ Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+ Nikita Ermakov <arei@altlinux.org>,
+ Ard Biesheuvel <ard.biesheuvel@arm.com>, Atish Patra <atishp04@gmail.com>,
+ Leif Lindholm <leif.lindholm@linaro.org>,
+ Andreas Schwab <schwab@linux-m68k.org>,
+ GRUB development mailing list <grub-devel@gnu.org>
+Subject: Re: [PATCH v2 0/2] efinet: correct closing of SNP protocol
+Message-ID: <20211130170551.px3gatpz6yrpobf2@tomti.i.net-space.pl>
+References: <20211129150029.152010-1-heinrich.schuchardt@canonical.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <YaQWtOFeo+PE6GPr@riva.ucam.org>
+In-Reply-To: <20211129150029.152010-1-heinrich.schuchardt@canonical.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,31 +54,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Nov 2021 16:54:41 -0000
+X-List-Received-Date: Tue, 30 Nov 2021 17:06:10 -0000
 
-On Sun, Nov 28, 2021 at 11:54:28PM +0000, Colin Watson wrote:
-> minilzo fails to build on a number of Debian release architectures
-> (armel, mips64el, mipsel, ppc64el) with errors such as:
+On Mon, Nov 29, 2021 at 04:00:27PM +0100, Heinrich Schuchardt wrote:
+> In the context of the implementation of the EFI_LOAD_FILE2_PROTOCOL for
+> the initial ramdisk it was observed that opening the SNP protocol failed
+> (https://lists.gnu.org/archive/html/grub-devel/2021-10/msg00020.html).
+> This is due to an incorrect call to CloseProtocol().
 >
->   ../../grub-core/lib/minilzo/minilzo.c: In function 'lzo_memops_get_le16':
->   ../../grub-core/lib/minilzo/minilzo.c:3479:11: error: dereferencing type-punned pointer will break strict-aliasing rules [-Werror=strict-aliasing]
->    3479 |         * (lzo_memops_TU2p) (lzo_memops_TU0p) (dd) = * (const lzo_memops_TU2p) (const lzo_memops_TU0p) (ss); \
->         |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->   ../../grub-core/lib/minilzo/minilzo.c:3530:5: note: in expansion of macro 'LZO_MEMOPS_COPY2'
->    3530 |     LZO_MEMOPS_COPY2(&v, ss);
->         |     ^~~~~~~~~~~~~~~~
+> This is corrected in the first patch.
 >
-> The latest upstream version is 2.10, so updating to it seems like a good
-> idea on general principles, and it fixes builds on all the above
-> architectures.
+> The second patch provides a new function grub_efi_close_protocol() to
+> simplify the coding.
 >
-> The update procedure documented in the GRUB Developers Manual worked; I
-> just updated the version numbers to make it clear that it's been
-> executed recently.
+> v2:
+> 	do not open SNP protocol non-exclusively
+> 	adjust code style
 >
-> Signed-off-by: Colin Watson <cjwatson@debian.org>
+> Heinrich Schuchardt (2):
+>   efinet: correct closing of SNP protocol
+>   efi: library function grub_efi_close_protocol()
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+For both Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Thank you for fixing this issue.
 
 Daniel
 
