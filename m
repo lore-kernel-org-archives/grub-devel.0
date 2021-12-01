@@ -1,43 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ms712-0007Jq-OS
-	for mharc-grub-devel@gnu.org; Tue, 30 Nov 2021 12:34:04 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:43826)
+	id 1msSBC-0007nk-AN
+	for mharc-grub-devel@gnu.org; Wed, 01 Dec 2021 11:09:58 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:59288)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ms70y-0007Dn-7b
- for grub-devel@gnu.org; Tue, 30 Nov 2021 12:34:00 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:52714)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ms70v-0006jJ-M8
- for grub-devel@gnu.org; Tue, 30 Nov 2021 12:33:59 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53644 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2122799AbhK3Rdx (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 30 Nov 2021 18:33:53 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 30 Nov 2021 18:33:20 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Shaun Reitan <shaun.reitan@ndchost.com>
-Cc: Juergen Gross <jgross@suse.com>, grub-devel@gnu.org
-Subject: Re: grub2 + xen + lz4 kernels
-Message-ID: <20211130173320.jkbw4dmkzxv4r7jv@tomti.i.net-space.pl>
-References: <em3db5f780-c842-4b06-9999-dadf523ef054@desktop-19ukaum>
- <7cc0acc4-34e3-7666-5e39-9470b0f34b4a@suse.com>
+ (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1msSBA-0007iU-EG
+ for grub-devel@gnu.org; Wed, 01 Dec 2021 11:09:56 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:50460)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1msSB7-00010Z-SQ
+ for grub-devel@gnu.org; Wed, 01 Dec 2021 11:09:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1638374992;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=CPlHEdFn7NYPTeaX/ADXAinD0c6JuX3J4hibi6DV9AA=;
+ b=Ey8V8E9aCJvSMORatXzPUUApFVSZtq8Ivs8R9OCSEDomJ3p4luxpQQ/fB/oLRppH/Yrfe8
+ K6fam9XSZFxudAcAL8f8lFMff0UFAW8YBhStGG2P08ENxoPfpAwUMOCnk5OcJQ37+E3Slh
+ xtGijDV5tShrhPQfbBT7oJ1F51NQrq4=
+Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
+ [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-132-p5MbMQbKPxWHuuvzAWkhsQ-1; Wed, 01 Dec 2021 11:08:43 -0500
+X-MC-Unique: p5MbMQbKPxWHuuvzAWkhsQ-1
+Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.phx2.redhat.com
+ [10.5.11.15])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 85CA6190B2A1;
+ Wed,  1 Dec 2021 16:08:42 +0000 (UTC)
+Received: from redhat.com (ovpn-112-44.phx2.redhat.com [10.3.112.44])
+ by smtp.corp.redhat.com (Postfix) with ESMTPS id 18B245D6BA;
+ Wed,  1 Dec 2021 16:08:41 +0000 (UTC)
+Date: Wed, 1 Dec 2021 11:08:39 -0500
+From: Peter Jones <pjones@redhat.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Robbie Harwood <rharwood@redhat.com>, grub-devel@gnu.org
+Subject: Re: [PATCH v2 2/2] Make a "gdb" dprintf that tells us load addresses
+Message-ID: <20211201160839.zbpx2yfijiy5snin@redhat.com>
+References: <20211103182207.118313-1-rharwood@redhat.com>
+ <20211103182207.118313-3-rharwood@redhat.com>
+ <20211125171902.r7ihwloarofnw2yz@tomti.i.net-space.pl>
+ <jlgzgpm7e1j.fsf@redhat.com>
+ <20211130160820.zlzcqwhkpbpnvabj@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+In-Reply-To: <20211130160820.zlzcqwhkpbpnvabj@tomti.i.net-space.pl>
+User-Agent: NeoMutt/20180716
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.15
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=pjones@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <7cc0acc4-34e3-7666-5e39-9470b0f34b4a@suse.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=pjones@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -34
+X-Spam_score: -3.5
+X-Spam_bar: ---
+X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.716,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -50,61 +74,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Nov 2021 17:34:00 -0000
+X-List-Received-Date: Wed, 01 Dec 2021 16:09:56 -0000
 
-On Tue, Nov 30, 2021 at 07:21:42AM +0100, Juergen Gross via Grub-devel wrote:
-> On 30.11.21 00:25, Shaun Reitan wrote:
-> > I currently use XEN to boot PV (paravirt) virtual server instances for
-> > our customers. Grub2 introduced support for booting a xen kernel
-> > directly from a guests disk image which has worked great for years. We
-> > use the following command to build our image
+On Tue, Nov 30, 2021 at 05:08:20PM +0100, Daniel Kiper wrote:
+> On Mon, Nov 29, 2021 at 06:11:36PM -0500, Robbie Harwood wrote:
+> > Daniel Kiper <dkiper@net-space.pl> writes:
 > >
-> > grub-mkstandalone -O x86_64-xen -o grub2-x86_64.gz boot/grub/grub.cfg
+> > > On Wed, Nov 03, 2021 at 02:22:07PM -0400, Robbie Harwood wrote:
+> > >> From: Peter Jones <pjones@redhat.com>
+> > >>
+> > >> Add a grub_dprintf() call during platform init and during module loading
+> > >> that tells us the virtual addresses of the .text and .data sections of
+> > >> grub-core/kernel.exec and any modules it loads.
+> > >>
+> > >> Specifically, it displays them in the gdb "add-symbol-file" syntax, with
+> > >> the presumption that there's a variable $grubdir that reflects the path
+> > >> to any such binaries.
+> > >
+> > > Could you tell us why this thing has to be displayed as a part of debug
+> > > messages? Could you create a separate command which would do the same?
 > >
-> > What we have been seeing more and more is newer distros like Ubuntu
-> > 20.04 using lz4 compressed kernel images which will not boot and
-> > displays the error "not xen image."
-> >
-> > If i use the https://raw.githubusercontent.com/torvalds/linux/master/scripts/extract-vmlinux <https://raw.githubusercontent.com/torvalds/linux/master/scripts/extract-vmlinux> utility
-> > to decompress the kernel image I am able to boot it without any issues
-> > using our current grub2 xen loader.
-> >
-> > My question is how can I get lz4 support added into grub2 for xen? We
-> > are willing to pay for a dev to add this support if needed as I have
-> > limited time to really dig into this.
-> >
-> > There are a few workarounds out their, most involve a hook that
-> > decompresses the kernel after an update but I'm not wanting to add
-> > complexity to the kernel update process. It leaves too much room for
-> > error and the possibility of a clients server failing to boot after what
-> > should of been a simple kernel upgrade.
-> >
-> > Any help, even if just pointing me in the right direction would be
-> > appreciated!
->
-> Hmm, Grub2 already supports some compression methods, so adding LZ4
-> shouldn't be that hard. Especially as there already is some LZ4
-> support hidden in the ZFS handling.
->
-> I guess this LZ4 support wants to be put into a grub module of its
-> own and then be added to the filter list.
->
-> You should have a look at:
->
-> - GRUB_FILE_FILTER_GZIO for an example how a compression filter is
->   added via grub_file_filter_register()
->
-> - the file grub-core/fs/zfs/zfs_lz4.c for current LZ4 support in
->   Grub2
->
-> This should basically do the job.
->
-> I've added Daniel to Cc: as he might have some more thoughts.
+> > I don't follow what you're suggesting.  It's debug output and gdb is a
+> > debugger.  What would you have it do instead?
+> 
+> I cannot see any reason of displaying this kind of stuff as a part of
+> debug messages. I think we should have a separate command, e.g.
+> give_me_these_load_addresses ;-), in the GRUB which will produce list
+> of commands needed to be executed in the gdb.
 
-Yeah, in general I agree. However, I would look for an LZ4 library which
-could be merged with the GRUB code, licensing compatibility is important
-here, and is under active development/maintenance. If there is no such
-we can reuse ZFS LZ4 code.
+I'm not seeing how that will fulfill the goals.  Typically when I need
+gdb in grub, it's well before /commands/ actually work at all.
 
-Daniel
+I definitely *do* see your point about silencing this when SB is
+enabled; that's useful feedback.
+
+-- 
+        Peter
+
 
