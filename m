@@ -1,67 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1msSBC-0007nk-AN
-	for mharc-grub-devel@gnu.org; Wed, 01 Dec 2021 11:09:58 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:59288)
+	id 1msSI8-00039o-D2
+	for mharc-grub-devel@gnu.org; Wed, 01 Dec 2021 11:17:08 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:33334)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1msSBA-0007iU-EG
- for grub-devel@gnu.org; Wed, 01 Dec 2021 11:09:56 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:50460)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1msSB7-00010Z-SQ
- for grub-devel@gnu.org; Wed, 01 Dec 2021 11:09:55 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1638374992;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=CPlHEdFn7NYPTeaX/ADXAinD0c6JuX3J4hibi6DV9AA=;
- b=Ey8V8E9aCJvSMORatXzPUUApFVSZtq8Ivs8R9OCSEDomJ3p4luxpQQ/fB/oLRppH/Yrfe8
- K6fam9XSZFxudAcAL8f8lFMff0UFAW8YBhStGG2P08ENxoPfpAwUMOCnk5OcJQ37+E3Slh
- xtGijDV5tShrhPQfbBT7oJ1F51NQrq4=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-132-p5MbMQbKPxWHuuvzAWkhsQ-1; Wed, 01 Dec 2021 11:08:43 -0500
-X-MC-Unique: p5MbMQbKPxWHuuvzAWkhsQ-1
-Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.phx2.redhat.com
- [10.5.11.15])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 85CA6190B2A1;
- Wed,  1 Dec 2021 16:08:42 +0000 (UTC)
-Received: from redhat.com (ovpn-112-44.phx2.redhat.com [10.3.112.44])
- by smtp.corp.redhat.com (Postfix) with ESMTPS id 18B245D6BA;
- Wed,  1 Dec 2021 16:08:41 +0000 (UTC)
-Date: Wed, 1 Dec 2021 11:08:39 -0500
-From: Peter Jones <pjones@redhat.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Robbie Harwood <rharwood@redhat.com>, grub-devel@gnu.org
-Subject: Re: [PATCH v2 2/2] Make a "gdb" dprintf that tells us load addresses
-Message-ID: <20211201160839.zbpx2yfijiy5snin@redhat.com>
-References: <20211103182207.118313-1-rharwood@redhat.com>
- <20211103182207.118313-3-rharwood@redhat.com>
- <20211125171902.r7ihwloarofnw2yz@tomti.i.net-space.pl>
- <jlgzgpm7e1j.fsf@redhat.com>
- <20211130160820.zlzcqwhkpbpnvabj@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1msSI6-00034I-G5
+ for grub-devel@gnu.org; Wed, 01 Dec 2021 11:17:06 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:54409)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1msSI4-0005KK-CD
+ for grub-devel@gnu.org; Wed, 01 Dec 2021 11:17:06 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55288 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S170200AbhLAQQ6 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 1 Dec 2021 17:16:58 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 1 Dec 2021 17:16:56 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Michael Chang <mchang@suse.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] Use full btrfs bootloader area
+Message-ID: <20211201161656.x2z4ejxybackg34m@tomti.i.net-space.pl>
+References: <20211102081106.11484-1-mchang@suse.com>
 MIME-Version: 1.0
-In-Reply-To: <20211130160820.zlzcqwhkpbpnvabj@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20180716
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.15
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=pjones@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=pjones@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -34
-X-Spam_score: -3.5
-X-Spam_bar: ---
-X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.716,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20211102081106.11484-1-mchang@suse.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -74,41 +48,165 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Dec 2021 16:09:56 -0000
+X-List-Received-Date: Wed, 01 Dec 2021 16:17:06 -0000
 
-On Tue, Nov 30, 2021 at 05:08:20PM +0100, Daniel Kiper wrote:
-> On Mon, Nov 29, 2021 at 06:11:36PM -0500, Robbie Harwood wrote:
-> > Daniel Kiper <dkiper@net-space.pl> writes:
-> >
-> > > On Wed, Nov 03, 2021 at 02:22:07PM -0400, Robbie Harwood wrote:
-> > >> From: Peter Jones <pjones@redhat.com>
-> > >>
-> > >> Add a grub_dprintf() call during platform init and during module loading
-> > >> that tells us the virtual addresses of the .text and .data sections of
-> > >> grub-core/kernel.exec and any modules it loads.
-> > >>
-> > >> Specifically, it displays them in the gdb "add-symbol-file" syntax, with
-> > >> the presumption that there's a variable $grubdir that reflects the path
-> > >> to any such binaries.
-> > >
-> > > Could you tell us why this thing has to be displayed as a part of debug
-> > > messages? Could you create a separate command which would do the same?
-> >
-> > I don't follow what you're suggesting.  It's debug output and gdb is a
-> > debugger.  What would you have it do instead?
-> 
-> I cannot see any reason of displaying this kind of stuff as a part of
-> debug messages. I think we should have a separate command, e.g.
-> give_me_these_load_addresses ;-), in the GRUB which will produce list
-> of commands needed to be executed in the gdb.
+On Tue, Nov 02, 2021 at 04:11:06PM +0800, Michael Chang via Grub-devel wrote:
+> Up to now grub can only embed to the first 64 KiB before primary
 
-I'm not seeing how that will fulfill the goals.  Typically when I need
-gdb in grub, it's well before /commands/ actually work at all.
+s/grub/GRUB/
 
-I definitely *do* see your point about silencing this when SB is
-enabled; that's useful feedback.
+> superblock of btrfs, effectively limiting the size that could
+> consequently pose restrictions to feature enablement like advancing zstd
 
--- 
-        Peter
+s/advancing/advanced/?
 
+> compression.
+>
+> This patch attempts to utilize full unused area reserved by btrfs for
+> bootloader outlined in the document [1] where this paragraph quoted.
+>
+> "The first 1MiB on each device is unused with the exception of primary
+> superblock that is on the offset 64KiB and spans 4KiB."
+>
+> Apart from that, adjacent sectors to superblock and first block group
+> are not used for embedding in case of overflow and it's tracing.
+
+What do you mean by "it's tracing" here?
+
+> This patch has been tested to provide out of the box support to btrfs
+> zstd compression with which grub has been installed to the partition.
+
+s/grub/GRUB/
+
+> [1] https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs(5)#BOOTLOADER_SUPPORT
+>
+> Signed-off-by: Michael Chang <mchang@suse.com>
+> ---
+>  grub-core/fs/btrfs.c | 80 +++++++++++++++++++++++++++++++++++++-------
+>  1 file changed, 67 insertions(+), 13 deletions(-)
+>
+> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> index 63203034d..dcd4635f1 100644
+> --- a/grub-core/fs/btrfs.c
+> +++ b/grub-core/fs/btrfs.c
+> @@ -2159,6 +2159,35 @@ grub_btrfs_label (grub_device_t device, char **label)
+>  }
+>
+>  #ifdef GRUB_UTIL
+> +
+> +struct embed_region {
+> +  unsigned int offset;
+
+s/offset/start/
+
+> +  unsigned int len;
+
+s/len/secs/
+
+> +};
+> +
+> +#define KB_TO_SECTOR(x) ((x) << 1)
+
+I think this macro belongs to the include/grub/disk.h. Additionally, it
+should be named, e.g., KiB_TO_GRUB_DISK_SECS and use GRUB_DISK_SECTOR_BITS.
+
+> +/*
+> + * https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs(5)#BOOTLOADER_SUPPORT
+> + * The first 1MiB on each device is unused with the exception of primary
+> + * superblock that is on the offset 64KiB and spans 4KiB.
+> + */
+> +
+> +static const struct {
+> +  struct embed_region available;
+> +  struct embed_region used[6];
+> +} area = {
+
+s/area/btrfs_head/?
+
+> +  .available = {0, KB_TO_SECTOR(1024)}, /* The first 1MiB */
+
+Missing space between KB_TO_SECTOR and "(".
+
+> +  .used = {
+> +    {0, 1},                              /* boot.S */
+> +    {KB_TO_SECTOR(64) - 1, 1},           /* overflow guard */
+
+Ditto and below...
+
+> +    {KB_TO_SECTOR(64), KB_TO_SECTOR(4)}, /* 4KiB superblock */
+> +    {KB_TO_SECTOR(68), 1},               /* overflow guard */
+> +    {KB_TO_SECTOR(1024) - 1, 1},         /* overflow guard */
+> +    {0, 0}                               /* array terminator */
+> +  }
+> +};
+> +
+>  static grub_err_t
+>  grub_btrfs_embed (grub_device_t device __attribute__ ((unused)),
+>  		  unsigned int *nsectors,
+> @@ -2166,25 +2195,50 @@ grub_btrfs_embed (grub_device_t device __attribute__ ((unused)),
+>  		  grub_embed_type_t embed_type,
+>  		  grub_disk_addr_t **sectors)
+>  {
+> -  unsigned i;
+> +  unsigned int i, j;
+> +  const struct embed_region *u;
+> +  grub_disk_addr_t *map;
+> +  unsigned int n = 0;
+>
+>    if (embed_type != GRUB_EMBED_PCBIOS)
+>      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+>  		       "BtrFS currently supports only PC-BIOS embedding");
+>
+> -  if (64 * 2 - 1 < *nsectors)
+> -    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> -		       N_("your core.img is unusually large.  "
+> -			  "It won't fit in the embedding area"));
+> -
+> -  *nsectors = 64 * 2 - 1;
+> -  if (*nsectors > max_nsectors)
+> -    *nsectors = max_nsectors;
+> -  *sectors = grub_calloc (*nsectors, sizeof (**sectors));
+> -  if (!*sectors)
+> +  map = grub_calloc (area.available.len, sizeof (*map));
+> +  if (!map)
+
+if (map == NULL)
+
+>      return grub_errno;
+> -  for (i = 0; i < *nsectors; i++)
+> -    (*sectors)[i] = i + 1;
+> +
+> +  for (u = area.used; u->len; ++u)
+> +    {
+> +      unsigned int end = u->offset + u->len;
+> +
+> +      if (end > area.available.len)
+> +        end = area.available.len;
+> +      for (i = u->offset; i < end; ++i)
+> +        map[i] = 1;
+> +    }
+> +
+> +  for (i = 0; i < area.available.len; ++i)
+> +    if (map[i] == 0)
+> +      n++;
+> +
+> +  if (n < *nsectors)
+> +    {
+> +      grub_free (map);
+> +      return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> +		         N_("your core.img is unusually large.  "
+> +			    "It won't fit in the embedding area"));
+> +    }
+> +
+> +  if (n > max_nsectors)
+> +    n = max_nsectors;
+> +
+> +  for (i = 0, j = 0; i < area.available.len && j < n; ++i)
+> +    if (map[i] == 0)
+> +      map[j++] = area.available.offset + i;
+
+I am not fully sure what is happening in this loop. In general I would
+be happy if you add more comments before each step in the code above.
+
+Daniel
 
