@@ -1,79 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1msY72-0000ZW-AY
-	for mharc-grub-devel@gnu.org; Wed, 01 Dec 2021 17:30:09 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:56092)
+	id 1mseOu-0007sE-FN
+	for mharc-grub-devel@gnu.org; Thu, 02 Dec 2021 00:12:56 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41906)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1msY6y-0000Yx-Cq
- for grub-devel@gnu.org; Wed, 01 Dec 2021 17:30:01 -0500
-Received: from [2607:f8b0:4864:20::831] (port=35797
- helo=mail-qt1-x831.google.com)
+ (Exim 4.90_1) (envelope-from <jgross@suse.com>) id 1mseOs-0007rS-Fh
+ for grub-devel@gnu.org; Thu, 02 Dec 2021 00:12:54 -0500
+Received: from smtp-out1.suse.de ([195.135.220.28]:55038)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1msY6u-0007i1-Sn
- for grub-devel@gnu.org; Wed, 01 Dec 2021 17:29:59 -0500
-Received: by mail-qt1-x831.google.com with SMTP id j17so25695983qtx.2
- for <grub-devel@gnu.org>; Wed, 01 Dec 2021 14:29:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=i9/iWLwnReNIY7bDXBSHJDwOFl5V0Fs5ezI9IgFmqMU=;
- b=WqBuVUkNSlXrV3++5EKVCbpUpJIUsLJwLGc9xJoJ3eV6Mbdgs3yRX38axmCtd3oleG
- 3Yx6SCaBzFZPeIj9rF9zaa3SfaGY6xsaK0+pDIdqH4efd01EuwhV4o0jDyP+JOHz6u1F
- FspslMLG+ha4vqCsf+LrWsWo00tLFHi+0oIE/Q+KaEkVQwi8dHEAEQD5TGdkDz5tNLvY
- MX/TdwC/LBeR838KhXLzbRMjBgnDls7eDgDwXjackY49OoYb4WHFhPQXQMXNJJQrhpAy
- OT/+SGsDQoYyDOe1Akac8d8j8Xzk//3fJ/QmzIp2gpJQLQ25Xqd/HVUm+8hCRd272Wmc
- svXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=i9/iWLwnReNIY7bDXBSHJDwOFl5V0Fs5ezI9IgFmqMU=;
- b=qPvmpUPs3rtleMWa7kvsQ6NXGdVDRJ2ud4cGVHeKd5DdxIgPQBvbVLTLyWe2bD0dot
- Qd+Tlg5Mi04DLPqYMASqBYVFsYFnoeNESgBbc0yoqNSNHSu5FsWUD2tt9/qYAkRchrwX
- XHkmc+Gc+zzsOoxejzboIRG0ZVqtgCsl7t0PGQYEKV84NgFBmSjhKcv5GZioTftQU+Fy
- DltrEC+CjjQAbdKkX6g70HDboTfnhlvwbdrI8mXq8Yb1vYKzC5OCUMbyKHHn9LYf6b7E
- GBCXmWYDE3MNNiZVn7EE27zfS0wKjXUOkpjUsgUoEl1DdCD6Qsrw6q/CuBtm1ISO6APk
- 4LzA==
-X-Gm-Message-State: AOAM533Mohu9DEw/dCasqa6tYKhVbwGKTfG6dG+LhOTLJijmMKH1Ctam
- 9WgK4FEROygLyn3XBSjSk14q+g==
-X-Google-Smtp-Source: ABdhPJz/KdJ8tTaOfhlx6Iltng089/IrZgV2Z/qZEgycL0HlWZRDye15TKoaUTeVyJxgXwSTCLgQ8Q==
-X-Received: by 2002:ac8:5856:: with SMTP id h22mr10006118qth.375.1638397795708; 
- Wed, 01 Dec 2021 14:29:55 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id j22sm557746qko.68.2021.12.01.14.29.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 01 Dec 2021 14:29:55 -0800 (PST)
-Date: Wed, 1 Dec 2021 16:29:48 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
- Patrick Steinhardt <ps@pks.im>, James Bottomley
- <James.Bottomley@HansenPartnership.com>
-Subject: Re: [PATCH v3 3/4] cryptodisk: Move global variables into
- grub_cryptomount_args struct
-Message-ID: <20211201162948.3aa01032@crass-HP-ZBook-15-G2>
-In-Reply-To: <20211118140656.sfwyvqt3nq5ec77g@tomti.i.net-space.pl>
-References: <cover.1634081029.git.development@efficientek.com>
- <fed38b3dc76fdbc70d4d0907715211c30aa9bc06.1634081029.git.development@efficientek.com>
- <20211118140656.sfwyvqt3nq5ec77g@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <jgross@suse.com>) id 1mseOq-0001wb-CS
+ for grub-devel@gnu.org; Thu, 02 Dec 2021 00:12:53 -0500
+Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
+ (No client certificate requested)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id 17D6C21763;
+ Thu,  2 Dec 2021 05:12:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+ t=1638421969; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=pFdqQVVpbBgXpVXWFXdeZIiXDaw44OrVHUdCh8ayGXY=;
+ b=hAEqZd22AUu3DcoFFHdBdgVWcGDbt+EuaSStiFQ2IZhfpMo3DKEYPT2VEz7YpxiL3lqT4N
+ FBBaMqTIfEH3XPOdXKRr69X6fFsjal43L5uxrEQ8VkmsCJwqGQc/3is19Mq4L4pO5vw4XE
+ KeXachrkFi6d76aCmNjIGEojl+rkr2Q=
+Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
+ (No client certificate requested)
+ by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id E059113DE4;
+ Thu,  2 Dec 2021 05:12:48 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([192.168.254.65])
+ by imap2.suse-dmz.suse.de with ESMTPSA id P9CRM9BVqGEBDwAAMHmgww
+ (envelope-from <jgross@suse.com>); Thu, 02 Dec 2021 05:12:48 +0000
+Subject: Re: grub2 + xen + lz4 kernels
+To: Shaun Reitan <shaun.reitan@ndchost.com>, Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+References: <em3db5f780-c842-4b06-9999-dadf523ef054@desktop-19ukaum>
+ <7cc0acc4-34e3-7666-5e39-9470b0f34b4a@suse.com>
+ <20211130173320.jkbw4dmkzxv4r7jv@tomti.i.net-space.pl>
+ <em90850003-6371-49be-8be1-49863602fbbd@desktop-19ukaum>
+From: Juergen Gross <jgross@suse.com>
+Message-ID: <2e82748f-d3b1-e6e0-49f7-b3880ba49feb@suse.com>
+Date: Thu, 2 Dec 2021 06:12:48 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.12.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::831
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::831;
- envelope-from=development@efficientek.com; helo=mail-qt1-x831.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+In-Reply-To: <em90850003-6371-49be-8be1-49863602fbbd@desktop-19ukaum>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="kxHBe7ADZhcxGGnUEeOnC63crUBxQaCvT"
+Received-SPF: pass client-ip=195.135.220.28; envelope-from=jgross@suse.com;
+ helo=smtp-out1.suse.de
+X-Spam_score_int: -65
+X-Spam_score: -6.6
+X-Spam_bar: ------
+X-Spam_report: (-6.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-2.211,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -86,281 +70,163 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Dec 2021 22:30:02 -0000
+X-List-Received-Date: Thu, 02 Dec 2021 05:12:54 -0000
 
-On Thu, 18 Nov 2021 15:06:56 +0100
-Daniel Kiper <dkiper@net-space.pl> wrote:
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--kxHBe7ADZhcxGGnUEeOnC63crUBxQaCvT
+Content-Type: multipart/mixed; boundary="p0WDVWlkkvmKum1oUTmxfnagfasdXZtcJ";
+ protected-headers="v1"
+From: Juergen Gross <jgross@suse.com>
+To: Shaun Reitan <shaun.reitan@ndchost.com>,
+ Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Message-ID: <2e82748f-d3b1-e6e0-49f7-b3880ba49feb@suse.com>
+Subject: Re: grub2 + xen + lz4 kernels
+References: <em3db5f780-c842-4b06-9999-dadf523ef054@desktop-19ukaum>
+ <7cc0acc4-34e3-7666-5e39-9470b0f34b4a@suse.com>
+ <20211130173320.jkbw4dmkzxv4r7jv@tomti.i.net-space.pl>
+ <em90850003-6371-49be-8be1-49863602fbbd@desktop-19ukaum>
+In-Reply-To: <em90850003-6371-49be-8be1-49863602fbbd@desktop-19ukaum>
 
-> On Tue, Oct 12, 2021 at 06:26:28PM -0500, Glenn Washburn wrote:
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/disk/cryptodisk.c | 26 +++++++++-----------------
-> >  grub-core/disk/geli.c       |  9 ++++-----
-> >  grub-core/disk/luks.c       | 11 +++++------
-> >  grub-core/disk/luks2.c      |  6 +++---
-> >  include/grub/cryptodisk.h   | 10 ++++++++--
-> >  5 files changed, 29 insertions(+), 33 deletions(-)
-> >
-> > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> > index a5f7b860c..5b38606ed 100644
-> > --- a/grub-core/disk/cryptodisk.c
-> > +++ b/grub-core/disk/cryptodisk.c
-> > @@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
-> >
-> >  #endif
-> >
-> > -static int check_boot, have_it;
-> > -static char *search_uuid;
-> > -
-> >  static void
-> >  cryptodisk_close (grub_cryptodisk_t dev)
-> >  {
-> > @@ -1014,7 +1011,7 @@ grub_cryptodisk_scan_device_real (const char *name,
-> >
-> >    FOR_CRYPTODISK_DEVS (cr)
-> >    {
-> > -    dev = cr->scan (source, search_uuid, check_boot);
-> > +    dev = cr->scan (source, cargs);
-> >      if (grub_errno)
-> >        return grub_errno;
-> >      if (!dev)
-> > @@ -1049,7 +1046,7 @@ grub_cryptodisk_scan_device_real (const char *name,
-> >
-> >      grub_cryptodisk_insert (dev, name, source);
-> >
-> > -    have_it = 1;
-> > +    cargs->found_uuid = 1;
-> 
-> Please say in the commit message you are changing variable/member name too.
-> Or maybe it would be better if you do this in separate patch.
+--p0WDVWlkkvmKum1oUTmxfnagfasdXZtcJ
+Content-Type: multipart/mixed;
+ boundary="------------274E5915E2732ABB6AA1727B"
+Content-Language: en-US
 
-I'll see about moving the next patch such that this is not a concern.
+This is a multi-part message in MIME format.
+--------------274E5915E2732ABB6AA1727B
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-> >      goto cleanup;
-> >    }
-> > @@ -1091,7 +1088,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev, const char *cheat)
-> >
-> >    FOR_CRYPTODISK_DEVS (cr)
-> >    {
-> > -    dev = cr->scan (source, search_uuid, check_boot);
-> > +    dev = cr->scan (source, NULL);
-> >      if (grub_errno)
-> >        return grub_errno;
-> >      if (!dev)
-> > @@ -1135,7 +1132,7 @@ grub_cryptodisk_scan_device (const char *name,
-> >
-> >    if (err)
-> >      grub_print_error ();
-> > -  return have_it && search_uuid ? 1 : 0;
-> > +  return (cargs->found_uuid && cargs->search_uuid) ? 1 : 0;
-> 
-> I think this should be enough:
->   return (cargs->found_uuid && cargs->search_uuid != NULL)
-> 
-> >  }
-> >
-> >  static grub_err_t
-> > @@ -1153,7 +1150,6 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-> >        cargs.key_len = grub_strlen (state[3].arg);
-> >      }
-> >
-> > -  have_it = 0;
-> 
-> cargs->found_uuid = 0?
-> 
-> >    if (state[0].set) /* uuid */
-> >      {
-> >        grub_cryptodisk_t dev;
-> > @@ -1166,21 +1162,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-> >  	  return GRUB_ERR_NONE;
-> >  	}
-> >
-> > -      check_boot = state[2].set;
-> > -      search_uuid = args[0];
-> > +      cargs.check_boot = state[2].set;
-> > +      cargs.search_uuid = args[0];
-> >        grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-> > -      search_uuid = NULL;
-> 
-> cargs.search_uuid = NULL?
+On 01.12.21 20:24, Shaun Reitan wrote:
+> Hi Daniel thanks for your reply!=C2=A0 You mentioned finding a new LZ4 =
 
-The initializer used for the struct declaration should already take
-care of this.
+> library but grub2 already looks to support lz4 compressed kernels. The =
 
-> 
-> > -      if (!have_it)
-> > +      if (!cargs.found_uuid)
-> >  	return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such cryptodisk found");
-> >        return GRUB_ERR_NONE;
-> >      }
-> >    else if (state[1].set || (argc == 0 && state[2].set)) /* -a|-b */
-> >      {
-> > -      search_uuid = NULL;
-> > -      check_boot = state[2].set;
-> > +      cargs.check_boot = state[2].set;
-> >        grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-> > -      search_uuid = NULL;
-> 
-> Ditto. If this is correct then I think it should be shortly explained in
-> the commit message why you can drop these assignments.
+> issue is that they don't look to be supported under the Xen platform=20
+> with a target of x86_64.
 
-Since the storage for search_uuid is not global anymore, the struct
-initializer tkes care of this. I'll add a line in the commit message.
+Grub does "support" lz4 compressed kernels by letting them decompress
+themselves.
 
-> >        return GRUB_ERR_NONE;
-> >      }
-> >    else
-> > @@ -1192,8 +1185,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-> >        char *disklast = NULL;
-> >        grub_size_t len;
-> >
-> > -      search_uuid = NULL;
-> 
-> Ditto.
-> 
-> > -      check_boot = state[2].set;
-> > +      cargs.check_boot = state[2].set;
-> >        diskname = args[0];
-> >        len = grub_strlen (diskname);
-> >        if (len && diskname[0] == '(' && diskname[len - 1] == ')')
-> > diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-> > index 32f34d5c3..32d35521b 100644
-> > --- a/grub-core/disk/geli.c
-> > +++ b/grub-core/disk/geli.c
-> > @@ -240,8 +240,7 @@ grub_util_get_geli_uuid (const char *dev)
-> >  #endif
-> >
-> >  static grub_cryptodisk_t
-> > -configure_ciphers (grub_disk_t disk, const char *check_uuid,
-> > -		   int boot_only)
-> > +configure_ciphers (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >  {
-> >    grub_cryptodisk_t newdev;
-> >    struct grub_geli_phdr header;
-> > @@ -289,7 +288,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-> >        return NULL;
-> >      }
-> >
-> > -  if (boot_only && !(grub_le_to_cpu32 (header.flags) & GRUB_GELI_FLAGS_BOOT))
-> > +  if (cargs->check_boot && !(grub_le_to_cpu32 (header.flags) & GRUB_GELI_FLAGS_BOOT))
-> >      {
-> >        grub_dprintf ("geli", "not a boot volume\n");
-> >        return NULL;
-> > @@ -302,9 +301,9 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-> >        return NULL;
-> >      }
-> >
-> > -  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-> > +  if (cargs->search_uuid && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-> >      {
-> > -      grub_dprintf ("geli", "%s != %s\n", uuid, check_uuid);
-> > +      grub_dprintf ("geli", "%s != %s\n", uuid, cargs->search_uuid);
-> >        return NULL;
-> >      }
-> >
-> > diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-> > index 51646cefe..6ced312c7 100644
-> > --- a/grub-core/disk/luks.c
-> > +++ b/grub-core/disk/luks.c
-> > @@ -63,8 +63,7 @@ gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
-> >  			  grub_size_t blocknumbers);
-> >
-> >  static grub_cryptodisk_t
-> > -configure_ciphers (grub_disk_t disk, const char *check_uuid,
-> > -		   int check_boot)
-> > +configure_ciphers (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >  {
-> >    grub_cryptodisk_t newdev;
-> >    const char *iptr;
-> > @@ -76,7 +75,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-> >    char hashspec[sizeof (header.hashSpec) + 1];
-> >    grub_err_t err;
-> >
-> > -  if (check_boot)
-> > +  if (cargs->check_boot)
-> >      return NULL;
-> >
-> >    /* Read the LUKS header.  */
-> > @@ -103,9 +102,9 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-> >      }
-> >    *optr = 0;
-> >
-> > -  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-> > +  if (cargs->search_uuid && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-> 
-> if (cargs->search_uuid != NULL...
-> 
-> Please fix similar things below too.
-> 
-> >      {
-> > -      grub_dprintf ("luks", "%s != %s\n", uuid, check_uuid);
-> > +      grub_dprintf ("luks", "%s != %s\n", uuid, cargs->search_uuid);
-> >        return NULL;
-> >      }
-> >
-> > @@ -162,7 +161,7 @@ luks_recover_key (grub_disk_t source,
-> >    grub_err_t err;
-> >    grub_size_t max_stripes = 1;
-> >
-> > - if (cargs->key_data == NULL || cargs->key_len == 0)
-> > +  if (cargs->key_data == NULL || cargs->key_len == 0)
-> >      return grub_error (GRUB_ERR_BAD_ARGUMENT, "No key data");
-> >    err = grub_disk_read (source, 0, 0, sizeof (header), &header);
-> > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > index c77380cbb..28fad54aa 100644
-> > --- a/grub-core/disk/luks2.c
-> > +++ b/grub-core/disk/luks2.c
-> > @@ -346,14 +346,14 @@ luks2_read_header (grub_disk_t disk, grub_luks2_header_t *outhdr)
-> >  }
-> >
-> >  static grub_cryptodisk_t
-> > -luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
-> > +luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >  {
-> >    grub_cryptodisk_t cryptodisk;
-> >    grub_luks2_header_t header;
-> >    char uuid[sizeof (header.uuid) + 1];
-> >    grub_size_t i, j;
-> >
-> > -  if (check_boot)
-> > +  if (cargs->check_boot)
-> >      return NULL;
-> >
-> >    if (luks2_read_header (disk, &header))
-> > @@ -367,7 +367,7 @@ luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
-> >        uuid[j++] = header.uuid[i];
-> >    uuid[j] = '\0';
-> >
-> > -  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-> > +  if (cargs->search_uuid && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-> >      return NULL;
-> >
-> >    cryptodisk = grub_zalloc (sizeof (*cryptodisk));
-> > diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-> > index 5bd970692..2823fa80f 100644
-> > --- a/include/grub/cryptodisk.h
-> > +++ b/include/grub/cryptodisk.h
-> > @@ -69,7 +69,14 @@ typedef gcry_err_code_t
-> >
-> >  struct grub_cryptomount_args
-> >  {
-> > +  /* scan: Flag to indicate that only bootable volumes should be decrypted */
-> > +  grub_uint32_t check_boot : 1;
-> 
-> Could you add a comment what found_uuid flags means too?
-> 
-> > +  grub_uint32_t found_uuid : 1;
-> > +  /* scan: Only volumes matching this UUID should be decrpyted */
-> > +  char *search_uuid;
-> > +  /* recover_key: Key data used to decrypt voume */
-> >    grub_uint8_t *key_data;
-> > +  /* recover_key: Length of key_data */
-> >    grub_size_t key_len;
-> >  };
-> 
-> Please address Patrick's concern expressed in the other email too.
-> 
-> Daniel
+This can't work with Xen PV mode as grub needs to access the ELF notes
+in the compressed part of the kernel, so grub needs to do some
+decompressing itself.
 
-Glenn
+
+Juergen
+
+--------------274E5915E2732ABB6AA1727B
+Content-Type: application/pgp-keys;
+ name="OpenPGP_0xB0DE9DD628BF132F.asc"
+Content-Transfer-Encoding: quoted-printable
+Content-Description: OpenPGP public key
+Content-Disposition: attachment;
+ filename="OpenPGP_0xB0DE9DD628BF132F.asc"
+
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOBy=
+cWx
+w3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJvedYm8O=
+f8Z
+d621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJNwQpd369y=
+9bf
+IhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvxXP3FAp2pkW0xq=
+G7/
+377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEBAAHNHEp1ZXJnZW4gR=
+3Jv
+c3MgPGpnQHBmdXBmLm5ldD7CwHkEEwECACMFAlOMcBYCGwMHCwkIBwMCAQYVCAIJCgsEFgIDA=
+QIe
+AQIXgAAKCRCw3p3WKL8TL0KdB/93FcIZ3GCNwFU0u3EjNbNjmXBKDY4FUGNQH2lvWAUy+dnyT=
+hpw
+dtF/jQ6j9RwE8VP0+NXcYpGJDWlNb9/JmYqLiX2Q3TyevpB0CA3dbBQp0OW0fgCetToGIQrg0=
+MbD
+1C/sEOv8Mr4NAfbauXjZlvTj30H2jO0u+6WGM6nHwbh2l5O8ZiHkH32iaSTfN7Eu5RnNVUJbv=
+oPH
+Z8SlM4KWm8rG+lIkGurqqu5gu8q8ZMKdsdGC4bBxdQKDKHEFExLJK/nRPFmAuGlId1E3fe10v=
+5QL
++qHI3EIPtyfE7i9Hz6rVwi7lWKgh7pe0ZvatAudZ+JNIlBKptb64FaiIOAWDCx1SzR9KdWVyZ=
+2Vu
+IEdyb3NzIDxqZ3Jvc3NAc3VzZS5jb20+wsB5BBMBAgAjBQJTjHCvAhsDBwsJCAcDAgEGFQgCC=
+QoL
+BBYCAwECHgECF4AACgkQsN6d1ii/Ey/HmQf/RtI7kv5A2PS4RF7HoZhPVPogNVbC4YA6lW7Dr=
+Wf0
+teC0RR3MzXfy6pJ+7KLgkqMlrAbN/8Dvjoz78X+5vhH/rDLa9BuZQlhFmvcGtCF8eR0T1v0nC=
+/nu
+AFVGy+67q2DH8As3KPu0344TBDpAvr2uYM4tSqxK4DURx5INz4ZZ0WNFHcqsfvlGJALDeE0Lh=
+ITT
+d9jLzdDad1pQSToCnLl6SBJZjDOX9QQcyUigZFtCXFst4dlsvddrxyqT1f17+2cFSdu7+ynLm=
+XBK
+7abQ3rwJY8SbRO2iRulogc5vr/RLMMlscDAiDkaFQWLoqHHOdfO9rURssHNN8WkMnQfvUewRz=
+80h
+SnVlcmdlbiBHcm9zcyA8amdyb3NzQG5vdmVsbC5jb20+wsB5BBMBAgAjBQJTjHDXAhsDBwsJC=
+AcD
+AgEGFQgCCQoLBBYCAwECHgECF4AACgkQsN6d1ii/Ey8PUQf/ehmgCI9jB9hlgexLvgOtf7PJn=
+FOX
+gMLdBQgBlVPO3/D9R8LtF9DBAFPNhlrsfIG/SqICoRCqUcJ96Pn3P7UUinFG/I0ECGF4EvTE1=
+jnD
+kfJZr6jrbjgyoZHiw/4BNwSTL9rWASyLgqlA8u1mf+c2yUwcGhgkRAd1gOwungxcwzwqgljf0=
+N51
+N5JfVRHRtyfwq/ge+YEkDGcTU6Y0sPOuj4Dyfm8fJzdfHNQsWq3PnczLVELStJNdapwPOoE+l=
+otu
+fe3AM2vAEYJ9rTz3Cki4JFUsgLkHFqGZarrPGi1eyQcXeluldO3m91NK/1xMI3/+8jbO0tsn1=
+tqS
+EUGIJi7ox80eSnVlcmdlbiBHcm9zcyA8amdyb3NzQHN1c2UuZGU+wsB5BBMBAgAjBQJTjHDrA=
+hsD
+BwsJCAcDAgEGFQgCCQoLBBYCAwECHgECF4AACgkQsN6d1ii/Ey+LhQf9GL45eU5vOowA2u5N3=
+g3O
+ZUEBmDHVVbqMtzwlmNC4k9Kx39r5s2vcFl4tXqW7g9/ViXYuiDXb0RfUpZiIUW89siKrkzmQ5=
+dM7
+wRqzgJpJwK8Bn2MIxAKArekWpiCKvBOB/Cc+3EXE78XdlxLyOi/NrmSGRIov0karw2RzMNOu5=
+D+j
+LRZQd1Sv27AR+IP3I8U4aqnhLpwhK7MEy9oCILlgZ1QZe49kpcumcZKORmzBTNh30FVKK1Evm=
+V2x
+AKDoaEOgQB4iFQLhJCdP1I5aSgM5IVFdn7v5YgEYuJYx37IoN1EblHI//x/e2AaIHpzK5h88N=
+Eaw
+QsaNRpNSrcfbFmAg987ATQRTjHAWAQgAyzH6AOODMBjgfWE9VeCgsrwH3exNAU32gLq2xvjpW=
+nHI
+s98ndPUDpnoxWQugJ6MpMncr0xSwFmHEgnSEjK/PAjppgmyc57BwKII3sV4on+gDVFJR6Y8ZR=
+wgn
+BC5mVM6JjQ5xDk8WRXljExRfUX9pNhdE5eBOZJrDRoLUmmjDtKzWaDhIg/+1Hzz93X4fCQkNV=
+bVF
+LELU9bMaLPBG/x5q4iYZ2k2ex6d47YE1ZFdMm6YBYMOljGkZKwYde5ldM9mo45mmwe0icXKLk=
+pEd
+IXKTZeKDO+Hdv1aqFuAcccTg9RXDQjmwhC3yEmrmcfl0+rPghO0Iv3OOImwTEe4co3c1mwARA=
+QAB
+wsBfBBgBAgAJBQJTjHAWAhsMAAoJELDendYovxMvQ/gH/1ha96vm4P/L+bQpJwrZ/dneZcmEw=
+Tbe
+8YFsw2V/Buv6Z4Mysln3nQK5ZadD534CF7TDVft7fC4tU4PONxF5D+/tvgkPfDAfF77zy2AH1=
+vJz
+Q1fOU8lYFpZXTXIHb+559UqvIB8AdgR3SAJGHHt4RKA0F7f5ipYBBrC6cyXJyyoprT10EMvU8=
+VGi
+wXvTyJz3fjoYsdFzpWPlJEBRMedCot60g5dmbdrZ5DWClAr0yau47zpWj3enf1tLWaqcsuylW=
+svi
+uGjKGw7KHQd3bxALOknAp4dN3QwBYCKuZ7AddY9yjynVaD5X7nF9nO5BjR/i1DG86lem3iBDX=
+zXs
+ZDn8R38=3D
+=3D2wuH
+-----END PGP PUBLIC KEY BLOCK-----
+
+--------------274E5915E2732ABB6AA1727B--
+
+--p0WDVWlkkvmKum1oUTmxfnagfasdXZtcJ--
+
+--kxHBe7ADZhcxGGnUEeOnC63crUBxQaCvT
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature"
+
+-----BEGIN PGP SIGNATURE-----
+
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmGoVdAFAwAAAAAACgkQsN6d1ii/Ey9A
+OAgAj/SzdBpNgxTkqTj0ynLzF/KswCik+gSL/ywGMl72ivk2a0YRdu0aMVpFFjMEemN2+PaQBIyc
+0cfHd7YRRkfqOyVW0dzga4WrcDhhmC0PYrwH4NqyAcmRYNddrehqt3l+WkmzNSy80t1KGOfl9ClU
+y2eeuWKWIDDByPwu4O+akeiXAHk5YDO2sHLy4ubdfsDgE23UtaVIFSMARgYv1rYAT2KW3zULfA66
+K6Y5m74biGnli+zZ7zze9IS8gWZnPMhbogz9NThjCCoUQ0PeXvTzxY7GkbVFdkVsU/hpvZhcesFQ
+W4g8qrwR84C/FhQBRbhFQ2qO02vXoFpBxgN8eupGTA==
+=XczJ
+-----END PGP SIGNATURE-----
+
+--kxHBe7ADZhcxGGnUEeOnC63crUBxQaCvT--
 
