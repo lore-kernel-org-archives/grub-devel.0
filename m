@@ -1,63 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mseOu-0007sE-FN
-	for mharc-grub-devel@gnu.org; Thu, 02 Dec 2021 00:12:56 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:41906)
+	id 1msfwB-0004lS-D2
+	for mharc-grub-devel@gnu.org; Thu, 02 Dec 2021 01:51:23 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:35994)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jgross@suse.com>) id 1mseOs-0007rS-Fh
- for grub-devel@gnu.org; Thu, 02 Dec 2021 00:12:54 -0500
-Received: from smtp-out1.suse.de ([195.135.220.28]:55038)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1msfw9-0004el-3i
+ for grub-devel@gnu.org; Thu, 02 Dec 2021 01:51:21 -0500
+Received: from [2607:f8b0:4864:20::f34] (port=39487
+ helo=mail-qv1-xf34.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jgross@suse.com>) id 1mseOq-0001wb-CS
- for grub-devel@gnu.org; Thu, 02 Dec 2021 00:12:53 -0500
-Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id 17D6C21763;
- Thu,  2 Dec 2021 05:12:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
- t=1638421969; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=pFdqQVVpbBgXpVXWFXdeZIiXDaw44OrVHUdCh8ayGXY=;
- b=hAEqZd22AUu3DcoFFHdBdgVWcGDbt+EuaSStiFQ2IZhfpMo3DKEYPT2VEz7YpxiL3lqT4N
- FBBaMqTIfEH3XPOdXKRr69X6fFsjal43L5uxrEQ8VkmsCJwqGQc/3is19Mq4L4pO5vw4XE
- KeXachrkFi6d76aCmNjIGEojl+rkr2Q=
-Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id E059113DE4;
- Thu,  2 Dec 2021 05:12:48 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([192.168.254.65])
- by imap2.suse-dmz.suse.de with ESMTPSA id P9CRM9BVqGEBDwAAMHmgww
- (envelope-from <jgross@suse.com>); Thu, 02 Dec 2021 05:12:48 +0000
-Subject: Re: grub2 + xen + lz4 kernels
-To: Shaun Reitan <shaun.reitan@ndchost.com>, Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-References: <em3db5f780-c842-4b06-9999-dadf523ef054@desktop-19ukaum>
- <7cc0acc4-34e3-7666-5e39-9470b0f34b4a@suse.com>
- <20211130173320.jkbw4dmkzxv4r7jv@tomti.i.net-space.pl>
- <em90850003-6371-49be-8be1-49863602fbbd@desktop-19ukaum>
-From: Juergen Gross <jgross@suse.com>
-Message-ID: <2e82748f-d3b1-e6e0-49f7-b3880ba49feb@suse.com>
-Date: Thu, 2 Dec 2021 06:12:48 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.12.0
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1msfw6-0004EZ-1D
+ for grub-devel@gnu.org; Thu, 02 Dec 2021 01:51:20 -0500
+Received: by mail-qv1-xf34.google.com with SMTP id gu12so24093619qvb.6
+ for <grub-devel@gnu.org>; Wed, 01 Dec 2021 22:51:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=fXfIdraZagCsVohV3qh4idjMJb+KWzYc7LvlV7eRSqA=;
+ b=JLOyaDdmGLBz3g3mdG8BVK4APszNRKd/M2CUx8aqMI+BS6Eki6KEcKN+DMZM386f8L
+ f0XZZVK2xTlLC27XYKAux5XkyjizgN10qMoJ2By365w9wEd/LZbs4avkIAuzTaFdacJs
+ o5sw1ZUpi2xc/ZkJC/vxjtsoeV2Q/haaYWFeyM/mv81nOUU+DffCetQBZSc3LEGqEwqG
+ jt1su+mK9H6ErOilxlhLRKU0FeZxABvRkYIA5aCB9Gh1J9EIvD+PG0xHE93YlywiWyIw
+ T/JsxQigVwaf7TS/tUTWr9SNJjbyLUKq+9nXQkh3SOarUH1Eirmka30shyQALympGiSS
+ 4Slg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=fXfIdraZagCsVohV3qh4idjMJb+KWzYc7LvlV7eRSqA=;
+ b=G65kGfkamXz+8aPaSzQeVlOfNSwdZkyTBE43GuxZ5W9UNpae60JvRNHl5D+TGm63Jv
+ B3tbUANdHWtuJZZTOF5Eyh/+6BXBmFiyKpPzaUTP4z8jLOqH/A31SKi84I7pMweBMokA
+ ET6nh5ZINbpdVcWnMqutM4apov1LEO8lb77TUbMmU5PzikDBOtDaVq+UoG54QWmsp1i6
+ 4IUCvqVSEYApNG9Dkig/71NeukV50telVR2D7z6s8IsuC6KinMsCOL8bVrcbVywUAzsc
+ NGe9IHB4j35VTWeFN7Nfz4MB9sW6hrru4gKiR7QDIqGPGbKmRrU8ojzFe3h0ttOjoqoT
+ hVGg==
+X-Gm-Message-State: AOAM530aISKLC1LeWowHJwN4TlYMTxLOBHojzuxyDjfyZz7giU5GrLCd
+ 0BSlaJ8+TFcmb6P8u1LfsL2vWojyc2Fw5A==
+X-Google-Smtp-Source: ABdhPJwqF5moOsZ+DiQoCbuitY3JQnQh7Hf/VMqWGzFeJcMiHuX7+ekNKZfl1RxJE/ybSpnIOpA+gQ==
+X-Received: by 2002:a05:6214:27cd:: with SMTP id
+ ge13mr11093122qvb.81.1638427876810; 
+ Wed, 01 Dec 2021 22:51:16 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id j21sm1024993qkk.27.2021.12.01.22.51.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 01 Dec 2021 22:51:16 -0800 (PST)
+Date: Thu, 2 Dec 2021 00:51:09 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, James Bottomley
+ <James.Bottomley@HansenPartnership.com>
+Subject: Re: [PATCH v3 4/4] cryptodisk: Remove unneeded found_uuid from
+ cryptomount args
+Message-ID: <20211202005109.58be173f@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211118142544.t3z3fvsrnpca5jfb@tomti.i.net-space.pl>
+References: <cover.1634081029.git.development@efficientek.com>
+ <85470992977ad3ed88903e03f8c38b0ef9784106.1634081029.git.development@efficientek.com>
+ <20211118142544.t3z3fvsrnpca5jfb@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <em90850003-6371-49be-8be1-49863602fbbd@desktop-19ukaum>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="kxHBe7ADZhcxGGnUEeOnC63crUBxQaCvT"
-Received-SPF: pass client-ip=195.135.220.28; envelope-from=jgross@suse.com;
- helo=smtp-out1.suse.de
-X-Spam_score_int: -65
-X-Spam_score: -6.6
-X-Spam_bar: ------
-X-Spam_report: (-6.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-2.211,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f34
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f34;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf34.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -70,163 +87,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Dec 2021 05:12:54 -0000
+X-List-Received-Date: Thu, 02 Dec 2021 06:51:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---kxHBe7ADZhcxGGnUEeOnC63crUBxQaCvT
-Content-Type: multipart/mixed; boundary="p0WDVWlkkvmKum1oUTmxfnagfasdXZtcJ";
- protected-headers="v1"
-From: Juergen Gross <jgross@suse.com>
-To: Shaun Reitan <shaun.reitan@ndchost.com>,
- Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Message-ID: <2e82748f-d3b1-e6e0-49f7-b3880ba49feb@suse.com>
-Subject: Re: grub2 + xen + lz4 kernels
-References: <em3db5f780-c842-4b06-9999-dadf523ef054@desktop-19ukaum>
- <7cc0acc4-34e3-7666-5e39-9470b0f34b4a@suse.com>
- <20211130173320.jkbw4dmkzxv4r7jv@tomti.i.net-space.pl>
- <em90850003-6371-49be-8be1-49863602fbbd@desktop-19ukaum>
-In-Reply-To: <em90850003-6371-49be-8be1-49863602fbbd@desktop-19ukaum>
+On Thu, 18 Nov 2021 15:25:44 +0100
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
---p0WDVWlkkvmKum1oUTmxfnagfasdXZtcJ
-Content-Type: multipart/mixed;
- boundary="------------274E5915E2732ABB6AA1727B"
-Content-Language: en-US
+> On Tue, Oct 12, 2021 at 06:26:29PM -0500, Glenn Washburn wrote:
+> > The member found_uuid was never used by the crypto-backends, but was used to
+> 
+> Ha! Could you make this patch second in this patch series? Then we could
+> avoid carrying over have_it/found_uuid cruft over succeeding patches.
 
-This is a multi-part message in MIME format.
---------------274E5915E2732ABB6AA1727B
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Sure, I was avoiding do that work, but since you've requested it, I'll
+take a stab at it. I'm thinking I'll make it the first patch though, so
+its independent from the rest of the series.
 
-On 01.12.21 20:24, Shaun Reitan wrote:
-> Hi Daniel thanks for your reply!=C2=A0 You mentioned finding a new LZ4 =
+> > determine if a crypto-backend successfully mounted a cryptodisk with a given
+> > uuid. This is not needed however, because grub_device_iterate will return 1
+> > iff grub_cryptodisk_scan_device returns 1. And grub_cryptodisk_scan_device
+> 
+> s/iff/if/
 
-> library but grub2 already looks to support lz4 compressed kernels. The =
+"iff" is short hand for "if and only if". I'll expand it.
 
-> issue is that they don't look to be supported under the Xen platform=20
-> with a target of x86_64.
+> > will only return 1 if a search_uuid has been specified and a cryptodisk was
+> > successfully setup by a crypto-backend. So the return value of
+> > grub_cryptodisk_scan_device is almost equivalent to found_uuid, with the
+> > exception of the case where a mount is requested or an already opened
+> > crypto device.
+> >
+> > With this change grub_device_iterate will return 1 when
+> 
+> I like if you add "()" to function names in comments, etc.
+> 
+> > grub_cryptodisk_scan_device when a crypto device is successfully decrypted
+> 
+> I think one "when" is redundant here. Or something else is wrong.
 
-Grub does "support" lz4 compressed kernels by letting them decompress
-themselves.
+Indeed, I'll fix this.
 
-This can't work with Xen PV mode as grub needs to access the ELF notes
-in the compressed part of the kernel, so grub needs to do some
-decompressing itself.
+> > or when the source device has already been successfully opened. Prior to
+> > this change, trying to mount an already successfully opened device would
+> > trigger an error with the message "no such cryptodisk found", which is at
+> > best misleading. The mount should silently succeed in this case, which is
+> > what happens with this patch.
+> >
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/disk/cryptodisk.c | 9 ++++-----
+> >  include/grub/cryptodisk.h   | 1 -
+> >  2 files changed, 4 insertions(+), 6 deletions(-)
+> >
+> > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> > index 5b38606ed..8e5277314 100644
+> > --- a/grub-core/disk/cryptodisk.c
+> > +++ b/grub-core/disk/cryptodisk.c
+> > @@ -1046,8 +1046,6 @@ grub_cryptodisk_scan_device_real (const char *name,
+> >
+> >      grub_cryptodisk_insert (dev, name, source);
+> >
+> > -    cargs->found_uuid = 1;
+> > -
+> >      goto cleanup;
+> >    }
+> >    goto cleanup;
+> > @@ -1132,7 +1130,7 @@ grub_cryptodisk_scan_device (const char *name,
+> >
+> >    if (err)
+> >      grub_print_error ();
+> > -  return (cargs->found_uuid && cargs->search_uuid) ? 1 : 0;
+> > +  return (!err && cargs->search_uuid) ? 1 : 0;
+> 
+> err == GRUB_ERR_NONE && cargs->search_uuid != NULL
+> 
+> >  }
+> >
+> >  static grub_err_t
+> > @@ -1152,6 +1150,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+> >
+> >    if (state[0].set) /* uuid */
+> >      {
+> > +      int found_uuid = 0;
+> 
+> Zero initialization seems redundant here.
 
+It is. I'll remove the initializer.
 
-Juergen
+> >        grub_cryptodisk_t dev;
+> >
+> >        dev = grub_cryptodisk_get_by_uuid (args[0]);
+> > @@ -1164,9 +1163,9 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+> >
+> >        cargs.check_boot = state[2].set;
+> >        cargs.search_uuid = args[0];
+> > -      grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
+> > +      found_uuid = grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
+> >
+> > -      if (!cargs.found_uuid)
+> > +      if (!found_uuid)
+> >  	return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such cryptodisk found");
+> >        return GRUB_ERR_NONE;
+> >      }
 
---------------274E5915E2732ABB6AA1727B
-Content-Type: application/pgp-keys;
- name="OpenPGP_0xB0DE9DD628BF132F.asc"
-Content-Transfer-Encoding: quoted-printable
-Content-Description: OpenPGP public key
-Content-Disposition: attachment;
- filename="OpenPGP_0xB0DE9DD628BF132F.asc"
-
------BEGIN PGP PUBLIC KEY BLOCK-----
-
-xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOBy=
-cWx
-w3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJvedYm8O=
-f8Z
-d621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJNwQpd369y=
-9bf
-IhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvxXP3FAp2pkW0xq=
-G7/
-377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEBAAHNHEp1ZXJnZW4gR=
-3Jv
-c3MgPGpnQHBmdXBmLm5ldD7CwHkEEwECACMFAlOMcBYCGwMHCwkIBwMCAQYVCAIJCgsEFgIDA=
-QIe
-AQIXgAAKCRCw3p3WKL8TL0KdB/93FcIZ3GCNwFU0u3EjNbNjmXBKDY4FUGNQH2lvWAUy+dnyT=
-hpw
-dtF/jQ6j9RwE8VP0+NXcYpGJDWlNb9/JmYqLiX2Q3TyevpB0CA3dbBQp0OW0fgCetToGIQrg0=
-MbD
-1C/sEOv8Mr4NAfbauXjZlvTj30H2jO0u+6WGM6nHwbh2l5O8ZiHkH32iaSTfN7Eu5RnNVUJbv=
-oPH
-Z8SlM4KWm8rG+lIkGurqqu5gu8q8ZMKdsdGC4bBxdQKDKHEFExLJK/nRPFmAuGlId1E3fe10v=
-5QL
-+qHI3EIPtyfE7i9Hz6rVwi7lWKgh7pe0ZvatAudZ+JNIlBKptb64FaiIOAWDCx1SzR9KdWVyZ=
-2Vu
-IEdyb3NzIDxqZ3Jvc3NAc3VzZS5jb20+wsB5BBMBAgAjBQJTjHCvAhsDBwsJCAcDAgEGFQgCC=
-QoL
-BBYCAwECHgECF4AACgkQsN6d1ii/Ey/HmQf/RtI7kv5A2PS4RF7HoZhPVPogNVbC4YA6lW7Dr=
-Wf0
-teC0RR3MzXfy6pJ+7KLgkqMlrAbN/8Dvjoz78X+5vhH/rDLa9BuZQlhFmvcGtCF8eR0T1v0nC=
-/nu
-AFVGy+67q2DH8As3KPu0344TBDpAvr2uYM4tSqxK4DURx5INz4ZZ0WNFHcqsfvlGJALDeE0Lh=
-ITT
-d9jLzdDad1pQSToCnLl6SBJZjDOX9QQcyUigZFtCXFst4dlsvddrxyqT1f17+2cFSdu7+ynLm=
-XBK
-7abQ3rwJY8SbRO2iRulogc5vr/RLMMlscDAiDkaFQWLoqHHOdfO9rURssHNN8WkMnQfvUewRz=
-80h
-SnVlcmdlbiBHcm9zcyA8amdyb3NzQG5vdmVsbC5jb20+wsB5BBMBAgAjBQJTjHDXAhsDBwsJC=
-AcD
-AgEGFQgCCQoLBBYCAwECHgECF4AACgkQsN6d1ii/Ey8PUQf/ehmgCI9jB9hlgexLvgOtf7PJn=
-FOX
-gMLdBQgBlVPO3/D9R8LtF9DBAFPNhlrsfIG/SqICoRCqUcJ96Pn3P7UUinFG/I0ECGF4EvTE1=
-jnD
-kfJZr6jrbjgyoZHiw/4BNwSTL9rWASyLgqlA8u1mf+c2yUwcGhgkRAd1gOwungxcwzwqgljf0=
-N51
-N5JfVRHRtyfwq/ge+YEkDGcTU6Y0sPOuj4Dyfm8fJzdfHNQsWq3PnczLVELStJNdapwPOoE+l=
-otu
-fe3AM2vAEYJ9rTz3Cki4JFUsgLkHFqGZarrPGi1eyQcXeluldO3m91NK/1xMI3/+8jbO0tsn1=
-tqS
-EUGIJi7ox80eSnVlcmdlbiBHcm9zcyA8amdyb3NzQHN1c2UuZGU+wsB5BBMBAgAjBQJTjHDrA=
-hsD
-BwsJCAcDAgEGFQgCCQoLBBYCAwECHgECF4AACgkQsN6d1ii/Ey+LhQf9GL45eU5vOowA2u5N3=
-g3O
-ZUEBmDHVVbqMtzwlmNC4k9Kx39r5s2vcFl4tXqW7g9/ViXYuiDXb0RfUpZiIUW89siKrkzmQ5=
-dM7
-wRqzgJpJwK8Bn2MIxAKArekWpiCKvBOB/Cc+3EXE78XdlxLyOi/NrmSGRIov0karw2RzMNOu5=
-D+j
-LRZQd1Sv27AR+IP3I8U4aqnhLpwhK7MEy9oCILlgZ1QZe49kpcumcZKORmzBTNh30FVKK1Evm=
-V2x
-AKDoaEOgQB4iFQLhJCdP1I5aSgM5IVFdn7v5YgEYuJYx37IoN1EblHI//x/e2AaIHpzK5h88N=
-Eaw
-QsaNRpNSrcfbFmAg987ATQRTjHAWAQgAyzH6AOODMBjgfWE9VeCgsrwH3exNAU32gLq2xvjpW=
-nHI
-s98ndPUDpnoxWQugJ6MpMncr0xSwFmHEgnSEjK/PAjppgmyc57BwKII3sV4on+gDVFJR6Y8ZR=
-wgn
-BC5mVM6JjQ5xDk8WRXljExRfUX9pNhdE5eBOZJrDRoLUmmjDtKzWaDhIg/+1Hzz93X4fCQkNV=
-bVF
-LELU9bMaLPBG/x5q4iYZ2k2ex6d47YE1ZFdMm6YBYMOljGkZKwYde5ldM9mo45mmwe0icXKLk=
-pEd
-IXKTZeKDO+Hdv1aqFuAcccTg9RXDQjmwhC3yEmrmcfl0+rPghO0Iv3OOImwTEe4co3c1mwARA=
-QAB
-wsBfBBgBAgAJBQJTjHAWAhsMAAoJELDendYovxMvQ/gH/1ha96vm4P/L+bQpJwrZ/dneZcmEw=
-Tbe
-8YFsw2V/Buv6Z4Mysln3nQK5ZadD534CF7TDVft7fC4tU4PONxF5D+/tvgkPfDAfF77zy2AH1=
-vJz
-Q1fOU8lYFpZXTXIHb+559UqvIB8AdgR3SAJGHHt4RKA0F7f5ipYBBrC6cyXJyyoprT10EMvU8=
-VGi
-wXvTyJz3fjoYsdFzpWPlJEBRMedCot60g5dmbdrZ5DWClAr0yau47zpWj3enf1tLWaqcsuylW=
-svi
-uGjKGw7KHQd3bxALOknAp4dN3QwBYCKuZ7AddY9yjynVaD5X7nF9nO5BjR/i1DG86lem3iBDX=
-zXs
-ZDn8R38=3D
-=3D2wuH
------END PGP PUBLIC KEY BLOCK-----
-
---------------274E5915E2732ABB6AA1727B--
-
---p0WDVWlkkvmKum1oUTmxfnagfasdXZtcJ--
-
---kxHBe7ADZhcxGGnUEeOnC63crUBxQaCvT
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature"
-
------BEGIN PGP SIGNATURE-----
-
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmGoVdAFAwAAAAAACgkQsN6d1ii/Ey9A
-OAgAj/SzdBpNgxTkqTj0ynLzF/KswCik+gSL/ywGMl72ivk2a0YRdu0aMVpFFjMEemN2+PaQBIyc
-0cfHd7YRRkfqOyVW0dzga4WrcDhhmC0PYrwH4NqyAcmRYNddrehqt3l+WkmzNSy80t1KGOfl9ClU
-y2eeuWKWIDDByPwu4O+akeiXAHk5YDO2sHLy4ubdfsDgE23UtaVIFSMARgYv1rYAT2KW3zULfA66
-K6Y5m74biGnli+zZ7zze9IS8gWZnPMhbogz9NThjCCoUQ0PeXvTzxY7GkbVFdkVsU/hpvZhcesFQ
-W4g8qrwR84C/FhQBRbhFQ2qO02vXoFpBxgN8eupGTA==
-=XczJ
------END PGP SIGNATURE-----
-
---kxHBe7ADZhcxGGnUEeOnC63crUBxQaCvT--
+Glenn
 
