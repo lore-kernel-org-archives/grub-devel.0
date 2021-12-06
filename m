@@ -1,73 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1muHOm-0001E7-Qq
-	for mharc-grub-devel@gnu.org; Mon, 06 Dec 2021 12:03:32 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:38460)
+	id 1muL76-0002e5-A6
+	for mharc-grub-devel@gnu.org; Mon, 06 Dec 2021 16:01:32 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:44500)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1muHOl-00016w-9n
- for grub-devel@gnu.org; Mon, 06 Dec 2021 12:03:31 -0500
-Received: from [2607:f8b0:4864:20::729] (port=46889
- helo=mail-qk1-x729.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1muHOi-0005vk-2M
- for grub-devel@gnu.org; Mon, 06 Dec 2021 12:03:30 -0500
-Received: by mail-qk1-x729.google.com with SMTP id a11so11758927qkh.13
- for <grub-devel@gnu.org>; Mon, 06 Dec 2021 09:03:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=tgYltCiTOAQtuMlCKFXaxOJvfFEEs+oXyhs67qu9m5U=;
- b=mjra99Gliz/c2gk+70IJdmzJe4zDyloBPtRdowhfptCmZSqsEThLGQD04KgaIcBByD
- cp2RuhV9SpzGxT8R/alSMF9ssjWklxQwere0eLXpIvEmtM4WPPPOPTyNK74nGKo4V0ja
- w1X5X8cu/UE1DH606V/EZjUUu+gKbzyl4IyK67SnXybg68XgeuJV1SiWuZDHA0EH6UA1
- joboKmQUbQhDKvyP9eRrOCEPg6l6OkIhT7PxoKwycqwA45yldj7dPxHT1c7dHS7+7LA5
- yxMB0ngZaQXtbiccj6owYhu+G5kx+uZ+NvvOpFk+ulZrBM7aT1XTEV+nhuB++0HjILx4
- fJWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=tgYltCiTOAQtuMlCKFXaxOJvfFEEs+oXyhs67qu9m5U=;
- b=wC4B+EEYfr6Psnwz7+9PDafwTMefWUVZsvrpJf/2YlTZbir3Sx6H6BTB+C9hQjnjht
- OAwAjSCfqz+y5koG7TZOpAzjBofpOkWxzYXSC+24Ml7xi9LPf7u4uZaMcgCNijdQZ1jz
- KODfsyEQ74h1rXAzp8UFZ7IzZusLfzhGgr/E3KvJfuW41vyuCdYy9RJ3p+kDfz7ubdAu
- RK64NQnXrj1PTKLjPhmK18cBD0kiC7H6ztmst0ZIIAzlYHms0WhfDW21hWsA29INezFa
- Zrj6ErhNnalf5TIvAJgzZz9r0hdqs+7rq5w5TBF25wHRVVBPOSHpidKVY3jPrk4dpqJr
- Slvg==
-X-Gm-Message-State: AOAM532c9fLusNOv/9ezZCssLbxIbN1BT/bXxHNo2poJZDxDH1ZEY8Ht
- ee4KRZfWnhVavZCdSg74YqqmeQ==
-X-Google-Smtp-Source: ABdhPJxOpazPyyKRql7TFcuzEFCjFn9JppfH2uHhc3Jaao3iN5FasVfHcNKqmwLIMSjq/E7YDwGPrQ==
-X-Received: by 2002:a05:620a:bd6:: with SMTP id
- s22mr34498529qki.348.1638810206550; 
- Mon, 06 Dec 2021 09:03:26 -0800 (PST)
-Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id g19sm7704155qtg.82.2021.12.06.09.03.24
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 06 Dec 2021 09:03:26 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>,
-	grub-devel@gnu.org
-Cc: Michael Schierl <schierlm@gmx.de>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2] misc: Allow selective disabling of debug facility names
-Date: Mon,  6 Dec 2021 11:03:12 -0600
-Message-Id: <20211206170312.811318-1-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
+ (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1muL75-0002bW-2v
+ for grub-devel@gnu.org; Mon, 06 Dec 2021 16:01:31 -0500
+Received: from mout.gmx.net ([212.227.17.21]:53719)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1muL72-0005Hw-FN
+ for grub-devel@gnu.org; Mon, 06 Dec 2021 16:01:30 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1638824484;
+ bh=KvC4eSpcCdf+/Yv3Qiyg4H8hRLUUsoDFwvWfOv5//XA=;
+ h=X-UI-Sender-Class:Date:Subject:To:References:From:In-Reply-To;
+ b=aobz0PHOpS2zt8RPkFkUcmJfoXl9VlQ1c96Wur7kRrgmRDXnOD2fQ98eW5IEIFI1I
+ c1CN1/PDrddhBjlmlRnGIT6kQMiPCtfl9JLZtQP2PYZ0qBnsVquMcwXKh+kIqqJAUD
+ 8ZlXUMEdrA2PfGz21IeUUtPjrx74+i8kOZ5ITenA=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [192.168.178.23] ([79.195.95.75]) by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MSKy8-1n0pMx3VCS-00SdGe; Mon, 06
+ Dec 2021 22:01:23 +0100
+Message-ID: <9af6034e-e8f4-5fbf-babf-fa4cd9988695@gmx.de>
+Date: Mon, 6 Dec 2021 22:01:22 +0100
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::729
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::729;
- envelope-from=development@efficientek.com; helo=mail-qk1-x729.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:91.0) Gecko/20100101
+ Thunderbird/91.3.2
+Subject: Re: [PATCH v2] misc: Allow selective disabling of debug facility names
+Content-Language: de-DE
+To: Glenn Washburn <development@efficientek.com>,
+ Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
+References: <20211206170312.811318-1-development@efficientek.com>
+From: Michael Schierl <schierlm@gmx.de>
+In-Reply-To: <20211206170312.811318-1-development@efficientek.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:MtFhitefvnQy+gT7bOJUmd+2bUFbR1hJGvlBodsSH64ydlE/xUp
+ pr9ZbWfcdF8FKXcpTY9byzKSUMNw+NLQENp0GOTj5COGsZzJ/7dgMhrlmALCKElV8qOnTn1
+ FpZolDReujXGf7mKR8gHgznm7Oy9CKNN6ZngGVkBGR3+tXG+IgFHqMyTp9xiF0qdJjwzGmE
+ q2hAxx2+UCyxYLEDAvL0w==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:8XDeEGmWrZk=:BetD5n75bPT3yveSMTJCIS
+ sAkW47OFavuZg3cNg5oKeL3Q3Wceu54WNp0bq91oRiekAId3pfRBPoa5gmUkPullRIXKs7YFJ
+ 4Od0rsmavAqb5Tj6wnYsXuAfBYB9CMfO7CJDfUNm8CSRPABVGsvuOZbTQg4OUtoogY36RLDUD
+ D6jnNoWX0JoJRFrwBcBpucjU38WUqCm+N7T9QS8u18l2d61kY3SVerQHTZgKuWlzLXif+zCQO
+ gYjBBVdEQ4+UJZ8IY9FrIzLHDBZpEv5JuVGbs+YWuWK9uB4ZUgnyIDsA1B2n/G3pon4KxVuwK
+ /5JdvY+H99/Yep7EkdDxTfCHfjYa1WkK1At76NelUo0lGBAuPWTgsyKtml2A73aMMZX9uqDfx
+ ZaSba0aDt0RZnkvSt/PQJ5KiCHpNRb4750k5OYiVxYulHA2qnunF23LTiejEIkD/uLyUKq+jj
+ 02sD6gx1AHF9GsR+wCTco0C5QmdEwIKd0LK9WOiG49eTGTBIa1lTpcWQHTb7mKyn+0+LKpqrU
+ ThvXsxJ5B96Q00beNbPFTzuyDzBn8sA5Bv47hhoZiyf72a23Hu3MpLl/B+A05U3zvebSjSZl0
+ pFvvhe/nk8FxpIaHXAm1deAweuvF0kZaYiA0zghTFEPNnCW1VVBqGH17VCufnV+u/EPO54Q5w
+ MVD6RFbtyHApftcBA02mX2p6iVXhrBndKJBex1kO4uNJ2KVebQWbRddE+gv33WNJYM9rxpdJB
+ KT8jpslcRo3SRvI93VatdsooajNVDRxRDdIkFIRFpBdomtjci7guThL/yPQB47RJFPPRWY+F/
+ KwfZnpJ7o4omgoOzu6NESi+ctsgAvFarpzt7KdSrgdTXZxDhAClVqdgMsdHwGThVETE525Omu
+ oAKTmETDpa6g3K4jn/GT5IkRKffDyunm8dCBX5G4TbZb2nDDW7uX+P6f4NZYrxzspxJOBk94r
+ jWEsExd9E/07eh6DMIyAev0WMUCi0TBv5huLeBtdkx6Q1hXCZCLlVMENDiUlDlIrQUUrQeGtz
+ Yql+j1gaZJxS3/W8kE5jJqvgP3/PPOp03sN1ab7TbVTjElSFrHUW/HYEGX7bvpr5QPQjqbdFH
+ 9F6XiQ0YG7MnRE=
+Received-SPF: pass client-ip=212.227.17.21; envelope-from=schierlm@gmx.de;
+ helo=mout.gmx.net
+X-Spam_score_int: -39
+X-Spam_score: -4.0
+X-Spam_bar: ----
+X-Spam_report: (-4.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-2.076,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -80,110 +76,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Dec 2021 17:03:31 -0000
+X-List-Received-Date: Mon, 06 Dec 2021 21:01:31 -0000
 
-Sometimes you know only know which debug logging facility names you want to
-turn off, not necessarily all the ones you want enabled. This patch allows
-the debug string to contain facility names in the $debug variable which are
-prefixed with a "-" to disable debug log messages for that conditional. Say
-you want all debug logging on except for btrfs and scripting, then do:
- "set debug=all,-btrfs,-scripting"
 
-Note, that only the last occurence of the facility name with or without a
-leading "-" is considered. So simply appending ",-facilityname" to the
-$debug variable will disable that conditional. To illustrate, the command
-"set debug=all,-btrfs,-scripting,btrfs" will enable btrfs.
+Hello Glenn,
 
-Also, add documentation explaining this new behavior.
+Comments below, note that I did not test the patch so maybe I am missing
+something.
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- docs/grub.texi        | 13 ++++++++++---
- grub-core/kern/misc.c | 40 ++++++++++++++++++++++++++++++++++++----
- 2 files changed, 46 insertions(+), 7 deletions(-)
+Am 06.12.2021 um 18:03 schrieb Glenn Washburn:
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 99d0a0149..d13aa6600 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3388,9 +3388,16 @@ processed by commands @command{configfile} (@pxref{configfile}) or @command{norm
- @subsection debug
- 
- This variable may be set to enable debugging output from various components
--of GRUB.  The value is a list of debug facility names separated by
--whitespace or @samp{,}, or @samp{all} to enable all available debugging
--output. The facility names are the first argument to grub_dprintf. Consult
-+of GRUB. The value is an ordered list of debug facility names separated by
-+whitespace or @samp{,}. If the special facility names @samp{all} is present
-+then debugging output of all facility names is enabled at the start of
-+processing the value of this variable. A facility's debug output can then be
-+disabled by prefixing its name with a @samp{-}. The last occurence facility
-+name with or without a leading @samp{-} takes precendent over any previous
-+occurence. This allows the easy enabling or disabling of facilities by
-+appending a @samp{,} and then the facility name with or without the leading
-+@samp{-}, which will preserve the state of the rest of the facilities.
-+The facility names are the first argument to grub_dprintf. Consult the
- source for more details.
- 
- 
-diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-index 11b8592c8..9f676b73e 100644
---- a/grub-core/kern/misc.c
-+++ b/grub-core/kern/misc.c
-@@ -162,16 +162,48 @@ __attribute__ ((alias("grub_printf")));
- int
- grub_debug_enabled (const char * condition)
- {
--  const char *debug;
-+  const char *debug, *found;
-+  grub_size_t clen;
-+  int ret = 0;
- 
-   debug = grub_env_get ("debug");
-   if (!debug)
-     return 0;
- 
--  if (grub_strword (debug, "all") || grub_strword (debug, condition))
--    return 1;
-+  if (grub_strword (debug, "all"))
-+    {
-+      ret = 1;
-+      if (debug[3] == '\0')
-+	return 1;
-+    }
- 
--  return 0;
-+  clen = grub_strlen (condition);
-+  found = debug;
-+  while(1)
-+    {
-+      found = grub_strstr (found+1, condition);
-+
-+      if (found == NULL)
-+	break;
-+
-+      /* Found condition is not a whole word, so ignore it */
-+      if (*(found + clen) != '\0' && *(found + clen) != ','
-+	 && !grub_isspace (*(found + clen)))
-+	continue;
-+
-+      /*
-+       * If found condition is prefixed with '-' and the start is on a word
-+       * boundary, then disable debug. Otherwise, if the start is on a word
-+       * boundary, enable debug. If neither, ignore.
-+       */
-+      if (*(found-1) == '-' && ((found == debug + 1) || (*(found-2) == ','
-+			       || grub_isspace (*(found-2)))))
-+	ret = 0;
-+      else if (*(found-1) == ',' || grub_isspace (*(found-1)))
-+	ret = 1;
-+    }
-+
-+  return ret;
- }
- 
- void
--- 
-2.27.0
+>   grub_debug_enabled (const char * condition)
+>   {
+> -  const char *debug;
+> +  const char *debug, *found;
+> +  grub_size_t clen;
+> +  int ret =3D 0;
+>
+>     debug =3D grub_env_get ("debug");
+>     if (!debug)
+>       return 0;
+>
+> -  if (grub_strword (debug, "all") || grub_strword (debug, condition))
+> -    return 1;
+> +  if (grub_strword (debug, "all"))
+> +    {
+> +      ret =3D 1;
+> +      if (debug[3] =3D=3D '\0')
+> +	return 1;
 
+maybe move the conditional before the assignment of ret?
+
+> +    }
+>
+> -  return 0;
+> +  clen =3D grub_strlen (condition);
+> +  found =3D debug;
+> +  while(1)
+> +    {
+> +      found =3D grub_strstr (found+1, condition);
+
+Off by one error: in case the condition is the first one in debug, it
+won't be found. And after fixing this...
+
+> +
+> +      if (found =3D=3D NULL)
+> +	break;
+> +
+> +      /* Found condition is not a whole word, so ignore it */
+> +      if (*(found + clen) !=3D '\0' && *(found + clen) !=3D ','
+> +	 && !grub_isspace (*(found + clen)))
+> +	continue;
+> +
+> +      /*
+> +       * If found condition is prefixed with '-' and the start is on a =
+word
+> +       * boundary, then disable debug. Otherwise, if the start is on a =
+word
+> +       * boundary, enable debug. If neither, ignore.
+> +       */
+> +      if (*(found-1) =3D=3D '-' && ((found =3D=3D debug + 1) || (*(foun=
+d-2) =3D=3D ','
+> +			       || grub_isspace (*(found-2)))))
+
+you will read beyond the start of the string here.
+
+> +	ret =3D 0;
+> +      else if (*(found-1) =3D=3D ',' || grub_isspace (*(found-1)))
+
+What about the other separators in grub_iswordseparator besides comma?
+
+
+
+Regards,
+
+
+Michael
 
