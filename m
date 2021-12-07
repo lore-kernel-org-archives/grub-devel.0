@@ -1,71 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1muhaV-0000Uh-CJ
-	for mharc-grub-devel@gnu.org; Tue, 07 Dec 2021 16:01:23 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:42870)
+	id 1muiVA-0008Ms-D1
+	for mharc-grub-devel@gnu.org; Tue, 07 Dec 2021 16:59:56 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:58162)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1muhaT-0000Sj-9n
- for grub-devel@gnu.org; Tue, 07 Dec 2021 16:01:21 -0500
-Received: from mout.gmx.net ([212.227.15.15]:49669)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1muhaR-0008Di-Cm
- for grub-devel@gnu.org; Tue, 07 Dec 2021 16:01:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1638910876;
- bh=9SWYCj8VtIYKTZABySyEct7Z2I5zyG1bAOM/fMhkAFY=;
- h=X-UI-Sender-Class:Date:Subject:To:Cc:References:From:In-Reply-To;
- b=NFulN/MOdTD+CeGTMQSUTbELO2rYskA984E0jxMlvoShDjay5aWjNQBQdx8B9qP3F
- dAtnXaqyMFZ7xOvLrEdM/ZuCNgjO8O4xq5Bd1MY50+inzrw6AGkaNrykLd5zZMkuln
- JNd9btmH0YBcox4nDkMmJnVgY50QzqURjeNhc1os=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.178.23] ([79.195.95.75]) by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1M4s0j-1msmJI4BGR-0021fT; Tue, 07
- Dec 2021 22:01:16 +0100
-Message-ID: <22537d2d-ce09-2d01-400a-1f86f1debfac@gmx.de>
-Date: Tue, 7 Dec 2021 22:01:14 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:91.0) Gecko/20100101
- Thunderbird/91.3.2
-Subject: Re: [PATCH v2] misc: Allow selective disabling of debug facility names
-Content-Language: de-DE
-To: development@efficientek.com
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1muiV6-0008Mg-Mm
+ for grub-devel@gnu.org; Tue, 07 Dec 2021 16:59:53 -0500
+Received: from [2607:f8b0:4864:20::72f] (port=36774
+ helo=mail-qk1-x72f.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1muiV4-0000BY-8O
+ for grub-devel@gnu.org; Tue, 07 Dec 2021 16:59:52 -0500
+Received: by mail-qk1-x72f.google.com with SMTP id i9so286468qki.3
+ for <grub-devel@gnu.org>; Tue, 07 Dec 2021 13:59:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=ut2CBq0PNxDvFcAKy2/zOoLamDMpxn5Z71hDurhbyzc=;
+ b=Gy6eOacxmfnGgPV5WonlFF0d+Ap6gmnHOdcCI4d3TLbSq5rhsadXG1YOIIJkrB2pGO
+ DHJYe1HcrMEsE6ftupYnjNkrX9IWN7cLXeIzlALVmDVOBPbUghUC1fAeGiTMelb0Q3G9
+ HwI7S0EVy8gOXaf7lAI02ZmVqsnF9F31cIzbJ0Hsxv0v3X7Nj4hpRllq2QVPdK1xtvwc
+ tItmlAC0G7JZWd1LlrStQGNwZnvveoxYbw/n/IHlh6oO+IkMmgJYuq/74LX0KgVgkO3e
+ hoCU7WE4dX9fN2MU/NEV9dv+NRZLeeilw+0t9cfNJYF9v6TaBOPzKEjlmn8rU7MxBalE
+ jhJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=ut2CBq0PNxDvFcAKy2/zOoLamDMpxn5Z71hDurhbyzc=;
+ b=PJkMARoDzECllbXqo9Hx/bEkqlDlZkthctrea6cOV2BgUNeAQCwoWb/ASeqltHln3G
+ 9+fXACY0b9Aeq0VYpL+uz1DNywx9XXctQVBbrp+2V6lZTrL8hyw//c/t475qjSZnyhgX
+ xvgzx9vEk4kyTBAA+H80Px3xzp8fwJG7icZ5MTQY45nPs4yByaCJgneyhU1yIPz55z6m
+ 2StTF/tPQlHJDEXbqLG6Yy5/ZaywbisCJZnmACY2sAmnfjk7HBcwyebsAas2HxBWcLNA
+ 2DmudDxKCwumjy1gwcOj/80sr9jxwhjtjNywsnozSe4uW6sPq5DTxsyw7fRV3IFUmAKb
+ DOAA==
+X-Gm-Message-State: AOAM532oitsanRlANHEcPCp5czN/N57lldJzLOT7pM+uiYVmy87mJ5fu
+ PwzgxrAWPicZOCx97CgxU/ZXyw==
+X-Google-Smtp-Source: ABdhPJy8NYOzJBEkPjvJm3AMshj8x2gDZwE9h/2og9yc9/0JtpQCNQS588b7nqSNzKTcUl4qFt5qdg==
+X-Received: by 2002:a05:620a:20d8:: with SMTP id
+ f24mr2379545qka.256.1638914387610; 
+ Tue, 07 Dec 2021 13:59:47 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id bj30sm474421qkb.58.2021.12.07.13.59.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 07 Dec 2021 13:59:47 -0800 (PST)
+Date: Tue, 7 Dec 2021 15:59:40 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Michael Schierl <schierlm@gmx.de>
 Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
+Subject: Re: [PATCH v2] misc: Allow selective disabling of debug facility names
+Message-ID: <20211207155940.4a9627ea@crass-HP-ZBook-15-G2>
+In-Reply-To: <22537d2d-ce09-2d01-400a-1f86f1debfac@gmx.de>
 References: <20211206170312.811318-1-development@efficientek.com>
  <9af6034e-e8f4-5fbf-babf-fa4cd9988695@gmx.de>
  <20211207031742.17bd0474@crass-HP-ZBook-15-G2>
-From: Michael Schierl <schierlm@gmx.de>
-In-Reply-To: <20211207031742.17bd0474@crass-HP-ZBook-15-G2>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:Pk4zKu+cMK0Ge21SnLfQxkDyRQb9oFO8FL8dO3+qHaJrT8TBwER
- m1WA6r2RStVk2gb5yhHO3JStidQeuS1k46vJ2/AoDCDLRAj3ccF/tAhNKXBQaT+Nz2hVXOa
- E9Stl0CkGFmsi/0ihnt2v/6KmUYUOk5QCJzUIgh+UFXMVLQfIi1rmOr60CLkhNJgM7erC43
- pZcyt2FfdKPWGV66eIKqw==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:gnh2eGj0L1c=:YhSJHkMU4+EKBx7Ia/nRXi
- kx0XApJahNfe7NfZTk5PKN+ebIyNRElVTU5Jj2L91by7TcQL0t9GYLliNUKLt0cuSECKiE638
- 4qUofQDFi0/0F/YY4KKARUIxHOiHdpWsSad9kkjMhtpjMrkDT2Y11JzsZiKUgihFDw9b/CW5/
- GTTgG9nBYkcBQAvWFVRCe4MMixKxtIxT0Jab1igfjfEHJ3spFGPDEqTgjrYmr4OAjxta5AJfs
- PZaecUAoc9IBB+CrpCvmsPxyy7qWGHQX6nbHsdBmNNreMDVMI6robYDn5VPS3tZFhlRnStaiz
- cLa0CwJ5iaxeTBMHDPenm/TvirobD+vcZUKNs4JTQatBEBotTsXyBg3vRh0PJOq54y6aVdZrp
- R62hHWJLjal4gib5vhSFlu1PNiawmV8D8yigWTc3qGVQLM0pXZFFaXrZGc053MNL6zwxIGwgS
- tBbP9d1Mc+5yDCk+jD84ZCyAl9HyWujgqGVtB+uslKmq++Ybrt0spVnD9IU1Q8FEYsMBaD4CV
- YxJaO/BFp3MF0I8tsFh9XDO0jrl1x/B7KWHgl2MBavz6NRfiuRTay/qAoWF3As6kZiByQpOO3
- cMfpmyx/9yecZkfW91Gv121Dy4kQ6OyX0AJ9ingUccCfGm1mVeHUTIdCkg74trcO6hsXL0Wo/
- GeC0UfM5NYePFI/RD4TtYZuZ0HuzrOdGsjiqqngJTOluzl88NwM2OzmggZq2gyY6jF+hrZ5Wd
- OEj2JFB+ob4tSkS+QmEamaF3oDAs0qkjKWEVV5RhezOzbXX/Lbsn5JdbtccarwHyEAwP1iaDM
- h79+eqgeCv8aepR779csCEaJ9CNWJLaerOA3W346YpboT03NQyHJE+MHZG5AjjzN828dhjSMW
- zRFv1ghQOgOqM31GV+rGPpwYbVnpvuoYLVIfA2n0+uKdWSpkIveLc9pqBMSeRbsP2HKPpogrQ
- 2yPkAmvcfucQ946cbsJz3q2IEeTaunoOfv5cNiILvBaF2BelQR74HZ9DVHmGqMtiS0e7XwCAt
- FbDzFdrnwUfcpNn8JUtkihbqDPDxuYlg47V4u1LHFh/kTztoLUVhm4HbFVgBgkPLcrAuKUzJq
- jlGK7amgoeLFxg=
-Received-SPF: pass client-ip=212.227.15.15; envelope-from=schierlm@gmx.de;
- helo=mout.gmx.net
-X-Spam_score_int: -49
-X-Spam_score: -5.0
-X-Spam_bar: -----
-X-Spam_report: (-5.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-2.44,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ <22537d2d-ce09-2d01-400a-1f86f1debfac@gmx.de>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::72f
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72f;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72f.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -78,47 +85,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Dec 2021 21:01:21 -0000
+X-List-Received-Date: Tue, 07 Dec 2021 21:59:53 -0000
 
-Hello Glenn,
+On Tue, 7 Dec 2021 22:01:14 +0100
+Michael Schierl <schierlm@gmx.de> wrote:
 
+> Hello Glenn,
+> 
+> 
+> Am 07.12.2021 um 10:17 schrieb Glenn Washburn:
+> 
+> >> maybe move the conditional before the assignment of ret?
+> >
+> > I'm understanding you to be suggesting to move the assignment of ret to
+> > after the if statement that follows it.
+> 
+> Correct.
+> 
+> > The only point I see is saving
+> > an assignment in the case that debug=all. Is there more to it?
+> 
+> No. It just bugged me to do a definitely never used assignment directly
+> before returning. Feel free to ignore it.
 
-Am 07.12.2021 um 10:17 schrieb Glenn Washburn:
+I'll think about this. Originally, I didn't think it looked as nice, but
+on second look it seems fine.
 
->> maybe move the conditional before the assignment of ret?
->
-> I'm understanding you to be suggesting to move the assignment of ret to
-> after the if statement that follows it.
+> > Yep, this is an issue. It was intentional when I had the code only
+> > running in the case "all" was present, in which case skipping the
+> > condition if its the at the start of $debug is fine because the
+> > condition is already enabled. After changing to run also without "all"
+> > being present, this becomes an issue.
+> 
+> If "all" still was present I would probably have complained about
+> initializing it to +1 instead of +3 as the first three characters cannot
+> be a match if they are "all". :)
 
-Correct.
+Yes, but I didn't want to assume that "all" is the first item in the
+list. I decided that just the presence of an "all" item any where in
+the list of conditionals enables all conditionals at the beginning of
+processing. So debug="-btrfs,all" is the same as debug="all,-btrfs" and
+means all of the debug conditionals are turned on except btrfs.
 
-> The only point I see is saving
-> an assignment in the case that debug=3Dall. Is there more to it?
+I decided that it doesn't make as much sense to have the position of
+"all" matter, and effectively be a macro for all conditionals, because
+at that point why append ",all,...", just set debug to "all,..."
+erasing the previous contents.
 
-No. It just bugged me to do a definitely never used assignment directly
-before returning. Feel free to ignore it.
+I'm open to suggestions on what the preferred way to handle this might
+be. We could say that "all" must appear at the beginning, but that
+seems unnecessary and overly restrictive. What's less clear to me is
+what situation I might want to put have "all" not at the beginning of
+the string. I'm thinking there might be one, which is why I'm leaving
+that as an option, but maybe I'm wrong.
 
+> 
+> > I was using grub_iswordseparator in the original patch, but decided
+> > against it this round because the documentation states that separators
+> > are whitespace or comma.
+> 
+> Fair point. I don't think there are any common cases where this
+> backward-incompatible change really matters.
 
-> Yep, this is an issue. It was intentional when I had the code only
-> running in the case "all" was present, in which case skipping the
-> condition if its the at the start of $debug is fine because the
-> condition is already enabled. After changing to run also without "all"
-> being present, this becomes an issue.
+Yeah, and its undocumented that other seperators would work.
 
-If "all" still was present I would probably have complained about
-initializing it to +1 instead of +3 as the first three characters cannot
-be a match if they are "all". :)
-
-> I was using grub_iswordseparator in the original patch, but decided
-> against it this round because the documentation states that separators
-> are whitespace or comma.
-
-Fair point. I don't think there are any common cases where this
-backward-incompatible change really matters.
-
-
-Regards,
-
-
-Michael
+Glenn
 
