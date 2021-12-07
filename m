@@ -1,78 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1muOfs-0006Kp-EO
-	for mharc-grub-devel@gnu.org; Mon, 06 Dec 2021 19:49:40 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:57890)
+	id 1muWbj-0000UA-0h
+	for mharc-grub-devel@gnu.org; Tue, 07 Dec 2021 04:17:55 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:49376)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1muOfq-0006Kc-2j
- for grub-devel@gnu.org; Mon, 06 Dec 2021 19:49:38 -0500
-Received: from [2607:f8b0:4864:20::82a] (port=42838
- helo=mail-qt1-x82a.google.com)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1muWbh-0000Tl-Bi
+ for grub-devel@gnu.org; Tue, 07 Dec 2021 04:17:53 -0500
+Received: from [2607:f8b0:4864:20::f2f] (port=33318
+ helo=mail-qv1-xf2f.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1muOfm-0002Z4-4z
- for grub-devel@gnu.org; Mon, 06 Dec 2021 19:49:37 -0500
-Received: by mail-qt1-x82a.google.com with SMTP id z9so12692096qtj.9
- for <grub-devel@gnu.org>; Mon, 06 Dec 2021 16:49:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=subject:to:references:from:message-id:date:user-agent:mime-version
- :in-reply-to:content-language:content-transfer-encoding;
- bh=19FG9muIX1vLHjexQPXYQVhgKnoYyEJh1DlbK5y62eg=;
- b=PzE1DK6ZS0SJIBXLdny74MK+3LCpoCcgjGtTLCfSoT6gWzqd1lr2gDBRZgzu6iX60Z
- sBqbEbJ47++hfr3CHi3qDjlZNmYYzbVsUOvPr8x3kKhfllcB7yZyoirlRbD4KaGBN7rP
- D90Ux9DHN3iuz33rCMSeJYejLtFQVvaISA2YFuh3eV4lspp6CFLLBL2d/EOSW/X3fQbW
- T7jbqvoH4bjgp4C85de04v5lXx7Rh7O9rIbbHJ3/Tzu+r7LHXG5YX8Qc4zgJ6beWFT2J
- sj6uljjj3fS8Oj//Pf1AqJOO3Win6mcATo6lKNkDnAk3hp516rMHgRK1UHB6UnSnJqXm
- hrFQ==
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1muWbe-0004T7-3N
+ for grub-devel@gnu.org; Tue, 07 Dec 2021 04:17:53 -0500
+Received: by mail-qv1-xf2f.google.com with SMTP id bu11so12578586qvb.0
+ for <grub-devel@gnu.org>; Tue, 07 Dec 2021 01:17:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=XAeZgKN2Xe14twg3aJrUeMEKZd0upjpATPhLlnyel/A=;
+ b=49ag7D0kx5Tv+LBFjfvikQ+yviNSuQiJV4oQRbj3RAFdzzzPDDt3+PPTX7ojZ2kCma
+ DiYO2DMlqvo4xvZSMDIePBFxfgGaHH2CvIQnSNJM943StHrHv/GvknV61mDlBc38tNca
+ AiDhMrKZaaf39zQaTYNlcS9QqWENQFuB+Hc/u+RMj3lHbVDxexZcH/FON43mqpxxcGDQ
+ b9vcXmu9sIE1ho0b6zsL/ZyuHvdvqUZNT6zczwxX79NQWCFxnruS8KNbAztvv2AaMp61
+ jb0FmlYqVV26aMizjQoiVEquzJDl6blW1EEI7tm6vuNXAd9wQWJow0Y7FIhhy1+XjfZf
+ D4Dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:subject:to:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=19FG9muIX1vLHjexQPXYQVhgKnoYyEJh1DlbK5y62eg=;
- b=28vn21pybvNs7JIln+i11NFCQRfksNlDveZ5V43tHByH8hnV2vUe1LiCXArUQXh9Z3
- tBqZuA3Fw+Ph0a8fdkgPrM2sBYkTZ+uCrUiINR4ntNpTzhBFqEsEWhF/RZeUknfHq0Yf
- Rf+78EX2UapUPv1jLZynIz2Cw5gP1IluB2YHqkeLV+QQWwvWqmBiPSaNfmDQXrkynu8L
- W/otkk0uTDwWFYTx3VcmWGGLnuVxDbZTN1AEoOw3ha5hkE9vj6jh0vVUWXG0hqgcPdSk
- IdTMlK9zFklatukzZvb3ANIWgFApi8IWbS26tnPCUJq73W2E1Ik4NLMVD8boKS8FfvCP
- v8YQ==
-X-Gm-Message-State: AOAM533NVYMmw45dJCuEv5E7UMedHBPYsM8MetywDDLBruK0tBN6mERp
- cFR9PMhRO6jSlS8/xL821GVKfyLGvbY=
-X-Google-Smtp-Source: ABdhPJw9I9VvnMXYTWZQkY2IQyVg3sxNZxc3XOrynRnYo/uW0F88e0mX4Twqlj4DA3WDzr7AsOXSAg==
-X-Received: by 2002:a05:622a:1043:: with SMTP id
- f3mr43009696qte.233.1638838171449; 
- Mon, 06 Dec 2021 16:49:31 -0800 (PST)
-Received: from ?IPv6:2602:ae:136d:6d00:c830:d24c:7ae6:ed8c?
- ([2602:ae:136d:6d00:c830:d24c:7ae6:ed8c])
- by smtp.gmail.com with ESMTPSA id y11sm8636736qta.6.2021.12.06.16.49.30
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 06 Dec 2021 16:49:31 -0800 (PST)
-Subject: Re: [PATCH] Add Fedora location of DejaVu SANS font
-To: grub-devel@gnu.org
-References: <20211206222542.20068-1-rharwood@redhat.com>
-From: Nicholas Vinson <nvinson234@gmail.com>
-Message-ID: <e55e1f7b-59dd-c510-ef10-ebd20a6ccb60@gmail.com>
-Date: Mon, 6 Dec 2021 19:49:30 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
- Thunderbird/78.14.0
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=XAeZgKN2Xe14twg3aJrUeMEKZd0upjpATPhLlnyel/A=;
+ b=6tTv+YKU3BQ1VlXAgFUTOq85+WOpl+zuhq48WId6oes8VGKGfP3HOj8lHSWYuz6H+3
+ g9CxfwQU4bDWqBvOknfK6SR+KXHvGXgHlKHS0SLDdO2+/kEjfRz/BgiGkHJ2gTLQRUr9
+ yf4Kiszbdb8BP3VNCME5SNmQ8fvO87noYWJm4N+Z6sYLcLIgwNm0tYy5EMYQmEFWonVz
+ PP4UJsqz2vcAk5Oe412Ib+wsu2C+7fmnBYVHrZEaFA7s3vdN6i6yq3RMxpXFNbBWcv+h
+ 9kuOfQ1Gcve1Rznq/C0NfN2fmCx5x6EdYloLVUqDA6HjxGTK1GEaxg3MglbNKER1BySt
+ nwxg==
+X-Gm-Message-State: AOAM531EUsRYUgmeFIN7waR3i15THE5pSEx3gL9wHoMQYoVm+kTD6aZM
+ bSk0UkFDmxyK3Nu0bhKuCm+IOB9fy4ltoA==
+X-Google-Smtp-Source: ABdhPJxBMFas/Ru80HUhzJNf6hFdCFx7xpqJNB5S3NwS9SJLi6KpQGuhZuYBjYh8HTB1KfUFLs7jEw==
+X-Received: by 2002:ad4:5d4c:: with SMTP id jk12mr43896031qvb.67.1638868668952; 
+ Tue, 07 Dec 2021 01:17:48 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id bi39sm7857111qkb.127.2021.12.07.01.17.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 07 Dec 2021 01:17:48 -0800 (PST)
+Date: Tue, 7 Dec 2021 03:17:42 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Michael Schierl <schierlm@gmx.de>
+Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
+Subject: Re: [PATCH v2] misc: Allow selective disabling of debug facility names
+Message-ID: <20211207031742.17bd0474@crass-HP-ZBook-15-G2>
+In-Reply-To: <9af6034e-e8f4-5fbf-babf-fa4cd9988695@gmx.de>
+References: <20211206170312.811318-1-development@efficientek.com>
+ <9af6034e-e8f4-5fbf-babf-fa4cd9988695@gmx.de>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <20211206222542.20068-1-rharwood@redhat.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82a
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f2f
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
- envelope-from=nvinson234@gmail.com; helo=mail-qt1-x82a.google.com
-X-Spam_score_int: -30
-X-Spam_score: -3.1
-X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, NICE_REPLY_A=-2.076,
- PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2f;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2f.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -85,40 +82,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Dec 2021 00:49:38 -0000
+X-List-Received-Date: Tue, 07 Dec 2021 09:17:53 -0000
 
-On 12/6/21 17:25, Robbie Harwood wrote:
-> From: fluteze <fluteze@gmail.com>
-> 
-> In Fedora 35, and possibly earlier, grub would fail to configure with a
-> complaint about DejaVu being "not found" even though it was installed.
-> The DejaVu sans font search path is updated to reflect the
-> distribution's current install path.
-> 
-> Signed-off-by: Erik Edwards <fluteze@gmail.com>
-> [rharwood@redhat.com: slight commit message edits]
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-> ---
->   configure.ac | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/configure.ac b/configure.ac
-> index 8d1c81a73..5186eab2c 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -1725,7 +1725,7 @@ fi
->   
->   if test x"$starfield_excuse" = x; then
->      for ext in pcf pcf.gz bdf bdf.gz ttf ttf.gz; do
-> -     for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/truetype/ttf-dejavu /usr/share/fonts/dejavu /usr/share/fonts/truetype; do
-> +     for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/truetype/ttf-dejavu /usr/share/fonts/dejavu /usr/share/fonts/truetype /usr/share/fonts/dejavu-sans-fonts; do
+Hi Michael,
 
-Wouldn't it be better to modify configure.ac so the location could be 
-passed in instead of having one-off patches for alternate locations? 
-Something like --with-dejavu-font=/usr/share/fonts/dejavu-sans-fonts?
+Thanks for taking a look at this.
 
->           if test -f "$dir/DejaVuSans.$ext"; then
->             DJVU_FONT_SOURCE="$dir/DejaVuSans.$ext"
->             break 2
+On Mon, 6 Dec 2021 22:01:22 +0100
+Michael Schierl <schierlm@gmx.de> wrote:
+
 > 
+> Hello Glenn,
+> 
+> Comments below, note that I did not test the patch so maybe I am missing
+> something.
+> 
+> Am 06.12.2021 um 18:03 schrieb Glenn Washburn:
+> 
+> >   grub_debug_enabled (const char * condition)
+> >   {
+> > -  const char *debug;
+> > +  const char *debug, *found;
+> > +  grub_size_t clen;
+> > +  int ret = 0;
+> >
+> >     debug = grub_env_get ("debug");
+> >     if (!debug)
+> >       return 0;
+> >
+> > -  if (grub_strword (debug, "all") || grub_strword (debug, condition))
+> > -    return 1;
+> > +  if (grub_strword (debug, "all"))
+> > +    {
+> > +      ret = 1;
+> > +      if (debug[3] == '\0')
+> > +	return 1;
+> 
+> maybe move the conditional before the assignment of ret?
+
+I'm understanding you to be suggesting to move the assignment of ret to
+after the if statement that follows it. The only point I see is saving
+an assignment in the case that debug=all. Is there more to it?
+
+> > +    }
+> >
+> > -  return 0;
+> > +  clen = grub_strlen (condition);
+> > +  found = debug;
+> > +  while(1)
+> > +    {
+> > +      found = grub_strstr (found+1, condition);
+> 
+> Off by one error: in case the condition is the first one in debug, it
+> won't be found. And after fixing this...
+
+Yep, this is an issue. It was intentional when I had the code only
+running in the case "all" was present, in which case skipping the
+condition if its the at the start of $debug is fine because the
+condition is already enabled. After changing to run also without "all"
+being present, this becomes an issue.
+
+> > +
+> > +      if (found == NULL)
+> > +	break;
+> > +
+> > +      /* Found condition is not a whole word, so ignore it */
+> > +      if (*(found + clen) != '\0' && *(found + clen) != ','
+> > +	 && !grub_isspace (*(found + clen)))
+> > +	continue;
+> > +
+> > +      /*
+> > +       * If found condition is prefixed with '-' and the start is on a word
+> > +       * boundary, then disable debug. Otherwise, if the start is on a word
+> > +       * boundary, enable debug. If neither, ignore.
+> > +       */
+> > +      if (*(found-1) == '-' && ((found == debug + 1) || (*(found-2) == ','
+> > +			       || grub_isspace (*(found-2)))))
+> 
+> you will read beyond the start of the string here.
+
+Yep, that's why I had the +1 above to account for this.
+
+> > +	ret = 0;
+> > +      else if (*(found-1) == ',' || grub_isspace (*(found-1)))
+> 
+> What about the other separators in grub_iswordseparator besides comma?
+
+I was using grub_iswordseparator in the original patch, but decided
+against it this round because the documentation states that separators
+are whitespace or comma.
+
+Glenn
 
