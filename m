@@ -1,87 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1muhAf-0004pM-NC
-	for mharc-grub-devel@gnu.org; Tue, 07 Dec 2021 15:34:41 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:36934)
+	id 1muhaV-0000Uh-CJ
+	for mharc-grub-devel@gnu.org; Tue, 07 Dec 2021 16:01:23 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:42870)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1muhAe-0004p3-ML
- for grub-devel@gnu.org; Tue, 07 Dec 2021 15:34:40 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:36796)
+ (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1muhaT-0000Sj-9n
+ for grub-devel@gnu.org; Tue, 07 Dec 2021 16:01:21 -0500
+Received: from mout.gmx.net ([212.227.15.15]:49669)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1muhAc-0000At-QX
- for grub-devel@gnu.org; Tue, 07 Dec 2021 15:34:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1638909277;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=NuUZHXayS4zMwZCJ1Lq//zkJQECjKr5xir0G0MBiMyw=;
- b=Y1RfbABvQKimYUDoytHqBA+v6He9MAniPse7U44UW5mWBD/sEGItxvMGi0odnKkc9vhLi3
- VOOwHNqpsp0MFpL/xNVuHZ8sHioy8IfrLQHK5raeJfL02cP8TS3lC+gybQnKF8IghG34X0
- +iAd3TDKrK/KtGcwRkTVkDe9ewk17DY=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-8-RgdCsM_3NcOTIEMb7JEQZQ-1; Tue, 07 Dec 2021 15:34:36 -0500
-X-MC-Unique: RgdCsM_3NcOTIEMb7JEQZQ-1
-Received: by mail-qk1-f199.google.com with SMTP id
- br9-20020a05620a460900b0046ad784c791so121844qkb.4
- for <grub-devel@gnu.org>; Tue, 07 Dec 2021 12:34:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=NuUZHXayS4zMwZCJ1Lq//zkJQECjKr5xir0G0MBiMyw=;
- b=C4N9XT8coGLduVBjdIbbtkbWfXl8cIsjw4/0QkbUKryCOoiW04OsLrDhB/BhIKH2ve
- SbuB1OCzb2rNDfzU/ALW0Wx+ixYWUnQvZhUS/BHzOkA5paLJ522sCfsD+ZNH5YW4Wyr2
- TVUfYdfSwiL9GGnDjCkyiqR/dyRLOyC6tk7FHhRX9CBBRh+6XnavHCGlUi5mrrUASRDB
- IRuPa/VaxUXbXVDifKptSwq7+G3d0yOB825+n608Vmho8kIDG6fn+Z9gUwsZ572xATg4
- D4pX7RC/PdX+baQRQlRV4NugwVid9mbG9A7yIE+rwW0EVaRPyHlN9V2Q7389lyrrOwyf
- U6dQ==
-X-Gm-Message-State: AOAM530f73SK0jYU7TvZESz/S9XKQdT8LS458c6xLufFcRtId8XwR0nD
- zW0ob5AViZFnaHeEolGfUM1YhLLn6dxpsijeZI9yjgHK/0p3IxuTIGiV7mEqYANWXbrT5xsIF1W
- knawVGmykOmk=
-X-Received: by 2002:a05:620a:ec2:: with SMTP id
- x2mr1725615qkm.400.1638909273911; 
- Tue, 07 Dec 2021 12:34:33 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJx6ji9bn8S1J+di9090qpAyPxF7IFc8KVa9iG3uThlfCsLGabVEEnkEVij8m/4LF+qBTmc4Zg==
-X-Received: by 2002:a05:620a:ec2:: with SMTP id
- x2mr1725519qkm.400.1638909272862; 
- Tue, 07 Dec 2021 12:34:32 -0800 (PST)
-Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
- by smtp.gmail.com with ESMTPSA id n74sm351974qkn.83.2021.12.07.12.34.31
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 07 Dec 2021 12:34:32 -0800 (PST)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
- darren.kenny@oracle.com, ps@pks.im, phcoder@gmail.com
-Subject: Re: [PATCH] Drop gnulib fix-base64.patch
-In-Reply-To: <20211130163316.6cems6czanuwaunp@tomti.i.net-space.pl>
-References: <20211028192227.351582-1-rharwood@redhat.com>
- <87wnkydgyk.fsf@dja-thinkpad.axtens.net> <jlgr1b6dfc8.fsf@redhat.com>
- <20211123172038.jnzcb23yq3llaefy@tomti.i.net-space.pl>
- <jlgczmp39k1.fsf@redhat.com>
- <20211125170904.j5ivye2atyb44rzm@tomti.i.net-space.pl>
- <jlgy2567dkl.fsf@redhat.com>
- <20211130163316.6cems6czanuwaunp@tomti.i.net-space.pl>
-Date: Tue, 07 Dec 2021 15:34:29 -0500
-Message-ID: <jlgfsr4qhm2.fsf@redhat.com>
+ (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1muhaR-0008Di-Cm
+ for grub-devel@gnu.org; Tue, 07 Dec 2021 16:01:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1638910876;
+ bh=9SWYCj8VtIYKTZABySyEct7Z2I5zyG1bAOM/fMhkAFY=;
+ h=X-UI-Sender-Class:Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=NFulN/MOdTD+CeGTMQSUTbELO2rYskA984E0jxMlvoShDjay5aWjNQBQdx8B9qP3F
+ dAtnXaqyMFZ7xOvLrEdM/ZuCNgjO8O4xq5Bd1MY50+inzrw6AGkaNrykLd5zZMkuln
+ JNd9btmH0YBcox4nDkMmJnVgY50QzqURjeNhc1os=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [192.168.178.23] ([79.195.95.75]) by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1M4s0j-1msmJI4BGR-0021fT; Tue, 07
+ Dec 2021 22:01:16 +0100
+Message-ID: <22537d2d-ce09-2d01-400a-1f86f1debfac@gmx.de>
+Date: Tue, 7 Dec 2021 22:01:14 +0100
 MIME-Version: 1.0
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -33
-X-Spam_score: -3.4
-X-Spam_bar: ---
-X-Spam_report: (-3.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.619,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:91.0) Gecko/20100101
+ Thunderbird/91.3.2
+Subject: Re: [PATCH v2] misc: Allow selective disabling of debug facility names
+Content-Language: de-DE
+To: development@efficientek.com
+Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
+References: <20211206170312.811318-1-development@efficientek.com>
+ <9af6034e-e8f4-5fbf-babf-fa4cd9988695@gmx.de>
+ <20211207031742.17bd0474@crass-HP-ZBook-15-G2>
+From: Michael Schierl <schierlm@gmx.de>
+In-Reply-To: <20211207031742.17bd0474@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:Pk4zKu+cMK0Ge21SnLfQxkDyRQb9oFO8FL8dO3+qHaJrT8TBwER
+ m1WA6r2RStVk2gb5yhHO3JStidQeuS1k46vJ2/AoDCDLRAj3ccF/tAhNKXBQaT+Nz2hVXOa
+ E9Stl0CkGFmsi/0ihnt2v/6KmUYUOk5QCJzUIgh+UFXMVLQfIi1rmOr60CLkhNJgM7erC43
+ pZcyt2FfdKPWGV66eIKqw==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:gnh2eGj0L1c=:YhSJHkMU4+EKBx7Ia/nRXi
+ kx0XApJahNfe7NfZTk5PKN+ebIyNRElVTU5Jj2L91by7TcQL0t9GYLliNUKLt0cuSECKiE638
+ 4qUofQDFi0/0F/YY4KKARUIxHOiHdpWsSad9kkjMhtpjMrkDT2Y11JzsZiKUgihFDw9b/CW5/
+ GTTgG9nBYkcBQAvWFVRCe4MMixKxtIxT0Jab1igfjfEHJ3spFGPDEqTgjrYmr4OAjxta5AJfs
+ PZaecUAoc9IBB+CrpCvmsPxyy7qWGHQX6nbHsdBmNNreMDVMI6robYDn5VPS3tZFhlRnStaiz
+ cLa0CwJ5iaxeTBMHDPenm/TvirobD+vcZUKNs4JTQatBEBotTsXyBg3vRh0PJOq54y6aVdZrp
+ R62hHWJLjal4gib5vhSFlu1PNiawmV8D8yigWTc3qGVQLM0pXZFFaXrZGc053MNL6zwxIGwgS
+ tBbP9d1Mc+5yDCk+jD84ZCyAl9HyWujgqGVtB+uslKmq++Ybrt0spVnD9IU1Q8FEYsMBaD4CV
+ YxJaO/BFp3MF0I8tsFh9XDO0jrl1x/B7KWHgl2MBavz6NRfiuRTay/qAoWF3As6kZiByQpOO3
+ cMfpmyx/9yecZkfW91Gv121Dy4kQ6OyX0AJ9ingUccCfGm1mVeHUTIdCkg74trcO6hsXL0Wo/
+ GeC0UfM5NYePFI/RD4TtYZuZ0HuzrOdGsjiqqngJTOluzl88NwM2OzmggZq2gyY6jF+hrZ5Wd
+ OEj2JFB+ob4tSkS+QmEamaF3oDAs0qkjKWEVV5RhezOzbXX/Lbsn5JdbtccarwHyEAwP1iaDM
+ h79+eqgeCv8aepR779csCEaJ9CNWJLaerOA3W346YpboT03NQyHJE+MHZG5AjjzN828dhjSMW
+ zRFv1ghQOgOqM31GV+rGPpwYbVnpvuoYLVIfA2n0+uKdWSpkIveLc9pqBMSeRbsP2HKPpogrQ
+ 2yPkAmvcfucQ946cbsJz3q2IEeTaunoOfv5cNiILvBaF2BelQR74HZ9DVHmGqMtiS0e7XwCAt
+ FbDzFdrnwUfcpNn8JUtkihbqDPDxuYlg47V4u1LHFh/kTztoLUVhm4HbFVgBgkPLcrAuKUzJq
+ jlGK7amgoeLFxg=
+Received-SPF: pass client-ip=212.227.15.15; envelope-from=schierlm@gmx.de;
+ helo=mout.gmx.net
+X-Spam_score_int: -49
+X-Spam_score: -5.0
+X-Spam_bar: -----
+X-Spam_report: (-5.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-2.44,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -96,58 +78,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Dec 2021 20:34:40 -0000
+X-List-Received-Date: Tue, 07 Dec 2021 21:01:21 -0000
 
---=-=-=
-Content-Type: text/plain
+Hello Glenn,
 
-Daniel Kiper <dkiper@net-space.pl> writes:
 
-> On Mon, Nov 29, 2021 at 06:21:46PM -0500, Robbie Harwood wrote:
->> Daniel Kiper <dkiper@net-space.pl> writes:
->>
->> > Yeah, but I think it would require major overhaul. Does not it? If yes
->> > then maybe we should consider move to the Kconfig or something like
->> > that.
->>
->> Perhaps, but please don't mistake me as volunteering for build system
+Am 07.12.2021 um 10:17 schrieb Glenn Washburn:
+
+>> maybe move the conditional before the assignment of ret?
 >
-> I do not... I am not sure how you inferred I do.
->
->> hacking - I'm mostly just here to upstream patches :)
->
-> Cool! I have just asked you to investigate how to improve your patch.
-> Currently I am not happy with it. I still hope you will send me some
-> proposals (I do not expect patches immediately; if you prefer just tell
-> me how do you want to fix the issue in better way). If I get them then
-> we can continue discussion...
+> I'm understanding you to be suggesting to move the assignment of ret to
+> after the if statement that follows it.
 
-Sorry, I think I missed this - what are you unhappy about with this
-patch?
+Correct.
 
-Be well,
---Robbie
+> The only point I see is saving
+> an assignment in the case that debug=3Dall. Is there more to it?
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
+No. It just bugged me to do a definitely never used assignment directly
+before returning. Feel free to ignore it.
 
------BEGIN PGP SIGNATURE-----
 
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmGvxVUUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEJEKg//eSd0yjeSf2E/wmDZYrADIdsJCm7G
-uBl9TS132AAQdXjyAK8FdqqiTVPEDh8hQbwU0bOXuFFOtq69GxDiZ/lK5dhtwmHH
-D/9neTwCcxMtJmSBy811IE9lHOOsG4WwZ0L/tyrlVEi5x1me1751Gjnj5SArFIyZ
-u+Q/2ZDcIuGzSKIEblImm7BTv7iV9QJX4KMmmswOIyIEcjRfDc225UORpXu+Y1ik
-S77g57ZNZUXJH3sSrRQIoeMkFYJSN14P2k98ckkAY17NTC5mEZxImhyBZQwn0gXR
-fSlXqQg0Ilvztmy75OXenk03rx8722MHPLm0OA+hApFT9BLDPbRd8edk2hl7p/vC
-an9NrRxgTEDb9VnknOnnGKZvJ9tnMasB37Zw2MdRXI5LWPuDSUYdmVeWWwbzg99h
-heAHjf5TfUCdN5IFMKxBPiKS6z3tnY2nblfMSBsrCLmcX6nxdwuvb8FFgUcIToyf
-tbIxchas1yfJWELoU7SCE6brAPoC+AsmhwHwu4fk3jQWVSzve7yB5cYR5/ptm/PP
-zxx5WeQKplW661oihv19rsVpao1XSMdBY6f0aalSYej8mOO/ILm5UZ1ahItEe4AQ
-mOUZF6xNOQ8AxnUsTTkA15oLtV2LHQlOfgtkbLrn6V6hs7g3UNSQnmHFtXZp82VX
-zkbMessIjJRPIIs=
-=YNGx
------END PGP SIGNATURE-----
---=-=-=--
+> Yep, this is an issue. It was intentional when I had the code only
+> running in the case "all" was present, in which case skipping the
+> condition if its the at the start of $debug is fine because the
+> condition is already enabled. After changing to run also without "all"
+> being present, this becomes an issue.
 
+If "all" still was present I would probably have complained about
+initializing it to +1 instead of +3 as the first three characters cannot
+be a match if they are "all". :)
+
+> I was using grub_iswordseparator in the original patch, but decided
+> against it this round because the documentation states that separators
+> are whitespace or comma.
+
+Fair point. I don't think there are any common cases where this
+backward-incompatible change really matters.
+
+
+Regards,
+
+
+Michael
 
