@@ -1,72 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1muqdd-0001k2-Rh
-	for mharc-grub-devel@gnu.org; Wed, 08 Dec 2021 01:41:15 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:35384)
+	id 1mus2P-0007Vu-LJ
+	for mharc-grub-devel@gnu.org; Wed, 08 Dec 2021 03:10:54 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:56916)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1muqdZ-0001iU-Pl
- for grub-devel@gnu.org; Wed, 08 Dec 2021 01:41:10 -0500
-Received: from [2607:f8b0:4864:20::82e] (port=34367
- helo=mail-qt1-x82e.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1muqdX-0002DC-5o
- for grub-devel@gnu.org; Wed, 08 Dec 2021 01:41:09 -0500
-Received: by mail-qt1-x82e.google.com with SMTP id o17so1449150qtk.1
- for <grub-devel@gnu.org>; Tue, 07 Dec 2021 22:41:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=6N66Rm63ChlBZWpBjnqYW4d9ELEDoLfmh0PNhp9wry0=;
- b=5HQBLjlPyMvZ+sEAReP6J7DoKUDlqjXkCNnJGL5nyS4OyPhuhS03moBEumHd8OLx3b
- aWGR1vZ9ju34F0a7jJd+HeI80ZJSDek+ml5pHCqdz/VDwtCsSGsOgQQnaCGAVUe6crtB
- JoZ7yywhgv6P7NatEFtomcMXtMY0Ky+IDVWibTRenYLdNxzqQ17gzlFyEseBpSLrWS3W
- ymVwa5HWG6eQ+kexoSP7k+HG08tL34lKhgqDQOw28RGDdX/dFDJsFnHiPRVZxonIQ94j
- tGbRS+7TN40P36J80ve4mmptjvpBbtWAL/JrxMNh41wbe50CtReXbgqUDkJKFRj7ocVY
- /jJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=6N66Rm63ChlBZWpBjnqYW4d9ELEDoLfmh0PNhp9wry0=;
- b=UKTvO6OY3vuwPZgoyIPX/+tM4qAweYTFIFwNiqfCiMQmVKyBpXy4Ng8hPsarDX/u2h
- 0kKWcpzfaPQewDhJ8nQTeBc8ahlfy1kPng+H8sq5Z0Xr93a7y1jAyEztdIXQleHNp6t5
- d5ZqlCQxk3L0NO2NiOUs47wIt7KgNZeV2wwwGiQFjLxzhJoumWAoMQwRsoCgGGxglu73
- fECaQikIjp36nn/BmcVUlW7rpGzu76i0UH19JFpj8mz++1GNOzjzebx38uvTxSYxK8xw
- mNjhO34MB5a01MNDvC4yLjhu+r2S40wZiEHQjwY/J1E4hKps0WepvtkAho3WTpJITzWL
- aWAQ==
-X-Gm-Message-State: AOAM532caWrFQaqw//eI737PKxLRoZWHzYLT7odJdfdo28SGzMPFD6E6
- xIzLjhlxfdqVD7zRrC5d1APgQA==
-X-Google-Smtp-Source: ABdhPJznSkfHYOdi2u5p2bs7jTvBiYRetqTrtC7afSnS5wNIbN7JjJq4MI/MsSEcfxy+fNCbh/roEg==
-X-Received: by 2002:ac8:488b:: with SMTP id i11mr5202062qtq.208.1638945665999; 
- Tue, 07 Dec 2021 22:41:05 -0800 (PST)
-Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id a20sm1024991qkh.63.2021.12.07.22.41.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 07 Dec 2021 22:41:05 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>,
-	grub-devel@gnu.org
-Cc: Thomas Schmitt <scdbackup@gmx.net>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] tests: Refactor building xorriso command for iso9660 tests
-Date: Wed,  8 Dec 2021 00:40:51 -0600
-Message-Id: <20211208064051.980395-1-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82e
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82e;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82e.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mus2G-0007VQ-96
+ for grub-devel@gnu.org; Wed, 08 Dec 2021 03:10:44 -0500
+Received: from mout.gmx.net ([212.227.15.18]:40969)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1mus2D-0000qb-E7
+ for grub-devel@gnu.org; Wed, 08 Dec 2021 03:10:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1638951035;
+ bh=kSJ/OE0OkKikifEPeZaw9x0AXA4JvHbQVGeyb3VFbZ4=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=B4biF/E2v8ndj+Az0bPOCZjxm99AFRwWHBqZ7F+iUN1k05Yrk5p1BtLPx9q6DlJk+
+ vSHZcqGPbaR1UTZbsKwvwU1sUnRf5ZA/LYoWcz3hSRoYa8f3mYC0u17GAi0AMvRCAw
+ 7D0GdvMtf7UwdLWZVI2sKpx65V32MZDphD/91AH4=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([84.179.243.172]) by mail.gmx.net
+ (mrgmx004 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1N49lD-1mUmao1JNB-0106wL; Wed, 08 Dec 2021 09:10:35 +0100
+Date: Wed, 08 Dec 2021 09:11:07 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] tests: Refactor building xorriso command for iso9660 tests
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Cc: dkiper@net-space.pl,development@efficientek.com
+References: <20211208064051.980395-1-development@efficientek.com>
+In-Reply-To: <20211208064051.980395-1-development@efficientek.com>
+Message-Id: <15442353715111753079@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:uIkCQMEOXKGAlTkwuRyJ+gfPEC+DfuqIoVjKvmO3uHB+oR2nZFM
+ 0ceAWI4rb94CIjnIMw08BN4VZ/gWR7RPADa7OKREXKGDce1nNFHgi+lhMARZ9Q7RQz0Qmo6
+ CRPpfaciDrQ6aw1oQtfHh1MU2POtj60QB/cIJlDEZAyZeVirrmSdSDAw9a6Py5799wbg7Wy
+ EtgiFsWgbWFAK5zwPqIKQ==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:NZYSbBAISlQ=:2GRjbnSfslddibpLmg6dV5
+ UikUEkX4d49Uc6z148NBE/nZsZ1CFnoS9fWgN5KmytKe3BvVwjE5n9+giVDH9ZKBFEcZ4gRcf
+ BmMzw+hF+TFirJ/OjGRjFhyTvNvJSabgYDyUMjK4Il/l+cvtb8m3HebYlowH+iytJg1HWfXKV
+ hnqMgLCdQCeDHsKaWR21DzXV3V1wWiLFYT2f/u/ktynFrkMwu7SE+BI1I1oRluwc5aV8owDdW
+ GR7Bv0xCUKAoVhHB1KC907NwAjMweliKRiqdqVIGPMCB+sJlwz8aZJeukevgClum5yoS0zj+i
+ zV/N9awaPnGSYKAteXvJZmGmJum1UNsp2eDyuKdT/mmTKfeWR+bqsV9VSybZnJDGR/UwI332T
+ +I+jKdpI4CPprs+dH/sWmbATz1TKvJNbPUG2PDYwovQOXf+5xiVJmL2LotYyZki9kJsM78B7W
+ bx+ozKlUkBcNaK0uvH7KyFXM82GBNBV9I4kR361XeicsgvpBa45rJL3sq8mTGZqLIeaSwoPZn
+ UGm57OF4t/j3UA7Mhq0YmasBM5gx/oLs9pvYZN3+erCam+ePjHHPjW1DFM6m2rJ1jF0bIO9fI
+ PLEN590Br6avjlSLkWhUhWjrGUukVDfIrVirOmVyZ36l9MXUtJ5uoe6qBnW3w/t1S8YQ/KuU3
+ OqTeAgNE6zTn+sxQ6u9mH9j889V0IqAeKfC7s4ba2xwB86DSgoGWdxHfxru5AVq+2rtKBYf87
+ 6HstrRvbsmZEZN2s91/saXUPmS56+GMgzq7TnS4UPWRT/jX6MKndPhIh7NLZRsOMkBRCLMaz/
+ 536J9vusJpTbM0VBO7siW0i9+bUZXV1kTrXmfGYGG5lhjVP3lxCyog9KnEHJejBO21gP8EnNp
+ QGFBZ/pAM7TSxOjbgXJRaYcn6aL5nFZRoT1WFmImMwy1vDhZNW0Tv/asQqW0smWpuhGsP1IEn
+ iBJHAGDlNyz/yU8nRsfPkrD6io9jnccgwpffg7Aw4Bxl/0s26haiy6atd1YiUf37hR+132wJb
+ XvnsqpFIr3Cg7DKjQbzdwaN83w2arQBZTzsmpLpAB7L3sraUBQIeLkjqU7J48LsHV34INYYgU
+ AGTgOkyRtWwU6A=
+Received-SPF: pass client-ip=212.227.15.18; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -79,73 +72,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Dec 2021 06:41:11 -0000
+X-List-Received-Date: Wed, 08 Dec 2021 08:10:44 -0000
 
-The iso9660 tests test creating isos with different combinations of joliet,
-rockridge, and iso9660 conformance level. Refactor xorriso argument
-generation for more readability and extensibility.
+Hi,
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/util/grub-fs-tester.in | 43 +++++++++++++++++-------------------
- 1 file changed, 20 insertions(+), 23 deletions(-)
+i think this change is beneficial for the maintainability of the test.
 
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index 2dcd09f5e..959d0694d 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -1027,30 +1027,27 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		x"ziso9660")
- 		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
- 		    xorriso -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -R -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" -- -add /="$MASTER" -- -zisofs default -set_filter_r --zisofs / -- ;;
--		x"iso9660")
--		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
--		    xorriso --rockridge off -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
--		x"joliet")
--		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
--		    xorriso --rockridge off  -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -J -joliet-long -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
--		x"rockridge")
--		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
--		    xorriso --rockridge on -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
--		x"rockridge_joliet")
--		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
--		    xorriso --rockridge on -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -J -joliet-long -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
--		x"iso9660_1999")
-+		x"iso9660" | xjoliet | xrockridge | xrockridge_joliet | x"iso9660_1999" | xjoliet_1999 | xrockridge_1999 | xrockridge_joliet_1999)
- 		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
--		    xorriso --rockridge off -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 4 -graft-points -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
--		x"joliet_1999")
--		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
--		    xorriso --rockridge off  -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 4 -graft-points -J -joliet-long -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
--		x"rockridge_1999")
--		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
--		    xorriso --rockridge on -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 4 -graft-points -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
--		x"rockridge_joliet_1999")
--		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
--		    xorriso --rockridge on -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 4 -graft-points -J -joliet-long -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
-+		    XORRISO_ARGS="-as mkisofs $XORRISOFS_CHARSET -graft-points"
+But this sequence looks a bit confusing, albeit it is ok on the second
+glimpse:
+
++                   XORRISO_ARGS=3D"-as mkisofs $XORRISOFS_CHARSET -graft-=
+points"
 +
-+		    if [ -z "${fs##*rockridge*}" ]; then
-+			XORRISO_ARGS="-rockridge on $XORRISO_ARGS"
-+		    else
-+			XORRISO_ARGS="-rockridge off $XORRISO_ARGS"
-+		    fi
++                   if [ -z "${fs##*rockridge*}" ]; then
++                       XORRISO_ARGS=3D"-rockridge on $XORRISO_ARGS"
++                   else
++                       XORRISO_ARGS=3D"-rockridge off $XORRISO_ARGS"
++                   fi
 +
-+		    if [ -z "${fs##*1999*}" ]; then
-+			XORRISO_ARGS="$XORRISO_ARGS -iso-level 4"
-+		    else
-+			XORRISO_ARGS="$XORRISO_ARGS -iso-level 3"
-+		    fi
-+
-+		    if [ -z "${fs##*joliet*}" ]; then
-+			XORRISO_ARGS="$XORRISO_ARGS -J -joliet-long"
-+		    fi
-+
-+		    xorriso -compliance rec_mtime $XORRISO_ARGS -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER" ;;
- 		x"romfs")
- 		    genromfs -V "$FSLABEL" -f "${FSIMAGEP}0.img" -d "$MASTER" ;;
- 		xsquash4_*)
--- 
-2.27.0
++                   if [ -z "${fs##*1999*}" ]; then
++                       XORRISO_ARGS=3D"$XORRISO_ARGS -iso-level 4"
++                   else
++                       XORRISO_ARGS=3D"$XORRISO_ARGS -iso-level 3"
++                   fi
+
+It is essential here, but not really obvious, that the native command
+-rockridge "on"|"off" must be _prepended_ to XORRISO_ARGS whereas the
+mkisofs emulation options must be _appended_ to the variable content.
+
+If not, then the xorriso run would fail:
+
+  $ xorriso -as mkisofs -rockridge on
+  ...
+  xorriso : FAILURE : -as mkisofs: Unrecognized option '-rockridge'
+  xorriso : aborting : -abort_on 'FAILURE' encountered 'FAILURE'
+
+  $ xorriso -iso-level 4 -as mkisofs
+  ...
+  xorriso : FAILURE : Not a known command:  '-iso-level'
+
+  xorriso : FAILURE : Not a known command:  '4'
+
+  xorriso : aborting : -abort_on 'FAILURE' encountered 'FAILURE'
+  $
+
+It would be more intuitive to build XORRISO_ARGS in the sequence that
+will be seen by xorriso.
+
+So consider to pull -compliance "rec_mtime" into XORRISO_ARGS too, and
+to set the native commands before the -as "mkisofs" command.
+Like:
+
+                   XORRISO_ARGS=3D"-compliance rec_mtime"
+
+                   if [ -z "${fs##*rockridge*}" ]; then
+                       XORRISO_ARGS=3D"$XORRISO_ARGS -rockridge on"
+                   else
+                       XORRISO_ARGS=3D"$XORRISO_ARGS -rockridge off"
+                   fi
+
+                   XORRISO_ARGS=3D"$XORRISO_ARGS -as mkisofs $XORRISOFS_CH=
+ARSET -graft-points"
+
+                   if [ -z "${fs##*1999*}" ]; then
+                       XORRISO_ARGS=3D"$XORRISO_ARGS -iso-level 4"
+                   else
+                       XORRISO_ARGS=3D"$XORRISO_ARGS -iso-level 3"
+                   fi
+
+                   if [ -z "${fs##*joliet*}" ]; then
+                       XORRISO_ARGS=3D"$XORRISO_ARGS -J -joliet-long"
+                   fi
+
+                   xorriso $XORRISO_ARGS -V "$FSLABEL" --modification-date=
+=3D$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /=3D"$MASTER" ;=
+;
+
+
+Have a nice day :)
+
+Thomas
 
 
