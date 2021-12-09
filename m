@@ -1,50 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mvN13-0002QA-9M
-	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:34 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:44864)
+	id 1mvN16-0002UE-K2
+	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:36 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:44898)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mvN0v-0002HJ-A7
- for grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:25 -0500
-Received: from [2607:f8b0:4864:20::72d] (port=38841
- helo=mail-qk1-x72d.google.com)
+ id 1mvN0y-0002Kz-Ik
+ for grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:31 -0500
+Received: from [2607:f8b0:4864:20::835] (port=46964
+ helo=mail-qt1-x835.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mvN0t-00058O-Er
- for grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:25 -0500
-Received: by mail-qk1-x72d.google.com with SMTP id w14so5478129qkf.5
- for <grub-devel@gnu.org>; Thu, 09 Dec 2021 09:15:21 -0800 (PST)
+ id 1mvN0v-0005AB-Oz
+ for grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:27 -0500
+Received: by mail-qt1-x835.google.com with SMTP id m25so5894489qtq.13
+ for <grub-devel@gnu.org>; Thu, 09 Dec 2021 09:15:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=io5cTClTwfdmvkRpGqKnrs3pjdEIXb81/1rVjb1VYqI=;
- b=JrbBVUbf1p7WoTw3eG3V+3OhZz2QcchoEeKUcfxur9KliV3ws8C9SWYuJx0PNby8+Q
- Jo8gTNTY9bRfm52VPs5nIpNw0KIg5fA1KMY1AuqV0xYvnvUhHsP/jjs4Qk60gqRfGYRF
- GlDrvY6leo350xVmA65OzNqjZ2wEzxRFT7aZMqgkJxduHaAfe2akzoT2EE5A19iHuBHY
- EwsnV+pipVkb7Ho4js15I0nTKag1EUtAN/nwkaEoPfmWBIAsxRKF0ZuGnVTQ0BYmm5q0
- kJ2fbYNZRvLL21c0MshS+HMyHEgVqal7iA+WE8XaUI86yfuT1rtDMeDivKU4UOKPOXiR
- q35A==
+ bh=B9Bjpcqqb4Lr7ArOnTsD8ycumYDniO26u6/OWWbHqPI=;
+ b=YIMpGWhALr4buFecqJ/0q+WolZU8WnHvrg7J4JO6wZJm4SvxeNc+Oi7giWx3Ef8RkW
+ ME8OmiXZiIMQ39dC94xLyED1IMXf9yBxvi84UgYQ7xvu4zb0JWoiNP2iuqb6Fhh/do6v
+ vt9i2/zkqPzIf8lt7CaszR7TjujGvAe5A6/POeI5wBnTg4R0UkFm1/O9wWeq3IWD6jMv
+ QQ6RWMJ5EH/sDahdzuRR0Han9P9zdDP6gtKXTyFuAJyTVRW0vvdOPeQlyBhd2bF5EhnI
+ MoQujdsIquzuqWzF+5litoNOFWLxj2I9H/SUqDDvJa7Z0sEAnsuNLtb0SrbQjiKJsCXC
+ sIrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=io5cTClTwfdmvkRpGqKnrs3pjdEIXb81/1rVjb1VYqI=;
- b=rtMGoh6k4EsbMe/caxaVQS2qUoW3D2B3uzSFRzzOuki/jwROBazwP//nMM21A5X7LQ
- fXUDWGfMxj20Ya7nBuHejclBXoNZX88bqHuO3FggcW+6re+88sNN3cNbONZrkLfaQjdW
- Ey6Ff8ANDyP1PGYsE4U9l3i+Gex5lnRrG9PDCq285QfmhX+jHCqnxAELiPF5Ywa7EhGU
- sL+rpY5YTH/RcNBXDo8mkKraTx6pARyuDo57u9eSKSZSnu50qrYYmQi+DqoZXlBXF1Zm
- 7U6KWXYFPT/EsDaMn1M+nzcmhKIfr8ntU/S9Clr4lgqsIS3yXyw9V6tiaL3nMn6GmQXY
- jOsQ==
-X-Gm-Message-State: AOAM533MhoBakI0zmCqkyKaHczi+kfQab3VF/CFQbYmXwz0R5ICur6X2
- pLLxyrPZVpkltqazRscVWAv9Xo/tFqMPMg==
-X-Google-Smtp-Source: ABdhPJzIprb6Pj3uVQGkh4wkO9qCPss1+2/nXu6qxhJDebC6C/MX6npl1XK3dyW5QrVIK5eVTtJBVA==
-X-Received: by 2002:a37:c404:: with SMTP id d4mr14904898qki.120.1639070119928; 
- Thu, 09 Dec 2021 09:15:19 -0800 (PST)
+ bh=B9Bjpcqqb4Lr7ArOnTsD8ycumYDniO26u6/OWWbHqPI=;
+ b=rzEqvuh9j/oFAFaq1cwxAM1Xn6ID5uexgul0JdsoJyPEhexw95AVWoQHaKm2SeyMc7
+ DRueF9D2FvAPbanPUOjdGHu7TFaX8SlxqaWkEkoCHYVny7BXBBJ6k7PyGxpzzwtUSQ4S
+ ZRdgJzsG3gvZBqDhO6rOtAuetb36lmDVhqpe72nnSbKaEoQbZ+N+YLbkm9T5C7Gs/ccy
+ UPLbFK7nDJi2C9lEIDr4bJoNkQNKJdb33mEjYWYeZGFDWA7s4hbnMFCn9Ip1Bx2ubtBQ
+ mx6+tqYtBjY/v4nsBS5MmofCXD0yaZtn82Cp4oiy0ZN11iSoDb+QVoqlh+EZqQXO2KfE
+ IzFQ==
+X-Gm-Message-State: AOAM531lqGu9aceKZFk6k9COm1T6W6rbMgkSQnMNzS0szFZ6vOjd7oG8
+ Pp1q1tqwiv14srIXjN+Kn9ofyg==
+X-Google-Smtp-Source: ABdhPJwRpFFwqcTXMVrPS1M/T2ZBSH+KJau9oJ/BGrGFdTiUJ+/Noj9H3mw9VrJMpF8GbD3LoGUnTA==
+X-Received: by 2002:a05:622a:1103:: with SMTP id
+ e3mr20091758qty.378.1639070124908; 
+ Thu, 09 Dec 2021 09:15:24 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id m9sm151839qkn.59.2021.12.09.09.15.17
+ by smtp.gmail.com with ESMTPSA id m9sm151839qkn.59.2021.12.09.09.15.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 09 Dec 2021 09:15:19 -0800 (PST)
+ Thu, 09 Dec 2021 09:15:24 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
@@ -52,19 +53,18 @@ Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Patrick Steinhardt <ps@pks.im>,
  James Bottomley <James.Bottomley@HansenPartnership.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 3/9] cryptodisk: Return failure in cryptomount when no
- cryptodisk modules are loaded
-Date: Thu,  9 Dec 2021 11:14:52 -0600
-Message-Id: <224d7f9bcb3ef9299127146e48f933b823c1c231.1639069499.git.development@efficientek.com>
+Subject: [PATCH v5 5/9] cryptodisk: Improve cryptomount -u error message
+Date: Thu,  9 Dec 2021 11:14:54 -0600
+Message-Id: <53a2d29b494cdf476f6cccf4023e015a410e6f83.1639069499.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1639069499.git.development@efficientek.com>
 References: <cover.1639069499.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::72d
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::835
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72d;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x835.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -84,30 +84,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Dec 2021 17:15:25 -0000
+X-List-Received-Date: Thu, 09 Dec 2021 17:15:31 -0000
 
-This displays an error notifying the user that they'll want to load a
-backend module to make cryptomount useful.
+When a cryptmount is specified with a UUID, but no cryptodisk backends find
+a disk with that UUID, return a more detailed message giving telling the
+user that they might not have a needed cryptobackend module loaded.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/cryptodisk.c | 3 +++
- 1 file changed, 3 insertions(+)
+ grub-core/disk/cryptodisk.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 9df3d310f..27491871a 100644
+index f71bc62eb..a5f1b0978 100644
 --- a/grub-core/disk/cryptodisk.c
 +++ b/grub-core/disk/cryptodisk.c
-@@ -1125,6 +1125,9 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-   if (argc < 1 && !state[1].set && !state[2].set)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "device name required");
- 
-+  if (grub_cryptodisk_list == NULL)
-+    return grub_error (GRUB_ERR_BAD_MODULE, "no cryptodisk modules loaded");
-+
-   if (state[0].set)
-     {
-       int found_uuid;
+@@ -1159,7 +1159,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+ 	   */
+ 	  grub_error_pop ();
+ 	  if (grub_errno == GRUB_ERR_NONE)
+-	    return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such cryptodisk found");
++	    return grub_error (GRUB_ERR_BAD_ARGUMENT, "no such cryptodisk found, perhaps a needed disk or cryptodisk module is not loaded");
+ 	}
+       return grub_errno;
+     }
 -- 
 2.27.0
 
