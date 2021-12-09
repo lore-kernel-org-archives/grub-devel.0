@@ -1,35 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mvNOA-0003M9-6p
+	id 1mvNOA-0003Mt-Kg
 	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2021 12:39:26 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53094)
+Received: from eggs.gnu.org ([209.51.188.92]:53104)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1mvNO8-0003LU-1H
+ (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1mvNO8-0003Lc-Gn
  for grub-devel@gnu.org; Thu, 09 Dec 2021 12:39:24 -0500
-Received: from jpoiret.xyz ([206.189.101.64]:51882)
+Received: from jpoiret.xyz ([206.189.101.64]:51948)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1mvNO6-0005Ie-2R
- for grub-devel@gnu.org; Thu, 09 Dec 2021 12:39:23 -0500
+ (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1mvNO6-0005Ik-Jt
+ for grub-devel@gnu.org; Thu, 09 Dec 2021 12:39:24 -0500
 Received: from authenticated-user (jpoiret.xyz [206.189.101.64])
- by jpoiret.xyz (Postfix) with ESMTPA id 53CE2184F6A;
+ by jpoiret.xyz (Postfix) with ESMTPA id 05D46184F6B;
  Thu,  9 Dec 2021 17:39:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jpoiret.xyz; s=dkim;
- t=1639071559;
+ t=1639071560;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=6IFprLKsowO6dkNfpce7GtBD41hoBP/Ai4ET9Mbhurs=;
- b=SIx8G/zu9woUFICLkPK09FzIt4r9u6ffIudgP0lYP5uAKUFDorKesMR+4Zd66atB/+VJUU
- kXw9GEf4ykp0ckNjo9IsydV1R/P0yF3EdqMAW/4D9FeyF2sYKgkmyfAW3R49+u1Ngs3bP/
- LrJYfBFgc1jiE+D4/pe+1G75qgdSRKESF3DikJ/RJ/JH5SROkRZe/HxVFjhnOA8XlazTEi
- MK9rAbKvqfzP0lUvgnvCsoodjwD3wIobumyyVaDapAzCQ6GfkX9Ksbr5tSuBCunWsvfsSI
- 6fOhWG/yifxnXxqrcnwjyoEyyFo6hKQ78Mh120yYjelZWutda1gVmdbPSSp7KA==
+ bh=8Zlp+zghKaMPGBPlTKShYFWVh5Iurzwfs3LcDzObqEM=;
+ b=K9XIkRvYE1XFQ5Q+5kwEF7myr1Jr8VNBCoswz09Z3ePaxBfcIhIFhrii2EVNJLljewwJPU
+ jIsE3dG+zeg3x9zlZLW8gMM9tj7Vy7tM52zIZJol+HByy13wqzXm993h64W/TxSIuBURFf
+ xs0S3rzL/Yx379XFsD6QotPd9SDDcMf3cvYY9hKhsPDwmXjNWeKfQ1j9BsbWr4X4P92jn1
+ CiNu6g1gHhSDAFGEs7BCigPB/1kOOln7toaQvi2aP5hRMOvbm9xZ0KHzU7UUdpL9UHnKu3
+ oWCauBkQhOxNtlw7Gpqmm/ECPlpBKWqdrQZL9Y/P2agVQkR1GjziZHxWmSswEA==
 From: Josselin Poiret <dev@jpoiret.xyz>
 To: grub-devel@gnu.org
 Cc: Josselin Poiret <dev@jpoiret.xyz>
-Subject: [PATCH 1/2] devmapper/getroot: Have devmapper recognize LUKS2
-Date: Thu,  9 Dec 2021 18:38:52 +0100
-Message-Id: <20211209173853.30489-2-dev@jpoiret.xyz>
+Subject: [PATCH 2/2] devmapper/getroot: Set up cheated LUKS2 cryptodisk mount
+ from DM parameters
+Date: Thu,  9 Dec 2021 18:38:53 +0100
+Message-Id: <20211209173853.30489-3-dev@jpoiret.xyz>
 In-Reply-To: <20211209173853.30489-1-dev@jpoiret.xyz>
 References: <20211209173853.30489-1-dev@jpoiret.xyz>
 MIME-Version: 1.0
@@ -60,48 +61,89 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 09 Dec 2021 17:39:24 -0000
 
-Changes UUID comparisons so that LUKS1 and LUKS2 are both recognized
-as being LUKS cryptodisks.
+This lets a LUKS2 cryptodisk have all the cipher, hash, and sizes
+filled out, otherwise they wouldn't be initialized if cheat mounted.
 ---
- grub-core/osdep/devmapper/getroot.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ grub-core/osdep/devmapper/getroot.c | 51 ++++++++++++++++++++++++++++-
+ 1 file changed, 50 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
-index 9ba5c9865..ad1daf9c8 100644
+index ad1daf9c8..574d07a20 100644
 --- a/grub-core/osdep/devmapper/getroot.c
 +++ b/grub-core/osdep/devmapper/getroot.c
-@@ -138,7 +138,7 @@ grub_util_get_dm_abstraction (const char *os_dev)
-       grub_free (uuid);
-       return GRUB_DEV_ABSTRACTION_LVM;
-     }
--  if (strncmp (uuid, "CRYPT-LUKS1-", 12) == 0)
-+  if (strncmp (uuid, "CRYPT-LUKS", sizeof ("CRYPT-LUKS") - 1) == 0)
-     {
-       grub_free (uuid);
-       return GRUB_DEV_ABSTRACTION_LUKS;
-@@ -179,7 +179,7 @@ grub_util_pull_devmapper (const char *os_dev)
- 	  grub_util_pull_device (subdev);
- 	}
-     }
--  if (uuid && strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
-+  if (uuid && strncmp (uuid, "CRYPT-LUKS", sizeof ("CRYPT-LUKS") - 1) == 0
+@@ -51,6 +51,8 @@
+ #include <grub/emu/misc.h>
+ #include <grub/emu/hostdisk.h>
+ 
++#include <grub/cryptodisk.h>
++
+ static int
+ grub_util_open_dm (const char *os_dev, struct dm_tree **tree,
+ 		   struct dm_tree_node **node)
+@@ -183,7 +185,6 @@ grub_util_pull_devmapper (const char *os_dev)
        && lastsubdev)
      {
        char *grdev = grub_util_get_grub_dev (lastsubdev);
-@@ -253,11 +253,11 @@ grub_util_get_devmapper_grub_dev (const char *os_dev)
-       {
- 	char *dash;
- 
--	dash = grub_strchr (uuid + sizeof ("CRYPT-LUKS1-") - 1, '-');
-+	dash = grub_strchr (uuid + sizeof ("CRYPT-LUKS*-") - 1, '-');
- 	if (dash)
- 	  *dash = 0;
- 	grub_dev = grub_xasprintf ("cryptouuid/%s",
--				   uuid + sizeof ("CRYPT-LUKS1-") - 1);
-+				   uuid + sizeof ("CRYPT-LUKS*-") - 1);
- 	grub_free (uuid);
- 	return grub_dev;
-       }
+-      dm_tree_free (tree);
+       if (grdev)
+ 	{
+ 	  grub_err_t err;
+@@ -191,7 +192,55 @@ grub_util_pull_devmapper (const char *os_dev)
+ 	  if (err)
+ 	    grub_util_error (_("can't mount encrypted volume `%s': %s"),
+ 			     lastsubdev, grub_errmsg);
++          if (strncmp (uuid, "CRYPT-LUKS2-", sizeof ("CRYPT-LUKS2-") - 1) == 0)
++            {
++              /* set LUKS2 cipher and size from dm parameter, since it is not
++                 possible to determine the correct ones without unlocking, as
++                 there might be multiple segments. */
++              grub_disk_t source = grub_disk_open (grdev);
++              grub_cryptodisk_t cryptodisk = grub_cryptodisk_get_by_source_disk (source);
++              grub_disk_close (source);
++              grub_addr_t start, length;
++              char *target_type = NULL;
++              char *params;
++              const char *name = dm_tree_node_get_name (node);
++              char *cipher, *cipher_mode;
++              struct dm_task *dmt;
++              grub_util_info ("creating dm task for `%s'", name);
++              if (!(dmt = dm_task_create (DM_DEVICE_TABLE)))
++                grub_util_error (_("can't create dm task DM_DEVICE_TABLE"));
++              if (!dm_task_set_name (dmt, name))
++                grub_util_error (_("can't set dm task name to `%s'"), name);
++              if (!dm_task_run (dmt))
++                grub_util_error (_("can't run dm task for `%s'"), name);
++              dm_get_next_target (dmt, NULL, &start, &length,
++                                  &target_type, &params);
++              if (strncmp (target_type, "crypt", sizeof ("crypt")) != 0)
++                grub_util_error (_("dm target is not `crypt'"));
++
++              cryptodisk->total_sectors = length;
++              cryptodisk->log_sector_size = GRUB_LUKS1_LOG_SECTOR_SIZE;
++
++              char *seek_head, *c;
++              c = params;
++              if (!(seek_head = grub_memchr (c, '-', grub_strlen (c))))
++                grub_util_error (_("can't get cipher from dm task"));
++              cipher = grub_strndup (c, seek_head - c);
++
++              c = seek_head + 1;
++              if (!(seek_head = grub_memchr (c, ' ', grub_strlen (c))))
++                grub_util_error (_("can't get cipher mode from dm task"));
++              cipher_mode = grub_strndup (c, seek_head - c);
++
++              grub_cryptodisk_setcipher (cryptodisk, cipher, cipher_mode);
++
++              /* This is the only hash usable by PBKDF2, so set it as such */
++              cryptodisk->hash = grub_crypto_lookup_md_by_name ("sha256");
++
++              dm_task_destroy (dmt);
++            }
+ 	}
++      dm_tree_free (tree);
+       grub_free (grdev);
+     }
+   else
 -- 
 2.34.0
 
