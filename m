@@ -1,50 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mvN1A-0002aq-IF
-	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:40 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45002)
+	id 1mvN1C-0002es-25
+	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:42 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:45020)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mvN15-0002Sj-JG
- for grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:35 -0500
-Received: from [2607:f8b0:4864:20::835] (port=36597
- helo=mail-qt1-x835.google.com)
+ id 1mvN17-0002W2-Ji
+ for grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:38 -0500
+Received: from [2607:f8b0:4864:20::f2a] (port=46007
+ helo=mail-qv1-xf2a.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mvN13-0005Do-4N
- for grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:35 -0500
-Received: by mail-qt1-x835.google.com with SMTP id t11so5957048qtw.3
- for <grub-devel@gnu.org>; Thu, 09 Dec 2021 09:15:32 -0800 (PST)
+ id 1mvN15-0005E6-Dg
+ for grub-devel@gnu.org; Thu, 09 Dec 2021 12:15:37 -0500
+Received: by mail-qv1-xf2a.google.com with SMTP id s9so5646912qvk.12
+ for <grub-devel@gnu.org>; Thu, 09 Dec 2021 09:15:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=5mRBm3W5Q1MgSUJiSQhirgnS3+lIdZ/VHo2P+As3gCU=;
- b=CCUA9XX7BVAYhnllyLAdd/xkjYqO3ySIGFM//ktNg90EtvtMsbRvRP0eHBkgUzQu7u
- 2dXpGh+mMO5bt1P7LvEEAtS8/2Dr7ys4HqQCEOJxdwg6Vs09y3IerpFs2obD1lFnjhWD
- tJbZTD1AWIYD32Mqn1NAQ1zJt5X4YVLXWxr/4InLN0/ww4207CEGUXuo9Om2uRfh8hv9
- uu3SpdyiJYv0x3IV63qUgGWlQRfYCHQnhowhLEUtcN5Mc7i8vOEXKKJjzypQFP4wD84M
- UWqYJ6RQu/1gpw0p5uqlFTgKQJxSNEc8DKcrK4tBej5Eu3LLiFHDDZZH7tGGs8ikvkGx
- B8UQ==
+ bh=cm+7hd6enUbL0+pQm2xPQVFFJ6Afhw0dW+K/7V5Jbrs=;
+ b=H6EvOXONVQ4kKgdtWyJpw4j9F4/3ypYT3FD2GP12RIp3XkD+dhi6zilAvH6URRBBq4
+ c0l+UY1dW3wjUTdoqYlPlVn8YtJcRmPcMaC2TRJzzG0+LX9JUDV3wucDqpmDJZEkzsZh
+ e2pw3hnm7Haw+dVxT/YUea+YESJJ1AiFmf74i/0djGFk5T8sX/g94VEy2T5Gg/tgZ65I
+ PpwL3ZJ59Lmd2ouMqYRfEiCYw0xJQ9qDBa5InX6wmV+9S1kZtKpDUeBU+3MXqy2V0Z4B
+ 19QvcsjjS18bCpnu7+tJfL6xi3LZddUZW7tHRfbAqOWdv5mYAtquIhZbdgSoQYaWjXdY
+ ZMsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=5mRBm3W5Q1MgSUJiSQhirgnS3+lIdZ/VHo2P+As3gCU=;
- b=iQQOot1IMAJXMER8JRqxMpomaJBLNlUq1dwzts1cSijbKM4NREhe6QD/nVR+/wFpPG
- btim3i/bma/dfOuhiXnsS9Eqdz2WyWWXAluqihJsb0QtELvdUgxRXifJpolKGtUF3Tlk
- lHzBFBbekkx79V96D2hK9FOOiIYe4j8K9g3iWwW7iHXPyRy591vZ/qfeC3xk70aYFjZg
- dQ5AJ+w2HV3vmDs663LtwOSzpqbDQoFdRpMpdZjGARBZRQR4dOZpEjycSezP9MCsJzcP
- I76bdlmTte4yd5cYAfiudv1WZxxU9kcGFrpzXWJ41PT8SF55XqT3hfKwuk0OXdzKgRXK
- P+ag==
-X-Gm-Message-State: AOAM532EA64Oc5tjiFCp9urhW/LsydSW/2WYqcPHpWEDr9P9SfUyg/S/
- S3GuvAzy7mhckk9AnEhXVQ2nMA==
-X-Google-Smtp-Source: ABdhPJzIx9zfZbbzOhiRzxCaPHDzscp3H8trMQ1F81R2dlqPgN5tSj5Bjsenkb2l8U12bPygbeReAw==
-X-Received: by 2002:ac8:5d89:: with SMTP id d9mr19133035qtx.630.1639070132257; 
- Thu, 09 Dec 2021 09:15:32 -0800 (PST)
+ bh=cm+7hd6enUbL0+pQm2xPQVFFJ6Afhw0dW+K/7V5Jbrs=;
+ b=gzfjbWwxWG3aEAeZAa7cV1RB2m+uZFpVfCEAxw0Dt5tmxaOhYXjrZsOrPE4d8LVcGD
+ W2UMK9W2LceMKiCA2y30NL7sIUL620HEXYDtwtmTFa32YyIVY3soOG/mgpEkInq6JZfu
+ fXN8KiR/BsICL8hsA0zXDjcRt1uShHWX3LtwxCay7M4N2Dw+uRo+064R5gqWNDIEkKYK
+ hPq5mPghQ4pHsPZmG7DbrLXodvWmZE6cO1EYKilFA0n6nrOVB1jBUtNpyEqVp/vYHtq6
+ 7SvbW6+8xejMqjfc3NAQ3bK/+udJRlbWjN+NiuArWwoEER3OqLMbGW+mXA7uRzPd1ixD
+ siWQ==
+X-Gm-Message-State: AOAM532GHkY5Fml2Ts1fb8QPY3RChJzlim5Y2rYXDdobVFHco/k+miSE
+ stZ0BJMiNRnPD7yhRt4Onvg4Tw==
+X-Google-Smtp-Source: ABdhPJz2PZT6+0rIvmPh6uBX/vbGDr5uQvgxjmlupsJ0cNYnTCEn5ngGanXXerXOjK1fns1Glxcbww==
+X-Received: by 2002:a05:6214:20ee:: with SMTP id
+ 14mr18671552qvk.94.1639070134458; 
+ Thu, 09 Dec 2021 09:15:34 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id m9sm151839qkn.59.2021.12.09.09.15.30
+ by smtp.gmail.com with ESMTPSA id m9sm151839qkn.59.2021.12.09.09.15.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 09 Dec 2021 09:15:31 -0800 (PST)
+ Thu, 09 Dec 2021 09:15:34 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
@@ -52,19 +53,19 @@ Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Patrick Steinhardt <ps@pks.im>,
  James Bottomley <James.Bottomley@HansenPartnership.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 8/9] cryptodisk: Move global variables into
- grub_cryptomount_args struct
-Date: Thu,  9 Dec 2021 11:14:57 -0600
-Message-Id: <33385f215866af1105dd9e6723e1c7bf03ee9a07.1639069499.git.development@efficientek.com>
+Subject: [PATCH v5 9/9] cryptodisk: Improve handling of partition name in
+ cryptomount password prompt
+Date: Thu,  9 Dec 2021 11:14:58 -0600
+Message-Id: <6835aa8667267aa406cae510745c99df3e9d7ee7.1639069499.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1639069499.git.development@efficientek.com>
 References: <cover.1639069499.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::835
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f2a
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
- envelope-from=development@efficientek.com; helo=mail-qt1-x835.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2a;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2a.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -84,246 +85,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Dec 2021 17:15:36 -0000
+X-List-Received-Date: Thu, 09 Dec 2021 17:15:39 -0000
 
-Note that cargs.search_uuid does not need to be initialized in various parts
-of the cryptomount argument parsing, just once when cargs is declared with a
-struct initializer. The previous code used a global variable which would
-retain the value across cryptomount invocations.
+Call grub_partition_get_name unconditionally to initialize the part
+variable. Then part will only be NULL when grub_partition_get_name errors.
+Note that when source->partition is NULL, then grub_partition_get_name
+returns an allocated empty string. So no comma or partition will be printed,
+as desired.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/cryptodisk.c | 24 +++++++++---------------
- grub-core/disk/geli.c       |  9 ++++-----
- grub-core/disk/luks.c       |  9 ++++-----
- grub-core/disk/luks2.c      |  8 ++++----
- include/grub/cryptodisk.h   |  9 +++++++--
- 5 files changed, 28 insertions(+), 31 deletions(-)
+ grub-core/disk/cryptodisk.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index f8f6e3e25..99265097a 100644
+index 99265097a..2381c3330 100644
 --- a/grub-core/disk/cryptodisk.c
 +++ b/grub-core/disk/cryptodisk.c
-@@ -984,9 +984,6 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
+@@ -1021,11 +1021,10 @@ grub_cryptodisk_scan_device_real (const char *name,
+       {
+ 	/* Get the passphrase from the user, if no key data. */
+ 	askpass = 1;
+-	if (source->partition != NULL)
+-	  part = grub_partition_get_name (source->partition);
++	part = grub_partition_get_name (source->partition);
+ 	grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+ 		     source->partition != NULL ? "," : "",
+-		     part != NULL ? part : "",
++		     part != NULL ? part : N_("UNKNOWN"),
+ 		     dev->uuid);
+ 	grub_free (part);
  
- #endif
- 
--static int check_boot;
--static char *search_uuid;
--
- static void
- cryptodisk_close (grub_cryptodisk_t dev)
- {
-@@ -1014,7 +1011,7 @@ grub_cryptodisk_scan_device_real (const char *name,
- 
-   FOR_CRYPTODISK_DEVS (cr)
-   {
--    dev = cr->scan (source, search_uuid, check_boot);
-+    dev = cr->scan (source, cargs);
-     if (grub_errno)
-       return NULL;
-     if (!dev)
-@@ -1077,6 +1074,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev, const char *cheat)
-   grub_cryptodisk_t dev;
-   grub_cryptodisk_dev_t cr;
-   grub_disk_t source;
-+  struct grub_cryptomount_args cargs = {0};
- 
-   /* Try to open disk.  */
-   source = grub_disk_open (sourcedev);
-@@ -1093,7 +1091,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev, const char *cheat)
- 
-   FOR_CRYPTODISK_DEVS (cr)
-   {
--    dev = cr->scan (source, search_uuid, check_boot);
-+    dev = cr->scan (source, &cargs);
-     if (grub_errno)
-       return grub_errno;
-     if (!dev)
-@@ -1136,7 +1134,7 @@ grub_cryptodisk_scan_device (const char *name,
-   dev = grub_cryptodisk_scan_device_real (name, source, cargs);
-   if (dev)
-     {
--      ret = (search_uuid != NULL && grub_strcasecmp (search_uuid, dev->uuid) == 0);
-+      ret = (cargs->search_uuid != NULL && grub_strcasecmp (cargs->search_uuid, dev->uuid) == 0);
-       goto cleanup;
-     }
- 
-@@ -1147,7 +1145,7 @@ grub_cryptodisk_scan_device (const char *name,
-   if (grub_errno == GRUB_ERR_BAD_MODULE)
-     grub_error_pop ();
- 
--  if (search_uuid != NULL)
-+  if (cargs->search_uuid != NULL)
-     /* Push error onto stack to save for cryptomount */
-     grub_error_push ();
-   else
-@@ -1189,10 +1187,9 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 	  return GRUB_ERR_NONE;
- 	}
- 
--      check_boot = state[2].set;
--      search_uuid = args[0];
-+      cargs.check_boot = state[2].set;
-+      cargs.search_uuid = args[0];
-       found_uuid = grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
--      search_uuid = NULL;
- 
-       if (found_uuid)
- 	return GRUB_ERR_NONE;
-@@ -1210,10 +1207,8 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-     }
-   else if (state[1].set || (argc == 0 && state[2].set)) /* -a|-b */
-     {
--      search_uuid = NULL;
--      check_boot = state[2].set;
-+      cargs.check_boot = state[2].set;
-       grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
--      search_uuid = NULL;
-       return GRUB_ERR_NONE;
-     }
-   else
-@@ -1224,8 +1219,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-       char *disklast = NULL;
-       grub_size_t len;
- 
--      search_uuid = NULL;
--      check_boot = state[2].set;
-+      cargs.check_boot = state[2].set;
-       diskname = args[0];
-       len = grub_strlen (diskname);
-       if (len && diskname[0] == '(' && diskname[len - 1] == ')')
-diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-index 7299a47d1..23789c43f 100644
---- a/grub-core/disk/geli.c
-+++ b/grub-core/disk/geli.c
-@@ -240,8 +240,7 @@ grub_util_get_geli_uuid (const char *dev)
- #endif
- 
- static grub_cryptodisk_t
--configure_ciphers (grub_disk_t disk, const char *check_uuid,
--		   int boot_only)
-+configure_ciphers (grub_disk_t disk, grub_cryptomount_args_t cargs)
- {
-   grub_cryptodisk_t newdev;
-   struct grub_geli_phdr header;
-@@ -289,7 +288,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-       return NULL;
-     }
- 
--  if (boot_only && !(grub_le_to_cpu32 (header.flags) & GRUB_GELI_FLAGS_BOOT))
-+  if (cargs->check_boot && !(grub_le_to_cpu32 (header.flags) & GRUB_GELI_FLAGS_BOOT))
-     {
-       grub_dprintf ("geli", "not a boot volume\n");
-       return NULL;
-@@ -302,9 +301,9 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-       return NULL;
-     }
- 
--  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-+  if (cargs->search_uuid != NULL && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-     {
--      grub_dprintf ("geli", "%s != %s\n", uuid, check_uuid);
-+      grub_dprintf ("geli", "%s != %s\n", uuid, cargs->search_uuid);
-       return NULL;
-     }
- 
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 39a7af6a4..f0feb3844 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -63,8 +63,7 @@ gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
- 			  grub_size_t blocknumbers);
- 
- static grub_cryptodisk_t
--configure_ciphers (grub_disk_t disk, const char *check_uuid,
--		   int check_boot)
-+configure_ciphers (grub_disk_t disk, grub_cryptomount_args_t cargs)
- {
-   grub_cryptodisk_t newdev;
-   const char *iptr;
-@@ -76,7 +75,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-   char hashspec[sizeof (header.hashSpec) + 1];
-   grub_err_t err;
- 
--  if (check_boot)
-+  if (cargs->check_boot)
-     return NULL;
- 
-   /* Read the LUKS header.  */
-@@ -103,9 +102,9 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-     }
-   *optr = 0;
- 
--  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-+  if (cargs->search_uuid != NULL && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-     {
--      grub_dprintf ("luks", "%s != %s\n", uuid, check_uuid);
-+      grub_dprintf ("luks", "%s != %s\n", uuid, cargs->search_uuid);
-       return NULL;
-     }
- 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index e6f9a22f8..6d7d1f0d0 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -346,14 +346,14 @@ luks2_read_header (grub_disk_t disk, grub_luks2_header_t *outhdr)
- }
- 
- static grub_cryptodisk_t
--luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
-+luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
- {
-   grub_cryptodisk_t cryptodisk;
-   grub_luks2_header_t header;
-   char uuid[sizeof (header.uuid) + 1];
-   grub_size_t i, j;
- 
--  if (check_boot)
-+  if (cargs->check_boot)
-     return NULL;
- 
-   if (luks2_read_header (disk, &header))
-@@ -367,9 +367,9 @@ luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
-       uuid[j++] = header.uuid[i];
-   uuid[j] = '\0';
- 
--  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-+  if (cargs->search_uuid != NULL && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-     {
--      grub_dprintf ("luks2", "%s != %s\n", uuid, check_uuid);
-+      grub_dprintf ("luks2", "%s != %s\n", uuid, cargs->search_uuid);
-       return NULL;
-     }
- 
-diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index 5bd970692..c6524c9ea 100644
---- a/include/grub/cryptodisk.h
-+++ b/include/grub/cryptodisk.h
-@@ -69,7 +69,13 @@ typedef gcry_err_code_t
- 
- struct grub_cryptomount_args
- {
-+  /* scan: Flag to indicate that only bootable volumes should be decrypted */
-+  grub_uint32_t check_boot : 1;
-+  /* scan: Only volumes matching this UUID should be decrpyted */
-+  char *search_uuid;
-+  /* recover_key: Key data used to decrypt voume */
-   grub_uint8_t *key_data;
-+  /* recover_key: Length of key_data */
-   grub_size_t key_len;
- };
- typedef struct grub_cryptomount_args *grub_cryptomount_args_t;
-@@ -125,8 +131,7 @@ struct grub_cryptodisk_dev
-   struct grub_cryptodisk_dev *next;
-   struct grub_cryptodisk_dev **prev;
- 
--  grub_cryptodisk_t (*scan) (grub_disk_t disk, const char *check_uuid,
--			     int boot_only);
-+  grub_cryptodisk_t (*scan) (grub_disk_t disk, grub_cryptomount_args_t cargs);
-   grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev, grub_cryptomount_args_t cargs);
- };
- typedef struct grub_cryptodisk_dev *grub_cryptodisk_dev_t;
 -- 
 2.27.0
 
