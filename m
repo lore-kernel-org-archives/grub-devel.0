@@ -1,65 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mvb2i-000127-E6
-	for mharc-grub-devel@gnu.org; Fri, 10 Dec 2021 03:14:12 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:36954)
+	id 1mvbTr-0007ky-UJ
+	for mharc-grub-devel@gnu.org; Fri, 10 Dec 2021 03:42:19 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:43978)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mvb2g-0000vG-HZ
- for grub-devel@gnu.org; Fri, 10 Dec 2021 03:14:10 -0500
-Received: from [2607:f8b0:4864:20::733] (port=41659
- helo=mail-qk1-x733.google.com)
+ id 1mvbTi-0007i8-49
+ for grub-devel@gnu.org; Fri, 10 Dec 2021 03:42:08 -0500
+Received: from [2607:f8b0:4864:20::730] (port=46613
+ helo=mail-qk1-x730.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mvb2e-0007n3-8v
- for grub-devel@gnu.org; Fri, 10 Dec 2021 03:14:10 -0500
-Received: by mail-qk1-x733.google.com with SMTP id t83so7049128qke.8
- for <grub-devel@gnu.org>; Fri, 10 Dec 2021 00:14:07 -0800 (PST)
+ id 1mvbTf-0002zd-Kn
+ for grub-devel@gnu.org; Fri, 10 Dec 2021 03:42:05 -0500
+Received: by mail-qk1-x730.google.com with SMTP id a11so7087099qkh.13
+ for <grub-devel@gnu.org>; Fri, 10 Dec 2021 00:41:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=7dEWvJQV++ETaex+7uVvJbqrj9qQv5RtyYSoTDFKz8M=;
- b=NfNqoxg9cgZf+w978qLaHI40O+ZJOnLX8T5xujN2gNO4J6RLuFxiPpoqvGk9vQ32xG
- MeAZ0HiT8W53gS1qEIyLQvGpWUNXs1LSwncsGlD5jCH2gghAN37BIroG3+zXdUfXbTCT
- stJEVvk+8xGObyrnhTALktQ1tGLNIfoABy5QVH1IhH/trHRuOSkWM1EXuqG9OXom+d6R
- mTw3E6PGqZswOBH5sLlxj9BVhddJLJBEzZcK2C4TA8d/8pQmKJKyWyIt/TN0JUGXk/7K
- S0i/AVploWpuUPFw/80BM+5H67/8A08WicUPvQ/CIuI8rtyZxtRVK2bzySx7gnC45GxY
- CMQw==
+ bh=aYY9TugNTFst9j3xogGFpDmeS8W+Yb9jLQfGV9iQ4wA=;
+ b=Ph7jTg9lQy0MkatR5PdR1EBSeDWoessTB+AEIt6vYJvmEjjMhr7K2WU2aqXzcD+bO+
+ Uo99E0QeB6zPWekIDGZ+aI8B8pQojg1fLvOo6fv3BMWoKcLJedjGFvyJsJ08T901Sd4R
+ xhwqwD7KfKuWbZF/GxfTONX+VRnMQI/A85tYxrxqpeKvyjhYXz4S1pMzgHBPCif2S+mo
+ QfAMsAVAyYyOD86EuTVkJpagwXC6gOoI5BD2/cFoibSkJ9+RvDVTghz1XGbqJZkB9syu
+ qUJtcNYAYPzWz8DvNx9kDRwCgJc+sN5vnUzjU/UY8zDTV4yxLesT+Z0KkcGZoLlRFhH6
+ fF9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=7dEWvJQV++ETaex+7uVvJbqrj9qQv5RtyYSoTDFKz8M=;
- b=Bn1z0/PxuzWNvrFAxYQeWC6AOhVkLfsrWSfXxpsAqSaugZ9riJMglkEv5ARq1WJ4rO
- c7RlOAHIvYgu45rqinRj1sr5vcvV91egfoF7geK+mbadfp/7+w4SmrLv3YAK93valspd
- At2g6Wj6DHcQbHPJRSGIBw4bpvVrgPjxDATgSqfcsh1D8O64M/Pklbw+rv/7++Es5LQf
- 3IlhH+VoNybrN4UT5TAi0iUzY0Bet6mTuCDJjlsOLnByRSFTuR+jSSOIFI8naokt5aKT
- 1Z8PNDHCmGi9qIslmxXNkBYMSC9RL1wuLhAqgRf3y/2hWpJJnxpkUMIFbkD+baHVSBoa
- QCbQ==
-X-Gm-Message-State: AOAM530Qn39orAiV+JshLtet4M5PWhlbqAg51Bu02l64NqrgoclmP2jP
- MNzNqocRzJsFpAeQrBxuavkzMg==
-X-Google-Smtp-Source: ABdhPJy2wYRUFhOj1bJQtfrjoCjNakvwMBcEJ3WtLB7S/A8MgwnINlo15PDEpOQEA2AfXLqNmE52HA==
-X-Received: by 2002:a37:b53:: with SMTP id 80mr18619865qkl.91.1639124047003;
- Fri, 10 Dec 2021 00:14:07 -0800 (PST)
+ bh=aYY9TugNTFst9j3xogGFpDmeS8W+Yb9jLQfGV9iQ4wA=;
+ b=23W1n5GAFbid4hCTjYCotuVA3TDI7d7Mg3z7tXf6X9Vpl+2Y7RULE/mmzMb7+DYOOS
+ 78OjycC+f/cuMlzrujSc6vQtnWuSz1Hg1ZpyeeNjgCWsShvfZCekcuLLsS/vcw4lVlVY
+ 26FR1two+0EVpqGHF3uOjy4Ucoi+Ws8yNkUVL6+uyyyUL2SVYrvFiG6kWJQLT2iAEb3u
+ E/nxJr0KaH8/RmFl6UJUgcqdv8QQ/ZmSACNUPC3HNalhvF8/kof/vGL6cY7LfVZmFJ+C
+ doUgLlT73y5VQm/VvlPa1tYZaeaWt3zhVWZ/mYOtxFg+OuaW6gjFYRrldi7/n7DrEayc
+ P37w==
+X-Gm-Message-State: AOAM533PjcnlG9m842TbIMeWZ2Fy8AXMBov7w7l38BqXRHnk1WpROP/A
+ jFpc1HmpisSbBZQb+JKaHWha+Q==
+X-Google-Smtp-Source: ABdhPJznpibIPYWd1c//PeyKLhL4TJB5RQn+IZ/Bt5OWXRBdKfZeh4pK+/L6wth3XKwg/I42sbIucw==
+X-Received: by 2002:a05:620a:1a27:: with SMTP id
+ bk39mr18503630qkb.394.1639125718837; 
+ Fri, 10 Dec 2021 00:41:58 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id de13sm907778qkb.81.2021.12.10.00.14.05
+ by smtp.gmail.com with ESMTPSA id o17sm1495957qtv.30.2021.12.10.00.41.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 10 Dec 2021 00:14:06 -0800 (PST)
+ Fri, 10 Dec 2021 00:41:58 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
-Cc: Michael Schierl <schierlm@gmx.de>,
+Cc: Thomas Schmitt <scdbackup@gmx.net>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3] misc: Allow selective disabling of debug facility names
-Date: Fri, 10 Dec 2021 02:13:52 -0600
-Message-Id: <20211210081352.1128144-1-development@efficientek.com>
+Subject: [PATCH v2] tests: Refactor building xorriso command for iso9660 tests
+Date: Fri, 10 Dec 2021 02:41:44 -0600
+Message-Id: <20211210084144.1129114-1-development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::733
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::730
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::733;
- envelope-from=development@efficientek.com; helo=mail-qk1-x733.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::730;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x730.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -78,154 +79,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Dec 2021 08:14:10 -0000
+X-List-Received-Date: Fri, 10 Dec 2021 08:42:08 -0000
 
-Sometimes you know only know which debug logging facility names you want to
-turn off, not necessarily all the ones you want enabled. This patch allows
-the debug string to contain facility names in the $debug variable which are
-prefixed with a "-" to disable debug log messages for that conditional. Say
-you want all debug logging on except for btrfs and scripting, then do:
- "set debug=all,-btrfs,-scripting"
-
-Note, that only the last occurence of the facility name with or without a
-leading "-" is considered. So simply appending ",-facilityname" to the
-$debug variable will disable that conditional. To illustrate, the command
-"set debug=all,-btrfs,-scripting,btrfs" will enable btrfs.
-
-Also, add documentation explaining this new behavior.
+The iso9660 tests test creating isos with different combinations of joliet,
+rockridge, and iso9660 conformance level. Refactor xorriso argument
+generation for more readability and extensibility.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
-Changes since v2:
-* Fix issue where a facility at the start of the string wouldn't be matched
-
+Updates since v1:
+* Reorder such that command line arguments are built in order, per Thomas'
+  suggestion
 ---
-Range-diff against v2:
-1:  ef2662d0b ! 1:  31439a7fb misc: Allow selective disabling of debug facility names
-    @@ grub-core/kern/misc.c: __attribute__ ((alias("grub_printf")));
-     -    return 1;
-     +  if (grub_strword (debug, "all"))
-     +    {
-    -+      ret = 1;
-     +      if (debug[3] == '\0')
-     +	return 1;
-    ++      ret = 1;
-     +    }
-      
-     -  return 0;
-     +  clen = grub_strlen (condition);
-    -+  found = debug;
-    ++  found = debug-1;
-     +  while(1)
-     +    {
-     +      found = grub_strstr (found+1, condition);
-    @@ grub-core/kern/misc.c: __attribute__ ((alias("grub_printf")));
-     +	continue;
-     +
-     +      /*
-    -+       * If found condition is prefixed with '-' and the start is on a word
-    ++       * If found condition is at the start of debug, then enable debug. Else
-    ++       * if found condition is prefixed with '-' and the start is on a word
-     +       * boundary, then disable debug. Otherwise, if the start is on a word
-    -+       * boundary, enable debug. If neither, ignore.
-    ++       * boundary, enable debug. If none of these cases, ignore.
-     +       */
-    -+      if (*(found-1) == '-' && ((found == debug + 1) || (*(found-2) == ','
-    ++      if (found == debug)
-    ++	ret = 1;
-    ++      else if (*(found-1) == '-' && ((found == debug + 1) || (*(found-2) == ','
-     +			       || grub_isspace (*(found-2)))))
-     +	ret = 0;
-     +      else if (*(found-1) == ',' || grub_isspace (*(found-1)))
+ tests/util/grub-fs-tester.in | 45 ++++++++++++++++++------------------
+ 1 file changed, 22 insertions(+), 23 deletions(-)
 
- docs/grub.texi        | 13 ++++++++++---
- grub-core/kern/misc.c | 43 +++++++++++++++++++++++++++++++++++++++----
- 2 files changed, 49 insertions(+), 7 deletions(-)
-
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 99d0a0149..d13aa6600 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3388,9 +3388,16 @@ processed by commands @command{configfile} (@pxref{configfile}) or @command{norm
- @subsection debug
- 
- This variable may be set to enable debugging output from various components
--of GRUB.  The value is a list of debug facility names separated by
--whitespace or @samp{,}, or @samp{all} to enable all available debugging
--output. The facility names are the first argument to grub_dprintf. Consult
-+of GRUB. The value is an ordered list of debug facility names separated by
-+whitespace or @samp{,}. If the special facility names @samp{all} is present
-+then debugging output of all facility names is enabled at the start of
-+processing the value of this variable. A facility's debug output can then be
-+disabled by prefixing its name with a @samp{-}. The last occurence facility
-+name with or without a leading @samp{-} takes precendent over any previous
-+occurence. This allows the easy enabling or disabling of facilities by
-+appending a @samp{,} and then the facility name with or without the leading
-+@samp{-}, which will preserve the state of the rest of the facilities.
-+The facility names are the first argument to grub_dprintf. Consult the
- source for more details.
- 
- 
-diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-index 11b8592c8..fda69fe00 100644
---- a/grub-core/kern/misc.c
-+++ b/grub-core/kern/misc.c
-@@ -162,16 +162,51 @@ __attribute__ ((alias("grub_printf")));
- int
- grub_debug_enabled (const char * condition)
- {
--  const char *debug;
-+  const char *debug, *found;
-+  grub_size_t clen;
-+  int ret = 0;
- 
-   debug = grub_env_get ("debug");
-   if (!debug)
-     return 0;
- 
--  if (grub_strword (debug, "all") || grub_strword (debug, condition))
--    return 1;
-+  if (grub_strword (debug, "all"))
-+    {
-+      if (debug[3] == '\0')
-+	return 1;
-+      ret = 1;
-+    }
- 
--  return 0;
-+  clen = grub_strlen (condition);
-+  found = debug-1;
-+  while(1)
-+    {
-+      found = grub_strstr (found+1, condition);
+diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+index 2dcd09f5e..aa72b2174 100644
+--- a/tests/util/grub-fs-tester.in
++++ b/tests/util/grub-fs-tester.in
+@@ -1027,30 +1027,29 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		x"ziso9660")
+ 		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
+ 		    xorriso -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -R -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" -- -add /="$MASTER" -- -zisofs default -set_filter_r --zisofs / -- ;;
+-		x"iso9660")
+-		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso --rockridge off -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
+-		x"joliet")
+-		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso --rockridge off  -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -J -joliet-long -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
+-		x"rockridge")
+-		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso --rockridge on -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
+-		x"rockridge_joliet")
+-		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso --rockridge on -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 3 -graft-points -J -joliet-long -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
+-		x"iso9660_1999")
++		x"iso9660" | xjoliet | xrockridge | xrockridge_joliet | x"iso9660_1999" | xjoliet_1999 | xrockridge_1999 | xrockridge_joliet_1999)
+ 		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso --rockridge off -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 4 -graft-points -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
+-		x"joliet_1999")
+-		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso --rockridge off  -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 4 -graft-points -J -joliet-long -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
+-		x"rockridge_1999")
+-		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso --rockridge on -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 4 -graft-points -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
+-		x"rockridge_joliet_1999")
+-		    FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
+-		    xorriso --rockridge on -compliance rec_mtime -as mkisofs $XORRISOFS_CHARSET -iso-level 4 -graft-points -J -joliet-long -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER"  ;;
++		    XORRISO_ARGS="-compliance rec_mtime"
 +
-+      if (found == NULL)
-+	break;
++		    if [ -z "${fs##*rockridge*}" ]; then
++			XORRISO_ARGS="$XORRISO_ARGS -rockridge on"
++		    else
++			XORRISO_ARGS="$XORRISO_ARGS -rockridge off"
++		    fi
 +
-+      /* Found condition is not a whole word, so ignore it */
-+      if (*(found + clen) != '\0' && *(found + clen) != ','
-+	 && !grub_isspace (*(found + clen)))
-+	continue;
++		    XORRISO_ARGS="$XORRISO_ARGS -as mkisofs $XORRISOFS_CHARSET -graft-points"
 +
-+      /*
-+       * If found condition is at the start of debug, then enable debug. Else
-+       * if found condition is prefixed with '-' and the start is on a word
-+       * boundary, then disable debug. Otherwise, if the start is on a word
-+       * boundary, enable debug. If none of these cases, ignore.
-+       */
-+      if (found == debug)
-+	ret = 1;
-+      else if (*(found-1) == '-' && ((found == debug + 1) || (*(found-2) == ','
-+			       || grub_isspace (*(found-2)))))
-+	ret = 0;
-+      else if (*(found-1) == ',' || grub_isspace (*(found-1)))
-+	ret = 1;
-+    }
++		    if [ -z "${fs##*1999*}" ]; then
++			XORRISO_ARGS="$XORRISO_ARGS -iso-level 4"
++		    else
++			XORRISO_ARGS="$XORRISO_ARGS -iso-level 3"
++		    fi
 +
-+  return ret;
- }
- 
- void
++		    if [ -z "${fs##*joliet*}" ]; then
++			XORRISO_ARGS="$XORRISO_ARGS -J -joliet-long"
++		    fi
++
++		    xorriso $XORRISO_ARGS -V "$FSLABEL" --modification-date=$(echo ${FSUUID} | sed 's/-//g;') -o "${FSIMAGEP}0.img" /="$MASTER" ;;
+ 		x"romfs")
+ 		    genromfs -V "$FSLABEL" -f "${FSIMAGEP}0.img" -d "$MASTER" ;;
+ 		xsquash4_*)
 -- 
 2.27.0
 
