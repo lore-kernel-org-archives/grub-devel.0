@@ -1,74 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mvPpp-0005qu-LV
-	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2021 15:16:09 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:37972)
+	id 1mvb2i-000127-E6
+	for mharc-grub-devel@gnu.org; Fri, 10 Dec 2021 03:14:12 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:36954)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mvPpn-0005oz-HB
- for grub-devel@gnu.org; Thu, 09 Dec 2021 15:16:07 -0500
-Received: from [2607:f8b0:4864:20::f29] (port=33496
- helo=mail-qv1-xf29.google.com)
+ id 1mvb2g-0000vG-HZ
+ for grub-devel@gnu.org; Fri, 10 Dec 2021 03:14:10 -0500
+Received: from [2607:f8b0:4864:20::733] (port=41659
+ helo=mail-qk1-x733.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1mvPpj-0001jF-10
- for grub-devel@gnu.org; Thu, 09 Dec 2021 15:16:07 -0500
-Received: by mail-qv1-xf29.google.com with SMTP id bu11so6205960qvb.0
- for <grub-devel@gnu.org>; Thu, 09 Dec 2021 12:16:02 -0800 (PST)
+ id 1mvb2e-0007n3-8v
+ for grub-devel@gnu.org; Fri, 10 Dec 2021 03:14:10 -0500
+Received: by mail-qk1-x733.google.com with SMTP id t83so7049128qke.8
+ for <grub-devel@gnu.org>; Fri, 10 Dec 2021 00:14:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=rYy7DGMD6q82k4crm6S4AwQ97WXZKi0QXYpYLYhpBsY=;
- b=gFTpILTp6H9U2LmQqiP1Q3tILrSF2ym966jnwtll4NkE1QQIBb+SDFaAtmAlQC4YPz
- PJwFXn4wPuiKNeT4S2tCDJMNrSXSaWTBvd7S8Us92CDbqflFNZFJSoRgjFQBFqM5aRg/
- QDZYRo6kGZIXJRIUrMxijwJ6HKulF/am5pH2z0/9+fEJSLghDGkQagz2VPWGGYIOlXEA
- qB5+mZxfym4QibTmbscTDAhQ1ilZRLoT3A7hmydraWR247oazAzQv7ebE5vF/MgcHV50
- aucDAfh8U9hW1egzH1fzMBgB8hgBMyzWeBFYLDCKJDRPbCr4QdY6KwjgTHOAt6tQzFj3
- 7ktA==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=7dEWvJQV++ETaex+7uVvJbqrj9qQv5RtyYSoTDFKz8M=;
+ b=NfNqoxg9cgZf+w978qLaHI40O+ZJOnLX8T5xujN2gNO4J6RLuFxiPpoqvGk9vQ32xG
+ MeAZ0HiT8W53gS1qEIyLQvGpWUNXs1LSwncsGlD5jCH2gghAN37BIroG3+zXdUfXbTCT
+ stJEVvk+8xGObyrnhTALktQ1tGLNIfoABy5QVH1IhH/trHRuOSkWM1EXuqG9OXom+d6R
+ mTw3E6PGqZswOBH5sLlxj9BVhddJLJBEzZcK2C4TA8d/8pQmKJKyWyIt/TN0JUGXk/7K
+ S0i/AVploWpuUPFw/80BM+5H67/8A08WicUPvQ/CIuI8rtyZxtRVK2bzySx7gnC45GxY
+ CMQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=rYy7DGMD6q82k4crm6S4AwQ97WXZKi0QXYpYLYhpBsY=;
- b=XffWopViguNWp5msCL9mwRPkJ35Vg3wFD43tZDfFLopTXiJ4i66Vtfw6tcadgHCYHs
- Cod/tX1YFEeg/Cm+Kmh6Fji7D3VlqQulFr0X5cLLZ3QHu6w9bbPuwB/y9H0bfd/tcJct
- aXWlob3ej9Cf8/XGTZ9NojTYym1c0Qn1eDKYuxdnRw6XXw5az8EQip+vlWqYmofMOS5R
- C56q/dfT4+gKVkZG6yJmcMox2L/3+EchgJmsW5qYoHjnZPwgN0j+uqGIzUxJ8YGdgGyc
- skpLMr18W1r7MfWHynMjiPqBgzdQFz/HD+XFZN7CxV4s0he5LSqAV3SJ6Tr0oySbygBD
- SR7A==
-X-Gm-Message-State: AOAM532J7RQQaNWENI3+2ebeINmyG3Wzc3hQzqcRaflMwL3xl1tCMZlr
- KgVW0bRZgA2EiUeDqPS3BWSmfWnrfPyu6w==
-X-Google-Smtp-Source: ABdhPJxEik/BOMMcRrA0vwJ24NId/KncTUJ1n+Z3Xhw/FF51gMHhJw0E8oiL6VFYdiaF6myIPCBCCQ==
-X-Received: by 2002:a0c:ec12:: with SMTP id y18mr19378827qvo.24.1639080961573; 
- Thu, 09 Dec 2021 12:16:01 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id x13sm393566qkp.102.2021.12.09.12.16.00
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=7dEWvJQV++ETaex+7uVvJbqrj9qQv5RtyYSoTDFKz8M=;
+ b=Bn1z0/PxuzWNvrFAxYQeWC6AOhVkLfsrWSfXxpsAqSaugZ9riJMglkEv5ARq1WJ4rO
+ c7RlOAHIvYgu45rqinRj1sr5vcvV91egfoF7geK+mbadfp/7+w4SmrLv3YAK93valspd
+ At2g6Wj6DHcQbHPJRSGIBw4bpvVrgPjxDATgSqfcsh1D8O64M/Pklbw+rv/7++Es5LQf
+ 3IlhH+VoNybrN4UT5TAi0iUzY0Bet6mTuCDJjlsOLnByRSFTuR+jSSOIFI8naokt5aKT
+ 1Z8PNDHCmGi9qIslmxXNkBYMSC9RL1wuLhAqgRf3y/2hWpJJnxpkUMIFbkD+baHVSBoa
+ QCbQ==
+X-Gm-Message-State: AOAM530Qn39orAiV+JshLtet4M5PWhlbqAg51Bu02l64NqrgoclmP2jP
+ MNzNqocRzJsFpAeQrBxuavkzMg==
+X-Google-Smtp-Source: ABdhPJy2wYRUFhOj1bJQtfrjoCjNakvwMBcEJ3WtLB7S/A8MgwnINlo15PDEpOQEA2AfXLqNmE52HA==
+X-Received: by 2002:a37:b53:: with SMTP id 80mr18619865qkl.91.1639124047003;
+ Fri, 10 Dec 2021 00:14:07 -0800 (PST)
+Received: from localhost.localdomain ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id de13sm907778qkb.81.2021.12.10.00.14.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 09 Dec 2021 12:16:01 -0800 (PST)
-Date: Thu, 9 Dec 2021 14:15:50 -0600
+ Fri, 10 Dec 2021 00:14:06 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
-To: Josselin Poiret via Grub-devel <grub-devel@gnu.org>
-Cc: Josselin Poiret <dev@jpoiret.xyz>
-Subject: Re: [PATCH 0/2] Have LUKS2 cryptomounts be useable with grub-probe
-Message-ID: <20211209141526.002e83a4@crass-HP-ZBook-15-G2>
-In-Reply-To: <20211209173853.30489-1-dev@jpoiret.xyz>
-References: <20211209173853.30489-1-dev@jpoiret.xyz>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+To: Daniel Kiper <dkiper@net-space.pl>,
+	grub-devel@gnu.org
+Cc: Michael Schierl <schierlm@gmx.de>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v3] misc: Allow selective disabling of debug facility names
+Date: Fri, 10 Dec 2021 02:13:52 -0600
+Message-Id: <20211210081352.1128144-1-development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f29
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::733
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f29;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf29.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::733;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x733.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
 X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,41 +78,155 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Dec 2021 20:16:07 -0000
+X-List-Received-Date: Fri, 10 Dec 2021 08:14:10 -0000
 
-On Thu,  9 Dec 2021 18:38:51 +0100
-Josselin Poiret via Grub-devel <grub-devel@gnu.org> wrote:
+Sometimes you know only know which debug logging facility names you want to
+turn off, not necessarily all the ones you want enabled. This patch allows
+the debug string to contain facility names in the $debug variable which are
+prefixed with a "-" to disable debug log messages for that conditional. Say
+you want all debug logging on except for btrfs and scripting, then do:
+ "set debug=all,-btrfs,-scripting"
 
-> Hello,
-> 
-> These two draft patches make devmapper set up LUKS2 cryptomount
-> properties when pulling, as well as report LUKS2 cryptomounts as
-> having GRUB_DEV_ABSTRACTION_LUKS.  This makes grub-probe and
-> grub-install behave properly wrt. LUKS2 drives: `grub-probe -t
-> abstraction /` reports all the needed modules for the GRUB image, and
-> grub-install leads to a working GRUB without manually adding modules.
-> 
-> One small part that I am unsure about, although I have tested it and
-> it does seem to work properly: if I understand correctly, all dm
-> devices have a 512 sector size, however LUKS2 lets one choose up to
-> 4096 for the encryption sector size.  Which of these two should be
-> used as cryptodisk->sector_size?  I put 512 here since we're reading
-> through a cheated mount, but I'm not so sure.
+Note, that only the last occurence of the facility name with or without a
+leading "-" is considered. So simply appending ",-facilityname" to the
+$debug variable will disable that conditional. To illustrate, the command
+"set debug=all,-btrfs,-scripting,btrfs" will enable btrfs.
 
-Its not clear to me, did you test a LUKS2 device with sector size 4096
-with this change? I believe DM does use 512-byte sectors internally,
-but it can create block devices that report and use other sector sizes.
-You can verfiy this by creating a 4096 sector size LUKS2 devices, open
-it with cryptsetup, and then run "blockdev --getbsz /dev/mapper/<dm name>".
+Also, add documentation explaining this new behavior.
 
-When having a 4096 byte sector size LUKS2 device opened via cyptsetup,
-here's what dmsetup table --show returns "sector_size:4096" as part of
-the output for the device. I'm not familiar with this code, but I'm
-thinking tht might show up in the "params" variable for you to use when
-setting log_sector_size.
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+Changes since v2:
+* Fix issue where a facility at the start of the string wouldn't be matched
 
-I have a feeling that this is not going to work as is with non-512-byte
-sector size LUKS2 devices. 
+---
+Range-diff against v2:
+1:  ef2662d0b ! 1:  31439a7fb misc: Allow selective disabling of debug facility names
+    @@ grub-core/kern/misc.c: __attribute__ ((alias("grub_printf")));
+     -    return 1;
+     +  if (grub_strword (debug, "all"))
+     +    {
+    -+      ret = 1;
+     +      if (debug[3] == '\0')
+     +	return 1;
+    ++      ret = 1;
+     +    }
+      
+     -  return 0;
+     +  clen = grub_strlen (condition);
+    -+  found = debug;
+    ++  found = debug-1;
+     +  while(1)
+     +    {
+     +      found = grub_strstr (found+1, condition);
+    @@ grub-core/kern/misc.c: __attribute__ ((alias("grub_printf")));
+     +	continue;
+     +
+     +      /*
+    -+       * If found condition is prefixed with '-' and the start is on a word
+    ++       * If found condition is at the start of debug, then enable debug. Else
+    ++       * if found condition is prefixed with '-' and the start is on a word
+     +       * boundary, then disable debug. Otherwise, if the start is on a word
+    -+       * boundary, enable debug. If neither, ignore.
+    ++       * boundary, enable debug. If none of these cases, ignore.
+     +       */
+    -+      if (*(found-1) == '-' && ((found == debug + 1) || (*(found-2) == ','
+    ++      if (found == debug)
+    ++	ret = 1;
+    ++      else if (*(found-1) == '-' && ((found == debug + 1) || (*(found-2) == ','
+     +			       || grub_isspace (*(found-2)))))
+     +	ret = 0;
+     +      else if (*(found-1) == ',' || grub_isspace (*(found-1)))
 
-Glenn
+ docs/grub.texi        | 13 ++++++++++---
+ grub-core/kern/misc.c | 43 +++++++++++++++++++++++++++++++++++++++----
+ 2 files changed, 49 insertions(+), 7 deletions(-)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 99d0a0149..d13aa6600 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3388,9 +3388,16 @@ processed by commands @command{configfile} (@pxref{configfile}) or @command{norm
+ @subsection debug
+ 
+ This variable may be set to enable debugging output from various components
+-of GRUB.  The value is a list of debug facility names separated by
+-whitespace or @samp{,}, or @samp{all} to enable all available debugging
+-output. The facility names are the first argument to grub_dprintf. Consult
++of GRUB. The value is an ordered list of debug facility names separated by
++whitespace or @samp{,}. If the special facility names @samp{all} is present
++then debugging output of all facility names is enabled at the start of
++processing the value of this variable. A facility's debug output can then be
++disabled by prefixing its name with a @samp{-}. The last occurence facility
++name with or without a leading @samp{-} takes precendent over any previous
++occurence. This allows the easy enabling or disabling of facilities by
++appending a @samp{,} and then the facility name with or without the leading
++@samp{-}, which will preserve the state of the rest of the facilities.
++The facility names are the first argument to grub_dprintf. Consult the
+ source for more details.
+ 
+ 
+diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+index 11b8592c8..fda69fe00 100644
+--- a/grub-core/kern/misc.c
++++ b/grub-core/kern/misc.c
+@@ -162,16 +162,51 @@ __attribute__ ((alias("grub_printf")));
+ int
+ grub_debug_enabled (const char * condition)
+ {
+-  const char *debug;
++  const char *debug, *found;
++  grub_size_t clen;
++  int ret = 0;
+ 
+   debug = grub_env_get ("debug");
+   if (!debug)
+     return 0;
+ 
+-  if (grub_strword (debug, "all") || grub_strword (debug, condition))
+-    return 1;
++  if (grub_strword (debug, "all"))
++    {
++      if (debug[3] == '\0')
++	return 1;
++      ret = 1;
++    }
+ 
+-  return 0;
++  clen = grub_strlen (condition);
++  found = debug-1;
++  while(1)
++    {
++      found = grub_strstr (found+1, condition);
++
++      if (found == NULL)
++	break;
++
++      /* Found condition is not a whole word, so ignore it */
++      if (*(found + clen) != '\0' && *(found + clen) != ','
++	 && !grub_isspace (*(found + clen)))
++	continue;
++
++      /*
++       * If found condition is at the start of debug, then enable debug. Else
++       * if found condition is prefixed with '-' and the start is on a word
++       * boundary, then disable debug. Otherwise, if the start is on a word
++       * boundary, enable debug. If none of these cases, ignore.
++       */
++      if (found == debug)
++	ret = 1;
++      else if (*(found-1) == '-' && ((found == debug + 1) || (*(found-2) == ','
++			       || grub_isspace (*(found-2)))))
++	ret = 0;
++      else if (*(found-1) == ',' || grub_isspace (*(found-1)))
++	ret = 1;
++    }
++
++  return ret;
+ }
+ 
+ void
+-- 
+2.27.0
+
 
