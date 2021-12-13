@@ -1,123 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mwemm-0002KC-Sp
-	for mharc-grub-devel@gnu.org; Mon, 13 Dec 2021 01:26:08 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45518)
+	id 1mwkJn-0007Sd-9E
+	for mharc-grub-devel@gnu.org; Mon, 13 Dec 2021 07:20:36 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:60368)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mweml-0002K2-Cj
- for grub-devel@gnu.org; Mon, 13 Dec 2021 01:26:07 -0500
-Received: from de-smtp-delivery-102.mimecast.com ([194.104.111.102]:40671)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1mwemg-0005ZU-6g
- for grub-devel@gnu.org; Mon, 13 Dec 2021 01:26:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1639376757;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=hlgdpZrdDnWQeqqKoJuErk2u7c0uyp3g8H/tIV4oS6A=;
- b=XrYpa5dIfv/z5dKbDiYo4Er55SIiiCHvyn050vTHOLIpVbndXr0EiLjP4rYQIxLYsKpwyM
- D5lMSd47mqMMreWAyzRgzrddg9FhrMS0egoCXpKTTLERsGtClFMH2ESs5fRy4BsswDCMRv
- 9I7f2NaSUxhpHtaOelhRSbOM9ac7mt0=
-Received: from EUR04-DB3-obe.outbound.protection.outlook.com
- (mail-db3eur04lp2059.outbound.protection.outlook.com [104.47.12.59]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- de-mta-18-CkjlWB4mOrCB7EucunqoUA-1; Mon, 13 Dec 2021 07:25:57 +0100
-X-MC-Unique: CkjlWB4mOrCB7EucunqoUA-1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=A/yRrs/RT6A3IFwSGqou2JbOWaJWO9fYw7TTqyL1cyufqnH9ierwCqkSOqyuIlMU1thX05lRwSACu1B/OeIKt3vEzyQIkXKiseGaQWQuudvDgwElp37yLwHXQkVVnilqMwej95ynVTCOl0t1M1vG8a+C32wJ+jxtKMYePWJxOVCrSySmst6vgGPglJ8ZQtRgT05N2UboB5QVlmIfgyF7mpjRmpMxsaS4ilahpWYvz2V5I33jnCcPuHLMw19okj4Fv+9IbaUGkBGI+2Mq7kAc/I0NAK7znf3f7bYauXl9B/xCY5g7IbgOJfEqEGV7XvoPHhpWbvP6m7TBcfefD25s7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cFEcURjInPnnVA1pqyD8u29Qo6woe3l4zaB9sIRFMhE=;
- b=h6h32lNDsV6ErH+yBWdBru/9lBgnQ4sajFvccisKaQMzdm2n9uXxLf8c+F+3Gm9UnGs8rdKyWGuDwTyHLm6QwGTW0HWRh2x/ZZgIPx1WTXl6qVACBJCecr7Ca8RQxNTa1UW78gFnopVDh7j3XqqbKA2C7mHtbj8QoykpJwHZwp9gK1P1nQyK8gWV5e7/knbz9j6ImqC+xCMOxjtu8oyB9GVG29/0s6xLxKxZL4J0PaaF6lpP8Dhls7M/hXfBMjr7wiNgFA8oOCaKg0mZjTKMfR6A+9DIC3D4aWUnqrHKOuaYu8oprZCv/pHbXYFN61c1ySeXR2AVGwXsIXaMP2cEGQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=suse.com;
-Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
- by DB9PR04MB8496.eurprd04.prod.outlook.com (2603:10a6:10:2c8::19)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4778.16; Mon, 13 Dec
- 2021 06:25:54 +0000
-Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
- ([fe80::a0d2:ba21:3a3f:6478]) by DU2PR04MB9081.eurprd04.prod.outlook.com
- ([fe80::a0d2:ba21:3a3f:6478%3]) with mapi id 15.20.4778.018; Mon, 13 Dec 2021
- 06:25:54 +0000
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH v2] Use full btrfs bootloader area
-Date: Mon, 13 Dec 2021 14:25:49 +0800
-Message-ID: <20211213062549.13085-1-mchang@suse.com>
-X-Mailer: git-send-email 2.31.1
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: HK0PR01CA0054.apcprd01.prod.exchangelabs.com
- (2603:1096:203:a6::18) To DU2PR04MB9081.eurprd04.prod.outlook.com
- (2603:10a6:10:2f0::13)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mwkJi-0007Nr-Sy
+ for grub-devel@gnu.org; Mon, 13 Dec 2021 07:20:31 -0500
+Received: from [2607:f8b0:4864:20::1032] (port=54042
+ helo=mail-pj1-x1032.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1mwkJh-0001He-4V
+ for grub-devel@gnu.org; Mon, 13 Dec 2021 07:20:30 -0500
+Received: by mail-pj1-x1032.google.com with SMTP id iq11so11742283pjb.3
+ for <grub-devel@gnu.org>; Mon, 13 Dec 2021 04:20:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=from:to:cc:subject:in-reply-to:references:date:message-id
+ :mime-version; bh=MVQsVi5DB2F7dtoAgNexnrxa+aSkmEB1yHgU6z2yLro=;
+ b=DJBsbKOk5T/cAmQCWQ4Pv6NbTkf+1RCq65MMe5iMiM7gI8KmONgI/n0El6xkdZXWfV
+ ZU2DQBOtBaH7nqOj7pt0BdjyGzOqmX/b3WRvHce44UDQSC7HklXTak80Ten18IfRZUJb
+ xnG6TYLPFj6Xd0jXME6vBzkUaoIdqLgPGGeE8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
+ :message-id:mime-version;
+ bh=MVQsVi5DB2F7dtoAgNexnrxa+aSkmEB1yHgU6z2yLro=;
+ b=wuM/wBhnSh19Yzddh6UoctixTQldF2a+ye3vI2H2f3LDfNOml+O0iXjxYG81sS3ROw
+ Bb/Pz1KGZv6c2sKzW+b2XQ0ql4WlPOn9UZFO3HdkLGteWeJWl/amhgOSL+ARdpqCdyw+
+ uitkXQ6JmIwkogdjG8NxOo+M3wAwG3XFoVRnto5kZeJ60HyAajGsxPUSv/Li4HldmmW4
+ EasT1icv9iarl5vcb3UPrBX5l6NcxIVK9iGQTOW2Y1O8zOOay1VtXAKnS/+xnXkxFFyW
+ YNfxqfdT1NIFzyJsQY+PJop1Br55SsxFrF40ttR+Y2zhiIFkLgTrGR4BU4zMpl7bl5Pi
+ Ux9A==
+X-Gm-Message-State: AOAM5324eJY1/WesqhTQTd6Ol+scSwspHkZXa9jPX+RRqUB3Lc1j3dEa
+ 6pL4GqKvxT0VWew962AbIARWeQ==
+X-Google-Smtp-Source: ABdhPJx0rgaVQkSynW2hOaw+VQKYk00NiDd5fPjti7Lyzg6RIrB8+xViNW0azn3/Hjt46voqE/rBxg==
+X-Received: by 2002:a17:902:8346:b0:142:9e66:2f54 with SMTP id
+ z6-20020a170902834600b001429e662f54mr94756574pln.27.1639398026361; 
+ Mon, 13 Dec 2021 04:20:26 -0800 (PST)
+Received: from localhost ([2001:4479:e000:e400:a43d:31cb:d6e8:7ee7])
+ by smtp.gmail.com with ESMTPSA id l13sm13255279pfu.149.2021.12.13.04.20.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 13 Dec 2021 04:20:25 -0800 (PST)
+From: Daniel Axtens <dja@axtens.net>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, development@efficientek.com
+Subject: Re: [PATCH 5/6] mm: document grub_mm_init_region
+In-Reply-To: <20211208160107.wfzgnb7xfmgsns4o@tomti.i.net-space.pl>
+References: <20211124152250.1040794-1-dja@axtens.net>
+ <20211124152250.1040794-6-dja@axtens.net>
+ <20211208160107.wfzgnb7xfmgsns4o@tomti.i.net-space.pl>
+Date: Mon, 13 Dec 2021 23:20:22 +1100
+Message-ID: <87o85kd7cp.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: d90da645-5aca-40de-9b55-08d9be016adb
-X-MS-TrafficTypeDiagnostic: DB9PR04MB8496:EE_
-X-Microsoft-Antispam-PRVS: <DB9PR04MB8496DF79B657241D39918541AB749@DB9PR04MB8496.eurprd04.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:2043;
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 4pxFjVsgWZglwo/964j8P1/SAxbzKs0P8v2bmO0t3gx7LreLb2tSN8yN6EAHEKQsIILbaBP253pGuI0QpmKmbPlZEmW742+N2bvj76t8TUbNk14nZAoyP0jP/WWcGthxDDD/BJK3EBht2970Utjr1q77xi7CA/BJ6tqg6O65fTDzWT7oEWuQUDTv42NAAn9wRbgtk0ufJy0PwdmX5NuUp0B/cSxGQQct0B9MEsYUqf1Het6frV9KIJPOjDLrZXTIm8Sb+JFdyQQL9OZ5ih7Z/Ks8RplX8YcHTHcd1w3jtCkYDFbYipw3PYychP5QUYLCE19CllLnGpkg2HZX70T0kTqbqbk7y94eknUCFHinhIGHACIZrFaZmemIQ88WP41CltxcfHRGrV+e4UUdBpQa9Y77tCAdcRQJEVMsrmYxNPIIaiSUAufZXdZEnDs1kqq8IwVjXAyKSXfmYpF0cjRNFN1fZ1SKA+/TBp7S7QUPlbRB2i2jZQlMnnezFtiQwWnVskLvefZayn+rwEby34M1t3/WH35ARojOcIAdSz+rwXMVMrQMRJhdkqtQ7bBf3oYfwsEG9qOdEObUMmG1IaobT8DETEKUAdDcia+djNPDhCqNRaeDU07BDHmz2MeVhefVVJ5T/Yyl5x2QLLugwWhUgOhQ96ylZIlVYAUtGzidE6xM1GbXUAQRnM8H5wZ/+SfpW0MU9NdIyoDJj4RmG0n63kIqrThlgX4qpItaCCTsnn0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(6512007)(966005)(66556008)(8936002)(508600001)(36756003)(66946007)(2906002)(186003)(66476007)(83380400001)(8676002)(5660300002)(6666004)(16799955002)(6506007)(2616005)(6916009)(6486002)(1076003)(86362001)(316002)(38100700002);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?72Ay+nZ6hKkVyC3+KQEbJ+83mgxdadX4GKhPnmtk4AN7a0Z+2TKOZsOkdZJu?=
- =?us-ascii?Q?G0utIaEpo56TtLuGaRZYBodY6/647wTGVCZ4X3uC2xCJK0pSi2MYOkqUUF/C?=
- =?us-ascii?Q?vbzXMIFU7w0cn9b0jVtPHDAX9VmTioG7RLLiYpSslVu8xuB67Lj06oVKPxPU?=
- =?us-ascii?Q?p/SbNC4Yqm2uyqyZl2ZROxT5OaOhPLmKCfGl94QPAImt/pnYmUTygIB9wPdn?=
- =?us-ascii?Q?KByGJuDwRNKO4+/swEOwIDUiRn+f0eyS2dtNl0eeAraJAgpP4UwIIDKVQmgU?=
- =?us-ascii?Q?R43UaSQvOovQsaOzTK/1Ua5pkxm9wRCCjn73wAk58yqfxqMtUeN5VKPu7YYB?=
- =?us-ascii?Q?8nTbHk1POw+uPrz9zu6IlK3vNDORuehJKc04yCCr3ZxJkYGk2OopOxv5aY7H?=
- =?us-ascii?Q?sC4GenZpIUMsCisrgkBE29Xnqty4f4NVGGmj9DghnG1ZwxWtqfcs31MigG3K?=
- =?us-ascii?Q?b7gY4JGEEoMChTHlYdKh9R9C9UvQjJiL/+npayqyBYi7apz0B+sfwmXZqgft?=
- =?us-ascii?Q?s3bSpYAahl3Vwo+brclpS9vNWyaKE5Vdj/xRcVM/lCW6Z4v8O+c8NjaFn9hJ?=
- =?us-ascii?Q?DJrNpwR1aL1EtHexuNgQWXi8hB6dI4dM7xUpA5h/+OIcLO98y/bqm8WOzmHs?=
- =?us-ascii?Q?cpyZeLDrhTGn/sXTre33nCC4N3ksv9dOpfsQvfkedYDKbZ7HNXcE/TRNtnzv?=
- =?us-ascii?Q?3vSZEPF0qnHImNgndB5BgotXSEzflg2n9firLrBAnJ2hdPAs7WA482rARIua?=
- =?us-ascii?Q?stCnTMlvqR9Jdxsm0sgfyoG4Wnvuh/duOeWjgjXa//BbN9YvJ5Y3KBo0/xVb?=
- =?us-ascii?Q?/eMeieBnMz/e1sCpwJ2KYR48DNTPcPVdIp5c8mNNr5aNUBkj/+s98wYASqiU?=
- =?us-ascii?Q?x3SCFqRWiP9F6cB6KGt0fdpSTf1VZyVESF95PjMonbw4bs9GE2afe6piMRI/?=
- =?us-ascii?Q?o8ZYfOmZCPER7Q5p62aOEN4zO+DIbLw6zNl5LNn2BfXJE0uT3yQLtaJ1TDaI?=
- =?us-ascii?Q?p4D5YckLtFCn9UJXEe5JlkU398N1VcK/IGyRJp221rUAHUm56vmmBK62gzKd?=
- =?us-ascii?Q?AAaJj0rWx+a21xyKfumipy7SAAngZo8MZJLxt9WfQO0/LYxuP4RM2/MRLgkl?=
- =?us-ascii?Q?S1h6OUTh3Pg43+cCWkus1tk7rAdmWuTqeBIwRn9HcAJ3YMgeHXu3PLFleEQf?=
- =?us-ascii?Q?vDIGzyS+9gQoz//Xn/PYi4/dpDdmIcG/daacJlnIL12OvLoNvAuznha3o/E/?=
- =?us-ascii?Q?+0ZURiOKU3HTMN5n4BXbHCl1Ra5CP1dRiKnHlx6NF6Dlw6VMr7+1Au6R+P8z?=
- =?us-ascii?Q?6fZ4zzdnfRBmI2afQlvGUjyTF2ubUmmqUzUiX/+/V6NxPSizIOUxYNfrPhlp?=
- =?us-ascii?Q?dkhh0h7xBPSaWj+lJfAcXxaKySOLBWmyUZL3a8yhgk8L1BHIkac3NRZSpxWB?=
- =?us-ascii?Q?X+j4KL9GTJMEozdFrI1ZL9OFqgwi59Oyxn9sBo7LluS+yHYT3dyUXuY6ak/b?=
- =?us-ascii?Q?MNd/EK8OOFnOLNX94VVOT85luu2iTBjHnsua/iSG6/zHHBxnSvQ8Wz5boPAT?=
- =?us-ascii?Q?ahYV9hBffe0rJC2fjkcmFfwm0mG7ZQbK1chcWOJkcE9au3DzBkJJq7ksS735?=
- =?us-ascii?Q?4VM8RP6GmTLk7aXMGz5luWA=3D?=
-X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d90da645-5aca-40de-9b55-08d9be016adb
-X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2021 06:25:54.7722 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uPaTyVW7aPG/cMNZQMSWyPMHnwBoweWF9JSncgZW9i3T10yjSEy4JezKjQqbM3eN
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8496
-Received-SPF: pass client-ip=194.104.111.102; envelope-from=mchang@suse.com;
- helo=de-smtp-delivery-102.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Type: text/plain
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::1032
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1032.google.com
+X-Spam_score_int: -12
+X-Spam_score: -1.3
+X-Spam_bar: -
+X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -130,179 +74,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Dec 2021 06:26:07 -0000
+X-List-Received-Date: Mon, 13 Dec 2021 12:20:32 -0000
 
-Up to now GRUB can only embed to the first 64 KiB before primary
-superblock of btrfs, effectively limiting the size that could
-consequently pose restrictions to feature enablement like advanced zstd
-compression.
+Daniel Kiper <dkiper@net-space.pl> writes:
 
-This patch attempts to utilize full unused area reserved by btrfs for
-bootloader outlined in the document [1] where this paragraph quoted.
+> On Thu, Nov 25, 2021 at 02:22:49AM +1100, Daniel Axtens wrote:
+>> grub_mm_init_region does some things that seem magical, especially
+>> around region merging. Make it a bit clearer.
+>>
+>> Signed-off-by: Daniel Axtens <dja@axtens.net>
+>> ---
+>>  grub-core/kern/mm.c | 30 +++++++++++++++++++++++++++++-
+>>  1 file changed, 29 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+>> index bec960c18e2b..ef2025f929de 100644
+>> --- a/grub-core/kern/mm.c
+>> +++ b/grub-core/kern/mm.c
+>> @@ -128,23 +128,51 @@ grub_mm_init_region (void *addr, grub_size_t size)
+>>    if (((grub_addr_t) addr + 0x1000) > ~(grub_addr_t) size)
+>>      size = ((grub_addr_t) -0x1000) - (grub_addr_t) addr;
+>>
+>> +  /* Attempt to merge this region with every existing region */
+>>    for (p = &grub_mm_base, q = *p; q; p = &(q->next), q = *p)
+>> +    /*
+>> +     * Is the new region immediately below an existing region? That
+>> +     * is, is the address of the memory we're adding now (addr) + size
+>> +     * of the memory we're adding (size) + the bytes we couldn't use
+>> +     * at the start of the region we're considering (q->pre_size)
+>> +     * equal to the address of q? In other words, does the memory
+>> +     * looks like this?
+>> +     *
+>> +     * addr                          q
+>> +     *   |----size-----|-q->pre_size-|<q region>|
+>> +     */
+>>      if ((grub_uint8_t *) addr + size + q->pre_size == (grub_uint8_t *) q)
+>>        {
+>> +	/*
+>> +	 * Yes, we can merge. r is our new region, it's address is the
+>> +	 * first GRUB_MM_ALIGNed address above addr.
 
-"The first 1MiB on each device is unused with the exception of primary
-superblock that is on the offset 64KiB and spans 4KiB."
+>
+> I think s/above/below/...
+>
+>> +	 */
+>>  	r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
 
-Apart from that, adjacent sectors to superblock and first block group
-are not used for embedding in case of overflow and logged access to
-adjacent sectors could be useful to tracing it up.
+We do r = ALIGN_UP(addr, GRUB_MM_ALIGN), so 'above' is actually correct.
 
-This patch has been tested to provide out of the box support to btrfs
-zstd compression with which GRUB has been installed to the partition.
+But that probably indicates that I'm not explaining it well.
 
-[1] https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs(5)#BOOTLOADER_SUP=
-PORT
+How does this sound:
 
-Signed-off-by: Michael Chang <mchang@suse.com>
----
- grub-core/fs/btrfs.c | 91 +++++++++++++++++++++++++++++++++++++-------
- include/grub/disk.h  |  2 +
- 2 files changed, 80 insertions(+), 13 deletions(-)
+	/*
+	 * Yes, we can merge the memory starting at addr into the
+	 * existing region from below. Align up addr to GRUB_MM_ALIGN
+         * so that our new region has proper alignment.
+         */
 
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index c908b460f..e58dcf242 100644
---- a/grub-core/fs/btrfs.c
-+++ b/grub-core/fs/btrfs.c
-@@ -2483,6 +2483,33 @@ grub_btrfs_label (grub_device_t device, char **label=
-)
- }
-=20
- #ifdef GRUB_UTIL
-+
-+struct embed_region {
-+  unsigned int start;
-+  unsigned int secs;
-+};
-+
-+/*
-+ * https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs(5)#BOOTLOADER_SUP=
-PORT
-+ * The first 1MiB on each device is unused with the exception of primary
-+ * superblock that is on the offset 64KiB and spans 4KiB.
-+ */
-+
-+static const struct {
-+  struct embed_region available;
-+  struct embed_region used[6];
-+} btrfs_head =3D {
-+  .available =3D {0, GRUB_DISK_KiB_TO_SECTORS (1024)}, /* The first 1MiB *=
-/
-+  .used =3D {
-+    {0, 1},                                                        /* boot=
-.S */
-+    {GRUB_DISK_KiB_TO_SECTORS (64) - 1, 1},                        /* over=
-flow guard */
-+    {GRUB_DISK_KiB_TO_SECTORS (64), GRUB_DISK_KiB_TO_SECTORS (4)}, /* 4KiB=
- superblock */
-+    {GRUB_DISK_KiB_TO_SECTORS (68), 1},                            /* over=
-flow guard */
-+    {GRUB_DISK_KiB_TO_SECTORS (1024) - 1, 1},                      /* over=
-flow guard */
-+    {0, 0}                                                         /* arra=
-y terminator */
-+  }
-+};
-+
- static grub_err_t
- grub_btrfs_embed (grub_device_t device __attribute__ ((unused)),
- 		  unsigned int *nsectors,
-@@ -2490,25 +2517,63 @@ grub_btrfs_embed (grub_device_t device __attribute_=
-_ ((unused)),
- 		  grub_embed_type_t embed_type,
- 		  grub_disk_addr_t **sectors)
- {
--  unsigned i;
-+  unsigned int i, j;
-+  const struct embed_region *u;
-+  grub_disk_addr_t *map;
-+  unsigned int n =3D 0;
-=20
-   if (embed_type !=3D GRUB_EMBED_PCBIOS)
-     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		       "BtrFS currently supports only PC-BIOS embedding");
-=20
--  if (64 * 2 - 1 < *nsectors)
--    return grub_error (GRUB_ERR_OUT_OF_RANGE,
--		       N_("your core.img is unusually large.  "
--			  "It won't fit in the embedding area"));
--
--  *nsectors =3D 64 * 2 - 1;
--  if (*nsectors > max_nsectors)
--    *nsectors =3D max_nsectors;
--  *sectors =3D grub_calloc (*nsectors, sizeof (**sectors));
--  if (!*sectors)
-+  map =3D grub_calloc (btrfs_head.available.secs, sizeof (*map));
-+  if (map =3D=3D NULL)
-     return grub_errno;
--  for (i =3D 0; i < *nsectors; i++)
--    (*sectors)[i] =3D i + 1;
-+
-+  /*
-+   * Populating the map array so that it can be used to index if a disk
-+   * address is available to embed
-+   * 0: available
-+   * 1: unavailable
-+   */
-+  for (u =3D btrfs_head.used; u->secs; ++u)
-+    {
-+      unsigned int end =3D u->start + u->secs;
-+
-+      if (end > btrfs_head.available.secs)
-+        end =3D btrfs_head.available.secs;
-+      for (i =3D u->start; i < end; ++i)
-+        map[i] =3D 1;
-+    }
-+
-+  /* Adding up n until it matches total size of available embedding area *=
-/
-+  for (i =3D 0; i < btrfs_head.available.secs; ++i)
-+    if (map[i] =3D=3D 0)
-+      n++;
-+
-+  if (n < *nsectors)
-+    {
-+      grub_free (map);
-+      return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+		         N_("your core.img is unusually large.  "
-+			    "It won't fit in the embedding area"));
-+    }
-+
-+  if (n > max_nsectors)
-+    n =3D max_nsectors;
-+
-+  /*
-+   * Populating the array so that it can used to index disk block address =
-for
-+   * an image file's offset to be embedded on disk. The unit is in sectors=
-.
-+   * i: The disk block address relative to btrfs_head.available.start
-+   * j: The offset in image file
-+   */
-+  for (i =3D 0, j =3D 0; i < btrfs_head.available.secs && j < n; ++i)
-+    if (map[i] =3D=3D 0)
-+      map[j++] =3D btrfs_head.available.start + i;
-+
-+  *nsectors =3D n;
-+  *sectors =3D map;
-=20
-   return GRUB_ERR_NONE;
- }
-diff --git a/include/grub/disk.h b/include/grub/disk.h
-index f95aca929..06210a704 100644
---- a/include/grub/disk.h
-+++ b/include/grub/disk.h
-@@ -182,6 +182,8 @@ typedef struct grub_disk_memberlist *grub_disk_memberli=
-st_t;
- /* Return value of grub_disk_native_sectors() in case disk size is unknown=
-. */
- #define GRUB_DISK_SIZE_UNKNOWN	 0xffffffffffffffffULL
-=20
-+#define GRUB_DISK_KiB_TO_SECTORS(x) ((x) << (10 - GRUB_DISK_SECTOR_BITS))
-+
- /* Convert sector number from one sector size to another. */
- static inline grub_disk_addr_t
- grub_convert_sector (grub_disk_addr_t sector,
---=20
-2.31.1
+If you want you can change the comment and apply it, otherwise I will
+submit a v2.
 
+Kind regards,
+Daniel
+
+>> +	/* Copy the region data across */
+>>  	*r = *q;
+>> +	/* Consider all the new size as pre-size */
+>>  	r->pre_size += size;
+>> -
+>> +
+>> +	/*
+>> +	 * If we have enough pre-size to create a block, create a
+>> +	 * block with it. Mark it as allocated and pass it to
+>> +	 * grub_free (), which will sort out getting it into the free
+>> +	 * list.
+>> +	 */
+>>  	if (r->pre_size >> GRUB_MM_ALIGN_LOG2)
+>>  	  {
+>>  	    h = (grub_mm_header_t) (r + 1);
+>> +	    /* block size is pre-size converted to cells */
+>>  	    h->size = (r->pre_size >> GRUB_MM_ALIGN_LOG2);
+>>  	    h->magic = GRUB_MM_ALLOC_MAGIC;
+>> +	    /* region size grows by block size converted back to bytes */
+>>  	    r->size += h->size << GRUB_MM_ALIGN_LOG2;
+>> +	    /* adjust pre_size to be accurate */
+>>  	    r->pre_size &= (GRUB_MM_ALIGN - 1);
+>>  	    *p = r;
+>>  	    grub_free (h + 1);
+>>  	  }
+>> +	/* Replace the old region with the new region */
+>>  	*p = r;
+>>  	return;
+>>        }
+>
+> Otherwise LGTM...
+>
+> If you are OK with the change above then I can make it for you before
+> applying the patch.
+>
+> Daniel
 
