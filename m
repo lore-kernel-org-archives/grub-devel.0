@@ -1,44 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mwmKf-0008B1-Jm
-	for mharc-grub-devel@gnu.org; Mon, 13 Dec 2021 09:29:37 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:43092)
+	id 1mx4f5-0003hk-NL
+	for mharc-grub-devel@gnu.org; Tue, 14 Dec 2021 05:03:55 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:37098)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhouzilong@uniontech.com>)
- id 1mwmKd-00086W-RZ
- for Grub-devel@gnu.org; Mon, 13 Dec 2021 09:29:35 -0500
-Received: from smtpbgeu2.qq.com ([18.194.254.142]:49935)
+ id 1mx4ez-0003hE-Sh
+ for Grub-devel@gnu.org; Tue, 14 Dec 2021 05:03:50 -0500
+Received: from smtpbg516.qq.com ([203.205.250.54]:60576)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhouzilong@uniontech.com>)
- id 1mwmKT-0005Ri-Nv
- for Grub-devel@gnu.org; Mon, 13 Dec 2021 09:29:34 -0500
-X-QQ-mid: bizesmtp37t1639405750t0pd8kv5
-Received: from localhost.localdomain (unknown [111.172.192.210])
+ id 1mx4eu-0007rk-2M
+ for Grub-devel@gnu.org; Tue, 14 Dec 2021 05:03:46 -0500
+X-QQ-mid: bizesmtp52t1639476212tsfraoux
+Received: from localhost.localdomain (unknown [119.98.189.137])
  by esmtp6.qq.com (ESMTP) with 
- id ; Mon, 13 Dec 2021 22:29:09 +0800 (CST)
-X-QQ-SSF: 01400000002000D0E000000H0000000
-X-QQ-FEAT: /38I06TeVDuYxtObqzyvbtnueuZbMFZGKKWlY76dpJ7S5DpUfjWz2XLDauD5s
- 5HA56wmlBaEMv9au7KplN7s7ACimUXR/OogD/GBcbyVsTnQzcSZvrS2zUa3Cw4EuMWTr7A9
- FDosyJU2zQTU3Ye1t9MvUj8vomdhb69ymgFaSRuyTZYhUSQeIBaP/P61Oz1M0qxYYNVCy7M
- 6Swf36PdtT2V/7RD1l/9oK6lZ1tcanpIZv8ZJvHwz5hqwCrMwL9RR6ZlKU82BdziNL07Hyy
- cMS45fR9dICmETF1fNYsFVM47fGNYZUR5vtZZKabgBwDV+HYgALPgme5BdcmLb+Ixs87tlU
- LZMOw8aPBQ8ExbjuEz6tevsfjTkBnwt9b+cGniP
+ id ; Tue, 14 Dec 2021 18:03:32 +0800 (CST)
+X-QQ-SSF: 01400000002000D0D000B00D0000000
+X-QQ-FEAT: l9UnPr2jXJ/WFNbvafyfA4lnL5gSCaKpjAE2tYmB7w8AYGTUikH4YMPbN9DGI
+ NOxDIp2EI/EwLGQ2cwH2+Dr5Q+UVW4ZT0apG4dVbAq/XalqjJ45ViUzxPhQon+Urei3S1V2
+ utRx2IzANYtZgNAOlCFJB6RTBStaGbGyMMSiKmjzSlupVzyrM9eyisAtCzJkgKvTi9pMk43
+ 0H/cossEO1MEoOBKudGMLheprktOQCcH7/aB1IXNsZjL/3rmp9zjnIAHAfLSfsWPlXjUUT/
+ 1PFh+YWwYTc+bmwBxgLmT7KeqDOgWSIpXFF+MAQQnQ0BTID0yTQsTIX2jMCJ0pKPMANEW9h
+ F0cOYwp9loVkKQkY/Lm9PVmt7yvKKPd3DxmZCwB
 X-QQ-GoodBg: 2
 From: zhouzilong <zhouzilong@uniontech.com>
 To: Grub-devel@gnu.org
 Cc: zhouzilong@uniontech.com
-Subject: Re: [PATCH] Fix authentication not working in multi-level menus
-Date: Mon, 13 Dec 2021 22:29:09 +0800
-Message-Id: <20211213142909.29987-1-zhouzilong@uniontech.com>
+Subject: [PATCH] normal: Cancel the authentication when the submenu returns to
+ the parent menu
+Date: Tue, 14 Dec 2021 18:03:23 +0800
+Message-Id: <20211214100323.10892-1-zhouzilong@uniontech.com>
 X-Mailer: git-send-email 2.20.1
-In-Reply-To: <CAEaD8JMe+je72msY2G973EseHbb3jdWP_XJV_LbScVZxvoujzg@mail.gmail.com>
-References: <CAEaD8JMe+je72msY2G973EseHbb3jdWP_XJV_LbScVZxvoujzg@mail.gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
-Feedback-ID: bizesmtp:uniontech.com:qybgforeign:qybgforeign6
+Feedback-ID: bizesmtp:uniontech.com:qybgforeign:qybgforeign1
 X-QQ-Bgrelay: 1
-Received-SPF: pass client-ip=18.194.254.142;
- envelope-from=zhouzilong@uniontech.com; helo=smtpbgeu2.qq.com
+Received-SPF: pass client-ip=203.205.250.54;
+ envelope-from=zhouzilong@uniontech.com; helo=smtpbg516.qq.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -56,14 +55,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Dec 2021 14:29:36 -0000
+X-List-Received-Date: Tue, 14 Dec 2021 10:03:50 -0000
 
-Thanks for the tip, it is true that variables can be saved via "export superusers". However, 
-when the user switches from a sub-menu to a parent menu via "ESC",authentication is still 
-required, and I don't think authentication should be performed when returning to the parent 
-menu (unless one returns to the GRUB shell). I will re-propose a patch to fix this issue.
+It could be confusing for the user to enter a menu entry with the "--Unrestricted" parameter set (no authentication required), but the user still needed to authenticate before returning to the parent menu via "ESC". This logic was probably incorrect, so I changed it.
 
-zhouzilong
+Signed-off-by: zhouzilong <zhouzilong@uniontech.com>
+---
+ grub-core/normal/menu.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
+index 8397886fa..fc2ca6ff0 100644
+--- a/grub-core/normal/menu.c
++++ b/grub-core/normal/menu.c
+@@ -897,13 +897,16 @@ grub_show_menu (grub_menu_t menu, int nested, int autoboot)
+       if (grub_normal_exit_level)
+ 	break;
+ 
+-      err2 = grub_auth_check_authentication (NULL);
+-      if (err2)
+-	{
+-	  grub_print_error ();
+-	  grub_errno = GRUB_ERR_NONE;
+-	  continue;
+-	}
++      if (!nested)
++      {
++        err2 = grub_auth_check_authentication (NULL);
++        if (err2)
++	        {
++	          grub_print_error ();
++	          grub_errno = GRUB_ERR_NONE;
++	          continue;
++	        }
++      }
+ 
+       break;
+     }
+-- 
+2.20.1
+
 
 
 
