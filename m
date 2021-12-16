@@ -1,48 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mx4f5-0003hk-NL
-	for mharc-grub-devel@gnu.org; Tue, 14 Dec 2021 05:03:55 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:37098)
+	id 1mxr3q-0007y3-Fb
+	for mharc-grub-devel@gnu.org; Thu, 16 Dec 2021 08:44:43 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:43496)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhouzilong@uniontech.com>)
- id 1mx4ez-0003hE-Sh
- for Grub-devel@gnu.org; Tue, 14 Dec 2021 05:03:50 -0500
-Received: from smtpbg516.qq.com ([203.205.250.54]:60576)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhouzilong@uniontech.com>)
- id 1mx4eu-0007rk-2M
- for Grub-devel@gnu.org; Tue, 14 Dec 2021 05:03:46 -0500
-X-QQ-mid: bizesmtp52t1639476212tsfraoux
-Received: from localhost.localdomain (unknown [119.98.189.137])
- by esmtp6.qq.com (ESMTP) with 
- id ; Tue, 14 Dec 2021 18:03:32 +0800 (CST)
-X-QQ-SSF: 01400000002000D0D000B00D0000000
-X-QQ-FEAT: l9UnPr2jXJ/WFNbvafyfA4lnL5gSCaKpjAE2tYmB7w8AYGTUikH4YMPbN9DGI
- NOxDIp2EI/EwLGQ2cwH2+Dr5Q+UVW4ZT0apG4dVbAq/XalqjJ45ViUzxPhQon+Urei3S1V2
- utRx2IzANYtZgNAOlCFJB6RTBStaGbGyMMSiKmjzSlupVzyrM9eyisAtCzJkgKvTi9pMk43
- 0H/cossEO1MEoOBKudGMLheprktOQCcH7/aB1IXNsZjL/3rmp9zjnIAHAfLSfsWPlXjUUT/
- 1PFh+YWwYTc+bmwBxgLmT7KeqDOgWSIpXFF+MAQQnQ0BTID0yTQsTIX2jMCJ0pKPMANEW9h
- F0cOYwp9loVkKQkY/Lm9PVmt7yvKKPd3DxmZCwB
-X-QQ-GoodBg: 2
-From: zhouzilong <zhouzilong@uniontech.com>
-To: Grub-devel@gnu.org
-Cc: zhouzilong@uniontech.com
-Subject: [PATCH] normal: Cancel the authentication when the submenu returns to
- the parent menu
-Date: Tue, 14 Dec 2021 18:03:23 +0800
-Message-Id: <20211214100323.10892-1-zhouzilong@uniontech.com>
-X-Mailer: git-send-email 2.20.1
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mxr3m-0007wm-9h
+ for grub-devel@gnu.org; Thu, 16 Dec 2021 08:44:39 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:49206)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1mxr3k-0008HS-Ue
+ for grub-devel@gnu.org; Thu, 16 Dec 2021 08:44:38 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53006 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2124780AbhLPNoU (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 16 Dec 2021 14:44:20 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 16 Dec 2021 14:44:18 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: development@efficientek.com
+Cc: grub-devel@gnu.org, Thomas Schmitt <scdbackup@gmx.net>
+Subject: Re: [PATCH v2] tests: Refactor building xorriso command for iso9660
+ tests
+Message-ID: <20211216134418.3iftrv2i75saatje@tomti.i.net-space.pl>
+References: <20211210084144.1129114-1-development@efficientek.com>
+ <1912353823665839949@scdbackup.webframe.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: bizesmtp:uniontech.com:qybgforeign:qybgforeign1
-X-QQ-Bgrelay: 1
-Received-SPF: pass client-ip=203.205.250.54;
- envelope-from=zhouzilong@uniontech.com; helo=smtpbg516.qq.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1912353823665839949@scdbackup.webframe.org>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -55,46 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Dec 2021 10:03:50 -0000
+X-List-Received-Date: Thu, 16 Dec 2021 13:44:40 -0000
 
-It could be confusing for the user to enter a menu entry with the "--Unrestricted" parameter set (no authentication required), but the user still needed to authenticate before returning to the parent menu via "ESC". This logic was probably incorrect, so I changed it.
+On Fri, Dec 10, 2021 at 10:03:09PM +0100, Thomas Schmitt wrote:
+> Hi,
+>
+> On Fri, 10 Dec 2021 02:41:44 -0600, Glenn Washburn wrote:
+> > The iso9660 tests test creating isos with different combinations of joliet,
+> > rockridge, and iso9660 conformance level. Refactor xorriso argument
+> > generation for more readability and extensibility.
+> >
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> > Updates since v1:
+> > * Reorder such that command line arguments are built in order, per Thomas'
+> >   suggestion
+> > ---
+>
+> Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
 
-Signed-off-by: zhouzilong <zhouzilong@uniontech.com>
----
- grub-core/normal/menu.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
-index 8397886fa..fc2ca6ff0 100644
---- a/grub-core/normal/menu.c
-+++ b/grub-core/normal/menu.c
-@@ -897,13 +897,16 @@ grub_show_menu (grub_menu_t menu, int nested, int autoboot)
-       if (grub_normal_exit_level)
- 	break;
- 
--      err2 = grub_auth_check_authentication (NULL);
--      if (err2)
--	{
--	  grub_print_error ();
--	  grub_errno = GRUB_ERR_NONE;
--	  continue;
--	}
-+      if (!nested)
-+      {
-+        err2 = grub_auth_check_authentication (NULL);
-+        if (err2)
-+	        {
-+	          grub_print_error ();
-+	          grub_errno = GRUB_ERR_NONE;
-+	          continue;
-+	        }
-+      }
- 
-       break;
-     }
--- 
-2.20.1
-
-
-
+Daniel
 
