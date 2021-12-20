@@ -1,36 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mxwJn-0004gG-6s
-	for mharc-grub-devel@gnu.org; Thu, 16 Dec 2021 14:21:31 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45592)
+	id 1mzQze-0000iX-9R
+	for mharc-grub-devel@gnu.org; Mon, 20 Dec 2021 17:18:54 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:38358)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mxwJg-0004cV-CZ
- for grub-devel@gnu.org; Thu, 16 Dec 2021 14:21:24 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:49695)
+ id 1mzQzc-0000iN-UV
+ for grub-devel@gnu.org; Mon, 20 Dec 2021 17:18:52 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:55611)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mxwJf-000866-3s
- for grub-devel@gnu.org; Thu, 16 Dec 2021 14:21:24 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53474 "EHLO
+ id 1mzQzb-0000vZ-Gv
+ for grub-devel@gnu.org; Mon, 20 Dec 2021 17:18:52 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60110 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2125231AbhLPTVO (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 16 Dec 2021 20:21:14 +0100
+ id S2114384AbhLTWSj (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 20 Dec 2021 23:18:39 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 16 Dec 2021 20:21:12 +0100
+Date: Mon, 20 Dec 2021 23:18:29 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Patrick Steinhardt <ps@pks.im>,
  James Bottomley <James.Bottomley@HansenPartnership.com>
-Subject: Re: [PATCH v5 5/9] cryptodisk: Improve cryptomount -u error message
-Message-ID: <20211216192112.3puhunlcxiki4r4x@tomti.i.net-space.pl>
+Subject: Re: [PATCH v5 6/9] cryptodisk: Add infrastructure to pass data from
+ cryptomount to cryptodisk modules
+Message-ID: <20211220221829.n7yj64oqetgynz2a@tomti.i.net-space.pl>
 References: <cover.1639069499.git.development@efficientek.com>
- <53a2d29b494cdf476f6cccf4023e015a410e6f83.1639069499.git.development@efficientek.com>
+ <9ab7601bd412dacf75fa419fdbaec2a90ce44695.1639069499.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <53a2d29b494cdf476f6cccf4023e015a410e6f83.1639069499.git.development@efficientek.com>
+In-Reply-To: <9ab7601bd412dacf75fa419fdbaec2a90ce44695.1639069499.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,12 +52,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Dec 2021 19:21:24 -0000
+X-List-Received-Date: Mon, 20 Dec 2021 22:18:53 -0000
 
-On Thu, Dec 09, 2021 at 11:14:54AM -0600, Glenn Washburn wrote:
-> When a cryptmount is specified with a UUID, but no cryptodisk backends find
-> a disk with that UUID, return a more detailed message giving telling the
-> user that they might not have a needed cryptobackend module loaded.
+On Thu, Dec 09, 2021 at 11:14:55AM -0600, Glenn Washburn wrote:
+> Previously, the cryptomount arguments were passed by global variable and
+> function call argument, neither of which are ideal. This change passes data
+> via a grub_cryptomount_args struct, which can be added to over time as
+> opposed to continually adding arguments to the cryptodisk scan and
+> recover_key.
+>
+> As an example, passing a password as a cryptomount argument is implemented.
+> However, the backends are not implemented, so testing this will return a not
+> implemented error.
+>
+> Also, add comments to cryptomount argument parsing to make it more obvious
+> which argument states are being handled.
 >
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 
