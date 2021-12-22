@@ -1,44 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1mzRq8-0006wW-Q0
-	for mharc-grub-devel@gnu.org; Mon, 20 Dec 2021 18:13:08 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:47646)
+	id 1mztXk-0008R8-FL
+	for mharc-grub-devel@gnu.org; Tue, 21 Dec 2021 23:48:00 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:40252)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mzRpw-0006vp-PC
- for grub-devel@gnu.org; Mon, 20 Dec 2021 18:13:03 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:55709)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1mzRpr-0000bX-JE
- for grub-devel@gnu.org; Mon, 20 Dec 2021 18:12:53 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60178 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2114384AbhLTXMs (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 21 Dec 2021 00:12:48 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 21 Dec 2021 00:12:46 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: ut000745 <wangyouwan@uniontech.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] add cpumodelname mod for in grub.cfg to get
- cpu_mode_name, load different versions of the kernel through the path
- composed of names. like this: linux
- /cpu_mode_name/vmlinuz-5.7.7-amd64-desktop
-Message-ID: <20211220231246.r5lujdbs74ysufqz@tomti.i.net-space.pl>
-References: <20211213020440.22618-1-wangyouwan@uniontech.com>
+ (Exim 4.90_1) (envelope-from <plevine457@gmail.com>)
+ id 1mztXi-0008R0-6F
+ for grub-devel@gnu.org; Tue, 21 Dec 2021 23:47:58 -0500
+Received: from [2607:f8b0:4864:20::f33] (port=39888
+ helo=mail-qv1-xf33.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <plevine457@gmail.com>)
+ id 1mztXg-00051d-Qt
+ for grub-devel@gnu.org; Tue, 21 Dec 2021 23:47:57 -0500
+Received: by mail-qv1-xf33.google.com with SMTP id g15so1302468qvi.6
+ for <grub-devel@gnu.org>; Tue, 21 Dec 2021 20:47:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=wgumf8qAL+DWHK2l26P4V5YVO+Atu767kgiQnMFvmgY=;
+ b=p4cKuc+mAdKKvam1ysLv06DcVv9q8EM27RuxLtxQ1z4vYIaPJq9eMwBwf7Ls++9rxR
+ lsX4f//xU0h5KtjAbE1kpuzaOqnJyP3tLDWI8a1xU8iLOTSdSQ8LifFqSTpKTyXp1YOJ
+ Pirrg2G9r6O0t5ladhk8cjl+i4lEzynH0RYEsknXP4cjYQ64pb8Wz5/XYqbjpm0PfQMH
+ TR1PL+BmLsGKzjLxtmdfYtbRsW1zrxX58c60UZrAPLrkvcLDasrpBBpBphhmuCtbI2D5
+ bk8AFHJLnT6iLkCxc6YzBpnX/aRAoXcPf5mLb+qBMuczgyNu1F4a9oPi4XeQDxgcvZWJ
+ 8J/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=wgumf8qAL+DWHK2l26P4V5YVO+Atu767kgiQnMFvmgY=;
+ b=JMuYKS4aPG5AOcuMZE2HjJXXWPGYxMtNiooUoa18Y3RENHWnLisrmh+L7d7Pm4R4U1
+ nYh+JkML8L6o39hDVMf9T84k3WZuL0+0RAHKzYB61JiEVDGxA+AKTB+jQBwvQoiCQWWl
+ HhHEJfia4fayghaeYfXkMSCa/7Z/wudMGHs0EXMA67pGZsnzZe7pwLzSl3vV0N/DsUaD
+ 6iWf3etSDvuQ1io4KD878vDErDHVr5p9NWY1oUBi8NjDTLWNlmZx3kkAviJNj6RZle52
+ O75vWFSdsT7xleKG+wrc9g9FaXJGnD+0CIulAa+pFBeGNCy7pEzwIFcd7IWEdbpXD4E8
+ 431A==
+X-Gm-Message-State: AOAM530twa6lBsdpGHyyps7TMHjH9K6JN4ZL0ZpHXtabaBpDKoQlffWA
+ gjcUKsUgxChkQQmzaxyV+UhXOhr4yP13q4ew
+X-Google-Smtp-Source: ABdhPJz53nfU4E+dqmFOwZna8l80VYyFZDsGlKANwEQqqqpZtndbLjZ8ktFjVoNldAfD6yBI+AqxRQ==
+X-Received: by 2002:a05:6214:1c84:: with SMTP id
+ ib4mr1243436qvb.76.1640148475313; 
+ Tue, 21 Dec 2021 20:47:55 -0800 (PST)
+Received: from Laptop-PC (pool-74-105-56-14.nwrknj.fios.verizon.net.
+ [74.105.56.14])
+ by smtp.gmail.com with ESMTPSA id bj32sm902584qkb.75.2021.12.21.20.47.54
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 21 Dec 2021 20:47:55 -0800 (PST)
+Received: (nullmailer pid 883111 invoked by uid 1000);
+ Wed, 22 Dec 2021 04:47:54 -0000
+From: Peter Levine <plevine457@gmail.com>
+To: grub-devel@gnu.org
+Cc: Peter Levine <plevine457@gmail.com>
+Subject: [PATCH] 30_os-prober: Properly handle multiple initrd paths
+Date: Tue, 21 Dec 2021 23:47:45 -0500
+Message-Id: <20211222044745.883067-1-plevine457@gmail.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20211213020440.22618-1-wangyouwan@uniontech.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f33
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f33;
+ envelope-from=plevine457@gmail.com; helo=mail-qv1-xf33.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -51,116 +81,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Dec 2021 23:13:06 -0000
+X-List-Received-Date: Wed, 22 Dec 2021 04:47:58 -0000
 
-On Mon, Dec 13, 2021 at 10:04:40AM +0800, ut000745 wrote:
-> Signed-off-by: ut000745 <wangyouwan@uniontech.com>
-> ---
->  grub-core/Makefile.core.def            |  5 +++
->  grub-core/commands/i386/cpumodelname.c | 60 ++++++++++++++++++++++++++
->  2 files changed, 65 insertions(+)
->  create mode 100644 grub-core/commands/i386/cpumodelname.c
->
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 8022e1c0a..063a59063 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -2527,3 +2527,8 @@ module = {
->    common = commands/i386/wrmsr.c;
->    enable = x86;
->  };
-> +module = {
-> +  name = cpu_model_name;
-> +  common = commands/i386/cpumodelname.c;
-> +  enable = x86;
-> +};
-> \ No newline at end of file
-> diff --git a/grub-core/commands/i386/cpumodelname.c b/grub-core/commands/i386/cpumodelname.c
-> new file mode 100644
-> index 000000000..dc63be6d0
-> --- /dev/null
-> +++ b/grub-core/commands/i386/cpumodelname.c
-> @@ -0,0 +1,60 @@
-> +#include <grub/mm.h>
-> +#include <grub/dl.h>
-> +#include <grub/env.h>
-> +#include <grub/command.h>
-> +
-> +GRUB_MOD_LICENSE ("GPLv3+");
-> +
-> +static void
-> +grub_cpuid_model(unsigned int op, grub_uint32_t *a, grub_uint32_t *b, grub_uint32_t *c, grub_uint32_t *d)
-> +{
-> +    __asm__ __volatile__ (".byte 0x53\n\tcpuid\n\t"
-> +    "movl %%ebx, %%esi\n\t.byte 0x5b"
-> +    : "=a" (*a),
-> +    "=S" (*b),
-> +    "=c" (*c),
-> +    "=d" (*d)
-> +    : "a" (op));
-> +}
+os-prober now effectively handles multiple paths passed to initrd, but
+grub-mkconfig still truncates off any subsequent space-delimited paths.
 
-You can find grub_cpuid() macro in the include/grub/i386/cpuid.h file.
-Please use it.
+Support proper parsing of space-delimited initrd paths passed from
+os-prober for distributions, like Manjaro, that require it.
 
-> +static grub_err_t grub_get_model_name(struct grub_command *cmd __attribute__((unused)),
-> +    int argc __attribute__((unused)),
-> +    char *argv[] __attribute__((unused)))
-> +{
-> +    char *ret = NULL;
-> +    grub_uint32_t x86_model_id[12];
-> +
-> +    char cpumodelname[6] = {0};
-> +    const char *list[] = {"Intel","AMD","zhaoxin"};
-> +    unsigned i;
-> +
-> +    grub_cpuid_model(0x80000002, &x86_model_id[0], &x86_model_id[1], &x86_model_id[2], &x86_model_id[3]);
-> +    grub_cpuid_model(0x80000003, &x86_model_id[4], &x86_model_id[5], &x86_model_id[6], &x86_model_id[7]);
-> +    grub_cpuid_model(0x80000004, &x86_model_id[8], &x86_model_id[9], &x86_model_id[10], &x86_model_id[11]);
+Closes 47681
 
-Missing spaces before "(". Same below. You can use
-grub-core/kern/efi/sb.c as a reference for GRUB coding
-convention. Please take a look at [1] too.
+Signed-off-by: Peter Levine <plevine457@gmail.com>
+---
+ util/grub.d/30_os-prober.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> +    for (i = 0; i < sizeof(list)/sizeof(list[0]); i++)
-> +    {
-> +        ret = grub_strstr ((char *)x86_model_id, list[i]);
-> +        if (ret != NULL)
-> +        {
-> +            grub_strncpy(cpumodelname, list[i], grub_strlen(list[i]) + 1);
-> +            break;
-> +        }
-> +    }
+diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
+index 5984e92d2..daa603778 100644
+--- a/util/grub.d/30_os-prober.in
++++ b/util/grub.d/30_os-prober.in
+@@ -210,7 +210,7 @@ EOF
+         LBOOT="`echo ${LINUX} | cut -d ':' -f 2`"
+         LLABEL="`echo ${LINUX} | cut -d ':' -f 3 | tr '^' ' '`"
+         LKERNEL="`echo ${LINUX} | cut -d ':' -f 4`"
+-        LINITRD="`echo ${LINUX} | cut -d ':' -f 5`"
++        LINITRD="`echo ${LINUX} | cut -d ':' -f 5 | tr '^' ' '`"
+         LPARAMS="`echo ${LINUX} | cut -d ':' -f 6- | tr '^' ' '`"
+ 
+         if [ -z "${LLABEL}" ] ; then
+-- 
+2.34.1
 
-In general I think this implementation is lacking at least some minimal
-cpuid checks. Please take a look at the arch/x86/kernel/cpu/common.c
-file in the Linux kernel. I think this is good reference point.
-
-> +    grub_env_set ("cpu_model_name", cpumodelname);
-> +    grub_env_export("cpu_model_name");
-> +
-> +    return 0;
-> +}
-> +
-> +static grub_command_t cmd_cpu_model_name;
-> +
-> +GRUB_MOD_INIT(cpu_model_name) {
-> +    cmd_cpu_model_name = grub_register_command("cpu_model_name", grub_get_model_name,
-> +        0, "cpu model name");
-
-We do not need a command for this. The variable should be defined unconditionally.
-
-> +}
-> +
-> +GRUB_MOD_FINI(cpu_model_name) {
-> +    grub_unregister_command(cmd_cpu_model_name);
-> +}
-
-This whole cpu_model_name init code should go into the GRUB kernel.
-Please take a look how grub_tsc_init() is defined and used. I think
-you should do something similar.
-
-Daniel
-
-[1] https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Coding-style
 
