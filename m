@@ -1,65 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n1jFz-0008PV-UQ
-	for mharc-grub-devel@gnu.org; Mon, 27 Dec 2021 01:13:16 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:42168)
+	id 1n1kLE-0002M3-6n
+	for mharc-grub-devel@gnu.org; Mon, 27 Dec 2021 02:22:44 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52142)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <youling257@gmail.com>)
- id 1n1ihA-0000y9-OC
- for grub-devel@gnu.org; Mon, 27 Dec 2021 00:37:17 -0500
-Received: from [2607:f8b0:4864:20::232] (port=36694
- helo=mail-oi1-x232.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <youling257@gmail.com>)
- id 1n1ih4-0004N9-O7
- for grub-devel@gnu.org; Mon, 27 Dec 2021 00:37:11 -0500
-Received: by mail-oi1-x232.google.com with SMTP id t23so23904581oiw.3
- for <grub-devel@gnu.org>; Sun, 26 Dec 2021 21:37:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:from:date:message-id:subject:to;
- bh=LX1lEs3j9osI8Ewc2kRzdk68FmZsvE1yRnea2C7J9PQ=;
- b=hnD035ExEDxhGAUbUKdT7sAxGJLTAHVcMBE8ZxZCnnyywf9vCoWatODASxpdkWyNpe
- n3Hqhcz5NZRrGlheKTYJVajg4pU5At6lhOishJkwbU1FJfnRZR2qx6IdWo3ICIIBNIs+
- inT+YRjMuycxSuZASEuZ3m79KI8rVCWpGRbwIe2uxGZU2ce/8TW/lZZX+2qkDIz0UFQU
- kvLJhya8Ot4aEyLXUuiJhxP4y0X38DswGJZFgMoENkKt3lrV4T6QiGSMhUhBhXaZg4/Q
- LzcFKzzONHaNS1imdhcTbunYRbgyKhRdIaCHP9PXcytIsVbfGvLYtyw37v+4U+xhkMKE
- Auew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=LX1lEs3j9osI8Ewc2kRzdk68FmZsvE1yRnea2C7J9PQ=;
- b=07gMfeskkwtqEsB9KGJ92AVMkjj4+sEOc6Toro7C39mQAqPgZSrOSr5n+BUv8lwjzu
- NEOxp6orj48onhhNQC1pjugI0GkeR8KYDJX0yQKRyJx0BH/QGWMSneHo2dNwFt4f3FMb
- 3OFYckwvuxWziLGeCsIshzzACJPVKBGyoe7uwxJ7eCJpSUHIl2b3V15ABE34EUxITXfE
- L6ATD6s0HRXfhXYdqjUM10D7ybF8HISAf051yRLQ2U0CzS0Rlf6ORWlcGnqRixejPPfF
- 0Ir2rrRq5GN8wFA8smCvgnJnDVz5In3CFzD+BiCRn5YbxrwppRXOBsoL0OS2kfsqfcYx
- BBoA==
-X-Gm-Message-State: AOAM533HkRqb8BB/HYtFfawGzvBxQQ8AxGJzgdPsIhke/aYy5ek+MxMg
- eMsRNtTD6SLkygecBkYFy7iobCRch/xbcKZfupdKobyP/9IwFG4+
-X-Google-Smtp-Source: ABdhPJxfhpUEbHiR6s83gVTllLNqk39cWNqydgH7lew8RqSHe51oP6cOd8GC7s50DYI4Azq6PrCpeGtWuLkZ3XumN0Y=
-X-Received: by 2002:aca:3015:: with SMTP id w21mr12171834oiw.50.1640583427777; 
- Sun, 26 Dec 2021 21:37:07 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1n1kLB-0002Li-5t
+ for grub-devel@gnu.org; Mon, 27 Dec 2021 02:22:41 -0500
+Received: from ionic.de ([145.239.234.145]:56953 helo=mail.ionic.de)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1n1kL6-0007p0-DA
+ for grub-devel@gnu.org; Mon, 27 Dec 2021 02:22:40 -0500
+Authentication-Results: root24.eu; spf=softfail (domain owner 
+ discourages use of this host) smtp.mailfrom=ionic.de 
+ (client-ip=93.242.40.211; helo=p5df228d3.dip0.t-ipconnect.de; 
+ envelope-from=ionic@ionic.de; receiver=<UNKNOWN>)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ionic.de; s=default;
+ t=1640589750; bh=j4a5ECmb21eIDRqEirMWFgMMOc8coFXD+571ZN8qMIY=;
+ h=To:References:From:Subject:Date:In-Reply-To:From;
+ b=m758u7pmwSrvQ8Jog+kOjYKBQADuQAU1ud0ksqB07ur9n4HjMWrrstSIZ1wBJzVzH
+ u3wqwe8svpiiw9acYOGqvCiSDaBODg9Ut2xt1g+gAC76VPW1ZdSm9A4PZwkJRLwUio
+ nb4BJuJ/yRqh6L3QjWDKCROCpMnDh6jBr70nc5V8=
+Received: from [192.168.2.110] (p5df228d3.dip0.t-ipconnect.de [93.242.40.211])
+ by mail.ionic.de (Postfix) with ESMTPSA id 08667148721E;
+ Mon, 27 Dec 2021 07:22:29 +0000 (UTC)
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ youling 257 <youling257@gmail.com>
+References: <CAOzgRdY=ekTgPTczSh=q80GLC36wfsRxbXekovd2R3m-1zruXQ@mail.gmail.com>
+From: Mihai Moldovan <ionic@ionic.de>
+Subject: Re: is possible allow GRUB to mount ext4/f2fs filesystems that have
+ the casefold feature?
+Message-ID: <eac0db0a-3ec6-bd35-7002-48664155fbed@ionic.de>
+Date: Mon, 27 Dec 2021 08:22:28 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.13.0
 MIME-Version: 1.0
-From: youling 257 <youling257@gmail.com>
-Date: Mon, 27 Dec 2021 13:36:56 +0800
-Message-ID: <CAOzgRdY=ekTgPTczSh=q80GLC36wfsRxbXekovd2R3m-1zruXQ@mail.gmail.com>
-Subject: is possible allow GRUB to mount ext4/f2fs filesystems that have the
- casefold feature?
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="0000000000006fe90005d41a18f3"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::232
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::232;
- envelope-from=youling257@gmail.com; helo=mail-oi1-x232.google.com
-X-Spam_score_int: 3
-X-Spam_score: 0.3
-X-Spam_bar: /
-X-Spam_report: (0.3 / 5.0 requ) BAYES_05=-0.5, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_ENVFROM_END_DIGIT=0.25,
- FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+In-Reply-To: <CAOzgRdY=ekTgPTczSh=q80GLC36wfsRxbXekovd2R3m-1zruXQ@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="vVFkrVqpmxyh7jF1z02X2mEygD9vEqvWz"
+Received-SPF: pass client-ip=145.239.234.145; envelope-from=ionic@ionic.de;
+ helo=mail.ionic.de
+X-Spam_score_int: -34
+X-Spam_score: -3.5
+X-Spam_bar: ---
+X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-1.363,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 27 Dec 2021 01:13:14 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,28 +57,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Dec 2021 05:37:18 -0000
+X-List-Received-Date: Mon, 27 Dec 2021 07:22:41 -0000
 
---0000000000006fe90005d41a18f3
-Content-Type: text/plain; charset="UTF-8"
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--vVFkrVqpmxyh7jF1z02X2mEygD9vEqvWz
+Content-Type: multipart/mixed; boundary="xtJTeXIWID2GJHcTCk4Sldfsm8iMHPEhP";
+ protected-headers="v1"
+From: Mihai Moldovan <ionic@ionic.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ youling 257 <youling257@gmail.com>
+Message-ID: <eac0db0a-3ec6-bd35-7002-48664155fbed@ionic.de>
+Subject: Re: is possible allow GRUB to mount ext4/f2fs filesystems that have
+ the casefold feature?
+References: <CAOzgRdY=ekTgPTczSh=q80GLC36wfsRxbXekovd2R3m-1zruXQ@mail.gmail.com>
+In-Reply-To: <CAOzgRdY=ekTgPTczSh=q80GLC36wfsRxbXekovd2R3m-1zruXQ@mail.gmail.com>
 
-now, linux kernel ext4/f2fs filesystem can support casefold. i used this
-commond to format ext4 filesystem.
-
-mkfs.ext4 -F -O 64bit -L '' -E encoding=utf8 '/dev/block/nvme1n1p1'
-
-but grub can't found vmlinuz and initrd.img on casefold ext4 filesystem.
-
---0000000000006fe90005d41a18f3
-Content-Type: text/html; charset="UTF-8"
+--xtJTeXIWID2GJHcTCk4Sldfsm8iMHPEhP
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">now, linux kernel ext4/f2fs filesystem can support casefo=
-ld. i used this commond to format ext4 filesystem.<div dir=3D"auto"><br><di=
-v dir=3D"auto">mkfs.ext4 -F -O 64bit -L &#39;&#39; -E encoding=3Dutf8 &#39;=
-/dev/block/nvme1n1p1&#39;</div><div dir=3D"auto"><br></div><div dir=3D"auto=
-">but grub can&#39;t found vmlinuz and initrd.img on casefold ext4 filesyst=
-em.</div></div></div>
+* On 12/27/21 6:36 AM, youling 257 wrote:
+> now, linux kernel ext4/f2fs filesystem can support casefold. i used thi=
+s commond
+> to format ext4 filesystem.
+>=20
+> mkfs.ext4 -F -O 64bit -L '' -E encoding=3Dutf8 '/dev/block/nvme1n1p1'
+>=20
+> but grub can't found vmlinuz and initrd.img on casefold ext4 filesystem=
+=2E
 
---0000000000006fe90005d41a18f3--
+Since casefolding is an INCOMPAT feature (c.f.,
+https://elixir.bootlin.com/linux/latest/source/fs/ext4/ext4.h#L2034 ), an=
+d grub
+does not implement that feature, grub will not be able to read such a fil=
+e system.
+
+Feel free to implement the feature, patches welcome and the like.
+
+
+
+Mihai
+
+
+--xtJTeXIWID2GJHcTCk4Sldfsm8iMHPEhP--
+
+--vVFkrVqpmxyh7jF1z02X2mEygD9vEqvWz
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature"
+
+-----BEGIN PGP SIGNATURE-----
+
+wsF5BAABCAAjFiEEbhHQj3UzgcdE8cg8H9Yu2W4lOocFAmHJabQFAwAAAAAACgkQH9Yu2W4lOodN
+xA/+OCqtiFnzp56Y+SXwX5189/2AWZ0wzMHL0lFjUDegCSjdFhOFMSDb/EW3vf0KOSvs2zkaWpeJ
+ZsF+V3EpjGEHcT0KVbkL3TRIL6IjmSJcxuWipW9uR9c6Fg8rHC3Mi1Jo0gSgp+3f4EJLCNvG44Wb
+GfnQeCLbG3jFH3/kSGD4fiDQOrKH77O3pexWkavQY4jCXKwEWFVob3K5cGTEp/wtkskyK13fX8dn
+HopkLaJtHBlHZLtSSkAtrD0b73Dz57IvXe5RhhrxSMJDygWQK6XevauVmIBUlqgg2pdM5PSgoz60
+zezHPReL5W6NP2c6E8zcceezn8xYi23XwFajBbqy/L/+pVk8FC89D/H5ywJhQ+a4I9rNMg3xHiMC
+nq03enLjdRSLyf1VObIvESoQTl/bBf6C/AzKIiUIOQJO3AxDfYMwKd/5CsqmT3BtoEIEPvxETN37
+xi/eWTi/6afqwL+ksxK4LVcPVX25+oBunMqt34vQE+Aih3mN+IL8HMi17/6bSaUjj8uKU/QngOPF
+eHT2lvIXh1T1ociaGcW8EBrAotBtfCC0hVtKHRZ0qs7vcjZd6i6zwAfsBCB52YAsf7T4ki1ETCBa
+IXs+1MR5m1VUpjXKN3KHlY7EfEwhfzTHsyqIrR9NgPnGyDhl+89lrfylnhqJhAoLiiEqlEWQnLPF
+4M8=
+=5Y/A
+-----END PGP SIGNATURE-----
+
+--vVFkrVqpmxyh7jF1z02X2mEygD9vEqvWz--
 
