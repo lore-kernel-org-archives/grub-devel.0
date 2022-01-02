@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n3s9p-0007s7-Sp
-	for mharc-grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:45 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:41590)
+	id 1n3s9t-0007ys-9e
+	for mharc-grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:49 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41602)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n3s9n-0007mK-UB
- for grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:43 -0500
-Received: from [2607:f8b0:4864:20::f30] (port=39844
- helo=mail-qv1-xf30.google.com)
+ id 1n3s9p-0007pr-6C
+ for grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:45 -0500
+Received: from [2607:f8b0:4864:20::734] (port=44768
+ helo=mail-qk1-x734.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n3s9m-0002CN-D4
- for grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:43 -0500
-Received: by mail-qv1-xf30.google.com with SMTP id p12so3896556qvj.6
- for <grub-devel@gnu.org>; Sat, 01 Jan 2022 20:07:42 -0800 (PST)
+ id 1n3s9n-0002CZ-Pb
+ for grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:44 -0500
+Received: by mail-qk1-x734.google.com with SMTP id l11so28227310qke.11
+ for <grub-devel@gnu.org>; Sat, 01 Jan 2022 20:07:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=T6zrogphfmIDzIdQqdRE3fP5VoIixFIOuvuOhxpAzeQ=;
- b=VAvcxoFM+Ol3+5gakPCCSaTL/EycOMu12gskGaqInDqDs9NhoyQjaEX6bWJpVzyJRG
- p4ZWcg7LzEnux5tmExR32dHCNgJf7PGyZLohRlRi0Nz5/ySENp24ac607WiQkQxGiXpg
- swQ972WbEWpojKY4dMo4goM0YBmBPEWc3FW/x7pC8Qp3WghR+g49Es9LsIFm1dPinAmK
- xlWMhBmUfI3r+pPQhiM6Td2n3h/dpVBqOPeBMkgcG7xnYApmsMhnnv/FcfMW9VKBYSs1
- FDzIzepV/kn5X/3tXR6+pTrTKCfzGTXfCCtOmK1va2oSMUhEnH872IAiHejtCazYsXRS
- TriA==
+ bh=HAMxeJBEobY8qkTjFNPGE6p6Orp0aTsagR0Ex3FGA+M=;
+ b=qzlh0eEByfIDrFojJ8MloTBI+K8AUaDUdGs0P2cmOURWVhhdain3sBd+XwXaOtd0Qi
+ 5y2EFfkasEswBG2q3XVgbTmRe/8rOiH/p47SGsIX2RX1nZtunpVCj8KNnsLPThb//Z+4
+ yggLNSQ5DvB27S0mnG+YhN6kLZJPuPDjggE9Pg+nKLLdP7iq8jNAsMZhP2n5Gseh1FhM
+ mAbSNHq8I5i3vx2kJMkxRFbCppBgSROCAQmXRQqDtbYTiVEDmZmFU7kf4wnTOATosWtg
+ pQLc0oEH9jp+4znwm85lj+1NGEV/5MgrG36rc5DIebqur8dQGtQS2rJP4VeY10O9Si6l
+ xeqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=T6zrogphfmIDzIdQqdRE3fP5VoIixFIOuvuOhxpAzeQ=;
- b=GcFhTUrzlz4D5K9zbpoBm5Rw9LmDilReM1Gm+8Ch29W3rtW1rSDuszUMulfqYrUMBC
- PlsBAbx9OcA8RxK00bD89mJc4WhjHvj4iXp8JFTgnn5zrL5fUelElvep9HfxpAXAk3OA
- WU/QDQHYqWK84uFiVST/t8EEPGEH2klCuBGEGmSAbEBZyA2OMR7ITvG+JmHZL0beCn3k
- pZZiWiLTDsKXpsLuGiKt5airZZXVU+IiCj6B5PR+sddIgCrLU4HIe9Dr0/0wDDFO76Mz
- BlzEks7C/RGaZPtQqfAFvjO2a6yNN14dS02dyHb+ujwqxdemWgW+aZl50+XksbAD9lNu
- IHWA==
-X-Gm-Message-State: AOAM530jbDEO+cWbAFPwB/v+wctGu9hCO8xshqk+KYlnzPGmDctXyDB1
- 0o4PjQO8ycknlIzseir5Vj1Peg==
-X-Google-Smtp-Source: ABdhPJxy36V1y+7u8Sdqo5r24fwEZmysH2/dwWUSlm4U6Mbm1VoJrLA7rxsMSMffatMko82VmDNJqA==
-X-Received: by 2002:a05:6214:c2d:: with SMTP id
- a13mr37309436qvd.77.1641096461599; 
- Sat, 01 Jan 2022 20:07:41 -0800 (PST)
+ bh=HAMxeJBEobY8qkTjFNPGE6p6Orp0aTsagR0Ex3FGA+M=;
+ b=Kp1vNCw5pcOxQUztrIPYqGqGdGrwaynyq5Mg2iL5kkNAOf0Nfaj7KCT06yhOKm751D
+ cQQFY630pMYxgub+27oh8W/P7gxlLJoLjYL2ZrCEs+P1lST3JHMROgEmaDwHnInykhBk
+ Cn2qA3eP1nGGbtzfb8+H5QFdPNMt2cgKma7B8rG/xhY0JCVpLGk46UKoiMipm3Ybt6WQ
+ dHVCVIKDEhK29lTsT+YaTrxXeP/x70yXV/ZGvfA98I5fyMzfSOnCBJhdsvvQ2jxpY5Cj
+ HZkU7f+YujYJs7ptZ915MByDSEWswOKbXCXRO8kvGCbiaeuANhC7W7TJLDjxRjFDdny8
+ yKig==
+X-Gm-Message-State: AOAM531XnL1FaRDIZw6R0eVwzHZkPXK51Jrep4NWbmf7/xQqEj/lAM5Z
+ rIFW+6diUcdWX7noD/+G/v6CPd4n+QR0Bw==
+X-Google-Smtp-Source: ABdhPJy9a0ciZUPnnA+Hsdj3TwvHoWymtGjbinTfj+BOeATKG2kO1A0mIlGaVlc37JVE5d4rRMzmDg==
+X-Received: by 2002:a05:620a:440a:: with SMTP id
+ v10mr28212524qkp.520.1641096463074; 
+ Sat, 01 Jan 2022 20:07:43 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id 137sm22660725qkm.69.2022.01.01.20.07.40
+ by smtp.gmail.com with ESMTPSA id 137sm22660725qkm.69.2022.01.01.20.07.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 01 Jan 2022 20:07:41 -0800 (PST)
+ Sat, 01 Jan 2022 20:07:42 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 03/12] grub-shell: Only show grub-mkrescue output if it
- returns an error
-Date: Sat,  1 Jan 2022 22:07:13 -0600
-Message-Id: <c17da94e7c674ff1fd0aec73ead55e7b43e99829.1641095841.git.development@efficientek.com>
+Subject: [PATCH v2 04/12] grub-shell: Allow setting default timeout via
+ GRUB_SHELL_DEFAULT_TIMEOUT envvar
+Date: Sat,  1 Jan 2022 22:07:14 -0600
+Message-Id: <27717b949a48cd07d6c40b282663f8335fb63a0a.1641095841.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1641095841.git.development@efficientek.com>
 References: <cover.1641095841.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f30
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::734
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f30;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf30.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::734;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x734.google.com
 X-Spam_score_int: 8
 X-Spam_score: 0.8
 X-Spam_bar: /
@@ -81,71 +81,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Jan 2022 04:07:44 -0000
-
-The previous behavior ignored an error and the output from grub-mkrescue.
-This made it a pain to discover that grub-mkrescue was the reason that tests
-which rely on grub-shell were failing.  Even after discovering grub-mkrescue
-was the culprit, there was no output to indicate why it was failing.  It
-turns out that grub-mkrescue is a thin wrapper around xorriso. So if you do
-not have xorriso installed it will fail with an error message about not
-being able to find xorriso.
-
-This change will allow grub-mkrescue output to be written to stderr, only if
-grub-mkrescue fails.  If grub-mkrescue succeeds, there will be no output
-from grub-mkrescue so as not to interfere with the functioning of tests.
-This change should have no effect on the running of tests or other uses of
-grub-shell as it only modifies the error path.
-
-Also, if grub-mkrescue fails, the script exits early.  Since grub-shell
-needs the iso image created by grub-mkresue to boot the qemu instance, a
-failure here should be considered fatal.
+X-List-Received-Date: Sun, 02 Jan 2022 04:07:45 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-shell.in | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ tests/util/grub-shell.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-index 602b16f3e..9d8c417da 100644
+index 9d8c417da..e80471126 100644
 --- a/tests/util/grub-shell.in
 +++ b/tests/util/grub-shell.in
-@@ -60,6 +60,17 @@ Report bugs to <bug-grub@gnu.org>.
- EOF
- }
+@@ -211,7 +211,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	console=console;;
+ esac
  
-+# Exec given argv and only show its output on STDERR if it returns an
-+# error status.
-+exec_show_error () {
-+    v=`$@ 2>&1`
-+    ret=$?
-+    if [ "$ret" != 0 ]; then
-+        echo "$v" >&2
-+        exit $ret
-+    fi
-+}
-+
- . "${builddir}/grub-core/modinfo.sh"
- qemuopts="${GRUB_QEMU_OPTS}"
- serial_port=com0
-@@ -383,13 +394,15 @@ if test -z "$debug"; then
- fi
+-timeout=60
++timeout=${GRUB_SHELL_DEFAULT_TIMEOUT:-60}
+ mkimage_extra_arg=
  
- if [ x$boot != xnet ] && [ x$boot != xemu ]; then
--    pkgdatadir="@builddir@" "@builddir@/grub-mkrescue" "--output=${isofile}" "--override-directory=${builddir}/grub-core" \
-+    pkgdatadir="@builddir@" \
-+    exec_show_error "@builddir@/grub-mkrescue" "--output=${isofile}" \
-+	"--override-directory=${builddir}/grub-core" \
- 	--rom-directory="${rom_directory}" \
- 	--locale-directory="@srcdir@/po" \
- 	--themes-directory="@srcdir@/themes" \
- 	$mkimage_extra_arg ${mkrescue_args} \
- 	"/boot/grub/grub.cfg=${cfgfile}" "/boot/grub/testcase.cfg=${source}" \
--	${files} >/dev/null 2>&1
-+	${files} || exit $?
- fi
- if [ x$boot = xhd ]; then
-     if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
+ # Check the arguments.
 -- 
 2.27.0
 
