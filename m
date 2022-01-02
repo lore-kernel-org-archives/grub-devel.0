@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n3sA8-0008Eq-KF
-	for mharc-grub-devel@gnu.org; Sat, 01 Jan 2022 23:08:04 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:41666)
+	id 1n3sAB-0008Jt-3t
+	for mharc-grub-devel@gnu.org; Sat, 01 Jan 2022 23:08:07 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41696)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n3s9v-00080L-LU
- for grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:52 -0500
-Received: from [2607:f8b0:4864:20::f2e] (port=46739
- helo=mail-qv1-xf2e.google.com)
+ id 1n3s9y-000872-V1
+ for grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:56 -0500
+Received: from [2607:f8b0:4864:20::835] (port=38615
+ helo=mail-qt1-x835.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n3s9u-0002Dd-6N
- for grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:51 -0500
-Received: by mail-qv1-xf2e.google.com with SMTP id r6so27960423qvr.13
- for <grub-devel@gnu.org>; Sat, 01 Jan 2022 20:07:49 -0800 (PST)
+ id 1n3s9x-0002E8-5b
+ for grub-devel@gnu.org; Sat, 01 Jan 2022 23:07:54 -0500
+Received: by mail-qt1-x835.google.com with SMTP id 8so27394085qtx.5
+ for <grub-devel@gnu.org>; Sat, 01 Jan 2022 20:07:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=SB1zEtKutFFSX+KO2GENRyXvLiKEcleKE2Y28Rehz0Y=;
- b=MQUNtna3fAPSrXsBiCvQlk82CpmsxZ4pGHiCRHeQ5E20iSX8HKyIcUvoLdVHXJjom5
- 6mGjuw4oku696hyJqHL9blPWRRisgyczWJijvCLQj4ZPwc+FdZVtKn2bKNNYCxWTlFDb
- YgQ7IkpWgEKIUDz83U03+3rFa+SRtxxvKNlb6dUhZidcrywOfLdME3KjMyz3ru5a0UNu
- xCqjvJfJWLhX2PciEyd3h3vgzodiWuUxFwKmIxLzsUMq2SJTaxhqn1+elI2HdtIyRaJn
- 8Ux7eDg5dlfgvephtxHX89l7nL3S4x1AKJ0j6cbuiJ6bvSEav+48lgKpmysmNuZTvz+E
- Ndqw==
+ bh=867nntLcIJ3dMYhQXiKdqnk85V3a1oHsujc6T9uscDY=;
+ b=b3diNl5VnKlmFxzuHvyeJI0qdvi/OgCeHbuc0wzLdXFq92DmZvQxmU1lVzsSul+nfZ
+ vT/zEKK72y9FmUpkgREFFOl2Vdn92IHoFOdQB3uL1b9cTxxCVaj+0PZ15n9CTXDIl2Ni
+ mb/VDGO/WQWTcWbrVY4bzZtbMhHxy+TEVoKl362wpt2FpcUzCJcOMBbit21wru7r1Glj
+ F9cu88Y2eFmmTPhkedVLxWs/zqDMVW4xKX6tLqc6BD/4dtw42oKOua8t1FOPfVRboJSN
+ mDTsETovCBSdmQBQrGni67fPimoMMRwtwYUJUMQz04DREo3GbugOX8Skx815UtWgn5ub
+ 9Vdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=SB1zEtKutFFSX+KO2GENRyXvLiKEcleKE2Y28Rehz0Y=;
- b=D4fSMPCJ9yCmtocgnlu0AZVE/NGWJ4lEnu+hKdHsIYtzF9ZYaNaG5jZWR9LpYgLT89
- fSQrv78ZkYkJ3VfAbNcxhUXKdhjUDfiwUOzaRACpfMpFfMD2gtsG3b1Zs5WFKkuDzGEM
- xYJGppUQX6uIS8mvzIzvHXyC87YKlI0+HUwDJXV+VSSSOrR+UZIaQlB7eJp1VsOP0rCB
- YiYNQNwd66kJ4TAuoHB/aWZIv9vMkbtwkBmPFCdNxpkvZqwUV2Vv2yTTsvTphHX+SEfx
- pBGcXZb5Rro7NMqvQTYmKCirLmBcKSMxjvE2fO3OxkNU9VVWqIRLghGMTXmawA/oyPgB
- uVJA==
-X-Gm-Message-State: AOAM530yJTi+ksCvDdpbFsv69ZLY/GJAKmWFrQGWptPVqkZY5LS+jXlg
- VSHs/yeTV8apvWgCQuWeI2zfg1Q9STfOBA==
-X-Google-Smtp-Source: ABdhPJxcenqYe98QEuCr0i0ZNTwOMQBIAycORcdV4pWsmw8MvQ/AaXne9aOYQbnQrDhW2XCqcrib8g==
-X-Received: by 2002:ad4:4ee3:: with SMTP id dv3mr37192982qvb.8.1641096469510; 
- Sat, 01 Jan 2022 20:07:49 -0800 (PST)
+ bh=867nntLcIJ3dMYhQXiKdqnk85V3a1oHsujc6T9uscDY=;
+ b=Upv90NzORBDI4HnpacYDGh1orQrvYApdPL/O1M1LVjJifnpP5TsQ8ZEF2bf1KuMXTZ
+ VLqC6CwuJ8MMNcwbyRslptDPyluGMzeVynfHCS0Perhg0imBf3A15neBnL7lMaKqOD+9
+ nu0W2L95LWY6Kpz5TC6Aew1rUzSYQFh34Wh4ErZW7xs+cUNpT/JIb+qMmE/PGDvnb2sU
+ b/W1FGpc0c8MzneYHpd0ofp8RX++qjgoDdRj9ydtniWA//d5l3wIWKDdyRjscrYuYGjd
+ DDiKJbdTKRGPjuibdnju+T3OOs/sBKaHpXgCY3wH7kTiB/sw134M7q+HQWr+7522Oevw
+ 7kMA==
+X-Gm-Message-State: AOAM531Bx5ZIqIZtxcGVF5D+3nKEAfbkHUQzfsgPIojfBYtIyxqDKcn7
+ HtS0bzfUQAk1NYhDBLmeCu4fvQ==
+X-Google-Smtp-Source: ABdhPJwCSG7em5/Nx08EJFZa5vXUbxyaTPZoKxGc4TxwYgEY8xcXl2oCaF+3tDThG70tivBaHEGykw==
+X-Received: by 2002:ac8:7d90:: with SMTP id c16mr20444837qtd.500.1641096472363; 
+ Sat, 01 Jan 2022 20:07:52 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id 137sm22660725qkm.69.2022.01.01.20.07.47
+ by smtp.gmail.com with ESMTPSA id 137sm22660725qkm.69.2022.01.01.20.07.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 01 Jan 2022 20:07:49 -0800 (PST)
+ Sat, 01 Jan 2022 20:07:52 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 08/12] tests: Allow turning on shell tracing from
- environment variables
-Date: Sat,  1 Jan 2022 22:07:18 -0600
-Message-Id: <d82bb5b49ba6d062fdfe427ec696cb24550f4366.1641095841.git.development@efficientek.com>
+Subject: [PATCH v2 10/12] grub-shell: Only turn on qemu head when large debug
+ value is specified
+Date: Sat,  1 Jan 2022 22:07:20 -0600
+Message-Id: <20e3f04dbaf66207973358b56787146c0e66f12e.1641095841.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1641095841.git.development@efficientek.com>
 References: <cover.1641095841.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f2e
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::835
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2e;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x835.google.com
 X-Spam_score_int: 8
 X-Spam_score: 0.8
 X-Spam_bar: /
@@ -80,61 +80,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Jan 2022 04:07:52 -0000
+X-List-Received-Date: Sun, 02 Jan 2022 04:07:56 -0000
 
-This allows turning on shell tracing when its not practical or not possible
-to use commandline arguments. Turn on tracing when the envvar is an integer
-greater than 1, since these can log a lot of messages.
+There are several levels of debug and more may be added. But the qemu head
+should be one of the highest debug levels. Set debug to a high value of 10
+to turn on the head. We do not want to accidentally turn it on when adding
+a new debug level to the testing system.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-fs-tester.in | 2 ++
- tests/util/grub-shell.in     | 5 ++++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ tests/util/grub-shell.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index 2dcd09f5e..6b8028f9b 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -2,6 +2,8 @@
- 
- set -e
- 
-+[ "${GRUB_TEST_DEFAULT_DEBUG:-0}" -gt 1 ] && set -x
-+
- fs="$1"
- 
- GRUBFSTEST="@builddir@/grub-fstest"
 diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-index f4b733858..78f27339f 100644
+index eb8f43ff2..180917c52 100644
 --- a/tests/util/grub-shell.in
 +++ b/tests/util/grub-shell.in
-@@ -215,6 +215,7 @@ esac
+@@ -391,7 +391,7 @@ isofile="$work_directory/grub.iso"
+ test -z "$debug" || echo "GRUB ISO file: ${isofile}" >&2
+ test -z "$debug" || echo "GRUB ROM directory: ${rom_directory}" >&2
  
- timeout=${GRUB_SHELL_DEFAULT_TIMEOUT:-60}
- mkimage_extra_arg=
-+debug=${GRUB_SHELL_DEFAULT_DEBUG:-$GRUB_TEST_DEFAULT_DEBUG}
- 
- # Check the arguments.
- for option in "$@"; do
-@@ -234,7 +235,7 @@ for option in "$@"; do
-     --no-trim)
- 	trim=0 ;;
-     --debug)
--        debug=1 ;;
-+        debug=$((debug+1)) ;;
-     --modules=*)
- 	ms=`echo "$option" | sed -e 's/--modules=//' -e 's/,/ /g'`
- 	modules="$modules $ms" ;;
-@@ -319,6 +320,8 @@ for option in "$@"; do
-     esac
- done
- 
-+[ "${debug:-0}" -gt 1 ] && set -x
-+
- if [ "x${source}" = x ] ; then
-     tmpfile="$work_directory/testcase.cfg"
-     while read REPLY; do
+-if test -z "$debug"; then
++if test "${debug:-0}" -lt 10; then
+   qemuopts="${qemuopts} -nographic -monitor file:/dev/null"
+   # SeaBIOS 1.11.0 added support for VGA emulation over a serial port.  If
+   # this is configured in SeaBIOS, then -nographic causes some extra junk to
 -- 
 2.27.0
 
