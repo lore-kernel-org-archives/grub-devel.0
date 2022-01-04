@@ -1,71 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n4rZp-0007MD-PO
-	for mharc-grub-devel@gnu.org; Tue, 04 Jan 2022 16:42:41 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:59670)
+	id 1n4rdb-0000qu-3G
+	for mharc-grub-devel@gnu.org; Tue, 04 Jan 2022 16:46:35 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:60388)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n4rZl-0007Kz-Qn
- for grub-devel@gnu.org; Tue, 04 Jan 2022 16:42:37 -0500
-Received: from [2607:f8b0:4864:20::82c] (port=36478
- helo=mail-qt1-x82c.google.com)
+ id 1n4rdZ-0000qk-2T
+ for grub-devel@gnu.org; Tue, 04 Jan 2022 16:46:33 -0500
+Received: from [2607:f8b0:4864:20::72b] (port=42703
+ helo=mail-qk1-x72b.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n4rZi-0002Sb-R1
- for grub-devel@gnu.org; Tue, 04 Jan 2022 16:42:36 -0500
-Received: by mail-qt1-x82c.google.com with SMTP id m18so35105466qtk.3
- for <grub-devel@gnu.org>; Tue, 04 Jan 2022 13:42:33 -0800 (PST)
+ id 1n4rdX-0003oU-Bm
+ for grub-devel@gnu.org; Tue, 04 Jan 2022 16:46:32 -0500
+Received: by mail-qk1-x72b.google.com with SMTP id r139so35376300qke.9
+ for <grub-devel@gnu.org>; Tue, 04 Jan 2022 13:46:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=rYawYw0KtlVuKJhC88JuSGuXLuSaSj9vL5brBGohrOU=;
- b=QLJCRNJbKFLwmbRe0sNCzgZSNlt0EPO5P7lMzthbcQPEV3FtC9hl8JKtW1P93e6K7i
- XyBG6kJpXx8T/Qb9Ykm4cY9rO+/isHztb7iTKuwjiOrkdNNw2sOF43koxU07i/6zFi7m
- jXBP7DM0p3CDYrhFWl00PlIItk5twwxt+4gwVJPOoUtecXyi/R2HoYmOXwT4lMXFc6C6
- hyA+PRd8TnslkieZ+hBkPezH+5QJrkQhvhs7MXmUtdveIPFjNTs0IBZymfEy31zgRPPT
- pLVtR5NoW/ljHe5jET8TpecInIIC3UsRe3HAEp91Th2bKiCHvROUBWsyoZ4JSFKQ3n4R
- 6/Ow==
+ bh=h87aZ9/Yr5kiXo8PUEZxmCEiCW5ZdvQtsCAYw4xAnzk=;
+ b=TCs+zRV/YyQNV+y22vr2AOVo90gCIqzr4HFIs4wE05ApOno8OVoF+MX5Rm0sPmlpo8
+ ktVi6XCz211xuXi6Ond1mKtUoypoGn/B3sqIzl9ohu1cEfLaEkDmMOM6+t7zKPB6n06d
+ 6Zqf7a6r+VdHMMckJHBaQ3uxxrsb1x0s+VtEx17W/19t4Ex9o5KiOL3cB1Bf7CtixvNQ
+ M0b4+zpZilPf9gu3KODdA6qNXeNXpjry6PZNiSNfBEkNKKSw3WGnlxVRWmFpoHR+S6MS
+ 5p9bLAPRL48BwLPyNDvH64tiHx5/LpeVG703vIqd2TxtyEJAqOLwzh5O73F99clHWhP/
+ Uo+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=rYawYw0KtlVuKJhC88JuSGuXLuSaSj9vL5brBGohrOU=;
- b=cu4jtkGNSnE5iX0KcLkNMNmLyp3uVfl2a1EGzcDX8vfNtpGP9b8Lg5IkG6vfBdRjR6
- Q96Zc3bPHuiBvic/E/OmEuDkuwqduXTAA8B90UELYBM+dGrbKY7euNbH356w6Xk8M7jk
- pU/u+1HrKm9KDBRbOD917NzPjcxiMNkJkdEdmyyo0vrwtrU5Uiv+ynwX3MUPZN86q4vH
- sD+lz6ASfJK6myh7TtRoeqODkmf9gmlRCNKsM/NyWZbPLf8laGUmMzsoKphB9oUYowsr
- UXGIpHncFMbkacTjUKOE4YPKJrkK1xyxD326g4NROJh1zXmlVMiq9exuhEcGBkE3hONj
- oKzg==
-X-Gm-Message-State: AOAM5305gc14DlTSPg4hyJGrh1o6dByzg9LW3fkX5Ng71H4ukQSSCuLq
- wYsxNnsbAAyHq6W3sWmDXq1kYzPSpNHGAQ==
-X-Google-Smtp-Source: ABdhPJxW9GIKVGCyqTaj/djggmU0JXl/sz6AB1dmtPa37MH5sXFSkRfRwBrz3GSqatIvqZeAjDAmkA==
-X-Received: by 2002:a05:622a:58c:: with SMTP id
- c12mr46312712qtb.594.1641332553182; 
- Tue, 04 Jan 2022 13:42:33 -0800 (PST)
+ bh=h87aZ9/Yr5kiXo8PUEZxmCEiCW5ZdvQtsCAYw4xAnzk=;
+ b=tmb826Ux3G0gEkjMavPKaeMcj1wJIXdTs66C2tdGYrDtsP9LeydGLCPPB94WwBdXn+
+ vZk4gcjWdXwwk3EPfjzv+K8qJ9Sxt1CXL/pI8f6hm+TYuhNU9X2c9soOW6Fb6u/AWGYm
+ kaHAzf2zfsVW/YrzCZVrHXpEs7JjrJciTSRPi7KgEWfmV76bqgG7G/xM4BY+guRGgKjX
+ DC6C/AVWV8yd3zGpvRl369iwy2YeSJal7/t9LdQoC2Ze2JeFfdx1TlOo2CfpyvXZ/N6w
+ J74HahJpmZUhzvnFrezlo0a5rjRa399WCg2GFpoATNpHg29jP7Pe4QC30TKJX64g3+w1
+ UnHA==
+X-Gm-Message-State: AOAM533nUIwjyR+dQ+RAyxGcQ3G+KQsNe1HTtnAQuCUlTEXgq7nEEcxl
+ hLorAksHIaLc3o+naKGXSaNici0XlvShHw==
+X-Google-Smtp-Source: ABdhPJyEQBrkBXpR9s5gGGAn6Zh5ZDPae7H8YOBkMbYIZiCiOZYr5o4CJY2nchfxokH3BDNhMYTV9A==
+X-Received: by 2002:a05:620a:280d:: with SMTP id
+ f13mr37446052qkp.686.1641332790388; 
+ Tue, 04 Jan 2022 13:46:30 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id s3sm33124196qkp.93.2022.01.04.13.42.30
+ by smtp.gmail.com with ESMTPSA id u7sm34236081qkp.17.2022.01.04.13.46.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 04 Jan 2022 13:42:33 -0800 (PST)
-Date: Tue, 4 Jan 2022 15:42:22 -0600
+ Tue, 04 Jan 2022 13:46:30 -0800 (PST)
+Date: Tue, 4 Jan 2022 15:46:19 -0600
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
 Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>, Patrick Steinhardt
  <ps@pks.im>, John Lane <john@lane.uk.net>
-Subject: Re: [PATCH v8 3/7] cryptodisk: enable the backends to implement
- detached headers
-Message-ID: <20220104154222.142bd77e@crass-HP-ZBook-15-G2>
-In-Reply-To: <ee04480ba63a41ffff2ac55cfb985d0600a21ed8.1641092534.git.development@efficientek.com>
+Subject: Re: [PATCH v8 5/7] cryptodisk: enable the backends to implement key
+ files
+Message-ID: <20220104154619.2aa0a4bb@crass-HP-ZBook-15-G2>
+In-Reply-To: <ded97bfa385a301d51978a78f50f5846cc096d01.1641092534.git.development@efficientek.com>
 References: <cover.1641092534.git.development@efficientek.com>
- <ee04480ba63a41ffff2ac55cfb985d0600a21ed8.1641092534.git.development@efficientek.com>
+ <ded97bfa385a301d51978a78f50f5846cc096d01.1641092534.git.development@efficientek.com>
 Reply-To: Dmitry <reagentoo@gmail.com>
 X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82c
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::72b
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82c;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72b;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72b.google.com
 X-Spam_score_int: 29
 X-Spam_score: 2.9
 X-Spam_bar: ++
@@ -84,206 +84,155 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Jan 2022 21:42:38 -0000
+X-List-Received-Date: Tue, 04 Jan 2022 21:46:33 -0000
 
-This comes from Dmitry author of the previously submitted LUKS2 master
-key support. Since he's not on the list, I'm taking some of his
-response and re-posting it here (modified to be faithful to his
-original message) and will add him to future discussions on this.
-
-Glenn
+Also from Dmitry.
 
 On Tue, 4 Jan 2022 21:25:14 +0300
 Dmitry <reagentoo@gmail.com> wrote:
 
+> From: John Lane <john@lane.uk.net>
+> 
 > Signed-off-by: John Lane <john@lane.uk.net>
 > GNUtoo@cyberdimension.org: rebase, patch split, small fixes, commit message
 > Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-> development@efficientek.com: rebase, rework for cryptomount parameter passing
+> development@efficientek.com: rebase and rework to use cryptomount arg passing
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 > ---
->  grub-core/disk/cryptodisk.c | 15 ++++++++++++++-
->  grub-core/disk/geli.c       | 10 ++++++++++
->  grub-core/disk/luks.c       |  8 ++++++++
->  grub-core/disk/luks2.c      |  8 ++++++++
->  include/grub/cryptodisk.h   |  2 ++
->  include/grub/file.h         |  2 ++
->  6 files changed, 44 insertions(+), 1 deletion(-)
+>  grub-core/disk/cryptodisk.c | 83 +++++++++++++++++++++++++++++++++++++
+>  include/grub/cryptodisk.h   |  2 +
+>  include/grub/file.h         |  2 +
+>  3 files changed, 87 insertions(+)
 > 
 > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index 497097394..e90f680f0 100644
+> index e90f680f0..ea8ed20e2 100644
 > --- a/grub-core/disk/cryptodisk.c
 > +++ b/grub-core/disk/cryptodisk.c
-> @@ -42,6 +42,7 @@ static const struct grub_arg_option options[] =
->      {"all", 'a', 0, N_("Mount all."), 0, 0},
+> @@ -43,6 +43,9 @@ static const struct grub_arg_option options[] =
 >      {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
 >      {"password", 'p', 0, N_("Password to open volumes."), 0, ARG_TYPE_STRING},
-> +    {"header", 'H', 0, N_("Read header from file"), 0, ARG_TYPE_STRING},
+>      {"header", 'H', 0, N_("Read header from file"), 0, ARG_TYPE_STRING},
+> +    {"keyfile", 'k', 0, N_("Key file"), 0, ARG_TYPE_STRING},
+
+You have custom options --header, --keyfile. I suggest renaming in a
+similar 
+way as in cryptsetup(8) - --header, --key-file, (--master-key-file)
+
+> +    {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
+> +    {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
 >      {0, 0, 0, 0, 0, 0}
 >    };
 >  
-> @@ -1173,6 +1174,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
->        cargs.key_len = grub_strlen (state[3].arg);
+> @@ -1186,6 +1189,86 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>  	return grub_errno;
 >      }
 >  
-> +  if (state[4].set) /* Detached header */
+> +  if (state[5].set) /* keyfile */
 > +    {
-> +      if (state[0].set)
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +			   N_("Cannot use UUID lookup with detached header"));
+> +      const char *p = NULL;
+> +      grub_file_t keyfile;
+> +      int keyfile_offset;
+> +      grub_size_t requested_keyfile_size = 0;
 > +
-> +      cargs.hdr_file = grub_file_open (state[4].arg,
-> +			    GRUB_FILE_TYPE_CRYPTODISK_DETACHED_HEADER);
-> +      if (!cargs.hdr_file)
+> +
+> +      if (state[6].set) /* keyfile-offset */
+> +	{
+> +	  keyfile_offset = grub_strtoul (state[6].arg, &p, 0);
+> +
+> +	  if (grub_errno != GRUB_ERR_NONE)
+> +	    return grub_errno;
+> +
+> +	  if (*p != '\0')
+> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +			       N_("unrecognized number"));
+> +	}
+> +      else
+> +	{
+> +	  keyfile_offset = 0;
+> +	}
+> +
+> +      if (state[7].set) /* keyfile-size */
+> +	{
+> +	  requested_keyfile_size = grub_strtoul (state[7].arg, &p, 0);
+> +
+> +	  if (*p != '\0')
+> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +			       N_("unrecognized number"));
+> +
+> +	  if (grub_errno != GRUB_ERR_NONE)
+> +	    return grub_errno;
+> +
+> +	  if (requested_keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
+> +	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> +			      N_("Key file size exceeds maximum (%d)\n"),
+> +			      GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
+> +
+> +	  if (requested_keyfile_size == 0)
+> +	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> +			      N_("Key file size is 0\n"));
+> +	}
+> +
+> +      keyfile = grub_file_open (state[5].arg,
+> +				GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY);
+> +      if (!keyfile)
 > +	return grub_errno;
+> +
+> +      if (grub_file_seek (keyfile, keyfile_offset) == (grub_off_t)-1)
+> +	return grub_errno;
+> +
+> +      if (requested_keyfile_size)
+> +	{
+> +	  if (requested_keyfile_size > (keyfile->size - keyfile_offset))
+> +	    return grub_error (GRUB_ERR_FILE_READ_ERROR,
+> +			       N_("Keyfile is too small: "
+> +				  "requested %" PRIuGRUB_SIZE " bytes, "
+> +				  "but the file only has %" PRIuGRUB_UINT64_T
+> +				  " bytes.\n"),
+> +			       requested_keyfile_size,
+> +			       keyfile->size);
+> +
+> +	  cargs.key_len = requested_keyfile_size;
+> +	}
+> +      else
+> +	{
+> +	  cargs.key_len = keyfile->size - keyfile_offset;
+> +	}
+> +
+> +      cargs.key_data = grub_malloc (cargs.key_len);
+> +      if (!cargs.key_data)
+> +	return GRUB_ERR_OUT_OF_MEMORY;
+> +
+> +      if (grub_file_read (keyfile, cargs.key_data, cargs.key_len) != (grub_ssize_t) cargs.key_len)
+> +	return grub_error (GRUB_ERR_FILE_READ_ERROR,
+> +			   (N_("Error reading key file\n")));
 > +    }
 > +
 >    if (state[0].set) /* uuid */
 >      {
 >        int found_uuid;
-> @@ -1385,7 +1398,7 @@ GRUB_MOD_INIT (cryptodisk)
->  {
->    grub_disk_dev_register (&grub_cryptodisk_dev);
->    cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
-> -			      N_("[-p password] <SOURCE|-u UUID|-a|-b>"),
-> +			      N_("[-p password] [-H file] <SOURCE|-u UUID|-a|-b>"),
->  			      N_("Mount a crypto device."), options);
->    grub_procfs_register ("luks_script", &luks_script);
->  }
-> diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-> index 5b3a11881..0b8046746 100644
-> --- a/grub-core/disk/geli.c
-> +++ b/grub-core/disk/geli.c
-> @@ -52,6 +52,7 @@
->  #include <grub/dl.h>
->  #include <grub/err.h>
->  #include <grub/disk.h>
-> +#include <grub/file.h>
->  #include <grub/crypto.h>
->  #include <grub/partition.h>
->  #include <grub/i18n.h>
-> @@ -121,6 +122,7 @@ enum
->  
->  /* FIXME: support version 0.  */
->  /* FIXME: support big-endian pre-version-4 volumes.  */
-> +/* FIXME: support for detached headers.  */
->  /* FIXME: support for keyfiles.  */
->  /* FIXME: support for HMAC.  */
->  const char *algorithms[] = {
-> @@ -252,6 +254,10 @@ geli_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
->    grub_disk_addr_t sector;
->    grub_err_t err;
->  
-> +  /* Detached headers are not implemented yet */
-> +  if (cargs->hdr_file)
-> +    return NULL;
-> +
->    if (2 * GRUB_MD_SHA256->mdlen + 1 > GRUB_CRYPTODISK_MAX_UUID_LENGTH)
->      return NULL;
->  
-> @@ -412,6 +418,10 @@ geli_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_cryptomount_ar
->    if (cargs->key_data == NULL || cargs->key_len == 0)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "no key data");
->  
-> +  /* Detached headers are not implemented yet */
-> +  if (cargs->hdr_file)
-> +     return GRUB_ERR_NOT_IMPLEMENTED_YET;
-> +
->    if (dev->cipher->cipher->blocksize > GRUB_CRYPTO_MAX_CIPHER_BLOCKSIZE)
->      return grub_error (GRUB_ERR_BUG, "cipher block is too long");
->  
-> diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-> index d57257b3e..032a9db3c 100644
-> --- a/grub-core/disk/luks.c
-> +++ b/grub-core/disk/luks.c
-> @@ -75,6 +75,10 @@ luks_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
->    char hashspec[sizeof (header.hashSpec) + 1];
->    grub_err_t err;
->  
-> +  /* Detached headers are not implemented yet */
-> +  if (cargs->hdr_file)
-> +    return NULL;
-> +
->    if (cargs->check_boot)
->      return NULL;
->  
-> @@ -164,6 +168,10 @@ luks_recover_key (grub_disk_t source,
->    if (cargs->key_data == NULL || cargs->key_len == 0)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "no key data");
->  
-> +  /* Detached headers are not implemented yet */
-> +  if (cargs->hdr_file)
-> +     return GRUB_ERR_NOT_IMPLEMENTED_YET;
-> +
->    err = grub_disk_read (source, 0, 0, sizeof (header), &header);
->    if (err)
->      return err;
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index ccfacb63a..567368f11 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -353,6 +353,10 @@ luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
->    char uuid[sizeof (header.uuid) + 1];
->    grub_size_t i, j;
->  
-> +  /* Detached headers are not implemented yet */
-> +  if (cargs->hdr_file)
-> +    return NULL;
-> +
->    if (cargs->check_boot)
->      return NULL;
->  
-> @@ -560,6 +564,10 @@ luks2_recover_key (grub_disk_t source,
->    if (cargs->key_data == NULL || cargs->key_len == 0)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "no key data");
->  
-> +  /* Detached headers are not implemented yet */
-> +  if (cargs->hdr_file)
-> +     return GRUB_ERR_NOT_IMPLEMENTED_YET;
-> +
->    ret = luks2_read_header (source, &header);
->    if (ret)
->      return ret;
 > diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-> index c6524c9ea..9fe451de9 100644
+> index 9fe451de9..d94df68b6 100644
 > --- a/include/grub/cryptodisk.h
 > +++ b/include/grub/cryptodisk.h
-> @@ -20,6 +20,7 @@
->  #define GRUB_CRYPTODISK_HEADER	1
+> @@ -62,6 +62,8 @@ typedef enum
+>  #define GRUB_CRYPTODISK_MAX_KEYLEN 128
+>  #define GRUB_CRYPTODISK_MAX_PASSPHRASE 256
 >  
->  #include <grub/disk.h>
-> +#include <grub/file.h>
->  #include <grub/crypto.h>
->  #include <grub/list.h>
->  #ifdef GRUB_UTIL
-> @@ -77,6 +78,7 @@ struct grub_cryptomount_args
->    grub_uint8_t *key_data;
->    /* recover_key: Length of key_data */
->    grub_size_t key_len;
-> +  grub_file_t hdr_file;
-
-You pass the external header in the file using grub_file_t.
-Wouldn't it be better to use grub_disk_t for this? This will greatly
-shorten the code.
-You don't have to change the code of the luks2_read_header() and
-luks2_scan() functions.
-Plus it will give more flexibility to the user. Optionally, the user
-can use a separate disk for the header, or open the file with "loopback
-hdr_loop (...)/path/to/hdr"
-
->  };
->  typedef struct grub_cryptomount_args *grub_cryptomount_args_t;
+> +#define GRUB_CRYPTODISK_MAX_KEYFILE_SIZE 8192
+> +
+>  struct grub_cryptodisk;
 >  
+>  typedef gcry_err_code_t
 > diff --git a/include/grub/file.h b/include/grub/file.h
-> index 31567483c..3a3c49a04 100644
+> index 3a3c49a04..2d5d16cd2 100644
 > --- a/include/grub/file.h
 > +++ b/include/grub/file.h
-> @@ -90,6 +90,8 @@ enum grub_file_type
->      GRUB_FILE_TYPE_FONT,
->      /* File holding encryption key for encrypted ZFS.  */
+> @@ -92,6 +92,8 @@ enum grub_file_type
 >      GRUB_FILE_TYPE_ZFS_ENCRYPTION_KEY,
-> +    /* File holding the encryption metadata header */
-> +    GRUB_FILE_TYPE_CRYPTODISK_DETACHED_HEADER,
+>      /* File holding the encryption metadata header */
+>      GRUB_FILE_TYPE_CRYPTODISK_DETACHED_HEADER,
+> +    /* File holding the encryption key */
+> +    GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY,
 >      /* File we open n grub-fstest.  */
 >      GRUB_FILE_TYPE_FSTEST,
 >      /* File we open n grub-mount.  */
