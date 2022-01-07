@@ -1,41 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n5kod-0003Rd-S2
-	for mharc-grub-devel@gnu.org; Fri, 07 Jan 2022 03:41:39 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:38154)
+	id 1n5kof-0003UM-2v
+	for mharc-grub-devel@gnu.org; Fri, 07 Jan 2022 03:41:41 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:38162)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1n5kOD-0006eR-EK
+ id 1n5kOD-0006ea-Tj
  for grub-devel@gnu.org; Fri, 07 Jan 2022 03:14:21 -0500
-Received: from mail.loongson.cn ([114.242.206.163]:45792 helo=loongson.cn)
+Received: from mail.loongson.cn ([114.242.206.163]:45812 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1n5kOA-0006GA-GZ
+ (envelope-from <wuxiaotian@loongson.cn>) id 1n5kOB-0006GO-8r
  for grub-devel@gnu.org; Fri, 07 Jan 2022 03:14:21 -0500
 Received: from localhost.localdomain (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9Cxq+hT9tdh9WgAAA--.1792S2;
- Fri, 07 Jan 2022 16:14:11 +0800 (CST)
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9Cxq+hT9tdh9WgAAA--.1792S3;
+ Fri, 07 Jan 2022 16:14:12 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
-Cc: git@xen0n.name
-Subject: Add LoongArch support
-Date: Fri,  7 Jan 2022 16:13:13 +0800
-Message-Id: <20220107081320.55836-1-wuxiaotian@loongson.cn>
+Cc: git@xen0n.name, Xiaotian Wu <wuxiaotian@loongson.cn>,
+ Zhou Yang <zhouyang@loongson.cn>
+Subject: [PATCH 1/8] PE: Add LoongArch definitions
+Date: Fri,  7 Jan 2022 16:13:14 +0800
+Message-Id: <20220107081320.55836-2-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20220107081320.55836-1-wuxiaotian@loongson.cn>
+References: <20220107081320.55836-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf9Cxq+hT9tdh9WgAAA--.1792S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
- VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUUUUUUUUU
- =
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQATCF3QvOoJfwAAs3
+X-CM-TRANSID: AQAAf9Cxq+hT9tdh9WgAAA--.1792S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxCw4DGr17JF1DAr4kJw4xJFb_yoW5Jw48pF
+ 1xAr9ayryUJw4xuw1fKFyxK39Iqw4ktasrWa48W3yjv3WDGw1kX3s7WFW5t3WUJFn5Gr43
+ Ka4fGw1UZFWq9rDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQATCF3QvOoJfwABs2
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001, UPPERCASE_50_75=0.008 autolearn=no autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Fri, 07 Jan 2022 03:41:32 -0500
+X-Mailman-Approved-At: Fri, 07 Jan 2022 03:41:39 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,17 +51,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Jan 2022 08:14:21 -0000
+X-List-Received-Date: Fri, 07 Jan 2022 08:14:22 -0000
 
-LoongArch is a new Loongson 3A5000 CPU instruction set, you can read documents[1] or visit the development community[2] to get more information.
+Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
+---
+ include/grub/efi/pe32.h | 36 ++++++++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
 
-[1]: https://loongson.github.io/LoongArch-Documentation/README-EN.html
-[2]: https://github.com/loongson
-
-This patch series will add the basic support for Loongarch architecture, it can compile on LoongArch and display the GRUB UI.
-
-Please review the patches, thank you.
-
-
+diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+index 0ed8781f0..de56edef6 100644
+--- a/include/grub/efi/pe32.h
++++ b/include/grub/efi/pe32.h
+@@ -77,6 +77,8 @@ struct grub_pe32_coff_header
+ #define GRUB_PE32_MACHINE_X86_64		0x8664
+ #define GRUB_PE32_MACHINE_ARMTHUMB_MIXED	0x01c2
+ #define GRUB_PE32_MACHINE_ARM64			0xAA64
++#define GRUB_PE32_MACHINE_LOONGARCH32		0x6232
++#define GRUB_PE32_MACHINE_LOONGARCH64		0x6264
+ #define GRUB_PE32_MACHINE_RISCV32		0x5032
+ #define GRUB_PE32_MACHINE_RISCV64		0x5064
+ 
+@@ -283,22 +285,24 @@ struct grub_pe32_fixup_block
+ 
+ #define GRUB_PE32_FIXUP_ENTRY(type, offset)	(((type) << 12) | (offset))
+ 
+-#define GRUB_PE32_REL_BASED_ABSOLUTE	0
+-#define GRUB_PE32_REL_BASED_HIGH	1
+-#define GRUB_PE32_REL_BASED_LOW		2
+-#define GRUB_PE32_REL_BASED_HIGHLOW	3
+-#define GRUB_PE32_REL_BASED_HIGHADJ	4
+-#define GRUB_PE32_REL_BASED_MIPS_JMPADDR 5
+-#define GRUB_PE32_REL_BASED_ARM_MOV32A  5
+-#define GRUB_PE32_REL_BASED_RISCV_HI20	5
+-#define GRUB_PE32_REL_BASED_SECTION	6
+-#define GRUB_PE32_REL_BASED_REL		7
+-#define GRUB_PE32_REL_BASED_ARM_MOV32T  7
+-#define GRUB_PE32_REL_BASED_RISCV_LOW12I 7
+-#define GRUB_PE32_REL_BASED_RISCV_LOW12S 8
+-#define GRUB_PE32_REL_BASED_IA64_IMM64	9
+-#define GRUB_PE32_REL_BASED_DIR64	10
+-#define GRUB_PE32_REL_BASED_HIGH3ADJ	11
++#define GRUB_PE32_REL_BASED_ABSOLUTE		0
++#define GRUB_PE32_REL_BASED_HIGH		1
++#define GRUB_PE32_REL_BASED_LOW			2
++#define GRUB_PE32_REL_BASED_HIGHLOW		3
++#define GRUB_PE32_REL_BASED_HIGHADJ		4
++#define GRUB_PE32_REL_BASED_MIPS_JMPADDR	5
++#define GRUB_PE32_REL_BASED_ARM_MOV32A  	5
++#define GRUB_PE32_REL_BASED_RISCV_HI20		5
++#define GRUB_PE32_REL_BASED_SECTION		6
++#define GRUB_PE32_REL_BASED_REL			7
++#define GRUB_PE32_REL_BASED_ARM_MOV32T  	7
++#define GRUB_PE32_REL_BASED_RISCV_LOW12I	7
++#define GRUB_PE32_REL_BASED_RISCV_LOW12S	8
++#define GRUB_PE32_REL_BASED_LOONGARCH32_MARK_LA	8
++#define GRUB_PE32_REL_BASED_LOONGARCH64_MARK_LA	8
++#define GRUB_PE32_REL_BASED_IA64_IMM64		9
++#define GRUB_PE32_REL_BASED_DIR64		10
++#define GRUB_PE32_REL_BASED_HIGH3ADJ		11
+ 
+ struct grub_pe32_symbol
+ {
+-- 
+2.32.0
 
 
