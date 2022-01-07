@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n5koq-0003aT-52
-	for mharc-grub-devel@gnu.org; Fri, 07 Jan 2022 03:41:52 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:38176)
+	id 1n5kor-0003bM-K9
+	for mharc-grub-devel@gnu.org; Fri, 07 Jan 2022 03:41:53 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:38158)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1n5kOE-0006ey-Nr
- for grub-devel@gnu.org; Fri, 07 Jan 2022 03:14:22 -0500
-Received: from mail.loongson.cn ([114.242.206.163]:45874 helo=loongson.cn)
+ id 1n5kOD-0006eZ-QP
+ for grub-devel@gnu.org; Fri, 07 Jan 2022 03:14:21 -0500
+Received: from mail.loongson.cn ([114.242.206.163]:45842 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1n5kOC-0006Gx-QQ
- for grub-devel@gnu.org; Fri, 07 Jan 2022 03:14:22 -0500
+ (envelope-from <wuxiaotian@loongson.cn>) id 1n5kOB-0006GU-9t
+ for grub-devel@gnu.org; Fri, 07 Jan 2022 03:14:21 -0500
 Received: from localhost.localdomain (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9Cxq+hT9tdh9WgAAA--.1792S6;
- Fri, 07 Jan 2022 16:14:18 +0800 (CST)
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9Cxq+hT9tdh9WgAAA--.1792S4;
+ Fri, 07 Jan 2022 16:14:14 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, Xiaotian Wu <wuxiaotian@loongson.cn>,
  Zhou Yang <zhouyang@loongson.cn>
-Subject: [PATCH 4/8] LoongArch: Add early startup code
-Date: Fri,  7 Jan 2022 16:13:17 +0800
-Message-Id: <20220107081320.55836-5-wuxiaotian@loongson.cn>
+Subject: [PATCH 2/8] Add LoongArch definitions
+Date: Fri,  7 Jan 2022 16:13:15 +0800
+Message-Id: <20220107081320.55836-3-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20220107081320.55836-1-wuxiaotian@loongson.cn>
 References: <20220107081320.55836-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf9Cxq+hT9tdh9WgAAA--.1792S6
-X-Coremail-Antispam: 1UD129KBjvJXoW7CF4kJFWfur43uF4UWr15urg_yoW8Xw43pr
- W3urn3Ka1xGFy3Gws3GrWUAF13AF4rGFnIqFW3Gws8Jr13tF10q3ZYqF1fKayxA3yIkF4j
- vFnxZFZrKan3AFJanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: AQAAf9Cxq+hT9tdh9WgAAA--.1792S4
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF4kJFWkCryxXF17WFy5XFb_yoW8WFyxpr
+ nrZFyrta1jkFs7u3WaqFn5t3W3XFy0vFWUJrWUXw48ta1DJ34xCw13Ww43KayUWrZYk34f
+ X39Yqw15GasrXrDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQATCF3QvOoJiAAAsA
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQATCF3QvOoJggAAsK
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -39,7 +39,7 @@ X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Fri, 07 Jan 2022 03:41:46 -0500
+X-Mailman-Approved-At: Fri, 07 Jan 2022 03:41:40 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,50 +56,50 @@ X-List-Received-Date: Fri, 07 Jan 2022 08:14:22 -0000
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
 ---
- grub-core/kern/loongarch64/efi/startup.S | 34 ++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 grub-core/kern/loongarch64/efi/startup.S
+ include/grub/elf.h | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/grub-core/kern/loongarch64/efi/startup.S b/grub-core/kern/loongarch64/efi/startup.S
-new file mode 100644
-index 000000000..34b55a8b3
---- /dev/null
-+++ b/grub-core/kern/loongarch64/efi/startup.S
-@@ -0,0 +1,34 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2021 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
+diff --git a/include/grub/elf.h b/include/grub/elf.h
+index c478933ee..1c8d4f5d5 100644
+--- a/include/grub/elf.h
++++ b/include/grub/elf.h
+@@ -248,6 +248,7 @@ typedef struct
+ #define EM_NUM		95
+ #define EM_AARCH64	183		/* ARM 64-bit architecture */
+ #define EM_RISCV	243		/* RISC-V */
++#define EM_LOONGARCH	258		/* LoongArch */
+ 
+ /* If it is necessary to assign new unofficial EM_* values, please
+    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
+@@ -2531,6 +2532,28 @@ typedef Elf32_Addr Elf32_Conflict;
+ #define R_RISCV_SET32           56
+ #define R_RISCV_32_PCREL        57
+ 
++/* LoongArch relocations */
++#define R_LARCH_NONE			      0
++#define R_LARCH_64			      2
++#define R_LARCH_MARK_LA			      20
++#define R_LARCH_SOP_PUSH_PCREL		      22
++#define R_LARCH_SOP_PUSH_ABSOLUTE	      23
++#define R_LARCH_SOP_PUSH_PLT_PCREL	      29
++#define R_LARCH_SOP_SUB			      32
++#define R_LARCH_SOP_SL			      33
++#define R_LARCH_SOP_SR			      34
++#define R_LARCH_SOP_ADD			      35
++#define R_LARCH_SOP_AND			      36
++#define R_LARCH_SOP_IF_ELSE		      37
++#define R_LARCH_SOP_POP_32_S_10_5	      38
++#define R_LARCH_SOP_POP_32_U_10_12	      39
++#define R_LARCH_SOP_POP_32_S_10_12	      40
++#define R_LARCH_SOP_POP_32_S_10_16	      41
++#define R_LARCH_SOP_POP_32_S_10_16_S2	      42
++#define R_LARCH_SOP_POP_32_S_5_20	      43
++#define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
++#define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
 +
-+#include <grub/symbol.h>
-+
-+	.file 	"startup.S"
-+	.text
-+
-+FUNCTION(_start)
-+	/*
-+	 *  EFI_SYSTEM_TABLE and EFI_HANDLE are passed in $a1/$a0.
-+	 */
-+
-+	la 		$a2, EXT_C(grub_efi_image_handle)
-+	st.d		$a0, $a2, 0
-+	la		$a2, EXT_C(grub_efi_system_table)
-+	st.d		$a1, $a2, 0
-+
-+	bl		EXT_C(grub_main)
+ #ifdef GRUB_TARGET_WORDSIZE
+ #if GRUB_TARGET_WORDSIZE == 32
+ 
 -- 
 2.32.0
 
