@@ -1,52 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n66pQ-0001xK-04
-	for mharc-grub-devel@gnu.org; Sat, 08 Jan 2022 03:11:56 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:40124)
+	id 1n6MvL-0004AO-KH
+	for mharc-grub-devel@gnu.org; Sat, 08 Jan 2022 20:23:07 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:37126)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n66pN-0001nU-6Z
- for grub-devel@gnu.org; Sat, 08 Jan 2022 03:11:53 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:58477)
+ (Exim 4.90_1) (envelope-from <sbalousek@wickedloop.com>)
+ id 1n6MvK-0004AG-BR
+ for grub-devel@gnu.org; Sat, 08 Jan 2022 20:23:06 -0500
+Received: from mail2.cableone.syn-alias.com ([69.168.106.66]:46916
+ helo=mail.cableone.net)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n66pK-0007wD-4G
- for grub-devel@gnu.org; Sat, 08 Jan 2022 03:11:52 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n66oy-001MPR-CP; Sat, 08 Jan 2022 09:11:28 +0100
-Received: from dynamic-078-055-208-212.78.55.pool.telefonica.de
- ([78.55.208.212] helo=[192.168.1.7])
- by inpost2.zedat.fu-berlin.de (Exim 4.94) with esmtpsa (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1n66oy-000Ra9-5o; Sat, 08 Jan 2022 09:11:28 +0100
-Message-ID: <da2696fa-fc96-9f8a-e243-091b99b70aa6@physik.fu-berlin.de>
-Date: Sat, 8 Jan 2022 09:11:27 +0100
+ (Exim 4.90_1) (envelope-from <sbalousek@wickedloop.com>)
+ id 1n6MvI-00044t-JY
+ for grub-devel@gnu.org; Sat, 08 Jan 2022 20:23:06 -0500
+X-Authed-Username: c2JhbG91c2VrQGNhYmxlb25lLm5ldA==
+Authentication-Results: smtp02.lapis.bos.sync.lan
+ smtp.user=sbalousek@cableone.net; auth=pass (LOGIN)
+Received: from [24.117.60.89] ([24.117.60.89:51124] helo=wickedloop.com)
+ by mail.cableone.net (envelope-from <sbalousek@wickedloop.com>)
+ (ecelerity 3.6.25.56547 r(Core:3.6.25.0)) with ESMTPSA
+ (cipher=DHE-RSA-AES128-GCM-SHA256) 
+ id 0B/F1-29959-6F83AD16; Sat, 08 Jan 2022 20:23:02 -0500
+From: Stephen Balousek <sbalousek@wickedloop.com>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+ Stephen Balousek <sbalousek@wickedloop.com>
+Subject: [PATCH v2] http: Allow use of non-standard TCP/IP ports
+Date: Sat,  8 Jan 2022 18:22:47 -0700
+Message-Id: <20220109012247.19808-1-sbalousek@wickedloop.com>
+In-Reply-To: <20211103152852.dn2fkfdom3s5p4sp@tomti.i.net-space.pl>
+References: <20211103152852.dn2fkfdom3s5p4sp@tomti.i.net-space.pl>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.4.1
-Subject: Re: Powerpc grub_func_test never exits
-Content-Language: en-US
-To: development@efficientek.com, grub-devel@gnu.org,
- Daniel Axtens <dja@axtens.net>
-Cc: Daniel Kiper <dkiper@net-space.pl>
-References: <20220107183404.6f44d9ba@crass-HP-ZBook-15-G2>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-In-Reply-To: <20220107183404.6f44d9ba@crass-HP-ZBook-15-G2>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 78.55.208.212
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -83
-X-Spam_score: -8.4
-X-Spam_bar: --------
-X-Spam_report: (-8.4 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-4.199,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-Vade-Verdict: clean
+X-Vade-Analysis-1: gggruggvucftvghtrhhoucdtuddrgedvuddrudegiedgfeegucetufdoteggodetrfdotffvucfrrhho
+X-Vade-Analysis-2: fhhilhgvmecuufgjpfetvefqtfdpuffrmfdpgffpggdquffrmfdpqfgfvfenuceurghilhhouhhtmecu
+X-Vade-Analysis-3: fedtudenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhephffvufffkfgjfhgggfes
+X-Vade-Analysis-4: tdekredttddttdenucfhrhhomhepufhtvghphhgvnhcuuegrlhhouhhsvghkuceoshgsrghlohhushgv
+X-Vade-Analysis-5: khesfihitghkvggulhhoohhprdgtohhmqeenucggtffrrghtthgvrhhnpeffieehtdffjeffiefhgedt
+X-Vade-Analysis-6: teduteehtdeiueeffeehvdefvdfftdetjeeiiedvffenucffohhmrghinhepfihitghkvggulhhoohhp
+X-Vade-Analysis-7: rdgtohhmpdgvgigrmhhplhgvrdgtohhmnecukfhppedvgedruddujedriedtrdekleenucevlhhushht
+X-Vade-Analysis-8: vghrufhiiigvpedtnecurfgrrhgrmhepihhnvghtpedvgedruddujedriedtrdekledphhgvlhhopeif
+X-Vade-Analysis-9: ihgtkhgvughlohhophdrtghomhdpmhgrihhlfhhrohhmpehssggrlhhouhhsvghkseifihgtkhgvughl
+X-Vade-Analysis-10: ohhophdrtghomhdprhgtphhtthhopehgrhhusgdquggvvhgvlhesghhnuhdrohhrghdprhgtphhtthho
+X-Vade-Analysis-11: pegukhhiphgvrhesnhgvthdqshhprggtvgdrphhlpdhmthgrhhhoshhtpehsmhhtphdrlhgrphhishdr
+X-Vade-Analysis-12: sghoshdrshihnhgtrdhlrghnpdhnsggprhgtphhtthhopedvpdgruhhthhgpuhhsvghrpehssggrlhho
+X-Vade-Analysis-13: uhhsvghksegtrggslhgvohhnvgdrnhgvth
+X-Vade-Client: LAPIS
+Received-SPF: none client-ip=69.168.106.66;
+ envelope-from=sbalousek@wickedloop.com; helo=mail.cableone.net
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -59,36 +65,154 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Jan 2022 08:11:53 -0000
+X-List-Received-Date: Sun, 09 Jan 2022 01:23:06 -0000
 
-Hi Glenn!
+Allow the use of HTTP servers listening on ports other 80. This is done
+with an extension to the http notation:
 
-On 1/8/22 01:34, Glenn Washburn wrote:
-> I've attached an iso that will reproduce this issue in Debian's QEMU
-> 5.2 and 6.1. The QEMU command to run is (not all options may be needed):
-> 
-> $ qemu-system-ppc -M mac99,via=pmu -m 2048M -nographic -monitor
->     file:/dev/null -fw_cfg name=etc/sercon-port,string=0 -serial null
->     -serial file:/dev/stdout -hda grub.iso -boot c
-> 
-> This issue is not present in other QEMU tests, which could indicate a
-> GRUB issue. But if so, it doesn't seem to present itself on any other
-> target that I've been testing. I suspect there's a bug in GRUB that is
-> PPC specific that corrupts firmware memory such that halt doesn't
-> happen.
-> 
-> I'm curious how this would behave on real hardware, does it still hang?
+  (http[,server[,port]])
 
-I'm not at home at the moment, but I will be glad to burn this to a CD-R
-and run it on my iBook G4 and report the results back. That will most
-probably happen on Monday.
+ - or -
 
-Adrian
+  (http[,server[:port]])
 
+Signed-off-by: Stephen Balousek <sbalousek@wickedloop.com>
+---
+
+Hi Daniel,
+
+Happy New Year!
+
+I apologize for the long delay. I really wanted to test the changes
+for an HTTP server over IPv6, but not knowing much about setting up an
+IPv6 network made for a pretty steep learning curve! Anyway, please
+find attached a new version of the patch for allowing the use of
+non-standard HTTP server ports.
+
+I added some comments to the code for parsing the port number from an
+IPv6 address, and added relevant examples to the INFO document.
+
+Also, you mentioned:
+
+    I think it should be "port_number == GRUB_ULONG_MAX" instead of
+    "port_number == 0" here.
+
+I took a closer look at  grub_strtoul() and that function actually
+returns zero (0) when a non-numeric value is encounteded in the
+string. So, functionally, I think these changes are correct.
+
+Thank you for your patience and all the help!
+- Steve
+
+
+ docs/grub.texi       | 33 +++++++++++++++++++++++++++++++++
+ grub-core/net/http.c | 39 +++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 70 insertions(+), 2 deletions(-)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index f8b4b3b21..a95d86f95 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3004,6 +3004,39 @@ environment variable @samp{net_default_server} is used.
+ Before using the network drive, you must initialize the network.
+ @xref{Network}, for more information.
+ 
++For the @samp{http} network protocol, @code{@var{server}} may specify a
++port number other than the default value of @samp{80}. The server name
++and port number are separated by either @samp{,} or @samp{:}.
++For IPv6 addresses, the server name and port number may only be separated
++by @samp{,}.
++
++@itemize @bullet
++@item
++@code{(http,@var{server},@var{port})}
++
++@item
++@code{(http,@var{server}:@var{port})}
++@end itemize
++
++These examples all reference an @samp{http} server at address
++@samp{192.168.0.100} listening on the non-standard port of @samp{3000}.
++In these examples, the DNS name @samp{grub.example.com} is resolved
++to @samp{192.168.0.100}.
++
++@example
++(http,grub.example.com,3000)
++(http,grub.example.com:3000)
++(http,192.168.0.100,3000)
++(http,192.168.0.100:3000)
++@end example
++
++Referencing an @samp{http} server over IPv6 on the non-standard
++port of @samp{3000} would look like this:
++
++@example
++(http,2001:dead:beef::1,3000)
++@end example
++
+ If you boot GRUB from a CD-ROM, @samp{(cd)} is available. @xref{Making
+ a GRUB bootable CD-ROM}, for details.
+ 
+diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+index b616cf40b..f457cd010 100644
+--- a/grub-core/net/http.c
++++ b/grub-core/net/http.c
+@@ -312,6 +312,9 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+   int i;
+   struct grub_net_buff *nb;
+   grub_err_t err;
++  char *server_name;
++  char *port_string;
++  unsigned long port_number;
+ 
+   nb = grub_netbuff_alloc (GRUB_NET_TCP_RESERVE_SIZE
+ 			   + sizeof ("GET ") - 1
+@@ -390,10 +393,42 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+   grub_netbuff_put (nb, 2);
+   grub_memcpy (ptr, "\r\n", 2);
+ 
+-  data->sock = grub_net_tcp_open (file->device->net->server,
+-				  HTTP_PORT, http_receive,
++  port_string = grub_strrchr (file->device->net->server, ',');
++  if (port_string == NULL)
++    {
++      /* If ',port' is not found in the http server string, look for ':port' */
++      port_string = grub_strrchr (file->device->net->server, ':');
++      /* For IPv6 addresses, the ':port' syntax is not supported and ',port' must be used. */
++      if (port_string != NULL && grub_strchr (file->device->net->server, ':') != port_string)
++	  port_string = NULL;
++    }
++  if (port_string != NULL)
++    {
++      port_number = grub_strtoul (port_string + 1, 0, 10);
++      if (port_number == 0 && grub_errno == GRUB_ERR_BAD_NUMBER)
++	  return grub_error (GRUB_ERR_BAD_NUMBER, N_("non-numeric or invalid port number `%s'"), port_string + 1);
++      if (port_number == 0 || port_number > 65535)
++	  return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("port number `%s' not in the range of 1 to 65535"), port_string + 1);
++
++      server_name = grub_strdup (file->device->net->server);
++      if (server_name == NULL)
++	  return grub_errno;
++      server_name[port_string - file->device->net->server] = '\0';
++    }
++  else
++    {
++      port_number = HTTP_PORT;
++      server_name = file->device->net->server;
++    }
++
++  data->sock = grub_net_tcp_open (server_name,
++				  port_number, http_receive,
+ 				  http_err, NULL,
+ 				  file);
++
++  if (server_name != file->device->net->server)
++      grub_free (server_name);
++
+   if (!data->sock)
+     {
+       grub_netbuff_free (nb);
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+2.34.1
 
 
