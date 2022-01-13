@@ -1,67 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n7qH4-0004Kx-7K
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 21:55:39 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:57982)
+	id 1n7qyq-0000MV-3G
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:52 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:37062)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7qGw-0004Dy-GS
- for grub-devel@gnu.org; Wed, 12 Jan 2022 21:55:30 -0500
-Received: from [2607:f8b0:4864:20::82b] (port=35492
- helo=mail-qt1-x82b.google.com)
+ id 1n7qym-0000MA-Hx
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:50 -0500
+Received: from [2607:f8b0:4864:20::82d] (port=35699
+ helo=mail-qt1-x82d.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7qGm-00013G-Pg
- for grub-devel@gnu.org; Wed, 12 Jan 2022 21:55:26 -0500
-Received: by mail-qt1-x82b.google.com with SMTP id c10so5513344qte.2
- for <grub-devel@gnu.org>; Wed, 12 Jan 2022 18:55:18 -0800 (PST)
+ id 1n7qyk-0007Nm-1M
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:48 -0500
+Received: by mail-qt1-x82d.google.com with SMTP id c10so5619202qte.2
+ for <grub-devel@gnu.org>; Wed, 12 Jan 2022 19:40:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=XwaJwnZFYf64dwrfl8XbI5swqHd5kriv+fi0XX0VwwU=;
- b=S0hpJrkjySHZRRaIouEO0bESzx/xU050OiuKerxwGaBd2QDamqWi5Espd0rRP8W6+z
- rUJTsA3FXKV3exWRHkEUI2vowjHaVKiDMcsy/fQuW7/Fy/K9SvtTDjCgWsD9ry2miV9d
- 0xtl9V9tR0agQWAndC9yJWtY7Iykk+uEujJcy2a8B3+IggTWCWtmSrWaVfKSqKXMIZy0
- 82c9MPC/PS0myzPbeiSd/tF8RAxA4JGawCpVHCB0BYVYUxz6FGcbqGGY9/+ZObIAZbfW
- 4HaJsr+X8zQoEIi3o70y2NH7SG4Q1oLJmls0slVSoyiBMz1kZlVOuxxcEbcAJtJsB1Cy
- Tczg==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=MWo0F0stK5VDbFSBSr31Hcq/rgtVABLutfBFsdO5tVk=;
+ b=k8WG6Z64+I0PUiYjrvQPcU7rVtky83Dy804WP5GbrFACEIvruUfgrZI15xopgJ9UNf
+ SpZ24YBPQ9IPqpTIzMxNt5QNG0eyFsntIBoIS47OvnMNJEFe1Q87bI+srwEGBhtoE1WS
+ Bo0w/x8LMjpkN1HFowlFyKCofmc8wF90RbJ5oWAmPdji7zwnmyMsWNydD7aVCesnH7D9
+ g3AbtTKDYed1BvYBvRWbRdCBHhjc9l8MnRsz+UvbSy4tR1meaNNA8EZNHAm5or1KpPVU
+ X0U0SFgJq2g2O6TZiw2Rb1dY4x1tRrKmUZaQ2aPROMUEORaEua0TQyxjrGv3Szxu9GLF
+ g7Jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=XwaJwnZFYf64dwrfl8XbI5swqHd5kriv+fi0XX0VwwU=;
- b=1fpKKhPAnocdRud9mlQzUutAwo8CUsBrpQcVrmMODYsBtZdox5hV4Z3HYJ5N3vu3IB
- 5+yZDYTVTXwUXYuolLnYFUlzVT/wUYKCs/e9QnIJJAPtNWsX7fBfxz/yogLbQS9vqTcy
- frZySNiwhIh+lFyQv/aBgWK78wEtRvxct6S9J1vtMXcQtW0AftQTM5okIf4CNZAxmHjC
- 4X6tC88T7/l/cJOco8EUCEdkWFaQPyp+k/ds4OKH1IMXBFapLsf2nXVD4pbo2YN+R5nV
- C/EbPshfK69VpeqmFTFwSwQUmhHfmG1rBXi4+oFI06Wd6m3vqHDqTfowVOujvuhaxq6z
- s0Yw==
-X-Gm-Message-State: AOAM533zTtvcc58Yn1pYDfumD44P2ilSLj9whXUWcBnPMl3ITSCh2WuJ
- qPPOgRXgST2s9o8nytTHv8ZG/KKHDcDCTg==
-X-Google-Smtp-Source: ABdhPJx1d+SPQjvHw1d/3N1cYg9GyFe1v/Qa5ITLuxP/6GnAl86KsyT448cthGaA0xflQl7CuUXQNw==
-X-Received: by 2002:ac8:7d86:: with SMTP id c6mr2125002qtd.250.1642042517633; 
- Wed, 12 Jan 2022 18:55:17 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=MWo0F0stK5VDbFSBSr31Hcq/rgtVABLutfBFsdO5tVk=;
+ b=7OeH2hMJZ7C2e5+sG3Dhyl/CSwvowgtIvIrj0L1qxe/kv9X39BtuFn/YDoB/hTfvc3
+ BpIg2s6KH0uPtO19rs5hiXi2myL8l/TWsfbP7NtmITQojAgwDApTaVE3CfIne5bkiliC
+ w6UH2ZYMqxGAVJVOwi7m2USn0hdplnbDyuqpZEUVPrBY92bIdliNtpZ4qeYnFE2ySnw+
+ sdLrebwoE5UnZAtIlNh6bIKuqCH8wfstekvS6YRZNaJud3vqS+53BaTPjrGQZCehQUYi
+ dcx9g8+OkGtM5qj08zIm+cJrpicTb+cefypikZ39YmZRwNqwFA8K35aUqQoAag+wbY+J
+ WPVw==
+X-Gm-Message-State: AOAM530RU34XnhepPGdC4K4yKBHahmMYPsJQ9dpMOt1iuPY4hDDQFk/t
+ veuVo/uyCdXUjQ3g7U20WoSmp7iGFRVzDg==
+X-Google-Smtp-Source: ABdhPJy+6vkZ6EGsOifbnXGvGf1QF0EpNrrQNPZm3rbBn4qnFuLb52QvdSDP5xLN1qMdwcx9cBU3Yw==
+X-Received: by 2002:a05:622a:1790:: with SMTP id
+ s16mr2210541qtk.102.1642045244232; 
+ Wed, 12 Jan 2022 19:40:44 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id m13sm976151qkk.122.2022.01.12.18.55.16
+ by smtp.gmail.com with ESMTPSA id y15sm1159452qko.74.2022.01.12.19.40.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 12 Jan 2022 18:55:17 -0800 (PST)
+ Wed, 12 Jan 2022 19:40:43 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/2] util/resolve.c: Bail with error if moddep lst file line
- is too long
-Date: Wed, 12 Jan 2022 20:55:01 -0600
-Message-Id: <30047216142226c72743c129206ba0594789e7fe.1642042033.git.development@efficientek.com>
+Subject: [PATCH 0/2] Make build more robust
+Date: Wed, 12 Jan 2022 21:40:19 -0600
+Message-Id: <cover.1642044782.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1642042033.git.development@efficientek.com>
-References: <cover.1642042033.git.development@efficientek.com>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82b
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82d
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82d;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82d.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -80,34 +79,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Jan 2022 02:55:30 -0000
+X-List-Received-Date: Thu, 13 Jan 2022 03:40:50 -0000
 
-The code reads each line into a buffer of size 1024 and does not check if
-the line is longer. So a line longer than 1024 will be read as a valid line
-followed by an invalid line. Then an error confusing to the user is sent
-with the test "invalid line format". But the line format is prefectly fine,
-the problem is in GRUB's parser. Check if we've hit a line longer than the
-size of the buffer, and if so send a more correct and reasonable error.
+I've found these two patches to be necessary under certain build conditions
+that I've not been able to narrow down to a specific cause. I suspect it is
+related to the values of some build environment variables (like *CFLAGS).
+Either way, these patches allow a successful build finishes without error
+and where the test suite succeeds. So I believe these patches are allowing
+a usable build. Under normal conditions, these changes should be superflous
+and thus not affect the build process.
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- util/resolve.c | 3 +++
- 1 file changed, 3 insertions(+)
+Glenn
 
-diff --git a/util/resolve.c b/util/resolve.c
-index 5e9afa10c..b0f2661f7 100644
---- a/util/resolve.c
-+++ b/util/resolve.c
-@@ -127,6 +127,9 @@ read_dep_list (FILE *fp)
- 	  mod->next = dep->list;
- 	  dep->list = mod;
- 	}
-+
-+	if ((p - buf) == sizeof (buf))
-+	  grub_util_error (_("line too long, length greater than %lu: module %s"), sizeof (buf), dep->name);
-     }
- 
-   return dep_list;
+Glenn Washburn (2):
+  gentpl.py: Fix issue where sometimes marker files have CPP defines
+  Makefile: Only look for @MARKER@ at the start of a line when
+    generating libgrub_a_init.lst
+
+ Makefile.am | 4 ++--
+ gentpl.py   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
 -- 
 2.27.0
 
