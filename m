@@ -1,66 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n7qyq-0000MV-3G
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:52 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:37062)
+	id 1n7qyq-0000Mq-NF
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:53 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:37084)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7qym-0000MA-Hx
+ id 1n7qyo-0000MG-AO
  for grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:50 -0500
-Received: from [2607:f8b0:4864:20::82d] (port=35699
- helo=mail-qt1-x82d.google.com)
+Received: from [2607:f8b0:4864:20::832] (port=40545
+ helo=mail-qt1-x832.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7qyk-0007Nm-1M
- for grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:48 -0500
-Received: by mail-qt1-x82d.google.com with SMTP id c10so5619202qte.2
- for <grub-devel@gnu.org>; Wed, 12 Jan 2022 19:40:44 -0800 (PST)
+ id 1n7qym-0007QT-HR
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:49 -0500
+Received: by mail-qt1-x832.google.com with SMTP id l17so5575397qtk.7
+ for <grub-devel@gnu.org>; Wed, 12 Jan 2022 19:40:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=MWo0F0stK5VDbFSBSr31Hcq/rgtVABLutfBFsdO5tVk=;
- b=k8WG6Z64+I0PUiYjrvQPcU7rVtky83Dy804WP5GbrFACEIvruUfgrZI15xopgJ9UNf
- SpZ24YBPQ9IPqpTIzMxNt5QNG0eyFsntIBoIS47OvnMNJEFe1Q87bI+srwEGBhtoE1WS
- Bo0w/x8LMjpkN1HFowlFyKCofmc8wF90RbJ5oWAmPdji7zwnmyMsWNydD7aVCesnH7D9
- g3AbtTKDYed1BvYBvRWbRdCBHhjc9l8MnRsz+UvbSy4tR1meaNNA8EZNHAm5or1KpPVU
- X0U0SFgJq2g2O6TZiw2Rb1dY4x1tRrKmUZaQ2aPROMUEORaEua0TQyxjrGv3Szxu9GLF
- g7Jw==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=yN3kLswfkBIFNdj59g/hvsKiXIWNagbF8BE4Ud5kqJA=;
+ b=rVDZ0gdQre6oKsyJaloMXUrFtppZb5iry/32rAy6KcP/uKRc2A+YIIfrlbfMDxZ6hs
+ zCj0OwXEseVWtQ7qmOdVsVGgn2xNRRYuf9ui1KpndeQ1N7ajskqSCbQJgUijeb1ivsfz
+ 2D6HefMRByjQposWXCAn2vVSh2sWo3jOx0Lrm0Fsb8XGzXklPuRRSFoqZcKf7dp9dy6n
+ 6Wx1siAxqYFxU0biFZaAegimWk77m5CX5U5coMQztPNCznLvcMToB3vIJPUZufF/WVb3
+ d2scBDd1I3ypzNPZK4oBE5wZsjNU9fB524iAFRR4vHr06YEoa04OPbk0hY63ExHjBY+O
+ 5z6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=MWo0F0stK5VDbFSBSr31Hcq/rgtVABLutfBFsdO5tVk=;
- b=7OeH2hMJZ7C2e5+sG3Dhyl/CSwvowgtIvIrj0L1qxe/kv9X39BtuFn/YDoB/hTfvc3
- BpIg2s6KH0uPtO19rs5hiXi2myL8l/TWsfbP7NtmITQojAgwDApTaVE3CfIne5bkiliC
- w6UH2ZYMqxGAVJVOwi7m2USn0hdplnbDyuqpZEUVPrBY92bIdliNtpZ4qeYnFE2ySnw+
- sdLrebwoE5UnZAtIlNh6bIKuqCH8wfstekvS6YRZNaJud3vqS+53BaTPjrGQZCehQUYi
- dcx9g8+OkGtM5qj08zIm+cJrpicTb+cefypikZ39YmZRwNqwFA8K35aUqQoAag+wbY+J
- WPVw==
-X-Gm-Message-State: AOAM530RU34XnhepPGdC4K4yKBHahmMYPsJQ9dpMOt1iuPY4hDDQFk/t
- veuVo/uyCdXUjQ3g7U20WoSmp7iGFRVzDg==
-X-Google-Smtp-Source: ABdhPJy+6vkZ6EGsOifbnXGvGf1QF0EpNrrQNPZm3rbBn4qnFuLb52QvdSDP5xLN1qMdwcx9cBU3Yw==
-X-Received: by 2002:a05:622a:1790:: with SMTP id
- s16mr2210541qtk.102.1642045244232; 
- Wed, 12 Jan 2022 19:40:44 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=yN3kLswfkBIFNdj59g/hvsKiXIWNagbF8BE4Ud5kqJA=;
+ b=iy7+qKSFinV9dLjZEzBsQ8BS1HBt9uVsQByq8XVKNp2V6f1zQIa1YLSdHtFgJ4sIdm
+ dTdKFDGa9g+odRUt6CzO1v4LheSc6ZYytZ+TNc2DhHnGTLAAztWa7CuH9x1+tRChV9Za
+ 86tN5ZJS5swfPVoqlXTQXex4mL9ot4Upz4unfUaIwgWjSn7bg2z1GX1fE1lB7CFnFeZn
+ Y6wgPp+zbx2n3A7dXmm5RVWdyqD463DCTqk3I120PrA+pUUJsCg6K+R13p1MjpAAVNrQ
+ vCN6a/W7xGDs6xgaL4mbWYYamr7XC/aZ5aZykGbdKsf6ymzcPgb8Poqctg9TP5/DDldl
+ AgcQ==
+X-Gm-Message-State: AOAM531tt7ZK2jPYwal+QU6mmB/K6Fb2OmJZU5/ZGHaxdwCD8/SEmM51
+ BTjFOD2LpRE7Et3TuMKBiHrEYfLZkz4HkA==
+X-Google-Smtp-Source: ABdhPJwrENAkoPuWs2gkgrs61HY44qmp5OE4z60yjJdu0QDT6Uv//XIMaXt2owN1M+h/aaHKjftfNg==
+X-Received: by 2002:a05:622a:5d2:: with SMTP id
+ d18mr2240008qtb.154.1642045247653; 
+ Wed, 12 Jan 2022 19:40:47 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id y15sm1159452qko.74.2022.01.12.19.40.41
+ by smtp.gmail.com with ESMTPSA id y15sm1159452qko.74.2022.01.12.19.40.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 12 Jan 2022 19:40:43 -0800 (PST)
+ Wed, 12 Jan 2022 19:40:47 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 0/2] Make build more robust
-Date: Wed, 12 Jan 2022 21:40:19 -0600
-Message-Id: <cover.1642044782.git.development@efficientek.com>
+Subject: [PATCH 1/2] gentpl.py: Fix issue where sometimes marker files have
+ CPP defines
+Date: Wed, 12 Jan 2022 21:40:20 -0600
+Message-Id: <575321ab1e44b830cce1fbabfabd35284c5523c5.1642044782.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1642044782.git.development@efficientek.com>
+References: <cover.1642044782.git.development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82d
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::832
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82d;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::832;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x832.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -81,25 +83,30 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 13 Jan 2022 03:40:50 -0000
 
-I've found these two patches to be necessary under certain build conditions
-that I've not been able to narrow down to a specific cause. I suspect it is
-related to the values of some build environment variables (like *CFLAGS).
-Either way, these patches allow a successful build finishes without error
-and where the test suite succeeds. So I believe these patches are allowing
-a usable build. Under normal conditions, these changes should be superflous
-and thus not affect the build process.
+When generating video.lst, modules whose marker file contains the string
+VIDEO_LIST_MARKER are selected. But when the marker file contains the CPP
+defines, one of the defines is VIDEO_LIST_MARKER and is present in all
+marker files, so they are all selected. By removing the defines, the correct
+modules are selected.
 
-Glenn
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ gentpl.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Glenn Washburn (2):
-  gentpl.py: Fix issue where sometimes marker files have CPP defines
-  Makefile: Only look for @MARKER@ at the start of a line when
-    generating libgrub_a_init.lst
-
- Makefile.am | 4 ++--
- gentpl.py   | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
+diff --git a/gentpl.py b/gentpl.py
+index 28ec24209..9f51e4fb6 100644
+--- a/gentpl.py
++++ b/gentpl.py
+@@ -700,7 +700,7 @@ def module(defn, platform):
+     output("""
+ """ + name + """.marker: $(""" + cname(defn) + """_SOURCES) $(nodist_""" + cname(defn) + """_SOURCES)
+ 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(""" + cname(defn) + """_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+-	grep 'MARKER' $@.new > $@; rm -f $@.new
++	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+ """)
+ 
+ def kernel(defn, platform):
 -- 
 2.27.0
 
