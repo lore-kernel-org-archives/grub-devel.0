@@ -1,59 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n7mWV-0003Rx-Iy
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 17:55:19 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:41356)
+	id 1n7pij-0003RJ-Jw
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 21:20:28 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52560)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jamofer@gmail.com>) id 1n7mWS-0003Rh-SR
- for grub-devel@gnu.org; Wed, 12 Jan 2022 17:55:17 -0500
-Received: from [2607:f8b0:4864:20::d33] (port=47081
- helo=mail-io1-xd33.google.com)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1n7pih-0003QU-EX
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 21:20:08 -0500
+Received: from [2607:f8b0:4864:20::836] (port=34711
+ helo=mail-qt1-x836.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jamofer@gmail.com>) id 1n7mWR-0007eA-3t
- for grub-devel@gnu.org; Wed, 12 Jan 2022 17:55:16 -0500
-Received: by mail-io1-xd33.google.com with SMTP id w9so5792470iol.13
- for <grub-devel@gnu.org>; Wed, 12 Jan 2022 14:55:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:from:date:message-id:subject:to;
- bh=HygBpDBx8voPEp0V2ouRYSzRj4XacQTHsQwKZ85JeiM=;
- b=WeOUeqDokOoQyOuEi2tjBzAzyZh15bbgjrSlQgLgDCRImvwvqXvEoZb/IjjAREXQJJ
- FFz0HSYkTfOnwyf78+TCKCsYe0ZFgdLWUqSlG8m2FMS+b54qK97/owwMyNSsAWl+vBWe
- tPIFQpHXFvTlawom0mMk/CT+zOiCIZDtECeRK2w9kr37idLewCt0ZjJffQJR8Fb1hsj/
- mgeB+wWmrDqVOfyvZlO5LyMwGUNTnQxHUId6INArZShFSsvsfVetcmgyaPZkwbLLoO0Q
- ZhZlN53QWZN6fYzARvXU4cIftZIH8e7ZsthGPQ1X1N7pMU0rveu4b6w2Tna1jYWvcTS2
- 1CBg==
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1n7piK-0004XF-FB
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 21:19:48 -0500
+Received: by mail-qt1-x836.google.com with SMTP id y10so5423693qtw.1
+ for <grub-devel@gnu.org>; Wed, 12 Jan 2022 18:19:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=4qdF1wfnHrsaSquAsKgQGw+cV6ltuW+QmkdvV47LeQ8=;
+ b=bjDlOk48DN0NkLWsjLdN01i0Dw73sQ4i2viWPy17P3vSrE8Ij4diAHx3J7Rb/+YMHW
+ 0iBtstf1u5Vcisl2EuYEyLwn9V4jax2iTptfAffa//GRRIl34kpWl2bK50hV8P6QDASY
+ wO03j9U5d8p+LlpOI+45sI0GTbgmeaSr1Y+KJHhrTWtNFSgbjuttOx0u+MZIMNsyJfbP
+ nFJxtuv+ucSqMKdaeTXVEen+Yj2b3AXfXNw2n14oK1ZghrDW4IgHfOO0vRmNy9+F2a2R
+ Xz7Wmxg+kGDN+P7JpL766KWH6tq1+gRCATRhdw/QjiSVzr9z+gmlfi4b8t4mZBxTxtPW
+ fDyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=HygBpDBx8voPEp0V2ouRYSzRj4XacQTHsQwKZ85JeiM=;
- b=FFbZGGNeSGAtALodsdMBKPcJVBCRMiOuSUZs6vynMyg+kwccaw1uYPjQdf44KoCrpZ
- m+95rAS0eCwrg3QqIcevyFQ7biMerPzbaQB9ZVTP18IHoqD/M8XrYhSrBojK32+rbiO/
- pzUp82kEMTii+XpNPtbHAu/Ij8SZlCIYCAaPDtASPpSzq10Gjn8vg1aJOuklzf41jR7g
- 1ACR2cXoun94R1MEleohPvui8X+NmaRmuWgXLbbm5SsS+lPevXvAnFYIMlU20TpgdoR2
- VNpTH7Zy9OoOj93kkB+x9rDsxouBM4fL3wRbvm1GxHHk5Dlo9tAMpGMUkQRh3TPuXQJ2
- V5LQ==
-X-Gm-Message-State: AOAM530/lWfCLJpkVjDUeRk9Z7mIse5sG+TEabjapEq1kYU3SSubAC3n
- XLubA2UE/pUIXK6veM8T32ivPaMwUktv7KCXQd9eZJsuREI=
-X-Google-Smtp-Source: ABdhPJyZ3GolfvX2BPQ2yLlJUtYLfgqt+4YFaFUGRdBP9ZyN/KHWjGvGUeaBzdHP3ESaAEk39Q8tHee6z8J0LoXUu3s=
-X-Received: by 2002:a05:6638:348c:: with SMTP id
- t12mr866576jal.269.1642028109136; 
- Wed, 12 Jan 2022 14:55:09 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=4qdF1wfnHrsaSquAsKgQGw+cV6ltuW+QmkdvV47LeQ8=;
+ b=TCbT6IsWNfsoonNeH2EOG1QYSqHAMdrAFzwbO9LmwJ1I0Qmlyc5AFCmm3EQoOXGVBN
+ WUiWqt7npvX2zJO2QE0FCSAnHd+HgD8zV6Y7ZsGlnwbIrohX7FqtOf8LGh04R1ze8XYN
+ 9Hj/LS31VaJkatgWH99pJ59rpdt1U9bWWERS32X2xEfWy3g4pN5l3lo57IaPRFm1hkUp
+ Q5uO8a5ZJnZnKUq0E4rMB41op4n4l+Vnz3m4zjzQ9IDvlBLms5ogs1vUb4+xmAiIRNxA
+ Z7Vw3SckU8R3UAIXU0y2/zj6RTCROteLNyac6tyCLOMpkaNiAJYeXWOrpvd03m4JYxOu
+ xQSw==
+X-Gm-Message-State: AOAM530Ih2D4FlhDdnHHEJrPSyhoa/YMKlX+Oj3rJQABkcpZnPuciVfZ
+ 5y7/mE9llvjbOGWosSpqS0kk4g==
+X-Google-Smtp-Source: ABdhPJw+cpcvPdNgJybZqFBodZM5muwMvzoUh0jlWAumvSX6CSbkniqPi8sj2X5qsHw6GsAyguy67A==
+X-Received: by 2002:a05:622a:11ce:: with SMTP id
+ n14mr2102498qtk.432.1642040382714; 
+ Wed, 12 Jan 2022 18:19:42 -0800 (PST)
+Received: from localhost.localdomain ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id o10sm182294qki.61.2022.01.12.18.19.39
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 12 Jan 2022 18:19:42 -0800 (PST)
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>,
+ Vladimir Serbinenko <phcoder@gmail.com>, grub-devel@gnu.org
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH 0/2] Add check-native and check-nonnative as make targets
+Date: Wed, 12 Jan 2022 20:19:02 -0600
+Message-Id: <cover.1642038982.git.development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-From: Javier Moragon <jamofer@gmail.com>
-Date: Wed, 12 Jan 2022 23:54:58 +0100
-Message-ID: <CAO3k2X2tye+p6edt=ZKDy97R105h5Kyh2gsT3uOqiaiUuPuGhA@mail.gmail.com>
-Subject: [PATCH] http module is not checking correctly HTTP headers
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset="UTF-8"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::d33
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::836
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d33;
- envelope-from=jamofer@gmail.com; helo=mail-io1-xd33.google.com
-X-Spam_score_int: -12
-X-Spam_score: -1.3
+Received-SPF: pass client-ip=2607:f8b0:4864:20::836;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x836.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
 X-Spam_bar: -
-X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -67,45 +78,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Jan 2022 22:55:18 -0000
+X-List-Received-Date: Thu, 13 Jan 2022 02:20:08 -0000
 
-According to https://www.ietf.org/rfc/rfc2616.txt 4.2, header names
-shall be case insensitive and we are now forced to read headers like
-`Content-Length` capitalized.
+Tests can be put into two categories, native (tests that run on the build
+system) and non-native (tests run in QEMU). For any two targets (even of
+completely different architectures), the native tests will be running the
+same binary code (because they will be compiled for and run on the build
+machine), and thus will have the same result. So when building and
+running tests for multiple targets on a build machine, the native tests on
+need be run once. This can decrease the runtime of a multi-target test run
+significantly (like hours). This patch series makes it possible to run only
+run the non-native tests (skipping the native tests) by partitioning the set
+of tests into native and non-native based on whether QEMU is used by the test.
+The first patch is not necessary, but makes things look cleaner.
 
-The problem with that is when a HTTP server responds with a
-`content-length` header in lowercase GRUB gets stuck because HTTP
-module doesn't know the length of the transmision and the call never
-ends. I've been able to reproduce it and after ignoring the text case
-it worked perfectly.
+Phcoder, could you confirm that the logic above is sound?
 
-Here is it my patch proposal:
+Glenn
 
-diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-index b616cf40b..570fa3934 100644
---- a/grub-core/net/http.c
-+++ b/grub-core/net/http.c
-@@ -130,7 +130,7 @@ parse_line (grub_file_t file, http_data_t data,
-char *ptr, grub_size_t len)
-       data->first_line_recv = 1;
-       return GRUB_ERR_NONE;
-     }
--  if (grub_memcmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
-+  if (grub_strncasecmp (ptr, "Content-Length: ", grub_strlen
-("Content-Length: ") )
-       == 0 && !data->size_recv)
-     {
-       ptr += sizeof ("Content-Length: ") - 1;
-@@ -138,8 +138,8 @@ parse_line (grub_file_t file, http_data_t data,
-char *ptr, grub_size_t len)
-       data->size_recv = 1;
-       return GRUB_ERR_NONE;
-     }
--  if (grub_memcmp (ptr, "Transfer-Encoding: chunked",
--    sizeof ("Transfer-Encoding: chunked") - 1) == 0)
-+  if (grub_strncasecmp (ptr, "Transfer-Encoding: chunked",
-+    grub_strlen ("Transfer-Encoding: chunked") ) == 0)
-     {
-       data->chunked = 1;
-       return GRUB_ERR_NONE;
+Glenn Washburn (2):
+  conf/Makefile.common: Order alphabetically variables
+  tests: Add check-native and check-nonnative make targets
+
+ Makefile.am          |   9 +++
+ Makefile.util.def    | 164 +++++++++++++++++++++----------------------
+ conf/Makefile.common |  22 +++---
+ gentpl.py            |   6 +-
+ 4 files changed, 106 insertions(+), 95 deletions(-)
+
+-- 
+2.27.0
+
 
