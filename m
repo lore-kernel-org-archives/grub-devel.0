@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n7rHv-0006EF-Nt
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:35 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:40082)
+	id 1n7rI0-0006HZ-2c
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:40 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:40118)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7rHo-000696-Ku
- for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:28 -0500
-Received: from [2607:f8b0:4864:20::833] (port=45039
- helo=mail-qt1-x833.google.com)
+ id 1n7rHv-0006E9-KE
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:35 -0500
+Received: from [2607:f8b0:4864:20::f2e] (port=41586
+ helo=mail-qv1-xf2e.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7rHg-0001fA-NZ
- for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:23 -0500
-Received: by mail-qt1-x833.google.com with SMTP id c7so2036567qtc.11
- for <grub-devel@gnu.org>; Wed, 12 Jan 2022 20:00:17 -0800 (PST)
+ id 1n7rHj-0001fL-FK
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:29 -0500
+Received: by mail-qv1-xf2e.google.com with SMTP id hu2so5361174qvb.8
+ for <grub-devel@gnu.org>; Wed, 12 Jan 2022 20:00:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=vfX/CsSbDmHk4FIwZ6ccdJUXFrMbNClWlSTDKvrB2eo=;
- b=yaCMIKVsVeINTjZQL3LzflfrWO63+mcH4/gyQfCamTl1FJsr4iwD4eTZqQ0jFkPPIc
- /6Hy/FF8GLv/9DOXGsO+7FsQcYqXu9+KORrwQFdPvcF+JhDziZOuVBG/28xaDu8PaE72
- n6B9tvSTVq2ve3WpomSvuyW4FzVo12FAbHgGUGQWOMbq3uhYygDDbGOvCJ7Hrp5elCiv
- qMl5oY6uNBHKYLcB8honwyd60s18a0OBYcb9/naIGVB6TVZq8HXjv1HQ52LJr5qqq5UZ
- 9jgKnRJlQxGQ4TvF4TbH7XVPKxHAOmHnHO9QtRF1cB40z85J6fqHlxRwODvft3TLclBu
- EUgg==
+ bh=FKG/nnN8lxlCt/3V6QxAH1t6wB3YZI2H5RVWbvujVtU=;
+ b=0u/KeCJLCrI4YVEgUcfthUZP0O8IPp9xJ5cPC6d/3ci4GcE7kcvD9ePlwBk/WtJGEO
+ m0jMcGM3Dp7w/yM6zqBMaA6fhvrwaZYpyIJD0YYli3xtYD3DcM/2G5/bmPIKnzuMlkNh
+ qwIhyhRPWDJsG2FSBAVS5SbVB/Lp1FhcgBfE201K8lqxORq7dZa61k6GPrcaIZFGwj/p
+ Ik9NAJnNkpHOX+9ctz3ZroNE02c8WnMxShEV2BUyXIhhpr9LCVYcWTRe3G6+ILuEFxPm
+ BARSTnfOh92z3sPSyOnoQU+L/ftoSH+tEkdBFu4xQmvsJ6uCkf1bKKnrY8ATYy3yD9sG
+ LeGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=vfX/CsSbDmHk4FIwZ6ccdJUXFrMbNClWlSTDKvrB2eo=;
- b=hjHtbDsZxN7AUEHudsB0rXGXqEvkqtryZ3fWKbGblfWDJDPN4kR22LfFN9hzLiiFr/
- cdGcpnGS/sOy7XQqytS1tFVCkw5EHBp/rrSI8mTdeMOXIb0zGp5s9htvnPfd21M7YVYe
- EKKYQiiDlUVHghHH7VefGQV1WXoXedFXfXdj9zVMQ1+1dBojqJGc5eeVQqo+e8fJWVul
- zED9JUpvQHW7Tiam86Ut9HF7C3t4Ps6LKax2GJb1Du21eT/LwnI1Aiq8vJ9ynpQWKTYW
- Rwz9beOYuGBp4Gsop80C6SwwA7kV7fwEPWXjX4B/DPB/ymnGcR5xiq1ZKVAVFXjDJZXI
- jT5w==
-X-Gm-Message-State: AOAM530R2NMUENFi1i2c6pS+Bzu+PpejY4130GOLfAhJF7FdGUEFcSUw
- 5Vb9IOZM0vrsyqXG6O3fIt/8ew==
-X-Google-Smtp-Source: ABdhPJyfwRVZ0VaDZqEEP9rTbA0UDmmjxmEAWsUxxHCKgoT07Kb6kgN7CmOtLlGWkvdKNjPLNPEP7w==
-X-Received: by 2002:ac8:5890:: with SMTP id t16mr2236143qta.177.1642046417029; 
- Wed, 12 Jan 2022 20:00:17 -0800 (PST)
+ bh=FKG/nnN8lxlCt/3V6QxAH1t6wB3YZI2H5RVWbvujVtU=;
+ b=HpXbaYyV9MRsuUYvlzk9Ew3VpiHTGpQHNgIw8fc40XRxOFS3ihAv6Uh6nLwgl4RM7P
+ oZmDofCRM3YxMLH8o2k4Z0jXXBhwIq4HS8klcOeEyNaEkgTMQuM4ctzkb0iqkFvafqAG
+ ytkfePeSQssIGxTCLRjBCck6IClLnVt2q7ZC2y1f6P5GIJzc5b0SM26pGjqdJHBjurLt
+ gJjtbAIAQkkgN5MHStD+rGIfP6/z+uwIewB/rcLtuTOG2xTEl4DHV1i+W6eH3S7/yKgU
+ R0NP17ugm1skcymjG2hETEjohSeGB2YqlWaGLAJde3FLvf6bWF7J6COUZ6LjKlaH4htn
+ k4hg==
+X-Gm-Message-State: AOAM5311QcuURSzan18SBR8O52CjhDCinVQmI00/Mbv9yh4bws5An1Av
+ 1wcsmImZ4PtA1SCRQOGB03R6yTCvgGq2vg==
+X-Google-Smtp-Source: ABdhPJxZLyZpmSBr7W3B+T3ym+HVQ/5+c4LHJOxqaC20ydR+VhOQpV2ZYnlIndnT7SuoeovLpPwI5g==
+X-Received: by 2002:a05:6214:268e:: with SMTP id
+ gm14mr2397320qvb.24.1642046421288; 
+ Wed, 12 Jan 2022 20:00:21 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id 94sm1100138qtf.87.2022.01.12.20.00.13
+ by smtp.gmail.com with ESMTPSA id 94sm1100138qtf.87.2022.01.12.20.00.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 12 Jan 2022 20:00:16 -0800 (PST)
+ Wed, 12 Jan 2022 20:00:21 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/5] tests: Skip pata_test on i386-efi
-Date: Wed, 12 Jan 2022 21:59:40 -0600
-Message-Id: <a64ebe41a2e4f599506d1e723a54f0e6a80c77b7.1642046227.git.development@efficientek.com>
+Subject: [PATCH 3/5] tests: Remove $((BASE#NUM)) bashism in grub-fs-tester
+Date: Wed, 12 Jan 2022 21:59:41 -0600
+Message-Id: <d2248490b99906f27a39fbe69d97740657431e22.1642046227.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1642046227.git.development@efficientek.com>
 References: <cover.1642046227.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::833
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f2e
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
- envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2e;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2e.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -79,32 +80,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Jan 2022 04:00:28 -0000
+X-List-Received-Date: Thu, 13 Jan 2022 04:00:36 -0000
 
-In comparison to other i386 targets, on i386-efi the Q35 QEMU machine type
-is used to do the testing to be able to make use of the EFI firmware in
-QEMU. On the Q35 machine type there is no way to use ATA to communicate with
-an IDE, only AHCI.
+This bashism allows converting NUM in base BASE to decimal. Its not needed
+because the only place its used is to convert from hexidecimal and this can
+also be done with the more portable $((0xHEXNUM)) syntax.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/pata_test.in | 3 +++
- 1 file changed, 3 insertions(+)
+ tests/util/grub-fs-tester.in | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/tests/pata_test.in b/tests/pata_test.in
-index 27dccec19..31144a8fd 100644
---- a/tests/pata_test.in
-+++ b/tests/pata_test.in
-@@ -29,6 +29,9 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: no ATA on ARC platforms (they use SCSI)
-     *-arc)
- 	exit 77;;
-+    # QEMU: no ATA on Q35 machine type (they use AHCI)
-+    i386-efi)
-+	exit 77;;
-     # FIXME: No native drivers are available for those
-     powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
- 	exit 77;;
+diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+index aa72b2174..a1f3f299b 100644
+--- a/tests/util/grub-fs-tester.in
++++ b/tests/util/grub-fs-tester.in
+@@ -459,7 +459,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		    # FIXME: not so sure about AFFS
+ 		    # OS LIMITATION: minix2/minix3 could be formatted in a way to permit more.
+ 		x"minix3" | x"minix2" | x"hfs"| x"affs" | xaffs_intl | xreiserfs_old | xext2_old)
+-		    BIGBLOCKCNT=$((16#7fffffff));;
++		    BIGBLOCKCNT=$((0x7fffffff));;
+ 
+ 		    # FS LIMITATION: redundant storage
+ 		    # We have only limited space. Mirroring multiplies it very effectively.
+@@ -669,18 +669,18 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 	# mkfs.hfs and mkfs.hfsplus don't fill UUID.
+ 		x"hfsplus")
+ 		    "mkfs.hfsplus" -b $BLKSIZE -v "$FSLABEL" "${MOUNTDEVICE}"
+-		    dd if=/dev/urandom of="${MOUNTDEVICE}" bs=1 seek=$((16#468)) conv=notrunc count=8 ;;
++		    dd if=/dev/urandom of="${MOUNTDEVICE}" bs=1 seek=$((0x468)) conv=notrunc count=8 ;;
+ 		x"hfsplus_wrap")
+ 		    "mkfs.hfsplus" -w -b $BLKSIZE -v "$FSLABEL" "${MOUNTDEVICE}"
+-		    dd if=/dev/urandom of="${MOUNTDEVICE}" bs=1 seek=$((16#468)) conv=notrunc count=8
++		    dd if=/dev/urandom of="${MOUNTDEVICE}" bs=1 seek=$((0x468)) conv=notrunc count=8
+ 		    MOUNTFS="hfsplus";;
+ 		x"hfsplus_casesens")
+ 		    "mkfs.hfsplus" -s -b $BLKSIZE -v "$FSLABEL" "${MOUNTDEVICE}"
+-		    dd if=/dev/urandom of="${MOUNTDEVICE}" bs=1 seek=$((16#468)) conv=notrunc count=8
++		    dd if=/dev/urandom of="${MOUNTDEVICE}" bs=1 seek=$((0x468)) conv=notrunc count=8
+ 		    MOUNTFS="hfsplus";;
+ 		x"hfs")
+ 		    "mkfs.hfs" -b $BLKSIZE -v "`echo $FSLABEL |recode utf8..macroman`" -h "${MOUNTDEVICE}"
+-		    dd if=/dev/urandom of="${MOUNTDEVICE}" bs=1 seek=$((16#474)) conv=notrunc count=8
++		    dd if=/dev/urandom of="${MOUNTDEVICE}" bs=1 seek=$((0x474)) conv=notrunc count=8
+ 		    MOUNTOPTS="iocharset=utf8,codepage=macroman,"
+ 		    ;;
+ 		x"vfat"*|xmsdos*)
 -- 
 2.27.0
 
