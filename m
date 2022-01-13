@@ -1,67 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n7rI2-0006JG-Ki
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:42 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:40130)
+	id 1n7rI4-0006Kc-8h
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:44 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:40120)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7rHy-0006G6-0E
- for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:38 -0500
-Received: from [2607:f8b0:4864:20::f36] (port=45051
- helo=mail-qv1-xf36.google.com)
+ id 1n7rHv-0006EE-Pk
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:35 -0500
+Received: from [2607:f8b0:4864:20::82f] (port=45036
+ helo=mail-qt1-x82f.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7rHu-0001iH-Nj
- for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:37 -0500
-Received: by mail-qv1-xf36.google.com with SMTP id jr5so5335556qvb.11
- for <grub-devel@gnu.org>; Wed, 12 Jan 2022 20:00:28 -0800 (PST)
+ id 1n7rHo-0001fl-Bh
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:33 -0500
+Received: by mail-qt1-x82f.google.com with SMTP id c7so2036913qtc.11
+ for <grub-devel@gnu.org>; Wed, 12 Jan 2022 20:00:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=WYr9hVlRIkj223UuG7Wj2gvDqvLbqY2QFcJmhPAYBNI=;
- b=6iEyJSZ5YoKoQkPSnGG7a91Y+GAQq3rQO3qOxLSCf/kTopchjNO6+J+lAzeltuDgAm
- eWf/b+OYLMYOMhwMMOfBXgCS0sFKjIqGvmTgbolTihA0u9ocxbuV959jBpaXyrQww5vF
- R5vTifJuCgO0hapmixrK1EDZy8qiT/4XEmgD8ZyIrF1nJ0tfbFIGkOC7VVKRHvI9k1KN
- GUKgY2txBs8XDUeXNbyAjTSuR9fwCS++L/3U2BMKlLBhPnpdMMJ90TJ9zp13fnomHS3n
- 479J5RRd1wqk3IJjxId6LcfePVvSFS2/80kmmOtOOVkxn0UIIvhAwEdS2Dit0TfEXySP
- LyQw==
+ bh=/Bl9kl/nbcnqJDiKN94VBRJqglSmaPAoG3NHZWa5Rqo=;
+ b=7tDx2yF80tZIts2N6pRhWT96fCBHk4B2Tq7chm34suS5klih84KKvAn35y1egr/tQv
+ mxYiuXn80DT9niLX3GiTSF/gyt9F/cMXBHXlTgCJwtr1OI5R3LvTgkwiUz05Sb6KJg5K
+ X5/FhTFPFptAHMpghwZF/g3Mlz6CTzu6Px+H4ZFTOLcIS7yyRAxirXMjFgy/nt3ZwaHG
+ 5qpiV6s+ccjYoB90P338QvFC1EaOxUEeq5M+n3PnSYDhv4J0fbrQML0bwi6pn1vTwCJr
+ K3mFqxYW3rfAMiF4LUr9RIAmxEfmIKhfY0QiXOoWTSntMngCzOPFPQOOrlLbCKgA5ENU
+ ZpBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=WYr9hVlRIkj223UuG7Wj2gvDqvLbqY2QFcJmhPAYBNI=;
- b=wsfP+vHz4J2XjhQED2Lf8Z2KWy5uYD8K6VYh/JRzHCiaPx+GtLssAEd43sBFSmkAA1
- d7r0fdk6EhI+3XTZpfmlJjk8y2KcYi6YN4TwMibVF7zmQXMmdqAVsBwL9fEK1VsPGOK2
- 68u2m/m4EVuyzz+aOr/nhpGx3L27eOKH7WA+cF0AaUm1TwJ0fNhIGp9vrZv9yYZ7TBjg
- 0AlsM5qogcqXW8jMGr3Q304x4OgWZk1DQeVj/EpCxZRp8Nx2xFBDWxzRhIrvbZBnfPD0
- Dlm67fCyl+M4IbBOSZfL98GnSVaoqtbiSJ/HvNKUmDDdDa9nHq1R2dgJqeyB+Lnp6Sh6
- xy9g==
-X-Gm-Message-State: AOAM531kc0tsvcyxqLfZyGUqIhCP2M9+i9a5Dqwc/BfiKGLUDIrhZVy1
- LeDS/fGSB48xrbq82DJbdp/yhw==
-X-Google-Smtp-Source: ABdhPJyXdstQoM1gh6nDFme6wCqjUXjionBC/EIsiT+KAR+JtqFV6kKk6jWgfwE3UxNkQNEuc4KWdA==
-X-Received: by 2002:ad4:5baf:: with SMTP id 15mr2496363qvq.21.1642046428083;
- Wed, 12 Jan 2022 20:00:28 -0800 (PST)
+ bh=/Bl9kl/nbcnqJDiKN94VBRJqglSmaPAoG3NHZWa5Rqo=;
+ b=EZfdd4T3HSYryP6vCKRNu4+K6feVPf+2yjI9cxXxxq21xIcLNSz4po95i2PRjgIqVo
+ Kb+4HILimjw8wimBKKeX6YMfOWcFWVFAYLIq/PjZQzLgmG9uv7SQcfFB1UpKuvi4AWvi
+ uKHa0DCmFJSttoNqDkBG3lrPBGxT+LxM8yn/NAbCOnE2N4F9/mpROtkw7vYpE6mkjEDR
+ hK5nm4nrKdr03MHxBcXwV4c+Ydqsl+/l/jurUoN450PIvGdzv5A08ZiVdhzHNVQEPJsW
+ Ze32ODIuBSHlBY702+ZnnZuQNhGT9th97l8y46gdVOq54nlEXg2kQwHiyxf9q+a/esNj
+ ATug==
+X-Gm-Message-State: AOAM53343kIiSFka5/myjG6/XKc+mahMdQw6rHRA3IkBCsjMj7jtpDPz
+ mpPIb2t8WMHGokLjEwL2xtLDnw==
+X-Google-Smtp-Source: ABdhPJwMGJ4VtUQsBPeoA+QFy4Pr6pH/eNtu4+An36Fmp/YmZeY2dDWSUEMKJfQF8SkeAsZ4RfpXGQ==
+X-Received: by 2002:a05:622a:1a15:: with SMTP id
+ f21mr2205118qtb.467.1642046424908; 
+ Wed, 12 Jan 2022 20:00:24 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id 94sm1100138qtf.87.2022.01.12.20.00.25
+ by smtp.gmail.com with ESMTPSA id 94sm1100138qtf.87.2022.01.12.20.00.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 12 Jan 2022 20:00:27 -0800 (PST)
+ Wed, 12 Jan 2022 20:00:24 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 5/5] tests: Ensure that loopback devices and zfs devices are
- cleaned up
-Date: Wed, 12 Jan 2022 21:59:43 -0600
-Message-Id: <61bd6959bf68861069e3798f3b6a0c916acea542.1642046227.git.development@efficientek.com>
+Subject: [PATCH 4/5] tests: Ensure that mountpoints are unmounted before
+ exiting
+Date: Wed, 12 Jan 2022 21:59:42 -0600
+Message-Id: <410461b2034008beb6589c7d3902a53636152481.1642046227.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1642046227.git.development@efficientek.com>
 References: <cover.1642046227.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f36
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82f
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f36;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf36.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82f;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82f.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -80,60 +81,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Jan 2022 04:00:38 -0000
+X-List-Received-Date: Thu, 13 Jan 2022 04:00:36 -0000
 
-ZFS file systems are not unmounted using umount, but instead by exporting
-them. So export the ZFS file system that has the same label as the one that
-was created during the test, if such one exists. This is required to delete
-the loopback device that uses the ZFS image file. Otherwise the added code
-to delete all loopback devices setup during the test run will never be able
-to finish because the loopback device can not be deleted while in use.
+When all tests complete successfully, filesystems mounted by grub-fs-tester
+will be unmounted before exiting. However, on certain test failures the
+tester will exit with a failure code and not unmount previously mounted
+filesystems. Now keep track of mounts and umounts and run an exit handler
+on exit or process interruption that will umount all mounts that haven't
+already been unmounted.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-fs-tester.in | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ tests/util/grub-fs-tester.in | 30 +++++++++++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
 diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index b39831f27..5c23c41a1 100644
+index a1f3f299b..b39831f27 100644
 --- a/tests/util/grub-fs-tester.in
 +++ b/tests/util/grub-fs-tester.in
-@@ -14,15 +14,32 @@ tempdir=`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` ||
+@@ -13,6 +13,17 @@ tempdir=`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` ||
+ # FSLABEL. This is especially needed for the conversion to Joliet UCS-2.
  XORRISOFS_CHARSET="-input-charset UTF-8 -output-charset UTF-8"
  
- MOUNTS=
--umount_all() {
-+LODEVICES=
-+cleanup() {
-+    if [ -n "$fs" -a -z "${fs##*zfs*}" -a -n "$FSLABEL" ]; then
-+	zpool list "$FSLABEL" 2>/dev/null &&
-+	while ! zpool export "$FSLABEL" ; do
-+	    sleep 1;
-+	done
-+    fi
-+
-     for MOUNT in $MOUNTS; do
- 	umount "$MOUNT" &&
- 	MOUNTS="$(echo ${MOUNTS} | sed "s|$MOUNT||g;")"
-     done
-+
-+    for lodev in $LODEVICES; do
-+	local i=600
-+	while losetup -l -O NAME | grep -q "^$lodev\$"; do
-+	    losetup -d "$lodev" || sleep 1
-+	    [ "$((i--))" = "0" ] && break
-+	done
++MOUNTS=
++umount_all() {
++    for MOUNT in $MOUNTS; do
++	umount "$MOUNT" &&
++	MOUNTS="$(echo ${MOUNTS} | sed "s|$MOUNT||g;")"
 +    done
-+    return 0
- }
--trap umount_all EXIT INT
-+trap cleanup EXIT INT
- # This is for bash, dash and ash do not recognize ERR
--trap umount_all ERR || :
-+trap cleanup ERR || :
- 
++}
++trap umount_all EXIT INT
++# This is for bash, dash and ash do not recognize ERR
++trap umount_all ERR || :
++
  # This wrapper is to ease insertion of valgrind or time statistics
  run_it () {
+     LC_ALL=C "$GRUBFSTEST" "$@"
+@@ -934,6 +945,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 			done
+ 			exit 99;
+ 		    fi
++		    MOUNTS="$MOUNTS $MNTPOINTRW"
+ 		    ;;
+ 	    esac
+ 	    case x"$fs" in
+@@ -1058,11 +1070,13 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		x"bfs")
+ 		    sleep 1
+ 		    fusermount -u "$MNTPOINTRW"
++		    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
+ 		    ;;
+ 		xlvm*)
+ 		    sleep 1
+ 		    for try in $(range 0 20 1); do
+ 			if umount "$MNTPOINTRW" ; then
++			    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
+ 			    break;
+ 			fi
+ 			sleep 1;
+@@ -1075,6 +1089,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		    sleep 1
+ 		    for try in $(range 0 20 1); do
+ 			if umount "$MNTPOINTRW" ; then
++			    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
+ 			    break;
+ 			fi
+ 			sleep 1;
+@@ -1087,6 +1102,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		    sleep 1
+ 		    for try in $(range 0 20 1); do
+ 			if umount "$MNTPOINTRW" ; then
++			    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
+ 			    break;
+ 			fi
+ 			sleep 1;
+@@ -1116,13 +1132,19 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		xlvm*)
+ 		    vgchange -a y grub_test
+ 		    sleep 1
+-		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro ;;
++		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro
++		    MOUNTS="$MOUNTS $MNTPOINTRO"
++		    ;;
+ 		xmdraid*)
+ 		    mdadm --assemble /dev/md/"${fs}_$NDEVICES" $LODEVICES
+ 		    sleep 1
+-		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro ;;
++		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro
++		    MOUNTS="$MOUNTS $MNTPOINTRO"
++		    ;;
+ 		*)
+-		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro ;;
++		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro
++		    MOUNTS="$MOUNTS $MNTPOINTRO"
++		    ;;
+ 	    esac
+ 
+ 	    run_grubfstest ls -- -la
+@@ -1547,6 +1569,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		    sleep 1
+ 		    umount "$MNTPOINTRO"  || true
+ 		    umount "$MNTPOINTRW" || true
++		    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRO||g;")"
++		    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
+ 	    esac
+ 	    sleep 1
+ 	    case x"$fs" in
 -- 
 2.27.0
 
