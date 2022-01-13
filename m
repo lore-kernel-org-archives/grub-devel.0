@@ -1,68 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n7rI4-0006Kc-8h
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:44 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:40120)
+	id 1n7rPk-000230-Ck
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 23:08:40 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41452)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7rHv-0006EE-Pk
- for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:35 -0500
-Received: from [2607:f8b0:4864:20::82f] (port=45036
- helo=mail-qt1-x82f.google.com)
+ id 1n7rPj-00022q-Ip
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:08:39 -0500
+Received: from [2607:f8b0:4864:20::82a] (port=43711
+ helo=mail-qt1-x82a.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7rHo-0001fl-Bh
- for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:33 -0500
-Received: by mail-qt1-x82f.google.com with SMTP id c7so2036913qtc.11
- for <grub-devel@gnu.org>; Wed, 12 Jan 2022 20:00:25 -0800 (PST)
+ id 1n7rPh-0002rM-L4
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:08:38 -0500
+Received: by mail-qt1-x82a.google.com with SMTP id q14so5615229qtx.10
+ for <grub-devel@gnu.org>; Wed, 12 Jan 2022 20:08:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=/Bl9kl/nbcnqJDiKN94VBRJqglSmaPAoG3NHZWa5Rqo=;
- b=7tDx2yF80tZIts2N6pRhWT96fCBHk4B2Tq7chm34suS5klih84KKvAn35y1egr/tQv
- mxYiuXn80DT9niLX3GiTSF/gyt9F/cMXBHXlTgCJwtr1OI5R3LvTgkwiUz05Sb6KJg5K
- X5/FhTFPFptAHMpghwZF/g3Mlz6CTzu6Px+H4ZFTOLcIS7yyRAxirXMjFgy/nt3ZwaHG
- 5qpiV6s+ccjYoB90P338QvFC1EaOxUEeq5M+n3PnSYDhv4J0fbrQML0bwi6pn1vTwCJr
- K3mFqxYW3rfAMiF4LUr9RIAmxEfmIKhfY0QiXOoWTSntMngCzOPFPQOOrlLbCKgA5ENU
- ZpBQ==
+ bh=iXCi4vwX5NJsuqWUOGO3RTpfRpiacqaoW2uu4dmJ98A=;
+ b=tKkH+ocBJalf/55S+2Yrk96jbKwLNVPQN6SZOHWxA3bOr1bP8c5Hu2G9YCC2638gTg
+ ZqE7LhLmtQhcI45To6ZEA+qElSTPS5uj2/AMbTW8fGg8cgS0RNbOrp6S0TIoVV6rYOI3
+ gFJN/UIxM9SkaoavsTO3qBLMBqpMS5tLc2hh1MXVt7l7eEN9m05jjMzSCjh+lPyQfFYQ
+ CVtdaszqCqc1zVpEgEwcGjaMBWc8ZsXEN25ts2YcngCBuZBNGLlrskosG03xJ2dUEGTl
+ NDya/jOAiDGFaHCtcPfta84TEC4xbLU5cSzGSp0aKM+q4mDdU8cMbun3k7vV68Ue75Qi
+ iylA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=/Bl9kl/nbcnqJDiKN94VBRJqglSmaPAoG3NHZWa5Rqo=;
- b=EZfdd4T3HSYryP6vCKRNu4+K6feVPf+2yjI9cxXxxq21xIcLNSz4po95i2PRjgIqVo
- Kb+4HILimjw8wimBKKeX6YMfOWcFWVFAYLIq/PjZQzLgmG9uv7SQcfFB1UpKuvi4AWvi
- uKHa0DCmFJSttoNqDkBG3lrPBGxT+LxM8yn/NAbCOnE2N4F9/mpROtkw7vYpE6mkjEDR
- hK5nm4nrKdr03MHxBcXwV4c+Ydqsl+/l/jurUoN450PIvGdzv5A08ZiVdhzHNVQEPJsW
- Ze32ODIuBSHlBY702+ZnnZuQNhGT9th97l8y46gdVOq54nlEXg2kQwHiyxf9q+a/esNj
- ATug==
-X-Gm-Message-State: AOAM53343kIiSFka5/myjG6/XKc+mahMdQw6rHRA3IkBCsjMj7jtpDPz
- mpPIb2t8WMHGokLjEwL2xtLDnw==
-X-Google-Smtp-Source: ABdhPJwMGJ4VtUQsBPeoA+QFy4Pr6pH/eNtu4+An36Fmp/YmZeY2dDWSUEMKJfQF8SkeAsZ4RfpXGQ==
-X-Received: by 2002:a05:622a:1a15:: with SMTP id
- f21mr2205118qtb.467.1642046424908; 
- Wed, 12 Jan 2022 20:00:24 -0800 (PST)
-Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id 94sm1100138qtf.87.2022.01.12.20.00.21
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=iXCi4vwX5NJsuqWUOGO3RTpfRpiacqaoW2uu4dmJ98A=;
+ b=m/xjB8un3KlIRkl4LlzjM+CvJtmOOP526eX/fr+ciQMfwnWdpBistKl4hViSvnCkGs
+ KBo0MH7VoJCCpmg5caa460HHEHO2SJ6SG3PLkstQt702xYhMORGoL8jIkf4SuoQVeGQq
+ l7MjGXTvNf0gWEZenZIRMEPjJNXxYqqkLx8PdYFyh1esi7a4q/lz2AtfHazSLh93ShOm
+ zrVT+oGedNxvQdq1vj+zvz44cWotQcjJhvfe/u3e3TE3jKCgYSnK5p+n7/r3yGLumC0n
+ pP7LLNAfFBCbGDD00WUcneEf7bORwuw895TVICaxWnwskKuvj6Q1CGdPuROFG9DBa8C2
+ ZwWw==
+X-Gm-Message-State: AOAM5313nVSUfBPIOwKhiLs01q0ez+MHeLP7cS1Q9/H+zajtslM+Msev
+ ZobuChJ1CkDeArtfoBfoWjY/HA==
+X-Google-Smtp-Source: ABdhPJx5niVb60H5IBu4rUfjQdXgad+RqJqylR0YSspy+9LUwZy81OQPkzu8saqll2SlEJoN0OyZPQ==
+X-Received: by 2002:ac8:5e13:: with SMTP id h19mr2254871qtx.444.1642046916855; 
+ Wed, 12 Jan 2022 20:08:36 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id 8sm1341301qtz.86.2022.01.12.20.08.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 12 Jan 2022 20:00:24 -0800 (PST)
+ Wed, 12 Jan 2022 20:08:36 -0800 (PST)
+Date: Wed, 12 Jan 2022 22:08:23 -0600
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>,
-	grub-devel@gnu.org
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 4/5] tests: Ensure that mountpoints are unmounted before
- exiting
-Date: Wed, 12 Jan 2022 21:59:42 -0600
-Message-Id: <410461b2034008beb6589c7d3902a53636152481.1642046227.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1642046227.git.development@efficientek.com>
-References: <cover.1642046227.git.development@efficientek.com>
+To: Javier Moragon <jamofer@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] http module is not checking correctly HTTP headers
+Message-ID: <20220112220823.5e512f99@crass-HP-ZBook-15-G2>
+In-Reply-To: <CAO3k2X2tye+p6edt=ZKDy97R105h5Kyh2gsT3uOqiaiUuPuGhA@mail.gmail.com>
+References: <CAO3k2X2tye+p6edt=ZKDy97R105h5Kyh2gsT3uOqiaiUuPuGhA@mail.gmail.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82f
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82a
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82f;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -81,113 +80,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Jan 2022 04:00:36 -0000
+X-List-Received-Date: Thu, 13 Jan 2022 04:08:39 -0000
 
-When all tests complete successfully, filesystems mounted by grub-fs-tester
-will be unmounted before exiting. However, on certain test failures the
-tester will exit with a failure code and not unmount previously mounted
-filesystems. Now keep track of mounts and umounts and run an exit handler
-on exit or process interruption that will umount all mounts that haven't
-already been unmounted.
+On Wed, 12 Jan 2022 23:54:58 +0100
+Javier Moragon <jamofer@gmail.com> wrote:
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/util/grub-fs-tester.in | 30 +++++++++++++++++++++++++++---
- 1 file changed, 27 insertions(+), 3 deletions(-)
+> According to https://www.ietf.org/rfc/rfc2616.txt 4.2, header names
+> shall be case insensitive and we are now forced to read headers like
+> `Content-Length` capitalized.
+> 
+> The problem with that is when a HTTP server responds with a
+> `content-length` header in lowercase GRUB gets stuck because HTTP
+> module doesn't know the length of the transmision and the call never
+> ends. I've been able to reproduce it and after ignoring the text case
+> it worked perfectly.
+> 
+> Here is it my patch proposal:
+> 
+> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> index b616cf40b..570fa3934 100644
+> --- a/grub-core/net/http.c
+> +++ b/grub-core/net/http.c
+> @@ -130,7 +130,7 @@ parse_line (grub_file_t file, http_data_t data,
+> char *ptr, grub_size_t len)
+>        data->first_line_recv = 1;
+>        return GRUB_ERR_NONE;
+>      }
+> -  if (grub_memcmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
+> +  if (grub_strncasecmp (ptr, "Content-Length: ", grub_strlen
+> ("Content-Length: ") )
 
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index a1f3f299b..b39831f27 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -13,6 +13,17 @@ tempdir=`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` ||
- # FSLABEL. This is especially needed for the conversion to Joliet UCS-2.
- XORRISOFS_CHARSET="-input-charset UTF-8 -output-charset UTF-8"
- 
-+MOUNTS=
-+umount_all() {
-+    for MOUNT in $MOUNTS; do
-+	umount "$MOUNT" &&
-+	MOUNTS="$(echo ${MOUNTS} | sed "s|$MOUNT||g;")"
-+    done
-+}
-+trap umount_all EXIT INT
-+# This is for bash, dash and ash do not recognize ERR
-+trap umount_all ERR || :
-+
- # This wrapper is to ease insertion of valgrind or time statistics
- run_it () {
-     LC_ALL=C "$GRUBFSTEST" "$@"
-@@ -934,6 +945,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 			done
- 			exit 99;
- 		    fi
-+		    MOUNTS="$MOUNTS $MNTPOINTRW"
- 		    ;;
- 	    esac
- 	    case x"$fs" in
-@@ -1058,11 +1070,13 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		x"bfs")
- 		    sleep 1
- 		    fusermount -u "$MNTPOINTRW"
-+		    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
- 		    ;;
- 		xlvm*)
- 		    sleep 1
- 		    for try in $(range 0 20 1); do
- 			if umount "$MNTPOINTRW" ; then
-+			    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
- 			    break;
- 			fi
- 			sleep 1;
-@@ -1075,6 +1089,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		    sleep 1
- 		    for try in $(range 0 20 1); do
- 			if umount "$MNTPOINTRW" ; then
-+			    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
- 			    break;
- 			fi
- 			sleep 1;
-@@ -1087,6 +1102,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		    sleep 1
- 		    for try in $(range 0 20 1); do
- 			if umount "$MNTPOINTRW" ; then
-+			    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
- 			    break;
- 			fi
- 			sleep 1;
-@@ -1116,13 +1132,19 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		xlvm*)
- 		    vgchange -a y grub_test
- 		    sleep 1
--		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro ;;
-+		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro
-+		    MOUNTS="$MOUNTS $MNTPOINTRO"
-+		    ;;
- 		xmdraid*)
- 		    mdadm --assemble /dev/md/"${fs}_$NDEVICES" $LODEVICES
- 		    sleep 1
--		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro ;;
-+		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro
-+		    MOUNTS="$MOUNTS $MNTPOINTRO"
-+		    ;;
- 		*)
--		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro ;;
-+		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}${SELINUXOPTS}ro
-+		    MOUNTS="$MOUNTS $MNTPOINTRO"
-+		    ;;
- 	    esac
- 
- 	    run_grubfstest ls -- -la
-@@ -1547,6 +1569,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 		    sleep 1
- 		    umount "$MNTPOINTRO"  || true
- 		    umount "$MNTPOINTRW" || true
-+		    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRO||g;")"
-+		    MOUNTS="$(echo ${MOUNTS} | sed "s|$MNTPOINTRW||g;")"
- 	    esac
- 	    sleep 1
- 	    case x"$fs" in
--- 
-2.27.0
+I don't think there should be a new line here. And why change to
+grub_strlen? Now the length is calculated everytime at runtime instead
+of once at compile time.
+
+>        == 0 && !data->size_recv)
+>      {
+>        ptr += sizeof ("Content-Length: ") - 1;
+> @@ -138,8 +138,8 @@ parse_line (grub_file_t file, http_data_t data,
+> char *ptr, grub_size_t len)
+>        data->size_recv = 1;
+>        return GRUB_ERR_NONE;
+>      }
+> -  if (grub_memcmp (ptr, "Transfer-Encoding: chunked",
+> -    sizeof ("Transfer-Encoding: chunked") - 1) == 0)
+> +  if (grub_strncasecmp (ptr, "Transfer-Encoding: chunked",
+> +    grub_strlen ("Transfer-Encoding: chunked") ) == 0)
+
+Ditto on the grub_strlen. I also don't like the original indentation of
+this line and think that it should align with "ptr".
+
+>      {
+>        data->chunked = 1;
+>        return GRUB_ERR_NONE;
+
+Otherwise, it seems like good patch.
+
+Glenn
 
 
