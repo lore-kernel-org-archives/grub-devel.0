@@ -1,69 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n7qz1-0000Qi-8N
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 22:41:03 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:37138)
+	id 1n7rHc-000670-13
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:20 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:40036)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7qyt-0000PF-Fz
- for grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:56 -0500
-Received: from [2607:f8b0:4864:20::82a] (port=43591
- helo=mail-qt1-x82a.google.com)
+ id 1n7rHa-00066k-9t
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:14 -0500
+Received: from [2607:f8b0:4864:20::f31] (port=33505
+ helo=mail-qv1-xf31.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7qyr-0007R8-Pw
- for grub-devel@gnu.org; Wed, 12 Jan 2022 22:40:55 -0500
-Received: by mail-qt1-x82a.google.com with SMTP id q14so5553371qtx.10
- for <grub-devel@gnu.org>; Wed, 12 Jan 2022 19:40:53 -0800 (PST)
+ id 1n7rHY-0001ed-Fr
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:13 -0500
+Received: by mail-qv1-xf31.google.com with SMTP id t7so5432486qvj.0
+ for <grub-devel@gnu.org>; Wed, 12 Jan 2022 20:00:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=GYhPe/7v9KOlCbCaYZfFhaGBaGtxzWfs1kS7KXS/nhA=;
- b=hZ2z+Cj25jX1SXzSFnjeaZFNWYiM+OfBowf/BLvmu11sNcEqjLPqVSfAA5odssETnK
- 8zmR1gYjua8r9b4ikoyMOX4JWAObEKp00/CAfsT3/ER9RCK/0KNUFpnlwkDYIF2hG18f
- ZltaJEmLymdqR8B2fyovHVmU5l8RG4k979dUxoRz0HChqFrW40mRiHcpEii6V52vPIFT
- VL4SQfkXDNHOh4c6uSAf98eUeurcEoBd1JJBYqKTWAMTDcIvcBw5021P4Tr5k/WsZajm
- jucwy0Vjb7OeFwEyIH/UNUxLD8tPO7TwC2inWOahv6Bexu6tJRO/yvUHVMymeG1koJKj
- VKbg==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=fw7OK+9An3koW/rW13nowU5y7yZoEbMpwoejL97zJNU=;
+ b=3ZNfzqKHTaIS6z4daDF5gnwCBO2JADciPSzhaf3MGruIH+YZqbLHIH4IvN6GzG/Jiq
+ YyE6II1tjyu8YTYv5E7lsb4yf2wFI0ctmrEJNCcbgvzp7egIDtCiMfKPF2BCAm+xEFYI
+ KDBfMyxHoPV9UToy/VNi5tkqwxaEDv3pqIK5gCA+eEpxpoyZXlWPBUSLVGovhvYm7hyI
+ h1kCd9ftAH4SAZcGto+gjgDFZY6rlgZjJ399BqIzXhvX6qnTL1uK/xczPdcPxca5fe1f
+ +gEEuF5YWHd1MXjP9scc8YmYBr2ehNh8CUhI5Fa6c3Ta2RFDmCcBEl7IKDKvWPS0nFTB
+ IkFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=GYhPe/7v9KOlCbCaYZfFhaGBaGtxzWfs1kS7KXS/nhA=;
- b=a5oKfccrFhFSb/o0NrM/NLRnZRIHmN93HxTdjW55yIkDaD8lJzz5tlfWFbDsiOt58a
- CPwk/sOlUqjBiuGrwQSgIMPN3szsEbkGh9vEx530I0QREczoLqrhG/jHNRfemI89hzbv
- 5OGjlI3DPT8hxaalgKYReoK1RxvVj6XOylcf5npXKtuu3bJiSi7wBPOxVe3rI+CmWwyc
- 9yQyht5CX1AiSYCKIUk3moJPnC1KbkjOMMCmBanQj9rcGCkC+pUWfd9L9H1RgHEi/o1E
- wzHMZMompDpIea2I3khjSS4Aaa0Z8d/21VdSPOZxqXvH+Ixo9sxDgaWpSayIM5YfpWVr
- sjQw==
-X-Gm-Message-State: AOAM530RpexCD5wh16Akq9xZsmXAw1QUSjoFsCgO1QfTXwAbbemqD96h
- vJ1RYserZrgr4y78RG/CVIpyqQ==
-X-Google-Smtp-Source: ABdhPJz2wNgq3aXETs0VuPTG2wVbflIccx5Muev2dNKUc7u5VE6nNJh2/Cxdti07wLR3Aq3f+bjhew==
-X-Received: by 2002:a05:622a:1455:: with SMTP id
- v21mr2265334qtx.358.1642045252931; 
- Wed, 12 Jan 2022 19:40:52 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=fw7OK+9An3koW/rW13nowU5y7yZoEbMpwoejL97zJNU=;
+ b=39of9OglgP40B2IoG0N8owqyx109dPhHrDuVfLxCYCdqFfmFPmCg8PtpqxX7GUuAdD
+ qgy49ErH7OHApP/RPo6gz5LHmG8zo/UiiKThV2pcgk35ytbldLUNcIM6NHMoqwlXZ/lo
+ Br6n4h+7HhzFjO6ems2SXChCduyU0z4kQFG2os0/4sqzTR0lEhhglsRbvLXiLabRdVcQ
+ Jippidy7jaGRlKluL9XlrhZmA1PT30rwA8ctShCt60IduDHRLl62uajs5Y8t8fF3bybN
+ rJOAQTlQ5s8K3D9ntPVdfGt+LwJSgjusgl6fZbMZA8gMF0vn2x2MhRbn/jIDlhIBThp+
+ tzPg==
+X-Gm-Message-State: AOAM533ApYVRdh20rP9mD+AQEbGMKd8HrbT3r4DWfE+wc1rZtLlarWil
+ 8JwXlNsDknCbQuXF0MQyXDmemA==
+X-Google-Smtp-Source: ABdhPJydnMhEwbJN1GCi/TAemETMBAx3cjyYFrnQ60EsMGEFZEBICzDeKkN10wKVxGd1VawY1A3hew==
+X-Received: by 2002:ad4:5e8c:: with SMTP id jl12mr2549465qvb.41.1642046409848; 
+ Wed, 12 Jan 2022 20:00:09 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id y15sm1159452qko.74.2022.01.12.19.40.48
+ by smtp.gmail.com with ESMTPSA id 94sm1100138qtf.87.2022.01.12.20.00.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 12 Jan 2022 19:40:52 -0800 (PST)
+ Wed, 12 Jan 2022 20:00:09 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/2] Makefile: Only look for @MARKER@ at the start of a line
- when generating libgrub_a_init.lst
-Date: Wed, 12 Jan 2022 21:40:21 -0600
-Message-Id: <fc39e5fb09d53ed2a4b94a3c3c1de95d778caf1c.1642044782.git.development@efficientek.com>
+Subject: [PATCH 0/5] Various test fixes and improvements
+Date: Wed, 12 Jan 2022 21:59:38 -0600
+Message-Id: <cover.1642046227.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1642044782.git.development@efficientek.com>
-References: <cover.1642044782.git.development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82a
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f31
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f31;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf31.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -82,57 +77,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Jan 2022 03:40:58 -0000
+X-List-Received-Date: Thu, 13 Jan 2022 04:00:14 -0000
 
-Under certain conditions libgrub.pp gets generated with a such that it
-contains a bunch of CPP defines, at least one of which contains "@MARKER@".
-This line should not be used when generating libgrub_a_init.lst, otherwise
-we get compiler errors like:
+I believe the patches are fairly self explantatory.
 
-  libgrub_a_init.c:22:18: error: stray ‘#’ in program
-     22 | extern void grub_#define_init (void);
-        |                  ^
-  libgrub_a_init.c:22:19: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘define_init’
-     22 | extern void grub_#define_init (void);
-        |                   ^~~~~~~~~~~
-  libgrub_a_init.c:23:18: error: stray ‘#’ in program
-     23 | extern void grub_#define_fini (void);
-        |                  ^
-  libgrub_a_init.c:23:19: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘define_fini’
-     23 | extern void grub_#define_fini (void);
-        |                   ^~~~~~~~~~~
-  ...
+Glenn
 
-When generating libgrub_a_init.lst only lines starting with "@MARKER@" are
-desired.
+Glenn Washburn (5):
+  tests: Do not remove image file on error in pata_test
+  tests: Skip pata_test on i386-efi
+  tests: Remove $((BASE#NUM)) bashism in grub-fs-tester
+  tests: Ensure that mountpoints are unmounted before exiting
+  tests: Ensure that loopback devices and zfs devices are cleaned up
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- Makefile.am | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tests/pata_test.in           |  4 ++-
+ tests/util/grub-fs-tester.in | 57 +++++++++++++++++++++++++++++++-----
+ 2 files changed, 52 insertions(+), 9 deletions(-)
 
-diff --git a/Makefile.am b/Makefile.am
-index 10faf670b..81a196cdc 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -52,7 +52,7 @@ libgrub.pp: config-util.h grub_script.tab.h grub_script.yy.h $(libgrubmods_a_SOU
- CLEANFILES += libgrub.pp
- 
- libgrub_a_init.lst: libgrub.pp
--	cat $< | grep '@MARKER@' | sed 's/@MARKER@\(.*\)@/\1/g' | sort -u > $@ || (rm -f $@; exit 1)
-+	cat $< | grep '^@MARKER@' | sed 's/@MARKER@\(.*\)@/\1/g' | sort -u > $@ || (rm -f $@; exit 1)
- CLEANFILES += libgrub_a_init.lst
- 
- libgrub_a_init.c: libgrub_a_init.lst $(top_srcdir)/geninit.sh
-@@ -66,7 +66,7 @@ grub_fstest.pp: $(grub_fstest_SOURCES)
- CLEANFILES += grub_fstest.pp
- 
- grub_fstest_init.lst: libgrub.pp grub_fstest.pp
--	cat $^ | grep '@MARKER@' | sed 's/@MARKER@\(.*\)@/\1/g' | sort -u > $@ || (rm -f $@; exit 1)
-+	cat $^ | grep '^@MARKER@' | sed 's/@MARKER@\(.*\)@/\1/g' | sort -u > $@ || (rm -f $@; exit 1)
- CLEANFILES += grub_fstest_init.lst
- 
- grub_fstest_init.c: grub_fstest_init.lst $(top_srcdir)/geninit.sh
 -- 
 2.27.0
 
