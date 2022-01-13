@@ -1,64 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n7rHc-000670-13
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:20 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:40036)
+	id 1n7rHl-00067e-Ob
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:26 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:40046)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7rHa-00066k-9t
- for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:14 -0500
-Received: from [2607:f8b0:4864:20::f31] (port=33505
- helo=mail-qv1-xf31.google.com)
+ id 1n7rHb-00066s-Fd
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:15 -0500
+Received: from [2607:f8b0:4864:20::833] (port=37753
+ helo=mail-qt1-x833.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n7rHY-0001ed-Fr
- for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:13 -0500
-Received: by mail-qv1-xf31.google.com with SMTP id t7so5432486qvj.0
- for <grub-devel@gnu.org>; Wed, 12 Jan 2022 20:00:10 -0800 (PST)
+ id 1n7rHa-0001el-0q
+ for grub-devel@gnu.org; Wed, 12 Jan 2022 23:00:15 -0500
+Received: by mail-qt1-x833.google.com with SMTP id g21so5488856qtk.4
+ for <grub-devel@gnu.org>; Wed, 12 Jan 2022 20:00:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=fw7OK+9An3koW/rW13nowU5y7yZoEbMpwoejL97zJNU=;
- b=3ZNfzqKHTaIS6z4daDF5gnwCBO2JADciPSzhaf3MGruIH+YZqbLHIH4IvN6GzG/Jiq
- YyE6II1tjyu8YTYv5E7lsb4yf2wFI0ctmrEJNCcbgvzp7egIDtCiMfKPF2BCAm+xEFYI
- KDBfMyxHoPV9UToy/VNi5tkqwxaEDv3pqIK5gCA+eEpxpoyZXlWPBUSLVGovhvYm7hyI
- h1kCd9ftAH4SAZcGto+gjgDFZY6rlgZjJ399BqIzXhvX6qnTL1uK/xczPdcPxca5fe1f
- +gEEuF5YWHd1MXjP9scc8YmYBr2ehNh8CUhI5Fa6c3Ta2RFDmCcBEl7IKDKvWPS0nFTB
- IkFw==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=h8gr5dCz2nN2U8c61pZwDQcFyTN+ibEFK0lS2OE3t70=;
+ b=oFADZqfYEqiNQqvm1kkA6i9fXWuBdFzMV2gkTuXPZAknCR0E6LC+k1F7D/K36ZFpyS
+ S7sI1+H2WPDuHMTIvoQSYj9vZgdFEAOSPrGlf6W5nHMcpyjeK6bwRvUyVaPLtH7gUv38
+ CI/eBtzEHWer1vWwDTTk+UCWFEDTENB66mnpSH+creamDTz119R56yE6o0LvTN6UyYk4
+ gVcPr8Cgp5DCmlIY223+MzNLbXF93ua/sxP+IC/rkOS83WILU9f04J0YuWPHfrJOvu+3
+ t0ds3SkmYX0oLHoF/oPLc4BbicrkGr6JNdIqczIgqtI22SNaiDLOsUonbGjUeZIVHYa3
+ 7HCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=fw7OK+9An3koW/rW13nowU5y7yZoEbMpwoejL97zJNU=;
- b=39of9OglgP40B2IoG0N8owqyx109dPhHrDuVfLxCYCdqFfmFPmCg8PtpqxX7GUuAdD
- qgy49ErH7OHApP/RPo6gz5LHmG8zo/UiiKThV2pcgk35ytbldLUNcIM6NHMoqwlXZ/lo
- Br6n4h+7HhzFjO6ems2SXChCduyU0z4kQFG2os0/4sqzTR0lEhhglsRbvLXiLabRdVcQ
- Jippidy7jaGRlKluL9XlrhZmA1PT30rwA8ctShCt60IduDHRLl62uajs5Y8t8fF3bybN
- rJOAQTlQ5s8K3D9ntPVdfGt+LwJSgjusgl6fZbMZA8gMF0vn2x2MhRbn/jIDlhIBThp+
- tzPg==
-X-Gm-Message-State: AOAM533ApYVRdh20rP9mD+AQEbGMKd8HrbT3r4DWfE+wc1rZtLlarWil
- 8JwXlNsDknCbQuXF0MQyXDmemA==
-X-Google-Smtp-Source: ABdhPJydnMhEwbJN1GCi/TAemETMBAx3cjyYFrnQ60EsMGEFZEBICzDeKkN10wKVxGd1VawY1A3hew==
-X-Received: by 2002:ad4:5e8c:: with SMTP id jl12mr2549465qvb.41.1642046409848; 
- Wed, 12 Jan 2022 20:00:09 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=h8gr5dCz2nN2U8c61pZwDQcFyTN+ibEFK0lS2OE3t70=;
+ b=GdJls5HgvGPQDCc6Bklhxa8hUZXc4KP1UeQUmPCoUQGRMSJSh2zrS9dxRFp7qZxcPb
+ REoiWSwfDR5P1z0fKoUs977wRaER0lTJw5nH3/v9BILPZIQf/KiA+tHj/Di+f99mb3PA
+ A5PtYewcOZKMF4FcL370reJ86p8AMxvpDLGX9WH1NuZsP3R2o3Zldll/sukcqVezxPoG
+ z+03ej+e6FO9mlm6WwVIdNtqFQeOXL2khXUOdMpeiuTGaqvvyJuyd3+3YfEm+zTVGj28
+ MyTep2bFPDJVmwe0sN8aj8NP1vLeGLXo9IQ4XIQkoikSlTjS/IITHdglLIBenUUfvH9R
+ 7l8g==
+X-Gm-Message-State: AOAM532f6sOshaQ//d+NEEarOKq/JB6KW96YJV8uBnZGvWsYW+YOzKVH
+ ZRjt2AH3f9zQddTiCvj1Pns978vQyAH4Cw==
+X-Google-Smtp-Source: ABdhPJx/FVJJmBGZP+umqnIsg5rTePUIl4hTVwbco0ydlUthL4IfcuiRjHfjOyGQKYFepLguc+PvMg==
+X-Received: by 2002:ac8:5a50:: with SMTP id o16mr2234163qta.202.1642046413020; 
+ Wed, 12 Jan 2022 20:00:13 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id 94sm1100138qtf.87.2022.01.12.20.00.05
+ by smtp.gmail.com with ESMTPSA id 94sm1100138qtf.87.2022.01.12.20.00.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 12 Jan 2022 20:00:09 -0800 (PST)
+ Wed, 12 Jan 2022 20:00:12 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 0/5] Various test fixes and improvements
-Date: Wed, 12 Jan 2022 21:59:38 -0600
-Message-Id: <cover.1642046227.git.development@efficientek.com>
+Subject: [PATCH 1/5] tests: Do not remove image file on error in pata_test
+Date: Wed, 12 Jan 2022 21:59:39 -0600
+Message-Id: <24b2a4bfd32a6ccba5b3fea57869110b64fc6a0a.1642046227.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1642046227.git.development@efficientek.com>
+References: <cover.1642046227.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f31
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::833
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f31;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf31.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -77,23 +79,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Jan 2022 04:00:14 -0000
+X-List-Received-Date: Thu, 13 Jan 2022 04:00:15 -0000
 
-I believe the patches are fairly self explantatory.
+The image file can be useful in debugging an issue when the test fails.
 
-Glenn
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ tests/pata_test.in | 1 -
+ 1 file changed, 1 deletion(-)
 
-Glenn Washburn (5):
-  tests: Do not remove image file on error in pata_test
-  tests: Skip pata_test on i386-efi
-  tests: Remove $((BASE#NUM)) bashism in grub-fs-tester
-  tests: Ensure that mountpoints are unmounted before exiting
-  tests: Ensure that loopback devices and zfs devices are cleaned up
-
- tests/pata_test.in           |  4 ++-
- tests/util/grub-fs-tester.in | 57 +++++++++++++++++++++++++++++++-----
- 2 files changed, 52 insertions(+), 9 deletions(-)
-
+diff --git a/tests/pata_test.in b/tests/pata_test.in
+index 4fee0b0fb..27dccec19 100644
+--- a/tests/pata_test.in
++++ b/tests/pata_test.in
+@@ -47,7 +47,6 @@ tar cf "$imgfile" "$outfile"
+ 
+ v=$(echo "nativedisk; source '($indisk)/$outfile';" | "${grubshell}" --qemu-opts="-$disk $imgfile")
+ if [ "$v" != "Hello World" ]; then
+-   rm "$imgfile"
+    rm "$outfile"
+    exit 1
+ fi
 -- 
 2.27.0
 
