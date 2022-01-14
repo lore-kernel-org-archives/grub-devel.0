@@ -1,52 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n8IGi-0002Xt-E0
-	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2022 03:49:11 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:42364)
+	id 1n8Nz8-0002DF-PM
+	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2022 09:55:22 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:58292)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n8IGa-0002Wf-Cm
- for grub-devel@gnu.org; Fri, 14 Jan 2022 03:49:01 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:60385)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n8IGY-0007s7-BY
- for grub-devel@gnu.org; Fri, 14 Jan 2022 03:49:00 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n8IGX-0028qc-5g; Fri, 14 Jan 2022 09:48:57 +0100
-Received: from p57bd9aec.dip0.t-ipconnect.de ([87.189.154.236]
- helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1n8IGW-000D1m-VJ; Fri, 14 Jan 2022 09:48:57 +0100
-Message-ID: <40540d53-56ea-b57a-f7c3-fdcffbebb5a1@physik.fu-berlin.de>
-Date: Fri, 14 Jan 2022 09:48:56 +0100
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1n8Nz6-0002A6-H7
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 09:55:20 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:42198)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1n8Nz4-0002SS-KY
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 09:55:20 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44106 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2126878AbiANOzO (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 14 Jan 2022 15:55:14 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 14 Jan 2022 15:55:05 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Stephen Balousek <sbalousek@wickedloop.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2] http: Allow use of non-standard TCP/IP ports
+Message-ID: <20220114145505.amsotloyrdzmxvvi@tomti.i.net-space.pl>
+References: <20211103152852.dn2fkfdom3s5p4sp@tomti.i.net-space.pl>
+ <20220109012247.19808-1-sbalousek@wickedloop.com>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.4.1
-Subject: Re: Powerpc grub_func_test never exits
-Content-Language: en-US
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-To: development@efficientek.com, grub-devel@gnu.org,
- Daniel Axtens <dja@axtens.net>
-Cc: Daniel Kiper <dkiper@net-space.pl>
-References: <20220107183404.6f44d9ba@crass-HP-ZBook-15-G2>
- <4b8b0ee1-d953-ce0a-b60a-848f375b5298@physik.fu-berlin.de>
-In-Reply-To: <4b8b0ee1-d953-ce0a-b60a-848f375b5298@physik.fu-berlin.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 87.189.154.236
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20220109012247.19808-1-sbalousek@wickedloop.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -59,29 +49,149 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jan 2022 08:49:03 -0000
+X-List-Received-Date: Fri, 14 Jan 2022 14:55:20 -0000
 
-Hi Glenn!
+On Sat, Jan 08, 2022 at 06:22:47PM -0700, Stephen Balousek wrote:
+> Allow the use of HTTP servers listening on ports other 80. This is done
+> with an extension to the http notation:
+>
+>   (http[,server[,port]])
+>
+>  - or -
+>
+>   (http[,server[:port]])
+>
+> Signed-off-by: Stephen Balousek <sbalousek@wickedloop.com>
+> ---
+>
+> Hi Daniel,
 
-On 1/14/22 09:45, John Paul Adrian Glaubitz wrote:
-> I have burnt the ISO to a CD-R now and booted my iBook G4 with it.
-> 
-> It boots but gets stuck at "Welcome to GRUB!". I can hear CD-ROM access noises
-> from time to time but no changes on the screen so far. I'll let it running
-> for some time.
+Hi Stephen,
 
-OK, so the machine just shut itself off. There was no other output besides the
-message "Welcome to GRUB!", but I assume that is as expected and the tests run
-silently, then shut the machine off.
+> Happy New Year!
 
-So, it seems to work on real hardware.
+Happy New Year for you too!
 
-Adrian
+> I apologize for the long delay. I really wanted to test the changes
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+No worries. I know how it works...
 
+> for an HTTP server over IPv6, but not knowing much about setting up an
+> IPv6 network made for a pretty steep learning curve! Anyway, please
+> find attached a new version of the patch for allowing the use of
+> non-standard HTTP server ports.
+>
+> I added some comments to the code for parsing the port number from an
+> IPv6 address, and added relevant examples to the INFO document.
+>
+> Also, you mentioned:
+>
+>     I think it should be "port_number == GRUB_ULONG_MAX" instead of
+>     "port_number == 0" here.
+>
+> I took a closer look at  grub_strtoul() and that function actually
+> returns zero (0) when a non-numeric value is encounteded in the
+> string. So, functionally, I think these changes are correct.
+
+Yeah, only if there are no digits in the string... Please look below...
+
+> Thank you for your patience and all the help!
+> - Steve
+>
+>
+>  docs/grub.texi       | 33 +++++++++++++++++++++++++++++++++
+>  grub-core/net/http.c | 39 +++++++++++++++++++++++++++++++++++++--
+>  2 files changed, 70 insertions(+), 2 deletions(-)
+>
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index f8b4b3b21..a95d86f95 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -3004,6 +3004,39 @@ environment variable @samp{net_default_server} is used.
+>  Before using the network drive, you must initialize the network.
+>  @xref{Network}, for more information.
+>
+> +For the @samp{http} network protocol, @code{@var{server}} may specify a
+> +port number other than the default value of @samp{80}. The server name
+> +and port number are separated by either @samp{,} or @samp{:}.
+> +For IPv6 addresses, the server name and port number may only be separated
+> +by @samp{,}.
+> +
+> +@itemize @bullet
+> +@item
+> +@code{(http,@var{server},@var{port})}
+> +
+> +@item
+> +@code{(http,@var{server}:@var{port})}
+> +@end itemize
+> +
+> +These examples all reference an @samp{http} server at address
+> +@samp{192.168.0.100} listening on the non-standard port of @samp{3000}.
+> +In these examples, the DNS name @samp{grub.example.com} is resolved
+> +to @samp{192.168.0.100}.
+> +
+> +@example
+> +(http,grub.example.com,3000)
+> +(http,grub.example.com:3000)
+> +(http,192.168.0.100,3000)
+> +(http,192.168.0.100:3000)
+> +@end example
+> +
+> +Referencing an @samp{http} server over IPv6 on the non-standard
+> +port of @samp{3000} would look like this:
+> +
+> +@example
+> +(http,2001:dead:beef::1,3000)
+> +@end example
+> +
+>  If you boot GRUB from a CD-ROM, @samp{(cd)} is available. @xref{Making
+>  a GRUB bootable CD-ROM}, for details.
+>
+> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> index b616cf40b..f457cd010 100644
+> --- a/grub-core/net/http.c
+> +++ b/grub-core/net/http.c
+> @@ -312,6 +312,9 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+>    int i;
+>    struct grub_net_buff *nb;
+>    grub_err_t err;
+> +  char *server_name;
+> +  char *port_string;
+> +  unsigned long port_number;
+>
+>    nb = grub_netbuff_alloc (GRUB_NET_TCP_RESERVE_SIZE
+>  			   + sizeof ("GET ") - 1
+> @@ -390,10 +393,42 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+>    grub_netbuff_put (nb, 2);
+>    grub_memcpy (ptr, "\r\n", 2);
+>
+> -  data->sock = grub_net_tcp_open (file->device->net->server,
+> -				  HTTP_PORT, http_receive,
+> +  port_string = grub_strrchr (file->device->net->server, ',');
+> +  if (port_string == NULL)
+> +    {
+> +      /* If ',port' is not found in the http server string, look for ':port' */
+> +      port_string = grub_strrchr (file->device->net->server, ':');
+> +      /* For IPv6 addresses, the ':port' syntax is not supported and ',port' must be used. */
+> +      if (port_string != NULL && grub_strchr (file->device->net->server, ':') != port_string)
+> +	  port_string = NULL;
+> +    }
+> +  if (port_string != NULL)
+> +    {
+> +      port_number = grub_strtoul (port_string + 1, 0, 10);
+> +      if (port_number == 0 && grub_errno == GRUB_ERR_BAD_NUMBER)
+> +	  return grub_error (GRUB_ERR_BAD_NUMBER, N_("non-numeric or invalid port number `%s'"), port_string + 1);
+
+This check is not reliable. If you want to rely on grub_errno you should
+reset grub_errno to GRUB_ERR_NONE before grub_strtoul() call. However,
+this still does not allow you to detect partially invalid strings. So,
+I think you should do this:
+
+port_number = grub_strtoul (port_string + 1, &endptr, 10);
+if (*(port_string + 1) == '\0' || endptr != '\0')
+  return grub_error (GRUB_ERR_BAD_NUMBER, N_("non-numeric or invalid port number `%s'"), port_string + 1);
+
+Otherwise the patch LGTM.
+
+Daniel
 
