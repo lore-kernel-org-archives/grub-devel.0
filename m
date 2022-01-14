@@ -1,75 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n8DHP-0006Uv-Vq
-	for mharc-grub-devel@gnu.org; Thu, 13 Jan 2022 22:29:33 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:55766)
+	id 1n8IDY-0000gU-8K
+	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2022 03:45:52 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41962)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n8DHN-0006Uc-C5
- for grub-devel@gnu.org; Thu, 13 Jan 2022 22:29:29 -0500
-Received: from [2607:f8b0:4864:20::f30] (port=34729
- helo=mail-qv1-xf30.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n8DHK-00051X-VG
- for grub-devel@gnu.org; Thu, 13 Jan 2022 22:29:29 -0500
-Received: by mail-qv1-xf30.google.com with SMTP id iw1so9026811qvb.1
- for <grub-devel@gnu.org>; Thu, 13 Jan 2022 19:29:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=zud411b7WErPQ2Zofa2aS2z9HxTFFqYb6sYvRUvdUbI=;
- b=DI1BRBnC0yOp5g4cU2xrMgnY7hvzs+WVbzpJgveJP6jKFrhpXbbdz1fio44KMGIAqY
- 7BJcBMWYQh3Es7TKHCv47YX1H+1cGnzeFiIvls4CeQTpIY3ndDzqpvsLoAVN6jzXDLOS
- aZgOVqX11bj4FNBdjQ98yc4u+cwPzea0lgNHlQ4CtwkRTDIu0CckLrjQ/6bDoMRxAB99
- /7oI/j+UjoCTY+ZNGK2rWqrOHECcqi60kAgUw0YeAYpAvArS1aJYy4S8ogQ6P/JZG4pm
- fg3M2e5xTz4yC4svExGt+qwH54V9l9APFgDv7X5ggw03H8N+EsPTptaU5wl8pxQMG7hg
- 0K3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=zud411b7WErPQ2Zofa2aS2z9HxTFFqYb6sYvRUvdUbI=;
- b=dTQb5vS/rlmoPwYLWMV4qIWz3IwcYp4bVRyVNla+9dgAJ75t3CfjoHqACDhBQqv1cm
- 7odQjvYD0XWtist3Bz9lHItH2ceIE9qeNMGf27epsc5mX3DuHGR5PFbdJE/jXnrAXfYv
- 9IAzr9S9G5pcrU4IR9uPN6JQVKGxjEXCEaJpIOHGgFtHcxiyqh0/AkKGqIHFGLxZn43c
- xsQdQwS8rudPU/5kMNnST2DFEjnktdFYG2wYR3NdG4S9YxMocnq8QjrbEkaGvTVk2w7o
- AbwXzdP9p6S2/2RZ97GHuL32YNNi47XfN+AgcFLZOZtKN09fMMI15sm6vAiHFLuUAw5H
- 49wQ==
-X-Gm-Message-State: AOAM530p7cHrPMhse6sqqIjq2L6iWke0SqYIPKE6NnwsbnDJTd5N/Tzs
- UlsTyym4e8BCknGG6wCHDsr6dg==
-X-Google-Smtp-Source: ABdhPJxDx2QkAU2IDWVwW8jNfTcUABmi6pfU4qhIl8HkXwx01wI0PlZsM8/AF6FsCmHyonDdnSc+Ew==
-X-Received: by 2002:a05:6214:c84:: with SMTP id
- r4mr6269790qvr.54.1642130965013; 
- Thu, 13 Jan 2022 19:29:25 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([163.172.58.132])
- by smtp.gmail.com with ESMTPSA id m18sm264878qkn.103.2022.01.13.19.29.21
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 13 Jan 2022 19:29:24 -0800 (PST)
-Date: Thu, 13 Jan 2022 21:26:57 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Jamo <jamofer@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] http module is not checking correctly HTTP headers
-Message-ID: <20220113212657.0d52af2d@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220113230556.162283-1-jamofer@gmail.com>
-References: <CAO3k2X1E2Zistzt7HTBTQL7kbdSUqfUhPuKL2Zoj1BZvA8cK7Q@mail.gmail.com>
- <20220113230556.162283-1-jamofer@gmail.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1n8IDN-0000c5-Ow
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 03:45:48 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:47875)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1n8IDJ-0007Rc-UU
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 03:45:39 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1n8ICy-0026m3-JG; Fri, 14 Jan 2022 09:45:16 +0100
+Received: from p57bd9aec.dip0.t-ipconnect.de ([87.189.154.236]
+ helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
+ with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1n8ICy-000CeL-Ch; Fri, 14 Jan 2022 09:45:16 +0100
+Message-ID: <4b8b0ee1-d953-ce0a-b60a-848f375b5298@physik.fu-berlin.de>
+Date: Fri, 14 Jan 2022 09:45:15 +0100
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.4.1
+Subject: Re: Powerpc grub_func_test never exits
+Content-Language: en-US
+To: development@efficientek.com, grub-devel@gnu.org,
+ Daniel Axtens <dja@axtens.net>
+Cc: Daniel Kiper <dkiper@net-space.pl>
+References: <20220107183404.6f44d9ba@crass-HP-ZBook-15-G2>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+In-Reply-To: <20220107183404.6f44d9ba@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f30
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f30;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf30.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 87.189.154.236
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -82,75 +58,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jan 2022 03:29:29 -0000
+X-List-Received-Date: Fri, 14 Jan 2022 08:45:48 -0000
 
-On Fri, 14 Jan 2022 00:05:59 +0100
-Jamo <jamofer@gmail.com> wrote:
+Hi Glenn!
 
-> From: Javier Moragon <jamofer@gmail.com>
+On 1/8/22 01:34, Glenn Washburn wrote:
+> I've attached an iso that will reproduce this issue in Debian's QEMU
+> 5.2 and 6.1. The QEMU command to run is (not all options may be needed):
 > 
-> I applied the last suggestion in this patch and I've finally realized 
-> how to use git send-email.
+> $ qemu-system-ppc -M mac99,via=pmu -m 2048M -nographic -monitor
+>     file:/dev/null -fw_cfg name=etc/sercon-port,string=0 -serial null
+>     -serial file:/dev/stdout -hda grub.iso -boot c
 > 
-> I'm sorry for the unnecesary mails and I hope for next contributions
-> I won't make the same mistakes, Thank you!
-
-No worries, we all had to learn at some point. There are still a couple
-issues. One is that this space is for the commit message. For instance,
-based on your first email it might be:
-
-  According to https://www.ietf.org/rfc/rfc2616.txt 4.2, header names
-  shall be case insensitive and we are now forced to read headers like
-  `Content-Length` capitalized.
-
-  The problem with that is when a HTTP server responds with a
-  `content-length` header in lowercase GRUB gets stuck because HTTP
-  module doesn't know the length of the transmision and the call never
-  ends.
-
-Another issue is that when you update a patch, you should update its
-version number. See the "-v" option in git-format-patch. Also, the list
-convention is to start a new thread when submitting an updated patch.
-So no need to do have an "In-Reply-To" header on the next update.
-
+> This issue is not present in other QEMU tests, which could indicate a
+> GRUB issue. But if so, it doesn't seem to present itself on any other
+> target that I've been testing. I suspect there's a bug in GRUB that is
+> PPC specific that corrupts firmware memory such that halt doesn't
+> happen.
 > 
-> ---
-
-If you want to have some text that will not get recorded in the commit,
-like the text after your email above, you can put that here.
-
->  grub-core/net/http.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
+> I'm curious how this would behave on real hardware, does it still hang?
 > 
-> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-> index b616cf40b..7a56ec7ef 100644
-> --- a/grub-core/net/http.c
-> +++ b/grub-core/net/http.c
-> @@ -130,7 +130,7 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
->        data->first_line_recv = 1;
->        return GRUB_ERR_NONE;
->      }
-> -  if (grub_memcmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
-> +  if (grub_strncasecmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
->        == 0 && !data->size_recv)
->      {
->        ptr += sizeof ("Content-Length: ") - 1;
-> @@ -138,8 +138,8 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
->        data->size_recv = 1;
->        return GRUB_ERR_NONE;
->      }
-> -  if (grub_memcmp (ptr, "Transfer-Encoding: chunked",
-> -		   sizeof ("Transfer-Encoding: chunked") - 1) == 0)
-> +  if (grub_strncasecmp (ptr, "Transfer-Encoding: chunked",
-> +                        sizeof ("Transfer-Encoding: chunked") - 1) == 0)
+> Getting this resolved will allow my testing to properly see this as a
+> test failure and not a non-test error.
 
-Almost there. The code style guidelines for this project use a TAB
-character for every 8 spaces. It looks like you used all spaces to do
-the indent.
+I have burnt the ISO to a CD-R now and booted my iBook G4 with it.
 
->      {
->        data->chunked = 1;
->        return GRUB_ERR_NONE;
+It boots but gets stuck at "Welcome to GRUB!". I can hear CD-ROM access noises
+from time to time but no changes on the screen so far. I'll let it running
+for some time.
 
-Glenn
+Let me know if you want me to try anything else.
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+
 
