@@ -1,39 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n8IDY-0000gU-8K
-	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2022 03:45:52 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:41962)
+	id 1n8IGi-0002Xt-E0
+	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2022 03:49:11 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:42364)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n8IDN-0000c5-Ow
- for grub-devel@gnu.org; Fri, 14 Jan 2022 03:45:48 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:47875)
+ id 1n8IGa-0002Wf-Cm
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 03:49:01 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:60385)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n8IDJ-0007Rc-UU
- for grub-devel@gnu.org; Fri, 14 Jan 2022 03:45:39 -0500
+ id 1n8IGY-0007s7-BY
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 03:49:00 -0500
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
  by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
  tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
  (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n8ICy-0026m3-JG; Fri, 14 Jan 2022 09:45:16 +0100
+ id 1n8IGX-0028qc-5g; Fri, 14 Jan 2022 09:48:57 +0100
 Received: from p57bd9aec.dip0.t-ipconnect.de ([87.189.154.236]
  helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
  with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
  (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1n8ICy-000CeL-Ch; Fri, 14 Jan 2022 09:45:16 +0100
-Message-ID: <4b8b0ee1-d953-ce0a-b60a-848f375b5298@physik.fu-berlin.de>
-Date: Fri, 14 Jan 2022 09:45:15 +0100
+ id 1n8IGW-000D1m-VJ; Fri, 14 Jan 2022 09:48:57 +0100
+Message-ID: <40540d53-56ea-b57a-f7c3-fdcffbebb5a1@physik.fu-berlin.de>
+Date: Fri, 14 Jan 2022 09:48:56 +0100
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
  Thunderbird/91.4.1
 Subject: Re: Powerpc grub_func_test never exits
 Content-Language: en-US
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: development@efficientek.com, grub-devel@gnu.org,
  Daniel Axtens <dja@axtens.net>
 Cc: Daniel Kiper <dkiper@net-space.pl>
 References: <20220107183404.6f44d9ba@crass-HP-ZBook-15-G2>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-In-Reply-To: <20220107183404.6f44d9ba@crass-HP-ZBook-15-G2>
+ <4b8b0ee1-d953-ce0a-b60a-848f375b5298@physik.fu-berlin.de>
+In-Reply-To: <4b8b0ee1-d953-ce0a-b60a-848f375b5298@physik.fu-berlin.de>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Original-Sender: glaubitz@physik.fu-berlin.de
@@ -58,36 +59,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jan 2022 08:45:48 -0000
+X-List-Received-Date: Fri, 14 Jan 2022 08:49:03 -0000
 
 Hi Glenn!
 
-On 1/8/22 01:34, Glenn Washburn wrote:
-> I've attached an iso that will reproduce this issue in Debian's QEMU
-> 5.2 and 6.1. The QEMU command to run is (not all options may be needed):
+On 1/14/22 09:45, John Paul Adrian Glaubitz wrote:
+> I have burnt the ISO to a CD-R now and booted my iBook G4 with it.
 > 
-> $ qemu-system-ppc -M mac99,via=pmu -m 2048M -nographic -monitor
->     file:/dev/null -fw_cfg name=etc/sercon-port,string=0 -serial null
->     -serial file:/dev/stdout -hda grub.iso -boot c
-> 
-> This issue is not present in other QEMU tests, which could indicate a
-> GRUB issue. But if so, it doesn't seem to present itself on any other
-> target that I've been testing. I suspect there's a bug in GRUB that is
-> PPC specific that corrupts firmware memory such that halt doesn't
-> happen.
-> 
-> I'm curious how this would behave on real hardware, does it still hang?
-> 
-> Getting this resolved will allow my testing to properly see this as a
-> test failure and not a non-test error.
+> It boots but gets stuck at "Welcome to GRUB!". I can hear CD-ROM access noises
+> from time to time but no changes on the screen so far. I'll let it running
+> for some time.
 
-I have burnt the ISO to a CD-R now and booted my iBook G4 with it.
+OK, so the machine just shut itself off. There was no other output besides the
+message "Welcome to GRUB!", but I assume that is as expected and the tests run
+silently, then shut the machine off.
 
-It boots but gets stuck at "Welcome to GRUB!". I can hear CD-ROM access noises
-from time to time but no changes on the screen so far. I'll let it running
-for some time.
-
-Let me know if you want me to try anything else.
+So, it seems to work on real hardware.
 
 Adrian
 
