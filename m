@@ -1,54 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n8Uh3-0003RO-Nb
-	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2022 17:05:09 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:34208)
+	id 1n8VCn-00072p-4M
+	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2022 17:37:57 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:39288)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n8Uh0-0003Nt-QB
- for grub-devel@gnu.org; Fri, 14 Jan 2022 17:05:07 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:37595)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n8Ugy-0000Gx-6m
- for grub-devel@gnu.org; Fri, 14 Jan 2022 17:05:06 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1n8Ugw-002m0I-7Y; Fri, 14 Jan 2022 23:05:02 +0100
-Received: from p57bd9aec.dip0.t-ipconnect.de ([87.189.154.236]
- helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1n8Ugw-001cGj-12; Fri, 14 Jan 2022 23:05:02 +0100
-Message-ID: <2b3d26be-2220-fd1c-ee42-2ab056f9bc8e@physik.fu-berlin.de>
-Date: Fri, 14 Jan 2022 23:05:01 +0100
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1n8VCl-00072f-RI
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 17:37:56 -0500
+Received: from [2607:f8b0:4864:20::82b] (port=36463
+ helo=mail-qt1-x82b.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1n8VCj-00051T-R5
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 17:37:55 -0500
+Received: by mail-qt1-x82b.google.com with SMTP id c19so12277420qtx.3
+ for <grub-devel@gnu.org>; Fri, 14 Jan 2022 14:37:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=cY3HkOWopvOapB91AVl6nVmK0JxWMrVXSNCtX4ZFw2M=;
+ b=Mr71GrH9hi350iQ7tHJ1eMVicANuobjgrSpscrViyKETqQYM+t1pMhbvcHtJdFWB19
+ gtmVPVeo86hbWPvkWuLoslKgx78EZy7wkFRtJdd24/Tl2TlbF5Lg8iImeGvjIqYd7No7
+ LhqoLREE/MGCa8brTxbdaemeBaetAlfzk8k6f3bKyznga8X/JD7gUbDryzi63w59aY8p
+ dHPx9cKNxFQUgnWgxlkyOIO7TYJ2zWtimsrwQe5X1wqyrAbJ35pIOiTZ4JunZp8DWQBp
+ q/903iFd8abLbe+8zCSEIUQTh8uNURLJ9de7WZ9Qw3ekyxntlQbq4lwSzf0wt8xOcrd5
+ CKrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=cY3HkOWopvOapB91AVl6nVmK0JxWMrVXSNCtX4ZFw2M=;
+ b=F7Tr/aNS2nXUoO9WMVvaTtALYpa7KBnlsYmT693XVKr839s+/x8R7JrqYgM3qg+yq/
+ WFGqKAVf9C5SDoomM8AxaZwaauUVpBZAEZBKKfayGz64Dec8jZ/u4uc/MpaaUX6yW0LH
+ M+W5SMu1bad5ySPYpGLvGIjry+LGilMEyd/3gwGi/RLEpleVCTlczDbLPzNFABu827/H
+ AMKvsom1pPePeeE8kKqerMdMZbu5zYGy5pVCSt/6nqdgIGP6dev7ILqjRmrDVgSTjhhY
+ 9qHGnPHpcd+YPrZci+bya7qzp7Y77GqVpHhkqwhUulh4sGkIf4lu4Ne3SaM1Q9J74/SY
+ hdIQ==
+X-Gm-Message-State: AOAM531kRzBJomdcloBJbrzG2DJVgjEDrcRci13qZWKH/pkRrSZ86CFI
+ QeIWVV1Y7/iU0M4ZOHMC46jeFA==
+X-Google-Smtp-Source: ABdhPJwZf3lAwvzaLSI7/ruWkIMFU44uGypwktDXgjtex0KPPYnC9L3ANQBmKs2FoELdm8BexGAqSw==
+X-Received: by 2002:a05:622a:4d3:: with SMTP id
+ q19mr9677795qtx.372.1642199872594; 
+ Fri, 14 Jan 2022 14:37:52 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
+ by smtp.gmail.com with ESMTPSA id bj26sm4568386qkb.58.2022.01.14.14.37.49
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 14 Jan 2022 14:37:52 -0800 (PST)
+Date: Fri, 14 Jan 2022 16:35:15 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Jamo <jamofer@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] http: parse HTTP headers case-insensitive
+Message-ID: <20220114163515.7fdcda8e@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220114212016.6420-1-jamofer@gmail.com>
+References: <20220114212016.6420-1-jamofer@gmail.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.5.0
-Subject: Re: Powerpc grub_func_test never exits
-Content-Language: en-US
-To: development@efficientek.com
-Cc: grub-devel@gnu.org, Daniel Axtens <dja@axtens.net>,
- Daniel Kiper <dkiper@net-space.pl>
-References: <20220107183404.6f44d9ba@crass-HP-ZBook-15-G2>
- <4b8b0ee1-d953-ce0a-b60a-848f375b5298@physik.fu-berlin.de>
- <40540d53-56ea-b57a-f7c3-fdcffbebb5a1@physik.fu-berlin.de>
- <20220114155951.16569697@crass-HP-ZBook-15-G2>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-In-Reply-To: <20220114155951.16569697@crass-HP-ZBook-15-G2>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 87.189.154.236
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82b
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -61,44 +82,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jan 2022 22:05:07 -0000
+X-List-Received-Date: Fri, 14 Jan 2022 22:37:56 -0000
 
-Hi Glenn!
+On Fri, 14 Jan 2022 22:20:17 +0100
+Jamo <jamofer@gmail.com> wrote:
 
-On 1/14/22 22:59, Glenn Washburn wrote:
-> On Fri, 14 Jan 2022 09:48:56 +0100
->
-> Hi Adrian, thanks for testing this for me.
+> According to https://www.ietf.org/rfc/rfc2616.txt 4.2, header names
+> shall be case insensitive and we are now forced to read headers like
+> `Content-Length` capitalized.
 
-You're welcome!
- 
->> On 1/14/22 09:45, John Paul Adrian Glaubitz wrote:
->>> I have burnt the ISO to a CD-R now and booted my iBook G4 with it.
->>>
->>> It boots but gets stuck at "Welcome to GRUB!". I can hear CD-ROM access noises
->>> from time to time but no changes on the screen so far. I'll let it running
->>> for some time.
->>
->> OK, so the machine just shut itself off. There was no other output besides the
->> message "Welcome to GRUB!", but I assume that is as expected and the tests run
->> silently, then shut the machine off.
->>
->> So, it seems to work on real hardware.
+I'm not sure if Daniel likes these backticks, perhaps normal quotes
+would be better. I'll let him chime in if so.
+
 > 
-> I forgot the output gets sent to the serial port, so that's why you
-> don't see anything. That's good that it works (ie shuts itself down).
-> That leads me to believe there's a bug in PowerPC Open Firmware.
+> The problem with that is when a HTTP server responds with a
+> `content-length` header in lowercase GRUB gets stuck because HTTP
 
-Ah, serial output indeed explains why I didn't see anything. The problem is that
-this is an iBook G4 which doesn't have a serial output I could use, so output
-to the framebuffer would be better.
+There should be a ',' right after "lowercase". 
 
-Adrian
+> module doesn't know the length of the transmision and the call never
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Just noticed that "transmision" should be spelled "transmission".
 
+> ends.
+> ---
+>  grub-core/net/http.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> index b616cf40b..d3ba8c799 100644
+> --- a/grub-core/net/http.c
+> +++ b/grub-core/net/http.c
+> @@ -130,7 +130,7 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
+>        data->first_line_recv = 1;
+>        return GRUB_ERR_NONE;
+>      }
+> -  if (grub_memcmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
+> +  if (grub_strncasecmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
+>        == 0 && !data->size_recv)
+>      {
+>        ptr += sizeof ("Content-Length: ") - 1;
+> @@ -138,8 +138,8 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
+>        data->size_recv = 1;
+>        return GRUB_ERR_NONE;
+>      }
+> -  if (grub_memcmp (ptr, "Transfer-Encoding: chunked",
+> -		   sizeof ("Transfer-Encoding: chunked") - 1) == 0)
+> +  if (grub_strncasecmp (ptr, "Transfer-Encoding: chunked",
+> +			sizeof ("Transfer-Encoding: chunked") - 1) == 0)
+>      {
+>        data->chunked = 1;
+>        return GRUB_ERR_NONE;
+
+Aside from the minor stuff in the commit message, the patch looks good
+to me.
+
+Reviewed-by: Glenn Washburn <development@efficientek.com>
+
+Glenn
 
