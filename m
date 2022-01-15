@@ -1,68 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n8WIW-0006D0-NA
-	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2022 18:48:00 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:51108)
+	id 1n8YZp-0005NM-5g
+	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2022 21:13:57 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:46514)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jamofer@gmail.com>) id 1n8WIL-00069q-3x
- for grub-devel@gnu.org; Fri, 14 Jan 2022 18:47:45 -0500
-Received: from [2a00:1450:4864:20::32a] (port=56093
- helo=mail-wm1-x32a.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jamofer@gmail.com>) id 1n8WI9-0008NC-Vv
- for grub-devel@gnu.org; Fri, 14 Jan 2022 18:47:36 -0500
-Received: by mail-wm1-x32a.google.com with SMTP id c66so8991555wma.5
- for <grub-devel@gnu.org>; Fri, 14 Jan 2022 15:47:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=99NnzMqcyH2gzK+P5J8qGVq8/+iWmWrDyNSW89OaUQ4=;
- b=g4ycSXAZklnFmkkase+p+nR5Mh+BVAlOQMKWTwk7p+a4Kpy2+hzZ7SeK6V1SZSQUve
- aYrj4XNkQYUFvGuQAWILpPE2Lr4Pb0NgwTZQnOL6OxY852OJ3xtMYH2i7r//NfK5hfO+
- 1hWycjoC56ULBfifa2ARG28Josa2n9Sq7bSEpMmfmFn6a78hOfV3tKIdQQ4BNJIpxWtz
- p2WHOgx+p44//ZEPIUqTltxStMf/zif322Yt3QwAVOoh26FwJebd8/nboLVJ/UPWxe3g
- G51AMqf4ub3CZ9fiVNYny008QSRIS1GvLjnybebpE/WJFGiDQyqPEXbI7fhdeP/0j9U5
- x4bQ==
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1n8YZm-0005Mg-7m
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 21:13:55 -0500
+Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122]:51558)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1n8YZi-0005Ij-SX
+ for grub-devel@gnu.org; Fri, 14 Jan 2022 21:13:53 -0500
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 481D03F164
+ for <grub-devel@gnu.org>; Sat, 15 Jan 2022 02:13:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1642212827;
+ bh=hNzQatl8ctfuQg5GowboErxPiMIzyZt0bXV3E9e7aUQ=;
+ h=Message-ID:Date:MIME-Version:Subject:To:References:From:Cc:
+ In-Reply-To:Content-Type;
+ b=VoP2Wy4epaZePyW0ZUV8oxygPVtdOErx637tWO9CzPGQX+Av97zlo9oKm4JJRQoVO
+ 1QxMnMCaMW16szjwwvDvS/54j3NV+uGuBR5G9ZtqwA8568uUD16CKlcrg68jSFZn8M
+ Puij2Grs82ZLlfEwMBlt0WiTv8N1VPvS0vWhwWvbit1FX1+fkbm580K38CtLIoE5ss
+ STvZPHYpe0+yyAa8d/LT8AJJ2VaXEBS4dbTqcNPEbbPXnk3zHDHv5rbsYHRERlhu+Y
+ RpHD5xmd2lIjspFWR3rs8+O8D7P93aB0c/6VJ0TqvaucVg7eEEUADKYBJJwx6ey1FP
+ i7tkM8GneEvYg==
+Received: by mail-wm1-f71.google.com with SMTP id
+ n13-20020a05600c3b8d00b0034979b7e200so3076345wms.4
+ for <grub-devel@gnu.org>; Fri, 14 Jan 2022 18:13:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
+ :content-language:to:references:from:cc:in-reply-to
  :content-transfer-encoding;
- bh=99NnzMqcyH2gzK+P5J8qGVq8/+iWmWrDyNSW89OaUQ4=;
- b=vkMJDn0rWsf41aaS5gaG0GgLzZkPK9/LEeY7CS7YOGnhydQyQ18AZ+CoZ+Angi7tnp
- ITsMjK1JgdYqIrdWZVLxiHNLCmis/v7B+oXd2Pll276DLhHn7TH/kFpNRzZ+w/7VviCB
- iolJZd+SsVeQgJCyt+MFj43cZYfzcTxG++16TPPsiHN5K5uzCtar99XZg0AQVmbp2rFI
- TDIa2QLo2k99NpuAExmP1RBykISEdrn+s6pTmoeHJh6Hqelp+ZzPSABuWzVLwbFGmx8M
- 2xYba7mgTIA3HSZrVYmvQi1Jd0MO5KLSe2ylz2ShxPyx5voxNcGpAmO4GbBdDe2He/ZG
- VwxQ==
-X-Gm-Message-State: AOAM533Re282eSJAe+NDO7j/padaO2CQKUAAyLiq4ffbuLxCLhxC/bVp
- 6xDJpX7W7Ijn6AEaa9XNzytSAHMkJS5tlRuc
-X-Google-Smtp-Source: ABdhPJxXdWQo4TsYC1PX7iS8Io1x5Og76Y6eUbQVHFqxHLPUipJu6UZl58mf7ndL0DQ3ZvDy5RXSvg==
-X-Received: by 2002:a5d:53ca:: with SMTP id a10mr10848456wrw.624.1642204039370; 
- Fri, 14 Jan 2022 15:47:19 -0800 (PST)
-Received: from localhost.localdomain (17.red-81-39-144.dynamicip.rima-tde.net.
- [81.39.144.17])
- by smtp.gmail.com with ESMTPSA id g15sm6802283wrm.2.2022.01.14.15.47.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 14 Jan 2022 15:47:19 -0800 (PST)
-From: Jamo <jamofer@gmail.com>
-To: grub-devel@gnu.org
-Cc: Jamo <jamofer@gmail.com>
-Subject: [PATCH] http: parse HTTP headers case-insensitive
-Date: Sat, 15 Jan 2022 00:46:39 +0100
-Message-Id: <20220114234638.22208-1-jamofer@gmail.com>
-X-Mailer: git-send-email 2.32.0
+ bh=hNzQatl8ctfuQg5GowboErxPiMIzyZt0bXV3E9e7aUQ=;
+ b=vmfV7aqYNc/5OVn1FPgaV0HijyN1S/Yk04xiZjfz/u3ezN8RbHQDX3KVxJeVNxt8k2
+ XdbiFLXq9VvDCj6ifTo7vd2hrYrxCiPPYJZtab2V5sNMSr3TYup+a+YPhAH4BJ8YXdjm
+ zDNgt4RzBJZZmuc/SRpL1XFG27iPRW/row2a+uWeanq4RIU0arBhvEChMIBn5FvV22E1
+ pgx5JcIBXx1/PzBwjut6WHWdYkGwS4/bYA2duovdF0So5FfBLq4WNZ+VluEgB6MXeN8Q
+ Z6ex4Xur8z0UtC2/ZAbu4ytJpmymVqpXopb2o32gRLckQFGtRPVajzsqA6LwHe32Zxwj
+ SdHw==
+X-Gm-Message-State: AOAM533z4CFikVdzCUkHUSCIYShH91VrH3tWvPIXVAJXDKyjmTaBY3wO
+ hzHK5dTZIZs37qQEHIJjzkcUzrtazkDyaR1i1iRenKjMmjo5p3kEi5MgVBJzNcqsbF+mR1r92S+
+ HKogvylgAiIPt8Y4NGn1CPouE2+Z0
+X-Received: by 2002:a05:600c:2048:: with SMTP id
+ p8mr10637215wmg.119.1642212826948; 
+ Fri, 14 Jan 2022 18:13:46 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJyvwd9ZErFzSo6x0tikPEqBiP7wqUOZU3F6ruH8x+i28mb0KDv7NyAS+16R/c70DB+wLPDbzg==
+X-Received: by 2002:a05:600c:2048:: with SMTP id
+ p8mr10637202wmg.119.1642212826663; 
+ Fri, 14 Jan 2022 18:13:46 -0800 (PST)
+Received: from [192.168.123.94] (ip-88-152-144-107.hsi03.unitymediagroup.de.
+ [88.152.144.107])
+ by smtp.gmail.com with ESMTPSA id c12sm6919623wrr.7.2022.01.14.18.13.45
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 14 Jan 2022 18:13:46 -0800 (PST)
+Message-ID: <b708db01-6c3e-b003-6955-930bf7f0b541@canonical.com>
+Date: Sat, 15 Jan 2022 03:13:45 +0100
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::32a
- (failed)
-Received-SPF: pass client-ip=2a00:1450:4864:20::32a;
- envelope-from=jamofer@gmail.com; helo=mail-wm1-x32a.google.com
-X-Spam_score_int: -12
-X-Spam_score: -1.3
-X-Spam_bar: -
-X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.5.0
+Subject: Re: [PATCH] http: parse HTTP headers case-insensitive
+Content-Language: en-US
+To: Jamo <jamofer@gmail.com>
+References: <20220114234638.22208-1-jamofer@gmail.com>
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <20220114234638.22208-1-jamofer@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=185.125.188.122;
+ envelope-from=heinrich.schuchardt@canonical.com;
+ helo=smtp-relay-internal-0.canonical.com
+X-Spam_score_int: -49
+X-Spam_score: -5.0
+X-Spam_bar: -----
+X-Spam_report: (-5.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.595,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -75,45 +95,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jan 2022 23:47:45 -0000
+X-List-Received-Date: Sat, 15 Jan 2022 02:13:55 -0000
 
-According to https://www.ietf.org/rfc/rfc2616.txt 4.2, header names
-shall be case insensitive and we are now forced to read headers like
-"Content-Length" capitalized.
+On 1/15/22 00:46, Jamo wrote:
+> According to https://www.ietf.org/rfc/rfc2616.txt 4.2, header names
+> shall be case insensitive and we are now forced to read headers like
+> "Content-Length" capitalized.
+> 
+> The problem with that is when a HTTP server responds with a
+> "content-length" header in lowercase, GRUB gets stuck because HTTP
+> module doesn't know the length of the transmission and the call never
+> ends.
 
-The problem with that is when a HTTP server responds with a
-"content-length" header in lowercase, GRUB gets stuck because HTTP
-module doesn't know the length of the transmission and the call never
-ends.
+This seems to be v2 of the patch.
+
+To make reviewing easier , please, consider the following for future 
+submissions:
+
+Put the version number into the subject line:
+
+     [PATCH v2] http: parse HTTP headers case-insensitive
+
+and add a description of the change between the patches after triple 
+hyphens:
+
 ---
- grub-core/net/http.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+v2:
+	typos fixed
 
-diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-index b616cf40b..d3ba8c799 100644
---- a/grub-core/net/http.c
-+++ b/grub-core/net/http.c
-@@ -130,7 +130,7 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
-       data->first_line_recv = 1;
-       return GRUB_ERR_NONE;
-     }
--  if (grub_memcmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
-+  if (grub_strncasecmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
-       == 0 && !data->size_recv)
-     {
-       ptr += sizeof ("Content-Length: ") - 1;
-@@ -138,8 +138,8 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
-       data->size_recv = 1;
-       return GRUB_ERR_NONE;
-     }
--  if (grub_memcmp (ptr, "Transfer-Encoding: chunked",
--		   sizeof ("Transfer-Encoding: chunked") - 1) == 0)
-+  if (grub_strncasecmp (ptr, "Transfer-Encoding: chunked",
-+			sizeof ("Transfer-Encoding: chunked") - 1) == 0)
-     {
-       data->chunked = 1;
-       return GRUB_ERR_NONE;
--- 
-2.32.0
+No need to resend this time.
 
+> ---
+>   grub-core/net/http.c | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> index b616cf40b..d3ba8c799 100644
+> --- a/grub-core/net/http.c
+> +++ b/grub-core/net/http.c
+> @@ -130,7 +130,7 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
+>         data->first_line_recv = 1;
+>         return GRUB_ERR_NONE;
+>       }
+> -  if (grub_memcmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
+> +  if (grub_strncasecmp (ptr, "Content-Length: ", sizeof ("Content-Length: ") - 1)
+
+This comparison might still be too restrictive: The RFC 2616 
+specification says:
+
+"The field value MAY be preceded by any amount of LWS (linear white 
+space), though a single SP is preferred."
+
+LWS  = [CRLF] 1*( SP | HT )
+
+So the header might look like
+
+"Content-length:\t  3495".
+
+or like
+
+"Content-length:3495".
+
+So here you should not test for the space but only for the string 
+"Content-Length:".
+
+>         == 0 && !data->size_recv)
+>       {
+>         ptr += sizeof ("Content-Length: ") - 1;
+> @@ -138,8 +138,8 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
+>         data->size_recv = 1;
+>         return GRUB_ERR_NONE;
+>       }
+> -  if (grub_memcmp (ptr, "Transfer-Encoding: chunked",
+> -		   sizeof ("Transfer-Encoding: chunked") - 1) == 0)
+> +  if (grub_strncasecmp (ptr, "Transfer-Encoding: chunked",
+> +			sizeof ("Transfer-Encoding: chunked") - 1) == 0)
+
+Here you need two comparisons and a function to skip the optional 
+whitespace between the tokens. You should check that "chunked" is 
+followed by LWS.
+
+"Transfer-Encoding: chunkedMeat" should not match.
+"Transfer-Encoding:chunked\t" should match.
+
+Best regards
+
+Heinrich
+
+>       {
+>         data->chunked = 1;
+>         return GRUB_ERR_NONE;
 
