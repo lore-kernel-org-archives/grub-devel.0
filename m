@@ -1,66 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n9Y5Z-0008Db-7E
-	for mharc-grub-devel@gnu.org; Mon, 17 Jan 2022 14:54:52 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:49216)
+	id 1n9bFe-0002zl-Oz
+	for mharc-grub-devel@gnu.org; Mon, 17 Jan 2022 18:17:26 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:59432)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jamofer@gmail.com>) id 1n9Y5Y-0008Bk-26
- for grub-devel@gnu.org; Mon, 17 Jan 2022 14:54:48 -0500
-Received: from [2607:f8b0:4864:20::d33] (port=44691
- helo=mail-io1-xd33.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jamofer@gmail.com>) id 1n9Y5V-0008Ax-TA
- for grub-devel@gnu.org; Mon, 17 Jan 2022 14:54:47 -0500
-Received: by mail-io1-xd33.google.com with SMTP id h23so22752275iol.11
- for <grub-devel@gnu.org>; Mon, 17 Jan 2022 11:54:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc:content-transfer-encoding;
- bh=Yq5P8U8fjM2F/gHhgjR5PugT8x/z8cEpEhxHDVLcZFU=;
- b=H0prvL1WDdpAbG1Rn1zb3m7et7ttd4kia3NbVnB+XNIuCad3SRNS/OzUGRztz+jeff
- bMbZiT0FRfpSaVtZpZhnWSQ4N7QRUB0wVvEGUxDH7D49b0bm/DJ/q1fMvsTOTKRo3ddn
- dcYEfaNE9xmC/r9lT/+gmaFyiQAa0ifBf1HIf+epQcTDUSm9bAmdnNmkzrZFvcsn0IvI
- Hm5InTy3/QQ63UuQxWCY1+mXS6dVzI97/M53RhXsvytR6sd/5KjMm0Njtv0qI+ZAGuEV
- P2LFSz9K7hdsOIM+RAuxw8Z8+gR+kRyLty2WuUD0NEiWcMiDFFM/mHQDDySUxau4Ae9i
- lbJQ==
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1n9bFd-0002zX-Bq
+ for grub-devel@gnu.org; Mon, 17 Jan 2022 18:17:25 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:57803)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1n9bFa-0004Tr-BN
+ for grub-devel@gnu.org; Mon, 17 Jan 2022 18:17:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1642461440;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=dI6PqLWNQ+lOthrSC2HGW8CL3InKpN57J9rGXaqNY0w=;
+ b=Iv2IDALXYJ/wF6Uv+gf2i4TgX1bKMMqITHC98qYXwCAYa5uSFyzfG9gNWAH5WBonLvOrs2
+ C3356G3id3qTolJOi+3Ie4Qxx0a43aRHPgbd3j6SBcJtvBJFdfda2AqvbqMhFyihm5SPRY
+ Z1LnBxQDxQwbVLYKNvFIAfmmpg974ck=
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-126-bpRIiRB6MOa8mUNzY7NK0g-1; Mon, 17 Jan 2022 18:17:15 -0500
+X-MC-Unique: bpRIiRB6MOa8mUNzY7NK0g-1
+Received: by mail-qk1-f198.google.com with SMTP id
+ y185-20020a3764c2000000b0047a8c8b3febso5659362qkb.1
+ for <grub-devel@gnu.org>; Mon, 17 Jan 2022 15:17:15 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc:content-transfer-encoding;
- bh=Yq5P8U8fjM2F/gHhgjR5PugT8x/z8cEpEhxHDVLcZFU=;
- b=sX4wFN+Z61zaP/+mGhhHQ7cRFj/cVlNeQ3Exc/ByRsHOM9xC4LvWqsOx+R7VB3Emjt
- SC4fQQ8z27SNLmJZlLMK0uEDmKCh3aG2qYMYnAr+VTWqnKWYjlkvvyMOg49QHYf5b32U
- /t+LX3xFKNKjyXUJQm7Ry+Sb3eNfNHVJ+/Wpt2eGJy/66M709DWIOfQjTb/HA6p72MFr
- bUWZidZwVHn36B8ChfcD4K62R2WcnHGvglynKaKg87uxl+OTc7mQiBN7NC4rUSpxhitU
- vljbeEunOsAFuMBaBU1eTg8I+gRjoLNm695D5TKHcYKrAD5+s2Byknz3hKAJOJEHd9Vf
- 98Zw==
-X-Gm-Message-State: AOAM5321jNS5AezafTeSGlYsN+Wf303zRcF8bfWwBjLLsiLzHtaN9PR9
- zD8wQvM1t+ffht+shas07tzQD0FuR1Q5LXIt8MzltbMBYybF0g==
-X-Google-Smtp-Source: ABdhPJzDJof1CXqXxZHXbrqWOeOaujGUHwUrPbqJL04/2UNzr9tpH+lFr4WEnaA15RYsPG/hNW5zL2h8DsLcRJ8mxL8=
-X-Received: by 2002:a02:924a:: with SMTP id y10mr10321037jag.219.1642449280698; 
- Mon, 17 Jan 2022 11:54:40 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
+ :message-id:mime-version;
+ bh=7vFJ9z0x3qCqTu9jMc/FpbrkCRTOAR89eJoZqrinok8=;
+ b=GLXgZawdWXiWQtdD+H7gWlAJa4aVNDw/pi57cWEn+1KSToKDT5gq3rj+qT2Gl8ms9H
+ uGMKPtDdFg1YVmDLeQJgojnEDSltUN/D3nRdP81iYcJyolfgPBBdT0Xyl73CCvo+5ENL
+ nC7zrtT0yB1okXzIVmxmRHzfasbaxFmDpNDtaI/r8sTI7eS+cHeXaESSaw+Ir8Hm9OTx
+ +uuwEtg9vdHbWAIOWiPMWq7oHrxxO8K0pWlDaZo6qUHTxk3TIFut6sY5JzjrX6Sznkch
+ foAZIHoGq8BA/LIimj+tOdeiVk822zUefwKCJ6RMjRK0iNyqAxcGfqhwDEoU/Ou3x+N8
+ yFVg==
+X-Gm-Message-State: AOAM530biSzJLWAEeKEXtj3htgY8oEAVqqHiuXm30L5f5yYreoWNcktY
+ t3xKS2FWTTUTi9fs/y85axCgJuR/A4X2qJSHmQaD2OF21STn7uGMjC4fLYP8xqVPd88v3oppRrj
+ 97eMSdFhSkpk=
+X-Received: by 2002:ac8:74d6:: with SMTP id j22mr14167149qtr.506.1642461432196; 
+ Mon, 17 Jan 2022 15:17:12 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJxbMLW6+9mxjF4RDusyuBbcPWxvKF1eaFleT7Obc5oBpcrD9+zmfY0HDqX34HjKeG2DNSSZCQ==
+X-Received: by 2002:ac8:74d6:: with SMTP id j22mr14167099qtr.506.1642461431331; 
+ Mon, 17 Jan 2022 15:17:11 -0800 (PST)
+Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
+ by smtp.gmail.com with ESMTPSA id q10sm2978773qtw.41.2022.01.17.15.17.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 17 Jan 2022 15:17:10 -0800 (PST)
+From: Robbie Harwood <rharwood@redhat.com>
+To: Javier Martinez Canillas <javierm@redhat.com>, grub-devel@gnu.org
+Cc: Peter Jones <pjones@redhat.com>, Javier Martinez Canillas
+ <javierm@redhat.com>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v2] i386: Make pmtimer tsc calibration not take 51
+ seconds to fail
+In-Reply-To: <20200529100837.1054806-1-javierm@redhat.com>
+References: <20200529100837.1054806-1-javierm@redhat.com>
+Date: Mon, 17 Jan 2022 18:17:07 -0500
+Message-ID: <jlgk0eyj6ks.fsf@redhat.com>
 MIME-Version: 1.0
-References: <20220117005439.407005-1-jamofer@gmail.com>
- <7262b906-ae64-6950-dbd8-696a40e64c2f@balousek.net>
-In-Reply-To: <7262b906-ae64-6950-dbd8-696a40e64c2f@balousek.net>
-From: Javier Moragon <jamofer@gmail.com>
-Date: Mon, 17 Jan 2022 20:54:30 +0100
-Message-ID: <CAO3k2X3DweZn_2t7T94yBJoEG5NbDGOeDxDmtTAa=8i7aibHMw@mail.gmail.com>
-Subject: Re: [PATCH v2] http: parse HTTP headers case-insensitive
-To: Stephen Balousek <stephen@balousek.net>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::d33
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d33;
- envelope-from=jamofer@gmail.com; helo=mail-io1-xd33.google.com
-X-Spam_score_int: -12
-X-Spam_score: -1.3
-X-Spam_bar: -
-X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -34
+X-Spam_score: -3.5
+X-Spam_bar: ---
+X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.699,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -73,252 +89,294 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Jan 2022 19:54:48 -0000
+X-List-Received-Date: Mon, 17 Jan 2022 23:17:25 -0000
 
->> +is_header (char *ptr, const char* name)
-> You might want to return a pointer to the first character in the header
-> value instead. That way, there would be no need to look for the ':'
-> character in is_header_value().
+--=-=-=
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-IMO that would feel strange with the current meaning of the functions.
-Maybe we could just have a helper function in order to parse a header
-and return the pointers with its length (in order to ignore LWS).
-so it could be something like:
+Javier Martinez Canillas <javierm@redhat.com> writes:
 
-typedef struct http_header
-{
-  char *name;
-  char *value;
-};
+> From: Peter Jones <pjones@redhat.com>
+>
+> On my laptop running at 2.4GHz, if I run a VM where tsc calibration
+> using pmtimer will fail presuming a broken pmtimer, it takes ~51 seconds
+> to do so (as measured with the stopwatch on my phone), with a tsc delta
+> of 0x1cd1c85300, or around 125 billion cycles.
+>
+> If instead of trying to wait for 5-200ms to show up on the pmtimer, we tr=
+y
+> to wait for 5-200us, it decides it's broken in ~0x2626aa0 TSCs, aka ~2.4
+> million cycles, or more or less instantly.
+>
+> Additionally, this reading the pmtimer was returning 0xffffffff anyway,
+> and that's obviously an invalid return.  I've added a check for that and
+> 0 so we don't bother waiting for the test if what we're seeing is dead
+> pins with no response at all.
+>
+> If "debug" is includes "pmtimer", you will see one of the following
+> three outcomes.  If pmtimer gives all 0 or all 1 bits, you will see:
+>
+> pmtimer: 0xffffff bad_reads: 1
+> pmtimer: 0xffffff bad_reads: 2
+> pmtimer: 0xffffff bad_reads: 3
+> pmtimer: 0xffffff bad_reads: 4
+> pmtimer: 0xffffff bad_reads: 5
+> pmtimer: 0xffffff bad_reads: 6
+> pmtimer: 0xffffff bad_reads: 7
+> pmtimer: 0xffffff bad_reads: 8
+> pmtimer: 0xffffff bad_reads: 9
+> pmtimer: 0xffffff bad_reads: 10
+> timer is broken; giving up.
+>
+> This outcome was tested using qemu+kvm with UEFI (OVMF) firmware and
+> these options: -machine pc-q35-2.10 -cpu Broadwell-noTSX
+>
+> If pmtimer gives any other bit patterns but is not actually marching
+> forward fast enough to use for clock calibration, you will see:
+>
+> pmtimer delta is 0x0 (1904 iterations)
+> tsc delta is implausible: 0x2626aa0
+>
+> This outcome was tested using grub compiled with GRUB_PMTIMER_IGNORE_BAD_=
+READS
+> defined (so as not to trip the bad read test) using qemu+kvm with UEFI
+> (OVMF) firmware, and these options: -machine pc-q35-2.10 -cpu Broadwell-n=
+oTSX
+>
+> If pmtimer actually works, you'll see something like:
+>
+> pmtimer delta is 0xdff
+> tsc delta is 0x278756
+>
+> This outcome was tested using qemu+kvm with UEFI (OVMF) firmware, and
+> these options: -machine pc-i440fx-2.4 -cpu Broadwell-noTSX
+>
+> I've also tested this outcome on a real Intel Xeon E3-1275v3 on an Intel
+> Server Board S1200V3RPS using the SDV.RP.B8 "Release" build here:
+> https://firmware.intel.com/sites/default/files/UEFIDevKit_S1200RP_vB8.zip
+>
+> Signed-off-by: Peter Jones <pjones@redhat.com>
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> ---
+>
+> Hello Daniel,
+>
+> I think that addressed all the issues you pointed out to Peter in
+> https://lists.gnu.org/archive/html/grub-devel/2018-02/msg00078.html
+>
+> Please let me know if I missed anything.
+>
+> Best regards,
+> Javier
+>
+> Changes in v2:
+> - Address issues pointed out by Daniel Kiper on previously posted version=
+.
+>
+>  grub-core/kern/i386/tsc_pmtimer.c | 112 ++++++++++++++++++++++++------
+>  1 file changed, 92 insertions(+), 20 deletions(-)
+>
+> diff --git a/grub-core/kern/i386/tsc_pmtimer.c b/grub-core/kern/i386/tsc_=
+pmtimer.c
+> index c9c36169978..d9b3765b018 100644
+> --- a/grub-core/kern/i386/tsc_pmtimer.c
+> +++ b/grub-core/kern/i386/tsc_pmtimer.c
+> @@ -28,40 +28,104 @@
+>  #include <grub/acpi.h>
+>  #include <grub/cpu/io.h>
+> =20
+> +/*
+> + * Define GRUB_PMTIMER_IGNORE_BAD_READS if you're trying to test a timer=
+ that's
+> + * present but doesn't keep time well.
+> + */
+> +// #define GRUB_PMTIMER_IGNORE_BAD_READS
+> +
+>  grub_uint64_t
+>  grub_pmtimer_wait_count_tsc (grub_port_t pmtimer,
+>  =09=09=09     grub_uint16_t num_pm_ticks)
+>  {
+>    grub_uint32_t start;
+> -  grub_uint32_t last;
+> -  grub_uint32_t cur, end;
+> +  grub_uint64_t cur, end;
+>    grub_uint64_t start_tsc;
+>    grub_uint64_t end_tsc;
+> -  int num_iter =3D 0;
+> +  unsigned int num_iter =3D 0;
+> +#ifndef GRUB_PMTIMER_IGNORE_BAD_READS
+> +  int bad_reads =3D 0;
+> +#endif
+> =20
+> -  start =3D grub_inl (pmtimer) & 0xffffff;
+> -  last =3D start;
+> +  /*
+> +   * Some timers are 24-bit and some are 32-bit, but it doesn't make muc=
+h
+> +   * difference to us.  Caring which one we have isn't really worth it s=
+ince
+> +   * the low-order digits will give us enough data to calibrate TSC.  So=
+ just
+> +   * mask the top-order byte off.
+> +   */
+> +  cur =3D start =3D grub_inl (pmtimer) & 0x00ffffffUL;
+>    end =3D start + num_pm_ticks;
+>    start_tsc =3D grub_get_tsc ();
+>    while (1)
+>      {
+> -      cur =3D grub_inl (pmtimer) & 0xffffff;
+> -      if (cur < last)
+> -=09cur |=3D 0x1000000;
+> -      num_iter++;
+> +      cur &=3D 0xffffffffff000000ULL;
+> +      /*
+> +       * Only take the low-order 24-bit for the reason explained above.
+> +       */
+> +      cur |=3D grub_inl (pmtimer) & 0x00ffffffUL;
+> +
+> +      end_tsc =3D grub_get_tsc();
+> +
+> +#ifndef GRUB_PMTIMER_IGNORE_BAD_READS
+> +      /*
+> +       * If we get 10 reads in a row that are obviously dead pins, there=
+'s no
+> +       * reason to do this thousands of times.
+> +       */
+> +      if (cur =3D=3D 0xffffffUL || cur =3D=3D 0)
+> +=09{
+> +=09  bad_reads++;
+> +=09  grub_dprintf ("pmtimer",
+> +=09=09=09"pmtimer: 0x%"PRIxGRUB_UINT64_T" bad_reads: %d\n",
+> +=09=09=09cur, bad_reads);
+> +=09  grub_dprintf ("pmtimer", "timer is broken; giving up.\n");
+> +
+> +=09  if (bad_reads =3D=3D 10)
+> +=09    return 0;
+> +=09}
+> +#endif
+> +
+> +      if (cur < start)
+> +=09cur +=3D 0x1000000;
+> +
+>        if (cur >=3D end)
+>  =09{
+> -=09  end_tsc =3D grub_get_tsc ();
+> +=09  grub_dprintf ("pmtimer", "pmtimer delta is 0x%"PRIxGRUB_UINT64_T"\n=
+",
+> +=09=09=09cur - start);
+> +=09  grub_dprintf ("pmtimer", "tsc delta is 0x%"PRIxGRUB_UINT64_T"\n",
+> +=09=09=09end_tsc - start_tsc);
+>  =09  return end_tsc - start_tsc;
+>  =09}
+> -      /* Check for broken PM timer.
+> -=09 50000000 TSCs is between 5 ms (10GHz) and 200 ms (250 MHz)
+> -=09 if after this time we still don't have 1 ms on pmtimer, then
+> -=09 pmtimer is broken.
+> +
+> +      /*
+> +       * Check for broken PM timer.  1ms at 10GHz should be 1E+7 TSCs; a=
+t
+> +       * 250MHz it should be 2.5E5.  So if after 4E+7 TSCs on a 10GHz ma=
+chine,
+> +       * we should have seen pmtimer show 4ms of change (i.e. cur =3D~
+> +       * start+14320); on a 250MHz machine that should be 160ms (start+5=
+72800).
+> +       * If after this a time we still don't have 1ms on pmtimer, then p=
+mtimer
+> +       * is broken.
+> +       *
+> +       * Likewise, if our code is perfectly efficient and introduces no =
+delays
+> +       * whatsoever, on a 10GHz system we should see a TSC delta of 3580=
+ in
+> +       * ~3580 iterations.  On a 250MHz machine that should be ~900 iter=
+ations.
+> +       *
+> +       * With those factors in mind, there are two limits here.  There's=
+ a hard
+> +       * limit here at 8x our desired pm timer delta. This limit was pic=
+ked as
+> +       * an arbitrarily large value that's still not a lot of time to hu=
+mans,
+> +       * because if we get that far this is either an implausibly fast m=
+achine
+> +       * or the pmtimer is not running.  And there is another limit on a=
+ 4 ms TSC
+> +       * delta on a 10 GHz clock, without seeing cur converge on our tar=
+get value.
+>         */
+> -      if ((num_iter & 0xffffff) =3D=3D 0 && grub_get_tsc () - start_tsc =
+> 5000000) {
+> -=09return 0;
+> -      }
+> +      if ((++num_iter > (grub_uint32_t)num_pm_ticks << 3UL) ||
+> +=09  end_tsc - start_tsc > 40000000)
+> +=09{
+> +=09  grub_dprintf ("pmtimer",
+> +=09=09=09"pmtimer delta is 0x%"PRIxGRUB_UINT64_T" (%u iterations)\n",
+> +=09=09=09cur - start, num_iter);
+> +=09  grub_dprintf ("pmtimer",
+> +=09=09=09"tsc delta is implausible: 0x%"PRIxGRUB_UINT64_T"\n",
+> +=09=09=09end_tsc - start_tsc);
+> +=09  return 0;
+> +=09}
+>      }
+>  }
+> =20
+> @@ -74,12 +138,20 @@ grub_tsc_calibrate_from_pmtimer (void)
+> =20
+>    fadt =3D grub_acpi_find_fadt ();
+>    if (!fadt)
+> -    return 0;
+> +    {
+> +      grub_dprintf ("pmtimer", "No FADT found; not using pmtimer.\n");
+> +      return 0;
+> +    }
+>    pmtimer =3D fadt->pmtimer;
+>    if (!pmtimer)
+> -    return 0;
+> +    {
+> +      grub_dprintf ("pmtimer", "FADT does not specify pmtimer; skipping.=
+\n");
+> +      return 0;
+> +    }
+> =20
+> -  /* It's 3.579545 MHz clock. Wait 1 ms.  */
+> +  /*
+> +   * It's 3.579545 MHz clock. Wait 1 ms.
+> +   */
+>    tsc_diff =3D grub_pmtimer_wait_count_tsc (pmtimer, 3580);
+>    if (tsc_diff =3D=3D 0)
+>      return 0;
+> --=20
+> 2.26.2
 
-static *http_header_t
-parse_header (char *ptr)
-{
-  // put \0 on ":" for name and first lws for value.
-  // as we are editing this memory before for removing CRLF
-  // or we can just get ptr + length for both chars in http_header struct
-  // if it fails parsing header, return null pointer
-}
+Reviewed-by: Robbie Harwood <rharwood@redhat.com>
 
-header =3D parse_header (ptr);
-if (!header)
-  return ...;
+Be well,
+--Robbie
 
-if (grub_strcasecmp (header->name, "Whatever") =3D=3D 0)
-{
-    file->size grub_strtoull (header->value);
-    // strtoull ignores lws until it reaches digits (so it will ignore
-trailing lws too)
-}
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> Watch out here. This won't skip the white space between the header name
-> and value. All of these are valid cases:
->
-> Content-length:123
-> Content-Length: 234
-> Content-Length:     678
+-----BEGIN PGP SIGNATURE-----
 
-According to grub_strtoull implementation and my own OS strtoull
-implementation where I run some unit tests, it ignores all non-digit
-characters, then it parses digit-characters and stops parsing when a
-non-digit character or \0 is found.
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmHl+PMUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEIYUA//aktHU6ssZRB4zzX1+tjMFqMArRYx
+YGcX5RoGHbp/0612dtE0MZQmwlj9KgXFNuquh9gc8BU+TQj5yrJAF7P2u9GWPjKP
+V/Prinwy+OARhslMvYNjitcT1QRidGZA/cZ1lz0hLkGI5irm0Zk3YMoALLw78G+g
+lq8AG5GZt5kO+eEDXgFv1ROnnOOgs6kFr08wKkDn2WIjdLdT9P8SjBTx9/G5qjtG
+Jeu1EKY9DjfWDIHrM4om/xUL/MxzWGYqWaDHH8ISfP//IMqEoZ4UFbXRGzQ1CO4d
+vBaR6iePMoJq4odpFGTTQHQwF/UJTgjZjy+zhowJO+0eu33nQv8vSoYIIrEQkW+V
+QIFsJFwd/elaQ3fu1ywnKsc2JhOfWCrN542C7xAMQc0iqMYRroJK/5k6R2VltC8x
+6V4t9b6IUxzDUWh0SxnZlEPSZOckB7EPZqVGS3mZZSB0dWhu0FgXZ+UgMVRaUVAD
+eMQTLvkVP65ta16yXQZ24Tm9ugwJInWt1GfhnNO050bd9p5lpgExD8+AlxTZxBsZ
+BrM2U12+TAPhZp4eEjeR+sqE2HbKhujHcYz4D30PvsPF8DxWwWRUh2Nb/K3RQSC8
+0JDlaloyFUeVUnsjV9dbmIp0jpnbwbNSJ4BqFiczTNG0X6X9Q6vZuijrx5Rg0Mlj
+6hMxjPA742Xj7Uc=
+=pRk4
+-----END PGP SIGNATURE-----
+--=-=-=--
 
-> Also, what is the behavior if an invalid length like "Content-Length:
-> WHATEVER" is present? Should the header be ignored, or should the HTTP
-> request fail?
-I'm not sure if it is worth getting protected from this case.
-IMO if there's not bad intention the only case that we could find is
-lower-case headers or capitalized.
-In the worst scenario, grub_strtoull will return 0ULL if it doesn't find di=
-gits.
-
-> You could use a MACRO() here to pass the string constant and its length
-> to avoid the runtime length calculation in the is_header() function. I
-> am not familiar with GRUB guidelines for using the C pre-compiler, but
-> something like this might work:
->
-> #define STRING_AND_LENGTH(str) (str),(sizeof(str)-1)
-I'm new with the GRUB code, what kind of implication could we have to
-calculate string length in runtime if we can increase the code
-readability for parsing few headers?
-
-I'm sorry to have so many doubts or to propose things that maybe don't
-fit, I want to understand it well in order to make better
-contributions :).
-
-Thank you!
-
-El lun, 17 ene 2022 a las 11:54, Stephen Balousek
-(<stephen@balousek.net>) escribi=C3=B3:
->
-> Hi Jamo,
->
-> I like seeing these improvements to HTTP handling. I made a bunch of
-> comments below. Hopefully one or two of them are helpful.
->
-> - Steve
->
-> On 1/16/2022 5:54 PM, Jamo wrote:
-> > According to https://www.ietf.org/rfc/rfc2616.txt 4.2, header names
-> > shall be case insensitive and we are now forced to read headers like
-> > "Content-Length" capitalized.
-> >
-> > The problem with that is when a HTTP server responds with a
-> > "content-length" header in lowercase, GRUB gets stuck because HTTP
-> > module doesn't know the length of the transmission and the call never
-> > ends.
-> > ---
-> > v2:
-> >      compare header value ignoring lws
-> >      content-size value parsing should start after 'Content-Size:'
-> >      extract check header and its value in two functions
-> >
-> > First of all, thank you for helping me how to contribute sending
-> > patches through mail and with your suggestions.
->
-> As a newbie to the group myself, I have to soundly second this comment.
-> The folks on this mailing list are super!
->
-> > I applied the suggestions you told about and I extracted that logic int=
-o two
-> > new static functions in order to increase code readability.
-> >
-> > I know that sizeof("inline string") would have better performance
-> > if I have done it inline but if I try to apply it inside the extracted =
-function
-> > it will always return the size of the bigger const string passed to the
-> > function. I think that kind of optimization here it doesn't worth VS co=
-de
-> > readability, we are not going to deal with a large number of headers.
-> >
-> > I still not very sure about the naming of "is_header" and
-> > "is_header_value". And "is_header_value" is only valid when it is a hea=
-der
-> > without multiple values. As far as I understand if we had headers with =
-multiple
-> > values we should admit multi-line values starting with LWS, to have the=
- header
-> > name more than once, to parse elements by commas...
-> >
-> > I think if we have to deal with that in the future the code could
-> > be refactored instead of doing it now.
-> >
-> > I have another doubt, I see that the project has some unit tests
-> > but the http module is all static functions. I've been doing
-> > these unit tests out of the project with the two new functions
-> > I added trying the possible cases succesfully.
-> >
-> > Should I adapt the code in order to be testable and include
-> > the tests that confirms my patch works?
-> >
-> > Thank you very much!
-> >
-> >   grub-core/net/http.c | 41 +++++++++++++++++++++++++++++++++++------
-> >   1 file changed, 35 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-> > index b616cf40b..aed40f536 100644
-> > --- a/grub-core/net/http.c
-> > +++ b/grub-core/net/http.c
-> > @@ -62,6 +62,37 @@ have_ahead (struct grub_file *file)
-> >     return ret;
-> >   }
-> >
-> > +static int
-> > +is_header (char *ptr, const char* name)
-> You might want to return a pointer to the first character in the header
-> value instead. That way, there would be no need to look for the ':'
-> character in is_header_value().
-> > +{
-> > +  grub_size_t length =3D grub_strlen (name);
-> > +  return grub_strncasecmp (name, ptr, length) =3D=3D 0 && ptr[length] =
-=3D=3D ':';
-> > +}
-> > +
-> > +static int
-> > +is_header_value (char *ptr, const char* value)
-> > +{
-> > +  char *ptr_start =3D ptr;
-> > +  char *ptr_end =3D ptr + strlen (ptr);
-> > +  grub_size_t value_length =3D strlen (value);
-> > +
-> > +  while(ptr_start && *ptr_start !=3D ':')
-> > +    ptr_start++;
-> > +
-> > +  if (*ptr_start =3D=3D ':')
-> > +    ptr_start++;
-> > +
-> > +  while (grub_isspace (*ptr_start))
-> > +    ptr_start++;
-> > +  while (grub_isspace (ptr_end[-1]))
-> > +    ptr_end--;
-> > +
-> > +  if (value_length !=3D (grub_size_t)(ptr_end - ptr_start))
-> > +    return 0;
-> > +
-> > +  return strncasecmp (value, ptr_start, value_length) =3D=3D 0;
-> > +}
-> > +
-> >   static grub_err_t
-> >   parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_=
-t len)
-> >   {
-> > @@ -130,18 +161,16 @@ parse_line (grub_file_t file, http_data_t data, c=
-har *ptr, grub_size_t len)
-> >         data->first_line_recv =3D 1;
-> >         return GRUB_ERR_NONE;
-> >       }
-> > -  if (grub_memcmp (ptr, "Content-Length: ", sizeof ("Content-Length: "=
-) - 1)
-> > -      =3D=3D 0 && !data->size_recv)
-> > +  if (is_header (ptr, "Content-Length") && !data->size_recv)
->
-> You could use a MACRO() here to pass the string constant and its length
-> to avoid the runtime length calculation in the is_header() function. I
-> am not familiar with GRUB guidelines for using the C pre-compiler, but
-> something like this might work:
->
-> #define STRING_AND_LENGTH(str) (str),(sizeof(str)-1)
->
-> and then
->
-> if (is_header (ptr,STRING_AND_LENGTH("Content-Length")) && !data->size_re=
-cv)
->
-> >       {
-> > -      ptr +=3D sizeof ("Content-Length: ") - 1;
-> > +      ptr +=3D sizeof ("Content-Length:") - 1;
-> >         file->size =3D grub_strtoull (ptr, (const char **)&ptr, 10);
->
-> Watch out here. This won't skip the white space between the header name
-> and value. All of these are valid cases:
->
-> Content-length:123
-> Content-Length: 234
-> Content-Length:     678
->
-> As Daniel was nice enough to point out in my work on parsing integers,
-> grub_stroull() usage can be tricky. Will that function correctly skip
-> over white space here?
->
-> Also, what is the behavior if an invalid length like "Content-Length:
-> WHATEVER" is present? Should the header be ignored, or should the HTTP
-> request fail?
->
-> >         data->size_recv =3D 1;
-> >         return GRUB_ERR_NONE;
-> >       }
-> > -  if (grub_memcmp (ptr, "Transfer-Encoding: chunked",
-> > -                sizeof ("Transfer-Encoding: chunked") - 1) =3D=3D 0)
-> > +  if (is_header (ptr, "Transfer-Encoding"))
-> >       {
-> > -      data->chunked =3D 1;
-> > +      data->chunked =3D is_header_value (ptr, "chunked");
-> >         return GRUB_ERR_NONE;
-> >       }
-> >
->
-> Have a great day!
-> - Steve
->
 
