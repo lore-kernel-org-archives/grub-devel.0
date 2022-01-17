@@ -1,67 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n9T5r-0006NA-81
-	for mharc-grub-devel@gnu.org; Mon, 17 Jan 2022 09:34:47 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:57732)
+	id 1n9Y5Z-0008Db-7E
+	for mharc-grub-devel@gnu.org; Mon, 17 Jan 2022 14:54:52 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:49216)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fvogt@suse.de>) id 1n9T5p-0006G6-Dn
- for grub-devel@gnu.org; Mon, 17 Jan 2022 09:34:45 -0500
-Received: from smtp-out2.suse.de ([195.135.220.29]:38152)
+ (Exim 4.90_1) (envelope-from <jamofer@gmail.com>) id 1n9Y5Y-0008Bk-26
+ for grub-devel@gnu.org; Mon, 17 Jan 2022 14:54:48 -0500
+Received: from [2607:f8b0:4864:20::d33] (port=44691
+ helo=mail-io1-xd33.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <fvogt@suse.de>) id 1n9T5k-0005rp-Q0
- for grub-devel@gnu.org; Mon, 17 Jan 2022 09:34:44 -0500
-Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 0A5661F385
- for <grub-devel@gnu.org>; Mon, 17 Jan 2022 14:34:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1642430078; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=DbG+UkWguDkBYMn5d4i4qDrSYf/WFj6C80PviPFvcOo=;
- b=k+lzwcYq4CN72v9NOHVR/7kLlXYIX7Flc5mBu5kIzPUd1gvTi+zCZPTbvrnxJhvq3w+87e
- 1+klfw0a/BOpG3gQGzC93RtX3VXHOX33+WAS5tJ/8hYfxPqtGJYxO07SNTiyclhIivLev9
- Wl1ZACcuc44qHPqcFYfe6+Mq5m1ln5A=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1642430078;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=DbG+UkWguDkBYMn5d4i4qDrSYf/WFj6C80PviPFvcOo=;
- b=KbQYcg0D8KbpjgoE96U3hyxZ0JWGWXqM+u25KATzlesGA+sKyzaD1TP28A4XlFduQY30//
- AEBvZWbZJkc2X9DA==
-Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id DFE8F13C0E
- for <grub-devel@gnu.org>; Mon, 17 Jan 2022 14:34:37 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([192.168.254.65])
- by imap2.suse-dmz.suse.de with ESMTPSA id OPd0NH1+5WGGHAAAMHmgww
- (envelope-from <fvogt@suse.de>)
- for <grub-devel@gnu.org>; Mon, 17 Jan 2022 14:34:37 +0000
-From: Fabian Vogt <fvogt@suse.de>
-To: grub-devel@gnu.org
-Subject: [PATCH v2] grub-mount: Support libfuse 3
-Date: Mon, 17 Jan 2022 15:34:37 +0100
-Message-ID: <7205494.90HXkBHot5@linux-e202.suse.de>
-In-Reply-To: <11406490.S1saASi1EY@linux-e202.suse.de>
-References: <11406490.S1saASi1EY@linux-e202.suse.de>
+ (Exim 4.90_1) (envelope-from <jamofer@gmail.com>) id 1n9Y5V-0008Ax-TA
+ for grub-devel@gnu.org; Mon, 17 Jan 2022 14:54:47 -0500
+Received: by mail-io1-xd33.google.com with SMTP id h23so22752275iol.11
+ for <grub-devel@gnu.org>; Mon, 17 Jan 2022 11:54:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc:content-transfer-encoding;
+ bh=Yq5P8U8fjM2F/gHhgjR5PugT8x/z8cEpEhxHDVLcZFU=;
+ b=H0prvL1WDdpAbG1Rn1zb3m7et7ttd4kia3NbVnB+XNIuCad3SRNS/OzUGRztz+jeff
+ bMbZiT0FRfpSaVtZpZhnWSQ4N7QRUB0wVvEGUxDH7D49b0bm/DJ/q1fMvsTOTKRo3ddn
+ dcYEfaNE9xmC/r9lT/+gmaFyiQAa0ifBf1HIf+epQcTDUSm9bAmdnNmkzrZFvcsn0IvI
+ Hm5InTy3/QQ63UuQxWCY1+mXS6dVzI97/M53RhXsvytR6sd/5KjMm0Njtv0qI+ZAGuEV
+ P2LFSz9K7hdsOIM+RAuxw8Z8+gR+kRyLty2WuUD0NEiWcMiDFFM/mHQDDySUxau4Ae9i
+ lbJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc:content-transfer-encoding;
+ bh=Yq5P8U8fjM2F/gHhgjR5PugT8x/z8cEpEhxHDVLcZFU=;
+ b=sX4wFN+Z61zaP/+mGhhHQ7cRFj/cVlNeQ3Exc/ByRsHOM9xC4LvWqsOx+R7VB3Emjt
+ SC4fQQ8z27SNLmJZlLMK0uEDmKCh3aG2qYMYnAr+VTWqnKWYjlkvvyMOg49QHYf5b32U
+ /t+LX3xFKNKjyXUJQm7Ry+Sb3eNfNHVJ+/Wpt2eGJy/66M709DWIOfQjTb/HA6p72MFr
+ bUWZidZwVHn36B8ChfcD4K62R2WcnHGvglynKaKg87uxl+OTc7mQiBN7NC4rUSpxhitU
+ vljbeEunOsAFuMBaBU1eTg8I+gRjoLNm695D5TKHcYKrAD5+s2Byknz3hKAJOJEHd9Vf
+ 98Zw==
+X-Gm-Message-State: AOAM5321jNS5AezafTeSGlYsN+Wf303zRcF8bfWwBjLLsiLzHtaN9PR9
+ zD8wQvM1t+ffht+shas07tzQD0FuR1Q5LXIt8MzltbMBYybF0g==
+X-Google-Smtp-Source: ABdhPJzDJof1CXqXxZHXbrqWOeOaujGUHwUrPbqJL04/2UNzr9tpH+lFr4WEnaA15RYsPG/hNW5zL2h8DsLcRJ8mxL8=
+X-Received: by 2002:a02:924a:: with SMTP id y10mr10321037jag.219.1642449280698; 
+ Mon, 17 Jan 2022 11:54:40 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
-Received-SPF: pass client-ip=195.135.220.29; envelope-from=fvogt@suse.de;
- helo=smtp-out2.suse.de
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20220117005439.407005-1-jamofer@gmail.com>
+ <7262b906-ae64-6950-dbd8-696a40e64c2f@balousek.net>
+In-Reply-To: <7262b906-ae64-6950-dbd8-696a40e64c2f@balousek.net>
+From: Javier Moragon <jamofer@gmail.com>
+Date: Mon, 17 Jan 2022 20:54:30 +0100
+Message-ID: <CAO3k2X3DweZn_2t7T94yBJoEG5NbDGOeDxDmtTAa=8i7aibHMw@mail.gmail.com>
+Subject: Re: [PATCH v2] http: parse HTTP headers case-insensitive
+To: Stephen Balousek <stephen@balousek.net>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::d33
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d33;
+ envelope-from=jamofer@gmail.com; helo=mail-io1-xd33.google.com
+X-Spam_score_int: -12
+X-Spam_score: -1.3
+X-Spam_bar: -
+X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -74,158 +73,252 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Jan 2022 14:34:45 -0000
+X-List-Received-Date: Mon, 17 Jan 2022 19:54:48 -0000
 
-libfuse 3.0.0 got released in 2016, with some API changes compared to 2.x.
-This commit introduces support for 3.x while keeping it compatible with 2.6
-as a fallback still.
+>> +is_header (char *ptr, const char* name)
+> You might want to return a pointer to the first character in the header
+> value instead. That way, there would be no need to look for the ':'
+> character in is_header_value().
 
-To detect fuse3, switch configure over to use pkg-config, which is simpler yet
-more reliable than looking for library and header manually. Also set
-FUSE_USE_VERSION that way, as it depends on the used libfuse version.
+IMO that would feel strange with the current meaning of the functions.
+Maybe we could just have a helper function in order to parse a header
+and return the pointers with its length (in order to ignore LWS).
+so it could be something like:
 
-Now that the CFLAGS are read from pkg-config, use just <fuse.h>, which works
-with 2.x as well as 3.x and is recommended by libfuse upstream.
+typedef struct http_header
+{
+  char *name;
+  char *value;
+};
 
-One behaviour change of libfuse3 is that FUSE_ATOMIC_O_TRUNC is set by default,
-which means that open with O_TRUNC is passed as-is instead of calling the
-truncate operation. With libfuse2, truncate failed with -ENOSYS and that was
-returned to the application. To make O_TRUNC fail with libfuse3, return -EROFS
-explicitly if writing was requested.
+static *http_header_t
+parse_header (char *ptr)
+{
+  // put \0 on ":" for name and first lws for value.
+  // as we are editing this memory before for removing CRLF
+  // or we can just get ptr + length for both chars in http_header struct
+  // if it fails parsing header, return null pointer
+}
 
-Signed-off-by: Fabian Vogt <fvogt@suse.de>
----
-v2: add __attribute__ ((unused))
+header =3D parse_header (ptr);
+if (!header)
+  return ...;
 
- Makefile.util.def |  4 +++-
- configure.ac      | 16 +++++-----------
- util/grub-mount.c | 25 ++++++++++++++++++++++---
- 3 files changed, 30 insertions(+), 15 deletions(-)
+if (grub_strcasecmp (header->name, "Whatever") =3D=3D 0)
+{
+    file->size grub_strtoull (header->value);
+    // strtoull ignores lws until it reaches digits (so it will ignore
+trailing lws too)
+}
 
-diff --git a/Makefile.util.def b/Makefile.util.def
-index f8b356cc1..e92c1f346 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -309,11 +309,13 @@ program = {
-   common = grub-core/disk/host.c;
-   common = grub-core/osdep/init.c;
- 
-+  cflags = '$(FUSE_CFLAGS)';
-+
-   ldadd = libgrubmods.a;
-   ldadd = libgrubgcry.a;
-   ldadd = libgrubkern.a;
-   ldadd = grub-core/lib/gnulib/libgnu.a;
--  ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) -lfuse';
-+  ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) $(FUSE_LIBS)';
-   condition = COND_GRUB_MOUNT;
- };
- 
-diff --git a/configure.ac b/configure.ac
-index 4f649edaf..1d40f9560 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1787,17 +1787,11 @@ if test x"$enable_grub_mount" = xno ; then
- fi
- 
- if test x"$grub_mount_excuse" = x ; then
--  AC_CHECK_LIB([fuse], [fuse_main_real], [],
--               [grub_mount_excuse="need FUSE library"])
--fi
--
--if test x"$grub_mount_excuse" = x ; then
--  # Check for fuse headers.
--  SAVED_CPPFLAGS="$CPPFLAGS"
--  CPPFLAGS="$CPPFLAGS -DFUSE_USE_VERSION=26"
--  AC_CHECK_HEADERS([fuse/fuse.h], [],
--  	[grub_mount_excuse=["need FUSE headers"]])
--  CPPFLAGS="$SAVED_CPPFLAGS"
-+  PKG_CHECK_MODULES([FUSE], [fuse3], [FUSE_CFLAGS="$FUSE_CFLAGS -DFUSE_USE_VERSION=32"], [
-+    PKG_CHECK_MODULES([FUSE], [fuse], [FUSE_CFLAGS="$FUSE_CFLAGS -DFUSE_USE_VERSION=26"], [
-+      grub_mount_excuse="need fuse or fuse3 libraries"
-+    ])
-+  ])
- fi
- 
- if test x"$enable_grub_mount" = xyes && test x"$grub_mount_excuse" != x ; then
-diff --git a/util/grub-mount.c b/util/grub-mount.c
-index d7be2a427..6df835df2 100644
---- a/util/grub-mount.c
-+++ b/util/grub-mount.c
-@@ -16,7 +16,6 @@
-  *  You should have received a copy of the GNU General Public License
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
--#define FUSE_USE_VERSION 26
- #include <config.h>
- #include <grub/types.h>
- #include <grub/emu/misc.h>
-@@ -34,7 +33,7 @@
- #include <grub/command.h>
- #include <grub/zfs/zfs.h>
- #include <grub/i18n.h>
--#include <fuse/fuse.h>
-+#include <fuse.h>
- 
- #include <stdio.h>
- #include <unistd.h>
-@@ -146,8 +145,14 @@ fuse_getattr_find_file (const char *cur_filename,
-   return 0;
- }
- 
-+#if FUSE_USE_VERSION < 30
- static int
- fuse_getattr (const char *path, struct stat *st)
-+#else
-+static int
-+fuse_getattr (const char *path, struct stat *st,
-+              struct fuse_file_info *fi __attribute__ ((unused)))
-+#endif
- {
-   struct fuse_getattr_ctx ctx;
-   char *pathname, *path2;
-@@ -241,8 +246,11 @@ static grub_file_t files[65536];
- static int first_fd = 1;
- 
- static int 
--fuse_open (const char *path, struct fuse_file_info *fi __attribute__ ((unused)))
-+fuse_open (const char *path, struct fuse_file_info *fi)
- {
-+  if ((fi->flags & O_ACCMODE) != O_RDONLY)
-+    return -EROFS;
-+
-   grub_file_t file;
-   file = grub_file_open (path, GRUB_FILE_TYPE_MOUNT);
-   if (! file)
-@@ -330,13 +338,24 @@ fuse_readdir_call_fill (const char *filename,
-   st.st_blocks = (st.st_size + 511) >> 9;
-   st.st_atime = st.st_mtime = st.st_ctime
-     = info->mtimeset ? info->mtime : 0;
-+#if FUSE_USE_VERSION < 30
-   ctx->fill (ctx->buf, filename, &st, 0);
-+#else
-+  ctx->fill (ctx->buf, filename, &st, 0, 0);
-+#endif
-   return 0;
- }
- 
-+#if FUSE_USE_VERSION < 30
- static int 
- fuse_readdir (const char *path, void *buf,
- 	      fuse_fill_dir_t fill, off_t off, struct fuse_file_info *fi)
-+#else
-+static int
-+fuse_readdir (const char *path, void *buf,
-+	      fuse_fill_dir_t fill, off_t off, struct fuse_file_info *fi,
-+	      enum fuse_readdir_flags flags __attribute__ ((unused)))
-+#endif
- {
-   struct fuse_readdir_ctx ctx = {
-     .path = path,
--- 
-2.34.1
+> Watch out here. This won't skip the white space between the header name
+> and value. All of these are valid cases:
+>
+> Content-length:123
+> Content-Length: 234
+> Content-Length:     678
 
+According to grub_strtoull implementation and my own OS strtoull
+implementation where I run some unit tests, it ignores all non-digit
+characters, then it parses digit-characters and stops parsing when a
+non-digit character or \0 is found.
 
+> Also, what is the behavior if an invalid length like "Content-Length:
+> WHATEVER" is present? Should the header be ignored, or should the HTTP
+> request fail?
+I'm not sure if it is worth getting protected from this case.
+IMO if there's not bad intention the only case that we could find is
+lower-case headers or capitalized.
+In the worst scenario, grub_strtoull will return 0ULL if it doesn't find di=
+gits.
 
+> You could use a MACRO() here to pass the string constant and its length
+> to avoid the runtime length calculation in the is_header() function. I
+> am not familiar with GRUB guidelines for using the C pre-compiler, but
+> something like this might work:
+>
+> #define STRING_AND_LENGTH(str) (str),(sizeof(str)-1)
+I'm new with the GRUB code, what kind of implication could we have to
+calculate string length in runtime if we can increase the code
+readability for parsing few headers?
 
+I'm sorry to have so many doubts or to propose things that maybe don't
+fit, I want to understand it well in order to make better
+contributions :).
+
+Thank you!
+
+El lun, 17 ene 2022 a las 11:54, Stephen Balousek
+(<stephen@balousek.net>) escribi=C3=B3:
+>
+> Hi Jamo,
+>
+> I like seeing these improvements to HTTP handling. I made a bunch of
+> comments below. Hopefully one or two of them are helpful.
+>
+> - Steve
+>
+> On 1/16/2022 5:54 PM, Jamo wrote:
+> > According to https://www.ietf.org/rfc/rfc2616.txt 4.2, header names
+> > shall be case insensitive and we are now forced to read headers like
+> > "Content-Length" capitalized.
+> >
+> > The problem with that is when a HTTP server responds with a
+> > "content-length" header in lowercase, GRUB gets stuck because HTTP
+> > module doesn't know the length of the transmission and the call never
+> > ends.
+> > ---
+> > v2:
+> >      compare header value ignoring lws
+> >      content-size value parsing should start after 'Content-Size:'
+> >      extract check header and its value in two functions
+> >
+> > First of all, thank you for helping me how to contribute sending
+> > patches through mail and with your suggestions.
+>
+> As a newbie to the group myself, I have to soundly second this comment.
+> The folks on this mailing list are super!
+>
+> > I applied the suggestions you told about and I extracted that logic int=
+o two
+> > new static functions in order to increase code readability.
+> >
+> > I know that sizeof("inline string") would have better performance
+> > if I have done it inline but if I try to apply it inside the extracted =
+function
+> > it will always return the size of the bigger const string passed to the
+> > function. I think that kind of optimization here it doesn't worth VS co=
+de
+> > readability, we are not going to deal with a large number of headers.
+> >
+> > I still not very sure about the naming of "is_header" and
+> > "is_header_value". And "is_header_value" is only valid when it is a hea=
+der
+> > without multiple values. As far as I understand if we had headers with =
+multiple
+> > values we should admit multi-line values starting with LWS, to have the=
+ header
+> > name more than once, to parse elements by commas...
+> >
+> > I think if we have to deal with that in the future the code could
+> > be refactored instead of doing it now.
+> >
+> > I have another doubt, I see that the project has some unit tests
+> > but the http module is all static functions. I've been doing
+> > these unit tests out of the project with the two new functions
+> > I added trying the possible cases succesfully.
+> >
+> > Should I adapt the code in order to be testable and include
+> > the tests that confirms my patch works?
+> >
+> > Thank you very much!
+> >
+> >   grub-core/net/http.c | 41 +++++++++++++++++++++++++++++++++++------
+> >   1 file changed, 35 insertions(+), 6 deletions(-)
+> >
+> > diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> > index b616cf40b..aed40f536 100644
+> > --- a/grub-core/net/http.c
+> > +++ b/grub-core/net/http.c
+> > @@ -62,6 +62,37 @@ have_ahead (struct grub_file *file)
+> >     return ret;
+> >   }
+> >
+> > +static int
+> > +is_header (char *ptr, const char* name)
+> You might want to return a pointer to the first character in the header
+> value instead. That way, there would be no need to look for the ':'
+> character in is_header_value().
+> > +{
+> > +  grub_size_t length =3D grub_strlen (name);
+> > +  return grub_strncasecmp (name, ptr, length) =3D=3D 0 && ptr[length] =
+=3D=3D ':';
+> > +}
+> > +
+> > +static int
+> > +is_header_value (char *ptr, const char* value)
+> > +{
+> > +  char *ptr_start =3D ptr;
+> > +  char *ptr_end =3D ptr + strlen (ptr);
+> > +  grub_size_t value_length =3D strlen (value);
+> > +
+> > +  while(ptr_start && *ptr_start !=3D ':')
+> > +    ptr_start++;
+> > +
+> > +  if (*ptr_start =3D=3D ':')
+> > +    ptr_start++;
+> > +
+> > +  while (grub_isspace (*ptr_start))
+> > +    ptr_start++;
+> > +  while (grub_isspace (ptr_end[-1]))
+> > +    ptr_end--;
+> > +
+> > +  if (value_length !=3D (grub_size_t)(ptr_end - ptr_start))
+> > +    return 0;
+> > +
+> > +  return strncasecmp (value, ptr_start, value_length) =3D=3D 0;
+> > +}
+> > +
+> >   static grub_err_t
+> >   parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_=
+t len)
+> >   {
+> > @@ -130,18 +161,16 @@ parse_line (grub_file_t file, http_data_t data, c=
+har *ptr, grub_size_t len)
+> >         data->first_line_recv =3D 1;
+> >         return GRUB_ERR_NONE;
+> >       }
+> > -  if (grub_memcmp (ptr, "Content-Length: ", sizeof ("Content-Length: "=
+) - 1)
+> > -      =3D=3D 0 && !data->size_recv)
+> > +  if (is_header (ptr, "Content-Length") && !data->size_recv)
+>
+> You could use a MACRO() here to pass the string constant and its length
+> to avoid the runtime length calculation in the is_header() function. I
+> am not familiar with GRUB guidelines for using the C pre-compiler, but
+> something like this might work:
+>
+> #define STRING_AND_LENGTH(str) (str),(sizeof(str)-1)
+>
+> and then
+>
+> if (is_header (ptr,STRING_AND_LENGTH("Content-Length")) && !data->size_re=
+cv)
+>
+> >       {
+> > -      ptr +=3D sizeof ("Content-Length: ") - 1;
+> > +      ptr +=3D sizeof ("Content-Length:") - 1;
+> >         file->size =3D grub_strtoull (ptr, (const char **)&ptr, 10);
+>
+> Watch out here. This won't skip the white space between the header name
+> and value. All of these are valid cases:
+>
+> Content-length:123
+> Content-Length: 234
+> Content-Length:     678
+>
+> As Daniel was nice enough to point out in my work on parsing integers,
+> grub_stroull() usage can be tricky. Will that function correctly skip
+> over white space here?
+>
+> Also, what is the behavior if an invalid length like "Content-Length:
+> WHATEVER" is present? Should the header be ignored, or should the HTTP
+> request fail?
+>
+> >         data->size_recv =3D 1;
+> >         return GRUB_ERR_NONE;
+> >       }
+> > -  if (grub_memcmp (ptr, "Transfer-Encoding: chunked",
+> > -                sizeof ("Transfer-Encoding: chunked") - 1) =3D=3D 0)
+> > +  if (is_header (ptr, "Transfer-Encoding"))
+> >       {
+> > -      data->chunked =3D 1;
+> > +      data->chunked =3D is_header_value (ptr, "chunked");
+> >         return GRUB_ERR_NONE;
+> >       }
+> >
+>
+> Have a great day!
+> - Steve
+>
 
