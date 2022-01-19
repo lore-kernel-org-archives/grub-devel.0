@@ -1,77 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1n9wVy-0007YO-JM
-	for mharc-grub-devel@gnu.org; Tue, 18 Jan 2022 16:59:43 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:37428)
+	id 1nAG4p-0004R9-CB
+	for mharc-grub-devel@gnu.org; Wed, 19 Jan 2022 13:52:59 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:39770)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n9wVw-0007Wy-0k
- for grub-devel@gnu.org; Tue, 18 Jan 2022 16:59:40 -0500
-Received: from [2607:f8b0:4864:20::102b] (port=37844
- helo=mail-pj1-x102b.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1n9wVl-0007a3-9O
- for grub-devel@gnu.org; Tue, 18 Jan 2022 16:59:34 -0500
-Received: by mail-pj1-x102b.google.com with SMTP id
- z17-20020a17090ab11100b001b4d8817e04so3286661pjq.2
- for <grub-devel@gnu.org>; Tue, 18 Jan 2022 13:59:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=Uv1SZVWjON4PBa/hBm7j1Bf0MHEzA5goFgNHCvN7zrk=;
- b=oe65EOJre2vVQLjz/8kTDd+ptlq8TE7fA+CE+SufXeXzFYKjGzStf6QX3nNT2LFTXM
- gR5S6qu+pB4hsp6n0TbsT3Vls4UVbfzdpQUoEF/S54rpmeX03VyArM7z6x0R3PxW8d87
- fM2KEk4o+JhIzcGsZoJk28PS3oeP39yYCstrF3u3Z2PQeNjnAAe7H35t+vrvGZf0pfDC
- 0SKfuB99iqyt+3rwfJQUKdS5TraUYk6zQ8rk/XjOkfhQoPsKzrFvmjhGMSrfPhMf2CgL
- /DCQFKMiCgMjnEVIbjxQPidHXlNFoTEsiEukxFWSbvFipe/fAS306K0jv4H+OlsHl9RP
- jEXQ==
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nAG4o-0004OM-23
+ for grub-devel@gnu.org; Wed, 19 Jan 2022 13:52:58 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:22293)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nAG4k-0006jr-I9
+ for grub-devel@gnu.org; Wed, 19 Jan 2022 13:52:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1642618369;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=kTHGf2RjTKtiVD5h0NhM2+t69ksfY3qn+tpkzKaWFH8=;
+ b=dcTbAO5Pjqqy27ZGmhnMXrSTZtNDOOLK/ArrDPgx95tHaoAb759jy9aeJewKzcOp/43cAm
+ WmtwqfZHB8NuCXJn3koumSONR84bXJKhoVpx+ufMeVBE61hiqS36mN5PVyxiFcHsFZH66t
+ nBuRI+VF13sY6L/Xylriym2CLfW9m5Y=
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-508-LTJve87CMkW_sc-pQczFTw-1; Wed, 19 Jan 2022 13:52:45 -0500
+X-MC-Unique: LTJve87CMkW_sc-pQczFTw-1
+Received: by mail-qv1-f72.google.com with SMTP id
+ kd18-20020a056214401200b0041c3942383aso3678227qvb.9
+ for <grub-devel@gnu.org>; Wed, 19 Jan 2022 10:52:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=Uv1SZVWjON4PBa/hBm7j1Bf0MHEzA5goFgNHCvN7zrk=;
- b=Ij9t68vqTPqw7Tzk2Dqr8ghQEbl07mY7ZotBPoQaIHnZFkK/I0J83+jmaENcAFhWMp
- +aZ5etKyDcgb9Y7qPAvEGMt2HDZmX3Vt9CAeRG5Lmx67hUVivK6butDWV8VNVdy/P10w
- o0UszeCEWQXnlbtz0WSaQvmLfet0A2xFR8Ao2EjlEdgHaUEKB+V8KSLJ8eO1XM6doRfZ
- vwiXtZZrRj7yxGSMfOnf9qFDVjxHqguLnLd4dCndfQ2M9DQ+Wm3S+CzQ+krpFhqRfIIF
- IMDywmJ03VFFzOg8L4+HSi5cesdHGeXhuxPsyMOfYIKcbE66pHbcHEww72z5KtUPyss3
- a0pw==
-X-Gm-Message-State: AOAM531aNm3KDVOQ6eLmaSc/hEB2EQXQGLv+/bQOpPh08Q2aP9ofayMt
- igQ50SpZccIMKGRO2nLeTWGZnQ==
-X-Google-Smtp-Source: ABdhPJxB46eCrKtIsanGtBwbW+6V8LyUp3gH9KADv6oteTesRYW/2H/KAns+ahtQUBzT1bqYACVWFw==
-X-Received: by 2002:a17:902:7fc8:b0:14a:e403:2f18 with SMTP id
- t8-20020a1709027fc800b0014ae4032f18mr3337164plb.45.1642543159824; 
- Tue, 18 Jan 2022 13:59:19 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id q14sm3607704pjp.49.2022.01.18.13.59.18
+ h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
+ :message-id:mime-version;
+ bh=kTHGf2RjTKtiVD5h0NhM2+t69ksfY3qn+tpkzKaWFH8=;
+ b=bYu5k2bDvGgFtAVpkYWtvu9TptdCJPU71bicVQgJgTe8hhvQ0tPCwQaidtnkTUAW8F
+ 3R8JPlAfBrDWcUW6bk+4JABCLyKNkZj8/yfgQhp0JdmbxqlVvsOiWmspSuIQiPbeLNv0
+ l2JfoBqRRrbxqTcRAPuBvd6J8589jSdjtFUPjrRJPny25qsAtnsF9p91kl7DVRMcwa4x
+ j81qBCRukvOMIOWfeTMh22EYpDHtm4PFkXTIq2GTurqeh3b77q55mtTpfU28ebqTdvnL
+ ZledY+HJVezKIswKH1b+C3FGDdVNZ1Rx1d8+J1Br+JFCNqV4RdE0bVAIS1bRzmBz9Gh9
+ zf8A==
+X-Gm-Message-State: AOAM533QLIlBo4qlVQulhmfrH9oO9HjC7vJaxHnz5j1kN61NDKJ6DQ10
+ 4zZeEXADKP7yeXRitN0LTPSdz3jyc/n8e9pTVNF6zXlNgTru7fIi4vKM4Xk7EM4V6bDpjYjvDgG
+ YFmyHtVe4tQo=
+X-Received: by 2002:ae9:e854:: with SMTP id a81mr19803277qkg.669.1642618364664; 
+ Wed, 19 Jan 2022 10:52:44 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJzrvB5dG3YHzJQxVf0rMa2xm2HwK0Mk/5sDK6fAfGGmRdQ1k1JA+tL9n/XBBCsGMp6X+no4NA==
+X-Received: by 2002:ae9:e854:: with SMTP id a81mr19803244qkg.669.1642618363740; 
+ Wed, 19 Jan 2022 10:52:43 -0800 (PST)
+Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
+ by smtp.gmail.com with ESMTPSA id h9sm338993qkp.75.2022.01.19.10.52.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 18 Jan 2022 13:59:19 -0800 (PST)
-Date: Tue, 18 Jan 2022 15:57:01 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Robbie Harwood <rharwood@redhat.com>
+ Wed, 19 Jan 2022 10:52:43 -0800 (PST)
+From: Robbie Harwood <rharwood@redhat.com>
+To: development@efficientek.com
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH] Correct sorting of kernel names containing '_'
-Message-ID: <20220118155701.3e0ed255@crass-HP-ZBook-15-G2>
-In-Reply-To: <jlgbl093p2l.fsf@redhat.com>
+In-Reply-To: <20220118155701.3e0ed255@crass-HP-ZBook-15-G2>
 References: <20220118172943.9903-1-rharwood@redhat.com>
  <jlgbl093p2l.fsf@redhat.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ <20220118155701.3e0ed255@crass-HP-ZBook-15-G2>
+Date: Wed, 19 Jan 2022 13:52:40 -0500
+Message-ID: <jlgmtjr5zif.fsf@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::102b
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
- envelope-from=development@efficientek.com; helo=mail-pj1-x102b.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -34
+X-Spam_score: -3.5
+X-Spam_bar: ---
+X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.7,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -84,99 +89,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Jan 2022 21:59:41 -0000
+X-List-Received-Date: Wed, 19 Jan 2022 18:52:58 -0000
 
-On Tue, 18 Jan 2022 12:56:34 -0500
-Robbie Harwood <rharwood@redhat.com> wrote:
+--=-=-=
+Content-Type: text/plain
 
-> Robbie Harwood <rharwood@redhat.com> writes:
-> 
-> > sort(1) from GNU coreutils does not treat underscore as part of a
-> > version number for `sort -V.  This causes misorderings on x86_64, where
-> > e.g. kernel-core-3.17.6-300.11.fc21.x86_64 will incorrectly sort
-> > *before* kernel-core-3.17.6-300.fc21.x86_64.
-> >
-> > To cope with this behavior, replace underscores with dashes in order to
-> > approximate their intended meaning as version component separators.
-> >
-> > Fixes: https://savannah.gnu.org/bugs/?42844
-> > Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-> > ---
-> >  util/grub-mkconfig_lib.in | 4 ++--
-> >  1 file changed, 2 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-> > index 301d1ac22..23d41475f 100644
-> > --- a/util/grub-mkconfig_lib.in
-> > +++ b/util/grub-mkconfig_lib.in
-> > @@ -243,8 +243,8 @@ version_test_numeric ()
-> >  
-> >  version_test_gt ()
-> >  {
-> > -  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//"`"
-> > -  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//"`"
-> > +  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
-> > +  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
-> >    version_test_gt_cmp=gt
-> >    if [ "x$version_test_gt_b" = "x" ] ; then
-> >      return 0
-> > -- 
-> > 2.34.1
-> 
-> Before yinz bikeshed this into the ground, here are some other
-> approaches I considered:
+Glenn Washburn <development@efficientek.com> writes:
 
-Let the bikeshedding begin! Just kidding :)
-This seems like a simple solution. Not being in the weeds on this, can
-you comment on the short coming of changing the '_' to '-'? Are there
-any known version string formats where this would be worse? At the
-moment, it seems like a good incremental solution.
+> This seems like a simple solution. Not being in the weeds on this, can
+> you comment on the short coming of changing the '_' to '-'? Are there
+> any known version string formats where this would be worse? At the
+> moment, it seems like a good incremental solution.
 
-> 
-> - Use a C program to invoke librpm.  This has the advantage of being
->   already written - it's what we currently do downstream:
->   https://github.com/rhboot/grub2/commit/81e155df39c9fbc97803cf9032f4138f5d9a0310
->   I dislike the approach regardless because it's heavyweight and doesn't
->   generalize to non-RPM distros (especially since e.g. Debian can
->   install a /usr/bin/rpm & co.).  But it is "more correct", so if you
->   want to merge that instead, there's the patch :)
+I think in order for it to be a problem, someone / some packaging system
+would have to be relying on '_' to not be part of the version.  All
+package managers I'm aware of have the version at the end - i.e., after
+the package name.[1]
 
-Agreed, not a fan of this approach.
+The only real "drawback" I'm aware of is that this still leaves
+https://savannah.gnu.org/bugs/?42921 (and any other inconsistencies
+between distro sort and `sort -V`) unaddressed - but none of the other
+proposals listed would help with that either.  (Fedora avoids this
+particular issue by mandating prerelease versions start with 0 - for
+instance, rather than making the 3.16.0-rc6 as gentoo did in that bug,
+we make 3.16.0-0.rc6 .)
 
-> - Invoke rpmdev-vercmp if available.  Problem here is that it may not be
->   (it's not part of the rpm package itself on Fedora, but rather
->   rpmdev-tools), and again, won't generalize to non-RPM distros.
+>> - Invoke rpmdev-vercmp if available.  Problem here is that it may not be
+>>   (it's not part of the rpm package itself on Fedora, but rather
+>>   rpmdev-tools), and again, won't generalize to non-RPM distros.
+>
+> I like this as a supplement to this patch. I'm thinking first identify
+> the distro (using /etc/os-release?), if known RPM distro look for
+> rpmdev-vercmp, else look for dpkg (to use dpkg --compare-versions), and
+> if neither is found fall back to this approach. This could be extended
+> to other package manager compare logic as desired.
 
-I like this as a supplement to this patch. I'm thinking first identify
-the distro (using /etc/os-release?), if known RPM distro look for
-rpmdev-vercmp, else look for dpkg (to use dpkg --compare-versions), and
-if neither is found fall back to this approach. This could be extended
-to other package manager compare logic as desired.
+Interesting.  Doing this for rpmdev-vercmp alone still doesn't seem
+worth the effort to me, but dpkg --compare-versions is more attractive
+since it'll be installed for sure.  I'll see if I can make something
+tolerable.
 
-> - Strip out any dot-delimited section that contains non-numerics.  This
->   has also been written and is the attached solution to
->   https://savannah.gnu.org/bugs/?42844 - but since it hasn't been merged
->   in the six years since posting, I have to assume it's been rejected.
->   It also would not correctly handle the case of
->   e.g. kernel-core-2.6.32-1_test2.x86_64 vs kernel-core-2.6.32-1.x86_64
+>> - Strip out any dot-delimited section that contains non-numerics.
+>> This has also been written and is the attached solution to
+>> https://savannah.gnu.org/bugs/?42844 - but since it hasn't been
+>> merged in the six years since posting, I have to assume it's been
+>> rejected.  It also would not correctly handle the case of
+>> e.g. kernel-core-2.6.32-1_test2.x86_64 vs kernel-core-2.6.32-1.x86_64
+>
+> This patch actually removes the last part of the version string
+> starting with the first dot segment whose first character is
+> non-numeric. Regardless, this doesn't seem like a great approach.
 
-This patch actually removes the last part of the version string
-starting with the first dot segment whose first character is
-non-numeric. Regardless, this doesn't seem like a great approach.
+Oops, yes.
 
-> - Strip underscore entirely, either with sed or tr.  This has the same
->   problem as the previous one in my mind - underscore is intended as a
->   separator, and this causes it to not be treated as one.
+Be well,
+--Robbie
 
-Agreed.
+1: This ignores things like epoch, but I'm not aware of any distro using
+   an epoch-like versioning for the kernel, nor does it seem likely that
+   Linux will change its versioning scheme in a way that breaks "normal"
+   version sorting.  It would also be broken right now, though, which is
+   why I've buried mention of it it in a footnote :)
 
-> - Ignore the sorting problem and keep the status quo as it is in
->   upstream.  Attractive, but my bugzilla mailbox has plenty of angry
->   people in it already :)
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
 
-I think at a minimum this patch seems like a step in the right
-direction. It would be nice to have it accompanied by my suggestions
-above, but also recognize its a non-insignificant amount of effort.
+-----BEGIN PGP SIGNATURE-----
 
-Glenn
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmHoXfgUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEIoBw//Q4Wr2MVXk5zfexKwJR9dC8/u/gv7
+zdi0NYiQICOa1MIQwtcTUzswqkTETG91HDo/VcD0Jy3r1/92HuoDgri3cEYI+/V2
++F/Elw7SLSxPWc/apwwnXYnclpPmyCMR3Yx9V5Es/BuUQdl6Xu48+7naZgvWyyIW
+alZdIgf/Ub7xMO5+u2BYorku8E6yxQmk5eIjT659BB/pwbfHAEB6YARnZX3t+83B
+tm8To012c+m4u8Jp/FFzHYzS4MTxH3jJwR1b2SJk3vEid1O2rDQRH5PGZBVcuhLr
+SXYlsfEZ4yFwnLsVdN96iDn059Pjuf/2jaFG+Y8BYgMH3OoXJCYSFCqc1ROCzqKA
+eFTAslC/63/dF7qa7E768Vf9WUgM4Limkhug/bTCrHI427DDGE8deDNFbs65tyrc
+BnwNF1BkCWFb9Qd3n3TThEDjNoQaTkvA/TWOEH3NWsX0z4UE5y++HjXIR7VC4VGW
+rPEqychrQ4Z5FiTXtgZaZexSUFnawiLU9vVFOZK3137cpwQsruzeq0GUk6HWEZJv
+iyPaRtOhWw7S33OUk+Xe8tsmoYPTb1n9tSmBnCUrJ0rD7+8KalQ08vSNUd2Ro6YV
+tUzq5BbEPf0Rfz3iPkhHeWoy8SnfMWsjzF9HGXR2FBRD9H1dKvPRE36ABwPgXDl/
+2HLIBJGEb4+/ZV0=
+=rfCQ
+-----END PGP SIGNATURE-----
+--=-=-=--
+
 
