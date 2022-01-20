@@ -1,47 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nAaZT-0005dq-Bf
-	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 11:46:32 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45418)
+	id 1nAaaM-0005i2-Ui
+	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 11:46:58 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:45472)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nAaZH-0005be-BQ
- for grub-devel@gnu.org; Thu, 20 Jan 2022 11:45:48 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:52950)
+ id 1nAaZK-0005co-FR
+ for grub-devel@gnu.org; Thu, 20 Jan 2022 11:45:53 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:27553)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nAaZF-0007qm-34
- for grub-devel@gnu.org; Thu, 20 Jan 2022 11:45:46 -0500
+ id 1nAaZH-0007ri-9x
+ for grub-devel@gnu.org; Thu, 20 Jan 2022 11:45:49 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1642697141;
+ s=mimecast20190719; t=1642697146;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=b4IfYxzSK3weY9M2V5ZYrGnN7jtpDV4gm0HO+MohjNs=;
- b=LUx7xecdjhuObweBzFcY+13fUyh3HjlIzmRySmjSyuGacNjXw4LvBmJdiPcZuXhprsPb87
- UyIQT0kQBIVCumkrFrvoTmMpmbHbLTwDqgA3ZYAVv3PKGiFqQ9QCaoQzngC2gswLeAsXDn
- DwSC1UY0jzi7k58apXS3PSwXwTRT984=
+ bh=vF0jth6DoSO131GhU6+OBGMMY8AAGjgCPXMAyis8VQM=;
+ b=W5dr9lvrLpQHqiqJx0SPUDVm7aT4RVNww7/MOtxEVQa3q9ILm++JHDXB6o+7bsKQceOApJ
+ mUYvHUhDXEgxdyME1V81y01BzI587IxueCIKfNdeCjMOW65pniE6CPNslzvQPForReI2M9
+ X3MNxG9fF8nrQJAvzb3a6SC14wos8Bs=
 Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
  [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-639-G1hKdJL0OVa-HHETlfgpog-1; Thu, 20 Jan 2022 11:45:39 -0500
-X-MC-Unique: G1hKdJL0OVa-HHETlfgpog-1
+ us-mta-347-8lOAP4uYN4e8Pp8c_VB9FA-1; Thu, 20 Jan 2022 11:45:35 -0500
+X-MC-Unique: 8lOAP4uYN4e8Pp8c_VB9FA-1
 Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
  [10.5.11.11])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 613A981F027;
- Thu, 20 Jan 2022 16:45:35 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.48.2])
- by smtp.corp.redhat.com (Postfix) with ESMTP id B586B7E414;
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 7D022363A5;
  Thu, 20 Jan 2022 16:45:34 +0000 (UTC)
+Received: from eesha.redhat.com (unknown [10.22.48.2])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id E96F07E414;
+ Thu, 20 Jan 2022 16:45:33 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: development@efficientek.com,
 	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v2 2/2] mkconfig: use distro sorts when available
-Date: Thu, 20 Jan 2022 11:45:23 -0500
-Message-Id: <20220120164523.8841-3-rharwood@redhat.com>
+Subject: [PATCH v2 1/2] Correct sorting of kernel names containing '_'
+Date: Thu, 20 Jan 2022 11:45:22 -0500
+Message-Id: <20220120164523.8841-2-rharwood@redhat.com>
 In-Reply-To: <20220120164523.8841-1-rharwood@redhat.com>
 References: <20220120164523.8841-1-rharwood@redhat.com>
 MIME-Version: 1.0
@@ -73,137 +73,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Jan 2022 16:45:48 -0000
+X-List-Received-Date: Thu, 20 Jan 2022 16:46:32 -0000
 
-For Debian-likes and Fedora-likes, use the distribution's sorting tools
-to determine the latest package before falling back to sort(1).  While
-Fedora's rpmdev-vercmp(1) is likely unavailable, Debian's is built into
-dpkg itself, and hence likely present.
+sort(1) from GNU coreutils does not treat underscore as part of a
+version number for `sort -V.  This causes misorderings on x86_64, where
+e.g. kernel-core-3.17.6-300.11.fc21.x86_64 will incorrectly sort
+*before* kernel-core-3.17.6-300.fc21.x86_64.
 
-Refactor to remove unused code and make it easy to add other package
-managers as needed.
+To cope with this behavior, replace underscores with dashes in order to
+approximate their intended meaning as version component separators.
 
+Fixes: https://savannah.gnu.org/bugs/?42844
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- util/grub-mkconfig_lib.in | 90 +++++++++++++++++++++------------------
- 1 file changed, 49 insertions(+), 41 deletions(-)
+ util/grub-mkconfig_lib.in | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-index 23d41475f..cc0ab790e 100644
+index 301d1ac22..23d41475f 100644
 --- a/util/grub-mkconfig_lib.in
 +++ b/util/grub-mkconfig_lib.in
-@@ -200,62 +200,70 @@ grub_file_is_not_garbage ()
-   return 0
- }
- 
--version_sort ()
-+# A $SORT function returns 0 if $1 is newer than $2, and 1 otherwise.  Other
-+# package managers can be plugged in here as needed with their own functions.
-+sort_dpkg ()
- {
--  case $version_sort_sort_has_v in
--    yes)
--      LC_ALL=C sort -V;;
--    no)
--      LC_ALL=C sort -n;;
--    *)
--      if sort -V </dev/null > /dev/null 2>&1; then
--        version_sort_sort_has_v=yes
--	LC_ALL=C sort -V
--      else
--        version_sort_sort_has_v=no
--        LC_ALL=C sort -n
--      fi;;
--   esac
-+  left="`echo "$1" | sed -e "s/^[^0-9]*//"`"
-+  right="`echo "$2" | sed -e "s/^[^0-9]*//"`"
-+  dpkg --compare-versions "$left" gt "$right"
- }
- 
--version_test_numeric ()
-+sort_rpm ()
- {
--  version_test_numeric_a="$1"
--  version_test_numeric_cmp="$2"
--  version_test_numeric_b="$3"
--  if [ "$version_test_numeric_a" = "$version_test_numeric_b" ] ; then
--    case "$version_test_numeric_cmp" in
--      ge|eq|le) return 0 ;;
--      gt|lt) return 1 ;;
--    esac
--  fi
--  if [ "$version_test_numeric_cmp" = "lt" ] ; then
--    version_test_numeric_c="$version_test_numeric_a"
--    version_test_numeric_a="$version_test_numeric_b"
--    version_test_numeric_b="$version_test_numeric_c"
--  fi
--  if (echo "$version_test_numeric_a" ; echo "$version_test_numeric_b") | version_sort | head -n 1 | grep -qx "$version_test_numeric_b" ; then
--    return 0
--  else
--    return 1
-+  left="`echo "$1" | sed -e "s/^[^0-9]*//"`"
-+  right="`echo "$2" | sed -e "s/^[^0-9]*//"`"
-+  rpmdev-vercmp "$left" "$right" >/dev/null
-+  if [ $? -eq 12 ]; then
-+    return 0;
-   fi
-+  return 1;
-+}
-+
-+sort_V ()
-+{
-+  left="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
-+  right="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
-+  printf "$left\n$right\n" | LC_ALL=C sort -V | head -n1 | grep -qx "$right"
-+}
-+
-+sort_n ()
-+{
-+  left="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
-+  right="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
-+  printf "$left\n$right\n" | LC_ALL=C sort -n | head -n1 | grep -qx "$right"
- }
+@@ -243,8 +243,8 @@ version_test_numeric ()
  
  version_test_gt ()
  {
--  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
--  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
--  version_test_gt_cmp=gt
-+  version_test_gt_a="$1"
-+  version_test_gt_b="$2"
-+
+-  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//"`"
+-  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//"`"
++  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
++  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
+   version_test_gt_cmp=gt
    if [ "x$version_test_gt_b" = "x" ] ; then
      return 0
-   fi
-   case "$version_test_gt_a:$version_test_gt_b" in
-     *.old:*.old) ;;
--    *.old:*) version_test_gt_a="`echo "$version_test_gt_a" | sed -e 's/\.old$//'`" ; version_test_gt_cmp=gt ;;
--    *:*.old) version_test_gt_b="`echo "$version_test_gt_b" | sed -e 's/\.old$//'`" ; version_test_gt_cmp=ge ;;
-+    *.old:*) version_test_gt_a="`echo "$version_test_gt_a" | sed -e 's/\.old$//'`" ;;
-+    *:*.old) version_test_gt_b="`echo "$version_test_gt_b" | sed -e 's/\.old$//'`" ;;
-   esac
--  version_test_numeric "$version_test_gt_a" "$version_test_gt_cmp" "$version_test_gt_b"
--  return "$?"
-+
-+  if [ "$version_test_gt_a" = "$version_test_gt_b" ]; then
-+    return 1;
-+  fi
-+
-+  if [ x"$SORT" = x ]; then
-+    if command -v rpmdev-vercmp >/dev/null; then
-+      SORT=sort_rpm
-+    elif command -v dpkg >/dev/null; then
-+      SORT=sort_dpkg
-+    elif sort -V </dev/null > /dev/null 2>&1; then
-+      SORT=sort_V
-+    else
-+      SORT=sort_n
-+    fi
-+  fi
-+  $SORT "$version_test_gt_a" "$version_test_gt_b"
- }
- 
- version_find_latest ()
 -- 
 2.34.1
 
