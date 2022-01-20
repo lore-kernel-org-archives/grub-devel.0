@@ -1,66 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nAaaM-0005i2-Ui
-	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 11:46:58 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45472)
+	id 1nAapc-0001W5-FB
+	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 12:02:42 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:49704)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nAaZK-0005co-FR
- for grub-devel@gnu.org; Thu, 20 Jan 2022 11:45:53 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:27553)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nAaZH-0007ri-9x
- for grub-devel@gnu.org; Thu, 20 Jan 2022 11:45:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1642697146;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=vF0jth6DoSO131GhU6+OBGMMY8AAGjgCPXMAyis8VQM=;
- b=W5dr9lvrLpQHqiqJx0SPUDVm7aT4RVNww7/MOtxEVQa3q9ILm++JHDXB6o+7bsKQceOApJ
- mUYvHUhDXEgxdyME1V81y01BzI587IxueCIKfNdeCjMOW65pniE6CPNslzvQPForReI2M9
- X3MNxG9fF8nrQJAvzb3a6SC14wos8Bs=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-347-8lOAP4uYN4e8Pp8c_VB9FA-1; Thu, 20 Jan 2022 11:45:35 -0500
-X-MC-Unique: 8lOAP4uYN4e8Pp8c_VB9FA-1
-Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
- [10.5.11.11])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 7D022363A5;
- Thu, 20 Jan 2022 16:45:34 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.48.2])
- by smtp.corp.redhat.com (Postfix) with ESMTP id E96F07E414;
- Thu, 20 Jan 2022 16:45:33 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
-To: grub-devel@gnu.org
-Cc: development@efficientek.com,
-	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v2 1/2] Correct sorting of kernel names containing '_'
-Date: Thu, 20 Jan 2022 11:45:22 -0500
-Message-Id: <20220120164523.8841-2-rharwood@redhat.com>
-In-Reply-To: <20220120164523.8841-1-rharwood@redhat.com>
-References: <20220120164523.8841-1-rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nAapU-0001U8-L1
+ for grub-devel@gnu.org; Thu, 20 Jan 2022 12:02:34 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:50718)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nAapD-0004S4-Cn
+ for grub-devel@gnu.org; Thu, 20 Jan 2022 12:02:23 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55976 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2098628AbiATRCI (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 20 Jan 2022 18:02:08 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 20 Jan 2022 18:02:06 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Fabian Vogt <fvogt@suse.de>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2] grub-mount: Support libfuse 3
+Message-ID: <20220120170206.b2dwfnnmchbtgfi4@tomti.i.net-space.pl>
+References: <11406490.S1saASi1EY@linux-e202.suse.de>
+ <7205494.90HXkBHot5@linux-e202.suse.de>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -34
-X-Spam_score: -3.5
-X-Spam_bar: ---
-X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.698,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7205494.90HXkBHot5@linux-e202.suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -73,38 +49,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Jan 2022 16:46:32 -0000
+X-List-Received-Date: Thu, 20 Jan 2022 17:02:35 -0000
 
-sort(1) from GNU coreutils does not treat underscore as part of a
-version number for `sort -V.  This causes misorderings on x86_64, where
-e.g. kernel-core-3.17.6-300.11.fc21.x86_64 will incorrectly sort
-*before* kernel-core-3.17.6-300.fc21.x86_64.
+On Mon, Jan 17, 2022 at 03:34:37PM +0100, Fabian Vogt wrote:
+> libfuse 3.0.0 got released in 2016, with some API changes compared to 2.x.
+> This commit introduces support for 3.x while keeping it compatible with 2.6
+> as a fallback still.
+>
+> To detect fuse3, switch configure over to use pkg-config, which is simpler yet
+> more reliable than looking for library and header manually. Also set
+> FUSE_USE_VERSION that way, as it depends on the used libfuse version.
+>
+> Now that the CFLAGS are read from pkg-config, use just <fuse.h>, which works
+> with 2.x as well as 3.x and is recommended by libfuse upstream.
+>
+> One behaviour change of libfuse3 is that FUSE_ATOMIC_O_TRUNC is set by default,
+> which means that open with O_TRUNC is passed as-is instead of calling the
+> truncate operation. With libfuse2, truncate failed with -ENOSYS and that was
+> returned to the application. To make O_TRUNC fail with libfuse3, return -EROFS
+> explicitly if writing was requested.
+>
+> Signed-off-by: Fabian Vogt <fvogt@suse.de>
 
-To cope with this behavior, replace underscores with dashes in order to
-approximate their intended meaning as version component separators.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Fixes: https://savannah.gnu.org/bugs/?42844
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- util/grub-mkconfig_lib.in | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-index 301d1ac22..23d41475f 100644
---- a/util/grub-mkconfig_lib.in
-+++ b/util/grub-mkconfig_lib.in
-@@ -243,8 +243,8 @@ version_test_numeric ()
- 
- version_test_gt ()
- {
--  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//"`"
--  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//"`"
-+  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
-+  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
-   version_test_gt_cmp=gt
-   if [ "x$version_test_gt_b" = "x" ] ; then
-     return 0
--- 
-2.34.1
-
+Daniel
 
