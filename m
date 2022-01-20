@@ -1,33 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nAauX-0006Jr-UG
-	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 12:07:46 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:51002)
+	id 1nAb7C-0006xz-TI
+	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 12:20:52 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:54474)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nAauV-0006HY-G1
- for grub-devel@gnu.org; Thu, 20 Jan 2022 12:07:43 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:50732)
+ id 1nAb72-0006vh-Rw
+ for grub-devel@gnu.org; Thu, 20 Jan 2022 12:20:44 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:50749)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nAauT-0001Sy-Pv
- for grub-devel@gnu.org; Thu, 20 Jan 2022 12:07:43 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:55990 "EHLO
+ id 1nAb6z-0007qg-Mu
+ for grub-devel@gnu.org; Thu, 20 Jan 2022 12:20:39 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55998 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2117000AbiATRHf (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 20 Jan 2022 18:07:35 +0100
+ id S2098628AbiATRUd (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 20 Jan 2022 18:20:33 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 20 Jan 2022 18:07:33 +0100
+Date: Thu, 20 Jan 2022 18:20:31 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
+To: Stephen Balousek <sbalousek@wickedloop.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/2] Make build more robust
-Message-ID: <20220120170733.yefxcozoa5prr2je@tomti.i.net-space.pl>
-References: <cover.1642044782.git.development@efficientek.com>
+Subject: Re: [PATCH v3] http: Allow use of non-standard TCP/IP ports
+Message-ID: <20220120172031.b6kvhbohbo2asodp@tomti.i.net-space.pl>
+References: <20220116224608.1225-1-sbalousek@wickedloop.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1642044782.git.development@efficientek.com>
+In-Reply-To: <20220116224608.1225-1-sbalousek@wickedloop.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,18 +48,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Jan 2022 17:07:44 -0000
+X-List-Received-Date: Thu, 20 Jan 2022 17:20:46 -0000
 
-On Wed, Jan 12, 2022 at 09:40:19PM -0600, Glenn Washburn wrote:
-> I've found these two patches to be necessary under certain build conditions
-> that I've not been able to narrow down to a specific cause. I suspect it is
-> related to the values of some build environment variables (like *CFLAGS).
-> Either way, these patches allow a successful build finishes without error
-> and where the test suite succeeds. So I believe these patches are allowing
-> a usable build. Under normal conditions, these changes should be superflous
-> and thus not affect the build process.
+On Sun, Jan 16, 2022 at 03:46:08PM -0700, Stephen Balousek wrote:
+> Allow the use of HTTP servers listening on ports other 80. This is done
+> with an extension to the http notation:
+>
+>   (http[,server[,port]])
+>
+>  - or -
+>
+>   (http[,server[:port]])
+>
+> Signed-off-by: Stephen Balousek <sbalousek@wickedloop.com>
+> ---
+>
+> Thanks for that, Daniel. Sorry to have so much trouble making sense of grub_strtoul()! The change you suggested works like a charm.
 
-For both Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+No worries...
+
+> I also fixed my example IPv6 address to be a proper "documentation" address.
+
+You could do this for IPv4 too. There is 192.0.2.0/24 which is IPv6
+documentation equivalent. It is a nit. I can do it for you before push.
+
+So, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Thank you for doing the work!
 
 Daniel
 
