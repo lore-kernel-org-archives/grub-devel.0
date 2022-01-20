@@ -1,48 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nAfaU-0008Pv-51
-	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 17:07:23 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:41410)
+	id 1nAgp8-0003Y2-V2
+	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 18:26:36 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:60782)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1nAfaP-0008Mu-9L
- for grub-devel@gnu.org; Thu, 20 Jan 2022 17:07:18 -0500
-Received: from darkstar.slint.fr ([172.105.89.79]:47362)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <didier@slint.fr>) id 1nAfaN-0006PR-0T
- for grub-devel@gnu.org; Thu, 20 Jan 2022 17:07:17 -0500
-Received: from [192.168.1.37] (men75-h08-176-172-247-100.dsl.sta.abo.bbox.fr
- [176.172.247.100])
- by darkstar.slint.fr (Postfix) with ESMTPSA id B44F4201C0
- for <grub-devel@gnu.org>; Thu, 20 Jan 2022 22:07:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
- t=1642712827; bh=ZlmTVkiMurC/y9bv0QXk3cr09dsTVTA10TQvS5kr/88=;
- h=Date:Subject:To:References:From:In-Reply-To:From;
- b=D10KGkHxaWECiYHPzlSRhMsuASgpeaHn2Wh002x68YPZq1pOSQ4J09s5mI7H2fNDF
- KnqrwS/C0/c0/foUs65UUm/BDp+0Np/DrA9raf4wMkxEZFkzmeKNYV8r14kje/l5iF
- AjjnPxbwGp5bPHxvggOvnflr1NJR3XBdi7K+1D1oeSC7oLNZ06hg8f3JL1LOGpbY4n
- LifBK3vW+IuRiHM7gpD+XnsWQKCm6md0ewENDn5Y93jqR0f4uO1h0WoWQUbmxhUo1a
- YR60jB25WLZnFwyI/YX8IsTIvWT1xxTFiPtiNouqA8+Hl4vY8qYvbuKzV5izAqKdeS
- 48aE3gw5JO0pg==
-Message-ID: <062fa313-171d-0214-fc5e-8b83650b361e@slint.fr>
-Date: Thu, 20 Jan 2022 23:07:10 +0100
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nAgp6-0003VB-3F
+ for grub-devel@gnu.org; Thu, 20 Jan 2022 18:26:32 -0500
+Received: from [2607:f8b0:4864:20::536] (port=47048
+ helo=mail-pg1-x536.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nAgp3-0007mg-Bh
+ for grub-devel@gnu.org; Thu, 20 Jan 2022 18:26:31 -0500
+Received: by mail-pg1-x536.google.com with SMTP id i8so6667979pgt.13
+ for <grub-devel@gnu.org>; Thu, 20 Jan 2022 15:26:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=NrSfeKd4jPrKLU5D/8wrQp06wd/c+fgPTlccwVW0hlA=;
+ b=5SCm/jdRjHwkt5sJG6+31co47p0G7zw9x0aoMu07g0TYEsXA/0lB+yExPRIGYmeTF7
+ oyF7G/L+3v4wWqkHccbnFkxSGKd2+rJWFez264OdxP50YCnVhUkqrY+uUdVemgVUpz/R
+ eMwpnCXyLZjirGgdG+FXqMy3A4z11stE891uaYLGqBd/3mhnSwiwZ0Hti1fEVcm5crPr
+ 0ZjNxVioWvlWsXyw42XqcLRAjnr5zdfs30JNhfBNCr+9cyiN3lNmivQ13SPNKm3cnvcO
+ b1J6ya9LKwx4cTS2yKsMclhZnAA0GYUZU8KmoalZFPHn8JaCLihxLnxSyRh0bsSEH2TF
+ FY8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=NrSfeKd4jPrKLU5D/8wrQp06wd/c+fgPTlccwVW0hlA=;
+ b=lrUWhIrASJIa9CMDRK2BnvsPxsY2YZZ47zOkGmcyRTYYvp2+zEbZqwZ3KUIs1KDmgi
+ ZLEXon3RpMGndgYja5EcHwtLgGJ4hyax5GImepUCWvEwHrb/b0uw1YpXKgnJJYkuROGG
+ mssyk4KRRWXcleb+RRK+akIjk+WKgZVqu5krNAfOBAUGVU8Joa3DL7tJc0/GHJ9MGbjg
+ 05weMWCE/Lpah9OT5I52QVjtTstiCASpzfWPjZxTpeZH6AzMPNlHBX1aUJdtW0BsEIJn
+ VkN9X1j0wBmaokDDF4c5wmuZ21kruWCsB/ObxwQAkk93CivuEgRBy0RTbawiC1TuYuxi
+ OAsA==
+X-Gm-Message-State: AOAM532XYSim1d18Rkpbpdy7m+q5T56s5hFmwi78Ck8pIOhellcuW3rI
+ TCSRZI7GWCGXHDldlEc+CvXcKQ==
+X-Google-Smtp-Source: ABdhPJxpNNMjUG49vIgOYmJBbemmd2gmn5oBqIt40qZJP/QmX1iqtjtue1OgM1WmfXbth49PK3v8Hg==
+X-Received: by 2002:aa7:80cf:0:b0:4bc:ecc1:e7f5 with SMTP id
+ a15-20020aa780cf000000b004bcecc1e7f5mr1002565pfn.11.1642721187501; 
+ Thu, 20 Jan 2022 15:26:27 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id y23sm4501301pfa.80.2022.01.20.15.26.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 20 Jan 2022 15:26:26 -0800 (PST)
+Date: Thu, 20 Jan 2022 17:24:01 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Robbie Harwood <rharwood@redhat.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v3 2/2] mkconfig: use distro sorts when available
+Message-ID: <20220120172401.07af119e@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220120193320.16249-3-rharwood@redhat.com>
+References: <20220120193320.16249-1-rharwood@redhat.com>
+ <20220120193320.16249-3-rharwood@redhat.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.5.0
-Subject: Re: [PATCH v2 2/2] mkconfig: use distro sorts when available
-Content-Language: en-US
-To: grub-devel@gnu.org
-References: <20220120164523.8841-1-rharwood@redhat.com>
- <20220120164523.8841-3-rharwood@redhat.com>
-From: Didier Spaier <didier@slint.fr>
-In-Reply-To: <20220120164523.8841-3-rharwood@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.105.89.79; envelope-from=didier@slint.fr;
- helo=darkstar.slint.fr
-X-Spam_score_int: -16
-X-Spam_score: -1.7
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::536
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::536;
+ envelope-from=development@efficientek.com; helo=mail-pg1-x536.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
 X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, NICE_REPLY_A=-0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -56,18 +83,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Jan 2022 22:07:18 -0000
+X-List-Received-Date: Thu, 20 Jan 2022 23:26:32 -0000
 
-Hi Robbie and All,
+On Thu, 20 Jan 2022 14:33:20 -0500
+Robbie Harwood <rharwood@redhat.com> wrote:
 
-Do i understand correctly that this will not change anything for distributions
-(like Slint, based on Slackware, that I maintain) that are neither Debian-likes
-nor Fedora-likes?
-
-Cheers,
-Didier
-
-Le 20/01/2022 à 17:45, Robbie Harwood a écrit :
 > For Debian-likes and Fedora-likes, use the distribution's sorting tools
 > to determine the latest package before falling back to sort(1).  While
 > Fedora's rpmdev-vercmp(1) is likely unavailable, Debian's is built into
@@ -78,14 +98,14 @@ Le 20/01/2022 à 17:45, Robbie Harwood a écrit :
 > 
 > Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 > ---
->  util/grub-mkconfig_lib.in | 90 +++++++++++++++++++++------------------
->  1 file changed, 49 insertions(+), 41 deletions(-)
+>  util/grub-mkconfig_lib.in | 92 ++++++++++++++++++++++-----------------
+>  1 file changed, 51 insertions(+), 41 deletions(-)
 > 
 > diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-> index 23d41475f..cc0ab790e 100644
+> index 23d41475f..b858cd1a0 100644
 > --- a/util/grub-mkconfig_lib.in
 > +++ b/util/grub-mkconfig_lib.in
-> @@ -200,62 +200,70 @@ grub_file_is_not_garbage ()
+> @@ -200,62 +200,72 @@ grub_file_is_not_garbage ()
 >    return 0
 >  }
 >  
@@ -183,7 +203,41 @@ Le 20/01/2022 à 17:45, Robbie Harwood a écrit :
 > +  fi
 > +
 > +  if [ x"$SORT" = x ]; then
-> +    if command -v rpmdev-vercmp >/dev/null; then
+> +    if [ -f /etc/debian_version] && command -v dpkg >/dev/null; then
+
+I think without the space before ']' the test won't be evaluated
+correctly.
+
+> +      SORT=sort_dpkg
+
+At first I was wondering why you left out the elif clause that tests for
+/etc/redhat-release. But on second thought it does seem to not be
+needed because if rpmdev-vercmp exists then we want to use it next
+regardless. Even though its not needed, I think the excluded elif clause
+makes explicit the intent. If next two elif clauses get swapped, then
+we will potentially preferring dpkg over rpmdev-vercmp on redhat based
+distros (not good). Perhaps that's an unlikely scenario. I think we
+should add a comment here saying something like, "No need to explicitly
+check for Redhat-based distros because we want to use rpmdev-vercmp
+next if it exists regardless of distro".
+
+My thinking is based on the assumption that the version compare that
+rpmdev-vercmp does is different that dpkg and better suited to
+Redhat-based distros. Is this a valid assumption? If they are the same
+algorithm, then none of this matters. There's also the assumption that
+if rpmdev-vercmp, its highly likely that this is on a primarily rpm
+based distro.
+
+An even more complete solution would check which package manager
+installed the kernel and use that to choose which sorting method to
+use. That's probably overkill for now since this is only for doing
+the right thing when on non-RPM based distros when both rpmdev-vercmp
+and dpkg are installed, and I suspect that's an extremely tiny
+minority. And either way we can make changes when/if someone complains.
+
+Glenn
+
+> +    elif command -v rpmdev-vercmp; then
 > +      SORT=sort_rpm
 > +    elif command -v dpkg >/dev/null; then
 > +      SORT=sort_dpkg
