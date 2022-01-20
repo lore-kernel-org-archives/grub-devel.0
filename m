@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nAdBx-0002no-EK
-	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 14:33:53 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:35234)
+	id 1nAdBz-0002vb-LK
+	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2022 14:33:55 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:35250)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nAdBv-0002hR-D1
+ id 1nAdBw-0002j6-AR
  for grub-devel@gnu.org; Thu, 20 Jan 2022 14:33:52 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:47376)
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:58218)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nAdBp-0000Ku-B4
- for grub-devel@gnu.org; Thu, 20 Jan 2022 14:33:46 -0500
+ id 1nAdBp-0000gB-Ek
+ for grub-devel@gnu.org; Thu, 20 Jan 2022 14:33:47 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1642707218;
+ s=mimecast20190719; t=1642707222;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=9iGdvZLhY9XrCamvd7ifDDA1IwXFq6gu3C7h9m/Luto=;
- b=H3Flfb0OGCdC/rlT+CBFuV4n1hKd8kV7T6Yk9QwqnfEhM+BgGZFalfuMH6ssyPBapN27kr
- zV9Ucsy2FvEHWfTclzJsmlq9B4czeGFaFBClmRQvAOaLPBiII1iASKjRHtHwLGwY78GhrX
- ve9CIeQeyWqnUcKQMaM/nwtxjYcHtn4=
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=vF0jth6DoSO131GhU6+OBGMMY8AAGjgCPXMAyis8VQM=;
+ b=MmrwCOum5O31LfFoXX7nCMPNriBckoBzZ8JdQlocz1Omniq57PT2rCmHtyQMRmaLJ0WvdR
+ gAvfqZu65LVN3R1KDBiwojCTGGHI7ZPgQ3E26fkh8D0c1s0jD+/fUgALKNrnyGG+pOqs+Q
+ HdXTqMCQLSlRUpBK09WKQcc/dkoINAk=
 Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
  [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-595-ggHFIb-vMLKPoz4t9akzfg-1; Thu, 20 Jan 2022 14:33:35 -0500
-X-MC-Unique: ggHFIb-vMLKPoz4t9akzfg-1
+ us-mta-607-XVe5-aNIMeGRx9GxzvHi4g-1; Thu, 20 Jan 2022 14:33:36 -0500
+X-MC-Unique: XVe5-aNIMeGRx9GxzvHi4g-1
 Received: from smtp.corp.redhat.com (int-mx08.intmail.prod.int.phx2.redhat.com
  [10.5.11.23])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 530FE814243;
- Thu, 20 Jan 2022 19:33:34 +0000 (UTC)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 1D8F584BA42;
+ Thu, 20 Jan 2022 19:33:35 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.48.2])
- by smtp.corp.redhat.com (Postfix) with ESMTP id E5E5719700;
- Thu, 20 Jan 2022 19:33:32 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 8C96B19700;
+ Thu, 20 Jan 2022 19:33:34 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: development@efficientek.com,
 	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v3 0/2] Improve kernel sorting in grub-mkconfig
-Date: Thu, 20 Jan 2022 14:33:18 -0500
-Message-Id: <20220120193320.16249-1-rharwood@redhat.com>
+Subject: [PATCH v3 1/2] Correct sorting of kernel names containing '_'
+Date: Thu, 20 Jan 2022 14:33:19 -0500
+Message-Id: <20220120193320.16249-2-rharwood@redhat.com>
+In-Reply-To: <20220120193320.16249-1-rharwood@redhat.com>
+References: <20220120193320.16249-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 2.84 on 10.5.11.23
 Authentication-Results: relay.mimecast.com;
@@ -72,19 +75,35 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 20 Jan 2022 19:33:52 -0000
 
-This version corrects a miscommunication about Glenn's review suggestions.  (I
-have slightly simplified the suggested code, but it's functionally the same.)
+sort(1) from GNU coreutils does not treat underscore as part of a
+version number for `sort -V.  This causes misorderings on x86_64, where
+e.g. kernel-core-3.17.6-300.11.fc21.x86_64 will incorrectly sort
+*before* kernel-core-3.17.6-300.fc21.x86_64.
 
-Be well,
---Robbie
+To cope with this behavior, replace underscores with dashes in order to
+approximate their intended meaning as version component separators.
 
-Robbie Harwood (2):
-  Correct sorting of kernel names containing '_'
-  mkconfig: use distro sorts when available
+Fixes: https://savannah.gnu.org/bugs/?42844
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ util/grub-mkconfig_lib.in | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
- util/grub-mkconfig_lib.in | 92 ++++++++++++++++++++++-----------------
- 1 file changed, 51 insertions(+), 41 deletions(-)
-
+diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+index 301d1ac22..23d41475f 100644
+--- a/util/grub-mkconfig_lib.in
++++ b/util/grub-mkconfig_lib.in
+@@ -243,8 +243,8 @@ version_test_numeric ()
+ 
+ version_test_gt ()
+ {
+-  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//"`"
+-  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//"`"
++  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
++  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
+   version_test_gt_cmp=gt
+   if [ "x$version_test_gt_b" = "x" ] ; then
+     return 0
 -- 
 2.34.1
 
