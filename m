@@ -1,53 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nAzeE-0004oO-4I
-	for mharc-grub-devel@gnu.org; Fri, 21 Jan 2022 14:32:35 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:44786)
+	id 1nB12w-0005ZO-Em
+	for mharc-grub-devel@gnu.org; Fri, 21 Jan 2022 16:02:10 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:35674)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1nAzdp-0004i1-Qr
- for grub-devel@gnu.org; Fri, 21 Jan 2022 14:32:11 -0500
-Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120]:39986)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nB12v-0005V9-LD
+ for grub-devel@gnu.org; Fri, 21 Jan 2022 16:02:09 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:38465)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1nAzdm-0006zT-TC
- for grub-devel@gnu.org; Fri, 21 Jan 2022 14:32:08 -0500
-Received: from workstation5.fritz.box
- (ip-088-152-144-107.um26.pools.vodafone-ip.de [88.152.144.107])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nB12r-0000Im-DR
+ for grub-devel@gnu.org; Fri, 21 Jan 2022 16:02:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1642798923;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=YXzo0CtXCwF4ibWYSFivriGfu9in+3kGVXshVOCnEn8=;
+ b=XrZQQkYeipNrvfgpkEkCz5UNKqu4i0BaC3hj08+Hp685AMCXspTCCQaO/SAN3mxCH4Sujt
+ p79Fw2r5ye1wC+gxvVqXltOGCus7H94Naok7msymfUui20U90V8CTGJC/SXNH+ykQNIi+/
+ CObi+6a7GMzKoOTjdO6b+k3ISCmjmto=
+Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
+ [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-656-Wsh-XCxiMlmFG6Gm8yUzVQ-1; Fri, 21 Jan 2022 16:02:02 -0500
+X-MC-Unique: Wsh-XCxiMlmFG6Gm8yUzVQ-1
+Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.phx2.redhat.com
+ [10.5.11.13])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id 064DA3FFDA; 
- Fri, 21 Jan 2022 19:32:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1642793522;
- bh=E6uJQfOxjkbo4BmFoYBcaLS5fYsjM9oWFIxOocv0AFU=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=OGAJSG880qaREmqz9gFR8UCtlNzMFVXG2npkV4e54Khc77PTRsJPaTvvvreQfdKRg
- iZYwtCXbglnignHgx00ZI9eYKZXU6yfmBLeY8CiAxGxnFl9NzxxNrCZWj5qAkahWpH
- yXOIYAifisknLouAeCU3EkIbtvZQujZX1tyz++pgKPbhMCj9Fz4+KbT7TW0jCoBS3+
- LRQsXWmmWQuwIWIvX7D2BlKgA+NdeIml3E1kAC57+uzqbW9SA6aukm9OqiKVPebNvD
- cEQjLSod36wbvz7S/DYw6ckDmXUsndcQ1m8t5T0DKrMxXZ+fYcS2TuViDF61f1FEDc
- KJO7l/ThnsAJQ==
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: GRUB development <grub-devel@gnu.org>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Subject: [PATCH 1/1] fat: fix listing the root directory
-Date: Fri, 21 Jan 2022 20:31:56 +0100
-Message-Id: <20220121193156.473370-1-heinrich.schuchardt@canonical.com>
-X-Mailer: git-send-email 2.33.1
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id ABF1E1091DA0;
+ Fri, 21 Jan 2022 21:02:01 +0000 (UTC)
+Received: from eesha.redhat.com (ovpn-0-18.rdu2.redhat.com [10.22.0.18])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 01D774D72E;
+ Fri, 21 Jan 2022 21:02:00 +0000 (UTC)
+From: Robbie Harwood <rharwood@redhat.com>
+To: grub-devel@gnu.org
+Cc: development@efficientek.com,
+	Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH v4 2/2] mkconfig: use distro sorts when available
+Date: Fri, 21 Jan 2022 16:01:55 -0500
+Message-Id: <20220121210155.23956-3-rharwood@redhat.com>
+In-Reply-To: <20220121210155.23956-1-rharwood@redhat.com>
+References: <20220121210155.23956-1-rharwood@redhat.com>
 MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.13
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.120;
- envelope-from=heinrich.schuchardt@canonical.com;
- helo=smtp-relay-canonical-0.canonical.com
-X-Spam_score_int: -50
-X-Spam_score: -5.1
-X-Spam_bar: -----
-X-Spam_report: (-5.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.699,
+Content-Type: text/plain; charset="US-ASCII"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -34
+X-Spam_score: -3.5
+X-Spam_bar: ---
+X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.699,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -60,50 +73,142 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Jan 2022 19:32:12 -0000
+X-List-Received-Date: Fri, 21 Jan 2022 21:02:09 -0000
 
-ls / for a FAT partition leads to
+For Debian-likes and Fedora-likes, use the distribution's sorting tools
+to determine the latest package before falling back to sort(1).  While
+Fedora's rpmdev-vercmp(1) is likely unavailable, Debian's is built into
+dpkg itself, and hence likely present.
 
-   error: invalid modification timestamp for /.
+Refactor to remove unused code and make it easy to add other package
+managers as needed.
 
-Not all entries of the directory are displayed.
-
-Linux never updates the modification timestamp of the /. directory entry.
-The FAT specification allows the access and creation date fields to be
-zero.
-
-We should follow Linux and render initial FAT timestamps as start of
-the epoch.
-
-Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- grub-core/fs/fat.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ util/grub-mkconfig_lib.in | 94 ++++++++++++++++++++++-----------------
+ 1 file changed, 53 insertions(+), 41 deletions(-)
 
-diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-index dd82e4ee3..35ff0b27c 100644
---- a/grub-core/fs/fat.c
-+++ b/grub-core/fs/fat.c
-@@ -901,6 +901,18 @@ grub_fat_timestamp (grub_uint16_t time, grub_uint16_t date, grub_int64_t *nix) {
-     .second = (time & 0x001F) * 2,
-   };
+diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+index 23d41475f..885baa424 100644
+--- a/util/grub-mkconfig_lib.in
++++ b/util/grub-mkconfig_lib.in
+@@ -200,62 +200,74 @@ grub_file_is_not_garbage ()
+   return 0
+ }
  
-+  /*
-+   * The modification time of the root directory is never set by Linux.
-+   * Creation and access time are optional and can be zero.
-+   * Follow Linux and render FAT initial timestamps as the start of the epoch.
-+   */
-+  if (date == 0 && time == 0)
-+    {
-+      datetime.year = 1970;
-+      datetime.month = 1;
-+      datetime.day = 1;
-+    }
+-version_sort ()
++# A $SORT function returns 0 if $1 is newer than $2, and 1 otherwise.  Other
++# package managers can be plugged in here as needed with their own functions.
++sort_dpkg ()
+ {
+-  case $version_sort_sort_has_v in
+-    yes)
+-      LC_ALL=C sort -V;;
+-    no)
+-      LC_ALL=C sort -n;;
+-    *)
+-      if sort -V </dev/null > /dev/null 2>&1; then
+-        version_sort_sort_has_v=yes
+-	LC_ALL=C sort -V
+-      else
+-        version_sort_sort_has_v=no
+-        LC_ALL=C sort -n
+-      fi;;
+-   esac
++  left="`echo "$1" | sed -e "s/^[^0-9]*//"`"
++  right="`echo "$2" | sed -e "s/^[^0-9]*//"`"
++  dpkg --compare-versions "$left" gt "$right"
+ }
+ 
+-version_test_numeric ()
++sort_rpm ()
+ {
+-  version_test_numeric_a="$1"
+-  version_test_numeric_cmp="$2"
+-  version_test_numeric_b="$3"
+-  if [ "$version_test_numeric_a" = "$version_test_numeric_b" ] ; then
+-    case "$version_test_numeric_cmp" in
+-      ge|eq|le) return 0 ;;
+-      gt|lt) return 1 ;;
+-    esac
+-  fi
+-  if [ "$version_test_numeric_cmp" = "lt" ] ; then
+-    version_test_numeric_c="$version_test_numeric_a"
+-    version_test_numeric_a="$version_test_numeric_b"
+-    version_test_numeric_b="$version_test_numeric_c"
+-  fi
+-  if (echo "$version_test_numeric_a" ; echo "$version_test_numeric_b") | version_sort | head -n 1 | grep -qx "$version_test_numeric_b" ; then
+-    return 0
+-  else
+-    return 1
++  left="`echo "$1" | sed -e "s/^[^0-9]*//"`"
++  right="`echo "$2" | sed -e "s/^[^0-9]*//"`"
++  rpmdev-vercmp "$left" "$right" >/dev/null
++  if [ $? -eq 12 ]; then
++    return 0;
+   fi
++  return 1;
++}
 +
-   /* The conversion below allows seconds=60, so don't trust its validation. */
-   if ((time & 0x1F) > 29)
-     return 0;
++sort_V ()
++{
++  left="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
++  right="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
++  printf "$left\n$right\n" | LC_ALL=C sort -V | head -n1 | grep -qx "$right"
++}
++
++sort_n ()
++{
++  left="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
++  right="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
++  printf "$left\n$right\n" | LC_ALL=C sort -n | head -n1 | grep -qx "$right"
+ }
+ 
+ version_test_gt ()
+ {
+-  version_test_gt_a="`echo "$1" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
+-  version_test_gt_b="`echo "$2" | sed -e "s/[^-]*-//" -e "s/_/-/g"`"
+-  version_test_gt_cmp=gt
++  version_test_gt_a="$1"
++  version_test_gt_b="$2"
++
+   if [ "x$version_test_gt_b" = "x" ] ; then
+     return 0
+   fi
+   case "$version_test_gt_a:$version_test_gt_b" in
+     *.old:*.old) ;;
+-    *.old:*) version_test_gt_a="`echo "$version_test_gt_a" | sed -e 's/\.old$//'`" ; version_test_gt_cmp=gt ;;
+-    *:*.old) version_test_gt_b="`echo "$version_test_gt_b" | sed -e 's/\.old$//'`" ; version_test_gt_cmp=ge ;;
++    *.old:*) version_test_gt_a="`echo "$version_test_gt_a" | sed -e 's/\.old$//'`" ;;
++    *:*.old) version_test_gt_b="`echo "$version_test_gt_b" | sed -e 's/\.old$//'`" ;;
+   esac
+-  version_test_numeric "$version_test_gt_a" "$version_test_gt_cmp" "$version_test_gt_b"
+-  return "$?"
++
++  if [ "$version_test_gt_a" = "$version_test_gt_b" ]; then
++    return 1;
++  fi
++
++  if [ x"$SORT" = x ]; then
++    if [ -f /etc/debian_version ] && command -v dpkg >/dev/null; then
++      SORT=sort_dpkg
++    elif [ -f /etc/redhat-release ] && command -v rpmdev-vercmp >/dev/null; then
++      SORT=sort_rpm
++    elif command -v rpmdev-vercmp >/dev/null; then
++      SORT=sort_rpm
++    elif command -v dpkg >/dev/null; then
++      SORT=sort_dpkg
++    elif sort -V </dev/null > /dev/null 2>&1; then
++      SORT=sort_V
++    else
++      SORT=sort_n
++    fi
++  fi
++  $SORT "$version_test_gt_a" "$version_test_gt_b"
+ }
+ 
+ version_find_latest ()
 -- 
-2.33.1
+2.34.1
 
 
