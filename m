@@ -1,81 +1,92 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nCP0E-0003HP-LQ
-	for mharc-grub-devel@gnu.org; Tue, 25 Jan 2022 11:49:08 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53352)
+	id 1nCPd7-000841-Aw
+	for mharc-grub-devel@gnu.org; Tue, 25 Jan 2022 12:29:17 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:43804)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1nCP09-0003FT-7a
- for grub-devel@gnu.org; Tue, 25 Jan 2022 11:49:01 -0500
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122]:33542)
+ (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
+ id 1nCPd4-00082T-BU
+ for grub-devel@gnu.org; Tue, 25 Jan 2022 12:29:14 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:25198)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1nCP05-0000so-Ib
- for grub-devel@gnu.org; Tue, 25 Jan 2022 11:49:00 -0500
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 5729D3F197
- for <grub-devel@gnu.org>; Tue, 25 Jan 2022 16:48:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1643129333;
- bh=8hrqIkmCubDy/o7mAv7/VbNNDAhj1nkzSkZ5sK118WY=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version:Content-Type;
- b=NsuwawLNWmGcEGcKMg4DfC/C2qyQs7elHFP05Qfu5kKbwNYzFSS0L+zcGJEZJRxGj
- koGlX+wiQ/ArlqcxGy/FrTsKXfkgBPxOA+jCQ0JBzHiIPj2+JQBsrtrfLHT7fNVfsK
- Ddk+fM8FPhsFY5dE97x54nApDNBO2D4S75fE44nxj4XUJFq1kYucPzGpdHq+M0Hbl3
- OIRJfNJ+JzNb6lSvKJqnO1QRlc9+pAAikFDQR+FDyP9TgRT8rKM5fgXvZvoBUFzWKX
- iN5f6xygqWksbs96ai8ICYDN3kBHoKow9Lnwt+Iobzme+1fn17zCNCyUYhPsrPaYDb
- 1BGZn3FX5/lbQ==
-Received: by mail-wr1-f70.google.com with SMTP id
- c10-20020adfa30a000000b001d79c73b64bso3319758wrb.1
- for <grub-devel@gnu.org>; Tue, 25 Jan 2022 08:48:53 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=8hrqIkmCubDy/o7mAv7/VbNNDAhj1nkzSkZ5sK118WY=;
- b=qsvE6GyQzQpsLoTvJ3On35qW5vC6YvVM6Zd4BnFHFjoYQRPoenVDgYj8Qx11AyCF4d
- hLm6TQOL0Ejx+XbqAgEyYq67WDEm5l0qcIe/4UER+Cz3zkVfTGfvVMvzKZoC1Tj8ov07
- pfK+p+lHHiOHKOVnrIe+JKNJYMnqpKqxg8x+1W2UUKVGAjAJxMEVhGz9Tl1YpI+S46/z
- ZG5gQ4e6NpJ3Gupi/wc8yk2/0z3J2Yi9Xv6I5oMaILiTSJRqMxiU907TeTIHObDjVsH5
- v/RNamhBoGQxN/hqw/FnwkbbwAjKfcyu7Uo1QLxl5p/xMmN/eERPe0EwhNSXeUeri2JE
- DcLw==
-X-Gm-Message-State: AOAM5330dxUtvGCoU1NtYmbLCpXB2A3fQH4l0R/dgClx0SbpVRk3R4kq
- g6LOY3bZAv7ueQd7jcR138Z7SCD+qNhe/+OB2fZp0pAIua2j+d9cS3zlR8S4MezWq9AOiCeIhtS
- LtyPe1TjUOCvHxTytvBcXSac1mP3/
-X-Received: by 2002:a05:6000:2aa:: with SMTP id
- l10mr9866673wry.470.1643129333025; 
- Tue, 25 Jan 2022 08:48:53 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJz3XKnOulYr09jxwNJ3D8ZUZnnP5rWnfQldo7snMzaqpya86t/ahYPR9C0zqKNh7mraTHAT/A==
-X-Received: by 2002:a05:6000:2aa:: with SMTP id
- l10mr9866655wry.470.1643129332725; 
- Tue, 25 Jan 2022 08:48:52 -0800 (PST)
-Received: from jak-t480s ([2a02:908:2816:fb20:7c06:b0d5:4590:ae2a])
- by smtp.gmail.com with ESMTPSA id r13sm830832wmq.33.2022.01.25.08.48.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 25 Jan 2022 08:48:52 -0800 (PST)
-From: Julian Andres Klode <julian.klode@canonical.com>
-To: grub-devel@gnu.org
-Cc: Julian Andres Klode <julian.klode@canonical.com>
-Subject: [PATCH] zstd: Require at least 8 byte buffer in entropy_common
-Date: Tue, 25 Jan 2022 17:48:42 +0100
-Message-Id: <20220125164842.1204920-1-julian.klode@canonical.com>
-X-Mailer: git-send-email 2.33.1
+ (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
+ id 1nCPd2-0007l8-8z
+ for grub-devel@gnu.org; Tue, 25 Jan 2022 12:29:14 -0500
+Received: from pps.filterd (m0098410.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 20PG5xxb026122; 
+ Tue, 25 Jan 2022 17:28:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=message-id : subject :
+ from : reply-to : to : cc : date : in-reply-to : references : content-type
+ : mime-version : content-transfer-encoding; s=pp1;
+ bh=HJS+BcwMwDQZ7S0g/Pj065xzWzmJIyVFq5CIp/liFtE=;
+ b=J9PSBc82DqH//2DUq6iJ6NBoUV83MQqj5qR2yu7xIiGxhDI2/ESr9pLZz1rcNoDs7Lu3
+ krzHrjrG5ASdLI2aH17NZGnUyFfOXmXzFla7XtePDCxb7kZ1EZyhreQEwUCVLeSlegAI
+ iPUwMTqjOBtS4JkF/vJJDrECPaWhV6/fvmhzmr/cQo6H1/a52RQ9PBV1cWCmfB58TXtq
+ aRqDpXUwybQhc6hIvGuWTf2e/lb1kSXkwoZdLp59lUlg2c0QUhggfANp02amnkILxFWc
+ ksxyic9t6u9IdoR5MFB0oY34kwU6zWQ+Qgw24Mo5kI8clIvaAjXklLnl3gzvYFURmB4j TA== 
+Received: from ppma03dal.us.ibm.com (b.bd.3ea9.ip4.static.sl-reverse.com
+ [169.62.189.11])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 3dtjspmpnk-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Tue, 25 Jan 2022 17:28:55 +0000
+Received: from pps.filterd (ppma03dal.us.ibm.com [127.0.0.1])
+ by ppma03dal.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 20PHDksx007608;
+ Tue, 25 Jan 2022 17:28:54 GMT
+Received: from b03cxnp08026.gho.boulder.ibm.com
+ (b03cxnp08026.gho.boulder.ibm.com [9.17.130.18])
+ by ppma03dal.us.ibm.com with ESMTP id 3dr9jb06uv-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Tue, 25 Jan 2022 17:28:54 +0000
+Received: from b03ledav004.gho.boulder.ibm.com
+ (b03ledav004.gho.boulder.ibm.com [9.17.130.235])
+ by b03cxnp08026.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 20PHSrDR20382028
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 25 Jan 2022 17:28:53 GMT
+Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 2D84078064;
+ Tue, 25 Jan 2022 17:28:53 +0000 (GMT)
+Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 9C7DB7805C;
+ Tue, 25 Jan 2022 17:28:52 +0000 (GMT)
+Received: from jarvis.int.hansenpartnership.com (unknown [9.211.41.208])
+ by b03ledav004.gho.boulder.ibm.com (Postfix) with ESMTP;
+ Tue, 25 Jan 2022 17:28:52 +0000 (GMT)
+Message-ID: <19c33bf87f813f3598664c24112b189456e3e170.camel@linux.ibm.com>
+Subject: Re: [PATCH 4/5] cryptodisk: Support key protectors
+From: James Bottomley <jejb@linux.ibm.com>
+Reply-To: jejb@linux.ibm.com
+To: development@efficientek.com, Hernan Gatta <hegatta@linux.microsoft.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Tue, 25 Jan 2022 12:28:51 -0500
+In-Reply-To: <20220124234237.2b961106@crass-HP-ZBook-15-G2>
+References: <1643033538-19024-1-git-send-email-hegatta@linux.microsoft.com>
+ <1643033538-19024-5-git-send-email-hegatta@linux.microsoft.com>
+ <20220124234237.2b961106@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.34.4 
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.122;
- envelope-from=julian.klode@canonical.com;
- helo=smtp-relay-internal-0.canonical.com
-X-Spam_score_int: -45
-X-Spam_score: -4.6
-X-Spam_bar: ----
-X-Spam_report: (-4.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.158,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: stq_2KUZTDW6GCVeu6RhV0YTelHdGDeG
+X-Proofpoint-GUID: stq_2KUZTDW6GCVeu6RhV0YTelHdGDeG
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.205,Aquarius:18.0.816,Hydra:6.0.425,FMLib:17.11.62.513
+ definitions=2022-01-25_03,2022-01-25_02,2021-12-02_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 mlxlogscore=999
+ lowpriorityscore=0 suspectscore=0 bulkscore=0 phishscore=0 adultscore=0
+ malwarescore=0 impostorscore=0 mlxscore=0 priorityscore=1501 spamscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2201110000
+ definitions=main-2201250106
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=jejb@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -88,65 +99,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Jan 2022 16:49:01 -0000
+X-List-Received-Date: Tue, 25 Jan 2022 17:29:14 -0000
 
-This fixes the build on s390x which was rightfully complaining that
-iend - 7 = buffer + 4 - 7 = buffer -3 is outside the array bounds.
+On Mon, 2022-01-24 at 23:42 -0600, Glenn Washburn wrote:
+> On Mon, 24 Jan 2022 06:12:17 -0800
+> Hernan Gatta <hegatta@linux.microsoft.com> wrote:
+[...]
+> > +    }
+> > +
+> >    if (state[0].set) /* uuid */
+> >      {
+> >        int found_uuid;
+> > @@ -1385,7 +1404,7 @@ GRUB_MOD_INIT (cryptodisk)
+> >  {
+> >    grub_disk_dev_register (&grub_cryptodisk_dev);
+> >    cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount,
+> > 0,
+> > -			      N_("[-p password] <SOURCE|-u UUID|-a|-
+> > b>"),
+> > +			      N_("[-p password] [-k protector[:args]]
+> > <SOURCE|-u UUID|-a|-b>"),
+> 
+> This looks eerily similiar to what I proposed to James in response to
+> his SEV patches[1]. As such, I am in favor of this syntax and it
+> looks to me like a framework that James can use for his SEV series.
 
-../../grub-core/lib/zstd/entropy_common.c: In function ‘FSE_readNCount’:
-../../grub-core/lib/zstd/entropy_common.c:121:28: error: array subscript -3 is outside array bounds of ‘char[4]’ [-Werror=array-bounds]
-  121 |             if ((ip <= iend-7) || (ip + (bitCount>>3) <= iend-4)) {
-      |                        ~~~~^~
-../../grub-core/lib/zstd/entropy_common.c:77:14: note: while referencing ‘buffer’
-   77 |         char buffer[4];
-      |              ^~~~~~
-../../grub-core/lib/zstd/entropy_common.c:105:30: error: array subscript -1 is outside array bounds of ‘char[4]’ [-Werror=array-bounds]
-  105 |                 if (ip < iend-5) {
-      |                          ~~~~^~
-../../grub-core/lib/zstd/entropy_common.c:77:14: note: while referencing ‘buffer’
-   77 |         char buffer[4];
-      |              ^~~~~~
-../../grub-core/lib/zstd/entropy_common.c:150:28: error: array subscript -3 is outside array bounds of ‘char[4]’ [-Werror=array-bounds]
-  150 |             if ((ip <= iend-7) || (ip + (bitCount>>3) <= iend-4)) {
-      |                        ~~~~^~
-../../grub-core/lib/zstd/entropy_common.c:77:14: note: while referencing ‘buffer’
-   77 |         char buffer[4];
-      |              ^~~~~~
+Well, I could, but I've got to say for a shell like system, which grub
+is, argument lists passed as a single argument always cause problems
+with quoting and interpolation.  if the protector needs additional
+arguments to initialize, then it should really be done as a separate
+module to avoid the arguments within argument problem, so
 
-This is fixed in more recent zstd versions in basically the same way,
-but the new versions needs more work to import.
+protector_init [args]
+crtptomount -k protector ...
 
-Signed-off-by: Julian Andres Klode <julian.klode@canonical.com>
----
- grub-core/lib/zstd/entropy_common.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+means that [args] can use the standard arguments and doesn't have any
+internal quoting issues.
 
-diff --git a/grub-core/lib/zstd/entropy_common.c b/grub-core/lib/zstd/entropy_common.c
-index b12944e1d..834fa4b7d 100644
---- a/grub-core/lib/zstd/entropy_common.c
-+++ b/grub-core/lib/zstd/entropy_common.c
-@@ -72,9 +72,9 @@ size_t FSE_readNCount (short* normalizedCounter, unsigned* maxSVPtr, unsigned* t
-     unsigned charnum = 0;
-     int previous0 = 0;
- 
--    if (hbSize < 4) {
-+    if (hbSize < 8) {
-         /* This function only works when hbSize >= 4 */
--        char buffer[4];
-+        char buffer[8];
-         memset(buffer, 0, sizeof(buffer));
-         memcpy(buffer, headerBuffer, hbSize);
-         {   size_t const countSize = FSE_readNCount(normalizedCounter, maxSVPtr, tableLogPtr,
-@@ -83,7 +83,7 @@ size_t FSE_readNCount (short* normalizedCounter, unsigned* maxSVPtr, unsigned* t
-             if (countSize > hbSize) return ERROR(corruption_detected);
-             return countSize;
-     }   }
--    assert(hbSize >= 4);
-+    assert(hbSize >= 8);
- 
-     /* init */
-     memset(normalizedCounter, 0, (*maxSVPtr+1) * sizeof(normalizedCounter[0]));   /* all symbols not present in NCount have a frequency of 0 */
--- 
-2.33.1
+James
+
 
 
