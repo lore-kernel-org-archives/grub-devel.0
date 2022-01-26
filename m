@@ -1,65 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nCbKi-0002vv-Fg
-	for mharc-grub-devel@gnu.org; Wed, 26 Jan 2022 00:59:04 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53894)
+	id 1nCdJX-0008Ry-Ti
+	for mharc-grub-devel@gnu.org; Wed, 26 Jan 2022 03:06:08 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:45080)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nCbKg-0002vZ-CU
- for grub-devel@gnu.org; Wed, 26 Jan 2022 00:59:02 -0500
-Received: from [2607:f8b0:4864:20::102b] (port=42993
- helo=mail-pj1-x102b.google.com)
+ id 1nCdIz-0008JC-SH
+ for grub-devel@gnu.org; Wed, 26 Jan 2022 03:05:26 -0500
+Received: from [2607:f8b0:4864:20::1035] (port=34583
+ helo=mail-pj1-x1035.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nCbKb-0004P0-Sj
- for grub-devel@gnu.org; Wed, 26 Jan 2022 00:59:01 -0500
-Received: by mail-pj1-x102b.google.com with SMTP id
- my12-20020a17090b4c8c00b001b528ba1cd7so5192583pjb.1
- for <grub-devel@gnu.org>; Tue, 25 Jan 2022 21:58:56 -0800 (PST)
+ id 1nCdIx-0005XH-2Z
+ for grub-devel@gnu.org; Wed, 26 Jan 2022 03:05:25 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id
+ l24-20020a17090aec1800b001b55738f633so2688469pjy.1
+ for <grub-devel@gnu.org>; Wed, 26 Jan 2022 00:05:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=3cVYoEV7r0fYbk/FL106SSlXnHilrl68io/I0n2nplY=;
- b=N3c1voHVKaybtQv8bIMgGeMDAbSz2dimPm8Re/OqAqH2t02Uvod7kw9Vix1dTZE9TM
- T7aziJ2JlXCCo4ZwjAWzaEt1nipmMVWOGrBeJclTdvcUDRelVy7hnk6LWxaPvh5h0g+g
- tbnwhgmVWWxrcPwGyv9Ug0bhphqib9zqaYhAvoOtb5A5Y8voCpIdwxXjnql1TQcQlhGn
- VzA8erFLiVPPNuVSCYibFnnDtBN9LCLHqtYWqTW/iQ8pzyLOjf2U/1/nNqbQmftEjZF1
- hEMAOUCIIpa4yOKrsC2vShf4iBjNUp/aL67E7XVi3icZ+Mz4LNPnsJqiWXWT+d4iAOSw
- 9ELg==
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=im5JK8klgT8r1vfYBQvcgFVKEvzzbhTPTLRa0xw2Y+M=;
+ b=IOPx3Yuf1hkDLtncVBgtIoQjJpdxIdVzZwMApdZvBtd7h6bwLnfPRNoovYtYHtwqVg
+ k+L5yGpqqByhqDCHxzWcUXJ4nxtGnfpRxl0qDZfq5d+WuyUDC5/wzv5R30F0zbnY6QJl
+ IftwHZnwmuSq8wmRnlkHVWU8PmhLjui6l8+b6gMCWABV8ULUcaXVXNJTLLshgnLSiQaS
+ ZbSIxp9snHPdnC2XVb9gxZ3dISY8cs9Pbo2q1HGNY3sOYop6QpUmW8TqHauALG8dTF2O
+ S9zEbaWG6sl1yv/3fOzucLzaC07LNmOmje+RX3+RyhlA+FvcH9/CnMuj78o+LDEkz226
+ I2Fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=3cVYoEV7r0fYbk/FL106SSlXnHilrl68io/I0n2nplY=;
- b=oWT7gqxd96z11lxTzcb4E6ifLqO7kBz7tJc25Qa9MnbQ6e8LfsNo8q2L1/cl/Dan12
- asBXcR03PApyfVwF1mc45vm0jsIxrSbGL3SdPM+HZG8m3foLHUTUGdgIha8XXPMCwTA6
- 55UvDj7MwWJc/HiuLHt02Xw3w3N872whmC/9YCcxAYc/LWV7MyV2hVd0nrEO/78QOMUl
- qFG9O+WsHICRv/xwQp+jOrOgmERlmzLMB24DyANEwiB8ztt0LXpnn7gPyKh62YNUA4ai
- yC7MQJCEYjnalpf9sH6t/z7tPTiaLRRL/4Szl8IewJv4FhgQ93XCCWM/8gU9XIU9dg4i
- CWtA==
-X-Gm-Message-State: AOAM533IYJmN6zELrqTzrenCLRWTtEl7xh/PJoFU6WUURIDp0IvygKrM
- hwU/JwKp+q+gKQOtrYeWAnZDrQ==
-X-Google-Smtp-Source: ABdhPJw+GP4WS34hwL4gQauEv237uS6ktrLyKY/fW4m6lMkebk4mYHRo5HNlq3ZCKqvUma0tygKXwQ==
-X-Received: by 2002:a17:90a:7c41:: with SMTP id e1mr7090576pjl.9.1643176735794; 
- Tue, 25 Jan 2022 21:58:55 -0800 (PST)
-Received: from localhost.localdomain (yal.riseup.net. [199.58.83.9])
- by smtp.gmail.com with ESMTPSA id qe15sm2068201pjb.47.2022.01.25.21.58.52
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=im5JK8klgT8r1vfYBQvcgFVKEvzzbhTPTLRa0xw2Y+M=;
+ b=R4cZ8EcpKSh8m7xP3186ELGqrUlsW352ew2siaqPChxLdMM/JvO31ss/Ys70lrIGMb
+ A/yjsN8wLIg4G+vHhYmhxhJU/OmhNUuJ970UevG/Tvt2S6qZIZi2uug+f5iBQKOpF8vl
+ NkQXppg7zD56PwgD9Lh0yJ8quOtjNtsvqhQLGtIAk0isspQc/lsbUx6iMZiRL8dl7O0o
+ fwAEmsl3KME99v96jljh+7+RhRoDz9ubAlPwvCDnKTQMGUBYlM4R1IjHsYDFzsUMV6K4
+ GSQT6Gk02ir22gByvOk2fBZgsCWRJxKLtSs+cFMpNlpH1esEaOE3yTLtWz7FPoI5d3zr
+ BPqg==
+X-Gm-Message-State: AOAM533KET4aky9M0lDfNvSNW54qtl/J1yrGv9++OBUW8lTS+KVtRDfD
+ HZLlCXymLt0jf+hvs32LYZ1YRA==
+X-Google-Smtp-Source: ABdhPJzD7g+9k3KJPLCdFgJDLPesdRZ4WFmHF5fgZ6/CNIVnmUcYhwZgBDUf+evdiQkUzb7yv60PWA==
+X-Received: by 2002:a17:90a:2b4a:: with SMTP id
+ y10mr4745948pjc.63.1643184305416; 
+ Wed, 26 Jan 2022 00:05:05 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 (yal.riseup.net. [199.58.83.9])
+ by smtp.gmail.com with ESMTPSA id z13sm1249313pfe.20.2022.01.26.00.05.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 25 Jan 2022 21:58:55 -0800 (PST)
+ Wed, 26 Jan 2022 00:05:05 -0800 (PST)
+Date: Wed, 26 Jan 2022 02:02:45 -0600
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
- Daniel Axtens <dja@axtens.net>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] configure: Properly handle MM_DEBUG
-Date: Tue, 25 Jan 2022 23:55:16 -0600
-Message-Id: <20220126055516.790622-1-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
+To: Robbie Harwood <rharwood@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Peter Jones
+ <pjones@redhat.com>
+Subject: Re: [PATCH v2 2/2] Make a "gdb" dprintf that tells us load addresses
+Message-ID: <20220126020245.0952a968@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211103182207.118313-3-rharwood@redhat.com>
+References: <20211103182207.118313-1-rharwood@redhat.com>
+ <20211103182207.118313-3-rharwood@redhat.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::102b
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::1035
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
- envelope-from=development@efficientek.com; helo=mail-pj1-x102b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x1035.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -79,68 +85,229 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Jan 2022 05:59:02 -0000
+X-List-Received-Date: Wed, 26 Jan 2022 08:05:34 -0000
 
-Define MM_DEBUG in config.h when --enable-mm-debug is passed to configure.
-It was being defined in config-util.h which only gets used when building
-GRUB utilities for the host side. The enabling of debugging for memory
-management in include/grub/mm.h explicitly does not happen when compiling
-for the GRUB utilities. So this debugging code effectively could never be
-enabled. Note, that MM_DEBUG is defined in an #if directive because the
-enabling of debugging checks if MM_DEBUG is defined, not what its value is.
-So even if MM_DEBUG were defined to nothing, the debugging code would
-still be enabled.
+On Wed,  3 Nov 2021 14:22:07 -0400
+Robbie Harwood <rharwood@redhat.com> wrote:
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
-I just got bit by this, and then remembered that Daniel A had something similar,
-which inadvertently always enables MM_DEBUG. I believe this patch addresses
-the concern that Daniel K had with that patch. Technically, the #undef is
-unnecessary and I'm not opposed to taking it out.
+> From: Peter Jones <pjones@redhat.com>
+> 
+> Add a grub_dprintf() call during platform init and during module loading
+> that tells us the virtual addresses of the .text and .data sections of
+> grub-core/kernel.exec and any modules it loads.
+> 
+> Specifically, it displays them in the gdb "add-symbol-file" syntax, with
+> the presumption that there's a variable $grubdir that reflects the path
+> to any such binaries.
+
+I don't think this patch has the $grubdir that's mentioned here. I
+think this is useful information that is output in this patch, but I
+would prefer a different mechanism. How about printing normally (ie use
+grub_printf instead of grub_dprintf), have the code conditionally
+compiled in if a certain macro is defined.
+
+So here have something like...
+
+> 
+> Signed-off-by: Peter Jones <pjones@redhat.com>
+> [rharwood@redhat.com: remove custom function, adjust commit message]
+> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+> ---
+>  grub-core/kern/dl.c       | 50 +++++++++++++++++++++++++++++++++++++++
+>  grub-core/kern/efi/efi.c  |  4 ++--
+>  grub-core/kern/efi/init.c | 26 +++++++++++++++++++-
+>  include/grub/efi/efi.h    |  2 +-
+>  4 files changed, 78 insertions(+), 4 deletions(-)
+> 
+> diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+> index 6a52de168..a5def4ea3 100644
+> --- a/grub-core/kern/dl.c
+> +++ b/grub-core/kern/dl.c
+> @@ -447,6 +447,23 @@ grub_dl_find_section (Elf_Ehdr *e, const char *name)
+>        return s;
+>    return NULL;
+>  }
+> +static long
+> +grub_dl_find_section_index (Elf_Ehdr *e, const char *name)
+> +{
+> +  Elf_Shdr *s;
+> +  const char *str;
+> +  unsigned i;
+> +
+> +  s = (Elf_Shdr *) ((char *) e + e->e_shoff + e->e_shstrndx * e->e_shentsize);
+> +  str = (char *) e + s->sh_offset;
+> +
+> +  for (i = 0, s = (Elf_Shdr *) ((char *) e + e->e_shoff);
+> +       i < e->e_shnum;
+> +       i++, s = (Elf_Shdr *) ((char *) s + e->e_shentsize))
+> +    if (grub_strcmp (str + s->sh_name, name) == 0)
+> +      return (long)i;
+> +  return -1;
+> +}
+>  
+>  /* Me, Vladimir Serbinenko, hereby I add this module check as per new
+>     GNU module policy. Note that this license check is informative only.
+> @@ -607,6 +624,37 @@ grub_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
+>  
+>    return GRUB_ERR_NONE;
+>  }
+
+#ifdef PRINT_GDB_SYM_LOAD_CMD
+
+> +static void
+> +grub_dl_print_gdb_info (grub_dl_t mod, Elf_Ehdr *e)
+> +{
+> +  void *text, *data = NULL;
+> +  long idx;
+> +
+> +  idx = grub_dl_find_section_index (e, ".text");
+> +  if (idx < 0)
+> +    return;
+> +
+> +  text = grub_dl_get_section_addr (mod, idx);
+> +  if (!text)
+> +    return;
+> +
+> +  idx = grub_dl_find_section_index (e, ".data");
+> +  if (idx >= 0)
+> +    data = grub_dl_get_section_addr (mod, idx);
+> +
+> +  if (data)
+> +    grub_dprintf ("gdb", "add-symbol-file \\\n"
+> +		  "/usr/lib/debug/usr/lib/grub/%s-%s/%s.debug "
+> +		  "\\\n %p -s .data %p\n",
+> +		  GRUB_TARGET_CPU, GRUB_PLATFORM,
+> +		  mod->name, text, data);
+> +  else
+> +    grub_dprintf ("gdb", "add-symbol-file \\\n"
+> +		  "/usr/lib/debug/usr/lib/grub/%s-%s/%s.debug "
+> +		  "\\\n%p\n",
+> +		  GRUB_TARGET_CPU, GRUB_PLATFORM,
+> +		  mod->name, text);
+> +}
+
+#endif
+
+>  
+>  /* Load a module from core memory.  */
+>  grub_dl_t
+> @@ -666,6 +714,8 @@ grub_dl_load_core_noinit (void *addr, grub_size_t size)
+>    grub_dprintf ("modules", "module name: %s\n", mod->name);
+>    grub_dprintf ("modules", "init function: %p\n", mod->init);
+>  
+
+#ifdef PRINT_GDB_SYM_LOAD_CMD
+
+> +  grub_dl_print_gdb_info (mod, e);
+
+#endif
+
+> +
+>    if (grub_dl_add (mod))
+>      {
+>        grub_dl_unload (mod);
+> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+> index 8cff7be02..f12fd5893 100644
+> --- a/grub-core/kern/efi/efi.c
+> +++ b/grub-core/kern/efi/efi.c
+> @@ -291,7 +291,7 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
+>  /* Search the mods section from the PE32/PE32+ image. This code uses
+>     a PE32 header, but should work with PE32+ as well.  */
+>  grub_addr_t
+> -grub_efi_modules_addr (void)
+> +grub_efi_section_addr (const char *section_name)
+>  {
+>    grub_efi_loaded_image_t *image;
+>    struct grub_pe32_header *header;
+> @@ -316,7 +316,7 @@ grub_efi_modules_addr (void)
+>         i < coff_header->num_sections;
+>         i++, section++)
+>      {
+> -      if (grub_strcmp (section->name, "mods") == 0)
+> +      if (grub_strcmp (section->name, section_name) == 0)
+>  	break;
+>      }
+>  
+> diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+> index 7facacf09..35f787915 100644
+> --- a/grub-core/kern/efi/init.c
+> +++ b/grub-core/kern/efi/init.c
+> @@ -82,10 +82,33 @@ stack_protector_init (void)
+>  
+>  grub_addr_t grub_modbase;
+>  
+
+#ifdef PRINT_GDB_SYM_LOAD_CMD
+
+> +static void
+> +grub_efi_print_gdb_info (void)
+> +{
+> +  grub_addr_t text;
+> +  grub_addr_t data;
+> +
+> +  text = grub_efi_section_addr (".text");
+> +  if (!text)
+> +    return;
+> +
+> +  data = grub_efi_section_addr (".data");
+> +  if (data)
+> +    grub_dprintf ("gdb",
+> +		  "add-symbol-file /usr/lib/debug/usr/lib/grub/%s-%s/"
+> +		  "kernel.exec %p -s .data %p\n",
+> +		  GRUB_TARGET_CPU, GRUB_PLATFORM, (void *)text, (void *)data);
+> +  else
+> +    grub_dprintf ("gdb",
+> +		  "add-symbol-file /usr/lib/debug/usr/lib/grub/%s-%s/"
+> +		  "kernel.exec %p\n",
+> +		  GRUB_TARGET_CPU, GRUB_PLATFORM, (void *)text);
+> +}
+
+#endif
+
+> +
+>  void
+>  grub_efi_init (void)
+>  {
+> -  grub_modbase = grub_efi_modules_addr ();
+> +  grub_modbase = grub_efi_section_addr ("mods");
+>    /* First of all, initialize the console so that GRUB can display
+>       messages.  */
+>    grub_console_init ();
+> @@ -108,6 +131,7 @@ grub_efi_init (void)
+>    efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
+>  	      0, 0, 0, NULL);
+>  
+
+#ifdef PRINT_GDB_SYM_LOAD_CMD
+
+> +  grub_efi_print_gdb_info ();
+
+#endif
+
+>    grub_efidisk_init ();
+>  }
+>  
+> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+> index 83d958f99..73b754177 100644
+> --- a/include/grub/efi/efi.h
+> +++ b/include/grub/efi/efi.h
+> @@ -105,7 +105,7 @@ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+>                                             char *args);
+>  #endif
+>  
+> -grub_addr_t grub_efi_modules_addr (void);
+> +grub_addr_t grub_efi_section_addr (const char *section);
+>  
+>  void grub_efi_mm_init (void);
+>  void grub_efi_mm_fini (void);
+
+And then in config.h.in have something like:
+
+/* Define to 1 to enable printing of gdb command to load module symbols.  */
+#ifdef PRINT_GDB_SYM_LOAD_CMD 0
+
+This should get rid of the need to modify the grub_real_dprintf in the
+previous patch. Would this satisfy you use case?
 
 Glenn
-
----
- config.h.in  | 6 ++++++
- configure.ac | 6 ++++--
- 2 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/config.h.in b/config.h.in
-index 9e8f9911b..9063e8149 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -9,6 +9,12 @@
- #define GCRYPT_NO_DEPRECATED 1
- #define HAVE_MEMMOVE 1
- 
-+#if @MM_DEBUG@
-+#define MM_DEBUG @MM_DEBUG@
-+#else
-+#undef MM_DEBUG
-+#endif
-+
- /* Define to 1 to enable disk cache statistics.  */
- #define DISK_CACHE_STATS @DISK_CACHE_STATS@
- #define BOOT_TIME_STATS @BOOT_TIME_STATS@
-diff --git a/configure.ac b/configure.ac
-index 4f649edaf..263f02775 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1511,9 +1511,11 @@ AC_ARG_ENABLE([mm-debug],
- 	      AS_HELP_STRING([--enable-mm-debug],
-                              [include memory manager debugging]))
- if test x$enable_mm_debug = xyes; then
--    AC_DEFINE([MM_DEBUG], [1],
--            [Define to 1 if you enable memory manager debugging.])
-+    MM_DEBUG=1
-+else
-+    MM_DEBUG=0
- fi
-+AC_SUBST([MM_DEBUG])
- 
- AC_ARG_ENABLE([cache-stats],
- 	      AS_HELP_STRING([--enable-cache-stats],
--- 
-2.27.0
-
 
