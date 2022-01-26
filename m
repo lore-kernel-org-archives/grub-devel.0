@@ -1,78 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nCdJX-0008Ry-Ti
-	for mharc-grub-devel@gnu.org; Wed, 26 Jan 2022 03:06:08 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45080)
+	id 1nCqUJ-0008Er-5J
+	for mharc-grub-devel@gnu.org; Wed, 26 Jan 2022 17:09:59 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52312)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nCdIz-0008JC-SH
- for grub-devel@gnu.org; Wed, 26 Jan 2022 03:05:26 -0500
-Received: from [2607:f8b0:4864:20::1035] (port=34583
- helo=mail-pj1-x1035.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nCdIx-0005XH-2Z
- for grub-devel@gnu.org; Wed, 26 Jan 2022 03:05:25 -0500
-Received: by mail-pj1-x1035.google.com with SMTP id
- l24-20020a17090aec1800b001b55738f633so2688469pjy.1
- for <grub-devel@gnu.org>; Wed, 26 Jan 2022 00:05:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=im5JK8klgT8r1vfYBQvcgFVKEvzzbhTPTLRa0xw2Y+M=;
- b=IOPx3Yuf1hkDLtncVBgtIoQjJpdxIdVzZwMApdZvBtd7h6bwLnfPRNoovYtYHtwqVg
- k+L5yGpqqByhqDCHxzWcUXJ4nxtGnfpRxl0qDZfq5d+WuyUDC5/wzv5R30F0zbnY6QJl
- IftwHZnwmuSq8wmRnlkHVWU8PmhLjui6l8+b6gMCWABV8ULUcaXVXNJTLLshgnLSiQaS
- ZbSIxp9snHPdnC2XVb9gxZ3dISY8cs9Pbo2q1HGNY3sOYop6QpUmW8TqHauALG8dTF2O
- S9zEbaWG6sl1yv/3fOzucLzaC07LNmOmje+RX3+RyhlA+FvcH9/CnMuj78o+LDEkz226
- I2Fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=im5JK8klgT8r1vfYBQvcgFVKEvzzbhTPTLRa0xw2Y+M=;
- b=R4cZ8EcpKSh8m7xP3186ELGqrUlsW352ew2siaqPChxLdMM/JvO31ss/Ys70lrIGMb
- A/yjsN8wLIg4G+vHhYmhxhJU/OmhNUuJ970UevG/Tvt2S6qZIZi2uug+f5iBQKOpF8vl
- NkQXppg7zD56PwgD9Lh0yJ8quOtjNtsvqhQLGtIAk0isspQc/lsbUx6iMZiRL8dl7O0o
- fwAEmsl3KME99v96jljh+7+RhRoDz9ubAlPwvCDnKTQMGUBYlM4R1IjHsYDFzsUMV6K4
- GSQT6Gk02ir22gByvOk2fBZgsCWRJxKLtSs+cFMpNlpH1esEaOE3yTLtWz7FPoI5d3zr
- BPqg==
-X-Gm-Message-State: AOAM533KET4aky9M0lDfNvSNW54qtl/J1yrGv9++OBUW8lTS+KVtRDfD
- HZLlCXymLt0jf+hvs32LYZ1YRA==
-X-Google-Smtp-Source: ABdhPJzD7g+9k3KJPLCdFgJDLPesdRZ4WFmHF5fgZ6/CNIVnmUcYhwZgBDUf+evdiQkUzb7yv60PWA==
-X-Received: by 2002:a17:90a:2b4a:: with SMTP id
- y10mr4745948pjc.63.1643184305416; 
- Wed, 26 Jan 2022 00:05:05 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 (yal.riseup.net. [199.58.83.9])
- by smtp.gmail.com with ESMTPSA id z13sm1249313pfe.20.2022.01.26.00.05.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 26 Jan 2022 00:05:05 -0800 (PST)
-Date: Wed, 26 Jan 2022 02:02:45 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Robbie Harwood <rharwood@redhat.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Peter Jones
- <pjones@redhat.com>
-Subject: Re: [PATCH v2 2/2] Make a "gdb" dprintf that tells us load addresses
-Message-ID: <20220126020245.0952a968@crass-HP-ZBook-15-G2>
-In-Reply-To: <20211103182207.118313-3-rharwood@redhat.com>
-References: <20211103182207.118313-1-rharwood@redhat.com>
- <20211103182207.118313-3-rharwood@redhat.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nCqUH-0008Ea-Nh
+ for grub-devel@gnu.org; Wed, 26 Jan 2022 17:09:57 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:55843)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nCqUE-0005SE-4c
+ for grub-devel@gnu.org; Wed, 26 Jan 2022 17:09:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1643234993;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=UR0aqkbmzzN+eeNrmvJy5Uz1H2by4EBvwq0QHorohz4=;
+ b=POlDXhVlZoRyu26uOh7cwfylT1tjWpo2GjKuoPcRNMEvPfFv38YGDD9EKRe46Qw3cnFMZ1
+ MCq/P8P13WmlLc10IOIpspMCp95Gn2nMP3f9jsv58GDgU6vdlrW40vNSbs5wMpBXOpVNhU
+ xZ09aygtYnuAQppwWVzQxB40pEvZFH0=
+Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
+ [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-369-ChxWVO6lNAWbrxJt7XxU-Q-1; Wed, 26 Jan 2022 17:09:50 -0500
+X-MC-Unique: ChxWVO6lNAWbrxJt7XxU-Q-1
+Received: from smtp.corp.redhat.com (int-mx07.intmail.prod.int.phx2.redhat.com
+ [10.5.11.22])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id C7E4D18C89C4;
+ Wed, 26 Jan 2022 22:09:48 +0000 (UTC)
+Received: from eesha.redhat.com (unknown [10.22.50.11])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id B75F01037F43;
+ Wed, 26 Jan 2022 22:09:47 +0000 (UTC)
+From: Robbie Harwood <rharwood@redhat.com>
+To: grub-devel@gnu.org
+Cc: dkiper@net-space.pl, darren.kenny@oracle.com, ps@pks.im, dja@axtens.net,
+ Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH v2 2/4] Drop gnulib fix-base64.patch
+Date: Wed, 26 Jan 2022 17:09:10 -0500
+Message-Id: <20220126220912.84413-3-rharwood@redhat.com>
+In-Reply-To: <20220126220912.84413-1-rharwood@redhat.com>
+References: <20220126220912.84413-1-rharwood@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::1035
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
- envelope-from=development@efficientek.com; helo=mail-pj1-x1035.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-Scanned-By: MIMEDefang 2.84 on 10.5.11.22
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -29
+X-Spam_score: -3.0
+X-Spam_bar: ---
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.155,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -85,229 +73,141 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Jan 2022 08:05:34 -0000
+X-List-Received-Date: Wed, 26 Jan 2022 22:09:58 -0000
 
-On Wed,  3 Nov 2021 14:22:07 -0400
-Robbie Harwood <rharwood@redhat.com> wrote:
+Originally added in 9fbdec2f6b4fa8b549daa4d49134d1fe89d95ef9 and
+subsequently modified in 552c9fd08122a3036c724ce96dfe68aa2f75705f,
+fix-base64.patch handled two problems we have using gnulib, which are
+exerciesd by the base64 module but not directly caused by it.
 
-> From: Peter Jones <pjones@redhat.com>
-> 
-> Add a grub_dprintf() call during platform init and during module loading
-> that tells us the virtual addresses of the .text and .data sections of
-> grub-core/kernel.exec and any modules it loads.
-> 
-> Specifically, it displays them in the gdb "add-symbol-file" syntax, with
-> the presumption that there's a variable $grubdir that reflects the path
-> to any such binaries.
+First, grub2 defines its own bool type, while gnulib expects the
+equivalent of stdbool.h to be present.  Rather than patching gnulib,
+instead use gnulib's stdbool module to provide a bool type if needed.
+(Suggested by Simon Josefsson.)
 
-I don't think this patch has the $grubdir that's mentioned here. I
-think this is useful information that is output in this patch, but I
-would prefer a different mechanism. How about printing normally (ie use
-grub_printf instead of grub_dprintf), have the code conditionally
-compiled in if a certain macro is defined.
+Second, our config.h doesn't always inherit config-util.h, which is
+where gnulib-related options like _GL_ATTRIBUTE_CONST end up.
+fix-base64.h worked around this by defining the attribute away, but this
+workaround is better placed in config.h itself, not a gnulib patch.
 
-So here have something like...
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ bootstrap.conf                                |  3 ++-
+ conf/Makefile.extra-dist                      |  1 -
+ config.h.in                                   |  2 ++
+ grub-core/lib/gnulib-patches/fix-base64.patch | 21 -------------------
+ grub-core/lib/posix_wrap/sys/types.h          |  7 +++----
+ grub-core/lib/xzembed/xz.h                    |  5 +----
+ 6 files changed, 8 insertions(+), 31 deletions(-)
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
 
-> 
-> Signed-off-by: Peter Jones <pjones@redhat.com>
-> [rharwood@redhat.com: remove custom function, adjust commit message]
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-> ---
->  grub-core/kern/dl.c       | 50 +++++++++++++++++++++++++++++++++++++++
->  grub-core/kern/efi/efi.c  |  4 ++--
->  grub-core/kern/efi/init.c | 26 +++++++++++++++++++-
->  include/grub/efi/efi.h    |  2 +-
->  4 files changed, 78 insertions(+), 4 deletions(-)
-> 
-> diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
-> index 6a52de168..a5def4ea3 100644
-> --- a/grub-core/kern/dl.c
-> +++ b/grub-core/kern/dl.c
-> @@ -447,6 +447,23 @@ grub_dl_find_section (Elf_Ehdr *e, const char *name)
->        return s;
->    return NULL;
->  }
-> +static long
-> +grub_dl_find_section_index (Elf_Ehdr *e, const char *name)
-> +{
-> +  Elf_Shdr *s;
-> +  const char *str;
-> +  unsigned i;
-> +
-> +  s = (Elf_Shdr *) ((char *) e + e->e_shoff + e->e_shstrndx * e->e_shentsize);
-> +  str = (char *) e + s->sh_offset;
-> +
-> +  for (i = 0, s = (Elf_Shdr *) ((char *) e + e->e_shoff);
-> +       i < e->e_shnum;
-> +       i++, s = (Elf_Shdr *) ((char *) s + e->e_shentsize))
-> +    if (grub_strcmp (str + s->sh_name, name) == 0)
-> +      return (long)i;
-> +  return -1;
-> +}
->  
->  /* Me, Vladimir Serbinenko, hereby I add this module check as per new
->     GNU module policy. Note that this license check is informative only.
-> @@ -607,6 +624,37 @@ grub_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
->  
->    return GRUB_ERR_NONE;
->  }
+diff --git a/bootstrap.conf b/bootstrap.conf
+index 0dd893c5c..21a8cf15d 100644
+--- a/bootstrap.conf
++++ b/bootstrap.conf
+@@ -35,6 +35,7 @@ gnulib_modules="
+   realloc-gnu
+   regex
+   save-cwd
++  stdbool
+ "
+ 
+ gnulib_tool_option_extras="\
+@@ -80,7 +81,7 @@ cp -a INSTALL INSTALL.grub
+ 
+ bootstrap_post_import_hook () {
+   set -e
+-  for patchname in fix-base64 fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
++  for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
+       fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
+     patch -d grub-core/lib/gnulib -p2 \
+       < "grub-core/lib/gnulib-patches/$patchname.patch"
+diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
+index 8f1485d52..15a9b74e9 100644
+--- a/conf/Makefile.extra-dist
++++ b/conf/Makefile.extra-dist
+@@ -28,7 +28,6 @@ EXTRA_DIST += grub-core/gensymlist.sh
+ EXTRA_DIST += grub-core/genemuinit.sh
+ EXTRA_DIST += grub-core/genemuinitheader.sh
+ 
+-EXTRA_DIST += grub-core/lib/gnulib-patches/fix-base64.patch
+ EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-deref.patch
+ EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-state-deref.patch
+ EXTRA_DIST += grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
+diff --git a/config.h.in b/config.h.in
+index 1c8c05b9c..751802f91 100644
+--- a/config.h.in
++++ b/config.h.in
+@@ -64,4 +64,6 @@
+ 
+ #  define _GNU_SOURCE 1
+ 
++#  define _GL_ATTRIBUTE_CONST
++
+ #endif
+diff --git a/grub-core/lib/gnulib-patches/fix-base64.patch b/grub-core/lib/gnulib-patches/fix-base64.patch
+deleted file mode 100644
+index 985db1279..000000000
+--- a/grub-core/lib/gnulib-patches/fix-base64.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/lib/base64.h b/lib/base64.h
+-index 9cd0183b8..185a2afa1 100644
+---- a/lib/base64.h
+-+++ b/lib/base64.h
+-@@ -21,8 +21,14 @@
+- /* Get size_t. */
+- # include <stddef.h>
+- 
+--/* Get bool. */
+--# include <stdbool.h>
+-+#ifndef GRUB_POSIX_BOOL_DEFINED
+-+typedef enum { false = 0, true = 1 } bool;
+-+#define GRUB_POSIX_BOOL_DEFINED 1
+-+#endif
+-+
+-+#ifndef _GL_ATTRIBUTE_CONST
+-+# define _GL_ATTRIBUTE_CONST /* empty */
+-+#endif
+- 
+- # ifdef __cplusplus
+- extern "C" {
+diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_wrap/sys/types.h
+index 854eb0122..eeda543c4 100644
+--- a/grub-core/lib/posix_wrap/sys/types.h
++++ b/grub-core/lib/posix_wrap/sys/types.h
+@@ -23,11 +23,10 @@
+ 
+ #include <stddef.h>
+ 
++/* Provided by gnulib if not present. */
++#include <stdbool.h>
++
+ typedef grub_ssize_t ssize_t;
+-#ifndef GRUB_POSIX_BOOL_DEFINED
+-typedef enum { false = 0, true = 1 } bool;
+-#define GRUB_POSIX_BOOL_DEFINED 1
+-#endif
+ 
+ typedef grub_uint8_t uint8_t;
+ typedef grub_uint16_t uint16_t;
+diff --git a/grub-core/lib/xzembed/xz.h b/grub-core/lib/xzembed/xz.h
+index f7b32d800..d1417039a 100644
+--- a/grub-core/lib/xzembed/xz.h
++++ b/grub-core/lib/xzembed/xz.h
+@@ -29,10 +29,7 @@
+ #include <unistd.h>
+ #include <string.h>
+ #include <grub/misc.h>
+-
+-#ifndef GRUB_POSIX_BOOL_DEFINED
+-typedef enum { false = 0, true = 1 } bool;
+-#endif
++#include <stdbool.h>
+ 
+ /**
+  * enum xz_ret - Return codes
+-- 
+2.34.1
 
-#ifdef PRINT_GDB_SYM_LOAD_CMD
-
-> +static void
-> +grub_dl_print_gdb_info (grub_dl_t mod, Elf_Ehdr *e)
-> +{
-> +  void *text, *data = NULL;
-> +  long idx;
-> +
-> +  idx = grub_dl_find_section_index (e, ".text");
-> +  if (idx < 0)
-> +    return;
-> +
-> +  text = grub_dl_get_section_addr (mod, idx);
-> +  if (!text)
-> +    return;
-> +
-> +  idx = grub_dl_find_section_index (e, ".data");
-> +  if (idx >= 0)
-> +    data = grub_dl_get_section_addr (mod, idx);
-> +
-> +  if (data)
-> +    grub_dprintf ("gdb", "add-symbol-file \\\n"
-> +		  "/usr/lib/debug/usr/lib/grub/%s-%s/%s.debug "
-> +		  "\\\n %p -s .data %p\n",
-> +		  GRUB_TARGET_CPU, GRUB_PLATFORM,
-> +		  mod->name, text, data);
-> +  else
-> +    grub_dprintf ("gdb", "add-symbol-file \\\n"
-> +		  "/usr/lib/debug/usr/lib/grub/%s-%s/%s.debug "
-> +		  "\\\n%p\n",
-> +		  GRUB_TARGET_CPU, GRUB_PLATFORM,
-> +		  mod->name, text);
-> +}
-
-#endif
-
->  
->  /* Load a module from core memory.  */
->  grub_dl_t
-> @@ -666,6 +714,8 @@ grub_dl_load_core_noinit (void *addr, grub_size_t size)
->    grub_dprintf ("modules", "module name: %s\n", mod->name);
->    grub_dprintf ("modules", "init function: %p\n", mod->init);
->  
-
-#ifdef PRINT_GDB_SYM_LOAD_CMD
-
-> +  grub_dl_print_gdb_info (mod, e);
-
-#endif
-
-> +
->    if (grub_dl_add (mod))
->      {
->        grub_dl_unload (mod);
-> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-> index 8cff7be02..f12fd5893 100644
-> --- a/grub-core/kern/efi/efi.c
-> +++ b/grub-core/kern/efi/efi.c
-> @@ -291,7 +291,7 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
->  /* Search the mods section from the PE32/PE32+ image. This code uses
->     a PE32 header, but should work with PE32+ as well.  */
->  grub_addr_t
-> -grub_efi_modules_addr (void)
-> +grub_efi_section_addr (const char *section_name)
->  {
->    grub_efi_loaded_image_t *image;
->    struct grub_pe32_header *header;
-> @@ -316,7 +316,7 @@ grub_efi_modules_addr (void)
->         i < coff_header->num_sections;
->         i++, section++)
->      {
-> -      if (grub_strcmp (section->name, "mods") == 0)
-> +      if (grub_strcmp (section->name, section_name) == 0)
->  	break;
->      }
->  
-> diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-> index 7facacf09..35f787915 100644
-> --- a/grub-core/kern/efi/init.c
-> +++ b/grub-core/kern/efi/init.c
-> @@ -82,10 +82,33 @@ stack_protector_init (void)
->  
->  grub_addr_t grub_modbase;
->  
-
-#ifdef PRINT_GDB_SYM_LOAD_CMD
-
-> +static void
-> +grub_efi_print_gdb_info (void)
-> +{
-> +  grub_addr_t text;
-> +  grub_addr_t data;
-> +
-> +  text = grub_efi_section_addr (".text");
-> +  if (!text)
-> +    return;
-> +
-> +  data = grub_efi_section_addr (".data");
-> +  if (data)
-> +    grub_dprintf ("gdb",
-> +		  "add-symbol-file /usr/lib/debug/usr/lib/grub/%s-%s/"
-> +		  "kernel.exec %p -s .data %p\n",
-> +		  GRUB_TARGET_CPU, GRUB_PLATFORM, (void *)text, (void *)data);
-> +  else
-> +    grub_dprintf ("gdb",
-> +		  "add-symbol-file /usr/lib/debug/usr/lib/grub/%s-%s/"
-> +		  "kernel.exec %p\n",
-> +		  GRUB_TARGET_CPU, GRUB_PLATFORM, (void *)text);
-> +}
-
-#endif
-
-> +
->  void
->  grub_efi_init (void)
->  {
-> -  grub_modbase = grub_efi_modules_addr ();
-> +  grub_modbase = grub_efi_section_addr ("mods");
->    /* First of all, initialize the console so that GRUB can display
->       messages.  */
->    grub_console_init ();
-> @@ -108,6 +131,7 @@ grub_efi_init (void)
->    efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
->  	      0, 0, 0, NULL);
->  
-
-#ifdef PRINT_GDB_SYM_LOAD_CMD
-
-> +  grub_efi_print_gdb_info ();
-
-#endif
-
->    grub_efidisk_init ();
->  }
->  
-> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-> index 83d958f99..73b754177 100644
-> --- a/include/grub/efi/efi.h
-> +++ b/include/grub/efi/efi.h
-> @@ -105,7 +105,7 @@ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
->                                             char *args);
->  #endif
->  
-> -grub_addr_t grub_efi_modules_addr (void);
-> +grub_addr_t grub_efi_section_addr (const char *section);
->  
->  void grub_efi_mm_init (void);
->  void grub_efi_mm_fini (void);
-
-And then in config.h.in have something like:
-
-/* Define to 1 to enable printing of gdb command to load module symbols.  */
-#ifdef PRINT_GDB_SYM_LOAD_CMD 0
-
-This should get rid of the need to modify the grub_real_dprintf in the
-previous patch. Would this satisfy you use case?
-
-Glenn
 
