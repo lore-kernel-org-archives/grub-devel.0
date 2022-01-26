@@ -1,68 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nCSUq-0007HD-6Y
-	for mharc-grub-devel@gnu.org; Tue, 25 Jan 2022 15:32:57 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:43606)
+	id 1nCbKi-0002vv-Fg
+	for mharc-grub-devel@gnu.org; Wed, 26 Jan 2022 00:59:04 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53894)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nCSUn-0007Gj-Oj
- for grub-devel@gnu.org; Tue, 25 Jan 2022 15:32:55 -0500
-Received: from [2607:f8b0:4864:20::102a] (port=54916
- helo=mail-pj1-x102a.google.com)
+ id 1nCbKg-0002vZ-CU
+ for grub-devel@gnu.org; Wed, 26 Jan 2022 00:59:02 -0500
+Received: from [2607:f8b0:4864:20::102b] (port=42993
+ helo=mail-pj1-x102b.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nCSUW-0002tU-GK
- for grub-devel@gnu.org; Tue, 25 Jan 2022 15:32:40 -0500
-Received: by mail-pj1-x102a.google.com with SMTP id r59so3275095pjg.4
- for <grub-devel@gnu.org>; Tue, 25 Jan 2022 12:32:36 -0800 (PST)
+ id 1nCbKb-0004P0-Sj
+ for grub-devel@gnu.org; Wed, 26 Jan 2022 00:59:01 -0500
+Received: by mail-pj1-x102b.google.com with SMTP id
+ my12-20020a17090b4c8c00b001b528ba1cd7so5192583pjb.1
+ for <grub-devel@gnu.org>; Tue, 25 Jan 2022 21:58:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=PstEj2xyHuF53TGtEzTv6o/vi6dgYOWEkHiWbfRHhNY=;
- b=UlCBjv3cKK2yp1X3Du/w6VJ/etq9Qm3994DdRmqDCa/hDBBB4M/nrQIF7LW53eZdJU
- Fny1rIefxXTBc1A3WQSzyouSjk40giZB+uSeR38b/occJzO4bfdVUFpynwYgGc+ZtEKr
- gcrAkZE9f4ooMY3EG2MBBh35Dz9jGLp8iuTJk+QykZae40ya6VbDVKtOBfgsysFoqjoK
- GkWLo2NwEZQsi9omqUh6LmoYhyM0TSdVii41HYXEWfZgbpgngmuxhx7594NMa5HAnKLF
- GbpQXYAUAEDSnqISqYc1REfh/+P07ZqUQQKUAC/XouKDVaJ3hpxA/4y3HiOB2OyiXNYx
- PAog==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=3cVYoEV7r0fYbk/FL106SSlXnHilrl68io/I0n2nplY=;
+ b=N3c1voHVKaybtQv8bIMgGeMDAbSz2dimPm8Re/OqAqH2t02Uvod7kw9Vix1dTZE9TM
+ T7aziJ2JlXCCo4ZwjAWzaEt1nipmMVWOGrBeJclTdvcUDRelVy7hnk6LWxaPvh5h0g+g
+ tbnwhgmVWWxrcPwGyv9Ug0bhphqib9zqaYhAvoOtb5A5Y8voCpIdwxXjnql1TQcQlhGn
+ VzA8erFLiVPPNuVSCYibFnnDtBN9LCLHqtYWqTW/iQ8pzyLOjf2U/1/nNqbQmftEjZF1
+ hEMAOUCIIpa4yOKrsC2vShf4iBjNUp/aL67E7XVi3icZ+Mz4LNPnsJqiWXWT+d4iAOSw
+ 9ELg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=PstEj2xyHuF53TGtEzTv6o/vi6dgYOWEkHiWbfRHhNY=;
- b=DalflWMaC4oz5/HDmnOg052UJ/G0NApNCIdHBOoVkpVVKWs7DhQS5YPY7VJXNPoM7n
- oNt6yJIg2Ss3Vs3wvKhV7mZnfQSmBo6G21WRbvY4VXmYLvzKk7oWM8PAU9wW++6QhAym
- lGcJFH5bCNS5NYuKmpn9K9faaPWPzSemBUHOPcKpBbUlhCzIQyDNuJejJowK2b3A2vbl
- yvgDo6VttV53n8dlGZFcTN72f130ZG8CMHm/wqgjnsRKwW5yadhyoJlyz6AEiKNH2LIY
- tv/RQDU4NUz2jElB2gHi7r2oNVMUGiM1xkKhsHZDZ+lIrcEMPIG+IBNq/k3lO38T7VzL
- Dt/Q==
-X-Gm-Message-State: AOAM5330qAqrEiRPNxqBeytvNxEXvne/DSi0+vLz3nfK/FL2rvt8NguX
- rOxKTRNKG0j+1YMo7NP9xal8BQ==
-X-Google-Smtp-Source: ABdhPJy+BB0yZb9NKiQ1BBJz9z/+8sQ6S8BcqEPXWsEeygGbvvez09BflnzXKvIUMITi8BrfkZ+lyw==
-X-Received: by 2002:a17:90a:7c0b:: with SMTP id
- v11mr5355218pjf.180.1643142754768; 
- Tue, 25 Jan 2022 12:32:34 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 (yal.riseup.net. [199.58.83.9])
- by smtp.gmail.com with ESMTPSA id j8sm22045217pfc.127.2022.01.25.12.32.32
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=3cVYoEV7r0fYbk/FL106SSlXnHilrl68io/I0n2nplY=;
+ b=oWT7gqxd96z11lxTzcb4E6ifLqO7kBz7tJc25Qa9MnbQ6e8LfsNo8q2L1/cl/Dan12
+ asBXcR03PApyfVwF1mc45vm0jsIxrSbGL3SdPM+HZG8m3foLHUTUGdgIha8XXPMCwTA6
+ 55UvDj7MwWJc/HiuLHt02Xw3w3N872whmC/9YCcxAYc/LWV7MyV2hVd0nrEO/78QOMUl
+ qFG9O+WsHICRv/xwQp+jOrOgmERlmzLMB24DyANEwiB8ztt0LXpnn7gPyKh62YNUA4ai
+ yC7MQJCEYjnalpf9sH6t/z7tPTiaLRRL/4Szl8IewJv4FhgQ93XCCWM/8gU9XIU9dg4i
+ CWtA==
+X-Gm-Message-State: AOAM533IYJmN6zELrqTzrenCLRWTtEl7xh/PJoFU6WUURIDp0IvygKrM
+ hwU/JwKp+q+gKQOtrYeWAnZDrQ==
+X-Google-Smtp-Source: ABdhPJw+GP4WS34hwL4gQauEv237uS6ktrLyKY/fW4m6lMkebk4mYHRo5HNlq3ZCKqvUma0tygKXwQ==
+X-Received: by 2002:a17:90a:7c41:: with SMTP id e1mr7090576pjl.9.1643176735794; 
+ Tue, 25 Jan 2022 21:58:55 -0800 (PST)
+Received: from localhost.localdomain (yal.riseup.net. [199.58.83.9])
+ by smtp.gmail.com with ESMTPSA id qe15sm2068201pjb.47.2022.01.25.21.58.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 25 Jan 2022 12:32:34 -0800 (PST)
-Date: Tue, 25 Jan 2022 14:30:13 -0600
+ Tue, 25 Jan 2022 21:58:55 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
-To: Hernan Gatta <hegatta@linux.microsoft.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 0/5] Automatic TPM Disk Unlock
-Message-ID: <20220125143013.6733fb78@crass-HP-ZBook-15-G2>
-In-Reply-To: <1643033538-19024-1-git-send-email-hegatta@linux.microsoft.com>
-References: <1643033538-19024-1-git-send-email-hegatta@linux.microsoft.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
+ Daniel Axtens <dja@axtens.net>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] configure: Properly handle MM_DEBUG
+Date: Tue, 25 Jan 2022 23:55:16 -0600
+Message-Id: <20220126055516.790622-1-development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::102a
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::102b
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
- envelope-from=development@efficientek.com; helo=mail-pj1-x102a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x102b.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -82,109 +79,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Jan 2022 20:32:55 -0000
+X-List-Received-Date: Wed, 26 Jan 2022 05:59:02 -0000
 
-On Mon, 24 Jan 2022 06:12:13 -0800
-Hernan Gatta <hegatta@linux.microsoft.com> wrote:
+Define MM_DEBUG in config.h when --enable-mm-debug is passed to configure.
+It was being defined in config-util.h which only gets used when building
+GRUB utilities for the host side. The enabling of debugging for memory
+management in include/grub/mm.h explicitly does not happen when compiling
+for the GRUB utilities. So this debugging code effectively could never be
+enabled. Note, that MM_DEBUG is defined in an #if directive because the
+enabling of debugging checks if MM_DEBUG is defined, not what its value is.
+So even if MM_DEBUG were defined to nothing, the debugging code would
+still be enabled.
 
-> This patch series adds support for automatically unlocking fully-encrypted disks
-> using a TPM 2.0.
-> 
-> Currently, when GRUB encounters a fully-encrypted disk that it must access, its
-> corresponding cryptodisk module (LUKS 1, LUKS2, or GELI) interactively prompts
-> the user for a passphrase. An improvement to the boot process would be for GRUB
-> to automatically retrieve the unlocking key for fully-encrypted disks from a
-> protected location and to unlock these transparently. To this end, a TPM may be
-> used to protect the unlocking key to a known-good state of the platform. Once
-> the key is protected in this way, assuming that the platform remains
-> trustworthy, GRUB can then utilize the TPM to release the key during boot and
-> thus unlock fully-encrypted disks without user interaction. Such a model would
-> not only be more convenient for end-users but also for virtual machines in cloud
-> environments where no user is ever present.
-> 
-> Design
-> ------
-> 
-> This patchset first adds a key protectors framework. This framework allows for
-> key protector modules to register when loaded. A key protector is defined as a
-> module that knows how to retrieve an unlocking key from a specific source. This
-> patchset adds a single such key protector module that understands how to
-> retrieve an unlocking key from a TPM 2.0 by unsealing a sealed key file via a
-> Storage Root Key (SRK).
-> 
-> Additionally, this patchset expands the cryptomount command to accept a key
-> protector parameter. This parameter carries the information necessary to select
-> and parameterize a key protector to be used to retrieve an unlocking key for the
-> disk in question. That is, given an invocation of cryptomount to mount a
-> specific disk (e.g., "cryptomount (hd0,gpt2)", "cryptomount -u UUID"), a key
-> protector can be used to automatically retrieve an unlocking key without an
-> interactive prompt.
-> 
-> Lastly, this patchset also includes a new tool, grub-protect, that allows the
-> user to seal a key file against a set of Platform Configuration Registers (PCRs)
-> using an SRK. This sealed key file is expected to be stored in an unencrypted
-> partition, such as the EFI System Partition (ESP), where GRUB can read it. The
-> sealed key is then unsealed by the TPM2 key protector automatically, provided
-> that the PCRs selected match on subsequent boots.
-
-This series should include a documentation patch at a minimum. I would
-also like to see a QEMU test added. But it should use my cryptomount
-test series, which hasn't made it to master yet. So this shouldn't be a
-hard requirement. It would be nice for someone more familiar with
-Secure boot and TPM to figure out how to get it working in QEMU so we/I
-can easily add it to the tests. It looks like this should work with
-the required software[1].
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+I just got bit by this, and then remembered that Daniel A had something similar,
+which inadvertently always enables MM_DEBUG. I believe this patch addresses
+the concern that Daniel K had with that patch. Technically, the #undef is
+unnecessary and I'm not opposed to taking it out.
 
 Glenn
 
-[1] https://en.opensuse.org/Software_TPM_Emulator_For_QEMU
+---
+ config.h.in  | 6 ++++++
+ configure.ac | 6 ++++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-> 
-> Signed-off-by: Hernan Gatta <hegatta@linux.microsoft.com>
-> 
-> Hernan Gatta (5):
->   protectors: Add key protectors framework
->   tpm2: Add TPM Software Stack (TSS)
->   protectors: Add TPM2 Key Protector
->   cryptodisk: Support key protectors
->   util/grub-protect: Add new tool
-> 
->  .gitignore                             |    1 +
->  Makefile.util.def                      |   17 +
->  configure.ac                           |    1 +
->  grub-core/Makefile.am                  |    1 +
->  grub-core/Makefile.core.def            |   10 +
->  grub-core/disk/cryptodisk.c            |   21 +-
->  grub-core/kern/protectors.c            |   98 +++
->  grub-core/tpm2/buffer.c                |  145 ++++
->  grub-core/tpm2/module.c                |  742 ++++++++++++++++++
->  grub-core/tpm2/mu.c                    |  807 +++++++++++++++++++
->  grub-core/tpm2/tcg2.c                  |  143 ++++
->  grub-core/tpm2/tpm2.c                  |  711 +++++++++++++++++
->  include/grub/protector.h               |   55 ++
->  include/grub/tpm2/buffer.h             |   65 ++
->  include/grub/tpm2/internal/functions.h |  117 +++
->  include/grub/tpm2/internal/structs.h   |  675 ++++++++++++++++
->  include/grub/tpm2/internal/types.h     |  372 +++++++++
->  include/grub/tpm2/mu.h                 |  292 +++++++
->  include/grub/tpm2/tcg2.h               |   34 +
->  include/grub/tpm2/tpm2.h               |   38 +
->  util/grub-protect.c                    | 1344 ++++++++++++++++++++++++++++++++
->  21 files changed, 5688 insertions(+), 1 deletion(-)
->  create mode 100644 grub-core/kern/protectors.c
->  create mode 100644 grub-core/tpm2/buffer.c
->  create mode 100644 grub-core/tpm2/module.c
->  create mode 100644 grub-core/tpm2/mu.c
->  create mode 100644 grub-core/tpm2/tcg2.c
->  create mode 100644 grub-core/tpm2/tpm2.c
->  create mode 100644 include/grub/protector.h
->  create mode 100644 include/grub/tpm2/buffer.h
->  create mode 100644 include/grub/tpm2/internal/functions.h
->  create mode 100644 include/grub/tpm2/internal/structs.h
->  create mode 100644 include/grub/tpm2/internal/types.h
->  create mode 100644 include/grub/tpm2/mu.h
->  create mode 100644 include/grub/tpm2/tcg2.h
->  create mode 100644 include/grub/tpm2/tpm2.h
->  create mode 100644 util/grub-protect.c
-> 
+diff --git a/config.h.in b/config.h.in
+index 9e8f9911b..9063e8149 100644
+--- a/config.h.in
++++ b/config.h.in
+@@ -9,6 +9,12 @@
+ #define GCRYPT_NO_DEPRECATED 1
+ #define HAVE_MEMMOVE 1
+ 
++#if @MM_DEBUG@
++#define MM_DEBUG @MM_DEBUG@
++#else
++#undef MM_DEBUG
++#endif
++
+ /* Define to 1 to enable disk cache statistics.  */
+ #define DISK_CACHE_STATS @DISK_CACHE_STATS@
+ #define BOOT_TIME_STATS @BOOT_TIME_STATS@
+diff --git a/configure.ac b/configure.ac
+index 4f649edaf..263f02775 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1511,9 +1511,11 @@ AC_ARG_ENABLE([mm-debug],
+ 	      AS_HELP_STRING([--enable-mm-debug],
+                              [include memory manager debugging]))
+ if test x$enable_mm_debug = xyes; then
+-    AC_DEFINE([MM_DEBUG], [1],
+-            [Define to 1 if you enable memory manager debugging.])
++    MM_DEBUG=1
++else
++    MM_DEBUG=0
+ fi
++AC_SUBST([MM_DEBUG])
+ 
+ AC_ARG_ENABLE([cache-stats],
+ 	      AS_HELP_STRING([--enable-cache-stats],
+-- 
+2.27.0
+
 
