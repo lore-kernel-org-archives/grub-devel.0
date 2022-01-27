@@ -1,47 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nD6Gl-0000nc-TE
-	for mharc-grub-devel@gnu.org; Thu, 27 Jan 2022 10:01:03 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:49868)
+	id 1nD6OV-0001wS-Ln
+	for mharc-grub-devel@gnu.org; Thu, 27 Jan 2022 10:09:03 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:37954)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <hegatta@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>)
- id 1nD5N1-0005AZ-L6
- for grub-devel@gnu.org; Thu, 27 Jan 2022 09:03:27 -0500
-Received: from linux.microsoft.com ([13.77.154.182]:41316)
- by eggs.gnu.org with esmtp (Exim 4.90_1) (envelope-from
- <hegatta@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>)
- id 1nD5Mx-0000h0-CC
- for grub-devel@gnu.org; Thu, 27 Jan 2022 09:03:27 -0500
-Received: by linux.microsoft.com (Postfix, from userid 1120)
- id 0630E20B800A; Thu, 27 Jan 2022 06:03:22 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 0630E20B800A
-Received: from localhost (localhost [127.0.0.1])
- by linux.microsoft.com (Postfix) with ESMTP id 0479F30705DD;
- Thu, 27 Jan 2022 06:03:22 -0800 (PST)
-Date: Thu, 27 Jan 2022 06:03:21 -0800 (PST)
-From: Hernan Gatta
- <hegatta@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-To: Glenn Washburn <development@efficientek.com>
-cc: Hernan Gatta <hegatta@linux.microsoft.com>, 
- The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 0/5] Automatic TPM Disk Unlock
-In-Reply-To: <20220125143013.6733fb78@crass-HP-ZBook-15-G2>
-Message-ID: <f1da7cc5-fc8b-77dc-16af-8439e6a14580@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <1643033538-19024-1-git-send-email-hegatta@linux.microsoft.com>
- <20220125143013.6733fb78@crass-HP-ZBook-15-G2>
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nD6OU-0001sc-0L
+ for grub-devel@gnu.org; Thu, 27 Jan 2022 10:09:02 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:26703)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nD6OS-0001w8-F2
+ for grub-devel@gnu.org; Thu, 27 Jan 2022 10:09:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1643296139;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=0lcsZajLlYZK+sZMCfl5z+lKzILqo/fN3VVzpFSCPMM=;
+ b=Maxpt7fakL8SkKQn7Pb8nYuOhA+0OL8N38mzAOQUE8AHg+KjSOIl69sXS3N/mtP3aQclY6
+ hgYbdtFWK9XffeetaQVhyvDZYinpHlJf2OnxntaWD0/GFuO+73QYerSGD6rsBNyxs+bNZ3
+ qsqnuB5pe3e4MYYnFCCC/NJGTzPLBtI=
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-567-gj05jl_pPk2ZJY_qtI2-GA-1; Thu, 27 Jan 2022 10:08:58 -0500
+X-MC-Unique: gj05jl_pPk2ZJY_qtI2-GA-1
+Received: by mail-qk1-f200.google.com with SMTP id
+ k190-20020a37a1c7000000b0047d8a74b130so2503923qke.10
+ for <grub-devel@gnu.org>; Thu, 27 Jan 2022 07:08:57 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
+ :message-id:mime-version;
+ bh=0lcsZajLlYZK+sZMCfl5z+lKzILqo/fN3VVzpFSCPMM=;
+ b=1HAiN4jCEPtRaucNx3POfs9N0lvkWVfzGYW+ohsSKQwVypXdpb546+bMWfJ+wrXFaS
+ EVQ4SyQwcSZmQWCutASboI63SxdeFcd31RZH926K+h9cMsB3y/8yz9cnRiREWdt/aI6H
+ joIPH6rHgY9VpmcCBZkpN0f8Rwnussr+j6Vb4gNUI88KrDT/PDmNQCsZZonEYQlK78fU
+ Qk7CIuo2JxLyqeC9UE9zUfDANXRFD7tispzTSJoQ9/McruJfcCjHtgWouctQn8ngZCvS
+ 9Lmd90hObh4UOsgrLKFoNBdADOSrm0zObxGsVBhplUWVlZLFY8JtW229odYv6tYjMXhg
+ QXgg==
+X-Gm-Message-State: AOAM533Yj7JWEEXNW7W8i9xH9MdNN9Wcj0tim/uOZC4Z2aW3lRrnZioM
+ HkmmBif8HirhCE25RZM7+ep8hp6iHayjfd2yQKcqCb4DawHNL7nVQsCjWvtlAYpbrK9pOtFv9Xz
+ i7zbXnffg2W8=
+X-Received: by 2002:a37:9bcb:: with SMTP id d194mr2896843qke.35.1643296137122; 
+ Thu, 27 Jan 2022 07:08:57 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJwZ64rOSj/9WfBpo94mh46QEbdoftnm49MpD3r+DjEofxyOaoVsMkyhh1lcEdPwtUaum1qsKA==
+X-Received: by 2002:a37:9bcb:: with SMTP id d194mr2896788qke.35.1643296136476; 
+ Thu, 27 Jan 2022 07:08:56 -0800 (PST)
+Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
+ by smtp.gmail.com with ESMTPSA id a128sm1459376qkf.1.2022.01.27.07.08.55
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 27 Jan 2022 07:08:56 -0800 (PST)
+From: Robbie Harwood <rharwood@redhat.com>
+To: development@efficientek.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, dkiper@net-space.pl,
+ darren.kenny@oracle.com, ps@pks.im, dja@axtens.net
+Subject: Re: [PATCH v2 4/4] Update gnulib version and drop all gnulib patches
+In-Reply-To: <20220126210622.5a0edaf6@crass-HP-ZBook-15-G2>
+References: <20220126220912.84413-1-rharwood@redhat.com>
+ <20220126220912.84413-5-rharwood@redhat.com>
+ <20220126210622.5a0edaf6@crass-HP-ZBook-15-G2>
+Date: Thu, 27 Jan 2022 10:08:53 -0500
+Message-ID: <jlgr18tusfu.fsf@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Received-SPF: none client-ip=13.77.154.182;
- envelope-from=hegatta@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net;
- helo=linux.microsoft.com
-X-Spam_score_int: -32
-X-Spam_score: -3.3
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -29
+X-Spam_score: -3.0
 X-Spam_bar: ---
-X-Spam_report: (-3.3 / 5.0 requ) BAYES_00=-1.9, DKIM_ADSP_NXDOMAIN=0.9,
- NO_DNS_FOR_FROM=0.001, RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_PASS=-0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.159,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 27 Jan 2022 10:00:28 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,132 +86,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Jan 2022 14:03:27 -0000
+X-List-Received-Date: Thu, 27 Jan 2022 15:09:02 -0000
 
+--=-=-=
+Content-Type: text/plain
 
+Glenn Washburn <development@efficientek.com> writes:
 
-On Tue, 25 Jan 2022, Glenn Washburn wrote:
-
-> On Mon, 24 Jan 2022 06:12:13 -0800
-> Hernan Gatta <hegatta@linux.microsoft.com> wrote:
+> Robbie Harwood <rharwood@redhat.com> wrote:
 >
->> This patch series adds support for automatically unlocking fully-encrypted disks
->> using a TPM 2.0.
->>
->> Currently, when GRUB encounters a fully-encrypted disk that it must access, its
->> corresponding cryptodisk module (LUKS 1, LUKS2, or GELI) interactively prompts
->> the user for a passphrase. An improvement to the boot process would be for GRUB
->> to automatically retrieve the unlocking key for fully-encrypted disks from a
->> protected location and to unlock these transparently. To this end, a TPM may be
->> used to protect the unlocking key to a known-good state of the platform. Once
->> the key is protected in this way, assuming that the platform remains
->> trustworthy, GRUB can then utilize the TPM to release the key during boot and
->> thus unlock fully-encrypted disks without user interaction. Such a model would
->> not only be more convenient for end-users but also for virtual machines in cloud
->> environments where no user is ever present.
->>
->> Design
->> ------
->>
->> This patchset first adds a key protectors framework. This framework allows for
->> key protector modules to register when loaded. A key protector is defined as a
->> module that knows how to retrieve an unlocking key from a specific source. This
->> patchset adds a single such key protector module that understands how to
->> retrieve an unlocking key from a TPM 2.0 by unsealing a sealed key file via a
->> Storage Root Key (SRK).
->>
->> Additionally, this patchset expands the cryptomount command to accept a key
->> protector parameter. This parameter carries the information necessary to select
->> and parameterize a key protector to be used to retrieve an unlocking key for the
->> disk in question. That is, given an invocation of cryptomount to mount a
->> specific disk (e.g., "cryptomount (hd0,gpt2)", "cryptomount -u UUID"), a key
->> protector can be used to automatically retrieve an unlocking key without an
->> interactive prompt.
->>
->> Lastly, this patchset also includes a new tool, grub-protect, that allows the
->> user to seal a key file against a set of Platform Configuration Registers (PCRs)
->> using an SRK. This sealed key file is expected to be stored in an unencrypted
->> partition, such as the EFI System Partition (ESP), where GRUB can read it. The
->> sealed key is then unsealed by the TPM2 key protector automatically, provided
->> that the PCRs selected match on subsequent boots.
 >
-> This series should include a documentation patch at a minimum. I would
-> also like to see a QEMU test added. But it should use my cryptomount
-> test series, which hasn't made it to master yet. So this shouldn't be a
-> hard requirement. It would be nice for someone more familiar with
-> Secure boot and TPM to figure out how to get it working in QEMU so we/I
-> can easily add it to the tests. It looks like this should work with
-> the required software[1].
+>> -scriptversion=2019-01-04.17; # UTC
+>> +scriptversion=2021-04-11.09; # UTC
 >
-> Glenn
->
-> [1] https://en.opensuse.org/Software_TPM_Emulator_For_QEMU
->
+> This version doesn't match and is older than the version in the
+> $GNULIB_REVISION below. Was there a reason why you didn't want to
+> update the bootstrap script to that revision level?
 
-Agreed. I wanted to get feedback on the feature as a whole first before 
-writing documentation for it since, I figured, the way it functions may 
-change as a result of your comments. Once we settle on how it should work 
-and, more importantly, on how a user might use it (I'm thinking of James' 
-comment on separating the cryptomount command from the configuration of a 
-key protector), then I'll add documentation.
+No, I just had a local checkout with a slightly older version and forgot
+to commit it for update :)  Will fix.
 
-With respect to your comment about adding tests, it should indeed be 
-possible to test this using QEMU and a software TPM such as swtpm. I'm 
-happy to take a look at that.
+Be well,
+--Robbie
 
-Would it be alright for me to submit a patch series for tests 
-separately from this series?
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
 
->>
->> Signed-off-by: Hernan Gatta <hegatta@linux.microsoft.com>
->>
->> Hernan Gatta (5):
->>   protectors: Add key protectors framework
->>   tpm2: Add TPM Software Stack (TSS)
->>   protectors: Add TPM2 Key Protector
->>   cryptodisk: Support key protectors
->>   util/grub-protect: Add new tool
->>
->>  .gitignore                             |    1 +
->>  Makefile.util.def                      |   17 +
->>  configure.ac                           |    1 +
->>  grub-core/Makefile.am                  |    1 +
->>  grub-core/Makefile.core.def            |   10 +
->>  grub-core/disk/cryptodisk.c            |   21 +-
->>  grub-core/kern/protectors.c            |   98 +++
->>  grub-core/tpm2/buffer.c                |  145 ++++
->>  grub-core/tpm2/module.c                |  742 ++++++++++++++++++
->>  grub-core/tpm2/mu.c                    |  807 +++++++++++++++++++
->>  grub-core/tpm2/tcg2.c                  |  143 ++++
->>  grub-core/tpm2/tpm2.c                  |  711 +++++++++++++++++
->>  include/grub/protector.h               |   55 ++
->>  include/grub/tpm2/buffer.h             |   65 ++
->>  include/grub/tpm2/internal/functions.h |  117 +++
->>  include/grub/tpm2/internal/structs.h   |  675 ++++++++++++++++
->>  include/grub/tpm2/internal/types.h     |  372 +++++++++
->>  include/grub/tpm2/mu.h                 |  292 +++++++
->>  include/grub/tpm2/tcg2.h               |   34 +
->>  include/grub/tpm2/tpm2.h               |   38 +
->>  util/grub-protect.c                    | 1344 ++++++++++++++++++++++++++++++++
->>  21 files changed, 5688 insertions(+), 1 deletion(-)
->>  create mode 100644 grub-core/kern/protectors.c
->>  create mode 100644 grub-core/tpm2/buffer.c
->>  create mode 100644 grub-core/tpm2/module.c
->>  create mode 100644 grub-core/tpm2/mu.c
->>  create mode 100644 grub-core/tpm2/tcg2.c
->>  create mode 100644 grub-core/tpm2/tpm2.c
->>  create mode 100644 include/grub/protector.h
->>  create mode 100644 include/grub/tpm2/buffer.h
->>  create mode 100644 include/grub/tpm2/internal/functions.h
->>  create mode 100644 include/grub/tpm2/internal/structs.h
->>  create mode 100644 include/grub/tpm2/internal/types.h
->>  create mode 100644 include/grub/tpm2/mu.h
->>  create mode 100644 include/grub/tpm2/tcg2.h
->>  create mode 100644 include/grub/tpm2/tpm2.h
->>  create mode 100644 util/grub-protect.c
->>
->
+-----BEGIN PGP SIGNATURE-----
 
-Thank you,
-Hernan
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmHytYUUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpELA4BAAwuO2RiQYpVkIAAZNcHnsU6pq6sqN
+pMX/3M9UR7W5tPW8nZO6IhRRpgB2qvREt4GX0QRjhxkSUpChfDiLXFr0q+UVC0Az
+qx8h64S8IcrYsaAoWYCr+TsAhzwmvMaX+YuI9KRoue0Z/LydCwg2HALYoYyQT5tc
+HU0BzapvNlJkyRN8VRuGbbkYq8FvNkaMIkzoMsODGhvuaqtLRHOCjo+syfeWGfYw
+GzD9xxa0uSo8PmVLhUcDVi2Xb48wUDBKLcYOaD1ZdTEOcNiMGNwRvvEREq1W1RVO
+Dt1zpRKyOT36OrashdNWLhckchw6IEW8kByYNU2UN+mzUcEGpxxwPuCXWihRK1CA
+0V6b+mAyl0jn1Rsj0bmkRHe7MdBdOHix3D8/D8C0pIoHjBFXmJzvVKJ9OsiF7AfJ
+zEuOtOCnMCG4xXNp7Quua1z9dqPc2BJdgq4WgEAJHCwbi8jEWJWWnjV8+WFSJ+9Q
+K9HDpUQ2miwmCbkIal4DSx+/HVFt+327b6d2z92YCEU3SwSVqb4uBrH0v+TbZhmC
+slxJ+r4BkbchqFKZEUZVDgkHzkD8vDUGpY8IMY2NLKKoDnxgqTJonbv3R6kai3WX
+Jw/loSGawExoxCkWCcLixTD/adE6vIN//cneqQWMU1rcRnyG1in47kjNK5XLiKdL
+K15SB1r0QurbZkI=
+=xOtG
+-----END PGP SIGNATURE-----
+--=-=-=--
+
 
