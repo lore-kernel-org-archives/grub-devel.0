@@ -1,66 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nDPfg-0001Z4-8X
-	for mharc-grub-devel@gnu.org; Fri, 28 Jan 2022 06:44:04 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:59100)
+	id 1nDXcS-0001fy-Aq
+	for mharc-grub-devel@gnu.org; Fri, 28 Jan 2022 15:13:16 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:37706)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hdegoede@redhat.com>)
- id 1nDPfe-0001Xz-4m
- for grub-devel@gnu.org; Fri, 28 Jan 2022 06:44:02 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:44394)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hdegoede@redhat.com>)
- id 1nDPfb-0002Kc-Lc
- for grub-devel@gnu.org; Fri, 28 Jan 2022 06:44:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1643370238;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=hynciIgpBpxik0Ghzy7nSAuuWrBYJ7cTj1LIqPvkvNE=;
- b=bNZ6BuqTW3y5VhX65YFfFJU1ZfiquU8z0BtXXxpC1sAys371e5oqBKs9JBE4goS5Afa/eU
- qRFmSakNG40XfWkRWDXYjHm4e4dFLYzK+Qd6ftwMIDWJ7L+SJEdxQNRVslzkumwLM43Nx8
- +xU9804ZKb9aLFd+0Nl2evNoDxGJDlI=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-344-tHzSPCqbMfSOAJkCTH8LkQ-1; Fri, 28 Jan 2022 06:43:57 -0500
-X-MC-Unique: tHzSPCqbMfSOAJkCTH8LkQ-1
-Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
- [10.5.11.11])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 5B6A983DD20
- for <grub-devel@gnu.org>; Fri, 28 Jan 2022 11:43:56 +0000 (UTC)
-Received: from shalem.redhat.com (unknown [10.39.193.191])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 891BC67849;
- Fri, 28 Jan 2022 11:43:55 +0000 (UTC)
-From: Hans de Goede <hdegoede@redhat.com>
-To: grub-devel@gnu.org
-Cc: Robbie Harwood <rharwood@redhat.com>, Hans de Goede <hdegoede@redhat.com>
-Subject: [PATCH 2/2] EFI: console: Do not set cursor until the first text
- output
-Date: Fri, 28 Jan 2022 12:43:49 +0100
-Message-Id: <20220128114349.87480-2-hdegoede@redhat.com>
-In-Reply-To: <20220128114349.87480-1-hdegoede@redhat.com>
-References: <20220128114349.87480-1-hdegoede@redhat.com>
+ (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
+ id 1nDXcI-0001d6-4M
+ for grub-devel@gnu.org; Fri, 28 Jan 2022 15:13:06 -0500
+Received: from [2607:f8b0:4864:20::b30] (port=35765
+ helo=mail-yb1-xb30.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
+ id 1nDXcG-0007Aw-09
+ for grub-devel@gnu.org; Fri, 28 Jan 2022 15:13:05 -0500
+Received: by mail-yb1-xb30.google.com with SMTP id c10so21886087ybb.2
+ for <grub-devel@gnu.org>; Fri, 28 Jan 2022 12:12:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=colorremedies-com.20210112.gappssmtp.com; s=20210112;
+ h=mime-version:from:date:message-id:subject:to;
+ bh=ip4KEjVLLKRVcZUW4AQBk0o8qmfw5kao7ssl/5wEla8=;
+ b=resq9hemHotsy/TYV0t50a3aQ0av2OPXcYTmQvW+WZT/AA4Wzy9Gq5VAcitynAm1uu
+ bcAxiVb69L7WG+t2NTUAGDqiC0/ybipw83Lwe4jiyEzd3P6oCooNh71nXCImA91oHJAV
+ RdPBcEnuVONHKgMCBlfEX2P1UdJL/1FjhqMv+dQboNhYu6jWqL4X7yqL00EO4PexRIsK
+ 1x55C1utQvOd4C9Qv0Zvs8BrSSBZ9oIK4Ob9Dg6GkAihI2WMgJt+StFNdE9F36NVxPx1
+ tNSyFD+KaOcle5oMd6piMzvlDOtIk+NgUby0mZXJGd4us1wvh85/JSpjrucFEqgNld+w
+ 6RcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+ bh=ip4KEjVLLKRVcZUW4AQBk0o8qmfw5kao7ssl/5wEla8=;
+ b=BESpWXC3uMy+dwhKzxOpsR9aw39DxcZaxnKoT7VUPcqeT63RdGIeznJRVoUxoMeE2k
+ un7VLFLdpdR7pOZYZcbvWM5EVi26VbaEbLf87SojtCOPEPIOhz7MNTH3cWpMjF90Libo
+ DoyOM3fZ+v0cvDwTH1qFlHbk0UpjbvUZBtZBmcRioF2atV514viNmNIrLxCkxWXhODVl
+ QlVfV2tKu9KaW1qWBLyeyvhv4WdgTynWx7IaDxVGQ94fZkRxSiJ5KQ9Y0OSV0X2FitZy
+ koLswJFocSQkDD1wRGHg5MW4F5ur1aAyPVY5MxeWL8Wmy5nN8QBumPUHujUr+iicyoWF
+ MRqw==
+X-Gm-Message-State: AOAM533ZctoMg9ZFUUznhZt/izRcoVe+vt9dOAcehi9HjVL/zI/s9ob1
+ DIKwfhmkzqLMOloojzUa2IL7oVqwQtMHPOc428zmxpfq+heVFfub
+X-Google-Smtp-Source: ABdhPJxwQrkWJmGgV0kSiCWLkwo4bstHqq0Mb3pM/5N/Bge3JMUCGXi3O5MWlruRxNxo/B3VlVOVbddCXtjDGuZB94g=
+X-Received: by 2002:a25:8e0a:: with SMTP id p10mr13546802ybl.239.1643400777321; 
+ Fri, 28 Jan 2022 12:12:57 -0800 (PST)
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=hdegoede@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=hdegoede@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -29
-X-Spam_score: -3.0
-X-Spam_bar: ---
-X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.167,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+From: Chris Murphy <lists@colorremedies.com>
+Date: Fri, 28 Jan 2022 13:12:41 -0700
+Message-ID: <CAJCQCtR+4STKn8kBJF5ur7KJ-xZch2vtggPNsLw0wXz10MKbJQ@mail.gmail.com>
+Subject: search by partition type guid supported?
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::b30
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b30;
+ envelope-from=chris@colorremedies.com; helo=mail-yb1-xb30.google.com
+X-Spam_score_int: 8
+X-Spam_score: 0.8
+X-Spam_bar: /
+X-Spam_report: (0.8 / 5.0 requ) DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -73,75 +69,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Jan 2022 11:44:02 -0000
+X-List-Received-Date: Fri, 28 Jan 2022 20:13:07 -0000
 
-To allow flickerfree boot the EFI console code does not call
-grub_efi_set_text_mode (1) until some text is actually output.
+Hi,
 
-Depending on if the output text is because of an error loading
-e.g. the .cfg file; or because of showing the menu the cursor needs
-to be on or off when the first text is shown.
+I'm wondering if GRUB already has support for, or would consider
+supporting, searching for GRUB root by partition type GUID rather than
+by filesystem GUID.
 
-So far the cursor was hardcoded to being on, but this is causing
-drawing artifacts + slow drawing of the menu as reported here:
-https://bugzilla.redhat.com/show_bug.cgi?id=1946969
+e.g. instead of
+search --no-floppy --fs-uuid --set=dev 20681947-2a83-451e-82dd-28e6beee18bb
 
-Handle the cursorstate in the same way as the colorstate to fix this,
-when no text has been output yet, just cache the cursorstate and
-then use the last set value when the first text is output.
+do
 
-Fixes: 2d7c3abd871f ("efi/console: Do not set text-mode until we actually need it")
-Signed-off-by: Hans de Goede <hdegoede@redhat.com>
----
- grub-core/term/efi/console.c | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+search --no-floppy --type-uuid --set=dev bc13c2ff-59e6-4262-a352-b275fd6f7172
 
-diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
-index c44b2ac31..a3622e4fe 100644
---- a/grub-core/term/efi/console.c
-+++ b/grub-core/term/efi/console.c
-@@ -31,7 +31,15 @@ typedef enum {
- }
- grub_text_mode;
- 
-+typedef enum {
-+    GRUB_CURSOR_MODE_UNDEFINED = -1,
-+    GRUB_CURSOR_MODE_OFF = 0,
-+    GRUB_CURSUR_MODE_ON
-+}
-+grub_cursor_mode;
-+
- static grub_text_mode text_mode = GRUB_TEXT_MODE_UNDEFINED;
-+static grub_cursor_mode cursor_mode = GRUB_CURSOR_MODE_UNDEFINED;
- static grub_term_color_state text_colorstate = GRUB_TERM_COLOR_UNDEFINED;
- 
- static grub_uint32_t
-@@ -119,8 +127,12 @@ grub_console_setcursor (struct grub_term_output *term __attribute__ ((unused)),
- {
-   grub_efi_simple_text_output_interface_t *o;
- 
--  if (grub_efi_is_finished)
--    return;
-+  if (grub_efi_is_finished || text_mode != GRUB_TEXT_MODE_AVAILABLE)
-+    {
-+      /* Cache cursor changes before the first text-output */
-+      cursor_mode = on;
-+      return;
-+    }
- 
-   o = grub_efi_system_table->con_out;
-   efi_call_2 (o->enable_cursor, o, on);
-@@ -143,7 +155,8 @@ grub_prepare_for_text_output (struct grub_term_output *term)
-       return GRUB_ERR_BAD_DEVICE;
-     }
- 
--  grub_console_setcursor (term, 1);
-+  if (cursor_mode != GRUB_CURSOR_MODE_UNDEFINED)
-+    grub_console_setcursor (term, cursor_mode);
-   if (text_colorstate != GRUB_TERM_COLOR_UNDEFINED)
-     grub_console_setcolorstate (term, text_colorstate);
-   text_mode = GRUB_TEXT_MODE_AVAILABLE;
+Where bc13c2ff... is the partition type code for XBOOTLDR as defined
+in both the Discoverable Partitions and Boot Loader specifications.
+
+https://systemd.io/BOOT_LOADER_SPECIFICATION/
+https://systemd.io/DISCOVERABLE_PARTITIONS/
+
+The goal is to make grub.cfg much more generic and portable, searching
+by partition types rather than by specific and unique file system or
+partition UUIDs.
+
+Thanks,
+
 -- 
-2.33.1
-
+Chris Murphy
 
