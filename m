@@ -1,55 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nDXcS-0001fy-Aq
-	for mharc-grub-devel@gnu.org; Fri, 28 Jan 2022 15:13:16 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:37706)
+	id 1nDXfY-0005Sx-J4
+	for mharc-grub-devel@gnu.org; Fri, 28 Jan 2022 15:16:28 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:38364)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
- id 1nDXcI-0001d6-4M
- for grub-devel@gnu.org; Fri, 28 Jan 2022 15:13:06 -0500
-Received: from [2607:f8b0:4864:20::b30] (port=35765
- helo=mail-yb1-xb30.google.com)
+ id 1nDXfK-0005KA-Cj
+ for grub-devel@gnu.org; Fri, 28 Jan 2022 15:16:23 -0500
+Received: from [2607:f8b0:4864:20::b2e] (port=45961
+ helo=mail-yb1-xb2e.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
- id 1nDXcG-0007Aw-09
- for grub-devel@gnu.org; Fri, 28 Jan 2022 15:13:05 -0500
-Received: by mail-yb1-xb30.google.com with SMTP id c10so21886087ybb.2
- for <grub-devel@gnu.org>; Fri, 28 Jan 2022 12:12:58 -0800 (PST)
+ id 1nDXfC-0007hF-Im
+ for grub-devel@gnu.org; Fri, 28 Jan 2022 15:16:08 -0500
+Received: by mail-yb1-xb2e.google.com with SMTP id h14so21741943ybe.12
+ for <grub-devel@gnu.org>; Fri, 28 Jan 2022 12:16:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=colorremedies-com.20210112.gappssmtp.com; s=20210112;
- h=mime-version:from:date:message-id:subject:to;
- bh=ip4KEjVLLKRVcZUW4AQBk0o8qmfw5kao7ssl/5wEla8=;
- b=resq9hemHotsy/TYV0t50a3aQ0av2OPXcYTmQvW+WZT/AA4Wzy9Gq5VAcitynAm1uu
- bcAxiVb69L7WG+t2NTUAGDqiC0/ybipw83Lwe4jiyEzd3P6oCooNh71nXCImA91oHJAV
- RdPBcEnuVONHKgMCBlfEX2P1UdJL/1FjhqMv+dQboNhYu6jWqL4X7yqL00EO4PexRIsK
- 1x55C1utQvOd4C9Qv0Zvs8BrSSBZ9oIK4Ob9Dg6GkAihI2WMgJt+StFNdE9F36NVxPx1
- tNSyFD+KaOcle5oMd6piMzvlDOtIk+NgUby0mZXJGd4us1wvh85/JSpjrucFEqgNld+w
- 6RcA==
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=jVvuY+Jzt8pGFMoVnmOYI2QkdZO+a0eyNDWjvcjviSQ=;
+ b=z24IJR2PAnFRr0IjNd9SzpeQIjpENZmnDT8KzGXmGo7FMBjcKtakqD5E81VrGuE9SR
+ jfB6QfjXZ6Tr/p+LCGeB+jC8atpDz32hjl7hweA3AldTI8Fmsb2WmUuZInVeCIssmGwY
+ 3Low0+iJae3vVkBuagFRrWyQ3CTO5tz2A4scG9M3EgaokcRprmMfMi4vJWEsMo/Jm/qq
+ dhtWk2znVkfvFE5d363Fmn9opTB+Y2v93EmSxlh1A7+PulHhFs3GoR6dc/fwo3GZHDQZ
+ Tle4ea2oYPe18WA9sxSWYLUwEFeYMCc9AO8wERd2d9XPf9SdySnpnTXR50AQuVke/CVq
+ 2mFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=ip4KEjVLLKRVcZUW4AQBk0o8qmfw5kao7ssl/5wEla8=;
- b=BESpWXC3uMy+dwhKzxOpsR9aw39DxcZaxnKoT7VUPcqeT63RdGIeznJRVoUxoMeE2k
- un7VLFLdpdR7pOZYZcbvWM5EVi26VbaEbLf87SojtCOPEPIOhz7MNTH3cWpMjF90Libo
- DoyOM3fZ+v0cvDwTH1qFlHbk0UpjbvUZBtZBmcRioF2atV514viNmNIrLxCkxWXhODVl
- QlVfV2tKu9KaW1qWBLyeyvhv4WdgTynWx7IaDxVGQ94fZkRxSiJ5KQ9Y0OSV0X2FitZy
- koLswJFocSQkDD1wRGHg5MW4F5ur1aAyPVY5MxeWL8Wmy5nN8QBumPUHujUr+iicyoWF
- MRqw==
-X-Gm-Message-State: AOAM533ZctoMg9ZFUUznhZt/izRcoVe+vt9dOAcehi9HjVL/zI/s9ob1
- DIKwfhmkzqLMOloojzUa2IL7oVqwQtMHPOc428zmxpfq+heVFfub
-X-Google-Smtp-Source: ABdhPJxwQrkWJmGgV0kSiCWLkwo4bstHqq0Mb3pM/5N/Bge3JMUCGXi3O5MWlruRxNxo/B3VlVOVbddCXtjDGuZB94g=
-X-Received: by 2002:a25:8e0a:: with SMTP id p10mr13546802ybl.239.1643400777321; 
- Fri, 28 Jan 2022 12:12:57 -0800 (PST)
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=jVvuY+Jzt8pGFMoVnmOYI2QkdZO+a0eyNDWjvcjviSQ=;
+ b=L5Qq/r7G9MjRhrDibSfNImZh6e+AKXsXi2aB/6uK6WehRWy8I9Ph1AeLMZMVlLRAfY
+ S4y8G5/SNlS0KIz6lixbw5L/WLf58q/Dgxa5kfUp1FeJ+DM7sA3d44WLDl+TIP61NJmp
+ 6JCYU6vF8zWd9lW5Fj6jI1/2LI7FNnqt9gLKG4vw7XUV3quGzQvqR3wPfZTBERJ2A2uU
+ EFgbVTRqWOUa2gn77Q8rznHTgmhUyVBEk4QIcIubm4gJ0z/0qszziQAt6CwZ7/kb/wZG
+ ehlu/6sMb8siZS6U1aVEWUQbI29lec0zG6JxO9ibvf4oGbuQu0NHsXtYLwy//sY81InY
+ b1Ow==
+X-Gm-Message-State: AOAM530XABiK5AHbvwe6l4Nbwp9JltuFbH6I7LiebEH6GrMWZO2jNJuO
+ CuzDfKBkAFSCA7tR6C6k7Trn4xXLmNeOHa2giGrXPqdWtizIsg==
+X-Google-Smtp-Source: ABdhPJx5DrZyU9Mq1tPnYBTZyWQA6lJkQyyJBpKCbl82Emrpe/AJnC7+JOEUa6InpF1ecPntFzoAFVtYsvZ4k1G4ghk=
+X-Received: by 2002:a25:7cc6:: with SMTP id
+ x189mr13912721ybc.642.1643400965073; 
+ Fri, 28 Jan 2022 12:16:05 -0800 (PST)
 MIME-Version: 1.0
+References: <CAJCQCtR+4STKn8kBJF5ur7KJ-xZch2vtggPNsLw0wXz10MKbJQ@mail.gmail.com>
+In-Reply-To: <CAJCQCtR+4STKn8kBJF5ur7KJ-xZch2vtggPNsLw0wXz10MKbJQ@mail.gmail.com>
 From: Chris Murphy <lists@colorremedies.com>
-Date: Fri, 28 Jan 2022 13:12:41 -0700
-Message-ID: <CAJCQCtR+4STKn8kBJF5ur7KJ-xZch2vtggPNsLw0wXz10MKbJQ@mail.gmail.com>
-Subject: search by partition type guid supported?
+Date: Fri, 28 Jan 2022 13:15:49 -0700
+Message-ID: <CAJCQCtQtCSWjGgVG6Y7fahWWpvZ=6mQOo29OODBhc0kUyZBgDA@mail.gmail.com>
+Subject: Re: search by partition type guid supported?
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::b30
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::b2e
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b30;
- envelope-from=chris@colorremedies.com; helo=mail-yb1-xb30.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b2e;
+ envelope-from=chris@colorremedies.com; helo=mail-yb1-xb2e.google.com
 X-Spam_score_int: 8
 X-Spam_score: 0.8
 X-Spam_bar: /
@@ -69,33 +73,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Jan 2022 20:13:07 -0000
+X-List-Received-Date: Fri, 28 Jan 2022 20:16:24 -0000
 
-Hi,
-
-I'm wondering if GRUB already has support for, or would consider
-supporting, searching for GRUB root by partition type GUID rather than
-by filesystem GUID.
-
-e.g. instead of
-search --no-floppy --fs-uuid --set=dev 20681947-2a83-451e-82dd-28e6beee18bb
-
-do
-
-search --no-floppy --type-uuid --set=dev bc13c2ff-59e6-4262-a352-b275fd6f7172
-
-Where bc13c2ff... is the partition type code for XBOOTLDR as defined
-in both the Discoverable Partitions and Boot Loader specifications.
-
-https://systemd.io/BOOT_LOADER_SPECIFICATION/
-https://systemd.io/DISCOVERABLE_PARTITIONS/
-
-The goal is to make grub.cfg much more generic and portable, searching
-by partition types rather than by specific and unique file system or
-partition UUIDs.
+Forgot to mention, I do see GRUB knows about "BIOS boot" partition
+type guid, when it comes to the grub-install command. But I'm not sure
+if GRUB as a concept of doing a search by arbitrary partition type
+codes.
 
 Thanks,
 
--- 
 Chris Murphy
 
