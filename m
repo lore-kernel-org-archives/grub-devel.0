@@ -1,52 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nDmyb-0002Sr-RE
-	for mharc-grub-devel@gnu.org; Sat, 29 Jan 2022 07:37:10 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:38254)
+	id 1nDngo-0003hJ-Ap
+	for mharc-grub-devel@gnu.org; Sat, 29 Jan 2022 08:22:52 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:45514)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1nDmya-0002Rl-CY
- for grub-devel@gnu.org; Sat, 29 Jan 2022 07:37:08 -0500
-Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120]:39146)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nDngJ-0003ee-Ck
+ for grub-devel@gnu.org; Sat, 29 Jan 2022 08:22:29 -0500
+Received: from mail-4317.proton.ch ([185.70.43.17]:47584)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1nDmyV-0001W6-UT
- for grub-devel@gnu.org; Sat, 29 Jan 2022 07:37:08 -0500
-Received: from workstation5.fritz.box
- (ip-088-152-144-107.um26.pools.vodafone-ip.de [88.152.144.107])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id 43CA34007B; 
- Sat, 29 Jan 2022 12:36:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1643459819;
- bh=03C1qGV6Ezo/ZXhg9Ldn9FrBD82UlMe0oOq93/zcL+E=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=cfW11ExAlG24AXtCqaj6rVxP3l3BIdMThs4oTYOOgNLiMXzqeyaXNJ3WmqUdEfl8I
- wu0UqZAYs/myuE39JVLU1QgWUKwhxg2ZKNOZpSiZZceSIsRVb5W+2q/yFN6uxXV6Ge
- NnpD/5SU6xC3clHpuVc3FsfQDvzRWHINp7AYfoSmjYabBGTGBbhYn3M1m5f4VewaWc
- 1XwK6HrAjazjJvR0LVEbuFXVqCHAEGroFVJydoIx7m30jQWWzPf03cwvNobYQAh4gK
- QJKwCFFZ1o9N+WEQ0ggYnY3HDCAJlrEvm4qVyxqlvjF0/Haf50azetyRrAX2szcfOF
- 4IiDT87YO31BQ==
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: GRUB development <grub-devel@gnu.org>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Subject: [PATCH] riscv: adjust -march flags for binutils 2.38
-Date: Sat, 29 Jan 2022 13:36:55 +0100
-Message-Id: <20220129123655.190636-1-heinrich.schuchardt@canonical.com>
-X-Mailer: git-send-email 2.33.1
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nDngC-0000Ug-MK
+ for grub-devel@gnu.org; Sat, 29 Jan 2022 08:22:18 -0500
+Date: Sat, 29 Jan 2022 13:22:05 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
+ s=protonmail2; t=1643462526;
+ bh=axsxipYWzuaaake3QtCstC6hsytFLHVEX5HPzft4UpM=;
+ h=Date:To:From:Reply-To:Subject:Message-ID:In-Reply-To:References:
+ From:To:Cc;
+ b=JmrjiMrPY9EKM4tQE02HNggYIwWeBcOvpMbemb/l8YHRwRG3TofzOLyjnaRRJFdOT
+ eLQXX5VRh/Ez+bX693Y6XT5fkIr8Wqy2jeOS4ii3u/E9QV+522/kk24ko5aB1tqWBD
+ loMvuojBCuBHQ41bfWmhcLdObHfhB4VsD+DEVae3XqfGC9TZAOGqXCG7ySZb/0w/TS
+ uvAGXpvlghz5ClHBCBiGg/3vLoW47B3aiupuoc9vZQtzvvu8jmvUSpz6IMRnXYiPeg
+ 2nH59/Li6/nH+PeJn69Xf2p/fDWr5jvhh55o2ObbBSifOn1brbBsfHON8zLnZr3y35
+ AQUzSyTDloDHQ==
+To: The development of GNU GRUB <grub-devel@gnu.org>
+From: Maxim Fomin <maxim@fomin.one>
+Reply-To: Maxim Fomin <maxim@fomin.one>
+Subject: search by partition type guid supported?
+Message-ID: <-SyCad71bO6B_qsp9x9zu4Jp8Q53xZfbSYEVMy_7f7Z4Zj4iMujDXJruyNnr0MTi7yVfwnTG8E3YFzfP3xT8S5JPPyvXz9zi1_UG7OkYWTM=@fomin.one>
+In-Reply-To: <CAJCQCtR+4STKn8kBJF5ur7KJ-xZch2vtggPNsLw0wXz10MKbJQ@mail.gmail.com>
+References: <CAJCQCtR+4STKn8kBJF5ur7KJ-xZch2vtggPNsLw0wXz10MKbJQ@mail.gmail.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.120;
- envelope-from=heinrich.schuchardt@canonical.com;
- helo=smtp-relay-canonical-0.canonical.com
-X-Spam_score_int: -45
-X-Spam_score: -4.6
-X-Spam_bar: ----
-X-Spam_report: (-4.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.167,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.70.43.17; envelope-from=maxim@fomin.one;
+ helo=mail-4317.proton.ch
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -60,47 +52,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Jan 2022 12:37:08 -0000
+X-List-Received-Date: Sat, 29 Jan 2022 13:22:38 -0000
 
-As of version 2.38 binutils defaults to ISA specification version
-2019-12-13. This version of the specification has has separated the
-the csr read/write (csrr*/csrw*) instructions and the fence.i from
-the I extension and put them into separate Zicsr and Zifencei
-extensions.
+Hi,
 
-This implies that we have to adjust the -march flag passed to the
-compiler accordingly.
+It seems that grub 'search' command does not work with gpt partition type c=
+odes. However search for partition *type* uuid (unlike unique partition uui=
+d) can result in two or more devices in multiboot environment - this leaves=
+ the question how to choose among them. Except this, I think adding support=
+ for 'search' command is easy, but grub developers may not agree that this =
+feature is usefull.
 
-Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
----
- configure.ac | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/configure.ac b/configure.ac
-index 7517fc49d..7b094a63d 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -852,11 +852,19 @@ if test x"$platform" != xemu ; then
-        CFLAGS="$TARGET_CFLAGS -march=rv32imac -mabi=ilp32 -Werror"
-        AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
- 		         [grub_cv_target_cc_soft_float="-march=rv32imac -mabi=ilp32"], [])
-+       # ISA spec version 20191213 factored out extensions Zicsr and Zifencei
-+       CFLAGS="$TARGET_CFLAGS -march=rv32imac_zicsr_zifencei -mabi=ilp32 -Werror"
-+       AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-+		         [grub_cv_target_cc_soft_float="-march=rv32imac_zicsr_zifencei -mabi=ilp32"], [])
-     fi
-     if test "x$target_cpu" = xriscv64; then
-        CFLAGS="$TARGET_CFLAGS -march=rv64imac -mabi=lp64 -Werror"
-        AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
- 		         [grub_cv_target_cc_soft_float="-march=rv64imac -mabi=lp64"], [])
-+       # ISA spec version 20191213 factored out extensions Zicsr and Zifencei
-+       CFLAGS="$TARGET_CFLAGS -march=rv64imac_zicsr_zifencei -mabi=lp64 -Werror"
-+       AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-+		         [grub_cv_target_cc_soft_float="-march=rv64imac_zicsr_zifencei -mabi=lp64"], [])
-     fi
-     if test "x$target_cpu" = xia64; then
-        CFLAGS="$TARGET_CFLAGS -mno-inline-float-divide -mno-inline-sqrt -Werror"
--- 
-2.33.1
-
+Best regards,
+Maxim Fomin
 
