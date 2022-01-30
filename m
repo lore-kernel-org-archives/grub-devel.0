@@ -1,72 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nEAMF-00047z-P8
-	for mharc-grub-devel@gnu.org; Sun, 30 Jan 2022 08:35:07 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52808)
+	id 1nEAN5-0004Pz-8x
+	for mharc-grub-devel@gnu.org; Sun, 30 Jan 2022 08:35:59 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52876)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1nEAMD-00046m-Nf
- for grub-devel@gnu.org; Sun, 30 Jan 2022 08:35:06 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:20704)
+ id 1nEAN1-0004Lc-CO
+ for grub-devel@gnu.org; Sun, 30 Jan 2022 08:35:57 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:60672)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1nEAMA-00040n-2l
- for grub-devel@gnu.org; Sun, 30 Jan 2022 08:35:04 -0500
+ id 1nEAMy-0004J2-LX
+ for grub-devel@gnu.org; Sun, 30 Jan 2022 08:35:53 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1643549700;
+ s=mimecast20190719; t=1643549751;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=J9NVhnA5z/A9DHQdUFa623/SvWtdkWAfn2a584HdMw0=;
- b=gPkhIgrOyKFzHXi6KES+mIWzcQ4rFKLwhgQTeSraD7jqvU55w+/y1fPmVFtoX3AcFwOAcE
- AmBwjwx6++31XK0YNxjOi7QnaemiFJRBHsAW38prQfAeQXXSRg0gwlGnSRG7a7bMD1lO0k
- fcGonEJeW0pjZ1Pa0NWVsxE9i4hS6FQ=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=qAaXss4O+nSVFPAGoluwNU0C9/tXHzujdP4rx5HqYCs=;
+ b=b7k2w0CJk7mu+RKvuHBgdgS6G2jnmpHKLAmErAjO3zuyz7aAsPqTouWckIsLReNsb/CbcT
+ LTXeoN2UYc1Ff3szSBZdIgZEtXwuJ8d1ybqE3Qhk5Gj+aWZYqTnSzP9aYHbN+nGh6TjyE7
+ 7yztY1Iivt3ZCPblSIjO/QJlxx2S1IE=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-13-_PPho7iQMtidbvIz8duStg-1; Sun, 30 Jan 2022 08:33:37 -0500
-X-MC-Unique: _PPho7iQMtidbvIz8duStg-1
-Received: by mail-wr1-f69.google.com with SMTP id
- o26-20020adfa11a000000b001dd1d3a73c7so3626404wro.21
- for <grub-devel@gnu.org>; Sun, 30 Jan 2022 05:33:36 -0800 (PST)
+ us-mta-452-HCudx-grPhWNO8WomdZI4g-1; Sun, 30 Jan 2022 08:35:50 -0500
+X-MC-Unique: HCudx-grPhWNO8WomdZI4g-1
+Received: by mail-wr1-f72.google.com with SMTP id
+ z1-20020adfbbc1000000b001df54394cebso2821757wrg.20
+ for <grub-devel@gnu.org>; Sun, 30 Jan 2022 05:35:49 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
  :content-language:to:cc:references:from:in-reply-to
  :content-transfer-encoding;
- bh=J9NVhnA5z/A9DHQdUFa623/SvWtdkWAfn2a584HdMw0=;
- b=hVIuWX5iXTi37URdEYasL8Cj3wcfv57g8YOMP3arUP4DpYZoFhhkOIABuGEw/+6P29
- j20e/sB0s/TQKdlIiP3cv+owJqTB7jVbqjb83a/OaeK1wDK7l23tqWfktAU2X+nGikeX
- /qUbCxDHyOodGJC7e+G4J/PMIZlIFYjh78tzAAJMq7wObl15OWgG/eJbu53cPFCqlc/0
- MGDHu180dokrk1NNpuYPkeh36yaD/1jyvHTU3sZ+IOPgcNLhNVSDJeW6PlwPY9RQVEEy
- cOAjhlDy/qsMmsTbFVH/BHtWdYtLuMdkHmOj3YK1XyZGcv9ybfve2mYlsP1mJoDbIdrv
- BHlg==
-X-Gm-Message-State: AOAM533AAI/NIDLy4jnoXhTvjHnqB/UlA/hMGwVe1EIon9MW8I7FPlMd
- LNdkbGLy6D6BqNGEA2lftpD/rSYF9eezWOODTe7xWaVeac5e0SrGMKNyi9AMUlQZMhRdGs0geLu
- Rqe7zfaVQeCg=
-X-Received: by 2002:a05:600c:3b91:: with SMTP id
- n17mr14844767wms.116.1643549615771; 
- Sun, 30 Jan 2022 05:33:35 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJyDZgcepAgsPiMde6SWkmv9G+ye5dD+6ck5hyPyrpjuT44Q39P404B95CLg+s8/y3xAgjsWjg==
-X-Received: by 2002:a05:600c:3b91:: with SMTP id
- n17mr14844755wms.116.1643549615499; 
- Sun, 30 Jan 2022 05:33:35 -0800 (PST)
+ bh=qAaXss4O+nSVFPAGoluwNU0C9/tXHzujdP4rx5HqYCs=;
+ b=pcbRrfQDaFELD5XPqQ3QcfAiQj4jCZKINvY2jb7OzwogCaK0+6jw83wkem9DNz6I0f
+ Oc7VdDULgIx2jhBccGMo9DqPaEawOh6Alx4qNpBycZ30A8YnBidyfW+eLhBfEd5MZSKS
+ Z4uNxTwUm0A3/DUXGx7hjzveCBcPVtBrp0KyHF/ACsBu1XbLF3h/beysSekqePcDEKrx
+ YattJYG+addNqPslxOO+fERjp2DPyjl+MZM2nb7gAatbAr+lC0J0VhSIgqBvj6XOwitF
+ w/S/v4af0u852DqHm5fySWao40uZffPKIsURiazVVpdzy43FvJRMrzTtdTTftYRClzCv
+ fl6Q==
+X-Gm-Message-State: AOAM532vBL5y04OpEDMO6hm4FRuvuCH1ahQOlvh9dVtvon2xavmoNODQ
+ 96fY0KjTvF3Lm4y175iIRdzXjdGmyVkstYz4IMvOpRpNx5P3m5kb401lRFiIkxZsKPmWTqhF8nK
+ 5q+drR/XjDPjDEO7mzb5AjdCmoh34eeyUDuDLFWWx5UdGlJ0p/09p1efF30BGEg==
+X-Received: by 2002:adf:9dce:: with SMTP id q14mr13448637wre.395.1643549748865; 
+ Sun, 30 Jan 2022 05:35:48 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJxLBq+cQ2xtwJagXEtQuGn46IMRP3wYp7TU6gvKflwj0AW++4f9SJo1kvWu9k7GMAilsruIgQ==
+X-Received: by 2002:adf:9dce:: with SMTP id q14mr13448621wre.395.1643549748608; 
+ Sun, 30 Jan 2022 05:35:48 -0800 (PST)
 Received: from [192.168.1.102] ([92.176.231.205])
- by smtp.gmail.com with ESMTPSA id n13sm8969803wrv.94.2022.01.30.05.33.34
+ by smtp.gmail.com with ESMTPSA id m28sm3560095wms.34.2022.01.30.05.35.47
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 30 Jan 2022 05:33:35 -0800 (PST)
-Message-ID: <72311e14-916c-82d3-588e-ae62c91998e4@redhat.com>
-Date: Sun, 30 Jan 2022 14:33:33 +0100
+ Sun, 30 Jan 2022 05:35:48 -0800 (PST)
+Message-ID: <761420ab-d5ce-15ee-4ab7-a9e1a2627cd5@redhat.com>
+Date: Sun, 30 Jan 2022 14:35:46 +0100
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
  Thunderbird/91.5.0
-Subject: Re: [PATCH 1/2] EFI: console: Do not set colorstate until the first
- text output
-To: Hans de Goede <hdegoede@redhat.com>, grub-devel@gnu.org
+Subject: Re: [PATCH 2/2] EFI: console: Do not set cursor until the first text
+ output
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Hans de Goede <hdegoede@redhat.com>
 Cc: Robbie Harwood <rharwood@redhat.com>
 References: <20220128114349.87480-1-hdegoede@redhat.com>
+ <20220128114349.87480-2-hdegoede@redhat.com>
 From: Javier Martinez Canillas <javierm@redhat.com>
-In-Reply-To: <20220128114349.87480-1-hdegoede@redhat.com>
+In-Reply-To: <20220128114349.87480-2-hdegoede@redhat.com>
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
 X-Mimecast-Spam-Score: 0
@@ -96,61 +96,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Jan 2022 13:35:06 -0000
-
-Hello Hans,
-
-Thanks for the patch.
+X-List-Received-Date: Sun, 30 Jan 2022 13:35:57 -0000
 
 On 1/28/22 12:43, Hans de Goede wrote:
-> GRUB_MOD_INIT(normal) does an unconditional:
+> To allow flickerfree boot the EFI console code does not call
+> grub_efi_set_text_mode (1) until some text is actually output.
 > 
-> grub_env_set ("color_normal", "light-gray/black");
+> Depending on if the output text is because of an error loading
+> e.g. the .cfg file; or because of showing the menu the cursor needs
+> to be on or off when the first text is shown.
 > 
-> which triggers a grub_term_setcolorstate() call. The original version
-> of the "efi/console: Do not set text-mode until we actually need it" patch:
-> https://lists.gnu.org/archive/html/grub-devel/2018-03/msg00125.html
+> So far the cursor was hardcoded to being on, but this is causing
+> drawing artifacts + slow drawing of the menu as reported here:
+> https://bugzilla.redhat.com/show_bug.cgi?id=1946969
 > 
-> Protected against this by caching the requested state in
-> grub_console_setcolorstate () and then only applying it when the first
-> text output actually happens. During refactoring to move the
-> grub_console_setcolorstate () up higher in the grub-core/term/efi/console.c
-> file the code to cache the color-state + bail early was accidentally
-> dropped.
+> Handle the cursorstate in the same way as the colorstate to fix this,
+> when no text has been output yet, just cache the cursorstate and
+> then use the last set value when the first text is output.
 > 
-> Restore the cache the color-state + bail early behavior from the original.
-> 
-> Cc: Javier Martinez Canillas <javierm@redhat.com>
 > Fixes: 2d7c3abd871f ("efi/console: Do not set text-mode until we actually need it")
 > Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 > ---
->  grub-core/term/efi/console.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
-> index 2f1ae85ba..c44b2ac31 100644
-> --- a/grub-core/term/efi/console.c
-> +++ b/grub-core/term/efi/console.c
-> @@ -82,6 +82,16 @@ grub_console_setcolorstate (struct grub_term_output *term
->  {
->    grub_efi_simple_text_output_interface_t *o;
->  
-> +  if (grub_efi_is_finished || text_mode != GRUB_TEXT_MODE_AVAILABLE)
-> +    {
-> +      /*
-> +       * Cache colorstate changes before the first text-output, this avoids
-> +       * "color_normal" environment writes causing a switch to textmode.
-> +       */
-> +      text_colorstate = state;
-> +      return;
-> +    }
-> +
->    if (grub_efi_is_finished)
->      return;
->
-
-Indeed, sorry for messing this when addressing the concerns raised by
-Daniel in your original patch. The fix looks good to me.
 
 Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 
