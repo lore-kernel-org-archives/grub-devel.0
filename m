@@ -1,88 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nEAN5-0004Pz-8x
-	for mharc-grub-devel@gnu.org; Sun, 30 Jan 2022 08:35:59 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52876)
+	id 1nEG5e-00037k-MK
+	for mharc-grub-devel@gnu.org; Sun, 30 Jan 2022 14:42:22 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:42922)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1nEAN1-0004Lc-CO
- for grub-devel@gnu.org; Sun, 30 Jan 2022 08:35:57 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:60672)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nEG5Y-00035u-Pp
+ for grub-devel@gnu.org; Sun, 30 Jan 2022 14:42:20 -0500
+Received: from mail-4317.proton.ch ([185.70.43.17]:50161)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1nEAMy-0004J2-LX
- for grub-devel@gnu.org; Sun, 30 Jan 2022 08:35:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1643549751;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=qAaXss4O+nSVFPAGoluwNU0C9/tXHzujdP4rx5HqYCs=;
- b=b7k2w0CJk7mu+RKvuHBgdgS6G2jnmpHKLAmErAjO3zuyz7aAsPqTouWckIsLReNsb/CbcT
- LTXeoN2UYc1Ff3szSBZdIgZEtXwuJ8d1ybqE3Qhk5Gj+aWZYqTnSzP9aYHbN+nGh6TjyE7
- 7yztY1Iivt3ZCPblSIjO/QJlxx2S1IE=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-452-HCudx-grPhWNO8WomdZI4g-1; Sun, 30 Jan 2022 08:35:50 -0500
-X-MC-Unique: HCudx-grPhWNO8WomdZI4g-1
-Received: by mail-wr1-f72.google.com with SMTP id
- z1-20020adfbbc1000000b001df54394cebso2821757wrg.20
- for <grub-devel@gnu.org>; Sun, 30 Jan 2022 05:35:49 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
- :content-language:to:cc:references:from:in-reply-to
- :content-transfer-encoding;
- bh=qAaXss4O+nSVFPAGoluwNU0C9/tXHzujdP4rx5HqYCs=;
- b=pcbRrfQDaFELD5XPqQ3QcfAiQj4jCZKINvY2jb7OzwogCaK0+6jw83wkem9DNz6I0f
- Oc7VdDULgIx2jhBccGMo9DqPaEawOh6Alx4qNpBycZ30A8YnBidyfW+eLhBfEd5MZSKS
- Z4uNxTwUm0A3/DUXGx7hjzveCBcPVtBrp0KyHF/ACsBu1XbLF3h/beysSekqePcDEKrx
- YattJYG+addNqPslxOO+fERjp2DPyjl+MZM2nb7gAatbAr+lC0J0VhSIgqBvj6XOwitF
- w/S/v4af0u852DqHm5fySWao40uZffPKIsURiazVVpdzy43FvJRMrzTtdTTftYRClzCv
- fl6Q==
-X-Gm-Message-State: AOAM532vBL5y04OpEDMO6hm4FRuvuCH1ahQOlvh9dVtvon2xavmoNODQ
- 96fY0KjTvF3Lm4y175iIRdzXjdGmyVkstYz4IMvOpRpNx5P3m5kb401lRFiIkxZsKPmWTqhF8nK
- 5q+drR/XjDPjDEO7mzb5AjdCmoh34eeyUDuDLFWWx5UdGlJ0p/09p1efF30BGEg==
-X-Received: by 2002:adf:9dce:: with SMTP id q14mr13448637wre.395.1643549748865; 
- Sun, 30 Jan 2022 05:35:48 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJxLBq+cQ2xtwJagXEtQuGn46IMRP3wYp7TU6gvKflwj0AW++4f9SJo1kvWu9k7GMAilsruIgQ==
-X-Received: by 2002:adf:9dce:: with SMTP id q14mr13448621wre.395.1643549748608; 
- Sun, 30 Jan 2022 05:35:48 -0800 (PST)
-Received: from [192.168.1.102] ([92.176.231.205])
- by smtp.gmail.com with ESMTPSA id m28sm3560095wms.34.2022.01.30.05.35.47
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 30 Jan 2022 05:35:48 -0800 (PST)
-Message-ID: <761420ab-d5ce-15ee-4ab7-a9e1a2627cd5@redhat.com>
-Date: Sun, 30 Jan 2022 14:35:46 +0100
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nEG5U-0002gR-GC
+ for grub-devel@gnu.org; Sun, 30 Jan 2022 14:42:15 -0500
+Date: Sun, 30 Jan 2022 19:41:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
+ s=protonmail2; t=1643571669;
+ bh=zbZ3Me/UGD8LqZMII6n4ihauaxDHmBAp4A5bBHMM4gM=;
+ h=Date:To:From:Reply-To:Subject:Message-ID:From:To:Cc;
+ b=h7SrifnfE9Hw8JITVeijYFgcHv8vIgdk4i1d8DNgJcPcY24EzI6Nc4LvMD4KEvBiL
+ ciJl9Wp4lNurSOJtpTSspZG0XiLbWa/oBM2UVRYwS90k4DV7siFPkxr1paOGztJ35h
+ mbU2SpMils3cvTp+h0blPXrR2zd4mlDPnEdqRsbRAML48lV1lH63UksIq8JtJ9TyPu
+ l3GJVw4bwG0lC3QimNsonDVxc4LqCxKrs/655WkDVeylB5LyYdlvRgGC/3Fck6G/I+
+ DR7dFtJcUvmf076IQXNfXn89H/nIoWrUJ4etC5PEKPGT55UK/Imj3teaW965DQ4US0
+ S+hhUGnDOUV6w==
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: Maxim Fomin <maxim@fomin.one>
+Reply-To: Maxim Fomin <maxim@fomin.one>
+Subject: [PATCH 2/2] plainmount: Document new command syntax and options.
+Message-ID: <yLrbbNh3MfTiaLPQAyH4mp0ECxc4d1_LgKVz8DFRqzadsPlvbnJdJ2hTQerVplZQLNN0kXWfNbnwN8M5p57nnE5dP7VU2zd3eBPo9hKs8qY=@fomin.one>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.5.0
-Subject: Re: [PATCH 2/2] EFI: console: Do not set cursor until the first text
- output
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Hans de Goede <hdegoede@redhat.com>
-Cc: Robbie Harwood <rharwood@redhat.com>
-References: <20220128114349.87480-1-hdegoede@redhat.com>
- <20220128114349.87480-2-hdegoede@redhat.com>
-From: Javier Martinez Canillas <javierm@redhat.com>
-In-Reply-To: <20220128114349.87480-2-hdegoede@redhat.com>
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.70.43.17; envelope-from=maxim@fomin.one;
+ helo=mail-4317.proton.ch
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.098,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -96,34 +49,120 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Jan 2022 13:35:57 -0000
+X-List-Received-Date: Sun, 30 Jan 2022 19:42:21 -0000
 
-On 1/28/22 12:43, Hans de Goede wrote:
-> To allow flickerfree boot the EFI console code does not call
-> grub_efi_set_text_mode (1) until some text is actually output.
-> 
-> Depending on if the output text is because of an error loading
-> e.g. the .cfg file; or because of showing the menu the cursor needs
-> to be on or off when the first text is shown.
-> 
-> So far the cursor was hardcoded to being on, but this is causing
-> drawing artifacts + slow drawing of the menu as reported here:
-> https://bugzilla.redhat.com/show_bug.cgi?id=1946969
-> 
-> Handle the cursorstate in the same way as the colorstate to fix this,
-> when no text has been output yet, just cache the cursorstate and
-> then use the last set value when the first text is output.
-> 
-> Fixes: 2d7c3abd871f ("efi/console: Do not set text-mode until we actually need it")
-> Signed-off-by: Hans de Goede <hdegoede@redhat.com>
-> ---
+---
+ docs/grub.texi | 52 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+diff --git a/docs/grub.texi b/docs/grub.texi
+index a72d73ce3..6ce280389 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4031,6 +4031,7 @@ you forget a command, you can run the command @comman=
+d{help}
+ * parttool::                    Modify partition table entries
+ * password::                    Set a clear-text password
+ * password_pbkdf2::             Set a hashed password
++* plainmount::                  Open device encrypted in plain mode.
+ * play::                        Play a tune
+ * probe::                       Retrieve device info
+ * rdmsr::                       Read values from model-specific registers
+@@ -4323,6 +4324,9 @@ function is supported, as Argon2 is not yet supported=
+.
 
-Best regards,
--- 
-Javier Martinez Canillas
-Linux Engineering
-Red Hat
+ Also, note that, unlike filesystem UUIDs, UUIDs for encrypted devices must=
+ be
+ specified without dash separators.
++
++Support for plain encryption mode (plain dm-crypt) is provided via separat=
+e
++plainmount command.
+ @end deffn
+
+ @node cutmem
+@@ -4889,6 +4893,54 @@ to generate password hashes.  @xref{Security}.
+ @end deffn
+
+
++@node plainmount
++@subsection plainmount
++
++@deffn Command plainmount device [@option{-h} hash] [@option{-c} cipher] [=
+@option{-s} key size] [@option{-o} offset] [@option{-z} disk sector size] [=
+@option{-d} keyfile] [@option{-O} keyfile offset] [@option{-l} keyfile size=
+]
++
++Setup access to encrypted in plain mode device. Arguments @var{device} and
++@var{keyfile} can be real device names (like hd0,gpt1) or UUIDs. Note, onl=
+y
++GPT partition unique UUIDs (different from type UUID) are supported. Unlik=
+e
++cryptomount syntax, plainmount accepts UUIDs with dash separators. Keyfile
++can be a regular file or some device block (segment). The length of the ke=
+y
++from either keyfile or device block is limited by @option{-O} (offset of
++block from device start) and @option{-l} (key length) options and cannot b=
+e
++larger than cryptomount limit (currently 128 bytes). Attempts to use longe=
+r
++key (for example, specifying large file or device without option @option{-=
+l}
++option) will result in error.
++
++If option @option{-d} is not given, then password is requested interactive=
+ly
++(only one attempt is given) and options @option{-O} and @option {-l} are
++ignored. Provided password is hashed with hash specified by option @option=
+{-h}.
++If keyfile or device block is provided, hash option is ignored.
++
++Options @option{-c}, @option{-h} and @option{-s} have default values
++aes-cbc-essiv:sha256, ripemd160 and 256 bits respectively. In general, any
++plainmount error (not related to failure to find specified disk and keyfil=
+e) is
++caused by mismatch between version of key size and cipher or hash.
++
++Option @option{-z} determines encrypted disk block size and can be 512 (de=
+fault)
++or 1024, 2048, 4096. Disk sector size in plain mode is set at encryption
++time. Attempt to decrypt already created device with diffferent sector siz=
+e will
++result in error.
++
++Options @option{-o} and @option{-O} must be specified as 512 byte blocks,
++irrespective of whether underlying encrypted disk has 4096 byte sectors. T=
+hese
++options are used only to specify the length of the offset and do not impac=
+t
++@option{-z} option.
++
++Options @option{-s} and @option{-l} must be specified in bits.
++
++Note, all these arguments (cipher, hash, key size, disk offset and disk se=
+ctor
++size) must match those which were used to setup encrypted device in plain =
+mode.
++If any of options does not match those used during initial encryption, pla=
+inmount
++will return garbage data and GRUB will report that filesystem of opened di=
+sk is
++unknown. Decrypted disks are named as (cryptoX) and have linear numeration=
+ with
++other decrypted devices opened by cryptodisk. If encrypted disk hosts some=
+ high
++level abstraction (like LVM2 or MDRAID) it will be created under separate =
+name.
++@end deffn
++
++
+ @node play
+ @subsection play
+
+--
+2.35.1
+
+
+
 
 
