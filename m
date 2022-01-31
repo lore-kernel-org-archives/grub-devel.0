@@ -1,78 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nEbfK-00020q-MP
-	for mharc-grub-devel@gnu.org; Mon, 31 Jan 2022 13:44:45 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:44674)
+	id 1nEdVz-0001tD-EW
+	for mharc-grub-devel@gnu.org; Mon, 31 Jan 2022 15:43:07 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:54402)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nEbfB-0001xM-CA
- for grub-devel@gnu.org; Mon, 31 Jan 2022 13:44:29 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:52275)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nEbf8-0005yN-1H
- for grub-devel@gnu.org; Mon, 31 Jan 2022 13:44:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1643654664;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=9HH++4D/R1tBmvGlEDLnUb6VVtFO91YvImgjH7yBBKg=;
- b=BPRD0/qJQCzyJtwQMpLHgU+cyYOnmTURQLslorEkiP53BlTCHAqVtbJ0JkNsTSP7ESRgco
- l++BFyC46afF1F8vFMS4niXdMTtMfF2s8VyEp0m/5bqPfJWiZs3ImcdC11iAd/3tTGJ8I3
- 3qEx1iYl/NtXpKjoF9iUbQ6rac3rwNY=
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-556-SChQMPeiMDWlMzx4OFyUvg-1; Mon, 31 Jan 2022 13:44:22 -0500
-X-MC-Unique: SChQMPeiMDWlMzx4OFyUvg-1
-Received: by mail-qt1-f197.google.com with SMTP id
- 4-20020ac85744000000b002b2f329efc2so11025030qtx.12
- for <grub-devel@gnu.org>; Mon, 31 Jan 2022 10:44:22 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nEdVr-0001mh-RQ
+ for grub-devel@gnu.org; Mon, 31 Jan 2022 15:43:03 -0500
+Received: from [2607:f8b0:4864:20::82f] (port=40852
+ helo=mail-qt1-x82f.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nEdVo-0001En-TY
+ for grub-devel@gnu.org; Mon, 31 Jan 2022 15:42:59 -0500
+Received: by mail-qt1-x82f.google.com with SMTP id v5so12574150qto.7
+ for <grub-devel@gnu.org>; Mon, 31 Jan 2022 12:42:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=n4Fzb5fMrNSYub+k27N1BQlJ/zVg7+dkBTY7hJ9hksM=;
+ b=oQkUVQ6WKPQUNPjEfxH8CSjmf8r4ggLJZkBYJ/60ACLT/G3favjyrh7E+PDMCndWBn
+ hmPo8eKdVQDgu/4UnLY5+ngsK3aDiigisaOGZ2X+nf+Waeuv6fofNlBuroDcrDZ2AcTV
+ yjgRJpAJEY0yYq1DxCb84/BY7wjuxOXbgaV1BCgx4Ob/tgnvToJkAM0OjNi3sFcypG7N
+ hDXg4QQpgz5DDcieREpQq2YFGxAUiKrpLu7NjrW3v3TnC0cbAteaozteI0x0R8ryCaGI
+ aHcsfzo6BYBbNl63rJLJIg5ZL5L4fWhSEDgUQ4SubLJ9pGx0u3aw4e1srE63awYehcJG
+ J0Dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=9HH++4D/R1tBmvGlEDLnUb6VVtFO91YvImgjH7yBBKg=;
- b=FOerOHB634dDtYXspStZSVGzbmcM97u63qf+OJbkXaFIRy+Q8U+b+gv1SmQGWUBk0o
- SUxBrCgTypSfm0lX6XCoV2NHoOQBjqZHX+KOZe4JLj1Nuqq6AJy6pAm2PNLj+gkjra3N
- LVREomch/WLvfQmXeGqGE8zW47B7WfY1EasUZdRGPz4D9EQRaYyvNP/2eUBDDzKC9eBw
- Ii8rF2BY/5EwqxW/2qGKd1uegHx0EpUdoZZ9StN9gdTpuIApC0j0QN8/gNYajgShui9a
- U9/FbLVwvZKXEmUFUGmUSv5EnBZpjejddc6Szyqe5Sw+9Jzh6rxIA0SafIqedDY4l/Xw
- jCNQ==
-X-Gm-Message-State: AOAM532BjInpEEoQuWF75y/QvY0KSOSOg/RIb6niqbszP4v0FV1zCtG5
- xhN+4XSFRPL6LC9FhbZQySWtFvim4dDgL/GX1WAZdZ4eZP2DwWTSzhuiGqkYpPGGgtnBh5nSdFC
- d/5tdLQeYcLc=
-X-Received: by 2002:ac8:7619:: with SMTP id t25mr16023108qtq.456.1643654661628; 
- Mon, 31 Jan 2022 10:44:21 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJwZ91B84qtUaCo7YGXCPP2ySGhd727c9wUHr2+DlQ8PDXIeAMyQcLXdFatm+Zy9iPQnmPEZ1Q==
-X-Received: by 2002:ac8:7619:: with SMTP id t25mr16023057qtq.456.1643654661039; 
- Mon, 31 Jan 2022 10:44:21 -0800 (PST)
-Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
- by smtp.gmail.com with ESMTPSA id a8sm8431891qti.71.2022.01.31.10.44.20
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=n4Fzb5fMrNSYub+k27N1BQlJ/zVg7+dkBTY7hJ9hksM=;
+ b=mvvt4Ym3DAuGIKyN5C92ZxFg6kx0FVTj7tEI3j+1QdMwXNcxyO5mc8Fhz2vv4TuIY1
+ iFU8pCWsXaiR+PsraGQDYYyyapJjtYBHtIovF+7uZCHLC+e9YUKFMAU14Rn9I6582MXC
+ IDf6pKXjKkTVOU2lPC0UVzUAl8mMm6HWgFPLSsvYOHjkwp6KNUisSGyCEqSa2c89rhnQ
+ 4gFi1453GLdos7BWTBMxrPsw1gywjBFet1wPZZejpobXMtQ4+uQrOyo35pIx0bATYsQ9
+ 7ULN5PdRm96n0aHjjxAXKdRnbRjSDHXMguGVRDcAfA6KzONNo+tOXdLCgPR1BjRf5gVW
+ wG0Q==
+X-Gm-Message-State: AOAM531kGmZB2WXDQj6RG8WzaPJi4I94fQyNJMN74V/twpo/rDPoXmgN
+ e6xtFaoIxh53WbMsndwY3eMHmsxwYePCwg==
+X-Google-Smtp-Source: ABdhPJzh6eejTMCkF+oNhLT0gArV3hC3M6salssDecm/qzpZ4noI7zIMJT843Ps0saASv8vCf5zpYQ==
+X-Received: by 2002:ac8:7f48:: with SMTP id g8mr16496088qtk.465.1643661763453; 
+ Mon, 31 Jan 2022 12:42:43 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
+ by smtp.gmail.com with ESMTPSA id s2sm8640952qks.60.2022.01.31.12.42.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 31 Jan 2022 10:44:20 -0800 (PST)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Javier Martinez Canillas <javierm@redhat.com>, Hans de Goede
- <hdegoede@redhat.com>, grub-devel@gnu.org
-Subject: Re: [PATCH 1/2] EFI: console: Do not set colorstate until the first
- text output
-In-Reply-To: <72311e14-916c-82d3-588e-ae62c91998e4@redhat.com>
-References: <20220128114349.87480-1-hdegoede@redhat.com>
- <72311e14-916c-82d3-588e-ae62c91998e4@redhat.com>
-Date: Mon, 31 Jan 2022 13:44:19 -0500
-Message-ID: <jlgiltzpwxo.fsf@redhat.com>
+ Mon, 31 Jan 2022 12:42:43 -0800 (PST)
+Date: Mon, 31 Jan 2022 14:40:18 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Maxim Fomin <maxim@fomin.one>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 0/2] Support plain encryption mode.
+Message-ID: <20220131144018.7592f807@crass-HP-ZBook-15-G2>
+In-Reply-To: <-gYg2fhNOHhD_BSgH0s5jno5SmqrQC7rpo6mu3cT1I0XzEv5SUsXeyONbFy4g_LouLwZSzn2s0dFhHvvVw9_HNpJPIRp1d3eZCBGXCJPD4g=@fomin.one>
+References: <-gYg2fhNOHhD_BSgH0s5jno5SmqrQC7rpo6mu3cT1I0XzEv5SUsXeyONbFy4g_LouLwZSzn2s0dFhHvvVw9_HNpJPIRp1d3eZCBGXCJPD4g=@fomin.one>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
-X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.088,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82f
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82f;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82f.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -85,101 +81,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Jan 2022 18:44:34 -0000
+X-List-Received-Date: Mon, 31 Jan 2022 20:43:06 -0000
 
---=-=-=
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+On Sun, 30 Jan 2022 19:40:37 +0000
+Maxim Fomin <maxim@fomin.one> wrote:
 
-Javier Martinez Canillas <javierm@redhat.com> writes:
+> This patch adds support for plain encryption mode (plain dm-crypt) via new
+> module/command named 'plainmount'. This is an extension of previous patch
+> (member of crypto enhancement patch series) sent to grub-devel by John Lane.
+> The plain mode patch was fully reworked, the most important changes are:
+> 
+> 1. The code is rewritten as a separate 'plainmount' module and command. This
+> change addresses several issues raised in previous patch discussion: complex
+> implementation and expanding too much cryptomount parameter list. Plainmount
+> module still depends on several functions in cryptodisk module just like LUKS,
+> LUKS2 and geli modules. I tried to minimize link to cryptodisk, but some link
+> is unavoidable.
+> 
+> 2. Plainmount now uses GPT partition unique UUID to point to exact partition.
+> Plain mode does not have special header (as LUKS/LUKS2 does), so it does not
+> have any UUID. Absence of UUID was key issue in discussions of original plain
+> mode patch - without UUID any link like 'hdX,gptY' in grub.cfg can be broken
+> in multiboot setup because hdX can map to different disks each boot.
 
-> Hello Hans,
->
-> Thanks for the patch.
->
-> On 1/28/22 12:43, Hans de Goede wrote:
->> GRUB_MOD_INIT(normal) does an unconditional:
->>=20
->> grub_env_set ("color_normal", "light-gray/black");
->>=20
->> which triggers a grub_term_setcolorstate() call. The original version
->> of the "efi/console: Do not set text-mode until we actually need it" pat=
-ch:
->> https://lists.gnu.org/archive/html/grub-devel/2018-03/msg00125.html
->>=20
->> Protected against this by caching the requested state in
->> grub_console_setcolorstate () and then only applying it when the first
->> text output actually happens. During refactoring to move the
->> grub_console_setcolorstate () up higher in the grub-core/term/efi/consol=
-e.c
->> file the code to cache the color-state + bail early was accidentally
->> dropped.
->>=20
->> Restore the cache the color-state + bail early behavior from the origina=
-l.
->>=20
->> Cc: Javier Martinez Canillas <javierm@redhat.com>
->> Fixes: 2d7c3abd871f ("efi/console: Do not set text-mode until we actuall=
-y need it")
->> Signed-off-by: Hans de Goede <hdegoede@redhat.com>
->> ---
->>  grub-core/term/efi/console.c | 10 ++++++++++
->>  1 file changed, 10 insertions(+)
->>=20
->> diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
->> index 2f1ae85ba..c44b2ac31 100644
->> --- a/grub-core/term/efi/console.c
->> +++ b/grub-core/term/efi/console.c
->> @@ -82,6 +82,16 @@ grub_console_setcolorstate (struct grub_term_output *=
-term
->>  {
->>    grub_efi_simple_text_output_interface_t *o;
->>=20=20
->> +  if (grub_efi_is_finished || text_mode !=3D GRUB_TEXT_MODE_AVAILABLE)
->> +    {
->> +      /*
->> +       * Cache colorstate changes before the first text-output, this av=
-oids
->> +       * "color_normal" environment writes causing a switch to textmode.
->> +       */
->> +      text_colorstate =3D state;
->> +      return;
->> +    }
->> +
->>    if (grub_efi_is_finished)
->>      return;
->>
->
-> Indeed, sorry for messing this when addressing the concerns raised by
-> Daniel in your original patch. The fix looks good to me.
->
-> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+So plain mount can only be used for volumes located on GPT partitions,
+leaving out MBR or any other partitioning format, full-disk encryption,
+and loopback file encryption. I think this is an undesirable and
+unnecessary limitation.
 
-Reviewed-by: Robbie Harwood <rharwood@redhat.com>
+Instead, I suggest assuming the user knows what they are doing in the
+GRUB shell/script and letting them do it. This should not be allowed
+when automatically generating the grub.cfg using GRUB user-space tools.
+GRUB should fail to automagically install to a device hosted on a plain
+encrypted container (unless perhaps an override is given). I suspect
+that this is the default, but worth mentioning.
 
-Be well,
-=2D-Robbie
+> 3. The patch brings support for keyfiles and using disk blocks as a keyfile.
+> This functionality was added in cryptodisk module (and thus was available for
+> plain mode) via other patch from 'crypto enhancement' patch series. Thus all
+> features from original patch series are available in plainmount module (except
+> detached header which is LUKS only feature and multiple password attempts which
+> are undefined in plain mode). The patch also brings support for large blocks
+> (1024/2048/4096 byte).
+> 
+> Some issues are still not resolved. Although the problem with UUID is solved,
+> no changes were made in grub-install or grub-mkconfig. Currently user must
+> manually edit grub.cfg to add plainmount command.
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
+I think this is fine.
 
------BEGIN PGP SIGNATURE-----
+> Also, inserting plainmount
+> in standalone grub does not work because plainmount needs crypto arguments.
+> Theoretically they can be stored somewhere in efi core image - in this case
+> plain mode can be fully supported like LUKS. Currently user must manually edit
+> grub.cfg to use plainmount (or manually type in console). Still, this helps in
+> some use cases (including some complex setup scenarios). Also, except opening
+> plain mode encrypted disks plainmount command can decrypt LUKS volumes if
+> master key is known.
 
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmH4LgMUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEL3Sg//SxFz93ZOqsDB3EFewTxf3CcPkJWP
-acXOgDXReWSl7bbAYUCZGZmIL+Kn3WV/C+RTEX6iJZUzgU0Ay+Er0kdqjdZcJxb2
-bXK+Jj1lZYAMGbEgByARbk86yX9hlaIqnYe3F98/2JqMVCDJv/1jVTr9QxLau0H2
-AglYKJK1aDVv8eD5tEsCqZp11U95io29+kAYWd/1WxfT9SfLjIKuawO5ao0Af3Yl
-jEzRzTNSBWkussV4i6AUbO4BLORNSgJ9PLb3/dWzLy1B9CPLRGyvu34aVYO1YI5s
-gXtAMu9RAdEvoqGU8DylSATLwvBfyOrY/wQ6k8xB5gUTrcLzoSlZkKhBTNBiR++h
-+bgUV+ZIoVS/7ai1WuQKV1fTVgY8OVElbzDNvBSqlD+p+IvoWXEJvicHuEbxmhpO
-T8k/Uw1VyTLsppCT1lqvdlxnsCCJisS7LvecmAf9sXhBmhLJKaPLJZBezLNljjcy
-i4V6qp0bw2hCy0Hhx1p8og2GktkgaB2H170Y/cNiNa2hVrn4zFiSwQ+6fFgHvFM/
-M03a8StyGkV/QCDEgsZQxNtOS+gom5k/WekFrwy9hxeU93tcx76eQIxonsBmEP2q
-mbjltZB9/wbZvXE1Ynau0LRlHcSRVLzyoJjEflnYsDdV9m6UC6a0fhv/0XEVtluY
-VdPX3ArEeRhkXWk=
-=nxL7
------END PGP SIGNATURE-----
---=-=-=--
+On the next iteration of this patch series, please use --thread to git
+format-patch and git send-email.
 
+Glenn
+
+> Maxim Fomin (2):
+>   plainmount: Support decryption of devices encrypted in plain mode.
+>   plainmount: Document new command syntax and options.
+> 
+>  docs/grub.texi              |  52 +++
+>  grub-core/Makefile.core.def |   5 +
+>  grub-core/disk/plainmount.c | 678 ++++++++++++++++++++++++++++++++++++
+>  3 files changed, 735 insertions(+)
+>  create mode 100644 grub-core/disk/plainmount.c
+> 
+> --
+> 2.35.1
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
