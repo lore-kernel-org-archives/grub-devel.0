@@ -1,41 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nEG5i-0003C2-HP
-	for mharc-grub-devel@gnu.org; Sun, 30 Jan 2022 14:42:26 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:42924)
+	id 1nEUeo-0003vn-KL
+	for mharc-grub-devel@gnu.org; Mon, 31 Jan 2022 06:15:38 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:35622)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nEG5Z-00035v-51
- for grub-devel@gnu.org; Sun, 30 Jan 2022 14:42:20 -0500
-Received: from mail-4323.proton.ch ([185.70.43.23]:59311)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nEG5U-0002Oc-FN
- for grub-devel@gnu.org; Sun, 30 Jan 2022 14:42:16 -0500
-Date: Sun, 30 Jan 2022 19:40:37 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
- s=protonmail2; t=1643571638;
- bh=J/oZ/dB9sQzPiaDE0Q7fjWYvpr7AtzlVSjguuQn0rJc=;
- h=Date:To:From:Reply-To:Subject:Message-ID:From:To:Cc;
- b=tycdU3p4PKGZrOP+voXdj77tVfy6oNRSTf2gbYd+PtIBFVvhAKYzC4cqQrlMN+EUG
- xCBZk79ruGCaddD+YsQqT9EaZtfS9043TGXkfKZ8qCTtkQKkPRiMiw1GfQQ4hDe/Dl
- dL7KztLa4+GWoBs4c+Uu3llKwc+XDNAJ0lBjvS2AU/jasWAwmvBeuexiW5ex3va4r2
- 6ZfaLcoueh8JQDvcdV/OL3uche29zKDPWmBHJ21xzirMyKTaU+QYZ11hQmQqTYwVcl
- L0WaWzjGiNPjvZyqSCexUuAuC0Iuc2JKuuDp9m4ZMkvnovl7cznPYsMig2b1FTqGfS
- yFr0O8gYVuEtA==
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-From: Maxim Fomin <maxim@fomin.one>
-Reply-To: Maxim Fomin <maxim@fomin.one>
-Subject: [PATCH 0/2] Support plain encryption mode.
-Message-ID: <-gYg2fhNOHhD_BSgH0s5jno5SmqrQC7rpo6mu3cT1I0XzEv5SUsXeyONbFy4g_LouLwZSzn2s0dFhHvvVw9_HNpJPIRp1d3eZCBGXCJPD4g=@fomin.one>
+ (Exim 4.90_1) (envelope-from <gmazyland@gmail.com>)
+ id 1nEUeX-0003ro-5Z
+ for grub-devel@gnu.org; Mon, 31 Jan 2022 06:15:23 -0500
+Received: from [2a00:1450:4864:20::635] (port=41638
+ helo=mail-ej1-x635.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <gmazyland@gmail.com>)
+ id 1nEUeV-0006Co-Ep
+ for grub-devel@gnu.org; Mon, 31 Jan 2022 06:15:20 -0500
+Received: by mail-ej1-x635.google.com with SMTP id a8so41824441ejc.8
+ for <grub-devel@gnu.org>; Mon, 31 Jan 2022 03:15:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=message-id:date:mime-version:user-agent:subject:content-language:to
+ :references:from:in-reply-to:content-transfer-encoding;
+ bh=FZbvCcOcU8tqyDPDxgVehTEn+xt5cHHkUeOkXO/q8FE=;
+ b=jfo81EHRl3rjlEyE1dIW7qAqD396yik5IZp5L+shkmECDTeYHH7SLAIsKqQSwUA+1I
+ 8vRnhZr6BkzK3PX5i/Ina6HGgN/oYp1/3KXtiq8VbYy4zjnHXRkst3Dg+4WdWYh4Gp7b
+ 4mPHMKnUY4df4PPZMY/e8w2Ec2kMCDynkFO7vf/l+zcWPJ2mRKD6KCOKjw5Ok1c/SiYF
+ PZXNw5NKhY5YBBI/IUxv4bF36TQBzNgIr86u09iDb5o59ocyG/f27XhHxNbXaFaESYGT
+ btthxIg7nEuKkwIouD7wv5orYFPYUyOeLP82jDZBaoPGvOE2TzKjCRgj9yzIGAsnEewT
+ CrDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
+ :content-language:to:references:from:in-reply-to
+ :content-transfer-encoding;
+ bh=FZbvCcOcU8tqyDPDxgVehTEn+xt5cHHkUeOkXO/q8FE=;
+ b=W+FrmIdepkS5fsFYIb9Ljua4TEWUKimiVAwm4VGELD2Yn3sO1NYOXMRRHJYvPoeYkU
+ cMLBp7Z8a/zk55Sau7yjBjBN+sXyPw6Ku9uMshLTYOsRvdGUxHDtc484cD/lq/1TXHYQ
+ rsP3+J56huozBNJ6oSLQcaSXnBQHmE235DzKgw0Zysz/+wQOMYHRM48UXMUDJZZvYAWj
+ 6bs9wQ1n2Y36r+5uWxjAXnEqpJLfzJ4cwRtrtG91cuoJCKBmmcbdL3XEPNWooNaCvsp1
+ KC91wGd9YXK4np8Xr04a9G5dkwrewDiXDJUGNks5BiA6OBiPdePQ6djJ6shMiuWKx0Sj
+ QC9g==
+X-Gm-Message-State: AOAM533qVZdndUk+QXEcgvd4nqJuciUa2y71C1wmRsq+Fdei/uXXf+xu
+ qddQlQ+txenSvG7Fy8RalmE2gAvwCr8=
+X-Google-Smtp-Source: ABdhPJziVTHVC30T19AvDAS2u0+wZ7eHxkkplo6w+uuWy71ZBX0+6ZD5uGHZgl3ukXcNAVGM12uN0w==
+X-Received: by 2002:a17:907:60cf:: with SMTP id
+ hv15mr16369804ejc.702.1643627716385; 
+ Mon, 31 Jan 2022 03:15:16 -0800 (PST)
+Received: from [147.251.77.5] (dhcp-77-005.eduroam.muni.cz. [147.251.77.5])
+ by smtp.gmail.com with ESMTPSA id gc12sm13564238ejb.23.2022.01.31.03.15.15
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 31 Jan 2022 03:15:15 -0800 (PST)
+Message-ID: <73548fe6-5f26-3883-d069-33806b76bc0d@gmail.com>
+Date: Mon, 31 Jan 2022 12:15:14 +0100
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=185.70.43.23; envelope-from=maxim@fomin.one;
- helo=mail-4323.proton.ch
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.5.1
+Subject: Re: [PATCH 1/2] plainmount: Support decryption of devices encrypted
+ in plain mode.
+Content-Language: en-US
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Maxim Fomin <maxim@fomin.one>
+References: <HQqG3ipTdbAzwGhGMlJBPk8bhJy2CKxTi6MiFYM4-xS1hePHFTDvgLvXswSRjhLmabVAN5ckbC4QZr4u1WwxsvKFxHJNoj7AnphPNDTztBI=@fomin.one>
+From: Milan Broz <gmazyland@gmail.com>
+In-Reply-To: <HQqG3ipTdbAzwGhGMlJBPk8bhJy2CKxTi6MiFYM4-xS1hePHFTDvgLvXswSRjhLmabVAN5ckbC4QZr4u1WwxsvKFxHJNoj7AnphPNDTztBI=@fomin.one>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::635
+ (failed)
+Received-SPF: pass client-ip=2a00:1450:4864:20::635;
+ envelope-from=gmazyland@gmail.com; helo=mail-ej1-x635.google.com
+X-Spam_score_int: -12
+X-Spam_score: -1.3
+X-Spam_bar: -
+X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ NICE_REPLY_A=-0.001, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -48,78 +85,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Jan 2022 19:42:21 -0000
+X-List-Received-Date: Mon, 31 Jan 2022 11:15:24 -0000
 
-This patch adds support for plain encryption mode (plain dm-crypt) via new
-module/command named 'plainmount'. This is an extension of previous patch
-(member of crypto enhancement patch series) sent to grub-devel by John Lane=
-.
-The plain mode patch was fully reworked, the most important changes are:
+On 30/01/2022 20:40, Maxim Fomin wrote:
+> This patch introduces support for plain encryption mode (plain dm-crypt) via
+> new module and command named 'plainmount'. The command allows to open devices
+> encrypted in plain mode (without LUKS) with following syntax:
+> +
 
-1. The code is rewritten as a separate 'plainmount' module and command. Thi=
-s
-change addresses several issues raised in previous patch discussion: comple=
-x
-implementation and expanding too much cryptomount parameter list. Plainmoun=
-t
-module still depends on several functions in cryptodisk module just like LU=
-KS,
-LUKS2 and geli modules. I tried to minimize link to cryptodisk, but some li=
-nk
-is unavoidable.
+...
+> +#define GRUB_PLAINMOUNT_UUID        "00000000000000000000000000000000"
+> +#define GRUB_PLAINMOUNT_CIPHER      "aes-cbc-essiv:sha256"
+> +#define GRUB_PLAINMOUNT_DIGEST      "ripemd160"
+> +#define GRUB_PLAINMOUNT_KEY_SIZE    256
+> +#define GRUB_PLAINMOUNT_SECTOR_SIZE 512
 
-2. Plainmount now uses GPT partition unique UUID to point to exact partitio=
-n.
-Plain mode does not have special header (as LUKS/LUKS2 does), so it does no=
-t
-have any UUID. Absence of UUID was key issue in discussions of original pla=
-in
-mode patch - without UUID any link like 'hdX,gptY' in grub.cfg can be broke=
-n
-in multiboot setup because hdX can map to different disks each boot.
+Sooner or later we will have to change this default in cryptsetup
+(as ripemd and CBC mode are no longer the best options) and you
+you will create data corruption here (as there is no way in plain
+mode to check that the mode is set correctly).
 
-3. The patch brings support for keyfiles and using disk blocks as a keyfile=
-.
-This functionality was added in cryptodisk module (and thus was available f=
-or
-plain mode) via other patch from 'crypto enhancement' patch series. Thus al=
-l
-features from original patch series are available in plainmount module (exc=
-ept
-detached header which is LUKS only feature and multiple password attempts w=
-hich
-are undefined in plain mode). The patch also brings support for large block=
-s
-(1024/2048/4096 byte).
+Not sure if it is possible, but in normal system it should be required
+that these parameters are set in /etc/crypttab, grub should perhaps
+require explicit setting them in config too?
 
-Some issues are still not resolved. Although the problem with UUID is solve=
-d,
-no changes were made in grub-install or grub-mkconfig. Currently user must
-manually edit grub.cfg to add plainmount command. Also, inserting plainmoun=
-t
-in standalone grub does not work because plainmount needs crypto arguments.
-Theoretically they can be stored somewhere in efi core image - in this case
-plain mode can be fully supported like LUKS. Currently user must manually e=
-dit
-grub.cfg to use plainmount (or manually type in console). Still, this helps=
- in
-some use cases (including some complex setup scenarios). Also, except openi=
-ng
-plain mode encrypted disks plainmount command can decrypt LUKS volumes if
-master key is known.
-
-Maxim Fomin (2):
-  plainmount: Support decryption of devices encrypted in plain mode.
-  plainmount: Document new command syntax and options.
-
- docs/grub.texi              |  52 +++
- grub-core/Makefile.core.def |   5 +
- grub-core/disk/plainmount.c | 678 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 735 insertions(+)
- create mode 100644 grub-core/disk/plainmount.c
-
---
-2.35.1
-
-
+Milan
 
