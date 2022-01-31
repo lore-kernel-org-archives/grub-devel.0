@@ -1,72 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nEazl-0003fd-Ln
-	for mharc-grub-devel@gnu.org; Mon, 31 Jan 2022 13:01:41 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:35640)
+	id 1nEbfB-0001xd-EQ
+	for mharc-grub-devel@gnu.org; Mon, 31 Jan 2022 13:44:29 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:44630)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nEazk-0003aV-3N
- for grub-devel@gnu.org; Mon, 31 Jan 2022 13:01:40 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:51751)
+ id 1nEbf4-0001to-Gz
+ for grub-devel@gnu.org; Mon, 31 Jan 2022 13:44:24 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:56279)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nEazh-00085X-S4
- for grub-devel@gnu.org; Mon, 31 Jan 2022 13:01:39 -0500
+ id 1nEbey-0005xt-Ff
+ for grub-devel@gnu.org; Mon, 31 Jan 2022 13:44:18 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1643652061;
+ s=mimecast20190719; t=1643654655;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=vGvXAmao/fYMczYOe7g/Y17IYU3SmGRUKT4aHeE2YNU=;
- b=H2Vbfm5Al5dkjHckRlXdMJXzw3hYiRatrnPC0ZLyHyJCCNy/4QTzocG0OcKtfTx+rf8iTD
- WiDpXLo+ntM6iCiP4nLNgF/NhtnZdwKFdUnEZyitczF6+f9SKxkUpra3qrvucgoeFUlUJK
- PQaTCRyKb0Id60q76QywvNX3d6coi/4=
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=THP01/hP47+gDtWs4LAmFnWJKvqPNO3RXENfCjWzaOk=;
+ b=aH4h0alJpUp6VtvESp+HBI9+Ghpiq1JP/3hKbxNJ52VW0X6sIX0oOZ0pCdGfXM0TSBqVNz
+ tD6V/FrWxrUtT8b23Dv86uCcwWcZDRG5fioM08GDOYQr3cLHrMgR7oNVNoe6imj097+AHF
+ mc3IRXvBONruVaoxjdzCHofy6DAJtMU=
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-115-KSot53uIPNCj4BpJBrZIhQ-1; Mon, 31 Jan 2022 13:00:57 -0500
-X-MC-Unique: KSot53uIPNCj4BpJBrZIhQ-1
-Received: by mail-qv1-f70.google.com with SMTP id
- x2-20020ad44622000000b0042555fbc04fso13448959qvv.18
- for <grub-devel@gnu.org>; Mon, 31 Jan 2022 10:00:57 -0800 (PST)
+ us-mta-482-VHCR1DCfMY2OlxR9wk9KOg-1; Mon, 31 Jan 2022 13:44:13 -0500
+X-MC-Unique: VHCR1DCfMY2OlxR9wk9KOg-1
+Received: by mail-qt1-f198.google.com with SMTP id
+ z1-20020ac87ca1000000b002d11bc8d795so10995592qtv.17
+ for <grub-devel@gnu.org>; Mon, 31 Jan 2022 10:44:13 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
+ h=x-gm-message-state:from:to:subject:in-reply-to:references:date
  :message-id:mime-version;
- bh=vGvXAmao/fYMczYOe7g/Y17IYU3SmGRUKT4aHeE2YNU=;
- b=WPL3zP3+JkZ8b/8ZTM3z54T4tcvKmb68XAQCzM2HjDhN32Iy8HyWMUoxms/OPJ+Duq
- P7McbhFu43N/+wXB5vCR4EQB97AUYenHcb41yrOfMs6NWMZ9ZE2+Oot92jy1DVCnT2RB
- 2bDhaA2RN0Q190QgQEG9wfci/YNKmLV02k0o7VIeQXb3hODtPXZKQe8qID1Qgb2MC2+0
- 6tipzPILk0TcafSooGlAxkkwFztGH6NlfBC+tiW3kLoDJRQaulqfWhS7NrusUMuPP9nO
- xXqW+v8V6RF9eQilF6dHI+8Ib1H6fJ7UBtBvbCKb+cmUW+Hmb1W/OBpDjPkv57q7Ktcj
- O3hg==
-X-Gm-Message-State: AOAM531FZX6c501y27uVg/DG+6bfmsDdecNA5RpSvWpHVyeowOCC3mrL
- tOvp45z0s+ZQ4tJfB1T/QqbQXStaPwaPMRh1qD+O9UJsQVJvuP+H1mwC2vfNEY+ZNxrx7m+lVMB
- 7TNMpmviUt90=
-X-Received: by 2002:a05:6214:2a85:: with SMTP id
- jr5mr17976501qvb.3.1643652056246; 
- Mon, 31 Jan 2022 10:00:56 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJwxgL/gcECEK4DCir9WG0lH+8zZOMYmPAvsxS77KEMHJd2Re/w/SjP7Lr/5/W2NeH+RL/b+ZQ==
-X-Received: by 2002:a05:6214:2a85:: with SMTP id
- jr5mr17976413qvb.3.1643652055482; 
- Mon, 31 Jan 2022 10:00:55 -0800 (PST)
+ bh=THP01/hP47+gDtWs4LAmFnWJKvqPNO3RXENfCjWzaOk=;
+ b=Lp4lxXuUo9Kdrl7vNCWh1ygtS3/wWJ96N6Ey3LeWdDAx+4+iYLHck3OmxSqvojwA0w
+ DoePtnUP/fknZGpf9lTKex1ZeloM7b+gXKJQrLWbE93KBvvw3Hvn7YmmfA3MS0DLpzEc
+ TxMsOA/1S0X7NrnJSiQ4dfzFu58Wq13t+cdU3zbxb5gIqhgpj38nVV8zYNu1Wo2SlVy8
+ 5MbPI66BKuOblTayPlzOO1jPs3yNMgji4M/yFl6fHS0xwdw/pgfBkyFbZvbM9gxndZdj
+ 6bE+CrWXv1MwOn/bCC1Rfs85XV+jL6AMoxSHcWmG+MA0DtNa8uayndBxPXjXelpyFbxZ
+ R7Sw==
+X-Gm-Message-State: AOAM533uQInxvAlDPllicqgl2eg4vHxt6m/kjP7vKyvZcYWN4mp53D65
+ 1HjTPkCjAANNSQ7w3boal5efSoCwaHnd/4QBbSOFNALpNwYTRv+2CdRNP4jzqbu52iyQFs+s6rk
+ izqa7zUxLG5s=
+X-Received: by 2002:a05:622a:2cd:: with SMTP id
+ a13mr13211306qtx.108.1643654652302; 
+ Mon, 31 Jan 2022 10:44:12 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJyduphmfVVtu7cfBH6KCt3CI5m3ft+1UNzvAAspozjJmb0+bnQVnvyX+HkADSP8iEBkTWX28A==
+X-Received: by 2002:a05:622a:2cd:: with SMTP id
+ a13mr13211250qtx.108.1643654651273; 
+ Mon, 31 Jan 2022 10:44:11 -0800 (PST)
 Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
- by smtp.gmail.com with ESMTPSA id s7sm9212503qki.20.2022.01.31.10.00.54
+ by smtp.gmail.com with ESMTPSA id h10sm10194093qko.92.2022.01.31.10.44.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 31 Jan 2022 10:00:55 -0800 (PST)
+ Mon, 31 Jan 2022 10:44:10 -0800 (PST)
 From: Robbie Harwood <rharwood@redhat.com>
-To: Hans de Goede <hdegoede@redhat.com>, grub-devel@gnu.org
-Cc: Hans de Goede <hdegoede@redhat.com>
-Subject: Re: [PATCH 1/2] normal/menu: Don't show "Booting `%s'" msg when
- auto-booting with TIMEOUT_STYLE_HIDDEN
-In-Reply-To: <20220128103033.74343-2-hdegoede@redhat.com>
-References: <20220128103033.74343-1-hdegoede@redhat.com>
- <20220128103033.74343-2-hdegoede@redhat.com>
-Date: Mon, 31 Jan 2022 13:00:54 -0500
-Message-ID: <jlgy22vpyy1.fsf@redhat.com>
+To: Javier Martinez Canillas <javierm@redhat.com>, The development of GNU
+ GRUB <grub-devel@gnu.org>, Hans de Goede <hdegoede@redhat.com>
+Subject: Re: [PATCH 2/2] EFI: console: Do not set cursor until the first
+ text output
+In-Reply-To: <761420ab-d5ce-15ee-4ab7-a9e1a2627cd5@redhat.com>
+References: <20220128114349.87480-1-hdegoede@redhat.com>
+ <20220128114349.87480-2-hdegoede@redhat.com>
+ <761420ab-d5ce-15ee-4ab7-a9e1a2627cd5@redhat.com>
+Date: Mon, 31 Jan 2022 13:44:07 -0500
+Message-ID: <jlgleyvpwy0.fsf@redhat.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; boundary="=-=-=";
  micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -28
 X-Spam_score: -2.9
@@ -87,50 +88,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Jan 2022 18:01:40 -0000
+X-List-Received-Date: Mon, 31 Jan 2022 18:44:24 -0000
 
 --=-=-=
 Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-Hans de Goede <hdegoede@redhat.com> writes:
+Javier Martinez Canillas <javierm@redhat.com> writes:
 
-> When the user has asked the menu code to be hidden/quiet and the current
-> entry is being autobooted because the timeout has expired don't show
-> the "Booting `%s'" msg.
+> On 1/28/22 12:43, Hans de Goede wrote:
+>> To allow flickerfree boot the EFI console code does not call
+>> grub_efi_set_text_mode (1) until some text is actually output.
+>>=20
+>> Depending on if the output text is because of an error loading
+>> e.g. the .cfg file; or because of showing the menu the cursor needs
+>> to be on or off when the first text is shown.
+>>=20
+>> So far the cursor was hardcoded to being on, but this is causing
+>> drawing artifacts + slow drawing of the menu as reported here:
+>> https://bugzilla.redhat.com/show_bug.cgi?id=3D1946969
+>>=20
+>> Handle the cursorstate in the same way as the colorstate to fix this,
+>> when no text has been output yet, just cache the cursorstate and
+>> then use the last set value when the first text is output.
+>>=20
+>> Fixes: 2d7c3abd871f ("efi/console: Do not set text-mode until we actuall=
+y need it")
+>> Signed-off-by: Hans de Goede <hdegoede@redhat.com>
+>> ---
 >
-> This is necessary to let flicker-free boots really be flicker free,
-> otherwise the "Booting `%s'" msg will kick the EFI fb into text mode
-> and show the msg, breaking the flicker-free experience.
->
-> Signed-off-by: Hans de Goede <hdegoede@redhat.com>
-> ---
->  grub-core/normal/menu.c | 24 ++++++++++++++++--------
->  1 file changed, 16 insertions(+), 8 deletions(-)
+> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 
 Reviewed-by: Robbie Harwood <rharwood@redhat.com>
 
 Be well,
---Robbie
+=2D-Robbie
 
 --=-=-=
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmH4I9YUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpELp9RAAiJ7q8YGPZgHuivltHA3e1dlxT6Wv
-PsmNRQyhEN96xlHWFpmc92XhnktaLO47luZe5nEBC1P9OuuBpxpSx/OtUC4yV4Ed
-ypMGI/t8T236dr+ZPfbFRqW6vseiZqydBtdrWKVclCnZyo3Fk/kWuUHnMPSsm6oT
-5I7H3FUaUiWY1dBNAz/IGkxFpQEmwktDW/NTDrzSFCkL+bqNeJcCzROsUuiv7umS
-1MgEDe0v9Oq7DoCVcg9YVyMdJR37wf0Doz+iAz1Db86A7zKa0/rZQPCIsSzs6Kft
-Nbii7jjbAPmdQxueuq/RZ01vevxW8tuOWmYcG/cstGr9TO9Fw/TtlpXXO+C6ZkeN
-hYxMDcjofSpuhU0rFGdQBujhdi5kNMDPaDIXmGutYxS0EbJ4dRT3Jjh+TGJ7RXPJ
-a5ccv9rIB4k+3RNTJJmfKyhzHpMbKfIk5HqvyOUubmRMOSArbJ+ZHrXTMBUXDZ/C
-9EQ9T+T69/oLj+U4h7s2W0IGv9QqiSiIquWCKGmtyrhy0Bi6TFfRcJpypCR7XHRN
-IRhyKmifdyA1DxWYLBV+uf7kzEaSKWEFsyQrdWRSNLEXaTdtlNMd4lhQ6NIOcHo3
-Jt6u6Ur/dbRjpP6dUPlgU1OJDdF9LTUFNv9DgVZuzrl3bq7u3rr9+9aPxMEcRifD
-zdwzNTLaHMfJK80=
-=oKTz
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmH4LfcUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEL5mw//RC77NpnsafdSaQuRSbreA9wdcHtE
+Qb/B32aiz1b6bHJwHSgtOpgVvwxh5cplyXjeFwag8TTxUkcRbFC9AeCg/vKfZ261
+BytXumhrQ0YORsioRYb7mmaXMcu+9tCamPUd4ZBItHw/1Ln0TOfEkYUaIQNUeNxo
+6yaRxwQIIJUCX/bC8kPILxu5VLiiFKYpQge78ucNYzj/5zAcRDigUM7RVf2+/ayS
+2vzjziqVc89Gj8lX+tQweL3xEKs/og8dBTd0SmstShDxJW4N2QEYyYeL2ofvLyWL
+7cvVCefravQpvQo6VDXVhdr/MVG8IN/tF6tca05ew91ZK2XkI9jHQljlXdjPVN3v
+FJhQ8kTSjfGEW/WQpa2T+uheytsTPxKo5fgkO+mTjnEIPvLvmPwda/7pm03uanYn
+v4dC2Mi8PNI6rX6sBuGF0J+HMV0JVJwXQ75+ATjTtYEwuMcpP0ueSYM4WSp4Wqao
+7vVe/BnNMuVRhL4K4NEfmlF92hNgiN19X8FYn5ZdIqafVxtYX+UjZ+KPSuXdulwo
+T6HtDek7O3VYXBPhyoHdlNeBT+X6JC1ydLJyCPsR/ug3HuvilJTDQKOCGSnnk542
+vCxYA9oCOsxq2n57vUyFbV5j+TJw6xO9qdimA5QnIKWlajiuXudl8bOnpdcd6BcS
+OmZEQbi2oZM98/4=
+=SQYr
 -----END PGP SIGNATURE-----
 --=-=-=--
 
