@@ -1,81 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nEqYw-0003Me-Re
-	for mharc-grub-devel@gnu.org; Tue, 01 Feb 2022 05:39:03 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:48896)
+	id 1nEspz-0004hY-AA
+	for mharc-grub-devel@gnu.org; Tue, 01 Feb 2022 08:04:48 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:57230)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1nEqYt-0003H5-8D
- for grub-devel@gnu.org; Tue, 01 Feb 2022 05:38:59 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:38055)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1nEqYo-0006hO-9D
- for grub-devel@gnu.org; Tue, 01 Feb 2022 05:38:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1643711928;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type;
- bh=veXofMpMbVFRteFm4xIr0yTcEbzUdvD4/Yd8DMjZWRA=;
- b=EmOs8q88lVLfBbBgoJ+nxtsKCl1XHM9ty2RiClIj++C+ILbVF4pgsm1R1Y+jiCwcBxUjDO
- E7MRqupDyVtHWCtAiPdysA/qiJtudMKIo1u/ExcN3uZ2JAlw7OunmoU3h/E/bQfiK7lg3A
- jvBFdn78Z7IYThPSXcDneWX8OzpzaeE=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-632-6QacZqbuODK-9RPg3LnejQ-1; Tue, 01 Feb 2022 05:38:45 -0500
-X-MC-Unique: 6QacZqbuODK-9RPg3LnejQ-1
-Received: by mail-wm1-f71.google.com with SMTP id
- bg23-20020a05600c3c9700b0034bb19dfdc0so3570014wmb.1
- for <grub-devel@gnu.org>; Tue, 01 Feb 2022 02:38:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:message-id:date:mime-version:user-agent
- :content-language:to:cc:from:subject;
- bh=veXofMpMbVFRteFm4xIr0yTcEbzUdvD4/Yd8DMjZWRA=;
- b=S8GTgnJN1holr2dTtu3eh/HEFQl8SK4A10QOge3yiUOqunR8nv6zcm7WyzAV5yM0LQ
- OyoPbRhL/le8R0LsCbRZ0EwNs4xKE6mkXLZI+4ytIvMx49ZzHl8iItloOqrXRh8dGTlO
- EOp4wdgPiN24o0q/Q4pHuyjv8OMWKVMEgtV+kVSgdhEAeaGCW3B3d6F67UYxUOWj7LoP
- 3vYel+pCaT4MOulWNliHJFjSMmhumaDBg7HYe9pSXvyw585N3w+7jNoII4TAp2bKcwW4
- kdcWn1WoBcAoZ389LEmAxvypYYqdUMPO8UB54dH3pbsPW8vw8fsWRXd7Ei1zgzG3FqHK
- wmdA==
-X-Gm-Message-State: AOAM532JEN83H1GISfStxEh9DmGFguOiDz79ceikqJJTpa1ItRua/9pf
- abzU8kvyZkKLP/4cCQiigjpQzFd0Js9s1nK+LZfBxdwA7y+Xe2S2yQFEyM07OpIgiKMRpKxq9px
- YbyXnk6et/Xw+Cql7mlICES/LlyIeSWO7FIQ8GV+FEyDmRtguhET57Xl08yI3I5M=
-X-Received: by 2002:a05:600c:1c1c:: with SMTP id
- j28mr1209408wms.138.1643711923809; 
- Tue, 01 Feb 2022 02:38:43 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJw5QOw03yZOOvoUKlulK+gYZIbpPbdwfAIAtMBbBihkI/JG1IYTCwBz9C1AT4cY2LPGOmrUSA==
-X-Received: by 2002:a05:600c:1c1c:: with SMTP id
- j28mr1209388wms.138.1643711923523; 
- Tue, 01 Feb 2022 02:38:43 -0800 (PST)
-Received: from [192.168.1.40] (82-64-217-13.subs.proxad.net. [82.64.217.13])
- by smtp.gmail.com with ESMTPSA id r17sm1858455wmq.33.2022.02.01.02.38.42
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Feb 2022 02:38:42 -0800 (PST)
-Message-ID: <f9cf1436-29dc-c760-a5a4-20e9703336eb@redhat.com>
-Date: Tue, 1 Feb 2022 11:38:42 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.4.0
-Content-Language: fr-FR
+ (Exim 4.90_1) (envelope-from <hegatta@linux.microsoft.com>)
+ id 1nEsog-0004bg-F6
+ for grub-devel@gnu.org; Tue, 01 Feb 2022 08:03:45 -0500
+Received: from linux.microsoft.com ([13.77.154.182]:46396)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <hegatta@linux.microsoft.com>) id 1nEsoX-0005QN-NG
+ for grub-devel@gnu.org; Tue, 01 Feb 2022 08:03:21 -0500
+Received: from
+ linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net
+ (linux.microsoft.com [13.77.154.182])
+ by linux.microsoft.com (Postfix) with ESMTPSA id CF9AF20B8016;
+ Tue,  1 Feb 2022 05:03:13 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com CF9AF20B8016
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+ s=default; t=1643720593;
+ bh=2fqeMuEEf2ObMIAZ9kZHyRXdaBo1DYZEETTpMEJgpZk=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=nrr2AIjXGBow4NuQlaxnIf0TkD0gu69G2W8e3ygySpNX5YIiZ9a15QYUq9kUzPN6E
+ TK0WXG0CnJUT2DVljWGl5KFAbwJFMULn8WejX7YyGcL8ORuWnKJJC9UnRJjuY4nWCt
+ a7gAKuYBtc3HZSpuDW226rV9Rh6xdCiEGlzs4HPc=
+From: Hernan Gatta <hegatta@linux.microsoft.com>
 To: grub-devel@gnu.org
-Cc: Robbie Harwood <rharwood@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-From: =?UTF-8?Q?Renaud_M=c3=a9trich?= <rmetrich@redhat.com>
-Subject: [PATCH] efi: make sure EFI disk controllers are connected when,
- discovering devices
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------ssz38MhIy0eDn84h3JDKsYgm"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rmetrich@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
-X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.081,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Cc: shkhisti@microsoft.com, jaskaran.khurana@microsoft.com,
+ christopher.co@microsoft.com, daniel.mihai@microsoft.com,
+ rharwood@redhat.com, jaredz@redhat.com, development@efficientek.com,
+ jejb@linux.ibm.com
+Subject: [PATCH v2 4/5] cryptodisk: Support key protectors
+Date: Tue,  1 Feb 2022 05:02:56 -0800
+Message-Id: <1643720577-22911-5-git-send-email-hegatta@linux.microsoft.com>
+X-Mailer: git-send-email 1.8.3.1
+In-Reply-To: <1643720577-22911-1-git-send-email-hegatta@linux.microsoft.com>
+References: <1643720577-22911-1-git-send-email-hegatta@linux.microsoft.com>
+Received-SPF: pass client-ip=13.77.154.182;
+ envelope-from=hegatta@linux.microsoft.com; helo=linux.microsoft.com
+X-Spam_score_int: -197
+X-Spam_score: -19.8
+X-Spam_bar: -------------------
+X-Spam_report: (-19.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, ENV_AND_HDR_SPF_MATCH=-0.5,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01, USER_IN_DEF_DKIM_WL=-7.5,
+ USER_IN_DEF_SPF_WL=-7.5 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -88,211 +57,337 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Feb 2022 10:38:59 -0000
+X-List-Received-Date: Tue, 01 Feb 2022 13:04:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------ssz38MhIy0eDn84h3JDKsYgm
-Content-Type: multipart/mixed; boundary="------------jgbBlSOxHACtaf2rS3FW5DGN";
- protected-headers="v1"
-From: =?UTF-8?Q?Renaud_M=c3=a9trich?= <rmetrich@redhat.com>
-To: grub-devel@gnu.org
-Cc: Robbie Harwood <rharwood@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <f9cf1436-29dc-c760-a5a4-20e9703336eb@redhat.com>
-Subject: [PATCH] efi: make sure EFI disk controllers are connected when,
- discovering devices
+Add a new parameter to cryptomount to support the key protectors framework: -k.
+The parameter is used to automatically retrieve a key from specified key
+protectors. The parameter may be repeated to specify any number of key
+protectors. These are tried in order until one provides a usable key for any
+given disk.
 
---------------jgbBlSOxHACtaf2rS3FW5DGN
-Content-Type: multipart/mixed; boundary="------------acP7o4xL0TCJaV7kcykSn3v3"
+Signed-off-by: <Hernan Gatta hegatta@linux.microsoft.com>
+---
+ Makefile.util.def           |   1 +
+ grub-core/disk/cryptodisk.c | 166 ++++++++++++++++++++++++++++++++++++--------
+ include/grub/cryptodisk.h   |  14 ++++
+ 3 files changed, 151 insertions(+), 30 deletions(-)
 
---------------acP7o4xL0TCJaV7kcykSn3v3
-Content-Type: multipart/alternative;
- boundary="------------Q8MOWKzb0n0x9uSSy46poeM4"
-
---------------Q8MOWKzb0n0x9uSSy46poeM4
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
-
-V2hlbiBlZmkucXVpY2tib290IGlzIGVuYWJsZWQgb24gVk1XYXJlICh3aGljaCBpcyB0aGUg
-ZGVmYXVsdCBmb3IgDQpoYXJkd2FyZSByZWxlYXNlIDE2IGFuZCBsYXRlciksIGl0IG1heSBo
-YXBwZW4gdGhhdCBub3QgYWxsIEVGSSBkZXZpY2VzIA0KYXJlIGNvbm5lY3RlZC4NCg0KRHVl
-IHRvIHRoaXMsIGJyb3dzaW5nIHRoZSBkZXZpY2VzIGluIG1ha2VfZGV2aWNlcygpIGp1c3Qg
-ZmFpbHMgdG8gZmluZCANCmRldmljZXMsIGluIHBhcnRpY3VsYXIgcGFydGl0aW9ucyBmb3Ig
-YSBnaXZlbiBkaXNrLg0KVGhpcyB0eXBpY2FsbHkgaGFwcGVucyB3aGVuIG5ldHdvcmsgYm9v
-dGluZywgdGhlbiB0cnlpbmcgdG8gY2hhaW5sb2FkIHRvIA0KbG9jYWwgZGlzayAodGhpcyBp
-cyB1c2VkIGluIGRlcGxveW1lbnQgdG9vbHMgc3VjaCBhcyBSZWQgSGF0IFNhdGVsbGl0ZSku
-DQoNClRoaXMgcGF0Y2ggbWFrZXMgc3VyZSBhbGwgY29udHJvbGxlcnMgYXJlIGNvbm5lY3Rl
-ZCBiZWZvcmUgZW51bWVyYXRpbmcgDQp0aGUgZGlza3MuDQoNCkl0IGJsaW5kbHkgY2FsbHMg
-dGhlIEVGSSBDb25uZWN0Q29udHJvbGxlciBmdW5jdGlvbiB3aXRoIHJlY3Vyc2l2ZSANCm9w
-dGlvbiBhbmQganVzdCBpZ25vcmVzIHRoZSByZXN1bHQsIHdoaWNoIGlzIDAgKEVGSV9TVUND
-RVNTKSBvciAxNCANCihFRklfTk9UX0ZPVU5EKSB3aGVuIHRoZSBoYW5kbGUgaXMgbm90IGEg
-Y29udHJvbGxlci4NCg0KRXhhbXBsZSBvZiAiZ3J1Yi5jZmciIGZpbGUgdXNlZCB0byBjaGFp
-bmxvYWQgd2hlbiBzeXN0ZW0gYm9vdHMgb3ZlciB0aGUgDQpuZXR3b3JrOg0KDQp+fn4NCg0K
-bWVudWVudHJ5ICdDaGFpbmxvYWQgR3J1YjIgRUZJIGZyb20gRVNQJyAtLWlkIGxvY2FsIHsN
-Cg0KIMKgIHVuc2V0IHJvb3QNCg0KIMKgIHNlYXJjaCAtLWZpbGUgLS1uby1mbG9wcHkgLS1l
-ZmlkaXNrLW9ubHkgLS1zZXQ9cm9vdCAvRUZJL0JPT1QvQk9PVFg2NC5FRkkNCg0KIMKgIGlm
-IFsgLWYgKCRyb290KS9FRkkvQk9PVC9ncnVieDY0LmVmaSBdOyB0aGVuDQoNCiDCoMKgwqAg
-Y2hhaW5sb2FkZXIgKCRyb290KS9FRkkvQk9PVC9ncnVieDY0LmVmaQ0KDQogwqAgZWxpZiBb
-IC1mICgkcm9vdCkvRUZJL3JlZGhhdC9zaGlteDY0LmVmaSBdOyB0aGVuDQoNCiDCoMKgwqAg
-Y2hhaW5sb2FkZXIgKCRyb290KS9FRkkvcmVkaGF0L3NoaW14NjQuZWZpDQoNCiDCoCBlbGlm
-IFsgLWYgKCRyb290KS9FRkkvcmVkaGF0L2dydWJ4NjQuZWZpIF07IHRoZW4NCg0KIMKgwqDC
-oCBjaGFpbmxvYWRlciAoJHJvb3QpL0VGSS9yZWRoYXQvZ3J1Yng2NC5lZmkNCg0KIMKgIGZp
-DQoNCn0NCg0Kfn5+DQoNClRoaXMgcGF0Y2ggaGFzIGJlZW4gdGVzdGVkIG9uIFFFTVUvS1ZN
-IHN5c3RlbXMgKGZvciBub24gcmVncmVzc2lvbikgYW5kIA0KVk1XYXJlIFZNcyAoYXQgaGFy
-ZHdhcmUgbGV2ZWwgNi43IGFuZCA3LjB1Miwgd2l0aCBhbmQgd2l0aG91dCBxdWlja2Jvb3Qg
-DQpmb3IgZnVuY3Rpb25hbGl0eSB0ZXN0aW5nKS4NCg0KDQo=
---------------Q8MOWKzb0n0x9uSSy46poeM4
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-  <head>
-
-    <meta http-equiv=3D"content-type" content=3D"text/html; charset=3DUTF=
--8">
-  </head>
-  <body>
-    <p>When efi.quickboot is enabled on VMWare (which is the default for
-      hardware release 16 and later), it may happen that not all EFI
-      devices are connected.</p>
-    <p>Due to this, browsing the devices in make_devices() just fails to
-      find devices, in particular partitions for a given disk.<br>
-      This typically happens when network booting, then trying to
-      chainload to local disk (this is used in deployment tools such as
-      Red Hat Satellite).<br>
-      <br>
-      This patch makes sure all controllers are connected before
-      enumerating the disks.</p>
-    <p>It blindly calls the EFI ConnectController function with
-      recursive option and just ignores the result, which is 0
-      (EFI_SUCCESS) or 14 (EFI_NOT_FOUND) when the handle is not a
-      controller.<br>
-    </p>
-    <p>Example of "grub.cfg" file used to chainload when system boots
-      over the network:</p>
-    <p>~~~</p>
-    <pre>menuentry 'Chainload Grub2 EFI from ESP' --id local {</pre>
-    <pre>=C2=A0 unset root</pre>
-    <pre>=C2=A0 search --file --no-floppy --efidisk-only --set=3Droot /EF=
-I/BOOT/BOOTX64.EFI</pre>
-    <pre>=C2=A0 if [ -f ($root)/EFI/BOOT/grubx64.efi ]; then</pre>
-    <pre>=C2=A0=C2=A0=C2=A0 chainloader ($root)/EFI/BOOT/grubx64.efi</pre=
->
-    <pre>=C2=A0 elif [ -f ($root)/EFI/redhat/shimx64.efi ]; then</pre>
-    <pre>=C2=A0=C2=A0=C2=A0 chainloader ($root)/EFI/redhat/shimx64.efi</p=
-re>
-    <pre>=C2=A0 elif [ -f ($root)/EFI/redhat/grubx64.efi ]; then</pre>
-    <pre>=C2=A0=C2=A0=C2=A0 chainloader ($root)/EFI/redhat/grubx64.efi</p=
-re>
-    <pre>=C2=A0 fi</pre>
-    <pre>}</pre>
-    <p>~~~</p>
-    <p>This patch has been tested on QEMU/KVM systems (for non
-      regression) and VMWare VMs (at hardware level 6.7 and 7.0u2, with
-      and without quickboot for functionality testing).</p>
-    <p><br>
-    </p>
-  </body>
-</html>
---------------Q8MOWKzb0n0x9uSSy46poeM4--
-
---------------acP7o4xL0TCJaV7kcykSn3v3
-Content-Type: text/x-patch; charset=UTF-8;
- name="0001-efi-make-sure-EFI-disk-controllers-are-connected-whe.patch"
-Content-Disposition: attachment;
- filename*0="0001-efi-make-sure-EFI-disk-controllers-are-connected-whe.pa";
- filename*1="tch"
-Content-Transfer-Encoding: base64
-
-RnJvbSBlYWRmZjIxY2U3ODE0MzBlZDY5OWU3Mjc5ODcxYTcxNTM0MjU3NTAyIE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBGZWRvcmEgTmluamFzIDxncnViMi1vd25lckBmZWRv
-cmFwcm9qZWN0Lm9yZz4KRGF0ZTogTW9uLCAzMSBKYW4gMjAyMiAxNToyMTo0MSArMDEwMApT
-dWJqZWN0OiBbUEFUQ0hdIGVmaTogbWFrZSBzdXJlIEVGSSBkaXNrIGNvbnRyb2xsZXJzIGFy
-ZSBjb25uZWN0ZWQgd2hlbgogZGlzY292ZXJpbmcgZGV2aWNlcwpNSU1FLVZlcnNpb246IDEu
-MApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVudC1UcmFu
-c2Zlci1FbmNvZGluZzogOGJpdAoKV2hlbiBlZmkucXVpY2tib290IGlzIGVuYWJsZWQgb24g
-Vk1XYXJlICh3aGljaCBpcyB0aGUgZGVmYXVsdCBmb3IKaGFyZHdhcmUgcmVsZWFzZSAxNiBh
-bmQgbGF0ZXIpLCBpdCBtYXkgaGFwcGVuIHRoYXQgbm90IGFsbCBFRkkgZGV2aWNlcwphcmUg
-Y29ubmVjdGVkLiBEdWUgdG8gdGhpcywgYnJvd3NpbmcgdGhlIGRldmljZXMgaW4gbWFrZV9k
-ZXZpY2VzKCkganVzdApmYWlscyB0byBmaW5kIGRldmljZXMsIGluIHBhcnRpY3VsYXIgcGFy
-dGl0aW9ucyBmb3IgYSBnaXZlbiBkaXNrLgpUaGlzIHR5cGljYWxseSBoYXBwZW5zIHdoZW4g
-bmV0d29yayBib290aW5nLCB0aGVuIHRyeWluZyB0byBjaGFpbmxvYWQgdG8KbG9jYWwgZGlz
-ayAodGhpcyBpcyB1c2VkIGluIGRlcGxveW1lbnQgdG9vbHMgc3VjaCBhcyBSZWQgSGF0IFNh
-dGVsbGl0ZSkuCgpUaGlzIHBhdGNoIG1ha2VzIHN1cmUgYWxsIGNvbnRyb2xsZXJzIGFyZSBj
-b25uZWN0ZWQgYmVmb3JlIGVudW1lcmF0aW5nCnRoZSBkaXNrcy4gSXQgYmxpbmRseSBjYWxs
-cyB0aGUgRUZJIENvbm5lY3RDb250cm9sbGVyIGZ1bmN0aW9uIHdpdGgKcmVjdXJzaXZlIG9w
-dGlvbiBhbmQganVzdCBpZ25vcmVzIHRoZSByZXN1bHQsIHdoaWNoIGlzIDAgKEVGSV9TVUND
-RVNTKQpvciAxNCAoRUZJX05PVF9GT1VORCkgd2hlbiB0aGUgaGFuZGxlIGlzIG5vdCBhIGNv
-bnRyb2xsZXIuCgpTaWduZWQtb2ZmLWJ5OiBSZW5hdWQgTcOpdHJpY2ggPHJtZXRyaWNoQHJl
-ZGhhdC5jb20+CgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2Rpc2svZWZpL2VmaWRpc2suYyBi
-L2dydWItY29yZS9kaXNrL2VmaS9lZmlkaXNrLmMKaW5kZXggZjA3N2I1ZjU1Li4wYjE2YzM4
-NjggMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9kaXNrL2VmaS9lZmlkaXNrLmMKKysrIGIvZ3J1
-Yi1jb3JlL2Rpc2svZWZpL2VmaWRpc2suYwpAQCAtMzg3LDYgKzM4NywxNiBAQCBzdGF0aWMg
-dm9pZAogZW51bWVyYXRlX2Rpc2tzICh2b2lkKQogewogICBzdHJ1Y3QgZ3J1Yl9lZmlkaXNr
-X2RhdGEgKmRldmljZXM7CisgIHVuc2lnbmVkIGk7CisgIGdydWJfZWZpX2hhbmRsZV90ICpo
-YW5kbGVzOworICBncnViX2VmaV91aW50bl90IG51bV9oYW5kbGVzOworCisgIC8qIFByaW9y
-IHRvIGVudW1lcmF0aW5nLCBtYWtlIHN1cmUgYWxsIEVGSSBkZXZpY2VzIGFyZSBjb25uZWN0
-ZWQgKi8KKworICBoYW5kbGVzID0gZ3J1Yl9lZmlfbG9jYXRlX2hhbmRsZSAoR1JVQl9FRklf
-QUxMX0hBTkRMRVMsCisJCQkJICAgIE5VTEwsIE5VTEwsICZudW1faGFuZGxlcyk7CisgIGZv
-ciAoaSA9IDA7IGkgPCBudW1faGFuZGxlczsgaSsrKQorICAgICh2b2lkKSBncnViX2VmaV9j
-b25uZWN0X2NvbnRyb2xsZXIoaGFuZGxlc1tpXSwgTlVMTCwgTlVMTCwgMSk7CiAKICAgZGV2
-aWNlcyA9IG1ha2VfZGV2aWNlcyAoKTsKICAgaWYgKCEgZGV2aWNlcykKZGlmZiAtLWdpdCBh
-L2dydWItY29yZS9rZXJuL2VmaS9lZmkuYyBiL2dydWItY29yZS9rZXJuL2VmaS9lZmkuYwpp
-bmRleCAxODg1OGMzMjcuLmJkZmZmM2RkMCAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2tlcm4v
-ZWZpL2VmaS5jCisrKyBiL2dydWItY29yZS9rZXJuL2VmaS9lZmkuYwpAQCAtOTUsNiArOTUs
-MTkgQEAgZ3J1Yl9lZmlfbG9jYXRlX2hhbmRsZSAoZ3J1Yl9lZmlfbG9jYXRlX3NlYXJjaF90
-eXBlX3Qgc2VhcmNoX3R5cGUsCiAgIHJldHVybiBidWZmZXI7CiB9CiAKK2dydWJfZWZpX3N0
-YXR1c190CitncnViX2VmaV9jb25uZWN0X2NvbnRyb2xsZXIgKGdydWJfZWZpX2hhbmRsZV90
-IGNvbnRyb2xsZXJfaGFuZGxlLAorCQkJICAgICBncnViX2VmaV9oYW5kbGVfdCAqZHJpdmVy
-X2ltYWdlX2hhbmRsZSwKKwkJCSAgICAgZ3J1Yl9lZmlfZGV2aWNlX3BhdGhfcHJvdG9jb2xf
-dCAqcmVtYWluaW5nX2RldmljZV9wYXRoLAorCQkJICAgICBncnViX2VmaV9ib29sZWFuX3Qg
-cmVjdXJzaXZlKQoreworICBncnViX2VmaV9ib290X3NlcnZpY2VzX3QgKmI7CisKKyAgYiA9
-IGdydWJfZWZpX3N5c3RlbV90YWJsZS0+Ym9vdF9zZXJ2aWNlczsKKyAgcmV0dXJuIGVmaV9j
-YWxsXzQgKGItPmNvbm5lY3RfY29udHJvbGxlciwgY29udHJvbGxlcl9oYW5kbGUsCisJCSAg
-ICAgZHJpdmVyX2ltYWdlX2hhbmRsZSwgcmVtYWluaW5nX2RldmljZV9wYXRoLCByZWN1cnNp
-dmUpOworfQorCiB2b2lkICoKIGdydWJfZWZpX29wZW5fcHJvdG9jb2wgKGdydWJfZWZpX2hh
-bmRsZV90IGhhbmRsZSwKIAkJCWdydWJfZWZpX2d1aWRfdCAqcHJvdG9jb2wsCmRpZmYgLS1n
-aXQgYS9pbmNsdWRlL2dydWIvZWZpL2VmaS5oIGIvaW5jbHVkZS9ncnViL2VmaS9lZmkuaApp
-bmRleCBmYzcyMzk2MmQuLjYyZGJkOTc4OCAxMDA2NDQKLS0tIGEvaW5jbHVkZS9ncnViL2Vm
-aS9lZmkuaAorKysgYi9pbmNsdWRlL2dydWIvZWZpL2VmaS5oCkBAIC0zMiw2ICszMiwxMSBA
-QCBFWFBPUlRfRlVOQyhncnViX2VmaV9sb2NhdGVfaGFuZGxlKSAoZ3J1Yl9lZmlfbG9jYXRl
-X3NlYXJjaF90eXBlX3Qgc2VhcmNoX3R5cGUsCiAJCQkJICAgICBncnViX2VmaV9ndWlkX3Qg
-KnByb3RvY29sLAogCQkJCSAgICAgdm9pZCAqc2VhcmNoX2tleSwKIAkJCQkgICAgIGdydWJf
-ZWZpX3VpbnRuX3QgKm51bV9oYW5kbGVzKTsKK2dydWJfZWZpX3N0YXR1c190CitFWFBPUlRf
-RlVOQyhncnViX2VmaV9jb25uZWN0X2NvbnRyb2xsZXIpIChncnViX2VmaV9oYW5kbGVfdCBj
-b250cm9sbGVyX2hhbmRsZSwKKwkJCQkJICBncnViX2VmaV9oYW5kbGVfdCAqZHJpdmVyX2lt
-YWdlX2hhbmRsZSwKKwkJCQkJICBncnViX2VmaV9kZXZpY2VfcGF0aF9wcm90b2NvbF90ICpy
-ZW1haW5pbmdfZGV2aWNlX3BhdGgsCisJCQkJCSAgZ3J1Yl9lZmlfYm9vbGVhbl90IHJlY3Vy
-c2l2ZSk7CiB2b2lkICpFWFBPUlRfRlVOQyhncnViX2VmaV9vcGVuX3Byb3RvY29sKSAoZ3J1
-Yl9lZmlfaGFuZGxlX3QgaGFuZGxlLAogCQkJCQkgICBncnViX2VmaV9ndWlkX3QgKnByb3Rv
-Y29sLAogCQkJCQkgICBncnViX2VmaV91aW50MzJfdCBhdHRyaWJ1dGVzKTsKLS0gCjIuMzQu
-MQoK
---------------acP7o4xL0TCJaV7kcykSn3v3--
-
-
---------------jgbBlSOxHACtaf2rS3FW5DGN--
-
---------------ssz38MhIy0eDn84h3JDKsYgm
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature"
-
------BEGIN PGP SIGNATURE-----
-
-wsF5BAABCAAjFiEEDdWGHF0SM+2VX5h9XRKQlPtuQyYFAmH5DbIFAwAAAAAACgkQXRKQlPtuQyaU
-RA//WKJB2nctmuuqn2PcssetwogxzWWYY0hOP32TSMXOSLyO8QxFAgMxJJE6+4Q81vyuedHLOaML
-1FTUv0RKlND6dRx/KlE+rTxOmDic9QrKatM0oTt8i1zTGO0cLMaoNgHEX/21N9osU5fiVsyT+N+u
-z2K2/U37I1aS7Oo5LuOHzkgM4/opawlbgh/1rkTzvcvj3muDsY/pm2mktpNxfR6m8+ibaRrubNuY
-J4W1r4v/M+DYOQYh/LCylBRFpBDvQkFBoFZxxfE5MOBSwecHE8BWr3wu/PcZ97hrBdX0Eiap9iYr
-ogDSAvImEcxkAaq2v5hKDttSxyw/+cIBMjDpDpEoZ2d4zSRemCZ7329jI7EINnOidVCU+yzStv1V
-Kpp7lSmGVzlWufnC3PqQ1dP2OZ3FkpUss2slFhyC69PBCGqycH4quTLS7RGqOaLGCjAGkniyDgDS
-4pJEVIvOyQ7f8xxOR9pUcDVGiSmR1OkDdU62YPf14ZZHw7R3weS2HMPiEqevEd8geWXnOD9aU80d
-QqdxZmhaNiU/DWqGbefcoOqjdcTe+IwQuhUT3qmn8FK/1HfVCyF+clyYRtm8UwuGZql7+UKiYgg9
-WGAc/q6/Euco+9dek64EQVQhszyB3/3BEsNNCABMBHW7fSAM0xmz96NQnOCH5SQIojOiM3D4yVx2
-3M4=
-=S5jM
------END PGP SIGNATURE-----
-
---------------ssz38MhIy0eDn84h3JDKsYgm--
+diff --git a/Makefile.util.def b/Makefile.util.def
+index f8b356c..39b53b3 100644
+--- a/Makefile.util.def
++++ b/Makefile.util.def
+@@ -35,6 +35,7 @@ library = {
+   common = grub-core/kern/list.c;
+   common = grub-core/kern/misc.c;
+   common = grub-core/kern/partition.c;
++  common = grub-core/kern/protectors.c;
+   common = grub-core/lib/crypto.c;
+   common = grub-core/lib/json/json.c;
+   common = grub-core/disk/luks.c;
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 4970973..00c4477 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -26,6 +26,7 @@
+ #include <grub/file.h>
+ #include <grub/procfs.h>
+ #include <grub/partition.h>
++#include <grub/protector.h>
+ 
+ #ifdef GRUB_UTIL
+ #include <grub/emu/hostdisk.h>
+@@ -42,6 +43,8 @@ static const struct grub_arg_option options[] =
+     {"all", 'a', 0, N_("Mount all."), 0, 0},
+     {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
+     {"password", 'p', 0, N_("Password to open volumes."), 0, ARG_TYPE_STRING},
++    {"protector", 'k', GRUB_ARG_OPTION_REPEATABLE,
++     N_("Unlock volume(s) using key protector(s)."), 0, ARG_TYPE_STRING},
+     {0, 0, 0, 0, 0, 0}
+   };
+ 
+@@ -1000,7 +1003,8 @@ grub_cryptodisk_scan_device_real (const char *name,
+ {
+   grub_err_t ret = GRUB_ERR_NONE;
+   grub_cryptodisk_t dev;
+-  grub_cryptodisk_dev_t cr;
++  grub_cryptodisk_dev_t cr, crd = NULL;
++  int i;
+   int askpass = 0;
+   char *part = NULL;
+ 
+@@ -1016,39 +1020,108 @@ grub_cryptodisk_scan_device_real (const char *name,
+       return NULL;
+     if (!dev)
+       continue;
++    crd = cr;
++  }
+ 
+-    if (!cargs->key_len)
+-      {
+-	/* Get the passphrase from the user, if no key data. */
+-	askpass = 1;
+-	part = grub_partition_get_name (source->partition);
+-	grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+-		     source->partition != NULL ? "," : "",
+-		     part != NULL ? part : N_("UNKNOWN"),
+-		     dev->uuid);
+-	grub_free (part);
+-
+-	cargs->key_data = grub_malloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
+-	if (cargs->key_data == NULL)
+-	  return NULL;
+-
+-	if (!grub_password_get ((char *) cargs->key_data, GRUB_CRYPTODISK_MAX_PASSPHRASE))
+-	  {
+-	    grub_error (GRUB_ERR_BAD_ARGUMENT, "passphrase not supplied");
+-	    goto error;
+-	  }
+-	cargs->key_len = grub_strlen ((char *) cargs->key_data);
+-      }
++  if (!dev)
++    {
++      grub_error (GRUB_ERR_BAD_MODULE,
++                  "no cryptodisk module can handle this device");
++      return NULL;  
++    }
+ 
+-    ret = cr->recover_key (source, dev, cargs);
+-    if (ret != GRUB_ERR_NONE)
++  if (cargs->protectors)
++    {
++      for (i = 0; cargs->protectors[i]; i++)
++        {
++          if (cargs->key_cache[i].invalid)
++            continue;
++
++          if (!cargs->key_cache[i].key)
++            {
++              ret = grub_key_protector_recover_key (cargs->protectors[i],
++                                                    &cargs->key_cache[i].key,
++                                                    &cargs->key_cache[i].key_len);
++              if (ret)
++                {
++                  if (grub_errno)
++                    {
++                      grub_print_error ();
++                      grub_errno = GRUB_ERR_NONE;
++                    }
++
++                  grub_dprintf ("cryptodisk",
++                                "failed to recover a key from key protector "
++                                "%s, will not try it again for any other "
++                                "disks, if any, during this invocation of "
++                                "cryptomount\n",
++                                cargs->protectors[i]);
++
++                  cargs->key_cache[i].invalid = 1;
++                  continue;
++                }
++            }
++
++          cargs->key_data = cargs->key_cache[i].key;
++          cargs->key_len = cargs->key_cache[i].key_len;
++
++          ret = crd->recover_key (source, dev, cargs);
++          if (ret)
++            {
++              part = grub_partition_get_name (source->partition);
++              grub_dprintf ("cryptodisk",
++                            "recovered a key from key protector %s but it "
++                            "failed to unlock %s%s%s (%s)\n",
++                             cargs->protectors[i], source->name,
++                             source->partition != NULL ? "," : "",
++                             part != NULL ? part : N_("UNKNOWN"), dev->uuid);
++               grub_free (part);
++               continue;
++            }
++         else
++           {
++             grub_cryptodisk_insert (dev, name, source);
++             goto cleanup;
++           };
++        }
++
++      part = grub_partition_get_name (source->partition);
++      grub_error (GRUB_ERR_ACCESS_DENIED,
++                  N_("no key protector provided a usable key for %s%s%s (%s)"),
++                  source->name, source->partition != NULL ? "," : "",
++                  part != NULL ? part : N_("UNKNOWN"), dev->uuid);
++      grub_free (part);
+       goto error;
++    }
+ 
+-    grub_cryptodisk_insert (dev, name, source);
++  if (!cargs->key_len)
++    {
++      /* Get the passphrase from the user, if no key data. */
++      askpass = 1;
++      part = grub_partition_get_name (source->partition);
++      grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
++                    source->partition != NULL ? "," : "",
++                    part != NULL ? part : N_("UNKNOWN"), dev->uuid);
++      grub_free (part);
++
++      cargs->key_data = grub_malloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
++      if (cargs->key_data == NULL)
++        goto error;
++
++      if (!grub_password_get ((char *) cargs->key_data, GRUB_CRYPTODISK_MAX_PASSPHRASE))
++        {
++          grub_error (GRUB_ERR_BAD_ARGUMENT, "passphrase not supplied");
++          goto error;
++        }
++      cargs->key_len = grub_strlen ((char *) cargs->key_data);
++    }
++
++  ret = crd->recover_key (source, dev, cargs);
++  if (ret != GRUB_ERR_NONE)
++    goto error;
++
++  grub_cryptodisk_insert (dev, name, source);
+ 
+-    goto cleanup;
+-  }
+-  grub_error (GRUB_ERR_BAD_MODULE, "no cryptodisk module can handle this device");
+   goto cleanup;
+ 
+  error:
+@@ -1155,6 +1228,20 @@ grub_cryptodisk_scan_device (const char *name,
+   return ret;
+ }
+ 
++static void
++grub_cryptodisk_clear_key_cache (struct grub_cryptomount_args *cargs)
++{
++  int i;
++
++  if (!cargs->key_cache)
++    return;
++
++  for (i = 0; cargs->protectors[i]; i++)
++    grub_free (cargs->key_cache[i].key);
++
++  grub_free (cargs->key_cache);
++}
++
+ static grub_err_t
+ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+ {
+@@ -1167,12 +1254,25 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+   if (grub_cryptodisk_list == NULL)
+     return grub_error (GRUB_ERR_BAD_MODULE, "no cryptodisk modules loaded");
+ 
++  if (state[3].set && state[4].set) /* password and key protector */
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++                       "a password and a key protector cannot both be set");
++
+   if (state[3].set) /* password */
+     {
+       cargs.key_data = (grub_uint8_t *) state[3].arg;
+       cargs.key_len = grub_strlen (state[3].arg);
+     }
+ 
++  if (state[4].set) /* key protector(s) */
++    {
++      cargs.key_cache = grub_zalloc (state[4].set * sizeof (*cargs.key_cache));
++      if (!cargs.key_cache)
++        return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++                           "no memory for key protector key cache");
++      cargs.protectors = state[4].args;
++    }
++
+   if (state[0].set) /* uuid */
+     {
+       int found_uuid;
+@@ -1181,6 +1281,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+       dev = grub_cryptodisk_get_by_uuid (args[0]);
+       if (dev)
+ 	{
++          grub_cryptodisk_clear_key_cache (&cargs);
+ 	  grub_dprintf ("cryptodisk",
+ 			"already mounted as crypto%lu\n", dev->id);
+ 	  return GRUB_ERR_NONE;
+@@ -1189,6 +1290,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+       cargs.check_boot = state[2].set;
+       cargs.search_uuid = args[0];
+       found_uuid = grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
++      grub_cryptodisk_clear_key_cache (&cargs);
+ 
+       if (found_uuid)
+ 	return GRUB_ERR_NONE;
+@@ -1208,6 +1310,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+     {
+       cargs.check_boot = state[2].set;
+       grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
++      grub_cryptodisk_clear_key_cache (&cargs);
+       return GRUB_ERR_NONE;
+     }
+   else
+@@ -1231,6 +1334,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+       disk = grub_disk_open (diskname);
+       if (!disk)
+ 	{
++          grub_cryptodisk_clear_key_cache (&cargs);
+ 	  if (disklast)
+ 	    *disklast = ')';
+ 	  return grub_errno;
+@@ -1241,12 +1345,14 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+ 	{
+ 	  grub_dprintf ("cryptodisk", "already mounted as crypto%lu\n", dev->id);
+ 	  grub_disk_close (disk);
++          grub_cryptodisk_clear_key_cache (&cargs);
+ 	  if (disklast)
+ 	    *disklast = ')';
+ 	  return GRUB_ERR_NONE;
+ 	}
+ 
+       dev = grub_cryptodisk_scan_device_real (diskname, disk, &cargs);
++      grub_cryptodisk_clear_key_cache (&cargs);
+ 
+       grub_disk_close (disk);
+       if (disklast)
+@@ -1385,7 +1491,7 @@ GRUB_MOD_INIT (cryptodisk)
+ {
+   grub_disk_dev_register (&grub_cryptodisk_dev);
+   cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
+-			      N_("[-p password] <SOURCE|-u UUID|-a|-b>"),
++			      N_("[-p password] [-k protector [-k protector ...]] <SOURCE|-u UUID|-a|-b>"),
+ 			      N_("Mount a crypto device."), options);
+   grub_procfs_register ("luks_script", &luks_script);
+ }
+diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+index c6524c9..b556498 100644
+--- a/include/grub/cryptodisk.h
++++ b/include/grub/cryptodisk.h
+@@ -67,6 +67,16 @@ typedef gcry_err_code_t
+ (*grub_cryptodisk_rekey_func_t) (struct grub_cryptodisk *dev,
+ 				 grub_uint64_t zoneno);
+ 
++struct grub_cryptomount_cached_key
++{
++  grub_uint8_t *key;
++  grub_size_t key_len;
++
++  /* The key protector associated with this cache entry failed, so avoid it
++   * even if the cached entry (an instance of this structure) is empty. */
++  int invalid;
++};
++
+ struct grub_cryptomount_args
+ {
+   /* scan: Flag to indicate that only bootable volumes should be decrypted */
+@@ -77,6 +87,10 @@ struct grub_cryptomount_args
+   grub_uint8_t *key_data;
+   /* recover_key: Length of key_data */
+   grub_size_t key_len;
++  /* recover_key: Names of the key protectors to use (NULL-terminated) */
++  char **protectors;
++  /* recover_key: Key cache to avoid invoking the same key protector twice */
++  struct grub_cryptomount_cached_key *key_cache;
+ };
+ typedef struct grub_cryptomount_args *grub_cryptomount_args_t;
+ 
+-- 
+1.8.3.1
 
 
