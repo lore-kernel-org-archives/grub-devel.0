@@ -1,45 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nEvOG-0008HO-ED
-	for mharc-grub-devel@gnu.org; Tue, 01 Feb 2022 10:48:24 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:57570)
+	id 1nEyRD-0006Jc-3K
+	for mharc-grub-devel@gnu.org; Tue, 01 Feb 2022 14:03:36 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:54536)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nEvOC-0008Fk-QJ
- for grub-devel@gnu.org; Tue, 01 Feb 2022 10:48:16 -0500
-Received: from mail-4317.proton.ch ([185.70.43.17]:11285)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nEvOA-0000fw-6K
- for grub-devel@gnu.org; Tue, 01 Feb 2022 10:48:16 -0500
-Date: Tue, 01 Feb 2022 15:48:01 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
- s=protonmail2; t=1643730484;
- bh=jjPQJ3n94Ulyd9k5P/Gc30n3JmZHsLAwic+amzo9Rc8=;
- h=Date:To:From:Reply-To:Subject:Message-ID:In-Reply-To:References:
- From:To:Cc;
- b=Z2IqbC6RU4j+IOU7EC5ENwZPMoc9bGD9kx0QXsLRUM3FQuvkP+z1/kS1zO1ax0HPO
- 9w++CIZ3B++Wuum7F8W3yCx/2mzrTzH4hc/MBX+EkjVFmHrHow9tykhHN1g/wI4+GU
- 6IFGPmkgi8aU1ygbKcwH1aVMTqlWZhpinidu1KcG9kPFIQqyX/6uq0zNfmUoyOABc/
- wr0CSE9YR148HOqYWt2sLYnmgl6zFOjDC+JIeX33xRyZkKxMSt0jzxdVxJpY+Hl3UH
- I42AyW/zkEaDQhcDb7wENrfVRZ8ChmWlXqQGehLgUx5+Qsbvx8BLq5ZUhwue/kHNme
- DLtQ46q1xBmAg==
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-From: Maxim Fomin <maxim@fomin.one>
-Reply-To: Maxim Fomin <maxim@fomin.one>
-Subject: Re: [PATCH 0/2] Support plain encryption mode.
-Message-ID: <W1oVWzuL_4DOZxEF8G09dyggpOlyHallciSg5Za0LKHler_7zN-_udnTcT3Fh8JqP9uGn7h0OKFHPMbWJcbRtFIWfwHPHQtVdKKQ81lslE8=@fomin.one>
-In-Reply-To: <20220131144018.7592f807@crass-HP-ZBook-15-G2>
-References: <-gYg2fhNOHhD_BSgH0s5jno5SmqrQC7rpo6mu3cT1I0XzEv5SUsXeyONbFy4g_LouLwZSzn2s0dFhHvvVw9_HNpJPIRp1d3eZCBGXCJPD4g=@fomin.one>
- <20220131144018.7592f807@crass-HP-ZBook-15-G2>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nEyR0-0006GX-2M
+ for grub-devel@gnu.org; Tue, 01 Feb 2022 14:03:23 -0500
+Received: from [2607:f8b0:4864:20::82c] (port=33588
+ helo=mail-qt1-x82c.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nEyQn-0006jL-6T
+ for grub-devel@gnu.org; Tue, 01 Feb 2022 14:03:14 -0500
+Received: by mail-qt1-x82c.google.com with SMTP id i4so15359101qtr.0
+ for <grub-devel@gnu.org>; Tue, 01 Feb 2022 11:02:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=SI9DrAbLSajNik6I43Oc9kZzea0WKnWemFaXncrOcmM=;
+ b=5/HrZdXeS7wx+/WwCFN4tPn2VAGh6TS7jJpj/UezLJFuyahyqGPnr+pHlPAPblFKSV
+ actr1OTDgdG8i1o/J3v3mHZUjZM1hPwBNcnEWhQzEojsj4uRjiAmxtxK4M7N4qMLbbQg
+ eDlObDgdILsO/VgWfBd8tyzv7MdVQZfottAF0tPHGRmlo7yjuSr7BsX/VO5g+KxOO3hR
+ 5gB9779JYGCAvEk/NNIeJmCKYjpcQE0XOEeGUJROBgZxZkfafv32zA6J3KbYB1isMY0k
+ 3uswOFCZZRWgBma6pQXvrqxwcdf20PSMAUoUAW7CyoZc1r5NxbUxOoC+rXc259W8eKM9
+ ERDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=SI9DrAbLSajNik6I43Oc9kZzea0WKnWemFaXncrOcmM=;
+ b=GSbiXPfZABgun3ay2ayPJwTfUGSXGvvjK6YhOo45qENBP2S2OSGa2g3BkIuvty/3f5
+ E4ufwHI/G8HfWQhfhHV/LIA2w5dqCmFfznVAB8rHdyNMpglLU1uUaWGAWgs6QUH7w4zZ
+ MiGES0C6u40QUNQhPkrR2cFTKuxJAfgtSfu/vpJ840wZMHTG8rvT2ZKMxtuGsPKGl5fN
+ dl665K/E1oCIBR7kjuQcEUVsHI6Ei32cw9aIv1lX/UEEhvUgS6qP1au+8kPOGJ7dZbo2
+ 3w02bqPVToaOdX8S8UKutEWjuwAnGfe5wCOcTvJDY2CyVmdVzbQ2oprLAB6w5PEqaGAJ
+ 62Pg==
+X-Gm-Message-State: AOAM5307y03QW1psTODcVLtcFDkiXBcQYq9K6QPfNRRo7tJV916dF50F
+ u+YYiN26lG+j5w7pL2yr71omvA==
+X-Google-Smtp-Source: ABdhPJwhOEt9jgi+61LSgY1ECwziraRv97lX5JeWAEVIdHy2ddldNdXsbXt1xEfWKTGQl+F/OiXp9A==
+X-Received: by 2002:a05:622a:30f:: with SMTP id
+ q15mr20164593qtw.206.1643742155536; 
+ Tue, 01 Feb 2022 11:02:35 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
+ by smtp.gmail.com with ESMTPSA id w1sm2709043qkp.99.2022.02.01.11.02.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Feb 2022 11:02:35 -0800 (PST)
+Date: Tue, 1 Feb 2022 12:59:52 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Robbie Harwood <rharwood@redhat.com>
+Cc: grub-devel@gnu.org, dkiper@net-space.pl, darren.kenny@oracle.com,
+ ps@pks.im, dja@axtens.net
+Subject: Re: [PATCH v3 0/4] Update gnulib and drop some patches
+Message-ID: <20220201110932.531e3a8c@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220127194000.111318-1-rharwood@redhat.com>
+References: <20220127194000.111318-1-rharwood@redhat.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=185.70.43.17; envelope-from=maxim@fomin.one;
- helo=mail-4317.proton.ch
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82c
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82c;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82c.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -52,112 +83,133 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Feb 2022 15:48:17 -0000
+X-List-Received-Date: Tue, 01 Feb 2022 19:03:28 -0000
 
-------- Original Message -------
+On Thu, 27 Jan 2022 14:39:56 -0500
+Robbie Harwood <rharwood@redhat.com> wrote:
 
-On Monday, January 31st, 2022 at 23:40, Glenn Washburn <development@efficie=
-ntek.com> wrote:
+> Changes in this version:
+> - Make the version of bootstrap match what it's supposed to
+> - Restore fix-width.patch at dkiper's request
+>=20
+> Be well,
+> --Robbie
 
-> On Sun, 30 Jan 2022 19:40:37 +0000
->
-> Maxim Fomin maxim@fomin.one wrote:
->
-> > This patch adds support for plain encryption mode (plain dm-crypt) via =
-new
-> >
-> > module/command named 'plainmount'. This is an extension of previous pat=
+I presume this has been build tested, right?
+
+I'm getting the following compiler error with gcc 10.1.0:
+
+In file included from
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/disk /luks2.c:30:
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/disk/luks2.c: In
+function =E2=80=98luks2_verify_key=E2=80=99:
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/disk/luks2.c:398:75:
+error: pointer targets in passing argument 5 of =E2=80=98base64_decode_ctx=
+=E2=80=99
+differ in signedness [-Werror=3Dpointer-sign] 398 |   if (!base64_decode
+(d->digest, grub_strlen (d->digest), (char *)digest, &digestlen)) |
+                                                                      ^~~~~=
+~~~~~
+|
+    | |
+          grub_size_t * {aka long unsigned int *}
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/lib/gnulib/base64.h:5=
+9:50:
+note: in definition of macro =E2=80=98base64_decode=E2=80=99 59 |
+base64_decode_ctx (NULL, in, inlen, out, outlen) |
+                            ^~~~~~
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/lib/gnulib/base64.h:5=
+2:59:
+note: expected =E2=80=98idx_t *=E2=80=99 {aka =E2=80=98long int *=E2=80=99}=
+ but argument is of type
+=E2=80=98grub_size_t *=E2=80=99 {aka =E2=80=98long unsigned int *=E2=80=99}
+   52 |                                char *restrict out, idx_t
+*outlen); |
+~~~~~~~^~~~~~
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/disk/luks2.c:400:69:
+error: pointer targets in passing argument 5 of =E2=80=98base64_decode_ctx=
+=E2=80=99
+differ in signedness [-Werror=3Dpointer-sign] 400 |   if (!base64_decode
+(d->salt, grub_strlen (d->salt), (char *)salt, &saltlen)) |
+                                                        ^~~~~~~~ |
+                                                               | |
+                                                               grub_size_t
+* {aka long unsigned int *}
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/lib/gnulib/base64.h:5=
+9:50:
+note: in definition of macro =E2=80=98base64_decode=E2=80=99 59 |
+base64_decode_ctx (NULL, in, inlen, out, outlen) |
+                            ^~~~~~
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/lib/gnulib/base64.h:5=
+2:59:
+note: expected =E2=80=98idx_t *=E2=80=99 {aka =E2=80=98long int *=E2=80=99}=
+ but argument is of type
+=E2=80=98grub_size_t *=E2=80=99 {aka =E2=80=98long unsigned int *=E2=80=99}=
+ 52 |
+        char *restrict out, idx_t *outlen); |
+                         ~~~~~~~^~~~~~
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/disk/luks2.c: In
+function =E2=80=98luks2_decrypt_key=E2=80=99:
+home/g10/grub-tests-uml-update-gnulib/grub/grub-core/disk/luks2.c:439:22:
+error: pointer targets in passing argument 5 of =E2=80=98base64_decode_ctx=
+=E2=80=99
+differ in signedness [-Werror=3Dpointer-sign] 439 |        (char *)salt,
+&saltlen)) |                      ^~~~~~~~ |                      |
+      |                      grub_size_t * {aka long unsigned int *}
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/lib/gnulib/base64.h:5=
+9:50:
+note: in definition of macro =E2=80=98base64_decode=E2=80=99 59 |
+base64_decode_ctx (NULL, in, inlen, out, outlen) |
+                            ^~~~~~
+/home/g10/grub-tests-uml-update-gnulib/grub/grub-core/lib/gnulib/base64.h:5=
+2:59:
+note: expected =E2=80=98idx_t *=E2=80=99 {aka =E2=80=98long int *=E2=80=99}=
+ but argument is of type
+=E2=80=98grub_size_t *=E2=80=99 {aka =E2=80=98long unsigned int *=E2=80=99}=
+ 52 |
+        char *restrict out, idx_t *outlen); |
+                         ~~~~~~~^~~~~~
+cc1: all warnings being treated as errors
+
+Should be an easy fix. What compiler version are you using?
+
+Glenn
+
+>=20
+> Robbie Harwood (4):
+>   Use visual indentation in config.h.in
+>   Drop gnulib fix-base64.patch
+>   Drop gnulib no-abort.patch
+>   Update gnulib version and drop most gnulib patches
+>=20
+>  bootstrap                                     | 319 ++++++++++--------
+>  bootstrap.conf                                |  18 +-
+>  conf/Makefile.extra-dist                      |   8 -
+>  config.h.in                                   |  78 +++--
+>  configure.ac                                  |   2 +-
+>  grub-core/Makefile.core.def                   |   1 +
+>  grub-core/lib/gnulib-patches/fix-base64.patch |  21 --
+>  .../lib/gnulib-patches/fix-null-deref.patch   |  13 -
+>  .../gnulib-patches/fix-null-state-deref.patch |  12 -
+>  .../fix-regcomp-uninit-token.patch            |  15 -
+>  .../fix-regexec-null-deref.patch              |  12 -
+>  .../gnulib-patches/fix-uninit-structure.patch |  11 -
+>  .../lib/gnulib-patches/fix-unused-value.patch |  14 -
+>  grub-core/lib/gnulib-patches/no-abort.patch   |  26 --
+>  grub-core/lib/posix_wrap/sys/types.h          |   7 +-
+>  grub-core/lib/xzembed/xz.h                    |   5 +-
+>  16 files changed, 248 insertions(+), 314 deletions(-)
+>  delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+>  delete mode 100644 grub-core/lib/gnulib-patches/fix-null-deref.patch
+>  delete mode 100644 grub-core/lib/gnulib-patches/fix-null-state-deref.pat=
 ch
-> >
-> > (member of crypto enhancement patch series) sent to grub-devel by John =
-Lane.
-> >
-> > The plain mode patch was fully reworked, the most important changes are=
-:
-> >
-> > 1.  The code is rewritten as a separate 'plainmount' module and command=
-. This
-> >
-> >     change addresses several issues raised in previous patch discussion=
-: complex
-> >
-> >     implementation and expanding too much cryptomount parameter list. P=
-lainmount
-> >
-> >     module still depends on several functions in cryptodisk module just=
- like LUKS,
-> >
-> >     LUKS2 and geli modules. I tried to minimize link to cryptodisk, but=
- some link
-> >
-> >     is unavoidable.
-> >
-> > 2.  Plainmount now uses GPT partition unique UUID to point to exact par=
-tition.
-> >
-> >     Plain mode does not have special header (as LUKS/LUKS2 does), so it=
- does not
-> >
-> >     have any UUID. Absence of UUID was key issue in discussions of orig=
-inal plain
-> >
-> >     mode patch - without UUID any link like 'hdX,gptY' in grub.cfg can =
-be broken
-> >
-> >     in multiboot setup because hdX can map to different disks each boot=
-.
-> >
->
-> So plain mount can only be used for volumes located on GPT partitions,
->
-> leaving out MBR or any other partitioning format, full-disk encryption,
->
-> and loopback file encryption. I think this is an undesirable and
->
-> unnecessary limitation.
->
-> Instead, I suggest assuming the user knows what they are doing in the
->
-> GRUB shell/script and letting them do it. This should not be allowed
->
-> when automatically generating the grub.cfg using GRUB user-space tools.
->
-> GRUB should fail to automagically install to a device hosted on a plain
->
-> encrypted container (unless perhaps an override is given). I suspect
->
-> that this is the default, but worth mentioning.
->
-> Glenn
-
-Plainmount can work with '(hdX,gptY)' syntax in config or shell (actually, =
-this
-is the base syntax) and thus it is not limited to GPT paritions, what is li=
-mited
-is the ability to use UUID - currently only on GPT. If partition scheme doe=
-s not
-have UUID then UUID as a convenience feature cannot be supported - inconven=
-ient,
-but technically fair. I will take a look at MBR UUID and see whether they c=
-an be
-supported. Possible situations (under current implementaion) are follows:
-
-a) GPT disk, multi-disk environment, disks map unpredictably: can name part=
-itions
-   by GPT UUID in config file/shell, no problem, ability to name by UUID ha=
-s value
-b) GPT disk, single disk environment: no problem, UUID feature has less val=
-ue
-b) not GPT, single disk environment: no problem, config like 'plainmount (h=
-d0,gpt2)'
-   always works
-d) not GPT, multi-disk environment, disks map unpredictably: worst case, li=
-nk
-   '(hd0,gpt2)' can randomly fail, but user can type manually in shell
-e) cannot mount plain mode device in grub shell <- this is impossible, plai=
-nmount
-   can always be called in shell.
-
-Best regards,
-Maxim Fomin
+>  delete mode 100644 grub-core/lib/gnulib-patches/fix-regcomp-uninit-token=
+.patch
+>  delete mode 100644 grub-core/lib/gnulib-patches/fix-regexec-null-deref.p=
+atch
+>  delete mode 100644 grub-core/lib/gnulib-patches/fix-uninit-structure.pat=
+ch
+>  delete mode 100644 grub-core/lib/gnulib-patches/fix-unused-value.patch
+>  delete mode 100644 grub-core/lib/gnulib-patches/no-abort.patch
+>=20
 
