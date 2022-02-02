@@ -1,70 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nF3uN-0000sg-Oo
-	for mharc-grub-devel@gnu.org; Tue, 01 Feb 2022 19:54:04 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:44770)
+	id 1nF5pu-0001nH-Go
+	for mharc-grub-devel@gnu.org; Tue, 01 Feb 2022 21:57:34 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:38434)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nF3tv-0000pm-4r
- for grub-devel@gnu.org; Tue, 01 Feb 2022 19:53:39 -0500
-Received: from [2607:f8b0:4864:20::734] (port=38470
- helo=mail-qk1-x734.google.com)
+ id 1nF5pm-0001kM-Ey
+ for grub-devel@gnu.org; Tue, 01 Feb 2022 21:57:26 -0500
+Received: from [2607:f8b0:4864:20::730] (port=45800
+ helo=mail-qk1-x730.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nF3tp-0003Gr-3P
- for grub-devel@gnu.org; Tue, 01 Feb 2022 19:53:31 -0500
-Received: by mail-qk1-x734.google.com with SMTP id o12so16807040qke.5
- for <grub-devel@gnu.org>; Tue, 01 Feb 2022 16:53:25 -0800 (PST)
+ id 1nF5pi-0002h0-9l
+ for grub-devel@gnu.org; Tue, 01 Feb 2022 21:57:24 -0500
+Received: by mail-qk1-x730.google.com with SMTP id b22so16957372qkk.12
+ for <grub-devel@gnu.org>; Tue, 01 Feb 2022 18:57:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=rGTLsYxGTQ2Q5CzM1KnhtWRQ3p9WI83t/DfZpJW9ae4=;
- b=M7NgeTXUYsj8Kk0+8tOz0ut7oPpZlY8PcjqznDvNiqHZ4ANac1FLDr/YBjwpsfo6yz
- NpV4RftIYA/4ZMBPUPkAADWwpzibNhMKxhYK8arFQDqHTJ1Zxe9CkExeH0UqTJkiNIaB
- EpmLj5/zttgvIhsgexq4hFtYOWhBVRNu9PnU1t1lN9ZwiqK2412EB5EV7sBNSVOxqNgq
- Nt+Q9wA8dt2HCmktMQi2Nl0nfZ2X4Ulv54YKdQZ20DnD2bM6kP6ZpOuwwmFhZ7SZE0bE
- q7Ve/+mIN1bFaYLYqomU4+ILMCu3cP6sH+/yBCnln7R8uGJsChDqXkud67JMAMm8Tzp7
- oFoQ==
+ bh=6NTNyfFAq9SkwHGquilEESiMoexfsNqXv0UnCO4Iil0=;
+ b=yjZX91YdcbzUiA/3FR5C328tuEiZ6rdJT372PonDGFX7G/lomWPIXbiUu3tSjMwzHm
+ 9Jo2fC5qF2v35woIfKUESf0BQg+TBGj8+luGKVRIMYuvQRbK4u//Dwqg43NCE9Wws+HT
+ F7bXhoEf6707UUDPuJpW3mgP8LnZc4HR50IYs6Qc0dF1GeCXM0nlPIDIrhopdl0qy5+q
+ 3hAXWm/QtSbfonty4p8dLnTTFhB3OtZKMVxHsezxXZKjKTD2qWLNVXr994LKGKtEr+wD
+ HzQz1X2b0/wUZUkebuHB0lOCaytFUrbs6pqNOwogwxIQSivCXVM++ONhL3n0hdNiPBip
+ GidQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=rGTLsYxGTQ2Q5CzM1KnhtWRQ3p9WI83t/DfZpJW9ae4=;
- b=DDmCUDVJRm9ouJfRHp9S1kQWkV9M0E841LhbVsjnUEnJvQj/cNywX30JGc9LfA3d9W
- DzXG+ihZ08+qJHHp7Zi1zKMuWx+ikrzCTJ029HotH+egSolBy2HXv+oF1TNycJWG/1By
- Iy4WE9zoqYBCPwvqivLaz5BOwRrzJ2SoAc1pVVTbZDBxxoUOeB/S9DL+ghBzjJnfsi+f
- i45bWdufI9ppoli3buPglyldWc10R6dFdOOAYu/WjZED0BJDt7FfW6btG+4xURJ9NK/d
- qi24J1SmkFCXhE33lp3e/j1aHCXHF55alHd0+uzx2FC3kZpg7Cd1oeGFTm41MZEWTdr4
- jqKw==
-X-Gm-Message-State: AOAM533P9I55pCq6E69el3y1jw3ccwk1Ddj0JrvjnqUkd5ipIsEJjoh9
- Y8FNAa/Ravkz+LvK0KjuwmdWzef/y3obqg==
-X-Google-Smtp-Source: ABdhPJz+rd0jMGWX/GT3+W/TA8R8vGSxDtDunuVeb4apRLKE8/xcfreD3cqQOZXXS+KuZW7/9wYVog==
-X-Received: by 2002:a05:620a:348:: with SMTP id
- t8mr18899283qkm.628.1643763204703; 
- Tue, 01 Feb 2022 16:53:24 -0800 (PST)
+ bh=6NTNyfFAq9SkwHGquilEESiMoexfsNqXv0UnCO4Iil0=;
+ b=RljAsDRrIahGVxeewEDmc+lEfAKYVdQPhyH3JAgzP9nq0Qotf0aQX9kbApqGONP2xn
+ ZggY2nGBgTuu714PHJDDXxn3ORiFT+l4OVoPby9l8jDu+UJKUplhBmCC1HjZXDTeCwnr
+ LCxHEiHR3zQnzGFTZIvtBSooANwqfSraa4me6NezgEQfumCEOLHY5nYJQD5gSxIUtKfA
+ nnB54DvU/8M8rLW4qXoACRz9RwHITGIfS1KVHJxko/QONnUYofhxgPvxBbB4DGLjCele
+ o8Al+iPHBEZikd++iiNpBJnCux1S6ueYyd03rjKt/46HwimhT2rJAvB7lgsy4Hbji8WC
+ RUvA==
+X-Gm-Message-State: AOAM5302s3iC5j+pQzzfD9Y+kowymDcYILailTy6r5nIm3mbDROqzkzM
+ WwYcsEplvxm9vXTGP3SOVRlyWoS4hts6ig==
+X-Google-Smtp-Source: ABdhPJzfXUMlmv3kEg7/C1OafRt3zIhgMDhzk6XmHx1cS1S1+24zObcJCIYVx9+mhkpXlORUx0uubQ==
+X-Received: by 2002:ae9:e886:: with SMTP id a128mr19204317qkg.37.1643770635871; 
+ Tue, 01 Feb 2022 18:57:15 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id f22sm11636798qtb.1.2022.02.01.16.53.23
+ by smtp.gmail.com with ESMTPSA id j11sm184764qtj.74.2022.02.01.18.57.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Feb 2022 16:53:24 -0800 (PST)
-Date: Tue, 1 Feb 2022 18:51:06 -0600
+ Tue, 01 Feb 2022 18:57:07 -0800 (PST)
+Date: Tue, 1 Feb 2022 20:54:35 -0600
 From: Glenn Washburn <development@efficientek.com>
-To: Maxim Fomin <maxim@fomin.one>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 0/2] Support plain encryption mode.
-Message-ID: <20220201185106.4be9b679@crass-HP-ZBook-15-G2>
-In-Reply-To: <W1oVWzuL_4DOZxEF8G09dyggpOlyHallciSg5Za0LKHler_7zN-_udnTcT3Fh8JqP9uGn7h0OKFHPMbWJcbRtFIWfwHPHQtVdKKQ81lslE8=@fomin.one>
-References: <-gYg2fhNOHhD_BSgH0s5jno5SmqrQC7rpo6mu3cT1I0XzEv5SUsXeyONbFy4g_LouLwZSzn2s0dFhHvvVw9_HNpJPIRp1d3eZCBGXCJPD4g=@fomin.one>
- <20220131144018.7592f807@crass-HP-ZBook-15-G2>
- <W1oVWzuL_4DOZxEF8G09dyggpOlyHallciSg5Za0LKHler_7zN-_udnTcT3Fh8JqP9uGn7h0OKFHPMbWJcbRtFIWfwHPHQtVdKKQ81lslE8=@fomin.one>
+To: Vitaly Kuzmichev via Grub-devel <grub-devel@gnu.org>
+Cc: Vitaly Kuzmichev <vkuzmichev@dev.rtsoft.ru>, daniel.kiper@oracle.com
+Subject: Re: [PATCH v3] commands/search: Add support to search by PARTUUID
+Message-ID: <20220201205115.3abe6862@crass-HP-ZBook-15-G2>
+In-Reply-To: <20210415135907.18557-1-vkuzmichev@dev.rtsoft.ru>
+References: <20210304190105.1345-1-vkuzmichev@dev.rtsoft.ru>
+ <20210415135907.18557-1-vkuzmichev@dev.rtsoft.ru>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::734
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::730
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::734;
- envelope-from=development@efficientek.com; helo=mail-qk1-x734.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::730;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x730.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -84,105 +82,272 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Feb 2022 00:53:41 -0000
+X-List-Received-Date: Wed, 02 Feb 2022 02:57:26 -0000
 
-On Tue, 01 Feb 2022 15:48:01 +0000
-Maxim Fomin <maxim@fomin.one> wrote:
+Hi Vitaly,
 
-> ------- Original Message -------
-> 
-> On Monday, January 31st, 2022 at 23:40, Glenn Washburn <development@efficientek.com> wrote:
-> 
-> > On Sun, 30 Jan 2022 19:40:37 +0000
-> >
-> > Maxim Fomin maxim@fomin.one wrote:
-> >
-> > > This patch adds support for plain encryption mode (plain dm-crypt) via new
-> > >
-> > > module/command named 'plainmount'. This is an extension of previous patch
-> > >
-> > > (member of crypto enhancement patch series) sent to grub-devel by John Lane.
-> > >
-> > > The plain mode patch was fully reworked, the most important changes are:
-> > >
-> > > 1.  The code is rewritten as a separate 'plainmount' module and command. This
-> > >
-> > >     change addresses several issues raised in previous patch discussion: complex
-> > >
-> > >     implementation and expanding too much cryptomount parameter list. Plainmount
-> > >
-> > >     module still depends on several functions in cryptodisk module just like LUKS,
-> > >
-> > >     LUKS2 and geli modules. I tried to minimize link to cryptodisk, but some link
-> > >
-> > >     is unavoidable.
-> > >
-> > > 2.  Plainmount now uses GPT partition unique UUID to point to exact partition.
-> > >
-> > >     Plain mode does not have special header (as LUKS/LUKS2 does), so it does not
-> > >
-> > >     have any UUID. Absence of UUID was key issue in discussions of original plain
-> > >
-> > >     mode patch - without UUID any link like 'hdX,gptY' in grub.cfg can be broken
-> > >
-> > >     in multiboot setup because hdX can map to different disks each boot.
-> > >
-> >
-> > So plain mount can only be used for volumes located on GPT partitions,
-> >
-> > leaving out MBR or any other partitioning format, full-disk encryption,
-> >
-> > and loopback file encryption. I think this is an undesirable and
-> >
-> > unnecessary limitation.
-> >
-> > Instead, I suggest assuming the user knows what they are doing in the
-> >
-> > GRUB shell/script and letting them do it. This should not be allowed
-> >
-> > when automatically generating the grub.cfg using GRUB user-space tools.
-> >
-> > GRUB should fail to automagically install to a device hosted on a plain
-> >
-> > encrypted container (unless perhaps an override is given). I suspect
-> >
-> > that this is the default, but worth mentioning.
-> >
-> > Glenn
-> 
-> Plainmount can work with '(hdX,gptY)' syntax in config or shell (actually, this
-> is the base syntax) and thus it is not limited to GPT paritions, what is limited
-> is the ability to use UUID - currently only on GPT. If partition scheme does not
-> have UUID then UUID as a convenience feature cannot be supported - inconvenient,
-> but technically fair. I will take a look at MBR UUID and see whether they can be
-> supported. Possible situations (under current implementaion) are follows:
-> 
-> a) GPT disk, multi-disk environment, disks map unpredictably: can name partitions
->    by GPT UUID in config file/shell, no problem, ability to name by UUID has value
+Now that GRUB is out of a feature freeze, there's a chance this can
+make it in.
 
-I agree that searching by partition UUID is useful and desirable.
-However, I don't think this is the right approach. GRUB should have
-generic searching by partition UUID. There is already a patch for
-this[1]. Perhaps you can test/review this patch to help it gain more
-visibility and advocate for it being accepted.
+On Thu, 15 Apr 2021 16:59:07 +0300
+Vitaly Kuzmichev via Grub-devel <grub-devel@gnu.org> wrote:
+
+> Improve 'search' grub-shell command with functionality to search for
+> a partition by PARTUUID string. This is useful on systems where FSUUID
+> is not guaranteed to be constant, e.g. it is not preserved between
+> system updates, and modifying grub.cfg is undesired.
+> 
+> V2:
+> This patch is based on Michael Grzeschik version from 27 May 2019 [1]
+> with the following changes:
+> 
+> 1. Addressed review feedback from Daniel Kiper [2] and Nick Vinson [3].
+> 
+> 2. Added support for GPT PARTUUID.
+> 
+> 3. Moved MBR disk signature reading from partmap/msdos.c to
+> commands/search.c to read it only when it is needed.
+> 
+> [1] https://lists.gnu.org/archive/html/grub-devel/2019-05/msg00124.html
+> [2] https://lists.gnu.org/archive/html/grub-devel/2019-05/msg00131.html
+> [3] https://lists.gnu.org/archive/html/grub-devel/2019-05/msg00134.html
+> 
+> V3:
+> Minor coding style and spelling fixes.
+> 
+> Signed-off-by: Vitaly Kuzmichev <vkuzmichev@dev.rtsoft.ru>
+> ---
+>  grub-core/Makefile.core.def          |  5 ++
+>  grub-core/commands/search.c          | 80 +++++++++++++++++++++++++++-
+>  grub-core/commands/search_partuuid.c |  5 ++
+>  grub-core/commands/search_wrap.c     | 10 +++-
+>  include/grub/search.h                |  2 +
+>  5 files changed, 98 insertions(+), 4 deletions(-)
+>  create mode 100644 grub-core/commands/search_partuuid.c
+
+There should be a documentation change as well to document the new
+parameter.
+
+> 
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 8022e1c0a..4568943e3 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -1063,6 +1063,11 @@ module = {
+>    common = commands/search_file.c;
+>  };
+>  
+> +module = {
+> +  name = search_partuuid;
+> +  common = commands/search_partuuid.c;
+> +};
+> +
+>  module = {
+>    name = search_fs_uuid;
+>    common = commands/search_uuid.c;
+> diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
+> index ed090b3af..5014982fd 100644
+> --- a/grub-core/commands/search.c
+> +++ b/grub-core/commands/search.c
+> @@ -54,6 +54,28 @@ struct search_ctx
+>    int is_cache;
+>  };
+>  
+> +#ifdef DO_SEARCH_PARTUUID
+> +#include <grub/gpt_partition.h>
+> +#include <grub/i386/pc/boot.h>
+
+These are better just put at the top with the rest of the includes. I
+don't think they need to be ifdef'd, I wouldn't complain if they were
+either.
+
+> +
+> +/* Helper for iterate_device. */
+> +static char *
+> +gpt_guid_to_str (grub_gpt_part_guid_t *gpt_guid)
+> +{
+> +  /* Convert mixed-endian UUID from bytes to string */
+> +  return
+> +    grub_xasprintf (
+> +      "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
+> +	grub_le_to_cpu32(gpt_guid->data1),
+> +	grub_le_to_cpu16(gpt_guid->data2),
+> +	grub_le_to_cpu16(gpt_guid->data3),
+> +	gpt_guid->data4[0], gpt_guid->data4[1],
+> +	gpt_guid->data4[2], gpt_guid->data4[3],
+> +	gpt_guid->data4[4], gpt_guid->data4[5],
+> +	gpt_guid->data4[6], gpt_guid->data4[7]);
+
+I think its better to do the compare with dashes stripped out of both.
+Or even better to use grub_uuidcascmp (which comes from my patch
+series[1] that I hope to get accepted at some point).
+
+> +}
+> +#endif
+> +
+>  /* Helper for FUNC_NAME.  */
+>  static int
+>  iterate_device (const char *name, void *data)
+> @@ -66,13 +88,63 @@ iterate_device (const char *name, void *data)
+>        name[0] == 'f' && name[1] == 'd' && name[2] >= '0' && name[2] <= '9')
+>      return 1;
+>  
+> -#ifdef DO_SEARCH_FS_UUID
+> +#if defined (DO_SEARCH_FS_UUID) || defined (DO_SEARCH_PARTUUID)
+>  #define compare_fn grub_strcasecmp
+>  #else
+>  #define compare_fn grub_strcmp
+>  #endif
+>  
+> -#ifdef DO_SEARCH_FILE
+> +#ifdef DO_SEARCH_PARTUUID
+> +    {
+> +      struct grub_gpt_partentry gptdata;
+> +      grub_uint32_t disk_sig;
+> +      grub_disk_t ptdisk;
+> +      grub_disk_t disk;
+> +      char *part_uuid;
+> +
+> +      ptdisk = grub_disk_open (name);
+> +      if (ptdisk && ptdisk->partition && ptdisk->partition->partmap)
+> +	{
+> +	  if (grub_strcmp (ptdisk->partition->partmap->name, "gpt") == 0)
+> +	    {
+> +	      disk = grub_disk_open (ptdisk->name);
+> +	      if (disk && grub_disk_read (disk, ptdisk->partition->offset,
+> +					  ptdisk->partition->index,
+> +					  sizeof (gptdata), &gptdata) == 0)
+> +		{
+> +		  part_uuid = gpt_guid_to_str (&gptdata.guid);
+> +
+> +		  if (part_uuid && compare_fn (part_uuid, ctx->key) == 0)
+> +		    found = 1;
+> +		  if (part_uuid)
+> +		    grub_free (part_uuid);
+> +		}
+> +	      if (disk)
+> +		grub_disk_close (disk);
+> +	    }
+> +	  else if (grub_strcmp (ptdisk->partition->partmap->name, "msdos") == 0)
+> +	    {
+> +	      disk = grub_disk_open (ptdisk->name);
+> +	      if (disk && grub_disk_read (disk, 0,
+> +					  GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC,
+> +					  sizeof(disk_sig), &disk_sig) == 0)
+> +		{
+> +		  part_uuid = grub_xasprintf ("%08x-%02x",
+> +					      grub_le_to_cpu32(disk_sig),
+> +					      ptdisk->partition->index + 1);
+
+Maybe strip off the dashes for the compare here too.
+
+> +		  if (part_uuid && compare_fn (part_uuid, ctx->key) == 0)
+> +		    found = 1;
+> +		  if (part_uuid)
+> +		    grub_free (part_uuid);
+> +		}
+> +	      if (disk)
+> +		grub_disk_close (disk);
+> +	    }
+> +	}
+> +      if (ptdisk)
+> +	grub_disk_close (ptdisk);
+> +    }
+> +#elif defined (DO_SEARCH_FILE)
+>      {
+>        char *buf;
+>        grub_file_t file;
+> @@ -313,6 +385,8 @@ static grub_command_t cmd;
+>  
+>  #ifdef DO_SEARCH_FILE
+>  GRUB_MOD_INIT(search_fs_file)
+> +#elif defined (DO_SEARCH_PARTUUID)
+> +GRUB_MOD_INIT(search_partuuid)
+>  #elif defined (DO_SEARCH_FS_UUID)
+>  GRUB_MOD_INIT(search_fs_uuid)
+>  #else
+> @@ -327,6 +401,8 @@ GRUB_MOD_INIT(search_label)
+>  
+>  #ifdef DO_SEARCH_FILE
+>  GRUB_MOD_FINI(search_fs_file)
+> +#elif defined (DO_SEARCH_PARTUUID)
+> +GRUB_MOD_FINI(search_partuuid)
+>  #elif defined (DO_SEARCH_FS_UUID)
+>  GRUB_MOD_FINI(search_fs_uuid)
+>  #else
+> diff --git a/grub-core/commands/search_partuuid.c b/grub-core/commands/search_partuuid.c
+> new file mode 100644
+> index 000000000..e4aa20b5f
+> --- /dev/null
+> +++ b/grub-core/commands/search_partuuid.c
+> @@ -0,0 +1,5 @@
+> +#define DO_SEARCH_PARTUUID 1
+> +#define FUNC_NAME grub_search_partuuid
+> +#define COMMAND_NAME "search.partuuid"
+> +#define HELP_MESSAGE N_("Search devices by PARTUUID. If VARIABLE is specified, the first device found is set to a variable.")
+> +#include "search.c"
+> diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
+> index 47fc8eb99..f516b584e 100644
+> --- a/grub-core/commands/search_wrap.c
+> +++ b/grub-core/commands/search_wrap.c
+> @@ -36,6 +36,8 @@ static const struct grub_arg_option options[] =
+>       0, 0},
+>      {"fs-uuid",		'u', 0, N_("Search devices by a filesystem UUID."),
+>       0, 0},
+> +    {"partuuid",	'p', 0, N_("Search devices by a PARTUUID."),
+
+s/PARTUUID/partition UUID/
+
+> +     0, 0},
+>      {"set",		's', GRUB_ARG_OPTION_OPTIONAL,
+>       N_("Set a variable to the first device found."), N_("VARNAME"),
+>       ARG_TYPE_STRING},
+> @@ -71,6 +73,7 @@ enum options
+>      SEARCH_FILE,
+>      SEARCH_LABEL,
+>      SEARCH_FS_UUID,
+> +    SEARCH_PARTUUID,
+>      SEARCH_SET,
+>      SEARCH_NO_FLOPPY,
+>      SEARCH_HINT,
+> @@ -186,6 +189,9 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
+>    else if (state[SEARCH_FS_UUID].set)
+>      grub_search_fs_uuid (id, var, state[SEARCH_NO_FLOPPY].set,
+>  			 hints, nhints);
+> +  else if (state[SEARCH_PARTUUID].set)
+> +    grub_search_partuuid (id, var, state[SEARCH_NO_FLOPPY].set,
+> +			  hints, nhints);
+>    else if (state[SEARCH_FILE].set)
+>      grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set, 
+>  			 hints, nhints);
+> @@ -206,8 +212,8 @@ GRUB_MOD_INIT(search)
+>  			  GRUB_COMMAND_FLAG_EXTRACTOR | GRUB_COMMAND_ACCEPT_DASH,
+>  			  N_("[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT] ...]"
+>  			     " NAME"),
+> -			  N_("Search devices by file, filesystem label"
+> -			     " or filesystem UUID."
+> +			  N_("Search devices by file, filesystem label,"
+> +			     " PARTUUID or filesystem UUID."
+
+s/PARTUUID/partition UUID/
+
+>  			     " If --set is specified, the first device found is"
+>  			     " set to a variable. If no variable name is"
+>  			     " specified, `root' is used."),
+> diff --git a/include/grub/search.h b/include/grub/search.h
+> index d80347df3..7755645f6 100644
+> --- a/include/grub/search.h
+> +++ b/include/grub/search.h
+> @@ -25,5 +25,7 @@ void grub_search_fs_uuid (const char *key, const char *var, int no_floppy,
+>  			  char **hints, unsigned nhints);
+>  void grub_search_label (const char *key, const char *var, int no_floppy,
+>  			char **hints, unsigned nhints);
+> +void grub_search_partuuid (const char *key, const char *var, int no_floppy,
+> +			   char **hints, unsigned nhints);
+>  
+>  #endif
 
 Glenn
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2021-04/msg00055.html
-
-> b) GPT disk, single disk environment: no problem, UUID feature has less value
-> b) not GPT, single disk environment: no problem, config like 'plainmount (hd0,gpt2)'
->    always works
-> d) not GPT, multi-disk environment, disks map unpredictably: worst case, link
->    '(hd0,gpt2)' can randomly fail, but user can type manually in shell
-> e) cannot mount plain mode device in grub shell <- this is impossible, plainmount
->    can always be called in shell.
-> 
-> Best regards,
-> Maxim Fomin
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+[1] https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00290.html
 
