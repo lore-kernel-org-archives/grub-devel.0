@@ -1,75 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nF5pu-0001nH-Go
-	for mharc-grub-devel@gnu.org; Tue, 01 Feb 2022 21:57:34 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:38434)
+	id 1nFH39-000283-H6
+	for mharc-grub-devel@gnu.org; Wed, 02 Feb 2022 09:56:01 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:39570)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nF5pm-0001kM-Ey
- for grub-devel@gnu.org; Tue, 01 Feb 2022 21:57:26 -0500
-Received: from [2607:f8b0:4864:20::730] (port=45800
- helo=mail-qk1-x730.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nF5pi-0002h0-9l
- for grub-devel@gnu.org; Tue, 01 Feb 2022 21:57:24 -0500
-Received: by mail-qk1-x730.google.com with SMTP id b22so16957372qkk.12
- for <grub-devel@gnu.org>; Tue, 01 Feb 2022 18:57:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=6NTNyfFAq9SkwHGquilEESiMoexfsNqXv0UnCO4Iil0=;
- b=yjZX91YdcbzUiA/3FR5C328tuEiZ6rdJT372PonDGFX7G/lomWPIXbiUu3tSjMwzHm
- 9Jo2fC5qF2v35woIfKUESf0BQg+TBGj8+luGKVRIMYuvQRbK4u//Dwqg43NCE9Wws+HT
- F7bXhoEf6707UUDPuJpW3mgP8LnZc4HR50IYs6Qc0dF1GeCXM0nlPIDIrhopdl0qy5+q
- 3hAXWm/QtSbfonty4p8dLnTTFhB3OtZKMVxHsezxXZKjKTD2qWLNVXr994LKGKtEr+wD
- HzQz1X2b0/wUZUkebuHB0lOCaytFUrbs6pqNOwogwxIQSivCXVM++ONhL3n0hdNiPBip
- GidQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=6NTNyfFAq9SkwHGquilEESiMoexfsNqXv0UnCO4Iil0=;
- b=RljAsDRrIahGVxeewEDmc+lEfAKYVdQPhyH3JAgzP9nq0Qotf0aQX9kbApqGONP2xn
- ZggY2nGBgTuu714PHJDDXxn3ORiFT+l4OVoPby9l8jDu+UJKUplhBmCC1HjZXDTeCwnr
- LCxHEiHR3zQnzGFTZIvtBSooANwqfSraa4me6NezgEQfumCEOLHY5nYJQD5gSxIUtKfA
- nnB54DvU/8M8rLW4qXoACRz9RwHITGIfS1KVHJxko/QONnUYofhxgPvxBbB4DGLjCele
- o8Al+iPHBEZikd++iiNpBJnCux1S6ueYyd03rjKt/46HwimhT2rJAvB7lgsy4Hbji8WC
- RUvA==
-X-Gm-Message-State: AOAM5302s3iC5j+pQzzfD9Y+kowymDcYILailTy6r5nIm3mbDROqzkzM
- WwYcsEplvxm9vXTGP3SOVRlyWoS4hts6ig==
-X-Google-Smtp-Source: ABdhPJzfXUMlmv3kEg7/C1OafRt3zIhgMDhzk6XmHx1cS1S1+24zObcJCIYVx9+mhkpXlORUx0uubQ==
-X-Received: by 2002:ae9:e886:: with SMTP id a128mr19204317qkg.37.1643770635871; 
- Tue, 01 Feb 2022 18:57:15 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id j11sm184764qtj.74.2022.02.01.18.57.00
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Feb 2022 18:57:07 -0800 (PST)
-Date: Tue, 1 Feb 2022 20:54:35 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Vitaly Kuzmichev via Grub-devel <grub-devel@gnu.org>
-Cc: Vitaly Kuzmichev <vkuzmichev@dev.rtsoft.ru>, daniel.kiper@oracle.com
-Subject: Re: [PATCH v3] commands/search: Add support to search by PARTUUID
-Message-ID: <20220201205115.3abe6862@crass-HP-ZBook-15-G2>
-In-Reply-To: <20210415135907.18557-1-vkuzmichev@dev.rtsoft.ru>
-References: <20210304190105.1345-1-vkuzmichev@dev.rtsoft.ru>
- <20210415135907.18557-1-vkuzmichev@dev.rtsoft.ru>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nFH35-00026B-Pu
+ for grub-devel@gnu.org; Wed, 02 Feb 2022 09:55:56 -0500
+Received: from mail-40136.proton.ch ([185.70.40.136]:48443)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1nFH31-0003CN-0f
+ for grub-devel@gnu.org; Wed, 02 Feb 2022 09:55:55 -0500
+Date: Wed, 02 Feb 2022 14:55:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
+ s=protonmail2; t=1643813746;
+ bh=r3i+8UqL7k+zTvjSJ/9Yuy56Yz+IAWEhV9am3sw9MBE=;
+ h=Date:To:From:Reply-To:Subject:Message-ID:In-Reply-To:References:
+ From:To:Cc;
+ b=sD2eliEltmUp4VDOVJJiLcJGUCB1z4ipJQX2SCekOQktn5nBkgJnJfPGPh+nFg0TU
+ 1TM4h1fo1llbRI5Atb7oFl9rNoLQYRfbAQoCZQPeKlD+K/6qjAb+nd78BkbwFAOHPn
+ Az+bODXufbsR96jUzkayjWsyBwnn8hBUXBSZKCZKwyPkA1l+mLfvQVtata/4+XkXGf
+ FEWSUVrha54X5+4tELtDuHrop4ucKi6H+T4P63VVYxuBkG4O4UtaBVybVwyS/hfuhb
+ RV/mJTUtvZBTMw3fv28QqA6gpz4nAnPWeQmHFBpl4tZSzgZSyqPlGLga7MdQAj0NpB
+ PX8oZFA+0HbMA==
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: Maxim Fomin <maxim@fomin.one>
+Reply-To: Maxim Fomin <maxim@fomin.one>
+Subject: Re: [PATCH 1/2] plainmount: Support decryption of devices encrypted
+ in plain mode.
+Message-ID: <2UA6noY-OFygU3hqP3vsbBoDpbQMIUKOYMo1InkmtNl3zws3ACu2_I-PzB55sVZFxUR3fIr3Wf-iuug9y8SKJJQePw6ft5CsRlSblYEw2YM=@fomin.one>
+In-Reply-To: <20220131203038.6acad256@crass-HP-ZBook-15-G2>
+References: <HQqG3ipTdbAzwGhGMlJBPk8bhJy2CKxTi6MiFYM4-xS1hePHFTDvgLvXswSRjhLmabVAN5ckbC4QZr4u1WwxsvKFxHJNoj7AnphPNDTztBI=@fomin.one>
+ <20220131203038.6acad256@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::730
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::730;
- envelope-from=development@efficientek.com; helo=mail-qk1-x730.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.70.40.136; envelope-from=maxim@fomin.one;
+ helo=mail-40136.proton.ch
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -82,272 +53,712 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Feb 2022 02:57:26 -0000
+X-List-Received-Date: Wed, 02 Feb 2022 14:55:56 -0000
 
-Hi Vitaly,
+------- Original Message -------
 
-Now that GRUB is out of a feature freeze, there's a chance this can
-make it in.
+On Tuesday, February 1st, 2022 at 5:30, Glenn Washburn <development@efficie=
+ntek.com> wrote:
 
-On Thu, 15 Apr 2021 16:59:07 +0300
-Vitaly Kuzmichev via Grub-devel <grub-devel@gnu.org> wrote:
+> On Sun, 30 Jan 2022 19:40:43 +0000
+>
+> Maxim Fomin maxim@fomin.one wrote:
+>
+> > This patch introduces support for plain encryption mode (plain dm-crypt=
+) via
+> >
+> > new module and command named 'plainmount'. The command allows to open d=
+evices
+> >
+> > encrypted in plain mode (without LUKS) with following syntax:
+> >
+> > plainmount <SOURCE> -h hash -c cipher -o offset -s size -k key-size
+> >
+> > -z sector-size -d keyfile -O keyfile offset -l keyfile-size
+> >
+> > <SOURCE> can be some partition or GPT UUID, keyfile can be <UUID>/some/=
+path.
+>
+> I'm not in favor of the keyfile UUID prefix for paths. Why not just use
+>
+> the normal device syntax?
 
-> Improve 'search' grub-shell command with functionality to search for
-> a partition by PARTUUID string. This is useful on systems where FSUUID
-> is not guaranteed to be constant, e.g. it is not preserved between
-> system updates, and modifying grub.cfg is undesired.
-> 
-> V2:
-> This patch is based on Michael Grzeschik version from 27 May 2019 [1]
-> with the following changes:
-> 
-> 1. Addressed review feedback from Daniel Kiper [2] and Nick Vinson [3].
-> 
-> 2. Added support for GPT PARTUUID.
-> 
-> 3. Moved MBR disk signature reading from partmap/msdos.c to
-> commands/search.c to read it only when it is needed.
-> 
-> [1] https://lists.gnu.org/archive/html/grub-devel/2019-05/msg00124.html
-> [2] https://lists.gnu.org/archive/html/grub-devel/2019-05/msg00131.html
-> [3] https://lists.gnu.org/archive/html/grub-devel/2019-05/msg00134.html
-> 
-> V3:
-> Minor coding style and spelling fixes.
-> 
-> Signed-off-by: Vitaly Kuzmichev <vkuzmichev@dev.rtsoft.ru>
-> ---
->  grub-core/Makefile.core.def          |  5 ++
->  grub-core/commands/search.c          | 80 +++++++++++++++++++++++++++-
->  grub-core/commands/search_partuuid.c |  5 ++
->  grub-core/commands/search_wrap.c     | 10 +++-
->  include/grub/search.h                |  2 +
->  5 files changed, 98 insertions(+), 4 deletions(-)
->  create mode 100644 grub-core/commands/search_partuuid.c
+Normal syntax can be used, it is base case syntax. Not supporting UUID for
+keyfile (but supporting for device parameter) significantly limits possible
+use cases because keyfile can be located on another drive. For example,
+several linux wiki/manuals present one of several setup scenarios where
+keyfile is located on a separate disk. This makes having support for UUID
+for keyfile is almost surely necessary. However, support for UUID in
+plainmount can be temporarily disabled untill the situation with search
+command patch is resolved.
 
-There should be a documentation change as well to document the new
-parameter.
+> >
+> > +static const struct grub_arg_option options[] =3D
+> >
+> > -   {
+> > -   /* TRANSLATORS: It's still restricted to this module only. */
+>
+> It would be nice to allow specifying a password as an argument (-p)
+>
+> like in cryptomount for consistency. It'll allow tests to no need to
+>
+> write a keyfile also.
 
-> 
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 8022e1c0a..4568943e3 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -1063,6 +1063,11 @@ module = {
->    common = commands/search_file.c;
->  };
->  
-> +module = {
-> +  name = search_partuuid;
-> +  common = commands/search_partuuid.c;
-> +};
-> +
->  module = {
->    name = search_fs_uuid;
->    common = commands/search_uuid.c;
-> diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
-> index ed090b3af..5014982fd 100644
-> --- a/grub-core/commands/search.c
-> +++ b/grub-core/commands/search.c
-> @@ -54,6 +54,28 @@ struct search_ctx
->    int is_cache;
->  };
->  
-> +#ifdef DO_SEARCH_PARTUUID
-> +#include <grub/gpt_partition.h>
-> +#include <grub/i386/pc/boot.h>
+I agree if this option is alternative way of requesting password and the
+ability to type password remains.
 
-These are better just put at the top with the rest of the includes. I
-don't think they need to be ifdef'd, I wouldn't complain if they were
-either.
+>
+> > -   {"hash", 'h', 0, N_("Password hash."), 0, ARG_TYPE_STRING},
+> > -   {"cipher", 'c', 0, N_("Password cipher."), 0, ARG_TYPE_STRING},
+> > -   {"offset", 'o', 0, N_("Device offset (512 bit blocks)."), 0, ARG_TY=
+PE_INT},
+>
+> s/bit/byte/
+>
+> And why 512-byte blocks? The LUKS2 header stores offset as bytes,
+>
+> perhaps bytes should be used here too.
 
-> +
-> +/* Helper for iterate_device. */
-> +static char *
-> +gpt_guid_to_str (grub_gpt_part_guid_t *gpt_guid)
-> +{
-> +  /* Convert mixed-endian UUID from bytes to string */
-> +  return
-> +    grub_xasprintf (
-> +      "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-> +	grub_le_to_cpu32(gpt_guid->data1),
-> +	grub_le_to_cpu16(gpt_guid->data2),
-> +	grub_le_to_cpu16(gpt_guid->data3),
-> +	gpt_guid->data4[0], gpt_guid->data4[1],
-> +	gpt_guid->data4[2], gpt_guid->data4[3],
-> +	gpt_guid->data4[4], gpt_guid->data4[5],
-> +	gpt_guid->data4[6], gpt_guid->data4[7]);
+I followed cryptsetup command syntax for plain mode - it asks offset in ter=
+ms of
+512 byte segments because it is easier to type such number than number in b=
+ytes.
+In general offset can be large and also inconvenient to type, but in practi=
+ce
+offset starts from 1-100 MiB, so this number is easier to remember (why it =
+is
+done this way in cryptsetup is my guess). Anyway, specifying in this way is=
+ more
+familiar for cryptsetup users, but this can be changed.
 
-I think its better to do the compare with dashes stripped out of both.
-Or even better to use grub_uuidcascmp (which comes from my patch
-series[1] that I hope to get accepted at some point).
+> >
+> > +/* Disk iterate callback */
+> >
+> > +static int grub_plainmount_scan_real (const char *name, void *data)
+> >
+> > +{
+> >
+> > -   int ret =3D 0;
+> > -   struct grub_plainmount_iterate_args *args =3D data;
+> > -   grub_disk_t source =3D NULL, disk =3D NULL;
+> > -   struct grub_partition *partition;
+> > -   struct grub_gpt_partentry entry;
+> > -   grub_gpt_part_guid_t *guid;
+> > -   /* UUID format: AAAABBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF + '\0' */
+> > -   char uuid[37] =3D "";
+> >
+> > -   source =3D grub_disk_open (name);
+> > -   if (!source)
+> > -        goto exit;
+> >
+> >
+> > -   if (!source->partition)
+> > -        goto exit;
+> >
+> >
+> > -   partition =3D source->partition;
+> > -   if (grub_strcmp (partition->partmap->name, "gpt") !=3D 0)
+> > -        goto exit;
+> >
+> >
+>
+> As noted elsewhere, I'm not in favor of these checks, nor the forcing
+>
+> of the volume to be on a partition.
 
-> +}
-> +#endif
-> +
->  /* Helper for FUNC_NAME.  */
->  static int
->  iterate_device (const char *name, void *data)
-> @@ -66,13 +88,63 @@ iterate_device (const char *name, void *data)
->        name[0] == 'f' && name[1] == 'd' && name[2] >= '0' && name[2] <= '9')
->      return 1;
->  
-> -#ifdef DO_SEARCH_FS_UUID
-> +#if defined (DO_SEARCH_FS_UUID) || defined (DO_SEARCH_PARTUUID)
->  #define compare_fn grub_strcasecmp
->  #else
->  #define compare_fn grub_strcmp
->  #endif
->  
-> -#ifdef DO_SEARCH_FILE
-> +#ifdef DO_SEARCH_PARTUUID
-> +    {
-> +      struct grub_gpt_partentry gptdata;
-> +      grub_uint32_t disk_sig;
-> +      grub_disk_t ptdisk;
-> +      grub_disk_t disk;
-> +      char *part_uuid;
-> +
-> +      ptdisk = grub_disk_open (name);
-> +      if (ptdisk && ptdisk->partition && ptdisk->partition->partmap)
-> +	{
-> +	  if (grub_strcmp (ptdisk->partition->partmap->name, "gpt") == 0)
-> +	    {
-> +	      disk = grub_disk_open (ptdisk->name);
-> +	      if (disk && grub_disk_read (disk, ptdisk->partition->offset,
-> +					  ptdisk->partition->index,
-> +					  sizeof (gptdata), &gptdata) == 0)
-> +		{
-> +		  part_uuid = gpt_guid_to_str (&gptdata.guid);
-> +
-> +		  if (part_uuid && compare_fn (part_uuid, ctx->key) == 0)
-> +		    found = 1;
-> +		  if (part_uuid)
-> +		    grub_free (part_uuid);
-> +		}
-> +	      if (disk)
-> +		grub_disk_close (disk);
-> +	    }
-> +	  else if (grub_strcmp (ptdisk->partition->partmap->name, "msdos") == 0)
-> +	    {
-> +	      disk = grub_disk_open (ptdisk->name);
-> +	      if (disk && grub_disk_read (disk, 0,
-> +					  GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC,
-> +					  sizeof(disk_sig), &disk_sig) == 0)
-> +		{
-> +		  part_uuid = grub_xasprintf ("%08x-%02x",
-> +					      grub_le_to_cpu32(disk_sig),
-> +					      ptdisk->partition->index + 1);
+I didn't consider the case for disk instead of partition, will think about =
+it.
 
-Maybe strip off the dashes for the compare here too.
+> >
+> >
+> > -        default:
+> >
+> >
+> > -          grub_error (GRUB_ERR_BAD_ARGUMENT,
+> >
+> >
+> > -                      N_("invalid sector size -z %"PRIuGRUB_SIZE
+> >
+> >
+> > -                         ", only 512/1024/2048/4096 are allowed"),
+> >
+> >
+> > -                      cargs->sector_size);
+> >
+> >
+> > -          grub_print_error ();
+> >
+> >
+> > -          return GRUB_ERR_BAD_ARGUMENT;
+> >
+> >
+>
+> Should just set the error and return. Further up the call stack the
+>
+> error should be printed. So do something like
+>
+> return grub_error (GRUB_ERR_BAD_ARGUMENT,
+>
+> N_("invalid sector size -z %"PRIuGRUB_SIZE
+>
+> ", only 512/1024/2048/4096 are allowed"),
+>
+> cargs->sector_size);
 
-> +		  if (part_uuid && compare_fn (part_uuid, ctx->key) == 0)
-> +		    found = 1;
-> +		  if (part_uuid)
-> +		    grub_free (part_uuid);
-> +		}
-> +	      if (disk)
-> +		grub_disk_close (disk);
-> +	    }
-> +	}
-> +      if (ptdisk)
-> +	grub_disk_close (ptdisk);
-> +    }
-> +#elif defined (DO_SEARCH_FILE)
->      {
->        char *buf;
->        grub_file_t file;
-> @@ -313,6 +385,8 @@ static grub_command_t cmd;
->  
->  #ifdef DO_SEARCH_FILE
->  GRUB_MOD_INIT(search_fs_file)
-> +#elif defined (DO_SEARCH_PARTUUID)
-> +GRUB_MOD_INIT(search_partuuid)
->  #elif defined (DO_SEARCH_FS_UUID)
->  GRUB_MOD_INIT(search_fs_uuid)
->  #else
-> @@ -327,6 +401,8 @@ GRUB_MOD_INIT(search_label)
->  
->  #ifdef DO_SEARCH_FILE
->  GRUB_MOD_FINI(search_fs_file)
-> +#elif defined (DO_SEARCH_PARTUUID)
-> +GRUB_MOD_FINI(search_partuuid)
->  #elif defined (DO_SEARCH_FS_UUID)
->  GRUB_MOD_FINI(search_fs_uuid)
->  #else
-> diff --git a/grub-core/commands/search_partuuid.c b/grub-core/commands/search_partuuid.c
-> new file mode 100644
-> index 000000000..e4aa20b5f
-> --- /dev/null
-> +++ b/grub-core/commands/search_partuuid.c
-> @@ -0,0 +1,5 @@
-> +#define DO_SEARCH_PARTUUID 1
-> +#define FUNC_NAME grub_search_partuuid
-> +#define COMMAND_NAME "search.partuuid"
-> +#define HELP_MESSAGE N_("Search devices by PARTUUID. If VARIABLE is specified, the first device found is set to a variable.")
-> +#include "search.c"
-> diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
-> index 47fc8eb99..f516b584e 100644
-> --- a/grub-core/commands/search_wrap.c
-> +++ b/grub-core/commands/search_wrap.c
-> @@ -36,6 +36,8 @@ static const struct grub_arg_option options[] =
->       0, 0},
->      {"fs-uuid",		'u', 0, N_("Search devices by a filesystem UUID."),
->       0, 0},
-> +    {"partuuid",	'p', 0, N_("Search devices by a PARTUUID."),
+Meaning move error printing from different places to the near of end of
+grub_cmd_plainmount() (and possibly use grub_error_push/grub_error_pop)?
+OK, I will take closer look at existing cryptodisk/luks behavior.
 
-s/PARTUUID/partition UUID/
 
-> +     0, 0},
->      {"set",		's', GRUB_ARG_OPTION_OPTIONAL,
->       N_("Set a variable to the first device found."), N_("VARNAME"),
->       ARG_TYPE_STRING},
-> @@ -71,6 +73,7 @@ enum options
->      SEARCH_FILE,
->      SEARCH_LABEL,
->      SEARCH_FS_UUID,
-> +    SEARCH_PARTUUID,
->      SEARCH_SET,
->      SEARCH_NO_FLOPPY,
->      SEARCH_HINT,
-> @@ -186,6 +189,9 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
->    else if (state[SEARCH_FS_UUID].set)
->      grub_search_fs_uuid (id, var, state[SEARCH_NO_FLOPPY].set,
->  			 hints, nhints);
-> +  else if (state[SEARCH_PARTUUID].set)
-> +    grub_search_partuuid (id, var, state[SEARCH_NO_FLOPPY].set,
-> +			  hints, nhints);
->    else if (state[SEARCH_FILE].set)
->      grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set, 
->  			 hints, nhints);
-> @@ -206,8 +212,8 @@ GRUB_MOD_INIT(search)
->  			  GRUB_COMMAND_FLAG_EXTRACTOR | GRUB_COMMAND_ACCEPT_DASH,
->  			  N_("[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT] ...]"
->  			     " NAME"),
-> -			  N_("Search devices by file, filesystem label"
-> -			     " or filesystem UUID."
-> +			  N_("Search devices by file, filesystem label,"
-> +			     " PARTUUID or filesystem UUID."
+> > -                                         cargs->sector_size, NULL);
+> >
+> >
+> >
+> > -   if (cargs->size)
+> > -   total_sectors =3D cargs->size;
+> > -   else
+> > -   total_sectors =3D grub_disk_native_sectors (cargs->disk);
+> >
+> > -   /* Calculate disk sectors in terms of log_sector_size */
+> > -   total_sectors =3D grub_convert_sector (total_sectors, GRUB_DISK_SEC=
+TOR_BITS,
+> > -                                         dev->log_sector_size);
+> >
+> >
+> > -   dev->total_sectors =3D total_sectors - dev->offset_sectors;
+> > -   grub_dprintf ("plainmount", "log_sector_size=3D%d, total_sectors=3D=
+%"PRIuGRUB_SIZE
+> > -                  ", offset_sectors=3D%"PRIuGRUB_SIZE"\\n", dev->log_s=
+ector_size,
+> >
+> >
+> > -                  dev->total_sectors, dev->offset_sectors);
+> >
+> >
+> > -   return GRUB_ERR_NONE;
+> >
+> >     +}
+> >
+> > +/* Hashes a password into a key and stores it with cipher. */
+> >
+> > +static grub_err_t
+> >
+> > +plainmount_configure_password (grub_cryptodisk_t dev, grub_plainmount_=
+args_t cargs)
+> >
+> > +{
+> >
+> > -   const gcry_md_spec_t *hash =3D NULL;
+> > -   grub_uint8_t derived_hash[GRUB_CRYPTODISK_MAX_KEYLEN * 2], *dh =3D =
+derived_hash;
+> > -   char *p;
+> > -   unsigned int round, i;
+> > -   unsigned int len, size;
+> > -   char *part =3D NULL;
+> > -   gcry_err_code_t code;
+> >
+> > -   /* Check hash */
+> > -   hash =3D grub_crypto_lookup_md_by_name (cargs->hash);
+> > -   if (!hash)
+> > -   return grub_error (GRUB_ERR_FILE_NOT_FOUND,
+> > -                         N_("couldn't load %s hash (perhaps a typo?)")=
+,
+> >
+> >
+> > -                         cargs->hash);
+> >
+> >
+> >
+> > -   /* Check key size */
+> > -   if (cargs->key_size > GRUB_CRYPTODISK_MAX_KEYLEN ||
+> > -          hash->mdlen > GRUB_CRYPTODISK_MAX_KEYLEN)
+> >
+> >
+>
+> Should this check for the message digest length of the hash function be
+>
+> a different error? And why is it needed anyway?
 
-s/PARTUUID/partition UUID/
+Probably yes. This code hasn't been changed from John Lane patch (this func=
+tion
+is the only code which preserved itself well after reimplementing from scra=
+tch).
 
->  			     " If --set is specified, the first device found is"
->  			     " set to a variable. If no variable name is"
->  			     " specified, `root' is used."),
-> diff --git a/include/grub/search.h b/include/grub/search.h
-> index d80347df3..7755645f6 100644
-> --- a/include/grub/search.h
-> +++ b/include/grub/search.h
-> @@ -25,5 +25,7 @@ void grub_search_fs_uuid (const char *key, const char *var, int no_floppy,
->  			  char **hints, unsigned nhints);
->  void grub_search_label (const char *key, const char *var, int no_floppy,
->  			char **hints, unsigned nhints);
-> +void grub_search_partuuid (const char *key, const char *var, int no_floppy,
-> +			   char **hints, unsigned nhints);
->  
->  #endif
+>
+> > -            return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> >
+> >
+> > -                               N_("invalid key size %"PRIuGRUB_SIZE
+> >
+> >
+> > -                                  " (exceeds maximum %d bits)"),
+> >
+> >
+> > -                               cargs->key_size, GRUB_CRYPTODISK_MAX_KE=
+YLEN * 8);
+> >
+> >
+> > -   dev->hash =3D hash;
+> >
+> > -   grub_disk_t source =3D cargs->disk;
+> > -   part =3D grub_partition_get_name (source->partition);
+> > -   grub_printf_ (N_("Enter passphrase for %s%s%s: "), source->name,
+> > -           source->partition !=3D NULL ? "," : "",
+> >
+> >
+> > -           part !=3D NULL ? part : N_("UNKNOWN"));
+> >
+> >
+> > -   grub_free (part);
+> >
+> > -   if (!grub_password_get (cargs->key_data, GRUB_CRYPTODISK_MAX_PASSPH=
+RASE))
+> > -        grub_error (GRUB_ERR_BAD_ARGUMENT, N_("password not supplied")=
+);
+> >
+> >
+>
+> It would be nice if this was refactored to look like the recent changes
+>
+> to cryptodisk (ie. not asking for password here, but passing in the
+>
+> password/keyfile data).
 
-Glenn
+What exactly do you mean: add additional way to provide password via '-p'
+option, remove ability to provide password interactively from console or
+something else? Plainmount can receive key either from keyfile or from
+user (via '-p' which can be implemented or via grub_password_get). There ar=
+e
+three separate functions which deal with each case (keyfile/keydisk are
+separate cases). So, it is natural that function which deals with password
+requests it.
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2021-03/msg00290.html
+>
+> > -   if (code !=3D GPG_ERR_NO_ERROR)
+> > -         return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> >
+> >
+> > -                            N_("cannot set key from password. "
+> >
+> >
+> > -                               "Check keysize/hash/cipher options."));
+> >
+> >
+>
+> I don't like that the GPG error is getting swallowed. Perhaps reutrn
+>
+> grub_crypto_gcry_error (code) here.
+
+Agree that swallowing GPG error is bad, but grub_crypto_gcry_error (code) i=
+s not very helpful
+because it returns GRUB_ACCESS_DENIED if gcry_error_t is not GCRY_ERR_NONE.=
+ This behavior
+probably makes sense in LUKS where all crypto parameters are stored in head=
+er and cannot be
+wrong, so failure to open means almost surely the password was wrong and 'a=
+ccess denined'
+makes sense (although I consider such error message less informative than '=
+incorrect password').
+
+In plain mode the situation is different. What makes plainmount to fail is =
+not wrong password.
+Providing wrong password will not make error, plainmount will silently crea=
+te virtual device
+full of random data. What makes set_cipher()/set_key(0 to fail is inconsist=
+ency between cipher
+parameters (cipher, key size and hash). So, current grub_crypto_gcry_error =
+implementation
+definitely does not suit here.
+
+I will think how this error can be improved. In any way passing information=
+ "Check keysize
+/hash/cipher options" is reasonable because according to my experince and t=
+esting this
+mismatch is the only case when set_key()/set_cipher() can return error.
+
+
+> > +cleanup:
+> >
+> > -   grub_free (keydisk_name);
+> > -   if (keydisk)
+> > -   grub_disk_close (keydisk);
+> > -   return err;
+> >
+> >     +}
+> >
+> > +/* Plainmount command entry point */
+> >
+> > +static grub_err_t
+> >
+> > +grub_cmd_plainmount (grub_extcmd_context_t ctxt, int argc, char **args=
+)
+> >
+> > +{
+> >
+> > -   struct grub_arg_list *state =3D ctxt->state;
+> > -   struct grub_plainmount_args cargs =3D {0};
+> > -   grub_cryptodisk_t dev =3D NULL;
+> > -   char *diskname =3D NULL, *disklast =3D NULL;
+> > -   grub_size_t len;
+> > -   grub_err_t err =3D GRUB_ERR_BUG;
+> > -   const char *p =3D NULL;
+> >
+> > -   if (argc < 1)
+> > -   return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("device name required"=
+));
+> >
+> > -   /* Open SOURCE disk */
+> > -   diskname =3D args[0];
+> > -   len =3D grub_strlen (diskname);
+> > -   if (len && diskname[0] =3D=3D '(' && diskname[len - 1] =3D=3D ')')
+> > -   {
+> > -        disklast =3D &diskname[len - 1];
+> >
+> >
+> > -        *disklast =3D '\\0';
+> >
+> >
+> > -        diskname++;
+> >
+> >
+> > -   }
+> > -   cargs.disk =3D grub_disk_open (diskname);
+> > -   if (!cargs.disk)
+> > -   {
+> > -        if (disklast)
+> >
+> >
+> > -          *disklast =3D ')';
+> >
+> >
+> > -        char *real_name =3D plainmount_get_diskname_from_uuid (disknam=
+e);
+> >
+> >
+> > -        if (real_name)
+> >
+> >
+> > -          {
+> >
+> >
+> > -            /* diskname must point to hdX,gptY, not to UUID */
+> >
+> >
+> > -            diskname =3D real_name;
+> >
+> >
+> > -            grub_dprintf ("plainmount", "deduced partition %s from UUI=
+D %s\\n",
+> >
+> >
+> > -                          real_name, args[0]);
+> >
+> >
+> > -            cargs.disk =3D grub_disk_open (diskname);
+> >
+> >
+> > -            if (!cargs.disk)
+> >
+> >
+> > -              {
+> >
+> >
+> > -                err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
+> >
+> >
+> > -                                  N_("cannot open disk %s specified as=
+ UUID %s"),
+> >
+> >
+> > -                                  diskname, args[0]);
+> >
+> >
+> > -                goto error;
+> >
+> >
+> > -              }
+> >
+> >
+> > -          }
+> >
+> >
+> > -        else
+> >
+> >
+> > -          {
+> >
+> >
+> > -            err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
+> >
+> >
+> > -                              N_("cannot open disk %s by name or by UU=
+ID"), diskname);
+> >
+> >
+> > -            goto error;
+> >
+> >
+> > -          }
+> >
+> >
+> > -   }
+> >
+> > -   /* Process plainmount command arguments */
+> > -   cargs.hash =3D grub_strdup (state[0].set ? state[0].arg : GRUB_PLAI=
+NMOUNT_DIGEST);
+> > -   cargs.cipher =3D grub_strdup (state[1].set ? state[1].arg : GRUB_PL=
+AINMOUNT_CIPHER);
+> > -   cargs.keyfile =3D state[6].set ? grub_strdup (state[6].arg) : NULL;
+> > -   if (!cargs.hash || !cargs.cipher || (!cargs.keyfile && state[6].set=
+))
+> > -   {
+> > -        err =3D grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
+> >
+> >
+> > -        goto error;
+> >
+> >
+> > -   }
+> > -   cargs.offset =3D state[2].set ? grub_strtoul (state[2].arg, &p, 0) =
+: 0;
+>
+> Why not use grub_strtoull? And its a good idea to se grub_errno =3D
+>
+> GRUB_ERR_NONE before this so you don't get false positives.
+
+I will check this in next version.
+
+
+> > -   /* Check keyfile size */
+> > -   if (cargs.keyfile && cargs.keyfile_size > GRUB_CRYPTODISK_MAX_KEYLE=
+N)
+> > -   {
+> > -        err =3D grub_error (GRUB_ERR_OUT_OF_RANGE,
+> >
+> >
+> > -                          N_("key file size exceeds maximum size (%d)"=
+),
+> >
+> >
+> > -                          GRUB_CRYPTODISK_MAX_KEYLEN);
+> >
+> >
+> > -        goto error;
+> >
+> >
+> > -   }
+> >
+> > -   /* Create cryptodisk object and test cipher */
+> > -   dev =3D grub_zalloc (sizeof *dev);
+> > -   if (!dev)
+> > -   {
+> > -        err =3D grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"=
+));
+> >
+> >
+> > -        goto error;
+> >
+> >
+> > -   }
+> >
+> > -   /* Check cipher */
+> > -   if (grub_cryptodisk_setcipher (dev, cargs.cipher, cargs.mode) !=3D =
+GRUB_ERR_NONE)
+> > -   {
+> > -        err =3D grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid cipher =
+%s"), cargs.cipher);
+> >
+> >
+> > -        goto error;
+> >
+> >
+> > -   }
+> >
+> > -   /* Warn if hash and keyfile are both provided */
+> > -   if (cargs.keyfile && state[0].arg)
+> > -   grub_printf_ (N_("warning: hash parameter is ignored if keyfile is =
+specified\n"));
+> >
+> > -   /* Warn if key file args are provided without key file */
+> > -   if (!state[6].set && (state[7].set || state[8].set))
+> > -   grub_printf_ (N_("warning: keyfile offset (-O) and size (-l) argume=
+nts "
+> > -                       "are ignored without keyfile (-d)\\n"));
+> >
+> >
+> >
+> > -   /* Warn if hash was not set */
+> > -   if (!state[0].set && !cargs.keyfile)
+> > -   grub_printf_ (N_("warning: using password and hash is not set, usin=
+g default %s\n"),
+> > -                    cargs.hash);
+> >
+> >
+> >
+> > -   /* Warn if cipher was not set */
+> > -   if (!state[1].set)
+> > -   grub_printf_ (N_("warning: cipher not set, using default %s\n"),
+> > -                    GRUB_PLAINMOUNT_CIPHER);
+> >
+> >
+> >
+> > -   /* Warn if key size was not set */
+> > -   if (!state[4].set)
+> > -   grub_printf_ (N_("warning: key size not set, using default %"PRIuGR=
+UB_SIZE" bits\n"),
+> > -                    cargs.key_size * 8);
+> >
+> >
+> >
+> > -   err =3D plainmount_configure_sectors (dev, &cargs);
+> > -   if (err !=3D GRUB_ERR_NONE)
+> > -   goto error;
+> >
+> > -   grub_dprintf ("plainmount",
+> > -                "parameters: cipher=3D%s, hash=3D%s, key_size=3D%"PRIu=
+GRUB_SIZE", keyfile=3D%s, "
+> >
+> >
+> > -                "keyfile offset=3D%"PRIuGRUB_SIZE", key file size=3D%"=
+PRIuGRUB_SIZE"\\n",
+> >
+> >
+> > -                cargs.cipher, cargs.hash, cargs.key_size,
+> >
+> >
+> > -                cargs.keyfile ? cargs.keyfile : NULL,
+> >
+> >
+> > -                cargs.keyfile_offset, cargs.keyfile_size);
+> >
+> >
+> >
+> > -   dev->modname =3D "plainmount";
+> > -   dev->source_disk =3D cargs.disk;
+> > -   grub_memcpy (dev->uuid, GRUB_PLAINMOUNT_UUID, sizeof (dev->uuid));
+>
+> I don't like this because this makes the collection of all dev uuids
+>
+> not unique if there are more than one plainmount volume mounted. I
+>
+> haven't thought about how this might cause related problems, but its a
+>
+> concern. Would it better to create a ramdom prefix and allow for say
+>
+> 256 plainmounts? Maybe use a module level static global to keep track
+>
+> of number of plain mounts.
+
+I will think about this.
+
+>
+> > -   COMPILE_TIME_ASSERT (sizeof (dev->uuid) >=3D sizeof (GRUB_PLAINMOUN=
+T_UUID));
+> >
+> > -   /* For password or keyfile */
+> > -   cargs.key_data =3D grub_zalloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
+> > -   if (!cargs.key_data)
+> > -   {
+> > -        err =3D grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"=
+));
+> >
+> >
+> > -        goto error;
+> >
+> >
+> > -   }
+> >
+> > -   /* Configure keyfile/keydisk/password */
+> > -   if (cargs.keyfile)
+> > -   if (grub_strchr (cargs.keyfile, '/'))
+> > -        err =3D plainmount_configure_keyfile (dev, &cargs);
+> >
+> >
+> > -   else
+> > -        err =3D plainmount_configure_keydisk (dev, &cargs);
+> >
+> >
+> > -   else /* password */
+> > -   err =3D plainmount_configure_password (dev, &cargs);
+> > -   if (err !=3D GRUB_ERR_NONE)
+> > -   goto error;
+> >
+> > -   err =3D grub_cryptodisk_insert (dev, diskname, cargs.disk);
+> > -   if (err =3D=3D GRUB_ERR_NONE)
+> > -   {
+> > -        grub_printf_ ("disk %s mounted as crypto%"PRIuGRUB_SIZE" in pl=
+ain mode.\\n",
+> >
+> >
+> > -                       dev->source, dev->id);
+> >
+> >
+>
+> This should be a grub_dprintf().
+
+I think some text mesage should be printed to indicate the status, because =
+if nothing is
+printed the user will not know what happened (if we think about working in =
+shell). LUKS
+currently prints message 'Slot 0 opened'. I will try to add fs probe checks=
+ after creating
+'crypto0' device and reconsider what should be printed (or not) in differen=
+t cases.
+
+> > +error:
+> >
+> > -   grub_free (cargs.hash);
+> > -   grub_free (cargs.cipher);
+> > -   grub_free (cargs.keyfile);
+> > -   grub_free (cargs.key_data);
+>
+> These frees should be done even if no error, otherwise you're going to
+>
+> have a memory leak in the successful case.
+
+Does key_data memory must be freed to? I run a test with freeing it and
+received memory error like ('Alloc bad magic') when cryptdisk.c/disk.c were
+reading disk. I looked at cryptodisk internals - it appeared cryptodisk sav=
+es
+pointers to some of these parameters, so my impression was that this memory
+is needed for cryptodisk, but may I got it wrong. I will recheck this issue=
+.
+
+> > -   if (cargs.disk)
+> > -   grub_disk_close (cargs.disk);
+> > -   return err;
+> >
+> >     +}
+> >
+> > +static grub_extcmd_t cmd;
+> >
+> > +GRUB_MOD_INIT (plainmount)
+> >
+> > +{
+> >
+> > -   cmd =3D grub_register_extcmd ("plainmount", grub_cmd_plainmount, 0,
+> > -       =09      N_("[-h hash] [-c cipher] [-o offset] [-s size] "
+> >
+> >
+> > -       =09      "[-k key-size] [-z sector-size] [-d keyfile] "
+> >
+> >
+> > -       =09      "[-O keyfile offset] [-l keyfile-size] <SOURCE>"),
+> >
+> >
+>
+> This might be more accurate if this
+>
+> [-d keyfile] [-O keyfile offset] [-l keyfile-size]
+>
+> were prelaced by
+>
+> [-d keyfile [-O keyfile offset] [-l keyfile-size]]
+
+Do you mean the entire list of arguments must be placed in []
+brackets? Like [ ... [-d keyfile] ... [-l keyfile-size] ] ?
+
+Best regards,
+Maxim Fomin
+
 
