@@ -1,142 +1,141 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nFPyH-0001QB-HP
-	for mharc-grub-devel@gnu.org; Wed, 02 Feb 2022 19:27:33 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:33460)
+	id 1nFajf-0000zP-Dt
+	for mharc-grub-devel@gnu.org; Thu, 03 Feb 2022 06:57:11 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:50212)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1nFPyE-0001In-9e
- for grub-devel@gnu.org; Wed, 02 Feb 2022 19:27:30 -0500
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:5774)
+ (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
+ id 1nFajb-0000zB-NY
+ for grub-devel@gnu.org; Thu, 03 Feb 2022 06:57:08 -0500
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:5600)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1nFPyB-0006yn-NN
- for grub-devel@gnu.org; Wed, 02 Feb 2022 19:27:29 -0500
+ (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
+ id 1nFajY-0006o8-S4
+ for grub-devel@gnu.org; Thu, 03 Feb 2022 06:57:07 -0500
 Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 212KwoJS024816
- for <grub-devel@gnu.org>; Thu, 3 Feb 2022 00:27:26 GMT
+ by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 2139ZD5h024816
+ for <grub-devel@gnu.org>; Thu, 3 Feb 2022 11:56:59 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
- subject : date : message-id : in-reply-to : references : content-type :
+ subject : in-reply-to : references : date : message-id : content-type :
  mime-version; s=corp-2021-07-09;
- bh=fIo2WrYSMW1eYmphvF69aNQWNr4gdKAxB/7PiSV1LsI=;
- b=Mf+A6QunbqxT5F4X7XTDzZBGp24qhm7N3/y8t/ODA8A5kESjPQgZWB1zCv1iSZoKsZiK
- vf2hqvsROgZ8sbCepqzz/P7Y6XIES1okUFGMJUqrBVTebXfdXsaCbv9ZDpo+P+3aaSi/
- KnmeeYA7j2v4FLyajyRB6c/5cyaDHUuzPolzmjMaY6+17b/LbPmS2Gcg89MdvY+kHWse
- qyhvHj9T4EmJL7tIaN7Hf5qmx2GTYgKFJv2j7UUC6xVgWqoZF3hcXI8ilkT97vLIS0UB
- IM1cbXYyUW7kzqEQnxLGBovGKvGjGYN6pI/6B1XaskV3JFAKuwkNwRFSIgt+XAG3KTQ2 vQ== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by mx0b-00069f02.pphosted.com with ESMTP id 3dxjatyv3f-1
+ bh=L8xo5Qu/BrwwfvPMiBsUN2fuSkPq8VgR/1sc/cC2tJw=;
+ b=N63H8W51yhsGvvlMqsRGYQhybBM7u68pspm/mNA9Z9ZwOYnVmIsdMNQyehEF2NIFMcUG
+ OM0ZNvzN/H+mhlJ7zou4bCj/qVRDXPX/Fmyecrxngt0XDt+y4xaECCY4k6yMClesAHmq
+ Lj68xd/UYxWG+PBeKXBoQCO3xrgYH1okc6JrNbWPj+iufQYYr5YMq4ypKFKGvInfHDir
+ y22ZlkPnbb+N9VPmzAH8dEchG1+/i6glTOpFcXAFpLYoq6f/Fwhqphb7tNMw8DIfp3HG
+ gYMlW+u0Ms01Cqp4RnC3g5ssJADSjflS48/efIgQhOBcb5U/tXd+AnaS6MCtKljdZahC 6Q== 
+Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
+ by mx0b-00069f02.pphosted.com with ESMTP id 3dxjau16vf-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 03 Feb 2022 00:27:26 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.1.2/8.16.1.2) with SMTP id 2130FFuB062105
- for <grub-devel@gnu.org>; Thu, 3 Feb 2022 00:27:25 GMT
-Received: from nam11-dm6-obe.outbound.protection.outlook.com
- (mail-dm6nam11lp2177.outbound.protection.outlook.com [104.47.57.177])
- by aserp3020.oracle.com with ESMTP id 3dvwd96pjp-1
+ for <grub-devel@gnu.org>; Thu, 03 Feb 2022 11:56:58 +0000
+Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
+ by userp3030.oracle.com (8.16.1.2/8.16.1.2) with SMTP id 213BtV8o102374
+ for <grub-devel@gnu.org>; Thu, 3 Feb 2022 11:56:57 GMT
+Received: from nam11-co1-obe.outbound.protection.outlook.com
+ (mail-co1nam11lp2175.outbound.protection.outlook.com [104.47.56.175])
+ by userp3030.oracle.com with ESMTP id 3dvtq4x7ge-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 03 Feb 2022 00:27:25 +0000
+ for <grub-devel@gnu.org>; Thu, 03 Feb 2022 11:56:57 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=g8svB9hULpxsmlHGVbsKs8ZVsPQC5cL9+CpzqHweeuOBJgaxa8HGM7HKY9+c4LIEL/95gd7Ttb3vs3iUZLu3bWdGpeD44U0B8g+3aXksDacTH/AOX0enROUXmeItHMpDAfYdeKrH+b1HA5Q14AzRkkiL5WWvH4TO4c9l/mUtQvaFs23yNj9MWu4ZdRq71mL6TxCnSInM6QNrW//hJslGij7LJgnUxHIxDNSPzK4GHkwnNb1cP+tUqglhjANA2lJujabLnT7TI5kdkG3YZkp481DB7qUI4AT57H3Y7p9v1zhnjmx9eDVrK+K5z/jUZIpHMwfUYXphoj7habQkRXUPKQ==
+ b=PLmz8kX6P6PqUySc1ey2dP4AHsstHlJbg1B4ObCG83rSXOdxFyFs4Y0TP+sL0csOx3DdAsFhb2Dqyq64n2HkM59uRqZfSYU5G3shAfLyh6AgApA2vJ7ov8HXlkNU6YUJvjj+jnM/14Gj2BZq6Z296ryhj6hEEaLSYzbt+7dQ4RIcQSwtII2eiBtFfeLRvdTo4Ay7wfA7r6p6zkMVSCi+wAF2v883Lx174S57TzC2VJIDSJx1rXtBYg+6N1ZbEshTNVUOK7cEC8TdrhN3m6OOEKiE/2Ndh6JvfSBcSKvTrDQt7qoVhmaNEPT4JxsDMmKEhLK8glvGYeX2d2UhcuyZHQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fIo2WrYSMW1eYmphvF69aNQWNr4gdKAxB/7PiSV1LsI=;
- b=GCHIlmNVapOyECiyFbFXmxTkq1xzN4srGz5Nlw/a2aiPYqKvS/jk1ovnAcMFO2jULR9C2VEBZempQXd6i+MyEsNqxsB/OSE7u15Ysfr91DenIOnPAkzPSNwYGVWPkdEpA3mxzdXgzzcCPwLS0Z7o5oxmzgHR6v85z9mOm2FgfWXwTcwL8WRiEZOqXrXkwrzETlFTBOEUsU0N0niUoWLLaBKonn/kMCK9jT/kmkUl/cgm++28fykv/nZnuZR6MDoqGnUHcdBDdd0/UNwRygtzyyviZcVua+zQuD+fnXUKpOCXolPb/W+u2EciUcD5XOp17NnHeKunm/xQhagysacmhQ==
+ bh=L8xo5Qu/BrwwfvPMiBsUN2fuSkPq8VgR/1sc/cC2tJw=;
+ b=bWMxXywC2ajgIPqdqGb18vuCG9H5D9uDlXWDuzh5wTbt9gSjRgg2+TzWAOO+hVW5Xz/DxSN37OYoBUl62igHtP7cdxiUZ6fQIYc7SShJ/33fEPgCyOMiVfoMgP7c1Hvg356QZ4jf3pwrhklc++4jtcSjKUPYPecdkuNW9isOcWwOFElQVv4rabswvdXtlXgSp2tgT9iL+uzfGYGCroJZZgHNZpvXXLHm8vPLUramsF1CfQdSGgc+sjNEBb2FGxQ1oK/2sU4geaeNlHhqQrj5rhaV38CPa/JRkH0M4uH7zAFowfn//QgcqWYv1fbS/9KhEdR//FQjv5i/Mb1gw/orng==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fIo2WrYSMW1eYmphvF69aNQWNr4gdKAxB/7PiSV1LsI=;
- b=UYJeBQzwArHYovMvsYx1Ro+1ofHMN5UzsF4jmvlapD7Q1fu/34QnEXyNWNPsV8Q5V09qv6jluZWrY9a8ttLo4M/yiLxE64d36Rc/TXpZGeZFoCiG/QDcy0kI5YTwP7fQRc03xZluya4+BNBLpt5G6DrUQqAcx1EZ4WbDWkfrM38=
-Received: from DM6PR10MB2986.namprd10.prod.outlook.com (2603:10b6:5:6b::26) by
- SN6PR10MB2702.namprd10.prod.outlook.com (2603:10b6:805:48::28) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.4951.12; Thu, 3 Feb 2022 00:27:23 +0000
-Received: from DM6PR10MB2986.namprd10.prod.outlook.com
- ([fe80::29f1:b031:153c:c9f9]) by DM6PR10MB2986.namprd10.prod.outlook.com
- ([fe80::29f1:b031:153c:c9f9%5]) with mapi id 15.20.4951.012; Thu, 3 Feb 2022
- 00:27:23 +0000
-From: Alec Brown <alec.r.brown@oracle.com>
-To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, darren.kenny@oracle.com
-Subject: [PATCH 4/4] util/grub-module-verifierXX.c: Add module_size parameter
- to functions for sanity checking
-Date: Wed,  2 Feb 2022 19:27:00 -0500
-Message-Id: <1643848020-8197-5-git-send-email-alec.r.brown@oracle.com>
-X-Mailer: git-send-email 1.8.3.1
+ bh=L8xo5Qu/BrwwfvPMiBsUN2fuSkPq8VgR/1sc/cC2tJw=;
+ b=Wb8GZ0ylG64AY7cAGIYkyxgYhmByOSROCuu8/ip/djKBFNQnyFNmJiSxmGqWrX4FqNUMZVJnuq3mShS/SLi7ZT821Pn8Kq0Xfl9WMu7SGAwCRfqPbe512srOGVHuk4oc8bQHGsMK4Baj+s21em2bQkmEYB3s2bUUvjihbu/y/EQ=
+Received: from BLAPR10MB5138.namprd10.prod.outlook.com (2603:10b6:208:322::8)
+ by BLAPR10MB4929.namprd10.prod.outlook.com (2603:10b6:208:324::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.4951.11; Thu, 3 Feb
+ 2022 11:56:54 +0000
+Received: from BLAPR10MB5138.namprd10.prod.outlook.com
+ ([fe80::e4a5:7c7:1cfd:1bd0]) by BLAPR10MB5138.namprd10.prod.outlook.com
+ ([fe80::e4a5:7c7:1cfd:1bd0%5]) with mapi id 15.20.4951.014; Thu, 3 Feb 2022
+ 11:56:54 +0000
+From: Darren Kenny <darren.kenny@oracle.com>
+To: Alec Brown <alec.r.brown@oracle.com>, grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com
+Subject: Re: [PATCH 0/4] Clean up code and fix coverity bugs in
+ util/grub-module-verifierXX.c
 In-Reply-To: <1643848020-8197-1-git-send-email-alec.r.brown@oracle.com>
 References: <1643848020-8197-1-git-send-email-alec.r.brown@oracle.com>
+Date: Thu, 03 Feb 2022 11:56:49 +0000
+Message-ID: <m2leys17um.fsf@oracle.com>
 Content-Type: text/plain
-X-ClientProxiedBy: BL1PR13CA0443.namprd13.prod.outlook.com
- (2603:10b6:208:2c3::28) To DM6PR10MB2986.namprd10.prod.outlook.com
- (2603:10b6:5:6b::26)
+X-ClientProxiedBy: DB6PR0601CA0008.eurprd06.prod.outlook.com
+ (2603:10a6:4:7b::18) To BLAPR10MB5138.namprd10.prod.outlook.com
+ (2603:10b6:208:322::8)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 58a2802d-3555-488c-f739-08d9e6abf261
-X-MS-TrafficTypeDiagnostic: SN6PR10MB2702:EE_
-X-Microsoft-Antispam-PRVS: <SN6PR10MB2702B211F1C0D4BECDE844E2BC289@SN6PR10MB2702.namprd10.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:3513;
+X-MS-Office365-Filtering-Correlation-Id: 91f72b04-a21f-49ed-42fc-08d9e70c4563
+X-MS-TrafficTypeDiagnostic: BLAPR10MB4929:EE_
+X-Microsoft-Antispam-PRVS: <BLAPR10MB4929CC79DA0DA37C9A96FE49F4289@BLAPR10MB4929.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:7691;
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: zqF0c2ZRgvZL6T+PoCNBsFl6k2+0ca2v1ekotLNW6lQRjiUEWpcBptVTydb33VBmHZoTYJSgOqPbpiK+PNtW0nZXVHxzjM5mauFxtbynoiOCUmNT4bFlF/dmuD9j5oUScvUGk9Dz7BiZuq3S+SV1xwvtdm6mcVTDtP/wYMdcTlQfhl5Bvnxs2tUsXbOmkVQ0PuYK7Kj/567kJwYguRwZADTh8omgDHlLKezDssnDR24GgPmQfOpRA+M+oNr+WIhmobh8oXuPrZTsvOXv9tBTqPQUww0FLa3sAVi7SyfH36iuZHveXOr/jpimjKo6GYLuumybGZduVg/5UOjQQg2wIyl1yAOTh2qtiag5PgnyouXoVbLYEMdHWq2sropOcgoARzlF6CHf09Mkd1uOruhJS2kaze6QsrfMTrPfVgvZwd8EI164hWMgaWRRqfkmWh+GufKCEC61+mkHcWT1vvgDud2ujBLzMWVOwLNUPp46oN7UtTXzX+oP7Eo1r8TYtWnQEMPbVpSRiSIiNuI3MaozkAmE2iskkla4L+4CGRzHqjP2MfZY5jqzOrwmducHBUvjw6lEMkUwADdAQwI0mlWwzqikS85uceb56p5NUqr5TuhFOH8SkucgDth0CWLfNtJvgTBVNxgfzNgAbenbWmGJHg==
+X-Microsoft-Antispam-Message-Info: tnq/RC5CQG08abTwdhRx/9+RDfXIwU1kUMGZLAyqKAyDzmoq5wg5zH0dotKLYb+7hOHK/rbLfX4b7ESLl1Pxgr/Y+oqNtDGp7AxlpFezDSnRuNiN6e/XejUbwwc5DOUp5uBebrZNl4SFhgk6gF2Zu46Y34t1xPg1IU6irXQ7Vr6E4tsyXqL4ix9KcvgocJqSNtG1s4/ys8c0IIIErKEm+dMAUmjNai6JetuFU2yc0XmZd3YlChwXJJJpta03stF5Gz8bibPTLEZfpaTMTQzc87tWC77+B5oNu1SXQiPNtRK97kWYOn1CYVsZeCeBTsznzu9n6pEgjCYYinZV6s8qtVr0S8FNSUOudSECm0lj//VWt/xozqSh/QOJdyRP9v+9NltHbv7qYKhQ3FGCcEMK8n7MxZgcbDx8ZZwVzIuq7wO9k64uJHxhFP49YWVkK0WYoLZEwL93cuVRF9LqudPebie7Mmdv83jrapjFsCsFuELq2t9UI6EeP6oGBZPBYPf2pSZYHSQXu3u94KQxXEMaOy6+X9hp4J59PCWAjz3LbL5NeLWJ8vBpFbGc1TuzmrS3/f2Cs+L3L0i4K+0c7dNIFPpKlYqHkyfr6jCW4NJfBTHGGWGKyf/fzwC0rsccGuOWc6XP/rNk+JiZ1No0uLWkt38gexQSfQLITRZD3UyEFYYG/Z/6yb+dWpFLM9YuanSyULVhKUY767mrzznjS4gqHA==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DM6PR10MB2986.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230001)(366004)(26005)(186003)(508600001)(6666004)(6512007)(2616005)(6506007)(83380400001)(6486002)(107886003)(2906002)(316002)(6916009)(66946007)(66556008)(8676002)(8936002)(66476007)(86362001)(4326008)(36756003)(5660300002)(38100700002);
+ IPV:NLI; SFV:NSPM; H:BLAPR10MB5138.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230001)(366004)(83380400001)(6486002)(36756003)(38350700002)(26005)(316002)(38100700002)(186003)(107886003)(66476007)(508600001)(44832011)(6506007)(52116002)(66556008)(2906002)(5660300002)(2616005)(6512007)(6666004)(8936002)(66946007)(8676002)(4326008)(86362001);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Lfx1f007aTKaIyqc2+e+0eo2dI5AfXfyF4xKJWZ8M8LIHgFTO5Ijwxo9DCQx?=
- =?us-ascii?Q?BZI3Hz8CcLH8TofDDvtw22oH3gAf1wJVIEcvnoIFkdOx127IiFQJiv2RVWVb?=
- =?us-ascii?Q?KcflCjz2bNbrzPLD5EqACEYljoXxwDb0jI0SA6Tx+zrHlarFMA1URD5Z5Dn1?=
- =?us-ascii?Q?JivGL5SJ3FNR7oAoPMQZXhRbkFbGtB3+hNyZRCHkgF9VQvFJHgCLkkoUO1Rz?=
- =?us-ascii?Q?c++nr9ekXX0khNZ8oTJx93REBtiw7u1ZL1b7+AHVe3KgZaknEb1vmmNF26sW?=
- =?us-ascii?Q?hEdGZL6MnWCMZZ2XI0WJlFuedLqs5zU/b1cAZ/aEsTRfIgaiFVEf0oZ98oDz?=
- =?us-ascii?Q?1m37Akkk9cU01TzXqFvppsWa8esNmizbchvCvBLNHL4DP6q86GJIhIsOf6nu?=
- =?us-ascii?Q?uKm0qFf2UTrUMugsLEzcmRqyhDDTpiSBw5Jr14u0aYmOi2HqBbUWrNg9vBeH?=
- =?us-ascii?Q?/HrY0NYX1/baV7ND8C0FkWGooO9Ogy04Wb/p2C5nI7VDr+89+U/W0uxVoem8?=
- =?us-ascii?Q?6fTc1IRNdj236K4kLAPXEpRbC3o1gtF54V6Tv6K7jvpEgIiiB3pIHhnhEkko?=
- =?us-ascii?Q?NIpNWDysadi1dulLf8QHp1LUW2dqBwzB+xDABNkFTryx49O/CSj0sYNZhGxl?=
- =?us-ascii?Q?oVorhcVjR5BuT+hE4g4DIrKagm//KJUrJi8VaQNjCg8nyS3+oNfDKKqlIBlp?=
- =?us-ascii?Q?lcfcuzKqB/Am6uSMyd3TpvudD+bE7G7wYrxySkr4qh098OHjNVj8VFqbId8P?=
- =?us-ascii?Q?xyZum5i4mHbvTlqTltPHIqD0DXZH792B7KPygy4lruJkhI3CSBj+P/6uf0Y8?=
- =?us-ascii?Q?OVC/H9YtgvzNaxi2PK3Can9IIt0U6/UMHFZdyWhfsXXG3uh7JBI3ZIbIM6ry?=
- =?us-ascii?Q?ynuZvTeYvUggxLgBtvAPiCVJT+5vX+rQTTe4y2fnzijdKGDPmA5opGW+ROcr?=
- =?us-ascii?Q?1qvyiJ0sZYmdzq1L2PbCnKQWPEAxKCwRb7sK7km2G+oOlRI+HT/G33FVugZJ?=
- =?us-ascii?Q?2O38lXbza3WriEdx8ET3PdB9mEdEztdYiQW2ly/vbcBYyoeR/HHXv4GQUKRp?=
- =?us-ascii?Q?3nzu9bhLXVVCjri7mo7snXdotd0ynRBW1M4tgOjmUCqg1fiPTurwlT9H5IZm?=
- =?us-ascii?Q?fwGvpWdMfsrow6d8gyAS6DwGTarmh9UtxLxxqfddlTr8zxEoXUd308mh7G+f?=
- =?us-ascii?Q?VjjOSEbfDoN4w1MZRDRkLipcFmmRV+KBPSZKkE7J9dRARgyfUQYSRFtPo50+?=
- =?us-ascii?Q?9N7vSQaNEHoXFAvJe0XSbWju9pKmwlBb6ZErw2V1zARheuF7S6DG+tFRBD9C?=
- =?us-ascii?Q?botUeZOoJIyG2/J29s7LWqt7hThS0o7GAM3qjhjt6CM9rbB4vdyQTrv8seOK?=
- =?us-ascii?Q?hLZprA7K6enIYeYRv6uo8/VmyB+ujFK0qu1y9e2QZYB9J13J006LL96qnQO4?=
- =?us-ascii?Q?Qdh/BXx0wwCImDNJp+P7HycHIr3Ny81HeXGTOt/VDUgG5WZh9xeumslqZDep?=
- =?us-ascii?Q?oe8fAmnWSASfaEYqj4KGLY7ernXp2dUTfhVm+TE4qvgmhMUTP2A9jBBtPEaP?=
- =?us-ascii?Q?NrSt88GPe7DidNucsEhWqRzveFuaiUqpzGlXcPC8tKko578/1dCFcDKZVpaM?=
- =?us-ascii?Q?7EQfRV8N4yO+Hh/3pk/LzFM=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Kt+AFouuabJzJD2PEea24qiKqn9BDbTDEK3Egyx9E5Gs5TeXmLqo9vLEaZag?=
+ =?us-ascii?Q?IdxiyO4lfMZ9GG6G/gqKUTQyTdjksy+TWNI75R3G5Sxflw8V0iJBe8CYqeOm?=
+ =?us-ascii?Q?wgkMOljuy41WWdYEucCRHayptLCtGrpwtZyx9UEG+0geSWgkmdjDH2IV4br5?=
+ =?us-ascii?Q?i0AZvCv498es+kiSiQY9te9y29BMKt59pIvR3nZr36irqjbMoS/ybebUgr1Q?=
+ =?us-ascii?Q?KzaQKLceCVDsrTFx4jeIJokfrZu7b3qxiZowKVOnREOISDNtsqwzd6Tw4HEw?=
+ =?us-ascii?Q?y2VLRinGVlReCmu/8g1w0Y9qaNdXGwynHX2MvH0ptrnp/zJaf86nuBk52/5V?=
+ =?us-ascii?Q?XJbBoijbuxGgi0XZc8QmGBb5FfoboCWW3YkzN2mfvwfw4HN8twpEvCY0XXam?=
+ =?us-ascii?Q?zaPChQIXkBaQfu0wBp6iuAGrEwNBJBvWWc22Mz4egKjScjn4szj7OJfoyFln?=
+ =?us-ascii?Q?9Qg6p0OPa1mNbDTCgV41XpojB679bKA93b3xuMPrVfDIEMbePZ1NdmiHD2/a?=
+ =?us-ascii?Q?r5RnKjybaTnAvxEcRC2qdziV0cv/+dImf08RTdBNoF/F2uqgY/F5Rp4QEZ0k?=
+ =?us-ascii?Q?4nWw1L0Kb3A4hy/UbxhtXrEtMf5fEO3eb+017agGDyVXY994UB2skxQ4LLzR?=
+ =?us-ascii?Q?5jty2DjEjsOpGWsf9vf1pOdRxpvp3oAnivW/+DXPn7hYxuoom2CWCGWKh/pt?=
+ =?us-ascii?Q?s6G251Vl0wE28lMB3iYoeWWpaFcI5gqhfegGepoVGDMn42AWYa/AzOqKNVUo?=
+ =?us-ascii?Q?+bdk21lEP3etvTk8MvUDIsfyskklicfXd7iq69VhHxtsw1C9zzfzOazMrBQ7?=
+ =?us-ascii?Q?MIhv8zyeQjE1+jSMbNINIaK24w7YQhm+VrtvcSyBVT7oafvHzrci89LhgMlx?=
+ =?us-ascii?Q?9jwZldnpWSCZozyZrRiawqhhZv+ShmCsjPu8tdzYrF8ruP2BQUcks8yFJCtY?=
+ =?us-ascii?Q?Lw2Hm7RSIOoL29jijvof2fvGJeloylYvwmW2gdwt9WTClW3zYWRdDz/VL6JA?=
+ =?us-ascii?Q?WMXxulxPImVx07M3OPTb42/MjlU1d+Rj6Hp4OES+ldgECCwKqq55rLZqrzaH?=
+ =?us-ascii?Q?nZsguGuA5H4aQTR/1WYNBZHzrIuJRd2KE/HkO6nOYvuUfl8+EDgO3WPE29NI?=
+ =?us-ascii?Q?Tq1eYYTujmVKL/BHzOnnu4UvgP7yXkKcs6SC//PysGCP442yhca9l5A6uN9O?=
+ =?us-ascii?Q?v84SwsbHYIf6aVCs3hjuXQNEY9DJxvZfjjASVp6xa+OLCLLB09U76ee24Wfw?=
+ =?us-ascii?Q?kHLMfyuySOe1lHwOovw8+EpWpYyNIzsHjV9FDPbHcci+SC8+XlHqwcyf9Lnj?=
+ =?us-ascii?Q?Fruh+PBm8gaIuuXwEhCEA3D9En82/XTCdIcslt0iEWn6Rdf0ndBRQc/GKUat?=
+ =?us-ascii?Q?1lYwh4cg21e/pfkCdwNjkmhcRGIJ368KoHUa0Q51rHjb1ZDCB+JZMtOHxZMB?=
+ =?us-ascii?Q?x09w+4asarszT18P25IBcewoHdxeQq0zjfqltdzGlJcqzl2NlPOeZWebMcl3?=
+ =?us-ascii?Q?8RpfFOuF3CASoy0ocHZhX3bG5b+NRUWzsKCAEWKi+9DVE8luuQwqCv1WxWAf?=
+ =?us-ascii?Q?rNEeLzQCS4cFWmOBJYG4Vp+EmSo4Q50eSIs6e5z61mh6lQcCiOC5YZkK+JDB?=
+ =?us-ascii?Q?CCHnD8YxXNi2iRxLJYUXsXw=3D?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 58a2802d-3555-488c-f739-08d9e6abf261
-X-MS-Exchange-CrossTenant-AuthSource: DM6PR10MB2986.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 91f72b04-a21f-49ed-42fc-08d9e70c4563
+X-MS-Exchange-CrossTenant-AuthSource: BLAPR10MB5138.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Feb 2022 00:27:23.1032 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Feb 2022 11:56:54.2673 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vecy7GaUbn4NLPB/+bb/scIgT5FlGmnrpvst20VOvXlRa2Ezl/ihzQVXvUv1zQzva5LLFS8N9Sjh7P4aKFSELQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN6PR10MB2702
+X-MS-Exchange-CrossTenant-UserPrincipalName: zRVSLUV2JzB7JDPtUz6DfhQO37sJntZ/nDatnywBMsJ6WLDetfW7wAfM633Gr/ezie7En2PJksNXFHhUESBO1w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BLAPR10MB4929
 X-Proofpoint-Virus-Version: vendor=nai engine=6300 definitions=10246
  signatures=673430
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- adultscore=0
- suspectscore=0 malwarescore=0 bulkscore=0 mlxscore=0 spamscore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ mlxlogscore=965
+ adultscore=0 malwarescore=0 bulkscore=0 suspectscore=0 mlxscore=0
  phishscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2201110000 definitions=main-2202030000
-X-Proofpoint-GUID: K5Lcq5zYEK_oNttP-hGg3wCuHMZIoPoj
-X-Proofpoint-ORIG-GUID: K5Lcq5zYEK_oNttP-hGg3wCuHMZIoPoj
+ engine=8.12.0-2201110000 definitions=main-2202030075
+X-Proofpoint-GUID: EDS6wwwXP2_21gibtE5PoI4hFjuUULGa
+X-Proofpoint-ORIG-GUID: EDS6wwwXP2_21gibtE5PoI4hFjuUULGa
 Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=alec.r.brown@oracle.com; helo=mx0a-00069f02.pphosted.com
+ envelope-from=darren.kenny@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -157,234 +156,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Feb 2022 00:27:30 -0000
+X-List-Received-Date: Thu, 03 Feb 2022 11:57:08 -0000
 
-In grub-module-verifierXX.c, the function grub_module_verifyXX() performs an
-initial check that the ELF section headers are within the module's size but
-doesn't check if the sections being accessed have contents that are within the
-module's size. In particular, we need to check that sh_offset and sh_size are
-less than the module's size. However, for some section header types we don't
-need to make these checks. For the type SHT_NULL, the section header is marked
-as inactive and the rest of the members within the section header have undefined
-values, so we don't need to check for sh_offset or sh_size. In the case of the
-type SHT_NOBITS, sh_offset has a conceptual offset which may be beyond the
-module size. Also, this type's sh_size may have a non-zero size, but a section
-of this type will take up no space in the module. This can all be checked in the
-function get_shdr(), but in order to do so, the parameter module_size must be
-added to functions so that the value of the module size can be used in
-get_shdr() from grub_module_verifyXX().
+Hi Alec,
 
-Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
----
- util/grub-module-verifierXX.c | 69 ++++++++++++++++++++---------------
- 1 file changed, 40 insertions(+), 29 deletions(-)
+These look good to me, thanks for handling the Coverity issues here.
 
-diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
-index 3a5265aff..ac7b6fa78 100644
---- a/util/grub-module-verifierXX.c
-+++ b/util/grub-module-verifierXX.c
-@@ -132,10 +132,21 @@ grub_target_to_host_real (const struct grub_module_verifier_arch *arch, grub_uin
- }
- 
- static Elf_Shdr *
--get_shdr (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, Elf_Word index)
-+get_shdr (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, Elf_Word index, size_t module_size)
- {
--  return (Elf_Shdr *) ((char *) e + grub_target_to_host (e->e_shoff) +
--	 	       index * grub_target_to_host16 (e->e_shentsize));
-+  Elf_Shdr *s;
-+
-+  s = (Elf_Shdr *) ((char *) e + grub_target_to_host (e->e_shoff) +
-+		    index * grub_target_to_host16 (e->e_shentsize));
-+  /* Check that the header being accessed isn't outside the module size */
-+  if (grub_target_to_host32 (s->sh_type) != SHT_NULL && grub_target_to_host32 (s->sh_type) != SHT_NOBITS)
-+    {
-+      if (grub_target_to_host (s->sh_offset) > module_size)
-+	grub_util_error ("Section %d starts after the end of the module", index);
-+      if (grub_target_to_host (s->sh_offset) + grub_target_to_host (s->sh_size) > module_size)
-+	grub_util_error ("Section %d ends after the end of the module", index);
-+    }
-+  return s;
- }
- 
- static Elf_Word
-@@ -147,7 +158,7 @@ get_shnum (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
-   shnum = grub_target_to_host16 (e->e_shnum);
-   if (shnum == SHN_UNDEF)
-     {
--      s = get_shdr (arch, e, 0);
-+      s = get_shdr (arch, e, 0, 0);
-       shnum = grub_target_to_host (s->sh_size);
-       if (shnum < SHN_LORESERVE)
- 	grub_util_error ("Invalid number of section header table entries in sh_size: %d", shnum);
-@@ -162,7 +173,7 @@ get_shnum (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
- }
- 
- static Elf_Word
--get_shstrndx (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
-+get_shstrndx (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, size_t module_size)
- {
-   Elf_Shdr *s;
-   Elf_Word shstrndx;
-@@ -170,7 +181,7 @@ get_shstrndx (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
-   shstrndx = grub_target_to_host16 (e->e_shstrndx);
-   if (shstrndx == SHN_XINDEX)
-     {
--      s = get_shdr (arch, e, 0);
-+      s = get_shdr (arch, e, 0, 0);
-       shstrndx = grub_target_to_host (s->sh_link);
-       if (shstrndx < SHN_LORESERVE)
- 	grub_util_error ("Invalid section header table index in sh_link: %d", shstrndx);
-@@ -185,18 +196,18 @@ get_shstrndx (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
- }
- 
- static Elf_Shdr *
--find_section (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, const char *name)
-+find_section (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, const char *name, size_t module_size)
- {
-   Elf_Shdr *s;
-   const char *str;
-   unsigned i;
- 
--  s = get_shdr (arch, e, get_shstrndx (arch, e));
-+  s = get_shdr (arch, e, get_shstrndx (arch, e, module_size), module_size);
-   str = (char *) e + grub_target_to_host (s->sh_offset);
- 
--  for (i = 0, s = get_shdr (arch, e, 0);
-+  for (i = 0, s = get_shdr (arch, e, 0, 0);
-        i < get_shnum (arch, e);
--       i++, s = get_shdr (arch, e, i))
-+       i++, s = get_shdr (arch, e, i, module_size))
-     if (strcmp (str + grub_target_to_host32 (s->sh_name), name) == 0)
-       return s;
-   return NULL;
-@@ -204,9 +215,9 @@ find_section (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, const c
- 
- static void
- check_license (const char * const filename,
--	       const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
-+	       const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, size_t module_size)
- {
--  Elf_Shdr *s = find_section (arch, e, ".module_license");
-+  Elf_Shdr *s = find_section (arch, e, ".module_license", module_size);
-   if (s && (strcmp ((char *) e + grub_target_to_host(s->sh_offset), "LICENSE=GPLv3") == 0
- 	    || strcmp ((char *) e + grub_target_to_host(s->sh_offset), "LICENSE=GPLv3+") == 0
- 	    || strcmp ((char *) e + grub_target_to_host(s->sh_offset), "LICENSE=GPLv2+") == 0))
-@@ -215,15 +226,15 @@ check_license (const char * const filename,
- }
- 
- static Elf_Sym *
--get_symtab (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, Elf_Word *size, Elf_Word *entsize)
-+get_symtab (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, Elf_Word *size, Elf_Word *entsize, size_t module_size)
- {
-   unsigned i;
-   Elf_Shdr *s;
-   Elf_Sym *sym;
- 
--  for (i = 0, s = get_shdr (arch, e, 0);
-+  for (i = 0, s = get_shdr (arch, e, 0, 0);
-        i < get_shnum (arch, e);
--       i++, s = get_shdr (arch, e, i))
-+       i++, s = get_shdr (arch, e, i, module_size))
-     if (grub_target_to_host32 (s->sh_type) == SHT_SYMTAB)
-       break;
- 
-@@ -253,7 +264,7 @@ is_whitelisted (const char *modname, const char **whitelist)
- static void
- check_symbols (const struct grub_module_verifier_arch *arch,
- 	       Elf_Ehdr *e, const char *modname,
--	       const char **whitelist_empty)
-+	       const char **whitelist_empty, size_t module_size)
- {
-   Elf_Sym *sym;
-   Elf_Word size, entsize;
-@@ -261,7 +272,7 @@ check_symbols (const struct grub_module_verifier_arch *arch,
- 
-   /* Module without symbol table and without .moddeps section is useless
-      at boot time, so catch it early to prevent build errors */
--  sym = get_symtab (arch, e, &size, &entsize);
-+  sym = get_symtab (arch, e, &size, &entsize, module_size);
-   if (!sym)
-     {
-       Elf_Shdr *s;
-@@ -273,7 +284,7 @@ check_symbols (const struct grub_module_verifier_arch *arch,
-       if (is_whitelisted (modname, whitelist_empty))
- 	return;
- 
--      s = find_section (arch, e, ".moddeps");
-+      s = find_section (arch, e, ".moddeps", module_size);
- 
-       if (!s)
- 	grub_util_error ("%s: no symbol table and no .moddeps section", modname);
-@@ -328,13 +339,13 @@ is_symbol_local(Elf_Sym *sym)
- static void
- section_check_relocations (const char * const modname,
- 			   const struct grub_module_verifier_arch *arch, void *ehdr,
--			   Elf_Shdr *s, size_t target_seg_size)
-+			   Elf_Shdr *s, size_t target_seg_size, size_t module_size)
- {
-   Elf_Rel *rel, *max;
-   Elf_Sym *symtab;
-   Elf_Word symtabsize, symtabentsize;
- 
--  symtab = get_symtab (arch, ehdr, &symtabsize, &symtabentsize);
-+  symtab = get_symtab (arch, ehdr, &symtabsize, &symtabentsize, module_size);
-   if (!symtab)
-     grub_util_error ("%s: relocation without symbol table", modname);
- 
-@@ -410,14 +421,14 @@ section_check_relocations (const char * const modname,
- 
- static void
- check_relocations (const char * const modname,
--		   const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
-+		   const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, size_t module_size)
- {
-   Elf_Shdr *s;
-   unsigned i;
- 
--  for (i = 0, s = get_shdr (arch, e, 0);
-+  for (i = 0, s = get_shdr (arch, e, 0, 0);
-        i < get_shnum (arch, e);
--       i++, s = get_shdr (arch, e, i))
-+       i++, s = get_shdr (arch, e, i, module_size))
-     if (grub_target_to_host32 (s->sh_type) == SHT_REL || grub_target_to_host32 (s->sh_type) == SHT_RELA)
-       {
- 	Elf_Shdr *ts;
-@@ -430,9 +441,9 @@ check_relocations (const char * const modname,
- 	/* Find the target segment.  */
- 	if (grub_target_to_host32 (s->sh_info) >= get_shnum (arch, e))
- 	  grub_util_error ("%s: orphaned reloc section", modname);
--	ts = get_shdr (arch, e, grub_target_to_host32 (s->sh_info));
-+	ts = get_shdr (arch, e, grub_target_to_host32 (s->sh_info), module_size);
- 
--	section_check_relocations (modname, arch, e, s, grub_target_to_host (ts->sh_size));
-+	section_check_relocations (modname, arch, e, s, grub_target_to_host (ts->sh_size), module_size);
-       }
- }
- 
-@@ -474,17 +485,17 @@ SUFFIX(grub_module_verify) (const char * const filename,
-       grub_util_error ("%s: ELF sections outside core", filename);
-     }
- 
--  check_license (filename, arch, e);
-+  check_license (filename, arch, e, size);
- 
-   Elf_Shdr *s;
-   const char *modname;
- 
--  s = find_section (arch, e, ".modname");
-+  s = find_section (arch, e, ".modname", size);
-   if (!s)
-     grub_util_error ("%s: no module name found", filename);
- 
-   modname = (const char *) e + grub_target_to_host (s->sh_offset);
- 
--  check_symbols(arch, e, modname, whitelist_empty);
--  check_relocations(modname, arch, e);
-+  check_symbols(arch, e, modname, whitelist_empty, size);
-+  check_relocations(modname, arch, e, size);
- }
--- 
-2.27.0
+For the series:
 
+Reviewed-by: Darren Kenny <darren.kenny@oracle.com>
+
+Thanks,
+
+Darren.
+
+On Wednesday, 2022-02-02 at 19:26:56 -05, Alec Brown wrote:
+> Coverity identified several untrusted loop bounds in
+> util/grub-module-verifierXX.c. This patch series addresses these bugs, cleans up
+> lengthy equations, and makes checks to values based on the elf manual page.
+>
+> The Coverity Bugs being addressed are:
+> CID 314021
+> CID 314027
+> CID 314033
+>
+> Alec Brown (4):
+>       util/grub-module-verifierXX.c: Add function to calculate section headers
+>       util/grub-module-verifierXX.c: Validate number of elf section header table entries
+>       util/grub-module-verifierXX.c: Validate elf section header table index for section name string table
+>       util/grub-module-verifierXX.c: Add module_size parameter to functions for sanity checking
+>
+>  util/grub-module-verifierXX.c | 124 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------------------
+>  1 file changed, 93 insertions(+), 31 deletions(-)
 
