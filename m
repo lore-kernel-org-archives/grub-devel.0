@@ -1,66 +1,144 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nFLOO-0001Wv-3n
-	for mharc-grub-devel@gnu.org; Wed, 02 Feb 2022 14:34:12 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:54882)
+	id 1nFPgM-00049P-48
+	for mharc-grub-devel@gnu.org; Wed, 02 Feb 2022 19:09:03 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:58698)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nFLOM-0001SS-DR
- for grub-devel@gnu.org; Wed, 02 Feb 2022 14:34:10 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:27450)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1nFPgH-00048e-De
+ for grub-devel@gnu.org; Wed, 02 Feb 2022 19:08:57 -0500
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:41014)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nFLO6-0002Dj-TB
- for grub-devel@gnu.org; Wed, 02 Feb 2022 14:34:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1643830434;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=UR0aqkbmzzN+eeNrmvJy5Uz1H2by4EBvwq0QHorohz4=;
- b=W3lYfWlPnXSx81k0VKBkcs6suCUmZlmSFwgQ9TaXxexg5urNUGE60VZg6p4fVCDFzokbnf
- 7majyHHV7j0742NAn8zPibKeMrHgDvZOvRk9BMOsjecy9aW5hqf9B2qa7Y/oYMIWdJPTPi
- cfI/2yufQtoQEdUZ0n4/492z/59BAn4=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-21-YOFlfmjYM3CR73atcJfUAQ-1; Wed, 02 Feb 2022 14:33:46 -0500
-X-MC-Unique: YOFlfmjYM3CR73atcJfUAQ-1
-Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.phx2.redhat.com
- [10.5.11.13])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id CD19B18397A7;
- Wed,  2 Feb 2022 19:33:44 +0000 (UTC)
-Received: from eesha.redhat.com (ovpn-0-26.rdu2.redhat.com [10.22.0.26])
- by smtp.corp.redhat.com (Postfix) with ESMTP id ED14A60843;
- Wed,  2 Feb 2022 19:33:43 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1nFPg1-0000yC-Vy
+ for grub-devel@gnu.org; Wed, 02 Feb 2022 19:08:55 -0500
+Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 212KwYux003694
+ for <grub-devel@gnu.org>; Thu, 3 Feb 2022 00:08:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=from : to : cc :
+ subject : date : message-id : content-type : mime-version;
+ s=corp-2021-07-09; bh=kjuXAx2c6yXq2LqtQXZipWWs4cmo7ZcyE6R1/Z95iHE=;
+ b=f6pnoAZr89ufSNuiEQwz5XANSgLV9WaSOQbDnjF3IIU9vPki8cajphqvQERdSGNck//v
+ XFycGqRtB+GiQs79+YQMLRQjaDcA8M2Lst4gC+0Xsav5GDtxDTeV8ubpiwJLYgKArIz/
+ G+5OByUD0wub2OCmZpfeiyqUzTEiv4QA1qDl1uVhqvjxo3xHa3Da060twYwhlXCMuE4f
+ px89vUiGGQBCTzb2Zt1PLE2vn07QNKsbWekbbmVnVEFLfE7YhGzovnKFOHAv/SYMA+4l
+ q6EKV6ilgXbUAtSAwp3O8pTheY5+7l95vlmb8mGpTwpyVU8f9/xe0B0Lltx6PzlXtsC9 Nw== 
+Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
+ by mx0b-00069f02.pphosted.com with ESMTP id 3dxj9vftjn-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Thu, 03 Feb 2022 00:08:35 +0000
+Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
+ by userp3030.oracle.com (8.16.1.2/8.16.1.2) with SMTP id 21305TH2113868
+ for <grub-devel@gnu.org>; Thu, 3 Feb 2022 00:08:34 GMT
+Received: from nam12-bn8-obe.outbound.protection.outlook.com
+ (mail-bn8nam12lp2169.outbound.protection.outlook.com [104.47.55.169])
+ by userp3030.oracle.com with ESMTP id 3dvtq3tude-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Thu, 03 Feb 2022 00:08:34 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=Vu1j6vXx2qxba8NAJFEmuxEwsul6idsnNkgWmysxopzVBW/r2GLkynk4TPvnfC391taL9SJiH75BSZBX7yjtQkIH+olamxidvEUPPPZW3lOOlwRNz6VbfaVAE1JUc1600qn8yzp5Ys3fLeWR6mZSvwZV9W+J4G8K4631J+NI1utw0aOoUwLLbfAlPrS+3lHFZyrd0us2id+SXxpL7XR7YEP4uTrRlIhA/vzYWfKkUE2m1DcGpKdY2PL0McnVXm6LcOtShyM7LdJx8vwYnzw/ztSdWIBAG4UTc0lITe0r8scfb4oFBLblXvIkZKY83tEblEA9cssOaxEUImaFW8fmJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kjuXAx2c6yXq2LqtQXZipWWs4cmo7ZcyE6R1/Z95iHE=;
+ b=XFtdl9aIj1xjivoK+NM8DyQSOckD9ajFKlfz2aIVFzaG+mAIkBJH28yvO8jwGshqF67YEBh0jvueMKcr/Ph3NGJzurmBY3cZmYC1fHevESTkkW8+EM96HnBbeEXTvxzHjPBcANQTxYleLBXx7FFCkRTYHv2GKdqq7VzVAP5AhpKoSPxv1AbttxCF93aIi55GdOp6N0Qy7uzGTVbVVhE7C4CBgCQHkufl1vX+pRP9DUxSZumh2CpkP+BwMfUqBkUaqWnwi8zqOMpQxexFq56lZCXUYHyGyRk48EaToXQEhC98BlKkFDuGXuBMx5xm6PMe7TJo0T6lIc9GZd27QipT+Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kjuXAx2c6yXq2LqtQXZipWWs4cmo7ZcyE6R1/Z95iHE=;
+ b=RuRWq7A/GRrB78suieKxDHeHUVyMuuUfbm/vDwtyCEqIkhm6WSIMAEQXzk+ScRAlC+TcxCvmycZb9zLuC72IQpdHwo7VKwzODTVSPaoehLeRZRZon+q+njIiq+Y0Phfe5crnk/zMo7oKnyokoyM8KrFE9R2STpYJi6t1OUfXbCs=
+Received: from DM6PR10MB2986.namprd10.prod.outlook.com (2603:10b6:5:6b::26) by
+ CO1PR10MB4516.namprd10.prod.outlook.com (2603:10b6:303:6e::19) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.4951.11; Thu, 3 Feb 2022 00:08:32 +0000
+Received: from DM6PR10MB2986.namprd10.prod.outlook.com
+ ([fe80::29f1:b031:153c:c9f9]) by DM6PR10MB2986.namprd10.prod.outlook.com
+ ([fe80::29f1:b031:153c:c9f9%5]) with mapi id 15.20.4951.012; Thu, 3 Feb 2022
+ 00:08:31 +0000
+From: Alec Brown <alec.r.brown@oracle.com>
 To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl, darren.kenny@oracle.com, development@efficientek.com,
- Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v4 2/4] Drop gnulib fix-base64.patch
-Date: Wed,  2 Feb 2022 14:33:31 -0500
-Message-Id: <20220202193333.430922-3-rharwood@redhat.com>
-In-Reply-To: <20220202193333.430922-1-rharwood@redhat.com>
-References: <20220202193333.430922-1-rharwood@redhat.com>
+Cc: daniel.kiper@oracle.com, darren.kenny@oracle.com
+Subject: [PATCH] affs: Fix resource leaks
+Date: Wed,  2 Feb 2022 19:08:21 -0500
+Message-Id: <1643846901-7889-1-git-send-email-alec.r.brown@oracle.com>
+X-Mailer: git-send-email 1.8.3.1
+Content-Type: text/plain
+X-ClientProxiedBy: BL1PR13CA0112.namprd13.prod.outlook.com
+ (2603:10b6:208:2b9::27) To DM6PR10MB2986.namprd10.prod.outlook.com
+ (2603:10b6:5:6b::26)
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.13
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -21
-X-Spam_score: -2.2
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: ab4f9444-1f95-4942-1d7b-08d9e6a94fa0
+X-MS-TrafficTypeDiagnostic: CO1PR10MB4516:EE_
+X-Microsoft-Antispam-PRVS: <CO1PR10MB451665DAA7324BBA8AB7D1C0BC289@CO1PR10MB4516.namprd10.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:2331;
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: jOjIRVkFoz96rE0lxO4FEnoA7kcLaohG1jSHuT+Qz+bxkCtg62NZKqnEj9fsoldTjYQjrc8Lk4y5JfpCVHKJkem/QxJqGnl5jCgseG66GsCtTjSHJ1MLdLuuqEcgIgIbfjLosN+rPfyGs3H5TKv5aQm7uWYetapI/sAMZlJ+mU0zhislNzoRLWJrLAihM3BAr+42abSPjUyRSqwU9pXXrWzWRIlSYXo/DnqjhWXWXw91gGKif5VdM8SP0XT94M9kNHM1+8Wg5zKtvZNSqhWg8jiVlgdx47sEuR96qK0bmvb42DJhYNK9ii4FWsrYyQuCHz3bJtkkhTDj/UgekLmFN1DImTWiTNE3KE6YA+G+6MWWQe8ThBYmWSc/Ap6LcI2NVOnoxiy8dErtcQ6D+XgY2D54N3gpStZlcwzpf5luRi1ceI6b98f7Scs3EFmEUXLhuk/WTv6inkr50Hzhqsi2hHDb8m9QuQthO2FHziCjyRJmoS05SplkxvFhmRuKAAbDNq8HvBJU3zK5LKuBEz6FpVcDFwZJP9dgM2l8hubu8GIwnLFXMrCT0cglxZ1TkCjBxKQbXUyvg76U3sLpvYb7UUcOtRLXMyOC37RKWihQsK1uLxfT5YMYXotzyqnhkznA
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM6PR10MB2986.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230001)(366004)(38100700002)(6916009)(107886003)(2616005)(316002)(6506007)(6666004)(6512007)(8676002)(2906002)(6486002)(4326008)(508600001)(26005)(186003)(5660300002)(8936002)(83380400001)(36756003)(66556008)(66476007)(66946007)(86362001);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?JLUagdOV3VadhpbqH5X6fbjJ+c0p8VHdnBM3tN7F6trMaW9Xtw/k1HKERArJ?=
+ =?us-ascii?Q?XWCzJgOPCfwf8A89vtQf1xVXPmDzG5QUdHJYYIIqp1A81uoVekP2L2WndDu+?=
+ =?us-ascii?Q?AajJcO2dp9ACZn08fU/YMT6ZrwXirgsdsaLHCq8nYqpeFslbinNkYf0FikVS?=
+ =?us-ascii?Q?iZM2PLVKQLL/c2gnW67bFZGJmdWY1Z5jNYjrXCE42O5S8vrg1eoGhbJsSwL3?=
+ =?us-ascii?Q?IxVGorVTCuyd3QCo9rv6LdcJvCROwNsMxh6gqxWEol/1E9YdpMWz9PZmQO+F?=
+ =?us-ascii?Q?XaqrNyWK8Z9lIMrSy3e5rCl0MXw2MHkZtoX9UoSsRRSgcEJVppjkngAbUQ5e?=
+ =?us-ascii?Q?H7KikyumIMWyyp3BbXQyX3ldGx5oX4Gw98nN239GAOTLYjIZhjXjwUfiZaE8?=
+ =?us-ascii?Q?3CTI4Ufg4Cx0gjXMgUfvksdlTLKLguZCx/0FSDEBADlUfEQuiLTXJ+XMm0Mb?=
+ =?us-ascii?Q?qMyk0uh5fxoDNYYeQkuMrWFT5N92CTRlXQCqEnyFKwyf+Pht7IPoNupU4NxW?=
+ =?us-ascii?Q?RBduzKlNukz+G8kfe/zaQazeNBM0P7oIMzUTAqKS1k/Zu/mm/UnvzxT2TB8z?=
+ =?us-ascii?Q?xEb4rkXMfJBZF/lVktvAjUbZZ5FEb8pRRWF+h/iAG6RHUgjyKRs66dHixaHX?=
+ =?us-ascii?Q?U6BiXcCsWPm7TvdYwp9xH1tQejQUp24V3oPLjn3SwyOBqlfjDSmpb+BrBCXz?=
+ =?us-ascii?Q?Kqxyv8nkDc2A2/XgYCi+1yxFw5gvXyib0Ge2fBPQSZ3VFIxLj7MxdFUkrarz?=
+ =?us-ascii?Q?kB2/jNREH/Lhai8/VZc37NoMqQ4qn4otY+If+XTEssqBT78ZO4jUyOGFrxBM?=
+ =?us-ascii?Q?bAKBXFeMQP1D0ctvI5fON0Q8OtplrKWz7DQBHZewdPM4MDsfdiwozbtiMKu9?=
+ =?us-ascii?Q?FUAPM0w0KVV+FqhekjQaRgtBp1mrYrYi5qV5QI8gTzPk6Vc0aURSuokA6qsu?=
+ =?us-ascii?Q?egwOlBLEzN1NnD8irjpiciGNs08NtyeO9zhfIxgKsC6BB/wv81T7MPrem/yy?=
+ =?us-ascii?Q?WGOgmdVWuCRuvUKTbibQT3vgeB+TO8LcyYLiLQlgj3ZzVcy/zvY59miL8Dc8?=
+ =?us-ascii?Q?n0MQRQi+EHT5g3uJkYoL3iiXhTnlXCaak+QFDqubMUVxUM1cHnmfbg4Uavhj?=
+ =?us-ascii?Q?1rYJVAzKbuqS/MjTDY/T+pI1uuHIE9INWMbuy8VyCQ7tPj0osGQ/081psHYH?=
+ =?us-ascii?Q?MRyjWumw3Yv8c7Xs9iX+YOCmc0g+qAMGsZCdQhPDri1gnd7LjsewxST12a3J?=
+ =?us-ascii?Q?Z9EOGgqHj2VrpsSDLd2B6froJzcrekElYZwF6tUkIjVlyHTKyuJRxjT2r3ic?=
+ =?us-ascii?Q?mgROi79cnuVOsE4fEESqvZ101xuMzcp1FOSqA53jko89dImmvUXtRZxtVjO+?=
+ =?us-ascii?Q?eisn2acl3WeBAkZIUW4AgAmxUHC6uKu7cWXX2q2nVDSK4tFMvOZto2K7MSGj?=
+ =?us-ascii?Q?ScoWAhxGOX5AJ93hib9Lhi1GlgAu6chLJaLUr1zB41Sg9MucnCXxbxJWW9CG?=
+ =?us-ascii?Q?rchLbJPndCccbn+F2gPqavxW4Rf8MSuiDKsr7Yj4HK1NlzN4bx+W+dPMXaIP?=
+ =?us-ascii?Q?zIsV/HIp/+OiYS3CBuNA9JCone7sJ9cjHL9kFuUXIUOityCTvmg0BgLkCEYh?=
+ =?us-ascii?Q?/m7g5QrB1/+hdWobFZ8P9GI=3D?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ab4f9444-1f95-4942-1d7b-08d9e6a94fa0
+X-MS-Exchange-CrossTenant-AuthSource: DM6PR10MB2986.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Feb 2022 00:08:31.3609 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: L4X5no7nqzwRWz3NPwKpZBDBE/wcWs1s4SieJ2582HdF6/jE5pDQJwpBSDtVEiNCWbA/KvYPUbuTrvKX/MvOAw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR10MB4516
+X-Proofpoint-Virus-Version: vendor=nai engine=6300 definitions=10246
+ signatures=673430
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ mlxlogscore=999
+ adultscore=0 malwarescore=0 bulkscore=0 suspectscore=0 mlxscore=0
+ phishscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2201110000 definitions=main-2202020132
+X-Proofpoint-ORIG-GUID: bRz3PWYCSGvR0GHdS4vHdHJVv6_5LuX_
+X-Proofpoint-GUID: bRz3PWYCSGvR0GHdS4vHdHJVv6_5LuX_
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.086,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- SPF_HELO_NONE=0.001, T_SCC_BODY_TEXT_LINE=-0.01,
- T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -73,141 +151,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Feb 2022 19:34:10 -0000
+X-List-Received-Date: Thu, 03 Feb 2022 00:08:58 -0000
 
-Originally added in 9fbdec2f6b4fa8b549daa4d49134d1fe89d95ef9 and
-subsequently modified in 552c9fd08122a3036c724ce96dfe68aa2f75705f,
-fix-base64.patch handled two problems we have using gnulib, which are
-exerciesd by the base64 module but not directly caused by it.
+In commit 178ac5107389 (affs: Fix memory leaks), fixes were made to
+grub_affs_iterate_dir() to prevent memory leaks from occuring after it returns
+without freeing node. However, there were still some instances where node was
+causing a memory leak when the function returns after calling
+grub_affs_create_node(). In this function, new memory is allocated to node but
+doesn't get freed until the hook() function is called near the end. Before
+hook() is called, node should be freed in grub_affs_create_node() before
+returning out of it.
 
-First, grub2 defines its own bool type, while gnulib expects the
-equivalent of stdbool.h to be present.  Rather than patching gnulib,
-instead use gnulib's stdbool module to provide a bool type if needed.
-(Suggested by Simon Josefsson.)
+Fixes: 178ac5107389 (affs: Fix memory leaks)
+Fixes: CID 73759
 
-Second, our config.h doesn't always inherit config-util.h, which is
-where gnulib-related options like _GL_ATTRIBUTE_CONST end up.
-fix-base64.h worked around this by defining the attribute away, but this
-workaround is better placed in config.h itself, not a gnulib patch.
-
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
 ---
- bootstrap.conf                                |  3 ++-
- conf/Makefile.extra-dist                      |  1 -
- config.h.in                                   |  2 ++
- grub-core/lib/gnulib-patches/fix-base64.patch | 21 -------------------
- grub-core/lib/posix_wrap/sys/types.h          |  7 +++----
- grub-core/lib/xzembed/xz.h                    |  5 +----
- 6 files changed, 8 insertions(+), 31 deletions(-)
- delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+ grub-core/fs/affs.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/bootstrap.conf b/bootstrap.conf
-index 0dd893c5c..21a8cf15d 100644
---- a/bootstrap.conf
-+++ b/bootstrap.conf
-@@ -35,6 +35,7 @@ gnulib_modules="
-   realloc-gnu
-   regex
-   save-cwd
-+  stdbool
- "
+diff --git a/grub-core/fs/affs.c b/grub-core/fs/affs.c
+index cafcd0fba..7b9e62064 100644
+--- a/grub-core/fs/affs.c
++++ b/grub-core/fs/affs.c
+@@ -370,17 +370,26 @@ grub_affs_create_node (grub_fshelp_node_t dir,
+ 				  GRUB_DISK_SECTOR_SIZE - GRUB_AFFS_FILE_LOCATION,
+ 				  sizeof ((*node)->di), (char *) &(*node)->di);
+ 	    if (err)
+-	      return 1;
++	      {
++		grub_free (*node);
++		return 1;
++	      }
+ 	    continue;
+ 	  }
+ 	default:
+-	  return 0;
++	  {
++	    grub_free (*node);
++	    return 0;
++	  }
+ 	}
+       break;
+     }
  
- gnulib_tool_option_extras="\
-@@ -80,7 +81,7 @@ cp -a INSTALL INSTALL.grub
+   if (nest == 8)
+-    return 0;
++    {
++      grub_free (*node);
++      return 0;
++    }
  
- bootstrap_post_import_hook () {
-   set -e
--  for patchname in fix-base64 fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
-+  for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
-       fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
-     patch -d grub-core/lib/gnulib -p2 \
-       < "grub-core/lib/gnulib-patches/$patchname.patch"
-diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index 8f1485d52..15a9b74e9 100644
---- a/conf/Makefile.extra-dist
-+++ b/conf/Makefile.extra-dist
-@@ -28,7 +28,6 @@ EXTRA_DIST += grub-core/gensymlist.sh
- EXTRA_DIST += grub-core/genemuinit.sh
- EXTRA_DIST += grub-core/genemuinitheader.sh
+   type |= GRUB_FSHELP_CASE_INSENSITIVE;
  
--EXTRA_DIST += grub-core/lib/gnulib-patches/fix-base64.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-state-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
-diff --git a/config.h.in b/config.h.in
-index 1c8c05b9c..751802f91 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -64,4 +64,6 @@
- 
- #  define _GNU_SOURCE 1
- 
-+#  define _GL_ATTRIBUTE_CONST
-+
- #endif
-diff --git a/grub-core/lib/gnulib-patches/fix-base64.patch b/grub-core/lib/gnulib-patches/fix-base64.patch
-deleted file mode 100644
-index 985db1279..000000000
---- a/grub-core/lib/gnulib-patches/fix-base64.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/lib/base64.h b/lib/base64.h
--index 9cd0183b8..185a2afa1 100644
----- a/lib/base64.h
--+++ b/lib/base64.h
--@@ -21,8 +21,14 @@
-- /* Get size_t. */
-- # include <stddef.h>
-- 
---/* Get bool. */
---# include <stdbool.h>
--+#ifndef GRUB_POSIX_BOOL_DEFINED
--+typedef enum { false = 0, true = 1 } bool;
--+#define GRUB_POSIX_BOOL_DEFINED 1
--+#endif
--+
--+#ifndef _GL_ATTRIBUTE_CONST
--+# define _GL_ATTRIBUTE_CONST /* empty */
--+#endif
-- 
-- # ifdef __cplusplus
-- extern "C" {
-diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_wrap/sys/types.h
-index 854eb0122..eeda543c4 100644
---- a/grub-core/lib/posix_wrap/sys/types.h
-+++ b/grub-core/lib/posix_wrap/sys/types.h
-@@ -23,11 +23,10 @@
- 
- #include <stddef.h>
- 
-+/* Provided by gnulib if not present. */
-+#include <stdbool.h>
-+
- typedef grub_ssize_t ssize_t;
--#ifndef GRUB_POSIX_BOOL_DEFINED
--typedef enum { false = 0, true = 1 } bool;
--#define GRUB_POSIX_BOOL_DEFINED 1
--#endif
- 
- typedef grub_uint8_t uint8_t;
- typedef grub_uint16_t uint16_t;
-diff --git a/grub-core/lib/xzembed/xz.h b/grub-core/lib/xzembed/xz.h
-index f7b32d800..d1417039a 100644
---- a/grub-core/lib/xzembed/xz.h
-+++ b/grub-core/lib/xzembed/xz.h
-@@ -29,10 +29,7 @@
- #include <unistd.h>
- #include <string.h>
- #include <grub/misc.h>
--
--#ifndef GRUB_POSIX_BOOL_DEFINED
--typedef enum { false = 0, true = 1 } bool;
--#endif
-+#include <stdbool.h>
- 
- /**
-  * enum xz_ret - Return codes
 -- 
-2.34.1
+2.27.0
 
 
