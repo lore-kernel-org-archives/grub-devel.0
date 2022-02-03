@@ -1,35 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nFfnV-00077c-2l
-	for mharc-grub-devel@gnu.org; Thu, 03 Feb 2022 12:21:29 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53864)
+	id 1nFgPt-00061W-6c
+	for mharc-grub-devel@gnu.org; Thu, 03 Feb 2022 13:01:09 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:35756)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierre-louis.bonicoli@libregerbil.fr>)
- id 1nFfnM-00073f-7B
- for grub-devel@gnu.org; Thu, 03 Feb 2022 12:21:20 -0500
-Received: from rateau.libregerbil.fr ([195.154.177.100]:41046
- helo=mx.libregerbil.fr)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierre-louis.bonicoli@libregerbil.fr>)
- id 1nFfnI-0006NL-KF
- for grub-devel@gnu.org; Thu, 03 Feb 2022 12:21:19 -0500
-Received: from seau.ir5.eu (unknown [62.23.86.66])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (Client did not present a certificate)
- by mx.libregerbil.fr (Postfix) with ESMTPSA id 4JqQS65DZVz32rW
- for <grub-devel@gnu.org>; Thu,  3 Feb 2022 18:21:10 +0100 (CET)
-From: Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr>
-To: grub-devel@gnu.org
-Subject: [PATCH 3/3] grub-core/kern/disk.c: handle LUKS2 devices
-Date: Thu,  3 Feb 2022 18:21:05 +0100
-Message-Id: <20220203172105.2582124-4-pierre-louis.bonicoli@libregerbil.fr>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20220203172105.2582124-1-pierre-louis.bonicoli@libregerbil.fr>
-References: <20220203172105.2582124-1-pierre-louis.bonicoli@libregerbil.fr>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nFgPg-0005yh-Ts
+ for grub-devel@gnu.org; Thu, 03 Feb 2022 13:00:59 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:45535)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nFgPc-0007CK-0y
+ for grub-devel@gnu.org; Thu, 03 Feb 2022 13:00:56 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54762 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2129774AbiBCSAi (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 3 Feb 2022 19:00:38 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 3 Feb 2022 19:00:32 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: Vladimir Serbinenko <phcoder@gmail.com>, grub-devel@gnu.org
+Subject: Re: [PATCH 0/2] Add check-native and check-nonnative as make targets
+Message-ID: <20220203180032.2t3knk7bfydwb7fc@tomti.i.net-space.pl>
+References: <cover.1642038982.git.development@efficientek.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=195.154.177.100;
- envelope-from=pierre-louis.bonicoli@libregerbil.fr; helo=mx.libregerbil.fr
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1642038982.git.development@efficientek.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -47,72 +48,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Feb 2022 17:21:20 -0000
+X-List-Received-Date: Thu, 03 Feb 2022 18:00:59 -0000
 
-Unlike LUKS1, the sector size of LUKS2 devices isn't hardcoded.
+On Wed, Jan 12, 2022 at 08:19:02PM -0600, Glenn Washburn wrote:
+> Tests can be put into two categories, native (tests that run on the build
+> system) and non-native (tests run in QEMU). For any two targets (even of
+> completely different architectures), the native tests will be running the
+> same binary code (because they will be compiled for and run on the build
+> machine), and thus will have the same result. So when building and
+> running tests for multiple targets on a build machine, the native tests on
+> need be run once. This can decrease the runtime of a multi-target test run
+> significantly (like hours). This patch series makes it possible to run only
+> run the non-native tests (skipping the native tests) by partitioning the set
+> of tests into native and non-native based on whether QEMU is used by the test.
+> The first patch is not necessary, but makes things look cleaner.
 
-Regarding the probe command, the following values of --target switch
-are affected: abstraction, arc_hints, baremetal_hints, bios_hints,
-cryptodisk_uuid, drive, efi_hints, hints_string, ieee1275_hints,
-zero_check.
+For both Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
 
-For example using the --target=drive option:
-
-  # dd if=/dev/zero of=data count=10 bs=1M
-  # losetup --show -f data
-  /dev/loop4
-  # echo -n pass | cryptsetup luksFormat -v --type luks2 /dev/loop4
-  Key slot 0 created.
-  Command successful.
-  # echo -n pass | cryptsetup -v open /dev/loop4 test
-  No usable token is available.
-  Key slot 0 unlocked.
-  Command successful.
-  # grub-probe --device /dev/mapper/test --target=cryptodisk_uuid
-  grub-probe: error: disk `cryptouuid/f353c0f04a6a4c08bc53a0896130910f' not found.
-
-The updated output:
-
-  # grub-probe --device /dev/mapper/test --target=cryptodisk_uuid
-  f353c0f04a6a4c08bc53a0896130910f
-
-Signed-off-by: Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr>
----
- grub-core/kern/disk.c               | 4 +++-
- grub-core/osdep/devmapper/getroot.c | 3 ++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
-index e1b0e073e..b042ceb63 100644
---- a/grub-core/kern/disk.c
-+++ b/grub-core/kern/disk.c
-@@ -237,8 +237,10 @@ grub_disk_open (const char *name)
- 		  name);
-       goto fail;
-     }
--  if (disk->log_sector_size > GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS
-+  if ((disk->log_sector_size > GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS
-       || disk->log_sector_size < GRUB_DISK_SECTOR_BITS)
-+      /* log_sector_size is unset for LUKS2 and that's ok */
-+      && !(disk->log_sector_size == 0 && dev->id == GRUB_DISK_DEVICE_CRYPTODISK_ID))
-     {
-       grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		  "sector sizes of %d bytes aren't supported yet",
-diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
-index 96781714c..4f51c113c 100644
---- a/grub-core/osdep/devmapper/getroot.c
-+++ b/grub-core/osdep/devmapper/getroot.c
-@@ -180,7 +180,8 @@ grub_util_pull_devmapper (const char *os_dev)
- 	  grub_util_pull_device (subdev);
- 	}
-     }
--  if (uuid && strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
-+  if (uuid && (strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
-+      || strncmp (uuid, "CRYPT-LUKS2-", sizeof ("CRYPT-LUKS2-") - 1) == 0)
-       && lastsubdev)
-     {
-       char *grdev = grub_util_get_grub_dev (lastsubdev);
--- 
-2.34.1
-
+Daniel
 
