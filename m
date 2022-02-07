@@ -1,70 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nHBf7-0007eQ-51
-	for mharc-grub-devel@gnu.org; Mon, 07 Feb 2022 16:35:10 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:47980)
+	id 1nHDkn-0000FA-B9
+	for mharc-grub-devel@gnu.org; Mon, 07 Feb 2022 18:49:05 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:45246)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nHBf3-0007bs-Jm
- for grub-devel@gnu.org; Mon, 07 Feb 2022 16:35:01 -0500
-Received: from [2607:f8b0:4864:20::82e] (port=35835
- helo=mail-qt1-x82e.google.com)
+ (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
+ id 1nHDkl-0000A2-2T
+ for grub-devel@gnu.org; Mon, 07 Feb 2022 18:49:03 -0500
+Received: from [2607:f8b0:4864:20::b34] (port=39827
+ helo=mail-yb1-xb34.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nHBf1-0004IK-8q
- for grub-devel@gnu.org; Mon, 07 Feb 2022 16:35:01 -0500
-Received: by mail-qt1-x82e.google.com with SMTP id j12so13171339qtr.2
- for <grub-devel@gnu.org>; Mon, 07 Feb 2022 13:34:58 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
+ id 1nHDki-00078H-OQ
+ for grub-devel@gnu.org; Mon, 07 Feb 2022 18:49:02 -0500
+Received: by mail-yb1-xb34.google.com with SMTP id 124so44261410ybw.6
+ for <grub-devel@gnu.org>; Mon, 07 Feb 2022 15:49:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=Gkgjeok4uUifcDxwTffvmIxK8YBTgEFmOqsIOl1qHgY=;
- b=wijlhlXIzljw8Mmg1DHnpI912Fifdzpx9Ow1YoeYF/adifhP9bxXd6s0Up5ifPi3Z9
- BuLF47JwuNNyFATQc3ARI9B8V+1Dy1SEiVCEOXVWTqeV9Plk4aJfGEAvnAjeRTrOjBEv
- MhiODB52GgHb2SswzVkPQxW9KPnRcJNHf29T0B6oJrsr3wbwbM8JNR6IDyWp0ZHl4Gwt
- URQrBucqafl7uoWQkT7DAcZpuZxFshbMT4ZI2W98kCu1Yka8e21IL3MYdUCw+4fYOHVx
- hO5mvrhclxUzQ/yo/8urxy7baroM9M5Tj17nmRSObsHT0V54ZbYZdtBVNzxnAFuK+ceS
- gurg==
+ d=colorremedies-com.20210112.gappssmtp.com; s=20210112;
+ h=mime-version:from:date:message-id:subject:to;
+ bh=gN2Lcg92xrVeikaB/S5rDZI5b6lFB+G3LnbnQylX+GY=;
+ b=Cgx5UY6kYbxwI+6McW6k9ZrGFmiknvcA3OIkCwJ4DtF8I8pM36REfdgqUI5sHAjTy+
+ IJR2OUT70qIEQ7X8ZrDMbikm4g2CjPbmbZH2lhVEtsjEYRVgaZk0YckZCMO5IJhh22Nw
+ 3HXkTFRqfOZ4aM1+JMy5Z1l5KGoXuClSnCGfn2asqH4n1JdY7z9z00Dy0GpyF2Y3d/bJ
+ LhxeCAXz58Xu/gi0BUaXwwkENOleYdphZPmRjcAH951Bn92jHtp7G0Razhelm/i+4Uxb
+ d3uLsyZIcS5qwiON70mbx0HFdhQFkzK6P4j3zl8Xvi902KQoBISZNWBfJnX1SxCwTc8o
+ 4fVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=Gkgjeok4uUifcDxwTffvmIxK8YBTgEFmOqsIOl1qHgY=;
- b=RHxXrG6/cn+wL4bGkI/uPBbWKWxeyNdOyEPgQ0fY6leIfOoZB63x/Zc6z/5IAZnxAd
- M0NdDWE1dwCeo7mYKyEK9VdlLhdyyU9Z6G9YwFU38eL5TujagAosm2DBmVjj4j5qhFU7
- 3lhYwV7xgVNaT037gElaucDXdRezXl/ZM28+4kVpKxgn05cCraTqsaTuOIeN37XvrZy3
- Q5pxHEkirMrZ66aQnTyLN/j8DXrJn84pOuecAcXYhtHCZ7bcF5Jx5WagbDpto4PM1AAN
- 0czB7Pdn3gehQWjATvVftPYjAULeZvSRyoDHPgmwz5lSxHMOY9jJRRgoNO9BCeo4ZCLD
- ngiA==
-X-Gm-Message-State: AOAM533/1TK/tOaXYaUWOrHkXQfVoMAddryVVfbBV90jc/6M6Sp+WeUc
- ydYUnzzG8HDFdJh4mqC05hRbANITas4fWg==
-X-Google-Smtp-Source: ABdhPJwFFT03Y8rk2fcM/l1erEh66ceEJ4S6g7DDJMOaoAu5/SIkvDOE9JHxFPClJZDhl6hSNhKBVw==
-X-Received: by 2002:ac8:5e08:: with SMTP id h8mr1140173qtx.82.1644269698147;
- Mon, 07 Feb 2022 13:34:58 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id t18sm6335406qta.90.2022.02.07.13.34.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Feb 2022 13:34:58 -0800 (PST)
-Date: Mon, 7 Feb 2022 15:34:38 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v3 5/5] tests: Ensure that loopback devices and zfs
- devices are cleaned up
-Message-ID: <20220207153438.4a3a8260@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220207183614.rsqzg5olu7gha3ht@tomti.i.net-space.pl>
-References: <cover.1644184605.git.development@efficientek.com>
- <8b05a80a1bf14843ae788ebff89c374436274b50.1644184605.git.development@efficientek.com>
- <20220207183614.rsqzg5olu7gha3ht@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+ bh=gN2Lcg92xrVeikaB/S5rDZI5b6lFB+G3LnbnQylX+GY=;
+ b=il+EtVvvutdJgMKSsrdiKniCIyg/d/an3cZ8wYZNoRQKzwTshr4lNuogiOg8pFEvX2
+ XuY7VQsCdC4VEkQQ2lK9V7v6WRlSfM3onrfJ3Cp+UOgqAlPjLz7enqNODos3P8tLi0Sp
+ 8ShkxRABzJu3T3JCEkruQj+Msw17/daVPJzQrVlwHt7hkWK9HNujL5mBvLBaiuNztqxX
+ tBBdlbXGcV8FgdgaARBz+qOMNLRhyz7y5vrIkeXwOuQbmDgn/IEu2OrfUY/o/ViWZZzC
+ m4b/a78+Zgm3i2h2lsgemNmfEmTgXuYtWXlARu10bdy4S1OpmwRDVpA+AbPs00cRBO4g
+ dJpA==
+X-Gm-Message-State: AOAM531D49A2qV0QzSBwFNCrw1YHzc03brY9yA7Jlt3pSbN2Bawm961B
+ Liqz+x1lSId+RiE7RiVNZHxIxwpsT9UdY1g9vMtE7OCBasjVkntt
+X-Google-Smtp-Source: ABdhPJzgahwjKIdKQw9waWJNbhdRhBtL4GafxXcnk+DapwM+l1u7fOFhBwGH9A9dBogped9VR31inERQOZBr8Awj3qs=
+X-Received: by 2002:a25:b706:: with SMTP id t6mr2100264ybj.695.1644277739072; 
+ Mon, 07 Feb 2022 15:48:59 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82e
+From: Chris Murphy <lists@colorremedies.com>
+Date: Mon, 7 Feb 2022 16:48:43 -0700
+Message-ID: <CAJCQCtQFFYgrNy2yO8b3qm0F0cvKsUjojhz00GwmYeCABmEkfw@mail.gmail.com>
+Subject: How to boot Windows when Bitlocker enabled with key sealed in TPM
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::b34
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82e;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b34;
+ envelope-from=chris@colorremedies.com; helo=mail-yb1-xb34.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -84,87 +69,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Feb 2022 21:35:01 -0000
+X-List-Received-Date: Mon, 07 Feb 2022 23:49:03 -0000
 
-On Mon, 7 Feb 2022 19:36:14 +0100
-Daniel Kiper <dkiper@net-space.pl> wrote:
+Hi,
 
-> On Sun, Feb 06, 2022 at 04:00:12PM -0600, Glenn Washburn wrote:
-> > ZFS file systems are not unmounted using umount, but instead by exporting
-> > them. So export the ZFS file system that has the same label as the one that
-> > was created during the test, if such one exists. This is required to delete
-> > the loopback device that uses the ZFS image file. Otherwise the added code
-> > to delete all loopback devices setup during the test run will never be able
-> > to finish because the loopback device can not be deleted while in use.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  tests/util/grub-fs-tester.in | 17 +++++++++++++++++
-> >  1 file changed, 17 insertions(+)
-> >
-> > diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-> > index 5c722209d..3bc3006de 100644
-> > --- a/tests/util/grub-fs-tester.in
-> > +++ b/tests/util/grub-fs-tester.in
-> > @@ -14,10 +14,27 @@ tempdir=`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` ||
-> >  XORRISOFS_CHARSET="-input-charset UTF-8 -output-charset UTF-8"
-> >
-> >  MOUNTS=
-> > +LODEVICES=
-> >  cleanup() {
-> > +    if [ -n "$fs" -a -z "${fs##*zfs*}" -a -n "$FSLABEL" ]; then
-> > +	zpool list "$FSLABEL" 2>/dev/null &&
-> > +	while ! zpool export "$FSLABEL" ; do
-> > +	    sleep 1;
-> > +	done
-> > +    fi
-> > +
-> >      for i in $MOUNTS; do
-> >  	umount "$i" || :
-> >      done
-> > +
-> > +    for lodev in $LODEVICES; do
-> > +	local i=600
-> 
-> Why 600? How did you come up with this number? Do not we have better
-> mechanism to break this loop? If not please add a comment here.
+It's increasingly common to see Windows 10 systems with full disk
+encryption (BitLocker) enabled out of the box, with the encryption key
+sealed in the TPM 2.0. [1][2][3]
 
-600 is just 5 minutes since we're doing a 1 second sleep. I think
-that's a pertty conservative number, none the less it is some what
-arbitrary. Its meant to allow for unknown reasons why the loop back
-device is still being used. Hopefully whatever is using it is trying to
-stop use it. I can't remember if this is actually needed or if I put it
-in just to allow some leeway. I'd rather wait an extra 5 minutes in
-hopes that this will remove the loopback than have the script end with
-a loopback device tht hasn't been cleaned up.
+The system uses Measured Boot to determine if boot related components
+have been tampered with, and if not, the BitLocker key is unsealed by
+the TPM, and the system boots normally.
 
-An alternative is to just loop forever, but that's not a god option for
-automated CI where you'd rather have the test fail and move on than
-have the CI system just kill the whole thing when its alotted time has
-been exceeded.
+The problem is that with dual boot Linux systems, typically this means
+shim followed by GRUB are loaded, altering the PCR values used for
+sealing the BitLocker key, and the key is not unsealed. That means the
+user is left looking at a BitLocker recovery window instead of getting
+a successful boot whenever they boot the GRUB menu entry, e.g.:
 
-I'd like to get a message to the user that the script finished with
-some things not cleaned up, but don't see a great way of doing that. I
-could write a message to /dev/tty, but there's a good change that will
-be get in all the other output. And it wouldn't get saved to a log
-file.
+### BEGIN /etc/grub.d/30_os-prober ###
+menuentry 'Windows Boot Manager (on /dev/nvme0n1p1)' --class windows
+--class os $menuentry_id_option 'osprober-efi-DA43-2963' {
+    insmod part_gpt
+    insmod fat
+    search --no-floppy --fs-uuid --set=root DA43-2963
+    chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+}
 
-I'm opened to suggestions on any part of this. I'll await your response
-before sending out an updated series.
+One idea I've heard floated is, having GRUB alter efivars such that
+BootNext is changed to do a one time boot of Windows, instead of using
+chainloader. If BIOS, use chainloader as now. If UEFI, set BootNext
+efi variable? This has the benefit of working even on UEFI systems
+which aren't BitLocker encrypted.
 
-> And if we want to be perfect I would do "local i" at the beginning of
-> this function in the previous patch. Then we should initialize i before
-> this loop.
+Can GRUB modify efivars now? If not, what work would be needed to
+enable GRUB to modify efivars? Alternatives?
 
-Sure, I'll do that.
 
-> > +	while losetup -l -O NAME | grep -q "^$lodev\$"; do
-> > +	    losetup -d "$lodev" || sleep 1
-> > +	    [ "$((i--))" = "0" ] && break
-> 
-> This is a number not a string. Then: [ $((i--)) -eq 0 ] && break
+[1] https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-countermeasures
+[2] BitLocker Encryption is enabled, by default, on computers that
+support Modern Standby.
+https://support.hp.com/us-en/document/c06458046
+[3] I have a Lenovo Thinkpad X1 Carbon Gen 7, fairly popular hardware
+but also not the newest available, it came with Windows 10
+preinstalled. And Bitlocker was enabled out of the box. I wiped the
+laptop clean and installed Windows 10 from ISO downloaded from
+microsoft.com. Same thing, following the clean install, full disk
+encryption is enabled. I did not opt-in. This likely will expand due
+to the Windows 11 requirement that supporting hardware have TPM 2.0.
 
-Sure.
-
-Glenn
+-- 
+Chris Murphy
 
