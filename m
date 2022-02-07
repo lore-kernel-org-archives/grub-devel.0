@@ -1,55 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nHDkn-0000FA-B9
-	for mharc-grub-devel@gnu.org; Mon, 07 Feb 2022 18:49:05 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45246)
+	id 1nHDut-000660-66
+	for mharc-grub-devel@gnu.org; Mon, 07 Feb 2022 18:59:32 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:55404)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
- id 1nHDkl-0000A2-2T
- for grub-devel@gnu.org; Mon, 07 Feb 2022 18:49:03 -0500
-Received: from [2607:f8b0:4864:20::b34] (port=39827
- helo=mail-yb1-xb34.google.com)
+ id 1nHDuj-00064Z-Tc
+ for grub-devel@gnu.org; Mon, 07 Feb 2022 18:59:24 -0500
+Received: from [2607:f8b0:4864:20::b31] (port=43624
+ helo=mail-yb1-xb31.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
- id 1nHDki-00078H-OQ
- for grub-devel@gnu.org; Mon, 07 Feb 2022 18:49:02 -0500
-Received: by mail-yb1-xb34.google.com with SMTP id 124so44261410ybw.6
- for <grub-devel@gnu.org>; Mon, 07 Feb 2022 15:49:00 -0800 (PST)
+ id 1nHDuf-0002Gv-9B
+ for grub-devel@gnu.org; Mon, 07 Feb 2022 18:59:19 -0500
+Received: by mail-yb1-xb31.google.com with SMTP id 192so18757155ybd.10
+ for <grub-devel@gnu.org>; Mon, 07 Feb 2022 15:58:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=colorremedies-com.20210112.gappssmtp.com; s=20210112;
- h=mime-version:from:date:message-id:subject:to;
- bh=gN2Lcg92xrVeikaB/S5rDZI5b6lFB+G3LnbnQylX+GY=;
- b=Cgx5UY6kYbxwI+6McW6k9ZrGFmiknvcA3OIkCwJ4DtF8I8pM36REfdgqUI5sHAjTy+
- IJR2OUT70qIEQ7X8ZrDMbikm4g2CjPbmbZH2lhVEtsjEYRVgaZk0YckZCMO5IJhh22Nw
- 3HXkTFRqfOZ4aM1+JMy5Z1l5KGoXuClSnCGfn2asqH4n1JdY7z9z00Dy0GpyF2Y3d/bJ
- LhxeCAXz58Xu/gi0BUaXwwkENOleYdphZPmRjcAH951Bn92jHtp7G0Razhelm/i+4Uxb
- d3uLsyZIcS5qwiON70mbx0HFdhQFkzK6P4j3zl8Xvi902KQoBISZNWBfJnX1SxCwTc8o
- 4fVg==
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :content-transfer-encoding;
+ bh=+uXN3OlciiGjdxuY6MiLZ88AyIrOdYxhETjfrmt1MhE=;
+ b=59mHYWMY7so/X3OKNG/9dub2I1RA+Gs309OqN1ZM3gGYm4VABrTwgWNxwJ1JEFbJTb
+ hYmVR6bEhxTVuTznVdCI7e/7CHWDbDaSBQRjokYty4KV8ocdueT60lwiGDuy2gYCEKzd
+ NsfiHJAADSxi5gBN19uajpPKBMTYkDrNlQV48Mgnv2LjiWenaFtKC4MslDQKZ5owx0WH
+ 0Wk7CgIaXb9NuVvZfFYFNCDQqt2xS8iQwu3HxiyUq2cK5RuKjsl8WQBxnq8yLSSQyAxs
+ Dk2ch1zDUeLMqFypEhKnjQ7GSlislgJtThWQ+yRwtKG/k3tiO0dYgQQU+MWqzFgbNAVu
+ nWuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=gN2Lcg92xrVeikaB/S5rDZI5b6lFB+G3LnbnQylX+GY=;
- b=il+EtVvvutdJgMKSsrdiKniCIyg/d/an3cZ8wYZNoRQKzwTshr4lNuogiOg8pFEvX2
- XuY7VQsCdC4VEkQQ2lK9V7v6WRlSfM3onrfJ3Cp+UOgqAlPjLz7enqNODos3P8tLi0Sp
- 8ShkxRABzJu3T3JCEkruQj+Msw17/daVPJzQrVlwHt7hkWK9HNujL5mBvLBaiuNztqxX
- tBBdlbXGcV8FgdgaARBz+qOMNLRhyz7y5vrIkeXwOuQbmDgn/IEu2OrfUY/o/ViWZZzC
- m4b/a78+Zgm3i2h2lsgemNmfEmTgXuYtWXlARu10bdy4S1OpmwRDVpA+AbPs00cRBO4g
- dJpA==
-X-Gm-Message-State: AOAM531D49A2qV0QzSBwFNCrw1YHzc03brY9yA7Jlt3pSbN2Bawm961B
- Liqz+x1lSId+RiE7RiVNZHxIxwpsT9UdY1g9vMtE7OCBasjVkntt
-X-Google-Smtp-Source: ABdhPJzgahwjKIdKQw9waWJNbhdRhBtL4GafxXcnk+DapwM+l1u7fOFhBwGH9A9dBogped9VR31inERQOZBr8Awj3qs=
-X-Received: by 2002:a25:b706:: with SMTP id t6mr2100264ybj.695.1644277739072; 
- Mon, 07 Feb 2022 15:48:59 -0800 (PST)
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:content-transfer-encoding;
+ bh=+uXN3OlciiGjdxuY6MiLZ88AyIrOdYxhETjfrmt1MhE=;
+ b=8OMAcNwuiGsZ6BD7FtyZaKdNzN7mkit1xCFWMRfzOe1uIwg9JOwhuOvB9ROywrjzeC
+ Cph14dobyoaYIQp9clLuayEdfCR8XrGBU+eMyEj7upGoP33weJdpmDidn07A40+jan+S
+ 3U/Kp+VopbZ6Xiuj99zM+FQFD5UDhXxtoneEUlEaqbgueRxChunM+IebUSPRGIrECAEH
+ TZA6DJ7r8mZlGrSEoKF5xhxl3bP84u9S400uvHYgpd1uXVqFXBSttvc3FPaC2JRwvyZ7
+ 3vp8sabfeToJ+8Jy+DWrWPjthIsoKRfX28BzWdq24e1zIICEBsCnjx5ncfkYNVCIfcV0
+ f3oA==
+X-Gm-Message-State: AOAM532wVyM21lPol3qqkVHaWLHa5bbUBn+5ZWLZcj/dis98nlhZZtCw
+ KaJNYNQA1RPIN1ENR2vYmgbol8oao1tjilLmpDnGxxW8Ufi18PXt
+X-Google-Smtp-Source: ABdhPJyyIWlZzQyODMfYTU0081fZGSEVu+pmU1Ot6OKtJiSHnvQPQdtqAP7BQfYu7qmgVyecEb0wazGSZxmskboWq1k=
+X-Received: by 2002:a25:4188:: with SMTP id o130mr2241819yba.400.1644278337968; 
+ Mon, 07 Feb 2022 15:58:57 -0800 (PST)
 MIME-Version: 1.0
+References: <CAJCQCtR+4STKn8kBJF5ur7KJ-xZch2vtggPNsLw0wXz10MKbJQ@mail.gmail.com>
+ <-SyCad71bO6B_qsp9x9zu4Jp8Q53xZfbSYEVMy_7f7Z4Zj4iMujDXJruyNnr0MTi7yVfwnTG8E3YFzfP3xT8S5JPPyvXz9zi1_UG7OkYWTM=@fomin.one>
+In-Reply-To: <-SyCad71bO6B_qsp9x9zu4Jp8Q53xZfbSYEVMy_7f7Z4Zj4iMujDXJruyNnr0MTi7yVfwnTG8E3YFzfP3xT8S5JPPyvXz9zi1_UG7OkYWTM=@fomin.one>
 From: Chris Murphy <lists@colorremedies.com>
-Date: Mon, 7 Feb 2022 16:48:43 -0700
-Message-ID: <CAJCQCtQFFYgrNy2yO8b3qm0F0cvKsUjojhz00GwmYeCABmEkfw@mail.gmail.com>
-Subject: How to boot Windows when Bitlocker enabled with key sealed in TPM
+Date: Mon, 7 Feb 2022 16:58:42 -0700
+Message-ID: <CAJCQCtRgFNGCBLVfHmHJtP5iOP6ZEmFpp0s+CiiU8KHmeJfVkw@mail.gmail.com>
+Subject: Re: search by partition type guid supported?
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::b34
+Content-Transfer-Encoding: quoted-printable
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::b31
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b34;
- envelope-from=chris@colorremedies.com; helo=mail-yb1-xb34.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b31;
+ envelope-from=chris@colorremedies.com; helo=mail-yb1-xb31.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -69,55 +75,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Feb 2022 23:49:03 -0000
+X-List-Received-Date: Mon, 07 Feb 2022 23:59:25 -0000
 
-Hi,
+On Sat, Jan 29, 2022 at 6:25 AM Maxim Fomin <maxim@fomin.one> wrote:
+>
+> Hi,
+>
+> It seems that grub 'search' command does not work with gpt partition type=
+ codes. However search for partition *type* uuid (unlike unique partition u=
+uid) can result in two or more devices in multiboot environment - this leav=
+es the question how to choose among them. Except this, I think adding suppo=
+rt for 'search' command is easy, but grub developers may not agree that thi=
+s feature is usefull.
 
-It's increasingly common to see Windows 10 systems with full disk
-encryption (BitLocker) enabled out of the box, with the encryption key
-sealed in the TPM 2.0. [1][2][3]
+Discoverable Partitions Spec uses language like this, to deal with
+such ambiguity:
 
-The system uses Measured Boot to determine if boot related components
-have been tampered with, and if not, the BitLocker key is unsealed by
-the TPM, and the system boots normally.
+>On systems with matching architecture, the first partition with this type =
+UUID on the disk containing the active EFI ESP is automatically mounted to =
+the root directory /.
 
-The problem is that with dual boot Linux systems, typically this means
-shim followed by GRUB are loaded, altering the PCR values used for
-sealing the BitLocker key, and the key is not unsealed. That means the
-user is left looking at a BitLocker recovery window instead of getting
-a successful boot whenever they boot the GRUB menu entry, e.g.:
-
-### BEGIN /etc/grub.d/30_os-prober ###
-menuentry 'Windows Boot Manager (on /dev/nvme0n1p1)' --class windows
---class os $menuentry_id_option 'osprober-efi-DA43-2963' {
-    insmod part_gpt
-    insmod fat
-    search --no-floppy --fs-uuid --set=root DA43-2963
-    chainloader /EFI/Microsoft/Boot/bootmgfw.efi
-}
-
-One idea I've heard floated is, having GRUB alter efivars such that
-BootNext is changed to do a one time boot of Windows, instead of using
-chainloader. If BIOS, use chainloader as now. If UEFI, set BootNext
-efi variable? This has the benefit of working even on UEFI systems
-which aren't BitLocker encrypted.
-
-Can GRUB modify efivars now? If not, what work would be needed to
-enable GRUB to modify efivars? Alternatives?
+I think this can be dealt with by specification or distribution use
+case requirements. In any case it can be made unambiguous, I'm not
+super fussy how that's done. The advantage of this is permitting
+static creation of configuration files, less dependency on customized
+configuration.
 
 
-[1] https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-countermeasures
-[2] BitLocker Encryption is enabled, by default, on computers that
-support Modern Standby.
-https://support.hp.com/us-en/document/c06458046
-[3] I have a Lenovo Thinkpad X1 Carbon Gen 7, fairly popular hardware
-but also not the newest available, it came with Windows 10
-preinstalled. And Bitlocker was enabled out of the box. I wiped the
-laptop clean and installed Windows 10 from ISO downloaded from
-microsoft.com. Same thing, following the clean install, full disk
-encryption is enabled. I did not opt-in. This likely will expand due
-to the Windows 11 requirement that supporting hardware have TPM 2.0.
 
--- 
+--=20
 Chris Murphy
 
