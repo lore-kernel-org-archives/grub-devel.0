@@ -1,74 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nHL6E-0007vT-0x
-	for mharc-grub-devel@gnu.org; Tue, 08 Feb 2022 02:39:43 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:56430)
+	id 1nHL7v-0000WC-0A
+	for mharc-grub-devel@gnu.org; Tue, 08 Feb 2022 02:41:31 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:56950)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1nHL5z-0007pn-Tn
- for grub-devel@gnu.org; Tue, 08 Feb 2022 02:39:29 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:57290)
+ id 1nHL7i-0000UD-8P
+ for grub-devel@gnu.org; Tue, 08 Feb 2022 02:41:18 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:36541)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1nHL5w-00048I-FU
- for grub-devel@gnu.org; Tue, 08 Feb 2022 02:39:27 -0500
+ id 1nHL7U-0004V6-Eb
+ for grub-devel@gnu.org; Tue, 08 Feb 2022 02:41:04 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1644305964;
+ s=mimecast20190719; t=1644306047;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=mgc99rkaK8sXWKqe/8GBh1LlJs+t9PV4EF/VHadgT6c=;
- b=RJp2M2oUFOVHHK0loe2jn8vc6HQdALs0ZiimhMha0txrSQY06Okp3uv/9t3oEllV9TaX3o
- SGJ9c2Ud1UBvU34r3xxIFObU5d5NWiirtm/XJlTUXXLlVYeYL3R93Ouu3QXxvANh9YbaBe
- 3ITuakfphGSDFi/eSTKtDopAW2ikn4Y=
+ bh=K5GKwMOKX2jdlZwQMzn1mLlAO9wxufvvFThVZkxONUE=;
+ b=f3BAzxyuEf+s21V4XOidUezP+mXkHNag7+OmzBGiJo3zmA7LecUXXdl0VRYRUwgui6GGaM
+ A3o52IM3pOjGjczK4BqPSx8ULBuPah16g4x11G66oianVkTt/iaamT8a8Qu3hgNQE9qOt4
+ g0mQs6jd7wNb48RAmyKGr+AdckkDZvQ=
 Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
  [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-511-Nr77NsuSPcy1e6yQ40wKXg-1; Tue, 08 Feb 2022 02:39:22 -0500
-X-MC-Unique: Nr77NsuSPcy1e6yQ40wKXg-1
+ us-mta-241-gW5TTfSlM2GqkpRK_KFuLQ-1; Tue, 08 Feb 2022 02:40:45 -0500
+X-MC-Unique: gW5TTfSlM2GqkpRK_KFuLQ-1
 Received: by mail-wm1-f71.google.com with SMTP id
- f26-20020a7bc8da000000b0037bd7f39dbbso236220wml.3
- for <grub-devel@gnu.org>; Mon, 07 Feb 2022 23:39:22 -0800 (PST)
+ r205-20020a1c44d6000000b0037bb51b549aso695020wma.4
+ for <grub-devel@gnu.org>; Mon, 07 Feb 2022 23:40:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=mgc99rkaK8sXWKqe/8GBh1LlJs+t9PV4EF/VHadgT6c=;
- b=EV4S3lrUHY4f2Nn5fWvCYGl9AYRu3umDoI76O0wOg3BZwRg1cRo2c06nrv7b3WM74F
- Dlix5y159QQezXcU/XynovupWhzob7ueVnhvWb3APnO1CsXCHXXpoT7BCtZIvLx9FP9D
- F7hoMLl5c5DJYxGpurSGmtWtTBLcwanw/WMoQOVK5gp1qQBq2qJSZS0faam8BEUZGI8H
- 3COYXI3dwBiH5ORhKlSSYLBgTcp1YRVLVlOsR4h1cdMk73gVlVbt1Hyie/okeLwq7MWc
- QcoOQ41r3pkHcDahbDX8SObf3c6FGRXinx+cy8zhBT0aUHlNsCu7QV3R2/Og6eucgTTt
- Z+Tw==
-X-Gm-Message-State: AOAM532Z0DBvpTkm3VsFixVRb2qgkH0yX6/Lf89GaHOSe2T6CK5vf+q6
- 540R8fko/lpaQZAlSjZ4OV1aWLNzGunojU0HTojl8s06egLHyzs/IgOVmDyoLNgnkvcLmJkWsVt
- EuDl+NlPIIOGxfZRSCy7mvsSHmbfeE0KLSf1kRq7T070f6sgczVyQGfEf3P0+30E=
-X-Received: by 2002:adf:a50c:: with SMTP id i12mr1292823wrb.172.1644305961493; 
- Mon, 07 Feb 2022 23:39:21 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJwOv3qxsYaTJZgTqeXUjrquhHZgtXkqQuHhrHWQzW5yrny0LJBm00s7qJ0AfV7yFulEDWcs6w==
-X-Received: by 2002:adf:a50c:: with SMTP id i12mr1292806wrb.172.1644305961151; 
- Mon, 07 Feb 2022 23:39:21 -0800 (PST)
-Received: from t590.redhat.com (82-64-217-13.subs.proxad.net. [82.64.217.13])
- by smtp.gmail.com with ESMTPSA id
- e3sm6184136wrr.94.2022.02.07.23.39.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Feb 2022 23:39:20 -0800 (PST)
-From: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
-To: grub-devel@gnu.org
-Cc: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
-Subject: [PATCH v3 2/2] search: new --efidisk-only option on EFI systems
-Date: Tue,  8 Feb 2022 08:39:11 +0100
-Message-Id: <20220208073911.82147-2-rmetrich@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20220208073911.82147-1-rmetrich@redhat.com>
-References: <20220208073911.82147-1-rmetrich@redhat.com>
+ h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
+ :content-language:to:cc:references:from:in-reply-to;
+ bh=K5GKwMOKX2jdlZwQMzn1mLlAO9wxufvvFThVZkxONUE=;
+ b=t32lbiUTqj5Dd+1yv0CT6lZU5q53NEmGiH6fOkjN7osS5fZiVxEebB3cL1EJoJivC6
+ m0h2slVMorU5Mnh40s3we8uQYv5YxzlE65NFlUbfRONSKidXllE1Ivv8C/Orx3cR5f21
+ m0eGoPPkYGrUTMS0FyAXI/WygAlp/wkPJ5WewYaqR1u6vEYFbas3059vpZWfa+oY8NQs
+ 0H0hDVv1AqfjY7cXR8Pf/I34O9ARF1n8QW+iXeyNHngzPf5C5UJ8+xSlpG/DfxT9p5TF
+ l19wNIVsCbfidNJ5Xr7pPl8J24Hxljzo5oUdXcyk670YtljrI7ccLZT2XzNqHhpvuTSv
+ LcwQ==
+X-Gm-Message-State: AOAM5315lsPRDYKFmbNp9DlfxON6shUDJ+mPuZ4VxcPhrdI2PzDNqmIp
+ 3lWbl70rs4wrsNDO6TPX5v8HWN4HiAkLwCeHlO+Bz125ZLMUm/UI8Iae0SO+ictpt4roI8TweB1
+ M+yx0VApr9mQ=
+X-Received: by 2002:a1c:43c2:: with SMTP id q185mr429122wma.189.1644306043708; 
+ Mon, 07 Feb 2022 23:40:43 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJzC+/6DaIrRnjwdHROqnlLXtYAjI1SPDWb8UGyZXsRtEWzNOznyhtwUf3z7v7x14Hurrf95cw==
+X-Received: by 2002:a1c:43c2:: with SMTP id q185mr429101wma.189.1644306043359; 
+ Mon, 07 Feb 2022 23:40:43 -0800 (PST)
+Received: from [192.168.1.40] (82-64-217-13.subs.proxad.net. [82.64.217.13])
+ by smtp.gmail.com with ESMTPSA id a18sm8908207wrg.13.2022.02.07.23.40.42
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 07 Feb 2022 23:40:42 -0800 (PST)
+Message-ID: <469ae634-913f-efee-05a5-58e6a08e43ed@redhat.com>
+Date: Tue, 8 Feb 2022 08:40:39 +0100
 MIME-Version: 1.0
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rmetrich@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.4.0
+Subject: Re: [PATCH] search: new --efidisk-only option on EFI systems
+Content-Language: fr-FR
+To: development@efficientek.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+References: <22046ce8-51f6-5206-dea1-0eae0e9b41c6@redhat.com>
+ <20220204162812.0a033a60@crass-HP-ZBook-15-G2>
+ <4d2840ab-8c38-52c0-f697-69d5b1fb80e0@redhat.com>
+ <9959db21-af72-eb0a-11ad-5d2c5b1d213d@redhat.com>
+ <20220207153250.112d1e5a@crass-HP-ZBook-15-G2>
+From: =?UTF-8?Q?Renaud_M=c3=a9trich?= <rmetrich@redhat.com>
+In-Reply-To: <20220207153250.112d1e5a@crass-HP-ZBook-15-G2>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------xYUbHO30NbvdDKiaQVDH3fp7"
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=rmetrich@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -27
@@ -76,8 +77,8 @@ X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -90,167 +91,197 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Feb 2022 07:39:29 -0000
+X-List-Received-Date: Tue, 08 Feb 2022 07:41:19 -0000
 
-When using 'search' on EFI systems, we sometimes want to exclude devices
-that are not EFI disks (e.g. md, lvm).
-This is typically used when wanting to chainload when having a software
-raid (md) for EFI partition:
-with no option, 'search --file /EFI/redhat/shimx64.efi' sets root envvar
-to 'md/boot_efi' which cannot be used for chainloading since there is no
-effective EFI device behind.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------xYUbHO30NbvdDKiaQVDH3fp7
+Content-Type: multipart/mixed; boundary="------------oqoXoCOvR6E0avFEenP60iDC";
+ protected-headers="v1"
+From: =?UTF-8?Q?Renaud_M=c3=a9trich?= <rmetrich@redhat.com>
+To: development@efficientek.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <469ae634-913f-efee-05a5-58e6a08e43ed@redhat.com>
+Subject: Re: [PATCH] search: new --efidisk-only option on EFI systems
+References: <22046ce8-51f6-5206-dea1-0eae0e9b41c6@redhat.com>
+ <20220204162812.0a033a60@crass-HP-ZBook-15-G2>
+ <4d2840ab-8c38-52c0-f697-69d5b1fb80e0@redhat.com>
+ <9959db21-af72-eb0a-11ad-5d2c5b1d213d@redhat.com>
+ <20220207153250.112d1e5a@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220207153250.112d1e5a@crass-HP-ZBook-15-G2>
 
-This commit also refactors handling of --no-floppy option.
+--------------oqoXoCOvR6E0avFEenP60iDC
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
----
- grub-core/commands/search.c      | 27 +++++++++++++++++++++++----
- grub-core/commands/search_wrap.c | 18 ++++++++++++------
- include/grub/search.h            | 15 ++++++++++++---
- 3 files changed, 47 insertions(+), 13 deletions(-)
+U28gR2xlbm4sIEknbSBuZXcgdG8gR3J1YiBkZXZlbG9wZXIsIGluIHRoZSBwYXN0IEkgd2Fz
+IHJlbHlpbmcgb24gSmF2aWVyIA0KTWFydGluZXogQ2FuaWxsYXMgLi4uDQoNCkp1c3Qgc2Vu
+dCB2My4NCg0KTGUgMi83LzIyIMOgIDIyOjMyLCBHbGVubiBXYXNoYnVybiBhIMOpY3JpdMKg
+Og0KPiBPbiBNb24sIDcgRmViIDIwMjIgMTI6MTI6MTQgKzAxMDANCj4gUmVuYXVkIE3DqXRy
+aWNoIDxybWV0cmljaEByZWRoYXQuY29tPiB3cm90ZToNCj4NCj4+IFBsZWFzZSBmaW5kIGlu
+bGluZSB0aGUgbmV3IHBhdGNoIGludGVncmF0aW5nIEdsZW5uJ3MgY29tbWVudHMgKG5ldw0K
+Pj4gImZsYWdzIiBvcHRpb24gaW5zdGVhZCBvZiAibm8tZmxvcHB5IiAvICJlZmlkaXNrLW9u
+bHkiKS4NCj4gVGhhbmtzIGZvciBtYWtpbmcgdGhpcyBpbmxpbmUsIGJ1dCBpdHMgc3RpbGwg
+bm90IGluIGEgZ3JlYXQgZm9ybWF0IGZvcg0KPiBtYWludGFpbmVycy4gUGxlYXNlIHVzZSAi
+Z2l0IGZvcm1hdC1wYXRjaCIgYW5kICJnaXQgc2VuZC1lbWFpbCIgZm9yIHRoZQ0KPiBuZXh0
+IGl0ZXJhdGlvbi4gSXRzIHByZXR0eSBlYXN5IHRvIHNldHVwLg0KPg0KPiBBbHNvLCBwbGVh
+c2UgdXNlIHRoZSAtdiBvcHRpb24gdG8gZm9ybWF0LXBhdGNoIHRvIGluY3JlbWVudCB0aGUg
+dmVyc2lvbg0KPiBvZiB0aGUgcGF0Y2ggd2UncmUgb24gKHRoZSBuZXh0IHNob3VsZCBiZSB2
+MykuIEFsc28gY3JlYXRlIGEgbmV3IHRocmVhZA0KPiBmb3IgZWFjaCBuZXcgcGF0Y2ggc2Vy
+aWVzIHNlbnQgdG8gdGhpcyBsaXN0Lg0KPg0KPiBJIHN1c3BlY3QgdGh0IERhbmllbCB3aWxs
+IGFsc28gcmVxdWVzdCB0aGF0IGl0IGJlIGRvY3VtZW50ZWQgaW4gdGhlDQo+IGNvbW1pdCBt
+ZXNzYWdlIHRoYXQgbm8tZmxvcHB5IGhhbmRsaW5nIHdhcyBjaGFuZ2VkLiBQZXJoYXBzIGEg
+bGluZSBsaWtlDQo+ICJSZWZhY3RvciBoYW5kbGluZyBvZiAtLW5vLWZsb3BweSBvcHRpb24g
+YXMgd2VsbC4iIERhbmllbCBtaWdodCBoYXZlDQo+IG90aGVyIGlkZWFzIHRob3VnaC4NCj4N
+Cj4+IFdoZW4gdXNpbmcgJ3NlYXJjaCcgb24gRUZJIHN5c3RlbXMsIHdlIHNvbWV0aW1lcyB3
+YW50IHRvIGV4Y2x1ZGUgZGV2aWNlcw0KPj4gdGhhdCBhcmUgbm90IEVGSSBkaXNrcyAoZS5n
+LiBtZCwgbHZtKS4NCj4+IFRoaXMgaXMgdHlwaWNhbGx5IHVzZWQgd2hlbiB3YW50aW5nIHRv
+IGNoYWlubG9hZCB3aGVuIGhhdmluZyBhIHNvZnR3YXJlDQo+PiByYWlkIChtZCkgZm9yIEVG
+SSBwYXJ0aXRpb246DQo+PiB3aXRoIG5vIG9wdGlvbiwgJ3NlYXJjaCAtLWZpbGUgL0VGSS9y
+ZWRoYXQvc2hpbXg2NC5lZmknIHNldHMgcm9vdCBlbnZ2YXINCj4+IHRvICdtZC9ib290X2Vm
+aScgd2hpY2ggY2Fubm90IGJlIHVzZWQgZm9yIGNoYWlubG9hZGluZyBzaW5jZSB0aGVyZSBp
+cyBubw0KPj4gZWZmZWN0aXZlIEVGSSBkZXZpY2UgYmVoaW5kLg0KPj4NCj4+IFNpZ25lZC1v
+ZmYtYnk6IFJlbmF1ZCBNw6l0cmljaCA8cm1ldHJpY2hAcmVkaGF0LmNvbT4NCj4+DQo+PiBk
+aWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL3NlYXJjaC5jIGIvZ3J1Yi1jb3JlL2Nv
+bW1hbmRzL3NlYXJjaC5jDQo+PiBpbmRleCBlZDA5MGIzYWYuLjU3ZDI2Y2VkOCAxMDA2NDQN
+Cj4+IC0tLSBhL2dydWItY29yZS9jb21tYW5kcy9zZWFyY2guYw0KPj4gKysrIGIvZ3J1Yi1j
+b3JlL2NvbW1hbmRzL3NlYXJjaC5jDQo+PiBAQCAtNDcsNyArNDcsNyBAQCBzdHJ1Y3Qgc2Vh
+cmNoX2N0eA0KPj4gICDCoHsNCj4+ICAgwqDCoCBjb25zdCBjaGFyICprZXk7DQo+PiAgIMKg
+wqAgY29uc3QgY2hhciAqdmFyOw0KPj4gLcKgIGludCBub19mbG9wcHk7DQo+PiArwqAgZW51
+bSBzZWFyY2hfZmxhZ3MgZmxhZ3M7DQo+PiAgIMKgwqAgY2hhciAqKmhpbnRzOw0KPj4gICDC
+oMKgIHVuc2lnbmVkIG5oaW50czsNCj4+ICAgwqDCoCBpbnQgY291bnQ7DQo+PiBAQCAtNjIs
+OSArNjIsMjggQEAgaXRlcmF0ZV9kZXZpY2UgKGNvbnN0IGNoYXIgKm5hbWUsIHZvaWQgKmRh
+dGEpDQo+PiAgIMKgwqAgaW50IGZvdW5kID0gMDsNCj4+DQo+PiAgIMKgwqAgLyogU2tpcCBm
+bG9wcHkgZHJpdmVzIHdoZW4gcmVxdWVzdGVkLsKgICovDQo+PiAtwqAgaWYgKGN0eC0+bm9f
+ZmxvcHB5ICYmDQo+PiArwqAgaWYgKGN0eC0+ZmxhZ3MgJiBTRUFSQ0hfRkxBR1NfTk9fRkxP
+UFBZICYmDQo+PiAgIMKgwqDCoMKgwqDCoCBuYW1lWzBdID09ICdmJyAmJiBuYW1lWzFdID09
+ICdkJyAmJiBuYW1lWzJdID49ICcwJyAmJiBuYW1lWzJdIDw9DQo+PiAnOScpDQo+PiAtwqDC
+oMKgIHJldHVybiAxOw0KPj4gK8KgwqDCoCByZXR1cm4gMDsNCj4gT2ssIHNvIHRoaXMgZml4
+ZXMgYSBidWcuIEF0IGEgbWluaW11bSwgdGhhdCBuZWVkcyB0byBiZSBkb2N1bWVudGVkIGlu
+DQo+IHRoZSBjb21taXQgbWVzc2FnZS4gSSB0aGluayB0aGVyZSBzaG91bGQgYmUgYSBzZXBh
+cmF0ZSBwYXRjaCB3aXRoIHRoaXMNCj4gYnVnIGZpeCwgc2luY2UgaXRzIHVucmVsYXRlZC4g
+RGFuaWVsIG1heSBhY2NlcHQgaXQgYWxsIGFzIG9uZSBwYXRjaC4NCj4gSSdsbCBsZXQgaGlt
+IGNoaW1lIGluLg0KPg0KPj4gKw0KPj4gK8KgIC8qIExpbWl0IHRvIEVGSSBkaXNrcyB3aGVu
+IHJlcXVlc3RlZC7CoCAqLw0KPj4gK8KgIGlmIChjdHgtPmZsYWdzICYgU0VBUkNIX0ZMQUdT
+X0VGSURJU0tfT05MWSkNCj4+ICvCoMKgwqAgew0KPj4gK8KgwqDCoMKgwqAgZ3J1Yl9kZXZp
+Y2VfdCBkZXY7DQo+PiArwqDCoMKgwqDCoCBkZXYgPSBncnViX2RldmljZV9vcGVuIChuYW1l
+KTsNCj4+ICvCoMKgwqDCoMKgIGlmICghIGRldikNCj4+ICvCoMKgwqAgew0KPj4gK8KgwqDC
+oCDCoCBncnViX2Vycm5vID0gR1JVQl9FUlJfTk9ORTsNCj4+ICvCoMKgwqAgwqAgcmV0dXJu
+IDA7DQo+PiArwqDCoMKgIH0NCj4gVGhpcyBpbmRlbnQgZm9ybWF0dGluZyBsb29rcyBvZmYu
+IEkgdGhpbmsgc29tZSB0YWJzIGFyZSBnZXR0aW5nDQo+IGNvbnZlcnRlZCB0byA0IHNwYWNl
+cy4NCj4NCj4+ICvCoMKgwqDCoMKgIGlmICghIGRldi0+ZGlzayB8fCBkZXYtPmRpc2stPmRl
+di0+aWQgIT0gR1JVQl9ESVNLX0RFVklDRV9FRklESVNLX0lEKQ0KPj4gK8KgwqDCoCB7DQo+
+PiArwqDCoMKgIMKgIGdydWJfZGV2aWNlX2Nsb3NlIChkZXYpOw0KPj4gK8KgwqDCoCDCoCBn
+cnViX2Vycm5vID0gR1JVQl9FUlJfTk9ORTsNCj4+ICvCoMKgwqAgwqAgcmV0dXJuIDA7DQo+
+PiArwqDCoMKgIH0NCj4gRGl0dG8uDQo+DQo+PiArwqDCoMKgwqDCoCBncnViX2RldmljZV9j
+bG9zZSAoZGV2KTsNCj4+ICvCoMKgwqAgfQ0KPj4NCj4+ICAgwqAjaWZkZWYgRE9fU0VBUkNI
+X0ZTX1VVSUQNCj4+ICAgwqAjZGVmaW5lIGNvbXBhcmVfZm4gZ3J1Yl9zdHJjYXNlY21wDQo+
+PiBAQCAtMjYxLDEzICsyODAsMTMgQEAgdHJ5IChzdHJ1Y3Qgc2VhcmNoX2N0eCAqY3R4KQ0K
+Pj4gICDCoH0NCj4+DQo+PiAgIMKgdm9pZA0KPj4gLUZVTkNfTkFNRSAoY29uc3QgY2hhciAq
+a2V5LCBjb25zdCBjaGFyICp2YXIsIGludCBub19mbG9wcHksDQo+PiArRlVOQ19OQU1FIChj
+b25zdCBjaGFyICprZXksIGNvbnN0IGNoYXIgKnZhciwgZW51bSBzZWFyY2hfZmxhZ3MgZmxh
+Z3MsDQo+PiAgIMKgwqDCoMKgIMKgwqAgY2hhciAqKmhpbnRzLCB1bnNpZ25lZCBuaGludHMp
+DQo+PiAgIMKgew0KPj4gICDCoMKgIHN0cnVjdCBzZWFyY2hfY3R4IGN0eCA9IHsNCj4+ICAg
+wqDCoMKgwqAgLmtleSA9IGtleSwNCj4+ICAgwqDCoMKgwqAgLnZhciA9IHZhciwNCj4+IC3C
+oMKgwqAgLm5vX2Zsb3BweSA9IG5vX2Zsb3BweSwNCj4+ICvCoMKgwqAgLmZsYWdzID0gZmxh
+Z3MsDQo+PiAgIMKgwqDCoMKgIC5oaW50cyA9IGhpbnRzLA0KPj4gICDCoMKgwqDCoCAubmhp
+bnRzID0gbmhpbnRzLA0KPj4gICDCoMKgwqDCoCAuY291bnQgPSAwLA0KPj4gZGlmZiAtLWdp
+dCBhL2dydWItY29yZS9jb21tYW5kcy9zZWFyY2hfd3JhcC5jDQo+PiBiL2dydWItY29yZS9j
+b21tYW5kcy9zZWFyY2hfd3JhcC5jDQo+PiBpbmRleCA0N2ZjOGViOTkuLjQ2NGU2ZWJiMSAx
+MDA2NDQNCj4+IC0tLSBhL2dydWItY29yZS9jb21tYW5kcy9zZWFyY2hfd3JhcC5jDQo+PiAr
+KysgYi9ncnViLWNvcmUvY29tbWFuZHMvc2VhcmNoX3dyYXAuYw0KPj4gQEAgLTQwLDYgKzQw
+LDcgQEAgc3RhdGljIGNvbnN0IHN0cnVjdCBncnViX2FyZ19vcHRpb24gb3B0aW9uc1tdID0N
+Cj4+ICAgwqDCoMKgwqDCoCBOXygiU2V0IGEgdmFyaWFibGUgdG8gdGhlIGZpcnN0IGRldmlj
+ZSBmb3VuZC4iKSwgTl8oIlZBUk5BTUUiKSwNCj4+ICAgwqDCoMKgwqDCoCBBUkdfVFlQRV9T
+VFJJTkd9LA0KPj4gICDCoMKgwqDCoCB7Im5vLWZsb3BweSIswqDCoMKgICduJywgMCwgTl8o
+IkRvIG5vdCBwcm9iZSBhbnkgZmxvcHB5IGRyaXZlLiIpLCAwLCAwfSwNCj4+ICvCoMKgwqAg
+eyJlZmlkaXNrLW9ubHkiLMKgwqDCoCAwLCAwLCBOXygiT25seSBwcm9iZSBFRkkgZGlza3Mu
+IiksIDAsIDB9LA0KPj4gICDCoMKgwqDCoCB7ImhpbnQiLMKgwqDCoCDCoMKgwqDCoMKgwqDC
+oCAnaCcsIEdSVUJfQVJHX09QVElPTl9SRVBFQVRBQkxFLA0KPj4gICDCoMKgwqDCoMKgIE5f
+KCJGaXJzdCB0cnkgdGhlIGRldmljZSBISU5ULiBJZiBISU5UIGVuZHMgaW4gY29tbWEsICIN
+Cj4+ICAgwqDCoMKgwqAgImFsc28gdHJ5IHN1YnBhcnRpdGlvbnMiKSwgTl8oIkhJTlQiKSwg
+QVJHX1RZUEVfU1RSSU5HfSwNCj4+IEBAIC03Myw2ICs3NCw3IEBAIGVudW0gb3B0aW9ucw0K
+Pj4gICDCoMKgwqDCoCBTRUFSQ0hfRlNfVVVJRCwNCj4+ICAgwqDCoMKgwqAgU0VBUkNIX1NF
+VCwNCj4+ICAgwqDCoMKgwqAgU0VBUkNIX05PX0ZMT1BQWSwNCj4+ICvCoMKgwqAgU0VBUkNI
+X0VGSURJU0tfT05MWSwNCj4+ICAgwqDCoMKgwqAgU0VBUkNIX0hJTlQsDQo+PiAgIMKgwqDC
+oMKgIFNFQVJDSF9ISU5UX0lFRUUxMjc1LA0KPj4gICDCoMKgwqDCoCBTRUFSQ0hfSElOVF9C
+SU9TLA0KPj4gQEAgLTg5LDYgKzkxLDcgQEAgZ3J1Yl9jbWRfc2VhcmNoIChncnViX2V4dGNt
+ZF9jb250ZXh0X3QgY3R4dCwgaW50IGFyZ2MsDQo+PiBjaGFyICoqYXJncykNCj4+ICAgwqDC
+oCBjb25zdCBjaGFyICppZCA9IDA7DQo+PiAgIMKgwqAgaW50IGkgPSAwLCBqID0gMCwgbmhp
+bnRzID0gMDsNCj4+ICAgwqDCoCBjaGFyICoqaGludHMgPSBOVUxMOw0KPj4gK8KgIGVudW0g
+c2VhcmNoX2ZsYWdzIGZsYWdzOw0KPj4NCj4+ICAgwqDCoCBpZiAoc3RhdGVbU0VBUkNIX0hJ
+TlRdLnNldCkNCj4+ICAgwqDCoMKgwqAgZm9yIChpID0gMDsgc3RhdGVbU0VBUkNIX0hJTlRd
+LmFyZ3NbaV07IGkrKykNCj4+IEBAIC0xODAsMTUgKzE4MywxOCBAQCBncnViX2NtZF9zZWFy
+Y2ggKGdydWJfZXh0Y21kX2NvbnRleHRfdCBjdHh0LCBpbnQNCj4+IGFyZ2MsIGNoYXIgKiph
+cmdzKQ0KPj4gICDCoMKgwqDCoMKgwqAgZ290byBvdXQ7DQo+PiAgIMKgwqDCoMKgIH0NCj4+
+DQo+PiArwqAgaWYgKHN0YXRlW1NFQVJDSF9OT19GTE9QUFldLnNldCkNCj4+ICvCoMKgwqAg
+ZmxhZ3MgfD0gU0VBUkNIX0ZMQUdTX05PX0ZMT1BQWTsNCj4+ICsNCj4+ICvCoCBpZiAoc3Rh
+dGVbU0VBUkNIX0VGSURJU0tfT05MWV0uc2V0KQ0KPj4gK8KgwqDCoCBmbGFncyB8PSBTRUFS
+Q0hfRkxBR1NfRUZJRElTS19PTkxZOw0KPj4gKw0KPj4gICDCoMKgIGlmIChzdGF0ZVtTRUFS
+Q0hfTEFCRUxdLnNldCkNCj4+IC3CoMKgwqAgZ3J1Yl9zZWFyY2hfbGFiZWwgKGlkLCB2YXIs
+IHN0YXRlW1NFQVJDSF9OT19GTE9QUFldLnNldCwNCj4+IC3CoMKgwqAgwqDCoMKgIMKgwqDC
+oMKgwqDCoCBoaW50cywgbmhpbnRzKTsNCj4+ICvCoMKgwqAgZ3J1Yl9zZWFyY2hfbGFiZWwg
+KGlkLCB2YXIsIGZsYWdzLCBoaW50cywgbmhpbnRzKTsNCj4+ICAgwqDCoCBlbHNlIGlmIChz
+dGF0ZVtTRUFSQ0hfRlNfVVVJRF0uc2V0KQ0KPj4gLcKgwqDCoCBncnViX3NlYXJjaF9mc191
+dWlkIChpZCwgdmFyLCBzdGF0ZVtTRUFSQ0hfTk9fRkxPUFBZXS5zZXQsDQo+PiAtwqDCoMKg
+IMKgwqDCoCDCoMKgwqAgwqBoaW50cywgbmhpbnRzKTsNCj4+ICvCoMKgwqAgZ3J1Yl9zZWFy
+Y2hfZnNfdXVpZCAoaWQsIHZhciwgZmxhZ3MsIGhpbnRzLCBuaGludHMpOw0KPj4gICDCoMKg
+IGVsc2UgaWYgKHN0YXRlW1NFQVJDSF9GSUxFXS5zZXQpDQo+PiAtwqDCoMKgIGdydWJfc2Vh
+cmNoX2ZzX2ZpbGUgKGlkLCB2YXIsIHN0YXRlW1NFQVJDSF9OT19GTE9QUFldLnNldCwNCj4+
+IC3CoMKgwqAgwqDCoMKgIMKgwqDCoCDCoGhpbnRzLCBuaGludHMpOw0KPj4gK8KgwqDCoCBn
+cnViX3NlYXJjaF9mc19maWxlIChpZCwgdmFyLCBmbGFncywgaGludHMsIG5oaW50cyk7DQo+
+PiAgIMKgwqAgZWxzZQ0KPj4gICDCoMKgwqDCoCBncnViX2Vycm9yIChHUlVCX0VSUl9JTlZB
+TElEX0NPTU1BTkQsICJ1bnNwZWNpZmllZCBzZWFyY2ggdHlwZSIpOw0KPj4NCj4+IGRpZmYg
+LS1naXQgYS9pbmNsdWRlL2dydWIvc2VhcmNoLmggYi9pbmNsdWRlL2dydWIvc2VhcmNoLmgN
+Cj4+IGluZGV4IGQ4MDM0N2RmMy4uNDE5MGFlYjJjIDEwMDY0NA0KPj4gLS0tIGEvaW5jbHVk
+ZS9ncnViL3NlYXJjaC5oDQo+PiArKysgYi9pbmNsdWRlL2dydWIvc2VhcmNoLmgNCj4+IEBA
+IC0xOSwxMSArMTksMjAgQEANCj4+ICAgwqAjaWZuZGVmIEdSVUJfU0VBUkNIX0hFQURFUg0K
+Pj4gICDCoCNkZWZpbmUgR1JVQl9TRUFSQ0hfSEVBREVSIDENCj4+DQo+PiAtdm9pZCBncnVi
+X3NlYXJjaF9mc19maWxlIChjb25zdCBjaGFyICprZXksIGNvbnN0IGNoYXIgKnZhciwgaW50
+IG5vX2Zsb3BweSwNCj4+ICtlbnVtIHNlYXJjaF9mbGFncw0KPj4gK8KgIHsNCj4+ICvCoMKg
+wqAgU0VBUkNIX0ZMQUdTX05PX0ZMT1BQWcKgwqDCoCA9IDEsDQo+PiArwqDCoMKgIFNFQVJD
+SF9GTEFHU19FRklESVNLX09OTFnCoMKgwqAgPSAyDQo+PiArwqAgfTsNCj4+ICsNCj4+ICt2
+b2lkIGdydWJfc2VhcmNoX2ZzX2ZpbGUgKGNvbnN0IGNoYXIgKmtleSwgY29uc3QgY2hhciAq
+dmFyLA0KPj4gK8KgwqDCoCDCoMKgwqAgwqDCoMKgIMKgIGVudW0gc2VhcmNoX2ZsYWdzIGZs
+YWdzLA0KPj4gICDCoMKgwqDCoCDCoMKgwqAgwqDCoMKgIMKgIGNoYXIgKipoaW50cywgdW5z
+aWduZWQgbmhpbnRzKTsNCj4+IC12b2lkIGdydWJfc2VhcmNoX2ZzX3V1aWQgKGNvbnN0IGNo
+YXIgKmtleSwgY29uc3QgY2hhciAqdmFyLCBpbnQgbm9fZmxvcHB5LA0KPj4gK3ZvaWQgZ3J1
+Yl9zZWFyY2hfZnNfdXVpZCAoY29uc3QgY2hhciAqa2V5LCBjb25zdCBjaGFyICp2YXIsDQo+
+PiArwqDCoMKgIMKgwqDCoCDCoMKgwqAgwqAgZW51bSBzZWFyY2hfZmxhZ3MgZmxhZ3MsDQo+
+PiAgIMKgwqDCoMKgIMKgwqDCoCDCoMKgwqAgwqAgY2hhciAqKmhpbnRzLCB1bnNpZ25lZCBu
+aGludHMpOw0KPj4gLXZvaWQgZ3J1Yl9zZWFyY2hfbGFiZWwgKGNvbnN0IGNoYXIgKmtleSwg
+Y29uc3QgY2hhciAqdmFyLCBpbnQgbm9fZmxvcHB5LA0KPj4gK3ZvaWQgZ3J1Yl9zZWFyY2hf
+bGFiZWwgKGNvbnN0IGNoYXIgKmtleSwgY29uc3QgY2hhciAqdmFyLA0KPj4gK8KgwqDCoCDC
+oMKgwqAgwqDCoMKgIGVudW0gc2VhcmNoX2ZsYWdzIGZsYWdzLA0KPj4gICDCoMKgwqDCoCDC
+oMKgwqAgwqDCoMKgIGNoYXIgKipoaW50cywgdW5zaWduZWQgbmhpbnRzKTsNCj4+DQo+PiAg
+IMKgI2VuZGlmDQo+IFRoaXMgaXMgd2VpcmQgaGVyZS4gSXQgbG9va3MgbGlrZSB0aGUgI2Vu
+ZGlmIGhhcyBhIHNwYWNlIGJlZm9yZSBpdA0KPiBvbiB0aGUgbGluZSAoYnV0IGl0IGRvZXNu
+J3QgaW4gbWFzdGVyKS4gUGVyaGFwcyBhbiBhcnRpZmFjdCBvZiBob3cgeW91DQo+IGRpZCB0
+aGUgaW5saW5lPyBVc2luZyBnaXQgdG8gZm9ybWF0IGFuZCBzZW5kIHRoZSBwYXRjaCBzaG91
+bGQgZml4IHRoZXNlDQo+IGlzc3Vlcy4NCj4NCj4gR2xlbm4NCj4NCg==
 
-diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
-index 51656e361..57d26ced8 100644
---- a/grub-core/commands/search.c
-+++ b/grub-core/commands/search.c
-@@ -47,7 +47,7 @@ struct search_ctx
- {
-   const char *key;
-   const char *var;
--  int no_floppy;
-+  enum search_flags flags;
-   char **hints;
-   unsigned nhints;
-   int count;
-@@ -62,10 +62,29 @@ iterate_device (const char *name, void *data)
-   int found = 0;
- 
-   /* Skip floppy drives when requested.  */
--  if (ctx->no_floppy &&
-+  if (ctx->flags & SEARCH_FLAGS_NO_FLOPPY &&
-       name[0] == 'f' && name[1] == 'd' && name[2] >= '0' && name[2] <= '9')
-     return 0;
- 
-+  /* Limit to EFI disks when requested.  */
-+  if (ctx->flags & SEARCH_FLAGS_EFIDISK_ONLY)
-+    {
-+      grub_device_t dev;
-+      dev = grub_device_open (name);
-+      if (! dev)
-+	{
-+	  grub_errno = GRUB_ERR_NONE;
-+	  return 0;
-+	}
-+      if (! dev->disk || dev->disk->dev->id != GRUB_DISK_DEVICE_EFIDISK_ID)
-+	{
-+	  grub_device_close (dev);
-+	  grub_errno = GRUB_ERR_NONE;
-+	  return 0;
-+	}
-+      grub_device_close (dev);
-+    }
-+
- #ifdef DO_SEARCH_FS_UUID
- #define compare_fn grub_strcasecmp
- #else
-@@ -261,13 +280,13 @@ try (struct search_ctx *ctx)
- }
- 
- void
--FUNC_NAME (const char *key, const char *var, int no_floppy,
-+FUNC_NAME (const char *key, const char *var, enum search_flags flags,
- 	   char **hints, unsigned nhints)
- {
-   struct search_ctx ctx = {
-     .key = key,
-     .var = var,
--    .no_floppy = no_floppy,
-+    .flags = flags,
-     .hints = hints,
-     .nhints = nhints,
-     .count = 0,
-diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
-index 47fc8eb99..464e6ebb1 100644
---- a/grub-core/commands/search_wrap.c
-+++ b/grub-core/commands/search_wrap.c
-@@ -40,6 +40,7 @@ static const struct grub_arg_option options[] =
-      N_("Set a variable to the first device found."), N_("VARNAME"),
-      ARG_TYPE_STRING},
-     {"no-floppy",	'n', 0, N_("Do not probe any floppy drive."), 0, 0},
-+    {"efidisk-only",	0, 0, N_("Only probe EFI disks."), 0, 0},
-     {"hint",	        'h', GRUB_ARG_OPTION_REPEATABLE,
-      N_("First try the device HINT. If HINT ends in comma, "
- 	"also try subpartitions"), N_("HINT"), ARG_TYPE_STRING},
-@@ -73,6 +74,7 @@ enum options
-     SEARCH_FS_UUID,
-     SEARCH_SET,
-     SEARCH_NO_FLOPPY,
-+    SEARCH_EFIDISK_ONLY,
-     SEARCH_HINT,
-     SEARCH_HINT_IEEE1275,
-     SEARCH_HINT_BIOS,
-@@ -89,6 +91,7 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
-   const char *id = 0;
-   int i = 0, j = 0, nhints = 0;
-   char **hints = NULL;
-+  enum search_flags flags;
- 
-   if (state[SEARCH_HINT].set)
-     for (i = 0; state[SEARCH_HINT].args[i]; i++)
-@@ -180,15 +183,18 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
-       goto out;
-     }
- 
-+  if (state[SEARCH_NO_FLOPPY].set)
-+    flags |= SEARCH_FLAGS_NO_FLOPPY;
-+
-+  if (state[SEARCH_EFIDISK_ONLY].set)
-+    flags |= SEARCH_FLAGS_EFIDISK_ONLY;
-+
-   if (state[SEARCH_LABEL].set)
--    grub_search_label (id, var, state[SEARCH_NO_FLOPPY].set, 
--		       hints, nhints);
-+    grub_search_label (id, var, flags, hints, nhints);
-   else if (state[SEARCH_FS_UUID].set)
--    grub_search_fs_uuid (id, var, state[SEARCH_NO_FLOPPY].set,
--			 hints, nhints);
-+    grub_search_fs_uuid (id, var, flags, hints, nhints);
-   else if (state[SEARCH_FILE].set)
--    grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set, 
--			 hints, nhints);
-+    grub_search_fs_file (id, var, flags, hints, nhints);
-   else
-     grub_error (GRUB_ERR_INVALID_COMMAND, "unspecified search type");
- 
-diff --git a/include/grub/search.h b/include/grub/search.h
-index d80347df3..4190aeb2c 100644
---- a/include/grub/search.h
-+++ b/include/grub/search.h
-@@ -19,11 +19,20 @@
- #ifndef GRUB_SEARCH_HEADER
- #define GRUB_SEARCH_HEADER 1
- 
--void grub_search_fs_file (const char *key, const char *var, int no_floppy,
-+enum search_flags
-+  {
-+    SEARCH_FLAGS_NO_FLOPPY	= 1,
-+    SEARCH_FLAGS_EFIDISK_ONLY	= 2
-+  };
-+
-+void grub_search_fs_file (const char *key, const char *var,
-+			  enum search_flags flags,
- 			  char **hints, unsigned nhints);
--void grub_search_fs_uuid (const char *key, const char *var, int no_floppy,
-+void grub_search_fs_uuid (const char *key, const char *var,
-+			  enum search_flags flags,
- 			  char **hints, unsigned nhints);
--void grub_search_label (const char *key, const char *var, int no_floppy,
-+void grub_search_label (const char *key, const char *var,
-+			enum search_flags flags,
- 			char **hints, unsigned nhints);
- 
- #endif
--- 
-2.34.1
+--------------oqoXoCOvR6E0avFEenP60iDC--
+
+--------------xYUbHO30NbvdDKiaQVDH3fp7
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature"
+
+-----BEGIN PGP SIGNATURE-----
+
+wsF5BAABCAAjFiEEDdWGHF0SM+2VX5h9XRKQlPtuQyYFAmICHncFAwAAAAAACgkQXRKQlPtuQybe
+dg//emtaNhYagQB5q1XAhlMdVlYUenMVqEtMDZjbHLGlk81aq80BFokXENOkkopgar8RwBYDRxda
+X14OudGZCiUiRyWGLWk8eagW4BojGzv6UMw6E28HsjlamN0zo+KlJrM8ttuD4iPU+4abxB5oG/rB
+PEUiu4pOKy7fa+I36mRXD6z3J1ooOLyW5vG5Y3XbvEFkKSLnrPcvgZyX+wuUHE1g9IwYPkv45AH0
+9xOjIMhxbTiUS31ICikufUANcPkO4XfGAw42umjYM0/DOKOPwROtHGbBkIqdSilZzmdEaN7NJiMN
+ICocpbVqAGzWHakQiJE0tco1mHUlyzz5H+/5T+cpPjaOLLLQCpdiTR7s9BORZxbsvNwY55VzrjkL
+3pdTyLoGLYBL/vz8pEpinxEYmqOn5t8XnYXERIozwtRNAV+uk3RWTz4+CqdBJxFDjSDTbDdJ7jR5
+VtHF25XI+SDUxy4PTBluak9KyjfGFLlnnukvjX3e70QO3wuwuFdswyLrjKW81yUgpjwoI0vauwEF
+UdlOOIp2FpOs5qJqG8NSvSobaGhZqK8zj7ewW7mDASkWs/kCEtqYeebmi6oAPh7Kbrag5COcFfAY
+0EgU7lXcUxrFKhHczemKagK2vijJhZi+XFQUidanQOJN4CrXMJ3U75B5pLlx318AFHXznJ5mTBZM
+fvo=
+=+O4A
+-----END PGP SIGNATURE-----
+
+--------------xYUbHO30NbvdDKiaQVDH3fp7--
 
 
