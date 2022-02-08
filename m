@@ -1,71 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nHYTT-0004Je-4U
-	for mharc-grub-devel@gnu.org; Tue, 08 Feb 2022 16:56:35 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:35888)
+	id 1nHZyA-0007jP-G6
+	for mharc-grub-devel@gnu.org; Tue, 08 Feb 2022 18:32:22 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:56960)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nHYTR-0004Gp-BF
- for grub-devel@gnu.org; Tue, 08 Feb 2022 16:56:33 -0500
-Received: from [2607:f8b0:4864:20::f33] (port=35429
- helo=mail-qv1-xf33.google.com)
+ (Exim 4.90_1) (envelope-from
+ <37fsCYgcKCggui0szi6owwotm.kwuoz2j-lm3mtov2.wzo@flex--maskray.bounces.google.com>)
+ id 1nHZy9-0007jD-7Y
+ for grub-devel@gnu.org; Tue, 08 Feb 2022 18:32:21 -0500
+Received: from [2607:f8b0:4864:20::b49] (port=34773
+ helo=mail-yb1-xb49.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nHYTO-0006wZ-AV
- for grub-devel@gnu.org; Tue, 08 Feb 2022 16:56:32 -0500
-Received: by mail-qv1-xf33.google.com with SMTP id d7so357194qvk.2
- for <grub-devel@gnu.org>; Tue, 08 Feb 2022 13:56:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=qGK9HujqzYbcB46R3X34SL4gKYpktpL155my27Antj0=;
- b=3+rDgtuSxp7qtibgaQkI2pNAcCQcfLgjLFKIOdsTFp+kxKwO4pO/UL4mFBji0meFN4
- gRqLzGc8Mk7eW7mJlB8QtTEaE7kX0BUezYIqj61VNYo7+tUf/LmctSGtemJueek0Yx5A
- N3Bn2NH4oAy6XKmOOhlLfJVFGUs5A87f/S8kR+rLa+Ja5r8UwKgxpu3T5bcAvvUzMkNo
- i449sasWyKUm+NScYoTNsJJyY9Ptu7qzfWFLcUyTF0EIDWrm/jJes17fyaOKpB/IL8iC
- 1vV5frIRFCsxuCVHz0oShCfUm/O0hk8OgyLqxw6u/1ugRV+ON5L9SdKaHX4sqE/5edMb
- EjuQ==
+ (Exim 4.90_1) (envelope-from
+ <37fsCYgcKCggui0szi6owwotm.kwuoz2j-lm3mtov2.wzo@flex--maskray.bounces.google.com>)
+ id 1nHZy7-0006x5-2C
+ for grub-devel@gnu.org; Tue, 08 Feb 2022 18:32:20 -0500
+Received: by mail-yb1-xb49.google.com with SMTP id
+ s73-20020a25aa4f000000b0061d764d3c13so1135477ybi.1
+ for <grub-devel@gnu.org>; Tue, 08 Feb 2022 15:32:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20210112;
+ h=date:message-id:mime-version:subject:from:to:cc;
+ bh=k5e05os4HviCe04ckEoBPLCa25TOvrCwkc3kl0SRl/Q=;
+ b=Q1OpiAjpTsz00jM3QBSujvR9kKp1W3uC3Y5BLu+4W9cCdTfJBne6Q/Ye62RtsGKAcI
+ WVY2BHrCuOS6OxdrLvcTlXwSIVLbYcIQroYZ1gP694pLPMjut8kzMqKm0YSpQpvQfOHd
+ mP3RFeUgTjDkrPnmx1GjY2MN2KUGnrgjOtRHkEokOOhbU1T5ttVc1Whhp20EfrKQ4aN8
+ k8e3pPkUzzgBJt6LvgF8/kSJaKdO/K3Gmm3YTp/yfO8fY7ATx2vyY9WxsH0UJf1uBQdb
+ n4g7m4fj/IN/c5be+McDY/4HncLC6rcOrYP8gxxVPglxNzDnkHvWm4S40FZDPPGXoSdO
+ EB/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=qGK9HujqzYbcB46R3X34SL4gKYpktpL155my27Antj0=;
- b=Jr9MRBOoylXSdFcNN1njYwM8sr8kg0ReYMvoshlq/e+SAG0RIJevKGEDfb8J07dftX
- htXoXiQVStDP/npX3jQSAFdI2EXIkXw7LQ8UbOddWzo4iIRcwhJqqQFkCQ3MW2bUog1k
- D9V8oDxU08q0e6hPSw6Ioti87AIoVcdMz8wV14/1QWGR9noLm7nANGaUhusG/rfpfMwY
- uINS2joVMDbIwMTK7/RIrNbVnse1pP9+evn9oUUOL8wC4dAK+zGxj1tLzPbBTNhMEw/d
- lIH8kJwTe+RxG870Za366Lfd2Y9VEndeYod7gxSw9xiPgI2ZrbO1S5Xi4bYiYaBdYmv4
- wRgg==
-X-Gm-Message-State: AOAM531B7sdcRIPxWxCUhB4xNxW9KaeLwoVVkudvdUXbAgKYl7S5MvKV
- Hf92teH7/rvSakRkJZEJsxziyTQO2ftVKQ==
-X-Google-Smtp-Source: ABdhPJwW2kxnj1zaHW5Ybrc0Ajaey6oo/LGwSWRHdiTvQoaJydmmNwlTOXhlCo7ZV5n6RtqljCZ7uw==
-X-Received: by 2002:a0c:be8d:: with SMTP id n13mr361340qvi.82.1644357388823;
- Tue, 08 Feb 2022 13:56:28 -0800 (PST)
-Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id j196sm7336971qke.134.2022.02.08.13.56.25
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Feb 2022 13:56:28 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>,
-	grub-devel@gnu.org
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2] tests: Add check-native and check-nonnative make targets
-Date: Tue,  8 Feb 2022 15:55:57 -0600
-Message-Id: <20220208215557.824941-1-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f33
+ h=x-gm-message-state:date:message-id:mime-version:subject:from:to:cc;
+ bh=k5e05os4HviCe04ckEoBPLCa25TOvrCwkc3kl0SRl/Q=;
+ b=fKPceJfl3BjI6028wuVgxiOp5Rfm0GIz+zkHb7chf/fa18sZ0EnuP035ijj58XCGty
+ gJOYTAMkc7R6oYfuQlKt9YbQClebgODw7/+t7PRY7ZSC0ghm0Rnb0voOmnJMtFvC+h/b
+ WDSwVsPeBmCCqLDzPyfGb5kA0k9rDaMk9Nrh4MKJRbS0wL/ZsOf8MKGKPVzUKYsgNtyq
+ iL05s3Oh8mRtLrrcViQ/l2d+ZvvXz3W7zyubwiBw+KAMgBBfQA8xFfzQ3em/o3OwbMbU
+ FwaZRq8IhtByPKGc/4QVZPJ+G2UpPGspWXmANVD5Zox1hou8mezeJKEb0QNd2SUExj68
+ Fe1g==
+X-Gm-Message-State: AOAM5303YvyYbsL4BEs6s1KZlVMs7LpSRjgg6WcAtbwXpwAP2ghdrZO5
+ osbNp8l1V03t55ETkMP8Bir7GxnBim9cOnV35YC0/FrHE6OLOZ8J48Axw2I3oY5U/BQxL3z7rhJ
+ HN5xN6r15GzH9yDiGhxjzP5v/fPNRR8caEKFXTc/05bfY0x1X+RbMfGIVA3Q=
+X-Google-Smtp-Source: ABdhPJz/BqLPSbvmpbq8HzzC94flwLS1/VfNlfT87/An0Lbp+I+OB7mnaeqjG65SleZYduIY+pfaWQOf4rTC
+X-Received: from maskray1.svl.corp.google.com
+ ([2620:15c:2ce:200:6088:c379:33c0:6ed8])
+ (user=maskray job=sendgmr) by 2002:a25:1f82:: with SMTP id
+ f124mr6882371ybf.545.1644362733011; Tue, 08 Feb 2022 15:25:33 -0800 (PST)
+Date: Tue,  8 Feb 2022 15:25:27 -0800
+Message-Id: <20220208232527.2660589-1-maskray@google.com>
+Mime-Version: 1.0
+Subject: [PATCH] configure: Replace -Wl,-r,-d with -Wl,-r
+From: Fangrui Song <maskray@google.com>
+To: grub-devel@gnu.org
+Cc: Fangrui Song <maskray@google.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::b49
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f33;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf33.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FILL_THIS_FORM=0.001, PDS_HP_HELO_NORDNS=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b49;
+ envelope-from=37fsCYgcKCggui0szi6owwotm.kwuoz2j-lm3mtov2.wzo@flex--maskray.bounces.google.com;
+ helo=mail-yb1-xb49.google.com
+X-Spam_score_int: -87
+X-Spam_score: -8.8
+X-Spam_bar: --------
+X-Spam_report: (-8.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01,
+ USER_IN_DEF_DKIM_WL=-7.5 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -78,718 +77,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Feb 2022 21:56:33 -0000
+X-List-Received-Date: Tue, 08 Feb 2022 23:32:21 -0000
 
-This allows for testing only tests that run directly on the build machine or
-only tests that run in a virtualized environment. When testing multiple
-targets on the same build machine the native tests only need to be run once
-for all targets. Whereas, the nonnative tests must be run for each target
-because the test is potentially compiled differently for each target.
+In GNU ld and ld.lld, -d is used with -r to allocate space to COMMON symbols.
+This behavior is presumably to work around legacy projects which inspect
+relocatable output by themselves and do not handle COMMON symbols. grub does
+not do this.
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
+See https://github.com/llvm/llvm-project/issues/53660
+-d is quite useless and ld.lld may remove -d or make it a no-op for the
+15.0.0 release.
 ---
-v2: Fix new warnings in bootstrap pointed out by Daniel K
+ acinclude.m4                |  2 +-
+ conf/Makefile.common        |  2 +-
+ grub-core/Makefile.core.def | 20 ++++++++++----------
+ grub-core/genmod.sh.in      |  4 ++--
+ 4 files changed, 14 insertions(+), 14 deletions(-)
 
-Glenn
-
----
-Range-diff against v1:
-1:  0fa3194bd ! 1:  60195f95e tests: Add check-native and check-nonnative make targets
-    @@ Makefile.util.def: program = {
-     
-      ## conf/Makefile.common ##
-     @@ conf/Makefile.common: KERNEL_HEADER_FILES =
-    + 
-      bin_SCRIPTS =
-      bin_PROGRAMS =
-    - check_SCRIPTS =
-    +-check_SCRIPTS =
-    +-check_PROGRAMS =
-     +check_SCRIPTS_native =
-     +check_SCRIPTS_nonnative =
-    - check_PROGRAMS =
-     +check_PROGRAMS_native =
-     +check_PROGRAMS_nonnative =
-      dist_grubconf_DATA =
-      dist_noinst_DATA =
-      grubconf_SCRIPTS =
-    +@@ conf/Makefile.common: platform_PROGRAMS =
-    + sbin_SCRIPTS =
-    + sbin_PROGRAMS =
-    + 
-    +-TESTS =
-    + EXTRA_DIST =
-    + CLEANFILES =
-    + BUILT_SOURCES =
-     
-      ## gentpl.py ##
-     @@ gentpl.py: def program(defn, platform, test=False):
-
- Makefile.am          |   9 +++
- Makefile.util.def    | 164 +++++++++++++++++++++----------------------
- conf/Makefile.common |   7 +-
- gentpl.py            |   6 +-
- 4 files changed, 97 insertions(+), 89 deletions(-)
-
-diff --git a/Makefile.am b/Makefile.am
-index bf9c1ba64..10faf670b 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -24,6 +24,15 @@ CCASFLAGS_PROGRAM += $(CCASFLAGS_GNULIB)
- 
- include $(srcdir)/Makefile.util.am
- 
-+check_SCRIPTS = $(check_SCRIPTS_native) $(check_SCRIPTS_nonnative)
-+check_PROGRAMS = $(check_PROGRAMS_native) $(check_PROGRAMS_nonnative)
-+TESTS = $(check_SCRIPTS) $(check_PROGRAMS)
-+
-+check-native:
-+	$(MAKE) TESTS="$(check_PROGRAMS_native) $(check_SCRIPTS_native)" check
-+check-nonnative:
-+	$(MAKE) TESTS="$(check_PROGRAMS_nonnative) $(check_SCRIPTS_nonnative)" check
-+
- # XXX Use Automake's LEX & YACC support
- grub_script.tab.h: $(top_srcdir)/grub-core/script/parser.y
- 	$(YACC) -d -p grub_script_yy -b grub_script $(top_srcdir)/grub-core/script/parser.y
-diff --git a/Makefile.util.def b/Makefile.util.def
-index f8b356cc1..b098d5bba 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -749,470 +749,470 @@ script = {
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = ext234_test;
-   common = tests/ext234_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = squashfs_test;
-   common = tests/squashfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = iso9660_test;
-   common = tests/iso9660_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = hfsplus_test;
-   common = tests/hfsplus_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = ntfs_test;
-   common = tests/ntfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = reiserfs_test;
-   common = tests/reiserfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = fat_test;
-   common = tests/fat_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = minixfs_test;
-   common = tests/minixfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = xfs_test;
-   common = tests/xfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = f2fs_test;
-   common = tests/f2fs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = nilfs2_test;
-   common = tests/nilfs2_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = romfs_test;
-   common = tests/romfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = exfat_test;
-   common = tests/exfat_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = tar_test;
-   common = tests/tar_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = udf_test;
-   common = tests/udf_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = hfs_test;
-   common = tests/hfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = jfs_test;
-   common = tests/jfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = btrfs_test;
-   common = tests/btrfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = zfs_test;
-   common = tests/zfs_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = cpio_test;
-   common = tests/cpio_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = example_scripted_test;
-   common = tests/example_scripted_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = gettext_strings_test;
-   common = tests/gettext_strings_test.in;
-   extra_dist = po/exclude.pot;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = pata_test;
-   common = tests/pata_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = ahci_test;
-   common = tests/ahci_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = uhci_test;
-   common = tests/uhci_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = ohci_test;
-   common = tests/ohci_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = ehci_test;
-   common = tests/ehci_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = example_grub_script_test;
-   common = tests/example_grub_script_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_eval;
-   common = tests/grub_script_eval.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_test;
-   common = tests/grub_script_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_echo1;
-   common = tests/grub_script_echo1.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_leading_whitespace;
-   common = tests/grub_script_leading_whitespace.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_echo_keywords;
-   common = tests/grub_script_echo_keywords.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_vars1;
-   common = tests/grub_script_vars1.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_for1;
-   common = tests/grub_script_for1.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_while1;
-   common = tests/grub_script_while1.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_if;
-   common = tests/grub_script_if.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = grub_script_blanklines;
-   common = tests/grub_script_blanklines.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = grub_script_final_semicolon;
-   common = tests/grub_script_final_semicolon.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = grub_script_dollar;
-   common = tests/grub_script_dollar.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_comments;
-   common = tests/grub_script_comments.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_functions;
-   common = tests/grub_script_functions.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_break;
-   common = tests/grub_script_break.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_continue;
-   common = tests/grub_script_continue.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_shift;
-   common = tests/grub_script_shift.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_blockarg;
-   common = tests/grub_script_blockarg.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_setparams;
-   common = tests/grub_script_setparams.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_return;
-   common = tests/grub_script_return.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_cmd_regexp;
-   common = tests/grub_cmd_regexp.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_cmd_date;
-   common = tests/grub_cmd_date.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_cmd_set_date;
-   common = tests/grub_cmd_set_date.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_cmd_sleep;
-   common = tests/grub_cmd_sleep.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_expansion;
-   common = tests/grub_script_expansion.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_not;
-   common = tests/grub_script_not.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = grub_script_no_commands;
-   common = tests/grub_script_no_commands.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = partmap_test;
-   common = tests/partmap_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = hddboot_test;
-   common = tests/hddboot_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = fddboot_test;
-   common = tests/fddboot_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = cdboot_test;
-   common = tests/cdboot_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = netboot_test;
-   common = tests/netboot_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = pseries_test;
-   common = tests/pseries_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = core_compress_test;
-   common = tests/core_compress_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = xzcompress_test;
-   common = tests/xzcompress_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = gzcompress_test;
-   common = tests/gzcompress_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = lzocompress_test;
-   common = tests/lzocompress_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_cmd_echo;
-   common = tests/grub_cmd_echo.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = help_test;
-   common = tests/help_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_gettext;
-   common = tests/grub_script_gettext.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_escape_comma;
-   common = tests/grub_script_escape_comma.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_script_strcmp;
-   common = tests/grub_script_strcmp.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = test_sha512sum;
-   common = tests/test_sha512sum.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = test_unset;
-   common = tests/test_unset.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_func_test;
-   common = tests/grub_func_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_cmd_tr;
-   common = tests/grub_cmd_tr.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = file_filter_test;
-   common = tests/file_filter_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = nonnative;
-   name = grub_cmd_test;
-   common = tests/grub_cmd_test.in;
- };
- 
- script = {
--  testcase;
-+  testcase = native;
-   name = syslinux_test;
-   common = tests/syslinux_test.in;
- };
- 
- program = {
--  testcase;
-+  testcase = native;
-   name = example_unit_test;
-   common = tests/example_unit_test.c;
-   common = tests/lib/unit_test.c;
-@@ -1227,7 +1227,7 @@ program = {
- };
- 
- program = {
--  testcase;
-+  testcase = native;
-   name = printf_test;
-   common = tests/printf_unit_test.c;
-   common = tests/lib/unit_test.c;
-@@ -1242,7 +1242,7 @@ program = {
- };
- 
- program = {
--  testcase;
-+  testcase = native;
-   name = date_test;
-   common = tests/date_unit_test.c;
-   common = tests/lib/unit_test.c;
-@@ -1257,7 +1257,7 @@ program = {
- };
- 
- program = {
--  testcase;
-+  testcase = native;
-   name = priority_queue_unit_test;
-   common = tests/priority_queue_unit_test.cc;
-   common = tests/lib/unit_test.c;
-@@ -1274,7 +1274,7 @@ program = {
- };
- 
- program = {
--  testcase;
-+  testcase = native;
-   name = cmp_test;
-   common = tests/cmp_unit_test.c;
-   common = tests/lib/unit_test.c;
+diff --git a/acinclude.m4 b/acinclude.m4
+index 6e14bb553..fa7840f09 100644
+--- a/acinclude.m4
++++ b/acinclude.m4
+@@ -430,7 +430,7 @@ link_nopie_needed=no]
+ AC_MSG_CHECKING([whether linker needs disabling of PIE to work])
+ AC_LANG_CONFTEST([AC_LANG_SOURCE([[]])])
+ 
+-[if eval "$ac_compile -Wl,-r,-d -nostdlib -Werror -o conftest.o" 2> /dev/null; then]
++[if eval "$ac_compile -Wl,-r -nostdlib -Werror -o conftest.o" 2> /dev/null; then]
+   AC_MSG_RESULT([no])
+   [# Should we clear up other files as well, having called `AC_LANG_CONFTEST'?
+   rm -f conftest.o
 diff --git a/conf/Makefile.common b/conf/Makefile.common
-index 68a032ce0..fb0c57a4d 100644
+index f0bb6e160..1d7b39599 100644
 --- a/conf/Makefile.common
 +++ b/conf/Makefile.common
-@@ -105,8 +105,10 @@ KERNEL_HEADER_FILES =
+@@ -41,7 +41,7 @@ CCASFLAGS_KERNEL = $(CCASFLAGS_CPU) $(CCASFLAGS_PLATFORM)
+ STRIPFLAGS_KERNEL = -R .rel.dyn -R .reginfo -R .note -R .comment -R .drectve -R .note.gnu.gold-version -R .MIPS.abiflags -R .ARM.exidx
  
- bin_SCRIPTS =
- bin_PROGRAMS =
--check_SCRIPTS =
--check_PROGRAMS =
-+check_SCRIPTS_native =
-+check_SCRIPTS_nonnative =
-+check_PROGRAMS_native =
-+check_PROGRAMS_nonnative =
- dist_grubconf_DATA =
- dist_noinst_DATA =
- grubconf_SCRIPTS =
-@@ -122,7 +124,6 @@ platform_PROGRAMS =
- sbin_SCRIPTS =
- sbin_PROGRAMS =
+ CFLAGS_MODULE = $(CFLAGS_PLATFORM) -ffreestanding
+-LDFLAGS_MODULE = $(LDFLAGS_PLATFORM) -nostdlib $(TARGET_LDFLAGS_OLDMAGIC) -Wl,-r,-d
++LDFLAGS_MODULE = $(LDFLAGS_PLATFORM) -nostdlib $(TARGET_LDFLAGS_OLDMAGIC) -Wl,-r
+ CPPFLAGS_MODULE = $(CPPFLAGS_CPU) $(CPPFLAGS_PLATFORM)
+ CCASFLAGS_MODULE = $(CCASFLAGS_CPU) $(CCASFLAGS_PLATFORM)
  
--TESTS =
- EXTRA_DIST =
- CLEANFILES =
- BUILT_SOURCES =
-diff --git a/gentpl.py b/gentpl.py
-index c86550d4f..28ec24209 100644
---- a/gentpl.py
-+++ b/gentpl.py
-@@ -817,8 +817,7 @@ def program(defn, platform, test=False):
-     set_canonical_name_suffix("")
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 8022e1c0a..ac00cc8a2 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -49,26 +49,26 @@ kernel = {
  
-     if 'testcase' in defn:
--        gvar_add("check_PROGRAMS", name)
--        gvar_add("TESTS", name)
-+        gvar_add("check_PROGRAMS_" + defn['testcase'], name)
-     else:
-         var_add(installdir(defn) + "_PROGRAMS", name)
-         if 'mansection' in defn:
-@@ -859,8 +858,7 @@ def script(defn, platform):
-     name = defn['name']
+   nostrip = emu;
  
-     if 'testcase' in defn:
--        gvar_add("check_SCRIPTS", name)
--        gvar_add ("TESTS", name)
-+        gvar_add("check_SCRIPTS_" + defn['testcase'], name)
-     else:
-         var_add(installdir(defn) + "_SCRIPTS", name)
-         if 'mansection' in defn:
+-  emu_ldflags              = '-Wl,-r,-d';
+-  i386_efi_ldflags         = '-Wl,-r,-d';
++  emu_ldflags              = '-Wl,-r';
++  i386_efi_ldflags         = '-Wl,-r';
+   i386_efi_stripflags      = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
+-  x86_64_efi_ldflags       = '-Wl,-r,-d';
++  x86_64_efi_ldflags       = '-Wl,-r';
+   x86_64_efi_stripflags    = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
+ 
+   ia64_efi_cflags = '-fno-builtin -fpic -minline-int-divide-max-throughput';
+-  ia64_efi_ldflags = '-Wl,-r,-d';
++  ia64_efi_ldflags = '-Wl,-r';
+   ia64_efi_stripflags = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
+ 
+-  arm_efi_ldflags          = '-Wl,-r,-d';
++  arm_efi_ldflags          = '-Wl,-r';
+   arm_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
+ 
+-  arm64_efi_ldflags          = '-Wl,-r,-d';
++  arm64_efi_ldflags          = '-Wl,-r';
+   arm64_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
+ 
+-  riscv32_efi_ldflags      = '-Wl,-r,-d';
++  riscv32_efi_ldflags      = '-Wl,-r';
+   riscv32_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
+ 
+-  riscv64_efi_ldflags      = '-Wl,-r,-d';
++  riscv64_efi_ldflags      = '-Wl,-r';
+   riscv64_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
+ 
+   i386_pc_ldflags          = '$(TARGET_IMG_LDFLAGS)';
+@@ -98,9 +98,9 @@ kernel = {
+   i386_qemu_cppflags     = '-DGRUB_BOOT_MACHINE_LINK_ADDR=$(GRUB_BOOT_MACHINE_LINK_ADDR)';
+   emu_cflags = '$(CFLAGS_GNULIB)';
+   emu_cppflags = '$(CPPFLAGS_GNULIB)';
+-  arm_uboot_ldflags       = '-Wl,-r,-d';
++  arm_uboot_ldflags       = '-Wl,-r';
+   arm_uboot_stripflags    = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
+-  arm_coreboot_ldflags       = '-Wl,-r,-d';
++  arm_coreboot_ldflags       = '-Wl,-r';
+   arm_coreboot_stripflags    = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
+ 
+   i386_pc_startup = kern/i386/pc/startup.S;
+diff --git a/grub-core/genmod.sh.in b/grub-core/genmod.sh.in
+index 1250589b3..e57c4d920 100644
+--- a/grub-core/genmod.sh.in
++++ b/grub-core/genmod.sh.in
+@@ -83,9 +83,9 @@ else
+     for dep in $deps; do echo "char moddep_$dep[] __attribute__ ((section(\"_moddeps, _moddeps\"))) = \"$dep\";" >>$t2; done
+ 
+     if test -n "$deps"; then
+-	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $tmpfile -Wl,-r,-d
++	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $tmpfile -Wl,-r
+     else
+-	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $tmpfile -Wl,-r,-d
++	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $tmpfile -Wl,-r
+     fi
+     rm -f $t1 $t2 $tmpfile
+     mv $tmpfile2 $tmpfile
 -- 
-2.27.0
+2.35.0.263.gb82422642f-goog
 
 
