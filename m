@@ -1,70 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nHZyA-0007jP-G6
-	for mharc-grub-devel@gnu.org; Tue, 08 Feb 2022 18:32:22 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:56960)
+	id 1nHgLe-0003XY-S6
+	for mharc-grub-devel@gnu.org; Wed, 09 Feb 2022 01:21:02 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:51000)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <37fsCYgcKCggui0szi6owwotm.kwuoz2j-lm3mtov2.wzo@flex--maskray.bounces.google.com>)
- id 1nHZy9-0007jD-7Y
- for grub-devel@gnu.org; Tue, 08 Feb 2022 18:32:21 -0500
-Received: from [2607:f8b0:4864:20::b49] (port=34773
- helo=mail-yb1-xb49.google.com)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nHgLd-0003X6-LA
+ for grub-devel@gnu.org; Wed, 09 Feb 2022 01:21:01 -0500
+Received: from [2607:f8b0:4864:20::72d] (port=46633
+ helo=mail-qk1-x72d.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from
- <37fsCYgcKCggui0szi6owwotm.kwuoz2j-lm3mtov2.wzo@flex--maskray.bounces.google.com>)
- id 1nHZy7-0006x5-2C
- for grub-devel@gnu.org; Tue, 08 Feb 2022 18:32:20 -0500
-Received: by mail-yb1-xb49.google.com with SMTP id
- s73-20020a25aa4f000000b0061d764d3c13so1135477ybi.1
- for <grub-devel@gnu.org>; Tue, 08 Feb 2022 15:32:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20210112;
- h=date:message-id:mime-version:subject:from:to:cc;
- bh=k5e05os4HviCe04ckEoBPLCa25TOvrCwkc3kl0SRl/Q=;
- b=Q1OpiAjpTsz00jM3QBSujvR9kKp1W3uC3Y5BLu+4W9cCdTfJBne6Q/Ye62RtsGKAcI
- WVY2BHrCuOS6OxdrLvcTlXwSIVLbYcIQroYZ1gP694pLPMjut8kzMqKm0YSpQpvQfOHd
- mP3RFeUgTjDkrPnmx1GjY2MN2KUGnrgjOtRHkEokOOhbU1T5ttVc1Whhp20EfrKQ4aN8
- k8e3pPkUzzgBJt6LvgF8/kSJaKdO/K3Gmm3YTp/yfO8fY7ATx2vyY9WxsH0UJf1uBQdb
- n4g7m4fj/IN/c5be+McDY/4HncLC6rcOrYP8gxxVPglxNzDnkHvWm4S40FZDPPGXoSdO
- EB/A==
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nHgLb-0007ip-33
+ for grub-devel@gnu.org; Wed, 09 Feb 2022 01:21:01 -0500
+Received: by mail-qk1-x72d.google.com with SMTP id 13so838094qkd.13
+ for <grub-devel@gnu.org>; Tue, 08 Feb 2022 22:20:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=mWl74IDB7C97wmpDQkotHFlEkIqCc4k5IVbMyReFN2g=;
+ b=fAJwxtlOrbDnyS+Fsko4PwL468R9ivmt7JWwy+irCLiA4NSBihsjDQB4xyi3fqgb36
+ CCUKTbhrDQUGwJUXH3flVuy/5V9ZRobzdIo/x5nblDj/96jIamJNpo5K6Z4jXQeYXzWf
+ rLlkznGQil0CrvWgTRwF5p82j+y7upi0Iyt2feCt6zflIlO7fgfDQuUiSuBO9QvVkjjZ
+ bfeMQBRKL+4O/8AeziIpoDuU/S+sN0wxvKIryDqWslDTcZ3TxFJwIRU7IP5aHDphk4cn
+ w2JDh48M5h57YLW57iDTJZlsF9jZt2uhPdDEVqxIbihmAp0GSz+BWzES2Pbc7fwtkDvW
+ Mthg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:message-id:mime-version:subject:from:to:cc;
- bh=k5e05os4HviCe04ckEoBPLCa25TOvrCwkc3kl0SRl/Q=;
- b=fKPceJfl3BjI6028wuVgxiOp5Rfm0GIz+zkHb7chf/fa18sZ0EnuP035ijj58XCGty
- gJOYTAMkc7R6oYfuQlKt9YbQClebgODw7/+t7PRY7ZSC0ghm0Rnb0voOmnJMtFvC+h/b
- WDSwVsPeBmCCqLDzPyfGb5kA0k9rDaMk9Nrh4MKJRbS0wL/ZsOf8MKGKPVzUKYsgNtyq
- iL05s3Oh8mRtLrrcViQ/l2d+ZvvXz3W7zyubwiBw+KAMgBBfQA8xFfzQ3em/o3OwbMbU
- FwaZRq8IhtByPKGc/4QVZPJ+G2UpPGspWXmANVD5Zox1hou8mezeJKEb0QNd2SUExj68
- Fe1g==
-X-Gm-Message-State: AOAM5303YvyYbsL4BEs6s1KZlVMs7LpSRjgg6WcAtbwXpwAP2ghdrZO5
- osbNp8l1V03t55ETkMP8Bir7GxnBim9cOnV35YC0/FrHE6OLOZ8J48Axw2I3oY5U/BQxL3z7rhJ
- HN5xN6r15GzH9yDiGhxjzP5v/fPNRR8caEKFXTc/05bfY0x1X+RbMfGIVA3Q=
-X-Google-Smtp-Source: ABdhPJz/BqLPSbvmpbq8HzzC94flwLS1/VfNlfT87/An0Lbp+I+OB7mnaeqjG65SleZYduIY+pfaWQOf4rTC
-X-Received: from maskray1.svl.corp.google.com
- ([2620:15c:2ce:200:6088:c379:33c0:6ed8])
- (user=maskray job=sendgmr) by 2002:a25:1f82:: with SMTP id
- f124mr6882371ybf.545.1644362733011; Tue, 08 Feb 2022 15:25:33 -0800 (PST)
-Date: Tue,  8 Feb 2022 15:25:27 -0800
-Message-Id: <20220208232527.2660589-1-maskray@google.com>
-Mime-Version: 1.0
-Subject: [PATCH] configure: Replace -Wl,-r,-d with -Wl,-r
-From: Fangrui Song <maskray@google.com>
-To: grub-devel@gnu.org
-Cc: Fangrui Song <maskray@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::b49
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=mWl74IDB7C97wmpDQkotHFlEkIqCc4k5IVbMyReFN2g=;
+ b=OirNpG2NCU/x97dO3qMZd+irQkVvIIL96Sfko0r8Sewxmqv2EqdKHa6SyeXLQ3u3BD
+ +oez/1qJl28Pk9KY3fc7gKCagjKZzlB+tzilXHF1cHwkEDwxYqO+0QNnOt49r7X3UUeB
+ 3So620l+/ggqidyfYJ83tK+QwR++u+8sSjh8iZBmgN1fpgogvAQuBl9pdODgopUO9lUb
+ wcgVxA0yV4mcbUNWbjUdU614OKBFmIrXM9PxYRm/M3xU4IrF4NCGvzjBw2PKt4vUptsk
+ thqGB2td0PGrZkDleW7SD6pDQvO+0+nzRIfNLEojHt3JcPWeh5pRCbbakGj2e9QwWrys
+ apcA==
+X-Gm-Message-State: AOAM5311dDkl4DqVIPyA8by79UWq5OpQccrWcdfYPy+j97V3PrABwRD+
+ QlB/8vi1Ql6FGUduOZqRhxkB2werz1O/pg==
+X-Google-Smtp-Source: ABdhPJwd/uqoQxk3oq63otXrAzAZjE529En/DD6FjH82PhZVA1HmxaLiOpCSNcaEmkmVXnbTFTS8Og==
+X-Received: by 2002:a37:9f94:: with SMTP id i142mr328316qke.66.1644387657808; 
+ Tue, 08 Feb 2022 22:20:57 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
+ by smtp.gmail.com with ESMTPSA id 6sm8236839qtx.20.2022.02.08.22.20.56
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Feb 2022 22:20:57 -0800 (PST)
+Date: Wed, 9 Feb 2022 00:20:23 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 1/3] grub-fs-tester: add luks1 and luks2 support
+Message-ID: <20220209002023.527150d4@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220203172105.2582124-2-pierre-louis.bonicoli@libregerbil.fr>
+References: <20220203172105.2582124-1-pierre-louis.bonicoli@libregerbil.fr>
+ <20220203172105.2582124-2-pierre-louis.bonicoli@libregerbil.fr>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::72d
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b49;
- envelope-from=37fsCYgcKCggui0szi6owwotm.kwuoz2j-lm3mtov2.wzo@flex--maskray.bounces.google.com;
- helo=mail-yb1-xb49.google.com
-X-Spam_score_int: -87
-X-Spam_score: -8.8
-X-Spam_bar: --------
-X-Spam_report: (-8.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01,
- USER_IN_DEF_DKIM_WL=-7.5 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72d;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72d.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -77,117 +82,191 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Feb 2022 23:32:21 -0000
+X-List-Received-Date: Wed, 09 Feb 2022 06:21:02 -0000
 
-In GNU ld and ld.lld, -d is used with -r to allocate space to COMMON symbols.
-This behavior is presumably to work around legacy projects which inspect
-relocatable output by themselves and do not handle COMMON symbols. grub does
-not do this.
+On Thu,  3 Feb 2022 18:21:03 +0100
+Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr> wrote:
 
-See https://github.com/llvm/llvm-project/issues/53660
--d is quite useless and ld.lld may remove -d or make it a no-op for the
-15.0.0 release.
----
- acinclude.m4                |  2 +-
- conf/Makefile.common        |  2 +-
- grub-core/Makefile.core.def | 20 ++++++++++----------
- grub-core/genmod.sh.in      |  4 ++--
- 4 files changed, 14 insertions(+), 14 deletions(-)
+> The logical sector size used by LUKS1 is 512 bytes. LUKS2 uses 512 to
+> 4069 bytes.
 
-diff --git a/acinclude.m4 b/acinclude.m4
-index 6e14bb553..fa7840f09 100644
---- a/acinclude.m4
-+++ b/acinclude.m4
-@@ -430,7 +430,7 @@ link_nopie_needed=no]
- AC_MSG_CHECKING([whether linker needs disabling of PIE to work])
- AC_LANG_CONFTEST([AC_LANG_SOURCE([[]])])
- 
--[if eval "$ac_compile -Wl,-r,-d -nostdlib -Werror -o conftest.o" 2> /dev/null; then]
-+[if eval "$ac_compile -Wl,-r -nostdlib -Werror -o conftest.o" 2> /dev/null; then]
-   AC_MSG_RESULT([no])
-   [# Should we clear up other files as well, having called `AC_LANG_CONFTEST'?
-   rm -f conftest.o
-diff --git a/conf/Makefile.common b/conf/Makefile.common
-index f0bb6e160..1d7b39599 100644
---- a/conf/Makefile.common
-+++ b/conf/Makefile.common
-@@ -41,7 +41,7 @@ CCASFLAGS_KERNEL = $(CCASFLAGS_CPU) $(CCASFLAGS_PLATFORM)
- STRIPFLAGS_KERNEL = -R .rel.dyn -R .reginfo -R .note -R .comment -R .drectve -R .note.gnu.gold-version -R .MIPS.abiflags -R .ARM.exidx
- 
- CFLAGS_MODULE = $(CFLAGS_PLATFORM) -ffreestanding
--LDFLAGS_MODULE = $(LDFLAGS_PLATFORM) -nostdlib $(TARGET_LDFLAGS_OLDMAGIC) -Wl,-r,-d
-+LDFLAGS_MODULE = $(LDFLAGS_PLATFORM) -nostdlib $(TARGET_LDFLAGS_OLDMAGIC) -Wl,-r
- CPPFLAGS_MODULE = $(CPPFLAGS_CPU) $(CPPFLAGS_PLATFORM)
- CCASFLAGS_MODULE = $(CCASFLAGS_CPU) $(CCASFLAGS_PLATFORM)
- 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 8022e1c0a..ac00cc8a2 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -49,26 +49,26 @@ kernel = {
- 
-   nostrip = emu;
- 
--  emu_ldflags              = '-Wl,-r,-d';
--  i386_efi_ldflags         = '-Wl,-r,-d';
-+  emu_ldflags              = '-Wl,-r';
-+  i386_efi_ldflags         = '-Wl,-r';
-   i386_efi_stripflags      = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
--  x86_64_efi_ldflags       = '-Wl,-r,-d';
-+  x86_64_efi_ldflags       = '-Wl,-r';
-   x86_64_efi_stripflags    = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
- 
-   ia64_efi_cflags = '-fno-builtin -fpic -minline-int-divide-max-throughput';
--  ia64_efi_ldflags = '-Wl,-r,-d';
-+  ia64_efi_ldflags = '-Wl,-r';
-   ia64_efi_stripflags = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
- 
--  arm_efi_ldflags          = '-Wl,-r,-d';
-+  arm_efi_ldflags          = '-Wl,-r';
-   arm_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
- 
--  arm64_efi_ldflags          = '-Wl,-r,-d';
-+  arm64_efi_ldflags          = '-Wl,-r';
-   arm64_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
- 
--  riscv32_efi_ldflags      = '-Wl,-r,-d';
-+  riscv32_efi_ldflags      = '-Wl,-r';
-   riscv32_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
- 
--  riscv64_efi_ldflags      = '-Wl,-r,-d';
-+  riscv64_efi_ldflags      = '-Wl,-r';
-   riscv64_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
- 
-   i386_pc_ldflags          = '$(TARGET_IMG_LDFLAGS)';
-@@ -98,9 +98,9 @@ kernel = {
-   i386_qemu_cppflags     = '-DGRUB_BOOT_MACHINE_LINK_ADDR=$(GRUB_BOOT_MACHINE_LINK_ADDR)';
-   emu_cflags = '$(CFLAGS_GNULIB)';
-   emu_cppflags = '$(CPPFLAGS_GNULIB)';
--  arm_uboot_ldflags       = '-Wl,-r,-d';
-+  arm_uboot_ldflags       = '-Wl,-r';
-   arm_uboot_stripflags    = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
--  arm_coreboot_ldflags       = '-Wl,-r,-d';
-+  arm_coreboot_ldflags       = '-Wl,-r';
-   arm_coreboot_stripflags    = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
- 
-   i386_pc_startup = kern/i386/pc/startup.S;
-diff --git a/grub-core/genmod.sh.in b/grub-core/genmod.sh.in
-index 1250589b3..e57c4d920 100644
---- a/grub-core/genmod.sh.in
-+++ b/grub-core/genmod.sh.in
-@@ -83,9 +83,9 @@ else
-     for dep in $deps; do echo "char moddep_$dep[] __attribute__ ((section(\"_moddeps, _moddeps\"))) = \"$dep\";" >>$t2; done
- 
-     if test -n "$deps"; then
--	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $tmpfile -Wl,-r,-d
-+	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $tmpfile -Wl,-r
-     else
--	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $tmpfile -Wl,-r,-d
-+	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $tmpfile -Wl,-r
-     fi
-     rm -f $t1 $t2 $tmpfile
-     mv $tmpfile2 $tmpfile
--- 
-2.35.0.263.gb82422642f-goog
+I like that this has been added here. However there's no test that
+actually runs this new code. Please add another two fs tests one for
+LUKS and one for LUKS2.
 
+>=20
+> Signed-off-by: Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.f=
+r>
+> ---
+>  tests/util/grub-fs-tester.in | 58 ++++++++++++++++++++++++++++++++++--
+>  1 file changed, 55 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+> index aa72b2174..7ed275fd0 100644
+> --- a/tests/util/grub-fs-tester.in
+> +++ b/tests/util/grub-fs-tester.in
+> @@ -15,7 +15,12 @@ XORRISOFS_CHARSET=3D"-input-charset UTF-8 -output-char=
+set UTF-8"
+> =20
+>  # This wrapper is to ease insertion of valgrind or time statistics
+>  run_it () {
+> -    LC_ALL=3DC "$GRUBFSTEST" "$@"
+> +    case x"$fs" in
+> +    xluks*)
+> +	LC_ALL=3DC echo -n pass | "$GRUBFSTEST" -C "$@";;
+
+Why do this here instead of leaving this function alone and doing the
+pipe and -C arg below when calling run_grubfstest?
+
+> +    *)
+> +	LC_ALL=3DC "$GRUBFSTEST" "$@";;
+> +    esac
+>  }
+> =20
+>  range() {
+> @@ -48,6 +53,8 @@ run_grubfstest () {
+>  MINLOGSECSIZE=3D9
+>  MAXLOGSECSIZE=3D9
+>  case x"$fs" in
+> +    xluks2*)
+> +	MAXLOGSECSIZE=3D12;;
+>      xntfs*)
+>  	MINLOGSECSIZE=3D8
+>  	MAXLOGSECSIZE=3D12;;
+> @@ -335,7 +342,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSE=
+CSIZE" 1); do
+>  		    #FSLABEL=3D"g;/_=C3=A9=F0=AF=A6=9B=F0=AF=A6=9D=F0=9F=98=81=D0=BA=
+=D0=B8=D1=82 u"
+>  		    ;;
+>  	    # FS LIMITATION: reiserfs, extN and jfs label is at most 16 UTF-8 c=
+haracters
+> -		x"reiserfs_old" | x"reiserfs" | x"ext"* | x"lvm"* | x"mdraid"* | x"jfs=
+" | x"jfs_caseins")
+> +		x"reiserfs_old" | x"reiserfs" | x"ext"* | x"lvm"* | x"luks"* | x"mdrai=
+d"* | x"jfs" | x"jfs_caseins")
+>  		    FSLABEL=3D"g;/=C3=A9=D1=82 =F0=AF=A6=9B=F0=9F=98=81";;
+>              # FS LIMITATION: No underscore, space, semicolon, slash or i=
+nternational characters in UFS* in label. Limited to 32 UTF-8 characters
+>  		x"ufs1" | x"ufs1_sun" | x"ufs2")
+> @@ -804,6 +811,12 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGS=
+ECSIZE" 1); do
+>  		    MOUNTDEVICE=3D"/dev/mapper/grub_test-testvol"
+>  		    MOUNTFS=3Dext2
+>  		    "mkfs.ext2" -L "$FSLABEL" -q "${MOUNTDEVICE}"  ;;
+> +		x"luks"*)
+> +		    echo -n pass | cryptsetup luksFormat --type $fs --sector-size $SEC=
+SIZE --pbkdf pbkdf2 $LODEVICE
+> +		    echo -n pass | cryptsetup open $LODEVICE grub_luks_test
+> +		    MOUNTDEVICE=3D"/dev/mapper/grub_luks_test"
+> +		    MOUNTFS=3Dext2
+> +		    "mkfs.ext2" -L "$FSLABEL" -q "${MOUNTDEVICE}"  ;;
+>  		xf2fs)
+>  		    "mkfs.f2fs" -l "$FSLABEL" -q "${MOUNTDEVICE}" ;;
+>  		xnilfs2)
+> @@ -916,6 +929,20 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGS=
+ECSIZE" 1); do
+>  		    GRUBDEVICE=3D"mduuid/`mdadm --detail --export $MOUNTDEVICE | grep =
+MD_UUID=3D|sed 's,MD_UUID=3D,,g;s,:,,g'`";;
+>  		xlvm*)
+>  		    GRUBDEVICE=3D"lvm/grub_test-testvol";;
+> +		xluks*)
+> +		    if test x"$fs" =3D xluks2 && ! (cryptsetup luksDump --dump-json-me=
+tadata $LODEVICE | grep "\"sector_size\":$SECSIZE"); then
+> +			    echo "Unexpected sector size for $LODEVICE (expected: $SECSIZE)"
+> +			    exit 1
+> +		    fi
+> +
+> +		    uuid=3D$(cryptsetup luksUUID $LODEVICE | tr -d '-')
+> +		    probe_uuid=3D$(@builddir@/grub-probe --device $MOUNTDEVICE --targe=
+t=3Dcryptodisk_uuid)
+> +		    if [ x"$uuid" !=3D x"$probe_uuid" ]; then
+> +			echo "$fs probe command FAIL"
+> +			exit 1
+> +		    fi
+> +		    GRUBDEVICE=3D"cryptouuid/${uuid}"
+> +		    ;;
+>  	    esac
+>  	    GRUBDIR=3D"($GRUBDEVICE)"
+>  	    case x"$fs" in
+> @@ -1071,6 +1098,18 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLO=
+GSECSIZE" 1); do
+>  		    sleep 1
+>  		    vgchange -a n grub_test
+>  		    ;;
+> +		xluks*)
+> +			sleep 1
+
+Bad indention. Why is this sleep desirable if there's a sleep in the
+loop below?
+
+> +		    for try in $(range 0 20 1); do
+> +			if umount "$MNTPOINTRW" ; then
+> +			    break;
+> +			fi
+> +			sleep 1;
+> +		    done
+> +		    UMOUNT_TIME=3D$(date -u "+%Y-%m-%d %H:%M:%S")
+> +		    sleep 1
+
+Why sleeping here again? We already slept in the loop above. We need
+more time?
+
+> +		    cryptsetup close grub_luks_test
+> +		    ;;
+>  		xmdraid*)
+>  		    sleep 1
+>  		    for try in $(range 0 20 1); do
+> @@ -1117,6 +1156,10 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLO=
+GSECSIZE" 1); do
+>  		    vgchange -a y grub_test
+>  		    sleep 1
+>  		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}=
+${SELINUXOPTS}ro ;;
+> +		xluks*)
+> +		    echo -n pass | cryptsetup open $LODEVICE grub_luks_test
+> +		    sleep 1
+
+Is this sleep really needed? Seems like you're trying to avoid a race,
+but is the dm device ever never fully setup after cryptsetup returns?
+
+> +		    mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRO" -o ${MOUNTOPTS}=
+${SELINUXOPTS}ro ;;
+>  		xmdraid*)
+>  		    mdadm --assemble /dev/md/"${fs}_$NDEVICES" $LODEVICES
+>  		    sleep 1
+> @@ -1281,7 +1324,12 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLO=
+GSECSIZE" 1); do
+>  		exit 1
+>  	    fi
+> =20
+> -	    LSOUT=3D`run_grubfstest ls -- -l "($GRUBDEVICE)"`
+> +	    case x"$fs" in
+> +		x"luks"*)
+> +		    LSOUT=3D`run_grubfstest ls -- -l "($GRUBDEVICE)"|tail -n 1`;;
+
+Here is where I'm think if would be better to do the pipe and add -C.
+And why is this tail needed?
+
+> +		*)
+> +		    LSOUT=3D`run_grubfstest ls -- -l "($GRUBDEVICE)"`;;
+> +	    esac
+>  	    if [ x"$NOFSLABEL" =3D xy ]; then
+>  		:
+>  	    elif echo "$LSOUT" | grep -F "Label \`$FSLABEL'" > /dev/null; then
+> @@ -1558,6 +1606,10 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLO=
+GSECSIZE" 1); do
+>  		    vgchange -a n grub_test
+>  		    sleep 1
+>  		    ;;
+> +		xluks*)
+> +		    cryptsetup close grub_luks_test
+> +		    sleep 1
+> +		    ;;
+>  	    esac
+>  	    case x"$fs" in
+>  		x"tarfs" | x"cpio_"* | x"iso9660" | xrockridge | xjoliet | xrockridge_=
+joliet | x"ziso9660" | x"romfs" | x"squash4_"* | x"iso9660_1999" | xrockrid=
+ge_1999 | xjoliet_1999 | xrockridge_joliet_1999) ;;
+
+Glenn
 
