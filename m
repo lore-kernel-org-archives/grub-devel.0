@@ -1,50 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nHjvB-0005ti-R0
-	for mharc-grub-devel@gnu.org; Wed, 09 Feb 2022 05:09:58 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:55338)
+	id 1nHmpP-0006lo-J8
+	for mharc-grub-devel@gnu.org; Wed, 09 Feb 2022 08:16:14 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52704)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <vkuzmichev@dev.rtsoft.ru>)
- id 1nHjvA-0005qa-PS
- for grub-devel@gnu.org; Wed, 09 Feb 2022 05:09:56 -0500
-Received: from mail.dev.rtsoft.ru ([213.79.90.226]:45522)
+ (Exim 4.90_1) (envelope-from <agraf@csgraf.de>) id 1nHmpN-0006hO-V9
+ for grub-devel@gnu.org; Wed, 09 Feb 2022 08:16:09 -0500
+Received: from mail.csgraf.de ([85.25.223.15]:35120 helo=zulu616.server4you.de)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <vkuzmichev@dev.rtsoft.ru>) id 1nHjv0-0002Nl-Hs
- for grub-devel@gnu.org; Wed, 09 Feb 2022 05:09:51 -0500
-Received: from mail.dev.rtsoft.ru (localhost [127.0.0.1])
- by mail.dev.rtsoft.ru (Postfix) with ESMTP id B6DDE83E3E;
- Wed,  9 Feb 2022 13:08:57 +0300 (MSK)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mail.dev.rtsoft.ru B6DDE83E3E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.rtsoft.ru;
- s=mail; t=1644401337;
- bh=UCVtqDzsU+DYyX855Q5PATtOJm/p/jMXryNHDDkMKpw=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=mN3/ystTgy6ceBVUDI5khas8jiV0lCImWoXktt1/L3CHENfuNowSyWrSRYpnS+GhQ
- cvo7zMW1U/jhDcQBGqtktiAgXHVhuG+fS7D+t+L809Chu8AK9iymKsF69iOeL4aNVP
- uD0slcK0vGYTl7jVR7iZVnmhyeI2VQn3VAY5aOMs=
-Received: from localhost.localdomain (broadband-46-242-9-105.ip.moscow.rt.ru
- [46.242.9.105])
- by mail.dev.rtsoft.ru (Postfix) with ESMTPSA id 515B883C77;
- Wed,  9 Feb 2022 13:08:57 +0300 (MSK)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mail.dev.rtsoft.ru 515B883C77
-From: Vitaly Kuzmichev <vkuzmichev@dev.rtsoft.ru>
-To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com
-Subject: [PATCH v4] commands/search: Add support to search by PARTUUID
-Date: Wed,  9 Feb 2022 13:08:51 +0300
-Message-Id: <20220209100851.62104-1-vkuzmichev@dev.rtsoft.ru>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20210415135907.18557-1-vkuzmichev@dev.rtsoft.ru>
-References: <20210415135907.18557-1-vkuzmichev@dev.rtsoft.ru>
+ (envelope-from <agraf@csgraf.de>) id 1nHmpL-0001Io-K9
+ for grub-devel@gnu.org; Wed, 09 Feb 2022 08:16:09 -0500
+Received: from [0.0.0.0] (ec2-3-122-114-9.eu-central-1.compute.amazonaws.com
+ [3.122.114.9]) by csgraf.de (Postfix) with ESMTPSA id 7849E60806B1;
+ Wed,  9 Feb 2022 14:16:05 +0100 (CET)
+Message-ID: <2be34079-a56d-0e9b-b406-608fb63e77ac@csgraf.de>
+Date: Wed, 9 Feb 2022 14:16:04 +0100
 MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:91.0)
+ Gecko/20100101 Thunderbird/91.5.1
+Subject: Re: [PATCH v1] efi: make sure EFI disk controllers are connected when
+ discovering devices
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ =?UTF-8?Q?Renaud_M=c3=a9trich?= <rmetrich@redhat.com>
+References: <20220208105615.97192-1-rmetrich@redhat.com>
+Cc: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+From: Alexander Graf <agraf@csgraf.de>
+In-Reply-To: <20220208105615.97192-1-rmetrich@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: ClamAV using ClamSMTP
-Received-SPF: pass client-ip=213.79.90.226;
- envelope-from=vkuzmichev@dev.rtsoft.ru; helo=mail.dev.rtsoft.ru
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Received-SPF: pass client-ip=85.25.223.15; envelope-from=agraf@csgraf.de;
+ helo=zulu616.server4you.de
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -58,240 +47,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Feb 2022 10:09:57 -0000
+X-List-Received-Date: Wed, 09 Feb 2022 13:16:10 -0000
 
-Improve 'search' grub-shell command with functionality to search for
-a partition by PARTUUID string. This is useful for embedded systems
-where FSUUID is not guaranteed to be constant, e.g. it is not preserved
-between system updates, and modifying grub.cfg is undesired.
 
-V2:
-This patch is based on Michael Grzeschik version from 27 May 2019 [1]
-with the following changes:
+On 08.02.22 11:56, Renaud Métrich wrote:
+> When efi.quickboot is enabled on VMWare (which is the default for
+> hardware release 16 and later), it may happen that not all EFI devices
+> are connected. Due to this, browsing the devices in make_devices() just
+> fails to find devices, in particular partitions for a given disk.
+> This typically happens when network booting, then trying to chainload to
+> local disk (this is used in deployment tools such as Red Hat Satellite).
+>
+> This patch makes sure all controllers are connected before enumerating
+> the disks. It blindly calls the EFI ConnectController function with
+> recursive option and just ignores the result, which is 0 (EFI_SUCCESS)
+> or 14 (EFI_NOT_FOUND) when the handle is not a controller.
+>
+> Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
 
-1. Addressed review feedback from Daniel Kiper [2] and Nick Vinson [3].
 
-2. Added support for GPT PARTUUID.
+Isn't this going to slow down most normal boots? Is there a way we can 
+only try harder to find devices once the "fast path" is exhausted? This 
+could be useful for other systems as well, where we could delay probing 
+for floppy drives until such a point.
 
-3. Moved MBR disk signature reading from partmap/msdos.c to
-commands/search.c to read it only when it is needed.
+I'm thinking of something akin to udev_settle. You typically search for 
+devices by UUID. If you find the UUID, all is good. If you don't, invoke 
+the "try to find additional devices" path.
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2019-05/msg00124.html
-[2] https://lists.gnu.org/archive/html/grub-devel/2019-05/msg00131.html
-[3] https://lists.gnu.org/archive/html/grub-devel/2019-05/msg00134.html
 
-V3, V4:
-Coding style and spelling fixes.
+Alex
 
-Signed-off-by: Vitaly Kuzmichev <vkuzmichev@dev.rtsoft.ru>
----
- grub-core/Makefile.core.def          |  5 ++
- grub-core/commands/search.c          | 80 +++++++++++++++++++++++++++-
- grub-core/commands/search_partuuid.c |  5 ++
- grub-core/commands/search_wrap.c     | 10 +++-
- include/grub/search.h                |  2 +
- 5 files changed, 98 insertions(+), 4 deletions(-)
- create mode 100644 grub-core/commands/search_partuuid.c
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 8022e1c0a..4568943e3 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1063,6 +1063,11 @@ module = {
-   common = commands/search_file.c;
- };
- 
-+module = {
-+  name = search_partuuid;
-+  common = commands/search_partuuid.c;
-+};
-+
- module = {
-   name = search_fs_uuid;
-   common = commands/search_uuid.c;
-diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
-index ed090b3af..9b690ba85 100644
---- a/grub-core/commands/search.c
-+++ b/grub-core/commands/search.c
-@@ -54,6 +54,28 @@ struct search_ctx
-   int is_cache;
- };
- 
-+#ifdef DO_SEARCH_PARTUUID
-+#include <grub/gpt_partition.h>
-+#include <grub/i386/pc/boot.h>
-+
-+/* Helper for iterate_device. */
-+static char *
-+convert_gpt_guid_to_str (grub_gpt_part_guid_t *gpt_guid)
-+{
-+  /* Convert mixed-endian UUID from bytes to string */
-+  return
-+    grub_xasprintf (
-+      "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-+	grub_le_to_cpu32 (gpt_guid->data1),
-+	grub_le_to_cpu16 (gpt_guid->data2),
-+	grub_le_to_cpu16 (gpt_guid->data3),
-+	gpt_guid->data4[0], gpt_guid->data4[1],
-+	gpt_guid->data4[2], gpt_guid->data4[3],
-+	gpt_guid->data4[4], gpt_guid->data4[5],
-+	gpt_guid->data4[6], gpt_guid->data4[7]);
-+}
-+#endif
-+
- /* Helper for FUNC_NAME.  */
- static int
- iterate_device (const char *name, void *data)
-@@ -66,13 +88,63 @@ iterate_device (const char *name, void *data)
-       name[0] == 'f' && name[1] == 'd' && name[2] >= '0' && name[2] <= '9')
-     return 1;
- 
--#ifdef DO_SEARCH_FS_UUID
-+#if defined (DO_SEARCH_FS_UUID) || defined (DO_SEARCH_PARTUUID)
- #define compare_fn grub_strcasecmp
- #else
- #define compare_fn grub_strcmp
- #endif
- 
--#ifdef DO_SEARCH_FILE
-+#ifdef DO_SEARCH_PARTUUID
-+    {
-+      struct grub_gpt_partentry gptdata;
-+      grub_uint32_t disk_sig;
-+      grub_disk_t ptdisk;
-+      grub_disk_t disk;
-+      char *part_uuid;
-+
-+      ptdisk = grub_disk_open (name);
-+      if (ptdisk && ptdisk->partition && ptdisk->partition->partmap)
-+	{
-+	  if (grub_strcmp (ptdisk->partition->partmap->name, "gpt") == 0)
-+	    {
-+	      disk = grub_disk_open (ptdisk->name);
-+	      if (disk && grub_disk_read (disk, ptdisk->partition->offset,
-+					  ptdisk->partition->index,
-+					  sizeof (gptdata), &gptdata) == 0)
-+		{
-+		  part_uuid = convert_gpt_guid_to_str (&gptdata.guid);
-+
-+		  if (part_uuid && compare_fn (part_uuid, ctx->key) == 0)
-+		    found = 1;
-+		  if (part_uuid)
-+		    grub_free (part_uuid);
-+		}
-+	      if (disk)
-+		grub_disk_close (disk);
-+	    }
-+	  else if (grub_strcmp (ptdisk->partition->partmap->name, "msdos") == 0)
-+	    {
-+	      disk = grub_disk_open (ptdisk->name);
-+	      if (disk && grub_disk_read (disk, 0,
-+					  GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC,
-+					  sizeof (disk_sig), &disk_sig) == 0)
-+		{
-+		  part_uuid = grub_xasprintf ("%08x-%02x",
-+					      grub_le_to_cpu32 (disk_sig),
-+					      ptdisk->partition->index + 1);
-+		  if (part_uuid && compare_fn (part_uuid, ctx->key) == 0)
-+		    found = 1;
-+		  if (part_uuid)
-+		    grub_free (part_uuid);
-+		}
-+	      if (disk)
-+		grub_disk_close (disk);
-+	    }
-+	}
-+      if (ptdisk)
-+	grub_disk_close (ptdisk);
-+    }
-+#elif defined (DO_SEARCH_FILE)
-     {
-       char *buf;
-       grub_file_t file;
-@@ -313,6 +385,8 @@ static grub_command_t cmd;
- 
- #ifdef DO_SEARCH_FILE
- GRUB_MOD_INIT(search_fs_file)
-+#elif defined (DO_SEARCH_PARTUUID)
-+GRUB_MOD_INIT(search_partuuid)
- #elif defined (DO_SEARCH_FS_UUID)
- GRUB_MOD_INIT(search_fs_uuid)
- #else
-@@ -327,6 +401,8 @@ GRUB_MOD_INIT(search_label)
- 
- #ifdef DO_SEARCH_FILE
- GRUB_MOD_FINI(search_fs_file)
-+#elif defined (DO_SEARCH_PARTUUID)
-+GRUB_MOD_FINI(search_partuuid)
- #elif defined (DO_SEARCH_FS_UUID)
- GRUB_MOD_FINI(search_fs_uuid)
- #else
-diff --git a/grub-core/commands/search_partuuid.c b/grub-core/commands/search_partuuid.c
-new file mode 100644
-index 000000000..e4aa20b5f
---- /dev/null
-+++ b/grub-core/commands/search_partuuid.c
-@@ -0,0 +1,5 @@
-+#define DO_SEARCH_PARTUUID 1
-+#define FUNC_NAME grub_search_partuuid
-+#define COMMAND_NAME "search.partuuid"
-+#define HELP_MESSAGE N_("Search devices by PARTUUID. If VARIABLE is specified, the first device found is set to a variable.")
-+#include "search.c"
-diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
-index 47fc8eb99..f516b584e 100644
---- a/grub-core/commands/search_wrap.c
-+++ b/grub-core/commands/search_wrap.c
-@@ -36,6 +36,8 @@ static const struct grub_arg_option options[] =
-      0, 0},
-     {"fs-uuid",		'u', 0, N_("Search devices by a filesystem UUID."),
-      0, 0},
-+    {"partuuid",	'p', 0, N_("Search devices by a PARTUUID."),
-+     0, 0},
-     {"set",		's', GRUB_ARG_OPTION_OPTIONAL,
-      N_("Set a variable to the first device found."), N_("VARNAME"),
-      ARG_TYPE_STRING},
-@@ -71,6 +73,7 @@ enum options
-     SEARCH_FILE,
-     SEARCH_LABEL,
-     SEARCH_FS_UUID,
-+    SEARCH_PARTUUID,
-     SEARCH_SET,
-     SEARCH_NO_FLOPPY,
-     SEARCH_HINT,
-@@ -186,6 +189,9 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
-   else if (state[SEARCH_FS_UUID].set)
-     grub_search_fs_uuid (id, var, state[SEARCH_NO_FLOPPY].set,
- 			 hints, nhints);
-+  else if (state[SEARCH_PARTUUID].set)
-+    grub_search_partuuid (id, var, state[SEARCH_NO_FLOPPY].set,
-+			  hints, nhints);
-   else if (state[SEARCH_FILE].set)
-     grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set, 
- 			 hints, nhints);
-@@ -206,8 +212,8 @@ GRUB_MOD_INIT(search)
- 			  GRUB_COMMAND_FLAG_EXTRACTOR | GRUB_COMMAND_ACCEPT_DASH,
- 			  N_("[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT] ...]"
- 			     " NAME"),
--			  N_("Search devices by file, filesystem label"
--			     " or filesystem UUID."
-+			  N_("Search devices by file, filesystem label,"
-+			     " PARTUUID or filesystem UUID."
- 			     " If --set is specified, the first device found is"
- 			     " set to a variable. If no variable name is"
- 			     " specified, `root' is used."),
-diff --git a/include/grub/search.h b/include/grub/search.h
-index d80347df3..7755645f6 100644
---- a/include/grub/search.h
-+++ b/include/grub/search.h
-@@ -25,5 +25,7 @@ void grub_search_fs_uuid (const char *key, const char *var, int no_floppy,
- 			  char **hints, unsigned nhints);
- void grub_search_label (const char *key, const char *var, int no_floppy,
- 			char **hints, unsigned nhints);
-+void grub_search_partuuid (const char *key, const char *var, int no_floppy,
-+			   char **hints, unsigned nhints);
- 
- #endif
--- 
-2.25.1
-
+> ---
+>   grub-core/disk/efi/efidisk.c | 10 ++++++++++
+>   grub-core/kern/efi/efi.c     | 13 +++++++++++++
+>   include/grub/efi/efi.h       |  5 +++++
+>   3 files changed, 28 insertions(+)
+>
+> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+> index f077b5f55..0b16c3868 100644
+> --- a/grub-core/disk/efi/efidisk.c
+> +++ b/grub-core/disk/efi/efidisk.c
+> @@ -387,6 +387,16 @@ static void
+>   enumerate_disks (void)
+>   {
+>     struct grub_efidisk_data *devices;
+> +  unsigned i;
+> +  grub_efi_handle_t *handles;
+> +  grub_efi_uintn_t num_handles;
+> +
+> +  /* Prior to enumerating, make sure all EFI devices are connected */
+> +
+> +  handles = grub_efi_locate_handle (GRUB_EFI_ALL_HANDLES,
+> +				    NULL, NULL, &num_handles);
+> +  for (i = 0; i < num_handles; i++)
+> +    (void) grub_efi_connect_controller(handles[i], NULL, NULL, 1);
+>   
+>     devices = make_devices ();
+>     if (! devices)
+> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+> index 18858c327..bdfff3dd0 100644
+> --- a/grub-core/kern/efi/efi.c
+> +++ b/grub-core/kern/efi/efi.c
+> @@ -95,6 +95,19 @@ grub_efi_locate_handle (grub_efi_locate_search_type_t search_type,
+>     return buffer;
+>   }
+>   
+> +grub_efi_status_t
+> +grub_efi_connect_controller (grub_efi_handle_t controller_handle,
+> +			     grub_efi_handle_t *driver_image_handle,
+> +			     grub_efi_device_path_protocol_t *remaining_device_path,
+> +			     grub_efi_boolean_t recursive)
+> +{
+> +  grub_efi_boot_services_t *b;
+> +
+> +  b = grub_efi_system_table->boot_services;
+> +  return efi_call_4 (b->connect_controller, controller_handle,
+> +		     driver_image_handle, remaining_device_path, recursive);
+> +}
+> +
+>   void *
+>   grub_efi_open_protocol (grub_efi_handle_t handle,
+>   			grub_efi_guid_t *protocol,
+> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+> index fc723962d..62dbd9788 100644
+> --- a/include/grub/efi/efi.h
+> +++ b/include/grub/efi/efi.h
+> @@ -32,6 +32,11 @@ EXPORT_FUNC(grub_efi_locate_handle) (grub_efi_locate_search_type_t search_type,
+>   				     grub_efi_guid_t *protocol,
+>   				     void *search_key,
+>   				     grub_efi_uintn_t *num_handles);
+> +grub_efi_status_t
+> +EXPORT_FUNC(grub_efi_connect_controller) (grub_efi_handle_t controller_handle,
+> +					  grub_efi_handle_t *driver_image_handle,
+> +					  grub_efi_device_path_protocol_t *remaining_device_path,
+> +					  grub_efi_boolean_t recursive);
+>   void *EXPORT_FUNC(grub_efi_open_protocol) (grub_efi_handle_t handle,
+>   					   grub_efi_guid_t *protocol,
+>   					   grub_efi_uint32_t attributes);
 
