@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nIHNn-0004D1-ON
-	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:44 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:50220)
+	id 1nIHO0-0004H0-W9
+	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:58 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:50260)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nIHNi-0004AH-JQ
- for grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:38 -0500
-Received: from [2607:f8b0:4864:20::f2c] (port=41839
- helo=mail-qv1-xf2c.google.com)
+ id 1nIHNt-0004Dv-Uj
+ for grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:50 -0500
+Received: from [2607:f8b0:4864:20::f33] (port=37395
+ helo=mail-qv1-xf33.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nIHNg-0008Ke-ME
- for grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:38 -0500
-Received: by mail-qv1-xf2c.google.com with SMTP id x3so793021qvd.8
- for <grub-devel@gnu.org>; Thu, 10 Feb 2022 13:53:36 -0800 (PST)
+ id 1nIHNp-0008Ll-VQ
+ for grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:49 -0500
+Received: by mail-qv1-xf33.google.com with SMTP id a19so6522253qvm.4
+ for <grub-devel@gnu.org>; Thu, 10 Feb 2022 13:53:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=GK7G928CE0+NxEzGBX5O3DLXmQLLHfkaOQ5X/5/hYDY=;
- b=nUaukAoRi3MgPK52BuEoGc7HfqpsktQEbUqMOEFUiwk6YA5NCnT+Bbv/WLE3SVqi+V
- GIppB8/43/EZo8jsP3yURr0jgNoZKueM0erC+iqXsw9GNMDu79volkt94AHNMlU+OfEz
- fub0dv2OUkawi/1inTS6CLuU1lygVOKr0CMScWsbrXdR2AZC0o+bsf88iAgAWBu9HsIV
- 0sdFNae6zQuecVv5iOwoIUXQzirSbLYOJ8RmpHgn9bSjFf4Itqh5WfUESH0FpLQDruui
- wFhEzvRwgTN8iBLTy2yAVA0TOS6Xz/OvqNhMX8bc2vXnRVpCEb+PIny0+CXpMmRuEwGG
- h5sA==
+ bh=PAr38Ou38V+VXREGl7ytJJeQJtgAPLa1eA0X/o/n7/E=;
+ b=zkGYlM66bnl3C0CWNbYMAsBmULq7hiYeG5CAeK74y5EFLmfQB0Yfc2Ar1aOjTEyDLj
+ KwjGdgCIyrm1tQHs3zAYZWFDFrV01orIsKuBU6hDLX9AGWr4K56ZpmK16Z8pP2FlVGRc
+ p5qmoF2uX1qohbm5E/32HyAtAGWQjeBJ2/FeTxcxiQ84xkuypPnokRCUnkDmyiXu8Zha
+ /EVY3nZzNN9QmZkD5zcgZsCX+v9XabyqUpBi9JHOV78PjyjzLVoq9VSUhODi08qu/N1P
+ TYSj6eOaKxLDAbqUtCraCePfvcTe/uWTbVMV4XPcIW5otg3HShlPtqM7GbM5ftBtEyoc
+ JkSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=GK7G928CE0+NxEzGBX5O3DLXmQLLHfkaOQ5X/5/hYDY=;
- b=b6XGd4xwn/I/NPysC1Asig85lYbO47Z9XGMCzOtPESPr2iav5VWbIjNAFfdlVGGjnu
- j6jyY3CrlnSSEsodQYFbLHY6MzMc/Q8x9BH1HiAzGheNObUvO5DmwM2XSFZ5JBsoxPnm
- IusY7KflJsa2rInL564FVh19TkVjVmYLPPxGTHvgDnktxYB9Ab8aedD7JWCNFF5Be5HL
- hHiUpZE96B/vJrCUekYwSX4Aey72Q/nYu4IO51yrF/CSIOKL0xTjGsFb3go7dJdlf0Fy
- cpnaT4lEe6aqZelLffL8FpDwWg8pYRrNl0zeU8wizn0R/rkCePdHbo80xxpZ7Wmnymxi
- Avvg==
-X-Gm-Message-State: AOAM53010tF3FjzxTD+Qa8koOLI4E07m0L8G44YGKVFRTqqTKDxd392B
- GKmoqKETB4qaS8iKS1s0wz3HZw==
-X-Google-Smtp-Source: ABdhPJzg3Fy3KVhf91idYa4dEeB68ukJ8t92gbyCK4JxAVNmI9HROfXq/Omj0YAVzWQResWe5ny0Rw==
-X-Received: by 2002:ad4:5dc5:: with SMTP id m5mr6512581qvh.68.1644530015768;
- Thu, 10 Feb 2022 13:53:35 -0800 (PST)
+ bh=PAr38Ou38V+VXREGl7ytJJeQJtgAPLa1eA0X/o/n7/E=;
+ b=GqmVXwBnH7QRY3R3963KJ/goR/RvV6yotej9CrZ6CyJIOvGxGY/PZ4M441wCOwAuCI
+ RqZf8aPjrfWq3Y/cOEbnSQ2ehHpMuxK6QMEH/iOTRgpoT7tUkufYhOPWBPhdWidIzHHj
+ P24cZtvboN9OZICBg29w9SiQ6l39jSdHzYoOXzs/fnN8k14yaiSkSsg0e55KrrJW+bJT
+ 8WCNeGMwym9eXxCLKRJeZIMPq4lmsinxLtTPh8i6FkNGBYbVidhPYdrRlQM3ah1biXTf
+ SCvY28tUp6h7iJJnlxvBEUjR/7P1Ii3yGzmQkG5YVn7GCODomEcF0nDuKvvt3JcxJVoT
+ LRfQ==
+X-Gm-Message-State: AOAM533r7wU/xwCbwHjlqi5bWmAWs8KcFgnTgyWxvIFVItp3h1uQdwv3
+ tyNqFHF7lFOZ+xLpDQAmoo/njw==
+X-Google-Smtp-Source: ABdhPJweIP0Wtit3MEecBEinP4rvK1A5rJiI1Qg7KDsdQ17TQ+YdarWQYukQ+I42KsxKKZO9rDWBbA==
+X-Received: by 2002:ad4:5bc8:: with SMTP id t8mr6636580qvt.118.1644530023982; 
+ Thu, 10 Feb 2022 13:53:43 -0800 (PST)
 Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id j15sm11740363qta.83.2022.02.10.13.53.31
+ by smtp.gmail.com with ESMTPSA id j15sm11740363qta.83.2022.02.10.13.53.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Feb 2022 13:53:35 -0800 (PST)
+ Thu, 10 Feb 2022 13:53:43 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 12/15] grub-shell: Add --verbose to mkrescue when $debug is
- greater than 2
-Date: Thu, 10 Feb 2022 15:51:29 -0600
-Message-Id: <34a61113c9d254acd8d1d3426c27740ceb908c3f.1644528774.git.development@efficientek.com>
+Subject: [PATCH v3 14/15] grub-shell: Use malta qemu-mips machine type instead
+ off non-existant indy
+Date: Thu, 10 Feb 2022 15:51:31 -0600
+Message-Id: <799fbdfd04be74545b726d9364739e74584197d5.1644528774.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1644528774.git.development@efficientek.com>
 References: <cover.1644528774.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f2c
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f33
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2c;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f33;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf33.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -81,28 +81,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Feb 2022 21:53:38 -0000
+X-List-Received-Date: Thu, 10 Feb 2022 21:53:50 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-shell.in | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ tests/util/grub-shell.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-index a1c7b9265..fe1cf768d 100644
+index 3e07b5679..3df74cbe2 100644
 --- a/tests/util/grub-shell.in
 +++ b/tests/util/grub-shell.in
-@@ -404,7 +404,9 @@ fi
- 
- if [ x$boot != xnet ] && [ x$boot != xemu ]; then
-     pkgdatadir="@builddir@" \
--    exec_show_error "@builddir@/grub-mkrescue" "--output=${isofile}" \
-+    exec_show_error "@builddir@/grub-mkrescue" \
-+	${debug:+$([ "$debug" -gt 2 ] && echo -n "--verbose")} \
-+	"--output=${isofile}" \
- 	"--override-directory=${builddir}/grub-core" \
- 	--rom-directory="${rom_directory}" \
- 	--locale-directory="@srcdir@/po" \
+@@ -119,7 +119,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     mips-arc)
+ 	boot=cd
+ 	qemu=qemu-system-mips64
+-	qemuopts="-M indy $qemuopts"
++	qemuopts="-M malta $qemuopts"
+ 	serial_port=arc/serial0/line0
+ 	console=
+ 	trim=1
 -- 
 2.27.0
 
