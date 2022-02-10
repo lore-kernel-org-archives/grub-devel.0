@@ -1,68 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nIHNC-00037d-UY
-	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:06 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:50012)
+	id 1nIHNH-0003M2-I6
+	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:11 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:50046)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nIHNB-00031x-CV
- for grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:05 -0500
-Received: from [2607:f8b0:4864:20::733] (port=46706
- helo=mail-qk1-x733.google.com)
+ id 1nIHNF-0003Fx-MS
+ for grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:09 -0500
+Received: from [2607:f8b0:4864:20::834] (port=34330
+ helo=mail-qt1-x834.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nIHN8-0008GN-CI
- for grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:04 -0500
-Received: by mail-qk1-x733.google.com with SMTP id 13so6347044qkd.13
- for <grub-devel@gnu.org>; Thu, 10 Feb 2022 13:53:01 -0800 (PST)
+ id 1nIHND-0008Gw-Kc
+ for grub-devel@gnu.org; Thu, 10 Feb 2022 16:53:09 -0500
+Received: by mail-qt1-x834.google.com with SMTP id g4so6317733qto.1
+ for <grub-devel@gnu.org>; Thu, 10 Feb 2022 13:53:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=5eU6cMqIjjrR8XurzEPiyg9J+N76tPCGqbGMDYKDy24=;
- b=5Y127hmdJ/R6jaYsvsJ2vq/Mfz7PmZQLY9J5rNSIUvcMdQoNbYuSeRH6YH5mKEXQQZ
- kVMY9nX1zq+DnaUad8oF3eeh4OTszXgFd4AjjZ+/cE5+4DmWVsRYEKcbYcGT5P7c4uzQ
- nklp6EcScCxJ52x4ofAUzzaHaG0qHIjG7P2+rMj9z8fOd6ZXfg4HYUUsn/GL2+iiy85K
- ttDPAKKhleLw1d7uFJ9Zhp5hFFOa6Nn8Hf49vvoRNZ6SV2HAbyAJg7/R0+6dXEj1yI1M
- VvN8h8wQ+aORdzN//hEoXofy8iTWt8853eaKGePmi7IgsboBIhOHhhZVD7rQCfYSKTVH
- k1Kw==
+ bh=93mJC6Xl2/sfk/o891czwh4i/O3GRgRqcES/G21wYog=;
+ b=CKphy6aocdIUEc4v881IjXDNiyz1vrhttAW0DPu+pARSVVW5RW1zuaqDCZsKrGOWyS
+ NUAONcbidrkUYRqPMkvzGEedYedKNLyr/tEJ+TZwsBkVMEql6FlWFJleSwq2Hl9NLv6s
+ 2TLYuU3wGfdQCQHkh+q0NLI/8cWFJXtGCqHdvUWYTwTFsMq/R1RyqSeMcTq/Rqnnj18U
+ 2oJSPsHLA3HTgDE2aloV52NlQJaD6TcNuyIj7nSNR9QchLC+tAXhytTuCutCXRtSfskh
+ VNOYPxdvtV+ZZRwFhWNpDe/ePl9gJnskieorQt1YdPFNNSAYkGZ1Afej8aJP7PrdBtgC
+ R5sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=5eU6cMqIjjrR8XurzEPiyg9J+N76tPCGqbGMDYKDy24=;
- b=54ojporSjZe3DlUbp6Lb0vBRe7LPbARc5ok9heVh77YReZj9AMMdOePlb2NsGPaAMj
- X+2xBP/7qOpfRQNordt/7ucYQooNkIvM38sCyfrAQZ+LEUQKYPEjnpZAhE02xmI1O9dj
- JRdFe37h+LdGgl42Hy7uGGql8ph8wb50UPuCCTznJ5wc+EtfFx8+I5TTfb+M4WAVcfQg
- RPNMFUoPuQrWfQGDz5mnWrmHtuM0v5K9xiDU6Fo6qlDYcHTY3fGTBUnozgByOxC3RKnM
- iPMKVSdTQctbMn4U510NNnU517AWQG9lOGzwgH7VOSz3z5o865R2nVh6S64KTAhJ0bSc
- iWaA==
-X-Gm-Message-State: AOAM532vUGwxd+mUk63+QwXBjtN6EhdcniY9yySJUK1M6MmP5GKePEq6
- Y15KuoLe07yWPnWUKW+HdXkUXKeWJxPneA==
-X-Google-Smtp-Source: ABdhPJxSJwJ4YLiOexnXgKrdcISJyXQHmvXQB5D3fqxu02eWHNjQaY10AKyBQgNJw3ARKZzAahezog==
-X-Received: by 2002:a05:620a:2415:: with SMTP id
- d21mr4898901qkn.654.1644529981479; 
- Thu, 10 Feb 2022 13:53:01 -0800 (PST)
+ bh=93mJC6Xl2/sfk/o891czwh4i/O3GRgRqcES/G21wYog=;
+ b=J+G6B7W5zE6ctx83zL21e1EjHMiY3QFp+iKz5IFpXuIbzNsKXCOioZieGqTBVTg9Ku
+ vaLx8YHKn81X6YMHiTS010qfM7IsWk0ITq24UjSu1eEL8QIQslaY0whcCihN+/fJpunt
+ btDil1LYmc/QCrP+Fvm1TU+VFGcQir2SG147pVkKkIfIfJvwARObaCSGPbyM9iVLV+9e
+ UAjH2Km4lj3/NJE7rMtYUpSMrfrYXod8/6Bv2gwNdjV1fcTTrF5ZrasemcJIy46a9TLC
+ ADHb5z77MfcOM9us8SikIKMqwe3QSUAIVac7mkHWlwMzJosPk0ywjojDJSbBSUnMeeHB
+ IrNw==
+X-Gm-Message-State: AOAM533iZ8hIzXjOsNSy2VonaEefR3fb+cBolm+UnbWsTujE0BY/Kld1
+ v/gCG2a851tXu7Glknfq6kVbnw==
+X-Google-Smtp-Source: ABdhPJyA8RJoP/mBfgMhLb/QE/6mEiBQ3jq0kvHDvYSv5D8sLVK7w6mEJNZIN8S1JbliZNj4uK/6TQ==
+X-Received: by 2002:ac8:5dd0:: with SMTP id e16mr6392378qtx.521.1644529986863; 
+ Thu, 10 Feb 2022 13:53:06 -0800 (PST)
 Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id j15sm11740363qta.83.2022.02.10.13.52.58
+ by smtp.gmail.com with ESMTPSA id j15sm11740363qta.83.2022.02.10.13.53.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Feb 2022 13:53:01 -0800 (PST)
+ Thu, 10 Feb 2022 13:53:06 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 06/15] grub-shell: Add grub output logfile with grub-shell
- --debug
-Date: Thu, 10 Feb 2022 15:51:23 -0600
-Message-Id: <9be47ff0556e02b698aa5d5fb92fd211d8057b0f.1644528774.git.development@efficientek.com>
+Subject: [PATCH v3 07/15] grub-shell: Set exit status to qemu exit status
+Date: Thu, 10 Feb 2022 15:51:24 -0600
+Message-Id: <65e3da9c18995ba0247f4923b578f982fa200c3a.1644528774.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1644528774.git.development@efficientek.com>
 References: <cover.1644528774.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::733
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::834
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::733;
- envelope-from=development@efficientek.com; helo=mail-qk1-x733.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::834;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x834.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
@@ -82,60 +80,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Feb 2022 21:53:05 -0000
+X-List-Received-Date: Thu, 10 Feb 2022 21:53:10 -0000
 
-This allows seeing full qemu output of grub-shell, which can be invaluable
-when debugging failing tests.
+This allows us to test if unexpected output in test scripts is because of a
+bug in grub, because there was an error in qemu, or qemu was killed due to a
+timeout.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-shell.in | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ tests/util/grub-shell.in | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-index 8c6ed76d7..f52aeb068 100644
+index f52aeb068..3ba539c70 100644
 --- a/tests/util/grub-shell.in
 +++ b/tests/util/grub-shell.in
-@@ -379,6 +379,9 @@ echo "${halt_cmd}" >>${cfgfile}
+@@ -498,6 +498,12 @@ copy_extra_files() {
+     done
+ }
  
- test -z "$debug" || echo "GRUB script: ${cfgfile}" >&2
- test -z "$debug" || echo "GRUB testcase script: ${tmpfile}" >&2
++setup_qemu_logger() {
++    cat < "$work_directory/qemu-pipe" | tr -d "\r" | tee "${goutfile}" | do_trim &
++}
 +
-+goutfile="$work_directory/grub-qemu.log"
-+test -z "$debug" || echo "GRUB output log: ${goutfile}" >&2
- test -z "$debug" || echo "Boot device: ${boot}" >&2
- 
- isofile="$work_directory/grub.iso"
-@@ -502,7 +505,7 @@ if [ x$boot = xnet ]; then
++ret=0
++mkfifo "$work_directory/qemu-pipe"
+ if [ x$boot = xnet ]; then
+     netdir="$work_directory/netdir"
+     mkdir -p "$netdir"
+@@ -505,7 +511,8 @@ if [ x$boot = xnet ]; then
      cp "${cfgfile}" "$netdir/boot/grub/grub.cfg"
      cp "${source}" "$netdir/boot/grub/testcase.cfg"
      [ -z "$files" ] || copy_extra_files "$netdir" $files
--    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic  | cat | tr -d "\r" | do_trim
-+    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic  | cat | tr -d "\r" | tee "${goutfile}" | do_trim
+-    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic  | cat | tr -d "\r" | tee "${goutfile}" | do_trim
++    setup_qemu_logger
++    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic > "$work_directory/qemu-pipe" || ret=$?
  elif [ x$boot = xemu ]; then
      rootdir="$work_directory/rootdir"
      grubdir="$rootdir/boot/grub"
-@@ -521,18 +524,19 @@ elif [ x$boot = xemu ]; then
+@@ -524,12 +531,18 @@ elif [ x$boot = xemu ]; then
      [ -z "$files" ] || copy_extra_files "$rootdir" $files
      roottar="$work_directory/root.tar"
      (cd "$rootdir"; tar cf "$roottar" .)
--    @builddir@/grub-core/grub-emu -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" | tr -d "\r" | do_trim
-+    @builddir@/grub-core/grub-emu -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" | tr -d "\r" | tee "${goutfile}" | do_trim
+-    @builddir@/grub-core/grub-emu -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" | tr -d "\r" | tee "${goutfile}" | do_trim
++    setup_qemu_logger
++    @builddir@/grub-core/grub-emu -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" > "$work_directory/qemu-pipe" || ret=$?
      test -n "$debug" || rm -rf "$rootdir"
      test -n "$debug" || rm -f "$roottar"
  else
--    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} | cat | tr -d "\r" | do_trim
-+    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} | cat | tr -d "\r" | tee "${goutfile}" | do_trim
+-    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} | cat | tr -d "\r" | tee "${goutfile}" | do_trim
++    setup_qemu_logger
++    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} > "$work_directory/qemu-pipe" || ret=$?
  fi
++
++wait
++rm -f "$work_directory/qemu-pipe"
++
  if [ x$boot = xcoreboot ]; then
      test -n "$debug" || rm -f "${imgfile}"
  fi
- test -n "$debug" || rm -f "${isofile}"
+@@ -537,6 +550,6 @@ test -n "$debug" || rm -f "${isofile}"
  test -n "$debug" || rm -rf "${rom_directory}"
--test -n "$debug" || rm -f "${tmpfile}" "${cfgfile}"
-+test -n "$debug" || rm -f "${tmpfile}" "${cfgfile}" "${goutfile}"
-+
- exit 0
+ test -n "$debug" || rm -f "${tmpfile}" "${cfgfile}" "${goutfile}"
+ 
+-exit 0
++exit $ret
  
  
 -- 
