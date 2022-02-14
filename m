@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nJSHN-0007V2-U7
-	for mharc-grub-devel@gnu.org; Sun, 13 Feb 2022 22:43:57 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:57686)
+	id 1nJSHR-0007dY-3B
+	for mharc-grub-devel@gnu.org; Sun, 13 Feb 2022 22:44:01 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:57702)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nJSHN-0007Te-6O
- for grub-devel@gnu.org; Sun, 13 Feb 2022 22:43:57 -0500
-Received: from [2607:f8b0:4864:20::833] (port=38626
- helo=mail-qt1-x833.google.com)
+ id 1nJSHP-0007aH-RP
+ for grub-devel@gnu.org; Sun, 13 Feb 2022 22:43:59 -0500
+Received: from [2607:f8b0:4864:20::f2c] (port=37859
+ helo=mail-qv1-xf2c.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nJSHK-0005ZC-7q
- for grub-devel@gnu.org; Sun, 13 Feb 2022 22:43:55 -0500
-Received: by mail-qt1-x833.google.com with SMTP id r14so14439978qtt.5
- for <grub-devel@gnu.org>; Sun, 13 Feb 2022 19:43:53 -0800 (PST)
+ id 1nJSHN-0005ZO-TR
+ for grub-devel@gnu.org; Sun, 13 Feb 2022 22:43:59 -0500
+Received: by mail-qv1-xf2c.google.com with SMTP id a19so13846928qvm.4
+ for <grub-devel@gnu.org>; Sun, 13 Feb 2022 19:43:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=eWGkf9u0/qTSyz0JqcTXBQGhTZ+5SxJbhetfm5WUzro=;
- b=Y3/XZ00A00B8OtqOyJimxyzk3Ryxq/xyLlYRgbBTzSSZ30YvGj4Yr1QgyOE7IUYZKk
- OeGG3LxX84RqPMNSlXE0i7W6nx/ePVqc2uMuTMLA4fRLpr9fy6Hj82tXk5q/q/R2yS+T
- jwtw1e7ebhwT53eBXL95pefnVDAgoX+DUpMnFtGm/NG1LUjkOJb0+FlIVLleUJs9Yp9C
- 9NoOyFA/0c6VC2Os0kngn01yPH9XJPqrCxAPAw3Q7pV0IB6IdlGbWeTuM/9IaZuTHHuI
- RakPLhs6FvYW2WwOBVwTDXgNlIMqng305DtmC24r19vhSGJfDFsaVsKgBZyy2ZuARFG0
- kShA==
+ bh=05eYYbQZwM9uRzjK1X7SyBO7/quRNGs+cBtQx55wCAw=;
+ b=3o9rD/SlJh+2iQmVhNK8j6v9QjBhLHdNeRxpWQWbk1nz2JuFFhoaZXEYR0J94zCBSe
+ YvtKp/fszdZyRns7c6hPKE3FCPh81X9gNDjjIuJLKlZDSzVdHpTdZmNfSiYEhWweS68l
+ 2f2YUt3LAwo0IYZsV9M4yOqzVEdEPCyOqCvjh1aiRKtKmhHMmzjUmvXxPwjWHkAz57kF
+ m/qhefF9GBHxmPn4Bafoz2KiyZEEcBAU9+wuaPHnMTlsCpPo0w5XMJyQ2jgUJYkr8xyB
+ E/qPn0CNBOQ09M6jy6fZpIBMW6FGElDbeimoWITgptU+N/pYeaRBVsCDY/BGQJHTDvv5
+ NYbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=eWGkf9u0/qTSyz0JqcTXBQGhTZ+5SxJbhetfm5WUzro=;
- b=qJopYOOmV+Kyr2LZlSREtCxmsLII9vMwUc0wTje0ZibEJT2/mAFCHHbhA+wY+Efvkh
- Ta7OgFxnmx7h4bAQaXbBODz4PZvPbcUMfBu90yT+6QGK2KddFV9T5Gdwc8rN+Gk1MT0T
- m6769GWcul1HPCmvNqTOeEjv11QnteOqXVwptiDkFaRGAHkeGae+CUMto40ks4VaVR5s
- RuXbsuEeuqfSBZ0mQQbovq94eIU8swr94c+R3Hjq3s/Cxs38lxtJuwevyUOLLZpIO0wF
- O20j2fY5iJcWFvDH9Y0JW/dzrdsA14tY3XcI0ZeTVsGwWY7hKPoiaotaYr6gXUjwZebl
- nYWg==
-X-Gm-Message-State: AOAM532VhHfp+EQj+LP/gYfC/cQpFmqAuSQ5JOfEJgt5GETEu6pwD6To
- ZA4QdmHKGANjiEe+cJqflYyDgA==
-X-Google-Smtp-Source: ABdhPJwGQZjOlc7Btp1Po2ruk1sK7AccdImJAXVSA9eH/z4TAV/u9qteI3Qg8Voy9Q32czwQUEa9Eg==
-X-Received: by 2002:ac8:5906:: with SMTP id 6mr8047976qty.663.1644810233468;
- Sun, 13 Feb 2022 19:43:53 -0800 (PST)
+ bh=05eYYbQZwM9uRzjK1X7SyBO7/quRNGs+cBtQx55wCAw=;
+ b=VhG8s/HKA9977nPcgtPc/x3D2AJiD/tYof+A/a3gPpwhHSPbsuhr+gVoDC5VQrjMvD
+ MryoUV4NJvVphu/WAXLfAQV1v3EPhbGG6dSYIQono6UZLxVUUZXoa/4sS6UY2bVjrTuQ
+ AvZIy8G+3P/T0NuRtvo77Ot95xHOWViLmDXBoQwJlksvIsdnkxpIk2u4D+abhoqesIlh
+ V/nfo+9QrV9p0IZ0oqmEEBO13Xe5kBhrZ4BYb1p82Ymyk728fiYo6Mwne8WmsdOHLgTb
+ J7ZFyBLkzY5WMdmz7ewlSEdNCf+AzAsaVyoGSyQDfgXeWs6neyGYM9WcUoxtzvp575VY
+ S8OA==
+X-Gm-Message-State: AOAM531Uv5ZN5IL9LBCgGfiup/1XnSmuhFQi2a1pdABqoTHTQO+Ec9UY
+ 41/GMlsinWvnkJUuBHQEJzvYUg==
+X-Google-Smtp-Source: ABdhPJw7/+6GlvxvuyQ9Kb0eiDaHB9/c9BSMtn7nbJucs5HURpN+M1fx+sHDoR4OYOK22kJ+6UPMYA==
+X-Received: by 2002:a05:6214:765:: with SMTP id
+ f5mr8181878qvz.23.1644810237153; 
+ Sun, 13 Feb 2022 19:43:57 -0800 (PST)
 Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id z19sm17755800qtj.77.2022.02.13.19.43.47
+ by smtp.gmail.com with ESMTPSA id z19sm17755800qtj.77.2022.02.13.19.43.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Feb 2022 19:43:49 -0800 (PST)
+ Sun, 13 Feb 2022 19:43:56 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Peter Jones <pjones@redhat.com>, Robbie Harwood <rharwood@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/8] gdb: If no modules have been loaded,
- do not try to load module symbols
-Date: Sun, 13 Feb 2022 21:42:39 -0600
-Message-Id: <af2e061ae1c4729cf88a5e4307613f6385b022da.1644738995.git.development@efficientek.com>
+Subject: [PATCH 3/8] gdb: Do not lazy load module symbols
+Date: Sun, 13 Feb 2022 21:42:40 -0600
+Message-Id: <b3b7bd24f786f9edc1d8c17632f0b5a420baf36a.1644738995.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1644738995.git.development@efficientek.com>
 References: <cover.1644738995.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::833
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f2c
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
- envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2c;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2c.google.com
 X-Spam_score_int: -2
 X-Spam_score: -0.3
 X-Spam_bar: /
@@ -82,32 +82,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Feb 2022 03:43:57 -0000
+X-List-Received-Date: Mon, 14 Feb 2022 03:44:00 -0000
 
-This prevents load_all_modules from failing when called before any modules
-have been loaded. Failures in GDB user-defined functions cause any function
-which called them to also fail.
+When loading module symbols, tell GDB to load them all right away. GDB by
+default will lazy load symbols as needed in the background. However, this
+process will output to GDB's stdout some messages. This fixes a bug where
+output from the loading process gets printed to the .segments.tmp file
+causing gmodule.pl to write a bad .loadsym.gdb that GDB chokes on.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ grub-core/gmodule.pl.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index b0e8d1ed1..3a0593610 100644
---- a/grub-core/gdb_grub.in
-+++ b/grub-core/gdb_grub.in
-@@ -64,7 +64,9 @@ define load_all_modules
- 		dump_module_sections $this
- 		set $this = $this->next
- 	end
--	match_and_load_symbols
-+	if (grub_dl_head != 0)
-+		match_and_load_symbols
-+	end
- end
- document load_all_modules
- 	Load debugging information for all loaded modules.
+diff --git a/grub-core/gmodule.pl.in b/grub-core/gmodule.pl.in
+index 78aa1e64e..c74eedf4a 100644
+--- a/grub-core/gmodule.pl.in
++++ b/grub-core/gmodule.pl.in
+@@ -11,7 +11,7 @@ use strict;
+ while (<>) {
+ 	my ($name, %sections) = split;
+ 
+-	print "add-symbol-file $name.module";
++	print "add-symbol-file -readnow $name.module";
+ 
+ 	open (READELF, "readelf -S $name.mod |") or die;
+ 	while (<READELF>) {
 -- 
 2.27.0
 
