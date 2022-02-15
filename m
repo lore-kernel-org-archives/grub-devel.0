@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nJxWc-0002MQ-6a
-	for mharc-grub-devel@gnu.org; Tue, 15 Feb 2022 08:05:46 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53240)
+	id 1nJxWe-0002PY-Dx
+	for mharc-grub-devel@gnu.org; Tue, 15 Feb 2022 08:05:48 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53236)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1nJxWa-0002LZ-IW
+ id 1nJxWa-0002LR-3N
  for grub-devel@gnu.org; Tue, 15 Feb 2022 08:05:44 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:39561)
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:51462)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1nJxWV-0002Lk-Ui
+ id 1nJxWW-0002Lh-3n
  for grub-devel@gnu.org; Tue, 15 Feb 2022 08:05:42 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
  s=mimecast20190719; t=1644930338;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=9C47//3Yxr7c6tJhPCE/pEkU2qc5gbA3Ic5er87ZiMc=;
- b=JO5mSRgJKPTHXDf3PSDQx5NviW/JtMjqckBdWihHeEFTZXTbBErIo9vb6xMVzLgN/7GeMh
- w5ZJiz+iHHQSRsHCQhMGvgFDmetTzIJUXrQThIPqYHNtTtR4DPD+7Shfa8oCcWynAhGpkl
- Ux/RbwE4ac82VFr8tWElo/BFhetrRr8=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=0YuKpFrtftt6rCmiya0prRj5AhWpJ9mrz/WUXTvASfI=;
+ b=a+YzJZ0b+bUIy3WchINyHXhgMT/yHx7e+lu5C/HX0tj2n/zCM8TzraZbthhT57s4MqoRuc
+ GlA1m5JdlhmsfHxIANkXXcusXyYTsHEgpCdQXd6znUsKZfpXYt5Sbm8K6Rslon+7ynOOJr
+ LhR24gSbCIriZqFf3VtXVkWmloh1iLw=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-84-ViNaIRyaOV2IA6slxl56Ig-1; Tue, 15 Feb 2022 08:05:32 -0500
-X-MC-Unique: ViNaIRyaOV2IA6slxl56Ig-1
-Received: by mail-wr1-f69.google.com with SMTP id
- e1-20020adfa741000000b001e2e74c3d4eso8289897wrd.12
- for <grub-devel@gnu.org>; Tue, 15 Feb 2022 05:05:31 -0800 (PST)
+ us-mta-70-m2LPFrOjNJ6Obnl6QURapw-1; Tue, 15 Feb 2022 08:05:37 -0500
+X-MC-Unique: m2LPFrOjNJ6Obnl6QURapw-1
+Received: by mail-wr1-f71.google.com with SMTP id
+ w26-20020adf8bda000000b001e33dbc525cso8286293wra.18
+ for <grub-devel@gnu.org>; Tue, 15 Feb 2022 05:05:37 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=9C47//3Yxr7c6tJhPCE/pEkU2qc5gbA3Ic5er87ZiMc=;
- b=t8k7l1y/rFUR5a/KUIl3pKSbxDRncy+9o2e2BP8b64NL4ktKeVuOp4MQ4vmn+V9so8
- mV1v359WIlPrYMCiHkNjRl881pASKJMG1SwbY1auIG1ZZ2gkP2QcdjG51LUsK2SQc6G7
- tf+4SBSpaTxYlTrxq3+g4dogQMjXPjA1W11vmzV0dLjLFitejabzXlUM6m7qMLy1frl2
- kzrFZiy2hefWETpbcC7fdUactqb/BfpJm+3cPYIWHjp2A0bzzv8/rjxqHfTyXuQNt7UO
- Bx3U9zw2/9P6VKxpnMjQAhFWMa5LZCcLCsWdZbOFYkMFHfUq1np3nJKngF6IQ3VSD5JH
- Esvw==
-X-Gm-Message-State: AOAM531S53fOjoKL3ck6pIKDXuQcauniTiW5aHujqI9Vowayd9T45IAX
- dgT7ZJwKBlfUbzIOSzphfRGVPzZ+7hhUFeRhpxw1KH4wMWkhJIyWyvxtAMlox924kKZlbHC7iHg
- yR1HE2VQ+HQB+peAxBSSPsKq9IngcKI/8KuduIxnRFdnQL+aG6eyaa0hzzIbRJJM=
-X-Received: by 2002:a05:600c:1506:: with SMTP id
- b6mr3156434wmg.30.1644930330588; 
- Tue, 15 Feb 2022 05:05:30 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJwsNQKp8pEIeP+KmCXzEtkltj8gQosfTIgdLe8nQriyxPN8li+GMb4cO1qu0P60qOjvyW21pg==
-X-Received: by 2002:a05:600c:1506:: with SMTP id
- b6mr3156410wmg.30.1644930330236; 
- Tue, 15 Feb 2022 05:05:30 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=0YuKpFrtftt6rCmiya0prRj5AhWpJ9mrz/WUXTvASfI=;
+ b=2MyONbH+DGCO6yJi4/5fNsKqqs4TdudC73/z0wNOGE6Z3tVx9S3gQ4XYVS/p6zLtR0
+ nlBEOWoFc/uJ0RxDd2DJZaeeAOrsg+BoLHzpQo+X+QlSqMBG1uX0YZe3yuA/BQ6ijtcI
+ flCEe97sSFJZ3vUStQDhKxS4vHFNHuz70+E2CPDirejGcewdr0jgVhAxfL/4cPTW58oe
+ 3iWswuxhkuPo/EM9bWK+vBbZjO/r/ToIRhtbCmydYPBpfq6DmGEaYjhlGGeW5GCu3maP
+ 6P9L0vlRYKhXD8JaCCG/OSN6IMbcYuLiWCpsi2NLRNXLMi0FuoforTftSGC4s8Clp7dQ
+ Qcng==
+X-Gm-Message-State: AOAM533VSLpP4uwCpOO4nPAo4La0JSTHR7/B4U2LFx0JZ7A8/O/C2rvi
+ JSI5UiESTfT2fN8yQoaTQYE3Yy+jit1Nfy5QrfEtxyQZ/g6L+FahbHPl+1dMYrM85dOxGFRqoPi
+ H0uvNhuagQYnTIoYDLNdNh7yHWGHjnmh9Lkzjj/8QcbxejOa+uR8Kr+xZ+EPvgpM=
+X-Received: by 2002:a7b:c3d9:: with SMTP id t25mr3065602wmj.63.1644930333846; 
+ Tue, 15 Feb 2022 05:05:33 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJzWfz81/KITANflKsiaQ/QlerYzR7Uh0IxRgkvGJub89ZRT+99fpzVNmNgNsqljRx7lPl7Jlw==
+X-Received: by 2002:a7b:c3d9:: with SMTP id t25mr3065475wmj.63.1644930331842; 
+ Tue, 15 Feb 2022 05:05:31 -0800 (PST)
 Received: from t590.redhat.com (lfbn-gre-1-180-51.w90-112.abo.wanadoo.fr.
  [90.112.144.51])
- by smtp.gmail.com with ESMTPSA id x11sm14919094wmi.37.2022.02.15.05.05.29
- for <grub-devel@gnu.org>
+ by smtp.gmail.com with ESMTPSA id x11sm14919094wmi.37.2022.02.15.05.05.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Feb 2022 05:05:29 -0800 (PST)
+ Tue, 15 Feb 2022 05:05:30 -0800 (PST)
 From: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
 To: grub-devel@gnu.org
-Subject: efi: new 'connectefi' command
-Date: Tue, 15 Feb 2022 14:05:20 +0100
-Message-Id: <20220215130522.88835-1-rmetrich@redhat.com>
+Cc: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
+Subject: [PATCH v3 1/2] lsefi: fixed memory leaks
+Date: Tue, 15 Feb 2022 14:05:21 +0100
+Message-Id: <20220215130522.88835-2-rmetrich@redhat.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20220215130522.88835-1-rmetrich@redhat.com>
+References: <20220215130522.88835-1-rmetrich@redhat.com>
 MIME-Version: 1.0
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rmetrich@redhat.com
@@ -91,17 +92,29 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 15 Feb 2022 13:05:44 -0000
 
-This set of patches fixes a memory leak in 'lsefi' command and
-introduces a new 'connectefi pciroot|scsi' command which recursively
-connects the corresponding EFI handles.
-This is required on VMWare with efi.quickBoot enabled when chainloading
-to grub on the harddisk from a network boot, otherwise none of the hard
-disks are found (and sometimes the hard disk is found but not the
-underneath partitions).
+Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
+---
+ grub-core/commands/efi/lsefi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-This is closely related to the following patchset:
-[PATCH v3 1/2] search: fixed bug stopping iteration when --no-floppy is used
-[PATCH v3 2/2] search: new --efidisk-only option on EFI systems
-
+diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/efi/lsefi.c
+index d1ce99af4..b1f2d4695 100644
+--- a/grub-core/commands/efi/lsefi.c
++++ b/grub-core/commands/efi/lsefi.c
+@@ -136,8 +136,12 @@ grub_cmd_lsefi (grub_command_t cmd __attribute__ ((unused)),
+ 			 (unsigned) protocols[j]->data4[7]);
+ 	}
+ 
++      if (protocols)
++	grub_efi_free_pool (protocols);
+     }
+ 
++  grub_free (handles);
++
+   return 0;
+ }
+ 
+-- 
+2.34.1
 
 
