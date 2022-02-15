@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nK2hS-0006XY-2p
-	for mharc-grub-devel@gnu.org; Tue, 15 Feb 2022 13:37:18 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:57006)
+	id 1nK2hT-0006aR-6J
+	for mharc-grub-devel@gnu.org; Tue, 15 Feb 2022 13:37:19 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:57028)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nK2hP-0006Tt-Ns
- for grub-devel@gnu.org; Tue, 15 Feb 2022 13:37:15 -0500
-Received: from [2607:f8b0:4864:20::82e] (port=36661
- helo=mail-qt1-x82e.google.com)
+ id 1nK2hR-0006Vu-HA
+ for grub-devel@gnu.org; Tue, 15 Feb 2022 13:37:17 -0500
+Received: from [2607:f8b0:4864:20::82a] (port=41951
+ helo=mail-qt1-x82a.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nK2hN-0006vC-HC
- for grub-devel@gnu.org; Tue, 15 Feb 2022 13:37:15 -0500
-Received: by mail-qt1-x82e.google.com with SMTP id z1so19471246qto.3
- for <grub-devel@gnu.org>; Tue, 15 Feb 2022 10:37:04 -0800 (PST)
+ id 1nK2hN-0006vH-IG
+ for grub-devel@gnu.org; Tue, 15 Feb 2022 13:37:17 -0500
+Received: by mail-qt1-x82a.google.com with SMTP id q20so347084qtw.8
+ for <grub-devel@gnu.org>; Tue, 15 Feb 2022 10:37:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=iNRJ5oc6VZLS2RtAtcttaI64Iv6fsVKLcxE4PSXYO/Y=;
- b=AbJhkUjcOhTK7VZ/97GyxoWrhOqAM1U3JfoQ95GW1C37qPubZXOuSZ/7IA3A5lmPqN
- oh3J0PQW3Qlm0A9H5cY7uv1ZnIat7nYOfWs8pgWggjJ2YNLP/CeWP4OMN/r0g/FQmHpA
- 67bYhVP+DzMXljxeBAPBi4sfVAjer4RqXQVjX23hm1UxmhH+K6jTPzk4KCpcDdZUWp6Z
- C9ARAvOtCKAmEJxYHvF8dqJ2cWn+67BIboGa37SNdWni2dTUPyY3nRb9GNj8OgzHLFWf
- Dzr7HkXPbH64m3zJCI5ucnvbpNlMuNr5zcDHc3drcDOHbU5bdAcG3tgmm9YjbHBYxG+K
- mmEA==
+ bh=FKnDjWSxykIfCnFDYoh0gysamua2sa33M8PmZZEqRq0=;
+ b=mWzC/w57zk6eBDHOMtWAiR3M0UJddoV4YB9aPvfjSxvHe0lRQv0SzvYc5bUpcZQT8h
+ G5sUOYHC21qxxBz0LaR4Mqc3DK2sVIRqVHzOw1f36KoN1sehZiEdITidhTQ0FX9T7IFH
+ 5KVRaNlML23NET4363z8Q+JeRVnG9qYH74SnkUMJGp0eqDn0vOcj6BNDSmos3XP+8/VP
+ 6xytMKkZbGKkqkx59P+PL+Fkr7eM9cLA/WWirgg+f2M5CSGP5pK73KPXR+evtLpNNvYT
+ IGSuDQmbnNj9N9ybnEu9/tEKAq5gUPC972I/3H1ZoPSWuJB6aMENKsdt9cNmY9z0GtTW
+ QQwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=iNRJ5oc6VZLS2RtAtcttaI64Iv6fsVKLcxE4PSXYO/Y=;
- b=A6xdgYIUw4aMnigP92Dti3pnlE50C3IueL2T4xtxh4nHr6f7qiatnORUHYalmxIzXP
- S4pU7u99w5JnrH0SujF90qitKCJ8OarRFzysUHNf/bgz3HkpszNJ2kglH40PQaOp9Grk
- niBKTURfUnEDk6oAVOpO6j2R2p/cWbGNnhYmHUrhzgcntmmw5FLwtRwtzN/xorsHnA2Z
- 7G4pdA3D+EXaaXACj2PKfhDwjvCgWhHJ83RaS41iDI7x6iNA0GuiuD4exa4brb9OD4t3
- wEEMDBRzN8DGdgSmTVDXmhWh6yaV9KbQifRSev7qh8zvY0s+rY73yTWvkoWSekVOo2KE
- GA2A==
-X-Gm-Message-State: AOAM532mdX3WJM97lMT7jleAynxn/AewsLoXwPOHOmK7R7RVcUjWZ9Ap
- Cf9fERWUl67jPfh5xHRvhWyZ7Zw6QfqcFA==
-X-Google-Smtp-Source: ABdhPJzaHWtaLXa4Fp/j87cxe2qhplNy0w5/BhuUTX7aWQv/s/vuV4Zb3WA2a9ppaoyHC6GK5Y9Y3w==
-X-Received: by 2002:a05:622a:95:: with SMTP id
- o21mr343367qtw.684.1644950223048; 
- Tue, 15 Feb 2022 10:37:03 -0800 (PST)
+ bh=FKnDjWSxykIfCnFDYoh0gysamua2sa33M8PmZZEqRq0=;
+ b=uXVFcglarzNPpLI5Rub1NT3zrOF0tQXF/unMGuzThM67wYwH5brE6HVgs646pPLaYa
+ f4aLVYvJHzgnzzArTMuLEtyb3JkshBlRNzJACTq08R1VeDYdioIbg7XsTYh7hJqtexua
+ KK7caeuTNbNBNdFf2hSNh0Q0gmUYz7aY85+nS75y70dJ3vr4IoNWOgAHUpC8RlQJDsF+
+ QHtnFKq9QSGFiPIKUiWZWgB8zqjS6eIRJjJK2/uZmM3VN0pR4hNTlKpdB+6j/o/VHC2E
+ v08ruEiMz4xb2bKwIZGYgD4MDHkOgvWfgj20XRNf5HNPRtp+z2hJFA4Wfxji3OwYqpUQ
+ QfWw==
+X-Gm-Message-State: AOAM532Be7VmU27HHM8XeyyMpKSYDa7kR1IizVwxb6ijEanPSCqDqFaR
+ ZdO0IiHcnXGIy4yFtO1MP+yrOA==
+X-Google-Smtp-Source: ABdhPJwljLm1e36KjLJ/SCACS/MAALm4ITJzhs9tf40fLIt2uK3BBolCBGyPvXShqMHasaF+Ff9XQg==
+X-Received: by 2002:a05:622a:30e:: with SMTP id
+ q14mr370543qtw.48.1644950225549; 
+ Tue, 15 Feb 2022 10:37:05 -0800 (PST)
 Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id w10sm21320714qtj.73.2022.02.15.10.37.00
+ by smtp.gmail.com with ESMTPSA id w10sm21320714qtj.73.2022.02.15.10.37.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Feb 2022 10:37:02 -0800 (PST)
+ Tue, 15 Feb 2022 10:37:05 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 1/3] configure: Properly handle MM_DEBUG
-Date: Tue, 15 Feb 2022 12:36:41 -0600
-Message-Id: <151cdcca9229f5190815bbfe38e5c3ad306a50ba.1644949742.git.development@efficientek.com>
+Subject: [PATCH 2/3] mm: Export grub_mm_dump and grub_mm_dump_free
+Date: Tue, 15 Feb 2022 12:36:42 -0600
+Message-Id: <9cb149cfeb82b477df0147e4c35560fb3e15253f.1644949742.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1644949742.git.development@efficientek.com>
 References: <cover.1644949742.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82e
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82a
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82e;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
 X-Spam_score_int: -1
 X-Spam_score: -0.2
 X-Spam_bar: /
@@ -81,57 +81,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Feb 2022 18:37:16 -0000
+X-List-Received-Date: Tue, 15 Feb 2022 18:37:17 -0000
 
-Define MM_DEBUG in config.h when --enable-mm-debug is passed to configure.
-It was being defined in config-util.h which only gets used when building
-GRUB utilities for the host side. The enabling of debugging for memory
-management in include/grub/mm.h explicitly does not happen when compiling
-for the GRUB utilities. So this debugging code effectively could never be
-enabled. Note, that MM_DEBUG is defined in an #if directive because the
-enabling of debugging checks if MM_DEBUG is defined, not what its value is.
-So even if MM_DEBUG were defined to nothing, the debugging code would
-still be enabled.
+These functions may be useful within modules as well. Export them so that
+modules can use them.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- config.h.in  | 4 ++++
- configure.ac | 6 ++++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ include/grub/mm.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/config.h.in b/config.h.in
-index 9e8f9911b1..c1323a88e3 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -9,6 +9,10 @@
- #define GCRYPT_NO_DEPRECATED 1
- #define HAVE_MEMMOVE 1
+diff --git a/include/grub/mm.h b/include/grub/mm.h
+index 9c38dd3ca5..44fde7cb90 100644
+--- a/include/grub/mm.h
++++ b/include/grub/mm.h
+@@ -46,8 +46,8 @@ void grub_mm_check_real (const char *file, int line);
+ /* Set this variable to 1 when you want to trace all memory function calls.  */
+ extern int EXPORT_VAR(grub_mm_debug);
  
-+#if @MM_DEBUG@
-+#define MM_DEBUG @MM_DEBUG@
-+#endif
-+
- /* Define to 1 to enable disk cache statistics.  */
- #define DISK_CACHE_STATS @DISK_CACHE_STATS@
- #define BOOT_TIME_STATS @BOOT_TIME_STATS@
-diff --git a/configure.ac b/configure.ac
-index 5c01af0fab..65d7f8a3be 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1519,9 +1519,11 @@ AC_ARG_ENABLE([mm-debug],
- 	      AS_HELP_STRING([--enable-mm-debug],
-                              [include memory manager debugging]))
- if test x$enable_mm_debug = xyes; then
--    AC_DEFINE([MM_DEBUG], [1],
--            [Define to 1 if you enable memory manager debugging.])
-+    MM_DEBUG=1
-+else
-+    MM_DEBUG=0
- fi
-+AC_SUBST([MM_DEBUG])
+-void grub_mm_dump_free (void);
+-void grub_mm_dump (unsigned lineno);
++void EXPORT_FUNC(grub_mm_dump_free) (void);
++void EXPORT_FUNC(grub_mm_dump) (unsigned lineno);
  
- AC_ARG_ENABLE([cache-stats],
- 	      AS_HELP_STRING([--enable-cache-stats],
+ #define grub_calloc(nmemb, size)	\
+   grub_debug_calloc (GRUB_FILE, __LINE__, nmemb, size)
 -- 
 2.27.0
 
