@@ -1,69 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nK2GU-0005jV-LH
-	for mharc-grub-devel@gnu.org; Tue, 15 Feb 2022 13:09:26 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:51078)
+	id 1nK2hQ-0006U0-05
+	for mharc-grub-devel@gnu.org; Tue, 15 Feb 2022 13:37:16 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:56970)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nK2GT-0005iZ-7j
- for grub-devel@gnu.org; Tue, 15 Feb 2022 13:09:25 -0500
-Received: from [2607:f8b0:4864:20::f33] (port=41954
- helo=mail-qv1-xf33.google.com)
+ id 1nK2hN-0006Sp-Rv
+ for grub-devel@gnu.org; Tue, 15 Feb 2022 13:37:13 -0500
+Received: from [2607:f8b0:4864:20::731] (port=33435
+ helo=mail-qk1-x731.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nK2GQ-0002H8-Tl
- for grub-devel@gnu.org; Tue, 15 Feb 2022 13:09:24 -0500
-Received: by mail-qv1-xf33.google.com with SMTP id x3so12649753qvd.8
- for <grub-devel@gnu.org>; Tue, 15 Feb 2022 10:09:21 -0800 (PST)
+ id 1nK2hB-0006uv-Ie
+ for grub-devel@gnu.org; Tue, 15 Feb 2022 13:37:04 -0500
+Received: by mail-qk1-x731.google.com with SMTP id o10so18179652qkg.0
+ for <grub-devel@gnu.org>; Tue, 15 Feb 2022 10:37:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=c/cOOQt8sdCop6+f/N36mhAuGWEdpa4bI3mLskjB+Wo=;
- b=oojlUsvsM1VPZCqZ/nXT9BGFryAu1h1imh+T7zsgWqkvJUtM8LKet/LrfmRRRpspQ1
- MT8BfLcBLz5/YORdEhMugpjb3MlRzY0lvWc3vVToaF2fCTx+2QlKZxwvSTJyi3y9xyry
- x0Onvr5VLvWoMi3+mN5Ivd8Rjk6kEPUfBt2lEYro611Ewc+Uyzqic7KlmHa6fHg8LNa9
- 81M8bcG+sImChDFM4+lTLW37emEniWaYLyxqcbQek6thwes1kZxUrC2wQOPsXr3o+70r
- nu6SdP0mR761MyWI7V4zCJWQqPKPBAFujJQE2RrEv4EZld1npEqczJPXUJoYCccChaFc
- Z7+A==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=M1TkA03797ErmRRAax5E51hGPbhiPabqP2EqV3g2HFo=;
+ b=0ux0Itfe9ZWYJfRgOtg056SXaKWWfkuMFRYXODPryl0dgDVOlhPtkqhqkL8OF9Cynm
+ 54kp4kG4G+1ziT9oYlAfXCXrop9/mVzE9QQagrRlc/sy8fB2vBpdAlyEBE7U1myJ3y0B
+ ZBIsGbif4Bfh64iTDpEnxDcR5TKOkqO14+LDpUKacstm5FGrnej7UOS308XBV+xWLrMW
+ aAn3Sk5xVQKfzZVJjb2UKrmXsgnzEWhEEYbdFptnTywhGgPzoKDklxXrpfCOGvv4LFsK
+ 2MLnUPq02rV/BN7Qt8T0/7/BEAZy/R719AiXwqkJuv1sTp2u5sJ6aaZY+FKruZJy7aqz
+ wbuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=c/cOOQt8sdCop6+f/N36mhAuGWEdpa4bI3mLskjB+Wo=;
- b=GgQdgb4lmieiGYRjcJ8miP65kL/wwHjIiykwh3gUtkHD4J/ADgpANMzvP23m2fMLJ9
- ZUyY20KqusQjcfRXGpezziOHhqnx4XpZ0Dby3GPas5K9TqhqkCnKiPz6tQ9N03NTjSnh
- jcr0Wo/OgIyvHwvFa1PsVk2p5mN/MoPONHxuSa+VjG7S1E2NlIFqQ/N6HFsOZ+7xngzn
- qPObIdWau/W98jk7c/GGRzdOjkOTtrLvXJI/MFnqof2Jgyme/A9q+bAi40zLOCw/sl+M
- 2c0xkfK2L0Lfmg4QThrT6Sc86IZ9fzvv6VXOMaENnUYtvf/HJp3zqWYeil6ZZKPeNQsW
- jZmg==
-X-Gm-Message-State: AOAM533+ZXO3KKIlqr+NiVk34wMPxX3QZ4TbZznPDO+FWVd09px9xCbG
- D/3WnXQOdsUED4nQeczGtBRhpQ==
-X-Google-Smtp-Source: ABdhPJy91vyo40IYejJvJP6BB+EzlwPCYtQ/GcexsS/PtIE7nfVKA9QRig8b8oMbZjPG+pfBx/rHNA==
-X-Received: by 2002:a05:6214:202e:: with SMTP id
- 14mr261211qvf.33.1644948560654; 
- Tue, 15 Feb 2022 10:09:20 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id r3sm17276687qkm.56.2022.02.15.10.09.19
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=M1TkA03797ErmRRAax5E51hGPbhiPabqP2EqV3g2HFo=;
+ b=sjJPrsmFYBMu3iQXt/p9vt132HJvRrDlNi4sFK/UOjhZIELANJGTt4XOlOUcQfr0lM
+ CmC2mHANP53aE29hJG+9qbgW+kXzEeMvyxb+Pa8VZVulCp9QCBHX0XD081AKsfo4uHMA
+ xnWsS+ZvOpMgWfUBEez9aFANpnWrwvV6xX3LD7W1E+PY3dtT2qyt7uNM3SX58lyY59w1
+ ntUAey4Kb0QzRATrqu8cFfJlEW8g3vAHz6eqdSsPwNIK8ypwI7pmf0+S6lnR0/lJ+pk6
+ BLOzyu6a5C98NwfrNwhY/M4E59D4+bEwC0rbbto667XPsWmBxCSxSfymauCifxADh5jb
+ e+9Q==
+X-Gm-Message-State: AOAM530Pw9Dk/+e8TbzI22aTvGTdlFe9zfFFWhe1dqjXLfRBzrRgV9P1
+ 2odrz6qBBjVGzVN/g768dRuEXg==
+X-Google-Smtp-Source: ABdhPJylP6PE9HK7G6n41Qx2GShYuroWVf6PHiQM+6NR4Peduv1zWbpT3j4FNdt/JqAq67WrXXzF6A==
+X-Received: by 2002:a05:620a:40cc:: with SMTP id
+ g12mr206069qko.308.1644950220473; 
+ Tue, 15 Feb 2022 10:37:00 -0800 (PST)
+Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
+ by smtp.gmail.com with ESMTPSA id w10sm21320714qtj.73.2022.02.15.10.36.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Feb 2022 10:09:20 -0800 (PST)
-Date: Tue, 15 Feb 2022 12:09:11 -0600
+ Tue, 15 Feb 2022 10:36:59 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
-To: Renaud =?UTF-8?B?TcOpdHJpY2g=?= <rmetrich@redhat.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v2 2/2] lsefi: fixed memory leaks
-Message-ID: <20220215120911.05539169@crass-HP-ZBook-15-G2>
-In-Reply-To: <194bed6a-c47a-a428-6db5-9dae31761d87@redhat.com>
-References: <20220214132539.37754-1-rmetrich@redhat.com>
- <194bed6a-c47a-a428-6db5-9dae31761d87@redhat.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+To: Daniel Kiper <dkiper@net-space.pl>,
+	grub-devel@gnu.org
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH 0/3] Fixes and enhancements for memory debugging
+Date: Tue, 15 Feb 2022 12:36:40 -0600
+Message-Id: <cover.1644949742.git.development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f33
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::731
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f33;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf33.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::731;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x731.google.com
 X-Spam_score_int: -1
 X-Spam_score: -0.2
 X-Spam_bar: /
@@ -83,59 +79,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Feb 2022 18:09:25 -0000
+X-List-Received-Date: Tue, 15 Feb 2022 18:37:14 -0000
 
-On Tue, 15 Feb 2022 14:07:15 +0100
-Renaud M=C3=A9trich <rmetrich@redhat.com> wrote:
+The first patch supercedes a patch sent earlier of the same subject. I've
+removed the #undef if --mm-debug is not passwed to configure. The idea is
+that even if --mm-debug is not passed to configure, the user should still
+be able to enable memory debugging by passing -DMM_DEBUG in CFLAGS.
 
-> Please ignore, deprecated by "efi: new 'connectefi' command" (v3).
+The second patch I found useful in dumping the memory allocation state from
+a module.
 
-I'm not sure what was eactly wrong with v3 (haven't looked at the
-difference). However, v3 was done better in some regards. On this list
-it is customary to have multi-patch series both threaded and with a
-cover letter, as was done in v3.
-
-v2 is confusing because there are apparently 3 patches, 2 of which are
-duplicates (or so it seems from the subject). Of the 3 patches two are
-threaded, but one is on its own thread.
-
-For a patch series such as this, it is recommended to use git
-format-patches --thread and --cover-letter options and have a brief
-explanation of the series in the cover letter.  I also like to use
-either --range-diff or --interdiff (as appropriate) when not the first
-version of the patch series.
-
-So if there is some problem with the actual changes in v3, I recommend
-creating a v4 incorporating the above suggestions.
+And the third patch is a bug fix, without which enabling memory debugging
+leads to a certain infinite recursion crash (when also enabling grub_mm_debug).
+As an aside, this leads me to believe that no one has used this feature in
+a very long time (and is not currently using it).
 
 Glenn
 
->=20
-> Sorry for the mess.
->=20
-> Le 2/14/22 =C3=A0 14:25, Renaud M=C3=A9trich a =C3=A9crit=C2=A0:
-> > Signed-off-by: Renaud M=C3=A9trich <rmetrich@redhat.com>
-> > ---
-> >   grub-core/commands/efi/lsefi.c | 4 ++++
-> >   1 file changed, 4 insertions(+)
-> >
-> > diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/efi/ls=
-efi.c
-> > index 7acba3b39..f0b9201f1 100644
-> > --- a/grub-core/commands/efi/lsefi.c
-> > +++ b/grub-core/commands/efi/lsefi.c
-> > @@ -186,8 +186,12 @@ grub_cmd_lsefi (grub_command_t cmd __attribute__ (=
-(unused)),
-> >   			 (unsigned) protocols[j]->data4[7]);
-> >   	}
-> >  =20
-> > +      if (protocols)
-> > +	grub_efi_free_pool (protocols);
-> >       }
-> >  =20
-> > +  grub_free (handles);
-> > +
-> >     return 0;
-> >   }
-> >  =20
+Glenn Washburn (3):
+  configure: Properly handle MM_DEBUG
+  mm: Export grub_mm_dump and grub_mm_dump_free
+  mm: Temporarily disable grub_mm_debug while calling grub_vprintf in
+    grub_printf
+
+ config.h.in           |  4 ++++
+ configure.ac          |  6 ++++--
+ grub-core/kern/misc.c | 19 +++++++++++++++++++
+ include/grub/mm.h     |  4 ++--
+ 4 files changed, 29 insertions(+), 4 deletions(-)
+
+-- 
+2.27.0
+
 
