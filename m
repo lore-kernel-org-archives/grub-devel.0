@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nK6aL-0008Hq-6P
-	for mharc-grub-devel@gnu.org; Tue, 15 Feb 2022 17:46:13 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53568)
+	id 1nKS3n-0005vu-Is
+	for mharc-grub-devel@gnu.org; Wed, 16 Feb 2022 16:42:04 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53560)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nsane457@gmail.com>)
- id 1nK6aJ-0008Dl-0b
- for grub-devel@gnu.org; Tue, 15 Feb 2022 17:46:11 -0500
-Received: from [2a00:1450:4864:20::429] (port=38690
- helo=mail-wr1-x429.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <nsane457@gmail.com>)
- id 1nK6aH-00044I-53
- for grub-devel@gnu.org; Tue, 15 Feb 2022 17:46:10 -0500
-Received: by mail-wr1-x429.google.com with SMTP id d27so458159wrb.5
- for <grub-devel@gnu.org>; Tue, 15 Feb 2022 14:46:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=CCBTQpuaVHLlPWtGq3QuBqvWQLlYDQBpXqWuDqN3eH8=;
- b=olFElY7bmbpWG3zGdsj/ScIgCYBBBBOV8mV0M/RAtTAj9YDsUcIvIssOKHqhZ5m5fH
- RZEpXbcG1WQTUE20RAyQk13UUFU/9NcuCBD0FCM02QQdzlyHZ4zO6R6I+wCQi/tRKwYn
- P2zefpbsFnNW66deYnDqekVHGCSZHsggOq2pBqcCKag7iy2I3lHyboRl6GplH5u1kCy5
- 8H89uScUfVni4C6zQ8nGPK1ywmgGH19GHDMhtIaKUBy1d7ckaHEz4jd7IeGrQRhq/yb2
- PHjJ8exsA57qSjriufkfge7tuY5b06EiIwXRUrrOCHh1BvVTK7T3+Vje5EIB/gkqGrBA
- ewSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=CCBTQpuaVHLlPWtGq3QuBqvWQLlYDQBpXqWuDqN3eH8=;
- b=UxODtFvDc+tgH2a8IyL5ZYB9Yp5r9NzN9ZNeHVjj05p4KRvq10Jp7ihom9YhppSjSy
- u0O3/kyd0qy8Pu6MGii52F+LoH5jzbbqpUOfNpx5+XZ/IkSbDzEfmBIJF8AMC9IQDHnn
- 1a7NtqWNm5pjCzutLV/CwUtgnUf16RYYpC7UsnqfuNIuPLjLH5wJ3h8BSG6eJcJHDsto
- yQAlcDhA5+wxg3UHRs+RwUCPFgC2nFre7bxxVPM1BU7Lbv3kpKkhtRo6gTEyFFSeifLX
- u5rTEo3/QRvR71mB/5ksuDpFLZssE//m7j/u+KjMp8Lxro61fpy0yvei7M0dr50Xy4/o
- 1dlQ==
-X-Gm-Message-State: AOAM531JqlBKBBpEji+5SDuIixWtP15At0BM9aENlifp7xc+UUhOVyhq
- 0NAe4v2TmatMuk1AWLrqAYOXs4mteuPeoFDsDQdJN7ePtLY=
-X-Google-Smtp-Source: ABdhPJyRjHGJXgNXHjGDkJA1ArCuMGz3ByBCJYtVFm+l4o99jyZ2cyVu4eaGx/7AJ/fXDJyfM43wgCFz6SAJxXa9Ga8=
-X-Received: by 2002:adf:f844:0:b0:1e3:1cf9:5ba with SMTP id
- d4-20020adff844000000b001e31cf905bamr118856wrq.552.1644965167143; Tue, 15 Feb
- 2022 14:46:07 -0800 (PST)
-MIME-Version: 1.0
-References: <20211222044745.883067-1-plevine457@gmail.com>
-In-Reply-To: <20211222044745.883067-1-plevine457@gmail.com>
-From: P Levine <plevine457@gmail.com>
-Date: Tue, 15 Feb 2022 17:45:31 -0500
-Message-ID: <CADX8ZBLdf9Z8jk9yrJNOP0kjX+8cSm=HSjLAkwmnQUkkJu9Cxw@mail.gmail.com>
-Subject: Re: [PATCH] 30_os-prober: Properly handle multiple initrd paths
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nKS3j-0005ul-Sc
+ for grub-devel@gnu.org; Wed, 16 Feb 2022 16:41:59 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:56543)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nKS3g-0000ZG-Bc
+ for grub-devel@gnu.org; Wed, 16 Feb 2022 16:41:58 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1645047714;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=ZO5C0Ye2z8gmHhqMDeClGjYZefqm1JNWYAYCOeKT+3c=;
+ b=e3yfperFIFchwq6cM3/sknQ0QX4F0A2vERSc1zhQPLtJPyvqdpQ3xeJN3yzicC2iUcg/si
+ mN/YQgZht8VY2p6SEq5+MlccCkRiRoSCS9Ty5UhBke16X0Hl4Tnd+E5FjO9mQsv5p1ScEg
+ Pk1Ooqt0m2p3nc42m+SMtkYX7mJozjw=
+Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
+ [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-575-1ol91KMpMuGBSPFxlw9-2g-1; Wed, 16 Feb 2022 16:41:51 -0500
+X-MC-Unique: 1ol91KMpMuGBSPFxlw9-2g-1
+Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.phx2.redhat.com
+ [10.5.11.15])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 4B101801B0B;
+ Wed, 16 Feb 2022 21:41:50 +0000 (UTC)
+Received: from eesha.redhat.com (ovpn-0-26.rdu2.redhat.com [10.22.0.26])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 72F964CECA;
+ Wed, 16 Feb 2022 21:41:48 +0000 (UTC)
+From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="000000000000749f7b05d8164cac"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::429
- (failed)
-Received-SPF: pass client-ip=2a00:1450:4864:20::429;
- envelope-from=nsane457@gmail.com; helo=mail-wr1-x429.google.com
-X-Spam_score_int: -1
-X-Spam_score: -0.2
-X-Spam_bar: /
-X-Spam_report: (-0.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- PDS_HP_HELO_NORDNS=0.904, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+Cc: dkiper@net-space.pl, development@efficientek.com,
+ Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH v5 1/4] Use visual indentation in config.h.in
+Date: Wed, 16 Feb 2022 16:41:39 -0500
+Message-Id: <20220216214142.555294-2-rharwood@redhat.com>
+In-Reply-To: <20220216214142.555294-1-rharwood@redhat.com>
+References: <20220216214142.555294-1-rharwood@redhat.com>
+MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.15
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -28
+X-Spam_score: -2.9
+X-Spam_bar: --
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.083,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01,
+ UPPERCASE_50_75=0.008 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -74,101 +74,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Feb 2022 22:46:11 -0000
+X-List-Received-Date: Wed, 16 Feb 2022 21:42:00 -0000
 
---000000000000749f7b05d8164cac
-Content-Type: text/plain; charset="UTF-8"
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ config.h.in | 56 ++++++++++++++++++++++++++---------------------------
+ 1 file changed, 28 insertions(+), 28 deletions(-)
 
-On Tue, Dec 21, 2021 at 11:47 PM Peter Levine <plevine457@gmail.com> wrote:
+diff --git a/config.h.in b/config.h.in
+index 9e8f9911b..1c8c05b9c 100644
+--- a/config.h.in
++++ b/config.h.in
+@@ -22,46 +22,46 @@
+ #define MINILZO_CFG_SKIP_LZO1X_DECOMPRESS 1
+ 
+ #if defined (GRUB_BUILD)
+-#undef ENABLE_NLS
+-#define BUILD_SIZEOF_LONG @BUILD_SIZEOF_LONG@
+-#define BUILD_SIZEOF_VOID_P @BUILD_SIZEOF_VOID_P@
+-#if defined __APPLE__
+-# if defined __BIG_ENDIAN__
+-#  define BUILD_WORDS_BIGENDIAN 1
+-# else
+-#  define BUILD_WORDS_BIGENDIAN 0
+-# endif
+-#else
+-#define BUILD_WORDS_BIGENDIAN @BUILD_WORDS_BIGENDIAN@
+-#endif
++#  undef ENABLE_NLS
++#  define BUILD_SIZEOF_LONG @BUILD_SIZEOF_LONG@
++#  define BUILD_SIZEOF_VOID_P @BUILD_SIZEOF_VOID_P@
++#  if defined __APPLE__
++#    if defined __BIG_ENDIAN__
++#      define BUILD_WORDS_BIGENDIAN 1
++#    else
++#      define BUILD_WORDS_BIGENDIAN 0
++#    endif
++#  else /* !defined __APPLE__ */
++#    define BUILD_WORDS_BIGENDIAN @BUILD_WORDS_BIGENDIAN@
++#  endif /* !defined __APPLE__ */
+ #elif defined (GRUB_UTIL) || !defined (GRUB_MACHINE)
+-#include <config-util.h>
+-#else
+-#define HAVE_FONT_SOURCE @HAVE_FONT_SOURCE@
++#  include <config-util.h>
++#else /* !defined GRUB_UTIL && defined GRUB_MACHINE */
++#  define HAVE_FONT_SOURCE @HAVE_FONT_SOURCE@
+ /* Define if C symbols get an underscore after compilation. */
+-#define HAVE_ASM_USCORE @HAVE_ASM_USCORE@
++#  define HAVE_ASM_USCORE @HAVE_ASM_USCORE@
+ /* Define it to one of __bss_start, edata and _edata.  */
+-#define BSS_START_SYMBOL @BSS_START_SYMBOL@
++#  define BSS_START_SYMBOL @BSS_START_SYMBOL@
+ /* Define it to either end or _end.  */
+-#define END_SYMBOL @END_SYMBOL@
++#  define END_SYMBOL @END_SYMBOL@
+ /* Name of package.  */
+-#define PACKAGE "@PACKAGE@"
++#  define PACKAGE "@PACKAGE@"
+ /* Version number of package.  */
+-#define VERSION "@VERSION@"
++#  define VERSION "@VERSION@"
+ /* Define to the full name and version of this package. */
+-#define PACKAGE_STRING "@PACKAGE_STRING@"
++#  define PACKAGE_STRING "@PACKAGE_STRING@"
+ /* Define to the version of this package. */
+-#define PACKAGE_VERSION "@PACKAGE_VERSION@"
++#  define PACKAGE_VERSION "@PACKAGE_VERSION@"
+ /* Define to the full name of this package. */
+-#define PACKAGE_NAME "@PACKAGE_NAME@"
++#  define PACKAGE_NAME "@PACKAGE_NAME@"
+ /* Define to the address where bug reports for this package should be sent. */
+-#define PACKAGE_BUGREPORT "@PACKAGE_BUGREPORT@"
++#  define PACKAGE_BUGREPORT "@PACKAGE_BUGREPORT@"
+ 
+-#define GRUB_TARGET_CPU "@GRUB_TARGET_CPU@"
+-#define GRUB_PLATFORM "@GRUB_PLATFORM@"
++#  define GRUB_TARGET_CPU "@GRUB_TARGET_CPU@"
++#  define GRUB_PLATFORM "@GRUB_PLATFORM@"
+ 
+-#define RE_ENABLE_I18N 1
++#  define RE_ENABLE_I18N 1
+ 
+-#define _GNU_SOURCE 1
++#  define _GNU_SOURCE 1
+ 
+ #endif
+-- 
+2.34.1
 
-> os-prober now effectively handles multiple paths passed to initrd, but
-> grub-mkconfig still truncates off any subsequent space-delimited paths.
->
-> Support proper parsing of space-delimited initrd paths passed from
-> os-prober for distributions, like Manjaro, that require it.
->
-> Closes 47681
->
-> Signed-off-by: Peter Levine <plevine457@gmail.com>
-> ---
->  util/grub.d/30_os-prober.in | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
-> index 5984e92d2..daa603778 100644
-> --- a/util/grub.d/30_os-prober.in
-> +++ b/util/grub.d/30_os-prober.in
-> @@ -210,7 +210,7 @@ EOF
->          LBOOT="`echo ${LINUX} | cut -d ':' -f 2`"
->          LLABEL="`echo ${LINUX} | cut -d ':' -f 3 | tr '^' ' '`"
->          LKERNEL="`echo ${LINUX} | cut -d ':' -f 4`"
-> -        LINITRD="`echo ${LINUX} | cut -d ':' -f 5`"
-> +        LINITRD="`echo ${LINUX} | cut -d ':' -f 5 | tr '^' ' '`"
->          LPARAMS="`echo ${LINUX} | cut -d ':' -f 6- | tr '^' ' '`"
->
->          if [ -z "${LLABEL}" ] ; then
-> --
-> 2.34.1
->
->
-Any feedback?
-
---000000000000749f7b05d8164cac
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_default" style=3D"fon=
-t-family:tahoma,sans-serif;font-size:small"><span style=3D"font-family:Aria=
-l,Helvetica,sans-serif">On Tue, Dec 21, 2021 at 11:47 PM Peter Levine &lt;<=
-a href=3D"mailto:plevine457@gmail.com" target=3D"_blank">plevine457@gmail.c=
-om</a>&gt; wrote:</span><br></div></div><div class=3D"gmail_quote"><blockqu=
-ote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px=
- solid rgb(204,204,204);padding-left:1ex">os-prober now effectively handles=
- multiple paths passed to initrd, but<br>
-grub-mkconfig still truncates off any subsequent space-delimited paths.<br>
-<br>
-Support proper parsing of space-delimited initrd paths passed from<br>
-os-prober for distributions, like Manjaro, that require it.<br>
-<br>
-Closes 47681<br>
-<br>
-Signed-off-by: Peter Levine &lt;<a href=3D"mailto:plevine457@gmail.com" tar=
-get=3D"_blank">plevine457@gmail.com</a>&gt;<br>
----<br>
-=C2=A0util/grub.d/<a href=3D"http://30_os-prober.in" rel=3D"noreferrer" tar=
-get=3D"_blank">30_os-prober.in</a> | 2 +-<br>
-=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
-<br>
-diff --git a/util/grub.d/<a href=3D"http://30_os-prober.in" rel=3D"noreferr=
-er" target=3D"_blank">30_os-prober.in</a> b/util/grub.d/<a href=3D"http://3=
-0_os-prober.in" rel=3D"noreferrer" target=3D"_blank">30_os-prober.in</a><br=
->
-index 5984e92d2..daa603778 100644<br>
---- a/util/grub.d/<a href=3D"http://30_os-prober.in" rel=3D"noreferrer" tar=
-get=3D"_blank">30_os-prober.in</a><br>
-+++ b/util/grub.d/<a href=3D"http://30_os-prober.in" rel=3D"noreferrer" tar=
-get=3D"_blank">30_os-prober.in</a><br>
-@@ -210,7 +210,7 @@ EOF<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0LBOOT=3D&quot;`echo ${LINUX} | cut -d &#3=
-9;:&#39; -f 2`&quot;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0LLABEL=3D&quot;`echo ${LINUX} | cut -d &#=
-39;:&#39; -f 3 | tr &#39;^&#39; &#39; &#39;`&quot;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0LKERNEL=3D&quot;`echo ${LINUX} | cut -d &=
-#39;:&#39; -f 4`&quot;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 LINITRD=3D&quot;`echo ${LINUX} | cut -d &#39;:=
-&#39; -f 5`&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 LINITRD=3D&quot;`echo ${LINUX} | cut -d &#39;:=
-&#39; -f 5 | tr &#39;^&#39; &#39; &#39;`&quot;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0LPARAMS=3D&quot;`echo ${LINUX} | cut -d &=
-#39;:&#39; -f 6- | tr &#39;^&#39; &#39; &#39;`&quot;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if [ -z &quot;${LLABEL}&quot; ] ; then<br=
->
--- <br>
-2.34.1<br>
-<br></blockquote><div>=C2=A0<br></div><div><span class=3D"gmail_default" st=
-yle=3D"font-family:tahoma,sans-serif;font-size:small">Any feedback?</span>=
-=C2=A0</div></div></div>
-
---000000000000749f7b05d8164cac--
 
