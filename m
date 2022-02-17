@@ -1,62 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nKS3v-00062H-15
-	for mharc-grub-devel@gnu.org; Wed, 16 Feb 2022 16:42:11 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53610)
+	id 1nKh9v-0005Jo-Fs
+	for mharc-grub-devel@gnu.org; Thu, 17 Feb 2022 08:49:23 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:36664)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nKS3k-0005v4-QY
- for grub-devel@gnu.org; Wed, 16 Feb 2022 16:42:00 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:48050)
+ (Exim 4.90_1) (envelope-from <zhangqiumiao1@huawei.com>)
+ id 1nKh9r-0005Hb-29
+ for grub-devel@gnu.org; Thu, 17 Feb 2022 08:49:19 -0500
+Received: from szxga02-in.huawei.com ([45.249.212.188]:5101)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nKS3g-0000ZK-Bj
- for grub-devel@gnu.org; Wed, 16 Feb 2022 16:42:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1645047715;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=CTITv9hO052/+xY1VUWWiHe5hfqNRW4eac53eodKl90=;
- b=idqS3OF/v5J+wYFfrqy97XVy7kTVQVwxUlNQ1CHFDAejKnmSiqlPRkz3Qtsgt3FG/x9HsL
- Svb4q6NngqYsqY9D8fFh2Hj96BzxuNYCh8ylX7v5OXO1Q6G7CqE8WWnXZ2tsiQRiHT3+qY
- R6Po1dv3jK2+2ToYjTPdKoSm9+Zy23k=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-610-39K-U0njNBagV9Us5mdEJQ-1; Wed, 16 Feb 2022 16:41:49 -0500
-X-MC-Unique: 39K-U0njNBagV9Us5mdEJQ-1
-Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.phx2.redhat.com
- [10.5.11.15])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 1F4A1801B0D;
- Wed, 16 Feb 2022 21:41:48 +0000 (UTC)
-Received: from eesha.redhat.com (ovpn-0-26.rdu2.redhat.com [10.22.0.26])
- by smtp.corp.redhat.com (Postfix) with ESMTP id B2E944CECA;
- Wed, 16 Feb 2022 21:41:46 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
-To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl, development@efficientek.com,
- Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v5 0/4] Update gnulib and drop some patches
-Date: Wed, 16 Feb 2022 16:41:38 -0500
-Message-Id: <20220216214142.555294-1-rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <zhangqiumiao1@huawei.com>)
+ id 1nKh9k-0003Ik-TN
+ for grub-devel@gnu.org; Thu, 17 Feb 2022 08:49:18 -0500
+Received: from dggpeml500021.china.huawei.com (unknown [172.30.72.57])
+ by szxga02-in.huawei.com (SkyGuard) with ESMTP id 4Jzx2x0LMrz9shW
+ for <grub-devel@gnu.org>; Thu, 17 Feb 2022 21:47:21 +0800 (CST)
+Received: from dggpeml500002.china.huawei.com (7.185.36.158) by
+ dggpeml500021.china.huawei.com (7.185.36.21) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2308.21; Thu, 17 Feb 2022 21:48:59 +0800
+Received: from huawei.com (10.136.117.208) by dggpeml500002.china.huawei.com
+ (7.185.36.158) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2308.21; Thu, 17 Feb
+ 2022 21:48:59 +0800
+From: Qiumiao Zhang <zhangqiumiao1@huawei.com>
+To: <grub-devel@gnu.org>
+CC: <fengtao40@huawei.com>, <zhangqiumiao1@huawei.com>,
+ <rose.chen@huawei.com>, <yanan@huawei.com>
+Subject: [PATCH] net: fix null pointer dereference when parsing
+ ICMP6_ROUTER_ADVERTISE messages
+Date: Thu, 17 Feb 2022 21:48:58 +0800
+Message-ID: <20220217134858.1997-1-zhangqiumiao1@huawei.com>
+X-Mailer: git-send-email 2.28.0.windows.1
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.15
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
-X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.083,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Content-Type: text/plain
+X-Originating-IP: [10.136.117.208]
+X-ClientProxiedBy: dggems706-chm.china.huawei.com (10.3.19.183) To
+ dggpeml500002.china.huawei.com (7.185.36.158)
+X-CFilter-Loop: Reflected
+Received-SPF: pass client-ip=45.249.212.188;
+ envelope-from=zhangqiumiao1@huawei.com; helo=szxga02-in.huawei.com
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -70,59 +58,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Feb 2022 21:42:01 -0000
+X-List-Received-Date: Thu, 17 Feb 2022 13:49:20 -0000
 
-Changes in this version:
+During UEFI PXE boot in IPv6 network, if the DHCP server adopts stateful automatic
+configuration, when the client receives the ICMP6_ROUTER_ADVERTISE message multicast
+from the server, it will cause the problem of dereference null pointer and cause
+the grub2 program to crash.
 
-- Include most _GL_* defines from gnulib.  Hopefully we do not need all their
-  prereq logic as well, but I don't know what the compilers we support are, so
-  please correct that if needed.
+Fixes bug: https://savannah.gnu.org/bugs/index.php?62072
+---
+ grub-core/net/icmp6.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-- Avoid creating empty #defines.
-
-- Fix issues with building gnulib's allocation modules observed by Glenn.  The
-  tree now builds warning-free with default cflags for me.
-
-Be well,
---Robbie
-
-Robbie Harwood (4):
-  Use visual indentation in config.h.in
-  Drop gnulib fix-base64.patch
-  Drop gnulib no-abort.patch
-  Update gnulib version and drop most gnulib patches
-
- bootstrap                                     | 319 ++++++++++--------
- bootstrap.conf                                |  21 +-
- conf/Makefile.extra-dist                      |   8 -
- config.h.in                                   | 112 ++++--
- configure.ac                                  |   2 +-
- grub-core/Makefile.core.def                   |   1 +
- grub-core/disk/luks2.c                        |   4 +-
- grub-core/lib/gnulib-patches/fix-base64.patch |  21 --
- .../lib/gnulib-patches/fix-null-deref.patch   |  13 -
- .../gnulib-patches/fix-null-state-deref.patch |  12 -
- .../fix-regcomp-uninit-token.patch            |  15 -
- .../fix-regexec-null-deref.patch              |  12 -
- .../gnulib-patches/fix-uninit-structure.patch |  11 -
- .../lib/gnulib-patches/fix-unused-value.patch |  14 -
- grub-core/lib/gnulib-patches/no-abort.patch   |  26 --
- grub-core/lib/posix_wrap/limits.h             |   6 +-
- grub-core/lib/posix_wrap/sys/types.h          |   7 +-
- grub-core/lib/xzembed/xz.h                    |   5 +-
- include/grub/compiler.h                       |   4 +-
- include/grub/list.h                           |   2 +-
- 20 files changed, 293 insertions(+), 322 deletions(-)
- delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-null-deref.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-null-state-deref.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-uninit-structure.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-unused-value.patch
- delete mode 100644 grub-core/lib/gnulib-patches/no-abort.patch
-
+diff --git a/grub-core/net/icmp6.c b/grub-core/net/icmp6.c
+index 2cbd95d..264fc4a 100644
+--- a/grub-core/net/icmp6.c
++++ b/grub-core/net/icmp6.c
+@@ -477,7 +477,7 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
+ 
+ 	    /* May not have gotten slaac info, find a global address on this
+ 	      card.  */
+-	    if (route_inf == NULL)
++	    if (route_inf == NULL && orig_inf != NULL)
+ 	      {
+ 		FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
+ 		{
 -- 
-2.34.1
+2.19.1
 
 
