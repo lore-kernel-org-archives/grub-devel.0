@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nMZVr-0003Id-R0
-	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 13:03:47 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:51906)
+	id 1nMZZQ-000889-07
+	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 13:07:28 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53402)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nMZVp-0003DN-Vv
- for grub-devel@gnu.org; Tue, 22 Feb 2022 13:03:45 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:34958)
+ id 1nMZZO-00084G-Hz
+ for grub-devel@gnu.org; Tue, 22 Feb 2022 13:07:26 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:34964)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nMZVo-0000Zk-LW
- for grub-devel@gnu.org; Tue, 22 Feb 2022 13:03:45 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58522 "EHLO
+ id 1nMZZL-0001O1-D9
+ for grub-devel@gnu.org; Tue, 22 Feb 2022 13:07:26 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58526 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2130790AbiBVSDl (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 22 Feb 2022 19:03:41 +0100
+ id S2127263AbiBVSHL (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 22 Feb 2022 19:07:11 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 22 Feb 2022 19:03:39 +0100
+Date: Tue, 22 Feb 2022 19:07:08 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/3] mm: Export grub_mm_dump and grub_mm_dump_free
-Message-ID: <20220222180339.36tg37h42wy6vqx3@tomti.i.net-space.pl>
+Subject: Re: [PATCH 3/3] mm: Temporarily disable grub_mm_debug while calling
+ grub_vprintf in grub_printf
+Message-ID: <20220222180708.r3swrrxurvdsqzkc@tomti.i.net-space.pl>
 References: <cover.1644949742.git.development@efficientek.com>
- <9cb149cfeb82b477df0147e4c35560fb3e15253f.1644949742.git.development@efficientek.com>
+ <9b525cde86794af0049cbb6341363978291e565a.1644949742.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <9cb149cfeb82b477df0147e4c35560fb3e15253f.1644949742.git.development@efficientek.com>
+In-Reply-To: <9b525cde86794af0049cbb6341363978291e565a.1644949742.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,14 +50,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Feb 2022 18:03:46 -0000
+X-List-Received-Date: Tue, 22 Feb 2022 18:07:26 -0000
 
-On Tue, Feb 15, 2022 at 12:36:42PM -0600, Glenn Washburn wrote:
-> These functions may be useful within modules as well. Export them so that
-> modules can use them.
+On Tue, Feb 15, 2022 at 12:36:43PM -0600, Glenn Washburn wrote:
+> To prevent infinite recursion when grub_mm_debug is on, disable it when
+> calling grub_vprintf. One such call loop is:
+>   grub_vprintf -> parse_printf_args -> parse_printf_arg_fmt
+>     -> grub_debug_calloc -> grub_printf -> grub_vprintf
+>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 
-Though there are no users for these functions today. So, I am not
-convinced we should export them.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
