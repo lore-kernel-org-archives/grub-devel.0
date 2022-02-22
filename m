@@ -1,43 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nMZZQ-000889-07
-	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 13:07:28 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53402)
+	id 1nMeZn-0000w2-CX
+	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 18:28:11 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:35982)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nMZZO-00084G-Hz
- for grub-devel@gnu.org; Tue, 22 Feb 2022 13:07:26 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:34964)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nMZZL-0001O1-D9
- for grub-devel@gnu.org; Tue, 22 Feb 2022 13:07:26 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58526 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2127263AbiBVSHL (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 22 Feb 2022 19:07:11 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 22 Feb 2022 19:07:08 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 3/3] mm: Temporarily disable grub_mm_debug while calling
- grub_vprintf in grub_printf
-Message-ID: <20220222180708.r3swrrxurvdsqzkc@tomti.i.net-space.pl>
-References: <cover.1644949742.git.development@efficientek.com>
- <9b525cde86794af0049cbb6341363978291e565a.1644949742.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <samuel.thibault@ens-lyon.org>)
+ id 1nMeZl-0000v9-Qd; Tue, 22 Feb 2022 18:28:09 -0500
+Received: from [2a0c:e300::1] (port=56402 helo=hera.aquilenet.fr)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <samuel.thibault@ens-lyon.org>)
+ id 1nMeZj-0000qT-0N; Tue, 22 Feb 2022 18:28:09 -0500
+Received: from localhost (localhost [127.0.0.1])
+ by hera.aquilenet.fr (Postfix) with ESMTP id 8ADD0F8;
+ Wed, 23 Feb 2022 00:28:02 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at aquilenet.fr
+Received: from hera.aquilenet.fr ([127.0.0.1])
+ by localhost (hera.aquilenet.fr [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id J7JkrLnvC6im; Wed, 23 Feb 2022 00:28:01 +0100 (CET)
+Received: from begin (unknown [IPv6:2a01:cb19:956:1b00:de41:a9ff:fe47:ec49])
+ by hera.aquilenet.fr (Postfix) with ESMTPSA id 819235D8;
+ Wed, 23 Feb 2022 00:28:01 +0100 (CET)
+Received: from samy by begin with local (Exim 4.95)
+ (envelope-from <samuel.thibault@ens-lyon.org>) id 1nMeZb-00FPYQ-R3;
+ Wed, 23 Feb 2022 00:27:59 +0100
+Date: Wed, 23 Feb 2022 00:27:59 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: grub-devel@gnu.org
+Cc: bug-hurd@gnu.org
+Subject: [PATCH] hurd: Support device entries with @/dev/disk: qualifier
+Message-ID: <20220222232759.f5ed4lgkq5jt5ld6@begin>
+Mail-Followup-To: grub-devel@gnu.org, bug-hurd@gnu.org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <9b525cde86794af0049cbb6341363978291e565a.1644949742.git.development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+User-Agent: NeoMutt/20170609 (1.8.3)
+X-Spamd-Bar: /
+Authentication-Results: hera.aquilenet.fr;
+	none
+X-Rspamd-Server: hera
+X-Rspamd-Queue-Id: 8ADD0F8
+X-Spamd-Result: default: False [0.40 / 15.00]; ARC_NA(0.00)[];
+ RCVD_VIA_SMTP_AUTH(0.00)[]; RCPT_COUNT_TWO(0.00)[2];
+ FROM_HAS_DN(0.00)[]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ MIME_GOOD(-0.10)[text/plain]; FROM_EQ_ENVFROM(0.00)[];
+ MIME_TRACE(0.00)[0:+]; RCVD_TLS_LAST(0.00)[];
+ TO_DN_NONE(0.00)[]; MID_RHS_NOT_FQDN(0.50)[];
+ RCVD_COUNT_THREE(0.00)[3]
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a0c:e300::1 (failed)
+Received-SPF: neutral client-ip=2a0c:e300::1;
+ envelope-from=samuel.thibault@ens-lyon.org; helo=hera.aquilenet.fr
+X-Spam_score_int: -2
+X-Spam_score: -0.3
+X-Spam_bar: /
+X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, RDNS_NONE=0.793,
+ SPF_HELO_PASS=-0.001, SPF_NEUTRAL=0.779,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -50,17 +66,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Feb 2022 18:07:26 -0000
+X-List-Received-Date: Tue, 22 Feb 2022 23:28:10 -0000
 
-On Tue, Feb 15, 2022 at 12:36:43PM -0600, Glenn Washburn wrote:
-> To prevent infinite recursion when grub_mm_debug is on, disable it when
-> calling grub_vprintf. One such call loop is:
->   grub_vprintf -> parse_printf_args -> parse_printf_arg_fmt
->     -> grub_debug_calloc -> grub_printf -> grub_vprintf
->
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+Those are used with non-bootstrap disk drivers, for which libstore has to
+open /dev/disk before calling device_open on it instead of on the device
+master port.  Normally in that case all /dev/ entries also have the @/dev/disk:
+qualifier, so we can just drop it.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
 
-Daniel
+Index: grub2-2.06/grub-core/osdep/hurd/getroot.c
+===================================================================
+--- grub2-2.06.orig/grub-core/osdep/hurd/getroot.c
++++ grub2-2.06/grub-core/osdep/hurd/getroot.c
+@@ -112,11 +112,23 @@ grub_util_find_hurd_root_device (const c
+   if (strncmp (name, "device:", sizeof ("device:") - 1) == 0)
+     {
+       char *dev_name = name + sizeof ("device:") - 1;
+-      size_t size = sizeof ("/dev/") - 1 + strlen (dev_name) + 1;
+-      char *next;
+-      ret = malloc (size);
+-      next = stpncpy (ret, "/dev/", size);
+-      stpncpy (next, dev_name, size - (next - ret));
++
++      if (dev_name[0] == '@')
++        {
++          /* non-bootstrap disk driver, the /dev/ entry is normally set up with
++             the same @.  */
++          char *next_name = strchr (dev_name, ':');
++          if (next_name)
++            dev_name = next_name + 1;
++        }
++
++      {
++        size_t size = sizeof ("/dev/") - 1 + strlen (dev_name) + 1;
++        char *next;
++        ret = malloc (size);
++        next = stpncpy (ret, "/dev/", size);
++        stpncpy (next, dev_name, size - (next - ret));
++      }
+     }
+   else if (!strncmp (name, "file:", sizeof ("file:") - 1))
+     ret = strdup (name + sizeof ("file:") - 1);
+@@ -166,12 +178,27 @@ grub_util_part_to_disk (const char *os_d
+ 		    || strncmp ("/dev/hd", os_dev, 7) == 0)))
+     {
+       *is_part = !is_fulldisk (path, os_dev);
++
++      if (path[0] == '@')
++        {
++          /* non-bootstrap disk driver, the /dev/ entry is normally set up with
++             the same @.  */
++          char *next_path = strchr (path, ':');
++          if (next_path)
++            {
++              char *n = strdup (next_path + 1);
++              free (path);
++              path = n;
++            }
++        }
++
+       if (path[0] != '/')
+ 	{
+ 	  char *n = xasprintf ("/dev/%s", path);
+ 	  free (path);
+ 	  path = n;
+ 	}
++
+       return path;
+     }
+   free (path);
 
