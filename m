@@ -1,31 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nMVRj-0001LB-TM
-	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 08:43:15 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52414)
+	id 1nMVYJ-0008Gu-2g
+	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 08:50:06 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:55104)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nMVRa-0001Iq-IA; Tue, 22 Feb 2022 08:43:07 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:34769)
+ id 1nMVY5-0008En-IT
+ for grub-devel@gnu.org; Tue, 22 Feb 2022 08:49:50 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:34777)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nMVRX-0001Ta-R1; Tue, 22 Feb 2022 08:43:06 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58354 "EHLO
+ id 1nMVY3-0002jG-Vw
+ for grub-devel@gnu.org; Tue, 22 Feb 2022 08:49:49 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58358 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2130790AbiBVNm7 (ORCPT <rfc822;bug-hurd@gnu.org> + 1 other);
- Tue, 22 Feb 2022 14:42:59 +0100
+ id S2130790AbiBVNtm (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 22 Feb 2022 14:49:42 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 22 Feb 2022 14:42:57 +0100
+Date: Tue, 22 Feb 2022 14:49:39 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: samuel.thibault@ens-lyon.org
-Cc: grub-devel@gnu.org, bug-hurd@gnu.org
-Subject: Re: [PATCH] hurd: Add support for rumpdisk device names
-Message-ID: <20220222134257.uf74lp22nvidf37s@tomti.i.net-space.pl>
-References: <20220221234845.hj2gzwukdty4wqqi@begin>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] misc: Fix whitespace formatting
+Message-ID: <20220222134939.4cwcl76rryiqaepe@tomti.i.net-space.pl>
+References: <20220215184444.2439849-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220221234845.hj2gzwukdty4wqqi@begin>
+In-Reply-To: <20220215184444.2439849-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -46,60 +48,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Feb 2022 13:43:09 -0000
+X-List-Received-Date: Tue, 22 Feb 2022 13:49:55 -0000
 
-On Tue, Feb 22, 2022 at 12:48:45AM +0100, Samuel Thibault wrote:
-> On GNU/Hurd grub2 currently only looks at /dev/hd* and /dev/sd*.  With
-> rumpdisk we now also need to look at /dev/wd*
+On Tue, Feb 15, 2022 at 12:44:44PM -0600, Glenn Washburn wrote:
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+> Daniel,
 >
-> Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
->
-> Index: grub2-2.06/util/deviceiter.c
-> ===================================================================
-> --- grub2-2.06.orig/util/deviceiter.c
-> +++ grub2-2.06/util/deviceiter.c
+> I think I recall you saying you accumulate whitespace fixes. So here's a
 
-Hmmm... This file does not exist in the GRUB upstream. Am I missing something?
+Yeah... Sadly it looks it will not apply to the latest upstream... :-(
 
-> @@ -392,6 +392,14 @@ get_fio_disk_name (char *name, int unit)
->  }
->  #endif
->
-> +#ifdef __GNU__
-> +static void
-> +get_rump_disk_name (char *name, int unit)
-> +{
-> +  sprintf (name, "/dev/wd%d", unit);
-> +}
-> +#endif
-> +
->  static struct seen_device
->  {
->    struct seen_device *next;
-> @@ -1041,6 +1049,21 @@ dmraid_end:
->  # endif /* HAVE_DEVICE_MAPPER */
->  #endif /* __linux__ */
->
-> +#ifdef __GNU__
-> +  /* The rest is SCSI disks.  */
+> patch to add to those, if so. Otherwise, the commit message could probably
+> be a little better,so feel free to modify as desired.
 
-s/is/are/?
-
-... and are those really SCSI disks if you mention /dev/sd* in the
-commit message above?
-
-> +  for (i = 0; i < 96; i++)
-> +    {
-> +      char name[16];
-> +
-> +      get_rump_disk_name (name, i);
-> +      if (check_device_readable_unique (name))
-> +	{
-> +	  if (hook (name, 0, hook_data))
-> +	    goto out;
-> +	}
-> +    }
-> +#endif /* __GNU__ */
+For patches like that one I think it is enough to have proper subject.
 
 Daniel
 
