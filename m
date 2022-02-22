@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nMVYJ-0008Gu-2g
-	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 08:50:06 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:55104)
+	id 1nMWyw-0007LK-0s
+	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 10:21:38 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:55662)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nMVY5-0008En-IT
- for grub-devel@gnu.org; Tue, 22 Feb 2022 08:49:50 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:34777)
+ id 1nMWyq-0007Js-CK
+ for grub-devel@gnu.org; Tue, 22 Feb 2022 10:21:36 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:34831)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nMVY3-0002jG-Vw
- for grub-devel@gnu.org; Tue, 22 Feb 2022 08:49:49 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58358 "EHLO
+ id 1nMWyn-0004ax-7K
+ for grub-devel@gnu.org; Tue, 22 Feb 2022 10:21:32 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58426 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2130790AbiBVNtm (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 22 Feb 2022 14:49:42 +0100
+ id S2126966AbiBVPVY (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 22 Feb 2022 16:21:24 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 22 Feb 2022 14:49:39 +0100
+Date: Tue, 22 Feb 2022 16:21:22 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] misc: Fix whitespace formatting
-Message-ID: <20220222134939.4cwcl76rryiqaepe@tomti.i.net-space.pl>
-References: <20220215184444.2439849-1-development@efficientek.com>
+To: Robbie Harwood <rharwood@redhat.com>
+Cc: grub-devel@gnu.org, development@efficientek.com
+Subject: Re: [PATCH v5 0/4] Update gnulib and drop some patches
+Message-ID: <20220222152122.enimol3yrdiufsl4@tomti.i.net-space.pl>
+References: <20220216214142.555294-1-rharwood@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20220215184444.2439849-1-development@efficientek.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20220216214142.555294-1-rharwood@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,21 +49,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Feb 2022 13:49:55 -0000
+X-List-Received-Date: Tue, 22 Feb 2022 15:21:37 -0000
 
-On Tue, Feb 15, 2022 at 12:44:44PM -0600, Glenn Washburn wrote:
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
-> Daniel,
+On Wed, Feb 16, 2022 at 04:41:38PM -0500, Robbie Harwood wrote:
+> Changes in this version:
 >
-> I think I recall you saying you accumulate whitespace fixes. So here's a
+> - Include most _GL_* defines from gnulib.  Hopefully we do not need all their
+>   prereq logic as well, but I don't know what the compilers we support are, so
+>   please correct that if needed.
+>
+> - Avoid creating empty #defines.
+>
+> - Fix issues with building gnulib's allocation modules observed by Glenn.  The
+>   tree now builds warning-free with default cflags for me.
 
-Yeah... Sadly it looks it will not apply to the latest upstream... :-(
+./configure --target=arm-linux-gnueabihf --with-platform=coreboot --enable-grub-mkfont ...
 
-> patch to add to those, if so. Otherwise, the commit message could probably
-> be a little better,so feel free to modify as desired.
+make ...
 
-For patches like that one I think it is enough to have proper subject.
+... and you will get this... :-(
+
+  In file included from lib/gnulib/malloc/dynarray_resize.c:25:0:
+  lib/gnulib/malloc/dynarray_resize.c: In function ‘gl_dynarray_resize’:
+  ../grub-core/lib/gnulib/intprops.h:592:8: error: comparison of unsigned expression < 0 is always false [-Werror=type-limits]
+     ((b) < 0 \
+          ^
+  ../grub-core/lib/gnulib/intprops.h:536:4: note: in expansion of macro ‘_GL_INT_MULTIPLY_RANGE_OVERFLOW’
+     (overflow (a, b, tmin, tmax) \
+      ^~~~~~~~
+  ../grub-core/lib/gnulib/intprops.h:479:8: note: in expansion of macro ‘_GL_INT_OP_CALC’
+        ? _GL_INT_OP_CALC (a, b, r, op, overflow, unsigned int, st, smin, smax) \
+          ^~~~~~~~~~~~~~~
+  ../grub-core/lib/gnulib/intprops.h:494:7: note: in expansion of macro ‘_GL_INT_OP_WRAPV_SMALLISH’
+       ? _GL_INT_OP_WRAPV_SMALLISH (a, b, r, op, overflow, \
+         ^~~~~~~~~~~~~~~~~~~~~~~~~
+  ../grub-core/lib/gnulib/intprops.h:418:4: note: in expansion of macro ‘_GL_INT_OP_WRAPV’
+      _GL_INT_OP_WRAPV (a, b, r, *, _GL_INT_MULTIPLY_RANGE_OVERFLOW)
+      ^~~~~~~~~~~~~~~~
+  lib/gnulib/malloc/dynarray_resize.c:45:7: note: in expansion of macro ‘INT_MULTIPLY_WRAPV’
+     if (INT_MULTIPLY_WRAPV (size, element_size, &new_size_bytes))
+         ^~~~~~~~~~~~~~~~~~
+  ...
 
 Daniel
 
