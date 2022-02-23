@@ -1,59 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nMeZn-0000w2-CX
-	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 18:28:11 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:35982)
+	id 1nMjN1-00073i-2Y
+	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 23:35:19 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:48014)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <samuel.thibault@ens-lyon.org>)
- id 1nMeZl-0000v9-Qd; Tue, 22 Feb 2022 18:28:09 -0500
-Received: from [2a0c:e300::1] (port=56402 helo=hera.aquilenet.fr)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <samuel.thibault@ens-lyon.org>)
- id 1nMeZj-0000qT-0N; Tue, 22 Feb 2022 18:28:09 -0500
-Received: from localhost (localhost [127.0.0.1])
- by hera.aquilenet.fr (Postfix) with ESMTP id 8ADD0F8;
- Wed, 23 Feb 2022 00:28:02 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at aquilenet.fr
-Received: from hera.aquilenet.fr ([127.0.0.1])
- by localhost (hera.aquilenet.fr [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id J7JkrLnvC6im; Wed, 23 Feb 2022 00:28:01 +0100 (CET)
-Received: from begin (unknown [IPv6:2a01:cb19:956:1b00:de41:a9ff:fe47:ec49])
- by hera.aquilenet.fr (Postfix) with ESMTPSA id 819235D8;
- Wed, 23 Feb 2022 00:28:01 +0100 (CET)
-Received: from samy by begin with local (Exim 4.95)
- (envelope-from <samuel.thibault@ens-lyon.org>) id 1nMeZb-00FPYQ-R3;
- Wed, 23 Feb 2022 00:27:59 +0100
-Date: Wed, 23 Feb 2022 00:27:59 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+ (Exim 4.90_1) (envelope-from <plevine457@gmail.com>)
+ id 1nMjMx-0006xn-GZ
+ for grub-devel@gnu.org; Tue, 22 Feb 2022 23:35:15 -0500
+Received: from [2607:f8b0:4864:20::734] (port=43971
+ helo=mail-qk1-x734.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <plevine457@gmail.com>)
+ id 1nMjMv-00011h-WE
+ for grub-devel@gnu.org; Tue, 22 Feb 2022 23:35:15 -0500
+Received: by mail-qk1-x734.google.com with SMTP id z66so3134395qke.10
+ for <grub-devel@gnu.org>; Tue, 22 Feb 2022 20:35:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=9L98PQ6xjVJKGTANiJ3XEhewwQXjJzRCbbfDpjU3de0=;
+ b=IqlO1HQ8SoF0zab58f9kdxU59sm+a9kha8eQXu4yPasZXIovTajJ20Ksvb+NnMM1ah
+ jhXgDqZJf1V9vcb5XAnKwRNR+IOwJxSjElf5UHJPYN31Wi908mENuRmBactW7eA+NibC
+ J7GA/5JB6pwt4U7Ootr6O4v34+DZC7lGJwJqxGEv8nQstpeWS8xklHjA+McDcAW/nPib
+ 7TuFtZKz1hhPSa5hOJxKL3RqIJD0RMqhy8WtAuZmt3MvA8t5jSh1YyIlzdftpUCWOR5n
+ fC0jQWwpCUNFYKw0XTfXMirTxgJZ3sPoLEm+JQ0J6J826Cmktn7zHueATqiPN4V+sGBv
+ JyTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=9L98PQ6xjVJKGTANiJ3XEhewwQXjJzRCbbfDpjU3de0=;
+ b=thzPMAg9QjVTQAmn7pO6elEPj3r9wFEDkdtctv9XZCxauOlUlHXYF/E11h4q2BN3gd
+ 9yuvUlilGBPJpXossKEddNPNWXGnVGxpnNf75jdwqOMsFYIpViWN2MXLPPvvb95PZTl6
+ 4YGejkN/EM2C+IgYvz3PcGrs3zNZZOro0hX6DPsLxUHFcSb9SnU8/kHXRgxLbw7eLQUk
+ dYPAWXQceoBBQc0JGLedQcHSKbzqfn9LfQx+Rqi++2k2tDEQOYEqM7W/T9gOd4ktOMN/
+ gFue4hQgcaXKF5xRGQ1OQzKcAw5I2tO0HvAW9Tm5KgfSNqNgxJGy25aDQRPHQeFh4k6R
+ qUvQ==
+X-Gm-Message-State: AOAM5325EqIGv4Li0qC6DuecpXja0VhLOJsV8GmubwPeqQto0751zSCp
+ ZprM6oQP+8DUYigJH3JE8JO4sJADObo=
+X-Google-Smtp-Source: ABdhPJzNNmPK4U5qmFO/gF+Ov5vE1lkHfazcJeFjYdQn7yQHxVPmAqBj94bWFlJ0DHm0N1S/kO7OFA==
+X-Received: by 2002:ae9:de07:0:b0:477:87b8:12e4 with SMTP id
+ s7-20020ae9de07000000b0047787b812e4mr17413314qkf.560.1645590912573; 
+ Tue, 22 Feb 2022 20:35:12 -0800 (PST)
+Received: from Laptop-PC (pool-72-90-157-192.nwrknj.east.verizon.net.
+ [72.90.157.192])
+ by smtp.gmail.com with ESMTPSA id g11sm1448337qtg.49.2022.02.22.20.35.12
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Feb 2022 20:35:12 -0800 (PST)
+Received: (nullmailer pid 51434 invoked by uid 1000);
+ Wed, 23 Feb 2022 04:35:11 -0000
+From: Peter Levine <plevine457@gmail.com>
 To: grub-devel@gnu.org
-Cc: bug-hurd@gnu.org
-Subject: [PATCH] hurd: Support device entries with @/dev/disk: qualifier
-Message-ID: <20220222232759.f5ed4lgkq5jt5ld6@begin>
-Mail-Followup-To: grub-devel@gnu.org, bug-hurd@gnu.org
+Cc: Peter Levine <plevine457@gmail.com>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v2] 30_os-prober: Properly handle multiple initrd paths
+Date: Tue, 22 Feb 2022 23:35:02 -0500
+Message-Id: <20220223043502.51417-1-plevine457@gmail.com>
+X-Mailer: git-send-email 2.35.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: NeoMutt/20170609 (1.8.3)
-X-Spamd-Bar: /
-Authentication-Results: hera.aquilenet.fr;
-	none
-X-Rspamd-Server: hera
-X-Rspamd-Queue-Id: 8ADD0F8
-X-Spamd-Result: default: False [0.40 / 15.00]; ARC_NA(0.00)[];
- RCVD_VIA_SMTP_AUTH(0.00)[]; RCPT_COUNT_TWO(0.00)[2];
- FROM_HAS_DN(0.00)[]; TO_MATCH_ENVRCPT_ALL(0.00)[];
- MIME_GOOD(-0.10)[text/plain]; FROM_EQ_ENVFROM(0.00)[];
- MIME_TRACE(0.00)[0:+]; RCVD_TLS_LAST(0.00)[];
- TO_DN_NONE(0.00)[]; MID_RHS_NOT_FQDN(0.50)[];
- RCVD_COUNT_THREE(0.00)[3]
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a0c:e300::1 (failed)
-Received-SPF: neutral client-ip=2a0c:e300::1;
- envelope-from=samuel.thibault@ens-lyon.org; helo=hera.aquilenet.fr
-X-Spam_score_int: -2
-X-Spam_score: -0.3
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::734
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::734;
+ envelope-from=plevine457@gmail.com; helo=mail-qk1-x734.google.com
+X-Spam_score_int: -3
+X-Spam_score: -0.4
 X-Spam_bar: /
-X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, RDNS_NONE=0.793,
- SPF_HELO_PASS=-0.001, SPF_NEUTRAL=0.779,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, PDS_HP_HELO_NORDNS=0.659,
+ RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -66,74 +81,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Feb 2022 23:28:10 -0000
+X-List-Received-Date: Wed, 23 Feb 2022 04:35:15 -0000
 
-Those are used with non-bootstrap disk drivers, for which libstore has to
-open /dev/disk before calling device_open on it instead of on the device
-master port.  Normally in that case all /dev/ entries also have the @/dev/disk:
-qualifier, so we can just drop it.
+os-prober now effectively handles multiple paths passed to initrd, but
+grub-mkconfig still truncates off any subsequent space-delimited paths.
 
-Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Support proper parsing of space-delimited initrd paths passed from
+os-prober for distributions, like Manjaro, that require it.
 
-Index: grub2-2.06/grub-core/osdep/hurd/getroot.c
-===================================================================
---- grub2-2.06.orig/grub-core/osdep/hurd/getroot.c
-+++ grub2-2.06/grub-core/osdep/hurd/getroot.c
-@@ -112,11 +112,23 @@ grub_util_find_hurd_root_device (const c
-   if (strncmp (name, "device:", sizeof ("device:") - 1) == 0)
-     {
-       char *dev_name = name + sizeof ("device:") - 1;
--      size_t size = sizeof ("/dev/") - 1 + strlen (dev_name) + 1;
--      char *next;
--      ret = malloc (size);
--      next = stpncpy (ret, "/dev/", size);
--      stpncpy (next, dev_name, size - (next - ret));
-+
-+      if (dev_name[0] == '@')
-+        {
-+          /* non-bootstrap disk driver, the /dev/ entry is normally set up with
-+             the same @.  */
-+          char *next_name = strchr (dev_name, ':');
-+          if (next_name)
-+            dev_name = next_name + 1;
-+        }
-+
-+      {
-+        size_t size = sizeof ("/dev/") - 1 + strlen (dev_name) + 1;
-+        char *next;
-+        ret = malloc (size);
-+        next = stpncpy (ret, "/dev/", size);
-+        stpncpy (next, dev_name, size - (next - ret));
-+      }
-     }
-   else if (!strncmp (name, "file:", sizeof ("file:") - 1))
-     ret = strdup (name + sizeof ("file:") - 1);
-@@ -166,12 +178,27 @@ grub_util_part_to_disk (const char *os_d
- 		    || strncmp ("/dev/hd", os_dev, 7) == 0)))
-     {
-       *is_part = !is_fulldisk (path, os_dev);
-+
-+      if (path[0] == '@')
-+        {
-+          /* non-bootstrap disk driver, the /dev/ entry is normally set up with
-+             the same @.  */
-+          char *next_path = strchr (path, ':');
-+          if (next_path)
-+            {
-+              char *n = strdup (next_path + 1);
-+              free (path);
-+              path = n;
-+            }
-+        }
-+
-       if (path[0] != '/')
- 	{
- 	  char *n = xasprintf ("/dev/%s", path);
- 	  free (path);
- 	  path = n;
- 	}
-+
-       return path;
-     }
-   free (path);
+Fixes: https://savannah.gnu.org/bugs/?47681
+
+Signed-off-by: Peter Levine <plevine457@gmail.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+
+Changes in v2
+- Add Fixes tag with URL.
+- Add Reviewed-by tag from Daniel Kiper.
+
+ util/grub.d/30_os-prober.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
+index 5984e92d2..f03199584 100644
+--- a/util/grub.d/30_os-prober.in
++++ b/util/grub.d/30_os-prober.in
+@@ -210,7 +210,7 @@ EOF
+         LBOOT="`echo ${LINUX} | cut -d ':' -f 2`"
+         LLABEL="`echo ${LINUX} | cut -d ':' -f 3 | tr '^' ' '`"
+         LKERNEL="`echo ${LINUX} | cut -d ':' -f 4`"
+-        LINITRD="`echo ${LINUX} | cut -d ':' -f 5`"
++        LINITRD="`echo ${LINUX} | cut -d ':' -f 5`" | tr '^' ' '`"
+         LPARAMS="`echo ${LINUX} | cut -d ':' -f 6- | tr '^' ' '`"
+ 
+         if [ -z "${LLABEL}" ] ; then
+-- 
+2.35.1
+
 
