@@ -1,74 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nMjN1-00073i-2Y
-	for mharc-grub-devel@gnu.org; Tue, 22 Feb 2022 23:35:19 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:48014)
+	id 1nMs0I-0003lj-7G
+	for mharc-grub-devel@gnu.org; Wed, 23 Feb 2022 08:48:26 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41336)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <plevine457@gmail.com>)
- id 1nMjMx-0006xn-GZ
- for grub-devel@gnu.org; Tue, 22 Feb 2022 23:35:15 -0500
-Received: from [2607:f8b0:4864:20::734] (port=43971
- helo=mail-qk1-x734.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <plevine457@gmail.com>)
- id 1nMjMv-00011h-WE
- for grub-devel@gnu.org; Tue, 22 Feb 2022 23:35:15 -0500
-Received: by mail-qk1-x734.google.com with SMTP id z66so3134395qke.10
- for <grub-devel@gnu.org>; Tue, 22 Feb 2022 20:35:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=9L98PQ6xjVJKGTANiJ3XEhewwQXjJzRCbbfDpjU3de0=;
- b=IqlO1HQ8SoF0zab58f9kdxU59sm+a9kha8eQXu4yPasZXIovTajJ20Ksvb+NnMM1ah
- jhXgDqZJf1V9vcb5XAnKwRNR+IOwJxSjElf5UHJPYN31Wi908mENuRmBactW7eA+NibC
- J7GA/5JB6pwt4U7Ootr6O4v34+DZC7lGJwJqxGEv8nQstpeWS8xklHjA+McDcAW/nPib
- 7TuFtZKz1hhPSa5hOJxKL3RqIJD0RMqhy8WtAuZmt3MvA8t5jSh1YyIlzdftpUCWOR5n
- fC0jQWwpCUNFYKw0XTfXMirTxgJZ3sPoLEm+JQ0J6J826Cmktn7zHueATqiPN4V+sGBv
- JyTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=9L98PQ6xjVJKGTANiJ3XEhewwQXjJzRCbbfDpjU3de0=;
- b=thzPMAg9QjVTQAmn7pO6elEPj3r9wFEDkdtctv9XZCxauOlUlHXYF/E11h4q2BN3gd
- 9yuvUlilGBPJpXossKEddNPNWXGnVGxpnNf75jdwqOMsFYIpViWN2MXLPPvvb95PZTl6
- 4YGejkN/EM2C+IgYvz3PcGrs3zNZZOro0hX6DPsLxUHFcSb9SnU8/kHXRgxLbw7eLQUk
- dYPAWXQceoBBQc0JGLedQcHSKbzqfn9LfQx+Rqi++2k2tDEQOYEqM7W/T9gOd4ktOMN/
- gFue4hQgcaXKF5xRGQ1OQzKcAw5I2tO0HvAW9Tm5KgfSNqNgxJGy25aDQRPHQeFh4k6R
- qUvQ==
-X-Gm-Message-State: AOAM5325EqIGv4Li0qC6DuecpXja0VhLOJsV8GmubwPeqQto0751zSCp
- ZprM6oQP+8DUYigJH3JE8JO4sJADObo=
-X-Google-Smtp-Source: ABdhPJzNNmPK4U5qmFO/gF+Ov5vE1lkHfazcJeFjYdQn7yQHxVPmAqBj94bWFlJ0DHm0N1S/kO7OFA==
-X-Received: by 2002:ae9:de07:0:b0:477:87b8:12e4 with SMTP id
- s7-20020ae9de07000000b0047787b812e4mr17413314qkf.560.1645590912573; 
- Tue, 22 Feb 2022 20:35:12 -0800 (PST)
-Received: from Laptop-PC (pool-72-90-157-192.nwrknj.east.verizon.net.
- [72.90.157.192])
- by smtp.gmail.com with ESMTPSA id g11sm1448337qtg.49.2022.02.22.20.35.12
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Feb 2022 20:35:12 -0800 (PST)
-Received: (nullmailer pid 51434 invoked by uid 1000);
- Wed, 23 Feb 2022 04:35:11 -0000
-From: Peter Levine <plevine457@gmail.com>
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1nMs0G-0003k5-Lc
+ for grub-devel@gnu.org; Wed, 23 Feb 2022 08:48:24 -0500
+Received: from mail.loongson.cn ([114.242.206.163]:58856 helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1nMs0D-0004wH-8c
+ for grub-devel@gnu.org; Wed, 23 Feb 2022 08:48:24 -0500
+Received: from localhost.localdomain (unknown [192.168.200.1])
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9DxaMoaOxZiHbcFAA--.10521S2; 
+ Wed, 23 Feb 2022 21:48:10 +0800 (CST)
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
-Cc: Peter Levine <plevine457@gmail.com>, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v2] 30_os-prober: Properly handle multiple initrd paths
-Date: Tue, 22 Feb 2022 23:35:02 -0500
-Message-Id: <20220223043502.51417-1-plevine457@gmail.com>
-X-Mailer: git-send-email 2.35.1
+Cc: git@xen0n.name,
+	Xiaotian Wu <wuxiaotian@loongson.cn>
+Subject: [PATCH v2 0/8] Add support for LoongArch
+Date: Wed, 23 Feb 2022 21:46:35 +0800
+Message-Id: <20220223134641.1815-1-wuxiaotian@loongson.cn>
+X-Mailer: git-send-email 2.32.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::734
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::734;
- envelope-from=plevine457@gmail.com; helo=mail-qk1-x734.google.com
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, PDS_HP_HELO_NORDNS=0.659,
- RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+X-CM-TRANSID: AQAAf9DxaMoaOxZiHbcFAA--.10521S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGFy7uFyfXF1UAFW8XF4fZrb_yoW5Zw48pF
+ W5uF1fKr4UGry7Aws3JasxXF13Aa1xuFy3W3Wagr1UCry2yr18ZF45XF1avayfZ3y7Kryj
+ grn7K3W8W3ZrXaDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAGCF3QvO5IjgALsd
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,41 +48,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Feb 2022 04:35:15 -0000
+X-List-Received-Date: Wed, 23 Feb 2022 13:48:25 -0000
 
-os-prober now effectively handles multiple paths passed to initrd, but
-grub-mkconfig still truncates off any subsequent space-delimited paths.
+LoongArch is a new Loongson 3A5000 CPU instruction set, you can read
+documents[1] or visit the development community[2] to get more information.
 
-Support proper parsing of space-delimited initrd paths passed from
-os-prober for distributions, like Manjaro, that require it.
+[1]: https://loongson.github.io/LoongArch-Documentation/README-EN.html
+[2]: https://github.com/loongson
 
-Fixes: https://savannah.gnu.org/bugs/?47681
+This patch series will add the basic support for LoongArch architecture, it can
+compile on LoongArch and display the GRUB UI.
 
-Signed-off-by: Peter Levine <plevine457@gmail.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
+Please review the patches, thank you.
 
-Changes in v2
-- Add Fixes tag with URL.
-- Add Reviewed-by tag from Daniel Kiper.
+changes from v1:
+- rebase on the last commit.
+- fix some errors.
+- change the year to 2022 for the new files.
 
- util/grub.d/30_os-prober.in | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Xiaotian Wu (8):
+  PE: Add LoongArch definitions
+  Add LoongArch definitions
+  LoongArch: Add setjmp implementation
+  LoongArch: Add early startup code
+  LoongArch: Add stubs for Linux loading commands
+  LoongArch: Add awareness for LoongArch relocations
+  LoongArch: Add auxiliary files
+  LoongArch: Add to build system
 
-diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
-index 5984e92d2..f03199584 100644
---- a/util/grub.d/30_os-prober.in
-+++ b/util/grub.d/30_os-prober.in
-@@ -210,7 +210,7 @@ EOF
-         LBOOT="`echo ${LINUX} | cut -d ':' -f 2`"
-         LLABEL="`echo ${LINUX} | cut -d ':' -f 3 | tr '^' ' '`"
-         LKERNEL="`echo ${LINUX} | cut -d ':' -f 4`"
--        LINITRD="`echo ${LINUX} | cut -d ':' -f 5`"
-+        LINITRD="`echo ${LINUX} | cut -d ':' -f 5`" | tr '^' ' '`"
-         LPARAMS="`echo ${LINUX} | cut -d ':' -f 6- | tr '^' ' '`"
- 
-         if [ -z "${LLABEL}" ] ; then
+ Makefile.util.def                        |   1 +
+ conf/Makefile.common                     |   3 +
+ configure.ac                             |   7 +
+ gentpl.py                                |  25 +--
+ grub-core/Makefile.am                    |   6 +
+ grub-core/Makefile.core.def              |  15 ++
+ grub-core/kern/dl.c                      |   9 +-
+ grub-core/kern/efi/mm.c                  |   3 +-
+ grub-core/kern/loongarch64/cache.c       |  39 +++++
+ grub-core/kern/loongarch64/cache_flush.S |  33 ++++
+ grub-core/kern/loongarch64/dl.c          | 102 ++++++++++++
+ grub-core/kern/loongarch64/dl_helper.c   | 198 +++++++++++++++++++++++
+ grub-core/kern/loongarch64/efi/init.c    |  77 +++++++++
+ grub-core/kern/loongarch64/efi/startup.S |  34 ++++
+ grub-core/lib/efi/halt.c                 |   2 +-
+ grub-core/lib/loongarch64/setjmp.S       |  68 ++++++++
+ grub-core/lib/setjmp.S                   |   2 +
+ grub-core/loader/loongarch64/linux.c     |  59 +++++++
+ include/grub/dl.h                        |   1 +
+ include/grub/efi/api.h                   |   2 +-
+ include/grub/efi/efi.h                   |   2 +-
+ include/grub/efi/pe32.h                  |  36 +++--
+ include/grub/elf.h                       |  23 +++
+ include/grub/loongarch64/efi/memory.h    |  24 +++
+ include/grub/loongarch64/linux.h         |  31 ++++
+ include/grub/loongarch64/reloc.h         | 107 ++++++++++++
+ include/grub/loongarch64/setjmp.h        |  27 ++++
+ include/grub/loongarch64/time.h          |  28 ++++
+ include/grub/loongarch64/types.h         |  34 ++++
+ include/grub/util/install.h              |   1 +
+ util/grub-install-common.c               |  49 +++---
+ util/grub-install.c                      |  16 ++
+ util/grub-mkimagexx.c                    |  77 +++++++++
+ util/grub-mknetdir.c                     |   1 +
+ util/grub-mkrescue.c                     |   7 +
+ util/grub-module-verifier.c              |  26 +++
+ util/mkimage.c                           |  16 ++
+ 37 files changed, 1132 insertions(+), 59 deletions(-)
+ create mode 100644 grub-core/kern/loongarch64/cache.c
+ create mode 100644 grub-core/kern/loongarch64/cache_flush.S
+ create mode 100644 grub-core/kern/loongarch64/dl.c
+ create mode 100644 grub-core/kern/loongarch64/dl_helper.c
+ create mode 100644 grub-core/kern/loongarch64/efi/init.c
+ create mode 100644 grub-core/kern/loongarch64/efi/startup.S
+ create mode 100644 grub-core/lib/loongarch64/setjmp.S
+ create mode 100644 grub-core/loader/loongarch64/linux.c
+ create mode 100644 include/grub/loongarch64/efi/memory.h
+ create mode 100644 include/grub/loongarch64/linux.h
+ create mode 100644 include/grub/loongarch64/reloc.h
+ create mode 100644 include/grub/loongarch64/setjmp.h
+ create mode 100644 include/grub/loongarch64/time.h
+ create mode 100644 include/grub/loongarch64/types.h
+
 -- 
-2.35.1
+2.32.0
 
 
