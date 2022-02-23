@@ -1,43 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nMs0n-0004h3-LV
-	for mharc-grub-devel@gnu.org; Wed, 23 Feb 2022 08:48:57 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:41548)
+	id 1nMsAz-0007kl-CN
+	for mharc-grub-devel@gnu.org; Wed, 23 Feb 2022 08:59:29 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:43666)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1nMs0k-0004do-K7
- for grub-devel@gnu.org; Wed, 23 Feb 2022 08:48:54 -0500
-Received: from mail.loongson.cn ([114.242.206.163]:59124 helo=loongson.cn)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1nMs0h-00052P-B6
- for grub-devel@gnu.org; Wed, 23 Feb 2022 08:48:54 -0500
-Received: from localhost.localdomain (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9DxaMoaOxZiHbcFAA--.10521S10; 
- Wed, 23 Feb 2022 21:48:45 +0800 (CST)
-From: Xiaotian Wu <wuxiaotian@loongson.cn>
-To: grub-devel@gnu.org
-Cc: git@xen0n.name, Xiaotian Wu <wuxiaotian@loongson.cn>,
- Zhou Yang <zhouyang@loongson.cn>
-Subject: [PATCH v2 8/8] LoongArch: Add to build system
-Date: Wed, 23 Feb 2022 21:46:43 +0800
-Message-Id: <20220223134641.1815-9-wuxiaotian@loongson.cn>
-X-Mailer: git-send-email 2.32.0
-In-Reply-To: <20220223134641.1815-1-wuxiaotian@loongson.cn>
-References: <20220223134641.1815-1-wuxiaotian@loongson.cn>
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1nMsAx-0007gv-UI
+ for grub-devel@gnu.org; Wed, 23 Feb 2022 08:59:27 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:34557)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1nMsAv-0006pJ-Pw
+ for grub-devel@gnu.org; Wed, 23 Feb 2022 08:59:27 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1nMsAZ-002E3C-QT; Wed, 23 Feb 2022 14:59:03 +0100
+Received: from dynamic-077-011-063-135.77.11.pool.telefonica.de
+ ([77.11.63.135] helo=[192.168.1.9])
+ by inpost2.zedat.fu-berlin.de (Exim 4.94) with esmtpsa (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1nMsAZ-000g4k-KH; Wed, 23 Feb 2022 14:59:03 +0100
+Message-ID: <75160ab3-463d-0762-a436-4bba710a99bc@physik.fu-berlin.de>
+Date: Wed, 23 Feb 2022 14:59:03 +0100
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf9DxaMoaOxZiHbcFAA--.10521S10
-X-Coremail-Antispam: 1UD129KBjvAXoW3CFy7tr1xJF1kCF17ZF15CFg_yoW8ZryUAo
- W2vFZ3ArZxG34avr4UGw1rCayrtF1DCrWrZF1fKw1UCw47XF15Jr1Fkwn3tF47JrW8Ca95
- Wa1IkFW7tFZ2qryxn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
- AaLaJ3UjIYCTnIWjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUUUUUUUUU=
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAGCF3QvO5TuAAAs7
-Received-SPF: pass client-ip=114.242.206.163;
- envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.6.1
+Subject: Re: [PATCH v2 0/8] Add support for LoongArch
+Content-Language: en-US
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Xiaotian Wu <wuxiaotian@loongson.cn>
+Cc: git@xen0n.name
+References: <20220223134641.1815-1-wuxiaotian@loongson.cn>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+In-Reply-To: <20220223134641.1815-1-wuxiaotian@loongson.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 77.11.63.135
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -50,468 +60,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Feb 2022 13:48:54 -0000
+X-List-Received-Date: Wed, 23 Feb 2022 13:59:28 -0000
 
-Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
----
- Makefile.util.def           |  1 +
- conf/Makefile.common        |  3 +++
- configure.ac                |  7 ++++++
- gentpl.py                   | 25 ++++++++++---------
- grub-core/Makefile.am       |  6 +++++
- grub-core/Makefile.core.def | 15 ++++++++++++
- include/grub/efi/api.h      |  2 +-
- include/grub/util/install.h |  1 +
- util/grub-install-common.c  | 49 +++++++++++++++++++------------------
- util/grub-install.c         | 16 ++++++++++++
- util/grub-mknetdir.c        |  1 +
- util/grub-mkrescue.c        |  7 ++++++
- util/mkimage.c              | 16 ++++++++++++
- 13 files changed, 112 insertions(+), 37 deletions(-)
+Hello!
 
-diff --git a/Makefile.util.def b/Makefile.util.def
-index f8b356cc1..520154727 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -163,6 +163,7 @@ library = {
-   common = grub-core/kern/ia64/dl_helper.c;
-   common = grub-core/kern/arm/dl_helper.c;
-   common = grub-core/kern/arm64/dl_helper.c;
-+  common = grub-core/kern/loongarch64/dl_helper.c;
-   common = grub-core/lib/minilzo/minilzo.c;
-   common = grub-core/lib/xzembed/xz_dec_bcj.c;
-   common = grub-core/lib/xzembed/xz_dec_lzma2.c;
-diff --git a/conf/Makefile.common b/conf/Makefile.common
-index f0bb6e160..7c5b5dfe7 100644
---- a/conf/Makefile.common
-+++ b/conf/Makefile.common
-@@ -17,6 +17,9 @@ endif
- if COND_arm64
-   CFLAGS_PLATFORM += -mcmodel=large
- endif
-+if COND_loongarch64
-+  CPPFLAGS_PLATFORM = -Wa,-mla-global-with-abs -mcmodel=large
-+endif
- if COND_powerpc_ieee1275
-   CFLAGS_PLATFORM += -mcpu=powerpc
- endif
-diff --git a/configure.ac b/configure.ac
-index 5c01af0fa..5f9d855b7 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -113,6 +113,9 @@ case "$target_cpu" in
-   aarch64*)
- 		target_cpu=arm64
- 		;;
-+  loongarch64)
-+		target_cpu=loongarch64
-+		;;
-   riscv32*)
- 		target_cpu=riscv32
- 		;;
-@@ -142,6 +145,7 @@ if test "x$with_platform" = x; then
-     ia64-*) platform=efi ;;
-     arm-*) platform=uboot ;;
-     arm64-*) platform=efi ;;
-+    loongarch64-*) platform=efi;;
-     riscv32-*) platform=efi ;;
-     riscv64-*) platform=efi ;;
-     *)
-@@ -192,6 +196,7 @@ case "$target_cpu"-"$platform" in
-   arm-coreboot) ;;
-   arm-efi) ;;
-   arm64-efi) ;;
-+  loongarch64-efi) ;;
-   riscv32-efi) ;;
-   riscv64-efi) ;;
-   *-emu) ;;
-@@ -2021,6 +2026,8 @@ AM_CONDITIONAL([COND_arm_coreboot], [test x$target_cpu = xarm -a x$platform = xc
- AM_CONDITIONAL([COND_arm_efi], [test x$target_cpu = xarm -a x$platform = xefi])
- AM_CONDITIONAL([COND_arm64], [test x$target_cpu = xarm64 ])
- AM_CONDITIONAL([COND_arm64_efi], [test x$target_cpu = xarm64 -a x$platform = xefi])
-+AM_CONDITIONAL([COND_loongarch64], [test x$target_cpu = xloongarch64])
-+AM_CONDITIONAL([COND_loongarch64_efi], [test x$target_cpu = xloongarch64 -a x$platform = xefi])
- AM_CONDITIONAL([COND_riscv32], [test x$target_cpu = xriscv32 ])
- AM_CONDITIONAL([COND_riscv64], [test x$target_cpu = xriscv64 ])
- AM_CONDITIONAL([COND_riscv32_efi], [test x$target_cpu = xriscv32 -a x$platform = xefi])
-diff --git a/gentpl.py b/gentpl.py
-index 05ab13fa0..846cb8edd 100644
---- a/gentpl.py
-+++ b/gentpl.py
-@@ -32,27 +32,28 @@ GRUB_PLATFORMS = [ "emu", "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot",
-                    "mips_loongson", "sparc64_ieee1275",
-                    "powerpc_ieee1275", "mips_arc", "ia64_efi",
-                    "mips_qemu_mips", "arm_uboot", "arm_efi", "arm64_efi",
--                   "arm_coreboot", "riscv32_efi", "riscv64_efi" ]
-+                   "arm_coreboot", "loongarch64_efi", "riscv32_efi", "riscv64_efi" ]
- 
- GROUPS = {}
- 
- GROUPS["common"]   = GRUB_PLATFORMS[:]
- 
- # Groups based on CPU
--GROUPS["i386"]     = [ "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot", "i386_multiboot", "i386_ieee1275" ]
--GROUPS["x86_64"]   = [ "x86_64_efi" ]
--GROUPS["x86"]      = GROUPS["i386"] + GROUPS["x86_64"]
--GROUPS["mips"]     = [ "mips_loongson", "mips_qemu_mips", "mips_arc" ]
--GROUPS["sparc64"]  = [ "sparc64_ieee1275" ]
--GROUPS["powerpc"]  = [ "powerpc_ieee1275" ]
--GROUPS["arm"]      = [ "arm_uboot", "arm_efi", "arm_coreboot" ]
--GROUPS["arm64"]    = [ "arm64_efi" ]
--GROUPS["riscv32"]  = [ "riscv32_efi" ]
--GROUPS["riscv64"]  = [ "riscv64_efi" ]
-+GROUPS["i386"]        = [ "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot", "i386_multiboot", "i386_ieee1275" ]
-+GROUPS["x86_64"]      = [ "x86_64_efi" ]
-+GROUPS["x86"]         = GROUPS["i386"] + GROUPS["x86_64"]
-+GROUPS["mips"]        = [ "mips_loongson", "mips_qemu_mips", "mips_arc" ]
-+GROUPS["sparc64"]     = [ "sparc64_ieee1275" ]
-+GROUPS["powerpc"]     = [ "powerpc_ieee1275" ]
-+GROUPS["arm"]         = [ "arm_uboot", "arm_efi", "arm_coreboot" ]
-+GROUPS["arm64"]       = [ "arm64_efi" ]
-+GROUPS["loongarch64"] = [ "loongarch64_efi" ]
-+GROUPS["riscv32"]     = [ "riscv32_efi" ]
-+GROUPS["riscv64"]     = [ "riscv64_efi" ]
- 
- # Groups based on firmware
- GROUPS["efi"]  = [ "i386_efi", "x86_64_efi", "ia64_efi", "arm_efi", "arm64_efi",
--		   "riscv32_efi", "riscv64_efi" ]
-+		   "loongarch64_efi", "riscv32_efi", "riscv64_efi" ]
- GROUPS["ieee1275"]   = [ "i386_ieee1275", "sparc64_ieee1275", "powerpc_ieee1275" ]
- GROUPS["uboot"] = [ "arm_uboot" ]
- GROUPS["xen"]  = [ "i386_xen", "x86_64_xen" ]
-diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index ee88e44e9..aa933b93c 100644
---- a/grub-core/Makefile.am
-+++ b/grub-core/Makefile.am
-@@ -288,6 +288,12 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
- endif
- 
-+if COND_loongarch64_efi
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
-+endif
-+
- if COND_riscv32_efi
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 8022e1c0a..f062762de 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -65,6 +65,9 @@ kernel = {
-   arm64_efi_ldflags          = '-Wl,-r,-d';
-   arm64_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
- 
-+  loongarch64_efi_ldflags      = '-Wl,-r,-d';
-+  loongarch64_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
-+
-   riscv32_efi_ldflags      = '-Wl,-r,-d';
-   riscv32_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
- 
-@@ -120,6 +123,7 @@ kernel = {
-   arm_coreboot_startup = kern/arm/startup.S;
-   arm_efi_startup = kern/arm/efi/startup.S;
-   arm64_efi_startup = kern/arm64/efi/startup.S;
-+  loongarch64_efi_startup = kern/loongarch64/efi/startup.S;
-   riscv32_efi_startup = kern/riscv/efi/startup.S;
-   riscv64_efi_startup = kern/riscv/efi/startup.S;
- 
-@@ -258,6 +262,9 @@ kernel = {
-   arm64_efi = kern/arm64/efi/init.c;
-   arm64_efi = kern/efi/fdt.c;
- 
-+  loongarch64_efi = kern/loongarch64/efi/init.c;
-+  loongarch64_efi = kern/efi/fdt.c;
-+
-   riscv32_efi = kern/riscv/efi/init.c;
-   riscv32_efi = kern/efi/fdt.c;
- 
-@@ -336,6 +343,11 @@ kernel = {
-   arm64 = kern/arm64/dl.c;
-   arm64 = kern/arm64/dl_helper.c;
- 
-+  loongarch64 = kern/loongarch64/cache.c;
-+  loongarch64 = kern/loongarch64/cache_flush.S;
-+  loongarch64 = kern/loongarch64/dl.c;
-+  loongarch64 = kern/loongarch64/dl_helper.c;
-+
-   riscv32 = kern/riscv/cache.c;
-   riscv32 = kern/riscv/cache_flush.S;
-   riscv32 = kern/riscv/dl.c;
-@@ -827,6 +839,7 @@ module = {
-   enable = arm64_efi;
-   enable = arm_uboot;
-   enable = arm_coreboot;
-+  enable = loongarch64_efi;
-   enable = riscv32_efi;
-   enable = riscv64_efi;
- };
-@@ -1809,6 +1822,7 @@ module = {
-   arm_efi = loader/arm64/linux.c;
-   arm_uboot = loader/arm/linux.c;
-   arm64 = loader/arm64/linux.c;
-+  loongarch64 = loader/loongarch64/linux.c;
-   riscv32 = loader/riscv/linux.c;
-   riscv64 = loader/riscv/linux.c;
-   common = loader/linux.c;
-@@ -1905,6 +1919,7 @@ module = {
-   enable = ia64_efi;
-   enable = arm_efi;
-   enable = arm64_efi;
-+  enable = loongarch64_efi;
-   enable = riscv32_efi;
-   enable = riscv64_efi;
-   enable = mips;
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 6c8d06e15..d0bc350f3 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -1731,7 +1731,7 @@ typedef struct grub_efi_rng_protocol grub_efi_rng_protocol_t;
- 
- #if (GRUB_TARGET_SIZEOF_VOID_P == 4) || defined (__ia64__) \
-   || defined (__aarch64__) || defined (__MINGW64__) || defined (__CYGWIN__) \
--  || defined(__riscv)
-+  || defined(__riscv) || defined (__loongarch__)
- 
- #define efi_call_0(func)		func()
- #define efi_call_1(func, a)		func(a)
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index 7df3191f4..51e84048d 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -107,6 +107,7 @@ enum grub_install_plat
-     GRUB_INSTALL_PLATFORM_I386_XEN_PVH,
-     GRUB_INSTALL_PLATFORM_ARM64_EFI,
-     GRUB_INSTALL_PLATFORM_ARM_COREBOOT,
-+    GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI,
-     GRUB_INSTALL_PLATFORM_RISCV32_EFI,
-     GRUB_INSTALL_PLATFORM_RISCV64_EFI,
-     GRUB_INSTALL_PLATFORM_MAX
-diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-index fe77e3945..0514ac2e6 100644
---- a/util/grub-install-common.c
-+++ b/util/grub-install-common.c
-@@ -881,30 +881,31 @@ static struct
-   const char *platform;
- } platforms[GRUB_INSTALL_PLATFORM_MAX] =
-   {
--    [GRUB_INSTALL_PLATFORM_I386_PC] =          { "i386",    "pc"        },
--    [GRUB_INSTALL_PLATFORM_I386_EFI] =         { "i386",    "efi"       },
--    [GRUB_INSTALL_PLATFORM_I386_QEMU] =        { "i386",    "qemu"      },
--    [GRUB_INSTALL_PLATFORM_I386_COREBOOT] =    { "i386",    "coreboot"  },
--    [GRUB_INSTALL_PLATFORM_I386_MULTIBOOT] =   { "i386",    "multiboot" },
--    [GRUB_INSTALL_PLATFORM_I386_IEEE1275] =    { "i386",    "ieee1275"  },
--    [GRUB_INSTALL_PLATFORM_X86_64_EFI] =       { "x86_64",  "efi"       },
--    [GRUB_INSTALL_PLATFORM_I386_XEN] =         { "i386",    "xen"       },
--    [GRUB_INSTALL_PLATFORM_X86_64_XEN] =       { "x86_64",  "xen"       },
--    [GRUB_INSTALL_PLATFORM_I386_XEN_PVH] =     { "i386",    "xen_pvh"   },
--    [GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON] =  { "mipsel",  "loongson"  },
--    [GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS] = { "mipsel",  "qemu_mips" },
--    [GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS] =   { "mips",    "qemu_mips" },
--    [GRUB_INSTALL_PLATFORM_MIPSEL_ARC] =       { "mipsel",  "arc"       },
--    [GRUB_INSTALL_PLATFORM_MIPS_ARC] =         { "mips",    "arc"       },
--    [GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275] = { "sparc64", "ieee1275"  },
--    [GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275] = { "powerpc", "ieee1275"  },
--    [GRUB_INSTALL_PLATFORM_IA64_EFI] =         { "ia64",    "efi"       },
--    [GRUB_INSTALL_PLATFORM_ARM_EFI] =          { "arm",     "efi"       },
--    [GRUB_INSTALL_PLATFORM_ARM64_EFI] =        { "arm64",   "efi"       },
--    [GRUB_INSTALL_PLATFORM_ARM_UBOOT] =        { "arm",     "uboot"     },
--    [GRUB_INSTALL_PLATFORM_ARM_COREBOOT] =     { "arm",     "coreboot"  },
--    [GRUB_INSTALL_PLATFORM_RISCV32_EFI] =      { "riscv32", "efi"       },
--    [GRUB_INSTALL_PLATFORM_RISCV64_EFI] =      { "riscv64", "efi"       },
-+    [GRUB_INSTALL_PLATFORM_I386_PC] =          { "i386",        "pc"        },
-+    [GRUB_INSTALL_PLATFORM_I386_EFI] =         { "i386",        "efi"       },
-+    [GRUB_INSTALL_PLATFORM_I386_QEMU] =        { "i386",        "qemu"      },
-+    [GRUB_INSTALL_PLATFORM_I386_COREBOOT] =    { "i386",        "coreboot"  },
-+    [GRUB_INSTALL_PLATFORM_I386_MULTIBOOT] =   { "i386",        "multiboot" },
-+    [GRUB_INSTALL_PLATFORM_I386_IEEE1275] =    { "i386",        "ieee1275"  },
-+    [GRUB_INSTALL_PLATFORM_X86_64_EFI] =       { "x86_64",      "efi"       },
-+    [GRUB_INSTALL_PLATFORM_I386_XEN] =         { "i386",        "xen"       },
-+    [GRUB_INSTALL_PLATFORM_X86_64_XEN] =       { "x86_64",      "xen"       },
-+    [GRUB_INSTALL_PLATFORM_I386_XEN_PVH] =     { "i386",        "xen_pvh"   },
-+    [GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON] =  { "mipsel",      "loongson"  },
-+    [GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS] = { "mipsel",      "qemu_mips" },
-+    [GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS] =   { "mips",        "qemu_mips" },
-+    [GRUB_INSTALL_PLATFORM_MIPSEL_ARC] =       { "mipsel",      "arc"       },
-+    [GRUB_INSTALL_PLATFORM_MIPS_ARC] =         { "mips",        "arc"       },
-+    [GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275] = { "sparc64",     "ieee1275"  },
-+    [GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275] = { "powerpc",     "ieee1275"  },
-+    [GRUB_INSTALL_PLATFORM_IA64_EFI] =         { "ia64",        "efi"       },
-+    [GRUB_INSTALL_PLATFORM_ARM_EFI] =          { "arm",         "efi"       },
-+    [GRUB_INSTALL_PLATFORM_ARM64_EFI] =        { "arm64",       "efi"       },
-+    [GRUB_INSTALL_PLATFORM_ARM_UBOOT] =        { "arm",         "uboot"     },
-+    [GRUB_INSTALL_PLATFORM_ARM_COREBOOT] =     { "arm",         "coreboot"  },
-+    [GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI] =  { "loongarch64", "efi"       },
-+    [GRUB_INSTALL_PLATFORM_RISCV32_EFI] =      { "riscv32",     "efi"       },
-+    [GRUB_INSTALL_PLATFORM_RISCV64_EFI] =      { "riscv64",     "efi"       },
-   }; 
- 
- char *
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 0fbe7f78c..25fdaba7f 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -324,6 +324,8 @@ get_default_platform (void)
-    return "arm64-efi";
- #elif defined (__amd64__) || defined (__x86_64__) || defined (__i386__)
-    return grub_install_get_default_x86_platform ();
-+#elif defined (__loongarch64)
-+   return "loongarch64-efi";
- #elif defined (__riscv)
- #if __riscv_xlen == 32
-    return "riscv32-efi";
-@@ -485,6 +487,7 @@ have_bootdev (enum grub_install_plat pl)
-     case GRUB_INSTALL_PLATFORM_IA64_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
-+    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
-     case GRUB_INSTALL_PLATFORM_I386_IEEE1275:
-@@ -910,6 +913,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
-+    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
-     case GRUB_INSTALL_PLATFORM_IA64_EFI:
-@@ -957,6 +961,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
-+    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
-     case GRUB_INSTALL_PLATFORM_IA64_EFI:
-@@ -1012,6 +1017,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
-+    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
-     case GRUB_INSTALL_PLATFORM_IA64_EFI:
-@@ -1127,6 +1133,9 @@ main (int argc, char *argv[])
- 	    case GRUB_INSTALL_PLATFORM_ARM64_EFI:
- 	      efi_file = "BOOTAA64.EFI";
- 	      break;
-+	    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-+	      efi_file = "BOOTLOONGARCH64.EFI";
-+	      break;
- 	    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
- 	      efi_file = "BOOTRISCV32.EFI";
- 	      break;
-@@ -1160,6 +1169,9 @@ main (int argc, char *argv[])
- 	    case GRUB_INSTALL_PLATFORM_ARM64_EFI:
- 	      efi_file = "grubaa64.efi";
- 	      break;
-+	    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-+	      efi_file = "grubloongarch64.efi";
-+	      break;
- 	    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
- 	      efi_file = "grubriscv32.efi";
- 	      break;
-@@ -1468,6 +1480,7 @@ main (int argc, char *argv[])
- 		  case GRUB_INSTALL_PLATFORM_X86_64_EFI:
- 		  case GRUB_INSTALL_PLATFORM_ARM_EFI:
- 		  case GRUB_INSTALL_PLATFORM_ARM64_EFI:
-+		  case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
- 		  case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
- 		  case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
- 		  case GRUB_INSTALL_PLATFORM_IA64_EFI:
-@@ -1563,6 +1576,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
-+    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
-     case GRUB_INSTALL_PLATFORM_IA64_EFI:
-@@ -1668,6 +1682,7 @@ main (int argc, char *argv[])
-       break;
-     case GRUB_INSTALL_PLATFORM_ARM_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
-+    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
-     case GRUB_INSTALL_PLATFORM_IA64_EFI:
-@@ -1922,6 +1937,7 @@ main (int argc, char *argv[])
-       /* FALLTHROUGH */
-     case GRUB_INSTALL_PLATFORM_ARM_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
-+    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
-     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
-     case GRUB_INSTALL_PLATFORM_IA64_EFI:
-diff --git a/util/grub-mknetdir.c b/util/grub-mknetdir.c
-index a2461cda1..016fc11b0 100644
---- a/util/grub-mknetdir.c
-+++ b/util/grub-mknetdir.c
-@@ -108,6 +108,7 @@ static const struct
-     [GRUB_INSTALL_PLATFORM_IA64_EFI] = { "ia64-efi", "efinet", ".efi" },
-     [GRUB_INSTALL_PLATFORM_ARM_EFI] = { "arm-efi", "efinet", ".efi" },
-     [GRUB_INSTALL_PLATFORM_ARM64_EFI] = { "arm64-efi", "efinet", ".efi" },
-+    [GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI] = { "loongarch64-efi", "efinet", ".efi" },
-     [GRUB_INSTALL_PLATFORM_RISCV32_EFI] = { "riscv32-efi", "efinet", ".efi" },
-     [GRUB_INSTALL_PLATFORM_RISCV64_EFI] = { "riscv64-efi", "efinet", ".efi" },
-   };
-diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
-index 59c48b123..d36832ca8 100644
---- a/util/grub-mkrescue.c
-+++ b/util/grub-mkrescue.c
-@@ -742,6 +742,7 @@ main (int argc, char *argv[])
-       || source_dirs[GRUB_INSTALL_PLATFORM_IA64_EFI]
-       || source_dirs[GRUB_INSTALL_PLATFORM_ARM_EFI]
-       || source_dirs[GRUB_INSTALL_PLATFORM_ARM64_EFI]
-+      || source_dirs[GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI]
-       || source_dirs[GRUB_INSTALL_PLATFORM_RISCV32_EFI]
-       || source_dirs[GRUB_INSTALL_PLATFORM_RISCV64_EFI])
-     {
-@@ -778,6 +779,12 @@ main (int argc, char *argv[])
- 			     imgname);
-       free (imgname);
- 
-+      imgname = grub_util_path_concat (2, efidir_efi_boot, "bootloongarch64.efi");
-+      make_image_fwdisk_abs (GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI,
-+			     "loongarch64-efi",
-+			     imgname);
-+      free (imgname);
-+
-       imgname = grub_util_path_concat (2, efidir_efi_boot, "bootriscv32.efi");
-       make_image_fwdisk_abs (GRUB_INSTALL_PLATFORM_RISCV32_EFI, "riscv32-efi",
- 			     imgname);
-diff --git a/util/mkimage.c b/util/mkimage.c
-index a26cf76f7..f24073545 100644
---- a/util/mkimage.c
-+++ b/util/mkimage.c
-@@ -622,6 +622,22 @@ static const struct grub_install_image_target_desc image_targets[] =
-       .pe_target = GRUB_PE32_MACHINE_ARM64,
-       .elf_target = EM_AARCH64,
-     },
-+    {
-+      .dirname = "loongarch64-efi",
-+      .names = { "loongarch64-efi", NULL },
-+      .voidp_sizeof = 8,
-+      .bigendian = 0,
-+      .id = IMAGE_EFI,
-+      .flags = PLATFORM_FLAGS_NONE,
-+      .total_module_size = TARGET_NO_FIELD,
-+      .decompressor_compressed_size = TARGET_NO_FIELD,
-+      .decompressor_uncompressed_size = TARGET_NO_FIELD,
-+      .decompressor_uncompressed_addr = TARGET_NO_FIELD,
-+      .section_align = GRUB_PE32_SECTION_ALIGNMENT,
-+      .vaddr_offset = EFI64_HEADER_SIZE,
-+      .pe_target = GRUB_PE32_MACHINE_LOONGARCH64,
-+      .elf_target = EM_LOONGARCH,
-+    },
-     {
-       .dirname = "riscv32-efi",
-       .names = { "riscv32-efi", NULL },
+On 2/23/22 14:46, Xiaotian Wu wrote:
+> LoongArch is a new Loongson 3A5000 CPU instruction set, you can read
+> documents[1] or visit the development community[2] to get more information.
+
+Is there any chance the support for mips64el EFI [1] could be upstreamed as well?
+
+There is a repository available with a branch rebased against grub master [2].
+
+Currently, GRUB EFI on mips64el is stuck at version 2.02 which is rather old.
+
+Adrian
+
+> [1] https://github.com/loongson-community/grub
+> [2] https://github.com/AOSC-Dev/grub-loongson3
+
 -- 
-2.32.0
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
 
