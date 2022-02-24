@@ -1,45 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nNM22-0003wP-4U
-	for mharc-grub-devel@gnu.org; Thu, 24 Feb 2022 16:52:14 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:44892)
+	id 1nNM6U-0005jQ-OW
+	for mharc-grub-devel@gnu.org; Thu, 24 Feb 2022 16:56:53 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:45504)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1nNM1x-0003rL-Ub
- for grub-devel@gnu.org; Thu, 24 Feb 2022 16:52:10 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:47993)
+ (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1nNM6G-0005fU-RT
+ for grub-devel@gnu.org; Thu, 24 Feb 2022 16:56:37 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:21646)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1nNM1n-0004D6-Ci
- for grub-devel@gnu.org; Thu, 24 Feb 2022 16:52:07 -0500
+ (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1nNM67-0004se-9c
+ for grub-devel@gnu.org; Thu, 24 Feb 2022 16:56:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1645739515;
+ s=mimecast20190719; t=1645739786;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=KfzXJOY2SJPvS3WVNPbghyDMK62Ean9rAUeZUJA4NaI=;
- b=IneDCzZgqiZ6EmWM08QcKq/pqejJWcQqowkQueNzNBirCNVS1p6jdB/H3dIW0ABHHrt0wv
- +LiuGhlc0FmKXMid8fUIbdmqv5EwobX8y3lvYmCLnnFKCmUQ9dYkv5SYcG+RILQ+ojjmmc
- jqZtPWY02atA81PsijeoKUAkIlNHKUg=
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=7G/HzJahBH0vYXNBw/g+da6Xc5sgFZLeVuLN4Rx3oto=;
+ b=CkeMovoRQSsRxN7uMu+vt3dGeidoQSyd2zIfUt+TrzMK0vT8idUFdsB0Mbc+coQscfdy9X
+ 11ihfDgHhL0BEa+tFPNgWOdsVuO1ZhAzMCT+y0xBfdG04iNQ6hUvK1YXFYwCYVdBF8ETdF
+ X5wLNDoeVC02ND8dApRrjamj5EVdkVU=
 Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
  [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-455-NvUk2QY4POie3BgNf6KTog-1; Thu, 24 Feb 2022 16:50:13 -0500
-X-MC-Unique: NvUk2QY4POie3BgNf6KTog-1
-Received: from smtp.corp.redhat.com (int-mx08.intmail.prod.int.phx2.redhat.com
- [10.5.11.23])
+ us-mta-344-reqRO1JYOiu7GQwukZt-Uw-1; Thu, 24 Feb 2022 16:56:04 -0500
+X-MC-Unique: reqRO1JYOiu7GQwukZt-Uw-1
+Received: from smtp.corp.redhat.com (int-mx04.intmail.prod.int.phx2.redhat.com
+ [10.5.11.14])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 76F0E801AAD
- for <grub-devel@gnu.org>; Thu, 24 Feb 2022 21:50:12 +0000 (UTC)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 08B68824FA7;
+ Thu, 24 Feb 2022 21:56:03 +0000 (UTC)
 Received: from random.internal.datastacks.com (unknown [10.2.16.219])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 9C15757BE;
- Thu, 24 Feb 2022 21:50:10 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 06BEE5DF4B;
+ Thu, 24 Feb 2022 21:56:00 +0000 (UTC)
 From: Peter Jones <pjones@redhat.com>
 To: grub-devel@gnu.org
-Cc: rharwood@redhat.com
+Cc: daniel.kiper@oracle.com, Daniel Axtens <dja@axtens.net>,
+ Robbie Harwood <rharwood@redhat.com>
 Subject: [PATCH] Retire ChangeLog-2015
-Date: Thu, 24 Feb 2022 16:50:09 -0500
-Message-Id: <20220224215010.872285-1-pjones@redhat.com>
+Date: Thu, 24 Feb 2022 16:55:58 -0500
+Message-Id: <20220224215558.1248126-1-pjones@redhat.com>
+In-Reply-To: <20220224215010.872285-1-pjones@redhat.com>
+References: <20220224215010.872285-1-pjones@redhat.com>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.84 on 10.5.11.23
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.14
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=pjones@redhat.com
 X-Mimecast-Spam-Score: 0
@@ -68,7 +72,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Feb 2022 21:52:10 -0000
+X-List-Received-Date: Thu, 24 Feb 2022 21:56:37 -0000
 
 ChangeLog-2015 has been untouched for over 7 years now, and any
 information in it is purely for historical purposes.  At the same time,
@@ -80,6 +84,8 @@ looking at the old history of commits on some file.
 This patch deletes it.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
+Reviewed-by: Daniel Axtens <dja@axtens.net>
+Reviewed-by: Robbie Harwood <rharwood@redhat.com>
 ---
  ChangeLog-2015 | 55487 -----------------------------------------------
  1 file changed, 55487 deletions(-)
