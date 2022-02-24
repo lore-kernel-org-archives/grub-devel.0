@@ -1,59 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nN19P-0005Nt-Bx
-	for mharc-grub-devel@gnu.org; Wed, 23 Feb 2022 18:34:27 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:43468)
+	id 1nN3ct-0004jO-KC
+	for mharc-grub-devel@gnu.org; Wed, 23 Feb 2022 21:13:03 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:39110)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <samuel.thibault@ens-lyon.org>)
- id 1nN19M-0005Mg-KT; Wed, 23 Feb 2022 18:34:24 -0500
-Received: from hera.aquilenet.fr ([185.233.100.1]:60064)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <samuel.thibault@ens-lyon.org>)
- id 1nN19H-0002IB-25; Wed, 23 Feb 2022 18:34:24 -0500
-Received: from localhost (localhost [127.0.0.1])
- by hera.aquilenet.fr (Postfix) with ESMTP id 018B84FD;
- Thu, 24 Feb 2022 00:34:16 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at aquilenet.fr
-Received: from hera.aquilenet.fr ([127.0.0.1])
- by localhost (hera.aquilenet.fr [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id diguGAR2zORs; Thu, 24 Feb 2022 00:34:15 +0100 (CET)
-Received: from begin (unknown [IPv6:2a01:cb19:956:1b00:de41:a9ff:fe47:ec49])
- by hera.aquilenet.fr (Postfix) with ESMTPSA id DC5FC205;
- Thu, 24 Feb 2022 00:34:14 +0100 (CET)
-Received: from samy by begin with local (Exim 4.95)
- (envelope-from <samuel.thibault@ens-lyon.org>) id 1nN19B-000Ouc-GE;
- Thu, 24 Feb 2022 00:34:13 +0100
-Date: Thu, 24 Feb 2022 00:34:13 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: grub-devel@gnu.org, bug-hurd@gnu.org
-Subject: [PATCHv2] hurd: Support device entries with @/dev/disk: qualifier
-Message-ID: <20220223233413.wkk66pxp5p2q2wrf@begin>
-Mail-Followup-To: grub-devel@gnu.org, bug-hurd@gnu.org
-References: <20220222232759.f5ed4lgkq5jt5ld6@begin>
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1nN3cr-0004jF-TG
+ for grub-devel@gnu.org; Wed, 23 Feb 2022 21:13:01 -0500
+Received: from mail.loongson.cn ([114.242.206.163]:38816 helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1nN3cp-0000KG-1m
+ for grub-devel@gnu.org; Wed, 23 Feb 2022 21:13:01 -0500
+Received: by ajax-webmail-mail.loongson.cn (Coremail) ; Thu, 24 Feb 2022
+ 10:12:53 +0800 (GMT+08:00)
+X-Originating-IP: [192.168.200.1]
+Date: Thu, 24 Feb 2022 10:12:53 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5q2m5qCh55Sw?= <wuxiaotian@loongson.cn>
+To: "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>
+Cc: "The development of GNU GRUB" <grub-devel@gnu.org>, git@xen0n.name
+Subject: Re: Re: [PATCH v2 0/8] Add support for LoongArch
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version XT5.0.10a build 20191018(4c4f6d15)
+ Copyright (c) 2002-2022 www.mailtech.cn .loongson.cn
+In-Reply-To: <75160ab3-463d-0762-a436-4bba710a99bc@physik.fu-berlin.de>
+References: <20220223134641.1815-1-wuxiaotian@loongson.cn>
+ <75160ab3-463d-0762-a436-4bba710a99bc@physik.fu-berlin.de>
+Content-Transfer-Encoding: base64
+X-CM-CTRLDATA: 1FFRPGZvb3Rlcl90eHQ9MjYyOjYxMg==
+Content-Type: text/plain; charset=UTF-8
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20220222232759.f5ed4lgkq5jt5ld6@begin>
-Organization: I am not organized
-User-Agent: NeoMutt/20170609 (1.8.3)
-X-Spamd-Bar: /
-Authentication-Results: hera.aquilenet.fr;
-	none
-X-Rspamd-Server: hera
-X-Rspamd-Queue-Id: 018B84FD
-X-Spamd-Result: default: False [0.40 / 15.00]; ARC_NA(0.00)[];
- RCVD_VIA_SMTP_AUTH(0.00)[]; FROM_HAS_DN(0.00)[];
- TO_MATCH_ENVRCPT_ALL(0.00)[]; MIME_GOOD(-0.10)[text/plain];
- TO_DN_NONE(0.00)[]; HAS_ORG_HEADER(0.00)[];
- RCVD_COUNT_THREE(0.00)[3]; RCPT_COUNT_TWO(0.00)[2];
- FROM_EQ_ENVFROM(0.00)[]; MIME_TRACE(0.00)[0:+];
- RCVD_TLS_LAST(0.00)[]; MID_RHS_NOT_FQDN(0.50)[]
-Received-SPF: neutral client-ip=185.233.100.1;
- envelope-from=samuel.thibault@ens-lyon.org; helo=hera.aquilenet.fr
-X-Spam_score_int: -10
-X-Spam_score: -1.1
+Message-ID: <7bea181.6db.17f2980af65.Coremail.wuxiaotian@loongson.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID: AQAAf9Dx_8ul6RZiyScGAA--.3753W
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAHCF3QvO5eMQABs-
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+ CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+ daVFxhVjvjDU=
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- SPF_NEUTRAL=0.779, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -66,75 +55,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Feb 2022 23:34:25 -0000
+X-List-Received-Date: Thu, 24 Feb 2022 02:13:02 -0000
 
-Those are used with non-bootstrap disk drivers, for which libstore has to
-open /dev/disk before calling device_open on it instead of on the device
-master port.  Normally in that case all /dev/ entries also have the @/dev/disk:
-qualifier, so we can just drop it.
-
-Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
-
----
-Difference with v1: better drop the @/dev/disk: qualifier right from
-grub_util_hurd_get_disk_info so it benefits alls the callees and not
-only grub_util_part_to_disk.
-
-Index: grub2-2.06/grub-core/osdep/hurd/getroot.c
-===================================================================
---- grub2-2.06.orig/grub-core/osdep/hurd/getroot.c
-+++ grub2-2.06/grub-core/osdep/hurd/getroot.c
-@@ -112,11 +112,23 @@ grub_util_find_hurd_root_device (const c
-   if (strncmp (name, "device:", sizeof ("device:") - 1) == 0)
-     {
-       char *dev_name = name + sizeof ("device:") - 1;
--      size_t size = sizeof ("/dev/") - 1 + strlen (dev_name) + 1;
--      char *next;
--      ret = malloc (size);
--      next = stpncpy (ret, "/dev/", size);
--      stpncpy (next, dev_name, size - (next - ret));
-+
-+      if (dev_name[0] == '@')
-+        {
-+          /* non-bootstrap disk driver, the /dev/ entry is normally set up with
-+             the same @.  */
-+          char *next_name = strchr (dev_name, ':');
-+          if (next_name)
-+            dev_name = next_name + 1;
-+        }
-+
-+      {
-+        size_t size = sizeof ("/dev/") - 1 + strlen (dev_name) + 1;
-+        char *next;
-+        ret = malloc (size);
-+        next = stpncpy (ret, "/dev/", size);
-+        stpncpy (next, dev_name, size - (next - ret));
-+      }
-     }
-   else if (!strncmp (name, "file:", sizeof ("file:") - 1))
-     ret = strdup (name + sizeof ("file:") - 1);
-Index: grub2-2.06/grub-core/osdep/hurd/hostdisk.c
-===================================================================
---- grub2-2.06.orig/grub-core/osdep/hurd/hostdisk.c
-+++ grub2-2.06/grub-core/osdep/hurd/hostdisk.c
-@@ -87,6 +87,19 @@ grub_util_hurd_get_disk_info (const char
- 	  *parent = xmalloc (len+1);
- 	  memcpy (*parent, data, len);
- 	  (*parent)[len] = '\0';
-+
-+	  if ((*parent)[0] == '@')
-+	    {
-+	      /* non-bootstrap disk driver, the /dev/ entry is normally set up with
-+		 the same @.  */
-+	      char *next_path = strchr (*parent, ':');
-+	      if (next_path)
-+		{
-+		  char *n = strdup (next_path + 1);
-+		  free (*parent);
-+		  *parent = n;
-+		}
-+	    }
- 	}
-     }
-   if (offset)
+Jmd0OyBJcyB0aGVyZSBhbnkgY2hhbmNlIHRoZSBzdXBwb3J0IGZvciBtaXBzNjRlbCBFRkkgWzFd
+IGNvdWxkIGJlIHVwc3RyZWFtZWQgYXMgd2VsbD8KClRoaXMgc2VyaWVzIG9mIHBhdGNoZXMgaXMg
+b25seSB0byBzdXBwb3J0IExvb25nQXJjaC4KCk1heWJlIHlvdSBjYW4gY29udGFjdCB0aGUgb3Jp
+Z2luYWwgYXV0aG9yIHRvIGFzazogaHR0cHM6Ly9saXN0cy5ub25nbnUub3JnL2FyY2hpdmUvaHRt
+bC9ncnViLWRldmVsLzIwMTUtMDYvbXNnMDAwMzguaHRtbA0KDQrmnKzpgq7ku7blj4rlhbbpmYTk
+u7blkKvmnInpvpnoiq/kuK3np5HnmoTllYbkuJrnp5jlr4bkv6Hmga/vvIzku4XpmZDkuo7lj5Hp
+gIHnu5nkuIrpnaLlnLDlnYDkuK3liJflh7rnmoTkuKrkurrmiJbnvqTnu4TjgILnpoHmraLku7vk
+vZXlhbbku5bkurrku6Xku7vkvZXlvaLlvI/kvb/nlKjvvIjljIXmi6zkvYbkuI3pmZDkuo7lhajp
+g6jmiJbpg6jliIblnLDms4TpnLLjgIHlpI3liLbmiJbmlaPlj5HvvInmnKzpgq7ku7blj4rlhbbp
+mYTku7bkuK3nmoTkv6Hmga/jgILlpoLmnpzmgqjplJnmlLbmnKzpgq7ku7bvvIzor7fmgqjnq4vl
+jbPnlLXor53miJbpgq7ku7bpgJrnn6Xlj5Hku7bkurrlubbliKDpmaTmnKzpgq7ku7bjgIIgDQpU
+aGlzIGVtYWlsIGFuZCBpdHMgYXR0YWNobWVudHMgY29udGFpbiBjb25maWRlbnRpYWwgaW5mb3Jt
+YXRpb24gZnJvbSBMb29uZ3NvbiBUZWNobm9sb2d5ICwgd2hpY2ggaXMgaW50ZW5kZWQgb25seSBm
+b3IgdGhlIHBlcnNvbiBvciBlbnRpdHkgd2hvc2UgYWRkcmVzcyBpcyBsaXN0ZWQgYWJvdmUuIEFu
+eSB1c2Ugb2YgdGhlIGluZm9ybWF0aW9uIGNvbnRhaW5lZCBoZXJlaW4gaW4gYW55IHdheSAoaW5j
+bHVkaW5nLCBidXQgbm90IGxpbWl0ZWQgdG8sIHRvdGFsIG9yIHBhcnRpYWwgZGlzY2xvc3VyZSwg
+cmVwcm9kdWN0aW9uIG9yIGRpc3NlbWluYXRpb24pIGJ5IHBlcnNvbnMgb3RoZXIgdGhhbiB0aGUg
+aW50ZW5kZWQgcmVjaXBpZW50KHMpIGlzIHByb2hpYml0ZWQuIElmIHlvdSByZWNlaXZlIHRoaXMg
+ZW1haWwgaW4gZXJyb3IsIHBsZWFzZSBub3RpZnkgdGhlIHNlbmRlciBieSBwaG9uZSBvciBlbWFp
+bCBpbW1lZGlhdGVseSBhbmQgZGVsZXRlIGl0LiA=
 
