@@ -1,49 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nNIzo-0000Eh-17
-	for mharc-grub-devel@gnu.org; Thu, 24 Feb 2022 13:37:44 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52318)
+	id 1nNIzp-0000Ib-CI
+	for mharc-grub-devel@gnu.org; Thu, 24 Feb 2022 13:37:45 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52438)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nNIzh-00005R-6T
- for grub-devel@gnu.org; Thu, 24 Feb 2022 13:37:37 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:54769)
+ id 1nNIzl-0000A3-6l
+ for grub-devel@gnu.org; Thu, 24 Feb 2022 13:37:41 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:43429)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nNIzf-0003Fm-6d
- for grub-devel@gnu.org; Thu, 24 Feb 2022 13:37:36 -0500
+ id 1nNIzf-0003GN-Ex
+ for grub-devel@gnu.org; Thu, 24 Feb 2022 13:37:40 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1645727853;
+ s=mimecast20190719; t=1645727854;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=Xvdorni2YSfczCiWU/wa2ad83vS73425qexypcuJIS8=;
- b=OWp/9Uh78Mx3MzO6gc7PFYd7tYYDQsvrsJ+Y35LKkveajS884U4FKk6+gYdPYK5UTHgu+t
- dRp4BlMgN1qhpzwHVuU54T40cfzHTTwMkT4OFuF60iTZqAQ0LEleM6IKRmxPdVDVFy9bF9
- E+PW+/cU51lB1Uvk7nTKSyiLcAdTS48=
+ content-transfer-encoding:content-transfer-encoding;
+ bh=EExMpAjnPxxbDS5cs2p1Nlkxh9S2rOXTNJ03JW55Wf8=;
+ b=aU3K/sq+jWruNl9NHfxXzMMdWCaFfOLxcUynpTDD+wTJ9aZT6Z67ladIGUJ6pJHHo57/gO
+ HpiHn7DUhPqhPmmT9ggSbWNESUuKZJBplnazyK/kRt+OGONM4DGoj9SfWvuJQtZ+c6l9tK
+ nycFFb/wcURZyXTna4JNSqSQJVp/LWY=
 Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
  [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-150-asgX4lNrPEG0bUpVAHbLbw-1; Thu, 24 Feb 2022 13:37:31 -0500
-X-MC-Unique: asgX4lNrPEG0bUpVAHbLbw-1
+ us-mta-158-9B10blCwNjKfPmDJArYIzQ-1; Thu, 24 Feb 2022 13:37:27 -0500
+X-MC-Unique: 9B10blCwNjKfPmDJArYIzQ-1
 Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
  [10.5.11.11])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id CDD1F801AB2;
- Thu, 24 Feb 2022 18:37:30 +0000 (UTC)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id BAE8B1006AA6;
+ Thu, 24 Feb 2022 18:37:25 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.48.4])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 2B4DD818FB;
- Thu, 24 Feb 2022 18:37:30 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 81B0F818F5;
+ Thu, 24 Feb 2022 18:37:24 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
 	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v6 4/5] Drop gnulib no-abort.patch
-Date: Thu, 24 Feb 2022 13:37:19 -0500
-Message-Id: <20220224183720.1016021-5-rharwood@redhat.com>
-In-Reply-To: <20220224183720.1016021-1-rharwood@redhat.com>
-References: <20220224183720.1016021-1-rharwood@redhat.com>
+Subject: [PATCH v6 0/5] Update gnulib version and drop most gnulib patches
+Date: Thu, 24 Feb 2022 13:37:15 -0500
+Message-Id: <20220224183720.1016021-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
 Authentication-Results: relay.mimecast.com;
@@ -74,99 +71,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Feb 2022 18:37:37 -0000
+X-List-Received-Date: Thu, 24 Feb 2022 18:37:42 -0000
 
-Originally added in db7337a3d353a817ffe9eb4a3702120527100be9, this
-patched out all relevant invocations of abort() in gnulib.  While it was
-not documented why at the time, testing suggests that there's no abort()
-implementation available for gnulib to use.
+More invasive changes this release.
 
-gnulib's position is that the use of abort() is correct here, since it
-happens when input violates a "shall" from POSIX.  Additionally, the
-code in question is probably not reachable.  Since abort() is more
-friendly to user-space, they prefer to make no change, so we can just
-carry a define instead.  (Suggested by Paul Eggert.)
+- Addressed problems with building with gcc-5.1 pointed at by dkiper.
+  The immediate issue is addressed with pragma, while a buried issue of
+  older compiler feature support is also fixed.
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- bootstrap.conf                              |  2 +-
- conf/Makefile.extra-dist                    |  1 -
- config.h.in                                 |  3 +++
- grub-core/lib/gnulib-patches/no-abort.patch | 26 ---------------------
- 4 files changed, 4 insertions(+), 28 deletions(-)
+- Fixed build of --with-platform=emu.  Since we're now defining _GL_*
+  symbols in config.h, if both config.h and config-util.h are pulled in,
+  we run into trouble.  A new commit is introduced to handle this by
+  ensuring we always include config-util.h first, and then only
+  conditionally defining the _GL_* symbols ourselves in config.h.
+
+For build configurations, I've checked gcc-5.1 (Debian 9), gcc-11
+(Debian testing), and gcc-12 (Fedora rawhide, where I needed to ship
+this code to deal with a glibc update).
+
+Be well,
+--Robbie
+
+Robbie Harwood (5):
+  Use visual indentation in config.h.in
+  Where present, ensure config-util.h precedes config.h
+  Drop gnulib fix-base64.patch
+  Drop gnulib no-abort.patch
+  Update gnulib version and drop most gnulib patches
+
+ INSTALL                                       |   4 +-
+ bootstrap                                     | 319 ++++++++++--------
+ bootstrap.conf                                |  23 +-
+ conf/Makefile.extra-dist                      |   8 -
+ config.h.in                                   | 131 +++++--
+ configure.ac                                  |   2 +-
+ grub-core/Makefile.core.def                   |   3 +
+ grub-core/disk/host.c                         |   2 +-
+ grub-core/disk/luks2.c                        |   4 +-
+ grub-core/gensymlist.sh                       |   1 +
+ grub-core/kern/emu/argp_common.c              |   2 +-
+ grub-core/kern/emu/main.c                     |   2 +-
+ grub-core/lib/gnulib-patches/fix-base64.patch |  21 --
+ .../lib/gnulib-patches/fix-null-deref.patch   |  13 -
+ .../gnulib-patches/fix-null-state-deref.patch |  12 -
+ .../fix-regcomp-uninit-token.patch            |  15 -
+ .../fix-regexec-null-deref.patch              |  12 -
+ .../gnulib-patches/fix-uninit-structure.patch |  11 -
+ .../lib/gnulib-patches/fix-unused-value.patch |  14 -
+ grub-core/lib/gnulib-patches/no-abort.patch   |  26 --
+ grub-core/lib/posix_wrap/limits.h             |   6 +-
+ grub-core/lib/posix_wrap/sys/types.h          |   7 +-
+ grub-core/lib/xzembed/xz.h                    |   5 +-
+ grub-core/osdep/aros/config.c                 |   2 +-
+ grub-core/osdep/basic/emunet.c                |   2 +-
+ grub-core/osdep/basic/init.c                  |   2 +-
+ grub-core/osdep/haiku/getroot.c               |   2 +-
+ grub-core/osdep/linux/emunet.c                |   2 +-
+ grub-core/osdep/unix/config.c                 |   2 +-
+ grub-core/osdep/unix/cputime.c                |   2 +-
+ grub-core/osdep/unix/dl.c                     |   2 +-
+ grub-core/osdep/unix/emuconsole.c             |   2 +-
+ grub-core/osdep/unix/getroot.c                |   2 +-
+ grub-core/osdep/windows/config.c              |   2 +-
+ grub-core/osdep/windows/cputime.c             |   2 +-
+ grub-core/osdep/windows/dl.c                  |   2 +-
+ grub-core/osdep/windows/emuconsole.c          |   2 +-
+ grub-core/osdep/windows/init.c                |   2 +-
+ include/grub/compiler.h                       |   4 +-
+ include/grub/list.h                           |   2 +-
+ 40 files changed, 336 insertions(+), 343 deletions(-)
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-null-deref.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-null-state-deref.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-uninit-structure.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-unused-value.patch
  delete mode 100644 grub-core/lib/gnulib-patches/no-abort.patch
 
-diff --git a/bootstrap.conf b/bootstrap.conf
-index 21a8cf15d..71acbeeb1 100644
---- a/bootstrap.conf
-+++ b/bootstrap.conf
-@@ -82,7 +82,7 @@ cp -a INSTALL INSTALL.grub
- bootstrap_post_import_hook () {
-   set -e
-   for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
--      fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
-+      fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width; do
-     patch -d grub-core/lib/gnulib -p2 \
-       < "grub-core/lib/gnulib-patches/$patchname.patch"
-   done
-diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index 15a9b74e9..4ddc3c8f7 100644
---- a/conf/Makefile.extra-dist
-+++ b/conf/Makefile.extra-dist
-@@ -35,7 +35,6 @@ EXTRA_DIST += grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-uninit-structure.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-unused-value.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-width.patch
--EXTRA_DIST += grub-core/lib/gnulib-patches/no-abort.patch
- 
- EXTRA_DIST += grub-core/lib/libgcrypt
- EXTRA_DIST += grub-core/lib/libgcrypt-grub/mpi/generic
-diff --git a/config.h.in b/config.h.in
-index 965eaffce..a1f2b63e6 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -66,6 +66,9 @@
- 
- #  ifndef _GL_INLINE_HEADER_BEGIN
- #    define _GL_ATTRIBUTE_CONST __attribute__ ((const))
-+
-+/* We don't have an abort() for gnulib to call in regexp. */
-+#    define abort __builtin_unreachable
- #  endif /* !_GL_INLINE_HEADER_BEGIN */
- 
- #endif
-diff --git a/grub-core/lib/gnulib-patches/no-abort.patch b/grub-core/lib/gnulib-patches/no-abort.patch
-deleted file mode 100644
-index e469c4762..000000000
---- a/grub-core/lib/gnulib-patches/no-abort.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--diff --git a/lib/regcomp.c b/lib/regcomp.c
--index cc85f35ac..de45ebb5c 100644
----- a/lib/regcomp.c
--+++ b/lib/regcomp.c
--@@ -528,9 +528,9 @@ regerror (int errcode, const regex_t *__restrict preg, char *__restrict errbuf,
--        to this routine.  If we are given anything else, or if other regex
--        code generates an invalid error code, then the program has a bug.
--        Dump core so we can fix it.  */
---    abort ();
---
---  msg = gettext (__re_error_msgid + __re_error_msgid_idx[errcode]);
--+    msg = gettext ("unknown regexp error");
--+  else
--+    msg = gettext (__re_error_msgid + __re_error_msgid_idx[errcode]);
-- 
--   msg_size = strlen (msg) + 1; /* Includes the null.  */
-- 
--@@ -1136,7 +1136,7 @@ optimize_utf8 (re_dfa_t *dfa)
-- 	}
-- 	break;
--       default:
---	abort ();
--+	break;
--       }
-- 
--   if (mb_chars || has_period)
 -- 
 2.34.1
 
