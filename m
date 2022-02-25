@@ -1,69 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nNe1r-0007gq-8R
-	for mharc-grub-devel@gnu.org; Fri, 25 Feb 2022 12:05:15 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:34766)
+	id 1nNhdm-0008NU-Ce
+	for mharc-grub-devel@gnu.org; Fri, 25 Feb 2022 15:56:38 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:58810)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1nNe1o-0007d1-Jr
- for grub-devel@gnu.org; Fri, 25 Feb 2022 12:05:13 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:33156)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1nNe1k-00067q-1m
- for grub-devel@gnu.org; Fri, 25 Feb 2022 12:05:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1645808706;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=Z9MsxTv2FJFZuXtx6Pesa8/D2s1sWxlKD1kLOqhb52A=;
- b=MejgSWDnhR5gE7LpOg79O7SOT7xVWR4z4qOvMCdhyQxVroRKNinyJepBwzdgvUTNeWNNKX
- gJ3SEz6V9AvQ9dCKsseGN/I/szJoQPddMyHENaeXm8ySiqH3dh7J2C3KkZxtZIb55p2sJO
- KIOrT7KwfgZ7YgLTcQ9trDSlw0tX95o=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-674-qY2xCaNSO8yx6hZTihj0Vg-1; Fri, 25 Feb 2022 12:05:02 -0500
-X-MC-Unique: qY2xCaNSO8yx6hZTihj0Vg-1
-Received: from smtp.corp.redhat.com (int-mx07.intmail.prod.int.phx2.redhat.com
- [10.5.11.22])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id ACB40800425;
- Fri, 25 Feb 2022 17:05:01 +0000 (UTC)
-Received: from redhat.com (unknown [10.2.16.219])
- by smtp.corp.redhat.com (Postfix) with ESMTPS id 10E07106F96B;
- Fri, 25 Feb 2022 17:04:57 +0000 (UTC)
-Date: Fri, 25 Feb 2022 12:04:56 -0500
-From: Peter Jones <pjones@redhat.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Javier Martinez Canillas <javierm@redhat.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Axtens <dja@axtens.net>, Robbie Harwood <rharwood@redhat.com>
-Subject: Re: [PATCH] Retire ChangeLog-2015
-Message-ID: <20220225170455.m2t44rrc3vswkvp5@redhat.com>
-References: <20220224215010.872285-1-pjones@redhat.com>
- <20220224215558.1248126-1-pjones@redhat.com>
- <aad4b76f-d009-8d53-4884-970c0515ec6d@redhat.com>
- <20220225120348.zofuoe4njt4wfrgo@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nNhdk-0008MO-UI
+ for grub-devel@gnu.org; Fri, 25 Feb 2022 15:56:36 -0500
+Received: from [2607:f8b0:4864:20::633] (port=38436
+ helo=mail-pl1-x633.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nNhdh-0003i4-BA
+ for grub-devel@gnu.org; Fri, 25 Feb 2022 15:56:36 -0500
+Received: by mail-pl1-x633.google.com with SMTP id h17so223811plc.5
+ for <grub-devel@gnu.org>; Fri, 25 Feb 2022 12:56:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=4VMXfHoxJt1J8GH4k3pVbWhyAbxLWLW6laNkTiAxzA8=;
+ b=solAqlc3sBknQv+7SV9DDdQBuNysmoNUL3xQozQCfJ6oZCVYYJkrHT3K9H1B+9hLF9
+ NcxqTKoRRme/TCOz7CfN2cldRbMdPLwpYSGSN+cZ318w0Zp8dvKo1F5oFWksuhdraDbV
+ sqIk+JU+mIUw175MCCHYaGfEi9q1vaGAo1BN/fhXsunkJghjWH3i/cj4AmYiVZH+EcWd
+ Gu5LdnzxZwB8zZ4GFviqHf8Xa0FGj5cY4Gt3HKRLWouXiduyQkmtWAo8ovJ/U3QyAFvY
+ tncSnm72xzjcOIhmmL5yxphlNesjAA/WwOJPfMnUFci02L6JVgn+yrakemJpcFKpsLKo
+ UbCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=4VMXfHoxJt1J8GH4k3pVbWhyAbxLWLW6laNkTiAxzA8=;
+ b=IeXIe1uybxJXBOUWm92W1HhuNSgjIwJyPyZ8MSbW+F7dBHll1dGQuV/VWLNY8FmCwC
+ OCvQFpZwZX41M5BKp6ZxCB/ifw4UbPAGJHDlIWAgjP+xUOluY3esEb9YysZWCbFSZhza
+ OSwQ+/qopaEj3bnxjoss+I9RRQeynSvQIBRxASeRrigNiz0PhEcTiGpsQRJHG4Q/PkR1
+ a8QbjOvjqOutXJfNUOU+6iGo2aYlG2XyI2o9CLN6INfVgJii9bueLb/QQKdCu61TulMH
+ EyfCokaQuA17rsvR7Km29WDCUhbi/1tYVypNtnY3LNyq0CDGkPBK4SmeIz3JEoSF6POi
+ Tw4g==
+X-Gm-Message-State: AOAM532mZh2Ydl5o/OVHLMr/7IhN+95vQGDfuO1iAOpjC0pHLl87TRrW
+ Hl/VgYly29u3iEgr7Eq0TVuXkzomPl4DcQ==
+X-Google-Smtp-Source: ABdhPJw0/ZTY541wNhs32gVz89MiFpJEpJ2rtC7u0epNFR7jJ3/dpwe4NUdYMiZEMQeJbvB/zF2+rQ==
+X-Received: by 2002:a17:90b:3587:b0:1bc:87f6:73ae with SMTP id
+ mm7-20020a17090b358700b001bc87f673aemr4922768pjb.14.1645822590252; 
+ Fri, 25 Feb 2022 12:56:30 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
+ by smtp.gmail.com with ESMTPSA id
+ 131-20020a621989000000b004df51429f31sm4456214pfz.79.2022.02.25.12.56.28
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 25 Feb 2022 12:56:29 -0800 (PST)
+Date: Fri, 25 Feb 2022 14:56:11 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] misc: Fix whitespace formatting
+Message-ID: <20220225145611.7cf28e43@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220222134939.4cwcl76rryiqaepe@tomti.i.net-space.pl>
+References: <20220215184444.2439849-1-development@efficientek.com>
+ <20220222134939.4cwcl76rryiqaepe@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <20220225120348.zofuoe4njt4wfrgo@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20180716
-X-Scanned-By: MIMEDefang 2.84 on 10.5.11.22
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=pjones@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=pjones@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
-X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::633
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x633.google.com
+X-Spam_score_int: -4
+X-Spam_score: -0.5
+X-Spam_bar: /
+X-Spam_report: (-0.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -76,52 +84,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Feb 2022 17:05:13 -0000
+X-List-Received-Date: Fri, 25 Feb 2022 20:56:37 -0000
 
-On Fri, Feb 25, 2022 at 01:03:48PM +0100, Daniel Kiper wrote:
-> On Fri, Feb 25, 2022 at 11:33:09AM +0100, Javier Martinez Canillas wrote:
-> > Hello Peter,
+On Tue, 22 Feb 2022 14:49:39 +0100
+Daniel Kiper <dkiper@net-space.pl> wrote:
+
+> On Tue, Feb 15, 2022 at 12:44:44PM -0600, Glenn Washburn wrote:
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> > Daniel,
 > >
-> > Thanks a lot for your patch.
-> >
-> > On 2/24/22 22:55, Peter Jones wrote:
-> > > ChangeLog-2015 has been untouched for over 7 years now, and any
-> > > information in it is purely for historical purposes.  At the same time,
-> > > grepping for code winds up matching this file quite a bit, almost never
-> > > accomplishing anything other than cluttering up your grep results.  We
-> > > don't need this in the main repo, and "git show" will find it if you're
-> > > looking at the old history of commits on some file.
-> > >
-> > > This patch deletes it.
-> >
-> > Yes, let's *please* get rid of this ChangeLog. It doesn't add any
-> > value AFAICT and makes doing greps over the codebase much harder.
-> >
-> > > Signed-off-by: Peter Jones <pjones@redhat.com>
-> > > Reviewed-by: Daniel Axtens <dja@axtens.net>
-> > > Reviewed-by: Robbie Harwood <rharwood@redhat.com>
-> >
-> > Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+> > I think I recall you saying you accumulate whitespace fixes. So here's a
 > 
-> I agree with above but it requires more than just ChangeLog-2015 file
-> removal. The file is referenced at least in Makefile.am.
+> Yeah... Sadly it looks it will not apply to the latest upstream... :-(
 
-I've sent a follow-up that fixes this as well.
+Hmm, I just did a fetch of master and at commit a9c22577. That's not
+the latest? The patch does apply albeit with the hunks being offset.
 
-> Additionally, may we consider addition of a script which generates
-> ChangeLog file from the git log? I think we could steal it from here
-> [1][2].
+> > patch to add to those, if so. Otherwise, the commit message could probably
+> > be a little better,so feel free to modify as desired.
+> 
+> For patches like that one I think it is enough to have proper subject.
 
-Feel free, but IMO that's unrelated to this patch, which just cleans up
-old goo in the repo.
+If you want to fix the title, please do. I can fix the title if this
+needs another version to fix it for current master, but it seems fine
+to me.
 
-> And if we do that I think we could drop NEWS file too (it is
-> referenced in README; so, it should be dropped from there too).
-
-Again, fine with me, but unrelated to this. ChangeLog-2015 is /in
-everyone's way/.
-
--- 
-        Peter
-
+Glenn
 
