@@ -1,78 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nNhmC-0000ZR-Pv
-	for mharc-grub-devel@gnu.org; Fri, 25 Feb 2022 16:05:20 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:60900)
+	id 1nNiDJ-00036f-LG
+	for mharc-grub-devel@gnu.org; Fri, 25 Feb 2022 16:33:21 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:38522)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nNhm6-0000Wp-4d
- for grub-devel@gnu.org; Fri, 25 Feb 2022 16:05:15 -0500
-Received: from [2607:f8b0:4864:20::72e] (port=34741
- helo=mail-qk1-x72e.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nNhm1-0005oR-JE
- for grub-devel@gnu.org; Fri, 25 Feb 2022 16:05:12 -0500
-Received: by mail-qk1-x72e.google.com with SMTP id 185so5611446qkh.1
- for <grub-devel@gnu.org>; Fri, 25 Feb 2022 13:05:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=MDLgeFGqzNK4U93MAEe+h9H7CVR8sY8gtLDSROpHGSU=;
- b=cJsFXWSTkWIIV1pepHyvXCUGgpq7Ypd0GWdMXMDh1reSg5HmUY0SYx7EbeCDECmIbt
- 0cTOhT4KAu9x1DMlDIL8w9jXGEvd4bSsQi5HJ4v90CBOh6RjWBwbDA9cgQI9mJ1AmPuz
- Jm5Vt5XZwelbBhatOtCp9wI0K+k0hwB/rmVOikM9Icvn+jiATNrYPqZjGcyJXCB4RNg6
- DKGtVAG5hVkZsqqf9rRawKDrkbrucDWH0K8y9va9kjO8M7jU6ucluqJnk65+WdqtI2n7
- tMDCIAVxhlM0p25V/JAJ6d4dc4L29DP8OOOwwopLQjxVTzTQSwvCcQrnIzkj46xVJYeF
- gNkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=MDLgeFGqzNK4U93MAEe+h9H7CVR8sY8gtLDSROpHGSU=;
- b=NxkgCQO1KCv6R1o9eqlt3jETThZQ5K1YOEY/5PaFyFSFUNTC18L3UZdDvIdgxOp0nK
- HDemfYa1qD4ns9veIxK7adfhGKRTvi8A5VCyYP/H9JOB6u4OrHBwEFPjUyqF3qtKlgn1
- dGfrDUah43/KEzu2OIv7cyMc6zfauMQwnxTeT9VGdp/aBFpD2nD7xYuuBP3Z2Wr9qeME
- t8HQ7b4WZdZZx6/1xThy/DKLCCo6PxZHAZO9SRykgJiPwUNgM5f3MQqhsSh9nqedDKaR
- s9e9UWY952l7mJPNMKofo8udJU0p2KXLgFmTo3DQJsdnKS1oy+H/b/tODTWBT6ffXyOp
- lUiA==
-X-Gm-Message-State: AOAM530XZKfRYOlLd9CfnRXa+Y9mMskZfxLMQm3yvw+mJGOA1hxA0mlH
- /TtDAhQOLKvPYMmg8VtIEaf1XznxxtCoPg==
-X-Google-Smtp-Source: ABdhPJwT/YgcSJSWil5hK+Bcef5kF3vIRGg40DZ5krsEMfibKbOAmzTXFqNMBrrwqvV16DRIxjifcw==
-X-Received: by 2002:a37:9e49:0:b0:60d:d35f:b7f2 with SMTP id
- h70-20020a379e49000000b0060dd35fb7f2mr6014966qke.230.1645823108293; 
- Fri, 25 Feb 2022 13:05:08 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id
- m29-20020a05620a215d00b0047ec917d4b9sm1659489qkm.56.2022.02.25.13.05.06
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Feb 2022 13:05:07 -0800 (PST)
-Date: Fri, 25 Feb 2022 15:04:57 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nNiDI-000325-5F
+ for grub-devel@gnu.org; Fri, 25 Feb 2022 16:33:20 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:38130)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nNiDG-0007Ll-5n
+ for grub-devel@gnu.org; Fri, 25 Feb 2022 16:33:19 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:33750 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2130331AbiBYVc7 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 25 Feb 2022 22:32:59 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 25 Feb 2022 22:32:56 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/3] mm: Export grub_mm_dump and grub_mm_dump_free
-Message-ID: <20220225150457.5f9ccf87@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220222180339.36tg37h42wy6vqx3@tomti.i.net-space.pl>
-References: <cover.1644949742.git.development@efficientek.com>
- <9cb149cfeb82b477df0147e4c35560fb3e15253f.1644949742.git.development@efficientek.com>
- <20220222180339.36tg37h42wy6vqx3@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+Subject: Re: [PATCH] misc: Fix whitespace formatting
+Message-ID: <20220225213256.xfubnviwdekfvd33@tomti.i.net-space.pl>
+References: <20220215184444.2439849-1-development@efficientek.com>
+ <20220222134939.4cwcl76rryiqaepe@tomti.i.net-space.pl>
+ <20220225145611.7cf28e43@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::72e
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72e;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72e.google.com
-X-Spam_score_int: -4
-X-Spam_score: -0.5
-X-Spam_bar: /
-X-Spam_report: (-0.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20220225145611.7cf28e43@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -85,25 +50,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Feb 2022 21:05:17 -0000
+X-List-Received-Date: Fri, 25 Feb 2022 21:33:20 -0000
 
-On Tue, 22 Feb 2022 19:03:39 +0100
-Daniel Kiper <dkiper@net-space.pl> wrote:
+On Fri, Feb 25, 2022 at 02:56:11PM -0600, Glenn Washburn wrote:
+> On Tue, 22 Feb 2022 14:49:39 +0100
+> Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> > On Tue, Feb 15, 2022 at 12:44:44PM -0600, Glenn Washburn wrote:
+> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > ---
+> > > Daniel,
+> > >
+> > > I think I recall you saying you accumulate whitespace fixes. So here's a
+> >
+> > Yeah... Sadly it looks it will not apply to the latest upstream... :-(
+>
+> Hmm, I just did a fetch of master and at commit a9c22577. That's not
 
-> On Tue, Feb 15, 2022 at 12:36:42PM -0600, Glenn Washburn wrote:
-> > These functions may be useful within modules as well. Export them so that
-> > modules can use them.
-> 
-> Though there are no users for these functions today. So, I am not
-> convinced we should export them.
+Yeah, it is the latest...
 
-How do you know there are no users for these functions today? As I see
-it, the point of these functions is only for doing memory debugging.
-They should not be enabled in general use. So no modules should ever
-use them unconditionally. Also, here they are only export _if_
-configure was passed --mm-debug or MM_DEBUG is defined, which is never
-don't by default and likey only done when someone would be more likely
-to use these functions. I'm not quite following what the concern is.
+> the latest? The patch does apply albeit with the hunks being offset.
 
-Glenn
+If you could fix it that would be perfect.
+
+> > > patch to add to those, if so. Otherwise, the commit message could probably
+> > > be a little better,so feel free to modify as desired.
+> >
+> > For patches like that one I think it is enough to have proper subject.
+>
+> If you want to fix the title, please do. I can fix the title if this
+> needs another version to fix it for current master, but it seems fine
+> to me.
+
+Oh, I wanted to say that current subject is OK and I do not expect
+something more fancy for the patches like that one. If I was not clear
+enough sorry about that.
+
+Daniel
 
