@@ -1,75 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nNmEh-0007cJ-W5
-	for mharc-grub-devel@gnu.org; Fri, 25 Feb 2022 20:51:04 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53684)
+	id 1nNrea-00033O-6M
+	for mharc-grub-devel@gnu.org; Sat, 26 Feb 2022 02:38:09 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:42406)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nNmEf-0007bc-Fs
- for grub-devel@gnu.org; Fri, 25 Feb 2022 20:51:01 -0500
-Received: from [2607:f8b0:4864:20::431] (port=34688
- helo=mail-pf1-x431.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nNmEc-0002x8-VA
- for grub-devel@gnu.org; Fri, 25 Feb 2022 20:51:01 -0500
-Received: by mail-pf1-x431.google.com with SMTP id g1so6214137pfv.1
- for <grub-devel@gnu.org>; Fri, 25 Feb 2022 17:50:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:reply-to:mime-version
- :content-transfer-encoding;
- bh=OfW61yG3xNYvbuWPQ4r6KAzHxVAyEjjrCYdYEUUf3Bc=;
- b=vtZRcYxbQAq1nz1PCAfWzsZxCJaRYf71aEq94T0JoHLkr99/2H7ArUVDvV0LN+eWp+
- fq7A54nsmGfUoD2CaLlL0DtQADZX1YaIgvQnsdo4YWu6Dtf5/JH1lc83VD8SSMJksSI3
- mEvWmo00qqm201mdx9Mvd4y9MgwLPIgn6Ba/HmyCzGcRLC929DCI2BdVEAeB3n5xrYNw
- U4h4y95DGuzKKc2nef37hCV2QrBbcMzsGhPV1AcaMp7ki98mjHeLvKUZ/We5bJhjatUz
- kxBoL9SH2K0Zy2o3AsSYGdlkySzg4zjsiV2D45GBjyH46mM9oKTBRmsckSxogJJFTUq8
- 1JhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:reply-to
- :mime-version:content-transfer-encoding;
- bh=OfW61yG3xNYvbuWPQ4r6KAzHxVAyEjjrCYdYEUUf3Bc=;
- b=MvTNNkPg0IqeYr6BpEB0Xa2Akrs5FMbgM4X6GFL7Cm2ijgCA1gQqyuhX23zIG14zht
- Mz4tpR58g/WCliJZ9ZUJwfS61U62TWAYtGbz3f1x20SxETghdzyzJPiWW3QHUM0PnNXw
- TumCD8UjLlu7Nm/M6XzafjffRb1bWOfw/s1KaqZKOW6mCNnm+ieJzvLD4ASGRhHEiOfP
- 2kR8gCxcHyX4+7JKQR7kSIJyOSeJ7vUrbcto6hB7AMcj0EBffHiCH/MC3FUthXbn2JQ9
- DWJjRkhH0D/hf5DaDFmUGEV+oW39lORMWHzCEknArqSHUHI0OdOBsLa09rxvz/5XCLcc
- bX4A==
-X-Gm-Message-State: AOAM531V24hEqRnoSEQzfg+EcsMHzjVGCYOdqpxiq1ueaB1SbMy+Tx31
- 4SRe+mo68pmYs/38FkPK5vbTjQ==
-X-Google-Smtp-Source: ABdhPJwyRN7iwf+IJYGyv89dYbA73gbAz1AgFQCN8QMNQx0+7k8AN+VleDfzWmSUs+0ozSAuHu1k1Q==
-X-Received: by 2002:a63:c13:0:b0:375:5941:1fea with SMTP id
- b19-20020a630c13000000b0037559411feamr8301427pgl.33.1645840257503; 
- Fri, 25 Feb 2022 17:50:57 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id
- e14-20020a056a001a8e00b004e136d54a15sm4847661pfv.105.2022.02.25.17.50.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Feb 2022 17:50:57 -0800 (PST)
-Date: Fri, 25 Feb 2022 19:50:46 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Robbie Harwood <rharwood@redhat.com>, grub-devel@gnu.org
-Subject: Minimum compiler version (was: Re: [PATCH v5 0/4] Update gnulib and
- drop some patches)
-Message-ID: <20220225195046.62895cec@crass-HP-ZBook-15-G2>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
+ id 1nNreY-00031U-So
+ for grub-devel@gnu.org; Sat, 26 Feb 2022 02:38:06 -0500
+Received: from mout.gmx.net ([212.227.17.20]:41955)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
+ id 1nNreU-0007qK-LL
+ for grub-devel@gnu.org; Sat, 26 Feb 2022 02:38:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1645861077;
+ bh=jM0XvuINh8kwwXLdgfXHAjItJPNBCt4QXAkQUMqrxWI=;
+ h=X-UI-Sender-Class:Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=FxCHnqwRNZhcwMVt0amCG8XEgH3AWJSiuPUIiE6xm+VokcFnFiZfU9CYbrD8nzy8d
+ omA/eRQ3nPVB7fBSyUzaKP+2JH1I5yMHesiCbztheVoTH79wGLPkbmrZhdXKyX6Z08
+ Vtb8X3RpcbO8X6Xe61aopwcBbeAWeEU76TzkjKgI=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [192.168.123.94] ([88.152.144.107]) by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mv31c-1oESCj0lKi-00r1i4; Sat, 26
+ Feb 2022 08:37:57 +0100
+Message-ID: <49ec8289-ab3a-e9d2-9a33-75d930465cf3@gmx.de>
+Date: Sat, 26 Feb 2022 08:37:56 +0100
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::431
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
- envelope-from=development@efficientek.com; helo=mail-pf1-x431.google.com
-X-Spam_score_int: -4
-X-Spam_score: -0.5
-X-Spam_bar: /
-X-Spam_report: (-0.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.6.1
+Subject: Re: Minimum compiler version (was: Re: [PATCH v5 0/4] Update gnulib
+ and drop some patches)
+Content-Language: en-US
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Glenn Washburn <development@efficientek.com>,
+ Daniel Kiper <dkiper@net-space.pl>
+Cc: Robbie Harwood <rharwood@redhat.com>
+References: <20220225195046.62895cec@crass-HP-ZBook-15-G2>
+From: Heinrich Schuchardt <xypron.glpk@gmx.de>
+In-Reply-To: <20220225195046.62895cec@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:aNfratEQTe+I1mcWTlzq/3BUbycHOXBZtLuAtG/Y4Ty/JLGqBTC
+ DjXQPIbikR4xXAsuA/WPoDP5xMPuC8EOxq7oUKkCb78IwUmHx9hFkXuPim1aJZsIkGCnLx7
+ p/25nJNDQouGwrJKViQjxZDCbwERLJ8+8Kx9LOxAaU/Up/hoCpkROQRR4kXIXPDyhX8LMMV
+ 45vPALcI9eU14BVpueIsA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:3P3lfOcR5bU=:CpY1V8M16Evb0kOUlE4JLM
+ XYb6rXu6eH6FmJfQIYVnX2aFHQ7Q5Lo3BM11BsTd9eDjAKAHERFC1tJWW9IInHxSNpt+iBRAU
+ h2qFPYRmjUTsa+ptzIKDrUrIOs77m7sGPFtdjKsQ/aErs6t3Ie1yuhBcFd8BiEgkTLrLXGq7x
+ iQyt+VYljvxQS6yMrxpjlDHVjdaMpIHacvCMC8RBORF2aqkopv0DaalB6izvoMxkULUUqtOe9
+ NpuK3FR8VUhd+DFQw2/vbXpaxIHZ0X8d2BZ0Tas3IU3rk6N/1B/7MAjuQ5XiEhieCqrOKq45Q
+ 25jERioQUDLyHX1VdN+CNQVnoGQ8Y3UJusDQVY7UiaKd2G+dRCHBDhW+G/Iwp4Sknzq5I2gbT
+ 3cwALMUXh50fqboQF5nmEpDbPLF5/ingGjZqIvJiv2yS2ab3dXlW+JdvDBfjl/fO2ORzcHYAb
+ xJ0LwDtquVpuz36VG5iirK/WNT5ZiEg+Hg8pn+TqyFbbhvtj6VZIiOXDeU87Tp1KCfclIdM3K
+ 3ljul9JIeLzhnEqMcMTR4aIUztF7wrY8Rlt1n5KsLUgWT06EtLVoHQx/65JzGk5ifLKrRzQGz
+ 9GWf71Ef4O8dgq1Jp+/qiuZcZz4qzQhTzxzUyLaLwNnqw7/3Y3uRgf8ciPRzC5kkju50KQbMm
+ XjK9w38u/dnj9CFVBKwf84Y2T7pPJqPNYLUc6K6ybiFQr9OTLTQ3fZLWnuMTaODyBckJC7DhD
+ mmbd75Nys7jfRq5ZqOk3G6TAGY8uD5g23hGuqMbNbTJBY0R1bQKFfy8KLc++ygxJHGP3B+DQ7
+ GBswTXzzOHDp0my/0tbN5S1msZpl5nQHleM5SnFTxNFCO0wQyUQGVSo1MFee8BM4jt1gZOxyh
+ W2KVsDX3C+9okhmrN7kWsx/1oAt/PZ3kfMfsTLqiv/6KzBY2XN84kyok10FJK9L3pSZKwEdei
+ ihjJj1jq1KPibviWv8kaZfGytKj+G1xloKPaVmst6PK1iqTMtDJgqXbdnYhjEPU6OPNEslePo
+ /ajCSfLVE5500y8bB7SMsmtv9/xeZp6l7Ak7LGhr5eZs7Iv+EN4YexG9A5FaCA1jaQovzwZZQ
+ Fwz45V1EdRE8Ps=
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=xypron.glpk@gmx.de;
+ helo=mout.gmx.net
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -82,56 +81,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Feb 2022 01:51:01 -0000
+X-List-Received-Date: Sat, 26 Feb 2022 07:38:07 -0000
 
-On Tue, 22 Feb 2022 18:17:51 +0100
-Daniel Kiper <dkiper@net-space.pl> wrote:
-> The GRUB INSTALL file says:
-> 
->   The Requirements
->   ================
-> 
->   GRUB depends on some software packages installed into your system. If
->   you don't have any of them, please obtain and install them before
->   configuring the GRUB.
-> 
->   * GCC 5.1.0 or later
-> 
-> So, even if it is old it is perfectly valid compiler according to the
-> GRUB docs.
-> 
-> Hmmm... What are the latest gnulib minimal compiler, linker, etc. requirements?
+On 2/26/22 02:50, Glenn Washburn wrote:
+> On Tue, 22 Feb 2022 18:17:51 +0100
+> Daniel Kiper <dkiper@net-space.pl> wrote:
+>> The GRUB INSTALL file says:
+>>
+>>    The Requirements
+>>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>
+>>    GRUB depends on some software packages installed into your system. I=
+f
+>>    you don't have any of them, please obtain and install them before
+>>    configuring the GRUB.
+>>
+>>    * GCC 5.1.0 or later
+>>
+>> So, even if it is old it is perfectly valid compiler according to the
+>> GRUB docs.
+>>
+>> Hmmm... What are the latest gnulib minimal compiler, linker, etc. requi=
+rements?
+>
+> In working on the testing system, I noticed that kernel.org provides no
+> RISC cross compilers for x86_64 for GCC version < 7.3. I'm not sure if
+> that's because there isn't support in earlier versions. The other
+> recommended pre-built cross toolchain site toolchains.bootlin.com only
+> has prebuilts for somewhat recent GCC versions (9.3 is the earliest for
+> risc32/64). So the documentation above may be misleading for RISC.
 
-In working on the testing system, I noticed that kernel.org provides no
-RISC cross compilers for x86_64 for GCC version < 7.3. I'm not sure if
-that's because there isn't support in earlier versions. The other
-recommended pre-built cross toolchain site toolchains.bootlin.com only
-has prebuilts for somewhat recent GCC versions (9.3 is the earliest for
-risc32/64). So the documentation above may be misleading for RISC.
+RISC-V support was first introduced in GCC 7:
+https://gcc.gnu.org/gcc-7/changes.html
 
-I like the idea of really old GCC versions be supported if its not a
-burden, but are we actually testing that GRUB does compile with 5.1.0
-(at a minimum even for releases)? I think the minimum supported version
-of GCC should be a version that is actually tested with.
+Best regards
 
-GCC 5.1.0 looks like it came out on April 22, 2015[1] and 5.2 was used
-in Ubuntu Xenial from 2016 (which is no longer supported). At what
-point do we bump up the minimum supported version? And doing so
-wouldn't mean that GRUB can't be compiled with eariler versions of GCC,
-it just means we don't test that. I also think it would be acceptable
-to accept patches that fix issues with compiling on GCC versions less
-than the stated minimum supported version (with in reason and subject
-to discretion).
+Heinrich
 
-One idea is to update the minimum supported version every release cycle
-to the lowest GCC version that is about 5 years old (that's artitrary
-but seems reasonable).
+>
+> I like the idea of really old GCC versions be supported if its not a
+> burden, but are we actually testing that GRUB does compile with 5.1.0
+> (at a minimum even for releases)? I think the minimum supported version
+> of GCC should be a version that is actually tested with.
+>
+> GCC 5.1.0 looks like it came out on April 22, 2015[1] and 5.2 was used
+> in Ubuntu Xenial from 2016 (which is no longer supported). At what
+> point do we bump up the minimum supported version? And doing so
+> wouldn't mean that GRUB can't be compiled with eariler versions of GCC,
+> it just means we don't test that. I also think it would be acceptable
+> to accept patches that fix issues with compiling on GCC versions less
+> than the stated minimum supported version (with in reason and subject
+> to discretion).
+>
+> One idea is to update the minimum supported version every release cycle
+> to the lowest GCC version that is about 5 years old (that's artitrary
+> but seems reasonable).
+>
+> I'm interested in this because it seems to imply that for the testing
+> system it should do two compilations for every target, one for the
+> munimum supported GCC and one for a somewhat recent version.
+>
+> Glenn
+>
+> [1] https://gcc.gnu.org/releases.html
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-I'm interested in this because it seems to imply that for the testing
-system it should do two compilations for every target, one for the
-munimum supported GCC and one for a somewhat recent version.
-
-Glenn
-
-[1] https://gcc.gnu.org/releases.html
 
