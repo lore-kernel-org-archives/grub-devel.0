@@ -1,73 +1,94 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nNrea-00033O-6M
-	for mharc-grub-devel@gnu.org; Sat, 26 Feb 2022 02:38:09 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:42406)
+	id 1nNs3r-0005IL-VY
+	for mharc-grub-devel@gnu.org; Sat, 26 Feb 2022 03:04:16 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:47400)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1nNreY-00031U-So
- for grub-devel@gnu.org; Sat, 26 Feb 2022 02:38:06 -0500
-Received: from mout.gmx.net ([212.227.17.20]:41955)
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1nNs3q-0005IB-R9
+ for grub-devel@gnu.org; Sat, 26 Feb 2022 03:04:14 -0500
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123]:46372)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1nNreU-0007qK-LL
- for grub-devel@gnu.org; Sat, 26 Feb 2022 02:38:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1645861077;
- bh=jM0XvuINh8kwwXLdgfXHAjItJPNBCt4QXAkQUMqrxWI=;
- h=X-UI-Sender-Class:Date:Subject:To:Cc:References:From:In-Reply-To;
- b=FxCHnqwRNZhcwMVt0amCG8XEgH3AWJSiuPUIiE6xm+VokcFnFiZfU9CYbrD8nzy8d
- omA/eRQ3nPVB7fBSyUzaKP+2JH1I5yMHesiCbztheVoTH79wGLPkbmrZhdXKyX6Z08
- Vtb8X3RpcbO8X6Xe61aopwcBbeAWeEU76TzkjKgI=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.123.94] ([88.152.144.107]) by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mv31c-1oESCj0lKi-00r1i4; Sat, 26
- Feb 2022 08:37:57 +0100
-Message-ID: <49ec8289-ab3a-e9d2-9a33-75d930465cf3@gmx.de>
-Date: Sat, 26 Feb 2022 08:37:56 +0100
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1nNs3l-0000tE-2Q
+ for grub-devel@gnu.org; Sat, 26 Feb 2022 03:04:12 -0500
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com
+ [209.85.218.69])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 7CDB03FCA7
+ for <grub-devel@gnu.org>; Sat, 26 Feb 2022 08:04:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1645862644;
+ bh=Henn5Ks2YMHM0caT07a5dyW8E096MVYrVY7MMG/IyF0=;
+ h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+ In-Reply-To:Content-Type;
+ b=lLzhzYBcJi72uFD8zUhjp/+6uAjN0TllfK4DdR+eL+r+on3lwJlOGt2kJXLMWNpdX
+ hcrcaPNo5JqKIJ/vNBeDN8zY/8f8KArVI1yloeAI1XTsotQhOO5P3nK6qh2OklvuAb
+ EZ5/emjLbEL3BTZP1EzaS1am4pNzlPCXuPPP1pp+QFLmBPNxBYpU/WkKqbztnEW9ru
+ RWV/1nRXPpWZshvdymI4OSjCVZM1eIbJ2AYiVvCri3y3Wm/veQsfbbUuCkFo1bWDO9
+ 9bT+KFg5cUJzENYb9hCifPtiVIETW/EmBN0cDFbMFiMUR6Op9LzxWEh+EnmCyaeAby
+ XkRb8jX4WK7Bw==
+Received: by mail-ej1-f69.google.com with SMTP id
+ k21-20020a1709063e1500b006d0777c06d6so3751991eji.1
+ for <grub-devel@gnu.org>; Sat, 26 Feb 2022 00:04:04 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
+ :content-language:to:cc:references:from:in-reply-to
+ :content-transfer-encoding;
+ bh=Henn5Ks2YMHM0caT07a5dyW8E096MVYrVY7MMG/IyF0=;
+ b=D0s80QXWqYNexdXqV3nF3x4IRzTntc51SyhmfJu0rORvUJsKRlJvCynJhdBhjrjllu
+ dq9SAm7oC62c2rY2f51uzemIonPloJUsZ44ZxuADB3TzitOyNlaZNxjKFBXJa/xnb27c
+ O8nnwpeNFrLnQJtRBlGw+BurUgQCrSSTuCxkuJxur6iaNfVYsCgN4qloLqMkF6YjFwqk
+ OehRtRrDvAEIzROJkxI3NwW0JFb+ApGWF/NZsd6DRbaq6l3uPfP2wE7F76WlGrlN0KW+
+ 7Yr8HM8PO9aYVxoLOglwILFQSt+wfN02dlyS8D3vKqEwseGAZFYmqTPor8dCsepY8O1j
+ dPRg==
+X-Gm-Message-State: AOAM530vgWxOO07FEcarymkQL9/YbSJPeHBDSJ1YvY/21TW6EMUxZIC+
+ hquobxM5wtOjOL04YHtRz5DXB6zFtL9qYMvHCvtcDQArRcn/QHDT0S3SHANhTlp9NnDLpNWL6lm
+ 7bd7OM23JxlpXP1Qum3pw9tks0VH3
+X-Received: by 2002:a17:906:c30f:b0:6a7:7de0:7e43 with SMTP id
+ s15-20020a170906c30f00b006a77de07e43mr8425676ejz.475.1645862643007; 
+ Sat, 26 Feb 2022 00:04:03 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJxhCqkrOmwtGZ0Mj0biKMpaNF0mq4xDxb+rOXv1tonk4soCa3S6NnX0zB1hnXDq0duvcPyzBA==
+X-Received: by 2002:a17:906:c30f:b0:6a7:7de0:7e43 with SMTP id
+ s15-20020a170906c30f00b006a77de07e43mr8425653ejz.475.1645862642644; 
+ Sat, 26 Feb 2022 00:04:02 -0800 (PST)
+Received: from [192.168.123.94] (ip-088-152-144-107.um26.pools.vodafone-ip.de.
+ [88.152.144.107]) by smtp.gmail.com with ESMTPSA id
+ l2-20020aa7cac2000000b003f9b3ac68d6sm2482392edt.15.2022.02.26.00.04.01
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sat, 26 Feb 2022 00:04:02 -0800 (PST)
+Message-ID: <df7c403a-815f-7be7-b125-1f67c2baf85d@canonical.com>
+Date: Sat, 26 Feb 2022 09:04:00 +0100
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
  Thunderbird/91.6.1
-Subject: Re: Minimum compiler version (was: Re: [PATCH v5 0/4] Update gnulib
- and drop some patches)
+Subject: Re: [PATCH v4 0/2] use confidential computing provisioned secrets for
+ disk decryption
 Content-Language: en-US
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <dkiper@net-space.pl>
-Cc: Robbie Harwood <rharwood@redhat.com>
-References: <20220225195046.62895cec@crass-HP-ZBook-15-G2>
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-In-Reply-To: <20220225195046.62895cec@crass-HP-ZBook-15-G2>
+To: James Bottomley <jejb@linux.ibm.com>
+Cc: thomas.lendacky@amd.com, ashish.kalra@amd.com, brijesh.singh@amd.com,
+ david.kaplan@amd.com, jon.grimm@amd.com, tobin@ibm.com, frankeh@us.ibm.com,
+ Dr David Alan Gilbert <dgilbert@redhat.com>, dovmurik@linux.vnet.ibm.com,
+ Dov.Murik1@il.ibm.com, Javier Martinez Canillas <javierm@redhat.com>,
+ GNUtoo@cyberdimension.org, ps@pks.im, development@efficientek.com,
+ Daniel Kiper <dkiper@net-space.pl>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+References: <20220207152944.27183-1-jejb@linux.ibm.com>
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+In-Reply-To: <20220207152944.27183-1-jejb@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:aNfratEQTe+I1mcWTlzq/3BUbycHOXBZtLuAtG/Y4Ty/JLGqBTC
- DjXQPIbikR4xXAsuA/WPoDP5xMPuC8EOxq7oUKkCb78IwUmHx9hFkXuPim1aJZsIkGCnLx7
- p/25nJNDQouGwrJKViQjxZDCbwERLJ8+8Kx9LOxAaU/Up/hoCpkROQRR4kXIXPDyhX8LMMV
- 45vPALcI9eU14BVpueIsA==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:3P3lfOcR5bU=:CpY1V8M16Evb0kOUlE4JLM
- XYb6rXu6eH6FmJfQIYVnX2aFHQ7Q5Lo3BM11BsTd9eDjAKAHERFC1tJWW9IInHxSNpt+iBRAU
- h2qFPYRmjUTsa+ptzIKDrUrIOs77m7sGPFtdjKsQ/aErs6t3Ie1yuhBcFd8BiEgkTLrLXGq7x
- iQyt+VYljvxQS6yMrxpjlDHVjdaMpIHacvCMC8RBORF2aqkopv0DaalB6izvoMxkULUUqtOe9
- NpuK3FR8VUhd+DFQw2/vbXpaxIHZ0X8d2BZ0Tas3IU3rk6N/1B/7MAjuQ5XiEhieCqrOKq45Q
- 25jERioQUDLyHX1VdN+CNQVnoGQ8Y3UJusDQVY7UiaKd2G+dRCHBDhW+G/Iwp4Sknzq5I2gbT
- 3cwALMUXh50fqboQF5nmEpDbPLF5/ingGjZqIvJiv2yS2ab3dXlW+JdvDBfjl/fO2ORzcHYAb
- xJ0LwDtquVpuz36VG5iirK/WNT5ZiEg+Hg8pn+TqyFbbhvtj6VZIiOXDeU87Tp1KCfclIdM3K
- 3ljul9JIeLzhnEqMcMTR4aIUztF7wrY8Rlt1n5KsLUgWT06EtLVoHQx/65JzGk5ifLKrRzQGz
- 9GWf71Ef4O8dgq1Jp+/qiuZcZz4qzQhTzxzUyLaLwNnqw7/3Y3uRgf8ciPRzC5kkju50KQbMm
- XjK9w38u/dnj9CFVBKwf84Y2T7pPJqPNYLUc6K6ybiFQr9OTLTQ3fZLWnuMTaODyBckJC7DhD
- mmbd75Nys7jfRq5ZqOk3G6TAGY8uD5g23hGuqMbNbTJBY0R1bQKFfy8KLc++ygxJHGP3B+DQ7
- GBswTXzzOHDp0my/0tbN5S1msZpl5nQHleM5SnFTxNFCO0wQyUQGVSo1MFee8BM4jt1gZOxyh
- W2KVsDX3C+9okhmrN7kWsx/1oAt/PZ3kfMfsTLqiv/6KzBY2XN84kyok10FJK9L3pSZKwEdei
- ihjJj1jq1KPibviWv8kaZfGytKj+G1xloKPaVmst6PK1iqTMtDJgqXbdnYhjEPU6OPNEslePo
- /ajCSfLVE5500y8bB7SMsmtv9/xeZp6l7Ak7LGhr5eZs7Iv+EN4YexG9A5FaCA1jaQovzwZZQ
- Fwz45V1EdRE8Ps=
-Received-SPF: pass client-ip=212.227.17.20; envelope-from=xypron.glpk@gmx.de;
- helo=mout.gmx.net
-X-Spam_score_int: -25
-X-Spam_score: -2.6
-X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=heinrich.schuchardt@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -44
+X-Spam_score: -4.5
+X-Spam_bar: ----
+X-Spam_report: (-4.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -81,73 +102,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Feb 2022 07:38:07 -0000
+X-List-Received-Date: Sat, 26 Feb 2022 08:04:15 -0000
 
-On 2/26/22 02:50, Glenn Washburn wrote:
-> On Tue, 22 Feb 2022 18:17:51 +0100
-> Daniel Kiper <dkiper@net-space.pl> wrote:
->> The GRUB INSTALL file says:
->>
->>    The Requirements
->>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>
->>    GRUB depends on some software packages installed into your system. I=
-f
->>    you don't have any of them, please obtain and install them before
->>    configuring the GRUB.
->>
->>    * GCC 5.1.0 or later
->>
->> So, even if it is old it is perfectly valid compiler according to the
->> GRUB docs.
->>
->> Hmmm... What are the latest gnulib minimal compiler, linker, etc. requi=
-rements?
->
-> In working on the testing system, I noticed that kernel.org provides no
-> RISC cross compilers for x86_64 for GCC version < 7.3. I'm not sure if
-> that's because there isn't support in earlier versions. The other
-> recommended pre-built cross toolchain site toolchains.bootlin.com only
-> has prebuilts for somewhat recent GCC versions (9.3 is the earliest for
-> risc32/64). So the documentation above may be misleading for RISC.
+On 2/7/22 16:29, James Bottomley wrote:
+> From: James Bottomley <James.Bottomley@HansenPartnership.com>
+> 
+> v4: Update to new password passing API and fold in review comments
+>      original patch 1 (which contained a password passing API) is
+>      removed and patch 2 is updated and patch 3 largely unchanged.
+> 
+> v3: make password getter specify prompt requirement.  Update for TDX:
+>      Make name more generic and expand size of secret area
+> 
+>      https://github.com/tianocore/edk2/commit/96201ae7bf97c3a2c0ef386110bb93d25e9af1ba
+>      https://github.com/tianocore/edk2/commit/caf8b3872ae2ac961c9fdf4d1d2c5d072c207299
+> 
+>      Redo the cryptodisk secret handler to make it completely generic
+>      and pluggable using a list of named secret providers.  Also allow
+>      an optional additional argument for secret providers that may have
+>      more than one secret.
+> 
+> v2: update geli.c to use conditional prompt and add callback for
+>      variable message printing and secret destruction
+> 
+> To achieve encrypted disk images in the AMD SEV and other confidential
+> computing encrypted virtual machines, we need to add the ability for
+> grub to retrieve the disk passphrase from an OVMF provisioned
+> configuration table.
+> 
+> https://github.com/tianocore/edk2/commit/01726b6d23d4c8a870dbd5b96c0b9e3caf38ef3c
+> 
+> (this now needs additional patches to update for the change in flow in v4)
+> 
+> The patches in this series modify grub to look for the disk passphrase
+> in the secret configuration table and use it to decrypt any disks in
+> the system if they are found.  This is so an encrypted image with a
+> properly injected password will boot without any user intervention.
+> 
+> The three patches firstly modify the cryptodisk consumers to allow
+> arbitrary password getters instead of the current console based one.
+> The next patch adds a '-s module [id]' option to cryptodisk to allow
+> it to use plugin provided passwords and the final one adds a sevsecret
+> command to check for the secrets configuration table and provision the
+> disk passphrase from it if an entry is found.  With all this in place,
+> the sequence to boot an encrypted volume without user intervention is:
+> 
+> cryptomount -s efisecret -a
+> source (crypto0)/boot/grub.cfg
+> 
+> Assuming there's a standard Linux root partition.
+> 
+> James
 
-RISC-V support was first introduced in GCC 7:
-https://gcc.gnu.org/gcc-7/changes.html
+Is there a text document that defines the EFI secret table and its contents?
 
 Best regards
 
 Heinrich
 
->
-> I like the idea of really old GCC versions be supported if its not a
-> burden, but are we actually testing that GRUB does compile with 5.1.0
-> (at a minimum even for releases)? I think the minimum supported version
-> of GCC should be a version that is actually tested with.
->
-> GCC 5.1.0 looks like it came out on April 22, 2015[1] and 5.2 was used
-> in Ubuntu Xenial from 2016 (which is no longer supported). At what
-> point do we bump up the minimum supported version? And doing so
-> wouldn't mean that GRUB can't be compiled with eariler versions of GCC,
-> it just means we don't test that. I also think it would be acceptable
-> to accept patches that fix issues with compiling on GCC versions less
-> than the stated minimum supported version (with in reason and subject
-> to discretion).
->
-> One idea is to update the minimum supported version every release cycle
-> to the lowest GCC version that is about 5 years old (that's artitrary
-> but seems reasonable).
->
-> I'm interested in this because it seems to imply that for the testing
-> system it should do two compilations for every target, one for the
-> munimum supported GCC and one for a somewhat recent version.
->
-> Glenn
->
-> [1] https://gcc.gnu.org/releases.html
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+> ---
+> 
+> James Bottomley (2):
+>    cryptodisk: add OS provided secret support
+>    efi: Add API for retrieving the EFI secret for cryptodisk
+> 
+>   grub-core/Makefile.core.def    |   8 ++
+>   grub-core/disk/cryptodisk.c    |  56 +++++++++++++-
+>   grub-core/disk/efi/efisecret.c | 129 +++++++++++++++++++++++++++++++++
+>   include/grub/cryptodisk.h      |  14 ++++
+>   include/grub/efi/api.h         |  15 ++++
+>   5 files changed, 220 insertions(+), 2 deletions(-)
+>   create mode 100644 grub-core/disk/efi/efisecret.c
+> 
 
 
