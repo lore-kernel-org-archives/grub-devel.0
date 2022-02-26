@@ -1,63 +1,84 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nNk3X-0006wM-E4
-	for mharc-grub-devel@gnu.org; Fri, 25 Feb 2022 18:31:23 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:60652)
+	id 1nNlIm-0005ZT-Jb
+	for mharc-grub-devel@gnu.org; Fri, 25 Feb 2022 19:51:12 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:45334)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <robert@leblancnet.us>)
- id 1nNk3T-0006uz-NC
- for grub-devel@gnu.org; Fri, 25 Feb 2022 18:31:19 -0500
-Received: from [2a00:1450:4864:20::432] (port=33444
- helo=mail-wr1-x432.google.com)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nNlIk-0005YF-FS
+ for grub-devel@gnu.org; Fri, 25 Feb 2022 19:51:11 -0500
+Received: from [2607:f8b0:4864:20::52d] (port=42917
+ helo=mail-pg1-x52d.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <robert@leblancnet.us>)
- id 1nNk3R-0002il-QF
- for grub-devel@gnu.org; Fri, 25 Feb 2022 18:31:19 -0500
-Received: by mail-wr1-x432.google.com with SMTP id j17so6683459wrc.0
- for <grub-devel@gnu.org>; Fri, 25 Feb 2022 15:31:15 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nNlIh-0003eA-Lv
+ for grub-devel@gnu.org; Fri, 25 Feb 2022 19:51:10 -0500
+Received: by mail-pg1-x52d.google.com with SMTP id o8so6061218pgf.9
+ for <grub-devel@gnu.org>; Fri, 25 Feb 2022 16:51:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=leblancnet-us.20210112.gappssmtp.com; s=20210112;
- h=mime-version:from:date:message-id:subject:to;
- bh=YwldvZszgBq/zOHzunjzoGOwTWnKAKZsxuDgeVYGAb0=;
- b=IsibYzrX4ojlqvUXRWVNAVMqY1M32xH8TI8dKMsc8A2/nbHns2F9Yd5c4TE0Iv9Ffm
- LTaakvuDL5Z23NchL+XUxQVLg699ZROhJl/+C+TwdJmXcLeIDjPhkhjnZgh4ec8PwCpK
- dBDNS/QpJXGXSmEdqKvbhfVHmrASkwbL1Me4tEkH3euL9liVEfTpYFWsOK4FjGY5fIq8
- zsaBDYNl1H67bXyzzrtNY7OlaD/BRJ25h8zj9vmyLB2P6KGt8A+Y+MNmQVmvhWDqDMjc
- JLlh9D1aq6R3/jzS2gnfzMOzep6f4FJrjirgrPTGDhJkJnIvgDqGJlTdYAcw1L77ZrUB
- V+kA==
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=YKecIg9s8HiC/aCHUecW2Xbem/oM0zd4jLkgFUxXeIg=;
+ b=hiees7eGz4f5nuZMY/A3cb6RBmwwsnA++y96mLJGHjHWGdcoyTelwjHpuL0qhpsGTN
+ VO2lgT3pFuFh1eKWfFs+JkROBt9iX3hitfAh/UWi0vTL55KujKZ+qYIwQ6iTYkt/Afjl
+ Ii/1j7v/pFgArXiKBwKiqIoISmtLrcFt92rWzZWSSR3z7Q/v4RO+g3SEomMCoyTnupbE
+ Ib4C/mLoPd70QVcDE8/8iUBJzYo2W4i27JPZwBzEG6CsvMy2k/5LzWWGlYvKsdZZEK7s
+ T83ZedeLvi49TgAXT5qU8tBh+rzrQYaA8EqmBMZHvvHFFHvIJLljkG7RGSU8CtNm74ht
+ 7AJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=YwldvZszgBq/zOHzunjzoGOwTWnKAKZsxuDgeVYGAb0=;
- b=HAO7Sy5SCpfSd+OmZeekG6rtJ6AudUuHC0Wrf272HxtezswX3+Hm0PXhUQ6NuXZlB8
- Icj8/96eQb+Ez9SoyLdptd71jG+/SDnnYDqA2z/wrN02vGXOsY4lztYcHCNlYoQGsMpp
- 3ub3/MGI6vo8w+VBjJ4ZeASCSqC4W8IilGNPx0PBmQxGdLPB+91vNQPMCJnvSEiWB6f2
- a5cl9P+nPWmAEcf7PS83R+WO5f1vU+VY0uUqJLmJK1TbgLXu9qU1rrit2Rrg4Zp3HkRN
- Y0PvK2AMx5yYNRl+G12aGl1iKAf6uCvc0EDKKi6GmA/j4GZ0fg+lJcDynjaZ3/UwKfuQ
- Onbw==
-X-Gm-Message-State: AOAM530jklz+YY7yukM9N9nclfTfivDawam7aZheYxbSiyFeA6PYgHz+
- IJYo7mOzRiip5bvKuk3+LwsPPGE+YRD6j44tQ1kIBYSXYwS3KA==
-X-Google-Smtp-Source: ABdhPJwNzWyBfh33zXMNhGRVYgUtAWXT1i4jATgZs4wB1FPJuxml6FDA4r1HwVuYDuE/6qhvY3wbKklLKaBd0DbwGek=
-X-Received: by 2002:a5d:4c83:0:b0:1ed:e255:2c5 with SMTP id
- z3-20020a5d4c83000000b001ede25502c5mr7717405wrs.649.1645831873398; Fri, 25
- Feb 2022 15:31:13 -0800 (PST)
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=YKecIg9s8HiC/aCHUecW2Xbem/oM0zd4jLkgFUxXeIg=;
+ b=raIr3Eus+SJ0nJ2eVwm5qWa0OQC3pAl9D8HnkLJqVS4B+L6sBvpdMJlvrWib2rx3CG
+ s7js8GG4afe2B3FfeJmdU6c8t2arEFacerraEJ8svybz/Gi7m7/VSmwXCLHXi7Ar3oq4
+ G79iKaMaFUnlcyjGo/dqt+ivIaWBeElCP1YmjipBdvJ1wwRpzGF6PneTslUCDF+mph26
+ QgwSdWb62XYsmKU5draqzfMaJek2sdzoVOwgavobpEWiBYyqY0qe4ppBaMaJYH99HQwF
+ 9wRIhwqIaaNye5P/eD4G6UCLElM9DOALfE+8ACAZzzSBqeReLMpg485WA0vRaTQE9ypn
+ 7lKw==
+X-Gm-Message-State: AOAM532akERsZeaqphkRNOdesBdc9huCeEC+IqtLhxGVYMgySk8ahval
+ 3fKYaDuEFTcj20QfdNIEO/G9kw==
+X-Google-Smtp-Source: ABdhPJyf5mw+EjI2a8bQRP1hiHe6PLpmXVSow1ONKXVSPEPBCzaVvzoqTuK0oOxxOZwwdFmAVBMxVQ==
+X-Received: by 2002:a05:6a00:1ad0:b0:4a8:2462:ba0a with SMTP id
+ f16-20020a056a001ad000b004a82462ba0amr10367144pfv.75.1645836665056; 
+ Fri, 25 Feb 2022 16:51:05 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
+ by smtp.gmail.com with ESMTPSA id
+ u5-20020a056a00158500b004f0f12b320asm4968196pfk.6.2022.02.25.16.50.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 25 Feb 2022 16:51:04 -0800 (PST)
+Date: Fri, 25 Feb 2022 18:50:48 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: James Bottomley <jejb@linux.ibm.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ thomas.lendacky@amd.com, ashish.kalra@amd.com, brijesh.singh@amd.com,
+ david.kaplan@amd.com, jon.grimm@amd.com, tobin@ibm.com, frankeh@us.ibm.com,
+ Dr David Alan Gilbert <dgilbert@redhat.com>, dovmurik@linux.vnet.ibm.com,
+ Dov.Murik1@il.ibm.com, Javier Martinez Canillas <javierm@redhat.com>,
+ GNUtoo@cyberdimension.org, ps@pks.im, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v4 1/2] cryptodisk: add OS provided secret support
+Message-ID: <20220225185048.332ec7e9@crass-HP-ZBook-15-G2>
+In-Reply-To: <fc8e227344205edf38a33c4dadafef169beebeae.camel@linux.ibm.com>
+References: <20220207152944.27183-1-jejb@linux.ibm.com>
+ <20220207152944.27183-2-jejb@linux.ibm.com>
+ <20220214161812.5677138c@crass-HP-ZBook-15-G2>
+ <fc8e227344205edf38a33c4dadafef169beebeae.camel@linux.ibm.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-From: Robert LeBlanc <robert@leblancnet.us>
-Date: Fri, 25 Feb 2022 16:31:02 -0700
-Message-ID: <CAANLjFqHOKWZWdtjwgAs0aq2hmU5bHWRJy2-mL2uusnXxuPdtw@mail.gmail.com>
-Subject: GRUB PXE not requesting formatted configs automatically
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="0000000000002ca2a505d8e0184c"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::432
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::52d
  (failed)
-Received-SPF: pass client-ip=2a00:1450:4864:20::432;
- envelope-from=robert@leblancnet.us; helo=mail-wr1-x432.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
+ envelope-from=development@efficientek.com; helo=mail-pg1-x52d.google.com
 X-Spam_score_int: -4
 X-Spam_score: -0.5
 X-Spam_bar: /
 X-Spam_report: (-0.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, HTML_MESSAGE=0.001, PDS_HP_HELO_NORDNS=0.659,
- RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -70,89 +91,230 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Feb 2022 23:31:19 -0000
+X-List-Received-Date: Sat, 26 Feb 2022 00:51:11 -0000
 
---0000000000002ca2a505d8e0184c
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Finally getting back to this...
 
-I've been struggling with getting GRUB PXE to request the automatic list of
-config files, but nothing is working (I'm sniffing the network traffic). I
-can get GRUB to load the config just fine if I specify
-```
-configfile (tftp,192.168.100.10)/grub.cfg/$net_pxe_mac
-```
-in an embedded config file. I'm using proxyDHCP so I have to embed the
-target here instead of leveraging $net_default_server or
-$net_pxe_next_server which have the DHCP server listed.
+On Thu, 17 Feb 2022 17:18:47 -0500
+James Bottomley <jejb@linux.ibm.com> wrote:
 
-After grub loads the modules from TFTP, it immediately jumps to loading
-`/boot/grub/grub.cfg` and not the list specified in the documentation [1]
-as
-```
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-7726a678-7fc0-4853-a4f6-c85ac36a120a
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-52-54-00-ec-33-81
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A000082
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A00008
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A0000
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A000
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A00
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A0
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0
-=E2=80=98(FWPATH)=E2=80=99/grub.cfg
-```
-According to a comment in `main.c`, it appears that it only tries this code
-path when entering normal mode from rescue mode. I've tried typing `normal`
-from the GRUB command line without any luck. I've set `debug=3Dall` and I
-don't get any messages from `net.c` and only `disk.c` saying that `Opening
-'tftp,192.168.100.10' failed`.
+> On Mon, 2022-02-14 at 16:18 -0600, Glenn Washburn wrote:
+> > On Mon,  7 Feb 2022 10:29:43 -0500
+> > James Bottomley <jejb@linux.ibm.com> wrote:
+> > 
+> > > Make use of the new OS provided secrets API so that if the new '-s'
+> > > option is passed in we try to extract the secret from the API
+> > > rather than prompting for it.
+> > > 
+> > > The primary consumer of this is AMD SEV, which has been programmed
+> > > to provide an injectable secret to the encrypted virtual
+> > > machine.  OVMF provides the secret area and passes it into the EFI
+> > > Configuration Tables.  The grub EFI layer pulls the secret out and
+> > > primes the secrets API with it.  The upshot of all of this is that
+> > > a SEV protected VM can do an encrypted boot with a protected boot
+> > > secret.
+> > 
+> > I think I prefer the key protector framework proposed in the first
+> > patch of Hernan Gatta's Automatic TPM Disk Unlock lock series. It
+> > feels like a more generic mechanism (though admittedly very similar
+> > to yours) because its not tied to cryptodisk.
+> 
+> It's not really an either/or, though is it?  It looks to me like one
+> can trivially evolve into the other.
 
-I'm at a loss here and hope someone can shed some light since my searching
-is turning up empty.
+Yep, this patch can easily become essentially what the key protector
+framework is. I make the comparison because (1) its pending so it seems
+likely that this would be modified soon, (2) I like that the key
+protectors framework is in its own file as opposed to put in with
+cryptodisk (though this patch is smaller so makes less sense as a
+separate file), and (3) I find it aestetically unpleasing to add this
+patch and then turn around and take it out and put it somewhere else.
+But yes, it can be done.
 
-Thank you,
-Robert LeBlanc
+> >  I'm not sure where we'd want to use the secrets/protectors framework
+> > outside of cryptodisk, but it seems like it could be useful. The
+> > advantage of this patch is that it allows for the clearing of key
+> > data from memory.
+> 
+> So if you evolve one into the other the put API would naturally remain
+> even if the tpm2 protector didn't want it.
 
-[1] https://www.gnu.org/software/grub/manual/grub/grub.html#Network
-----------------
-Robert LeBlanc
-PGP Fingerprint 79A2 9CA4 6CC4 45DD A904  C70E E654 3BB2 FA62 B9F1
+Yep, we're on the same page here.
 
---0000000000002ca2a505d8e0184c
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+> > I don't think we should have both a secrets and a key protectors
+> > framework, as its seems they are aiming to accomplish basically the
+> > same thing.
+> 
+> Well, I don't think we would either.  Looking at the protectors API, it
+> would become an incremental patch to this.  Where I come from, this is
+> how we do API development: you merge an implementation and an API
+> that's as minimal as possible.  You try to make sure the API can be
+> extended if necessary, but you don't extend it yourself until another
+> implementation comes along that needs the extension.  This way you
+> don't need to bikeshed about future implementations because the perfect
+> is the enemy of the good.
 
-<div dir=3D"ltr">I&#39;ve been struggling with getting GRUB PXE to request =
-the automatic list of config files, but nothing is working (I&#39;m sniffin=
-g the network traffic). I can get GRUB to load the config just fine if I sp=
-ecify<br>```<div>configfile (tftp,192.168.100.10)/grub.cfg/$net_pxe_mac</di=
-v><div>```</div><div>in an embedded=C2=A0config file. I&#39;m using proxyDH=
-CP so I have to embed the target here instead of leveraging=C2=A0$net_defau=
-lt_server or $net_pxe_next_server which have the DHCP server listed.</div><=
-div><br></div><div>After grub loads the modules from TFTP, it immediately=
-=C2=A0jumps to loading `/boot/grub/grub.cfg` and not the list specified in =
-the documentation [1] as=C2=A0<br>```</div><div>=E2=80=98(FWPATH)=E2=80=99/=
-grub.cfg-7726a678-7fc0-4853-a4f6-c85ac36a120a<br>=E2=80=98(FWPATH)=E2=80=99=
-/grub.cfg-52-54-00-ec-33-81<br>=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A000082=
-<br>=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A00008<br>=E2=80=98(FWPATH)=E2=80=
-=99/grub.cfg-0A0000<br>=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A000<br>=E2=80=
-=98(FWPATH)=E2=80=99/grub.cfg-0A00<br>=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0=
-A0<br>=E2=80=98(FWPATH)=E2=80=99/grub.cfg-0A<br>=E2=80=98(FWPATH)=E2=80=99/=
-grub.cfg-0<br>=E2=80=98(FWPATH)=E2=80=99/grub.cfg<br></div><div>```</div><d=
-iv>According to a comment in `main.c`, it appears that it only tries this c=
-ode path when entering normal mode from rescue mode. I&#39;ve tried typing =
-`normal` from the GRUB command line without any luck. I&#39;ve set `debug=
-=3Dall` and I don&#39;t get any messages from `net.c` and only `disk.c` say=
-ing that `Opening &#39;tftp,192.168.100.10&#39; failed`.</div><div><br></di=
-v><div>I&#39;m at a loss here and hope someone can shed some light since my=
- searching is turning up empty.</div><div><br></div><div>Thank you,</div><d=
-iv>Robert LeBlanc</div><div><br></div><div>[1]=C2=A0<a href=3D"https://www.=
-gnu.org/software/grub/manual/grub/grub.html#Network">https://www.gnu.org/so=
-ftware/grub/manual/grub/grub.html#Network</a><br clear=3D"all"><div><div di=
-r=3D"ltr" class=3D"gmail_signature" data-smartmail=3D"gmail_signature">----=
-------------<br>Robert LeBlanc<br>PGP Fingerprint 79A2 9CA4 6CC4 45DD A904 =
-=C2=A0C70E E654 3BB2 FA62 B9F1</div></div></div></div>
+Yep, agreed. Both patches provide minimal APIs for the feature sets
+they are introducing, as it should be. Aside from name changes, I'm not
+criticizing your API (which to be clear I'm meaning the function
+signatures). So I'm not seeing the above as relevant here.
 
---0000000000002ca2a505d8e0184c--
+I suspect that the core of your issue is that I was too general in my
+comments above giving the impression that I'm rejecting this patch
+without a clear path towards making it acceptable. To be more specific,
+I liked that the key protectors patch was separated from cryptodisk
+both in naming and in a separate file. I've since reconsidered the
+separate file, which also doesn't make as much sense for this patch
+because its small. I forgot to mention it before, but I was also
+thinking that the function names could have a grub_secret_ prefix
+instead of grub_cryptodisk_.
+
+I think another issue, in which I've been on your side of the table of,
+is determining which suggestions or dislikes are deal breakers. In the
+abcense of clear communication on what's a deal breaker it can seem
+like all are deal breakers. Me registering a complaint about something
+doesn't necessarily mean I think it can't be accepted as is. However,
+as a reviewer I feel it is my duty to list everything I have a problem
+with. Ideally it should be very clear, but sometimes its hard to pin
+point how a patch might be changed to be better. And if you want more
+clarity (eg. on the specifics of a displike or how much of a deal
+breaker something is) asking never hurts.
+
+As for perfect being the enemy of the good, that's only if one forego's
+the good in hand for an unattainable perfect. Good should just be an
+iteration toward perfect. Perfect is the north star that provides
+guidance on what is good. So I'm noting where its not perfect or at
+least can be better (according to me). That doesn't mean if its not
+perfect it can't be committed. But if we can make changes to make good
+better now, then I think we should do that.
+
+Also, I don't believe I'm bikeshedding about future implementations
+here unless you consider the TPM unlock patch series the future. I'm
+commenting on the relative difference in two patch series that are
+looking to get included right now. So this isn't some hypothetical
+situation.
+
+Also, some of my comments may seem minor, trivial, or nit-picking. And
+I'd agree with that for somethings, and I think that's okay as long as
+we don't let the trivial be the enemy of the good. If we can get a
+better patch series committed, I think thats good. 
+
+> > The name "secrets" seems a bit more generic than "protectors"
+> > because, as in this case, the secret is not protected. There is
+> > something I don't like about the word "secrets", but I don't have a
+> > better suggestion, so this might be what sticks. One thing going for
+> > "secrets" over "protectors", is that the cryptomount option "-s"
+> > works better than "-p" for protectors because that's already taken by
+> > the password option.
+> [...]
+> 
+> > +  else if (state[4].set)	/* secret module */
+> > > +    {
+> > > +      grub_err_t rc;
+> > > +
+> > > +      if (argc < 1)
+> > > +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "secret module must
+> > > be specified");
+> > > +#ifndef GRUB_UTIL
+> > > +      grub_dl_load (args[0]);
+> > > +#endif
+> > > +      se = grub_named_list_find (GRUB_AS_NAMED_LIST
+> > > (secret_providers), args[0]);
+> > > +      if (se == NULL)
+> > > +	return grub_error (GRUB_ERR_INVALID_COMMAND, "No secret
+> > > provider is found");
+
+I didn't mention the first time, but I also like the idea of having an
+inline function grub_secrets_find_provider which does the above 3 lines
+(maybe 6). The one drawback I see is an extra branch to check the
+functions return and return if error. Not a deal breaker.
+
+> > > +
+> > > +      rc = se->get (args[1], &cargs.key_data);
+> > > +      if (rc)
+> > > +	return rc;
+> > > +      cargs.key_len = grub_strlen((char *) cargs.key_data);
+> > 
+> > It seems better to me to send a pointer to cargs.key_len to se->get()
+> > because it already knows the length without having to do a strlen.
+> > And this will allow NULLs in the key data.
+> 
+> The original implementation was based on the grub password limitations
+> in that it had to be a zero terminated ASCII string.  While the zero
+> termination could now be relaxed, the ASCII requirement remains,
+> because the LUKS tools don't like passphrases with NULLS in them.  It
+> does simplify the code to pass the length pointer into the get API, so
+> I'll do that.
+> 
+> [...]
+> > > @@ -1385,7 +1437,7 @@ GRUB_MOD_INIT (cryptodisk)
+> > >  {
+> > >    grub_disk_dev_register (&grub_cryptodisk_dev);
+> > >    cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount,
+> > > 0,
+> > > -			      N_("[-p password] <SOURCE|-u UUID|-a|-
+> > > b>"),
+> > > +			      N_("[-p password] <SOURCE|-u UUID|-a|-b|-
+> > > s MOD [ID]>"),
+> > 
+> > Seems like this should be:
+> >  "[-p password|-s MOD [ID]] <SOURCE|-u UUID|-a|-b"
+> 
+> Yes, that's effectively what the implementation turned out to be, I
+> just forgot to update the description string.
+> 
+> > diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+> > > index c6524c9ea..60249f1fc 100644
+> > > --- a/include/grub/cryptodisk.h
+> > > +++ b/include/grub/cryptodisk.h
+> > > @@ -183,4 +183,18 @@ grub_util_get_geli_uuid (const char *dev);
+> > >  grub_cryptodisk_t grub_cryptodisk_get_by_uuid (const char *uuid);
+> > >  grub_cryptodisk_t grub_cryptodisk_get_by_source_disk (grub_disk_t
+> > > disk);
+> > >  
+> > > +struct grub_secret_entry {
+> > 
+> > s/grub_secret_entry/grub_secret_provider/
+> 
+> OK
+> 
+> > > +  /* as named list */
+> > > +  struct grub_secret_entry *next;
+> > > +  struct grub_secret_entry **prev;
+> > > +  const char *name;
+> > > +
+> > > +  /* additional entries */
+> > > +  grub_err_t (*get) (const char *arg, grub_uint8_t **secret);
+> > 
+> > I like having this first arg to pass some data to the secret
+> > provider. I'm guessing this is to accomodate a keyfiles secrets
+> > provider. It seems like it could also be used to differentiate
+> > between different elements using the same secrets provider.
+> > Hypotheticaly say one had a USB device with a bunch of key slots, a
+> > numerical value could be passed to choose which slot to use. In light
+> > of that, perhaps the arg should be a void *, to be more generic.
+> 
+> It's always going to be a pointer into the command line arguments, so
+> the type char * is the correct one for that.  It could become char
+> **arg and be passed &arg[1] so the provider could take multiple
+> optional arguments, but since the first implementation doesn't consume
+> this, I think that should be for future users to sort out.
+
+I was saying this in the context of having a secret api that was less
+tied to cryptodisk. We can change it down the road fairly easily if it
+ever comes to that.
+
+> > > +  grub_err_t (*put) (const char *arg, int have_it, grub_uint8_t
+> > > **secret);
+> > 
+> > I don't really like the names get and put. Something more descriptive
+> > would be nice. I like "recover_key" or perhaps "recover_secret" for
+> > "get", and "dispose" or "release" for "put". I'm open to other names
+> > also.
+> 
+> get_secret; release_secret?
+
+This seems reasonable.
+
+Glenn
 
