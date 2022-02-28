@@ -1,82 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nOjlr-0001s7-M4
-	for mharc-grub-devel@gnu.org; Mon, 28 Feb 2022 12:25:15 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:36664)
+	id 1nOnv2-0003pU-1I
+	for mharc-grub-devel@gnu.org; Mon, 28 Feb 2022 16:51:00 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:56180)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nOjln-0001rH-E5
- for grub-devel@gnu.org; Mon, 28 Feb 2022 12:25:11 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:34225)
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nOmwo-0005H8-Eb
+ for grub-devel@gnu.org; Mon, 28 Feb 2022 15:48:46 -0500
+Received: from smtp26.services.sfr.fr ([93.17.128.20]:32890)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nOjlk-0002Q5-4X
- for grub-devel@gnu.org; Mon, 28 Feb 2022 12:25:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1646069098;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=HYOc20U4gMCqlu7xY/nTIb2DRV0XrRRd2YMdcsUL61Y=;
- b=ZdNIirmf4jt4hfg60XzNCO5tChvsdKbJMMKk65oITSFfhhxQiw9Cw9LXwrfpEKZLlE9OyG
- +fFfdfz2c8tQCAQqil3srF5Z/KyfWuMCuOnK0CSETghadUO4yUBjE1phFnrmt496q/4+dr
- e5ZYjUzJJsZ7yOSglAivtigRyc5m9zo=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-39-jp__YBnNO1iLVJvLE5-Vyg-1; Mon, 28 Feb 2022 12:24:57 -0500
-X-MC-Unique: jp__YBnNO1iLVJvLE5-Vyg-1
-Received: by mail-qk1-f199.google.com with SMTP id
- k23-20020a05620a139700b0062cda5c6cecso11794269qki.6
- for <grub-devel@gnu.org>; Mon, 28 Feb 2022 09:24:57 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=HYOc20U4gMCqlu7xY/nTIb2DRV0XrRRd2YMdcsUL61Y=;
- b=L+ahAF6LcMs1oOFvPqM+i2QFJo2C2EZ8nFq85Dk3SbYYF9HNJrQ8sVx6z19gmyWgv5
- bBg95hlj9MsRnT62+dGjZ+CLuivl8UN2uVmD6uX+5lJdSZ79G0ZHO6JVMlflbvBGMdPf
- le1xih3OUUop3OW34yOtBuRSfJDsSw9ZT006hSar/fJsKn4X8pGsdXNS0/QS8x9OM8gM
- 5m7wZmyzhrxHPme0xmqfAeL6zpWXGXsR/b06lOhbxz5Ltgu8BY2ipzSQfVFjV8otP3Pn
- 2DhLR960fPs+2syBMIgTkfijdgyzbAZPBr7r4I0dkkN120urYx5FMImapITDNO+Vhs0m
- elrQ==
-X-Gm-Message-State: AOAM532WEGzlx5b8KEjfeTCzmsyYjh7uMhksgONhDg9AQgeXyBPKjh9t
- vLlRnFVqT7OwqYhdzmFQ4Z04lez8+qcMRS0DplUDX7BH6sujVE5LyuR4yXSJqhnEg+H/I1HcAiQ
- 79cv57BJ2EEg=
-X-Received: by 2002:a05:622a:1985:b0:2de:b88:4673 with SMTP id
- u5-20020a05622a198500b002de0b884673mr17311695qtc.230.1646069095077; 
- Mon, 28 Feb 2022 09:24:55 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJyaaHzgsUGbShotPrhSfAE0a/beEzlY7fkRjfV+Z7hpeLtXkstH5ViP8hGxAVzIZlhNcivooQ==
-X-Received: by 2002:a05:622a:1985:b0:2de:b88:4673 with SMTP id
- u5-20020a05622a198500b002de0b884673mr17311651qtc.230.1646069094371; 
- Mon, 28 Feb 2022 09:24:54 -0800 (PST)
-Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
- by smtp.gmail.com with ESMTPSA id
- n8-20020ac85a08000000b002de658d6748sm7468179qta.55.2022.02.28.09.24.53
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Feb 2022 09:24:53 -0800 (PST)
-From: Robbie Harwood <rharwood@redhat.com>
-To: development@efficientek.com, Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Subject: Re: Minimum compiler version (was: Re: [PATCH v5 0/4] Update gnulib
- and drop some patches)
-In-Reply-To: <20220225195046.62895cec@crass-HP-ZBook-15-G2>
-References: <20220225195046.62895cec@crass-HP-ZBook-15-G2>
-Date: Mon, 28 Feb 2022 12:24:50 -0500
-Message-ID: <jlgh78ilx99.fsf@redhat.com>
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nOmwm-0000gQ-7z
+ for grub-devel@gnu.org; Mon, 28 Feb 2022 15:48:46 -0500
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K6ssx67Vhz1LQLpM",
+ "contextId":"7c1b73b6-4c24-454f-96e9-16eb64177d26"}
+Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
+ [89.156.196.228])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by msfrf2629.sfr.fr (SMTP Server) with ESMTPS id 4K6ssx67Vhz1LQLpM;
+ Mon, 28 Feb 2022 21:48:37 +0100 (CET)
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K6ssx5N3zz1LQLpD",
+ "contextId":"2600516c-8744-4479-9e2e-0d315d161625"}
+X-sfr-mailing: LEGIT
+X-sfr-spamrating: 40
+X-sfr-spam: not-spam
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=noos.fr; s=202006;
+ t=1646081317; h=From:To:Cc:Subject:Date; bh=5op7mi5a2z/YrD2lSZ1+LrxQMApL7w7Fd
+ 0iWX7Sa7gU=; b=bY1yZQ/o2kzEU4KCKb7ed8+PzOoGt7D4ra9DHptJyDl0jcYExLVyD9RpSrt/9
+ Gs/CkMroKFkr8lPjiw5MOwe6TTj4jhFAFc01TL5LIjAV/QCkiX7SzzSFBab0C6EDYYBUkj+nfkXQ
+ Vy0em8uNqV2yo7K0MymOe6k8BrUXbBq3sg6GFzHj+rk4k28SZNvATZRuWs2r6ihelhFkiUlT9vmZ
+ 8HE2XwAXTtVi7+Eat02Zot1JAk+od+o1w7uRs1hOsUSk/p/+eRiPvUSGdP1/UfwobBH0UJREPb2c
+ Gimxp2ws/W1JxSBttS9BgikrYqCxG+WtWzIWzKczihnMEI/XTaxHQ==
+Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
+ [89.156.196.228])
+ by msfrf2629.sfr.fr (SMTP Server) with ESMTP id 4K6ssx5N3zz1LQLpD;
+ Mon, 28 Feb 2022 21:48:37 +0100 (CET)
+Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
+ [89.156.196.228])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ (Authenticated sender: ehaouas@noos.fr)
+ by msfrf2629.sfr.fr (SMTP Server) with ESMTPSA;
+ Mon, 28 Feb 2022 21:48:37 +0100 (CET)
+Authentication-Results: sfr.fr; auth=pass (LOGIN) smtp.auth=ehaouas@noos.fr
+From: Elyes Haouas <ehaouas@noos.fr>
+To: grub-devel@gnu.org
+Cc: Elyes Haouas <ehaouas@noos.fr>
+Subject: [PATCH 1/2] grub-core/script/lexer.c: Remove dead increment
+Date: Mon, 28 Feb 2022 21:48:34 +0100
+Message-Id: <20220228204835.66182-1-ehaouas@noos.fr>
+X-Mailer: git-send-email 2.35.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=93.17.128.20; envelope-from=ehaouas@noos.fr;
+ helo=smtp26.services.sfr.fr
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 28 Feb 2022 16:50:59 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,58 +73,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Feb 2022 17:25:13 -0000
+X-List-Received-Date: Mon, 28 Feb 2022 20:48:46 -0000
 
---=-=-=
-Content-Type: text/plain
+The value stored to 'len' is never read
 
-Glenn Washburn <development@efficientek.com> writes:
+Signed-off-by: Elyes Haouas <ehaouas@noos.fr>
+---
+ grub-core/script/lexer.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-> GCC 5.1.0 looks like it came out on April 22, 2015[1] and 5.2 was used
-> in Ubuntu Xenial from 2016 (which is no longer supported). At what
-> point do we bump up the minimum supported version? And doing so
-> wouldn't mean that GRUB can't be compiled with eariler versions of
-> GCC, it just means we don't test that. I also think it would be
-> acceptable to accept patches that fix issues with compiling on GCC
-> versions less than the stated minimum supported version (with in
-> reason and subject to discretion).
->
-> One idea is to update the minimum supported version every release cycle
-> to the lowest GCC version that is about 5 years old (that's artitrary
-> but seems reasonable).
->
-> I'm interested in this because it seems to imply that for the testing
-> system it should do two compilations for every target, one for the
-> munimum supported GCC and one for a somewhat recent version.
-
-I support raising the minimum compiler version.
-
-Looking at https://www.gnu.org/software/gcc/releases.html , a five-year
-proposal would raise to gcc-7.
-
-Be well,
---Robbie
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmIdBWIUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpELMOQ/9FhI27FNlq40iYT6L2YoKgbu+mHZo
-gedmHaKlNe/0ORCE2XJpmUrXSSTPg1qxhtuT0RwFLzLgLuukw+AudC3ikg+zAGBF
-eWEDSDEC7uhmMizODmd6fio7oTTQCUC4nSNZtgMrKOrY9c8IvlGaW64+SsDmBeOK
-wbIzWBvLZcCTbLggJ52BuLPZkSTtpnUuyJseZbkCLD7aundEQXYz7J+eegtCWSVw
-v9AqG7NnHQbhQh6Pg071Q3Ll+06xXl7Nd9G69aK9I4pZSRCAPcr+T2hCJuvZ52LP
-82WR2mFPOWTz+dz9U0rzghGd7evNKyI4JwepqUrrYdvf6piDgz6Qd1bOFVuq1rur
-E1l2Ctoe5meru2D+oS0FOB+FXcTNn1Y5g7Joo9awLYw8EUxFfg3m239X1rLqXHKq
-hsKAhma50Txw94Ez2+Qu/UyuhY7rHpaK5MooyJ6dfIYdkopd9hdlkz9vJYlenLbB
-sCBmIQigSrzD92OhdUrY7Vj0M9BgMQC9xamtF/qSH9HxgrXwqMbJvmixnLC4RdUY
-L1sDBxUqWpJZAEQBVQmDXWJjYfzidNx99PJ5821n11XpSNuTkLcumeHVD3Oi/txb
-5YOYekDvQyU3huiUrf09/BQrk9CDujSWJWDW1omaMBy985z5LI/v3oWw/bTeYtFr
-xeMb+O9VzBFN7js=
-=EORb
------END PGP SIGNATURE-----
---=-=-=--
+diff --git a/grub-core/script/lexer.c b/grub-core/script/lexer.c
+index 52004d059..00f6ef184 100644
+--- a/grub-core/script/lexer.c
++++ b/grub-core/script/lexer.c
+@@ -216,7 +216,6 @@ grub_script_lexer_yywrap (struct grub_parser_param *parserstate,
+       grub_free (line);
+ 
+       line = p;
+-      len = len + plen;
+     }
+ 
+   buffer = yy_scan_string (line, lexerstate->yyscanner);
+-- 
+2.35.1
 
 
