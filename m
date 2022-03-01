@@ -1,35 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nP4Op-00064g-6e
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2022 10:26:51 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:37882)
+	id 1nP4SE-0008Pi-1N
+	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2022 10:30:22 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:38740)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nP4On-00063v-Th
- for grub-devel@gnu.org; Tue, 01 Mar 2022 10:26:49 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:41406)
+ id 1nP4S5-0008Ou-90
+ for grub-devel@gnu.org; Tue, 01 Mar 2022 10:30:19 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:41438)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nP4Om-0007bA-KZ
- for grub-devel@gnu.org; Tue, 01 Mar 2022 10:26:49 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:41648 "EHLO
+ id 1nP4S3-0008Cw-P9
+ for grub-devel@gnu.org; Tue, 01 Mar 2022 10:30:12 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41650 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2134475AbiCAP0j (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 1 Mar 2022 16:26:39 +0100
+ id S2134487AbiCAP3Y (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 1 Mar 2022 16:29:24 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 1 Mar 2022 16:26:37 +0100
+Date: Tue, 1 Mar 2022 16:29:22 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- GRUB development <grub-devel@gnu.org>
-Subject: Re: [PATCH 1/1] commands/efi/lsefisystab: short text
- EFI_IMAGE_SECURITY_DATABASE_GUID
-Message-ID: <20220301152637.q3tsqhg7zpyhaudi@tomti.i.net-space.pl>
-References: <20220301111431.165734-1-heinrich.schuchardt@canonical.com>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2] misc: Fix whitespace formatting
+Message-ID: <20220301152922.mggdvo5pemhhcbra@tomti.i.net-space.pl>
+References: <20220225232710.1087679-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220301111431.165734-1-heinrich.schuchardt@canonical.com>
+In-Reply-To: <20220225232710.1087679-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,20 +48,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Mar 2022 15:26:50 -0000
+X-List-Received-Date: Tue, 01 Mar 2022 15:30:19 -0000
 
-On Tue, Mar 01, 2022 at 12:14:31PM +0100, Heinrich Schuchardt wrote:
-> The EFI_IMAGE_SECURITY_DATABASE_GUID is used for the image execution
-> information table (cf. UEFI specification 2.9, 32.5.3.1 Using The Image
-> Execution Information Table).
->
-> The lsefisystab command is used to display installed EFI configuration
-> tables. Currently it only shows the GUID but not a short text for the
-> table.
->
-> Provide a short text for the EFI_IMAGE_SECURITY_DATABASE_GUID.
->
-> Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+On Fri, Feb 25, 2022 at 05:27:10PM -0600, Glenn Washburn wrote:
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
