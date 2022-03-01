@@ -1,51 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nP3i9-00018U-1r
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2022 09:42:45 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:46194)
+	id 1nP4NX-0004nY-NO
+	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2022 10:25:31 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:37416)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1nP3i6-000150-2U
- for grub-devel@gnu.org; Tue, 01 Mar 2022 09:42:42 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:45143)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1nP3i4-0004A9-10
- for grub-devel@gnu.org; Tue, 01 Mar 2022 09:42:41 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.94) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1nP3hj-0005HX-3n; Tue, 01 Mar 2022 15:42:19 +0100
-Received: from p57bd9552.dip0.t-ipconnect.de ([87.189.149.82]
- helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.94)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1nP3hi-001Y4U-Tm; Tue, 01 Mar 2022 15:42:19 +0100
-Message-ID: <b88a6dd1-ced4-026e-6b0b-2658bcec5937@physik.fu-berlin.de>
-Date: Tue, 1 Mar 2022 15:42:17 +0100
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nP4NW-0004lH-7m
+ for grub-devel@gnu.org; Tue, 01 Mar 2022 10:25:30 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:41375)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nP4NT-0007DR-MI
+ for grub-devel@gnu.org; Tue, 01 Mar 2022 10:25:29 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41644 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1970757AbiCAPZV (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 1 Mar 2022 16:25:21 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 1 Mar 2022 16:25:18 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Peter Jones <pjones@redhat.com>
+Cc: grub-devel@gnu.org, daniel.kiper@oracle.com,
+ Daniel Axtens <dja@axtens.net>, Robbie Harwood <rharwood@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: Re: [PATCH] Retire ChangeLog-2015
+Message-ID: <20220301152518.qbkasuvdihruvgnv@tomti.i.net-space.pl>
+References: <20220225120348.zofuoe4njt4wfrgo@tomti.i.net-space.pl>
+ <20220225162842.574863-1-pjones@redhat.com>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.6.1
-Subject: Re: [PATCH] Fix vlan networking on little-endian systems
-Content-Language: en-US
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Chad Kimes <chkimes@github.com>
-References: <CABTKjswBLKBRNJuM87rSikQSLpoc5PpYrkH4jGmaOsuB+LVP2w@mail.gmail.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-In-Reply-To: <CABTKjswBLKBRNJuM87rSikQSLpoc5PpYrkH4jGmaOsuB+LVP2w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 87.189.149.82
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20220225162842.574863-1-pjones@redhat.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -58,26 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Mar 2022 14:42:42 -0000
+X-List-Received-Date: Tue, 01 Mar 2022 15:25:30 -0000
 
-Hello Chad!
+On Fri, Feb 25, 2022 at 11:28:42AM -0500, Peter Jones wrote:
+> ChangeLog-2015 has been untouched for over 7 years now, and any
+> information in it is purely for historical purposes.  At the same time,
+> grepping for code winds up matching this file quite a bit, almost never
+> accomplishing anything other than cluttering up your grep results.  We
+> don't need this in the main repo, and "git show" will find it if you're
+> looking at the old history of commits on some file.
+>
+> This patch deletes it and the Makefile.am rule to distribute it.
+>
+> The following reviewed-by lines are all from before the Makefile.am
+> change, but I am sure the reviewers will still consider this valid.
+>
+> Signed-off-by: Peter Jones <pjones@redhat.com>
+> Reviewed-by: Daniel Axtens <dja@axtens.net>
+> Reviewed-by: Robbie Harwood <rharwood@redhat.com>
+> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 
-On 3/1/22 15:03, Chad Kimes via Grub-devel wrote:
-> The interface vlantag appears to have never worked on little-endian systems. This small
-> initial patch is mostly to get my feet wet in the GRUB dev process. Once this is accepted,
-> I intend to submit a few more patches that (a) allow vlan configuration via a command from
-> the net module and (b) auto-configure vlan from the UEFI device used for PXE booting.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Could you use git send-email to send in your patches? See this guide, for example. [1]
-
-Adrian
-
-> [1] https://www.freedesktop.org/wiki/Software/PulseAudio/HowToUseGitSendEmail/
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
-
+Daniel
 
