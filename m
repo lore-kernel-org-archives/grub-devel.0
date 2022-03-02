@@ -1,36 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nPVwJ-0002yc-Jp
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 15:51:15 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:42684)
+	id 1nPW2a-0005YQ-1T
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 15:57:44 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:44940)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nPVwH-0002uK-K5
- for grub-devel@gnu.org; Wed, 02 Mar 2022 15:51:13 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:43492)
+ id 1nPW2X-0005Px-Q2
+ for grub-devel@gnu.org; Wed, 02 Mar 2022 15:57:41 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:43499)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nPVwD-0007lo-Mt
- for grub-devel@gnu.org; Wed, 02 Mar 2022 15:51:11 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43160 "EHLO
+ id 1nPW2W-000540-9R
+ for grub-devel@gnu.org; Wed, 02 Mar 2022 15:57:41 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43166 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2134532AbiCBUvF (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 2 Mar 2022 21:51:05 +0100
+ id S1970757AbiCBU5g (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 2 Mar 2022 21:57:36 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 2 Mar 2022 21:51:01 +0100
+Date: Wed, 2 Mar 2022 21:57:34 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
+To: Chad Kimes <chkimes@github.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/3] mm: Export grub_mm_dump and grub_mm_dump_free
-Message-ID: <20220302205101.hcxyzb7sg45kjrn5@tomti.i.net-space.pl>
-References: <cover.1644949742.git.development@efficientek.com>
- <9cb149cfeb82b477df0147e4c35560fb3e15253f.1644949742.git.development@efficientek.com>
- <20220222180339.36tg37h42wy6vqx3@tomti.i.net-space.pl>
- <20220225150457.5f9ccf87@crass-HP-ZBook-15-G2>
+Subject: Re: [PATCH v2] Fix vlan networking on little-endian systems
+Message-ID: <20220302205734.hgknranmbexp3fjs@tomti.i.net-space.pl>
+References: <20220302192122.263829-1-chkimes@github.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220225150457.5f9ccf87@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220302192122.263829-1-chkimes@github.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,32 +48,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2022 20:51:13 -0000
+X-List-Received-Date: Wed, 02 Mar 2022 20:57:42 -0000
 
-On Fri, Feb 25, 2022 at 03:04:57PM -0600, Glenn Washburn wrote:
-> On Tue, 22 Feb 2022 19:03:39 +0100
-> Daniel Kiper <dkiper@net-space.pl> wrote:
+On Wed, Mar 02, 2022 at 02:21:22PM -0500, Chad Kimes via Grub-devel wrote:
+> Vlan configuration seems to have never worked on little-endian systems. This is
+> likely because VLANTAG_IDENTIFIER is not byte-swapped before copying into the
+> net buffer, nor is vlantag. We can resolve this by using grub_cpu_to_be16 and
+> its inverse when copying vlan info to/from the net buffer.
 >
-> > On Tue, Feb 15, 2022 at 12:36:42PM -0600, Glenn Washburn wrote:
-> > > These functions may be useful within modules as well. Export them so that
-> > > modules can use them.
-> >
-> > Though there are no users for these functions today. So, I am not
-> > convinced we should export them.
->
-> How do you know there are no users for these functions today? As I see
+> Signed-off-by: Chad Kimes <chkimes@github.com>
 
-OK, to be precise currently there are no callers in the GRUB source code.
+Thank you for fixing this.
 
-> it, the point of these functions is only for doing memory debugging.
-> They should not be enabled in general use. So no modules should ever
-> use them unconditionally. Also, here they are only export _if_
-> configure was passed --mm-debug or MM_DEBUG is defined, which is never
-> don't by default and likey only done when someone would be more likely
-> to use these functions. I'm not quite following what the concern is.
-
-Sorry, I missed they are exported only conditionally. So, taking into
-account this Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
