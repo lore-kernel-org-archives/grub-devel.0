@@ -1,49 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nPULD-00005r-Qp
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 14:08:51 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:46356)
+	id 1nPULE-00007O-7C
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 14:08:52 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:46360)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPULC-0008V5-C5
+ id 1nPULC-0008Vw-Ti
  for grub-devel@gnu.org; Wed, 02 Mar 2022 14:08:50 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:33056)
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:55906)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPULA-0003Z5-5U
+ id 1nPUL8-0003Yq-Uk
  for grub-devel@gnu.org; Wed, 02 Mar 2022 14:08:50 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1646248127;
+ s=mimecast20190719; t=1646248126;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=yklCsy7S68K40HWX31q4I4PgeITpnklzPGwaDFHdPAY=;
- b=AIqb9rEZl6d4xw8VANGzkVJkBuRBD/JICIFjpFmlF7nPtlnPm/JimFAIv6QAERc4B3uKnJ
- howo5gZUe8rCrFWLgFw6i9I36vnSNQjmqTimBDIA6+pnN0opM32Mk32+wuGy1FuQexuo10
- d37m0kUs5PJ/+eRbUorfHtSoWNvxV/Q=
+ content-transfer-encoding:content-transfer-encoding;
+ bh=Aa55YY6n74ZAFWA10KLuV24Go8e5Er+R4qMhi0sM7nU=;
+ b=cCoKidU2fmH9f0LzpJjBlO4nLRZJU5hdRUECe0oRcWVDmedLY4lif1//3MHQq4cskStMRZ
+ 6k7Sf8bLM+YrFa27cMhVEpqRSAlum9UMtu5f9frW4Sl41mj7CZHE1/zTCI4aQpusAvkbw7
+ uMbLybqF4BaU7KtYjF4Sr8qaBxo4qww=
 Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
  [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-637-vdxAAiGFNs-4XbVGoniJZA-1; Wed, 02 Mar 2022 14:08:46 -0500
-X-MC-Unique: vdxAAiGFNs-4XbVGoniJZA-1
+ us-mta-590-pYwfUA-5Pgaa7gcFOXO6RA-1; Wed, 02 Mar 2022 14:08:41 -0500
+X-MC-Unique: pYwfUA-5Pgaa7gcFOXO6RA-1
 Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
  [10.5.11.11])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 6E9F31006AA5;
- Wed,  2 Mar 2022 19:08:45 +0000 (UTC)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id D92751006AA6;
+ Wed,  2 Mar 2022 19:08:39 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.48.23])
- by smtp.corp.redhat.com (Postfix) with ESMTP id BFBB760BD8;
- Wed,  2 Mar 2022 19:08:44 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 1CDC12B178;
+ Wed,  2 Mar 2022 19:08:34 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
 	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v8 6/6] Handle warnings introduced by updated gnulib
-Date: Wed,  2 Mar 2022 14:08:29 -0500
-Message-Id: <20220302190829.195337-7-rharwood@redhat.com>
-In-Reply-To: <20220302190829.195337-1-rharwood@redhat.com>
-References: <20220302190829.195337-1-rharwood@redhat.com>
+Subject: [PATCH v8 0/6] Update gnulib version and drop most gnulib patches
+Date: Wed,  2 Mar 2022 14:08:23 -0500
+Message-Id: <20220302190829.195337-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
 Authentication-Results: relay.mimecast.com;
@@ -52,7 +49,7 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -28
 X-Spam_score: -2.9
@@ -74,104 +71,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2022 19:08:50 -0000
+X-List-Received-Date: Wed, 02 Mar 2022 19:08:51 -0000
 
-- Fix type of size variable in luks2_verify_key()
-- Avoid redefinition of SIZE_MAX and ATTRIBUTE_ERROR
-- Work around gnulib's int types on older compilers
+Changes this version:
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- config.h.in                       | 5 +++++
- grub-core/disk/luks2.c            | 4 ++--
- grub-core/lib/posix_wrap/limits.h | 6 +++++-
- include/grub/compiler.h           | 4 ++--
- include/grub/list.h               | 2 +-
- 5 files changed, 15 insertions(+), 6 deletions(-)
+- Reorder last two commits so that warning fixes come after the change that
+  introduces them.
+- Fix comment formatting to comply with grub2 style.
 
-diff --git a/config.h.in b/config.h.in
-index d0f4f8609..0fca0597d 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -145,4 +145,9 @@ typedef __UINT_FAST32_TYPE__ uint_fast32_t;
- #    define abort __builtin_trap
- #  endif /* !_GL_INLINE_HEADER_BEGIN */
- 
-+/* gnulib doesn't build cleanly with older compilers. */
-+#  if __GNUC__ < 11
-+_Pragma ("GCC diagnostic ignored \"-Wtype-limits\"")
-+#  endif
-+
- #endif
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index ccfacb63a..bf741d70f 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -390,7 +390,7 @@ luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
- {
-   grub_uint8_t candidate_digest[GRUB_CRYPTODISK_MAX_KEYLEN];
-   grub_uint8_t digest[GRUB_CRYPTODISK_MAX_KEYLEN], salt[GRUB_CRYPTODISK_MAX_KEYLEN];
--  grub_size_t saltlen = sizeof (salt), digestlen = sizeof (digest);
-+  idx_t saltlen = sizeof (salt), digestlen = sizeof (digest);
-   const gcry_md_spec_t *hash;
-   gcry_err_code_t gcry_ret;
- 
-@@ -429,7 +429,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
-   grub_uint8_t area_key[GRUB_CRYPTODISK_MAX_KEYLEN];
-   grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
-   grub_uint8_t *split_key = NULL;
--  grub_size_t saltlen = sizeof (salt);
-+  idx_t saltlen = sizeof (salt);
-   char cipher[32], *p;
-   const gcry_md_spec_t *hash;
-   gcry_err_code_t gcry_ret;
-diff --git a/grub-core/lib/posix_wrap/limits.h b/grub-core/lib/posix_wrap/limits.h
-index 7217138ff..26918c8a0 100644
---- a/grub-core/lib/posix_wrap/limits.h
-+++ b/grub-core/lib/posix_wrap/limits.h
-@@ -25,7 +25,11 @@
- #define USHRT_MAX GRUB_USHRT_MAX
- #define UINT_MAX GRUB_UINT_MAX
- #define ULONG_MAX GRUB_ULONG_MAX
--#define SIZE_MAX GRUB_SIZE_MAX
-+
-+/* gnulib also defines this type */
-+#ifndef SIZE_MAX
-+#  define SIZE_MAX GRUB_SIZE_MAX
-+#endif
- 
- #define SCHAR_MIN GRUB_SCHAR_MIN
- #define SCHAR_MAX GRUB_SCHAR_MAX
-diff --git a/include/grub/compiler.h b/include/grub/compiler.h
-index 8f3be3ae7..0c5519387 100644
---- a/include/grub/compiler.h
-+++ b/include/grub/compiler.h
-@@ -30,10 +30,10 @@
- 
- /* Does this compiler support compile-time error attributes? */
- #if GNUC_PREREQ(4,3)
--#  define ATTRIBUTE_ERROR(msg) \
-+#  define GRUB_ATTRIBUTE_ERROR(msg) \
- 	__attribute__ ((__error__ (msg)))
- #else
--#  define ATTRIBUTE_ERROR(msg) __attribute__ ((noreturn))
-+#  define GRUB_ATTRIBUTE_ERROR(msg) __attribute__ ((noreturn))
- #endif
- 
- #if GNUC_PREREQ(4,4)
-diff --git a/include/grub/list.h b/include/grub/list.h
-index b13acb962..21f4b4b44 100644
---- a/include/grub/list.h
-+++ b/include/grub/list.h
-@@ -40,7 +40,7 @@ void EXPORT_FUNC(grub_list_remove) (grub_list_t item);
- 
- static inline void *
- grub_bad_type_cast_real (int line, const char *file)
--     ATTRIBUTE_ERROR ("bad type cast between incompatible grub types");
-+     GRUB_ATTRIBUTE_ERROR ("bad type cast between incompatible grub types");
- 
- static inline void *
- grub_bad_type_cast_real (int line, const char *file)
+No functional code changes.
+
+Be well,
+--Robbie
+
+Robbie Harwood (6):
+  Use visual indentation in config.h.in
+  Where present, ensure config-util.h precedes config.h
+  Drop gnulib fix-base64.patch
+  Drop gnulib no-abort.patch
+  Update gnulib version and drop most gnulib patches
+  Handle warnings introduced by updated gnulib
+
+ INSTALL                                       |   4 +-
+ bootstrap                                     | 319 ++++++++++--------
+ bootstrap.conf                                |  23 +-
+ conf/Makefile.extra-dist                      |   8 -
+ config.h.in                                   | 142 ++++++--
+ configure.ac                                  |   2 +-
+ grub-core/Makefile.core.def                   |   3 +
+ grub-core/disk/host.c                         |   2 +-
+ grub-core/disk/luks2.c                        |   4 +-
+ grub-core/gensymlist.sh                       |   1 +
+ grub-core/kern/emu/argp_common.c              |   2 +-
+ grub-core/kern/emu/main.c                     |   2 +-
+ grub-core/lib/gnulib-patches/fix-base64.patch |  21 --
+ .../lib/gnulib-patches/fix-null-deref.patch   |  13 -
+ .../gnulib-patches/fix-null-state-deref.patch |  12 -
+ .../fix-regcomp-uninit-token.patch            |  15 -
+ .../fix-regexec-null-deref.patch              |  12 -
+ .../gnulib-patches/fix-uninit-structure.patch |  11 -
+ .../lib/gnulib-patches/fix-unused-value.patch |  14 -
+ grub-core/lib/gnulib-patches/no-abort.patch   |  26 --
+ grub-core/lib/posix_wrap/limits.h             |   6 +-
+ grub-core/lib/posix_wrap/sys/types.h          |   7 +-
+ grub-core/lib/xzembed/xz.h                    |   5 +-
+ grub-core/osdep/aros/config.c                 |   2 +-
+ grub-core/osdep/basic/emunet.c                |   2 +-
+ grub-core/osdep/basic/init.c                  |   2 +-
+ grub-core/osdep/haiku/getroot.c               |   2 +-
+ grub-core/osdep/linux/emunet.c                |   2 +-
+ grub-core/osdep/unix/config.c                 |   2 +-
+ grub-core/osdep/unix/cputime.c                |   2 +-
+ grub-core/osdep/unix/dl.c                     |   2 +-
+ grub-core/osdep/unix/emuconsole.c             |   2 +-
+ grub-core/osdep/unix/getroot.c                |   2 +-
+ grub-core/osdep/windows/config.c              |   2 +-
+ grub-core/osdep/windows/cputime.c             |   2 +-
+ grub-core/osdep/windows/dl.c                  |   2 +-
+ grub-core/osdep/windows/emuconsole.c          |   2 +-
+ grub-core/osdep/windows/init.c                |   2 +-
+ include/grub/compiler.h                       |   4 +-
+ include/grub/list.h                           |   2 +-
+ 40 files changed, 347 insertions(+), 343 deletions(-)
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-null-deref.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-null-state-deref.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-uninit-structure.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/fix-unused-value.patch
+ delete mode 100644 grub-core/lib/gnulib-patches/no-abort.patch
+
 -- 
 2.34.1
 
