@@ -1,67 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nPULR-0000fd-Iz
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 14:09:05 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:46388)
+	id 1nPUY2-0000pd-ND
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 14:22:07 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:49810)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPULP-0000ZR-Pm
- for grub-devel@gnu.org; Wed, 02 Mar 2022 14:09:03 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:52088)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPULK-0003a4-5P
- for grub-devel@gnu.org; Wed, 02 Mar 2022 14:09:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1646248137;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=yFbdMH2UgdyuwIt+m+0GhkAhzzS42buNuRuD6DhoC9k=;
- b=MUwjMmKmEMDj6I0kg01IJIGgZqezlJ/v7U3p57mfvfsEpVzuK4iacVzfXx73ugYdThiXKQ
- WhUaugdtrSHiK0+L6xCRjqZr55Dwz52Is1YUGSin1lG5WKV3v3h9B3hW6gj6eMIEkE/45x
- WLawLDFDCAG2GVHRuswiWcer9o8ZqiQ=
-Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
- [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-549-g8nh0-iYNZm1CXHwJtjrXQ-1; Wed, 02 Mar 2022 14:08:45 -0500
-X-MC-Unique: g8nh0-iYNZm1CXHwJtjrXQ-1
-Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
- [10.5.11.11])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 86A51801AFE;
- Wed,  2 Mar 2022 19:08:44 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.48.23])
- by smtp.corp.redhat.com (Postfix) with ESMTP id C3BB560BD8;
- Wed,  2 Mar 2022 19:08:43 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <chkimes@github.com>)
+ id 1nPUXu-0000mk-FO
+ for grub-devel@gnu.org; Wed, 02 Mar 2022 14:21:59 -0500
+Received: from [2607:f8b0:4864:20::f36] (port=33444
+ helo=mail-qv1-xf36.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <chkimes@github.com>)
+ id 1nPUXq-0002UT-Pv
+ for grub-devel@gnu.org; Wed, 02 Mar 2022 14:21:57 -0500
+Received: by mail-qv1-xf36.google.com with SMTP id f4so1966052qvd.0
+ for <grub-devel@gnu.org>; Wed, 02 Mar 2022 11:21:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com; s=google;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=7SHdCmy7wzZ9aH4LpNzNChnokMRry0fnXz5A0b76c5g=;
+ b=S4iUsS6iLYA42SXDU8MOcblh1VLlfmDI7zokhvNccsy7+wN73KZ6yAaAD1bRF7eUn4
+ CTeDjZdzEwgV1mIFALbQKRxyKm4IfmL0YL4Wr3b4GRdbpKiifG7SmI+M750q/3Obrrde
+ f5SQN/Ti+xuWcwEDEDScvUVZmfkVGXMTjRasPOceEB2MloSuA1GVw+jXtZzoE9tN6CVA
+ lEAmMkP32msCq4Z08g11SlxDcPRrazPLwkfhKUXwy3OQhrjhGq84hUgHwyOxhTev20hq
+ 3UTpyddCZcZcLH7kL5k9gGvD+px6o/Zr/E1gfurxxMSPnmID9CVjzDHk9s+HwPk/9VDQ
+ IkIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=7SHdCmy7wzZ9aH4LpNzNChnokMRry0fnXz5A0b76c5g=;
+ b=TkA/e33J2uLpwlCFgbI/KBtqhgg+3Xht2HyiJuLElkfAne0Oddyh0ITSnV1mOmmiDW
+ jrswOz0fDA6HqA5l0tk3xi8WJyBgjjX0IO3CUln3wy8TvRnPCka23dQ5NhG1yIf7Fz5P
+ eQ60enaN5Rv3t1UmDRRS0ObRmpLj57xm8O54uqwn5RcOg21dWKPsBn94is3/tyIh3/+J
+ T5I+sdk80tA1v1+pnLXxZFFcaU/kmX+JB4IqY2x+pExnpGsFX8Ti3iTj7z7pG5sJQ1ue
+ EEcEDXKnVrnBXM6HPqJSyE5iOhijprfdTO6taB3eg6c8Nvch13HRT7YHf8G3z3MM1Kth
+ Q7Og==
+X-Gm-Message-State: AOAM533N2xqX9NsIMrBi3OjtC02DK05WIywyH/HaOxpdyw6QHxs2cZP5
+ 25eWo2ekWPOCoc59vRiurj0mxn6jka/4Gn3oA25B5g4GMiRiFOWNRyM5ORAo7AaA3q/PfRk+Hdc
+ 6+opXQzZ8fDNauf1jQ88/jQcGo8ko9LJy4CTwnR7Deh68duXE6nH/aXFfvAkV0Q==
+X-Google-Smtp-Source: ABdhPJyoZK4P3b1IGDqXnLpw8O6RpTxfUEX1m5ChujYcM+wR/FhhKWyyrUx2B/85738wG6goN1DYdg==
+X-Received: by 2002:a05:6214:c8f:b0:433:2afd:78e with SMTP id
+ r15-20020a0562140c8f00b004332afd078emr10254453qvr.27.1646248913000; 
+ Wed, 02 Mar 2022 11:21:53 -0800 (PST)
+Received: from a-Virtual-Machine.mshome.net ([136.56.89.57])
+ by smtp.gmail.com with ESMTPSA id
+ w1-20020a05620a094100b00648e56836ffsm8186181qkw.82.2022.03.02.11.21.52
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Mar 2022 11:21:52 -0800 (PST)
+From: Chad Kimes <chkimes@github.com>
 To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl,
-	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v8 5/6] Update gnulib version and drop most gnulib patches
-Date: Wed,  2 Mar 2022 14:08:28 -0500
-Message-Id: <20220302190829.195337-6-rharwood@redhat.com>
-In-Reply-To: <20220302190829.195337-1-rharwood@redhat.com>
-References: <20220302190829.195337-1-rharwood@redhat.com>
+Cc: Chad Kimes <chkimes@github.com>
+Subject: [PATCH v2] Fix vlan networking on little-endian systems
+Date: Wed,  2 Mar 2022 14:21:22 -0500
+Message-Id: <20220302192122.263829-1-chkimes@github.com>
+X-Mailer: git-send-email 2.25.1
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
-X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f36
+ (failed)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f36;
+ envelope-from=chkimes@github.com; helo=mail-qv1-xf36.google.com
+X-Spam_score_int: -6
+X-Spam_score: -0.7
+X-Spam_bar: /
+X-Spam_report: (-0.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -74,771 +80,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2022 19:09:04 -0000
+X-List-Received-Date: Wed, 02 Mar 2022 19:22:03 -0000
 
-In addition to the changes carried in our gnulib patches, several
-Coverity and code hygiene fixes that were previously downstream are also
-included in this 3-year gnulib increment.
+Vlan configuration seems to have never worked on little-endian systems. This is
+likely because VLANTAG_IDENTIFIER is not byte-swapped before copying into the
+net buffer, nor is vlantag. We can resolve this by using grub_cpu_to_be16 and
+its inverse when copying vlan info to/from the net buffer.
 
-Unfortunately, fix-width.patch is retained.
-
-Bump minimum autoconf version from 2.63 to 2.64 and automake from 1.11
-to 1.14, as required by gnulib.
-
-Sync bootstrap script itself with gnulib.
-
-Update regexp module for new dynarray dependency.
-
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+Signed-off-by: Chad Kimes <chkimes@github.com>
 ---
- INSTALL                                       |   4 +-
- bootstrap                                     | 319 ++++++++++--------
- bootstrap.conf                                |  22 +-
- conf/Makefile.extra-dist                      |   6 -
- config.h.in                                   |  67 ++++
- configure.ac                                  |   2 +-
- grub-core/Makefile.core.def                   |   3 +
- .../lib/gnulib-patches/fix-null-deref.patch   |  13 -
- .../gnulib-patches/fix-null-state-deref.patch |  12 -
- .../fix-regcomp-uninit-token.patch            |  15 -
- .../fix-regexec-null-deref.patch              |  12 -
- .../gnulib-patches/fix-uninit-structure.patch |  11 -
- .../lib/gnulib-patches/fix-unused-value.patch |  14 -
- 13 files changed, 266 insertions(+), 234 deletions(-)
- delete mode 100644 grub-core/lib/gnulib-patches/fix-null-deref.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-null-state-deref.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-uninit-structure.patch
- delete mode 100644 grub-core/lib/gnulib-patches/fix-unused-value.patch
+ grub-core/net/ethernet.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/INSTALL b/INSTALL
-index a64f63723..6aee8a120 100644
---- a/INSTALL
-+++ b/INSTALL
-@@ -47,8 +47,8 @@ If you use a development snapshot or want to hack on GRUB you may
- need the following.
+diff --git a/grub-core/net/ethernet.c b/grub-core/net/ethernet.c
+index 4d7ceed6f..a9906338c 100644
+--- a/grub-core/net/ethernet.c
++++ b/grub-core/net/ethernet.c
+@@ -58,7 +58,7 @@ send_ethernet_packet (struct grub_net_network_level_interface *inf,
+   struct etherhdr *eth;
+   grub_err_t err;
+   grub_uint8_t etherhdr_size;
+-  grub_uint16_t vlantag_id = VLANTAG_IDENTIFIER;
++  grub_uint16_t vlantag_id = grub_cpu_to_be16_compile_time (VLANTAG_IDENTIFIER);
  
- * Python 3 (NOTE: python 2.6 should still work, but it's not tested)
--* Autoconf 2.63 or later
--* Automake 1.11 or later
-+* Autoconf 2.64 or later
-+* Automake 1.14 or later
+   etherhdr_size = sizeof (*eth);
+   COMPILE_TIME_ASSERT (sizeof (*eth) + 4 < GRUB_NET_MAX_LINK_HEADER_SIZE);
+@@ -93,8 +93,9 @@ send_ethernet_packet (struct grub_net_network_level_interface *inf,
+                    (char *) nb->data + etherhdr_size - 6, 2);
  
- Your distro may package cross-compiling toolchains such as the following
- incomplete list on Debian: gcc-aarch64-linux-gnu, gcc-arm-linux-gnueabihf,
-diff --git a/bootstrap b/bootstrap
-index 5b08e7e2d..dc2238f4a 100755
---- a/bootstrap
-+++ b/bootstrap
-@@ -1,10 +1,10 @@
- #! /bin/sh
- # Print a version string.
--scriptversion=2019-01-04.17; # UTC
-+scriptversion=2022-01-26.05; # UTC
+       /* Add the tag in the middle */
++      grub_uint16_t vlan = grub_cpu_to_be16 (inf->vlantag);
+       grub_memcpy ((char *) nb->data + etherhdr_size - 6, &vlantag_id, 2);
+-      grub_memcpy ((char *) nb->data + etherhdr_size - 4, (char *) &(inf->vlantag), 2);
++      grub_memcpy ((char *) nb->data + etherhdr_size - 4, &vlan, 2);
+     }
  
- # Bootstrap this package from checked-out sources.
- 
--# Copyright (C) 2003-2019 Free Software Foundation, Inc.
-+# Copyright (C) 2003-2022 Free Software Foundation, Inc.
- 
- # This program is free software: you can redistribute it and/or modify
- # it under the terms of the GNU General Public License as published by
-@@ -47,7 +47,7 @@ PERL="${PERL-perl}"
- 
- me=$0
- 
--default_gnulib_url=git://git.sv.gnu.org/gnulib
-+default_gnulib_url=https://git.savannah.gnu.org/git/gnulib.git
- 
- usage() {
-   cat <<EOF
-@@ -71,7 +71,9 @@ Options:
-  --no-git                 do not use git to update gnulib.  Requires that
-                           --gnulib-srcdir point to a correct gnulib snapshot
-  --skip-po                do not download po files
--
-+EOF
-+  bootstrap_print_option_usage_hook
-+  cat <<EOF
- If the file $me.conf exists in the same directory as this script, its
- contents are read as shell variables to configure the bootstrap.
- 
-@@ -113,6 +115,12 @@ Running without arguments will suffice in most cases.
- EOF
- }
- 
-+copyright_year=`echo "$scriptversion" | sed -e 's/[^0-9].*//'`
-+copyright="Copyright (C) ${copyright_year} Free Software Foundation, Inc.
-+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
-+This is free software: you are free to change and redistribute it.
-+There is NO WARRANTY, to the extent permitted by law."
-+
- # warnf_ FORMAT-STRING ARG1...
- warnf_ ()
- {
-@@ -154,6 +162,18 @@ gnulib_files=
- : ${AUTOPOINT=autopoint}
- : ${AUTORECONF=autoreconf}
- 
-+# A function to be called for each unrecognized option.  Returns 0 if
-+# the option in $1 has been processed by the function.  Returns 1 if
-+# the option has not been processed by the function.  Override it via
-+# your own definition in bootstrap.conf
-+
-+bootstrap_option_hook() { return 1; }
-+
-+# A function to be called in order to print the --help information
-+# corresponding to user-defined command-line options.
-+
-+bootstrap_print_option_usage_hook() { :; }
-+
- # A function to be called right after gnulib-tool is run.
- # Override it via your own definition in bootstrap.conf.
- bootstrap_post_import_hook() { :; }
-@@ -166,11 +186,11 @@ bootstrap_epilogue() { :; }
- # specified directory.  Fill in the first %s with the destination
- # directory and the second with the domain name.
- po_download_command_format=\
--"wget --mirror --level=1 -nd -q -A.po -P '%s' \
-+"wget --mirror --level=1 -nd -nv -A.po -P '%s' \
-  https://translationproject.org/latest/%s/"
- 
- # Prefer a non-empty tarname (4th argument of AC_INIT if given), else
--# fall back to the package name (1st argument with munging)
-+# fall back to the package name (1st argument with munging).
- extract_package_name='
-   /^AC_INIT(\[*/{
-      s///
-@@ -187,8 +207,11 @@ extract_package_name='
-      p
-   }
- '
--package=$(sed -n "$extract_package_name" configure.ac) \
--  || die 'cannot find package name in configure.ac'
-+package=$(${AUTOCONF:-autoconf} --trace AC_INIT:\$4 configure.ac 2>/dev/null)
-+if test -z "$package"; then
-+  package=$(sed -n "$extract_package_name" configure.ac) \
-+      || die 'cannot find package name in configure.ac'
-+fi
- gnulib_name=lib$package
- 
- build_aux=build-aux
-@@ -290,62 +313,6 @@ find_tool ()
-   eval "export $find_tool_envvar"
- }
- 
--# Override the default configuration, if necessary.
--# Make sure that bootstrap.conf is sourced from the current directory
--# if we were invoked as "sh bootstrap".
--case "$0" in
--  */*) test -r "$0.conf" && . "$0.conf" ;;
--  *) test -r "$0.conf" && . ./"$0.conf" ;;
--esac
--
--if test "$vc_ignore" = auto; then
--  vc_ignore=
--  test -d .git && vc_ignore=.gitignore
--  test -d CVS && vc_ignore="$vc_ignore .cvsignore"
--fi
--
--if test x"$gnulib_modules$gnulib_files$gnulib_extra_files" = x; then
--  use_gnulib=false
--else
--  use_gnulib=true
--fi
--
--# Translate configuration into internal form.
--
--# Parse options.
--
--for option
--do
--  case $option in
--  --help)
--    usage
--    exit;;
--  --gnulib-srcdir=*)
--    GNULIB_SRCDIR=${option#--gnulib-srcdir=};;
--  --skip-po)
--    SKIP_PO=t;;
--  --force)
--    checkout_only_file=;;
--  --copy)
--    copy=true;;
--  --bootstrap-sync)
--    bootstrap_sync=true;;
--  --no-bootstrap-sync)
--    bootstrap_sync=false;;
--  --no-git)
--    use_git=false;;
--  *)
--    die "$option: unknown option";;
--  esac
--done
--
--$use_git || test -d "$GNULIB_SRCDIR" \
--  || die "Error: --no-git requires --gnulib-srcdir"
--
--if test -n "$checkout_only_file" && test ! -r "$checkout_only_file"; then
--  die "Bootstrapping from a non-checked-out distribution is risky."
--fi
--
- # Strip blank and comment lines to leave significant entries.
- gitignore_entries() {
-   sed '/^#/d; /^$/d' "$@"
-@@ -387,6 +354,137 @@ insert_vc_ignore() {
-   insert_if_absent "$vc_ignore_file" "$pattern"
- }
- 
-+symlink_to_dir()
-+{
-+  src=$1/$2
-+  dst=${3-$2}
-+
-+  test -f "$src" && {
-+
-+    # If the destination directory doesn't exist, create it.
-+    # This is required at least for "lib/uniwidth/cjk.h".
-+    dst_dir=$(dirname "$dst")
-+    if ! test -d "$dst_dir"; then
-+      mkdir -p "$dst_dir"
-+
-+      # If we've just created a directory like lib/uniwidth,
-+      # tell version control system(s) it's ignorable.
-+      # FIXME: for now, this does only one level
-+      parent=$(dirname "$dst_dir")
-+      for dot_ig in x $vc_ignore; do
-+        test $dot_ig = x && continue
-+        ig=$parent/$dot_ig
-+        insert_vc_ignore $ig "${dst_dir##*/}"
-+      done
-+    fi
-+
-+    if $copy; then
-+      {
-+        test ! -h "$dst" || {
-+          echo "$me: rm -f $dst" &&
-+          rm -f "$dst"
-+        }
-+      } &&
-+      test -f "$dst" &&
-+      cmp -s "$src" "$dst" || {
-+        echo "$me: cp -fp $src $dst" &&
-+        cp -fp "$src" "$dst"
-+      }
-+    else
-+      # Leave any existing symlink alone, if it already points to the source,
-+      # so that broken build tools that care about symlink times
-+      # aren't confused into doing unnecessary builds.  Conversely, if the
-+      # existing symlink's timestamp is older than the source, make it afresh,
-+      # so that broken tools aren't confused into skipping needed builds.  See
-+      # <https://lists.gnu.org/r/bug-gnulib/2011-05/msg00326.html>.
-+      test -h "$dst" &&
-+      src_ls=$(ls -diL "$src" 2>/dev/null) && set $src_ls && src_i=$1 &&
-+      dst_ls=$(ls -diL "$dst" 2>/dev/null) && set $dst_ls && dst_i=$1 &&
-+      test "$src_i" = "$dst_i" &&
-+      both_ls=$(ls -dt "$src" "$dst") &&
-+      test "X$both_ls" = "X$dst$nl$src" || {
-+        dot_dots=
-+        case $src in
-+        /*) ;;
-+        *)
-+          case /$dst/ in
-+          *//* | */../* | */./* | /*/*/*/*/*/)
-+             die "invalid symlink calculation: $src -> $dst";;
-+          /*/*/*/*/)    dot_dots=../../../;;
-+          /*/*/*/)      dot_dots=../../;;
-+          /*/*/)        dot_dots=../;;
-+          esac;;
-+        esac
-+
-+        echo "$me: ln -fs $dot_dots$src $dst" &&
-+        ln -fs "$dot_dots$src" "$dst"
-+      }
-+    fi
-+  }
-+}
-+
-+# Override the default configuration, if necessary.
-+# Make sure that bootstrap.conf is sourced from the current directory
-+# if we were invoked as "sh bootstrap".
-+case "$0" in
-+  */*) test -r "$0.conf" && . "$0.conf" ;;
-+  *) test -r "$0.conf" && . ./"$0.conf" ;;
-+esac
-+
-+if test "$vc_ignore" = auto; then
-+  vc_ignore=
-+  test -d .git && vc_ignore=.gitignore
-+  test -d CVS && vc_ignore="$vc_ignore .cvsignore"
-+fi
-+
-+if test x"$gnulib_modules$gnulib_files$gnulib_extra_files" = x; then
-+  use_gnulib=false
-+else
-+  use_gnulib=true
-+fi
-+
-+# Translate configuration into internal form.
-+
-+# Parse options.
-+
-+for option
-+do
-+  case $option in
-+  --help)
-+    usage
-+    exit;;
-+  --version)
-+    set -e
-+    echo "bootstrap $scriptversion"
-+    echo "$copyright"
-+    exit 0
-+    ;;
-+  --gnulib-srcdir=*)
-+    GNULIB_SRCDIR=${option#--gnulib-srcdir=};;
-+  --skip-po)
-+    SKIP_PO=t;;
-+  --force)
-+    checkout_only_file=;;
-+  --copy)
-+    copy=true;;
-+  --bootstrap-sync)
-+    bootstrap_sync=true;;
-+  --no-bootstrap-sync)
-+    bootstrap_sync=false;;
-+  --no-git)
-+    use_git=false;;
-+  *)
-+    bootstrap_option_hook $option || die "$option: unknown option";;
-+  esac
-+done
-+
-+$use_git || test -d "$GNULIB_SRCDIR" \
-+  || die "Error: --no-git requires --gnulib-srcdir"
-+
-+if test -n "$checkout_only_file" && test ! -r "$checkout_only_file"; then
-+  die "Bootstrapping from a non-checked-out distribution is risky."
-+fi
-+
- # Die if there is no AC_CONFIG_AUX_DIR($build_aux) line in configure.ac.
- found_aux_dir=no
- grep '^[	 ]*AC_CONFIG_AUX_DIR(\['"$build_aux"'\])' configure.ac \
-@@ -665,9 +763,25 @@ if $use_gnulib; then
-       shallow=
-       if test -z "$GNULIB_REVISION"; then
-         git clone -h 2>&1 | grep -- --depth > /dev/null && shallow='--depth 2'
-+        git clone $shallow ${GNULIB_URL:-$default_gnulib_url} "$gnulib_path" \
-+          || cleanup_gnulib
-+      else
-+        git fetch -h 2>&1 | grep -- --depth > /dev/null && shallow='--depth 2'
-+        mkdir -p "$gnulib_path"
-+        # Only want a shallow checkout of $GNULIB_REVISION, but git does not
-+        # support cloning by commit hash. So attempt a shallow fetch by commit
-+        # hash to minimize the amount of data downloaded and changes needed to
-+        # be processed, which can drastically reduce download and processing
-+        # time for checkout. If the fetch by commit fails, a shallow fetch can
-+        # not be performed because we do not know what the depth of the commit
-+        # is without fetching all commits. So fallback to fetching all commits.
-+        git -C "$gnulib_path" init
-+        git -C "$gnulib_path" remote add origin ${GNULIB_URL:-$default_gnulib_url}
-+        git -C "$gnulib_path" fetch $shallow origin "$GNULIB_REVISION" \
-+          || git -C "$gnulib_path" fetch origin \
-+          || cleanup_gnulib
-+        git -C "$gnulib_path" reset --hard FETCH_HEAD
-       fi
--      git clone $shallow ${GNULIB_URL:-$default_gnulib_url} "$gnulib_path" \
--        || cleanup_gnulib
- 
-       trap - 1 2 13 15
-     fi
-@@ -784,75 +898,6 @@ case $SKIP_PO in
-   fi;;
- esac
- 
--symlink_to_dir()
--{
--  src=$1/$2
--  dst=${3-$2}
--
--  test -f "$src" && {
--
--    # If the destination directory doesn't exist, create it.
--    # This is required at least for "lib/uniwidth/cjk.h".
--    dst_dir=$(dirname "$dst")
--    if ! test -d "$dst_dir"; then
--      mkdir -p "$dst_dir"
--
--      # If we've just created a directory like lib/uniwidth,
--      # tell version control system(s) it's ignorable.
--      # FIXME: for now, this does only one level
--      parent=$(dirname "$dst_dir")
--      for dot_ig in x $vc_ignore; do
--        test $dot_ig = x && continue
--        ig=$parent/$dot_ig
--        insert_vc_ignore $ig "${dst_dir##*/}"
--      done
--    fi
--
--    if $copy; then
--      {
--        test ! -h "$dst" || {
--          echo "$me: rm -f $dst" &&
--          rm -f "$dst"
--        }
--      } &&
--      test -f "$dst" &&
--      cmp -s "$src" "$dst" || {
--        echo "$me: cp -fp $src $dst" &&
--        cp -fp "$src" "$dst"
--      }
--    else
--      # Leave any existing symlink alone, if it already points to the source,
--      # so that broken build tools that care about symlink times
--      # aren't confused into doing unnecessary builds.  Conversely, if the
--      # existing symlink's timestamp is older than the source, make it afresh,
--      # so that broken tools aren't confused into skipping needed builds.  See
--      # <https://lists.gnu.org/r/bug-gnulib/2011-05/msg00326.html>.
--      test -h "$dst" &&
--      src_ls=$(ls -diL "$src" 2>/dev/null) && set $src_ls && src_i=$1 &&
--      dst_ls=$(ls -diL "$dst" 2>/dev/null) && set $dst_ls && dst_i=$1 &&
--      test "$src_i" = "$dst_i" &&
--      both_ls=$(ls -dt "$src" "$dst") &&
--      test "X$both_ls" = "X$dst$nl$src" || {
--        dot_dots=
--        case $src in
--        /*) ;;
--        *)
--          case /$dst/ in
--          *//* | */../* | */./* | /*/*/*/*/*/)
--             die "invalid symlink calculation: $src -> $dst";;
--          /*/*/*/*/)    dot_dots=../../../;;
--          /*/*/*/)      dot_dots=../../;;
--          /*/*/)        dot_dots=../;;
--          esac;;
--        esac
--
--        echo "$me: ln -fs $dot_dots$src $dst" &&
--        ln -fs "$dot_dots$src" "$dst"
--      }
--    fi
--  }
--}
--
- version_controlled_file() {
-   parent=$1
-   file=$2
-@@ -970,7 +1015,7 @@ bootstrap_post_import_hook \
- # Uninitialized submodules are listed with an initial dash.
- if $use_git && git submodule | grep '^-' >/dev/null; then
-   die "some git submodules are not initialized. "     \
--      "Run 'git submodule init' and bootstrap again."
-+      "Run 'git submodule update --init' and bootstrap again."
- fi
- 
- # Remove any dangling symlink matching "*.m4" or "*.[ch]" in some
-@@ -1064,7 +1109,7 @@ bootstrap_epilogue
- 
- echo "$0: done.  Now you can run './configure'."
- 
--# Local variables:
-+# Local Variables:
- # eval: (add-hook 'before-save-hook 'time-stamp)
- # time-stamp-start: "scriptversion="
- # time-stamp-format: "%:y-%02m-%02d.%02H"
-diff --git a/bootstrap.conf b/bootstrap.conf
-index 71acbeeb1..64ea9bcb5 100644
---- a/bootstrap.conf
-+++ b/bootstrap.conf
-@@ -1,6 +1,6 @@
- # Bootstrap configuration.
- 
--# Copyright (C) 2006-2019 Free Software Foundation, Inc.
-+# Copyright (C) 2006-2022 Free Software Foundation, Inc.
- 
- # This program is free software: you can redistribute it and/or modify
- # it under the terms of the GNU General Public License as published by
-@@ -16,11 +16,10 @@
- # along with this program.  If not, see <https://www.gnu.org/licenses/>.
- 
- 
--GNULIB_REVISION=d271f868a8df9bbec29049d01e056481b7a1a263
-+GNULIB_REVISION=9f48fb992a3d7e96610c4ce8be969cff2d61a01b
- 
- # gnulib modules used by this package.
--# mbswidth is used by gnulib-fix-width.diff's changes to argp rather than
--# directly.
-+# mbswidth is used by fix-width.diff's changes to argp rather than directly.
- gnulib_modules="
-   argp
-   base64
-@@ -67,8 +66,8 @@ SKIP_PO=t
- 
- # Build prerequisites
- buildreq="\
--autoconf   2.63
--automake   1.11
-+autoconf   2.64
-+automake   1.14
- gettext    0.18.3
- git        1.5.5
- patch      -
-@@ -81,11 +80,12 @@ cp -a INSTALL INSTALL.grub
- 
- bootstrap_post_import_hook () {
-   set -e
--  for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
--      fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width; do
--    patch -d grub-core/lib/gnulib -p2 \
--      < "grub-core/lib/gnulib-patches/$patchname.patch"
--  done
-+
-+  # Instead of patching our gnulib and therefore maintaining a fork, submit
-+  # changes to gnulib and update the hash above when they've merged.  Do not
-+  # add new patches here.
-+  patch -d grub-core/lib/gnulib -p2 < grub-core/lib/gnulib-patches/fix-width.patch
-+
-   for patchname in \
-       0001-Support-POTFILES-shell \
-       0002-Handle-gettext_printf-shell-function \
-diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index 4ddc3c8f7..5e7126f98 100644
---- a/conf/Makefile.extra-dist
-+++ b/conf/Makefile.extra-dist
-@@ -28,12 +28,6 @@ EXTRA_DIST += grub-core/gensymlist.sh
- EXTRA_DIST += grub-core/genemuinit.sh
- EXTRA_DIST += grub-core/genemuinitheader.sh
- 
--EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-deref.patch
--EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-state-deref.patch
--EXTRA_DIST += grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
--EXTRA_DIST += grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
--EXTRA_DIST += grub-core/lib/gnulib-patches/fix-uninit-structure.patch
--EXTRA_DIST += grub-core/lib/gnulib-patches/fix-unused-value.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-width.patch
- 
- EXTRA_DIST += grub-core/lib/libgcrypt
-diff --git a/config.h.in b/config.h.in
-index 209e27449..d0f4f8609 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -65,7 +65,74 @@
- #  define _GNU_SOURCE 1
- 
- #  ifndef _GL_INLINE_HEADER_BEGIN
-+/*
-+ * gnulib gets configured against the host, not the target, and the rest of
-+ * our buildsystem works around that.  This is difficult to avoid as gnulib's
-+ * detection requires a more capable system than our target.  Instead, we
-+ * reach in and set values appropriately - intentionally setting more than the
-+ * bare minimum.  If, when updating gnulib, something breaks, there's probably
-+ * a change needed here or in grub-core/Makefile.core.def.
-+ */
-+#    define SIZE_MAX ((size_t) -1)
-+#    define _GL_ATTRIBUTE_ALLOC_SIZE(args) \
-+    __attribute__ ((__alloc_size__ args))
-+#    define _GL_ATTRIBUTE_ALWAYS_INLINE __attribute__ ((__always_inline__))
-+#    define _GL_ATTRIBUTE_ARTIFICIAL __attribute__ ((__artificial__))
-+#    define _GL_ATTRIBUTE_COLD __attribute__ ((cold))
- #    define _GL_ATTRIBUTE_CONST __attribute__ ((const))
-+#    define _GL_ATTRIBUTE_DEALLOC(f, i) __attribute ((__malloc__ (f, i)))
-+#    define _GL_ATTRIBUTE_DEALLOC_FREE _GL_ATTRIBUTE_DEALLOC (free, 1)
-+#    define _GL_ATTRIBUTE_DEPRECATED __attribute__ ((__deprecated__))
-+#    define _GL_ATTRIBUTE_ERROR(msg) __attribute__ ((__error__ (msg)))
-+#    define _GL_ATTRIBUTE_EXTERNALLY_VISIBLE \
-+    __attribute__ ((externally_visible))
-+#    define _GL_ATTRIBUTE_FORMAT(spec) __attribute__ ((__format__ spec))
-+#    define _GL_ATTRIBUTE_LEAF __attribute__ ((__leaf__))
-+#    define _GL_ATTRIBUTE_MALLOC __attribute__ ((malloc))
-+#    define _GL_ATTRIBUTE_MAYBE_UNUSED _GL_ATTRIBUTE_UNUSED
-+#    define _GL_ATTRIBUTE_MAY_ALIAS __attribute__ ((__may_alias__))
-+#    define _GL_ATTRIBUTE_NODISCARD __attribute__ ((__warn_unused_result__))
-+#    define _GL_ATTRIBUTE_NOINLINE __attribute__ ((__noinline__))
-+#    define _GL_ATTRIBUTE_NONNULL(args) __attribute__ ((__nonnull__ args))
-+#    define _GL_ATTRIBUTE_NONSTRING __attribute__ ((__nonstring__))
-+#    define _GL_ATTRIBUTE_PACKED __attribute__ ((__packed__))
-+#    define _GL_ATTRIBUTE_PURE __attribute__ ((__pure__))
-+#    define _GL_ATTRIBUTE_RETURNS_NONNULL \
-+    __attribute__ ((__returns_nonnull__))
-+#    define _GL_ATTRIBUTE_SENTINEL(pos) __attribute__ ((__sentinel__ pos))
-+#    define _GL_ATTRIBUTE_UNUSED __attribute__ ((__unused__))
-+#    define _GL_ATTRIBUTE_WARNING(msg) __attribute__ ((__warning__ (msg)))
-+#    define _GL_CMP(n1, n2) (((n1) > (n2)) - ((n1) < (n2)))
-+#    define _GL_GNUC_PREREQ GNUC_PREREQ
-+#    define _GL_INLINE inline
-+#    define _GL_UNUSED_LABEL _GL_ATTRIBUTE_UNUSED
-+
-+/* We can't use __has_attribute for these because gcc-5.1 is too old for
-+ * that.  Everything above is present in that version, though. */
-+#    if __GNUC__ >= 7
-+#      define _GL_ATTRIBUTE_FALLTHROUGH __attribute__ ((fallthrough))
-+#    else
-+#      define _GL_ATTRIBUTE_FALLTHROUGH /* empty */
-+#    endif
-+
-+#    ifndef ASM_FILE
-+typedef __INT_FAST32_TYPE__ int_fast32_t;
-+typedef __UINT_FAST32_TYPE__ uint_fast32_t;
-+#    endif
-+
-+/* Ensure ialloc nests static/non-static inline properly. */
-+#    define IALLOC_INLINE static inline
-+
-+/*
-+ * gnulib uses these for blocking out warnings they can't/won't fix.  gnulib
-+ * also makes the decision about whether to provide a declaration for
-+ * reallocarray() at compile-time, so this is a convenient place to override -
-+ * it's used by the ialloc module, which is used by base64.
-+ */
-+#    define _GL_INLINE_HEADER_BEGIN _Pragma ("GCC diagnostic push")	\
-+    void *								\
-+    reallocarray (void *ptr, unsigned int nmemb, unsigned int size);
-+#    define _GL_INLINE_HEADER_END   _Pragma ("GCC diagnostic pop")
- 
- /*
-  * We don't have an abort() for gnulib to call in regexp.  Because gnulib is
-diff --git a/configure.ac b/configure.ac
-index 5c01af0fa..6a8ae668d 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -49,7 +49,7 @@ AC_CANONICAL_TARGET
- program_prefix="${save_program_prefix}"
- 
- AM_INIT_AUTOMAKE([1.11])
--AC_PREREQ(2.63)
-+AC_PREREQ(2.64)
- AC_CONFIG_SRCDIR([include/grub/dl.h])
- AC_CONFIG_HEADER([config-util.h])
- 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 8022e1c0a..a8f1d7c08 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -743,6 +743,9 @@ module = {
-   name = regexp;
-   common = commands/regexp.c;
-   common = commands/wildcard.c;
-+  common = lib/gnulib/malloc/dynarray_finalize.c;
-+  common = lib/gnulib/malloc/dynarray_emplace_enlarge.c;
-+  common = lib/gnulib/malloc/dynarray_resize.c;
-   common = lib/gnulib/regex.c;
-   cflags = '$(CFLAGS_POSIX) $(CFLAGS_GNULIB)';
-   cppflags = '$(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB)';
-diff --git a/grub-core/lib/gnulib-patches/fix-null-deref.patch b/grub-core/lib/gnulib-patches/fix-null-deref.patch
-deleted file mode 100644
-index 8fafa153a..000000000
---- a/grub-core/lib/gnulib-patches/fix-null-deref.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/lib/argp-parse.c b/lib/argp-parse.c
--index 6dec57310..900adad54 100644
----- a/lib/argp-parse.c
--+++ b/lib/argp-parse.c
--@@ -940,7 +940,7 @@ weak_alias (__argp_parse, argp_parse)
-- void *
-- __argp_input (const struct argp *argp, const struct argp_state *state)
-- {
---  if (state)
--+  if (state && state->pstate)
--     {
--       struct group *group;
--       struct parser *parser = state->pstate;
-diff --git a/grub-core/lib/gnulib-patches/fix-null-state-deref.patch b/grub-core/lib/gnulib-patches/fix-null-state-deref.patch
-deleted file mode 100644
-index 813ec09c8..000000000
---- a/grub-core/lib/gnulib-patches/fix-null-state-deref.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
----- a/lib/argp-help.c	2020-10-28 14:32:19.189215988 +0000
--+++ b/lib/argp-help.c	2020-10-28 14:38:21.204673940 +0000
--@@ -145,7 +145,8 @@
--       if (*(int *)((char *)upptr + up->uparams_offs) >= upptr->rmargin)
--         {
--           __argp_failure (state, 0, 0,
---                          dgettext (state->root_argp->argp_domain,
--+                          dgettext (state == NULL ? NULL
--+                                    : state->root_argp->argp_domain,
--                                     "\
-- ARGP_HELP_FMT: %s value is less than or equal to %s"),
--                           "rmargin", up->name);
-diff --git a/grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch b/grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
-deleted file mode 100644
-index 02e06315d..000000000
---- a/grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
----- a/lib/regcomp.c	2020-11-24 17:06:08.159223858 +0000
--+++ b/lib/regcomp.c	2020-11-24 17:06:15.630253923 +0000
--@@ -3808,11 +3808,7 @@
-- create_tree (re_dfa_t *dfa, bin_tree_t *left, bin_tree_t *right,
-- 	     re_token_type_t type)
-- {
---  re_token_t t;
---#if defined GCC_LINT || defined lint
---  memset (&t, 0, sizeof t);
---#endif
---  t.type = type;
--+  re_token_t t = { .type = type };
--   return create_token_tree (dfa, left, right, &t);
-- }
-- 
-diff --git a/grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch b/grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
-deleted file mode 100644
-index db6dac9c9..000000000
---- a/grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
----- a/lib/regexec.c	2020-10-21 14:25:35.310195912 +0000
--+++ b/lib/regexec.c	2020-11-05 10:55:09.621542984 +0000
--@@ -1692,6 +1692,9 @@
-- {
--   Idx top = mctx->state_log_top;
--
--+  if (mctx->state_log == NULL)
--+    return REG_NOERROR;
--+
--   if ((next_state_log_idx >= mctx->input.bufs_len
--        && mctx->input.bufs_len < mctx->input.len)
--       || (next_state_log_idx >= mctx->input.valid_len
-diff --git a/grub-core/lib/gnulib-patches/fix-uninit-structure.patch b/grub-core/lib/gnulib-patches/fix-uninit-structure.patch
-deleted file mode 100644
-index 7b4d9f67a..000000000
---- a/grub-core/lib/gnulib-patches/fix-uninit-structure.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/lib/regcomp.c	2020-10-22 13:49:06.770168928 +0000
--+++ b/lib/regcomp.c	2020-10-22 13:50:37.026528298 +0000
--@@ -3662,7 +3662,7 @@
--   Idx alloc = 0;
-- #endif /* not RE_ENABLE_I18N */
--   reg_errcode_t ret;
---  re_token_t br_token;
--+  re_token_t br_token = {0};
--   bin_tree_t *tree;
-- 
--   sbcset = (re_bitset_ptr_t) calloc (sizeof (bitset_t), 1);
-diff --git a/grub-core/lib/gnulib-patches/fix-unused-value.patch b/grub-core/lib/gnulib-patches/fix-unused-value.patch
-deleted file mode 100644
-index ba51f1bf2..000000000
---- a/grub-core/lib/gnulib-patches/fix-unused-value.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
----- a/lib/regexec.c	2020-10-21 14:25:35.310195912 +0000
--+++ b/lib/regexec.c	2020-10-21 14:32:07.961765604 +0000
--@@ -828,7 +828,11 @@
-- 		    break;
-- 		  if (__glibc_unlikely (err != REG_NOMATCH))
-- 		    goto free_return;
--+#ifdef DEBUG
--+		  /* Only used for assertion below when DEBUG is set, otherwise
--+		     it will be over-written when we loop around.  */
-- 		  match_last = -1;
--+#endif
-- 		}
-- 	      else
-- 		break; /* We found a match.  */
+   return inf->card->driver->send (inf->card, nb);
+@@ -118,9 +119,9 @@ grub_net_recv_ethernet_packet (struct grub_net_buff *nb,
+   /* Check if a vlan-tag is present. If so, the ethernet header is 4 bytes */
+   /* longer than the original one. The vlantag id is extracted and the header */
+   /* is reseted to the original size. */
+-  if (grub_get_unaligned16 (nb->data + etherhdr_size - 2) == VLANTAG_IDENTIFIER)
++  if (grub_get_unaligned16 (nb->data + etherhdr_size - 2) == grub_cpu_to_be16_compile_time (VLANTAG_IDENTIFIER))
+     {
+-      vlantag = grub_get_unaligned16 (nb->data + etherhdr_size);
++      vlantag = grub_be_to_cpu16 (grub_get_unaligned16 (nb->data + etherhdr_size));
+       etherhdr_size += 4;
+       /* Move eth type to the original position */
+       grub_memcpy((char *) nb->data + etherhdr_size - 6,
 -- 
-2.34.1
+2.25.1
 
 
