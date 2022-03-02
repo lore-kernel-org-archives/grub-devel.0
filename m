@@ -1,47 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nPT3I-0007xh-LY
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 12:46:19 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52576)
+	id 1nPT3N-000855-MA
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 12:46:21 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52638)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPT3F-0007oo-Cv
- for grub-devel@gnu.org; Wed, 02 Mar 2022 12:46:13 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:49257)
+ id 1nPT3L-0007z4-Qj
+ for grub-devel@gnu.org; Wed, 02 Mar 2022 12:46:19 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:56379)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPT3D-00075S-Hn
- for grub-devel@gnu.org; Wed, 02 Mar 2022 12:46:13 -0500
+ id 1nPT3K-00076l-4c
+ for grub-devel@gnu.org; Wed, 02 Mar 2022 12:46:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1646243170;
+ s=mimecast20190719; t=1646243177;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=JeEBZZXU9AlTNQgWJYYbsppq5D8D00rGK25MJVZtUD4=;
- b=a5LbyJPcao8E4M+dLm+GGJja4AVNScZAKAG34GmhRaEQlSd8EZRg3ag39W0inCv2yLOo4r
- jGOcAkYMHTVzHUOm3cGlUAe7B4D3GC2C00fYZ18yR+QP6iQo9RWpvuCg+M5om9ggZI1Iq8
- Zdj/eVCSiZfuYQ3ArBbJ45tToHrkxXM=
+ bh=9NcAZSaoPLErtBsdEbIO3CiqyXpdjM29xr7C45YxfBs=;
+ b=hMs9ghiEOp/YW3JzZf8dOWcZHnGjO3/wLbg/KtyGWzWfrYi1+2pqr3ShEKHdQgd2AYggow
+ 7vFWHkghihdbMwSlNU2Uq239+oKAkhm9kAFownHU9LaiA8I6i/WBny/utnDNVJWaY3MGMr
+ 6CPC8WJI3poXZ8syIG+llicJg644/Ew=
 Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
  [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-479-CuYeVBvvP66L8NzBfWOzOQ-1; Wed, 02 Mar 2022 12:46:07 -0500
-X-MC-Unique: CuYeVBvvP66L8NzBfWOzOQ-1
+ us-mta-75-_CfvLUZHNJmli-m4VJXl4Q-1; Wed, 02 Mar 2022 12:46:11 -0500
+X-MC-Unique: _CfvLUZHNJmli-m4VJXl4Q-1
 Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.phx2.redhat.com
  [10.5.11.16])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 658AC8042D3;
- Wed,  2 Mar 2022 17:46:06 +0000 (UTC)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 472CD1006AA8;
+ Wed,  2 Mar 2022 17:46:08 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.48.23])
- by smtp.corp.redhat.com (Postfix) with ESMTP id B821684778;
- Wed,  2 Mar 2022 17:46:05 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 91BC584778;
+ Wed,  2 Mar 2022 17:46:07 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
 	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v7 3/6] Drop gnulib fix-base64.patch
-Date: Wed,  2 Mar 2022 12:45:54 -0500
-Message-Id: <20220302174557.99410-4-rharwood@redhat.com>
+Subject: [PATCH v7 5/6] Handle warnings introduced by updated gnulib
+Date: Wed,  2 Mar 2022 12:45:56 -0500
+Message-Id: <20220302174557.99410-6-rharwood@redhat.com>
 In-Reply-To: <20220302174557.99410-1-rharwood@redhat.com>
 References: <20220302174557.99410-1-rharwood@redhat.com>
 MIME-Version: 1.0
@@ -74,142 +74,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2022 17:46:13 -0000
+X-List-Received-Date: Wed, 02 Mar 2022 17:46:20 -0000
 
-Originally added in 9fbdec2f6b4fa8b549daa4d49134d1fe89d95ef9 and
-subsequently modified in 552c9fd08122a3036c724ce96dfe68aa2f75705f,
-fix-base64.patch handled two problems we have using gnulib, which are
-exerciesd by the base64 module but not directly caused by it.
-
-First, grub2 defines its own bool type, while gnulib expects the
-equivalent of stdbool.h to be present.  Rather than patching gnulib,
-instead use gnulib's stdbool module to provide a bool type if needed.
-(Suggested by Simon Josefsson.)
-
-Second, our config.h doesn't always inherit config-util.h, which is
-where gnulib-related options like _GL_ATTRIBUTE_CONST end up.
-fix-base64.h worked around this by defining the attribute away, but this
-workaround is better placed in config.h itself, not a gnulib patch.
+- Fix type of size variable in luks2_verify_key()
+- Avoid redefinition of SIZE_MAX and ATTRIBUTE_ERROR
+- Work around gnulib's int types on older compilers
 
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- bootstrap.conf                                |  3 ++-
- conf/Makefile.extra-dist                      |  1 -
- config.h.in                                   |  4 ++++
- grub-core/lib/gnulib-patches/fix-base64.patch | 21 -------------------
- grub-core/lib/posix_wrap/sys/types.h          |  7 +++----
- grub-core/lib/xzembed/xz.h                    |  5 +----
- 6 files changed, 10 insertions(+), 31 deletions(-)
- delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+ config.h.in                       | 5 +++++
+ grub-core/disk/luks2.c            | 4 ++--
+ grub-core/lib/posix_wrap/limits.h | 6 +++++-
+ include/grub/compiler.h           | 4 ++--
+ include/grub/list.h               | 2 +-
+ 5 files changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/bootstrap.conf b/bootstrap.conf
-index 0dd893c5c..21a8cf15d 100644
---- a/bootstrap.conf
-+++ b/bootstrap.conf
-@@ -35,6 +35,7 @@ gnulib_modules="
-   realloc-gnu
-   regex
-   save-cwd
-+  stdbool
- "
- 
- gnulib_tool_option_extras="\
-@@ -80,7 +81,7 @@ cp -a INSTALL INSTALL.grub
- 
- bootstrap_post_import_hook () {
-   set -e
--  for patchname in fix-base64 fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
-+  for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
-       fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
-     patch -d grub-core/lib/gnulib -p2 \
-       < "grub-core/lib/gnulib-patches/$patchname.patch"
-diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index 8f1485d52..15a9b74e9 100644
---- a/conf/Makefile.extra-dist
-+++ b/conf/Makefile.extra-dist
-@@ -28,7 +28,6 @@ EXTRA_DIST += grub-core/gensymlist.sh
- EXTRA_DIST += grub-core/genemuinit.sh
- EXTRA_DIST += grub-core/genemuinitheader.sh
- 
--EXTRA_DIST += grub-core/lib/gnulib-patches/fix-base64.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-state-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
 diff --git a/config.h.in b/config.h.in
-index 1c8c05b9c..965eaffce 100644
+index a333cf73d..133f07ba1 100644
 --- a/config.h.in
 +++ b/config.h.in
-@@ -64,4 +64,8 @@
+@@ -74,4 +74,9 @@
+ #    define abort __builtin_trap
+ #  endif /* !_GL_INLINE_HEADER_BEGIN */
  
- #  define _GNU_SOURCE 1
- 
-+#  ifndef _GL_INLINE_HEADER_BEGIN
-+#    define _GL_ATTRIBUTE_CONST __attribute__ ((const))
-+#  endif /* !_GL_INLINE_HEADER_BEGIN */
++/* gnulib doesn't build cleanly with older compilers. */
++#  if __GNUC__ < 11
++_Pragma ("GCC diagnostic ignored \"-Wtype-limits\"")
++#  endif
 +
  #endif
-diff --git a/grub-core/lib/gnulib-patches/fix-base64.patch b/grub-core/lib/gnulib-patches/fix-base64.patch
-deleted file mode 100644
-index 985db1279..000000000
---- a/grub-core/lib/gnulib-patches/fix-base64.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/lib/base64.h b/lib/base64.h
--index 9cd0183b8..185a2afa1 100644
----- a/lib/base64.h
--+++ b/lib/base64.h
--@@ -21,8 +21,14 @@
-- /* Get size_t. */
-- # include <stddef.h>
-- 
---/* Get bool. */
---# include <stdbool.h>
--+#ifndef GRUB_POSIX_BOOL_DEFINED
--+typedef enum { false = 0, true = 1 } bool;
--+#define GRUB_POSIX_BOOL_DEFINED 1
--+#endif
--+
--+#ifndef _GL_ATTRIBUTE_CONST
--+# define _GL_ATTRIBUTE_CONST /* empty */
--+#endif
-- 
-- # ifdef __cplusplus
-- extern "C" {
-diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_wrap/sys/types.h
-index 854eb0122..eeda543c4 100644
---- a/grub-core/lib/posix_wrap/sys/types.h
-+++ b/grub-core/lib/posix_wrap/sys/types.h
-@@ -23,11 +23,10 @@
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+index ccfacb63a..bf741d70f 100644
+--- a/grub-core/disk/luks2.c
++++ b/grub-core/disk/luks2.c
+@@ -390,7 +390,7 @@ luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
+ {
+   grub_uint8_t candidate_digest[GRUB_CRYPTODISK_MAX_KEYLEN];
+   grub_uint8_t digest[GRUB_CRYPTODISK_MAX_KEYLEN], salt[GRUB_CRYPTODISK_MAX_KEYLEN];
+-  grub_size_t saltlen = sizeof (salt), digestlen = sizeof (digest);
++  idx_t saltlen = sizeof (salt), digestlen = sizeof (digest);
+   const gcry_md_spec_t *hash;
+   gcry_err_code_t gcry_ret;
  
- #include <stddef.h>
- 
-+/* Provided by gnulib if not present. */
-+#include <stdbool.h>
+@@ -429,7 +429,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+   grub_uint8_t area_key[GRUB_CRYPTODISK_MAX_KEYLEN];
+   grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
+   grub_uint8_t *split_key = NULL;
+-  grub_size_t saltlen = sizeof (salt);
++  idx_t saltlen = sizeof (salt);
+   char cipher[32], *p;
+   const gcry_md_spec_t *hash;
+   gcry_err_code_t gcry_ret;
+diff --git a/grub-core/lib/posix_wrap/limits.h b/grub-core/lib/posix_wrap/limits.h
+index 7217138ff..26918c8a0 100644
+--- a/grub-core/lib/posix_wrap/limits.h
++++ b/grub-core/lib/posix_wrap/limits.h
+@@ -25,7 +25,11 @@
+ #define USHRT_MAX GRUB_USHRT_MAX
+ #define UINT_MAX GRUB_UINT_MAX
+ #define ULONG_MAX GRUB_ULONG_MAX
+-#define SIZE_MAX GRUB_SIZE_MAX
 +
- typedef grub_ssize_t ssize_t;
--#ifndef GRUB_POSIX_BOOL_DEFINED
--typedef enum { false = 0, true = 1 } bool;
--#define GRUB_POSIX_BOOL_DEFINED 1
--#endif
++/* gnulib also defines this type */
++#ifndef SIZE_MAX
++#  define SIZE_MAX GRUB_SIZE_MAX
++#endif
  
- typedef grub_uint8_t uint8_t;
- typedef grub_uint16_t uint16_t;
-diff --git a/grub-core/lib/xzembed/xz.h b/grub-core/lib/xzembed/xz.h
-index f7b32d800..d1417039a 100644
---- a/grub-core/lib/xzembed/xz.h
-+++ b/grub-core/lib/xzembed/xz.h
-@@ -29,10 +29,7 @@
- #include <unistd.h>
- #include <string.h>
- #include <grub/misc.h>
--
--#ifndef GRUB_POSIX_BOOL_DEFINED
--typedef enum { false = 0, true = 1 } bool;
--#endif
-+#include <stdbool.h>
+ #define SCHAR_MIN GRUB_SCHAR_MIN
+ #define SCHAR_MAX GRUB_SCHAR_MAX
+diff --git a/include/grub/compiler.h b/include/grub/compiler.h
+index 8f3be3ae7..0c5519387 100644
+--- a/include/grub/compiler.h
++++ b/include/grub/compiler.h
+@@ -30,10 +30,10 @@
  
- /**
-  * enum xz_ret - Return codes
+ /* Does this compiler support compile-time error attributes? */
+ #if GNUC_PREREQ(4,3)
+-#  define ATTRIBUTE_ERROR(msg) \
++#  define GRUB_ATTRIBUTE_ERROR(msg) \
+ 	__attribute__ ((__error__ (msg)))
+ #else
+-#  define ATTRIBUTE_ERROR(msg) __attribute__ ((noreturn))
++#  define GRUB_ATTRIBUTE_ERROR(msg) __attribute__ ((noreturn))
+ #endif
+ 
+ #if GNUC_PREREQ(4,4)
+diff --git a/include/grub/list.h b/include/grub/list.h
+index b13acb962..21f4b4b44 100644
+--- a/include/grub/list.h
++++ b/include/grub/list.h
+@@ -40,7 +40,7 @@ void EXPORT_FUNC(grub_list_remove) (grub_list_t item);
+ 
+ static inline void *
+ grub_bad_type_cast_real (int line, const char *file)
+-     ATTRIBUTE_ERROR ("bad type cast between incompatible grub types");
++     GRUB_ATTRIBUTE_ERROR ("bad type cast between incompatible grub types");
+ 
+ static inline void *
+ grub_bad_type_cast_real (int line, const char *file)
 -- 
 2.34.1
 
