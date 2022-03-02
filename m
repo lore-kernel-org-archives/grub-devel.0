@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nPSKw-00025H-0G
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 12:00:26 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:40752)
+	id 1nPSPT-0008Cb-Va
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 12:05:08 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41836)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nPSKu-000223-DO
- for grub-devel@gnu.org; Wed, 02 Mar 2022 12:00:24 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:43211)
+ id 1nPSPT-0008Bk-2j
+ for grub-devel@gnu.org; Wed, 02 Mar 2022 12:05:07 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:43217)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nPSKs-0000s4-Ed
- for grub-devel@gnu.org; Wed, 02 Mar 2022 12:00:24 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42994 "EHLO
+ id 1nPSPR-0003EB-K5
+ for grub-devel@gnu.org; Wed, 02 Mar 2022 12:05:06 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43000 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2134637AbiCBRAQ (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 2 Mar 2022 18:00:16 +0100
+ id S1969080AbiCBRFD (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 2 Mar 2022 18:05:03 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 2 Mar 2022 18:00:11 +0100
+Date: Wed, 2 Mar 2022 18:05:00 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Robbie Harwood <rharwood@redhat.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v6 4/5] Drop gnulib no-abort.patch
-Message-ID: <20220302170011.ox3srdpiv3utvzw5@tomti.i.net-space.pl>
+Subject: Re: [PATCH v6 5/5] Update gnulib version and drop most gnulib patches
+Message-ID: <20220302170500.qpwbjqa6rprvbjkr@tomti.i.net-space.pl>
 References: <20220224183720.1016021-1-rharwood@redhat.com>
- <20220224183720.1016021-5-rharwood@redhat.com>
+ <20220224183720.1016021-6-rharwood@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220224183720.1016021-5-rharwood@redhat.com>
+In-Reply-To: <20220224183720.1016021-6-rharwood@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,70 +49,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2022 17:00:24 -0000
+X-List-Received-Date: Wed, 02 Mar 2022 17:05:07 -0000
 
-On Thu, Feb 24, 2022 at 01:37:19PM -0500, Robbie Harwood wrote:
-> Originally added in db7337a3d353a817ffe9eb4a3702120527100be9, this
-> patched out all relevant invocations of abort() in gnulib.  While it was
-> not documented why at the time, testing suggests that there's no abort()
-> implementation available for gnulib to use.
+On Thu, Feb 24, 2022 at 01:37:20PM -0500, Robbie Harwood wrote:
+> In addition to the changes carried in our gnulib patches, several
+> Coverity and code hygiene fixes that were previously downstream are also
+> included in this 3-year gnulib increment.
 >
-> gnulib's position is that the use of abort() is correct here, since it
-> happens when input violates a "shall" from POSIX.  Additionally, the
-> code in question is probably not reachable.  Since abort() is more
-> friendly to user-space, they prefer to make no change, so we can just
-> carry a define instead.  (Suggested by Paul Eggert.)
+> Unfortunately, fix-width.patch is retained.
 >
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-> ---
->  bootstrap.conf                              |  2 +-
->  conf/Makefile.extra-dist                    |  1 -
->  config.h.in                                 |  3 +++
->  grub-core/lib/gnulib-patches/no-abort.patch | 26 ---------------------
->  4 files changed, 4 insertions(+), 28 deletions(-)
->  delete mode 100644 grub-core/lib/gnulib-patches/no-abort.patch
+> Bump minimum autoconf version from 2.63 to 2.64 and automake from 1.11
+> to 1.14, as required by gnulib.
 >
-> diff --git a/bootstrap.conf b/bootstrap.conf
-> index 21a8cf15d..71acbeeb1 100644
-> --- a/bootstrap.conf
-> +++ b/bootstrap.conf
-> @@ -82,7 +82,7 @@ cp -a INSTALL INSTALL.grub
->  bootstrap_post_import_hook () {
->    set -e
->    for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
-> -      fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
-> +      fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width; do
->      patch -d grub-core/lib/gnulib -p2 \
->        < "grub-core/lib/gnulib-patches/$patchname.patch"
->    done
-> diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-> index 15a9b74e9..4ddc3c8f7 100644
-> --- a/conf/Makefile.extra-dist
-> +++ b/conf/Makefile.extra-dist
-> @@ -35,7 +35,6 @@ EXTRA_DIST += grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
->  EXTRA_DIST += grub-core/lib/gnulib-patches/fix-uninit-structure.patch
->  EXTRA_DIST += grub-core/lib/gnulib-patches/fix-unused-value.patch
->  EXTRA_DIST += grub-core/lib/gnulib-patches/fix-width.patch
-> -EXTRA_DIST += grub-core/lib/gnulib-patches/no-abort.patch
+> Sync bootstrap script itself with gnulib.
 >
->  EXTRA_DIST += grub-core/lib/libgcrypt
->  EXTRA_DIST += grub-core/lib/libgcrypt-grub/mpi/generic
-> diff --git a/config.h.in b/config.h.in
-> index 965eaffce..a1f2b63e6 100644
-> --- a/config.h.in
-> +++ b/config.h.in
-> @@ -66,6 +66,9 @@
+> Update regexp module for new dynarray dependency.
 >
->  #  ifndef _GL_INLINE_HEADER_BEGIN
->  #    define _GL_ATTRIBUTE_CONST __attribute__ ((const))
-> +
-> +/* We don't have an abort() for gnulib to call in regexp. */
-> +#    define abort __builtin_unreachable
+> Fix various new warnings.
 
-There are more abort() calls in the gnulib than just regexp one. So,
-I think this definition is wrong. IMO we should print an error message
-if possible and jump into endless loop or use __builtin_trap() to safely
-reboot the machine.
+I would prefer if you fix these warnings in separate patch.
 
 Daniel
 
