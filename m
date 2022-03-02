@@ -1,47 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nPULF-0000CP-W2
+	id 1nPULG-0000E8-DH
 	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2022 14:08:54 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:46358)
+Received: from eggs.gnu.org ([209.51.188.92]:46352)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPULC-0008V8-EP
- for grub-devel@gnu.org; Wed, 02 Mar 2022 14:08:50 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:37557)
+ id 1nPULE-0008V4-8A
+ for grub-devel@gnu.org; Wed, 02 Mar 2022 14:08:52 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:58995)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPUL8-0003Yd-U9
+ id 1nPUL8-0003Yn-Uy
  for grub-devel@gnu.org; Wed, 02 Mar 2022 14:08:50 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1646248124;
+ s=mimecast20190719; t=1646248125;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=JeEBZZXU9AlTNQgWJYYbsppq5D8D00rGK25MJVZtUD4=;
- b=fcMQcSoh3cLXrL2wVFDIbm/E4l24VywHe2hJ7S5Fafpyo2LpAa3TyuqQd+Qakw5Qj/xAK/
- eCcNPKI27rKVGLuLCzFljJHI4iC9rtxsO3jYEGzbo369IwqlGfUuL2PL6vdn36Bk2qegnB
- t421tr4onlDyRJTWXvTwLzMsifc58MU=
+ bh=FDH41Wi36+RRto1ii/cGgsWjH3umgV5Nz05mZ2lxP1k=;
+ b=ZIY3kSjFbQ5E4oZ6QrXkcDZVWhLE4SGihpq3Pz3NZi/XIxJdKRDf2yc1eAOY8jbkzup+ex
+ W5VVN+I9NpdMxfrkgggLCEXUiOPJ/qNszAPDskgnrGL84J8/IQ0YJ2T+bg7bF/LGB9skGQ
+ 0UQUQ05q9iwdh4NJ1EikNCWxMZdj9kA=
 Received: from mimecast-mx01.redhat.com (mimecast-mx01.redhat.com
  [209.132.183.4]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-319-XaUTh1gLNQ2wz2ZQTlC2nw-1; Wed, 02 Mar 2022 14:08:43 -0500
-X-MC-Unique: XaUTh1gLNQ2wz2ZQTlC2nw-1
+ us-mta-513-Cp3x2ND6OJyF53AOmc3yyg-1; Wed, 02 Mar 2022 14:08:44 -0500
+X-MC-Unique: Cp3x2ND6OJyF53AOmc3yyg-1
 Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
  [10.5.11.11])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx01.redhat.com (Postfix) with ESMTPS id A3D731800D50;
- Wed,  2 Mar 2022 19:08:42 +0000 (UTC)
+ by mimecast-mx01.redhat.com (Postfix) with ESMTPS id 8B495501E1;
+ Wed,  2 Mar 2022 19:08:43 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.48.23])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 0049A2B178;
- Wed,  2 Mar 2022 19:08:41 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id DB6DF60BD8;
+ Wed,  2 Mar 2022 19:08:42 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
 	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v8 3/6] Drop gnulib fix-base64.patch
-Date: Wed,  2 Mar 2022 14:08:26 -0500
-Message-Id: <20220302190829.195337-4-rharwood@redhat.com>
+Subject: [PATCH v8 4/6] Drop gnulib no-abort.patch
+Date: Wed,  2 Mar 2022 14:08:27 -0500
+Message-Id: <20220302190829.195337-5-rharwood@redhat.com>
 In-Reply-To: <20220302190829.195337-1-rharwood@redhat.com>
 References: <20220302190829.195337-1-rharwood@redhat.com>
 MIME-Version: 1.0
@@ -74,142 +74,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2022 19:08:50 -0000
+X-List-Received-Date: Wed, 02 Mar 2022 19:08:52 -0000
 
-Originally added in 9fbdec2f6b4fa8b549daa4d49134d1fe89d95ef9 and
-subsequently modified in 552c9fd08122a3036c724ce96dfe68aa2f75705f,
-fix-base64.patch handled two problems we have using gnulib, which are
-exerciesd by the base64 module but not directly caused by it.
+Originally added in db7337a3d353a817ffe9eb4a3702120527100be9, this
+patched out all relevant invocations of abort() in gnulib.  While it was
+not documented why at the time, testing suggests that there's no abort()
+implementation available for gnulib to use.
 
-First, grub2 defines its own bool type, while gnulib expects the
-equivalent of stdbool.h to be present.  Rather than patching gnulib,
-instead use gnulib's stdbool module to provide a bool type if needed.
-(Suggested by Simon Josefsson.)
-
-Second, our config.h doesn't always inherit config-util.h, which is
-where gnulib-related options like _GL_ATTRIBUTE_CONST end up.
-fix-base64.h worked around this by defining the attribute away, but this
-workaround is better placed in config.h itself, not a gnulib patch.
+gnulib's position is that the use of abort() is correct here, since it
+happens when input violates a "shall" from POSIX.  Additionally, the
+code in question is probably not reachable.  Since abort() is more
+friendly to user-space, they prefer to make no change, so we can just
+carry a define instead.  (Suggested by Paul Eggert.)
 
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- bootstrap.conf                                |  3 ++-
- conf/Makefile.extra-dist                      |  1 -
- config.h.in                                   |  4 ++++
- grub-core/lib/gnulib-patches/fix-base64.patch | 21 -------------------
- grub-core/lib/posix_wrap/sys/types.h          |  7 +++----
- grub-core/lib/xzembed/xz.h                    |  5 +----
- 6 files changed, 10 insertions(+), 31 deletions(-)
- delete mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+ bootstrap.conf                              |  2 +-
+ conf/Makefile.extra-dist                    |  1 -
+ config.h.in                                 | 10 ++++++++
+ grub-core/lib/gnulib-patches/no-abort.patch | 26 ---------------------
+ 4 files changed, 11 insertions(+), 28 deletions(-)
+ delete mode 100644 grub-core/lib/gnulib-patches/no-abort.patch
 
 diff --git a/bootstrap.conf b/bootstrap.conf
-index 0dd893c5c..21a8cf15d 100644
+index 21a8cf15d..71acbeeb1 100644
 --- a/bootstrap.conf
 +++ b/bootstrap.conf
-@@ -35,6 +35,7 @@ gnulib_modules="
-   realloc-gnu
-   regex
-   save-cwd
-+  stdbool
- "
- 
- gnulib_tool_option_extras="\
-@@ -80,7 +81,7 @@ cp -a INSTALL INSTALL.grub
- 
+@@ -82,7 +82,7 @@ cp -a INSTALL INSTALL.grub
  bootstrap_post_import_hook () {
    set -e
--  for patchname in fix-base64 fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
-+  for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
-       fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
+   for patchname in fix-null-deref fix-null-state-deref fix-regcomp-uninit-token \
+-      fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width no-abort; do
++      fix-regexec-null-deref fix-uninit-structure fix-unused-value fix-width; do
      patch -d grub-core/lib/gnulib -p2 \
        < "grub-core/lib/gnulib-patches/$patchname.patch"
+   done
 diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index 8f1485d52..15a9b74e9 100644
+index 15a9b74e9..4ddc3c8f7 100644
 --- a/conf/Makefile.extra-dist
 +++ b/conf/Makefile.extra-dist
-@@ -28,7 +28,6 @@ EXTRA_DIST += grub-core/gensymlist.sh
- EXTRA_DIST += grub-core/genemuinit.sh
- EXTRA_DIST += grub-core/genemuinitheader.sh
+@@ -35,7 +35,6 @@ EXTRA_DIST += grub-core/lib/gnulib-patches/fix-regexec-null-deref.patch
+ EXTRA_DIST += grub-core/lib/gnulib-patches/fix-uninit-structure.patch
+ EXTRA_DIST += grub-core/lib/gnulib-patches/fix-unused-value.patch
+ EXTRA_DIST += grub-core/lib/gnulib-patches/fix-width.patch
+-EXTRA_DIST += grub-core/lib/gnulib-patches/no-abort.patch
  
--EXTRA_DIST += grub-core/lib/gnulib-patches/fix-base64.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-state-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-regcomp-uninit-token.patch
+ EXTRA_DIST += grub-core/lib/libgcrypt
+ EXTRA_DIST += grub-core/lib/libgcrypt-grub/mpi/generic
 diff --git a/config.h.in b/config.h.in
-index 1c8c05b9c..965eaffce 100644
+index 965eaffce..209e27449 100644
 --- a/config.h.in
 +++ b/config.h.in
-@@ -64,4 +64,8 @@
+@@ -66,6 +66,16 @@
  
- #  define _GNU_SOURCE 1
- 
-+#  ifndef _GL_INLINE_HEADER_BEGIN
-+#    define _GL_ATTRIBUTE_CONST __attribute__ ((const))
-+#  endif /* !_GL_INLINE_HEADER_BEGIN */
+ #  ifndef _GL_INLINE_HEADER_BEGIN
+ #    define _GL_ATTRIBUTE_CONST __attribute__ ((const))
 +
++/*
++ * We don't have an abort() for gnulib to call in regexp.  Because gnulib is
++ * built as a separate object that is then linked with, it doesn't have any
++ * of our headers or functions around to use - so we unfortunately can't
++ * print anything.  Builds of emu include the system's stdlib, which includes
++ * a prototype for abort(), so leave this as a macro that doesn't take
++ * arguments.
++ */
++#    define abort __builtin_trap
+ #  endif /* !_GL_INLINE_HEADER_BEGIN */
+ 
  #endif
-diff --git a/grub-core/lib/gnulib-patches/fix-base64.patch b/grub-core/lib/gnulib-patches/fix-base64.patch
+diff --git a/grub-core/lib/gnulib-patches/no-abort.patch b/grub-core/lib/gnulib-patches/no-abort.patch
 deleted file mode 100644
-index 985db1279..000000000
---- a/grub-core/lib/gnulib-patches/fix-base64.patch
+index e469c4762..000000000
+--- a/grub-core/lib/gnulib-patches/no-abort.patch
 +++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/lib/base64.h b/lib/base64.h
--index 9cd0183b8..185a2afa1 100644
----- a/lib/base64.h
--+++ b/lib/base64.h
--@@ -21,8 +21,14 @@
-- /* Get size_t. */
-- # include <stddef.h>
+@@ -1,26 +0,0 @@
+-diff --git a/lib/regcomp.c b/lib/regcomp.c
+-index cc85f35ac..de45ebb5c 100644
+---- a/lib/regcomp.c
+-+++ b/lib/regcomp.c
+-@@ -528,9 +528,9 @@ regerror (int errcode, const regex_t *__restrict preg, char *__restrict errbuf,
+-        to this routine.  If we are given anything else, or if other regex
+-        code generates an invalid error code, then the program has a bug.
+-        Dump core so we can fix it.  */
+--    abort ();
+--
+--  msg = gettext (__re_error_msgid + __re_error_msgid_idx[errcode]);
+-+    msg = gettext ("unknown regexp error");
+-+  else
+-+    msg = gettext (__re_error_msgid + __re_error_msgid_idx[errcode]);
 - 
---/* Get bool. */
---# include <stdbool.h>
--+#ifndef GRUB_POSIX_BOOL_DEFINED
--+typedef enum { false = 0, true = 1 } bool;
--+#define GRUB_POSIX_BOOL_DEFINED 1
--+#endif
--+
--+#ifndef _GL_ATTRIBUTE_CONST
--+# define _GL_ATTRIBUTE_CONST /* empty */
--+#endif
+-   msg_size = strlen (msg) + 1; /* Includes the null.  */
 - 
-- # ifdef __cplusplus
-- extern "C" {
-diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_wrap/sys/types.h
-index 854eb0122..eeda543c4 100644
---- a/grub-core/lib/posix_wrap/sys/types.h
-+++ b/grub-core/lib/posix_wrap/sys/types.h
-@@ -23,11 +23,10 @@
- 
- #include <stddef.h>
- 
-+/* Provided by gnulib if not present. */
-+#include <stdbool.h>
-+
- typedef grub_ssize_t ssize_t;
--#ifndef GRUB_POSIX_BOOL_DEFINED
--typedef enum { false = 0, true = 1 } bool;
--#define GRUB_POSIX_BOOL_DEFINED 1
--#endif
- 
- typedef grub_uint8_t uint8_t;
- typedef grub_uint16_t uint16_t;
-diff --git a/grub-core/lib/xzembed/xz.h b/grub-core/lib/xzembed/xz.h
-index f7b32d800..d1417039a 100644
---- a/grub-core/lib/xzembed/xz.h
-+++ b/grub-core/lib/xzembed/xz.h
-@@ -29,10 +29,7 @@
- #include <unistd.h>
- #include <string.h>
- #include <grub/misc.h>
--
--#ifndef GRUB_POSIX_BOOL_DEFINED
--typedef enum { false = 0, true = 1 } bool;
--#endif
-+#include <stdbool.h>
- 
- /**
-  * enum xz_ret - Return codes
+-@@ -1136,7 +1136,7 @@ optimize_utf8 (re_dfa_t *dfa)
+- 	}
+- 	break;
+-       default:
+--	abort ();
+-+	break;
+-       }
+- 
+-   if (mb_chars || has_period)
 -- 
 2.34.1
 
