@@ -1,82 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nPqUV-0006Hp-Fi
-	for mharc-grub-devel@gnu.org; Thu, 03 Mar 2022 13:47:55 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52486)
+	id 1nPsYO-0005pK-Iz
+	for mharc-grub-devel@gnu.org; Thu, 03 Mar 2022 16:00:04 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:58910)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPqUS-0006DX-Sk
- for grub-devel@gnu.org; Thu, 03 Mar 2022 13:47:53 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:26439)
+ (Exim 4.90_1) (envelope-from <shaun.reitan@ndchost.com>)
+ id 1nPsYM-0005ji-Fu
+ for grub-devel@gnu.org; Thu, 03 Mar 2022 16:00:02 -0500
+Received: from jade.ndchost.com ([204.10.36.36]:57098)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nPqUP-0001g5-5o
- for grub-devel@gnu.org; Thu, 03 Mar 2022 13:47:51 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1646333265;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=wiX/LFAlDXPMuCeYNNO8RwBZShDYrDMzoKRFmL30cRw=;
- b=A02pKxjOwZppaJNb0SNKall2/qVTKHC15hnwXvG9IsslAW/a4uiPzPSbAOitELzyQx5uo9
- nLIP7Gga9B+j3oJfs5KPt8CsBB2kjp5X1JpKlGBVs8LIP5FwnKptj0ECgw0VGRMZxoudFS
- qqif1bxWTATHTyaPSYqX+R6lbambrzk=
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-137-Gl379JP1N4uTPhdvR393Sw-1; Thu, 03 Mar 2022 13:47:44 -0500
-X-MC-Unique: Gl379JP1N4uTPhdvR393Sw-1
-Received: by mail-qt1-f198.google.com with SMTP id
- e20-20020ac85994000000b002de4c01eef4so4227876qte.22
- for <grub-devel@gnu.org>; Thu, 03 Mar 2022 10:47:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=wiX/LFAlDXPMuCeYNNO8RwBZShDYrDMzoKRFmL30cRw=;
- b=aN0kEbJ8lAbkirxl2KrtTd0Osye8SBS0DaadeYAyGeHeXT72nbhmg3tBefuQXPueKl
- HoaMIVjcC4KRZtUdkNkT4bnd1VZNDQiO5meVOrlioadG+UWqLN4+EeNykhtH4vgftVFy
- BDLATTpv0B+c0BrVg+CDOgafMpJtYm4AyeOb7d+dC9C0YirzPGicK+Z4BsKl9OkcIz/a
- pymZYkGKXXd/msR38cvm/b0i7PK56AJWQZc4stwuY5hD9poVpgUx6ZSRLDxetw7w3ku3
- 3d2TqBI+POQGtrwCvx+mOPxxQ/nWOSBoYzfPOxW3LHTFZhCzsurESyZi73dPC+bXgHOF
- nsuA==
-X-Gm-Message-State: AOAM5301oWfzHn87q2JqheDljcNBl1Oky+99ki9Nt0NTo8A/YwwYMvVJ
- eUMrqjRgMm8NLZkq4bvkgxUv6oY/Nebj5rPAeTdSyfw3Q2uB0vBwCAAm7OYkSbgA/tDLeDQupFB
- px6tuy0Pg49M=
-X-Received: by 2002:ae9:e013:0:b0:608:5443:8f31 with SMTP id
- m19-20020ae9e013000000b0060854438f31mr386754qkk.352.1646333263546; 
- Thu, 03 Mar 2022 10:47:43 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJxPtU0Ly62Wo8ESn95C5neha02cqU0aO03IHqlRiHBLen9Me4ckWAcgIYInGSNrDUYHVduacA==
-X-Received: by 2002:ae9:e013:0:b0:608:5443:8f31 with SMTP id
- m19-20020ae9e013000000b0060854438f31mr386718qkk.352.1646333262430; 
- Thu, 03 Mar 2022 10:47:42 -0800 (PST)
-Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
- by smtp.gmail.com with ESMTPSA id
- e8-20020ac85dc8000000b002de409f360fsm2034827qtx.76.2022.03.03.10.47.41
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Mar 2022 10:47:42 -0800 (PST)
-From: Robbie Harwood <rharwood@redhat.com>
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, dkiper@net-space.pl
-Subject: Re: [PATCH v8 4/6] Drop gnulib no-abort.patch
-In-Reply-To: <20220303113531.5843179b@crass-HP-ZBook-15-G2>
-References: <20220302190829.195337-1-rharwood@redhat.com>
- <20220302190829.195337-5-rharwood@redhat.com>
- <20220302182209.7244939c@crass-HP-ZBook-15-G2>
- <jlgmti7q8gs.fsf@redhat.com>
- <20220303113531.5843179b@crass-HP-ZBook-15-G2>
-Date: Thu, 03 Mar 2022 13:47:29 -0500
-Message-ID: <jlgh78erhz2.fsf@redhat.com>
-MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
-X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ (Exim 4.90_1) (envelope-from <shaun.reitan@ndchost.com>)
+ id 1nPsYK-0003wJ-Ew
+ for grub-devel@gnu.org; Thu, 03 Mar 2022 16:00:02 -0500
+Received: from staff.ndchost.com ([204.10.36.76]:53896 helo=[10.1.0.100])
+ by jade.ndchost.com with esmtpsa (TLS1.2) tls
+ TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.94.2)
+ (envelope-from <shaun.reitan@ndchost.com>) id 1nPsXf-0008FK-10
+ for grub-devel@gnu.org; Thu, 03 Mar 2022 12:59:17 -0800
+From: "Shaun Reitan" <shaun.reitan@ndchost.com>
+To: grub-devel@gnu.org
+Subject: Load grub from grub (XEN-PVH)
+Date: Thu, 03 Mar 2022 20:59:17 +0000
+Message-Id: <em0e3c77cb-ae37-4824-98a8-203662721183@desktop-19ukaum>
+Reply-To: "Shaun Reitan" <shaun.reitan@ndchost.com>
+User-Agent: eM_Client/8.2.1659.0
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="------=_MB4467AB78-4F39-48BB-A953-5ED4453D8D01"
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - jade.ndchost.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - ndchost.com
+X-Get-Message-Sender-Via: jade.ndchost.com: authenticated_id:
+ shaun.reitan@ndchost.com
+X-Authenticated-Sender: jade.ndchost.com: shaun.reitan@ndchost.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+Received-SPF: pass client-ip=204.10.36.36;
+ envelope-from=shaun.reitan@ndchost.com; helo=jade.ndchost.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -91,134 +58,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Mar 2022 18:47:53 -0000
+X-List-Received-Date: Thu, 03 Mar 2022 21:00:03 -0000
 
---=-=-=
-Content-Type: text/plain; charset=utf-8
+--------=_MB4467AB78-4F39-48BB-A953-5ED4453D8D01
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
 
-Glenn Washburn <development@efficientek.com> writes:
+I run a Xen virtual environment of with PVH guests.
 
-> Robbie Harwood <rharwood@redhat.com> wrote:
->
->> If you have a patch that makes this work, I don't have a problem with
->> it.  However, I was unable to make that work in practice.
->
-> Can you provide some specifics on what problem you were running in to?
-> Was it a link issue at build time? platform specific? Did it build
-> fine, but blew up in testing? Did you try using the linker options I
-> suggested above?
+I've built a grub2 image that loads the grub config from the guests disk=20
+so that grub can boot the correct kernel from that guests disk.
 
-No, nor am I about to.  This is code that I have, that builds, that I'm
-submitting to grub.  If you want a different approach, that's fine -
-you're welcome to write a patch to do that instead.  I have built this
-bike shed and I *really* do not care what color it is, nor do I
-appreciate being asked to test other people's proposals for them: you're
-presumably just as capable of building the code yourself and seeing if
-something works or doesn't.  This is v8 of the series and I'm pretty
-much done caring about it at this point.
+This works great with distro's that use unmodified versions of grub2 but=20
+if I try to use a distro like CentOS 8 I run into problems because they=20
+look to have patched in something called blscfg and what ends up=20
+happening is I get the error /boot/grub/i386-xen_pvh/blscfg.mod not=20
+found.
 
-For completeness, here's what happens if one just defines to grub_abort
-without further modification:
+I'm curious if there is a way to build a grub2 PVH image that would load=20
+grub2, it's config and modules from the disk?
 
-$ uname -m
-x86_64
-$ ./bootstrap
-...
-$ ./configure --enable-grub-mkfont
-...
-$ make
-...
-gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_PCBIOS=3D1 -DGRUB_MA=
-CHINE=3DI386_PC -m32 -nostdinc -isystem /usr/lib/gcc/x86_64-linux-gnu/11/in=
-clude -I../include -I../include -DGRUB_FILE=3D\"lib/gnulib/regex.c\" -I. -I=
-. -I.. -I.. -I../include -I../include -I../grub-core/lib/libgcrypt-grub/src=
-/   -I../grub-core/lib/posix_wrap -I../grub-core/lib/gnulib -I../grub-core/=
-lib/gnulib  -D_FILE_OFFSET_BITS=3D64 -std=3Dgnu99 -Os -m32 -Wall -W -Wshado=
-w -Wpointer-arith -Wundef -Wchar-subscripts -Wcomment -Wdeprecated-declarat=
-ions -Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-arg=
-s -Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declaration=
- -Wimplicit-int -Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultic=
-har -Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -W=
-switch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function -Wunused-la=
-bel -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings -W=
-nested-externs -Wstrict-prototypes -g -Wredundant-decls -Wmissing-prototype=
-s -Wmissing-declarations  -Wextra -Wattributes -Wendif-labels -Winit-self -=
-Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -=
-Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -=
-Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-prot=
-otypes -Wmissing-declarations -Wformat=3D2 -march=3Di386 -mrtd -mregparm=3D=
-3 -falign-functions=3D1 -falign-loops=3D1 -falign-jumps=3D1 -freg-struct-re=
-turn -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow -Wa,-mx86-used-note=
-=3Dno -msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe -fno-asynchrono=
-us-unwind-tables -fno-unwind-tables -fno-ident -fno-PIE -fno-pie -fno-stack=
--protector -Wtrampolines -Werror   -ffreestanding -fno-builtin -Wno-undef -=
-Wno-sign-compare -Wno-unused -Wno-unused-parameter -Wno-redundant-decls -Wn=
-o-unreachable-code -Wno-conversion   -MT lib/gnulib/regexp_module-regex.o -=
-MD -MP -MF lib/gnulib/.deps-core/regexp_module-regex.Tpo -c -o lib/gnulib/r=
-egexp_module-regex.o `test -f 'lib/gnulib/regex.c' || echo './'`lib/gnulib/=
-regex.c
-In file included from ../grub-core/lib/gnulib/libc-config.h:36,
-                 from lib/gnulib/regex.c:23:
-lib/gnulib/regcomp.c: In function =E2=80=98regerror=E2=80=99:
-../config.h:145:19: error: implicit declaration of function =E2=80=98grub_a=
-bort=E2=80=99; did you mean =E2=80=98grub_reboot=E2=80=99? [-Werror=3Dimpli=
-cit-function-declaration]
-  145 | #    define abort grub_abort
-      |                   ^~~~~~~~~~
-lib/gnulib/regcomp.c:509:5: note: in expansion of macro =E2=80=98abort=E2=
-=80=99
-  509 |     abort ();
-      |     ^~~~~
-../config.h:145:19: error: nested extern declaration of =E2=80=98grub_abort=
-=E2=80=99 [-Werror=3Dnested-externs]
-  145 | #    define abort grub_abort
-      |                   ^~~~~~~~~~
-lib/gnulib/regcomp.c:509:5: note: in expansion of macro =E2=80=98abort=E2=
-=80=99
-  509 |     abort ();
-      |     ^~~~~
-cc1: all warnings being treated as errors
-...
-$ git diff
-diff --git a/config.h.in b/config.h.in
-index 0fca0597d..8ad4aa0ac 100644
-=2D-- a/config.h.in
-+++ b/config.h.in
-@@ -142,7 +142,7 @@ typedef __UINT_FAST32_TYPE__ uint_fast32_t;
-  * a prototype for abort(), so leave this as a macro that doesn't take
-  * arguments.
-  */
-=2D#    define abort __builtin_trap
-+#    define abort grub_abort
- #  endif /* !_GL_INLINE_HEADER_BEGIN */
-=20
- /* gnulib doesn't build cleanly with older compilers. */
-$=20
+--
+Shaun R
+--------=_MB4467AB78-4F39-48BB-A953-5ED4453D8D01
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Be well,
-=2D-Robbie
+<html><head>
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmIhDUEUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEJDzQ/8Di/61c2ShfAkeoSwYOmi1IbRjeaT
-MCImIGLkJnwBmeIrTYf9KV7qpV0J5FWFiZVeVsEnNZ/22TnbCwqEKNPpbU4MLnJl
-gg7yY/w4cz6h5GP5U1TtNy3RbfDVbm+IbBeVGvNw8UqoN6tcyq0LygyXI6v0O+kz
-MYcxXzWudoYCrXCUd5cN5se4E5RxtQLaEb38A1aXQcvlLOWJ8DHPaYS+BYK/dJby
-+4eG/+VntyDyDND0VaWp8Fc5i1HgS9B6jUMP2KjqjREuVsg1nDbS/0xaQTnqP8kZ
-3puRkJWWXwKAeSNsc3Y7CKW5iw0FA1vHBUnrEwrjhnjBOoSxryjsK7CE0p+8h0+T
-44WioQTlqDIQrw3HU67Bjlke0Z2viQXDnEuZpE5rfUbgNcCP95Qbu3D56hf6BGM9
-UWDOdgMi0LvqD35CANNdqHqYC5uY968IjL3hkObuO9vdfjVBzL0SxG/42H8sA3b7
-iGcQDvf7mThqjDmXOSD7C/Ub55Dt1ologf5jmmin1A/FqzLXnFJDId/ncG0pNKLk
-NWt/nKZeS9ThQXkOW+WlHmiISTP7ijWu0clwJz5+9/H/hWMocSaWGGrYxUFTjPr1
-OzhcA4lbmI0XGEZ9F2lf8bQxOVktPrEmx2BlJodlb2UpRU6lah6NUsfW+7ZHXb94
-0XMJaXDoxZTeuNA=
-=cgVz
------END PGP SIGNATURE-----
---=-=-=--
+<style id=3D"css_styles">=20
+blockquote.cite { margin-left: 5px; margin-right: 0px; padding-left: 10px;=
+ padding-right:0px; border-left: 1px solid #cccccc }
+blockquote.cite2 {margin-left: 5px; margin-right: 0px; padding-left: 10px;=
+ padding-right:0px; border-left: 1px solid #cccccc; margin-top: 3px; padding=
+-top: 0px; }
+a img { border: 0px; }
+li[style=3D'text-align: center;'], li[style=3D'text-align: center; '], li[s=
+tyle=3D'text-align: right;'], li[style=3D'text-align: right; '] {  list-sty=
+le-position: inside;}
+body { font-family: Segoe UI; font-size: 12pt;   }=20
+.quote { margin-left: 1em; margin-right: 1em; border-left: 5px #ebebeb soli=
+d; padding-left: 0.3em; }
+ </style>
+</head>
+<body>I run a Xen virtual environment of with PVH guests.<div><br /></div><=
+div>I've built a grub2 image that loads the grub config from the guests dis=
+k so that grub can boot the correct kernel from that guests disk.</div><div=
+><span><br /></span></div><div><span>This works great with distro's that us=
+e unmodified versions of grub2 but if I try to use a distro like CentOS 8 I =
+run into problems because they look to have patched in something called bl=
+scfg and what ends up happening is I get the error /boot/grub/i386-xen_pvh/=
+blscfg.mod not found.</span></div><div><br /></div><div>I'm curious if ther=
+e is a way to build a grub2 PVH image that would load grub2, it's config an=
+d modules from the disk?</div><div><br /></div><div>--</div><div>Shaun R</d=
+iv></body></html>
+--------=_MB4467AB78-4F39-48BB-A953-5ED4453D8D01--
 
 
