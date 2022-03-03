@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nPsYO-0005pK-Iz
-	for mharc-grub-devel@gnu.org; Thu, 03 Mar 2022 16:00:04 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:58910)
+	id 1nPvLm-0000cc-Qq
+	for mharc-grub-devel@gnu.org; Thu, 03 Mar 2022 18:59:14 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:44908)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <shaun.reitan@ndchost.com>)
- id 1nPsYM-0005ji-Fu
- for grub-devel@gnu.org; Thu, 03 Mar 2022 16:00:02 -0500
-Received: from jade.ndchost.com ([204.10.36.36]:57098)
+ (Exim 4.90_1) (envelope-from <andy@strugglers.net>)
+ id 1nPvLk-0000Xi-T3
+ for grub-devel@gnu.org; Thu, 03 Mar 2022 18:59:13 -0500
+Received: from use.bitfolk.com ([85.119.80.223]:47609 helo=mail.bitfolk.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <shaun.reitan@ndchost.com>)
- id 1nPsYK-0003wJ-Ew
- for grub-devel@gnu.org; Thu, 03 Mar 2022 16:00:02 -0500
-Received: from staff.ndchost.com ([204.10.36.76]:53896 helo=[10.1.0.100])
- by jade.ndchost.com with esmtpsa (TLS1.2) tls
- TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.94.2)
- (envelope-from <shaun.reitan@ndchost.com>) id 1nPsXf-0008FK-10
- for grub-devel@gnu.org; Thu, 03 Mar 2022 12:59:17 -0800
-From: "Shaun Reitan" <shaun.reitan@ndchost.com>
+ (Exim 4.90_1) (envelope-from <andy@strugglers.net>)
+ id 1nPvLi-0004L4-Qh
+ for grub-devel@gnu.org; Thu, 03 Mar 2022 18:59:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitfolk.com
+ ; s=alpha;
+ h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:
+ Subject:To:From:Date:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive;
+ bh=dP0shSl7Mvxr6By6MpKGjGc2MMSSQ8KMgRKh7Aiqm08=; b=wlukjvmkQB6zCi4pGU6XqW6c8s
+ swvFeFw1LX8BnmcxvLaA5zs60ee8kAK1TdGW6WPr+IJ02iGWMn2nLRowLAo/W543p5wqO5lw/fMHh
+ 8efoU5FVff5cBfgITRc+jPKvCHRfPGHI6Lts5pq69zM8Hm37y9ieu0MMHVoDfzeI4GhE+CzqjqPI5
+ Dk0k8e7H3vYa1Vew3WPjcy5666HA04CM0VjrvLjUOyW/gxf/hl3UPIovZ6K2Uxhr+lxNPwKlA6Hp+
+ 34rMTy+txdIHqe7Q4GoMjJD0MaVfs31B8gGCQffdjdZtpYDQgGgP3UttexDIAjwpACqAQIIZ5+5eZ
+ 7S4PKYTg==;
+Received: from andy by mail.bitfolk.com with local (Exim 4.89)
+ (envelope-from <andy@strugglers.net>) id 1nPvKx-0006ER-TZ
+ for grub-devel@gnu.org; Thu, 03 Mar 2022 23:58:23 +0000
+Date: Thu, 3 Mar 2022 23:58:23 +0000
+From: Andy Smith <andy@strugglers.net>
 To: grub-devel@gnu.org
-Subject: Load grub from grub (XEN-PVH)
-Date: Thu, 03 Mar 2022 20:59:17 +0000
-Message-Id: <em0e3c77cb-ae37-4824-98a8-203662721183@desktop-19ukaum>
-Reply-To: "Shaun Reitan" <shaun.reitan@ndchost.com>
-User-Agent: eM_Client/8.2.1659.0
-Mime-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="------=_MB4467AB78-4F39-48BB-A953-5ED4453D8D01"
-X-AntiAbuse: This header was added to track abuse,
- please include it with any abuse report
-X-AntiAbuse: Primary Hostname - jade.ndchost.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - ndchost.com
-X-Get-Message-Sender-Via: jade.ndchost.com: authenticated_id:
- shaun.reitan@ndchost.com
-X-Authenticated-Sender: jade.ndchost.com: shaun.reitan@ndchost.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-Received-SPF: pass client-ip=204.10.36.36;
- envelope-from=shaun.reitan@ndchost.com; helo=jade.ndchost.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Subject: Re: Load grub from grub (XEN-PVH)
+Message-ID: <20220303235823.fy7xtxudkya37eou@bitfolk.com>
+References: <em0e3c77cb-ae37-4824-98a8-203662721183@desktop-19ukaum>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <em0e3c77cb-ae37-4824-98a8-203662721183@desktop-19ukaum>
+OpenPGP: id=BF15490B; url=http://strugglers.net/~andy/pubkey.asc
+X-URL: http://strugglers.net/wiki/User:Andy
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-SA-Exim-Connect-IP: <locally generated>
+X-SA-Exim-Mail-From: andy@strugglers.net
+X-SA-Exim-Scanned: No (on mail.bitfolk.com); SAEximRunCond expanded to false
+Received-SPF: none client-ip=85.119.80.223; envelope-from=andy@strugglers.net;
+ helo=mail.bitfolk.com
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_NONE=0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -58,60 +63,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Mar 2022 21:00:03 -0000
+X-List-Received-Date: Thu, 03 Mar 2022 23:59:13 -0000
 
---------=_MB4467AB78-4F39-48BB-A953-5ED4453D8D01
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Hi Shaun,
 
-I run a Xen virtual environment of with PVH guests.
+On Thu, Mar 03, 2022 at 08:59:17PM +0000, Shaun Reitan wrote:
+> if I try to use a distro like CentOS 8 I run into problems because
+> they look to have patched in something called blscfg and what ends
+> up happening is I get the error /boot/grub/i386-xen_pvh/blscfg.mod
+> not found.
 
-I've built a grub2 image that loads the grub config from the guests disk=20
-so that grub can boot the correct kernel from that guests disk.
+I have worked around this at the moment by doing:
 
-This works great with distro's that use unmodified versions of grub2 but=20
-if I try to use a distro like CentOS 8 I run into problems because they=20
-look to have patched in something called blscfg and what ends up=20
-happening is I get the error /boot/grub/i386-xen_pvh/blscfg.mod not=20
-found.
+echo "GRUB_ENABLE_BLSCFG=false" >> /etc/default/grub
 
-I'm curious if there is a way to build a grub2 PVH image that would load=20
-grub2, it's config and modules from the disk?
+in the CentOS guest, which disables that feature and ends up
+producing a grub.cfg that upstream GRUB understands.
 
---
-Shaun R
---------=_MB4467AB78-4F39-48BB-A953-5ED4453D8D01
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+> I'm curious if there is a way to build a grub2 PVH image that would load
+> grub2, it's config and modules from the disk?
 
-<html><head>
+I think that should be doable but I don't know exactly how to build
+that image right now. The Debian package of grub-xen-host gives the
+file /usr/lib/grub-xen/grub-i386-xen_pvh.bin (amongst others). If
+you install that package in a Debian guest are you able to load it
+with a (dom0) grub.cfg like
 
-<style id=3D"css_styles">=20
-blockquote.cite { margin-left: 5px; margin-right: 0px; padding-left: 10px;=
- padding-right:0px; border-left: 1px solid #cccccc }
-blockquote.cite2 {margin-left: 5px; margin-right: 0px; padding-left: 10px;=
- padding-right:0px; border-left: 1px solid #cccccc; margin-top: 3px; padding=
--top: 0px; }
-a img { border: 0px; }
-li[style=3D'text-align: center;'], li[style=3D'text-align: center; '], li[s=
-tyle=3D'text-align: right;'], li[style=3D'text-align: right; '] {  list-sty=
-le-position: inside;}
-body { font-family: Segoe UI; font-size: 12pt;   }=20
-.quote { margin-left: 1em; margin-right: 1em; border-left: 5px #ebebeb soli=
-d; padding-left: 0.3em; }
- </style>
-</head>
-<body>I run a Xen virtual environment of with PVH guests.<div><br /></div><=
-div>I've built a grub2 image that loads the grub config from the guests dis=
-k so that grub can boot the correct kernel from that guests disk.</div><div=
-><span><br /></span></div><div><span>This works great with distro's that us=
-e unmodified versions of grub2 but if I try to use a distro like CentOS 8 I =
-run into problems because they look to have patched in something called bl=
-scfg and what ends up happening is I get the error /boot/grub/i386-xen_pvh/=
-blscfg.mod not found.</span></div><div><br /></div><div>I'm curious if ther=
-e is a way to build a grub2 PVH image that would load grub2, it's config an=
-d modules from the disk?</div><div><br /></div><div>--</div><div>Shaun R</d=
-iv></body></html>
---------=_MB4467AB78-4F39-48BB-A953-5ED4453D8D01--
+if search -s -f /usr/lib/grub-xen/grub-i386-xen_pvh.bin ; then
+  menuentry "Load PVH GRUB from guest /usr/lib/grub-xen/grub-i386-xen_pvh.bin" {
+    search -s -f /usr/lib/grub-xen/grub-i386-xen_pvh.bin
+    echo "Booting (${root})/usr/lib/grub-xen/grub-i386-xen_pvh.bin..."
+    multiboot /usr/lib/grub-xen/grub-i386-xen_pvh.bin
+    boot
+  }
+fi
 
+If that works then I'm assuming there is no such package in CentOS
+that provides grub-i386-xen_pvh.bin so you'll have to make a package
+yourself for installation in guests. You probably already know how
+to do that since you've done it for your dom0, but if not, it is not
+too difficult.
+
+I have only ever tried the PV version of the above and that worked,
+but there is no interest amongst my users in running their own grub
+binary so I haven't tried it again in years and haven't updated it
+for PVH, which is now my default. CentOS and Fedora switching to
+blscfg before upstream GRUB has the feature is irritating but as
+long as it can be disabled I will do that.
+
+Cheers,
+Andy
 
