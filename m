@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nQ1ei-0001vq-Ko
-	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:12 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52168)
+	id 1nQ1en-0001xq-6T
+	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:17 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52214)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eT-0001sP-6m
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:05 -0500
-Received: from smtp26.services.sfr.fr ([93.17.128.192]:44469)
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eV-0001sX-13
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:07 -0500
+Received: from smtp26.services.sfr.fr ([93.17.128.192]:43293)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eP-0005Qg-3R
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:56 -0500
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvz18Nnz1LQKd3",
- "contextId":"e1a249b6-fa79-4195-b64a-96af234b33d0"}
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eP-0005Qs-IC
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:58 -0500
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw01Xdgz1LQKcv",
+ "contextId":"c0d45ffe-5ad7-4372-a73c-23bb36aafbc9"}
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yvz18Nnz1LQKd3;
- Fri,  4 Mar 2022 07:42:39 +0100 (CET)
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvy6vQDz1LQKcv",
- "contextId":"63bbfc7e-68e5-466d-bb26-02b1c063a833"}
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yw01Xdgz1LQKcv;
+ Fri,  4 Mar 2022 07:42:40 +0100 (CET)
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw00PYSz1LQKdR",
+ "contextId":"b47dffe7-b896-4bfb-8383-16d083b23295"}
 X-sfr-mailing: LEGIT
 X-sfr-spamrating: 40
 X-sfr-spam: not-spam
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=noos.fr; s=202006;
- t=1646376159; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=LTc3l2YTjl
- KVtoMgqnqKsIryqLTE7et7EuJvTys34NA=; b=Fpyr8sM7APpRwCymFwFkGZwworGOfcC35B1iR6
- C+vVaIRnJLdwV7K1J8eUHSBg2yMv4n5qESR1udsVZjeNrWZuIT7M0P0+kUfnKg8x5h7FZyUpFy2y
- RaupzsRkp3U0f9TunpgU8D1Hcx4XnZ2qdm2/J+Y7kHrGzS1/zyHPul8x60O9EswcWIvrZpoMtcqZ
- Rr8JTW2vjmV03GSE9hcyMFJ+QmIcwrxq9N09RFdMoct0eiVs8UkxaBbfxwVDl99mfxGyeWgmcmqv
- D6zs8B8FU7N0AyS2l4esizouSoHHf+a0ZLGz94zfa46XSZxwgSUQUwrYM2lFBKIQnPIiYg/q2VBg
+ t=1646376160; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=up+AUSAZv8
+ fm26b+fz1OQFaOJ+gKgfYKtLcawCuMhbs=; b=L2BJ7WrvGYWp9tJTC1TEylt7ubszJzdegm6/Lc
+ a0/8jB/8Od8AYoImciEtfA/+18278KPYRWKPFoTmjyIYPmKezf1a5e/svub0HetAk5UV3S+rc7hp
+ /sLoZ/dlE/8F6mLRDFdEn2WQpFnRUKJpEU4X0uAqQtpAyhv7gXG+85ugUT9o2CkDDVrjUxNPTZWW
+ ft6gQuNIZUEbAbnDfFY8iFvKf4PtV6tuT4Joxy4z37VB9qndANZ/QQCXlaN8jeZPlUPC1Vkk48db
+ Hdk5skZVfKyKOzaebP56wC5UXfx4D2CSwZ4mCfvO7WOd1jqXiCV3jYviBZAkHh0dPDDw7rm88atA
  ==
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
- by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yvy6vQDz1LQKcv;
- Fri,  4 Mar 2022 07:42:38 +0100 (CET)
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yw00PYSz1LQKdR;
+ Fri,  4 Mar 2022 07:42:40 +0100 (CET)
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
  (Authenticated sender: ehaouas@noos.fr)
  by msfrf2606.sfr.fr (SMTP Server) with ESMTPSA;
- Fri,  4 Mar 2022 07:42:38 +0100 (CET)
+ Fri,  4 Mar 2022 07:42:39 +0100 (CET)
 Authentication-Results: sfr.fr; auth=pass (LOGIN) smtp.auth=ehaouas@noos.fr
 From: Elyes Haouas <ehaouas@noos.fr>
 To: grub-devel@gnu.org
 Cc: Elyes Haouas <ehaouas@noos.fr>
-Subject: [PATCH 10/21] lib: Remove trailing whitespaces
-Date: Fri,  4 Mar 2022 07:42:04 +0100
-Message-Id: <20220304064215.2474-10-ehaouas@noos.fr>
+Subject: [PATCH 13/21] normal: Remove trailing whitespaces
+Date: Fri,  4 Mar 2022 07:42:07 +0100
+Message-Id: <20220304064215.2474-13-ehaouas@noos.fr>
 X-Mailer: git-send-email 2.35.1
 In-Reply-To: <20220304064215.2474-1-ehaouas@noos.fr>
 References: <20220304064215.2474-1-ehaouas@noos.fr>
@@ -61,6 +61,7 @@ X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_FILL_THIS_FORM_SHORT=0.01,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -74,113 +75,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Mar 2022 06:43:09 -0000
+X-List-Received-Date: Fri, 04 Mar 2022 06:43:10 -0000
 
 Signed-off-by: Elyes Haouas <ehaouas@noos.fr>
 ---
- grub-core/lib/arg.c                           |  2 +-
- grub-core/lib/crypto.c                        | 14 ++---
- grub-core/lib/efi/relocator.c                 |  8 +--
- grub-core/lib/fdt.c                           |  4 +-
- grub-core/lib/i386/reboot.c                   |  2 +-
- grub-core/lib/i386/relocator.c                |  2 +-
- grub-core/lib/ieee1275/cmos.c                 |  4 +-
- grub-core/lib/ieee1275/relocator.c            |  4 +-
- grub-core/lib/legacy_parse.c                  | 26 +++++-----
- .../lib/libgcrypt/cipher/test-getrusage.c     | 14 ++---
- .../lib/libgcrypt/mpi/generic/mpih-add1.c     |  6 +--
- .../lib/libgcrypt/mpi/generic/mpih-lshift.c   |  2 +-
- .../lib/libgcrypt/mpi/generic/mpih-mul1.c     |  4 +-
- .../lib/libgcrypt/mpi/generic/mpih-mul2.c     |  6 +--
- .../lib/libgcrypt/mpi/generic/mpih-mul3.c     |  4 +-
- .../lib/libgcrypt/mpi/generic/mpih-sub1.c     |  4 +-
- grub-core/lib/libgcrypt/mpi/i386/syntax.h     |  2 +-
- grub-core/lib/libgcrypt/mpi/m68k/syntax.h     |  2 +-
- grub-core/lib/mips/loongson/reboot.c          |  2 +-
- grub-core/lib/mips/relocator.c                |  2 +-
- grub-core/lib/posix_wrap/ctype.h              | 14 ++---
- grub-core/lib/posix_wrap/stdlib.h             |  2 +-
- grub-core/lib/posix_wrap/string.h             |  4 +-
- grub-core/lib/posix_wrap/wctype.h             |  2 +-
- grub-core/lib/powerpc/relocator.c             |  4 +-
- grub-core/lib/priority_queue.c                |  2 +-
- grub-core/lib/reed_solomon.c                  |  6 +--
- grub-core/lib/relocator.c                     | 48 ++++++++---------
- grub-core/lib/syslinux_parse.c                | 52 +++++++++----------
- grub-core/lib/xzembed/xz_dec_stream.c         |  6 +--
- 30 files changed, 127 insertions(+), 127 deletions(-)
+ grub-core/normal/auth.c       |  2 +-
+ grub-core/normal/charset.c    | 56 ++++++++++++++---------------
+ grub-core/normal/cmdline.c    |  2 +-
+ grub-core/normal/context.c    |  4 +--
+ grub-core/normal/crypto.c     | 20 +++++------
+ grub-core/normal/main.c       | 10 +++---
+ grub-core/normal/menu_entry.c | 14 ++++----
+ grub-core/normal/menu_text.c  | 24 ++++++-------
+ grub-core/normal/misc.c       |  2 +-
+ grub-core/normal/term.c       | 66 +++++++++++++++++------------------
+ 10 files changed, 100 insertions(+), 100 deletions(-)
 
-diff --git a/grub-core/lib/arg.c b/grub-core/lib/arg.c
-index ade82d5dc..c2bd6a452 100644
---- a/grub-core/lib/arg.c
-+++ b/grub-core/lib/arg.c
-@@ -270,7 +270,7 @@ grub_arg_parse (grub_extcmd_t cmd, int argc, char **argv,
- 	      for (curshort = arg + 1; *curshort; curshort++)
- 		if (!find_short (cmd->options, *curshort))
- 		  break;
--	    
-+
- 	      if (*curshort)
- 		{
- 		  if (add_arg (&argl, &num, arg) != 0)
-diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
-index ca334d5a4..396f76410 100644
---- a/grub-core/lib/crypto.c
-+++ b/grub-core/lib/crypto.c
-@@ -59,7 +59,7 @@ _gcry_burn_stack (int size)
- void __attribute__ ((noreturn))
- _gcry_assert_failed (const char *expr, const char *file, int line,
- 		     const char *func)
--  
-+
- {
-   grub_fatal ("assertion %s at %s:%d (%s) failed\n", expr, file, line, func);
- }
-@@ -83,7 +83,7 @@ void _gcry_log_error (const char *fmt, ...)
-     }
- }
- 
--void 
-+void
- grub_cipher_register (gcry_cipher_spec_t *cipher)
- {
-   cipher->next = grub_ciphers;
-@@ -102,14 +102,14 @@ grub_cipher_unregister (gcry_cipher_spec_t *cipher)
-       }
- }
- 
--void 
-+void
- grub_md_register (gcry_md_spec_t *digest)
- {
-   digest->next = grub_digests;
-   grub_digests = digest;
- }
- 
--void 
-+void
- grub_md_unregister (gcry_md_spec_t *cipher)
- {
-   gcry_md_spec_t **ciph;
-@@ -314,7 +314,7 @@ grub_crypto_hmac_init (const struct gcry_md_spec *md,
-   if (!ctx)
-     goto err;
- 
--  if ( keylen > md->blocksize ) 
-+  if ( keylen > md->blocksize )
-     {
-       helpkey = grub_malloc (md->mdlen);
-       if (!helpkey)
-@@ -335,7 +335,7 @@ grub_crypto_hmac_init (const struct gcry_md_spec *md,
- 
-   grub_memcpy ( ipad, key, keylen );
-   grub_memcpy ( opad, key, keylen );
--  for (i=0; i < md->blocksize; i++ ) 
-+  for (i=0; i < md->blocksize; i++ )
-     {
-       ipad[i] ^= 0x36;
-       opad[i] ^= 0x5c;
-@@ -458,7 +458,7 @@ grub_password_get (char buf[], unsigned buf_size)
+diff --git a/grub-core/normal/auth.c b/grub-core/normal/auth.c
+index 6be678c0d..517fc623f 100644
+--- a/grub-core/normal/auth.c
++++ b/grub-core/normal/auth.c
+@@ -162,7 +162,7 @@ grub_username_get (char buf[], unsigned buf_size)
  
    while (1)
      {
@@ -189,1122 +104,820 @@ index ca334d5a4..396f76410 100644
        if (key == '\n' || key == '\r')
  	break;
  
-diff --git a/grub-core/lib/efi/relocator.c b/grub-core/lib/efi/relocator.c
-index 319b69eeb..84da70a86 100644
---- a/grub-core/lib/efi/relocator.c
-+++ b/grub-core/lib/efi/relocator.c
-@@ -26,7 +26,7 @@
- #define NEXT_MEMORY_DESCRIPTOR(desc, size)	\
-   ((grub_efi_memory_descriptor_t *) ((char *) (desc) + (size)))
+diff --git a/grub-core/normal/charset.c b/grub-core/normal/charset.c
+index 4dfcc3107..7778f1a99 100644
+--- a/grub-core/normal/charset.c
++++ b/grub-core/normal/charset.c
+@@ -17,7 +17,7 @@
+  */
  
--unsigned 
-+unsigned
- grub_relocator_firmware_get_max_events (void)
- {
-   grub_efi_uintn_t mmapsize = 0, descriptor_size = 0;
-@@ -39,7 +39,7 @@ grub_relocator_firmware_get_max_events (void)
-   return 2 * (mmapsize / descriptor_size + 10);
- }
- 
--unsigned 
-+unsigned
- grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
- {
-   grub_efi_uintn_t mmapsize = 0, desc_size = 0;
-@@ -65,7 +65,7 @@ grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
-       grub_uint64_t start = desc->physical_start;
-       grub_uint64_t end = desc->physical_start + (desc->num_pages << 12);
- 
--      /* post-4G addresses are never supported on 32-bit EFI. 
-+      /* post-4G addresses are never supported on 32-bit EFI.
- 	 Moreover it has been reported that some 64-bit EFI contrary to the
- 	 spec don't map post-4G pages. So if you enable post-4G allocations,
- 	 map pages manually or check that they are mapped.
-@@ -81,7 +81,7 @@ grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
-       counter++;
-       events[counter].type = REG_FIRMWARE_END;
-       events[counter].pos = end;
--      counter++;      
-+      counter++;
-     }
- 
-   return counter;
-diff --git a/grub-core/lib/fdt.c b/grub-core/lib/fdt.c
-index 0d371c563..73cfa94a2 100644
---- a/grub-core/lib/fdt.c
-+++ b/grub-core/lib/fdt.c
-@@ -335,7 +335,7 @@ int grub_fdt_next_node (const void *fdt, unsigned int currentoffset)
-     return -1;
-   return (int) ((grub_addr_t) token - (grub_addr_t) fdt
- 		- grub_fdt_get_off_dt_struct (fdt));
--}			 
-+}
- 
- int grub_fdt_first_node (const void *fdt, unsigned int parentoffset)
- {
-@@ -355,7 +355,7 @@ int grub_fdt_first_node (const void *fdt, unsigned int parentoffset)
-     return -1;
-   return (int) ((grub_addr_t) token - (grub_addr_t) fdt
- 		- grub_fdt_get_off_dt_struct (fdt));
--}			 
-+}
- 
- /* Find a direct sub-node of a given parent node. */
- int grub_fdt_find_subnode (const void *fdt, unsigned int parentoffset,
-diff --git a/grub-core/lib/i386/reboot.c b/grub-core/lib/i386/reboot.c
-index dce0b563d..d0fd6a50e 100644
---- a/grub-core/lib/i386/reboot.c
-+++ b/grub-core/lib/i386/reboot.c
-@@ -55,7 +55,7 @@ grub_reboot (void)
-   state.a20 = 0;
- 
-   grub_stop_floppy ();
--  
-+
-   err = grub_relocator16_boot (relocator, state);
- 
-   while (1);
-diff --git a/grub-core/lib/i386/relocator.c b/grub-core/lib/i386/relocator.c
-index 34cbe834f..54a1dcd8b 100644
---- a/grub-core/lib/i386/relocator.c
-+++ b/grub-core/lib/i386/relocator.c
-@@ -131,7 +131,7 @@ grub_relocator16_boot (struct grub_relocator *rel,
-   if (err)
-     return err;
- 
--  grub_relocator16_cs = state.cs;  
-+  grub_relocator16_cs = state.cs;
-   grub_relocator16_ip = state.ip;
- 
-   grub_relocator16_ds = state.ds;
-diff --git a/grub-core/lib/ieee1275/cmos.c b/grub-core/lib/ieee1275/cmos.c
-index 328d70a0c..1400cfb67 100644
---- a/grub-core/lib/ieee1275/cmos.c
-+++ b/grub-core/lib/ieee1275/cmos.c
-@@ -52,7 +52,7 @@ grub_cmos_find_port_iter (struct grub_ieee1275_devalias *alias)
- #if GRUB_CPU_SIZEOF_VOID_P == 8
-   if (actual == 8)
+ /*
+-  Current problems with Unicode rendering: 
++  Current problems with Unicode rendering:
+   - B and BN bidi type characters (ignored)
+   - Mc type characters with combining class 0 (poorly combined)
+   - Mn type characters with combining class 0 (poorly combined)
+@@ -142,7 +142,7 @@ grub_get_num_of_utf8_bytes (const grub_uint32_t *src, grub_size_t size)
+   while (remaining--)
      {
--      grub_cmos_port = (volatile grub_uint8_t *) 
-+      grub_cmos_port = (volatile grub_uint8_t *)
- 	((((grub_addr_t) addr[0]) << 32) | addr[1]);
-       return 1;
-     }
-@@ -72,6 +72,6 @@ grub_cmos_find_port (void)
-   grub_ieee1275_devices_iterate (grub_cmos_find_port_iter);
-   if (!grub_cmos_port)
-     return grub_error (GRUB_ERR_IO, "no cmos found");
--  
-+
-   return GRUB_ERR_NONE;
- }
-diff --git a/grub-core/lib/ieee1275/relocator.c b/grub-core/lib/ieee1275/relocator.c
-index d1bb45c75..918392f1e 100644
---- a/grub-core/lib/ieee1275/relocator.c
-+++ b/grub-core/lib/ieee1275/relocator.c
-@@ -33,7 +33,7 @@ count (grub_uint64_t addr __attribute__ ((unused)),
-   return 0;
- }
- 
--unsigned 
-+unsigned
- grub_relocator_firmware_get_max_events (void)
- {
-   int counter = 0;
-@@ -82,7 +82,7 @@ grub_relocator_firmware_fill_events_iter (grub_uint64_t addr,
-   return 0;
- }
- 
--unsigned 
-+unsigned
- grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
- {
-   struct grub_relocator_firmware_fill_events_ctx ctx = {
-diff --git a/grub-core/lib/legacy_parse.c b/grub-core/lib/legacy_parse.c
-index 05719ab2c..fa0131a1e 100644
---- a/grub-core/lib/legacy_parse.c
-+++ b/grub-core/lib/legacy_parse.c
-@@ -92,7 +92,7 @@ static struct legacy_command legacy_commands[] =
-      2, {TYPE_FILE, TYPE_FILE}, FLAG_IGNORE_REST, "FILE1 FILE2",
-      "Compare the file FILE1 with the FILE2 and inform the different values"
-      " if any."},
--    {"color", "set color_normal='%s'; set color_highlight='%s'\n", NULL, 0, 
-+    {"color", "set color_normal='%s'; set color_highlight='%s'\n", NULL, 0,
-      2, {TYPE_VERBATIM, TYPE_VERBATIM},
-      FLAG_IGNORE_REST | FLAG_FALLBACK_AVAILABLE, "NORMAL [HIGHLIGHT]",
-      "Change the menu colors. The color NORMAL is used for most"
-@@ -115,7 +115,7 @@ static struct legacy_command legacy_commands[] =
-      0, {}, 0, 0, "Turn on/off the debug mode."},
-     {"default",
-      "set default='%s'; if [ x\"$default\" = xsaved ]; then load_env; "
--     "set default=\"$saved_entry\"; fi\n", NULL, 0, 1, {TYPE_VERBATIM}, 0, 
-+     "set default=\"$saved_entry\"; fi\n", NULL, 0, 1, {TYPE_VERBATIM}, 0,
-      "[NUM | `saved']",
-      "Set the default entry to entry number NUM (if not specified, it is"
-      " 0, the first entry) or the entry number saved by savedefault."},
-@@ -128,7 +128,7 @@ static struct legacy_command legacy_commands[] =
-      " tag."},
-     {"displayapm", "lsapm\n", NULL, 0, 0, {}, 0, 0,
-      "Display APM BIOS information."},
--    {"displaymem", "lsmmap\n", NULL, 0, 0, {}, 0, 0, 
-+    {"displaymem", "lsmmap\n", NULL, 0, 0, {}, 0, 0,
-      "Display what GRUB thinks the system address space map of the"
-      " machine is, including all regions of physical RAM installed."},
-     /* FIXME: device and efimap unsupported.  */
-@@ -213,7 +213,7 @@ static struct legacy_command legacy_commands[] =
-      1, {TYPE_BOOL}, FLAG_FALLBACK_AVAILABLE, "[FLAG]",
-      "Toggle pager mode with no argument. If FLAG is given and its value"
-      " is `on', turn on the mode. If FLAG is `off', turn off the mode."},
--    {"pager", 
-+    {"pager",
-      "if [ \"$pager\" = 1 ]; then pager=0; echo Internal pager is now off;"
-       "else pager=1; echo Internal pager is now on; fi\n", NULL, 0, 0, {},
-      FLAG_FALLBACK, NULL, NULL},
-@@ -291,7 +291,7 @@ static struct legacy_command legacy_commands[] =
-      "Save the current entry as the default boot entry if no argument is"
-      " specified. If a number is specified, this number is saved. If"
-      " `fallback' is used, next fallback entry is saved."},
--    {"serial", "serial %s\n", NULL, 0, 1, {TYPE_REST_VERBATIM}, 0, 
-+    {"serial", "serial %s\n", NULL, 0, 1, {TYPE_REST_VERBATIM}, 0,
-      "[--unit=UNIT] [--port=PORT] [--speed=SPEED] [--word=WORD] "
-      "[--parity=PARITY] [--stop=STOP] [--device=DEV]",
-      "Initialize a serial device. UNIT is a digit that specifies which serial"
-@@ -438,7 +438,7 @@ adjust_file (const char *in, grub_size_t len)
-     {
-       if (*ptr == '\'' || *ptr == '\\')
- 	*outptr++ = '\\';
+       grub_uint32_t code = *ptr++;
 -      
 +
-       *outptr++ = *ptr;
-     }
-   if (subpart != -1)
-@@ -451,7 +451,7 @@ adjust_file (const char *in, grub_size_t len)
-     {
-       if (*ptr == '\'' || *ptr == '\\')
- 	*outptr++ = '\\';
--      
-+
-       *outptr++ = *ptr;
-     }
-   *outptr = 0;
-@@ -489,7 +489,7 @@ is_option (enum arg_type opt, const char *curarg, grub_size_t len)
-       return (len >= 2 && curarg[0] == '-' && curarg[1] == '-');
-     default:
-       return 0;
--    } 
-+    }
- }
+       if (code <= 0x007F)
+ 	cnt++;
+       else if (code <= 0x07FF)
+@@ -205,7 +205,7 @@ grub_utf8_to_ucs4_alloc (const char *msg, grub_uint32_t **unicode_msg,
+   grub_size_t msg_len = grub_strlen (msg);
  
- char *
-@@ -635,7 +635,7 @@ grub_legacy_parse (const char *buf, char **entryname, char **suffix)
- 
-   {
-     int hold_arg = 0;
--    const char *curarg = NULL; 
-+    const char *curarg = NULL;
-     for (i = 0; i < legacy_commands[cmdnum].argc; i++)
-       {
-  	grub_size_t curarglen;
-@@ -685,7 +685,7 @@ grub_legacy_parse (const char *buf, char **entryname, char **suffix)
- 		    ptr++;
- 		  overhead += 3;
- 		}
--		
-+
- 	      outptr0 = args[i] = grub_malloc (overhead + (ptr - curarg));
- 	      if (!outptr0)
- 		return NULL;
-@@ -819,14 +819,14 @@ grub_legacy_parse (const char *buf, char **entryname, char **suffix)
-       case TYPE_FORCE_OPTION:
-       case TYPE_NOAPM_OPTION:
-       case TYPE_TYPE_OR_NOMEM_OPTION:
--      case TYPE_OPTION:	
-+      case TYPE_OPTION:
- 	args[i] = grub_strdup ("");
- 	break;
-       case TYPE_BOOL:
-       case TYPE_INT:
- 	args[i] = grub_strdup ("0");
- 	break;
--      case TYPE_VBE_MODE:    
-+      case TYPE_VBE_MODE:
- 	args[i] = grub_strdup ("auto");
- 	break;
-       }
-@@ -849,7 +849,7 @@ grub_legacy_parse (const char *buf, char **entryname, char **suffix)
-       if (!invert)
- 	return NULL;
-       grub_memcpy (invert, slash + 1, len - (slash - corig) - 1);
--      invert[len - (slash - args[0]) - 1] = '/'; 
-+      invert[len - (slash - args[0]) - 1] = '/';
-       grub_memcpy (invert + len - (slash - corig), corig, slash - corig);
-       invert[len] = 0;
-       args[legacy_commands[cmdnum].argc] = invert;
-diff --git a/grub-core/lib/libgcrypt/cipher/test-getrusage.c b/grub-core/lib/libgcrypt/cipher/test-getrusage.c
-index 479eaab8d..978cf2de9 100644
---- a/grub-core/lib/libgcrypt/cipher/test-getrusage.c
-+++ b/grub-core/lib/libgcrypt/cipher/test-getrusage.c
-@@ -27,7 +27,7 @@ main (int argc, char **argv)
-     }
- 
-   printf ("ru_utime   = %ld.%06ld\n",
--          buf.ru_utime.tv_sec, buf.ru_utime.tv_usec); 
-+          buf.ru_utime.tv_sec, buf.ru_utime.tv_usec);
-   printf ("ru_stime   = %ld.%06ld\n",
-           buf.ru_stime.tv_sec, buf.ru_stime.tv_usec);
-   printf ("ru_maxrss  = %ld\n", buf.ru_maxrss   );
-@@ -60,7 +60,7 @@ collect_rusage_stats (struct rusage *rb)
- {
-   static int idx;
-   static struct rusage buf[100];
--  
-+
-   if (!rb)
-     {
-       int i;
-@@ -68,12 +68,12 @@ collect_rusage_stats (struct rusage *rb)
-       fprintf (stderr, "ru_utime   ru_stime   ru_minflt  ru_nvcsw  ru_nivcsw\n");
-       for (i=0; i < idx; i++)
-         fprintf (stderr, "%ld.%06ld   %ld.%06ld %5ld       %5ld      %5ld\n",
--                 buf[i].ru_utime.tv_sec, buf[i].ru_utime.tv_usec, 
--                 buf[i].ru_stime.tv_sec, buf[i].ru_stime.tv_usec, 
--                 buf[i].ru_minflt, 
-+                 buf[i].ru_utime.tv_sec, buf[i].ru_utime.tv_usec,
-+                 buf[i].ru_stime.tv_sec, buf[i].ru_stime.tv_usec,
-+                 buf[i].ru_minflt,
-                  buf[i].ru_nvcsw,
-                  buf[i].ru_nivcsw);
--    }      
-+    }
-   else if (idx < DIM(buf))
-     {
-       buf[idx++] = *rb;
-@@ -99,7 +99,7 @@ collect_rusage_stats (struct rusage *rb)
-      add_randomness( &buf, sizeof buf, 1 );
-      memset( &buf, 0, sizeof buf );
-    }
+   *unicode_msg = grub_calloc (msg_len, sizeof (grub_uint32_t));
 - 
 +
- */
+   if (!*unicode_msg)
+     return -1;
  
+@@ -408,11 +408,11 @@ is_type_after (enum grub_comb_type a, enum grub_comb_type b)
+ {
+   /* Shadda is numerically higher than most of Arabic diacritics but has
+      to be rendered before them.  */
+-  if (a == GRUB_UNICODE_COMB_ARABIC_SHADDA 
++  if (a == GRUB_UNICODE_COMB_ARABIC_SHADDA
+       && b <= GRUB_UNICODE_COMB_ARABIC_KASRA
+       && b >= GRUB_UNICODE_COMB_ARABIC_FATHATAN)
+     return 0;
+-  if (b == GRUB_UNICODE_COMB_ARABIC_SHADDA 
++  if (b == GRUB_UNICODE_COMB_ARABIC_SHADDA
+       && a <= GRUB_UNICODE_COMB_ARABIC_KASRA
+       && a >= GRUB_UNICODE_COMB_ARABIC_FATHATAN)
+     return 1;
+@@ -441,7 +441,7 @@ grub_unicode_aglomerate_comb (const grub_uint32_t *in, grub_size_t inlen,
  
-diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-add1.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-add1.c
-index 4a84df64d..4ffe0eb23 100644
---- a/grub-core/lib/libgcrypt/mpi/generic/mpih-add1.c
-+++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-add1.c
-@@ -1,5 +1,5 @@
- /* mpihelp-add_1.c  -  MPI helper functions
-- * Copyright (C) 1994, 1996, 1997, 1998, 
-+ * Copyright (C) 1994, 1996, 1997, 1998,
-  *               2000, 2002 Free Software Foundation, Inc.
-  *
-  * This file is part of Libgcrypt.
-@@ -48,7 +48,7 @@ _gcry_mpih_add_n (mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
-   res_ptr -= j;
- 
-   cy = 0;
--  do 
-+  do
+   for (ptr = in; ptr < in + inlen; ptr++)
      {
-       y = s2_ptr[j];
-       x = s1_ptr[j];
-@@ -57,7 +57,7 @@ _gcry_mpih_add_n (mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
-       y += x; 		  /* add other addend */
-       cy += y < x;	  /* get out carry from that add, combine */
-       res_ptr[j] = y;
--    } 
-+    }
-   while ( ++j );
- 
-   return cy;
-diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-lshift.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-lshift.c
-index f48c12cd0..8c1d943b0 100644
---- a/grub-core/lib/libgcrypt/mpi/generic/mpih-lshift.c
-+++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-lshift.c
-@@ -54,7 +54,7 @@ _gcry_mpih_lshift( mpi_ptr_t wp, mpi_ptr_t up, mpi_size_t usize,
-   low_limb = up[i];
-   retval = low_limb >> sh_2;
-   high_limb = low_limb;
--  while ( --i >= 0 ) 
-+  while ( --i >= 0 )
-     {
-       low_limb = up[i];
-       wp[i] = (high_limb << sh_1) | (low_limb >> sh_2);
-diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul1.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul1.c
-index 0e8197d88..614646c43 100644
---- a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul1.c
-+++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul1.c
-@@ -48,13 +48,13 @@ _gcry_mpih_mul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr, mpi_size_t s1_size,
-   res_ptr -= j;
- 
-   cy_limb = 0;
--  do 
-+  do
-     {
-       umul_ppmm( prod_high, prod_low, s1_ptr[j], s2_limb );
-       prod_low += cy_limb;
-       cy_limb = (prod_low < cy_limb?1:0) + prod_high;
-       res_ptr[j] = prod_low;
--    } 
-+    }
-   while( ++j );
- 
-   return cy_limb;
-diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul2.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul2.c
-index 3b7549605..56979dfdb 100644
---- a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul2.c
-+++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul2.c
-@@ -48,7 +48,7 @@ _gcry_mpih_addmul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
-   s1_ptr -= j;
- 
-   cy_limb = 0;
--  do 
-+  do
-     {
-       umul_ppmm( prod_high, prod_low, s1_ptr[j], s2_limb );
- 
-@@ -59,9 +59,9 @@ _gcry_mpih_addmul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
-       prod_low = x + prod_low;
-       cy_limb += prod_low < x?1:0;
-       res_ptr[j] = prod_low;
--    } 
-+    }
-   while ( ++j );
--    
-+
-   return cy_limb;
- }
- 
-diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul3.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul3.c
-index 5e84f94f3..9b8df1a69 100644
---- a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul3.c
-+++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul3.c
-@@ -48,7 +48,7 @@ _gcry_mpih_submul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
-   s1_ptr -= j;
- 
-   cy_limb = 0;
--  do 
-+  do
-     {
-       umul_ppmm( prod_high, prod_low, s1_ptr[j], s2_limb);
- 
-@@ -59,7 +59,7 @@ _gcry_mpih_submul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
-       prod_low = x - prod_low;
-       cy_limb += prod_low > x?1:0;
-       res_ptr[j] = prod_low;
--    } 
-+    }
-   while( ++j );
- 
-   return cy_limb;
-diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-sub1.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-sub1.c
-index e88821bfb..25b08af1c 100644
---- a/grub-core/lib/libgcrypt/mpi/generic/mpih-sub1.c
-+++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-sub1.c
-@@ -48,7 +48,7 @@ _gcry_mpih_sub_n( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
-   res_ptr -= j;
- 
-   cy = 0;
--  do 
-+  do
-     {
-       y = s2_ptr[j];
-       x = s1_ptr[j];
-@@ -57,7 +57,7 @@ _gcry_mpih_sub_n( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
-       y = x - y;		  /* main subtract */
-       cy += y > x;		  /* get out carry from the subtract, combine */
-       res_ptr[j] = y;
--    } 
-+    }
-   while( ++j );
- 
-   return cy;
-diff --git a/grub-core/lib/libgcrypt/mpi/i386/syntax.h b/grub-core/lib/libgcrypt/mpi/i386/syntax.h
-index 39ede988f..88845f28d 100644
---- a/grub-core/lib/libgcrypt/mpi/i386/syntax.h
-+++ b/grub-core/lib/libgcrypt/mpi/i386/syntax.h
-@@ -1,6 +1,6 @@
- /* syntax.h -- Definitions for x86 syntax variations.
-  *
-- *       Copyright (C) 1992, 1994, 1995, 1998, 
-+ *       Copyright (C) 1992, 1994, 1995, 1998,
-  *                     2001, 2002 Free Software Foundation, Inc.
-  *
-  * This file is part of Libgcrypt.
-diff --git a/grub-core/lib/libgcrypt/mpi/m68k/syntax.h b/grub-core/lib/libgcrypt/mpi/m68k/syntax.h
-index e27de98b4..6a3fea130 100644
---- a/grub-core/lib/libgcrypt/mpi/m68k/syntax.h
-+++ b/grub-core/lib/libgcrypt/mpi/m68k/syntax.h
-@@ -2,7 +2,7 @@
-  *
-  *      Copyright (C) 1992, 1994, 1996, 1998,
-  *                    2001, 2002 Free Software Foundation, Inc.
-- *       
-+ *
-  * This file is part of Libgcrypt.
-  *
-  * Libgcrypt is free software; you can redistribute it and/or modify
-diff --git a/grub-core/lib/mips/loongson/reboot.c b/grub-core/lib/mips/loongson/reboot.c
-index a20e5748b..7317e5868 100644
---- a/grub-core/lib/mips/loongson/reboot.c
-+++ b/grub-core/lib/mips/loongson/reboot.c
-@@ -42,7 +42,7 @@ grub_reboot (void)
- 	  break;
- 	grub_cs5536_write_msr (dev, GRUB_CS5536_MSR_DIVIL_RESET,
- 			       grub_cs5536_read_msr (dev,
--						     GRUB_CS5536_MSR_DIVIL_RESET) 
-+						     GRUB_CS5536_MSR_DIVIL_RESET)
- 			       | 1);
- 	break;
-       }
-diff --git a/grub-core/lib/mips/relocator.c b/grub-core/lib/mips/relocator.c
-index 743b213e6..773f3b769 100644
---- a/grub-core/lib/mips/relocator.c
-+++ b/grub-core/lib/mips/relocator.c
-@@ -103,7 +103,7 @@ grub_cpu_relocator_forward (void *ptr0, void *src, void *dest,
-   write_reg (8, (grub_uint32_t) src, &ptr);
-   write_reg (9, (grub_uint32_t) dest, &ptr);
-   write_reg (10, (grub_uint32_t) size, &ptr);
--  grub_memcpy (ptr, &grub_relocator_forward_start, 
-+  grub_memcpy (ptr, &grub_relocator_forward_start,
- 	       RELOCATOR_SRC_SIZEOF (forward));
- }
- 
-diff --git a/grub-core/lib/posix_wrap/ctype.h b/grub-core/lib/posix_wrap/ctype.h
-index 38b572703..67bcaac68 100644
---- a/grub-core/lib/posix_wrap/ctype.h
-+++ b/grub-core/lib/posix_wrap/ctype.h
-@@ -27,13 +27,13 @@ toupper (int c)
-   return grub_toupper (c);
- }
- 
--static inline int 
-+static inline int
- isspace (int c)
- {
-   return grub_isspace (c);
- }
- 
--static inline int 
-+static inline int
- isdigit (int c)
- {
-   return grub_isdigit (c);
-@@ -63,19 +63,19 @@ isxdigit (int c)
-   return grub_isxdigit (c);
- }
- 
--static inline int 
-+static inline int
- isprint (int c)
- {
-   return grub_isprint (c);
- }
- 
--static inline int 
-+static inline int
- iscntrl (int c)
- {
-   return !grub_isprint (c);
- }
- 
--static inline int 
-+static inline int
- isgraph (int c)
- {
-   return grub_isprint (c) && !grub_isspace (c);
-@@ -87,13 +87,13 @@ isalnum (int c)
-   return grub_isalpha (c) || grub_isdigit (c);
- }
- 
--static inline int 
-+static inline int
- ispunct (int c)
- {
-   return grub_isprint (c) && !grub_isspace (c) && !isalnum (c);
- }
- 
--static inline int 
-+static inline int
- isalpha (int c)
- {
-   return grub_isalpha (c);
-diff --git a/grub-core/lib/posix_wrap/stdlib.h b/grub-core/lib/posix_wrap/stdlib.h
-index 7a8d385e9..148e9d94b 100644
---- a/grub-core/lib/posix_wrap/stdlib.h
-+++ b/grub-core/lib/posix_wrap/stdlib.h
-@@ -23,7 +23,7 @@
- #include <grub/misc.h>
- #include <grub/safemath.h>
- 
--static inline void 
-+static inline void
- free (void *ptr)
- {
-   grub_free (ptr);
-diff --git a/grub-core/lib/posix_wrap/string.h b/grub-core/lib/posix_wrap/string.h
-index 7ae6eee97..1adb450b5 100644
---- a/grub-core/lib/posix_wrap/string.h
-+++ b/grub-core/lib/posix_wrap/string.h
-@@ -30,13 +30,13 @@ strlen (const char *s)
-   return grub_strlen (s);
- }
- 
--static inline int 
-+static inline int
- strcmp (const char *s1, const char *s2)
- {
-   return grub_strcmp (s1, s2);
- }
- 
--static inline int 
-+static inline int
- strcasecmp (const char *s1, const char *s2)
- {
-   return grub_strcasecmp (s1, s2);
-diff --git a/grub-core/lib/posix_wrap/wctype.h b/grub-core/lib/posix_wrap/wctype.h
-index 3771dc5cb..cc9faf554 100644
---- a/grub-core/lib/posix_wrap/wctype.h
-+++ b/grub-core/lib/posix_wrap/wctype.h
-@@ -37,7 +37,7 @@ static inline wctype_t
- wctype (const char *name)
- {
-   wctype_t i;
--  static const char names[][10] = { "", 
-+  static const char names[][10] = { "",
- 				    "alnum", "cntrl", "lower",
- 				    "space", "alpha", "digit",
- 				    "print", "upper", "blank",
-diff --git a/grub-core/lib/powerpc/relocator.c b/grub-core/lib/powerpc/relocator.c
-index 8ffb8b686..15aeb0246 100644
---- a/grub-core/lib/powerpc/relocator.c
-+++ b/grub-core/lib/powerpc/relocator.c
-@@ -55,7 +55,7 @@ static void
- write_reg (int regn, grub_uint32_t val, void **target)
- {
-   /* lis r, val >> 16  */
--  *(grub_uint32_t *) *target = 
-+  *(grub_uint32_t *) *target =
-     ((0x3c00 | (regn << 5)) << 16) | (val >> 16);
-   *target = ((grub_uint32_t *) *target) + 1;
-   /* ori r, r, val & 0xffff. */
-@@ -99,7 +99,7 @@ grub_cpu_relocator_forward (void *ptr0, void *src, void *dest,
-   write_reg (8, (grub_uint32_t) src, &ptr);
-   write_reg (9, (grub_uint32_t) dest, &ptr);
-   write_reg (10, (grub_uint32_t) size, &ptr);
--  grub_memcpy (ptr, &grub_relocator_forward_start, 
-+  grub_memcpy (ptr, &grub_relocator_forward_start,
- 	       RELOCATOR_SRC_SIZEOF (forward));
- }
- 
-diff --git a/grub-core/lib/priority_queue.c b/grub-core/lib/priority_queue.c
-index 7d5e7c05a..ba59dda79 100644
---- a/grub-core/lib/priority_queue.c
-+++ b/grub-core/lib/priority_queue.c
-@@ -139,7 +139,7 @@ void
- grub_priority_queue_pop (grub_priority_queue_t pq)
- {
-   grub_size_t p;
--  
-+
-   swap (pq, 0, pq->used - 1);
-   pq->used--;
-   for (p = 0; left_child (p) < pq->used; )
-diff --git a/grub-core/lib/reed_solomon.c b/grub-core/lib/reed_solomon.c
-index 467305b46..82779a296 100644
---- a/grub-core/lib/reed_solomon.c
-+++ b/grub-core/lib/reed_solomon.c
-@@ -265,7 +265,7 @@ rs_recover (gf_single_t *mm, grub_size_t s, grub_size_t rs)
-       sigma[i] = 0;
- 
-     gauss_solve (eqstat, rs2, rs2, sigma);
--  } 
-+  }
- 
-   for (i = 0; i < (int) (rs + s); i++)
-     if (pol_evaluate (sigma, rs2 - 1, 255 - i) == gf_powx[i])
-@@ -338,7 +338,7 @@ encode_block (gf_single_t *ptr, grub_size_t s,
-       for (j = 0; j < ds; j++)
- 	m[j] = ptr[SECTOR_SIZE * j + i];
-       rs_encode (m, ds, rr);
--      for (j = 0; j < rr; j++)      
-+      for (j = 0; j < rr; j++)
- 	rptr[SECTOR_SIZE * j + i] = m[j + ds];
-       free (m);
-     }
-@@ -473,7 +473,7 @@ main (int argc, char **argv)
- 
-   buf = xmalloc (s + rs + SECTOR_SIZE);
-   fread (buf, 1, s + rs, out);
--  fclose (out);  
-+  fclose (out);
- #endif
- #if 1
-   grub_memset (buf + 512 * 15, 0, 512);
-diff --git a/grub-core/lib/relocator.c b/grub-core/lib/relocator.c
-index f2c1944c2..68ef1289a 100644
---- a/grub-core/lib/relocator.c
-+++ b/grub-core/lib/relocator.c
-@@ -108,7 +108,7 @@ grub_relocator_new (void)
-   ret = grub_zalloc (sizeof (struct grub_relocator));
-   if (!ret)
-     return NULL;
--    
-+
-   ret->postchunks = ~(grub_phys_addr_t) 0;
-   ret->relocators_size = grub_relocator_jumper_size;
-   grub_dprintf ("relocator", "relocators_size=%lu\n",
-@@ -139,7 +139,7 @@ allocate_regstart (grub_phys_addr_t addr, grub_size_t size, grub_mm_region_t rb,
-   grub_mm_header_t new_header;
-   grub_mm_header_t hb = (grub_mm_header_t) (rb + 1);
- 
--#ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF  
-+#ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF
-   grub_dprintf ("relocator", "ra = %p, rb = %p\n", regancestor, rb);
- #endif
-   newreg_start = ALIGN_UP (newreg_raw_start, GRUB_MM_ALIGN);
-@@ -163,7 +163,7 @@ allocate_regstart (grub_phys_addr_t addr, grub_size_t size, grub_mm_region_t rb,
-     {
-       new_header = hb->next;
-       if (new_header == hb)
--	new_header = (void *) (newreg_start + sizeof (*rb));	    
-+	new_header = (void *) (newreg_start + sizeof (*rb));
-     }
-   {
-     struct grub_mm_header *newregfirst = rb->first;
-@@ -212,7 +212,7 @@ allocate_inreg (grub_phys_addr_t paddr, grub_size_t size,
- 		(unsigned long) paddr, (unsigned long) size, hb, hbp,
- 		rb, (unsigned long) vaddr);
- #endif
--    
-+
-   if (ALIGN_UP (vaddr + size, GRUB_MM_ALIGN) + GRUB_MM_ALIGN
-       <= (grub_addr_t) (hb + hb->size))
-     {
-@@ -246,7 +246,7 @@ allocate_inreg (grub_phys_addr_t paddr, grub_size_t size,
+-      /* Variation selectors >= 17 are outside of BMP and SMP. 
++      /* Variation selectors >= 17 are outside of BMP and SMP.
+ 	 Handle variation selectors first to avoid potentially costly lookups.
+       */
+       if (*ptr >= GRUB_UNICODE_VARIATION_SELECTOR_1
+@@ -458,7 +458,7 @@ grub_unicode_aglomerate_comb (const grub_uint32_t *in, grub_size_t inlen,
+ 	    out->variant = *ptr - GRUB_UNICODE_VARIATION_SELECTOR_17 + 17;
+ 	  continue;
  	}
-       else
- 	foll = hb->next;
 -	
 +
-       hbp->next = foll;
-       if (rb->first == hb)
- 	{
-@@ -409,7 +409,7 @@ free_subchunk (const struct grub_relocator_subchunk *subchu)
-       }
-       break;
- #endif
--    }  
-+    }
- }
- 
- static int
-@@ -439,7 +439,7 @@ malloc_in_range (struct grub_relocator *rel,
-   if (end < start + size)
-     return 0;
- 
--  /* We have to avoid any allocations when filling scanline events. 
-+  /* We have to avoid any allocations when filling scanline events.
-      Hence 2-stages.
-    */
-   for (r = grub_mm_base; r; r = r->next)
-@@ -527,7 +527,7 @@ malloc_in_range (struct grub_relocator *rel,
+       enum grub_comb_type comb_type;
+       comb_type = grub_unicode_get_comb_type (*ptr);
+       if (comb_type)
+@@ -598,7 +598,7 @@ bidi_line_wrap (struct grub_unicode_glyph *visual_out,
+   for (k = 0; k <= visual_len; k++)
      {
- #ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF
-       grub_dprintf ("relocator", "Blocking at 0x%lx-0x%lx\n",
--		    (unsigned long) r - r->pre_size, 
-+		    (unsigned long) r - r->pre_size,
- 		    (unsigned long) (r + 1) + r->size);
- #endif
-       events[N].type = FIRMWARE_BLOCK_START;
-@@ -596,7 +596,7 @@ malloc_in_range (struct grub_relocator *rel,
-       p = pa->next;
-       if (p->magic == GRUB_MM_ALLOC_MAGIC)
- 	continue;
--      do 
-+      do
+       grub_ssize_t last_width = 0;
+- 
++
+       if (pos && k != visual_len)
  	{
- 	  if (p->magic != GRUB_MM_FREE_MAGIC)
- 	    grub_fatal ("%s:%d free magic broken at %p (0x%x)\n",
-@@ -654,12 +654,12 @@ malloc_in_range (struct grub_relocator *rel,
-       {
- 	grub_memset (counter, 0, (1 + (1 << DIGITSORT_BITS)) * sizeof (counter[0]));
- 	for (j = 0; j < N; j++)
--	  counter[((events[j].pos >> (DIGITSORT_BITS * i)) 
-+	  counter[((events[j].pos >> (DIGITSORT_BITS * i))
- 		   & DIGITSORT_MASK) + 1]++;
- 	for (j = 0; j <= DIGITSORT_MASK; j++)
- 	  counter[j+1] += counter[j];
- 	for (j = 0; j < N; j++)
--	  eventt[counter[((events[j].pos >> (DIGITSORT_BITS * i)) 
-+	  eventt[counter[((events[j].pos >> (DIGITSORT_BITS * i))
- 			  & DIGITSORT_MASK)]++] = events[j];
- 	t = eventt;
- 	eventt = events;
-@@ -680,7 +680,7 @@ malloc_in_range (struct grub_relocator *rel,
-     const int nlefto = 0;
- #endif
-     grub_addr_t starta = 0;
--    for (j = from_low_priv ? 0 : N - 1; from_low_priv ? j < N : (j + 1); 
-+    for (j = from_low_priv ? 0 : N - 1; from_low_priv ? j < N : (j + 1);
- 	 from_low_priv ? j++ : j--)
-       {
- 	int isinsidebefore, isinsideafter;
-@@ -734,7 +734,7 @@ malloc_in_range (struct grub_relocator *rel,
- 	    nstarted--;
- 	    break;
+ 	  pos[visual[k].orig_pos].x = line_width;
+@@ -624,9 +624,9 @@ bidi_line_wrap (struct grub_unicode_glyph *visual_out,
+ 	  last_space_width = line_width;
+ 	}
+ 
+-      if (((grub_ssize_t) maxwidth > 0 
++      if (((grub_ssize_t) maxwidth > 0
+ 	   && line_width > (grub_ssize_t) maxwidth) || k == visual_len)
+-	{	  
++	{
+ 	  unsigned min_odd_level = 0xffffffff;
+ 	  unsigned max_level = 0;
+ 	  unsigned kk = k;
+@@ -660,7 +660,7 @@ bidi_line_wrap (struct grub_unicode_glyph *visual_out,
  	  }
--	isinsideafter = (!ncollisions && (nstarted || ((nlefto || nstartedfw) 
-+	isinsideafter = (!ncollisions && (nstarted || ((nlefto || nstartedfw)
- 						       && !nblockfw)));
- 	if (from_low_priv) {
- 	  if (!isinsidebefore && isinsideafter)
-@@ -847,13 +847,13 @@ malloc_in_range (struct grub_relocator *rel,
- 		      fend
- 			= ALIGN_UP (alloc_end,
- 				    GRUB_RELOCATOR_FIRMWARE_REQUESTS_QUANT);
--#ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF  
-+#ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF
- 		      grub_dprintf ("relocator", "requesting %lx-%lx\n",
- 				    (unsigned long) fstart,
- 				    (unsigned long) fend);
- #endif
- 		      /* The failure here can be very expensive.  */
--		      if (!grub_relocator_firmware_alloc_region (fstart, 
-+		      if (!grub_relocator_firmware_alloc_region (fstart,
- 								 fend - fstart))
- 			{
- 			  if (from_low_priv)
-@@ -889,7 +889,7 @@ malloc_in_range (struct grub_relocator *rel,
- 		nallocs++;
+ 
+ 	  {
+-	    unsigned j;	  
++	    unsigned j;
+ 	    /* FIXME: can be optimized.  */
+ 	    for (j = max_level; j > min_odd_level - 1; j--)
+ 	      {
+@@ -677,7 +677,7 @@ bidi_line_wrap (struct grub_unicode_glyph *visual_out,
+ 		  }
  	      }
  	  }
 -	  
 +
- 	switch (events[j].type)
  	  {
- 	  case REG_BEG_START:
-@@ -1201,7 +1201,7 @@ malloc_in_range (struct grub_relocator *rel,
- }
+ 	    unsigned i;
+ 	    for (i = line_start; i < kk; i++)
+@@ -689,10 +689,10 @@ bidi_line_wrap (struct grub_unicode_glyph *visual_out,
+ 		  {
+ 		    int left, right;
+ 		    left = visual[i].attributes
+-		      & (GRUB_UNICODE_GLYPH_ATTRIBUTE_LEFT_JOINED 
++		      & (GRUB_UNICODE_GLYPH_ATTRIBUTE_LEFT_JOINED
+ 			 | GRUB_UNICODE_GLYPH_ATTRIBUTE_LEFT_JOINED_EXPLICIT);
+ 		    right = visual[i].attributes
+-		      & (GRUB_UNICODE_GLYPH_ATTRIBUTE_RIGHT_JOINED 
++		      & (GRUB_UNICODE_GLYPH_ATTRIBUTE_RIGHT_JOINED
+ 			 | GRUB_UNICODE_GLYPH_ATTRIBUTE_RIGHT_JOINED_EXPLICIT);
+ 		    visual[i].attributes &= ~GRUB_UNICODE_GLYPH_ATTRIBUTES_JOIN;
+ 		    left <<= GRUB_UNICODE_GLYPH_ATTRIBUTES_JOIN_LEFT_TO_RIGHT_SHIFT;
+@@ -757,7 +757,7 @@ bidi_line_wrap (struct grub_unicode_glyph *visual_out,
+ 		    || join_type == GRUB_JOIN_TYPE_CAUSING)
+ 		  right_join = 1;
+ 	      }
+-	  }		
++	  }
  
- static void
--adjust_limits (struct grub_relocator *rel, 
-+adjust_limits (struct grub_relocator *rel,
- 	       grub_phys_addr_t *min_addr, grub_phys_addr_t *max_addr,
- 	       grub_phys_addr_t in_min, grub_phys_addr_t in_max)
- {
-@@ -1296,9 +1296,9 @@ grub_relocator_alloc_chunk_addr (struct grub_relocator *rel,
-     {
-       if (rel->highestnonpostaddr < target + size)
- 	rel->highestnonpostaddr = target + size;
--      
-+
-       if (rel->highestnonpostaddr < chunk->src + size)
--	rel->highestnonpostaddr = chunk->src + size;  
-+	rel->highestnonpostaddr = chunk->src + size;
-     }
- 
-   grub_dprintf ("relocator", "relocators_size=%ld\n",
-@@ -1508,7 +1508,7 @@ grub_relocator_unload (struct grub_relocator *rel)
-   for (chunk = rel->chunks; chunk; chunk = next)
-     {
-       unsigned i;
--      for (i = 0; i < chunk->nsubchunks; i++) 
-+      for (i = 0; i < chunk->nsubchunks; i++)
- 	free_subchunk (&chunk->subchunks[i]);
-       grub_unmap_memory (chunk->srcv, chunk->size);
-       next = chunk->next;
-@@ -1543,7 +1543,7 @@ grub_relocator_prepare_relocs (struct grub_relocator *rel, grub_addr_t addr,
-     *relsize = rel->relocators_size;
- 
-   grub_dprintf ("relocator", "Relocs allocated at %p\n", movers_chunk.srcv);
+ 	  grub_memcpy (outptr, &visual[line_start],
+ 		       (kk - line_start) * sizeof (visual[0]));
+@@ -863,7 +863,7 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+     base_level = 1;
+   else
+     base_level = 0;
 -  
 +
+   cur_level = base_level;
+   cur_override = OVERRIDE_NEUTRAL;
    {
-     unsigned i;
-     grub_size_t count[257];
-@@ -1555,7 +1555,7 @@ grub_relocator_prepare_relocs (struct grub_relocator *rel, grub_addr_t addr,
-         struct grub_relocator_chunk *chunk;
- 	for (chunk = rel->chunks; chunk; chunk = chunk->next)
- 	  {
--	    grub_dprintf ("relocator", "chunk %p->%p, 0x%lx\n", 
-+	    grub_dprintf ("relocator", "chunk %p->%p, 0x%lx\n",
- 			  (void *) chunk->src, (void *) chunk->target,
- 			  (unsigned long) chunk->size);
- 	    nchunks++;
-@@ -1599,7 +1599,7 @@ grub_relocator_prepare_relocs (struct grub_relocator *rel, grub_addr_t addr,
+@@ -894,7 +894,7 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+ 	      {
+ 		visual[visual_len - 1].attributes
+ 		  |= GRUB_UNICODE_GLYPH_ATTRIBUTE_RIGHT_JOINED_EXPLICIT;
+-		visual[visual_len - 1].attributes 
++		visual[visual_len - 1].attributes
+ 		  &= ~GRUB_UNICODE_GLYPH_ATTRIBUTE_RIGHT_JOINED;
+ 	      }
+ 	    zwj_propagate_to_previous = 0;
+@@ -907,7 +907,7 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+ 	if (*lptr >= GRUB_UNICODE_TAG_START && *lptr <= GRUB_UNICODE_TAG_END)
+ 	  continue;
  
-   for (j = 0; j < nchunks; j++)
-     {
--      grub_dprintf ("relocator", "sorted chunk %p->%p, 0x%lx\n", 
-+      grub_dprintf ("relocator", "sorted chunk %p->%p, 0x%lx\n",
- 		    (void *) sorted[j].src, (void *) sorted[j].target,
- 		    (unsigned long) sorted[j].size);
-       if (sorted[j].src < sorted[j].target)
-@@ -1641,7 +1641,7 @@ grub_mm_check_real (const char *file, int line)
-       p = pa->next;
-       if (p->magic == GRUB_MM_ALLOC_MAGIC)
+-	p = grub_unicode_aglomerate_comb (lptr, logical + logical_len - lptr, 
++	p = grub_unicode_aglomerate_comb (lptr, logical + logical_len - lptr,
+ 					  &visual[visual_len]);
+ 	visual[visual_len].orig_pos = lptr - logical;
+ 	type = get_bidi_type (visual[visual_len].base);
+@@ -944,7 +944,7 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+ 		    |= GRUB_UNICODE_GLYPH_ATTRIBUTE_LEFT_JOINED_EXPLICIT
+ 		    | GRUB_UNICODE_GLYPH_ATTRIBUTE_LEFT_JOINED;
+ 		}
+-	      
++
+ 	      if (join_state == NOJOIN)
+ 		{
+ 		  visual[visual_len].attributes
+@@ -958,7 +958,7 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+ 
+ 	      visual[visual_len].bidi_level = cur_level;
+ 	      if (cur_override != OVERRIDE_NEUTRAL)
+-		visual[visual_len].bidi_type = 
++		visual[visual_len].bidi_type =
+ 		  (cur_override == OVERRIDE_L) ? GRUB_BIDI_TYPE_L
+ 		  : GRUB_BIDI_TYPE_R;
+ 	      else
+@@ -1009,7 +1009,7 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+ 		  break;
+ 		case GRUB_BIDI_TYPE_ES:
+ 		  if (last_type == GRUB_BIDI_TYPE_EN
+-		      && i + 1 < run_end 
++		      && i + 1 < run_end
+ 		      && visual[i + 1].bidi_type == GRUB_BIDI_TYPE_EN)
+ 		    visual[i].bidi_type = GRUB_BIDI_TYPE_EN;
+ 		  else
+@@ -1037,19 +1037,19 @@ grub_bidi_line_logical_to_visual (const grub_uint32_t *logical,
+ 			   && visual[i].bidi_type == GRUB_BIDI_TYPE_ET; i++)
+ 		      visual[i].bidi_type = GRUB_BIDI_TYPE_ON;
+ 		    i--;
+-		    break;		
++		    break;
+ 		  }
+ 		  break;
+ 		case GRUB_BIDI_TYPE_CS:
+ 		  if (last_type == GRUB_BIDI_TYPE_EN
+-		      && i + 1 < run_end 
++		      && i + 1 < run_end
+ 		      && visual[i + 1].bidi_type == GRUB_BIDI_TYPE_EN)
+ 		    {
+ 		      visual[i].bidi_type = GRUB_BIDI_TYPE_EN;
+ 		      break;
+ 		    }
+ 		  if (last_type == GRUB_BIDI_TYPE_AN
+-		      && i + 1 < run_end 
++		      && i + 1 < run_end
+ 		      && (visual[i + 1].bidi_type == GRUB_BIDI_TYPE_AN
+ 			  || (visual[i + 1].bidi_type == GRUB_BIDI_TYPE_EN
+ 			      && last_strong_type == GRUB_BIDI_TYPE_AL)))
+@@ -1263,7 +1263,7 @@ grub_unicode_shape_code (grub_uint32_t in, grub_uint8_t attr)
+ }
+ 
+ const grub_uint32_t *
+-grub_unicode_get_comb_start (const grub_uint32_t *str, 
++grub_unicode_get_comb_start (const grub_uint32_t *str,
+ 			     const grub_uint32_t *cur)
+ {
+   const grub_uint32_t *ptr;
+@@ -1276,7 +1276,7 @@ grub_unicode_get_comb_start (const grub_uint32_t *str,
+       if (*ptr >= GRUB_UNICODE_VARIATION_SELECTOR_17
+ 	  && *ptr <= GRUB_UNICODE_VARIATION_SELECTOR_256)
  	continue;
--      do 
-+      do
- 	{
- 	  if ((grub_addr_t) p < (grub_addr_t) (r + 1)
- 	      || (grub_addr_t) p >= (grub_addr_t) (r + 1) + r->size)
-diff --git a/grub-core/lib/syslinux_parse.c b/grub-core/lib/syslinux_parse.c
-index ff244d2e0..ae61a96dd 100644
---- a/grub-core/lib/syslinux_parse.c
-+++ b/grub-core/lib/syslinux_parse.c
-@@ -51,8 +51,8 @@ struct syslinux_menuentry
-   char hotkey;
-   int make_default;
-   struct syslinux_say *say;
--  
--  enum { KERNEL_NO_KERNEL, KERNEL_LINUX, KERNEL_CHAINLOADER, 
-+
-+  enum { KERNEL_NO_KERNEL, KERNEL_LINUX, KERNEL_CHAINLOADER,
- 	 KERNEL_BIN, KERNEL_PXE, KERNEL_CHAINLOADER_BPB,
- 	 KERNEL_COM32, KERNEL_COM, KERNEL_IMG, KERNEL_CONFIG, LOCALBOOT }
-     entry_type;
-@@ -170,7 +170,7 @@ print_num (struct output_buffer *outbuf, int n)
- {
-   char buf[20];
-   grub_snprintf (buf, sizeof (buf), "%d", n);
--  return print (outbuf, buf, grub_strlen (buf)); 
-+  return print (outbuf, buf, grub_strlen (buf));
- }
- 
- static grub_err_t
-@@ -233,7 +233,7 @@ kernel (const char *line, struct syslinux_menu *menu)
- 
-   if (end - line >= 4 && grub_strcasecmp (end - 4, ".img") == 0)
-     menu->entries->entry_type = KERNEL_IMG;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -247,7 +247,7 @@ cmd_linux (const char *line, struct syslinux_menu *menu)
-   if (!menu->entries->kernel_file)
-     return grub_errno;
-   menu->entries->entry_type = KERNEL_LINUX;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -261,7 +261,7 @@ cmd_boot (const char *line, struct syslinux_menu *menu)
-   if (!menu->entries->kernel_file)
-     return grub_errno;
-   menu->entries->entry_type = KERNEL_CHAINLOADER;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -275,7 +275,7 @@ cmd_bss (const char *line, struct syslinux_menu *menu)
-   if (!menu->entries->kernel_file)
-     return grub_errno;
-   menu->entries->entry_type = KERNEL_CHAINLOADER_BPB;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -289,7 +289,7 @@ cmd_pxe (const char *line, struct syslinux_menu *menu)
-   if (!menu->entries->kernel_file)
-     return grub_errno;
-   menu->entries->entry_type = KERNEL_PXE;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -303,7 +303,7 @@ cmd_fdimage (const char *line, struct syslinux_menu *menu)
-   if (!menu->entries->kernel_file)
-     return grub_errno;
-   menu->entries->entry_type = KERNEL_IMG;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -317,7 +317,7 @@ cmd_comboot (const char *line, struct syslinux_menu *menu)
-   if (!menu->entries->kernel_file)
-     return grub_errno;
-   menu->entries->entry_type = KERNEL_COM;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -331,7 +331,7 @@ cmd_com32 (const char *line, struct syslinux_menu *menu)
-   if (!menu->entries->kernel_file)
-     return grub_errno;
-   menu->entries->entry_type = KERNEL_COM32;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -354,7 +354,7 @@ cmd_config (const char *line, struct syslinux_menu *menu)
- 	return grub_errno;
-     }
-   menu->entries->entry_type = KERNEL_CONFIG;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -367,7 +367,7 @@ cmd_append (const char *line, struct syslinux_menu *menu)
-   menu->entries->append = grub_strdup (line);
-   if (!menu->entries->append)
-     return grub_errno;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -405,7 +405,7 @@ cmd_initrd (const char *line, struct syslinux_menu *menu)
-       while (*line == ',')
- 	line++;
-     }
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -415,7 +415,7 @@ cmd_default (const char *line, struct syslinux_menu *menu)
-   menu->def = grub_strdup (line);
-   if (!menu->def)
-     return grub_errno;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -423,7 +423,7 @@ static grub_err_t
- cmd_timeout (const char *line, struct syslinux_menu *menu)
- {
-   menu->timeout = grub_strtoul (line, NULL, 0);
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -434,7 +434,7 @@ cmd_menudefault (const char *line __attribute__ ((unused)),
-   if (!menu->entries)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "kernel without label");
- 
--  menu->entries->make_default = 1; 
-+  menu->entries->make_default = 1;
-   return GRUB_ERR_NONE;
- }
- 
-@@ -457,7 +457,7 @@ cmd_localboot (const char *line,
-   if (!menu->entries->kernel_file)
-     return grub_errno;
-   menu->entries->entry_type = LOCALBOOT;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -485,7 +485,7 @@ cmd_extlabel (const char *line, struct syslinux_menu *menu)
-       *out++ = *in++;
-     }
-   *out = 0;
--  
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -548,7 +548,7 @@ syslinux_parse (const char *filename,
-   ret = syslinux_parse_real (menu);
-   if (ret == GRUB_ERR_FILE_NOT_FOUND
-       || ret == GRUB_ERR_BAD_FILENAME)
--    {	
-+    {
-       grub_errno = ret = GRUB_ERR_NONE;
-       add_comment (menu, "# File ", 0);
-       add_comment (menu, nf, 0);
-@@ -765,7 +765,7 @@ syslinux_parse_real (struct syslinux_menu *menu)
- }
- 
- static grub_err_t
--print_escaped (struct output_buffer *outbuf, 
-+print_escaped (struct output_buffer *outbuf,
- 	       const char *from, const char *to)
- {
-   const char *ptr;
-@@ -1040,7 +1040,7 @@ write_entry (struct output_buffer *outbuf,
-     case KERNEL_COM:
-       {
- 	char *basename = NULL;
 -	
 +
+       enum grub_comb_type comb_type;
+       comb_type = grub_unicode_get_comb_type (*ptr);
+       if (comb_type)
+@@ -1287,7 +1287,7 @@ grub_unicode_get_comb_start (const grub_uint32_t *str,
+ }
+ 
+ const grub_uint32_t *
+-grub_unicode_get_comb_end (const grub_uint32_t *end, 
++grub_unicode_get_comb_end (const grub_uint32_t *end,
+ 			   const grub_uint32_t *cur)
+ {
+   const grub_uint32_t *ptr;
+@@ -1300,7 +1300,7 @@ grub_unicode_get_comb_end (const grub_uint32_t *end,
+       if (*ptr >= GRUB_UNICODE_VARIATION_SELECTOR_17
+ 	  && *ptr <= GRUB_UNICODE_VARIATION_SELECTOR_256)
+ 	continue;
+-	
++
+       enum grub_comb_type comb_type;
+       comb_type = grub_unicode_get_comb_type (*ptr);
+       if (comb_type)
+diff --git a/grub-core/normal/cmdline.c b/grub-core/normal/cmdline.c
+index de03fe63b..61f098244 100644
+--- a/grub-core/normal/cmdline.c
++++ b/grub-core/normal/cmdline.c
+@@ -167,7 +167,7 @@ print_completion (const char *item, grub_completion_type_t type, int count)
+   if (count == 0)
+     {
+       /* If this is the first time, print a label.  */
+-      
++
+       grub_puts ("");
+       switch (type)
  	{
- 	  char *ptr;
- 	  for (ptr = curentry->kernel_file; *ptr; ptr++)
-@@ -1247,8 +1247,8 @@ write_entry (struct output_buffer *outbuf,
- 	if (grub_strcasecmp (basename, "whichsys.c32") == 0)
- 	  {
- 	    grub_syslinux_flavour_t flavour = GRUB_SYSLINUX_ISOLINUX;
--	    const char *flav[] = 
--	      { 
-+	    const char *flav[] =
-+	      {
- 		[GRUB_SYSLINUX_ISOLINUX] = "iso",
- 		[GRUB_SYSLINUX_PXELINUX] = "pxe",
- 		[GRUB_SYSLINUX_SYSLINUX] = "sys"
-@@ -1419,7 +1419,7 @@ free_menu (struct syslinux_menu *menu)
- 	  grub_free (initrd->file);
- 	  grub_free (initrd);
+diff --git a/grub-core/normal/context.c b/grub-core/normal/context.c
+index ee53d4a68..ba185e915 100644
+--- a/grub-core/normal/context.c
++++ b/grub-core/normal/context.c
+@@ -168,11 +168,11 @@ grub_env_extractor_close (int source)
+     {
+       grub_menu_t menu2;
+       menu2 = grub_env_get_menu ();
+-      
++
+       last = &menu2->entry_list;
+       while (*last)
+ 	last = &(*last)->next;
+-      
++
+       *last = menu->entry_list;
+       menu2->size += menu->size;
+     }
+diff --git a/grub-core/normal/crypto.c b/grub-core/normal/crypto.c
+index d01e6f271..09b98dd86 100644
+--- a/grub-core/normal/crypto.c
++++ b/grub-core/normal/crypto.c
+@@ -33,7 +33,7 @@ struct load_spec
+ 
+ static struct load_spec *crypto_specs = NULL;
+ 
+-static void 
++static void
+ grub_crypto_autoload (const char *name)
+ {
+   struct load_spec *cur;
+@@ -57,7 +57,7 @@ grub_crypto_autoload (const char *name)
+   depth--;
+ }
+ 
+-static void 
++static void
+ grub_crypto_spec_free (void)
+ {
+   struct load_spec *cur, *next;
+@@ -85,7 +85,7 @@ read_crypto_list (const char *prefix)
+       grub_errno = GRUB_ERR_NONE;
+       return;
+     }
+-  
++
+   filename = grub_xasprintf ("%s/" GRUB_TARGET_CPU "-" GRUB_PLATFORM
+ 			     "/crypto.lst", prefix);
+   if (!filename)
+@@ -109,12 +109,12 @@ read_crypto_list (const char *prefix)
+     {
+       char *p, *name;
+       struct load_spec *cur;
+-      
++
+       buf = grub_file_getline (file);
+-	
++
+       if (! buf)
+ 	break;
+-      
++
+       name = buf;
+       while (grub_isspace (name[0]))
+ 	name++;
+@@ -122,7 +122,7 @@ read_crypto_list (const char *prefix)
+       p = grub_strchr (name, ':');
+       if (! p)
+ 	continue;
+-      
++
+       *p = '\0';
+       p++;
+       while (*p == ' ' || *p == '\t')
+@@ -134,7 +134,7 @@ read_crypto_list (const char *prefix)
+ 	  grub_errno = GRUB_ERR_NONE;
+ 	  continue;
  	}
+-      
++
+       cur->name = grub_strdup (name);
+       if (! cur->name)
+ 	{
+@@ -142,7 +142,7 @@ read_crypto_list (const char *prefix)
+ 	  grub_free (cur);
+ 	  continue;
+ 	}
+-	
++
+       cur->modname = grub_strdup (p);
+       if (! cur->modname)
+ 	{
+@@ -154,7 +154,7 @@ read_crypto_list (const char *prefix)
+       cur->next = crypto_specs;
+       crypto_specs = cur;
+     }
+-  
++
+   grub_file_close (file);
+ 
+   grub_errno = GRUB_ERR_NONE;
+diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+index c4ebe9e22..cb0e8e7fd 100644
+--- a/grub-core/normal/main.c
++++ b/grub-core/normal/main.c
+@@ -206,17 +206,17 @@ grub_normal_init_page (struct grub_term_output *term,
+   char *msg_formatted;
+   grub_uint32_t *unicode_msg;
+   grub_uint32_t *last_position;
 - 
 +
-       grub_free (entry->comments);
-       grub_free (entry->kernel_file);
-       grub_free (entry->label);
-@@ -1507,7 +1507,7 @@ config_file (struct output_buffer *outbuf,
- 	  print_string ("\n");
+   grub_term_cls (term);
+ 
+   msg_formatted = grub_xasprintf (_("GNU GRUB  version %s"), PACKAGE_VERSION);
+   if (!msg_formatted)
+     return;
+- 
++
+   msg_len = grub_utf8_to_ucs4_alloc (msg_formatted,
+   				     &unicode_msg, &last_position);
+   grub_free (msg_formatted);
+- 
++
+   if (msg_len < 0)
+     {
+       return;
+@@ -399,7 +399,7 @@ grub_normal_reader_init (int nested)
+     grub_putcode ('\n', term);
+   }
+   grub_free (msg_formatted);
+- 
++
+   return 0;
+ }
+ 
+@@ -431,7 +431,7 @@ grub_normal_read_line_real (char **line, int cont, int nested)
+ 	  return grub_errno;
  	}
-       for (curentry = lentry; curentry; curentry = curentry->prev)
--	{      
-+	{
- 	  print_string ("menuentry ");
- 	  err = print_escaped (outbuf,
- 			       curentry->extlabel ? : curentry->label, NULL);
-diff --git a/grub-core/lib/xzembed/xz_dec_stream.c b/grub-core/lib/xzembed/xz_dec_stream.c
-index a29751e14..832d8af9a 100644
---- a/grub-core/lib/xzembed/xz_dec_stream.c
-+++ b/grub-core/lib/xzembed/xz_dec_stream.c
-@@ -381,7 +381,7 @@ static enum xz_ret hash_validate(struct xz_dec *s, struct xz_buf *b,
+     }
+- 
++
+ }
+ 
+ static grub_err_t
+diff --git a/grub-core/normal/menu_entry.c b/grub-core/normal/menu_entry.c
+index 50eef918c..ade56be2b 100644
+--- a/grub-core/normal/menu_entry.c
++++ b/grub-core/normal/menu_entry.c
+@@ -333,7 +333,7 @@ update_screen (struct screen *screen, struct per_term_screen *term_screen,
+       while (y < term_screen->geo.num_entries);
+ 
+       /* Draw up and down arrows.  */
+-      
++
+       if (term_screen->geo.num_entries == 1)
+ 	{
+ 	  if (up || down)
+@@ -361,12 +361,12 @@ update_screen (struct screen *screen, struct per_term_screen *term_screen,
+       for (i = 0; i < screen->line; i++)
+ 	y += get_logical_num_lines (screen->lines + i, term_screen);
+       if (cpos >= &(screen->lines[screen->line].pos[term_screen - screen->terms])[0])
+-	grub_term_gotoxy (term_screen->term, 
++	grub_term_gotoxy (term_screen->term,
+ 			  (struct grub_term_coordinate) { cpos->x + term_screen->geo.first_entry_x,
+ 			      cpos->y + y
+ 			      + term_screen->geo.first_entry_y });
+       else
+-	grub_term_gotoxy (term_screen->term, 
++	grub_term_gotoxy (term_screen->term,
+ 			  (struct grub_term_coordinate) { term_screen->geo.first_entry_x,
+ 			      y + term_screen->geo.first_entry_y });
+ 
+@@ -659,14 +659,14 @@ backward_char (struct screen *screen, int update)
+       linep = screen->lines + screen->line;
+ 
+       screen->column--;
+-      screen->column = grub_unicode_get_comb_start (linep->buf, 
++      screen->column = grub_unicode_get_comb_start (linep->buf,
+ 						    linep->buf + screen->column)
+ 	- linep->buf;
+ 
+       grub_unicode_aglomerate_comb (screen->lines[screen->line].buf + screen->column,
+ 				    screen->lines[screen->line].len - screen->column,
+ 				    &glyph);
+-      screen->column = grub_unicode_get_comb_start (linep->buf, 
++      screen->column = grub_unicode_get_comb_start (linep->buf,
+ 						    linep->buf + screen->column)
+ 	- linep->buf;
+ 
+@@ -1028,12 +1028,12 @@ complete (struct screen *screen, int continuous, int update)
+     return 1;
+ 
+   insert = grub_normal_do_completion (u8, &restore, store_completion);
+-  
++
+   if (completion_buffer.buf)
+     {
+       buflen = grub_strlen (completion_buffer.buf);
+       ucs4 = grub_calloc (buflen + 1, sizeof (grub_uint32_t));
+-      
++
+       if (!ucs4)
+ 	{
+ 	  grub_print_error ();
+diff --git a/grub-core/normal/menu_text.c b/grub-core/normal/menu_text.c
+index 18240e76c..b1321eb26 100644
+--- a/grub-core/normal/menu_text.c
++++ b/grub-core/normal/menu_text.c
+@@ -35,8 +35,8 @@ struct menu_viewer_data
  {
- #ifndef GRUB_EMBED_DECOMPRESSOR
- 	const gcry_md_spec_t *hash = crc32 ? s->crc32 : s->hash;
--	void *hash_context = crc32 ? s->crc32_context 
-+	void *hash_context = crc32 ? s->crc32_context
- 		: s->hash_context;
- 	if(!s->have_hash_value && hash
- 		&& sizeof (s->hash_value) >= hash->mdlen)
-@@ -512,7 +512,7 @@ static enum xz_ret dec_stream_header(struct xz_dec *s)
- 				kfree(s->crc32_context);
- 				return XZ_MEMLIMIT_ERROR;
- 			}
--			
+   int first, offset;
+   struct grub_term_screen_geometry geo;
+-  enum { 
+-    TIMEOUT_UNKNOWN, 
++  enum {
++    TIMEOUT_UNKNOWN,
+     TIMEOUT_NORMAL,
+     TIMEOUT_TERSE,
+     TIMEOUT_TERSE_NO_MARGIN
+@@ -79,13 +79,13 @@ grub_print_message_indented_real (const char *msg, int margin_left,
+   int ret = 0;
+ 
+   unicode_msg = grub_calloc (msg_len, sizeof (grub_uint32_t));
+- 
 +
- 			s->index.hash.hash_context = kmalloc(s->hash->contextsize,
- 							     GFP_KERNEL);
- 			if (s->index.hash.hash_context == NULL)
-@@ -521,7 +521,7 @@ static enum xz_ret dec_stream_header(struct xz_dec *s)
- 				kfree(s->crc32_context);
- 				return XZ_MEMLIMIT_ERROR;
- 			}
--			
+   if (!unicode_msg)
+     return 0;
+ 
+   msg_len = grub_utf8_to_ucs4 (unicode_msg, msg_len,
+ 			       (grub_uint8_t *) msg, -1, 0);
+-  
 +
- 			s->block.hash.hash_context = kmalloc(s->hash->contextsize, GFP_KERNEL);
- 			if (s->block.hash.hash_context == NULL)
- 			{
+   last_position = unicode_msg + msg_len;
+   *last_position = 0;
+ 
+@@ -193,7 +193,7 @@ command-line or ESC to discard edits and return to the GRUB menu."),
+ 	       "`e' to edit the commands before booting "
+ 	       "or `c' for a command-line."),
+ 	     STANDARD_MARGIN, STANDARD_MARGIN, term, dry_run);
+-	}	
++	}
+     }
+   return ret;
+ }
+@@ -233,7 +233,7 @@ print_entry (int y, int highlight, grub_menu_entry_t entry,
+ 			   ? GRUB_TERM_COLOR_HIGHLIGHT
+ 			   : GRUB_TERM_COLOR_NORMAL);
+ 
+-  grub_term_gotoxy (data->term, (struct grub_term_coordinate) { 
++  grub_term_gotoxy (data->term, (struct grub_term_coordinate) {
+       data->geo.first_entry_x, y });
+ 
+   for (i = 0; i < len; i++)
+@@ -253,7 +253,7 @@ print_entry (int y, int highlight, grub_menu_entry_t entry,
+ 
+   grub_term_setcolorstate (data->term, GRUB_TERM_COLOR_NORMAL);
+   grub_term_gotoxy (data->term,
+-		    (struct grub_term_coordinate) { 
++		    (struct grub_term_coordinate) {
+ 		      grub_term_cursor_x (&data->geo), y });
+ 
+   grub_term_normal_color = old_color_normal;
+@@ -270,7 +270,7 @@ print_entries (grub_menu_t menu, const struct menu_viewer_data *data)
+   int i;
+ 
+   grub_term_gotoxy (data->term,
+-		    (struct grub_term_coordinate) { 
++		    (struct grub_term_coordinate) {
+ 		      data->geo.first_entry_x + data->geo.entry_width
+ 			+ data->geo.border + 1,
+ 			data->geo.first_entry_y });
+@@ -472,7 +472,7 @@ menu_text_print_timeout (int timeout, void *dataptr)
+   grub_free (msg_translated);
+ 
+   grub_term_gotoxy (data->term,
+-		    (struct grub_term_coordinate) { 
++		    (struct grub_term_coordinate) {
+ 		      grub_term_cursor_x (&data->geo),
+ 			data->geo.first_entry_y + data->offset });
+   grub_term_refresh (data->term);
+@@ -537,7 +537,7 @@ menu_text_clear_timeout (void *dataptr)
+   if (data->geo.num_entries <= 5 && !data->geo.border)
+     {
+       grub_term_gotoxy (data->term,
+-			(struct grub_term_coordinate) { 
++			(struct grub_term_coordinate) {
+ 			  data->geo.first_entry_x + data->geo.entry_width
+ 			    + data->geo.border + 1,
+ 			    data->geo.first_entry_y + data->geo.num_entries - 1
+@@ -555,8 +555,8 @@ menu_text_clear_timeout (void *dataptr)
+   grub_term_refresh (data->term);
+ }
+ 
+-grub_err_t 
+-grub_menu_try_text (struct grub_term_output *term, 
++grub_err_t
++grub_menu_try_text (struct grub_term_output *term,
+ 		    int entry, grub_menu_t menu, int nested)
+ {
+   struct menu_viewer_data *data;
+diff --git a/grub-core/normal/misc.c b/grub-core/normal/misc.c
+index f7e9e3ac4..66f988042 100644
+--- a/grub-core/normal/misc.c
++++ b/grub-core/normal/misc.c
+@@ -39,7 +39,7 @@ static const char *grub_human_sizes[3][6] =
+     /* TRANSLATORS: that's the list of binary unit prefixes.  */
+     {    "",     N_("K"),     N_("M"),     N_("G"),     N_("T"),     N_("P") },
+     /* TRANSLATORS: that's the list of binary unit prefixes.  */
+-    { N_("B/s"), N_("KiB/s"), N_("MiB/s"), N_("GiB/s"), N_("TiB/s"), N_("PiB/s"),  },    
++    { N_("B/s"), N_("KiB/s"), N_("MiB/s"), N_("GiB/s"), N_("TiB/s"), N_("PiB/s"),  },
+   };
+ 
+ const char *
+diff --git a/grub-core/normal/term.c b/grub-core/normal/term.c
+index cc8c173b6..c073eb489 100644
+--- a/grub-core/normal/term.c
++++ b/grub-core/normal/term.c
+@@ -99,7 +99,7 @@ print_more (void)
+   grub_setcolorstate (GRUB_TERM_COLOR_NORMAL);
+ 
+   grub_free (unicode_str);
+-  
++
+   key = grub_getkey ();
+ 
+   /* Remove the message.  */
+@@ -184,28 +184,28 @@ map_code (grub_uint32_t in, struct grub_term_output *term)
+ 	{
+ 	case GRUB_UNICODE_LEFTARROW:
+ 	  return '<';
+-		
++
+ 	case GRUB_UNICODE_UPARROW:
+ 	  return '^';
+-	  
++
+ 	case GRUB_UNICODE_RIGHTARROW:
+ 	  return '>';
+-		
++
+ 	case GRUB_UNICODE_DOWNARROW:
+ 	  return 'v';
+-		  
++
+ 	case GRUB_UNICODE_HLINE:
+ 	  return '-';
+-		  
++
+ 	case GRUB_UNICODE_VLINE:
+ 	  return '|';
+-		  
++
+ 	case GRUB_UNICODE_CORNER_UL:
+ 	case GRUB_UNICODE_CORNER_UR:
+ 	case GRUB_UNICODE_CORNER_LL:
+ 	case GRUB_UNICODE_CORNER_LR:
+ 	  return '+';
+-		
++
+ 	}
+       return '?';
+     }
+@@ -260,7 +260,7 @@ grub_term_save_pos (void)
+   struct grub_term_output *cur;
+   unsigned cnt = 0;
+   struct grub_term_coordinate *ret, *ptr;
+-  
++
+   FOR_ACTIVE_TERM_OUTPUTS(cur)
+     cnt++;
+ 
+@@ -291,7 +291,7 @@ grub_term_restore_pos (struct grub_term_coordinate *pos)
+   }
+ }
+ 
+-static void 
++static void
+ grub_terminal_autoload_free (void)
+ {
+   struct grub_term_autoload *cur, *next;
+@@ -322,7 +322,7 @@ read_terminal_list (const char *prefix)
+       grub_errno = GRUB_ERR_NONE;
+       return;
+     }
+-  
++
+   filename = grub_xasprintf ("%s/" GRUB_TARGET_CPU "-" GRUB_PLATFORM
+ 			     "/terminal.lst", prefix);
+   if (!filename)
+@@ -347,9 +347,9 @@ read_terminal_list (const char *prefix)
+       char *p, *name;
+       struct grub_term_autoload *cur;
+       struct grub_term_autoload **target = NULL;
+-      
++
+       buf = grub_file_getline (file);
+-	
++
+       if (! buf)
+ 	break;
+ 
+@@ -369,9 +369,9 @@ read_terminal_list (const char *prefix)
+ 	}
+       if (!target)
+ 	continue;
+-      
++
+       name = p + 1;
+-            
++
+       p = grub_strchr (name, ':');
+       if (! p)
+ 	continue;
+@@ -387,7 +387,7 @@ read_terminal_list (const char *prefix)
+ 	  grub_errno = GRUB_ERR_NONE;
+ 	  continue;
+ 	}
+-      
++
+       cur->name = grub_strdup (name);
+       if (! cur->name)
+ 	{
+@@ -395,7 +395,7 @@ read_terminal_list (const char *prefix)
+ 	  grub_free (cur);
+ 	  continue;
+ 	}
+-	
++
+       cur->modname = grub_strdup (p);
+       if (! cur->modname)
+ 	{
+@@ -407,7 +407,7 @@ read_terminal_list (const char *prefix)
+       cur->next = *target;
+       *target = cur;
+     }
+-  
++
+   grub_file_close (file);
+ 
+   grub_errno = GRUB_ERR_NONE;
+@@ -451,7 +451,7 @@ putglyph (const struct grub_unicode_glyph *c, struct grub_term_output *term,
+     }
+ 
+   if ((term->flags & GRUB_TERM_CODE_TYPE_MASK)
+-      == GRUB_TERM_CODE_TYPE_UTF8_LOGICAL 
++      == GRUB_TERM_CODE_TYPE_UTF8_LOGICAL
+       || (term->flags & GRUB_TERM_CODE_TYPE_MASK)
+       == GRUB_TERM_CODE_TYPE_UTF8_VISUAL)
+     {
+@@ -461,7 +461,7 @@ putglyph (const struct grub_unicode_glyph *c, struct grub_term_output *term,
+ 	{
+ 	  grub_uint8_t u8[20], *ptr;
+ 	  grub_uint32_t code;
+-	      
++
+ 	  if (i == -1)
+ 	    {
+ 	      code = c->base;
+@@ -534,7 +534,7 @@ get_maxwidth (struct grub_term_output *term,
+     .ncomb = 0,
+   };
+   return (grub_term_width (term)
+-	  - grub_term_getcharwidth (term, &space_glyph) 
++	  - grub_term_getcharwidth (term, &space_glyph)
+ 	  * (margin_left + margin_right) - 1);
+ }
+ 
+@@ -643,7 +643,7 @@ print_ucs4_terminal (const grub_uint32_t * str,
+ 
+ 	  if (line_width > max_width && last_space > line_start)
+ 	    ptr = last_space;
+-	  else if (line_width > max_width 
++	  else if (line_width > max_width
+ 		   && line_start == str && line_width - lastspacewidth < max_width - 5)
+ 	    {
+ 	      ptr = str;
+@@ -659,7 +659,7 @@ print_ucs4_terminal (const grub_uint32_t * str,
+ 	      for (ptr2 = line_start; ptr2 < ptr; ptr2++)
+ 		{
+ 		  /* Skip combining characters on non-UTF8 terminals.  */
+-		  if ((term->flags & GRUB_TERM_CODE_TYPE_MASK) 
++		  if ((term->flags & GRUB_TERM_CODE_TYPE_MASK)
+ 		      != GRUB_TERM_CODE_TYPE_UTF8_LOGICAL
+ 		      && grub_unicode_get_comb_type (*ptr2)
+ 		      != GRUB_UNICODE_COMB_NONE)
+@@ -677,7 +677,7 @@ print_ucs4_terminal (const grub_uint32_t * str,
+ 	      if (state != &local_state && ++state->num_lines
+ 		  >= (grub_ssize_t) grub_term_height (term) - 2)
+ 		{
+-		  state->backlog_ucs4 = (ptr == last_space || *ptr == '\n') 
++		  state->backlog_ucs4 = (ptr == last_space || *ptr == '\n')
+ 		    ? ptr + 1 : ptr;
+ 		  state->backlog_len = last_position - state->backlog_ucs4;
+ 		  state->backlog_fixed_tab = fixed_tab;
+@@ -735,7 +735,7 @@ print_ucs4_terminal (const grub_uint32_t * str,
+       for (ptr2 = line_start; ptr2 < last_position; ptr2++)
+ 	{
+ 	  /* Skip combining characters on non-UTF8 terminals.  */
+-	  if ((term->flags & GRUB_TERM_CODE_TYPE_MASK) 
++	  if ((term->flags & GRUB_TERM_CODE_TYPE_MASK)
+ 	      != GRUB_TERM_CODE_TYPE_UTF8_LOGICAL
+ 	      && grub_unicode_get_comb_type (*ptr2)
+ 	      != GRUB_UNICODE_COMB_NONE)
+@@ -888,7 +888,7 @@ print_ucs4_real (const grub_uint32_t * str,
+ 	state = find_term_state (term);
+ 
+       xy = term->getxy (term);
+-      
++
+       if (xy.x < margin_left)
+ 	{
+ 	  if (!contchar)
+@@ -899,9 +899,9 @@ print_ucs4_real (const grub_uint32_t * str,
+ 	}
+     }
+ 
+-  if ((term->flags & GRUB_TERM_CODE_TYPE_MASK) 
++  if ((term->flags & GRUB_TERM_CODE_TYPE_MASK)
+       == GRUB_TERM_CODE_TYPE_VISUAL_GLYPHS
+-      || (term->flags & GRUB_TERM_CODE_TYPE_MASK) 
++      || (term->flags & GRUB_TERM_CODE_TYPE_MASK)
+       == GRUB_TERM_CODE_TYPE_UTF8_VISUAL)
+     {
+       grub_ssize_t visual_len;
+@@ -913,10 +913,10 @@ print_ucs4_real (const grub_uint32_t * str,
+ 
+       visual_len = grub_bidi_logical_to_visual (str, last_position - str,
+ 						&visual, getcharwidth, term,
+-						get_maxwidth (term, 
++						get_maxwidth (term,
+ 							      margin_left,
+ 							      margin_right),
+-						dry_run ? 0 : get_startwidth (term, 
++						dry_run ? 0 : get_startwidth (term,
+ 									      margin_left),
+ 						contchar, pos, !!contchar);
+       if (visual_len < 0)
+@@ -935,7 +935,7 @@ print_ucs4_real (const grub_uint32_t * str,
+ 	    if (vptr->base == '\n')
+ 	      max_lines--;
+ 
+-	  visual_len_show = vptr - visual_show;	  
++	  visual_len_show = vptr - visual_show;
+ 	}
+       else
+ 	visual_len_show = visual + visual_len - visual_show;
+@@ -1014,7 +1014,7 @@ grub_xnputs (const char *str, grub_size_t msg_len)
+   grub_error_push ();
+ 
+   unicode_str = grub_calloc (msg_len, sizeof (grub_uint32_t));
+- 
++
+   grub_error_pop ();
+ 
+   if (!unicode_str)
+@@ -1085,7 +1085,7 @@ grub_cls (void)
+ {
+   struct grub_term_output *term;
+ 
+-  FOR_ACTIVE_TERM_OUTPUTS(term)  
++  FOR_ACTIVE_TERM_OUTPUTS(term)
+   {
+     if ((term->flags & GRUB_TERM_DUMB) || (grub_env_get ("debug")))
+       {
 -- 
 2.35.1
 
