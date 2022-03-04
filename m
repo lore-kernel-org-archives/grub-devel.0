@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nQ1en-0001y9-Bz
+	id 1nQ1en-0001ym-LU
 	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:17 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52216)
+Received: from eggs.gnu.org ([209.51.188.92]:52152)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eV-0001sY-0l
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:07 -0500
-Received: from smtp26.services.sfr.fr ([93.17.128.192]:39064)
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eS-0001s9-Jq
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:03 -0500
+Received: from smtp26.services.sfr.fr ([93.17.128.192]:38386)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eQ-0005RJ-Hx
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:58 -0500
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw13PYPz1LQKdX",
- "contextId":"d90d27e8-cbba-472c-868d-362ac3966363"}
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eP-0005Qp-IA
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:56 -0500
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvz66BXz1LQKdD",
+ "contextId":"b235b959-4c18-4a82-b928-fdde49f00d4e"}
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yw13PYPz1LQKdX;
- Fri,  4 Mar 2022 07:42:41 +0100 (CET)
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw12NPWz1LQKdR",
- "contextId":"64bf9055-3bb5-4d4c-8e1c-f627e619bfeb"}
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yvz66BXz1LQKdD;
+ Fri,  4 Mar 2022 07:42:39 +0100 (CET)
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvz4y7bz1LQKcv",
+ "contextId":"ed9c5443-7afa-4cb4-ae66-7c8cccb0cd2c"}
 X-sfr-mailing: LEGIT
 X-sfr-spamrating: 40
 X-sfr-spam: not-spam
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=noos.fr; s=202006;
- t=1646376161; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=pI44d/Rbab
- JDtXARDaU3mGiBhVNli9SfyQ8vAcp7XNI=; b=lILDyA5JB9BClG4ypOaIS6nMvpQLr+LcWCXrdL
- g8ccZn2sfrZ3pN4ctAzYKigJNpsJsEHvgncj8stNKD7YOO9kY3SjWZcajS+P3pxNqc1iIl/9nkji
- SAeSfIlgIf1/VJMOiQPQotFnfTCfLWTuwwu62siO3Y0qwLxrUcpUzArk562vDyKh1lA5uVx2e8Co
- PVKr7qn4V4ov9G7xnjKcyCpgoOtgAwTWrmzl8s0QjGLSzYNPs/CLF+Nl0ZBEN4GHprDFdT7S8R+O
- Tdv7nNHCrszFtbyYWZlDrE1VszAMlmQlN9P6rDsdgUBcV2lWrefq4GQOqLTLtg18hmcDKCNPx2tg
+ t=1646376159; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=hhjymaxZcv
+ G7WSFBF7XBiqa9W0J/o0naqUdNteIJGY4=; b=KV7n4VQH79Mc563d3BrIyQ6oroHmjlR1wqoes8
+ 5t6vPipXNa0i9TQ38vJCgLorJEOqpHyK0sl1428/FLWQlEKD1XTsR9AtxgDIXYrDV72mcSxh4+am
+ 1L2oVDASL60IVIqDMa93s62pmUNq9jMOQBPzFwru85NUT7FX9++AoriSNniLr0jh0kkwdNb7jNE1
+ MTaunhdzKggXWX6FaDhBnO5uuM7qAWDcnK4rLQz/zrObMUW7DAclXbOlxGeZZL/Sn7A4zqCsCjeK
+ yNyChF3Wu9iX+H5T9C15Ok/sDIqXIMa/QqSPzxmEMe/41QRdjRsveHp4TMo+qYno8XFHfBRs9UEA
  ==
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
- by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yw12NPWz1LQKdR;
- Fri,  4 Mar 2022 07:42:41 +0100 (CET)
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yvz4y7bz1LQKcv;
+ Fri,  4 Mar 2022 07:42:39 +0100 (CET)
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
  (Authenticated sender: ehaouas@noos.fr)
  by msfrf2606.sfr.fr (SMTP Server) with ESMTPSA;
- Fri,  4 Mar 2022 07:42:41 +0100 (CET)
+ Fri,  4 Mar 2022 07:42:39 +0100 (CET)
 Authentication-Results: sfr.fr; auth=pass (LOGIN) smtp.auth=ehaouas@noos.fr
 From: Elyes Haouas <ehaouas@noos.fr>
 To: grub-devel@gnu.org
 Cc: Elyes Haouas <ehaouas@noos.fr>
-Subject: [PATCH 17/21] term: Remove trailing whitespaces
-Date: Fri,  4 Mar 2022 07:42:11 +0100
-Message-Id: <20220304064215.2474-17-ehaouas@noos.fr>
+Subject: [PATCH 12/21] net: Remove trailing whitespaces
+Date: Fri,  4 Mar 2022 07:42:06 +0100
+Message-Id: <20220304064215.2474-12-ehaouas@noos.fr>
 X-Mailer: git-send-email 2.35.1
 In-Reply-To: <20220304064215.2474-1-ehaouas@noos.fr>
 References: <20220304064215.2474-1-ehaouas@noos.fr>
@@ -74,601 +74,679 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Mar 2022 06:43:10 -0000
+X-List-Received-Date: Fri, 04 Mar 2022 06:43:07 -0000
 
 Signed-off-by: Elyes Haouas <ehaouas@noos.fr>
 ---
- grub-core/term/arc/console.c        |   2 +-
- grub-core/term/gfxterm.c            |  30 ++++----
- grub-core/term/gfxterm_background.c |   4 +-
- grub-core/term/i386/pc/console.c    |  16 ++---
- grub-core/term/ieee1275/console.c   |   2 +-
- grub-core/term/ieee1275/escc.c      |   2 +-
- grub-core/term/ieee1275/serial.c    |   2 +-
- grub-core/term/ns8250.c             |   2 +-
- grub-core/term/ps2.c                | 106 ++++++++++++++--------------
- grub-core/term/serial.c             |   6 +-
- grub-core/term/terminfo.c           |  12 ++--
- grub-core/term/uboot/console.c      |   2 +-
- grub-core/term/usb_keyboard.c       |  16 ++---
- 13 files changed, 101 insertions(+), 101 deletions(-)
+ grub-core/net/bootp.c                  |  4 +--
+ grub-core/net/dns.c                    | 10 +++---
+ grub-core/net/drivers/efi/efinet.c     |  2 +-
+ grub-core/net/drivers/emu/emunet.c     |  8 ++---
+ grub-core/net/drivers/i386/pc/pxe.c    |  4 +--
+ grub-core/net/drivers/ieee1275/ofnet.c |  2 +-
+ grub-core/net/drivers/uboot/ubootnet.c |  2 +-
+ grub-core/net/ethernet.c               |  2 +-
+ grub-core/net/http.c                   | 10 +++---
+ grub-core/net/icmp6.c                  | 12 ++++----
+ grub-core/net/ip.c                     | 14 ++++-----
+ grub-core/net/net.c                    | 42 +++++++++++++-------------
+ grub-core/net/tcp.c                    | 14 ++++-----
+ grub-core/net/tftp.c                   |  4 +--
+ grub-core/net/udp.c                    |  4 +--
+ 15 files changed, 67 insertions(+), 67 deletions(-)
 
-diff --git a/grub-core/term/arc/console.c b/grub-core/term/arc/console.c
-index c944ffc2d..5591cb0e2 100644
---- a/grub-core/term/arc/console.c
-+++ b/grub-core/term/arc/console.c
-@@ -122,7 +122,7 @@ check_is_serial (void)
-     return is_serial = 0;
-   return is_serial = grub_arc_is_device_serial (consout, 0);
- }
+diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+index 6fb562702..8dc14794d 100644
+--- a/grub-core/net/bootp.c
++++ b/grub-core/net/bootp.c
+@@ -416,7 +416,7 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   opt = find_dhcp_option (bp, size, GRUB_NET_BOOTP_EXTENSIONS_PATH, &opt_len);
+   if (opt && opt_len)
+     grub_env_set_net_property (name, "extensionspath", (const char *) opt, opt_len);
+-  
++
+   opt = find_dhcp_option (bp, size, GRUB_NET_BOOTP_CLIENT_ID, &opt_len);
+   if (opt && opt_len)
+     grub_env_set_net_property (name, "clientid", (const char *) opt, opt_len);
+@@ -825,7 +825,7 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
+ 	return grub_errno;
+       }
+     ifaces[j].address.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV;
+-    grub_memcpy (&ifaces[j].hwaddress, &card->default_address, 
++    grub_memcpy (&ifaces[j].hwaddress, &card->default_address,
+ 		 sizeof (ifaces[j].hwaddress));
+     ifaces[j].dhcp_tmo = ifaces[j].dhcp_tmo_left = 1;
+     j++;
+diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
+index 906ec7d67..27c5f4142 100644
+--- a/grub-core/net/dns.c
++++ b/grub-core/net/dns.c
+@@ -174,7 +174,7 @@ check_name_real (const grub_uint8_t *name_at, const grub_uint8_t *head,
+ 	}
+       if (readable_ptr && grub_memcmp (ptr + 1, readable_ptr, *ptr) != 0)
+ 	return 0;
+-      if (grub_memchr (ptr + 1, 0, *ptr) 
++      if (grub_memchr (ptr + 1, 0, *ptr)
+ 	  || grub_memchr (ptr + 1, '.', *ptr))
+ 	return 0;
+       if (readable_ptr)
+@@ -232,7 +232,7 @@ enum
+     DNS_CLASS_AAAA = 28
+   };
+ 
+-static grub_err_t 
++static grub_err_t
+ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
+ 	   struct grub_net_buff *nb,
+ 	   void *data_)
+@@ -261,7 +261,7 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
+       grub_netbuff_free (nb);
+       return GRUB_ERR_NONE;
+     }
+-  
++
+   if (head->id != data->id)
+     {
+       grub_netbuff_free (nb);
+@@ -615,7 +615,7 @@ grub_net_dns_lookup (const char *name,
+   grub_netbuff_free (nb);
+   for (j = 0; j < send_servers; j++)
+     grub_net_udp_close (sockets[j]);
+-  
++
+   grub_free (sockets);
+ 
+   if (*data.naddresses)
+@@ -623,7 +623,7 @@ grub_net_dns_lookup (const char *name,
+   if (data.dns_err)
+     return grub_error (GRUB_ERR_NET_NO_DOMAIN,
+ 		       N_("no DNS record found"));
 -    
 +
+   if (err)
+     {
+       grub_errno = err;
+diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
+index 381c138db..24aabdab6 100644
+--- a/grub-core/net/drivers/efi/efinet.c
++++ b/grub-core/net/drivers/efi/efinet.c
+@@ -406,7 +406,7 @@ GRUB_MOD_FINI(efinet)
+ {
+   struct grub_net_card *card, *next;
+ 
+-  FOR_NET_CARDS_SAFE (card, next) 
++  FOR_NET_CARDS_SAFE (card, next)
+     if (card->driver == &efidriver)
+       grub_net_card_unregister (card);
+ }
+diff --git a/grub-core/net/drivers/emu/emunet.c b/grub-core/net/drivers/emu/emunet.c
+index b19492086..5f311d40f 100644
+--- a/grub-core/net/drivers/emu/emunet.c
++++ b/grub-core/net/drivers/emu/emunet.c
+@@ -25,21 +25,21 @@
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+-static grub_err_t 
++static grub_err_t
+ send_card_buffer (struct grub_net_card *dev __attribute__ ((unused)),
+ 		  struct grub_net_buff *pack);
+ 
+ static struct grub_net_buff *
+ get_card_packet (struct grub_net_card *dev __attribute__ ((unused)));
+ 
+-static struct grub_net_card_driver emudriver = 
++static struct grub_net_card_driver emudriver =
+   {
+     .name = "emu",
+     .send = send_card_buffer,
+     .recv = get_card_packet
+   };
+ 
+-static struct grub_net_card emucard = 
++static struct grub_net_card emucard =
+   {
+     .name = "emu0",
+     .driver = &emudriver,
+@@ -51,7 +51,7 @@ static struct grub_net_card emucard =
+     .flags = 0
+   };
+ 
+-static grub_err_t 
++static grub_err_t
+ send_card_buffer (struct grub_net_card *dev __attribute__ ((unused)),
+ 		  struct grub_net_buff *pack)
+ {
+diff --git a/grub-core/net/drivers/i386/pc/pxe.c b/grub-core/net/drivers/i386/pc/pxe.c
+index 3f4152d03..997010cf1 100644
+--- a/grub-core/net/drivers/i386/pc/pxe.c
++++ b/grub-core/net/drivers/i386/pc/pxe.c
+@@ -248,7 +248,7 @@ grub_pxe_recv (struct grub_net_card *dev __attribute__ ((unused)))
+   return buf;
+ }
+ 
+-static grub_err_t 
++static grub_err_t
+ grub_pxe_send (struct grub_net_card *dev __attribute__ ((unused)),
+ 	       struct grub_net_buff *pack)
+ {
+@@ -295,7 +295,7 @@ grub_pxe_open (struct grub_net_card *dev __attribute__ ((unused)))
+   if (ou->status)
+     return grub_error (GRUB_ERR_IO, "can't open UNDI");
+   return GRUB_ERR_NONE;
+-} 
++}
+ 
+ struct grub_net_card_driver grub_pxe_card_driver =
+ {
+diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
+index 8f0386602..8c8398948 100644
+--- a/grub-core/net/drivers/ieee1275/ofnet.c
++++ b/grub-core/net/drivers/ieee1275/ofnet.c
+@@ -546,7 +546,7 @@ GRUB_MOD_FINI(ofnet)
+ {
+   struct grub_net_card *card, *next;
+ 
+-  FOR_NET_CARDS_SAFE (card, next) 
++  FOR_NET_CARDS_SAFE (card, next)
+     if (card->driver && grub_strcmp (card->driver->name, "ofnet") == 0)
+       grub_net_card_unregister (card);
+   grub_ieee1275_net_config = 0;
+diff --git a/grub-core/net/drivers/uboot/ubootnet.c b/grub-core/net/drivers/uboot/ubootnet.c
+index 056052e40..b9d5a0cd4 100644
+--- a/grub-core/net/drivers/uboot/ubootnet.c
++++ b/grub-core/net/drivers/uboot/ubootnet.c
+@@ -155,7 +155,7 @@ GRUB_MOD_FINI (ubootnet)
+ {
+   struct grub_net_card *card, *next;
+ 
+-  FOR_NET_CARDS_SAFE (card, next) 
++  FOR_NET_CARDS_SAFE (card, next)
+     if (card->driver && grub_strcmp (card->driver->name, "ubnet") == 0)
+       grub_net_card_unregister (card);
+ }
+diff --git a/grub-core/net/ethernet.c b/grub-core/net/ethernet.c
+index 4d7ceed6f..518816cd2 100644
+--- a/grub-core/net/ethernet.c
++++ b/grub-core/net/ethernet.c
+@@ -45,7 +45,7 @@ struct llchdr
+ 
+ struct snaphdr
+ {
+-  grub_uint8_t oui[3]; 
++  grub_uint8_t oui[3];
+   grub_uint16_t type;
+ } GRUB_PACKED;
+ 
+diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+index 69e533b7e..8d6c62c76 100644
+--- a/grub-core/net/http.c
++++ b/grub-core/net/http.c
+@@ -145,7 +145,7 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
+       return GRUB_ERR_NONE;
+     }
+ 
+-  return GRUB_ERR_NONE;  
++  return GRUB_ERR_NONE;
+ }
+ 
  static void
- set_console_dimensions (void)
- {
-diff --git a/grub-core/term/gfxterm.c b/grub-core/term/gfxterm.c
-index b40fcce91..3c468f459 100644
---- a/grub-core/term/gfxterm.c
-+++ b/grub-core/term/gfxterm.c
-@@ -306,10 +306,10 @@ grub_gfxterm_set_window (struct grub_video_render_target *target,
-   render_target = target;
- 
-   /* Create virtual screen.  */
--  if (grub_virtual_screen_setup (border_width, border_width, 
--                                 width - 2 * border_width, 
--                                 height - 2 * border_width, 
--                                 font) 
-+  if (grub_virtual_screen_setup (border_width, border_width,
-+                                 width - 2 * border_width,
-+                                 height - 2 * border_width,
-+                                 font)
-       != GRUB_ERR_NONE)
-     {
-       return grub_errno;
-@@ -439,9 +439,9 @@ redraw_screen_rect (unsigned int x, unsigned int y,
- 
-   grub_video_set_active_render_target (render_target);
-   /* Save viewport and set it to our window.  */
--  grub_video_get_viewport ((unsigned *) &saved_view.x, 
--                           (unsigned *) &saved_view.y, 
--                           (unsigned *) &saved_view.width, 
-+  grub_video_get_viewport ((unsigned *) &saved_view.x,
-+                           (unsigned *) &saved_view.y,
-+                           (unsigned *) &saved_view.width,
-                            (unsigned *) &saved_view.height);
-   grub_video_set_viewport (window.x, window.y, window.width, window.height);
- 
-@@ -679,7 +679,7 @@ draw_cursor (int show)
-   unsigned int height;
-   unsigned int ascent;
-   grub_video_color_t color;
--  
+@@ -205,7 +205,7 @@ http_receive (grub_net_tcp_socket_t sock __attribute__ ((unused)),
+ 	      grub_net_tcp_close (data->sock, GRUB_NET_TCP_ABORT);
+ 	      return grub_errno;
+ 	    }
+-	      
 +
-   write_char ();
- 
-   if (!show)
-@@ -702,12 +702,12 @@ draw_cursor (int show)
-        * virtual_screen.normal_char_height
-        + ascent);
-   height = 2;
--  
-+
-   /* Render cursor to text layer.  */
-   grub_video_set_active_render_target (text_layer);
-   grub_video_fill_rect (color, x, y, width, height);
-   grub_video_set_active_render_target (render_target);
--  
-+
-   /* Mark cursor to be redrawn.  */
-   dirty_region_add (virtual_screen.offset_x + x,
- 		    virtual_screen.offset_y + y,
-@@ -751,9 +751,9 @@ real_scroll (void)
-       while (i--)
+ 	  data->current_line = t;
+ 	  grub_memcpy (data->current_line + data->current_line_len,
+ 		       nb->data, ptr - (char *) nb->data);
+@@ -261,7 +261,7 @@ http_receive (grub_net_tcp_socket_t sock __attribute__ ((unused)),
  	{
- 	  /* Save viewport and set it to our window.  */
--	  grub_video_get_viewport ((unsigned *) &saved_view.x, 
--				   (unsigned *) &saved_view.y, 
--				   (unsigned *) &saved_view.width, 
-+	  grub_video_get_viewport ((unsigned *) &saved_view.x,
-+				   (unsigned *) &saved_view.y,
-+				   (unsigned *) &saved_view.width,
- 				   (unsigned *) &saved_view.height);
- 
- 	  grub_video_set_viewport (window.x, window.y, window.width,
-@@ -818,7 +818,7 @@ scroll_up (void)
-   /* Clear first line in text buffer.  */
-   for (i = 0; i < virtual_screen.columns; i++)
-     grub_unicode_destroy_glyph (&virtual_screen.text_buffer[i].code);
--  
-+
-   /* Scroll text buffer with one line to up.  */
-   grub_memmove (virtual_screen.text_buffer,
-                 virtual_screen.text_buffer + virtual_screen.columns,
-@@ -904,7 +904,7 @@ grub_gfxterm_putchar (struct grub_term_output *term,
-         {
-           unsigned i;
- 
--          for (i = 1; i < char_width && p + i < 
-+          for (i = 1; i < char_width && p + i <
- 		 virtual_screen.text_buffer + virtual_screen.columns
- 		 * virtual_screen.rows; i++)
- 	      {
-diff --git a/grub-core/term/gfxterm_background.c b/grub-core/term/gfxterm_background.c
-index 8da71a8c8..a0e2d5118 100644
---- a/grub-core/term/gfxterm_background.c
-+++ b/grub-core/term/gfxterm_background.c
-@@ -43,7 +43,7 @@ enum
- static const struct grub_arg_option background_image_cmd_options[] =
-   {
-     {"mode", 'm', 0, N_("Background image mode."),
--    /* TRANSLATORS: This refers to background image mode (stretched or 
-+    /* TRANSLATORS: This refers to background image mode (stretched or
-        in left-top corner). Note that GRUB will accept only original
-        keywords stretch and normal, not the translated ones.
-        So please put both in translation
-@@ -100,7 +100,7 @@ grub_gfxterm_background_image_cmd (grub_extcmd_context_t ctxt,
-               {
-                 struct grub_video_bitmap *scaled_bitmap;
-                 grub_video_bitmap_create_scaled (&scaled_bitmap,
--                                                 width, 
-+                                                 width,
-                                                  height,
-                                                  grub_gfxterm_background.bitmap,
-                                                  GRUB_VIDEO_BITMAP_SCALE_METHOD_BEST);
-diff --git a/grub-core/term/i386/pc/console.c b/grub-core/term/i386/pc/console.c
-index f6142a2de..d44937c30 100644
---- a/grub-core/term/i386/pc/console.c
-+++ b/grub-core/term/i386/pc/console.c
-@@ -32,7 +32,7 @@ int10_9 (grub_uint8_t ch, grub_uint16_t n)
-   regs.eax = ch | 0x0900;
-   regs.ebx = grub_console_cur_color & 0xff;
-   regs.ecx = n;
--  regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;  
-+  regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
-   grub_bios_interrupt (0x10, &regs);
- }
- 
-@@ -54,7 +54,7 @@ grub_console_getxy (struct grub_term_output *term __attribute__ ((unused)))
- 
-   regs.eax = 0x0300;
-   regs.ebx = 0;
--  regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;  
-+  regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
-   grub_bios_interrupt (0x10, &regs);
- 
-   return (struct grub_term_coordinate) {
-@@ -78,7 +78,7 @@ grub_console_gotoxy (struct grub_term_output *term __attribute__ ((unused)),
-   regs.ebx = 0;
-   regs.eax = 0x0200;
-   regs.edx = (pos.y << 8) | pos.x;
--  regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;  
-+  regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
-   grub_bios_interrupt (0x10, &regs);
- }
- 
-@@ -101,14 +101,14 @@ grub_console_putchar_real (grub_uint8_t c)
-     {
-       regs.eax = c | 0x0e00;
-       regs.ebx = 0x0001;
--      regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;  
-+      regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
-       grub_bios_interrupt (0x10, &regs);
-       return;
-     }
- 
-   /* get the current position */
-   pos = grub_console_getxy (NULL);
--  
-+
-   /* write the character with the attribute */
-   int10_9 (c, 1);
- 
-@@ -158,7 +158,7 @@ grub_console_cls (struct grub_term_output *term)
-  *                      %ch = cursor starting scanline
-  *                      %cl = cursor ending scanline
-  */
--static void 
-+static void
- grub_console_setcursor (struct grub_term_output *term __attribute__ ((unused)),
- 			int on)
- {
-@@ -170,7 +170,7 @@ grub_console_setcursor (struct grub_term_output *term __attribute__ ((unused)),
-     {
-       regs.eax = 0x0300;
-       regs.ebx = 0;
--      regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;  
-+      regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
-       grub_bios_interrupt (0x10, &regs);
-       console_cursor_shape = regs.ecx;
-       if ((console_cursor_shape >> 8) >= (console_cursor_shape & 0xff))
-@@ -179,7 +179,7 @@ grub_console_setcursor (struct grub_term_output *term __attribute__ ((unused)),
-   /* set %cx to the designated cursor shape */
-   regs.ecx = on ? console_cursor_shape : 0x2000;
-   regs.eax = 0x0100;
--  regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;  
-+  regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
-   grub_bios_interrupt (0x10, &regs);
- }
- 
-diff --git a/grub-core/term/ieee1275/console.c b/grub-core/term/ieee1275/console.c
-index 255f0567b..7231e1824 100644
---- a/grub-core/term/ieee1275/console.c
-+++ b/grub-core/term/ieee1275/console.c
-@@ -88,7 +88,7 @@ grub_console_dimensions (void)
- 					  val, sizeof (val) - 1, 0))
-     {
-       grub_ieee1275_ihandle_t stdout_options;
--      val[sizeof (val) - 1] = 0;      
-+      val[sizeof (val) - 1] = 0;
- 
-       if (! grub_ieee1275_finddevice (val, &stdout_options)
- 	  && ! grub_ieee1275_get_property (stdout_options, "device_type",
-diff --git a/grub-core/term/ieee1275/escc.c b/grub-core/term/ieee1275/escc.c
-index e605ff25e..6ffffbd13 100644
---- a/grub-core/term/ieee1275/escc.c
-+++ b/grub-core/term/ieee1275/escc.c
-@@ -90,7 +90,7 @@ do_real_config (struct grub_serial_port *port)
-       break;
-     case GRUB_SERIAL_STOP_BITS_2:
-       parity_stop_spec |= 0xc;
--      break;      
-+      break;
-     }
- 
-   *port->escc_desc->escc_ctrl = 4;
-diff --git a/grub-core/term/ieee1275/serial.c b/grub-core/term/ieee1275/serial.c
-index 9e71ca4b8..7df2bee6f 100644
---- a/grub-core/term/ieee1275/serial.c
-+++ b/grub-core/term/ieee1275/serial.c
-@@ -276,7 +276,7 @@ grub_ofserial_init (void)
-     dev_iterate_real (&alias, 1);
- 
-   grub_ieee1275_devices_iterate (dev_iterate);
--  
-+
-   for (i = 0; i < ARRAY_SIZE (ofserial_hash); i++)
-     {
-       struct ofserial_hash_ent *ent;
-diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
-index 39809d042..59801839b 100644
---- a/grub-core/term/ns8250.c
-+++ b/grub-core/term/ns8250.c
-@@ -312,7 +312,7 @@ grub_serial_ns8250_add_port (grub_port_t port)
-   p->driver = &grub_ns8250_driver;
-   grub_serial_config_defaults (p);
-   p->port = port;
--  grub_serial_register (p);  
-+  grub_serial_register (p);
- 
-   return p->name;
- }
-diff --git a/grub-core/term/ps2.c b/grub-core/term/ps2.c
-index 7ae4e9f2f..c7a09a821 100644
---- a/grub-core/term/ps2.c
-+++ b/grub-core/term/ps2.c
-@@ -28,50 +28,50 @@
- 
- static const grub_uint8_t set1_mapping[128] =
-   {
--    /* 0x00 */ 0 /* Unused  */,               GRUB_KEYBOARD_KEY_ESCAPE, 
--    /* 0x02 */ GRUB_KEYBOARD_KEY_1,           GRUB_KEYBOARD_KEY_2, 
--    /* 0x04 */ GRUB_KEYBOARD_KEY_3,           GRUB_KEYBOARD_KEY_4, 
--    /* 0x06 */ GRUB_KEYBOARD_KEY_5,           GRUB_KEYBOARD_KEY_6, 
--    /* 0x08 */ GRUB_KEYBOARD_KEY_7,           GRUB_KEYBOARD_KEY_8, 
--    /* 0x0a */ GRUB_KEYBOARD_KEY_9,           GRUB_KEYBOARD_KEY_0, 
--    /* 0x0c */ GRUB_KEYBOARD_KEY_DASH,        GRUB_KEYBOARD_KEY_EQUAL, 
--    /* 0x0e */ GRUB_KEYBOARD_KEY_BACKSPACE,   GRUB_KEYBOARD_KEY_TAB, 
--    /* 0x10 */ GRUB_KEYBOARD_KEY_Q,           GRUB_KEYBOARD_KEY_W, 
--    /* 0x12 */ GRUB_KEYBOARD_KEY_E,           GRUB_KEYBOARD_KEY_R, 
--    /* 0x14 */ GRUB_KEYBOARD_KEY_T,           GRUB_KEYBOARD_KEY_Y, 
--    /* 0x16 */ GRUB_KEYBOARD_KEY_U,           GRUB_KEYBOARD_KEY_I, 
--    /* 0x18 */ GRUB_KEYBOARD_KEY_O,           GRUB_KEYBOARD_KEY_P, 
--    /* 0x1a */ GRUB_KEYBOARD_KEY_LBRACKET,    GRUB_KEYBOARD_KEY_RBRACKET, 
--    /* 0x1c */ GRUB_KEYBOARD_KEY_ENTER,       GRUB_KEYBOARD_KEY_LEFT_CTRL, 
--    /* 0x1e */ GRUB_KEYBOARD_KEY_A,           GRUB_KEYBOARD_KEY_S, 
--    /* 0x20 */ GRUB_KEYBOARD_KEY_D,           GRUB_KEYBOARD_KEY_F, 
--    /* 0x22 */ GRUB_KEYBOARD_KEY_G,           GRUB_KEYBOARD_KEY_H, 
--    /* 0x24 */ GRUB_KEYBOARD_KEY_J,           GRUB_KEYBOARD_KEY_K, 
--    /* 0x26 */ GRUB_KEYBOARD_KEY_L,           GRUB_KEYBOARD_KEY_SEMICOLON, 
--    /* 0x28 */ GRUB_KEYBOARD_KEY_DQUOTE,      GRUB_KEYBOARD_KEY_RQUOTE, 
--    /* 0x2a */ GRUB_KEYBOARD_KEY_LEFT_SHIFT,  GRUB_KEYBOARD_KEY_BACKSLASH, 
--    /* 0x2c */ GRUB_KEYBOARD_KEY_Z,           GRUB_KEYBOARD_KEY_X, 
--    /* 0x2e */ GRUB_KEYBOARD_KEY_C,           GRUB_KEYBOARD_KEY_V, 
--    /* 0x30 */ GRUB_KEYBOARD_KEY_B,           GRUB_KEYBOARD_KEY_N, 
--    /* 0x32 */ GRUB_KEYBOARD_KEY_M,           GRUB_KEYBOARD_KEY_COMMA, 
--    /* 0x34 */ GRUB_KEYBOARD_KEY_DOT,         GRUB_KEYBOARD_KEY_SLASH, 
--    /* 0x36 */ GRUB_KEYBOARD_KEY_RIGHT_SHIFT, GRUB_KEYBOARD_KEY_NUMMUL, 
--    /* 0x38 */ GRUB_KEYBOARD_KEY_LEFT_ALT,    GRUB_KEYBOARD_KEY_SPACE, 
--    /* 0x3a */ GRUB_KEYBOARD_KEY_CAPS_LOCK,   GRUB_KEYBOARD_KEY_F1, 
--    /* 0x3c */ GRUB_KEYBOARD_KEY_F2,          GRUB_KEYBOARD_KEY_F3, 
--    /* 0x3e */ GRUB_KEYBOARD_KEY_F4,          GRUB_KEYBOARD_KEY_F5, 
--    /* 0x40 */ GRUB_KEYBOARD_KEY_F6,          GRUB_KEYBOARD_KEY_F7, 
--    /* 0x42 */ GRUB_KEYBOARD_KEY_F8,          GRUB_KEYBOARD_KEY_F9, 
--    /* 0x44 */ GRUB_KEYBOARD_KEY_F10,         GRUB_KEYBOARD_KEY_NUM_LOCK, 
--    /* 0x46 */ GRUB_KEYBOARD_KEY_SCROLL_LOCK, GRUB_KEYBOARD_KEY_NUM7, 
--    /* 0x48 */ GRUB_KEYBOARD_KEY_NUM8,        GRUB_KEYBOARD_KEY_NUM9, 
--    /* 0x4a */ GRUB_KEYBOARD_KEY_NUMMINUS,    GRUB_KEYBOARD_KEY_NUM4, 
--    /* 0x4c */ GRUB_KEYBOARD_KEY_NUM5,        GRUB_KEYBOARD_KEY_NUM6, 
--    /* 0x4e */ GRUB_KEYBOARD_KEY_NUMPLUS,     GRUB_KEYBOARD_KEY_NUM1, 
--    /* 0x50 */ GRUB_KEYBOARD_KEY_NUM2,        GRUB_KEYBOARD_KEY_NUM3, 
--    /* 0x52 */ GRUB_KEYBOARD_KEY_NUM0,        GRUB_KEYBOARD_KEY_NUMDOT, 
--    /* 0x54 */ 0,                             0, 
--    /* 0x56 */ GRUB_KEYBOARD_KEY_102ND,       GRUB_KEYBOARD_KEY_F11, 
-+    /* 0x00 */ 0 /* Unused  */,               GRUB_KEYBOARD_KEY_ESCAPE,
-+    /* 0x02 */ GRUB_KEYBOARD_KEY_1,           GRUB_KEYBOARD_KEY_2,
-+    /* 0x04 */ GRUB_KEYBOARD_KEY_3,           GRUB_KEYBOARD_KEY_4,
-+    /* 0x06 */ GRUB_KEYBOARD_KEY_5,           GRUB_KEYBOARD_KEY_6,
-+    /* 0x08 */ GRUB_KEYBOARD_KEY_7,           GRUB_KEYBOARD_KEY_8,
-+    /* 0x0a */ GRUB_KEYBOARD_KEY_9,           GRUB_KEYBOARD_KEY_0,
-+    /* 0x0c */ GRUB_KEYBOARD_KEY_DASH,        GRUB_KEYBOARD_KEY_EQUAL,
-+    /* 0x0e */ GRUB_KEYBOARD_KEY_BACKSPACE,   GRUB_KEYBOARD_KEY_TAB,
-+    /* 0x10 */ GRUB_KEYBOARD_KEY_Q,           GRUB_KEYBOARD_KEY_W,
-+    /* 0x12 */ GRUB_KEYBOARD_KEY_E,           GRUB_KEYBOARD_KEY_R,
-+    /* 0x14 */ GRUB_KEYBOARD_KEY_T,           GRUB_KEYBOARD_KEY_Y,
-+    /* 0x16 */ GRUB_KEYBOARD_KEY_U,           GRUB_KEYBOARD_KEY_I,
-+    /* 0x18 */ GRUB_KEYBOARD_KEY_O,           GRUB_KEYBOARD_KEY_P,
-+    /* 0x1a */ GRUB_KEYBOARD_KEY_LBRACKET,    GRUB_KEYBOARD_KEY_RBRACKET,
-+    /* 0x1c */ GRUB_KEYBOARD_KEY_ENTER,       GRUB_KEYBOARD_KEY_LEFT_CTRL,
-+    /* 0x1e */ GRUB_KEYBOARD_KEY_A,           GRUB_KEYBOARD_KEY_S,
-+    /* 0x20 */ GRUB_KEYBOARD_KEY_D,           GRUB_KEYBOARD_KEY_F,
-+    /* 0x22 */ GRUB_KEYBOARD_KEY_G,           GRUB_KEYBOARD_KEY_H,
-+    /* 0x24 */ GRUB_KEYBOARD_KEY_J,           GRUB_KEYBOARD_KEY_K,
-+    /* 0x26 */ GRUB_KEYBOARD_KEY_L,           GRUB_KEYBOARD_KEY_SEMICOLON,
-+    /* 0x28 */ GRUB_KEYBOARD_KEY_DQUOTE,      GRUB_KEYBOARD_KEY_RQUOTE,
-+    /* 0x2a */ GRUB_KEYBOARD_KEY_LEFT_SHIFT,  GRUB_KEYBOARD_KEY_BACKSLASH,
-+    /* 0x2c */ GRUB_KEYBOARD_KEY_Z,           GRUB_KEYBOARD_KEY_X,
-+    /* 0x2e */ GRUB_KEYBOARD_KEY_C,           GRUB_KEYBOARD_KEY_V,
-+    /* 0x30 */ GRUB_KEYBOARD_KEY_B,           GRUB_KEYBOARD_KEY_N,
-+    /* 0x32 */ GRUB_KEYBOARD_KEY_M,           GRUB_KEYBOARD_KEY_COMMA,
-+    /* 0x34 */ GRUB_KEYBOARD_KEY_DOT,         GRUB_KEYBOARD_KEY_SLASH,
-+    /* 0x36 */ GRUB_KEYBOARD_KEY_RIGHT_SHIFT, GRUB_KEYBOARD_KEY_NUMMUL,
-+    /* 0x38 */ GRUB_KEYBOARD_KEY_LEFT_ALT,    GRUB_KEYBOARD_KEY_SPACE,
-+    /* 0x3a */ GRUB_KEYBOARD_KEY_CAPS_LOCK,   GRUB_KEYBOARD_KEY_F1,
-+    /* 0x3c */ GRUB_KEYBOARD_KEY_F2,          GRUB_KEYBOARD_KEY_F3,
-+    /* 0x3e */ GRUB_KEYBOARD_KEY_F4,          GRUB_KEYBOARD_KEY_F5,
-+    /* 0x40 */ GRUB_KEYBOARD_KEY_F6,          GRUB_KEYBOARD_KEY_F7,
-+    /* 0x42 */ GRUB_KEYBOARD_KEY_F8,          GRUB_KEYBOARD_KEY_F9,
-+    /* 0x44 */ GRUB_KEYBOARD_KEY_F10,         GRUB_KEYBOARD_KEY_NUM_LOCK,
-+    /* 0x46 */ GRUB_KEYBOARD_KEY_SCROLL_LOCK, GRUB_KEYBOARD_KEY_NUM7,
-+    /* 0x48 */ GRUB_KEYBOARD_KEY_NUM8,        GRUB_KEYBOARD_KEY_NUM9,
-+    /* 0x4a */ GRUB_KEYBOARD_KEY_NUMMINUS,    GRUB_KEYBOARD_KEY_NUM4,
-+    /* 0x4c */ GRUB_KEYBOARD_KEY_NUM5,        GRUB_KEYBOARD_KEY_NUM6,
-+    /* 0x4e */ GRUB_KEYBOARD_KEY_NUMPLUS,     GRUB_KEYBOARD_KEY_NUM1,
-+    /* 0x50 */ GRUB_KEYBOARD_KEY_NUM2,        GRUB_KEYBOARD_KEY_NUM3,
-+    /* 0x52 */ GRUB_KEYBOARD_KEY_NUM0,        GRUB_KEYBOARD_KEY_NUMDOT,
-+    /* 0x54 */ 0,                             0,
-+    /* 0x56 */ GRUB_KEYBOARD_KEY_102ND,       GRUB_KEYBOARD_KEY_F11,
-     /* 0x58 */ GRUB_KEYBOARD_KEY_F12,         0,
-     /* 0x5a */ 0,                             0,
-     /* 0x5c */ 0,                             0,
-@@ -98,22 +98,22 @@ static const grub_uint8_t set1_mapping[128] =
- static const struct
- {
-   grub_uint8_t from, to;
--} set1_e0_mapping[] = 
-+} set1_e0_mapping[] =
-   {
-     {0x1c, GRUB_KEYBOARD_KEY_NUMENTER},
-     {0x1d, GRUB_KEYBOARD_KEY_RIGHT_CTRL},
--    {0x35, GRUB_KEYBOARD_KEY_NUMSLASH }, 
-+    {0x35, GRUB_KEYBOARD_KEY_NUMSLASH },
-     {0x38, GRUB_KEYBOARD_KEY_RIGHT_ALT},
--    {0x47, GRUB_KEYBOARD_KEY_HOME}, 
-+    {0x47, GRUB_KEYBOARD_KEY_HOME},
-     {0x48, GRUB_KEYBOARD_KEY_UP},
--    {0x49, GRUB_KEYBOARD_KEY_PPAGE}, 
-+    {0x49, GRUB_KEYBOARD_KEY_PPAGE},
-     {0x4b, GRUB_KEYBOARD_KEY_LEFT},
-     {0x4d, GRUB_KEYBOARD_KEY_RIGHT},
--    {0x4f, GRUB_KEYBOARD_KEY_END}, 
-+    {0x4f, GRUB_KEYBOARD_KEY_END},
-     {0x50, GRUB_KEYBOARD_KEY_DOWN},
-     {0x51, GRUB_KEYBOARD_KEY_NPAGE},
-     {0x52, GRUB_KEYBOARD_KEY_INSERT},
--    {0x53, GRUB_KEYBOARD_KEY_DELETE}, 
-+    {0x53, GRUB_KEYBOARD_KEY_DELETE},
-   };
- 
- static const grub_uint8_t set2_mapping[256] =
-@@ -182,14 +182,14 @@ static const grub_uint8_t set2_mapping[256] =
-     /* 0x7a */ GRUB_KEYBOARD_KEY_NUM3,        GRUB_KEYBOARD_KEY_NUMMINUS,
-     /* 0x7c */ GRUB_KEYBOARD_KEY_NUMMUL,      GRUB_KEYBOARD_KEY_NUM9,
-     /* 0x7e */ GRUB_KEYBOARD_KEY_SCROLL_LOCK, 0,
--    /* 0x80 */ 0,                             0, 
-+    /* 0x80 */ 0,                             0,
-     /* 0x82 */ 0,                             GRUB_KEYBOARD_KEY_F7,
-   };
- 
- static const struct
- {
-   grub_uint8_t from, to;
--} set2_e0_mapping[] = 
-+} set2_e0_mapping[] =
-   {
-     {0x11, GRUB_KEYBOARD_KEY_RIGHT_ALT},
-     {0x14, GRUB_KEYBOARD_KEY_RIGHT_CTRL},
-@@ -266,7 +266,7 @@ fetch_key (struct grub_ps2_state *ps2_state, grub_uint8_t at_key, int *is_break)
- 		ret = set2_e0_mapping[i].to;
- 		break;
- 	      }
--	}	
+ 	  grub_netbuff_free (nb);
+ 	  return GRUB_ERR_NONE;
+-	} 
 +	}
-       break;
-     default:
-       return -1;
-diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
-index f9271b092..842322b1c 100644
---- a/grub-core/term/serial.c
-+++ b/grub-core/term/serial.c
-@@ -79,7 +79,7 @@ struct grub_serial_input_state
-   struct grub_serial_port *port;
- };
+       err = grub_netbuff_pull (nb, ptr - (char *) nb->data);
+       if (err)
+ 	{
+@@ -370,7 +370,7 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+ 	       grub_strlen (file->device->net->server));
  
--static void 
-+static void
- serial_put (grub_term_output_t term, const int c)
- {
-   struct grub_serial_output_state *data = term->data;
-@@ -214,7 +214,7 @@ grub_cmd_serial (grub_extcmd_context_t ctxt, int argc, char **args)
+   ptr = nb->tail;
+-  err = grub_netbuff_put (nb, 
++  err = grub_netbuff_put (nb,
+ 			  sizeof ("\r\nUser-Agent: " PACKAGE_STRING "\r\n")
+ 			  - 1);
+   if (err)
+@@ -578,7 +578,7 @@ http_packets_pulled (struct grub_file *file)
+   return 0;
+ }
  
-   port = grub_serial_find (name);
-   if (!port)
--    return grub_error (GRUB_ERR_BAD_ARGUMENT, 
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT,
- 		       N_("serial port `%s' isn't found"),
- 		       name);
- 
-@@ -400,7 +400,7 @@ grub_serial_unregister (struct grub_serial_port *port)
- {
-   if (port->driver->fini)
-     port->driver->fini (port);
+-static struct grub_net_app_protocol grub_http_protocol = 
++static struct grub_net_app_protocol grub_http_protocol =
+   {
+     .name = "http",
+     .open = http_open,
+diff --git a/grub-core/net/icmp6.c b/grub-core/net/icmp6.c
+index 2cbd95dce..986d57b01 100644
+--- a/grub-core/net/icmp6.c
++++ b/grub-core/net/icmp6.c
+@@ -225,7 +225,7 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
+ 	    if (ohdr->len == 0 || ptr + 8 * ohdr->len > nb->tail)
+ 	      {
+ 		grub_netbuff_free (nb);
+-		return GRUB_ERR_NONE; 
++		return GRUB_ERR_NONE;
+ 	      }
+ 	    if (ohdr->type == OPTION_SOURCE_LINK_LAYER_ADDRESS
+ 		&& ohdr->len == 1)
+@@ -329,7 +329,7 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
+ 	    if (ohdr->len == 0 || ptr + 8 * ohdr->len > nb->tail)
+ 	      {
+ 		grub_netbuff_free (nb);
+-		return GRUB_ERR_NONE; 
++		return GRUB_ERR_NONE;
+ 	      }
+ 	    if (ohdr->type == OPTION_TARGET_LINK_LAYER_ADDRESS
+ 		&& ohdr->len == 1)
+@@ -378,7 +378,7 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
+ 	    if (ohdr->len == 0 || ptr + 8 * ohdr->len > nb->tail)
+ 	      {
+ 		grub_netbuff_free (nb);
+-		return GRUB_ERR_NONE; 
++		return GRUB_ERR_NONE;
+ 	      }
+ 	    if (ohdr->type == OPTION_SOURCE_LINK_LAYER_ADDRESS
+ 		&& ohdr->len == 1)
+@@ -448,7 +448,7 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
+ 			  grub_errno = GRUB_ERR_NONE;
+ 			  continue;
+ 			}
+-		      inf = grub_net_add_addr (name, 
++		      inf = grub_net_add_addr (name,
+ 					       card, &addr,
+ 					       &slaac->address, 0);
+ 		      if (!route_inf)
+@@ -523,7 +523,7 @@ grub_net_icmp6_send_request (struct grub_net_network_level_interface *inf,
+   multicast.ipv6[1] = (grub_be_to_cpu64_compile_time (0x01ff000000ULL)
+ 		       | (proto_addr->ipv6[1]
+ 			  & grub_be_to_cpu64_compile_time (0xffffff)));
 -  
 +
-   if (port->term_in)
-     grub_term_unregister_input (port->term_in);
-   if (port->term_out)
-diff --git a/grub-core/term/terminfo.c b/grub-core/term/terminfo.c
-index 85ecf06b4..4e534c683 100644
---- a/grub-core/term/terminfo.c
-+++ b/grub-core/term/terminfo.c
-@@ -286,7 +286,7 @@ grub_terminfo_setcolorstate (struct grub_term_output *term,
-       int fg;
-       int bg;
-       /* Map from VGA to terminal colors.  */
--      const int colormap[8] 
-+      const int colormap[8]
- 	= { 0, /* Black. */
- 	    4, /* Blue. */
- 	    2, /* Green. */
-@@ -479,10 +479,10 @@ grub_terminfo_readkey (struct grub_term_input *term, int *keys, int *len, int ma
- 	[23] = GRUB_TERM_KEY_F11,
- 	[24] = GRUB_TERM_KEY_F12,
-       };
--    char fx_key[] = 
-+    char fx_key[] =
-       { 'P', 'Q', 'w', 'x', 't', 'u',
-         'q', 'r', 'p', 'M', 'A', 'B', 'H', 'F' };
--    unsigned fx_code[] = 
-+    unsigned fx_code[] =
- 	{ GRUB_TERM_KEY_F1, GRUB_TERM_KEY_F2, GRUB_TERM_KEY_F3,
- 	  GRUB_TERM_KEY_F4, GRUB_TERM_KEY_F5, GRUB_TERM_KEY_F6,
- 	  GRUB_TERM_KEY_F7, GRUB_TERM_KEY_F8, GRUB_TERM_KEY_F9,
-@@ -512,7 +512,7 @@ grub_terminfo_readkey (struct grub_term_input *term, int *keys, int *len, int ma
-       }
+   err = grub_net_link_layer_resolve (inf, &multicast, &ll_multicast);
+   if (err)
+     return err;
+@@ -555,7 +555,7 @@ grub_net_icmp6_send_request (struct grub_net_network_level_interface *inf,
+   ohdr = (struct option_header *) nb->data;
+   ohdr->type = OPTION_SOURCE_LINK_LAYER_ADDRESS;
+   ohdr->len = 1;
+-  err = grub_netbuff_push (nb, sizeof (*sol));  
++  err = grub_netbuff_push (nb, sizeof (*sol));
+   if (err)
+     goto fail;
  
-     CONTINUE_READ;
+diff --git a/grub-core/net/ip.c b/grub-core/net/ip.c
+index ea5edf8f1..e3d62e97f 100644
+--- a/grub-core/net/ip.c
++++ b/grub-core/net/ip.c
+@@ -157,7 +157,7 @@ send_fragmented (struct grub_net_network_level_interface * inf,
+       iph->service = 0;
+       iph->len = grub_cpu_to_be16 (len + sizeof (struct iphdr));
+       iph->ident = grub_cpu_to_be16 (id);
+-      iph->frags = grub_cpu_to_be16 (off | (((grub_ssize_t) len 
++      iph->frags = grub_cpu_to_be16 (off | (((grub_ssize_t) len
+ 					     == nb->tail - nb->data)
+ 					    ? 0 : MORE_FRAGMENTS));
+       iph->ttl = 0xff;
+@@ -254,7 +254,7 @@ handle_dgram (struct grub_net_buff *nb,
+ 	    if (expected != chk)
+ 	      {
+ 		grub_dprintf ("net", "Invalid UDP checksum. "
+-			      "Expected %x, got %x\n", 
++			      "Expected %x, got %x\n",
+ 			      grub_be_to_cpu16 (expected),
+ 			      grub_be_to_cpu16 (chk));
+ 		grub_netbuff_free (nb);
+@@ -271,7 +271,7 @@ handle_dgram (struct grub_net_buff *nb,
+ 	  }
+ 
+ 	bootp = (const struct grub_net_bootp_packet *) nb->data;
 -	
 +
-     for (i = 0; i < ARRAY_SIZE (three_code_table); i++)
-       if (three_code_table[i].key == c)
- 	{
-@@ -562,7 +562,7 @@ grub_terminfo_readkey (struct grub_term_input *term, int *keys, int *len, int ma
- 	  keys[0] = fx_code[num - 1];
- 	  *len = 1;
- 	  return;
--	}	  
-+	}
- 
-       case '1' ... '9':
- 	{
-@@ -662,7 +662,7 @@ grub_terminfo_output_init (struct grub_term_output *term)
- static grub_err_t
- print_terminfo (void)
- {
--  const char *encoding_names[(GRUB_TERM_CODE_TYPE_MASK 
-+  const char *encoding_names[(GRUB_TERM_CODE_TYPE_MASK
- 			      >> GRUB_TERM_CODE_TYPE_SHIFT) + 1]
-     = {
-     /* VGA and glyph descriptor types are just for completeness,
-diff --git a/grub-core/term/uboot/console.c b/grub-core/term/uboot/console.c
-index dfdbe9909..ff5a0d48f 100644
---- a/grub-core/term/uboot/console.c
-+++ b/grub-core/term/uboot/console.c
-@@ -110,7 +110,7 @@ grub_console_init_early (void)
-  * grub_console_init_lately():
-  *   Initializes terminfo formatting by registering terminal type.
-  *   Called after heap has been configured.
-- *   
-+ *
-  */
- void
- grub_console_init_lately (void)
-diff --git a/grub-core/term/usb_keyboard.c b/grub-core/term/usb_keyboard.c
-index e67b8f785..7322d8dff 100644
---- a/grub-core/term/usb_keyboard.c
-+++ b/grub-core/term/usb_keyboard.c
-@@ -162,7 +162,7 @@ grub_usb_keyboard_attach (grub_usb_device_t usbdev, int configno, int interfno)
-   if (curnum == ARRAY_SIZE (grub_usb_keyboards))
-     return 0;
- 
--  if (usbdev->descdev.class != 0 
-+  if (usbdev->descdev.class != 0
-       || usbdev->descdev.subclass != 0 || usbdev->descdev.protocol != 0)
-     return 0;
- 
-@@ -199,7 +199,7 @@ grub_usb_keyboard_attach (grub_usb_device_t usbdev, int configno, int interfno)
- 
-   /* Configure device */
-   grub_usb_set_configuration (usbdev, configno + 1);
--  
+ 	FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
+ 	  if (inf->card == card
+ 	      && inf->address.type == GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV
+@@ -314,7 +314,7 @@ handle_dgram (struct grub_net_buff *nb,
+ 	&& hwaddress->type == GRUB_NET_LINK_LEVEL_PROTOCOL_ETHERNET
+ 	&& hwaddress->mac[0] == 0x33 && hwaddress->mac[1] == 0x33
+ 	&& hwaddress->mac[2] == 0xff
+-	&& hwaddress->mac[3] == ((grub_be_to_cpu64 (inf->address.ipv6[1]) 
++	&& hwaddress->mac[3] == ((grub_be_to_cpu64 (inf->address.ipv6[1])
+ 				  >> 16) & 0xff)
+ 	&& hwaddress->mac[4] == ((grub_be_to_cpu64 (inf->address.ipv6[1])
+ 				  >> 8) & 0xff)
+@@ -325,7 +325,7 @@ handle_dgram (struct grub_net_buff *nb,
+ 	break;
+       }
+   }
+- 
 +
-   /* Place the device in boot mode.  */
-   grub_usb_control_msg (usbdev, GRUB_USB_REQTYPE_CLASS_INTERFACE_OUT,
-   			USB_HID_SET_PROTOCOL, 0, interfno, 0, 0);
-@@ -291,7 +291,7 @@ parse_keycode (struct grub_usb_keyboard_data *termdata)
-   for ( ; index < termdata->max_index; index++)
+   if (!inf && !(dest->type == GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
+ 		&& dest->ipv6[0] == grub_be_to_cpu64_compile_time (0xff02ULL
+ 								   << 48)
+@@ -439,7 +439,7 @@ grub_net_recv_ip4_packets (struct grub_net_buff *nb,
+       }
+     if (actual_size < expected_size)
+       {
+-	grub_dprintf ("net", "Cut IP packet actual: %" PRIuGRUB_SIZE 
++	grub_dprintf ("net", "Cut IP packet actual: %" PRIuGRUB_SIZE
+ 		      ", expected %" PRIuGRUB_SIZE "\n", actual_size,
+ 		      expected_size);
+ 	grub_netbuff_free (nb);
+@@ -701,7 +701,7 @@ grub_net_recv_ip6_packets (struct grub_net_buff *nb,
+       }
+     if (actual_size < expected_size)
+       {
+-	grub_dprintf ("net", "Cut IP packet actual: %" PRIuGRUB_SIZE 
++	grub_dprintf ("net", "Cut IP packet actual: %" PRIuGRUB_SIZE
+ 		      ", expected %" PRIuGRUB_SIZE "\n", actual_size,
+ 		      expected_size);
+ 	grub_netbuff_free (nb);
+diff --git a/grub-core/net/net.c b/grub-core/net/net.c
+index 4d3eb5c1a..1b0e34601 100644
+--- a/grub-core/net/net.c
++++ b/grub-core/net/net.c
+@@ -60,7 +60,7 @@ link_layer_find_entry (const grub_net_network_level_address_t *proto,
+     return NULL;
+   for (i = 0; i < LINK_LAYER_CACHE_SIZE; i++)
      {
-       keycode = termdata->current_report[index];
--      
-+
-       if (keycode == KEY_NO_KEY
-           || keycode == KEY_ERR_BUFFER
-           || keycode == KEY_ERR_POST
-@@ -316,7 +316,7 @@ parse_keycode (struct grub_usb_keyboard_data *termdata)
-         /* Keycode is in last report, it means it was not released,
-          * ignore it. */
-         continue;
--        
-+
-       if (keycode == KEY_CAPS_LOCK)
-         {
-           termdata->mods ^= GRUB_TERM_STATUS_CAPS;
-@@ -367,7 +367,7 @@ grub_usb_keyboard_getkey (struct grub_term_input *term)
-     keycode = parse_keycode (termdata);
-   if (keycode != GRUB_TERM_NO_KEY)
-     return keycode;
--    
-+
-   /* Poll interrupt pipe.  */
-   err = grub_usb_check_transfer (termdata->transfer, &actual);
- 
-@@ -387,7 +387,7 @@ grub_usb_keyboard_getkey (struct grub_term_input *term)
-     grub_memcpy (termdata->last_report,
-                  termdata->current_report,
-                  sizeof (termdata->report));
--                 
-+
-   grub_memcpy (termdata->current_report,
-                termdata->report,
-                sizeof (termdata->report));
-@@ -424,7 +424,7 @@ grub_usb_keyboard_getkey (struct grub_term_input *term)
- 
-   termdata->index = 2; /* New data received. */
-   termdata->max_index = actual;
--  
-+
-   return parse_keycode (termdata);
+-      if (card->link_layer_table[i].avail == 1 
++      if (card->link_layer_table[i].avail == 1
+ 	  && grub_net_addr_cmp (&card->link_layer_table[i].nl_address,
+ 				proto) == 0)
+ 	return &card->link_layer_table[i];
+@@ -180,7 +180,7 @@ grub_net_link_layer_resolve (struct grub_net_network_level_interface *inf,
+       *hw_addr = entry->ll_address;
+       return GRUB_ERR_NONE;
+     }
+-  return grub_error (GRUB_ERR_TIMEOUT, 
++  return grub_error (GRUB_ERR_TIMEOUT,
+ 		     N_("timeout: could not resolve hardware address"));
  }
  
-@@ -457,7 +457,7 @@ GRUB_MOD_FINI(usb_keyboard)
+@@ -237,7 +237,7 @@ static void
+ grub_net_network_level_interface_register (struct grub_net_network_level_interface *inter);
  
- 	if (!data)
+ static struct grub_net_network_level_interface *
+-grub_net_add_addr_real (char *name, 
++grub_net_add_addr_real (char *name,
+ 			struct grub_net_card *card,
+ 			const grub_net_network_level_address_t *addr,
+ 			const grub_net_link_level_address_t *hwaddress,
+@@ -263,7 +263,7 @@ grub_net_add_addr_real (char *name,
+ }
+ 
+ struct grub_net_network_level_interface *
+-grub_net_add_addr (const char *name, 
++grub_net_add_addr (const char *name,
+ 		   struct grub_net_card *card,
+ 		   const grub_net_network_level_address_t *addr,
+ 		   const grub_net_link_level_address_t *hwaddress,
+@@ -271,7 +271,7 @@ grub_net_add_addr (const char *name,
+ {
+   char *name_dup = grub_strdup (name);
+   struct grub_net_network_level_interface *ret;
+- 
++
+   if (!name_dup)
+     return NULL;
+   ret = grub_net_add_addr_real (name_dup, card, addr, hwaddress, flags);
+@@ -513,7 +513,7 @@ match_net (const grub_net_network_level_netaddress_t *net,
+ 	    mask[0] = 0xffffffffffffffffULL << (64 - net->ipv6.masksize);
+ 	    mask[1] = 0;
+ 	  }
+-	else 
++	else
+ 	  {
+ 	    mask[0] = 0xffffffffffffffffULL;
+ 	    mask[1] = 0xffffffffffffffffULL << (128 - net->ipv6.masksize);
+@@ -712,7 +712,7 @@ grub_cmd_deladdr (struct grub_command *cmd __attribute__ ((unused)),
+   grub_free (inter->name);
+   grub_free (inter);
+ 
+-  return GRUB_ERR_NONE;  
++  return GRUB_ERR_NONE;
+ }
+ 
+ void
+@@ -733,14 +733,14 @@ grub_net_addr_to_str (const grub_net_network_level_address_t *target, char *buf)
+ 	  {
+ 	    grub_snprintf (ptr, 6, "%" PRIxGRUB_UINT64_T ":",
+ 			   (n >> (48 - 16 * i)) & 0xffff);
+-	    ptr += grub_strlen (ptr); 
++	    ptr += grub_strlen (ptr);
+ 	  }
+ 	n  = grub_be_to_cpu64 (target->ipv6[1]);
+ 	for (i = 0; i < 3; i++)
+ 	  {
+ 	    grub_snprintf (ptr, 6, "%" PRIxGRUB_UINT64_T ":",
+ 			   (n >> (48 - 16 * i)) & 0xffff);
+-	    ptr += grub_strlen (ptr); 
++	    ptr += grub_strlen (ptr);
+ 	  }
+ 	grub_snprintf (ptr, 5, "%" PRIxGRUB_UINT64_T, n & 0xffff);
+ 	return;
+@@ -928,7 +928,7 @@ grub_net_network_level_interface_register (struct grub_net_network_level_interfa
+       return;
+     for (ptr = name; *ptr; ptr++)
+       if (*ptr == ':')
+-	*ptr = '_';    
++	*ptr = '_';
+     grub_env_set (name, buf);
+     grub_register_variable_hook (name, 0, hwaddr_set_env);
+     grub_env_export (name);
+@@ -945,7 +945,7 @@ grub_net_network_level_interface_register (struct grub_net_network_level_interfa
+       return;
+     for (ptr = name; *ptr; ptr++)
+       if (*ptr == ':')
+-	*ptr = '_';    
++	*ptr = '_';
+     grub_env_set (name, buf);
+     grub_register_variable_hook (name, 0, addr_set_env);
+     grub_env_export (name);
+@@ -1020,12 +1020,12 @@ grub_cmd_addaddr (struct grub_command *cmd __attribute__ ((unused)),
+ 
+   if (argc != 3)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("three arguments expected"));
+-  
++
+   FOR_NET_CARDS (card)
+     if (grub_strcmp (card->name, args[1]) == 0)
+       break;
+   if (card == NULL)
+-    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("card not found")); 
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("card not found"));
+ 
+   err = grub_net_resolve_address (args[2], &addr);
+   if (err)
+@@ -1055,7 +1055,7 @@ grub_cmd_delroute (struct grub_command *cmd __attribute__ ((unused)),
+ 
+   if (argc != 1)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
+-  
++
+   for (prev = &grub_net_routes, route = *prev; route; prev = &((*prev)->next),
+ 	 route = *prev)
+     if (grub_strcmp (route->name, args[0]) == 0)
+@@ -1136,7 +1136,7 @@ grub_cmd_addroute (struct grub_command *cmd __attribute__ ((unused)),
+ 		       N_("three arguments expected"));
+ 
+   grub_net_resolve_net_address  (args[1], &target);
+-  
++
+   if (grub_strcmp (args[2], "gw") == 0 && argc >= 4)
+     {
+       grub_err_t err;
+@@ -1216,10 +1216,10 @@ grub_cmd_listroutes (struct grub_command *cmd __attribute__ ((unused)),
+     if (route->is_gateway)
+       {
+ 	grub_printf ("gw ");
+-	print_address (&route->gw);	
++	print_address (&route->gw);
+       }
+     else
+-      grub_printf ("%s", route->interface->name);      
++      grub_printf ("%s", route->interface->name);
+     grub_printf ("\n");
+   }
+   return GRUB_ERR_NONE;
+@@ -1302,7 +1302,7 @@ grub_net_open_real (const char *name)
+       grub_error (GRUB_ERR_NET_BAD_ADDRESS,
+ 		  N_("no server is specified"));
+       return NULL;
+-    }  
++    }
+ 
+   for (try = 0; try < 2; try++)
+     {
+@@ -1493,7 +1493,7 @@ receive_packets (struct grub_net_card *card, int *stop_condition)
+   while (received < 100)
+     {
+       /* Maybe should be better have a fixed number of packets for each card
+-	 and just mark them as used and not used.  */ 
++	 and just mark them as used and not used.  */
+       struct grub_net_buff *nb;
+ 
+       if (received > 10 && stop_condition && *stop_condition)
+@@ -1654,7 +1654,7 @@ have_ahead (struct grub_file *file)
+   return ret;
+ }
+ 
+-static grub_err_t 
++static grub_err_t
+ grub_net_seek_real (struct grub_file *file, grub_off_t offset)
+ {
+   if (offset == file->device->net->offset)
+@@ -1724,7 +1724,7 @@ static grub_err_t
+ grub_net_fini_hw (int noreturn __attribute__ ((unused)))
+ {
+   struct grub_net_card *card;
+-  FOR_NET_CARDS (card) 
++  FOR_NET_CARDS (card)
+     if (card->opened)
+       {
+ 	if (card->driver->close)
+diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
+index e8ad34b84..200460121 100644
+--- a/grub-core/net/tcp.c
++++ b/grub-core/net/tcp.c
+@@ -376,7 +376,7 @@ grub_net_tcp_retransmit (void)
+ 
+ 	if (unack->last_try > limit_time)
  	  continue;
 -	
 +
- 	if (data->transfer)
- 	  grub_usb_cancel_transfer (data->transfer);
+ 	if (unack->try_count > TCP_RETRANSMISSION_COUNT)
+ 	  {
+ 	    error (sock);
+@@ -581,7 +581,7 @@ grub_net_tcp_open (char *server,
+       grub_error (GRUB_ERR_BUG, "not an IP address");
+       return NULL;
+     }
+- 
++
+   err = grub_net_route_address (addr, &gateway, &inf);
+   if (err)
+     return NULL;
+@@ -592,7 +592,7 @@ grub_net_tcp_open (char *server,
  
+   socket = grub_zalloc (sizeof (*socket));
+   if (socket == NULL)
+-    return NULL; 
++    return NULL;
+ 
+   socket->out_port = out_port;
+   socket->inf = inf;
+@@ -657,7 +657,7 @@ grub_net_tcp_open (char *server,
+     {
+       int j;
+       nb->data = nbd;
+-      err = grub_net_send_ip_packet (socket->inf, &(socket->out_nla), 
++      err = grub_net_send_ip_packet (socket->inf, &(socket->out_nla),
+ 				     &(socket->ll_target_addr), nb,
+ 				     GRUB_NET_IP_TCP);
+       if (err)
+@@ -667,7 +667,7 @@ grub_net_tcp_open (char *server,
+ 	  grub_netbuff_free (nb);
+ 	  return NULL;
+ 	}
+-      for (j = 0; (j < TCP_SYN_RETRANSMISSION_TIMEOUT / 50 
++      for (j = 0; (j < TCP_SYN_RETRANSMISSION_TIMEOUT / 50
+ 		   && !socket->established); j++)
+ 	grub_net_poll_cards (50, &socket->established);
+       if (socket->established)
+@@ -956,7 +956,7 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+       if (sock->fin_hook && just_closed)
+ 	sock->fin_hook (sock, sock->hook_data);
+     }
+-	
++
+     return GRUB_ERR_NONE;
+   }
+   if (grub_be_to_cpu16 (tcph->flags) & TCP_SYN)
+@@ -971,7 +971,7 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+ 	sock = grub_zalloc (sizeof (*sock));
+ 	if (sock == NULL)
+ 	  return grub_errno;
+-	
++
+ 	sock->out_port = grub_be_to_cpu16 (tcph->src);
+ 	sock->in_port = grub_be_to_cpu16 (tcph->dst);
+ 	sock->inf = inf;
+diff --git a/grub-core/net/tftp.c b/grub-core/net/tftp.c
+index 7f44b30f5..ebbafe7a1 100644
+--- a/grub-core/net/tftp.c
++++ b/grub-core/net/tftp.c
+@@ -157,7 +157,7 @@ tftp_receive (grub_net_udp_socket_t sock __attribute__ ((unused)),
+     {
+     case TFTP_OACK:
+       data->block_size = TFTP_DEFAULTSIZE_PACKET;
+-      data->have_oack = 1; 
++      data->have_oack = 1;
+       for (ptr = nb->data + sizeof (tftph->opcode); ptr < nb->tail;)
+ 	{
+ 	  if (grub_memcmp (ptr, "tsize\0", sizeof ("tsize\0") - 1) == 0)
+@@ -460,7 +460,7 @@ tftp_packets_pulled (struct grub_file *file)
+   return ack (data, data->block);
+ }
+ 
+-static struct grub_net_app_protocol grub_tftp_protocol = 
++static struct grub_net_app_protocol grub_tftp_protocol =
+   {
+     .name = "tftp",
+     .open = tftp_open,
+diff --git a/grub-core/net/udp.c b/grub-core/net/udp.c
+index df7fb95e7..91e2a017a 100644
+--- a/grub-core/net/udp.c
++++ b/grub-core/net/udp.c
+@@ -79,7 +79,7 @@ grub_net_udp_open (grub_net_network_level_address_t addr,
+       grub_error (GRUB_ERR_BUG, "not an IP address");
+       return NULL;
+     }
+- 
++
+   err = grub_net_route_address (addr, &gateway, &inf);
+   if (err)
+     return NULL;
+@@ -90,7 +90,7 @@ grub_net_udp_open (grub_net_network_level_address_t addr,
+ 
+   socket = grub_zalloc (sizeof (*socket));
+   if (socket == NULL)
+-    return NULL; 
++    return NULL;
+ 
+   socket->out_port = out_port;
+   socket->inf = inf;
 -- 
 2.35.1
 
