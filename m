@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nQ1eu-00023P-Iv
+	id 1nQ1eu-00023s-Rt
 	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:24 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52204)
+Received: from eggs.gnu.org ([209.51.188.92]:52200)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eU-0001sU-8N
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eU-0001sS-7m
  for grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:07 -0500
-Received: from smtp26.services.sfr.fr ([93.17.128.192]:54470)
+Received: from smtp26.services.sfr.fr ([93.17.128.192]:18222)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eQ-0005RT-SQ
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eQ-0005RD-DY
  for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:57 -0500
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw15XFcz1LQKdC",
- "contextId":"d9a4a974-cd19-4b5d-b6ac-a70065dc83fa"}
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw065JLz1LQKdV",
+ "contextId":"a97fd984-ea97-484f-8cfb-dd068e748ee4"}
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yw15XFcz1LQKdC;
- Fri,  4 Mar 2022 07:42:41 +0100 (CET)
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw14c84z1LQKdR",
- "contextId":"c10fdb0f-0f29-454e-ad59-58a17798293f"}
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yw065JLz1LQKdV;
+ Fri,  4 Mar 2022 07:42:40 +0100 (CET)
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw056ZTz1LQKdR",
+ "contextId":"cf228358-dc02-45f5-bf4e-ef4fccdf44e8"}
 X-sfr-mailing: LEGIT
 X-sfr-spamrating: 40
 X-sfr-spam: not-spam
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=noos.fr; s=202006;
- t=1646376161; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=o0yDtUxjp0
- 3pLjsw5Pz7uc10xG6C538wTpQXlLx3TrE=; b=DQTyiKHvgfwXMJSiZd/Yzwhe4PNRK3FUPBt1eM
- TNOAUBANy+OfPHhFFVHEOjSfLUPK4ly/bQjSvNGzTjYIbqTAKfuzQ3wwPH9Gr1DFWUzU46me8GI9
- GVgcAAGTtvaEj2kExPDvCHgFH/QnB6+OvXm+szZGLuuXvCQosbwmdwthjPxvRmgBbIZXTQpQf7SQ
- OOVJQDl+TIJCeIlhcizUKBK3/mLJKgU5x48MshCWjAGhcVaAvqRPWKCx7/WWGv58endn0KJcLDK1
- dJ0RUiMq7XMSVWAaJ1xXbMsZH9nsCxCuvP72nbB20crVFg+yyJY5fs6Re4BA9DuJOLO7QTL47oeQ
+ t=1646376160; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=yZRip/5S+i
+ Rcb00ILciO4+v3GiTRaQWj/IYTZA403ew=; b=deEaZOcYBOZryoq1c5fXU524SzOA4q31WfD9AS
+ 2N/bJGtyx8SpXtkK1WsTrnygXvyu2cjiEpB8FBAqcfgOucyNjXlxNFxh1+LA333R7WRBEnv2Ko/t
+ nKj9IFDj8ggQ24jJGGqRr365NjfbtKMhciVZaolhRunw9GNA9LvZ1SfFUTQLzAoSvCJloL6Thj12
+ LKH++XEMYEH3+BasJ0MI9tAYO4XsR1tyzp/Kl1dhQopnxc08JxDmHhDHmflvXhgFwDNmrmuTqvsa
+ HaQsShqGsB/Xab9N9ZMMk0OddXVVD7RnBAGf9KiEvzej2VtHLvBuP5fUErSQi99M0Dr9d7RKskPw
  ==
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
- by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yw14c84z1LQKdR;
- Fri,  4 Mar 2022 07:42:41 +0100 (CET)
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yw056ZTz1LQKdR;
+ Fri,  4 Mar 2022 07:42:40 +0100 (CET)
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
  (Authenticated sender: ehaouas@noos.fr)
  by msfrf2606.sfr.fr (SMTP Server) with ESMTPSA;
- Fri,  4 Mar 2022 07:42:41 +0100 (CET)
+ Fri,  4 Mar 2022 07:42:40 +0100 (CET)
 Authentication-Results: sfr.fr; auth=pass (LOGIN) smtp.auth=ehaouas@noos.fr
 From: Elyes Haouas <ehaouas@noos.fr>
 To: grub-devel@gnu.org
 Cc: Elyes Haouas <ehaouas@noos.fr>
-Subject: [PATCH 18/21] tests: Remove trailing whitespaces
-Date: Fri,  4 Mar 2022 07:42:12 +0100
-Message-Id: <20220304064215.2474-18-ehaouas@noos.fr>
+Subject: [PATCH 15/21] partmap: Remove trailing whitespaces
+Date: Fri,  4 Mar 2022 07:42:09 +0100
+Message-Id: <20220304064215.2474-15-ehaouas@noos.fr>
 X-Mailer: git-send-email 2.35.1
 In-Reply-To: <20220304064215.2474-1-ehaouas@noos.fr>
 References: <20220304064215.2474-1-ehaouas@noos.fr>
@@ -78,192 +78,109 @@ X-List-Received-Date: Fri, 04 Mar 2022 06:43:10 -0000
 
 Signed-off-by: Elyes Haouas <ehaouas@noos.fr>
 ---
- grub-core/tests/cmdline_cat_test.c |  8 ++++----
- grub-core/tests/gfxterm_menu.c     |  6 +++---
- grub-core/tests/shift_test.c       |  2 +-
- grub-core/tests/signature_test.c   | 12 ++++++------
- grub-core/tests/video_checksum.c   | 12 ++++++------
- 5 files changed, 20 insertions(+), 20 deletions(-)
+ grub-core/partmap/bsdlabel.c | 4 ++--
+ grub-core/partmap/dvh.c      | 4 ++--
+ grub-core/partmap/msdos.c    | 4 ++--
+ grub-core/partmap/sun.c      | 2 +-
+ grub-core/partmap/sunpc.c    | 4 ++--
+ 5 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/grub-core/tests/cmdline_cat_test.c b/grub-core/tests/cmdline_cat_test.c
-index baea7688a..4748d1bb0 100644
---- a/grub-core/tests/cmdline_cat_test.c
-+++ b/grub-core/tests/cmdline_cat_test.c
-@@ -60,7 +60,7 @@ get_test_txt (grub_size_t *sz)
-   return grub_strdup (testfile);
+diff --git a/grub-core/partmap/bsdlabel.c b/grub-core/partmap/bsdlabel.c
+index 1d785906b..4e93faf1c 100644
+--- a/grub-core/partmap/bsdlabel.c
++++ b/grub-core/partmap/bsdlabel.c
+@@ -132,14 +132,14 @@ bsdlabel_partition_map_iterate (grub_disk_t disk,
+     return iterate_real (disk, GRUB_PC_PARTITION_BSD_LABEL_SECTOR, 1,
+ 			 &grub_bsdlabel_partition_map, hook, hook_data);
+ 
+-  if (disk->partition 
++  if (disk->partition
+       && (grub_strcmp (disk->partition->partmap->name, "msdos") == 0
+ 	  || disk->partition->partmap == &grub_bsdlabel_partition_map
+ 	  || disk->partition->partmap == &grub_netbsdlabel_partition_map
+ 	  || disk->partition->partmap == &grub_openbsdlabel_partition_map))
+       return grub_error (GRUB_ERR_BAD_PART_TABLE, "no embedding supported");
+ 
+-  return iterate_real (disk, GRUB_PC_PARTITION_BSD_LABEL_SECTOR, 0, 
++  return iterate_real (disk, GRUB_PC_PARTITION_BSD_LABEL_SECTOR, 0,
+ 		       &grub_bsdlabel_partition_map, hook, hook_data);
  }
  
--struct grub_procfs_entry test_txt = 
-+struct grub_procfs_entry test_txt =
+diff --git a/grub-core/partmap/dvh.c b/grub-core/partmap/dvh.c
+index 95c96186c..b25ae0d3b 100644
+--- a/grub-core/partmap/dvh.c
++++ b/grub-core/partmap/dvh.c
+@@ -33,7 +33,7 @@ struct grub_dvh_partition_descriptor
  {
-   .name = "test.txt",
-   .get_contents = get_test_txt
-@@ -91,14 +91,14 @@ cmdline_cat_test (void)
-     }
+   grub_uint32_t length;
+   grub_uint32_t start;
+-  grub_uint32_t type;  
++  grub_uint32_t type;
+ } GRUB_PACKED;
  
-   grub_procfs_register ("test.txt", &test_txt);
+ struct grub_dvh_block
+@@ -86,7 +86,7 @@ dvh_partition_map_iterate (grub_disk_t disk,
+ 
+   if (! grub_dvh_is_valid (block.raw))
+       return grub_error (GRUB_ERR_BAD_PART_TABLE, "invalid checksum");
 -  
 +
-   for (i = 0; i < GRUB_TEST_VIDEO_SMALL_N_MODES; i++)
-     {
-       grub_video_capture_start (&grub_test_video_modes[i],
- 				grub_video_fbstd_colors,
- 				grub_test_video_modes[i].number_of_colors);
--      grub_terminal_input_fake_sequence ((int []) 
--					 {  'c', 'a', 't', ' ', 
-+      grub_terminal_input_fake_sequence ((int [])
-+					 {  'c', 'a', 't', ' ',
- 					     '(', 'p', 'r', 'o', 'c', ')',
- 					     '/', 't', 'e', 's', 't', '.',
- 					     't', 'x', 't', '\n',
-diff --git a/grub-core/tests/gfxterm_menu.c b/grub-core/tests/gfxterm_menu.c
-index 12836fb96..ea4352703 100644
---- a/grub-core/tests/gfxterm_menu.c
-+++ b/grub-core/tests/gfxterm_menu.c
-@@ -63,7 +63,7 @@ get_test_cfg (grub_size_t *sz)
-   return grub_strdup (testfile);
- }
+   /* Maybe another error value would be better, because partition
+      table _is_ recognized but invalid.  */
+   for (partnum = 0; partnum < ARRAY_SIZE (block.dvh.parts); partnum++)
+diff --git a/grub-core/partmap/msdos.c b/grub-core/partmap/msdos.c
+index 58c3626c6..c85bb74be 100644
+--- a/grub-core/partmap/msdos.c
++++ b/grub-core/partmap/msdos.c
+@@ -55,7 +55,7 @@ const char message_warn[][200] = {
+ 		       " avoiding it.  "
+ 		       "This software may cause boot or other problems in "
+ 		       "future.  Please ask its authors not to store data "
+-		       "in the boot track") 
++		       "in the boot track")
+ };
  
--struct grub_procfs_entry test_cfg = 
-+struct grub_procfs_entry test_cfg =
- {
-   .name = "test.cfg",
-   .get_contents = get_test_cfg
-@@ -73,7 +73,7 @@ struct
- {
-   const char *name;
-   const char *var;
--  const char *val;  
-+  const char *val;
- } tests[] =
-   {
-     { "gfxterm_menu", NULL, NULL },
-@@ -121,7 +121,7 @@ gfxterm_menu (void)
-     }
  
-   grub_procfs_register ("test.cfg", &test_cfg);
+@@ -312,7 +312,7 @@ pc_partition_map_embed (struct grub_disk *disk, unsigned int *nsectors,
+ 
+ 	  if (grub_msdos_partition_is_extended (e->type))
+ 	    {
+-	      offset = ext_offset 
++	      offset = ext_offset
+ 		+ ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
+ 		   << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS));
+ 	      if (! ext_offset)
+diff --git a/grub-core/partmap/sun.c b/grub-core/partmap/sun.c
+index aac30a320..12bf5ba29 100644
+--- a/grub-core/partmap/sun.c
++++ b/grub-core/partmap/sun.c
+@@ -108,7 +108,7 @@ sun_partition_map_iterate (grub_disk_t disk,
+ 
+   if (! grub_sun_is_valid (block.raw))
+       return grub_error (GRUB_ERR_BAD_PART_TABLE, "invalid checksum");
 -  
 +
-   for (j = 0; j < ARRAY_SIZE (tests); j++)
-     for (i = 0; i < GRUB_TEST_VIDEO_SMALL_N_MODES; i++)
-       {
-diff --git a/grub-core/tests/shift_test.c b/grub-core/tests/shift_test.c
-index 4120f520a..3d0110a06 100644
---- a/grub-core/tests/shift_test.c
-+++ b/grub-core/tests/shift_test.c
-@@ -99,7 +99,7 @@ arithmetic_right_shift64 (grub_uint64_t v, int s)
-   if (get_bit64 (v, 63))
-     for (i -= s; i < 64; i++)
- 	r = set_bit64 (r, i);
--    
+   /* Maybe another error value would be better, because partition
+      table _is_ recognized but invalid.  */
+   for (partnum = 0; partnum < GRUB_PARTMAP_SUN_MAX_PARTS; partnum++)
+diff --git a/grub-core/partmap/sunpc.c b/grub-core/partmap/sunpc.c
+index 73a430c14..fe9552e21 100644
+--- a/grub-core/partmap/sunpc.c
++++ b/grub-core/partmap/sunpc.c
+@@ -91,11 +91,11 @@ sun_pc_partition_map_iterate (grub_disk_t disk,
+       grub_free (p);
+       return err;
+     }
+-  
 +
-   return r;
- }
- 
-diff --git a/grub-core/tests/signature_test.c b/grub-core/tests/signature_test.c
-index aa49393a4..07a913a62 100644
---- a/grub-core/tests/signature_test.c
-+++ b/grub-core/tests/signature_test.c
-@@ -40,7 +40,7 @@ get_hi_dsa_sig (grub_size_t *sz)
-   return ret;
- }
- 
--static struct grub_procfs_entry hi_dsa_sig_entry = 
-+static struct grub_procfs_entry hi_dsa_sig_entry =
- {
-   .name = "hi_dsa.sig",
-   .get_contents = get_hi_dsa_sig
-@@ -57,7 +57,7 @@ get_hi_dsa_pub (grub_size_t *sz)
-   return ret;
- }
- 
--static struct grub_procfs_entry hi_dsa_pub_entry = 
-+static struct grub_procfs_entry hi_dsa_pub_entry =
- {
-   .name = "hi_dsa.pub",
-   .get_contents = get_hi_dsa_pub
-@@ -74,7 +74,7 @@ get_hi_rsa_sig (grub_size_t *sz)
-   return ret;
- }
- 
--static struct grub_procfs_entry hi_rsa_sig_entry = 
-+static struct grub_procfs_entry hi_rsa_sig_entry =
- {
-   .name = "hi_rsa.sig",
-   .get_contents = get_hi_rsa_sig
-@@ -91,7 +91,7 @@ get_hi_rsa_pub (grub_size_t *sz)
-   return ret;
- }
- 
--static struct grub_procfs_entry hi_rsa_pub_entry = 
-+static struct grub_procfs_entry hi_rsa_pub_entry =
- {
-   .name = "hi_rsa.pub",
-   .get_contents = get_hi_rsa_pub
-@@ -104,7 +104,7 @@ get_hi (grub_size_t *sz)
-   return grub_strdup ("hi\n");
- }
- 
--struct grub_procfs_entry hi = 
-+struct grub_procfs_entry hi =
- {
-   .name = "hi",
-   .get_contents = get_hi
-@@ -117,7 +117,7 @@ get_hj (grub_size_t *sz)
-   return grub_strdup ("hj\n");
- }
- 
--struct grub_procfs_entry hj = 
-+struct grub_procfs_entry hj =
- {
-   .name = "hj",
-   .get_contents = get_hj
-diff --git a/grub-core/tests/video_checksum.c b/grub-core/tests/video_checksum.c
-index 44d081069..39053e0eb 100644
---- a/grub-core/tests/video_checksum.c
-+++ b/grub-core/tests/video_checksum.c
-@@ -499,9 +499,9 @@ write_time (void)
- 
-   cur = grub_util_get_cpu_time_ms ();
-   grub_snprintf (buf, sizeof (buf), "%s_%dx%dx%s:%d: %" PRIuGRUB_UINT64_T " ms\n",
--		 basename, 			
-+		 basename,
- 		 capt_mode_info.width,
--		 capt_mode_info.height, 
-+		 capt_mode_info.height,
- 		 grub_video_checksum_get_modename (), ctr,
- 		 cur - prev);
-   prev = cur;
-@@ -605,9 +605,9 @@ checksum (void)
-   if (!checksums || ctr >= nchk)
+   if (GRUB_PARTMAP_SUN_PC_MAGIC != grub_le_to_cpu16 (block.sun_block.magic))
      {
-       grub_test_assert (0, "Unexpected checksum %s_%dx%dx%s:%d: 0x%x",
--			basename, 			
-+			basename,
- 			capt_mode_info.width,
--			capt_mode_info.height, 
-+			capt_mode_info.height,
- 			grub_video_checksum_get_modename (), ctr, crc);
-     }
-   else if (crc != checksums[ctr])
-@@ -628,7 +628,7 @@ checksum (void)
-     }
- #endif
- #ifdef GRUB_MACHINE_EMU
--  char *name = grub_xasprintf ("%s_%dx%dx%s_%d.bmp", basename, 
-+  char *name = grub_xasprintf ("%s_%dx%dx%s_%d.bmp", basename,
- 			       capt_mode_info.width,
- 			       capt_mode_info.height,
- 			       grub_video_checksum_get_modename (),
-@@ -785,7 +785,7 @@ grub_test_use_gfxterm (void)
+       grub_free (p);
+-      return grub_error (GRUB_ERR_BAD_PART_TABLE, 
++      return grub_error (GRUB_ERR_BAD_PART_TABLE,
+ 			 "not a sun_pc partition table");
      }
  
-   if (gfxterm->init (gfxterm))
--    { 
-+    {
-       grub_test_assert (0, "terminal `%s' failed: %s", "gfxterm", grub_errmsg);
-       return 1;
-     }
 -- 
 2.35.1
 
