@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nQ1eN-0001nJ-1q
+	id 1nQ1eN-0001nZ-9C
 	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:51 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:51974)
+Received: from eggs.gnu.org ([209.51.188.92]:51994)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eE-0001gy-1V
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:42 -0500
-Received: from smtp26.services.sfr.fr ([93.17.128.192]:61390)
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eE-0001hZ-Fh
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:43 -0500
+Received: from smtp26.services.sfr.fr ([93.17.128.192]:64948)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eA-0005PL-IN
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:41 -0500
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvw4tMFz1LQKdC",
- "contextId":"11024cb5-d700-4b70-bb0d-6e7cfb350605"}
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eA-0005PJ-F6
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:42 -0500
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvw2HWNz1LQKd7",
+ "contextId":"22b07cc1-32b8-41a2-8584-9f26f52556ea"}
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yvw4tMFz1LQKdC;
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yvw2HWNz1LQKd7;
  Fri,  4 Mar 2022 07:42:36 +0100 (CET)
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvw3hrbz1LQKcv",
- "contextId":"4e438803-bebe-4f87-a7ca-99c71789eefb"}
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvw1LbYz1LQKcv",
+ "contextId":"1a88d5cf-d378-4899-8dcc-946d8573f6f6"}
 X-sfr-mailing: LEGIT
 X-sfr-spamrating: 40
 X-sfr-spam: not-spam
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=noos.fr; s=202006;
- t=1646376156; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=+zs74zTyVc
- cs4WPpv1TiabNLWsSfmMcvi6TxNYPn66g=; b=nBnHIJM8H8Ek+vmKC5OYINfcZOxP8GxTyfYw2m
- dUWg4BGcajjtB/dzb+Yfiw7UIc9vpH+RR0VpdsaRfAYsQb01I3eWGLWTCIpHZbO8pMzHh/zpVi2s
- VVdQEsSu+UuPTMypyn5I31Jj9sLhE56HdH0VA9vyFNjWjbobvniFDCelQ3X/rtyiWGri/010tSsF
- rt5BJzUfZghmGcfvAqPC6SMbuTMx03PJO3gwwIIttIKrkuUtaH6QZjfRKZmo1ef2W6ZKV5GDkHv0
- OpGtlZhcqCG6mGEfCQ3zsdhvnadu88ahktIZFFFBJ/QLbKzYCzZ29gzU35l/3J7DDm5LhUoQICOw
+ t=1646376156; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=SWOQ//slS6
+ K0HMZ18lwS5xuJOIvE6tFh8OzeAiv0yaU=; b=RhpN1XDXTeo0vLOGTmYCAq4lySxZ5VhblvhnZj
+ 2uq8PH0FbpHmvOWwZzSz+RFO1ltz1CzVDZpBHUBGHnulE2Vq9XoAjabfnbusYT3mlyUhoKY7YvBn
+ oa8BqnIAqlOPkHsKNGHGYEXy9exjOIhR4mRY2P/Qw4Ubc1+TLc80esv28J3S7SCQ8ZxAIGr9oir4
+ wW8HguNcX7iJ8r77yz9QXKlYZgGkbAVDgXB/pJFyFO6Gr4uvQGvXkJ4/pBzt5pdw1X1nnY8iRxGP
+ MMfLcCSb0osTh4DQATce8JxPcgcPMPYDkiU0ulUbPXW2HDR1gRF8whrYvUqlmOj98iR6mEpGMSQQ
  ==
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
- by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yvw3hrbz1LQKcv;
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yvw1LbYz1LQKcv;
  Fri,  4 Mar 2022 07:42:36 +0100 (CET)
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
@@ -40,14 +40,14 @@ Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  (No client certificate requested)
  (Authenticated sender: ehaouas@noos.fr)
  by msfrf2606.sfr.fr (SMTP Server) with ESMTPSA;
- Fri,  4 Mar 2022 07:42:36 +0100 (CET)
+ Fri,  4 Mar 2022 07:42:35 +0100 (CET)
 Authentication-Results: sfr.fr; auth=pass (LOGIN) smtp.auth=ehaouas@noos.fr
 From: Elyes Haouas <ehaouas@noos.fr>
 To: grub-devel@gnu.org
 Cc: Elyes Haouas <ehaouas@noos.fr>
-Subject: [PATCH 03/21] disk: Remove trailing whitespaces
-Date: Fri,  4 Mar 2022 07:41:57 +0100
-Message-Id: <20220304064215.2474-3-ehaouas@noos.fr>
+Subject: [PATCH 02/21] commands: Remove trailing whitespaces
+Date: Fri,  4 Mar 2022 07:41:56 +0100
+Message-Id: <20220304064215.2474-2-ehaouas@noos.fr>
 X-Mailer: git-send-email 2.35.1
 In-Reply-To: <20220304064215.2474-1-ehaouas@noos.fr>
 References: <20220304064215.2474-1-ehaouas@noos.fr>
@@ -74,843 +74,946 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Mar 2022 06:42:42 -0000
+X-List-Received-Date: Fri, 04 Mar 2022 06:42:43 -0000
 
 Signed-off-by: Elyes Haouas <ehaouas@noos.fr>
 ---
- grub-core/disk/ahci.c             | 24 ++++++++++++------------
- grub-core/disk/ata.c              | 14 +++++++-------
- grub-core/disk/cryptodisk.c       | 26 +++++++++++++-------------
- grub-core/disk/diskfilter.c       | 24 ++++++++++++------------
- grub-core/disk/efi/efidisk.c      |  4 ++--
- grub-core/disk/geli.c             | 10 +++++-----
- grub-core/disk/i386/pc/biosdisk.c | 16 ++++++++--------
- grub-core/disk/ieee1275/ofdisk.c  |  6 +++---
- grub-core/disk/ldm.c              |  4 ++--
- grub-core/disk/luks.c             |  4 ++--
- grub-core/disk/lvm.c              |  4 ++--
- grub-core/disk/mdraid1x_linux.c   |  8 ++++----
- grub-core/disk/pata.c             |  2 +-
- grub-core/disk/scsi.c             |  8 ++++----
- grub-core/disk/usbms.c            | 26 +++++++++++++-------------
- 15 files changed, 90 insertions(+), 90 deletions(-)
+ grub-core/commands/acpihalt.c                 |  6 +--
+ grub-core/commands/boottime.c                 |  2 +-
+ grub-core/commands/cacheinfo.c                |  2 +-
+ grub-core/commands/cat.c                      |  6 +--
+ grub-core/commands/echo.c                     |  2 +-
+ grub-core/commands/efi/lsefi.c                |  2 +-
+ grub-core/commands/efi/lsefimmap.c            |  6 +--
+ grub-core/commands/efi/lsefisystab.c          |  6 +--
+ grub-core/commands/halt.c                     |  2 +-
+ grub-core/commands/hashsum.c                  |  8 +--
+ grub-core/commands/hdparm.c                   |  2 +-
+ grub-core/commands/help.c                     |  6 +--
+ .../commands/i386/coreboot/cb_timestamps.c    |  2 +-
+ grub-core/commands/i386/coreboot/cbls.c       |  2 +-
+ grub-core/commands/i386/pc/drivemap.c         |  2 +-
+ grub-core/commands/i386/pc/halt.c             |  2 +-
+ grub-core/commands/i386/pc/lsapm.c            |  2 +-
+ grub-core/commands/i386/pc/play.c             |  2 +-
+ grub-core/commands/i386/pc/sendkey.c          | 30 +++++------
+ grub-core/commands/keylayouts.c               | 54 +++++++++----------
+ grub-core/commands/legacycfg.c                | 12 ++---
+ grub-core/commands/lsacpi.c                   |  2 +-
+ grub-core/commands/lspci.c                    |  6 +--
+ grub-core/commands/mips/loongson/lsspd.c      |  2 +-
+ grub-core/commands/nativedisk.c               |  2 +-
+ grub-core/commands/password_pbkdf2.c          |  2 +-
+ grub-core/commands/pgp.c                      | 14 ++---
+ grub-core/commands/search.c                   |  4 +-
+ grub-core/commands/search_wrap.c              |  4 +-
+ grub-core/commands/terminal.c                 |  4 +-
+ grub-core/commands/videoinfo.c                |  2 +-
+ grub-core/commands/videotest.c                |  2 +-
+ grub-core/commands/wildcard.c                 |  2 +-
+ 33 files changed, 102 insertions(+), 102 deletions(-)
 
-diff --git a/grub-core/disk/ahci.c b/grub-core/disk/ahci.c
-index 0e6d56c24..e7b5dc5f2 100644
---- a/grub-core/disk/ahci.c
-+++ b/grub-core/disk/ahci.c
-@@ -150,7 +150,7 @@ struct grub_ahci_device
-   int atapi;
- };
- 
--static grub_err_t 
-+static grub_err_t
- grub_ahci_readwrite_real (struct grub_ahci_device *dev,
- 			  struct grub_disk_ata_pass_through_parms *parms,
- 			  int spinup, int reset);
-@@ -457,7 +457,7 @@ grub_ahci_pciinit (grub_pci_device_t dev,
- 	grub_dprintf ("ahci", "port: %d, err: %x\n", adevs[i]->port,
- 		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
- 
--	adevs[i]->rfis = grub_memalign_dma32 (4096, 
-+	adevs[i]->rfis = grub_memalign_dma32 (4096,
- 					     sizeof (struct grub_ahci_received_fis));
- 	grub_memset ((char *) grub_dma_get_virt (adevs[i]->rfis), 0,
- 		     sizeof (struct grub_ahci_received_fis));
-@@ -543,7 +543,7 @@ grub_ahci_pciinit (grub_pci_device_t dev,
- 		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
- 
- 	grub_dprintf ("ahci", "port %d, offset: %x, tfd:%x, CMD: %x\n", adevs[i]->port,
--		      (int) ((char *) &adevs[i]->hba->ports[adevs[i]->port].task_file_data - 
-+		      (int) ((char *) &adevs[i]->hba->ports[adevs[i]->port].task_file_data -
- 			     (char *) adevs[i]->hba),
- 		      adevs[i]->hba->ports[adevs[i]->port].task_file_data,
- 		      adevs[i]->hba->ports[adevs[i]->port].command);
-@@ -557,7 +557,7 @@ grub_ahci_pciinit (grub_pci_device_t dev,
-     if (adevs[i])
-       {
- 	grub_dprintf ("ahci", "port %d, offset: %x, tfd:%x, CMD: %x\n", adevs[i]->port,
--		      (int) ((char *) &adevs[i]->hba->ports[adevs[i]->port].task_file_data - 
-+		      (int) ((char *) &adevs[i]->hba->ports[adevs[i]->port].task_file_data -
- 			     (char *) adevs[i]->hba),
- 		      adevs[i]->hba->ports[adevs[i]->port].task_file_data,
- 		      adevs[i]->hba->ports[adevs[i]->port].command);
-@@ -702,7 +702,7 @@ grub_ahci_fini_hw (int noreturn __attribute__ ((unused)))
-   return GRUB_ERR_NONE;
- }
- 
--static int 
-+static int
- reinit_port (struct grub_ahci_device *dev)
+diff --git a/grub-core/commands/acpihalt.c b/grub-core/commands/acpihalt.c
+index 9cc7f18e3..9a5e22155 100644
+--- a/grub-core/commands/acpihalt.c
++++ b/grub-core/commands/acpihalt.c
+@@ -78,7 +78,7 @@ static inline grub_uint32_t
+ skip_name_string (const grub_uint8_t *ptr, const grub_uint8_t *end)
  {
-   struct grub_pci_dma_chunk *command_list;
-@@ -743,7 +743,7 @@ reinit_port (struct grub_ahci_device *dev)
- 
-   dev->hba->ports[dev->port].fbs = 2;
- 
--  dev->rfis = grub_memalign_dma32 (4096, 
-+  dev->rfis = grub_memalign_dma32 (4096,
- 				   sizeof (struct grub_ahci_received_fis));
-   grub_memset ((char *) grub_dma_get_virt (dev->rfis), 0,
- 	       sizeof (struct grub_ahci_received_fis));
-@@ -861,13 +861,13 @@ static const int register_map[11] = { 3 /* Features */,
- 				      13 /* Sectors 48  */,
- 				      8 /* LBA48 low */,
- 				      9 /* LBA48 mid */,
--				      10 /* LBA48 high */ }; 
-+				      10 /* LBA48 high */ };
- 
- static grub_err_t
- grub_ahci_reset_port (struct grub_ahci_device *dev, int force)
+   const grub_uint8_t *ptr0 = ptr;
+-  
++
+   while (ptr < end && (*ptr == '^' || *ptr == '\\'))
+     ptr++;
+   switch (*ptr)
+@@ -231,7 +231,7 @@ get_sleep_type (grub_uint8_t *table, grub_uint8_t *ptr, grub_uint8_t *end,
+ 		grub_uint8_t *scope, int scope_len)
  {
-   grub_uint64_t endtime;
+   grub_uint8_t *prev = table;
 -  
 +
-   dev->hba->ports[dev->port].sata_error = dev->hba->ports[dev->port].sata_error;
- 
-   if (force || (dev->hba->ports[dev->port].command_issue & 1)
-@@ -913,7 +913,7 @@ grub_ahci_reset_port (struct grub_ahci_device *dev, int force)
-   return GRUB_ERR_NONE;
- }
- 
--static grub_err_t 
-+static grub_err_t
- grub_ahci_readwrite_real (struct grub_ahci_device *dev,
- 			  struct grub_disk_ata_pass_through_parms *parms,
- 			  int spinup, int reset)
-@@ -928,7 +928,7 @@ grub_ahci_readwrite_real (struct grub_ahci_device *dev,
- 
-   if (!reset)
-     grub_ahci_reset_port (dev, 0);
-- 
-+
-   grub_dprintf ("ahci", "AHCI tfd = %x\n",
- 		dev->hba->ports[dev->port].task_file_data);
-   dev->hba->ports[dev->port].task_file_data = 0;
-@@ -990,7 +990,7 @@ grub_ahci_readwrite_real (struct grub_ahci_device *dev,
-   dev->command_table[0].cfis[0] = GRUB_AHCI_FIS_REG_H2D;
-   dev->command_table[0].cfis[1] = 0x80;
-   for (i = 0; i < sizeof (parms->taskfile.raw); i++)
--    dev->command_table[0].cfis[register_map[i]] = parms->taskfile.raw[i]; 
-+    dev->command_table[0].cfis[register_map[i]] = parms->taskfile.raw[i];
- 
-   grub_dprintf ("ahci", "cfis: %02x %02x %02x %02x %02x %02x %02x %02x\n",
- 		dev->command_table[0].cfis[0], dev->command_table[0].cfis[1],
-@@ -1094,7 +1094,7 @@ grub_ahci_readwrite_real (struct grub_ahci_device *dev,
-   return err;
- }
- 
--static grub_err_t 
-+static grub_err_t
- grub_ahci_readwrite (grub_ata_t disk,
- 		     struct grub_disk_ata_pass_through_parms *parms,
- 		     int spinup)
-diff --git a/grub-core/disk/ata.c b/grub-core/disk/ata.c
-index 3620a282e..8a96b854b 100644
---- a/grub-core/disk/ata.c
-+++ b/grub-core/disk/ata.c
-@@ -236,7 +236,7 @@ grub_ata_setaddress (struct grub_ata *dev,
- 			     "sector %" PRIxGRUB_UINT64_T " cannot be "
- 			     "addressed using CHS addressing",
- 			     sector);
--	
-+
- 	parms->taskfile.disk = 0xE0 | head;
- 	parms->taskfile.sectnum = sect;
- 	parms->taskfile.cyllsb = cylinder & 0xFF;
-@@ -345,7 +345,7 @@ grub_ata_readwrite (grub_disk_t disk, grub_disk_addr_t sector,
-       parms.write = rw;
-       if (ata->dma)
- 	parms.dma = 1;
--  
-+
-       err = ata->dev->readwrite (ata, &parms, 0);
-       if (err)
- 	return err;
-@@ -430,7 +430,7 @@ grub_ata_iterate_iter (int id, int bus, void *data)
-       grub_ata_real_close (ata);
-       return 0;
-     }
--  grub_snprintf (devname, sizeof (devname), 
-+  grub_snprintf (devname, sizeof (devname),
- 		 "%s%d", grub_scsi_names[id], bus);
-   ret = ctx->hook (devname, ctx->hook_data);
-   grub_ata_real_close (ata);
-@@ -443,7 +443,7 @@ grub_ata_iterate (grub_disk_dev_iterate_hook_t hook, void *hook_data,
- {
-   struct grub_ata_iterate_ctx ctx = { hook, hook_data };
-   grub_ata_dev_t p;
--  
-+
-   for (p = grub_ata_dev_list; p; p = p->next)
-     if (p->iterate && p->iterate (grub_ata_iterate_iter, &ctx, pull))
-       return 1;
-@@ -546,7 +546,7 @@ grub_atapi_read (struct grub_scsi *scsi, grub_size_t cmdsize, char *cmd,
- 
-   parms.size = size;
-   parms.buffer = buf;
--  
-+
-   err = dev->dev->readwrite (dev, &parms, 0);
-   if (err)
-     return err;
-@@ -575,7 +575,7 @@ grub_atapi_open (int id, int bus, struct grub_scsi *scsi)
-   ata = grub_ata_real_open (id, bus);
-   if (!ata)
-     return grub_errno;
--    
-+
-   if (! ata->atapi)
-     return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "no such ATAPI device");
- 
-@@ -623,7 +623,7 @@ grub_atapi_iterate (grub_scsi_dev_iterate_hook_t hook, void *hook_data,
- {
-   struct grub_atapi_iterate_ctx ctx = { hook, hook_data };
-   grub_ata_dev_t p;
--  
-+
-   for (p = grub_ata_dev_list; p; p = p->next)
-     if (p->iterate && p->iterate (grub_atapi_iterate_iter, &ctx, pull))
-       return 1;
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index e7c4795fd..9f5dc7acb 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -351,18 +351,18 @@ grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
- 					   dev->cipher->cipher->blocksize);
- 	    if (err)
- 	      return err;
--	    
-+
- 	    for (j = 0; j < (1U << log_sector_size);
- 		 j += dev->cipher->cipher->blocksize)
- 	      {
- 		grub_crypto_xor (data + i + j, data + i + j, iv,
- 				 dev->cipher->cipher->blocksize);
- 		if (do_encrypt)
--		  err = grub_crypto_ecb_encrypt (dev->cipher, data + i + j, 
-+		  err = grub_crypto_ecb_encrypt (dev->cipher, data + i + j,
- 						 data + i + j,
- 						 dev->cipher->cipher->blocksize);
- 		else
--		  err = grub_crypto_ecb_decrypt (dev->cipher, data + i + j, 
-+		  err = grub_crypto_ecb_decrypt (dev->cipher, data + i + j,
- 						 data + i + j,
- 						 dev->cipher->cipher->blocksize);
- 		if (err)
-@@ -381,11 +381,11 @@ grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
- 	    lrw_xor (&sec, dev, data + i);
- 
- 	    if (do_encrypt)
--	      err = grub_crypto_ecb_encrypt (dev->cipher, data + i, 
-+	      err = grub_crypto_ecb_encrypt (dev->cipher, data + i,
- 					     data + i,
- 					     (1U << log_sector_size));
- 	    else
--	      err = grub_crypto_ecb_decrypt (dev->cipher, data + i, 
-+	      err = grub_crypto_ecb_decrypt (dev->cipher, data + i,
- 					     data + i,
- 					     (1U << log_sector_size));
- 	    if (err)
-@@ -595,7 +595,7 @@ grub_cryptodisk_setkey (grub_cryptodisk_t dev, grub_uint8_t *key, grub_size_t ke
-     real_keysize /= 2;
-   if (dev->mode == GRUB_CRYPTODISK_MODE_LRW)
-     real_keysize -= dev->cipher->cipher->blocksize;
--	
-+
-   /* Set the PBKDF2 output as the cipher key.  */
-   err = grub_crypto_cipher_set_key (dev->cipher, key, real_keysize);
-   if (err)
-@@ -1083,7 +1083,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev, const char *cheat)
- 
-   if (dev)
-     {
--      grub_disk_close (source);	
-+      grub_disk_close (source);
-       return GRUB_ERR_NONE;
+   if (!ptr)
+     ptr = table + sizeof (struct grub_acpi_table_header);
+   while (ptr < end && prev < ptr)
+@@ -337,7 +337,7 @@ get_sleep_type (grub_uint8_t *table, grub_uint8_t *ptr, grub_uint8_t *end,
+ 	  }
+ 	default:
+ 	  grub_printf ("Unknown opcode 0x%x\n", *ptr);
+-	  return -1;	  
++	  return -1;
+ 	}
      }
  
-@@ -1321,7 +1321,7 @@ luks_script_get (grub_size_t *sz)
- 	switch (i->mode)
- 	  {
- 	  case GRUB_CRYPTODISK_MODE_ECB:
--	    ptr = grub_stpcpy (ptr, "-ecb"); 
-+	    ptr = grub_stpcpy (ptr, "-ecb");
- 	    break;
- 	  case GRUB_CRYPTODISK_MODE_CBC:
- 	    ptr = grub_stpcpy (ptr, "-cbc");
-@@ -1340,19 +1340,19 @@ luks_script_get (grub_size_t *sz)
- 	switch (i->mode_iv)
- 	  {
- 	  case GRUB_CRYPTODISK_MODE_IV_NULL:
--	    ptr = grub_stpcpy (ptr, "-null"); 
-+	    ptr = grub_stpcpy (ptr, "-null");
- 	    break;
- 	  case GRUB_CRYPTODISK_MODE_IV_PLAIN:
--	    ptr = grub_stpcpy (ptr, "-plain"); 
-+	    ptr = grub_stpcpy (ptr, "-plain");
- 	    break;
- 	  case GRUB_CRYPTODISK_MODE_IV_PLAIN64:
--	    ptr = grub_stpcpy (ptr, "-plain64"); 
-+	    ptr = grub_stpcpy (ptr, "-plain64");
- 	    break;
- 	  case GRUB_CRYPTODISK_MODE_IV_BENBI:
--	    ptr = grub_stpcpy (ptr, "-benbi"); 
-+	    ptr = grub_stpcpy (ptr, "-benbi");
- 	    break;
- 	  case GRUB_CRYPTODISK_MODE_IV_ESSIV:
--	    ptr = grub_stpcpy (ptr, "-essiv:"); 
-+	    ptr = grub_stpcpy (ptr, "-essiv:");
- 	    ptr = grub_stpcpy (ptr, i->essiv_hash->name);
- 	    break;
- 	  case GRUB_CRYPTODISK_MODE_IV_BYTECOUNT64:
-diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
-index 6c596a13e..2edcff6e8 100644
---- a/grub-core/disk/diskfilter.c
-+++ b/grub-core/disk/diskfilter.c
-@@ -140,7 +140,7 @@ scan_disk_partition_iter (grub_disk_t disk, grub_partition_t p, void *data)
- #endif
+diff --git a/grub-core/commands/boottime.c b/grub-core/commands/boottime.c
+index dcc078c2a..424412851 100644
+--- a/grub-core/commands/boottime.c
++++ b/grub-core/commands/boottime.c
+@@ -43,7 +43,7 @@ grub_cmd_boottime (struct grub_command *cmd __attribute__ ((unused)),
+       grub_uint32_t tmrel = cur->tp - last_time;
+       last_time = cur->tp;
  
-   disk->partition = p;
--  
-+
-   for (arr = array_list; arr != NULL; arr = arr->next)
+-      grub_printf ("%3d.%03ds %2d.%03ds %s:%d %s\n", 
++      grub_printf ("%3d.%03ds %2d.%03ds %s:%d %s\n",
+ 		   tmabs / 1000, tmabs % 1000, tmrel / 1000, tmrel % 1000, cur->file, cur->line,
+ 		   cur->msg);
+     }
+diff --git a/grub-core/commands/cacheinfo.c b/grub-core/commands/cacheinfo.c
+index d34a34696..e8ee05b85 100644
+--- a/grub-core/commands/cacheinfo.c
++++ b/grub-core/commands/cacheinfo.c
+@@ -42,7 +42,7 @@ grub_rescue_cmd_info (struct grub_command *cmd __attribute__ ((unused)),
+ 		    hits, misses);
+     }
+   else
+-    grub_printf ("%s\n", _("No disk cache statistics available\n"));    
++    grub_printf ("%s\n", _("No disk cache statistics available\n"));
+ 
+  return 0;
+ }
+diff --git a/grub-core/commands/cat.c b/grub-core/commands/cat.c
+index ba5f0061a..2b67c1c7f 100644
+--- a/grub-core/commands/cat.c
++++ b/grub-core/commands/cat.c
+@@ -104,7 +104,7 @@ grub_cmd_cat (grub_extcmd_context_t ctxt, int argc, char **args)
+ 	       || grub_isspace (code)) && code != '\r')
+ 	    {
+ 	      grub_printf ("%C", code);
+-	      count = 0; 
++	      count = 0;
+ 	      code = 0;
+ 	      utcount = 0;
+ 	      continue;
+@@ -113,7 +113,7 @@ grub_cmd_cat (grub_extcmd_context_t ctxt, int argc, char **args)
+ 	  if (dos && code == '\r')
+ 	    {
+ 	      is_0d = 1;
+-	      count = 0; 
++	      count = 0;
+ 	      code = 0;
+ 	      utcount = 0;
+ 	      continue;
+@@ -123,7 +123,7 @@ grub_cmd_cat (grub_extcmd_context_t ctxt, int argc, char **args)
+ 	  for (j = 0; j < utcount; j++)
+ 	    grub_printf ("<%x>", (unsigned int) utbuf[j]);
+ 	  grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
+-	  count = 0; 
++	  count = 0;
+ 	  code = 0;
+ 	  utcount = 0;
+ 	}
+diff --git a/grub-core/commands/echo.c b/grub-core/commands/echo.c
+index 81ba50d68..f95877285 100644
+--- a/grub-core/commands/echo.c
++++ b/grub-core/commands/echo.c
+@@ -119,7 +119,7 @@ grub_cmd_echo (grub_extcmd_context_t ctxt, int argc, char **args)
+   if (newline)
+     grub_printf ("\n");
+ 
+-  grub_refresh ();  
++  grub_refresh ();
+ 
+   return 0;
+ }
+diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/efi/lsefi.c
+index d1ce99af4..f46ba3b49 100644
+--- a/grub-core/commands/efi/lsefi.c
++++ b/grub-core/commands/efi/lsefi.c
+@@ -33,7 +33,7 @@ struct known_protocol
+ {
+   grub_efi_guid_t guid;
+   const char *name;
+-} known_protocols[] = 
++} known_protocols[] =
+   {
+     { GRUB_EFI_DISK_IO_GUID, "disk" },
+     { GRUB_EFI_BLOCK_IO_GUID, "block" },
+diff --git a/grub-core/commands/efi/lsefimmap.c b/grub-core/commands/efi/lsefimmap.c
+index c85ff7f36..d0885d72f 100644
+--- a/grub-core/commands/efi/lsefimmap.c
++++ b/grub-core/commands/efi/lsefimmap.c
+@@ -59,9 +59,9 @@ grub_cmd_lsefimmap (grub_command_t cmd __attribute__ ((unused)),
      {
-       struct grub_diskfilter_pv *m;
-@@ -155,7 +155,7 @@ scan_disk_partition_iter (grub_disk_t disk, grub_partition_t p, void *data)
-   for (diskfilter = grub_diskfilter_list; diskfilter; diskfilter = diskfilter->next)
-     {
- #ifdef GRUB_UTIL
--      grub_util_info ("Scanning for %s devices on disk %s", 
-+      grub_util_info ("Scanning for %s devices on disk %s",
- 		      diskfilter->name, name);
- #endif
-       id.uuid = 0;
-@@ -620,7 +620,7 @@ read_segment (struct grub_diskfilter_segment *seg, grub_disk_addr_t sector,
- 	grub_disk_addr_t read_sector, far_ofs;
- 	grub_uint64_t disknr, b, near, far, ofs;
- 	unsigned int i, j;
--	    
-+
- 	read_sector = grub_divmod64 (sector, seg->stripe_size, &b);
- 	far = ofs = near = 1;
- 	far_ofs = 0;
-@@ -639,17 +639,17 @@ read_segment (struct grub_diskfilter_segment *seg, grub_disk_addr_t sector,
- 	    else
- 	      far_ofs = grub_divmod64 (seg->raid_member_size,
- 				       far * seg->stripe_size, 0);
--		
-+
- 	    far_ofs *= seg->stripe_size;
- 	  }
- 
--	read_sector = grub_divmod64 (read_sector * near, 
-+	read_sector = grub_divmod64 (read_sector * near,
- 				     seg->node_count,
- 				     &disknr);
- 
- 	ofs *= seg->stripe_size;
- 	read_sector *= ofs;
--	
-+
- 	while (1)
- 	  {
- 	    grub_size_t read_size;
-@@ -704,7 +704,7 @@ read_segment (struct grub_diskfilter_segment *seg, grub_disk_addr_t sector,
- 	    size -= read_size;
- 	    if (! size)
- 	      return GRUB_ERR_NONE;
--	    
-+
- 	    b = 0;
- 	    disknr += (near - i);
- 	    while (disknr >= seg->node_count)
-@@ -765,7 +765,7 @@ read_segment (struct grub_diskfilter_segment *seg, grub_disk_addr_t sector,
- 	  {
- 	    grub_size_t read_size;
- 	    int next_level;
--	    
-+
- 	    read_size = seg->stripe_size - b;
- 	    if (read_size > size)
- 	      read_size = size;
-@@ -870,7 +870,7 @@ read_segment (struct grub_diskfilter_segment *seg, grub_disk_addr_t sector,
- 		  disknr = 0;
- 	      }
- 	  }
--      }   
-+      }
-       return GRUB_ERR_NONE;
-     default:
-       return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-@@ -894,7 +894,7 @@ read_lv (struct grub_diskfilter_lv *lv, grub_disk_addr_t sector,
-       grub_uint64_t to_read;
- 
-       extent = grub_divmod64 (sector, vg->extent_size, NULL);
+       grub_efi_uint64_t size;
+       grub_efi_uint64_t attr;
+-      static const char types_str[][9] = 
++      static const char types_str[][9] =
+ 	{
+-	  "reserved", 
++	  "reserved",
+ 	  "ldr-code",
+ 	  "ldr-data",
+ 	  "BS-code ",
+@@ -81,7 +81,7 @@ grub_cmd_lsefimmap (grub_command_t cmd __attribute__ ((unused)),
+ 	grub_printf ("%s ", types_str[desc->type]);
+       else
+ 	grub_printf ("Unk %02x   ", desc->type);
 -      
 +
-       /* Find the right segment.  */
-       {
- 	unsigned int i;
-@@ -1230,8 +1230,8 @@ insert_array (grub_disk_t disk, const struct grub_diskfilter_pv_id *id,
+       grub_printf (" %016" PRIxGRUB_UINT64_T "-%016" PRIxGRUB_UINT64_T
+ 		   " %08" PRIxGRUB_UINT64_T,
+ 		   desc->physical_start,
+diff --git a/grub-core/commands/efi/lsefisystab.c b/grub-core/commands/efi/lsefisystab.c
+index 456198e5f..f84771321 100644
+--- a/grub-core/commands/efi/lsefisystab.c
++++ b/grub-core/commands/efi/lsefisystab.c
+@@ -72,7 +72,7 @@ grub_cmd_lsefisystab (struct grub_command *cmd __attribute__ ((unused)),
+     char *vendor;
+     grub_uint16_t *vendor_utf16;
+     grub_printf ("Vendor: ");
+-    
++
+     for (vendor_utf16 = st->firmware_vendor; *vendor_utf16; vendor_utf16++);
+     /* Allocate extra 3 bytes to simplify math. */
+     vendor = grub_calloc (4, vendor_utf16 - st->firmware_vendor + 1);
+@@ -99,7 +99,7 @@ grub_cmd_lsefisystab (struct grub_command *cmd __attribute__ ((unused)),
+ 		   t->vendor_guid.data3);
+       for (j = 0; j < 8; j++)
+ 	grub_printf ("%02x", t->vendor_guid.data4[j]);
+-      
++
+       for (j = 0; j < ARRAY_SIZE (guid_mappings); j++)
+ 	if (grub_memcmp (&guid_mappings[j].guid, &t->vendor_guid,
+ 			 sizeof (grub_efi_guid_t)) == 0)
+@@ -115,7 +115,7 @@ static grub_command_t cmd;
  
-   for (pv = array->pvs; pv; pv = pv->next)
-     if (id->uuidlen == pv->id.uuidlen
--	&& id->uuidlen 
--	? (grub_memcmp (pv->id.uuid, id->uuid, id->uuidlen) == 0) 
-+	&& id->uuidlen
-+	? (grub_memcmp (pv->id.uuid, id->uuid, id->uuidlen) == 0)
- 	: (pv->id.id == id->id))
-       {
- 	struct grub_diskfilter_lv *lv;
-diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
-index f077b5f55..562543b35 100644
---- a/grub-core/disk/efi/efidisk.c
-+++ b/grub-core/disk/efi/efidisk.c
-@@ -335,7 +335,7 @@ name_devices (struct grub_efidisk_data *devices)
- 	{
- 	  grub_efi_acpi_device_path_t *acpi
- 	    = (grub_efi_acpi_device_path_t *) dp;
--	  /* Floppy EISA ID.  */ 
-+	  /* Floppy EISA ID.  */
- 	  if (acpi->hid == 0x60441d0 || acpi->hid == 0x70041d0
- 	      || acpi->hid == 0x70141d1)
- 	    is_floppy = 1;
-@@ -707,7 +707,7 @@ grub_efidisk_get_device_handle (grub_disk_t disk)
- 		 == GRUB_EFI_MEDIA_DEVICE_PATH_TYPE)
- 		&& (GRUB_EFI_DEVICE_PATH_SUBTYPE (c->last_device_path)
- 		    == GRUB_EFI_HARD_DRIVE_DEVICE_PATH_SUBTYPE)
--		&& (grub_partition_get_start (disk->partition) 
-+		&& (grub_partition_get_start (disk->partition)
- 		    == (hd->partition_start << (disk->log_sector_size
- 						- GRUB_DISK_SECTOR_BITS)))
- 		&& (grub_partition_get_len (disk->partition)
-diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-index 23789c43f..445a66878 100644
---- a/grub-core/disk/geli.c
-+++ b/grub-core/disk/geli.c
-@@ -157,7 +157,7 @@ geli_rekey (struct grub_cryptodisk *dev, grub_uint64_t zoneno)
-     return gcry_err;
- 
-   return grub_cryptodisk_setkey (dev, (grub_uint8_t *) key,
--				 dev->rekey_derived_size); 
-+				 dev->rekey_derived_size);
+ GRUB_MOD_INIT(lsefisystab)
+ {
+-  cmd = grub_register_command ("lsefisystab", grub_cmd_lsefisystab, 
++  cmd = grub_register_command ("lsefisystab", grub_cmd_lsefisystab,
+ 			       "", "Display EFI system tables.");
  }
  
- static inline gcry_err_code_t
-@@ -200,7 +200,7 @@ grub_util_get_geli_uuid (const char *dev)
-   unsigned log_secsize;
-   grub_uint8_t hdr[512];
-   struct grub_geli_phdr *header;
--  char *uuid; 
-+  char *uuid;
-   gcry_err_code_t err;
+diff --git a/grub-core/commands/halt.c b/grub-core/commands/halt.c
+index f8596ecdc..8f2e88040 100644
+--- a/grub-core/commands/halt.c
++++ b/grub-core/commands/halt.c
+@@ -37,7 +37,7 @@ static grub_command_t cmd;
+ GRUB_MOD_INIT(halt)
+ {
+   cmd = grub_register_command ("halt", grub_cmd_halt,
+-			       0, N_("Halts the computer.  This command does" 
++			       0, N_("Halts the computer.  This command does"
+ 			       " not work on all firmware implementations."));
+ }
  
-   fd = grub_util_fd_open (dev, GRUB_UTIL_FD_O_RDONLY);
-@@ -218,7 +218,7 @@ grub_util_get_geli_uuid (const char *dev)
-     grub_util_error ("%s", _("couldn't read ELI metadata"));
+diff --git a/grub-core/commands/hashsum.c b/grub-core/commands/hashsum.c
+index b8a22b0c8..d56b5b0bb 100644
+--- a/grub-core/commands/hashsum.c
++++ b/grub-core/commands/hashsum.c
+@@ -39,7 +39,7 @@ static const struct grub_arg_option options[] = {
+   {0, 0, 0, 0, 0, 0}
+ };
  
-   grub_util_fd_close (fd);
+-static struct { const char *name; const char *hashname; } aliases[] = 
++static struct { const char *name; const char *hashname; } aliases[] =
+   {
+     {"sha256sum", "sha256"},
+     {"sha512sum", "sha512"},
+@@ -116,7 +116,7 @@ check_list (const gcry_md_spec_t *hash, const char *hashfilename,
+   hashlist = grub_file_open (hashfilename, GRUB_FILE_TYPE_HASHLIST);
+   if (!hashlist)
+     return grub_errno;
+-  
++
+   while (grub_free (buf), (buf = grub_file_getline (hashlist)))
+     {
+       const char *p = buf;
+@@ -143,7 +143,7 @@ check_list (const gcry_md_spec_t *hash, const char *hashfilename,
+       if (prefix)
+ 	{
+ 	  char *filename;
 -	  
 +
-   COMPILE_TIME_ASSERT (sizeof (header) <= 512);
-   header = (void *) &hdr;
- 
-@@ -292,7 +292,7 @@ configure_ciphers (grub_disk_t disk, grub_cryptomount_args_t cargs)
-     {
-       grub_dprintf ("geli", "not a boot volume\n");
-       return NULL;
--    }    
-+    }
- 
-   gcry_err = make_uuid (&header, uuid);
-   if (gcry_err)
-@@ -536,7 +536,7 @@ recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_cryptomount_args_t
- 	  if (grub_le_to_cpu16 (header.alg) == 0x16)
- 	    real_keysize *= 2;
- 	  gcry_err = grub_cryptodisk_setkey (dev, candidate_key.cipher_key,
--					     real_keysize); 
-+					     real_keysize);
- 	  if (gcry_err)
- 	    return grub_crypto_gcry_error (gcry_err);
+ 	  filename = grub_xasprintf ("%s/%s", prefix, p);
+ 	  if (!filename)
+ 	    {
+@@ -192,7 +192,7 @@ check_list (const gcry_md_spec_t *hash, const char *hashfilename,
+ 				 "hash of '%s' mismatches", p);
+ 	    }
+ 	  mismatch++;
+-	  continue;	  
++	  continue;
  	}
-diff --git a/grub-core/disk/i386/pc/biosdisk.c b/grub-core/disk/i386/pc/biosdisk.c
-index 8ca250c77..81fd4e832 100644
---- a/grub-core/disk/i386/pc/biosdisk.c
-+++ b/grub-core/disk/i386/pc/biosdisk.c
-@@ -71,7 +71,7 @@ static int grub_biosdisk_get_num_floppies (void)
-  *   non-zero, otherwise zero.
-  */
+       grub_printf_ (N_("%s: OK\n"), p);
+     }
+diff --git a/grub-core/commands/hdparm.c b/grub-core/commands/hdparm.c
+index 2e2319e64..96f2336f3 100644
+--- a/grub-core/commands/hdparm.c
++++ b/grub-core/commands/hdparm.c
+@@ -333,7 +333,7 @@ grub_cmd_hdparm (grub_extcmd_context_t ctxt, int argc, char **args)
+       grub_disk_close (disk);
+       return grub_error (GRUB_ERR_IO, "not an ATA device");
+     }
+-    
++
  
--static int 
-+static int
- grub_biosdisk_rw_int13_extensions (int ah, int drive, void *dap)
- {
-   struct grub_bios_int_registers regs;
-@@ -91,7 +91,7 @@ grub_biosdisk_rw_int13_extensions (int ah, int drive, void *dap)
-  *   NSEC sectors from COFF/HOFF/SOFF into SEGMENT. If an error occurs,
-  *   return non-zero, otherwise zero.
-  */
--static int 
-+static int
- grub_biosdisk_rw_standard (int ah, int drive, int coff, int hoff,
- 			   int soff, int nsec, int segment)
- {
-@@ -110,7 +110,7 @@ grub_biosdisk_rw_standard (int ah, int drive, int coff, int hoff,
-       /* set bits 0-5 of %cl to sector */
-       regs.ecx |= soff & 0x3f;
+   /* Change settings.  */
+   if (aam >= 0)
+diff --git a/grub-core/commands/help.c b/grub-core/commands/help.c
+index f0be89baa..ac3907f9d 100644
+--- a/grub-core/commands/help.c
++++ b/grub-core/commands/help.c
+@@ -64,11 +64,11 @@ grub_cmd_help (grub_extcmd_context_t ctxt __attribute__ ((unused)), int argc,
  
--      /* set %dh to head and %dl to drive */  
-+      /* set %dh to head and %dl to drive */
-       regs.edx = (drive & 0xff) | ((hoff << 8) & 0xff00);
-       /* set %ah to AH */
-       regs.eax = (ah << 8) & 0xff00;
-@@ -153,7 +153,7 @@ grub_biosdisk_check_int13_extensions (int drive)
-   regs.ebx = 0x55aa;
+ 	      stringwidth = 0;
+ 
+-	      while (unicode_last_screen_position < unicode_last_position && 
++	      while (unicode_last_screen_position < unicode_last_position &&
+ 		     stringwidth < ((grub_term_width (term) / 2) - 2))
+ 		{
+ 		  struct grub_unicode_glyph glyph;
+-		  unicode_last_screen_position 
++		  unicode_last_screen_position
+ 		    += grub_unicode_aglomerate_comb (unicode_last_screen_position,
+ 						     unicode_last_position
+ 						     - unicode_last_screen_position,
+@@ -88,7 +88,7 @@ grub_cmd_help (grub_extcmd_context_t ctxt __attribute__ ((unused)), int argc,
+ 	    if (cnt % 2)
+ 	      grub_printf ("\n");
+ 	    cnt++;
+-	  
++
+ 	    grub_free (command_help);
+ 	    grub_free (unicode_command_help);
+ 	  }
+diff --git a/grub-core/commands/i386/coreboot/cb_timestamps.c b/grub-core/commands/i386/coreboot/cb_timestamps.c
+index e97ea6bed..c44abb3fa 100644
+--- a/grub-core/commands/i386/coreboot/cb_timestamps.c
++++ b/grub-core/commands/i386/coreboot/cb_timestamps.c
+@@ -84,7 +84,7 @@ iterate_linuxbios_table (grub_linuxbios_table_item_t table_item,
+       grub_uint32_t tmrel = tsc2ms (ts_table->entries[i].tsc - last_tsc);
+       last_tsc = ts_table->entries[i].tsc;
+ 
+-      grub_printf ("%3d.%03ds %2d.%03ds %02d %s\n", 
++      grub_printf ("%3d.%03ds %2d.%03ds %02d %s\n",
+ 		   tmabs / 1000, tmabs % 1000, tmrel / 1000, tmrel % 1000,
+ 		   ts_table->entries[i].id,
+ 		   (ts_table->entries[i].id < ARRAY_SIZE (descs)
+diff --git a/grub-core/commands/i386/coreboot/cbls.c b/grub-core/commands/i386/coreboot/cbls.c
+index 102291f42..50b7b8750 100644
+--- a/grub-core/commands/i386/coreboot/cbls.c
++++ b/grub-core/commands/i386/coreboot/cbls.c
+@@ -84,7 +84,7 @@ iterate_linuxbios_table (grub_linuxbios_table_item_t table_item,
+ 
+ 	grub_printf (": %dx%dx%d pitch=%d lfb=0x%llx %d/%d/%d/%d %d/%d/%d/%d",
+ 		     fb->width, fb->height,
+-		     fb->bpp, fb->pitch, 
++		     fb->bpp, fb->pitch,
+ 		     (unsigned long long) fb->lfb,
+ 		     fb->red_mask_size, fb->green_mask_size,
+ 		     fb->blue_mask_size, fb->reserved_mask_size,
+diff --git a/grub-core/commands/i386/pc/drivemap.c b/grub-core/commands/i386/pc/drivemap.c
+index 7f7f2d41c..3fb22dc46 100644
+--- a/grub-core/commands/i386/pc/drivemap.c
++++ b/grub-core/commands/i386/pc/drivemap.c
+@@ -185,7 +185,7 @@ list_mappings (void)
+       return GRUB_ERR_NONE;
+     }
+ 
+-  /* TRANSLATORS:  This is the header of mapping list. 
++  /* TRANSLATORS:  This is the header of mapping list.
+      On the left is how OS will see the disks and
+      on the right current GRUB vision.  */
+   grub_puts_ (N_("OS disk #num ------> GRUB/BIOS device"));
+diff --git a/grub-core/commands/i386/pc/halt.c b/grub-core/commands/i386/pc/halt.c
+index 1e7c2c9b3..e87e8dccd 100644
+--- a/grub-core/commands/i386/pc/halt.c
++++ b/grub-core/commands/i386/pc/halt.c
+@@ -59,7 +59,7 @@ grub_halt (int no_apm)
+   regs.ebx = 0;
    regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
-   grub_bios_interrupt (0x13, &regs);
+   grub_bios_interrupt (0x15, &regs);
+-  
++
+   if (regs.flags & GRUB_CPU_INT_FLAGS_CARRY)
+     stop ();
+ 
+diff --git a/grub-core/commands/i386/pc/lsapm.c b/grub-core/commands/i386/pc/lsapm.c
+index c82476df1..8f49880da 100644
+--- a/grub-core/commands/i386/pc/lsapm.c
++++ b/grub-core/commands/i386/pc/lsapm.c
+@@ -34,7 +34,7 @@ grub_apm_get_info (struct grub_apm_info *info)
+   regs.ebx = 0;
+   regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
+   grub_bios_interrupt (0x15, &regs);
 -  
 +
    if (regs.flags & GRUB_CPU_INT_FLAGS_CARRY)
      return 0;
+   info->version = regs.eax & 0xffff;
+diff --git a/grub-core/commands/i386/pc/play.c b/grub-core/commands/i386/pc/play.c
+index a980e4688..7ff8cd633 100644
+--- a/grub-core/commands/i386/pc/play.c
++++ b/grub-core/commands/i386/pc/play.c
+@@ -80,7 +80,7 @@ grub_cmd_play (grub_command_t cmd __attribute__ ((unused)),
+ {
  
-@@ -171,7 +171,7 @@ grub_biosdisk_check_int13_extensions (int drive)
-  *   Return the geometry of DRIVE in CYLINDERS, HEADS and SECTORS. If an
-  *   error occurs, then return non-zero, otherwise zero.
-  */
--static int 
-+static int
- grub_biosdisk_get_diskinfo_standard (int drive,
- 				     unsigned long *cylinders,
- 				     unsigned long *heads,
-@@ -185,12 +185,12 @@ grub_biosdisk_get_diskinfo_standard (int drive,
-   regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
-   grub_bios_interrupt (0x13, &regs);
+   if (argc < 1)
+-    return grub_error (GRUB_ERR_BAD_ARGUMENT, 
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+ 		       /* TRANSLATORS: It's musical notes, not the notes
+ 			  you take. Play command expects arguments which can
+ 			  be either a filename or tempo+notes.
+diff --git a/grub-core/commands/i386/pc/sendkey.c b/grub-core/commands/i386/pc/sendkey.c
+index 26d9acd3d..af91cc835 100644
+--- a/grub-core/commands/i386/pc/sendkey.c
++++ b/grub-core/commands/i386/pc/sendkey.c
+@@ -55,12 +55,12 @@ static const struct grub_arg_option options[] =
+     {"no-led", 0, 0, N_("don't update LED state"), 0, 0},
+     {0, 0, 0, 0, 0, 0}
+   };
+-static int simple_flag_offsets[] 
++static int simple_flag_offsets[]
+ = {5, 6, 4, 7, 11, 1, 0, 10, 13, 14, 12, 15, 9, 3, 8, 2};
  
--  /* Check if unsuccessful. Ignore return value if carry isn't set to 
-+  /* Check if unsuccessful. Ignore return value if carry isn't set to
-      workaround some buggy BIOSes. */
-   if ((regs.flags & GRUB_CPU_INT_FLAGS_CARRY) && ((regs.eax & 0xff00) != 0))
-     return (regs.eax & 0xff00) >> 8;
+ static grub_uint32_t andmask = 0xffffffff, ormask = 0;
  
--  /* bogus BIOSes may not return an error number */  
-+  /* bogus BIOSes may not return an error number */
-   /* 0 sectors means no disk */
-   if (!(regs.ecx & 0x3f))
-     /* XXX 0x60 is one of the unused error numbers */
-@@ -218,7 +218,7 @@ grub_biosdisk_get_diskinfo_real (int drive, void *drp, grub_uint16_t ax)
-   regs.flags = GRUB_CPU_INT_FLAGS_DEFAULT;
-   grub_bios_interrupt (0x13, &regs);
+-struct 
++struct
+ keysym
+ {
+   const char *unshifted_name;		/* the name in unshifted state */
+@@ -171,13 +171,13 @@ static struct keysym keysym_table[] =
+   {"right",		0,		0xe0,	0,	0x4d}
+ };
  
--  /* Check if unsuccessful. Ignore return value if carry isn't set to 
-+  /* Check if unsuccessful. Ignore return value if carry isn't set to
-      workaround some buggy BIOSes. */
-   if ((regs.flags & GRUB_CPU_INT_FLAGS_CARRY) && ((regs.eax & 0xff00) != 0))
-     return (regs.eax & 0xff00) >> 8;
-diff --git a/grub-core/disk/ieee1275/ofdisk.c b/grub-core/disk/ieee1275/ofdisk.c
-index 03674cb47..9b14d9720 100644
---- a/grub-core/disk/ieee1275/ofdisk.c
-+++ b/grub-core/disk/ieee1275/ofdisk.c
-@@ -380,7 +380,7 @@ grub_ofdisk_iterate (grub_disk_dev_iterate_hook_t hook, void *hook_data,
+-/* Set a simple flag in flags variable  
++/* Set a simple flag in flags variable
+    OUTOFFSET - offset of flag in FLAGS,
+    OP - action id
+ */
+ static void
+ grub_sendkey_set_simple_flag (int outoffset, int op)
+-{      
++{
+   if (op == 2)
+     {
+       andmask |= (1 << outoffset);
+@@ -199,7 +199,7 @@ grub_sendkey_parse_op (struct grub_arg_list state)
+   if (! state.set)
+     return 2;
+ 
+-  if (grub_strcmp (state.arg, "off") == 0 || grub_strcmp (state.arg, "0") == 0 
++  if (grub_strcmp (state.arg, "off") == 0 || grub_strcmp (state.arg, "0") == 0
+       || grub_strcmp (state.arg, "unpress") == 0)
      return 0;
  
-   scan ();
+@@ -234,7 +234,7 @@ grub_sendkey_preboot (int noret __attribute__ ((unused)))
+   grub_uint32_t *flags = (grub_uint32_t *) 0x417;
+ 
+   oldflags = *flags;
 -  
 +
-   for (i = 0; i < ARRAY_SIZE (ofdisk_hash); i++)
+   /* Set the sendkey.  */
+   *((char *) 0x41a) = 0x1e;
+   *((char *) 0x41c) = keylen + 0x1e;
+@@ -247,7 +247,7 @@ grub_sendkey_preboot (int noret __attribute__ ((unused)))
+   /* Transform "any alt" to "right alt" flag.  */
+   if (*flags & (1 << 9))
+     *flags &= ~(1 << 3);
+-  
++
+   *flags = (*flags & andmask) | ormask;
+ 
+   /* Transform "right ctrl" to "any ctrl" flag.  */
+@@ -294,10 +294,10 @@ find_key_code (char *key)
+ 
+   for (i = 0; i < ARRAY_SIZE(keysym_table); i++)
      {
-       static struct ofdisk_hash_ent *ent;
-@@ -420,7 +420,7 @@ grub_ofdisk_iterate (grub_disk_dev_iterate_hook_t hook, void *hook_data,
- 	  if (hook (ent->grub_shortest, hook_data))
- 	    return 1;
- 	}
--    }	  
-+    }
-   return 0;
- }
- 
-@@ -558,7 +558,7 @@ grub_ofdisk_prepare (grub_disk_t disk, grub_disk_addr_t sector)
-       grub_ieee1275_open (disk->data, &last_ihandle);
-       if (! last_ihandle)
- 	return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "can't open device");
--      last_devpath = disk->data;      
-+      last_devpath = disk->data;
+-      if (keysym_table[i].unshifted_name 
++      if (keysym_table[i].unshifted_name
+ 	  && grub_strcmp (key, keysym_table[i].unshifted_name) == 0)
+ 	return keysym_table[i].keycode;
+-      else if (keysym_table[i].shifted_name 
++      else if (keysym_table[i].shifted_name
+ 	       && grub_strcmp (key, keysym_table[i].shifted_name) == 0)
+ 	return keysym_table[i].keycode;
      }
+@@ -313,10 +313,10 @@ find_ascii_code (char *key)
  
-   pos = sector << disk->log_sector_size;
-diff --git a/grub-core/disk/ldm.c b/grub-core/disk/ldm.c
-index 337abf704..9632bc489 100644
---- a/grub-core/disk/ldm.c
-+++ b/grub-core/disk/ldm.c
-@@ -259,7 +259,7 @@ make_vg (grub_disk_t disk,
- 	    }
- 	  grub_memcpy (pv->internal_id, ptr, (grub_size_t) ptr[0] + 1);
- 	  pv->internal_id[(grub_size_t) ptr[0] + 1] = 0;
--	  
-+
- 	  ptr += *ptr + 1;
- 	  if (ptr + *ptr + 1 >= vblk[i].dynamic
- 	      + sizeof (vblk[i].dynamic))
-@@ -836,7 +836,7 @@ make_vg (grub_disk_t disk,
-   return NULL;
- }
- 
--static struct grub_diskfilter_vg * 
-+static struct grub_diskfilter_vg *
- grub_ldm_detect (grub_disk_t disk,
- 		 struct grub_diskfilter_pv_id *id,
- 		 grub_disk_addr_t *start_sector)
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index f0feb3844..46ae734ef 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -212,7 +212,7 @@ luks_recover_key (grub_disk_t source,
- 
-       grub_dprintf ("luks", "PBKDF2 done\n");
- 
--      gcry_err = grub_cryptodisk_setkey (dev, digest, keysize); 
-+      gcry_err = grub_cryptodisk_setkey (dev, digest, keysize);
-       if (gcry_err)
- 	{
- 	  grub_free (split_key);
-@@ -280,7 +280,7 @@ luks_recover_key (grub_disk_t source,
-       grub_printf_ (N_("Slot %d opened\n"), i);
- 
-       /* Set the master key.  */
--      gcry_err = grub_cryptodisk_setkey (dev, candidate_key, keysize); 
-+      gcry_err = grub_cryptodisk_setkey (dev, candidate_key, keysize);
-       if (gcry_err)
- 	{
- 	  grub_free (split_key);
-diff --git a/grub-core/disk/lvm.c b/grub-core/disk/lvm.c
-index 8257159b3..794248540 100644
---- a/grub-core/disk/lvm.c
-+++ b/grub-core/disk/lvm.c
-@@ -132,7 +132,7 @@ grub_lvm_free_cache_lvs (struct cache_lv *cache_lvs)
+   for (i = 0; i < ARRAY_SIZE(keysym_table); i++)
+     {
+-      if (keysym_table[i].unshifted_name 
++      if (keysym_table[i].unshifted_name
+ 	  && grub_strcmp (key, keysym_table[i].unshifted_name) == 0)
+ 	return keysym_table[i].unshifted_ascii;
+-      else if (keysym_table[i].shifted_name 
++      else if (keysym_table[i].shifted_name
+ 	       && grub_strcmp (key, keysym_table[i].shifted_name) == 0)
+ 	return keysym_table[i].shifted_ascii;
      }
- }
- 
--static struct grub_diskfilter_vg * 
-+static struct grub_diskfilter_vg *
- grub_lvm_detect (grub_disk_t disk,
- 		 struct grub_diskfilter_pv_id *id,
- 		 grub_disk_addr_t *start_sector)
-@@ -989,7 +989,7 @@ grub_lvm_detect (grub_disk_t disk,
- 			lv1->segments[i].nodes[j].lv = lv2;
- 		    }
- 	      }
--	
-+
-       }
- 
+@@ -340,7 +340,7 @@ grub_cmd_sendkey (grub_extcmd_context_t ctxt, int argc, char **args)
+     for (i = 0; i < argc && keylen < 0x20; i++)
        {
-diff --git a/grub-core/disk/mdraid1x_linux.c b/grub-core/disk/mdraid1x_linux.c
-index 38444b02c..72e5cb6f4 100644
---- a/grub-core/disk/mdraid1x_linux.c
-+++ b/grub-core/disk/mdraid1x_linux.c
-@@ -129,10 +129,10 @@ grub_mdraid_detect (grub_disk_t disk,
-       grub_uint32_t level;
-       struct grub_diskfilter_vg *array;
-       char *uuid;
+ 	int key_code;
 -	
 +
-       if (size == GRUB_DISK_SIZE_UNKNOWN && minor_version == 0)
- 	continue;
--	
-+
-       switch (minor_version)
+ 	key_code = find_key_code (args[i]);
+ 	if (key_code)
+ 	  {
+@@ -353,7 +353,7 @@ grub_cmd_sendkey (grub_extcmd_context_t ctxt, int argc, char **args)
+   {
+     unsigned i;
+     for (i = 0; i < ARRAY_SIZE(simple_flag_offsets); i++)
+-      grub_sendkey_set_simple_flag (simple_flag_offsets[i], 
++      grub_sendkey_set_simple_flag (simple_flag_offsets[i],
+ 				    grub_sendkey_parse_op(state[i]));
+   }
+ 
+@@ -374,8 +374,8 @@ GRUB_MOD_INIT (sendkey)
+ 				 keypresses.  */
+ 			      N_("Emulate a keystroke sequence"), options);
+ 
+-  preboot_hook 
+-    = grub_loader_register_preboot_hook (grub_sendkey_preboot, 
++  preboot_hook
++    = grub_loader_register_preboot_hook (grub_sendkey_preboot,
+ 					 grub_sendkey_postboot,
+ 					 GRUB_LOADER_PREBOOT_HOOK_PRIO_CONSOLE);
+ }
+diff --git a/grub-core/commands/keylayouts.c b/grub-core/commands/keylayouts.c
+index c05d6128a..aa3ba34f2 100644
+--- a/grub-core/commands/keylayouts.c
++++ b/grub-core/commands/keylayouts.c
+@@ -35,7 +35,7 @@ static struct grub_keyboard_layout layout_us = {
+     /* Keyboard errors. Handled by driver.  */
+     /* 0x00 */   0,   0,   0,   0,
+ 
+-    /* 0x04 */ 'a',  'b',  'c',  'd', 
++    /* 0x04 */ 'a',  'b',  'c',  'd',
+     /* 0x08 */ 'e',  'f',  'g',  'h',  'i', 'j', 'k', 'l',
+     /* 0x10 */ 'm',  'n',  'o',  'p',  'q', 'r', 's', 't',
+     /* 0x18 */ 'u',  'v',  'w',  'x',  'y', 'z', '1', '2',
+@@ -43,11 +43,11 @@ static struct grub_keyboard_layout layout_us = {
+     /* 0x28 */ '\n', GRUB_TERM_ESC, GRUB_TERM_BACKSPACE, GRUB_TERM_TAB, ' ', '-', '=', '[',
+     /* According to usage table 0x31 should be mapped to '/'
+        but testing with real keyboard shows that 0x32 is remapped to '/'.
+-       Map 0x31 to 0. 
++       Map 0x31 to 0.
+     */
+     /* 0x30 */ ']',   0,   '\\', ';', '\'', '`', ',', '.',
+     /* 0x39 is CapsLock. Handled by driver.  */
+-    /* 0x38 */ '/',   0,   GRUB_TERM_KEY_F1, GRUB_TERM_KEY_F2, 
++    /* 0x38 */ '/',   0,   GRUB_TERM_KEY_F1, GRUB_TERM_KEY_F2,
+     /* 0x3c */ GRUB_TERM_KEY_F3,     GRUB_TERM_KEY_F4,
+     /* 0x3e */ GRUB_TERM_KEY_F5,     GRUB_TERM_KEY_F6,
+     /* 0x40 */ GRUB_TERM_KEY_F7,     GRUB_TERM_KEY_F8,
+@@ -56,16 +56,16 @@ static struct grub_keyboard_layout layout_us = {
+     /* PrtScr and ScrollLock. Not handled yet.  */
+     /* 0x46 */ 0,                    0,
+     /* 0x48 is Pause. Not handled yet.  */
+-    /* 0x48 */ 0,                    GRUB_TERM_KEY_INSERT, 
++    /* 0x48 */ 0,                    GRUB_TERM_KEY_INSERT,
+     /* 0x4a */ GRUB_TERM_KEY_HOME,   GRUB_TERM_KEY_PPAGE,
+     /* 0x4c */ GRUB_TERM_KEY_DC,     GRUB_TERM_KEY_END,
+     /* 0x4e */ GRUB_TERM_KEY_NPAGE,  GRUB_TERM_KEY_RIGHT,
+     /* 0x50 */ GRUB_TERM_KEY_LEFT,   GRUB_TERM_KEY_DOWN,
+     /* 0x53 is NumLock. Handled by driver.  */
+     /* 0x52 */ GRUB_TERM_KEY_UP,     0,
+-    /* 0x54 */ '/',                  '*', 
++    /* 0x54 */ '/',                  '*',
+     /* 0x56 */ '-',                  '+',
+-    /* 0x58 */ '\n',                 GRUB_TERM_KEY_END, 
++    /* 0x58 */ '\n',                 GRUB_TERM_KEY_END,
+     /* 0x5a */ GRUB_TERM_KEY_DOWN,   GRUB_TERM_KEY_NPAGE,
+     /* 0x5c */ GRUB_TERM_KEY_LEFT,   GRUB_TERM_KEY_CENTER,
+     /* 0x5e */ GRUB_TERM_KEY_RIGHT,  GRUB_TERM_KEY_HOME,
+@@ -77,7 +77,7 @@ static struct grub_keyboard_layout layout_us = {
+     /* Keyboard errors. Handled by driver.  */
+     /* 0x00 */   0,   0,   0,   0,
+ 
+-    /* 0x04 */ 'A',  'B',  'C',  'D', 
++    /* 0x04 */ 'A',  'B',  'C',  'D',
+     /* 0x08 */ 'E',  'F',  'G',  'H',  'I', 'J', 'K', 'L',
+     /* 0x10 */ 'M',  'N',  'O',  'P',  'Q', 'R', 'S', 'T',
+     /* 0x18 */ 'U',  'V',  'W',  'X',  'Y', 'Z', '!', '@',
+@@ -87,27 +87,27 @@ static struct grub_keyboard_layout layout_us = {
+     /* 0x2c */ ' '  | GRUB_TERM_SHIFT,  '_', '+', '{',
+     /* According to usage table 0x31 should be mapped to '/'
+        but testing with real keyboard shows that 0x32 is remapped to '/'.
+-       Map 0x31 to 0. 
++       Map 0x31 to 0.
+     */
+     /* 0x30 */ '}',  0,    '|',  ':',  '"', '~', '<', '>',
+     /* 0x39 is CapsLock. Handled by driver.  */
+     /* 0x38 */ '?',  0,
+     /* 0x3a */ GRUB_TERM_KEY_F1 | GRUB_TERM_SHIFT,
+-    /* 0x3b */ GRUB_TERM_KEY_F2 | GRUB_TERM_SHIFT, 
+-    /* 0x3c */ GRUB_TERM_KEY_F3 | GRUB_TERM_SHIFT, 
+-    /* 0x3d */ GRUB_TERM_KEY_F4 | GRUB_TERM_SHIFT, 
+-    /* 0x3e */ GRUB_TERM_KEY_F5 | GRUB_TERM_SHIFT, 
+-    /* 0x3f */ GRUB_TERM_KEY_F6 | GRUB_TERM_SHIFT, 
+-    /* 0x40 */ GRUB_TERM_KEY_F7 | GRUB_TERM_SHIFT, 
+-    /* 0x41 */ GRUB_TERM_KEY_F8 | GRUB_TERM_SHIFT, 
+-    /* 0x42 */ GRUB_TERM_KEY_F9 | GRUB_TERM_SHIFT, 
+-    /* 0x43 */ GRUB_TERM_KEY_F10 | GRUB_TERM_SHIFT, 
+-    /* 0x44 */ GRUB_TERM_KEY_F11 | GRUB_TERM_SHIFT, 
+-    /* 0x45 */ GRUB_TERM_KEY_F12 | GRUB_TERM_SHIFT, 
++    /* 0x3b */ GRUB_TERM_KEY_F2 | GRUB_TERM_SHIFT,
++    /* 0x3c */ GRUB_TERM_KEY_F3 | GRUB_TERM_SHIFT,
++    /* 0x3d */ GRUB_TERM_KEY_F4 | GRUB_TERM_SHIFT,
++    /* 0x3e */ GRUB_TERM_KEY_F5 | GRUB_TERM_SHIFT,
++    /* 0x3f */ GRUB_TERM_KEY_F6 | GRUB_TERM_SHIFT,
++    /* 0x40 */ GRUB_TERM_KEY_F7 | GRUB_TERM_SHIFT,
++    /* 0x41 */ GRUB_TERM_KEY_F8 | GRUB_TERM_SHIFT,
++    /* 0x42 */ GRUB_TERM_KEY_F9 | GRUB_TERM_SHIFT,
++    /* 0x43 */ GRUB_TERM_KEY_F10 | GRUB_TERM_SHIFT,
++    /* 0x44 */ GRUB_TERM_KEY_F11 | GRUB_TERM_SHIFT,
++    /* 0x45 */ GRUB_TERM_KEY_F12 | GRUB_TERM_SHIFT,
+     /* PrtScr and ScrollLock. Not handled yet.  */
+     /* 0x46 */ 0,                    0,
+     /* 0x48 is Pause. Not handled yet.  */
+-    /* 0x48 */ 0,                    GRUB_TERM_KEY_INSERT | GRUB_TERM_SHIFT, 
++    /* 0x48 */ 0,                    GRUB_TERM_KEY_INSERT | GRUB_TERM_SHIFT,
+     /* 0x4a */ GRUB_TERM_KEY_HOME | GRUB_TERM_SHIFT,
+     /* 0x4b */ GRUB_TERM_KEY_PPAGE | GRUB_TERM_SHIFT,
+     /* 0x4c */ GRUB_TERM_KEY_DC | GRUB_TERM_SHIFT,
+@@ -118,7 +118,7 @@ static struct grub_keyboard_layout layout_us = {
+     /* 0x51 */ GRUB_TERM_KEY_DOWN | GRUB_TERM_SHIFT,
+     /* 0x53 is NumLock. Handled by driver.  */
+     /* 0x52 */ GRUB_TERM_KEY_UP | GRUB_TERM_SHIFT,     0,
+-    /* 0x54 */ '/',                    '*', 
++    /* 0x54 */ '/',                    '*',
+     /* 0x56 */ '-',                    '+',
+     /* 0x58 */ '\n' | GRUB_TERM_SHIFT, '1', '2', '3', '4', '5','6', '7',
+     /* 0x60 */ '8', '9', '0', '.', '|'
+@@ -148,7 +148,7 @@ map_key_core (int code, int status, int *alt_gr_consumed)
+       else if (grub_current_layout->keyboard_map_l3[code])
  	{
- 	case 0:
-@@ -177,7 +177,7 @@ grub_mdraid_detect (grub_disk_t disk,
- 	/* Spares aren't implemented.  */
- 	return NULL;
+ 	  *alt_gr_consumed = 1;
+-	  return grub_current_layout->keyboard_map_l3[code];  
++	  return grub_current_layout->keyboard_map_l3[code];
+ 	}
+     }
+   if (status & (GRUB_TERM_STATUS_LSHIFT | GRUB_TERM_STATUS_RSHIFT))
+@@ -172,12 +172,12 @@ grub_term_map_key (grub_keyboard_key_t code, int status)
+     }
  
--      if (grub_disk_read (disk, sector, 
-+      if (grub_disk_read (disk, sector,
- 			  (char *) (sb.dev_roles + grub_le_to_cpu32 (sb.dev_number))
- 			  - (char *) &sb,
- 			  sizeof (role), &role))
-@@ -203,7 +203,7 @@ grub_mdraid_detect (grub_disk_t disk,
- 					 grub_le_to_cpu32 (sb.raid_disks),
- 					 sb.set_name,
- 					 (sb.size)
--					 ? grub_le_to_cpu64 (sb.size) 
-+					 ? grub_le_to_cpu64 (sb.size)
- 					 : grub_le_to_cpu64 (sb.data_size),
- 					 grub_le_to_cpu32 (sb.chunksize),
- 					 grub_le_to_cpu32 (sb.layout),
-diff --git a/grub-core/disk/pata.c b/grub-core/disk/pata.c
-index c757e65ae..0578a93e1 100644
---- a/grub-core/disk/pata.c
-+++ b/grub-core/disk/pata.c
-@@ -123,7 +123,7 @@ grub_pata_wait (void)
- 
- static void
- grub_pata_pio_read (struct grub_pata_device *dev, char *buf, grub_size_t size)
--{ 
-+{
-   unsigned int i;
- 
-   /* Read in the data, word by word.  */
-diff --git a/grub-core/disk/scsi.c b/grub-core/disk/scsi.c
-index 70767cf00..2a25b4b42 100644
---- a/grub-core/disk/scsi.c
-+++ b/grub-core/disk/scsi.c
-@@ -90,7 +90,7 @@ grub_scsi_test_unit_ready (grub_scsi_t scsi)
-   struct grub_scsi_test_unit_ready tur;
-   grub_err_t err;
-   grub_err_t err_sense;
+   key = map_key_core (code, status, &alt_gr_consumed);
 -  
 +
-   tur.opcode = grub_scsi_cmd_test_unit_ready;
-   tur.lun = scsi->lun << GRUB_SCSI_LUN_SHIFT;
-   tur.reserved1 = 0;
-@@ -108,7 +108,7 @@ grub_scsi_test_unit_ready (grub_scsi_t scsi)
-   if (err_sense != GRUB_ERR_NONE)
-   	grub_errno = err;
-   /* err_sense is ignored for now and Request Sense Data also... */
+   if (key == 0 || key == GRUB_TERM_SHIFT) {
+     grub_printf ("Unknown key 0x%x detected\n", code);
+     return GRUB_TERM_NO_KEY;
+   }
 -  
 +
+   if (status & GRUB_TERM_STATUS_CAPS)
+     {
+       if ((key >= 'a') && (key <= 'z'))
+@@ -185,8 +185,8 @@ grub_term_map_key (grub_keyboard_key_t code, int status)
+       else if ((key >= 'A') && (key <= 'Z'))
+ 	key += 'a' - 'A';
+     }
+-  
+-  if ((status & GRUB_TERM_STATUS_LALT) || 
++
++  if ((status & GRUB_TERM_STATUS_LALT) ||
+       ((status & GRUB_TERM_STATUS_RALT) && !alt_gr_consumed))
+     key |= GRUB_TERM_ALT;
+   if (status & (GRUB_TERM_STATUS_LCTRL | GRUB_TERM_STATUS_RCTRL))
+@@ -212,7 +212,7 @@ grub_cmd_keymap (struct grub_command *cmd __attribute__ ((unused)),
+     {
+       const char *prefix = grub_env_get ("prefix");
+       if (!prefix)
+-	return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("variable `%s' isn't set"), "prefix");	
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("variable `%s' isn't set"), "prefix");
+       filename = grub_xasprintf ("%s/layouts/%s.gkb", prefix, argv[0]);
+       if (!filename)
+ 	return grub_errno;
+diff --git a/grub-core/commands/legacycfg.c b/grub-core/commands/legacycfg.c
+index cc5971f4d..e9e9d94ef 100644
+--- a/grub-core/commands/legacycfg.c
++++ b/grub-core/commands/legacycfg.c
+@@ -257,8 +257,8 @@ grub_cmd_legacy_source (struct grub_command *cmd,
+ }
+ 
+ static enum
+-  { 
+-    GUESS_IT, LINUX, MULTIBOOT, KFREEBSD, KNETBSD, KOPENBSD 
++  {
++    GUESS_IT, LINUX, MULTIBOOT, KFREEBSD, KNETBSD, KOPENBSD
+   } kernel_type;
+ 
+ static grub_err_t
+@@ -273,7 +273,7 @@ grub_cmd_legacy_kernel (struct grub_command *mycmd __attribute__ ((unused)),
+   char **cutargs;
+   int cutargc;
+   grub_err_t err = GRUB_ERR_NONE;
+-  
++
+   for (i = 0; i < 2; i++)
+     {
+       /* FIXME: really support this.  */
+@@ -410,7 +410,7 @@ grub_cmd_legacy_kernel (struct grub_command *mycmd __attribute__ ((unused)),
+ 	  if (dev)
+ 	    grub_device_close (dev);
+ 	}
+-	
++
+ 	/* k*BSD didn't really work well with grub-legacy.  */
+ 	if (kernel_type == GUESS_IT || kernel_type == KFREEBSD)
+ 	  {
+@@ -632,7 +632,7 @@ check_password_md5_real (const char *entered,
+   digest = GRUB_MD_MD5->read (ctx);
+   GRUB_MD_MD5->final (ctx);
+   grub_memcpy (alt_result, digest, MD5_HASHLEN);
+-  
++
+   GRUB_MD_MD5->init (ctx);
+   GRUB_MD_MD5->write (ctx, entered, enteredlen);
+   GRUB_MD_MD5->write (ctx, pw->salt, pw->saltlen); /* include the $1$ header */
+@@ -654,7 +654,7 @@ check_password_md5_real (const char *entered,
+ 	GRUB_MD_MD5->write (ctx, entered, enteredlen);
+       else
+ 	GRUB_MD_MD5->write (ctx, alt_result, 16);
+-      
++
+       if (i % 3 != 0)
+ 	GRUB_MD_MD5->write (ctx, pw->salt + 3, pw->saltlen - 3);
+ 
+diff --git a/grub-core/commands/lsacpi.c b/grub-core/commands/lsacpi.c
+index 082491405..f7a1a1b05 100644
+--- a/grub-core/commands/lsacpi.c
++++ b/grub-core/commands/lsacpi.c
+@@ -35,7 +35,7 @@ print_strn (grub_uint8_t *str, grub_size_t len)
+   for (; *str && len; str++, len--)
+     grub_printf ("%c", *str);
+   for (len++; len; len--)
+-    grub_printf (" ");  
++    grub_printf (" ");
+ }
+ 
+ #define print_field(x) print_strn(x, sizeof (x))
+diff --git a/grub-core/commands/lspci.c b/grub-core/commands/lspci.c
+index 65213a372..b3cdab1b3 100644
+--- a/grub-core/commands/lspci.c
++++ b/grub-core/commands/lspci.c
+@@ -171,7 +171,7 @@ grub_lspci_iter (grub_pci_device_t dev, grub_pci_id_t pciid,
+ 
+ 	  if (space == 0)
+ 	    continue;
+-	 
++
+ 	  switch (space & GRUB_PCI_ADDR_SPACE_MASK)
+ 	    {
+ 	    case GRUB_PCI_ADDR_SPACE_IO:
+@@ -195,13 +195,13 @@ grub_lspci_iter (grub_pci_device_t dev, grub_pci_id_t pciid,
+ 			       (space & GRUB_PCI_ADDR_MEM_MASK),
+ 			       space & GRUB_PCI_ADDR_MEM_PREFETCH
+ 			       ? "prefetchable" : "non-prefetchable");
+-		 
++
+ 		}
+ 	      else
+ 		grub_printf ("\t32-bit memory space %d at 0x%016llx [%s]\n",
+ 			     (unsigned) ((reg - GRUB_PCI_REG_ADDRESSES)
+ 			      / sizeof (grub_uint32_t)) - 1,
+-			     (unsigned long long) 
++			     (unsigned long long)
+ 			     (space & GRUB_PCI_ADDR_MEM_MASK),
+ 			     space & GRUB_PCI_ADDR_MEM_PREFETCH
+ 			     ? "prefetchable" : "non-prefetchable");
+diff --git a/grub-core/commands/mips/loongson/lsspd.c b/grub-core/commands/mips/loongson/lsspd.c
+index a88ab87ac..97569816d 100644
+--- a/grub-core/commands/mips/loongson/lsspd.c
++++ b/grub-core/commands/mips/loongson/lsspd.c
+@@ -44,7 +44,7 @@ grub_cmd_lsspd (grub_command_t cmd __attribute__ ((unused)),
+     }
+   grub_printf_ (N_("CS5536 at %d:%d.%d\n"), grub_pci_get_bus (dev),
+ 		grub_pci_get_device (dev), grub_pci_get_function (dev));
+-  
++
+   err = grub_cs5536_init_smbus (dev, 0x7fff, &smbbase);
    if (err)
      return err;
+diff --git a/grub-core/commands/nativedisk.c b/grub-core/commands/nativedisk.c
+index 7c8f97f6a..580c8d3b0 100644
+--- a/grub-core/commands/nativedisk.c
++++ b/grub-core/commands/nativedisk.c
+@@ -31,7 +31,7 @@
  
-@@ -169,7 +169,7 @@ grub_scsi_read_capacity10 (grub_scsi_t scsi)
-   rc.PMI = 0;
-   rc.control = 0;
-   rc.pad = 0;
--	
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+-static const char *modnames_def[] = { 
++static const char *modnames_def[] = {
+   /* FIXME: autogenerate this.  */
+ #if defined (__i386__) || defined (__x86_64__) || defined (GRUB_MACHINE_MIPS_LOONGSON)
+   "pata", "ahci", "usbms", "ohci", "uhci", "ehci"
+diff --git a/grub-core/commands/password_pbkdf2.c b/grub-core/commands/password_pbkdf2.c
+index ab845d25e..bcb902f97 100644
+--- a/grub-core/commands/password_pbkdf2.c
++++ b/grub-core/commands/password_pbkdf2.c
+@@ -162,7 +162,7 @@ grub_cmd_password (grub_command_t cmd __attribute__ ((unused)),
+       return grub_errno;
+     }
+   ptr = ptr2 + 1;
+-  ptr2 += grub_strlen (ptr2); 
++  ptr2 += grub_strlen (ptr2);
+   while (ptr < ptr2)
+     {
+       int hex1, hex2;
+diff --git a/grub-core/commands/pgp.c b/grub-core/commands/pgp.c
+index 5daa1e9d0..c6766f044 100644
+--- a/grub-core/commands/pgp.c
++++ b/grub-core/commands/pgp.c
+@@ -74,7 +74,7 @@ read_packet_header (grub_file_t sig, grub_uint8_t *out_type, grub_size_t *len)
+   if (type == 0)
+     {
+       *out_type = 0xfe;
+-      return 0;      
++      return 0;
+     }
+ 
+   if (!(type & 0x80))
+@@ -166,7 +166,7 @@ struct
+   int (*pad) (gcry_mpi_t *hmpi, grub_uint8_t *hval,
+ 	      const gcry_md_spec_t *hash, struct grub_public_subkey *sk);
+   const char *module;
+-} pkalgos[] = 
++} pkalgos[] =
+   {
+     [1] = { "rsa", 1, 2, &grub_crypto_pk_rsa, rsa_pad, "gcry_rsa" },
+     [3] = { "rsa", 1, 2, &grub_crypto_pk_rsa, rsa_pad, "gcry_rsa" },
+@@ -320,7 +320,7 @@ grub_load_public_key (grub_file_t f)
+ 	      grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
+ 	      break;
+ 	    }
+-	  
 +
-   err = scsi->dev->read (scsi, sizeof (rc), (char *) &rc,
- 			 sizeof (rcd), (char *) &rcd);
+ 	  lb = (grub_be_to_cpu16 (l) + GRUB_CHAR_BIT - 1) / GRUB_CHAR_BIT;
+ 	  if (lb > READBUF_SIZE - sizeof (grub_uint16_t))
+ 	    {
+@@ -335,7 +335,7 @@ grub_load_public_key (grub_file_t f)
+ 	  grub_memcpy (buffer, &l, sizeof (l));
  
-@@ -204,7 +204,7 @@ grub_scsi_read_capacity16 (grub_scsi_t scsi)
-   rc.alloc_len = grub_cpu_to_be32_compile_time (sizeof (rcd));
-   rc.PMI = 0;
-   rc.control = 0;
--	
+ 	  GRUB_MD_SHA1->write (fingerprint_context, buffer, lb + sizeof (grub_uint16_t));
+- 
 +
-   err = scsi->dev->read (scsi, sizeof (rc), (char *) &rc,
- 			 sizeof (rcd), (char *) &rcd);
- 
-diff --git a/grub-core/disk/usbms.c b/grub-core/disk/usbms.c
-index 380ca4c4c..b81e3ad9d 100644
---- a/grub-core/disk/usbms.c
-+++ b/grub-core/disk/usbms.c
-@@ -104,7 +104,7 @@ grub_usbms_cbi_reset (grub_usb_device_t dev, int interface)
-                 { 0xff, 0xff, 0xff, 0xff, 0xff,
-                   0xff, 0xff, 0xff, 0xff, 0xff }
-               };
+ 	  if (gcry_mpi_scan (&sk->mpis[i], GCRYMPI_FMT_PGP,
+ 			     buffer, lb + sizeof (grub_uint16_t), 0))
+ 	    {
+@@ -479,7 +479,7 @@ grub_verify_signature_init (struct grub_pubkey_context *ctxt, grub_file_t sig)
+   h = ctxt->v4.hash;
+   t = ctxt->v4.type;
+   pk = ctxt->v4.pkeyalgo;
 -  
 +
-   return grub_usbms_cbi_cmd (dev, interface, (grub_uint8_t *)&cbicb);
+   if (t != 0)
+     return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
+ 
+@@ -922,7 +922,7 @@ grub_env_write_sec (struct grub_env_var *var __attribute__ ((unused)),
+   return grub_strdup (sec ? "enforce" : "no");
  }
  
-@@ -161,7 +161,7 @@ grub_usbms_attach (grub_usb_device_t usbdev, int configno, int interfno)
-        /* Experimental support of RBC, MMC-2, UFI, SFF-8070i devices */
-        && interf->subclass != GRUB_USBMS_SUBCLASS_RBC
-        && interf->subclass != GRUB_USBMS_SUBCLASS_MMC2
--       && interf->subclass != GRUB_USBMS_SUBCLASS_UFI 
-+       && interf->subclass != GRUB_USBMS_SUBCLASS_UFI
-        && interf->subclass != GRUB_USBMS_SUBCLASS_SFF8070 )
-       || (interf->protocol != GRUB_USBMS_PROTOCOL_BULK
-           && interf->protocol != GRUB_USBMS_PROTOCOL_CBI
-@@ -215,7 +215,7 @@ grub_usbms_attach (grub_usb_device_t usbdev, int configno, int interfno)
-   if (grub_usbms_devices[curnum]->protocol == GRUB_USBMS_PROTOCOL_BULK)
-     { /* Only Bulk only devices support Get Max LUN command */
-       err = grub_usb_control_msg (usbdev, 0xA1, 254, 0, interfno, 1, (char *) &luns);
--  		
-+
-       if (err)
-         {
-           /* In case of a stall, clear the stall.  */
-@@ -231,7 +231,7 @@ grub_usbms_attach (grub_usb_device_t usbdev, int configno, int interfno)
-       else
-         /* luns = 0 means one LUN with ID 0 present ! */
-         /* We get from device not number of LUNs but highest
--         * LUN number. LUNs are numbered from 0, 
-+         * LUN number. LUNs are numbered from 0,
-          * i.e. number of LUNs is luns+1 ! */
-         grub_usbms_devices[curnum]->luns = luns + 1;
+-static grub_ssize_t 
++static grub_ssize_t
+ pseudo_read (struct grub_file *file, char *buf, grub_size_t len)
+ {
+   grub_memcpy (buf, (grub_uint8_t *) file->data + file->offset, len);
+@@ -931,7 +931,7 @@ pseudo_read (struct grub_file *file, char *buf, grub_size_t len)
+ 
+ 
+ /* Filesystem descriptor.  */
+-struct grub_fs pseudo_fs = 
++struct grub_fs pseudo_fs =
+   {
+     .name = "pseudo",
+     .fs_read = pseudo_read
+diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
+index ed090b3af..00854f751 100644
+--- a/grub-core/commands/search.c
++++ b/grub-core/commands/search.c
+@@ -181,14 +181,14 @@ part_hook (grub_disk_t disk, const grub_partition_t partition, void *data)
+   if (!devname)
+     return 1;
+   ret = iterate_device (devname, ctx);
+-  grub_free (devname);    
++  grub_free (devname);
+ 
+   return ret;
+ }
+ 
+ /* Helper for FUNC_NAME.  */
+ static void
+-try (struct search_ctx *ctx)    
++try (struct search_ctx *ctx)
+ {
+   unsigned i;
+   struct cache_entry **prev;
+diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
+index 47fc8eb99..47ab56977 100644
+--- a/grub-core/commands/search_wrap.c
++++ b/grub-core/commands/search_wrap.c
+@@ -181,13 +181,13 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
      }
-@@ -239,7 +239,7 @@ grub_usbms_attach (grub_usb_device_t usbdev, int configno, int interfno)
-     /* XXX: Does CBI devices support multiple LUNs ?
-      * I.e., should we detect number of device's LUNs ? (How?) */
-     grub_usbms_devices[curnum]->luns = 1;
--    
-+
-   grub_dprintf ("usbms", "alive\n");
  
-   usbdev->config[configno].interf[interfno].detach_hook = grub_usbms_detach;
-@@ -297,7 +297,7 @@ grub_usbms_transfer_bo (struct grub_scsi *scsi, grub_size_t cmdsize, char *cmd,
-   grub_usb_err_t err = GRUB_USB_ERR_NONE;
-   grub_usb_err_t errCSW = GRUB_USB_ERR_NONE;
-   int retrycnt = 3 + 1;
+   if (state[SEARCH_LABEL].set)
+-    grub_search_label (id, var, state[SEARCH_NO_FLOPPY].set, 
++    grub_search_label (id, var, state[SEARCH_NO_FLOPPY].set,
+ 		       hints, nhints);
+   else if (state[SEARCH_FS_UUID].set)
+     grub_search_fs_uuid (id, var, state[SEARCH_NO_FLOPPY].set,
+ 			 hints, nhints);
+   else if (state[SEARCH_FILE].set)
+-    grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set, 
++    grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set,
+ 			 hints, nhints);
+   else
+     grub_error (GRUB_ERR_INVALID_COMMAND, "unspecified search type");
+diff --git a/grub-core/commands/terminal.c b/grub-core/commands/terminal.c
+index 37e0ab8b1..78a140099 100644
+--- a/grub-core/commands/terminal.c
++++ b/grub-core/commands/terminal.c
+@@ -199,9 +199,9 @@ handle_command (int argc, char **args, struct abstract_terminal **enabled,
+ 
+          grub_list_remove (GRUB_AS_LIST (term));
+          grub_list_push (GRUB_AS_LIST_P (enabled), GRUB_AS_LIST (term));
+-       }       
++       }
+     }
 -  
 +
-   tag++;
+   {
+     struct abstract_terminal *next;
+     for (term = *enabled; term; term = next)
+diff --git a/grub-core/commands/videoinfo.c b/grub-core/commands/videoinfo.c
+index 016a4d818..5eb969748 100644
+--- a/grub-core/commands/videoinfo.c
++++ b/grub-core/commands/videoinfo.c
+@@ -29,7 +29,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
  
-  retry:
-@@ -314,7 +314,7 @@ grub_usbms_transfer_bo (struct grub_scsi *scsi, grub_size_t cmdsize, char *cmd,
-   cbw.lun = scsi->lun; /* In USB MS CBW are LUN bits on another place than in SCSI CDB, both should be set correctly. */
-   cbw.length = cmdsize;
-   grub_memcpy (cbw.cbwcb, cmd, cmdsize);
--  
-+
-   /* Debug print of CBW content. */
-   grub_dprintf ("usb", "CBW: sign=0x%08x tag=0x%08x len=0x%08x\n",
-   	cbw.signature, cbw.tag, cbw.transfer_length);
-@@ -344,7 +344,7 @@ grub_usbms_transfer_bo (struct grub_scsi *scsi, grub_size_t cmdsize, char *cmd,
-   if (size && (read_write == 0))
+ struct hook_ctx
+ {
+-  unsigned height, width, depth; 
++  unsigned height, width, depth;
+   struct grub_video_mode_info *current_mode;
+ };
+ 
+diff --git a/grub-core/commands/videotest.c b/grub-core/commands/videotest.c
+index b6c181b52..ac145afc2 100644
+--- a/grub-core/commands/videotest.c
++++ b/grub-core/commands/videotest.c
+@@ -158,7 +158,7 @@ grub_cmd_videotest (grub_command_t cmd __attribute__ ((unused)),
      {
-       err = grub_usb_bulk_read (dev->dev, dev->in, size, buf);
--      grub_dprintf ("usb", "read: %d %d\n", err, GRUB_USB_ERR_STALL); 
-+      grub_dprintf ("usb", "read: %d %d\n", err, GRUB_USB_ERR_STALL);
-       if (err)
-         {
-           if (err == GRUB_USB_ERR_STALL)
-@@ -411,7 +411,7 @@ CheckCSW:
-   grub_dprintf ("usb", "CSW: sign=0x%08x tag=0x%08x resid=0x%08x\n",
-   	status.signature, status.tag, status.residue);
-   grub_dprintf ("usb", "CSW: status=0x%02x\n", status.status);
--  
-+
-   /* If phase error or not valid signature, do bulk-only reset device. */
-   if ((status.status == 2) ||
-       (status.signature != grub_cpu_to_le32_compile_time(0x53425355)))
-@@ -444,7 +444,7 @@ grub_usbms_transfer_cbi (struct grub_scsi *scsi, grub_size_t cmdsize, char *cmd,
-   grub_usb_err_t err = GRUB_USB_ERR_NONE;
-   grub_uint8_t cbicb[GRUB_USBMS_CBI_CMD_SIZE];
-   grub_uint16_t status;
--  
-+
-  retry:
-   retrycnt--;
-   if (retrycnt == 0)
-@@ -456,7 +456,7 @@ grub_usbms_transfer_cbi (struct grub_scsi *scsi, grub_size_t cmdsize, char *cmd,
-                cmdsize >= GRUB_USBMS_CBI_CMD_SIZE
-                  ? GRUB_USBMS_CBI_CMD_SIZE
-                  : cmdsize);
--  
-+
-   /* Debug print of CBIcb content. */
-   grub_dprintf ("usb", "cbicb:\n %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
-   	cbicb[ 0], cbicb[ 1], cbicb[ 2], cbicb[ 3],
-@@ -490,7 +490,7 @@ grub_usbms_transfer_cbi (struct grub_scsi *scsi, grub_size_t cmdsize, char *cmd,
-   if (size && (read_write == 0))
-     {
-       err = grub_usb_bulk_read (dev->dev, dev->in, size, buf);
--      grub_dprintf ("usb", "read: %d\n", err); 
-+      grub_dprintf ("usb", "read: %d\n", err);
-       if (err)
-         {
-           if (err == GRUB_USB_ERR_STALL)
-@@ -572,7 +572,7 @@ grub_usbms_transfer_cbi (struct grub_scsi *scsi, grub_size_t cmdsize, char *cmd,
  
-   if (err)
-     return grub_error (GRUB_ERR_IO, "USB error %d", err);
--    
+       if (i == 0 || i == 1)
+-	{	  
++	{
+ 	  color = grub_video_map_rgb (0, 0, 0);
+ 	  grub_video_fill_rect (color, 0, 0, width, height);
+ 
+diff --git a/grub-core/commands/wildcard.c b/grub-core/commands/wildcard.c
+index cc3290311..ed6586505 100644
+--- a/grub-core/commands/wildcard.c
++++ b/grub-core/commands/wildcard.c
+@@ -444,7 +444,7 @@ check_file_iter (const char *name, const struct grub_dirhook_info *info,
+       ctx->found = 1;
+       return 1;
+     }
+-  
 +
-   return GRUB_ERR_NONE;
+   return 0;
  }
  
 -- 
