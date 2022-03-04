@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nQ1ee-0001tS-C5
-	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:10 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52054)
+	id 1nQ1ei-0001vq-Ko
+	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:12 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52168)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eG-0001iz-93
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:44 -0500
-Received: from smtp26.services.sfr.fr ([93.17.128.192]:26222)
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eT-0001sP-6m
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:05 -0500
+Received: from smtp26.services.sfr.fr ([93.17.128.192]:44469)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eA-0005PW-PX
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:43 -0500
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvx3rRQz1LQKdF",
- "contextId":"646ff35a-3dc2-402c-b3e7-d8f37b07ad25"}
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eP-0005Qg-3R
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:56 -0500
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvz18Nnz1LQKd3",
+ "contextId":"e1a249b6-fa79-4195-b64a-96af234b33d0"}
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yvx3rRQz1LQKdF;
- Fri,  4 Mar 2022 07:42:37 +0100 (CET)
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvx1Vp2z1LQKcv",
- "contextId":"a71797ae-9234-48f5-b2c2-f4a91ed73c1a"}
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yvz18Nnz1LQKd3;
+ Fri,  4 Mar 2022 07:42:39 +0100 (CET)
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvy6vQDz1LQKcv",
+ "contextId":"63bbfc7e-68e5-466d-bb26-02b1c063a833"}
 X-sfr-mailing: LEGIT
 X-sfr-spamrating: 40
 X-sfr-spam: not-spam
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=noos.fr; s=202006;
- t=1646376157; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=kaeYiZZfzK
- H5eVl5Sy5kcLEAY5Bto1BoZ9voPdb/nmI=; b=jt+Zq09ngHmkiITntJ4ErLT22bMmdYFSdz6VMf
- DxsMWDiN+w5vceI0qO2G1CNwMZtSRRBZuxgjpdKrW4COjjqYd9ZAunCxk6jHQ1wPhLpJj0PnJfq0
- 1UzJEu2x9sBHFdRGTVrwKVs06ESu/Crocxr+k941MV+p8+HI/2B+zoFsho9IsQupQHfSVbwHiXNU
- Tn64T8O6yi3eYuF3qjJ3AjQLS7aBE/1/OIVyN9tXhz5SViIuG1f0IP6kjAgiP8g/5v6ql7NfZ0nO
- ZP+Cy8mXVThDhxs2Q2uMnue5+B6+oE/yKMUOEMvw7+2TKlzzHOTZYucA5m7DVcfGpnkYLG1WcXpQ
+ t=1646376159; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=LTc3l2YTjl
+ KVtoMgqnqKsIryqLTE7et7EuJvTys34NA=; b=Fpyr8sM7APpRwCymFwFkGZwworGOfcC35B1iR6
+ C+vVaIRnJLdwV7K1J8eUHSBg2yMv4n5qESR1udsVZjeNrWZuIT7M0P0+kUfnKg8x5h7FZyUpFy2y
+ RaupzsRkp3U0f9TunpgU8D1Hcx4XnZ2qdm2/J+Y7kHrGzS1/zyHPul8x60O9EswcWIvrZpoMtcqZ
+ Rr8JTW2vjmV03GSE9hcyMFJ+QmIcwrxq9N09RFdMoct0eiVs8UkxaBbfxwVDl99mfxGyeWgmcmqv
+ D6zs8B8FU7N0AyS2l4esizouSoHHf+a0ZLGz94zfa46XSZxwgSUQUwrYM2lFBKIQnPIiYg/q2VBg
  ==
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
- by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yvx1Vp2z1LQKcv;
- Fri,  4 Mar 2022 07:42:37 +0100 (CET)
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yvy6vQDz1LQKcv;
+ Fri,  4 Mar 2022 07:42:38 +0100 (CET)
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
  (Authenticated sender: ehaouas@noos.fr)
  by msfrf2606.sfr.fr (SMTP Server) with ESMTPSA;
- Fri,  4 Mar 2022 07:42:37 +0100 (CET)
+ Fri,  4 Mar 2022 07:42:38 +0100 (CET)
 Authentication-Results: sfr.fr; auth=pass (LOGIN) smtp.auth=ehaouas@noos.fr
 From: Elyes Haouas <ehaouas@noos.fr>
 To: grub-devel@gnu.org
 Cc: Elyes Haouas <ehaouas@noos.fr>
-Subject: [PATCH 05/21] fs: Remove trailing whitespaces
-Date: Fri,  4 Mar 2022 07:41:59 +0100
-Message-Id: <20220304064215.2474-5-ehaouas@noos.fr>
+Subject: [PATCH 10/21] lib: Remove trailing whitespaces
+Date: Fri,  4 Mar 2022 07:42:04 +0100
+Message-Id: <20220304064215.2474-10-ehaouas@noos.fr>
 X-Mailer: git-send-email 2.35.1
 In-Reply-To: <20220304064215.2474-1-ehaouas@noos.fr>
 References: <20220304064215.2474-1-ehaouas@noos.fr>
@@ -74,1683 +74,1237 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Mar 2022 06:42:45 -0000
+X-List-Received-Date: Fri, 04 Mar 2022 06:43:09 -0000
 
 Signed-off-by: Elyes Haouas <ehaouas@noos.fr>
 ---
- grub-core/fs/affs.c             |   4 +-
- grub-core/fs/archelp.c          |   4 +-
- grub-core/fs/bfs.c              |  10 +-
- grub-core/fs/cpio_common.c      |   2 +-
- grub-core/fs/fat.c              |   6 +-
- grub-core/fs/fshelp.c           |   6 +-
- grub-core/fs/hfs.c              |  14 +-
- grub-core/fs/hfsplus.c          |   8 +-
- grub-core/fs/hfspluscomp.c      |   6 +-
- grub-core/fs/iso9660.c          |  12 +-
- grub-core/fs/minix.c            |   6 +-
- grub-core/fs/nilfs2.c           |   8 +-
- grub-core/fs/ntfs.c             |   8 +-
- grub-core/fs/reiserfs.c         |   2 +-
- grub-core/fs/romfs.c            |   8 +-
- grub-core/fs/squash4.c          |  26 ++--
- grub-core/fs/udf.c              |   2 +-
- grub-core/fs/ufs.c              |   4 +-
- grub-core/fs/xfs.c              |   2 +-
- grub-core/fs/zfs/zfs.c          | 224 ++++++++++++++++----------------
- grub-core/fs/zfs/zfs_fletcher.c |  12 +-
- grub-core/fs/zfs/zfs_sha256.c   |  14 +-
- grub-core/fs/zfs/zfscrypt.c     |  14 +-
- 23 files changed, 201 insertions(+), 201 deletions(-)
+ grub-core/lib/arg.c                           |  2 +-
+ grub-core/lib/crypto.c                        | 14 ++---
+ grub-core/lib/efi/relocator.c                 |  8 +--
+ grub-core/lib/fdt.c                           |  4 +-
+ grub-core/lib/i386/reboot.c                   |  2 +-
+ grub-core/lib/i386/relocator.c                |  2 +-
+ grub-core/lib/ieee1275/cmos.c                 |  4 +-
+ grub-core/lib/ieee1275/relocator.c            |  4 +-
+ grub-core/lib/legacy_parse.c                  | 26 +++++-----
+ .../lib/libgcrypt/cipher/test-getrusage.c     | 14 ++---
+ .../lib/libgcrypt/mpi/generic/mpih-add1.c     |  6 +--
+ .../lib/libgcrypt/mpi/generic/mpih-lshift.c   |  2 +-
+ .../lib/libgcrypt/mpi/generic/mpih-mul1.c     |  4 +-
+ .../lib/libgcrypt/mpi/generic/mpih-mul2.c     |  6 +--
+ .../lib/libgcrypt/mpi/generic/mpih-mul3.c     |  4 +-
+ .../lib/libgcrypt/mpi/generic/mpih-sub1.c     |  4 +-
+ grub-core/lib/libgcrypt/mpi/i386/syntax.h     |  2 +-
+ grub-core/lib/libgcrypt/mpi/m68k/syntax.h     |  2 +-
+ grub-core/lib/mips/loongson/reboot.c          |  2 +-
+ grub-core/lib/mips/relocator.c                |  2 +-
+ grub-core/lib/posix_wrap/ctype.h              | 14 ++---
+ grub-core/lib/posix_wrap/stdlib.h             |  2 +-
+ grub-core/lib/posix_wrap/string.h             |  4 +-
+ grub-core/lib/posix_wrap/wctype.h             |  2 +-
+ grub-core/lib/powerpc/relocator.c             |  4 +-
+ grub-core/lib/priority_queue.c                |  2 +-
+ grub-core/lib/reed_solomon.c                  |  6 +--
+ grub-core/lib/relocator.c                     | 48 ++++++++---------
+ grub-core/lib/syslinux_parse.c                | 52 +++++++++----------
+ grub-core/lib/xzembed/xz_dec_stream.c         |  6 +--
+ 30 files changed, 127 insertions(+), 127 deletions(-)
 
-diff --git a/grub-core/fs/affs.c b/grub-core/fs/affs.c
-index 7b9e62064..631d3d58a 100644
---- a/grub-core/fs/affs.c
-+++ b/grub-core/fs/affs.c
-@@ -345,7 +345,7 @@ grub_affs_create_node (grub_fshelp_node_t dir,
-   if (len > sizeof (fil->name))
-     len = sizeof (fil->name);
-   *grub_latin1_to_utf8 (name_u8, fil->name, len) = '\0';
+diff --git a/grub-core/lib/arg.c b/grub-core/lib/arg.c
+index ade82d5dc..c2bd6a452 100644
+--- a/grub-core/lib/arg.c
++++ b/grub-core/lib/arg.c
+@@ -270,7 +270,7 @@ grub_arg_parse (grub_extcmd_t cmd, int argc, char **argv,
+ 	      for (curshort = arg + 1; *curshort; curshort++)
+ 		if (!find_short (cmd->options, *curshort))
+ 		  break;
+-	    
++
+ 	      if (*curshort)
+ 		{
+ 		  if (add_arg (&argl, &num, arg) != 0)
+diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
+index ca334d5a4..396f76410 100644
+--- a/grub-core/lib/crypto.c
++++ b/grub-core/lib/crypto.c
+@@ -59,7 +59,7 @@ _gcry_burn_stack (int size)
+ void __attribute__ ((noreturn))
+ _gcry_assert_failed (const char *expr, const char *file, int line,
+ 		     const char *func)
 -  
 +
-   (*node)->di = *fil;
-   for (nest = 0; nest < 8; nest++)
-     {
-@@ -417,7 +417,7 @@ grub_affs_iterate_dir (grub_fshelp_node_t dir,
-   node = orig_node = grub_zalloc (sizeof (*node));
-   if (!node)
-     return 1;
--    
-+
-   *node = *dir;
-   if (hook (".", GRUB_FSHELP_DIR, node, hook_data))
-     return 1;
-diff --git a/grub-core/fs/archelp.c b/grub-core/fs/archelp.c
-index 0cf544f6f..998de88b8 100644
---- a/grub-core/fs/archelp.c
-+++ b/grub-core/fs/archelp.c
-@@ -75,7 +75,7 @@ handle_symlink (struct grub_archelp_data *data,
-       || !arcops->get_link_target)
-     return GRUB_ERR_NONE;
-   flen = grub_strlen (fn);
--  if (grub_memcmp (*name, fn, flen) != 0 
-+  if (grub_memcmp (*name, fn, flen) != 0
-       || ((*name)[flen] != 0 && (*name)[flen] != '/'))
-     return GRUB_ERR_NONE;
-   rest = *name + flen;
-@@ -251,7 +251,7 @@ grub_archelp_open (struct grub_archelp_data *data,
-       grub_uint32_t mode;
-       grub_int32_t mtime;
-       int restart;
--      
-+
-       if (arcops->find_file (data, &fn, &mtime, &mode))
- 	goto fail;
- 
-diff --git a/grub-core/fs/bfs.c b/grub-core/fs/bfs.c
-index 47dbe2011..a75876010 100644
---- a/grub-core/fs/bfs.c
-+++ b/grub-core/fs/bfs.c
-@@ -530,13 +530,13 @@ iterate_in_b_tree (grub_disk_t disk,
-       err = read_b_node (disk, sb, ino,
- 			 node_off,
- 			 &node,
--			 &key_data, 
-+			 &key_data,
- 			 &keylen_idx,
- 			 &key_values);
- 
-       if (err)
- 	return 0;
--      
-+
-       for (i = 0; i < grub_bfs_to_cpu_treehead (node->count_keys); i++)
- 	{
- 	  char c;
-@@ -682,7 +682,7 @@ find_in_b_tree (grub_disk_t disk,
- 		level--;
- 		grub_free (node);
- 		continue;
--	      }	      
-+	      }
- 	  }
- 	else if (level != 0
- 		 && i + 1 < grub_bfs_to_cpu_treehead (node->count_keys))
-@@ -827,7 +827,7 @@ mount (grub_disk_t disk, struct grub_bfs_superblock *sb)
-   grub_err_t err;
-   err = grub_disk_read (disk, SUPERBLOCK, 0, sizeof (*sb), sb);
-   if (err == GRUB_ERR_OUT_OF_RANGE)
--    return grub_error (GRUB_ERR_BAD_FS, 
-+    return grub_error (GRUB_ERR_BAD_FS,
- #ifdef MODE_AFS
- 		       "not an AFS filesystem"
- #else
-@@ -843,7 +843,7 @@ mount (grub_disk_t disk, struct grub_bfs_superblock *sb)
-       || (grub_bfs_to_cpu32 (sb->bsize)
- 	  != (1U << grub_bfs_to_cpu32 (sb->log2_bsize)))
-       || grub_bfs_to_cpu32 (sb->log2_bsize) < GRUB_DISK_SECTOR_BITS)
--    return grub_error (GRUB_ERR_BAD_FS, 
-+    return grub_error (GRUB_ERR_BAD_FS,
- #ifdef MODE_AFS
- 		       "not an AFS filesystem"
- #else
-diff --git a/grub-core/fs/cpio_common.c b/grub-core/fs/cpio_common.c
-index 4e885d623..5d41b6fdb 100644
---- a/grub-core/fs/cpio_common.c
-+++ b/grub-core/fs/cpio_common.c
-@@ -117,7 +117,7 @@ grub_cpio_get_link_target (struct grub_archelp_data *data)
-   if (!ret)
-     return NULL;
- 
--  err = grub_disk_read (data->disk, 0, data->dofs, data->size, 
-+  err = grub_disk_read (data->disk, 0, data->dofs, data->size,
- 			ret);
-   if (err)
-     {
-diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-index dd82e4ee3..0951b2e63 100644
---- a/grub-core/fs/fat.c
-+++ b/grub-core/fs/fat.c
-@@ -246,7 +246,7 @@ grub_fat_mount (grub_disk_t disk)
- #ifdef MODE_EXFAT
-   if (grub_memcmp ((const char *) bpb.oem_name, "EXFAT   ",
- 		   sizeof (bpb.oem_name)) != 0)
--    goto fail;    
-+    goto fail;
- #endif
- 
-   /* Get the sizes of logical sectors and clusters.  */
-@@ -321,7 +321,7 @@ grub_fat_mount (grub_disk_t disk)
- #endif
- 
- #ifdef MODE_EXFAT
--  data->cluster_sector = (grub_le_to_cpu32 (bpb.cluster_offset) 
-+  data->cluster_sector = (grub_le_to_cpu32 (bpb.cluster_offset)
- 			  << data->logical_sector_bits);
-   data->num_clusters = (grub_le_to_cpu32 (bpb.cluster_count)
- 			  << data->logical_sector_bits);
-@@ -694,7 +694,7 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
- 		  {
- 		    int j;
- 		    for (j = 0; j < 15; j++)
--		      ctxt->unibuf[slots * 15 + j] 
-+		      ctxt->unibuf[slots * 15 + j]
- 			= grub_le_to_cpu16 (sec.type_specific.file_name.str[j]);
- 		    slots++;
- 		  }
-diff --git a/grub-core/fs/fshelp.c b/grub-core/fs/fshelp.c
-index a2d0d297a..cb41934b4 100644
---- a/grub-core/fs/fshelp.c
-+++ b/grub-core/fs/fshelp.c
-@@ -215,7 +215,7 @@ find_file (char *currpath,
- 	break;
- 
-       push_node (ctx, foundnode, foundtype);
-- 
-+
-       /* Read in the symlink and follow it.  */
-       if (ctx->currnode->type == GRUB_FSHELP_SYMLINK)
- 	{
-@@ -326,7 +326,7 @@ grub_fshelp_find_file (const char *path, grub_fshelp_node_t rootnode,
- 		       enum grub_fshelp_filetype expecttype)
  {
-   return grub_fshelp_find_file_real (path, rootnode, foundnode,
--				     iterate_dir, NULL, 
-+				     iterate_dir, NULL,
- 				     read_symlink, expecttype);
- 
+   grub_fatal ("assertion %s at %s:%d (%s) failed\n", expr, file, line, func);
  }
-@@ -339,7 +339,7 @@ grub_fshelp_find_file_lookup (const char *path, grub_fshelp_node_t rootnode,
- 			      enum grub_fshelp_filetype expecttype)
- {
-   return grub_fshelp_find_file_real (path, rootnode, foundnode,
--				     NULL, lookup_file, 
-+				     NULL, lookup_file,
- 				     read_symlink, expecttype);
- 
+@@ -83,7 +83,7 @@ void _gcry_log_error (const char *fmt, ...)
+     }
  }
-diff --git a/grub-core/fs/hfs.c b/grub-core/fs/hfs.c
-index f419965d1..91dc0e69c 100644
---- a/grub-core/fs/hfs.c
-+++ b/grub-core/fs/hfs.c
-@@ -883,7 +883,7 @@ grub_hfs_iterate_dir_it_dir (struct grub_hfs_node *hnd __attribute ((unused)),
+ 
+-void 
++void
+ grub_cipher_register (gcry_cipher_spec_t *cipher)
  {
-   struct grub_hfs_catalog_key *ckey = rec->key;
-   struct grub_hfs_iterate_dir_node_found_ctx *ctx = hook_arg;
--  
-+
-   /* Stop when the entries do not match anymore.  */
-   if (ckey->parent_dir != ctx->dir_be)
-     return 1;
-@@ -1077,7 +1077,7 @@ macroman_to_utf8 (char *to, const grub_uint8_t *from, grub_size_t len,
- 	{
- 	  *optr++ = ':';
- 	  continue;
--	}	
-+	}
-       if (!(*iptr & 0x80))
- 	{
- 	  *optr++ = *iptr;
-@@ -1094,7 +1094,7 @@ utf8_to_macroman (grub_uint8_t *to, const char *from)
-   grub_uint8_t *end = to + 31;
-   grub_uint8_t *optr = to;
-   const char *iptr = from;
--  
-+
-   while (*iptr && optr < end)
+   cipher->next = grub_ciphers;
+@@ -102,14 +102,14 @@ grub_cipher_unregister (gcry_cipher_spec_t *cipher)
+       }
+ }
+ 
+-void 
++void
+ grub_md_register (gcry_md_spec_t *digest)
+ {
+   digest->next = grub_digests;
+   grub_digests = digest;
+ }
+ 
+-void 
++void
+ grub_md_unregister (gcry_md_spec_t *cipher)
+ {
+   gcry_md_spec_t **ciph;
+@@ -314,7 +314,7 @@ grub_crypto_hmac_init (const struct gcry_md_spec *md,
+   if (!ctx)
+     goto err;
+ 
+-  if ( keylen > md->blocksize ) 
++  if ( keylen > md->blocksize )
      {
-       int i, clen;
-@@ -1104,7 +1104,7 @@ utf8_to_macroman (grub_uint8_t *to, const char *from)
- 	  *optr++ = '/';
- 	  iptr++;
- 	  continue;
--	}	
-+	}
-       if (!(*iptr & 0x80))
- 	{
- 	  *optr++ = *iptr++;
-@@ -1165,7 +1165,7 @@ lookup_file (grub_fshelp_node_t dir,
-   *foundnode = grub_malloc (sizeof (struct grub_fshelp_node));
-   if (!*foundnode)
-     return grub_errno;
--  
-+
-   (*foundnode)->inode = grub_be_to_cpu32 (fdrec.dir.dirid);
-   (*foundnode)->fdrec = fdrec;
-   (*foundnode)->data = dir->data;
-@@ -1266,7 +1266,7 @@ grub_hfs_dir (grub_device_t device, const char *path, grub_fs_dir_hook_t hook,
-       .hook_data = hook_data
-     };
-   grub_fshelp_node_t found = NULL;
--  
-+
-   grub_dl_ref (my_mod);
+       helpkey = grub_malloc (md->mdlen);
+       if (!helpkey)
+@@ -335,7 +335,7 @@ grub_crypto_hmac_init (const struct gcry_md_spec *md,
  
-   data = grub_hfs_mount (device->disk);
-@@ -1295,7 +1295,7 @@ grub_hfs_open (struct grub_file *file, const char *name)
- {
-   struct grub_hfs_data *data;
-   grub_fshelp_node_t found = NULL;
--  
-+
-   grub_dl_ref (my_mod);
- 
-   data = grub_hfs_mount (file->device->disk);
-diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
-index 19c7b3367..6337cbfcb 100644
---- a/grub-core/fs/hfsplus.c
-+++ b/grub-core/fs/hfsplus.c
-@@ -19,7 +19,7 @@
- 
- /* HFS+ is documented at http://developer.apple.com/technotes/tn/tn1150.html */
- 
--#define grub_fshelp_node grub_hfsplus_file 
-+#define grub_fshelp_node grub_hfsplus_file
- #include <grub/err.h>
- #include <grub/file.h>
- #include <grub/mm.h>
-@@ -146,7 +146,7 @@ grub_hfsplus_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
- {
-   struct grub_hfsplus_btnode *nnode = 0;
-   grub_disk_addr_t blksleft = fileblock;
--  struct grub_hfsplus_extent *extents = node->compressed 
-+  struct grub_hfsplus_extent *extents = node->compressed
-     ? &node->resource_extents[0] : &node->extents[0];
+   grub_memcpy ( ipad, key, keylen );
+   grub_memcpy ( opad, key, keylen );
+-  for (i=0; i < md->blocksize; i++ ) 
++  for (i=0; i < md->blocksize; i++ )
+     {
+       ipad[i] ^= 0x36;
+       opad[i] ^= 0x5c;
+@@ -458,7 +458,7 @@ grub_password_get (char buf[], unsigned buf_size)
  
    while (1)
-@@ -477,7 +477,7 @@ grub_hfsplus_cmp_extkey (struct grub_hfsplus_key *keya,
+     {
+-      key = grub_getkey (); 
++      key = grub_getkey ();
+       if (key == '\n' || key == '\r')
+ 	break;
  
-   if (extkey_a->type < extkey_b->type)
+diff --git a/grub-core/lib/efi/relocator.c b/grub-core/lib/efi/relocator.c
+index 319b69eeb..84da70a86 100644
+--- a/grub-core/lib/efi/relocator.c
++++ b/grub-core/lib/efi/relocator.c
+@@ -26,7 +26,7 @@
+ #define NEXT_MEMORY_DESCRIPTOR(desc, size)	\
+   ((grub_efi_memory_descriptor_t *) ((char *) (desc) + (size)))
+ 
+-unsigned 
++unsigned
+ grub_relocator_firmware_get_max_events (void)
+ {
+   grub_efi_uintn_t mmapsize = 0, descriptor_size = 0;
+@@ -39,7 +39,7 @@ grub_relocator_firmware_get_max_events (void)
+   return 2 * (mmapsize / descriptor_size + 10);
+ }
+ 
+-unsigned 
++unsigned
+ grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
+ {
+   grub_efi_uintn_t mmapsize = 0, desc_size = 0;
+@@ -65,7 +65,7 @@ grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
+       grub_uint64_t start = desc->physical_start;
+       grub_uint64_t end = desc->physical_start + (desc->num_pages << 12);
+ 
+-      /* post-4G addresses are never supported on 32-bit EFI. 
++      /* post-4G addresses are never supported on 32-bit EFI.
+ 	 Moreover it has been reported that some 64-bit EFI contrary to the
+ 	 spec don't map post-4G pages. So if you enable post-4G allocations,
+ 	 map pages manually or check that they are mapped.
+@@ -81,7 +81,7 @@ grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
+       counter++;
+       events[counter].type = REG_FIRMWARE_END;
+       events[counter].pos = end;
+-      counter++;      
++      counter++;
+     }
+ 
+   return counter;
+diff --git a/grub-core/lib/fdt.c b/grub-core/lib/fdt.c
+index 0d371c563..73cfa94a2 100644
+--- a/grub-core/lib/fdt.c
++++ b/grub-core/lib/fdt.c
+@@ -335,7 +335,7 @@ int grub_fdt_next_node (const void *fdt, unsigned int currentoffset)
      return -1;
--  
-+
-   akey = grub_be_to_cpu32 (extkey_a->start);
-   if (akey > extkey_b->start)
-     return 1;
-@@ -568,7 +568,7 @@ grub_hfsplus_btree_search (struct grub_hfsplus_btree *btree,
- 			   struct grub_hfsplus_key_internal *key,
- 			   int (*compare_keys) (struct grub_hfsplus_key *keya,
- 						struct grub_hfsplus_key_internal *keyb),
--			   struct grub_hfsplus_btnode **matchnode, 
-+			   struct grub_hfsplus_btnode **matchnode,
- 			   grub_off_t *keyoffset)
- {
-   grub_uint64_t currnode;
-diff --git a/grub-core/fs/hfspluscomp.c b/grub-core/fs/hfspluscomp.c
-index d76f3f137..095ea48c9 100644
---- a/grub-core/fs/hfspluscomp.c
-+++ b/grub-core/fs/hfspluscomp.c
-@@ -179,7 +179,7 @@ hfsplus_read_compressed_real (struct grub_hfsplus_file *node,
-   return len0;
- }
- 
--static grub_err_t 
-+static grub_err_t
- hfsplus_open_compressed_real (struct grub_hfsplus_file *node)
- {
-   grub_err_t err;
-@@ -306,8 +306,8 @@ hfsplus_open_compressed_real (struct grub_hfsplus_file *node)
- 
- GRUB_MOD_INIT(hfspluscomp)
- {
--  grub_hfsplus_open_compressed = hfsplus_open_compressed_real;  
--  grub_hfsplus_read_compressed = hfsplus_read_compressed_real;  
-+  grub_hfsplus_open_compressed = hfsplus_open_compressed_real;
-+  grub_hfsplus_read_compressed = hfsplus_read_compressed_real;
- }
- 
- GRUB_MOD_FINI(hfspluscomp)
-diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-index ac011950a..91817ec1f 100644
---- a/grub-core/fs/iso9660.c
-+++ b/grub-core/fs/iso9660.c
-@@ -181,7 +181,7 @@ static grub_err_t
- iso9660_to_unixtime (const struct grub_iso9660_date *i, grub_int64_t *nix)
- {
-   struct grub_datetime datetime;
--  
-+
-   if (! i->year[0] && ! i->year[1]
-       && ! i->year[2] && ! i->year[3]
-       && ! i->month[0] && ! i->month[1]
-@@ -198,7 +198,7 @@ iso9660_to_unixtime (const struct grub_iso9660_date *i, grub_int64_t *nix)
-   datetime.hour = (i->hour[0] - '0') * 10 + (i->hour[1] - '0');
-   datetime.minute = (i->minute[0] - '0') * 10 + (i->minute[1] - '0');
-   datetime.second = (i->second[0] - '0') * 10 + (i->second[1] - '0');
--  
-+
-   if (!grub_datetime2unixtime (&datetime, nix))
-     return grub_error (GRUB_ERR_BAD_NUMBER, "incorrect date");
-   *nix -= i->offset * 60 * 15;
-@@ -216,7 +216,7 @@ iso9660_to_unixtime2 (const struct grub_iso9660_date2 *i, grub_int64_t *nix)
-   datetime.hour = i->hour;
-   datetime.minute = i->minute;
-   datetime.second = i->second;
--  
-+
-   if (!grub_datetime2unixtime (&datetime, nix))
-     return 0;
-   *nix -= i->offset * 60 * 15;
-@@ -499,7 +499,7 @@ grub_iso9660_mount (grub_disk_t disk)
- static char *
- grub_iso9660_read_symlink (grub_fshelp_node_t node)
- {
--  return node->have_symlink 
-+  return node->have_symlink
-     ? grub_strdup (node->symlink
- 		   + (node->have_dirents) * sizeof (node->dirents[0])
- 		   - sizeof (node->dirents)) : grub_strdup ("");
-@@ -549,7 +549,7 @@ add_part (struct iterate_dir_ctx *ctx,
-   ctx->symlink = new;
- 
-   grub_memcpy (ctx->symlink + size, part, len2);
--  ctx->symlink[size + len2] = 0;  
-+  ctx->symlink[size + len2] = 0;
- }
- 
- static grub_err_t
-@@ -1106,7 +1106,7 @@ grub_iso9660_uuid (grub_device_t device, char **uuid)
- }
- 
- /* Get writing time of filesystem. */
--static grub_err_t 
-+static grub_err_t
- grub_iso9660_mtime (grub_device_t device, grub_int64_t *timebuf)
- {
-   struct grub_iso9660_data *data;
-diff --git a/grub-core/fs/minix.c b/grub-core/fs/minix.c
-index 3cd18c85b..953df1191 100644
---- a/grub-core/fs/minix.c
-+++ b/grub-core/fs/minix.c
-@@ -98,10 +98,10 @@ struct grub_minix_sblock
-   grub_uint32_t max_file_size;
-   grub_uint32_t zones;
-   grub_uint16_t magic;
--  
-+
-   grub_uint16_t pad2;
-   grub_uint16_t block_size;
--  grub_uint8_t disk_version; 
-+  grub_uint8_t disk_version;
- };
- #else
- struct grub_minix_sblock
-@@ -351,7 +351,7 @@ grub_minix_read_inode (struct grub_minix_data *data, grub_minix_ino_t ino)
-   int offs = (ino % (GRUB_DISK_SECTOR_SIZE
- 		     / sizeof (struct grub_minix_inode))
- 	      * sizeof (struct grub_minix_inode));
--  
-+
-   grub_disk_read (data->disk, block, offs,
- 		  sizeof (struct grub_minix_inode), &data->inode);
- 
-diff --git a/grub-core/fs/nilfs2.c b/grub-core/fs/nilfs2.c
-index 3c248a910..fc7374ead 100644
---- a/grub-core/fs/nilfs2.c
-+++ b/grub-core/fs/nilfs2.c
-@@ -1,5 +1,5 @@
--/* 
-- *  nilfs2.c - New Implementation of Log filesystem 
-+/*
-+ *  nilfs2.c - New Implementation of Log filesystem
-  *
-  *  Written by Jiro SEKIBA <jir@unicus.jp>
-  *
-@@ -680,12 +680,12 @@ grub_nilfs2_read_checkpoint (struct grub_nilfs2_data *data,
-   grub_disk_t disk = data->disk;
-   unsigned int nilfs2_block_count = (1 << LOG2_NILFS2_BLOCK_SIZE (data));
- 
--  /* Assume sizeof(struct grub_nilfs2_cpfile_header) < 
-+  /* Assume sizeof(struct grub_nilfs2_cpfile_header) <
-      sizeof(struct grub_nilfs2_checkpoint).
-    */
-   blockno = grub_divmod64 (cpno, NILFS2_BLOCK_SIZE (data) /
-                           sizeof (struct grub_nilfs2_checkpoint), &offset);
--  
-+
-   pptr = grub_nilfs2_bmap_lookup (data, &data->sroot.sr_cpfile, blockno, 1);
-   if (pptr == (grub_uint64_t) - 1)
-     {
-diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntfs.c
-index 2f34f76da..3511e4e2c 100644
---- a/grub-core/fs/ntfs.c
-+++ b/grub-core/fs/ntfs.c
-@@ -17,7 +17,7 @@
-  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
--#define grub_fshelp_node grub_ntfs_file 
-+#define grub_fshelp_node grub_ntfs_file
- 
- #include <grub/file.h>
- #include <grub/mm.h>
-@@ -32,7 +32,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
- 
- static grub_dl_t my_mod;
- 
--#define grub_fshelp_node grub_ntfs_file 
-+#define grub_fshelp_node grub_ntfs_file
- 
- static inline grub_uint16_t
- u16at (void *ptr, grub_size_t ofs)
-@@ -725,7 +725,7 @@ grub_ntfs_read_symlink (grub_fshelp_node_t node)
-       && grub_isalpha (buf[4]))
-     {
-       grub_memmove (buf, buf + 6, end - buf + 1 - 6);
--      end -= 6; 
-+      end -= 6;
-     }
-   return buf;
- }
-@@ -992,7 +992,7 @@ grub_ntfs_dir_iter (const char *filename, enum grub_fshelp_filetype filetype,
-   grub_memset (&info, 0, sizeof (info));
-   info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
-   info.mtimeset = 1;
--  info.mtime = grub_divmod64 (node->mtime, 10000000, 0) 
-+  info.mtime = grub_divmod64 (node->mtime, 10000000, 0)
-     - 86400ULL * 365 * (1970 - 1601)
-     - 86400ULL * ((1970 - 1601) / 4) + 86400ULL * ((1970 - 1601) / 100);
-   grub_free (node);
-diff --git a/grub-core/fs/reiserfs.c b/grub-core/fs/reiserfs.c
-index af6a226a7..36b26ac98 100644
---- a/grub-core/fs/reiserfs.c
-+++ b/grub-core/fs/reiserfs.c
-@@ -785,7 +785,7 @@ grub_reiserfs_iterate_dir (grub_fshelp_node_t item,
- 	  char *entry_name;
- 	  char *entry_name_end = 0;
- 	  char c;
--	  
-+
-           if (!(entry_state & GRUB_REISERFS_VISIBLE_MASK))
- 	    continue;
- 
-diff --git a/grub-core/fs/romfs.c b/grub-core/fs/romfs.c
-index d97b8fbb8..1f7dcfca1 100644
---- a/grub-core/fs/romfs.c
-+++ b/grub-core/fs/romfs.c
-@@ -112,7 +112,7 @@ grub_romfs_mount (grub_device_t dev)
-     {
-       grub_error (GRUB_ERR_BAD_FS, "not romfs");
-       return NULL;
--    }    
-+    }
-   err = do_checksum (&sb, sizeof (sb) < grub_be_to_cpu32 (sb.sb.total_size) ?
- 		     sizeof (sb) : grub_be_to_cpu32 (sb.sb.total_size));
-   if (err)
-@@ -271,7 +271,7 @@ grub_romfs_iterate_dir (grub_fshelp_node_t dir,
- 		while (1)
- 		  {
- 		    char buf[16];
--		    err = grub_disk_read (dir->data->disk, 
-+		    err = grub_disk_read (dir->data->disk,
- 					  laddr >> GRUB_DISK_SECTOR_BITS,
- 					  laddr & (GRUB_DISK_SECTOR_SIZE - 1),
- 					  16, buf);
-@@ -298,7 +298,7 @@ grub_romfs_iterate_dir (grub_fshelp_node_t dir,
- 		node->data_addr = grub_be_to_cpu32 (node->file.spec);
- 		filetype = GRUB_FSHELP_DIR;
- 	      }
--	    
-+
- 	    break;
- 	  }
- 	}
-@@ -402,7 +402,7 @@ grub_romfs_read (grub_file_t file, char *buf, grub_size_t len)
-   data->data->disk->read_hook_data = file->read_hook_data;
-   grub_disk_read (data->data->disk,
- 		  (data->data_addr + file->offset) >> GRUB_DISK_SECTOR_BITS,
--		  (data->data_addr + file->offset) & (GRUB_DISK_SECTOR_SIZE - 1),		  
-+		  (data->data_addr + file->offset) & (GRUB_DISK_SECTOR_SIZE - 1),
- 		  len, buf);
-   data->data->disk->read_hook = NULL;
- 
-diff --git a/grub-core/fs/squash4.c b/grub-core/fs/squash4.c
-index 6dd731e23..02b1f9b6d 100644
---- a/grub-core/fs/squash4.c
-+++ b/grub-core/fs/squash4.c
-@@ -210,7 +210,7 @@ struct grub_fshelp_node
-   struct grub_squash_data *data;
-   struct grub_squash_inode ino;
-   grub_size_t stsize;
--  struct 
-+  struct
-   {
-     grub_disk_addr_t ino_chunk;
-     grub_uint16_t ino_offset;
-@@ -243,7 +243,7 @@ read_chunk (struct grub_squash_data *data, void *buf, grub_size_t len,
-       csize = SQUASH_CHUNK_SIZE - offset;
-       if (csize > len)
- 	csize = len;
--  
-+
-       if (grub_le_to_cpu16 (d) & SQUASH_CHUNK_UNCOMPRESSED)
- 	{
- 	  grub_disk_addr_t a = chunk_start + 2 + offset;
-@@ -256,7 +256,7 @@ read_chunk (struct grub_squash_data *data, void *buf, grub_size_t len,
-       else
- 	{
- 	  char *tmp;
--	  grub_size_t bsize = grub_le_to_cpu16 (d) & ~SQUASH_CHUNK_FLAGS; 
-+	  grub_size_t bsize = grub_le_to_cpu16 (d) & ~SQUASH_CHUNK_FLAGS;
- 	  grub_disk_addr_t a = chunk_start + 2;
- 	  tmp = grub_malloc (bsize);
- 	  if (!tmp)
-@@ -339,7 +339,7 @@ xz_decompress (char *inbuf, grub_size_t insize, grub_off_t off,
-   while (len)
-     {
-       enum xz_ret xzret;
--      
-+
-       buf.out_pos = 0;
- 
-       xzret = xz_dec_run (data->xzdec, &buf);
-@@ -399,9 +399,9 @@ squash_mount (grub_disk_t disk)
-       return NULL;
-     }
- 
--  err = grub_disk_read (disk, 
-+  err = grub_disk_read (disk,
- 			grub_le_to_cpu64 (sb.unk1offset)
--			>> GRUB_DISK_SECTOR_BITS, 
-+			>> GRUB_DISK_SECTOR_BITS,
- 			grub_le_to_cpu64 (sb.unk1offset)
- 			& (GRUB_DISK_SECTOR_SIZE - 1), sizeof (frag), &frag);
-   if (grub_errno == GRUB_ERR_OUT_OF_RANGE)
-@@ -448,7 +448,7 @@ squash_mount (grub_disk_t disk)
-     }
- 
-   data->blksz = grub_le_to_cpu32 (data->sb.block_size);
--  for (data->log2_blksz = 0; 
-+  for (data->log2_blksz = 0;
-        (1U << data->log2_blksz) < data->blksz;
-        data->log2_blksz++);
- 
-@@ -643,7 +643,7 @@ make_root_node (struct grub_squash_data *data, struct grub_fshelp_node *root)
-   root->stack[0].ino_chunk = grub_le_to_cpu32 (data->sb.root_ino_chunk);
-   root->stack[0].ino_offset = grub_cpu_to_le16 (data->sb.root_ino_offset);
-  return read_chunk (data, &root->ino, sizeof (root->ino),
--		    grub_le_to_cpu64 (data->sb.inodeoffset) 
-+		    grub_le_to_cpu64 (data->sb.inodeoffset)
- 		    + root->stack[0].ino_chunk,
- 		    root->stack[0].ino_offset);
- }
-@@ -765,7 +765,7 @@ grub_squash_open (struct grub_file *file, const char *name)
- }
- 
- static grub_ssize_t
--direct_read (struct grub_squash_data *data, 
-+direct_read (struct grub_squash_data *data,
- 	     struct grub_squash_cache_inode *ino,
- 	     grub_off_t off, char *buf, grub_size_t len)
- {
-@@ -882,7 +882,7 @@ direct_read (struct grub_squash_data *data,
- 	  grub_free (block);
- 	}
-       else
--	err = grub_disk_read (data->disk, 
-+	err = grub_disk_read (data->disk,
- 			      (ino->cumulated_block_sizes[i] + a + boff)
- 			      >> GRUB_DISK_SECTOR_BITS,
- 			      (ino->cumulated_block_sizes[i] + a + boff)
-@@ -946,7 +946,7 @@ grub_squash_read (grub_file_t file, char *buf, grub_size_t len)
-     }
-   else
-     off -= direct_len;
-- 
-+
-   err = read_chunk (data, &frag, sizeof (frag),
- 		    data->fragments, sizeof (frag) * fragment);
-   if (err)
-@@ -957,7 +957,7 @@ grub_squash_read (grub_file_t file, char *buf, grub_size_t len)
-     b = grub_le_to_cpu32 (ino->ino.long_file.offset) + off;
-   else
-     b = grub_le_to_cpu32 (ino->ino.file.offset) + off;
--  
-+
-   /* FIXME: cache uncompressed chunks.  */
-   if (compressed)
-     {
-@@ -1013,7 +1013,7 @@ grub_squash_mtime (grub_device_t dev, grub_int64_t *tm)
-   *tm = grub_le_to_cpu32 (data->sb.creation_time);
-   squash_unmount (data);
-   return GRUB_ERR_NONE;
--} 
+   return (int) ((grub_addr_t) token - (grub_addr_t) fdt
+ 		- grub_fdt_get_off_dt_struct (fdt));
+-}			 
 +}
  
- static struct grub_fs grub_squash_fs =
-   {
-diff --git a/grub-core/fs/udf.c b/grub-core/fs/udf.c
-index 4ff97021c..12e88ab62 100644
---- a/grub-core/fs/udf.c
-+++ b/grub-core/fs/udf.c
-@@ -567,7 +567,7 @@ grub_udf_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
- 		    (buf + sizeof (struct grub_udf_aed));
- 	      continue;
- 	    }
--	      
-+
- 	  if (filebytes < adlen)
- 	    {
- 	      grub_uint32_t ad_block_num = ad->block.block_num;
-diff --git a/grub-core/fs/ufs.c b/grub-core/fs/ufs.c
-index 34a698b71..a354c92d9 100644
---- a/grub-core/fs/ufs.c
-+++ b/grub-core/fs/ufs.c
-@@ -568,7 +568,7 @@ grub_ufs_find_file (struct grub_ufs_data *data, const char *path)
- 	    {
- 	      dirino = data->ino;
- 	      grub_ufs_read_inode (data, grub_ufs_to_cpu32 (dirent.ino), 0);
--	      
-+
- 	      if ((INODE_MODE(data) & GRUB_UFS_ATTR_TYPE)
- 		  == GRUB_UFS_ATTR_LNK)
- 		{
-@@ -613,7 +613,7 @@ grub_ufs_mount (grub_disk_t disk)
- 	  && ((data->sblock.bsize & (data->sblock.bsize - 1)) == 0)
- 	  && data->sblock.ino_per_group != 0)
- 	{
--	  for (data->log2_blksz = 0; 
-+	  for (data->log2_blksz = 0;
- 	       (1U << data->log2_blksz) < grub_ufs_to_cpu32 (data->sblock.bsize);
- 	       data->log2_blksz++);
- 
-diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-index e3816d1ec..d6de7f1a2 100644
---- a/grub-core/fs/xfs.c
-+++ b/grub-core/fs/xfs.c
-@@ -894,7 +894,7 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 		   tag, which is not used by GRUB.  So it can be overwritten. */
- 		filename[direntry->len] = '\0';
- 
--		if (iterate_dir_call_hook (grub_be_to_cpu64(direntry->inode), 
-+		if (iterate_dir_call_hook (grub_be_to_cpu64(direntry->inode),
- 					   filename, &ctx))
- 		  {
- 		    grub_free (dirblock);
-diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
-index e9d7a7d0e..63b82abf3 100644
---- a/grub-core/fs/zfs/zfs.c
-+++ b/grub-core/fs/zfs/zfs.c
-@@ -176,7 +176,7 @@ typedef struct decomp_entry
- /*
-  * Signature for checksum functions.
-  */
--typedef void zio_checksum_t(const void *data, grub_uint64_t size, 
-+typedef void zio_checksum_t(const void *data, grub_uint64_t size,
- 			    grub_zfs_endian_t endian, zio_cksum_t *zcp);
- 
- /*
-@@ -297,7 +297,7 @@ check_feature(const char *name, grub_uint64_t val, struct grub_zfs_dir_ctx *ctx)
- static grub_err_t
- check_mos_features(dnode_phys_t *mosmdn_phys,grub_zfs_endian_t endian,struct grub_zfs_data* data );
- 
--static grub_err_t 
-+static grub_err_t
- zlib_decompress (void *s, void *d,
- 		 grub_size_t slen, grub_size_t dlen)
+ int grub_fdt_first_node (const void *fdt, unsigned int parentoffset)
  {
-@@ -310,7 +310,7 @@ zlib_decompress (void *s, void *d,
-   return grub_errno;
- }
- 
--static grub_err_t 
-+static grub_err_t
- zle_decompress (void *s, void *d,
- 		grub_size_t slen, grub_size_t dlen)
- {
-@@ -415,7 +415,7 @@ static zio_checksum_info_t zio_checksum_table[ZIO_CHECKSUM_FUNCTIONS] = {
-  */
- static grub_err_t
- zio_checksum_verify (zio_cksum_t zc, grub_uint32_t checksum,
--		     grub_zfs_endian_t endian, 
-+		     grub_zfs_endian_t endian,
- 		     char *buf, grub_size_t size)
- {
-   zio_eck_t *zec = (zio_eck_t *) (buf + size) - 1;
-@@ -425,14 +425,14 @@ zio_checksum_verify (zio_cksum_t zc, grub_uint32_t checksum,
-   if (checksum >= ZIO_CHECKSUM_FUNCTIONS || ci->ci_func == NULL)
-     {
-       grub_dprintf ("zfs", "unknown checksum function %d\n", checksum);
--      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, 
-+      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 			 "unknown checksum function %d", checksum);
-     }
- 
-   if (ci->ci_eck)
-     {
--      expected_cksum = zec->zec_cksum;  
--      zec->zec_cksum = zc;  
-+      expected_cksum = zec->zec_cksum;
-+      zec->zec_cksum = zc;
-       ci->ci_func (buf, size, endian, &actual_cksum);
-       zec->zec_cksum = expected_cksum;
-       zc = expected_cksum;
-@@ -445,14 +445,14 @@ zio_checksum_verify (zio_cksum_t zc, grub_uint32_t checksum,
-     {
-       grub_dprintf ("zfs", "checksum %s verification failed\n", ci->ci_name);
-       grub_dprintf ("zfs", "actual checksum %016llx %016llx %016llx %016llx\n",
--		    (unsigned long long) actual_cksum.zc_word[0], 
-+		    (unsigned long long) actual_cksum.zc_word[0],
- 		    (unsigned long long) actual_cksum.zc_word[1],
--		    (unsigned long long) actual_cksum.zc_word[2], 
-+		    (unsigned long long) actual_cksum.zc_word[2],
- 		    (unsigned long long) actual_cksum.zc_word[3]);
-       grub_dprintf ("zfs", "expected checksum %016llx %016llx %016llx %016llx\n",
--		    (unsigned long long) zc.zc_word[0], 
-+		    (unsigned long long) zc.zc_word[0],
- 		    (unsigned long long) zc.zc_word[1],
--		    (unsigned long long) zc.zc_word[2], 
-+		    (unsigned long long) zc.zc_word[2],
- 		    (unsigned long long) zc.zc_word[3]);
-       return grub_error (GRUB_ERR_BAD_FS, N_("checksum verification failed"));
-     }
-@@ -485,17 +485,17 @@ vdev_uberblock_compare (uberblock_t * ub1, uberblock_t * ub2)
-   else
-     ub2_endian = GRUB_ZFS_BIG_ENDIAN;
- 
--  if (grub_zfs_to_cpu64 (ub1->ub_txg, ub1_endian) 
-+  if (grub_zfs_to_cpu64 (ub1->ub_txg, ub1_endian)
-       < grub_zfs_to_cpu64 (ub2->ub_txg, ub2_endian))
+@@ -355,7 +355,7 @@ int grub_fdt_first_node (const void *fdt, unsigned int parentoffset)
      return -1;
--  if (grub_zfs_to_cpu64 (ub1->ub_txg, ub1_endian) 
-+  if (grub_zfs_to_cpu64 (ub1->ub_txg, ub1_endian)
-       > grub_zfs_to_cpu64 (ub2->ub_txg, ub2_endian))
-     return 1;
+   return (int) ((grub_addr_t) token - (grub_addr_t) fdt
+ 		- grub_fdt_get_off_dt_struct (fdt));
+-}			 
++}
  
--  if (grub_zfs_to_cpu64 (ub1->ub_timestamp, ub1_endian) 
-+  if (grub_zfs_to_cpu64 (ub1->ub_timestamp, ub1_endian)
-       < grub_zfs_to_cpu64 (ub2->ub_timestamp, ub2_endian))
-     return -1;
--  if (grub_zfs_to_cpu64 (ub1->ub_timestamp, ub1_endian) 
-+  if (grub_zfs_to_cpu64 (ub1->ub_timestamp, ub1_endian)
-       > grub_zfs_to_cpu64 (ub2->ub_timestamp, ub2_endian))
-     return 1;
+ /* Find a direct sub-node of a given parent node. */
+ int grub_fdt_find_subnode (const void *fdt, unsigned int parentoffset,
+diff --git a/grub-core/lib/i386/reboot.c b/grub-core/lib/i386/reboot.c
+index dce0b563d..d0fd6a50e 100644
+--- a/grub-core/lib/i386/reboot.c
++++ b/grub-core/lib/i386/reboot.c
+@@ -55,7 +55,7 @@ grub_reboot (void)
+   state.a20 = 0;
  
-@@ -573,7 +573,7 @@ find_bestub (uberblock_phys_t * ub_array,
- 	  grub_errno = GRUB_ERR_NONE;
- 	  continue;
- 	}
--      if (ubbest == NULL 
-+      if (ubbest == NULL
- 	  || vdev_uberblock_compare (&(ubptr->ubp_uberblock),
- 				     &(ubbest->ubp_uberblock)) > 0)
- 	ubbest = ubptr;
-@@ -594,10 +594,10 @@ get_psize (blkptr_t * bp, grub_zfs_endian_t endian)
- static grub_uint64_t
- dva_get_offset (const dva_t *dva, grub_zfs_endian_t endian)
- {
--  grub_dprintf ("zfs", "dva=%llx, %llx\n", 
--		(unsigned long long) dva->dva_word[0], 
-+  grub_dprintf ("zfs", "dva=%llx, %llx\n",
-+		(unsigned long long) dva->dva_word[0],
- 		(unsigned long long) dva->dva_word[1]);
--  return grub_zfs_to_cpu64 ((dva)->dva_word[1], 
-+  return grub_zfs_to_cpu64 ((dva)->dva_word[1],
- 			    endian) << SPA_MINBLOCKSHIFT;
- }
- 
-@@ -720,7 +720,7 @@ fill_vdev_info_real (struct grub_zfs_data *data,
-       if (!fill->children)
- 	{
- 	  fill->n_children = nelm;
--	  
-+
- 	  fill->children = grub_zalloc (fill->n_children
- 					* sizeof (fill->children[0]));
- 	}
-@@ -839,7 +839,7 @@ nvlist_next_nvpair (const char *nvl, const char *nvpair)
-     {
-       /* skip over header, nvl_version and nvl_nvflag */
-       nvpair = nvl + 4 * 3;
--    } 
-+    }
-   else
-     {
-       /* skip to the next nvpair */
-@@ -873,10 +873,10 @@ nvlist_next_nvpair (const char *nvl, const char *nvpair)
-   name_len = grub_be_to_cpu32 (grub_get_unaligned32 (nvp));
-   nvp += 4;
- 
--  nvp = nvp + ((name_len + 3) & ~3); // align 
--  if (nvp + 4 >= nvl + VDEV_PHYS_SIZE                        
-+  nvp = nvp + ((name_len + 3) & ~3); // align
-+  if (nvp + 4 >= nvl + VDEV_PHYS_SIZE
-       || encode_size < 0
--      || nvp + 4 + encode_size > nvl + VDEV_PHYS_SIZE)       
-+      || nvp + 4 + encode_size > nvl + VDEV_PHYS_SIZE)
-     {
-       grub_dprintf ("zfs", "nvlist overflow\n");
-       grub_error (GRUB_ERR_BAD_FS, "incorrect nvlist");
-@@ -896,7 +896,7 @@ nvpair_name (const char *nvp, char **buf, grub_size_t *buflen)
- {
-   /* skip over encode/decode size */
-   nvp += 4 * 2;
--	
-+
-   *buf = (char *) (nvp + 4);
-   *buflen = grub_be_to_cpu32 (grub_get_unaligned32 (nvp));
- 
-@@ -943,7 +943,7 @@ nvpair_value (const char *nvp,char **val,
- 
-   /* skip over name */
-   nvp = nvp + ((name_len + 3) & ~3); /* align */
--	
-+
-   /* skip over type */
-   nvp += 4;
-   nelm = grub_be_to_cpu32 (grub_get_unaligned32 (nvp));
-@@ -957,7 +957,7 @@ nvpair_value (const char *nvp,char **val,
-   *size_out = encode_size;
-   if (nelm_out)
-     *nelm_out = nelm;
--	    
-+
-   return 1;
- }
- 
-@@ -1183,7 +1183,7 @@ scan_disk (grub_device_t dev, struct grub_zfs_data *data,
-       desc.vdev_phys_sector
- 	= label * (sizeof (vdev_label_t) >> SPA_MINBLOCKSHIFT)
- 	+ ((VDEV_SKIP_SIZE + VDEV_BOOT_HEADER_SIZE) >> SPA_MINBLOCKSHIFT)
--	+ (label < VDEV_LABELS / 2 ? 0 : 
-+	+ (label < VDEV_LABELS / 2 ? 0 :
- 	   ALIGN_DOWN (grub_disk_native_sectors (dev->disk), sizeof (vdev_label_t))
- 	   - VDEV_LABELS * (sizeof (vdev_label_t) >> SPA_MINBLOCKSHIFT));
- 
-@@ -1229,7 +1229,7 @@ scan_disk (grub_device_t dev, struct grub_zfs_data *data,
-       grub_free (bh);
-       return GRUB_ERR_NONE;
-     }
+   grub_stop_floppy ();
 -  
 +
-   grub_free (ub_array);
-   grub_free (bh);
+   err = grub_relocator16_boot (relocator, state);
  
-@@ -1269,7 +1269,7 @@ scan_devices_iter (const char *name, void *hook_data)
+   while (1);
+diff --git a/grub-core/lib/i386/relocator.c b/grub-core/lib/i386/relocator.c
+index 34cbe834f..54a1dcd8b 100644
+--- a/grub-core/lib/i386/relocator.c
++++ b/grub-core/lib/i386/relocator.c
+@@ -131,7 +131,7 @@ grub_relocator16_boot (struct grub_relocator *rel,
+   if (err)
+     return err;
  
-   if (!inserted)
-     grub_device_close (dev);
+-  grub_relocator16_cs = state.cs;  
++  grub_relocator16_cs = state.cs;
+   grub_relocator16_ip = state.ip;
+ 
+   grub_relocator16_ds = state.ds;
+diff --git a/grub-core/lib/ieee1275/cmos.c b/grub-core/lib/ieee1275/cmos.c
+index 328d70a0c..1400cfb67 100644
+--- a/grub-core/lib/ieee1275/cmos.c
++++ b/grub-core/lib/ieee1275/cmos.c
+@@ -52,7 +52,7 @@ grub_cmos_find_port_iter (struct grub_ieee1275_devalias *alias)
+ #if GRUB_CPU_SIZEOF_VOID_P == 8
+   if (actual == 8)
+     {
+-      grub_cmos_port = (volatile grub_uint8_t *) 
++      grub_cmos_port = (volatile grub_uint8_t *)
+ 	((((grub_addr_t) addr[0]) << 32) | addr[1]);
+       return 1;
+     }
+@@ -72,6 +72,6 @@ grub_cmos_find_port (void)
+   grub_ieee1275_devices_iterate (grub_cmos_find_port_iter);
+   if (!grub_cmos_port)
+     return grub_error (GRUB_ERR_IO, "no cmos found");
 -  
 +
+   return GRUB_ERR_NONE;
+ }
+diff --git a/grub-core/lib/ieee1275/relocator.c b/grub-core/lib/ieee1275/relocator.c
+index d1bb45c75..918392f1e 100644
+--- a/grub-core/lib/ieee1275/relocator.c
++++ b/grub-core/lib/ieee1275/relocator.c
+@@ -33,7 +33,7 @@ count (grub_uint64_t addr __attribute__ ((unused)),
    return 0;
  }
  
-@@ -1386,7 +1386,7 @@ recovery (grub_uint8_t *bufs[4], grub_size_t s, const int nbufs,
- 	for (i = 0; i < nbufs; i++)
- 	  {
- 	    grub_uint8_t mul;
--	    for (j = i; j < nbufs; j++)	    
-+	    for (j = i; j < nbufs; j++)
- 	      if (matrix1[i][j])
- 		break;
- 	    if (j == nbufs)
-@@ -1453,7 +1453,7 @@ recovery (grub_uint8_t *bufs[4], grub_size_t s, const int nbufs,
-       }
+-unsigned 
++unsigned
+ grub_relocator_firmware_get_max_events (void)
+ {
+   int counter = 0;
+@@ -82,7 +82,7 @@ grub_relocator_firmware_fill_events_iter (grub_uint64_t addr,
+   return 0;
+ }
+ 
+-unsigned 
++unsigned
+ grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
+ {
+   struct grub_relocator_firmware_fill_events_ctx ctx = {
+diff --git a/grub-core/lib/legacy_parse.c b/grub-core/lib/legacy_parse.c
+index 05719ab2c..fa0131a1e 100644
+--- a/grub-core/lib/legacy_parse.c
++++ b/grub-core/lib/legacy_parse.c
+@@ -92,7 +92,7 @@ static struct legacy_command legacy_commands[] =
+      2, {TYPE_FILE, TYPE_FILE}, FLAG_IGNORE_REST, "FILE1 FILE2",
+      "Compare the file FILE1 with the FILE2 and inform the different values"
+      " if any."},
+-    {"color", "set color_normal='%s'; set color_highlight='%s'\n", NULL, 0, 
++    {"color", "set color_normal='%s'; set color_highlight='%s'\n", NULL, 0,
+      2, {TYPE_VERBATIM, TYPE_VERBATIM},
+      FLAG_IGNORE_REST | FLAG_FALLBACK_AVAILABLE, "NORMAL [HIGHLIGHT]",
+      "Change the menu colors. The color NORMAL is used for most"
+@@ -115,7 +115,7 @@ static struct legacy_command legacy_commands[] =
+      0, {}, 0, 0, "Turn on/off the debug mode."},
+     {"default",
+      "set default='%s'; if [ x\"$default\" = xsaved ]; then load_env; "
+-     "set default=\"$saved_entry\"; fi\n", NULL, 0, 1, {TYPE_VERBATIM}, 0, 
++     "set default=\"$saved_entry\"; fi\n", NULL, 0, 1, {TYPE_VERBATIM}, 0,
+      "[NUM | `saved']",
+      "Set the default entry to entry number NUM (if not specified, it is"
+      " 0, the first entry) or the entry number saved by savedefault."},
+@@ -128,7 +128,7 @@ static struct legacy_command legacy_commands[] =
+      " tag."},
+     {"displayapm", "lsapm\n", NULL, 0, 0, {}, 0, 0,
+      "Display APM BIOS information."},
+-    {"displaymem", "lsmmap\n", NULL, 0, 0, {}, 0, 0, 
++    {"displaymem", "lsmmap\n", NULL, 0, 0, {}, 0, 0,
+      "Display what GRUB thinks the system address space map of the"
+      " machine is, including all regions of physical RAM installed."},
+     /* FIXME: device and efimap unsupported.  */
+@@ -213,7 +213,7 @@ static struct legacy_command legacy_commands[] =
+      1, {TYPE_BOOL}, FLAG_FALLBACK_AVAILABLE, "[FLAG]",
+      "Toggle pager mode with no argument. If FLAG is given and its value"
+      " is `on', turn on the mode. If FLAG is `off', turn off the mode."},
+-    {"pager", 
++    {"pager",
+      "if [ \"$pager\" = 1 ]; then pager=0; echo Internal pager is now off;"
+       "else pager=1; echo Internal pager is now on; fi\n", NULL, 0, 0, {},
+      FLAG_FALLBACK, NULL, NULL},
+@@ -291,7 +291,7 @@ static struct legacy_command legacy_commands[] =
+      "Save the current entry as the default boot entry if no argument is"
+      " specified. If a number is specified, this number is saved. If"
+      " `fallback' is used, next fallback entry is saved."},
+-    {"serial", "serial %s\n", NULL, 0, 1, {TYPE_REST_VERBATIM}, 0, 
++    {"serial", "serial %s\n", NULL, 0, 1, {TYPE_REST_VERBATIM}, 0,
+      "[--unit=UNIT] [--port=PORT] [--speed=SPEED] [--word=WORD] "
+      "[--parity=PARITY] [--stop=STOP] [--device=DEV]",
+      "Initialize a serial device. UNIT is a digit that specifies which serial"
+@@ -438,7 +438,7 @@ adjust_file (const char *in, grub_size_t len)
+     {
+       if (*ptr == '\'' || *ptr == '\\')
+ 	*outptr++ = '\\';
+-      
++
+       *outptr++ = *ptr;
+     }
+   if (subpart != -1)
+@@ -451,7 +451,7 @@ adjust_file (const char *in, grub_size_t len)
+     {
+       if (*ptr == '\'' || *ptr == '\\')
+ 	*outptr++ = '\\';
+-      
++
+       *outptr++ = *ptr;
+     }
+   *outptr = 0;
+@@ -489,7 +489,7 @@ is_option (enum arg_type opt, const char *curarg, grub_size_t len)
+       return (len >= 2 && curarg[0] == '-' && curarg[1] == '-');
      default:
-       return grub_error (GRUB_ERR_BUG, "too big matrix");
--    }      
+       return 0;
+-    } 
 +    }
  }
  
- static grub_err_t
-@@ -1510,7 +1510,7 @@ read_device (grub_uint64_t offset, struct grub_zfs_device_desc *desc,
- 	int idx, orig_idx;
+ char *
+@@ -635,7 +635,7 @@ grub_legacy_parse (const char *buf, char **entryname, char **suffix)
  
- 	if (desc->nparity < 1 || desc->nparity > 3)
--	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, 
-+	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 			     "raidz%d is not supported", desc->nparity);
- 
- 	if (desc->n_children <= desc->nparity || desc->n_children < 1)
-@@ -1659,7 +1659,7 @@ read_device (grub_uint64_t offset, struct grub_zfs_device_desc *desc,
- 		len -= csize;
- 		idx--;
- 	      }
--	    for (i = 0; i < failed_devices 
-+	    for (i = 0; i < failed_devices
- 		   && recovery_len[i] == recovery_len[0];
- 		 i++);
- 	    /* Since the chunks have variable length handle the last block
-@@ -1782,7 +1782,7 @@ zio_read_gang (blkptr_t * bp, grub_zfs_endian_t endian, dva_t * dva, void *buf,
-  * Read in a block of raw data to buf.
-  */
- static grub_err_t
--zio_read_data (blkptr_t * bp, grub_zfs_endian_t endian, void *buf, 
-+zio_read_data (blkptr_t * bp, grub_zfs_endian_t endian, void *buf,
- 	       struct grub_zfs_data *data)
- {
-   int i, psize;
-@@ -1850,7 +1850,7 @@ decode_embedded_bp_compressed(const blkptr_t *bp, void *buf)
-  * and put the uncompressed data in buf.
-  */
- static grub_err_t
--zio_read (blkptr_t *bp, grub_zfs_endian_t endian, void **buf, 
-+zio_read (blkptr_t *bp, grub_zfs_endian_t endian, void **buf,
- 	  grub_size_t *size, struct grub_zfs_data *data)
- {
-   grub_size_t lsize, psize;
-@@ -1937,7 +1937,7 @@ zio_read (blkptr_t *bp, grub_zfs_endian_t endian, void **buf,
-   if (encrypted)
-     {
-       if (!grub_zfs_decrypt)
--	err = grub_error (GRUB_ERR_BAD_FS, 
-+	err = grub_error (GRUB_ERR_BAD_FS,
- 			  N_("module `%s' isn't loaded"),
- 			  "zfscrypt");
-       else
-@@ -1961,7 +1961,7 @@ zio_read (blkptr_t *bp, grub_zfs_endian_t endian, void **buf,
- 					       endian));
- 	      return grub_error (GRUB_ERR_BAD_FS, "no key found in keychain");
- 	    }
--	  grub_dprintf ("zfs", "using key %u (%" PRIxGRUB_UINT64_T 
-+	  grub_dprintf ("zfs", "using key %u (%" PRIxGRUB_UINT64_T
- 			", %p) for txg %" PRIxGRUB_UINT64_T "\n",
- 			besti, data->subvol.keyring[besti].txg,
- 			data->subvol.keyring[besti].cipher,
-@@ -2009,7 +2009,7 @@ zio_read (blkptr_t *bp, grub_zfs_endian_t endian, void **buf,
-  *
-  */
- static grub_err_t
--dmu_read (dnode_end_t * dn, grub_uint64_t blkid, void **buf, 
-+dmu_read (dnode_end_t * dn, grub_uint64_t blkid, void **buf,
- 	  grub_zfs_endian_t *endian_out, struct grub_zfs_data *data)
- {
-   int level;
-@@ -2039,8 +2039,8 @@ dmu_read (dnode_end_t * dn, grub_uint64_t blkid, void **buf,
- 
-       if (BP_IS_HOLE (bp))
- 	{
--	  grub_size_t size = grub_zfs_to_cpu16 (dn->dn.dn_datablkszsec, 
--						dn->endian) 
-+	  grub_size_t size = grub_zfs_to_cpu16 (dn->dn.dn_datablkszsec,
-+						dn->endian)
- 	    << SPA_MINBLOCKSHIFT;
- 	  *buf = grub_malloc (size);
- 	  if (!*buf)
-@@ -2104,7 +2104,7 @@ mzap_lookup (mzap_phys_t * zapobj, grub_zfs_endian_t endian,
- }
- 
- static int
--mzap_iterate (mzap_phys_t * zapobj, grub_zfs_endian_t endian, int objsize, 
-+mzap_iterate (mzap_phys_t * zapobj, grub_zfs_endian_t endian, int objsize,
- 	      int (*hook) (const char *name, grub_uint64_t val,
- 			   struct grub_zfs_dir_ctx *ctx),
- 	      struct grub_zfs_dir_ctx *ctx)
-@@ -2118,7 +2118,7 @@ mzap_iterate (mzap_phys_t * zapobj, grub_zfs_endian_t endian, int objsize,
-       grub_dprintf ("zfs", "zap: name = %s, value = %llx, cd = %x\n",
- 		    mzap_ent[i].mze_name, (long long)mzap_ent[i].mze_value,
- 		    (int)mzap_ent[i].mze_cd);
--      if (hook (mzap_ent[i].mze_name, 
-+      if (hook (mzap_ent[i].mze_name,
- 		grub_zfs_to_cpu64 (mzap_ent[i].mze_value, endian), ctx))
- 	return 1;
-     }
-@@ -2179,12 +2179,12 @@ name_cmp (const char *s1, const char *s2, grub_size_t n,
- 
-   if (!case_insensitive)
-     return grub_memcmp (t1, t2, n);
--      
-+
-   while (n--)
-     {
-       if (grub_toupper (*t1) != grub_toupper (*t2))
- 	return (int) grub_toupper (*t1) - (int) grub_toupper (*t2);
--	  
-+
-       t1++;
-       t2++;
-     }
-@@ -2222,7 +2222,7 @@ zap_leaf_array_equal (zap_leaf_phys_t * l, grub_zfs_endian_t endian,
- 
- /* XXX */
- static grub_err_t
--zap_leaf_array_get (zap_leaf_phys_t * l, grub_zfs_endian_t endian, int blksft, 
-+zap_leaf_array_get (zap_leaf_phys_t * l, grub_zfs_endian_t endian, int blksft,
- 		    int chunk, grub_size_t array_len, char *buf)
- {
-   grub_size_t bseen = 0;
-@@ -2287,7 +2287,7 @@ zap_leaf_lookup (zap_leaf_phys_t * l, grub_zfs_endian_t endian,
- 
-       grub_dprintf ("zfs", "fzap: length %d\n", (int) le->le_name_length);
- 
--      if (zap_leaf_array_equal (l, endian, blksft, 
-+      if (zap_leaf_array_equal (l, endian, blksft,
- 				grub_zfs_to_cpu16 (le->le_name_chunk,endian),
- 				grub_zfs_to_cpu16 (le->le_name_length, endian),
- 				name, case_insensitive))
-@@ -2336,7 +2336,7 @@ fzap_lookup (dnode_end_t * zap_dnode, zap_phys_t * zap,
- {
-   void *l;
-   grub_uint64_t hash, idx, blkid;
--  int blksft = zfs_log2 (grub_zfs_to_cpu16 (zap_dnode->dn.dn_datablkszsec, 
-+  int blksft = zfs_log2 (grub_zfs_to_cpu16 (zap_dnode->dn.dn_datablkszsec,
- 					    zap_dnode->endian) << DNODE_SHIFT);
-   grub_err_t err;
-   grub_zfs_endian_t leafendian;
-@@ -2349,7 +2349,7 @@ fzap_lookup (dnode_end_t * zap_dnode, zap_phys_t * zap,
- 
-   /* get block id from index */
-   if (zap->zap_ptrtbl.zt_numblks != 0)
--    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, 
-+    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		       "external pointer tables not supported");
-   idx = ZAP_HASH_IDX (hash, zap->zap_ptrtbl.zt_shift);
-   blkid = grub_zfs_to_cpu64 (((grub_uint64_t *) zap)[idx + (1 << (blksft - 3 - 1))], zap_dnode->endian);
-@@ -2381,7 +2381,7 @@ fzap_iterate (dnode_end_t * zap_dnode, zap_phys_t * zap,
-   void *l_in;
-   grub_uint64_t idx, idx2, blkid;
-   grub_uint16_t chunk;
--  int blksft = zfs_log2 (grub_zfs_to_cpu16 (zap_dnode->dn.dn_datablkszsec, 
-+  int blksft = zfs_log2 (grub_zfs_to_cpu16 (zap_dnode->dn.dn_datablkszsec,
- 					    zap_dnode->endian) << DNODE_SHIFT);
-   grub_err_t err;
-   grub_zfs_endian_t endian;
-@@ -2392,7 +2392,7 @@ fzap_iterate (dnode_end_t * zap_dnode, zap_phys_t * zap,
-   /* get block id from index */
-   if (zap->zap_ptrtbl.zt_numblks != 0)
-     {
--      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, 
-+      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		  "external pointer tables not supported");
-       return 0;
-     }
-@@ -2519,7 +2519,7 @@ zap_lookup (dnode_end_t * zap_dnode, const char *name, grub_uint64_t *val,
-       grub_dprintf ("zfs", "micro zap\n");
-       err = mzap_lookup (zapbuf, endian, size, name, val,
- 			 case_insensitive);
--      grub_dprintf ("zfs", "returned %d\n", err);      
-+      grub_dprintf ("zfs", "returned %d\n", err);
-       grub_free (zapbuf);
-       return err;
-     }
-@@ -2529,7 +2529,7 @@ zap_lookup (dnode_end_t * zap_dnode, const char *name, grub_uint64_t *val,
-       /* this is a fat zap */
-       err = fzap_lookup (zap_dnode, zapbuf, name, val, data,
- 			 case_insensitive);
--      grub_dprintf ("zfs", "returned %d\n", err);      
-+      grub_dprintf ("zfs", "returned %d\n", err);
-       grub_free (zapbuf);
-       return err;
-     }
-@@ -2562,7 +2562,7 @@ zap_iterate_u64_transform (const void *name,
- }
- 
- static int
--zap_iterate_u64 (dnode_end_t * zap_dnode, 
-+zap_iterate_u64 (dnode_end_t * zap_dnode,
- 		 int (*hook) (const char *name, grub_uint64_t val,
- 			      struct grub_zfs_dir_ctx *ctx),
- 		 struct grub_zfs_data *data, struct grub_zfs_dir_ctx *ctx)
-@@ -2609,7 +2609,7 @@ zap_iterate_u64 (dnode_end_t * zap_dnode,
- }
- 
- static int
--zap_iterate (dnode_end_t * zap_dnode, 
-+zap_iterate (dnode_end_t * zap_dnode,
- 	     grub_size_t nameelemlen,
- 	     int (*hook) (const void *name, grub_size_t namelen,
- 			  const void *val_in,
-@@ -2669,7 +2669,7 @@ dnode_get (dnode_end_t * mdn, grub_uint64_t objnum, grub_uint8_t type,
-   grub_err_t err;
-   grub_zfs_endian_t endian;
- 
--  blksz = grub_zfs_to_cpu16 (mdn->dn.dn_datablkszsec, 
-+  blksz = grub_zfs_to_cpu16 (mdn->dn.dn_datablkszsec,
- 			     mdn->endian) << SPA_MINBLOCKSHIFT;
-   epbs = zfs_log2 (blksz) - DNODE_SHIFT;
- 
-@@ -2680,18 +2680,18 @@ dnode_get (dnode_end_t * mdn, grub_uint64_t objnum, grub_uint8_t type,
-   blkid = objnum >> epbs;
-   idx = objnum & ((1 << epbs) - 1);
- 
--  if (data->dnode_buf != NULL && grub_memcmp (data->dnode_mdn, mdn, 
--					      sizeof (*mdn)) == 0 
-+  if (data->dnode_buf != NULL && grub_memcmp (data->dnode_mdn, mdn,
-+					      sizeof (*mdn)) == 0
-       && objnum >= data->dnode_start && objnum < data->dnode_end)
-     {
-       grub_memmove (&(buf->dn), &(data->dnode_buf)[idx], DNODE_SIZE);
-       buf->endian = data->dnode_endian;
--      if (type && buf->dn.dn_type != type) 
--	return grub_error(GRUB_ERR_BAD_FS, "incorrect dnode type"); 
-+      if (type && buf->dn.dn_type != type)
-+	return grub_error(GRUB_ERR_BAD_FS, "incorrect dnode type");
-       return GRUB_ERR_NONE;
-     }
- 
--  grub_dprintf ("zfs", "endian = %d, blkid=%llx\n", mdn->endian, 
-+  grub_dprintf ("zfs", "endian = %d, blkid=%llx\n", mdn->endian,
- 		(unsigned long long) blkid);
-   err = dmu_read (mdn, blkid, &dnbuf, &endian, data);
-   if (err)
-@@ -2717,8 +2717,8 @@ dnode_get (dnode_end_t * mdn, grub_uint64_t objnum, grub_uint8_t type,
- 
-   grub_memmove (&(buf->dn), (dnode_phys_t *) dnbuf + idx, DNODE_SIZE);
-   buf->endian = endian;
--  if (type && buf->dn.dn_type != type) 
--    return grub_error(GRUB_ERR_BAD_FS, "incorrect dnode type"); 
-+  if (type && buf->dn.dn_type != type)
-+    return grub_error(GRUB_ERR_BAD_FS, "incorrect dnode type");
- 
-   return GRUB_ERR_NONE;
- }
-@@ -2742,7 +2742,7 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
-   struct dnode_chain
    {
-     struct dnode_chain *next;
--    dnode_end_t dn; 
-+    dnode_end_t dn;
-   };
-   struct dnode_chain *dnode_path = 0, *dn_new, *root;
- 
-@@ -2752,7 +2752,7 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
-   dn_new->next = 0;
-   dnode_path = root = dn_new;
- 
--  err = dnode_get (&subvol->mdn, MASTER_NODE_OBJ, DMU_OT_MASTER_NODE, 
-+  err = dnode_get (&subvol->mdn, MASTER_NODE_OBJ, DMU_OT_MASTER_NODE,
- 		   &(dnode_path->dn), data);
-   if (err)
-     {
-@@ -2803,7 +2803,7 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
-       grub_free (dn_new);
-       return grub_errno;
+     int hold_arg = 0;
+-    const char *curarg = NULL; 
++    const char *curarg = NULL;
+     for (i = 0; i < legacy_commands[cmdnum].argc; i++)
+       {
+  	grub_size_t curarglen;
+@@ -685,7 +685,7 @@ grub_legacy_parse (const char *buf, char **entryname, char **suffix)
+ 		    ptr++;
+ 		  overhead += 3;
+ 		}
+-		
++
+ 	      outptr0 = args[i] = grub_malloc (overhead + (ptr - curarg));
+ 	      if (!outptr0)
+ 		return NULL;
+@@ -819,14 +819,14 @@ grub_legacy_parse (const char *buf, char **entryname, char **suffix)
+       case TYPE_FORCE_OPTION:
+       case TYPE_NOAPM_OPTION:
+       case TYPE_TYPE_OR_NOMEM_OPTION:
+-      case TYPE_OPTION:	
++      case TYPE_OPTION:
+ 	args[i] = grub_strdup ("");
+ 	break;
+       case TYPE_BOOL:
+       case TYPE_INT:
+ 	args[i] = grub_strdup ("0");
+ 	break;
+-      case TYPE_VBE_MODE:    
++      case TYPE_VBE_MODE:
+ 	args[i] = grub_strdup ("auto");
+ 	break;
+       }
+@@ -849,7 +849,7 @@ grub_legacy_parse (const char *buf, char **entryname, char **suffix)
+       if (!invert)
+ 	return NULL;
+       grub_memcpy (invert, slash + 1, len - (slash - corig) - 1);
+-      invert[len - (slash - args[0]) - 1] = '/'; 
++      invert[len - (slash - args[0]) - 1] = '/';
+       grub_memcpy (invert + len - (slash - corig), corig, slash - corig);
+       invert[len] = 0;
+       args[legacy_commands[cmdnum].argc] = invert;
+diff --git a/grub-core/lib/libgcrypt/cipher/test-getrusage.c b/grub-core/lib/libgcrypt/cipher/test-getrusage.c
+index 479eaab8d..978cf2de9 100644
+--- a/grub-core/lib/libgcrypt/cipher/test-getrusage.c
++++ b/grub-core/lib/libgcrypt/cipher/test-getrusage.c
+@@ -27,7 +27,7 @@ main (int argc, char **argv)
      }
+ 
+   printf ("ru_utime   = %ld.%06ld\n",
+-          buf.ru_utime.tv_sec, buf.ru_utime.tv_usec); 
++          buf.ru_utime.tv_sec, buf.ru_utime.tv_usec);
+   printf ("ru_stime   = %ld.%06ld\n",
+           buf.ru_stime.tv_sec, buf.ru_stime.tv_usec);
+   printf ("ru_maxrss  = %ld\n", buf.ru_maxrss   );
+@@ -60,7 +60,7 @@ collect_rusage_stats (struct rusage *rb)
+ {
+   static int idx;
+   static struct rusage buf[100];
 -  
 +
-   while (1)
+   if (!rb)
      {
-       /* skip leading slashes */
-@@ -2829,7 +2829,7 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
- 	    }
- 	  else
- 	    {
--	      err = grub_error (GRUB_ERR_FILE_NOT_FOUND, 
-+	      err = grub_error (GRUB_ERR_FILE_NOT_FOUND,
- 				"can't resolve ..");
- 	      break;
- 	    }
-@@ -2879,7 +2879,7 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
- 	    {
- 	      grub_size_t block;
- 	      grub_size_t blksz;
--	      blksz = (grub_zfs_to_cpu16 (dnode_path->dn.dn.dn_datablkszsec, 
-+	      blksz = (grub_zfs_to_cpu16 (dnode_path->dn.dn.dn_datablkszsec,
- 					  dnode_path->dn.endian)
- 		       << SPA_MINBLOCKSHIFT);
- 
-@@ -2918,7 +2918,7 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
- 		if (err)
- 		  break;
- 	      free_symval = 1;
--	    }	    
-+	    }
- 	  path = path_buf = grub_malloc (sym_sz + grub_strlen (oldpath) + 1);
- 	  if (!path_buf)
- 	    {
-@@ -2932,9 +2932,9 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
- 	  if (free_symval)
- 	    grub_free (sym_value);
- 	  path [sym_sz] = 0;
--	  grub_memcpy (path + grub_strlen (path), oldpath, 
-+	  grub_memcpy (path + grub_strlen (path), oldpath,
- 		       grub_strlen (oldpath) + 1);
--	  
-+
- 	  grub_free (oldpathbuf);
- 	  if (path[0] != '/')
- 	    {
-@@ -2953,7 +2953,7 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
- 	{
- 	  void *sahdrp;
- 	  int hdrsize;
--	  
-+
- 	  if (dnode_path->dn.dn.dn_bonuslen != 0)
- 	    {
- 	      sahdrp = DN_BONUS (&dnode_path->dn.dn);
-@@ -2961,7 +2961,7 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
- 	  else if (dnode_path->dn.dn.dn_flags & DNODE_FLAG_SPILL_BLKPTR)
- 	    {
- 	      blkptr_t *bp = &dnode_path->dn.dn.dn_spill;
--	      
-+
- 	      err = zio_read (bp, dnode_path->dn.endian, &sahdrp, NULL, data);
- 	      if (err)
- 	        break;
-@@ -2980,7 +2980,7 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
- 				   dnode_path->dn.endian) >> 12) & 0xf) == 0xa)
- 	    {
- 	      char *sym_value = (char *) sahdrp + hdrsize + SA_SYMLINK_OFFSET;
--	      grub_size_t sym_sz = 
-+	      grub_size_t sym_sz =
- 		grub_zfs_to_cpu64 (grub_get_unaligned64 ((char *) sahdrp
- 							 + hdrsize
- 							 + SA_SIZE_OFFSET),
-@@ -2995,9 +2995,9 @@ dnode_get_path (struct subvolume *subvol, const char *path_in, dnode_end_t *dn,
- 		}
- 	      grub_memcpy (path, sym_value, sym_sz);
- 	      path [sym_sz] = 0;
--	      grub_memcpy (path + grub_strlen (path), oldpath, 
-+	      grub_memcpy (path + grub_strlen (path), oldpath,
- 			   grub_strlen (oldpath) + 1);
--	      
-+
- 	      grub_free (oldpathbuf);
- 	      if (path[0] != '/')
- 		{
-@@ -3098,7 +3098,7 @@ get_filesystem_dnode (dnode_end_t * mosmdn, char *fsname,
- 
-   grub_dprintf ("zfs", "endian = %d\n", mosmdn->endian);
- 
--  err = dnode_get (mosmdn, DMU_POOL_DIRECTORY_OBJECT, 
-+  err = dnode_get (mosmdn, DMU_POOL_DIRECTORY_OBJECT,
- 		   DMU_OT_OBJECT_DIRECTORY, mdn, data);
-   if (err)
-     return err;
-@@ -3121,7 +3121,7 @@ get_filesystem_dnode (dnode_end_t * mosmdn, char *fsname,
+       int i;
+@@ -68,12 +68,12 @@ collect_rusage_stats (struct rusage *rb)
+       fprintf (stderr, "ru_utime   ru_stime   ru_minflt  ru_nvcsw  ru_nivcsw\n");
+       for (i=0; i < idx; i++)
+         fprintf (stderr, "%ld.%06ld   %ld.%06ld %5ld       %5ld      %5ld\n",
+-                 buf[i].ru_utime.tv_sec, buf[i].ru_utime.tv_usec, 
+-                 buf[i].ru_stime.tv_sec, buf[i].ru_stime.tv_usec, 
+-                 buf[i].ru_minflt, 
++                 buf[i].ru_utime.tv_sec, buf[i].ru_utime.tv_usec,
++                 buf[i].ru_stime.tv_sec, buf[i].ru_stime.tv_usec,
++                 buf[i].ru_minflt,
+                  buf[i].ru_nvcsw,
+                  buf[i].ru_nivcsw);
+-    }      
++    }
+   else if (idx < DIM(buf))
      {
-       grub_uint64_t childobj;
-       char *cname, ch;
+       buf[idx++] = *rb;
+@@ -99,7 +99,7 @@ collect_rusage_stats (struct rusage *rb)
+      add_randomness( &buf, sizeof buf, 1 );
+      memset( &buf, 0, sizeof buf );
+    }
 - 
 +
-       while (*fsname == '/')
- 	fsname++;
+ */
  
-@@ -3281,7 +3281,7 @@ dnode_get_fullpath (const char *fullpath, struct subvolume *subvol,
- 	filename = ptr_slash;
-       else
- 	filename = "/";
--      grub_dprintf ("zfs", "fsname = '%s' snapname='%s' filename = '%s'\n", 
-+      grub_dprintf ("zfs", "fsname = '%s' snapname='%s' filename = '%s'\n",
- 		    fsname, snapname, filename);
-     }
-   grub_dprintf ("zfs", "alive\n");
-@@ -3367,7 +3367,7 @@ dnode_get_fullpath (const char *fullpath, struct subvolume *subvol,
  
-       snapobj = grub_zfs_to_cpu64 (((dsl_dataset_phys_t *) DN_BONUS (&subvol->mdn.dn))->ds_snapnames_zapobj, subvol->mdn.endian);
+diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-add1.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-add1.c
+index 4a84df64d..4ffe0eb23 100644
+--- a/grub-core/lib/libgcrypt/mpi/generic/mpih-add1.c
++++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-add1.c
+@@ -1,5 +1,5 @@
+ /* mpihelp-add_1.c  -  MPI helper functions
+- * Copyright (C) 1994, 1996, 1997, 1998, 
++ * Copyright (C) 1994, 1996, 1997, 1998,
+  *               2000, 2002 Free Software Foundation, Inc.
+  *
+  * This file is part of Libgcrypt.
+@@ -48,7 +48,7 @@ _gcry_mpih_add_n (mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
+   res_ptr -= j;
  
--      err = dnode_get (&(data->mos), snapobj, 
-+      err = dnode_get (&(data->mos), snapobj,
- 		       DMU_OT_DSL_DS_SNAP_MAP, &subvol->mdn, data);
-       if (!err)
- 	err = zap_lookup (&subvol->mdn, snapname, &headobj, data, 0);
-@@ -3385,13 +3385,13 @@ dnode_get_fullpath (const char *fullpath, struct subvolume *subvol,
-   subvol->obj = headobj;
- 
-   make_mdn (&subvol->mdn, data);
--  
-+
-   grub_dprintf ("zfs", "endian = %d\n", subvol->mdn.endian);
- 
-   if (*isfs)
+   cy = 0;
+-  do 
++  do
      {
-       grub_free (fsname);
--      grub_free (snapname);      
-+      grub_free (snapname);
-       return GRUB_ERR_NONE;
-     }
-   err = dnode_get_path (subvol, filename, dn, data);
-@@ -3411,9 +3411,9 @@ nvlist_find_value (const char *nvlist_in, const char *name,
-   char *nvp_name;
+       y = s2_ptr[j];
+       x = s1_ptr[j];
+@@ -57,7 +57,7 @@ _gcry_mpih_add_n (mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
+       y += x; 		  /* add other addend */
+       cy += y < x;	  /* get out carry from that add, combine */
+       res_ptr[j] = y;
+-    } 
++    }
+   while ( ++j );
  
-   /* Verify if the 1st and 2nd byte in the nvlist are valid. */
--  /* NOTE: independently of what endianness header announces all 
-+  /* NOTE: independently of what endianness header announces all
-      subsequent values are big-endian.  */
--  if (nvlist[0] != NV_ENCODE_XDR || (nvlist[1] != NV_LITTLE_ENDIAN 
-+  if (nvlist[0] != NV_ENCODE_XDR || (nvlist[1] != NV_LITTLE_ENDIAN
- 				     && nvlist[1] != NV_BIG_ENDIAN))
+   return cy;
+diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-lshift.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-lshift.c
+index f48c12cd0..8c1d943b0 100644
+--- a/grub-core/lib/libgcrypt/mpi/generic/mpih-lshift.c
++++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-lshift.c
+@@ -54,7 +54,7 @@ _gcry_mpih_lshift( mpi_ptr_t wp, mpi_ptr_t up, mpi_size_t usize,
+   low_limb = up[i];
+   retval = low_limb >> sh_2;
+   high_limb = low_limb;
+-  while ( --i >= 0 ) 
++  while ( --i >= 0 )
      {
-       grub_dprintf ("zfs", "incorrect nvlist header\n");
-@@ -3534,13 +3534,13 @@ get_nvlist_size (const char *beg, const char *limit)
- {
-   const char *ptr;
-   grub_uint32_t encode_size;
--  
-+
-   ptr = beg + 8;
+       low_limb = up[i];
+       wp[i] = (high_limb << sh_1) | (low_limb >> sh_2);
+diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul1.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul1.c
+index 0e8197d88..614646c43 100644
+--- a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul1.c
++++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul1.c
+@@ -48,13 +48,13 @@ _gcry_mpih_mul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr, mpi_size_t s1_size,
+   res_ptr -= j;
  
-   while (ptr < limit
- 	 && (encode_size = grub_be_to_cpu32 (grub_get_unaligned32 (ptr))))
-     ptr += encode_size;	/* goto the next nvpair */
--  ptr += 8;      
-+  ptr += 8;
-   return (ptr > limit) ? -1 : (ptr - beg);
- }
- 
-@@ -3676,8 +3676,8 @@ zfs_mount (grub_device_t dev)
-     }
- 
-   ub = &(data->current_uberblock);
--  ub_endian = (grub_zfs_to_cpu64 (ub->ub_magic, 
--				  GRUB_ZFS_LITTLE_ENDIAN) == UBERBLOCK_MAGIC 
-+  ub_endian = (grub_zfs_to_cpu64 (ub->ub_magic,
-+				  GRUB_ZFS_LITTLE_ENDIAN) == UBERBLOCK_MAGIC
- 	       ? GRUB_ZFS_LITTLE_ENDIAN : GRUB_ZFS_BIG_ENDIAN);
- 
-   err = zio_read (&ub->ub_rootbp, ub_endian,
-@@ -3730,7 +3730,7 @@ grub_zfs_fetch_nvlist (grub_device_t dev, char **nvlist)
-   return err;
- }
- 
--static grub_err_t 
-+static grub_err_t
- zfs_label (grub_device_t device, char **label)
- {
-   char *nvlist;
-@@ -3742,7 +3742,7 @@ zfs_label (grub_device_t device, char **label)
-     return grub_errno;
- 
-   err = zfs_fetch_nvlist (data->device_original, &nvlist);
--  if (err)      
-+  if (err)
+   cy_limb = 0;
+-  do 
++  do
      {
-       zfs_unmount (data);
-       return err;
-@@ -3754,7 +3754,7 @@ zfs_label (grub_device_t device, char **label)
-   return grub_errno;
- }
+       umul_ppmm( prod_high, prod_low, s1_ptr[j], s2_limb );
+       prod_low += cy_limb;
+       cy_limb = (prod_low < cy_limb?1:0) + prod_high;
+       res_ptr[j] = prod_low;
+-    } 
++    }
+   while( ++j );
  
--static grub_err_t 
-+static grub_err_t
- zfs_uuid (grub_device_t device, char **uuid)
- {
-   struct grub_zfs_data *data;
-@@ -3772,7 +3772,7 @@ zfs_uuid (grub_device_t device, char **uuid)
-   return GRUB_ERR_NONE;
- }
+   return cy_limb;
+diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul2.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul2.c
+index 3b7549605..56979dfdb 100644
+--- a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul2.c
++++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul2.c
+@@ -48,7 +48,7 @@ _gcry_mpih_addmul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
+   s1_ptr -= j;
  
--static grub_err_t 
-+static grub_err_t
- zfs_mtime (grub_device_t device, grub_int64_t *mt)
- {
-   struct grub_zfs_data *data;
-@@ -3786,8 +3786,8 @@ zfs_mtime (grub_device_t device, grub_int64_t *mt)
-     return grub_errno;
- 
-   ub = &(data->current_uberblock);
--  ub_endian = (grub_zfs_to_cpu64 (ub->ub_magic, 
--				  GRUB_ZFS_LITTLE_ENDIAN) == UBERBLOCK_MAGIC 
-+  ub_endian = (grub_zfs_to_cpu64 (ub->ub_magic,
-+				  GRUB_ZFS_LITTLE_ENDIAN) == UBERBLOCK_MAGIC
- 	       ? GRUB_ZFS_LITTLE_ENDIAN : GRUB_ZFS_BIG_ENDIAN);
- 
-   *mt = grub_zfs_to_cpu64 (ub->ub_timestamp, ub_endian);
-@@ -3825,7 +3825,7 @@ grub_zfs_open (struct grub_file *file, const char *fsfilename)
-     }
- 
-   /* We found the dnode for this file. Verify if it is a plain file. */
--  if (data->dnode.dn.dn_type != DMU_OT_PLAIN_FILE_CONTENTS) 
-+  if (data->dnode.dn.dn_type != DMU_OT_PLAIN_FILE_CONTENTS)
+   cy_limb = 0;
+-  do 
++  do
      {
-       zfs_unmount (data);
-       return grub_error (GRUB_ERR_BAD_FILE_TYPE, N_("not a regular file"));
-@@ -3900,7 +3900,7 @@ grub_zfs_read (grub_file_t file, char *buf, grub_size_t len)
-       return len;
-     }
+       umul_ppmm( prod_high, prod_low, s1_ptr[j], s2_limb );
  
--  blksz = grub_zfs_to_cpu16 (data->dnode.dn.dn_datablkszsec, 
-+  blksz = grub_zfs_to_cpu16 (data->dnode.dn.dn_datablkszsec,
- 			     data->dnode.endian) << SPA_MINBLOCKSHIFT;
- 
-   if (blksz == 0)
-@@ -3993,11 +3993,11 @@ fill_fs_info (struct grub_dirhook_info *info,
-   dnode_end_t dn;
-   grub_uint64_t objnum;
-   grub_uint64_t headobj;
--  
-+
-   grub_memset (info, 0, sizeof (*info));
+@@ -59,9 +59,9 @@ _gcry_mpih_addmul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
+       prod_low = x + prod_low;
+       cy_limb += prod_low < x?1:0;
+       res_ptr[j] = prod_low;
+-    } 
++    }
+   while ( ++j );
 -    
 +
-   info->dir = 1;
+   return cy_limb;
+ }
+ 
+diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul3.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul3.c
+index 5e84f94f3..9b8df1a69 100644
+--- a/grub-core/lib/libgcrypt/mpi/generic/mpih-mul3.c
++++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-mul3.c
+@@ -48,7 +48,7 @@ _gcry_mpih_submul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
+   s1_ptr -= j;
+ 
+   cy_limb = 0;
+-  do 
++  do
+     {
+       umul_ppmm( prod_high, prod_low, s1_ptr[j], s2_limb);
+ 
+@@ -59,7 +59,7 @@ _gcry_mpih_submul_1( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
+       prod_low = x - prod_low;
+       cy_limb += prod_low > x?1:0;
+       res_ptr[j] = prod_low;
+-    } 
++    }
+   while( ++j );
+ 
+   return cy_limb;
+diff --git a/grub-core/lib/libgcrypt/mpi/generic/mpih-sub1.c b/grub-core/lib/libgcrypt/mpi/generic/mpih-sub1.c
+index e88821bfb..25b08af1c 100644
+--- a/grub-core/lib/libgcrypt/mpi/generic/mpih-sub1.c
++++ b/grub-core/lib/libgcrypt/mpi/generic/mpih-sub1.c
+@@ -48,7 +48,7 @@ _gcry_mpih_sub_n( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
+   res_ptr -= j;
+ 
+   cy = 0;
+-  do 
++  do
+     {
+       y = s2_ptr[j];
+       x = s1_ptr[j];
+@@ -57,7 +57,7 @@ _gcry_mpih_sub_n( mpi_ptr_t res_ptr, mpi_ptr_t s1_ptr,
+       y = x - y;		  /* main subtract */
+       cy += y > x;		  /* get out carry from the subtract, combine */
+       res_ptr[j] = y;
+-    } 
++    }
+   while( ++j );
+ 
+   return cy;
+diff --git a/grub-core/lib/libgcrypt/mpi/i386/syntax.h b/grub-core/lib/libgcrypt/mpi/i386/syntax.h
+index 39ede988f..88845f28d 100644
+--- a/grub-core/lib/libgcrypt/mpi/i386/syntax.h
++++ b/grub-core/lib/libgcrypt/mpi/i386/syntax.h
+@@ -1,6 +1,6 @@
+ /* syntax.h -- Definitions for x86 syntax variations.
+  *
+- *       Copyright (C) 1992, 1994, 1995, 1998, 
++ *       Copyright (C) 1992, 1994, 1995, 1998,
+  *                     2001, 2002 Free Software Foundation, Inc.
+  *
+  * This file is part of Libgcrypt.
+diff --git a/grub-core/lib/libgcrypt/mpi/m68k/syntax.h b/grub-core/lib/libgcrypt/mpi/m68k/syntax.h
+index e27de98b4..6a3fea130 100644
+--- a/grub-core/lib/libgcrypt/mpi/m68k/syntax.h
++++ b/grub-core/lib/libgcrypt/mpi/m68k/syntax.h
+@@ -2,7 +2,7 @@
+  *
+  *      Copyright (C) 1992, 1994, 1996, 1998,
+  *                    2001, 2002 Free Software Foundation, Inc.
+- *       
++ *
+  * This file is part of Libgcrypt.
+  *
+  * Libgcrypt is free software; you can redistribute it and/or modify
+diff --git a/grub-core/lib/mips/loongson/reboot.c b/grub-core/lib/mips/loongson/reboot.c
+index a20e5748b..7317e5868 100644
+--- a/grub-core/lib/mips/loongson/reboot.c
++++ b/grub-core/lib/mips/loongson/reboot.c
+@@ -42,7 +42,7 @@ grub_reboot (void)
+ 	  break;
+ 	grub_cs5536_write_msr (dev, GRUB_CS5536_MSR_DIVIL_RESET,
+ 			       grub_cs5536_read_msr (dev,
+-						     GRUB_CS5536_MSR_DIVIL_RESET) 
++						     GRUB_CS5536_MSR_DIVIL_RESET)
+ 			       | 1);
+ 	break;
+       }
+diff --git a/grub-core/lib/mips/relocator.c b/grub-core/lib/mips/relocator.c
+index 743b213e6..773f3b769 100644
+--- a/grub-core/lib/mips/relocator.c
++++ b/grub-core/lib/mips/relocator.c
+@@ -103,7 +103,7 @@ grub_cpu_relocator_forward (void *ptr0, void *src, void *dest,
+   write_reg (8, (grub_uint32_t) src, &ptr);
+   write_reg (9, (grub_uint32_t) dest, &ptr);
+   write_reg (10, (grub_uint32_t) size, &ptr);
+-  grub_memcpy (ptr, &grub_relocator_forward_start, 
++  grub_memcpy (ptr, &grub_relocator_forward_start,
+ 	       RELOCATOR_SRC_SIZEOF (forward));
+ }
+ 
+diff --git a/grub-core/lib/posix_wrap/ctype.h b/grub-core/lib/posix_wrap/ctype.h
+index 38b572703..67bcaac68 100644
+--- a/grub-core/lib/posix_wrap/ctype.h
++++ b/grub-core/lib/posix_wrap/ctype.h
+@@ -27,13 +27,13 @@ toupper (int c)
+   return grub_toupper (c);
+ }
+ 
+-static inline int 
++static inline int
+ isspace (int c)
+ {
+   return grub_isspace (c);
+ }
+ 
+-static inline int 
++static inline int
+ isdigit (int c)
+ {
+   return grub_isdigit (c);
+@@ -63,19 +63,19 @@ isxdigit (int c)
+   return grub_isxdigit (c);
+ }
+ 
+-static inline int 
++static inline int
+ isprint (int c)
+ {
+   return grub_isprint (c);
+ }
+ 
+-static inline int 
++static inline int
+ iscntrl (int c)
+ {
+   return !grub_isprint (c);
+ }
+ 
+-static inline int 
++static inline int
+ isgraph (int c)
+ {
+   return grub_isprint (c) && !grub_isspace (c);
+@@ -87,13 +87,13 @@ isalnum (int c)
+   return grub_isalpha (c) || grub_isdigit (c);
+ }
+ 
+-static inline int 
++static inline int
+ ispunct (int c)
+ {
+   return grub_isprint (c) && !grub_isspace (c) && !isalnum (c);
+ }
+ 
+-static inline int 
++static inline int
+ isalpha (int c)
+ {
+   return grub_isalpha (c);
+diff --git a/grub-core/lib/posix_wrap/stdlib.h b/grub-core/lib/posix_wrap/stdlib.h
+index 7a8d385e9..148e9d94b 100644
+--- a/grub-core/lib/posix_wrap/stdlib.h
++++ b/grub-core/lib/posix_wrap/stdlib.h
+@@ -23,7 +23,7 @@
+ #include <grub/misc.h>
+ #include <grub/safemath.h>
+ 
+-static inline void 
++static inline void
+ free (void *ptr)
+ {
+   grub_free (ptr);
+diff --git a/grub-core/lib/posix_wrap/string.h b/grub-core/lib/posix_wrap/string.h
+index 7ae6eee97..1adb450b5 100644
+--- a/grub-core/lib/posix_wrap/string.h
++++ b/grub-core/lib/posix_wrap/string.h
+@@ -30,13 +30,13 @@ strlen (const char *s)
+   return grub_strlen (s);
+ }
+ 
+-static inline int 
++static inline int
+ strcmp (const char *s1, const char *s2)
+ {
+   return grub_strcmp (s1, s2);
+ }
+ 
+-static inline int 
++static inline int
+ strcasecmp (const char *s1, const char *s2)
+ {
+   return grub_strcasecmp (s1, s2);
+diff --git a/grub-core/lib/posix_wrap/wctype.h b/grub-core/lib/posix_wrap/wctype.h
+index 3771dc5cb..cc9faf554 100644
+--- a/grub-core/lib/posix_wrap/wctype.h
++++ b/grub-core/lib/posix_wrap/wctype.h
+@@ -37,7 +37,7 @@ static inline wctype_t
+ wctype (const char *name)
+ {
+   wctype_t i;
+-  static const char names[][10] = { "", 
++  static const char names[][10] = { "",
+ 				    "alnum", "cntrl", "lower",
+ 				    "space", "alpha", "digit",
+ 				    "print", "upper", "blank",
+diff --git a/grub-core/lib/powerpc/relocator.c b/grub-core/lib/powerpc/relocator.c
+index 8ffb8b686..15aeb0246 100644
+--- a/grub-core/lib/powerpc/relocator.c
++++ b/grub-core/lib/powerpc/relocator.c
+@@ -55,7 +55,7 @@ static void
+ write_reg (int regn, grub_uint32_t val, void **target)
+ {
+   /* lis r, val >> 16  */
+-  *(grub_uint32_t *) *target = 
++  *(grub_uint32_t *) *target =
+     ((0x3c00 | (regn << 5)) << 16) | (val >> 16);
+   *target = ((grub_uint32_t *) *target) + 1;
+   /* ori r, r, val & 0xffff. */
+@@ -99,7 +99,7 @@ grub_cpu_relocator_forward (void *ptr0, void *src, void *dest,
+   write_reg (8, (grub_uint32_t) src, &ptr);
+   write_reg (9, (grub_uint32_t) dest, &ptr);
+   write_reg (10, (grub_uint32_t) size, &ptr);
+-  grub_memcpy (ptr, &grub_relocator_forward_start, 
++  grub_memcpy (ptr, &grub_relocator_forward_start,
+ 	       RELOCATOR_SRC_SIZEOF (forward));
+ }
+ 
+diff --git a/grub-core/lib/priority_queue.c b/grub-core/lib/priority_queue.c
+index 7d5e7c05a..ba59dda79 100644
+--- a/grub-core/lib/priority_queue.c
++++ b/grub-core/lib/priority_queue.c
+@@ -139,7 +139,7 @@ void
+ grub_priority_queue_pop (grub_priority_queue_t pq)
+ {
+   grub_size_t p;
 -  
 +
-   if (mdn.dn.dn_type == DMU_OT_DSL_DIR)
+   swap (pq, 0, pq->used - 1);
+   pq->used--;
+   for (p = 0; left_child (p) < pq->used; )
+diff --git a/grub-core/lib/reed_solomon.c b/grub-core/lib/reed_solomon.c
+index 467305b46..82779a296 100644
+--- a/grub-core/lib/reed_solomon.c
++++ b/grub-core/lib/reed_solomon.c
+@@ -265,7 +265,7 @@ rs_recover (gf_single_t *mm, grub_size_t s, grub_size_t rs)
+       sigma[i] = 0;
+ 
+     gauss_solve (eqstat, rs2, rs2, sigma);
+-  } 
++  }
+ 
+   for (i = 0; i < (int) (rs + s); i++)
+     if (pol_evaluate (sigma, rs2 - 1, 255 - i) == gf_powx[i])
+@@ -338,7 +338,7 @@ encode_block (gf_single_t *ptr, grub_size_t s,
+       for (j = 0; j < ds; j++)
+ 	m[j] = ptr[SECTOR_SIZE * j + i];
+       rs_encode (m, ds, rr);
+-      for (j = 0; j < rr; j++)      
++      for (j = 0; j < rr; j++)
+ 	rptr[SECTOR_SIZE * j + i] = m[j + ds];
+       free (m);
+     }
+@@ -473,7 +473,7 @@ main (int argc, char **argv)
+ 
+   buf = xmalloc (s + rs + SECTOR_SIZE);
+   fread (buf, 1, s + rs, out);
+-  fclose (out);  
++  fclose (out);
+ #endif
+ #if 1
+   grub_memset (buf + 512 * 15, 0, 512);
+diff --git a/grub-core/lib/relocator.c b/grub-core/lib/relocator.c
+index f2c1944c2..68ef1289a 100644
+--- a/grub-core/lib/relocator.c
++++ b/grub-core/lib/relocator.c
+@@ -108,7 +108,7 @@ grub_relocator_new (void)
+   ret = grub_zalloc (sizeof (struct grub_relocator));
+   if (!ret)
+     return NULL;
+-    
++
+   ret->postchunks = ~(grub_phys_addr_t) 0;
+   ret->relocators_size = grub_relocator_jumper_size;
+   grub_dprintf ("relocator", "relocators_size=%lu\n",
+@@ -139,7 +139,7 @@ allocate_regstart (grub_phys_addr_t addr, grub_size_t size, grub_mm_region_t rb,
+   grub_mm_header_t new_header;
+   grub_mm_header_t hb = (grub_mm_header_t) (rb + 1);
+ 
+-#ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF  
++#ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF
+   grub_dprintf ("relocator", "ra = %p, rb = %p\n", regancestor, rb);
+ #endif
+   newreg_start = ALIGN_UP (newreg_raw_start, GRUB_MM_ALIGN);
+@@ -163,7 +163,7 @@ allocate_regstart (grub_phys_addr_t addr, grub_size_t size, grub_mm_region_t rb,
      {
-       headobj = grub_zfs_to_cpu64 (((dsl_dir_phys_t *) DN_BONUS (&mdn.dn))->dd_head_dataset_obj, mdn.endian);
-@@ -4012,28 +4012,28 @@ fill_fs_info (struct grub_dirhook_info *info,
-   err = make_mdn (&mdn, data);
-   if (err)
-     return err;
--  err = dnode_get (&mdn, MASTER_NODE_OBJ, DMU_OT_MASTER_NODE, 
-+  err = dnode_get (&mdn, MASTER_NODE_OBJ, DMU_OT_MASTER_NODE,
- 		   &dn, data);
-   if (err)
+       new_header = hb->next;
+       if (new_header == hb)
+-	new_header = (void *) (newreg_start + sizeof (*rb));	    
++	new_header = (void *) (newreg_start + sizeof (*rb));
+     }
+   {
+     struct grub_mm_header *newregfirst = rb->first;
+@@ -212,7 +212,7 @@ allocate_inreg (grub_phys_addr_t paddr, grub_size_t size,
+ 		(unsigned long) paddr, (unsigned long) size, hb, hbp,
+ 		rb, (unsigned long) vaddr);
+ #endif
+-    
++
+   if (ALIGN_UP (vaddr + size, GRUB_MM_ALIGN) + GRUB_MM_ALIGN
+       <= (grub_addr_t) (hb + hb->size))
      {
-       grub_dprintf ("zfs", "failed here\n");
-       return err;
+@@ -246,7 +246,7 @@ allocate_inreg (grub_phys_addr_t paddr, grub_size_t size,
+ 	}
+       else
+ 	foll = hb->next;
+-	
++
+       hbp->next = foll;
+       if (rb->first == hb)
+ 	{
+@@ -409,7 +409,7 @@ free_subchunk (const struct grub_relocator_subchunk *subchu)
+       }
+       break;
+ #endif
+-    }  
++    }
+ }
+ 
+ static int
+@@ -439,7 +439,7 @@ malloc_in_range (struct grub_relocator *rel,
+   if (end < start + size)
+     return 0;
+ 
+-  /* We have to avoid any allocations when filling scanline events. 
++  /* We have to avoid any allocations when filling scanline events.
+      Hence 2-stages.
+    */
+   for (r = grub_mm_base; r; r = r->next)
+@@ -527,7 +527,7 @@ malloc_in_range (struct grub_relocator *rel,
+     {
+ #ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF
+       grub_dprintf ("relocator", "Blocking at 0x%lx-0x%lx\n",
+-		    (unsigned long) r - r->pre_size, 
++		    (unsigned long) r - r->pre_size,
+ 		    (unsigned long) (r + 1) + r->size);
+ #endif
+       events[N].type = FIRMWARE_BLOCK_START;
+@@ -596,7 +596,7 @@ malloc_in_range (struct grub_relocator *rel,
+       p = pa->next;
+       if (p->magic == GRUB_MM_ALLOC_MAGIC)
+ 	continue;
+-      do 
++      do
+ 	{
+ 	  if (p->magic != GRUB_MM_FREE_MAGIC)
+ 	    grub_fatal ("%s:%d free magic broken at %p (0x%x)\n",
+@@ -654,12 +654,12 @@ malloc_in_range (struct grub_relocator *rel,
+       {
+ 	grub_memset (counter, 0, (1 + (1 << DIGITSORT_BITS)) * sizeof (counter[0]));
+ 	for (j = 0; j < N; j++)
+-	  counter[((events[j].pos >> (DIGITSORT_BITS * i)) 
++	  counter[((events[j].pos >> (DIGITSORT_BITS * i))
+ 		   & DIGITSORT_MASK) + 1]++;
+ 	for (j = 0; j <= DIGITSORT_MASK; j++)
+ 	  counter[j+1] += counter[j];
+ 	for (j = 0; j < N; j++)
+-	  eventt[counter[((events[j].pos >> (DIGITSORT_BITS * i)) 
++	  eventt[counter[((events[j].pos >> (DIGITSORT_BITS * i))
+ 			  & DIGITSORT_MASK)]++] = events[j];
+ 	t = eventt;
+ 	eventt = events;
+@@ -680,7 +680,7 @@ malloc_in_range (struct grub_relocator *rel,
+     const int nlefto = 0;
+ #endif
+     grub_addr_t starta = 0;
+-    for (j = from_low_priv ? 0 : N - 1; from_low_priv ? j < N : (j + 1); 
++    for (j = from_low_priv ? 0 : N - 1; from_low_priv ? j < N : (j + 1);
+ 	 from_low_priv ? j++ : j--)
+       {
+ 	int isinsidebefore, isinsideafter;
+@@ -734,7 +734,7 @@ malloc_in_range (struct grub_relocator *rel,
+ 	    nstarted--;
+ 	    break;
+ 	  }
+-	isinsideafter = (!ncollisions && (nstarted || ((nlefto || nstartedfw) 
++	isinsideafter = (!ncollisions && (nstarted || ((nlefto || nstartedfw)
+ 						       && !nblockfw)));
+ 	if (from_low_priv) {
+ 	  if (!isinsidebefore && isinsideafter)
+@@ -847,13 +847,13 @@ malloc_in_range (struct grub_relocator *rel,
+ 		      fend
+ 			= ALIGN_UP (alloc_end,
+ 				    GRUB_RELOCATOR_FIRMWARE_REQUESTS_QUANT);
+-#ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF  
++#ifdef DEBUG_RELOCATOR_NOMEM_DPRINTF
+ 		      grub_dprintf ("relocator", "requesting %lx-%lx\n",
+ 				    (unsigned long) fstart,
+ 				    (unsigned long) fend);
+ #endif
+ 		      /* The failure here can be very expensive.  */
+-		      if (!grub_relocator_firmware_alloc_region (fstart, 
++		      if (!grub_relocator_firmware_alloc_region (fstart,
+ 								 fend - fstart))
+ 			{
+ 			  if (from_low_priv)
+@@ -889,7 +889,7 @@ malloc_in_range (struct grub_relocator *rel,
+ 		nallocs++;
+ 	      }
+ 	  }
+-	  
++
+ 	switch (events[j].type)
+ 	  {
+ 	  case REG_BEG_START:
+@@ -1201,7 +1201,7 @@ malloc_in_range (struct grub_relocator *rel,
+ }
+ 
+ static void
+-adjust_limits (struct grub_relocator *rel, 
++adjust_limits (struct grub_relocator *rel,
+ 	       grub_phys_addr_t *min_addr, grub_phys_addr_t *max_addr,
+ 	       grub_phys_addr_t in_min, grub_phys_addr_t in_max)
+ {
+@@ -1296,9 +1296,9 @@ grub_relocator_alloc_chunk_addr (struct grub_relocator *rel,
+     {
+       if (rel->highestnonpostaddr < target + size)
+ 	rel->highestnonpostaddr = target + size;
+-      
++
+       if (rel->highestnonpostaddr < chunk->src + size)
+-	rel->highestnonpostaddr = chunk->src + size;  
++	rel->highestnonpostaddr = chunk->src + size;
+     }
+ 
+   grub_dprintf ("relocator", "relocators_size=%ld\n",
+@@ -1508,7 +1508,7 @@ grub_relocator_unload (struct grub_relocator *rel)
+   for (chunk = rel->chunks; chunk; chunk = next)
+     {
+       unsigned i;
+-      for (i = 0; i < chunk->nsubchunks; i++) 
++      for (i = 0; i < chunk->nsubchunks; i++)
+ 	free_subchunk (&chunk->subchunks[i]);
+       grub_unmap_memory (chunk->srcv, chunk->size);
+       next = chunk->next;
+@@ -1543,7 +1543,7 @@ grub_relocator_prepare_relocs (struct grub_relocator *rel, grub_addr_t addr,
+     *relsize = rel->relocators_size;
+ 
+   grub_dprintf ("relocator", "Relocs allocated at %p\n", movers_chunk.srcv);
+-  
++
+   {
+     unsigned i;
+     grub_size_t count[257];
+@@ -1555,7 +1555,7 @@ grub_relocator_prepare_relocs (struct grub_relocator *rel, grub_addr_t addr,
+         struct grub_relocator_chunk *chunk;
+ 	for (chunk = rel->chunks; chunk; chunk = chunk->next)
+ 	  {
+-	    grub_dprintf ("relocator", "chunk %p->%p, 0x%lx\n", 
++	    grub_dprintf ("relocator", "chunk %p->%p, 0x%lx\n",
+ 			  (void *) chunk->src, (void *) chunk->target,
+ 			  (unsigned long) chunk->size);
+ 	    nchunks++;
+@@ -1599,7 +1599,7 @@ grub_relocator_prepare_relocs (struct grub_relocator *rel, grub_addr_t addr,
+ 
+   for (j = 0; j < nchunks; j++)
+     {
+-      grub_dprintf ("relocator", "sorted chunk %p->%p, 0x%lx\n", 
++      grub_dprintf ("relocator", "sorted chunk %p->%p, 0x%lx\n",
+ 		    (void *) sorted[j].src, (void *) sorted[j].target,
+ 		    (unsigned long) sorted[j].size);
+       if (sorted[j].src < sorted[j].target)
+@@ -1641,7 +1641,7 @@ grub_mm_check_real (const char *file, int line)
+       p = pa->next;
+       if (p->magic == GRUB_MM_ALLOC_MAGIC)
+ 	continue;
+-      do 
++      do
+ 	{
+ 	  if ((grub_addr_t) p < (grub_addr_t) (r + 1)
+ 	      || (grub_addr_t) p >= (grub_addr_t) (r + 1) + r->size)
+diff --git a/grub-core/lib/syslinux_parse.c b/grub-core/lib/syslinux_parse.c
+index ff244d2e0..ae61a96dd 100644
+--- a/grub-core/lib/syslinux_parse.c
++++ b/grub-core/lib/syslinux_parse.c
+@@ -51,8 +51,8 @@ struct syslinux_menuentry
+   char hotkey;
+   int make_default;
+   struct syslinux_say *say;
+-  
+-  enum { KERNEL_NO_KERNEL, KERNEL_LINUX, KERNEL_CHAINLOADER, 
++
++  enum { KERNEL_NO_KERNEL, KERNEL_LINUX, KERNEL_CHAINLOADER,
+ 	 KERNEL_BIN, KERNEL_PXE, KERNEL_CHAINLOADER_BPB,
+ 	 KERNEL_COM32, KERNEL_COM, KERNEL_IMG, KERNEL_CONFIG, LOCALBOOT }
+     entry_type;
+@@ -170,7 +170,7 @@ print_num (struct output_buffer *outbuf, int n)
+ {
+   char buf[20];
+   grub_snprintf (buf, sizeof (buf), "%d", n);
+-  return print (outbuf, buf, grub_strlen (buf)); 
++  return print (outbuf, buf, grub_strlen (buf));
+ }
+ 
+ static grub_err_t
+@@ -233,7 +233,7 @@ kernel (const char *line, struct syslinux_menu *menu)
+ 
+   if (end - line >= 4 && grub_strcasecmp (end - 4, ".img") == 0)
+     menu->entries->entry_type = KERNEL_IMG;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -247,7 +247,7 @@ cmd_linux (const char *line, struct syslinux_menu *menu)
+   if (!menu->entries->kernel_file)
+     return grub_errno;
+   menu->entries->entry_type = KERNEL_LINUX;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -261,7 +261,7 @@ cmd_boot (const char *line, struct syslinux_menu *menu)
+   if (!menu->entries->kernel_file)
+     return grub_errno;
+   menu->entries->entry_type = KERNEL_CHAINLOADER;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -275,7 +275,7 @@ cmd_bss (const char *line, struct syslinux_menu *menu)
+   if (!menu->entries->kernel_file)
+     return grub_errno;
+   menu->entries->entry_type = KERNEL_CHAINLOADER_BPB;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -289,7 +289,7 @@ cmd_pxe (const char *line, struct syslinux_menu *menu)
+   if (!menu->entries->kernel_file)
+     return grub_errno;
+   menu->entries->entry_type = KERNEL_PXE;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -303,7 +303,7 @@ cmd_fdimage (const char *line, struct syslinux_menu *menu)
+   if (!menu->entries->kernel_file)
+     return grub_errno;
+   menu->entries->entry_type = KERNEL_IMG;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -317,7 +317,7 @@ cmd_comboot (const char *line, struct syslinux_menu *menu)
+   if (!menu->entries->kernel_file)
+     return grub_errno;
+   menu->entries->entry_type = KERNEL_COM;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -331,7 +331,7 @@ cmd_com32 (const char *line, struct syslinux_menu *menu)
+   if (!menu->entries->kernel_file)
+     return grub_errno;
+   menu->entries->entry_type = KERNEL_COM32;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -354,7 +354,7 @@ cmd_config (const char *line, struct syslinux_menu *menu)
+ 	return grub_errno;
+     }
+   menu->entries->entry_type = KERNEL_CONFIG;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -367,7 +367,7 @@ cmd_append (const char *line, struct syslinux_menu *menu)
+   menu->entries->append = grub_strdup (line);
+   if (!menu->entries->append)
+     return grub_errno;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -405,7 +405,7 @@ cmd_initrd (const char *line, struct syslinux_menu *menu)
+       while (*line == ',')
+ 	line++;
      }
 -  
 +
-   err = zap_lookup (&dn, ZFS_ROOT_OBJ, &objnum, data, 0);
-   if (err)
-     {
-       grub_dprintf ("zfs", "failed here\n");
-       return err;
-     }
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -415,7 +415,7 @@ cmd_default (const char *line, struct syslinux_menu *menu)
+   menu->def = grub_strdup (line);
+   if (!menu->def)
+     return grub_errno;
 -  
 +
-   err = dnode_get (&mdn, objnum, 0, &dn, data);
-   if (err)
-     {
-       grub_dprintf ("zfs", "failed here\n");
-       return err;
-     }
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -423,7 +423,7 @@ static grub_err_t
+ cmd_timeout (const char *line, struct syslinux_menu *menu)
+ {
+   menu->timeout = grub_strtoul (line, NULL, 0);
 -  
 +
-   if (dn.dn.dn_bonustype == DMU_OT_SA)
-     {
-       void *sahdrp;
-@@ -4119,15 +4119,15 @@ iterate_zap (const char *name, grub_uint64_t val, struct grub_zfs_dir_ctx *ctx)
-       info.mtime = grub_zfs_to_cpu64 (grub_get_unaligned64 ((char *) sahdrp + hdrsize + SA_MTIME_OFFSET), dn.endian);
-       info.case_insensitive = ctx->data->subvol.case_insensitive;
-     }
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -434,7 +434,7 @@ cmd_menudefault (const char *line __attribute__ ((unused)),
+   if (!menu->entries)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, "kernel without label");
+ 
+-  menu->entries->make_default = 1; 
++  menu->entries->make_default = 1;
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -457,7 +457,7 @@ cmd_localboot (const char *line,
+   if (!menu->entries->kernel_file)
+     return grub_errno;
+   menu->entries->entry_type = LOCALBOOT;
 -  
 +
-   if (dn.dn.dn_bonustype == DMU_OT_ZNODE)
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -485,7 +485,7 @@ cmd_extlabel (const char *line, struct syslinux_menu *menu)
+       *out++ = *in++;
+     }
+   *out = 0;
+-  
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -548,7 +548,7 @@ syslinux_parse (const char *filename,
+   ret = syslinux_parse_real (menu);
+   if (ret == GRUB_ERR_FILE_NOT_FOUND
+       || ret == GRUB_ERR_BAD_FILENAME)
 -    {	
 +    {
-       info.mtimeset = 1;
-       info.mtime = grub_zfs_to_cpu64 (((znode_phys_t *) DN_BONUS (&dn.dn))->zp_mtime[0],
- 				      dn.endian);
-     }
-   info.dir = (dn.dn.dn_type == DMU_OT_DIRECTORY_CONTENTS);
--  grub_dprintf ("zfs", "type=%d, name=%s\n", 
-+  grub_dprintf ("zfs", "type=%d, name=%s\n",
- 		(int)dn.dn.dn_type, (char *)name);
-   return ctx->hook (name, &info, ctx->hook_data);
+       grub_errno = ret = GRUB_ERR_NONE;
+       add_comment (menu, "# File ", 0);
+       add_comment (menu, nf, 0);
+@@ -765,7 +765,7 @@ syslinux_parse_real (struct syslinux_menu *menu)
  }
-@@ -4221,7 +4221,7 @@ grub_zfs_dir (grub_device_t device, const char *path,
  
-   if (isfs)
-     {
--      grub_uint64_t childobj, headobj; 
-+      grub_uint64_t childobj, headobj;
-       grub_uint64_t snapobj;
-       dnode_end_t dn;
-       struct grub_dirhook_info info;
-@@ -4249,7 +4249,7 @@ grub_zfs_dir (grub_device_t device, const char *path,
- 	}
- 
-       zap_iterate_u64 (&dn, iterate_zap_fs, data, &ctx);
--      
-+
-       err = dnode_get (&(data->mos), headobj, DMU_OT_DSL_DATASET, &dn, data);
-       if (err)
- 	{
-@@ -4291,8 +4291,8 @@ check_feature (const char *name, grub_uint64_t val,
-     return 0;
-   if (name[0] == 0)
-     return 0;
--  for (i = 0; spa_feature_names[i] != NULL; i++) 
--    if (grub_strcmp (name, spa_feature_names[i]) == 0) 
-+  for (i = 0; spa_feature_names[i] != NULL; i++)
-+    if (grub_strcmp (name, spa_feature_names[i]) == 0)
-       return 0;
-   return 1;
- }
-@@ -4305,7 +4305,7 @@ check_feature (const char *name, grub_uint64_t val,
-  *	0: Success.
-  *	errnum: Failure.
-  */
--	    	   
-+
  static grub_err_t
- check_mos_features(dnode_phys_t *mosmdn_phys,grub_zfs_endian_t endian,struct grub_zfs_data* data )
+-print_escaped (struct output_buffer *outbuf, 
++print_escaped (struct output_buffer *outbuf,
+ 	       const char *from, const char *to)
  {
-@@ -4330,7 +4330,7 @@ check_mos_features(dnode_phys_t *mosmdn_phys,grub_zfs_endian_t endian,struct gru
-   errnum = zap_lookup(&dn, DMU_POOL_FEATURES_FOR_READ, &objnum, data,0);
-   if (errnum != 0)
-     return errnum;
--  
+   const char *ptr;
+@@ -1040,7 +1040,7 @@ write_entry (struct output_buffer *outbuf,
+     case KERNEL_COM:
+       {
+ 	char *basename = NULL;
+-	
 +
-   errnum = dnode_get(&mosmdn, objnum, DMU_OTN_ZAP_METADATA, &dn, data);
-   if (errnum != 0)
-     return errnum;
-diff --git a/grub-core/fs/zfs/zfs_fletcher.c b/grub-core/fs/zfs/zfs_fletcher.c
-index 7d27b053d..ad3be6705 100644
---- a/grub-core/fs/zfs/zfs_fletcher.c
-+++ b/grub-core/fs/zfs/zfs_fletcher.c
-@@ -39,14 +39,14 @@
- #include <grub/zfs/dsl_dataset.h>
- 
- void
--fletcher_2(const void *buf, grub_uint64_t size, grub_zfs_endian_t endian, 
-+fletcher_2(const void *buf, grub_uint64_t size, grub_zfs_endian_t endian,
- 	   zio_cksum_t *zcp)
- {
-   const grub_uint64_t *ip = buf;
-   const grub_uint64_t *ipend = ip + (size / sizeof (grub_uint64_t));
-   grub_uint64_t a0, b0, a1, b1;
--  
--  for (a0 = b0 = a1 = b1 = 0; ip < ipend; ip += 2) 
-+
-+  for (a0 = b0 = a1 = b1 = 0; ip < ipend; ip += 2)
-     {
-       a0 += grub_zfs_to_cpu64 (ip[0], endian);
-       a1 += grub_zfs_to_cpu64 (ip[1], endian);
-@@ -61,14 +61,14 @@ fletcher_2(const void *buf, grub_uint64_t size, grub_zfs_endian_t endian,
- }
- 
- void
--fletcher_4 (const void *buf, grub_uint64_t size, grub_zfs_endian_t endian, 
-+fletcher_4 (const void *buf, grub_uint64_t size, grub_zfs_endian_t endian,
- 	    zio_cksum_t *zcp)
- {
-   const grub_uint32_t *ip = buf;
-   const grub_uint32_t *ipend = ip + (size / sizeof (grub_uint32_t));
-   grub_uint64_t a, b, c, d;
--  
--  for (a = b = c = d = 0; ip < ipend; ip++) 
-+
-+  for (a = b = c = d = 0; ip < ipend; ip++)
-     {
-       a += grub_zfs_to_cpu32 (ip[0], endian);;
-       b += a;
-diff --git a/grub-core/fs/zfs/zfs_sha256.c b/grub-core/fs/zfs/zfs_sha256.c
-index a181f076c..f042fa61a 100644
---- a/grub-core/fs/zfs/zfs_sha256.c
-+++ b/grub-core/fs/zfs/zfs_sha256.c
-@@ -116,23 +116,23 @@ zio_checksum_SHA256(const void *buf, grub_uint64_t size,
-   grub_uint8_t pad[128];
-   unsigned padsize = size & 63;
-   unsigned i;
--  
-+
-   for (i = 0; i < size - padsize; i += 64)
-     SHA256Transform(H, (grub_uint8_t *)buf + i);
--  
-+
-   for (i = 0; i < padsize; i++)
-     pad[i] = ((grub_uint8_t *)buf)[i];
--  
-+
-   for (pad[padsize++] = 0x80; (padsize & 63) != 56; padsize++)
-     pad[padsize] = 0;
--  
-+
-   for (i = 0; i < 8; i++)
-     pad[padsize++] = (size << 3) >> (56 - 8 * i);
--  
-+
-   for (i = 0; i < padsize && i <= 64; i += 64)
-     SHA256Transform(H, pad + i);
--  
--  zcp->zc_word[0] = grub_cpu_to_zfs64 ((grub_uint64_t)H[0] << 32 | H[1], 
-+
-+  zcp->zc_word[0] = grub_cpu_to_zfs64 ((grub_uint64_t)H[0] << 32 | H[1],
- 				       endian);
-   zcp->zc_word[1] = grub_cpu_to_zfs64 ((grub_uint64_t)H[2] << 32 | H[3],
- 				       endian);
-diff --git a/grub-core/fs/zfs/zfscrypt.c b/grub-core/fs/zfs/zfscrypt.c
-index de3b015f5..da30e9ab3 100644
---- a/grub-core/fs/zfs/zfscrypt.c
-+++ b/grub-core/fs/zfs/zfscrypt.c
-@@ -46,7 +46,7 @@
- GRUB_MOD_LICENSE ("GPLv3+");
- 
- /*
--  Mostly based on following article: 
-+  Mostly based on following article:
-   https://blogs.oracle.com/darren/entry/zfs_encryption_what_is_on
-  */
- 
-@@ -179,7 +179,7 @@ grub_gcm_mul (grub_uint8_t *a, const grub_uint8_t *b)
- 	grub_crypto_xor (res, res, bs, 16);
-       grub_gcm_mul_x (bs);
-     }
+ 	{
+ 	  char *ptr;
+ 	  for (ptr = curentry->kernel_file; *ptr; ptr++)
+@@ -1247,8 +1247,8 @@ write_entry (struct output_buffer *outbuf,
+ 	if (grub_strcasecmp (basename, "whichsys.c32") == 0)
+ 	  {
+ 	    grub_syslinux_flavour_t flavour = GRUB_SYSLINUX_ISOLINUX;
+-	    const char *flav[] = 
+-	      { 
++	    const char *flav[] =
++	      {
+ 		[GRUB_SYSLINUX_ISOLINUX] = "iso",
+ 		[GRUB_SYSLINUX_PXELINUX] = "pxe",
+ 		[GRUB_SYSLINUX_SYSLINUX] = "sys"
+@@ -1419,7 +1419,7 @@ free_menu (struct syslinux_menu *menu)
+ 	  grub_free (initrd->file);
+ 	  grub_free (initrd);
+ 	}
 - 
 +
-   grub_memcpy (a, res, 16);
- }
- 
-@@ -275,7 +275,7 @@ algo_decrypt (grub_crypto_cipher_handle_t cipher, grub_uint64_t algo,
- }
- 
- static grub_err_t
--grub_zfs_decrypt_real (grub_crypto_cipher_handle_t cipher, 
-+grub_zfs_decrypt_real (grub_crypto_cipher_handle_t cipher,
- 		       grub_uint64_t algo,
- 		       void *nonce,
- 		       char *buf, grub_size_t size,
-@@ -286,7 +286,7 @@ grub_zfs_decrypt_real (grub_crypto_cipher_handle_t cipher,
-   unsigned i;
-   grub_uint32_t sw[4];
-   gcry_err_code_t err;
--      
-+
-   grub_memcpy (sw, nonce, 16);
-   if (endian != GRUB_ZFS_BIG_ENDIAN)
-     for (i = 0; i < 4; i++)
-@@ -302,7 +302,7 @@ grub_zfs_decrypt_real (grub_crypto_cipher_handle_t cipher,
- 		      sw + 1, 3, 12);
-   if (err)
-     return grub_crypto_gcry_error (err);
--  
-+
-   for (i = 0; i < 3; i++)
-     if (grub_zfs_to_cpu32 (expected_mac[i], endian)
- 	!= grub_be_to_cpu32 (mac[i]))
-@@ -362,7 +362,7 @@ grub_zfs_load_key_real (const struct grub_zfs_key *key,
- 	  grub_crypto_cipher_close (cipher);
- 	  continue;
+       grub_free (entry->comments);
+       grub_free (entry->kernel_file);
+       grub_free (entry->label);
+@@ -1507,7 +1507,7 @@ config_file (struct output_buffer *outbuf,
+ 	  print_string ("\n");
  	}
--		    
+       for (curentry = lentry; curentry; curentry = curentry->prev)
+-	{      
++	{
+ 	  print_string ("menuentry ");
+ 	  err = print_escaped (outbuf,
+ 			       curentry->extlabel ? : curentry->label, NULL);
+diff --git a/grub-core/lib/xzembed/xz_dec_stream.c b/grub-core/lib/xzembed/xz_dec_stream.c
+index a29751e14..832d8af9a 100644
+--- a/grub-core/lib/xzembed/xz_dec_stream.c
++++ b/grub-core/lib/xzembed/xz_dec_stream.c
+@@ -381,7 +381,7 @@ static enum xz_ret hash_validate(struct xz_dec *s, struct xz_buf *b,
+ {
+ #ifndef GRUB_EMBED_DECOMPRESSOR
+ 	const gcry_md_spec_t *hash = crc32 ? s->crc32 : s->hash;
+-	void *hash_context = crc32 ? s->crc32_context 
++	void *hash_context = crc32 ? s->crc32_context
+ 		: s->hash_context;
+ 	if(!s->have_hash_value && hash
+ 		&& sizeof (s->hash_value) >= hash->mdlen)
+@@ -512,7 +512,7 @@ static enum xz_ret dec_stream_header(struct xz_dec *s)
+ 				kfree(s->crc32_context);
+ 				return XZ_MEMLIMIT_ERROR;
+ 			}
+-			
 +
-       err = grub_crypto_cipher_set_key (cipher, wrap_key_real,
- 					keylen);
-       if (err)
-@@ -371,7 +371,7 @@ grub_zfs_load_key_real (const struct grub_zfs_key *key,
- 	  grub_crypto_cipher_close (cipher);
- 	  continue;
- 	}
--      
+ 			s->index.hash.hash_context = kmalloc(s->hash->contextsize,
+ 							     GFP_KERNEL);
+ 			if (s->index.hash.hash_context == NULL)
+@@ -521,7 +521,7 @@ static enum xz_ret dec_stream_header(struct xz_dec *s)
+ 				kfree(s->crc32_context);
+ 				return XZ_MEMLIMIT_ERROR;
+ 			}
+-			
 +
-       err = algo_decrypt (cipher, algo, decrypted, key->unknown_purpose_key, 32,
- 			  mac, key->unknown_purpose_nonce, 2, 16);
-       if (err || (grub_crypto_memcmp (mac, key->unknown_purpose_key + 32, 16)
+ 			s->block.hash.hash_context = kmalloc(s->hash->contextsize, GFP_KERNEL);
+ 			if (s->block.hash.hash_context == NULL)
+ 			{
 -- 
 2.35.1
 
