@@ -1,66 +1,92 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nQ1eo-0001zj-0v
-	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:18 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52234)
+	id 1nQ5Cp-0001AA-HZ
+	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 05:30:39 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:43004)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eW-0001sa-Dd
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:43:07 -0500
-Received: from smtp26.services.sfr.fr ([93.17.128.192]:46158)
+ (Exim 4.90_1) (envelope-from <hdegoede@redhat.com>)
+ id 1nQ5Ca-00014f-8A
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 05:30:29 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:40459)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eQ-0005RB-CH
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:59 -0500
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw03vkmz1LQKdS",
- "contextId":"a18a40ab-72ed-42e7-a344-fbca68c1eb0c"}
-Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
- [89.156.196.228])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yw03vkmz1LQKdS;
- Fri,  4 Mar 2022 07:42:40 +0100 (CET)
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yw02vttz1LQKdR",
- "contextId":"743843eb-df2e-46cb-9fe9-d356ec4c6e01"}
-X-sfr-mailing: LEGIT
-X-sfr-spamrating: 40
-X-sfr-spam: not-spam
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=noos.fr; s=202006;
- t=1646376160; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=ym5xP3feEa
- rOVOJU7M25k7IBDwKtGGpKiOtyOFOdzls=; b=eu53xstrur9V+8xacazJWrKSAq3WvwdtLsmENP
- UfmGnGT0KlU9Ga6pK5EnBc0/4oA2Us2gp+/TDHdgzS9ZFqt3Rd4SOdOZUFIX8FKkMXkF0Ea0qySR
- 9Wn657qvkv6TJt0itQ8dxcrThrD7QIOTMsdhffcOkGp7i+ft7KlCSQASL+4VJvrSj7xlTmWSJnsr
- ey+q6fpFpfWZeMHrRNcXLlHbb+CceblLOEYIZq2tPXLL97HBC4ACSRaz67JJCp9Je58qckrY2FWY
- D9ULzkYP98U6+BHriFskeuh8cwcLqw88t18qTk1+h0b1oINeej40K45e85xs44Yw5sVl1ChkAVFA
- ==
-Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
- [89.156.196.228])
- by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yw02vttz1LQKdR;
- Fri,  4 Mar 2022 07:42:40 +0100 (CET)
-Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
- [89.156.196.228])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- (Authenticated sender: ehaouas@noos.fr)
- by msfrf2606.sfr.fr (SMTP Server) with ESMTPSA;
- Fri,  4 Mar 2022 07:42:40 +0100 (CET)
-Authentication-Results: sfr.fr; auth=pass (LOGIN) smtp.auth=ehaouas@noos.fr
-From: Elyes Haouas <ehaouas@noos.fr>
-To: grub-devel@gnu.org
-Cc: Elyes Haouas <ehaouas@noos.fr>
-Subject: [PATCH 14/21] osdep: Remove trailing whitespaces
-Date: Fri,  4 Mar 2022 07:42:08 +0100
-Message-Id: <20220304064215.2474-14-ehaouas@noos.fr>
-X-Mailer: git-send-email 2.35.1
-In-Reply-To: <20220304064215.2474-1-ehaouas@noos.fr>
-References: <20220304064215.2474-1-ehaouas@noos.fr>
+ (Exim 4.90_1) (envelope-from <hdegoede@redhat.com>)
+ id 1nQ5CX-0001Nf-KZ
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 05:30:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1646389819;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=5tD73wwwAQiImZglhX43REfs0YUTt2ixNexV1faYpME=;
+ b=cDbNNxUffUxeOqShv7l0j2Ug2BbFbd2aZ58cEc0kbh4+LEl/q4tRRBZE/VfC1heriYvqQA
+ CZjzUBePhG2A6z1o3fvCNtXM+icCLsTmNuFOHDi73vO36N9NoF16dEXRTtsSrZASVnMNQP
+ ajl7A6s/27KUlwBiLbt0GXI+nljEbKI=
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com
+ [209.85.218.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-205-bAjHgnSqNJiwK8UHzsro3Q-1; Fri, 04 Mar 2022 05:30:16 -0500
+X-MC-Unique: bAjHgnSqNJiwK8UHzsro3Q-1
+Received: by mail-ej1-f71.google.com with SMTP id
+ ey18-20020a1709070b9200b006da9614af58so2163539ejc.10
+ for <grub-devel@gnu.org>; Fri, 04 Mar 2022 02:30:16 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
+ :content-language:to:cc:references:from:in-reply-to
+ :content-transfer-encoding;
+ bh=5tD73wwwAQiImZglhX43REfs0YUTt2ixNexV1faYpME=;
+ b=ED/0MeSCjL6Io2xw83DzDwMBZjb0MFd/27PSjXP7Q9SdA2BFfeXvifVHlsHd7c/XrD
+ SjkkoWTJu8pnqt3m5Rt8WyuXU1R1Xy+QFD1RlWO7mpbT2HaXDOznUfx3ui0wmMcrBFCO
+ SY3wIZZm/Zhszgnms/nwcm21k9FoEJXTgtFzYSX4TQ1/PGS5Mib0BjCtl7SgjAoxSdAl
+ 7yn2tjxE9YSAOTsc24tgfJ/9KjDHyWl8kllPlWRWlkAE2fe/+mXo3JK+qF64UDunje6Y
+ DJpZVLRVVFZJVU4yic/argUcJExp/+Rx4ihdo2DGsNgDZX8xP+FbUL7Cj2reRy7XhkjW
+ 7oVg==
+X-Gm-Message-State: AOAM530F0QIH5aVkdE3ZEomtqbmRJ0ybQAPQt6Hel5Vrtw0mNPhvrr2a
+ g+i5mth3pzWa+Tcil1yy0+N4KjTxm571N+zHUqr4MzjIvASHqKP6FcPV9ePWd7wQAr/CoP1Cjb5
+ qpOeUvbLTDSo=
+X-Received: by 2002:a17:907:608b:b0:6da:8fa8:27e8 with SMTP id
+ ht11-20020a170907608b00b006da8fa827e8mr5794242ejc.168.1646389815391; 
+ Fri, 04 Mar 2022 02:30:15 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJziXAwbICDRhrefgkW1tPYH4MbR/BcEbk49q2dc2QGZWsmyntj7wpXEE68MEEdyXtptx5qG0g==
+X-Received: by 2002:a17:907:608b:b0:6da:8fa8:27e8 with SMTP id
+ ht11-20020a170907608b00b006da8fa827e8mr5794227ejc.168.1646389815105; 
+ Fri, 04 Mar 2022 02:30:15 -0800 (PST)
+Received: from ?IPV6:2001:1c00:c1e:bf00:1db8:22d3:1bc9:8ca1?
+ (2001-1c00-0c1e-bf00-1db8-22d3-1bc9-8ca1.cable.dynamic.v6.ziggo.nl.
+ [2001:1c00:c1e:bf00:1db8:22d3:1bc9:8ca1])
+ by smtp.gmail.com with ESMTPSA id
+ v7-20020a056402348700b00415b38e920bsm1880238edc.95.2022.03.04.02.30.14
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 04 Mar 2022 02:30:14 -0800 (PST)
+Message-ID: <00756ad7-23a2-df56-f05d-e851989d2791@redhat.com>
+Date: Fri, 4 Mar 2022 11:30:13 +0100
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=93.17.128.192; envelope-from=ehaouas@noos.fr;
- helo=smtp26.services.sfr.fr
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.4.0
+Subject: Re: [PATCH 1/2] EFI: console: Do not set colorstate until the first
+ text output
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Robbie Harwood <rharwood@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>, grub-devel@gnu.org
+References: <20220128114349.87480-1-hdegoede@redhat.com>
+From: Hans de Goede <hdegoede@redhat.com>
+In-Reply-To: <20220128114349.87480-1-hdegoede@redhat.com>
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=hdegoede@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=hdegoede@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -28
+X-Spam_score: -2.9
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -74,514 +100,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Mar 2022 06:43:10 -0000
+X-List-Received-Date: Fri, 04 Mar 2022 10:30:31 -0000
 
-Signed-off-by: Elyes Haouas <ehaouas@noos.fr>
----
- grub-core/osdep/aros/getroot.c       |  2 +-
- grub-core/osdep/aros/hostdisk.c      |  2 +-
- grub-core/osdep/basic/compress.c     |  6 +++---
- grub-core/osdep/basic/platform.c     |  2 +-
- grub-core/osdep/bsd/getroot.c        |  2 +-
- grub-core/osdep/devmapper/hostdisk.c |  2 +-
- grub-core/osdep/freebsd/getroot.c    | 10 +++++-----
- grub-core/osdep/haiku/getroot.c      |  2 +-
- grub-core/osdep/haiku/hostdisk.c     |  2 +-
- grub-core/osdep/linux/blocklist.c    |  2 +-
- grub-core/osdep/linux/getroot.c      |  8 ++++----
- grub-core/osdep/unix/compress.c      |  6 +++---
- grub-core/osdep/unix/cputime.c       |  2 +-
- grub-core/osdep/unix/exec.c          |  2 +-
- grub-core/osdep/unix/getroot.c       |  6 +++---
- grub-core/osdep/unix/platform.c      |  6 +++---
- grub-core/osdep/unix/relpath.c       |  2 +-
- grub-core/osdep/windows/getroot.c    | 10 +++++-----
- grub-core/osdep/windows/hostdisk.c   |  8 ++++----
- grub-core/osdep/windows/init.c       |  2 +-
- grub-core/osdep/windows/password.c   |  4 ++--
- grub-core/osdep/windows/platform.c   |  4 ++--
- 22 files changed, 46 insertions(+), 46 deletions(-)
+Hi Daniel,
 
-diff --git a/grub-core/osdep/aros/getroot.c b/grub-core/osdep/aros/getroot.c
-index a27df9eb9..aff6dc53e 100644
---- a/grub-core/osdep/aros/getroot.c
-+++ b/grub-core/osdep/aros/getroot.c
-@@ -193,7 +193,7 @@ grub_guess_root_devices (const char *path)
- 
-   os_dev = xmalloc (2 * sizeof (os_dev[0]));
-   sz = strlen (nm);
--  
-+
-   os_dev[0] = xmalloc (sz + 4);
-   os_dev[0][0] = '/';
-   os_dev[0][1] = '/';
-diff --git a/grub-core/osdep/aros/hostdisk.c b/grub-core/osdep/aros/hostdisk.c
-index 3b2c9de24..6f83b3a89 100644
---- a/grub-core/osdep/aros/hostdisk.c
-+++ b/grub-core/osdep/aros/hostdisk.c
-@@ -572,7 +572,7 @@ get_temp_name (void)
-   static int ctr = 0;
-   char *t;
-   struct stat st;
--  
-+
-   while (1)
-     {
-       t = xasprintf ("T:grub.%d.%d.%d.%d", (int) getpid (), (int) getppid (),
-diff --git a/grub-core/osdep/basic/compress.c b/grub-core/osdep/basic/compress.c
-index 9794640e8..dbca2906d 100644
---- a/grub-core/osdep/basic/compress.c
-+++ b/grub-core/osdep/basic/compress.c
-@@ -2,19 +2,19 @@
- #include <grub/util/install.h>
- #include <grub/util/misc.h>
- 
--int 
-+int
- grub_install_compress_gzip (const char *src, const char *dest)
- {
-   grub_util_error (_("no compression is available for your platform"));
- }
- 
--int 
-+int
- grub_install_compress_xz (const char *src, const char *dest)
- {
-   grub_util_error (_("no compression is available for your platform"));
- }
- 
--int 
-+int
- grub_install_compress_lzop (const char *src, const char *dest)
- {
-   grub_util_error (_("no compression is available for your platform"));
-diff --git a/grub-core/osdep/basic/platform.c b/grub-core/osdep/basic/platform.c
-index a7dafd85a..68813de9a 100644
---- a/grub-core/osdep/basic/platform.c
-+++ b/grub-core/osdep/basic/platform.c
-@@ -26,7 +26,7 @@ grub_install_get_default_arm_platform (void)
- 
- const char *
- grub_install_get_default_x86_platform (void)
--{ 
-+{
-   return "i386-pc";
- }
- 
-diff --git a/grub-core/osdep/bsd/getroot.c b/grub-core/osdep/bsd/getroot.c
-index dbc6a2f2a..8793d1e30 100644
---- a/grub-core/osdep/bsd/getroot.c
-+++ b/grub-core/osdep/bsd/getroot.c
-@@ -193,7 +193,7 @@ grub_util_find_partition_start_os (const char *dev)
-     p_index = dev[strlen(dev) - 1] - 'a';
-   else
-     p_index = -1;
--  
-+
-   if (p_index >= label.d_npartitions || p_index < 0)
-     {
-       grub_error (GRUB_ERR_BAD_DEVICE,
-diff --git a/grub-core/osdep/devmapper/hostdisk.c b/grub-core/osdep/devmapper/hostdisk.c
-index c8053728b..f98ecc53c 100644
---- a/grub-core/osdep/devmapper/hostdisk.c
-+++ b/grub-core/osdep/devmapper/hostdisk.c
-@@ -122,7 +122,7 @@ grub_util_get_dm_node_linear_info (dev_t dev,
-       dmt = dm_task_create(DM_DEVICE_TABLE);
-       if (!dmt)
- 	break;
--      
-+
-       if (! (dm_task_set_major_minor (dmt, major, minor, 0)))
- 	{
- 	  dm_task_destroy (dmt);
-diff --git a/grub-core/osdep/freebsd/getroot.c b/grub-core/osdep/freebsd/getroot.c
-index b1e824495..2ff6bfa36 100644
---- a/grub-core/osdep/freebsd/getroot.c
-+++ b/grub-core/osdep/freebsd/getroot.c
-@@ -85,7 +85,7 @@ grub_util_get_geom_abstraction (const char *dev)
-     {
-       struct ggeom *geom;
-       LIST_FOREACH (geom, &class->lg_geom, lg_geom)
--	{ 
-+	{
- 	  struct gprovider *provider;
- 	  LIST_FOREACH (provider, &geom->lg_provider, lg_provider)
- 	    if (strcmp (provider->lg_name, name) == 0)
-@@ -167,7 +167,7 @@ grub_util_pull_device_os (const char *os_dev,
- 	  {
- 	    struct ggeom *geom;
- 	    LIST_FOREACH (geom, &class->lg_geom, lg_geom)
--	      { 
-+	      {
- 		struct gprovider *provider;
- 		LIST_FOREACH (provider, &geom->lg_provider, lg_provider)
- 		  if (strcmp (provider->lg_name, name) == 0)
-@@ -261,7 +261,7 @@ grub_util_get_grub_dev_os (const char *os_dev)
- 	  {
- 	    struct ggeom *geom;
- 	    LIST_FOREACH (geom, &class->lg_geom, lg_geom)
--	      { 
-+	      {
- 		struct gprovider *provider;
- 		LIST_FOREACH (provider, &geom->lg_provider, lg_provider)
- 		  if (strcmp (provider->lg_name, name) == 0)
-@@ -289,7 +289,7 @@ grub_util_get_grub_dev_os (const char *os_dev)
-       }
-       break;
- 
--    default:  
-+    default:
-       break;
-     }
- 
-@@ -325,7 +325,7 @@ grub_util_follow_gpart_up (const char *name, grub_disk_addr_t *off_out, char **n
-     grub_util_error ("%s", _("couldn't find geom `part' class"));
- 
-   LIST_FOREACH (geom, &class->lg_geom, lg_geom)
--    { 
-+    {
-       struct gprovider *provider;
-       LIST_FOREACH (provider, &geom->lg_provider, lg_provider)
- 	if (strcmp (provider->lg_name, name) == 0)
-diff --git a/grub-core/osdep/haiku/getroot.c b/grub-core/osdep/haiku/getroot.c
-index 4e123c090..85ca2f5b9 100644
---- a/grub-core/osdep/haiku/getroot.c
-+++ b/grub-core/osdep/haiku/getroot.c
-@@ -66,7 +66,7 @@ grub_util_find_partition_start_os (const char *dev)
-   if (ioctl (fd, B_GET_GEOMETRY, &geo, sizeof (geo)) < 0)
-     return 0;
-   ret /= geo.bytes_per_sector ? : 512;
--  close (fd);  
-+  close (fd);
-   return ret;
- }
- 
-diff --git a/grub-core/osdep/haiku/hostdisk.c b/grub-core/osdep/haiku/hostdisk.c
-index 562353956..62d4d5b4c 100644
---- a/grub-core/osdep/haiku/hostdisk.c
-+++ b/grub-core/osdep/haiku/hostdisk.c
-@@ -52,7 +52,7 @@ grub_util_get_fd_size_os (grub_util_fd_t fd,
- {
-   device_geometry part;
-   unsigned lg;
--  if (ioctl (fd, B_GET_GEOMETRY, &part, sizeof (part)) < 0)  
-+  if (ioctl (fd, B_GET_GEOMETRY, &part, sizeof (part)) < 0)
-     return -1;
-   for (lg = 0; (1 << lg) < part.bytes_per_sector; lg++);
-   if (log_secsize)
-diff --git a/grub-core/osdep/linux/blocklist.c b/grub-core/osdep/linux/blocklist.c
-index c77d6085c..2efee2c2a 100644
---- a/grub-core/osdep/linux/blocklist.c
-+++ b/grub-core/osdep/linux/blocklist.c
-@@ -95,7 +95,7 @@ grub_install_get_blocklist (grub_device_t root_dev,
- 	  if (ioctl (fd, FIBMAP, &blk) < 0)
- 	    grub_util_error (_("can't retrieve blocklists: %s"),
- 			     strerror (errno));
--	    
-+
- 	  rest = core_size - ((i * mul) << GRUB_DISK_SECTOR_BITS);
- 	  if (rest <= 0)
- 	    break;
-diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroot.c
-index df422c6d8..9cf037ec2 100644
---- a/grub-core/osdep/linux/getroot.c
-+++ b/grub-core/osdep/linux/getroot.c
-@@ -278,12 +278,12 @@ get_btrfs_fs_prefix (const char *mount_path)
-   char *ret = NULL;
- 
-   fd = open (mount_path, O_RDONLY);
--	  
-+
-   if (fd < 0)
-     return NULL;
-   memset (&args, 0, sizeof(args));
-   args.objectid = GRUB_BTRFS_TREE_ROOT_OBJECTID;
--  
-+
-   if (ioctl (fd, BTRFS_IOC_INO_LOOKUP, &args) < 0)
-     goto fail;
-   tree_id = args.treeid;
-@@ -620,7 +620,7 @@ get_mdadm_uuid (const char *os_dev)
-       if (strncmp (buf, "MD_UUID=", sizeof ("MD_UUID=") - 1) == 0)
- 	{
- 	  char *name_start, *ptri, *ptro;
--	  
-+
- 	  free (name);
- 	  name_start = buf + sizeof ("MD_UUID=") - 1;
- 	  ptro = name = xmalloc (strlen (name_start) + 1);
-@@ -708,7 +708,7 @@ grub_util_is_imsm (const char *os_dev)
- 		       sizeof ("MD_METADATA=imsm") - 1) == 0)
- 	    {
- 	      is_imsm = 1;
--	      grub_util_info ("%s is imsm", dev);	      
-+	      grub_util_info ("%s is imsm", dev);
- 	      break;
- 	    }
- 	}
-diff --git a/grub-core/osdep/unix/compress.c b/grub-core/osdep/unix/compress.c
-index dee56207f..a6e40086b 100644
---- a/grub-core/osdep/unix/compress.c
-+++ b/grub-core/osdep/unix/compress.c
-@@ -19,21 +19,21 @@
- #include <grub/emu/exec.h>
- #include <grub/util/install.h>
- 
--int 
-+int
- grub_install_compress_gzip (const char *src, const char *dest)
- {
-   return grub_util_exec_redirect ((const char * []) { "gzip", "--best",
- 	"--stdout", NULL }, src, dest);
- }
- 
--int 
-+int
- grub_install_compress_xz (const char *src, const char *dest)
- {
-   return grub_util_exec_redirect ((const char * []) { "xz",
- 	"--lzma2=dict=128KiB", "--check=none", "--stdout", NULL }, src, dest);
- }
- 
--int 
-+int
- grub_install_compress_lzop (const char *src, const char *dest)
- {
-   return grub_util_exec_redirect ((const char * []) { "lzop", "-9",  "-c",
-diff --git a/grub-core/osdep/unix/cputime.c b/grub-core/osdep/unix/cputime.c
-index cff359a3b..7a8cbfd6b 100644
---- a/grub-core/osdep/unix/cputime.c
-+++ b/grub-core/osdep/unix/cputime.c
-@@ -17,6 +17,6 @@ grub_util_get_cpu_time_ms (void)
- 	sc_clk_tck = 1000;
-     }
- 
--  times (&tm); 
-+  times (&tm);
-   return (tm.tms_utime * 1000ULL) / sc_clk_tck;
- }
-diff --git a/grub-core/osdep/unix/exec.c b/grub-core/osdep/unix/exec.c
-index e8db9202f..c44ff3360 100644
---- a/grub-core/osdep/unix/exec.c
-+++ b/grub-core/osdep/unix/exec.c
-@@ -88,7 +88,7 @@ grub_util_exec_redirect_all (const char *const *argv, const char *stdin_file,
-     {
-       int fd;
-       /* Child.  */
--      
-+
-       /* Close fd's.  */
- #ifdef GRUB_UTIL
-       grub_util_devmapper_cleanup ();
-diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.c
-index 74f69116d..f70c499bb 100644
---- a/grub-core/osdep/unix/getroot.c
-+++ b/grub-core/osdep/unix/getroot.c
-@@ -257,7 +257,7 @@ grub_util_find_root_devices_from_poolname (char *poolname)
-       ret = getline (&line, &len, fp);
-       if (ret == -1)
- 	break;
--	
-+
-       if (sscanf (line, " %s %256s %256s %256s %256s %256s",
- 		  name, state, readlen, writelen, cksum, notes) >= 5)
- 	switch (st)
-@@ -305,7 +305,7 @@ grub_util_find_root_devices_from_poolname (char *poolname)
- 	      }
- 	    break;
- 	  }
--	
-+
-       free (line);
-     }
- 
-@@ -449,7 +449,7 @@ grub_find_device (const char *dir, dev_t dev)
- 
- 	  cwd = xgetcwd ();
- 	  res = xmalloc (strlen (cwd) + strlen (ent->d_name) + 3);
--	  sprintf (res, 
-+	  sprintf (res,
- #if defined(__NetBSD__) || defined(__OpenBSD__)
- 		   /* Convert this block device to its character (raw) device.  */
- 		   "%s/r%s",
-diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platform.c
-index 55b8f4016..de712211c 100644
---- a/grub-core/osdep/unix/platform.c
-+++ b/grub-core/osdep/unix/platform.c
-@@ -164,13 +164,13 @@ grub_install_register_efi (grub_device_t efidir_grub_dev,
-     ret = grub_util_exec ((const char * []){ "efibootmgr", "-q",
- 	  "-c", "-d", efidir_disk,
- 	  "-p", efidir_part_str, "-w",
--	  "-L", efi_distributor, "-l", 
-+	  "-L", efi_distributor, "-l",
- 	  efifile_path, NULL });
-   else
-     ret = grub_util_exec ((const char * []){ "efibootmgr",
- 	  "-c", "-d", efidir_disk,
- 	  "-p", efidir_part_str, "-w",
--	  "-L", efi_distributor, "-l", 
-+	  "-L", efi_distributor, "-l",
- 	  efifile_path, NULL });
-   free (efidir_part_str);
-   return ret;
-@@ -235,7 +235,7 @@ grub_install_sgi_setup (const char *install_device,
- 			const char *imgfile, const char *destname)
- {
-   grub_util_exec ((const char * []){ "dvhtool", "-d",
--	install_device, "--unix-to-vh", 
-+	install_device, "--unix-to-vh",
- 	imgfile, destname, NULL });
-   grub_util_warn ("%s", _("You will have to set `SystemPartition' and `OSLoader' manually."));
- }
-diff --git a/grub-core/osdep/unix/relpath.c b/grub-core/osdep/unix/relpath.c
-index f719950fd..f8430481e 100644
---- a/grub-core/osdep/unix/relpath.c
-+++ b/grub-core/osdep/unix/relpath.c
-@@ -128,7 +128,7 @@ grub_make_system_path_relative_to_its_root (const char *path)
-   free (buf);
-   buf3 = xstrdup (buf2 + offset);
-   buf2[offset] = 0;
--  
-+
-   free (buf2);
- 
-   /* Remove trailing slashes, return empty string if root directory.  */
-diff --git a/grub-core/osdep/windows/getroot.c b/grub-core/osdep/windows/getroot.c
-index eada663b2..73c912664 100644
---- a/grub-core/osdep/windows/getroot.c
-+++ b/grub-core/osdep/windows/getroot.c
-@@ -119,16 +119,16 @@ grub_guess_root_devices (const char *dir)
-     {
-       free (dirwindows);
-       grub_util_info ("can't get volume path name: %d", (int) GetLastError ());
--      return 0;      
-+      return 0;
-     }
- 
-   if (!mntpointwindows[0])
-     {
-       free (dirwindows);
-       free (mntpointwindows);
--      return 0;      
-+      return 0;
-     }
--  
-+
-   for (ptr = mntpointwindows; *ptr; ptr++);
-   if (*(ptr - 1) != '\\')
-     {
-@@ -255,7 +255,7 @@ grub_util_part_to_disk (const char *os_dev,
-       free (name);
-       return ret;
-     }
--  
-+
-   CloseHandle (hd);
- 
-   *is_part = 1;
-@@ -323,7 +323,7 @@ grub_util_find_partition_start_os (const char *os_dev)
-       free (name);
-       return 0;
-     }
--  
-+
-   CloseHandle (hd);
-   free (name);
-   return exts.Extents[0].StartingOffset.QuadPart / 512;
-diff --git a/grub-core/osdep/windows/hostdisk.c b/grub-core/osdep/windows/hostdisk.c
-index 0be327394..428d81466 100644
---- a/grub-core/osdep/windows/hostdisk.c
-+++ b/grub-core/osdep/windows/hostdisk.c
-@@ -351,7 +351,7 @@ grub_canonicalize_file_name (const char *path)
-     return NULL;
-   ret = grub_util_tchar_to_utf8 (windows_path);
-   free (windows_path);
-- 
-+
-   return ret;
- }
- 
-@@ -359,7 +359,7 @@ void
- grub_util_mkdir (const char *dir)
- {
-   LPTSTR windows_name;
--      
-+
-   windows_name = grub_util_get_windows_path (dir);
-   CreateDirectory (windows_name, NULL);
-   free (windows_name);
-@@ -522,7 +522,7 @@ get_temp_name (void)
- 	*ptr++ = '0' + r;
-       else
- 	*ptr++ = 'a' + (r - 10);
--    }  
-+    }
-   *ptr = '\0';
- 
-   return grub_util_tchar_to_utf8 (rt);
-@@ -606,7 +606,7 @@ grub_util_get_mtime (const char *path)
-   us_ul.LowPart = attr.ftLastWriteTime.dwLowDateTime;
-   us_ul.HighPart = attr.ftLastWriteTime.dwHighDateTime;
- 
--  return (us_ul.QuadPart / 10000000) 
-+  return (us_ul.QuadPart / 10000000)
-     - 86400ULL * 365 * (1970 - 1601)
-     - 86400ULL * ((1970 - 1601) / 4) + 86400ULL * ((1970 - 1601) / 100);
- }
-diff --git a/grub-core/osdep/windows/init.c b/grub-core/osdep/windows/init.c
-index 6297de632..155a3e514 100644
---- a/grub-core/osdep/windows/init.c
-+++ b/grub-core/osdep/windows/init.c
-@@ -164,7 +164,7 @@ grub_util_host_init (int *argc __attribute__ ((unused)),
-   *argv = xcalloc (*argc + 1, sizeof (argv[0]));
- 
-   for (i = 0; i < *argc; i++)
--    (*argv)[i] = grub_util_tchar_to_utf8 (targv[i]); 
-+    (*argv)[i] = grub_util_tchar_to_utf8 (targv[i]);
-   (*argv)[i] = NULL;
- #else
- #error "Unsupported TCHAR size"
-diff --git a/grub-core/osdep/windows/password.c b/grub-core/osdep/windows/password.c
-index 1d3af0c2c..a98c7f9ad 100644
---- a/grub-core/osdep/windows/password.c
-+++ b/grub-core/osdep/windows/password.c
-@@ -29,12 +29,12 @@
- int
- grub_password_get (char buf[], unsigned buf_size)
- {
--  HANDLE hStdin = GetStdHandle (STD_INPUT_HANDLE); 
-+  HANDLE hStdin = GetStdHandle (STD_INPUT_HANDLE);
-   DWORD mode = 0;
-   char *ptr;
- 
-   grub_refresh ();
--  
-+
-   GetConsoleMode (hStdin, &mode);
-   SetConsoleMode (hStdin, mode & (~ENABLE_ECHO_INPUT));
- 
-diff --git a/grub-core/osdep/windows/platform.c b/grub-core/osdep/windows/platform.c
-index 253f8d101..d24fbd37e 100644
---- a/grub-core/osdep/windows/platform.c
-+++ b/grub-core/osdep/windows/platform.c
-@@ -104,14 +104,14 @@ get_platform (void)
-     {
-       platform = PLAT_BIOS;
-       return;
--    }    
-+    }
-   platform = PLAT_EFI;
-   return;
- }
- 
- const char *
- grub_install_get_default_x86_platform (void)
--{ 
-+{
-   SYSTEM_INFO si;
- 
-   get_platform ();
--- 
-2.35.1
+On 1/28/22 12:43, Hans de Goede wrote:
+> GRUB_MOD_INIT(normal) does an unconditional:
+> 
+> grub_env_set ("color_normal", "light-gray/black");
+> 
+> which triggers a grub_term_setcolorstate() call. The original version
+> of the "efi/console: Do not set text-mode until we actually need it" patch:
+> https://lists.gnu.org/archive/html/grub-devel/2018-03/msg00125.html
+> 
+> Protected against this by caching the requested state in
+> grub_console_setcolorstate () and then only applying it when the first
+> text output actually happens. During refactoring to move the
+> grub_console_setcolorstate () up higher in the grub-core/term/efi/console.c
+> file the code to cache the color-state + bail early was accidentally
+> dropped.
+> 
+> Restore the cache the color-state + bail early behavior from the original.
+> 
+> Cc: Javier Martinez Canillas <javierm@redhat.com>
+> Fixes: 2d7c3abd871f ("efi/console: Do not set text-mode until we actually need it")
+> Signed-off-by: Hans de Goede <hdegoede@redhat.com>
+
+What is the status of this series? It has been well over a month and both
+patches have received 2 Reviewed-by-s and no other comments:
+
+Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+Reviewed-by: Robbie Harwood <rharwood@redhat.com>
+
+Regards,
+
+Hans
+
+
+
+> ---
+>  grub-core/term/efi/console.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
+> index 2f1ae85ba..c44b2ac31 100644
+> --- a/grub-core/term/efi/console.c
+> +++ b/grub-core/term/efi/console.c
+> @@ -82,6 +82,16 @@ grub_console_setcolorstate (struct grub_term_output *term
+>  {
+>    grub_efi_simple_text_output_interface_t *o;
+>  
+> +  if (grub_efi_is_finished || text_mode != GRUB_TEXT_MODE_AVAILABLE)
+> +    {
+> +      /*
+> +       * Cache colorstate changes before the first text-output, this avoids
+> +       * "color_normal" environment writes causing a switch to textmode.
+> +       */
+> +      text_colorstate = state;
+> +      return;
+> +    }
+> +
+>    if (grub_efi_is_finished)
+>      return;
+>  
 
 
