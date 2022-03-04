@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nQ1eK-0001l9-5b
-	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:48 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52060)
+	id 1nQ1eS-0001rn-En
+	for mharc-grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:56 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52070)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eG-0001jE-VZ
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:45 -0500
-Received: from smtp26.services.sfr.fr ([93.17.128.192]:28546)
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eJ-0001kT-12
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:47 -0500
+Received: from smtp26.services.sfr.fr ([93.17.128.192]:26529)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eC-0005QD-VN
- for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:44 -0500
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvy5R84z1LQKdP",
- "contextId":"4bdd4f69-223f-47c9-95a4-8fc892a1bbc7"}
+ (Exim 4.90_1) (envelope-from <ehaouas@noos.fr>) id 1nQ1eF-0005Qf-2n
+ for grub-devel@gnu.org; Fri, 04 Mar 2022 01:42:46 -0500
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvz3kdvz1LQKdQ",
+ "contextId":"d45448d3-3f56-48d0-98e0-c7be9a070e55"}
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yvy5R84z1LQKdP;
- Fri,  4 Mar 2022 07:42:38 +0100 (CET)
-X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvy4LwXz1LQKcv",
- "contextId":"c063931b-a1bd-43f5-931e-69e48112ce37"}
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTPS id 4K8yvz3kdvz1LQKdQ;
+ Fri,  4 Mar 2022 07:42:39 +0100 (CET)
+X-mail-filterd: {"version":"1.3.4", "queueID":"4K8yvz2Ymjz1LQKcv",
+ "contextId":"7fbd2c88-28e1-4cf5-b060-3c1779c1ab3f"}
 X-sfr-mailing: LEGIT
 X-sfr-spamrating: 40
 X-sfr-spam: not-spam
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=noos.fr; s=202006;
- t=1646376158; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=UA5uRQfw43
- 4Q+9IvxUrKRCrnVU3O+1arr+HevsVDXSU=; b=DVp+XthPpXEcd9bRnYLKWTC6XY6CNVwROSqr3y
- fqZ/SIj76+H32mr+HgZDwKcRgTvPVJjYppgN9+IVwZIEGYeR5knYqjekl5mxkKxIEjMib3OMlbc2
- yFFp1Gb+i5WvH5s4kuqmTpkBvhkV5LQm6DGBU5yu5gm/9QD5aD5t0DZxRBDUoKNoEk+1dDOO/umB
- Sz/H4V1nErkupNZ04wasdQiykBo6LfdKa23tHs6NxgnHbNVFLzxXVASf3wxisDmTgzyJ+fNKDcSw
- lXy40r5gJ9YEBxRmN9xI8IjuYDJG9MoZdP42A9/3t5uSLEclgdr1qroKFOaG9cga666azGvbpigg
+ t=1646376159; h=From:To:Cc:Subject:Date:In-Reply-To:References; bh=tW2RSNpT50
+ o7ZuLMz8KdLGvHNwKgVE9LVy9xdEgY/gY=; b=CgGNf8TdAJtVT0k3S+fizG45j0YpCMjOp7Tlsx
+ fBaUe6gSUhqd/6hgvfoxTKf+EoVaJIXFrcLOeXIjBEwrWLROMW3dlLNs/CMnNUi3abFwvAwW5ajZ
+ X8F0n/Uv1wOgVvS3UI1oZfoAR1oOh5Tkcdgvc6u5N/k9fpuskSdtDk6SCp8giq5vBOtV6F4yGseI
+ FckP86cZ4C4MeNbvsRedKvKm81c5hX9glTYMICsiJ4h8uJfaET+5DJu0tHr3bpdzGBGL9ajX3WNf
+ ro/4lBiY3geE4cp+7d9+5tS+IszID1bjoeN9xbPBghLAIT/jN4x2GyFHl4b+2g1KNuS39G0XM6Ig
  ==
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
- by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yvy4LwXz1LQKcv;
- Fri,  4 Mar 2022 07:42:38 +0100 (CET)
+ by msfrf2606.sfr.fr (SMTP Server) with ESMTP id 4K8yvz2Ymjz1LQKcv;
+ Fri,  4 Mar 2022 07:42:39 +0100 (CET)
 Received: from debian.numericable.fr (89-156-196-228.rev.numericable.fr
  [89.156.196.228])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
  (Authenticated sender: ehaouas@noos.fr)
  by msfrf2606.sfr.fr (SMTP Server) with ESMTPSA;
- Fri,  4 Mar 2022 07:42:38 +0100 (CET)
+ Fri,  4 Mar 2022 07:42:39 +0100 (CET)
 Authentication-Results: sfr.fr; auth=pass (LOGIN) smtp.auth=ehaouas@noos.fr
 From: Elyes Haouas <ehaouas@noos.fr>
 To: grub-devel@gnu.org
 Cc: Elyes Haouas <ehaouas@noos.fr>
-Subject: [PATCH 09/21] kern: Remove trailing whitespaces
-Date: Fri,  4 Mar 2022 07:42:03 +0100
-Message-Id: <20220304064215.2474-9-ehaouas@noos.fr>
+Subject: [PATCH 11/21] loader: Remove trailing whitespaces
+Date: Fri,  4 Mar 2022 07:42:05 +0100
+Message-Id: <20220304064215.2474-11-ehaouas@noos.fr>
 X-Mailer: git-send-email 2.35.1
 In-Reply-To: <20220304064215.2474-1-ehaouas@noos.fr>
 References: <20220304064215.2474-1-ehaouas@noos.fr>
@@ -74,677 +74,1026 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Mar 2022 06:42:45 -0000
+X-List-Received-Date: Fri, 04 Mar 2022 06:42:48 -0000
 
 Signed-off-by: Elyes Haouas <ehaouas@noos.fr>
 ---
- grub-core/kern/acpi.c                | 2 +-
- grub-core/kern/arm/efi/init.c        | 2 +-
- grub-core/kern/arm64/dl.c            | 2 +-
- grub-core/kern/arm64/dl_helper.c     | 4 ++--
- grub-core/kern/command.c             | 2 +-
- grub-core/kern/coreboot/cbtable.c    | 2 +-
- grub-core/kern/device.c              | 2 +-
- grub-core/kern/disk.c                | 6 +++---
- grub-core/kern/dl.c                  | 2 +-
- grub-core/kern/efi/efi.c             | 2 +-
- grub-core/kern/efi/init.c            | 2 +-
- grub-core/kern/efi/mm.c              | 2 +-
- grub-core/kern/emu/hostdisk.c        | 2 +-
- grub-core/kern/emu/hostfs.c          | 2 +-
- grub-core/kern/emu/main.c            | 2 +-
- grub-core/kern/emu/misc.c            | 8 ++++----
- grub-core/kern/env.c                 | 4 ++--
- grub-core/kern/file.c                | 4 ++--
- grub-core/kern/i386/coreboot/init.c  | 2 +-
- grub-core/kern/i386/pc/mmap.c        | 8 ++++----
- grub-core/kern/i386/qemu/init.c      | 4 ++--
- grub-core/kern/ia64/dl_helper.c      | 6 +++---
- grub-core/kern/ieee1275/ieee1275.c   | 2 +-
- grub-core/kern/ieee1275/init.c       | 6 +++---
- grub-core/kern/ieee1275/openfw.c     | 2 +-
- grub-core/kern/main.c                | 4 ++--
- grub-core/kern/mips/dl.c             | 8 ++++----
- grub-core/kern/mips/loongson/init.c  | 6 +++---
- grub-core/kern/mips/qemu_mips/init.c | 4 ++--
- grub-core/kern/misc.c                | 4 ++--
- grub-core/kern/mm.c                  | 4 ++--
- grub-core/kern/partition.c           | 2 +-
- grub-core/kern/powerpc/dl.c          | 8 ++++----
- 33 files changed, 61 insertions(+), 61 deletions(-)
+ grub-core/loader/arm/linux.c                 |  2 +-
+ grub-core/loader/efi/appleloader.c           |  2 +-
+ grub-core/loader/i386/bsd.c                  | 26 ++++++++--------
+ grub-core/loader/i386/bsdXX.c                | 10 +++---
+ grub-core/loader/i386/coreboot/chainloader.c |  2 +-
+ grub-core/loader/i386/linux.c                |  8 ++---
+ grub-core/loader/i386/multiboot_mbi.c        | 32 ++++++++++----------
+ grub-core/loader/i386/pc/chainloader.c       |  6 ++--
+ grub-core/loader/i386/pc/freedos.c           |  4 +--
+ grub-core/loader/i386/pc/linux.c             |  2 +-
+ grub-core/loader/i386/pc/ntldr.c             |  4 +--
+ grub-core/loader/i386/pc/plan9.c             | 10 +++---
+ grub-core/loader/i386/pc/pxechainloader.c    |  4 +--
+ grub-core/loader/i386/pc/truecrypt.c         |  4 +--
+ grub-core/loader/i386/xnu.c                  |  6 ++--
+ grub-core/loader/ia64/efi/linux.c            | 28 ++++++++---------
+ grub-core/loader/linux.c                     |  2 +-
+ grub-core/loader/lzss.c                      |  2 +-
+ grub-core/loader/mips/linux.c                |  8 ++---
+ grub-core/loader/multiboot.c                 |  2 +-
+ grub-core/loader/multiboot_elfxx.c           |  8 ++---
+ grub-core/loader/multiboot_mbi2.c            | 30 +++++++++---------
+ grub-core/loader/xnu.c                       | 10 +++---
+ 23 files changed, 106 insertions(+), 106 deletions(-)
 
-diff --git a/grub-core/kern/acpi.c b/grub-core/kern/acpi.c
-index 5746ac00c..70898ddcd 100644
---- a/grub-core/kern/acpi.c
-+++ b/grub-core/kern/acpi.c
-@@ -1,4 +1,4 @@
--/* 
-+/*
-  *  GRUB  --  GRand Unified Bootloader
-  *  Copyright (C) 2012  Free Software Foundation, Inc.
-  *
-diff --git a/grub-core/kern/arm/efi/init.c b/grub-core/kern/arm/efi/init.c
-index 40c3b467f..7fcf91bf4 100644
---- a/grub-core/kern/arm/efi/init.c
-+++ b/grub-core/kern/arm/efi/init.c
-@@ -34,7 +34,7 @@ grub_efi_get_time_ms (void)
-   return tmr;
- }
+diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
+index ed23dc71e..30b366601 100644
+--- a/grub-core/loader/arm/linux.c
++++ b/grub-core/loader/arm/linux.c
+@@ -452,7 +452,7 @@ load_dtb (grub_file_t dtb, int size)
  
--static void 
-+static void
- increment_timer (grub_efi_event_t event __attribute__ ((unused)),
- 		 void *context __attribute__ ((unused)))
- {
-diff --git a/grub-core/kern/arm64/dl.c b/grub-core/kern/arm64/dl.c
-index 512e5a80b..a2b5789a9 100644
---- a/grub-core/kern/arm64/dl.c
-+++ b/grub-core/kern/arm64/dl.c
-@@ -49,7 +49,7 @@ grub_arch_dl_check_header (void *ehdr)
- #pragma GCC diagnostic ignored "-Wcast-align"
+   grub_fdt_set_totalsize (new_fdt, size);
+   current_fdt = new_fdt;
+-  /* 
++  /*
+    * We've successfully loaded an FDT, so any machine type passed
+    * from firmware is now obsolete.
+    */
+diff --git a/grub-core/loader/efi/appleloader.c b/grub-core/loader/efi/appleloader.c
+index 74888c463..fc89e23bd 100644
+--- a/grub-core/loader/efi/appleloader.c
++++ b/grub-core/loader/efi/appleloader.c
+@@ -126,7 +126,7 @@ static struct piwg_full_device_path devpath_6 = MAKE_PIWG_PATH (0xffcc4000,
+ static struct piwg_full_device_path devpath_7 = MAKE_PIWG_PATH (0xff981000,
+ 								0xffc8ffff);
  
- /*
-- * Unified function for both REL and RELA 
-+ * Unified function for both REL and RELA
-  */
- grub_err_t
- grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
-diff --git a/grub-core/kern/arm64/dl_helper.c b/grub-core/kern/arm64/dl_helper.c
-index e00c198db..cf7d432a3 100644
---- a/grub-core/kern/arm64/dl_helper.c
-+++ b/grub-core/kern/arm64/dl_helper.c
-@@ -69,9 +69,9 @@ grub_arm64_set_hi21 (grub_uint32_t *place, grub_int64_t offset)
-   grub_uint32_t val;
+-/* mid-2012 MBP retina (MacBookPro10,1) */ 
++/* mid-2012 MBP retina (MacBookPro10,1) */
+ static struct piwg_full_device_path devpath_8 = MAKE_PIWG_PATH (0xff990000,
+ 								0xffb2ffff);
  
-   offset >>= 12;
--  
-+
-   val = ((offset & 3) << 29) | (((offset >> 2) & 0x7ffff) << 5);
--  
-+
-   *place &= insmask;
-   *place |= grub_cpu_to_le32 (val) & ~insmask;
- }
-diff --git a/grub-core/kern/command.c b/grub-core/kern/command.c
-index 4aabcd4b5..5812e131c 100644
---- a/grub-core/kern/command.c
-+++ b/grub-core/kern/command.c
-@@ -46,7 +46,7 @@ grub_register_command_prio (const char *name,
+diff --git a/grub-core/loader/i386/bsd.c b/grub-core/loader/i386/bsd.c
+index 5f3290ce1..6c324ca30 100644
+--- a/grub-core/loader/i386/bsd.c
++++ b/grub-core/loader/i386/bsd.c
+@@ -135,7 +135,7 @@ static const struct grub_arg_option openbsd_opts[] =
+     {"single", 's', 0, N_("Boot into single mode."), 0, 0},
+     {"kdb", 'd', 0, N_("Enter in KDB on boot."), 0, 0},
+     {"root", 'r', 0, N_("Set root device."), "wdXY", ARG_TYPE_STRING},
+-    {"serial", 'h', GRUB_ARG_OPTION_OPTIONAL, 
++    {"serial", 'h', GRUB_ARG_OPTION_OPTIONAL,
+      N_("Use serial console."),
+      /* TRANSLATORS: "com" is static and not to be translated. It refers to
+ 	serial ports e.g. com1.
+@@ -168,7 +168,7 @@ static const struct grub_arg_option netbsd_opts[] =
+     {"debug", 'x', 0, N_("Boot with debug messages."), 0, 0},
+     {"silent", 'z', 0, N_("Suppress normal output (warnings remain)."), 0, 0},
+     {"root", 'r', 0, N_("Set root device."), N_("DEVICE"), ARG_TYPE_STRING},
+-    {"serial", 'h', GRUB_ARG_OPTION_OPTIONAL, 
++    {"serial", 'h', GRUB_ARG_OPTION_OPTIONAL,
+      N_("Use serial console."),
+      /* TRANSLATORS: "com" is static and not to be translated. It refers to
+ 	serial ports e.g. com1.
+@@ -231,7 +231,7 @@ grub_bsd_add_meta_ptr (grub_uint32_t type, void **ptr, grub_uint32_t len)
+   newtag->next = NULL;
+   *ptr = newtag->data;
  
-   cmd->flags = 0;
-   cmd->prio = prio;
--    
-+
-   for (p = &grub_command_list, q = *p; q; p = &(q->next), q = q->next)
+-  if (kernel_type == KERNEL_TYPE_FREEBSD 
++  if (kernel_type == KERNEL_TYPE_FREEBSD
+       && type == (FREEBSD_MODINFO_METADATA | FREEBSD_MODINFOMD_SMAP))
      {
-       int r;
-diff --git a/grub-core/kern/coreboot/cbtable.c b/grub-core/kern/coreboot/cbtable.c
-index aec63dbd1..b6d0801c1 100644
---- a/grub-core/kern/coreboot/cbtable.c
-+++ b/grub-core/kern/coreboot/cbtable.c
-@@ -62,7 +62,7 @@ signature_found:
-        {
-          table_header = (grub_linuxbios_table_header_t) (grub_addr_t)
-            *(grub_uint64_t *) (table_item + 1);
--         goto signature_found;   
-+         goto signature_found;
-        }
-       if (hook (table_item, hook_data))
-        return 1;
-diff --git a/grub-core/kern/device.c b/grub-core/kern/device.c
-index 73b8ecc0c..92ce8a75e 100644
---- a/grub-core/kern/device.c
-+++ b/grub-core/kern/device.c
-@@ -56,7 +56,7 @@ grub_device_open (const char *name)
-   if (grub_net_open && grub_errno == GRUB_ERR_UNKNOWN_DEVICE)
+       struct bsd_tag *p;
+@@ -435,7 +435,7 @@ grub_freebsd_add_meta_module (const char *filename, const char *type,
      {
-       grub_errno = GRUB_ERR_NONE;
--      dev->net = grub_net_open (name); 
-+      dev->net = grub_net_open (name);
+       grub_uint64_t addr64 = addr, size64 = size;
+       if (grub_bsd_add_meta (FREEBSD_MODINFO_TYPE, type, grub_strlen (type) + 1)
+-	  || grub_bsd_add_meta (FREEBSD_MODINFO_ADDR, &addr64, sizeof (addr64)) 
++	  || grub_bsd_add_meta (FREEBSD_MODINFO_ADDR, &addr64, sizeof (addr64))
+ 	  || grub_bsd_add_meta (FREEBSD_MODINFO_SIZE, &size64, sizeof (size64)))
+ 	return grub_errno;
      }
- 
-   if (dev->net)
-diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
-index e1b0e073e..3a42c007b 100644
---- a/grub-core/kern/disk.c
-+++ b/grub-core/kern/disk.c
-@@ -376,7 +376,7 @@ grub_disk_read_small_real (grub_disk_t disk, grub_disk_addr_t sector,
-     tmp_buf = grub_malloc (num << disk->log_sector_size);
-     if (!tmp_buf)
-       return grub_errno;
--    
-+
-     if ((disk->dev->disk_read) (disk, transform_sector (disk, aligned_sector),
- 				num, tmp_buf))
-       {
-@@ -490,7 +490,7 @@ grub_disk_read (grub_disk_t disk, grub_disk_addr_t sector,
- 					buf);
- 	  if (err)
- 	    return err;
--	  
-+
- 	  for (i = 0; i < agglomerate; i ++)
- 	    grub_disk_cache_store (disk->dev->id, disk->id,
- 				   sector + (i << GRUB_DISK_CACHE_BITS),
-@@ -505,7 +505,7 @@ grub_disk_read (grub_disk_t disk, grub_disk_addr_t sector,
- 
- 	  sector += agglomerate << GRUB_DISK_CACHE_BITS;
- 	  size -= agglomerate << (GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS);
--	  buf = (char *) buf 
-+	  buf = (char *) buf
- 	    + (agglomerate << (GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS));
- 	}
- 
-diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
-index 6a52de168..b1d3a103e 100644
---- a/grub-core/kern/dl.c
-+++ b/grub-core/kern/dl.c
-@@ -483,7 +483,7 @@ grub_dl_resolve_name (grub_dl_t mod, Elf_Ehdr *e)
-   s = grub_dl_find_section (e, ".modname");
-   if (!s)
-     return grub_error (GRUB_ERR_BAD_MODULE, "no module name found");
--  
-+
-   mod->name = grub_strdup ((char *) e + s->sh_offset);
-   if (! mod->name)
-     return grub_errno;
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 18858c327..40434ee9d 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -219,7 +219,7 @@ grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
- 
-   r = grub_efi_system_table->runtime_services;
- 
--  status = efi_call_5 (r->set_variable, var16, guid, 
-+  status = efi_call_5 (r->set_variable, var16, guid,
- 		       (GRUB_EFI_VARIABLE_NON_VOLATILE
- 			| GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
- 			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS),
-diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-index 7facacf09..26ed07bb8 100644
---- a/grub-core/kern/efi/init.c
-+++ b/grub-core/kern/efi/init.c
-@@ -111,7 +111,7 @@ grub_efi_init (void)
-   grub_efidisk_init ();
- }
- 
--void (*grub_efi_net_config) (grub_efi_handle_t hnd, 
-+void (*grub_efi_net_config) (grub_efi_handle_t hnd,
- 			     char **device,
- 			     char **path);
- 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 9838fb2f5..d8e411454 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -522,7 +522,7 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
- 
-       addr = grub_efi_allocate_pages_real (start, pages,
- 					   GRUB_EFI_ALLOCATE_ADDRESS,
--					   GRUB_EFI_LOADER_CODE);      
-+					   GRUB_EFI_LOADER_CODE);
-       if (! addr)
- 	grub_fatal ("cannot allocate conventional memory %p with %u pages",
- 		    (void *) ((grub_addr_t) start),
-diff --git a/grub-core/kern/emu/hostdisk.c b/grub-core/kern/emu/hostdisk.c
-index d975265b2..0e6eebdc8 100644
---- a/grub-core/kern/emu/hostdisk.c
-+++ b/grub-core/kern/emu/hostdisk.c
-@@ -538,7 +538,7 @@ read_device_map (const char *dev_map)
-       map[drive].device = grub_canonicalize_file_name (p);
-       if (! map[drive].device)
- 	map[drive].device = xstrdup (p);
--      
-+
-       if (!map[drive].drive)
- 	{
- 	  char c;
-diff --git a/grub-core/kern/emu/hostfs.c b/grub-core/kern/emu/hostfs.c
-index cb532105e..ccbe13f98 100644
---- a/grub-core/kern/emu/hostfs.c
-+++ b/grub-core/kern/emu/hostfs.c
-@@ -122,7 +122,7 @@ grub_hostfs_open (struct grub_file *file, const char *name)
-       return grub_errno;
-     }
- 
--  data->f = f;  
-+  data->f = f;
- 
-   file->data = data;
- 
-diff --git a/grub-core/kern/emu/main.c b/grub-core/kern/emu/main.c
-index 425bb9603..c01bfe093 100644
---- a/grub-core/kern/emu/main.c
-+++ b/grub-core/kern/emu/main.c
-@@ -194,7 +194,7 @@ int
- main (int argc, char *argv[])
- {
-   struct arguments arguments =
--    { 
-+    {
-       .dev_map = DEFAULT_DEVICE_MAP,
-       .hold = 0,
-       .mem_disk = 0,
-diff --git a/grub-core/kern/emu/misc.c b/grub-core/kern/emu/misc.c
-index dfd8a8ec4..d0e7a107e 100644
---- a/grub-core/kern/emu/misc.c
-+++ b/grub-core/kern/emu/misc.c
-@@ -135,16 +135,16 @@ xstrdup (const char *str)
- #if !defined (GRUB_MKFONT) && !defined (GRUB_BUILD)
- char *
- xasprintf (const char *fmt, ...)
--{ 
-+{
-   va_list ap;
-   char *result;
--  
-+
-   va_start (ap, fmt);
-   result = grub_xvasprintf (fmt, ap);
-   va_end (ap);
-   if (!result)
-     grub_util_error ("%s", _("out of memory"));
--  
-+
-   return result;
- }
- #endif
-@@ -180,7 +180,7 @@ grub_util_get_image_size (const char *path)
-     grub_util_error (_("cannot open `%s': %s"), path, strerror (errno));
- 
-   fseeko (f, 0, SEEK_END);
--  
-+
-   sz = ftello (f);
-   if (sz < 0)
-     grub_util_error (_("cannot open `%s': %s"), path, strerror (errno));
-diff --git a/grub-core/kern/env.c b/grub-core/kern/env.c
-index c40862642..10e08ad76 100644
---- a/grub-core/kern/env.c
-+++ b/grub-core/kern/env.c
-@@ -226,12 +226,12 @@ grub_env_export (const char *name)
-   if (! var)
-     {
-       grub_err_t err;
--      
-+
-       err = grub_env_set (name, "");
+@@ -633,7 +633,7 @@ grub_freebsd_boot (void)
+       err = grub_bsd_add_meta (FREEBSD_MODINFO_END, 0, 0);
        if (err)
  	return err;
-       var = grub_env_find (name);
--    }    
-+    }
-   var->global = 1;
+-      
++
+       tag_buf_len = 0;
+       for (tag = tags; tag; tag = tag->next)
+ 	tag_buf_len = ALIGN_VAR (tag_buf_len
+@@ -678,7 +678,7 @@ grub_freebsd_boot (void)
+     {
+       grub_uint8_t *p_tag = p;
+       struct bsd_tag *tag;
+-      
++
+       for (tag = tags; tag; tag = tag->next)
+ 	{
+ 	  struct freebsd_tag_header *head
+@@ -842,7 +842,7 @@ grub_openbsd_boot (void)
+     if (regs.edx == 0x20494350)
+       {
+ 	struct grub_openbsd_bootarg_pcibios pcibios;
+-	
++
+ 	pcibios.characteristics = regs.eax & 0xff;
+ 	pcibios.revision = regs.ebx & 0xffff;
+ 	pcibios.pm_entry = regs.edi;
+@@ -1500,7 +1500,7 @@ grub_bsd_load (int argc, char *argv[])
+ fail:
+ 
+   if (grub_errno != GRUB_ERR_NONE)
+-    grub_dl_unref (my_mod);	
++    grub_dl_unref (my_mod);
+ 
+   return grub_errno;
+ }
+@@ -1658,7 +1658,7 @@ grub_cmd_openbsd (grub_extcmd_context_t ctxt, int argc, char *argv[])
+ 			       "only com0-com3 are supported");
+ 	  if (*ptr == ',')
+ 	    {
+-	      ptr++; 
++	      ptr++;
+ 	      speed = grub_strtoul (ptr, &ptr, 0);
+ 	      if (grub_errno)
+ 		return grub_errno;
+@@ -1668,7 +1668,7 @@ grub_cmd_openbsd (grub_extcmd_context_t ctxt, int argc, char *argv[])
+       serial.device = (GRUB_OPENBSD_COM_MAJOR << 8) | port;
+       serial.speed = speed;
+       serial.addr = grub_ns8250_hw_get_port (port);
+-	  
++
+       grub_bsd_add_meta (OPENBSD_BOOTARG_CONSOLE, &serial, sizeof (serial));
+       bootflags |= OPENBSD_RB_SERCONS;
+     }
+@@ -1755,7 +1755,7 @@ grub_cmd_netbsd (grub_extcmd_context_t ctxt, int argc, char *argv[])
+ 	      if (grub_memcmp (ptr, "com", sizeof ("com") - 1) == 0)
+ 		{
+ 		  ptr += sizeof ("com") - 1;
+-		  serial.addr 
++		  serial.addr
+ 		    = grub_ns8250_hw_get_port (grub_strtoul (ptr, &ptr, 0));
+ 		}
+ 	      else
+@@ -1925,7 +1925,7 @@ grub_cmd_freebsd_module (grub_command_t cmd __attribute__ ((unused)),
+ 
+   {
+     grub_relocator_chunk_t ch;
+-    err = grub_relocator_alloc_chunk_addr (relocator, &ch, kern_end, 
++    err = grub_relocator_alloc_chunk_addr (relocator, &ch, kern_end,
+ 					   file->size);
+     if (err)
+       goto fail;
+@@ -1976,7 +1976,7 @@ grub_netbsd_module_load (char *filename, grub_uint32_t type)
+ 
+   {
+     grub_relocator_chunk_t ch;
+-    err = grub_relocator_alloc_chunk_addr (relocator, &ch, kern_end, 
++    err = grub_relocator_alloc_chunk_addr (relocator, &ch, kern_end,
+ 					   file->size);
+     if (err)
+       goto fail;
+diff --git a/grub-core/loader/i386/bsdXX.c b/grub-core/loader/i386/bsdXX.c
+index a8d8bf7da..e4f4aa365 100644
+--- a/grub-core/loader/i386/bsdXX.c
++++ b/grub-core/loader/i386/bsdXX.c
+@@ -151,7 +151,7 @@ SUFFIX (grub_freebsd_load_elfmodule_obj) (struct grub_relocator *relocator,
+ 				      argc - 1, argv + 1, module,
+ 				      curload - module);
+   if (! err)
+-    err = grub_bsd_add_meta (FREEBSD_MODINFO_METADATA 
++    err = grub_bsd_add_meta (FREEBSD_MODINFO_METADATA
+ 			     | FREEBSD_MODINFOMD_ELFHDR,
+ 			     &e, sizeof (e));
+   if (! err)
+@@ -479,7 +479,7 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
+   symtab.esyms = symtarget + chunk_size;
+ 
+   curload = sym_chunk;
+-  
++
+   e2 = (Elf_Ehdr *) curload;
+   grub_memcpy (curload, &e, sizeof (e));
+   e2->e_phoff = 0;
+@@ -539,7 +539,7 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
+       goto out;
+     }
+ 
+-  err = grub_bsd_add_meta (NETBSD_BTINFO_SYMTAB, 
++  err = grub_bsd_add_meta (NETBSD_BTINFO_SYMTAB,
+ 			   &symtab,
+ 			   sizeof (symtab));
+ out:
+@@ -566,7 +566,7 @@ SUFFIX(grub_openbsd_find_ramdisk) (grub_file_t file,
+     Elf_Ehdr e;
+     Elf_Shdr *s;
+     char *shdr = NULL;
+-    
++
+     err = read_headers (file, filename, &e, &shdr);
+     if (err)
+       {
+@@ -588,7 +588,7 @@ SUFFIX(grub_openbsd_find_ramdisk) (grub_file_t file,
+     symsize = s->sh_size;
+     symentsize = s->sh_entsize;
+     symoff = s->sh_offset;
+-    
++
+     s = (Elf_Shdr *) (shdr + e.e_shentsize * s->sh_link);
+     stroff = s->sh_offset;
+     strsize = s->sh_size;
+diff --git a/grub-core/loader/i386/coreboot/chainloader.c b/grub-core/loader/i386/coreboot/chainloader.c
+index 0a19ebb9c..4a5179806 100644
+--- a/grub-core/loader/i386/coreboot/chainloader.c
++++ b/grub-core/loader/i386/coreboot/chainloader.c
+@@ -461,7 +461,7 @@ grub_cmd_chain (grub_command_t cmd __attribute__ ((unused)),
+ 			   "payload is too short");
+       return grub_errno;
+     }
+-      
++
+   switch (head)
+     {
+     case ELFMAG0 | (ELFMAG1 << 8) | (ELFMAG2 << 16) | (ELFMAG3 << 24):
+diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+index 9f74a96b1..c5984d4b2 100644
+--- a/grub-core/loader/i386/linux.c
++++ b/grub-core/loader/i386/linux.c
+@@ -286,7 +286,7 @@ grub_linux_setup_video (struct linux_kernel_params *params)
+ 	  params->lfb_size >>= 16;
+ 	  params->have_vga = GRUB_VIDEO_LINUX_TYPE_VESA;
+ 	  break;
+-	
++
+ 	case GRUB_VIDEO_DRIVER_EFI_UGA:
+ 	case GRUB_VIDEO_DRIVER_EFI_GOP:
+ 	  params->have_vga = GRUB_VIDEO_LINUX_TYPE_EFIFB;
+@@ -591,9 +591,9 @@ grub_linux_boot (void)
+ 					 &efi_desc_size, &efi_desc_version);
+     if (err)
+       return err;
+-    
++
+     /* Note that no boot services are available from here.  */
+-    efi_mmap_target = ctx.real_mode_target 
++    efi_mmap_target = ctx.real_mode_target
+       + ((grub_uint8_t *) efi_mmap_buf - (grub_uint8_t *) real_mode_mem);
+     /* Pass EFI parameters.  */
+     if (grub_le_to_cpu16 (ctx.params->version) >= 0x0208)
+@@ -743,7 +743,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+       align = 0;
+       relocatable = 0;
+     }
+-    
++
+   if (grub_le_to_cpu16 (lh.version) >= 0x020a)
+     {
+       min_align = lh.min_alignment;
+diff --git a/grub-core/loader/i386/multiboot_mbi.c b/grub-core/loader/i386/multiboot_mbi.c
+index a67d9d0a8..ff1a846af 100644
+--- a/grub-core/loader/i386/multiboot_mbi.c
++++ b/grub-core/loader/i386/multiboot_mbi.c
+@@ -103,7 +103,7 @@ load_kernel (grub_file_t file, const char *filename,
+       else
+ 	code_size = load_size;
+ 
+-      err = grub_relocator_alloc_chunk_addr (grub_multiboot_relocator, 
++      err = grub_relocator_alloc_chunk_addr (grub_multiboot_relocator,
+ 					     &ch, header->load_addr,
+ 					     code_size);
+       if (err)
+@@ -200,7 +200,7 @@ grub_multiboot_load (grub_file_t file, const char *filename)
+       switch (header->mode_type)
+ 	{
+ 	case 1:
+-	  err = grub_multiboot_set_console (GRUB_MULTIBOOT_CONSOLE_EGA_TEXT, 
++	  err = grub_multiboot_set_console (GRUB_MULTIBOOT_CONSOLE_EGA_TEXT,
+ 					    GRUB_MULTIBOOT_CONSOLE_EGA_TEXT
+ 					    | GRUB_MULTIBOOT_CONSOLE_FRAMEBUFFER,
+ 					    0, 0, 0, 0);
+@@ -213,14 +213,14 @@ grub_multiboot_load (grub_file_t file, const char *filename)
+ 					    header->depth, 0);
+ 	  break;
+ 	default:
+-	  err = grub_error (GRUB_ERR_BAD_OS, 
++	  err = grub_error (GRUB_ERR_BAD_OS,
+ 			    "unsupported graphical mode type %d",
+ 			    header->mode_type);
+ 	  break;
+ 	}
+     }
+   else
+-    err = grub_multiboot_set_console (GRUB_MULTIBOOT_CONSOLE_EGA_TEXT, 
++    err = grub_multiboot_set_console (GRUB_MULTIBOOT_CONSOLE_EGA_TEXT,
+ 				      GRUB_MULTIBOOT_CONSOLE_EGA_TEXT,
+ 				      0, 0, 0, 0);
+   return err;
+@@ -238,7 +238,7 @@ grub_multiboot_get_mbi_size (void)
+ 
+   ret = sizeof (struct multiboot_info) + ALIGN_UP (cmdline_size, 4)
+     + modcnt * sizeof (struct multiboot_mod_list) + total_modcmd
+-    + ALIGN_UP (sizeof(PACKAGE_STRING), 4) 
++    + ALIGN_UP (sizeof(PACKAGE_STRING), 4)
+     + grub_multiboot_get_mmap_count () * sizeof (struct multiboot_mmap_entry)
+     + elf_sec_entsize * elf_sec_num
+     + 256 * sizeof (struct multiboot_color)
+@@ -294,11 +294,11 @@ fill_vbe_info (struct multiboot_info *mbi, grub_uint8_t *ptrorig,
+ #if GRUB_MACHINE_HAS_VBE
+   grub_vbe_status_t status;
+   void *scratch = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
+-    
++
+   status = grub_vbe_bios_get_controller_info (scratch);
+   if (status != GRUB_VBE_STATUS_OK)
+     return grub_error (GRUB_ERR_IO, "Can't get controller info.");
+-  
++
+   mbi->vbe_control_info = ptrdest;
+   grub_memcpy (ptrorig, scratch, sizeof (struct grub_vbe_info_block));
+   ptrorig += sizeof (struct grub_vbe_info_block);
+@@ -307,7 +307,7 @@ fill_vbe_info (struct multiboot_info *mbi, grub_uint8_t *ptrorig,
+   mbi->vbe_control_info = 0;
+ #endif
+ 
+-#if GRUB_MACHINE_HAS_VBE  
++#if GRUB_MACHINE_HAS_VBE
+   status = grub_vbe_bios_get_mode (scratch);
+   vbe_mode = *(grub_uint32_t *) scratch;
+   if (status != GRUB_VBE_STATUS_OK)
+@@ -329,7 +329,7 @@ fill_vbe_info (struct multiboot_info *mbi, grub_uint8_t *ptrorig,
+     }
+   else
+     {
+-#if GRUB_MACHINE_HAS_VBE  
++#if GRUB_MACHINE_HAS_VBE
+       status = grub_vbe_bios_get_mode_info (vbe_mode, scratch);
+       if (status != GRUB_VBE_STATUS_OK)
+ 	return grub_error (GRUB_ERR_IO, "can't get mode info");
+@@ -340,19 +340,19 @@ fill_vbe_info (struct multiboot_info *mbi, grub_uint8_t *ptrorig,
+   ptrorig += sizeof (struct grub_vbe_mode_info_block);
+   ptrdest += sizeof (struct grub_vbe_mode_info_block);
+ 
+-#if GRUB_MACHINE_HAS_VBE        
++#if GRUB_MACHINE_HAS_VBE
+   grub_vbe_bios_get_pm_interface (&mbi->vbe_interface_seg,
+ 				  &mbi->vbe_interface_off,
+ 				  &mbi->vbe_interface_len);
+ #endif
+-  
++
+   mbi->flags |= MULTIBOOT_INFO_VBE_INFO;
+ 
+   if (fill_generic && mode_info->memory_model == GRUB_VBE_MEMORY_MODEL_TEXT)
+     {
+       mbi->framebuffer_addr = 0xb8000;
+ 
+-      mbi->framebuffer_pitch = 2 * mode_info->x_resolution;	
++      mbi->framebuffer_pitch = 2 * mode_info->x_resolution;
+       mbi->framebuffer_width = mode_info->x_resolution;
+       mbi->framebuffer_height = mode_info->y_resolution;
+ 
+@@ -406,7 +406,7 @@ retrieve_video_parameters (struct multiboot_info *mbi,
+   mbi->framebuffer_height = mode_info.height;
+ 
+   mbi->framebuffer_bpp = mode_info.bpp;
+-      
++
+   if (mode_info.mode_type & GRUB_VIDEO_MODE_TYPE_INDEX_COLOR)
+     {
+       struct multiboot_color *mb_palette;
+@@ -457,7 +457,7 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+   unsigned i;
+   struct module *cur;
+   grub_size_t mmap_size;
+-  grub_uint8_t *ptrorig; 
++  grub_uint8_t *ptrorig;
+   grub_addr_t ptrdest;
+ 
+   grub_err_t err;
+@@ -541,7 +541,7 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+       mbi->mods_count = 0;
+     }
+ 
+-  mmap_size = grub_multiboot_get_mmap_count () 
++  mmap_size = grub_multiboot_get_mmap_count ()
+     * sizeof (struct multiboot_mmap_entry);
+   grub_fill_multiboot_mmap ((struct multiboot_mmap_entry *) ptrorig);
+   mbi->mmap_length = mmap_size;
+@@ -750,7 +750,7 @@ grub_multiboot_set_bootdev (void)
+   if (dev)
+     grub_device_close (dev);
+ 
+-  bootdev = ((biosdev & 0xff) << 24) | ((slice & 0xff) << 16) 
++  bootdev = ((biosdev & 0xff) << 24) | ((slice & 0xff) << 16)
+     | ((part & 0xff) << 8) | 0xff;
+   bootdev_set = 1;
+ }
+diff --git a/grub-core/loader/i386/pc/chainloader.c b/grub-core/loader/i386/pc/chainloader.c
+index 976fea73a..a38389999 100644
+--- a/grub-core/loader/i386/pc/chainloader.c
++++ b/grub-core/loader/i386/pc/chainloader.c
+@@ -57,7 +57,7 @@ typedef enum
+ static grub_err_t
+ grub_chainloader_boot (void)
+ {
+-  struct grub_relocator16_state state = { 
++  struct grub_relocator16_state state = {
+     .edx = boot_drive,
+     .esi = boot_part_addr,
+     .ds = 0,
+@@ -118,7 +118,7 @@ grub_chainloader_patch_bpb (void *bs, grub_device_t dev, grub_uint8_t dl)
+ 	  || (grub_le_to_cpu16 (bpb->bytes_per_sector)
+ 	      & (grub_le_to_cpu16 (bpb->bytes_per_sector) - 1)))
+ 	break;
+-	  
++
+       if (bpb->sectors_per_cluster == 0
+ 	  || (bpb->sectors_per_cluster & (bpb->sectors_per_cluster - 1)))
+ 	break;
+@@ -243,7 +243,7 @@ grub_chainloader_cmd (const char *filename, grub_chainloader_flags_t flags)
+ 
+   if (dev)
+     grub_device_close (dev);
+- 
++
+   /* Ignore errors. Perhaps it's not fatal.  */
+   grub_errno = GRUB_ERR_NONE;
+ 
+diff --git a/grub-core/loader/i386/pc/freedos.c b/grub-core/loader/i386/pc/freedos.c
+index aac6c9715..f2242dc51 100644
+--- a/grub-core/loader/i386/pc/freedos.c
++++ b/grub-core/loader/i386/pc/freedos.c
+@@ -62,7 +62,7 @@ static grub_uint32_t ebx = 0xffffffff;
+ static grub_err_t
+ grub_freedos_boot (void)
+ {
+-  struct grub_relocator16_state state = { 
++  struct grub_relocator16_state state = {
+     .cs = GRUB_FREEDOS_SEGMENT,
+     .ip = 0,
+ 
+@@ -161,7 +161,7 @@ grub_cmd_freedos (grub_command_t cmd __attribute__ ((unused)),
+   if (grub_file_read (file, kernelsys, kernelsyssize)
+       != (grub_ssize_t) kernelsyssize)
+     goto fail;
+- 
++
+   grub_loader_set (grub_freedos_boot, grub_freedos_unload, 1);
+   return GRUB_ERR_NONE;
+ 
+diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
+index 2a2995201..b670b6532 100644
+--- a/grub-core/loader/i386/pc/linux.c
++++ b/grub-core/loader/i386/pc/linux.c
+@@ -67,7 +67,7 @@ grub_linux16_boot (void)
+   grub_video_set_mode ("text", 0, 0);
+ 
+   grub_stop_floppy ();
+-  
++
+   return grub_relocator16_boot (relocator, state);
+ }
+ 
+diff --git a/grub-core/loader/i386/pc/ntldr.c b/grub-core/loader/i386/pc/ntldr.c
+index f0d74145b..2b1dec62a 100644
+--- a/grub-core/loader/i386/pc/ntldr.c
++++ b/grub-core/loader/i386/pc/ntldr.c
+@@ -45,7 +45,7 @@ static grub_uint32_t edx = 0xffffffff;
+ static grub_err_t
+ grub_ntldr_boot (void)
+ {
+-  struct grub_relocator16_state state = { 
++  struct grub_relocator16_state state = {
+     .cs = GRUB_NTLDR_SEGMENT,
+     .ip = 0,
+     .ds = 0,
+@@ -133,7 +133,7 @@ grub_cmd_ntldr (grub_command_t cmd __attribute__ ((unused)),
+   if (grub_file_read (file, ntldr, ntldrsize)
+       != (grub_ssize_t) ntldrsize)
+     goto fail;
+- 
++
+   grub_loader_set (grub_ntldr_boot, grub_ntldr_unload, 1);
+   return GRUB_ERR_NONE;
+ 
+diff --git a/grub-core/loader/i386/pc/plan9.c b/grub-core/loader/i386/pc/plan9.c
+index 37550155d..960e866f4 100644
+--- a/grub-core/loader/i386/pc/plan9.c
++++ b/grub-core/loader/i386/pc/plan9.c
+@@ -56,7 +56,7 @@ static const struct grub_arg_option options[] =
+ 	means that the GRUBDEVICE and PLAN9DEVICE are
+ 	actually the same device, just named differently
+ 	in OS and GRUB.  */
+-     N_("Override guessed mapping of Plan9 devices."), 
++     N_("Override guessed mapping of Plan9 devices."),
+      N_("GRUBDEVICE=PLAN9DEVICE"),
+      ARG_TYPE_STRING},
+     {0, 0, 0, 0, 0, 0}
+@@ -78,7 +78,7 @@ struct grub_plan9_header
+ static grub_err_t
+ grub_plan9_boot (void)
+ {
+-  struct grub_relocator32_state state = { 
++  struct grub_relocator32_state state = {
+     .eax = 0,
+     .eip = eip,
+     .ebx = 0,
+@@ -122,7 +122,7 @@ static const char prefixes[5][10] = {
+ 
+ #include <grub/err.h>
+ 
+-static inline grub_err_t 
++static inline grub_err_t
+ grub_extend_alloc (grub_size_t sz, grub_size_t *allocated, char **ptr)
+ {
+   void *n;
+@@ -302,7 +302,7 @@ fill_disk (const char *name, void *data)
+ 	    grub_device_close (dev);
+ 	    return 0;
+ 	  }
+-	
++
+ 	/* if it's the disk the kernel is loaded from we need to name
+ 	   it nevertheless.  */
+ 	plan9name = grub_strdup ("sdZ0");
+@@ -331,7 +331,7 @@ fill_disk (const char *name, void *data)
+ 	    plan9name = grub_xasprintf ("sd%c%d", 'C' + unit / 2, unit % 2);
+ 	    break;
+ 	  }
+-	
++
+ 	/* FIXME: how does Plan9 number controllers?
+ 	   We probably need save the SCSI devices and sort them  */
+ 	plan9name
+diff --git a/grub-core/loader/i386/pc/pxechainloader.c b/grub-core/loader/i386/pc/pxechainloader.c
+index acb061169..df4f7c60b 100644
+--- a/grub-core/loader/i386/pc/pxechainloader.c
++++ b/grub-core/loader/i386/pc/pxechainloader.c
+@@ -46,7 +46,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ static grub_err_t
+ grub_pxechain_boot (void)
+ {
+-  struct grub_relocator16_state state = { 
++  struct grub_relocator16_state state = {
+     .cs = 0,
+     .ip = 0x7c00,
+     .ds = 0,
+@@ -138,7 +138,7 @@ grub_cmd_pxechain (grub_command_t cmd __attribute__ ((unused)),
+ 
+   if (grub_file_read (file, image, imagesize) != (grub_ssize_t) imagesize)
+     goto fail;
+- 
++
+   grub_loader_set (grub_pxechain_boot, grub_pxechain_unload,
+ 		   GRUB_LOADER_FLAG_NORETURN | GRUB_LOADER_FLAG_PXE_NOT_UNLOAD);
+   return GRUB_ERR_NONE;
+diff --git a/grub-core/loader/i386/pc/truecrypt.c b/grub-core/loader/i386/pc/truecrypt.c
+index cbeeec7be..bae1ad031 100644
+--- a/grub-core/loader/i386/pc/truecrypt.c
++++ b/grub-core/loader/i386/pc/truecrypt.c
+@@ -48,7 +48,7 @@ static grub_err_t
+ grub_truecrypt_boot (void)
+ {
+   grub_uint16_t segment = destaddr >> 4;
+-  struct grub_relocator16_state state = { 
++  struct grub_relocator16_state state = {
+     .cs = segment,
+     .ds = segment,
+     .es = segment,
+@@ -194,7 +194,7 @@ grub_cmd_truecrypt (grub_command_t cmd __attribute__ ((unused)),
+   grub_memset ((char *) truecrypt + truecryptsize + 0x100,
+ 	       0, truecryptmemsize - truecryptsize - 0x100);
+   sp = truecryptmemsize - 4;
+- 
++
+   grub_loader_set (grub_truecrypt_boot, grub_truecrypt_unload, 1);
+ 
+   grub_free (uncompressed);
+diff --git a/grub-core/loader/i386/xnu.c b/grub-core/loader/i386/xnu.c
+index a70093607..c516d0c6c 100644
+--- a/grub-core/loader/i386/xnu.c
++++ b/grub-core/loader/i386/xnu.c
+@@ -812,7 +812,7 @@ grub_xnu_boot_resume (void)
+   state.eip = grub_xnu_entry_point;
+   state.eax = grub_xnu_arg1;
+ 
+-  return grub_relocator32_boot (grub_xnu_relocator, state, 0); 
++  return grub_relocator32_boot (grub_xnu_relocator, state, 0);
+ }
+ 
+ /* Setup video for xnu. */
+@@ -912,7 +912,7 @@ grub_xnu_set_video (struct grub_xnu_boot_params_common *params)
+   params->lfb_line_len = mode_info.pitch;
+ 
+   params->lfb_base = (grub_addr_t) framebuffer;
+-  params->lfb_mode = bitmap ? GRUB_XNU_VIDEO_SPLASH 
++  params->lfb_mode = bitmap ? GRUB_XNU_VIDEO_SPLASH
+     : GRUB_XNU_VIDEO_TEXT_IN_VIDEO;
  
    return GRUB_ERR_NONE;
-diff --git a/grub-core/kern/file.c b/grub-core/kern/file.c
-index 58454458c..df24c1fd4 100644
---- a/grub-core/kern/file.c
-+++ b/grub-core/kern/file.c
-@@ -210,9 +210,9 @@ grub_file_seek (grub_file_t file, grub_off_t offset)
- 		  N_("attempt to seek outside of the file"));
-       return -1;
+@@ -1069,7 +1069,7 @@ grub_xnu_boot (void)
+   if (v2)
+     bootparams->v2.efi_system_table = (grub_addr_t) grub_autoefi_system_table;
+   else
+-    bootparams->v1.efi_system_table = (grub_addr_t) grub_autoefi_system_table;  
++    bootparams->v1.efi_system_table = (grub_addr_t) grub_autoefi_system_table;
+ 
+   firstruntimepage = (((grub_addr_t) grub_xnu_heap_target_start
+ 		       + grub_xnu_heap_size + GRUB_XNU_PAGESIZE - 1)
+diff --git a/grub-core/loader/ia64/efi/linux.c b/grub-core/loader/ia64/efi/linux.c
+index 7987fd1ba..41266109e 100644
+--- a/grub-core/loader/ia64/efi/linux.c
++++ b/grub-core/loader/ia64/efi/linux.c
+@@ -106,7 +106,7 @@ query_fpswa (void)
+   grub_efi_boot_services_t *bs;
+   grub_efi_status_t status;
+   grub_efi_uintn_t size;
+-  static const grub_efi_guid_t fpswa_protocol = 
++  static const grub_efi_guid_t fpswa_protocol =
+     { 0xc41b6531, 0x97b9, 0x11d3,
+       {0x9a, 0x29, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d} };
+ 
+@@ -114,7 +114,7 @@ query_fpswa (void)
+     return;
+ 
+   size = sizeof(grub_efi_handle_t);
+-  
++
+   bs = grub_efi_system_table->boot_services;
+   status = bs->locate_handle (GRUB_EFI_BY_PROTOCOL,
+ 			      (void *) &fpswa_protocol,
+@@ -131,7 +131,7 @@ query_fpswa (void)
+       grub_printf ("%s\n",
+ 		   _("FPSWA protocol wasn't able to find the interface"));
+       return;
+-    } 
++    }
+ }
+ 
+ static void
+@@ -188,7 +188,7 @@ allocate_pages (grub_uint64_t align, grub_uint64_t size_pages,
+     }
+ 
+   mmap_end = NEXT_MEMORY_DESCRIPTOR (mmap, tmp_mmap_size);
+-  
++
+   /* First, find free pages for the real mode code
+      and the memory map buffer.  */
+   for (desc = mmap;
+@@ -240,7 +240,7 @@ set_boot_param_console (void)
+ {
+   grub_efi_simple_text_output_interface_t *conout;
+   grub_efi_uintn_t cols, rows;
+-  
++
+   conout = grub_efi_system_table->con_out;
+   if (conout->query_mode (conout, conout->mode->mode, &cols, &rows)
+       != GRUB_EFI_SUCCESS)
+@@ -250,7 +250,7 @@ set_boot_param_console (void)
+ 		"Console info: cols=%lu rows=%lu x=%u y=%u\n",
+ 		cols, rows,
+ 		conout->mode->cursor_column, conout->mode->cursor_row);
+-  
++
+   boot_param->console_info.num_cols = cols;
+   boot_param->console_info.num_rows = rows;
+   boot_param->console_info.orig_x = conout->mode->cursor_column;
+@@ -300,7 +300,7 @@ grub_linux_boot (void)
+ 
+   /* See you next boot.  */
+   asm volatile ("mov r28=%1; br.sptk.few %0" :: "b"(entry),"r"(boot_param));
+-  
++
+   /* Never reach here.  */
+   return GRUB_ERR_NONE;
+ }
+@@ -411,7 +411,7 @@ grub_load_elf64 (grub_file_t file, void *buffer, const char *filename)
+ 			"off=%lx flags=%x]\n",
+ 			phdr->p_paddr, phdr->p_paddr + reloc_offset,
+ 			phdr->p_memsz, phdr->p_offset, phdr->p_flags);
+-	  
++
+ 	  if (grub_file_seek (file, phdr->p_offset) == (grub_off_t)-1)
+ 	    return grub_errno;
+ 
+@@ -424,7 +424,7 @@ grub_load_elf64 (grub_file_t file, void *buffer, const char *filename)
+ 			    filename);
+ 	      return grub_errno;
+ 	    }
+-	  
++
+           if (phdr->p_filesz < phdr->p_memsz)
+ 	    grub_memset
+ 	      ((char *)(phdr->p_paddr + reloc_offset + phdr->p_filesz),
+@@ -453,7 +453,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+   grub_dl_ref (my_mod);
+ 
+   grub_loader_unset ();
+-    
++
+   if (argc == 0)
+     {
+       grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+@@ -507,7 +507,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+ 
+   if (grub_verify_string (cmdline, GRUB_VERIFY_KERNEL_CMDLINE))
+     goto fail;
+-  
++
+   boot_param->command_line = (grub_uint64_t) cmdline;
+   boot_param->efi_systab = (grub_uint64_t) grub_efi_system_table;
+ 
+@@ -539,7 +539,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+       grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+       goto fail;
      }
 -  
 +
-   old = file->offset;
-   file->offset = offset;
--    
-+
-   return old;
- }
-diff --git a/grub-core/kern/i386/coreboot/init.c b/grub-core/kern/i386/coreboot/init.c
-index 3314f027f..4fae8b571 100644
---- a/grub-core/kern/i386/coreboot/init.c
-+++ b/grub-core/kern/i386/coreboot/init.c
-@@ -77,7 +77,7 @@ heap_init (grub_uint64_t addr, grub_uint64_t size, grub_memory_type_t type,
- 
-   if (modend && begin < modend)
-     begin = modend;
+   if (! loaded)
+     {
+       grub_error (GRUB_ERR_BAD_ARGUMENT, N_("you need to load the kernel first"));
+@@ -559,7 +559,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+       grub_error (GRUB_ERR_OUT_OF_MEMORY, "cannot allocate pages");
+       goto fail;
+     }
 -  
 +
-   if (end <= begin)
-     return 0;
+   grub_dprintf ("linux", "[addr=0x%lx, size=0x%lx]\n",
+ 		(grub_uint64_t) initrd_mem, initrd_size);
  
-diff --git a/grub-core/kern/i386/pc/mmap.c b/grub-core/kern/i386/pc/mmap.c
-index c0c3c3585..ef2faa2ab 100644
---- a/grub-core/kern/i386/pc/mmap.c
-+++ b/grub-core/kern/i386/pc/mmap.c
-@@ -73,9 +73,9 @@ grub_get_ext_memsize (void)
-    in 1KB parts, and upper 16 bits are above 16MB in 64KB parts. If error, return zero.
-    BIOS call "INT 15H, AH=E801H" to get EISA memory map,
-      AX = memory between 1M and 16M in 1K parts.
--     BX = memory above 16M in 64K parts. 
-+     BX = memory above 16M in 64K parts.
- */
-- 
-+
- static inline grub_uint32_t
- grub_get_eisa_mmap (void)
+@@ -589,7 +589,7 @@ GRUB_MOD_INIT(linux)
  {
-@@ -114,7 +114,7 @@ grub_get_mmap_entry (struct grub_machine_mmap_entry *entry,
-   /* place address (+4) in ES:DI */
-   regs.es = ((grub_addr_t) &entry->addr) >> 4;
-   regs.edi = ((grub_addr_t) &entry->addr) & 0xf;
+   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
+ 				     N_("FILE [ARGS...]"), N_("Load Linux."));
+-  
++
+   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
+ 				      N_("FILE"), N_("Load initrd."));
+ 
+diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+index 3fe390f17..ade9b2fef 100644
+--- a/grub-core/loader/linux.c
++++ b/grub-core/loader/linux.c
+@@ -239,7 +239,7 @@ grub_initrd_init (int argc, char *argv[],
+       free_dir (root);
+       root = 0;
+     }
+-  
++
+   return GRUB_ERR_NONE;
+ 
+  overflow:
+diff --git a/grub-core/loader/lzss.c b/grub-core/loader/lzss.c
+index 532d8e4a3..2c3e4507f 100644
+--- a/grub-core/loader/lzss.c
++++ b/grub-core/loader/lzss.c
+@@ -31,7 +31,7 @@ grub_decompress_lzss (grub_uint8_t *dst, grub_uint8_t *dstend,
+ 	unsigned int  flags;
+ 	static unsigned char text_buf[N + F - 1];
+ 	grub_uint8_t *dst0 = dst;
 -	
 +
-   /* set continuation value */
-   regs.ebx = cont;
- 
-@@ -127,7 +127,7 @@ grub_get_mmap_entry (struct grub_machine_mmap_entry *entry,
-   regs.eax = 0xe820;
-   grub_bios_interrupt (0x15, &regs);
- 
--  /* write length of buffer (zero if error) into ADDR */	
-+  /* write length of buffer (zero if error) into ADDR */
-   if ((regs.flags & GRUB_CPU_INT_FLAGS_CARRY) || regs.eax != 0x534d4150
-       || regs.ecx < 0x14 || regs.ecx > 0x400)
-     entry->size = 0;
-diff --git a/grub-core/kern/i386/qemu/init.c b/grub-core/kern/i386/qemu/init.c
-index 271b6fbfa..4e84d3ba1 100644
---- a/grub-core/kern/i386/qemu/init.c
-+++ b/grub-core/kern/i386/qemu/init.c
-@@ -174,7 +174,7 @@ enable_cards (grub_pci_device_t dev,
- 
-   if (class == GRUB_PCI_CLASS_SUBCLASS_USB)
-     return 0;
--  
-+
-   addr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
-   grub_pci_write (addr, cmd);
- 
-@@ -237,7 +237,7 @@ grub_pci_assign_addresses (void)
- 					      + 4 * resources[i].bar + 4);
- 		grub_pci_write (addr, 0);
- 	      }
--	  }	  
-+	  }
-       }
-     grub_pci_iterate (enable_cards, NULL);
+ 	for (i = 0; i < N - F; i++) text_buf[i] = ' ';
+ 	r = N - F;  flags = 0;
+ 	for ( ; ; ) {
+diff --git a/grub-core/loader/mips/linux.c b/grub-core/loader/mips/linux.c
+index e4ed95921..2f912c61c 100644
+--- a/grub-core/loader/mips/linux.c
++++ b/grub-core/loader/mips/linux.c
+@@ -100,7 +100,7 @@ grub_linux_boot (void)
+     str = (char *) (magic + 1);
+     grub_strcpy (str, params);
    }
-diff --git a/grub-core/kern/ia64/dl_helper.c b/grub-core/kern/ia64/dl_helper.c
-index c60159573..05a0a68db 100644
---- a/grub-core/kern/ia64/dl_helper.c
-+++ b/grub-core/kern/ia64/dl_helper.c
-@@ -73,7 +73,7 @@ grub_ia64_add_value_to_slot_20b (grub_addr_t addr, grub_uint32_t value)
-     case 0:
-       val = grub_le_to_cpu32 (grub_get_unaligned32 (((grub_uint8_t *)
- 						     (addr & MASK3) + 2)));
--      val = (((((val & MASK20) + value) & MASK20) << 2) 
-+      val = (((((val & MASK20) + value) & MASK20) << 2)
- 	    | (val & ~(MASK20 << 2)));
-       grub_set_unaligned32 (((grub_uint8_t *) (addr & MASK3) + 2),
- 			    grub_cpu_to_le32 (val));
-@@ -161,9 +161,9 @@ static grub_uint8_t jump[0x20] =
-     /* 	[MIB]       ld8 r1=[r15] */
-     0x11, 0x08, 0x00, 0x1e, 0x18, 0x10,
-     /* mov b6=r16 */
--    0x60, 0x80, 0x04, 0x80, 0x03, 0x00, 
-+    0x60, 0x80, 0x04, 0x80, 0x03, 0x00,
-     /* br.few b6;; */
--    0x60, 0x00, 0x80, 0x00       	            
-+    0x60, 0x00, 0x80, 0x00
-   };
- #else
- static const grub_uint8_t jump[0x20] =
-diff --git a/grub-core/kern/ieee1275/ieee1275.c b/grub-core/kern/ieee1275/ieee1275.c
-index b7cf09c64..db870db47 100644
---- a/grub-core/kern/ieee1275/ieee1275.c
-+++ b/grub-core/kern/ieee1275/ieee1275.c
-@@ -306,7 +306,7 @@ grub_ieee1275_seek (grub_ieee1275_ihandle_t ihandle, grub_disk_addr_t pos,
-   args.pos_lo = pos;
- #else
-   args.pos_hi = (grub_ieee1275_cell_t) (pos >> (8 * GRUB_IEEE1275_CELL_SIZEOF));
--  args.pos_lo = (grub_ieee1275_cell_t) 
-+  args.pos_lo = (grub_ieee1275_cell_t)
-     (pos & ((1ULL << (8 * GRUB_IEEE1275_CELL_SIZEOF)) - 1));
- #endif
- 
-diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index 8d944dae0..2adf4fdfc 100644
---- a/grub-core/kern/ieee1275/init.c
-+++ b/grub-core/kern/ieee1275/init.c
-@@ -138,7 +138,7 @@ grub_machine_get_bootlocation (char **device, char **path)
- 
- /* Claim some available memory in the first /memory node. */
- #ifdef __sparc__
--static void 
-+static void
- grub_claim_heap (void)
- {
-   grub_mm_init_region ((void *) (grub_modules_get_end ()
-@@ -200,7 +200,7 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
-   return 0;
- }
- 
--static void 
-+static void
- grub_claim_heap (void)
- {
-   unsigned long total = 0;
-@@ -254,7 +254,7 @@ grub_addr_t grub_modbase;
- void
- grub_machine_init (void)
- {
--  grub_modbase = ALIGN_UP((grub_addr_t) _end 
-+  grub_modbase = ALIGN_UP((grub_addr_t) _end
- 			  + GRUB_KERNEL_MACHINE_MOD_GAP,
- 			  GRUB_KERNEL_MACHINE_MOD_ALIGN);
-   grub_ieee1275_init ();
-diff --git a/grub-core/kern/ieee1275/openfw.c b/grub-core/kern/ieee1275/openfw.c
-index 4d493ab76..11b2beb2f 100644
---- a/grub-core/kern/ieee1275/openfw.c
-+++ b/grub-core/kern/ieee1275/openfw.c
-@@ -404,7 +404,7 @@ grub_ieee1275_parse_args (const char *path, enum grub_ieee1275_parse_type ptype)
- 	if (comma)
- 	  {
- 	    char *filepath = comma + 1;
--	    
-+
- 	    /* Make sure filepath has leading backslash.  */
- 	    if (filepath[0] != '\\')
- 	      ret = grub_xasprintf ("\\%s", filepath);
-diff --git a/grub-core/kern/main.c b/grub-core/kern/main.c
-index 73967e2f5..60e33b84f 100644
---- a/grub-core/kern/main.c
-+++ b/grub-core/kern/main.c
-@@ -208,7 +208,7 @@ grub_set_prefix_and_root (void)
-   if (device)
-     {
-       char *prefix_set;
--    
-+
-       prefix_set = grub_xasprintf ("(%s)%s", device, path ? : "");
-       if (prefix_set)
- 	{
-@@ -286,7 +286,7 @@ grub_main (void)
-   grub_register_exported_symbols ();
- #ifdef GRUB_LINKER_HAVE_INIT
-   grub_arch_dl_init_linker ();
 -#endif  
 +#endif
-   grub_load_modules ();
  
-   grub_boot_time ("After loading embedded modules.");
-diff --git a/grub-core/kern/mips/dl.c b/grub-core/kern/mips/dl.c
-index 5d7d299c7..5b02f97fc 100644
---- a/grub-core/kern/mips/dl.c
-+++ b/grub-core/kern/mips/dl.c
-@@ -164,7 +164,7 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+ #ifndef GRUB_MACHINE_MIPS_QEMU_MIPS
+   state.gpr[4] = linux_argc;
+@@ -261,11 +261,11 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+   linux_argc++;
  #endif
+   /* Main arguments.  */
+-  size = (linux_argc) * sizeof (grub_uint32_t); 
++  size = (linux_argc) * sizeof (grub_uint32_t);
+   /* Initrd address and size.  */
+-  size += 2 * sizeof (grub_uint32_t); 
++  size += 2 * sizeof (grub_uint32_t);
+   /* NULL terminator.  */
+-  size += sizeof (grub_uint32_t); 
++  size += sizeof (grub_uint32_t);
  
- 	    /* Handle partner lo16 relocation. Lower part is
--	       treated as signed. Hence add 0x8000 to compensate. 
-+	       treated as signed. Hence add 0x8000 to compensate.
- 	    */
- 	    value = (*(grub_uint16_t *) addr << 16)
- 	      + sym_value + 0x8000;
-@@ -206,8 +206,8 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 	    value = raw << 2;
- 	    value += sym_value;
- 	    raw = (value >> 2) & 0x3ffffff;
--			
--	    *(grub_uint32_t *) addr = 
-+
-+	    *(grub_uint32_t *) addr =
- 	      raw | ((*(grub_uint32_t *) addr) & 0xfc000000);
- 	  }
- 	  break;
-@@ -265,7 +265,7 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
-   return GRUB_ERR_NONE;
- }
- 
--void 
-+void
- grub_arch_dl_init_linker (void)
+   /* First argument is always "a0".  */
+   size += ALIGN_UP (sizeof ("a0"), 4);
+diff --git a/grub-core/loader/multiboot.c b/grub-core/loader/multiboot.c
+index facb13f3d..94be512c4 100644
+--- a/grub-core/loader/multiboot.c
++++ b/grub-core/loader/multiboot.c
+@@ -238,7 +238,7 @@ GRUB_MULTIBOOT (set_console) (int console_type, int accepted_consoles,
+ 			      int console_req)
  {
-   grub_dl_register_symbol ("__gnu_local_gp", &__gnu_local_gp_dummy, 0, 0);
-diff --git a/grub-core/kern/mips/loongson/init.c b/grub-core/kern/mips/loongson/init.c
-index 7b96531b9..5bd721260 100644
---- a/grub-core/kern/mips/loongson/init.c
-+++ b/grub-core/kern/mips/loongson/init.c
-@@ -107,10 +107,10 @@ init_pci (void)
- 
-   *((volatile grub_uint32_t *) (GRUB_MACHINE_PCI_CONTROLLER_HEADER
- 				+ GRUB_PCI_REG_CACHELINE)) = 0xff;
--  *((volatile grub_uint32_t *) (GRUB_MACHINE_PCI_CONTROLLER_HEADER 
-+  *((volatile grub_uint32_t *) (GRUB_MACHINE_PCI_CONTROLLER_HEADER
- 				+ GRUB_PCI_REG_ADDRESS_REG0))
-     = 0x80000000 | GRUB_PCI_ADDR_MEM_TYPE_64 | GRUB_PCI_ADDR_MEM_PREFETCH;
--  *((volatile grub_uint32_t *) (GRUB_MACHINE_PCI_CONTROLLER_HEADER 
-+  *((volatile grub_uint32_t *) (GRUB_MACHINE_PCI_CONTROLLER_HEADER
- 				+ GRUB_PCI_REG_ADDRESS_REG1)) = 0;
- 
-   grub_pci_iterate (set_card, NULL);
-@@ -183,7 +183,7 @@ grub_machine_init (void)
-       else
- 	totalmem = ((spd.ddr2.num_of_ranks
- 		     & GRUB_SMBUS_SPD_MEMORY_NUM_OF_RANKS_MASK) + 1) << (i + 2);
--      
-+
-       if (totalmem >= 256)
- 	{
- 	  grub_arch_memsize = 256;
-diff --git a/grub-core/kern/mips/qemu_mips/init.c b/grub-core/kern/mips/qemu_mips/init.c
-index be88b77d2..b5477b87f 100644
---- a/grub-core/kern/mips/qemu_mips/init.c
-+++ b/grub-core/kern/mips/qemu_mips/init.c
-@@ -41,7 +41,7 @@ grub_machine_init (void)
-   if (grub_arch_memsize == 0)
+   console_required = console_req;
+-  if (!(accepted_consoles 
++  if (!(accepted_consoles
+ 	& (GRUB_MULTIBOOT_CONSOLE_FRAMEBUFFER
+ 	   | (GRUB_MACHINE_HAS_VGA_TEXT ? GRUB_MULTIBOOT_CONSOLE_EGA_TEXT : 0))))
      {
-       int i;
--      
-+
-       for (i = 27; i >= 0; i--)
- 	if (probe_mem (grub_arch_memsize | (1 << i)))
- 	  grub_arch_memsize |= (1 << i);
-@@ -87,7 +87,7 @@ grub_halt (void)
-   while (1);
- }
+diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+index f2318e0d1..6801f0ddf 100644
+--- a/grub-core/loader/multiboot_elfxx.c
++++ b/grub-core/loader/multiboot_elfxx.c
+@@ -206,7 +206,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+     return grub_error (GRUB_ERR_BAD_OS, "entry point isn't in a segment");
  
--grub_err_t 
-+grub_err_t
- grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
- {
-   hook (0, grub_arch_memsize, GRUB_MEMORY_AVAILABLE, hook_data);
-diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-index de40f566d..a85b5ff8f 100644
---- a/grub-core/kern/misc.c
-+++ b/grub-core/kern/misc.c
-@@ -1233,7 +1233,7 @@ static void __attribute__ ((noreturn))
- grub_abort (void)
- {
-   grub_printf ("\nAborted.");
+ #if defined (__i386__) || defined (__x86_64__)
 -  
 +
- #ifndef GRUB_UTIL
-   if (grub_term_inputs)
- #endif
-@@ -1288,7 +1288,7 @@ grub_real_boot_time (const char *file,
-   n->next = 0;
- 
-   va_start (args, fmt);
--  n->msg = grub_xvasprintf (fmt, args);    
-+  n->msg = grub_xvasprintf (fmt, args);
-   va_end (args);
- 
-   *boot_time_last = n;
-diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index c68691752..079c28da7 100644
---- a/grub-core/kern/mm.c
-+++ b/grub-core/kern/mm.c
-@@ -283,7 +283,7 @@ grub_real_malloc (grub_mm_header_t *first, grub_size_t n, grub_size_t align)
- 	  else if (extra == 0)
- 	    {
- 	      grub_mm_header_t r;
--	      
+ #elif defined (__mips)
+   GRUB_MULTIBOOT (payload_eip) |= 0x80000000;
+ #else
+@@ -220,7 +220,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+       shdr = grub_calloc (ehdr->e_shnum, ehdr->e_shentsize);
+       if (!shdr)
+ 	return grub_errno;
+-      
 +
- 	      r = cur + extra + n;
- 	      r->magic = GRUB_MM_FREE_MAGIC;
- 	      r->size = cur->size - extra - n;
-@@ -707,7 +707,7 @@ grub_debug_memalign (const char *file, int line, grub_size_t align,
-   void *ptr;
- 
-   if (grub_mm_debug)
--    grub_printf ("%s:%d: memalign (0x%" PRIxGRUB_SIZE  ", 0x%" PRIxGRUB_SIZE  
-+    grub_printf ("%s:%d: memalign (0x%" PRIxGRUB_SIZE  ", 0x%" PRIxGRUB_SIZE
- 		 ") = ", file, line, align, size);
-   ptr = grub_memalign (align, size);
-   if (grub_mm_debug)
-diff --git a/grub-core/kern/partition.c b/grub-core/kern/partition.c
-index 3068c4dca..edad9f9e4 100644
---- a/grub-core/kern/partition.c
-+++ b/grub-core/kern/partition.c
-@@ -128,7 +128,7 @@ grub_partition_probe (struct grub_disk *disk, const char *str)
-       partname = ptr;
-       while (*ptr && grub_isalpha (*ptr))
- 	ptr++;
--      partname_end = ptr; 
-+      partname_end = ptr;
-       num = grub_strtoul (ptr, &ptr, 0) - 1;
- 
-       curpart = 0;
-diff --git a/grub-core/kern/powerpc/dl.c b/grub-core/kern/powerpc/dl.c
-index cdd61b305..7b6418eab 100644
---- a/grub-core/kern/powerpc/dl.c
-+++ b/grub-core/kern/powerpc/dl.c
-@@ -47,7 +47,7 @@ struct trampoline
-   grub_uint32_t bctr;
- };
- 
--static const struct trampoline trampoline_template = 
-+static const struct trampoline trampoline_template =
-   {
-     0x3d800000,
-     0x618c0000,
-@@ -74,7 +74,7 @@ grub_arch_dl_get_tramp_got_size (const void *ehdr, grub_size_t *tramp,
-     if (s->sh_type == SHT_RELA)
-       {
- 	const Elf_Rela *rel, *max;
--	
+       if (grub_file_seek (mld->file, ehdr->e_shoff) == (grub_off_t) -1)
+ 	{
+ 	  grub_free (shdr);
+@@ -235,7 +235,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 			mld->filename);
+ 	  return grub_errno;
+ 	}
+-      
 +
- 	for (rel = (const Elf_Rela *) ((const char *) e + s->sh_offset),
- 	       max = rel + s->sh_size / s->sh_entsize;
- 	     rel < max;
-@@ -82,7 +82,7 @@ grub_arch_dl_get_tramp_got_size (const void *ehdr, grub_size_t *tramp,
- 	  if (ELF_R_TYPE (rel->r_info) == GRUB_ELF_R_PPC_REL24
- 	      || ELF_R_TYPE (rel->r_info) == GRUB_ELF_R_PPC_PLTREL24)
- 	    (*tramp)++;
--	
+       for (shdrptr = shdr, i = 0; i < ehdr->e_shnum;
+ 	   shdrptr += ehdr->e_shentsize, i++)
+ 	{
+@@ -250,7 +250,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	     so we don't care.  */
+ 	  if (sh->sh_addr != 0)
+ 	    continue;
+-		      
 +
-       }
- 
-   *tramp *= sizeof (struct trampoline);
-@@ -138,7 +138,7 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 		tptr->ori |= ((value) & 0xffff);
- 		mod->trampptr = tptr + 1;
+ 	  /* This section is empty, so we don't care.  */
+ 	  if (sh->sh_size == 0)
+ 	    continue;
+diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
+index 9a943d7bd..6d680d671 100644
+--- a/grub-core/loader/multiboot_mbi2.c
++++ b/grub-core/loader/multiboot_mbi2.c
+@@ -196,7 +196,7 @@ grub_multiboot2_load (grub_file_t file, const char *filename)
  	      }
--			
+ 	  break;
+ 	}
+-	       
 +
- 	    if (delta << 6 >> 6 != delta)
- 	      return grub_error (GRUB_ERR_BAD_MODULE,
- 				 "relocation overflow");
+       case MULTIBOOT_HEADER_TAG_ADDRESS:
+ 	addr_tag = (struct multiboot_header_tag_address *) tag;
+ 	break;
+@@ -274,7 +274,7 @@ grub_multiboot2_load (grub_file_t file, const char *filename)
+       return grub_error (GRUB_ERR_UNKNOWN_OS,
+ 			 "load address tag without entry address tag");
+     }
+- 
++
+   if (addr_tag)
+     {
+       grub_uint64_t load_addr = (addr_tag->load_addr + 1)
+@@ -492,7 +492,7 @@ grub_fill_multiboot_mmap (struct multiboot_tag_mmap *tag)
+ 
+   tag->type = MULTIBOOT_TAG_TYPE_MMAP;
+   tag->size = sizeof (struct multiboot_tag_mmap)
+-    + sizeof (struct multiboot_mmap_entry) * grub_multiboot2_get_mmap_count (); 
++    + sizeof (struct multiboot_mmap_entry) * grub_multiboot2_get_mmap_count ();
+   tag->entry_size = sizeof (struct multiboot_mmap_entry);
+   tag->entry_version = 0;
+ 
+@@ -508,14 +508,14 @@ fill_vbe_tag (struct multiboot_tag_vbe *tag)
+ 
+   tag->type = MULTIBOOT_TAG_TYPE_VBE;
+   tag->size = 0;
+-    
++
+   status = grub_vbe_bios_get_controller_info (scratch);
+   if (status != GRUB_VBE_STATUS_OK)
+     return;
+-  
++
+   grub_memcpy (&tag->vbe_control_info, scratch,
+ 	       sizeof (struct grub_vbe_info_block));
+-  
++
+   status = grub_vbe_bios_get_mode (scratch);
+   tag->vbe_mode = *(grub_uint32_t *) scratch;
+   if (status != GRUB_VBE_STATUS_OK)
+@@ -538,7 +538,7 @@ fill_vbe_tag (struct multiboot_tag_vbe *tag)
+ 	return;
+       grub_memcpy (&tag->vbe_mode_info, scratch,
+ 		   sizeof (struct grub_vbe_mode_info_block));
+-    }      
++    }
+   grub_vbe_bios_get_pm_interface (&tag->vbe_interface_seg,
+ 				  &tag->vbe_interface_off,
+ 				  &tag->vbe_interface_len);
+@@ -616,13 +616,13 @@ retrieve_video_parameters (grub_properly_aligned_t **ptrorig)
+ 	  tag->common.size = 0;
+ 
+ 	  tag->common.framebuffer_addr = 0xb8000;
+-	  
+-	  tag->common.framebuffer_pitch = 2 * vbe_mode_info.x_resolution;	
++
++	  tag->common.framebuffer_pitch = 2 * vbe_mode_info.x_resolution;
+ 	  tag->common.framebuffer_width = vbe_mode_info.x_resolution;
+ 	  tag->common.framebuffer_height = vbe_mode_info.y_resolution;
+ 
+ 	  tag->common.framebuffer_bpp = 16;
+-	  
++
+ 	  tag->common.framebuffer_type = MULTIBOOT_FRAMEBUFFER_TYPE_EGA_TEXT;
+ 	  tag->common.size = sizeof (tag->common);
+ 	  tag->common.reserved = 0;
+@@ -664,7 +664,7 @@ retrieve_video_parameters (grub_properly_aligned_t **ptrorig)
+   tag->common.framebuffer_bpp = mode_info.bpp;
+ 
+   tag->common.reserved = 0;
+-      
++
+   if (mode_info.mode_type & GRUB_VIDEO_MODE_TYPE_INDEX_COLOR)
+     {
+       unsigned i;
+@@ -748,7 +748,7 @@ grub_multiboot2_make_mbi (grub_uint32_t *target)
+   {
+     struct multiboot_tag_string *tag = (struct multiboot_tag_string *) ptrorig;
+     tag->type = MULTIBOOT_TAG_TYPE_CMDLINE;
+-    tag->size = sizeof (struct multiboot_tag_string) + cmdline_size; 
++    tag->size = sizeof (struct multiboot_tag_string) + cmdline_size;
+     grub_memcpy (tag->string, cmdline, cmdline_size);
+     ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+        / sizeof (grub_properly_aligned_t);
+@@ -757,7 +757,7 @@ grub_multiboot2_make_mbi (grub_uint32_t *target)
+   {
+     struct multiboot_tag_string *tag = (struct multiboot_tag_string *) ptrorig;
+     tag->type = MULTIBOOT_TAG_TYPE_BOOT_LOADER_NAME;
+-    tag->size = sizeof (struct multiboot_tag_string) + sizeof (PACKAGE_STRING); 
++    tag->size = sizeof (struct multiboot_tag_string) + sizeof (PACKAGE_STRING);
+     grub_memcpy (tag->string, PACKAGE_STRING, sizeof (PACKAGE_STRING));
+     ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+       / sizeof (grub_properly_aligned_t);
+@@ -771,7 +771,7 @@ grub_multiboot2_make_mbi (grub_uint32_t *target)
+ 	struct multiboot_tag_apm *tag = (struct multiboot_tag_apm *) ptrorig;
+ 
+ 	tag->type = MULTIBOOT_TAG_TYPE_APM;
+-	tag->size = sizeof (struct multiboot_tag_apm); 
++	tag->size = sizeof (struct multiboot_tag_apm);
+ 
+ 	tag->cseg = info.cseg;
+ 	tag->offset = info.offset;
+@@ -864,7 +864,7 @@ grub_multiboot2_make_mbi (grub_uint32_t *target)
+       struct multiboot_tag_bootdev *tag
+ 	= (struct multiboot_tag_bootdev *) ptrorig;
+       tag->type = MULTIBOOT_TAG_TYPE_BOOTDEV;
+-      tag->size = sizeof (struct multiboot_tag_bootdev); 
++      tag->size = sizeof (struct multiboot_tag_bootdev);
+ 
+       tag->biosdev = biosdev;
+       tag->slice = slice;
+diff --git a/grub-core/loader/xnu.c b/grub-core/loader/xnu.c
+index 1c0cf6a43..4cca55df9 100644
+--- a/grub-core/loader/xnu.c
++++ b/grub-core/loader/xnu.c
+@@ -64,7 +64,7 @@ grub_xnu_heap_malloc (int size, void **src, grub_addr_t *target)
+ 
+   if (grub_add (grub_xnu_heap_target_start, grub_xnu_heap_size, &tgt))
+     return GRUB_ERR_OUT_OF_RANGE;
+-  
++
+   err = grub_relocator_alloc_chunk_addr (grub_xnu_relocator, &ch, tgt, size);
+   if (err)
+     return err;
+@@ -1399,10 +1399,10 @@ grub_xnu_fill_devicetree (void)
+     nextdot = curdot + grub_strlen (curdot) + 1;
+ 
+     name = grub_realloc (name, nextdot - curdot + 1);
+-   
++
+     if (!name)
+       return grub_errno;
+-   
++
+     unescape (name, curdot, nextdot, &len);
+     name[len] = 0;
+ 
+@@ -1410,11 +1410,11 @@ grub_xnu_fill_devicetree (void)
+     grub_free (name);
+     if (!curvalue)
+       return grub_errno;
+-   
++
+     data = grub_malloc (grub_strlen (var->value) + 1);
+     if (!data)
+       return grub_errno;
+-   
++
+     unescape (data, var->value, var->value + grub_strlen (var->value),
+ 	      &len);
+     curvalue->datasize = len;
 -- 
 2.35.1
 
