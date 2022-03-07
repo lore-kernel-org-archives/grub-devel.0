@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nRAGA-0000Es-4o
+	id 1nRAGA-0000Fk-Bk
 	for mharc-grub-devel@gnu.org; Mon, 07 Mar 2022 05:06:34 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:36170)
+Received: from eggs.gnu.org ([209.51.188.92]:36166)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1nRAG6-0000BS-3K
+ id 1nRAG5-0000BR-Pa
  for grub-devel@gnu.org; Mon, 07 Mar 2022 05:06:31 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:42617)
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:28331)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1nRAG3-0003W9-Sf
+ id 1nRAG3-0003W0-DR
  for grub-devel@gnu.org; Mon, 07 Mar 2022 05:06:29 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1646647587;
+ s=mimecast20190719; t=1646647586;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=yNMKn4eVSR/e5kSlK1NLpmX17ee0NMq/u5Y2n2vWric=;
- b=RN/MS2KZbAAv9/eMb7QbhtoDtDf6UcVLVUTgPA6M8Y4Y5e2a7hyfk92/iRnzBhaVvhZs6c
- Zos1tUykKHdButfp+qa7FFn95wcp8h0kDUc0mYx+mHzSILpV0QK2OslYcYa3IQYQR3NQ6P
- R3n6h69HTcAe9k5mW+BBG9B7DJPBlIE=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=jeQLpHmT2e9j9B1pMnrosncpNCmsfglMNS9bZcGHa+o=;
+ b=E/etJYL0ao5VbM5v3M7YeXVmGlVqJ3Nc6Z0afPp1XP5dOuy1rFgv12N2Sy7C2USLca/z+Q
+ 7/bFR8okyoLUZL/yM/9yinKxRTfSHtNx7G1Yh+6DcU9RIkLAoXwJ9RrC4r7baw18lma3IY
+ XYmt6XkaQq3oEwSt+jFjS3LD64QOHXs=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-15-eX3-4ZvQMlGiyp4QOQkB2A-1; Mon, 07 Mar 2022 05:06:26 -0500
-X-MC-Unique: eX3-4ZvQMlGiyp4QOQkB2A-1
-Received: by mail-wm1-f72.google.com with SMTP id
- 14-20020a05600c028e00b003897a4056e8so4663964wmk.9
- for <grub-devel@gnu.org>; Mon, 07 Mar 2022 02:06:26 -0800 (PST)
+ us-mta-589-Tf30rXunM_WZ9Btk9M-g7w-1; Mon, 07 Mar 2022 05:06:25 -0500
+X-MC-Unique: Tf30rXunM_WZ9Btk9M-g7w-1
+Received: by mail-wm1-f69.google.com with SMTP id
+ x5-20020a1c7c05000000b00389bcc8df46so128837wmc.0
+ for <grub-devel@gnu.org>; Mon, 07 Mar 2022 02:06:25 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=yNMKn4eVSR/e5kSlK1NLpmX17ee0NMq/u5Y2n2vWric=;
- b=RrMiP5O3j/CWRn4ql02AMbYNjGpm7hi3L13Gpl1TqAQbGB/FRFcFowH1GvcCbeb1vu
- UDFntQgfaFQsI4Do7isKF1kjUF61PnVApGE8snLvxmcoMOxGGD/vPgT0iUV+a2TrdjaK
- c9UMu3P2bDVwpUZkF2KrucI0FVXeFnefPvjzvfO8t8THXIDrUOOBDSrnFXoUa5QDZcnZ
- J6MOiXgO5ZB+Nmu6BDVn3t8FUlLrSPMZMDyqk6G69PGSfGBXEGZbCO/DP1YUH8WRYCxq
- Ild5du4XEcABgs5XFR/Gxw46nDMU8uKq16dLY5A0IzbQqmiiirbMyydw4XH8H4Wg1j+n
- eOLw==
-X-Gm-Message-State: AOAM533bi4hYBm2o53s3tPx3cTcVAsQ4QHdVGLmqaej+IsVBCwNVaNGG
- /QETr5tujcwjDn6FvI9tL4dgVHUotZVicwFlZVbp4q9IKhraUAZnc4mVe6Qh++E1rwb3q1crpXn
- ez8G0OE5IB2lSxJMEKwfTinCu9yvXK/354ZHbx0MN5IKSC9hhVs/l33ymqMYx8Pc=
-X-Received: by 2002:adf:d22f:0:b0:1f1:e689:4c7e with SMTP id
- k15-20020adfd22f000000b001f1e6894c7emr5275082wrh.261.1646647584809; 
+ bh=jeQLpHmT2e9j9B1pMnrosncpNCmsfglMNS9bZcGHa+o=;
+ b=t1xS5kqKRmT/us5ASx2wh5h2S87LaCg1KJPCC+uavc9kSmnmpwcFQas22p3Mn8QEir
+ UNarNov7aAwJpvMkm6V7JmfTUHTS5sXndcd3gZ6kJlK6qFixzh7acxUTJc/oliJE0s0f
+ 90ElbJVAVJrX2lznJ+6rbvbLSdoOsLs+D5WYdFjR63mplDJNe3f8POShC1iiS7NbsL8P
+ gDXn/QQrD6XazJL+a44sxUVlSwjVUJgHAWrvsaY0FfblDeeWn6GXxFXzvbjQoRJJors6
+ tGCJogt8tLxXwIAg/buz36UkvsqaSCGoqu8ei6Q8dq35Qi/X9V1tSQ5RI/MaFvmEFd70
+ avIA==
+X-Gm-Message-State: AOAM530HiKNJzDovdmQOhijv3dfjDfm5bh5xlYcJC2RC47RtACu2pNHz
+ rpEeAcR6P8c7fxg/5g8V0jD3g4btYkYd9BFoOz4JuQCXqAbPPzuZjZa8jwztJYvpTO+B2Yj6py8
+ Dkp5dsBLtOy5B9g2OZ1w4eETVCRYwtCCm+ceyt2Dcr/g78lFnZnfORwtLbvef5b4=
+X-Received: by 2002:adf:e2cf:0:b0:1ed:a702:5ef4 with SMTP id
+ d15-20020adfe2cf000000b001eda7025ef4mr7494215wrj.487.1646647584169; 
  Mon, 07 Mar 2022 02:06:24 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJyIA4mCbtgYiBCh0dyXy1aHUCMWG9fDE5Em78jGqTIciRBrM78r8xKXQbl3G6Nk55mLV4eLWw==
-X-Received: by 2002:adf:d22f:0:b0:1f1:e689:4c7e with SMTP id
- k15-20020adfd22f000000b001f1e6894c7emr5275064wrh.261.1646647584533; 
- Mon, 07 Mar 2022 02:06:24 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJxUvDpIeqKWt8CIQXDExkWl5eAjQP2FoQLwsnsY2XiBsdO5XRrvrEDCBEJDgYhUgAhrnrH3Ug==
+X-Received: by 2002:adf:e2cf:0:b0:1ed:a702:5ef4 with SMTP id
+ d15-20020adfe2cf000000b001eda7025ef4mr7494202wrj.487.1646647583911; 
+ Mon, 07 Mar 2022 02:06:23 -0800 (PST)
 Received: from t590.redhat.com (82-64-217-13.subs.proxad.net. [82.64.217.13])
  by smtp.gmail.com with ESMTPSA id
  r186-20020a1c2bc3000000b0037bdd94a4e5sm12654976wmr.39.2022.03.07.02.06.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Mar 2022 02:06:24 -0800 (PST)
+ Mon, 07 Mar 2022 02:06:23 -0800 (PST)
 From: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
 To: grub-devel@gnu.org
 Cc: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
-Subject: [PATCH v5 2/3] search: refactor --no-floppy option to have something
- generic
-Date: Mon,  7 Mar 2022 11:06:19 +0100
-Message-Id: <20220307100620.34309-3-rmetrich@redhat.com>
+Subject: [PATCH v5 1/3] search: fixed bug stopping iteration when --no-floppy
+ is used
+Date: Mon,  7 Mar 2022 11:06:18 +0100
+Message-Id: <20220307100620.34309-2-rmetrich@redhat.com>
 X-Mailer: git-send-email 2.35.1
 In-Reply-To: <20220307100620.34309-1-rmetrich@redhat.com>
 References: <20220307100620.34309-1-rmetrich@redhat.com>
@@ -96,112 +96,27 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 07 Mar 2022 10:06:31 -0000
 
+When using --no-floppy and a floppy was encountered, iterate_device()
+was returning 1, causing the iteration to stop instead of continuing.
+
 Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
 ---
- grub-core/commands/search.c      |  8 ++++----
- grub-core/commands/search_wrap.c | 13 +++++++------
- include/grub/search.h            | 14 +++++++++++---
- 3 files changed, 22 insertions(+), 13 deletions(-)
+ grub-core/commands/search.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
-index 51656e361..197eccdf8 100644
+index ed090b3af..51656e361 100644
 --- a/grub-core/commands/search.c
 +++ b/grub-core/commands/search.c
-@@ -47,7 +47,7 @@ struct search_ctx
- {
-   const char *key;
-   const char *var;
--  int no_floppy;
-+  enum search_flags flags;
-   char **hints;
-   unsigned nhints;
-   int count;
-@@ -62,7 +62,7 @@ iterate_device (const char *name, void *data)
-   int found = 0;
- 
+@@ -64,7 +64,7 @@ iterate_device (const char *name, void *data)
    /* Skip floppy drives when requested.  */
--  if (ctx->no_floppy &&
-+  if (ctx->flags & SEARCH_FLAGS_NO_FLOPPY &&
+   if (ctx->no_floppy &&
        name[0] == 'f' && name[1] == 'd' && name[2] >= '0' && name[2] <= '9')
-     return 0;
+-    return 1;
++    return 0;
  
-@@ -261,13 +261,13 @@ try (struct search_ctx *ctx)
- }
- 
- void
--FUNC_NAME (const char *key, const char *var, int no_floppy,
-+FUNC_NAME (const char *key, const char *var, enum search_flags flags,
- 	   char **hints, unsigned nhints)
- {
-   struct search_ctx ctx = {
-     .key = key,
-     .var = var,
--    .no_floppy = no_floppy,
-+    .flags = flags,
-     .hints = hints,
-     .nhints = nhints,
-     .count = 0,
-diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
-index 47fc8eb99..8e90bbdcc 100644
---- a/grub-core/commands/search_wrap.c
-+++ b/grub-core/commands/search_wrap.c
-@@ -89,6 +89,7 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
-   const char *id = 0;
-   int i = 0, j = 0, nhints = 0;
-   char **hints = NULL;
-+  enum search_flags flags = 0;
- 
-   if (state[SEARCH_HINT].set)
-     for (i = 0; state[SEARCH_HINT].args[i]; i++)
-@@ -180,15 +181,15 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
-       goto out;
-     }
- 
-+  if (state[SEARCH_NO_FLOPPY].set)
-+    flags |= SEARCH_FLAGS_NO_FLOPPY;
-+
-   if (state[SEARCH_LABEL].set)
--    grub_search_label (id, var, state[SEARCH_NO_FLOPPY].set, 
--		       hints, nhints);
-+    grub_search_label (id, var, flags, hints, nhints);
-   else if (state[SEARCH_FS_UUID].set)
--    grub_search_fs_uuid (id, var, state[SEARCH_NO_FLOPPY].set,
--			 hints, nhints);
-+    grub_search_fs_uuid (id, var, flags, hints, nhints);
-   else if (state[SEARCH_FILE].set)
--    grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set, 
--			 hints, nhints);
-+    grub_search_fs_file (id, var, flags, hints, nhints);
-   else
-     grub_error (GRUB_ERR_INVALID_COMMAND, "unspecified search type");
- 
-diff --git a/include/grub/search.h b/include/grub/search.h
-index d80347df3..bbfa6a787 100644
---- a/include/grub/search.h
-+++ b/include/grub/search.h
-@@ -19,11 +19,19 @@
- #ifndef GRUB_SEARCH_HEADER
- #define GRUB_SEARCH_HEADER 1
- 
--void grub_search_fs_file (const char *key, const char *var, int no_floppy,
-+enum search_flags
-+  {
-+    SEARCH_FLAGS_NO_FLOPPY	= 1
-+  };
-+
-+void grub_search_fs_file (const char *key, const char *var,
-+			  enum search_flags flags,
- 			  char **hints, unsigned nhints);
--void grub_search_fs_uuid (const char *key, const char *var, int no_floppy,
-+void grub_search_fs_uuid (const char *key, const char *var,
-+			  enum search_flags flags,
- 			  char **hints, unsigned nhints);
--void grub_search_label (const char *key, const char *var, int no_floppy,
-+void grub_search_label (const char *key, const char *var,
-+			enum search_flags flags,
- 			char **hints, unsigned nhints);
- 
- #endif
+ #ifdef DO_SEARCH_FS_UUID
+ #define compare_fn grub_strcasecmp
 -- 
 2.35.1
 
