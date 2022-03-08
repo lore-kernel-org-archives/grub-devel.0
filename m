@@ -1,66 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nRhGO-0006D5-0u
+	id 1nRhGO-0006Dw-8A
 	for mharc-grub-devel@gnu.org; Tue, 08 Mar 2022 16:21:00 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:47972)
+Received: from eggs.gnu.org ([209.51.188.92]:47996)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nRhGK-00065r-MY
- for grub-devel@gnu.org; Tue, 08 Mar 2022 16:20:56 -0500
-Received: from [2607:f8b0:4864:20::833] (port=34576
- helo=mail-qt1-x833.google.com)
+ id 1nRhGM-00066x-2T
+ for grub-devel@gnu.org; Tue, 08 Mar 2022 16:20:58 -0500
+Received: from [2607:f8b0:4864:20::82a] (port=44836
+ helo=mail-qt1-x82a.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nRhGH-0006ep-Lc
- for grub-devel@gnu.org; Tue, 08 Mar 2022 16:20:56 -0500
-Received: by mail-qt1-x833.google.com with SMTP id c4so302834qtx.1
- for <grub-devel@gnu.org>; Tue, 08 Mar 2022 13:20:50 -0800 (PST)
+ id 1nRhGK-0006f9-JO
+ for grub-devel@gnu.org; Tue, 08 Mar 2022 16:20:57 -0500
+Received: by mail-qt1-x82a.google.com with SMTP id v3so257442qta.11
+ for <grub-devel@gnu.org>; Tue, 08 Mar 2022 13:20:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Q5J434No8jFGxnvveFczsMPXrNHhL1uLBTtRcFQ/3PQ=;
- b=qc4A+2tdav8VEUbG+TGdtFxtgghQex+vWqPkSmNqc8g8xpulHuSpXPiScpFjP4wtd5
- /pEpj8U4G73pa/fBtK6gZBHGmzq79/JQKpYq70tF4t/1WuvDqY0tjAJ/u4fp2i2FrtGo
- /6Qnxu+fqfG2j4WNVO+CS7YYqT+VroXEOAJK8tz5SoBTbcrjKR1mtiBHcQn+dtvCsssR
- xXknvWik2B81BU8BAQDiVyauaQHNM4pDchPknN4su5eQaNcamJ0VxsO70O8x36Cd2D6n
- kbv86ZIJVYQCoSFKOweeAHpWpSluEWLH3tskRbC+3q5/hLfgJMrfmz6QQhwBzCJkIcoY
- 1LVg==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=iKul1hgPOSpyFjaC+oM6uqaGhCKDwHyJHQVgrklyeiE=;
+ b=yGz8naXryDF5P01x56HUI4nsegDZr2aR8bkioknhP0Q1lRQSuE84ybo72JSJZ2Pqfj
+ CmaMrtW9J3KK40xJ3CJozHYjNV+v1WTAzk0HXbxTFb7Y434j4GkEhhMfOZIpD0SHQHT1
+ NXo2k1mU7WK2giEwME3BeoEz9OGfFaP9EL1YgUalYAtREa1kjPUDioq2QOyyAl7ab9nd
+ 7nXcJyZ8AG66XJBaGX6XunJ5eCxr/aJWEDBjXkR0XW+wqii42TM+8AjdpQXGK7vtcaPG
+ d+CBI6F8PkQofvFAHzCnCFdsToCH3cdq5RG/Af1cTvxmVy9UfLsET9Y0tRWsEFyJCkzP
+ Rfsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Q5J434No8jFGxnvveFczsMPXrNHhL1uLBTtRcFQ/3PQ=;
- b=DcpKDtC8IxV2QCF9RQYP3go4WMtu19hbcdCsxPcL8t/ks+8JaD+4uTCHn1qRWCEsxn
- Q46xBezoAeRXv/4Lec+xMvrdyIKmYMb9kVB60zCaWDwQ4rCYVhUQO0cQZy5OMD2FNLq2
- 9R8DBoaLt9aeJNgQOyjBddme+CTj6N3Ttzpe4DPdpEvlOrhwkpIV4G9Fgidr/loJu5W3
- TjDqNVyxN2Cq6o9rjc3r/MH8FduOLftKJe+JKcFuYmuvDxl2tE5MkzTiuPGKhMIBt4Gp
- ItZPDyRaFdLMSBzF9mafrnBxT/mdadeja/cqJ1zBCAiiFh8i1mF2Ya9/7JRsN7JhJ00h
- nF1Q==
-X-Gm-Message-State: AOAM530KqRzO12ihFT6Xedh6Qwsli1PEMcFXwmT90F7jOwwnHaB7OtXB
- yWP5fkSivH4n+mtOzONVKuNXtA==
-X-Google-Smtp-Source: ABdhPJyuiIvUZjF9OJpBeIN2Qn+dq2gR3zU9h2FH6LA69K/EZzOzLwxsZII0L7alBsCMJq5c9OxlyA==
-X-Received: by 2002:ac8:570d:0:b0:2dd:97c8:e413 with SMTP id
- 13-20020ac8570d000000b002dd97c8e413mr15459543qtw.3.1646774449831; 
- Tue, 08 Mar 2022 13:20:49 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=iKul1hgPOSpyFjaC+oM6uqaGhCKDwHyJHQVgrklyeiE=;
+ b=iwwLsJzPPKU4KZxpsXBMD/NqG0ViQJghFHiTbuoieBHpyGpAV6G5zeKa4CGNO5z0Hs
+ OL0VJmQfH30jUKxcvD/QTDMoM9Jjbe+eV9uCTkTeu/0yOffIGRXC3tQ8lWzJsjLsky/k
+ dUezsN1n1gtqI8usj9E9/IpYAq2FcYnxoW9eMoVV6zbLL94ExPuhyObqLiH4CrphZkhn
+ QQoD5fkaBxXWqb0Y0ShI2xSu30jvNPEwTiskvyb+NLFL0aKMcNN4WpF0/W7KXAXZ00f1
+ YFfkocn8AHN4uqgS3L8COeBY63inkUUZiRKKA6m+bhq3TzJ/TQQragHFX2Yh0Z40EzkJ
+ XLjA==
+X-Gm-Message-State: AOAM5312zWG8N9gPxf2lxIbY7BRPk1EjZV/CI+y3l7hxgxrOhOX4MaN8
+ f5fiwTC4iHJGgtymGcP4OLAkNA==
+X-Google-Smtp-Source: ABdhPJyGTIlVSj4I//jpZbvlEEMDImHKjonuWW6zOErgNXcn6cW9965gBmafTCJZY5OvqpDHNLkPLQ==
+X-Received: by 2002:ac8:7f51:0:b0:2dd:dbca:1f40 with SMTP id
+ g17-20020ac87f51000000b002dddbca1f40mr14954646qtk.463.1646774455634; 
+ Tue, 08 Mar 2022 13:20:55 -0800 (PST)
 Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
  by smtp.gmail.com with ESMTPSA id
- w17-20020ac857d1000000b002e19feda592sm38088qta.85.2022.03.08.13.20.47
+ w17-20020ac857d1000000b002e19feda592sm38088qta.85.2022.03.08.13.20.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Mar 2022 13:20:49 -0800 (PST)
+ Tue, 08 Mar 2022 13:20:55 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 0/3] Net fix and improvements
-Date: Tue,  8 Mar 2022 15:20:17 -0600
-Message-Id: <cover.1646679955.git.development@efficientek.com>
+Subject: [PATCH 2/3] net: Avoid unnecessary calls to grub_net_tcp_retransmit
+Date: Tue,  8 Mar 2022 15:20:19 -0600
+Message-Id: <2e55f210c74f37f998f320060194efe223a3a529.1646679955.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1646679955.git.development@efficientek.com>
+References: <cover.1646679955.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::833
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82a
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
- envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
 X-Spam_score_int: -4
 X-Spam_score: -0.5
 X-Spam_bar: /
@@ -80,44 +82,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Mar 2022 21:20:56 -0000
+X-List-Received-Date: Tue, 08 Mar 2022 21:20:58 -0000
 
-The first patch looks like it was a copy/paste error. If the net module is
-unloaded, grub_net_poll_cards_idle should be NULL so that a function in the
-net module which now doesn't exist.
+In grub_net_poll_cards_idle_real, only call grub_net_tcp_retransmit if there
+are network cards found. If there are no network card found, there can be no
+tcp sockets to transmit on.
 
-The second and third patches are for performance and were helpful when
-debugging GRUB. When the net module is loaded, even if there are no net
-cards found, grub_net_poll_cards_idle will call grub_net_tcp_retransmit()
-unconditionally. But there's no need to go through tcp retransmit logic if
-there aren't any cards that we could be retransmitting on.
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ grub-core/net/net.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-As for the third patch, if the machine has network cards found, but there are
-no tcp open sockets (because the user doesn't use the network to boot), then
-grub_net_tcp_retransmit() should be a noop. Thus is doesn't need to call
-grub_get_time_ms(), which does a call into firmware on powerpc-ieee1275. So
-only call grub_get_time_ms() if there are tcp sockets.
-
-Calls to grub_net_poll_cards_idle can happen a lot when GRUB is waiting for a
-keypress (grub_getkey_noblock calls grub_net_poll_cards_idle). I found this
-annoying when debugging an issue in GRUB with GDB and I found that nearly
-every time I interrupted GRUB with the GDB I was landing in OpenBIOS's
-milliseconds call and then I had to step out back into GRUB which could be
-a hundred or more instructions. This reduces the probability that interrupting
-GRUB lands in the firmware when GRUB is blocked waiting on a keypress.
-
-Glenn
-
-Glenn Washburn (3):
-  net: Unset grub_net_poll_cards_idle when net module has been unloaded
-  net: Avoid unnecessary calls to grub_net_tcp_retransmit
-  net/tcp: Only call grub_get_time_ms when there are sockets to
-    potentially retransmit for
-
- grub-core/net/net.c | 5 +++--
- grub-core/net/tcp.c | 9 +++++++--
- 2 files changed, 10 insertions(+), 4 deletions(-)
-
+diff --git a/grub-core/net/net.c b/grub-core/net/net.c
+index 563dea9ec8..e208b84019 100644
+--- a/grub-core/net/net.c
++++ b/grub-core/net/net.c
+@@ -1580,7 +1580,8 @@ grub_net_poll_cards_idle_real (void)
+ 	|| ctime >= card->last_poll + card->idle_poll_delay_ms)
+       receive_packets (card, 0);
+   }
+-  grub_net_tcp_retransmit ();
++  if (grub_net_cards)
++    grub_net_tcp_retransmit ();
+ }
+ 
+ /*  Read from the packets list*/
 -- 
 2.27.0
 
