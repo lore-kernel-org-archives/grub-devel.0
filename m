@@ -1,73 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nS2V2-0000xD-3N
-	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2022 15:01:32 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:56808)
+	id 1nS2sQ-0005QR-Kq
+	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2022 15:25:42 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:33188)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nS2Uz-0000u5-UX
- for grub-devel@gnu.org; Wed, 09 Mar 2022 15:01:30 -0500
-Received: from [2607:f8b0:4864:20::72b] (port=39629
- helo=mail-qk1-x72b.google.com)
+ id 1nS2sP-0005QI-62
+ for grub-devel@gnu.org; Wed, 09 Mar 2022 15:25:41 -0500
+Received: from [2607:f8b0:4864:20::732] (port=34584
+ helo=mail-qk1-x732.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nS2Ux-00045t-Qr
- for grub-devel@gnu.org; Wed, 09 Mar 2022 15:01:29 -0500
-Received: by mail-qk1-x72b.google.com with SMTP id b67so2707169qkc.6
- for <grub-devel@gnu.org>; Wed, 09 Mar 2022 12:01:27 -0800 (PST)
+ id 1nS2sM-0007l5-TV
+ for grub-devel@gnu.org; Wed, 09 Mar 2022 15:25:40 -0500
+Received: by mail-qk1-x732.google.com with SMTP id 1so2166353qke.1
+ for <grub-devel@gnu.org>; Wed, 09 Mar 2022 12:25:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=+6yCFltH1qNAFqb47DYyoadbcahllUbreR2/S3CyZQY=;
- b=nLodkG46lFUnvI9sAqanGpiS5fDUCO2XI5DQNQbUoF7Btw7ycRkRlfwaQKq42kHWpr
- ETjp+dHzagMqSJd8a0X/2SKhep6gLcEePnuADYFh9yEX9gTl0wXBAogKJALuCg/YsXll
- ezAZT/vt+gDijfqzf3MwHXHDpc3sEH3f/owk4WDzKL+uiXk9nT5TnHtt9l0p42ejeKwV
- fVurNebFuSlWmLT1tlr3fmyDzXEPsEi63C3cqwddXc5pWmFwvNHJQ23vSem0bXelnpTY
- a2wRFvb0KbIqbmnE9AbpGB5SAKmGfBY4+jyqeDta0K7hOdlRpha+r8ExD1ieHnS6q3hE
- RgLw==
+ bh=m/2Mn5LuA99Bnu9Izdebg2QbBgg1PqEpB4zOK+Q7Ehg=;
+ b=4jwq1mYf8kumCBlVvEe/zR/Hr0cl6i1q5Q1AYUAf44A9QjNLmuS8kByvX57P0oUp+K
+ PbX378SohPlHGCkhTqCyGtlBT/9otqZN9X3rMP3TmuD7qnS8kLBtNA6SL8FxPLJ3Ygfn
+ GwS0nijORYDCV7Ivhrj8vmQ5R2RXAtP9k/iba0n9h2Nn8kmbtvTjbzGanZpbVRyDUwHp
+ 0Dy37o0yPC9gpjlsZvMmfeUZFVIehVZUYxGcsk6mqPr67f5T/v0pepsE0aJgfF6+r6lh
+ ovV9O68T0jav5PgRD5D1/RUK7vHvlnvCCDrr0O0Qu4YlzkCWIwbIpKSsD40AV3T+mDwd
+ Vf6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=+6yCFltH1qNAFqb47DYyoadbcahllUbreR2/S3CyZQY=;
- b=2Srsh3YhLd6EPDAbWBwJdVqPK8H97DXFH1XM1RkMz94Ku8xUoX+LbpvGi7hK2nVTQJ
- 8rNqA0LrHJOSplOimALCkLPlDkweh7tGd5w+GxmQnn/f5veH+VIJarqkAPO91NxmLQt8
- oFA2ugw/PzStRW4OKY8YnZWUAeNUGuldMRog68sMce1lBxyrJ73Cduq1rh4nHufEmGEk
- J2EDZgZIgfLzkNuj6ChO0wYWZuhrm10Y0eQU464frAUD/1HIRFeveF28VGIEwCaGQzFJ
- XTGPqesRprUG97HYYqomTyqH4ruyeaa3a71yXqnnC0/42KRcf6eMXWgofMMtlDGNiRYd
- TWjQ==
-X-Gm-Message-State: AOAM533VXZKKd1/nDSGveUsxtKsI+6WVdxTY/9fzX85ly1rhhetMM6Ku
- 9gZM7iCh2pTfIOE7IdnavOlu/g==
-X-Google-Smtp-Source: ABdhPJwAjXg55rxY5kX+djkm/rl8PbmtM2kyWclUkYSAVlKE61qIC/rfLzDqwzfEf/TANeWH3qruhA==
-X-Received: by 2002:ae9:e607:0:b0:67b:1209:afbb with SMTP id
- z7-20020ae9e607000000b0067b1209afbbmr922671qkf.584.1646856086660; 
- Wed, 09 Mar 2022 12:01:26 -0800 (PST)
+ bh=m/2Mn5LuA99Bnu9Izdebg2QbBgg1PqEpB4zOK+Q7Ehg=;
+ b=Au8XM/KAcbckBNyoNTZMc1EoZsQ1UxbU7zBxuMp5PoJ33GNsPUd+9c8Pef9Kv+jCuw
+ pua2/mA8vVvQVjcN5cKeuka3wk3rmUlsCokq/4Dejyny3syyQLPqhKl8NqrcNjM6K/e7
+ XpAoJG0arZKzFG/3wrSYYF1e9ZQv7sazA0puVuLEBJNmzgh8fN6z2BSVvv/YHPAzWck0
+ kMPxL7PT9gLzKkKlPCFdznEnOfZ3aoepR1aEnesfeYNa5CCg/N/sftZJsCoYCnTy6uzp
+ 4KxXf2Uf54m7OXDRUI7Oo+wt8mzKZo8Oe64wLoG6lIJtkqCS/Uzury+9itVfS2cwb0Xu
+ 863A==
+X-Gm-Message-State: AOAM532Eivla5Kt7IQEL6wn6BDSgFvaLH+Cf7/5Yygj75OxaHodegxFl
+ /cFA/JlvSvsAxqKBfuTVPJ6Iyg==
+X-Google-Smtp-Source: ABdhPJz1W+fIv/DaxGdkQ77p1+p79LlSWggw/zscNk8UTsPgvkMvX8CG4/8gAn7S1KxcbcQFqaZ/OQ==
+X-Received: by 2002:a37:a9d3:0:b0:47d:876b:a51e with SMTP id
+ s202-20020a37a9d3000000b0047d876ba51emr983932qke.476.1646857537852; 
+ Wed, 09 Mar 2022 12:25:37 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
  by smtp.gmail.com with ESMTPSA id
- n131-20020a372789000000b0067bce1ac001sm1401875qkn.71.2022.03.09.12.01.24
+ v31-20020a05622a189f00b002e077568b77sm1937628qtc.59.2022.03.09.12.25.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Mar 2022 12:01:26 -0800 (PST)
-Date: Wed, 9 Mar 2022 14:01:16 -0600
+ Wed, 09 Mar 2022 12:25:37 -0800 (PST)
+Date: Wed, 9 Mar 2022 14:25:28 -0600
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Robbie Harwood <rharwood@redhat.com>, The development of GNU GRUB
- <grub-devel@gnu.org>
-Subject: Re: [PATCH v8 0/6] Update gnulib version and drop most gnulib patches
-Message-ID: <20220309140116.038fdc25@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220309154243.kturh2kjtadds3p3@tomti.i.net-space.pl>
-References: <20220302190829.195337-1-rharwood@redhat.com>
- <20220304180110.3b29b70d@crass-HP-ZBook-15-G2>
- <20220307021549.5ee6fa68@crass-HP-ZBook-15-G2>
- <20220309154243.kturh2kjtadds3p3@tomti.i.net-space.pl>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] gdb: Add malloc and free symbols to kernel.exec to
+ improve gdb functionality
+Message-ID: <20220309142528.6161cde6@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220309154957.fprzbmse3kk3ap5y@tomti.i.net-space.pl>
+References: <20220303002512.10596-1-development@efficientek.com>
+ <20220309154957.fprzbmse3kk3ap5y@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::72b
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::732
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72b;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x732.google.com
 X-Spam_score_int: -4
 X-Spam_score: -0.5
 X-Spam_bar: /
@@ -87,82 +85,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Mar 2022 20:01:30 -0000
+X-List-Received-Date: Wed, 09 Mar 2022 20:25:41 -0000
 
-On Wed, 9 Mar 2022 16:42:43 +0100
+On Wed, 9 Mar 2022 16:49:57 +0100
 Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> On Mon, Mar 07, 2022 at 02:15:49AM -0600, Glenn Washburn wrote:
-> > On Fri, 4 Mar 2022 18:01:10 -0600
-> > Glenn Washburn <development@efficientek.com> wrote:
+> On Wed, Mar 02, 2022 at 06:25:12PM -0600, Glenn Washburn wrote:
+> > Add linker flags when linking kernel.exec to have malloc and free point to
+> > grub_malloc and grub_free respectively. Some gdb functionality depends on
+> > gdb locating the symbols "malloc" and "free", such as dynamically creating
+> > strings for arguments to injected function calls. A trivial example would
+> > the gdb command 'p strlen("astring")'.
 > >
-> > > On Wed,  2 Mar 2022 14:08:23 -0500
-> > > Robbie Harwood <rharwood@redhat.com> wrote:
-> > >
-> > > > Changes this version:
-> > > >
-> > > > - Reorder last two commits so that warning fixes come after the cha=
-nge that
-> > > >   introduces them.
-> > > > - Fix comment formatting to comply with grub2 style.
-> > >
-> > > Either I missed it before or something changed. But I'm getting this
-> > > build error now for x86_64-efi, and I'm not getting it without this p=
-atch
-> > > series.
-> > >
-> > > In file included from /root/grub-tests.update-gnulib/grub/include/gru=
-b/disk.h:31
-> > > ,
-> > >                  from /root/grub-tests.update-gnulib/grub/include/gru=
-b/file.h:26
-> > > ,
-> > >                  from /root/grub-tests.update-gnulib/grub/include/gru=
-b/loader.h:
-> > > 23,
-> > >                  from /root/grub-tests.update-gnulib/grub/grub-core/l=
-oader/i386/
-> > > bsd.c:19:
-> > > /root/grub-tests.update-gnulib/grub/grub-core/loader/i386/bsd.c: In f=
-unction =E2=80=98gr
-> > > ub_freebsd_add_meta_module=E2=80=99:
-> > > /root/grub-tests.update-gnulib/grub/include/grub/misc.h:71:10: error:=
- =E2=80=98ptr=E2=80=99 may be used uninitialized in this function [-Werror=
-=3Dmaybe-uninitialized]
-> > >    71 |   return grub_memmove (dest, src, n);
-> > >       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-> > > /root/grub-tests.update-gnulib/grub/grub-core/loader/i386/bsd.c:266:9=
-: note: =E2=80=98ptr=E2=80=99 was declared here
-> > >   266 |   void *ptr;
-> > >       |         ^~~
-> > >
-> > > Reviewing the code it doesn't look like ptr can actually be used
-> > > uninitialized, so it seems like GCC 10.1.0 isn't smart enough to figu=
-re
-> > > that out. Initializing to NULL fixes the build issue.
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> > This should have been included in the gdb patch series I recently sent,
+> > although its not required by nor requires any of those patches.
 > >
-> > For completeness, I just realized that I wasn't using the compiler I
-> > thought I was using. Turns out this issue is with x86_64 Debian 11's
-> > GCC, which is 10.2.1. I don't think this is relevant to the issue, but
-> > may help in reproducing if needed.
+> > Glenn
 > >
-> > After some more testing, I've narrowed it down to passing -O2 to gcc,
-> > without which the series builds fine.
->=20
-> Thanks for the report. I am just running build tests for all architectures
-> and platforms with GCC 10/11. I have spotted and fixed 2 additional probl=
-ems.
-> I hope I will post fixes for all of them tomorrow.
+> > ---
+> >  conf/Makefile.common | 1 +
+> >  1 file changed, 1 insertion(+)
+> >
+> > diff --git a/conf/Makefile.common b/conf/Makefile.common
+> > index f0bb6e160a..069b428c1a 100644
+> > --- a/conf/Makefile.common
+> > +++ b/conf/Makefile.common
+> > @@ -36,6 +36,7 @@ BUILD_CPPFLAGS += $(CPPFLAGS_DEFAULT)
+> >
+> >  CFLAGS_KERNEL = $(CFLAGS_PLATFORM) -ffreestanding
+> >  LDFLAGS_KERNEL = $(LDFLAGS_PLATFORM) -nostdlib $(TARGET_LDFLAGS_OLDMAGIC)
+> > +LDFLAGS_KERNEL += -Wl,--defsym=malloc=grub_malloc -Wl,--defsym=free=grub_free
+> 
+> Could not we teach gdb somehow to use grub_malloc()/grub_free() instead
+> of malloc()/free()?
 
-They are not, build errors, are they? If so, I'm curious what targets
-they are for and why I'm not seeing them either.
+Considering the tons of options that GDB has, I was hoping the same
+thing. Unfortunately, it appears to be hardcoded[1]. So not without
+changing the source.
 
 Glenn
 
->=20
-> Robbie and I discovered another gnulib build issue for Windows platforms.
-> I prepared a patch and will share it with Robbie to send it in updated
-> gnulib v9 patchset.
->=20
+[1]
+https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gdb/valops.c;hb=HEAD#l169
+
+> 
 > Daniel
 
