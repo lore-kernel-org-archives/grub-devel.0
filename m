@@ -1,37 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nRyT1-0008S9-IQ
-	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2022 10:43:11 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53960)
+	id 1nRyVk-0001vE-6Q
+	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2022 10:46:00 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:55140)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nRySz-0008Rb-VL
- for grub-devel@gnu.org; Wed, 09 Mar 2022 10:43:09 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:49874)
+ id 1nRyVi-0001tm-Un
+ for grub-devel@gnu.org; Wed, 09 Mar 2022 10:45:59 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:49880)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nRySy-0002cD-2z
- for grub-devel@gnu.org; Wed, 09 Mar 2022 10:43:09 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50942 "EHLO
+ id 1nRyVd-0003ZW-DT
+ for grub-devel@gnu.org; Wed, 09 Mar 2022 10:45:58 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50946 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1697038AbiCIPmr (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 9 Mar 2022 16:42:47 +0100
+ id S1697038AbiCIPpv (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 9 Mar 2022 16:45:51 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 9 Mar 2022 16:42:43 +0100
+Date: Wed, 9 Mar 2022 16:45:48 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: Robbie Harwood <rharwood@redhat.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v8 0/6] Update gnulib version and drop most gnulib patches
-Message-ID: <20220309154243.kturh2kjtadds3p3@tomti.i.net-space.pl>
-References: <20220302190829.195337-1-rharwood@redhat.com>
- <20220304180110.3b29b70d@crass-HP-ZBook-15-G2>
- <20220307021549.5ee6fa68@crass-HP-ZBook-15-G2>
+To: Elyes Haouas <ehaouas@noos.fr>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 01/21] bus: Remove trailing whitespaces
+Message-ID: <20220309154548.rpvvpnvv55dgdgzz@tomti.i.net-space.pl>
+References: <20220304064215.2474-1-ehaouas@noos.fr>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20220307021549.5ee6fa68@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220304064215.2474-1-ehaouas@noos.fr>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,61 +48,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Mar 2022 15:43:10 -0000
+X-List-Received-Date: Wed, 09 Mar 2022 15:45:59 -0000
 
-On Mon, Mar 07, 2022 at 02:15:49AM -0600, Glenn Washburn wrote:
-> On Fri, 4 Mar 2022 18:01:10 -0600
-> Glenn Washburn <development@efficientek.com> wrote:
->
-> > On Wed,  2 Mar 2022 14:08:23 -0500
-> > Robbie Harwood <rharwood@redhat.com> wrote:
-> >
-> > > Changes this version:
-> > >
-> > > - Reorder last two commits so that warning fixes come after the change that
-> > >   introduces them.
-> > > - Fix comment formatting to comply with grub2 style.
-> >
-> > Either I missed it before or something changed. But I'm getting this
-> > build error now for x86_64-efi, and I'm not getting it without this patch
-> > series.
-> >
-> > In file included from /root/grub-tests.update-gnulib/grub/include/grub/disk.h:31
-> > ,
-> >                  from /root/grub-tests.update-gnulib/grub/include/grub/file.h:26
-> > ,
-> >                  from /root/grub-tests.update-gnulib/grub/include/grub/loader.h:
-> > 23,
-> >                  from /root/grub-tests.update-gnulib/grub/grub-core/loader/i386/
-> > bsd.c:19:
-> > /root/grub-tests.update-gnulib/grub/grub-core/loader/i386/bsd.c: In function ‘gr
-> > ub_freebsd_add_meta_module’:
-> > /root/grub-tests.update-gnulib/grub/include/grub/misc.h:71:10: error: ‘ptr’ may be used uninitialized in this function [-Werror=maybe-uninitialized]
-> >    71 |   return grub_memmove (dest, src, n);
-> >       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-> > /root/grub-tests.update-gnulib/grub/grub-core/loader/i386/bsd.c:266:9: note: ‘ptr’ was declared here
-> >   266 |   void *ptr;
-> >       |         ^~~
-> >
-> > Reviewing the code it doesn't look like ptr can actually be used
-> > uninitialized, so it seems like GCC 10.1.0 isn't smart enough to figure
-> > that out. Initializing to NULL fixes the build issue.
->
-> For completeness, I just realized that I wasn't using the compiler I
-> thought I was using. Turns out this issue is with x86_64 Debian 11's
-> GCC, which is 10.2.1. I don't think this is relevant to the issue, but
-> may help in reproducing if needed.
->
-> After some more testing, I've narrowed it down to passing -O2 to gcc,
-> without which the series builds fine.
+On Fri, Mar 04, 2022 at 07:41:55AM +0100, Elyes Haouas wrote:
+> Signed-off-by: Elyes Haouas <ehaouas@noos.fr>
 
-Thanks for the report. I am just running build tests for all architectures
-and platforms with GCC 10/11. I have spotted and fixed 2 additional problems.
-I hope I will post fixes for all of them tomorrow.
+For whole patch series Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
 
-Robbie and I discovered another gnulib build issue for Windows platforms.
-I prepared a patch and will share it with Robbie to send it in updated
-gnulib v9 patchset.
+Thanks,
 
 Daniel
 
