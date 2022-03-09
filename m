@@ -1,37 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nRynS-0004xF-UD
-	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2022 11:04:19 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:60238)
+	id 1nRytB-0000Jf-U9
+	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2022 11:10:14 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:33486)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nRynQ-0004vu-Pp
- for grub-devel@gnu.org; Wed, 09 Mar 2022 11:04:16 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:49916)
+ id 1nRyt6-0000Hj-NF
+ for grub-devel@gnu.org; Wed, 09 Mar 2022 11:10:08 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:49929)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nRynO-0007mx-CA
- for grub-devel@gnu.org; Wed, 09 Mar 2022 11:04:15 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50976 "EHLO
+ id 1nRyt5-0000Mh-6D
+ for grub-devel@gnu.org; Wed, 09 Mar 2022 11:10:08 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50984 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2131482AbiCIQEK (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 9 Mar 2022 17:04:10 +0100
+ id S1697038AbiCIQKD (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 9 Mar 2022 17:10:03 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 9 Mar 2022 17:04:08 +0100
+Date: Wed, 9 Mar 2022 17:10:01 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
-Cc: Qiumiao Zhang via Grub-devel <grub-devel@gnu.org>,
- Qiumiao Zhang <zhangqiumiao1@huawei.com>, fengtao40@huawei.com,
- rose.chen@huawei.com, yanan@huawei.com
-Subject: Re: [PATCH] net: fix null pointer dereference when parsing
- ICMP6_ROUTER_ADVERTISE messages
-Message-ID: <20220309160408.cycfjipn4qqitgdw@tomti.i.net-space.pl>
-References: <20220217134858.1997-1-zhangqiumiao1@huawei.com>
- <20220217153252.14af7e8e@crass-HP-ZBook-15-G2>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] po: Un-transliterate the %zu format code
+Message-ID: <20220309161001.rnewvl6z4dvv4bbc@tomti.i.net-space.pl>
+References: <20220307181536.3671774-1-development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20220217153252.14af7e8e@crass-HP-ZBook-15-G2>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20220307181536.3671774-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,53 +49,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Mar 2022 16:04:17 -0000
+X-List-Received-Date: Wed, 09 Mar 2022 16:10:09 -0000
 
-On Thu, Feb 17, 2022 at 03:32:52PM -0600, Glenn Washburn wrote:
-> On Thu, 17 Feb 2022 21:48:58 +0800
-> Qiumiao Zhang via Grub-devel <grub-devel@gnu.org> wrote:
->
-> > During UEFI PXE boot in IPv6 network, if the DHCP server adopts stateful automatic
-> > configuration, when the client receives the ICMP6_ROUTER_ADVERTISE message multicast
-> > from the server, it will cause the problem of dereference null
-> > pointer and cause the grub2 program to crash.
->
-> This commit message could be more clear. Maybe have something like:
->
->   During UEFI PXE boot in IPv6 network, if the DHCP server adopts
->   stateful automatic configuration, then the client receives a
->   ICMP6_ROUTER_ADVERTISE multicast message from the server. This may be
->   received without the interfaced having a configured network address,
->   so orig_inf will be null, which can lead to a null dereference when
->   creating the default route.
->
-> Of course, assuming that the above is in fact correct.
->
-> >
-> > Fixes bug: https://savannah.gnu.org/bugs/index.php?62072
-> > ---
-> >  grub-core/net/icmp6.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/grub-core/net/icmp6.c b/grub-core/net/icmp6.c
-> > index 2cbd95d..264fc4a 100644
-> > --- a/grub-core/net/icmp6.c
-> > +++ b/grub-core/net/icmp6.c
-> > @@ -477,7 +477,7 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
-> >
-> >  	    /* May not have gotten slaac info, find a global address on this
-> >  	      card.  */
-> > -	    if (route_inf == NULL)
-> > +	    if (route_inf == NULL && orig_inf != NULL)
->
-> So if orig_inf == NULL and route_inf == NULL here, we do not set a
-> default route. Does this have any implications to be concerned about?
->
-> In this case, can we still find a good route interface and setup a
-> default route?
+On Mon, Mar 07, 2022 at 12:15:36PM -0600, Glenn Washburn wrote:
+> Commit 45bffae13 uses the %zu format specifier which has not been used in
 
-Qiumiao, I am happy to take this patch but before that please address
-Glenn's concerns.
+If you mention a commit please use the following format:
+  commit 45bffae13 (util/resolve: Bail with error if moddep.lst file line is too long)
+
+> any translated strings yet. So the sed scripts used for tranliterating
+> certain languages need to be updated otherwise creation of the message
+> indexes will fail on an unknown format code. This is essentially the same
+> issue fixed for the %m format code in commit 2e246b6f.
+
+Ditto.
+
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  po/arabic.sed   | 3 ++-
+>  po/cyrillic.sed | 3 ++-
+>  po/greek.sed    | 3 ++-
+>  po/hebrew.sed   | 3 ++-
+>  4 files changed, 8 insertions(+), 4 deletions(-)
+>
+> diff --git a/po/arabic.sed b/po/arabic.sed
+> index 21dc8b6db2..3fbee72480 100644
+> --- a/po/arabic.sed
+> +++ b/po/arabic.sed
+> @@ -74,9 +74,10 @@ s,%\([0-9]*\)للد,%\1lld,g
+>
+>  s,%\([0-9\.\*]*\)س,%\1s,g
+>  s,%\([0-9\.\*]*\)م,%\1m,g
+> -s,%\([0-9]*\)لو,%\1lu,g
+>  s,%\([0-9]*\)و,%\1u,g
+> +s,%\([0-9]*\)لو,%\1lu,g
+
+I am OK with this move but please mention it in the commit message.
+
+>  s,%\([0-9]*\)للو,%\1llu,g
+> +s,%\([0-9]*\)زو,%\1zu,g
+>  s,%\([0-9]*\)كس,%\1x,g
+>  s,%\([0-9]*\)لكس,%\1lx,g
+>  s,%\([0-9]*\)للكس,%\1llx,g
+> diff --git a/po/cyrillic.sed b/po/cyrillic.sed
+> index 2e3e6655d6..472f095295 100644
+> --- a/po/cyrillic.sed
+> +++ b/po/cyrillic.sed
+> @@ -97,9 +97,10 @@ s,%\([0-9]*\)ллд,%\1lld,g
+>
+>  s,%\([0-9\.\*]*\)с,%\1s,g
+>  s,%\([0-9\.\*]*\)м,%\1m,g
+> -s,%\([0-9]*\)лу,%\1lu,g
+>  s,%\([0-9]*\)у,%\1u,g
+> +s,%\([0-9]*\)лу,%\1lu,g
+
+Ditto and below...
 
 Daniel
 
