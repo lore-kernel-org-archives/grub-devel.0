@@ -1,76 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nRhGQ-0006MD-DB
-	for mharc-grub-devel@gnu.org; Tue, 08 Mar 2022 16:21:02 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:48022)
+	id 1nRyT1-0008S9-IQ
+	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2022 10:43:11 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53960)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nRhGO-0006FL-If
- for grub-devel@gnu.org; Tue, 08 Mar 2022 16:21:00 -0500
-Received: from [2607:f8b0:4864:20::82e] (port=41668
- helo=mail-qt1-x82e.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nRhGN-0006fm-0G
- for grub-devel@gnu.org; Tue, 08 Mar 2022 16:21:00 -0500
-Received: by mail-qt1-x82e.google.com with SMTP id o22so270153qta.8
- for <grub-devel@gnu.org>; Tue, 08 Mar 2022 13:20:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=qs5uqaPFTEnssW75DgDTWIHkJ7xdQjRsHP4m3F5A9YQ=;
- b=esA74zT+6VQu8DuUZc9Nj08sD6iW4xEV3hzTOvyGxZ+hoNST/21r780iT+6f0zn/eV
- Xr4Ur2azLwwVQCr6+NhH0NE+ZwcEMAceGO6nD39PbkL2kXSWWckq/5vVdTlZi2kFWSwr
- NyrA8sLRhJ7sK04T7MHN+aJVWfdXEyA2h+CFDzU/UoP2gbWG8OfVgJp7C22zi9BiOb97
- rBQnFIsouVbAjqwDaT3DpHEf4sQIA4EEfeONu8Zad/SwZj0W7WcXzZbaA7oYHhGJEtpD
- /WbphLavDWBYREz5dGsV/qCM9S8BPdVAu9y7eylhu4PRAd1hu7hgyFtvlVs5kTOGZ7v9
- NWyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=qs5uqaPFTEnssW75DgDTWIHkJ7xdQjRsHP4m3F5A9YQ=;
- b=QQS0Me3hmkbo7iZbC3p+663ERYrDHwTcdyXrDX8WG2PZVQrzC/mboxBFgWSq5LEe7w
- LDh+VNnKuVTEDCBwpNXCpy+6lkz5N6U51+SYSmcs7KArpkMo7ijg+e4o6Jc6umMo1LT8
- MXvV6crhQ0WpPpRvJfuwChnLwARCxf8D185ExOcfNBTqVcqk1QbQwVaS7foEXhC3+Hhq
- qr5s3tgnnt4rH418hR2J5hKCHFVN6sPmh5pcqYWL3u85kmk6hjWZMeR1KX2Dw5r99rex
- L39qKHtLegTZRxPw6wtUHC/XomQjL8Rx782TRHI1wQdsxDULKT4l8A7UklptIPqgaYWo
- XjFg==
-X-Gm-Message-State: AOAM532rbT82aArUGVaetx7U+HQW4tUgGXAXPK4ghRkDshCrYJiIR01p
- RswW5AAFdETwxV56Ax8osFKizA==
-X-Google-Smtp-Source: ABdhPJyuFCgm5epNVPxdge3K2LlcqVZG/FY0Z1QIQiveVWUtUWTRpszX6pE64Q1zwD4jQkUBbv2q9A==
-X-Received: by 2002:ac8:5d49:0:b0:2e0:74df:5576 with SMTP id
- g9-20020ac85d49000000b002e074df5576mr3268631qtx.418.1646774458040; 
- Tue, 08 Mar 2022 13:20:58 -0800 (PST)
-Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
- by smtp.gmail.com with ESMTPSA id
- w17-20020ac857d1000000b002e19feda592sm38088qta.85.2022.03.08.13.20.56
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Mar 2022 13:20:57 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>,
-	grub-devel@gnu.org
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 3/3] net/tcp: Only call grub_get_time_ms when there are
- sockets to potentially retransmit for
-Date: Tue,  8 Mar 2022 15:20:20 -0600
-Message-Id: <7bef6e122fd4800a538414abd7537fe24c0b8aa4.1646679955.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1646679955.git.development@efficientek.com>
-References: <cover.1646679955.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nRySz-0008Rb-VL
+ for grub-devel@gnu.org; Wed, 09 Mar 2022 10:43:09 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:49874)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nRySy-0002cD-2z
+ for grub-devel@gnu.org; Wed, 09 Mar 2022 10:43:09 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50942 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1697038AbiCIPmr (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 9 Mar 2022 16:42:47 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 9 Mar 2022 16:42:43 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: Robbie Harwood <rharwood@redhat.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH v8 0/6] Update gnulib version and drop most gnulib patches
+Message-ID: <20220309154243.kturh2kjtadds3p3@tomti.i.net-space.pl>
+References: <20220302190829.195337-1-rharwood@redhat.com>
+ <20220304180110.3b29b70d@crass-HP-ZBook-15-G2>
+ <20220307021549.5ee6fa68@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::82e
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82e;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82e.google.com
-X-Spam_score_int: -4
-X-Spam_score: -0.5
-X-Spam_bar: /
-X-Spam_report: (-0.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+In-Reply-To: <20220307021549.5ee6fa68@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -83,37 +52,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Mar 2022 21:21:00 -0000
+X-List-Received-Date: Wed, 09 Mar 2022 15:43:10 -0000
 
-If there are no TCP sockets, this call to grub_get_time_ms is unneeded. This
-prevents a call into the firmware on some platforms.
+On Mon, Mar 07, 2022 at 02:15:49AM -0600, Glenn Washburn wrote:
+> On Fri, 4 Mar 2022 18:01:10 -0600
+> Glenn Washburn <development@efficientek.com> wrote:
+>
+> > On Wed,  2 Mar 2022 14:08:23 -0500
+> > Robbie Harwood <rharwood@redhat.com> wrote:
+> >
+> > > Changes this version:
+> > >
+> > > - Reorder last two commits so that warning fixes come after the change that
+> > >   introduces them.
+> > > - Fix comment formatting to comply with grub2 style.
+> >
+> > Either I missed it before or something changed. But I'm getting this
+> > build error now for x86_64-efi, and I'm not getting it without this patch
+> > series.
+> >
+> > In file included from /root/grub-tests.update-gnulib/grub/include/grub/disk.h:31
+> > ,
+> >                  from /root/grub-tests.update-gnulib/grub/include/grub/file.h:26
+> > ,
+> >                  from /root/grub-tests.update-gnulib/grub/include/grub/loader.h:
+> > 23,
+> >                  from /root/grub-tests.update-gnulib/grub/grub-core/loader/i386/
+> > bsd.c:19:
+> > /root/grub-tests.update-gnulib/grub/grub-core/loader/i386/bsd.c: In function ‘gr
+> > ub_freebsd_add_meta_module’:
+> > /root/grub-tests.update-gnulib/grub/include/grub/misc.h:71:10: error: ‘ptr’ may be used uninitialized in this function [-Werror=maybe-uninitialized]
+> >    71 |   return grub_memmove (dest, src, n);
+> >       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+> > /root/grub-tests.update-gnulib/grub/grub-core/loader/i386/bsd.c:266:9: note: ‘ptr’ was declared here
+> >   266 |   void *ptr;
+> >       |         ^~~
+> >
+> > Reviewing the code it doesn't look like ptr can actually be used
+> > uninitialized, so it seems like GCC 10.1.0 isn't smart enough to figure
+> > that out. Initializing to NULL fixes the build issue.
+>
+> For completeness, I just realized that I wasn't using the compiler I
+> thought I was using. Turns out this issue is with x86_64 Debian 11's
+> GCC, which is 10.2.1. I don't think this is relevant to the issue, but
+> may help in reproducing if needed.
+>
+> After some more testing, I've narrowed it down to passing -O2 to gcc,
+> without which the series builds fine.
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/net/tcp.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Thanks for the report. I am just running build tests for all architectures
+and platforms with GCC 10/11. I have spotted and fixed 2 additional problems.
+I hope I will post fixes for all of them tomorrow.
 
-diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
-index e8ad34b84d..75461eb54e 100644
---- a/grub-core/net/tcp.c
-+++ b/grub-core/net/tcp.c
-@@ -362,8 +362,13 @@ void
- grub_net_tcp_retransmit (void)
- {
-   grub_net_tcp_socket_t sock;
--  grub_uint64_t ctime = grub_get_time_ms ();
--  grub_uint64_t limit_time = ctime - TCP_RETRANSMISSION_TIMEOUT;
-+  grub_uint64_t ctime = 0, limit_time = 0;
-+
-+  if (tcp_sockets)
-+    {
-+      ctime = grub_get_time_ms ();
-+      limit_time = ctime - TCP_RETRANSMISSION_TIMEOUT;
-+    }
- 
-   FOR_TCP_SOCKETS (sock)
-   {
--- 
-2.27.0
+Robbie and I discovered another gnulib build issue for Windows platforms.
+I prepared a patch and will share it with Robbie to send it in updated
+gnulib v9 patchset.
 
+Daniel
 
