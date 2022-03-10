@@ -1,35 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nSRsS-00081e-7X
-	for mharc-grub-devel@gnu.org; Thu, 10 Mar 2022 18:07:24 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:55022)
+	id 1nSRv5-0001oL-6E
+	for mharc-grub-devel@gnu.org; Thu, 10 Mar 2022 18:10:07 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:56018)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nSRsQ-00081P-3b
- for grub-devel@gnu.org; Thu, 10 Mar 2022 18:07:22 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:51456)
+ id 1nSRv3-0001mT-0B
+ for grub-devel@gnu.org; Thu, 10 Mar 2022 18:10:05 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:51463)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nSRsO-000144-Gm
- for grub-devel@gnu.org; Thu, 10 Mar 2022 18:07:21 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52950 "EHLO
+ id 1nSRv1-0001SF-IY
+ for grub-devel@gnu.org; Thu, 10 Mar 2022 18:10:04 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52956 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2135752AbiCJXHN (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 11 Mar 2022 00:07:13 +0100
+ id S2135197AbiCJXKA (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 11 Mar 2022 00:10:00 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 11 Mar 2022 00:07:06 +0100
+Date: Fri, 11 Mar 2022 00:09:58 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] po: Un-transliterate the %zu format code
-Message-ID: <20220310230706.zervibfng3xfxkix@tomti.i.net-space.pl>
-References: <20220307181536.3671774-1-development@efficientek.com>
- <20220309161001.rnewvl6z4dvv4bbc@tomti.i.net-space.pl>
- <20220309181012.4a09d94f@crass-HP-ZBook-15-G2>
+Subject: Re: [PATCH] gdb: Add malloc and free symbols to kernel.exec to
+ improve gdb functionality
+Message-ID: <20220310230958.qinphsq4pdk5y5m2@tomti.i.net-space.pl>
+References: <20220303002512.10596-1-development@efficientek.com>
+ <20220309154957.fprzbmse3kk3ap5y@tomti.i.net-space.pl>
+ <20220309142528.6161cde6@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220309181012.4a09d94f@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220309142528.6161cde6@crass-HP-ZBook-15-G2>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,22 +51,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Mar 2022 23:07:22 -0000
+X-List-Received-Date: Thu, 10 Mar 2022 23:10:05 -0000
 
-On Wed, Mar 09, 2022 at 06:10:12PM -0600, Glenn Washburn wrote:
-> On Wed, 9 Mar 2022 17:10:01 +0100
+On Wed, Mar 09, 2022 at 02:25:28PM -0600, Glenn Washburn wrote:
+> On Wed, 9 Mar 2022 16:49:57 +0100
 > Daniel Kiper <dkiper@net-space.pl> wrote:
 >
-> > On Mon, Mar 07, 2022 at 12:15:36PM -0600, Glenn Washburn wrote:
-> > > Commit 45bffae13 uses the %zu format specifier which has not been used in
+> > On Wed, Mar 02, 2022 at 06:25:12PM -0600, Glenn Washburn wrote:
+> > > Add linker flags when linking kernel.exec to have malloc and free point to
+> > > grub_malloc and grub_free respectively. Some gdb functionality depends on
+> > > gdb locating the symbols "malloc" and "free", such as dynamically creating
+> > > strings for arguments to injected function calls. A trivial example would
+> > > the gdb command 'p strlen("astring")'.
+> > >
+> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > ---
+> > > This should have been included in the gdb patch series I recently sent,
+> > > although its not required by nor requires any of those patches.
+> > >
+> > > Glenn
+> > >
+> > > ---
+> > >  conf/Makefile.common | 1 +
+> > >  1 file changed, 1 insertion(+)
+> > >
+> > > diff --git a/conf/Makefile.common b/conf/Makefile.common
+> > > index f0bb6e160a..069b428c1a 100644
+> > > --- a/conf/Makefile.common
+> > > +++ b/conf/Makefile.common
+> > > @@ -36,6 +36,7 @@ BUILD_CPPFLAGS += $(CPPFLAGS_DEFAULT)
+> > >
+> > >  CFLAGS_KERNEL = $(CFLAGS_PLATFORM) -ffreestanding
+> > >  LDFLAGS_KERNEL = $(LDFLAGS_PLATFORM) -nostdlib $(TARGET_LDFLAGS_OLDMAGIC)
+> > > +LDFLAGS_KERNEL += -Wl,--defsym=malloc=grub_malloc -Wl,--defsym=free=grub_free
 > >
-> > If you mention a commit please use the following format:
-> >   commit 45bffae13 (util/resolve: Bail with error if moddep.lst file line is too long)
+> > Could not we teach gdb somehow to use grub_malloc()/grub_free() instead
+> > of malloc()/free()?
 >
-> Ok, I'm not clear if this is just for the future, or you want me to
-> resend this patch. I have no problem resending.
+> Considering the tons of options that GDB has, I was hoping the same
+> thing. Unfortunately, it appears to be hardcoded[1]. So not without
+> changing the source.
 
-Yes, please resend because commit message should be extended as I said below.
+:-( I expected you checked that but wanted to be sure... :-)
+
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
