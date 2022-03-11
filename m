@@ -1,67 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nSUxS-0001qX-4Y
-	for mharc-grub-devel@gnu.org; Thu, 10 Mar 2022 21:24:46 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:42214)
+	id 1nSZOo-00030f-Cr
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2022 02:09:19 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:59054)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nSUxF-0001ok-US
- for grub-devel@gnu.org; Thu, 10 Mar 2022 21:24:34 -0500
-Received: from [2a00:1450:4864:20::633] (port=34763
- helo=mail-ej1-x633.google.com)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nSZOj-0002yU-7h
+ for grub-devel@gnu.org; Fri, 11 Mar 2022 02:09:14 -0500
+Received: from [2607:f8b0:4864:20::833] (port=42973
+ helo=mail-qt1-x833.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nSUxE-0002qY-AY
- for grub-devel@gnu.org; Thu, 10 Mar 2022 21:24:33 -0500
-Received: by mail-ej1-x633.google.com with SMTP id gb39so16138883ejc.1
- for <grub-devel@gnu.org>; Thu, 10 Mar 2022 18:24:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nSZOg-0005Gd-Pd
+ for grub-devel@gnu.org; Fri, 11 Mar 2022 02:09:12 -0500
+Received: by mail-qt1-x833.google.com with SMTP id 11so6633241qtt.9
+ for <grub-devel@gnu.org>; Thu, 10 Mar 2022 23:08:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=7ZoMK1CnU1i9Jm4vaTQc0+OSi4fFt76ECP0EVfdawGU=;
- b=UpS5K6wpTtU39/UBuEqGCxTmrw8DBkkWHmA/nnCzes+Mi8iE3TSrOk48P3/oX11cLe
- GsrwWCAItGgmuqasgsJOEgM76dHGUFbEAZ8xxolsM6WfufhhbohVXqJALewFoToJHtuX
- C9vj46oYPRjnE22Aa/ARG0RSVsiSCu775CNHMzuR9MZmAX+rWmsKefLt/IdlV9+dcPi6
- 17jlCPn3js38pwLKp7FeRHeWYgV6ED6+WaSe7M0XZHeUqOHF8egUE2SnG1ek6mOqtfJ9
- EaaMddaoQs4r9hCh+X2kJ6/KigGzC8ZjA9hga08QfD31tQOxc35rTvOhYtEDEGCrYmkk
- xCBA==
+ bh=X4Y4LtSsk5WV8GFRigKBoXJpy0/Q3gbA9YBkgpolQfU=;
+ b=fDQGmJ3Kp+vTiyz71qlyqaoTf1LBGZaDutO7JhyJ3IkhnjbRw77l2JxpbAMZE20kwj
+ cahfj0wi2Fgof6xS9X0y9YO4Q+DZjVnSNiRHQ/ZZCgRhbtDhiCILCf7uAT/dr2+Z8rfn
+ uaUQupoM/vG8kujKPUhirATIO901i7pUmvWn8Do6AjXtgGeab2sagg1Cp+BKRjOeY9+n
+ Glarte54SWy8/PPOnWV/5yLfxkjcP/Dmg/cW63taj34780mjb8Q35wxk5W2uwvTdr9R4
+ T9ywbPUU6mP39QAKW/FCmifhY9cfozgDDBMvMazcDfXD5jMJb2P5KkCxP7DzP/4jSbgt
+ Tfyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:content-transfer-encoding;
- bh=7ZoMK1CnU1i9Jm4vaTQc0+OSi4fFt76ECP0EVfdawGU=;
- b=tRhTDUsvvIKyQsRn3IWDR2BFTBZ2GomPu6n1SFJtWSzUdWAaEn3UsoM27/0zOz/cx1
- KevCJRnm2/2QruqWD0FQCTPLm0W/viWQYlecEpfebUTFG3Aj4E2v7dM5JJnrJ2Rfxcxh
- ap7mneKx6xETEQdT4j5ZOCr9OSxOQF+o11JI64qUmbQs4Gq86PNeSzusF7ia487B1EUT
- /RiIodqbOYLn13/3ugWyUb6FmG/7v43syNvFjMCDfd9off5ZTOnOR5PWUs+fb0mPv/Ox
- qM9sAwaV0dZfL5LsyCJGrs5m6QQV9HH1ub8ylqPgUKsJjOZ/4/6RT3+k6/kL1Ab/f9Hw
- EIig==
-X-Gm-Message-State: AOAM533XDeJPVBV+wahvEILXjj++vHRT7k7C9oGGMwOp+CIqFMuDPGdd
- BySz/lRl2fh5b9ROF/WzeFU4etEaGKKm8WOMUVIjA2g5LhQ=
-X-Google-Smtp-Source: ABdhPJyrgR5FKRyZQvD2TpmHNf4PZ5DODQ9GJEosylcvSqm7ZfSNw8svin8UFTnUW8InsXDwHmBIwSZ3OebTjV3e8Gw=
-X-Received: by 2002:a17:907:168f:b0:6da:b548:4f9f with SMTP id
- hc15-20020a170907168f00b006dab5484f9fmr6600240ejc.666.1646965468598; Thu, 10
- Mar 2022 18:24:28 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=X4Y4LtSsk5WV8GFRigKBoXJpy0/Q3gbA9YBkgpolQfU=;
+ b=TeYX5t5iiLU56qolCO1gqFckT3MBB0ecVSXp6VbYVszTY5yGPkKWSolXcm5VDOeFah
+ gsDj0qGisBCgZ0VQ36r/mNT2bfT8Wx1uBomyhT2CUPeIMrEiPZM6itCc5UjUbqB54/ZF
+ 2DNEA1K0iDIrz6ecaJTzb03nqotoTP8dKOAXenYiNTWfboo27s1rsXO7Vfh8+bTRxOuG
+ wT2YP1TKecnIe127cDr2swscINMru8rCcNT3Aim2iTfxtAToN8gp3cMeiWNtGxTYvqrh
+ uqHK4pd3viyY7rsfsb99JrRZao+2UXPWZ2I6Jv40R2ynW4a0Z83ktJWxKOiXtxx09wf+
+ rKGg==
+X-Gm-Message-State: AOAM533BAmDldZO2+YaEbfCac4fnY1WLO/g0gHOyhiQS1LWKaq7GS+hW
+ AFCoxYQYHEA69JLloBB6ZzReFQ==
+X-Google-Smtp-Source: ABdhPJyHW/mfgx3i06LjkM8eA4tXMcPRI+WHhz0w4m9TRzDDVHqvN75ploP7pMnSTzFMjZTDTJ7aWw==
+X-Received: by 2002:ac8:5a48:0:b0:2e0:198:1924 with SMTP id
+ o8-20020ac85a48000000b002e001981924mr6993161qta.481.1646982537641; 
+ Thu, 10 Mar 2022 23:08:57 -0800 (PST)
+Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
+ by smtp.gmail.com with ESMTPSA id
+ a129-20020a376687000000b0067d186d953bsm3480154qkc.121.2022.03.10.23.08.55
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Mar 2022 23:08:57 -0800 (PST)
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>,
+	grub-devel@gnu.org
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v2] po: Un-transliterate the %zu format code
+Date: Fri, 11 Mar 2022 01:08:32 -0600
+Message-Id: <20220311070832.1128252-1-development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-References: <20220310233600.25910-1-daniel.kiper@oracle.com>
- <20220310233600.25910-2-daniel.kiper@oracle.com>
-In-Reply-To: <20220310233600.25910-2-daniel.kiper@oracle.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 11 Mar 2022 03:24:17 +0100
-Message-ID: <CAEaD8JPtWdhu7n5gyhs1Rhakit-XX42r5y0Yvbu5u4=iqZ4mAA@mail.gmail.com>
-Subject: Re: [PATCH 1/6] osdep/windows/platform: Disable gcc9
- -Waddress-of-packed-member
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::633
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::833
  (failed)
-Received-SPF: pass client-ip=2a00:1450:4864:20::633;
- envelope-from=phcoder@gmail.com; helo=mail-ej1-x633.google.com
-X-Spam_score_int: -6
-X-Spam_score: -0.7
+Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
+X-Spam_score_int: -4
+X-Spam_score: -0.5
 X-Spam_bar: /
-X-Spam_report: (-0.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+X-Spam_report: (-0.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001,
+ RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -75,83 +81,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2022 02:24:36 -0000
+X-List-Received-Date: Fri, 11 Mar 2022 07:09:15 -0000
 
-LGTM
+Commit 45bffae13 (util/resolve: Bail with error if moddep.lst file line is
+too long) uses the %zu format specifier which has not been used in
+any translated strings yet. So the sed scripts used for tranliterating
+certain languages need to be updated otherwise creation of the message
+indexes will fail on an unknown format code. This is essentially the same
+issue fixed for the %m format code in commit 2e246b6f (po: Fix replacement
+of %m in sed programs).
 
-On Fri, Mar 11, 2022 at 12:38 AM Daniel Kiper <daniel.kiper@oracle.com> wro=
-te:
->
-> $ ./configure --target=3Dx86_64-w64-mingw32 --with-platform=3Defi --host=
-=3Dx86_64-w64-mingw32
-> $ make
->
-> [...]
->
-> In file included from grub-core/osdep/platform.c:4:
-> grub-core/osdep/windows/platform.c: In function =E2=80=98grub_install_reg=
-ister_efi=E2=80=99:
-> grub-core/osdep/windows/platform.c:382:41: error: taking address of packe=
-d member of =E2=80=98struct grub_efi_file_path_device_path=E2=80=99 may res=
-ult in an unaligned pointer value [-Werror=3Daddress-of-packed-member]
->   382 |   path16_len =3D grub_utf8_to_utf16 (filep->path_name,
->       |                                    ~~~~~^~~~~~~~~~~
->
-> Disable the -Wadress-of-packaed-member diagnostic for grub_utf8_to_utf16(=
-)
-> call which contains filep->path_name reference. It seems safe because the
-> structure is defined according to the UEFI spec and we hope authors did n=
-ot
-> make any mistake... :-)
->
-> This fix is similar to the fix in the commit 8e8723a6b
-> (f2fs: Disable gcc9 -Waddress-of-packed-member).
->
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
->  grub-core/osdep/windows/platform.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
->
-> diff --git a/grub-core/osdep/windows/platform.c b/grub-core/osdep/windows=
-/platform.c
-> index 253f8d101..075776d50 100644
-> --- a/grub-core/osdep/windows/platform.c
-> +++ b/grub-core/osdep/windows/platform.c
-> @@ -379,10 +379,20 @@ grub_install_register_efi (grub_device_t efidir_gru=
-b_dev,
->    filep->header.type =3D GRUB_EFI_MEDIA_DEVICE_PATH_TYPE;
->    filep->header.subtype =3D GRUB_EFI_FILE_PATH_DEVICE_PATH_SUBTYPE;
->
-> +#if __GNUC__ >=3D 9
-> +#pragma GCC diagnostic push
-> +#pragma GCC diagnostic ignored "-Waddress-of-packed-member"
-> +#endif
-> +
->    path16_len =3D grub_utf8_to_utf16 (filep->path_name,
->                                    path8_len * GRUB_MAX_UTF16_PER_UTF8,
->                                    (const grub_uint8_t *) efifile_path,
->                                    path8_len, 0);
-> +
-> +#if __GNUC__ >=3D 9
-> +#pragma GCC diagnostic pop
-> +#endif
-> +
->    filep->path_name[path16_len] =3D 0;
->    filep->header.length =3D sizeof (*filep) + (path16_len + 1) * sizeof (=
-grub_uint16_t);
->    pathptr =3D &filep->path_name[path16_len + 1];
-> --
-> 2.11.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Also reorder transliteration lines to be more lexographically ordered.
 
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ po/arabic.sed   | 3 ++-
+ po/cyrillic.sed | 3 ++-
+ po/greek.sed    | 3 ++-
+ po/hebrew.sed   | 3 ++-
+ 4 files changed, 8 insertions(+), 4 deletions(-)
 
+diff --git a/po/arabic.sed b/po/arabic.sed
+index 21dc8b6db2..3fbee72480 100644
+--- a/po/arabic.sed
++++ b/po/arabic.sed
+@@ -74,9 +74,10 @@ s,%\([0-9]*\)للد,%\1lld,g
+ 
+ s,%\([0-9\.\*]*\)س,%\1s,g
+ s,%\([0-9\.\*]*\)م,%\1m,g
+-s,%\([0-9]*\)لو,%\1lu,g
+ s,%\([0-9]*\)و,%\1u,g
++s,%\([0-9]*\)لو,%\1lu,g
+ s,%\([0-9]*\)للو,%\1llu,g
++s,%\([0-9]*\)زو,%\1zu,g
+ s,%\([0-9]*\)كس,%\1x,g
+ s,%\([0-9]*\)لكس,%\1lx,g
+ s,%\([0-9]*\)للكس,%\1llx,g
+diff --git a/po/cyrillic.sed b/po/cyrillic.sed
+index 2e3e6655d6..472f095295 100644
+--- a/po/cyrillic.sed
++++ b/po/cyrillic.sed
+@@ -97,9 +97,10 @@ s,%\([0-9]*\)ллд,%\1lld,g
+ 
+ s,%\([0-9\.\*]*\)с,%\1s,g
+ s,%\([0-9\.\*]*\)м,%\1m,g
+-s,%\([0-9]*\)лу,%\1lu,g
+ s,%\([0-9]*\)у,%\1u,g
++s,%\([0-9]*\)лу,%\1lu,g
+ s,%\([0-9]*\)ллу,%\1llu,g
++s,%\([0-9]*\)зу,%\1zu,g
+ s,%\([0-9]*\)ѯ,%\1x,g
+ s,%\([0-9]*\)лѯ,%\1lx,g
+ s,%\([0-9]*\)ллѯ,%\1llx,g
+diff --git a/po/greek.sed b/po/greek.sed
+index 3543f6aac3..0e81625fbb 100644
+--- a/po/greek.sed
++++ b/po/greek.sed
+@@ -99,9 +99,10 @@ s,%\([0-9]*\)λλδ,%\1lld,g
+ 
+ s,%\([0-9\.\*]*\)σ,%\1s,g
+ s,%\([0-9\.\*]*\)μ,%\1m,g
+-s,%\([0-9]*\)λυ,%\1lu,g
+ s,%\([0-9]*\)υ,%\1u,g
++s,%\([0-9]*\)λυ,%\1lu,g
+ s,%\([0-9]*\)λλυ,%\1llu,g
++s,%\([0-9]*\)ζυ,%\1zu,g
+ s,%\([0-9]*\)ξ,%\1x,g
+ s,%\([0-9]*\)λξ,%\1lx,g
+ s,%\([0-9]*\)λλξ,%\1llx,g
+diff --git a/po/hebrew.sed b/po/hebrew.sed
+index 9210014bc3..33174bbdcc 100644
+--- a/po/hebrew.sed
++++ b/po/hebrew.sed
+@@ -82,9 +82,10 @@ s,%\([0-9]*\)ללד,%\1lld,g
+ 
+ s,%\([0-9\.\*]*\)ש,%\1s,g
+ s,%\([0-9\.\*]*\)מ,%\1m,g
+-s,%\([0-9]*\)לוּ,%\1lu,g
+ s,%\([0-9]*\)וּ,%\1u,g
++s,%\([0-9]*\)לוּ,%\1lu,g
+ s,%\([0-9]*\)ללוּ,%\1llu,g
++s,%\([0-9]*\)זוּ,%\1zu,g
+ s,%\([0-9]*\)כּס,%\1x,g
+ s,%\([0-9]*\)לכּס,%\1lx,g
+ s,%\([0-9]*\)ללכּס,%\1llx,g
+-- 
+2.27.0
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
 
