@@ -1,67 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nSZOo-00030f-Cr
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2022 02:09:19 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:59054)
+	id 1nSilh-0004tE-CR
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2022 12:09:33 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53264)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nSZOj-0002yU-7h
- for grub-devel@gnu.org; Fri, 11 Mar 2022 02:09:14 -0500
-Received: from [2607:f8b0:4864:20::833] (port=42973
- helo=mail-qt1-x833.google.com)
+ id 1nSilf-0004pS-85
+ for grub-devel@gnu.org; Fri, 11 Mar 2022 12:09:31 -0500
+Received: from [2607:f8b0:4864:20::72f] (port=33477
+ helo=mail-qk1-x72f.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nSZOg-0005Gd-Pd
- for grub-devel@gnu.org; Fri, 11 Mar 2022 02:09:12 -0500
-Received: by mail-qt1-x833.google.com with SMTP id 11so6633241qtt.9
- for <grub-devel@gnu.org>; Thu, 10 Mar 2022 23:08:58 -0800 (PST)
+ id 1nSild-0002Rv-BU
+ for grub-devel@gnu.org; Fri, 11 Mar 2022 12:09:30 -0500
+Received: by mail-qk1-x72f.google.com with SMTP id k125so2079521qkf.0
+ for <grub-devel@gnu.org>; Fri, 11 Mar 2022 09:09:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=X4Y4LtSsk5WV8GFRigKBoXJpy0/Q3gbA9YBkgpolQfU=;
- b=fDQGmJ3Kp+vTiyz71qlyqaoTf1LBGZaDutO7JhyJ3IkhnjbRw77l2JxpbAMZE20kwj
- cahfj0wi2Fgof6xS9X0y9YO4Q+DZjVnSNiRHQ/ZZCgRhbtDhiCILCf7uAT/dr2+Z8rfn
- uaUQupoM/vG8kujKPUhirATIO901i7pUmvWn8Do6AjXtgGeab2sagg1Cp+BKRjOeY9+n
- Glarte54SWy8/PPOnWV/5yLfxkjcP/Dmg/cW63taj34780mjb8Q35wxk5W2uwvTdr9R4
- T9ywbPUU6mP39QAKW/FCmifhY9cfozgDDBMvMazcDfXD5jMJb2P5KkCxP7DzP/4jSbgt
- Tfyw==
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=JzPh6Y0QYQEJe1eGpz/wNt54phgvpdOpZnbhNvuY4GY=;
+ b=jjD8Lg1mY3uUiVu4KlsmK4AIHfG1XSCXlvlLWwKH3I1tDxfJq2bWBP2v3kuhZCwYt+
+ VKw2HwWkTyB86uMjLu7+qbibY8GQLhTwXUXWzjkcWpOp34obZvota6sq25ASTt9/aier
+ LuTp6MDw+GWesiR5mL45yu2YorFodVA3/Efocb16qJ7XUEuuvaS61Oi7CeVOYrMHsoe0
+ ulXBMv2kj4IIDAwF0FIPX83hFYeT1U/q6QlgCKAP3sl131CvsanbCAe4fWyYj32Pa8kv
+ E3oaVP0IUoANaZAgpjG5k4/r3AAmI0fLM4/krxFWPtNRERRg5+o6mAs8aAMprZhIuzx6
+ C1FQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=X4Y4LtSsk5WV8GFRigKBoXJpy0/Q3gbA9YBkgpolQfU=;
- b=TeYX5t5iiLU56qolCO1gqFckT3MBB0ecVSXp6VbYVszTY5yGPkKWSolXcm5VDOeFah
- gsDj0qGisBCgZ0VQ36r/mNT2bfT8Wx1uBomyhT2CUPeIMrEiPZM6itCc5UjUbqB54/ZF
- 2DNEA1K0iDIrz6ecaJTzb03nqotoTP8dKOAXenYiNTWfboo27s1rsXO7Vfh8+bTRxOuG
- wT2YP1TKecnIe127cDr2swscINMru8rCcNT3Aim2iTfxtAToN8gp3cMeiWNtGxTYvqrh
- uqHK4pd3viyY7rsfsb99JrRZao+2UXPWZ2I6Jv40R2ynW4a0Z83ktJWxKOiXtxx09wf+
- rKGg==
-X-Gm-Message-State: AOAM533BAmDldZO2+YaEbfCac4fnY1WLO/g0gHOyhiQS1LWKaq7GS+hW
- AFCoxYQYHEA69JLloBB6ZzReFQ==
-X-Google-Smtp-Source: ABdhPJyHW/mfgx3i06LjkM8eA4tXMcPRI+WHhz0w4m9TRzDDVHqvN75ploP7pMnSTzFMjZTDTJ7aWw==
-X-Received: by 2002:ac8:5a48:0:b0:2e0:198:1924 with SMTP id
- o8-20020ac85a48000000b002e001981924mr6993161qta.481.1646982537641; 
- Thu, 10 Mar 2022 23:08:57 -0800 (PST)
-Received: from localhost.localdomain (garza.riseup.net. [198.252.153.109])
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=JzPh6Y0QYQEJe1eGpz/wNt54phgvpdOpZnbhNvuY4GY=;
+ b=bet5dsztUR766XJEtKobIZmfusJ5Jp+KeQbUhPguhMzoigVFC2/EB/jnxabOIBn9VR
+ Vpr+UGWdn0ZlBxt5EwWzbrxeANKMM4+4XYblLWyU2YUSc2Q6rK6llArCKYyzegs+SKIm
+ tsn8dJBubv1zyqOAd/8qyRDxOlJTAyny54tPs2JqNLI6XE+9XWM97CRcj7+NJX5YV2yi
+ +/49AGo/j0/CrniUNyxQJZaUvyD18OJ6r424Ful7PlisAoV0iT5Y0TCfXOVXHfbTh+iq
+ Q1XG6PTXXI60N69kb6MpbwuShNmXZJAliFCrSnSc66YTwSqX7X5/DGs+1E4QTOAXWe1K
+ wqNg==
+X-Gm-Message-State: AOAM533I9QbpRWqWTv+pGrpzvm5zromBuaqyfQ3hMA2X3Qo246p1+gnv
+ KZx6ArJCsPn/OPoV/of4z5G7Hw==
+X-Google-Smtp-Source: ABdhPJwKGy1kytuyoXlrgw3Y/hl5wTbbYnBDe3asqMMLc3sz6eGA8NuJGATkCkp6twOtEUuVNaz7Ug==
+X-Received: by 2002:a05:620a:993:b0:67b:1385:242a with SMTP id
+ x19-20020a05620a099300b0067b1385242amr7301791qkx.14.1647018567991; 
+ Fri, 11 Mar 2022 09:09:27 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 (garza.riseup.net. [198.252.153.109])
  by smtp.gmail.com with ESMTPSA id
- a129-20020a376687000000b0067d186d953bsm3480154qkc.121.2022.03.10.23.08.55
+ t7-20020a05622a180700b002e0ccf0aa49sm5990922qtc.62.2022.03.11.09.09.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Mar 2022 23:08:57 -0800 (PST)
+ Fri, 11 Mar 2022 09:09:27 -0800 (PST)
+Date: Fri, 11 Mar 2022 11:09:16 -0600
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>,
-	grub-devel@gnu.org
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2] po: Un-transliterate the %zu format code
-Date: Fri, 11 Mar 2022 01:08:32 -0600
-Message-Id: <20220311070832.1128252-1-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, rharwood@redhat.com
+Subject: Re: [PATCH 3/6] commands/i386/pc/sendkey: Fix "writing 1 byte into
+ a region of size 0" build error
+Message-ID: <20220311110916.7c3e123b@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220310233600.25910-4-daniel.kiper@oracle.com>
+References: <20220310233600.25910-1-daniel.kiper@oracle.com>
+ <20220310233600.25910-4-daniel.kiper@oracle.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::833
+Content-Transfer-Encoding: quoted-printable
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::72f
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
- envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72f;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72f.google.com
 X-Spam_score_int: -4
 X-Spam_score: -0.5
 X-Spam_bar: /
@@ -81,91 +85,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2022 07:09:15 -0000
+X-List-Received-Date: Fri, 11 Mar 2022 17:09:31 -0000
 
-Commit 45bffae13 (util/resolve: Bail with error if moddep.lst file line is
-too long) uses the %zu format specifier which has not been used in
-any translated strings yet. So the sed scripts used for tranliterating
-certain languages need to be updated otherwise creation of the message
-indexes will fail on an unknown format code. This is essentially the same
-issue fixed for the %m format code in commit 2e246b6f (po: Fix replacement
-of %m in sed programs).
+On Fri, 11 Mar 2022 00:35:57 +0100
+Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-Also reorder transliteration lines to be more lexographically ordered.
+> Latest GCC may complain in that way:
+>=20
+>   commands/i386/pc/sendkey.c: In function =E2=80=98grub_sendkey_postboot=
+=E2=80=99:
+>   commands/i386/pc/sendkey.c:223:21: error: writing 1 byte into a region =
+of size 0 [-Werror=3Dstringop-overflow=3D]
+>     223 |   *((char *) 0x41a) =3D 0x1e;
+>         |   ~~~~~~~~~~~~~~~~~~^~~~~~
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- po/arabic.sed   | 3 ++-
- po/cyrillic.sed | 3 ++-
- po/greek.sed    | 3 ++-
- po/hebrew.sed   | 3 ++-
- 4 files changed, 8 insertions(+), 4 deletions(-)
+I'm curious why I'm not seeing this. It looks like the target was
+i386-pc, correct? I'm guessing this is on GCC11. What compiler are you
+using? Any extra CFLAGS? Anything else I might need to reproduce?
 
-diff --git a/po/arabic.sed b/po/arabic.sed
-index 21dc8b6db2..3fbee72480 100644
---- a/po/arabic.sed
-+++ b/po/arabic.sed
-@@ -74,9 +74,10 @@ s,%\([0-9]*\)للد,%\1lld,g
- 
- s,%\([0-9\.\*]*\)س,%\1s,g
- s,%\([0-9\.\*]*\)م,%\1m,g
--s,%\([0-9]*\)لو,%\1lu,g
- s,%\([0-9]*\)و,%\1u,g
-+s,%\([0-9]*\)لو,%\1lu,g
- s,%\([0-9]*\)للو,%\1llu,g
-+s,%\([0-9]*\)زو,%\1zu,g
- s,%\([0-9]*\)كس,%\1x,g
- s,%\([0-9]*\)لكس,%\1lx,g
- s,%\([0-9]*\)للكس,%\1llx,g
-diff --git a/po/cyrillic.sed b/po/cyrillic.sed
-index 2e3e6655d6..472f095295 100644
---- a/po/cyrillic.sed
-+++ b/po/cyrillic.sed
-@@ -97,9 +97,10 @@ s,%\([0-9]*\)ллд,%\1lld,g
- 
- s,%\([0-9\.\*]*\)с,%\1s,g
- s,%\([0-9\.\*]*\)м,%\1m,g
--s,%\([0-9]*\)лу,%\1lu,g
- s,%\([0-9]*\)у,%\1u,g
-+s,%\([0-9]*\)лу,%\1lu,g
- s,%\([0-9]*\)ллу,%\1llu,g
-+s,%\([0-9]*\)зу,%\1zu,g
- s,%\([0-9]*\)ѯ,%\1x,g
- s,%\([0-9]*\)лѯ,%\1lx,g
- s,%\([0-9]*\)ллѯ,%\1llx,g
-diff --git a/po/greek.sed b/po/greek.sed
-index 3543f6aac3..0e81625fbb 100644
---- a/po/greek.sed
-+++ b/po/greek.sed
-@@ -99,9 +99,10 @@ s,%\([0-9]*\)λλδ,%\1lld,g
- 
- s,%\([0-9\.\*]*\)σ,%\1s,g
- s,%\([0-9\.\*]*\)μ,%\1m,g
--s,%\([0-9]*\)λυ,%\1lu,g
- s,%\([0-9]*\)υ,%\1u,g
-+s,%\([0-9]*\)λυ,%\1lu,g
- s,%\([0-9]*\)λλυ,%\1llu,g
-+s,%\([0-9]*\)ζυ,%\1zu,g
- s,%\([0-9]*\)ξ,%\1x,g
- s,%\([0-9]*\)λξ,%\1lx,g
- s,%\([0-9]*\)λλξ,%\1llx,g
-diff --git a/po/hebrew.sed b/po/hebrew.sed
-index 9210014bc3..33174bbdcc 100644
---- a/po/hebrew.sed
-+++ b/po/hebrew.sed
-@@ -82,9 +82,10 @@ s,%\([0-9]*\)ללד,%\1lld,g
- 
- s,%\([0-9\.\*]*\)ש,%\1s,g
- s,%\([0-9\.\*]*\)מ,%\1m,g
--s,%\([0-9]*\)לוּ,%\1lu,g
- s,%\([0-9]*\)וּ,%\1u,g
-+s,%\([0-9]*\)לוּ,%\1lu,g
- s,%\([0-9]*\)ללוּ,%\1llu,g
-+s,%\([0-9]*\)זוּ,%\1zu,g
- s,%\([0-9]*\)כּס,%\1x,g
- s,%\([0-9]*\)לכּס,%\1lx,g
- s,%\([0-9]*\)ללכּס,%\1llx,g
--- 
-2.27.0
+Glenn
 
+>=20
+> The volatile keyword addition helps and additionally assures us the
+> compiler will not optimize out fixed assignments.
+>=20
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> ---
+>  grub-core/commands/i386/pc/sendkey.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/grub-core/commands/i386/pc/sendkey.c b/grub-core/commands/i3=
+86/pc/sendkey.c
+> index 26d9acd3d..ab4bca9e9 100644
+> --- a/grub-core/commands/i386/pc/sendkey.c
+> +++ b/grub-core/commands/i386/pc/sendkey.c
+> @@ -220,8 +220,8 @@ grub_sendkey_postboot (void)
+> =20
+>    *flags =3D oldflags;
+> =20
+> -  *((char *) 0x41a) =3D 0x1e;
+> -  *((char *) 0x41c) =3D 0x1e;
+> +  *((volatile char *) 0x41a) =3D 0x1e;
+> +  *((volatile char *) 0x41c) =3D 0x1e;
+> =20
+>    return GRUB_ERR_NONE;
+>  }
+> @@ -236,8 +236,8 @@ grub_sendkey_preboot (int noret __attribute__ ((unuse=
+d)))
+>    oldflags =3D *flags;
+>   =20
+>    /* Set the sendkey.  */
+> -  *((char *) 0x41a) =3D 0x1e;
+> -  *((char *) 0x41c) =3D keylen + 0x1e;
+> +  *((volatile char *) 0x41a) =3D 0x1e;
+> +  *((volatile char *) 0x41c) =3D keylen + 0x1e;
+>    grub_memcpy ((char *) 0x41e, sendkey, 0x20);
+> =20
+>    /* Transform "any ctrl" to "right ctrl" flag.  */
 
