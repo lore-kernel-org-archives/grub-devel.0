@@ -1,68 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nSkCn-0003pR-G1
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2022 13:41:38 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45468)
+	id 1nSkMh-0003qy-O6
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2022 13:51:51 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:47112)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nSkCk-0003p5-TY
- for grub-devel@gnu.org; Fri, 11 Mar 2022 13:41:35 -0500
-Received: from [2a00:1450:4864:20::531] (port=47066
- helo=mail-ed1-x531.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nSkCj-0005y3-0e
- for grub-devel@gnu.org; Fri, 11 Mar 2022 13:41:34 -0500
-Received: by mail-ed1-x531.google.com with SMTP id c25so9815219edj.13
- for <grub-devel@gnu.org>; Fri, 11 Mar 2022 10:41:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :content-transfer-encoding;
- bh=qHDB0VvW8HfqxdrO5I+UvbqngCpyBFJJGQ79lR5EA9Y=;
- b=KrJvcCImmpawN2UYAK1+cQmuGf8an0ttuiDJBoD/WQI1bVcBJ8aw42oNMSKSd97fry
- a0kvmlaqFjjV7+kNrPVZohEKqGfe66urwOP7uBPQWnZVWxLSmDtC9refJMgH34uXT5S9
- yLdVp6LEPJ5RVER9IQkQ5j1p6gb4Uzv4COrA+iVwWmmbRryTHF7ZkujI5i8wrKE9Sd3a
- 8+1EMnd54sskYft9af4kha19ViIuD1mKrQoRcnBa1TEq0cshGCkbiUFcH/unC/KBk5Rw
- fp3rXiX3XZ2Ksc1Tz9e++WWcefFksyMiCGPnmGMck8aGoDmWIrYUS6MCfeg5whl1rw+q
- Wp/A==
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nSkMf-0003hj-Gv
+ for grub-devel@gnu.org; Fri, 11 Mar 2022 13:51:49 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:30548)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1nSkMY-0008CG-JS
+ for grub-devel@gnu.org; Fri, 11 Mar 2022 13:51:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1647024701;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=kfZzokXwIKxAIMGobktbHgV7BC+66W8A5Zv76R7mDFk=;
+ b=WO06/lWHVb/fYsAjlenEZeu6IZt/FCHanx5RQFL5sMNugAfquPp5Cje6cS45HGw2VU1vDW
+ gF8kdgxKzZvCwLnj7S5IuRPASDddFNgjFu8KmXIvky3K9/uzsz8pj7CnzXl4sHtbGluldF
+ sLiDgxQq8vdB4PXcS0mSc1K5MBiYN2U=
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-244-NWcQwPz6PayCAcPBKuiEvg-1; Fri, 11 Mar 2022 13:51:39 -0500
+X-MC-Unique: NWcQwPz6PayCAcPBKuiEvg-1
+Received: by mail-qk1-f197.google.com with SMTP id
+ 195-20020a3707cc000000b0067b0c849285so6818821qkh.5
+ for <grub-devel@gnu.org>; Fri, 11 Mar 2022 10:51:39 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:content-transfer-encoding;
- bh=qHDB0VvW8HfqxdrO5I+UvbqngCpyBFJJGQ79lR5EA9Y=;
- b=zmkv/1sfOeQ0XdPjmxtea1Huds9LKuQRqvknUlfpJZAeUFgZvPjvWNycRZk09hFUKi
- /ypQ++VqH6rZ7pI5LuU73V+2CgpIDoib+VFHYQde+njdFe5YPZel2KEac864ucqEvExM
- qWLyTv9WLwXCMwEFXX5QgV5RZrCQZHkXttYubHUA2206wCpZKCVLtTN9gRJgXr+pHxug
- VLmDyFfBvxgyAYIe1T127743ZrlbHFBHH9FyQF83+yicHK8ccAhfxB5jZ06TTaG1DMDK
- cZ6JsnVc5qZ2NEfq1gIQEwwWfRarCdhsKysJaBVJzjl5XMCXY3Zj+Egf0qkFaiGo18nn
- pdDw==
-X-Gm-Message-State: AOAM530ivIq17K0XGAhoNZESLuy8FM2dC3kqK8PQ1HRxNyHgDWZUykn2
- 217aE3cZUaS4EdEhFtZ8R2J/axxBu6H25UqPR4aIBiGej2TsNw==
-X-Google-Smtp-Source: ABdhPJwkQLjbd85sIfJfJOP19f0N6yn7ZewQLkV61TBrEoFbleVcdb/Sxu2GZQ096NsXtJb4xexLuASopy6WUaMCR0o=
-X-Received: by 2002:a50:baa8:0:b0:415:b0bc:6353 with SMTP id
- x37-20020a50baa8000000b00415b0bc6353mr10285272ede.220.1647024084274; Fri, 11
- Mar 2022 10:41:24 -0800 (PST)
-MIME-Version: 1.0
+ h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
+ :message-id:mime-version;
+ bh=kfZzokXwIKxAIMGobktbHgV7BC+66W8A5Zv76R7mDFk=;
+ b=E46/EK/zhf8Hd8BsU9ElnJKAABojU1AEhJjMwjeuixrkDUbCdZUGabf3MzvLCRN3jF
+ dXBGm8zkTBamY9Py8t5APA8fEswvwWWvtJK3ZW58Hto3za59iYule4AlYzMBt4Lml1up
+ 62Kc1oEd1PxXtKbZXd2N5XDfsjSSIrcrtkKePfyDEUQm5mrzygw29Lx7Uy7DAnZTqgve
+ sPKxTBNS2PeL+on2wREwPYY28Zc+frUwygFbYsEKqbT/xT6y4aYx1RTVOFjxn0hjCt6j
+ jCebQ3ZWerflDMqhNR9uQ5oBE7/PbLtXT9tJW7S2B0O48kTBDj2TC4PJendoE63lSBsY
+ NWFA==
+X-Gm-Message-State: AOAM533KOLBfif5RvV/Vi8USOL4EyZH0B5ujjIpPzLBKQfhHp9Hz6zBW
+ DdDmH9G5oaWonXuQ+VmDrjDhQwnBZEFm+MkONSy2X62l8Kn9EoMhXq+r4LzTrOGZWugSHeb7KUR
+ H3zMXpifkU4I=
+X-Received: by 2002:a05:620a:ccb:b0:67b:3191:c635 with SMTP id
+ b11-20020a05620a0ccb00b0067b3191c635mr7282733qkj.285.1647024698729; 
+ Fri, 11 Mar 2022 10:51:38 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJwiWLlW4NeqWTVxxNq7cZHTqZA0fY2rydXJqq0r1JHu+P0gNiGwa2RmqS1ekYy9ZfwIuKrAFg==
+X-Received: by 2002:a05:620a:ccb:b0:67b:3191:c635 with SMTP id
+ b11-20020a05620a0ccb00b0067b3191c635mr7282708qkj.285.1647024698037; 
+ Fri, 11 Mar 2022 10:51:38 -0800 (PST)
+Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
+ by smtp.gmail.com with ESMTPSA id
+ v18-20020ac85792000000b002e1c602cf9asm683647qta.22.2022.03.11.10.51.37
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Mar 2022 10:51:37 -0800 (PST)
+From: Robbie Harwood <rharwood@redhat.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
+Cc: development@efficientek.com
+Subject: Re: [PATCH 0/6] Various fixes and cleanups
+In-Reply-To: <20220310233600.25910-1-daniel.kiper@oracle.com>
 References: <20220310233600.25910-1-daniel.kiper@oracle.com>
- <20220310233600.25910-4-daniel.kiper@oracle.com>
-In-Reply-To: <20220310233600.25910-4-daniel.kiper@oracle.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 11 Mar 2022 19:41:12 +0100
-Message-ID: <CAEaD8JNtLndkzqof6Kb88QVzt6g+4ce2ecv3FY2iy=FiYQ_8gg@mail.gmail.com>
-Subject: Re: [PATCH 3/6] commands/i386/pc/sendkey: Fix "writing 1 byte into a
- region of size 0" build error
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::531
- (failed)
-Received-SPF: pass client-ip=2a00:1450:4864:20::531;
- envelope-from=phcoder@gmail.com; helo=mail-ed1-x531.google.com
-X-Spam_score_int: -6
-X-Spam_score: -0.7
-X-Spam_bar: /
-X-Spam_report: (-0.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
+Date: Fri, 11 Mar 2022 13:51:34 -0500
+Message-ID: <jlg5yokb9vt.fsf@redhat.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -21
+X-Spam_score: -2.2
+X-Spam_bar: --
+X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -75,70 +87,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2022 18:41:35 -0000
+X-List-Received-Date: Fri, 11 Mar 2022 18:51:49 -0000
 
-LGTM
+--=-=-=
+Content-Type: text/plain
 
-On Fri, Mar 11, 2022 at 12:37 AM Daniel Kiper <daniel.kiper@oracle.com> wro=
-te:
->
-> Latest GCC may complain in that way:
->
->   commands/i386/pc/sendkey.c: In function =E2=80=98grub_sendkey_postboot=
-=E2=80=99:
->   commands/i386/pc/sendkey.c:223:21: error: writing 1 byte into a region =
-of size 0 [-Werror=3Dstringop-overflow=3D]
->     223 |   *((char *) 0x41a) =3D 0x1e;
->         |   ~~~~~~~~~~~~~~~~~~^~~~~~
->
-> The volatile keyword addition helps and additionally assures us the
-> compiler will not optimize out fixed assignments.
->
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
->  grub-core/commands/i386/pc/sendkey.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
->
-> diff --git a/grub-core/commands/i386/pc/sendkey.c b/grub-core/commands/i3=
-86/pc/sendkey.c
-> index 26d9acd3d..ab4bca9e9 100644
-> --- a/grub-core/commands/i386/pc/sendkey.c
-> +++ b/grub-core/commands/i386/pc/sendkey.c
-> @@ -220,8 +220,8 @@ grub_sendkey_postboot (void)
->
->    *flags =3D oldflags;
->
-> -  *((char *) 0x41a) =3D 0x1e;
-> -  *((char *) 0x41c) =3D 0x1e;
-> +  *((volatile char *) 0x41a) =3D 0x1e;
-> +  *((volatile char *) 0x41c) =3D 0x1e;
->
->    return GRUB_ERR_NONE;
->  }
-> @@ -236,8 +236,8 @@ grub_sendkey_preboot (int noret __attribute__ ((unuse=
-d)))
->    oldflags =3D *flags;
->
->    /* Set the sendkey.  */
-> -  *((char *) 0x41a) =3D 0x1e;
-> -  *((char *) 0x41c) =3D keylen + 0x1e;
-> +  *((volatile char *) 0x41a) =3D 0x1e;
-> +  *((volatile char *) 0x41c) =3D keylen + 0x1e;
->    grub_memcpy ((char *) 0x41e, sendkey, 0x20);
->
->    /* Transform "any ctrl" to "right ctrl" flag.  */
-> --
-> 2.11.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Daniel Kiper <daniel.kiper@oracle.com> writes:
 
+> Hey,
+>
+> Mostly build fixes plus one cleanup and INSTALL file update.
+>
+> Daniel
+>
+>  INSTALL                              |  3 ++-
+>  conf/i386-cygwin-img-ld.sc           |  4 ++++
+>  configure.ac                         |  4 ++--
+>  grub-core/commands/i386/pc/sendkey.c |  8 ++++----
+>  grub-core/loader/i386/bsd.c          |  2 +-
+>  grub-core/osdep/windows/platform.c   | 10 ++++++++++
+>  6 files changed, 23 insertions(+), 8 deletions(-)
+>
+> Daniel Kiper (6):
+>       osdep/windows/platform: Disable gcc9 -Waddress-of-packed-member
+>       loader/i386/bsd: Initialize ptr variable in grub_bsd_add_meta()
+>       commands/i386/pc/sendkey: Fix "writing 1 byte into a region of size 0" build error
+>       conf/i386-cygwin-img-ld: Do not discard .data and .edata sections
+>       configure: Drop ${grub_coredir} unneeded references
+>       INSTALL: Add more cross-compiling Debian packages
 
+For all in series:
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+I don't think any of these will break anything, but I haven't
+experienced any of these errors so I can't confirm they fix anything
+either.  Subject to that,
+
+Reviewed-by: Robbie Harwood <rharwood@redhat.com>
+
+Be well,
+--Robbie
+
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmIrmjYUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEL+JxAAgPBSLmrppUwgOUKMWf4PNOk54Gq7
+W+Ocx9As7GyNVQsIzG1n7vuXymj1darFIdBABQbAbKeMk9LQh/yA+1dlS5/5F+60
+8p41R0sp+p0nYbm9734Brc3Jj2hJUtprVhc8IWGmcgR0oQcKqQJjbaQvv3s+VzQi
+Forh6cGCREO1F/ZaNaBmoLp/lJjOaKLREhy2U06R9BuJUY2B2DrngKNC5YitnTuN
+Xq/TUaOot38cYERinpwc9dwvTBeIydYav+R7QvHfDfEBUbjSW7q6wgKSuy7YxhiU
+k7S1c7WSM1aT0qlhp041AKiUjyok5pve5arZpBb6LWW+LeXVlKoVzpi/qu6gzqwM
+K+pPq2qwk9VZbRB6TSrRHiZPy5+5dWoIK5xMpP89hHcqi5VpciFQb1l7XiVQM+Zt
+bkQ855MAx9z0rKSjtv6CS0ei9L6NTjzEIJLF26liH+3JFyTJj150rmM69GVVtnD2
+8FttZu2xd9Fu3+ktcnFLGy46GmiFRAJ0Ely9uil5rlE78xUnXC2Pm0oYuepw/iNZ
+0OhMtbNCYK2Wj4MEm16EVr3RIXFk3KgawA1LD739RuJNOrirV4+pFn7VfYkgsrOI
+84K5KwBcxsycZWCRsHrTM59mF7Ft5t9XBv97cJ3UWefmRDRQXqHcgqassF7+PwE6
+77xt6pzK5k2GC2c=
+=ZPuz
+-----END PGP SIGNATURE-----
+--=-=-=--
+
 
