@@ -1,128 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nTc8P-00082H-9B
-	for mharc-grub-devel@gnu.org; Mon, 14 Mar 2022 00:16:41 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:47244)
+	id 1nTeZf-0006D1-GP
+	for mharc-grub-devel@gnu.org; Mon, 14 Mar 2022 02:52:59 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:41078)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1nTc8L-00080j-3G
- for grub-devel@gnu.org; Mon, 14 Mar 2022 00:16:38 -0400
-Received: from de-smtp-delivery-102.mimecast.com ([194.104.111.102]:41179)
+ (Exim 4.90_1) (envelope-from <ken.lu@intel.com>) id 1nTeZc-0006Cs-UP
+ for grub-devel@gnu.org; Mon, 14 Mar 2022 02:52:57 -0400
+Received: from mga14.intel.com ([192.55.52.115]:42610)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1nTc8G-0000rN-B8
- for grub-devel@gnu.org; Mon, 14 Mar 2022 00:16:36 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1647231387;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=BI6IgfEyJxRXoKokWZ/QYl9IqJVRVMTdtPStMIkCX7k=;
- b=V0JHiQeSoKjyQRaN/L9NMYTpbvCIxoxft8eNqF98jvMQC+on0y6fDtJ2ylnnF5pX9W3xt8
- xnDCRmEYQRibIHwyKvOZE3pCVgUtpytZjBmbpIJOPlpSTTQc3QxtkNjZOJN6Ed2wWVykPY
- C7c36cMFglHmZCCKsIz/2KJxW4gp92I=
-Received: from EUR01-VE1-obe.outbound.protection.outlook.com
- (mail-ve1eur01lp2059.outbound.protection.outlook.com [104.47.1.59]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- de-mta-38-pfAs4sKIOBStFd_ZcruTuw-1; Mon, 14 Mar 2022 05:16:26 +0100
-X-MC-Unique: pfAs4sKIOBStFd_ZcruTuw-1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=iYpDI52yl+TxIM8VQgI8SUQmojg/cTVEqMvoz5aaVCwJa9fAyNnhmfulZios2ePJFrzIDioV+ytUSB64nR6nFMJzKXBBK2JTe5pndpaPIKbkJq0140PmrXbmgzE8BhrsuxLhvcSJRPNhLO++rdXCpI5MWkuFX1ixLDgRyXeKu8BOyPvVSKgUMjzUbEBki6rIkwK7jFc9FDdmmNh44LT+5m3C3WFDd066t16vjufoX8hb2J7FSDPYBufBne0b7iSpSKv0JRMYMMNhSaFDctplRxRgw02g9RcRRDOPTflLbzSF2JICJBRdxywNzq934VvuKJxlCEaB0tufJYZ7Z7QfRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+NpSvZwZgHb2U1YAEUGLge4eEDLcd3vnAFVO+cALCI4=;
- b=XRWA8zAj2jaAM33+m99zcpWWzppdI8yR2z8FhQIaKfagojNHGjikLTKqXjhyKIOqGTm7TVv/Wqs0GDdMeeHUp+qb9F8J6CNYd2arTVbRtqeWz8CRQXymdmslK+lXUW8s6FQYv/5v/9OVfcyAO5W8MGFp8XjvA3yX4KqE9SaDEoMD9ritk6RYsF8XMT2ssIF0ZLKeKRlSEES3xG9bt+JFp0/8Q3+uksTxABvQEozu8njp974JGMUi2SFRpqQrTtVenBcHPInb4NrsTwAhT2RaygYSxyfu86is0bKED2jxlh/42PeNMqCXCQCNxO+qUR4ndRSHSm77jKSr/p/1gic3/Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=suse.com;
-Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
- by DB8PR04MB5642.eurprd04.prod.outlook.com (2603:10a6:10:a5::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5061.28; Mon, 14 Mar
- 2022 04:16:24 +0000
-Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
- ([fe80::2d29:445:cc37:a97f]) by DU2PR04MB9081.eurprd04.prod.outlook.com
- ([fe80::2d29:445:cc37:a97f%5]) with mapi id 15.20.5061.022; Mon, 14 Mar 2022
- 04:16:24 +0000
-Date: Mon, 14 Mar 2022 12:16:16 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 3/6] commands/i386/pc/sendkey: Fix "writing 1 byte into a
- region of size 0" build error
-Message-ID: <20220314041616.GA13957@mazu>
-References: <20220310233600.25910-1-daniel.kiper@oracle.com>
- <20220310233600.25910-4-daniel.kiper@oracle.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20220310233600.25910-4-daniel.kiper@oracle.com>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-ClientProxiedBy: HK2PR03CA0063.apcprd03.prod.outlook.com
- (2603:1096:202:17::33) To DU2PR04MB9081.eurprd04.prod.outlook.com
- (2603:10a6:10:2f0::13)
+ (Exim 4.90_1) (envelope-from <ken.lu@intel.com>) id 1nTeZZ-0007JU-Q2
+ for grub-devel@gnu.org; Mon, 14 Mar 2022 02:52:56 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1647240773; x=1678776773;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=mvieEmz4TiYw3MzUdU9PF8CaEDnabnzROg59mJIn0FE=;
+ b=iAII1FUyRMG658aNIJJy0eRZ5M5EUUpniBRJU7ArwcLTbNcSqM6UXxM1
+ indzly3Oe6loSIIpJlB3JwXsxYk/HQmB+lBRlR+XHA9OmqgDnW8ubaaiW
+ NOB2y2y9dzrxY4TUzCjZysVMwvbPva6jGEg/4pcb0eKRJ0CrDPLdi/G8R
+ fEShZ6rtn+ZP8FniF/lPtIfbV3sdO5DGYJtFQmk8i3gg9A7yYMLxA1MiE
+ qaU60+S7YIJkhdKm+cXjuWS8UV67niEuJUrbxKaVszMNMUwLkzAlV5rnV
+ 8837dUgwf6o9JusVbtWuP3kzVdRUYlQ/Fk2Jy99KF5c12nDuAYaQYi8nF Q==;
+X-IronPort-AV: E=McAfee;i="6200,9189,10285"; a="256137048"
+X-IronPort-AV: E=Sophos;i="5.90,179,1643702400"; d="scan'208";a="256137048"
+Received: from orsmga006.jf.intel.com ([10.7.209.51])
+ by fmsmga103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 13 Mar 2022 23:52:47 -0700
+X-IronPort-AV: E=Sophos;i="5.90,179,1643702400"; d="scan'208";a="515298189"
+Received: from cpio-build-prc1.sh.intel.com ([10.239.85.209])
+ by orsmga006-auth.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 13 Mar 2022 23:52:45 -0700
+From: Lu Ken <ken.lu@intel.com>
+To: grub-devel@gnu.org
+Cc: min.m.xu@intel.com,
+	Lu Ken <ken.lu@intel.com>
+Subject: [PATCH V2] Enable TDX measurement to RTMR register
+Date: Mon, 14 Mar 2022 14:52:22 +0800
+Message-Id: <20220314065222.897438-1-ken.lu@intel.com>
+X-Mailer: git-send-email 2.31.1
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 1cd4d166-6181-42a9-a65b-08da057166ee
-X-MS-TrafficTypeDiagnostic: DB8PR04MB5642:EE_
-X-Microsoft-Antispam-PRVS: <DB8PR04MB5642D012E1183A6EE1DB1D96AB0F9@DB8PR04MB5642.eurprd04.prod.outlook.com>
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: UlErd9ZxwETpCUhuNga5qaLU2hlAGHmbh05mm8G4ooUxzYOY707VeLNz2T/EVkd84qY+ChLzSJGtDgB5IVDQwEhemNj20q37AIzrzEjwQAEUwluaROGbElPAwMFLB2dTcfsbw1wbDKhYlhbZa/Ty/D2wAcTc3RbdC1EomOfrlQ5Z96jCLkKhb6ALEch9E3KnjHLHeHphqhSktl9IXr17TDnGfKI+Dp2GSH1eVs4R5GgbMa5iWECQNVDWYu/u1qgjNOU4DLbuh5UHdgYWPDCRa6tygO1VF6FnISar3SH4GFNq3eoSanij9sQYM2yNetdHmmBTPz+pUERThVDqUciGo1sS0yeMage3X1PbKxH0aGYcjIKaQL0aGN6ACC8S8rclOt6IBPrzghaS5aUHcYGf25pt8koKqjpFMEaGIrRyxd77wunCN4Wn97KUIjZma77hCEzZxhlt25aRCO6nUb+UAX9fyOx1IyAVaQJnHslfemhbEM+iweB3CbE+BSGGnRKE2RGX86hdL1K5sCLyW5rXVKlIEWBkQ/+xNZKF93Ov+YPRhwJmz2xG10WTDxwXHwIPFogeUn8Gu/JoA9mtCBBo2JISqhRj56xfnr5gtCmIr7AtN6NjxX7yVeh639sa8J+7JYOtTaUpWGtHJIa5xjuPQmSPArvIMP6asxRZzebt1DRsG3MfOgPdaP8j1kDAguBehwpndDAO5TLUxPEww4FB3TBjmdksZUtEktTY1TL188L89DHZfw0YJfUJ9lcWSmbcd49XlnTG73neOhNUJNP8f4LlyegBtVS3V2BGzgEL4lb/zfenDAYzDcWgsx1squ8A
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230001)(7916004)(366004)(5660300002)(8936002)(38100700002)(186003)(1076003)(6486002)(6666004)(6506007)(966005)(508600001)(9686003)(8676002)(6512007)(66556008)(66476007)(66946007)(316002)(110136005)(83380400001)(2906002)(86362001)(33656002)(33716001)(2004002);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?QWsIUkNIbCXBOsak/6LCV6nmlNS90r/25mZPPOHm+cGOq0B4ayqyoORAcLe1?=
- =?us-ascii?Q?VT/+vKYq5FUkm58Bsdnw4VP24Ro86Tz+lbU3D8HPAMBiKxMTAqKyMHfdbPZB?=
- =?us-ascii?Q?PHLVo2jTsRom2iNTVKFnlwsFhvcXaEXhY8r/EwLjehV+7I0tfqV7Yf0PIGmE?=
- =?us-ascii?Q?yp4iJhjuUki6yeNX/htnTV5lDnux5WYQMCvf8QIKB0lUnrmpaCn5uPAeQdrx?=
- =?us-ascii?Q?2ReuSsKZw5atbWEAz4sKguKhiQMwolsfUAjxUNBrV4OubDWpj+47eGLzqQe8?=
- =?us-ascii?Q?cSZRZC5uwdLxNxE1iKyoBsomRXOE3hmLFdb8q+0dbMbMWulPX5uHsdckBwZ0?=
- =?us-ascii?Q?XEkzW+lafyBnYmpeuuzspiSFaFNf0nW6aN9PnYnD5DpmYZwZdlYM39gwMves?=
- =?us-ascii?Q?ygGuB9P5sRe8aHpBsLIsjB34QmEF3myCiO9FFsyNY20wgHr7z/9vIN4qD2y9?=
- =?us-ascii?Q?1QOkUEDsN5y2vmgcvHyDXplTrq3VJ0vHJyWdPdEkPE8+2zaLbyK3+ZgUyY4k?=
- =?us-ascii?Q?GnlP03W6336Zg4T/QoOFYolIxdxMHzfNDVvjkcY7OoeTD6PzJMGGwHWP4XST?=
- =?us-ascii?Q?HEyozZWr1yRxyqZfojHud3ZRTTK9W09s3Qk7IuH7O3thZ/5s9i6IZH+ndQPx?=
- =?us-ascii?Q?Xrv62bgr9/9TT2YyFmXy3bMos20fvHcDxO2s7VKrOaw+IWX8/0mkl6Mf9qoA?=
- =?us-ascii?Q?xGkF10/yHCzyv/vpp9HZQs6OIzcCgen0X0fwEfJ3aS23C+nf8GFwgjwcMOJp?=
- =?us-ascii?Q?oMBvJFT8SRE2oCck54T5q+Dclh2H0Qs9mC2CpOQgfU2ZRQ1S38SvGvHd8cyh?=
- =?us-ascii?Q?Rf7dDvZ8r1RboBMwRilFrnefQBVItUNhYHucW19sbXFvyB0Eg2GrRfny+0Zh?=
- =?us-ascii?Q?USqRjTDD4w+UBS1AhnTO5A673R/191WzsEBI4AJ72TlhChic3vfnym3HMHp2?=
- =?us-ascii?Q?R2yZpls8kmlDPILQxtMNoum1JDr6R2A8BOxW53vSoONRn8dBNO1pCpby50mI?=
- =?us-ascii?Q?TBv6tjCwToEW6d0/L3LJYymwciSsxo44/SBQz6H1JC0rf3bgyE+0etAuOphe?=
- =?us-ascii?Q?Q+FlRDUaExRKQpq8v+gEhm83RtY4/koQNamzUuFgt59yPRzfdkhql4QrGe71?=
- =?us-ascii?Q?l5AYKyyyZoZgA2ojXMhX36E2STNuKETmfOvo1xTrp5527OTSL+kzvEPExwQa?=
- =?us-ascii?Q?i81BxvdjLuNn2OwLvqNePIbL8rTblD4NjeOBvZXSeHpiAIeP3F5ckhyXhxnz?=
- =?us-ascii?Q?pQDIKXjA1UFFGtx6rTERk0iTX9w9WXavgxzQEbO8Eq+BiFZ4omNTwvZquMIE?=
- =?us-ascii?Q?HYOuQ1vfZK6Tmq11KAEuiq/JI+N0RxASMHxFknm55Hdi21S35cEasG6aaWvh?=
- =?us-ascii?Q?NGC8C0PFyQM211PLlmzGnYJXugtujJp6sqND3X2qvohJqn2IAupTc1eNfHtZ?=
- =?us-ascii?Q?B+Xcfha8VhwYOToHLN0A1N5uATJJ+6FQjEF0w5br3ZMn5rJfSIq44M8UsEGo?=
- =?us-ascii?Q?Jw60XC298YzYoP6zJDs9uBi0XbWLZNO9S45y?=
-X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1cd4d166-6181-42a9-a65b-08da057166ee
-X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Mar 2022 04:16:24.5049 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cJzxvBx3XFckuC1O1ytjmSFgNxRMB6ATd62liJzFQTFVTsWjeDcjO8NfrkUwcKFW
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB5642
-Received-SPF: pass client-ip=194.104.111.102; envelope-from=mchang@suse.com;
- helo=de-smtp-delivery-102.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=192.55.52.115; envelope-from=ken.lu@intel.com;
+ helo=mga14.intel.com
+X-Spam_score_int: -71
+X-Spam_score: -7.2
+X-Spam_bar: -------
+X-Spam_report: (-7.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_HI=-5, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -135,220 +61,348 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Mar 2022 04:16:38 -0000
+X-List-Received-Date: Mon, 14 Mar 2022 06:52:57 -0000
 
-On Fri, Mar 11, 2022 at 12:35:57AM +0100, Daniel Kiper wrote:
-> Latest GCC may complain in that way:
->=20
->   commands/i386/pc/sendkey.c: In function =E2=80=98grub_sendkey_postboot=
-=E2=80=99:
->   commands/i386/pc/sendkey.c:223:21: error: writing 1 byte into a region =
-of size 0 [-Werror=3Dstringop-overflow=3D]
->     223 |   *((char *) 0x41a) =3D 0x1e;
->         |   ~~~~~~~~~~~~~~~~~~^~~~~~
->=20
-> The volatile keyword addition helps and additionally assures us the
-> compiler will not optimize out fixed assignments.
->=20
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
->  grub-core/commands/i386/pc/sendkey.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
->=20
-> diff --git a/grub-core/commands/i386/pc/sendkey.c b/grub-core/commands/i3=
-86/pc/sendkey.c
-> index 26d9acd3d..ab4bca9e9 100644
-> --- a/grub-core/commands/i386/pc/sendkey.c
-> +++ b/grub-core/commands/i386/pc/sendkey.c
-> @@ -220,8 +220,8 @@ grub_sendkey_postboot (void)
-> =20
->    *flags =3D oldflags;
-> =20
-> -  *((char *) 0x41a) =3D 0x1e;
-> -  *((char *) 0x41c) =3D 0x1e;
-> +  *((volatile char *) 0x41a) =3D 0x1e;
-> +  *((volatile char *) 0x41c) =3D 0x1e;
-> =20
->    return GRUB_ERR_NONE;
->  }
-> @@ -236,8 +236,8 @@ grub_sendkey_preboot (int noret __attribute__ ((unuse=
-d)))
->    oldflags =3D *flags;
->   =20
->    /* Set the sendkey.  */
-> -  *((char *) 0x41a) =3D 0x1e;
-> -  *((char *) 0x41c) =3D keylen + 0x1e;
-> +  *((volatile char *) 0x41a) =3D 0x1e;
-> +  *((volatile char *) 0x41c) =3D keylen + 0x1e;
->    grub_memcpy ((char *) 0x41e, sendkey, 0x20);
-> =20
->    /* Transform "any ctrl" to "right ctrl" flag.  */
-> --=20
-> 2.11.0
+Intel Trust Domain Extensions(Intel TDX) refers to an Intel technology
+that extends Virtual Machine Extensions(VMX) and Multi-Key Total Memory
+Encryption(MK-TME) with a new kind of virtual machine guest called a
+Trust Domain(TD)[1]. A TD runs in a CPU mode that protects the confidentiality
+of its memory contents and its CPU state from any other software, including
+the hosting Virtual Machine Monitor (VMM).
 
-Unfortunately the volatile keyword doesn't help on a more recent gcc-12
-build [1]. With that -Warray-bounds warning [2] is emitted this time
-than -Wstringop-overflow.
+Trust Domain Virtual Firmware (TDVF) is required to provide TD services to
+the TD guest OS.[2] Its reference code is available at https://github.com/tianocore/edk2-staging/tree/TDVF.
 
-I believe this is caused by this gcc regression in which hardwired
-literal address is treated as NULL plus an offset, while there's no good
-way to tell that literal address being an invalid accesses at non-zero
-offsets to null pointers or not:
+To support TD measurement/attestation, TDs provide 4 RTMR registers like
+TPM/TPM2 PCR as below:
+- RTMR[0] is for TDVF configuration
+- RTMR[1] is for the TD OS loader and kernel
+- RTMR[2] is for the OS application
+- RTMR[3] is reserved for special usage only
 
-https://gcc.gnu.org/bugzilla/show_bug.cgi?id=3D99578
+This patch adds TD Measurement protocol support along with TPM/TPM2 protocol.
 
-Before upstream comes up with a solution or introducing new annotation
-for literal pointer. For the time being their recommedation is to
-suppress the warning with #pragma or use volatile pointer which appears
-to not work for gcc-12.
+References:
+[1] https://software.intel.com/content/dam/develop/external/us/en/documents/tdx-whitepaper-v4.pdf
+[2] https://software.intel.com/content/dam/develop/external/us/en/documents/tdx-virtual-firmware-design-guide-rev-1.pdf
 
-Instead of inserting #pragma all over the places to avoid the diagnose
-of Warray-bounds. I think we can try to port absolute_pointer [3] and
-RELOC_HIDE [4] used by the linux kernel to disconnect a pointer using
-literal address from its original object hence gcc won't make
-assumptions on the boundary while doing pointer arithmetic. This sounds
-a better way to go as it can work across gcc versions.
+Signed-off-by: Lu Ken <ken.lu@intel.com>
+---
 
-I am halfway in preparing the patch to wrap literal pointers in
-absolute_pointer. Before posting it here, I'd like to know do we have
-any other prefernece like just disabling it via #pragma as that sounds
-more like a norm?
+Notes:
+    v2 changes:
+    - Separate the CC_MEASUREMENT code to standalone file grub-core/commands/efi/cc.c
+    - Use NULL explicity for the judgement like "if (cc != NULL)"
+    - Include all headers for all types, structure used in cc.h
+    - Add the prefix "GRUB_"for all macro definition and the prefix "grub_" for type or structure's field
+    - Align one argument in one line
 
-Thanks,
-Michael
+ grub-core/Makefile.core.def  |   1 +
+ grub-core/commands/efi/cc.c  |  88 +++++++++++++++++++
+ grub-core/commands/efi/tpm.c |   3 +
+ include/grub/efi/cc.h        | 164 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 256 insertions(+)
+ create mode 100644 grub-core/commands/efi/cc.c
+ create mode 100644 include/grub/efi/cc.h
 
-[3]
-https://elixir.bootlin.com/linux/v5.16.14/source/include/linux/compiler.h#L=
-180
-
-[4]
-https://elixir.bootlin.com/linux/v5.16.14/source/include/linux/compiler-gcc=
-.h#L31
-
-[1]
-abuild@local:~> gcc --version
-gcc (SUSE Linux) 12.0.1 20220228 (experimental) [revision 37b583b9d7719f663=
-656ce65ac822c11471fb540]
-Copyright (C) 2022 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-
-[2]
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c: In function 'grub_send=
-key_postboot':
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:221:3: error: array sub=
-script 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]=
-'} [-Werror=3Darray-bounds]
-[  195s]   221 |   *flags =3D oldflags;
-[  195s]       |   ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:223:3: error: array sub=
-script 0 is outside array bounds of 'volatile char[0]' [-Werror=3Darray-bou=
-nds]
-[  195s]   223 |   *((volatile char *) 0x41a) =3D 0x1e;
-[  195s]       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:224:3: error: array sub=
-script 0 is outside array bounds of 'volatile char[0]' [-Werror=3Darray-bou=
-nds]
-[  195s]   224 |   *((volatile char *) 0x41c) =3D 0x1e;
-[  195s]       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-[  195s] ../../grub-core/term/ns8250.c: In function 'grub_ns8250_init':
-[  195s] ../../grub-core/term/ns8250.c:242:26: error: array subscript 0 is =
-outside array bounds of 'const short unsigned int[0]' [-Werror=3Darray-boun=
-ds]
-[  195s]   242 |     if (serial_hw_io_addr[i])
-[  195s]       |         ~~~~~~~~~~~~~~~~~^~~
-[  195s] ../../grub-core/term/ns8250.c:262:46: error: array subscript 0 is =
-outside array bounds of 'const short unsigned int[0]' [-Werror=3Darray-boun=
-ds]
-[  195s]   262 |         com_ports[i].port =3D serial_hw_io_addr[i];
-[  195s]       |                             ~~~~~~~~~~~~~~~~~^~~
-[  195s] ../../grub-core/term/ns8250.c: In function 'grub_ns8250_hw_get_por=
-t':
-[  195s] ../../grub-core/term/ns8250.c:277:29: error: array subscript 0 is =
-outside array bounds of 'const short unsigned int[0]' [-Werror=3Darray-boun=
-ds]
-[  195s]   277 |     return serial_hw_io_addr[unit];
-[  195s]       |            ~~~~~~~~~~~~~~~~~^~~~~~
-[  195s] cc1: all warnings being treated as errors
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c: In function 'grub_send=
-key_preboot':
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:236:14: error: array su=
-bscript 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[=
-]'} [-Werror=3Darray-bounds]
-[  195s]   236 |   oldflags =3D *flags;
-[  195s]       |              ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:239:3: error: array sub=
-script 0 is outside array bounds of 'volatile char[0]' [-Werror=3Darray-bou=
-nds]
-[  195s]   239 |   *((volatile char *) 0x41a) =3D 0x1e;
-[  195s]       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:240:3: error: array sub=
-script 0 is outside array bounds of 'volatile char[0]' [-Werror=3Darray-bou=
-nds]
-[  195s]   240 |   *((volatile char *) 0x41c) =3D keylen + 0x1e;
-[  195s]       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:244:7: error: array sub=
-script 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]=
-'} [-Werror=3Darray-bounds]
-[  195s]   244 |   if (*flags & (1 << 8))
-[  195s]       |       ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:245:5: error: array sub=
-script 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]=
-'} [-Werror=3Darray-bounds]
-[  195s]   245 |     *flags &=3D ~(1 << 2);
-[  195s]       |     ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:248:7: error: array sub=
-script 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]=
-'} [-Werror=3Darray-bounds]
-[  195s]   248 |   if (*flags & (1 << 9))
-[  195s]       |       ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:249:5: error: array sub=
-script 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]=
-'} [-Werror=3Darray-bounds]
-[  195s]   249 |     *flags &=3D ~(1 << 3);
-[  195s]       |     ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:251:13: error: array su=
-bscript 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[=
-]'} [-Werror=3Darray-bounds]
-[  195s]   251 |   *flags =3D (*flags & andmask) | ormask;
-[  195s]       |             ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:251:3: error: array sub=
-script 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]=
-'} [-Werror=3Darray-bounds]
-[  195s]   251 |   *flags =3D (*flags & andmask) | ormask;
-[  195s]       |   ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:255:5: error: array sub=
-script 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]=
-'} [-Werror=3Darray-bounds]
-[  195s]   255 |     *flags |=3D (1 << 2);
-[  195s]       |     ^~~~~~
-[  195s] make[3]: *** [Makefile:46365: term/serial_module-ns8250.o] Error 1
-[  195s] make[3]: *** Waiting for unfinished jobs....
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:258:7: error: array sub=
-script 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]=
-'} [-Werror=3Darray-bounds]
-[  195s]   258 |   if (*flags & (1 << 9))
-[  195s]       |       ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:259:5: error: array sub=
-script 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]=
-'} [-Werror=3Darray-bounds]
-[  195s]   259 |     *flags |=3D (1 << 3);
-[  195s]       |     ^~~~~~
-[  195s] ../../grub-core/commands/i386/pc/sendkey.c:281:27: error: array su=
-bscript 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[=
-]'} [-Werror=3Darray-bounds]
-[  195s]   281 |               grub_outb ((*flags >> 4) & 7, 0x60);
-[  195s]       |                           ^~~~~~
-[  195s] cc1: all warnings being treated as errors
-
-Thanks,
-Michael
-
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 6b00eb555..dbae796a7 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -2561,6 +2561,7 @@ module = {
+   name = tpm;
+   common = commands/tpm.c;
+   efi = commands/efi/tpm.c;
++  efi = commands/efi/cc.c;
+   enable = efi;
+ };
+ 
+diff --git a/grub-core/commands/efi/cc.c b/grub-core/commands/efi/cc.c
+new file mode 100644
+index 000000000..0e6b417c4
+--- /dev/null
++++ b/grub-core/commands/efi/cc.c
+@@ -0,0 +1,88 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  EFI CC measurement support code.
++ */
++
++#include <grub/err.h>
++#include <grub/i18n.h>
++#include <grub/efi/api.h>
++#include <grub/efi/efi.h>
++#include <grub/efi/cc.h>
++#include <grub/tpm.h>
++#include <grub/mm.h>
++
++static grub_efi_guid_t cc_measurement_guid = GRUB_EFI_CC_MEASUREMENT_PROTOCOL_GUID;
++
++static inline grub_err_t
++grub_efi_log_event_status (grub_efi_status_t status)
++{
++  switch (status)
++    {
++    case GRUB_EFI_SUCCESS:
++      return 0;
++    case GRUB_EFI_DEVICE_ERROR:
++      return grub_error (GRUB_ERR_IO, N_("Command failed"));
++    case GRUB_EFI_INVALID_PARAMETER:
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
++    case GRUB_EFI_BUFFER_TOO_SMALL:
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Output buffer too small"));
++    case GRUB_EFI_NOT_FOUND:
++      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
++    default:
++      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
++    }
++}
++
++grub_err_t
++grub_cc_log_event (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
++		   const char *description)
++{
++  grub_efi_cc_event_t *event;
++  grub_efi_status_t status;
++  grub_efi_cc_protocol_t *cc;
++  grub_efi_cc_mr_index_t mr;
++
++  cc = grub_efi_locate_protocol (&cc_measurement_guid, NULL);
++  if (cc == NULL)
++    return 0;
++
++  status = efi_call_3 (cc->map_pcr_to_mr_index, cc, pcr, &mr);
++  if (status != GRUB_EFI_SUCCESS)
++    return grub_efi_log_event_status (status);
++
++  event = grub_zalloc (sizeof (grub_efi_cc_event_t)
++		       + grub_strlen (description) + 1);
++  if (event == NULL)
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++		       N_ ("cannot allocate CC event buffer"));
++
++  event->Header.HeaderSize = sizeof (grub_efi_cc_event_header_t);
++  event->Header.HeaderVersion = GRUB_EFI_CC_EVENT_HEADER_VERSION;
++  event->Header.MrIndex = mr;
++  event->Header.EventType = EV_IPL;
++  event->Size = sizeof (*event) - sizeof (event->Event)
++		+ grub_strlen (description) + 1;
++  grub_memcpy (event->Event, description, grub_strlen (description) + 1);
++
++  status = efi_call_5 (cc->hash_log_extend_event, cc, 0,
++		       (grub_efi_physical_address_t) buf,
++		       (grub_efi_uint64_t) size, event);
++  grub_free (event);
++
++  return grub_efi_log_event_status (status);
++}
+diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
+index a97d85368..c40093fb4 100644
+--- a/grub-core/commands/efi/tpm.c
++++ b/grub-core/commands/efi/tpm.c
+@@ -22,6 +22,7 @@
+ #include <grub/i18n.h>
+ #include <grub/efi/api.h>
+ #include <grub/efi/efi.h>
++#include <grub/efi/cc.h>
+ #include <grub/efi/tpm.h>
+ #include <grub/mm.h>
+ #include <grub/tpm.h>
+@@ -228,6 +229,8 @@ grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+   grub_efi_handle_t tpm_handle;
+   grub_efi_uint8_t protocol_version;
+ 
++  grub_cc_log_event(buf, size, pcr, description);
++
+   if (!grub_tpm_handle_find (&tpm_handle, &protocol_version))
+     return 0;
+ 
+diff --git a/include/grub/efi/cc.h b/include/grub/efi/cc.h
+new file mode 100644
+index 000000000..6c9ea52e6
+--- /dev/null
++++ b/include/grub/efi/cc.h
+@@ -0,0 +1,164 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_EFI_CC_HEADER
++#define GRUB_EFI_CC_HEADER 1
++
++#include <grub/efi/api.h>
++#include <grub/efi/efi.h>
++#include <grub/err.h>
++
++#define GRUB_EFI_CC_MEASUREMENT_PROTOCOL_GUID \
++  { 0x96751a3d, 0x72f4, 0x41a6, \
++    { 0xa7, 0x94, 0xed, 0x5d, 0x0e, 0x67, 0xae, 0x6b } \
++  };
++
++struct grub_efi_cc_version
++{
++  grub_efi_uint8_t Major;
++  grub_efi_uint8_t Minor;
++};
++typedef struct grub_efi_cc_version grub_efi_cc_version_t;
++
++/*
++ * EFI_CC Type/SubType definition
++ */
++#define GRUB_EFI_CC_TYPE_NONE	0
++#define GRUB_EFI_CC_TYPE_SEV	1
++#define GRUB_EFI_CC_TYPE_TDX	2
++
++struct grub_efi_cc_type
++{
++  grub_efi_uint8_t Type;
++  grub_efi_uint8_t SubType;
++};
++typedef struct grub_efi_cc_type grub_efi_cc_type_t;
++
++typedef grub_efi_uint32_t grub_efi_cc_event_log_bitmap_t;
++typedef grub_efi_uint32_t grub_efi_cc_event_log_format_t;
++typedef grub_efi_uint32_t grub_efi_cc_event_algorithm_bitmap_t;
++typedef grub_efi_uint32_t grub_efi_cc_mr_index_t;
++
++/*
++ * Intel TDX measure register index
++ */
++#define GRUB_TDX_MR_INDEX_MRTD	0
++#define GRUB_TDX_MR_INDEX_RTMR0	1
++#define GRUB_TDX_MR_INDEX_RTMR1	2
++#define GRUB_TDX_MR_INDEX_RTMR2	3
++#define GRUB_TDX_MR_INDEX_RTMR3	4
++
++#define GRUB_EFI_CC_EVENT_LOG_FORMAT_TCG_2	0x00000002
++#define GRUB_EFI_CC_BOOT_HASH_ALG_SHA384	0x00000004
++#define GRUB_EFI_CC_EVENT_HEADER_VERSION	1
++
++struct grub_efi_cc_event_header
++{
++  /*
++   * Size of the event header itself (sizeof(EFI_TD_EVENT_HEADER))
++   */
++  grub_efi_uint32_t      HeaderSize;
++
++  /*
++   * Header version. For this version of this specification,
++   * the value shall be 1.
++   */
++  grub_efi_uint16_t      HeaderVersion;
++
++  /*
++   * Index of the MR that shall be extended
++   */
++  grub_efi_cc_mr_index_t MrIndex;
++
++  /*
++   * Type of the event that shall be extended (and optionally logged)
++   */
++  grub_efi_uint32_t      EventType;
++} GRUB_PACKED;
++typedef struct grub_efi_cc_event_header grub_efi_cc_event_header_t;
++
++struct grub_efi_cc_event
++{
++  /*
++   * Total size of the event including the Size component, the header and the
++   * Event data.
++   */
++  grub_efi_uint32_t          Size;
++  grub_efi_cc_event_header_t Header;
++  grub_efi_uint8_t           Event[1];
++} GRUB_PACKED;
++typedef struct grub_efi_cc_event grub_efi_cc_event_t;
++
++struct grub_efi_cc_boot_service_capability
++{
++  /* Allocated size of the structure */
++  grub_efi_uint8_t                     Size;
++
++  /*
++   * Version of the grub_efi_cc_boot_service_capability_t structure itself.
++   * For this version of the protocol, the Major version shall be set to 1
++   * and the Minor version shall be set to 1.
++   */
++  grub_efi_cc_version_t                StructureVersion;
++
++  /*
++   * Version of the EFI TD protocol.
++   * For this version of the protocol, the Major version shall be set to 1
++   * and the Minor version shall be set to 1.
++   */
++  grub_efi_cc_version_t                ProtocolVersion;
++
++  /* Supported hash algorithms */
++  grub_efi_cc_event_algorithm_bitmap_t HashAlgorithmBitmap;
++
++  /* Bitmap of supported event log formats */
++  grub_efi_cc_event_log_bitmap_t       SupportedEventLogs;
++
++  /* Indicates the CC type */
++  grub_efi_cc_type_t CcType;
++};
++typedef struct grub_efi_cc_boot_service_capability grub_efi_cc_boot_service_capability_t;
++
++struct grub_efi_cc_protocol
++{
++  grub_efi_status_t (*get_capability) (
++	  struct grub_efi_cc_protocol *this,
++	  grub_efi_cc_boot_service_capability_t *ProtocolCapability);
++  grub_efi_status_t (*get_event_log) (
++	  struct grub_efi_cc_protocol *this,
++	  grub_efi_cc_event_log_format_t EventLogFormat,
++	  grub_efi_physical_address_t *EventLogLocation,
++	  grub_efi_physical_address_t *EventLogLastEntry,
++	  grub_efi_boolean_t *EventLogTruncated);
++  grub_efi_status_t (*hash_log_extend_event) (
++	  struct grub_efi_cc_protocol *this,
++	  grub_efi_uint64_t Flags,
++	  grub_efi_physical_address_t DataToHash,
++	  grub_efi_uint64_t DataToHashLen,
++	  grub_efi_cc_event_t *EfiCcEvent);
++  grub_efi_status_t (*map_pcr_to_mr_index) (
++	  struct grub_efi_cc_protocol *this,
++	  grub_efi_uint32_t PcrIndex,
++	  grub_efi_cc_mr_index_t *MrIndex);
++};
++typedef struct grub_efi_cc_protocol grub_efi_cc_protocol_t;
++
++grub_err_t grub_cc_log_event (unsigned char *buf, grub_size_t size,
++			      grub_uint8_t pcr, const char *description);
++
++#endif
+-- 
+2.31.1
 
 
