@@ -1,53 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nTeZf-0006D1-GP
-	for mharc-grub-devel@gnu.org; Mon, 14 Mar 2022 02:52:59 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:41078)
+	id 1nU79j-0004in-HK
+	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2022 09:24:07 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:38574)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ken.lu@intel.com>) id 1nTeZc-0006Cs-UP
- for grub-devel@gnu.org; Mon, 14 Mar 2022 02:52:57 -0400
-Received: from mga14.intel.com ([192.55.52.115]:42610)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ken.lu@intel.com>) id 1nTeZZ-0007JU-Q2
- for grub-devel@gnu.org; Mon, 14 Mar 2022 02:52:56 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1647240773; x=1678776773;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=mvieEmz4TiYw3MzUdU9PF8CaEDnabnzROg59mJIn0FE=;
- b=iAII1FUyRMG658aNIJJy0eRZ5M5EUUpniBRJU7ArwcLTbNcSqM6UXxM1
- indzly3Oe6loSIIpJlB3JwXsxYk/HQmB+lBRlR+XHA9OmqgDnW8ubaaiW
- NOB2y2y9dzrxY4TUzCjZysVMwvbPva6jGEg/4pcb0eKRJ0CrDPLdi/G8R
- fEShZ6rtn+ZP8FniF/lPtIfbV3sdO5DGYJtFQmk8i3gg9A7yYMLxA1MiE
- qaU60+S7YIJkhdKm+cXjuWS8UV67niEuJUrbxKaVszMNMUwLkzAlV5rnV
- 8837dUgwf6o9JusVbtWuP3kzVdRUYlQ/Fk2Jy99KF5c12nDuAYaQYi8nF Q==;
-X-IronPort-AV: E=McAfee;i="6200,9189,10285"; a="256137048"
-X-IronPort-AV: E=Sophos;i="5.90,179,1643702400"; d="scan'208";a="256137048"
-Received: from orsmga006.jf.intel.com ([10.7.209.51])
- by fmsmga103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Mar 2022 23:52:47 -0700
-X-IronPort-AV: E=Sophos;i="5.90,179,1643702400"; d="scan'208";a="515298189"
-Received: from cpio-build-prc1.sh.intel.com ([10.239.85.209])
- by orsmga006-auth.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Mar 2022 23:52:45 -0700
-From: Lu Ken <ken.lu@intel.com>
-To: grub-devel@gnu.org
-Cc: min.m.xu@intel.com,
-	Lu Ken <ken.lu@intel.com>
-Subject: [PATCH V2] Enable TDX measurement to RTMR register
-Date: Mon, 14 Mar 2022 14:52:22 +0800
-Message-Id: <20220314065222.897438-1-ken.lu@intel.com>
-X-Mailer: git-send-email 2.31.1
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nU79h-0004gR-5u
+ for grub-devel@gnu.org; Tue, 15 Mar 2022 09:24:05 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:56461)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nU79f-0004oh-6D
+ for grub-devel@gnu.org; Tue, 15 Mar 2022 09:24:04 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:59352 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2121015AbiCONXw convert rfc822-to-8bit (ORCPT
+ <rfc822;grub-devel@gnu.org>); Tue, 15 Mar 2022 14:23:52 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 15 Mar 2022 14:23:48 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] gdb: Add malloc and free symbols to kernel.exec to
+ improve gdb functionality
+Message-ID: <20220315132348.qfljpcxh6e7ekcbp@tomti.i.net-space.pl>
+References: <20220303002512.10596-1-development@efficientek.com>
+ <20220309154957.fprzbmse3kk3ap5y@tomti.i.net-space.pl>
+ <20220309142528.6161cde6@crass-HP-ZBook-15-G2>
+ <20220310230958.qinphsq4pdk5y5m2@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=192.55.52.115; envelope-from=ken.lu@intel.com;
- helo=mga14.intel.com
-X-Spam_score_int: -71
-X-Spam_score: -7.2
-X-Spam_bar: -------
-X-Spam_report: (-7.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_HI=-5, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: 8BIT
+In-Reply-To: <20220310230958.qinphsq4pdk5y5m2@tomti.i.net-space.pl>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -61,348 +53,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Mar 2022 06:52:57 -0000
+X-List-Received-Date: Tue, 15 Mar 2022 13:24:05 -0000
 
-Intel Trust Domain Extensions(Intel TDX) refers to an Intel technology
-that extends Virtual Machine Extensions(VMX) and Multi-Key Total Memory
-Encryption(MK-TME) with a new kind of virtual machine guest called a
-Trust Domain(TD)[1]. A TD runs in a CPU mode that protects the confidentiality
-of its memory contents and its CPU state from any other software, including
-the hosting Virtual Machine Monitor (VMM).
+On Fri, Mar 11, 2022 at 12:09:58AM +0100, Daniel Kiper wrote:
+> On Wed, Mar 09, 2022 at 02:25:28PM -0600, Glenn Washburn wrote:
+> > On Wed, 9 Mar 2022 16:49:57 +0100
+> > Daniel Kiper <dkiper@net-space.pl> wrote:
+> >
+> > > On Wed, Mar 02, 2022 at 06:25:12PM -0600, Glenn Washburn wrote:
+> > > > Add linker flags when linking kernel.exec to have malloc and free point to
+> > > > grub_malloc and grub_free respectively. Some gdb functionality depends on
+> > > > gdb locating the symbols "malloc" and "free", such as dynamically creating
+> > > > strings for arguments to injected function calls. A trivial example would
+> > > > the gdb command 'p strlen("astring")'.
+> > > >
+> > > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > > ---
+> > > > This should have been included in the gdb patch series I recently sent,
+> > > > although its not required by nor requires any of those patches.
+> > > >
+> > > > Glenn
+> > > >
+> > > > ---
+> > > >  conf/Makefile.common | 1 +
+> > > >  1 file changed, 1 insertion(+)
+> > > >
+> > > > diff --git a/conf/Makefile.common b/conf/Makefile.common
+> > > > index f0bb6e160a..069b428c1a 100644
+> > > > --- a/conf/Makefile.common
+> > > > +++ b/conf/Makefile.common
+> > > > @@ -36,6 +36,7 @@ BUILD_CPPFLAGS += $(CPPFLAGS_DEFAULT)
+> > > >
+> > > >  CFLAGS_KERNEL = $(CFLAGS_PLATFORM) -ffreestanding
+> > > >  LDFLAGS_KERNEL = $(LDFLAGS_PLATFORM) -nostdlib $(TARGET_LDFLAGS_OLDMAGIC)
+> > > > +LDFLAGS_KERNEL += -Wl,--defsym=malloc=grub_malloc -Wl,--defsym=free=grub_free
+> > >
+> > > Could not we teach gdb somehow to use grub_malloc()/grub_free() instead
+> > > of malloc()/free()?
+> >
+> > Considering the tons of options that GDB has, I was hoping the same
+> > thing. Unfortunately, it appears to be hardcoded[1]. So not without
+> > changing the source.
+>
+> :-( I expected you checked that but wanted to be sure... :-)
+>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Trust Domain Virtual Firmware (TDVF) is required to provide TD services to
-the TD guest OS.[2] Its reference code is available at https://github.com/tianocore/edk2-staging/tree/TDVF.
+Sadly this patch breaks Windows builds... :-(
 
-To support TD measurement/attestation, TDs provide 4 RTMR registers like
-TPM/TPM2 PCR as below:
-- RTMR[0] is for TDVF configuration
-- RTMR[1] is for the TD OS loader and kernel
-- RTMR[2] is for the OS application
-- RTMR[3] is reserved for special usage only
+i686-w64-mingw32-gcc -std=gnu99 -fno-common -Os -m32 -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-prototypes -g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations  -Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmissing-declarations -Wformat=2 -march=i386 -falign-functions=1 -falign-loops=1 -falign-jumps=1 -freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow -msoft-float -fno-dwarf2-cfi-asm -fno-reorder-functions -mno-stack-arg-probe -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-ident -mstack-protector-guard=global -fstack-protector -Wtrampolines -Werror   -ffreestanding   -m32 -Wl,-mi386pe  -nostdlib -Wl,-N -Wl,--defsym=malloc=grub_malloc -Wl,--defsym=free=grub_free -Wl,-r   -o kernel.exec.exe kern/i386/efi/kernel_exec-startup.o kern/i386/efi/kernel_exec-tsc.o kern/i386/kernel_exec-tsc_pmtimer.o kern/i386/efi/kernel_exec-init.o bus/kernel_exec-pci.o kern/i386/kernel_exec-dl.o kern/i386/kernel_exec-tsc.o kern/i386/kernel_exec-tsc_pit.o disk/efi/kernel_exec-efidisk.o kern/efi/kernel_exec-efi.o kern/efi/kernel_exec-init.o kern/efi/kernel_exec-mm.o term/efi/kernel_exec-console.o kern/kernel_exec-acpi.o kern/efi/kernel_exec-acpi.o kern/efi/kernel_exec-sb.o kern/kernel_exec-lockdown.o kern/kernel_exec-compiler-rt.o kern/kernel_exec-mm.o kern/kernel_exec-time.o kern/generic/kernel_exec-millisleep.o kern/kernel_exec-buffer.o kern/kernel_exec-command.o kern/kernel_exec-corecmd.o kern/kernel_exec-device.o kern/kernel_exec-disk.o kern/kernel_exec-dl.o kern/kernel_exec-env.o kern/kernel_exec-err.o kern/kernel_exec-file.o kern/kernel_exec-fs.o kern/kernel_exec-list.o kern/kernel_exec-main.o kern/kernel_exec-misc.o kern/kernel_exec-parser.o kern/kernel_exec-partition.o kern/kernel_exec-rescue_parser.o kern/kernel_exec-rescue_reader.o kern/kernel_exec-term.o kern/kernel_exec-verifiers.o kernel_exec-symlist.o
+--defsym:1: undefined symbol `grub_malloc' referenced in expression
+collect2: error: ld returned 1 exit status
+Makefile:29017: recipe for target 'kernel.exec.exe' failed
 
-This patch adds TD Measurement protocol support along with TPM/TPM2 protocol.
+The GCC and ld versions do not matter much.
 
-References:
-[1] https://software.intel.com/content/dam/develop/external/us/en/documents/tdx-whitepaper-v4.pdf
-[2] https://software.intel.com/content/dam/develop/external/us/en/documents/tdx-virtual-firmware-design-guide-rev-1.pdf
+i686-w64-mingw32-gcc (GCC) 10-win32 20220113
+Copyright (C) 2020 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-Signed-off-by: Lu Ken <ken.lu@intel.com>
----
+GNU ld (GNU Binutils) 2.37
+Copyright (C) 2021 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) a later version.
+This program has absolutely no warranty.
 
-Notes:
-    v2 changes:
-    - Separate the CC_MEASUREMENT code to standalone file grub-core/commands/efi/cc.c
-    - Use NULL explicity for the judgement like "if (cc != NULL)"
-    - Include all headers for all types, structure used in cc.h
-    - Add the prefix "GRUB_"for all macro definition and the prefix "grub_" for type or structure's field
-    - Align one argument in one line
+i686-w64-mingw32-gcc (GCC) 6.3.0 20170516
+Copyright (C) 2016 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
- grub-core/Makefile.core.def  |   1 +
- grub-core/commands/efi/cc.c  |  88 +++++++++++++++++++
- grub-core/commands/efi/tpm.c |   3 +
- include/grub/efi/cc.h        | 164 +++++++++++++++++++++++++++++++++++
- 4 files changed, 256 insertions(+)
- create mode 100644 grub-core/commands/efi/cc.c
- create mode 100644 include/grub/efi/cc.h
+GNU ld (GNU Binutils) 2.28
+Copyright (C) 2017 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) a later version.
+This program has absolutely no warranty.
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 6b00eb555..dbae796a7 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2561,6 +2561,7 @@ module = {
-   name = tpm;
-   common = commands/tpm.c;
-   efi = commands/efi/tpm.c;
-+  efi = commands/efi/cc.c;
-   enable = efi;
- };
- 
-diff --git a/grub-core/commands/efi/cc.c b/grub-core/commands/efi/cc.c
-new file mode 100644
-index 000000000..0e6b417c4
---- /dev/null
-+++ b/grub-core/commands/efi/cc.c
-@@ -0,0 +1,88 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ *
-+ *  EFI CC measurement support code.
-+ */
-+
-+#include <grub/err.h>
-+#include <grub/i18n.h>
-+#include <grub/efi/api.h>
-+#include <grub/efi/efi.h>
-+#include <grub/efi/cc.h>
-+#include <grub/tpm.h>
-+#include <grub/mm.h>
-+
-+static grub_efi_guid_t cc_measurement_guid = GRUB_EFI_CC_MEASUREMENT_PROTOCOL_GUID;
-+
-+static inline grub_err_t
-+grub_efi_log_event_status (grub_efi_status_t status)
-+{
-+  switch (status)
-+    {
-+    case GRUB_EFI_SUCCESS:
-+      return 0;
-+    case GRUB_EFI_DEVICE_ERROR:
-+      return grub_error (GRUB_ERR_IO, N_("Command failed"));
-+    case GRUB_EFI_INVALID_PARAMETER:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
-+    case GRUB_EFI_BUFFER_TOO_SMALL:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Output buffer too small"));
-+    case GRUB_EFI_NOT_FOUND:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-+    default:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+    }
-+}
-+
-+grub_err_t
-+grub_cc_log_event (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
-+		   const char *description)
-+{
-+  grub_efi_cc_event_t *event;
-+  grub_efi_status_t status;
-+  grub_efi_cc_protocol_t *cc;
-+  grub_efi_cc_mr_index_t mr;
-+
-+  cc = grub_efi_locate_protocol (&cc_measurement_guid, NULL);
-+  if (cc == NULL)
-+    return 0;
-+
-+  status = efi_call_3 (cc->map_pcr_to_mr_index, cc, pcr, &mr);
-+  if (status != GRUB_EFI_SUCCESS)
-+    return grub_efi_log_event_status (status);
-+
-+  event = grub_zalloc (sizeof (grub_efi_cc_event_t)
-+		       + grub_strlen (description) + 1);
-+  if (event == NULL)
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		       N_ ("cannot allocate CC event buffer"));
-+
-+  event->Header.HeaderSize = sizeof (grub_efi_cc_event_header_t);
-+  event->Header.HeaderVersion = GRUB_EFI_CC_EVENT_HEADER_VERSION;
-+  event->Header.MrIndex = mr;
-+  event->Header.EventType = EV_IPL;
-+  event->Size = sizeof (*event) - sizeof (event->Event)
-+		+ grub_strlen (description) + 1;
-+  grub_memcpy (event->Event, description, grub_strlen (description) + 1);
-+
-+  status = efi_call_5 (cc->hash_log_extend_event, cc, 0,
-+		       (grub_efi_physical_address_t) buf,
-+		       (grub_efi_uint64_t) size, event);
-+  grub_free (event);
-+
-+  return grub_efi_log_event_status (status);
-+}
-diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
-index a97d85368..c40093fb4 100644
---- a/grub-core/commands/efi/tpm.c
-+++ b/grub-core/commands/efi/tpm.c
-@@ -22,6 +22,7 @@
- #include <grub/i18n.h>
- #include <grub/efi/api.h>
- #include <grub/efi/efi.h>
-+#include <grub/efi/cc.h>
- #include <grub/efi/tpm.h>
- #include <grub/mm.h>
- #include <grub/tpm.h>
-@@ -228,6 +229,8 @@ grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
-   grub_efi_handle_t tpm_handle;
-   grub_efi_uint8_t protocol_version;
- 
-+  grub_cc_log_event(buf, size, pcr, description);
-+
-   if (!grub_tpm_handle_find (&tpm_handle, &protocol_version))
-     return 0;
- 
-diff --git a/include/grub/efi/cc.h b/include/grub/efi/cc.h
-new file mode 100644
-index 000000000..6c9ea52e6
---- /dev/null
-+++ b/include/grub/efi/cc.h
-@@ -0,0 +1,164 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_EFI_CC_HEADER
-+#define GRUB_EFI_CC_HEADER 1
-+
-+#include <grub/efi/api.h>
-+#include <grub/efi/efi.h>
-+#include <grub/err.h>
-+
-+#define GRUB_EFI_CC_MEASUREMENT_PROTOCOL_GUID \
-+  { 0x96751a3d, 0x72f4, 0x41a6, \
-+    { 0xa7, 0x94, 0xed, 0x5d, 0x0e, 0x67, 0xae, 0x6b } \
-+  };
-+
-+struct grub_efi_cc_version
-+{
-+  grub_efi_uint8_t Major;
-+  grub_efi_uint8_t Minor;
-+};
-+typedef struct grub_efi_cc_version grub_efi_cc_version_t;
-+
-+/*
-+ * EFI_CC Type/SubType definition
-+ */
-+#define GRUB_EFI_CC_TYPE_NONE	0
-+#define GRUB_EFI_CC_TYPE_SEV	1
-+#define GRUB_EFI_CC_TYPE_TDX	2
-+
-+struct grub_efi_cc_type
-+{
-+  grub_efi_uint8_t Type;
-+  grub_efi_uint8_t SubType;
-+};
-+typedef struct grub_efi_cc_type grub_efi_cc_type_t;
-+
-+typedef grub_efi_uint32_t grub_efi_cc_event_log_bitmap_t;
-+typedef grub_efi_uint32_t grub_efi_cc_event_log_format_t;
-+typedef grub_efi_uint32_t grub_efi_cc_event_algorithm_bitmap_t;
-+typedef grub_efi_uint32_t grub_efi_cc_mr_index_t;
-+
-+/*
-+ * Intel TDX measure register index
-+ */
-+#define GRUB_TDX_MR_INDEX_MRTD	0
-+#define GRUB_TDX_MR_INDEX_RTMR0	1
-+#define GRUB_TDX_MR_INDEX_RTMR1	2
-+#define GRUB_TDX_MR_INDEX_RTMR2	3
-+#define GRUB_TDX_MR_INDEX_RTMR3	4
-+
-+#define GRUB_EFI_CC_EVENT_LOG_FORMAT_TCG_2	0x00000002
-+#define GRUB_EFI_CC_BOOT_HASH_ALG_SHA384	0x00000004
-+#define GRUB_EFI_CC_EVENT_HEADER_VERSION	1
-+
-+struct grub_efi_cc_event_header
-+{
-+  /*
-+   * Size of the event header itself (sizeof(EFI_TD_EVENT_HEADER))
-+   */
-+  grub_efi_uint32_t      HeaderSize;
-+
-+  /*
-+   * Header version. For this version of this specification,
-+   * the value shall be 1.
-+   */
-+  grub_efi_uint16_t      HeaderVersion;
-+
-+  /*
-+   * Index of the MR that shall be extended
-+   */
-+  grub_efi_cc_mr_index_t MrIndex;
-+
-+  /*
-+   * Type of the event that shall be extended (and optionally logged)
-+   */
-+  grub_efi_uint32_t      EventType;
-+} GRUB_PACKED;
-+typedef struct grub_efi_cc_event_header grub_efi_cc_event_header_t;
-+
-+struct grub_efi_cc_event
-+{
-+  /*
-+   * Total size of the event including the Size component, the header and the
-+   * Event data.
-+   */
-+  grub_efi_uint32_t          Size;
-+  grub_efi_cc_event_header_t Header;
-+  grub_efi_uint8_t           Event[1];
-+} GRUB_PACKED;
-+typedef struct grub_efi_cc_event grub_efi_cc_event_t;
-+
-+struct grub_efi_cc_boot_service_capability
-+{
-+  /* Allocated size of the structure */
-+  grub_efi_uint8_t                     Size;
-+
-+  /*
-+   * Version of the grub_efi_cc_boot_service_capability_t structure itself.
-+   * For this version of the protocol, the Major version shall be set to 1
-+   * and the Minor version shall be set to 1.
-+   */
-+  grub_efi_cc_version_t                StructureVersion;
-+
-+  /*
-+   * Version of the EFI TD protocol.
-+   * For this version of the protocol, the Major version shall be set to 1
-+   * and the Minor version shall be set to 1.
-+   */
-+  grub_efi_cc_version_t                ProtocolVersion;
-+
-+  /* Supported hash algorithms */
-+  grub_efi_cc_event_algorithm_bitmap_t HashAlgorithmBitmap;
-+
-+  /* Bitmap of supported event log formats */
-+  grub_efi_cc_event_log_bitmap_t       SupportedEventLogs;
-+
-+  /* Indicates the CC type */
-+  grub_efi_cc_type_t CcType;
-+};
-+typedef struct grub_efi_cc_boot_service_capability grub_efi_cc_boot_service_capability_t;
-+
-+struct grub_efi_cc_protocol
-+{
-+  grub_efi_status_t (*get_capability) (
-+	  struct grub_efi_cc_protocol *this,
-+	  grub_efi_cc_boot_service_capability_t *ProtocolCapability);
-+  grub_efi_status_t (*get_event_log) (
-+	  struct grub_efi_cc_protocol *this,
-+	  grub_efi_cc_event_log_format_t EventLogFormat,
-+	  grub_efi_physical_address_t *EventLogLocation,
-+	  grub_efi_physical_address_t *EventLogLastEntry,
-+	  grub_efi_boolean_t *EventLogTruncated);
-+  grub_efi_status_t (*hash_log_extend_event) (
-+	  struct grub_efi_cc_protocol *this,
-+	  grub_efi_uint64_t Flags,
-+	  grub_efi_physical_address_t DataToHash,
-+	  grub_efi_uint64_t DataToHashLen,
-+	  grub_efi_cc_event_t *EfiCcEvent);
-+  grub_efi_status_t (*map_pcr_to_mr_index) (
-+	  struct grub_efi_cc_protocol *this,
-+	  grub_efi_uint32_t PcrIndex,
-+	  grub_efi_cc_mr_index_t *MrIndex);
-+};
-+typedef struct grub_efi_cc_protocol grub_efi_cc_protocol_t;
-+
-+grub_err_t grub_cc_log_event (unsigned char *buf, grub_size_t size,
-+			      grub_uint8_t pcr, const char *description);
-+
-+#endif
--- 
-2.31.1
-
+Daniel
 
