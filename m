@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nUYEb-000276-GR
-	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2022 14:18:58 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:33094)
+	id 1nUYFB-0002ew-9S
+	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2022 14:19:34 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:33254)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nUYEW-000261-CU
- for grub-devel@gnu.org; Wed, 16 Mar 2022 14:18:52 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58467)
+ id 1nUYF6-0002dD-GF
+ for grub-devel@gnu.org; Wed, 16 Mar 2022 14:19:29 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58480)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nUYES-0003mb-C6
- for grub-devel@gnu.org; Wed, 16 Mar 2022 14:18:50 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:33786 "EHLO
+ id 1nUYF3-0003uG-EJ
+ for grub-devel@gnu.org; Wed, 16 Mar 2022 14:19:26 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:33790 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2136474AbiCPSRP (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 16 Mar 2022 19:17:15 +0100
+ id S2136492AbiCPSTX (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 16 Mar 2022 19:19:23 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 16 Mar 2022 19:17:13 +0100
+Date: Wed, 16 Mar 2022 19:19:21 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Darren Kenny <darren.kenny@oracle.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 1/2] grub-mkimage: Only check aarch64 relocations when
- built for aarch64
-Message-ID: <20220316181713.4ouhs6ow6ejcbrfs@tomti.i.net-space.pl>
+Subject: Re: [PATCH 2/2] kern: Ensure that parser allocated memory is not
+ leaked
+Message-ID: <20220316181921.tlr2tsic7v4lnbjo@tomti.i.net-space.pl>
 References: <a0802259765b7304c38d9b48cad152fcd970ef19.1647451397.git.darren.kenny@oracle.com>
+ <179d782a3f2b4f177f6396612eb47da1fc7995ed.1647451397.git.darren.kenny@oracle.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a0802259765b7304c38d9b48cad152fcd970ef19.1647451397.git.darren.kenny@oracle.com>
+In-Reply-To: <179d782a3f2b4f177f6396612eb47da1fc7995ed.1647451397.git.darren.kenny@oracle.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,18 +50,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Mar 2022 18:18:52 -0000
+X-List-Received-Date: Wed, 16 Mar 2022 18:19:29 -0000
 
-On Wed, Mar 16, 2022 at 05:25:04PM +0000, Darren Kenny wrote:
-> Coverity flagged the switch checks for R_AARCH64_* as being logically
-> dead code, since it could never happen on x86 due to the masking of the
-> values earlier in the code.
+On Wed, Mar 16, 2022 at 05:25:05PM +0000, Darren Kenny wrote:
+> While it would appear unlikely that the memory allocated in *argv in
+> grub_parser_split_cmdline() would be leaked, we should try ensure that
+> it doesn't leak by calling grub_free() before we return from
+> grub_rescue_parse_line().
 >
-> A check for building on __ARM_ARCH (which gcc and clang define) and for
-> MKIMAGE_ELF64 (which GRUB defines) has been added to avoid this dead
-> code being built in.
+> To avoid a possible double-free, grub_parser_split_cmdline() is being
+> changed to assign *argv = NULL when we've called grub_free() in the fail
+> section.
 >
-> Fixes: CID 158599
+> Fixes: CID 96680
 >
 > Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
 
