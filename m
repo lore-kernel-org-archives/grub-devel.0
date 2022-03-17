@@ -1,37 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nUxte-0000KN-Pw
-	for mharc-grub-devel@gnu.org; Thu, 17 Mar 2022 17:43:02 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:43908)
+	id 1nUyHF-0007G7-CH
+	for mharc-grub-devel@gnu.org; Thu, 17 Mar 2022 18:07:25 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:47988)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nUxtc-0000KB-8L
- for grub-devel@gnu.org; Thu, 17 Mar 2022 17:43:00 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:60086)
+ id 1nUyHD-0007BA-Fp
+ for grub-devel@gnu.org; Thu, 17 Mar 2022 18:07:23 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:60160)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nUxta-0003Li-Jj
- for grub-devel@gnu.org; Thu, 17 Mar 2022 17:42:59 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36024 "EHLO
+ id 1nUyH8-0007HY-JF
+ for grub-devel@gnu.org; Thu, 17 Mar 2022 18:07:19 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36040 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2135730AbiCQVmv (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 17 Mar 2022 22:42:51 +0100
+ id S2131377AbiCQWHO (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 17 Mar 2022 23:07:14 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 17 Mar 2022 22:42:48 +0100
+Date: Thu, 17 Mar 2022 23:07:11 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Hans de Goede <hdegoede@redhat.com>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- Robbie Harwood <rharwood@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>, grub-devel@gnu.org
-Subject: Re: [PATCH 1/2] EFI: console: Do not set colorstate until the first
- text output
-Message-ID: <20220317214248.6knzlif3dqxz37r2@tomti.i.net-space.pl>
-References: <20220128114349.87480-1-hdegoede@redhat.com>
- <00756ad7-23a2-df56-f05d-e851989d2791@redhat.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
+ development@efficientek.com, Robbie Harwood <rharwood@redhat.com>
+Subject: Re: [PATCH 6/6] INSTALL: Add more cross-compiling Debian packages
+Message-ID: <20220317220711.6qqqq7u2nl63s4eb@tomti.i.net-space.pl>
+References: <20220310233600.25910-1-daniel.kiper@oracle.com>
+ <20220310233600.25910-7-daniel.kiper@oracle.com>
+ <39992901-67c3-5b6d-267b-b2aa4f3aa728@molgen.mpg.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <00756ad7-23a2-df56-f05d-e851989d2791@redhat.com>
+In-Reply-To: <39992901-67c3-5b6d-267b-b2aa4f3aa728@molgen.mpg.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,40 +51,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Mar 2022 21:43:01 -0000
+X-List-Received-Date: Thu, 17 Mar 2022 22:07:23 -0000
 
-On Fri, Mar 04, 2022 at 11:30:13AM +0100, Hans de Goede wrote:
-> Hi Daniel,
->
-> On 1/28/22 12:43, Hans de Goede wrote:
-> > GRUB_MOD_INIT(normal) does an unconditional:
-> >
-> > grub_env_set ("color_normal", "light-gray/black");
-> >
-> > which triggers a grub_term_setcolorstate() call. The original version
-> > of the "efi/console: Do not set text-mode until we actually need it" patch:
-> > https://lists.gnu.org/archive/html/grub-devel/2018-03/msg00125.html
-> >
-> > Protected against this by caching the requested state in
-> > grub_console_setcolorstate () and then only applying it when the first
-> > text output actually happens. During refactoring to move the
-> > grub_console_setcolorstate () up higher in the grub-core/term/efi/console.c
-> > file the code to cache the color-state + bail early was accidentally
-> > dropped.
-> >
-> > Restore the cache the color-state + bail early behavior from the original.
-> >
-> > Cc: Javier Martinez Canillas <javierm@redhat.com>
-> > Fixes: 2d7c3abd871f ("efi/console: Do not set text-mode until we actually need it")
-> > Signed-off-by: Hans de Goede <hdegoede@redhat.com>
->
-> What is the status of this series? It has been well over a month and both
-> patches have received 2 Reviewed-by-s and no other comments:
->
-> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-> Reviewed-by: Robbie Harwood <rharwood@redhat.com>
+Paul,
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+On Thu, Mar 17, 2022 at 07:02:22AM +0100, Paul Menzel wrote:
+> Dear Daniel,
+>
+> Am 11.03.22 um 00:36 schrieb Daniel Kiper:
+> > The mingw-w64-tools is especially important because with out it some
+>
+> without
+>
+> > Windows builds may fail due to lack of proper pkg-config.
+> >
+> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> > ---
+> >   INSTALL | 3 ++-
+> >   1 file changed, 2 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/INSTALL b/INSTALL
+> > index a64f63723..aff44f75c 100644
+> > --- a/INSTALL
+> > +++ b/INSTALL
+> > @@ -52,7 +52,8 @@ need the following.
+> >   Your distro may package cross-compiling toolchains such as the following
+> >   incomplete list on Debian: gcc-aarch64-linux-gnu, gcc-arm-linux-gnueabihf,
+> > -gcc-mipsel-linux-gnu, and mingw-w64.
+> > +gcc-mips-linux-gnu, gcc-mipsel-linux-gnu, gcc-powerpc64-linux-gnu,
+> > +gcc-riscv64-linux-gnu, gcc-sparc64-linux-gnu, mingw-w64 and mingw-w64-tools.
+> >   More cross compiling toolchains can be found at the following trusted sites:
+>
+> Acked-by: Paul Menzel <pmenzel@molgen.mpg.de>
+
+Sadly I committed the patch earlier. So, I am not able to fix it right now.
+Though thank you for review.
 
 Daniel
 
