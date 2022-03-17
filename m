@@ -1,36 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nUyHF-0007G7-CH
-	for mharc-grub-devel@gnu.org; Thu, 17 Mar 2022 18:07:25 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:47988)
+	id 1nUyh4-0000KJ-QJ
+	for mharc-grub-devel@gnu.org; Thu, 17 Mar 2022 18:34:06 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:52858)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nUyHD-0007BA-Fp
- for grub-devel@gnu.org; Thu, 17 Mar 2022 18:07:23 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:60160)
+ id 1nUygu-0000JY-5U
+ for grub-devel@gnu.org; Thu, 17 Mar 2022 18:33:59 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:60196)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nUyH8-0007HY-JF
- for grub-devel@gnu.org; Thu, 17 Mar 2022 18:07:19 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36040 "EHLO
+ id 1nUygl-0002nz-GW
+ for grub-devel@gnu.org; Thu, 17 Mar 2022 18:33:49 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36050 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2131377AbiCQWHO (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 17 Mar 2022 23:07:14 +0100
+ id S2132754AbiCQWVm (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 17 Mar 2022 23:21:42 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 17 Mar 2022 23:07:11 +0100
+Date: Thu, 17 Mar 2022 23:21:37 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
- development@efficientek.com, Robbie Harwood <rharwood@redhat.com>
-Subject: Re: [PATCH 6/6] INSTALL: Add more cross-compiling Debian packages
-Message-ID: <20220317220711.6qqqq7u2nl63s4eb@tomti.i.net-space.pl>
-References: <20220310233600.25910-1-daniel.kiper@oracle.com>
- <20220310233600.25910-7-daniel.kiper@oracle.com>
- <39992901-67c3-5b6d-267b-b2aa4f3aa728@molgen.mpg.de>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 0/3] Net fix and improvements
+Message-ID: <20220317222137.ioni6hceton43b52@tomti.i.net-space.pl>
+References: <cover.1646679955.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <39992901-67c3-5b6d-267b-b2aa4f3aa728@molgen.mpg.de>
+In-Reply-To: <cover.1646679955.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,41 +48,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Mar 2022 22:07:23 -0000
+X-List-Received-Date: Thu, 17 Mar 2022 22:34:00 -0000
 
-Paul,
+Hey,
 
-On Thu, Mar 17, 2022 at 07:02:22AM +0100, Paul Menzel wrote:
-> Dear Daniel,
+On Tue, Mar 08, 2022 at 03:20:17PM -0600, Glenn Washburn wrote:
+> The first patch looks like it was a copy/paste error. If the net module is
+> unloaded, grub_net_poll_cards_idle should be NULL so that a function in the
+> net module which now doesn't exist.
 >
-> Am 11.03.22 um 00:36 schrieb Daniel Kiper:
-> > The mingw-w64-tools is especially important because with out it some
+> The second and third patches are for performance and were helpful when
+> debugging GRUB. When the net module is loaded, even if there are no net
+> cards found, grub_net_poll_cards_idle will call grub_net_tcp_retransmit()
+> unconditionally. But there's no need to go through tcp retransmit logic if
+> there aren't any cards that we could be retransmitting on.
 >
-> without
+> As for the third patch, if the machine has network cards found, but there are
+> no tcp open sockets (because the user doesn't use the network to boot), then
+> grub_net_tcp_retransmit() should be a noop. Thus is doesn't need to call
+> grub_get_time_ms(), which does a call into firmware on powerpc-ieee1275. So
+> only call grub_get_time_ms() if there are tcp sockets.
 >
-> > Windows builds may fail due to lack of proper pkg-config.
-> >
-> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > ---
-> >   INSTALL | 3 ++-
-> >   1 file changed, 2 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/INSTALL b/INSTALL
-> > index a64f63723..aff44f75c 100644
-> > --- a/INSTALL
-> > +++ b/INSTALL
-> > @@ -52,7 +52,8 @@ need the following.
-> >   Your distro may package cross-compiling toolchains such as the following
-> >   incomplete list on Debian: gcc-aarch64-linux-gnu, gcc-arm-linux-gnueabihf,
-> > -gcc-mipsel-linux-gnu, and mingw-w64.
-> > +gcc-mips-linux-gnu, gcc-mipsel-linux-gnu, gcc-powerpc64-linux-gnu,
-> > +gcc-riscv64-linux-gnu, gcc-sparc64-linux-gnu, mingw-w64 and mingw-w64-tools.
-> >   More cross compiling toolchains can be found at the following trusted sites:
->
-> Acked-by: Paul Menzel <pmenzel@molgen.mpg.de>
+> Calls to grub_net_poll_cards_idle can happen a lot when GRUB is waiting for a
+> keypress (grub_getkey_noblock calls grub_net_poll_cards_idle). I found this
+> annoying when debugging an issue in GRUB with GDB and I found that nearly
+> every time I interrupted GRUB with the GDB I was landing in OpenBIOS's
+> milliseconds call and then I had to step out back into GRUB which could be
+> a hundred or more instructions. This reduces the probability that interrupting
+> GRUB lands in the firmware when GRUB is blocked waiting on a keypress.
 
-Sadly I committed the patch earlier. So, I am not able to fix it right now.
-Though thank you for review.
+In general I think this cover letter should be split into three parts and they
+should go into relevant patches.
+
+Additionally, if you check pointers for NULL please use "== NULL"
+comparison explicitly instead of shortened version like "if (pointer)".
+
+Otherwise patches LGTM.
 
 Daniel
 
