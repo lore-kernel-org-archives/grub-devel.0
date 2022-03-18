@@ -1,68 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nV6Jr-0006cg-NA
-	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:43 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:60354)
+	id 1nV6LP-0007uh-Hs
+	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2022 02:44:15 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:60560)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nV6Jg-0006Vt-CO
- for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:28 -0400
-Received: from [2607:f8b0:4864:20::f32] (port=46764
- helo=mail-qv1-xf32.google.com)
+ id 1nV6LM-0007se-QS
+ for grub-devel@gnu.org; Fri, 18 Mar 2022 02:44:13 -0400
+Received: from [2607:f8b0:4864:20::f36] (port=41864
+ helo=mail-qv1-xf36.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nV6Je-0004oZ-OA
- for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:28 -0400
-Received: by mail-qv1-xf32.google.com with SMTP id j5so5853554qvs.13
- for <grub-devel@gnu.org>; Thu, 17 Mar 2022 23:42:25 -0700 (PDT)
+ id 1nV6LL-0004wh-4j
+ for grub-devel@gnu.org; Fri, 18 Mar 2022 02:44:12 -0400
+Received: by mail-qv1-xf36.google.com with SMTP id gh15so1275278qvb.8
+ for <grub-devel@gnu.org>; Thu, 17 Mar 2022 23:44:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=W1ijwU4X04TsZG/j4NaEaJedn3DPpez01UPij5gaTus=;
- b=PSeYqbwsmr+EWAZDnDSBB0I4vLWIGIg78ZSjESweYYZX+SDd2w7EXhaPYqFsaPbRNQ
- tNLAAazy8CXkkwwoMNVte/EQkJWo7v3Qi+QfTOOTtV67wNi80ryUvktDmd/1c7oiTKBR
- pv14hJSHdswCyf69oIuMKZF6cdHK/+FwgPvgvakwZbOb4f+jh1Ig2YzKYbf04eUg9ze2
- WntBBqbQRd69xYUHRV1OKYVcddKnveNMG2h6DAd6BK+BdpfYnWHFOpfnQFA3pcH5TxLK
- 0ZcZkh0lWQZ2hSQMR86XB3ky1evYomwCpgV01V7467GYgLQUtgpsrif+ztRX1FBK00F+
- VImg==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=VoBtQWzz/zWpxaaMosdFNSFBAty59fPW6HHI8HkNYMw=;
+ b=0lg926LE6jK7JkMVLmt3H6yPcEKmMP7sF2UeEOLFZz3Kss34hHtNs5HwjdKeIi3TQb
+ Naf/XcJVoaXqocM0jao7y3J6wzBQFBZi07QMZoa88c4dqlSKn/raV0F0YRSczqLWsbst
+ plfrgfjI4459lcnsh89c0OE3OOGzvr7cEd0TBqa2sKE0z7yU32Ibcx7t3Z3L720cnrjU
+ m4SX9jLnePy9rM/yByQyAhf8jnjhbBxck/27a7Iv9J01f31oxEPzjbo3yZkBJeIHPUGq
+ YbqcE5rthPx4X/Wg7hGRTGqGsZqZqRdoGfdVFg4eZ4Ky5OgRyaf3g/ufQprfnJi+fh+V
+ 5dMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=W1ijwU4X04TsZG/j4NaEaJedn3DPpez01UPij5gaTus=;
- b=m+X+FjgMTf5/CO5AfWRPO5/ZnVZdVDKAvv96cuLKIMiHzHy8jVtk/UuOya7bT+odwC
- 5DdNChhzb9kuFBDu1JRx62ivOO+v35LWxTaTZ3cjNGEH4P4Rf/FUPMNhLnrAXh/Nw5q2
- 2FK/nXy8mbVdEaEglZNdhiytw+OshiIRB491yLUO4WrPqz2CMy2gVn3qfBz4stOqyH50
- koOlekUTeS3GdZN1E2e/ZhRvbkW3A5IH2e9OUbh+00mE8Iy7yxNUrlgfns1W2EeMLkjY
- wAzHu9UQKObtpqIWkpCbZv6v7qIQ2TWScEEndsGeum9APiKP/agnxAfnlUTwPyQca+m+
- 5Jiw==
-X-Gm-Message-State: AOAM532UxQ76l1eOvVrUCVTxo7ONw7PzoWth3gzNQ+vzhoLLk+lxvLil
- jVIBEj6gvdnoOUlik+/FldXWpQ==
-X-Google-Smtp-Source: ABdhPJySmIxUC0b7rUBTs0XiB+NrSEYw6HXwBy28KmUFIcZCLhz3daIar2UPXrXbUXN1ZyQWkTSwzw==
-X-Received: by 2002:ad4:53c5:0:b0:429:d6fb:f0a0 with SMTP id
- k5-20020ad453c5000000b00429d6fbf0a0mr5884741qvv.108.1647585744919; 
- Thu, 17 Mar 2022 23:42:24 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=VoBtQWzz/zWpxaaMosdFNSFBAty59fPW6HHI8HkNYMw=;
+ b=ZRO3b02Zfo/6EUTusUajHvCqOMyTF2ft+7yBTugcFeUax2y1/cjsHuDl3IhEU+1L+C
+ nmLTiBUInfM+AzTLNAuZkFyeUdYs9tbS2TyS1ExdQSXDbw8LdgXgK9Gy11GfXsBlaTKU
+ y7tanZYaPpqT6BdMxh3RzuW51F0bjV8GrSEzu8mezX9x1D5qDsMvKsuya7SS3HFYWkWF
+ c1r0QII8ITDv/iYbGlHmdxBF1MzHsu9nKQla8ugwuAwN0BloOe++GaJAmQ7P5N5Ru+Qn
+ OonHUdbgkkRvSUa2kQe80BRVfdzly9wcxszpiVCOeNnqcTozqCjrnDi0WDytT44pnC6u
+ a88A==
+X-Gm-Message-State: AOAM5316mZ/vZZN4uyo1fyHpRim247MCR6i2gn3hKEJg4/byb/z+4+/K
+ JUDIsBgyHnRhAZyKo6euOyR1DFiC7k77OA==
+X-Google-Smtp-Source: ABdhPJy4nIunk1LSpQNOeS3TsPXaoLjpmvUjRWkUnFiMEiAsXzoRRYlub9hfU8yhpfOCfY0/kk4f1w==
+X-Received: by 2002:a05:6214:d4d:b0:440:fc87:468d with SMTP id
+ 13-20020a0562140d4d00b00440fc87468dmr1437086qvr.100.1647585849934; 
+ Thu, 17 Mar 2022 23:44:09 -0700 (PDT)
 Received: from localhost.localdomain (51-15-0-88.rev.poneytelecom.eu.
  [51.15.0.88]) by smtp.gmail.com with ESMTPSA id
- y12-20020a05622a164c00b002e1e277885esm5054063qtj.8.2022.03.17.23.42.20
+ bp9-20020a05622a1b8900b002e0e86b8ac6sm5132302qtb.67.2022.03.17.23.44.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Mar 2022 23:42:24 -0700 (PDT)
+ Thu, 17 Mar 2022 23:44:09 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 5/5] configure: Whitespace changes to improve readability
-Date: Fri, 18 Mar 2022 01:41:39 -0500
-Message-Id: <28a9336ac76bdaa88ca78ded3efd9d21a860cbf4.1647585376.git.development@efficientek.com>
+Subject: [PATCH] docs: Add information on using --build when cross-compiling
+Date: Fri, 18 Mar 2022 01:43:46 -0500
+Message-Id: <20220318064346.3525422-1-development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1647585376.git.development@efficientek.com>
-References: <cover.1647585376.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f32
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f36
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f32;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf32.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f36;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf36.google.com
 X-Spam_score_int: -4
 X-Spam_score: -0.5
 X-Spam_bar: /
@@ -82,182 +80,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Mar 2022 06:42:28 -0000
+X-List-Received-Date: Fri, 18 Mar 2022 06:44:13 -0000
+
+The autoconf 2.65 manual[1] strongly recommends specifying the --build
+option when the --host is used. Add this to the example and add a note
+that this is recommended.
+
+[1] https://www.gnu.org/software/autoconf/manual/autoconf-2.65/html_node/Hosts-and-Cross_002dCompilation.html
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- configure.ac | 99 ++++++++++++++++++++++++----------------------------
- 1 file changed, 45 insertions(+), 54 deletions(-)
+ INSTALL | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/configure.ac b/configure.ac
-index 17679b641d..641cbb80df 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -112,18 +112,10 @@ case "$target_cpu" in
-                 target_cpu=mips
- 		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_CPU_MIPS=1"
- 		;;
--  arm*)
--		target_cpu=arm
--		;;
--  aarch64*)
--		target_cpu=arm64
--		;;
--  riscv32*)
--		target_cpu=riscv32
--		;;
--  riscv64*)
--		target_cpu=riscv64
--		;;
-+  arm*)		target_cpu=arm ;;
-+  aarch64*)	target_cpu=arm64 ;;
-+  riscv32*)	target_cpu=riscv32 ;;
-+  riscv64*)	target_cpu=riscv64 ;;
- esac
+diff --git a/INSTALL b/INSTALL
+index 418c4c2231..4481737868 100644
+--- a/INSTALL
++++ b/INSTALL
+@@ -189,8 +189,9 @@ For this example the configure line might look like (more details below)
+ (some options are optional and included here for completeness but some rarely
+ used options are omitted):
  
- # Specify the platform (such as firmware).
-@@ -252,7 +244,7 @@ case "$platform" in
-   emu)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_EMU=1" ;;
-   loongson)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_MIPS_LOONGSON=1" ;;
-   qemu_mips)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_MIPS_QEMU_MIPS=1" ;;
--  arc)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_ARC=1" ;;
-+  arc)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_ARC=1" ;;
- esac
- if test x${target_cpu} = xmipsel ; then
-    machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE=`echo mips_$platform | sed y,abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ,`"
-@@ -1476,9 +1468,9 @@ int va_arg_func (int fixed, va_list args);]], [[]])],
-   CPPFLAGS="$SAVED_CPPFLAGS"
- ])
+-  ./configure --host=x86_64-linux-gnu --target=arm-linux-gnueabihf \
+-    --with-platform=efi BUILD_CC=gcc BUILD_PKG_CONFIG=pkg-config \
++  ./configure --build=sparc64-freebsd --host=x86_64-linux-gnu \
++    --target=arm-linux-gnueabihf --with-platform=efi \
++    BUILD_CC=gcc BUILD_PKG_CONFIG=pkg-config \
+     HOST_CC=x86_64-linux-gnu-gcc HOST_CFLAGS='-g -O2' \
+     PKG_CONFIG=x86_64-linux-gnu-pkg-config TARGET_CC=arm-linux-gnueabihf-gcc \
+     TARGET_CFLAGS='-Os -march=armv8.3-a' TARGET_CCASFLAGS='-march=armv8.3-a' \
+@@ -198,6 +199,10 @@ used options are omitted):
+     TARGET_STRIP=arm-linux-gnueabihf-strip TARGET_NM=arm-linux-gnueabihf-nm \
+     TARGET_RANLIB=arm-linux-gnueabihf-ranlib LEX=flex
  
--if test x"$grub_cv_cc_isystem" = xyes ; then
--  TARGET_CPPFLAGS="$TARGET_CPPFLAGS -nostdinc -isystem `$TARGET_CC -print-file-name=include`"
--fi
-+  if test x"$grub_cv_cc_isystem" = xyes ; then
-+    TARGET_CPPFLAGS="$TARGET_CPPFLAGS -nostdinc -isystem `$TARGET_CC -print-file-name=include`"
-+  fi
- fi
++Note, that the autoconf 2.65 manual states that when using the --host argument
++to configure, the --build argument should be specified as well. Not sending
++--build, enters a compatibility mode that will be removed in the future.
++
+ Normally, for building a GRUB on amd64 with tools to run on amd64 to
+ generate images to run on ARM, using your Linux distribution's
+ packaged cross compiler, the following would suffice:
+@@ -209,13 +214,14 @@ version look at prerequisites. All tools not mentioned in this section under
+ corresponding platform are not needed for the platform in question.
  
- AC_CACHE_CHECK([whether -Wtrampolines work], [grub_cv_cc_wtrampolines], [
-@@ -1509,9 +1501,9 @@ AC_ARG_ENABLE([mm-debug],
- 	      AS_HELP_STRING([--enable-mm-debug],
-                              [include memory manager debugging]))
- if test x$enable_mm_debug = xyes; then
--    MM_DEBUG=1
-+  MM_DEBUG=1
- else
--    MM_DEBUG=0
-+  MM_DEBUG=0
- fi
- AC_SUBST([MM_DEBUG])
+   - For build
+-    1. BUILD_CC= to gcc able to compile for build. This is used, for
++    1. --build= to autoconf name of build.
++    2. BUILD_CC= to gcc able to compile for build. This is used, for
+        example, to compile build-gentrigtables which is then run to
+        generate sin and cos tables.
+-    2. BUILD_CFLAGS= for C options for build.
+-    3. BUILD_CPPFLAGS= for C preprocessor options for build.
+-    4. BUILD_LDFLAGS= for linker options for build.
+-    5. BUILD_PKG_CONFIG= for pkg-config for build (optional).
++    3. BUILD_CFLAGS= for C options for build.
++    4. BUILD_CPPFLAGS= for C preprocessor options for build.
++    5. BUILD_LDFLAGS= for linker options for build.
++    6. BUILD_PKG_CONFIG= for pkg-config for build (optional).
  
-@@ -1547,62 +1539,61 @@ AC_ARG_ENABLE([grub-emu-pci],
- 
- if test "$platform" = emu; then
- 
--if test x"$enable_grub_emu_sdl" = xno ; then
--  grub_emu_sdl_excuse="explicitly disabled"
--fi
--[if [ x"$grub_emu_sdl_excuse" = x ]; then
-+  if test x"$enable_grub_emu_sdl" = xno ; then
-+    grub_emu_sdl_excuse="explicitly disabled"
-+  fi
-+  [if [ x"$grub_emu_sdl_excuse" = x ]; then
-     # Check for libSDL libraries.]
- AC_CHECK_LIB([SDL], [SDL_Init], [LIBSDL="-lSDL"],
-     [grub_emu_sdl_excuse=["libSDL libraries are required to build \`grub-emu' with SDL support"]])
-     AC_SUBST([LIBSDL])
--[fi]
-+  [fi]
- 
--[if [ x"$grub_emu_sdl_excuse" = x ]; then
-+  [if [ x"$grub_emu_sdl_excuse" = x ]; then
-     # Check for headers.]
-     AC_CHECK_HEADERS([SDL/SDL.h], [],
-       [grub_emu_sdl_excuse=["libSDL header file is required to build \`grub-emu' with SDL support"]])
--[fi]
-+  [fi]
- 
--if test x"enable_grub_emu_sdl" = xyes && test x"$grub_emu_sdl_excuse" != x ; then
-+  if test x"enable_grub_emu_sdl" = xyes && test x"$grub_emu_sdl_excuse" != x ; then
-   AC_MSG_ERROR([SDL support for grub-emu was explicitly requested but can't be compiled ($grub_emu_sdl_excuse)])
--fi
--if test x"$grub_emu_sdl_excuse" = x ; then
--enable_grub_emu_sdl=yes
--else
--enable_grub_emu_sdl=no
--fi
-+  fi
-+  if test x"$grub_emu_sdl_excuse" = x ; then
-+    enable_grub_emu_sdl=yes
-+  else
-+    enable_grub_emu_sdl=no
-+  fi
- 
--if test x"$enable_grub_emu_pci" != xyes ; then
--   grub_emu_pci_excuse="not enabled"
--fi
-+  if test x"$enable_grub_emu_pci" != xyes ; then
-+    grub_emu_pci_excuse="not enabled"
-+  fi
- 
--[if [ x"$grub_emu_pci_excuse" = x ]; then
--      # Check for libpci libraries.]
--   AC_CHECK_LIB([pciaccess], [pci_system_init], [LIBPCIACCESS="-lpciaccess"],
-+  [if [ x"$grub_emu_pci_excuse" = x ]; then
-+    # Check for libpci libraries.]
-+    AC_CHECK_LIB([pciaccess], [pci_system_init], [LIBPCIACCESS="-lpciaccess"],
-       [grub_emu_pci_excuse=["need libpciaccess library"]])
-     AC_SUBST([LIBPCIACCESS])
--[fi]
--[if [ x"$grub_emu_pci_excuse" = x ]; then
-+  [fi]
-+  [if [ x"$grub_emu_pci_excuse" = x ]; then
-     # Check for headers.]
-     AC_CHECK_HEADERS([pciaccess.h], [],
-       [grub_emu_pci_excuse=["need libpciaccess headers"]])
--[fi]
-+  [fi]
- 
--if test x"$grub_emu_pci_excuse" = x ; then
--enable_grub_emu_pci=yes
--else
--
--enable_grub_emu_pci=no
--fi
-+  if test x"$grub_emu_pci_excuse" = x ; then
-+    enable_grub_emu_pci=yes
-+  else
-+    enable_grub_emu_pci=no
-+  fi
- 
--AC_SUBST([enable_grub_emu_sdl])
--AC_SUBST([enable_grub_emu_pci])
-+  AC_SUBST([enable_grub_emu_sdl])
-+  AC_SUBST([enable_grub_emu_pci])
- 
- else
- 
--# Ignore --enable-emu-* if platform is not emu
--enable_grub_emu_sdl=no
--enable_grub_emu_pci=no
-+  # Ignore --enable-emu-* if platform is not emu
-+  enable_grub_emu_sdl=no
-+  enable_grub_emu_pci=no
- fi
- 
- AC_ARG_ENABLE([grub-mkfont],
-@@ -1634,9 +1625,9 @@ if test x"$enable_grub_mkfont" = xyes && test x"$grub_mkfont_excuse" != x ; then
-   AC_MSG_ERROR([grub-mkfont was explicitly requested but can't be compiled ($grub_mkfont_excuse)])
- fi
- if test x"$grub_mkfont_excuse" = x ; then
--enable_grub_mkfont=yes
-+  enable_grub_mkfont=yes
- else
--enable_grub_mkfont=no
-+  enable_grub_mkfont=no
- fi
- AC_SUBST([enable_grub_mkfont])
- 
+   - For host
+     1. --host= to autoconf name of host.
 -- 
 2.27.0
 
