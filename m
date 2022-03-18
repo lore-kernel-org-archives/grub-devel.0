@@ -1,66 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nV6JL-0006KN-Pi
-	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:07 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:60250)
+	id 1nV6JR-0006PK-Vh
+	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:14 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:60272)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nV6JK-0006HZ-Dz
- for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:06 -0400
-Received: from [2607:f8b0:4864:20::732] (port=41608
- helo=mail-qk1-x732.google.com)
+ id 1nV6JM-0006Lq-JC
+ for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:08 -0400
+Received: from [2607:f8b0:4864:20::f2b] (port=46756
+ helo=mail-qv1-xf2b.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nV6JF-0004mc-Ml
- for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:05 -0400
-Received: by mail-qk1-x732.google.com with SMTP id v15so6131295qkg.8
- for <grub-devel@gnu.org>; Thu, 17 Mar 2022 23:42:01 -0700 (PDT)
+ id 1nV6JL-0004nF-4d
+ for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:08 -0400
+Received: by mail-qv1-xf2b.google.com with SMTP id j5so5853199qvs.13
+ for <grub-devel@gnu.org>; Thu, 17 Mar 2022 23:42:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=jYlu7t2vYNXjcB4DX/2RtlPFaLvx8utFJhAaxlM9TZs=;
- b=jyfmRnEOIRsvLlxZgGEpztMlQAQe+FKhkRWNLrkU1CeHlI71YZESUXw3USQCE7GbHt
- aI8zmwJbhfc0XwYUGujVJUVR+Fhylzb1p3rqBUz69+nV1yND7U4SRSYsako9FTVjdw+C
- V/TbvqkugpAzh1nW4qPvboV3qmzojNaDJ8KSQ4zG4s1Tnyj558meuqE2apK0K2UgsZsc
- 08zj+mSs3a0rb0ZOIxv6tKpDBGCsz+K0gGAsaLZ0SgqEi15xQMAtcs4R+CeEhaFkfmox
- BIxoVbafmufaHrgi9tau661LNRaRUSzdVRpiIzFtqDCA2L7IkE1I62PZDwR1NQ5WUGIP
- ezKA==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=6EKDUPecQLNG237GsIguQ6lMck47nD3l4Dxdbijzn5U=;
+ b=KRTI84nP9l+adfoTGS5s8R49jytSllelz1rxHybm3FZ0Mis5no2UjsPyjgEKsPyUY2
+ 3NPEks7U5rqdyGMFTjqjDpINMB4xs3FsAdBKACP0wmQfudVfFD8eK4k+gDnUozmIo1CW
+ FRHJV4XWWN8RyNhddO5IqgHLQ/rJMNwxJjSTt7mqBrCNDl5+JBRt+VJSVq+9yqtxIVXO
+ y8NC0FuNlaxS8N1bSALuxdxmDTaG107aR2KzwOa/cDBhNu8fs628Id93GdOh0H2Ra5ys
+ smrgaZr9BcJogP39MBNO+iJ2g+MFcIEUbuiBX4Mos0kE21xw+w31AEn56gbP4a4mf6wM
+ d7UA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=jYlu7t2vYNXjcB4DX/2RtlPFaLvx8utFJhAaxlM9TZs=;
- b=dInwZSuBgHbsXO1JUtxwGBRrrN77Mmw2PwLbxYjD9Q0mCZYe6IhbFSkYhgDAR2BrcR
- v4XrA9jE05KwDYwpr1XBBpIlqRq9swTxkQXJBMa1RGlwg3POzzlQAlG0O7LILC2mqhHq
- v1qL/a62bik2msMbZ/edJniTuv9ZzutqmwLc4tMwAaJV8y5trmr6/fUYnkatxx6adhii
- LSmmOJ+DKdYgcpQ4e8azXlcfRYXQ3RFmNV2NazYEBF4IBsoFppszSWgvQu0JCPGRkqSb
- zWGWFNCdj/mLX12O1rIrKODJP/pMsaaaUXNjjA2kOVznlnOcjLFMzKoDH2d+RU7xJfRV
- vCog==
-X-Gm-Message-State: AOAM531RLEGHZ5rv6o/Qlaa4ApZPde6cnmPk0QVOV47wBWrhfFWNBK/T
- I8gzKHOHvfNWtCp1PZPFw1Ar+PE5OCrrbg==
-X-Google-Smtp-Source: ABdhPJy3y2moWMHRQzJz2n6x7/+nQCWT3LyutLEwTy8/lDONECFPX/0ARzFXBtE5TJqK14mp6NGMGw==
-X-Received: by 2002:a37:45d3:0:b0:47a:645e:137f with SMTP id
- s202-20020a3745d3000000b0047a645e137fmr4989784qka.535.1647585720509; 
- Thu, 17 Mar 2022 23:42:00 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=6EKDUPecQLNG237GsIguQ6lMck47nD3l4Dxdbijzn5U=;
+ b=V5E4DCpcbMBudOe+QU9RkOjFtVkNnBOPPsuKnS1ZsB8xmecBGDwkb4/mo4L9xOSXiN
+ Fm/iLqxsngQqO5x1vraSZ122J/IhOxumZ+XU4ztOvu1shfIS82mc3owipGWEPe0pLG/P
+ szZszlt0gdl4ONwe8UyrJEDBiKN5UpfogtoZXa5CwyoAJ9VX6dWy+CyHm+oObiMIRR6V
+ nOYvGK5MBxNXP0vHdS0XK9rY5uNQOoxN+rcESKXHu/zqK8FBni0F/1NFNxzerzlro/sf
+ b//RK+rCB263HWskPkz+OZ8haMdgus4YiNKrNp+9d6qPmOSBjYXkg8NKY2Tj+USDpGvX
+ GgyQ==
+X-Gm-Message-State: AOAM5308pd+Bo66r7m0rjEWO8AM7G50XFxQxuSePv9ekVe0pU8nRn3Y3
+ xlr9tj/uJYde+H2S6gObExj/qyKs1ZMc0w==
+X-Google-Smtp-Source: ABdhPJyTSOc90ugYE19V7XuLE8/COdR9OOtr1tTg2pyOCV6il3D5o9SjSQ1Z6icMxaDpYHjsDggMEQ==
+X-Received: by 2002:a05:6214:f22:b0:435:ba56:7ee1 with SMTP id
+ iw2-20020a0562140f2200b00435ba567ee1mr6061416qvb.89.1647585726157; 
+ Thu, 17 Mar 2022 23:42:06 -0700 (PDT)
 Received: from localhost.localdomain (51-15-0-88.rev.poneytelecom.eu.
  [51.15.0.88]) by smtp.gmail.com with ESMTPSA id
- y12-20020a05622a164c00b002e1e277885esm5054063qtj.8.2022.03.17.23.41.56
+ y12-20020a05622a164c00b002e1e277885esm5054063qtj.8.2022.03.17.23.42.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Mar 2022 23:42:00 -0700 (PDT)
+ Thu, 17 Mar 2022 23:42:05 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 0/5] Configure cleanups and a fix
-Date: Fri, 18 Mar 2022 01:41:34 -0500
-Message-Id: <cover.1647585376.git.development@efficientek.com>
+Subject: [PATCH 1/5] configure: Allow HOST_CC to override CC
+Date: Fri, 18 Mar 2022 01:41:35 -0500
+Message-Id: <27c16715cb3f18c7f400b23d3290e6fec88bbd2d.1647585376.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1647585376.git.development@efficientek.com>
+References: <cover.1647585376.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::732
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f2b
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
- envelope-from=development@efficientek.com; helo=mail-qk1-x732.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2b;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2b.google.com
 X-Spam_score_int: -4
 X-Spam_score: -0.5
 X-Spam_bar: /
@@ -80,27 +82,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Mar 2022 06:42:06 -0000
+X-List-Received-Date: Fri, 18 Mar 2022 06:42:08 -0000
 
-The first patch is a fix to bring configure inline with the INSTALL
-documentation which says that HOST_* variables supercede their unprefixed
-counterparts. In fact, prior to this change the HOST_CC variable was
-ignored and set unconditionally as $CC.
+According to the INSTALL, "The HOST_* variables override not prefixed
+variables". This change makes it so, instead of previous behavior, which
+was to ignore the HOST_CC environment variable.
 
-The following 4 patches are changes to cleanup configure.
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ configure.ac | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Glenn
-
-Glenn Washburn (5):
-  configure: Allow HOST_CC to override CC
-  configure: Sort AM_CONDITIONALs alphabetically
-  configure: Remove dead code
-  configure: Remove unused CFLAGS definitions
-  configure: Whitespace changes to improve readability
-
- configure.ac | 151 ++++++++++++++++++++++-----------------------------
- 1 file changed, 66 insertions(+), 85 deletions(-)
-
+diff --git a/configure.ac b/configure.ac
+index 3b8be28d9d..387ac22b86 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -78,6 +78,11 @@ grub_TRANSFORM([grub-sparc64-setup])
+ grub_TRANSFORM([grub-render-label])
+ grub_TRANSFORM([grub-file])
+ 
++# Allow HOST_CC to override CC
++if test "x$HOST_CC" != x; then
++  CC=$HOST_CC
++fi
++
+ # Optimization flag.  Allow user to override.
+ if test "x$TARGET_CFLAGS" = x; then
+   TARGET_CFLAGS=-Os
 -- 
 2.27.0
 
