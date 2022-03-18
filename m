@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nV6JV-0006RO-DX
-	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:17 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:60302)
+	id 1nV6JZ-0006U7-3H
+	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:21 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:60326)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nV6JS-0006Q7-Ne
- for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:15 -0400
-Received: from [2607:f8b0:4864:20::72f] (port=45786
- helo=mail-qk1-x72f.google.com)
+ id 1nV6JV-0006RT-Jc
+ for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:17 -0400
+Received: from [2607:f8b0:4864:20::f2a] (port=34521
+ helo=mail-qv1-xf2a.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nV6JQ-0004nc-P0
- for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:14 -0400
-Received: by mail-qk1-x72f.google.com with SMTP id h196so6107221qke.12
- for <grub-devel@gnu.org>; Thu, 17 Mar 2022 23:42:10 -0700 (PDT)
+ id 1nV6JU-0004o5-40
+ for grub-devel@gnu.org; Fri, 18 Mar 2022 02:42:17 -0400
+Received: by mail-qv1-xf2a.google.com with SMTP id kd12so5906974qvb.1
+ for <grub-devel@gnu.org>; Thu, 17 Mar 2022 23:42:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=KmtZnVGQNXXNTUgS8oISXI3lBgCxZzu4nNsH6kzEeo4=;
- b=uYEEM3Gbp47GJlzbaBee6Oeq3QZOji0fedMlGsOLxsNr1h8sKwJQvvVIm3kOoN+mx3
- zYQyHkSiQh2Ho7X9FOX6TIGikZ+vDrd7KfYOVVowojkFCMk/ssnzInBiEllsNj7pi1rL
- kFpdOHAmHmnlmr43I+fSlOPWK4IYPu2ZLuz1/TCjK1YsEqKAHoBkfOJcUh/AetN+9dDM
- r1IqTgw5xb9cF4mcf+u6VP9Zn6X6IgdRulk4Ebc05qOuvKlbRz5ZTPp6f91jwQi2IeHO
- ReSlWU1YD5ZH59WaL2iuYCf7M+r9BjeaJewpZKk9A2vWx3a2K9mf8JBiERJM8O6dQwrZ
- 9vRw==
+ bh=V/JXQdYdOmC0nMiwTXlB1t1/5DsWFv6B9VA3GOWPMGU=;
+ b=30df/kKbOmpsjUWAG5Rqg76PMEYZR4x2E4EptikJ8hCUnfiUAb2fmEF2yfmhF7rgwA
+ 2BXgc6Nhpp2w8OKVb4ldlzX7WXTHPFfg59qd6q4ybXawrqoc637F3NiuvY4jLeiFIRFW
+ l8oakmFrOdymk8DeGVEFZPKmX/bJC2WHXeooHJGTkpRJLwJRjYFrP4qFmHNI9eYBkwnM
+ qc6kxmYZrXI8unLIFt+69jflvU8adrDQiidDMdjCvKkKAPYfHyEyzKrM54+npFcUMCoN
+ wbpjSLJnUAur/irME1G611ssyHg2sSM7u9rUSTCVgVIUKH1LpYp23uGqfOUn5/xmo6Su
+ CTbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=KmtZnVGQNXXNTUgS8oISXI3lBgCxZzu4nNsH6kzEeo4=;
- b=w1jLGCyEVk6YQGVJzgrzVfKMpzp0deP1IGkYKNJdEWKbxkl3cEoOUoiJJgAG7/L21o
- w5edK+svG17WgUjetL0QAraq7MHc2BguYVU7JepK/HV16qN7dsQJFqjTwjAQtgIjPw7O
- SQZUyP4ZnZQXoY/jKGgbEgf3nzAUPGd5okDSnDtmw+GOPhrljqG0PBczmxQ94RId9HB1
- tap/EfSDJHxZ2q7QCDxGxNuyR8TnNWbI7TOMpc01SFRnZkyMO+KSbe68tlLFU6O8n1jA
- yBVOsviYr7UET0cwrhD6jC5+ZTXMryZ6Ju9JW5LfadOIFXO1O4sR9m4NfSfoh75mPsoK
- T4lA==
-X-Gm-Message-State: AOAM533CYbvc3m46AoALXkwzMZfsLpCFYuvzt6ptvu2ENUqZbvtnGNFz
- CQ85GZSoLwsP0MVYmQepaqMU1w==
-X-Google-Smtp-Source: ABdhPJzu54Sv4A7Bw6EIsnmh8HRCWwW3//BATV30QxMtO+YkCEp6COchG32SdIrfhT6hHABkvA4K9A==
-X-Received: by 2002:a37:5ac5:0:b0:662:e588:2687 with SMTP id
- o188-20020a375ac5000000b00662e5882687mr5044172qkb.228.1647585729857; 
- Thu, 17 Mar 2022 23:42:09 -0700 (PDT)
+ bh=V/JXQdYdOmC0nMiwTXlB1t1/5DsWFv6B9VA3GOWPMGU=;
+ b=XnSmHZDINFwV2U6mjxgj0bzcch5GqYihWDjk78n5eb5M+1j0MqecvNUjFLDf7UvFvb
+ VhgKx+looAdAZU7okND9ImS9oAzLvFDcAKdJJOgEUcitlautHgx6g53KsTNAbOLD4S1A
+ oIY8RJZ7xSGV9pXVFm1/lki8iSbzpYduUdD6Eyf4RBnM6MAdj6UMOblMeaHWjAo/tsX+
+ ql34hiteBWqlDdTH00kpEnw3Xnkd9eRNsorR3ZoQskP0uMxix0I/bcDvWiRuG01oTeMv
+ DCqrXv4gsCiHeN7VX5gLkCiK35Py9E5tMAHo1WIIT2cLPtf4z+m7UNGej+n0Fl3Zq062
+ 85KA==
+X-Gm-Message-State: AOAM530EryDATDFIMnZQ4LrbwrlU9pHjpcN66LxBZ/DMSrsywWlpfuhF
+ fK2XnVJvEAHEl9GeqmDcoDfMheI5Gg87Ig==
+X-Google-Smtp-Source: ABdhPJy90/4K6DSJ5eIPlWTGUez9kpPaAEsGdmVoMxv0i5PvHURsRJNrzgbqYDHDfglH11PrBKbZZw==
+X-Received: by 2002:a05:6214:4008:b0:435:433d:4641 with SMTP id
+ kd8-20020a056214400800b00435433d4641mr6080839qvb.38.1647585735217; 
+ Thu, 17 Mar 2022 23:42:15 -0700 (PDT)
 Received: from localhost.localdomain (51-15-0-88.rev.poneytelecom.eu.
  [51.15.0.88]) by smtp.gmail.com with ESMTPSA id
- y12-20020a05622a164c00b002e1e277885esm5054063qtj.8.2022.03.17.23.42.06
+ y12-20020a05622a164c00b002e1e277885esm5054063qtj.8.2022.03.17.23.42.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Mar 2022 23:42:09 -0700 (PDT)
+ Thu, 17 Mar 2022 23:42:14 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/5] configure: Sort AM_CONDITIONALs alphabetically
-Date: Fri, 18 Mar 2022 01:41:36 -0500
-Message-Id: <2405a8db5a838c04b0e1a9d3e0ef5f7c2b090cec.1647585376.git.development@efficientek.com>
+Subject: [PATCH 3/5] configure: Remove dead code
+Date: Fri, 18 Mar 2022 01:41:37 -0500
+Message-Id: <fa150b4f9971d4075d8d78e3d4415fb1aa96ea27.1647585376.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1647585376.git.development@efficientek.com>
 References: <cover.1647585376.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::72f
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f2a
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72f;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2a;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2a.google.com
 X-Spam_score_int: -4
 X-Spam_score: -0.5
 X-Spam_bar: /
@@ -82,68 +82,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Mar 2022 06:42:15 -0000
+X-List-Received-Date: Fri, 18 Mar 2022 06:42:18 -0000
+
+It appears as though the intent of this code is to define abort() and main()
+symbols for some configure tests. However, it never gets used because the if
+if only entered when not building for *-emu, but the next if block only runs
+when building for *-emu. And the if block after that unconditionally resets
+CFLAGS. So this code can have no effect.
+
+Also move grub_ASM_USCORE to put with other marcos defined in aclocal.m4.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- configure.ac | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ configure.ac | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
 diff --git a/configure.ac b/configure.ac
-index 387ac22b86..170098ec65 100644
+index 170098ec65..0e50f9577b 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -1996,36 +1996,36 @@ AC_SUBST(BUILD_LIBM)
+@@ -1433,16 +1433,6 @@ CFLAGS="$TARGET_CFLAGS -nostdlib -Wno-error"
+ fi
+ CPPFLAGS="$TARGET_CPPFLAGS"
  
- AM_CONDITIONAL([COND_real_platform], [test x$platform != xnone])
- AM_CONDITIONAL([COND_emu], [test x$platform = xemu])
-+AM_CONDITIONAL([COND_arm], [test x$target_cpu = xarm ])
-+AM_CONDITIONAL([COND_arm_uboot], [test x$target_cpu = xarm -a x$platform = xuboot])
-+AM_CONDITIONAL([COND_arm_coreboot], [test x$target_cpu = xarm -a x$platform = xcoreboot])
-+AM_CONDITIONAL([COND_arm_efi], [test x$target_cpu = xarm -a x$platform = xefi])
-+AM_CONDITIONAL([COND_arm64], [test x$target_cpu = xarm64 ])
-+AM_CONDITIONAL([COND_arm64_efi], [test x$target_cpu = xarm64 -a x$platform = xefi])
-+AM_CONDITIONAL([COND_ia64_efi], [test x$target_cpu = xia64 -a x$platform = xefi])
- AM_CONDITIONAL([COND_i386_pc], [test x$target_cpu = xi386 -a x$platform = xpc])
- AM_CONDITIONAL([COND_i386_efi], [test x$target_cpu = xi386 -a x$platform = xefi])
--AM_CONDITIONAL([COND_ia64_efi], [test x$target_cpu = xia64 -a x$platform = xefi])
- AM_CONDITIONAL([COND_i386_qemu], [test x$target_cpu = xi386 -a x$platform = xqemu])
- AM_CONDITIONAL([COND_i386_ieee1275], [test x$target_cpu = xi386 -a x$platform = xieee1275])
- AM_CONDITIONAL([COND_i386_coreboot], [test x$target_cpu = xi386 -a x$platform = xcoreboot])
- AM_CONDITIONAL([COND_i386_multiboot], [test x$target_cpu = xi386 -a x$platform = xmultiboot])
--AM_CONDITIONAL([COND_x86_64_efi], [test x$target_cpu = xx86_64 -a x$platform = xefi])
- AM_CONDITIONAL([COND_i386_xen], [test x$target_cpu = xi386 -a x$platform = xxen])
- AM_CONDITIONAL([COND_i386_xen_pvh], [test x$target_cpu = xi386 -a x$platform = xxen_pvh])
--AM_CONDITIONAL([COND_x86_64_xen], [test x$target_cpu = xx86_64 -a x$platform = xxen])
-+AM_CONDITIONAL([COND_mips], [test x$target_cpu = xmips -o x$target_cpu = xmipsel])
-+AM_CONDITIONAL([COND_mips_arc], [test "(" x$target_cpu = xmips -o x$target_cpu = xmipsel ")"  -a x$platform = xarc])
- AM_CONDITIONAL([COND_mips_loongson], [test x$target_cpu = xmipsel -a x$platform = xloongson])
- AM_CONDITIONAL([COND_mips_qemu_mips], [test "(" x$target_cpu = xmips -o x$target_cpu = xmipsel ")"  -a x$platform = xqemu_mips])
--AM_CONDITIONAL([COND_mips_arc], [test "(" x$target_cpu = xmips -o x$target_cpu = xmipsel ")"  -a x$platform = xarc])
--AM_CONDITIONAL([COND_sparc64_ieee1275], [test x$target_cpu = xsparc64 -a x$platform = xieee1275])
--AM_CONDITIONAL([COND_sparc64_emu], [test x$target_cpu = xsparc64 -a x$platform = xemu])
--AM_CONDITIONAL([COND_powerpc_ieee1275], [test x$target_cpu = xpowerpc -a x$platform = xieee1275])
--AM_CONDITIONAL([COND_mips], [test x$target_cpu = xmips -o x$target_cpu = xmipsel])
- AM_CONDITIONAL([COND_mipsel], [test x$target_cpu = xmipsel])
- AM_CONDITIONAL([COND_mipseb], [test x$target_cpu = xmips])
--AM_CONDITIONAL([COND_arm], [test x$target_cpu = xarm ])
--AM_CONDITIONAL([COND_arm_uboot], [test x$target_cpu = xarm -a x$platform = xuboot])
--AM_CONDITIONAL([COND_arm_coreboot], [test x$target_cpu = xarm -a x$platform = xcoreboot])
--AM_CONDITIONAL([COND_arm_efi], [test x$target_cpu = xarm -a x$platform = xefi])
--AM_CONDITIONAL([COND_arm64], [test x$target_cpu = xarm64 ])
--AM_CONDITIONAL([COND_arm64_efi], [test x$target_cpu = xarm64 -a x$platform = xefi])
-+AM_CONDITIONAL([COND_powerpc_ieee1275], [test x$target_cpu = xpowerpc -a x$platform = xieee1275])
- AM_CONDITIONAL([COND_riscv32], [test x$target_cpu = xriscv32 ])
- AM_CONDITIONAL([COND_riscv64], [test x$target_cpu = xriscv64 ])
- AM_CONDITIONAL([COND_riscv32_efi], [test x$target_cpu = xriscv32 -a x$platform = xefi])
- AM_CONDITIONAL([COND_riscv64_efi], [test x$target_cpu = xriscv64 -a x$platform = xefi])
-+AM_CONDITIONAL([COND_sparc64_ieee1275], [test x$target_cpu = xsparc64 -a x$platform = xieee1275])
-+AM_CONDITIONAL([COND_sparc64_emu], [test x$target_cpu = xsparc64 -a x$platform = xemu])
-+AM_CONDITIONAL([COND_x86_64_efi], [test x$target_cpu = xx86_64 -a x$platform = xefi])
-+AM_CONDITIONAL([COND_x86_64_xen], [test x$target_cpu = xx86_64 -a x$platform = xxen])
+-grub_ASM_USCORE
+-if test "x$TARGET_APPLE_LINKER" = x0 && test x"$platform" != xemu; then
+-if test x$grub_cv_asm_uscore = xyes; then
+-DEFSYM="-Wl,--defsym,_abort=_main -Wl,--defsym,__main=_main"
+-else
+-DEFSYM="-Wl,--defsym,abort=main -Wl,--defsym,_main=main -Wl,--defsym,__main=main"
+-fi
+-CFLAGS="$TARGET_CFLAGS -nostdlib $DEFSYM"
+-fi
+-
+ # Check for libgcc symbols
+ if test x"$platform" = xemu; then
+ AC_CHECK_FUNCS(__udivsi3 __umodsi3 __divsi3 __modsi3 __divdi3 __moddi3 __udivdi3 __umoddi3 __ctzdi2 __ctzsi2 __clzdi2 __aeabi_uidiv __aeabi_uidivmod __aeabi_idiv __aeabi_idivmod __aeabi_ulcmp __muldi3 __aeabi_lmul __aeabi_memcpy __aeabi_memcpy4 __aeabi_memcpy8 __aeabi_memclr __aeabi_memclr4 __aeabi_memclr8 __aeabi_memset __aeabi_lasr __aeabi_llsl __aeabi_llsr _restgpr_14_x __ucmpdi2 __ashldi3 __ashrdi3 __lshrdi3 __bswapsi2 __bswapdi2 __bzero __register_frame_info __deregister_frame_info ___chkstk_ms __chkstk_ms)
+@@ -1456,6 +1446,7 @@ fi
+ LIBS=""
  
- AM_CONDITIONAL([COND_HOST_HURD], [test x$host_kernel = xhurd])
- AM_CONDITIONAL([COND_HOST_LINUX], [test x$host_kernel = xlinux])
+ # Defined in aclocal.m4.
++grub_ASM_USCORE
+ grub_PROG_TARGET_CC
+ if test "x$TARGET_APPLE_LINKER" != x1 ; then
+ grub_PROG_OBJCOPY_ABSOLUTE
 -- 
 2.27.0
 
