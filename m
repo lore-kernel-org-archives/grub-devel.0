@@ -1,66 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nV6LP-0007uh-Hs
-	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2022 02:44:15 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:60560)
+	id 1nV6Sv-0005CH-60
+	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2022 02:52:01 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:32986)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nV6LM-0007se-QS
- for grub-devel@gnu.org; Fri, 18 Mar 2022 02:44:13 -0400
-Received: from [2607:f8b0:4864:20::f36] (port=41864
- helo=mail-qv1-xf36.google.com)
+ id 1nV6Sr-0005Am-5S
+ for grub-devel@gnu.org; Fri, 18 Mar 2022 02:51:57 -0400
+Received: from [2607:f8b0:4864:20::f33] (port=46806
+ helo=mail-qv1-xf33.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nV6LL-0004wh-4j
- for grub-devel@gnu.org; Fri, 18 Mar 2022 02:44:12 -0400
-Received: by mail-qv1-xf36.google.com with SMTP id gh15so1275278qvb.8
- for <grub-devel@gnu.org>; Thu, 17 Mar 2022 23:44:10 -0700 (PDT)
+ id 1nV6Sp-0006BM-Ji
+ for grub-devel@gnu.org; Fri, 18 Mar 2022 02:51:56 -0400
+Received: by mail-qv1-xf33.google.com with SMTP id j5so5864441qvs.13
+ for <grub-devel@gnu.org>; Thu, 17 Mar 2022 23:51:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=VoBtQWzz/zWpxaaMosdFNSFBAty59fPW6HHI8HkNYMw=;
- b=0lg926LE6jK7JkMVLmt3H6yPcEKmMP7sF2UeEOLFZz3Kss34hHtNs5HwjdKeIi3TQb
- Naf/XcJVoaXqocM0jao7y3J6wzBQFBZi07QMZoa88c4dqlSKn/raV0F0YRSczqLWsbst
- plfrgfjI4459lcnsh89c0OE3OOGzvr7cEd0TBqa2sKE0z7yU32Ibcx7t3Z3L720cnrjU
- m4SX9jLnePy9rM/yByQyAhf8jnjhbBxck/27a7Iv9J01f31oxEPzjbo3yZkBJeIHPUGq
- YbqcE5rthPx4X/Wg7hGRTGqGsZqZqRdoGfdVFg4eZ4Ky5OgRyaf3g/ufQprfnJi+fh+V
- 5dMQ==
+ bh=N3iQG4NspMspG+zjaP/2/YeqnKVpmsHN80CRO28itls=;
+ b=QeVbO0ijkYsBw7Uiw+/qCn74SNJHBQi+6O1UaTGuUQFrOJkTTGb/M/rKlDpjOX/vPI
+ 2xjq8fY/s9gli1p0KQoGJydCJlOwis8CgLgX4NOD3RSsICjhXtGpBuN5Bx3zDZ7+DPXm
+ ZIlxBS+rWW/12UTdr3hxu04khskFckqjfRI9JUFRELJm+BD5IwkzOhMOS6wQPZlm9DhB
+ l62M0R1RG4W68/EqaE+006mklrxbCZPmvHKPnYLCmhb+bT1sG0VjS0Jfv8A4TjaLjCvo
+ pJ6q+7oLO5edstEj2y5IOvtiqW7XiA5QGKDBud68T/3PF3SsXrNQ+339H02ZR8BjtyBB
+ ezuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=VoBtQWzz/zWpxaaMosdFNSFBAty59fPW6HHI8HkNYMw=;
- b=ZRO3b02Zfo/6EUTusUajHvCqOMyTF2ft+7yBTugcFeUax2y1/cjsHuDl3IhEU+1L+C
- nmLTiBUInfM+AzTLNAuZkFyeUdYs9tbS2TyS1ExdQSXDbw8LdgXgK9Gy11GfXsBlaTKU
- y7tanZYaPpqT6BdMxh3RzuW51F0bjV8GrSEzu8mezX9x1D5qDsMvKsuya7SS3HFYWkWF
- c1r0QII8ITDv/iYbGlHmdxBF1MzHsu9nKQla8ugwuAwN0BloOe++GaJAmQ7P5N5Ru+Qn
- OonHUdbgkkRvSUa2kQe80BRVfdzly9wcxszpiVCOeNnqcTozqCjrnDi0WDytT44pnC6u
- a88A==
-X-Gm-Message-State: AOAM5316mZ/vZZN4uyo1fyHpRim247MCR6i2gn3hKEJg4/byb/z+4+/K
- JUDIsBgyHnRhAZyKo6euOyR1DFiC7k77OA==
-X-Google-Smtp-Source: ABdhPJy4nIunk1LSpQNOeS3TsPXaoLjpmvUjRWkUnFiMEiAsXzoRRYlub9hfU8yhpfOCfY0/kk4f1w==
-X-Received: by 2002:a05:6214:d4d:b0:440:fc87:468d with SMTP id
- 13-20020a0562140d4d00b00440fc87468dmr1437086qvr.100.1647585849934; 
- Thu, 17 Mar 2022 23:44:09 -0700 (PDT)
+ bh=N3iQG4NspMspG+zjaP/2/YeqnKVpmsHN80CRO28itls=;
+ b=L9wEupTLDOEO2qfEKVBE/kzg0YpMpJQ3V6HwPsIfikjXyzXurEJDNFqjXXXEG1Rghx
+ yAkFbH6ReUX6S2qkvwTFrb+g/l0Euz78gByowPtGHYtrez7Dq+Vm5cD5yOadSWLmJUMO
+ MwOvChC0hwJ9w96g+t5VH/EI2uuMxVz9dG9JCrhek1+u3MeybvF67YbvzduzfR13o2zv
+ G2+gSzzv9mdSe2iO2KmDpxlP8GgpC7jZTjUGVzJBWx620dSKaQW3Wz5vsFWTbUhvZ+Ol
+ B9V/PpKDDO1x4Tp9qBYWALBlxUVsbnDAeg7A9tL0FPlryXO/dneTy4hHi+UOQ4Tiq6ZX
+ JyyA==
+X-Gm-Message-State: AOAM532K5i0yrxVja9P3lQb1LzfGLing8Ao3s1O7qTnYhqT6dOzOeSZV
+ pFlKE/Q1q8gfndBxoxYW6efk0A==
+X-Google-Smtp-Source: ABdhPJyxnyGVk89Lvg7FWDU064q9g55Eof/1LbLuEIM40+luwS4p2A4Z7+vRnu2Ngbclw7Cx3IaYFw==
+X-Received: by 2002:ad4:5d4c:0:b0:435:41df:faa2 with SMTP id
+ jk12-20020ad45d4c000000b0043541dffaa2mr6179094qvb.73.1647586313359; 
+ Thu, 17 Mar 2022 23:51:53 -0700 (PDT)
 Received: from localhost.localdomain (51-15-0-88.rev.poneytelecom.eu.
  [51.15.0.88]) by smtp.gmail.com with ESMTPSA id
- bp9-20020a05622a1b8900b002e0e86b8ac6sm5132302qtb.67.2022.03.17.23.44.05
+ o6-20020a05620a22c600b0067d247816eesm3471324qki.85.2022.03.17.23.51.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Mar 2022 23:44:09 -0700 (PDT)
+ Thu, 17 Mar 2022 23:51:53 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>,
 	grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] docs: Add information on using --build when cross-compiling
-Date: Fri, 18 Mar 2022 01:43:46 -0500
-Message-Id: <20220318064346.3525422-1-development@efficientek.com>
+Subject: [PATCH 0/3] Net fix and improvements
+Date: Fri, 18 Mar 2022 01:51:30 -0500
+Message-Id: <cover.1647586160.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f36
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::f33
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f36;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf36.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f33;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf33.google.com
 X-Spam_score_int: -4
 X-Spam_score: -0.5
 X-Spam_bar: /
@@ -80,66 +80,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Mar 2022 06:44:13 -0000
+X-List-Received-Date: Fri, 18 Mar 2022 06:51:58 -0000
 
-The autoconf 2.65 manual[1] strongly recommends specifying the --build
-option when the --host is used. Add this to the example and add a note
-that this is recommended.
+v2 updates:
+ * Use == NULL in conditionals
+ * Update commit messages to have more context from previous cover letter
 
-[1] https://www.gnu.org/software/autoconf/manual/autoconf-2.65/html_node/Hosts-and-Cross_002dCompilation.html
+Glenn
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- INSTALL | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+Glenn Washburn (3):
+  net: Unset grub_net_poll_cards_idle when net module has been unloaded
+  net: Avoid unnecessary calls to grub_net_tcp_retransmit
+  net/tcp: Only call grub_get_time_ms when there are sockets to
+    potentially retransmit for
 
-diff --git a/INSTALL b/INSTALL
-index 418c4c2231..4481737868 100644
---- a/INSTALL
-+++ b/INSTALL
-@@ -189,8 +189,9 @@ For this example the configure line might look like (more details below)
- (some options are optional and included here for completeness but some rarely
- used options are omitted):
- 
--  ./configure --host=x86_64-linux-gnu --target=arm-linux-gnueabihf \
--    --with-platform=efi BUILD_CC=gcc BUILD_PKG_CONFIG=pkg-config \
-+  ./configure --build=sparc64-freebsd --host=x86_64-linux-gnu \
-+    --target=arm-linux-gnueabihf --with-platform=efi \
-+    BUILD_CC=gcc BUILD_PKG_CONFIG=pkg-config \
-     HOST_CC=x86_64-linux-gnu-gcc HOST_CFLAGS='-g -O2' \
-     PKG_CONFIG=x86_64-linux-gnu-pkg-config TARGET_CC=arm-linux-gnueabihf-gcc \
-     TARGET_CFLAGS='-Os -march=armv8.3-a' TARGET_CCASFLAGS='-march=armv8.3-a' \
-@@ -198,6 +199,10 @@ used options are omitted):
-     TARGET_STRIP=arm-linux-gnueabihf-strip TARGET_NM=arm-linux-gnueabihf-nm \
-     TARGET_RANLIB=arm-linux-gnueabihf-ranlib LEX=flex
- 
-+Note, that the autoconf 2.65 manual states that when using the --host argument
-+to configure, the --build argument should be specified as well. Not sending
-+--build, enters a compatibility mode that will be removed in the future.
-+
- Normally, for building a GRUB on amd64 with tools to run on amd64 to
- generate images to run on ARM, using your Linux distribution's
- packaged cross compiler, the following would suffice:
-@@ -209,13 +214,14 @@ version look at prerequisites. All tools not mentioned in this section under
- corresponding platform are not needed for the platform in question.
- 
-   - For build
--    1. BUILD_CC= to gcc able to compile for build. This is used, for
-+    1. --build= to autoconf name of build.
-+    2. BUILD_CC= to gcc able to compile for build. This is used, for
-        example, to compile build-gentrigtables which is then run to
-        generate sin and cos tables.
--    2. BUILD_CFLAGS= for C options for build.
--    3. BUILD_CPPFLAGS= for C preprocessor options for build.
--    4. BUILD_LDFLAGS= for linker options for build.
--    5. BUILD_PKG_CONFIG= for pkg-config for build (optional).
-+    3. BUILD_CFLAGS= for C options for build.
-+    4. BUILD_CPPFLAGS= for C preprocessor options for build.
-+    5. BUILD_LDFLAGS= for linker options for build.
-+    6. BUILD_PKG_CONFIG= for pkg-config for build (optional).
- 
-   - For host
-     1. --host= to autoconf name of host.
+ grub-core/net/net.c | 5 +++--
+ grub-core/net/tcp.c | 9 +++++++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+
+Range-diff:
+1:  324f068453 ! 1:  76bbc12ed1 net: Unset grub_net_poll_cards_idle when net module has been unloaded
+    @@ Metadata
+      ## Commit message ##
+         net: Unset grub_net_poll_cards_idle when net module has been unloaded
+     
+    +    This looks like it was a copy/paste error. If the net module is unloaded,
+    +    grub_net_poll_cards_idle should be NULL so that GRUB does not try to call a
+    +    function which now doesn't exist.
+    +
+      ## grub-core/net/net.c ##
+     @@ grub-core/net/net.c: GRUB_MOD_FINI(net)
+        grub_net_open = NULL;
+2:  2e55f210c7 ! 2:  4efca58dab net: Avoid unnecessary calls to grub_net_tcp_retransmit
+    @@ Commit message
+     
+         In grub_net_poll_cards_idle_real, only call grub_net_tcp_retransmit if there
+         are network cards found. If there are no network card found, there can be no
+    -    tcp sockets to transmit on.
+    +    tcp sockets to transmit on. So no need to go through that logic.
+     
+      ## grub-core/net/net.c ##
+     @@ grub-core/net/net.c: grub_net_poll_cards_idle_real (void)
+    @@ grub-core/net/net.c: grub_net_poll_cards_idle_real (void)
+            receive_packets (card, 0);
+        }
+     -  grub_net_tcp_retransmit ();
+    -+  if (grub_net_cards)
+    ++  if (grub_net_cards == NULL)
+     +    grub_net_tcp_retransmit ();
+      }
+      
+3:  7bef6e122f ! 3:  a6328b14cd net/tcp: Only call grub_get_time_ms when there are sockets to potentially retransmit for
+    @@ Metadata
+      ## Commit message ##
+         net/tcp: Only call grub_get_time_ms when there are sockets to potentially retransmit for
+     
+    -    If there are no TCP sockets, this call to grub_get_time_ms is unneeded. This
+    -    prevents a call into the firmware on some platforms.
+    +    If the machine has network cards found, but there are no tcp open sockets
+    +    (because the user doesn't use the network to boot), then
+    +    grub_net_tcp_retransmit() should be a noop. Thus GRUB doesn't need to call
+    +    grub_get_time_ms(), which does a call into firmware on powerpc-ieee1275,
+    +    and probably other targets. So only call grub_get_time_ms() if there are tcp
+    +    sockets.
+    +
+    +    Aside from improving performace, its also useful to stay out of the firmware
+    +    as much as possible when debugging via QEMU because its a pain to get back
+    +    in to GRUB execution. grub_net_tcp_retransmit() can get called very
+    +    frequently via grub_net_poll_cards_idle() when GRUB is waiting for a
+    +    keypress (grub_getkey_noblock() calls grub_net_poll_cards_idle()). This can
+    +    be annoying when debugging an issue in GRUB on powerpc in QEMU with GDB when
+    +    GRUB is waiting for a keypress because interrupting via GDB nearly always
+    +    lands in the OpenBIOS firmware's milliseconds call.
+     
+      ## grub-core/net/tcp.c ##
+     @@ grub-core/net/tcp.c: void
+    @@ grub-core/net/tcp.c: void
+     -  grub_uint64_t limit_time = ctime - TCP_RETRANSMISSION_TIMEOUT;
+     +  grub_uint64_t ctime = 0, limit_time = 0;
+     +
+    -+  if (tcp_sockets)
+    ++  if (tcp_sockets == NULL)
+     +    {
+     +      ctime = grub_get_time_ms ();
+     +      limit_time = ctime - TCP_RETRANSMISSION_TIMEOUT;
 -- 
 2.27.0
 
