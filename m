@@ -1,67 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nWQBg-0002vq-GR
+	id 1nWQBg-0002wS-Mj
 	for mharc-grub-devel@gnu.org; Mon, 21 Mar 2022 18:07:40 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:34786)
+Received: from eggs.gnu.org ([209.51.188.92]:34778)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chkimes@github.com>)
- id 1nWQBf-0002r9-9E
- for grub-devel@gnu.org; Mon, 21 Mar 2022 18:07:39 -0400
-Received: from [2607:f8b0:4864:20::732] (port=39470
- helo=mail-qk1-x732.google.com)
+ id 1nWQBe-0002pd-MY
+ for grub-devel@gnu.org; Mon, 21 Mar 2022 18:07:38 -0400
+Received: from [2607:f8b0:4864:20::729] (port=33321
+ helo=mail-qk1-x729.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <chkimes@github.com>)
- id 1nWQBd-0004d7-BY
- for grub-devel@gnu.org; Mon, 21 Mar 2022 18:07:38 -0400
-Received: by mail-qk1-x732.google.com with SMTP id b67so12760812qkc.6
- for <grub-devel@gnu.org>; Mon, 21 Mar 2022 15:07:37 -0700 (PDT)
+ id 1nWQBc-0004d3-Ny
+ for grub-devel@gnu.org; Mon, 21 Mar 2022 18:07:37 -0400
+Received: by mail-qk1-x729.google.com with SMTP id k125so12806994qkf.0
+ for <grub-devel@gnu.org>; Mon, 21 Mar 2022 15:07:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com; s=google;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=RJWTqp4mIawi1XGQAYWBbmkswPcQN6n0XUcDTqqTTHY=;
- b=Eq1OSKKah9CzYkQ5On+KBA+y478TRRoGnw/UppEgN0N4Lq6gFizdkYfcraIPHfByvW
- tVBngJGk8GvoXjveVjAaug3mV3HKbLI0MOCSUlVWbbj1UF+cLuZvkA/ZDQ77yp/bGDOX
- TYkisKxa4nVYmOPfF0IRluTHIndWo44mWgNt28ZOHghJwxreVYE4fiIrrAOGXlYbRgH1
- YXaRigek8stc1tkVuRexnxErFh9h/h8i7wH32j3cqbYh17pMWco11uZXy8ndJ17b8sIm
- zV2+AM6A/N8vBLUHD0JMGm+vglsGEz3A6x8Istwbs/u6ziDrvtUox4s7i12YcjQWwpe0
- bEtg==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=P0oxHCdJa/RQZdtJVLRRu+lu+gMovQAXtESx4uY9YjM=;
+ b=Aww9QdHaaiJuM+WVn9mMM8LLt+xqC1lOuMr30kxpr2eoWKKegq5MHxclnh1hinW68x
+ v275Rx3QVL888Li1mUlN1v61gcEuUntTl0LnlnRGqM66+/NObrH7+TG3dDZ5ipLCm1Gv
+ F0gPXULY+NwA474QybEWOA2gBt+rpsvvDPO1bdP5omKw474wg00Re45mjtRYqo/z5cJT
+ vUJ7RuQYJ0QoHEt/H///n03VRCNtk19zOQkZW9YDA1drmh0vIoMzudDzb8nC/zSV/SK2
+ B/kMpqJpQo+b3u6i7wgWGT+PY/T/4RGJl0uXadV0FzrLzRwGkhebxbwhdHlS2F0+F6qo
+ Q2SA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=RJWTqp4mIawi1XGQAYWBbmkswPcQN6n0XUcDTqqTTHY=;
- b=EM1SAfevwpXPl03sHS64dgV3Q8ph8O/NO85GtiXd6j6kLDk0RFK7cc8CPZkGDHYQk4
- 1+YOWnEDLHyOPSnflYGkACS8lt5rvRCrg6iLdCymAXWtpw8m8lWnhgVHLgBCJrmS+Kzk
- 3CjHpjhdMcp38UBAIIZoNVEavDVwYrzw/zSHWA16/4YOiLnaKHt8Jq/DFHM4SJs8szvH
- SoBaNNLiHMIQql9CSjRf8mUkasjQFQLyALdonyJCUOsvlktks73DoUkG0NmLMBN9REaA
- Y1XeQb5hIgIIUuomKZ5NBuE+TIMDzRIJ9zygwHrLIlzPgnZxQOJ/kBbDT5p32GCE5b8T
- 38BQ==
-X-Gm-Message-State: AOAM531+4zttEjrUgVLcc7dF2MQh242aHXcP5yiCoRPpGf523CY362hQ
- RbJ5/PtUoc14gVXcpvoCPA0bzqdsBsWMi06lAGBNBNF8ndKkbq9mmb88BaKyl3DWRh/BpMl4A7Y
- o5dsSS26Q9cjysZKojS0mNpD8qlFno3Zm5OuJn7NufvlUiuMbgJ9Hn4hJlZX7Ag==
-X-Google-Smtp-Source: ABdhPJzQOiH+fC51T7dRbZ1AjBp6TklrEmsf3tTJ6JUU7w2mQI/3rvj/gq63/GJTZR1QpzRYmD6GNQ==
-X-Received: by 2002:a05:620a:4720:b0:67d:7324:c30e with SMTP id
- bs32-20020a05620a472000b0067d7324c30emr14149489qkb.382.1647900456154; 
- Mon, 21 Mar 2022 15:07:36 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=P0oxHCdJa/RQZdtJVLRRu+lu+gMovQAXtESx4uY9YjM=;
+ b=yNampa8ckwM5V4TfvraETnFbPnU3+GsqMBcHRwbUootFTOWeMyTFSFLBtRT9nW/RnM
+ ZC3U0ASh+9wl4g3DW67UMRv8WMCEdESoF+lVfDPjnh1GWuKPMlAxJIgm1VCRzRAoEY/m
+ nYCyeXIpRyKDLiug9ozM1YKG9V2BBX6w1JwstgTcLRNey4MP5DmP8U0+iblY/0s+8oyt
+ zXpSehNq57d9ElfPqud8BNow4Rt3LbLzEyVlY7By20eLJ028+QNl0u/biCA7ImLLtfww
+ Q9+qc/a3o7e76CgetGXPih/1sIOZjqWbhx8stmUZuF6d8ZuK5gKDPdQMHWieoyjqQoeV
+ RCsQ==
+X-Gm-Message-State: AOAM530ll9EhKoxrbcMnMORPrkYa796+4iyIlrKLWo/mTwCDNuAxXE9o
+ E1vrLRVugBAkINzcE5TbilMUnmh8KxNxcCPHIXdUsnIXGZyFddKf9xgHUXJw/dDtMJ00qThzzm2
+ 8HImiADo/Y1EuaZlOo0fck8SBExKeIfeZemuY7AQJ7kMXHmMFznLCDKWJ74hNfg==
+X-Google-Smtp-Source: ABdhPJzXQa3bPGCGQwi5LkFXheD5r0ZzRVeCyXlO7CGY9LWQ/RJX/hfpFPU4HeaPOwOitIlDnF2Zwg==
+X-Received: by 2002:a37:9487:0:b0:67e:81c3:506b with SMTP id
+ w129-20020a379487000000b0067e81c3506bmr6122025qkd.254.1647900455464; 
+ Mon, 21 Mar 2022 15:07:35 -0700 (PDT)
 Received: from a-Virtual-Machine.mshome.net ([136.56.89.57])
  by smtp.gmail.com with ESMTPSA id
- w1-20020ac857c1000000b002e1e899badesm12546529qta.72.2022.03.21.15.07.35
+ w1-20020ac857c1000000b002e1e899badesm12546529qta.72.2022.03.21.15.07.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Mar 2022 15:07:35 -0700 (PDT)
+ Mon, 21 Mar 2022 15:07:34 -0700 (PDT)
 From: Chad Kimes <chkimes@github.com>
 To: grub-devel@gnu.org
 Cc: Chad Kimes <chkimes@github.com>
-Subject: [PATCH v2 1/2] Print VLAN info in EFI device path
-Date: Mon, 21 Mar 2022 18:07:31 -0400
-Message-Id: <20220321220732.557752-2-chkimes@github.com>
+Subject: [PATCH v2 0/2] Automatically configure VLAN from PXE on UEFI
+Date: Mon, 21 Mar 2022 18:07:30 -0400
+Message-Id: <20220321220732.557752-1-chkimes@github.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20220321220732.557752-1-chkimes@github.com>
-References: <20220321220732.557752-1-chkimes@github.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::732
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::729
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
- envelope-from=chkimes@github.com; helo=mail-qk1-x732.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::729;
+ envelope-from=chkimes@github.com; helo=mail-qk1-x729.google.com
 X-Spam_score_int: -6
 X-Spam_score: -0.7
 X-Spam_bar: /
@@ -84,50 +82,27 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 21 Mar 2022 22:07:39 -0000
 
-Signed-off-by: Chad Kimes <chkimes@github.com>
----
- grub-core/kern/efi/efi.c | 7 +++++++
- include/grub/efi/api.h   | 9 +++++++++
- 2 files changed, 16 insertions(+)
+This patch series introduces automatic configuration of 802.1Q VLAN
+identifiers if the interface used for PXE booting on UEFI hardware was
+configured with a VLAN.
 
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 18858c327..d60a0b3e6 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -832,6 +832,13 @@ grub_efi_print_device_path (grub_efi_device_path_t *dp)
- 			     sata->lun);
- 	      }
- 	      break;
-+	    case GRUB_EFI_VLAN_DEVICE_PATH_SUBTYPE:
-+	      {
-+		grub_efi_vlan_device_path_t *vlan;
-+		vlan = (grub_efi_vlan_device_path_t *) dp;
-+		grub_printf ("/Vlan(%u)", vlan->vlan_id);
-+	      }
-+	      break;
- 
- 	    case GRUB_EFI_VENDOR_MESSAGING_DEVICE_PATH_SUBTYPE:
- 	      dump_vendor_path ("Messaging",
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 6c8d06e15..b8ec19aab 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -903,6 +903,15 @@ struct grub_efi_sata_device_path
- } GRUB_PACKED;
- typedef struct grub_efi_sata_device_path grub_efi_sata_device_path_t;
- 
-+#define GRUB_EFI_VLAN_DEVICE_PATH_SUBTYPE		20
-+
-+struct grub_efi_vlan_device_path
-+{
-+  grub_efi_device_path_t header;
-+  grub_efi_uint16_t vlan_id;
-+} GRUB_PACKED;
-+typedef struct grub_efi_vlan_device_path grub_efi_vlan_device_path_t;
-+
- #define GRUB_EFI_VENDOR_MESSAGING_DEVICE_PATH_SUBTYPE	10
- 
- /* Media Device Path.  */
+The first patch adds the necessary types for parsing VLAN info from
+UEFI device paths, and uses that to produce a Vlan(x) device in the
+grub_efi_print_device_path output.
+
+The second patch handles automatic configuration of VLAN when booting
+from PXE on UEFI hardware. This patch depends on types introduced in the
+first patch.
+
+Chad Kimes (2):
+  Print VLAN info in EFI device path
+  Configure VLAN from UEFI device used for PXE
+
+ grub-core/kern/efi/efi.c           |  7 ++++++
+ grub-core/net/drivers/efi/efinet.c | 38 ++++++++++++++++++++++++++----
+ include/grub/efi/api.h             |  9 +++++++
+ 3 files changed, 49 insertions(+), 5 deletions(-)
+
 -- 
 2.25.1
 
