@@ -1,61 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nWMhB-0001Cn-Gz
-	for mharc-grub-devel@gnu.org; Mon, 21 Mar 2022 14:23:57 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:33386)
+	id 1nWPam-0005ot-VT
+	for mharc-grub-devel@gnu.org; Mon, 21 Mar 2022 17:29:32 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:51524)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chkimes@github.com>)
- id 1nWMhA-00017G-GA
- for grub-devel@gnu.org; Mon, 21 Mar 2022 14:23:56 -0400
-Received: from [2a00:1450:4864:20::229] (port=45778
- helo=mail-lj1-x229.google.com)
+ id 1nWPal-0005oa-Ao
+ for grub-devel@gnu.org; Mon, 21 Mar 2022 17:29:31 -0400
+Received: from [2607:f8b0:4864:20::72c] (port=37783
+ helo=mail-qk1-x72c.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <chkimes@github.com>)
- id 1nWMh8-0006dT-5A
- for grub-devel@gnu.org; Mon, 21 Mar 2022 14:23:55 -0400
-Received: by mail-lj1-x229.google.com with SMTP id q14so7763681ljc.12
- for <grub-devel@gnu.org>; Mon, 21 Mar 2022 11:23:53 -0700 (PDT)
+ id 1nWPaj-0003pU-O7
+ for grub-devel@gnu.org; Mon, 21 Mar 2022 17:29:30 -0400
+Received: by mail-qk1-x72c.google.com with SMTP id s16so12702400qks.4
+ for <grub-devel@gnu.org>; Mon, 21 Mar 2022 14:29:29 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com; s=google;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=omg65jqk95P7fjtgQ213rG15ihKJxu697rt7E2aFn0A=;
- b=RdXwqo6MSs0As8zxmfUXsB+80McI2p+7qhBaYrEroSj+KW+LbGrpyj35Nd4dCKp97P
- BGXQvcQLSmEOknkB5LZr2Bvt9LbGKpxy5h/BraLFMb9Jtr98w7/QT4bbyf2qZTPrZSMI
- gIIcgNO22spAqL1ATh7GkWoG+qOLn0udhxxy0sXWg4MQ3K+e2ey1i0GgCpHR72VxGWZZ
- 9aXpxnbMcD24ZGf0cxZyqSFeVcFS+zCY/xv2Bv522LGss1OHTO9ALtBfkdO5GgX28JRn
- uFVggSABFe9ly6FVGDxIqljYcIKXZiOpkivBofl04Zxj/yQuwlzkeYZyNwKH8PFmMbNY
- FyDA==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=mRc08fDNu1oqr8sv6XFuNCQPcAJOG5MyTjYjIXQ9SDg=;
+ b=R5JaT+Q2hYtzP3mRVk1L4ygqryovv8yFDXGkemdkh7KWs3TxuCpUjtJchxBo12gaRl
+ zUqwIeNQ22WROwT5QMoBd6W7oGNNmZutfhBGBfc7Wu5eehHkX/vLJdfYe6mXkCb7NB5N
+ 0+47wZdG/TsKhXAYK7K+/XZMDvPHHeDwmEbmqeDVT2LRIP1x0fJ6C2mNa8cieQf4tsjY
+ MhT/pXsNH7xalDjlPyBcFwE3Ijo6ijCM09G066PH3pbdsXAONrZZhBjrluSgN0uDKdAp
+ KpcCAmLTr+bJhrHcu9ndh0QXKuGxccsECmpd54B8YsisRw6CeEZ+Ud6fEP8R9kdREEpJ
+ NJkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=omg65jqk95P7fjtgQ213rG15ihKJxu697rt7E2aFn0A=;
- b=NTy0tDg+2hDNe7xOufdooe3jnfglICUQNO2hzzCWviB2QGVCvVMOVYxP2FPdrLhtkM
- MpbD/mbDZiqiEbfY2RGJpXI89lgFXddFf0P2AHqA0pmuyWJiKxFpXQyzw7wDzCG6iBYn
- GsxEKcJLlDRq9XQ6qEe5qnYW5egBaW+lVLSE77voT713nvYoS1P2NUCUZ766lrqGfRGy
- 4CMPeHQUjPkPQZ9aof9ujRe1eyHO7R6j2kawkwbB/AFVGole8RjZiBgIqL8QBq8KtPKO
- YeHi2CFi1q3O30ZTEWst/DmmJa5s8QpwOd9NPw7Wbyp5LfdfQmwvBFjOqzUNFm2TIkfM
- /2gQ==
-X-Gm-Message-State: AOAM533d1kkH3ZoF/JUoX8eiAJ5i5AQ4TaKzE/OGW/uYbpJ/XQ+RI6CI
- hGoYjun7QtQ310c0CSRLiAAOMEXZ613+D+eHoGKEIw==
-X-Google-Smtp-Source: ABdhPJxeV6ZRK2rT3IVOy6mRwJFJfHWmi7E115GoaOfPn19FgkJYwx4eRrEYAj9Az6zXO9jNEvcSTzkygpw/jt7+oq4=
-X-Received: by 2002:a2e:86c5:0:b0:248:a9d:7ede with SMTP id
- n5-20020a2e86c5000000b002480a9d7edemr16311705ljj.412.1647887030298; Mon, 21
- Mar 2022 11:23:50 -0700 (PDT)
-MIME-Version: 1.0
-References: <20220305034636.316835-1-chkimes@github.com>
- <20220305034636.316835-2-chkimes@github.com>
- <20220317230343.a3pt6iucksf5cz3e@tomti.i.net-space.pl>
-In-Reply-To: <20220317230343.a3pt6iucksf5cz3e@tomti.i.net-space.pl>
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=mRc08fDNu1oqr8sv6XFuNCQPcAJOG5MyTjYjIXQ9SDg=;
+ b=xzyJTo0cMowxI+mwZoj7TVdnntmHBUX+/6G88MFwruAvxZ1qROAQtomEFK+WV4IWjU
+ JLQVHEq3NaQQeIKy9HiqGVv+zjqUjVhJOsbEbwK3r8AD+tuDcNGAdX3ZjnKMtam0DLjq
+ cBqmX32fU8KgSI4RvnYyURgJUg9z7aiBKq9CuYA6/wlZxjDGiTA2M8lC918GpPcfvIn+
+ zf+pVluZvqcnPQritRmP0+6JQyUm+f3SnD/Sq2RlZUGHGW4HNKo/iEwaUpEG8vdRSpJ5
+ 9g3UjhRKMr72cHR7NfVxKy78JlUmSux1zMP56SYm/MsOmGggwQfHXeY0dAyG83BMjaCk
+ 8+eA==
+X-Gm-Message-State: AOAM530tZlzZKCUh1a/H+DHxIfx9c99lYNmOgcBKRRmTPel37/b7QcVd
+ RiYo25GTQFGCCBP5vjQPXiWWIS0ZYvcqNupexDOSxRv40UXaNxJLqVy2w71ptjc29RTPG2JRotc
+ Xoq3tNOFal5cfmjS6Aw8voVifYY5ZNypLf7PMFuYnIPLU9VKO4GBI7V0a5ocd7g==
+X-Google-Smtp-Source: ABdhPJxrenDv7QUC5SCKgvg288J2D2Xsp2qgnTeKp7VxucA4auKTHXTUJpNneulBTtP8Zd7XfKzclg==
+X-Received: by 2002:a05:620a:1aa4:b0:67d:52ab:b1dd with SMTP id
+ bl36-20020a05620a1aa400b0067d52abb1ddmr13803996qkb.773.1647898168447; 
+ Mon, 21 Mar 2022 14:29:28 -0700 (PDT)
+Received: from a-Virtual-Machine.mshome.net ([136.56.89.57])
+ by smtp.gmail.com with ESMTPSA id
+ 188-20020a3709c5000000b0067b147584c2sm8428061qkj.102.2022.03.21.14.29.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Mar 2022 14:29:28 -0700 (PDT)
 From: Chad Kimes <chkimes@github.com>
-Date: Mon, 21 Mar 2022 14:23:38 -0400
-Message-ID: <CABTKjsyVgDcZop-obG10VXB17pHD9pPJH41SouhyoAkCXpLFYA@mail.gmail.com>
-Subject: Re: [PATCH 2/2] Add net_set_vlan command
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Content-Type: text/plain; charset="UTF-8"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::229
+To: grub-devel@gnu.org
+Cc: Chad Kimes <chkimes@github.com>
+Subject: [PATCH 0/2] Add command-line management of VLAN config
+Date: Mon, 21 Mar 2022 17:29:14 -0400
+Message-Id: <20220321212916.546630-1-chkimes@github.com>
+X-Mailer: git-send-email 2.25.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::72c
  (failed)
-Received-SPF: pass client-ip=2a00:1450:4864:20::229;
- envelope-from=chkimes@github.com; helo=mail-lj1-x229.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
+ envelope-from=chkimes@github.com; helo=mail-qk1-x72c.google.com
 X-Spam_score_int: -6
 X-Spam_score: -0.7
 X-Spam_bar: /
@@ -76,153 +80,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Mar 2022 18:23:56 -0000
+X-List-Received-Date: Mon, 21 Mar 2022 21:29:31 -0000
 
-Thanks for the review! I'll re-submit this and the other patch series shortly.
+These patches provide functionality to configure 802.1Q VLAN identifiers
+on existing network interfaces using the GRUB command line.
 
-On Thu, Mar 17, 2022 at 7:03 PM Daniel Kiper <dkiper@net-space.pl> wrote:
->
-> On Fri, Mar 04, 2022 at 10:46:36PM -0500, Chad Kimes via Grub-devel wrote:
-> > Previously there was no way to set the 802.1Q VLAN identifier, despite
-> > support for vlantag in the net module. The only location vlantag was
-> > being populated was from PXE boot and only for Open Firmware hardware.
-> > This commit allows users to manually configure VLAN information for any
-> > interface.
-> >
-> > Example usage:
-> >   grub> net_ls_addr
-> >   efinet1 00:11:22:33:44:55 192.168.0.100
-> >   grub> net_set_vlan efinet1 100
-> >   grub> net_ls_addr
-> >   efinet1 00:11:22:33:44:55 192.168.0.100 vlan100
-> >   grub> net_set_vlan efinet1 0
-> >   efinet1 00:11:22:33:44:55 192.168.0.100
->
-> The same comment as for the patch #1.
->
-> > Signed-off-by: Chad Kimes <chkimes@github.com>
-> > ---
-> >  docs/grub.texi      |  9 +++++++++
-> >  grub-core/net/net.c | 34 +++++++++++++++++++++++++++++++++-
-> >  2 files changed, 42 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/docs/grub.texi b/docs/grub.texi
-> > index caba8befb..5758ec285 100644
-> > --- a/docs/grub.texi
-> > +++ b/docs/grub.texi
-> > @@ -5553,6 +5553,7 @@ This command is only available on AArch64 systems.
-> >  * net_ls_cards::                List network cards
-> >  * net_ls_dns::                  List DNS servers
-> >  * net_ls_routes::               List routing entries
-> > +* net_set_vlan::                Set vlan id on an interface
-> >  * net_nslookup::                Perform a DNS lookup
-> >  @end menu
-> >
-> > @@ -5721,6 +5722,14 @@ List routing entries.
-> >  @end deffn
-> >
-> >
-> > +@node net_set_vlan
-> > +@subsection net_set_vlan
-> > +
-> > +@deffn Command net_set_vlan @var{interface} @var{vlanid}
-> > +Set the 802.1Q VLAN identifier on @var{interface} to @var{vlanid}.
-> > +@end deffn
->
-> May I ask you to add an example here?
->
-> >  @node net_nslookup
-> >  @subsection net_nslookup
-> >
-> > diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-> > index 33e35d5b5..f2acd2ecf 100644
-> > --- a/grub-core/net/net.c
-> > +++ b/grub-core/net/net.c
-> > @@ -1176,6 +1176,35 @@ grub_cmd_addroute (struct grub_command *cmd __attribute__ ((unused)),
-> >      }
-> >  }
-> >
-> > +static grub_err_t
-> > +grub_cmd_setvlan (struct grub_command *cmd __attribute__ ((unused)),
-> > +               int argc, char **args)
-> > +{
-> > +  if (argc < 2)
-> > +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("two arguments expected"));
-> > +
-> > +  const char *vlanptr = args[1];
->
-> Please declare all variables at the beginning of the function.
->
-> > +  unsigned long vlantag;
-> > +  vlantag = grub_strtoul (vlanptr, &vlanptr, 10);
-> > +
-> > +  if (vlantag > 4094)
-> > +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid vlan id"));
->
-> This check is bogus. Please take a look at commit ac8a37dda (net/http:
-> Allow use of non-standard TCP/IP ports) how it should be done properly.
->
-> > +  struct grub_net_network_level_interface *inter;
->
-> Please move this to the beginning of the function.
->
-> > +  FOR_NET_NETWORK_LEVEL_INTERFACES (inter)
-> > +    {
-> > +      if (grub_strcmp (inter->name, args[0]) != 0)
-> > +     continue;
-> > +
-> > +      inter->vlantag = vlantag;
-> > +      return GRUB_ERR_NONE;
-> > +    }
-> > +
-> > +  return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > +                     N_("network interface not found"));
-> > +}
-> > +
-> >  static void
-> >  print_net_address (const grub_net_network_level_netaddress_t *target)
-> >  {
-> > @@ -1892,7 +1921,7 @@ static struct grub_preboot *fini_hnd;
-> >
-> >  static grub_command_t cmd_addaddr, cmd_deladdr, cmd_addroute, cmd_delroute;
-> >  static grub_command_t cmd_lsroutes, cmd_lscards;
-> > -static grub_command_t cmd_lsaddr, cmd_slaac;
-> > +static grub_command_t cmd_lsaddr, cmd_slaac, cmd_setvlan;
-> >
-> >  GRUB_MOD_INIT(net)
-> >  {
-> > @@ -1935,6 +1964,9 @@ GRUB_MOD_INIT(net)
-> >                                      "", N_("list network cards"));
-> >    cmd_lsaddr = grub_register_command ("net_ls_addr", grub_cmd_listaddrs,
-> >                                      "", N_("list network addresses"));
-> > +  cmd_setvlan = grub_register_command ("net_set_vlan", grub_cmd_setvlan,
-> > +                                    N_("SHORTNAME VLANID"),
->
-> Why do we need that if other commands have empty string here?
+The first patch simply updates the output of net_ls_addr to include
+information about interface VLAN configuration.
 
-The format is following the other net commands above this that modify data
-instead of just list data. For example:
+The second patch introduces a new command net_set_vlan that allows
+configuration of a target network interface, for situations where either
+the user wants to manually configure a VLAN or where the configuration
+is not properly being populated in the boot process.
 
-  cmd_addroute = grub_register_command ("net_add_route", grub_cmd_addroute,
-                                        /* TRANSLATORS: "gw" is a keyword.  */
-                                        N_("SHORTNAME NET [INTERFACE|
-gw GATEWAY]"),
-                                        N_("Add a network route."));
-  cmd_delroute = grub_register_command ("net_del_route", grub_cmd_delroute,
-                                        N_("SHORTNAME"),
-                                        N_("Delete a network route."));
+Chad Kimes (2):
+  Add vlan information to net_ls_addr output
+  Add net_set_vlan command
 
-I'll move the new command after these lines and before the ls commands so that
-it's more clear.
+ docs/grub.texi      | 19 ++++++++++++++
+ grub-core/net/net.c | 61 +++++++++++++++++++++++++++++++++++++++++++--
+ include/grub/net.h  |  6 +++++
+ 3 files changed, 84 insertions(+), 2 deletions(-)
 
->
-> > +                                    N_("Set an interace's vlan id."));
->
-> Please be consistent with earlier grub_register_command() calls and
-> start sentence with lower case and drop full stop at the end of it.
+-- 
+2.25.1
 
-Same as above.
-
->
-> Daniel
 
