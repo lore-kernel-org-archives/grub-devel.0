@@ -1,52 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nWJkH-0007RS-MG
-	for mharc-grub-devel@gnu.org; Mon, 21 Mar 2022 11:14:59 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:37672)
+	id 1nWMhB-0001Cn-Gz
+	for mharc-grub-devel@gnu.org; Mon, 21 Mar 2022 14:23:57 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:33386)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris.coulson@canonical.com>)
- id 1nWJkD-0007Ot-0y
- for grub-devel@gnu.org; Mon, 21 Mar 2022 11:14:53 -0400
-Received: from smtp-relay-canonical-1.canonical.com ([185.125.188.121]:52194)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris.coulson@canonical.com>)
- id 1nWJkB-0000ZZ-17
- for grub-devel@gnu.org; Mon, 21 Mar 2022 11:14:52 -0400
-Received: from localhost.localdomain
- (host31-48-139-239.range31-48.btcentralplus.com [31.48.139.239])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-canonical-1.canonical.com (Postfix) with ESMTPSA id 03C433F606; 
- Mon, 21 Mar 2022 15:14:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1647875684;
- bh=TBUyM0Go3wtxbvKmJ00mQOXKU27YegbXTA9yEZfpanU=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=O4qJPu4jB2U6DMScR9Dt4dqChvg6pJF67v4LFCTPTqAvmRU3HxF2um1pCv52vJUO2
- 4ln8qO0degey067CiCQlXuV3DM84kqpcysJ4DfeWWH3KvJ1PUJs8ajSTPCp2nyh3S7
- K1yvO9kqVZ/2GONcpMJOFd0idjKYntFdmM9g5JtL5t8IRq5jy5aUo97uxYzQotAwID
- fsIs+m8ce6+cnWIULjoEUkcvN79Eg5qs4Y2i8j0LsWWV6cIM9E4I00fcPSgj2S0jzD
- BUDo0fPTj7sjakfZ1qAKIgw2v2GgxfAAtf7EnopTNEESLokrlYCpXxaEErL4/bbOv0
- NVvXcP0PFcnjQ==
-From: Chris Coulson <chris.coulson@canonical.com>
-To: grub-devel@gnu.org
-Cc: Chris Coulson <chris.coulson@canonical.com>
-Subject: [PATCH] kern/efi: Log a console error during a stack check failure
-Date: Mon, 21 Mar 2022 15:14:39 +0000
-Message-Id: <20220321151439.1879356-1-chris.coulson@canonical.com>
-X-Mailer: git-send-email 2.35.1
+ (Exim 4.90_1) (envelope-from <chkimes@github.com>)
+ id 1nWMhA-00017G-GA
+ for grub-devel@gnu.org; Mon, 21 Mar 2022 14:23:56 -0400
+Received: from [2a00:1450:4864:20::229] (port=45778
+ helo=mail-lj1-x229.google.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <chkimes@github.com>)
+ id 1nWMh8-0006dT-5A
+ for grub-devel@gnu.org; Mon, 21 Mar 2022 14:23:55 -0400
+Received: by mail-lj1-x229.google.com with SMTP id q14so7763681ljc.12
+ for <grub-devel@gnu.org>; Mon, 21 Mar 2022 11:23:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com; s=google;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=omg65jqk95P7fjtgQ213rG15ihKJxu697rt7E2aFn0A=;
+ b=RdXwqo6MSs0As8zxmfUXsB+80McI2p+7qhBaYrEroSj+KW+LbGrpyj35Nd4dCKp97P
+ BGXQvcQLSmEOknkB5LZr2Bvt9LbGKpxy5h/BraLFMb9Jtr98w7/QT4bbyf2qZTPrZSMI
+ gIIcgNO22spAqL1ATh7GkWoG+qOLn0udhxxy0sXWg4MQ3K+e2ey1i0GgCpHR72VxGWZZ
+ 9aXpxnbMcD24ZGf0cxZyqSFeVcFS+zCY/xv2Bv522LGss1OHTO9ALtBfkdO5GgX28JRn
+ uFVggSABFe9ly6FVGDxIqljYcIKXZiOpkivBofl04Zxj/yQuwlzkeYZyNwKH8PFmMbNY
+ FyDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=omg65jqk95P7fjtgQ213rG15ihKJxu697rt7E2aFn0A=;
+ b=NTy0tDg+2hDNe7xOufdooe3jnfglICUQNO2hzzCWviB2QGVCvVMOVYxP2FPdrLhtkM
+ MpbD/mbDZiqiEbfY2RGJpXI89lgFXddFf0P2AHqA0pmuyWJiKxFpXQyzw7wDzCG6iBYn
+ GsxEKcJLlDRq9XQ6qEe5qnYW5egBaW+lVLSE77voT713nvYoS1P2NUCUZ766lrqGfRGy
+ 4CMPeHQUjPkPQZ9aof9ujRe1eyHO7R6j2kawkwbB/AFVGole8RjZiBgIqL8QBq8KtPKO
+ YeHi2CFi1q3O30ZTEWst/DmmJa5s8QpwOd9NPw7Wbyp5LfdfQmwvBFjOqzUNFm2TIkfM
+ /2gQ==
+X-Gm-Message-State: AOAM533d1kkH3ZoF/JUoX8eiAJ5i5AQ4TaKzE/OGW/uYbpJ/XQ+RI6CI
+ hGoYjun7QtQ310c0CSRLiAAOMEXZ613+D+eHoGKEIw==
+X-Google-Smtp-Source: ABdhPJxeV6ZRK2rT3IVOy6mRwJFJfHWmi7E115GoaOfPn19FgkJYwx4eRrEYAj9Az6zXO9jNEvcSTzkygpw/jt7+oq4=
+X-Received: by 2002:a2e:86c5:0:b0:248:a9d:7ede with SMTP id
+ n5-20020a2e86c5000000b002480a9d7edemr16311705ljj.412.1647887030298; Mon, 21
+ Mar 2022 11:23:50 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.121;
- envelope-from=chris.coulson@canonical.com;
- helo=smtp-relay-canonical-1.canonical.com
-X-Spam_score_int: -44
-X-Spam_score: -4.5
-X-Spam_bar: ----
-X-Spam_report: (-4.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+References: <20220305034636.316835-1-chkimes@github.com>
+ <20220305034636.316835-2-chkimes@github.com>
+ <20220317230343.a3pt6iucksf5cz3e@tomti.i.net-space.pl>
+In-Reply-To: <20220317230343.a3pt6iucksf5cz3e@tomti.i.net-space.pl>
+From: Chad Kimes <chkimes@github.com>
+Date: Mon, 21 Mar 2022 14:23:38 -0400
+Message-ID: <CABTKjsyVgDcZop-obG10VXB17pHD9pPJH41SouhyoAkCXpLFYA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] Add net_set_vlan command
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::229
+ (failed)
+Received-SPF: pass client-ip=2a00:1450:4864:20::229;
+ envelope-from=chkimes@github.com; helo=mail-lj1-x229.google.com
+X-Spam_score_int: -6
+X-Spam_score: -0.7
+X-Spam_bar: /
+X-Spam_report: (-0.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -59,85 +76,153 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Mar 2022 15:14:55 -0000
+X-List-Received-Date: Mon, 21 Mar 2022 18:23:56 -0000
 
-The initial implementation of the stack protector just busy looped
-in __stack_chk_fail in order to reduce the amount of code being
-executed after the stack has been compromised because of a lack of
-firmware memory protections. With future firmware implementations
-incorporating memory protections such as W^X, call in to boot services
-when an error occurs in order to log a message to the console before
-automatically rebooting the machine.
+Thanks for the review! I'll re-submit this and the other patch series shortly.
 
-Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
----
- grub-core/Makefile.core.def |  4 +++-
- grub-core/kern/efi/init.c   | 23 +++++++++++++++++++++--
- 2 files changed, 24 insertions(+), 3 deletions(-)
+On Thu, Mar 17, 2022 at 7:03 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> On Fri, Mar 04, 2022 at 10:46:36PM -0500, Chad Kimes via Grub-devel wrote:
+> > Previously there was no way to set the 802.1Q VLAN identifier, despite
+> > support for vlantag in the net module. The only location vlantag was
+> > being populated was from PXE boot and only for Open Firmware hardware.
+> > This commit allows users to manually configure VLAN information for any
+> > interface.
+> >
+> > Example usage:
+> >   grub> net_ls_addr
+> >   efinet1 00:11:22:33:44:55 192.168.0.100
+> >   grub> net_set_vlan efinet1 100
+> >   grub> net_ls_addr
+> >   efinet1 00:11:22:33:44:55 192.168.0.100 vlan100
+> >   grub> net_set_vlan efinet1 0
+> >   efinet1 00:11:22:33:44:55 192.168.0.100
+>
+> The same comment as for the patch #1.
+>
+> > Signed-off-by: Chad Kimes <chkimes@github.com>
+> > ---
+> >  docs/grub.texi      |  9 +++++++++
+> >  grub-core/net/net.c | 34 +++++++++++++++++++++++++++++++++-
+> >  2 files changed, 42 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/docs/grub.texi b/docs/grub.texi
+> > index caba8befb..5758ec285 100644
+> > --- a/docs/grub.texi
+> > +++ b/docs/grub.texi
+> > @@ -5553,6 +5553,7 @@ This command is only available on AArch64 systems.
+> >  * net_ls_cards::                List network cards
+> >  * net_ls_dns::                  List DNS servers
+> >  * net_ls_routes::               List routing entries
+> > +* net_set_vlan::                Set vlan id on an interface
+> >  * net_nslookup::                Perform a DNS lookup
+> >  @end menu
+> >
+> > @@ -5721,6 +5722,14 @@ List routing entries.
+> >  @end deffn
+> >
+> >
+> > +@node net_set_vlan
+> > +@subsection net_set_vlan
+> > +
+> > +@deffn Command net_set_vlan @var{interface} @var{vlanid}
+> > +Set the 802.1Q VLAN identifier on @var{interface} to @var{vlanid}.
+> > +@end deffn
+>
+> May I ask you to add an example here?
+>
+> >  @node net_nslookup
+> >  @subsection net_nslookup
+> >
+> > diff --git a/grub-core/net/net.c b/grub-core/net/net.c
+> > index 33e35d5b5..f2acd2ecf 100644
+> > --- a/grub-core/net/net.c
+> > +++ b/grub-core/net/net.c
+> > @@ -1176,6 +1176,35 @@ grub_cmd_addroute (struct grub_command *cmd __attribute__ ((unused)),
+> >      }
+> >  }
+> >
+> > +static grub_err_t
+> > +grub_cmd_setvlan (struct grub_command *cmd __attribute__ ((unused)),
+> > +               int argc, char **args)
+> > +{
+> > +  if (argc < 2)
+> > +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("two arguments expected"));
+> > +
+> > +  const char *vlanptr = args[1];
+>
+> Please declare all variables at the beginning of the function.
+>
+> > +  unsigned long vlantag;
+> > +  vlantag = grub_strtoul (vlanptr, &vlanptr, 10);
+> > +
+> > +  if (vlantag > 4094)
+> > +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid vlan id"));
+>
+> This check is bogus. Please take a look at commit ac8a37dda (net/http:
+> Allow use of non-standard TCP/IP ports) how it should be done properly.
+>
+> > +  struct grub_net_network_level_interface *inter;
+>
+> Please move this to the beginning of the function.
+>
+> > +  FOR_NET_NETWORK_LEVEL_INTERFACES (inter)
+> > +    {
+> > +      if (grub_strcmp (inter->name, args[0]) != 0)
+> > +     continue;
+> > +
+> > +      inter->vlantag = vlantag;
+> > +      return GRUB_ERR_NONE;
+> > +    }
+> > +
+> > +  return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > +                     N_("network interface not found"));
+> > +}
+> > +
+> >  static void
+> >  print_net_address (const grub_net_network_level_netaddress_t *target)
+> >  {
+> > @@ -1892,7 +1921,7 @@ static struct grub_preboot *fini_hnd;
+> >
+> >  static grub_command_t cmd_addaddr, cmd_deladdr, cmd_addroute, cmd_delroute;
+> >  static grub_command_t cmd_lsroutes, cmd_lscards;
+> > -static grub_command_t cmd_lsaddr, cmd_slaac;
+> > +static grub_command_t cmd_lsaddr, cmd_slaac, cmd_setvlan;
+> >
+> >  GRUB_MOD_INIT(net)
+> >  {
+> > @@ -1935,6 +1964,9 @@ GRUB_MOD_INIT(net)
+> >                                      "", N_("list network cards"));
+> >    cmd_lsaddr = grub_register_command ("net_ls_addr", grub_cmd_listaddrs,
+> >                                      "", N_("list network addresses"));
+> > +  cmd_setvlan = grub_register_command ("net_set_vlan", grub_cmd_setvlan,
+> > +                                    N_("SHORTNAME VLANID"),
+>
+> Why do we need that if other commands have empty string here?
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index ac00cc8a2..7e831d124 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -50,12 +50,14 @@ kernel = {
-   nostrip = emu;
- 
-   emu_ldflags              = '-Wl,-r';
-+  i386_efi_cflags          = '-fshort-wchar';
-   i386_efi_ldflags         = '-Wl,-r';
-   i386_efi_stripflags      = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
-+  x86_64_efi_cflags        = '-fshort-wchar';
-   x86_64_efi_ldflags       = '-Wl,-r';
-   x86_64_efi_stripflags    = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
- 
--  ia64_efi_cflags = '-fno-builtin -fpic -minline-int-divide-max-throughput';
-+  ia64_efi_cflags = '-fshort-wchar -fno-builtin -fpic -minline-int-divide-max-throughput';
-   ia64_efi_ldflags = '-Wl,-r';
-   ia64_efi_stripflags = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
- 
-diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-index 7facacf09..7cb3f77e0 100644
---- a/grub-core/kern/efi/init.c
-+++ b/grub-core/kern/efi/init.c
-@@ -31,6 +31,11 @@
- 
- #ifdef GRUB_STACK_PROTECTOR
- 
-+static const grub_efi_char16_t stack_chk_fail_msg[] =
-+  L"* GRUB: STACK SMASHING DETECTED!!! *\r\n"
-+  L"* GRUB: ABORTED!!! *\r\n"
-+  L"* GRUB: REBOOTING IN 5 SECONDS... *\r\n";
-+
- static grub_efi_guid_t rng_protocol_guid = GRUB_EFI_RNG_PROTOCOL_GUID;
- 
- /*
-@@ -44,9 +49,23 @@ grub_addr_t __stack_chk_guard;
- void __attribute__ ((noreturn))
- __stack_chk_fail (void)
- {
-+  grub_efi_simple_text_output_interface_t *o;
-+
-+  /*
-+   * Use ConOut here rather than StdErr. StdErr only goes to
-+   * the serial console, at least on EDK2.
-+   */
-+  o = grub_efi_system_table->con_out;
-+  efi_call_2 (o->output_string, o, stack_chk_fail_msg);
-+
-+  efi_call_1 (grub_efi_system_table->boot_services->stall, 5000000);
-+  efi_call_4 (grub_efi_system_table->runtime_services->reset_system,
-+	      GRUB_EFI_RESET_SHUTDOWN, GRUB_EFI_ABORTED, 0, NULL);
-+
-   /*
--   * Assume it's not safe to call into EFI Boot Services. Sorry, that
--   * means no console message here.
-+   * We shouldn't get here. It's unsafe to return because the stack
-+   * is compromised and this function is noreturn, so just busy
-+   * loop forever.
-    */
-   do
-     {
--- 
-2.35.1
+The format is following the other net commands above this that modify data
+instead of just list data. For example:
 
+  cmd_addroute = grub_register_command ("net_add_route", grub_cmd_addroute,
+                                        /* TRANSLATORS: "gw" is a keyword.  */
+                                        N_("SHORTNAME NET [INTERFACE|
+gw GATEWAY]"),
+                                        N_("Add a network route."));
+  cmd_delroute = grub_register_command ("net_del_route", grub_cmd_delroute,
+                                        N_("SHORTNAME"),
+                                        N_("Delete a network route."));
+
+I'll move the new command after these lines and before the ls commands so that
+it's more clear.
+
+>
+> > +                                    N_("Set an interace's vlan id."));
+>
+> Please be consistent with earlier grub_register_command() calls and
+> start sentence with lower case and drop full stop at the end of it.
+
+Same as above.
+
+>
+> Daniel
 
