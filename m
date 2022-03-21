@@ -1,61 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nWBXu-0004Tr-LB
-	for mharc-grub-devel@gnu.org; Mon, 21 Mar 2022 02:29:38 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:47006)
+	id 1nWBXv-0004V5-RW
+	for mharc-grub-devel@gnu.org; Mon, 21 Mar 2022 02:29:39 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:47064)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1nWBXt-0004T7-Kp
+ id 1nWBXt-0004TF-QB
  for grub-devel@gnu.org; Mon, 21 Mar 2022 02:29:37 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:27812)
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:31194)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1nWBXq-00020g-Mt
- for grub-devel@gnu.org; Mon, 21 Mar 2022 02:29:36 -0400
+ id 1nWBXr-0002FM-9K
+ for grub-devel@gnu.org; Mon, 21 Mar 2022 02:29:37 -0400
 Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 22KL40N2012459
- for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:30 GMT
+ by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 22KKULFa014720
+ for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:33 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
- subject : date : message-id; s=corp-2021-07-09;
- bh=zd+huWEbB9s09mY8PoAyM9MdMagWZlvtHbbEwiZURUo=;
- b=KRfcIF5b3vZGsM3y0X+Q7bvN9uE04v2BI8POW3ApxkY/Kiq5edNp/mR7rYNEVLOZh9jL
- dWgD1NAZ8DOIGQCJgNzEXnqNTo6L55ltXaQHTRB/gtvQcC4kZD5FXDTzM/h4mXeUKRcI
- WfsnRhw8PbyfFOm1Ixczxz5snuEPxe+lYWI2HOEvWtYEH7AL8dRpvyynEvnXxcVFPYXr
- cwsP8PHyxy5/aXbKsPwIvy9/TH337EpKF4nYFI25XrnqVBQZLCbBRmLPoaFebXN7W4Nw
- 7xfR/MxnywcEqHROYmWfEjWCKrPLvk28W7Wk8xDCaEItzWzuP6MBChQYYn1F9i1baOpx +A== 
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
- by mx0b-00069f02.pphosted.com with ESMTP id 3ew6ss26w2-1
+ subject : date : message-id : in-reply-to : references; s=corp-2021-07-09;
+ bh=Iu9JqHNO3CnCEIkZ8b2rzqqm6zOMakR8mQcnAIVPU8Q=;
+ b=XVEnQ40/vqBH+qbXFZAGQJb8L/mIT2SnSM4xpJlIlpn7TP2loyyWhWt5SHX7SXOUjHjK
+ 5W0gCWoi0LIxMqrIOFY5kyEJVQ8BVoVir3giTfrZMQ84SHL0i+IfUQB3l/muuzsx+3U7
+ S8pwTkRlRHoJwARDuXta3U5NhSY/bVCQkxwV/eQGv+GZ0t8WjGoNvVa5EB3zRrKlYWxC
+ yWnREr4LwW8wFxmZEWOLrVE2/joVnJaV7+RCVYcwFqK3WAVoFwHWaOUB2/gIpV0vW1SK
+ qE4KWGy4K0hMgLBLhbp7T+kXujq3wxUa03vJQQVZH17lEVCntbbH9p8G3Z9K7rAGEESc 5Q== 
+Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
+ by mx0b-00069f02.pphosted.com with ESMTP id 3ew6ss26wh-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:30 +0000
-Received: from pps.filterd
- (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
- with SMTP id 22L6GlaO005625
- for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:29 GMT
+ for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:33 +0000
+Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
+ by aserp3020.oracle.com (8.16.1.2/8.16.1.2) with SMTP id 22L6GGxU048573
+ for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:32 GMT
 Received: from pps.reinject (localhost [127.0.0.1])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com with ESMTP id
- 3ew5m0s5s9-1
+ by aserp3020.oracle.com with ESMTP id 3ew7009xmu-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:29 +0000
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 22L6PXx8027504
- for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:29 GMT
+ for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:32 +0000
+Received: from aserp3020.oracle.com (aserp3020.oracle.com [127.0.0.1])
+ by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 22L6TWd0068057
+ for <grub-devel@gnu.org>; Mon, 21 Mar 2022 06:29:32 GMT
 Received: from localhost (dhcp-10-152-14-18.usdhcp.oraclecorp.com
- [10.152.14.18])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com with ESMTP id
- 3ew5m0s5qv-1; Mon, 21 Mar 2022 06:29:29 +0000
+ [10.152.14.18]) by aserp3020.oracle.com with ESMTP id 3ew7009xmm-1;
+ Mon, 21 Mar 2022 06:29:32 +0000
 From: Alec Brown <alec.r.brown@oracle.com>
 To: grub-devel@gnu.org
 Cc: daniel.kiper@oracle.com, darren.kenny@oracle.com, alec.r.brown@oracle.com
-Subject: [PATCH v2 0/7] Fix coverity uninitialized scalar variable bugs in
- grub-core
-Date: Mon, 21 Mar 2022 02:28:55 -0400
-Message-Id: <1647844142-20619-1-git-send-email-alec.r.brown@oracle.com>
+Subject: [PATCH v2 4/7] grub-core/loader/i386/xnu.c: Fix uninitialized scalar
+ variable
+Date: Mon, 21 Mar 2022 02:28:59 -0400
+Message-Id: <1647844142-20619-5-git-send-email-alec.r.brown@oracle.com>
 X-Mailer: git-send-email 1.8.3.1
-X-Proofpoint-ORIG-GUID: GIY6rxbYdxoUThvzmaBTctr4gGnuXjqT
-X-Proofpoint-GUID: GIY6rxbYdxoUThvzmaBTctr4gGnuXjqT
+In-Reply-To: <1647844142-20619-1-git-send-email-alec.r.brown@oracle.com>
+References: <1647844142-20619-1-git-send-email-alec.r.brown@oracle.com>
+X-Proofpoint-ORIG-GUID: M4w6j9wY4cMn1RSd3oV5yMEh7_NF49IN
+X-Proofpoint-GUID: M4w6j9wY4cMn1RSd3oV5yMEh7_NF49IN
 Received-SPF: pass client-ip=205.220.177.32;
  envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
 X-Spam_score_int: -27
@@ -80,36 +76,33 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 21 Mar 2022 06:29:38 -0000
 
-v2: Set structs with multiple uninitialized members to {0} and set single
-uninitialized members to 0.
+In the function grub_xnu_boot_resume(), struct grub_relocator32_state state is
+called but isn't being initialized. This results in the members grub_uint32_t
+ebx, grub_uint32_t ecx, grub_uint32_t edx, grub_uint32_t esi, and grub_uint32_t
+edi being filled with junk data from the stack since none of them are being set
+to any values. We can prevent this by setting state to {0}.
 
-Coverity identified multiple uninitialized scalar variable bugs in multiple
-components of the grub-core. These patches address these issues.
+Fixes: CID 375031
 
-The Coverity bugs being addressed are:
-CID 375026
-CID 375028
-CID 375030
-CID 375031
-CID 375033
-CID 375035
-CID 375036
+Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
+---
+ grub-core/loader/i386/xnu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Alec Brown (7):
-      grub-core/loader/i386/bsd.c: Fix uninitialized scalar variable
-      grub-core/loader/i386/pc/linux.c: Fix uninitialized scalar variable
-      grub-core/net/arp.c: Fix uninitialized scalar variable
-      grub-core/loader/i386/xnu.c: Fix uninitialized scalar variable
-      grub-core/net/net.c: Fix uninitialized scalar variable
-      grub-core/loader/i386/xnu.c: Fix uninitialized scalar variable
-      grub-core/net/bootp.c: Fix uninitialized scalar variable
-
- grub-core/loader/i386/bsd.c      | 2 +-
- grub-core/loader/i386/pc/linux.c | 2 +-
- grub-core/loader/i386/xnu.c      | 4 ++--
- grub-core/net/arp.c              | 2 ++
- grub-core/net/bootp.c            | 1 +
- grub-core/net/net.c              | 1 +
- 6 files changed, 8 insertions(+), 4 deletions(-)
+diff --git a/grub-core/loader/i386/xnu.c b/grub-core/loader/i386/xnu.c
+index a70093607..2bc118fc0 100644
+--- a/grub-core/loader/i386/xnu.c
++++ b/grub-core/loader/i386/xnu.c
+@@ -805,7 +805,7 @@ grub_cpu_xnu_fill_devicetree (grub_uint64_t *fsbfreq_out)
+ grub_err_t
+ grub_xnu_boot_resume (void)
+ {
+-  struct grub_relocator32_state state;
++  struct grub_relocator32_state state = {0};
+ 
+   state.esp = grub_xnu_stack;
+   state.ebp = grub_xnu_stack;
+-- 
+2.27.0
 
 
