@@ -1,33 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nWhkV-0003dY-95
-	for mharc-grub-devel@gnu.org; Tue, 22 Mar 2022 12:52:47 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:58388)
+	id 1nWhmg-0006Uw-T9
+	for mharc-grub-devel@gnu.org; Tue, 22 Mar 2022 12:55:02 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:59016)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nWhkP-0003cU-EU
- for grub-devel@gnu.org; Tue, 22 Mar 2022 12:52:41 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:37149)
+ id 1nWhme-0006Rc-RD
+ for grub-devel@gnu.org; Tue, 22 Mar 2022 12:55:00 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:37154)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nWhkM-00070t-VT
- for grub-devel@gnu.org; Tue, 22 Mar 2022 12:52:40 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:41990 "EHLO
+ id 1nWhmd-000110-Fm
+ for grub-devel@gnu.org; Tue, 22 Mar 2022 12:55:00 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41992 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S141190AbiCVQwf (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 22 Mar 2022 17:52:35 +0100
+ id S141190AbiCVQyz (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 22 Mar 2022 17:54:55 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 22 Mar 2022 17:52:33 +0100
+Date: Tue, 22 Mar 2022 17:54:53 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/3] Net fix and improvements
-Message-ID: <20220322165233.uplazdiqcbq3srcy@tomti.i.net-space.pl>
-References: <cover.1647586160.git.development@efficientek.com>
+Subject: Re: [PATCH] gdb: Add malloc and free symbols to kernel.exec to
+ improve gdb functionality
+Message-ID: <20220322165453.5cgvwxidnpufc3rg@tomti.i.net-space.pl>
+References: <20220303002512.10596-1-development@efficientek.com>
+ <20220309154957.fprzbmse3kk3ap5y@tomti.i.net-space.pl>
+ <20220309142528.6161cde6@crass-HP-ZBook-15-G2>
+ <20220310230958.qinphsq4pdk5y5m2@tomti.i.net-space.pl>
+ <20220315132348.qfljpcxh6e7ekcbp@tomti.i.net-space.pl>
+ <20220315143553.066b6fbf@crass-HP-ZBook-15-G2>
+ <20220316205918.peho5dss562z4hrf@tomti.i.net-space.pl>
+ <20220318015739.4806fb0e@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1647586160.git.development@efficientek.com>
+In-Reply-To: <20220318015739.4806fb0e@crass-HP-ZBook-15-G2>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,22 +56,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Mar 2022 16:52:41 -0000
+X-List-Received-Date: Tue, 22 Mar 2022 16:55:01 -0000
 
-On Fri, Mar 18, 2022 at 01:51:30AM -0500, Glenn Washburn wrote:
-> v2 updates:
->  * Use == NULL in conditionals
->  * Update commit messages to have more context from previous cover letter
->
-> Glenn
->
-> Glenn Washburn (3):
->   net: Unset grub_net_poll_cards_idle when net module has been unloaded
->   net: Avoid unnecessary calls to grub_net_tcp_retransmit
->   net/tcp: Only call grub_get_time_ms when there are sockets to
->     potentially retransmit for
+On Fri, Mar 18, 2022 at 01:57:39AM -0500, Glenn Washburn wrote:
 
-For all patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+[...]
+
+> Actually, with your help, I figured out how to not have to exclude windows
+> builds, although I can only build test it.
+
+I think that is enough for now. We can think about testing later...
 
 Daniel
 
