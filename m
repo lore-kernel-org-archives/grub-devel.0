@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nWhwz-0005XM-1W
-	for mharc-grub-devel@gnu.org; Tue, 22 Mar 2022 13:05:41 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:33104)
+	id 1nWlb2-0005q1-7o
+	for mharc-grub-devel@gnu.org; Tue, 22 Mar 2022 16:59:16 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:33904)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nWhww-0005QC-FO
- for grub-devel@gnu.org; Tue, 22 Mar 2022 13:05:38 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:37173)
+ id 1nWlb0-0005ps-Eg
+ for grub-devel@gnu.org; Tue, 22 Mar 2022 16:59:14 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:37589)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nWhwu-0003jp-BZ
- for grub-devel@gnu.org; Tue, 22 Mar 2022 13:05:38 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42002 "EHLO
+ id 1nWlay-0003S8-SH
+ for grub-devel@gnu.org; Tue, 22 Mar 2022 16:59:14 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42252 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2132466AbiCVRFb (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 22 Mar 2022 18:05:31 +0100
+ id S2137239AbiCVU7J (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 22 Mar 2022 21:59:09 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 22 Mar 2022 18:05:29 +0100
+Date: Tue, 22 Mar 2022 21:59:03 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Chris Coulson <chris.coulson@canonical.com>
+To: Michael Chang <mchang@suse.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] kern/efi: Log a console error during a stack check failure
-Message-ID: <20220322170529.qdcty4f34ycusumc@tomti.i.net-space.pl>
-References: <20220321151439.1879356-1-chris.coulson@canonical.com>
+Subject: Re: [PATCH 1/3] mkimage: Fix dangling pointer may be used error
+Message-ID: <20220322205903.ycihq35vdrx6nk5l@tomti.i.net-space.pl>
+References: <20220317064342.25671-1-mchang@suse.com>
+ <20220317064342.25671-2-mchang@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220321151439.1879356-1-chris.coulson@canonical.com>
+In-Reply-To: <20220317064342.25671-2-mchang@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,18 +49,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Mar 2022 17:05:38 -0000
+X-List-Received-Date: Tue, 22 Mar 2022 20:59:14 -0000
 
-On Mon, Mar 21, 2022 at 03:14:39PM +0000, Chris Coulson wrote:
-> The initial implementation of the stack protector just busy looped
-> in __stack_chk_fail in order to reduce the amount of code being
-> executed after the stack has been compromised because of a lack of
-> firmware memory protections. With future firmware implementations
-> incorporating memory protections such as W^X, call in to boot services
-> when an error occurs in order to log a message to the console before
-> automatically rebooting the machine.
+On Thu, Mar 17, 2022 at 02:43:40PM +0800, Michael Chang via Grub-devel wrote:
+> The warning is real as long as dangling pointer to 'tmp_' may be used if
+> o32 and o64 are both null. However that is not going to happen and can
+> be ignored safely because the PE_OHDR is being used in a context that
+> either o32 or o64 must have been properly initialized. Sadly compiler
+> seems not to always optimize that unused _tmp away so explicit
+> suppression remain needed here.
 >
-> Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
+> ../util/mkimage.c: In function 'grub_install_generate_image':
+> ../util/mkimage.c:1422:41: error: dangling pointer to 'tmp_' may be used [-Werror=dangling-pointer=]
+>  1422 |         PE_OHDR (o32, o64, header_size) = grub_host_to_target32 (header_size);
+> ../util/mkimage.c:857:28: note: 'tmp_' declared here
+>   857 |   __typeof__((o64)->field) tmp_;                \
+>       |                            ^~~~
+>
+> Signed-off-by: Michael Chang <mchang@suse.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
