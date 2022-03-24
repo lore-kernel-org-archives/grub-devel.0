@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nXPfw-0007qm-Gm
-	for mharc-grub-devel@gnu.org; Thu, 24 Mar 2022 11:47:02 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:49786)
+	id 1nXQzq-0008JW-QQ
+	for mharc-grub-devel@gnu.org; Thu, 24 Mar 2022 13:11:38 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:43774)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nXPfr-0007q1-Kh
- for grub-devel@gnu.org; Thu, 24 Mar 2022 11:46:56 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:39254)
+ id 1nXQzp-0008Hl-0u
+ for grub-devel@gnu.org; Thu, 24 Mar 2022 13:11:37 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:39327)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nXPfp-0006IP-RL
- for grub-devel@gnu.org; Thu, 24 Mar 2022 11:46:55 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43942 "EHLO
+ id 1nXQzn-0006pA-G4
+ for grub-devel@gnu.org; Thu, 24 Mar 2022 13:11:36 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44008 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2137397AbiCXPqu (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 24 Mar 2022 16:46:50 +0100
+ id S2133873AbiCXRLb (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 24 Mar 2022 18:11:31 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 24 Mar 2022 16:46:38 +0100
+Date: Thu, 24 Mar 2022 18:11:25 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Renaud =?iso-8859-1?Q?M=E9trich?= <rmetrich@redhat.com>
+To: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v5 0/3] search: new --efidisk-only option on EFI systems
-Message-ID: <20220324154638.6lnh2qqn63qxq7iv@tomti.i.net-space.pl>
-References: <20220307100620.34309-1-rmetrich@redhat.com>
+Subject: Re: [PATCH] util/grub.d/10_linux: Improve initramfs detection
+Message-ID: <20220324171125.eisebh3aarqjhlph@tomti.i.net-space.pl>
+References: <YjK3X5RtRbPEjdyZ@dj3ntoo>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20220307100620.34309-1-rmetrich@redhat.com>
+In-Reply-To: <YjK3X5RtRbPEjdyZ@dj3ntoo>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,28 +48,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Mar 2022 15:46:58 -0000
+X-List-Received-Date: Thu, 24 Mar 2022 17:11:37 -0000
 
-On Mon, Mar 07, 2022 at 11:06:17AM +0100, Renaud Métrich wrote:
-> When using 'search' on EFI systems, we sometimes want to exclude devices
-> that are not EFI disks (e.g. md, lvm).
-> This is typically used when wanting to chainload when having a software
-> raid (md) for EFI partition:
-> with no option, 'search --file /EFI/redhat/shimx64.efi' sets root envvar
-> to 'md/boot_efi' which cannot be used for chainloading since there is no
-> effective EFI device behind.
+On Wed, Mar 16, 2022 at 11:21:51PM -0500, Oskari Pirhonen wrote:
+> Prefer using a *.old initramfs for *.old kernels if it exists. Otherwise
+> look for an initramfs without the suffix.
 >
-> This set of patches also refactor handling of --no-floppy option.
+> Also add detection for initramfs of the form *.img.old. For example,
+> Gentoo's sys-kernel/genkernel installs it as initramfs-*.img and moves
+> any existing one to initramfs-*.img.old.
 >
-> Changes in this version compared to reviewed one (PATCH v3, by Daniel):
->
-> - split --no-floppy refactoring (patch 2/3)
-> - fixed unitialized declaration of stack variable 'flags' (patch 2/3)
-> - documented --efidisk-only option (patch 3/3)
+> Signed-off-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+> ---
+>  util/grub.d/10_linux.in | 41 ++++++++++++++++++++++++++++-------------
 
-For both patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+You should update the util/grub.d/20_linux_xen.in too.
 
-There are a few nits but I will fix them for you this time.
+>  1 file changed, 28 insertions(+), 13 deletions(-)
+>
+> diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+> index ca068038e..4a666c317 100644
+> --- a/util/grub.d/10_linux.in
+> +++ b/util/grub.d/10_linux.in
+> @@ -215,19 +215,34 @@ while [ "x$list" != "x" ] ; do
+>    done
+>
+>    initrd_real=
+> -  for i in "initrd.img-${version}" "initrd-${version}.img" "initrd-${version}.gz" \
+> -	   "initrd-${version}" "initramfs-${version}.img" \
+> -	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
+> -	   "initrd-${alt_version}" "initramfs-${alt_version}.img" \
+> -	   "initramfs-genkernel-${version}" \
+> -	   "initramfs-genkernel-${alt_version}" \
+> -	   "initramfs-genkernel-${GENKERNEL_ARCH}-${version}" \
+> -	   "initramfs-genkernel-${GENKERNEL_ARCH}-${alt_version}"; do
+> -    if test -e "${dirname}/${i}" ; then
+> -      initrd_real="${i}"
+> -      break
+> -    fi
+> -  done
+> +  # Prefer to match *.old kernel with *.old initramfs if it exists
+> +  if [ "${alt_version}" != "${version}" ]; then
+> +    for i in "initrd.img-${version}" "initrd-${version}.img" \
+> +          "initrd-${alt_version}.img.old" "initrd-${version}.gz" \
+> +          "initrd-${alt_version}.gz.old" "initrd-${version}" \
+
+Why do you change order of images in comparison to the original above?
+I think it should be more or less *${version} *${alt_version}.img.old
+*${alt_version}.gz.old *${alt_version} and so on...
+
+> +          "initramfs-${version}.img" "initramfs-${alt_version}.img.old" \
+> +          "initramfs-genkernel-${version}" \
+> +          "initramfs-genkernel-${GENKERNEL_ARCH}-${version}"; do
+> +      if test -e "${dirname}/${i}" ; then
+> +        initrd_real="${i}"
+> +        break
+> +      fi
+> +    done
+> +  fi
+> +
+> +  # alt_version == version or *.old initramfs not found
+> +  # use alt_version to handle both cases at once
+> +  if [ -z "${initrd_real}" ]; then
+> +    for i in "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
+> +          "initrd-${alt_version}.gz" "initrd-${alt_version}" \
+> +          "initramfs-${alt_version}.img" "initramfs-genkernel-${alt_version}" \
+> +          "initramfs-genkernel-${GENKERNEL_ARCH}-${alt_version}"; do
+> +      if test -e "${dirname}/${i}" ; then
+> +        initrd_real="${i}"
+> +        break
+> +      fi
+> +    done
+> +  fi
 
 Daniel
 
