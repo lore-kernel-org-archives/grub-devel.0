@@ -1,70 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nWtqi-0002Zw-UD
-	for mharc-grub-devel@gnu.org; Wed, 23 Mar 2022 01:48:01 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:46750)
+	id 1nXNYi-0005Av-Ud
+	for mharc-grub-devel@gnu.org; Thu, 24 Mar 2022 09:31:24 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:52342)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nWtqh-0002Zn-6N
- for grub-devel@gnu.org; Wed, 23 Mar 2022 01:47:59 -0400
-Received: from [2607:f8b0:4864:20::632] (port=46793
- helo=mail-pl1-x632.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nWtqf-0007Sd-Bb
- for grub-devel@gnu.org; Wed, 23 Mar 2022 01:47:58 -0400
-Received: by mail-pl1-x632.google.com with SMTP id w4so549487ply.13
- for <grub-devel@gnu.org>; Tue, 22 Mar 2022 22:47:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=6HSLHlK9z5rRDDWnx82kvu1AkGpS3SexuLgfQBaQC7s=;
- b=ZjHq4hChsTY7Rtmycc/T94WQP7g4SmPn3rwQN5YqXybxixpAYN7PF5W0Mr8XLasYuu
- mTiKY+bTRhISRdJ1GhTIX34jyU5psPN3jX7/vVMh5MlQy7tscFnxTSRQsQUspbqbF5dE
- PDrwPi368Zdq2D6MCz9w/5WlipwraKM1Jr5rY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=6HSLHlK9z5rRDDWnx82kvu1AkGpS3SexuLgfQBaQC7s=;
- b=7Ii+254wYm9CxwNCWeNVd4A4zijzE69CwgIsyZnkIFpEnhAi82CZsVFKjgLgPmRpOX
- Hnfpec7uQrj6Mg21yjwrYnHjAv3SZX96p7eiOUYxWRZY3RLW/Y+Ix1MVNLWqTlqI6U0g
- dMsiapikDNNuORnfsRBwqSMGNP1vik984jf0JZWuxmsoX9hnmE65KFLSpR3SrP558lSX
- y3IMdd7KWpYQmptUcheAaMervsVQOfnTKCsSR2Rk9fO29aAQhCVGHG7mLxBkez5i5aYS
- qMZgRixGQPFbKXvqMHJmM7mABFrxoeBkezIdyQRdjDH9s34nS/F/YC6+V7EyW764rv3G
- QyKg==
-X-Gm-Message-State: AOAM532V+m4P2zkHO12pBSGa4gWzZb6v605mUjkIZzWcaqOFx/XQl7kt
- OY5TIRUgpXK6c+iLtMiMYBzwEQ==
-X-Google-Smtp-Source: ABdhPJwMC9DeJ9Uv6MLcN1O6uOapkB3DWNZWm7IQAupSBPf52OOsnh8uWjTW4/6xTkRsU57ht4Mtxg==
-X-Received: by 2002:a17:902:8605:b0:151:b6a2:8a1 with SMTP id
- f5-20020a170902860500b00151b6a208a1mr22046037plo.64.1648014475380; 
- Tue, 22 Mar 2022 22:47:55 -0700 (PDT)
-Received: from localhost ([2001:4479:e000:e400:1221:acdf:6ee0:52b])
- by smtp.gmail.com with ESMTPSA id
- c63-20020a624e42000000b004fa9ee41b7bsm9402549pfb.217.2022.03.22.22.47.53
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Mar 2022 22:47:54 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im
-Subject: Re: [PATCH 04/19] mm: assert that we preserve header vs region
- alignment
-In-Reply-To: <20211020174313.nxw5kaaj2l6mhkqq@tomti.i.net-space.pl>
-References: <20211012073008.4059133-1-dja@axtens.net>
- <20211012073008.4059133-5-dja@axtens.net>
- <20211020174313.nxw5kaaj2l6mhkqq@tomti.i.net-space.pl>
-Date: Wed, 23 Mar 2022 16:47:51 +1100
-Message-ID: <87pmmd8bjs.fsf@dja-thinkpad.axtens.net>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nXNYc-00056A-8e
+ for grub-devel@gnu.org; Thu, 24 Mar 2022 09:31:18 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:39082)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nXNYa-0003JG-GX
+ for grub-devel@gnu.org; Thu, 24 Mar 2022 09:31:17 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43834 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2133146AbiCXNbH (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 24 Mar 2022 14:31:07 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 24 Mar 2022 14:31:03 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 0/5] Configure cleanups and a fix
+Message-ID: <20220324133103.66xdwdvnll2yn6wk@tomti.i.net-space.pl>
+References: <cover.1647585376.git.development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::632
- (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
- envelope-from=dja@axtens.net; helo=mail-pl1-x632.google.com
-X-Spam_score_int: -6
-X-Spam_score: -0.7
-X-Spam_bar: /
-X-Spam_report: (-0.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1647585376.git.development@efficientek.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -77,37 +48,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Mar 2022 05:47:59 -0000
+X-List-Received-Date: Thu, 24 Mar 2022 13:31:19 -0000
 
-
-> s/struct grub_mm_region/grub_mm_region_t/
-> s/struct grub_mm_header/grub_mm_header_t/
-
-The problem is that grub_mm_{region,header}_t is a pointer type, not a
-struct type. So sizeof (grub_mm_region_t) == sizeof(void *). You also
-can't do sizeof (*grub_mm_region_t), because you can't dereference a
-type. If there's a better way to express this I am open to it, but for
-now I will stick with the struct type...
-
+On Fri, Mar 18, 2022 at 01:41:34AM -0500, Glenn Washburn wrote:
+> The first patch is a fix to bring configure inline with the INSTALL
+> documentation which says that HOST_* variables supercede their unprefixed
+> counterparts. In fact, prior to this change the HOST_CC variable was
+> ignored and set unconditionally as $CC.
 >
->> +		       sizeof(struct grub_mm_header)) == 0);
+> The following 4 patches are changes to cleanup configure.
 >
-> I think this check is insufficient. The GRUB_MM_ALIGN should be checked
-> somehow too. E.g. if sizeof(struct grub_mm_region) == 16,
-> sizeof(struct grub_mm_header) == 8 and GRUB_MM_ALIGN == 32 then assert
-> above will pass but the GRUB will blow up later. Of course numbers are not
-> real but I chose them to show the problem. Hmmm... If we could choose
-> grub_mm_region_t and grub_mm_header_t sizes properly then probably we
-> could drop GRUB_MM_ALIGN...
+> Glenn
 >
+> Glenn Washburn (5):
+>   configure: Allow HOST_CC to override CC
+>   configure: Sort AM_CONDITIONALs alphabetically
+>   configure: Remove dead code
+>   configure: Remove unused CFLAGS definitions
+>   configure: Whitespace changes to improve readability
 
-I have added that sizeof(struct header) == GRUB_MM_ALIGN. GRUB_MM_ALIGN
-is supposed to align you to a cell, and a header is supposed to be 1
-cell.
+For all the patches: Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
 
-We probably _could_ do away with the constant but I think that requires
-a bit more close thought.
-
-Kind regards,
 Daniel
 
