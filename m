@@ -1,79 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nXm7b-0004iK-2h
-	for mharc-grub-devel@gnu.org; Fri, 25 Mar 2022 11:45:03 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:47200)
+	id 1nXmHf-0007Fp-4K
+	for mharc-grub-devel@gnu.org; Fri, 25 Mar 2022 11:55:28 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:49352)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nXm7Y-0004hd-Fw
- for grub-devel@gnu.org; Fri, 25 Mar 2022 11:45:00 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:30463)
+ id 1nXmHR-00078g-Nx
+ for grub-devel@gnu.org; Fri, 25 Mar 2022 11:55:16 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:32914)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nXm7T-0003Le-6Y
- for grub-devel@gnu.org; Fri, 25 Mar 2022 11:44:56 -0400
+ id 1nXmHM-0005Ck-Tu
+ for grub-devel@gnu.org; Fri, 25 Mar 2022 11:55:11 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1648223093;
+ s=mimecast20190719; t=1648223707;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=V2YWb3lSUwaJcby2gFDs6mU4EAENZQEpj4EMpwU58fM=;
- b=Jd4jmZsFAM4o9yqcxvH5mcmtypWflcnuQiDI4itXem0NIpOp14cJbKmymfW7chCgna+y/v
- 0LeAu6OA+VYaxTyVngEyP+kKeHtdm0f2wjd5qu0YgDCpaF9CiEDZ++XjbuVctYoSEEkRt7
- DSC9TuO2Xsx1LAt3hNr8DBhFnGYtB8E=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=Sj2yN5VHvKvvxPdPGvyt/IB3Tm2Jh6pAOKPI3VUB6WU=;
+ b=hSjAuVjxQgvSTnGRQ+WJxvIgO4Qrs6PnLhRdaB/fZCKX7Kg+NsG3OtCjkwp7UJMmOI8z6I
+ Ly5J06NIuX0KEWMPoYHS4c4ZsWxWHnRmnxzAyOMSCA2n8TQvoaNDMo4lDSXc07VFighW1s
+ jyMvLNkZ5IAPTCANOMZ5FIZYIIMqadM=
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-548-SSx7I_HOPMOVnvg-iGUNaw-1; Fri, 25 Mar 2022 11:44:49 -0400
-X-MC-Unique: SSx7I_HOPMOVnvg-iGUNaw-1
-Received: by mail-qk1-f199.google.com with SMTP id
- m23-20020a05620a221700b006809e1fa4fdso3952225qkh.6
- for <grub-devel@gnu.org>; Fri, 25 Mar 2022 08:44:49 -0700 (PDT)
+ us-mta-653-uA_oeWjgOymST09e5U7YjQ-1; Fri, 25 Mar 2022 11:55:05 -0400
+X-MC-Unique: uA_oeWjgOymST09e5U7YjQ-1
+Received: by mail-qv1-f69.google.com with SMTP id
+ z2-20020a056214060200b00440d1bc7815so6299167qvw.1
+ for <grub-devel@gnu.org>; Fri, 25 Mar 2022 08:55:05 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
  :message-id:mime-version;
- bh=V2YWb3lSUwaJcby2gFDs6mU4EAENZQEpj4EMpwU58fM=;
- b=stXAvmk8044UF/0RlNjY+9HNOO4zoNuSba+OaQ2UCSopFLzSgymtcFB1KMX26BGsAd
- E9+f9kPtc6yw6N+eEg/3+eqOMnFWzRyWLw9yLbHHcZQFdDJeJ6bwlCEQuS1D37PdrYkU
- katHTSmmKNE5EVpBhoq18NNLxtXbBXTbOkp22yqr8+7tD7M1WR80D+htcnYpgQ1Y6PYK
- AwtUGb/si8L4J5cphrOkXkqMydytBZiYbRLewcovF0s4IdZcahTB3s066gRlDTqzxbix
- oTqhstoWqO5/zs1QCDqpnL2Ns9WOr3abgC0x4Cy3TxsuKJ9SkmjDBI96bP4aFdaKGheO
- eKDw==
-X-Gm-Message-State: AOAM531lMIeh1UeRwDFvQ86yKgXravSK5LEu+aT2L2Jh1sfr6ex+L7RS
- mJhCZV8jO0sJCngqfBUUURgs5qKgNOTgwg4iDX2QIm+/9GZDmFFP0/3Dx4+UE20d26C8WAVioiB
- wRgzScv+GCLE=
-X-Received: by 2002:ad4:4211:0:b0:440:f7e9:1096 with SMTP id
- k17-20020ad44211000000b00440f7e91096mr9596063qvp.23.1648223086450; 
- Fri, 25 Mar 2022 08:44:46 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJwUAEnOfmzvHFElSaFvdWHaBgyHW573vez/1o1ECRhEfHdEMPUaxOJcP4opcdRN93pVLEl6UQ==
-X-Received: by 2002:ad4:4211:0:b0:440:f7e9:1096 with SMTP id
- k17-20020ad44211000000b00440f7e91096mr9595993qvp.23.1648223085407; 
- Fri, 25 Mar 2022 08:44:45 -0700 (PDT)
+ bh=Sj2yN5VHvKvvxPdPGvyt/IB3Tm2Jh6pAOKPI3VUB6WU=;
+ b=ZFqLsr2aFOPwiI4CTzF1WdMAPs/kNceE5fP+pwiTc37mURUTbO9tnLYMJtbT4WiXC+
+ E0tRH2BYThjZrwnv1ENnxccJqU0ov4V75VgWheAuOMay80cMF4dJbhuTDqz1h7Ph5OaI
+ 4UNnQFFuEEOCy87+6heuVrAOv7DqcJH6CIdVkBiUwN30iOqQO3S+I6NDmBlEn2F71+BI
+ XWRk2ncBhmovPixQ7UhV9CYJsIVnBi9Hr7sxiKhpjcBWNuZBUxCRxTPmh8b3bjg3JeEw
+ hIwrC1THAz2LjAxEy3efMBeWOKeEZFYsQrXuSrbnIBli/sQbArhEUNc19eorVNYyYZZu
+ cl1Q==
+X-Gm-Message-State: AOAM533Xwfgpz1jZozckpoHkpQdAk+Y+kfBroSrxEigj4Y/Hb1Fu9MYw
+ AiE+3ecq1P0ZIInD2bRyVUwuqTydE7h4oofpuwgkdTeL2i4ybe3Vc6BlN0M4tJKzGf+iwzza78X
+ dNRBWElY1eTk=
+X-Received: by 2002:ad4:404b:0:b0:440:dee0:4ab3 with SMTP id
+ r11-20020ad4404b000000b00440dee04ab3mr9489484qvp.129.1648223704405; 
+ Fri, 25 Mar 2022 08:55:04 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJwmgd6agiB5QoxPWvmz+L3j8KEZ3XbEmb1PtC1kTITlQ90UBgXxNv2zRiE/ZyHhCfn/MAN58g==
+X-Received: by 2002:ad4:404b:0:b0:440:dee0:4ab3 with SMTP id
+ r11-20020ad4404b000000b00440dee04ab3mr9489452qvp.129.1648223703787; 
+ Fri, 25 Mar 2022 08:55:03 -0700 (PDT)
 Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
  by smtp.gmail.com with ESMTPSA id
- y15-20020a05622a004f00b002e1aaa1738dsm5563066qtw.12.2022.03.25.08.44.45
+ o13-20020ac87c4d000000b002e1e732dea5sm5394936qtv.70.2022.03.25.08.55.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Mar 2022 08:44:45 -0700 (PDT)
+ Fri, 25 Mar 2022 08:55:03 -0700 (PDT)
 From: Robbie Harwood <rharwood@redhat.com>
 To: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org, Daniel
  Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: Re: [PATCH] gnulib: Handle aborts in gnulib more gracefully
-In-Reply-To: <20220325001222.3330852-1-development@efficientek.com>
-References: <20220325001222.3330852-1-development@efficientek.com>
-Date: Fri, 25 Mar 2022 11:44:42 -0400
-Message-ID: <jlg5yo2ghp1.fsf@redhat.com>
+Subject: Re: [PATCH] configure: Fix default -O2 being added when CFLAGS not set
+In-Reply-To: <20220324223116.3222258-1-development@efficientek.com>
+References: <20220324223116.3222258-1-development@efficientek.com>
+Date: Fri, 25 Mar 2022 11:54:59 -0400
+Message-ID: <jlg35j6gh7w.fsf@redhat.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; boundary="=-=-=";
  micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -21
 X-Spam_score: -2.2
 X-Spam_bar: --
 X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -88,38 +88,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Mar 2022 15:45:00 -0000
+X-List-Received-Date: Fri, 25 Mar 2022 15:55:20 -0000
 
 --=-=-=
 Content-Type: text/plain
 
 Glenn Washburn <development@efficientek.com> writes:
 
-> Gnulib does not define abort(), but expects it to be defined, usually by a
-> libc implementation. However, GRUB has no libc and does not have an abort()
-> function. Until recently GRUB had patched out abort() in gnulib, effectively
-> making it a noop. This changed with a recent update of the version of gnulib
-> GRUB uses to be a compiler defined trap. While this is fine for user space
-> code where the kernel can be expected to cleanup after a process when this
-> happens, the firmware may not be good at doing this.
->
-> GRUB does have a grub_abort(), with the same function signature that can be
-> used instead. So instead define gnulib's abort() implementation to be
-> grub_abort(). This provides consistency of behavior regardless of whether
-> the abort happens in gnulib code or in GRUB code.
->
-> Because we want to avoid patching gnulib again and gnulib expects that
-> abort(), now grub_abort(), is defined externally, we must provide a
-> prototype in the config.h. This is complicated by the fact that config.h
-> is included in many GRUB compilation units as well as grub/misc.h which
-> already declares grub_abort(). A macro, GNULIB, is provided only to
-> compilation units using gnulib code, so that the grub_abort() prototype
-> is only included in those compilation units where it is lacking.
+> Autoconf will set a default CFLAGS of "-g -O2" if CFLAGS is not set. CFLAGS
+> was defaulted to "" early in configure to prevent this. Apparently something
+> changed in autoconf and now AC_USE_SYSTEM_EXTENSIONS, which is before the
+> default setting of CFLAGS, will pull in this check. Move the default
+> setting of CFLAGS to before this so that if will see CFLAGS as set and not
+> give it a default.
 
-This approach is nice.
+This is a result of ad9ccf660013c208077b1e983d6c824df25ed1cf
+("configure: Fix various new autotools warnings"), which hoisted
+AC_USE_SYSTEM_EXTENSIONS to avoid a new warning (slightly too far, it
+seems).
 
-> Also, export grub_abort() so that it can now be used within modules.
->
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 
 Reviewed-by: Robbie Harwood <rharwood@redhat.com>
@@ -132,20 +119,20 @@ Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmI942oUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEJgtw//eFgwBgAwIHlgM6w6zaahqgfM7lu3
-29Sr2KJEKCrR19tkyk8C26kPrqksM0rCzX3HiJJObMLB/1aqv37PLEmf2LU2x2Dh
-U6VzX4pTDQi5oOWaIbZbPFzrYoeOzoGmgLrxDTDf0Ve6OEdc8IE1bmEW5cRROv20
-be+BILd+wnhXTKGXgiLm/OJLvhwz6OGZBvimac7Z7PoVckb2Q2Md/ycEAQAs0ug8
-GTnEeZykXuYm7VBNcIenx5aShGiwaHeF0DAoS33FierBDxnO9rOOwZRe+Q057y4F
-adl0UQ0hd2qAhsC8CCJiMyk91swynOtvbJrjqVuHiQFBfBlTm/fLjWwfpKSbNEil
-gQpNg3/i5IpamS1RQErgEcqPxW6BDVfUiuaFa4HTSLQWyRaTI73sgZyls0Yy/iM5
-yfQEFJQfSYzcP01Ft+QNsfIHfKjRxsGyCtE5SI8XWmeQPALPSK4qxfNoG6q5C+iW
-38EBFfPTy+KxMMnvYkYxTofDzY6uZn3vzo8tSeUFMBSp7dFC6h3CVoDA5Eviqca7
-KRfPhdLGEOjU2CWFDCPhpTKsJeJM6BnohJF8pyWuntvc2J9Ch/ilFWPSZ/D+sSCQ
-iQruY8c0bOjNqIt6G4LNzZ9sjJHSrOvzGCTSgOBtVCSIbMjFuv/0sEgjTNnVpWER
-3OtR4QW71DbPmjA=
-=GcKs
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmI95dMUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEKqTQ/9FSysC0sggpiW5t1FaHRmX+7oqBbb
+r9SHNaVqbcFgvyzBcDv1dx0YHJ22Ztvc0qAra+h46NYHZAG9mIGO3aecFj1Zj0M6
+GtyFRikKWCzJqA3wp13p8UlRpwbLs9I2vqcX8KaVICKyYUHfy41w/MFgE0nGWmId
+lrEGUbrC93J9E6X5aJ3WPaN2Zuj0WM6c0Sw4qGcKDWQRUmMwDGGSuxbOFYUr70aD
+/keJZq+0Ghhlhf0gojPc5Wc9a+cSg7nF3Qz7vXHS0QbCeluT+RtEL9RdtVdop/2r
+YWHW7hVXbb+ysffDad0g8B0fJOqdNjmfVpBBBXavgWpTU0AR4htIiJ6Koz1d4x/T
+zuLRQV7E0ltvefc0XinOB5zrVB5Mv05WsSvmZYCJqN8IEH3nqfBGooM/amiaH8Uh
+qUCZbdHmb7PcCfJ/QS0faoZduKUAzpH/L9P01cgFgd/Yymhvl4bs62XFaBQtYhV4
+lCqz3nWsj2LJLV+og73yrL0iRpPCPUotvPs19VJqR9l9BOyu5hzktY1b4lHSPSEJ
+HYu4QN8JyyCB+6ZYayIV3lgShx9Br1vo22VTE/tePHRKC+/45iaYUG5fSb4lvXYS
+RKFeJL5tG+ZXivwvPcxZv8zqeYVGAFbwFBvE2K7kvKGB/idCXqoQA8HUI/QZjJbw
+wMC8jh/7tgZ+eWg=
+=GU+V
 -----END PGP SIGNATURE-----
 --=-=-=--
 
