@@ -1,34 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nYT3o-0001pY-AP
+	id 1nYT3o-0001po-FT
 	for mharc-grub-devel@gnu.org; Sun, 27 Mar 2022 09:36:00 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:48154)
+Received: from eggs.gnu.org ([209.51.188.92]:48178)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1nYT3h-0001lZ-6q
- for grub-devel@gnu.org; Sun, 27 Mar 2022 09:35:53 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:40092 helo=loongson.cn)
+ id 1nYT3j-0001m2-4A
+ for grub-devel@gnu.org; Sun, 27 Mar 2022 09:35:55 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:40130 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1nYT3e-0005yW-4F
- for grub-devel@gnu.org; Sun, 27 Mar 2022 09:35:52 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1nYT3g-0005yf-Pl
+ for grub-devel@gnu.org; Sun, 27 Mar 2022 09:35:54 -0400
 Received: from loongson-pc.loongson.cn (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxSswqaEBifLYQAA--.17446S2; 
- Sun, 27 Mar 2022 21:35:38 +0800 (CST)
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxSswqaEBifLYQAA--.17446S4; 
+ Sun, 27 Mar 2022 21:35:50 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
-Cc: git@xen0n.name,
-	Xiaotian Wu <wuxiaotian@loongson.cn>
-Subject: [PATCH v3 0/8] Add support for LoongArch
-Date: Sun, 27 Mar 2022 21:35:05 +0800
-Message-Id: <20220327133513.22642-1-wuxiaotian@loongson.cn>
+Cc: git@xen0n.name, Xiaotian Wu <wuxiaotian@loongson.cn>,
+ Zhou Yang <zhouyang@loongson.cn>
+Subject: [PATCH v3 2/8] Add LoongArch definitions
+Date: Sun, 27 Mar 2022 21:35:07 +0800
+Message-Id: <20220327133513.22642-3-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20220327133513.22642-1-wuxiaotian@loongson.cn>
+References: <20220327133513.22642-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf9AxSswqaEBifLYQAA--.17446S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGFy7uFyfXF1UAFW8XF4fZrb_yoW5uFW3pr
- W5uF1fKr4UGry7Aws3JasxXF13AFWxuFy3W3Wagr1UCry7tr18ZF45XF1avay3Z3y7Kryj
- grn7K3W8W3ZrXaDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: AQAAf9AxSswqaEBifLYQAA--.17446S4
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF4kJFWkCryxXF17WFy5XFb_yoW8WFyxpr
+ nrZFyrta1jkFs7u3WaqFn5t3W3XFy0vFWUJrWUXw48ta1DJ34xCw13Ww43KayUWrZYk34f
+ X39Yqw15GasrXrDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQASCF3QvPDxCwACsi
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQASCF3QvPDyLQAAsF
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -48,92 +50,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Mar 2022 13:35:54 -0000
+X-List-Received-Date: Sun, 27 Mar 2022 13:35:55 -0000
 
-LoongArch is a new Loongson 3A5000 CPU instruction set, you can read
-documents[1] or visit the development community[2] to get more information.
+Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
+---
+ include/grub/elf.h | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-[1]: https://loongson.github.io/LoongArch-Documentation/README-EN.html
-[2]: https://github.com/loongson
-
-This patch series will add the basic support for LoongArch architecture, it can
-compile on LoongArch and display the GRUB UI.
-
-Please review the patches, thank you.
-
-v1->v2:
-- rebase on the last commit.
-- fix some errors.
-- change the year to 2022 for the new files.
-
-v2->v3:
-- based on the last commit.
-- add a comment to setjmp.S
-- complete LoongArch support for grub-mkrescue
-
-Xiaotian Wu (8):
-  PE: Add LoongArch definitions
-  Add LoongArch definitions
-  LoongArch: Add setjmp implementation
-  LoongArch: Add early startup code
-  LoongArch: Add stubs for Linux loading commands
-  LoongArch: Add awareness for LoongArch relocations
-  LoongArch: Add auxiliary files
-  LoongArch: Add to build system
-
- Makefile.util.def                        |   1 +
- conf/Makefile.common                     |   3 +
- configure.ac                             |   7 +
- gentpl.py                                |  25 +--
- grub-core/Makefile.am                    |   6 +
- grub-core/Makefile.core.def              |  15 ++
- grub-core/kern/dl.c                      |   9 +-
- grub-core/kern/efi/mm.c                  |   3 +-
- grub-core/kern/loongarch64/cache.c       |  39 +++++
- grub-core/kern/loongarch64/cache_flush.S |  33 ++++
- grub-core/kern/loongarch64/dl.c          | 102 ++++++++++++
- grub-core/kern/loongarch64/dl_helper.c   | 198 +++++++++++++++++++++++
- grub-core/kern/loongarch64/efi/init.c    |  77 +++++++++
- grub-core/kern/loongarch64/efi/startup.S |  34 ++++
- grub-core/lib/efi/halt.c                 |   2 +-
- grub-core/lib/loongarch64/setjmp.S       |  69 ++++++++
- grub-core/lib/setjmp.S                   |   2 +
- grub-core/loader/loongarch64/linux.c     |  59 +++++++
- include/grub/dl.h                        |   1 +
- include/grub/efi/api.h                   |   2 +-
- include/grub/efi/efi.h                   |   2 +-
- include/grub/efi/pe32.h                  |  36 +++--
- include/grub/elf.h                       |  23 +++
- include/grub/loongarch64/efi/memory.h    |  24 +++
- include/grub/loongarch64/linux.h         |  31 ++++
- include/grub/loongarch64/reloc.h         | 107 ++++++++++++
- include/grub/loongarch64/setjmp.h        |  27 ++++
- include/grub/loongarch64/time.h          |  28 ++++
- include/grub/loongarch64/types.h         |  34 ++++
- include/grub/util/install.h              |   1 +
- util/grub-install-common.c               |  49 +++---
- util/grub-install.c                      |  16 ++
- util/grub-mkimagexx.c                    |  77 +++++++++
- util/grub-mknetdir.c                     |   1 +
- util/grub-mkrescue.c                     |   8 +
- util/grub-module-verifier.c              |  26 +++
- util/mkimage.c                           |  16 ++
- 37 files changed, 1134 insertions(+), 59 deletions(-)
- create mode 100644 grub-core/kern/loongarch64/cache.c
- create mode 100644 grub-core/kern/loongarch64/cache_flush.S
- create mode 100644 grub-core/kern/loongarch64/dl.c
- create mode 100644 grub-core/kern/loongarch64/dl_helper.c
- create mode 100644 grub-core/kern/loongarch64/efi/init.c
- create mode 100644 grub-core/kern/loongarch64/efi/startup.S
- create mode 100644 grub-core/lib/loongarch64/setjmp.S
- create mode 100644 grub-core/loader/loongarch64/linux.c
- create mode 100644 include/grub/loongarch64/efi/memory.h
- create mode 100644 include/grub/loongarch64/linux.h
- create mode 100644 include/grub/loongarch64/reloc.h
- create mode 100644 include/grub/loongarch64/setjmp.h
- create mode 100644 include/grub/loongarch64/time.h
- create mode 100644 include/grub/loongarch64/types.h
-
+diff --git a/include/grub/elf.h b/include/grub/elf.h
+index c478933ee..1c8d4f5d5 100644
+--- a/include/grub/elf.h
++++ b/include/grub/elf.h
+@@ -248,6 +248,7 @@ typedef struct
+ #define EM_NUM		95
+ #define EM_AARCH64	183		/* ARM 64-bit architecture */
+ #define EM_RISCV	243		/* RISC-V */
++#define EM_LOONGARCH	258		/* LoongArch */
+ 
+ /* If it is necessary to assign new unofficial EM_* values, please
+    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
+@@ -2531,6 +2532,28 @@ typedef Elf32_Addr Elf32_Conflict;
+ #define R_RISCV_SET32           56
+ #define R_RISCV_32_PCREL        57
+ 
++/* LoongArch relocations */
++#define R_LARCH_NONE			      0
++#define R_LARCH_64			      2
++#define R_LARCH_MARK_LA			      20
++#define R_LARCH_SOP_PUSH_PCREL		      22
++#define R_LARCH_SOP_PUSH_ABSOLUTE	      23
++#define R_LARCH_SOP_PUSH_PLT_PCREL	      29
++#define R_LARCH_SOP_SUB			      32
++#define R_LARCH_SOP_SL			      33
++#define R_LARCH_SOP_SR			      34
++#define R_LARCH_SOP_ADD			      35
++#define R_LARCH_SOP_AND			      36
++#define R_LARCH_SOP_IF_ELSE		      37
++#define R_LARCH_SOP_POP_32_S_10_5	      38
++#define R_LARCH_SOP_POP_32_U_10_12	      39
++#define R_LARCH_SOP_POP_32_S_10_12	      40
++#define R_LARCH_SOP_POP_32_S_10_16	      41
++#define R_LARCH_SOP_POP_32_S_10_16_S2	      42
++#define R_LARCH_SOP_POP_32_S_5_20	      43
++#define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
++#define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
++
+ #ifdef GRUB_TARGET_WORDSIZE
+ #if GRUB_TARGET_WORDSIZE == 32
+ 
 -- 
 2.20.1
 
