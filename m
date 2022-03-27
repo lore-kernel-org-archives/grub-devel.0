@@ -1,77 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nYMrt-00035j-04
-	for mharc-grub-devel@gnu.org; Sun, 27 Mar 2022 02:59:17 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:55022)
+	id 1nYT3o-0001pY-AP
+	for mharc-grub-devel@gnu.org; Sun, 27 Mar 2022 09:36:00 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:48154)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1nYMrr-00035a-LT
- for grub-devel@gnu.org; Sun, 27 Mar 2022 02:59:15 -0400
-Received: from [2a00:1450:4864:20::12a] (port=40773
- helo=mail-lf1-x12a.google.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1nYMrp-0006AM-RU
- for grub-devel@gnu.org; Sun, 27 Mar 2022 02:59:15 -0400
-Received: by mail-lf1-x12a.google.com with SMTP id t25so19850999lfg.7
- for <grub-devel@gnu.org>; Sat, 26 Mar 2022 23:59:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=date:from:to:subject:message-id:mail-followup-to:references
- :mime-version:content-disposition:in-reply-to;
- bh=CfEuHZxiWUlvQq82B7UyXX4vu82Vk/81Wdykt67gln4=;
- b=cSvA6c0/Bq6Fury2IxjmkduDLsxfnWLVSLT3ai01/KG07X2RQywkBp3ElGtVqVVtnm
- apGjY43sK4BLQOLxpA9kwAWWCfCpqSCFpBC/WXsdFTgI5CDmtM9QXRIbJ3pqPMjcaZ6j
- Guv+7H6Hq1SzxvcYMNPWRXLqxGIlG8po3EviJqCotykAU/R9YHP9temrnsXvnisFHftH
- Mg9HxWJZP8KdXv1w79MXSsKH0QLTPgolatJ0C4bixX6ZZNcruxhP+LKddiVIYuAjNRjq
- BaUXSZ2xCQ/owE4GrXsx9stcRlnYiO6FDW/N7aVSICzr/Kh+Qi7FQJ9sNSsB5MF0mR2L
- Y8Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:subject:message-id:mail-followup-to
- :references:mime-version:content-disposition:in-reply-to;
- bh=CfEuHZxiWUlvQq82B7UyXX4vu82Vk/81Wdykt67gln4=;
- b=qY9QKZEksko/xc78LY653fvPP+PmBzflkuyYkqiBJTcMkfYi7JA8yvL/EOKJZAvUMH
- z++MDj9PxcIazHY2OXrJZ0tECo5d5En0W/YYNVoLILaP/H8J+pT8zyGJoEDXXuJBzwUG
- c92w35U6rN56LUenxsC3GhXdePoKgoBrFDZqTFwBWYK5kfh3+AhFG9833JHVRX7BgKmb
- 189x4SnagNm2K7rr7n11LukiQb0OjmqDDsb6LDUSieDcIjM1r5spYjwi4lks4VLjDO/C
- TAgW5HeRldMZvqbACQN048cuQ05XVmJteO7sGjHdrJZoPNUMbYevIotL1hyNVlAIUS55
- eV+A==
-X-Gm-Message-State: AOAM5312uf9TijFyb+Dkt+gXCX1j8xb8h6hnFhUNPY54MTkzLhznIeXy
- vrPkLsuMBt1HVO5rZaiA5su0JL6xENk=
-X-Google-Smtp-Source: ABdhPJx179pIDodw6fmHSWc+yHJQb85J9tHvbUm12rHNDUvDGSiAb1gvF8K8FNZI04521yoPz0wP9A==
-X-Received: by 2002:a05:6512:108b:b0:44a:7147:9861 with SMTP id
- j11-20020a056512108b00b0044a71479861mr9254335lfg.228.1648364351448; 
- Sat, 26 Mar 2022 23:59:11 -0700 (PDT)
-Received: from dj3ntoo (229.sub-72-104-162.myvzw.com. [72.104.162.229])
- by smtp.gmail.com with ESMTPSA id
- g36-20020a0565123ba400b0044a2a1ccd99sm1278527lfv.20.2022.03.26.23.59.09
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Mar 2022 23:59:11 -0700 (PDT)
-Date: Sun, 27 Mar 2022 01:59:06 -0500
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1nYT3h-0001lZ-6q
+ for grub-devel@gnu.org; Sun, 27 Mar 2022 09:35:53 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:40092 helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1nYT3e-0005yW-4F
+ for grub-devel@gnu.org; Sun, 27 Mar 2022 09:35:52 -0400
+Received: from loongson-pc.loongson.cn (unknown [192.168.200.1])
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxSswqaEBifLYQAA--.17446S2; 
+ Sun, 27 Mar 2022 21:35:38 +0800 (CST)
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] util/grub.d/10_linux: Improve initramfs detection
-Message-ID: <YkALOu1Tb9zn5Fsh@dj3ntoo>
-Mail-Followup-To: grub-devel@gnu.org
-References: <YjK3X5RtRbPEjdyZ@dj3ntoo>
- <20220324171125.eisebh3aarqjhlph@tomti.i.net-space.pl>
+Cc: git@xen0n.name,
+	Xiaotian Wu <wuxiaotian@loongson.cn>
+Subject: [PATCH v3 0/8] Add support for LoongArch
+Date: Sun, 27 Mar 2022 21:35:05 +0800
+Message-Id: <20220327133513.22642-1-wuxiaotian@loongson.cn>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="xu32tM3RJ7zCvQsf"
-Content-Disposition: inline
-In-Reply-To: <20220324171125.eisebh3aarqjhlph@tomti.i.net-space.pl>
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::12a
- (failed)
-Received-SPF: pass client-ip=2a00:1450:4864:20::12a;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-lf1-x12a.google.com
-X-Spam_score_int: -6
-X-Spam_score: -0.7
-X-Spam_bar: /
-X-Spam_report: (-0.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: AQAAf9AxSswqaEBifLYQAA--.17446S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGFy7uFyfXF1UAFW8XF4fZrb_yoW5uFW3pr
+ W5uF1fKr4UGry7Aws3JasxXF13AFWxuFy3W3Wagr1UCry7tr18ZF45XF1avay3Z3y7Kryj
+ grn7K3W8W3ZrXaDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQASCF3QvPDxCwACsi
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -84,110 +48,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Mar 2022 06:59:15 -0000
+X-List-Received-Date: Sun, 27 Mar 2022 13:35:54 -0000
 
+LoongArch is a new Loongson 3A5000 CPU instruction set, you can read
+documents[1] or visit the development community[2] to get more information.
 
---xu32tM3RJ7zCvQsf
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+[1]: https://loongson.github.io/LoongArch-Documentation/README-EN.html
+[2]: https://github.com/loongson
 
-On Thu, Mar 24, 2022 at 06:11:25PM +0100, Daniel Kiper wrote:
-> On Wed, Mar 16, 2022 at 11:21:51PM -0500, Oskari Pirhonen wrote:
-> > Prefer using a *.old initramfs for *.old kernels if it exists. Otherwise
-> > look for an initramfs without the suffix.
-> >
-> > Also add detection for initramfs of the form *.img.old. For example,
-> > Gentoo's sys-kernel/genkernel installs it as initramfs-*.img and moves
-> > any existing one to initramfs-*.img.old.
-> >
-> > Signed-off-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-> > ---
-> >  util/grub.d/10_linux.in | 41 ++++++++++++++++++++++++++++-------------
->=20
-> You should update the util/grub.d/20_linux_xen.in too.
+This patch series will add the basic support for LoongArch architecture, it can
+compile on LoongArch and display the GRUB UI.
 
-Good point.
+Please review the patches, thank you.
 
->=20
-> >  1 file changed, 28 insertions(+), 13 deletions(-)
-> >
-> > diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-> > index ca068038e..4a666c317 100644
-> > --- a/util/grub.d/10_linux.in
-> > +++ b/util/grub.d/10_linux.in
-> > @@ -215,19 +215,34 @@ while [ "x$list" !=3D "x" ] ; do
-> >    done
-> >
-> >    initrd_real=3D
-> > -  for i in "initrd.img-${version}" "initrd-${version}.img" "initrd-${v=
-ersion}.gz" \
-> > -	   "initrd-${version}" "initramfs-${version}.img" \
-> > -	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
-> > -	   "initrd-${alt_version}" "initramfs-${alt_version}.img" \
-> > -	   "initramfs-genkernel-${version}" \
-> > -	   "initramfs-genkernel-${alt_version}" \
-> > -	   "initramfs-genkernel-${GENKERNEL_ARCH}-${version}" \
-> > -	   "initramfs-genkernel-${GENKERNEL_ARCH}-${alt_version}"; do
-> > -    if test -e "${dirname}/${i}" ; then
-> > -      initrd_real=3D"${i}"
-> > -      break
-> > -    fi
-> > -  done
-> > +  # Prefer to match *.old kernel with *.old initramfs if it exists
-> > +  if [ "${alt_version}" !=3D "${version}" ]; then
-> > +    for i in "initrd.img-${version}" "initrd-${version}.img" \
-> > +          "initrd-${alt_version}.img.old" "initrd-${version}.gz" \
-> > +          "initrd-${alt_version}.gz.old" "initrd-${version}" \
->=20
-> Why do you change order of images in comparison to the original above?
-> I think it should be more or less *${version} *${alt_version}.img.old
-> *${alt_version}.gz.old *${alt_version} and so on...
+v1->v2:
+- rebase on the last commit.
+- fix some errors.
+- change the year to 2022 for the new files.
 
-I reordered it slightly, but tried to keep it the same in spirit. I can
-rework this though and submit a v2 including 20_linux_xen in it too.
+v2->v3:
+- based on the last commit.
+- add a comment to setjmp.S
+- complete LoongArch support for grub-mkrescue
 
->=20
-> > +          "initramfs-${version}.img" "initramfs-${alt_version}.img.old=
-" \
-> > +          "initramfs-genkernel-${version}" \
-> > +          "initramfs-genkernel-${GENKERNEL_ARCH}-${version}"; do
-> > +      if test -e "${dirname}/${i}" ; then
-> > +        initrd_real=3D"${i}"
-> > +        break
-> > +      fi
-> > +    done
-> > +  fi
-> > +
-> > +  # alt_version =3D=3D version or *.old initramfs not found
-> > +  # use alt_version to handle both cases at once
-> > +  if [ -z "${initrd_real}" ]; then
-> > +    for i in "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
-> > +          "initrd-${alt_version}.gz" "initrd-${alt_version}" \
-> > +          "initramfs-${alt_version}.img" "initramfs-genkernel-${alt_ve=
-rsion}" \
-> > +          "initramfs-genkernel-${GENKERNEL_ARCH}-${alt_version}"; do
-> > +      if test -e "${dirname}/${i}" ; then
-> > +        initrd_real=3D"${i}"
-> > +        break
-> > +      fi
-> > +    done
-> > +  fi
->=20
-> Daniel
+Xiaotian Wu (8):
+  PE: Add LoongArch definitions
+  Add LoongArch definitions
+  LoongArch: Add setjmp implementation
+  LoongArch: Add early startup code
+  LoongArch: Add stubs for Linux loading commands
+  LoongArch: Add awareness for LoongArch relocations
+  LoongArch: Add auxiliary files
+  LoongArch: Add to build system
 
-- Oskari
+ Makefile.util.def                        |   1 +
+ conf/Makefile.common                     |   3 +
+ configure.ac                             |   7 +
+ gentpl.py                                |  25 +--
+ grub-core/Makefile.am                    |   6 +
+ grub-core/Makefile.core.def              |  15 ++
+ grub-core/kern/dl.c                      |   9 +-
+ grub-core/kern/efi/mm.c                  |   3 +-
+ grub-core/kern/loongarch64/cache.c       |  39 +++++
+ grub-core/kern/loongarch64/cache_flush.S |  33 ++++
+ grub-core/kern/loongarch64/dl.c          | 102 ++++++++++++
+ grub-core/kern/loongarch64/dl_helper.c   | 198 +++++++++++++++++++++++
+ grub-core/kern/loongarch64/efi/init.c    |  77 +++++++++
+ grub-core/kern/loongarch64/efi/startup.S |  34 ++++
+ grub-core/lib/efi/halt.c                 |   2 +-
+ grub-core/lib/loongarch64/setjmp.S       |  69 ++++++++
+ grub-core/lib/setjmp.S                   |   2 +
+ grub-core/loader/loongarch64/linux.c     |  59 +++++++
+ include/grub/dl.h                        |   1 +
+ include/grub/efi/api.h                   |   2 +-
+ include/grub/efi/efi.h                   |   2 +-
+ include/grub/efi/pe32.h                  |  36 +++--
+ include/grub/elf.h                       |  23 +++
+ include/grub/loongarch64/efi/memory.h    |  24 +++
+ include/grub/loongarch64/linux.h         |  31 ++++
+ include/grub/loongarch64/reloc.h         | 107 ++++++++++++
+ include/grub/loongarch64/setjmp.h        |  27 ++++
+ include/grub/loongarch64/time.h          |  28 ++++
+ include/grub/loongarch64/types.h         |  34 ++++
+ include/grub/util/install.h              |   1 +
+ util/grub-install-common.c               |  49 +++---
+ util/grub-install.c                      |  16 ++
+ util/grub-mkimagexx.c                    |  77 +++++++++
+ util/grub-mknetdir.c                     |   1 +
+ util/grub-mkrescue.c                     |   8 +
+ util/grub-module-verifier.c              |  26 +++
+ util/mkimage.c                           |  16 ++
+ 37 files changed, 1134 insertions(+), 59 deletions(-)
+ create mode 100644 grub-core/kern/loongarch64/cache.c
+ create mode 100644 grub-core/kern/loongarch64/cache_flush.S
+ create mode 100644 grub-core/kern/loongarch64/dl.c
+ create mode 100644 grub-core/kern/loongarch64/dl_helper.c
+ create mode 100644 grub-core/kern/loongarch64/efi/init.c
+ create mode 100644 grub-core/kern/loongarch64/efi/startup.S
+ create mode 100644 grub-core/lib/loongarch64/setjmp.S
+ create mode 100644 grub-core/loader/loongarch64/linux.c
+ create mode 100644 include/grub/loongarch64/efi/memory.h
+ create mode 100644 include/grub/loongarch64/linux.h
+ create mode 100644 include/grub/loongarch64/reloc.h
+ create mode 100644 include/grub/loongarch64/setjmp.h
+ create mode 100644 include/grub/loongarch64/time.h
+ create mode 100644 include/grub/loongarch64/types.h
 
---xu32tM3RJ7zCvQsf
-Content-Type: application/pgp-signature; name="signature.asc"
+-- 
+2.20.1
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCYkALMwAKCRCp8he9GGIf
-EcOnAQDSNHWh0cujSRmIo5LZuKrj+wVZayw5LeCtZPBka9E7uwD/fBXpFTvPwGJa
-daEabgphgxZhVg17x6SGu+yLJt9L9QQ=
-=a+Nt
------END PGP SIGNATURE-----
-
---xu32tM3RJ7zCvQsf--
 
