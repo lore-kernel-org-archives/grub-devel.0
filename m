@@ -1,69 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nXt2o-000767-4k
-	for mharc-grub-devel@gnu.org; Fri, 25 Mar 2022 19:08:34 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:44018)
+	id 1nYMrt-00035j-04
+	for mharc-grub-devel@gnu.org; Sun, 27 Mar 2022 02:59:17 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:55022)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
- id 1nXt2m-00075o-Q4
- for grub-devel@gnu.org; Fri, 25 Mar 2022 19:08:32 -0400
-Received: from [2a00:1450:4864:20::22f] (port=38522
- helo=mail-lj1-x22f.google.com)
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1nYMrr-00035a-LT
+ for grub-devel@gnu.org; Sun, 27 Mar 2022 02:59:15 -0400
+Received: from [2a00:1450:4864:20::12a] (port=40773
+ helo=mail-lf1-x12a.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
- id 1nXt2k-00039k-UN
- for grub-devel@gnu.org; Fri, 25 Mar 2022 19:08:32 -0400
-Received: by mail-lj1-x22f.google.com with SMTP id s25so12125483lji.5
- for <grub-devel@gnu.org>; Fri, 25 Mar 2022 16:08:29 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=colorremedies-com.20210112.gappssmtp.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=D/axpnOrMsG0ynbatFGgo3GfggSbhSQE0DLqaFBu4BU=;
- b=lPzMVVdv4LBsTJOqwF1uzeXx0KhgybK3HnOsJGBN5k8pVM69KHmQ/f0cJfpqov04F0
- yIxe24H9NrO4bSCX96N0OPqw++Gp09tTyGeKgmcpg+ULntNIQ277/oMaTQkumkg8AVpE
- CVvx8vOlDz6sArJUcJJ4PprQ5pd9vemooXyMbT2EoZA8+CIwgEbtzqkuGWkpDdOXt9hw
- 6Oy04KRqMfSXjQq/t/5Krog4ScLv9M6zYabRg8thx8Vz3AzM3laO40hhUcy51Cc1z7fb
- hlnemZN8/tQamvEoxFtLtMD6Og4ie40Jv+ndxBH8uw/1lK/UERrux9Gql8vlq10ZYR7N
- oS7A==
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1nYMrp-0006AM-RU
+ for grub-devel@gnu.org; Sun, 27 Mar 2022 02:59:15 -0400
+Received: by mail-lf1-x12a.google.com with SMTP id t25so19850999lfg.7
+ for <grub-devel@gnu.org>; Sat, 26 Mar 2022 23:59:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=date:from:to:subject:message-id:mail-followup-to:references
+ :mime-version:content-disposition:in-reply-to;
+ bh=CfEuHZxiWUlvQq82B7UyXX4vu82Vk/81Wdykt67gln4=;
+ b=cSvA6c0/Bq6Fury2IxjmkduDLsxfnWLVSLT3ai01/KG07X2RQywkBp3ElGtVqVVtnm
+ apGjY43sK4BLQOLxpA9kwAWWCfCpqSCFpBC/WXsdFTgI5CDmtM9QXRIbJ3pqPMjcaZ6j
+ Guv+7H6Hq1SzxvcYMNPWRXLqxGIlG8po3EviJqCotykAU/R9YHP9temrnsXvnisFHftH
+ Mg9HxWJZP8KdXv1w79MXSsKH0QLTPgolatJ0C4bixX6ZZNcruxhP+LKddiVIYuAjNRjq
+ BaUXSZ2xCQ/owE4GrXsx9stcRlnYiO6FDW/N7aVSICzr/Kh+Qi7FQJ9sNSsB5MF0mR2L
+ Y8Lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=D/axpnOrMsG0ynbatFGgo3GfggSbhSQE0DLqaFBu4BU=;
- b=bgl0kmUuTmXaWmI6PPniKKAP8q//4PqkyqunYQ/UFaD65ZhO2sjO5mwgqqjmuAPr4V
- eup8ux7/p/49mM3yenIwc1hWYC2K41XFMvth0ZGuFhu9zClcHnSXyPTzjetEXmDQu/kx
- fi9VEdbUvgRZcUfwxZcw2crfPfsziEDcmmIV0kp9qY40l5p2C9anZGL/Bc2kEAvkVDpq
- T2vt8NoAqFnJAoVUPOUhc9bnsM984R4rShyrJPfjadwk0LqCHNguqJLtc4Vz6C3vlZSF
- fbQ8ZlGhJPaG3OtI4MFp6I1xlWZsbdzqg5LQgmWJKNWPnP7fcOSWvLaUctgUmUjNj+o7
- UY8Q==
-X-Gm-Message-State: AOAM530n9lqW6tsxWmwH/1jm8LHqE8SOqz4UYhlXZ1+tqFyZ0Z0rOjlr
- IBQXzV7xrLIbiNKrSU5Yz06VfCK9GkbBIkGDPVuzPw==
-X-Google-Smtp-Source: ABdhPJzPbCbuyY79wM7lZOpA8LmQ4ZwCgnnRjUNvKxnt3BBrZ02nOE0+ab5kWHUo6brnJaToxVTg8kihYr1bW1Y5+xA=
-X-Received: by 2002:a2e:bf22:0:b0:247:da0b:e091 with SMTP id
- c34-20020a2ebf22000000b00247da0be091mr9851642ljr.489.1648249707596; Fri, 25
- Mar 2022 16:08:27 -0700 (PDT)
+ h=x-gm-message-state:date:from:to:subject:message-id:mail-followup-to
+ :references:mime-version:content-disposition:in-reply-to;
+ bh=CfEuHZxiWUlvQq82B7UyXX4vu82Vk/81Wdykt67gln4=;
+ b=qY9QKZEksko/xc78LY653fvPP+PmBzflkuyYkqiBJTcMkfYi7JA8yvL/EOKJZAvUMH
+ z++MDj9PxcIazHY2OXrJZ0tECo5d5En0W/YYNVoLILaP/H8J+pT8zyGJoEDXXuJBzwUG
+ c92w35U6rN56LUenxsC3GhXdePoKgoBrFDZqTFwBWYK5kfh3+AhFG9833JHVRX7BgKmb
+ 189x4SnagNm2K7rr7n11LukiQb0OjmqDDsb6LDUSieDcIjM1r5spYjwi4lks4VLjDO/C
+ TAgW5HeRldMZvqbACQN048cuQ05XVmJteO7sGjHdrJZoPNUMbYevIotL1hyNVlAIUS55
+ eV+A==
+X-Gm-Message-State: AOAM5312uf9TijFyb+Dkt+gXCX1j8xb8h6hnFhUNPY54MTkzLhznIeXy
+ vrPkLsuMBt1HVO5rZaiA5su0JL6xENk=
+X-Google-Smtp-Source: ABdhPJx179pIDodw6fmHSWc+yHJQb85J9tHvbUm12rHNDUvDGSiAb1gvF8K8FNZI04521yoPz0wP9A==
+X-Received: by 2002:a05:6512:108b:b0:44a:7147:9861 with SMTP id
+ j11-20020a056512108b00b0044a71479861mr9254335lfg.228.1648364351448; 
+ Sat, 26 Mar 2022 23:59:11 -0700 (PDT)
+Received: from dj3ntoo (229.sub-72-104-162.myvzw.com. [72.104.162.229])
+ by smtp.gmail.com with ESMTPSA id
+ g36-20020a0565123ba400b0044a2a1ccd99sm1278527lfv.20.2022.03.26.23.59.09
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 26 Mar 2022 23:59:11 -0700 (PDT)
+Date: Sun, 27 Mar 2022 01:59:06 -0500
+From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] util/grub.d/10_linux: Improve initramfs detection
+Message-ID: <YkALOu1Tb9zn5Fsh@dj3ntoo>
+Mail-Followup-To: grub-devel@gnu.org
+References: <YjK3X5RtRbPEjdyZ@dj3ntoo>
+ <20220324171125.eisebh3aarqjhlph@tomti.i.net-space.pl>
 MIME-Version: 1.0
-References: <CAJCQCtQFFYgrNy2yO8b3qm0F0cvKsUjojhz00GwmYeCABmEkfw@mail.gmail.com>
- <CAJCQCtTRRxu+WWv_6KXXDhO-tzW27Tc+09fi0ocPEaG-wRd+wg@mail.gmail.com>
- <CAEaD8JPum1h2bFVZrVrRykUetCAtc9bLW3N9m1Q2Q_G_0kt8oQ@mail.gmail.com>
- <CAJCQCtQzK-3U+EgOvGKyJD0Qwi4aCLxwFyYbZswuerX5V0fKUA@mail.gmail.com>
-In-Reply-To: <CAJCQCtQzK-3U+EgOvGKyJD0Qwi4aCLxwFyYbZswuerX5V0fKUA@mail.gmail.com>
-From: Chris Murphy <lists@colorremedies.com>
-Date: Fri, 25 Mar 2022 17:08:11 -0600
-Message-ID: <CAJCQCtSOg-1JE3TUYiyu1ubVsUO-0sZVUpsd5R7rgyheWd=ovA@mail.gmail.com>
-Subject: Re: How to boot Windows when Bitlocker enabled with key sealed in TPM
-To: Chris Murphy <lists@colorremedies.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::22f
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="xu32tM3RJ7zCvQsf"
+Content-Disposition: inline
+In-Reply-To: <20220324171125.eisebh3aarqjhlph@tomti.i.net-space.pl>
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2a00:1450:4864:20::12a
  (failed)
-Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
- envelope-from=chris@colorremedies.com; helo=mail-lj1-x22f.google.com
-X-Spam_score_int: -4
-X-Spam_score: -0.5
+Received-SPF: pass client-ip=2a00:1450:4864:20::12a;
+ envelope-from=xxc3ncoredxx@gmail.com; helo=mail-lf1-x12a.google.com
+X-Spam_score_int: -6
+X-Spam_score: -0.7
 X-Spam_bar: /
-X-Spam_report: (-0.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+X-Spam_report: (-0.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ PDS_HP_HELO_NORDNS=0.659, RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -77,50 +84,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Mar 2022 23:08:33 -0000
+X-List-Received-Date: Sun, 27 Mar 2022 06:59:15 -0000
 
-On Fri, Mar 25, 2022 at 5:00 PM Chris Murphy <lists@colorremedies.com> wrote:
->
-> On Fri, Mar 25, 2022 at 2:32 PM Vladimir 'phcoder' Serbinenko
-> <phcoder@gmail.com> wrote:
+
+--xu32tM3RJ7zCvQsf
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Thu, Mar 24, 2022 at 06:11:25PM +0100, Daniel Kiper wrote:
+> On Wed, Mar 16, 2022 at 11:21:51PM -0500, Oskari Pirhonen wrote:
+> > Prefer using a *.old initramfs for *.old kernels if it exists. Otherwise
+> > look for an initramfs without the suffix.
 > >
-> > On Fri, Mar 25, 2022 at 9:14 PM Chris Murphy <lists@colorremedies.com> wrote:
-> > >
-> > > For all practical purposes, this is functionally the end to dual boot
-> > > in GRUB, if there is no work around, e.g. bootnext. Is that the
-> > > direction GRUB maintainers want to go in?
-> > Why don't you just update TPM with new values? Then it will get
-> > unsealed when booted through GRUB
->
-> How?
->
-> The key is sealed in the TPM so first we need to get the key in order
-> to (re)seal it with new PCR values. Correct? So we somehow need a way
-> to boot only the Windows bootloader in order for measured boot to
-> unseal the key, and then we'd need to somehow measure
-> shim+grub+windows bootloaders together in order to seal the key with
-> the new values for those three bootloaders used in that sequence. I
-> have no idea if that's practical at all.
->
-> The recovery key is not the one sealed in the TPM, they are separate
-> keys in separate "keyslots".
+> > Also add detection for initramfs of the form *.img.old. For example,
+> > Gentoo's sys-kernel/genkernel installs it as initramfs-*.img and moves
+> > any existing one to initramfs-*.img.old.
+> >
+> > Signed-off-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+> > ---
+> >  util/grub.d/10_linux.in | 41 ++++++++++++++++++++++++++++-------------
+>=20
+> You should update the util/grub.d/20_linux_xen.in too.
 
-The next problem is that when there's a Linux system update the
-updates either shim or grub, the shim+grub+windows bootloader
-measurements have changed and will again fail to unseal the key. It's
-indistinguishable from the system having been compromised. And now you
-get to do a clean install of Windows and Linux to get back to
-functional.
+Good point.
 
-Further, should the user need to reinstall Linux, or even boot Windows
-directly from the firmware's boot manager - they wouldn't be able to.
+>=20
+> >  1 file changed, 28 insertions(+), 13 deletions(-)
+> >
+> > diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+> > index ca068038e..4a666c317 100644
+> > --- a/util/grub.d/10_linux.in
+> > +++ b/util/grub.d/10_linux.in
+> > @@ -215,19 +215,34 @@ while [ "x$list" !=3D "x" ] ; do
+> >    done
+> >
+> >    initrd_real=3D
+> > -  for i in "initrd.img-${version}" "initrd-${version}.img" "initrd-${v=
+ersion}.gz" \
+> > -	   "initrd-${version}" "initramfs-${version}.img" \
+> > -	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
+> > -	   "initrd-${alt_version}" "initramfs-${alt_version}.img" \
+> > -	   "initramfs-genkernel-${version}" \
+> > -	   "initramfs-genkernel-${alt_version}" \
+> > -	   "initramfs-genkernel-${GENKERNEL_ARCH}-${version}" \
+> > -	   "initramfs-genkernel-${GENKERNEL_ARCH}-${alt_version}"; do
+> > -    if test -e "${dirname}/${i}" ; then
+> > -      initrd_real=3D"${i}"
+> > -      break
+> > -    fi
+> > -  done
+> > +  # Prefer to match *.old kernel with *.old initramfs if it exists
+> > +  if [ "${alt_version}" !=3D "${version}" ]; then
+> > +    for i in "initrd.img-${version}" "initrd-${version}.img" \
+> > +          "initrd-${alt_version}.img.old" "initrd-${version}.gz" \
+> > +          "initrd-${alt_version}.gz.old" "initrd-${version}" \
+>=20
+> Why do you change order of images in comparison to the original above?
+> I think it should be more or less *${version} *${alt_version}.img.old
+> *${alt_version}.gz.old *${alt_version} and so on...
 
-This all sounds quite a lot more difficult than GRUB having the
-ability to set a bootnext efi variable, and just reboot - let the
-Windows bootloader handle all of this, and not involve Linux
-bootloaders.
+I reordered it slightly, but tried to keep it the same in spirit. I can
+rework this though and submit a v2 including 20_linux_xen in it too.
 
+>=20
+> > +          "initramfs-${version}.img" "initramfs-${alt_version}.img.old=
+" \
+> > +          "initramfs-genkernel-${version}" \
+> > +          "initramfs-genkernel-${GENKERNEL_ARCH}-${version}"; do
+> > +      if test -e "${dirname}/${i}" ; then
+> > +        initrd_real=3D"${i}"
+> > +        break
+> > +      fi
+> > +    done
+> > +  fi
+> > +
+> > +  # alt_version =3D=3D version or *.old initramfs not found
+> > +  # use alt_version to handle both cases at once
+> > +  if [ -z "${initrd_real}" ]; then
+> > +    for i in "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
+> > +          "initrd-${alt_version}.gz" "initrd-${alt_version}" \
+> > +          "initramfs-${alt_version}.img" "initramfs-genkernel-${alt_ve=
+rsion}" \
+> > +          "initramfs-genkernel-${GENKERNEL_ARCH}-${alt_version}"; do
+> > +      if test -e "${dirname}/${i}" ; then
+> > +        initrd_real=3D"${i}"
+> > +        break
+> > +      fi
+> > +    done
+> > +  fi
+>=20
+> Daniel
 
--- 
-Chris Murphy
+- Oskari
+
+--xu32tM3RJ7zCvQsf
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCYkALMwAKCRCp8he9GGIf
+EcOnAQDSNHWh0cujSRmIo5LZuKrj+wVZayw5LeCtZPBka9E7uwD/fBXpFTvPwGJa
+daEabgphgxZhVg17x6SGu+yLJt9L9QQ=
+=a+Nt
+-----END PGP SIGNATURE-----
+
+--xu32tM3RJ7zCvQsf--
 
