@@ -1,43 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nYT3q-0001uP-18
+	id 1nYT3q-0001wZ-N9
 	for mharc-grub-devel@gnu.org; Sun, 27 Mar 2022 09:36:02 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:48224)
+Received: from eggs.gnu.org ([209.51.188.92]:48152)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1nYT3p-0001rs-1e
- for grub-devel@gnu.org; Sun, 27 Mar 2022 09:36:01 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:40192 helo=loongson.cn)
+ id 1nYT3h-0001lY-5R
+ for grub-devel@gnu.org; Sun, 27 Mar 2022 09:35:53 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:40112 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1nYT3m-0005zi-S9
- for grub-devel@gnu.org; Sun, 27 Mar 2022 09:36:00 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1nYT3f-0005yb-9C
+ for grub-devel@gnu.org; Sun, 27 Mar 2022 09:35:52 -0400
 Received: from loongson-pc.loongson.cn (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxSswqaEBifLYQAA--.17446S7; 
- Sun, 27 Mar 2022 21:35:56 +0800 (CST)
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxSswqaEBifLYQAA--.17446S3; 
+ Sun, 27 Mar 2022 21:35:46 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
-Cc: git@xen0n.name,
-	Xiaotian Wu <wuxiaotian@loongson.cn>
-Subject: [PATCH v3 5/8] LoongArch: Add stubs for Linux loading commands
-Date: Sun, 27 Mar 2022 21:35:10 +0800
-Message-Id: <20220327133513.22642-6-wuxiaotian@loongson.cn>
+Cc: git@xen0n.name, Xiaotian Wu <wuxiaotian@loongson.cn>,
+ Zhou Yang <zhouyang@loongson.cn>
+Subject: [PATCH v3 1/8] PE: Add LoongArch definitions
+Date: Sun, 27 Mar 2022 21:35:06 +0800
+Message-Id: <20220327133513.22642-2-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20220327133513.22642-1-wuxiaotian@loongson.cn>
 References: <20220327133513.22642-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf9AxSswqaEBifLYQAA--.17446S7
-X-Coremail-Antispam: 1UD129KBjvJXoWxGr1ruF45XryDJr4kJw45Awb_yoWrJrWxpF
- W3uF15Ka1kGFy3GrZ3JFy5WF45ZFs7uFy2gFy3GanFkr9rJF1xXrn2kFy3K3WkAw42kFWY
- 9FnxWFWUWaykZFJanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: AQAAf9AxSswqaEBifLYQAA--.17446S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxCw4DGr17JF1DAr4kJw4xJFb_yoW5Jw48pF
+ 1xAr9ayryUJw4xuw1fKFyxK39Fqw4ktasrWa48W3yjv3WDGw1kX3s7GFW5t3WUJFn5Gr43
+ Ka4fGw1UZFWq9rDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQASCF3QvPDyMwAAsb
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQASCF3QvPDxCwAEsk
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01,
+ UPPERCASE_50_75=0.008 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -50,118 +51,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Mar 2022 13:36:01 -0000
+X-List-Received-Date: Sun, 27 Mar 2022 13:35:54 -0000
 
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
 ---
- grub-core/loader/loongarch64/linux.c | 59 ++++++++++++++++++++++++++++
- include/grub/loongarch64/linux.h     | 31 +++++++++++++++
- 2 files changed, 90 insertions(+)
- create mode 100644 grub-core/loader/loongarch64/linux.c
- create mode 100644 include/grub/loongarch64/linux.h
+ include/grub/efi/pe32.h | 36 ++++++++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
 
-diff --git a/grub-core/loader/loongarch64/linux.c b/grub-core/loader/loongarch64/linux.c
-new file mode 100644
-index 000000000..d9d39a20c
---- /dev/null
-+++ b/grub-core/loader/loongarch64/linux.c
-@@ -0,0 +1,59 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/command.h>
-+#include <grub/dl.h>
-+#include <grub/lib/cmdline.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+static grub_err_t
-+grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-+		 int argc __attribute__ ((unused)),
-+		 char *argv[] __attribute__ ((unused)))
-+{
-+  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
-+
-+  return grub_errno;
-+}
-+
-+static grub_err_t
-+grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-+		int argc __attribute__ ((unused)),
-+		char *argv[] __attribute__ ((unused)))
-+{
-+  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
-+
-+  return grub_errno;
-+}
-+
-+static grub_command_t cmd_linux, cmd_initrd;
-+
-+GRUB_MOD_INIT (linux)
-+{
-+  cmd_linux = grub_register_command ("linux", grub_cmd_linux,
-+				     N_("FILE [ARGS...]"), N_("Load Linux."));
-+  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
-+				      N_("FILE"), N_("Load initrd."));
-+}
-+
-+GRUB_MOD_FINI (linux)
-+{
-+  grub_unregister_command (cmd_linux);
-+  grub_unregister_command (cmd_initrd);
-+}
-diff --git a/include/grub/loongarch64/linux.h b/include/grub/loongarch64/linux.h
-new file mode 100644
-index 000000000..76fe693f4
---- /dev/null
-+++ b/include/grub/loongarch64/linux.h
-@@ -0,0 +1,31 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_LOONGARCH64_LINUX_HEADER
-+#define GRUB_LOONGARCH64_LINUX_HEADER 1
-+
-+struct linux_loongarch64_kernel_header
-+{
-+  /*
-+   * TODO
-+   */
-+};
-+
-+#define linux_arch_kernel_header linux_loongarch64_kernel_header
-+
-+#endif /* ! GRUB_LOONGARCH64_LINUX_HEADER */
+diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+index 0ed8781f0..de56edef6 100644
+--- a/include/grub/efi/pe32.h
++++ b/include/grub/efi/pe32.h
+@@ -77,6 +77,8 @@ struct grub_pe32_coff_header
+ #define GRUB_PE32_MACHINE_X86_64		0x8664
+ #define GRUB_PE32_MACHINE_ARMTHUMB_MIXED	0x01c2
+ #define GRUB_PE32_MACHINE_ARM64			0xAA64
++#define GRUB_PE32_MACHINE_LOONGARCH32		0x6232
++#define GRUB_PE32_MACHINE_LOONGARCH64		0x6264
+ #define GRUB_PE32_MACHINE_RISCV32		0x5032
+ #define GRUB_PE32_MACHINE_RISCV64		0x5064
+ 
+@@ -283,22 +285,24 @@ struct grub_pe32_fixup_block
+ 
+ #define GRUB_PE32_FIXUP_ENTRY(type, offset)	(((type) << 12) | (offset))
+ 
+-#define GRUB_PE32_REL_BASED_ABSOLUTE	0
+-#define GRUB_PE32_REL_BASED_HIGH	1
+-#define GRUB_PE32_REL_BASED_LOW		2
+-#define GRUB_PE32_REL_BASED_HIGHLOW	3
+-#define GRUB_PE32_REL_BASED_HIGHADJ	4
+-#define GRUB_PE32_REL_BASED_MIPS_JMPADDR 5
+-#define GRUB_PE32_REL_BASED_ARM_MOV32A  5
+-#define GRUB_PE32_REL_BASED_RISCV_HI20	5
+-#define GRUB_PE32_REL_BASED_SECTION	6
+-#define GRUB_PE32_REL_BASED_REL		7
+-#define GRUB_PE32_REL_BASED_ARM_MOV32T  7
+-#define GRUB_PE32_REL_BASED_RISCV_LOW12I 7
+-#define GRUB_PE32_REL_BASED_RISCV_LOW12S 8
+-#define GRUB_PE32_REL_BASED_IA64_IMM64	9
+-#define GRUB_PE32_REL_BASED_DIR64	10
+-#define GRUB_PE32_REL_BASED_HIGH3ADJ	11
++#define GRUB_PE32_REL_BASED_ABSOLUTE		0
++#define GRUB_PE32_REL_BASED_HIGH		1
++#define GRUB_PE32_REL_BASED_LOW			2
++#define GRUB_PE32_REL_BASED_HIGHLOW		3
++#define GRUB_PE32_REL_BASED_HIGHADJ		4
++#define GRUB_PE32_REL_BASED_MIPS_JMPADDR	5
++#define GRUB_PE32_REL_BASED_ARM_MOV32A  	5
++#define GRUB_PE32_REL_BASED_RISCV_HI20		5
++#define GRUB_PE32_REL_BASED_SECTION		6
++#define GRUB_PE32_REL_BASED_REL			7
++#define GRUB_PE32_REL_BASED_ARM_MOV32T  	7
++#define GRUB_PE32_REL_BASED_RISCV_LOW12I	7
++#define GRUB_PE32_REL_BASED_RISCV_LOW12S	8
++#define GRUB_PE32_REL_BASED_LOONGARCH32_MARK_LA	8
++#define GRUB_PE32_REL_BASED_LOONGARCH64_MARK_LA	8
++#define GRUB_PE32_REL_BASED_IA64_IMM64		9
++#define GRUB_PE32_REL_BASED_DIR64		10
++#define GRUB_PE32_REL_BASED_HIGH3ADJ		11
+ 
+ struct grub_pe32_symbol
+ {
 -- 
 2.20.1
 
