@@ -1,62 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nYimV-0005dz-CZ
-	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:11 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:50208)
+	id 1nYimX-0005jZ-SY
+	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:13 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:50234)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimQ-0005bW-0u
- for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:06 -0400
-Received: from [2607:f8b0:4864:20::52f] (port=44960
- helo=mail-pg1-x52f.google.com)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimT-0005cD-1w
+ for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:10 -0400
+Received: from [2607:f8b0:4864:20::636] (port=34771
+ helo=mail-pl1-x636.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimO-0005GR-K6
- for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:05 -0400
-Received: by mail-pg1-x52f.google.com with SMTP id c11so11456435pgu.11
- for <grub-devel@gnu.org>; Sun, 27 Mar 2022 23:23:02 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimR-0005Ge-K5
+ for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:08 -0400
+Received: by mail-pl1-x636.google.com with SMTP id i11so13973677plr.1
+ for <grub-devel@gnu.org>; Sun, 27 Mar 2022 23:23:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=CuDoNcOcdFyQWnoVtLER9/bRlykEArKYnfhWrNjGLNo=;
- b=liFoTGf0BMIz/UQ9KFLJjXcC91RxaZsw/cOV2Tz/s0AleZj0eRnd2mhgCCz1PbI/9I
- oCRDrYnWAAmmUnyk6IYY8QIdjhd1LjMcKrDgSkJQNfmPX/eMOUnvBCmZTQLEsjxC7b/O
- d2yiI0TSCo87xcwcpxPIAjDfMmt/zIAfMa4SQ=
+ bh=5uw+xay793Ky3seX9g2vuxknXlsffp/4HLGVpzf+24U=;
+ b=Amc9BvkQMTdaE/cdCLeC16QC12y7nKeZn+m0zVrgQmuB9LnrsMfwmtEuuHJwtpvC78
+ VZLkffTcCNynQMf6VsvhOrO8nHWMsRA1QZXO+jzbvYCsAv4GXQH/Ppj3YnlqjaMaruj/
+ PuktTvi3mPGUcg2bgeWgIl0ICrIgh5xBulOFY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=CuDoNcOcdFyQWnoVtLER9/bRlykEArKYnfhWrNjGLNo=;
- b=preUdTrYUpAu0N5YgKTmZ/hOhLfdBNkGAqW97fsqFIEaTgkmUur1OGU5wk9e+xBaTy
- H+nb8lcAsJToqo3ZjrwDl4uV9TGXY4ezWKnVpfYRZUvsSOvRrwBKM6eoyAgCfRey6ec5
- qjhZ2mNkAy/rMyx70FaPZ/iMKcXfvZgGOcyywt52Ip4wz0cBSrx7HDceSZYh4I10uYth
- XcN1FNumqQDW7eUqsVs4yqykN7wldnLsn48ttkq/jbfJWPIN61hoiihpweS0l+o6eSBt
- RSiTX2dWtLIctctaKWIaa9JayyJ9Doe2+0D/detlbGoyj2dNkEcCn4czXZmdKEbweQq6
- pDNw==
-X-Gm-Message-State: AOAM531Z9k4mF2VMtzlRwsf+WENUtfBkVebr34QQwJ2R35PN9t55Wexe
- iJ87Y2Uf1gz93+f6hz70Cpsu3GP8pcJZPw==
-X-Google-Smtp-Source: ABdhPJw4C4jCXrbeNnvBFbazF9KnbTkaVScWw4AfURie1FKRdOQBz/6wVEWVcK2Xhl5KxoXEaQj21w==
-X-Received: by 2002:a05:6a00:1d03:b0:4fa:7710:7b1b with SMTP id
- a3-20020a056a001d0300b004fa77107b1bmr21805213pfx.29.1648448581580; 
- Sun, 27 Mar 2022 23:23:01 -0700 (PDT)
+ bh=5uw+xay793Ky3seX9g2vuxknXlsffp/4HLGVpzf+24U=;
+ b=zOI12r1HxPKI0csyNMMy52dMWmxdp5uWvps05hC/wyljdV26PzQxCqqYBfCJstxvPb
+ +gkSqlVd50MUZ0kLDEyZ1VeGDmBVwbjiMeUn2U8Kqq35z6L7siNCIZZjoQMTmH44qyic
+ qj8hZG2CABiMA3CCY+MzKgGPNyfPS/bKdtIb8F+LSycuHaIk9EFDRX/P/hHwLhUFrqaQ
+ XdpbEpC25ajUPhdcv9P/k5/HxklRcexAPRzV2ROsl4x3Eneiy1B3LmqCufo/qK6TZpbM
+ smv2p48K51S6Cwa3XIEy4lIq5NN6SEOvBXCGnnEFJCs2njeGa1e4Voq5f4qXZu1sM4PX
+ J4sg==
+X-Gm-Message-State: AOAM533smGRhdGY75hlPZPTG8OB8ZWnIcOOHpFhuJ0gOcBRMwNwsNi0p
+ F8pKQEgf0dQQddxalgwGSccUO4YGZ+PGpA==
+X-Google-Smtp-Source: ABdhPJy1RTYvtNV3jCB9PIIi6nzBt/Ybu41SJw4JiNAasuRbULobAYpFkWfBIF2y9ibPt9qf857/Ng==
+X-Received: by 2002:a17:90b:250c:b0:1c9:8dbf:e730 with SMTP id
+ ns12-20020a17090b250c00b001c98dbfe730mr8719998pjb.104.1648448585392; 
+ Sun, 27 Mar 2022 23:23:05 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:743e:bc3e:ec72:bf20])
  by smtp.gmail.com with ESMTPSA id
- v13-20020a17090a088d00b001c64d30fa8bsm16062880pjc.1.2022.03.27.23.23.00
+ k137-20020a633d8f000000b0039800918b00sm8127200pga.77.2022.03.27.23.23.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Mar 2022 23:23:01 -0700 (PDT)
+ Sun, 27 Mar 2022 23:23:05 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl,
- Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 04/15] mm: debug support for region operations
-Date: Mon, 28 Mar 2022 17:22:29 +1100
-Message-Id: <20220328062240.878781-5-dja@axtens.net>
+ Daniel Axtens <dja@axtens.net>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v2 05/15] mm: Drop unused unloading of modules on OOM
+Date: Mon, 28 Mar 2022 17:22:30 +1100
+Message-Id: <20220328062240.878781-6-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20220328062240.878781-1-dja@axtens.net>
 References: <20220328062240.878781-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::52f
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::636
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
- envelope-from=dja@axtens.net; helo=mail-pg1-x52f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x636.google.com
 X-Spam_score_int: -6
 X-Spam_score: -0.7
 X-Spam_bar: /
@@ -77,71 +77,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Mar 2022 06:23:08 -0000
+X-List-Received-Date: Mon, 28 Mar 2022 06:23:10 -0000
 
-This is handy for debugging. Enable with `set debug=regions`.
+From: Patrick Steinhardt <ps@pks.im>
 
+In `grub_memalign ()`, there's a commented section which would allow for
+unloading of unneeded modules in case where there is not enough free
+memory available to satisfy a request. Given that this code is never
+compiled in, let's remove it together with `grub_dl_unload_unneeded()`
+
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
 Signed-off-by: Daniel Axtens <dja@axtens.net>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/kern/mm.c | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ grub-core/kern/dl.c | 20 --------------------
+ grub-core/kern/mm.c |  8 --------
+ include/grub/dl.h   |  1 -
+ 3 files changed, 29 deletions(-)
 
+diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+index b1d3a103ec98..e447fd0fab4e 100644
+--- a/grub-core/kern/dl.c
++++ b/grub-core/kern/dl.c
+@@ -811,23 +811,3 @@ grub_dl_unload (grub_dl_t mod)
+   grub_free (mod);
+   return 1;
+ }
+-
+-/* Unload unneeded modules.  */
+-void
+-grub_dl_unload_unneeded (void)
+-{
+-  /* Because grub_dl_remove modifies the list of modules, this
+-     implementation is tricky.  */
+-  grub_dl_t p = grub_dl_head;
+-
+-  while (p)
+-    {
+-      if (grub_dl_unload (p))
+-	{
+-	  p = grub_dl_head;
+-	  continue;
+-	}
+-
+-      p = p->next;
+-    }
+-}
 diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index 94e78f9a910d..f36499865632 100644
+index f36499865632..90fa78a06735 100644
 --- a/grub-core/kern/mm.c
 +++ b/grub-core/kern/mm.c
-@@ -115,9 +115,8 @@ grub_mm_init_region (void *addr, grub_size_t size)
-   grub_mm_header_t h;
-   grub_mm_region_t r, *p, q;
+@@ -437,14 +437,6 @@ grub_memalign (grub_size_t align, grub_size_t size)
+       count++;
+       goto again;
  
 -#if 0
--  grub_printf ("Using memory for heap: start=%p, end=%p\n", addr, addr + (unsigned int) size);
+-    case 1:
+-      /* Unload unneeded modules.  */
+-      grub_dl_unload_unneeded ();
+-      count++;
+-      goto again;
 -#endif
-+  grub_dprintf ("regions", "Using memory for heap: start=%p, end=%p\n",
-+                addr, (char *) addr + (unsigned int) size);
- 
-   /* Exclude last 4K to avoid overflows. */
-   /* If addr + 0x1000 overflows then whole region is in excluded zone.  */
-@@ -142,8 +141,14 @@ grub_mm_init_region (void *addr, grub_size_t size)
-        * addr                          q
-        *   |----size-----|-q->pre_size-|<q region>|
-        */
-+      grub_dprintf ("regions", "Can we extend into region above?"
-+                    " %p + %" PRIxGRUB_SIZE " + %" PRIxGRUB_SIZE " ?=? %p\n",
-+                    (grub_uint8_t *) addr, size, q->pre_size, (grub_uint8_t *) q);
-       if ((grub_uint8_t *) addr + size + q->pre_size == (grub_uint8_t *) q)
-         {
-+	  grub_dprintf ("regions", "Yes: extending a region: (%p -> %p) -> (%p -> %p)\n",
-+                        q, (grub_uint8_t *) q + sizeof (*q) + q->size,
-+                        addr, (grub_uint8_t *) q + sizeof (*q) + q->size);
-           /*
-            * Yes, we can merge the memory starting at addr into the
-            * existing region from below. Align up addr to GRUB_MM_ALIGN
-@@ -185,9 +190,15 @@ grub_mm_init_region (void *addr, grub_size_t size)
-        *   q                       addr
-        *   |<q region>|-q->post_size-|----size-----|
-        */
-+      grub_dprintf ("regions", "Can we extend into region below?"
-+                    " %p + %" PRIxGRUB_SIZE " + %" PRIxGRUB_SIZE " + %" PRIxGRUB_SIZE " ?=? %p\n",
-+                    (grub_uint8_t *) q, sizeof(*q), q->size, q->post_size, (grub_uint8_t *) addr);
-       if ((grub_uint8_t *)q + sizeof(*q) + q->size + q->post_size ==
- 	  (grub_uint8_t *) addr)
- 	{
-+	  grub_dprintf ("regions", "Yes: extending a region: (%p -> %p) -> (%p -> %p)\n",
-+                        q, (grub_uint8_t *) q + sizeof (*q) + q->size,
-+                        q, (grub_uint8_t *) addr + size);
-           /*
-            * Yes! Follow a similar pattern to above, but simpler.
-            * Our header starts at address - post_size, which should align us
-@@ -206,6 +217,8 @@ grub_mm_init_region (void *addr, grub_size_t size)
- 	}
+-
+     default:
+       break;
      }
- 
-+  grub_dprintf ("regions", "No: considering a new region at %p of size %" PRIxGRUB_SIZE "\n",
-+                addr, size);
-   /* Allocate a region from the head.  */
-   r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
- 
+diff --git a/include/grub/dl.h b/include/grub/dl.h
+index d0f4115fe736..acb4d42327d7 100644
+--- a/include/grub/dl.h
++++ b/include/grub/dl.h
+@@ -203,7 +203,6 @@ grub_dl_t EXPORT_FUNC(grub_dl_load) (const char *name);
+ grub_dl_t grub_dl_load_core (void *addr, grub_size_t size);
+ grub_dl_t EXPORT_FUNC(grub_dl_load_core_noinit) (void *addr, grub_size_t size);
+ int EXPORT_FUNC(grub_dl_unload) (grub_dl_t mod);
+-extern void grub_dl_unload_unneeded (void);
+ extern int EXPORT_FUNC(grub_dl_ref) (grub_dl_t mod);
+ extern int EXPORT_FUNC(grub_dl_unref) (grub_dl_t mod);
+ extern int EXPORT_FUNC(grub_dl_ref_count) (grub_dl_t mod);
 -- 
 2.32.0
 
