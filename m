@@ -1,63 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nYimr-00061p-2E
-	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:33 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:50326)
+	id 1nYimw-00065v-84
+	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:38 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:50358)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYime-0005xl-0K
- for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:20 -0400
-Received: from [2607:f8b0:4864:20::1033] (port=43883
- helo=mail-pj1-x1033.google.com)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimn-00061I-L8
+ for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:31 -0400
+Received: from [2607:f8b0:4864:20::632] (port=40943
+ helo=mail-pl1-x632.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimc-0005Ht-A4
- for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:19 -0400
-Received: by mail-pj1-x1033.google.com with SMTP id
- n7-20020a17090aab8700b001c6aa871860so14483799pjq.2
- for <grub-devel@gnu.org>; Sun, 27 Mar 2022 23:23:17 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimj-0005IK-It
+ for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:27 -0400
+Received: by mail-pl1-x632.google.com with SMTP id x2so13943311plm.7
+ for <grub-devel@gnu.org>; Sun, 27 Mar 2022 23:23:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=KrOt1njgwP7VaigY+G2eVYWbOFDvxmvhDVOXAfTdtHY=;
- b=FE1eZlwsefiC7Rly/Qqj02HQ7SyMQ1OfhfY02M5cJ+SzgJYny9dMmhCQm99PQoyVgX
- oQ1c6xQRxw1/mN9ertskx2X0i1z/O4ZTzdWbw9m7fli/QVZ8AM61fvMgQMaC9W/uo+uM
- p5zbT93+ldegtIutfhbbPvQe8eanXJJ5cnY3w=
+ bh=znFADXRanjb663aM2cv3g9QlTik8vHTS5UQcj1HRMuM=;
+ b=jFeIx8uqV78WkaWdoHWkYdAVa1RmdNKnrZpxSu0MYmwR+Yd7ULIMRNdkNj+DM3NnpG
+ oL2Os2DKLec5ubSLbrfZmFOsxScD6iSfEt4F7z9HB0UoJZe0KUbiaj2e3grGDArQo2di
+ 5z3ulply6DtZMKoB9PEDCVcMTLyXjIW8t3Cuo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=KrOt1njgwP7VaigY+G2eVYWbOFDvxmvhDVOXAfTdtHY=;
- b=BTCaxAlqGVbszvhVT8KjR0UISkJ50bfAaiYhYk/Z+ewxPCPWDvJYaaKapmxWjUTlV6
- +2qe0Gj9MNbJLekCZJhhOAxchGvhE1oLfUbAppK/wiCdR09XOUrz0gGbWaY+l/dgMYWH
- D/zvgCQo04/FoLq5EVOvpRqRtDHr2NhWAFWOCuA2xS3tROsg0uXlbjkEeMCOax+Gv+Z/
- DARCephDNTrJ9aU8HKLevTodPdYMReOxeodgsbRJcbpHSp4ktImiZlw8BYaJdfZgDrfS
- mp3g6u+lXUjp4pciUvAX6iwnImBmKAJFV34BRsppq3MOVG5cPlsF36brkDs2IJFA9ICN
- x8Cw==
-X-Gm-Message-State: AOAM5306o2O4iN0dHn6BPr6WauDCaloUk85qsWl4Wvp7/hA0ramb5Jcg
- bPGqQm3Z3fpZA0t4zdIofsAnl+4VIAlf/g==
-X-Google-Smtp-Source: ABdhPJxAIi8E+O0NfSrvWqxxMteCgo1Wuc2WJHOMkT9RI3A92BzFaJxWUDeVwsT0g+NqrAXqaRrZnQ==
-X-Received: by 2002:a17:902:cecb:b0:154:6f46:a5d6 with SMTP id
- d11-20020a170902cecb00b001546f46a5d6mr24659090plg.92.1648448596805; 
- Sun, 27 Mar 2022 23:23:16 -0700 (PDT)
+ bh=znFADXRanjb663aM2cv3g9QlTik8vHTS5UQcj1HRMuM=;
+ b=PIFKNgY5MYd3Fj6nORiqk+Mk1uvH1htmgdME1YBFO7fidFFpNYoph/4U46Uw6Pmh/O
+ 6TlPPfWVu8Xw942SJtrdIJWNBShl9qSHMAUAKf2oeHxKdg69YI8CCZe3SKe4lzV7OiT/
+ W0pfZzaxfXowf6wfTDnGm96FYnRsPJ/e7VmOpNHkKpGgtvBjZDDJ0Ty5KTkjyYQNJAvJ
+ pcwjxQacEbXubcIo/TGGJ7YGq3MAk50XyWV2UHFDd5UVyIOmjumIvYszwoR/6Q4AduT+
+ yGeJkrqwUCdinGGx/Z4cqFAK8MlNI1jQ4ZxR7V/dzcBJtG4fcHo2OoruVTWGUlhRqBlI
+ +Iyg==
+X-Gm-Message-State: AOAM530CQtqiNTJIN05hDK/Q9Wj03cwV2K0piW2ExZ5yvnXuoXjXHLyj
+ Tz7wITAB50/YNbtL902pZUlGg+522DgsEg==
+X-Google-Smtp-Source: ABdhPJx7OZxn/tYwBbbfWNZsXDxb5KEX1x72nC7UBkODO7eaDhSEg4er8TKzkJPaKuzRfLfTPmo3oQ==
+X-Received: by 2002:a17:90b:4c09:b0:1c7:6c8:43c8 with SMTP id
+ na9-20020a17090b4c0900b001c706c843c8mr27148260pjb.208.1648448604059; 
+ Sun, 27 Mar 2022 23:23:24 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:743e:bc3e:ec72:bf20])
  by smtp.gmail.com with ESMTPSA id
- 21-20020a630115000000b00382a0895661sm11770480pgb.11.2022.03.27.23.23.15
+ j11-20020a63230b000000b00372a08b584asm11689628pgj.47.2022.03.27.23.23.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Mar 2022 23:23:16 -0700 (PDT)
+ Sun, 27 Mar 2022 23:23:23 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl,
- Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 08/15] efi: mm: Extract function to add memory regions
-Date: Mon, 28 Mar 2022 17:22:33 +1100
-Message-Id: <20220328062240.878781-9-dja@axtens.net>
+ Daniel Axtens <dja@axtens.net>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v2 10/15] efi: mm: Implement runtime addition of pages
+Date: Mon, 28 Mar 2022 17:22:35 +1100
+Message-Id: <20220328062240.878781-11-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20220328062240.878781-1-dja@axtens.net>
 References: <20220328062240.878781-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::1033
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::632
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1033;
- envelope-from=dja@axtens.net; helo=mail-pj1-x1033.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x632.google.com
 X-Spam_score_int: -6
 X-Spam_score: -0.7
 X-Spam_bar: /
@@ -78,83 +77,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Mar 2022 06:23:20 -0000
+X-List-Received-Date: Mon, 28 Mar 2022 06:23:33 -0000
 
 From: Patrick Steinhardt <ps@pks.im>
 
-In preparation of support for runtime-allocating additional memory
-region, this patch extracts the function to retrieve the EFI memory map
-and add a subset of it to GRUB's own memory regions.
+Adjust the interface of `grub_efi_mm_add_regions ()` to take a set of
+`GRUB_MM_ADD_REGION_*` flags, which most notably is currently only the
+`CONSECUTVE` flag. This allows us to set the function up as callback for
+the memory subsystem and have it call out to us in case there's not
+enough pages available in the current heap.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 Signed-off-by: Daniel Axtens <dja@axtens.net>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/kern/efi/mm.c | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ grub-core/kern/efi/mm.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 0bccd24f304f..c8d3968f7f68 100644
+index 4e594659a1ff..b5160bdffc67 100644
 --- a/grub-core/kern/efi/mm.c
 +++ b/grub-core/kern/efi/mm.c
-@@ -556,8 +556,8 @@ print_memory_map (grub_efi_memory_descriptor_t *memory_map,
- }
+@@ -482,7 +482,8 @@ static grub_err_t
+ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+ 		    grub_efi_uintn_t desc_size,
+ 		    grub_efi_memory_descriptor_t *memory_map_end,
+-		    grub_efi_uint64_t required_pages)
++		    grub_efi_uint64_t required_pages,
++		    unsigned int flags)
+ {
+   grub_efi_memory_descriptor_t *desc;
+ 
+@@ -496,6 +497,10 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+ 
+       start = desc->physical_start;
+       pages = desc->num_pages;
++
++      if (pages < required_pages && (flags & GRUB_MM_ADD_REGION_CONSECUTIVE))
++	continue;
++
+       if (pages > required_pages)
+ 	{
+ 	  start += PAGES_TO_BYTES (pages - required_pages);
+@@ -561,7 +566,7 @@ print_memory_map (grub_efi_memory_descriptor_t *memory_map,
  #endif
  
--void
--grub_efi_mm_init (void)
-+static grub_err_t
-+grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes)
+ static grub_err_t
+-grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes)
++grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes, unsigned int flags)
  {
    grub_efi_memory_descriptor_t *memory_map;
    grub_efi_memory_descriptor_t *memory_map_end;
-@@ -570,7 +570,7 @@ grub_efi_mm_init (void)
-   /* Prepare a memory region to store two memory maps.  */
-   memory_map = grub_efi_allocate_any_pages (2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
-   if (! memory_map)
--    grub_fatal ("cannot allocate memory");
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "cannot allocate memory for memory map");
- 
-   /* Obtain descriptors for available memory.  */
-   map_size = MEMORY_MAP_SIZE;
-@@ -588,14 +588,14 @@ grub_efi_mm_init (void)
- 
-       memory_map = grub_efi_allocate_any_pages (2 * BYTES_TO_PAGES (map_size));
-       if (! memory_map)
--	grub_fatal ("cannot allocate memory");
-+	return grub_error (GRUB_ERR_OUT_OF_MEMORY, "cannot allocate memory for new memory map");
- 
-       mm_status = grub_efi_get_memory_map (&map_size, memory_map, 0,
- 					   &desc_size, 0);
-     }
- 
-   if (mm_status < 0)
--    grub_fatal ("cannot get memory map");
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "error fetching memory map from EFI");
- 
-   memory_map_end = NEXT_MEMORY_DESCRIPTOR (memory_map, map_size);
- 
-@@ -610,7 +610,7 @@ grub_efi_mm_init (void)
- 
+@@ -616,7 +621,8 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes)
    /* Allocate memory regions for GRUB's memory management.  */
-   add_memory_regions (filtered_memory_map, desc_size,
--		      filtered_memory_map_end, BYTES_TO_PAGES (DEFAULT_HEAP_SIZE));
-+		      filtered_memory_map_end, BYTES_TO_PAGES (required_bytes));
+   err = add_memory_regions (filtered_memory_map, desc_size,
+ 			    filtered_memory_map_end,
+-			    BYTES_TO_PAGES (required_bytes));
++			    BYTES_TO_PAGES (required_bytes),
++			    flags);
+   if (err != GRUB_ERR_NONE)
+     return err;
  
- #if 0
-   /* For debug.  */
-@@ -628,6 +628,15 @@ grub_efi_mm_init (void)
-   /* Release the memory maps.  */
-   grub_efi_free_pages ((grub_addr_t) memory_map,
- 		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+void
-+grub_efi_mm_init (void)
-+{
-+  if (grub_efi_mm_add_regions (DEFAULT_HEAP_SIZE) != GRUB_ERR_NONE)
-+    grub_fatal ("%s", grub_errmsg);
+@@ -643,8 +649,9 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes)
+ void
+ grub_efi_mm_init (void)
+ {
+-  if (grub_efi_mm_add_regions (DEFAULT_HEAP_SIZE) != GRUB_ERR_NONE)
++  if (grub_efi_mm_add_regions (DEFAULT_HEAP_SIZE, GRUB_MM_ADD_REGION_NONE) != GRUB_ERR_NONE)
+     grub_fatal ("%s", grub_errmsg);
++  grub_mm_add_region_fn = grub_efi_mm_add_regions;
  }
  
  #if defined (__aarch64__) || defined (__arm__) || defined (__riscv)
