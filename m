@@ -1,62 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nYimX-0005jZ-SY
-	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:13 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:50234)
+	id 1nYimZ-0005no-Mx
+	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:15 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:50290)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimT-0005cD-1w
- for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:10 -0400
-Received: from [2607:f8b0:4864:20::636] (port=34771
- helo=mail-pl1-x636.google.com)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimX-0005hP-1i
+ for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:13 -0400
+Received: from [2607:f8b0:4864:20::630] (port=43821
+ helo=mail-pl1-x630.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimR-0005Ge-K5
- for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:08 -0400
-Received: by mail-pl1-x636.google.com with SMTP id i11so13973677plr.1
- for <grub-devel@gnu.org>; Sun, 27 Mar 2022 23:23:06 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimV-0005HB-0D
+ for grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:12 -0400
+Received: by mail-pl1-x630.google.com with SMTP id w8so13936627pll.10
+ for <grub-devel@gnu.org>; Sun, 27 Mar 2022 23:23:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=5uw+xay793Ky3seX9g2vuxknXlsffp/4HLGVpzf+24U=;
- b=Amc9BvkQMTdaE/cdCLeC16QC12y7nKeZn+m0zVrgQmuB9LnrsMfwmtEuuHJwtpvC78
- VZLkffTcCNynQMf6VsvhOrO8nHWMsRA1QZXO+jzbvYCsAv4GXQH/Ppj3YnlqjaMaruj/
- PuktTvi3mPGUcg2bgeWgIl0ICrIgh5xBulOFY=
+ bh=3541DVpK9cquJ8blyRhzhTK4fai83BpALnh0107ViFg=;
+ b=ovMhENgoUTN5qoWJw9ijBCHrFkZKhvqd/E+GroAtYi7jzuNOXi1BILBD6eqRBL/IuE
+ 11Q37m4871B+sSPp+4LrLbui/tk4qY9T18FHHUcrgjW7A7LULPNc6iLN8+4elaSBklgZ
+ UdYKZzbCSMdFSlisYaD2d03FgtGDuAir12R+E=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=5uw+xay793Ky3seX9g2vuxknXlsffp/4HLGVpzf+24U=;
- b=zOI12r1HxPKI0csyNMMy52dMWmxdp5uWvps05hC/wyljdV26PzQxCqqYBfCJstxvPb
- +gkSqlVd50MUZ0kLDEyZ1VeGDmBVwbjiMeUn2U8Kqq35z6L7siNCIZZjoQMTmH44qyic
- qj8hZG2CABiMA3CCY+MzKgGPNyfPS/bKdtIb8F+LSycuHaIk9EFDRX/P/hHwLhUFrqaQ
- XdpbEpC25ajUPhdcv9P/k5/HxklRcexAPRzV2ROsl4x3Eneiy1B3LmqCufo/qK6TZpbM
- smv2p48K51S6Cwa3XIEy4lIq5NN6SEOvBXCGnnEFJCs2njeGa1e4Voq5f4qXZu1sM4PX
- J4sg==
-X-Gm-Message-State: AOAM533smGRhdGY75hlPZPTG8OB8ZWnIcOOHpFhuJ0gOcBRMwNwsNi0p
- F8pKQEgf0dQQddxalgwGSccUO4YGZ+PGpA==
-X-Google-Smtp-Source: ABdhPJy1RTYvtNV3jCB9PIIi6nzBt/Ybu41SJw4JiNAasuRbULobAYpFkWfBIF2y9ibPt9qf857/Ng==
-X-Received: by 2002:a17:90b:250c:b0:1c9:8dbf:e730 with SMTP id
- ns12-20020a17090b250c00b001c98dbfe730mr8719998pjb.104.1648448585392; 
- Sun, 27 Mar 2022 23:23:05 -0700 (PDT)
+ bh=3541DVpK9cquJ8blyRhzhTK4fai83BpALnh0107ViFg=;
+ b=JKCBOJYq1qr93rmQgREmxxckdcEICWWPjKJ9AssBtVt3iIyxURrnNCtGfxRfci2SlK
+ u6eAoodn4nny0/LCGuqKZ/OopZWX12+B8YS72Q3FgTQCUm9eZOKxuUN+TeQm1F4o5VaI
+ KOecvhU1TiXtJIiNup5aK6QxNTf/AArkeeZdbMBoL4sOJ6qj06w/qG4RjY12rrizkCMv
+ n6zivr3sLXVY7yUj5XuCHbBsAed1bPE5UPOXdXdHwBTZZ5f2Ph4KqSwANRa6ZuEM5Ot+
+ SrtL065Wvg/UT/Vohg9oKI1XTy5zZ2cLmCatphsWDIHc6tI9cHpS58wm77IBxy8jYPen
+ /Nyg==
+X-Gm-Message-State: AOAM530JekwZQ+G06ln6asSQ5DwzckEAzSuaPwwcYXhocEZpoHQsD4II
+ 6ihO9d78BiHr+Qrn3Acw9NQgE7bYG5lnSw==
+X-Google-Smtp-Source: ABdhPJxPLiMiewoS/qjtEwV7Y5ydZnlGuCQwehJYNySEeneslJFnRpLI5SXSMEiC5NwDTDfecsXlPA==
+X-Received: by 2002:a17:903:1208:b0:151:93fd:d868 with SMTP id
+ l8-20020a170903120800b0015193fdd868mr24752373plh.121.1648448589459; 
+ Sun, 27 Mar 2022 23:23:09 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:743e:bc3e:ec72:bf20])
  by smtp.gmail.com with ESMTPSA id
- k137-20020a633d8f000000b0039800918b00sm8127200pga.77.2022.03.27.23.23.04
+ j7-20020a17090a31c700b001c6dbb70c94sm20722557pjf.18.2022.03.27.23.23.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Mar 2022 23:23:05 -0700 (PDT)
+ Sun, 27 Mar 2022 23:23:09 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl,
- Daniel Axtens <dja@axtens.net>, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v2 05/15] mm: Drop unused unloading of modules on OOM
-Date: Mon, 28 Mar 2022 17:22:30 +1100
-Message-Id: <20220328062240.878781-6-dja@axtens.net>
+ Daniel Axtens <dja@axtens.net>
+Subject: [PATCH v2 06/15] mm: Allow dynamically requesting additional memory
+ regions
+Date: Mon, 28 Mar 2022 17:22:31 +1100
+Message-Id: <20220328062240.878781-7-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20220328062240.878781-1-dja@axtens.net>
 References: <20220328062240.878781-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::636
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::630
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
- envelope-from=dja@axtens.net; helo=mail-pl1-x636.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::630;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x630.google.com
 X-Spam_score_int: -6
 X-Spam_score: -0.7
 X-Spam_bar: /
@@ -77,83 +78,140 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Mar 2022 06:23:10 -0000
+X-List-Received-Date: Mon, 28 Mar 2022 06:23:13 -0000
 
 From: Patrick Steinhardt <ps@pks.im>
 
-In `grub_memalign ()`, there's a commented section which would allow for
-unloading of unneeded modules in case where there is not enough free
-memory available to satisfy a request. Given that this code is never
-compiled in, let's remove it together with `grub_dl_unload_unneeded()`
+Currently, all platforms will set up their heap on initialization of the
+platform code. While this works mostly fine, it poses some limitations
+on memory management on us. Most notably, allocating big chunks of
+memory in the gigabyte range would require us to pre-request this many
+bytes from the firmware and add it to the heap from the beginning on
+some platforms like EFI. As this isn't needed for most configurations,
+it is inefficient and may even negatively impact some usecases when,
+e.g., chainloading. Nonetheless, allocating big chunks of memory is
+required sometimes, where one example is the upcoming support for the
+Argon2 key derival function in LUKS2.
 
+In order to avoid pre-allocating big chunks of memory, this commit
+implements a runtime mechanism to add more pages to the system. When a
+given allocation cannot be currently satisfied, we'll call a given
+callback set up by the platform's own memory management subsystem,
+asking it to add a memory area with at least `n` bytes. If this
+succeeds, we retry searching for a valid memory region, which should now
+succeed.
+
+If this fails, we try asking for `n` bytes, possibly spread across
+multiple regions, in hopes that region merging means that we end up
+with enough memory for things to work out.
+
+Tested-by: Stefan Berger <stefanb@linux.ibm.com>
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
+[dja: add this to the documentation at the top of mm.c
+      v2: fallback to non-contiguous]
 Signed-off-by: Daniel Axtens <dja@axtens.net>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- grub-core/kern/dl.c | 20 --------------------
- grub-core/kern/mm.c |  8 --------
- include/grub/dl.h   |  1 -
- 3 files changed, 29 deletions(-)
 
-diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
-index b1d3a103ec98..e447fd0fab4e 100644
---- a/grub-core/kern/dl.c
-+++ b/grub-core/kern/dl.c
-@@ -811,23 +811,3 @@ grub_dl_unload (grub_dl_t mod)
-   grub_free (mod);
-   return 1;
- }
--
--/* Unload unneeded modules.  */
--void
--grub_dl_unload_unneeded (void)
--{
--  /* Because grub_dl_remove modifies the list of modules, this
--     implementation is tricky.  */
--  grub_dl_t p = grub_dl_head;
--
--  while (p)
--    {
--      if (grub_dl_unload (p))
--	{
--	  p = grub_dl_head;
--	  continue;
--	}
--
--      p = p->next;
--    }
--}
+---
+
+Daniel K: you had a Reviewed-by based on v1, but as the v2 changes are non-trivial
+I have not included it.
+
+I currently default to a fallback to non-contiguous on all platforms: if anyone
+objects I'm happy to tweak it.
+---
+ grub-core/kern/mm.c | 30 ++++++++++++++++++++++++++++++
+ include/grub/mm.h   | 16 ++++++++++++++++
+ 2 files changed, 46 insertions(+)
+
 diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index f36499865632..90fa78a06735 100644
+index 90fa78a06735..c3bf4646f55e 100644
 --- a/grub-core/kern/mm.c
 +++ b/grub-core/kern/mm.c
-@@ -437,14 +437,6 @@ grub_memalign (grub_size_t align, grub_size_t size)
+@@ -28,6 +28,9 @@
+   - multiple regions may be used as free space. They may not be
+   contiguous.
+ 
++  - if existing regions are insufficient to satisfy an allocation, a new
++  region can be requested from firmware.
++
+   Regions are managed by a singly linked list, and the meta information is
+   stored in the beginning of each region. Space after the meta information
+   is used to allocate memory.
+@@ -81,6 +84,7 @@
+ 
+ 
+ grub_mm_region_t grub_mm_base;
++grub_mm_add_region_func_t grub_mm_add_region_fn;
+ 
+ /* Get a header from the pointer PTR, and set *P and *R to a pointer
+    to the header and a pointer to its region, respectively. PTR must
+@@ -437,6 +441,32 @@ grub_memalign (grub_size_t align, grub_size_t size)
        count++;
        goto again;
  
--#if 0
--    case 1:
--      /* Unload unneeded modules.  */
--      grub_dl_unload_unneeded ();
--      count++;
--      goto again;
--#endif
--
++    case 1:
++      /* Request additional pages, contiguous */
++      count++;
++
++      if (grub_mm_add_region_fn != NULL &&
++          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
++	goto again;
++
++      /* fallthrough  */
++
++    case 2:
++      /* Request additional pages, anything at all */
++      count++;
++
++      if (grub_mm_add_region_fn != NULL)
++        {
++          /*
++           * Try again even if this fails, in case it was able to partially
++           * satisfy the request
++           */
++          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
++          goto again;
++        }
++
++      /* fallthrough */
++
      default:
        break;
      }
-diff --git a/include/grub/dl.h b/include/grub/dl.h
-index d0f4115fe736..acb4d42327d7 100644
---- a/include/grub/dl.h
-+++ b/include/grub/dl.h
-@@ -203,7 +203,6 @@ grub_dl_t EXPORT_FUNC(grub_dl_load) (const char *name);
- grub_dl_t grub_dl_load_core (void *addr, grub_size_t size);
- grub_dl_t EXPORT_FUNC(grub_dl_load_core_noinit) (void *addr, grub_size_t size);
- int EXPORT_FUNC(grub_dl_unload) (grub_dl_t mod);
--extern void grub_dl_unload_unneeded (void);
- extern int EXPORT_FUNC(grub_dl_ref) (grub_dl_t mod);
- extern int EXPORT_FUNC(grub_dl_unref) (grub_dl_t mod);
- extern int EXPORT_FUNC(grub_dl_ref_count) (grub_dl_t mod);
+diff --git a/include/grub/mm.h b/include/grub/mm.h
+index 44fde7cb9033..5d916809666c 100644
+--- a/include/grub/mm.h
++++ b/include/grub/mm.h
+@@ -20,6 +20,7 @@
+ #ifndef GRUB_MM_H
+ #define GRUB_MM_H	1
+ 
++#include <grub/err.h>
+ #include <grub/types.h>
+ #include <grub/symbol.h>
+ #include <config.h>
+@@ -28,6 +29,21 @@
+ # define NULL	((void *) 0)
+ #endif
+ 
++#define GRUB_MM_ADD_REGION_NONE        0
++#define GRUB_MM_ADD_REGION_CONSECUTIVE (1 << 0)
++
++/*
++ * Function used to request memory regions of `grub_size_t` bytes. The second
++ * parameter is a bitfield of `GRUB_MM_ADD_REGION` flags.
++ */
++typedef grub_err_t (*grub_mm_add_region_func_t) (grub_size_t, unsigned int);
++
++/*
++ * Set this function pointer to enable adding memory-regions at runtime in case
++ * a memory allocation cannot be satisfied with existing regions.
++ */
++extern grub_mm_add_region_func_t EXPORT_VAR(grub_mm_add_region_fn);
++
+ void grub_mm_init_region (void *addr, grub_size_t size);
+ void *EXPORT_FUNC(grub_calloc) (grub_size_t nmemb, grub_size_t size);
+ void *EXPORT_FUNC(grub_malloc) (grub_size_t size);
 -- 
 2.32.0
 
