@@ -1,60 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nYimJ-0005XX-4O
-	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2022 02:22:59 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:50154)
+	id 1nYimK-0005Ym-Pk
+	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2022 02:23:00 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:50176)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimF-0005Wu-Er
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimH-0005XN-J0
  for grub-devel@gnu.org; Mon, 28 Mar 2022 02:22:57 -0400
-Received: from [2607:f8b0:4864:20::1036] (port=53042
- helo=mail-pj1-x1036.google.com)
+Received: from [2607:f8b0:4864:20::1034] (port=38781
+ helo=mail-pj1-x1034.google.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYim9-0005Dt-8C
- for grub-devel@gnu.org; Mon, 28 Mar 2022 02:22:55 -0400
-Received: by mail-pj1-x1036.google.com with SMTP id v4so13072886pjh.2
- for <grub-devel@gnu.org>; Sun, 27 Mar 2022 23:22:48 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nYimF-0005FQ-Vs
+ for grub-devel@gnu.org; Mon, 28 Mar 2022 02:22:57 -0400
+Received: by mail-pj1-x1034.google.com with SMTP id
+ gp15-20020a17090adf0f00b001c7cd11b0b3so8861748pjb.3
+ for <grub-devel@gnu.org>; Sun, 27 Mar 2022 23:22:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=9vaFNqwKUd9X7gsUsEwfcjUSaY7ZnrgWvD0T18FXSKI=;
- b=WN3qKnnyGAOvfLwONlGC1ZGyZxOM1F8ZVhm3n8uxDRWkCXe4VoFUxJMsB8TB9+cQYK
- PuAvg2QlOr1Iikcx3RBR9tCSxClZSpxq8JogQay3km+nhdaXyPlkQYpX1uznheVvsHSa
- 0tEqs7+lVwkZKFbHvHziFV4EjIZpY/VuaInf0=
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=J1x877pi5ctwhOWvGEFASB7umxsahDXvimHktRAzx6I=;
+ b=JwbwUW7y157RtI99WYmmwz+YMVSI4LqqBvCUfOytfelhw6LUutFN88zPoCvkOps1N1
+ tiYlojaWW9ZRtDdQ07XYkQTkzkd4tf2AIfv19HpCGL0gRiNUVcTAWiw8LEanq5teDNDB
+ tdQX+/AX0z3IXyh8H2N0VtEMEPdZFboD8jsAg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=9vaFNqwKUd9X7gsUsEwfcjUSaY7ZnrgWvD0T18FXSKI=;
- b=nxQ/XwQDOrUjSMpDqPEHL8rJ6jue1JxmhwxnUpYwRRlJpLOK3Hv1odn5LnOCROS9iB
- ztu7FU2vJfdS45sT9OK0vIaXsp+TCzWwUhCYUCZcy0lJTRBKDs3afb2W1Zga2F8ZiZ82
- TkC1Ud00Me9aS1KhPrmBWgdhRI1SR3HB4iaa6jxjHhzACvSlvCUYooiEO5Uu555OFaq8
- huAPzofJvaperDYMx7t6A3ScTLSGBWoEXQ4UUL74JD2KItQTs/lbe9sgaPSTB+L2eQeP
- mBz/QoxDbE2GQwVBBlfeiV06uafvNNvrhWTjpPn3tJWCeZaPfJNo2i+mSgKrcpOEs6Xx
- IRWA==
-X-Gm-Message-State: AOAM530/sWPuW+3hovpnyVlyYBnOh8lOB4fjuUyy9lCvVJ1/8yq4W8j6
- VNhLAaxd/qZrples9hSIsWDjroB5T0WCBQ==
-X-Google-Smtp-Source: ABdhPJz0dA54r5jVbj4QnV9WF+ScBLnosPBSp+f+GIvQFe3vywJBbl8nLbQWgyemQywQmbHM5E3orA==
-X-Received: by 2002:a17:90a:8591:b0:1b9:da10:2127 with SMTP id
- m17-20020a17090a859100b001b9da102127mr39148565pjn.13.1648448567063; 
- Sun, 27 Mar 2022 23:22:47 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=J1x877pi5ctwhOWvGEFASB7umxsahDXvimHktRAzx6I=;
+ b=W0CiXhZa1izK+N6Pye7Sryu37Io1NUqUDXQmhJyRAgZFOshRqRPsTxl7gScmazk3+d
+ 3DO3QUe7qmHqDjF3/ds/jghXXA0CIojrvuFsMXmTevSydWrXhGFWOvYwW8BWZBLBHR64
+ CjMQTtceTUvqOmrhZmbFa6eTPTiKOow+1yQtgUsSZv0ZW18yoZc73wJMsXDgxDXQd4z0
+ XYkMGNavw5VvFZMQ/6vLXmyCHGKSKra2oNMTh2kXUEx+lbkpK7xZbu6BvEW2vjIyQ0EA
+ M4W0Q8JGpEnjPMDr0Xbg1v3YafjbxS4acnueQHxsplLnsE72ogGxytwfeIqSI4dcZhGp
+ IkaQ==
+X-Gm-Message-State: AOAM532iEtKB0YBOk5MiXqXdrHe7WW+YqBKUIvGDKkXqI1rG5BL0qXJb
+ OpLdzIu9wDOlTs7RHe5TdoApZjxbIPrFwA==
+X-Google-Smtp-Source: ABdhPJwwb+fQsGGWrUCWxq60gGQtvFN0KWbAzNRp4uhsLyWnTViFU8+8Y4zxtREKldE4exEX2cmZaA==
+X-Received: by 2002:a17:902:a3cb:b0:151:e52e:fa0c with SMTP id
+ q11-20020a170902a3cb00b00151e52efa0cmr24316531plb.70.1648448574406; 
+ Sun, 27 Mar 2022 23:22:54 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:743e:bc3e:ec72:bf20])
  by smtp.gmail.com with ESMTPSA id
- w24-20020a639358000000b00385fcbf8e55sm12184160pgm.28.2022.03.27.23.22.45
+ k6-20020a056a00134600b004faba67f9d4sm14949957pfu.197.2022.03.27.23.22.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Mar 2022 23:22:46 -0700 (PDT)
+ Sun, 27 Mar 2022 23:22:54 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl,
  Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 00/15] Dynamic allocation of memory regions and IBM vTPM v2
-Date: Mon, 28 Mar 2022 17:22:25 +1100
-Message-Id: <20220328062240.878781-1-dja@axtens.net>
+Subject: [PATCH v2 02/15] mm: assert that we preserve header vs region
+ alignment
+Date: Mon, 28 Mar 2022 17:22:27 +1100
+Message-Id: <20220328062240.878781-3-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20220328062240.878781-1-dja@axtens.net>
+References: <20220328062240.878781-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::1036
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 2607:f8b0:4864:20::1034
  (failed)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1036;
- envelope-from=dja@axtens.net; helo=mail-pj1-x1036.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1034.google.com
 X-Spam_score_int: -6
 X-Spam_score: -0.7
 X-Spam_bar: /
@@ -75,59 +79,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Mar 2022 06:22:57 -0000
+X-List-Received-Date: Mon, 28 Mar 2022 06:22:59 -0000
 
-Hi all,
+grub_mm_region_init() does:
 
-This is, at long last, an updated version of my series extending Patrick's
-dynamic memory regions to ieee1275.
+  h = (grub_mm_header_t) (r + 1);
 
-Noteworthy changes:
+where h is a grub_mm_header_t and r is a grub_mm_region_t.
 
- - reworked debug prints as grub_dprintfs. Folded the ieee1275 ones into the
-   ieee1275 patches.
+Cells are supposed to be GRUB_MM_ALIGN aligned, but while grub_mm_dump
+ensures this vs the region header, grub_mm_region_init() does not.
 
- - reworked the ieee1275 runtime memory claiming to be more resilient and better
-   documented.
+It's better to be explicit than implicit here: rather than changing
+grub_mm_region_init() to ALIGN_UP(), require that the struct is
+explictly a multiple of the header size.
 
- - fixed comment style and hopefully addressed all other change requests.
+Signed-off-by: Daniel Axtens <dja@axtens.net>
 
- - grub will now try asking for contiguous memory and then, if that fails, for
-   discontiguous memory - in case region merging with the discontiguous memory
-   is sufficient to allow the eventual allocation to succeed.
+---
+v2: Thanks Daniel K for feedback.
+---
+ include/grub/mm_private.h | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
- - The ieee1275 code agressively rounds up the size of the region for a dynamic
-   allocation - it will now retry with a more precise size if the larger
-   allocation fails.
+diff --git a/include/grub/mm_private.h b/include/grub/mm_private.h
+index 203533cc3d42..d3f2321e14fb 100644
+--- a/include/grub/mm_private.h
++++ b/include/grub/mm_private.h
+@@ -20,6 +20,7 @@
+ #define GRUB_MM_PRIVATE_H	1
+ 
+ #include <grub/mm.h>
++#include <grub/misc.h>
+ 
+ /* For context, see kern/mm.c */
+ 
+@@ -89,4 +90,17 @@ typedef struct grub_mm_region
+ extern grub_mm_region_t EXPORT_VAR (grub_mm_base);
+ #endif
+ 
++static inline void
++grub_mm_size_sanity_check (void) {
++  /* Ensure we preserve alignment when doing h = (grub_mm_header_t) (r + 1) */
++  COMPILE_TIME_ASSERT ((sizeof (struct grub_mm_region) %
++		        sizeof (struct grub_mm_header)) == 0);
++
++  /*
++   * GRUB_MM_ALIGN is supposed to represent cell size, and a mm_header is
++   * supposed to be 1 cell.
++   */
++  COMPILE_TIME_ASSERT (sizeof (struct grub_mm_header) == GRUB_MM_ALIGN);
++}
++
+ #endif
+-- 
+2.32.0
 
-The memtool module is included as an RFC only and will require more work, as
-discussed in the patch.
-
-I've also included Stefan's vTPM patch - Stefan kindly tested that his patch
-worked with my memory rework series. I have added his tested-by to relevant
-Power-specific patches only.
-
-Kind regards,
-Daniel
-
-Daniel Axtens (8):
-  grub-shell: pseries: don't pass fw_opt to qemu
-  mm: assert that we preserve header vs region alignment
-  mm: when adding a region, merge with region after as well as before
-  mm: debug support for region operations
-  ieee1275: request memory with ibm,client-architecture-support
-  ieee1275: drop len -= 1 quirk in heap_init
-  ieee1275: support runtime memory claiming
-  [RFC] Add memtool module with memory allocation stress-test
-
-Patrick Steinhardt (6):
-  mm: Drop unused unloading of modules on OOM
-  mm: Allow dynamically requesting additional memory regions
-  efi: mm: Always request a fixed number of pages on init
-  efi: mm: Extract function to add memory regions
-  efi: mm: Pass up errors from `add_memory_regions ()`
-  efi: mm: Implement runtime addition of pages
-
-Stefan Berger (1):
-  ibmvtpm: Add support for trusted boot using a vTPM 2.0
 
