@@ -1,83 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nZXix-0000MK-BX
-	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2022 08:46:55 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:49822)
+	id 1nZinZ-0007ns-Ey
+	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2022 20:36:26 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:40250)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
- id 1nZXiv-0000E2-8s
- for grub-devel@gnu.org; Wed, 30 Mar 2022 08:46:53 -0400
-Received: from bedivere.hansenpartnership.com ([96.44.175.130]:41898)
+ (Exim 4.90_1) (envelope-from <dpsmith@apertussolutions.com>)
+ id 1nZinU-0007lv-DF
+ for grub-devel@gnu.org; Wed, 30 Mar 2022 20:36:20 -0400
+Received: from sender4-of-o51.zoho.com ([136.143.188.51]:21103)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
- id 1nZXis-0006nR-OS
- for grub-devel@gnu.org; Wed, 30 Mar 2022 08:46:52 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=hansenpartnership.com; s=20151216; t=1648644405;
- bh=KAfrZgKEul9aSsbZ36kPU6Tj18oRXB0dM4HC3xvmmXw=;
- h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
- b=nn8AAgM02CcbhIpBEc+LRzvcURan3/dQ3hkEigyO4ktwhNb3MknZmgEA8v2ISWf66
- eMqota5PANQaFP/P2ctxTAmBUX9sLJc1dq/gRo/1HQUgIMF279FtC6TlvXRsw0DFby
- WoqCIRieFcgtb4AgBtxbYQp5x+DKFfwU8NjJNOfI=
-Received: from localhost (localhost [127.0.0.1])
- by bedivere.hansenpartnership.com (Postfix) with ESMTP id 55C651288359;
- Wed, 30 Mar 2022 08:46:45 -0400 (EDT)
-Received: from bedivere.hansenpartnership.com ([127.0.0.1])
- by localhost (bedivere.hansenpartnership.com [127.0.0.1]) (amavisd-new,
- port 10024)
- with ESMTP id nDP9QrI8rjHM; Wed, 30 Mar 2022 08:46:45 -0400 (EDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=hansenpartnership.com; s=20151216; t=1648644405;
- bh=KAfrZgKEul9aSsbZ36kPU6Tj18oRXB0dM4HC3xvmmXw=;
- h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
- b=nn8AAgM02CcbhIpBEc+LRzvcURan3/dQ3hkEigyO4ktwhNb3MknZmgEA8v2ISWf66
- eMqota5PANQaFP/P2ctxTAmBUX9sLJc1dq/gRo/1HQUgIMF279FtC6TlvXRsw0DFby
- WoqCIRieFcgtb4AgBtxbYQp5x+DKFfwU8NjJNOfI=
-Received: from lingrow.int.hansenpartnership.com (unknown
- [IPv6:2601:5c4:4300:c551::c14])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest
- SHA256) (No client certificate requested)
- by bedivere.hansenpartnership.com (Postfix) with ESMTPSA id A54551288358;
- Wed, 30 Mar 2022 08:46:43 -0400 (EDT)
-Message-ID: <41521e8ecd2876327cd8dd929b32aa3b7e9daca8.camel@HansenPartnership.com>
+ (Exim 4.90_1) (envelope-from <dpsmith@apertussolutions.com>)
+ id 1nZinR-0006PO-VX
+ for grub-devel@gnu.org; Wed, 30 Mar 2022 20:36:19 -0400
+ARC-Seal: i=1; a=rsa-sha256; t=1648686970; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=K8T+uHskJaos5V9OED/eC2qH+L5so1s+6tCZ8uFNKBYd1R07a3+sjrROp17LseNzQeVLNNk8pxnLWDzuLacO7OCNVsVpTRRPevnJ3gIMgg1wpYkD+V515aCKPeMgrvrZD90jmjT+fpDSJviMy+TeUsylfJW4qaZAUqFsbrzNGcU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1648686970;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:References:Subject:To;
+ bh=Fe9LNg1IOgAJF+0EWMxfVT5zQoYnvRy5Xxc7KvtGuW4=; 
+ b=QXNKnNKXX510AJBBqUIPOKeOFCznZI7UPw1+5hCJJjfnRb/+M3Mrwfuz+HdQEQ1kxja8DIHQuFezjTloAu+nd+b3BhLlOCa6dHzPhvGm8+XUOOC7jsjDzR495gKZRUW02eTqCeTw+scN9PNWN4vt8Ft39MUl4s4S0fEriktFNSk=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=apertussolutions.com;
+ spf=pass  smtp.mailfrom=dpsmith@apertussolutions.com;
+ dmarc=pass header.from=<dpsmith@apertussolutions.com>
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1648686970; 
+ s=zoho; d=apertussolutions.com; i=dpsmith@apertussolutions.com;
+ h=Message-ID:Date:MIME-Version:From:From:Subject:Subject:To:To:Cc:Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding:Message-Id:Reply-To;
+ bh=Fe9LNg1IOgAJF+0EWMxfVT5zQoYnvRy5Xxc7KvtGuW4=;
+ b=LQCyc/CUxS/WkQP0SvKojevKcFUuc9/Av94cbbb4+ZzIutO1Ojh3qvzOY3d9nJbB
+ fQWnfmmd8F2Hp0FVlAxPUHnfs5hPZqMC0nv1nxj0+AwfIlFM6ETQKJkRDDP+u54BNDG
+ HaCdFk6+JbEhG6ciN76flXpruBym/jT8smsFO7a8=
+Received: from [10.10.1.138] (static-72-81-132-2.bltmmd.fios.verizon.net
+ [72.81.132.2]) by mx.zohomail.com
+ with SMTPS id 1648686969599709.4131390280043;
+ Wed, 30 Mar 2022 17:36:09 -0700 (PDT)
+Message-ID: <c3ecd65f-bb10-8d14-500d-d6e2ece9b336@apertussolutions.com>
+Date: Wed, 30 Mar 2022 20:35:50 -0400
+MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.7.0
+From: "Daniel P. Smith" <dpsmith@apertussolutions.com>
 Subject: Re: Linux DRTM on UEFI platforms
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
 To: Ard Biesheuvel <ardb@kernel.org>, Matthew Garrett <mjg59@srcf.ucam.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Alec Brown
- <alec.r.brown@oracle.com>,  Kanth Ghatraju <kanth.ghatraju@oracle.com>,
- Ross Philipson <ross.philipson@oracle.com>,  "dpsmith@apertussolutions.com"
- <dpsmith@apertussolutions.com>, "piotr.krol@3mdeb.com"
- <piotr.krol@3mdeb.com>,  "krystian.hebel@3mdeb.com"
- <krystian.hebel@3mdeb.com>, "persaur@gmail.com" <persaur@gmail.com>,
- "Yoder, Stuart" <stuart.yoder@arm.com>, Andrew Cooper
- <andrew.cooper3@citrix.com>,  "michal.zygowski@3mdeb.com"
- <michal.zygowski@3mdeb.com>, "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>, 
- linux-efi <linux-efi@vger.kernel.org>, Linux Kernel Mailing List
- <linux-kernel@vger.kernel.org>,  The development of GNU GRUB
- <grub-devel@gnu.org>, Kees Cook <keescook@chromium.org>
-Date: Wed, 30 Mar 2022 08:46:41 -0400
-In-Reply-To: <CAMj1kXHJxmdLie1JE=k3O4zne8tHED7g63rj42q-sL_JQUpvNw@mail.gmail.com>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ Alec Brown <alec.r.brown@oracle.com>,
+ Kanth Ghatraju <kanth.ghatraju@oracle.com>,
+ Ross Philipson <ross.philipson@oracle.com>,
+ "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>,
+ "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
+ "persaur@gmail.com" <persaur@gmail.com>, "Yoder, Stuart"
+ <stuart.yoder@arm.com>, Andrew Cooper <andrew.cooper3@citrix.com>,
+ "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>,
+ James Bottomley <James.Bottomley@hansenpartnership.com>,
+ "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>,
+ linux-efi <linux-efi@vger.kernel.org>,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ Kees Cook <keescook@chromium.org>
 References: <20220329174057.GA17778@srcf.ucam.org>
  <CAMj1kXE-7yPTBgQQKXRnQbdvLMv6D7=CowtQ38PdpPVa3SW-Ag@mail.gmail.com>
- <20220330071103.GA809@srcf.ucam.org>
- <CAMj1kXE9WrBOUG6MRQ90cMH_NvvCw_jVCar5Dsj+gkZr1AA0MQ@mail.gmail.com>
- <20220330071859.GA992@srcf.ucam.org>
- <CAMj1kXHfw75GphiewQzbA-swsMD3AGunyhc9HSue_xqrHt9GhQ@mail.gmail.com>
- <20220330072755.GA1169@srcf.ucam.org>
- <CAMj1kXHJxmdLie1JE=k3O4zne8tHED7g63rj42q-sL_JQUpvNw@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.34.4 
-MIME-Version: 1.0
+Content-Language: en-US
+In-Reply-To: <CAMj1kXE-7yPTBgQQKXRnQbdvLMv6D7=CowtQ38PdpPVa3SW-Ag@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=96.44.175.130;
- envelope-from=James.Bottomley@HansenPartnership.com;
- helo=bedivere.hansenpartnership.com
+X-ZohoMailClient: External
+Received-SPF: pass client-ip=136.143.188.51;
+ envelope-from=dpsmith@apertussolutions.com; helo=sender4-of-o51.zoho.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -90,60 +86,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Mar 2022 12:46:53 -0000
+X-List-Received-Date: Thu, 31 Mar 2022 00:36:20 -0000
 
-On Wed, 2022-03-30 at 09:39 +0200, Ard Biesheuvel wrote:
-> On Wed, 30 Mar 2022 at 09:27, Matthew Garrett <mjg59@srcf.ucam.org>
-> wrote:
-> > On Wed, Mar 30, 2022 at 09:23:17AM +0200, Ard Biesheuvel wrote:
-> > > On Wed, 30 Mar 2022 at 09:19, Matthew Garrett <
-> > > mjg59@srcf.ucam.org> wrote:
-> > > > From a conceptual perspective we've thought of the EFI stub as
-> > > > being logically part of the bootloader rather than the early
-> > > > kernel, and the bootloader is a point where the line is drawn.
-> > > > My guy feeling is that jumping into the secure kernel
-> > > > environment before EBS has been called is likely to end badly.
-> > > 
-> > > If you jump back into the system firmware, sure.
-> > > 
-> > > But the point I was trying to make is that you can replace that
-> > > with your own minimal implementation of EFI that just exposes a
-> > > memory map and some protocols and nothing else, and then the
-> > > secure launch kernel would be entirely in charge of the execution
-> > > environment.
-> > 
-> > We can't just replace system firmware with an imitation of the same
-> > - for instance, configuring the cold boot prevention memory
-> > overwrite requires us to pass a variable through to the real
-> > firmware, and that's something that we do in the stub.
-> > 
-> 
-> But these are exactly the kinds of things the secure launch kernel
-> wants to be made aware of, no? The secure launch kernel could just
-> MITM the calls that it chooses to allow, and serve other calls
-> itself.
+Greetings Matthew,
 
-The problem would become that the MITM firmware has to be evolved in
-lockstep with the boot stub.  The problem isn't really a point in time,
-figure out what config the boot stub extracts from EFI now and measure
-it, it's an ongoing one: given an evolving kernel and UEFI subsystem
-means that over time what configuration the kernel extracts from EFI
-changes, how do we make sure it's all correctly measured before secure
-launch?
+First thank you to you and James for taking time out of your busy
+schedules to sit down with us and work through all of this.
 
-If the MITM doesn't support a capability a newer kernel acquires, that
-MITM must fail secure launch ... which becomes a nightmare for the
-user.
+Hey Ard,
 
-One possibility might be that the MITM actually does nothing at all
-except record Boot Service requests and responses up to exit boot
-services (EBS).  We could call that record the boot configuration and
-measure it, plus we could then intercept EBS, and do the DRTM secure
-launch to the return point.  It's conceptually similar Matthew's idea
-of a callback except it won't require modification of the boot
-parameters.
+On 3/30/22 03:02, Ard Biesheuvel wrote:>> 1) From an EFI maintainer
+perspective, is making the contract between
+>> the boot stub and the kernel explicit viable?
+>>
+>
+> No. The direction of travel has been to define EFI boot only in terms
+> of the handover from the loader to the stub. What happens next is up
+> to the architecture, and is deliberately not specified, because it is
+> considered to be internal Linux ABI. We've deviated from this once for
+> Xen on ARM, but this means we have already painted ourselves into a
+> corner when it comes the way we use DT internally at the handover
+> point between stub and kernel proper, and I am not eager to repeat
+> that. Locking down the stub-to-kernel protocol for all architectures
+> is not the way to go.
 
-James
+To help provide some visual context, for EFI today there is,
 
+                                        bzImage
+[EFI boot manager] -> [[efi-stub] -> [setup kernel] -> [main kernel]]
 
+Where the efi-stub is responsible for interacting with firmware to
+configure the system, store that configuration for the setup kernel and
+the main kernel, and then call EBS before entering the setup kernel.
+
+For Secure Launch the flow (on Intel) is,
+
+      CPU instruction                   bzImage
+[preamble] -> [ACM] -> [[sl-stub] -> [setup kernel] -> [main kernel]]
+
+In order to make the CPU instruction call to enter the ACM the system
+must be in a very specific quiescent state. This includes but not
+exhaustively,
+  * EBS must have been called
+  * TPM should have all localities closed
+  * IOMMU PMRs must be programmed appropriately
+  * TXT heap space allocated
+  * TXT heap space populated with config structures
+  * All APs must be in a specific idle state
+  * Execution is on the BSP
+Carrying all this out is what is considered the DRTM preamble.
+
+This is the wrinkle because the setup kernel and main kernel are both
+predicated on the efi-stub and the efi-stub is predicated on running
+before EBS. So how can this wrinkle be addressed? The TrenchBoot project
+proposed that the information collected by the efi-stub be formally
+documented for two reasons, 1. to allow the sl-stub to be aware of what
+and where all external data is being injected into the kernel so any
+data that may be security critical could be measured, and 2. it would
+allow third parties, e.g. GRUB, could correctly configure the system,
+pass all EFI related information correctly to the setup kernel and the
+main kernel before executing the preamble. Where the former is more of a
+concern than enabling the latter.
+
+Relating to what information is security critical, this can be a bit
+subjective. For example Dave Weston has a twitter thread[1][2][3] over
+what state Azure Attestation can validate for a DRTM Windows system.
+This reflects what Microsoft believes it's customers will want to
+validate about a Windows system before accessing services and data
+stored in Azure. For Linux Secure Launch measuring everything would
+obviously provide the finest grain of assertions regarding how the
+kernel was configured to run but that comes at the expense that is
+incurred for taking the measurements. To date the selection of
+measurements have been an attempt of balancing the most meaningful
+measurements with how many measurements should be taken. For instance it
+would be possible to hash the SRTM (firmware) TPM event log to provide
+an assertion of what its contents were at dynamic launch. Is that a
+meaningful measurement? Not necessarily since there are other means to
+validate the log but there is likely someone who is super cautious and
+would like to see the extra layer of validation.
+
+>> 2) If so, is it desirable?
+>>
+>> 3) If either (1) or (2) is "no", is it reasonable to ensure that all
+>> potentially security-critical state or configuration changes to the
+>> boot stub are reviewed by DRTM people to verify whether the secure
+>> launch code needs to be updated to match?
+>
+> Wouldn't it be better for the secure launch kernel to boot the EFI
+> entrypoint directly? As it happens, I just completed a PoC last week
+> for a minimal implementation of EFI (in Rust) that only carries the
+> pieces that the EFI stub needs to boot Linux. It is currently just a
+> proof of concept that only works on QEMU/arm64, but it should not be
+> too hard to adapt it for x86 and for booting a kernel that has already
+> been loaded to memory.
+
+IIUC, as you can see above, entering the efi-stub from the dynamic
+launch will fail because EBS will have been called.
+
+v/r,
+dps
+
+[1] https://twitter.com/dwizzzlemsft/status/1508517758635446273
+[2] https://twitter.com/dwizzzlemsft/status/1508602527482146816
+[3] https://twitter.com/dwizzzlemsft/status/1508852935261794312
 
