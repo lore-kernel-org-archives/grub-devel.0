@@ -1,42 +1,155 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1najxC-00070Z-5q
-	for mharc-grub-devel@gnu.org; Sat, 02 Apr 2022 16:02:34 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:44508)
+	id 1nbnsh-00044e-W0
+	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2022 14:26:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37740)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1najxA-00070P-Dy
- for grub-devel@gnu.org; Sat, 02 Apr 2022 16:02:32 -0400
-Received: from mail-0301.mail-europe.com ([188.165.51.139]:52843)
+ (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
+ id 1nbnse-00041j-Ve
+ for grub-devel@gnu.org; Tue, 05 Apr 2022 14:26:16 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:44642)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1najx7-0001Bj-8K
- for grub-devel@gnu.org; Sat, 02 Apr 2022 16:02:31 -0400
-Date: Sat, 02 Apr 2022 20:02:17 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
- s=protonmail; t=1648929745;
- bh=KyvO5BICQCwKEAkQw8cyWpRpMwmSnd5AXTMjtKQDS44=;
- h=Date:To:From:Reply-To:Subject:Message-ID:From:To:Cc:Date:Subject:
- Reply-To:Feedback-ID:Message-ID;
- b=NRgskiGppapB5I0gVlMnsYd+ucV4CscQ46pFg7elogJVUVweqyD9Y9PJZLFHDm1a+
- RXClC9FkjJzPgF6uywiDj0qMliWsh507T0UORoZEbgFgV4Tg2hSYV9YRKyYZPkZRfg
- 7ysih2d0AJtSdftGPEjyit27NVwHvh/bLRmLHCf0wRlVtZV55SdcWLPOKdwuHtkoUi
- Q8UyGuKQJojNHDuX5vW+ZtcbmYywotPzHW5OvVOqcWa8YdeJwyuUYesanxlq3l4Rc+
- D3EHhnKccfR92yuSzk/4n08B4xDizLOS96+WX9cBnqPAXoz2icN7f/DINFaav3TqML
- X/Gjj9xdQhkIQ==
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-From: Maxim Fomin <maxim@fomin.one>
-Reply-To: Maxim Fomin <maxim@fomin.one>
-Subject: [PATCH v2 0/1] plainmount: Support plain encryption mode.
-Message-ID: <htTS73EoL7cySih0hVYfdV-ZcSaUkasq2EykejgpowVef0w4dRDCFTEs3dJvHjnBlBZk4t_Coa_7TyLwPWnTs-wMtS9MJf03Z4B-dHIUTUA=@fomin.one>
+ (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
+ id 1nbnsb-0005Mj-QC
+ for grub-devel@gnu.org; Tue, 05 Apr 2022 14:26:15 -0400
+Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 235H2TNN012558
+ for <grub-devel@gnu.org>; Tue, 5 Apr 2022 18:26:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=from : to : cc :
+ subject : date : message-id : content-transfer-encoding : content-type :
+ mime-version; s=corp-2021-07-09;
+ bh=dWyVhv1ysGknSpGbulUdacnkbNOYHrw94dqVPxy0daM=;
+ b=nI8V0spzD9JiamrlOgVjlykv7XElmhDqjGCGHfzeD1HubPnLUr2b4IgxGDGv8dzKlTPL
+ n5jKsbNh6JD9X060VvlEQY8jsgSPD0lcsW1lr9N1rJz3bhXUvWMJPDO3wDm0CJ6yIZMl
+ K+LHJVdmTS3uFwZNJfzhakYW0VXYir6Pa1CAuP7ZF5mmKM1igCFKbHYKw6VJcJed3uRU
+ q0Ykzyy5gVWtcn1RKec3uyPwzUFcQ0J0Rh8hqEoSZ/f3Fiv7Y355HwDkLevrO8ZwkI+1
+ JcprlcuTBYqBxCRAEbwaiwyGIhCQCETzL6Z0wJLnwOktSKsVncVlzOt7w4BqhoghV1xl fA== 
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
+ by mx0b-00069f02.pphosted.com with ESMTP id 3f6cwceq50-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Tue, 05 Apr 2022 18:26:07 +0000
+Received: from pps.filterd
+ (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
+ with SMTP id 235IGOfg033160
+ for <grub-devel@gnu.org>; Tue, 5 Apr 2022 18:26:06 GMT
+Received: from nam12-bn8-obe.outbound.protection.outlook.com
+ (mail-bn8nam12lp2177.outbound.protection.outlook.com [104.47.55.177])
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com with ESMTP id
+ 3f6cx3r8gq-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Tue, 05 Apr 2022 18:26:06 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=VIeDhqIJpiHhyPXwiWm4NvPTKoQvdKosMq8xBQe2eEzi2bpgKpO3t22kNBCvSjMc3lIXe6TaBuiGQTDiQS5L8BQ4jcR0YLbTuCeUFNvXWzdydsgwgfV7vIenYf7plxci94xrBAr3cpnbkChb6CK+4ZpwJDWL9UATk0NGJepC1kD3gOmUjr2qLEBrLr8FD+ERrNx9BUdC2Co/suI6T8i1eMyWqS5lJM5C8ypHXMaZFeYWNeF2KdkbfVW/VsVkSsaZRkKBuYvs+7Mvbt2gy/havMPsCRyjjvwjOCPHmWc70siceOeJQrQJPsyhy4LKNnnSDOAz0JNdpWkvMquwSqQ2Gg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dWyVhv1ysGknSpGbulUdacnkbNOYHrw94dqVPxy0daM=;
+ b=H+McwpUrpr2ufi9eOYpQVnLZ+ZHssqod6ll2gsPspCfgXTN7V4LLIRHi3x+TUDXFPXfc3LRK9MHR7f0AbnbFZBFoG+RP5621EGm9bEOoOcFlnDu+iMjMRdBq0twmtf0TyIjuc2uCaoCj/nwkGRkP5ro7YNmDxln0VeKS9DWIt5cXBN6o/LAXVOszQyyh+okxVp4h0AhhE3zQbd7F8xmvI8qYIInbMHxiOgMBpfrc/rW7ead8Yk/pjOXkqoSEqXjwNE+ki82vjzvUGZ4+MdYlLZavr5lpc9Yhs41ht04OmIfwP/v+tweDmJCZFYyK/vJLmqNha27zzqeWdbW6FpJzpA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dWyVhv1ysGknSpGbulUdacnkbNOYHrw94dqVPxy0daM=;
+ b=xPZVuWvPMyPTTOOjYTs73ZgUGBWpGYLmtRnxKalC+h45BKW4jhwLda8PwHqxFSC2a7B30gKxfR8nyqXCJVq3TTiewbEOcOytj1jMQJFq0TpIrOVXbyVGr3H+KfuVFndztUX9zydF73okSMjhJ8jnIAZnt4RxpiTsPB6WlkR3MkM=
+Received: from BLAPR10MB5138.namprd10.prod.outlook.com (2603:10b6:208:322::8)
+ by DM5PR10MB1882.namprd10.prod.outlook.com (2603:10b6:3:10e::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5123.31; Tue, 5 Apr
+ 2022 18:26:03 +0000
+Received: from BLAPR10MB5138.namprd10.prod.outlook.com
+ ([fe80::3917:6438:32a5:f7e2]) by BLAPR10MB5138.namprd10.prod.outlook.com
+ ([fe80::3917:6438:32a5:f7e2%4]) with mapi id 15.20.5123.031; Tue, 5 Apr 2022
+ 18:26:03 +0000
+From: Darren Kenny <darren.kenny@oracle.com>
+To: grub-devel@gnu.org
+Cc: darren.kenny@oracle.com
+Subject: [PATCH 1/1] jpeg: Fix possible invalid loop boundary condition
+Date: Tue,  5 Apr 2022 18:25:52 +0000
+Message-Id: <75af16bc2e46bba677a55fc1ce225ff5e35c6321.1649183118.git.darren.kenny@oracle.com>
+X-Mailer: git-send-email 2.27.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BY5PR16CA0004.namprd16.prod.outlook.com
+ (2603:10b6:a03:1a0::17) To BLAPR10MB5138.namprd10.prod.outlook.com
+ (2603:10b6:208:322::8)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=188.165.51.139; envelope-from=maxim@fomin.one;
- helo=mail-0301.mail-europe.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 5f455cc9-de76-4a5d-db74-08da1731bdf6
+X-MS-TrafficTypeDiagnostic: DM5PR10MB1882:EE_
+X-Microsoft-Antispam-PRVS: <DM5PR10MB18824F7B2916E83A3291FAF9F4E49@DM5PR10MB1882.namprd10.prod.outlook.com>
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: GCsTCFrCX8wnHm66rGxoGA8fhFS96Kd6RwM5kqumt086UUqdJjXD6VnC2iLYSxI52if3JLmkjbLC5k3aeX8vCiyQIeVYXZOISTZy8JjBwn8ny3KkGt5/q96OjFTOwFMMmH8Mp8HjBpU9JGLN2wMgr6+DglLcvWPc339jyCymuJK1gFMTbMrHksgyIZFwXMxc3gUbe0fXBM3StTDoBp1FF9BqSU+7V8vkshWq0PzluZILRuQh47tfk8YdYwzuBe42HczMyAB6wDoWBsgqbYY2c7TwVeFAUpVBasuR+6TwHSkYWXnBQ9yPkw+c7kPlw9CveB+rgW8yXLyfUySug54K+sidZiW5hB7QXZMFSRzYRddl7umXlKuD8yHW5uTIke8zlRfXzlbySOXyGZ/Qa0IHEz3a/FSUaxt3UUR72mhwkY0o65ubW/UjAm5iHtHyUJGfolecq02Bh+N/46Ey5O90JSTv1RvJjPYOPu0HnTeyaAqY9YABoS16mbBeV0uE9JXqyTAU+dgBXErDpUFWjqQ1w3oRxAKhrMALIOUcWbA1T3Chuh2I0UD8NJ0xEu4QLvaKAfSwwOVzNq78eMKW6NXimXBrWLZz9OzFsYDIJOJepjIpqgj5AVVYNY/m2dX9elyC4VGMNHi92oW2xuOLMo9Sj+iIZ5vYN0ag+kaQBV3jgN82Pg6X+hkVnNb7y2WafYVNlxXy4drVRT3F0Xq29QoTCg==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BLAPR10MB5138.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230001)(366004)(66946007)(66476007)(4326008)(52116002)(508600001)(8676002)(66556008)(4744005)(6486002)(5660300002)(316002)(6506007)(36756003)(107886003)(6916009)(6666004)(2906002)(44832011)(186003)(2616005)(26005)(86362001)(38100700002)(8936002)(38350700002)(83380400001)(6512007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?C4U/o9KlYZbikje59Zhqj2DyI/wR9yh79nfFmUD7FAd4LfGqzRBIlu6Fk3/H?=
+ =?us-ascii?Q?91k7KTJwYw1sl6MZy6U14Ss98LFbx46wDAaU/UyxxfKZkHtBEQkYMze/UIgr?=
+ =?us-ascii?Q?//YegYLgcsbvSxBbvSYU1t9JbGtSkxbOilzEFWNAenBX0Gm3RSK1ovn80r6C?=
+ =?us-ascii?Q?O97Cy0z2p30oRC0u39a6TWvLfzZ2PM08MKNo3kWN0sN4IZ9PXfCNAc0z5l2l?=
+ =?us-ascii?Q?DYbIag7/ERRaacoVkwx9qBZ+yl7sSmvG5BoBfaj/8idXPt+nkTGyw3NrwKas?=
+ =?us-ascii?Q?MawjFyfvTDGi7Xgc/UtLdYlp/Jl9YAZ2jCk55Y/qdrhlnXGQON9wJmRaZSqt?=
+ =?us-ascii?Q?g0JAFKrkzk9cFTpwQ4ndxisQd8/5PV/a8T8z9+Jr17I4QwK8I9fYGPP8qOdd?=
+ =?us-ascii?Q?r+7Z2XXOqlVheikWO79oKghyDKxDEpdNn+U6UrLbH4YYp7wXX4Hvo17fl8aa?=
+ =?us-ascii?Q?84BSAE8aYoWGJUBYyOSDiGUNXVALZ7kuAANVHWcQSwAnXBsrPFwthxQWwDVS?=
+ =?us-ascii?Q?wZuxq1ys7mJpcQ2W80ib6e0aBeWvNbNYN8VjijUSg5W3jQz/bpyXLBAGrTDl?=
+ =?us-ascii?Q?5fabmCmB11rGM79MsvAPkdSGh8ieb32qGPkj23ngLU+t9fIPgnAxmi7QyUaC?=
+ =?us-ascii?Q?kT2aOUM+qWg1mWOFuJt3kb71MZvNJBazvcsEYvNjGdjhqwuQDm07BtHSzL5F?=
+ =?us-ascii?Q?ciiEAhe6GRGK9+nsbjSs2TQXikb6qkJ55iNFAiL9/jYNHXrGJrMvqfy3lFvt?=
+ =?us-ascii?Q?ExsbqrfeUglFRJ3ZhPa/tCj1QEVeh7KHRqQpmzkpSWiQ5TIE2S8OiRtSbCBh?=
+ =?us-ascii?Q?9KngKqqEjsvx70tLahMnaMajtD/xHYi4omrXf7AssNMcJeb5ujwerUy8w8bE?=
+ =?us-ascii?Q?g2vjE0QGr2IknkVKNO+D7s/iRDfOne9G1feLXQ5jDYtmjyWyyZTJt28wDzHR?=
+ =?us-ascii?Q?jx2jPqMuOVR/V9A0KWRMZKiwe4KZ9xS1JNJY79xrq8WvvzRmgaTPYBXSqEOf?=
+ =?us-ascii?Q?vL04eKFw/VjlvCCEKdl5Vp0Csv2qKan6Tu+Kd0qQ0wbSZJdX+Tpq1RehxHB3?=
+ =?us-ascii?Q?JYQwv+wt0VMGwp8D45wQJDTC8LqbGpzgFO1b9HpY2pvDsadKMIdP57nRi1a7?=
+ =?us-ascii?Q?VgrC/CpTZ3GM8hbPJIc7FitX6mHNBNeqI8xnCo5Lurt4mfsGhxDcfLK3ANAc?=
+ =?us-ascii?Q?QzGJoQlDW/376f0bwjgjjoPVS4OgVyejQYZLdcJ5LmOpLIb8jkF8E7kHNdQc?=
+ =?us-ascii?Q?UOJspCuu4kWoON4USs9NTnsVhJRCpPbYQXBh/pM4f36xQ4atYThxvvFFLLUD?=
+ =?us-ascii?Q?5aLq8hEbTqvCSmwSS+rpWOJM1xQYYxBwVzRhKUN4agifl4BKFDjbvRuwyPqp?=
+ =?us-ascii?Q?yafmJTSbZuLtuCCzNBxe4lfxIrWjj2cyexAl07nGwlm5uwVg7zIBMXqlylUZ?=
+ =?us-ascii?Q?AAukOir8CgSu08hFvbzQYuDiZ/nEMwsVyWwjO+Lb89MnRDXaWZfujCmmZjgm?=
+ =?us-ascii?Q?EKRlptG/iKTM3TkNLZHqJN96NNNGnuJWJgHL1j8YsBsrXielbB0dfywHXCD3?=
+ =?us-ascii?Q?z3ak6xy1DetJfv9Qbn+9DCO3BuWXVe2MQZCbXth2SHKUo7UzGVlwtXDwuBc9?=
+ =?us-ascii?Q?JWv4gqIfntmBcIw3YOx33D9WV+cMoGxdZpdaUVuFMVqYO7021DM+JYKcyryM?=
+ =?us-ascii?Q?bhFbjkjful1/SlJCQL2ymmWoWlM4QEwTM27TCFqmba41mibNr5ydRH06wCTe?=
+ =?us-ascii?Q?dnI16MfrDZHubCHHfkUC4a1v9UzwFQQ=3D?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5f455cc9-de76-4a5d-db74-08da1731bdf6
+X-MS-Exchange-CrossTenant-AuthSource: BLAPR10MB5138.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Apr 2022 18:26:03.6503 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jMI5CjrGqhtsFOSCscvs8RG/ayqmWX+kg+3oVT/RVL8xTSKa36L3mnjfU035u+GM74DHZfUMul0Bsi8M3qxVhw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM5PR10MB1882
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.425, 18.0.850
+ definitions=2022-04-05_05:2022-04-04,
+ 2022-04-05 signatures=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
+ spamscore=0 bulkscore=0
+ adultscore=0 mlxscore=0 phishscore=0 suspectscore=0 mlxlogscore=997
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2202240000
+ definitions=main-2204050103
+X-Proofpoint-ORIG-GUID: F-Kn29SKz1V-OPh5M4xUyiikqtdVf2Qe
+X-Proofpoint-GUID: F-Kn29SKz1V-OPh5M4xUyiikqtdVf2Qe
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=darren.kenny@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -49,681 +162,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Apr 2022 20:02:32 -0000
+X-List-Received-Date: Tue, 05 Apr 2022 18:26:17 -0000
 
+The value of next_marker is adjusted based on the a word sized value
+read from data->file.
+
+The updated next_marker value should reference a location in the file
+just beyond the huffman table, and as such should not have a value
+larger than the size of the file.
+
+Fixes: CID 73657
+
+Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
 ---
- docs/grub.texi              |  47 ++++
- grub-core/Makefile.core.def |   5 +
- grub-core/disk/plainmount.c | 511 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 563 insertions(+)
- create mode 100644 grub-core/disk/plainmount.c
+ grub-core/video/readers/jpeg.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index caba8befb..1e4126569 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -4071,6 +4071,7 @@ you forget a command, you can run the command @comman=
-d{help}
- * parttool::                    Modify partition table entries
- * password::                    Set a clear-text password
- * password_pbkdf2::             Set a hashed password
-+* plainmount::                  Open device encrypted in plain mode.
- * play::                        Play a tune
- * probe::                       Retrieve device info
- * rdmsr::                       Read values from model-specific registers
-@@ -4363,6 +4364,9 @@ function is supported, as Argon2 is not yet supported=
-.
+diff --git a/grub-core/video/readers/jpeg.c b/grub-core/video/readers/jpeg.c
+index e31602f766ae..c47ffd65151e 100644
+--- a/grub-core/video/readers/jpeg.c
++++ b/grub-core/video/readers/jpeg.c
+@@ -199,6 +199,12 @@ grub_jpeg_decode_huff_table (struct grub_jpeg_data *data)
+   next_marker = data->file->offset;
+   next_marker += grub_jpeg_get_word (data);
+ 
++  if (next_marker > data->file->size)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "jpeg: invalid huffman table");
++    }
++
+   while (data->file->offset + sizeof (count) + 1 <= next_marker)
+     {
+       id = grub_jpeg_get_byte (data);
+-- 
+2.27.0
 
- Also, note that, unlike filesystem UUIDs, UUIDs for encrypted devices must=
- be
- specified without dash separators.
-+
-+Support for plain encryption mode (plain dm-crypt) is provided via separat=
-e
-+plainmount command.
- @end deffn
-
- @node cutmem
-@@ -4929,6 +4933,49 @@ to generate password hashes.  @xref{Security}.
- @end deffn
-
-
-+@node plainmount
-+@subsection plainmount
-+
-+@deffn Command plainmount device [@option{-h} hash] [@option{-c} cipher] [=
-@option{-o} offset] [@option{-b} disk size] [@option{-s} key size] [@option=
-{-S} sector size] [@option{-p} password] [@option{-d} keyfile] [@option{-O}=
- keyfile offset]
-+
-+Setup access to encrypted in plain mode device. Password can be specified =
-in
-+two ways: as a secret passphrase or as a byte array from keyfile or device
-+block with the option @option{-d}. Passphrase can be provided interactivel=
-y
-+from console or with option @option{-p}. Keyfile/device block can be a reg=
-ular
-+file or some partition/disk. The length of the key from keyfile/device blo=
-ck
-+is limited by @option{-O} (offset of device first block) and @option{-s} (=
-key
-+size) options and cannot be larger than cryptomount limit (currently 128 b=
-ytes).
-+
-+Cipher @option{-c} and keysize @option{-s} options are mandatory. Hash opt=
-ion
-+@option{-h} is mandatory if keyfile/disk block is not specified. The keyfi=
-le
-+parameter @option{-d} has higher priority than option @option{-p}.
-+
-+Option @option{-S} determines encrypted disk block size and can be 512 (de=
-fault)
-+or 1024, 2048, 4096 bytes. Note: disk sector size in plain mode is set at =
-encryption
-+time, attempt to decrypt already created device with diffferent sector siz=
-e will
-+result in error.
-+
-+Options @option{-o}, @option{-b} and @option{-O} are interpreted as size i=
-n
-+term of bytes where suffixes 'K', 'M' and 'G' (1024^N) are available.
-+
-+Options @option{-s} must be specified in bits (for example: -s 256 or -s 5=
-12).
-+
-+The plainmount command can report internal cryptographic errors. If it hap=
-pens,
-+check hash, key size and cipher options - they should match each other.
-+Successfully decrypted disks are named as (cryptoX) and have linear numera=
-tion
-+with other decrypted devices opened by cryptodisk.
-+
-+Note, all encryption arguments (cipher, hash, key size, disk offset and di=
-sk
-+sector size) must match those which were used to setup encrypted device. I=
-f
-+any of them does not match actual argument used during initial encryption,
-+plainmount will return garbage data and GRUB will report unknown filesyste=
-m
-+of opened disk. Note, writing data to such virtual device will result in d=
-ata
-+loss if underlying partition hosted some filesystem. If encrypted disk hos=
-ts
-+some high level abstraction (like LVM2 or MDRAID) it will be created under
-+separate name.
-+@end deffn
-+
-+
- @node play
- @subsection play
-
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 8022e1c0a..ce8478055 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1184,6 +1184,11 @@ module =3D {
-   common =3D disk/luks.c;
- };
-
-+module =3D {
-+  name =3D plainmount;
-+  common =3D disk/plainmount.c;
-+};
-+
- module =3D {
-   name =3D luks2;
-   common =3D disk/luks2.c;
-diff --git a/grub-core/disk/plainmount.c b/grub-core/disk/plainmount.c
-new file mode 100644
-index 000000000..1e467bcc8
---- /dev/null
-+++ b/grub-core/disk/plainmount.c
-@@ -0,0 +1,511 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2003,2007,2010,2011,2019  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/cryptodisk.h>
-+#include <grub/dl.h>
-+#include <grub/err.h>
-+#include <grub/extcmd.h>
-+#include <grub/partition.h>
-+#include <grub/file.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+static const struct grub_arg_option options[] =3D
-+  {
-+    /* TRANSLATORS: It's still restricted to this module only.  */
-+    {"hash", 'h', 0, N_("Password hash"), 0, ARG_TYPE_STRING},
-+    {"cipher", 'c', 0, N_("Password cipher"), 0, ARG_TYPE_STRING},
-+    {"offset", 'o', 0, N_("Device offset"), 0, ARG_TYPE_STRING},
-+    {"disk-size", 'b', 0, N_("Device size"), 0, ARG_TYPE_STRING},
-+    {"key-size", 's', 0, N_("Key size (in bits)"), 0, ARG_TYPE_INT},
-+    {"sector-size", 'S', 0, N_("Device sector size"), 0, ARG_TYPE_INT},
-+    {"password", 'p', 0, N_("Password (key)"), 0, ARG_TYPE_STRING},
-+    {"keyfile", 'd', 0, N_("Keyfile/disk path"), 0, ARG_TYPE_STRING},
-+    {"keyfile-offset", 'O', 0, N_("Keyfile offset."), 0, ARG_TYPE_STRING},
-+    {0, 0, 0, 0, 0, 0}
-+  };
-+
-+struct grub_plainmount_args
-+{
-+  char *key_data, *cipher, *mode, *hash, *keyfile;
-+  grub_size_t offset, size, key_size, sector_size, keyfile_offset;
-+  grub_disk_t disk;
-+};
-+typedef struct grub_plainmount_args *grub_plainmount_args_t;
-+
-+
-+/* Cryptodisk setkey() function wrapper */
-+static grub_err_t
-+plainmount_setkey (grub_cryptodisk_t dev, grub_uint8_t *data,
-+                   grub_size_t size)
-+{
-+  gcry_err_code_t code =3D grub_cryptodisk_setkey (dev, data, size);
-+  if (code !=3D GPG_ERR_NO_ERROR)
-+    {
-+      grub_dprintf ("plainmount", "password crypto status is %d\n", code);
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+                         N_("cannot set key from password. "
-+                            "Check keysize/hash/cipher options."));
-+    }
-+  return GRUB_ERR_NONE;
-+}
-+
-+
-+/* Parse disk size suffix */
-+static grub_size_t plainmount_parse_suffix (char *arg)
-+{
-+  const char *p =3D NULL;
-+  grub_errno =3D GRUB_ERR_NONE;
-+  grub_size_t val =3D grub_strtoull (arg, &p, 0);
-+  switch (*p)
-+    {
-+      case 'K':
-+      case 'k':
-+        val =3D val * 1024;
-+        break;
-+      case 'M':
-+      case 'm':
-+        val =3D val * 1024*1024;
-+        break;
-+      case 'G':
-+      case 'g':
-+        val =3D val * 1024*1024*1024;
-+        break;
-+      case '\0':
-+        break;
-+      default:
-+        val =3D (grub_size_t) -1;
-+    }
-+  return val;
-+}
-+
-+/* Configure cryptodisk uuid */
-+static void plainmount_set_uuid (grub_cryptodisk_t dev)
-+{
-+  grub_size_t pos =3D 0;
-+  static const char *uuid =3D "00000000-0000-0000-0000-000000000000";
-+  grub_snprintf (dev->uuid, sizeof (dev->uuid)-1, "%32lu", dev->id+1);
-+  while (dev->uuid[pos++] =3D=3D ' ');
-+  grub_memcpy (dev->uuid, uuid, pos-1);
-+  COMPILE_TIME_ASSERT (sizeof (dev->uuid) >=3D sizeof (uuid));
-+}
-+
-+
-+/* Configure cryptodevice sector size (-S option) */
-+static grub_err_t
-+plainmount_configure_sectors (grub_cryptodisk_t dev, grub_plainmount_args_=
-t cargs)
-+{
-+  grub_disk_addr_t total_sectors;
-+
-+  /* cryptsetup allows only 512/1024/2048/4096 byte sectors */
-+  if (!(cargs->sector_size =3D=3D 512 || cargs->sector_size =3D=3D 1024 ||
-+        cargs->sector_size =3D=3D 2048 || cargs->sector_size =3D=3D 4096))
-+        return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+                           N_("invalid sector size -S %"PRIuGRUB_SIZE
-+                              ", only 512/1024/2048/4096 are allowed"),
-+                           cargs->sector_size);
-+  switch (cargs->sector_size)
-+    {
-+      case 1024:
-+        dev->log_sector_size =3D 10;
-+        break;
-+      case 2048:
-+        dev->log_sector_size =3D 11;
-+        break;
-+      case 4096:
-+        dev->log_sector_size =3D 12;
-+        break;
-+      default:
-+        dev->log_sector_size =3D 9;
-+    }
-+
-+  /* Convert size to sectors */
-+  if (cargs->size)
-+    total_sectors =3D cargs->size / 512;
-+  else
-+    {
-+      total_sectors =3D grub_disk_native_sectors (cargs->disk);
-+      if (total_sectors =3D=3D GRUB_DISK_SIZE_UNKNOWN)
-+        return grub_error (GRUB_ERR_BAD_DEVICE,
-+                           N_("cannot determine disk %s size"),
-+                           cargs->disk->name);
-+    }
-+  total_sectors =3D grub_convert_sector (total_sectors, GRUB_DISK_SECTOR_B=
-ITS,
-+                                       dev->log_sector_size);
-+  if (total_sectors =3D=3D 0)
-+    return grub_error (GRUB_ERR_BAD_DEVICE,
-+                       N_("cannot determine disk size"));
-+  dev->offset_sectors =3D grub_divmod64 (cargs->offset, cargs->sector_size=
-, NULL);
-+  if (total_sectors <=3D dev->offset_sectors)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+                       N_("specified disk offset is larger than disk size"=
-));
-+  dev->total_sectors =3D total_sectors - dev->offset_sectors;
-+  grub_dprintf ("plainmount", "log_sector_size=3D%d, total_sectors=3D%"PRI=
-uGRUB_SIZE
-+                ", offset_sectors=3D%"PRIuGRUB_SIZE"\n", dev->log_sector_s=
-ize,
-+                dev->total_sectors, dev->offset_sectors);
-+  return GRUB_ERR_NONE;
-+}
-+
-+
-+/* Hashes a password into a key and stores it with cipher. */
-+static grub_err_t
-+plainmount_configure_password (grub_cryptodisk_t dev, grub_plainmount_args=
-_t cargs)
-+{
-+  const gcry_md_spec_t *hash =3D NULL;
-+  grub_uint8_t derived_hash[GRUB_CRYPTODISK_MAX_KEYLEN * 2], *dh =3D deriv=
-ed_hash;
-+  char *p;
-+  unsigned int round, i;
-+  unsigned int len, size;
-+
-+  /* Check hash */
-+  hash =3D grub_crypto_lookup_md_by_name (cargs->hash);
-+  if (!hash)
-+    return grub_error (GRUB_ERR_FILE_NOT_FOUND,
-+                       N_("couldn't load %s hash (perhaps a typo?)"),
-+                       cargs->hash);
-+
-+  if (hash->mdlen > GRUB_CRYPTODISK_MAX_KEYLEN)
-+        return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+                           N_("hash length %"PRIuGRUB_SIZE
-+                              " exceeds maximum %d bits"),
-+                           hash->mdlen, GRUB_CRYPTODISK_MAX_KEYLEN * 8);
-+  dev->hash =3D hash;
-+
-+  /* Hack to support the "none" hash */
-+  if (dev->hash)
-+    len =3D dev->hash->mdlen;
-+  else
-+    len =3D cargs->key_size;
-+
-+  /* Option -p was not set */
-+  if (cargs->key_data[0] =3D=3D '\0')
-+  {
-+    grub_disk_t source =3D cargs->disk;
-+    char *part =3D grub_partition_get_name (source->partition);
-+    grub_printf_ (N_("Enter passphrase for %s%s%s: "), source->name,
-+                  source->partition !=3D NULL ? "," : "",
-+                  part !=3D NULL ? part : N_("UNKNOWN"));
-+    grub_free (part);
-+
-+    if (!grub_password_get (cargs->key_data, GRUB_CRYPTODISK_MAX_PASSPHRAS=
-E-1))
-+        grub_error (GRUB_ERR_BAD_ARGUMENT, N_("password not supplied"));
-+  }
-+
-+  p =3D grub_malloc (cargs->key_size + 2 + cargs->key_size / len);
-+  if (!p)
-+    return GRUB_ERR_OUT_OF_MEMORY;
-+
-+  /* Hash password */
-+  for (round =3D 0, size =3D cargs->key_size; size; round++, dh +=3D len, =
-size -=3D len)
-+    {
-+      for (i =3D 0; i < round; i++)
-+=09p[i] =3D 'A';
-+
-+      grub_strcpy (p + i, cargs->key_data);
-+
-+      if (len > size)
-+=09len =3D size;
-+
-+      grub_crypto_hash (dev->hash, dh, p, grub_strlen (p));
-+    }
-+  grub_free (p);
-+  return plainmount_setkey (dev, derived_hash, cargs->key_size);
-+}
-+
-+
-+/* Read keyfile as a file */
-+static grub_err_t
-+plainmount_configure_keyfile (grub_cryptodisk_t dev, grub_plainmount_args_=
-t cargs)
-+{
-+  grub_file_t keyfile =3D grub_file_open (cargs->keyfile, GRUB_FILE_TYPE_N=
-ONE);
-+  if (!keyfile)
-+      return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("cannot open keyfile =
-%s"),
-+                       cargs->keyfile);
-+
-+  if (grub_file_seek (keyfile, cargs->keyfile_offset) =3D=3D (grub_off_t)-=
-1)
-+      return grub_error (GRUB_ERR_FILE_READ_ERROR,
-+                        N_("cannot seek keyfile at offset %"PRIuGRUB_SIZE)=
-,
-+                        cargs->keyfile_offset);
-+
-+  if (cargs->key_size > (keyfile->size - cargs->keyfile_offset))
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+                         N_("Specified key size (%"PRIuGRUB_SIZE") is too =
-small"
-+                            " for keyfile size (%"PRIuGRUB_SIZE") and offs=
-et (%"
-+                            PRIuGRUB_SIZE")"),
-+                         cargs->key_size, keyfile->size,
-+                         cargs->keyfile_offset);
-+  else
-+    cargs->key_size =3D keyfile->size - cargs->keyfile_offset;
-+
-+  if (grub_file_read (keyfile, cargs->key_data, cargs->key_size) !=3D
-+       (grub_ssize_t) cargs->key_size)
-+     return grub_error (GRUB_ERR_FILE_READ_ERROR, N_("error reading key fi=
-le"));
-+
-+  return plainmount_setkey (dev, (grub_uint8_t*)cargs->key_data, cargs->ke=
-y_size);
-+}
-+
-+
-+/* Read keyfile as a disk segment */
-+static grub_err_t
-+plainmount_configure_keydisk (grub_cryptodisk_t dev, grub_plainmount_args_=
-t cargs)
-+{
-+  grub_err_t err;
-+
-+  char *keydisk_name =3D grub_file_get_device_name (cargs->keyfile);
-+  grub_disk_t keydisk =3D grub_disk_open (cargs->keyfile);
-+  if (!keydisk)
-+    {
-+      err =3D grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unable to open disk %=
-s"),
-+                         keydisk_name);
-+      goto cleanup;
-+    }
-+  if (grub_disk_read (keydisk, 0, cargs->keyfile_offset,
-+                      cargs->key_size, cargs->key_data) !=3D GRUB_ERR_NONE=
-)
-+    {
-+      err =3D grub_error (GRUB_ERR_READ_ERROR, N_("failed to read from dis=
-k %s"),
-+                        keydisk_name);
-+      goto cleanup;
-+    }
-+  err =3D plainmount_setkey (dev, (grub_uint8_t*)cargs->key_data, cargs->k=
-ey_size);
-+
-+cleanup:
-+  grub_free (keydisk_name);
-+  if (keydisk)
-+    grub_disk_close (keydisk);
-+  return err;
-+}
-+
-+
-+/* Plainmount command entry point */
-+static grub_err_t
-+grub_cmd_plainmount (grub_extcmd_context_t ctxt, int argc, char **args)
-+{
-+  struct grub_arg_list *state =3D ctxt->state;
-+  struct grub_plainmount_args cargs =3D {0};
-+  grub_cryptodisk_t dev =3D NULL;
-+  char *diskname =3D NULL, *disklast =3D NULL;
-+  grub_size_t len;
-+  grub_err_t err =3D GRUB_ERR_BUG;
-+  const char *p =3D NULL;
-+
-+  if (argc < 1)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("device name required"));
-+
-+  /* Open SOURCE disk */
-+  diskname =3D args[0];
-+  len =3D grub_strlen (diskname);
-+  if (len && diskname[0] =3D=3D '(' && diskname[len - 1] =3D=3D ')')
-+    {
-+      disklast =3D &diskname[len - 1];
-+      *disklast =3D '\0';
-+      diskname++;
-+    }
-+  cargs.disk =3D grub_disk_open (diskname);
-+  if (!cargs.disk)
-+    {
-+      if (disklast)
-+        *disklast =3D ')';
-+      err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
-+                        N_("cannot open disk %s"), diskname);
-+      goto exit;
-+    }
-+
-+  /* Check whether required arguments are specified */
-+  if (!state[1].set || !state[4].set)
-+    {
-+      err =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "cipher/key size must be =
-set");
-+      goto exit;
-+    }
-+  if (!state[0].set && !state[7].set)
-+    {
-+      err =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "hash algorithm must be s=
-et");
-+      goto exit;
-+    }
-+
-+  /* Allocate all stuff here */
-+  cargs.hash =3D  state[0].set ? grub_strdup (state[0].arg) : NULL;
-+  cargs.cipher =3D grub_strdup (state[1].arg);
-+  cargs.keyfile =3D state[7].set ? grub_strdup (state[7].arg) : NULL;
-+  dev =3D grub_zalloc (sizeof *dev);
-+  cargs.key_data =3D grub_zalloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
-+  if ((!cargs.hash && state[0].set) || !cargs.cipher ||
-+      (!cargs.keyfile && state[7].set) || !dev || !cargs.key_data)
-+    {
-+      err =3D grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
-+      goto exit;
-+    }
-+
-+  /* Parse cmdline arguments */
-+  if (state[2].set)
-+    {
-+      cargs.offset =3D plainmount_parse_suffix (state[2].arg);
-+      if (cargs.offset =3D=3D (grub_size_t)-1)
-+        {
-+          err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
-+=09                    N_("unrecognized offset suffix"));
-+          goto exit;
-+        }
-+    }
-+  if (state[3].set)
-+  {
-+    cargs.size =3D grub_strtoull (state[3].arg, &p, 0);
-+    cargs.size =3D plainmount_parse_suffix (state[3].arg);
-+    if (cargs.size =3D=3D (grub_size_t)-1)
-+      {
-+        err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
-+=09                  N_("unrecognized disk size suffix"));
-+        goto exit;
-+      }
-+  }
-+  grub_errno =3D GRUB_ERR_NONE;
-+  cargs.key_size =3D grub_strtoull (state[4].arg, &p, 0) / 8;
-+  if (state[4].set && (*p !=3D '\0' || grub_errno !=3D GRUB_ERR_NONE))
-+   {
-+     err =3D grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized key size"=
-));
-+     goto exit;
-+   }
-+  cargs.sector_size =3D state[5].set ? grub_strtoull (state[5].arg, &p, 0)=
- : 512;
-+  if (state[5].set && (*p !=3D '\0' || grub_errno !=3D GRUB_ERR_NONE))
-+   {
-+     err =3D grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized sector si=
-ze"));
-+     goto exit;
-+   }
-+  if (state[8].set)
-+  {
-+    cargs.keyfile_offset =3D plainmount_parse_suffix (state[8].arg);
-+    if (cargs.keyfile_offset =3D=3D (grub_size_t)-1)
-+      {
-+        err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
-+=09                  N_("unrecognized keyfile offset suffix"));
-+        goto exit;
-+      }
-+  }
-+
-+  /* Check key size */
-+  if (cargs.key_size > GRUB_CRYPTODISK_MAX_KEYLEN)
-+    {
-+      err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
-+                        N_("invalid key size %"PRIuGRUB_SIZE
-+                           " (exceeds maximum %d bits)"),
-+                        cargs.key_size, GRUB_CRYPTODISK_MAX_KEYLEN * 8);
-+      goto exit;
-+    }
-+
-+   /* Check password size */
-+   if (state[6].set && grub_strlen (state[6].arg) + 1 >
-+       GRUB_CRYPTODISK_MAX_PASSPHRASE)
-+     {
-+       err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
-+=09=09         N_("password exceeds maximium size"));
-+       goto exit;
-+     }
-+   if (state[6].set)
-+    grub_strcpy (cargs.key_data, state[6].arg);
-+
-+  /* Check cipher mode */
-+  cargs.mode =3D grub_strchr (cargs.cipher,'-');
-+  if (!cargs.mode)
-+    {
-+      err =3D grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid cipher mode")=
-);
-+      goto exit;
-+    }
-+  else
-+    *cargs.mode++ =3D '\0';
-+
-+  /* Check cipher */
-+  if (grub_cryptodisk_setcipher (dev, cargs.cipher, cargs.mode)!=3D GRUB_E=
-RR_NONE)
-+    {
-+      err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
-+=09=09        N_("invalid cipher %s"), cargs.cipher);
-+      goto exit;
-+    }
-+
-+  /* Warn if hash and keyfile are both provided */
-+  if (cargs.keyfile && state[0].arg)
-+    grub_printf_ (N_("warning: hash is ignored if keyfile is specified\n")=
-);
-+
-+  /* Warn if key file offset is provided without key file */
-+  if (!state[7].set && state[8].set)
-+    grub_printf_ (N_("warning: keyfile offset without keyfile is ignored\n=
-"));
-+
-+  /* Warn if -p option is specified with keyfile */
-+  if (state[6].set && state[7].set)
-+    grub_printf_ (N_("warning: password specified with -p option"
-+                     "is ignored if keyfile is provided\n"));
-+
-+  grub_dprintf ("plainmount",
-+              "parameters: cipher=3D%s, hash=3D%s, key_size=3D%"PRIuGRUB_S=
-IZE
-+=09      ", keyfile=3D%s, keyfile offset=3D%"PRIuGRUB_SIZE"\n",
-+              cargs.cipher, cargs.hash, cargs.key_size,
-+              cargs.keyfile ? cargs.keyfile : NULL,
-+              cargs.keyfile_offset);
-+
-+  err =3D plainmount_configure_sectors (dev, &cargs);
-+  if (err !=3D GRUB_ERR_NONE)
-+    goto exit;
-+
-+  /* Configure keyfile/keydisk/password */
-+  if (cargs.keyfile)
-+    if (grub_strchr (cargs.keyfile, '/'))
-+      err =3D plainmount_configure_keyfile (dev, &cargs);
-+    else
-+      err =3D plainmount_configure_keydisk (dev, &cargs);
-+  else
-+    err =3D plainmount_configure_password (dev, &cargs);
-+  if (err !=3D GRUB_ERR_NONE)
-+    goto exit;
-+
-+  err =3D grub_cryptodisk_insert (dev, diskname, cargs.disk);
-+  if (err !=3D GRUB_ERR_NONE)
-+    {
-+      grub_printf_ (N_("cannot initialize cryptodisk. "
-+                    "Check cipher/key size/hash arguments.\n"));
-+      goto exit;
-+    }
-+
-+  dev->modname =3D "plainmount";
-+  dev->source_disk =3D cargs.disk;
-+  plainmount_set_uuid (dev);
-+
-+exit:
-+  grub_free (cargs.hash);
-+  grub_free (cargs.cipher);
-+  grub_free (cargs.keyfile);
-+  grub_free (cargs.key_data);
-+  if (err !=3D GRUB_ERR_NONE && cargs.disk)
-+    grub_disk_close (cargs.disk);
-+  if (err !=3D GRUB_ERR_NONE && dev)
-+    grub_free (dev);
-+  return err;
-+}
-+
-+static grub_extcmd_t cmd;
-+GRUB_MOD_INIT (plainmount)
-+{
-+  cmd =3D grub_register_extcmd ("plainmount", grub_cmd_plainmount, 0,
-+=09=09=09      N_("[-h hash] [-c cipher] [-o offset] [-b disk-size]"
-+=09=09=09      " [-s key-size] [-S sector-size] [-p password] "
-+=09=09=09      "[[-d keyfile] [-O keyfile offset]] <SOURCE>"),
-+=09=09=09      N_("Open partition encrypted in plain mode."),
-+=09=09=09      options);
-+}
-+
-+GRUB_MOD_FINI (plainmount)
-+{
-+  grub_unregister_extcmd (cmd);
-+}
---
-2.35.1
 
