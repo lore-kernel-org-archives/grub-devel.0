@@ -1,33 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nc7x0-0000Z6-K2
-	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2022 11:52:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59676)
+	id 1nc86D-00043k-DB
+	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2022 12:01:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33836)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nc7wy-0000Yy-OC
- for grub-devel@gnu.org; Wed, 06 Apr 2022 11:52:04 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:53596)
+ id 1nc86A-00041l-LM
+ for grub-devel@gnu.org; Wed, 06 Apr 2022 12:01:34 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:53611)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nc7ww-0006yq-KY
- for grub-devel@gnu.org; Wed, 06 Apr 2022 11:52:04 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39552 "EHLO
+ id 1nc866-0000wS-Vz
+ for grub-devel@gnu.org; Wed, 06 Apr 2022 12:01:34 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:39562 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2127819AbiDFPv7 (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 6 Apr 2022 17:51:59 +0200
+ id S2127819AbiDFQB1 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 6 Apr 2022 18:01:27 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 6 Apr 2022 17:51:56 +0200
+Date: Wed, 6 Apr 2022 18:01:25 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Peter Jones <pjones@redhat.com>
-Cc: grub-devel@gnu.org, rharwood@redhat.com
-Subject: Re: [PATCH] misc: Make grub_min() and grub_max() more resilient.
-Message-ID: <20220406155156.maws5ush4aaxdpj4@tomti.i.net-space.pl>
-References: <20220324200638.3388997-1-pjones@redhat.com>
+To: Michael Chang <mchang@suse.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2 2/3] Fix -Werror=array-bounds array subscript 0 is
+ outside array bounds
+Message-ID: <20220406160125.ilu2pxmapfyxuokj@tomti.i.net-space.pl>
+References: <20220328070054.13497-1-mchang@suse.com>
+ <20220328070054.13497-3-mchang@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220324200638.3388997-1-pjones@redhat.com>
+In-Reply-To: <20220328070054.13497-3-mchang@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,110 +50,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Apr 2022 15:52:04 -0000
+X-List-Received-Date: Wed, 06 Apr 2022 16:01:35 -0000
 
-On Thu, Mar 24, 2022 at 04:06:38PM -0400, Peter Jones wrote:
-> grub_min(a,b) and grub_max(a,b) use a relatively naive implementation
-> which leads to several problems:
-> - they evaluate their parameters more than once
-> - the naive way to address this, to declare temporary variables in a
->   statement-expression, isn't resilient against nested uses, because
->   MIN(a,MIN(b,c)) results in the temporary variables being declared in
->   two nested scopes, which may result in a build warning depending on
->   your build options.
+On Mon, Mar 28, 2022 at 03:00:53PM +0800, Michael Chang via Grub-devel wrote:
+> The grub is failing to build with gcc-12 in many places like this:
 >
-> This patch changes our implementation to use a statement-expression
-> inside a helper macro, and creates the symbols for the temporary
-> variables with __COUNTER__ (A GNU C cpp extension) and token pasting to
-> create uniquely named internal variables.
+> In function 'init_cbfsdisk',
+>     inlined from 'grub_mod_init' at ../../grub-core/fs/cbfs.c:391:3:
+> ../../grub-core/fs/cbfs.c:345:7: error: array subscript 0 is outside array bounds of 'grub_uint32_t[0]' {aka 'unsigned int[]'} [-Werror=array-bounds]
+>   345 |   ptr = *(grub_uint32_t *) 0xfffffffc;
+>       |   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 >
-> Signed-off-by: Peter Jones <pjones@redhat.com>
-> ---
->  grub-core/fs/reiserfs.c            | 28 +++++++++-------------------
->  grub-core/loader/multiboot_elfxx.c |  4 +---
->  include/grub/misc.h                | 25 +++++++++++++++++++++++--
->  3 files changed, 33 insertions(+), 24 deletions(-)
+> This is caused by gcc regression in 11/12 [1]. In a nut shell, the
+> warning is about detected invalid accesses at non-zero offsets to NULL
+> pointers. Since hardwired constant address is treated as NULL plus an
+> offset in the same underlying code, the warning is therefore triggered.
 >
-> diff --git a/grub-core/fs/reiserfs.c b/grub-core/fs/reiserfs.c
-> index 36b26ac98a0..42818c37622 100644
-> --- a/grub-core/fs/reiserfs.c
-> +++ b/grub-core/fs/reiserfs.c
-> @@ -42,16 +42,6 @@
+> Instead of inserting #pragma all over the places where literal pointers
+> are accessed to avoid diagnosing array-bounds, we can try to borrow the
+> idea from linux kernel that the absolute_pointer macro [2][3] is used to
+> disconnect a pointer using literal address from it's original object,
+> hence gcc won't be able to make assumptions on the boundary while doing
+> pointer arithmetic. With that we can greatly reduce the code we have to
+> cover up by making initial literal pointer assignment to use the new
+> wrapper but not having to track everywhere literal pointers are
+> accessed. This also makes code looks cleaner.
 >
->  GRUB_MOD_LICENSE ("GPLv3+");
+> Please note the absolute_pointer macro requires to be invoked in a
+> function as long as it is compound expression. Some global variables
+> with literal pointers has been changed to local ones in order to use
+> absolute_pointer to initialize it. The suffling is basically done in a
+> selective and careful way that the variable's scope doesn't matter being
+> local or global, for example, the global variable must not get modified
+> at run time throughout. For the record, here's the list of global
+> variables got shuffled in this patch.
 >
-> -#define MIN(a, b) \
-> -  ({ typeof (a) _a = (a); \
-> -     typeof (b) _b = (b); \
-> -     _a < _b ? _a : _b; })
-> -
-> -#define MAX(a, b) \
-> -  ({ typeof (a) _a = (a); \
-> -     typeof (b) _b = (b); \
-> -     _a > _b ? _a : _b; })
-> -
->  #define REISERFS_SUPER_BLOCK_OFFSET 0x10000
->  #define REISERFS_MAGIC_LEN 12
->  #define REISERFS_MAGIC_STRING "ReIsEr"
-> @@ -1076,7 +1066,7 @@ grub_reiserfs_read_real (struct grub_fshelp_node *node,
->    grub_reiserfs_set_key_type (&key, GRUB_REISERFS_ANY, 2);
->    initial_position = off;
->    current_position = 0;
-> -  final_position = MIN (len + initial_position, node->size);
-> +  final_position = grub_min (len + initial_position, node->size);
->    grub_dprintf ("reiserfs",
->  		"Reading from %lld to %lld (%lld instead of requested %ld)\n",
->  		(unsigned long long) initial_position,
-> @@ -1115,8 +1105,8 @@ grub_reiserfs_read_real (struct grub_fshelp_node *node,
->            grub_dprintf ("reiserfs_blocktype", "D: %u\n", (unsigned) block);
->            if (initial_position < current_position + item_size)
->              {
-> -              offset = MAX ((signed) (initial_position - current_position), 0);
-> -              length = (MIN (item_size, final_position - current_position)
-> +              offset = grub_max ((signed) (initial_position - current_position), 0);
-> +              length = (grub_min (item_size, final_position - current_position)
->                          - offset);
->                grub_dprintf ("reiserfs",
->                              "Reading direct block %u from %u to %u...\n",
-> @@ -1161,9 +1151,9 @@ grub_reiserfs_read_real (struct grub_fshelp_node *node,
->                grub_dprintf ("reiserfs_blocktype", "I: %u\n", (unsigned) block);
->                if (current_position + block_size >= initial_position)
->                  {
-> -                  offset = MAX ((signed) (initial_position - current_position),
-> -                                0);
-> -                  length = (MIN (block_size, final_position - current_position)
-> +                  offset = grub_max ((signed) (initial_position - current_position),
-> +				     0);
-> +                  length = (grub_min (block_size, final_position - current_position)
->                              - offset);
->                    grub_dprintf ("reiserfs",
->                                  "Reading indirect block %u from %u to %u...\n",
-> @@ -1205,7 +1195,7 @@ grub_reiserfs_read_real (struct grub_fshelp_node *node,
->    switch (found.type)
->      {
->        case GRUB_REISERFS_DIRECT:
-> -        read_length = MIN (len, item_size - file->offset);
-> +        read_length = grub_min (len, item_size - file->offset);
->          grub_disk_read (found.data->disk,
->                          (found.block_number * block_size) / GRUB_DISK_SECTOR_SIZE,
->                          grub_le_to_cpu16 (found.header.item_location) + file->offset,
-> @@ -1224,12 +1214,12 @@ grub_reiserfs_read_real (struct grub_fshelp_node *node,
->                          item_size, (char *) indirect_block_ptr);
->          if (grub_errno)
->            goto fail;
-> -        len = MIN (len, file->size - file->offset);
-> +        len = grub_min (len, file->size - file->offset);
->          for (indirect_block = file->offset / block_size;
->               indirect_block < indirect_block_count && read_length < len;
->               indirect_block++)
->            {
-> -            read = MIN (block_size, len - read_length);
-> +            read = grub_min (block_size, len - read_length);
+>  grub-core/commands/i386/pc/drivemap.c::int13slot
+>  grub-core/term/i386/pc/console.c::bios_data_area
+>  grub-core/term/ns8250.c::serial_hw_io_addr
+>
+> [1]
+> https://gcc.gnu.org/bugzilla/show_bug.cgi?id=99578
+> [2]
+> https://elixir.bootlin.com/linux/v5.16.14/source/include/linux/compiler.h#L180
+> [3]
+> https://elixir.bootlin.com/linux/v5.16.14/source/include/linux/compiler-gcc.h#L31
+>
+> Signed-off-by: Michael Chang <mchang@suse.com>
 
-I am OK with these changes but they should be done in separate patch or
-mentioned in the commit message you are doing them on the occasion.
-
-If you do that feel free to add my RB to the patch(es).
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
