@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nc91M-0004zZ-1J
-	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2022 13:00:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48350)
+	id 1nc91u-0005Ra-7R
+	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2022 13:01:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48512)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nc91K-0004zI-RN
- for grub-devel@gnu.org; Wed, 06 Apr 2022 13:00:38 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:53691)
+ id 1nc91s-0005Pi-KT
+ for grub-devel@gnu.org; Wed, 06 Apr 2022 13:01:12 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:53704)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nc91J-0001r0-Aj
- for grub-devel@gnu.org; Wed, 06 Apr 2022 13:00:38 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39664 "EHLO
+ id 1nc91r-0001x2-9j
+ for grub-devel@gnu.org; Wed, 06 Apr 2022 13:01:12 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:39670 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1968755AbiDFRAa (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 6 Apr 2022 19:00:30 +0200
+ id S2135189AbiDFRBE (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 6 Apr 2022 19:01:04 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 6 Apr 2022 19:00:28 +0200
+Date: Wed, 6 Apr 2022 19:01:03 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
-Subject: Re: [PATCH v8 1/7] cryptodisk: luks: unify grub_cryptodisk_dev
+Subject: Re: [PATCH v8 2/7] cryptodisk: geli: unify grub_cryptodisk_dev
  function names
-Message-ID: <20220406170028.caxiaxm73hvzocgy@tomti.i.net-space.pl>
+Message-ID: <20220406170103.p5ijmjyt5rtsmchn@tomti.i.net-space.pl>
 References: <cover.1641092534.git.development@efficientek.com>
- <e301e06b2586a2eff8926d5218ba4a6f6f153bc7.1641092534.git.development@efficientek.com>
+ <e759d96cd234f190e8d236dde6287575b1a9c38c.1641092534.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <e301e06b2586a2eff8926d5218ba4a6f6f153bc7.1641092534.git.development@efficientek.com>
+In-Reply-To: <e759d96cd234f190e8d236dde6287575b1a9c38c.1641092534.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,9 +51,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Apr 2022 17:00:39 -0000
+X-List-Received-Date: Wed, 06 Apr 2022 17:01:13 -0000
 
-On Sat, Jan 01, 2022 at 09:52:54PM -0600, Glenn Washburn wrote:
+On Sat, Jan 01, 2022 at 09:52:55PM -0600, Glenn Washburn wrote:
 > From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
 >
 > Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
