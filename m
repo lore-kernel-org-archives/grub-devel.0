@@ -1,33 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ncTA8-00028X-Bh
-	for mharc-grub-devel@gnu.org; Thu, 07 Apr 2022 10:31:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36904)
+	id 1ncTJz-0004DR-Ek
+	for mharc-grub-devel@gnu.org; Thu, 07 Apr 2022 10:41:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39168)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ncTA5-00024u-8V
- for grub-devel@gnu.org; Thu, 07 Apr 2022 10:31:02 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:55321)
+ id 1ncTJx-00048a-La
+ for grub-devel@gnu.org; Thu, 07 Apr 2022 10:41:13 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:55385)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ncTA2-0002BI-Cn
- for grub-devel@gnu.org; Thu, 07 Apr 2022 10:31:00 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:41906 "EHLO
+ id 1ncTJw-0003iv-7W
+ for grub-devel@gnu.org; Thu, 07 Apr 2022 10:41:13 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41942 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S82874AbiDGOaz (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 7 Apr 2022 16:30:55 +0200
+ id S2138814AbiDGOlI (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 7 Apr 2022 16:41:08 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 7 Apr 2022 16:30:53 +0200
+Date: Thu, 7 Apr 2022 16:41:04 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Darren Kenny <darren.kenny@oracle.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 1/1] jpeg: Fix possible invalid loop boundary condition
-Message-ID: <20220407143053.evinnh7akdwmnttf@tomti.i.net-space.pl>
-References: <75af16bc2e46bba677a55fc1ce225ff5e35c6321.1649183118.git.darren.kenny@oracle.com>
+To: Daniel Axtens <dja@axtens.net>
+Cc: grub-devel@gnu.org, leif@nuviainc.com, stefanb@linux.ibm.com,
+	ps@pks.im
+Subject: Re: [PATCH v2 00/15] Dynamic allocation of memory regions and IBM
+ vTPM v2
+Message-ID: <20220407144104.oau5itt3nk7fycfj@tomti.i.net-space.pl>
+References: <20220328062240.878781-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <75af16bc2e46bba677a55fc1ce225ff5e35c6321.1649183118.git.darren.kenny@oracle.com>
+In-Reply-To: <20220328062240.878781-1-dja@axtens.net>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,21 +50,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Apr 2022 14:31:02 -0000
+X-List-Received-Date: Thu, 07 Apr 2022 14:41:13 -0000
 
-On Tue, Apr 05, 2022 at 06:25:52PM +0000, Darren Kenny wrote:
-> The value of next_marker is adjusted based on the a word sized value
-> read from data->file.
+On Mon, Mar 28, 2022 at 05:22:25PM +1100, Daniel Axtens wrote:
+> Hi all,
 >
-> The updated next_marker value should reference a location in the file
-> just beyond the huffman table, and as such should not have a value
-> larger than the size of the file.
+> This is, at long last, an updated version of my series extending Patrick's
+> dynamic memory regions to ieee1275.
 >
-> Fixes: CID 73657
+> Noteworthy changes:
 >
-> Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
+>  - reworked debug prints as grub_dprintfs. Folded the ieee1275 ones into the
+>    ieee1275 patches.
+>
+>  - reworked the ieee1275 runtime memory claiming to be more resilient and better
+>    documented.
+>
+>  - fixed comment style and hopefully addressed all other change requests.
+>
+>  - grub will now try asking for contiguous memory and then, if that fails, for
+>    discontiguous memory - in case region merging with the discontiguous memory
+>    is sufficient to allow the eventual allocation to succeed.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Patrick, all mm and EFI code got my RB. Could you test it with your
+Argon changes? If these changes pass your tests I will merge them.
 
 Daniel
 
