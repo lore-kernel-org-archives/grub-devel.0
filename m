@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ndnly-0005su-To
-	for mharc-grub-devel@gnu.org; Mon, 11 Apr 2022 02:43:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40400)
+	id 1ndnm5-0005uk-8B
+	for mharc-grub-devel@gnu.org; Mon, 11 Apr 2022 02:43:46 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40472)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1ndnls-0005s0-W5
- for grub-devel@gnu.org; Mon, 11 Apr 2022 02:43:33 -0400
-Received: from mail-qk1-x736.google.com ([2607:f8b0:4864:20::736]:34378)
+ id 1ndnm1-0005te-9t
+ for grub-devel@gnu.org; Mon, 11 Apr 2022 02:43:41 -0400
+Received: from mail-qk1-x735.google.com ([2607:f8b0:4864:20::735]:44889)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1ndnlr-0004iQ-Bs
- for grub-devel@gnu.org; Mon, 11 Apr 2022 02:43:32 -0400
-Received: by mail-qk1-x736.google.com with SMTP id g11so8794431qke.1
- for <grub-devel@gnu.org>; Sun, 10 Apr 2022 23:43:30 -0700 (PDT)
+ id 1ndnlz-0004jR-Ps
+ for grub-devel@gnu.org; Mon, 11 Apr 2022 02:43:41 -0400
+Received: by mail-qk1-x735.google.com with SMTP id b189so9890881qkf.11
+ for <grub-devel@gnu.org>; Sun, 10 Apr 2022 23:43:39 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=gGPiFVRzsyY/xKnNBoxvrvbc/gMwDTYF/gbBCg1PelI=;
- b=riavcoGQUZeC2qRra598Cp1rhn8h0VD8PHbbcNo+/n10djRpJ3i8f9WwQHHESRi7eg
- 0n/YWQyQgr0b4JV7LXR+VU5a/+KfLAunzpF/juy/lS+Y5zyLildHl7pQOdPvhSkmt4E6
- /FsxIhQ4TyoAiAh90X7Rw5UvjmZ1tp0hpRtJaBeLCHA4/k1gt8+snf5qX0fZONmx4XDG
- E3qbr21E2VhI1ioqrj7eh1VUrKHr3LKKOrfnK4txmUfZwYX7dtszGLBSTfwdJGtjscYk
- 5Ny8QhuKULoTu/gsBXEDjlWYOYgwk7bDGpCvezBuiJkrZPy9DSJ1R/LOUA6V7pGg4XhX
- 1BhQ==
+ bh=JHsrqW797G1ClE66mHh8FMK0d2IxxKMc9UnTb3yZf8s=;
+ b=Un0gHU5SCGEDGRHnpVcfovPJxC05Dd+yna7qfRrnAl9K8/9ZMkjOgGXNulT0Dhy0T0
+ xCMxZvTmPhY+od+t8tPkjqF2LoSflAhSKaRZAHJv0qSWYCQWbJOI8jzKNJcRdhVGx/Vd
+ q6/RNgV29eeJF+u4jFmRmVB4zu/gNguHNc373CRvWcci7amQpqMMeya7Psmx/ssmYZry
+ +VvPyIBIaHIW/y3Zsu640HVfBh49xy/wAMBpVN2aQkWKNJHKa5PhQIgLnu9TrY+MgT0T
+ M5EqUVbJkC+lLWPNB3CCa1TWH849W/88auNJw+2FNMsTjU/NRWwjW308GLmAXDdyrhRN
+ n2aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=gGPiFVRzsyY/xKnNBoxvrvbc/gMwDTYF/gbBCg1PelI=;
- b=mNi91tECvXV+NGECx8MprOeVHqnrKUROtd1mmHJj2BVyoPwE3dpUsiSnYx7tN1Vl0R
- ypAj/T/1sbdsqBHCA+3kaYm1lhGj81b1AKtphbMrIvCf7VvFTimNwIN40790WDKQMegI
- M3sqXXu3CSpHw52bYWNGCT2bFRpNw3KRubwlMVE/l4VEWdikdT1/Y1IljMfhE3BZ2wrB
- rPpl4nHw0M9FK5JfrMjLYNkOANMZ3r44gV2faFImtsYoPUFEEtkSv0YMPhGk5i/L0PuJ
- oFcOQ5UjSdIKMoTS18RwYMlhDRnfGF3wnFCbfRot16vuSipjnnX6Fws5DwbgXqCIwRqN
- OSoA==
-X-Gm-Message-State: AOAM533RMg1QKS9VNMUsppFQ8cwJ+QAEXroGhDm2QPRVsK6+nbjiXzy2
- ehBHd4tqMNZbb9iKrWWjq/SbiJSh73apWg==
-X-Google-Smtp-Source: ABdhPJzpQ2oQvZrKVhVUFn266UFHTYvgqhhuPWgSBogo1TrdLB6b/e1RbYycU77AIFoyyTIKS0/BOQ==
-X-Received: by 2002:a05:620a:40ce:b0:69c:2e41:bd0d with SMTP id
- g14-20020a05620a40ce00b0069c2e41bd0dmr478120qko.200.1649659409410; 
- Sun, 10 Apr 2022 23:43:29 -0700 (PDT)
+ bh=JHsrqW797G1ClE66mHh8FMK0d2IxxKMc9UnTb3yZf8s=;
+ b=ZpSiRC5rXle1LaCbIzM/xpSdnawc4F+m6heM+ME4Oa9BvE3eNObTo4Y/Yd849xwFNK
+ HacIW6Bye3W/jyr2LE2CX+K9MUss39L1VV4+6rVYX5iAX85YwqZvisjH+TB58lknures
+ m/9Ybjd++SstucR/HclF49EoiOGaRwHGFK3KP78U8PwvAgKfP0RBuN+Gc2BQVLQMNi78
+ q/T4uKXXaZ4ky7tPVppmDsPh4ElBFsCYpkM0P6baBAQsoiEQv0Z3XC6L9KKqygtWF1uS
+ gZW4VZ2ULd6oXbHQg3f6gtuERDJvcPWWdQ/o3jGWi1ZEbBgf1Ez3j2bb4ZnrQHjchIA/
+ RuGQ==
+X-Gm-Message-State: AOAM532bjvc0JiQcyjax1l+LOKblZ+BQgFNfmX4XTw2tIW9nxCz+xT3i
+ yRN21ckkVveueqQG/4VxrMx8FxBZHTrdCQ==
+X-Google-Smtp-Source: ABdhPJwc7mCIm8XQqXNHz/BBv+W6VNgAv6jMsWjvrm2wF41cJj1Ecy1uE1Zpti11EHqw67rp7whZzA==
+X-Received: by 2002:a05:620a:28cc:b0:67d:b5f0:8d49 with SMTP id
+ l12-20020a05620a28cc00b0067db5f08d49mr20472718qkp.100.1649659418940; 
+ Sun, 10 Apr 2022 23:43:38 -0700 (PDT)
 Received: from localhost.localdomain (yal.riseup.net. [199.58.83.9])
  by smtp.gmail.com with ESMTPSA id
- i19-20020a05620a27d300b0069c1c7986eesm1662307qkp.89.2022.04.10.23.43.28
+ i19-20020a05620a27d300b0069c1c7986eesm1662307qkp.89.2022.04.10.23.43.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 10 Apr 2022 23:43:29 -0700 (PDT)
+ Sun, 10 Apr 2022 23:43:38 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v9 1/7] cryptodisk: luks: Unify grub_cryptodisk_dev function
- names
-Date: Mon, 11 Apr 2022 06:40:22 +0000
-Message-Id: <40941ee45cb787ba8e6f08064070d57116f4c50b.1649658484.git.development@efficientek.com>
+Subject: [PATCH v9 7/7] docs: Add documentation on keyfile and detached header
+ options to cryptomount
+Date: Mon, 11 Apr 2022 06:40:28 +0000
+Message-Id: <53ba137d3bc2ac15b9f570c793d2ca09b3fb520e.1649658484.git.development@efficientek.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1649658484.git.development@efficientek.com>
 References: <cover.1649658484.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::736;
- envelope-from=development@efficientek.com; helo=mail-qk1-x736.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::735;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x735.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -81,39 +81,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Apr 2022 06:43:33 -0000
+X-List-Received-Date: Mon, 11 Apr 2022 06:43:41 -0000
 
-From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-
-Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-Reviewed-by: Patrick Steinhardt <ps@pks.im>
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ docs/grub.texi | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 46ae734efa..7f837d52c4 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -63,7 +63,7 @@ gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
- 			  grub_size_t blocknumbers);
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 9835c878af..c1bf532636 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4347,11 +4347,17 @@ Alias for @code{hashsum --hash crc32 arg @dots{}}. See command @command{hashsum}
+ @node cryptomount
+ @subsection cryptomount
  
- static grub_cryptodisk_t
--configure_ciphers (grub_disk_t disk, grub_cryptomount_args_t cargs)
-+luks_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
- {
-   grub_cryptodisk_t newdev;
-   const char *iptr;
-@@ -297,7 +297,7 @@ luks_recover_key (grub_disk_t source,
- }
- 
- struct grub_cryptodisk_dev luks_crypto = {
--  .scan = configure_ciphers,
-+  .scan = luks_scan,
-   .recover_key = luks_recover_key
- };
- 
+-@deffn Command cryptomount [@option{-p} password] device|@option{-u} uuid|@option{-a}|@option{-b}
+-Setup access to encrypted device. If @option{-p} is not given, a passphrase
+-is requested interactively. Otherwise, the given @var{password} will be used and
+-no passphrase will be requested interactively.
+-Option @var{device} configures specific grub device
++@deffn Command cryptomount [ [@option{-p} password] | [@option{-k} keyfile [@option{-O} keyoffset] [@option{-S} keysize] ] ] [@option{-H} file] device|@option{-u} uuid|@option{-a}|@option{-b}
++Setup access to encrypted device. A passphrase will be requested interactively,
++if neither the @option{-p} nor @option{-k} options are given. The option
++@option{-p} can be used to supply a passphrase (useful for scripts).
++Alternatively the @option{-k} option can be used to supply a keyfile with
++options @option{-O} and @option{-S} optionally supplying the offset and size,
++respectively, of the key data in the given key file. The @option{-H} options can
++be used to supply cryptomount backends with an alternative header file (aka
++detached header). Not all backends have headers nor support alternative header
++files (currently only LUKS1 and LUKS2 support them).
++Argument @var{device} configures specific grub device
+ (@pxref{Naming convention}); option @option{-u} @var{uuid} configures device
+ with specified @var{uuid}; option @option{-a} configures all detected encrypted
+ devices; option @option{-b} configures all geli containers that have boot flag set.
 -- 
 2.25.1
 
