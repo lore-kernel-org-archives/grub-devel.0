@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nd1DE-0003lm-Na
-	for mharc-grub-devel@gnu.org; Fri, 08 Apr 2022 22:52:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42300)
+	id 1ndnlu-0005s8-6d
+	for mharc-grub-devel@gnu.org; Mon, 11 Apr 2022 02:43:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40374)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nd1DD-0003iN-0Q
- for grub-devel@gnu.org; Fri, 08 Apr 2022 22:52:31 -0400
-Received: from mail-qk1-x72f.google.com ([2607:f8b0:4864:20::72f]:40748)
+ id 1ndnlr-0005rs-OK
+ for grub-devel@gnu.org; Mon, 11 Apr 2022 02:43:31 -0400
+Received: from mail-qt1-x82f.google.com ([2607:f8b0:4864:20::82f]:39821)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nd1DB-0002bd-Gl
- for grub-devel@gnu.org; Fri, 08 Apr 2022 22:52:30 -0400
-Received: by mail-qk1-x72f.google.com with SMTP id bk12so6273092qkb.7
- for <grub-devel@gnu.org>; Fri, 08 Apr 2022 19:52:29 -0700 (PDT)
+ id 1ndnlp-0004iJ-37
+ for grub-devel@gnu.org; Mon, 11 Apr 2022 02:43:31 -0400
+Received: by mail-qt1-x82f.google.com with SMTP id s7so15550309qtk.6
+ for <grub-devel@gnu.org>; Sun, 10 Apr 2022 23:43:28 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=XPRmvDmCTkUIqTF1IQ8Sne2DfS7iYlJX0G+k4Ylk8Go=;
- b=xYpM4UYcKv+D6Brx6H3ru3QKL+7UWQ7QpvdLlDcK6iBbRwHZxZpA4Yw7PiSmUeUrPn
- c53e0BfxO+l1Mtiz041VWgblNezLbMPpzRzceqUO5cPMDwSWaRRVSEORR85Oo5dp7kh+
- eR528IV+vHAS8OqRRlNaL21l37sklM0ulQBI+tZzDvq5OjVP7YvsHesEdzkGHt20g8lP
- LscOwq+AiUThNE2Er3ut+fjTgi+bGoRE4faNLoZxnFnP2EeZCzRxVhdwTutJ+cna5JLB
- d4BsWTESQPmD/a/xiq6P0m4PIsGfKh5Jm1dy6H1c/4O+IXM3oUpcGQbETQAc4LpA5O2t
- U0Ng==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=Txloq9XFwoVvSZGuhGHMHrTTVXw3FwznHmTaFW5J/z8=;
+ b=1hKWGT2QnIyPhpJMNNK6Pn2rzHXf5G1z6vVIsRZqNeC1/q12OuZe2bnNI2HDEZFnhr
+ AMPBHQ/XaTwt/AIaXBENTwaJcKaS++R/slFGMZhlm7up5xyT86CPaBkZDvwojTj40OyZ
+ iuLB1AedhsHv4zK+sRtgQJIAgZgsUHVumP9QzA/Wj1AEqqAfzuNm3UOOddGbGSblYalY
+ wJt3h8kkDrfUn+JIdlI5Li2jKkHDZowq4sng7N1cApJ+AIG2/Zv441feGQu+rmW+4ETJ
+ ukYLvIFqLMjuDctCnn+s3qaCINTE4rsHX3k2l+/TzSg0yn2gk6w2qNUO4ie6F2y/Iukp
+ glzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=XPRmvDmCTkUIqTF1IQ8Sne2DfS7iYlJX0G+k4Ylk8Go=;
- b=bs5lDx2Kp/3BEWalx0hBF2gtOOnMB2vnlwv6QuaHl0eZ4Jn8RadcY3vnNZkXqTZ02u
- 582ZJE0YebIUtlkF2GOvxzcLVWtgjvilNV5fRJGnEL3Z7yeRnDFXGCZFeR3p/qLljoEy
- uAhrnlBDfaTbXfUcuRf+DFSBXRrKs6KNxNbOqOsD2uNbiORd8f7mx/UZ6+EUZ0goc1+d
- jB2p6S8vThxdM/fh7YClxwZXVTJB4Frmdv2FOO21wDBBvEVDz9CgOL7UG903uwlVHq4e
- OeTnondypIg7+3E/kSatFCmP4AUFGt0fbsugQguuwJMeqrs6QELFaVp4yVXMiVcukt/R
- /drw==
-X-Gm-Message-State: AOAM531Tschn93Y2v3Pjrt0Pj63kZH/sJWlUQ7+c5bHzPZca7iDPGf5w
- UWQScSv/0mJRzSWz/lbDlJ2dPw==
-X-Google-Smtp-Source: ABdhPJziZ4fRbAuDzws3/3S5TiwXWcYdahYgTgnCl5otIyz2bf0no27rL+eCY/x/cO9TaFivyigRQw==
-X-Received: by 2002:a37:9204:0:b0:69b:f7ea:4638 with SMTP id
- u4-20020a379204000000b0069bf7ea4638mr645037qkd.77.1649472748619; 
- Fri, 08 Apr 2022 19:52:28 -0700 (PDT)
-Received: from localhost.localdomain ([185.220.103.12])
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=Txloq9XFwoVvSZGuhGHMHrTTVXw3FwznHmTaFW5J/z8=;
+ b=w1uN5x0PDVUO8T5QSgi50tqyk7V0CrZZ7MnFXTVChXl3k7wNmGWZ66YHb0tPNBMv4V
+ EDl5aRq8xRvLd49cmoHo/ZD4rZWWQwr8yQvDAKmnpsDCQ/m3U92rZHDoDNAl/7ULoskM
+ RygJQ9Dg6Hp2oOZDFb3IJKz1pLyxaF5sj6JtRbeeKFbNy8meqI8QjUPJI7GvEb4y9c31
+ VKPprgg8T41ppLY0ehkjlkouZfQunlDp8HITjOWWOATfeU5ifle4inPsGSvM2Dq1EynD
+ KWhgbWKFzXhLNS8Xtqk6kPxp7F8nHd2zUiZQhBdUuAC+2/ciA4ZACYj59uD9JY3S2jVW
+ L03Q==
+X-Gm-Message-State: AOAM532GY5wRUuW/+Rz9lPI/FaKXqcJHPwRfAN0FteW/6U3aJ66HUdY5
+ ybYkHzwKE1AB+NBY1/IYMWNR2IxpXnaQTQ==
+X-Google-Smtp-Source: ABdhPJznJTWSZ1IqNIsBAaLaM3lw958iH9a60d89vNUwVmDoHBbHptdQDM9kMNWU3pkLKBjVJVD1ZA==
+X-Received: by 2002:ac8:7e81:0:b0:2eb:8e71:93d9 with SMTP id
+ w1-20020ac87e81000000b002eb8e7193d9mr24524698qtj.516.1649659407516; 
+ Sun, 10 Apr 2022 23:43:27 -0700 (PDT)
+Received: from localhost.localdomain (yal.riseup.net. [199.58.83.9])
  by smtp.gmail.com with ESMTPSA id
- x20-20020ac85f14000000b002e1ee1c56c3sm20123479qta.76.2022.04.08.19.52.27
+ i19-20020a05620a27d300b0069c1c7986eesm1662307qkp.89.2022.04.10.23.43.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 08 Apr 2022 19:52:28 -0700 (PDT)
+ Sun, 10 Apr 2022 23:43:26 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>,
-	grub-devel@gnu.org
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/2] tests: Give grub-fs-tester temp directory a better name
-Date: Sat,  9 Apr 2022 02:44:47 +0000
-Message-Id: <b2ecf4b911bc9d311e12745622962c26cb93c415.1649472090.git.development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v9 0/7] Cryptodisk detached headers and key files
+Date: Mon, 11 Apr 2022 06:40:21 +0000
+Message-Id: <cover.1649658484.git.development@efficientek.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <cover.1649472090.git.development@efficientek.com>
-References: <cover.1649472090.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72f;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82f;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82f.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,32 +78,267 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Apr 2022 02:52:31 -0000
+X-List-Received-Date: Mon, 11 Apr 2022 06:43:32 -0000
 
-Instead of "tmp" the name is prefixed by the name of the scripts (eg.
-grub-fs-tester). A timestamp is added in the name to allow for easily
-seeing a chronological sorting of runs and the name of the filesystem
-being tested. The random component is set to the minimal possible, 3
-characters, because the timestamp should provide enough uniqueness.
+Updates from v8:
+* Add documentation patch
+* Merge previous patch updating the cryptomount help string with key file
+  options into the patch adding key file support
+* Improve commit messages
+* rename requested_keyfile_size -> keyfile_size
+* Minor improvements to the code
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/util/grub-fs-tester.in | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This patch series adds LUKS deatched header and key file support to
+cryptomount.
 
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index 868199109f..02edcf897f 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -7,7 +7,7 @@ fs="$1"
- 
- GRUBFSTEST="@builddir@/grub-fstest"
- 
--tempdir=`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` ||
-+tempdir=`mktemp -d "${TMPDIR:-/tmp}/${0##*/}.$(date '+%Y%m%d%H%M%S%N').${fs}.XXX"` ||
- { echo "Failed to make temporary directory"; exit 99; }
- 
- # xorriso -as mkisofs options to ignore locale when processing file names and
+Glenn
+
+Denis 'GNUtoo' Carikli (2):
+  cryptodisk: luks: Unify grub_cryptodisk_dev function names
+  cryptodisk: geli: Unify grub_cryptodisk_dev function names
+
+Glenn Washburn (3):
+  cryptodisk: Add --header option to cryptomount and fail to implement
+    it in the backends
+  luks2: Add detached header support
+  docs: Add documentation on keyfile and detached header options to
+    cryptomount
+
+John Lane (2):
+  cryptodisk: Add support for LUKS1 detached headers
+  cryptodisk: Add options to cryptomount to support keyfiles
+
+ docs/grub.texi              | 16 ++++--
+ grub-core/disk/cryptodisk.c | 98 ++++++++++++++++++++++++++++++++++++-
+ grub-core/disk/geli.c       | 18 +++++--
+ grub-core/disk/luks.c       | 48 ++++++++++++++----
+ grub-core/disk/luks2.c      | 59 ++++++++++++++++++----
+ include/grub/cryptodisk.h   |  4 ++
+ include/grub/file.h         |  4 ++
+ 7 files changed, 217 insertions(+), 30 deletions(-)
+
+Range-diff against v8:
+1:  9918a70dce ! 1:  40941ee45c cryptodisk: luks: unify grub_cryptodisk_dev function names
+    @@ Metadata
+     Author: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+     
+      ## Commit message ##
+    -    cryptodisk: luks: unify grub_cryptodisk_dev function names
+    +    cryptodisk: luks: Unify grub_cryptodisk_dev function names
+     
+         Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+         Reviewed-by: Patrick Steinhardt <ps@pks.im>
+2:  5d3ce5515e ! 2:  c259075bf3 cryptodisk: geli: unify grub_cryptodisk_dev function names
+    @@ Metadata
+     Author: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+     
+      ## Commit message ##
+    -    cryptodisk: geli: unify grub_cryptodisk_dev function names
+    +    cryptodisk: geli: Unify grub_cryptodisk_dev function names
+     
+         Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+         Reviewed-by: Patrick Steinhardt <ps@pks.im>
+3:  c7b8c290d7 ! 3:  1b2055ac5d cryptodisk: enable the backends to implement detached headers
+    @@ Metadata
+     Author: Glenn Washburn <development@efficientek.com>
+     
+      ## Commit message ##
+    -    cryptodisk: enable the backends to implement detached headers
+    +    cryptodisk: Add --header option to cryptomount and fail to implement it in the backends
+    +
+    +    Add a --header (short -H) option to cryptomount which takes a file argument.
+    +    Pass the file to the backends via cargs struct and cause the backends to
+    +    fail when passed a header. Detached header file support will be added later
+    +    for individual backends.
+     
+         Signed-off-by: John Lane <john@lane.uk.net>
+         GNUtoo@cyberdimension.org: rebase, patch split, small fixes, commit message
+         Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+    -    development@efficientek.com: rebase, rework for cryptomount parameter passing
+    +    development@efficientek.com: rebase, rework for cryptomount parameter passing,
+    +      improve commit message
+     
+      ## grub-core/disk/cryptodisk.c ##
+     @@ grub-core/disk/cryptodisk.c: static const struct grub_arg_option options[] =
+    @@ grub-core/disk/cryptodisk.c: grub_cmd_cryptomount (grub_extcmd_context_t ctxt, i
+            cargs.key_len = grub_strlen (state[3].arg);
+          }
+      
+    -+  if (state[4].set) /* Detached header */
+    ++  if (state[4].set) /* header */
+     +    {
+     +      if (state[0].set)
+     +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
+    -+			   N_("Cannot use UUID lookup with detached header"));
+    ++			   N_("cannot use UUID lookup with detached header"));
+     +
+     +      cargs.hdr_file = grub_file_open (state[4].arg,
+     +			    GRUB_FILE_TYPE_CRYPTODISK_DETACHED_HEADER);
+    -+      if (!cargs.hdr_file)
+    ++      if (cargs.hdr_file == NULL)
+     +	return grub_errno;
+     +    }
+     +
+4:  59c7c2abcb ! 4:  05c7ca844c cryptodisk: add support for LUKS1 detached headers
+    @@ Metadata
+     Author: John Lane <john@lane.uk.net>
+     
+      ## Commit message ##
+    -    cryptodisk: add support for LUKS1 detached headers
+    +    cryptodisk: Add support for LUKS1 detached headers
+     
+    -    cryptsetup supports having a detached header through the
+    -    --header command line argument for both LUKS1 and LUKS2.
+    -
+    -    This adds support for LUKS1 detached headers.
+    +    cryptsetup supports having a detached header through the --header command
+    +    line argument for both LUKS1 and LUKS2. Allow the LUKS1 backend to use a
+    +    given file as the LUKS1 header (aka detached header) instead of looking for
+    +    the header on the disk.
+     
+         Signed-off-by: John Lane <john@lane.uk.net>
+         GNUtoo@cyberdimension.org: rebase, small fixes, commit message
+         Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+    -    development@efficientek.com: rebase
+    +    development@efficientek.com: rebase, improve commit message
+     
+      ## grub-core/disk/luks.c ##
+     @@
+5:  9b436ce0e6 ! 5:  fb33d6810d cryptodisk: enable the backends to implement key files
+    @@ Metadata
+     Author: John Lane <john@lane.uk.net>
+     
+      ## Commit message ##
+    -    cryptodisk: enable the backends to implement key files
+    +    cryptodisk: Add options to cryptomount to support keyfiles
+    +
+    +    Add the options --key-file, --keyfile-offset, and --keyfile-size to
+    +    cryptomount and code to put read the requested key file data and pass
+    +    via the cargs struct. Note, key file data is for all intents and purposes
+    +    equivalent to a password given to cryptomount. So there is no need to
+    +    enable support for key files in the various crypto backends (eg. LUKS1)
+    +    because the key data is passed just as if it were a password.
+     
+         Signed-off-by: John Lane <john@lane.uk.net>
+         GNUtoo@cyberdimension.org: rebase, patch split, small fixes, commit message
+         Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+    -    development@efficientek.com: rebase and rework to use cryptomount arg passing
+    +    development@efficientek.com: rebase and rework to use cryptomount arg passing,
+    +      minor fixes, improve commit message
+     
+      ## grub-core/disk/cryptodisk.c ##
+     @@ grub-core/disk/cryptodisk.c: static const struct grub_arg_option options[] =
+    @@ grub-core/disk/cryptodisk.c: grub_cmd_cryptomount (grub_extcmd_context_t ctxt, i
+     +      const char *p = NULL;
+     +      grub_file_t keyfile;
+     +      int keyfile_offset;
+    -+      grub_size_t requested_keyfile_size = 0;
+    ++      grub_size_t keyfile_size = 0;
+     +
+     +
+     +      if (state[6].set) /* keyfile-offset */
+    @@ grub-core/disk/cryptodisk.c: grub_cmd_cryptomount (grub_extcmd_context_t ctxt, i
+     +
+     +      if (state[7].set) /* keyfile-size */
+     +	{
+    -+	  requested_keyfile_size = grub_strtoul (state[7].arg, &p, 0);
+    ++	  keyfile_size = grub_strtoul (state[7].arg, &p, 0);
+     +
+     +	  if (*p != '\0')
+     +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+    @@ grub-core/disk/cryptodisk.c: grub_cmd_cryptomount (grub_extcmd_context_t ctxt, i
+     +	  if (grub_errno != GRUB_ERR_NONE)
+     +	    return grub_errno;
+     +
+    -+	  if (requested_keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
+    ++	  if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
+     +	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+    -+			      N_("Key file size exceeds maximum (%d)\n"),
+    -+			      GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
+    ++			       N_("key file size exceeds maximum (%d)"),
+    ++			       GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
+     +
+    -+	  if (requested_keyfile_size == 0)
+    -+	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+    -+			      N_("Key file size is 0\n"));
+    ++	  if (keyfile_size == 0)
+    ++	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
+     +	}
+     +
+     +      keyfile = grub_file_open (state[5].arg,
+     +				GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY);
+    -+      if (!keyfile)
+    ++      if (keyfile == NULL)
+     +	return grub_errno;
+     +
+     +      if (grub_file_seek (keyfile, keyfile_offset) == (grub_off_t)-1)
+     +	return grub_errno;
+     +
+    -+      if (requested_keyfile_size)
+    ++      if (keyfile_size > 0)
+     +	{
+    -+	  if (requested_keyfile_size > (keyfile->size - keyfile_offset))
+    ++	  if (keyfile_size > (keyfile->size - keyfile_offset))
+     +	    return grub_error (GRUB_ERR_FILE_READ_ERROR,
+    -+			       N_("Keyfile is too small: "
+    ++			       N_("keyfile is too small: "
+     +				  "requested %" PRIuGRUB_SIZE " bytes, "
+     +				  "but the file only has %" PRIuGRUB_UINT64_T
+    -+				  " bytes.\n"),
+    -+			       requested_keyfile_size,
+    ++				  " bytes"),
+    ++			       keyfile_size,
+     +			       keyfile->size);
+     +
+    -+	  cargs.key_len = requested_keyfile_size;
+    ++	  cargs.key_len = keyfile_size;
+     +	}
+     +      else
+     +	{
+    @@ grub-core/disk/cryptodisk.c: grub_cmd_cryptomount (grub_extcmd_context_t ctxt, i
+     +	}
+     +
+     +      cargs.key_data = grub_malloc (cargs.key_len);
+    -+      if (!cargs.key_data)
+    ++      if (cargs.key_data == NULL)
+     +	return GRUB_ERR_OUT_OF_MEMORY;
+     +
+     +      if (grub_file_read (keyfile, cargs.key_data, cargs.key_len) != (grub_ssize_t) cargs.key_len)
+    -+	return grub_error (GRUB_ERR_FILE_READ_ERROR,
+    -+			   (N_("Error reading key file\n")));
+    ++	return grub_error (GRUB_ERR_FILE_READ_ERROR, (N_("reading key file")));
+     +    }
+     +
+        if (state[0].set) /* uuid */
+          {
+            int found_uuid;
+    +@@ grub-core/disk/cryptodisk.c: GRUB_MOD_INIT (cryptodisk)
+    + {
+    +   grub_disk_dev_register (&grub_cryptodisk_dev);
+    +   cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
+    +-			      N_("[-p password] [-H file] <SOURCE|-u UUID|-a|-b>"),
+    ++			      N_("[ [-p password] | [-k keyfile"
+    ++				 " [-O keyoffset] [-S keysize] ] ] [-H file]"
+    ++				 " <SOURCE|-u UUID|-a|-b>"),
+    + 			      N_("Mount a crypto device."), options);
+    +   grub_procfs_register ("luks_script", &luks_script);
+    + }
+     
+      ## include/grub/cryptodisk.h ##
+     @@ include/grub/cryptodisk.h: typedef enum
+6:  ccb3bde361 < -:  ---------- cryptodisk: Improve cryptomount short help string
+7:  0464e48e2d ! 6:  f15ff743c4 luks2: Add detached header support
+    @@ Metadata
+      ## Commit message ##
+         luks2: Add detached header support
+     
+    +    If a header file is given to the LUKS2 backend, use that file as the LUKS2
+    +    header, instead of looking for it on the disk.
+    +
+      ## grub-core/disk/luks2.c ##
+     @@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
+      
+-:  ---------- > 7:  53ba137d3b docs: Add documentation on keyfile and detached header options to cryptomount
 -- 
 2.25.1
 
