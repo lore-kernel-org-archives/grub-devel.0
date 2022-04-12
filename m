@@ -1,66 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1neJqy-0006pu-Lw
-	for mharc-grub-devel@gnu.org; Tue, 12 Apr 2022 12:58:57 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33996)
+	id 1neJr1-0006ro-Pa
+	for mharc-grub-devel@gnu.org; Tue, 12 Apr 2022 12:58:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34026)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1neJqu-0006kY-Ez
+ id 1neJqv-0006lM-Pl
  for grub-devel@gnu.org; Tue, 12 Apr 2022 12:58:53 -0400
-Received: from mail-qk1-x72a.google.com ([2607:f8b0:4864:20::72a]:42606)
+Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c]:42608)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1neJqs-00030a-Ry
- for grub-devel@gnu.org; Tue, 12 Apr 2022 12:58:52 -0400
-Received: by mail-qk1-x72a.google.com with SMTP id j6so14219132qkp.9
- for <grub-devel@gnu.org>; Tue, 12 Apr 2022 09:58:50 -0700 (PDT)
+ id 1neJqu-00031E-0Z
+ for grub-devel@gnu.org; Tue, 12 Apr 2022 12:58:53 -0400
+Received: by mail-qk1-x72c.google.com with SMTP id j6so14219171qkp.9
+ for <grub-devel@gnu.org>; Tue, 12 Apr 2022 09:58:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=aNWKvLLm/2Hq1RcxC33M3JXS8n1YA0plF5W2QtYi0Yg=;
- b=OpeU1VM08OmZujoCUVlJ2HXH9Z5Fb+AySIxhjWDeKvrEseY0OVdTODGZUOSWGJjs2F
- bre9Hm/bYfYNhjsSX+f4NOj2S0ThRpJDdv5Tc8rqD0/NVc9vqUHpvmIsJcRHyrqw51pT
- AkP74I1VPA8Qc1VppF/heyCpK4aY8BQ2srJ3Vm8T0PydS6kVgSJvOSV8gBqJLBJjKmvt
- wKqlJ0wtcJ/74SPAHxAjsyXwK06bO/+zEQxtuq9BhL4v4PF+CppYw6B97AwAdF1w0r/l
- JNRck/eInmq5xaUZskSFVMUFVd1e92/z3mxzs1EGwxaWbYLFl42ybvbATOA46UdAft4f
- t8QQ==
+ bh=w8pO7ZY/40WVJoD7aVnScurZ8A6FYsgkW/EwxRfSISc=;
+ b=qRmYvtpSBr9F3NS4t5oRPQXMST2wYUBvT35aaToQEC2rGiyBmKdnOdUM2onjhc5eaa
+ v6en3/HdmLKQ6hq8X5POXfYU7LI8CF9YpiyFUWuLHtVj8nUMenxw54h2DAEQV+27XqpN
+ ZMmEZpcpfrGkxtbWlAmzo3BVDhmM5vVlEp+FskSnKJoXdpMANdskT77Wu/kHohgOIxEb
+ vy6Fg1QxRshlx4aiF8HCrzLvxO4A45GZkQQVYGFZ6wgSHasqL7M8aNCDSfSNwB3CNcXS
+ OAxopf5oYFVO5Eq1Kvbmj0lmD6AQfQbk8L4opmEZE8rSmvp5Ef+fG67a+7BD+M6eeIzw
+ Fs6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=aNWKvLLm/2Hq1RcxC33M3JXS8n1YA0plF5W2QtYi0Yg=;
- b=b0QyiWPoQ0o8a5A1hw9zydj2jdwd98F3aFcFuqvEumsg3I/Jbom6pwSzUzVDm1/eMI
- nljloiEtZykLBllSGIZkEazDgb4lP+P6KA5AcDBcuk3omW1wl/5KZmMM3V79QgGWhyHN
- m34q3rDg/u/8T8Uywz0L4WkSuw9cF8V0yEnBmYHlH4iQr6DEIV5ohvSHA9SWL2EXUA/C
- MyeGD6Gg6HRdqFX6f2P2Bqkmp1iY7aExrGaLKE9/R7vn91QFusysaqrDbWK4LFq8ptrW
- +fSrHXgIKWNZkB/Is7djpRqw0TCki9wBGq5vnheaJx8IB86LZ40yIitJFX2sqjfVtL1R
- KmgQ==
-X-Gm-Message-State: AOAM533w465jQ7GkK737EtGi2p1IEMVuhtOogi/o8Dfc0htnd5niD+8y
- rGgvy+8Lp3qLbZY61dMDD+thP/u6t/ugXw==
-X-Google-Smtp-Source: ABdhPJwYfHlXNqnsPL0RessjbWRElH9icWElIZU0IC/CgO3hduaePgXaMcxwh4RaEuzORxz5cV7z3g==
-X-Received: by 2002:ae9:e202:0:b0:69b:f9c9:3017 with SMTP id
- c2-20020ae9e202000000b0069bf9c93017mr3674083qkc.251.1649782729739; 
- Tue, 12 Apr 2022 09:58:49 -0700 (PDT)
+ bh=w8pO7ZY/40WVJoD7aVnScurZ8A6FYsgkW/EwxRfSISc=;
+ b=5JqCCtAX/Qymq+p2UEqLodGxoxj2Z7nX1kE6Om1Fl69h2L7kuIYsUKzbPhk6S7CWB0
+ J3uJgFnv2bYZKg4GpkphY7KkyiEjfFYYfHbp6SZEn9wrs8XavSEobXhUEatsHoFHyJYm
+ WmulpY47vIQL768dsmXZyn2tOMerYv2Z+UlzRK+2/Foeh2QI2/6wpTzWYb8Hqi4LMQTB
+ Gppnw0PIO65w4rMHg6nKJUOtmwyjRmeI1M3/6NtDf3iNyMmQqS4ezk9AgL/BWPIxHNWC
+ oGjIzuDR/XHG/ef0BwaUNug6Xb/nfWggsMUFxc5ZZ7twnpsosHxhxEkhnSEuMrZFmUnG
+ IN9w==
+X-Gm-Message-State: AOAM5306hNTqd+M0D200yYNjBS1KZ5FuIw7Skn+dP7Ed0N0+rBrzzU0X
+ asCLXRsWb6tmXg7cqWwOSt3kOBP/2ciWyQ==
+X-Google-Smtp-Source: ABdhPJwU8Q4m1m/KJyWu7qdOD+sFdugHbC1rScLaCcUAefcAqx/J5aP8s8C+3uMTRGeq0Vk47z7xcg==
+X-Received: by 2002:a37:a00b:0:b0:69c:880:3625 with SMTP id
+ j11-20020a37a00b000000b0069c08803625mr3814725qke.683.1649782730974; 
+ Tue, 12 Apr 2022 09:58:50 -0700 (PDT)
 Received: from localhost.localdomain (yal.riseup.net. [199.58.83.9])
  by smtp.gmail.com with ESMTPSA id
- 8-20020ac85948000000b002e1cd3fa142sm29279666qtz.92.2022.04.12.09.58.48
+ 8-20020ac85948000000b002e1cd3fa142sm29279666qtz.92.2022.04.12.09.58.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 12 Apr 2022 09:58:49 -0700 (PDT)
+ Tue, 12 Apr 2022 09:58:50 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/3] docs: Clarify meaning of 'list' and 'cond' for 'if' and
- 'while' commands respectively
-Date: Tue, 12 Apr 2022 16:56:19 +0000
-Message-Id: <13f2e6b821d15583a7d66d5c3b6749a84b30f573.1649782409.git.development@efficientek.com>
+Subject: [PATCH 3/3] docs: Use correct list format
+Date: Tue, 12 Apr 2022 16:56:20 +0000
+Message-Id: <8115daac7967c01f8db8b203f5be98873b648a69.1649782409.git.development@efficientek.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1649782409.git.development@efficientek.com>
 References: <cover.1649782409.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72a;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,51 +78,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Apr 2022 16:58:53 -0000
+X-List-Received-Date: Tue, 12 Apr 2022 16:58:54 -0000
 
-It is not clear from the documentation what a 'list' is in the context of
-the 'if' command. Note that its a list of simple commands separated by a
-';' and that only the exist status of the last command matters. The same is
-true for the 'cond' parameter to the 'while' command.
+Using '*' to prefix list items leads to undesirable display output for
+at least the generation of the html documentation. Use the @itemize and
+@item directives to get itemized list output.
+
+Also fix some wording and punctuation issues.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- docs/grub.texi | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ docs/grub.texi | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
 diff --git a/docs/grub.texi b/docs/grub.texi
-index a5070cdd24..e4124dea88 100644
+index e4124dea88..6fc8245f1c 100644
 --- a/docs/grub.texi
 +++ b/docs/grub.texi
-@@ -1781,18 +1781,20 @@ of the last command that executes.  If the expansion of the items following
- status is 0.
+@@ -836,22 +836,29 @@ use difficult disk access methods like ahci. Hence GRUB will warn if attempted
+ to install into small MBR gap except in a small number of configurations
+ that were grandfathered. The grandfathered config must:
  
- @item if @var{list}; then @var{list}; [elif @var{list}; then @var{list};] @dots{} [else @var{list};] fi
--The @code{if} @var{list} is executed.  If its exit status is zero, the
--@code{then} @var{list} is executed.  Otherwise, each @code{elif} @var{list}
--is executed in turn, and if its exit status is zero, the corresponding
--@code{then} @var{list} is executed and the command completes.  Otherwise,
--the @code{else} @var{list} is executed, if present.  The exit status is the
--exit status of the last command executed, or zero if no condition tested
--true.
-+The @code{if} @var{list} is executed, where @var{list} is a series of
-+@dfn{simple command}s separated by a ';'.  If its exit status of the last
-+command is zero, the @code{then} @var{list} is executed.  Otherwise, each
-+@code{elif} @var{list} is executed in turn, and if its last command's exit
-+status is zero, the corresponding @code{then} @var{list} is executed and the
-+command completes. Otherwise, the @code{else} @var{list} is executed, if
-+present.  The exit status is the exit status of the last command executed, or
-+zero if no condition tested true.
+-* use biosdisk as disk access module for @file{/boot}
+-* not use any additional partition maps to access @file{/boot}
+-* @file{/boot} must be on one of following filesystems:
+-   * AFFS, AFS, BFS, cpio, newc, odc, ext2/3/4, FAT, exFAT,
++@itemize @bullet
++@item
++use biosdisk as disk access module for @file{/boot}
++
++@item
++not use any additional partition maps to access @file{/boot}
++
++@item
++@file{/boot} must be on one of following filesystems:
++   AFFS, AFS, BFS, cpio, newc, odc, ext2/3/4, FAT, exFAT,
+    F2FS, HFS, uncompressed HFS+, ISO9660, JFS, Minix, Minix2, Minix3, NILFS2,
+    NTFS, ReiserFS, ROMFS, SFS, tar, UDF, UFS1, UFS2, XFS
++@end itemize
  
- @item while @var{cond}; do @var{list}; done
- @itemx until @var{cond}; do @var{list}; done
- The @code{while} command continuously executes the @code{do} @var{list} as
--long as the last command in @var{cond} returns an exit status of zero.  The
-+long as the last command in @var{cond} returns an exit status of zero, where
-+@var{cond} is a list of @dfn{simple command}s separated by a ';'.  The
- @code{until} command is identical to the @code{while} command, except that
- the test is negated; the @code{do} @var{list} is executed as long as the
- last command in @var{cond} returns a non-zero exit status.  The exit status
+ MBR gap has few technical problems.  There is no way to reserve space in
+ the embedding area with complete safety, and some proprietary software is
+ known to use it to make it difficult for users to work around licensing
+-restrictions. GRUB works it around by detecting sectors by other software and
++restrictions. GRUB works around it by detecting sectors by other software and
+ avoiding them and protecting its own sectors using Reed-Solomon encoding.
+ 
+-GRUB team recommends having MBR gap of at least 1000 KiB
++GRUB team recommends having MBR gap of at least 1000 KiB.
+ 
+-Should it be not possible GRUB has support for a fallback solution which is
++Should it not be possible, GRUB has support for a fallback solution which is
+ heavily recommended against. Installing to a filesystem means that GRUB is
+ vulnerable to its blocks being moved around by filesystem features such as
+ tail packing, or even by aggressive fsck implementations, so this approach
 -- 
 2.25.1
 
