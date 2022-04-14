@@ -1,38 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nf17Y-0004Y2-PK
-	for mharc-grub-devel@gnu.org; Thu, 14 Apr 2022 11:10:56 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60392)
+	id 1nf1CP-0006i1-KS
+	for mharc-grub-devel@gnu.org; Thu, 14 Apr 2022 11:15:57 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33576)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nf17Y-0004Wz-5S
- for grub-devel@gnu.org; Thu, 14 Apr 2022 11:10:56 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:34596)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nf17W-0001yf-A3
- for grub-devel@gnu.org; Thu, 14 Apr 2022 11:10:55 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52348 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2139504AbiDNPKq (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 14 Apr 2022 17:10:46 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 14 Apr 2022 17:10:44 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Robbie Harwood <rharwood@redhat.com>
-Cc: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org
-Subject: Re: [PATCH v3] configure: Fix default -O2 being added when CFLAGS
- not set
-Message-ID: <20220414151044.6kvzvhyjturlwqbt@tomti.i.net-space.pl>
-References: <20220409022959.178485-1-development@efficientek.com>
- <jlg8rsbtvk2.fsf@redhat.com>
+ (Exim 4.90_1) (envelope-from <baskov@ispras.ru>) id 1nf1CJ-0006e7-4o
+ for grub-devel@gnu.org; Thu, 14 Apr 2022 11:15:52 -0400
+Received: from mail.ispras.ru ([83.149.199.84]:43914)
+ by eggs.gnu.org with esmtps (TLS1.2:DHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <baskov@ispras.ru>) id 1nf1CF-0002hf-07
+ for grub-devel@gnu.org; Thu, 14 Apr 2022 11:15:50 -0400
+Received: from mail.ispras.ru (unknown [83.149.199.84])
+ by mail.ispras.ru (Postfix) with ESMTPSA id 3E1A140D403D;
+ Thu, 14 Apr 2022 15:15:20 +0000 (UTC)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <jlg8rsbtvk2.fsf@redhat.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+Date: Thu, 14 Apr 2022 18:15:20 +0300
+From: baskov@ispras.ru
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH RFC 1/3] efi: provide definitions of DXE services table
+In-Reply-To: <55222746-e3ce-11f2-e528-235c63f7f469@molgen.mpg.de>
+References: <20220407033228.30242-1-baskov@ispras.ru>
+ <20220407033228.30242-2-baskov@ispras.ru>
+ <55222746-e3ce-11f2-e528-235c63f7f469@molgen.mpg.de>
+User-Agent: Roundcube Webmail/1.4.4
+Message-ID: <f3f3e282801c78ceca2d84dc63a75178@ispras.ru>
+X-Sender: baskov@ispras.ru
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=83.149.199.84; envelope-from=baskov@ispras.ru;
+ helo=mail.ispras.ru
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -50,30 +47,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Apr 2022 15:10:56 -0000
+X-List-Received-Date: Thu, 14 Apr 2022 15:15:52 -0000
 
-On Mon, Apr 11, 2022 at 12:49:01PM -0400, Robbie Harwood wrote:
-> Glenn Washburn <development@efficientek.com> writes:
->
-> > Autoconf will set a default CFLAGS of "-g -O2" if CFLAGS is not set. CFLAGS
-> > was defaulted to "" early in configure to prevent this. A recent commit
-> > ad9ccf660013c208077b1e983d6c824df25ed1cf ("configure: Fix various new
-> > autotools warnings") added AC_USE_SYSTEM_EXTENSIONS, which pulls in the
-> > autoconf CFLAGS check, before we default CFLAGS and thus setting the
-> > autoconf default for CFLAGS. Move the default setting of CFLAGS to before
-> > AC_USE_SYSTEM_EXTENSIONS so that autoconf will see CFLAGS as set and not
-> > give it a default.
-> >
-> > CFLAGS is also moved above AC_CONFIG_AUX_DIR, because CFLAGS should be
-> > defaulted to "" as soon as possible to catch any autoconf macros that try
-> > to use some other default. Regardless, this currently has no effect as that
-> > macro does not consider the CFLAGS variable.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
->
-> Reviewed-by: Robbie Harwood <rharwood@redhat.com>
+On 2022-04-11 10:12, Paul Menzel wrote:
+> Dear Baskov,
+> 
+> 
+> Thank you for your patches.
+> 
+> 
+> Am 07.04.22 um 05:32 schrieb Baskov Evgeniy:
+>> DXE services can be used to change memory attributes
+>> on systems where EFI use stricter policies about memory
+>> access rights and sets NX flag on some pages required by
+>> grub to executable.
+> 
+> If you resend, please use (at least) 72 characters per line.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Thank you, I will take that in mind for the next version.
 
-Daniel
+> 
+> For the UEFI ignorant, could you please reference the UEFI
+> specification name, revision, and section needed for review?
+> 
+
+DXE services are part of UEFI Platform Initialization Specification [1]
+Functions used in this patch are described in section 7.2.4, Global
+Coherency Domain Services, starting with page 325 (2-41) in version 
+1.7A.
+
+Actually, the fact that DXE services are not the part of the main UEFI
+spec, was one of the reasons to create the new protocol.
+The one remaining problem with it is that it is not supported yet by
+the implementation which was the reason for this patch to exist.
+
+[1] 
+https://uefi.org/sites/default/files/resources/PI_Spec_1_7_A_final_May1.pdf
+
+Thanks,
+Baskov Evgeniy
+
 
