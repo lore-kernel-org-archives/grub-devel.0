@@ -1,36 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nf1QX-0007po-FQ
-	for mharc-grub-devel@gnu.org; Thu, 14 Apr 2022 11:30:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37886)
+	id 1nf1XG-00039o-JC
+	for mharc-grub-devel@gnu.org; Thu, 14 Apr 2022 11:37:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39604)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nf1QR-0007mi-Mu
- for grub-devel@gnu.org; Thu, 14 Apr 2022 11:30:30 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:34652)
+ id 1nf1XF-00039g-KM
+ for grub-devel@gnu.org; Thu, 14 Apr 2022 11:37:29 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:34666)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nf1QP-0005Jr-8s
- for grub-devel@gnu.org; Thu, 14 Apr 2022 11:30:26 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52400 "EHLO
+ id 1nf1XD-0006NQ-T4
+ for grub-devel@gnu.org; Thu, 14 Apr 2022 11:37:29 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52406 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2135887AbiDNPaU (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 14 Apr 2022 17:30:20 +0200
+ id S2087463AbiDNPhY (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 14 Apr 2022 17:37:24 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 14 Apr 2022 17:30:18 +0200
+Date: Thu, 14 Apr 2022 17:37:21 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Daniel Axtens <dja@axtens.net>
-Cc: grub-devel@gnu.org, leif@nuviainc.com, stefanb@linux.ibm.com,
-	ps@pks.im
-Subject: Re: [PATCH v2 00/15] Dynamic allocation of memory regions and IBM
- vTPM v2
-Message-ID: <20220414153018.7ojgxpwpgq4ii6ej@tomti.i.net-space.pl>
-References: <20220328062240.878781-1-dja@axtens.net>
- <20220407144104.oau5itt3nk7fycfj@tomti.i.net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 2/3] docs: Clarify meaning of 'list' and 'cond' for 'if'
+ and 'while' commands respectively
+Message-ID: <20220414153721.rmrh7v32gxypce6f@tomti.i.net-space.pl>
+References: <cover.1649782409.git.development@efficientek.com>
+ <13f2e6b821d15583a7d66d5c3b6749a84b30f573.1649782409.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220407144104.oau5itt3nk7fycfj@tomti.i.net-space.pl>
+In-Reply-To: <13f2e6b821d15583a7d66d5c3b6749a84b30f573.1649782409.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,35 +50,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Apr 2022 15:30:31 -0000
+X-List-Received-Date: Thu, 14 Apr 2022 15:37:29 -0000
 
-On Thu, Apr 07, 2022 at 04:41:04PM +0200, Daniel Kiper wrote:
-> On Mon, Mar 28, 2022 at 05:22:25PM +1100, Daniel Axtens wrote:
-> > Hi all,
-> >
-> > This is, at long last, an updated version of my series extending Patrick's
-> > dynamic memory regions to ieee1275.
-> >
-> > Noteworthy changes:
-> >
-> >  - reworked debug prints as grub_dprintfs. Folded the ieee1275 ones into the
-> >    ieee1275 patches.
-> >
-> >  - reworked the ieee1275 runtime memory claiming to be more resilient and better
-> >    documented.
-> >
-> >  - fixed comment style and hopefully addressed all other change requests.
-> >
-> >  - grub will now try asking for contiguous memory and then, if that fails, for
-> >    discontiguous memory - in case region merging with the discontiguous memory
-> >    is sufficient to allow the eventual allocation to succeed.
+On Tue, Apr 12, 2022 at 04:56:19PM +0000, Glenn Washburn wrote:
+> It is not clear from the documentation what a 'list' is in the context of
+> the 'if' command. Note that its a list of simple commands separated by a
+> ';' and that only the exist status of the last command matters. The same is
+
+s/exist/exit/ I can fix it before push...
+
+> true for the 'cond' parameter to the 'while' command.
 >
-> Patrick, all mm and EFI code got my RB. Could you test it with your
-> Argon changes? If these changes pass your tests I will merge them.
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 
-Patrick, ping?
-
-To be more precise, I am thinking about the patches up to #10.
+Otherwise for all three patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
