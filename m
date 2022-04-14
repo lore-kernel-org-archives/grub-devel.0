@@ -1,35 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nf1XG-00039o-JC
-	for mharc-grub-devel@gnu.org; Thu, 14 Apr 2022 11:37:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39604)
+	id 1nf1ih-0002rD-St
+	for mharc-grub-devel@gnu.org; Thu, 14 Apr 2022 11:49:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42202)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nf1XF-00039g-KM
- for grub-devel@gnu.org; Thu, 14 Apr 2022 11:37:29 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:34666)
+ id 1nf1ig-0002qm-9t
+ for grub-devel@gnu.org; Thu, 14 Apr 2022 11:49:18 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:34676)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nf1XD-0006NQ-T4
- for grub-devel@gnu.org; Thu, 14 Apr 2022 11:37:29 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52406 "EHLO
+ id 1nf1ie-0007v4-Ol
+ for grub-devel@gnu.org; Thu, 14 Apr 2022 11:49:17 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52414 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2087463AbiDNPhY (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 14 Apr 2022 17:37:24 +0200
+ id S2087463AbiDNPtN (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 14 Apr 2022 17:49:13 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 14 Apr 2022 17:37:21 +0200
+Date: Thu, 14 Apr 2022 17:49:10 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
+To: Chad Kimes <chkimes@github.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/3] docs: Clarify meaning of 'list' and 'cond' for 'if'
- and 'while' commands respectively
-Message-ID: <20220414153721.rmrh7v32gxypce6f@tomti.i.net-space.pl>
-References: <cover.1649782409.git.development@efficientek.com>
- <13f2e6b821d15583a7d66d5c3b6749a84b30f573.1649782409.git.development@efficientek.com>
+Subject: Re: [PATCH 0/2] Add command-line management of VLAN config
+Message-ID: <20220414154910.brnjslxy3qknchk2@tomti.i.net-space.pl>
+References: <20220321212916.546630-1-chkimes@github.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <13f2e6b821d15583a7d66d5c3b6749a84b30f573.1649782409.git.development@efficientek.com>
+In-Reply-To: <20220321212916.546630-1-chkimes@github.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,20 +48,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Apr 2022 15:37:29 -0000
+X-List-Received-Date: Thu, 14 Apr 2022 15:49:18 -0000
 
-On Tue, Apr 12, 2022 at 04:56:19PM +0000, Glenn Washburn wrote:
-> It is not clear from the documentation what a 'list' is in the context of
-> the 'if' command. Note that its a list of simple commands separated by a
-> ';' and that only the exist status of the last command matters. The same is
-
-s/exist/exit/ I can fix it before push...
-
-> true for the 'cond' parameter to the 'while' command.
+On Mon, Mar 21, 2022 at 05:29:14PM -0400, Chad Kimes via Grub-devel wrote:
+> These patches provide functionality to configure 802.1Q VLAN identifiers
+> on existing network interfaces using the GRUB command line.
 >
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> The first patch simply updates the output of net_ls_addr to include
+> information about interface VLAN configuration.
+>
+> The second patch introduces a new command net_set_vlan that allows
+> configuration of a target network interface, for situations where either
+> the user wants to manually configure a VLAN or where the configuration
+> is not properly being populated in the boot process.
+>
+> Chad Kimes (2):
+>   Add vlan information to net_ls_addr output
+>   Add net_set_vlan command
 
-Otherwise for all three patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+For both patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Thank you for doing this work!
 
 Daniel
 
