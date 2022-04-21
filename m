@@ -1,60 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nhRXv-0003OW-6Q
+	id 1nhRXv-0003Po-Gt
 	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 03:48:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36602)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36338)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRXb-0003Bo-OJ
- for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:53 -0400
-Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f]:34612)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRXI-00037E-Qz
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:37 -0400
+Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036]:45853)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRXY-0001CN-G2
- for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:49 -0400
-Received: by mail-pl1-x62f.google.com with SMTP id n8so4105267plh.1
- for <grub-devel@gnu.org>; Thu, 21 Apr 2022 00:47:44 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRXE-00019A-9T
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:29 -0400
+Received: by mail-pj1-x1036.google.com with SMTP id
+ n33-20020a17090a5aa400b001d28f5ee3f9so4414133pji.4
+ for <grub-devel@gnu.org>; Thu, 21 Apr 2022 00:47:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=fK6iWUQ3czcMe6+rlmKCSGEuTrTjtJlFDskR4hrJ0q4=;
- b=Ye/kXWoLmKxFWh7RFiMDCIq4psOsv/tebGgeRCn6FK15SLrJ1q41VrVYz4XhUPjIoG
- 08yoL2oXidE84fB3pbHv/DdTACf/2ZBYYAOeVILxB1lhVCKQ+AXSGI7wF5iaNoIDKm7E
- jOWK2OWUcMhUPdYrNYInP4YLcH2c+lgGOf1Nc=
+ bh=VR4TCeufY4kft0uBlUzt1gEiyCAmvRwsffiS1krC9Mc=;
+ b=RVmRU/v86f39xaDHfrDqE3H8Nvlkr7bJZz0xm+SvPaRXzkb7W0YxftTHGdfhHAPoz4
+ /fIj9ZgtpZDviKDcq40mGgh/zA//CzJWNtrRuW7QEhIpndcuTtZOhogIWurNhTbJ8Zft
+ zCbQL+Th6maHEIPVl3zquoyOdFyIUhAKOhIgc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=fK6iWUQ3czcMe6+rlmKCSGEuTrTjtJlFDskR4hrJ0q4=;
- b=qfAxfUKPu1o4rGx74G4I43JX0KpNNP/vndlwnfH4v3uR+266FCaUn/lJpX+DJCWsBR
- dwkmVC+cILBq2rMUOfIF/x4t6z+fKQ699FZc0T2pPxEcQFn26wGqQr+TpGmvrxo8pwOj
- iBwskgwaV88IdLqpTBs5bKMnt3KgEB1t1Q5Y26M1hCAyRlxDq+2wYZnXaqSIocRW1eAp
- 9+i839EYcB9JOO5tbf8r7NBvtCJ57fqVD4vtW0SBK10vDUg+NSnBx9fyrdHAD7HI2fR2
- X5YqK4EeuH4BJd4/Y6xweTWH6btUR/YeEtfxcoQTU7BVgzyrzkFtNzfZdmeLzgCxXR3c
- /wLw==
-X-Gm-Message-State: AOAM531h90j45KrCzuc6EozPvK6Ze6L3+laDT0KgbDRnHe58W812idSu
- yba85/i80SBa/UVZRkR0ZeGRmC6p9W84Ig==
-X-Google-Smtp-Source: ABdhPJxw7NqI9G32uanL7yDUoY49ouzWi5NKOtL6/txobLUX9hDial8bqRwT2ir2NwM5CZTmV1TH2w==
-X-Received: by 2002:a17:902:f789:b0:156:5f56:ddff with SMTP id
- q9-20020a170902f78900b001565f56ddffmr24900734pln.116.1650527263764; 
- Thu, 21 Apr 2022 00:47:43 -0700 (PDT)
+ bh=VR4TCeufY4kft0uBlUzt1gEiyCAmvRwsffiS1krC9Mc=;
+ b=JL7EY+Vljwhk5Kixsot5AYbViUPUoI8OPZah4Ki3w1QQf9ogkxTaGEKZehwnTAUleK
+ l7ws+EjuPXlzyW/P1fXO9DNRDyyiHZjDRt8E5jzIzd+awZp36lWxIKnIDpXUhxHQbQQJ
+ VqBMx5slRD2xI/KGQtrPPEVICBgPr0GfVKXFIFRaw2pZN5aljtL9F8oocGWIgrahdX+v
+ vFgvl8AEjuThVG3mXqFBK4sVjUdK2C8HrpPekF++dXuWjpgVOJgz6jTWjVEbcmbep0QT
+ tqBckOp0NZzS/donFL81uS2hl4m5LLlZLuCYT4oPCTCfePcfVRmOcWHiqd3md+DIWGTY
+ KJPQ==
+X-Gm-Message-State: AOAM530GaDy1BiwW0w3JPi0EU0o7KJHe/b4NMLa+TCbA1AAaMthkMHts
+ rXyGiSfaTrGVo69AcYfteVARfKQZCsqdRA==
+X-Google-Smtp-Source: ABdhPJzrRyclToF7GFRDsWdImZAAMh93sds8MkUAD2yPqIbt5LarmY7tGEwn3+W4iGbIzUZliMlZ4A==
+X-Received: by 2002:a17:902:e84d:b0:158:cd1b:8168 with SMTP id
+ t13-20020a170902e84d00b00158cd1b8168mr23923784plg.43.1650527246877; 
+ Thu, 21 Apr 2022 00:47:26 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:4260:be14:52a8:8c94])
  by smtp.gmail.com with ESMTPSA id
- u7-20020aa78487000000b00505d9277cb3sm21927135pfn.38.2022.04.21.00.47.42
+ p6-20020a17090a2c4600b001cb78f1e301sm1716106pjm.1.2022.04.21.00.47.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 21 Apr 2022 00:47:43 -0700 (PDT)
+ Thu, 21 Apr 2022 00:47:26 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
  sudhakar@linux.ibm.com, Daniel Axtens <dja@axtens.net>,
  Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v3 07/19] posix_wrap: tweaks in preparation for libtasn1
-Date: Thu, 21 Apr 2022 17:47:02 +1000
-Message-Id: <20220421074714.1561049-8-dja@axtens.net>
+Subject: [PATCH v3 02/19] docs/grub: Document signing grub under UEFI
+Date: Thu, 21 Apr 2022 17:46:57 +1000
+Message-Id: <20220421074714.1561049-3-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20220421074714.1561049-1-dja@axtens.net>
 References: <20220421074714.1561049-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
- envelope-from=dja@axtens.net; helo=mail-pl1-x62f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1036;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1036.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -74,68 +75,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2022 07:47:58 -0000
+X-List-Received-Date: Thu, 21 Apr 2022 07:47:38 -0000
 
- - Define SIZEOF_UNSIGNED_LONG_INT, it's the same as
-   SIZEOF_UNSIGNED_LONG.
-
- - Define WORD_BIT, the size in bits of an int. This is a defined
-   in the Single Unix Specification and in gnulib's limits.h. gnulib
-   assumes it's 32 bits on all our platforms, including 64 bit
-   platforms, so we also use that value.
-
- - Provide strto[u]l[l] preprocessor macros that resolve to
-   grub_strto[u]l[l]. To avoid gcrypt redefining strtoul, we
-   also define HAVE_STRTOUL here.
+Before adding information about how grub is signed with an appended
+signature scheme, it's worth adding some information about how it
+can currently be signed for UEFI.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
 ---
- grub-core/lib/posix_wrap/limits.h    | 1 +
- grub-core/lib/posix_wrap/stdlib.h    | 8 ++++++++
- grub-core/lib/posix_wrap/sys/types.h | 1 +
- 3 files changed, 10 insertions(+)
+ docs/grub.texi | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/lib/posix_wrap/limits.h b/grub-core/lib/posix_wrap/limits.h
-index 26918c8a01bc..4be7b4080633 100644
---- a/grub-core/lib/posix_wrap/limits.h
-+++ b/grub-core/lib/posix_wrap/limits.h
-@@ -41,5 +41,6 @@
- #define LONG_MAX GRUB_LONG_MAX
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 9835c878affc..fdf2884b814f 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -5859,6 +5859,7 @@ environment variables and commands are listed in the same order.
+ * Secure Boot Advanced Targeting::   Embedded information for generation number based revocation
+ * Measured Boot::                    Measuring boot components
+ * Lockdown::                         Lockdown when booting on a secure setup
++* Signing GRUB itself::              Ensuring the integrity of the GRUB core image
+ @end menu
  
- #define CHAR_BIT 8
-+#define WORD_BIT 32
+ @node Authentication and authorisation
+@@ -5937,7 +5938,7 @@ commands.
  
- #endif
-diff --git a/grub-core/lib/posix_wrap/stdlib.h b/grub-core/lib/posix_wrap/stdlib.h
-index 148e9d94bde0..e5093a9ee545 100644
---- a/grub-core/lib/posix_wrap/stdlib.h
-+++ b/grub-core/lib/posix_wrap/stdlib.h
-@@ -58,4 +58,12 @@ abs (int c)
-   return (c >= 0) ? c : -c;
- }
+ GRUB's @file{core.img} can optionally provide enforcement that all files
+ subsequently read from disk are covered by a valid digital signature.
+-This document does @strong{not} cover how to ensure that your
++This section does @strong{not} cover how to ensure that your
+ platform's firmware (e.g., Coreboot) validates @file{core.img}.
  
-+#define strtol grub_strtol
+ If environment variable @code{check_signatures}
+@@ -6099,6 +6100,25 @@ be restricted and some operations/commands cannot be executed.
+ The @samp{lockdown} variable is set to @samp{y} when the GRUB is locked down.
+ Otherwise it does not exit.
+ 
++@node Signing GRUB itself
++@section Signing GRUB itself
 +
-+/* for libgcrypt */
-+#define HAVE_STRTOUL
-+#define strtoul grub_strtoul
++To ensure a complete secure-boot chain, there must be a way for the code that
++loads GRUB to verify the integrity of the core image.
 +
-+#define strtoull grub_strtoull
++This is ultimately platform-specific and individual platforms can define their
++own mechanisms. However, there are general-purpose mechanisms that can be used
++with GRUB.
 +
- #endif
-diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_wrap/sys/types.h
-index eeda543c47e2..2f3e865495ae 100644
---- a/grub-core/lib/posix_wrap/sys/types.h
-+++ b/grub-core/lib/posix_wrap/sys/types.h
-@@ -50,6 +50,7 @@ typedef grub_uint8_t byte;
- typedef grub_addr_t uintptr_t;
++@section Signing GRUB for UEFI secure boot
++
++On UEFI platforms, @file{core.img} is a PE binary. Therefore, it can be signed
++with a tool such as @command{pesign} or @command{sbsign}. Refer to the
++suggestions in @pxref{UEFI secure boot and shim} to ensure that the final
++image works under UEFI secure boot and can maintain the secure-boot chain. It
++will also be necessary to enrol the public key used into a relevant firmware
++key database.
++
+ @node Platform limitations
+ @chapter Platform limitations
  
- #define SIZEOF_UNSIGNED_LONG GRUB_CPU_SIZEOF_LONG
-+#define SIZEOF_UNSIGNED_LONG_INT GRUB_CPU_SIZEOF_LONG
- #define SIZEOF_UNSIGNED_INT 4
- #define SIZEOF_UNSIGNED_LONG_LONG 8
- #define SIZEOF_UNSIGNED_SHORT 2
 -- 
 2.32.0
 
