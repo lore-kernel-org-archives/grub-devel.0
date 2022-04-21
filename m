@@ -1,59 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nhR2I-00018r-IB
-	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 03:15:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59466)
+	id 1nhRXD-00034C-PB
+	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36268)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhR2E-000165-P4
- for grub-devel@gnu.org; Thu, 21 Apr 2022 03:15:28 -0400
-Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f]:35767)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRXA-0002yB-Lr
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:24 -0400
+Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536]:43753)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhR29-0004ln-Bo
- for grub-devel@gnu.org; Thu, 21 Apr 2022 03:15:26 -0400
-Received: by mail-pl1-x62f.google.com with SMTP id b7so4034844plh.2
- for <grub-devel@gnu.org>; Thu, 21 Apr 2022 00:15:20 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRX7-000175-JK
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:24 -0400
+Received: by mail-pg1-x536.google.com with SMTP id g9so3965940pgc.10
+ for <grub-devel@gnu.org>; Thu, 21 Apr 2022 00:47:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=SQMZl+csxCJ4XxWprZIAgWCjI9SDs/Aijhv8P0hHOv4=;
- b=DyUknNouI94HIe9Pk4FAyOYVG/O5NGD6ohOpenS5VCqPa3NfGb/mMZABwGgPduacrU
- kWhsVh650XA9nduCdiW8VD8Otxx578sdKGBbvyyNsLKuigGu5zcgk5Arv9DXyJQe9PZl
- 1Ni8wSbpzdJxkMHzbJQO77Uu4s6/aYZtzx/fc=
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=kllqkmwFVsKdaadBllFyZOjIkOsgidaEMpptkZ31DYk=;
+ b=BFan6ohMNGQ5hrtBkeNwFeTLeo98XFGy8s0AGHA1FwEOUqwbaDyefs6CZCIDvRiCRj
+ ABv25oMLTUaGrp0Y1fPak7JiS+ij892/pMUfIPotKRX9UKLBHvSaldjH6F+8X4rQARQs
+ gig0lYysBACsM7LBsxvuQSRewXLWPQX5wWZhg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=SQMZl+csxCJ4XxWprZIAgWCjI9SDs/Aijhv8P0hHOv4=;
- b=pHrJBqD2P32dqKN94OfV1jK8WiLKSB7tFPKY5kEMtyXgx21BkUK9uQoi3VErdj2aJD
- oTJowjhyfCTP85rr7vryh8oT/1XScDCRNi1mFWz+x/MsV6/onUGB8yxZtnLf/UjM55fT
- OpIv4BdwOEDTrBcGACEN03O6eHvRKMcgkaL9Ws1AIODCkLPzxK75hVRKnNhx8KT8seW7
- +b3OZGiKSx/m7ePa9OWoOP09Uefiegb32CM5VZ0zr/vxcijrPHEVjVurb0f7qYHtNJfk
- RZNJWyoOo1yBlxNM31PWSw6q+CXerRTr9kKCd2K3QywootnRqRuBVLDso0/sa0s+syLD
- eTEA==
-X-Gm-Message-State: AOAM532aOUW01Hm0l15uNsOiqxj9bcZQj/ixcHn15DWrju58S1xjjhAw
- gPLBigZ8/o1BYvR1Gek8OIW0lA==
-X-Google-Smtp-Source: ABdhPJwzn0GfxoSdAuzQ/fxPSb8RbBpRhXUGfcjIM0ZoyAnjd/+0d7NNlkqhGVd7ZaQJbR2uPqIZlg==
-X-Received: by 2002:a17:90b:1044:b0:1cd:2d00:9d23 with SMTP id
- gq4-20020a17090b104400b001cd2d009d23mr8812291pjb.124.1650525319997; 
- Thu, 21 Apr 2022 00:15:19 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=kllqkmwFVsKdaadBllFyZOjIkOsgidaEMpptkZ31DYk=;
+ b=B6XufmKsg1golyQAm1BRKifSZa6DRyvmgknu80tS4Ssv5jyzv/kMrWXbZGHH7Gs+nK
+ Xx7yRdi116WcG47SvdkfrVPmfDjQZo8ezgnfF1e6VQoifclOe6bhJCJo6DNQiks7kgU9
+ gBCuPr0I5Gxzb7mPIpMJe1my4N02okZ3jptmjMfejQux1XDk5MnEbU0e3lgxUb6fLwoJ
+ 3GNiKhfivX2cmyxbPvEfCu6IhxVwEc3x3Lpf2d/BWKMa2ztkvItTka358vpJY1cPsh4g
+ n4FL7XBNe4YrZjggx1bD2IrZKL7zxtI5WTovV6Ck6OjOweqbWwv2IoDRxt0aA9GiSSuK
+ A/LA==
+X-Gm-Message-State: AOAM530J3UJeiDyGaD0VX83xZo5elA8Uy4Mu0QrAtYhT4XKsyth2k5/i
+ aQNwfnZknh+tLQnSjw1fRtbjTdqPwxUBng==
+X-Google-Smtp-Source: ABdhPJzX7llfAFl1JOMUMVQCIWW9Z4rd6svFt8uGhBgC6xv5RSLDSflsACl6oeSAimoEWvAaKEeZbw==
+X-Received: by 2002:a05:6a00:e0b:b0:4fa:a167:5b35 with SMTP id
+ bq11-20020a056a000e0b00b004faa1675b35mr27721266pfb.69.1650527239399; 
+ Thu, 21 Apr 2022 00:47:19 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:4260:be14:52a8:8c94])
  by smtp.gmail.com with ESMTPSA id
- p42-20020a056a0026ea00b0050ab776f6a2sm6003757pfw.103.2022.04.21.00.15.19
+ a10-20020a17090a480a00b001cd4989ff65sm1492901pjh.44.2022.04.21.00.47.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 21 Apr 2022 00:15:19 -0700 (PDT)
+ Thu, 21 Apr 2022 00:47:19 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
-To: Stefan Berger <stefanb@linux.ibm.com>, The development of GNU GRUB
- <grub-devel@gnu.org>
-Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com
-Subject: Re: [PATCH v2 21/22] appended signatures: documentation
-In-Reply-To: <a38659f4-d8f8-50a4-a943-99546157dd4b@linux.ibm.com>
-References: <20210630084031.2663622-1-dja@axtens.net>
- <20210630084031.2663622-22-dja@axtens.net>
- <a38659f4-d8f8-50a4-a943-99546157dd4b@linux.ibm.com>
-Date: Thu, 21 Apr 2022 17:15:17 +1000
-Message-ID: <878rryewl6.fsf@dja-thinkpad.axtens.net>
+To: grub-devel@gnu.org
+Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
+ sudhakar@linux.ibm.com, Daniel Axtens <dja@axtens.net>
+Subject: [PATCH v3 00/19] Appended signature secure boot support
+Date: Thu, 21 Apr 2022 17:46:55 +1000
+Message-Id: <20220421074714.1561049-1-dja@axtens.net>
+X-Mailer: git-send-email 2.32.0
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
- envelope-from=dja@axtens.net; helo=mail-pl1-x62f.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::536;
+ envelope-from=dja@axtens.net; helo=mail-pg1-x536.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -73,92 +71,244 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2022 07:15:28 -0000
+X-List-Received-Date: Thu, 21 Apr 2022 07:47:24 -0000
 
+This patch set contains the long-awaited v3 for secure boot using appended
+signatures on powerpc.
 
->> +@example
->> +~Module signature appended~\n
->> +@end example
->> +
->> +where @code{\n} represents the carriage-return character, @code{0x0a}.
->
->
-> \n is 0xa but it's called line-feed.
+The v2 series is at https://lists.gnu.org/archive/html/grub-devel/2021-06/msg00044.html
 
-D'oh, you're completely right, of course. Fixed.
+This series is based on the latest memory rework series I sent
+(https://lists.gnu.org/archive/html/grub-devel/2022-04/msg00064.html) minus the
+RFC. (See github.com/daxtens/grub branch mem+appsig-2204 for precise patches.) I
+have not included those patches in this posting.
 
->> +
->> +To enable appended signature verification, load the appendedsig module and an
->> +x509 certificate for verification. Building the appendedsig module into the
->> +core grub image is recommended.
->> +
->> +Certificates can be managed at boot time using the @pxref{trust_certificate},
->> +@pxref{distrust_certificate} and @pxref{list_certificates} commands.
->> +Certificates can also be built in to the core image using the @code{--x509}
->> +parameter to @command{grub-install} or @command{grub-mkimage}.
->> +
->> +A file can be explictly verified using the @pxref{verify_appended} command.
->> +
->> +Only signatures made with the SHA-256 or SHA-512 hash algorithm are supported,
->> +and only RSA signatures are supported.
->> +
->> +A file can be signed with the @command{sign-file} utility supplied with the
->> +Linux kernel source. For example, if you have @code{signing.key} as the private
->> +key and @code{certificate.der} as the x509 certificate containing the public key:
->> +
->> +@example
->> +sign-file SHA256 signing.key certificate.der vmlinux vmlinux.signed
->> +@end example
->> +
->> +Enforcement of signature verification is controlled by the
->> +@code{check_appended_signatures} variable. Verification will only take place
->> +when files are loaded if the variable is set to @code{enforce}. If a
->> +certificate is built into the grub core image with the @code{--x509} parameter,
->> +the variable will be automatically set to @code{enforce} when the appendedsig
->> +module is loaded.
->> +
->> +Unlike GPG-style signatures, not all files loaded by GRUB are required to be
->> +signed. Once verification is turned on, the following file types must carry
->> +appended signatures:
->> +
->> +@enumerate
->> +@item Linux, Multiboot, BSD, XNU and Plan9 kernels
->> +@item Grub modules, except those built in to the core image
->> +@item Any new certificate files to be trusted
->> +@end enumerate
->> +
->> +ACPI tables and Device Tree images will not be checked for appended signatures
->> +but must be verified by another mechanism such as GPG-style signatures before
->> +they will be loaded.
->> +
->> +No attempt is made to validate any other file type. In particular,
->> +chain-loaded binaries are not verified - if your platform supports
->> +chain-loading and this cannot be disabled, consider an alternative secure
->> +boot mechanism.
->> +
->> +As with GPG-style appended signatures, signature checking does @strong{not}
->> +stop an attacker with console access from dropping manually to the GRUB
->> +console and executing:
->> +
->> +@example
->> +set check_appended_signatures=no
->> +@end example
->> +
->> +Refer to the section on password-protecting GRUB (@pxref{Authentication
->> +and authorisation}) for more information on preventing this.
->> +
->> +Additionally, special care must be taken around the @command{loadenv} command,
->> +which can be used to turn off @code{check_appended_signature}.
->> +
->>   @node UEFI secure boot and shim
->>   @section UEFI secure boot and shim support
->>   
->
->
-> With this nit fixed: Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+The series consists of 3 main parts:
 
-Thanks!
+ 1) Patches 1-3: signing grub.elf with an appended signature
 
-Kind regards,
-Daniel Axtens
+Part of a secure boot chain is allowing boot firmware to verify the
+grub core image. For UEFI platforms, this is done by signing the PE
+binary with a tool like pesign or sb-sign. However, for platforms that
+don't implement UEFI, an alternative scheme is required.
+
+These patches provide some infrastructure and documentation for
+signing grub's core.elf with a Linux-kernel-module style appended
+signature.
+
+An appended signature is a 'dumb' signature over the contents of a
+file. (It is distinct from schemes like Authenticode that are aware of
+the structure of the file and only sign certain parts.) The signature
+is wrapped in a PKCS#7 message, and is appended to the signed file
+along with some metadata and a magic string. The signatures are
+validated against a public key which is usually provided as an x509
+certificate.
+
+Because some platforms, such as powerpc-ieee1275, may load grub from a
+raw disk partition rather than a filesystem, we extend grub-install to
+add an ELF note that allows us to specify the size and location of the
+signature.
+
+ 2) Patches 4 - 18: Teach grub to verify appended signatures
+
+Part of a secure boot chain is allowing grub to verify the boot
+kernel. For UEFI platforms, this is usually delegated to the
+shim. However, for platforms that do not implement UEFI, an
+alternative scheme is required.
+
+This part teaches grub how to verify Linux kernel-style appended
+signatures. Kernels on powerpc are already signed with this scheme and
+can be verified by IMA for kexec.
+
+As PKCS#7 messages and x509 certificates are both based on ASN.1, we
+import libtasn1 to parse them. Because ASN.1 isn't self-documenting,
+we import from GNUTLS the information we need to navigate their
+structure.
+
+This section is composed of the following patches:
+
+ - patch 4 is a small fix to allow persistent modules to work on the
+   emu target.
+
+ - patches 5 and 6 are small refactorings.
+
+ - patch 7 prepares posix_wrap for importing libtasn1
+
+ - patches 8 through 12 import libtasn1 and add tests. I've taken a
+   different approach from gcrypt. We import gcrypt via a script that
+   transforms the code into something that works for grub. Rather than
+   taking that approach, we import libtasn1 through first just copying
+   a subset of the code in (patch 8), then disabling parts we don't
+   need for grub (patch 9), making changes for grub compatibility
+   (patch 10) and then compiling it into a module (patch 11) and
+   testing it (patch 12).
+
+   This means that should we want to upgrade our version of libtasn1,
+   we should be able to copy the new files in (repeat the process in
+   patch 8) and then just cherry-pick/reapply patches 9 and 10 to
+   repeat the process of disabling unused code and making grub
+   compatiblity fixes.
+
+ - patch 13 allows x509 certificates to be built in to the grub core
+   in much the same way as PGP keys.
+
+ - patch 14 brings in the code from GNUTLS that allows us to parse
+   PKCS#7 and x509 with libtasn1.
+
+ - patch 15 is our PKCS#7 and x509 parser. They're minimal and fairly
+   strict parsers that extract only the bits we need to verify the
+   signatures.
+
+ - patch 16 is the guts of the appended signature verifier. It uses
+   the verifier infrastructure like pgp, and adds a number of
+   user-friendly commands that mirror the pgp module.
+
+ - patch 17 adds tests, and patch 18 adds documentation.
+
+ 3) Patch 19: Enter lockdown if in powerpc secure boot
+
+Detect if the DT property advertising SB is set, and enter lockdown
+if it is. The main appended signature module now tests for lockdown to
+enter 'forced' mode.
+
+Thanks to Stefan Berger for providing further review comments on v2.
+
+I've pushed this all to
+https://github.com/daxtens/grub/tree/mem+appsig-2204
+
+This patch series is easy to experiment with. In particular, the
+appended signature verifier doesn't require any particular
+platform.
+
+Alastair D'Silva (1):
+  grub-install: support embedding x509 certificates
+
+Daniel Axtens (17):
+  docs/grub: Document signing grub under UEFI
+  docs/grub: Document signing grub with an appended signature
+  dl: provide a fake grub_dl_set_persistent for the emu target
+  pgp: factor out rsa_pad
+  crypto: move storage for grub_crypto_pk_* to crypto.c
+  posix_wrap: tweaks in preparation for libtasn1
+  libtasn1: import libtasn1-4.18.0
+  libtasn1: disable code not needed in grub
+  libtasn1: changes for grub compatibility
+  libtasn1: compile into asn1 module
+  test_asn1: test module for libtasn1
+  appended signatures: import GNUTLS's ASN.1 description files
+  appended signatures: parse PKCS#7 signedData and X.509 certificates
+  appended signatures: support verifying appended signatures
+  appended signatures: verification tests
+  appended signatures: documentation
+  ieee1275: enter lockdown based on /ibm,secure-boot
+
+Rashmica Gupta (1):
+  Add suport for signing grub with an appended signature
+
+ .gitignore                                    |    1 +
+ Makefile.util.def                             |    6 +
+ docs/grub.texi                                |  259 +-
+ grub-core/Makefile.core.def                   |   57 +
+ grub-core/commands/appendedsig/appendedsig.c  |  662 +++++
+ grub-core/commands/appendedsig/appendedsig.h  |  119 +
+ grub-core/commands/appendedsig/asn1util.c     |  104 +
+ .../commands/appendedsig/gnutls_asn1_tab.c    |  121 +
+ grub-core/commands/appendedsig/pkcs7.c        |  512 ++++
+ .../commands/appendedsig/pkix_asn1_tab.c      |  484 ++++
+ grub-core/commands/appendedsig/x509.c         | 1082 +++++++
+ grub-core/commands/pgp.c                      |   34 +-
+ grub-core/kern/ieee1275/init.c                |   27 +
+ grub-core/lib/crypto.c                        |    4 +
+ grub-core/lib/libtasn1/COPYING                |   16 +
+ grub-core/lib/libtasn1/README.md              |   98 +
+ grub-core/lib/libtasn1/lib/coding.c           | 1433 ++++++++++
+ grub-core/lib/libtasn1/lib/decoding.c         | 2504 +++++++++++++++++
+ grub-core/lib/libtasn1/lib/element.c          | 1110 ++++++++
+ grub-core/lib/libtasn1/lib/element.h          |   42 +
+ grub-core/lib/libtasn1/lib/errors.c           |  103 +
+ grub-core/lib/libtasn1/lib/gstr.c             |   74 +
+ grub-core/lib/libtasn1/lib/gstr.h             |   50 +
+ grub-core/lib/libtasn1/lib/int.h              |  221 ++
+ grub-core/lib/libtasn1/lib/parser_aux.c       | 1179 ++++++++
+ grub-core/lib/libtasn1/lib/parser_aux.h       |  172 ++
+ grub-core/lib/libtasn1/lib/structure.c        | 1227 ++++++++
+ grub-core/lib/libtasn1/lib/structure.h        |   46 +
+ .../tests/CVE-2018-1000654-1_asn1_tab.h       |   32 +
+ .../tests/CVE-2018-1000654-2_asn1_tab.h       |   36 +
+ .../libtasn1_wrap/tests/CVE-2018-1000654.c    |   61 +
+ .../lib/libtasn1_wrap/tests/Test_overflow.c   |  138 +
+ .../lib/libtasn1_wrap/tests/Test_simple.c     |  207 ++
+ .../lib/libtasn1_wrap/tests/Test_strings.c    |  150 +
+ .../libtasn1_wrap/tests/object-id-decoding.c  |  116 +
+ .../libtasn1_wrap/tests/object-id-encoding.c  |  120 +
+ .../lib/libtasn1_wrap/tests/octet-string.c    |  211 ++
+ .../lib/libtasn1_wrap/tests/reproducers.c     |   81 +
+ grub-core/lib/libtasn1_wrap/wrap.c            |   27 +
+ grub-core/lib/libtasn1_wrap/wrap_tests.c      |   76 +
+ grub-core/lib/libtasn1_wrap/wrap_tests.h      |   39 +
+ grub-core/lib/pkcs1_v15.c                     |   59 +
+ grub-core/lib/posix_wrap/limits.h             |    1 +
+ grub-core/lib/posix_wrap/stdlib.h             |    8 +
+ grub-core/lib/posix_wrap/sys/types.h          |    1 +
+ grub-core/tests/appended_signature_test.c     |  275 ++
+ grub-core/tests/appended_signatures.h         |  975 +++++++
+ grub-core/tests/lib/functional_test.c         |    1 +
+ include/grub/dl.h                             |   11 +
+ include/grub/file.h                           |    2 +
+ include/grub/kernel.h                         |    3 +-
+ include/grub/libtasn1.h                       |  641 +++++
+ include/grub/lockdown.h                       |    3 +-
+ include/grub/pkcs1_v15.h                      |   27 +
+ include/grub/util/install.h                   |   15 +-
+ include/grub/util/mkimage.h                   |    4 +-
+ tests/test_asn1.in                            |   12 +
+ util/grub-install-common.c                    |   37 +-
+ util/grub-mkimage.c                           |   26 +-
+ util/grub-mkimagexx.c                         |   39 +-
+ util/mkimage.c                                |   54 +-
+ 61 files changed, 15161 insertions(+), 74 deletions(-)
+ create mode 100644 grub-core/commands/appendedsig/appendedsig.c
+ create mode 100644 grub-core/commands/appendedsig/appendedsig.h
+ create mode 100644 grub-core/commands/appendedsig/asn1util.c
+ create mode 100644 grub-core/commands/appendedsig/gnutls_asn1_tab.c
+ create mode 100644 grub-core/commands/appendedsig/pkcs7.c
+ create mode 100644 grub-core/commands/appendedsig/pkix_asn1_tab.c
+ create mode 100644 grub-core/commands/appendedsig/x509.c
+ create mode 100644 grub-core/lib/libtasn1/COPYING
+ create mode 100644 grub-core/lib/libtasn1/README.md
+ create mode 100644 grub-core/lib/libtasn1/lib/coding.c
+ create mode 100644 grub-core/lib/libtasn1/lib/decoding.c
+ create mode 100644 grub-core/lib/libtasn1/lib/element.c
+ create mode 100644 grub-core/lib/libtasn1/lib/element.h
+ create mode 100644 grub-core/lib/libtasn1/lib/errors.c
+ create mode 100644 grub-core/lib/libtasn1/lib/gstr.c
+ create mode 100644 grub-core/lib/libtasn1/lib/gstr.h
+ create mode 100644 grub-core/lib/libtasn1/lib/int.h
+ create mode 100644 grub-core/lib/libtasn1/lib/parser_aux.c
+ create mode 100644 grub-core/lib/libtasn1/lib/parser_aux.h
+ create mode 100644 grub-core/lib/libtasn1/lib/structure.c
+ create mode 100644 grub-core/lib/libtasn1/lib/structure.h
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/CVE-2018-1000654-1_asn1_tab.h
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/CVE-2018-1000654-2_asn1_tab.h
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/CVE-2018-1000654.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/Test_overflow.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/Test_simple.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/Test_strings.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/object-id-decoding.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/object-id-encoding.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/octet-string.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/tests/reproducers.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/wrap.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/wrap_tests.c
+ create mode 100644 grub-core/lib/libtasn1_wrap/wrap_tests.h
+ create mode 100644 grub-core/lib/pkcs1_v15.c
+ create mode 100644 grub-core/tests/appended_signature_test.c
+ create mode 100644 grub-core/tests/appended_signatures.h
+ create mode 100644 include/grub/libtasn1.h
+ create mode 100644 include/grub/pkcs1_v15.h
+ create mode 100644 tests/test_asn1.in
+
+-- 
+2.32.0
+
 
