@@ -1,59 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nhQeW-0002A6-DX
-	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 02:50:56 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55542)
+	id 1nhQxb-0003pN-O6
+	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 03:10:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58788)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhQeI-00026a-Ho
- for grub-devel@gnu.org; Thu, 21 Apr 2022 02:50:49 -0400
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d]:33771)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhQxZ-0003kQ-LA
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 03:10:37 -0400
+Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031]:33181)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhQeG-000167-Ku
- for grub-devel@gnu.org; Thu, 21 Apr 2022 02:50:42 -0400
-Received: by mail-pl1-x62d.google.com with SMTP id c23so4012943plo.0
- for <grub-devel@gnu.org>; Wed, 20 Apr 2022 23:50:39 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhQxW-000478-So
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 03:10:37 -0400
+Received: by mail-pj1-x1031.google.com with SMTP id
+ n11-20020a17090a73cb00b001d1d3a7116bso5244610pjk.0
+ for <grub-devel@gnu.org>; Thu, 21 Apr 2022 00:10:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=ep+KYAE+VMJkeLKYaSsyabkMPhPNS/vBqjsjXtiTVv0=;
- b=dOV+KJcC1EJgPNchq1U1GoURXHhTbb/68SNCxoAF8xEomUYMoSIXhYNG7mdzKd56Zr
- IFNbW49ILgjhewVl06xnNpZRsJ6YOllAQjmStog2/TFTeG1s2B2DqDdKDBtfTRiDz2rn
- MAFisp9uHXY+zrwyLZw0vua5umBbAU5L2X4tE=
+ :mime-version; bh=X1Fvqgw2NlBuhQiFo3TFbpQvdvSKTlGmLuIB5NC4Pio=;
+ b=P6+MjLoisWRu2aJLoiAOgT49eQcOqL7Jhv4RhsC4bVa3Jha551YA8hP3dEC8zaGKfh
+ LT+9h4Y0moPT4kSOSpXGFyB7cBRMTTrcUntqo0wZzN+gSHhPsbNjEgcw9FlT179rP/Mj
+ +79wWM1wDfAiaMCuRiHd1f8GPIy3SlzrC4P78=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
  :message-id:mime-version;
- bh=ep+KYAE+VMJkeLKYaSsyabkMPhPNS/vBqjsjXtiTVv0=;
- b=OyvBYreLkp1n4EhbmXZU7sLixR0NbA2WtFDqWsw3HW/jV7/3yg6Mij94+7qhy15qT/
- 4MwHDCKf85hdnNMoL+QU/UQsAB3aTE+0mklaZsCOfvQxBGI4M0UKfQQoe7JmKgCszrq1
- PqcYVQRyXLmdSlqpg1DPqnpdqKEZbk6lY/LmLiqQElMnH4tRPpf2qYGDhvAXQNrpZ1PD
- SmV01MAUs7u1961Rl04dc4ntK8IMKGOuU4Bhs+VNhAT0gIDpNAUjXlKMGEwtjhggJosH
- RN3vv95TqoSAUX4XU88kiFTj1iT++wEQxaxsorwssGQruFIf6ZOQvOzghfexog4CQII7
- sdgw==
-X-Gm-Message-State: AOAM531R/KD26G+McMMOXu19Y+1J/cAvoKmEYbb3N274j+RYVUmMSnS6
- 1igRZip1klUXzW4MDlTuklY4rrlH5ji3ug==
-X-Google-Smtp-Source: ABdhPJz+U1QA4skmCWn0PGHBVInNUNO9qSrWA21Qrkt0mQQmDBg5/FG3BxozZ1wn0eDviUKVF1reQQ==
-X-Received: by 2002:a17:903:20cc:b0:158:cacc:3655 with SMTP id
- i12-20020a17090320cc00b00158cacc3655mr24319574plb.148.1650523837617; 
- Wed, 20 Apr 2022 23:50:37 -0700 (PDT)
+ bh=X1Fvqgw2NlBuhQiFo3TFbpQvdvSKTlGmLuIB5NC4Pio=;
+ b=3ZifVwwgmBQXmHNi3AzvNXPL4p/OTJtABQLaWe6Fh9ueqiiYMlqDAAa/k3kA35TXxa
+ 5ADhV5G+EaB3rRiIsXceOMSqm2cP1ufIroIZYmuX5eU+i8CrBWwRXNx8UneGQopWIMJO
+ 7txoz6VG7+lI1V74TJaM7O7YFMA8a67M/44Ey6WD/WoHnT/FvqpLgWpEREImogUHytJt
+ u/kfBDmT3Ff6U2NSpFYckpzCbaZOpU4q4eVqwitfmyaBHaTlX3l3M8aUbh9hylqTBpT5
+ 4JffHdO3g3KuAdsUsa7zmwt/oTXV9C8/gezjv9TbkEPHl03h1smeb//G9Ubh0yTaF9g5
+ 8T/g==
+X-Gm-Message-State: AOAM531MdgdMy82Vc9jQ3p+HIzLhm/LuYibDIGe1LDuYo7don4gwOi4v
+ Q+GQlSFHhZiqEpjkPoknJ9PIKA==
+X-Google-Smtp-Source: ABdhPJxaMMGWIAm3Dg2ugshQvJnEqySuZIPt2WRKcbYO+myak5pEdBr13KD+xwLDXGDhGGNNyukNNw==
+X-Received: by 2002:a17:90b:4c43:b0:1d2:aa8f:f687 with SMTP id
+ np3-20020a17090b4c4300b001d2aa8ff687mr8821539pjb.230.1650525033114; 
+ Thu, 21 Apr 2022 00:10:33 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:4260:be14:52a8:8c94])
  by smtp.gmail.com with ESMTPSA id
- c7-20020a17090a8d0700b001cd4989ff51sm1390349pjo.24.2022.04.20.23.50.36
+ c18-20020a056a000ad200b004cdccd3da08sm24173384pfl.44.2022.04.21.00.10.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 20 Apr 2022 23:50:37 -0700 (PDT)
+ Thu, 21 Apr 2022 00:10:32 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
-Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im,
- dkiper@net-space.pl, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v3 06/15] mm: Allow dynamically requesting additional
- memory regions
-In-Reply-To: <20220421052427.1389987-7-dja@axtens.net>
-References: <20220421052427.1389987-1-dja@axtens.net>
- <20220421052427.1389987-7-dja@axtens.net>
-Date: Thu, 21 Apr 2022 16:50:34 +1000
-Message-ID: <87ee1rdj5x.fsf@dja-thinkpad.axtens.net>
+To: Stefan Berger <stefanb@linux.ibm.com>, The development of GNU GRUB
+ <grub-devel@gnu.org>
+Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com
+Subject: Re: [PATCH v2 19/22] appended signatures: support verifying
+ appended signatures
+In-Reply-To: <15efc318-bdcd-5a49-7844-beb92cc3e1c3@linux.ibm.com>
+References: <20210630084031.2663622-1-dja@axtens.net>
+ <20210630084031.2663622-20-dja@axtens.net>
+ <15efc318-bdcd-5a49-7844-beb92cc3e1c3@linux.ibm.com>
+Date: Thu, 21 Apr 2022 17:10:29 +1000
+Message-ID: <87bkwuewt6.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
 Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
- envelope-from=dja@axtens.net; helo=mail-pl1-x62d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1031.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -73,160 +75,633 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2022 06:50:54 -0000
+X-List-Received-Date: Thu, 21 Apr 2022 07:10:38 -0000
 
-I genuinely do not know how I missed this, but we do need one more tweak
-so as not to break grub-emu builds:
+>> +static enum
+>> +{ check_sigs_no = 0,
+>
+>
+> nit: newline after '{'
+>
+fixed
 
-diff --git a/include/grub/mm.h b/include/grub/mm.h
-index 5d916809666c..f3bf87fa0f9a 100644
---- a/include/grub/mm.h
-+++ b/include/grub/mm.h
-@@ -42,7 +42,9 @@ typedef grub_err_t (*grub_mm_add_region_func_t) (grub_size_t, unsigned int);
-  * Set this function pointer to enable adding memory-regions at runtime in case
-  * a memory allocation cannot be satisfied with existing regions.
-  */
-+#ifndef GRUB_MACHINE_EMU
- extern grub_mm_add_region_func_t EXPORT_VAR(grub_mm_add_region_fn);
-+#endif
- 
- void grub_mm_init_region (void *addr, grub_size_t size);
- void *EXPORT_FUNC(grub_calloc) (grub_size_t nmemb, grub_size_t size);
+>
+>> +  check_sigs_enforce = 1,
+>> +  check_sigs_forced = 2
+>> +} check_sigs = check_sigs_no;
+>
+>
+> What does 'forced' mean?
 
-I've updated by GH branches.
+It means that it cannot be turned of with `set check_appended_signatures=0`
+at the grub prompt. I'm open to better names.
 
-Daniel K, are you right to fold this in when you merge this?
+>
+>> +
+>> +static const char *
+>> +grub_env_read_sec (struct grub_env_var *var __attribute__((unused)),
+>> +		   const char *val __attribute__((unused)))
+>> +{
+>> +  if (check_sigs == check_sigs_forced)
+>> +    return "forced";
+>> +  else if (check_sigs == check_sigs_enforce)
+>> +    return "enforce";
+>> +  else
+>> +    return "no";
+>> +}
+>> +
+>> +static char *
+>> +grub_env_write_sec (struct grub_env_var *var __attribute__((unused)),
+>> +		    const char *val)
+>> +{
+>> +  /* Do not allow the value to be changed if set to forced */
+>> +  if (check_sigs == check_sigs_forced)
+>> +    return grub_strdup ("forced");
+>> +
+>> +  if ((*val == '2') || (*val == 'f'))
+>> +    check_sigs = check_sigs_forced;
+>> +  else if ((*val == '1') || (*val == 'e'))
+>> +    check_sigs = check_sigs_enforce;
+>> +  else if ((*val == '0') || (*val == 'n'))
+>> +    check_sigs = check_sigs_no;
+>> +
+>> +  return grub_strdup (grub_env_read_sec (NULL, NULL));
+>> +}
+>> +
+>> +static grub_err_t
+>> +file_read_all (grub_file_t file, grub_uint8_t **buf, grub_size_t *len)
+>> +{
+>> +  grub_off_t full_file_size;
+>> +  grub_size_t file_size, total_read_size = 0;
+>> +  grub_ssize_t read_size;
+>> +
+>> +  full_file_size = grub_file_size (file);
+>> +  if (full_file_size == GRUB_FILE_SIZE_UNKNOWN)
+>> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+>> +		       N_("Cannot read a file of unknown size into a buffer"));
+>> +
+>> +  if (full_file_size > GRUB_SIZE_MAX)
+>> +    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+>> +		       N_("File is too large to read: %" PRIuGRUB_UINT64_T
+>> +			  " bytes"), full_file_size);
+>> +
+>> +  file_size = (grub_size_t) full_file_size;
+>> +
+>> +  *buf = grub_malloc (file_size);
+>> +  if (!*buf)
+>> +    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
+>> +		       N_("Could not allocate file data buffer size %"
+>> +			  PRIuGRUB_SIZE), file_size);
+>> +
+>> +  while (total_read_size < file_size)
+>> +    {
+>> +      read_size =
+>> +	grub_file_read (file, *buf + total_read_size,
+>> +			file_size - total_read_size);
+>> +
+>> +      if (read_size < 0)
+>> +	{
+>> +	  grub_free (*buf);
+>> +	  return grub_errno;
+>> +	}
+>> +      else if (read_size == 0)
+>> +	{
+>> +	  grub_free (*buf);
+>> +	  return grub_error (GRUB_ERR_IO,
+>> +			     N_("Could not read full file size (%"
+>> +				PRIuGRUB_SIZE "), only %" PRIuGRUB_SIZE
+>> +				" bytes read"), file_size, total_read_size);
+>> +	}
+>> +
+>> +      total_read_size += read_size;
+>> +    }
+>> +  *len = file_size;
+>> +  return GRUB_ERR_NONE;
+>> +}
+>> +
+>> +static grub_err_t
+>> +read_cert_from_file (grub_file_t f, struct x509_certificate *certificate)
+>> +{
+>> +  grub_err_t err;
+>> +  grub_uint8_t *buf;
+>> +  grub_size_t file_size;
+>> +
+>> +  err = file_read_all (f, &buf, &file_size);
+>> +  if (err != GRUB_ERR_NONE)
+>> +    return err;
+>> +
+>> +  err = parse_x509_certificate (buf, file_size, certificate);
+>> +  if (err != GRUB_ERR_NONE)
+>> +    {
+>> +      grub_free (buf);
+>> +      return err;
+>> +    }
+>
+> forgot grub-free(buf) ?
+
+Huh, yeah, seems so. Fixed, thank you.
+
+>
+>> +
+>> +  return GRUB_ERR_NONE;
+>> +}
+>> +
+>> +static grub_err_t
+>> +extract_appended_signature (const grub_uint8_t *buf, grub_size_t bufsize,
+>> +			    struct grub_appended_signature *sig)
+>> +{
+>> +  grub_err_t err;
+>> +  grub_size_t pkcs7_size;
+>> +  grub_size_t remaining_len;
+>> +  const grub_uint8_t *appsigdata = buf + bufsize - grub_strlen (magic);
+>> +
+>> +  if (bufsize < grub_strlen (magic))
+>> +    return grub_error (GRUB_ERR_BAD_SIGNATURE,
+>> +		       N_("File too short for signature magic"));
+>> +
+>> +  if (grub_memcmp (appsigdata, (grub_uint8_t *) magic, grub_strlen (magic)))
+>> +    return grub_error (GRUB_ERR_BAD_SIGNATURE,
+>> +		       N_("Missing or invalid signature magic"));
+>> +
+>> +  remaining_len = bufsize - grub_strlen (magic);
+>> +
+>> +  if (remaining_len < sizeof (struct module_signature))
+>> +    return grub_error (GRUB_ERR_BAD_SIGNATURE,
+>> +		       N_("File too short for signature metadata"));
+>> +
+>> +  appsigdata -= sizeof (struct module_signature);
+>> +
+>> +  /* extract the metadata */
+>> +  grub_memcpy (&(sig->sig_metadata), appsigdata,
+>> +	       sizeof (struct module_signature));
+>> +
+>> +  remaining_len -= sizeof (struct module_signature);
+>> +
+>> +  if (sig->sig_metadata.id_type != 2)
+>> +    return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("Wrong signature type"));
+>> +
+>> +  pkcs7_size = grub_be_to_cpu32 (sig->sig_metadata.sig_len);
+>> +
+>> +  if (pkcs7_size > remaining_len)
+>> +    return grub_error (GRUB_ERR_BAD_SIGNATURE,
+>> +		       N_("File too short for PKCS#7 message"));
+>> +
+>> +  grub_dprintf ("appendedsig", "sig len %" PRIuGRUB_SIZE "\n", pkcs7_size);
+>> +
+>> +  sig->signature_len =
+>> +    grub_strlen (magic) + sizeof (struct module_signature) + pkcs7_size;
+>> +
+>> +  /* rewind pointer and parse pkcs7 data */
+>> +  appsigdata -= pkcs7_size;
+>> +
+>> +  err = parse_pkcs7_signedData (appsigdata, pkcs7_size, &sig->pkcs7);
+>> +  if (err != GRUB_ERR_NONE)
+>> +    return err;
+>> +
+>> +  return GRUB_ERR_NONE;
+> just 'return parse_pkcs7_signedData (...)' ?
+
+Good call.
+
+>> +}
+>> +
+>> +static grub_err_t
+>> +grub_verify_appended_signature (const grub_uint8_t *buf, grub_size_t bufsize)
+>> +{
+>> +  grub_err_t err = GRUB_ERR_NONE;
+>> +  grub_size_t datasize;
+>> +  void *context;
+>> +  unsigned char *hash;
+>> +  gcry_mpi_t hashmpi;
+>> +  gcry_err_code_t rc;
+>> +  struct x509_certificate *pk;
+>> +  struct grub_appended_signature sig;
+>> +  struct pkcs7_signerInfo *si;
+>> +  int i;
+>> +
+>> +  if (!grub_trusted_key)
+>> +    return grub_error (GRUB_ERR_BAD_SIGNATURE,
+>> +		       N_("No trusted keys to verify against"));
+>> +
+>> +  err = extract_appended_signature (buf, bufsize, &sig);
+>> +  if (err != GRUB_ERR_NONE)
+>> +    return err;
+>> +
+>> +  datasize = bufsize - sig.signature_len;
+>> +
+>> +  for (i = 0; i < sig.pkcs7.signerInfo_count; i++)
+>> +    {
+>> +      /* This could be optimised in a couple of ways:
+>> +	  - we could only compute hashes once per hash type
+>> +	  - we could track signer information and only verify where IDs match
+>> +	 For now we do the naive O(trusted keys * pkcs7 signers) approach.
+>> +	*/
+>> +      si = &sig.pkcs7.signerInfos[i];
+>> +      context = grub_zalloc (si->hash->contextsize);
+>> +      if (!context)
+>> +	return grub_errno;
+>> +
+>> +      si->hash->init (context);
+>> +      si->hash->write (context, buf, datasize);
+>> +      si->hash->final (context);
+>> +      hash = si->hash->read (context);
+>> +
+>> +      grub_dprintf ("appendedsig",
+>> +		    "data size %" PRIxGRUB_SIZE ", signer %d hash %02x%02x%02x%02x...\n",
+>> +		    datasize, i, hash[0], hash[1], hash[2], hash[3]);
+>> +
+>> +      err = GRUB_ERR_BAD_SIGNATURE;
+>> +      for (pk = grub_trusted_key; pk; pk = pk->next)
+>> +	{
+>> +	  rc = grub_crypto_rsa_pad (&hashmpi, hash, si->hash, pk->mpis[0]);
+>> +	  if (rc)
+>> +	    {
+>> +	      err = grub_error (GRUB_ERR_BAD_SIGNATURE,
+>> +    				N_("Error padding hash for RSA verification: %d"),
+>> +    				rc);
+>> +	      grub_free (context);
+>> +	      goto cleanup;
+>> +	    }
+>> +
+>> +	  rc = _gcry_pubkey_spec_rsa.verify (0, hashmpi, &si->sig_mpi,
+>> +					     pk->mpis, NULL, NULL);
+>> +	  gcry_mpi_release (hashmpi);
+>> +
+>> +	  if (rc == 0)
+>> +	    {
+>> +	      grub_dprintf ("appendedsig",
+>> +			    "verify signer %d with key '%s' succeeded\n", i,
+>> +			    pk->subject);
+>> +	      err = GRUB_ERR_NONE;
+>> +	      break;
+>> +	    }
+>> +
+>> +	  grub_dprintf ("appendedsig",
+>> +			"verify signer %d with key '%s' failed with %d\n", i,
+>> +			pk->subject, rc);
+>> +	}
+>> +
+>> +      grub_free (context);
+>> +
+>> +      if (err == GRUB_ERR_NONE)
+>> +	break;
+>> +    }
+>> +
+>> +  /* If we didn't verify, provide a neat message */
+>> +  if (err != GRUB_ERR_NONE)
+>> +    err = grub_error (GRUB_ERR_BAD_SIGNATURE,
+>> +		      N_("Failed to verify signature against a trusted key"));
+>> +
+>> +cleanup:
+>> +  pkcs7_signedData_release (&sig.pkcs7);
+>> +
+>> +  return err;
+>> +}
+>> +
+>> +static grub_err_t
+>> +grub_cmd_verify_signature (grub_command_t cmd __attribute__((unused)),
+>> +			   int argc, char **args)
+>> +{
+>> +  grub_file_t f;
+>> +  grub_err_t err = GRUB_ERR_NONE;
+>> +  grub_uint8_t *data;
+>> +  grub_size_t file_size;
+>> +
+>> +  if (argc < 1)
+>> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
+>> +
+>> +  grub_dprintf ("appendedsig", "verifying %s\n", args[0]);
+>> +
+>> +  f = grub_file_open (args[0], GRUB_FILE_TYPE_VERIFY_SIGNATURE);
+>> +  if (!f)
+>> +    {
+>> +      err = grub_errno;
+>> +      goto cleanup;
+>> +    }
+>> +
+>> +  err = file_read_all (f, &data, &file_size);
+>> +  if (err != GRUB_ERR_NONE)
+>> +    goto cleanup;
+>> +
+>> +  err = grub_verify_appended_signature (data, file_size);
+>> +
+>> +  grub_free (data);
+>> +
+>> +cleanup:
+>> +  if (f)
+>> +    grub_file_close (f);
+>> +  return err;
+>> +}
+>> +
+>> +static grub_err_t
+>> +grub_cmd_distrust (grub_command_t cmd __attribute__((unused)),
+>> +		   int argc, char **args)
+>> +{
+>> +  unsigned long cert_num, i;
+>> +  struct x509_certificate *cert, *prev;
+>> +
+>> +  if (argc != 1)
+>> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("One argument expected"));
+>> +
+>> +  grub_errno = GRUB_ERR_NONE;
+>> +  cert_num = grub_strtoul (args[0], NULL, 10);
+>> +  if (grub_errno != GRUB_ERR_NONE)
+>> +    return grub_errno;
+>> +
+>> +  if (cert_num < 1)
+>> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+>> +		       N_("Certificate number too small - numbers start at 1"));
+>> +
+>> +  if (cert_num == 1)
+>> +    {
+>> +      cert = grub_trusted_key;
+>> +      grub_trusted_key = cert->next;
+>> +
+>> +      certificate_release (cert);
+>> +      grub_free (cert);
+>> +      return GRUB_ERR_NONE;
+>> +    }
+>> +  i = 2;
+>> +  prev = grub_trusted_key;
+>> +  cert = grub_trusted_key->next;
+>> +  while (cert)
+>> +    {
+>> +      if (i == cert_num)
+>> +	{
+>> +	  prev->next = cert->next;
+>> +	  certificate_release (cert);
+>> +	  grub_free (cert);
+>> +	  return GRUB_ERR_NONE;
+>> +	}
+>> +      i++;
+>> +      prev = cert;
+>> +      cert = cert->next;
+>> +    }
+>> +
+>> +  return grub_error (GRUB_ERR_BAD_ARGUMENT,
+>> +		     N_("No certificate number %lu found - only %lu certificates in the store"),
+>> +		     cert_num, i - 1);
+>> +}
+>> +
+>> +static grub_err_t
+>> +grub_cmd_trust (grub_command_t cmd __attribute__((unused)),
+>> +		int argc, char **args)
+>> +{
+>> +  grub_file_t certf;
+>> +  struct x509_certificate *cert = NULL;
+>> +  grub_err_t err;
+>> +
+>> +  if (argc != 1)
+>> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
+>> +
+>> +  certf = grub_file_open (args[0],
+>> +			  GRUB_FILE_TYPE_CERTIFICATE_TRUST
+>> +			  | GRUB_FILE_TYPE_NO_DECOMPRESS);
+>> +  if (!certf)
+>> +    return grub_errno;
+>> +
+>> +
+>> +  cert = grub_zalloc (sizeof (struct x509_certificate));
+>> +  if (!cert)
+>> +    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
+>> +		       N_("Could not allocate memory for certificate"));
+>> +
+>> +  err = read_cert_from_file (certf, cert);
+>> +  grub_file_close (certf);
+>> +  if (err != GRUB_ERR_NONE)
+>> +    {
+>> +      grub_free (cert);
+>> +      return err;
+>> +    }
+>> +  grub_dprintf ("appendedsig", "Loaded certificate with CN: %s\n",
+>> +		cert->subject);
+>> +
+>> +  cert->next = grub_trusted_key;
+>> +  grub_trusted_key = cert;
+>> +
+>> +  return GRUB_ERR_NONE;
+>> +}
+>> +
+>> +static grub_err_t
+>> +grub_cmd_list (grub_command_t cmd __attribute__((unused)),
+>> +	       int argc __attribute__((unused)),
+>> +	       char **args __attribute__((unused)))
+>> +{
+>> +  struct x509_certificate *cert;
+>> +  int cert_num = 1;
+>> +  grub_size_t i;
+>> +
+>> +  for (cert = grub_trusted_key; cert; cert = cert->next)
+>> +    {
+>> +      grub_printf (N_("Certificate %d:\n"), cert_num);
+>> +
+>> +      grub_printf (N_("\tSerial: "));
+>> +      for (i = 0; i < cert->serial_len - 1; i++)
+>> +	{
+>> +	  grub_printf ("%02x:", cert->serial[i]);
+>> +	}
+>> +      grub_printf ("%02x\n", cert->serial[cert->serial_len - 1]);
+>> +
+>> +      grub_printf ("\tCN: %s\n\n", cert->subject);
+>> +      cert_num++;
+>> +
+>> +    }
+>> +
+>> +  return GRUB_ERR_NONE;
+>> +}
+>> +
+>> +static grub_err_t
+>> +appendedsig_init (grub_file_t io __attribute__((unused)),
+>> +		  enum grub_file_type type,
+>> +		  void **context __attribute__((unused)),
+>> +		  enum grub_verify_flags *flags)
+>> +{
+>> +  if (check_sigs == check_sigs_no)
+>> +    {
+>> +      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
+>> +      return GRUB_ERR_NONE;
+>> +    }
+>> +
+>> +  switch (type & GRUB_FILE_TYPE_MASK)
+>> +    {
+>> +    case GRUB_FILE_TYPE_CERTIFICATE_TRUST:
+>> +      /*
+>> +       * This is a certificate to add to trusted keychain.
+>> +       *
+>> +       * This needs to be verified or blocked. Ideally we'd write an x509
+>> +       * verifier, but we lack the hubris required to take this on. Instead,
+>> +       * require that it have an appended signature.
+>> +       */
+>> +
+>> +      /* Fall through */
+>> +
+>> +    case GRUB_FILE_TYPE_LINUX_KERNEL:
+>> +    case GRUB_FILE_TYPE_GRUB_MODULE:
+>> +      /*
+>> +       * Appended signatures are only defined for ELF binaries.
+>> +       * Out of an abundance of caution, we only verify Linux kernels and
+>> +       * GRUB modules at this point.
+>> +       */
+>> +      *flags = GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
+>> +      return GRUB_ERR_NONE;
+>> +
+>> +    case GRUB_FILE_TYPE_ACPI_TABLE:
+>> +    case GRUB_FILE_TYPE_DEVICE_TREE_IMAGE:
+>> +      /*
+>> +       * It is possible to use appended signature verification without
+>> +       * lockdown - like the PGP verifier. When combined with an embedded
+>> +       * config file in a signed grub binary, this could still be a meaningful
+>> +       * secure-boot chain - so long as it isn't subverted by something like a
+>> +       * rouge ACPI table or DT image. Defer them explicitly.
+>> +       */
+>> +      *flags = GRUB_VERIFY_FLAGS_DEFER_AUTH;
+>> +      return GRUB_ERR_NONE;
+>> +
+>> +    default:
+>> +      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
+>> +      return GRUB_ERR_NONE;
+>> +    }
+>> +}
+>> +
+>> +static grub_err_t
+>> +appendedsig_write (void *ctxt __attribute__((unused)),
+>> +		   void *buf, grub_size_t size)
+>> +{
+>> +  return grub_verify_appended_signature (buf, size);
+>> +}
+>> +
+>> +struct grub_file_verifier grub_appendedsig_verifier = {
+>> +  .name = "appendedsig",
+>> +  .init = appendedsig_init,
+>> +  .write = appendedsig_write,
+>> +};
+>> +
+>> +static grub_ssize_t
+>> +pseudo_read (struct grub_file *file, char *buf, grub_size_t len)
+>> +{
+>> +  grub_memcpy (buf, (grub_uint8_t *) file->data + file->offset, len);
+>> +  return len;
+>> +}
+>> +
+>> +/* Filesystem descriptor.  */
+>> +static struct grub_fs pseudo_fs = {
+>> +  .name = "pseudo",
+>> +  .fs_read = pseudo_read
+>> +};
+>> +
+>> +static grub_command_t cmd_verify, cmd_list, cmd_distrust, cmd_trust;
+>> +
+>> +GRUB_MOD_INIT (appendedsig)
+>> +{
+>> +  int rc;
+>> +  struct grub_module_header *header;
+>> +
+>> +  /* If in lockdown, immediately enter forced mode */
+>> +  if (grub_is_lockdown () == GRUB_LOCKDOWN_ENABLED)
+>> +    check_sigs = check_sigs_forced;
+>> +
+>> +  grub_trusted_key = NULL;
+>> +
+>> +  grub_register_variable_hook ("check_appended_signatures",
+>> +			       grub_env_read_sec, grub_env_write_sec);
+>> +  grub_env_export ("check_appended_signatures");
+>> +
+>> +  rc = asn1_init ();
+>> +  if (rc)
+>> +    grub_fatal ("Error initing ASN.1 data structures: %d: %s\n", rc,
+>> +		asn1_strerror (rc));
+>> +
+>> +  FOR_MODULES (header)
+>> +  {
+>> +    struct grub_file pseudo_file;
+>> +    struct x509_certificate *pk = NULL;
+>> +    grub_err_t err;
+>> +
+>> +    /* Not an ELF module, skip.  */
+>> +    if (header->type != OBJ_TYPE_X509_PUBKEY)
+>> +      continue;
+>
+> Is that comment correct? What does an ELF module have to do with type 
+> OBJ_TYPE_X509_PUBKEY?
+
+lolol sorry. I probably copied from pgp.c, which looks like it copied
+from kern/main.c. The comment would only have been correct in
+kern/main.c. Fixed.
+
+Thanks again!
 
 Kind regards,
 Daniel
-
-Daniel Axtens <dja@axtens.net> writes:
-
-> From: Patrick Steinhardt <ps@pks.im>
->
-> Currently, all platforms will set up their heap on initialization of the
-> platform code. While this works mostly fine, it poses some limitations
-> on memory management on us. Most notably, allocating big chunks of
-> memory in the gigabyte range would require us to pre-request this many
-> bytes from the firmware and add it to the heap from the beginning on
-> some platforms like EFI. As this isn't needed for most configurations,
-> it is inefficient and may even negatively impact some usecases when,
-> e.g., chainloading. Nonetheless, allocating big chunks of memory is
-> required sometimes, where one example is the upcoming support for the
-> Argon2 key derival function in LUKS2.
->
-> In order to avoid pre-allocating big chunks of memory, this commit
-> implements a runtime mechanism to add more pages to the system. When a
-> given allocation cannot be currently satisfied, we'll call a given
-> callback set up by the platform's own memory management subsystem,
-> asking it to add a memory area with at least `n` bytes. If this
-> succeeds, we retry searching for a valid memory region, which should now
-> succeed.
->
-> If this fails, we try asking for `n` bytes, possibly spread across
-> multiple regions, in hopes that region merging means that we end up
-> with enough memory for things to work out.
->
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> [dja: add this to the documentation at the top of mm.c
->       v2: fallback to non-contiguous]
-> Signed-off-by: Daniel Axtens <dja@axtens.net>
-> Tested-by: Stefan Berger <stefanb@linux.ibm.com>
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
->  grub-core/kern/mm.c | 30 ++++++++++++++++++++++++++++++
->  include/grub/mm.h   | 16 ++++++++++++++++
->  2 files changed, 46 insertions(+)
->
-> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-> index 41e5ea07dc5a..ed782e8d1f56 100644
-> --- a/grub-core/kern/mm.c
-> +++ b/grub-core/kern/mm.c
-> @@ -28,6 +28,9 @@
->    - multiple regions may be used as free space. They may not be
->    contiguous.
->  
-> +  - if existing regions are insufficient to satisfy an allocation, a new
-> +  region can be requested from firmware.
-> +
->    Regions are managed by a singly linked list, and the meta information is
->    stored in the beginning of each region. Space after the meta information
->    is used to allocate memory.
-> @@ -81,6 +84,7 @@
->  
->  
->  grub_mm_region_t grub_mm_base;
-> +grub_mm_add_region_func_t grub_mm_add_region_fn;
->  
->  /* Get a header from the pointer PTR, and set *P and *R to a pointer
->     to the header and a pointer to its region, respectively. PTR must
-> @@ -437,6 +441,32 @@ grub_memalign (grub_size_t align, grub_size_t size)
->        count++;
->        goto again;
->  
-> +    case 1:
-> +      /* Request additional pages, contiguous */
-> +      count++;
-> +
-> +      if (grub_mm_add_region_fn != NULL &&
-> +          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
-> +	goto again;
-> +
-> +      /* fallthrough  */
-> +
-> +    case 2:
-> +      /* Request additional pages, anything at all */
-> +      count++;
-> +
-> +      if (grub_mm_add_region_fn != NULL)
-> +        {
-> +          /*
-> +           * Try again even if this fails, in case it was able to partially
-> +           * satisfy the request
-> +           */
-> +          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
-> +          goto again;
-> +        }
-> +
-> +      /* fallthrough */
-> +
->      default:
->        break;
->      }
-> diff --git a/include/grub/mm.h b/include/grub/mm.h
-> index 44fde7cb9033..5d916809666c 100644
-> --- a/include/grub/mm.h
-> +++ b/include/grub/mm.h
-> @@ -20,6 +20,7 @@
->  #ifndef GRUB_MM_H
->  #define GRUB_MM_H	1
->  
-> +#include <grub/err.h>
->  #include <grub/types.h>
->  #include <grub/symbol.h>
->  #include <config.h>
-> @@ -28,6 +29,21 @@
->  # define NULL	((void *) 0)
->  #endif
->  
-> +#define GRUB_MM_ADD_REGION_NONE        0
-> +#define GRUB_MM_ADD_REGION_CONSECUTIVE (1 << 0)
-> +
-> +/*
-> + * Function used to request memory regions of `grub_size_t` bytes. The second
-> + * parameter is a bitfield of `GRUB_MM_ADD_REGION` flags.
-> + */
-> +typedef grub_err_t (*grub_mm_add_region_func_t) (grub_size_t, unsigned int);
-> +
-> +/*
-> + * Set this function pointer to enable adding memory-regions at runtime in case
-> + * a memory allocation cannot be satisfied with existing regions.
-> + */
-> +extern grub_mm_add_region_func_t EXPORT_VAR(grub_mm_add_region_fn);
-> +
->  void grub_mm_init_region (void *addr, grub_size_t size);
->  void *EXPORT_FUNC(grub_calloc) (grub_size_t nmemb, grub_size_t size);
->  void *EXPORT_FUNC(grub_malloc) (grub_size_t size);
-> -- 
-> 2.32.0
+>> +
+>> +    grub_memset (&pseudo_file, 0, sizeof (pseudo_file));
+>> +    pseudo_file.fs = &pseudo_fs;
+>> +    pseudo_file.size = header->size - sizeof (struct grub_module_header);
+>> +    pseudo_file.data = (char *) header + sizeof (struct grub_module_header);
+>> +
+>> +    grub_dprintf ("appendedsig",
+>> +		  "Found an x509 key, size=%" PRIuGRUB_UINT64_T "\n",
+>> +		  pseudo_file.size);
+>> +
+>> +    pk = grub_zalloc (sizeof (struct x509_certificate));
+>> +    if (!pk)
+>> +      {
+>> +	grub_fatal ("Out of memory loading initial certificates");
+>> +      }
+>> +
+>> +    err = read_cert_from_file (&pseudo_file, pk);
+>> +    if (err != GRUB_ERR_NONE)
+>> +      grub_fatal ("Error loading initial key: %s", grub_errmsg);
+>> +
+>> +    grub_dprintf ("appendedsig", "loaded certificate CN='%s'\n", pk->subject);
+>> +
+>> +    pk->next = grub_trusted_key;
+>> +    grub_trusted_key = pk;
+>> +  }
+>> +
+>> +  cmd_trust =
+>> +    grub_register_command ("trust_certificate", grub_cmd_trust,
+>> +			   N_("X509_CERTIFICATE"),
+>> +			   N_("Add X509_CERTIFICATE to trusted certificates."));
+>> +  cmd_list =
+>> +    grub_register_command ("list_certificates", grub_cmd_list, 0,
+>> +			   N_("Show the list of trusted x509 certificates."));
+>> +  cmd_verify =
+>> +    grub_register_command ("verify_appended", grub_cmd_verify_signature,
+>> +			   N_("FILE"),
+>> +			   N_("Verify FILE against the trusted x509 certificates."));
+>> +  cmd_distrust =
+>> +    grub_register_command ("distrust_certificate", grub_cmd_distrust,
+>> +			   N_("CERT_NUMBER"),
+>> +			   N_("Remove CERT_NUMBER (as listed by list_certificates) from trusted certificates."));
+>> +
+>> +  grub_verifier_register (&grub_appendedsig_verifier);
+>> +  grub_dl_set_persistent (mod);
+>> +}
+>> +
+>> +GRUB_MOD_FINI (appendedsig)
+>> +{
+>> +  /*
+>> +   * grub_dl_set_persistent should prevent this from actually running, but
+>> +   * it does still run under emu.
+>> +   */
+>> +
+>> +  grub_verifier_unregister (&grub_appendedsig_verifier);
+>> +  grub_unregister_command (cmd_verify);
+>> +  grub_unregister_command (cmd_list);
+>> +  grub_unregister_command (cmd_trust);
+>> +  grub_unregister_command (cmd_distrust);
+>> +}
+>> diff --git a/include/grub/file.h b/include/grub/file.h
+>> index 31567483ccfc..96827a4f8961 100644
+>> --- a/include/grub/file.h
+>> +++ b/include/grub/file.h
+>> @@ -80,6 +80,8 @@ enum grub_file_type
+>>       GRUB_FILE_TYPE_PUBLIC_KEY,
+>>       /* File holding public key to add to trused keys.  */
+>>       GRUB_FILE_TYPE_PUBLIC_KEY_TRUST,
+>> +    /* File holding x509 certificiate to add to trusted keys.  */
+>> +    GRUB_FILE_TYPE_CERTIFICATE_TRUST,
+>>       /* File of which we intend to print a blocklist to the user.  */
+>>       GRUB_FILE_TYPE_PRINT_BLOCKLIST,
+>>       /* File we intend to use for test loading or testing speed.  */
 
