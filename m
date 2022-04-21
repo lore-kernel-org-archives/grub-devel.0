@@ -1,61 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nhRXe-0003CO-TH
-	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36376)
+	id 1nhRXs-0003IH-Be
+	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 03:48:08 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36536)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRXK-00037G-4B
- for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:37 -0400
-Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434]:40684)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRXT-0003AQ-H3
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:43 -0400
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634]:35446)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRXI-00019i-Hm
- for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:33 -0400
-Received: by mail-pf1-x434.google.com with SMTP id i24so4247519pfa.7
- for <grub-devel@gnu.org>; Thu, 21 Apr 2022 00:47:31 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhRXS-0001Bw-0Z
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 03:47:43 -0400
+Received: by mail-pl1-x634.google.com with SMTP id b7so4101172plh.2
+ for <grub-devel@gnu.org>; Thu, 21 Apr 2022 00:47:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=IoPmq6qVTN6AQPqK7z6MFHXrPH16OZVu0uP+i8h22e4=;
- b=DgK6i6jrez8k2zAGBMeVOM61F9NcuwKtAG04eiOsrrJSa2LoYRzhmzCVAzco9jpKYl
- Qj2jBLvjHjZrwNS/LyI0I8+mZsXfVLpC0jquhIrdf1WLpaIUqrC0o/FuM7ylsHBOCRnb
- y+YZAg78wWrjIVB0SIEWZ9pJ0GNI9ppH8bMKQ=
+ bh=NqhmSIYZcw9jJiTE3QkdTOkXV9UdGj1h70eHYc3irOE=;
+ b=rIPuohrjdhl4swDINEVm8GQ7vGeaO4DjjZsa5AIa/K6+JIZX5eCYOJY1dooGkU+lbk
+ nPDNcHdc0U4JbTYxqF0hKstIZIjPSOy0/+0gGIftBISXUV0YZQZa1Bk96GdX3ecfO4H+
+ hzlCaLEfHgcxVpswer6+FrW/cCMvJMsKJkNXc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=IoPmq6qVTN6AQPqK7z6MFHXrPH16OZVu0uP+i8h22e4=;
- b=LadFoFqvfcck1ChbtqSiQ9WOD5jjp1PwqPS7jqdl2rn4ccWeWrZ1ZXoRE8lM5JE1IM
- cLFPKaWY4EL9fppS7h9xuSWURV8MNSYh/BTN5T8asPrB1qakSEHfsJGLzfTQSiDlZilG
- ERUGanxIIdWn7EhpvdMu1jCoA4+DmpPubZA/J85YJr9z6jJcjptxP4t46QSFNFXt7JtG
- o9785FvR7wzYB2W5QXld4DMe0qy3uRSbxjHDq/HTvEVfJhzxACiBMbHLWZJOUkWXdrrR
- t6grXachasNK07gvBXtYq7vqH4L6TrZOgt5rpqOtWWZl2cZ+CLeeRp8rH/shKmsd7Sm8
- 4pdA==
-X-Gm-Message-State: AOAM5318NMQgo4Zt7p+BUVM07EdsQmCIhXDzHq6IWt1VPNGTzRHsQasu
- L2MqZcPmpT+JbKaxK+r+P+XFz55+PEhu1g==
-X-Google-Smtp-Source: ABdhPJw46r+Wgxjq9c04RtJuAg1bPStaE4ql0IttExCqNMMPpCRzDnVDMG/8Z9fx1ak2jDs8Hh6hUA==
-X-Received: by 2002:a63:82c1:0:b0:3aa:93f4:7ea5 with SMTP id
- w184-20020a6382c1000000b003aa93f47ea5mr774214pgd.573.1650527250457; 
- Thu, 21 Apr 2022 00:47:30 -0700 (PDT)
+ bh=NqhmSIYZcw9jJiTE3QkdTOkXV9UdGj1h70eHYc3irOE=;
+ b=u/ctk9V5NV3vzSBUZgfs/635tcx3GUa8+PGXQggbSBQ1XCbDt2huNLrQwzG/oN5Wdf
+ Rnruum1IzY7wgqoHwgzUE/nXILTnJdCgaVPANq63Eo+2hR/F+Qvx9M1BWj0EPuKsLpvw
+ Gr5BashDzx+EfD7cN4xH0iTw/vG0i/tBws5zudKJMiW7cSJOgzxhmWNYLoWnifA3mPKQ
+ F9bPcPQ7d8pjmfn+OgSEMJ+2OTEj70snLuvQMHMw0XEPDY0EE3G8FtdlmPrueHfKBLB7
+ s7tQl4VU10PuE5hZyq1CDSFX5zMy32L6N2H/FtcvQOrVwx/kctemqCJgLDEJbaC4bnzC
+ GK9A==
+X-Gm-Message-State: AOAM533xUc2vQZZ2qaeonjWq2wWyuIgfS1GlWdgzK2nFxjAELU3UEeOP
+ 3f5Z4gtbRLPcI1ThuL1YoVmAUG6mCQ2cPg==
+X-Google-Smtp-Source: ABdhPJx0IiM7FJFs01Sj86YpIMLMvLTB5wf4tXKW2q7DCHqQOCKZ3MGhCH28tb9PZmneQTAtS4iv6A==
+X-Received: by 2002:a17:902:bd05:b0:158:544d:6557 with SMTP id
+ p5-20020a170902bd0500b00158544d6557mr24883704pls.70.1650527260501; 
+ Thu, 21 Apr 2022 00:47:40 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:4260:be14:52a8:8c94])
  by smtp.gmail.com with ESMTPSA id
- bc11-20020a656d8b000000b0039cc4dbb295sm20971118pgb.60.2022.04.21.00.47.29
+ n13-20020a654ccd000000b0039db6f73e9dsm22389470pgt.28.2022.04.21.00.47.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 21 Apr 2022 00:47:30 -0700 (PDT)
+ Thu, 21 Apr 2022 00:47:40 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com,
  sudhakar@linux.ibm.com, Daniel Axtens <dja@axtens.net>,
  Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v3 03/19] docs/grub: Document signing grub with an appended
- signature
-Date: Thu, 21 Apr 2022 17:46:58 +1000
-Message-Id: <20220421074714.1561049-4-dja@axtens.net>
+Subject: [PATCH v3 06/19] crypto: move storage for grub_crypto_pk_* to crypto.c
+Date: Thu, 21 Apr 2022 17:47:01 +1000
+Message-Id: <20220421074714.1561049-7-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20220421074714.1561049-1-dja@axtens.net>
 References: <20220421074714.1561049-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::434;
- envelope-from=dja@axtens.net; helo=mail-pf1-x434.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x634.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -75,71 +74,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2022 07:47:38 -0000
+X-List-Received-Date: Thu, 21 Apr 2022 07:47:44 -0000
 
-Signing grub for firmware that verifies an appended signature is a
-bit fiddly. I don't want people to have to figure it out from scratch
-so document it here.
+The way gcry_rsa and friends (the asymmetric ciphers) are loaded for the
+pgp module is a bit quirky.
+
+include/grub/crypto.h contains:
+  extern struct gcry_pk_spec *grub_crypto_pk_rsa;
+
+commands/pgp.c contains the actual storage:
+  struct gcry_pk_spec *grub_crypto_pk_rsa;
+
+And the module itself saves to the storage in pgp.c:
+  GRUB_MOD_INIT(gcry_rsa)
+  {
+    grub_crypto_pk_rsa = &_gcry_pubkey_spec_rsa;
+  }
+
+This is annoying: gcry_rsa now has a dependency on pgp!
+
+We want to be able to bring in gcry_rsa without bringing in PGP,
+so move the storage to crypto.c.
+
+Previously, gcry_rsa depended on pgp and mpi. Now it depends on
+crypto and mpi. As pgp depends on crypto, this doesn't add any new
+module dependencies using the PGP verfier.
+
+[FWIW, the story is different for the symmetric ciphers. cryptodisk
+and friends (zfs encryption etc) use grub_crypto_lookup_cipher_by_name()
+to get a cipher handle. That depends on grub_ciphers being populated
+by people calling grub_cipher_register. import_gcry.py ensures that the
+symmetric ciphers call it.]
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
 ---
- docs/grub.texi | 42 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+ grub-core/commands/pgp.c | 4 ----
+ grub-core/lib/crypto.c   | 4 ++++
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index fdf2884b814f..a7f5f6cd154c 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -6119,6 +6119,48 @@ image works under UEFI secure boot and can maintain the secure-boot chain. It
- will also be necessary to enrol the public key used into a relevant firmware
- key database.
+diff --git a/grub-core/commands/pgp.c b/grub-core/commands/pgp.c
+index b084dc9a22f5..a45c2213c4ac 100644
+--- a/grub-core/commands/pgp.c
++++ b/grub-core/commands/pgp.c
+@@ -147,10 +147,6 @@ const char *hashes[] = {
+   [0x0b] = "sha224"
+ };
  
-+@section Signing GRUB with an appended signature
-+
-+The @file{core.img} itself can be signed with a Linux kernel module-style
-+appended signature.
-+
-+To support IEEE1275 platforms where the boot image is often loaded directly
-+from a disk partition rather than from a file system, the @file{core.img}
-+can specify the size and location of the appended signature with an ELF
-+note added by @command{grub-install}.
-+
-+An image can be signed this way using the @command{sign-file} command from
-+the Linux kernel:
-+
-+@example
-+@group
-+# grub.key is your private key and certificate.der is your public key
-+
-+# Determine the size of the appended signature. It depends on the signing
-+# certificate and the hash algorithm
-+touch empty
-+sign-file SHA256 grub.key certificate.der empty empty.sig
-+SIG_SIZE=`stat -c '%s' empty.sig`
-+rm empty empty.sig
-+
-+# Build a grub image with $SIG_SIZE reserved for the signature
-+grub-install --appended-signature-size $SIG_SIZE --modules="..." ...
-+
-+# Replace the reserved size with a signature:
-+# cut off the last $SIG_SIZE bytes with truncate's minus modifier
-+truncate -s -$SIG_SIZE /boot/grub/powerpc-ieee1275/core.elf core.elf.unsigned
-+# sign the trimmed file with an appended signature, restoring the correct size
-+sign-file SHA256 grub.key certificate.der core.elf.unsigned core.elf.signed
-+
-+# Don't forget to install the signed image as required
-+# (e.g. on powerpc-ieee1275, to the PReP partition)
-+@end group
-+@end example
-+
-+As with UEFI secure boot, it is necessary to build in the required modules,
-+or sign them separately.
-+
-+
- @node Platform limitations
- @chapter Platform limitations
+-struct gcry_pk_spec *grub_crypto_pk_dsa;
+-struct gcry_pk_spec *grub_crypto_pk_ecdsa;
+-struct gcry_pk_spec *grub_crypto_pk_rsa;
+-
+ static int
+ dsa_pad (gcry_mpi_t *hmpi, grub_uint8_t *hval,
+ 	 const gcry_md_spec_t *hash, struct grub_public_subkey *sk);
+diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
+index 396f7641080f..d53ddbe2c441 100644
+--- a/grub-core/lib/crypto.c
++++ b/grub-core/lib/crypto.c
+@@ -121,6 +121,10 @@ grub_md_unregister (gcry_md_spec_t *cipher)
+       }
+ }
  
++struct gcry_pk_spec *grub_crypto_pk_dsa;
++struct gcry_pk_spec *grub_crypto_pk_ecdsa;
++struct gcry_pk_spec *grub_crypto_pk_rsa;
++
+ void
+ grub_crypto_hash (const gcry_md_spec_t *hash, void *out, const void *in,
+ 		  grub_size_t inlen)
 -- 
 2.32.0
 
