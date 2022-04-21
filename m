@@ -1,57 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nhPJ1-0004cq-RN
-	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 01:24:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42576)
+	id 1nhPJ5-0004fj-1p
+	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 01:24:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42590)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPIz-0004at-RU
- for grub-devel@gnu.org; Thu, 21 Apr 2022 01:24:37 -0400
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634]:41653)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPJ3-0004ds-9W
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 01:24:42 -0400
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035]:37807)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPIx-0005bm-SJ
- for grub-devel@gnu.org; Thu, 21 Apr 2022 01:24:37 -0400
-Received: by mail-pl1-x634.google.com with SMTP id s14so3808278plk.8
- for <grub-devel@gnu.org>; Wed, 20 Apr 2022 22:24:35 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPJ1-0005cG-MW
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 01:24:41 -0400
+Received: by mail-pj1-x1035.google.com with SMTP id
+ mm4-20020a17090b358400b001cb93d8b137so6794856pjb.2
+ for <grub-devel@gnu.org>; Wed, 20 Apr 2022 22:24:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=RP9fNsfvj/O0dcBLHU0ZtDxJ0xLBh29dhOU41+O+tCk=;
- b=f++awW+l1VG3rQTirekRqUmaFkRHoeaDRHQ79ibtUQoa/r1OF2nRQdFaHZfyVbeN+L
- a8xP2M+bGU6ANFTQs5C5LyR2PelrxqpYvEy43zlE45nrDT4Me+h7reuhUYYf6K0Hz4/V
- Kc9lbLhlgs41RXR5qo6fxi/OOPFgqgy5fS8LU=
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=gA8ETEMu9bJihvsxZJeBG2PN+9qxBmgbxX7PSHTXSw0=;
+ b=lLbfoaXUlcnj+W0hYAmpz/6IxXgnTOi+bK4cB0uEeWAH044bGTVt9ey3W9ypiczv2z
+ H4bgFOegZz1K1kR9OrhJuc57OXVyNgpoq22AXxBqhDIiAxLQTDo7ihsrrugEWhr677Rh
+ wgaKAY2fHPBuwPl/uQAQXaxgo0ZeStWAVjGN8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=RP9fNsfvj/O0dcBLHU0ZtDxJ0xLBh29dhOU41+O+tCk=;
- b=GJ+gEQRRwNigvYkYYOuHY50NfwyljfBPX2ftA7JclS5r6LhiQ9U2yOzgANgsDqBmK9
- xCrWVdjMSO7LKHqUqscrmai05H/v3euF3YfzrZ0VlU/Ar7Vsk1NxbeBSIZush+FOrA36
- 0VOqB+WOXonpgo4lW7X91ZyRQcQ5vVmp6Un015QW+1UbXv9qdzuGezGqnf8opXgTX5GZ
- hGwEdU2rmeXWImHq9JBAzXGj6mqeJqZ5d217ePwfYg7K2aWUCSPlJ5rL4WupJIvl7MpL
- DnWFoNoChKeDkB0pYGOUsa0nMT8IeYDzAQt+YKpaukjiBBI97/hYzr+lnieW0RGs3+fy
- uLbg==
-X-Gm-Message-State: AOAM531KHic6YWNEUlliBtmJrJrx8SvYGeQhnMHEJoCYxSzcpew3+SzK
- 9DUcJ2+FrtnA0HAbsOscvB9heXXSimNdLQ==
-X-Google-Smtp-Source: ABdhPJykKim5ixZdvePJ8PL+8q8fQBu4glzXdz0EjW0pLUidfO2BOIcFfqoXXX6yjlS3ajee3iw47A==
-X-Received: by 2002:a17:902:f605:b0:14f:5d75:4fb0 with SMTP id
- n5-20020a170902f60500b0014f5d754fb0mr24077662plg.101.1650518673872; 
- Wed, 20 Apr 2022 22:24:33 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=gA8ETEMu9bJihvsxZJeBG2PN+9qxBmgbxX7PSHTXSw0=;
+ b=H60mSibGfl8KNKtQHkDzWGFBV4VRPmP1IfbDhWg7oXcFAd9MHLYSKq1L6GtCwOwkcB
+ Ol94EkDtZ44GtSSm0tgGyDvRyMvWxB/7NHMGoxS+7OKdAb3rCDp3Qe8pK1rh+5E2HWMJ
+ i8sAwVY2OlZNyoCD9/lrwsMHXo1FMugekFWtF2y7Dhzk9IhKbAAam3H4PAuuBwD8uVaz
+ Akz52g9gvddfN3XW2VqtvKnI0jdOuAHClBU8kADtIfVjS+aIKAipq1pAWfRJYefg3QNo
+ EoyIU52oDJHbhwx4xQ/eeZ+CPHyIGug7ajhKoDixJ40HhY5ZvFLKFsI8qVnrhsS7+Shq
+ lNZA==
+X-Gm-Message-State: AOAM5305SFRlTBK9VXCKyMbMpUHbKup4Focrz+YlMGtjlXt2z9AQ128d
+ ktEI7BHtvupYJI8n0MOn4as3yinLzK74zA==
+X-Google-Smtp-Source: ABdhPJwAANgnHpfI4C2dYi+HTM0GB6HuGJmSWVPBwXrP47xQjUi5TwJgHfa8WFCU7nP1LD8zqd54bQ==
+X-Received: by 2002:a17:90b:4a49:b0:1d2:adce:8a89 with SMTP id
+ lb9-20020a17090b4a4900b001d2adce8a89mr8448425pjb.43.1650518677388; 
+ Wed, 20 Apr 2022 22:24:37 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:4260:be14:52a8:8c94])
  by smtp.gmail.com with ESMTPSA id
- r19-20020a17090b051300b001cd4989ff5esm1055654pjz.37.2022.04.20.22.24.32
+ f17-20020a17090a4a9100b001cd4989fed3sm1026608pjh.31.2022.04.20.22.24.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 20 Apr 2022 22:24:33 -0700 (PDT)
+ Wed, 20 Apr 2022 22:24:37 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl,
- Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v3 00/15] Dynamic allocation of memory regions and IBM vTPM v2
-Date: Thu, 21 Apr 2022 15:24:12 +1000
-Message-Id: <20220421052427.1389987-1-dja@axtens.net>
+ Daniel Axtens <dja@axtens.net>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v3 01/15] grub-shell: only pass SeaBIOS fw_opt in for x86 BIOS
+ platforms
+Date: Thu, 21 Apr 2022 15:24:13 +1000
+Message-Id: <20220421052427.1389987-2-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20220421052427.1389987-1-dja@axtens.net>
+References: <20220421052427.1389987-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
- envelope-from=dja@axtens.net; helo=mail-pl1-x634.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1035.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -71,96 +75,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2022 05:24:38 -0000
+X-List-Received-Date: Thu, 21 Apr 2022 05:24:42 -0000
 
-Hi,
+This breaks the tests on pseries - just restrict it to x86 platforms
+that don't specify a BIOS.
 
-This is a small update to v2
-(https://lists.gnu.org/archive/html/grub-devel/2022-03/msg00242.html)
+Signed-off-by: Daniel Axtens <dja@axtens.net>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+v2: Thanks Daniel K and Glenn for feedback.
+---
+ tests/util/grub-shell.in | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Changes since v2:
-
- - A fix to patch 11 that does IBM CAS, as it turns out my old approach
-   caused some more extreme configurations to fail to boot. Oops.
- - Code style fixes (tabs vs spaces).
- - Add Daniel's R-Bs.
-
-This series is also available on github.com/daxtens/grub branch
-memrework+vtpm-202204
-
-The v2 cover letter:
-
-This is, at long last, an updated version of my series extending Patrick's
-dynamic memory regions to ieee1275.
-
-Noteworthy changes:
-
- - reworked debug prints as grub_dprintfs. Folded the ieee1275 ones into the
-   ieee1275 patches.
-
- - reworked the ieee1275 runtime memory claiming to be more resilient and better
-   documented.
-
- - fixed comment style and hopefully addressed all other change requests.
-
- - grub will now try asking for contiguous memory and then, if that fails, for
-   discontiguous memory - in case region merging with the discontiguous memory
-   is sufficient to allow the eventual allocation to succeed.
-
- - The ieee1275 code agressively rounds up the size of the region for a dynamic
-   allocation - it will now retry with a more precise size if the larger
-   allocation fails.
-
-The memtool module is included as an RFC only and will require more work, as
-discussed in the patch.
-
-I've also included Stefan's vTPM patch - Stefan kindly tested that his patch
-worked with my memory rework series. I have added his tested-by to relevant
-Power-specific patches only.
-
-Kind regards,
-Daniel
-
-Daniel Axtens (8):
-  grub-shell: only pass SeaBIOS fw_opt in for x86 BIOS platforms
-  mm: assert that we preserve header vs region alignment
-  mm: when adding a region, merge with region after as well as before
-  mm: debug support for region operations
-  ieee1275: request memory with ibm,client-architecture-support
-  ieee1275: drop len -= 1 quirk in heap_init
-  ieee1275: support runtime memory claiming
-  [RFC] Add memtool module with memory allocation stress-test
-
-Patrick Steinhardt (6):
-  mm: Drop unused unloading of modules on OOM
-  mm: Allow dynamically requesting additional memory regions
-  efi: mm: Always request a fixed number of pages on init
-  efi: mm: Extract function to add memory regions
-  efi: mm: Pass up errors from `add_memory_regions ()`
-  efi: mm: Implement runtime addition of pages
-
-Stefan Berger (1):
-  ibmvtpm: Add support for trusted boot using a vTPM 2.0
-
- docs/grub-dev.texi                    |   7 +-
- docs/grub.texi                        |   3 +-
- grub-core/Makefile.core.def           |  12 +
- grub-core/commands/ieee1275/ibmvtpm.c | 152 ++++++++++
- grub-core/commands/memtools.c         | 155 ++++++++++
- grub-core/kern/dl.c                   |  20 --
- grub-core/kern/efi/mm.c               |  83 +++---
- grub-core/kern/ieee1275/cmain.c       |   3 +
- grub-core/kern/ieee1275/init.c        | 410 +++++++++++++++++++++++++-
- grub-core/kern/mm.c                   | 178 +++++++----
- include/grub/dl.h                     |   1 -
- include/grub/ieee1275/ieee1275.h      |  11 +
- include/grub/mm.h                     |  16 +
- include/grub/mm_private.h             |  23 ++
- tests/util/grub-shell.in              |   6 +-
- 15 files changed, 942 insertions(+), 138 deletions(-)
- create mode 100644 grub-core/commands/ieee1275/ibmvtpm.c
- create mode 100644 grub-core/commands/memtools.c
-
+diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+index 33590baeb13c..4828afb7cc5a 100644
+--- a/tests/util/grub-shell.in
++++ b/tests/util/grub-shell.in
+@@ -376,7 +376,11 @@ if test -z "$debug"; then
+   # workaround unfortunately causes qemu to issue a warning 'externally
+   # provided fw_cfg item names should be prefixed with "opt/"', but there
+   # doesn't seem to be a better option.
+-  qemuopts="${qemuopts} -fw_cfg name=etc/sercon-port,string=0"
++  #
++  # SeaBIOS is used for i386, except on EFI.
++  if [ ${grub_modinfo_target_cpu} == 'i386' ] && [ ${grub_modinfo_platform} != 'efi' ]; then
++    qemuopts="${qemuopts} -fw_cfg name=etc/sercon-port,string=0"
++  fi
+ fi
+ 
+ if [ x$boot != xnet ] && [ x$boot != xemu ]; then
 -- 
 2.32.0
 
