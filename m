@@ -1,61 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nhPK5-0006Op-Pa
+	id 1nhPK5-0006Pk-V6
 	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 01:25:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42932)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42934)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPJz-0006Go-Mt
- for grub-devel@gnu.org; Thu, 21 Apr 2022 01:25:40 -0400
-Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c]:41614)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPJz-0006Gw-UJ
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 01:25:41 -0400
+Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434]:42598)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPJw-0005xw-AO
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPJw-0005n6-AH
  for grub-devel@gnu.org; Thu, 21 Apr 2022 01:25:39 -0400
-Received: by mail-pj1-x102c.google.com with SMTP id
- z5-20020a17090a468500b001d2bc2743c4so4170192pjf.0
- for <grub-devel@gnu.org>; Wed, 20 Apr 2022 22:25:30 -0700 (PDT)
+Received: by mail-pf1-x434.google.com with SMTP id j17so3961891pfi.9
+ for <grub-devel@gnu.org>; Wed, 20 Apr 2022 22:25:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=yx1pdxjbzEjmloqBlIK2k6PvJqI4Zv2WJkR3R4/orCM=;
- b=o5eMBZuj4WTSr2hS45wjczkZlAs/6BIWwmhEv9CgmVgifbKuzHVkJ/xuMzQEIewdOF
- +YEs5D3axfDwV7JcBc5LtwOUB0vcocyl0kS+gdEbBPIn630QMDYX6svLA+6oRgTp5rBl
- cgSZ3VyhNL/WUXU8OVZ6+mWzucU0jhVwvtRvk=
+ bh=qKxCr72YrXIh/+a21T72IJc4cqh3biTHmeYzQ06LOtk=;
+ b=pDwPBvX9wkLDpTgKIUhXqZFQ1PvSWsrPqdxP3uEKigUCBU/skZeTWNVRKYAfItmYpc
+ rqTmV8dHSxeuJFqlFsdstGc2vvQXHWAyRHGXqWoPLtOy7AIVW12IiDzQmPaKYmN6DGye
+ PHDZQlQ+JjNV/Rqha8foVntJh5J02QVdXzsQ8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=yx1pdxjbzEjmloqBlIK2k6PvJqI4Zv2WJkR3R4/orCM=;
- b=UkpFTVi/37t79JIgG/cGPsOKlSDSWPpoyrCTOgJvch8WHmoUx1TeeTbZkI9O97I3CC
- +DIDzavjNT1NVd2VIX9r7h0yflfCFd83qbyK+3Ctpof0nmzJjXPn0qIp2i0NZ8Ji2ZNo
- ujps5elBQjcc1xFrG8Y/M2GjeR+oxXhKKHsirbqoJreqlkH0aKjFuUn/AwIP/62JfIf+
- hN2uHENPiMie5Yr11xOPrO8MHhEmzqYeXoMVJJYnFymv1IeMnvYdYMcsF3Gvk8b7D2XL
- 0ljHJboLuZs+9ICpvQGYgCUkce1OqB0A3K/ScTM1ogja7I1sTmltyeeTsYnB37eJNW3v
- xzjA==
-X-Gm-Message-State: AOAM532bWjPU7dJTzb6kb0rXfjbJgN0xEiGGGKAI4hV6upFscrl1Osro
- oEpeNLqcO/xt1ZVZN6QqGDWk4CSbrrk+Vg==
-X-Google-Smtp-Source: ABdhPJxcDYsj+sLxzlsnyDNwXF2OvJxsgVRbYQrReaz3nL8gPwCF6QudCHnaF/Igv1p3hO+ykoOztQ==
-X-Received: by 2002:a17:902:bcc5:b0:158:f19e:ab10 with SMTP id
- o5-20020a170902bcc500b00158f19eab10mr21154533pls.130.1650518729663; 
- Wed, 20 Apr 2022 22:25:29 -0700 (PDT)
+ bh=qKxCr72YrXIh/+a21T72IJc4cqh3biTHmeYzQ06LOtk=;
+ b=bi18CVCowCpcxTf0DBvaaqI510yIBfF1gFNvTwzrMd6xtk94R2EohkO8OPBozLWt1r
+ ZQL2WxerD05c7L9b2xf865mdUs7oIyvnZXtXmm4hELfwLRs5DrNUC+WfMJwOHZfze3mN
+ FrNtK+Et1ltPd2yxCSG8sb8cg9Ezpo/Z24P3vdyX2SOFvzmVGRru7XRtjQ14JsdT6t5Q
+ 5BfQaN9QpsXwHCaYpQe5du4x6bWLGV6NYJLqP8gW0UVN7D3w7HtSgqI11HL5xlAys4Wf
+ CMawPr0EElm0LJnUi1F8WrvRX52Nq8VgsIRrpqoENvR/koUGtpTAYtn9CoeWu1Ly9/xj
+ 2brA==
+X-Gm-Message-State: AOAM531LOY6TA20NNjB4rpyOP+9+xO0pPppkGVuu0fqLxYXc9RUwbH8X
+ rmhRgzjsS8YoZMyRJK9ggz100DiW+pdj5A==
+X-Google-Smtp-Source: ABdhPJxD0D90lEBBcdCtU6oCVdHWIRcyy1eZHAQ6h44uqRDh2y7TKrvzrkGGCoBv+XolcEtcq84OZg==
+X-Received: by 2002:a63:5b53:0:b0:39c:c6b8:d53b with SMTP id
+ l19-20020a635b53000000b0039cc6b8d53bmr22081456pgm.166.1650518725896; 
+ Wed, 20 Apr 2022 22:25:25 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:4260:be14:52a8:8c94])
  by smtp.gmail.com with ESMTPSA id
- v17-20020aa78511000000b0050609c2438esm21207505pfn.57.2022.04.20.22.25.28
+ d141-20020a621d93000000b00505aa1026f1sm22120554pfd.51.2022.04.20.22.25.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 20 Apr 2022 22:25:29 -0700 (PDT)
+ Wed, 20 Apr 2022 22:25:25 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl,
- Eric Snowberg <eric.snowberg@oracle.com>, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v3 15/15] ibmvtpm: Add support for trusted boot using a vTPM
- 2.0
-Date: Thu, 21 Apr 2022 15:24:27 +1000
-Message-Id: <20220421052427.1389987-16-dja@axtens.net>
+ Daniel Axtens <dja@axtens.net>
+Subject: [PATCH v3 14/15] [RFC] Add memtool module with memory allocation
+ stress-test
+Date: Thu, 21 Apr 2022 15:24:26 +1000
+Message-Id: <20220421052427.1389987-15-dja@axtens.net>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20220421052427.1389987-1-dja@axtens.net>
 References: <20220421052427.1389987-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
- envelope-from=dja@axtens.net; helo=mail-pj1-x102c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::434;
+ envelope-from=dja@axtens.net; helo=mail-pf1-x434.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -75,80 +74,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2022 05:25:40 -0000
+X-List-Received-Date: Thu, 21 Apr 2022 05:25:42 -0000
 
-From: Stefan Berger <stefanb@linux.ibm.com>
+When working on memory, it's nice to be able to test your work.
 
-Add support for trusted boot using a vTPM 2.0 on the IBM IEEE1275
-PowerPC platform. With this patch grub now measures text and binary data
-into the TPM's PCRs 8 and 9 in the same way as the x86_64 platform
-does.
+Add a memtest module. When compiled with --enable-mm-debug, it exposes
+3 commands:
 
-This patch requires Daniel Axtens's patches for claiming more memory.
+ * lsmem - print all allocations and free space in all regions
+ * lsfreemem - print free space in all regions
 
-For vTPM support to work on PowerVM, system driver levels 1010.30
-or 1020.00 are required.
+ * stress_big_allocs - stress test large allocations:
+  - how much memory can we allocate in one chunk?
+  - how many 1MB chunks can we allocate?
+  - check that gap-filling works with a 1MB aligned 900kB alloc + a
+     100kB alloc.
 
-Note: Previous versions of firmware levels with the 2hash-ext-log
-API call have a bug that, once this API call is invoked, has the
-effect of disabling the vTPM driver under Linux causing an error
-message to be displayed in the Linux kernel log. Those users will
-have to update their machines to the firmware levels mentioned
-above.
-
-Cc: Eric Snowberg <eric.snowberg@oracle.com>
-Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
 Signed-off-by: Daniel Axtens <dja@axtens.net>
----
- docs/grub.texi                        |   3 +-
- grub-core/Makefile.core.def           |   7 ++
- grub-core/commands/ieee1275/ibmvtpm.c | 152 ++++++++++++++++++++++++++
- include/grub/ieee1275/ieee1275.h      |   3 +
- 4 files changed, 164 insertions(+), 1 deletion(-)
- create mode 100644 grub-core/commands/ieee1275/ibmvtpm.c
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 9835c878affc..fd3790929af4 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -6087,7 +6087,8 @@ tpm module is loaded. As such it is recommended that the tpm module be built
- into @file{core.img} in order to avoid a potential gap in measurement between
- @file{core.img} being loaded and the tpm module being loaded.
- 
--Measured boot is currently only supported on EFI platforms.
-+Measured boot is currently only supported on EFI and IBM IEEE1275 PowerPC
-+platforms.
- 
- @node Lockdown
- @section Lockdown when booting on a secure setup
+---
+
+I haven't addressed most of the change requests yet. This will need lots
+of work to get to a mergable state, especially the ability to check
+MM_DEBUG in template files so that it can only be built if
+--enable-mm-debug is set, ('enable = mm_debug' or something) and that
+involves a lot of slow and painful build system hacking. Perhaps later
+on. But I have sorted out the copyright assignment so at least that
+is clear if anyone else wants to hack on it.
+---
+ grub-core/Makefile.core.def   |   5 ++
+ grub-core/commands/memtools.c | 155 ++++++++++++++++++++++++++++++++++
+ grub-core/kern/mm.c           |   4 +
+ 3 files changed, 164 insertions(+)
+ create mode 100644 grub-core/commands/memtools.c
+
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 795369155a43..b5bb10a5c302 100644
+index 7159948721e1..795369155a43 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -1123,6 +1123,13 @@ module = {
-   enable = powerpc_ieee1275;
+@@ -2532,3 +2532,8 @@ module = {
+   common = commands/i386/wrmsr.c;
+   enable = x86;
  };
- 
-+module = {
-+  name = tpm;
-+  common = commands/tpm.c;
-+  ieee1275 = commands/ieee1275/ibmvtpm.c;
-+  enable = powerpc_ieee1275;
-+};
 +
- module = {
-   name = terminal;
-   common = commands/terminal.c;
-diff --git a/grub-core/commands/ieee1275/ibmvtpm.c b/grub-core/commands/ieee1275/ibmvtpm.c
++module = {
++  name = memtools;
++  common = commands/memtools.c;
++};
+diff --git a/grub-core/commands/memtools.c b/grub-core/commands/memtools.c
 new file mode 100644
-index 000000000000..e68b8448bc00
+index 000000000000..bb4ad359e013
 --- /dev/null
-+++ b/grub-core/commands/ieee1275/ibmvtpm.c
-@@ -0,0 +1,152 @@
++++ b/grub-core/commands/memtools.c
+@@ -0,0 +1,155 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2021  Free Software Foundation, Inc.
-+ *  Copyright (C) 2021  IBM Corporation
++ *  Copyright (C) 2021 Free Software Foundation, Inc.
++ *  Copyright (C) 2021 IBM Corporation
 + *
 + *  GRUB is free software: you can redistribute it and/or modify
 + *  it under the terms of the GNU General Public License as published by
@@ -162,155 +144,166 @@ index 000000000000..e68b8448bc00
 + *
 + *  You should have received a copy of the GNU General Public License
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ *
-+ *  IBM vTPM support code.
 + */
 +
-+#include <grub/err.h>
-+#include <grub/types.h>
-+#include <grub/tpm.h>
-+#include <grub/ieee1275/ieee1275.h>
-+#include <grub/mm.h>
++#include <config.h>
++#include <grub/dl.h>
 +#include <grub/misc.h>
++#include <grub/command.h>
++#include <grub/i18n.h>
++#include <grub/memory.h>
++#include <grub/mm.h>
 +
-+static grub_ieee1275_ihandle_t tpm_ihandle;
-+static grub_uint8_t tpm_version;
++GRUB_MOD_LICENSE ("GPLv3+");
 +
-+#define IEEE1275_IHANDLE_INVALID ((grub_ieee1275_ihandle_t)0)
-+
-+static void
-+tpm_get_tpm_version (void)
-+{
-+  grub_ieee1275_phandle_t vtpm;
-+  char buffer[20];
-+
-+  if (!grub_ieee1275_finddevice ("/vdevice/vtpm", &vtpm) &&
-+      !grub_ieee1275_get_property (vtpm, "compatible", buffer,
-+				   sizeof (buffer), NULL) &&
-+      !grub_strcmp (buffer, "IBM,vtpm20"))
-+    tpm_version = 2;
-+}
++#ifdef MM_DEBUG
 +
 +static grub_err_t
-+tpm_init (void)
++grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
++		 int argc __attribute__ ((unused)),
++		 char **args __attribute__ ((unused)))
++
 +{
-+  static int init_success = 0;
-+
-+  if (!init_success)
-+    {
-+      if (grub_ieee1275_open ("/vdevice/vtpm", &tpm_ihandle) < 0) {
-+        tpm_ihandle = IEEE1275_IHANDLE_INVALID;
-+        return GRUB_ERR_UNKNOWN_DEVICE;
-+      }
-+
-+      init_success = 1;
-+
-+      tpm_get_tpm_version ();
-+    }
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static int
-+ibmvtpm_2hash_ext_log (grub_uint8_t pcrindex,
-+		       grub_uint32_t eventtype,
-+		       const char *description,
-+		       grub_size_t description_size,
-+		       void *buf, grub_size_t size)
-+{
-+  struct tpm_2hash_ext_log
-+  {
-+    struct grub_ieee1275_common_hdr common;
-+    grub_ieee1275_cell_t method;
-+    grub_ieee1275_cell_t ihandle;
-+    grub_ieee1275_cell_t size;
-+    grub_ieee1275_cell_t buf;
-+    grub_ieee1275_cell_t description_size;
-+    grub_ieee1275_cell_t description;
-+    grub_ieee1275_cell_t eventtype;
-+    grub_ieee1275_cell_t pcrindex;
-+    grub_ieee1275_cell_t catch_result;
-+    grub_ieee1275_cell_t rc;
-+  }
-+  args;
-+
-+  INIT_IEEE1275_COMMON (&args.common, "call-method", 8, 2);
-+  args.method = (grub_ieee1275_cell_t) "2hash-ext-log";
-+  args.ihandle = tpm_ihandle;
-+  args.pcrindex = pcrindex;
-+  args.eventtype = eventtype;
-+  args.description = (grub_ieee1275_cell_t) description;
-+  args.description_size = description_size;
-+  args.buf = (grub_ieee1275_cell_t) buf;
-+  args.size = (grub_ieee1275_cell_t) size;
-+
-+  if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
-+    return -1;
-+
-+  /*
-+   * catch_result is set if firmware does not support 2hash-ext-log
-+   * rc is GRUB_IEEE1275_CELL_FALSE (0) on failure
-+   */
-+  if ((args.catch_result) || args.rc == GRUB_IEEE1275_CELL_FALSE)
-+    return -1;
++#ifndef GRUB_MACHINE_EMU
++  grub_mm_dump(0);
++#endif
 +
 +  return 0;
 +}
 +
 +static grub_err_t
-+tpm2_log_event (unsigned char *buf,
-+		grub_size_t size, grub_uint8_t pcr,
-+		const char *description)
-+{
-+  static int error_displayed = 0;
-+  int err;
++grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
++		    int argc __attribute__ ((unused)),
++		    char **args __attribute__ ((unused)))
 +
-+  err = ibmvtpm_2hash_ext_log (pcr, EV_IPL,
-+			       description,
-+			       grub_strlen(description) + 1,
-+			       buf, size);
-+  if (err && !error_displayed)
++{
++#ifndef GRUB_MACHINE_EMU
++  grub_mm_dump_free();
++#endif
++
++  return 0;
++}
++
++
++static grub_err_t
++grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ ((unused)),
++			    int argc __attribute__ ((unused)),
++			    char **args __attribute__ ((unused)))
++{
++  int i, max_mb, blocks_alloced;
++  void *mem;
++  void **blocklist;
++
++  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
++  for (i = 1; i < 1024; i++) {
++    grub_printf ("%d MB . ", i);
++    mem = grub_malloc (i * 1024 * 1024);
++    if (mem == NULL)
++      {
++	grub_printf ("failed\n");
++	break;
++      }
++    else
++      grub_free (mem);
++
++    if (i % 10 == 0)
++      grub_printf ("\n");
++  }
++
++  max_mb = i - 1;
++  grub_printf ("Max sized allocation we did was %d MB\n", max_mb);
++  
++  grub_printf ("Test 2: 1MB at a time, max 4GB\n");
++  blocklist = grub_calloc (4096, sizeof (void *));
++  for (i = 0; i < 4096; i++)
 +    {
-+      error_displayed++;
-+      return grub_error (GRUB_ERR_BAD_DEVICE,
-+	      "2HASH-EXT-LOG failed: Firmware is likely too old.\n");
++      blocklist[i] = grub_malloc (1024 * 1024);
++      if (!blocklist[i])
++	{
++	  grub_printf ("Ran out of memory at iteration %d\n", i);
++	  break;
++	}
 +    }
++  blocks_alloced = i;
++  for (i = 0; i < blocks_alloced; i++)
++    grub_free (blocklist[i]);
 +
++  grub_printf ("\nTest 3: 1MB aligned 900kB + 100kB\n");
++  //grub_mm_debug=1;
++  for (i = 0; i < 4096; i += 2)
++    {
++      blocklist[i] = grub_memalign (1024 * 1024, 900 * 1024);
++      if (!blocklist[i])
++	{
++	  grub_printf ("Failed big allocation, iteration %d\n", i);
++	  blocks_alloced = i;
++	  break;
++	}
++
++      blocklist[i + 1] = grub_malloc (100 * 1024);
++      if (!blocklist[i + 1])
++	{
++	  grub_printf ("Failed small allocation, iteration %d\n", i);
++	  blocks_alloced = i + 1;
++	  break;
++	}
++      grub_printf (".");
++    }
++  for (i = 0; i < blocks_alloced; i++)
++    grub_free (blocklist[i]);
++
++  grub_free (blocklist);
++
++  grub_errno = GRUB_ERR_NONE;
 +  return GRUB_ERR_NONE;
 +}
 +
-+grub_err_t
-+grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
-+		  const char *description)
++static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;
++
++#endif /* MM_DEBUG */
++
++GRUB_MOD_INIT(memtools)
 +{
-+  grub_err_t err = tpm_init();
-+
-+  /* Absence of a TPM isn't a failure. */
-+  if (err != GRUB_ERR_NONE)
-+    return GRUB_ERR_NONE;
-+
-+  grub_dprintf ("tpm", "log_event, pcr = %d, size = 0x%" PRIxGRUB_SIZE ", %s\n",
-+		pcr, size, description);
-+
-+  if (tpm_version == 2)
-+    return tpm2_log_event (buf, size, pcr, description);
-+
-+  return GRUB_ERR_NONE;
++#ifdef MM_DEBUG
++  cmd_lsmem = grub_register_command ("lsmem", grub_cmd_lsmem,
++				     0, N_("List free and allocated memory blocks."));
++  cmd_lsfreemem = grub_register_command ("lsfreemem", grub_cmd_lsfreemem,
++					 0, N_("List free memory blocks."));
++  cmd_sba = grub_register_command ("stress_big_allocs", grub_cmd_stress_big_allocs,
++  				   0, N_("Stress test large allocations."));
++#endif
 +}
-diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
-index b5c916d1de58..5002195fce0d 100644
---- a/include/grub/ieee1275/ieee1275.h
-+++ b/include/grub/ieee1275/ieee1275.h
-@@ -24,6 +24,9 @@
- #include <grub/types.h>
- #include <grub/machine/ieee1275.h>
- 
-+#define GRUB_IEEE1275_CELL_FALSE       ((grub_ieee1275_cell_t) 0)
-+#define GRUB_IEEE1275_CELL_TRUE        ((grub_ieee1275_cell_t) -1)
 +
- struct grub_ieee1275_mem_region
- {
-   unsigned int start;
++GRUB_MOD_FINI(memtools)
++{
++#ifdef MM_DEBUG
++  grub_unregister_command (cmd_lsmem);
++  grub_unregister_command (cmd_lsfreemem);
++  grub_unregister_command (cmd_sba);
++#endif
++}
+diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+index ed782e8d1f56..209061ec7450 100644
+--- a/grub-core/kern/mm.c
++++ b/grub-core/kern/mm.c
+@@ -657,6 +657,8 @@ grub_mm_dump_free (void)
+     {
+       grub_mm_header_t p;
+ 
++      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
++
+       /* Follow the free list.  */
+       p = r->first;
+       do
+@@ -684,6 +686,8 @@ grub_mm_dump (unsigned lineno)
+     {
+       grub_mm_header_t p;
+ 
++      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
++
+       for (p = (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + 1),
+ 					    GRUB_MM_ALIGN);
+ 	   (grub_addr_t) p < (grub_addr_t) (r+1) + r->size;
 -- 
 2.32.0
 
