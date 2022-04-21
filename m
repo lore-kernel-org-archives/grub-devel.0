@@ -1,60 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nhPK5-0006Pk-V6
-	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 01:25:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42934)
+	id 1nhQ7A-000635-Cy
+	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 02:16:28 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50606)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPJz-0006Gw-UJ
- for grub-devel@gnu.org; Thu, 21 Apr 2022 01:25:41 -0400
-Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434]:42598)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhQ70-0005vg-0L
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 02:16:18 -0400
+Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f]:36833)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPJw-0005n6-AH
- for grub-devel@gnu.org; Thu, 21 Apr 2022 01:25:39 -0400
-Received: by mail-pf1-x434.google.com with SMTP id j17so3961891pfi.9
- for <grub-devel@gnu.org>; Wed, 20 Apr 2022 22:25:27 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhQ6s-0004nY-W6
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 02:16:12 -0400
+Received: by mail-pg1-x52f.google.com with SMTP id g3so3181468pgg.3
+ for <grub-devel@gnu.org>; Wed, 20 Apr 2022 23:16:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=qKxCr72YrXIh/+a21T72IJc4cqh3biTHmeYzQ06LOtk=;
- b=pDwPBvX9wkLDpTgKIUhXqZFQ1PvSWsrPqdxP3uEKigUCBU/skZeTWNVRKYAfItmYpc
- rqTmV8dHSxeuJFqlFsdstGc2vvQXHWAyRHGXqWoPLtOy7AIVW12IiDzQmPaKYmN6DGye
- PHDZQlQ+JjNV/Rqha8foVntJh5J02QVdXzsQ8=
+ h=from:to:cc:subject:in-reply-to:references:date:message-id
+ :mime-version; bh=+ze1dyV6ATfhhZFLSd8/xN5bUvCrnXrbmBmm5o+0tm4=;
+ b=GMJeLzUsRwBgqPb9TSNmQkeY14rXmKdvD4e4lrxUAlg09eDn8+ghU3sa1gbmqzYp0W
+ GX+toacmfc1yhYVkOD/yi4qse044ukSkyrA/MJvjzHH3VH8oKRSGy8esPDddUIFGkH+6
+ YEBRNrhiShw1juvT8wYqgXsFRTijx3rRNBfC0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=qKxCr72YrXIh/+a21T72IJc4cqh3biTHmeYzQ06LOtk=;
- b=bi18CVCowCpcxTf0DBvaaqI510yIBfF1gFNvTwzrMd6xtk94R2EohkO8OPBozLWt1r
- ZQL2WxerD05c7L9b2xf865mdUs7oIyvnZXtXmm4hELfwLRs5DrNUC+WfMJwOHZfze3mN
- FrNtK+Et1ltPd2yxCSG8sb8cg9Ezpo/Z24P3vdyX2SOFvzmVGRru7XRtjQ14JsdT6t5Q
- 5BfQaN9QpsXwHCaYpQe5du4x6bWLGV6NYJLqP8gW0UVN7D3w7HtSgqI11HL5xlAys4Wf
- CMawPr0EElm0LJnUi1F8WrvRX52Nq8VgsIRrpqoENvR/koUGtpTAYtn9CoeWu1Ly9/xj
- 2brA==
-X-Gm-Message-State: AOAM531LOY6TA20NNjB4rpyOP+9+xO0pPppkGVuu0fqLxYXc9RUwbH8X
- rmhRgzjsS8YoZMyRJK9ggz100DiW+pdj5A==
-X-Google-Smtp-Source: ABdhPJxD0D90lEBBcdCtU6oCVdHWIRcyy1eZHAQ6h44uqRDh2y7TKrvzrkGGCoBv+XolcEtcq84OZg==
-X-Received: by 2002:a63:5b53:0:b0:39c:c6b8:d53b with SMTP id
- l19-20020a635b53000000b0039cc6b8d53bmr22081456pgm.166.1650518725896; 
- Wed, 20 Apr 2022 22:25:25 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
+ :message-id:mime-version;
+ bh=+ze1dyV6ATfhhZFLSd8/xN5bUvCrnXrbmBmm5o+0tm4=;
+ b=qNPDXkm8wO91/OnaJvB55ruld4CkiCQOO3xnwIuz8q1/3APWbj/jiVcjMnUtC4ErO2
+ mkLPXywhYALBWLf55RlzjsxhNV6WtNWaF4bxFJQy+DyDKx4R8EPd6PfnuZgAfxf2vZXp
+ DQStVClIGYaBUTDTyEWJG2FNDaEceNGRHAOpRIPBKxAzpaezEmSDJCZxhFUQ5htDKGaS
+ 6jTs0qXz0Q7EZ+KYUOq+ghWOLQCdSgYiFXXlddxSoBiv9+mqyURfatdQdh+h1VoJ0Zqs
+ MurpoyU1Tey4up1IPCRWO44dGgPnA3zCp3FsYK4On6q1T6kC9byVK5Qof1dYxnwk8OcA
+ kz6w==
+X-Gm-Message-State: AOAM530B2sjd23rsrnpHsqfDsKX1X1G4gHvHVwN1Sms3FoLiwUX36HiS
+ PkD1C4s+x8Tt6lo8fABO7Q+Pcw==
+X-Google-Smtp-Source: ABdhPJxVVldpi5/ul9AjuLjVonJsp/NoyG2/204dtj6jNlnEn4KbhO5JmPigbzv3M1KqpEgRjEAHVA==
+X-Received: by 2002:a63:9253:0:b0:3aa:55f3:346d with SMTP id
+ s19-20020a639253000000b003aa55f3346dmr7915120pgn.210.1650521765872; 
+ Wed, 20 Apr 2022 23:16:05 -0700 (PDT)
 Received: from localhost ([2001:4479:e000:e400:4260:be14:52a8:8c94])
  by smtp.gmail.com with ESMTPSA id
- d141-20020a621d93000000b00505aa1026f1sm22120554pfd.51.2022.04.20.22.25.24
+ h136-20020a62838e000000b0050ad56bf6c8sm1578699pfe.18.2022.04.20.23.16.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 20 Apr 2022 22:25:25 -0700 (PDT)
+ Wed, 20 Apr 2022 23:16:05 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
-Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl,
- Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v3 14/15] [RFC] Add memtool module with memory allocation
- stress-test
-Date: Thu, 21 Apr 2022 15:24:26 +1000
-Message-Id: <20220421052427.1389987-15-dja@axtens.net>
-X-Mailer: git-send-email 2.32.0
-In-Reply-To: <20220421052427.1389987-1-dja@axtens.net>
-References: <20220421052427.1389987-1-dja@axtens.net>
+To: Stefan Berger <stefanb@linux.ibm.com>, The development of GNU GRUB
+ <grub-devel@gnu.org>
+Cc: rashmica.g@gmail.com, alastair@d-silva.org, nayna@linux.ibm.com
+Subject: Re: [PATCH v2 13/22] libtasn1: changes for grub compatibility
+In-Reply-To: <1343acd9-f663-c883-9fc6-3f552103fb62@linux.ibm.com>
+References: <20210630084031.2663622-1-dja@axtens.net>
+ <20210630084031.2663622-14-dja@axtens.net>
+ <1343acd9-f663-c883-9fc6-3f552103fb62@linux.ibm.com>
+Date: Thu, 21 Apr 2022 16:16:02 +1000
+Message-ID: <87levzdkrh.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::434;
- envelope-from=dja@axtens.net; helo=mail-pf1-x434.google.com
+Content-Type: text/plain
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
+ envelope-from=dja@axtens.net; helo=mail-pg1-x52f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -74,237 +73,236 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2022 05:25:42 -0000
+X-List-Received-Date: Thu, 21 Apr 2022 06:16:18 -0000
 
-When working on memory, it's nice to be able to test your work.
+Stefan Berger <stefanb@linux.ibm.com> writes:
 
-Add a memtest module. When compiled with --enable-mm-debug, it exposes
-3 commands:
+> On 6/30/21 4:40 AM, Daniel Axtens wrote:
+>> Do a few things to make libtasn1 compile as part of grub:
+>>
+>>   - redefine _asn1_strcat. grub removed strcat so replace it with the
+>>     appropriate calls to memcpy and strlen. Use this internally where
+>>     strcat was used.
+>>
+>>   - replace c_isdigit with grub_isdigit (and don't import c-ctype from
+>>     gnulib) grub_isdigit provides the same functionality as c_isdigit: it
+>>     determines if the input is an ASCII digit without regard for locale.
+>>
+>>   - replace GL_ATTRIBUTE_PURE with __attribute__((pure)) which been
+>>     supported since gcc-2.96. This avoids messing around with gnulib.
+>>
+>>   - adjust libtasn1.h: drop the ASN1_API logic, it's not needed for our
+>>     modules. Unconditionally support const and pure attributes and adjust
+>>     header paths.
+>>
+>>   - adjust header paths to "grub/libtasn1.h".
+>>
+>>   - replace a 64 bit division with a call to grub_divmod64, preventing
+>>     creation of __udivdi3 calls on 32 bit platforms.
+>>
+>> Signed-off-by: Daniel Axtens <dja@axtens.net>
+>>
+>> ---
+>>
+>> v2: Clean up strcat handling, thanks Stefan Berger.
+>> ---
+>>   grub-core/lib/libtasn1/lib/decoding.c   | 11 ++++++-----
+>>   grub-core/lib/libtasn1/lib/element.c    |  3 ++-
+>>   grub-core/lib/libtasn1/lib/gstr.c       |  4 ++--
+>>   grub-core/lib/libtasn1/lib/int.h        |  4 ++--
+>>   grub-core/lib/libtasn1/lib/parser_aux.c |  7 ++++---
+>>   include/grub/libtasn1.h                 | 26 ++++++-------------------
+>>   6 files changed, 22 insertions(+), 33 deletions(-)
+>>
+>> diff --git a/grub-core/lib/libtasn1/lib/decoding.c b/grub-core/lib/libtasn1/lib/decoding.c
+>> index 42f9a92b5d44..3406e1832746 100644
+>> --- a/grub-core/lib/libtasn1/lib/decoding.c
+>> +++ b/grub-core/lib/libtasn1/lib/decoding.c
+>> @@ -32,7 +32,8 @@
+>>   #include <element.h>
+>>   #include <limits.h>
+>>   #include <intprops.h>
+>> -#include <c-ctype.h>
+>> +
+>> +#define c_isdigit grub_isdigit
+>>   
+>>   #ifdef DEBUG
+>>   # define warn() fprintf(stderr, "%s: %d\n", __func__, __LINE__)
+>> @@ -2008,8 +2009,8 @@ asn1_expand_octet_string (asn1_node_const definitions, asn1_node * element,
+>>   	  (p2->type & CONST_ASSIGN))
+>>   	{
+>>   	  strcpy (name, definitions->name);
+>> -	  strcat (name, ".");
+>> -	  strcat (name, p2->name);
+>> +	  _asn1_strcat (name, ".");
+>> +	  _asn1_strcat (name, p2->name);
+>>   
+>>   	  len = sizeof (value);
+>>   	  result = asn1_read_value (definitions, name, value, &len);
+>> @@ -2026,8 +2027,8 @@ asn1_expand_octet_string (asn1_node_const definitions, asn1_node * element,
+>>   	      if (p2)
+>>   		{
+>>   		  strcpy (name, definitions->name);
+>> -		  strcat (name, ".");
+>> -		  strcat (name, p2->name);
+>> +		  _asn1_strcat (name, ".");
+>> +		  _asn1_strcat (name, p2->name);
+>>   
+>>   		  result = asn1_create_element (definitions, name, &aux);
+>>   		  if (result == ASN1_SUCCESS)
+>> diff --git a/grub-core/lib/libtasn1/lib/element.c b/grub-core/lib/libtasn1/lib/element.c
+>> index 539008d8e949..ed761ff56bd9 100644
+>> --- a/grub-core/lib/libtasn1/lib/element.c
+>> +++ b/grub-core/lib/libtasn1/lib/element.c
+>> @@ -30,9 +30,10 @@
+>>   #include "parser_aux.h"
+>>   #include <gstr.h>
+>>   #include "structure.h"
+>> -#include "c-ctype.h"
+>>   #include "element.h"
+>>   
+>> +#define c_isdigit grub_isdigit
+>> +
+>>   void
+>>   _asn1_hierarchical_name (asn1_node_const node, char *name, int name_size)
+>>   {
+>> diff --git a/grub-core/lib/libtasn1/lib/gstr.c b/grub-core/lib/libtasn1/lib/gstr.c
+>> index e91a3a151c0d..a092c9a5a24b 100644
+>> --- a/grub-core/lib/libtasn1/lib/gstr.c
+>> +++ b/grub-core/lib/libtasn1/lib/gstr.c
+>> @@ -36,13 +36,13 @@ _asn1_str_cat (char *dest, size_t dest_tot_size, const char *src)
+>>   
+>>     if (dest_tot_size - dest_size > str_size)
+>>       {
+>> -      strcat (dest, src);
+>> +      _asn1_strcat (dest, src);
+>>       }
+>>     else
+>>       {
+>>         if (dest_tot_size - dest_size > 0)
+>>   	{
+>> -	  strncat (dest, src, (dest_tot_size - dest_size) - 1);
+>> +	  memcpy (dest + dest_size, src, (dest_tot_size - dest_size) - 1);
+>
+>
+> With dest_size = strlen(dest) this is following the 'pattern' of the 
+> #define below.
 
- * lsmem - print all allocations and free space in all regions
- * lsfreemem - print free space in all regions
+Hmm, is it?
 
- * stress_big_allocs - stress test large allocations:
-  - how much memory can we allocate in one chunk?
-  - how many 1MB chunks can we allocate?
-  - check that gap-filling works with a 1MB aligned 900kB alloc + a
-     100kB alloc.
+#define _asn1_strcat(a,b) memcpy((char *)a + strlen((const char *)a), (const char *)b, strlen((const char *)b) + 1)
 
-Signed-off-by: Daniel Axtens <dja@axtens.net>
+so _asn1_strcat(dest, src) =>
+     memcpy(dest + dest_size, src, src_size + 1)
 
----
+I'm not sure that src_size + 1 = dest_tot_size - 1 ?
 
-I haven't addressed most of the change requests yet. This will need lots
-of work to get to a mergable state, especially the ability to check
-MM_DEBUG in template files so that it can only be built if
---enable-mm-debug is set, ('enable = mm_debug' or something) and that
-involves a lot of slow and painful build system hacking. Perhaps later
-on. But I have sorted out the copyright assignment so at least that
-is clear if anyone else wants to hack on it.
----
- grub-core/Makefile.core.def   |   5 ++
- grub-core/commands/memtools.c | 155 ++++++++++++++++++++++++++++++++++
- grub-core/kern/mm.c           |   4 +
- 3 files changed, 164 insertions(+)
- create mode 100644 grub-core/commands/memtools.c
+I've left it as is for now but I'm happy to be convinced (or more
+accurately for my successor to be convinced) that I'm wrong...
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 7159948721e1..795369155a43 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2532,3 +2532,8 @@ module = {
-   common = commands/i386/wrmsr.c;
-   enable = x86;
- };
-+
-+module = {
-+  name = memtools;
-+  common = commands/memtools.c;
-+};
-diff --git a/grub-core/commands/memtools.c b/grub-core/commands/memtools.c
-new file mode 100644
-index 000000000000..bb4ad359e013
---- /dev/null
-+++ b/grub-core/commands/memtools.c
-@@ -0,0 +1,155 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2021 Free Software Foundation, Inc.
-+ *  Copyright (C) 2021 IBM Corporation
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <config.h>
-+#include <grub/dl.h>
-+#include <grub/misc.h>
-+#include <grub/command.h>
-+#include <grub/i18n.h>
-+#include <grub/memory.h>
-+#include <grub/mm.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+#ifdef MM_DEBUG
-+
-+static grub_err_t
-+grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
-+		 int argc __attribute__ ((unused)),
-+		 char **args __attribute__ ((unused)))
-+
-+{
-+#ifndef GRUB_MACHINE_EMU
-+  grub_mm_dump(0);
-+#endif
-+
-+  return 0;
-+}
-+
-+static grub_err_t
-+grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
-+		    int argc __attribute__ ((unused)),
-+		    char **args __attribute__ ((unused)))
-+
-+{
-+#ifndef GRUB_MACHINE_EMU
-+  grub_mm_dump_free();
-+#endif
-+
-+  return 0;
-+}
-+
-+
-+static grub_err_t
-+grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ ((unused)),
-+			    int argc __attribute__ ((unused)),
-+			    char **args __attribute__ ((unused)))
-+{
-+  int i, max_mb, blocks_alloced;
-+  void *mem;
-+  void **blocklist;
-+
-+  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
-+  for (i = 1; i < 1024; i++) {
-+    grub_printf ("%d MB . ", i);
-+    mem = grub_malloc (i * 1024 * 1024);
-+    if (mem == NULL)
-+      {
-+	grub_printf ("failed\n");
-+	break;
-+      }
-+    else
-+      grub_free (mem);
-+
-+    if (i % 10 == 0)
-+      grub_printf ("\n");
-+  }
-+
-+  max_mb = i - 1;
-+  grub_printf ("Max sized allocation we did was %d MB\n", max_mb);
-+  
-+  grub_printf ("Test 2: 1MB at a time, max 4GB\n");
-+  blocklist = grub_calloc (4096, sizeof (void *));
-+  for (i = 0; i < 4096; i++)
-+    {
-+      blocklist[i] = grub_malloc (1024 * 1024);
-+      if (!blocklist[i])
-+	{
-+	  grub_printf ("Ran out of memory at iteration %d\n", i);
-+	  break;
-+	}
-+    }
-+  blocks_alloced = i;
-+  for (i = 0; i < blocks_alloced; i++)
-+    grub_free (blocklist[i]);
-+
-+  grub_printf ("\nTest 3: 1MB aligned 900kB + 100kB\n");
-+  //grub_mm_debug=1;
-+  for (i = 0; i < 4096; i += 2)
-+    {
-+      blocklist[i] = grub_memalign (1024 * 1024, 900 * 1024);
-+      if (!blocklist[i])
-+	{
-+	  grub_printf ("Failed big allocation, iteration %d\n", i);
-+	  blocks_alloced = i;
-+	  break;
-+	}
-+
-+      blocklist[i + 1] = grub_malloc (100 * 1024);
-+      if (!blocklist[i + 1])
-+	{
-+	  grub_printf ("Failed small allocation, iteration %d\n", i);
-+	  blocks_alloced = i + 1;
-+	  break;
-+	}
-+      grub_printf (".");
-+    }
-+  for (i = 0; i < blocks_alloced; i++)
-+    grub_free (blocklist[i]);
-+
-+  grub_free (blocklist);
-+
-+  grub_errno = GRUB_ERR_NONE;
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;
-+
-+#endif /* MM_DEBUG */
-+
-+GRUB_MOD_INIT(memtools)
-+{
-+#ifdef MM_DEBUG
-+  cmd_lsmem = grub_register_command ("lsmem", grub_cmd_lsmem,
-+				     0, N_("List free and allocated memory blocks."));
-+  cmd_lsfreemem = grub_register_command ("lsfreemem", grub_cmd_lsfreemem,
-+					 0, N_("List free memory blocks."));
-+  cmd_sba = grub_register_command ("stress_big_allocs", grub_cmd_stress_big_allocs,
-+  				   0, N_("Stress test large allocations."));
-+#endif
-+}
-+
-+GRUB_MOD_FINI(memtools)
-+{
-+#ifdef MM_DEBUG
-+  grub_unregister_command (cmd_lsmem);
-+  grub_unregister_command (cmd_lsfreemem);
-+  grub_unregister_command (cmd_sba);
-+#endif
-+}
-diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index ed782e8d1f56..209061ec7450 100644
---- a/grub-core/kern/mm.c
-+++ b/grub-core/kern/mm.c
-@@ -657,6 +657,8 @@ grub_mm_dump_free (void)
-     {
-       grub_mm_header_t p;
- 
-+      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
-+
-       /* Follow the free list.  */
-       p = r->first;
-       do
-@@ -684,6 +686,8 @@ grub_mm_dump (unsigned lineno)
-     {
-       grub_mm_header_t p;
- 
-+      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
-+
-       for (p = (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + 1),
- 					    GRUB_MM_ALIGN);
- 	   (grub_addr_t) p < (grub_addr_t) (r+1) + r->size;
--- 
-2.32.0
+Kind regards,
+Daniel
 
+>
+>
+>>   	  dest[dest_tot_size - 1] = 0;
+>>   	}
+>>       }
+>> diff --git a/grub-core/lib/libtasn1/lib/int.h b/grub-core/lib/libtasn1/lib/int.h
+>> index ea1625786c1b..4a568efee9c1 100644
+>> --- a/grub-core/lib/libtasn1/lib/int.h
+>> +++ b/grub-core/lib/libtasn1/lib/int.h
+>> @@ -35,7 +35,7 @@
+>>   #include <sys/types.h>
+>>   #endif
+>>   
+>> -#include <libtasn1.h>
+>> +#include "grub/libtasn1.h"
+>>   
+>>   #define ASN1_SMALL_VALUE_SIZE 16
+>>   
+>> @@ -115,7 +115,7 @@ extern const tag_and_class_st _asn1_tags[];
+>>   #define _asn1_strtoul(n,e,b) strtoul((const char *) n, e, b)
+>>   #define _asn1_strcmp(a,b) strcmp((const char *)a, (const char *)b)
+>>   #define _asn1_strcpy(a,b) strcpy((char *)a, (const char *)b)
+>> -#define _asn1_strcat(a,b) strcat((char *)a, (const char *)b)
+>> +#define _asn1_strcat(a,b) memcpy((char *)a + strlen((const char *)a), (const char *)b, strlen((const char *)b) + 1)
+>>   
+>>   #if SIZEOF_UNSIGNED_LONG_INT == 8
+>>   # define _asn1_strtou64(n,e,b) strtoul((const char *) n, e, b)
+>> diff --git a/grub-core/lib/libtasn1/lib/parser_aux.c b/grub-core/lib/libtasn1/lib/parser_aux.c
+>> index d5dbbf8765da..89c9be69dc2a 100644
+>> --- a/grub-core/lib/libtasn1/lib/parser_aux.c
+>> +++ b/grub-core/lib/libtasn1/lib/parser_aux.c
+>> @@ -26,7 +26,8 @@
+>>   #include "gstr.h"
+>>   #include "structure.h"
+>>   #include "element.h"
+>> -#include "c-ctype.h"
+>> +
+>> +#define c_isdigit grub_isdigit
+>>   
+>>   char _asn1_identifierMissing[ASN1_MAX_NAME_SIZE + 1];	/* identifier name not found */
+>>   
+>> @@ -40,7 +41,7 @@ char _asn1_identifierMissing[ASN1_MAX_NAME_SIZE + 1];	/* identifier name not fou
+>>   #ifdef __clang__
+>>   __attribute__((no_sanitize("integer")))
+>>   #endif
+>> -_GL_ATTRIBUTE_PURE
+>> +__attribute__((__pure__))
+>>   static unsigned int
+>>   _asn1_hash_name (const char *x)
+>>   {
+>> @@ -634,7 +635,7 @@ _asn1_ltostr (int64_t v, char str[LTOSTR_MAX_SIZE])
+>>     count = 0;
+>>     do
+>>       {
+>> -      d = val / 10;
+>> +      d = grub_divmod64(val, 10, NULL);
+>>         r = val - d * 10;
+>>         temp[start + count] = '0' + (char) r;
+>>         count++;
+>> diff --git a/include/grub/libtasn1.h b/include/grub/libtasn1.h
+>> index 785eda2ae3f8..28dbf16c4e0c 100644
+>> --- a/include/grub/libtasn1.h
+>> +++ b/include/grub/libtasn1.h
+>> @@ -38,29 +38,15 @@
+>>   #ifndef LIBTASN1_H
+>>   #define LIBTASN1_H
+>>   
+>> -#ifndef ASN1_API
+>> -#if defined ASN1_BUILDING && defined HAVE_VISIBILITY && HAVE_VISIBILITY
+>> -#define ASN1_API __attribute__((__visibility__("default")))
+>> -#elif defined ASN1_BUILDING && defined _MSC_VER && ! defined ASN1_STATIC
+>> -#define ASN1_API __declspec(dllexport)
+>> -#elif defined _MSC_VER && ! defined ASN1_STATIC
+>> -#define ASN1_API __declspec(dllimport)
+>> -#else
+>> +/* grub: ASN1_API is not used */
+>>   #define ASN1_API
+>> -#endif
+>> -#endif
+>>   
+>> -#ifdef __GNUC__
+>> -# define __LIBTASN1_CONST__  __attribute__((const))
+>> -# define __LIBTASN1_PURE__  __attribute__((pure))
+>> -#else
+>> -# define __LIBTASN1_CONST__
+>> -# define __LIBTASN1_PURE__
+>> -#endif
+>> +/* grub: all our supported compilers support these attributes */
+>> +#define __LIBTASN1_CONST__  __attribute__((const))
+>> +#define __LIBTASN1_PURE__  __attribute__((pure))
+>>   
+>> -#include <sys/types.h>
+>> -#include <time.h>
+>> -#include <stdio.h>		/* for FILE* */
+>> +#include <grub/types.h>
+>> +#include <grub/time.h>
+>>   
+>>   #ifdef __cplusplus
+>>   extern "C"
+>
+>
+> Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
 
