@@ -1,72 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nhMTR-0002uV-FF
-	for mharc-grub-devel@gnu.org; Wed, 20 Apr 2022 22:23:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50054)
+	id 1nhPJ1-0004cq-RN
+	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2022 01:24:40 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42576)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1nhMTO-0002mr-7o
- for grub-devel@gnu.org; Wed, 20 Apr 2022 22:23:10 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:62370)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1nhMTK-00066f-FR
- for grub-devel@gnu.org; Wed, 20 Apr 2022 22:23:09 -0400
-Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.16.1.2/8.16.1.2) with SMTP id 23KLbMM5019753
- for <grub-devel@gnu.org>; Thu, 21 Apr 2022 02:23:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : date : message-id : in-reply-to : references; s=corp-2021-07-09;
- bh=SW2GlWI0y8e+1ggnupabfbOTa5ewhuRNo4/uU8GLL0c=;
- b=eyRG3hqTEVP6g+9AQlXk0E6+6MIqSMVUMqm85R+9j5TJ7rYSZRSQOTgQMXh4nzJAGNkr
- dObIsPfoSzktuhpln1TxSlZBkxww1O+Dd8Fmre7+ZbXQqmZsORklY5F6WT/Lpif46Hl8
- feAlN8uYIKJB9EaiUGS0SgugDZc1p4j89TBM3R5yMlB+BmXO5SgILkqa+mdkHqEKdy6R
- 4MlWGaEozxDHts8FOvwehiamgF1rlOtDLlm6n0Z3TTYvlGlMJ3BsMlNdAVLByaKM3u0o
- bK1BIatsSOH1KDAxvWrNoVyFhB9L77FytO17+ZULb8hj8e4um6jJHt0EOgoKvt01hnfh 3Q== 
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
- by mx0b-00069f02.pphosted.com with ESMTP id 3ffmd1atuy-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 21 Apr 2022 02:23:01 +0000
-Received: from pps.filterd
- (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
- with SMTP id 23L26ASg002331
- for <grub-devel@gnu.org>; Thu, 21 Apr 2022 02:23:01 GMT
-Received: from pps.reinject (localhost [127.0.0.1])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com with ESMTP id
- 3ffm890jkx-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 21 Apr 2022 02:23:01 +0000
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 23L2JZkl035601
- for <grub-devel@gnu.org>; Thu, 21 Apr 2022 02:23:00 GMT
-Received: from localhost (dhcp-10-152-14-18.usdhcp.oraclecorp.com
- [10.152.14.18])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com with ESMTP id
- 3ffm890jkh-1; Thu, 21 Apr 2022 02:23:00 +0000
-From: Alec Brown <alec.r.brown@oracle.com>
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPIz-0004at-RU
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 01:24:37 -0400
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634]:41653)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nhPIx-0005bm-SJ
+ for grub-devel@gnu.org; Thu, 21 Apr 2022 01:24:37 -0400
+Received: by mail-pl1-x634.google.com with SMTP id s14so3808278plk.8
+ for <grub-devel@gnu.org>; Wed, 20 Apr 2022 22:24:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=RP9fNsfvj/O0dcBLHU0ZtDxJ0xLBh29dhOU41+O+tCk=;
+ b=f++awW+l1VG3rQTirekRqUmaFkRHoeaDRHQ79ibtUQoa/r1OF2nRQdFaHZfyVbeN+L
+ a8xP2M+bGU6ANFTQs5C5LyR2PelrxqpYvEy43zlE45nrDT4Me+h7reuhUYYf6K0Hz4/V
+ Kc9lbLhlgs41RXR5qo6fxi/OOPFgqgy5fS8LU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=RP9fNsfvj/O0dcBLHU0ZtDxJ0xLBh29dhOU41+O+tCk=;
+ b=GJ+gEQRRwNigvYkYYOuHY50NfwyljfBPX2ftA7JclS5r6LhiQ9U2yOzgANgsDqBmK9
+ xCrWVdjMSO7LKHqUqscrmai05H/v3euF3YfzrZ0VlU/Ar7Vsk1NxbeBSIZush+FOrA36
+ 0VOqB+WOXonpgo4lW7X91ZyRQcQ5vVmp6Un015QW+1UbXv9qdzuGezGqnf8opXgTX5GZ
+ hGwEdU2rmeXWImHq9JBAzXGj6mqeJqZ5d217ePwfYg7K2aWUCSPlJ5rL4WupJIvl7MpL
+ DnWFoNoChKeDkB0pYGOUsa0nMT8IeYDzAQt+YKpaukjiBBI97/hYzr+lnieW0RGs3+fy
+ uLbg==
+X-Gm-Message-State: AOAM531KHic6YWNEUlliBtmJrJrx8SvYGeQhnMHEJoCYxSzcpew3+SzK
+ 9DUcJ2+FrtnA0HAbsOscvB9heXXSimNdLQ==
+X-Google-Smtp-Source: ABdhPJykKim5ixZdvePJ8PL+8q8fQBu4glzXdz0EjW0pLUidfO2BOIcFfqoXXX6yjlS3ajee3iw47A==
+X-Received: by 2002:a17:902:f605:b0:14f:5d75:4fb0 with SMTP id
+ n5-20020a170902f60500b0014f5d754fb0mr24077662plg.101.1650518673872; 
+ Wed, 20 Apr 2022 22:24:33 -0700 (PDT)
+Received: from localhost ([2001:4479:e000:e400:4260:be14:52a8:8c94])
+ by smtp.gmail.com with ESMTPSA id
+ r19-20020a17090b051300b001cd4989ff5esm1055654pjz.37.2022.04.20.22.24.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 20 Apr 2022 22:24:33 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, darren.kenny@oracle.com, alec.r.brown@oracle.com
-Subject: [PATCH v3 1/5] grub-core/loader/i386/bsdXX.c: Avoid downcasting (char
- *) to (Elf_Shdr *)
-Date: Wed, 20 Apr 2022 22:23:13 -0400
-Message-Id: <1650507797-12137-2-git-send-email-alec.r.brown@oracle.com>
-X-Mailer: git-send-email 1.8.3.1
-In-Reply-To: <1650507797-12137-1-git-send-email-alec.r.brown@oracle.com>
-References: <1650507797-12137-1-git-send-email-alec.r.brown@oracle.com>
-X-Proofpoint-ORIG-GUID: w-dxGA-o0mtkLBu__tQVGp1poOcJQqh5
-X-Proofpoint-GUID: w-dxGA-o0mtkLBu__tQVGp1poOcJQqh5
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=alec.r.brown@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Cc: leif@nuviainc.com, stefanb@linux.ibm.com, ps@pks.im, dkiper@net-space.pl,
+ Daniel Axtens <dja@axtens.net>
+Subject: [PATCH v3 00/15] Dynamic allocation of memory regions and IBM vTPM v2
+Date: Thu, 21 Apr 2022 15:24:12 +1000
+Message-Id: <20220421052427.1389987-1-dja@axtens.net>
+X-Mailer: git-send-email 2.32.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x634.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -80,226 +71,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2022 02:23:10 -0000
+X-List-Received-Date: Thu, 21 Apr 2022 05:24:38 -0000
 
-In bsdXX.c, a couple of untrusted loop bound and untrusted allocation size bugs
-were flagged by Coverity in the functions grub_openbsd_find_ramdisk() and
-grub_freebsd_load_elfmodule(). These bugs were flagged by coverity because the
-variable shdr was downcasting from a char pointer to an Elf_Shdr pointer
-whenever it was used to set the base value in for loops. To avoid this, we need
-to set shdr as an Elf_Shdr pointer where it is initialized.
+Hi,
 
-In the function read_headers(), the function is reading elf section header data
-from a file and passing it to the variable shdr as data for a char pointer. If
-we switch the type of shdr to an Elf_Shdr pointer in read_headers() as well as
-other functions, then we won't need to downcast to an Elf_Shdr pointer and won't
-have to worry about tainted data later in the code.
+This is a small update to v2
+(https://lists.gnu.org/archive/html/grub-devel/2022-03/msg00242.html)
 
-Fixes: CID 314018
-Fixes: CID 314030
-Fixes: CID 314031
-Fixes: CID 314039
+Changes since v2:
 
-Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
----
- grub-core/loader/i386/bsdXX.c | 66 +++++++++++++++--------------------
- 1 file changed, 28 insertions(+), 38 deletions(-)
+ - A fix to patch 11 that does IBM CAS, as it turns out my old approach
+   caused some more extreme configurations to fail to boot. Oops.
+ - Code style fixes (tabs vs spaces).
+ - Add Daniel's R-Bs.
 
-diff --git a/grub-core/loader/i386/bsdXX.c b/grub-core/loader/i386/bsdXX.c
-index e4f4aa365..6946cecbb 100644
---- a/grub-core/loader/i386/bsdXX.c
-+++ b/grub-core/loader/i386/bsdXX.c
-@@ -24,7 +24,7 @@ load (grub_file_t file, const char *filename, void *where, grub_off_t off, grub_
- }
- 
- static inline grub_err_t
--read_headers (grub_file_t file, const char *filename, Elf_Ehdr *e, char **shdr)
-+read_headers (grub_file_t file, const char *filename, Elf_Ehdr *e, Elf_Shdr **shdr)
- {
-  if (grub_file_seek (file, 0) == (grub_off_t) -1)
-     return grub_errno;
-@@ -78,7 +78,7 @@ SUFFIX (grub_freebsd_load_elfmodule_obj) (struct grub_relocator *relocator,
- {
-   Elf_Ehdr e;
-   Elf_Shdr *s;
--  char *shdr = 0;
-+  Elf_Shdr *shdr = NULL;
-   grub_addr_t curload, module;
-   grub_err_t err;
-   grub_size_t chunk_size = 0;
-@@ -90,9 +90,8 @@ SUFFIX (grub_freebsd_load_elfmodule_obj) (struct grub_relocator *relocator,
-   if (err)
-     goto out;
- 
--  for (s = (Elf_Shdr *) shdr; s < (Elf_Shdr *) ((char *) shdr
--						+ e.e_shnum * e.e_shentsize);
--       s = (Elf_Shdr *) ((char *) s + e.e_shentsize))
-+  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
-+       s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
-     {
-       if (s->sh_size == 0)
- 	continue;
-@@ -113,9 +112,8 @@ SUFFIX (grub_freebsd_load_elfmodule_obj) (struct grub_relocator *relocator,
-     chunk_src = get_virtual_current_address (ch);
-   }
- 
--  for (s = (Elf_Shdr *) shdr; s < (Elf_Shdr *) ((char *) shdr
--						+ e.e_shnum * e.e_shentsize);
--       s = (Elf_Shdr *) ((char *) s + e.e_shentsize))
-+  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
-+       s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
-     {
-       if (s->sh_size == 0)
- 	continue;
-@@ -173,7 +171,7 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
- {
-   Elf_Ehdr e;
-   Elf_Shdr *s;
--  char *shdr = 0;
-+  Elf_Shdr *shdr = NULL;
-   grub_addr_t curload, module;
-   grub_err_t err;
-   grub_size_t chunk_size = 0;
-@@ -185,9 +183,8 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
-   if (err)
-     goto out;
- 
--  for (s = (Elf_Shdr *) shdr; s < (Elf_Shdr *) ((char *) shdr
--						+ e.e_shnum * e.e_shentsize);
--       s = (Elf_Shdr *) ((char *) s + e.e_shentsize))
-+  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
-+       s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
-     {
-       if (s->sh_size == 0)
- 	continue;
-@@ -214,9 +211,8 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
-     chunk_src = get_virtual_current_address (ch);
-   }
- 
--  for (s = (Elf_Shdr *) shdr; s < (Elf_Shdr *) ((char *) shdr
--						+ e.e_shnum * e.e_shentsize);
--       s = (Elf_Shdr *) ((char *) s + e.e_shentsize))
-+  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
-+       s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
-     {
-       if (s->sh_size == 0)
- 	continue;
-@@ -285,7 +281,7 @@ SUFFIX (grub_freebsd_load_elf_meta) (struct grub_relocator *relocator,
-   grub_err_t err;
-   Elf_Ehdr e;
-   Elf_Shdr *s;
--  char *shdr = 0;
-+  Elf_Shdr *shdr = NULL;
-   unsigned symoff, stroff, symsize, strsize;
-   grub_freebsd_addr_t symstart, symend, symentsize, dynamic;
-   Elf_Sym *sym;
-@@ -306,13 +302,11 @@ SUFFIX (grub_freebsd_load_elf_meta) (struct grub_relocator *relocator,
-   if (err)
-     goto out;
- 
--  for (s = (Elf_Shdr *) shdr; s < (Elf_Shdr *) (shdr
--						+ e.e_shnum * e.e_shentsize);
--       s = (Elf_Shdr *) ((char *) s + e.e_shentsize))
-+  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
-+       s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
-       if (s->sh_type == SHT_SYMTAB)
- 	break;
--  if (s >= (Elf_Shdr *) ((char *) shdr
--			+ e.e_shnum * e.e_shentsize))
-+  if (s >= (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize))
-     {
-       err = grub_error (GRUB_ERR_BAD_OS, N_("no symbol table"));
-       goto out;
-@@ -320,7 +314,7 @@ SUFFIX (grub_freebsd_load_elf_meta) (struct grub_relocator *relocator,
-   symoff = s->sh_offset;
-   symsize = s->sh_size;
-   symentsize = s->sh_entsize;
--  s = (Elf_Shdr *) (shdr + e.e_shentsize * s->sh_link);
-+  s = (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shentsize * s->sh_link);
-   stroff = s->sh_offset;
-   strsize = s->sh_size;
- 
-@@ -427,7 +421,7 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
-   grub_err_t err;
-   Elf_Ehdr e;
-   Elf_Shdr *s, *symsh, *strsh;
--  char *shdr = NULL;
-+  Elf_Shdr *shdr = NULL;
-   unsigned symsize, strsize;
-   void *sym_chunk;
-   grub_uint8_t *curload;
-@@ -443,20 +437,18 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
-       return grub_errno;
-     }
- 
--  for (s = (Elf_Shdr *) shdr; s < (Elf_Shdr *) (shdr
--						+ e.e_shnum * e.e_shentsize);
--       s = (Elf_Shdr *) ((char *) s + e.e_shentsize))
-+  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
-+       s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
-       if (s->sh_type == SHT_SYMTAB)
- 	break;
--  if (s >= (Elf_Shdr *) ((char *) shdr
--			+ e.e_shnum * e.e_shentsize))
-+  if (s >= (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize))
-     {
-       grub_free (shdr);
-       return GRUB_ERR_NONE;
-     }
-   symsize = s->sh_size;
-   symsh = s;
--  s = (Elf_Shdr *) (shdr + e.e_shentsize * s->sh_link);
-+  s = (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shentsize * s->sh_link);
-   strsize = s->sh_size;
-   strsh = s;
- 
-@@ -490,9 +482,8 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
- 
-   curload += sizeof (e);
- 
--  for (s = (Elf_Shdr *) shdr; s < (Elf_Shdr *) (shdr
--						+ e.e_shnum * e.e_shentsize);
--       s = (Elf_Shdr *) ((char *) s + e.e_shentsize))
-+  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
-+       s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
-     {
-       Elf_Shdr *s2;
-       s2 = (Elf_Shdr *) curload;
-@@ -565,7 +556,7 @@ SUFFIX(grub_openbsd_find_ramdisk) (grub_file_t file,
-     grub_err_t err;
-     Elf_Ehdr e;
-     Elf_Shdr *s;
--    char *shdr = NULL;
-+    Elf_Shdr *shdr = NULL;
- 
-     err = read_headers (file, filename, &e, &shdr);
-     if (err)
-@@ -574,12 +565,11 @@ SUFFIX(grub_openbsd_find_ramdisk) (grub_file_t file,
- 	return err;
-       }
- 
--    for (s = (Elf_Shdr *) shdr; s < (Elf_Shdr *) (shdr
--						  + e.e_shnum * e.e_shentsize);
--	 s = (Elf_Shdr *) ((char *) s + e.e_shentsize))
-+    for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
-+	 s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
-       if (s->sh_type == SHT_SYMTAB)
- 	break;
--    if (s >= (Elf_Shdr *) ((char *) shdr + e.e_shnum * e.e_shentsize))
-+    if (s >= (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize))
-       {
- 	grub_free (shdr);
- 	return GRUB_ERR_NONE;
-@@ -589,7 +579,7 @@ SUFFIX(grub_openbsd_find_ramdisk) (grub_file_t file,
-     symentsize = s->sh_entsize;
-     symoff = s->sh_offset;
- 
--    s = (Elf_Shdr *) (shdr + e.e_shentsize * s->sh_link);
-+    s = (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shentsize * s->sh_link);
-     stroff = s->sh_offset;
-     strsize = s->sh_size;
-     grub_free (shdr);
+This series is also available on github.com/daxtens/grub branch
+memrework+vtpm-202204
+
+The v2 cover letter:
+
+This is, at long last, an updated version of my series extending Patrick's
+dynamic memory regions to ieee1275.
+
+Noteworthy changes:
+
+ - reworked debug prints as grub_dprintfs. Folded the ieee1275 ones into the
+   ieee1275 patches.
+
+ - reworked the ieee1275 runtime memory claiming to be more resilient and better
+   documented.
+
+ - fixed comment style and hopefully addressed all other change requests.
+
+ - grub will now try asking for contiguous memory and then, if that fails, for
+   discontiguous memory - in case region merging with the discontiguous memory
+   is sufficient to allow the eventual allocation to succeed.
+
+ - The ieee1275 code agressively rounds up the size of the region for a dynamic
+   allocation - it will now retry with a more precise size if the larger
+   allocation fails.
+
+The memtool module is included as an RFC only and will require more work, as
+discussed in the patch.
+
+I've also included Stefan's vTPM patch - Stefan kindly tested that his patch
+worked with my memory rework series. I have added his tested-by to relevant
+Power-specific patches only.
+
+Kind regards,
+Daniel
+
+Daniel Axtens (8):
+  grub-shell: only pass SeaBIOS fw_opt in for x86 BIOS platforms
+  mm: assert that we preserve header vs region alignment
+  mm: when adding a region, merge with region after as well as before
+  mm: debug support for region operations
+  ieee1275: request memory with ibm,client-architecture-support
+  ieee1275: drop len -= 1 quirk in heap_init
+  ieee1275: support runtime memory claiming
+  [RFC] Add memtool module with memory allocation stress-test
+
+Patrick Steinhardt (6):
+  mm: Drop unused unloading of modules on OOM
+  mm: Allow dynamically requesting additional memory regions
+  efi: mm: Always request a fixed number of pages on init
+  efi: mm: Extract function to add memory regions
+  efi: mm: Pass up errors from `add_memory_regions ()`
+  efi: mm: Implement runtime addition of pages
+
+Stefan Berger (1):
+  ibmvtpm: Add support for trusted boot using a vTPM 2.0
+
+ docs/grub-dev.texi                    |   7 +-
+ docs/grub.texi                        |   3 +-
+ grub-core/Makefile.core.def           |  12 +
+ grub-core/commands/ieee1275/ibmvtpm.c | 152 ++++++++++
+ grub-core/commands/memtools.c         | 155 ++++++++++
+ grub-core/kern/dl.c                   |  20 --
+ grub-core/kern/efi/mm.c               |  83 +++---
+ grub-core/kern/ieee1275/cmain.c       |   3 +
+ grub-core/kern/ieee1275/init.c        | 410 +++++++++++++++++++++++++-
+ grub-core/kern/mm.c                   | 178 +++++++----
+ include/grub/dl.h                     |   1 -
+ include/grub/ieee1275/ieee1275.h      |  11 +
+ include/grub/mm.h                     |  16 +
+ include/grub/mm_private.h             |  23 ++
+ tests/util/grub-shell.in              |   6 +-
+ 15 files changed, 942 insertions(+), 138 deletions(-)
+ create mode 100644 grub-core/commands/ieee1275/ibmvtpm.c
+ create mode 100644 grub-core/commands/memtools.c
+
 -- 
-2.27.0
+2.32.0
 
 
