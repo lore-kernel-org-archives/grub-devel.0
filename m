@@ -1,63 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nlWpj-0006yh-8f
-	for mharc-grub-devel@gnu.org; Mon, 02 May 2022 10:15:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48336)
+	id 1nljuP-0008Q0-C8
+	for mharc-grub-devel@gnu.org; Tue, 03 May 2022 00:13:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57456)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1nlWph-0006yY-BE
- for grub-devel@gnu.org; Mon, 02 May 2022 10:15:25 -0400
-Received: from mail.efficios.com ([167.114.26.124]:58848)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1nlWpf-0007qa-BX
- for grub-devel@gnu.org; Mon, 02 May 2022 10:15:24 -0400
-Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id B57B72569B5;
- Mon,  2 May 2022 10:15:19 -0400 (EDT)
-Received: from mail.efficios.com ([127.0.0.1])
- by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id fY118G5JIiNP; Mon,  2 May 2022 10:15:19 -0400 (EDT)
-Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 588C9256659;
- Mon,  2 May 2022 10:15:19 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 588C9256659
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=default; t=1651500919;
- bh=mT1t+c8D3Q1foUzDcVTNNKdNzWH+3BXxOb9nLNOusbo=;
- h=From:To:Date:Message-Id:MIME-Version;
- b=AOkR0qLk99gBw8iw+wHrKD/WM0m7RA7dRXxv/7wiyghjv++5tzgZt3Jt6JpQptKs8
- Hp/+rnFQR64Xl6SNhRy0DDTcvoEkJLZc+IMD2mLK+bDAvPH8Jq+WMMWorML8InFsTV
- TRVkAhPs1U8dLrJaauPXpKeSZa7lgFTQ28HdziQw+Hugd3fQP/Rg/yRxU0NIXr6O0d
- TCxK6xv1iBfxKLxFVhEutZnF0d6ReC3wuUYii1WzT5g78GRtMwAaZiZS8RQOhO7qk8
- 9EiJA/60qVKwztJHYc0udehN6twgnOUP0KHwoXA/uNm3uvzcGW8EtprrFxx4i/Xla8
- IXuNXYDH9+k2g==
-X-Virus-Scanned: amavisd-new at efficios.com
-Received: from mail.efficios.com ([127.0.0.1])
- by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id bdfODVkq2khk; Mon,  2 May 2022 10:15:19 -0400 (EDT)
-Received: from thinkos.etherlink (192-222-188-69.qc.cable.ebox.net
- [192.222.188.69])
- by mail.efficios.com (Postfix) with ESMTPSA id 3D64D256B8B;
- Mon,  2 May 2022 10:15:19 -0400 (EDT)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
- Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Subject: [PATCH] grub-mkconfig linux: Fix quadratic algorithm for sorting menu
- items
-Date: Mon,  2 May 2022 10:14:54 -0400
-Message-Id: <20220502141454.706429-1-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.30.2
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1nljuL-0008Po-5q
+ for grub-devel@gnu.org; Tue, 03 May 2022 00:13:05 -0400
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335]:40769)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1nljuJ-0003fX-Dg
+ for grub-devel@gnu.org; Tue, 03 May 2022 00:13:04 -0400
+Received: by mail-wm1-x335.google.com with SMTP id
+ v64-20020a1cac43000000b0038cfd1b3a6dso606204wme.5
+ for <grub-devel@gnu.org>; Mon, 02 May 2022 21:13:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=date:from:to:subject:message-id:mail-followup-to:mime-version
+ :content-disposition;
+ bh=kTGJtRHfS4YTZUwAhRmZ1NpNXJobgudi/3VNqBqIXEM=;
+ b=DFcEWLvfVQ5BF4AJtNGEuBiraVXrAb+/RgUGM1Ooby/+A/cBs1Ks1gkGnSwTpp2fGg
+ HSe+pxF5CnRDN3K2fOrufEarchAL9mVFh+3+36N22x7TTBSOQwZ46o+Cnt0FqjVlp9D5
+ +ZLW1rwwsgBtqbIJB3swCuXgy8Y6uA27aoFSR9hhHsm33g7GomAiLZ0ZoP/I31TkYohD
+ CANjucORTPIrQ4tsY/X8Y2+yzSAK6HSANtYYq8bbtdoDh5yc70Zs4cIiMe7wYDRrzlFy
+ rEEYHLWop0BbHOmE0AJUhk1M6qpVGdhpobllfYBt/r8TKElxFcGSpwZoGr4WMy6/0Ofw
+ 8VCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:subject:message-id:mail-followup-to
+ :mime-version:content-disposition;
+ bh=kTGJtRHfS4YTZUwAhRmZ1NpNXJobgudi/3VNqBqIXEM=;
+ b=HJ38fl7AZSFJSjDdquttAEx8HBJhb+1tZYBBFJyAxzfqtrQgrdo8VXVWwuSlwn3Qib
+ gnaOAPcahQ3uR+3jzISzCIJFHbGJOlpoZcbCPUIxEiacXdqvWrn/BNdcI0mLXToCEewA
+ 5+qWtRorDOiOD5KOPBgXXDxBkkaiXwp0gQSWyXlC/wWzuXp5vBGxS2JmeaF6Ki2+N2Yd
+ dkgkyGP+/6Cnxs7hpMI9HAt+YjP0mq+t38USYrYhgPVkaIIuFic+A7u3xpyJ5jUawOCx
+ 83syCdDitwjqgk97A9fzUI71Ezw0xRV61LmlgYuo53Z2XSwHroqwlqu1AeicOrBFgqlx
+ 9nHQ==
+X-Gm-Message-State: AOAM533lK94ZDvO3ZQK+11SXgD0v2kTj7yb9lfvFB0N4PBAhxl/HY7or
+ n2XReWrTMwU3rKa2hyI4fViSlx7u030=
+X-Google-Smtp-Source: ABdhPJz2glsU1wMndgPomR+31FGns6cqv9BTnTiMOdILdY7SxauUc3bRdekrx1XuZrHaqMuedBq9TA==
+X-Received: by 2002:a1c:f207:0:b0:38e:9aac:df41 with SMTP id
+ s7-20020a1cf207000000b0038e9aacdf41mr1581622wmc.14.1651551181015; 
+ Mon, 02 May 2022 21:13:01 -0700 (PDT)
+Received: from dj3ntoo (88.sub-72-109-207.myvzw.com. [72.109.207.88])
+ by smtp.gmail.com with ESMTPSA id
+ p14-20020adfaa0e000000b0020c5253d8f6sm8306944wrd.66.2022.05.02.21.12.59
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 02 May 2022 21:13:00 -0700 (PDT)
+Date: Mon, 2 May 2022 23:12:56 -0500
+From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH v3] util/grub.d/linux: Improve initramfs detection
+Message-ID: <YnCryLGrCVYFZt1v@dj3ntoo>
+Mail-Followup-To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=167.114.26.124;
- envelope-from=mathieu.desnoyers@efficios.com; helo=mail.efficios.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Received-SPF: pass client-ip=2a00:1450:4864:20::335;
+ envelope-from=xxc3ncoredxx@gmail.com; helo=mail-wm1-x335.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -71,119 +77,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 May 2022 14:15:25 -0000
+X-List-Received-Date: Tue, 03 May 2022 04:13:05 -0000
 
-The current implementation of the 10_linux script implements its menu
-items sorting in bash with a quadratic algorithm, calling "sed", "sort",
-head, and grep to compare versions between individual lines, which is
-annoyingly slow for kernel developers who can easily end up with 50-100
-kernels in /boot.
+Add detection for initramfs of the form *.img.old. For example, Gentoo's
+sys-kernel/genkernel installs it as initramfs-*.img and moves any
+existing one to initramfs-*.img.old.
 
-As an example, on a Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz, running:
+Apply the same scheme to initrd-*.img and initrd-*.gz files for
+consistency.
 
-  /usr/sbin/grub-mkconfig > /dev/null
-
-With 44 kernels in /boot, this command takes 10-15 seconds to complete.
-After this fix, the same command runs in 5 seconds.
-
-With 116 kernels in /boot, this command takes 40 seconds to complete.
-After this fix, the same command runs in 8 seconds.
-
-For reference, the quadratic algorithm here is:
-
-while [ "x$list" !=3D "x" ] ; do      <--- outer loop
-  linux=3D`version_find_latest $list`
-    version_find_latest()
-      for i in "$@" ; do            <--- inner loop
-        version_test_gt()
-          fork+exec sed
-            version_test_numeric()
-              version_sort
-                fork+exec sort
-              fork+exec head -n 1
-              fork+exec grep
-  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
-    tr
-    fgrep
-    tr
-
-So all commands executed under version_test_gt() are executed
-O(n^2) times where n is the number of kernel images in /boot.
-
-I notice that the same quadratic sorting is done for other supported
-OSes, so I suspect similar gains can be obtained there, but I limit the
-scope of this patch to Linux because this is the platform on which I can
-test.
-
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Signed-off-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
 ---
- util/grub-mkconfig_lib.in | 18 ++++++++++++++++++
- util/grub.d/10_linux.in   | 12 ++++++++----
- 2 files changed, 26 insertions(+), 4 deletions(-)
+v2 -> v3:
+- include initrd-* files in the commit message
+- fix indentation to follow existing
+- leave initramfs-genkernel-* on their own line
 
-diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-index 301d1ac22..f1a09f4c9 100644
---- a/util/grub-mkconfig_lib.in
-+++ b/util/grub-mkconfig_lib.in
-@@ -218,6 +218,24 @@ version_sort ()
-    esac
- }
-=20
-+version_reverse_sort ()
-+{
-+  case $version_reverse_sort_sort_has_v in
-+    yes)
-+      LC_ALL=3DC sort -r -V;;
-+    no)
-+      LC_ALL=3DC sort -r -n;;
-+    *)
-+      if sort -r -V </dev/null > /dev/null 2>&1; then
-+        version_reverse_sort_sort_has_v=3Dyes
-+        LC_ALL=3DC sort -r -V
-+      else
-+        version_reverse_sort_sort_has_v=3Dno
-+        LC_ALL=3DC sort -r -n
-+      fi;;
-+   esac
-+}
-+
- version_test_numeric ()
- {
-   version_test_numeric_a=3D"$1"
+v1 -> v2:
+- don't reorder the checks
+- include 20_linux_xen.in
+
+ util/grub.d/10_linux.in     | 6 ++++--
+ util/grub.d/20_linux_xen.in | 6 ++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index ca068038e..23d4bb741 100644
+index ca068038e..b4a4d6900 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
-@@ -195,9 +195,15 @@ title_correction_code=3D
- # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
- submenu_indentation=3D""
-=20
-+# Perform a reverse version sort on the entire list.
-+# Temporarily replace the '.old' suffix by ' 1' and append ' 2' for all
-+# other files to order the '.old' files after their non-old counterpart
-+# in reverse-sorted order.
-+
-+reverse_sorted_list=3D$(echo $list | tr ' ' '\n' | sed -e 's/$/ 2/' | se=
-d -e 's/.old 2/ 1/' | version_reverse_sort | sed 's/ 1$/.old/' | sed 's/ =
-2$//')
-+
- is_top_level=3Dtrue
--while [ "x$list" !=3D "x" ] ; do
--  linux=3D`version_find_latest $list`
-+for linux in $reverse_sorted_list; do
-   gettext_printf "Found linux image: %s\n" "$linux" >&2
-   basename=3D`basename $linux`
-   dirname=3D`dirname $linux`
-@@ -293,8 +299,6 @@ while [ "x$list" !=3D "x" ] ; do
-     linux_entry "${OS}" "${version}" recovery \
-                 "${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}"
-   fi
--
--  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
- done
-=20
- # If at least one kernel was found, then we need to
---=20
-2.30.2
+@@ -215,8 +215,10 @@ while [ "x$list" != "x" ] ; do
+   done
+ 
+   initrd_real=
+-  for i in "initrd.img-${version}" "initrd-${version}.img" "initrd-${version}.gz" \
+-	   "initrd-${version}" "initramfs-${version}.img" \
++  for i in "initrd.img-${version}" "initrd-${version}.img" \
++	   "initrd-${alt_version}.img.old" "initrd-${version}.gz" \
++	   "initrd-${alt_version}.gz.old" "initrd-${version}" \
++	   "initramfs-${version}.img" "initramfs-${alt_version}.img.old" \
+ 	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
+ 	   "initrd-${alt_version}" "initramfs-${alt_version}.img" \
+ 	   "initramfs-genkernel-${version}" \
+diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+index f45559ff8..51a983926 100644
+--- a/util/grub.d/20_linux_xen.in
++++ b/util/grub.d/20_linux_xen.in
+@@ -284,8 +284,10 @@ while [ "x${xen_list}" != "x" ] ; do
+ 	linux_root_device_thisversion="${LINUX_ROOT_DEVICE}"
+ 
+ 	initrd_real=
+-	for i in "initrd.img-${version}" "initrd-${version}.img" "initrd-${version}.gz" \
+-	   "initrd-${version}" "initramfs-${version}.img" \
++	for i in "initrd.img-${version}" "initrd-${version}.img" \
++	   "initrd-${alt_version}.img.old" "initrd-${version}.gz" \
++	   "initrd-${alt_version}.gz.old" "initrd-${version}" \
++	   "initramfs-${version}.img" "initramfs-${alt_version}.img.old" \
+ 	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
+ 	   "initrd-${alt_version}" "initramfs-${alt_version}.img" \
+ 	   "initramfs-genkernel-${version}" \
+-- 
+2.35.1
 
 
