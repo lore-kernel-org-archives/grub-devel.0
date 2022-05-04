@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nmMqq-0001P3-MG
-	for mharc-grub-devel@gnu.org; Wed, 04 May 2022 17:48:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39570)
+	id 1nmMxz-0003IA-Ol
+	for mharc-grub-devel@gnu.org; Wed, 04 May 2022 17:55:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40786)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nmMqp-0001Ok-5m
- for grub-devel@gnu.org; Wed, 04 May 2022 17:48:03 -0400
-Received: from mail-ua1-x92b.google.com ([2607:f8b0:4864:20::92b]:46668)
+ id 1nmMxx-0003Hp-Gl
+ for grub-devel@gnu.org; Wed, 04 May 2022 17:55:25 -0400
+Received: from mail-vs1-xe29.google.com ([2607:f8b0:4864:20::e29]:40464)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nmMqn-0005tG-1e
- for grub-devel@gnu.org; Wed, 04 May 2022 17:48:02 -0400
-Received: by mail-ua1-x92b.google.com with SMTP id x21so992399uan.13
- for <grub-devel@gnu.org>; Wed, 04 May 2022 14:48:00 -0700 (PDT)
+ id 1nmMxw-0007IU-1S
+ for grub-devel@gnu.org; Wed, 04 May 2022 17:55:25 -0400
+Received: by mail-vs1-xe29.google.com with SMTP id y74so2525211vsy.7
+ for <grub-devel@gnu.org>; Wed, 04 May 2022 14:55:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=GeD6wedvd1Lnn7HX4BmswG8jlZL0SX1Vcg6njvpwc/Q=;
- b=1XpxkmwmghAgBNeDNOug7wnzOTy+wrhHOH0mmcfnRS/WhAvxk/3emDP/749ncXbAa2
- ydnTK9sbhYuV9EdQeq0OupjlSWo8OgqmC9iVKeqnGb9r57eNHc+0d8DALS5YPBYD7xut
- I3NEb49DBUrmAORG6+SO5GRjCasN5gzjt3q7Mzppq7SD1hVcyl5tIBuDrObo6Xgk8oyl
- 4cYn67xhgd0qq9qvT3GoOrnfOyq1h81OMhfMfAKh3QQP6jjWAO8ZKuoaxIGMPQEDuv6o
- vd27a0PFbhmTjybXVPte1NKrM4rKhN7vmIeyuEzAt1lphsC0idubLX74KPBN5vpV8oWh
- Pslw==
+ bh=n1JoO/FM5QOzoe2p8w09ovlFTzvfKQ5gOnIv9flej/I=;
+ b=dTbzgW+koIcakMBuyt8SIC//Zu6gPctNvmNAPNbhwAQW7vG8CKUuL3E6vBNcn1S1Rq
+ RNiIxEEvCrmVSD3XIXy8Aee+GMcrrT8JCULl50mnS+upUsFpjOBRGFoHMZdCglx3Lf70
+ xs29VC1lTbsrIhkjmpvaL3L+5Lz5a05O05ST23E6ThP///QzQ/YE42b0/cloP/Ewk2NL
+ AlH3H3dTshxfEOc1DchzybZH/LGXZvA0vzTUpO3RKQc6P3LNijV1WzKKRvog6t6XSL0b
+ JqGVt/T3V+SilUsqfOMaNRPQKdYX6bjV6bewuH5ssEP3OQ2sk0loutJa7EULbzsqqTl1
+ OFjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=GeD6wedvd1Lnn7HX4BmswG8jlZL0SX1Vcg6njvpwc/Q=;
- b=1FY2GnE1m8sucWFAGbnjjPcVlP8BUk6s3xB7ZiRWoeOKn0p7n+vdBcgI4TlS3aQh9R
- /2tgTanHnmyDFuxFmrvMMrYw2rxdm3MQNsu7QHMDtLMt29PBXbH2bX/LzLtJspwn85sD
- WPltSKvvGmRKGZ4jytnKN7K1iGthCTQ9ATOLR/K9IYE0asvaKynOShD1rpAzYpMHVg1v
- IruGstKhn0eRIiDkH7ra/Nn+mJEjsJ7Wm5melz0ewOt0FNQkPPJVUuoelTkQvrreXfsP
- I0ViZ9v3Rcsi8hY7IRZ62GzSJC7y4Pk/xDcjLzF/08KrxBGOV8Li2GkoowRlm3gwVms4
- nG5A==
-X-Gm-Message-State: AOAM533I2I0MEJXCSHPDYsf59BB3IG9Mb7T+a7pLFpQsbUi58SkRvL7L
- rsT9HEiLVrmQZcgtGDnGIL0bEGPgd0zdpcaL
-X-Google-Smtp-Source: ABdhPJzwCb40EQ0DEf69fQVNaJMTcwF9K78LKTbiLhL0vSivtNBkxFDSOzCmrGIbsX29iCILLmK7xw==
-X-Received: by 2002:ab0:70d7:0:b0:359:f05c:38bb with SMTP id
- r23-20020ab070d7000000b00359f05c38bbmr7303258ual.76.1651700879838; 
- Wed, 04 May 2022 14:47:59 -0700 (PDT)
+ bh=n1JoO/FM5QOzoe2p8w09ovlFTzvfKQ5gOnIv9flej/I=;
+ b=q96YdaMRUIAI/t3YvcJBsFGpC8g5A/oA4JVjO28bhuKE8Sl/WPsGS98rXm2y30RCq2
+ p4nGksVYB1bkCVxvJqAyvjW/I+O9hOvASoWJuF5K/l7sWMr01tBZldLmJdYrh5C5FI4p
+ ZfNfU0kCaPL0nM2/8W1tB2Kpw+dVUmfrwK0WuIWO03o24boj4BKA/GtsBFg1WMBPu9CW
+ ql518Vy+XRjKNPUxCFjFtV6epJyBkWMTXD+oH6vNj6MBWDeEZJX+tv48NuVpHG32WKBv
+ xJcgqVwXWFZPqVtKRBCAHLfeBfoe2aQqSZuJBjdcX0JGuDiVwCm/1m5zO/Y88oXIa2uQ
+ h9SQ==
+X-Gm-Message-State: AOAM530cg5u78uTd/ZDzVnzWybq3Qezm9nP+RtIOfI9WvBLoDE9DPe3E
+ m9Q8pD6huan6mXOh/LavjVGfFRfdiVe8jU0l
+X-Google-Smtp-Source: ABdhPJyTDwsuxQCR8bQ+zY966b/eOjZhiBWhtllkNcIndXRo9cQDLZj4WN5oBrdSi0fgn8/wgqL0tw==
+X-Received: by 2002:a67:fe17:0:b0:32c:e77e:c3b4 with SMTP id
+ l23-20020a67fe17000000b0032ce77ec3b4mr7299155vsr.11.1651701322966; 
+ Wed, 04 May 2022 14:55:22 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- 194-20020a1f17cb000000b0034e6f1fd053sm1706051vkx.29.2022.05.04.14.47.58
+ o8-20020ab06048000000b003605c1e61dfsm4981ual.0.2022.05.04.14.55.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 04 May 2022 14:47:59 -0700 (PDT)
-Date: Wed, 4 May 2022 16:47:08 -0500
+ Wed, 04 May 2022 14:55:22 -0700 (PDT)
+Date: Wed, 4 May 2022 16:55:09 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v2 3/3] grub-core/kern/disk.c: handle LUKS2 devices
-Message-ID: <20220504164708.5322406a@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220329103158.4096409-4-pierre-louis.bonicoli@libregerbil.fr>
+Subject: Re: [PATCH v2 2/3] commands/probe: improve support of LUKS2 devices
+Message-ID: <20220504165509.469cb189@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220329103158.4096409-3-pierre-louis.bonicoli@libregerbil.fr>
 References: <20220329103158.4096409-1-pierre-louis.bonicoli@libregerbil.fr>
- <20220329103158.4096409-4-pierre-louis.bonicoli@libregerbil.fr>
+ <20220329103158.4096409-3-pierre-louis.bonicoli@libregerbil.fr>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::92b;
- envelope-from=development@efficientek.com; helo=mail-ua1-x92b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e29;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe29.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,19 +80,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 May 2022 21:48:03 -0000
+X-List-Received-Date: Wed, 04 May 2022 21:55:25 -0000
 
-On Tue, 29 Mar 2022 12:31:58 +0200
+On Tue, 29 Mar 2022 12:31:57 +0200
 Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr> wrote:
 
-> Unlike LUKS1, the sector size of LUKS2 devices isn't hardcoded.
-> 
-> Regarding the probe command, the following values of --target switch
-> are affected: abstraction, arc_hints, baremetal_hints, bios_hints,
-> cryptodisk_uuid, drive, efi_hints, hints_string, ieee1275_hints,
-> zero_check.
-> 
-> For example using the --target=drive option:
+> The --target=drive option of the probe command doesn't handle LUKS2
+> devices:
 > 
 >   # dd if=/dev/zero of=data count=10 bs=1M
 >   # losetup --show -f data
@@ -104,94 +98,36 @@ Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr> wrote:
 >   No usable token is available.
 >   Key slot 0 unlocked.
 >   Command successful.
->   # grub-probe --device /dev/mapper/test --target=cryptodisk_uuid
->   grub-probe: error: disk `cryptouuid/f353c0f04a6a4c08bc53a0896130910f' not found.
+>   # grub-probe --device /dev/mapper/test --target=drive
+>   (hostdisk//dev/mapper/test)
 > 
 > The updated output:
 > 
->   # grub-probe --device /dev/mapper/test --target=cryptodisk_uuid
->   f353c0f04a6a4c08bc53a0896130910f
+>   # grub-probe --device /dev/mapper/test --target=drive
+>   (cryptouuid/be6f4e00637148a9a40453fe9cb7f0a5)
 > ---
->  grub-core/kern/disk.c               | 4 +++-
 >  grub-core/osdep/devmapper/getroot.c | 3 ++-
->  2 files changed, 5 insertions(+), 2 deletions(-)
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
-> index 3a42c007b..fa3177bf0 100644
-> --- a/grub-core/kern/disk.c
-> +++ b/grub-core/kern/disk.c
-> @@ -237,8 +237,10 @@ grub_disk_open (const char *name)
->  		  name);
->        goto fail;
->      }
-> -  if (disk->log_sector_size > GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS
-> +  if ((disk->log_sector_size > GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS
->        || disk->log_sector_size < GRUB_DISK_SECTOR_BITS)
-> +      /* log_sector_size is unset for LUKS2 and that's ok */
-> +      && !(disk->log_sector_size == 0 && dev->id == GRUB_DISK_DEVICE_CRYPTODISK_ID))
-
-I don't really like this, but it gets the job done and is a work-around
-for a peculiarity of the LUKS2 backend. The cheat mount code for
-cryptodisk does only calls scan() and not recover_key(). For LUKS1 scan
-will return a grub_cryptodisk_t with log_sector_size set, but LUKS2
-will not. This is because for LUKS1 the log_sector_size is constant
-(LUKS1 also sets most of the other properties of the cryptodisk device,
-like crypto algorithm, because they are in the binary header). However,
-for LUKS2 the sector size (along with other properties) is in the json
-header, which isn't getting parsed in scan(). 
-
-For single segment LUKS2 containers, scan() could get the sector size
-from the json segment object. The LUKS2 spec says that normal LUKS2
-devices are single segment[1], so this should work in the the cases the
-care about (currently). scan() would not be able to fill in the other
-properties, like crypto algorithm, because that depends on the keyslot
-used, which needs key recovery to be determined. To avoid parsing the
-json data twice, once in scan() and once in recover_key(), which should
-be avoided, the parsed json object could be put in the grub_cryptodisk_t
-in scan(), and used and freed in recover_key(). We'd probably also want
-to add a way for grub_cryptodisk_t objects to get cleaned up by the
-backend using them, so that the json object could be freed even if
-recover_key() is never called.
-
-I think the above is the real fix, a moderate amount more work, and not
-something I'd expect Pierre-Louis to take up. So if we're not going to
-do this to get this functionality to work, we'll need a hack to get it
-working. However, I'd prefer a different one.
-
-I've not tested this, but it seems to me that we can set the
-log_sector_size field to GRUB_DISK_SECTOR_BITS _if_ it equals zero in
-grub_cryptodisk_cheat_insert(). This limits the hack to only GRUB
-host/user-space code.
-
-[1] https://fossies.org/linux/cryptsetup/docs/on-disk-format-luks2.pdf,
-section 3.3
-
->      {
->        grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
->  		  "sector sizes of %d bytes aren't supported yet",
 > diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
-> index 96781714c..4f51c113c 100644
+> index 9ba5c9865..96781714c 100644
 > --- a/grub-core/osdep/devmapper/getroot.c
 > +++ b/grub-core/osdep/devmapper/getroot.c
-> @@ -180,7 +180,8 @@ grub_util_pull_devmapper (const char *os_dev)
->  	  grub_util_pull_device (subdev);
->  	}
+> @@ -138,7 +138,8 @@ grub_util_get_dm_abstraction (const char *os_dev)
+>        grub_free (uuid);
+>        return GRUB_DEV_ABSTRACTION_LVM;
 >      }
-> -  if (uuid && strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
-> +  if (uuid && (strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
+> -  if (strncmp (uuid, "CRYPT-LUKS1-", 12) == 0)
+> +  if (strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
 > +      || strncmp (uuid, "CRYPT-LUKS2-", sizeof ("CRYPT-LUKS2-") - 1) == 0)
 
-It seems better to me to not add another strncmp, but to only check for
-the prefix "CRYPT-LUKS". This way when LUKS3 comes out next decade we
-won't have to add another strncmp here.
+I like using the sizeof() instead of a literal. And as mentioned in
+comments on patch #3, it seems better to me to not add another strncmp,
+but to only check for the prefix "CRYPT-LUKS".
 
-If we do want to keep this, I'd like to see '||' aligned with the start
-of "strncmp" of the line above, even though it will push the line past
-80 chars by a few chars. At a minimum indent more than the line below.
-
->        && lastsubdev)
 >      {
->        char *grdev = grub_util_get_grub_dev (lastsubdev);
+>        grub_free (uuid);
+>        return GRUB_DEV_ABSTRACTION_LUKS;
 
 Glenn
 
