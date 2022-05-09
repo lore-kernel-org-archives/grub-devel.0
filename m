@@ -1,49 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1no9KQ-0004gM-RF
-	for mharc-grub-devel@gnu.org; Mon, 09 May 2022 15:45:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41076)
+	id 1no9yj-00051k-DH
+	for mharc-grub-devel@gnu.org; Mon, 09 May 2022 16:27:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47010)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefan@agner.ch>) id 1no9KO-0004f0-Gg
- for grub-devel@gnu.org; Mon, 09 May 2022 15:45:56 -0400
-Received: from mail.kmu-office.ch ([2a02:418:6a02::a2]:46024)
+ (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1no9yi-00051L-5J
+ for grub-devel@gnu.org; Mon, 09 May 2022 16:27:36 -0400
+Received: from jpoiret.xyz ([206.189.101.64]:58458)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefan@agner.ch>) id 1no9KL-0003Qu-Sm
- for grub-devel@gnu.org; Mon, 09 May 2022 15:45:56 -0400
-Received: from webmail.kmu-office.ch (unknown [IPv6:2a02:418:6a02::a3])
- by mail.kmu-office.ch (Postfix) with ESMTPSA id 3F71B5C3D3B;
- Mon,  9 May 2022 21:45:51 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=agner.ch; s=dkim;
- t=1652125551;
+ (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1no9yf-0000et-Qa
+ for grub-devel@gnu.org; Mon, 09 May 2022 16:27:35 -0400
+Received: from authenticated-user (jpoiret.xyz [206.189.101.64])
+ by jpoiret.xyz (Postfix) with ESMTPA id 73128184BF2;
+ Mon,  9 May 2022 20:27:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jpoiret.xyz; s=dkim;
+ t=1652128051;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=E5xwQ2+x3GG8ob/9UUjJ8Lm+EgEAe7oZq2HBPtcehLA=;
- b=0R91R3PCKYjVaqTvh+rS/J8Ht260juTygWtCB9n3M9XBNj8ZkYmAtZJzz7lB1aMJqHeLAt
- HiBWK8xUh9kMLw0+pwEcQNy/37+MntggFbSu4+ULwopIgyn57JvbZId06P7aqj8/70JUhR
- /yO4VS3PJWVqpUeCSEePXaNFElnQKVQ=
+ bh=/jr5kmAXT52yq5nlrJ7OexJT/n9XmeS23EOnx/S4MuM=;
+ b=apnz85X8DuLpM5VJ6rdxUOmk9xmsf3FWK92RRtDD11JZXvOt4gntsmjlcVmHPPm+x3mdj7
+ PuNYY1VuHkm8UledsV++cSqsiF7kYrc7+63QpaoVtXKsXpMjc9Gqq2vI9ooQ2gGToRWZNR
+ e5fND0c1nhTG22o+oB0rNq65UoHy5uVXQ9/0jT2WsbKBc+sLQgd+uuNO9sgLFfQqMvSuxJ
+ hDzUhFY7Avp4qYJ4hGflIq/lbo/q4dL1Dcn4F8lt8lWqLr4stQ430Dd9aQHhHP5yY5djUN
+ mfxvRSozLzk9JBTrTUrbUi39krjKUq1JSz+JhlzDoEQ5wEnd4VVWGrToHRAn9g==
+From: Josselin Poiret <dev@jpoiret.xyz>
+To: Glenn Washburn <development@efficientek.com>, Pierre-Louis Bonicoli
+ <pierre-louis.bonicoli@libregerbil.fr>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH v2 3/3] grub-core/kern/disk.c: handle LUKS2 devices
+In-Reply-To: <20220504164708.5322406a@crass-HP-ZBook-15-G2>
+References: <20220329103158.4096409-1-pierre-louis.bonicoli@libregerbil.fr>
+ <20220329103158.4096409-4-pierre-louis.bonicoli@libregerbil.fr>
+ <20220504164708.5322406a@crass-HP-ZBook-15-G2>
+Date: Mon, 09 May 2022 22:27:30 +0200
+Message-ID: <87ee12tpsd.fsf@jpoiret.xyz>
 MIME-Version: 1.0
-Date: Mon, 09 May 2022 21:45:51 +0200
-From: Stefan Agner <stefan@agner.ch>
-To: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Cc: leif@nuviainc.com, The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] efidisk: pass buffers with higher alignment
-In-Reply-To: <28588620-7141-eeaa-4fc7-a871143d1431@gmx.de>
-References: <a1f9fe773450de25258e1e3aa3d2625d85a929b9.1651758823.git.stefan@agner.ch>
- <28588620-7141-eeaa-4fc7-a871143d1431@gmx.de>
-User-Agent: Roundcube Webmail/1.4.9
-Message-ID: <a83accf3990296cb4bcd1bfbbb455ebc@agner.ch>
-X-Sender: stefan@agner.ch
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a02:418:6a02::a2; envelope-from=stefan@agner.ch;
- helo=mail.kmu-office.ch
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain
+Authentication-Results: jpoiret.xyz;
+ auth=pass smtp.auth=jpoiret@jpoiret.xyz smtp.mailfrom=dev@jpoiret.xyz
+X-Spamd-Bar: /
+Received-SPF: pass client-ip=206.189.101.64; envelope-from=dev@jpoiret.xyz;
+ helo=jpoiret.xyz
+X-Spam_score_int: 4
+X-Spam_score: 0.4
+X-Spam_bar: /
+X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FROM_SUSPICIOUS_NTLD=0.499,
+ PDS_OTHER_BAD_TLD=1.997, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -56,101 +60,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 May 2022 19:45:56 -0000
+X-List-Received-Date: Mon, 09 May 2022 20:27:36 -0000
 
-On 2022-05-09 21:19, Heinrich Schuchardt wrote:
-> On 5/5/22 15:54, Stefan Agner wrote:
->> Despite the UEFI specification saying "the requirement is that the
->> start address of a buffer must be evenly divisible by IoAlign with
->> no remainder.", it seems that a higher alignment requirement is
->> neecssary on some system (e.g. a Intel NUC system with NVMe SSD).
->> That particular system has IoAlign set to 2, and sometimes returns
->> status 7 when buffers with alignment of 2 are passed. Things seem
->> to work fine with buffers aligned to 4 bytes.
->>
->> It seems that IoAlign > 1 means 2 ^ IoAlign. There is also such a hint
->> in an example printed in the Driver Writer's Guide:
->> ScsiPassThruMode.IoAlign = 2; // Data must be alligned on 4-byte boundary
->>
->> Pass 2 ^ IoAlign aligned buffers to make sure GRUB2 works properly on
->> all systems.
->>
->> Note: The problem has only noticed with compressed squashfs. It seems
->> that ext4 (and presumably other file system drivers) pass buffers with
->> a higher alignment already.
->>
->> Signed-off-by: Stefan Agner <stefan@agner.ch>
->> ---
->>   grub-core/disk/efi/efidisk.c | 12 ++++++++++--
->>   1 file changed, 10 insertions(+), 2 deletions(-)
->>
->> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
->> index f077b5f55..0fc2f0826 100644
->> --- a/grub-core/disk/efi/efidisk.c
->> +++ b/grub-core/disk/efi/efidisk.c
->> @@ -553,8 +553,16 @@ grub_efidisk_readwrite (struct grub_disk *disk, grub_disk_addr_t sector,
->>     d = disk->data;
->>     bio = d->block_io;
->>
->> -  /* Set alignment to 1 if 0 specified */
->> -  io_align = bio->media->io_align ? bio->media->io_align : 1;
->> +  /*
->> +   * If IoAlign is > 1, it means alignment by 2^IoAlign
-> 
-> The UEFI specification unambiguously says:
-> 
-> "IoAlign must be a power of 2, and the requirement is that the start
-> address of a buffer must be evenly divisible by IoAlign with no remainder."
+Hello everyone,
 
-I know.
+Glenn Washburn <development@efficientek.com> writes:
 
-What are your thoughts about the comment in the UEFI Driver Writer's
-Guide?
+> I don't really like this, but it gets the job done and is a work-around
+> for a peculiarity of the LUKS2 backend. The cheat mount code for
+> cryptodisk does only calls scan() and not recover_key(). For LUKS1 scan
+> will return a grub_cryptodisk_t with log_sector_size set, but LUKS2
+> will not. This is because for LUKS1 the log_sector_size is constant
+> (LUKS1 also sets most of the other properties of the cryptodisk device,
+> like crypto algorithm, because they are in the binary header). However,
+> for LUKS2 the sector size (along with other properties) is in the json
+> header, which isn't getting parsed in scan(). 
+>
+> For single segment LUKS2 containers, scan() could get the sector size
+> from the json segment object. The LUKS2 spec says that normal LUKS2
+> devices are single segment[1], so this should work in the the cases the
+> care about (currently). scan() would not be able to fill in the other
+> properties, like crypto algorithm, because that depends on the keyslot
+> used, which needs key recovery to be determined. To avoid parsing the
+> json data twice, once in scan() and once in recover_key(), which should
+> be avoided, the parsed json object could be put in the grub_cryptodisk_t
+> in scan(), and used and freed in recover_key(). We'd probably also want
+> to add a way for grub_cryptodisk_t objects to get cleaned up by the
+> backend using them, so that the json object could be freed even if
+> recover_key() is never called.
+>
+> I think the above is the real fix, a moderate amount more work, and not
+> something I'd expect Pierre-Louis to take up. So if we're not going to
+> do this to get this functionality to work, we'll need a hack to get it
+> working. However, I'd prefer a different one.
+>
+> I've not tested this, but it seems to me that we can set the
+> log_sector_size field to GRUB_DISK_SECTOR_BITS _if_ it equals zero in
+> grub_cryptodisk_cheat_insert(). This limits the hack to only GRUB
+> host/user-space code.
 
-> 
-> For instance U-Boot will set this value to the sector size (typically
-> 512). As
-> 
->   0 == (int)(1 << 512)
-> 
-> with your code below you would set the alignment to 0 for U-Boot which
-> is obviously wrong.
+Regarding these last lines, it's also possible to directly ask dm for
+the actual sector size when cheatmounting, as well as the crypto
+algorithm, bypassing the whole issue of parsing the json and finding the
+right slot.  This is roughly what's done in patch 2 of [1], maybe this
+workaround would be more to your liking?
 
-Ugh I see. I wonder if there are other system which have such high
-alignment requirement. The systems I looked at had it set to 0 or 2.
+I've distributed this patch to several people that were having issues on
+GNU Guix and they've been happily using LUKS2 with GRUB with it.
 
-> There may be UEFI implementations that are broken. To support these you
-> might want to set the alignment value to the maximum of sector size and
-> media->io_align.
+[1] https://lists.gnu.org/archive/html/grub-devel/2021-12/msg00079.html
+(20211211122945.6326-1-dev@jpoiret.xyz)
 
-Hm, how can we detect those implementations?
-
-Maybe we could just add a work around for the number 2 (as this is what
-the drivers writing guide was claiming to cause an alignment of 4, and
-seems to be the actual problematic value in practice).
-
-It seems that multiple Intel system are affected, but also Hyper-V based
-virtual machines. This came up when we switched to GRUB2 with Home
-Assistant OS during rc phase.
-https://github.com/home-assistant/operating-system/issues/1830
-
---
-Stefan
-
-> 
-> Best regards
-> 
-> Heinrich
-> 
->> +   * Note: UEFI spec claims alignment by IoAlign. But there are systems
->> +   * with IoAlign=2 which return status 7 if 2 bytes aligned buffers are
->> +   * passed.
->> +   */
->> +  if (bio->media->io_align > 1)
->> +    io_align = 1 << bio->media->io_align;
->> +  else
->> +    io_align = 1;
->>     num_bytes = size << disk->log_sector_size;
->>
->>     if ((grub_addr_t) buf & (io_align - 1))
+Best,
+-- 
+Josselin Poiret
 
