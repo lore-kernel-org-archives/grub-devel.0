@@ -1,67 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1noOUV-0003EB-Hy
-	for mharc-grub-devel@gnu.org; Tue, 10 May 2022 07:57:23 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33476)
+	id 1noPR2-0008FC-FY
+	for mharc-grub-devel@gnu.org; Tue, 10 May 2022 08:57:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47216)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1noOUQ-0003Bn-Vs
- for grub-devel@gnu.org; Tue, 10 May 2022 07:57:19 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:59274)
+ (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
+ id 1noPQt-0008Dl-02
+ for grub-devel@gnu.org; Tue, 10 May 2022 08:57:44 -0400
+Received: from bedivere.hansenpartnership.com ([2607:fcd0:100:8a00::2]:39760)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1noOUO-0001v4-2P
- for grub-devel@gnu.org; Tue, 10 May 2022 07:57:17 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1652183834;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=u9EKTJ2Mt4P8XtQiD3gphi3H/3L5BF3PuP3X3Hi4v78=;
- b=TELxsr4hlMKsxFeBEu7rO541b66mQoF7qffn0Tn9lFKU9Ll5nXlKVfFtEtWKcXnjl+wv2C
- 9BsXjg31TGQ9XynBmvJlpc3FOEXtE/Zl+Ma5+AamjX8bs8ZjKWCoI97wpFsobfro3jZyDu
- N3+q3ybKc+54Ko81gHXyMue7Au+6HhY=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-269-gxYPrVhlNqyqyudoYbrhhA-1; Tue, 10 May 2022 07:57:10 -0400
-X-MC-Unique: gxYPrVhlNqyqyudoYbrhhA-1
-Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.rdu2.redhat.com
- [10.11.54.5])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 42A34395AFF4;
- Tue, 10 May 2022 11:57:10 +0000 (UTC)
-Received: from sirius.home.kraxel.org (unknown [10.39.195.194])
- by smtp.corp.redhat.com (Postfix) with ESMTPS id 93311815A;
- Tue, 10 May 2022 11:57:09 +0000 (UTC)
-Received: by sirius.home.kraxel.org (Postfix, from userid 1000)
- id 2845618000A3; Tue, 10 May 2022 13:57:08 +0200 (CEST)
-Date: Tue, 10 May 2022 13:57:08 +0200
-From: Gerd Hoffmann <kraxel@redhat.com>
-To: Glenn Washburn <development@efficientek.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH] efi: Set text-mode console resolution to maximum supported
-Message-ID: <20220510115708.s2sd6kxmb5mlexov@sirius.home.kraxel.org>
-References: <20220506094617.1258175-1-development@efficientek.com>
- <20220506103952.butnu2lrlkcx6kue@sirius.home.kraxel.org>
- <20220506195915.2d4f9de3@crass-HP-ZBook-15-G2>
+ (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
+ id 1noPQp-0005D8-GS
+ for grub-devel@gnu.org; Tue, 10 May 2022 08:57:41 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=hansenpartnership.com; s=20151216; t=1652187452;
+ bh=4WxC98Q/yM3YjeA1TrGGMz+CghuF/r0n+cXvWLkj2gc=;
+ h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+ b=hwj/E4Ksbk5r8zrWFFEKvFrym75Stt1u56u2xuu7MeKQ3yQnRImybxBlhk7UM7pHT
+ XK4sPmvPGQxYmYp8m3M1m8gbRFu20pSmOKbJGDFYNbBjbKaTMrTV4q39L4k4QzRgbd
+ snyNs+ET4t+n47sswkhVItKgTxFFQTHiKhP3N44o=
+Received: from localhost (localhost [127.0.0.1])
+ by bedivere.hansenpartnership.com (Postfix) with ESMTP id 9F0DB1286C68
+ for <grub-devel@gnu.org>; Tue, 10 May 2022 08:57:32 -0400 (EDT)
+Received: from bedivere.hansenpartnership.com ([127.0.0.1])
+ by localhost (bedivere.hansenpartnership.com [127.0.0.1]) (amavisd-new,
+ port 10024) with ESMTP id RA22vuzI9s_u for <grub-devel@gnu.org>;
+ Tue, 10 May 2022 08:57:32 -0400 (EDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=hansenpartnership.com; s=20151216; t=1652187452;
+ bh=4WxC98Q/yM3YjeA1TrGGMz+CghuF/r0n+cXvWLkj2gc=;
+ h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+ b=hwj/E4Ksbk5r8zrWFFEKvFrym75Stt1u56u2xuu7MeKQ3yQnRImybxBlhk7UM7pHT
+ XK4sPmvPGQxYmYp8m3M1m8gbRFu20pSmOKbJGDFYNbBjbKaTMrTV4q39L4k4QzRgbd
+ snyNs+ET4t+n47sswkhVItKgTxFFQTHiKhP3N44o=
+Received: from [IPv6:2601:5c4:4300:c551:a71:90ff:fec2:f05b] (unknown
+ [IPv6:2601:5c4:4300:c551:a71:90ff:fec2:f05b])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest
+ SHA256) (No client certificate requested)
+ by bedivere.hansenpartnership.com (Postfix) with ESMTPSA id 418431286C07
+ for <grub-devel@gnu.org>; Tue, 10 May 2022 08:57:32 -0400 (EDT)
+Message-ID: <e49f7eaf1732c3077cbcc36e20e6c7ec467d60d2.camel@HansenPartnership.com>
+Subject: Re: Can't find a solution to a failed secure boot kernel loading
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Tue, 10 May 2022 08:57:30 -0400
+In-Reply-To: <CAC9BVySvh2OaR4EFMLRBJaJWWaaPCpPXTkefX2xeT8_X5P0uYA@mail.gmail.com>
+References: <CAC9BVySvh2OaR4EFMLRBJaJWWaaPCpPXTkefX2xeT8_X5P0uYA@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.34.4 
 MIME-Version: 1.0
-In-Reply-To: <20220506195915.2d4f9de3@crass-HP-ZBook-15-G2>
-X-Scanned-By: MIMEDefang 2.79 on 10.11.54.5
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=kraxel@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=kraxel@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:fcd0:100:8a00::2;
+ envelope-from=James.Bottomley@HansenPartnership.com;
+ helo=bedivere.hansenpartnership.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -74,87 +71,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 May 2022 11:57:20 -0000
+X-List-Received-Date: Tue, 10 May 2022 12:57:44 -0000
 
-On Fri, May 06, 2022 at 07:59:15PM -0500, Glenn Washburn wrote:
-> Hi Gerd,
+On Tue, 2022-05-10 at 12:28 +0200, Łukasz Piątkowski wrote:
+> Hi everyone - I'm new here!
 > 
-> Thanks for taking a look at the patch.
+> Sorry for going with my problem directly to the grub-devel maling
+> list, but I'm pretty sure my problem is GRUB related. Still, I've
+> spent some hours trying to find a solution on the Internet and I
+> failed :( So, here it comes
+> - if anyone has time to explain my problem to a layman, it would be
+> awesome. Even better, if you can maybe answer here on stackoverflow,
+> where it can be easier to find, I believe (
+> https://unix.stackexchange.com/questions/701612/cant-load-self-signed-kernel-with-secure-boot-on-bad-shim-signature
+> ).
 > 
-> On Fri, 6 May 2022 12:39:52 +0200
-> Gerd Hoffmann <kraxel@redhat.com> wrote:
+> I'm running ubuntu with Secure Boot on. Everything works fine when I
+> use a kernel that comes packaged from cannonical. Still, I have
+> issues running a self-signed kernel (this is actually an externally
+> built kernel,
+
+Please can you clarify what you're doing, because the sbverify you show
+below isn't an externally built kernel, it must be an Ubuntu kernel to
+have an ubuntu signature on it, or is that ubuntu certificate one you
+created?
+
+Is your problem that this kernel with the dual signature won't boot
+even though the Ubuntu key should be in shim/mok, or that you have
+another kernel you didn't attach the sbverify output for that won't
+boot?
+
+James
+
+>  that I have verified and want to use for my own machine). I'm pretty
+> sure my signature with MOK key is OK (verification below), but still
+> when I try to boot the kernel from grub, after selecting the correct
+> entry, I get an error that reads "Loading ... error: bad shim
+> signature." I'm wrapping my head around it and can't find a solution.
+> Why, even though both kernels are signed with MOK keys, one of them
+> works and the other doesn't?
 > 
-> >   Hi,
-> > 
-> > > On some buggy EFI firmwares, GRUB is started with the console resolution
-> > > set to the maximum but the output console EFI object has the mode set as
-> > > 0, which is the minimum supported mode of 80x25 characters. This causes
-> > > strange behavior at the GRUB shell where output can fill the screen, but
-> > > the prompt is at line 80 in the middle of the screen.
-> > 
-> > This behavior might not be ideal, but it's clearly within the specs and
-> > not buggy.  What firmware do you talk about btw?
+> Here's info about kernel signatures:
 > 
-> I have only a cursory understanding of the spec and fairly new to EFI.
-> Could you elaborate on which spec(s) and where this behavior is
-> described? 
-
-Well, 80x25 is the only text mode which must be supported by the
-firmware.  Supporting larger modes is optional.
-
-I think the firmware is also free to choose the default text mode,
-and the implementations I've seen so far seem to be conservative
-and use 80x25 or 80x50 by default even in case the screen is larger.
-
-> Trying to make sense of your assertion, my inexperienced reading of
-> some relevant (but perhaps not all relevant) portions of the spec lead
-> me to conclude that this behavior may not violate the spec because the
-> spec isn't very clear on this. For instance, looking at the UEFI 2.9
-> version of the spec in section 12.4 on page 454 in table 12-4 "EFI
-> Cursor Location/Advance Rules" there is reference to "bottom of the
-> display". What is the display? Does being in a particular "mode" of
-> cols x rows dimensions encompass all the pixels of the physical screen?
-> If it doesn't, is the display all the pixels or just the ones being
-> used for the columns x rows character output of a particular mode?
-
-Typically text mode uses a windows centered on the GOP.  That is at
-least what standared edk2 is doing and also the behavior you can see
-when using ovmf in qemu.
-
-> To be more verbose as to the issue I'm seeing, the computer boots to
-> GRUB with the display resolution at native, 1920x1080, but only uses
-> what appears to be the top left 800x600 pixels for the 80x25 text mode
-> _initially_. So running "lsmod", for instance, uses the full height of
-> the screen when outputing text and the screen starts scrolling at the
-> bottom of the screen. But when it finished the GRUB shell prompt is
-> about midway down from the top and typing overwrites some of lsmod
-> output.
-
-That sounds buggy indeed.  I've never seen such behavior on a graphical
-screen.  It sounds like the behavior I see when using efi shell on a
-serial console with the xterm having more lines than efi text mode.
-
-> I'm also curious if anyone has seen issues with the largest area text
-> mode mode. Is there a problem with doing that this patch intends?
-
-Hmm, good question.  Can't see problems offfhand, but you never know
-what corner cases people run into.
-
-> Ultimately, I think it would be nice to have a key sequence that
-> raises and lowers the mode so that if the largest mode is not usable
-> for some reason, the user has a blind way out. I've created another
-> patch to add a command called efitextmode, which is very similar to the
-> EFI Shell's "mode" command. But that doesn't solve the issue just
-> mentioned.
-
-Adding a command for that sounds like a better option, it's much easier
-for users to deal with it should this cause any problems because you
-only need to change the config file, not recompile the bootloader.
-
-The command could also accept 'min' and 'max' as argument (in addition
-to specific modes).
-
-take care,
-  Gerd
+> root@T495:~# sbsign --key /var/lib/shim-signed/mok/MOK.priv --cert
+> /var/lib/shim-signed/mok/MOK.pem /boot/vmlinuz
+> Image was already signed; adding additional signature
+> 
+> root@T495:~# sbverify --list /boot/vmlinuz
+> signature 1
+> image signature issuers:
+>  - /C=PL/ST=Poznan/L=Poznan/O=none/CN=Secure Boot
+> Signing/emailAddress=
+> example@example.com
+> image signature certificates:
+>  - subject: /C=PL/ST=yes/L=yes/O=none/CN=Secure Boot
+> Signing/emailAddress=
+> example@example.com
+>    issuer:  /C=PL/ST=yes/L=yes/O=none/CN=Secure Boot
+> Signing/emailAddress=
+> example@example.com
+> signature 2
+> image signature issuers:
+>  - /CN=ubuntu Secure Boot Module Signature key
+> image signature certificates:
+>  - subject: /CN=ubuntu Secure Boot Module Signature key
+>    issuer:  /CN=ubuntu Secure Boot Module Signature key
+> 
+> 
+> And here about MOK keys:
+> 
+> root@T495:~# openssl x509 -in /var/lib/shim-signed/mok/MOK.pem
+> -fingerprint
+> -noout
+> SHA1
+> Fingerprint=81:A2:93:CB:06:6F:52:BA:D9:E2:39:68:9D:FA:E2:2B:0C:95:3C:
+> F7
+> root@T495:~# mokutil --list-enrolled | grep "81:a2:93"
+> SHA1 Fingerprint:
+> 81:a2:93:cb:06:6f:52:ba:d9:e2:39:68:9d:fa:e2:2b:0c:95:3c:f7
+> 
+> If there are any docs that help understand that, I'm happy to be
+> redirected
+> there :)
 
 
