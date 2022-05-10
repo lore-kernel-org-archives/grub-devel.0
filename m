@@ -1,62 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1noRLL-0006dL-MM
-	for mharc-grub-devel@gnu.org; Tue, 10 May 2022 11:00:07 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55034)
+	id 1noVLe-0004ZO-R6
+	for mharc-grub-devel@gnu.org; Tue, 10 May 2022 15:16:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43748)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <piontec@gmail.com>) id 1noRLD-0006c5-Cn
- for grub-devel@gnu.org; Tue, 10 May 2022 11:00:00 -0400
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535]:38686)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <piontec@gmail.com>) id 1noRL9-0000Cg-Vq
- for grub-devel@gnu.org; Tue, 10 May 2022 10:59:58 -0400
-Received: by mail-ed1-x535.google.com with SMTP id ba17so20361271edb.5
- for <grub-devel@gnu.org>; Tue, 10 May 2022 07:59:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=Bxc1bpBNrckXD29vnfaU8rP9HVv3/LNWuefrk7qif/w=;
- b=VafIanQqGv7bPZHNp+qJl6puR6QKeEUgYsyp7HgdN2Sq5/wNxZHD/GS42Vvt5SRuJF
- kWa16Jm/lv6/DPwPXxdR1hZX4B41HalJW9CVIA4G/0gnJOs5TCP3mH3D78d4KfSGCYVf
- fEWxJtXCr+NTyfKmRppdsdgljblgVkNoFD/Y2DzRbigM1kJeJ9fF5oNgKOIA3G9/gPAv
- 8bKHZLb0x1UjVQrcm7atXY/zMXO20qJitkYxDJXIaJfUlz0nC7Scg9Lc99ARjf6WlJxn
- OEtDB8pwEiGra6ZmEa9rgaSxV8JxhbPbuH8zOO5uPqk1El6ThqJ5xnXjxUP01SN4wyDJ
- KOcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=Bxc1bpBNrckXD29vnfaU8rP9HVv3/LNWuefrk7qif/w=;
- b=cZUdXMl35u2NLF14OG5sSdclj8P0k+EGI0XpWapvGhVt+b8MJ3KPzhU62IhXlkdPQ4
- ZiBeTPymb0CSEG14FoRpbPQq8owMWj5Zyd8PRwJ13r9+5IpITvH8CLNK1dTRIb3ABunY
- TibXMePxgcO4yVigUhD0hchaI/Lkb0qKziYhkoPUp+C+SYmw6lC6tqI2BLx9v6lOQYS4
- qOidOYndl7zMt67DYv/KrKSJvF8rLQz+bqYX7JyiRH3AgEM9kXHKFELOknA24xgK31Br
- adW/jmmLqDI1co4o8+/J7xESBrI0wdAdN7vDjHB4BJy0an3vyEVFlcpXe89tLsOb7wek
- 9cpg==
-X-Gm-Message-State: AOAM533QheIJHWjET60VN4A9WG1SQG21PXuyQ+Q+2pHYsZAKEQGqQI8n
- d1N56t37RtsJFSAMtinJ4rypC0ol9B3AJO61J4xSVhYu
-X-Google-Smtp-Source: ABdhPJxy3toNEYMHr+1YFmC+3NUMEMTFp7TySpOM7ez8vm+HS0CU7LgT8JaiBBD7EprGgglN1zT9l9jFi6v3UjOfJvo=
-X-Received: by 2002:a05:6402:2920:b0:425:d7c7:41f with SMTP id
- ee32-20020a056402292000b00425d7c7041fmr24033984edb.370.1652194793303; Tue, 10
- May 2022 07:59:53 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1noVLd-0004Yo-CS
+ for grub-devel@gnu.org; Tue, 10 May 2022 15:16:41 -0400
+Received: from mail-4323.proton.ch ([185.70.43.23]:40402)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1noVLX-0002H4-A5
+ for grub-devel@gnu.org; Tue, 10 May 2022 15:16:40 -0400
+Date: Tue, 10 May 2022 19:16:06 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
+ s=protonmail; t=1652210170;
+ bh=/7HvABAiKzzUYBR9QVJLR3OVH6nUCLRKcggIHaKdaXM=;
+ h=Date:To:From:Reply-To:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID;
+ b=HNYb/QrAOojC9gD985GmQUNyPd2N8eQ876UfwPeMykOz++PRt2ryRqPJfuaA06NOQ
+ /zcWb9GA+FHMqpI05ehMHiqduhWGCDETAnnuYoki+RcLYyjwoxoglRjPgA6t2LDNJs
+ gCoThbTZUixU4RbMkiI9Wh0c8AIst1Jwo9k4muejpG5+bIKicpqErHsNr3Aexfa8C/
+ eLyzpbxAuZBKXr8qSd/lvNbaUD8+MvHpZyGX3rLMykE/KUe7PkJ0TXG75QtppzGHcA
+ 1y4zmtaqI9Z6n4cFbQ5Wbs7BKmPCVnmW4ZgjyXgp2GyG/BCKKSAudaTt0DHjQqQTiK
+ Tz+XdzbiOHeuQ==
+To: development@efficientek.com, "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: Maxim Fomin <maxim@fomin.one>
+Reply-To: Maxim Fomin <maxim@fomin.one>
+Subject: [PATCH v2 0/1] plainmount: Support plain encryption mode.
+Message-ID: <_G8MpxIiQSVpIh1DkvbtjNZ5Y3fks--AsqHyOhIK7OyIwuiuuKSjcgOVj3g7Ybk5G0CnPl0aWRq1UbZHtfuJ-bRL7afvNNDvWiu1HWADBmg=@fomin.one>
+In-Reply-To: <20220504220951.7951d551@crass-HP-ZBook-15-G2>
+References: <htTS73EoL7cySih0hVYfdV-ZcSaUkasq2EykejgpowVef0w4dRDCFTEs3dJvHjnBlBZk4t_Coa_7TyLwPWnTs-wMtS9MJf03Z4B-dHIUTUA=@fomin.one>
+ <20220504220951.7951d551@crass-HP-ZBook-15-G2>
+Feedback-ID: 10594471:user:proton
 MIME-Version: 1.0
-References: <CAC9BVySvh2OaR4EFMLRBJaJWWaaPCpPXTkefX2xeT8_X5P0uYA@mail.gmail.com>
- <CADWks+ZaM8bh1eSC-D=8Fj59mY35E8=MN+tztE6yTrotdWXDBg@mail.gmail.com>
- <CAC9BVyRUyC30TEnm9aaemxZ+tvXdgitxa+shhOVOFCbK5S36OA@mail.gmail.com>
- <CADWks+ZTPp3XV_t1+2ghegHyd09NJx3jFG43848oF+x0OO03iQ@mail.gmail.com>
-In-Reply-To: <CADWks+ZTPp3XV_t1+2ghegHyd09NJx3jFG43848oF+x0OO03iQ@mail.gmail.com>
-From: =?UTF-8?Q?=C5=81ukasz_Pi=C4=85tkowski?= <piontec@gmail.com>
-Date: Tue, 10 May 2022 16:59:40 +0200
-Message-ID: <CAC9BVySfM0LyP1u3Fy53eqX=XRr03Nbk_vnZ9R7V27T4HTtqyA@mail.gmail.com>
-Subject: Re: Can't find a solution to a failed secure boot kernel loading
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000c1319905dea9934b"
-Received-SPF: pass client-ip=2a00:1450:4864:20::535;
- envelope-from=piontec@gmail.com; helo=mail-ed1-x535.google.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.70.43.23; envelope-from=maxim@fomin.one;
+ helo=mail-4323.proton.ch
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -70,424 +54,381 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 May 2022 15:00:02 -0000
+X-List-Received-Date: Tue, 10 May 2022 19:16:41 -0000
 
---000000000000c1319905dea9934b
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+------- Original Message -------
+On Thursday, May 5th, 2022 at 6:09, Glenn Washburn <development@efficientek=
+.com> wrote:
 
-Huh, I've never seen that before... thanks, I'm gonna give it a try and
-report back!
+> Hi Maxim,
+>
+> I just want to reiterate Daniel, for v3, please use --threaded when
+> using format-patch and send-email. It'll help reviewers see all the
+> emails in the patch series together.
 
-On Tue, May 10, 2022 at 4:44 PM Dimitri John Ledkov <
-dimitri.ledkov@canonical.com> wrote:
+It is complicated for me because I write from email service which a) does n=
+ot have simple
+SMTP connection and b) is blocked in my country (I access it through VPN). =
+I think I need to
+change my email provider for git commit author to send patches (because gru=
+b does not accept
+patches when commit author email differs from email sender, right?). I will=
+ try to fix these
+problems in the next patch version.
 
-> On Tue, 10 May 2022 at 15:07, =C5=81ukasz Pi=C4=85tkowski <piontec@gmail.=
-com> wrote:
-> >
-> > What I'm trying to do is to sign a mainline kernel built by ubuntu (
-> https://kernel.ubuntu.com/~kernel-ppa/mainline/) with my private key,
-> that is already enrolled to MOK, and boot it with Secure Boot.
-> >
-> > > the MOK key as generated by Ubuntu/Debian tooling, creates a signing
-> certificate that self-limits itself to only support Kernel Module signing=
-.
-> >
-> > OK, that explains why the key in `/var/lib/shim-signed/mok` doesn't
-> work. Still, I have created my own key as well (listed below for
-> inspection, it has code signing extension), enrolled that key in MOK and
-> signed the ubuntu mainline kernel (the kernel I'm trying to boot) with it=
-.
-> The result is exactly the same. I was using exactly the same procedure a
-> few ubuntu editions back and it was definitely working. From what I learn=
-ed
-> so far, this might be related to the BootHole bug (
-> https://cve.mitre.org/cgi-bin/cvename.cgi?name=3DCVE-2020-10713) that was
-> fixed some time ago.
-> >
-> > My generated key is:
-> >
-> > root@T495:~/mok# openssl x509 -in MOK.pem -text -noout
-> > Certificate:
-> >     Data:
-> >         Version: 3 (0x2)
-> >         Serial Number:
-> >             42:61:86:b2:29:3d:ca:eb:98:87:ae:3d:74:95:c7:f2:63:8f:8a:3b
-> >         Signature Algorithm: sha256WithRSAEncryption
-> >         Issuer: C =3D PL, ST =3D Poznan, L =3D Poznan, O =3D none, CN =
-=3D Secure
-> Boot Signing, emailAddress =3D example@example.com
-> >         Validity
-> >             Not Before: Feb 18 19:28:16 2020 GMT
-> >             Not After : Jan 25 19:28:16 2120 GMT
-> >         Subject: C =3D PL, ST =3D Poznan, L =3D Poznan, O =3D none, CN =
-=3D Secure
-> Boot Signing, emailAddress =3D example@example.com
-> >         Subject Public Key Info:
-> >             Public Key Algorithm: rsaEncryption
-> >                 Public-Key: (2048 bit)
-> >                 Modulus: [cut]
-> >                 Exponent: 65537 (0x10001)
-> >         X509v3 extensions:
-> >             X509v3 Subject Key Identifier:
-> >
->  EC:57:4E:BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:F6
-> >             X509v3 Authority Key Identifier:
-> >
->  EC:57:4E:BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:F6
-> >             X509v3 Basic Constraints: critical
-> >                 CA:FALSE
-> >             X509v3 Extended Key Usage:
-> >                 Code Signing, 1.3.6.1.4.1.311.10.3.6,
-> 1.3.6.1.4.1.2312.16.1.2
+> On Sat, 02 Apr 2022 20:02:17 +0000
+> Maxim Fomin maxim@fomin.one wrote:
+> > +Setup access to encrypted in plain mode device. Password can be specif=
+ied in
+> > +two ways: as a secret passphrase or as a byte array from keyfile or de=
+vice
+> > +block with the option @option{-d}. Passphrase can be provided interact=
+ively
+> > +from console or with option @option{-p}. Keyfile/device block can be a=
+ regular
+> > +file or some partition/disk. The length of the key from keyfile/device=
+ block
 >
-> This is bad... certs that have 1.3.6.1.4.1.2312.16.1.2 cannot be used
-> to sign kernels.
 >
-> Your cert must _not_ have 1.3.6.1.4.1.2312.16.1.2 EKU set on it.
+> I think instead of "device block" you mean "block device" here. I think
+> the above should be rewritten as:
 >
-> You cannot use the same certificate to sign both kernel and modules.
+> Setup access to encrypted in plain mode device. Password can be
+> specified in two ways: as a secret passphrase or as a byte array from
+> a keyfile with the option @option{-d}. Passphrase can be provided
+> interactively from console or with option @option{-p}. The keyfile
+> can be either a path to a regular file or a block device. The length
+> of the key from keyfile
+
+When I wrote 'device block' I meant to say 'piece' of 'block device' becaus=
+e
+writing just 'block device' could be wrongly intepreted that the whole part=
+ition
+acts as passphrase which is strange. I think specifying 'segment' in the se=
+ntence
+'path to a regular file or a block device segment' will be more clear.
+
+> > +static const struct grub_arg_option options[] =3D
+> > + {
+> > + / TRANSLATORS: It's still restricted to this module only. */
+> > + {"hash", 'h', 0, N_("Password hash"), 0, ARG_TYPE_STRING},
+> > + {"cipher", 'c', 0, N_("Password cipher"), 0, ARG_TYPE_STRING},
+> > + {"offset", 'o', 0, N_("Device offset"), 0, ARG_TYPE_STRING},
+> > + {"disk-size", 'b', 0, N_("Device size"), 0, ARG_TYPE_STRING},
 >
-> >             Netscape Comment:
-> >                 OpenSSL Generated Certificate
-> >     Signature Algorithm: sha256WithRSAEncryption
-> >     Signature Value: [cut]
-> >
-> > On Tue, May 10, 2022 at 3:26 PM Dimitri John Ledkov <
-> dimitri.ledkov@canonical.com> wrote:
-> >>
-> >> the MOK key as generated by Ubuntu/Debian tooling, creates a signing
-> >> certificate that self-limits itself to only support Kernel Module
-> >> signing.
-> >> Signatures made by such certificate, are not trusted by shim for the
-> >> purpose of code signing of bootloaders (i.e. grub) or kernels (i.e.
-> >> linux).
-> >> I also responded this on stackoverflow.
-> >>
-> >> The automatically generated MOK key is only usable to sign kernel
-> >> modules, i.e. self-built DKMS modules.
-> >>
-> >> --
-> >> okurrr,
-> >>
-> >> Dimitri
-> >>
-> >> On Tue, 10 May 2022 at 11:33, =C5=81ukasz Pi=C4=85tkowski <piontec@gma=
-il.com>
-> wrote:
-> >> >
-> >> > Hi everyone - I'm new here!
-> >> >
-> >> > Sorry for going with my problem directly to the grub-devel maling
-> list, but I'm pretty sure my problem is GRUB related. Still, I've spent
-> some hours trying to find a solution on the Internet and I failed :( So,
-> here it comes - if anyone has time to explain my problem to a layman, it
-> would be awesome. Even better, if you can maybe answer here on
-> stackoverflow, where it can be easier to find, I believe (
-> https://unix.stackexchange.com/questions/701612/cant-load-self-signed-ker=
-nel-with-secure-boot-on-bad-shim-signature
-> ).
-> >> >
-> >> > I'm running ubuntu with Secure Boot on. Everything works fine when I
-> use a kernel that comes packaged from cannonical. Still, I have issues
-> running a self-signed kernel (this is actually an externally built kernel=
+>
+> I'm failing to see why this option is needed. What's the reasoning
+> behind wanting this? Would it be sufficient to create a loopback device
+> of the required size using the blocklist syntax?
+
+Probably yes, I didn't think about loopback device. This option allows to
+set disk size explicitly when for some reason disk firmware reports wrong
+size to grub. If such feature can be provided with loopback device, than it
+can be removed from here. I will check this in the next version.
+
+> > + {"key-size", 's', 0, N_("Key size (in bits)"), 0, ARG_TYPE_INT},
+> > + {"sector-size", 'S', 0, N_("Device sector size"), 0, ARG_TYPE_INT},
+> > + {"password", 'p', 0, N_("Password (key)"), 0, ARG_TYPE_STRING},
+> > + {"keyfile", 'd', 0, N_("Keyfile/disk path"), 0, ARG_TYPE_STRING},
+> > + {"keyfile-offset", 'O', 0, N_("Keyfile offset."), 0, ARG_TYPE_STRING}=
 ,
-> that I have verified and want to use for my own machine). I'm pretty sure
-> my signature with MOK key is OK (verification below), but still when I tr=
-y
-> to boot the kernel from grub, after selecting the correct entry, I get an
-> error that reads "Loading ... error: bad shim signature." I'm wrapping my
-> head around it and can't find a solution. Why, even though both kernels a=
-re
-> signed with MOK keys, one of them works and the other doesn't?
-> >> >
-> >> > Here's info about kernel signatures:
-> >> >
-> >> > root@T495:~# sbsign --key /var/lib/shim-signed/mok/MOK.priv --cert
-> /var/lib/shim-signed/mok/MOK.pem /boot/vmlinuz
-> >> > Image was already signed; adding additional signature
-> >> >
-> >> > root@T495:~# sbverify --list /boot/vmlinuz
-> >> > signature 1
-> >> > image signature issuers:
-> >> >  - /C=3DPL/ST=3DPoznan/L=3DPoznan/O=3Dnone/CN=3DSecure Boot
-> Signing/emailAddress=3Dexample@example.com
-> >> > image signature certificates:
-> >> >  - subject: /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecure Boot
-> Signing/emailAddress=3Dexample@example.com
-> >> >    issuer:  /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecure Boot
-> Signing/emailAddress=3Dexample@example.com
-> >> > signature 2
-> >> > image signature issuers:
-> >> >  - /CN=3Dubuntu Secure Boot Module Signature key
-> >> > image signature certificates:
-> >> >  - subject: /CN=3Dubuntu Secure Boot Module Signature key
-> >> >    issuer:  /CN=3Dubuntu Secure Boot Module Signature key
-> >> >
-> >> >
-> >> > And here about MOK keys:
-> >> >
-> >> > root@T495:~# openssl x509 -in /var/lib/shim-signed/mok/MOK.pem
-> -fingerprint -noout
-> >> > SHA1
-> Fingerprint=3D81:A2:93:CB:06:6F:52:BA:D9:E2:39:68:9D:FA:E2:2B:0C:95:3C:F7
-> >> > root@T495:~# mokutil --list-enrolled | grep "81:a2:93"
-> >> > SHA1 Fingerprint:
-> 81:a2:93:cb:06:6f:52:ba:d9:e2:39:68:9d:fa:e2:2b:0c:95:3c:f7
-> >> >
-> >> > If there are any docs that help understand that, I'm happy to be
-> redirected there :)
-> >> >
-> >> > piontec
-> >> > _______________________________________________
-> >> > Grub-devel mailing list
-> >> > Grub-devel@gnu.org
-> >> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >>
-> >> _______________________________________________
-> >> Grub-devel mailing list
-> >> Grub-devel@gnu.org
-> >> https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> > + {0, 0, 0, 0, 0, 0}
+> > + };
+> > +
+> > +struct grub_plainmount_args
+> > +{
+> > + char *key_data, *cipher, *mode, *hash, *keyfile;
+> > + grub_size_t offset, size, key_size, sector_size, keyfile_offset;
+> > + grub_disk_t disk;
+> > +};
+> > +typedef struct grub_plainmount_args *grub_plainmount_args_t;
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 >
+> The reason that I created the cargs code in cryptomount was to not have
+> to change the backend function interfaces when new features were added.
+> I don't think this quite applies here, since there are not backends. I
+> don't really like that this struct is being used instead of decent
+> function signatures. I'm not adamantly opposed to using this struct,
+> but I would prefer that it not be used and only pass in needed data to
+> each function.
 
---000000000000c1319905dea9934b
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Yes, initially I wrote the module as a backend to cryptomount.
+I will fix it in the next version.
 
-<div dir=3D"ltr">Huh, I&#39;ve never seen that before... thanks, I&#39;m go=
-nna give it a try and report back!</div><br><div class=3D"gmail_quote"><div=
- dir=3D"ltr" class=3D"gmail_attr">On Tue, May 10, 2022 at 4:44 PM Dimitri J=
-ohn Ledkov &lt;<a href=3D"mailto:dimitri.ledkov@canonical.com">dimitri.ledk=
-ov@canonical.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" =
-style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);pa=
-dding-left:1ex">On Tue, 10 May 2022 at 15:07, =C5=81ukasz Pi=C4=85tkowski &=
-lt;<a href=3D"mailto:piontec@gmail.com" target=3D"_blank">piontec@gmail.com=
-</a>&gt; wrote:<br>
-&gt;<br>
-&gt; What I&#39;m trying to do is to sign a mainline kernel built by ubuntu=
- (<a href=3D"https://kernel.ubuntu.com/~kernel-ppa/mainline/" rel=3D"norefe=
-rrer" target=3D"_blank">https://kernel.ubuntu.com/~kernel-ppa/mainline/</a>=
-) with my private key, that is already enrolled to MOK, and boot it with Se=
-cure Boot.<br>
-&gt;<br>
-&gt; &gt; the MOK key as generated by Ubuntu/Debian tooling, creates a sign=
-ing certificate that self-limits itself to only support Kernel Module signi=
-ng.<br>
-&gt;<br>
-&gt; OK, that explains why the key in `/var/lib/shim-signed/mok` doesn&#39;=
-t work. Still, I have created my own key as well (listed below for inspecti=
-on, it has code signing extension), enrolled that key in MOK and signed the=
- ubuntu mainline kernel (the kernel I&#39;m trying to boot) with it. The re=
-sult is exactly the same. I was using exactly the same procedure a few ubun=
-tu editions back and it was definitely working. From what I learned so far,=
- this might be related to the BootHole bug (<a href=3D"https://cve.mitre.or=
-g/cgi-bin/cvename.cgi?name=3DCVE-2020-10713" rel=3D"noreferrer" target=3D"_=
-blank">https://cve.mitre.org/cgi-bin/cvename.cgi?name=3DCVE-2020-10713</a>)=
- that was fixed some time ago.<br>
-&gt;<br>
-&gt; My generated key is:<br>
-&gt;<br>
-&gt; root@T495:~/mok# openssl x509 -in MOK.pem -text -noout<br>
-&gt; Certificate:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Data:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Version: 3 (0x2)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Serial Number:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A042:61:86:b2:29:3d:ca:eb=
-:98:87:ae:3d:74:95:c7:f2:63:8f:8a:3b<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Signature Algorithm: sha256WithRSAEnc=
-ryption<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Issuer: C =3D PL, ST =3D Poznan, L =
-=3D Poznan, O =3D none, CN =3D Secure Boot Signing, emailAddress =3D <a hre=
-f=3D"mailto:example@example.com" target=3D"_blank">example@example.com</a><=
-br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Validity<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Not Before: Feb 18 19:2=
-8:16 2020 GMT<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Not After : Jan 25 19:2=
-8:16 2120 GMT<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Subject: C =3D PL, ST =3D Poznan, L =
-=3D Poznan, O =3D none, CN =3D Secure Boot Signing, emailAddress =3D <a hre=
-f=3D"mailto:example@example.com" target=3D"_blank">example@example.com</a><=
-br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Subject Public Key Info:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Public Key Algorithm: r=
-saEncryption<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Public-Ke=
-y: (2048 bit)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Modulus: =
-[cut]<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Exponent:=
- 65537 (0x10001)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 extensions:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 Subject Key Iden=
-tifier:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0EC:57:4E:=
-BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:F6<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 Authority Key Id=
-entifier:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0EC:57:4E:=
-BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:F6<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 Basic Constraint=
-s: critical<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0CA:FALSE<=
-br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 Extended Key Usa=
-ge:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Code Sign=
-ing, 1.3.6.1.4.1.311.10.3.6, 1.3.6.1.4.1.2312.16.1.2<br>
-<br>
-This is bad... certs that have 1.3.6.1.4.1.2312.16.1.2 cannot be used<br>
-to sign kernels.<br>
-<br>
-Your cert must _not_ have 1.3.6.1.4.1.2312.16.1.2 EKU set on it.<br>
-<br>
-You cannot use the same certificate to sign both kernel and modules.<br>
-<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Netscape Comment:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0OpenSSL G=
-enerated Certificate<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Signature Algorithm: sha256WithRSAEncryption<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Signature Value: [cut]<br>
-&gt;<br>
-&gt; On Tue, May 10, 2022 at 3:26 PM Dimitri John Ledkov &lt;<a href=3D"mai=
-lto:dimitri.ledkov@canonical.com" target=3D"_blank">dimitri.ledkov@canonica=
-l.com</a>&gt; wrote:<br>
-&gt;&gt;<br>
-&gt;&gt; the MOK key as generated by Ubuntu/Debian tooling, creates a signi=
-ng<br>
-&gt;&gt; certificate that self-limits itself to only support Kernel Module<=
-br>
-&gt;&gt; signing.<br>
-&gt;&gt; Signatures made by such certificate, are not trusted by shim for t=
-he<br>
-&gt;&gt; purpose of code signing of bootloaders (i.e. grub) or kernels (i.e=
-.<br>
-&gt;&gt; linux).<br>
-&gt;&gt; I also responded this on stackoverflow.<br>
-&gt;&gt;<br>
-&gt;&gt; The automatically generated MOK key is only usable to sign kernel<=
-br>
-&gt;&gt; modules, i.e. self-built DKMS modules.<br>
-&gt;&gt;<br>
-&gt;&gt; --<br>
-&gt;&gt; okurrr,<br>
-&gt;&gt;<br>
-&gt;&gt; Dimitri<br>
-&gt;&gt;<br>
-&gt;&gt; On Tue, 10 May 2022 at 11:33, =C5=81ukasz Pi=C4=85tkowski &lt;<a h=
-ref=3D"mailto:piontec@gmail.com" target=3D"_blank">piontec@gmail.com</a>&gt=
-; wrote:<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; Hi everyone - I&#39;m new here!<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; Sorry for going with my problem directly to the grub-devel ma=
-ling list, but I&#39;m pretty sure my problem is GRUB related. Still, I&#39=
-;ve spent some hours trying to find a solution on the Internet and I failed=
- :( So, here it comes - if anyone has time to explain my problem to a layma=
-n, it would be awesome. Even better, if you can maybe answer here on stacko=
-verflow, where it can be easier to find, I believe (<a href=3D"https://unix=
-.stackexchange.com/questions/701612/cant-load-self-signed-kernel-with-secur=
-e-boot-on-bad-shim-signature" rel=3D"noreferrer" target=3D"_blank">https://=
-unix.stackexchange.com/questions/701612/cant-load-self-signed-kernel-with-s=
-ecure-boot-on-bad-shim-signature</a>).<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; I&#39;m running ubuntu with Secure Boot on. Everything works =
-fine when I use a kernel that comes packaged from cannonical. Still, I have=
- issues running a self-signed kernel (this is actually an externally built =
-kernel, that I have verified and want to use for my own machine). I&#39;m p=
-retty sure my signature with MOK key is OK (verification below), but still =
-when I try to boot the kernel from grub, after selecting the correct entry,=
- I get an error that reads &quot;Loading ... error: bad shim signature.&quo=
-t; I&#39;m wrapping my head around it and can&#39;t find a solution. Why, e=
-ven though both kernels are signed with MOK keys, one of them works and the=
- other doesn&#39;t?<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; Here&#39;s info about kernel signatures:<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; root@T495:~# sbsign --key /var/lib/shim-signed/mok/MOK.priv -=
--cert /var/lib/shim-signed/mok/MOK.pem /boot/vmlinuz<br>
-&gt;&gt; &gt; Image was already signed; adding additional signature<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; root@T495:~# sbverify --list /boot/vmlinuz<br>
-&gt;&gt; &gt; signature 1<br>
-&gt;&gt; &gt; image signature issuers:<br>
-&gt;&gt; &gt;=C2=A0 - /C=3DPL/ST=3DPoznan/L=3DPoznan/O=3Dnone/CN=3DSecure B=
-oot Signing/emailAddress=3D<a href=3D"mailto:example@example.com" target=3D=
-"_blank">example@example.com</a><br>
-&gt;&gt; &gt; image signature certificates:<br>
-&gt;&gt; &gt;=C2=A0 - subject: /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecur=
-e Boot Signing/emailAddress=3D<a href=3D"mailto:example@example.com" target=
-=3D"_blank">example@example.com</a><br>
-&gt;&gt; &gt;=C2=A0 =C2=A0 issuer:=C2=A0 /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/=
-CN=3DSecure Boot Signing/emailAddress=3D<a href=3D"mailto:example@example.c=
-om" target=3D"_blank">example@example.com</a><br>
-&gt;&gt; &gt; signature 2<br>
-&gt;&gt; &gt; image signature issuers:<br>
-&gt;&gt; &gt;=C2=A0 - /CN=3Dubuntu Secure Boot Module Signature key<br>
-&gt;&gt; &gt; image signature certificates:<br>
-&gt;&gt; &gt;=C2=A0 - subject: /CN=3Dubuntu Secure Boot Module Signature ke=
-y<br>
-&gt;&gt; &gt;=C2=A0 =C2=A0 issuer:=C2=A0 /CN=3Dubuntu Secure Boot Module Si=
-gnature key<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; And here about MOK keys:<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; root@T495:~# openssl x509 -in /var/lib/shim-signed/mok/MOK.pe=
-m -fingerprint -noout<br>
-&gt;&gt; &gt; SHA1 Fingerprint=3D81:A2:93:CB:06:6F:52:BA:D9:E2:39:68:9D:FA:=
-E2:2B:0C:95:3C:F7<br>
-&gt;&gt; &gt; root@T495:~# mokutil --list-enrolled | grep &quot;81:a2:93&qu=
-ot;<br>
-&gt;&gt; &gt; SHA1 Fingerprint: 81:a2:93:cb:06:6f:52:ba:d9:e2:39:68:9d:fa:e=
-2:2b:0c:95:3c:f7<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; If there are any docs that help understand that, I&#39;m happ=
-y to be redirected there :)<br>
-&gt;&gt; &gt;<br>
-&gt;&gt; &gt; piontec<br>
-&gt;&gt; &gt; _______________________________________________<br>
-&gt;&gt; &gt; Grub-devel mailing list<br>
-&gt;&gt; &gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-=
-devel@gnu.org</a><br>
-&gt;&gt; &gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel"=
- rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinf=
-o/grub-devel</a><br>
-&gt;&gt;<br>
-&gt;&gt; _______________________________________________<br>
-&gt;&gt; Grub-devel mailing list<br>
-&gt;&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel=
-@gnu.org</a><br>
-&gt;&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=
-=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/gr=
-ub-devel</a><br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
-.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
-oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-de=
-vel</a><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
+> > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > + N_("cannot set key from password. "
+> > + "Check keysize/hash/cipher options."));
+> > + }
+> > + return GRUB_ERR_NONE;
+> > +}
+> > +
+> > +
+> > +/* Parse disk size suffix */
+> > +static grub_size_t plainmount_parse_suffix (char arg)
+> > +{
+> > + const char p =3D NULL;
+> > + grub_errno =3D GRUB_ERR_NONE;
+> > + grub_size_t val =3D grub_strtoull (arg, &p, 0);
+> > + switch (p)
+> > + {
+> > + case 'K':
+> > + case 'k':
+> > + val =3D val * 1024;
+> > + break;
+> > + case 'M':
+> > + case 'm':
+> > + val =3D val * 10241024;
+> > + break;
+> > + case 'G':
+> > + case 'g':
+> > + val =3D val * 102410241024;
+> > + break;
+> > + case '\0':
+> > + break;
+> > + default:
+> > + val =3D (grub_size_t) -1;
+> > + }
+>
+>
+> If there is are non-NULL characters after p[0], they will be silently
+> ignored. Its not the most terrible thing, and it would allow for 'KB'
+> and other cases where the user didn't read the documentation closely. On
+> the otherhand, it doesn't sit well with me that "100GiB" is parsed fine
+> and will not error nor do what the user expects.
 
---000000000000c1319905dea9934b--
+Yes, if user types 100GB assuming base 10, it will not match his/her expect=
+ation.
+
+> > + return val;
+> > +}
+> > +
+> > +/* Configure cryptodisk uuid */
+> > +static void plainmount_set_uuid (grub_cryptodisk_t dev)
+> > +{
+> > + grub_size_t pos =3D 0;
+> > + static const char *uuid =3D "00000000-0000-0000-0000-000000000000";
+> > + grub_snprintf (dev->uuid, sizeof (dev->uuid)-1, "%32lu", dev->id+1);
+>
+>
+> So this generates a UUID based on the cryptodisk device id. This means
+> it will be potentially different on different boots where there are
+> multiple cryptodisk devices and they are opened in differing orders.
+> That doesn't seem like a great idea. On the otherhand, I'm not coming
+> up with a better solution right now. Any ideas?
+>
+> Also what do you think about creating a random 16 byte prefix to use
+> for the UUID for plain mounts (this you would generate once and put in
+> the source). It seems more likely (although still unlikely) that a user
+> might created a LUKS volume and set a UUID in the range used above
+> (since its not very random).
+
+Yes, current UUID is not random and can clash with those UUIDs which are
+created by user manually, and UUID can change during boot. On the other han=
+d,
+creating random UUID each boot defeats the purpose of using such UUID in
+grub.cfg. Besides, does grub have random generator? Perhaps drop this idea
+altogether and leave blank UUID?
+
+>
+> > + while (dev->uuid[pos++] =3D=3D ' ');
+>
+>
+> I'm failing to see where dev->uuid gets filled with spaces. It seems to
+>
+> me that it should be NULL filled from when dev was created using
+> grub_zalloc().
+
+It is the result of grub_snprintf when the size of the 'buf' is larger than
+specified number (in particular, when size is 32 and number of digits is le=
+ss
+than 32).
+
+> > + grub_memcpy (dev->uuid, uuid, pos-1);
+> > + COMPILE_TIME_ASSERT (sizeof (dev->uuid) >=3D sizeof (uuid));
+> > +}
+> > +
+> > +
+> > +/* Configure cryptodevice sector size (-S option) /
+> > +static grub_err_t
+> > +plainmount_configure_sectors (grub_cryptodisk_t dev, grub_plainmount_a=
+rgs_t cargs)
+> > +{
+> > + grub_disk_addr_t total_sectors;
+> > +
+> > + / cryptsetup allows only 512/1024/2048/4096 byte sectors */
+> > + if (!(cargs->sector_size =3D=3D 512 || cargs->sector_size =3D=3D 1024=
+ ||
+> > + cargs->sector_size =3D=3D 2048 || cargs->sector_size =3D=3D 4096))
+> > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > + N_("invalid sector size -S %"PRIuGRUB_SIZE
+> > + ", only 512/1024/2048/4096 are allowed"),
+> > + cargs->sector_size);
+>
+>
+> This check is true for LUKS2, but is it true here? Shouldn't plainmount
+> support arbitrary power of 2 sector sizes? It may be the case that
+> cryptsetup only supports these sector sizes, but do we care? Someone
+> could have a plain mount not created by cryptsetup. I do think we
+> should check for power of 2.
+
+Technically you are correct, although I would bet cryptsetup is 99%
+implementation which was used for initial encryption. Bitlocker does not
+support plain mode, so it leaves only BSD tools (if they support plain mode
+with more types of disk sector than cryptsetup).
+
+> > + if (!hash)
+> > + return grub_error (GRUB_ERR_FILE_NOT_FOUND,
+> > + N_("couldn't load %s hash (perhaps a typo?)"),
+> > + cargs->hash);
+> > +
+> > + if (hash->mdlen > GRUB_CRYPTODISK_MAX_KEYLEN)
+> > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > + N_("hash length %"PRIuGRUB_SIZE
+> > + " exceeds maximum %d bits"),
+> > + hash->mdlen, GRUB_CRYPTODISK_MAX_KEYLEN * 8);
+>
+>
+> s/8/BITS_PER_BYTE/
+>
+> Its odd here that the first number is hash length in bytes and the next
+> number, max hash size, is in bits. The first number should be in bits
+> and have "bits" after it.
+
+I followed cryptsetup which specified key size in bits and key file size in
+bytes, I will change this in the next version.
+
+> > + for (round =3D 0, size =3D cargs->key_size; size; round++, dh +=3D le=
+n, size -=3D len)
+> > + {
+> > + for (i =3D 0; i < round; i++)
+> > + p[i] =3D 'A';
+> > +
+> > + grub_strcpy (p + i, cargs->key_data);
+> > +
+> > + if (len > size)
+> > + len =3D size;
+> > +
+> > + grub_crypto_hash (dev->hash, dh, p, grub_strlen (p));
+> > + }
+> > + grub_free (p);
+> > + return plainmount_setkey (dev, derived_hash, cargs->key_size);
+> > +}
+> > +
+> > +
+> > +/* Read keyfile as a file */
+> > +static grub_err_t
+> > +plainmount_configure_keyfile (grub_cryptodisk_t dev, grub_plainmount_a=
+rgs_t cargs)
+> > +{
+> > + grub_file_t keyfile =3D grub_file_open (cargs->keyfile, GRUB_FILE_TYP=
+E_NONE);
+> > + if (!keyfile)
+> > + return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("cannot open keyfile %=
+s"),
+> > + cargs->keyfile);
+> > +
+> > + if (grub_file_seek (keyfile, cargs->keyfile_offset) =3D=3D (grub_off_=
+t)-1)
+> > + return grub_error (GRUB_ERR_FILE_READ_ERROR,
+> > + N_("cannot seek keyfile at offset %"PRIuGRUB_SIZE),
+> > + cargs->keyfile_offset);
+> > +
+> > + if (cargs->key_size > (keyfile->size - cargs->keyfile_offset))
+> > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > + N_("Specified key size (%"PRIuGRUB_SIZE") is too small"
+> > + " for keyfile size (%"PRIuGRUB_SIZE") and offset (%"
+> > + PRIuGRUB_SIZE")"),
+> > + cargs->key_size, keyfile->size,
+> > + cargs->keyfile_offset);
+> > + else
+> > + cargs->key_size =3D keyfile->size - cargs->keyfile_offset;
+>
+>
+> Why is cargs->key_size clobbered here? Shouldn't cargs->key_size only
+>
+> get set if its not already set? If I set -s 512 -k (dev)/some/file -O
+> 16, where (dev)/some/file is 4096 bytes, does this mean that
+> cargs->key_size is getting set to (4096 - 16)?
+>
+>
+> Its probably prudent to have cargs->key_size be set to
+>
+> grub_min(cargs->key_size, GRUB_CRYPTODISK_MAX_PASSPHRASE).
+
+This code allows to omit key size when keyfile and offset is specified -
+in that case key size is deduced to be file size - offset, if it is less
+than cryptomount limit. In your example - yes, it will be 4096-16.
+
+On the other hand, I have forgotten that in new patch version the '-s' opti=
+on
+is required, so this feature is useless. I will remove this issue in the ne=
+xt
+version.
+
+> > +
+> > + if (grub_file_read (keyfile, cargs->key_data, cargs->key_size) !=3D
+> > + (grub_ssize_t) cargs->key_size)
+>
+>
+> Since cargs->key_data is a buffer of size
+>
+> GRUB_CRYPTODISK_MAX_PASSPHRASE (128 bytes), but in the above example
+> cargs->key_size is 4080, I'm overflowing the buffer. Or am I missing
+>
+> something here?
+
+Good catch! In previous version there was 'MAX_PASSPHRASE' condition, but i=
+t was
+refactored to grub_cmd_plainmount() leaving this function unprotected. This=
+ feature
+will be definitely removed.
+
+> > +
+> > + /* Parse cmdline arguments */
+> > + if (state[2].set)
+> > + {
+> > + cargs.offset =3D plainmount_parse_suffix (state[2].arg);
+> > + if (cargs.offset =3D=3D (grub_size_t)-1)
+> > + {
+> > + err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > + N_("unrecognized offset suffix"));
+> > + goto exit;
+> > + }
+> > + }
+> > + if (state[3].set)
+> > + {
+> > + cargs.size =3D grub_strtoull (state[3].arg, &p, 0);
+> > + cargs.size =3D plainmount_parse_suffix (state[3].arg);
+> > + if (cargs.size =3D=3D (grub_size_t)-1)
+> > + {
+> > + err =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > + N_("unrecognized disk size suffix"));
+> > + goto exit;
+> > + }
+> > + }
+> > + grub_errno =3D GRUB_ERR_NONE;
+> > + cargs.key_size =3D grub_strtoull (state[4].arg, &p, 0) / 8;
+>
+>
+> s/8/BITS_PER_BYTE/
+>
+> And define BITS_PER_BYTE at the top of the file. I considered using
+> GRUB_CHAR_BITS, but I don't think that's semantically correct.
+>
+> Also calling grub_strtoull() on state[4].arg when state[4].set =3D=3D 0,
+> seems like not a good idea.
+
+There is a check above that state[4].arg is set. Perhaps 'state[4].set'
+can be set, but 'state[4].arg' can be NULL - i didn't looked at grub
+internals. It appears that grub does not allow to set empty option like
+'-s -some_other_option', so if the state is set, than arg should point to
+at least one byte. I agree that for safety reasons this can be checked.
+
+> This was a fair amount to review, hopefully I didn't miss anything.
+>
+> Glenn
+
+Thanks for the review!
+
+Maxim Fomin
 
