@@ -1,80 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1noR5m-000749-Qf
-	for mharc-grub-devel@gnu.org; Tue, 10 May 2022 10:44:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47072)
+	id 1noRLL-0006dL-MM
+	for mharc-grub-devel@gnu.org; Tue, 10 May 2022 11:00:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55034)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
- id 1noR5l-00073X-Ew
- for grub-devel@gnu.org; Tue, 10 May 2022 10:44:01 -0400
-Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123]:60026)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
- id 1noR5i-0005Di-Q3
- for grub-devel@gnu.org; Tue, 10 May 2022 10:44:01 -0400
-Received: from mail-io1-f72.google.com (mail-io1-f72.google.com
- [209.85.166.72])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 2669D3F1B4
- for <grub-devel@gnu.org>; Tue, 10 May 2022 14:43:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1652193836;
- bh=JIRVDR5ctqN9Zc4WrdfUw+AAILfVimpos8F+PbdMbs4=;
- h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
- To:Content-Type;
- b=qFXb/ImzfvFtkDwj3/AONgU3XycFfRy2CBYmKeAg+n11c9BhvsjvNn8hgXb1IBWIp
- ASdDA99ShSSMtnCHY/ZqquO3fZ8N++w657xD6i+BxU9TiQvHPAwvgfc31y5EY4SuCv
- HDDvdISQLtieWiRxVZEh9Gfep86EcDJgmlsSlrz3QniMmRWIhuP03zskB1LzmkyDkw
- Lhu8QUOZGm6gq8FuiwCAotVpdrmqnvFlRs/S/o3+IO3zo2VGT+/op2zEaSZOpsOU6d
- 18+6MaDgRoxqdwTepR4E3xahTlfxdtCEgQcOrd2J3sxRNXQ5OK7e1goHMBJGRnvJGp
- xCecWunuJlESQ==
-Received: by mail-io1-f72.google.com with SMTP id
- u18-20020a5d8712000000b0064c7a7c497aso11970567iom.18
- for <grub-devel@gnu.org>; Tue, 10 May 2022 07:43:56 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <piontec@gmail.com>) id 1noRLD-0006c5-Cn
+ for grub-devel@gnu.org; Tue, 10 May 2022 11:00:00 -0400
+Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535]:38686)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <piontec@gmail.com>) id 1noRL9-0000Cg-Vq
+ for grub-devel@gnu.org; Tue, 10 May 2022 10:59:58 -0400
+Received: by mail-ed1-x535.google.com with SMTP id ba17so20361271edb.5
+ for <grub-devel@gnu.org>; Tue, 10 May 2022 07:59:55 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=Bxc1bpBNrckXD29vnfaU8rP9HVv3/LNWuefrk7qif/w=;
+ b=VafIanQqGv7bPZHNp+qJl6puR6QKeEUgYsyp7HgdN2Sq5/wNxZHD/GS42Vvt5SRuJF
+ kWa16Jm/lv6/DPwPXxdR1hZX4B41HalJW9CVIA4G/0gnJOs5TCP3mH3D78d4KfSGCYVf
+ fEWxJtXCr+NTyfKmRppdsdgljblgVkNoFD/Y2DzRbigM1kJeJ9fF5oNgKOIA3G9/gPAv
+ 8bKHZLb0x1UjVQrcm7atXY/zMXO20qJitkYxDJXIaJfUlz0nC7Scg9Lc99ARjf6WlJxn
+ OEtDB8pwEiGra6ZmEa9rgaSxV8JxhbPbuH8zOO5uPqk1El6ThqJ5xnXjxUP01SN4wyDJ
+ KOcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:content-transfer-encoding;
- bh=JIRVDR5ctqN9Zc4WrdfUw+AAILfVimpos8F+PbdMbs4=;
- b=OKZfRvJlmsjf3lcfj4m/nIBW2n+rXAVlWWKCcG7C4GcxZLU3benz2we6a4jj7PSzqh
- yN9Pe6oUfx46ixt9SmHWTLHD+dAH2zjXrzuqtyHnzOxsqMFvyTLtAwIc9pkae841h8fQ
- 9ayFPqiBjaHSLP4DIFy1cOJVHxd1ntT33Qf+AoBr4uT9t45S/u/6bXNVsWU1DUAU6JH0
- C2OfLL6OpMqRFVMghUB7Kh7hgYDkP6Otb5siqwNz87GnxQ9rro841vjdwWittcFkhEK7
- vAhVjFBazDtoYi52Qvot86qe6Eo8Bjor1RoGs96fI+aGhCb9OURL5Jp4gvcZgdH8Zj4T
- Adlw==
-X-Gm-Message-State: AOAM531ZcPnHDhtlx+kAZSCiEjmprW6W17UhHwbjzitrZXc7KG1gZl+j
- ECKhKo2t9PK3IQ3Way8/EFuf5YH5hpZ8VBfk79BtV/Kcro7qtJPSWw3XSoy87giZfLHQrtqIS6w
- 5XqlBZqBKxSfy4ZhwnaW1GkPeq8QJSoc0sIA6CyEhsXtl
-X-Received: by 2002:a05:6e02:1c4a:b0:2cd:feea:d696 with SMTP id
- d10-20020a056e021c4a00b002cdfeead696mr9021986ilg.277.1652193834611; 
- Tue, 10 May 2022 07:43:54 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJzDmxXzKUu17wqjwG1pskHal1DNMLbkwkXmONIfpHZjNgdzrNmgMgXCf5ddD3ihqEgnJqQlx3cjcK3Ejwtn4nA=
-X-Received: by 2002:a05:6e02:1c4a:b0:2cd:feea:d696 with SMTP id
- d10-20020a056e021c4a00b002cdfeead696mr9021976ilg.277.1652193834239; Tue, 10
- May 2022 07:43:54 -0700 (PDT)
+ :message-id:subject:to;
+ bh=Bxc1bpBNrckXD29vnfaU8rP9HVv3/LNWuefrk7qif/w=;
+ b=cZUdXMl35u2NLF14OG5sSdclj8P0k+EGI0XpWapvGhVt+b8MJ3KPzhU62IhXlkdPQ4
+ ZiBeTPymb0CSEG14FoRpbPQq8owMWj5Zyd8PRwJ13r9+5IpITvH8CLNK1dTRIb3ABunY
+ TibXMePxgcO4yVigUhD0hchaI/Lkb0qKziYhkoPUp+C+SYmw6lC6tqI2BLx9v6lOQYS4
+ qOidOYndl7zMt67DYv/KrKSJvF8rLQz+bqYX7JyiRH3AgEM9kXHKFELOknA24xgK31Br
+ adW/jmmLqDI1co4o8+/J7xESBrI0wdAdN7vDjHB4BJy0an3vyEVFlcpXe89tLsOb7wek
+ 9cpg==
+X-Gm-Message-State: AOAM533QheIJHWjET60VN4A9WG1SQG21PXuyQ+Q+2pHYsZAKEQGqQI8n
+ d1N56t37RtsJFSAMtinJ4rypC0ol9B3AJO61J4xSVhYu
+X-Google-Smtp-Source: ABdhPJxy3toNEYMHr+1YFmC+3NUMEMTFp7TySpOM7ez8vm+HS0CU7LgT8JaiBBD7EprGgglN1zT9l9jFi6v3UjOfJvo=
+X-Received: by 2002:a05:6402:2920:b0:425:d7c7:41f with SMTP id
+ ee32-20020a056402292000b00425d7c7041fmr24033984edb.370.1652194793303; Tue, 10
+ May 2022 07:59:53 -0700 (PDT)
 MIME-Version: 1.0
 References: <CAC9BVySvh2OaR4EFMLRBJaJWWaaPCpPXTkefX2xeT8_X5P0uYA@mail.gmail.com>
  <CADWks+ZaM8bh1eSC-D=8Fj59mY35E8=MN+tztE6yTrotdWXDBg@mail.gmail.com>
  <CAC9BVyRUyC30TEnm9aaemxZ+tvXdgitxa+shhOVOFCbK5S36OA@mail.gmail.com>
-In-Reply-To: <CAC9BVyRUyC30TEnm9aaemxZ+tvXdgitxa+shhOVOFCbK5S36OA@mail.gmail.com>
-From: Dimitri John Ledkov <dimitri.ledkov@canonical.com>
-Date: Tue, 10 May 2022 15:43:18 +0100
-Message-ID: <CADWks+ZTPp3XV_t1+2ghegHyd09NJx3jFG43848oF+x0OO03iQ@mail.gmail.com>
+ <CADWks+ZTPp3XV_t1+2ghegHyd09NJx3jFG43848oF+x0OO03iQ@mail.gmail.com>
+In-Reply-To: <CADWks+ZTPp3XV_t1+2ghegHyd09NJx3jFG43848oF+x0OO03iQ@mail.gmail.com>
+From: =?UTF-8?Q?=C5=81ukasz_Pi=C4=85tkowski?= <piontec@gmail.com>
+Date: Tue, 10 May 2022 16:59:40 +0200
+Message-ID: <CAC9BVySfM0LyP1u3Fy53eqX=XRr03Nbk_vnZ9R7V27T4HTtqyA@mail.gmail.com>
 Subject: Re: Can't find a solution to a failed secure boot kernel loading
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=185.125.188.123;
- envelope-from=dimitri.ledkov@canonical.com;
- helo=smtp-relay-internal-1.canonical.com
-X-Spam_score_int: -44
-X-Spam_score: -4.5
-X-Spam_bar: ----
-X-Spam_report: (-4.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: multipart/alternative; boundary="000000000000c1319905dea9934b"
+Received-SPF: pass client-ip=2a00:1450:4864:20::535;
+ envelope-from=piontec@gmail.com; helo=mail-ed1-x535.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -87,166 +70,424 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 May 2022 14:44:01 -0000
+X-List-Received-Date: Tue, 10 May 2022 15:00:02 -0000
 
-On Tue, 10 May 2022 at 15:07, =C5=81ukasz Pi=C4=85tkowski <piontec@gmail.co=
-m> wrote:
->
-> What I'm trying to do is to sign a mainline kernel built by ubuntu (https=
-://kernel.ubuntu.com/~kernel-ppa/mainline/) with my private key, that is al=
-ready enrolled to MOK, and boot it with Secure Boot.
->
-> > the MOK key as generated by Ubuntu/Debian tooling, creates a signing ce=
-rtificate that self-limits itself to only support Kernel Module signing.
->
-> OK, that explains why the key in `/var/lib/shim-signed/mok` doesn't work.=
- Still, I have created my own key as well (listed below for inspection, it =
-has code signing extension), enrolled that key in MOK and signed the ubuntu=
- mainline kernel (the kernel I'm trying to boot) with it. The result is exa=
-ctly the same. I was using exactly the same procedure a few ubuntu editions=
- back and it was definitely working. From what I learned so far, this might=
- be related to the BootHole bug (https://cve.mitre.org/cgi-bin/cvename.cgi?=
-name=3DCVE-2020-10713) that was fixed some time ago.
->
-> My generated key is:
->
-> root@T495:~/mok# openssl x509 -in MOK.pem -text -noout
-> Certificate:
->     Data:
->         Version: 3 (0x2)
->         Serial Number:
->             42:61:86:b2:29:3d:ca:eb:98:87:ae:3d:74:95:c7:f2:63:8f:8a:3b
->         Signature Algorithm: sha256WithRSAEncryption
->         Issuer: C =3D PL, ST =3D Poznan, L =3D Poznan, O =3D none, CN =3D=
- Secure Boot Signing, emailAddress =3D example@example.com
->         Validity
->             Not Before: Feb 18 19:28:16 2020 GMT
->             Not After : Jan 25 19:28:16 2120 GMT
->         Subject: C =3D PL, ST =3D Poznan, L =3D Poznan, O =3D none, CN =
-=3D Secure Boot Signing, emailAddress =3D example@example.com
->         Subject Public Key Info:
->             Public Key Algorithm: rsaEncryption
->                 Public-Key: (2048 bit)
->                 Modulus: [cut]
->                 Exponent: 65537 (0x10001)
->         X509v3 extensions:
->             X509v3 Subject Key Identifier:
->                 EC:57:4E:BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:=
-F6
->             X509v3 Authority Key Identifier:
->                 EC:57:4E:BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:=
-F6
->             X509v3 Basic Constraints: critical
->                 CA:FALSE
->             X509v3 Extended Key Usage:
->                 Code Signing, 1.3.6.1.4.1.311.10.3.6, 1.3.6.1.4.1.2312.16=
-.1.2
+--000000000000c1319905dea9934b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This is bad... certs that have 1.3.6.1.4.1.2312.16.1.2 cannot be used
-to sign kernels.
+Huh, I've never seen that before... thanks, I'm gonna give it a try and
+report back!
 
-Your cert must _not_ have 1.3.6.1.4.1.2312.16.1.2 EKU set on it.
+On Tue, May 10, 2022 at 4:44 PM Dimitri John Ledkov <
+dimitri.ledkov@canonical.com> wrote:
 
-You cannot use the same certificate to sign both kernel and modules.
-
->             Netscape Comment:
->                 OpenSSL Generated Certificate
->     Signature Algorithm: sha256WithRSAEncryption
->     Signature Value: [cut]
+> On Tue, 10 May 2022 at 15:07, =C5=81ukasz Pi=C4=85tkowski <piontec@gmail.=
+com> wrote:
+> >
+> > What I'm trying to do is to sign a mainline kernel built by ubuntu (
+> https://kernel.ubuntu.com/~kernel-ppa/mainline/) with my private key,
+> that is already enrolled to MOK, and boot it with Secure Boot.
+> >
+> > > the MOK key as generated by Ubuntu/Debian tooling, creates a signing
+> certificate that self-limits itself to only support Kernel Module signing=
+.
+> >
+> > OK, that explains why the key in `/var/lib/shim-signed/mok` doesn't
+> work. Still, I have created my own key as well (listed below for
+> inspection, it has code signing extension), enrolled that key in MOK and
+> signed the ubuntu mainline kernel (the kernel I'm trying to boot) with it=
+.
+> The result is exactly the same. I was using exactly the same procedure a
+> few ubuntu editions back and it was definitely working. From what I learn=
+ed
+> so far, this might be related to the BootHole bug (
+> https://cve.mitre.org/cgi-bin/cvename.cgi?name=3DCVE-2020-10713) that was
+> fixed some time ago.
+> >
+> > My generated key is:
+> >
+> > root@T495:~/mok# openssl x509 -in MOK.pem -text -noout
+> > Certificate:
+> >     Data:
+> >         Version: 3 (0x2)
+> >         Serial Number:
+> >             42:61:86:b2:29:3d:ca:eb:98:87:ae:3d:74:95:c7:f2:63:8f:8a:3b
+> >         Signature Algorithm: sha256WithRSAEncryption
+> >         Issuer: C =3D PL, ST =3D Poznan, L =3D Poznan, O =3D none, CN =
+=3D Secure
+> Boot Signing, emailAddress =3D example@example.com
+> >         Validity
+> >             Not Before: Feb 18 19:28:16 2020 GMT
+> >             Not After : Jan 25 19:28:16 2120 GMT
+> >         Subject: C =3D PL, ST =3D Poznan, L =3D Poznan, O =3D none, CN =
+=3D Secure
+> Boot Signing, emailAddress =3D example@example.com
+> >         Subject Public Key Info:
+> >             Public Key Algorithm: rsaEncryption
+> >                 Public-Key: (2048 bit)
+> >                 Modulus: [cut]
+> >                 Exponent: 65537 (0x10001)
+> >         X509v3 extensions:
+> >             X509v3 Subject Key Identifier:
+> >
+>  EC:57:4E:BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:F6
+> >             X509v3 Authority Key Identifier:
+> >
+>  EC:57:4E:BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:F6
+> >             X509v3 Basic Constraints: critical
+> >                 CA:FALSE
+> >             X509v3 Extended Key Usage:
+> >                 Code Signing, 1.3.6.1.4.1.311.10.3.6,
+> 1.3.6.1.4.1.2312.16.1.2
 >
-> On Tue, May 10, 2022 at 3:26 PM Dimitri John Ledkov <dimitri.ledkov@canon=
-ical.com> wrote:
->>
->> the MOK key as generated by Ubuntu/Debian tooling, creates a signing
->> certificate that self-limits itself to only support Kernel Module
->> signing.
->> Signatures made by such certificate, are not trusted by shim for the
->> purpose of code signing of bootloaders (i.e. grub) or kernels (i.e.
->> linux).
->> I also responded this on stackoverflow.
->>
->> The automatically generated MOK key is only usable to sign kernel
->> modules, i.e. self-built DKMS modules.
->>
->> --
->> okurrr,
->>
->> Dimitri
->>
->> On Tue, 10 May 2022 at 11:33, =C5=81ukasz Pi=C4=85tkowski <piontec@gmail=
-.com> wrote:
->> >
->> > Hi everyone - I'm new here!
->> >
->> > Sorry for going with my problem directly to the grub-devel maling list=
-, but I'm pretty sure my problem is GRUB related. Still, I've spent some ho=
-urs trying to find a solution on the Internet and I failed :( So, here it c=
-omes - if anyone has time to explain my problem to a layman, it would be aw=
-esome. Even better, if you can maybe answer here on stackoverflow, where it=
- can be easier to find, I believe (https://unix.stackexchange.com/questions=
-/701612/cant-load-self-signed-kernel-with-secure-boot-on-bad-shim-signature=
-).
->> >
->> > I'm running ubuntu with Secure Boot on. Everything works fine when I u=
-se a kernel that comes packaged from cannonical. Still, I have issues runni=
-ng a self-signed kernel (this is actually an externally built kernel, that =
-I have verified and want to use for my own machine). I'm pretty sure my sig=
-nature with MOK key is OK (verification below), but still when I try to boo=
-t the kernel from grub, after selecting the correct entry, I get an error t=
-hat reads "Loading ... error: bad shim signature." I'm wrapping my head aro=
-und it and can't find a solution. Why, even though both kernels are signed =
-with MOK keys, one of them works and the other doesn't?
->> >
->> > Here's info about kernel signatures:
->> >
->> > root@T495:~# sbsign --key /var/lib/shim-signed/mok/MOK.priv --cert /va=
-r/lib/shim-signed/mok/MOK.pem /boot/vmlinuz
->> > Image was already signed; adding additional signature
->> >
->> > root@T495:~# sbverify --list /boot/vmlinuz
->> > signature 1
->> > image signature issuers:
->> >  - /C=3DPL/ST=3DPoznan/L=3DPoznan/O=3Dnone/CN=3DSecure Boot Signing/em=
-ailAddress=3Dexample@example.com
->> > image signature certificates:
->> >  - subject: /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecure Boot Signing=
-/emailAddress=3Dexample@example.com
->> >    issuer:  /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecure Boot Signing=
-/emailAddress=3Dexample@example.com
->> > signature 2
->> > image signature issuers:
->> >  - /CN=3Dubuntu Secure Boot Module Signature key
->> > image signature certificates:
->> >  - subject: /CN=3Dubuntu Secure Boot Module Signature key
->> >    issuer:  /CN=3Dubuntu Secure Boot Module Signature key
->> >
->> >
->> > And here about MOK keys:
->> >
->> > root@T495:~# openssl x509 -in /var/lib/shim-signed/mok/MOK.pem -finger=
-print -noout
->> > SHA1 Fingerprint=3D81:A2:93:CB:06:6F:52:BA:D9:E2:39:68:9D:FA:E2:2B:0C:=
-95:3C:F7
->> > root@T495:~# mokutil --list-enrolled | grep "81:a2:93"
->> > SHA1 Fingerprint: 81:a2:93:cb:06:6f:52:ba:d9:e2:39:68:9d:fa:e2:2b:0c:9=
-5:3c:f7
->> >
->> > If there are any docs that help understand that, I'm happy to be redir=
-ected there :)
->> >
->> > piontec
->> > _______________________________________________
->> > Grub-devel mailing list
->> > Grub-devel@gnu.org
->> > https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
+> This is bad... certs that have 1.3.6.1.4.1.2312.16.1.2 cannot be used
+> to sign kernels.
+>
+> Your cert must _not_ have 1.3.6.1.4.1.2312.16.1.2 EKU set on it.
+>
+> You cannot use the same certificate to sign both kernel and modules.
+>
+> >             Netscape Comment:
+> >                 OpenSSL Generated Certificate
+> >     Signature Algorithm: sha256WithRSAEncryption
+> >     Signature Value: [cut]
+> >
+> > On Tue, May 10, 2022 at 3:26 PM Dimitri John Ledkov <
+> dimitri.ledkov@canonical.com> wrote:
+> >>
+> >> the MOK key as generated by Ubuntu/Debian tooling, creates a signing
+> >> certificate that self-limits itself to only support Kernel Module
+> >> signing.
+> >> Signatures made by such certificate, are not trusted by shim for the
+> >> purpose of code signing of bootloaders (i.e. grub) or kernels (i.e.
+> >> linux).
+> >> I also responded this on stackoverflow.
+> >>
+> >> The automatically generated MOK key is only usable to sign kernel
+> >> modules, i.e. self-built DKMS modules.
+> >>
+> >> --
+> >> okurrr,
+> >>
+> >> Dimitri
+> >>
+> >> On Tue, 10 May 2022 at 11:33, =C5=81ukasz Pi=C4=85tkowski <piontec@gma=
+il.com>
+> wrote:
+> >> >
+> >> > Hi everyone - I'm new here!
+> >> >
+> >> > Sorry for going with my problem directly to the grub-devel maling
+> list, but I'm pretty sure my problem is GRUB related. Still, I've spent
+> some hours trying to find a solution on the Internet and I failed :( So,
+> here it comes - if anyone has time to explain my problem to a layman, it
+> would be awesome. Even better, if you can maybe answer here on
+> stackoverflow, where it can be easier to find, I believe (
+> https://unix.stackexchange.com/questions/701612/cant-load-self-signed-ker=
+nel-with-secure-boot-on-bad-shim-signature
+> ).
+> >> >
+> >> > I'm running ubuntu with Secure Boot on. Everything works fine when I
+> use a kernel that comes packaged from cannonical. Still, I have issues
+> running a self-signed kernel (this is actually an externally built kernel=
+,
+> that I have verified and want to use for my own machine). I'm pretty sure
+> my signature with MOK key is OK (verification below), but still when I tr=
+y
+> to boot the kernel from grub, after selecting the correct entry, I get an
+> error that reads "Loading ... error: bad shim signature." I'm wrapping my
+> head around it and can't find a solution. Why, even though both kernels a=
+re
+> signed with MOK keys, one of them works and the other doesn't?
+> >> >
+> >> > Here's info about kernel signatures:
+> >> >
+> >> > root@T495:~# sbsign --key /var/lib/shim-signed/mok/MOK.priv --cert
+> /var/lib/shim-signed/mok/MOK.pem /boot/vmlinuz
+> >> > Image was already signed; adding additional signature
+> >> >
+> >> > root@T495:~# sbverify --list /boot/vmlinuz
+> >> > signature 1
+> >> > image signature issuers:
+> >> >  - /C=3DPL/ST=3DPoznan/L=3DPoznan/O=3Dnone/CN=3DSecure Boot
+> Signing/emailAddress=3Dexample@example.com
+> >> > image signature certificates:
+> >> >  - subject: /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecure Boot
+> Signing/emailAddress=3Dexample@example.com
+> >> >    issuer:  /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecure Boot
+> Signing/emailAddress=3Dexample@example.com
+> >> > signature 2
+> >> > image signature issuers:
+> >> >  - /CN=3Dubuntu Secure Boot Module Signature key
+> >> > image signature certificates:
+> >> >  - subject: /CN=3Dubuntu Secure Boot Module Signature key
+> >> >    issuer:  /CN=3Dubuntu Secure Boot Module Signature key
+> >> >
+> >> >
+> >> > And here about MOK keys:
+> >> >
+> >> > root@T495:~# openssl x509 -in /var/lib/shim-signed/mok/MOK.pem
+> -fingerprint -noout
+> >> > SHA1
+> Fingerprint=3D81:A2:93:CB:06:6F:52:BA:D9:E2:39:68:9D:FA:E2:2B:0C:95:3C:F7
+> >> > root@T495:~# mokutil --list-enrolled | grep "81:a2:93"
+> >> > SHA1 Fingerprint:
+> 81:a2:93:cb:06:6f:52:ba:d9:e2:39:68:9d:fa:e2:2b:0c:95:3c:f7
+> >> >
+> >> > If there are any docs that help understand that, I'm happy to be
+> redirected there :)
+> >> >
+> >> > piontec
+> >> > _______________________________________________
+> >> > Grub-devel mailing list
+> >> > Grub-devel@gnu.org
+> >> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >>
+> >> _______________________________________________
+> >> Grub-devel mailing list
+> >> Grub-devel@gnu.org
+> >> https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--000000000000c1319905dea9934b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Huh, I&#39;ve never seen that before... thanks, I&#39;m go=
+nna give it a try and report back!</div><br><div class=3D"gmail_quote"><div=
+ dir=3D"ltr" class=3D"gmail_attr">On Tue, May 10, 2022 at 4:44 PM Dimitri J=
+ohn Ledkov &lt;<a href=3D"mailto:dimitri.ledkov@canonical.com">dimitri.ledk=
+ov@canonical.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" =
+style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);pa=
+dding-left:1ex">On Tue, 10 May 2022 at 15:07, =C5=81ukasz Pi=C4=85tkowski &=
+lt;<a href=3D"mailto:piontec@gmail.com" target=3D"_blank">piontec@gmail.com=
+</a>&gt; wrote:<br>
+&gt;<br>
+&gt; What I&#39;m trying to do is to sign a mainline kernel built by ubuntu=
+ (<a href=3D"https://kernel.ubuntu.com/~kernel-ppa/mainline/" rel=3D"norefe=
+rrer" target=3D"_blank">https://kernel.ubuntu.com/~kernel-ppa/mainline/</a>=
+) with my private key, that is already enrolled to MOK, and boot it with Se=
+cure Boot.<br>
+&gt;<br>
+&gt; &gt; the MOK key as generated by Ubuntu/Debian tooling, creates a sign=
+ing certificate that self-limits itself to only support Kernel Module signi=
+ng.<br>
+&gt;<br>
+&gt; OK, that explains why the key in `/var/lib/shim-signed/mok` doesn&#39;=
+t work. Still, I have created my own key as well (listed below for inspecti=
+on, it has code signing extension), enrolled that key in MOK and signed the=
+ ubuntu mainline kernel (the kernel I&#39;m trying to boot) with it. The re=
+sult is exactly the same. I was using exactly the same procedure a few ubun=
+tu editions back and it was definitely working. From what I learned so far,=
+ this might be related to the BootHole bug (<a href=3D"https://cve.mitre.or=
+g/cgi-bin/cvename.cgi?name=3DCVE-2020-10713" rel=3D"noreferrer" target=3D"_=
+blank">https://cve.mitre.org/cgi-bin/cvename.cgi?name=3DCVE-2020-10713</a>)=
+ that was fixed some time ago.<br>
+&gt;<br>
+&gt; My generated key is:<br>
+&gt;<br>
+&gt; root@T495:~/mok# openssl x509 -in MOK.pem -text -noout<br>
+&gt; Certificate:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Data:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Version: 3 (0x2)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Serial Number:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A042:61:86:b2:29:3d:ca:eb=
+:98:87:ae:3d:74:95:c7:f2:63:8f:8a:3b<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Signature Algorithm: sha256WithRSAEnc=
+ryption<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Issuer: C =3D PL, ST =3D Poznan, L =
+=3D Poznan, O =3D none, CN =3D Secure Boot Signing, emailAddress =3D <a hre=
+f=3D"mailto:example@example.com" target=3D"_blank">example@example.com</a><=
+br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Validity<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Not Before: Feb 18 19:2=
+8:16 2020 GMT<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Not After : Jan 25 19:2=
+8:16 2120 GMT<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Subject: C =3D PL, ST =3D Poznan, L =
+=3D Poznan, O =3D none, CN =3D Secure Boot Signing, emailAddress =3D <a hre=
+f=3D"mailto:example@example.com" target=3D"_blank">example@example.com</a><=
+br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Subject Public Key Info:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Public Key Algorithm: r=
+saEncryption<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Public-Ke=
+y: (2048 bit)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Modulus: =
+[cut]<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Exponent:=
+ 65537 (0x10001)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 extensions:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 Subject Key Iden=
+tifier:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0EC:57:4E:=
+BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:F6<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 Authority Key Id=
+entifier:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0EC:57:4E:=
+BD:DC:1A:CF:B4:55:16:4A:CE:CB:E4:9E:44:5C:C4:63:F6<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 Basic Constraint=
+s: critical<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0CA:FALSE<=
+br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0X509v3 Extended Key Usa=
+ge:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Code Sign=
+ing, 1.3.6.1.4.1.311.10.3.6, 1.3.6.1.4.1.2312.16.1.2<br>
+<br>
+This is bad... certs that have 1.3.6.1.4.1.2312.16.1.2 cannot be used<br>
+to sign kernels.<br>
+<br>
+Your cert must _not_ have 1.3.6.1.4.1.2312.16.1.2 EKU set on it.<br>
+<br>
+You cannot use the same certificate to sign both kernel and modules.<br>
+<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Netscape Comment:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0OpenSSL G=
+enerated Certificate<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Signature Algorithm: sha256WithRSAEncryption<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Signature Value: [cut]<br>
+&gt;<br>
+&gt; On Tue, May 10, 2022 at 3:26 PM Dimitri John Ledkov &lt;<a href=3D"mai=
+lto:dimitri.ledkov@canonical.com" target=3D"_blank">dimitri.ledkov@canonica=
+l.com</a>&gt; wrote:<br>
+&gt;&gt;<br>
+&gt;&gt; the MOK key as generated by Ubuntu/Debian tooling, creates a signi=
+ng<br>
+&gt;&gt; certificate that self-limits itself to only support Kernel Module<=
+br>
+&gt;&gt; signing.<br>
+&gt;&gt; Signatures made by such certificate, are not trusted by shim for t=
+he<br>
+&gt;&gt; purpose of code signing of bootloaders (i.e. grub) or kernels (i.e=
+.<br>
+&gt;&gt; linux).<br>
+&gt;&gt; I also responded this on stackoverflow.<br>
+&gt;&gt;<br>
+&gt;&gt; The automatically generated MOK key is only usable to sign kernel<=
+br>
+&gt;&gt; modules, i.e. self-built DKMS modules.<br>
+&gt;&gt;<br>
+&gt;&gt; --<br>
+&gt;&gt; okurrr,<br>
+&gt;&gt;<br>
+&gt;&gt; Dimitri<br>
+&gt;&gt;<br>
+&gt;&gt; On Tue, 10 May 2022 at 11:33, =C5=81ukasz Pi=C4=85tkowski &lt;<a h=
+ref=3D"mailto:piontec@gmail.com" target=3D"_blank">piontec@gmail.com</a>&gt=
+; wrote:<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; Hi everyone - I&#39;m new here!<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; Sorry for going with my problem directly to the grub-devel ma=
+ling list, but I&#39;m pretty sure my problem is GRUB related. Still, I&#39=
+;ve spent some hours trying to find a solution on the Internet and I failed=
+ :( So, here it comes - if anyone has time to explain my problem to a layma=
+n, it would be awesome. Even better, if you can maybe answer here on stacko=
+verflow, where it can be easier to find, I believe (<a href=3D"https://unix=
+.stackexchange.com/questions/701612/cant-load-self-signed-kernel-with-secur=
+e-boot-on-bad-shim-signature" rel=3D"noreferrer" target=3D"_blank">https://=
+unix.stackexchange.com/questions/701612/cant-load-self-signed-kernel-with-s=
+ecure-boot-on-bad-shim-signature</a>).<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; I&#39;m running ubuntu with Secure Boot on. Everything works =
+fine when I use a kernel that comes packaged from cannonical. Still, I have=
+ issues running a self-signed kernel (this is actually an externally built =
+kernel, that I have verified and want to use for my own machine). I&#39;m p=
+retty sure my signature with MOK key is OK (verification below), but still =
+when I try to boot the kernel from grub, after selecting the correct entry,=
+ I get an error that reads &quot;Loading ... error: bad shim signature.&quo=
+t; I&#39;m wrapping my head around it and can&#39;t find a solution. Why, e=
+ven though both kernels are signed with MOK keys, one of them works and the=
+ other doesn&#39;t?<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; Here&#39;s info about kernel signatures:<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; root@T495:~# sbsign --key /var/lib/shim-signed/mok/MOK.priv -=
+-cert /var/lib/shim-signed/mok/MOK.pem /boot/vmlinuz<br>
+&gt;&gt; &gt; Image was already signed; adding additional signature<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; root@T495:~# sbverify --list /boot/vmlinuz<br>
+&gt;&gt; &gt; signature 1<br>
+&gt;&gt; &gt; image signature issuers:<br>
+&gt;&gt; &gt;=C2=A0 - /C=3DPL/ST=3DPoznan/L=3DPoznan/O=3Dnone/CN=3DSecure B=
+oot Signing/emailAddress=3D<a href=3D"mailto:example@example.com" target=3D=
+"_blank">example@example.com</a><br>
+&gt;&gt; &gt; image signature certificates:<br>
+&gt;&gt; &gt;=C2=A0 - subject: /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecur=
+e Boot Signing/emailAddress=3D<a href=3D"mailto:example@example.com" target=
+=3D"_blank">example@example.com</a><br>
+&gt;&gt; &gt;=C2=A0 =C2=A0 issuer:=C2=A0 /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/=
+CN=3DSecure Boot Signing/emailAddress=3D<a href=3D"mailto:example@example.c=
+om" target=3D"_blank">example@example.com</a><br>
+&gt;&gt; &gt; signature 2<br>
+&gt;&gt; &gt; image signature issuers:<br>
+&gt;&gt; &gt;=C2=A0 - /CN=3Dubuntu Secure Boot Module Signature key<br>
+&gt;&gt; &gt; image signature certificates:<br>
+&gt;&gt; &gt;=C2=A0 - subject: /CN=3Dubuntu Secure Boot Module Signature ke=
+y<br>
+&gt;&gt; &gt;=C2=A0 =C2=A0 issuer:=C2=A0 /CN=3Dubuntu Secure Boot Module Si=
+gnature key<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; And here about MOK keys:<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; root@T495:~# openssl x509 -in /var/lib/shim-signed/mok/MOK.pe=
+m -fingerprint -noout<br>
+&gt;&gt; &gt; SHA1 Fingerprint=3D81:A2:93:CB:06:6F:52:BA:D9:E2:39:68:9D:FA:=
+E2:2B:0C:95:3C:F7<br>
+&gt;&gt; &gt; root@T495:~# mokutil --list-enrolled | grep &quot;81:a2:93&qu=
+ot;<br>
+&gt;&gt; &gt; SHA1 Fingerprint: 81:a2:93:cb:06:6f:52:ba:d9:e2:39:68:9d:fa:e=
+2:2b:0c:95:3c:f7<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; If there are any docs that help understand that, I&#39;m happ=
+y to be redirected there :)<br>
+&gt;&gt; &gt;<br>
+&gt;&gt; &gt; piontec<br>
+&gt;&gt; &gt; _______________________________________________<br>
+&gt;&gt; &gt; Grub-devel mailing list<br>
+&gt;&gt; &gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-=
+devel@gnu.org</a><br>
+&gt;&gt; &gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel"=
+ rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinf=
+o/grub-devel</a><br>
+&gt;&gt;<br>
+&gt;&gt; _______________________________________________<br>
+&gt;&gt; Grub-devel mailing list<br>
+&gt;&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel=
+@gnu.org</a><br>
+&gt;&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=
+=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/gr=
+ub-devel</a><br>
+&gt;<br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
+.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
+oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-de=
+vel</a><br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
+
+--000000000000c1319905dea9934b--
 
