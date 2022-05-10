@@ -1,64 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1noPR2-0008FC-FY
-	for mharc-grub-devel@gnu.org; Tue, 10 May 2022 08:57:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47216)
+	id 1noPs6-0005TR-HJ
+	for mharc-grub-devel@gnu.org; Tue, 10 May 2022 09:25:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37464)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
- id 1noPQt-0008Dl-02
- for grub-devel@gnu.org; Tue, 10 May 2022 08:57:44 -0400
-Received: from bedivere.hansenpartnership.com ([2607:fcd0:100:8a00::2]:39760)
+ (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
+ id 1noPrk-0005MT-O2
+ for grub-devel@gnu.org; Tue, 10 May 2022 09:25:30 -0400
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123]:54440)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <James.Bottomley@HansenPartnership.com>)
- id 1noPQp-0005D8-GS
- for grub-devel@gnu.org; Tue, 10 May 2022 08:57:41 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=hansenpartnership.com; s=20151216; t=1652187452;
- bh=4WxC98Q/yM3YjeA1TrGGMz+CghuF/r0n+cXvWLkj2gc=;
- h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
- b=hwj/E4Ksbk5r8zrWFFEKvFrym75Stt1u56u2xuu7MeKQ3yQnRImybxBlhk7UM7pHT
- XK4sPmvPGQxYmYp8m3M1m8gbRFu20pSmOKbJGDFYNbBjbKaTMrTV4q39L4k4QzRgbd
- snyNs+ET4t+n47sswkhVItKgTxFFQTHiKhP3N44o=
-Received: from localhost (localhost [127.0.0.1])
- by bedivere.hansenpartnership.com (Postfix) with ESMTP id 9F0DB1286C68
- for <grub-devel@gnu.org>; Tue, 10 May 2022 08:57:32 -0400 (EDT)
-Received: from bedivere.hansenpartnership.com ([127.0.0.1])
- by localhost (bedivere.hansenpartnership.com [127.0.0.1]) (amavisd-new,
- port 10024) with ESMTP id RA22vuzI9s_u for <grub-devel@gnu.org>;
- Tue, 10 May 2022 08:57:32 -0400 (EDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=hansenpartnership.com; s=20151216; t=1652187452;
- bh=4WxC98Q/yM3YjeA1TrGGMz+CghuF/r0n+cXvWLkj2gc=;
- h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
- b=hwj/E4Ksbk5r8zrWFFEKvFrym75Stt1u56u2xuu7MeKQ3yQnRImybxBlhk7UM7pHT
- XK4sPmvPGQxYmYp8m3M1m8gbRFu20pSmOKbJGDFYNbBjbKaTMrTV4q39L4k4QzRgbd
- snyNs+ET4t+n47sswkhVItKgTxFFQTHiKhP3N44o=
-Received: from [IPv6:2601:5c4:4300:c551:a71:90ff:fec2:f05b] (unknown
- [IPv6:2601:5c4:4300:c551:a71:90ff:fec2:f05b])
+ (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
+ id 1noPrh-0005Yj-W8
+ for grub-devel@gnu.org; Tue, 10 May 2022 09:25:28 -0400
+Received: from mail-il1-f199.google.com (mail-il1-f199.google.com
+ [209.85.166.199])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest
- SHA256) (No client certificate requested)
- by bedivere.hansenpartnership.com (Postfix) with ESMTPSA id 418431286C07
- for <grub-devel@gnu.org>; Tue, 10 May 2022 08:57:32 -0400 (EDT)
-Message-ID: <e49f7eaf1732c3077cbcc36e20e6c7ec467d60d2.camel@HansenPartnership.com>
-Subject: Re: Can't find a solution to a failed secure boot kernel loading
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Tue, 10 May 2022 08:57:30 -0400
-In-Reply-To: <CAC9BVySvh2OaR4EFMLRBJaJWWaaPCpPXTkefX2xeT8_X5P0uYA@mail.gmail.com>
-References: <CAC9BVySvh2OaR4EFMLRBJaJWWaaPCpPXTkefX2xeT8_X5P0uYA@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.34.4 
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id A12D63F1C4
+ for <grub-devel@gnu.org>; Tue, 10 May 2022 13:25:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1652189118;
+ bh=i18wG/oZm5elOkgSD/9vNLi7ntKagg3fFbqgTDDktPU=;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+ To:Content-Type;
+ b=HW+r5zJUjx8OsqV3vkxVmJGY7jaE8ggs3UZhTVCCHUchqJgj9wjLoBdFhkTYnpMwF
+ sPnWt+mcWIjIlJvVlnIuNfEVY+ytvEoSx79Cs3+m3pYg/w94ughPa+Jwaa3ChAJA9N
+ ESv0n5Z87UIB5easv028Ctn0SPfd8M07vI1zbzNn0/8ZZfzAb15b+t4fUdsh9dbl7R
+ xw6O5f4EFQGokkaHq1+YlAJO/mULOFzhZQAAn6DvJi7io2mzO9GS8VZyBcrXI5G39g
+ VwLt+s/ZzelAX2yZbSVnL/Hd8PKkB3gqu2jIhi6tnU4GEmSW43iStHoc+xhktMjdWM
+ zjqkSOsK5etZw==
+Received: by mail-il1-f199.google.com with SMTP id
+ l8-20020a056e021aa800b002cf778c63caso6335569ilv.10
+ for <grub-devel@gnu.org>; Tue, 10 May 2022 06:25:18 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:content-transfer-encoding;
+ bh=i18wG/oZm5elOkgSD/9vNLi7ntKagg3fFbqgTDDktPU=;
+ b=VeEJLlYevMkGC6Lps//u4+tYLLx+1OFclXJke7gbu50M9MwkI+cb8CIZVA5xL4fUhi
+ 0K2iFVQH93B8jMTW5Bbg/uRMWHu9SnEXH/nEFdDwgBoRAy9sHCHclFRUpBbT2XLd5Wb/
+ u9lCnDUYB8rDTnKyRQ3w8Z45Kw7awa937w2hOfBGZSoS0v4HCXcO4laSbzRvRrvoYcbj
+ y9aGXiL+VmtS05GeBp+KUq9rIumypsYizafpojVfMg9rP0heBkxzDkrxWli+n1Jlo/PV
+ XqK5bRO5h+HUMa47XwPMxRgJPn02yQSBTfDN6VwGd6TBlmP1nQ66rSdhlZFTok/NSJGv
+ uFuQ==
+X-Gm-Message-State: AOAM531k5cRZsXLAhT9E1/EHPmBI50FCYN36uysqMzzVdKC2265Wi25R
+ 80uHODovue7cwfnZnt0B7r+DK7zvDQqL/uSfVAGLmM/J3zykhzLu4qbX6hizb42slMV+dozijfP
+ My4m34CCrS0ihkk4X751/91cS8YPl2h9T7dlLyzSW1u/o
+X-Received: by 2002:a02:9f8c:0:b0:32b:ab5:830c with SMTP id
+ a12-20020a029f8c000000b0032b0ab5830cmr10228842jam.86.1652189117266; 
+ Tue, 10 May 2022 06:25:17 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJyuJFZjzV/mp/huef/7RvDc1yxwxSyJy6RzwDuO/MQN62mOUuo94UBPiV56jKkuh/oUhz9wQzqMpCf3175dPFA=
+X-Received: by 2002:a02:9f8c:0:b0:32b:ab5:830c with SMTP id
+ a12-20020a029f8c000000b0032b0ab5830cmr10228827jam.86.1652189116963; Tue, 10
+ May 2022 06:25:16 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:fcd0:100:8a00::2;
- envelope-from=James.Bottomley@HansenPartnership.com;
- helo=bedivere.hansenpartnership.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+References: <CAC9BVySvh2OaR4EFMLRBJaJWWaaPCpPXTkefX2xeT8_X5P0uYA@mail.gmail.com>
+In-Reply-To: <CAC9BVySvh2OaR4EFMLRBJaJWWaaPCpPXTkefX2xeT8_X5P0uYA@mail.gmail.com>
+From: Dimitri John Ledkov <dimitri.ledkov@canonical.com>
+Date: Tue, 10 May 2022 14:24:40 +0100
+Message-ID: <CADWks+ZaM8bh1eSC-D=8Fj59mY35E8=MN+tztE6yTrotdWXDBg@mail.gmail.com>
+Subject: Re: Can't find a solution to a failed secure boot kernel loading
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=dimitri.ledkov@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -44
+X-Spam_score: -4.5
+X-Spam_bar: ----
+X-Spam_report: (-4.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -71,87 +85,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 May 2022 12:57:44 -0000
+X-List-Received-Date: Tue, 10 May 2022 13:25:33 -0000
 
-On Tue, 2022-05-10 at 12:28 +0200, Łukasz Piątkowski wrote:
+the MOK key as generated by Ubuntu/Debian tooling, creates a signing
+certificate that self-limits itself to only support Kernel Module
+signing.
+Signatures made by such certificate, are not trusted by shim for the
+purpose of code signing of bootloaders (i.e. grub) or kernels (i.e.
+linux).
+I also responded this on stackoverflow.
+
+The automatically generated MOK key is only usable to sign kernel
+modules, i.e. self-built DKMS modules.
+
+--=20
+okurrr,
+
+Dimitri
+
+On Tue, 10 May 2022 at 11:33, =C5=81ukasz Pi=C4=85tkowski <piontec@gmail.co=
+m> wrote:
+>
 > Hi everyone - I'm new here!
-> 
-> Sorry for going with my problem directly to the grub-devel maling
-> list, but I'm pretty sure my problem is GRUB related. Still, I've
-> spent some hours trying to find a solution on the Internet and I
-> failed :( So, here it comes
-> - if anyone has time to explain my problem to a layman, it would be
-> awesome. Even better, if you can maybe answer here on stackoverflow,
-> where it can be easier to find, I believe (
-> https://unix.stackexchange.com/questions/701612/cant-load-self-signed-kernel-with-secure-boot-on-bad-shim-signature
-> ).
-> 
-> I'm running ubuntu with Secure Boot on. Everything works fine when I
-> use a kernel that comes packaged from cannonical. Still, I have
-> issues running a self-signed kernel (this is actually an externally
-> built kernel,
-
-Please can you clarify what you're doing, because the sbverify you show
-below isn't an externally built kernel, it must be an Ubuntu kernel to
-have an ubuntu signature on it, or is that ubuntu certificate one you
-created?
-
-Is your problem that this kernel with the dual signature won't boot
-even though the Ubuntu key should be in shim/mok, or that you have
-another kernel you didn't attach the sbverify output for that won't
-boot?
-
-James
-
->  that I have verified and want to use for my own machine). I'm pretty
-> sure my signature with MOK key is OK (verification below), but still
-> when I try to boot the kernel from grub, after selecting the correct
-> entry, I get an error that reads "Loading ... error: bad shim
-> signature." I'm wrapping my head around it and can't find a solution.
-> Why, even though both kernels are signed with MOK keys, one of them
-> works and the other doesn't?
-> 
+>
+> Sorry for going with my problem directly to the grub-devel maling list, b=
+ut I'm pretty sure my problem is GRUB related. Still, I've spent some hours=
+ trying to find a solution on the Internet and I failed :( So, here it come=
+s - if anyone has time to explain my problem to a layman, it would be aweso=
+me. Even better, if you can maybe answer here on stackoverflow, where it ca=
+n be easier to find, I believe (https://unix.stackexchange.com/questions/70=
+1612/cant-load-self-signed-kernel-with-secure-boot-on-bad-shim-signature).
+>
+> I'm running ubuntu with Secure Boot on. Everything works fine when I use =
+a kernel that comes packaged from cannonical. Still, I have issues running =
+a self-signed kernel (this is actually an externally built kernel, that I h=
+ave verified and want to use for my own machine). I'm pretty sure my signat=
+ure with MOK key is OK (verification below), but still when I try to boot t=
+he kernel from grub, after selecting the correct entry, I get an error that=
+ reads "Loading ... error: bad shim signature." I'm wrapping my head around=
+ it and can't find a solution. Why, even though both kernels are signed wit=
+h MOK keys, one of them works and the other doesn't?
+>
 > Here's info about kernel signatures:
-> 
-> root@T495:~# sbsign --key /var/lib/shim-signed/mok/MOK.priv --cert
-> /var/lib/shim-signed/mok/MOK.pem /boot/vmlinuz
+>
+> root@T495:~# sbsign --key /var/lib/shim-signed/mok/MOK.priv --cert /var/l=
+ib/shim-signed/mok/MOK.pem /boot/vmlinuz
 > Image was already signed; adding additional signature
-> 
+>
 > root@T495:~# sbverify --list /boot/vmlinuz
 > signature 1
 > image signature issuers:
->  - /C=PL/ST=Poznan/L=Poznan/O=none/CN=Secure Boot
-> Signing/emailAddress=
-> example@example.com
+>  - /C=3DPL/ST=3DPoznan/L=3DPoznan/O=3Dnone/CN=3DSecure Boot Signing/email=
+Address=3Dexample@example.com
 > image signature certificates:
->  - subject: /C=PL/ST=yes/L=yes/O=none/CN=Secure Boot
-> Signing/emailAddress=
-> example@example.com
->    issuer:  /C=PL/ST=yes/L=yes/O=none/CN=Secure Boot
-> Signing/emailAddress=
-> example@example.com
+>  - subject: /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecure Boot Signing/em=
+ailAddress=3Dexample@example.com
+>    issuer:  /C=3DPL/ST=3Dyes/L=3Dyes/O=3Dnone/CN=3DSecure Boot Signing/em=
+ailAddress=3Dexample@example.com
 > signature 2
 > image signature issuers:
->  - /CN=ubuntu Secure Boot Module Signature key
+>  - /CN=3Dubuntu Secure Boot Module Signature key
 > image signature certificates:
->  - subject: /CN=ubuntu Secure Boot Module Signature key
->    issuer:  /CN=ubuntu Secure Boot Module Signature key
-> 
-> 
+>  - subject: /CN=3Dubuntu Secure Boot Module Signature key
+>    issuer:  /CN=3Dubuntu Secure Boot Module Signature key
+>
+>
 > And here about MOK keys:
-> 
-> root@T495:~# openssl x509 -in /var/lib/shim-signed/mok/MOK.pem
-> -fingerprint
-> -noout
-> SHA1
-> Fingerprint=81:A2:93:CB:06:6F:52:BA:D9:E2:39:68:9D:FA:E2:2B:0C:95:3C:
-> F7
+>
+> root@T495:~# openssl x509 -in /var/lib/shim-signed/mok/MOK.pem -fingerpri=
+nt -noout
+> SHA1 Fingerprint=3D81:A2:93:CB:06:6F:52:BA:D9:E2:39:68:9D:FA:E2:2B:0C:95:=
+3C:F7
 > root@T495:~# mokutil --list-enrolled | grep "81:a2:93"
-> SHA1 Fingerprint:
-> 81:a2:93:cb:06:6f:52:ba:d9:e2:39:68:9d:fa:e2:2b:0c:95:3c:f7
-> 
-> If there are any docs that help understand that, I'm happy to be
-> redirected
-> there :)
-
+> SHA1 Fingerprint: 81:a2:93:cb:06:6f:52:ba:d9:e2:39:68:9d:fa:e2:2b:0c:95:3=
+c:f7
+>
+> If there are any docs that help understand that, I'm happy to be redirect=
+ed there :)
+>
+> piontec
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
