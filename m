@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nooD8-0005qv-En
-	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 11:25:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58988)
+	id 1nooJi-0000Jo-BH
+	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 11:31:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60734)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
- id 1nooD6-0005qj-Qi
- for grub-devel@gnu.org; Wed, 11 May 2022 11:25:08 -0400
-Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f]:45811)
+ id 1nooJd-0000Hs-NO
+ for grub-devel@gnu.org; Wed, 11 May 2022 11:31:54 -0400
+Received: from mail-lj1-x233.google.com ([2a00:1450:4864:20::233]:33725)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <chris@colorremedies.com>)
- id 1nooD5-0007XV-5H
- for grub-devel@gnu.org; Wed, 11 May 2022 11:25:08 -0400
-Received: by mail-lj1-x22f.google.com with SMTP id bx33so3033381ljb.12
- for <grub-devel@gnu.org>; Wed, 11 May 2022 08:25:06 -0700 (PDT)
+ id 1nooJb-00006a-Np
+ for grub-devel@gnu.org; Wed, 11 May 2022 11:31:53 -0400
+Received: by mail-lj1-x233.google.com with SMTP id m23so3144881ljc.0
+ for <grub-devel@gnu.org>; Wed, 11 May 2022 08:31:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=colorremedies-com.20210112.gappssmtp.com; s=20210112;
  h=mime-version:from:date:message-id:subject:to;
- bh=xpxLeBFpj8tmo9927dFy7xas/4cCanElhMQaPjoILSM=;
- b=VIrDZ5jbJF37POqF7x4b11OFyF1zt5V4UjiSCWSwkYxlo5u9FtdKxWefZE29CrXTFK
- 8TtgStBvSidTXdySAAFOlb/0hUUI8oDlc+xu+TFXfRLZSqzIz/dQjvADicvcbF1n5KHA
- nzRdRLr65dNkAWU/rysxUj2zGL9jKz9jQGqMcGbRUqSOjniCXDxtt9/HAIuUKIhJTdiJ
- 1Ey2zypcVjiOEiQwl2Cu90P9+0zbBI3SipQGwex3w+EvJN0hNSXXuXydVPRjAlex8UEY
- izMAQSiDWvHapRJ7wewz5OtPX5nSYmtFD2wTR1LMDhhFGgANjxpyv4wS/nW6TAFELOv+
- mWoA==
+ bh=UY+ho8fLWMO7TLK+kUP5g+XaplQQErQmaoFNm1F8kho=;
+ b=iE9HhTMREbCSAE0dxHdSzIXCDkkjYjFvdMKCanNgKMfiGY5AqOIfystbBQTJktvjcN
+ zrgDFZp7WljStfDcpMdhBWZzxlBRCqaZ2hgYoQ9UHRmPxRflAeASifxV1aAVknDjtbfP
+ 9Ytpd3ARvNKc8HhqJaOjscdHmkUsl1EHbs+yhc2j4YpDpHLqPTv/DZIShWR2dNW83GOk
+ yu2Csh7ULtYxjyJ0wS6l6oVQ9LBdNmdma5XtoqJg8lKBSdgMzpF1lPTIjwJxKOVu25ep
+ DAYhv1fe1MTBkEOI3Y67nLz5UGnv3beM8JBpe5gfeyLs9UTym+l+qmqn1Y2ZnQrkoH2P
+ blyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=xpxLeBFpj8tmo9927dFy7xas/4cCanElhMQaPjoILSM=;
- b=b9cLjjjtpI3F+nzN9EVW2unvmsoJKL1B4nkn6RTBHd7DEzcZSdWls7P/n9mor0vRGK
- gN9dypNZkhIA/VhsmXGFKElFyWGX/C7QBBDrvC+33ZvIxTSCkW113FStN4uf9K1kBVGt
- 8tt8LoDFucJjg8U9Sj8poOU6uBQDlOcAp05juqg8VhhfNNaKA4dhJFOCsw1W14PzjkvL
- 6c2nltNaDtq7hpcUrJullo6o9nVML2fuN0RCDnJ2LV9BM52PQG0qv6hNALX1p7E0AQ4r
- EYOOrkY+8yYS10IfWLzn1tB/eTYLOoOfed7oKvm7jeXskcTrFV+qpPbSYaFzpUnifptb
- EusA==
-X-Gm-Message-State: AOAM532lJ5Cr5P33Ali156YroFuszch/bI42rtCRn+9IF4q+4K5I1vAh
- VY9z95dXKJFiAck2jTOnswNzbbiw8LjtGI4raU9UP3ZPwZA5BiSAupM=
-X-Google-Smtp-Source: ABdhPJwjrPPrcmyIfJMn3GVWnQt8kbhBtc76xmh+wAG05xChNuKSx/vMUFvsWY3/NJRB9P6X2F2XLDVog8KkZ897XUQ=
-X-Received: by 2002:a2e:b98b:0:b0:24f:1b64:a7b7 with SMTP id
- p11-20020a2eb98b000000b0024f1b64a7b7mr17449376ljp.331.1652282705246; Wed, 11
- May 2022 08:25:05 -0700 (PDT)
+ bh=UY+ho8fLWMO7TLK+kUP5g+XaplQQErQmaoFNm1F8kho=;
+ b=VQoSe/AJvdaInsUk1QC041zEiHqnNeUOkkolytwxN6Qdf3TbOfVVbC2QcEUVHDvxFK
+ WP4DHTWQzIWxbREUPokyj0J1pp5Pv2D5WGyMTQWo6Q5AA7Bt7+ZvNXZAmA1Xx+/PbUcc
+ Ay4v1emnjALEZ4oPtTBzUTAze/m/VElB+Yhbh8xwqbvkPioRf0MSBEc4dw7FkZvVW7Dz
+ VQe+MVWESXkeJfVAIqio95x25T+1i7+GRgSL6505CySVN3QV2Llo/G15aupkV6SoknXS
+ ZNfwkcSwf6TXBNcaVMxmRm0YlzYD+Rax1a5TOa00rvPOC51WuYP5almb9q5eCSoqi23k
+ Q9VQ==
+X-Gm-Message-State: AOAM533pjId5LYc8ug0jw4XGS3cm2Pm0Pyf0VJj1PSc7grwy/kU0OqLu
+ vXB+b+70QbuUW30gENeCcXmLRYYOAtX+eQXioAfVlC4jJp//KyaD
+X-Google-Smtp-Source: ABdhPJzjZ8zE0GaAJ9cZZHx7kblpSpwfhE9UFxmYIoqKDxzBozEqQnGtIVLXZKqwwxtVksBdRdb79Eh0GS4g/0fQF68=
+X-Received: by 2002:a2e:2c0f:0:b0:24f:13ab:efed with SMTP id
+ s15-20020a2e2c0f000000b0024f13abefedmr17721099ljs.357.1652283108835; Wed, 11
+ May 2022 08:31:48 -0700 (PDT)
 MIME-Version: 1.0
 From: Chris Murphy <lists@colorremedies.com>
-Date: Wed, 11 May 2022 11:24:49 -0400
-Message-ID: <CAJCQCtR3-kvx7NhzQBArueZcu2a0fOBwcCeqbJ2A2Mb-GvKkjg@mail.gmail.com>
-Subject: multibooting Linux distros with UEFI Secure Boot
+Date: Wed, 11 May 2022 11:31:32 -0400
+Message-ID: <CAJCQCtQRh+kFVkBOwpQaZaG7Z-7HZt_hwHaxY3rrin24BfOeBg@mail.gmail.com>
+Subject: a GRUB command to show the UEFI built-in boot manager
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
- envelope-from=chris@colorremedies.com; helo=mail-lj1-x22f.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::233;
+ envelope-from=chris@colorremedies.com; helo=mail-lj1-x233.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -66,27 +66,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 May 2022 15:25:09 -0000
+X-List-Received-Date: Wed, 11 May 2022 15:31:54 -0000
 
 Hi,
 
-A given NVRAM entry points to a particular distro shim+GRUB, and it's
-not possible to use either chainloader or configfile to forward to
-another distro's GRUB. If GRUB wants to support the multiboot Linux
-case, it needs some way of discovering other distro's shim+GRUB comb
-in NVRAM and on the EFI system volume, to populate the GRUB menu. And
-then the user can select that distro in the GRUB menu, which causes
-GRUB to use --bootnext to do a one-time boot using that UEFI boot
-entry, thus loading that distro's signed shim+GRUB combo.
+There's GRUB command "fwsetup" to bring the user from GRUB to the
+firmware's setup menu.
 
-Or, is this just not a priority for the foreseeable future, and users
-will have to use the UEFI firmware's built-in boot manager for this
-use case?
-
-
-This seems related to thread: "How to boot Windows when Bitlocker
-enabled with key sealed in TPM External"
-https://lists.gnu.org/archive/html/grub-devel/2022-02/msg00072.html
+Could there be a command that brings the user to the firmware's
+built-in boot manager? a.k.a. boot order, a.k.a. boot selection? I'm
+offhand not seeing a UEFI command to bring up this specific firmware
+menu though...
 
 Thanks,
 
