@@ -1,70 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nodSK-00053j-Qu
-	for mharc-grub-devel@gnu.org; Tue, 10 May 2022 23:56:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58980)
+	id 1noeM2-0004Cf-KS
+	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 00:53:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36754)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nodSJ-00053T-KM
- for grub-devel@gnu.org; Tue, 10 May 2022 23:56:07 -0400
-Received: from mail-vs1-xe2d.google.com ([2607:f8b0:4864:20::e2d]:35328)
+ id 1noeLz-0004Bd-DG
+ for grub-devel@gnu.org; Wed, 11 May 2022 00:53:39 -0400
+Received: from mail-vs1-xe2a.google.com ([2607:f8b0:4864:20::e2a]:46769)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nodSE-0006cH-2J
- for grub-devel@gnu.org; Tue, 10 May 2022 23:56:05 -0400
-Received: by mail-vs1-xe2d.google.com with SMTP id d22so762503vsf.2
- for <grub-devel@gnu.org>; Tue, 10 May 2022 20:56:01 -0700 (PDT)
+ id 1noeLx-0005ni-DD
+ for grub-devel@gnu.org; Wed, 11 May 2022 00:53:39 -0400
+Received: by mail-vs1-xe2a.google.com with SMTP id z144so788525vsz.13
+ for <grub-devel@gnu.org>; Tue, 10 May 2022 21:53:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=yv+htlS1FZWoBxZbqZU8fKu3BBK81EIQLdV6gf9XPHI=;
- b=WRwhJJRVQORczAS+L8lAznDID1qyyGUK8jNxqDoFui95CNpepKH7ilu7SH7UdsgpkS
- TlYc0rzbVTyhCQP6VgtKfWX9/qP+7C6aiSQynj7CIK3WcaH9p9eW2jHftmHmCdi5lSHx
- UmgOZFUBZ9mGeiYsbl/JiP8QceNitoDBF3zVmOjdtYaaJulpA5Zg31I5QmNrafH+Ic+W
- z8DNfa5EmVGMj1UIoDYfi43ylUpVAMQ1UGC0qkT6juoqYJR0bmyuDb1cVeVQkeytg5R5
- MEeP7U1+gL2OUZRFpi8b8Yx4ypHnz9cOS3F1w7PB/0467Khp2mcFK7yrT83BZknLvQ74
- KhOA==
+ bh=At3KcE5VlZ3ZOk18IpfbWCfDeTkc6l43HJSGDlwjH9Q=;
+ b=8K0NSCrSgNhXuw5JvlnbughmxHla6QOzMDDLxtOWpgE68PTK+VO/S/8SKElj45+l2n
+ 6FOoINTsMgiqLlKOdPD/YSsaTwX52Gq38TVqZZrAkSnWln0ZamvbktGgWWSV+ukQIiqK
+ CvRf48aMxh36ny5b5FCzleoX+e2Up1FTMoJ0gPcUJdTA825Qvg/kF4rvR5h+Zj2Vh+Lr
+ CQhOtTNHi/K7xYauktK/v+78i7zFh54Bp9wQVCFHcNuzZ4Qbh3Oh1Er1l4J6sdxkX1Xl
+ BNSVNQf0xKzIJLiyz15kKgWy5RvcWd3uXOHJD5SMnYwcJGCorn906vTFe8Xn93PqpKBL
+ l7BA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=yv+htlS1FZWoBxZbqZU8fKu3BBK81EIQLdV6gf9XPHI=;
- b=VVqoDecxt4x5o1TaGXFszKZJ/mik4MbBX4SDDLazXpOXQNUNKatHNNCzIK4en3ATJH
- b8fIbrhPYTQHaY9l5Lwyg2AWPFeQfuc3ts8ylT3c7+0l03iaEUFFRFQOkpq4fxrip/Ik
- F1wIqgfwVu8fw36w7eZiW4tWGJRQ7d3EFPzXH4Jnt2Tg6vpsILwXkD0k09klQLcSvBNG
- tmItZc7BLdj9+aDLdV2L5SdqRFtZULgVsT7Ci5egAGAMLqP8BUh1cVxxY0ess3zvTHay
- /YF/tg3f9Xa4VEumFAFxN9vxJNPcfQ4O1tpAtTA+SeVaYD1mxgpTZmDRDwkIDHzyGp0N
- aAag==
-X-Gm-Message-State: AOAM530chVl+Hy46pOVDG4pqXzTQYu5cQMVHxxZiZ0c2ePMm4wUM80Ab
- WBrhZXnJrfk/1NU/Nn/QurzsDccQOoQLx4DM
-X-Google-Smtp-Source: ABdhPJzefaYjS3HelvfzX2zYULeJwVUbKxbLIohDkne7FvFcM3jiajFvA441nSP7uHH8gOCBnuVD3Q==
-X-Received: by 2002:a05:6102:282c:b0:331:3666:d900 with SMTP id
- ba12-20020a056102282c00b003313666d900mr9527163vsb.82.1652241360551; 
- Tue, 10 May 2022 20:56:00 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=At3KcE5VlZ3ZOk18IpfbWCfDeTkc6l43HJSGDlwjH9Q=;
+ b=4/3QFSeVGYuoiOWBGWoFaxr4PdCMCKnFqpR5LR2diQbbxAHC/BBJRR8Czns1SZAj+k
+ YGKn6hNsf3nGDvJN6gtQnP8iu0t3LYnbb1IPciU7/dr4iH87nZqhC+IUz4UVjzYkXgn6
+ o++xZSwaFWuomVPQnanFOqwHzJqb5EVovbzMpZs572OTbuX1StlZAS2ATf7qDYuOrlAt
+ aN9ajwa12LwCoidhO10yJx7Mzyf9rhZEpUDRDapOYCZUl4QsMvDTObhEXoSiW1gRykyf
+ qgTNhrJe+sNhBtPdZ9sr30bA65qkWznTRzjj6vnMzIHwrBf2RyD+Qoau4ebgFq9DM/6o
+ 4eRg==
+X-Gm-Message-State: AOAM533tgJY1fod36tW9UzKnK8lR0YqnD47qYgq2OLW+STFb3RcwtQlo
+ yiuapNJe15m8vWan5QltDpOSWETOuoNkD5k/
+X-Google-Smtp-Source: ABdhPJxzjzA+vE0Ji5C5+769Li0Kj2Yt6yIlGfVjPlE4pobEA9CpVeppqzliAyO4OTbsT32B7HY5Tw==
+X-Received: by 2002:a67:c508:0:b0:32c:d8fc:18c0 with SMTP id
+ e8-20020a67c508000000b0032cd8fc18c0mr13176157vsk.72.1652244814981; 
+ Tue, 10 May 2022 21:53:34 -0700 (PDT)
+Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- r4-20020a056102320400b0032d275e6904sm132385vsf.4.2022.05.10.20.55.58
+ o75-20020a9f3551000000b0036510b0d45csm169239uao.10.2022.05.10.21.53.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 May 2022 20:56:00 -0700 (PDT)
-Date: Tue, 10 May 2022 22:55:52 -0500
+ Tue, 10 May 2022 21:53:34 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
-To: Josselin Poiret <dev@jpoiret.xyz>
-Cc: Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr>, The
- development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v2 3/3] grub-core/kern/disk.c: handle LUKS2 devices
-Message-ID: <20220510225552.1b9aaa94@crass-HP-ZBook-15-G2>
-In-Reply-To: <87ee12tpsd.fsf@jpoiret.xyz>
-References: <20220329103158.4096409-1-pierre-louis.bonicoli@libregerbil.fr>
- <20220329103158.4096409-4-pierre-louis.bonicoli@libregerbil.fr>
- <20220504164708.5322406a@crass-HP-ZBook-15-G2>
- <87ee12tpsd.fsf@jpoiret.xyz>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH 1/3] disk: Allow read hook callback to take read buffer to
+ potentially modify it
+Date: Tue, 10 May 2022 23:53:07 -0500
+Message-Id: <b1a79dbdb804be4ca457742ad632c15367b9301f.1652242759.git.development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1652242759.git.development@efficientek.com>
+References: <cover.1652242759.git.development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e2d;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe2d.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e2a;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe2a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -83,69 +81,326 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 May 2022 03:56:07 -0000
+X-List-Received-Date: Wed, 11 May 2022 04:53:39 -0000
 
-On Mon, 09 May 2022 22:27:30 +0200
-Josselin Poiret <dev@jpoiret.xyz> wrote:
+It will be desirable in the future to allow having the read hook modify the
+data passed back from a read function call on a disk or file. This adds that
+infrustructure and has no impact on code flow for existing uses of the read
+hook. Also changed is that now when the read hook callback is called it can
+also indicate what error code should be sent back to the read caller.
 
-> Hello everyone,
-> 
-> Glenn Washburn <development@efficientek.com> writes:
-> 
-> > I don't really like this, but it gets the job done and is a work-around
-> > for a peculiarity of the LUKS2 backend. The cheat mount code for
-> > cryptodisk does only calls scan() and not recover_key(). For LUKS1 scan
-> > will return a grub_cryptodisk_t with log_sector_size set, but LUKS2
-> > will not. This is because for LUKS1 the log_sector_size is constant
-> > (LUKS1 also sets most of the other properties of the cryptodisk device,
-> > like crypto algorithm, because they are in the binary header). However,
-> > for LUKS2 the sector size (along with other properties) is in the json
-> > header, which isn't getting parsed in scan(). 
-> >
-> > For single segment LUKS2 containers, scan() could get the sector size
-> > from the json segment object. The LUKS2 spec says that normal LUKS2
-> > devices are single segment[1], so this should work in the the cases the
-> > care about (currently). scan() would not be able to fill in the other
-> > properties, like crypto algorithm, because that depends on the keyslot
-> > used, which needs key recovery to be determined. To avoid parsing the
-> > json data twice, once in scan() and once in recover_key(), which should
-> > be avoided, the parsed json object could be put in the grub_cryptodisk_t
-> > in scan(), and used and freed in recover_key(). We'd probably also want
-> > to add a way for grub_cryptodisk_t objects to get cleaned up by the
-> > backend using them, so that the json object could be freed even if
-> > recover_key() is never called.
-> >
-> > I think the above is the real fix, a moderate amount more work, and not
-> > something I'd expect Pierre-Louis to take up. So if we're not going to
-> > do this to get this functionality to work, we'll need a hack to get it
-> > working. However, I'd prefer a different one.
-> >
-> > I've not tested this, but it seems to me that we can set the
-> > log_sector_size field to GRUB_DISK_SECTOR_BITS _if_ it equals zero in
-> > grub_cryptodisk_cheat_insert(). This limits the hack to only GRUB
-> > host/user-space code.
-> 
-> Regarding these last lines, it's also possible to directly ask dm for
-> the actual sector size when cheatmounting, as well as the crypto
-> algorithm, bypassing the whole issue of parsing the json and finding the
-> right slot.  This is roughly what's done in patch 2 of [1], maybe this
-> workaround would be more to your liking?
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ grub-core/commands/blocklist.c | 10 ++++++----
+ grub-core/commands/loadenv.c   |  8 +++++---
+ grub-core/commands/testload.c  |  4 +++-
+ grub-core/fs/hfspluscomp.c     |  4 ++--
+ grub-core/fs/ntfscomp.c        | 14 +++++++-------
+ grub-core/kern/disk.c          | 12 ++++++------
+ grub-core/lib/progress.c       | 11 +++++++----
+ grub-core/net/net.c            |  2 +-
+ include/grub/disk.h            |  6 +++---
+ 9 files changed, 40 insertions(+), 31 deletions(-)
 
-Hah! Yes, thanks for reminding me. I forgot I'd suggested this and its
-a better approach than what I suggested above. And probably the one I'd
-support, but I need to more thoroughly take a look at it.
+diff --git a/grub-core/commands/blocklist.c b/grub-core/commands/blocklist.c
+index 944449b77..48fd85a33 100644
+--- a/grub-core/commands/blocklist.c
++++ b/grub-core/commands/blocklist.c
+@@ -53,9 +53,9 @@ print_blocklist (grub_disk_addr_t sector, unsigned num,
+ }
+ 
+ /* Helper for grub_cmd_blocklist.  */
+-static void
++static grub_err_t
+ read_blocklist (grub_disk_addr_t sector, unsigned offset, unsigned length,
+-		void *data)
++		char *buf __attribute__ ((unused)), void *data)
+ {
+   struct blocklist_ctx *ctx = data;
+ 
+@@ -70,7 +70,7 @@ read_blocklist (grub_disk_addr_t sector, unsigned offset, unsigned length,
+ 	}
+ 
+       if (!length)
+-	return;
++	return GRUB_ERR_NONE;
+       print_blocklist (ctx->start_sector, ctx->num_sectors, 0, 0, ctx);
+       ctx->num_sectors = 0;
+     }
+@@ -87,7 +87,7 @@ read_blocklist (grub_disk_addr_t sector, unsigned offset, unsigned length,
+     }
+ 
+   if (!length)
+-    return;
++    return GRUB_ERR_NONE;
+ 
+   if (length & (GRUB_DISK_SECTOR_SIZE - 1))
+     {
+@@ -103,6 +103,8 @@ read_blocklist (grub_disk_addr_t sector, unsigned offset, unsigned length,
+       ctx->start_sector = sector;
+       ctx->num_sectors = length >> GRUB_DISK_SECTOR_BITS;
+     }
++
++  return GRUB_ERR_NONE;
+ }
+ 
+ static grub_err_t
+diff --git a/grub-core/commands/loadenv.c b/grub-core/commands/loadenv.c
+index 3fd664aac..166445849 100644
+--- a/grub-core/commands/loadenv.c
++++ b/grub-core/commands/loadenv.c
+@@ -352,16 +352,16 @@ struct grub_cmd_save_env_ctx
+ };
+ 
+ /* Store blocklists in a linked list.  */
+-static void
++static grub_err_t
+ save_env_read_hook (grub_disk_addr_t sector, unsigned offset, unsigned length,
+-		    void *data)
++		    char *buf __attribute__ ((unused)), void *data)
+ {
+   struct grub_cmd_save_env_ctx *ctx = data;
+   struct blocklist *block;
+ 
+   block = grub_malloc (sizeof (*block));
+   if (! block)
+-    return;
++    return GRUB_ERR_NONE;
+ 
+   block->sector = sector;
+   block->offset = offset;
+@@ -374,6 +374,8 @@ save_env_read_hook (grub_disk_addr_t sector, unsigned offset, unsigned length,
+   ctx->tail = block;
+   if (! ctx->head)
+     ctx->head = block;
++
++  return GRUB_ERR_NONE;
+ }
+ 
+ static grub_err_t
+diff --git a/grub-core/commands/testload.c b/grub-core/commands/testload.c
+index ff01a0516..76a8af94c 100644
+--- a/grub-core/commands/testload.c
++++ b/grub-core/commands/testload.c
+@@ -32,10 +32,11 @@
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+ /* Helper for grub_cmd_testload.  */
+-static void
++static grub_err_t
+ read_progress (grub_disk_addr_t sector __attribute__ ((unused)),
+ 	       unsigned offset __attribute__ ((unused)),
+ 	       unsigned len,
++	       char *buf __attribute__ ((unused)),
+ 	       void *data __attribute__ ((unused)))
+ {
+   for (; len >= GRUB_DISK_SECTOR_SIZE; len -= GRUB_DISK_SECTOR_SIZE)
+@@ -43,6 +44,7 @@ read_progress (grub_disk_addr_t sector __attribute__ ((unused)),
+   if (len)
+     grub_xputs (".");
+   grub_refresh ();
++  return GRUB_ERR_NONE;
+ }
+ 
+ static grub_err_t
+diff --git a/grub-core/fs/hfspluscomp.c b/grub-core/fs/hfspluscomp.c
+index 095ea48c9..48ae438d8 100644
+--- a/grub-core/fs/hfspluscomp.c
++++ b/grub-core/fs/hfspluscomp.c
+@@ -123,7 +123,7 @@ hfsplus_read_compressed_real (struct grub_hfsplus_file *node,
+     {
+       grub_memcpy (buf, node->cbuf + pos, len);
+       if (grub_file_progress_hook && node->file)
+-	grub_file_progress_hook (0, 0, len, node->file);
++	grub_file_progress_hook (0, 0, len, NULL, node->file);
+       return len;
+     }
+ 
+@@ -170,7 +170,7 @@ hfsplus_read_compressed_real (struct grub_hfsplus_file *node,
+       grub_memcpy (buf, node->cbuf + (pos % HFSPLUS_COMPRESS_BLOCK_SIZE),
+ 		   curlen);
+       if (grub_file_progress_hook && node->file)
+-	grub_file_progress_hook (0, 0, curlen, node->file);
++	grub_file_progress_hook (0, 0, curlen, NULL, node->file);
+       buf += curlen;
+       pos += curlen;
+       len -= curlen;
+diff --git a/grub-core/fs/ntfscomp.c b/grub-core/fs/ntfscomp.c
+index 3cd97d337..a009f2c2d 100644
+--- a/grub-core/fs/ntfscomp.c
++++ b/grub-core/fs/ntfscomp.c
+@@ -227,7 +227,7 @@ read_block (struct grub_ntfs_rlst *ctx, grub_uint8_t *buf, grub_size_t num)
+ 		  grub_memset (buf, 0, nn * GRUB_NTFS_COM_LEN);
+ 		  buf += nn * GRUB_NTFS_COM_LEN;
+ 		  if (grub_file_progress_hook && ctx->file)
+-		    grub_file_progress_hook (0, 0, nn * GRUB_NTFS_COM_LEN,
++		    grub_file_progress_hook (0, 0, nn * GRUB_NTFS_COM_LEN, NULL,
+ 					     ctx->file);
+ 		}
+ 	    }
+@@ -240,7 +240,7 @@ read_block (struct grub_ntfs_rlst *ctx, grub_uint8_t *buf, grub_size_t num)
+ 		  if (buf)
+ 		    buf += GRUB_NTFS_COM_LEN;
+ 		  if (grub_file_progress_hook && ctx->file)
+-		    grub_file_progress_hook (0, 0, GRUB_NTFS_COM_LEN,
++		    grub_file_progress_hook (0, 0, GRUB_NTFS_COM_LEN, NULL,
+ 					     ctx->file);
+ 		  nn--;
+ 		}
+@@ -271,7 +271,7 @@ read_block (struct grub_ntfs_rlst *ctx, grub_uint8_t *buf, grub_size_t num)
+ 		  if (grub_file_progress_hook && ctx->file)
+ 		    grub_file_progress_hook (0, 0,
+ 					     tt << (ctx->comp.log_spc
+-						    + GRUB_NTFS_BLK_SHR),
++						    + GRUB_NTFS_BLK_SHR), NULL,
+ 					     ctx->file);
+ 		  buf += tt << (ctx->comp.log_spc + GRUB_NTFS_BLK_SHR);
+ 		}
+@@ -294,7 +294,7 @@ read_block (struct grub_ntfs_rlst *ctx, grub_uint8_t *buf, grub_size_t num)
+ 		  if (grub_file_progress_hook && ctx->file)
+ 		    grub_file_progress_hook (0, 0,
+ 					     nn << (ctx->comp.log_spc
+-						    + GRUB_NTFS_BLK_SHR),
++						    + GRUB_NTFS_BLK_SHR), NULL,
+ 					     ctx->file);
+ 		}
+ 	      ctx->target_vcn += nn;
+@@ -323,7 +323,7 @@ ntfscomp (grub_uint8_t *dest, grub_disk_addr_t ofs,
+ 
+ 	  grub_memcpy (dest, ctx->attr->sbuf + ofs - ctx->attr->save_pos, n);
+ 	  if (grub_file_progress_hook && ctx->file)
+-	    grub_file_progress_hook (0, 0, n, ctx->file);
++	    grub_file_progress_hook (0, 0, n, NULL, ctx->file);
+ 	  if (n == len)
+ 	    return 0;
+ 
+@@ -390,7 +390,7 @@ ntfscomp (grub_uint8_t *dest, grub_disk_addr_t ofs,
+ 	n = len;
+       grub_memcpy (dest, &ctx->attr->sbuf[o], n);
+       if (grub_file_progress_hook && ctx->file)
+-	grub_file_progress_hook (0, 0, n, ctx->file);
++	grub_file_progress_hook (0, 0, n, NULL, ctx->file);
+       if (n == len)
+ 	goto quit;
+       dest += n;
+@@ -422,7 +422,7 @@ ntfscomp (grub_uint8_t *dest, grub_disk_addr_t ofs,
+ 
+       grub_memcpy (dest, ctx->attr->sbuf, len);
+       if (grub_file_progress_hook && file)
+-	grub_file_progress_hook (0, 0, len, file);
++	grub_file_progress_hook (0, 0, len, NULL, file);
+     }
+ 
+ quit:
+diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
+index 3a42c007b..01190085e 100644
+--- a/grub-core/kern/disk.c
++++ b/grub-core/kern/disk.c
+@@ -402,10 +402,10 @@ grub_disk_read_small (grub_disk_t disk, grub_disk_addr_t sector,
+   if (err)
+     return err;
+   if (disk->read_hook)
+-    (disk->read_hook) (sector + (offset >> GRUB_DISK_SECTOR_BITS),
+-		       offset & (GRUB_DISK_SECTOR_SIZE - 1),
+-		       size, disk->read_hook_data);
+-  return GRUB_ERR_NONE;
++    err = (disk->read_hook) (sector + (offset >> GRUB_DISK_SECTOR_BITS),
++			     offset & (GRUB_DISK_SECTOR_SIZE - 1),
++			     size, buf, disk->read_hook_data);
++  return err;
+ }
+ 
+ /* Read data from the disk.  */
+@@ -501,7 +501,7 @@ grub_disk_read (grub_disk_t disk, grub_disk_addr_t sector,
+ 
+ 	  if (disk->read_hook)
+ 	    (disk->read_hook) (sector, 0, agglomerate << (GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS),
+-			       disk->read_hook_data);
++			       buf, disk->read_hook_data);
+ 
+ 	  sector += agglomerate << GRUB_DISK_CACHE_BITS;
+ 	  size -= agglomerate << (GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS);
+@@ -513,7 +513,7 @@ grub_disk_read (grub_disk_t disk, grub_disk_addr_t sector,
+ 	{
+ 	  if (disk->read_hook)
+ 	    (disk->read_hook) (sector, 0, (GRUB_DISK_CACHE_SIZE << GRUB_DISK_SECTOR_BITS),
+-			       disk->read_hook_data);
++			       buf, disk->read_hook_data);
+ 	  sector += GRUB_DISK_CACHE_SIZE;
+ 	  buf = (char *) buf + (GRUB_DISK_CACHE_SIZE << GRUB_DISK_SECTOR_BITS);
+ 	  size -= (GRUB_DISK_CACHE_SIZE << GRUB_DISK_SECTOR_BITS);
+diff --git a/grub-core/lib/progress.c b/grub-core/lib/progress.c
+index 4b7cbbca6..4f4389dd5 100644
+--- a/grub-core/lib/progress.c
++++ b/grub-core/lib/progress.c
+@@ -29,10 +29,11 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+ #define UPDATE_INTERVAL 800
+ 
+-static void
++static grub_err_t
+ grub_file_progress_hook_real (grub_disk_addr_t sector __attribute__ ((unused)),
+                               unsigned offset __attribute__ ((unused)),
+-                              unsigned length, void *data)
++                              unsigned length,
++			      char *buf __attribute__ ((unused)), void *data)
+ {
+   static int call_depth = 0;
+   grub_uint64_t now;
+@@ -42,11 +43,11 @@ grub_file_progress_hook_real (grub_disk_addr_t sector __attribute__ ((unused)),
+   file->progress_offset += length;
+ 
+   if (call_depth)
+-    return;
++    return GRUB_ERR_NONE;
+ 
+   e = grub_env_get ("enable_progress_indicator");
+   if (e && e[0] == '0') {
+-    return;
++    return GRUB_ERR_NONE;
+   }
+ 
+   call_depth = 1;
+@@ -132,6 +133,8 @@ grub_file_progress_hook_real (grub_disk_addr_t sector __attribute__ ((unused)),
+       last_progress_update_time = now;
+     }
+   call_depth = 0;
++
++  return GRUB_ERR_NONE;
+ }
+ 
+ GRUB_MOD_INIT(progress)
+diff --git a/grub-core/net/net.c b/grub-core/net/net.c
+index 88ea49fee..22f4fff44 100644
+--- a/grub-core/net/net.c
++++ b/grub-core/net/net.c
+@@ -1661,7 +1661,7 @@ grub_net_fs_read_real (grub_file_t file, char *buf, grub_size_t len)
+ 	  total += amount;
+ 	  file->device->net->offset += amount;
+ 	  if (grub_file_progress_hook)
+-	    grub_file_progress_hook (0, 0, amount, file);
++	    grub_file_progress_hook (0, 0, amount, NULL, file);
+ 	  if (buf)
+ 	    {
+ 	      grub_memcpy (ptr, nb->data, amount);
+diff --git a/include/grub/disk.h b/include/grub/disk.h
+index a17d257c3..25c141ea2 100644
+--- a/include/grub/disk.h
++++ b/include/grub/disk.h
+@@ -110,9 +110,9 @@ extern grub_disk_dev_t EXPORT_VAR (grub_disk_dev_list);
+ 
+ struct grub_partition;
+ 
+-typedef void (*grub_disk_read_hook_t) (grub_disk_addr_t sector,
+-				       unsigned offset, unsigned length,
+-				       void *data);
++typedef grub_err_t (*grub_disk_read_hook_t) (grub_disk_addr_t sector,
++					     unsigned offset, unsigned length,
++					     char *buf, void *data);
+ 
+ /* Disk.  */
+ struct grub_disk
+-- 
+2.34.1
 
-> I've distributed this patch to several people that were having issues on
-> GNU Guix and they've been happily using LUKS2 with GRUB with it.
-
-Yes, this does work and too much of a hack as-is. Regardless, your
-contribution is appreciated. I'd like to get your patch with the GRUB fs
-tests merged. Do you want to make the changes I suggested and send a new
-patch here? If not, at some point I'll probably make them myself and
-submit it to the list.
-
-> [1] https://lists.gnu.org/archive/html/grub-devel/2021-12/msg00079.html
-> (20211211122945.6326-1-dev@jpoiret.xyz)
-
-Glenn
 
