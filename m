@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1noz0T-0005VZ-1B
-	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 22:56:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36218)
+	id 1noz0V-0005dM-Np
+	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 22:56:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36244)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1noz0S-0005Tb-8q
- for grub-devel@gnu.org; Wed, 11 May 2022 22:56:48 -0400
-Received: from mail-vs1-xe33.google.com ([2607:f8b0:4864:20::e33]:44648)
+ id 1noz0T-0005YG-W2
+ for grub-devel@gnu.org; Wed, 11 May 2022 22:56:50 -0400
+Received: from mail-ua1-x92a.google.com ([2607:f8b0:4864:20::92a]:46677)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1noz0Q-0008Fo-LG
- for grub-devel@gnu.org; Wed, 11 May 2022 22:56:47 -0400
-Received: by mail-vs1-xe33.google.com with SMTP id x8so3834875vsg.11
- for <grub-devel@gnu.org>; Wed, 11 May 2022 19:56:46 -0700 (PDT)
+ id 1noz0S-0008G4-Eq
+ for grub-devel@gnu.org; Wed, 11 May 2022 22:56:49 -0400
+Received: by mail-ua1-x92a.google.com with SMTP id x21so1500770uan.13
+ for <grub-devel@gnu.org>; Wed, 11 May 2022 19:56:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=n/dpj1za9lRtwemcnd/Ph/LcQJIFe9c0+oMhdIHF6Bk=;
- b=rvoHHucBdinzPS0nh90d68VSgqDxq8NMy1k0/5jxZWKRfKa0IIHeXs9cVqHyw3jYrg
- dz+IFHQZW1PiYh6Je/b+LAVsrZmbZg+Ae5/y5TZ2XydH60mJfPAIo/gbgVXlMz4NKBWH
- s/Mo2VjUaJock/b2NentiU3qIVEHr+J6Kn2ZDokhjK7FKRCTZ9MFRUuBoou9j9WRAlJk
- vrJS94XKH9sP14Dq0jAzP7qfECxQCuIPxHPqYLERqPaZ7dV00nzsitjA/FVlH62HxIHp
- SFAGD4KnH8jnO+oJxd3VGgESqbCpQT0413N4fuq0xhKXFlm7UE5VnOVC4gsckOeontQl
- loqg==
+ bh=O3W0a0U8RCFy2cMT44sLOnfi2WDzEZIF3vpN417T8Bo=;
+ b=72K7LAO2L0T2eiQ8dfm8MHAsy8Mc8yMWn1NUS2ysz5dOHkUHHWLCHS6e7k0c6Tvj25
+ jfqoCfvMTxdFTzcAsUvsBs/IbH8I1a+3WvzEqUyd5sn9adt2pTxiMYHWnGJEcQ5p8wYa
+ ZoOnZ9JZUetT0z0iaaBu0RMGRxh1A2ES2tkN8jffHRa+r7sfEYLM5CwIae0RHyKXFI75
+ wouv3Cj2ZNqJrKTNZmJEwgO53uLRE2RK2g+Hnq/Cuag2MI0Mgu4xKvcX+IfSmj+Z5qgl
+ 62hrL6qk5vfaLkyy3V37vJqnFf8nnLP3SRrfHUJTjC/VEPE3V0aRJ23gInnFBz2BXMK/
+ bmzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=n/dpj1za9lRtwemcnd/Ph/LcQJIFe9c0+oMhdIHF6Bk=;
- b=GhLNDXwOGyyhNS+DzmVJErlVG6iKlz8PJdtB19TQuEf19uUIs749+wwvSHZ9h01Rbb
- 2TT06unUIvy4KqThjuNsaGFn72edHE6zCiy2Eakkzv/6xXfCxHRLfZ8PammkqCToLY/G
- oiUrIdr2MOHDx1guqIJw6PImeDGlyD8XVzolpYE7Lq5Im0ySVi4zH/WODR8DhWZRmky8
- UF3MYRfj+tl5u2oF/4dDROxXT0yrTOx8hMvwrDrSePQf23H4eNzvaZCM250qtU+rSC2r
- f5MdPAUaFl/F08VW20L0NsWJCNwKuFTuhv5IewaLfyFp6giqZLsrWVzgDfFucjPGPjrl
- Hu+A==
-X-Gm-Message-State: AOAM531frQ7NYimeDt9VrUBOxLgkfn5l2G/J857XB6D1ryS3Kvr1012f
- E17+NjCLt+LH/eksLgCZpufqljRnktq/sBL0
-X-Google-Smtp-Source: ABdhPJxM9qI+wbhZZeeudJt4WAdG9KKjf17NhV4XhYEN/lhyqUOoix4XrSe/1FlAsEf2dF+8NFjfVA==
-X-Received: by 2002:a05:6102:eca:b0:331:4882:870c with SMTP id
- m10-20020a0561020eca00b003314882870cmr11574601vst.45.1652324205452; 
- Wed, 11 May 2022 19:56:45 -0700 (PDT)
+ bh=O3W0a0U8RCFy2cMT44sLOnfi2WDzEZIF3vpN417T8Bo=;
+ b=y/kvj//yFEjCumdL1DiMp2Yql0r/FgBBFKVUkhly4w4CWBWg1dCW0y/92H56kq1Vke
+ eV5j1VbXeuurZ73bUI2cWFrlRk1VM9n0d9EkCjMAshJLK5eES1n/oXtBuxjqJM2tbGBq
+ TWLzZo0q5E0MarBzwHZRSJdDENIT/y6y1xSzgVXjGT0jraIWO9w4KGCARG4YBMtFZS/c
+ EVe6fDx4WArmPoTaU+nx4DAnHlArURaZCv/4Gix0lDwbaZWuVj/6LVeCmyqQogR7w5hg
+ qsYwGKDZq+oGOQ5pKY0fTjnrKeP970EZ0+dvpX4Xho7gKQMnYGTsBimB9V5372rF3/Ra
+ EB3A==
+X-Gm-Message-State: AOAM531bO1/oMLFjrCU1MmQDHD8RXfzqbwPb376Hmqa8t8Zs4sw2Oool
+ s2vlsV9/NEtw1rsthm0TiEiq8rfsTlsq0i8T
+X-Google-Smtp-Source: ABdhPJwwbQH8UlscZoFrBZEY2rB4btc1SsXZ+ZvBq9wwZ1WkxjiVafVG0guYBF19ANtmDKdJ9iuxiQ==
+X-Received: by 2002:ab0:5945:0:b0:365:7d38:d80a with SMTP id
+ o5-20020ab05945000000b003657d38d80amr14580804uad.89.1652324207337; 
+ Wed, 11 May 2022 19:56:47 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- m7-20020a05612210e700b0034e6f1fd05esm490769vko.40.2022.05.11.19.56.43
+ m7-20020a05612210e700b0034e6f1fd05esm490769vko.40.2022.05.11.19.56.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 11 May 2022 19:56:44 -0700 (PDT)
+ Wed, 11 May 2022 19:56:46 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 1/7] docs: Fix spelling typo and remove unnecessary spaces
-Date: Wed, 11 May 2022 21:56:18 -0500
-Message-Id: <5573619b695d1b1a6175c5304347e464fdef0f6e.1652323528.git.development@efficientek.com>
+Subject: [PATCH 2/7] docs: Make note that sendkey is only available on i386-pc
+Date: Wed, 11 May 2022 21:56:19 -0500
+Message-Id: <a5a0dbbcc183efd055baa8e26c3b8bfbb31e3c54.1652323528.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1652323528.git.development@efficientek.com>
 References: <cover.1652323528.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e33;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe33.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::92a;
+ envelope-from=development@efficientek.com; helo=mail-ua1-x92a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,53 +78,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2022 02:56:48 -0000
+X-List-Received-Date: Thu, 12 May 2022 02:56:50 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- docs/grub-dev.texi | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ docs/grub.texi | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index 617e155a0..47a8e3826 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -967,13 +967,13 @@ If it works next stage is to have heap, console and timer.
- 
- To have the heap working you need to determine which regions are suitable for
- heap usage, allocate them from firmware and map (if applicable). Then call
--grub_mm_init_region (vois *start, grub_size_t s) for every of this region.
-+grub_mm_init_region (void *start, grub_size_t s) for every of this region.
- As a shortcut for early port you can allocate right after _end or have
- a big static array for heap. If you do you'll probably need to come back to
- this later. As for output console you should distinguish between an array of
- text, terminfo or graphics-based console. Many of real-world examples don't
- fit perfectly into any of these categories but one of the models is easier
--to be used as base. In second and third case you should add your platform to 
-+to be used as base. In second and third case you should add your platform to
- terminfokernel respectively videoinkernel group. A good example of array of
- text is i386-pc (kern/i386/pc/init.c and term/i386/pc/console.c).
- Of terminfo is ieee1275 (kern/ieee1275/init.c and term/ieee1275/console.c).
-@@ -1930,7 +1930,7 @@ use in GRUB at this time:
- @item BDF 
- Inefficient storage; uses ASCII to describe properties and 
- hexadecimal numbers in ASCII for the bitmap rows.
--@item PCF  
-+@item PCF
- Many format variations such as byte order and bitmap padding (rows
- padded to byte, word, etc.) would result in more complex code to
- handle the font format.
-@@ -2051,8 +2051,8 @@ bit in the byte.  For the sake of compact storage, rows are not padded
- to byte boundaries (i.e., a single byte may contain bits belonging to
- multiple rows).  The last byte of the bitmap @strong{is} padded with zero
- bits in the bits positions to the right of the last used bit if the
--bitmap data does not fill the last byte.  
--         
-+bitmap data does not fill the last byte.
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 11c66160e..c5310fdec 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -5103,7 +5103,9 @@ Insert keystrokes into the keyboard buffer when booting.  Sometimes an
+ operating system or chainloaded boot loader requires particular keys to be
+ pressed: for example, one might need to press a particular key to enter
+ "safe mode", or when chainloading another boot loader one might send
+-keystrokes to it to navigate its menu.  
++keystrokes to it to navigate its menu.
 +
- The length of the @strong{bitmap data} field is (@var{width} * @var{height} + 7) / 8
- using integer arithmetic, which is equivalent to ceil(@var{width} *
- @var{height} / 8) using real number arithmetic.
++Note: This command is currently only available on the i386-pc target.
+ 
+ You may provide up to 16 keystrokes (the length of the BIOS keyboard
+ buffer).  Keystroke names may be upper-case or lower-case letters, digits,
 -- 
 2.34.1
 
