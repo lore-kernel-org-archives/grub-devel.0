@@ -1,47 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1np22Q-00060s-Ty
-	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 02:11:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59298)
+	id 1np8Q2-0007IC-St
+	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 08:59:50 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54960)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1np22P-0005zc-Hr
- for grub-devel@gnu.org; Thu, 12 May 2022 02:11:01 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:35829 helo=mx1.molgen.mpg.de)
+ (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1np8Q1-0007Eo-1K
+ for grub-devel@gnu.org; Thu, 12 May 2022 08:59:49 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:35470)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1np22N-00026I-9i
- for grub-devel@gnu.org; Thu, 12 May 2022 02:11:01 -0400
-Received: from [192.168.0.2] (ip5f5aeace.dynamic.kabel-deutschland.de
- [95.90.234.206])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits))
- (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id 58CD761EA1928;
- Thu, 12 May 2022 08:10:57 +0200 (CEST)
-Message-ID: <8c89240a-29d5-10f4-6b9c-0707c17dc0d4@molgen.mpg.de>
-Date: Thu, 12 May 2022 08:10:56 +0200
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.8.1
-Subject: Re: [PATCH 1/2] efi: Add efitextmode command for getting/setting the
- text mode resolution
-Content-Language: en-US
+ (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1np8Px-0002AU-Pd
+ for grub-devel@gnu.org; Thu, 12 May 2022 08:59:47 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1652360384;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=e63+SfbVsr0N4I0EBN6FbO/N9GXFVdFmLfCtAsbraOs=;
+ b=a9auIIM7NxtL8RGeSUdTSUQ3itSzfdlX+K9U8N6idhBXURIipEwOWw7lLISuQ6XqwU09rW
+ SkCsbw3Ya9tadhcXoS6RZB6zFdtB+jedBIzaQaXlasOijmpexRP+SYJeFcIdVmmagdRbCS
+ rZqPiYHFG9GfBAwKxMC0NxKQWoCT2iY=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-135-kTtfZ2D5OBq3Pk6ycqHINg-1; Thu, 12 May 2022 08:59:41 -0400
+X-MC-Unique: kTtfZ2D5OBq3Pk6ycqHINg-1
+Received: from smtp.corp.redhat.com (int-mx02.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.2])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 1FF3E811E76;
+ Thu, 12 May 2022 12:59:41 +0000 (UTC)
+Received: from sirius.home.kraxel.org (unknown [10.39.193.188])
+ by smtp.corp.redhat.com (Postfix) with ESMTPS id 99F1B40C1257;
+ Thu, 12 May 2022 12:59:40 +0000 (UTC)
+Received: by sirius.home.kraxel.org (Postfix, from userid 1000)
+ id 9482E18003AB; Thu, 12 May 2022 14:59:38 +0200 (CEST)
+Date: Thu, 12 May 2022 14:59:38 +0200
+From: Gerd Hoffmann <kraxel@redhat.com>
 To: Glenn Washburn <development@efficientek.com>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Gerd Hoffmann <kraxel@redhat.com>, Daniel Kiper <dkiper@net-space.pl>
-References: <cover.1652324591.git.development@efficientek.com>
- <5a8f63684863512d4604cf70fd8e846eae2b1e9b.1652324591.git.development@efficientek.com>
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <5a8f63684863512d4604cf70fd8e846eae2b1e9b.1652324591.git.development@efficientek.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
- helo=mx1.molgen.mpg.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH] efi: Set text-mode console resolution to maximum supported
+Message-ID: <20220512125938.vrsgysmgzybt3ow4@sirius.home.kraxel.org>
+References: <20220506094617.1258175-1-development@efficientek.com>
+ <20220506103952.butnu2lrlkcx6kue@sirius.home.kraxel.org>
+ <20220506195915.2d4f9de3@crass-HP-ZBook-15-G2>
+ <20220510115708.s2sd6kxmb5mlexov@sirius.home.kraxel.org>
+ <20220511204338.0b7dffa9@crass-HP-ZBook-15-G2>
+MIME-Version: 1.0
+In-Reply-To: <20220511204338.0b7dffa9@crass-HP-ZBook-15-G2>
+X-Scanned-By: MIMEDefang 2.84 on 10.11.54.2
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=kraxel@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=kraxel@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -28
+X-Spam_score: -2.9
+X-Spam_bar: --
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -55,174 +76,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2022 06:11:02 -0000
+X-List-Received-Date: Thu, 12 May 2022 12:59:49 -0000
 
-Dear Glenn,
-
-
-Thank you for the patch.
-
-Am 12.05.22 um 05:07 schrieb Glenn Washburn:
-> This command is meant to behave similarly to the 'mode' command of the EFI
-> Shell application. One difference is that to set the mode the mode number
-> is given, not the rows and columns of the desired mode. Also supported are
-> the arguments "min" and "max", which set the mode to the minimum and
-> maximum mode respectively as calculated by the columns * rows of that mode.
-
-Did you test this also with QEMU and OVMF?
-
-
-Kind regards,
-
-Paul
-
-
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->   grub-core/Makefile.core.def          |   6 ++
->   grub-core/commands/efi/efitextmode.c | 118 +++++++++++++++++++++++++++
->   2 files changed, 124 insertions(+)
->   create mode 100644 grub-core/commands/efi/efitextmode.c
+> > Well, 80x25 is the only text mode which must be supported by the
+> > firmware.  Supporting larger modes is optional.
+> > 
+> > I think the firmware is also free to choose the default text mode,
+> > and the implementations I've seen so far seem to be conservative
+> > and use 80x25 or 80x50 by default even in case the screen is larger.
 > 
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 726f51be7..b22e48f0f 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -813,6 +813,12 @@ module = {
->     enable = efi;
->   };
->   
-> +module = {
-> +  name = efitextmode;
-> +  efi = commands/efi/efitextmode.c;
-> +  enable = efi;
-> +};
-> +
->   module = {
->     name = blocklist;
->     common = commands/blocklist.c;
-> diff --git a/grub-core/commands/efi/efitextmode.c b/grub-core/commands/efi/efitextmode.c
-> new file mode 100644
-> index 000000000..fb72aa6f3
-> --- /dev/null
-> +++ b/grub-core/commands/efi/efitextmode.c
-> @@ -0,0 +1,118 @@
-> +/* efitextmode.c - command to get/set text mode resolution */
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2003,2005,2006,2007,2009  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/dl.h>
-> +#include <grub/misc.h>
-> +#include <grub/mm.h>
-> +#include <grub/command.h>
-> +#include <grub/i18n.h>
-> +#include <grub/efi/efi.h>
-> +#include <grub/efi/api.h>
-> +
-> +GRUB_MOD_LICENSE ("GPLv3+");
-> +
-> +static grub_err_t
-> +grub_cmd_efitextmode (grub_command_t cmd __attribute__ ((unused)),
-> +		      int argc, char **args)
-> +{
-> +  grub_efi_simple_text_output_interface_t *o;
-> +  unsigned long mode;
-> +  const char *p = NULL;
-> +  grub_efi_status_t status;
-> +  grub_efi_uintn_t columns, rows;
-> +  grub_efi_int32_t i;
-> +
-> +  if (argc > 1)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("at most one argument expected"));
-> +
-> +  o = grub_efi_system_table->con_out;
-> +
-> +  if (argc == 1)
-> +    {
-> +      if (grub_strcmp (args[0], "min") == 0)
-> +	mode = 0;
-> +      else if (grub_strcmp (args[0], "max") == 0)
-> +	mode = o->mode->max_mode - 1;
-> +      else
-> +	{
-> +	  mode = grub_strtoul (args[0], &p, 0);
-> +
-> +	  if (grub_errno != GRUB_ERR_NONE)
-> +	    return grub_errno;
-> +
-> +	  if (*args[0] == '\0' || *p != '\0')
-> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +			       N_("non-numeric or invalid mode `%s'"),
-> +			       args[0]);
-> +	}
-> +
-> +      if (mode < (unsigned long) o->mode->max_mode)
-> +	{
-> +	  if (mode != (unsigned long) o->mode->mode)
-> +	    {
-> +	      status = efi_call_2 (o->set_mode, o, (grub_efi_int32_t) mode);
-> +	      if (status == GRUB_EFI_SUCCESS)
-> +		;
-> +	      else if (status == GRUB_EFI_DEVICE_ERROR)
-> +		return grub_error (GRUB_ERR_BAD_DEVICE,
-> +				   N_("device error: could not set requested"
-> +				      " mode"));
-> +	      else if (status == GRUB_EFI_UNSUPPORTED)
-> +		return grub_error (GRUB_ERR_OUT_OF_RANGE,
-> +				   N_("invalid mode: number not valid"));
-> +	      else
-> +		return grub_error (GRUB_ERR_BAD_OS,
-> +				   N_("unexpected EFI error number: `%u'"),
-> +				   (unsigned) status);
-> +	    }
-> +	}
-> +      else
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +			   N_("invalid mode: `%lu' is greater than maximum"
-> +			      " mode `%lu'"),
-> +			   mode, (unsigned long) o->mode->max_mode);
-> +    }
-> +
-> +  if (argc == 0)
-> +    {
-> +      grub_printf_ (N_("Available modes for console output device.\n"));
-> +
-> +      for (i=0; i < o->mode->max_mode; i++)
-> +	if (GRUB_EFI_SUCCESS == efi_call_4 (o->query_mode, o, i,
-> +					    &columns, &rows))
-> +	  grub_printf_ (N_(" [%lu]  Col %5u Row %5u %c\n"),
-> +			(unsigned long) i, (unsigned) columns, (unsigned) rows,
-> +			(i == o->mode->mode) ? '*' : ' ');
-> +    }
-> +
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_command_t cmd;
-> +
-> +GRUB_MOD_INIT(cmp)
-> +{
-> +  cmd = grub_register_command ("efitextmode", grub_cmd_efitextmode,
-> +			       N_("[min|max|mode_num]"), N_("Get or set EFI text mode."));
-> +}
-> +
-> +GRUB_MOD_FINI(cmp)
-> +{
-> +  grub_unregister_command (cmd);
-> +}
+> That kind of surprises me. When in mode 80x25 or 80x50 is the display
+> not at its native resolution? For instance, when I put mine into 80x25,
+> the display is clearly not at its native resolution, and not even the
+> full physical screen is used, unlike at native resolution. The display
+> is in a box centered on the physical display and the character glyphs
+> are much larger and visibly more pixelated. In your experience, are
+> other firmwares at 80x25 using native resolution or like mine some lower
+> resolution?
+
+Depends on the GOP driver I guess.  The Intel NUC I have surely comes up
+in native resolution (FullHD), and text mode uses only a part of that
+screen.  My workstation with two differently-sized displays comes up
+with the resolution of the smaller display I think (don't feel like
+rebooting to double-check), same here, text mode doesn't take the full
+screen.
+
+> Another interesting thing I just found out is that the text is
+> displayed much faster in 80x25 mode. I have 4 available modes 80x25,
+> 120x36, 128x40, and 240x80 (or there abouts, going off memory). To test
+> the speed, I'm cating a largish file, and doing a wall clock time.
+
+Yea.  It's simple software rendering, so it becomes slower when it has
+to shuffle more data.  Also not sure how much this is optimized for
+speed (linux fbcon is basically the same after all).
+
+> > Typically text mode uses a windows centered on the GOP.  That is at
+> > least what standared edk2 is doing and also the behavior you can see
+> > when using ovmf in qemu.
+> 
+> I'm not sure I understand this. I assume by GOP you're referring to
+> UEFI's Graphics Output Protocol.
+
+Yes.
+
+> But we're not using that here. Unless
+> you're saying that the GOP is used internally by the firmware for
+> some text modes.
+
+vga text mode as in "poke chars to 0xa0000" simply doesn't exist in the
+uefi world.  There is one (or more) GOP, and the firmware runs
+software-rendered text mode on top of that.
+
+Check out MdeModulePkg/Universal/Console/ConSplitterDxe in edk2 source
+tree if you are curious.
+
+> > > To be more verbose as to the issue I'm seeing, the computer boots to
+> > > GRUB with the display resolution at native, 1920x1080, but only uses
+> > > what appears to be the top left 800x600 pixels for the 80x25 text mode
+> > > _initially_. So running "lsmod", for instance, uses the full height of
+> > > the screen when outputing text and the screen starts scrolling at the
+> > > bottom of the screen. But when it finished the GRUB shell prompt is
+> > > about midway down from the top and typing overwrites some of lsmod
+> > > output.
+> > 
+> > That sounds buggy indeed.  I've never seen such behavior on a graphical
+> > screen.  It sounds like the behavior I see when using efi shell on a
+> > serial console with the xterm having more lines than efi text mode.
+> 
+> Yes, I can imagine that being similar. I wonder if this can be detected
+> by setting the cursor position to the last row and first column,
+> calling OutputString() with the string "\n", then checking the current
+> cursor position in mode to see if its greater than the max line number
+> for this mode. If that works, keep writing "\n" until the current
+> cursor line number stops changing, then search for a mode with that
+> number of rows and set to that mode. I'm not sure I care to do the work
+> of writing and testing that though. So this might be a theoretical
+> exercise for the time being.
+
+Well, for the serial console it might be possible to figure what the
+resolution is by querying the terminal (there is a escape sequence for
+that).  Would need fixing in the firmware though as the serial console
+driver would have to add the mode detected to the list of text modes.
+
+That probably wouldn't fix the messed up text mode rendering described
+above though.  An additional problem with that idea is that
+ConSplitterDxe creates the intersection of video modes supported by
+outputs, so in case you have both graphical and serial console active
+there is a high chance that the serial console native text mode size
+doesn't make it to the intersection list ...
+
+take care,
+  Gerd
+
 
