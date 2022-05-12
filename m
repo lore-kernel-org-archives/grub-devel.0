@@ -1,65 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1noz0c-0005ui-2y
-	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 22:56:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36304)
+	id 1noz0e-00061n-8e
+	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 22:57:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36312)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1noz0a-0005nv-D5
- for grub-devel@gnu.org; Wed, 11 May 2022 22:56:56 -0400
-Received: from mail-vs1-xe29.google.com ([2607:f8b0:4864:20::e29]:42761)
+ id 1noz0b-0005sK-HD
+ for grub-devel@gnu.org; Wed, 11 May 2022 22:56:57 -0400
+Received: from mail-vs1-xe34.google.com ([2607:f8b0:4864:20::e34]:43966)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1noz0Y-0008Ht-71
- for grub-devel@gnu.org; Wed, 11 May 2022 22:56:56 -0400
-Received: by mail-vs1-xe29.google.com with SMTP id i186so3850527vsc.9
- for <grub-devel@gnu.org>; Wed, 11 May 2022 19:56:53 -0700 (PDT)
+ id 1noz0Z-0008I2-RL
+ for grub-devel@gnu.org; Wed, 11 May 2022 22:56:57 -0400
+Received: by mail-vs1-xe34.google.com with SMTP id c62so3842680vsc.10
+ for <grub-devel@gnu.org>; Wed, 11 May 2022 19:56:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=proKSiB0u5qj708EvKKUgNTRrJbO2MCNQoJGe8T6I78=;
- b=s0H0T54xEfKnti0OEoJ2ZAdvPTP3ribLemSFTq3IfmBB8B02VW8y4dxuDcIAbbbQyc
- Pf+5oHhI6622B7wc5muQre7SoFzi/aCWdMImnXbnNpjD6wOWPYEC2X7mLfoUdy0cg6t5
- mlaEIu4zYN1nnQxl0dY/QdT+FIn1Kko8pex3z9Lh24lH6WW8ING4vr1GcuJnVX2EJHu+
- doyPYVukfPdNHIc0A6cGBrnrz2s2hbWUxJe4ZXkq5iGQUYCgdtBErpvjoyrUq2XlHyJo
- Z/EBdGsD6xqgI4hwu0o3huepbEljx9TzjH1qSqvA1ZJVxyrfHysmXJfiG63iRoLphrG4
- LDmQ==
+ bh=z1op3FvsUrlppkUuZM8LOg5DiinKw6qdiWsorIneG2M=;
+ b=JvzTNTuL1srnSZBFSV75uEix0u6YksHSSfWd7NnZ5REOB/7RP/J4hDo0qnxrr00H+4
+ PQcoOhrpx1ADknGSOX5n7orgYSLqQOvNxOBwDMlJ8H1CfgXauF/Ie4vbTg0pr79LFUp8
+ D97ykBu+P1+x4I/sGIouV+JS6Xpo+8cqiunzqgEJqPAKFpnOnhdDbbR3Nvc3XJEpy6hu
+ j3ChXBvE+nb8MFloehWkojsf374XS75Y3p083xXXu0e6kMAMZP9koYoLJdP5Z5hk+YUf
+ mOMG/XYc3FcqiJFCtNNJP22dOtOnQzMbRxLSAQSn+OhG0BwKiOFz3VR+TaPCu/7qg4uu
+ er6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=proKSiB0u5qj708EvKKUgNTRrJbO2MCNQoJGe8T6I78=;
- b=Y3IQCMATxJVSx2Z2P46rCUHKyiUSuhqDVksacT/L3Pl5nPK4ISJQfCKwDAFS/eucO6
- +X0CIkHyw2ksAx0WE3w1oHluKcY5P6undXUlPRtOhXjR2kXm/fHZ/7jFAj/ooSfPvCnF
- yEc0HfFff2+UAIwQBLOswbpCq+mHx+w9sIamkpbo+67TgHcM/HRay1sNNdDCbkE7oMx5
- zkqmfRFZxnC7lcapQvhF/vm4PXF/Ai0OEzQSVfP/dwnR9Ymh68iNDZD9EfRFUt5BEsCS
- i/pKYYlIIL3p38NUMkGwKd50ptGaTRIgPI8ahwIMWwFT6h5C1NP7EugaCzvQTnZycc/b
- zaTw==
-X-Gm-Message-State: AOAM531Ytp3pSbtTP4u8mzrPuEFg1/xKjeFmcsrafbXQ4h+TLXYQqCpH
- RCHIrZ6O18j33EpKTJFc31x2brg7wu/UB/+r
-X-Google-Smtp-Source: ABdhPJx/BDNvWyLUkQZ3KFF+JISAceiX9L5vKDvXYCnKQr6roAMcNgYt8sw+FwKQY2GRSIJXgcYA0g==
-X-Received: by 2002:a67:f7d0:0:b0:32c:f2bb:13e3 with SMTP id
- a16-20020a67f7d0000000b0032cf2bb13e3mr15820759vsp.66.1652324212840; 
- Wed, 11 May 2022 19:56:52 -0700 (PDT)
+ bh=z1op3FvsUrlppkUuZM8LOg5DiinKw6qdiWsorIneG2M=;
+ b=6jpJpTMRsIDwn4chJul6mP7hfOvvb7sL+x2hXs91BPT0iS65kIPHvh/zKnqhZwN5On
+ Pfzkh8oib4K2JC+m7PBn1rfcvMH+iPjwP5+XpbMapmN3u1LfEYYU7xcL677f6gNOAJJM
+ GlJa4kXvU+22OpLBXvJUgWR5qJjrY44EWojUjURsLJH30FZ/SSMOD5AJx0qTkr4dJbkb
+ uG84eeYlTLYYhAGFl2e+DbYauRZsbEoOK0q/iTq6/Yd+QnM7mDFO7E6/BwY6+2o6cLlb
+ r05Vx9PjEsnFjruUfIpVs2xAYG823LYZZOC3cD5wQJNh3oaGSB8I3EGn/k3kUxosQegi
+ o/uA==
+X-Gm-Message-State: AOAM530UoXPoeeoP7uc41dJlZqJ+akE4CHOh3Mrzllzirdfj/kLu9jM0
+ raNpQMrLyA9eqV3b2e6EiY3zgHdJUd2d9qkb
+X-Google-Smtp-Source: ABdhPJzba5Qk+igWdBAscYS4h48o5ho4ocp9Pl83ae565Wpb/FVk3IMREiBPhngPrFWyPbajzxjZfQ==
+X-Received: by 2002:a67:de09:0:b0:32c:ec2b:5cad with SMTP id
+ q9-20020a67de09000000b0032cec2b5cadmr15147661vsk.64.1652324214677; 
+ Wed, 11 May 2022 19:56:54 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- m7-20020a05612210e700b0034e6f1fd05esm490769vko.40.2022.05.11.19.56.51
+ m7-20020a05612210e700b0034e6f1fd05esm490769vko.40.2022.05.11.19.56.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 11 May 2022 19:56:52 -0700 (PDT)
+ Wed, 11 May 2022 19:56:54 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 5/7] docs: Create command section for loader commands
-Date: Wed, 11 May 2022 21:56:22 -0500
-Message-Id: <38c101d405aefd62c80e5aa4acfce2ba047656ac.1652323528.git.development@efficientek.com>
+Subject: [PATCH 6/7] docs: Add under documented loader commands to beginning
+ of loader section
+Date: Wed, 11 May 2022 21:56:23 -0500
+Message-Id: <13a7f35729e7af4a5812ff0fd4cd0ec18ecba86a.1652323528.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1652323528.git.development@efficientek.com>
 References: <cover.1652323528.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e29;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe29.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e34;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe34.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,306 +79,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2022 02:56:56 -0000
-
-Move loader commands documented in the general commands list into the
-loader command section.
+X-List-Received-Date: Thu, 12 May 2022 02:56:57 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- docs/grub.texi | 220 ++++++++++++++++++++++++++-----------------------
- 1 file changed, 116 insertions(+), 104 deletions(-)
+ docs/grub.texi | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
 diff --git a/docs/grub.texi b/docs/grub.texi
-index d96f08722..eea575e0c 100644
+index eea575e0c..91512e317 100644
 --- a/docs/grub.texi
 +++ b/docs/grub.texi
-@@ -3830,6 +3830,7 @@ shell}.
+@@ -3922,6 +3922,42 @@ All options are the same as in the @command{menuentry} command
+ @section The list of various loader commands
+ 
+ These commands are used to load necessary components to boot desired OS.
++Many of the loader commands are not sufficiently documented. The following is
++a list of commands that could use more documentation:
++
++@itemize @bullet
++@item @command{appleloader} -  Boot BIOS-based system.
++@item @command{freedos} - Load FreeDOS kernel.sys.
++@item @command{kfreebsd_loadenv} - Load FreeBSD env.
++@item @command{kfreebsd_module_elf} - Load FreeBSD kernel module (ELF).
++@item @command{kfreebsd_module} - Load FreeBSD kernel module.
++@item @command{kfreebsd} - Load kernel of FreeBSD.
++@item @command{knetbsd_module_elf} - Load NetBSD kernel module (ELF).
++@item @command{knetbsd_module} - Load NetBSD kernel module.
++@item @command{knetbsd} - Load kernel of NetBSD.
++@item @command{kopenbsd} - Load kernel of OpenBSD.
++@item @command{kopenbsd_ramdisk} -  Load kOpenBSD ramdisk.
++@item @command{legacy_initrd_nounzip} - Simulate grub-legacy `modulenounzip' command
++@item @command{legacy_initrd} - Simulate grub-legacy `initrd' command
++@item @command{legacy_kernel} - Simulate grub-legacy `kernel' command
++@item @command{module2} - Load a multiboot 2 module.
++@item @command{module} - Load a multiboot module.
++@item @command{multiboot2} - Load a multiboot 2 kernel.
++@item @command{multiboot} - Load a multiboot kernel.
++@item @command{ntldr} - Load NTLDR or BootMGR.
++@item @command{plan9} - Load Plan9 kernel.
++@item @command{pxechainloader} - Load a PXE image.
++@item @command{truecrypt} - Load Truecrypt ISO.
++@item @command{xnu_kernel64} - Load 64-bit XNU image.
++@item @command{xnu_kernel} - Load XNU image.
++@item @command{xnu_kextdir} -  Load XNU extension directory.
++@item @command{xnu_kext} - Load XNU extension.
++@item @command{xnu_mkext} - Load XNU extension package.
++@item @command{xnu_ramdisk} -  Load XNU ramdisk. It will be available in OS as md0.
++@item @command{xnu_resume} - Load an image of hibernated XNU.
++@item @command{xnu_splash} - Load a splash image for XNU.
++@end itemize
++
  
  @menu
- * Menu-specific commands::
-+* Loader commands::
- * General commands::
- * Command-line and menu entry commands::
- * Networking commands::
-@@ -3917,6 +3918,121 @@ All options are the same as in the @command{menuentry} command
- @end deffn
- 
- 
-+@node Loader commands
-+@section The list of various loader commands
-+
-+These commands are used to load necessary components to boot desired OS.
-+
-+@menu
-+* chainloader::                 Chain-load another boot loader
-+* initrd::                      Load a Linux initrd
-+* initrd16::                    Load a Linux initrd (16-bit mode)
-+* linux::                       Load a Linux kernel
-+* linux16::                     Load a Linux kernel (16-bit mode)
-+@comment * xen_*::              Xen boot commands for AArch64
-+* xen_hypervisor::              Load xen hypervisor binary (only on AArch64)
-+* xen_module::                  Load xen modules for xen hypervisor (only on AArch64)
-+@end menu
-+
-+
-+@node chainloader
-+@subsection chainloader
-+
-+@deffn Command chainloader [@option{--force}] file
-+Load @var{file} as a chain-loader. Like any other file loaded by the
-+filesystem code, it can use the blocklist notation (@pxref{Block list
-+syntax}) to grab the first sector of the current partition with @samp{+1}.
-+If you specify the option @option{--force}, then load @var{file} forcibly,
-+whether it has a correct signature or not. This is required when you want to
-+load a defective boot loader, such as SCO UnixWare 7.1.
-+@end deffn
-+
-+
-+@node initrd
-+@subsection initrd
-+
-+@deffn Command initrd file [file @dots{}]
-+Load, in order, all initial ramdisks for a Linux kernel image, and set
-+the appropriate parameters in the Linux setup area in memory.  This may only
-+be used after the @command{linux} command (@pxref{linux}) has been run.  See
-+also @ref{GNU/Linux}.
-+@end deffn
-+
-+
-+@node initrd16
-+@subsection initrd16
-+
-+@deffn Command initrd16 file [file @dots{}]
-+Load, in order, all initial ramdisks for a Linux kernel image to be booted in
-+16-bit mode, and set the appropriate parameters in the Linux setup area in
-+memory.  This may only be used after the @command{linux16} command
-+(@pxref{linux16}) has been run.  See also @ref{GNU/Linux}.
-+
-+This command is only available on x86 systems.
-+@end deffn
-+
-+
-+@node linux
-+@subsection linux
-+
-+@deffn Command linux file @dots{}
-+Load a Linux kernel image from @var{file}.  The rest of the line is passed
-+verbatim as the @dfn{kernel command-line}.  Any initrd must be reloaded
-+after using this command (@pxref{initrd}).
-+
-+On x86 systems, the kernel will be booted using the 32-bit boot protocol.
-+Note that this means that the @samp{vga=} boot option will not work; if you
-+want to set a special video mode, you will need to use GRUB commands such as
-+@samp{set gfxpayload=1024x768} or @samp{set gfxpayload=keep} (to keep the
-+same mode as used in GRUB) instead.  GRUB can automatically detect some uses
-+of @samp{vga=} and translate them to appropriate settings of
-+@samp{gfxpayload}.  The @command{linux16} command (@pxref{linux16}) avoids
-+this restriction.
-+@end deffn
-+
-+
-+@node linux16
-+@subsection linux16
-+
-+@deffn Command linux16 file @dots{}
-+Load a Linux kernel image from @var{file} in 16-bit mode.  The rest of the
-+line is passed verbatim as the @dfn{kernel command-line}.  Any initrd must
-+be reloaded after using this command (@pxref{initrd16}).
-+
-+The kernel will be booted using the traditional 16-bit boot protocol.  As
-+well as bypassing problems with @samp{vga=} described in @ref{linux}, this
-+permits booting some other programs that implement the Linux boot protocol
-+for the sake of convenience.
-+
-+This command is only available on x86 systems.
-+@end deffn
-+
-+
-+@node xen_hypervisor
-+@subsection xen_hypervisor
-+
-+@deffn Command xen_hypervisor file  [arguments] @dots{}
-+Load a Xen hypervisor binary from @var{file}. The rest of the line is passed
-+verbatim as the @dfn{kernel command-line}. Any other binaries must be
-+reloaded after using this command.
-+This command is only available on AArch64 systems.
-+@end deffn
-+
-+
-+@node xen_module
-+@subsection xen_module
-+
-+@deffn Command xen_module [--nounzip] file [arguments]
-+Load a module for xen hypervisor at the booting process of xen.
-+The rest of the line is passed verbatim as the module command line.
-+Modules should be loaded in the following order:
-+ - dom0 kernel image
-+ - dom0 ramdisk if present
-+ - XSM policy if present
-+This command is only available on AArch64 systems.
-+@end deffn
-+
-+
- @node General commands
- @section The list of general commands
- 
-@@ -4034,7 +4150,6 @@ you forget a command, you can run the command @command{help}
- * blocklist::                   Print a block list
- * boot::                        Start up your operating system
- * cat::                         Show the contents of a file
--* chainloader::                 Chain-load another boot loader
- * clear::                       Clear the screen
- * cmosclean::                   Clear bit in CMOS
- * cmosdump::                    Dump CMOS contents
-@@ -4058,12 +4173,8 @@ you forget a command, you can run the command @command{help}
- * halt::                        Shut down your computer
- * hashsum::                     Compute or check hash checksum
- * help::                        Show help messages
--* initrd::                      Load a Linux initrd
--* initrd16::                    Load a Linux initrd (16-bit mode)
- * insmod::                      Insert a module
- * keystatus::                   Check key modifier status
--* linux::                       Load a Linux kernel
--* linux16::                     Load a Linux kernel (16-bit mode)
- * list_env::                    List variables in environment block
- * list_trusted::                List trusted public keys
- * load_env::                    Load variables from environment block
-@@ -4105,10 +4216,7 @@ you forget a command, you can run the command @command{help}
- @comment * vbeinfo::                     List available video modes
- * verify_detached::             Verify detached digital signature
- * videoinfo::                   List available video modes
--@comment * xen_*::              Xen boot commands for AArch64
- * wrmsr::                       Write values to model-specific registers
--* xen_hypervisor::              Load xen hypervisor binary (only on AArch64)
--* xen_module::                  Load xen modules for xen hypervisor (only on AArch64)
- @end menu
- 
- 
-@@ -4246,19 +4354,6 @@ endings.
- @end deffn
- 
- 
--@node chainloader
--@subsection chainloader
--
--@deffn Command chainloader [@option{--force}] file
--Load @var{file} as a chain-loader. Like any other file loaded by the
--filesystem code, it can use the blocklist notation (@pxref{Block list
--syntax}) to grab the first sector of the current partition with @samp{+1}.
--If you specify the option @option{--force}, then load @var{file} forcibly,
--whether it has a correct signature or not. This is required when you want to
--load a defective boot loader, such as SCO UnixWare 7.1.
--@end deffn
--
--
- @node clear
- @subsection clear
- 
-@@ -4612,30 +4707,6 @@ about each of the commands whose names begin with those @var{patterns}.
- @end deffn
- 
- 
--@node initrd
--@subsection initrd
--
--@deffn Command initrd file [file @dots{}]
--Load, in order, all initial ramdisks for a Linux kernel image, and set
--the appropriate parameters in the Linux setup area in memory.  This may only
--be used after the @command{linux} command (@pxref{linux}) has been run.  See
--also @ref{GNU/Linux}.
--@end deffn
--
--
--@node initrd16
--@subsection initrd16
--
--@deffn Command initrd16 file [file @dots{}]
--Load, in order, all initial ramdisks for a Linux kernel image to be booted in
--16-bit mode, and set the appropriate parameters in the Linux setup area in
--memory.  This may only be used after the @command{linux16} command
--(@pxref{linux16}) has been run.  See also @ref{GNU/Linux}.
--
--This command is only available on x86 systems.
--@end deffn
--
--
- @node insmod
- @subsection insmod
- 
-@@ -4658,42 +4729,6 @@ only if checking key modifier status is supported.
- @end deffn
- 
- 
--@node linux
--@subsection linux
--
--@deffn Command linux file @dots{}
--Load a Linux kernel image from @var{file}.  The rest of the line is passed
--verbatim as the @dfn{kernel command-line}.  Any initrd must be reloaded
--after using this command (@pxref{initrd}).
--
--On x86 systems, the kernel will be booted using the 32-bit boot protocol.
--Note that this means that the @samp{vga=} boot option will not work; if you
--want to set a special video mode, you will need to use GRUB commands such as
--@samp{set gfxpayload=1024x768} or @samp{set gfxpayload=keep} (to keep the
--same mode as used in GRUB) instead.  GRUB can automatically detect some uses
--of @samp{vga=} and translate them to appropriate settings of
--@samp{gfxpayload}.  The @command{linux16} command (@pxref{linux16}) avoids
--this restriction.
--@end deffn
--
--
--@node linux16
--@subsection linux16
--
--@deffn Command linux16 file @dots{}
--Load a Linux kernel image from @var{file} in 16-bit mode.  The rest of the
--line is passed verbatim as the @dfn{kernel command-line}.  Any initrd must
--be reloaded after using this command (@pxref{initrd16}).
--
--The kernel will be booted using the traditional 16-bit boot protocol.  As
--well as bypassing problems with @samp{vga=} described in @ref{linux}, this
--permits booting some other programs that implement the Linux boot protocol
--for the sake of convenience.
--
--This command is only available on x86 systems.
--@end deffn
--
--
- @node list_env
- @subsection list_env
- 
-@@ -5532,29 +5567,6 @@ Note: The command is not allowed when lockdown is enforced (@pxref{Lockdown}).
-       This is done to prevent subverting various security mechanisms.
- @end deffn
- 
--@node xen_hypervisor
--@subsection xen_hypervisor
--
--@deffn Command xen_hypervisor file  [arguments] @dots{}
--Load a Xen hypervisor binary from @var{file}. The rest of the line is passed
--verbatim as the @dfn{kernel command-line}. Any other binaries must be
--reloaded after using this command.
--This command is only available on AArch64 systems.
--@end deffn
--
--@node xen_module
--@subsection xen_module
--
--@deffn Command xen_module [--nounzip] file [arguments]
--Load a module for xen hypervisor at the booting process of xen.
--The rest of the line is passed verbatim as the module command line.
--Modules should be loaded in the following order:
-- - dom0 kernel image
-- - dom0 ramdisk if present
-- - XSM policy if present
--This command is only available on AArch64 systems.
--@end deffn
--
- @node Networking commands
- @section The list of networking commands
- 
+ * chainloader::                 Chain-load another boot loader
 -- 
 2.34.1
 
