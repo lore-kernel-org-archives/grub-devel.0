@@ -1,70 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1npDYt-0000fQ-3D
-	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 14:29:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51102)
+	id 1npDwf-0001jF-Rt
+	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 14:53:53 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56168)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npDYq-0000e3-FA
- for grub-devel@gnu.org; Thu, 12 May 2022 14:29:17 -0400
-Received: from mail-vk1-xa30.google.com ([2607:f8b0:4864:20::a30]:39704)
+ id 1npDwb-0001g3-Ay
+ for grub-devel@gnu.org; Thu, 12 May 2022 14:53:49 -0400
+Received: from mail-ua1-x931.google.com ([2607:f8b0:4864:20::931]:45011)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npDYn-000743-9w
- for grub-devel@gnu.org; Thu, 12 May 2022 14:29:15 -0400
-Received: by mail-vk1-xa30.google.com with SMTP id s68so3103928vke.6
- for <grub-devel@gnu.org>; Thu, 12 May 2022 11:29:12 -0700 (PDT)
+ id 1npDwY-0002ui-UV
+ for grub-devel@gnu.org; Thu, 12 May 2022 14:53:49 -0400
+Received: by mail-ua1-x931.google.com with SMTP id f13so2350377uax.11
+ for <grub-devel@gnu.org>; Thu, 12 May 2022 11:53:45 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=sHwO9I20d7fZCJ+MRqu5wMfVjDhBkkN0C6DQylSsoHU=;
- b=Xi4mq1k5CtE59+WtQW7eQdWQN5npGUKQHg7x0lUxkWjM1IMgdCcif08nNEVzUdnqHn
- b/RxuScFhunsKUfAfT6NviBfXRzu4ULOWM3PKOatI3gdU16l8O6gbDZ/Q+jgfWP+6PWo
- UqPnHkjjDA1Ju+G15BmzP+Vcrp8S1hIpuuDOhmjwG1DHePb8UolQ/QOgsV4W6zzvIvPQ
- 80YM0VYj/wPUvpX6tIlPxcb5SrWBXCiYOgUDdcl24J+5ocJ1ZTdmAvO8xVWk5E46d7Yi
- n94K5gtKyXwkPd4HYPvaLIQ6mG0+amL/+ay1Bk+VRdA3X+JZDI2wv66EApg+6nRKfz79
- AffA==
+ bh=61TW4zkEaFbBKfyIAY3byUzWMsofXeXyvxn+tkaoFrw=;
+ b=RE1iO5b1F48JqRaXOZiOR7PM1pJLbjWWvu1vCaq6vSJYv05iEGHD3prk81rMib3NLm
+ ulfNxPgnxQK7YD6D+hzC9WBTqFw6FWJcTUI+e2JRnkjqZVOjWyY2dCitA48UWk6//Cr7
+ RALitQieKb7Vhmnxjcp+n68NeLVw7wtl/iF0tSv/AT3H5t8e8BZMHMhokA0SISZ0Che0
+ 0nBAokKzQ310TUbHbJlj/HVQT3FHxsyKskQb/8AAVKoxLXlv2DRwpmZgddHfhgYtuFAL
+ WIvv1OGJUgj3D7rHUf9pI01xWf+8v6r0eg3A7aspkX/jslkITqwaQzYfpRTaSTFjP9pJ
+ V5/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=sHwO9I20d7fZCJ+MRqu5wMfVjDhBkkN0C6DQylSsoHU=;
- b=QXXnPSJBOzrsH/fERG2VsHqVjOhZHe7J8DEVjJi96g+qHQ2IaMmQVGxGSde74qx7SM
- Rei8hEovc5pqeCUbe8bV5BR43uECoF6h3ckRflTp+V1IFdAzAGYO9Iao+zB9oCtH7W6q
- T9N0dcHasLk2kQM2LOEArnFlfZygAQu831p6Y2zoS3KLV+Ky7uypd172k4NptcexASYY
- +35iYApxWDQ03kMIhXPDh030QqD2MFluEFeh6NJdNFEBLrd04NS2cbRjzMUsbPQExJ3H
- mSypvief194japxiYnKAcn9J1bDDpcee/lpp7cf4gk8nVKLEDjOLle2sa3+pORTIBeG/
- Sr3A==
-X-Gm-Message-State: AOAM532Ba3vip3n0x6YSpz1l6euv1S16NNZUj6CoZ4iEC5vRfHJPk0WB
- w2hsiZPk5R9XoaLGRflrWY7gP8VT4Uiwv/GJ
-X-Google-Smtp-Source: ABdhPJzkzF5hcKjAkYWHMaE+t9m37YLoBLzs+BxWvuXWsCdaHtt8Aa2GgoW+I8XxeRjSkuXwjMeiXA==
-X-Received: by 2002:a1f:a201:0:b0:351:ddd7:1564 with SMTP id
- l1-20020a1fa201000000b00351ddd71564mr929211vke.34.1652380151705; 
- Thu, 12 May 2022 11:29:11 -0700 (PDT)
+ bh=61TW4zkEaFbBKfyIAY3byUzWMsofXeXyvxn+tkaoFrw=;
+ b=QaYG1E5tmzSEkPbsFPBtSA3s/jiaIqzy038xjvLGPb/hvYark2eXKIPZJw8XfNxn1y
+ Z9ootT66IfXG1Vz2JkkAV6OZjL2/Sc3LDwgp4ExeYa3qeMtgeshFl+mgsmbo48o8JsTK
+ 5KFHkscCx8JXKFZ38aR64SvKh9PtU7zqASmON+IiXGTx9qu44pmrme+kjxtrfqeD/GA1
+ NFksECmz16WsmcJYubjl4LzVylSwicE11YqGEdPjXkQy98VPtOrqORXoEvJDDPiCe02B
+ 2jQFNuCudyrzfyOiPVRAWGM6BR9Fd/kruNyoifcDMsyAGbJQa23tnEjCz9W68EaFU6AX
+ 2+Xg==
+X-Gm-Message-State: AOAM5313TphraHgWrel/BbaWmbd9M43YHWDZ1Ssxsc40LW846nDNOcNd
+ NMQF8rYqXknEPai3H+a/GOTuYw==
+X-Google-Smtp-Source: ABdhPJwvGPkvLCTFqZWBoEoG0DMyUJ70zJBX3WHrifN50r1szo55lxN+ju91cMQ4i1kYPNAefyXpsQ==
+X-Received: by 2002:a9f:31ce:0:b0:360:4d8:3eeb with SMTP id
+ w14-20020a9f31ce000000b0036004d83eebmr935580uad.73.1652381624649; 
+ Thu, 12 May 2022 11:53:44 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- 8-20020a1f0208000000b0034e6f1fd06esm6685vkc.56.2022.05.12.11.29.10
+ k126-20020a672484000000b0032d275e691dsm53709vsk.29.2022.05.12.11.53.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 12 May 2022 11:29:11 -0700 (PDT)
-Date: Thu, 12 May 2022 13:29:04 -0500
+ Thu, 12 May 2022 11:53:44 -0700 (PDT)
+Date: Thu, 12 May 2022 13:53:31 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Gerd Hoffmann
- <kraxel@redhat.com>, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH 1/2] efi: Add efitextmode command for getting/setting
- the text mode resolution
-Message-ID: <20220512132904.455ad02f@crass-HP-ZBook-15-G2>
-In-Reply-To: <8c89240a-29d5-10f4-6b9c-0707c17dc0d4@molgen.mpg.de>
-References: <cover.1652324591.git.development@efficientek.com>
- <5a8f63684863512d4604cf70fd8e846eae2b1e9b.1652324591.git.development@efficientek.com>
- <8c89240a-29d5-10f4-6b9c-0707c17dc0d4@molgen.mpg.de>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
+Subject: Re: [PATCH 3/4] cryptodisk: Add options to cryptomount to support
+ keyfiles
+Message-ID: <20220512135331.76b7fe6e@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220512174548.3t5nbfw4v4jcuwf6@tomti.i.net-space.pl>
+References: <cover.1651825861.git.development@efficientek.com>
+ <fe2fbf3e9cba2a1aaf6bd1ca1abb7859839db16b.1651825861.git.development@efficientek.com>
+ <20220512174548.3t5nbfw4v4jcuwf6@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a30;
- envelope-from=development@efficientek.com; helo=mail-vk1-xa30.google.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::931;
+ envelope-from=development@efficientek.com; helo=mail-ua1-x931.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -83,196 +83,178 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2022 18:29:18 -0000
+X-List-Received-Date: Thu, 12 May 2022 18:53:50 -0000
 
-Hi Paul,
+On Thu, 12 May 2022 19:45:48 +0200
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-On Thu, 12 May 2022 08:10:56 +0200
-Paul Menzel <pmenzel@molgen.mpg.de> wrote:
+> On Fri, May 06, 2022 at 03:45:59AM -0500, Glenn Washburn wrote:
+> > From: John Lane <john@lane.uk.net>
+> >
+> > Add the options --key-file, --keyfile-offset, and --keyfile-size to
+> > cryptomount and code to put read the requested key file data and pass
+> > via the cargs struct. Note, key file data is for all intents and purposes
+> > equivalent to a password given to cryptomount. So there is no need to
+> > enable support for key files in the various crypto backends (eg. LUKS1)
+> > because the key data is passed just as if it were a password.
+> >
+> > Signed-off-by: John Lane <john@lane.uk.net>
+> > GNUtoo@cyberdimension.org: rebase, patch split, small fixes, commit message
+> > Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+> > development@efficientek.com: rebase and rework to use cryptomount arg passing,
+> >   minor fixes, improve commit message
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/disk/cryptodisk.c | 86 ++++++++++++++++++++++++++++++++++++-
+> >  include/grub/cryptodisk.h   |  2 +
+> >  include/grub/file.h         |  2 +
+> >  3 files changed, 89 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> > index 9f5dc7acb..19af4fa49 100644
+> > --- a/grub-core/disk/cryptodisk.c
+> > +++ b/grub-core/disk/cryptodisk.c
+> > @@ -42,6 +42,9 @@ static const struct grub_arg_option options[] =
+> >      {"all", 'a', 0, N_("Mount all."), 0, 0},
+> >      {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
+> >      {"password", 'p', 0, N_("Password to open volumes."), 0, ARG_TYPE_STRING},
+> > +    {"key-file", 'k', 0, N_("Key file"), 0, ARG_TYPE_STRING},
+> > +    {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
+> > +    {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
+> >      {0, 0, 0, 0, 0, 0}
+> >    };
+> >
+> > @@ -1172,6 +1175,85 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+> >        cargs.key_len = grub_strlen (state[3].arg);
+> >      }
+> >
+> > +  if (state[4].set) /* keyfile */
+> > +    {
+> > +      const char *p = NULL;
+> > +      grub_file_t keyfile;
+> > +      unsigned long long keyfile_offset = 0, keyfile_size = 0;
+> > +
+> > +      if (state[5].set) /* keyfile-offset */
+> > +	{
+> > +	  keyfile_offset = grub_strtoull (state[5].arg, &p, 0);
+> 
+> Hmmm... Could not you use grub_strtoul() instead of grub_strtoull()?
 
-> Dear Glenn,
->=20
->=20
-> Thank you for the patch.
->=20
-> Am 12.05.22 um 05:07 schrieb Glenn Washburn:
-> > This command is meant to behave similarly to the 'mode' command of the =
-EFI
-> > Shell application. One difference is that to set the mode the mode numb=
-er
-> > is given, not the rows and columns of the desired mode. Also supported =
-are
-> > the arguments "min" and "max", which set the mode to the minimum and
-> > maximum mode respectively as calculated by the columns * rows of that m=
-ode.
->=20
-> Did you test this also with QEMU and OVMF?
+I was thinking the allowing the largest possible offset might be useful
+to allow for using unallocated space at the end of large block devices.
+This could still be done with smaller offsets, by using the blocklist
+syntax to create a "file" that starts near the end and then use a much
+smaller offset. Why don't you like it as is?
 
-Yes, although with QEMU with -nographic and the output going through
-serial, though not using GRUB's serial terminal. So its still using the
-efi console. Is there a reason you're asking? Something not working as
-expected?
+> > +
+> > +	  if (grub_errno != GRUB_ERR_NONE)
+> > +	    return grub_errno;
+> 
+> Could you explain why do you think this is needed? I think this check is
+> redundant. "man strtoul" says:
+> 
+>   If endptr is not NULL, strtoul() stores the address of the first invalid
+>   character in *endptr. If there were no digits at all, strtoul() stores the
+>   original value of nptr in *endptr (and returns 0). In particular, if *nptr
+>   is not '\0' but **endptr is '\0' on return, the entire string is valid.
+
+Yep, just checked the implementation, you're right, this isn't needed.
+I didn't realize that endptr would be set in the case of an overflow of
+an otherwise valid number.
+
+> > +	  if (state[5].arg[0] == '\0' || *p != '\0')
+> > +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > +			       N_("non-numeric or invalid keyfile offset `%s'"),
+> > +			       state[5].arg);
+> > +	}
+> > +
+> > +      if (state[6].set) /* keyfile-size */
+> > +	{
+> > +	  keyfile_size = grub_strtoul (state[6].arg, &p, 0);
+> > +
+> > +	  if (state[6].arg[0] == '\0' || *p != '\0')
+> > +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > +			       N_("non-numeric or invalid keyfile size `%s'"),
+> > +			       state[6].arg);
+> > +
+> > +	  if (grub_errno != GRUB_ERR_NONE)
+> > +	    return grub_errno;
+> 
+> Ditto.
+> 
+> > +	  if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
+> > +	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> > +			       N_("key file size exceeds maximum (%d)"),
+> > +			       GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
+> > +
+> > +	  if (keyfile_size == 0)
+> > +	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
+> > +	}
+> > +
+> > +      keyfile = grub_file_open (state[4].arg,
+> > +				GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY);
+> > +      if (keyfile == NULL)
+> > +	return grub_errno;
+> > +
+> > +      if (keyfile_offset > keyfile->size)
+> > +	{
+> > +	  keyfile_offset = keyfile->size;
+> 
+> I do not understand this keyfile_offset clamp. Could you enlighten me?
+> In general I think you should fail here.
+
+Hmm, yes, the clamp just makes the keyfile effectively zero bytes long,
+but that makes little sense.
+
+> > +	  grub_dprintf ("cryptodisk","Keyfile offset, %llu, is greater than"
+> > +				     "keyfile size, %" PRIuGRUB_UINT64_T "\n",
+> > +				     keyfile_offset, keyfile->size);
+> 
+> Both keyfile_offset and keyfile->size are the same here.
+
+This should've been before the clamp.
+
+> > +	}
+> > +
+> > +      if (grub_file_seek (keyfile, (grub_off_t) keyfile_offset) == (grub_off_t) -1)
+> > +	return grub_errno;
+> > +
+> > +      if (keyfile_size > 0)
+> 
+> I think "!= 0" would be more natural here.
+
+Sounds good.
+
+> > +	{
+> > +	  if (keyfile_size > (keyfile->size - keyfile_offset))
+> > +	    return grub_error (GRUB_ERR_FILE_READ_ERROR,
+> > +			       N_("keyfile is too small: requested %llu bytes,"
+> > +				  " but the file only has %" PRIuGRUB_UINT64_T
+> > +				  " bytes"),
+> > +			       keyfile_size,
+> > +			       keyfile->size);
+> 
+> This error message is confusing. I think "keyfile->size" should be "keyfile->size - keyfile_offset".
+
+Good catch. I think it could be still confusing. I'll think of a better
+way to say this.
+
+> > +	  cargs.key_len = keyfile_size;
+> > +	}
+> > +      else
+> > +	cargs.key_len = keyfile->size - keyfile_offset;
+> > +
+> > +      cargs.key_data = grub_malloc (cargs.key_len);
+> > +      if (cargs.key_data == NULL)
+> > +	return GRUB_ERR_OUT_OF_MEMORY;
+> > +
+> > +      if (grub_file_read (keyfile, cargs.key_data, cargs.key_len) != (grub_ssize_t) cargs.key_len)
+> > +	return grub_error (GRUB_ERR_FILE_READ_ERROR, (N_("reading key file")));
+> 
+> s/reading key file/cannot read key file/?
+
+Sure.
 
 Glenn
 
->=20
->=20
-> Kind regards,
->=20
-> Paul
->=20
->=20
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >   grub-core/Makefile.core.def          |   6 ++
-> >   grub-core/commands/efi/efitextmode.c | 118 +++++++++++++++++++++++++++
-> >   2 files changed, 124 insertions(+)
-> >   create mode 100644 grub-core/commands/efi/efitextmode.c
-> >=20
-> > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> > index 726f51be7..b22e48f0f 100644
-> > --- a/grub-core/Makefile.core.def
-> > +++ b/grub-core/Makefile.core.def
-> > @@ -813,6 +813,12 @@ module =3D {
-> >     enable =3D efi;
-> >   };
-> >  =20
-> > +module =3D {
-> > +  name =3D efitextmode;
-> > +  efi =3D commands/efi/efitextmode.c;
-> > +  enable =3D efi;
-> > +};
-> > +
-> >   module =3D {
-> >     name =3D blocklist;
-> >     common =3D commands/blocklist.c;
-> > diff --git a/grub-core/commands/efi/efitextmode.c b/grub-core/commands/=
-efi/efitextmode.c
-> > new file mode 100644
-> > index 000000000..fb72aa6f3
-> > --- /dev/null
-> > +++ b/grub-core/commands/efi/efitextmode.c
-> > @@ -0,0 +1,118 @@
-> > +/* efitextmode.c - command to get/set text mode resolution */
-> > +/*
-> > + *  GRUB  --  GRand Unified Bootloader
-> > + *  Copyright (C) 2003,2005,2006,2007,2009  Free Software Foundation, =
-Inc.
-> > + *
-> > + *  GRUB is free software: you can redistribute it and/or modify
-> > + *  it under the terms of the GNU General Public License as published =
-by
-> > + *  the Free Software Foundation, either version 3 of the License, or
-> > + *  (at your option) any later version.
-> > + *
-> > + *  GRUB is distributed in the hope that it will be useful,
-> > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> > + *  GNU General Public License for more details.
-> > + *
-> > + *  You should have received a copy of the GNU General Public License
-> > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> > + */
-> > +
-> > +#include <grub/dl.h>
-> > +#include <grub/misc.h>
-> > +#include <grub/mm.h>
-> > +#include <grub/command.h>
-> > +#include <grub/i18n.h>
-> > +#include <grub/efi/efi.h>
-> > +#include <grub/efi/api.h>
-> > +
-> > +GRUB_MOD_LICENSE ("GPLv3+");
-> > +
-> > +static grub_err_t
-> > +grub_cmd_efitextmode (grub_command_t cmd __attribute__ ((unused)),
-> > +		      int argc, char **args)
-> > +{
-> > +  grub_efi_simple_text_output_interface_t *o;
-> > +  unsigned long mode;
-> > +  const char *p =3D NULL;
-> > +  grub_efi_status_t status;
-> > +  grub_efi_uintn_t columns, rows;
-> > +  grub_efi_int32_t i;
-> > +
-> > +  if (argc > 1)
-> > +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("at most one argument=
- expected"));
-> > +
-> > +  o =3D grub_efi_system_table->con_out;
-> > +
-> > +  if (argc =3D=3D 1)
-> > +    {
-> > +      if (grub_strcmp (args[0], "min") =3D=3D 0)
-> > +	mode =3D 0;
-> > +      else if (grub_strcmp (args[0], "max") =3D=3D 0)
-> > +	mode =3D o->mode->max_mode - 1;
-> > +      else
-> > +	{
-> > +	  mode =3D grub_strtoul (args[0], &p, 0);
-> > +
-> > +	  if (grub_errno !=3D GRUB_ERR_NONE)
-> > +	    return grub_errno;
-> > +
-> > +	  if (*args[0] =3D=3D '\0' || *p !=3D '\0')
-> > +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > +			       N_("non-numeric or invalid mode `%s'"),
-> > +			       args[0]);
-> > +	}
-> > +
-> > +      if (mode < (unsigned long) o->mode->max_mode)
-> > +	{
-> > +	  if (mode !=3D (unsigned long) o->mode->mode)
-> > +	    {
-> > +	      status =3D efi_call_2 (o->set_mode, o, (grub_efi_int32_t) mode);
-> > +	      if (status =3D=3D GRUB_EFI_SUCCESS)
-> > +		;
-> > +	      else if (status =3D=3D GRUB_EFI_DEVICE_ERROR)
-> > +		return grub_error (GRUB_ERR_BAD_DEVICE,
-> > +				   N_("device error: could not set requested"
-> > +				      " mode"));
-> > +	      else if (status =3D=3D GRUB_EFI_UNSUPPORTED)
-> > +		return grub_error (GRUB_ERR_OUT_OF_RANGE,
-> > +				   N_("invalid mode: number not valid"));
-> > +	      else
-> > +		return grub_error (GRUB_ERR_BAD_OS,
-> > +				   N_("unexpected EFI error number: `%u'"),
-> > +				   (unsigned) status);
-> > +	    }
-> > +	}
-> > +      else
-> > +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > +			   N_("invalid mode: `%lu' is greater than maximum"
-> > +			      " mode `%lu'"),
-> > +			   mode, (unsigned long) o->mode->max_mode);
-> > +    }
-> > +
-> > +  if (argc =3D=3D 0)
-> > +    {
-> > +      grub_printf_ (N_("Available modes for console output device.\n")=
-);
-> > +
-> > +      for (i=3D0; i < o->mode->max_mode; i++)
-> > +	if (GRUB_EFI_SUCCESS =3D=3D efi_call_4 (o->query_mode, o, i,
-> > +					    &columns, &rows))
-> > +	  grub_printf_ (N_(" [%lu]  Col %5u Row %5u %c\n"),
-> > +			(unsigned long) i, (unsigned) columns, (unsigned) rows,
-> > +			(i =3D=3D o->mode->mode) ? '*' : ' ');
-> > +    }
-> > +
-> > +  return GRUB_ERR_NONE;
-> > +}
-> > +
-> > +static grub_command_t cmd;
-> > +=0C
-> > +GRUB_MOD_INIT(cmp)
-> > +{
-> > +  cmd =3D grub_register_command ("efitextmode", grub_cmd_efitextmode,
-> > +			       N_("[min|max|mode_num]"), N_("Get or set EFI text mode."));
-> > +}
-> > +
-> > +GRUB_MOD_FINI(cmp)
-> > +{
-> > +  grub_unregister_command (cmd);
-> > +}
 
