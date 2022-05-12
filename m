@@ -1,69 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1npHSm-0002ge-2z
-	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 18:39:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43240)
+	id 1npHa8-00046G-SE
+	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 18:46:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44782)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npHSi-0002gT-JO
- for grub-devel@gnu.org; Thu, 12 May 2022 18:39:13 -0400
-Received: from mail-vs1-xe2f.google.com ([2607:f8b0:4864:20::e2f]:46842)
+ id 1npHa6-00045c-GS
+ for grub-devel@gnu.org; Thu, 12 May 2022 18:46:50 -0400
+Received: from mail-vs1-xe2c.google.com ([2607:f8b0:4864:20::e2c]:37622)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npHSf-0003m3-8y
- for grub-devel@gnu.org; Thu, 12 May 2022 18:39:11 -0400
-Received: by mail-vs1-xe2f.google.com with SMTP id z144so6636908vsz.13
- for <grub-devel@gnu.org>; Thu, 12 May 2022 15:39:08 -0700 (PDT)
+ id 1npHa4-00057l-Mt
+ for grub-devel@gnu.org; Thu, 12 May 2022 18:46:50 -0400
+Received: by mail-vs1-xe2c.google.com with SMTP id t85so6699191vst.4
+ for <grub-devel@gnu.org>; Thu, 12 May 2022 15:46:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=xpupZDA8goUutJ0SgDYfb00tTqJaHEvOqqztd42aIzY=;
- b=A12sJnS7rvsUYH/oYBDS+L0sDDbkqvWRSp1mChf1Kt+5MBsrneblGmAPjh5ABOMwVn
- ADDwhkHz/ArQrNE4JPUstGnzWrH62oO+qLONB4OpPTfsQBK7KP8eDVLz8jthaW2uHhCu
- ybJQUnHXPFyLsBILtPWHB31n94iLQIFWRZTqWfW2zb7UsIf5QUv8HckLwzXzEuNoZWjG
- agAEOyFAx6YmDfRdPpKqASIF34vXrnLF4KQPKBdxkpZkX/bAXr9v9YZZ9NLhrDTkS64v
- S2cSYQSuKBHrQjAm7fkzoCYshNsTyIBZEasNXKr3RN1JA57pfJxv594BhFUXyX8uJRv8
- 90vQ==
+ bh=y6TNmxN4Dgm6vi5K9UrnsRF7LTdxHE3XC9XKWKDzyI4=;
+ b=0paskPzSgOhJ/VZFdc72F3DQNYGwAP+JeOg2N4IaAVU6R3Fq6w9R0i2HrtE7luRQu0
+ sM+6/PGO+LBdrIn0omuLCQJrHOn4ptpOkq03GLuV8o/8dgaACE+UbnNf1O25sEiWYxO2
+ WMihO4Eak634c1+ZzHc5yjL8SBm8MMP+WPMQ8/YjkpYLco0g4bb3OjHqlZn0gYB7ZMOX
+ w89iGnCOCl45UpCDsdz6EXD9QXTivIcxrCMgYCROoYk+RgOurTM6qRvALxMC1D9yFR+S
+ bs1zuddfFA2yn/75P6pNOI+o6uS6QqeT9u+sDnuMtgidFgKNNoCE07wLdh+0yILzTJIy
+ pyKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=xpupZDA8goUutJ0SgDYfb00tTqJaHEvOqqztd42aIzY=;
- b=bgm/Ty7l++bXML/QevUT7l38z67N7vasHiXDBI8oDiE/UO0TBA7ziR6E8yt24IBtmB
- 0ustlpJxV8tK0S9lA5E6tYU5oonCwkOAdI0J6imwE9Z0ZE1x8Jr5HbJ/qjhYEeyR92U8
- aHnfHG0mq5EX39BndgulVjcPYFwRMhEkEOTLr8PNjL0TncJF2zuqykm68uWcbBL4CclL
- ZbfDJIu9JD0tgAWkME839h2NxW0xVfvCDKbwnkpZC/tc3TkHij4AToOK7VVZ/tH4I4jC
- NcZ035d8Y0Vw/d097GSFzj9uIRSGW07+mHjEBZPEN/20V4myQ0xAgd9YpZ5E6bo9w5sD
- IZEA==
-X-Gm-Message-State: AOAM533YMxrgJlGhKQcCdxR+F85eEl8a7u+c5P/f5+wXy+fEUfWLT9Pj
- HPapu1baidPbCvp7zVinozs/7NmqEwtUG9aD
-X-Google-Smtp-Source: ABdhPJxondsZM/0ckgLjmg9IJLgpIthDkW2pHpF7t9jm8aPdK1e9mGQOjaUr+cwKN6VvgGU2zE9A0Q==
-X-Received: by 2002:a67:d61a:0:b0:32d:4c95:36d5 with SMTP id
- n26-20020a67d61a000000b0032d4c9536d5mr1331072vsj.36.1652395147949; 
- Thu, 12 May 2022 15:39:07 -0700 (PDT)
+ bh=y6TNmxN4Dgm6vi5K9UrnsRF7LTdxHE3XC9XKWKDzyI4=;
+ b=dPdqE6L/zIC1Y28Nmixc+EIvIAgqFd7cEv4Yh63bTf5H9lkr3YduKl1ObD3+ZKHWd4
+ fgADO/HNANuvEZmbzTD/CR50MWwjmdSn44+8lFrfJKsog/g6YpeBPlfjBK6S4GaYO8jU
+ Jac5DmVmUvW+ZdBqhK6WzQq7pZt8IaZW2/UMQ31evzwVuPsKiLmh/nD7rx0p9BZyONFr
+ 5wZn545rZPrNnCEEhg8f7YB/mSUlLMHx9IYm/vnzX6NGrN06KPY4ae5OdNNQrkAQ/dxa
+ ATgVz8GN5OSawMewqvuYt0ECwX5u9ov7ntTcRyBgPycHnbwKpiBEnrhdn9RJS2Koz5el
+ JiwA==
+X-Gm-Message-State: AOAM532tUVGy901lPfIPHg8LvGiptCw+CAtDWZoCQsB5mEeRVS8ewDC0
+ +TUxdrpPWsa51k4zYHFpeQu0rw==
+X-Google-Smtp-Source: ABdhPJykEC4f3ZdWA8ni1+RRaEK1gx+Xl+mLyrQKjN9R1e5VP/EH4hbVmjwtkrKtR6NAlb66Tk+7cA==
+X-Received: by 2002:a67:2ec4:0:b0:32c:c442:a309 with SMTP id
+ u187-20020a672ec4000000b0032cc442a309mr1076804vsu.32.1652395607537; 
+ Thu, 12 May 2022 15:46:47 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- s8-20020a1f5e08000000b0034e6f1fd050sm81527vkb.26.2022.05.12.15.39.06
+ i2-20020a9f3042000000b0036273c68563sm153144uab.3.2022.05.12.15.46.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 12 May 2022 15:39:07 -0700 (PDT)
-Date: Thu, 12 May 2022 17:38:52 -0500
+ Thu, 12 May 2022 15:46:47 -0700 (PDT)
+Date: Thu, 12 May 2022 17:46:35 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Josselin Poiret <dev@jpoiret.xyz>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 2/2] devmapper/getroot: Set up cheated LUKS2
- cryptodisk mount from DM parameters
-Message-ID: <20220512173852.5cb23d65@crass-HP-ZBook-15-G2>
-In-Reply-To: <20211211122945.6326-3-dev@jpoiret.xyz>
-References: <20211209141526.002e83a4@crass-HP-ZBook-15-G2>
- <20211211122945.6326-1-dev@jpoiret.xyz>
- <20211211122945.6326-3-dev@jpoiret.xyz>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Gerd Hoffmann
+ <kraxel@redhat.com>, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH 2/2] docs: Add documentation for the efitextmode command
+Message-ID: <20220512174635.3ab7aa61@crass-HP-ZBook-15-G2>
+In-Reply-To: <5ce3eb2f-951c-67c5-093d-08371851427f@molgen.mpg.de>
+References: <cover.1652324591.git.development@efficientek.com>
+ <3f2a99621316eeb84272a97b7c2bd3f16fbc56ff.1652324591.git.development@efficientek.com>
+ <5ce3eb2f-951c-67c5-093d-08371851427f@molgen.mpg.de>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e2f;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe2f.google.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e2c;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe2c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,224 +82,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2022 22:39:14 -0000
+X-List-Received-Date: Thu, 12 May 2022 22:46:50 -0000
 
-On Sat, 11 Dec 2021 13:29:45 +0100
-Josselin Poiret <dev@jpoiret.xyz> wrote:
+On Thu, 12 May 2022 08:08:32 +0200
+Paul Menzel <pmenzel@molgen.mpg.de> wrote:
 
-> This lets a LUKS2 cryptodisk have all the cipher, hash, and sizes
-> filled out, otherwise they wouldn't be initialized if cheat mounted.
-> ---
->  grub-core/osdep/devmapper/getroot.c | 99 ++++++++++++++++++++++++++++-
->  1 file changed, 98 insertions(+), 1 deletion(-)
-> 
-> diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
-> index ad1daf9c8..4b3458639 100644
-> --- a/grub-core/osdep/devmapper/getroot.c
-> +++ b/grub-core/osdep/devmapper/getroot.c
-> @@ -51,6 +51,8 @@
->  #include <grub/emu/misc.h>
->  #include <grub/emu/hostdisk.h>
->  
-> +#include <grub/cryptodisk.h>
-> +
->  static int
->  grub_util_open_dm (const char *os_dev, struct dm_tree **tree,
->  		   struct dm_tree_node **node)
-> @@ -183,7 +185,6 @@ grub_util_pull_devmapper (const char *os_dev)
->        && lastsubdev)
->      {
->        char *grdev = grub_util_get_grub_dev (lastsubdev);
-> -      dm_tree_free (tree);
->        if (grdev)
->  	{
->  	  grub_err_t err;
-> @@ -191,7 +192,103 @@ grub_util_pull_devmapper (const char *os_dev)
->  	  if (err)
->  	    grub_util_error (_("can't mount encrypted volume `%s': %s"),
->  			     lastsubdev, grub_errmsg);
-> +          if (strncmp (uuid, "CRYPT-LUKS2-", sizeof ("CRYPT-LUKS2-") - 1) == 0)
-> +            {
-> +              /* set LUKS2 cipher and size from dm parameter, since it is not
-> +               * possible to determine the correct ones without unlocking, as
-> +               * there might be multiple segments.
-> +               */
-> +              grub_disk_t source = grub_disk_open (grdev);
-> +              grub_cryptodisk_t cryptodisk = grub_cryptodisk_get_by_source_disk (source);
-> +              grub_disk_close (source);
-> +              grub_addr_t start, length;
-> +              char *target_type = NULL;
-> +              char *params;
-> +              const char *name = dm_tree_node_get_name (node);
-> +              char *cipher, *cipher_mode;
-> +              struct dm_task *dmt;
+> Dear Glenn,
+>=20
+>=20
+> Thank you for the patch. Two small nits.
+>=20
+> Am 12.05.22 um 05:07 schrieb Glenn Washburn:
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+>=20
+> *Add documentation for =E2=80=A6* could be abbreviated to *Document =E2=
+=80=A6* in the=20
+> git commit message summary.
+>=20
+> > ---
+> >   docs/grub.texi | 23 +++++++++++++++++++++++
+> >   1 file changed, 23 insertions(+)
+> >=20
+> > diff --git a/docs/grub.texi b/docs/grub.texi
+> > index 3b5522b0a..50ef28edd 100644
+> > --- a/docs/grub.texi
+> > +++ b/docs/grub.texi
+> > @@ -4202,6 +4202,7 @@ you forget a command, you can run the command @co=
+mmand{help}
+> >  * distrust::                    Remove a pubkey from trusted keys
+> >  * drivemap::                    Map a drive to another
+> >  * echo::                        Display a line of text
+> > +* efitextmode::                 Set/Get text output mode resolution
+> >  * eval::                        Evaluate agruments as GRUB commands
+> >  * export::                      Export an environment variable
+> >  * false::                       Do nothing, unsuccessfully
+> > @@ -4638,6 +4639,28 @@ character will print that character.
+> >   @end deffn
+> >  =20
+> >  =20
+> > +@node efitextmode
+> > +@subsection efitextmode
+> > +
+> > +@deffn Command efitextmode [min | max | mode_num]
+> > +When used with no arguments displays all available text output modes. =
+The
+> > +set mode determines the columns and rows of the text display when in
+> > +text mode. An asterisk, @samp{*}, will be at the end of the line of the
+> > +currently set mode.
+> > +
+> > +Otherwise the command only takes a single parameter, which can be
+> > +@samp{min}, @samp{max}, or a mode number given by the listing when run
+> > +with no arguments. These arguments set the mode to the minimum, maximu=
+m,
+> > +and particular mode respectively.
+> > +
+> > +By default GRUB will start in whatever mode the EFI firmware defaults =
+to.
+> > +There are firmwares known to setup the default mode such that output
+>=20
+> The verb *set up* is spelled with a space.
+>=20
+> > +behaves strangely. Setting the mode can fix this.
+>=20
+> Should your device be mentioned in the documentation, and one of the=20
+> strangeness be described?
 
-I think these declarations should be before non-declaration statements,
-eg. grub_disk_close(). On the other hand, Daniel has been known to want
-declarations at the start of the function block.
-
-> +              grub_util_info ("populating parameters of cryptomount `%s' from DM device `%s'",
-> +                              uuid, name);
-> +              if (!(dmt = dm_task_create (DM_DEVICE_TABLE)))
-
-This assignment should be a separate statement to more conform to the
-coding style of GRUB.
-
-> +                grub_util_error (_("can't create dm task DM_DEVICE_TABLE"));
-> +              if (!dm_task_set_name (dmt, name))
-
-This condition should be dm_task_set_name (dmt, name) == 0. And same
-for similar usages below.
-
-> +                grub_util_error (_("can't set dm task name to `%s'"), name);
-> +              if (!dm_task_run (dmt))
-> +                grub_util_error (_("can't run dm task for `%s'"), name);
-> +              dm_get_next_target (dmt, NULL, &start, &length,
-> +                                  &target_type, &params);
-
-It looks like this might return NULL on error? Or does it never error
-here?
-
-> +              if (strncmp (target_type, "crypt", sizeof ("crypt")) != 0)
-> +                grub_util_error (_("dm target is not `crypt'"));
-
-It would be nice for debugging to know what type the dm target was on
-error. So I'd rather this line:
-
-  grub_util_error (_("dm target of type `%s' is not type `crypt'"), target_type);
-
-> +
-> +              cryptodisk->total_sectors = length;
-
-I believe this is in device mapper sector sized sectors, which is fine,
-until we find out below that the volume is using a non-default sector
-size.
-
-> +              cryptodisk->log_sector_size = 9; /* default dm sector size */
-
-The comment is nice, but probably better is to create a macro called
-DM_LOG_SECTOR_SIZE.
-
-> +
-> +              /* dm target parameters for dm-crypt is
-> +               * <cipher> <key> <iv_offset> <device path> <offset> [<#opt_params> <opt_params>]
-> +               */
-> +              char *seek_head, *c;
-> +              c = params;
-> +
-> +              /* first, get the cipher name from the cipher */
-> +              if (!(seek_head = grub_memchr (c, '-', grub_strlen (c))))
-
-I would have have grub_strlen() called once on this string and that
-value decremented appropriately for the rest below.
-
-> +                grub_util_error (_("can't get cipher from dm-crypt parameters `%s'"),
-> +                                 params);
-> +              cipher = grub_strndup (c, seek_head - c);
-> +              c = seek_head + 1;
-> +
-> +              /* now, the cipher mode */
-> +              if (!(seek_head = grub_memchr (c, ' ', grub_strlen (c))))
-> +                grub_util_error (_("can't get cipher mode from dm-crypt parameters `%s'"),
-> +                                 params);
-> +              cipher_mode = grub_strndup (c, seek_head - c);
-> +
-> +              grub_cryptodisk_setcipher (cryptodisk, cipher, cipher_mode);
-> +
-> +              /* This is the only hash usable by PBKDF2, so set it as such */
-> +              cryptodisk->hash = grub_crypto_lookup_md_by_name ("sha256");
-
-So does this mean that when/if argon2 support is added, that this will
-need to be detected as well? If so, is there a way to get the hash via
-devmapper? It doesn't show up with the table command, so I'm guessing
-not. On the otherhand, I don't think cryptodisk->hash is ever used in
-the user-space utilities because the cryptodisk is never attempted to
-be unlocked, so there's no password to hash. Perhaps this should be
-NULL with a comment that its not used (if I'm right about that).
-
-> +
-> +              /* drop key, iv_offset, device path and offset */
-> +              for (int dropped_tokens = 0; dropped_tokens < 4; dropped_tokens++)
-> +                {
-> +                  seek_head++;
-> +                  seek_head = grub_memchr (seek_head, ' ', grub_strlen (seek_head));
-
-Instead of these two lines, I believe it could be:
-
-  seek_head = grub_memchr (seek_head + 1, ' ', grub_strlen (seek_head));
-
-> +                }
-> +
-> +              /* if we have optional parameters, skip #opt_params */
-> +              if (seek_head && (seek_head = grub_memchr (seek_head, ' ', grub_strlen (seek_head))))
-
-If seek_head != NULL, then it points to space because of the
-grub_memchr() in the for loop above. So calling grub_memchr() again is
-pointless, right? ie. seek_head will never change in the assignment
-above. I think this if above can be removed and just use the for loop
-below, and in the initializer section have seek_head++.
-
-> +                {
-> +                  seek_head++;
-> +                  for (;seek_head;seek_head = grub_memchr (seek_head, ' ', grub_strlen (seek_head)))
-> +                    {
-> +                      seek_head++;
-
-On the first iteration in the loop seek_head starts pointing at an
-optional parameter, then the line above will increment the pointer to
-point to the second byte of the optional parameter. If the optional
-parameter is the one we're looking for, eg. sector_size, we will not
-find a match. This code only works because the sector_size optinoal
-parameter is rarely first, but this should not be assumed. The
-seek_head++ should happen at the end or in the loop update part of the
-for loop above.
-
-> +                      if (strncmp (seek_head, "sector_size:", sizeof ("sector_size:") - 1) == 0)
-> +                        {
-> +                          char *sector_size_str;
-> +                          unsigned long long sector_size;
-> +                          c = seek_head + sizeof ("sector_size:") - 1;
-> +                          seek_head = grub_memchr (c, ' ', grub_strlen (c));
-> +                          if (seek_head)
-> +                            sector_size_str = grub_strndup (c, seek_head - c);
-
-This has no corresponding grub_free().
-
-> +                          else
-> +                            sector_size_str = c;
-> +                          sector_size = grub_strtoull (sector_size_str, NULL, 10);
-
-This should check for in grub_strtoull errors as is done in commit
-ac8a37dda (net/http: Allow use of non-standard TCP/IP ports).
-
-> +
-> +                          if (sector_size != 512 && sector_size != 1024 &&
-> +                              sector_size != 2048 && sector_size != 4096)
-> +                            grub_util_error (_("dm-crypt parameter sector_size `%s' is not a valid LUKS2 sector size"),
-> +                                             sector_size_str);
-> +                          cryptodisk->log_sector_size = grub_log2ull (sector_size);
-
-Now that the log_sector_size is changed from the default above, length
-should also be updated to reflect the sector count in the newly
-detected sector size.
-
-> +                          grub_util_info ("set sector_size for dm `%s' to `%d'",
-
-s/dm/cryptodisk/
-
-> +                                          name, 1 << cryptodisk->log_sector_size);
-> +                          break;
-> +                        }
-> +                    }
-> +                }
-> +
-> +              dm_task_destroy (dmt);
-> +            }
->  	}
-> +      dm_tree_free (tree);
->        grub_free (grdev);
->      }
->    else
+I deliberately was vague here because I don't think the specifics
+matter. The point I wanted to get across is that if your text mode
+EFI console is behaving strangely (define it how ever you want), that a
+mode switch may fix things. This is not to presume that other
+strangeness can't be fixed by doing a mode switch. Perhaps I could add
+after "strangely", ", for example your cursor in the grub shell never
+reaches the bottom of the screen or when typing input characters from
+previous command output are overwritten". I don't think my device need
+be mentioned.
 
 Glenn
+
+> > +
+> > +Note: This command is only available on EFI platforms.
+> > +@end deffn
+> > +
+> > +
+> >   @node eval
+> >   @subsection eval
+>=20
+>=20
+> Kind regards,
+>=20
+> Paul
 
