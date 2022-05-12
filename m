@@ -1,65 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1noz0f-00066J-ED
-	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 22:57:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36328)
+	id 1noz6G-0003rs-1H
+	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 23:02:48 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37080)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1noz0d-0005yr-Gv
- for grub-devel@gnu.org; Wed, 11 May 2022 22:56:59 -0400
-Received: from mail-vk1-xa2c.google.com ([2607:f8b0:4864:20::a2c]:34604)
+ id 1noz6D-0003rL-MT
+ for grub-devel@gnu.org; Wed, 11 May 2022 23:02:45 -0400
+Received: from mail-vk1-xa29.google.com ([2607:f8b0:4864:20::a29]:42827)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1noz0b-0008IH-Ie
- for grub-devel@gnu.org; Wed, 11 May 2022 22:56:59 -0400
-Received: by mail-vk1-xa2c.google.com with SMTP id b81so2050770vkf.1
- for <grub-devel@gnu.org>; Wed, 11 May 2022 19:56:57 -0700 (PDT)
+ id 1noz6C-0000gX-7R
+ for grub-devel@gnu.org; Wed, 11 May 2022 23:02:45 -0400
+Received: by mail-vk1-xa29.google.com with SMTP id e144so2039440vke.9
+ for <grub-devel@gnu.org>; Wed, 11 May 2022 20:02:43 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=Owqq0oR4TOhE/a3aR/bnkJKqFmSXsCsLA99I393nMrw=;
- b=R6+PNkDnxk/6gwRf2fsDm7SukVt5IlB5uQkrTEIzba3OY1myG75ALUGmroE4PPDCuy
- lHL1RngZemz178GGbCxOG2feizkrlMaOAXx9vJDy6yKXsZ02y0qkDaM+AeXUIZWrhWFy
- Ii3RohR4SWJDhD67emjpLTAIH9oJUP3r9Ujd74RZg8uxmVEqOQaRkktA2pyvX5S1caMO
- tdpKKcUaWUwxkoO9UJsjMI7dQWFA1e3RSbrwdN4xYExvAW+H0KN97/eTQ6Z/oLwmheb4
- y/vR+IC0/deKJ9vhKqx9dvxT2d/9EcpSvHWsNP4idnkN/x9xhmbPPj7ZPESKOljuQ9DY
- 4NOw==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=GPwZ2DW5O5E9Av2YUdoeYZJhLTqQgWq5TCVjRiWsaZA=;
+ b=c/Fid0GL6Wc/X7d9FJRvHKjvWIH47p5mIl5rnISM82nNb/Jri62u60XvtIBlpy+vKL
+ 86Q5+/8eRAOrdKfzVaAhXJqqqUkYsC1gsrGODapF/4Qyxy8j9WeRG8FUGQftqP7+9fNc
+ 27hav7gzXQWC4jf22pffBquM0FO132tuysL7gxWGzHSgBQoXYEg6gTUY2BUf94ayJmG4
+ C/oZXd8SbLMleUZHeGMtKznRzDHx9ItP9ubMMJckzFOcOhwTeKdXD8KDftC97mpot6Ml
+ 5Q0syQVM8xJWC9asUKFOrCJwZIkZ6w7VsFxnGTQ2k8iXupRf+03BwGtSwuz32lftPrbN
+ yCTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=Owqq0oR4TOhE/a3aR/bnkJKqFmSXsCsLA99I393nMrw=;
- b=kH8Y5lTXIRHpRJYlJ6SOT2SsuDdkCxGviGRI/NPyhp1WkPN+lehbp8thEMNxOZWi1Z
- XdZ3bP+pPiSCREorq3nZPq9bxHfP2HQsUFsn33uKVI+J3LlKccNDSHIiEdwM8y2N4KXC
- /rcdriElGihx7PdnjYEajMKsWFhuAO+YSIFkvq0Yck0Gejpsia4TAwvnp0dUFzTbixvc
- uZfHAzDc+XvsP2ofn0E0RIk/9iIFbkukdAPwZJKA+AD+S67fI6x7pkc7FPLXBVmz+xrn
- 5xl17JDvFJJbGIUCMWA3MoxW5DO5Rx2ne1VUdwXm4zVOOYVUiwsYAGj5hOWmI5CpU8di
- ockw==
-X-Gm-Message-State: AOAM530W4XSCt9AQ/EINkFml9S/sqKePQZjkGn1kjQPIy72+mMlOX201
- VvCWkLUrbdk0scXv8jnkHpxH5rrHcksXcOrS
-X-Google-Smtp-Source: ABdhPJyPGaO+LXmWz8ysAYYvvcq3BFO7DKDYn832ueLEmXQuueKKCJGolRQw8WKgyDHxQsjXBqlkKA==
-X-Received: by 2002:a1f:43c1:0:b0:352:898d:3b16 with SMTP id
- q184-20020a1f43c1000000b00352898d3b16mr15043621vka.5.1652324216343; 
- Wed, 11 May 2022 19:56:56 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=GPwZ2DW5O5E9Av2YUdoeYZJhLTqQgWq5TCVjRiWsaZA=;
+ b=EpDNkH/w+Viz/Pb683My/FC7e1CjL+izt/aGBE3wfCrWkuBHhkvX893NNA95t1tPv7
+ 975oFVh+udshDCK9rA+bBBxWvcKEv7UkBEkvSE5AeHACjplvUDpgZ8rI1ydB8LYHiwet
+ o1VcFVxdiFNKFMnlIQ+rsD5rZ8vIaDVCy9kELb+Z1j52GHc3i0Pgu0aBY6+bruEItN5r
+ rGr+mYdR2Dk1/TbELFTA9jKUeQSScY9cT6L98WXX80jTza5fB9cqH7/qaJ5s38B/zlns
+ HAqZLwdODA30aNu8/xouiLGEjpH3mV+DVu0K+WQU+2hPoKIgKV4LlgvkUX0YZpjFuzRx
+ ZVtw==
+X-Gm-Message-State: AOAM531Zk5yKCH6nQz0yBNk20DjbCI5+/UCdv9UL9nJAy+W5jLOpA5e/
+ 0xR9X+JFgsZpW277dhKTfm2/J3xXlaPPCHQk
+X-Google-Smtp-Source: ABdhPJxPM9dA4DLGrS0dgPO/AXjCShgzRQL3bzhvCjvU1x17XhYu5oakEFoQBcoAqjEy7bKM/7jtqA==
+X-Received: by 2002:a1f:ff1b:0:b0:34d:5165:9ed4 with SMTP id
+ p27-20020a1fff1b000000b0034d51659ed4mr15720054vki.35.1652324563026; 
+ Wed, 11 May 2022 20:02:43 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- m7-20020a05612210e700b0034e6f1fd05esm490769vko.40.2022.05.11.19.56.54
+ 131-20020a1f0189000000b0034e6f1fd061sm479341vkb.43.2022.05.11.20.02.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 11 May 2022 19:56:55 -0700 (PDT)
+ Wed, 11 May 2022 20:02:42 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 7/7] docs: Add section for general undocumented commands
-Date: Wed, 11 May 2022 21:56:24 -0500
-Message-Id: <6763687fb0cd2954f47abd926c9f70c51f1c87d8.1652323528.git.development@efficientek.com>
+Subject: [PATCH] efi: Add missing header from efi/console_control.h
+Date: Wed, 11 May 2022 22:02:27 -0500
+Message-Id: <71c6b29610bdfce96bd181d7f6bbd64656fa4449.1652324485.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1652323528.git.development@efficientek.com>
-References: <cover.1652323528.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a2c;
- envelope-from=development@efficientek.com; helo=mail-vk1-xa2c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a29;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa29.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,135 +76,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2022 02:56:59 -0000
-
-The section is an itemized list of commands that are not listed else where
-in the command sections.
+X-List-Received-Date: Thu, 12 May 2022 03:02:45 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- docs/grub.texi | 101 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 101 insertions(+)
+ include/grub/efi/console_control.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 91512e317..3b5522b0a 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3834,6 +3834,7 @@ shell}.
- * General commands::
- * Command-line and menu entry commands::
- * Networking commands::
-+* Undocumented commands::
- @end menu
+diff --git a/include/grub/efi/console_control.h b/include/grub/efi/console_control.h
+index 7c358fcdb..bb5fd038e 100644
+--- a/include/grub/efi/console_control.h
++++ b/include/grub/efi/console_control.h
+@@ -23,6 +23,8 @@
+ #ifndef GRUB_EFI_CONSOLE_CONTROL_HEADER
+ #define GRUB_EFI_CONSOLE_CONTROL_HEADER	1
  
- 
-@@ -5818,6 +5819,106 @@ net_set_vlan efinet1 0
- @end deffn
- 
- 
-+@node Undocumented commands
-+@section The list of commands currently undocumented
-+Unfortunately, not all GRUB commands are documented at this time due to
-+developer resource constraints. One way to contribute back to the GRUB
-+project would be to help document these commands, and submit patches or
-+ideas to the mailing list. The following is a (most likely incomplete)
-+list of undocumented or poorly documented commands and not all of them
-+are allowed for all platforms. Running the command help from within the
-+GRUB shell may provide more information on parameters and usage.
++#include <grub/efi/api.h>
 +
-+@itemize @bullet
-+@item @command{all_functional_test} - Run all functional tests.
-+@item @command{backtrace} - Print backtrace.
-+@item @command{boottime} - Show boot time statistics.
-+@item @command{cacheinfo} - Get disk cache info.
-+@item @command{cbmemc} - Show CBMEM console content.
-+@item @command{cmosset} -  Set bit at BYTE:BIT in CMOS.
-+@item @command{coreboot_boottime} - Show coreboot boot time statistics.
-+@item @command{dump} - Show memory contents.
-+@item @command{efiemu_loadcore} - Load and initialize EFI emulator.
-+@item @command{efiemu_prepare} - Finalize loading of EFI emulator.
-+@item @command{efiemu_unload} - Unload EFI emulator.
-+@item @command{exit} - Exit from GRUB.
-+@item @command{extract_entries_configfile} - Load another config file but take only menu entries.
-+@item @command{extract_entries_source} - Load another config file without changing context but take only menu entries.
-+@item @command{extract_legacy_entries_configfile} - Parse legacy config in new context taking only menu entries
-+@item @command{extract_legacy_entries_source} - Parse legacy config in same context taking only menu entries
-+@item @command{extract_syslinux_entries_configfile} - Execute syslinux config in new context taking only menu entries
-+@item @command{extract_syslinux_entries_source} - Execute syslinux config in same context taking only menu entries
-+@item @command{fakebios} - Create BIOS-like structures for backward compatibility with existing OS.
-+@item @command{file} - Check if FILE is of specified type.
-+@item @command{fix_video} - Fix video problem.
-+@item @command{fpswa} - Display FPSWA version.
-+@item @command{functional_test} - Run all loaded functional tests.
-+@item @command{fwsetup} - Reboot into firmware setup menu.
-+@item @command{gdbstub_break} - Break into GDB
-+@item @command{gdbstub} -  Start GDB stub on given port
-+@item @command{gdbstub_stop} - Stop GDB stub
-+@item @command{hdparm} - Get/set ATA disk parameters.
-+@item @command{hexdump} - Show raw contents of a file or memory.
-+@item @command{hexdump_random} - Hexdump random data.
-+@item @command{inb} - Read 8-bit value from PORT.
-+@item @command{inl} - Read 32-bit value from PORT.
-+@item @command{inw} - Read 16-bit value from PORT.
-+@item @command{jpegtest} - Tests loading of JPEG bitmap.
-+@item @command{keymap} - Load a keyboard layout.
-+@item @command{legacy_check_password} - Simulate grub-legacy `password' command in menu entry mode
-+@item @command{legacy_configfile} - Parse legacy config in new context
-+@item @command{legacy_password} - Simulate grub-legacy `password' command
-+@item @command{legacy_source} -  Parse legacy config in same context
-+@item @command{loadbios} - Load BIOS dump.
-+@item @command{lsacpi} - Show ACPI information.
-+@item @command{lsapm} - Show APM information.
-+@item @command{lscoreboot} - List coreboot tables.
-+@item @command{lsdev} - List devices.
-+@item @command{lsefi} - Display EFI handles.
-+@item @command{lsefimmap} - Display EFI memory map.
-+@item @command{lsefisystab} - Display EFI system tables.
-+@item @command{lsmmap} - List memory map provided by firmware.
-+@item @command{lspci} - List PCI devices.
-+@item @command{lssal} - Display SAL system table.
-+@item @command{lsspd} - Print Memory information.
-+@item @command{macppcbless} - Bless DIR of HFS or HFS+ partition for PPC macs.
-+@item @command{mactelbless} - Bless FILE of HFS or HFS+ partition for intel macs.
-+@item @command{net_set_vlan} - Set an interface's vlan id.
-+@item @command{outb} - Write 8-bit VALUE to PORT.
-+@item @command{outl} - Write 32-bit VALUE to PORT.
-+@item @command{outw} - Write 16-bit VALUE to PORT.
-+@item @command{pcidump} - Show raw dump of the PCI configuration space.
-+@item @command{pngtest} - Tests loading of PNG bitmap.
-+@item @command{read_byte} - Read 8-bit value from ADDR.
-+@item @command{read_dword} - Read 32-bit value from ADDR.
-+@item @command{read_word} - Read 16-bit value from ADDR.
-+@item @command{setpci} - Manipulate PCI devices.
-+@item @command{suspend} - Return to IEEE1275 prompt.
-+@item @command{syslinux_configfile} - Execute syslinux config in new context
-+@item @command{syslinux_source} - Execute syslinux config in same context
-+@item @command{test_blockarg} - Print and execute block argument., 0
-+@item @command{testload} - Load the same file in multiple ways.
-+@item @command{testspeed} - Test file read speed.
-+@item @command{tgatest} - Tests loading of TGA bitmap.
-+@item @command{time} - Measure time used by COMMAND
-+@item @command{tr} - Translate SET1 characters to SET2 in STRING.
-+@item @command{usb} - Test USB support.
-+@item @command{vbeinfo} - List available video modes. If resolution is given show only modes matching it.
-+@item @command{vbetest} - Test video subsystem.
-+@item @command{videotest} - Test video subsystem in mode WxH.
-+@item @command{write_byte} - Write 8-bit VALUE to ADDR.
-+@item @command{write_dword} - Write 32-bit VALUE to ADDR.
-+@item @command{write_word} - Write 16-bit VALUE to ADDR.
-+@item @command{xen_cat} - List Xen storage.
-+@item @command{xen_ls} - List Xen storage.
-+@item @command{xnu_devprop_load} - Load `device-properties' dump.
-+@item @command{xnu_uuid} - Transform 64-bit UUID to format suitable for XNU. If -l is given keep it lowercase as done by blkid.
-+@item @command{zfs-bootfs} - Print ZFS-BOOTFSOBJ or store it into VARIABLE
-+@item @command{zfsinfo} - Print ZFS info about DEVICE.
-+@item @command{zfskey} - Import ZFS wrapping key stored in FILE.
-+@end itemize
-+
-+
- @node Internationalisation
- @chapter Internationalisation
- 
+ #define GRUB_EFI_CONSOLE_CONTROL_GUID	\
+   { 0xf42f7782, 0x12e, 0x4c12, \
+     { 0x99, 0x56, 0x49, 0xf9, 0x43, 0x4, 0xf7, 0x21 } \
 -- 
 2.34.1
 
