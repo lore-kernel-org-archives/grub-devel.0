@@ -1,63 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1np8TX-0001Rm-1a
-	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 09:03:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56376)
+	id 1npCts-00023n-34
+	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 13:46:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39728)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1np8TV-0001Ml-BN
- for grub-devel@gnu.org; Thu, 12 May 2022 09:03:25 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:60956)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1np8TT-0002te-F7
- for grub-devel@gnu.org; Thu, 12 May 2022 09:03:24 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1652360602;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=eHbSWnxqDmxTkZELiSYSoWv76vp8Y1smbzwtsNlG6hc=;
- b=Yv87XjCAaGxohIdmsjFQp48NytM9S3DwBg7MOMEeFptMUsTyMaQy9O6hBJ/qFiobMTD6Uj
- xZxhUfmEALcz7fM1SyWqi1mJvLr7e8xpNX2pWh5teokx0GgQ2RpnfNtBHUAqKFh+7zonWa
- blr53e44jp7Xu+eGMySdQignJsLN/uA=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-122-C7dTt33mNGyySKcRFAgZjQ-1; Thu, 12 May 2022 09:03:21 -0400
-X-MC-Unique: C7dTt33mNGyySKcRFAgZjQ-1
-Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.rdu2.redhat.com
- [10.11.54.5])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 40AD03C1172F
- for <grub-devel@gnu.org>; Thu, 12 May 2022 13:03:21 +0000 (UTC)
-Received: from sirius.home.kraxel.org (unknown [10.39.193.188])
- by smtp.corp.redhat.com (Postfix) with ESMTPS id 1675853CF
- for <grub-devel@gnu.org>; Thu, 12 May 2022 13:03:21 +0000 (UTC)
-Received: by sirius.home.kraxel.org (Postfix, from userid 1000)
- id 72B4918003AB; Thu, 12 May 2022 15:03:19 +0200 (CEST)
-Date: Thu, 12 May 2022 15:03:19 +0200
-From: Gerd Hoffmann <kraxel@redhat.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: a GRUB command to show the UEFI built-in boot manager
-Message-ID: <20220512130319.t7gbezprzspm4qfi@sirius.home.kraxel.org>
-References: <CAJCQCtQRh+kFVkBOwpQaZaG7Z-7HZt_hwHaxY3rrin24BfOeBg@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1npCtZ-000226-JD
+ for grub-devel@gnu.org; Thu, 12 May 2022 13:46:49 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:55180)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1npCtN-0008Uu-6g
+ for grub-devel@gnu.org; Thu, 12 May 2022 13:46:35 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41804 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2139235AbiELRpw (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 12 May 2022 19:45:52 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 12 May 2022 19:45:48 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
+Subject: Re: [PATCH 3/4] cryptodisk: Add options to cryptomount to support
+ keyfiles
+Message-ID: <20220512174548.3t5nbfw4v4jcuwf6@tomti.i.net-space.pl>
+References: <cover.1651825861.git.development@efficientek.com>
+ <fe2fbf3e9cba2a1aaf6bd1ca1abb7859839db16b.1651825861.git.development@efficientek.com>
 MIME-Version: 1.0
-In-Reply-To: <CAJCQCtQRh+kFVkBOwpQaZaG7Z-7HZt_hwHaxY3rrin24BfOeBg@mail.gmail.com>
-X-Scanned-By: MIMEDefang 2.79 on 10.11.54.5
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=kraxel@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=kraxel@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
-X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+In-Reply-To: <fe2fbf3e9cba2a1aaf6bd1ca1abb7859839db16b.1651825861.git.development@efficientek.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -70,23 +51,152 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2022 13:03:25 -0000
+X-List-Received-Date: Thu, 12 May 2022 17:46:55 -0000
 
-On Wed, May 11, 2022 at 11:31:32AM -0400, Chris Murphy wrote:
-> Hi,
-> 
-> There's GRUB command "fwsetup" to bring the user from GRUB to the
-> firmware's setup menu.
-> 
-> Could there be a command that brings the user to the firmware's
-> built-in boot manager? a.k.a. boot order, a.k.a. boot selection? I'm
-> offhand not seeing a UEFI command to bring up this specific firmware
-> menu though...
+On Fri, May 06, 2022 at 03:45:59AM -0500, Glenn Washburn wrote:
+> From: John Lane <john@lane.uk.net>
+>
+> Add the options --key-file, --keyfile-offset, and --keyfile-size to
+> cryptomount and code to put read the requested key file data and pass
+> via the cargs struct. Note, key file data is for all intents and purposes
+> equivalent to a password given to cryptomount. So there is no need to
+> enable support for key files in the various crypto backends (eg. LUKS1)
+> because the key data is passed just as if it were a password.
+>
+> Signed-off-by: John Lane <john@lane.uk.net>
+> GNUtoo@cyberdimension.org: rebase, patch split, small fixes, commit message
+> Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+> development@efficientek.com: rebase and rework to use cryptomount arg passing,
+>   minor fixes, improve commit message
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  grub-core/disk/cryptodisk.c | 86 ++++++++++++++++++++++++++++++++++++-
+>  include/grub/cryptodisk.h   |  2 +
+>  include/grub/file.h         |  2 +
+>  3 files changed, 89 insertions(+), 1 deletion(-)
+>
+> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> index 9f5dc7acb..19af4fa49 100644
+> --- a/grub-core/disk/cryptodisk.c
+> +++ b/grub-core/disk/cryptodisk.c
+> @@ -42,6 +42,9 @@ static const struct grub_arg_option options[] =
+>      {"all", 'a', 0, N_("Mount all."), 0, 0},
+>      {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
+>      {"password", 'p', 0, N_("Password to open volumes."), 0, ARG_TYPE_STRING},
+> +    {"key-file", 'k', 0, N_("Key file"), 0, ARG_TYPE_STRING},
+> +    {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
+> +    {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
+>      {0, 0, 0, 0, 0, 0}
+>    };
+>
+> @@ -1172,6 +1175,85 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>        cargs.key_len = grub_strlen (state[3].arg);
+>      }
+>
+> +  if (state[4].set) /* keyfile */
+> +    {
+> +      const char *p = NULL;
+> +      grub_file_t keyfile;
+> +      unsigned long long keyfile_offset = 0, keyfile_size = 0;
+> +
+> +      if (state[5].set) /* keyfile-offset */
+> +	{
+> +	  keyfile_offset = grub_strtoull (state[5].arg, &p, 0);
 
-grub adding the firmware entries to the menu (or a submenu), then using
-bootnext is probably the better approach.
+Hmmm... Could not you use grub_strtoul() instead of grub_strtoull()?
 
-take care,
-  Gerd
+> +
+> +	  if (grub_errno != GRUB_ERR_NONE)
+> +	    return grub_errno;
 
+Could you explain why do you think this is needed? I think this check is
+redundant. "man strtoul" says:
+
+  If endptr is not NULL, strtoul() stores the address of the first invalid
+  character in *endptr. If there were no digits at all, strtoul() stores the
+  original value of nptr in *endptr (and returns 0). In particular, if *nptr
+  is not '\0' but **endptr is '\0' on return, the entire string is valid.
+
+> +	  if (state[5].arg[0] == '\0' || *p != '\0')
+> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +			       N_("non-numeric or invalid keyfile offset `%s'"),
+> +			       state[5].arg);
+> +	}
+> +
+> +      if (state[6].set) /* keyfile-size */
+> +	{
+> +	  keyfile_size = grub_strtoul (state[6].arg, &p, 0);
+> +
+> +	  if (state[6].arg[0] == '\0' || *p != '\0')
+> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +			       N_("non-numeric or invalid keyfile size `%s'"),
+> +			       state[6].arg);
+> +
+> +	  if (grub_errno != GRUB_ERR_NONE)
+> +	    return grub_errno;
+
+Ditto.
+
+> +	  if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
+> +	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> +			       N_("key file size exceeds maximum (%d)"),
+> +			       GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
+> +
+> +	  if (keyfile_size == 0)
+> +	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
+> +	}
+> +
+> +      keyfile = grub_file_open (state[4].arg,
+> +				GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY);
+> +      if (keyfile == NULL)
+> +	return grub_errno;
+> +
+> +      if (keyfile_offset > keyfile->size)
+> +	{
+> +	  keyfile_offset = keyfile->size;
+
+I do not understand this keyfile_offset clamp. Could you enlighten me?
+In general I think you should fail here.
+
+> +	  grub_dprintf ("cryptodisk","Keyfile offset, %llu, is greater than"
+> +				     "keyfile size, %" PRIuGRUB_UINT64_T "\n",
+> +				     keyfile_offset, keyfile->size);
+
+Both keyfile_offset and keyfile->size are the same here.
+
+> +	}
+> +
+> +      if (grub_file_seek (keyfile, (grub_off_t) keyfile_offset) == (grub_off_t) -1)
+> +	return grub_errno;
+> +
+> +      if (keyfile_size > 0)
+
+I think "!= 0" would be more natural here.
+
+> +	{
+> +	  if (keyfile_size > (keyfile->size - keyfile_offset))
+> +	    return grub_error (GRUB_ERR_FILE_READ_ERROR,
+> +			       N_("keyfile is too small: requested %llu bytes,"
+> +				  " but the file only has %" PRIuGRUB_UINT64_T
+> +				  " bytes"),
+> +			       keyfile_size,
+> +			       keyfile->size);
+
+This error message is confusing. I think "keyfile->size" should be "keyfile->size - keyfile_offset".
+
+> +	  cargs.key_len = keyfile_size;
+> +	}
+> +      else
+> +	cargs.key_len = keyfile->size - keyfile_offset;
+> +
+> +      cargs.key_data = grub_malloc (cargs.key_len);
+> +      if (cargs.key_data == NULL)
+> +	return GRUB_ERR_OUT_OF_MEMORY;
+> +
+> +      if (grub_file_read (keyfile, cargs.key_data, cargs.key_len) != (grub_ssize_t) cargs.key_len)
+> +	return grub_error (GRUB_ERR_FILE_READ_ERROR, (N_("reading key file")));
+
+s/reading key file/cannot read key file/?
+
+Daniel
 
