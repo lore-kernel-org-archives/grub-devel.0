@@ -1,66 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nozNF-0004cI-Ec
-	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 23:20:21 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39424)
+	id 1nozNG-0004ed-5I
+	for mharc-grub-devel@gnu.org; Wed, 11 May 2022 23:20:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39456)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nozN6-0004Rf-Ag
- for grub-devel@gnu.org; Wed, 11 May 2022 23:20:12 -0400
-Received: from mail-vs1-xe29.google.com ([2607:f8b0:4864:20::e29]:39780)
+ id 1nozN7-0004TE-Iy
+ for grub-devel@gnu.org; Wed, 11 May 2022 23:20:13 -0400
+Received: from mail-vs1-xe35.google.com ([2607:f8b0:4864:20::e35]:46689)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nozN2-00037Q-TS
- for grub-devel@gnu.org; Wed, 11 May 2022 23:20:12 -0400
-Received: by mail-vs1-xe29.google.com with SMTP id u205so3890840vsu.6
- for <grub-devel@gnu.org>; Wed, 11 May 2022 20:20:05 -0700 (PDT)
+ id 1nozN3-000382-Cl
+ for grub-devel@gnu.org; Wed, 11 May 2022 23:20:13 -0400
+Received: by mail-vs1-xe35.google.com with SMTP id z144so3855851vsz.13
+ for <grub-devel@gnu.org>; Wed, 11 May 2022 20:20:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=8TvV3PSC5j9DUp3pd9b8HOcX554W+r6qXZviR0602ZY=;
- b=CN/zME/AM/BTvsATaoSEVUycugO76mT8C74zxb7ONYJgCq3eyXNE0Gm5cu/adu1xnV
- M/oaCc2896Cqc+0N0cUjihgkmgJSbOYcCOzedMuhBdRNL61w744JaD4lue8kPGSaaJnk
- 9QTyMBxvIbMYyY4V+jUjYbDuC0KMoIKSyEjv5TX4qDZNctxKDdetPgO7feniczdWOiqA
- cMKkVu/bKPh0YtJ0UsneOkjReT7ofaT/hqK+/wRPfdPoPhU/njIzbzp4RP4TCqwIDy1G
- eiqpGtpzBkzXKzIG4ayxvhsF9RKUeXbSoxYUV9JeoPwLRMZ3Sr7muxNnocNaRyLweTCz
- 9UYQ==
+ bh=86VY/Xp/jEMPlDFdbOmrIbjQ4vNGKYslUHk7oTl3mfM=;
+ b=mwqKeRbhdG9fccpb4DV2LYQdpz6kMfx6eIiMkN/N3KleUqlevg5ABGrX54EIB+bGGI
+ DRgrf0Gb92KLbLJrs/H/haec7fyK0h5Q22np0J680ogm4XvGXc1yZDzT2klVuaOBTb1m
+ feoWTNM0DF3eAShbSPMW1AZeOH/RTNkdnCjUv75GgDlaKARsUsk1Do1HNUpLn3+wn/F8
+ SJ04IkzrctwpGH9s2R2g+muuL15arbKpkAnqci9wUaGQHSvP3PDKve7wXIVssvdORz0d
+ CAOTY5PQ/hX6+RTjNHGqLFnbpzyDY42wMKecUsuRlj4+nuIqxY0GhbKGcU4lUiuXDTaK
+ XuWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=8TvV3PSC5j9DUp3pd9b8HOcX554W+r6qXZviR0602ZY=;
- b=jX6P9PWfy0qz2QaPx0xEBlGDffwlUTj9rMSZmpMcXYSRRbOc2tDrC5SWnNdfgkHt3q
- VRDXWi3vBVuRycTSoM+VKIrS5JAgj6OkKRfYUwkSUhJCAJBLqo8DOHhOKOpv0dKSxviL
- cJVNr2V1BOl5COND9WHTkpC3LZgG852ltUSGouX5YBlTZAQRzp/PxrewUKubuFgovgRZ
- BIS8jaVwi1IMxM7VUQoxAlT9/dFXXfbuHT8tGSfFnyUCO07TzZawm6T8bkGTxYg2WSNS
- JuRQubjuqRRwnYiawlNvVYCtyMgZXeYMQKJi0L2m0wxobwH83ZGfBes2/0VErDTB80U/
- QdDw==
-X-Gm-Message-State: AOAM530Hhvg/8vNk+0RHzshATHsr+NbS9xJNL5d/+5S8HUx3+Om57a4+
- I5hTLGN6ch3S8ovJM5V7lYZRjjc2MIA4hzqH
-X-Google-Smtp-Source: ABdhPJxkRd+3KL+0Vpf7f+Y9adAzQS4Inv9gx5HXdycW2agzsgGF5PHHDc7qPcXdti7luRPy0F8T+Q==
-X-Received: by 2002:a05:6102:246:b0:32c:bf02:a90b with SMTP id
- a6-20020a056102024600b0032cbf02a90bmr15559660vsq.32.1652325604540; 
- Wed, 11 May 2022 20:20:04 -0700 (PDT)
+ bh=86VY/Xp/jEMPlDFdbOmrIbjQ4vNGKYslUHk7oTl3mfM=;
+ b=kU9vrCtqV1Ujs1WFcAHykMgepAeawhOq+YVON2AZyX3FBKNg0dpeJD4OFAMYk2kLXS
+ ogYV35SqIqewWBdUofAfeFKhSxUtLYk1PAWlW1lsw8nN5TvspWNmBdZCdgWd2R8HRC0J
+ nc13RjcJbjWwV5pOaHykTZEYm9AkyOYgtWYDPZy6T62kLdJ5mmg6DQ2yYE26j+S4EOWv
+ raEzn3sGAhnCA4KYp9bALY/jaCDi38nX5WdZz/FWDkTfSHitKUW63dkc44D2myTNofwJ
+ snJC1n4sK1JrTwsRAN2oF8dh7pFDbWJBEYr84QyFgDB2roe90I9ziEo2x8W9y5vN4mnX
+ dOYA==
+X-Gm-Message-State: AOAM530AoMNimwpVK0SqpnDP2U4DIyB6KKSzQdVe0Aa7OuDD0P9bRxhx
+ a8Mh0C82a6mzBJEcIcJABBb1Ozp9udGC3fRZ
+X-Google-Smtp-Source: ABdhPJyJUwOQg8GhGv+uSLy7mtE6+PWwrK613BPqt/dmJqfdM53U+8cI/VxBsiMN6steKnmgmNqIjA==
+X-Received: by 2002:a05:6102:c54:b0:32d:5f1b:5b20 with SMTP id
+ y20-20020a0561020c5400b0032d5f1b5b20mr14699824vss.22.1652325606941; 
+ Wed, 11 May 2022 20:20:06 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- j3-20020ab06ca3000000b00362c5d5a021sm609804uaa.32.2022.05.11.20.20.02
+ j3-20020ab06ca3000000b00362c5d5a021sm609804uaa.32.2022.05.11.20.20.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 11 May 2022 20:20:04 -0700 (PDT)
+ Wed, 11 May 2022 20:20:05 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 1/4] tests: Show host determined fs UUID when hfs UUID test
- fails
-Date: Wed, 11 May 2022 22:19:44 -0500
-Message-Id: <e6b58ebfc67c29770b19b2a5f3e596c503f9d2c0.1652325160.git.development@efficientek.com>
+Subject: [PATCH 2/4] tests: Add /sbin and /usr/sbin to path in partmap test
+Date: Wed, 11 May 2022 22:19:45 -0500
+Message-Id: <6631fb11845c2726739272e0883df83b5ad195af.1652325160.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1652325160.git.development@efficientek.com>
 References: <cover.1652325160.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e29;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe29.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e35;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe35.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,30 +78,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2022 03:20:13 -0000
+X-List-Received-Date: Thu, 12 May 2022 03:20:19 -0000
 
-On failure, the hfs test should show both the host and GRUB determined fs
-UUID. Prior to this change, both outputs where generated by GRUB, which is
-less helpful in determining the cause of failure.
+The partmap test requires no elevated privileges. However, it uses parted
+which can be used as a normal user, but is usually located in /sbin or
+/usr/bin (eg. on Debian systems). Whereas the normal user does not usually
+have /sbin or /usr/sbin added to their path, thus parted will not be found
+causing the test to abort. Add /sbin and /usr/sbin to the path for the
+partmap test so that the test can run successfully as an unprivileged user.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-fs-tester.in | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests/partmap_test.in | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index 3c1d712de..d323665d2 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -1353,7 +1353,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
- 			:
- 		    else
- 			echo UUID FAIL
--			echo "$LSOUT"
-+			echo "$FSUUID"
- 			echo "$GRUBUUID"
- 			for lodev in $LODEVICES; do
- 			    blkid "$lodev"
+diff --git a/tests/partmap_test.in b/tests/partmap_test.in
+index a73c473b0..4138e88fe 100644
+--- a/tests/partmap_test.in
++++ b/tests/partmap_test.in
+@@ -19,6 +19,8 @@ set -e
+ parted=parted
+ grubshell=@builddir@/grub-shell
+ 
++PATH="$PATH:/sbin:/usr/sbin"
++
+ . "@builddir@/grub-core/modinfo.sh"
+ 
+ create_disk_image () {
 -- 
 2.34.1
 
