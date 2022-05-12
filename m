@@ -1,50 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1npFYn-0003PJ-Hb
-	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 16:37:21 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51936)
+	id 1npHAx-0006Og-65
+	for mharc-grub-devel@gnu.org; Thu, 12 May 2022 18:20:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40474)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1npFYh-0003O8-3D
- for grub-devel@gnu.org; Thu, 12 May 2022 16:37:16 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:44109 helo=mx1.molgen.mpg.de)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1npFYd-0003Pv-4e
- for grub-devel@gnu.org; Thu, 12 May 2022 16:37:14 -0400
-Received: from [192.168.0.2] (ip5f5aeb07.dynamic.kabel-deutschland.de
- [95.90.235.7])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id 3366261EA1923;
- Thu, 12 May 2022 22:37:06 +0200 (CEST)
-Message-ID: <6ec2f808-9b59-01db-d2d4-4e1c373148d1@molgen.mpg.de>
-Date: Thu, 12 May 2022 22:37:05 +0200
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1npHAv-0006OR-AW
+ for grub-devel@gnu.org; Thu, 12 May 2022 18:20:49 -0400
+Received: from mail-vs1-xe36.google.com ([2607:f8b0:4864:20::e36]:41971)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1npHAt-0001TD-8r
+ for grub-devel@gnu.org; Thu, 12 May 2022 18:20:48 -0400
+Received: by mail-vs1-xe36.google.com with SMTP id w124so6642894vsb.8
+ for <grub-devel@gnu.org>; Thu, 12 May 2022 15:20:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=/XpPXmAmA27ZPdk6a84xlomjeX7rL564+GMeK5OUvsw=;
+ b=t84KTR1NxiWKEJHtHkqUCpn7mq70graTBF8ZWOMlzimAt9NnUGYiG9E4BMy4LXqXzo
+ ByF+RKaUmzIKC4V1KAMIUDlfEsACKFcDKu2aT7HtTQKt9JocCw4t3XXIoeOKLdZWnk9j
+ S3LhVIqUXthEif/jWwTVmh/sRujb9S6ie+7Ou5sSaM4yFo0UGT7eiRsjasF4hDXlFXUt
+ QvrCfIdizvA8zcBySox0p9AoopIqn81tWsUQFUUtxG1HVj6Sdd6/WWHHAJiF8MJV+FbU
+ 70ct+r309ka4zpcGG0Xa49GSVVTWGCpCKBXXNfwAQqLJFTLa+k3o/ktH+YAe1xhnKZZK
+ chXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=/XpPXmAmA27ZPdk6a84xlomjeX7rL564+GMeK5OUvsw=;
+ b=TTBU+j6jJxiC18cBZLgNXT5lP8SITYJnzxB3nJnAL22H/ERS+ek3e+uodPcXfDRVLN
+ r5E7MtR4JZHLCJSpTs7fabj/k4Cq2Rrbtcib6TiZpQIH4hgtIeEtYe5UD5nzhbNy5bQe
+ pedKxgDPZmxT24CaMgBkPju8qbPuho9gNMwbZePLzuS5xXIG4MfXcljnPGwVF/I46Kxm
+ zyE4F5sYxBQTIbw5nVe3zL38Hl1WVpenadSJFrmzt1CLaPJ3nqCbzk+rpebuMeFjNHjp
+ sCOCPc0OTGNEVOw+XbhMKJuxEWmJYx/Bj8mcsC95KKQhZs8P8Y/Gh0q1SHSNfh8kTlmo
+ DNDg==
+X-Gm-Message-State: AOAM533DxHComD1+hjQN0Q9nv6vpVBDq6SaU/2W9pAUIiMJPin53Si6l
+ RkN/pBh43dAI6N+br8sfq49xmw==
+X-Google-Smtp-Source: ABdhPJyJi8sTcQZ/K1SgLdHW2gBE9i1DTpUzEecPCohtikr6J/T/bUUdKbSYueNDYbNq7KEsESWxew==
+X-Received: by 2002:a67:b60b:0:b0:32c:e69e:15b3 with SMTP id
+ d11-20020a67b60b000000b0032ce69e15b3mr1324044vsm.2.1652394045740; 
+ Thu, 12 May 2022 15:20:45 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
+ by smtp.gmail.com with ESMTPSA id
+ y17-20020ac5c811000000b0034e98f6f2d8sm72986vkl.55.2022.05.12.15.20.44
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 12 May 2022 15:20:45 -0700 (PDT)
+Date: Thu, 12 May 2022 17:20:38 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Josselin Poiret <dev@jpoiret.xyz>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2 0/2] Have LUKS2 cryptomounts be useable with grub-probe
+Message-ID: <20220512172038.3617643e@crass-HP-ZBook-15-G2>
+In-Reply-To: <20211211122945.6326-1-dev@jpoiret.xyz>
+References: <20211209141526.002e83a4@crass-HP-ZBook-15-G2>
+ <20211211122945.6326-1-dev@jpoiret.xyz>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.8.1
-Subject: Re: [PATCH 1/2] efi: Add efitextmode command for getting/setting the
- text mode resolution
-Content-Language: en-US
-To: Glenn Washburn <development@efficientek.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Gerd Hoffmann <kraxel@redhat.com>, Daniel Kiper <dkiper@net-space.pl>
-References: <cover.1652324591.git.development@efficientek.com>
- <5a8f63684863512d4604cf70fd8e846eae2b1e9b.1652324591.git.development@efficientek.com>
- <8c89240a-29d5-10f4-6b9c-0707c17dc0d4@molgen.mpg.de>
- <20220512132904.455ad02f@crass-HP-ZBook-15-G2>
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <20220512132904.455ad02f@crass-HP-ZBook-15-G2>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
- helo=mx1.molgen.mpg.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e36;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe36.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -57,36 +80,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2022 20:37:16 -0000
+X-List-Received-Date: Thu, 12 May 2022 22:20:49 -0000
 
-Dear Glenn,
+Hi Josselin,
 
+Have this on my list of things to circle back to but it got pushed to
+the bottom. So sorry about taking so long. Thanks for the submitting
+this. This approach seems the most complete of the other patch series
+attempting to fix this issue and I'd like to get it merged in in some
+form.
 
-Am 12.05.22 um 20:29 schrieb Glenn Washburn:
+On Sat, 11 Dec 2021 13:29:43 +0100
+Josselin Poiret <dev@jpoiret.xyz> wrote:
 
-> On Thu, 12 May 2022 08:10:56 +0200 Paul Menzel wrote:
-
->> Am 12.05.22 um 05:07 schrieb Glenn Washburn:
->>> This command is meant to behave similarly to the 'mode' command of the EFI
->>> Shell application. One difference is that to set the mode the mode number
->>> is given, not the rows and columns of the desired mode. Also supported are
->>> the arguments "min" and "max", which set the mode to the minimum and
->>> maximum mode respectively as calculated by the columns * rows of that mode.
->>
->> Did you test this also with QEMU and OVMF?
+> Glenn Washburn <development@efficientek.com> writes:
+> > Its not clear to me, did you test a LUKS2 device with sector size 4096
+> > with this change? I believe DM does use 512-byte sectors internally,
+> > but it can create block devices that report and use other sector sizes.
+> > You can verfiy this by creating a 4096 sector size LUKS2 devices, open
+> > it with cryptsetup, and then run "blockdev --getbsz /dev/mapper/<dm name>".
 > 
-> Yes, although with QEMU with -nographic and the output going through
-> serial, though not using GRUB's serial terminal. So its still using the
-> efi console. Is there a reason you're asking? Something not working as
-> expected?
+> You're right, blockdev does indeed report 4096.  Here is an updated
+> patch that parses the optional sector_size argument from the DM
+> parameters, I have checked that it does indeed set the right
+> log_sector_size.  I think it worked without it because you can
+> technically just read with a lower sector size, but better be safe
+> than sorry!
 
-No, I haven’t tested the patch. I just wanted to know, how the patch was 
-tested besides the HP device.
+Actually you can't read an encrypted LUKS devices with a lower sector
+size. Well, you can partially, but its like every nth sector. However,
+I don't think this code every needs to do the decryption itself anyway,
+which is the real reason a different sector size still works.
 
-[…]
+Glenn
 
-
-Kind regards,
-
-Paul
+> Josselin Poiret (2):
+>   devmapper/getroot: Have devmapper recognize LUKS2
+>   devmapper/getroot: Set up cheated LUKS2 cryptodisk mount from DM
+>     parameters
+> 
+>  grub-core/osdep/devmapper/getroot.c | 107 ++++++++++++++++++++++++++--
+>  1 file changed, 102 insertions(+), 5 deletions(-)
+> 
 
