@@ -1,59 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1npeTQ-0007Db-NG
-	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 19:13:29 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56146)
+	id 1npeTT-0007Km-4B
+	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 19:13:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56172)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npeTP-00078i-6Q
- for grub-devel@gnu.org; Fri, 13 May 2022 19:13:27 -0400
+ id 1npeTR-0007E0-5H
+ for grub-devel@gnu.org; Fri, 13 May 2022 19:13:29 -0400
 Received: from mail-vs1-xe2e.google.com ([2607:f8b0:4864:20::e2e]:44576)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npeTN-0007R4-9h
- for grub-devel@gnu.org; Fri, 13 May 2022 19:13:26 -0400
+ id 1npeTP-0007R4-DA
+ for grub-devel@gnu.org; Fri, 13 May 2022 19:13:28 -0400
 Received: by mail-vs1-xe2e.google.com with SMTP id x8so9870099vsg.11
- for <grub-devel@gnu.org>; Fri, 13 May 2022 16:13:24 -0700 (PDT)
+ for <grub-devel@gnu.org>; Fri, 13 May 2022 16:13:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=wUA/O/16uTIdQjMGx8sq+adxEoSsooZq5xjQ6Szp+sE=;
- b=ppK7my8n50fZ4AI+aG6kMd0MlyUTL5KHVXW+VJNRdRWncZprduVfBYTPnDFWlnLa4T
- VrFJKU7DILyz/nlHBSuP0repJXpNJWomY+oTmAQyfm3kLK6WYP6M8aygSg92sA7ShvI8
- d6vu00fIxGFv+1tLp6wlRKcB69wOHuQrrKCmW4f5HqBeEGG2oxrcoAht4BmSw4dk6aUW
- AFZnnUJTnj7tr1Lg/YCRX8+mkghaBvk7AYT6AwjB3srJiHUgxj8KO7GqXfDhnowfhuqJ
- oNz407UpkOkOFlZ4RYzyqd5yjRWuinAMHe7qVmCuND1F4m2iIZ5lrGVTxb6/3eCk78qy
- uFuA==
+ bh=Q/tGMZX2OZr+ACr7OUqAAAjZ1x5j79VrSsErs/z+c38=;
+ b=Et3FHUK7MLgcV2Fd8fPgjgeJfDAfka+BXGgFlLrh7BboxU/wqhOgEvHSHXltx8GxfR
+ cOrU3Ktr1gN8eAuRqCbDF5h2X12cqa2DJ25QAjgnMhidUaSpOdScYffKOb3bAXpvhjfd
+ LN2xTZiOUwrZgfBHU7xkNsye5cMKDV5gaklumDkUbqOTX1Y/x1/Q71arQh8MMjWRNM6C
+ bTDDktQazbH2U0XVt5h1jt/ZB8YJo34K2kM1jada2Cysk/PNFeNrJx9lUwTUfQ/31kXS
+ JkzqzJ1p4w5v+pNOczM/glIyQzjyOX1pqgODHXn1+TlBZYOdz2sO4IU3wtKAvAxtIYUw
+ XD7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=wUA/O/16uTIdQjMGx8sq+adxEoSsooZq5xjQ6Szp+sE=;
- b=cPnpvvon6/GpgVfHKp35uwVm7zg83OHYjQwa/8rDMk6SesqoMhSsyVBNnuak2xTH6T
- ZU44U4cwQ3oFctb2xazU/ZM5CitzSZYkT91X1G9bVuUUfJshQ8vNLrXqskibMhcGGLXp
- /9InCJVkY0F6XC86atTISXsKMoOv6eLXXQYSWTyIuev2oSsSYt/3TZW9u5DHehXJTzH2
- PigfWMXhikGY0NMbSq78CjlrSxx3IlqSx0IE7uMryRM4ZW45W4oa9nNUtMHl0NQfhe4c
- sE5DrFR5pt8r5061DgN2cJQWzIXYfuvtSruxiZuy8Mz2pMneghyfjbs4+MRlFyYdTm8s
- zN7w==
-X-Gm-Message-State: AOAM531PecwEm6d08F8bi9L6csml0hDUIyhvDmftmYfRF871n3NoT0Pq
- S3nJfaYps7FuubLtb+4ibHe0myC67PfsvVGY
-X-Google-Smtp-Source: ABdhPJzDbYcGPdvkM2iKW9GQ1Pl06enYPV/YgbU66I56/TY5eJwX4XBEFggRURLbqkcry6BK0UPoKg==
-X-Received: by 2002:a67:d803:0:b0:32d:47ca:c83e with SMTP id
- e3-20020a67d803000000b0032d47cac83emr3621697vsj.81.1652483604074; 
- Fri, 13 May 2022 16:13:24 -0700 (PDT)
+ bh=Q/tGMZX2OZr+ACr7OUqAAAjZ1x5j79VrSsErs/z+c38=;
+ b=PhahTV3G4OwHMwfdAZ+nclIjY2d02IeSpCi9J/VfttzZmY8D7+/lo9CWN8BKa/dGUA
+ rl2CHR5dNHeJmPCuzfSqPr62UcTt88DfI8AtaoLeVyHkOeIOCKF6gAgX1jWwDybnI8r3
+ QVmmtpB1szskqo+5fCKwBWkizZ/+0b2vM0q0vcED0gbjGFt9F8BhJaVBgSIlAhqDGEhO
+ 7o01vkSHfpEWZWJtfPvotKKrjF10FNBd46y1i3NBObjIB508UoVSsLgSKH3uYWNzsmIn
+ p+PGX2MPTEKepieHqCLQP76IKkpydBCjOFsScfr3P5TI0vW2XJkbxt+qd1VxtMGl7zAq
+ CpFQ==
+X-Gm-Message-State: AOAM533eMz1qyYkPDjiAS9sRXxAD415LwJUrbPnuKjzQacSOr+0spWX6
+ fQYgMNTjI/WLdbm60Vp2zIkV7AWmTC3PQd3g
+X-Google-Smtp-Source: ABdhPJyldHKPX9/4G3JZxghl32cFXWSYqAihQsJ/TgBNqNfoyCb9uT7w/YVhyW8tGWG8qqY4ZUI4iQ==
+X-Received: by 2002:a67:ae07:0:b0:32d:6ae0:a966 with SMTP id
+ x7-20020a67ae07000000b0032d6ae0a966mr3157250vse.65.1652483606578; 
+ Fri, 13 May 2022 16:13:26 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- 129-20020a1f1387000000b0034e6f1fd067sm423865vkt.49.2022.05.13.16.13.22
+ 129-20020a1f1387000000b0034e6f1fd067sm423865vkt.49.2022.05.13.16.13.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 13 May 2022 16:13:23 -0700 (PDT)
+ Fri, 13 May 2022 16:13:25 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Peter Jones <pjones@redhat.com>, Robbie Harwood <rharwood@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 08/15] gdb: Remove Perl dependency for GRUB GDB script
-Date: Fri, 13 May 2022 18:12:41 -0500
-Message-Id: <5afdb8b08ee1a1b01c1e0dd3a721476d94ea884d.1652482822.git.development@efficientek.com>
+Subject: [PATCH v2 09/15] gdb: If enabled,
+ print line used to load EFI kernel symbols when using gdb_grub script
+Date: Fri, 13 May 2022 18:12:42 -0500
+Message-Id: <5043a2afae36621ad4315bbad6663ff7c67ce15a.1652482822.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1652482822.git.development@efficientek.com>
 References: <cover.1652482822.git.development@efficientek.com>
@@ -79,152 +80,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 May 2022 23:13:27 -0000
+X-List-Received-Date: Fri, 13 May 2022 23:13:29 -0000
 
-Remove gmodule.pl and rewrite as a shell function in gdb_helper.sh.
+If the macro PRINT_GDB_SYM_LOAD_CMD is non-zero, compile code which will
+print the command needed to load symbols for the GRUB EFI kernel. This is
+needed because EFI firmware determines where to load the GRUB EFI at
+runtime, and so the relevant addresses are not known ahead of time.
 
+The command is a custom command defined in the gdb_grub GDB script. So
+GDB should be started with the script as an argument to the -x option or
+sourced into an active GDB session before running the outputted command.
+
+Co-developed-by: Peter Jones <pjones@redhat.com>
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/Makefile.core.def |  6 ------
- grub-core/gdb_grub.in       |  4 ++--
- grub-core/gdb_helper.sh.in  | 41 +++++++++++++++++++++++++++++++++++++
- grub-core/gmodule.pl.in     | 30 ---------------------------
- 4 files changed, 43 insertions(+), 38 deletions(-)
- delete mode 100644 grub-core/gmodule.pl.in
+ config.h.in               |  3 +++
+ grub-core/kern/efi/efi.c  |  4 ++--
+ grub-core/kern/efi/init.c | 19 ++++++++++++++++++-
+ include/grub/efi/efi.h    |  2 +-
+ 4 files changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 574afa50c..726f51be7 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -18,12 +18,6 @@ transform_data = {
-   common = modinfo.sh.in;
- };
+diff --git a/config.h.in b/config.h.in
+index 01dcbbfc8..6796ed6f0 100644
+--- a/config.h.in
++++ b/config.h.in
+@@ -13,6 +13,9 @@
+ #define MM_DEBUG @MM_DEBUG@
+ #endif
  
--transform_data = {
--  installdir = platform;
--  name = gmodule.pl;
--  common = gmodule.pl.in;
--};
--
- transform_data = {
-   installdir = platform;
-   name = gdb_helper.sh;
-diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index 7891c6c07..eb4f7041b 100644
---- a/grub-core/gdb_grub.in
-+++ b/grub-core/gdb_grub.in
-@@ -1,6 +1,6 @@
- ###
- ### Load debuging information about GNU GRUB 2 modules into GDB
--### automatically. Needs readelf, Perl and gmodule.pl script
-+### automatically. Needs readelf, objdump and gdb_helper.sh script
- ###
- ### Has to be launched from the writable and trusted
- ### directory containing *.image and *.module
-@@ -63,7 +63,7 @@ end
- # Generate and execute GDB commands and delete temporary files
- # afterwards
- define match_and_load_symbols
--	shell perl gmodule.pl <.segments.tmp >.loadsym.gdb
-+	shell sh gdb_helper.sh gen_module_loadsym <.segments.tmp >.loadsym.gdb
- 	source .loadsym.gdb
- 	shell rm -f .segments.tmp .loadsym.gdb
- end
-diff --git a/grub-core/gdb_helper.sh.in b/grub-core/gdb_helper.sh.in
-index b37d5adfc..1eaa976fb 100644
---- a/grub-core/gdb_helper.sh.in
-+++ b/grub-core/gdb_helper.sh.in
-@@ -21,6 +21,21 @@ exp() {
-   echo $RES
++/* Define to 1 to enable printing of gdb command to load module symbols.  */
++#define PRINT_GDB_SYM_LOAD_CMD 0
++
+ /* Define to 1 to enable disk cache statistics.  */
+ #define DISK_CACHE_STATS @DISK_CACHE_STATS@
+ #define BOOT_TIME_STATS @BOOT_TIME_STATS@
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index e8a976a22..5c72a2774 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -299,7 +299,7 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
+ /* Search the mods section from the PE32/PE32+ image. This code uses
+    a PE32 header, but should work with PE32+ as well.  */
+ grub_addr_t
+-grub_efi_modules_addr (void)
++grub_efi_section_addr (const char *section_name)
+ {
+   grub_efi_loaded_image_t *image;
+   struct grub_pe32_header *header;
+@@ -324,7 +324,7 @@ grub_efi_modules_addr (void)
+        i < coff_header->num_sections;
+        i++, section++)
+     {
+-      if (grub_strcmp (section->name, "mods") == 0)
++      if (grub_strcmp (section->name, section_name) == 0)
+ 	break;
+     }
+ 
+diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+index b67bc73a1..ed3d463c8 100644
+--- a/grub-core/kern/efi/init.c
++++ b/grub-core/kern/efi/init.c
+@@ -101,10 +101,24 @@ stack_protector_init (void)
+ 
+ grub_addr_t grub_modbase;
+ 
++#if PRINT_GDB_SYM_LOAD_CMD
++static void
++grub_efi_print_gdb_info (void)
++{
++  grub_addr_t text;
++
++  text = grub_efi_section_addr (".text");
++  if (!text)
++    return;
++
++  grub_printf ("dynamic_load_symbols %p\n", (void *)text);
++}
++#endif
++
+ void
+ grub_efi_init (void)
+ {
+-  grub_modbase = grub_efi_modules_addr ();
++  grub_modbase = grub_efi_section_addr ("mods");
+   /* First of all, initialize the console so that GRUB can display
+      messages.  */
+   grub_console_init ();
+@@ -127,6 +141,9 @@ grub_efi_init (void)
+   efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
+ 	      0, 0, 0, NULL);
+ 
++#if PRINT_GDB_SYM_LOAD_CMD
++  grub_efi_print_gdb_info ();
++#endif
+   grub_efidisk_init ();
  }
  
-+get_section_names() {
-+  readelf -SW "$1" | tail -n +5 | \
-+    while read LINE; do
-+      LINE=${LINE#*\[??*\] }
-+      NAME=${LINE%% *}
-+      echo -n "${NAME:-<NULL>} "
-+    done
-+}
-+
-+get_word() {
-+  i=$2
-+  ( set -- $1; eval echo "\${$i}"; )
-+}
-+
-+
- # Loading symbols is complicated by the fact that kernel.exec is an ELF
- # ELF binary, but the UEFI runtime is PE32+. All the data sections of
- # the ELF binary are concatenated (accounting for ELF section alignment)
-@@ -50,6 +65,32 @@ gen_kernel_exec_loadsym() {
-     done
- }
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index eb2dfdfce..d771d2018 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -107,7 +107,7 @@ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+                                            char *args);
+ #endif
  
-+# Generate GDB commands, that load symbols for specified modules from stdin,
-+# with proper section relocations.
-+gen_module_loadsym() {
-+  while read NAME SECTIONMAP; do
-+    echo -n "add-symbol-file $NAME.module"
-+    (
-+      SECNAMES=$(get_section_names "$NAME.mod")
-+
-+      set -- $SECTIONMAP
-+      while [ "$#" -gt 0 ]; do
-+	SECIDX=$1
-+	SECADDR=$2
-+	SECNAME=$(get_word "$SECNAMES" $((${SECIDX}+1)))
-+	shift; shift
-+
-+	if [ "$SECNAME" = ".text" ]; then
-+	  echo -n " ${SECADDR}"
-+	else
-+	  echo -n " -s ${SECNAME} ${SECADDR}"
-+	fi
-+      done
-+    )
-+    echo
-+  done
-+}
-+
- if type "$1" 2>/dev/null | grep -q 'is a shell function'; then
-   if [ "x${GRUB_GDB_TRACE}" = "xy" ]; then
-     exec 2>>gdb_helper.trace
-diff --git a/grub-core/gmodule.pl.in b/grub-core/gmodule.pl.in
-deleted file mode 100644
-index 78aa1e64e..000000000
---- a/grub-core/gmodule.pl.in
-+++ /dev/null
-@@ -1,30 +0,0 @@
--###
--### Generate GDB commands, that load symbols for specified module,
--### with proper section relocations. See .gdbinit
--###
--### $Id: gmodule.pl,v 1.2 2006/05/14 11:38:42 lkundrak Exp lkundrak $
--### Lubomir Kundrak <lkudrak@skosi.org>
--###
--
--use strict;
--
--while (<>) {
--	my ($name, %sections) = split;
--
--	print "add-symbol-file $name.module";
--
--	open (READELF, "readelf -S $name.mod |") or die;
--	while (<READELF>) {
--		/\[\s*(\d+)\]\s+(\.\S+)/ or next;
--
--		if ($2 eq '.text') {
--			print " $sections{$1}";
--			next;
--		}
--
--		print " -s $2 $sections{$1}"
--			if ($sections{$1} ne '0x0' and $sections{$1} ne '');
--	};
--	close (READELF);
--	print "\n";
--}
+-grub_addr_t grub_efi_modules_addr (void);
++grub_addr_t grub_efi_section_addr (const char *section);
+ 
+ void grub_efi_mm_init (void);
+ void grub_efi_mm_fini (void);
 -- 
 2.34.1
 
