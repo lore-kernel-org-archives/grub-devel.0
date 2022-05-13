@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1npYKf-0004PZ-1D
-	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 12:40:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34448)
+	id 1npYaV-0007bn-5f
+	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 12:56:23 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38512)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npYKe-0004N3-1E
- for grub-devel@gnu.org; Fri, 13 May 2022 12:40:00 -0400
-Received: from mail-vs1-xe30.google.com ([2607:f8b0:4864:20::e30]:39561)
+ id 1npYaS-0007Yf-FB
+ for grub-devel@gnu.org; Fri, 13 May 2022 12:56:20 -0400
+Received: from mail-vk1-xa36.google.com ([2607:f8b0:4864:20::a36]:37449)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npYKb-0001CW-6F
- for grub-devel@gnu.org; Fri, 13 May 2022 12:39:59 -0400
-Received: by mail-vs1-xe30.google.com with SMTP id u205so8946389vsu.6
- for <grub-devel@gnu.org>; Fri, 13 May 2022 09:39:56 -0700 (PDT)
+ id 1npYaQ-00042j-7I
+ for grub-devel@gnu.org; Fri, 13 May 2022 12:56:20 -0400
+Received: by mail-vk1-xa36.google.com with SMTP id j14so4488620vkp.4
+ for <grub-devel@gnu.org>; Fri, 13 May 2022 09:56:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=YDYBPjIGmiAQTvE46Q84NA05giQNUwnZeLS4kVuBWH4=;
- b=LjQ077pMbzO9VspZqwxjUUGsgB9uQAV77inkIDXAc9C2kfJbT+yW/o4AScFTBonX68
- 7+nw7V6LEmnKemcDlarqUguGKFwjWbw9M+9gH1jCdIMdX8suXg4AABKOqo3w2PXEQhTi
- vP5Fo7M/gd8D2e70tzyew5a3UYLlksGPxmQRlwBAK14lKZKIykrlFMYewaqLQSijcLsH
- RfMmInhK+LUBoqzLbTDkA++lFDSqb1/sPvIjz9Cz+g4lHT5LSiSmFCddJN/kEgNHI0E/
- M0GuhEpZoiFW8OYAEHZuwJq9uwj8iU3ujCHJeF0Xtp/tQjh1wu54Hq4weRxVnO/NNpm2
- WV/w==
+ bh=qd7BBrq1U7InaRr1Sq4zgnIyW+Xw6B3j8Wzvxz8nS3Q=;
+ b=fhoW7C2ASdCGqVyI18TQHu56YXGzjdP4rDod3U5Ae/2XqdGMHgkWyMszQLXO8iYPZ1
+ iTO8BPNp8BdARM26qkqofhWEHe3HoHs1F1W7iYY4Vf8USZBpfDCK7rRd8QPvi3tzrNhN
+ U0yeflQVL6ywPB2uKzC6C0/gzbsq4tYgudbpdSDe3rcdGLJCmh/rmbVQXrQdqpQhmzKO
+ 3j+BjC0w3afFqSzKBwqz7km3n3WzWRRvwIWjEKzyOBUfHjhur8165p7HgIF8T/MkDuRn
+ USD82CwQCX41ddqSRLMBPP2slGfBmnmBk54KspBqXwc9gpBFrrOpRC1lj8Ra99qmir3b
+ Zerg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=YDYBPjIGmiAQTvE46Q84NA05giQNUwnZeLS4kVuBWH4=;
- b=vj7YljJpY2Bje8sOxuBJybHlIM9EJOKgA3Z6tHx76ARvmNV88Dv3UVlp9megUx2Hii
- WSEQ9EoZGlDqS1XCTWu6rrKfFZ78/rZY9YckovIemtpgtENnjBCJU8Gy2upPi4AHE2I3
- kxJcBKXRz1W4dGeByvssdizTZv71lWuu7KmEXks5Lv2FacGZP7dXi17id30UP5qXoMnb
- nvAPkkmu37kHkYUWrmGTP23lLKENRdiEURFhwlAwf3rlj5636gMlltsVn/YLHMLKPgQe
- DvRBgilHEqtyvigOcOI/jmSZdi/MlxATjFp+vvfW5dtfLp6OSAvx7MDViLXiwmdQqTDh
- LJzQ==
-X-Gm-Message-State: AOAM532rrKI2LUMUNdau1d0WxcPGPk+KRLEOjpVoxGhiVk8j4yhkTZDC
- MkxAnBVQLYpbBvZJr2oRXaAMeQ==
-X-Google-Smtp-Source: ABdhPJzL2EnI1TgUBy5ldWdr4iE4RGbmvlyDfFOjFCfwx0R5jPYyF7O38wvOs1kVvmRA279lqqbmyw==
-X-Received: by 2002:a05:6102:c16:b0:335:7ae5:a3ed with SMTP id
- x22-20020a0561020c1600b003357ae5a3edmr2838827vss.53.1652459995550; 
- Fri, 13 May 2022 09:39:55 -0700 (PDT)
+ bh=qd7BBrq1U7InaRr1Sq4zgnIyW+Xw6B3j8Wzvxz8nS3Q=;
+ b=lR6VWPjzBWvIVPiGD4X3pqAbNf0/RE4+mZ9vgvjuZ1WedPs/KB+me8s3Hh22sj5ioJ
+ TgABtpMyn2IowQPHr45lfzefThYfoEf1iZnF+YePaDd0upKpJQte/q1R3l8HoTFcZAcb
+ ecZEp5pamchlTZWpiSideWhKikUTcufv6de+QMcUEEU+ukNd+VPVSRzqg74xICeoNT0h
+ U2TW5Fhrc5MPIlRq1r0/Zb58t/JrvBrCEaWdBfHQXfvPfpnDA+2flvEvrjldrFuwNz7Q
+ 59aiwJZUy2QRkJLqNWJuP1fmfsX5BfZzrq7+/R4+nfQPA9YWvZCH9Pao3i9qLYoVku3x
+ bqnw==
+X-Gm-Message-State: AOAM533ebeyo/V6a18xCLy1k3NWLFeFGk52clE6qP4d3pEB9vWjwfufu
+ p+FCHQE76VZ0bYWsB434PY8wGA==
+X-Google-Smtp-Source: ABdhPJzZaSJzQS+jbKTlm5BRQ38wszlbgpnO7SucstyfdyzeyTcwKui6EHfNcyzu/xWQz5r67jOPGg==
+X-Received: by 2002:a05:6122:737:b0:34d:549f:6a4a with SMTP id
+ 55-20020a056122073700b0034d549f6a4amr2449849vki.8.1652460976946; 
+ Fri, 13 May 2022 09:56:16 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- d1-20020a056102222100b0032d275e6918sm358006vsb.24.2022.05.13.09.39.53
+ e20-20020a056102311400b0032d275e6905sm274842vsh.5.2022.05.13.09.56.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 13 May 2022 09:39:55 -0700 (PDT)
-Date: Fri, 13 May 2022 11:39:48 -0500
+ Fri, 13 May 2022 09:56:16 -0700 (PDT)
+Date: Fri, 13 May 2022 11:56:09 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
 Subject: Re: [PATCH 3/4] cryptodisk: Add options to cryptomount to support
  keyfiles
-Message-ID: <20220513113948.7de4df80@crass-HP-ZBook-15-G2>
+Message-ID: <20220513115609.1833b6fc@crass-HP-ZBook-15-G2>
 In-Reply-To: <20220513111235.ycooosp2zxi7kwom@tomti.i.net-space.pl>
 References: <cover.1651825861.git.development@efficientek.com>
  <fe2fbf3e9cba2a1aaf6bd1ca1abb7859839db16b.1651825861.git.development@efficientek.com>
@@ -65,8 +65,8 @@ X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e30;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe30.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a36;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa36.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -85,7 +85,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 May 2022 16:40:00 -0000
+X-List-Received-Date: Fri, 13 May 2022 16:56:20 -0000
 
 On Fri, 13 May 2022 13:12:35 +0200
 Daniel Kiper <dkiper@net-space.pl> wrote:
@@ -141,10 +141,7 @@ Daniel Kiper <dkiper@net-space.pl> wrote:
 > > > > +      unsigned long long keyfile_offset = 0, keyfile_size = 0;
 > 
 > I think keyfile_size should be "unsigned long" if you use grub_strtoul() below.
-
-I made them both unsigned long long because I wanted both using
-grub_strtoull().
-
+> 
 > > > > +
 > > > > +      if (state[5].set) /* keyfile-offset */
 > > > > +	{
@@ -164,9 +161,11 @@ grub_strtoull().
 > exceed maximum value of target type. I think GRUB_TYPE_U_MAX() can be
 > useful here. Same applies to conversion below.
 
-Ahh, now I see what you're getting at. I hadn't noticed the difference.
-I meant to change the other one to grub_strtoull, but forgot. I'll do
-that.
+I sent the last response too hastily. In case its not clear, I'm using
+unsigned long long because that is the return type of grub_strtoull().
+Once I change from grub_strtoul() -> grub_strtoull(), I don't think need
+the suggested check. I'll submit the updated code and see if you think
+otherwise.
 
 Glenn
 
