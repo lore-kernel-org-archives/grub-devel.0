@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1npeTY-0007cp-Ht
-	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 19:13:36 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56226)
+	id 1npeTa-0007jJ-O3
+	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 19:13:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56242)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npeTX-0007XL-72
- for grub-devel@gnu.org; Fri, 13 May 2022 19:13:35 -0400
-Received: from mail-vs1-xe36.google.com ([2607:f8b0:4864:20::e36]:42656)
+ id 1npeTZ-0007fE-75
+ for grub-devel@gnu.org; Fri, 13 May 2022 19:13:37 -0400
+Received: from mail-vk1-xa32.google.com ([2607:f8b0:4864:20::a32]:44635)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npeTV-0007Tb-GS
- for grub-devel@gnu.org; Fri, 13 May 2022 19:13:34 -0400
-Received: by mail-vs1-xe36.google.com with SMTP id i186so9879333vsc.9
- for <grub-devel@gnu.org>; Fri, 13 May 2022 16:13:33 -0700 (PDT)
+ id 1npeTX-0007Tt-LS
+ for grub-devel@gnu.org; Fri, 13 May 2022 19:13:36 -0400
+Received: by mail-vk1-xa32.google.com with SMTP id o132so4890646vko.11
+ for <grub-devel@gnu.org>; Fri, 13 May 2022 16:13:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=GRl87JcVzQ1GVvZiKhEcJrT66ckY6i9tpwlRdQUOeL4=;
- b=SPI5uLHKuni8Lh478n+UiwMadUSCUlz5X4IQqXRswPZIKrHrui1rP+v7u3t4PP15c1
- AwDo/I0R+JsDz73dOsWUWzOX23IE+SucZMwMofYrp73rlv1yUkxK1tRwholmMpnyMRO7
- 0sTy2KFbVXwsQjQj2V59QT9H1Nebn6VPFzwAmsTBAZhJTzsr7B9OQ6ZOGAtTM7xj0kOv
- Kswv0zRnR4HhFQcICapS973O4YnPq+NOt1O/36MLC/goz/YS8Xaa5esO4nKaXutdwWvB
- 5G5Apn3sJDgZHvTloTnv/ZAv+k3XjLduJbxuHsHho7RoyBk4q4hPI/hABj0QP3ALL8JZ
- hJqg==
+ bh=Y708y4+f1X80Mf36alZPdJLz5V1SBgK3x0YfXNhf800=;
+ b=sDqxPJahS5bOxJrshl+64XwiTKKFF5KXtUX9Pi8l9RBiFkdnryp+7j7PSHNhLKxfNr
+ m7/NSToInVZSBkRBIsMNzLgi5Su828n4oxU5YQfFJJFTjsLSZi87IsMF+QY2dzW0gJDY
+ zTx4BjtBuoUR+RjlgXF56zGRNIObApZSp3sRdqQ/z9TD861vE8kpkrUVHsz4rYXhJJ6a
+ LOqqs8ZFENVXD9YZAn1IgcvRG4uMDwJSU2vopmJo2Rzpy9XTnyeBkbpsZz4GC/nQmSn8
+ o2zNYqAn9xPZluteVpPBUTxWNkoZQmBEAF5E3673eKaKIi4eoOeLtMMSo75ptko3NKPO
+ JRNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=GRl87JcVzQ1GVvZiKhEcJrT66ckY6i9tpwlRdQUOeL4=;
- b=cPUq1R49lCmvNtPlDhvqLL3CIN6dXGzCzLFxQoNgbmTdLmddWL4K3bxFzIQuzF5AFV
- zw0dLjtyFwqH9QQebtudq02Z5acB90QY3QVeqoesdsr+qQKajG482R7nlMCPwMSCGhVo
- 89qcosGfPNHXp9mldqvAxI38hsXERrcT0l8UVEWiA8LonsSfgON2zVvY/6w4DXBijvpl
- 4puaQjgrbV3LQKAGagNArRdOaaAYiNfbfCuYNc3Gx0LmMcXhqby42uE8vXDOqXyOFVqb
- +DrQa3wwOqluDFSUkKGr4qOqr/ZjWQQLjB7k+zrXtrT8VBUKA8Q3HIp13eD3fpqOpCZY
- fqfg==
-X-Gm-Message-State: AOAM531RkbRoT9zTEn5jh9IN8RGA7wXcgBT1xCIecuxf+MuoNjcyi+O9
- kHCGJ6j2xzEAnrwMmisnIbT5f2kwKkF6Y/ty
-X-Google-Smtp-Source: ABdhPJy1S+nareikofMxZcOj+nJ3xem+JBGf2gBFtHZjSKf8k1uHURpMeCwnYpfxmvVVadjlMag3xg==
-X-Received: by 2002:a67:c419:0:b0:32c:ec4b:ec5f with SMTP id
- c25-20020a67c419000000b0032cec4bec5fmr3076791vsk.11.1652483612457; 
- Fri, 13 May 2022 16:13:32 -0700 (PDT)
+ bh=Y708y4+f1X80Mf36alZPdJLz5V1SBgK3x0YfXNhf800=;
+ b=BRl/3TlnFafki/HyHOASvgocXw31i48Nrci5jqoDVvUM67T9grwutSjg4WM9XjwFz7
+ EdzE63aZP3NR1VOdFHJXkAovTc2Yx58ZF3bPnjXaR5aM3NxW+A2fzEYYICvhk4kgqy7R
+ wk8br33qLCekdh9XcggonkxYrBwL93Xo5oRfgJL/YH02vG7MUoxKc0vrOwdMN0DRbuyu
+ C6Ec5GwDbb443dHkNeWtEIRmuPZ0u51omykno3GLW0kXnhpZujdodoHBZAVdVPmBi56k
+ OpSigTtLw1qbaeShs5MvXD4IYStFHhYlGfvPMZvVyY05Exyoa19Yc0zH8FtqAVuud04B
+ HlOA==
+X-Gm-Message-State: AOAM533tnmPbeHE2g0OAVoEEtGTXQc0Gk2VTbiLTYRbRilaT0/Q/4k/k
+ ObmgvPvQAcErgSg0WpIearZNFnLkFbVSyRtq
+X-Google-Smtp-Source: ABdhPJwAjvBes65DtPtcVmdRMNQ2KIRG+UltlZ1+IYRwNS0dW/cp5O+HDin+OQJSkW8+reZa02Vc7g==
+X-Received: by 2002:a05:6122:c56:b0:34e:5891:906d with SMTP id
+ i22-20020a0561220c5600b0034e5891906dmr3135648vkr.7.1652483614559; 
+ Fri, 13 May 2022 16:13:34 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- 129-20020a1f1387000000b0034e6f1fd067sm423865vkt.49.2022.05.13.16.13.30
+ 129-20020a1f1387000000b0034e6f1fd067sm423865vkt.49.2022.05.13.16.13.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 13 May 2022 16:13:31 -0700 (PDT)
+ Fri, 13 May 2022 16:13:34 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Peter Jones <pjones@redhat.com>, Robbie Harwood <rharwood@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 12/15] gdb: Allow user defined "onload_<modname>" command
- to be run when module is loaded
-Date: Fri, 13 May 2022 18:12:45 -0500
-Message-Id: <effc51d9f196f5554112303d77bb6cbfb4c36d6f.1652482822.git.development@efficientek.com>
+Subject: [PATCH v2 13/15] gdb: Allow running user-defined commands at GRUB
+ start
+Date: Fri, 13 May 2022 18:12:46 -0500
+Message-Id: <64797129bb3d852551ed8d9395e0e57ac2e3a98a.1652482822.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1652482822.git.development@efficientek.com>
 References: <cover.1652482822.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e36;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe36.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a32;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa32.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,67 +80,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 May 2022 23:13:35 -0000
+X-List-Received-Date: Fri, 13 May 2022 23:13:37 -0000
 
-When debugging a module it can be desirable to set break points on code
-in the module. This is difficult in GRUB because, at GDB start, the
-module is not loaded and on EFI platforms its not known ahead of time
-where the module will be loaded. So allow users to create an
-"onload_<modname>" command which will be run when the module with name
-"modname" is loaded.
-
-Create new command "is_user_command" which sets $ret to true value if
-the first argument is the name of a user-defined command.
+A new command, run_on_start, is created which handles some complexities
+of the EFI platform when breaking on GRUB start. If GRUB start is hooked,
+run "onstart" command if it is defned.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ grub-core/gdb_grub.in | 44 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
 diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index f4243bb71..57152b718 100644
+index 57152b718..03122bc7f 100644
 --- a/grub-core/gdb_grub.in
 +++ b/grub-core/gdb_grub.in
-@@ -9,6 +9,20 @@
- ### Lubomir Kundrak <lkudrak@skosi.org>
- ###
+@@ -36,6 +36,8 @@ end
+ define dynamic_load_symbols
+ 	dynamic_load_kernel_exec_symbols $arg0
  
-+define is_user_command
-+	eval "pipe help user-defined | grep -q '%s'", $arg0
-+	set $ret = ! $_shell_exitcode
-+end
-+document is_user_command
-+	Set $ret to true value if first argument is the name of a user-defined
-+	command.
-+end
++	run_on_start
 +
-+define is_onload_command
-+	eval "set $is_onload_command_name = \"onload_%s\"", $arg0
-+	is_user_command $is_onload_command_name
-+end
-+
- define dynamic_load_kernel_exec_symbols
- 	shell rm -f .remove-kernel.exec.symfile.gdb
- 	shell sh gdb_helper.sh gen_kernel_exec_loadsym $arg0 >.kernel.exec.loadsym.gdb
-@@ -76,8 +90,18 @@ end
- ###
- 
- define load_module
-+	set $load_module_onload_cmd = ""
-+	is_onload_command $arg0->name
-+	if $ret
-+		eval "set $load_module_onload_cmd = \"onload_%s (grub_dl_t)%p\"", $arg0->name, $arg0
-+	end
-+
- 	dump_module_sections $arg0
- 	match_and_load_symbols
-+
-+	if ! $_streq($load_module_onload_cmd, "")
-+		eval "%s", $load_module_onload_cmd
-+	end
+ 	# We may have been very late to loading the kernel.exec symbols and
+ 	# and modules may already be loaded. So load symbols for any already
+ 	# loaded.
+@@ -170,6 +172,41 @@ document num_modules
+ 	Given a module name print its address or NULL if not loaded.
  end
- document load_module
- 	Load debugging information for module given as argument.
+ 
++define run_on_start
++	# TODO: Add check to see if _start symbol is defined, if not, then
++	# the symbols have not yet been loaded and this command will not work.
++	watch *_start
++	set $break_efi_start_bpnum = $bpnum
++	commands
++		silent
++		delete $break_efi_start_bpnum
++		break _start
++		commands
++			silent
++			delete $break_efi_start_bpnum
++			set $onstart_name = "onstart"
++			is_user_command $onstart_name
++			if $ret
++				onstart
++			end
++			continue
++		end
++		set $break_efi_start_bpnum = $bpnum
++		continue
++	end
++end
++document run_on_start
++	On some targets, such as x86_64-efi, even if you know where the
++	firmware will load the grub image, you can not simply set a break
++	point before the image is loaded because loading the image
++	overwrites the break point in memory. So setup a hardware watch
++	point, which does not have that problem, and if that gets triggered,
++	then reset the break point. If a user-defined command named
++	"onstart" exists it will be run after the start is hit.
++	NOTE: This assumes symbols have already been correctly loaded for
++	the EFI application.
++end
++
+ ###
+ 
+ set confirm off
+@@ -180,13 +217,20 @@ set confirm off
+ # fail.
+ 
+ set $platform_efi = $_streq("@platform@", "efi")
++set $target = "@target-cpu@-@platform@"
+ 
+ if ! $runonce
+ 	if $platform_efi
+ 		# Only load the executable file, not the symbols
+ 		exec-file kernel.exec
+ 	else
++		if $_streq($target, "i386-pc")
++			add-symbol-file boot.image
++			add-symbol-file diskboot.image
++			add-symbol-file lzma_decompress.image
++		end
+ 		file kernel.exec
++		run_on_start
+ 		runtime_load_module
+ 	end
+ 
 -- 
 2.34.1
 
