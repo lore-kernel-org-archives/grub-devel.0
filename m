@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1npYfW-0001j7-Um
-	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 13:01:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39822)
+	id 1npZ8z-00076C-VK
+	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 13:32:01 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49272)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npYfP-0001dd-2A
- for grub-devel@gnu.org; Fri, 13 May 2022 13:01:27 -0400
-Received: from mail-vs1-xe31.google.com ([2607:f8b0:4864:20::e31]:38672)
+ id 1npZ8y-00075t-Qg
+ for grub-devel@gnu.org; Fri, 13 May 2022 13:32:00 -0400
+Received: from mail-vs1-xe35.google.com ([2607:f8b0:4864:20::e35]:42501)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npYfM-0004xD-SC
- for grub-devel@gnu.org; Fri, 13 May 2022 13:01:26 -0400
-Received: by mail-vs1-xe31.google.com with SMTP id q2so9032600vsr.5
- for <grub-devel@gnu.org>; Fri, 13 May 2022 10:01:23 -0700 (PDT)
+ id 1npZ8w-0001gh-Jh
+ for grub-devel@gnu.org; Fri, 13 May 2022 13:32:00 -0400
+Received: by mail-vs1-xe35.google.com with SMTP id i186so9084287vsc.9
+ for <grub-devel@gnu.org>; Fri, 13 May 2022 10:31:57 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=WkTlHHS0jkWLGsEdomdzrY89A2we4LGNmO16oZu8OqA=;
- b=5kIywAmANMK8RrnT3i3x3660MRRiEDVS3c6GXEy1UjWsKISTrGrCdugdkf22kUOYcH
- 0jigeiQppz4sWHT8/NfeRZW1MDuFUIvTYnbuhGZiFg5g70Ju9zTRii9yvB+/88OGXF1M
- ZtfZCjg65xiS4CttMn8wwATIEaEk/NVwXIcnMHES6y9wHiSnRSObViSsSHCiWF0AKyaT
- q9naDz0NFPgSE6B7VUafXR/3TpHrnl6HkJLvtrffhwaNzJKR1V+79GIHScFLlonf7ALy
- 0osfWo+EYOPm8U9D/ldKGvaYY6/vk1xC8kJ/cTKN9qP2/6st4f1uAaO+s4Y3Pl7BAIPq
- 8Mzg==
+ bh=woRuoTmUHOIu7B2PYa07910QKNRyJoooPoNBjat/28g=;
+ b=QtONyWnzqKFUIuF+/8cvaNWPncrfZZNH7B5M+Qm8jN3bhJCJt7E1UKfJ9omIBYJwEt
+ 33NJ+25dHSWoXsWUkFrgK8+MeWzAtNG7sqFdy1pUivEu+OhI1JVYxxz7xZgxRrCSl+RT
+ swUMnlbhkoT8yGt+8PyYiU4mKLqMwjSsYvWkpE4r5/1nEy73SARDB6oE+LoPnk/BNoRH
+ ylCWjDLNbe9K601y0f+woiHvt2/tQkuQLfuav4EggupwXvlQ0/sq3TX+gzawDXKyLA8l
+ 0QK5T1c+ut6SBoXmGScoZ0XUTPcBC1XQfUj/5Y0xEUp5jQIojgqbC91oQg/ANWLzUqYS
+ mDpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=WkTlHHS0jkWLGsEdomdzrY89A2we4LGNmO16oZu8OqA=;
- b=esWhvES34kQSOZAXCh6ZnfEwYQnO29S6i+hhN4sQJJLiGQK4K0BJvXXVpGQsxElzvJ
- ik5c3/WDC6aatKokaeObJENXRmH420NV8C8SK6/iCx7ULDNgs05dfzmSEAxbnyWRhsVA
- TsVPX6VRnu/n37dL1qUa4cQyARYgLm6l767JRTEifLpny7MTz1wSA9sN63GN5HEnvphg
- BGAYTHBW8feTNH9VoRdo30Th88eq26yCCKt5RnZ5T44f6CZlv1hLYWdLv0U+rAjrHcWy
- CEMEdOstYOiymYe42OBlk8dRUUwpssRUfhW8bP60dUAWrrYEtvAPcoLaY8LmFNXDZZ2k
- BlrA==
-X-Gm-Message-State: AOAM530URzjbubNGedWhkWi8h7XpdedTSAzewCSzsQI5SklwAGAVmrXm
- kKNdbG1JvMSwrIY92AU6aZd9vbzGLPdAgTLe
-X-Google-Smtp-Source: ABdhPJznI3wWeOyA9qBpMOKiepmDS8XPT1wGXbk82ePX0bJLvgUT7RkWArtNOchmMiEtHB5IqEem1A==
-X-Received: by 2002:a67:e1dd:0:b0:32d:1bad:8f18 with SMTP id
- p29-20020a67e1dd000000b0032d1bad8f18mr2796992vsl.13.1652461282342; 
- Fri, 13 May 2022 10:01:22 -0700 (PDT)
-Received: from localhost.localdomain ([37.218.244.249])
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=woRuoTmUHOIu7B2PYa07910QKNRyJoooPoNBjat/28g=;
+ b=vB2XP/F+1deWeVFDuwMhqasGE19o2QNA5epj80GB80alAIfSB4EVBMr/lGEycU/Wsm
+ kRdGZ1bt3MoDJD5ywzCXNmLjmJfRdIkg3sUeNGhetc8gEZrbNBYn1MYE9v2slZHKaA9r
+ M9aafPI+54TCV/0cMbH4aJHGZVEcpNLokGq1WQELk/VVOmT1YKPcPNtb/ldxH3+4266G
+ 4RpH8kqDtrTj3AVgL2GFwAccdC8TsgNUr1k4QnulAhoEPi5ZnbVOBkFWLoYhguQFHte/
+ fOvc0Sv4WAyAIIEKjHHn3S08gWQ6nD1fZCxgn69e3NOaLn5HCZSkklt4cZY+xPrYCcZ8
+ Nh9g==
+X-Gm-Message-State: AOAM530JojqDWzv7b90+yE1k4grT+M4fbVsfKbY3jk2m7WKmxEKmINs8
+ /Sz5128LP6AK7xYIwm1gPktAzQ==
+X-Google-Smtp-Source: ABdhPJy2KXvr2HpjxsWab9KM2+icmgn7ysegi+warsuAyjRybnFtKJGg++14xl3cC0Nnam2FdlLVFw==
+X-Received: by 2002:a05:6102:32c7:b0:335:7d41:23e4 with SMTP id
+ o7-20020a05610232c700b003357d4123e4mr1733613vss.67.1652463117235; 
+ Fri, 13 May 2022 10:31:57 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- g4-20020a1fe904000000b0034e6f1fd03esm346323vkh.8.2022.05.13.10.01.19
+ b16-20020ab01410000000b003626f894deesm410346uae.28.2022.05.13.10.31.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 13 May 2022 10:01:21 -0700 (PDT)
+ Fri, 13 May 2022 10:31:56 -0700 (PDT)
+Date: Fri, 13 May 2022 12:31:48 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
- Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 4/5] cryptodisk: Use enum constants as indexes into
- cryptomount option array
-Date: Fri, 13 May 2022 12:00:50 -0500
-Message-Id: <e7fd2c8cb26f85ac5beae8e54596fe8cad056ac0.1652461132.git.development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1652461132.git.development@efficientek.com>
-References: <cover.1652461132.git.development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
+Subject: Re: [PATCH 0/3] Cryptomount detached headers
+Message-ID: <20220513123148.4375dc1e@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220513112412.5y2mhhmt3mmjpj57@tomti.i.net-space.pl>
+References: <cover.1652242759.git.development@efficientek.com>
+ <20220513112412.5y2mhhmt3mmjpj57@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e31;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe31.google.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e35;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe35.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -81,166 +81,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 May 2022 17:01:27 -0000
+X-List-Received-Date: Fri, 13 May 2022 17:32:01 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/disk/cryptodisk.c | 53 ++++++++++++++++++++++---------------
- 1 file changed, 32 insertions(+), 21 deletions(-)
+On Fri, 13 May 2022 13:24:12 +0200
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 94640b502..ecbda7ce9 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -35,6 +35,17 @@ GRUB_MOD_LICENSE ("GPLv3+");
- 
- grub_cryptodisk_dev_t grub_cryptodisk_list;
- 
-+enum
-+  {
-+    OPTION_UUID,
-+    OPTION_ALL,
-+    OPTION_BOOT,
-+    OPTION_PASSWORD,
-+    OPTION_KEYFILE,
-+    OPTION_KEYFILE_OFFSET,
-+    OPTION_KEYFILE_SIZE
-+  };
-+
- static const struct grub_arg_option options[] =
-   {
-     {"uuid", 'u', 0, N_("Mount by UUID."), 0, 0},
-@@ -1163,66 +1174,66 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-   struct grub_arg_list *state = ctxt->state;
-   struct grub_cryptomount_args cargs = {0};
- 
--  if (argc < 1 && !state[1].set && !state[2].set)
-+  if (argc < 1 && !state[OPTION_ALL].set && !state[OPTION_BOOT].set)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "device name required");
- 
-   if (grub_cryptodisk_list == NULL)
-     return grub_error (GRUB_ERR_BAD_MODULE, "no cryptodisk modules loaded");
- 
--  if (state[3].set) /* password */
-+  if (state[OPTION_PASSWORD].set) /* password */
-     {
--      cargs.key_data = (grub_uint8_t *) state[3].arg;
--      cargs.key_len = grub_strlen (state[3].arg);
-+      cargs.key_data = (grub_uint8_t *) state[OPTION_PASSWORD].arg;
-+      cargs.key_len = grub_strlen (state[OPTION_PASSWORD].arg);
-     }
- 
--  if (state[4].set) /* keyfile */
-+  if (state[OPTION_KEYFILE].set) /* keyfile */
-     {
-       char tmp_errmsg[GRUB_MAX_ERRMSG];
-       const char *p = NULL;
-       grub_file_t keyfile;
-       unsigned long long keyfile_offset = 0, keyfile_size = 0;
- 
--      if (state[5].set) /* keyfile-offset */
-+      if (state[OPTION_KEYFILE_OFFSET].set) /* keyfile-offset */
- 	{
- 	  grub_errno = GRUB_ERR_NONE;
--	  keyfile_offset = grub_strtoull (state[5].arg, &p, 0);
-+	  keyfile_offset = grub_strtoull (state[OPTION_KEYFILE_OFFSET].arg, &p, 0);
- 
--	  if (state[5].arg[0] == '\0' || *p != '\0')
-+	  if (state[OPTION_KEYFILE_OFFSET].arg[0] == '\0' || *p != '\0')
- 	    {
- 	      if (grub_errno != GRUB_ERR_NONE)
- 		{
- 		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
- 		  return grub_error (grub_errno,
- 				     N_("non-numeric or invalid keyfile offset `%s': %s"),
--				     state[5].arg, tmp_errmsg);
-+				     state[OPTION_KEYFILE_OFFSET].arg, tmp_errmsg);
- 		}
- 	      else
- 		return grub_error (GRUB_ERR_BAD_ARGUMENT,
- 				   N_("invalid keyfile offset `%s': non-numeric"
- 				      " characters at end of number"),
--				   state[5].arg);
-+				   state[OPTION_KEYFILE_OFFSET].arg);
- 	    }
- 	}
- 
--      if (state[6].set) /* keyfile-size */
-+      if (state[OPTION_KEYFILE_SIZE].set) /* keyfile-size */
- 	{
- 	  grub_errno = GRUB_ERR_NONE;
--	  keyfile_size = grub_strtoull (state[6].arg, &p, 0);
-+	  keyfile_size = grub_strtoull (state[OPTION_KEYFILE_SIZE].arg, &p, 0);
- 
--	  if (state[6].arg[0] == '\0' || *p != '\0')
-+	  if (state[OPTION_KEYFILE_SIZE].arg[0] == '\0' || *p != '\0')
- 	    {
- 	      if (grub_errno != GRUB_ERR_NONE)
- 		{
- 		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
- 		  return grub_error (grub_errno,
- 				     N_("non-numeric or invalid keyfile offset `%s': %s"),
--				     state[5].arg, tmp_errmsg);
-+				     state[OPTION_KEYFILE_SIZE].arg, tmp_errmsg);
- 		}
- 	      else
- 		return grub_error (GRUB_ERR_BAD_ARGUMENT,
- 				   N_("invalid keyfile offset `%s': non-numeric"
- 				      " characters at end of number"),
--				   state[6].arg);
-+				   state[OPTION_KEYFILE_SIZE].arg);
- 	    }
- 
- 	  if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
-@@ -1234,7 +1245,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
- 	}
- 
--      keyfile = grub_file_open (state[4].arg,
-+      keyfile = grub_file_open (state[OPTION_KEYFILE].arg,
- 				GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY);
-       if (keyfile == NULL)
- 	return grub_errno;
-@@ -1272,7 +1283,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 	return grub_error (GRUB_ERR_FILE_READ_ERROR, (N_("failed to read key file")));
-     }
- 
--  if (state[0].set) /* uuid */
-+  if (state[OPTION_UUID].set) /* uuid */
-     {
-       int found_uuid;
-       grub_cryptodisk_t dev;
-@@ -1285,7 +1296,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 	  return GRUB_ERR_NONE;
- 	}
- 
--      cargs.check_boot = state[2].set;
-+      cargs.check_boot = state[OPTION_BOOT].set;
-       cargs.search_uuid = args[0];
-       found_uuid = grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
- 
-@@ -1303,9 +1314,9 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 	}
-       return grub_errno;
-     }
--  else if (state[1].set || (argc == 0 && state[2].set)) /* -a|-b */
-+  else if (state[OPTION_ALL].set || (argc == 0 && state[OPTION_BOOT].set)) /* -a|-b */
-     {
--      cargs.check_boot = state[2].set;
-+      cargs.check_boot = state[OPTION_BOOT].set;
-       grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
-       return GRUB_ERR_NONE;
-     }
-@@ -1317,7 +1328,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-       char *disklast = NULL;
-       grub_size_t len;
- 
--      cargs.check_boot = state[2].set;
-+      cargs.check_boot = state[OPTION_BOOT].set;
-       diskname = args[0];
-       len = grub_strlen (diskname);
-       if (len && diskname[0] == '(' && diskname[len - 1] == ')')
--- 
-2.34.1
+> On Tue, May 10, 2022 at 11:53:06PM -0500, Glenn Washburn wrote:
+> > This patch series is, I believe, a better approach to supporting detached
+> > headers for cryptomount and backends. This series will probably not apply
+> > cleanly without the changes from the recent series entitled "[PATCH 0/4]
+> > Cryptomount keyfile support". But its only because they touch code in the
+> > same vicinity, not because there's any real dependency.
+> >
+> > Conceptually the approach is different than the previous detach header
+> > series because this one uses the disk objects read hook to hook reads to
+> > the disk in scan() and recover_key() such that if there is an associated
+> > header file, the hook will cause the read to return data from the header
+> > file instead of from the source disk.
+> >
+> > For this the read hook implementation needed to be upgaded because prior
+> > it didn't get the read buffer sent from the read caller and so could not
+> > modify its contents. Patch #1 updates the hook accordingly and all instances
+> > of its use, but doesn't functionally change how GRUB operates.
+> >
+> > The second patch adds the header option to cryptomount and the read hook
+> > to the source disk during the scan() and recover_key() stages. It takes
+> > care of the case where there is already a previous read hook on the source
+> > device and will call that read hook after modifying the read buffer. I don't
+> > believe this is strictly necessary currently because I don't think there
+> > ever is a read hook already set since the disk was just created with a
+> > grub_disk_open(). I'm not opposed to getting rid of this code. The one
+> > benefit I see if a bit of future proofing.
+> 
+> I would get rid of this code. The first question which comes to my mind
+> is: which hook has to process the data first? If we do not know potential
+> users of that "multi-hook" feature I would not introduce it to not
+> create a feeling the hook interface is well defined. So, at this point
+> I would suggest to stick with one hook only.
 
+Agreed. The problem that I was trying to solve was not about future
+hook users, but current ones. I was not 100% sure that there wouldn't
+be a state where the source disk might currently have a hook on it. No
+current hooks can modify the read buffer because this patch series is
+what allows for hooks that can modify the read buffer. And I believe
+that none have any side effects that are consequential for the
+functioning of GRUB (eg. only used for informational purposes). And
+since none even look at the read buffer, because they couldn't before
+this series) it doesn't matter whether they go before or after. But it
+also probably doesn't matter if they get called at all (a tiny less
+accurate progress indicator isn't a big deal). I wanted to call
+previous hooks just for completeness.
+
+> > The benefit of this approach is its simpler/less code and does not require
+> > the modification of backends, except to potentially cause a failure in
+> > scan() if the backend doesn't support the current implementation of detached
+> > headers, as with the GELI backend. This implementation requires that the
+> > crypto volume header reside at the beginning of the volume. GELI has its
+> > header at the end, which is why it can not currently be supported. In
+> > theory, GELI could be supported if extra assumptions about its source
+> > access pattern during scan() and recovery_key() were made. I don't use GELI,
+> > no one seems to be asking for GELI detached headers, and I don't think that
+> > GELI even support detached headers with the official tools. So for me, not
+> > supporting crypto volumes with headers at the end of the disk is not a big
+> > deal.
+> 
+> I am OK with the idea though I would like to hear Patrick's opinion here.
+
+A couple ideas are coming to me. With GELI the last 512 bytes of the
+device are the header. So I could have the backends specify header
+offset in the grub_cryptodisk_dev and by default have the value 0. This
+would allow for GELI using the hook mechanism. Instead of or in
+addition to this, there could be a flag field in the
+grub_cryptodisk_dev which has a flag indicating not to use the read
+hook. The backend gets the header file in the cargs struct, so it can
+then decide how it wants to implement detached headers itself.
+
+What do you think about having either of these ideas in the next
+version of the series? Or just wait until need arises?
+
+Glenn
 
