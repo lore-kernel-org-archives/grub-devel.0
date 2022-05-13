@@ -1,63 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1npNX5-0005CE-Vb
-	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 01:08:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:32880)
+	id 1npOzz-0007Ox-Ex
+	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 02:42:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44680)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1npNX3-0005Al-HN
- for grub-devel@gnu.org; Fri, 13 May 2022 01:08:05 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:48922)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1npOzr-0007O6-FA
+ for grub-devel@gnu.org; Fri, 13 May 2022 02:41:58 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:59507 helo=mx1.molgen.mpg.de)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1npNX0-0006Kk-Ja
- for grub-devel@gnu.org; Fri, 13 May 2022 01:08:04 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1652418480;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=wLI3TRDMF09bFd9nfd3PrPxVY3gxDTNiwoJ9cElZhyk=;
- b=MhAqbwbB7qvOHoVfzej3NWy5KbtupLUS5DY5htisep3woqnmow622Dcv7i2AmQ52dQi42A
- P77yN7/mmf/cpFHGK6bjcyqiA3TRyX20a9y9R2iZ85TulYGGJUSyOo19TAuyUkd/yhrUi+
- pT1seb1Lm7nlfbC0Gkyq53cRjB47zJE=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-223-HUD78eYrNp2Z4btmFjiNnQ-1; Fri, 13 May 2022 01:07:56 -0400
-X-MC-Unique: HUD78eYrNp2Z4btmFjiNnQ-1
-Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.rdu2.redhat.com
- [10.11.54.1])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 720D1811E78;
- Fri, 13 May 2022 05:07:56 +0000 (UTC)
-Received: from sirius.home.kraxel.org (unknown [10.39.193.188])
- by smtp.corp.redhat.com (Postfix) with ESMTPS id 1FDC0400E87B;
- Fri, 13 May 2022 05:07:56 +0000 (UTC)
-Received: by sirius.home.kraxel.org (Postfix, from userid 1000)
- id A6CE61800D4D; Fri, 13 May 2022 07:07:54 +0200 (CEST)
-Date: Fri, 13 May 2022 07:07:54 +0200
-From: Gerd Hoffmann <kraxel@redhat.com>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH 0/2] Add efitextmode command
-Message-ID: <20220513050754.jjjo6nhouiyvx3qc@sirius.home.kraxel.org>
-References: <cover.1652324591.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1npOzn-0002U0-JY
+ for grub-devel@gnu.org; Fri, 13 May 2022 02:41:55 -0400
+Received: from [192.168.0.2] (ip5f5aeb24.dynamic.kabel-deutschland.de
+ [95.90.235.36])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits))
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 5B1A461EA1929
+ for <grub-devel@gnu.org>; Fri, 13 May 2022 08:41:20 +0200 (CEST)
+Message-ID: <30ab9cf3-11c2-ec08-a4fa-f9fc3928e007@molgen.mpg.de>
+Date: Fri, 13 May 2022 08:41:20 +0200
 MIME-Version: 1.0
-In-Reply-To: <cover.1652324591.git.development@efficientek.com>
-X-Scanned-By: MIMEDefang 2.84 on 10.11.54.1
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=kraxel@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=kraxel@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
-X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.8.1
+Subject: Re: [PATCH 2/2] docs: Add documentation for the efitextmode command
+Content-Language: en-US
+To: grub-devel@gnu.org
+References: <cover.1652324591.git.development@efficientek.com>
+ <3f2a99621316eeb84272a97b7c2bd3f16fbc56ff.1652324591.git.development@efficientek.com>
+ <5ce3eb2f-951c-67c5-093d-08371851427f@molgen.mpg.de>
+ <20220512174635.3ab7aa61@crass-HP-ZBook-15-G2>
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <20220512174635.3ab7aa61@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
+ helo=mx1.molgen.mpg.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -71,29 +54,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 May 2022 05:08:06 -0000
+X-List-Received-Date: Fri, 13 May 2022 06:41:59 -0000
 
-On Wed, May 11, 2022 at 10:07:33PM -0500, Glenn Washburn wrote:
-> This patch add the efitextmode command which is used for showing all
-> available text output modes and setting a specific mode. Its basically the
-> equivalent of the EFI Shell's "mode" command and its output looks similar.
-> The main difference is that its shows the mode number in the listing and
-> takes a mode number when setting the mode. As a convenience it can take
-> arguments "min" or "max" to set to the minimum or maximum mode.
+Dear Glenn,
+
+
+Am 13.05.22 um 00:46 schrieb Glenn Washburn:
+> On Thu, 12 May 2022 08:08:32 +0200 Paul Menzel wrote:
+
+[…]
+
+>> Am 12.05.22 um 05:07 schrieb Glenn Washburn:
+>>> Signed-off-by: Glenn Washburn <development@efficientek.com>
+>>
+>> *Add documentation for …* could be abbreviated to *Document …* in the
+>> git commit message summary.
+>>
+>>> ---
+>>>    docs/grub.texi | 23 +++++++++++++++++++++++
+>>>    1 file changed, 23 insertions(+)
+>>>
+>>> diff --git a/docs/grub.texi b/docs/grub.texi
+>>> index 3b5522b0a..50ef28edd 100644
+>>> --- a/docs/grub.texi
+>>> +++ b/docs/grub.texi
+>>> @@ -4202,6 +4202,7 @@ you forget a command, you can run the command @command{help}
+>>>   * distrust::                    Remove a pubkey from trusted keys
+>>>   * drivemap::                    Map a drive to another
+>>>   * echo::                        Display a line of text
+>>> +* efitextmode::                 Set/Get text output mode resolution
+>>>   * eval::                        Evaluate agruments as GRUB commands
+>>>   * export::                      Export an environment variable
+>>>   * false::                       Do nothing, unsuccessfully
+>>> @@ -4638,6 +4639,28 @@ character will print that character.
+>>>    @end deffn
+>>>    
+>>>    
+>>> +@node efitextmode
+>>> +@subsection efitextmode
+>>> +
+>>> +@deffn Command efitextmode [min | max | mode_num]
+>>> +When used with no arguments displays all available text output modes. The
+>>> +set mode determines the columns and rows of the text display when in
+>>> +text mode. An asterisk, @samp{*}, will be at the end of the line of the
+>>> +currently set mode.
+>>> +
+>>> +Otherwise the command only takes a single parameter, which can be
+>>> +@samp{min}, @samp{max}, or a mode number given by the listing when run
+>>> +with no arguments. These arguments set the mode to the minimum, maximum,
+>>> +and particular mode respectively.
+>>> +
+>>> +By default GRUB will start in whatever mode the EFI firmware defaults to.
+>>> +There are firmwares known to setup the default mode such that output
+>>
+>> The verb *set up* is spelled with a space.
+>>
+>>> +behaves strangely. Setting the mode can fix this.
+>>
+>> Should your device be mentioned in the documentation, and one of the
+>> strangeness be described?
 > 
-> Glenn
-> 
-> Glenn Washburn (2):
->   efi: Add efitextmode command for getting/setting the text mode
->     resolution
->   docs: Add documentation for the efitextmode command
+> I deliberately was vague here because I don't think the specifics
+> matter. The point I wanted to get across is that if your text mode
+> EFI console is behaving strangely (define it how ever you want), that a
+> mode switch may fix things. This is not to presume that other
+> strangeness can't be fixed by doing a mode switch. Perhaps I could add
+> after "strangely", ", for example your cursor in the grub shell never
+> reaches the bottom of the screen or when typing input characters from
+> previous command output are overwritten". I don't think my device need
+> be mentioned.
 
-Looks sane to me, works fine on OVMF.
+Yes, I like your suggestion.
 
-Reviewed-by: Gerd Hoffmann <kraxel@redhat.com>
-Tested-by: Gerd Hoffmann <kraxel@redhat.com>
+[…]
 
-take care,
-  Gerd
 
+Kind regards,
+
+Paul
 
