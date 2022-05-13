@@ -1,66 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1npZUs-00076F-6T
-	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 13:54:38 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53320)
+	id 1npchU-0005Pr-Rs
+	for mharc-grub-devel@gnu.org; Fri, 13 May 2022 17:19:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36664)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npZUq-00071I-Lz
- for grub-devel@gnu.org; Fri, 13 May 2022 13:54:36 -0400
-Received: from mail-vk1-xa34.google.com ([2607:f8b0:4864:20::a34]:42810)
+ id 1npchS-0005PZ-Oc
+ for grub-devel@gnu.org; Fri, 13 May 2022 17:19:50 -0400
+Received: from mail-vk1-xa31.google.com ([2607:f8b0:4864:20::a31]:46757)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1npZUp-0004hq-19
- for grub-devel@gnu.org; Fri, 13 May 2022 13:54:36 -0400
-Received: by mail-vk1-xa34.google.com with SMTP id e144so4562979vke.9
- for <grub-devel@gnu.org>; Fri, 13 May 2022 10:54:34 -0700 (PDT)
+ id 1npchQ-0001Pd-TG
+ for grub-devel@gnu.org; Fri, 13 May 2022 17:19:50 -0400
+Received: by mail-vk1-xa31.google.com with SMTP id m203so4789641vke.13
+ for <grub-devel@gnu.org>; Fri, 13 May 2022 14:19:47 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=ScuflqfpWwytUx932PKg4ssmQUBA95a8eBjFLi2Ze3Y=;
- b=oEz3eHlUNNvkDGmIBapb7eI584IapDzz+YunvSx58DOg37E3U/6NSNt7NaAjFUw5YD
- AFwTsdT2a1f8Lizhm0P1paKWM1GcNm/pmtwU7+aZ0bPXJnQaKeBG/ktbfrBt4ZcjI9Jo
- kiuatMoxlUQgZLn6srClMKSYQ4tMUEbE1b+ue+qoy3vFgBGIVECkLPbWp4EuCcVxxpAC
- EpVfpnLwyacp+to3U4904wKVt40WannCRo3Y7+ONd9ec8mFQfIigR+3/wMpKkQDnINa6
- cGtiSDRRr1m3CYCuuh8VXylP47NE3FVnj8bMLhcflwAoR6Sw1uIMFwDhp8B/2GKnbFf6
- NT4A==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=bf8e1yhbVCQ/Jk3M6Qoxl4253FvUYTkn61hApHl6JYU=;
+ b=teo3Z8y2exBrcXHyv7PZDxAeu5HiHbFXoA5auPDJGhwSfSXuRijEFGYHvS9tFMNs6Q
+ R8r9BSZq9UqOALIon0ovxMaFr5kYCr2UNuNKk7cJHATZFBz7W4m9ogq+7hcT+zNkskk/
+ iOrIBP1ITVFJEJz3q3OjOzzbhSKQedzZR3k6VA7eMx/fipD6Htrzc9C4U6s9KA3oANIx
+ AAxYKLax91dYDU4w/2gjHhUJDleWPjdN3/UkdHNBhcRNwBpCIaGwvAmhazypATK8YgGz
+ u+LeBVAizry0nstRRGNKB+4fWuZyaONWusQ5J14/8ZPKsaPUGNCRCqFMQo+HpyQXbPK5
+ qctw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=ScuflqfpWwytUx932PKg4ssmQUBA95a8eBjFLi2Ze3Y=;
- b=y49iwj4LRVSZKrIHVMliyWbwcKKNcOBBr0vlBphCmNIWuLdocNs9LByqeIJSHTXriX
- KPZZZzi64ofh5n+846P/dJgyT/jPDnYACJdEBP69JSUHx6BKG3zNApfYE/ALLfRzwEsv
- h7epzbd01deQmzJCYLi4YptN/1hA+6GTRECSP9DFAc1zRCv97Hm+cPaR5CkQejn76J+2
- AWNXPfjdh1+oTdM6pAJuIKmnGFfTJKfG4zS1FAqVOeUBDbO6VIte0udqY9gHZ3p0oF18
- 4c3jb6A8kjRE4IUB8x/WvObPeFGHfLbYf6vYm0Y8Z6OKgwPeMQZFrkqfWuyV1FFlK14d
- WO+A==
-X-Gm-Message-State: AOAM531nB1HVcTBRveu3GTamTJhDUYlAEMfLGZqH3yH3J8MQoHlpabPB
- WrHKWieRDO6ZuxHHkB2nvQmSX7hOFD5r6sdd
-X-Google-Smtp-Source: ABdhPJyD2TxlnwEyIGyIdYuWQtKo/F73xUIXnc+cds7AW4abKyBtow2VTgKm3pJm0ld448Hn9sIUAw==
-X-Received: by 2002:a1f:5842:0:b0:34e:7a9e:9579 with SMTP id
- m63-20020a1f5842000000b0034e7a9e9579mr2765934vkb.16.1652464473844; 
- Fri, 13 May 2022 10:54:33 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=bf8e1yhbVCQ/Jk3M6Qoxl4253FvUYTkn61hApHl6JYU=;
+ b=s3sEcsedRj0AQInbAB296G7in+HFNeVaSco4nFUhktnal4ubMI/vRFoWF9Jqkr+VvI
+ Qr1sXPQfwGEjqKLfcXQoe9PdOhpEnJJe7Gv8gGYnRnjTdkwz3SKgi6z+8MU+n3vtRGdv
+ ti3RmnUcJGV2QUmi1gInUfzq/n+KUM81xkQ5Ie9HgPakTrnzUx5zqcrxk1RM5PolNU6r
+ AaxiHZ1zmrQN+wecESGQ8gnDJrbiKr8VQrZ6i/58x3rEb3kPLcc+TkjF5R8LhBSN7ecs
+ xxnXmBctjz3fax3D6xmpmOEa2S1/TERB+UxkgfL6DhqeLZgnR1DcOWjzvheon/PxMsFX
+ APLQ==
+X-Gm-Message-State: AOAM531zF66rMq/U4K2KWKkf0akuuxMQea0x0zYJ1oozSwf5yYHywlqv
+ 9DpgW91V1OJ/GkNjrcUTQtGX8XWrdTk1HPi5
+X-Google-Smtp-Source: ABdhPJzpBy9esreyA+4EqRO3ILS6dzQGK72UWFHqnbEH13Y+r9qkTevc7hWgJGO8XoIfen2AtQF68g==
+X-Received: by 2002:a05:6122:695:b0:352:be3b:c07 with SMTP id
+ n21-20020a056122069500b00352be3b0c07mr2998985vkq.40.1652476787078; 
+ Fri, 13 May 2022 14:19:47 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- l14-20020ab0164e000000b003626f894decsm421717uae.26.2022.05.13.10.54.31
+ 188-20020a1f17c5000000b0034e6f1fd058sm402020vkx.34.2022.05.13.14.19.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 13 May 2022 10:54:33 -0700 (PDT)
+ Fri, 13 May 2022 14:19:46 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2 2/2] docs: Document efitextmode command
-Date: Fri, 13 May 2022 12:54:12 -0500
-Message-Id: <23f019b89ff5d8073b99a7df77c03b496a5477d6.1652464320.git.development@efficientek.com>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] docs: Document undocumented variables
+Date: Fri, 13 May 2022 16:19:32 -0500
+Message-Id: <20220513211932.3572698-1-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1652464320.git.development@efficientek.com>
-References: <cover.1652464320.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a34;
- envelope-from=development@efficientek.com; helo=mail-vk1-xa34.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a31;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa31.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,56 +76,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 May 2022 17:54:36 -0000
+X-List-Received-Date: Fri, 13 May 2022 21:19:50 -0000
+
+Document the variables net_<interface>_clientid, net_<interface>_clientuuid,
+lockdown, and shim_lock in the list of special environment variables.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- docs/grub.texi | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ docs/grub.texi | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
 diff --git a/docs/grub.texi b/docs/grub.texi
-index 5de94d062..178957096 100644
+index 5de94d062..3c8bcd6ed 100644
 --- a/docs/grub.texi
 +++ b/docs/grub.texi
-@@ -4049,6 +4049,7 @@ you forget a command, you can run the command @command{help}
- * distrust::                    Remove a pubkey from trusted keys
- * drivemap::                    Map a drive to another
- * echo::                        Display a line of text
-+* efitextmode::                 Set/Get text output mode resolution
- * eval::                        Evaluate agruments as GRUB commands
- * export::                      Export an environment variable
- * false::                       Do nothing, unsuccessfully
-@@ -4505,6 +4506,31 @@ character will print that character.
- @end deffn
+@@ -2613,6 +2613,12 @@ The network interface's IP address.  Read-only.
+ @item net_@var{<interface>}_mac
+ The network interface's MAC address.  Read-only.
+ 
++@item net_@var{<interface>}_clientid
++The client id provided by DHCP.  Read-only.
++
++@item net_@var{<interface>}_clientuuid
++The client uuid provided by DHCP.  Read-only.
++
+ @item net_@var{<interface>}_hostname
+ The client host name provided by DHCP.  Read-only.
+ 
+@@ -3278,9 +3284,12 @@ These variables have special meaning to GRUB.
+ * icondir::
+ * lang::
+ * locale_dir::
++* lockdown::
+ * menu_color_highlight::
+ * menu_color_normal::
+ * net_@var{<interface>}_boot_file::
++* net_@var{<interface>}_clientid::
++* net_@var{<interface>}_clientuuid::
+ * net_@var{<interface>}_dhcp_server_name::
+ * net_@var{<interface>}_domain::
+ * net_@var{<interface>}_extensionspath::
+@@ -3299,6 +3308,7 @@ These variables have special meaning to GRUB.
+ * pxe_default_gateway::
+ * pxe_default_server::
+ * root::
++* shim_lock::
+ * superusers::
+ * theme::
+ * timeout::
+@@ -3593,6 +3603,13 @@ default for this variable if internationalization is needed and any
+ translation files are available.
  
  
-+@node efitextmode
-+@subsection efitextmode
++@node lockdown
++@subsection lockdown
 +
-+@deffn Command efitextmode [min | max | mode_num]
-+When used with no arguments displays all available text output modes. The
-+set mode determines the columns and rows of the text display when in
-+text mode. An asterisk, @samp{*}, will be at the end of the line of the
-+currently set mode.
-+
-+Otherwise the command only takes a single parameter, which can be
-+@samp{min}, @samp{max}, or a mode number given by the listing when run
-+with no arguments. These arguments set the mode to the minimum, maximum,
-+and particular mode respectively.
-+
-+By default GRUB will start in whatever mode the EFI firmware defaults to.
-+There are firmwares known to set up the default mode such that output
-+behaves strangely, for example the cursor in the grub shell never reaches
-+the bottom of the screen or, when typing characters at the prompt,
-+characters from previous command output are overwritten. Setting the mode
-+may fix this.
-+
-+Note: This command is only available on EFI platforms.
-+@end deffn
++If this variable is set to @samp{y}, it means that GRUB has entered
++@pxref{Lockdown} mode.
 +
 +
- @node eval
- @subsection eval
+ @node menu_color_highlight
+ @subsection menu_color_highlight
+ 
+@@ -3622,6 +3639,18 @@ The default is the value of @samp{color_normal} (@pxref{color_normal}).
+ @xref{Network}.
+ 
+ 
++@node net_@var{<interface>}_clientid
++@subsection net_@var{<interface>}_clientid
++
++@xref{Network}.
++
++
++@node net_@var{<interface>}_clientuuid
++@subsection net_@var{<interface>}_clientuuid
++
++@xref{Network}.
++
++
+ @node net_@var{<interface>}_dhcp_server_name
+ @subsection net_@var{<interface>}_dhcp_server_name
+ 
+@@ -3742,6 +3771,13 @@ disk, then @samp{prefix} might be set to @samp{(hd0,msdos1)/boot/grub} and
+ @samp{root} to @samp{hd0,msdos1}.
+ 
+ 
++@node shim_lock
++@subsection shim_lock
++
++If this variable is set to @samp{y}, it means that the shim_lock verifier
++is registered (see @pxref{UEFI secure boot and shim}).
++
++
+ @node superusers
+ @subsection superusers
  
 -- 
 2.34.1
