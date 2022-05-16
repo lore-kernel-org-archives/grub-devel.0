@@ -1,76 +1,91 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nqbgU-0000ex-FG
-	for mharc-grub-devel@gnu.org; Mon, 16 May 2022 10:26:54 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45352)
+	id 1nqcoT-0004at-K0
+	for mharc-grub-devel@gnu.org; Mon, 16 May 2022 11:39:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35966)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nqbgQ-0000ed-JN
- for grub-devel@gnu.org; Mon, 16 May 2022 10:26:50 -0400
-Received: from mail-vs1-xe33.google.com ([2607:f8b0:4864:20::e33]:33741)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nqbgO-0004d5-4W
- for grub-devel@gnu.org; Mon, 16 May 2022 10:26:50 -0400
-Received: by mail-vs1-xe33.google.com with SMTP id v139so15741644vsv.0
- for <grub-devel@gnu.org>; Mon, 16 May 2022 07:26:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=WrouJzGcHY8QRNzZQeVbu6hnW7x/a3aQNdpCegTKo0E=;
- b=scD2HKpIEs1GT8eXKDMkZ91C4nNGnIvnCvaPcZMOVKFIcgQjXnuQwOJRtF5PpuxiOF
- 8AN5ZTE6DWy744ZgbK8tkYjTk1dT5RiDUyxu6Rp0f/L6SoPGsjZETjPUFQ65WD+bCNx9
- +k2Xelk+FkQO0AGmwH7zUFXmvdVSewlZzEdnj2WBY3sJOLwl1zFZHQprzcVi7sUq15Ct
- ip5cx5KtWKr6OpPMDyogKZH0kkl1Jnx2j2tpPPB0zNlkBafYZlkzyRNABgoCQCLsot9Z
- ica+Dm7YR71Ez+4kObn1J4HZwF/seP6dJkXb2Rl2wJijzXOQG/Mkhv3o4/vN1COGDK7s
- xf2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=WrouJzGcHY8QRNzZQeVbu6hnW7x/a3aQNdpCegTKo0E=;
- b=S2m+6f5ySf9ekLth5EAHJV8FQOEdOkAr/nZEez8gW4gHmNnc53Z/g/vnQc92ieG+Q8
- vtRsu5y9xHskpmhjpXzRU2m9UqT62KH5MdP93UIYp2cPc0sCCoP5ebHadmr//1Z21o1F
- xENdo7plGDyr+VzAS5LuWBhLTy1WgcG/pXGPax2OHOiTe3LrCOedQdZci2DPa8pvs9LA
- IylBm02u9RCCJ3F7j1jgvJr28DN3LusCs3GmheloDUTdUmYKrIOjemBSOfvOVDl4TCyN
- 8Cq6jrXTigZZE3VFLsvnZojZIQPeQDeRsAP8b4fSi4K++uwbQmbX+pypdcCWUTqN/ISR
- zpSg==
-X-Gm-Message-State: AOAM531ATTRsOalXiV3zPwUjDvne8RVS62QLvOT3UEfHHplp+VMWFToq
- NsBCuihyU9NRY4zOoPguV34MAQ==
-X-Google-Smtp-Source: ABdhPJyY8x6ICrm1v1+QGoboWRtyALCCT37TJKl0PKfgiTPrOdOGnsXZFEhaZT2GADT22ITw4VeiRA==
-X-Received: by 2002:a67:ef0a:0:b0:32d:4bb9:23f with SMTP id
- j10-20020a67ef0a000000b0032d4bb9023fmr6620059vsr.47.1652711206647; 
- Mon, 16 May 2022 07:26:46 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- h15-20020ac5cbcf000000b0034e6f1fd041sm1266011vkn.11.2022.05.16.07.26.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 16 May 2022 07:26:46 -0700 (PDT)
-Date: Mon, 16 May 2022 09:26:39 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>, Denis 'GNUtoo'
- Carikli <GNUtoo@cyberdimension.org>, John Lane <john@lane.uk.net>
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nqcoS-0004VY-3X
+ for grub-devel@gnu.org; Mon, 16 May 2022 11:39:12 -0400
+Received: from out2-smtp.messagingengine.com ([66.111.4.26]:33385)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nqcoN-0008Ka-Qw
+ for grub-devel@gnu.org; Mon, 16 May 2022 11:39:11 -0400
+Received: from compute5.internal (compute5.nyi.internal [10.202.2.45])
+ by mailout.nyi.internal (Postfix) with ESMTP id E556A5C01FE;
+ Mon, 16 May 2022 11:39:06 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute5.internal (MEProxy); Mon, 16 May 2022 11:39:06 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+ :content-type:date:date:from:from:in-reply-to:in-reply-to
+ :message-id:mime-version:references:reply-to:sender:subject
+ :subject:to:to; s=fm1; t=1652715546; x=1652801946; bh=pegfqaLq3N
+ obs1iyVicy/cp2OqgariurHK8OOT4N1Ao=; b=qyaA6GBqCnddqGZ497jScze3N3
+ wkLBG7TVaSdZi+0V8Iv7q6EjCmDcriwoWvMXNA9Xe6CrVRJR74t/xetKCnXhQLx7
+ UoRHG68eTQIRSr0OXAA2oukJJZmF/kBP9jx2Bvd/4wSqGZsKtc+XAoD/Gvlf42lO
+ fT9IUQtE7gqg1AHlFCogESpKMetNyeVfPL94pOEogQKTSv+QvpAjDEK0WtUiN9R7
+ 5vuq/HZ8Jw3XGQ6ulfBspBFSEEDrE9yEbnMgbXyfurduBnYTwmAyPGMqbEwykEkQ
+ b8Cb2NzCnFSQkF+t+spFtdVKXYWsrhfxoaINrKBKhLe66GNHJlt1OPNJ65ag==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-type:date:date:from:from
+ :in-reply-to:in-reply-to:message-id:mime-version:references
+ :reply-to:sender:subject:subject:to:to:x-me-proxy:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1652715546; x=
+ 1652801946; bh=pegfqaLq3Nobs1iyVicy/cp2OqgariurHK8OOT4N1Ao=; b=E
+ nGcsrH+SfOT9zKRUcYzQS+0WrL/vZP+/XApnRcwf9gX2zgApXLzzqwncFE1H8X5g
+ pNHlqFqObW0CwqFzwixbyFw3zIVAMo1sB/3i/1wa9Bwi+1/bm9gZQ7DKeGLPp74G
+ 4RuF9z8YSLzhqTwaaaUKf6pwWTuGvQvsSy3MT+h9qs+LKfa7GrMZpZ0pinyDqBAY
+ a31yswZ2JjfgG/KcGODAu/+T6vMthDKuBQ/Hq8oygKjtB+VBoEiQ4MwfM6Z9lSTt
+ j11bUUmxmeObzWs2XGAlqFMnbdNbmHwkMVkU3WBgw4dOc2efRldF90/6VBHW8yGf
+ ven9NPaky9CMLZPa0ZXUQ==
+X-ME-Sender: <xms:GnCCYuHgVWWAl-xeORDlEu3cCv5TGznx27kOYU3gvyJzdU42ttAhEw>
+ <xme:GnCCYvUB_QI_V2Vly_RVTHrfN3kxqSoOh-vqejbcPXzQs1o2ITP46zChvXs5Lbzvs
+ rbW5WBo_zpDetA6kQ>
+X-ME-Received: <xmr:GnCCYoJLuNAnEvBfq1xtAqoXFHbaQ5qYCh3QQ-vKZFkaSEYBV8j7vxlHnZuAGNmJ1xFNjEEno7KDMJsbxXo-K0heDwOvpn5kD7uTZVB_wVLtEoIlSxNb1hGI>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrheehgdeklecutefuodetggdotefrodftvf
+ curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
+ uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
+ fjughrpeffhffvvefukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
+ hnpeeukedtvedtffevleejtefgheehieegkeeluddvfeefgeehgfeltddtheejleffteen
+ ucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshesph
+ hkshdrihhm
+X-ME-Proxy: <xmx:GnCCYoFeCg8wgnZvli_9PvcAL7DTcFD159s0h1zxmVdi2sL7xJyn0Q>
+ <xmx:GnCCYkXngfHNBzSlGcZOYYGKD9nKW8zNqd92SsPDQEJLZTkmkBetUQ>
+ <xmx:GnCCYrMSmhTUCc0SlXeirajHTBkEGbZDJqeZk84y0f89FW3Rs_XJ8Q>
+ <xmx:GnCCYrT7ACBkxvgHxl3IOw0jz9ogy2C5_W_iv2bw8L1HKfK5eLbMdg>
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 16 May 2022 11:39:05 -0400 (EDT)
+Received: from localhost (xps [10.192.0.12])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id cfc6761c
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Mon, 16 May 2022 15:39:02 +0000 (UTC)
+Date: Mon, 16 May 2022 17:39:01 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
+ Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ John Lane <john@lane.uk.net>
 Subject: Re: [PATCH 2/3] cryptodisk: Add --header option to cryptomount to
  support detached headers
-Message-ID: <20220516092639.01aa7ce1@crass-HP-ZBook-15-G2>
-In-Reply-To: <YoEusxPz5/YUzLtQ@xps>
+Message-ID: <YoJwFe0NbuJ6+7bc@xps>
 References: <cover.1652242759.git.development@efficientek.com>
  <bf9594e9100192b9a436b7afc60284aa724ee9f5.1652242759.git.development@efficientek.com>
  <YoEusxPz5/YUzLtQ@xps>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ <20220516092639.01aa7ce1@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e33;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe33.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="9uMr63iEa1hlhPNu"
+Content-Disposition: inline
+In-Reply-To: <20220516092639.01aa7ce1@crass-HP-ZBook-15-G2>
+Received-SPF: pass client-ip=66.111.4.26; envelope-from=ps@pks.im;
+ helo=out2-smtp.messagingengine.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -83,278 +98,145 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 May 2022 14:26:51 -0000
+X-List-Received-Date: Mon, 16 May 2022 15:39:12 -0000
 
-On Sun, 15 May 2022 18:47:47 +0200
-Patrick Steinhardt <ps@pks.im> wrote:
 
-> On Tue, May 10, 2022 at 11:53:08PM -0500, Glenn Washburn wrote:
-> > Add a --header (short -H) option to cryptomount which takes a file argument.
-> > Using the improved read hook, setup a read hook on the source device which
-> > will read from the given header file during the scan and recovery cryptodisk
-> > backend functions. This makes supporting detached headers transparent to the
-> > backend, so long as the attached header is located at the start of the
-> > source disk. This is not the case for GELI volumes, which have the header at
-> > the end of the volume. So GELI will return an error if a detached header is
-> > specified.
-> > 
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/disk/cryptodisk.c | 68 ++++++++++++++++++++++++++++++++++++-
-> >  grub-core/disk/geli.c       |  4 +++
-> >  include/grub/cryptodisk.h   |  2 ++
-> >  include/grub/file.h         |  2 ++
-> >  4 files changed, 75 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> > index 19af4fa49..4307b723b 100644
-> > --- a/grub-core/disk/cryptodisk.c
-> > +++ b/grub-core/disk/cryptodisk.c
-> > @@ -45,9 +45,18 @@ static const struct grub_arg_option options[] =
-> >      {"key-file", 'k', 0, N_("Key file"), 0, ARG_TYPE_STRING},
-> >      {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
-> >      {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
-> > +    {"header", 'H', 0, N_("Read header from file"), 0, ARG_TYPE_STRING},
-> >      {0, 0, 0, 0, 0, 0}
-> >    };
-> >  
-> > +struct cryptodisk_read_hook_ctx
-> > +{
-> > +  grub_disk_read_hook_t prev_read_hook;
-> > +  void *prev_read_hook_data;
-> > +  grub_file_t hdr_file;
-> > +};
-> > +typedef struct cryptodisk_read_hook_ctx *cryptodisk_read_hook_ctx_t;
-> > +
-> >  /* Our irreducible polynom is x^128+x^7+x^2+x+1. Lowest byte of it is:  */
-> >  #define GF_POLYNOM 0x87
-> >  static inline int GF_PER_SECTOR (const struct grub_cryptodisk *dev)
-> > @@ -993,6 +1002,31 @@ cryptodisk_close (grub_cryptodisk_t dev)
-> >    grub_free (dev);
-> >  }
-> >  
-> > +static grub_err_t
-> > +cryptodisk_read_hook (grub_disk_addr_t sector, unsigned offset,
-> > +		      unsigned length, char *buf, void *data)
-> > +{
-> > +  grub_err_t ret = GRUB_ERR_NONE;
-> > +  cryptodisk_read_hook_ctx_t ctx = data;
-> > +
-> > +  if (ctx->hdr_file == NULL)
-> > +    return GRUB_ERR_NONE;
-> 
-> If you intend to keep support for `prev_read_hook`, then this case
-> should likely also execute it, shouldn't it?
+--9uMr63iEa1hlhPNu
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-This is a good point. I'm going to get rid of the prev_read_hook.
+On Mon, May 16, 2022 at 09:26:39AM -0500, Glenn Washburn wrote:
+> On Sun, 15 May 2022 18:47:47 +0200
+> Patrick Steinhardt <ps@pks.im> wrote:
+>=20
+> > On Tue, May 10, 2022 at 11:53:08PM -0500, Glenn Washburn wrote:
+[snip]
+> > > +      source->read_hook =3D cryptodisk_read_hook;
+> > > +      source->read_hook_data =3D (void *) &read_hook_data;
+> > > +    }
+> > > +
+> > >    FOR_CRYPTODISK_DEVS (cr)
+> > >    {
+> > >      dev =3D cr->scan (source, cargs);
+> > > @@ -1058,6 +1107,11 @@ grub_cryptodisk_scan_device_real (const char *=
+name,
+> > >    dev =3D NULL;
+> > > =20
+> > >   cleanup:
+> > > +  if (read_hook_data.prev_read_hook !=3D NULL)
+> > > +    {
+> > > +      source->read_hook =3D read_hook_data.prev_read_hook;
+> > > +      source->read_hook_data =3D read_hook_data.prev_read_hook_data;
+> > > +    }
+> >=20
+> > So let me check whether I get this right. We're iterating through all c=
+ryptodev
+> > devices of the current source disk. In case we are told to use a detach=
+ed header
+> > we now just set a read callback function that replaces whatever we did =
+read with
+> > the contents of the detached header. I think that this code could defin=
+itely use
+> > some comments to explain what the idea behind this is to clarify it a b=
+it for
+> > future readers.
+>=20
+> Yes, in my words, I'd say: we're iterating through the registered
+> cryptodisk device backends, checking if a certain source disk can be
+> opened by that backend (ie scan returns non-NULL). If we've been given
+> a detached header to use, we set a read hook, which will redirect any
+> reads on the source disk to a read from the header file at the same
+> offset as it would've been to the source disk. Its an artifact of the
+> disk read hook mechanism that the source disk will be read from and
+> then the read data will be overwritten by the read hook with the read
+> data from the header file. I'm not sure this need be documented. Do you
+> think so?
 
-> Furthermore, should we return an error in case `hdr_file == NULL`? The only
-> function that sets this up sets a header file, and it doesn't make a lot of
-> sense to have the hook set up without one.
+It would likely help reading the code when you ain't got the original
+context of the commit.
 
-This is a good idea. I wasn't thinking of hdr_file == NULL as being an
-error condition, but you're right. I think from a users debugging
-perspective it would be nice to add in a grub_dprintf so we have an
-idea that the problem occured here and not somewhere else in the read
-processing.
+> I agree some comments would be good. Where would've you liked to see
+> comments when you were reading this and what do you think would be
+> helpful? Since I'm removing the prev_read_data code, no need to comment
+> that. I'm thinking above the cryptodisk_read_hook definition with
+> something like: "This read hook is used read a detached header file of
+> a cryptodisk device instead of reading the header from the device.
+> Currently, it can only be used when the header is located at the start
+> of the volume, as is the case for LUKS1 and LUKS2, but not GELI."
 
-> > +  if (grub_file_seek (ctx->hdr_file,
-> > +		      (sector * GRUB_DISK_SECTOR_SIZE) + offset)
-> > +      == (grub_off_t) -1)
-> > +    return grub_errno;
-> > +
-> > +  if (grub_file_read (ctx->hdr_file, buf, length) != (grub_ssize_t) length)
-> > +    return grub_errno;
+What took me longest to figure out was the lifetime of the hook. I was
+confused that it wasn't unset after we return, which is fine in case we
+know that the caller would destroy the disk anyway. But it's not
+obvious, and for code hygiene I'd in fact change that assumption so that
+any future changes don't break that assumption.
 
-Thinking about this again, I realized that in the case that the header
-file is too small, grub_file_read() could return here, but
-grub_errno == GRUB_ERR_NONE, which doesn't properly propagate an error
-condition. I don't like occluding the real error either, so I'll set
-grub_errno only if its not already set.
+Furthermore, I was confused at first that the hook is invoked multiple
+times and how that can in fact work. Until I realized that it is fine
+for the hook to be called as many times as we want to, as long as every
+single read really only reads in the area where we expect the header to
+be.
 
-> > +
-> > +  if (ctx->prev_read_hook != NULL)
-> > +    ret = ctx->prev_read_hook(sector, offset, length, buf,
-> > +			      ctx->prev_read_hook_data);
-> > +
-> > +  return ret;
-> > +}
-> > +
-> >  static grub_cryptodisk_t
-> >  grub_cryptodisk_scan_device_real (const char *name,
-> >  				  grub_disk_t source,
-> > @@ -1001,6 +1035,7 @@ grub_cryptodisk_scan_device_real (const char *name,
-> >    grub_err_t ret = GRUB_ERR_NONE;
-> >    grub_cryptodisk_t dev;
-> >    grub_cryptodisk_dev_t cr;
-> > +  struct cryptodisk_read_hook_ctx read_hook_data = {0};
-> >    int askpass = 0;
-> >    char *part = NULL;
-> >  
-> > @@ -1009,6 +1044,20 @@ grub_cryptodisk_scan_device_real (const char *name,
-> >    if (dev)
-> >      return dev;
-> >  
-> > +  if (cargs->hdr_file != NULL)
-> > +    {
-> > +      read_hook_data.hdr_file = cargs->hdr_file;
-> > +
-> > +      if (source->read_hook != NULL)
-> > +	{
-> > +	  read_hook_data.prev_read_hook = source->read_hook;
-> > +	  read_hook_data.prev_read_hook_data = source->read_hook_data;
-> > +	}
-> 
-> This part wouldn't need to be conditional. If it was `NULL` before, then
-> the `prev_read_hook` would be `NULL` anyway even without this condition,
-> rendering it essentially pointless.
+I think this loop here would also be the best location to document on a
+comparatively high level what the hook does, what the basic assumption
+is, and how the called functions are impacted. If we continue to not
+reset the hook, then we should also document why so that the reader
+doesn't have to figure it out by themself.
 
-I was thinking it might save a memory write, but yeah not necessary.
+> > It took me some thinking, but ultimately this does seem to do the right=
+ thing.
+> > And as you said, it's nice in that the actual backends don't need any c=
+hanges at
+> > all.
+> >=20
+> > It seems to me like we're not unsetting the hook on the source disk aft=
+er this
+> > function return though. We do conditionally restore the previous read h=
+ook, but
+> > in case there was none we don't do anything. It's likely not a good ide=
+a to leak
+> > the hook to outside callers given that the disk will now essentially be=
+ backed
+> > by the file.
+>=20
+> Yes, this is an inconsistency. I didn't unset the hook because the
+> source disk is closed right away in both callers of
+> grub_cryptodisk_scan_device_real. But then it doesn't make sense to do
+> the prev_read_hook because the disk has just been opened (if we assume
+> that opening a disk doesn't set any hooks). So I'm removing that code.
+>=20
+> Glenn
 
-> > +      source->read_hook = cryptodisk_read_hook;
-> > +      source->read_hook_data = (void *) &read_hook_data;
-> > +    }
-> > +
-> >    FOR_CRYPTODISK_DEVS (cr)
-> >    {
-> >      dev = cr->scan (source, cargs);
-> > @@ -1058,6 +1107,11 @@ grub_cryptodisk_scan_device_real (const char *name,
-> >    dev = NULL;
-> >  
-> >   cleanup:
-> > +  if (read_hook_data.prev_read_hook != NULL)
-> > +    {
-> > +      source->read_hook = read_hook_data.prev_read_hook;
-> > +      source->read_hook_data = read_hook_data.prev_read_hook_data;
-> > +    }
-> 
-> So let me check whether I get this right. We're iterating through all cryptodev
-> devices of the current source disk. In case we are told to use a detached header
-> we now just set a read callback function that replaces whatever we did read with
-> the contents of the detached header. I think that this code could definitely use
-> some comments to explain what the idea behind this is to clarify it a bit for
-> future readers.
+Fair enough. As stated above, this is not at all obvious though when
+only reading this function. So I'd either just unset it so that the
+reader is satisfied and not left wondering why we don't. Or explain why
+we don't need to reset it.
 
-Yes, in my words, I'd say: we're iterating through the registered
-cryptodisk device backends, checking if a certain source disk can be
-opened by that backend (ie scan returns non-NULL). If we've been given
-a detached header to use, we set a read hook, which will redirect any
-reads on the source disk to a read from the header file at the same
-offset as it would've been to the source disk. Its an artifact of the
-disk read hook mechanism that the source disk will be read from and
-then the read data will be overwritten by the read hook with the read
-data from the header file. I'm not sure this need be documented. Do you
-think so?
+Personally, I'd lean towards just resetting the hook because it feels
+tidier to me. Even if the caller changes we wouldn't leak the hook in
+any way.
 
-I agree some comments would be good. Where would've you liked to see
-comments when you were reading this and what do you think would be
-helpful? Since I'm removing the prev_read_data code, no need to comment
-that. I'm thinking above the cryptodisk_read_hook definition with
-something like: "This read hook is used read a detached header file of
-a cryptodisk device instead of reading the header from the device.
-Currently, it can only be used when the header is located at the start
-of the volume, as is the case for LUKS1 and LUKS2, but not GELI."
+Patrick
 
-> It took me some thinking, but ultimately this does seem to do the right thing.
-> And as you said, it's nice in that the actual backends don't need any changes at
-> all.
-> 
-> It seems to me like we're not unsetting the hook on the source disk after this
-> function return though. We do conditionally restore the previous read hook, but
-> in case there was none we don't do anything. It's likely not a good idea to leak
-> the hook to outside callers given that the disk will now essentially be backed
-> by the file.
+--9uMr63iEa1hlhPNu
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Yes, this is an inconsistency. I didn't unset the hook because the
-source disk is closed right away in both callers of
-grub_cryptodisk_scan_device_real. But then it doesn't make sense to do
-the prev_read_hook because the disk has just been opened (if we assume
-that opening a disk doesn't set any hooks). So I'm removing that code.
+-----BEGIN PGP SIGNATURE-----
 
-Glenn
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmKCcBQACgkQVbJhu7ck
+PpTXNQ//Q+0nb1rhlX4fio08DK9WE5QdiQUyFn4y9CDbgEM/G90ZDz9KJGmklnuZ
+zOFT4YRKWyl0hZ9OghKkrR33i6SU1f11ywOsgDTsj1ec4HAEXhyPOdGsUuGeWjR8
+OmzDIDTE7MV0oGW/+KY6N/xPVp1gZRhz+UhOxDfokYYwS5rOSPAtkCWYofqm+thi
+x6IvhRNDCy13CvmpxlSJWPpzxSJfuDsfglQB9OBduEnHmG+BwU+IkmgF7ul51YSN
+7hI5IEAiWUopycEErAI2vCONwZVTWOop9sOVa+983n6XcmjObiLrCMpwvYpXfIqZ
+DBDqcbaTmGi3FxkT0cJTosR3Dd6boeU1jTB1I5nBJokyIvl7tq4qhq5pBv0amIv7
+qXMU527MuaFizC+QrefAKSBc/c6bPoxcFtFHXU+084Bd2KhGKpFhwW1bQ1Qptexp
+pzgSSVdTFaVllvXs8O81r++hLFOpFgrP2Is78XgC+nR5/yQxHL4FxsNuNSpmM4PX
+RIfnhD56X8RFfOLZKRQ53Eyhmw/z7glRgynRTvRBL0yYMmGuTOW31/38LxlRPqrV
+QERaPWZmUUBv1NJOElUUbeZj6sy8/f3U/W1qytKWocqrH8DZDNaubHFjxl3rTbec
+sqvCaZzhEgIpvMfwgXa5N2cYjO4Lz4UkNdQE4fsa9OZh+hFDL9E=
+=Mihb
+-----END PGP SIGNATURE-----
 
-> Patrick
-> 
-> >    if (askpass)
-> >      {
-> >        cargs->key_len = 0;
-> > @@ -1254,6 +1308,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-> >  	return grub_error (GRUB_ERR_FILE_READ_ERROR, (N_("reading key file")));
-> >      }
-> >  
-> > +  if (state[7].set) /* header */
-> > +    {
-> > +      if (state[0].set)
-> > +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > +			   N_("cannot use UUID lookup with detached header"));
-> > +
-> > +      cargs.hdr_file = grub_file_open (state[7].arg,
-> > +			    GRUB_FILE_TYPE_CRYPTODISK_DETACHED_HEADER);
-> > +      if (cargs.hdr_file == NULL)
-> > +	return grub_errno;
-> > +    }
-> > +
-> >    if (state[0].set) /* uuid */
-> >      {
-> >        int found_uuid;
-> > @@ -1467,7 +1533,7 @@ GRUB_MOD_INIT (cryptodisk)
-> >    grub_disk_dev_register (&grub_cryptodisk_dev);
-> >    cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
-> >  			      N_("[ [-p password] | [-k keyfile"
-> > -				 " [-O keyoffset] [-S keysize] ] ]"
-> > +				 " [-O keyoffset] [-S keysize] ] ] [-H file]"
-> >  				 " <SOURCE|-u UUID|-a|-b>"),
-> >  			      N_("Mount a crypto device."), options);
-> >    grub_procfs_register ("luks_script", &luks_script);
-> > diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-> > index 91eb10122..b3c9bbd80 100644
-> > --- a/grub-core/disk/geli.c
-> > +++ b/grub-core/disk/geli.c
-> > @@ -252,6 +252,10 @@ geli_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >    grub_disk_addr_t sector;
-> >    grub_err_t err;
-> >  
-> > +  /* Detached headers are not implemented yet */
-> > +  if (cargs->hdr_file != NULL)
-> > +    return NULL;
-> > +
-> >    if (2 * GRUB_MD_SHA256->mdlen + 1 > GRUB_CRYPTODISK_MAX_UUID_LENGTH)
-> >      return NULL;
-> >  
-> > diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-> > index 467065f00..d94df68b6 100644
-> > --- a/include/grub/cryptodisk.h
-> > +++ b/include/grub/cryptodisk.h
-> > @@ -20,6 +20,7 @@
-> >  #define GRUB_CRYPTODISK_HEADER	1
-> >  
-> >  #include <grub/disk.h>
-> > +#include <grub/file.h>
-> >  #include <grub/crypto.h>
-> >  #include <grub/list.h>
-> >  #ifdef GRUB_UTIL
-> > @@ -79,6 +80,7 @@ struct grub_cryptomount_args
-> >    grub_uint8_t *key_data;
-> >    /* recover_key: Length of key_data */
-> >    grub_size_t key_len;
-> > +  grub_file_t hdr_file;
-> >  };
-> >  typedef struct grub_cryptomount_args *grub_cryptomount_args_t;
-> >  
-> > diff --git a/include/grub/file.h b/include/grub/file.h
-> > index d53ee8edd..43b47bff5 100644
-> > --- a/include/grub/file.h
-> > +++ b/include/grub/file.h
-> > @@ -92,6 +92,8 @@ enum grub_file_type
-> >      GRUB_FILE_TYPE_ZFS_ENCRYPTION_KEY,
-> >      /* File holding the encryption key */
-> >      GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY,
-> > +    /* File holding the encryption metadata header */
-> > +    GRUB_FILE_TYPE_CRYPTODISK_DETACHED_HEADER,
-> >      /* File we open n grub-fstest.  */
-> >      GRUB_FILE_TYPE_FSTEST,
-> >      /* File we open n grub-mount.  */
-> > -- 
-> > 2.34.1
-> > 
+--9uMr63iEa1hlhPNu--
 
