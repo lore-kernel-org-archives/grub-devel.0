@@ -1,87 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nqHS0-0000RL-Th
-	for mharc-grub-devel@gnu.org; Sun, 15 May 2022 12:50:36 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56888)
+	id 1nqZjp-0000DB-1P
+	for mharc-grub-devel@gnu.org; Mon, 16 May 2022 08:22:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41966)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nqHS0-0000QH-2r
- for grub-devel@gnu.org; Sun, 15 May 2022 12:50:36 -0400
-Received: from wout3-smtp.messagingengine.com ([64.147.123.19]:55699)
+ (Exim 4.90_1) (envelope-from <stefan@agner.ch>) id 1nqZjn-0008WP-12
+ for grub-devel@gnu.org; Mon, 16 May 2022 08:22:11 -0400
+Received: from mail.kmu-office.ch ([2a02:418:6a02::a2]:47044)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nqHRy-0002tf-9p
- for grub-devel@gnu.org; Sun, 15 May 2022 12:50:35 -0400
-Received: from compute5.internal (compute5.nyi.internal [10.202.2.45])
- by mailout.west.internal (Postfix) with ESMTP id B564A320085B;
- Sun, 15 May 2022 12:50:32 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute5.internal (MEProxy); Sun, 15 May 2022 12:50:33 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
- :content-type:date:date:from:from:in-reply-to:in-reply-to
- :message-id:mime-version:references:reply-to:sender:subject
- :subject:to:to; s=fm1; t=1652633432; x=1652719832; bh=zvFdmrhC/M
- g3KIMA6lcZkzP1LPb8f5CPdV2vLfjnf5Y=; b=o1AUT2bJqxLckLxedeOZTqQoPA
- 5hbnn8TvbsqHXLfPb+YfjvSZ2t54Fz6fDRW6CCGu+pyBhqAKzuir5GnDfQCPqf0J
- FIn5XLBy+VjqjhNQN8/0k9T/btTA9DoNRgEevEfMIhsX+gyQof5Rd8lqok5qxpoG
- wqzjElgAFEe+RlHBhYLzM5PA+dXuR2OinvpOrM2C/M24YHjHDVdSdYiUlyw0SftM
- IP6kP58dXRxxX9uQKW9JjZpv7QK6Q+DFgutoggxCpCJi7Ut31d6osCSq0zmYCbDk
- iUvNJr/51pyEYmJRT2Bv+GcGHmRJFsBRSMPIwTgcUbknvKb6miatT2alibtA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-type:date:date:from:from
- :in-reply-to:in-reply-to:message-id:mime-version:references
- :reply-to:sender:subject:subject:to:to:x-me-proxy:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1652633432; x=
- 1652719832; bh=zvFdmrhC/Mg3KIMA6lcZkzP1LPb8f5CPdV2vLfjnf5Y=; b=D
- NYKvU00Z7zCw8bz22wBmHORvp2yeOl3OaW6QZhy8jXeiCx+Ag4H2lvbqOL8neADK
- WGmW5SCYhJFDVegXTUWD5NzsWkFuyR1boYQxNJbv7aaXoj5kWQnk0M5esRhhC3Xp
- ckPtUFiQSJTm2b8p+7IrDWPSqsREXbXWYoC0OL5+A5kUWsYg17bH3o5affmAL6nC
- Wn4LcSCTmFEIzqBpdV5ZfTt+p3ZUjAPjyk9eEGWw4uAR9tlp4guPOQAenVDRP/CK
- Q8uhwHmkNlhQbyy/NfC2j/pLer9gse6W2N9icJxW0hPeFic4TWUFzNt1S9jZmSr9
- 1qqhOSZkM4LO8OxFBPtqw==
-X-ME-Sender: <xms:Vy-BYvN1e-KU1_IKDbpU0S7QQ99ITw-BaYO3e0WyuZ8mRXSoKxf_Og>
- <xme:Vy-BYp-mgxhBjHPlVHoQIlRAIhHxGEBU7SEbv3dZVAP0KtEFyAJ5Xd7M46MdaVOnK
- 5Z7aowMdUPRqNJXdg>
-X-ME-Received: <xmr:Vy-BYuQjtSvgr0vXFlZILkYKlwEG-GBUUBHm3W_f8GhJDUMdDYLnIs_pWK11M4_46fKgpY2c1JsNFGhvq4IIBXlM6jaffEN3JLwFBu6ntO5e8ECY0rNXSw>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrheefgddutdegucetufdoteggodetrfdotf
- fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvfevuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
- ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
- hrnhepueektdevtdffveeljeetgfehheeigeekleduvdeffeeghefgledttdehjeelffet
- necuvehluhhsthgvrhfuihiivgepudenucfrrghrrghmpehmrghilhhfrhhomhepphhsse
- hpkhhsrdhimh
-X-ME-Proxy: <xmx:WC-BYjuMcm26QPoJlMkfCWxUcuaQIHS_Ot6I_Ovnb577tS_CFYIRWg>
- <xmx:WC-BYnd7ajBPGVDtvlsTixT9hYH8KgXN2OM6O7t9oWm_bJr4QS6EeQ>
- <xmx:WC-BYv0X3sxOI6PygnRGuvWa-xXdTFsG3kSjuGdOodP5iTMDIqJS0g>
- <xmx:WC-BYj6gwNnl3IA0dLpJBNV86xt7CYKvVHSCXjVROl7s7_WziiPgWA>
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 15 May 2022 12:50:31 -0400 (EDT)
-Received: from localhost (xps [10.192.0.12])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id da109c03
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 15 May 2022 16:50:30 +0000 (UTC)
-Date: Sun, 15 May 2022 18:50:29 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org,
- Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
- John Lane <john@lane.uk.net>
-Subject: Re: [PATCH 0/3] Cryptomount detached headers
-Message-ID: <YoEvVSK6ivqfQcer@xps>
-References: <cover.1652242759.git.development@efficientek.com>
- <20220513112412.5y2mhhmt3mmjpj57@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <stefan@agner.ch>) id 1nqZjk-0006fM-6d
+ for grub-devel@gnu.org; Mon, 16 May 2022 08:22:10 -0400
+Received: from webmail.kmu-office.ch (unknown [IPv6:2a02:418:6a02::a3])
+ by mail.kmu-office.ch (Postfix) with ESMTPSA id 99AF25C0081;
+ Mon, 16 May 2022 14:22:04 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=agner.ch; s=dkim;
+ t=1652703724;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=uzGmrnfqkIzjvuDHZGbutDJfcJtLTt5RLPtXhNlz3Oo=;
+ b=x6NO3Tq7JFdooBGgwMXSUNcfXwODDW6TnqGiF1QAxk4Ls/6qrAm+EnALSsaEtiR7RnvO87
+ Wh/H2R0nB3D0gCMI/YCS1VnvRgFqu+LnpuPyewo0JKWYouB+wvRPgmcSFXSWd5EKM7IIw1
+ BSOI3xf0CpRGQdADtU9J42emlsWeHpQ=
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="85y38Ue8yE1U7XhQ"
-Content-Disposition: inline
-In-Reply-To: <20220513112412.5y2mhhmt3mmjpj57@tomti.i.net-space.pl>
-Received-SPF: pass client-ip=64.147.123.19; envelope-from=ps@pks.im;
- helo=wout3-smtp.messagingengine.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Date: Mon, 16 May 2022 14:22:04 +0200
+From: Stefan Agner <stefan@agner.ch>
+To: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Cc: leif@nuviainc.com, grub-devel@gnu.org
+Subject: Re: [PATCH v2] efidisk: pass buffers with higher alignment
+In-Reply-To: <fdc9357212df40772d4b3d453f1f56d1@agner.ch>
+References: <af22b6a914c4aba9cce1e2d210804fcebd6d28e6.1652212718.git.stefan@agner.ch>
+ <14a949fc-a96e-852c-a93f-2e84daf9dbab@gmx.de>
+ <fdc9357212df40772d4b3d453f1f56d1@agner.ch>
+User-Agent: Roundcube Webmail/1.4.9
+Message-ID: <3138bd6d0e49e418b25ecbe9c5bd79f3@agner.ch>
+X-Sender: stefan@agner.ch
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2a02:418:6a02::a2; envelope-from=stefan@agner.ch;
+ helo=mail.kmu-office.ch
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -94,103 +57,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 May 2022 16:50:36 -0000
+X-List-Received-Date: Mon, 16 May 2022 12:22:11 -0000
 
+Hi Heinrich,
 
---85y38Ue8yE1U7XhQ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 2022-05-10 22:40, Stefan Agner wrote:
+> On 2022-05-10 22:26, Heinrich Schuchardt wrote:
+>> On 5/10/22 21:59, Stefan Agner wrote:
+>>> Despite the UEFI specification saying "the requirement is that the
+>>> start address of a buffer must be evenly divisible by IoAlign with
+>>> no remainder.", it seems that a higher alignment requirement is
+>>> neecssary on some system (e.g. a Intel NUC system with NVMe SSD).
+>>> That particular system has IoAlign set to 2, and sometimes returns
+>>> status 7 when buffers with alignment of 2 are passed. Things seem
+>>> to work fine with buffers aligned to 4 bytes.
+>>>
+>>> It seems that some system interpret IoAlign > 1 to mean 2 ^ IoAlign.
+>>> There is also such a hint in an example printed in the Driver Writer's
+>>> Guide:
+>>> ScsiPassThruMode.IoAlign = 2; // Data must be alligned on 4-byte boundary
+>>>
+>>> However, some systems (e.g. U-Boot and some drivers in EDK II) do follow
+>>> the UEFI specification.
+>>>
+>>> Work around by using an alignment of at least 512 bytes in case
+>>> alignment is requested. Also make sure that IoAlign is still respected
+>>> as per UEFI specification if a higher alignment than block size is
+>>> requested.
+>>>
+>>> Note: The problem has only noticed with compressed squashfs. It seems
+>>> that ext4 (and presumably other file system drivers) pass buffers with
+>>> a higher alignment already.
+>>>
+>>> Signed-off-by: Stefan Agner <stefan@agner.ch>
+>>> ---
+>>>   grub-core/disk/efi/efidisk.c | 18 ++++++++++++++++--
+>>>   1 file changed, 16 insertions(+), 2 deletions(-)
+>>>
+>>> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+>>> index 562543b35..dec4e2e8f 100644
+>>> --- a/grub-core/disk/efi/efidisk.c
+>>> +++ b/grub-core/disk/efi/efidisk.c
+>>> @@ -553,8 +553,22 @@ grub_efidisk_readwrite (struct grub_disk *disk, grub_disk_addr_t sector,
+>>>     d = disk->data;
+>>>     bio = d->block_io;
+>>>
+>>> -  /* Set alignment to 1 if 0 specified */
+>>> -  io_align = bio->media->io_align ? bio->media->io_align : 1;
+>>> +  /*
+>>> +   * If IoAlign is > 1, it should represent the required alignment. However,
+>>> +   * some UEFI implementation on Intel NUC systems seem to use IoAlign=2 but
+>>> +   * require 2^IoAlign.
+>>> +   * Make sure to align to at least block size if IO alignment is required.
+>>> +   */
+>>> +  if (bio->media->io_align > 1)
+>>> +    {
+>>> +      if (bio->media->io_align < bio->media->block_size)
+>>
+>> block_size is not required to be a power of two (though it typically
+>> is). But io_align should be a power of two. So here some logic is
+>> missing. E.g.
+>>
+>> if (bio->media->io_align < bio->media->block_size &&
+>>     !(bio->media->block_size & (bio->media->block_size - 1))
+>>
+>> Or simply use a fixed value 512 as lower limit.
+> 
+> This code in grub_efidisk_open should take care of that:
+> 
+>   if (m->block_size & (m->block_size - 1) || !m->block_size)
+>     return grub_error (GRUB_ERR_IO, "invalid sector size %d",
+> 		       m->block_size);
 
-On Fri, May 13, 2022 at 01:24:12PM +0200, Daniel Kiper wrote:
-> On Tue, May 10, 2022 at 11:53:06PM -0500, Glenn Washburn wrote:
-> > This patch series is, I believe, a better approach to supporting detach=
-ed
-> > headers for cryptomount and backends. This series will probably not app=
-ly
-> > cleanly without the changes from the recent series entitled "[PATCH 0/4]
-> > Cryptomount keyfile support". But its only because they touch code in t=
-he
-> > same vicinity, not because there's any real dependency.
-> >
-> > Conceptually the approach is different than the previous detach header
-> > series because this one uses the disk objects read hook to hook reads to
-> > the disk in scan() and recover_key() such that if there is an associated
-> > header file, the hook will cause the read to return data from the header
-> > file instead of from the source disk.
-> >
-> > For this the read hook implementation needed to be upgaded because prior
-> > it didn't get the read buffer sent from the read caller and so could not
-> > modify its contents. Patch #1 updates the hook accordingly and all inst=
-ances
-> > of its use, but doesn't functionally change how GRUB operates.
-> >
-> > The second patch adds the header option to cryptomount and the read hook
-> > to the source disk during the scan() and recover_key() stages. It takes
-> > care of the case where there is already a previous read hook on the sou=
-rce
-> > device and will call that read hook after modifying the read buffer. I =
-don't
-> > believe this is strictly necessary currently because I don't think there
-> > ever is a read hook already set since the disk was just created with a
-> > grub_disk_open(). I'm not opposed to getting rid of this code. The one
-> > benefit I see if a bit of future proofing.
->=20
-> I would get rid of this code. The first question which comes to my mind
-> is: which hook has to process the data first? If we do not know potential
-> users of that "multi-hook" feature I would not introduce it to not
-> create a feeling the hook interface is well defined. So, at this point
-> I would suggest to stick with one hook only.
->=20
-> > The benefit of this approach is its simpler/less code and does not requ=
-ire
-> > the modification of backends, except to potentially cause a failure in
-> > scan() if the backend doesn't support the current implementation of det=
-ached
-> > headers, as with the GELI backend. This implementation requires that the
-> > crypto volume header reside at the beginning of the volume. GELI has its
-> > header at the end, which is why it can not currently be supported. In
-> > theory, GELI could be supported if extra assumptions about its source
-> > access pattern during scan() and recovery_key() were made. I don't use =
-GELI,
-> > no one seems to be asking for GELI detached headers, and I don't think =
-that
-> > GELI even support detached headers with the official tools. So for me, =
-not
-> > supporting crypto volumes with headers at the end of the disk is not a =
-big
-> > deal.
->=20
-> I am OK with the idea though I would like to hear Patrick's opinion here.
->=20
-> Daniel
+Do you agree with the patch as its stands?
 
-It's rather intimate with how the backends are working right now, but
-has the big advantage that it's backend-agnostic except for GELI. I feel
-like the code warrants some more comments to explain what the underlying
-idea is, but overall I like it.
+I do have to return a test system which showed the issue. If more
+changes are required I'd like to get them still tested as long as I have
+access to it.
 
-Patrick
+--
+Stefan
 
---85y38Ue8yE1U7XhQ
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmKBL1QACgkQVbJhu7ck
-PpQTWg//ZemDaHwTdczdYl26uMAS1sza1DEOSEAfOtysy8avnZGJdDrJfa0ytCNb
-57i3OQcN0bDFdWzKTUdiaYAlEzBuKstECu2hVAgqRB1ECIbgErl1MATWGc3zherL
-hg4D1cSN3FcrI/LDw/pGoIbWpvBRiCdIhMs55aSWVoX1Ry/tWEExWv7ZYRV0cIWc
-JJQeRDxge9bzr87+dNFpzElIi3RVjopgcvt+JZnVtJPcn7shjTuDt4545+VDYykB
-zE0DFNlPXJUfDICq4SfZPtuQRVDnZXo5fNkY+sb5QdlMqfr0byZ7InndAMHoeugn
-pegJiySDfPQNWor0SvTOg+LuPP4JetmLenec9ifbw+U7jcaP1QjClfL/SW891KjO
-lfJyyHwvdQVbIti8QlymwnfZfJOEw6aAHWo3Zdh2OPpDr4jrm7PVxaL9s6VcBYc5
-RNBB8gyXtCnWaiWs93OXzUMgNmN5dcDUX59Dq18w7F957ZgW35P0DitHaa0pgAOQ
-9uLypjJIIb/R3Cw+WhbwOESotLLGZInARlRlPqpXj16vlKvkAmrIh504MHAQxjcL
-kRBJ+zbPg9ACN3dXCqS2LO+vRGS6pQGqY2LBdKwXfSF1nS6tg+1ldDrETEvy98RN
-9Ce4GgVWN/uY98YxzLJlbc702h8iOIv0m7QVrYXHEe92O3QmCRU=
-=Kw+7
------END PGP SIGNATURE-----
-
---85y38Ue8yE1U7XhQ--
+> 
+> --
+> Stefan
+> 
+>>
+>> Best regards
+>>
+>> Heinrich
+>>
+>>> +        io_align = bio->media->block_size;
+>>> +      else
+>>> +        io_align = bio->media->io_align;
+>>> +    }
+>>> +  else
+>>> +    io_align = 1;
+>>> +
+>>>     num_bytes = size << disk->log_sector_size;
+>>>
+>>>     if ((grub_addr_t) buf & (io_align - 1))
 
