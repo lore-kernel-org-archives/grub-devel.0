@@ -1,34 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nqyXb-0006oe-AH
-	for mharc-grub-devel@gnu.org; Tue, 17 May 2022 10:51:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60454)
+	id 1nqynr-0007MV-As
+	for mharc-grub-devel@gnu.org; Tue, 17 May 2022 11:08:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36696)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nqyXY-0006nH-Vj
- for grub-devel@gnu.org; Tue, 17 May 2022 10:51:14 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:33550)
+ id 1nqyno-0007JF-Qe
+ for grub-devel@gnu.org; Tue, 17 May 2022 11:08:00 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:33566)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nqyXX-000401-E3
- for grub-devel@gnu.org; Tue, 17 May 2022 10:51:12 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:51334 "EHLO
+ id 1nqynm-0006QE-FN
+ for grub-devel@gnu.org; Tue, 17 May 2022 11:08:00 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:51344 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2126244AbiEQOvH (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 17 May 2022 16:51:07 +0200
+ id S2111785AbiEQPHw (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 17 May 2022 17:07:52 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 17 May 2022 16:51:04 +0200
+Date: Tue, 17 May 2022 17:07:49 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] net: Fix incorrect condition for calling
- grub_net_tcp_retransmit()
-Message-ID: <20220517145104.4l2g6r5wcm63xkrv@tomti.i.net-space.pl>
-References: <20220512024401.3206077-1-development@efficientek.com>
+To: Stefan Agner <stefan@agner.ch>
+Cc: Heinrich Schuchardt <xypron.glpk@gmx.de>, leif@nuviainc.com,
+ grub-devel@gnu.org
+Subject: Re: [PATCH v2] efidisk: pass buffers with higher alignment
+Message-ID: <20220517150749.fwgjjzi4zexonede@tomti.i.net-space.pl>
+References: <af22b6a914c4aba9cce1e2d210804fcebd6d28e6.1652212718.git.stefan@agner.ch>
+ <14a949fc-a96e-852c-a93f-2e84daf9dbab@gmx.de>
+ <fdc9357212df40772d4b3d453f1f56d1@agner.ch>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220512024401.3206077-1-development@efficientek.com>
+In-Reply-To: <fdc9357212df40772d4b3d453f1f56d1@agner.ch>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,20 +51,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 May 2022 14:51:14 -0000
+X-List-Received-Date: Tue, 17 May 2022 15:08:01 -0000
 
-On Wed, May 11, 2022 at 09:44:01PM -0500, Glenn Washburn wrote:
-> The commit 848724273e4 (net/net: Avoid unnecessary calls to
-> grub_net_tcp_retransmit()) needs to have its condition inverted to avoid
-> unnecessary calls to grub_net_tcp_retransmit(). As it is, it creates many
-> unnecessary calls and does not call grub_net_tcp_retransmit() when needed.
-> The call to grub_net_tcp_retransmit() should only be made when
-> grub_net_cards does _not_ equal NULL, meaning that there are potentially
-> network cards that need tcp retransmission.
+On Tue, May 10, 2022 at 10:40:15PM +0200, Stefan Agner wrote:
+> On 2022-05-10 22:26, Heinrich Schuchardt wrote:
+> > On 5/10/22 21:59, Stefan Agner wrote:
+> >> Despite the UEFI specification saying "the requirement is that the
+> >> start address of a buffer must be evenly divisible by IoAlign with
+> >> no remainder.", it seems that a higher alignment requirement is
+> >> neecssary on some system (e.g. a Intel NUC system with NVMe SSD).
+> >> That particular system has IoAlign set to 2, and sometimes returns
+> >> status 7 when buffers with alignment of 2 are passed. Things seem
+> >> to work fine with buffers aligned to 4 bytes.
+> >>
+> >> It seems that some system interpret IoAlign > 1 to mean 2 ^ IoAlign.
+> >> There is also such a hint in an example printed in the Driver Writer's
+> >> Guide:
+> >> ScsiPassThruMode.IoAlign = 2; // Data must be alligned on 4-byte boundary
+
+I think this confusion comes from improper interpretation of this part
+of UEFI spec: IoAlign Supplies the alignment requirement for any buffer
+used in a data transfer. IoAlign values of 0 and 1 mean that the buffer
+can be placed anywhere in memory. Otherwise, IoAlign must be a power of
+2, and...
+
+I think it would be nice to point that out in the commit message.
+
+> >> However, some systems (e.g. U-Boot and some drivers in EDK II) do follow
+> >> the UEFI specification.
+> >>
+> >> Work around by using an alignment of at least 512 bytes in case
+
+When you look at the fix it is not obvious. So, I would update this
+sentence. Hmmm... I would prefer to drop 512 number from here....
+
+> >> alignment is requested. Also make sure that IoAlign is still respected
+> >> as per UEFI specification if a higher alignment than block size is
+> >> requested.
+
+Could you explain how did you come up with this algorithm? Why did not
+you use 512 number directly as lower limit as Heinrich suggested? And
+your algorithm will not work for buggy UEFI implementations which has
+IoAlign > 9. Do we care?
+
+> >> Note: The problem has only noticed with compressed squashfs. It seems
+> >> that ext4 (and presumably other file system drivers) pass buffers with
+> >> a higher alignment already.
+> >>
+> >> Signed-off-by: Stefan Agner <stefan@agner.ch>
+> >> ---
+> >>   grub-core/disk/efi/efidisk.c | 18 ++++++++++++++++--
+> >>   1 file changed, 16 insertions(+), 2 deletions(-)
+> >>
+> >> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+> >> index 562543b35..dec4e2e8f 100644
+> >> --- a/grub-core/disk/efi/efidisk.c
+> >> +++ b/grub-core/disk/efi/efidisk.c
+> >> @@ -553,8 +553,22 @@ grub_efidisk_readwrite (struct grub_disk *disk, grub_disk_addr_t sector,
+> >>     d = disk->data;
+> >>     bio = d->block_io;
+> >>
+> >> -  /* Set alignment to 1 if 0 specified */
+> >> -  io_align = bio->media->io_align ? bio->media->io_align : 1;
+> >> +  /*
+> >> +   * If IoAlign is > 1, it should represent the required alignment. However,
+> >> +   * some UEFI implementation on Intel NUC systems seem to use IoAlign=2 but
+> >> +   * require 2^IoAlign.
+> >> +   * Make sure to align to at least block size if IO alignment is required.
+> >> +   */
+> >> +  if (bio->media->io_align > 1)
+> >> +    {
+> >> +      if (bio->media->io_align < bio->media->block_size)
+> >
+> > block_size is not required to be a power of two (though it typically
+> > is). But io_align should be a power of two. So here some logic is
+> > missing. E.g.
+> >
+> > if (bio->media->io_align < bio->media->block_size &&
+> >     !(bio->media->block_size & (bio->media->block_size - 1))
+> >
+> > Or simply use a fixed value 512 as lower limit.
 >
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> This code in grub_efidisk_open should take care of that:
+>
+>   if (m->block_size & (m->block_size - 1) || !m->block_size)
+>     return grub_error (GRUB_ERR_IO, "invalid sector size %d",
+> 		       m->block_size);
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+This should be mentioned in the commit message.
 
 Daniel
 
