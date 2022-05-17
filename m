@@ -1,71 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nqxHy-0002Iy-PJ
-	for mharc-grub-devel@gnu.org; Tue, 17 May 2022 09:31:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38780)
+	id 1nqy5y-0002YS-T2
+	for mharc-grub-devel@gnu.org; Tue, 17 May 2022 10:22:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52122)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nqxHg-0002D3-HU
- for grub-devel@gnu.org; Tue, 17 May 2022 09:30:47 -0400
-Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f]:38819)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1nqxHb-0005Ic-TV
- for grub-devel@gnu.org; Tue, 17 May 2022 09:30:43 -0400
-Received: by mail-pj1-x102f.google.com with SMTP id
- o13-20020a17090a9f8d00b001df3fc52ea7so2425738pjp.3
- for <grub-devel@gnu.org>; Tue, 17 May 2022 06:30:39 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=kliVV3ElD6bLz4sEm3aLV0CBcHG+L2WMV0fqBp+782s=;
- b=h1Xj8MGEzDw9GmqUtAd+xIVMLrhDLrfR4W0HmUxC+tPzlE/I0ff1tnemBBo0gUxHeS
- YglFSmWXzyJAQwqyRmzuxEb+bzBHaGdESnhnK3TGw+DCyvYgnMVT1FAH6BVvsG/yErwv
- 95oln40PZnb9dAT+yOCOhzZ5V2YpwGNosoF5k=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=kliVV3ElD6bLz4sEm3aLV0CBcHG+L2WMV0fqBp+782s=;
- b=5EhgBcZjZX6YJVRu5f3HOfrkvYGZgeNNYF8egtymriqGmVFTnPNaqDK2EsYIlWZUgA
- YuRf3tqeq8dYeRS5cXJcWq6jbwAeUcc/4q/uotyf9Akd1Rf6hLsyUDgCrTaV7Preb/KW
- StmXQmxQ1M6nggBK0h/1APsxiBSM6nrb89FYGCQ31F/CG2SM5et7EWH+8NPKaMEtTCoO
- Hn7mw+9EH2TWUIL8CCw4IGgIEpxfuFczMomrQ/fdTBl3cZnF5JY16jXQTyfCSR8Owug2
- VpLq4V08N1kMzy/hZwRLw9DtsXTzhGAL9mAMuiSmcrFPduFdXlFTXfe9X02SolaijlBf
- mnuw==
-X-Gm-Message-State: AOAM530ps37L+nPnhNJne3hRbI0GMIVhkO0TxQ81SwvKw3DEMoTskjbH
- 2HcmnB/NXPcpUd8zMnHQWUu6FA==
-X-Google-Smtp-Source: ABdhPJzxkL0LrvRre1f0+TenA8m73dD3f1wdzOeO0d1JVnCWctZbLyfKoCgXlAixVgU+XaEjfwl9mQ==
-X-Received: by 2002:a17:90b:4b0d:b0:1dc:3d21:72c1 with SMTP id
- lx13-20020a17090b4b0d00b001dc3d2172c1mr36093966pjb.21.1652794238195; 
- Tue, 17 May 2022 06:30:38 -0700 (PDT)
-Received: from localhost ([2001:4479:e300:5b00:70a9:4d53:74b4:654d])
- by smtp.gmail.com with ESMTPSA id
- d6-20020a170902654600b0015e8d4eb225sm5444180pln.111.2022.05.17.06.30.37
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 17 May 2022 06:30:37 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Robbie Harwood <rharwood@redhat.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 0/2] powerpc-ieee1275: support larger core.elf images
-In-Reply-To: <23ac38de-4f2e-b1ce-a235-6e739c8c7cc3@physik.fu-berlin.de>
-References: <20211116034205.463101-1-dja@axtens.net>
- <645a4ced-d98f-06a8-32f5-5b309dd706b9@physik.fu-berlin.de>
- <87tug2cr4j.fsf@dja-thinkpad.axtens.net>
- <c0167059-0b1e-b1a1-d698-998e433bb1b9@physik.fu-berlin.de>
- <jlgtue6z2so.fsf@redhat.com>
- <803ab7f5-32ad-01b1-ac0b-f596e9263a7b@physik.fu-berlin.de>
- <23ac38de-4f2e-b1ce-a235-6e739c8c7cc3@physik.fu-berlin.de>
-Date: Tue, 17 May 2022 23:30:26 +1000
-Message-ID: <87ee0s8ex9.fsf@dja-thinkpad.axtens.net>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nqy5r-0002TT-JV; Tue, 17 May 2022 10:22:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:33508)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1nqy5p-00073w-SB; Tue, 17 May 2022 10:22:35 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:51308 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2110077AbiEQOWN (ORCPT <rfc822;bug-hurd@gnu.org> + 1 other);
+ Tue, 17 May 2022 16:22:13 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 17 May 2022 16:22:10 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>, bug-hurd@gnu.org
+Subject: Re: [PATCHv3] hurd: Support device entries with @/dev/disk: qualifier
+Message-ID: <20220517142210.hrqnwn6rrkyqlbkq@tomti.i.net-space.pl>
+References: <20220222232759.f5ed4lgkq5jt5ld6@begin>
+ <20220223233413.wkk66pxp5p2q2wrf@begin>
+ <20220427150411.o2tabth2j7ze5y7b@tomti.i.net-space.pl>
+ <20220427210029.rncxg4hohty7wswt@begin>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
- envelope-from=dja@axtens.net; helo=mail-pj1-x102f.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20220427210029.rncxg4hohty7wswt@begin>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -78,38 +48,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 May 2022 13:30:48 -0000
+X-List-Received-Date: Tue, 17 May 2022 14:22:41 -0000
 
-Hi,
-
-Sorry, I missed this as well - my otherwise lovely threaded email client
-doesn't sort on the basis of most recent message, but thread start date.
-
-> root@ibook-g4-14:/home/glaubitz/grub# grub-install -d ./grub-core --macppc-directory=/boot/grub --no-nvram
-> Installing for powerpc-ieee1275 platform.
-> grub-install: warning: cannot open directory `/usr/local/share/locale': No such file or directory.
-> Installation finished. No error reported.
-> root@ibook-g4-14:/home/glaubitz/grub#
+On Wed, Apr 27, 2022 at 11:00:29PM +0200, Samuel Thibault wrote:
+> Those are used with non-bootstrap disk drivers, for which libstore has to
+> open /dev/disk before calling device_open on it instead of on the device
+> master port.  Normally in that case all /dev/ entries also have the @/dev/disk:
+> qualifier, so we can just drop it.
 >
-> However, after rebooting the machine, the machine is now unbootable. The firmware
-> is unable to even load GRUB. I'm just getting the question mark sign which indicates
-> that the firmware cannot find the bootloader.
+> Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+>
+> Message-Id: <20220223233413.wkk66pxp5p2q2wrf@begin>
+>
+> ---
+> Difference with v2: formatting, using xmalloc instead of malloc.
+>
+> Difference with v1: better drop the @/dev/disk: qualifier right from
+> grub_util_hurd_get_disk_info so it benefits alls the callees and not
+> only grub_util_part_to_disk.
+>
+> diff --git a/grub-core/osdep/hurd/getroot.c b/grub-core/osdep/hurd/getroot.c
+> index c66b206fa..5f0e366d1 100644
+> --- a/grub-core/osdep/hurd/getroot.c
+> +++ b/grub-core/osdep/hurd/getroot.c
+> @@ -112,9 +112,21 @@ grub_util_find_hurd_root_device (const char *path)
+>    if (strncmp (name, "device:", sizeof ("device:") - 1) == 0)
+>      {
+>        char *dev_name = name + sizeof ("device:") - 1;
+> -      size_t size = sizeof ("/dev/") - 1 + strlen (dev_name) + 1;
+> +      size_t size;
+>        char *next;
+> -      ret = malloc (size);
+> +
+> +      if (dev_name[0] == '@')
+> +        {
+> +          /* non-bootstrap disk driver, the /dev/ entry is normally set up with
+> +           * the same @. */
+> +          char *next_name = strchr (dev_name, ':');
+> +
+> +          if (next_name)
+> +            dev_name = next_name + 1;
+> +        }
+> +
+> +      size = sizeof ("/dev/") - 1 + strlen (dev_name) + 1;
+> +      ret = xmalloc (size);
+>        next = stpncpy (ret, "/dev/", size);
+>        stpncpy (next, dev_name, size - (next - ret));
+>      }
+> diff --git a/grub-core/osdep/hurd/hostdisk.c b/grub-core/osdep/hurd/hostdisk.c
+> index c47b5a5ea..73c442ae5 100644
+> --- a/grub-core/osdep/hurd/hostdisk.c
+> +++ b/grub-core/osdep/hurd/hostdisk.c
+> @@ -87,6 +87,21 @@ grub_util_hurd_get_disk_info (const char *dev, grub_uint32_t *secsize, grub_disk
+>  	  *parent = xmalloc (len+1);
+>  	  memcpy (*parent, data, len);
+>  	  (*parent)[len] = '\0';
+> +
+> +	  if ((*parent)[0] == '@')
+> +	    {
+> +	      /* non-bootstrap disk driver, the /dev/ entry is normally set up with
+> +	       * the same @. */
+> +	      char *next_path = strchr (*parent, ':');
+> +
+> +	      if (next_path)
+> +		{
+> +		  char *n = strdup (next_path + 1);
 
-That's really irritating. (and apologies for rendering your machine
-unbootable!)
+I think this should be xstrdup() instead of strdup(). I can fix this for
+you before push.
 
-I don't have a good idea what the cause of that would be. I don't think
-I saw anything similar under qemu's mac99 model.
+Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Is there any chance you could dump the `available` property of the
-/memory node before grub is loaded? I don't think it's likely to be very
-revealing but it's my best idea so far...
-
-I've also since left IBM so I'm not likely to have a heap of time to
-follow it up, unfortnately. The patch does solve a real issue on Power
-systems, so I guess the next best thing if we can't root-cause it is
-to make the link address compile-time configurable :/
-
-Kind regards,
 Daniel
+
+> +		  free (*parent);
+> +		  *parent = n;
+> +		}
+> +	    }
+>  	}
+>      }
+>    if (offset)
 
