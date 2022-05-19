@@ -1,55 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nrmf4-0006Rx-Bl
-	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 16:22:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59492)
+	id 1nrmmZ-0001Of-A6
+	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 16:30:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60394)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
- id 1nrmet-0006PZ-Hd
- for grub-devel@gnu.org; Thu, 19 May 2022 16:22:08 -0400
-Received: from mail.efficios.com ([167.114.26.124]:34950)
+ id 1nrmmX-0001Kv-TZ
+ for grub-devel@gnu.org; Thu, 19 May 2022 16:30:01 -0400
+Received: from mail.efficios.com ([167.114.26.124]:38564)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
- id 1nrmer-0007Ns-BV
- for grub-devel@gnu.org; Thu, 19 May 2022 16:22:07 -0400
+ id 1nrmmW-00088y-85
+ for grub-devel@gnu.org; Thu, 19 May 2022 16:30:01 -0400
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 3DC003FF501
- for <grub-devel@gnu.org>; Thu, 19 May 2022 16:22:00 -0400 (EDT)
+ by mail.efficios.com (Postfix) with ESMTP id EB1733FF49A
+ for <grub-devel@gnu.org>; Thu, 19 May 2022 16:29:57 -0400 (EDT)
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id TAALrEwChcOv for <grub-devel@gnu.org>;
- Thu, 19 May 2022 16:21:59 -0400 (EDT)
+ with ESMTP id uuKJoIqOnp6T for <grub-devel@gnu.org>;
+ Thu, 19 May 2022 16:29:57 -0400 (EDT)
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 8C94D3FF500
- for <grub-devel@gnu.org>; Thu, 19 May 2022 16:21:59 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 8C94D3FF500
+ by mail.efficios.com (Postfix) with ESMTP id 399D43FF499
+ for <grub-devel@gnu.org>; Thu, 19 May 2022 16:29:57 -0400 (EDT)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 399D43FF499
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=default; t=1652991719;
- bh=ppzw8ZV0321BrLAaLjktYBRH1wCwAYZb3ZtMDPaxLZ8=;
+ s=default; t=1652992197;
+ bh=AwoktFQQ1UWpUD9HgtXomwCw59i3PgoXmRiuNGPnhOk=;
  h=Date:From:To:Message-ID:MIME-Version;
- b=oV71DbjIK8IqfArzQARIfmJEnkn/zOsPUEc3QmTq6wamdE7Mtp3PsqhODJ9g6uW04
- wgz0YAZTz1Co5w0/VLALNsYDfT8N9bjwkQNjdRjlkec1R37JhT6o93rqo8duQdw40g
- xBiHLGH+LePAcszgcSnuB4mhoCoF0bM25/moY2/u0vtL9QcTx+2WOv0xn2s8HHhMVU
- YthAcjzmK0SSh7lLfn931bVFUGytn1LfUdITeeKcdy1Vo1pOqK8nszJ0HgmZ2tUzji
- EqzQaSYbaeqT31K8Mr9zcZNIvjq/yhZu1nkN4JFrocbpqwwhJiv8lYSlr5pndlaBj9
- 0qy5uDxkqRpMw==
+ b=nBFLCum1Kf4fyU9+QWoMK5pbB4yVZvKDPcLjxHQzzIT6e/CtyImFt0UdNd3C3TN1k
+ iOvA9IS6B3mrviUQdEfdotb90rOWAc4ILw/+h6EdZ4R65KUKxt8051d9/wvsNAXnu9
+ pTZvCtX1DSehRNFMMUGHQfUzXTkqhUtogdSgQEkc2dc/uz8Drlk+TZH1o4s99SDYXe
+ IOXs0UVg+DlG9AWrFKqlajqhHdzhiG8l38OfXbJiS/OjGscxrP/r12IJTJnyzjKgiv
+ zV1/onYnDZru1UgB5d8+udbZtoeDWrXt2qWehT0/kW3F7ToXREm9LiWocECx9bMnF+
+ xBpeTGJqr+qDA==
 X-Virus-Scanned: amavisd-new at efficios.com
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id 0OZdajMNsB71 for <grub-devel@gnu.org>;
- Thu, 19 May 2022 16:21:59 -0400 (EDT)
+ with ESMTP id P64CqJvfhpSD for <grub-devel@gnu.org>;
+ Thu, 19 May 2022 16:29:57 -0400 (EDT)
 Received: from mail03.efficios.com (mail03.efficios.com [167.114.26.124])
- by mail.efficios.com (Postfix) with ESMTP id 82A873FF2D4
- for <grub-devel@gnu.org>; Thu, 19 May 2022 16:21:59 -0400 (EDT)
-Date: Thu, 19 May 2022 16:21:59 -0400 (EDT)
+ by mail.efficios.com (Postfix) with ESMTP id 2F5033FF498
+ for <grub-devel@gnu.org>; Thu, 19 May 2022 16:29:57 -0400 (EDT)
+Date: Thu, 19 May 2022 16:29:57 -0400 (EDT)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <301997084.62826.1652991719377.JavaMail.zimbra@efficios.com>
-In-Reply-To: <b54eaaa6-5cfd-ec2d-b792-9bbcf9af4578@ionic.de>
-References: <20220502141454.706429-1-mathieu.desnoyers@efficios.com>
- <49a4713d-8101-7bac-bdc8-79146d0072f2@molgen.mpg.de>
- <285878595.44472.1651588937097.JavaMail.zimbra@efficios.com>
- <b54eaaa6-5cfd-ec2d-b792-9bbcf9af4578@ionic.de>
-Subject: Re: [PATCH] grub-mkconfig linux: Fix quadratic algorithm for
+Message-ID: <721172156.62842.1652992197038.JavaMail.zimbra@efficios.com>
+In-Reply-To: <YnRXgHt9ghSd5Q+C@dj3ntoo>
+References: <20220505142456.58107-1-mathieu.desnoyers@efficios.com>
+ <YnRXgHt9ghSd5Q+C@dj3ntoo>
+Subject: Re: [PATCH v3] grub-mkconfig linux: Fix quadratic algorithm for
  sorting menu items
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -59,7 +57,7 @@ X-Mailer: Zimbra 8.8.15_GA_4257 (ZimbraWebClient - FF100
  (Linux)/8.8.15_GA_4257)
 Thread-Topic: grub-mkconfig linux: Fix quadratic algorithm for sorting menu
  items
-Thread-Index: 7XK9OzhHtIPeflJIFIOr04tU8BDCHw==
+Thread-Index: KMaWt4mE+g5lBij/Olta5X7nW4LCcw==
 Received-SPF: pass client-ip=167.114.26.124; envelope-from=compudj@efficios.com;
  helo=mail.efficios.com
 X-Spam_score_int: -43
@@ -81,43 +79,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 May 2022 20:22:09 -0000
+X-List-Received-Date: Thu, 19 May 2022 20:30:02 -0000
 
------ On May 3, 2022, at 1:15 PM, Mihai Moldovan ionic@ionic.de wrote:
+----- On May 5, 2022, at 7:02 PM, Oskari Pirhonen xxc3ncoredxx@gmail.com wrote:
 
-> Just a nit, feel free to ignore it...
-> 
-> 
-> * On 5/3/22 4:42 PM, Mathieu Desnoyers wrote:
->> How does the following paragraph sound ?
->> 
->> ^^^^^^^^
->> Here is the improved algorithm proposed:
->> 
->> - Prepare a list with all the relevant information for ordering by a single
->>   sort(1) execution. This is done by renaming ".old" suffixes by " 1" and
->>   by suffixing all other files with " 2", thus making sure the ".old" entries
->>   will follow the non-old entries in reverse-sorted-order.
->> - Call version_reverse_sort on the list (sort -r -V): A single execution of
->>   sort(1) will reverse-sort the list in O(n*log(n)) with a merge sort.
-> 
-> This is correct for GNU coreutils's sort, but nothing (I'm mostly thinking of
-> SUS/POSIX here) mandates that the sort utility must either use merge sort or
-> have O(n*log(n)) time complexity.
-> 
-> Given that you're using version sort, which is a GNU extension, it probably
-> can't be anything than GNU sort anyway, though, so the point still holds by
-> implicity.
+> On Thu, May 05, 2022 at 10:24:56AM -0400, Mathieu Desnoyers wrote:
 
-I'm using the same sort already used in version_sort(). It uses sort -V if available,
-but there is a fallback to sort if -V is not available. Therefore, nothing implies
-a version sort, so nothing implies a GNU extension. So your point about other sort
-not necessarily being O(nlog(n)) merge sort is valid. I will remove this statement
-from the next patch version commit message.
+[...]
 
-Thanks,
+> 
+> Instead of creating a separate function, would it be better to let
+> `version_sort()` accept an argument/set of arguments?
+> 
+>> +
+>>  version_test_numeric ()
+>>  {
+>>    version_test_numeric_a="$1"
+>> diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+>> index ca068038e..8178318f5 100644
+>> --- a/util/grub.d/10_linux.in
+>> +++ b/util/grub.d/10_linux.in
+>> @@ -195,9 +195,15 @@ title_correction_code=
+>>  # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
+>>  submenu_indentation=""
+>>  
+>> +# Perform a reverse version sort on the entire list.
+>> +# Temporarily replace the '.old' suffix by ' 1' and append ' 2' for all
+>> +# other files to order the '.old' files after their non-old counterpart
+>> +# in reverse-sorted order.
+>> +
+>> +reverse_sorted_list=$(echo $list | tr ' ' '\n' | sed -e 's/\.old$/ 1/' -e '/
+>> 1$/! s/$/ 2/' | version_reverse_sort | sed -e 's/ 1$/.old/' -e 's/ 2$//')
+> 
+> That way you could do something like this instead:
+>    
+>    ... | version_sort -r | ...
+> 
+> - Oskari
+> 
+
+Done (for next version of patch),
+
+Thanks!
 
 Mathieu
+
+
+>> +
+>>  is_top_level=true
+>> -while [ "x$list" != "x" ] ; do
+>> -  linux=`version_find_latest $list`
+>> +for linux in $reverse_sorted_list; do
+>>    gettext_printf "Found linux image: %s\n" "$linux" >&2
+>>    basename=`basename $linux`
+>>    dirname=`dirname $linux`
+>> @@ -293,8 +299,6 @@ while [ "x$list" != "x" ] ; do
+>>      linux_entry "${OS}" "${version}" recovery \
+>>                  "${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}"
+>>    fi
+>> -
+>> -  list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
+>>  done
+>>  
+>>  # If at least one kernel was found, then we need to
+>> --
+>> 2.30.2
+>> 
+>> 
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 -- 
 Mathieu Desnoyers
