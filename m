@@ -1,41 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nrl79-0004w9-6P
-	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 14:43:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42938)
+	id 1nrmf4-0006Rx-Bl
+	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 16:22:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59492)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nrl77-0004vx-7G
- for grub-devel@gnu.org; Thu, 19 May 2022 14:43:09 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:35480)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nrl75-00028l-8z
- for grub-devel@gnu.org; Thu, 19 May 2022 14:43:08 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53058 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2132482AbiESSnD (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 19 May 2022 20:43:03 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 19 May 2022 20:43:00 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/7] Various docs improvements
-Message-ID: <20220519184300.h6mncp6giq2u4l6e@tomti.i.net-space.pl>
-References: <cover.1652323528.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
+ id 1nrmet-0006PZ-Hd
+ for grub-devel@gnu.org; Thu, 19 May 2022 16:22:08 -0400
+Received: from mail.efficios.com ([167.114.26.124]:34950)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
+ id 1nrmer-0007Ns-BV
+ for grub-devel@gnu.org; Thu, 19 May 2022 16:22:07 -0400
+Received: from localhost (localhost [127.0.0.1])
+ by mail.efficios.com (Postfix) with ESMTP id 3DC003FF501
+ for <grub-devel@gnu.org>; Thu, 19 May 2022 16:22:00 -0400 (EDT)
+Received: from mail.efficios.com ([127.0.0.1])
+ by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
+ with ESMTP id TAALrEwChcOv for <grub-devel@gnu.org>;
+ Thu, 19 May 2022 16:21:59 -0400 (EDT)
+Received: from localhost (localhost [127.0.0.1])
+ by mail.efficios.com (Postfix) with ESMTP id 8C94D3FF500
+ for <grub-devel@gnu.org>; Thu, 19 May 2022 16:21:59 -0400 (EDT)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 8C94D3FF500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=default; t=1652991719;
+ bh=ppzw8ZV0321BrLAaLjktYBRH1wCwAYZb3ZtMDPaxLZ8=;
+ h=Date:From:To:Message-ID:MIME-Version;
+ b=oV71DbjIK8IqfArzQARIfmJEnkn/zOsPUEc3QmTq6wamdE7Mtp3PsqhODJ9g6uW04
+ wgz0YAZTz1Co5w0/VLALNsYDfT8N9bjwkQNjdRjlkec1R37JhT6o93rqo8duQdw40g
+ xBiHLGH+LePAcszgcSnuB4mhoCoF0bM25/moY2/u0vtL9QcTx+2WOv0xn2s8HHhMVU
+ YthAcjzmK0SSh7lLfn931bVFUGytn1LfUdITeeKcdy1Vo1pOqK8nszJ0HgmZ2tUzji
+ EqzQaSYbaeqT31K8Mr9zcZNIvjq/yhZu1nkN4JFrocbpqwwhJiv8lYSlr5pndlaBj9
+ 0qy5uDxkqRpMw==
+X-Virus-Scanned: amavisd-new at efficios.com
+Received: from mail.efficios.com ([127.0.0.1])
+ by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
+ with ESMTP id 0OZdajMNsB71 for <grub-devel@gnu.org>;
+ Thu, 19 May 2022 16:21:59 -0400 (EDT)
+Received: from mail03.efficios.com (mail03.efficios.com [167.114.26.124])
+ by mail.efficios.com (Postfix) with ESMTP id 82A873FF2D4
+ for <grub-devel@gnu.org>; Thu, 19 May 2022 16:21:59 -0400 (EDT)
+Date: Thu, 19 May 2022 16:21:59 -0400 (EDT)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <301997084.62826.1652991719377.JavaMail.zimbra@efficios.com>
+In-Reply-To: <b54eaaa6-5cfd-ec2d-b792-9bbcf9af4578@ionic.de>
+References: <20220502141454.706429-1-mathieu.desnoyers@efficios.com>
+ <49a4713d-8101-7bac-bdc8-79146d0072f2@molgen.mpg.de>
+ <285878595.44472.1651588937097.JavaMail.zimbra@efficios.com>
+ <b54eaaa6-5cfd-ec2d-b792-9bbcf9af4578@ionic.de>
+Subject: Re: [PATCH] grub-mkconfig linux: Fix quadratic algorithm for
+ sorting menu items
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1652323528.git.development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [167.114.26.124]
+X-Mailer: Zimbra 8.8.15_GA_4257 (ZimbraWebClient - FF100
+ (Linux)/8.8.15_GA_4257)
+Thread-Topic: grub-mkconfig linux: Fix quadratic algorithm for sorting menu
+ items
+Thread-Index: 7XK9OzhHtIPeflJIFIOr04tU8BDCHw==
+Received-SPF: pass client-ip=167.114.26.124; envelope-from=compudj@efficios.com;
+ helo=mail.efficios.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -48,44 +81,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 May 2022 18:43:09 -0000
+X-List-Received-Date: Thu, 19 May 2022 20:22:09 -0000
 
-On Wed, May 11, 2022 at 09:56:17PM -0500, Glenn Washburn wrote:
-> The first 4 patches need no explanation. The 5th patch creates a new section
-> just for loader commands and moves loader commands to that section from the
-> general commands section. Patch #6 adds an itemized list of currently
-> under-documented loader commands to the text part of the loader command
-> section. And patch #7 adds a new section for undocumented commands and
-> contains an itemized list of undocumented commands (now minimally documented!)
->
-> These two lists of undocumented commands was partially generated by grepping
-> for command registration in the source and pulling out the registered command
-> name and help string. The hope is that these two lists will make it easier for
-> non-programmers (or anyone) to contribute to GRUB by choosing a command to
-> flesh out. Also, I wanted this list so that I have a way to quickly see all
-> the available commands to choose potentially interesting ones for use. So
-> far I've found some commands that I didn't know existed.
->
-> I don't particularly like how patch #6 renders to html, with the justification
-> of the two itemized lists (one of the undocumented loader commands and the
-> other the documented loader commands) being different. I'm open to suggestiong
-> on how this might be improved.
->
-> Glenn
->
-> Glenn Washburn (7):
->   docs: Fix spelling typo and remove unnecessary spaces
->   docs: Make note that sendkey is only available on i386-pc
->   docs: Make note of i386-pc specific usage of halt command
->   docs: Markup loader commands with @command tag
->   docs: Create command section for loader commands
->   docs: Add under documented loader commands to beginning of loader
->     section
->   docs: Add section for general undocumented commands
+----- On May 3, 2022, at 1:15 PM, Mihai Moldovan ionic@ionic.de wrote:
 
-For all the patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+> Just a nit, feel free to ignore it...
+> 
+> 
+> * On 5/3/22 4:42 PM, Mathieu Desnoyers wrote:
+>> How does the following paragraph sound ?
+>> 
+>> ^^^^^^^^
+>> Here is the improved algorithm proposed:
+>> 
+>> - Prepare a list with all the relevant information for ordering by a single
+>>   sort(1) execution. This is done by renaming ".old" suffixes by " 1" and
+>>   by suffixing all other files with " 2", thus making sure the ".old" entries
+>>   will follow the non-old entries in reverse-sorted-order.
+>> - Call version_reverse_sort on the list (sort -r -V): A single execution of
+>>   sort(1) will reverse-sort the list in O(n*log(n)) with a merge sort.
+> 
+> This is correct for GNU coreutils's sort, but nothing (I'm mostly thinking of
+> SUS/POSIX here) mandates that the sort utility must either use merge sort or
+> have O(n*log(n)) time complexity.
+> 
+> Given that you're using version sort, which is a GNU extension, it probably
+> can't be anything than GNU sort anyway, though, so the point still holds by
+> implicity.
 
-Thank you for doing this!
+I'm using the same sort already used in version_sort(). It uses sort -V if available,
+but there is a fallback to sort if -V is not available. Therefore, nothing implies
+a version sort, so nothing implies a GNU extension. So your point about other sort
+not necessarily being O(nlog(n)) merge sort is valid. I will remove this statement
+from the next patch version commit message.
 
-Daniel
+Thanks,
+
+Mathieu
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+http://www.efficios.com
 
