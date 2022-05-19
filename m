@@ -1,38 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nrj7A-00059B-QA
-	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 12:35:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47770)
+	id 1nrko1-0001Os-VR
+	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 14:23:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39398)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nrj77-000568-VM
- for grub-devel@gnu.org; Thu, 19 May 2022 12:35:02 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:35317)
+ id 1nrko0-0001Oi-51
+ for grub-devel@gnu.org; Thu, 19 May 2022 14:23:24 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:35409)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nrj76-0000DV-9q
- for grub-devel@gnu.org; Thu, 19 May 2022 12:35:01 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52830 "EHLO
+ id 1nrkny-0007Xf-A8
+ for grub-devel@gnu.org; Thu, 19 May 2022 14:23:23 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53042 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2132482AbiESQeu (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 19 May 2022 18:34:50 +0200
+ id S2110077AbiESSXP (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 19 May 2022 20:23:15 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 19 May 2022 18:34:48 +0200
+Date: Thu, 19 May 2022 20:23:12 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Stefan Berger <stefanb@linux.ibm.com>
-Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
- leif@nuviainc.com, ps@pks.im
-Subject: Re: [PATCH v2 00/15] Dynamic allocation of memory regions and IBM
- vTPM v2
-Message-ID: <20220519163448.inz5r7ybpyasc5y5@tomti.i.net-space.pl>
-References: <20220328062240.878781-1-dja@axtens.net>
- <20220407144104.oau5itt3nk7fycfj@tomti.i.net-space.pl>
- <20220414153018.7ojgxpwpgq4ii6ej@tomti.i.net-space.pl>
- <33330aa2-abfd-d26d-7f33-800adbcce6ae@linux.ibm.com>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
+Subject: Re: [PATCH v2 3/5] cryptodisk: Add options to cryptomount to support
+ keyfiles
+Message-ID: <20220519182312.6msrduuubx77hcur@tomti.i.net-space.pl>
+References: <cover.1652461132.git.development@efficientek.com>
+ <34816c2654236ea667ad7e6a29ff08c40050ce2e.1652461132.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <33330aa2-abfd-d26d-7f33-800adbcce6ae@linux.ibm.com>
+In-Reply-To: <34816c2654236ea667ad7e6a29ff08c40050ce2e.1652461132.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -53,49 +51,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 May 2022 16:35:02 -0000
+X-List-Received-Date: Thu, 19 May 2022 18:23:24 -0000
 
-On Wed, May 18, 2022 at 11:24:48AM -0400, Stefan Berger wrote:
-> On 4/14/22 11:30, Daniel Kiper wrote:
-> > On Thu, Apr 07, 2022 at 04:41:04PM +0200, Daniel Kiper wrote:
-> > > On Mon, Mar 28, 2022 at 05:22:25PM +1100, Daniel Axtens wrote:
-> > > > Hi all,
-> > > >
-> > > > This is, at long last, an updated version of my series extending Patrick's
-> > > > dynamic memory regions to ieee1275.
-> > > >
-> > > > Noteworthy changes:
-> > > >
-> > > >   - reworked debug prints as grub_dprintfs. Folded the ieee1275 ones into the
-> > > >     ieee1275 patches.
-> > > >
-> > > >   - reworked the ieee1275 runtime memory claiming to be more resilient and better
-> > > >     documented.
-> > > >
-> > > >   - fixed comment style and hopefully addressed all other change requests.
-> > > >
-> > > >   - grub will now try asking for contiguous memory and then, if that fails, for
-> > > >     discontiguous memory - in case region merging with the discontiguous memory
-> > > >     is sufficient to allow the eventual allocation to succeed.
-> > >
-> > > Patrick, all mm and EFI code got my RB. Could you test it with your
-> > > Argon changes? If these changes pass your tests I will merge them.
-> >
-> > Patrick, ping?
-> >
-> > To be more precise, I am thinking about the patches up to #10.
-> >
-> > Daniel
+On Fri, May 13, 2022 at 12:00:49PM -0500, Glenn Washburn wrote:
+> From: John Lane <john@lane.uk.net>
 >
-> Any way we can make progress with this series before it gets all forgotten
-> about?
+> Add the options --key-file, --keyfile-offset, and --keyfile-size to
+> cryptomount and code to put read the requested key file data and pass
+> via the cargs struct. Note, key file data is for all intents and purposes
+> equivalent to a password given to cryptomount. So there is no need to
+> enable support for key files in the various crypto backends (eg. LUKS1)
+> because the key data is passed just as if it were a password.
+>
+> Signed-off-by: John Lane <john@lane.uk.net>
+> GNUtoo@cyberdimension.org: rebase, patch split, small fixes, commit message
+> Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+> development@efficientek.com: rebase and rework to use cryptomount arg passing,
+>   minor fixes, improve commit message
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  grub-core/disk/cryptodisk.c | 104 +++++++++++++++++++++++++++++++++++-
+>  include/grub/cryptodisk.h   |   2 +
+>  include/grub/file.h         |   2 +
+>  3 files changed, 107 insertions(+), 1 deletion(-)
+>
+> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> index 9f5dc7acb..94640b502 100644
+> --- a/grub-core/disk/cryptodisk.c
+> +++ b/grub-core/disk/cryptodisk.c
+> @@ -42,6 +42,9 @@ static const struct grub_arg_option options[] =
+>      {"all", 'a', 0, N_("Mount all."), 0, 0},
+>      {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
+>      {"password", 'p', 0, N_("Password to open volumes."), 0, ARG_TYPE_STRING},
+> +    {"key-file", 'k', 0, N_("Key file"), 0, ARG_TYPE_STRING},
+> +    {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
+> +    {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
+>      {0, 0, 0, 0, 0, 0}
+>    };
+>
+> @@ -1172,6 +1175,103 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>        cargs.key_len = grub_strlen (state[3].arg);
+>      }
+>
+> +  if (state[4].set) /* keyfile */
+> +    {
+> +      char tmp_errmsg[GRUB_MAX_ERRMSG];
+> +      const char *p = NULL;
+> +      grub_file_t keyfile;
+> +      unsigned long long keyfile_offset = 0, keyfile_size = 0;
+> +
+> +      if (state[5].set) /* keyfile-offset */
+> +	{
+> +	  grub_errno = GRUB_ERR_NONE;
+> +	  keyfile_offset = grub_strtoull (state[5].arg, &p, 0);
+> +
+> +	  if (state[5].arg[0] == '\0' || *p != '\0')
+> +	    {
+> +	      if (grub_errno != GRUB_ERR_NONE)
+> +		{
+> +		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
+> +		  return grub_error (grub_errno,
+> +				     N_("non-numeric or invalid keyfile offset `%s': %s"),
+> +				     state[5].arg, tmp_errmsg);
+> +		}
+> +	      else
+> +		return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +				   N_("invalid keyfile offset `%s': non-numeric"
+> +				      " characters at end of number"),
+> +				   state[5].arg);
 
-It is not and it will not be forgotten. I am waiting for some allocator
-tests reports. When I get them I will merge allocator stuff and review
-the rest of the code from this patch series. Sadly folks who are going
-to test the code are busy with other stuff. Though I am pinging them...
+I think this does not give us a lot of value. I would just do
 
-Anyway, sorry for delay...
+   if (state[5].arg[0] == '\0' || *p != '\0')
+     return grub_error (GRUB_ERR_BAD_NUMBER, ...
+
+> +	    }
+> +	}
+> +
+> +      if (state[6].set) /* keyfile-size */
+> +	{
+> +	  grub_errno = GRUB_ERR_NONE;
+> +	  keyfile_size = grub_strtoull (state[6].arg, &p, 0);
+> +
+> +	  if (state[6].arg[0] == '\0' || *p != '\0')
+> +	    {
+> +	      if (grub_errno != GRUB_ERR_NONE)
+> +		{
+> +		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
+> +		  return grub_error (grub_errno,
+> +				     N_("non-numeric or invalid keyfile offset `%s': %s"),
+> +				     state[5].arg, tmp_errmsg);
+> +		}
+> +	      else
+> +		return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +				   N_("invalid keyfile offset `%s': non-numeric"
+> +				      " characters at end of number"),
+> +				   state[6].arg);
+
+Ditto.
+
+> +	    }
+> +
+> +	  if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
+> +	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> +			       N_("key file size exceeds maximum (%d)"),
+> +			       GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
+> +
+> +	  if (keyfile_size == 0)
+> +	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
+
+Nit, I would move this before the "if (keyfile_size > ...". This would
+be more natural.
 
 Daniel
 
