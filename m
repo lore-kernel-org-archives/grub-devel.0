@@ -1,80 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nrnF9-0004gg-TB
-	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 16:59:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35842)
+	id 1nrnPH-0000ag-EF
+	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 17:10:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37860)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dpsmith@apertussolutions.com>)
- id 1nrnF9-0004f7-32
- for grub-devel@gnu.org; Thu, 19 May 2022 16:59:35 -0400
-Received: from sender4-of-o51.zoho.com ([136.143.188.51]:21170)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dpsmith@apertussolutions.com>)
- id 1nrnF6-0003cg-2t
- for grub-devel@gnu.org; Thu, 19 May 2022 16:59:34 -0400
-ARC-Seal: i=1; a=rsa-sha256; t=1652993956; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=WJNn34+G4A64afL3otrZliBKRWx7KsBiKqioA4MaC4nDdQsgE8iMNZqoLFBQsUcClMNGTimZbgbWYvJaL4up/iIg/C5U3htDKDHIZt7wuJads88c5kQgUa/Zju7XmhDbIJ1erVJB2uWRazHkhlxA7mdv5v7GrW2uCzjxyMOFW2I=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1652993956;
- h=Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:References:Subject:To;
- bh=rHYczDgL+lz9N/UJoNSd7UINmHOH4ayImxnD3Rivz3E=; 
- b=GS28jRLW64euYJOIn0QGjGyKOiQRVQwGtyLXNehM8RSKjnZc4EsHu7CRTcknOWnX/00C3w8gl49fngYW8MVmE/UgsJsiafn4cQ4pEIlN9cOEqWf2wwx+AMm/HZK1MaDvD3Cxnw56y4zeoN4iUYu7mff5/AMbYIE2gmAXnw8YJvQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=apertussolutions.com;
- spf=pass  smtp.mailfrom=dpsmith@apertussolutions.com;
- dmarc=pass header.from=<dpsmith@apertussolutions.com>
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1652993956; 
- s=zoho; d=apertussolutions.com; i=dpsmith@apertussolutions.com;
- h=Message-ID:Date:Date:MIME-Version:To:To:Cc:Cc:References:From:From:Subject:Subject:In-Reply-To:Content-Type:Content-Transfer-Encoding:Message-Id:Reply-To;
- bh=rHYczDgL+lz9N/UJoNSd7UINmHOH4ayImxnD3Rivz3E=;
- b=okJd78uZje9VyoaLilt/EoK5MIud+O8QaLEjUdU5iiIY3cKnQyUukMXl5bFNwcvr
- zSMeJVH1nxUo76mxt6cgLlSi0aMaR0KWwN4D+lZp6PBWJkPIRkE2QcY7PjUbBxBKSO7
- hCiEswNyajoON3ZWYtV9nXpbDk0juk2z9Ajpm/AM=
-Received: from [10.10.1.138] (static-72-81-132-2.bltmmd.fios.verizon.net
- [72.81.132.2]) by mx.zohomail.com
- with SMTPS id 1652993952581408.89124709104976;
- Thu, 19 May 2022 13:59:12 -0700 (PDT)
-Message-ID: <9f5f9da6-0f48-9838-beaf-ae97b3507dd2@apertussolutions.com>
-Date: Thu, 19 May 2022 16:57:56 -0400
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nrnPF-0000aK-OU
+ for grub-devel@gnu.org; Thu, 19 May 2022 17:10:01 -0400
+Received: from mail-ua1-x92b.google.com ([2607:f8b0:4864:20::92b]:39490)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nrnPB-00055a-Mu
+ for grub-devel@gnu.org; Thu, 19 May 2022 17:10:01 -0400
+Received: by mail-ua1-x92b.google.com with SMTP id j20so2412014uan.6
+ for <grub-devel@gnu.org>; Thu, 19 May 2022 14:09:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=t5PDY37SUnjx8KVCvFBc8nLmEUAUZUH9VH8SkHa64oY=;
+ b=ALhNeB8bh1cY4KUHCDMYiF0cWBfHiaynb5Bl94U3Ht5YNQ4J3Qbr52QxrKmOjF03dO
+ e8U3T07pVI/2gnGAAAjAh+8xZveYsqXrsb28cdDYgkulQQToZJxYouulyjeeTLxQUDNY
+ N+Mwo6ma2BTWjqQkpXuHQNa8dnjpxqOdXIWAK5fLoQ07DHkswqUeezGaPWcCnsS7KBSW
+ sqiyfWGJP0PXZ/AAwus3U6FKu2ByOdTYH/pXeEunxG1KjvCvuLf/hiHky9DAm9XOpUw4
+ UktpC/lHQqpPenXxD5OXo4JaG+IDM+R8/mm+bbBi4ICT6Ti/UTQQidsuH2iQCyrq1z90
+ znYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=t5PDY37SUnjx8KVCvFBc8nLmEUAUZUH9VH8SkHa64oY=;
+ b=tLYHqB2G72qlvNmFfQui4u3kpv4MmJQCS57BfKEwcRM9UikDQEge5VHNuYiLKSz2TT
+ 1gsF/udKGgAyMG7d8Kw/LpgkFljPXSPW6WKqV1AvANVVBe90OJ2wCziErPd7eUjcCN7x
+ hnNPp34Ac2z96DAwqRaGxW+Fl3uaF95hjtEjwSQl6xxq4S6eeVfkVrfYOxIJaOpmYdVn
+ vf10Ta1Il0H9Igpj7Ub7KoyhBjsFjz/apLkhPVScdJEii72k2g4dIXUHHoHhsPaQKiro
+ 8KcXrj/E4ehOweXZPPvIPb//8qJQW4+ZyF63a39GU8KkEe0kIFSfQiyn/JFsZx3HEpek
+ 2TXA==
+X-Gm-Message-State: AOAM532q5dG6u0NL0N7rjPSEO5Y8ZsR6RlqwxxPhRom0LjHZG2NrPtiC
+ M2YuEXfSwJ9a95dhX1Ksb1OoHA==
+X-Google-Smtp-Source: ABdhPJytj0QSTt9OMVhBSJMDghz1QTRVNT8+UR2olvP+8eDqyzEYwUcB1Nm3o4SBvvfhjXZTy9zW4w==
+X-Received: by 2002:ab0:28d8:0:b0:368:c19f:97c7 with SMTP id
+ g24-20020ab028d8000000b00368c19f97c7mr2901371uaq.32.1652994591490; 
+ Thu, 19 May 2022 14:09:51 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
+ by smtp.gmail.com with ESMTPSA id
+ n136-20020a1fbd8e000000b0034e6f1fd059sm365781vkf.35.2022.05.19.14.09.50
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 19 May 2022 14:09:51 -0700 (PDT)
+Date: Thu, 19 May 2022 16:09:37 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
+Subject: Re: [PATCH v2 3/5] cryptodisk: Add options to cryptomount to
+ support keyfiles
+Message-ID: <20220519160937.6a3ac3fa@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220519182312.6msrduuubx77hcur@tomti.i.net-space.pl>
+References: <cover.1652461132.git.development@efficientek.com>
+ <34816c2654236ea667ad7e6a29ff08c40050ce2e.1652461132.git.development@efficientek.com>
+ <20220519182312.6msrduuubx77hcur@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.8.0
-Content-Language: en-US
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Matthew Garrett <mjg59@srcf.ucam.org>,
- Daniel Kiper <daniel.kiper@oracle.com>, Alec Brown
- <alec.r.brown@oracle.com>, Kanth Ghatraju <kanth.ghatraju@oracle.com>,
- Ross Philipson <ross.philipson@oracle.com>,
- "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>,
- "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
- "persaur@gmail.com" <persaur@gmail.com>, "Yoder, Stuart"
- <stuart.yoder@arm.com>, Andrew Cooper <andrew.cooper3@citrix.com>,
- "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>,
- James Bottomley <James.Bottomley@hansenpartnership.com>,
- "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>,
- linux-efi <linux-efi@vger.kernel.org>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Kees Cook <keescook@chromium.org>
-References: <20220329174057.GA17778@srcf.ucam.org>
- <CAMj1kXE-7yPTBgQQKXRnQbdvLMv6D7=CowtQ38PdpPVa3SW-Ag@mail.gmail.com>
- <c3ecd65f-bb10-8d14-500d-d6e2ece9b336@apertussolutions.com>
- <CAMj1kXFq=MAj75CnwMKnfvFTxUxFbiq9rWwpSu=JeoXFV5=otg@mail.gmail.com>
-From: "Daniel P. Smith" <dpsmith@apertussolutions.com>
-Subject: Re: Linux DRTM on UEFI platforms
-In-Reply-To: <CAMj1kXFq=MAj75CnwMKnfvFTxUxFbiq9rWwpSu=JeoXFV5=otg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
-Received-SPF: pass client-ip=136.143.188.51;
- envelope-from=dpsmith@apertussolutions.com; helo=sender4-of-o51.zoho.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::92b;
+ envelope-from=development@efficientek.com; helo=mail-ua1-x92b.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -87,296 +83,129 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 May 2022 20:59:35 -0000
+X-List-Received-Date: Thu, 19 May 2022 21:10:02 -0000
 
+On Thu, 19 May 2022 20:23:12 +0200
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-Hey Ard,
-
-Apologies for the lag in response, I wanted to have this to you sooner,
-but between a variety of events and working on building consensus on how
-to address your comments made it drag out a little. Before reading this
-message, I would recommend reading the proposal posted to the top of
-this thread, as it details an approach that builds on Matthew's callback
-proposal along with addressing your concerns with measurements. In this
-message, I want to provide you direct answers to the points you raised
-independent of the reply at the top of this thread to help map where
-your concerns influenced the proposal.
-
-On 3/31/22 03:13, Ard Biesheuvel wrote:
-> On Thu, 31 Mar 2022 at 02:36, Daniel P. Smith
-> <dpsmith@apertussolutions.com> wrote:
->>
->> Greetings Matthew,
->>
->> First thank you to you and James for taking time out of your busy
->> schedules to sit down with us and work through all of this.
->>
->> Hey Ard,
->>
->> On 3/30/22 03:02, Ard Biesheuvel wrote:>> 1) From an EFI maintainer
->> perspective, is making the contract between
->>>> the boot stub and the kernel explicit viable?
->>>>
->>>
->>> No. The direction of travel has been to define EFI boot only in terms
->>> of the handover from the loader to the stub. What happens next is up
->>> to the architecture, and is deliberately not specified, because it is
->>> considered to be internal Linux ABI. We've deviated from this once for
->>> Xen on ARM, but this means we have already painted ourselves into a
->>> corner when it comes the way we use DT internally at the handover
->>> point between stub and kernel proper, and I am not eager to repeat
->>> that. Locking down the stub-to-kernel protocol for all architectures
->>> is not the way to go.
->>
->> To help provide some visual context, for EFI today there is,
->>
->>                                         bzImage
->> [EFI boot manager] -> [[efi-stub] -> [setup kernel] -> [main kernel]]
->>
->> Where the efi-stub is responsible for interacting with firmware to
->> configure the system, store that configuration for the setup kernel and
->> the main kernel, and then call EBS before entering the setup kernel.
->>
->> For Secure Launch the flow (on Intel) is,
->>
->>       CPU instruction                   bzImage
->> [preamble] -> [ACM] -> [[sl-stub] -> [setup kernel] -> [main kernel]]
->>
->> In order to make the CPU instruction call to enter the ACM the system
->> must be in a very specific quiescent state. This includes but not
->> exhaustively,
->>   * EBS must have been called
->>   * TPM should have all localities closed
->>   * IOMMU PMRs must be programmed appropriately
->>   * TXT heap space allocated
->>   * TXT heap space populated with config structures
->>   * All APs must be in a specific idle state
->>   * Execution is on the BSP
->> Carrying all this out is what is considered the DRTM preamble.
->>
+> On Fri, May 13, 2022 at 12:00:49PM -0500, Glenn Washburn wrote:
+> > From: John Lane <john@lane.uk.net>
+> >
+> > Add the options --key-file, --keyfile-offset, and --keyfile-size to
+> > cryptomount and code to put read the requested key file data and pass
+> > via the cargs struct. Note, key file data is for all intents and purposes
+> > equivalent to a password given to cryptomount. So there is no need to
+> > enable support for key files in the various crypto backends (eg. LUKS1)
+> > because the key data is passed just as if it were a password.
+> >
+> > Signed-off-by: John Lane <john@lane.uk.net>
+> > GNUtoo@cyberdimension.org: rebase, patch split, small fixes, commit message
+> > Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+> > development@efficientek.com: rebase and rework to use cryptomount arg passing,
+> >   minor fixes, improve commit message
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/disk/cryptodisk.c | 104 +++++++++++++++++++++++++++++++++++-
+> >  include/grub/cryptodisk.h   |   2 +
+> >  include/grub/file.h         |   2 +
+> >  3 files changed, 107 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> > index 9f5dc7acb..94640b502 100644
+> > --- a/grub-core/disk/cryptodisk.c
+> > +++ b/grub-core/disk/cryptodisk.c
+> > @@ -42,6 +42,9 @@ static const struct grub_arg_option options[] =
+> >      {"all", 'a', 0, N_("Mount all."), 0, 0},
+> >      {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
+> >      {"password", 'p', 0, N_("Password to open volumes."), 0, ARG_TYPE_STRING},
+> > +    {"key-file", 'k', 0, N_("Key file"), 0, ARG_TYPE_STRING},
+> > +    {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
+> > +    {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
+> >      {0, 0, 0, 0, 0, 0}
+> >    };
+> >
+> > @@ -1172,6 +1175,103 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+> >        cargs.key_len = grub_strlen (state[3].arg);
+> >      }
+> >
+> > +  if (state[4].set) /* keyfile */
+> > +    {
+> > +      char tmp_errmsg[GRUB_MAX_ERRMSG];
+> > +      const char *p = NULL;
+> > +      grub_file_t keyfile;
+> > +      unsigned long long keyfile_offset = 0, keyfile_size = 0;
+> > +
+> > +      if (state[5].set) /* keyfile-offset */
+> > +	{
+> > +	  grub_errno = GRUB_ERR_NONE;
+> > +	  keyfile_offset = grub_strtoull (state[5].arg, &p, 0);
+> > +
+> > +	  if (state[5].arg[0] == '\0' || *p != '\0')
+> > +	    {
+> > +	      if (grub_errno != GRUB_ERR_NONE)
+> > +		{
+> > +		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
+> > +		  return grub_error (grub_errno,
+> > +				     N_("non-numeric or invalid keyfile offset `%s': %s"),
+> > +				     state[5].arg, tmp_errmsg);
+> > +		}
+> > +	      else
+> > +		return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > +				   N_("invalid keyfile offset `%s': non-numeric"
+> > +				      " characters at end of number"),
+> > +				   state[5].arg);
 > 
-> Thanks for the explanation, this is really helpful.
-
-Your welcome.
-
->> This is the wrinkle because the setup kernel and main kernel are both
->> predicated on the efi-stub and the efi-stub is predicated on running
->> before EBS.
+> I think this does not give us a lot of value. I would just do
 > 
-> Matthew suggested this already, but can you explain why handling this
-> in a callback is not an option? I'd by sympathetic to specifying a
-> Linux specific protocol that can be grabbed before EBS() but can be
-> invoked after (but not, say after SetVirtualAddressMap(), to keep
-> things simple). That should allow us to call back into firmware to
-> perform the secure launch right before handing over.
+>    if (state[5].arg[0] == '\0' || *p != '\0')
+>      return grub_error (GRUB_ERR_BAD_NUMBER, ...
 
-Apologies, I was not meaning to suggest this was not an option. As you
-can see in the proposal posted, this approach is in fact being embraced.
-It is not explicit stated in the proposal, but the approach for the
-Secure Launch spec is to not explicitly dictate the location of the DL
-Handler. If a firmware manufacturer wants to implement a Secure Launch
-compliant DL Handler in firmware, this certainly would be welcomed, but
-should not be a requirement to enable Secure Launch. For instance, in
-the prototype the DL Handler is actually implemented as a stub in the
-setup kernel as that is the direction we are moving towards but may not
-be how the final implementation works.
+Even low value error information can be quite valuable to those that
+need it. Despite that, I'll make the suggested change.
 
-> My other suggestion, to use a minimal EFI environment just to boot the
-> kernel, still seems viable to me as well, but it would boil down to
-> mostly the same, thing, i.e., to inject an intermediate boot stage
-> between the call to the firmware's EBS() and calling the entrypoint of
-> the kernel proper. What I do like about this approach is that the EFI
-> stub could execute unprivileged, which means the secure launch kernel
-> could track *exactly* what the EFI stub is doing in terms of memory
-> accesses and protocol invocations, which seems a bit more robust than
-> the approximation of 'this might be interesting enough to measure'
-> that the industry seems to have settled on.
-
-IMHO that is the beauty of the Secure Launch spec. Just as you suggest,
-your EFI environment shim could track what the EFI stub does and record
-it in the SLRT. In addition, your shim could also implement the DL
-Handler to invoke the Dynamic Launch.
-
->> So how can this wrinkle be addressed? The TrenchBoot project
->> proposed that the information collected by the efi-stub be formally
->> documented for two reasons, 1. to allow the sl-stub to be aware of what
->> and where all external data is being injected into the kernel so any
->> data that may be security critical could be measured, and 2. it would
->> allow third parties, e.g. GRUB, could correctly configure the system,
->> pass all EFI related information correctly to the setup kernel and the
->> main kernel before executing the preamble. Where the former is more of a
->> concern than enabling the latter.
->>
 > 
-> The reason I am not willing to lock down the stub<->kernel boot
-> protocol is because it doesn't scale: currently, the discussion is
-> about x86, which is a bit different because we already so many ways to
-> boot it, but for other architectures, this is going to create a huge
-> maintenance burden: arm64, RISC-V and now LoongArch are all adding EFI
-> boot support and are looking to support ACPI, SMBIOS and other
-> features as well, and these are all gated on EFI boot, which requires
-> booting via the stub.
-
-As I mentioned in the Secure Launch spec proposal, it was not correct
-for us to seek that the efi-stub<->kernel interface to be standardized.
-The reality is that Secure Launch is an entrypoint itself and like the
-efi-stub should provide an interface specifying how and what needs to be
-provided to it for it to function correctly.
-
-> I'm not eager to kick this can down the road and go with something
-> that inevitably implies either specifying and maintaining a whole
-> array of internal protocols as external ABI, or revisiting this
-> discussion and coming up with two different ways to do DRTM depending
-> on whether you are running x86 or not.
-
-Agreed, which is why we went back and worked on what is the proper way
-to address this problem. As has been mentioned many times, while x86 may
-have the most mature Dynamic Launch capability, it is not the only
-platform with Dynamic Launch. The goal for TrenchBoot is to provide a
-common experience, to the extent possible, for using Dynamic Launch
-across the different platforms that provide the capability. And to be
-clear, that is especially true for different environments on the same
-architecture. Specifically, we want setup and configuration to be the
-same on x86 coreboot and x86 UEFI.
-
->> Relating to what information is security critical, this can be a bit
->> subjective. For example Dave Weston has a twitter thread[1][2][3] over
->> what state Azure Attestation can validate for a DRTM Windows system.
->> This reflects what Microsoft believes it's customers will want to
->> validate about a Windows system before accessing services and data
->> stored in Azure. For Linux Secure Launch measuring everything would
->> obviously provide the finest grain of assertions regarding how the
->> kernel was configured to run but that comes at the expense that is
->> incurred for taking the measurements. To date the selection of
->> measurements have been an attempt of balancing the most meaningful
->> measurements with how many measurements should be taken. For instance it
->> would be possible to hash the SRTM (firmware) TPM event log to provide
->> an assertion of what its contents were at dynamic launch. Is that a
->> meaningful measurement? Not necessarily since there are other means to
->> validate the log but there is likely someone who is super cautious and
->> would like to see the extra layer of validation.
->>
+> > +	    }
+> > +	}
+> > +
+> > +      if (state[6].set) /* keyfile-size */
+> > +	{
+> > +	  grub_errno = GRUB_ERR_NONE;
+> > +	  keyfile_size = grub_strtoull (state[6].arg, &p, 0);
+> > +
+> > +	  if (state[6].arg[0] == '\0' || *p != '\0')
+> > +	    {
+> > +	      if (grub_errno != GRUB_ERR_NONE)
+> > +		{
+> > +		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
+> > +		  return grub_error (grub_errno,
+> > +				     N_("non-numeric or invalid keyfile offset `%s': %s"),
+> > +				     state[5].arg, tmp_errmsg);
+> > +		}
+> > +	      else
+> > +		return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > +				   N_("invalid keyfile offset `%s': non-numeric"
+> > +				      " characters at end of number"),
+> > +				   state[6].arg);
 > 
-> So how will the above translate into meaningful and fair feedback in
-> response to proposed changes to this documented stub<->kernel handover
-> protocol, once the need arrives to make changes? Is this super
-> cautious person going to be the one NAKing everything just because he
-> is super cautious?
-
-There is only a mentioning of it in the proposal, but for the Secure
-Launch specification there will be a policy entry that will remove the
-need for having what will be measured codified in the kernel. It will
-allow measurement mechanisms to be implemented in the sl-stub and the
-policy will allow the selection and configuration of the mechanisms.
-
-> Pardon the skepticism, but I am really reluctant to let this cat out
-> of the bag if the requirements are so vague and there doesn't seem to
-> consensus on the scope of DRTM.
-
-I would say the scope is no less vague than it is for efi-stub. UEFI and
-kernel features will increase that will change the behavior of the
-kernel and affect its ability to protect information within the system.
-As this changes, DRTM will need to be able to measure this expansion so
-that it may be able to assert the system state/abilities to a user, a
-cloud or an enterprise.
-
-> Another thing I missed is how these systems are supposed to carry out
-> the tasks that the stub currently handles: Matt mentioned setting
-> MemoryOverwriteRequest, but there is also TPM event log handling, and
-> other bits and pieces. Are you saying this is all going to be part of
-> this boot protocol as well?
-
-This is no longer an issue with the new proposal.
-
->>>> 2) If so, is it desirable?
->>>>
->>>> 3) If either (1) or (2) is "no", is it reasonable to ensure that all
->>>> potentially security-critical state or configuration changes to the
->>>> boot stub are reviewed by DRTM people to verify whether the secure
->>>> launch code needs to be updated to match?
->>>
->>> Wouldn't it be better for the secure launch kernel to boot the EFI
->>> entrypoint directly? As it happens, I just completed a PoC last week
->>> for a minimal implementation of EFI (in Rust) that only carries the
->>> pieces that the EFI stub needs to boot Linux. It is currently just a
->>> proof of concept that only works on QEMU/arm64, but it should not be
->>> too hard to adapt it for x86 and for booting a kernel that has already
->>> been loaded to memory.
->>
->> IIUC, as you can see above, entering the efi-stub from the dynamic
->> launch will fail because EBS will have been called.
->>
+> Ditto.
 > 
-> I think you are missing my point here, tbh. What I am suggesting here
-> is to run a separate, minimal EFI implementation, which has its own
-> EBS() which is unrelated to the firmware one. Matthew pointed out some
-> issues with this approach, but the fundamental idea is that it is just
-> an impedance matcher that looks like EFI to the EFI stub, but is
-> really just a loader with a memory map and some config tables.
-
-I apologize, but I read "Wouldn't it be better for the secure launch
-kernel to boot the EFI entrypoint directly?" to mean that you would be
-looking for EFI entrypoint to be called by the Dyanmic Launch. If that
-is the case, then again I am not sure how you would make this work as is
-suggested.
-
-Let me clarify a little further on how Dynamic Launch hardware works.
-When the Dynamic Launch CPU instruction is called by the preamble, the
-system enters a new type of execution state, on Intel it is literally a
-separate CPU mode referred to as SMX. A very simplistic way to think of
-this is that the system has gone through a soft warm boot, but
-everything is now different. Instead of coming in through the reset
-vector, the system will jump to the DLME entrypoint that was registered
-during the preamble. There will be DMA protections in place protecting
-the regions specified during the preamble, and the CPU will function in
-a slightly different manner. For instance the AP rendezvous procedure
-has to be done differently, if a standard INIT-SIPI-SIPI rendezvous is
-attempted the system will fault. In the end, this is done to ensure to
-the best ability that the system is in a proper state and the only
-software executing is that which was measured by the CPU. It is a bit
-impressive what the CPU does, and for Intel CPUs there is a fair amount
-of detail documented under the SDM documentation for GETSEC[SENTER] [1].
-This is one of the reasons there is a fair bit of assembly in the secure
-launch patch series, as there is a very specific way in which the system
-needs to be brought up from the minimal state it is left in by the
-GETSEC[SENTER] instruction to a state that the setup kernel is able to
-take control.
-
-This might be made to work by making this EFI shim capable of being
-entered by the Dynamic Launch and then call into the efi-stub. But tbh
-this is a non-starter from our perspective as this would then force all
-x86 environments to run this EFI shim, specifically coreboot
-environments. Just as Linux-EFI is not being pushed to work like a
-non-efi environment for Dynamic Launch, it would not be fair to force
-non-EFI environments to function like an EFI environment.
-
-As suggested above, under the Secure Launch spec proposal, the EFI shim
-would work very well as a preamble environment that implements the
-Secure Launch spec.
-
-[1] https://github.com/HJLebbink/asm-dude/wiki/GETSEC%5BSENTER%5D
-
-> The requirement for this came up in the confidential computing space,
-> but for bare metal, it seems having a tiny EFI-like shim that can only
-> boot a Linux kernel (or other EFI-like payloads with no dependencies
-> on the driver model or other UEFI/PI bloat) might be useful here as
-> well, especially because it would be completely generic from the EFI
-> side of things, as opposed to creating yet another project with
-> intimate knowledge of struct bootparams, device trees, where in memory
-> the kernel may be loaded on architecture X, where in memory the initrd
-> may be loaded on architecture X, etc etc.
+> > +	    }
+> > +
+> > +	  if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
+> > +	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> > +			       N_("key file size exceeds maximum (%d)"),
+> > +			       GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
+> > +
+> > +	  if (keyfile_size == 0)
+> > +	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
 > 
-> So the bottom line is that we will have to make this work with EFI
-> boot one way or the other, but skipping the EFI stub altogether is
-> really not an option, unless you want to carry the burden of keeping
-> your code in sync with the kernel. Locking this down as external ABI
-> is not acceptable to me.
+> Nit, I would move this before the "if (keyfile_size > ...". This would
+> be more natural.
 
-Agreed, which is why just as efi-stub has its entry interface that every
-bootmanager/bootloader must implement, the sl-stub is an entrypoint that
-will implement the Secure Launch specification for how it should be
-entered, whether that is by efi-stub or an EFI shim underneath efi-stub.
+Sure thing.
 
-V/r,
-Daniel P. Smith
+Glenn
+
+> 
+> Daniel
 
