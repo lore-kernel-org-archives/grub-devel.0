@@ -1,76 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nrmoa-00046Z-LJ
-	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 16:32:09 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60668)
+	id 1nrn9B-0002n1-1N
+	for mharc-grub-devel@gnu.org; Thu, 19 May 2022 16:53:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35178)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nrmoU-00044m-Dy
- for grub-devel@gnu.org; Thu, 19 May 2022 16:32:04 -0400
-Received: from mail-vs1-xe2f.google.com ([2607:f8b0:4864:20::e2f]:33727)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nrmoR-0000AN-SI
- for grub-devel@gnu.org; Thu, 19 May 2022 16:32:01 -0400
-Received: by mail-vs1-xe2f.google.com with SMTP id z6so6411851vsp.0
- for <grub-devel@gnu.org>; Thu, 19 May 2022 13:31:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=Ok/nTdjnn0JCcGUCWawOaALPXbZiCa9n/LnSy55Ptug=;
- b=Qfbgu3CFGmgVeijIaroODtqEUtGdKzmC8biutILYMvE9qAE9eNhBKbeqGFL5a0DYmr
- /90ZPRlnoadm2S+8wOntVVl3LDekeqdCFjADuuNz/AqQjIVIjF2QWthBTrCYdOBtZz2Y
- uL0MnIM8THBCeX69PL4var7Sx7nnuWuW+qLoxBHWLftHoq/9WOEAKBbMjrM+IYQadgav
- 0DBQabFYfGWFK3ihHskDfwCUSE9HXQrviP9xDg/lMsSxzq1mkdoAo5i2LHnhfcYoic2x
- WSm2ZuU7X0lwUog5s1p/xyh+4aBwda2CMrmW6c/4RM9iwxOiHaXLuopxYa6VMWatKfml
- DNTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=Ok/nTdjnn0JCcGUCWawOaALPXbZiCa9n/LnSy55Ptug=;
- b=hNnG3VAwS5qVCsbB5e03X6LOOv/CezGsZhqvNGL2qNJrTGJ4Byh4xhttA336wShsgp
- CIYu1YKLizn5fhwwwpsu5nXE6gLS8v2HTB7KNIm1ZsM18/i1TYsFyb8PY5B0ItOXXjnz
- A6uQhwoLwaS612M/5QndmXXS8VipbiVxyYChM2xot+zTlKpK1oVWloRQJCLrqSLdzYnX
- WiqcL6ZuTMLG1ZMsLO6qlxqKMOQOK2NSfRxaSEFse8+vYYiZcKeTy/N7+EBlSn0zEYdT
- vxJzdO5dTQexD8IjBSOz904lXYy9D0S0jpzl/fbEctRETSHYxM7MkxcS2NhSDx0/iCr5
- Uxnw==
-X-Gm-Message-State: AOAM532N4oBO2MDiEDSmN1bvY+QMG26ksrey2OM8nltu2Tclg6XaHUTt
- UxwiQWhi6OHn+U2csWxgvNamHg==
-X-Google-Smtp-Source: ABdhPJzSYCuIY6Ti0rLQRvNUqgCHSBszGcWLt0Grzwu9WwXOojPTlc1Mk0QwpWV0tDf1atgXbDk1Uw==
-X-Received: by 2002:a67:e19a:0:b0:335:e34b:1374 with SMTP id
- e26-20020a67e19a000000b00335e34b1374mr3205377vsl.22.1652992316168; 
- Thu, 19 May 2022 13:31:56 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- y23-20020a67dd17000000b0032d275e6914sm314006vsj.20.2022.05.19.13.31.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 19 May 2022 13:31:55 -0700 (PDT)
-Date: Thu, 19 May 2022 15:31:48 -0500
-From: Glenn Washburn <development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
+ id 1nrn97-0002mm-QB
+ for grub-devel@gnu.org; Thu, 19 May 2022 16:53:22 -0400
+Received: from mail.efficios.com ([167.114.26.124]:47168)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
+ id 1nrn95-0002yo-Me
+ for grub-devel@gnu.org; Thu, 19 May 2022 16:53:21 -0400
+Received: from localhost (localhost [127.0.0.1])
+ by mail.efficios.com (Postfix) with ESMTP id BAA993FF920;
+ Thu, 19 May 2022 16:52:55 -0400 (EDT)
+Received: from mail.efficios.com ([127.0.0.1])
+ by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
+ with ESMTP id NcU1NQXaTYkD; Thu, 19 May 2022 16:52:55 -0400 (EDT)
+Received: from localhost (localhost [127.0.0.1])
+ by mail.efficios.com (Postfix) with ESMTP id 054803FFA80;
+ Thu, 19 May 2022 16:52:55 -0400 (EDT)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 054803FFA80
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=default; t=1652993575;
+ bh=hRqX/1/zvmLhDc2X4UqVc+aPrmBFF5pp8gmXx9RROoI=;
+ h=Date:From:To:Message-ID:MIME-Version;
+ b=g5knJmGbcjvpn1wHQVog3IMOM1Dngx3Pvl4ZBvR4Xto2SUHgY6BhpNgDzi/gKHqlc
+ j4roRhjhNWq7UqPflM9uSLS4DDJ7BlhHnXuY3vQp+my8UJHPPwpLXeDoiij84UkX3G
+ fN1rkiALC5/w5c7anbpKqxkIFBlmTI3LEjQXUeXqn8Ye4J4JBjbRANPqkntavsVwnf
+ WAIzjCP7MoBIEFx7FYJrVvwLRnSbX4buKWQ+RUeiAhHd/l3u/yZ4kG7Ss59SBcPk0E
+ eS1izUVxL9bLWA2xphwD43GvHq4+XNmLpwN0hji+7/GjRBttVwqpHQtzLx6m3ALEsh
+ sEtxTy8VOfVQA==
+X-Virus-Scanned: amavisd-new at efficios.com
+Received: from mail.efficios.com ([127.0.0.1])
+ by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
+ with ESMTP id KOLUblrz7p4u; Thu, 19 May 2022 16:52:54 -0400 (EDT)
+Received: from mail03.efficios.com (mail03.efficios.com [167.114.26.124])
+ by mail.efficios.com (Postfix) with ESMTP id EAE303FF8B9;
+ Thu, 19 May 2022 16:52:54 -0400 (EDT)
+Date: Thu, 19 May 2022 16:52:54 -0400 (EDT)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
- Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
-Subject: Re: [PATCH v2 4/5] cryptodisk: Use enum constants as indexes into
- cryptomount option array
-Message-ID: <20220519153148.5f135aca@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220519182411.avtawk6w2zr7aegm@tomti.i.net-space.pl>
-References: <cover.1652461132.git.development@efficientek.com>
- <e7fd2c8cb26f85ac5beae8e54596fe8cad056ac0.1652461132.git.development@efficientek.com>
- <20220519182411.avtawk6w2zr7aegm@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, 
+ Vladimir phcoder Serbinenko <phcoder@gmail.com>, 
+ grub-devel <grub-devel@gnu.org>, Paul Menzel <pmenzel@molgen.mpg.de>, 
+ Robbie Harwood <rharwood@redhat.com>
+Message-ID: <1711366171.63066.1652993574862.JavaMail.zimbra@efficios.com>
+In-Reply-To: <20220519183603.i2i4qz67ume3eagd@tomti.i.net-space.pl>
+References: <20220505142456.58107-1-mathieu.desnoyers@efficios.com>
+ <20220519183603.i2i4qz67ume3eagd@tomti.i.net-space.pl>
+Subject: Re: [PATCH v3] grub-mkconfig linux: Fix quadratic algorithm for
+ sorting menu items
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e2f;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe2f.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Originating-IP: [167.114.26.124]
+X-Mailer: Zimbra 8.8.15_GA_4257 (ZimbraWebClient - FF100
+ (Linux)/8.8.15_GA_4257)
+Thread-Topic: grub-mkconfig linux: Fix quadratic algorithm for sorting menu
+ items
+Thread-Index: TAZRmOsVfe8cuiau+pp6MBSxywuNzA==
+Received-SPF: pass client-ip=167.114.26.124; envelope-from=compudj@efficios.com;
+ helo=mail.efficios.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -83,62 +81,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 May 2022 20:32:06 -0000
+X-List-Received-Date: Thu, 19 May 2022 20:53:22 -0000
 
-On Thu, 19 May 2022 20:24:11 +0200
-Daniel Kiper <dkiper@net-space.pl> wrote:
-
-> On Fri, May 13, 2022 at 12:00:50PM -0500, Glenn Washburn wrote:
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/disk/cryptodisk.c | 53 ++++++++++++++++++++++---------------
-> >  1 file changed, 32 insertions(+), 21 deletions(-)
-> >
-> > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> > index 94640b502..ecbda7ce9 100644
-> > --- a/grub-core/disk/cryptodisk.c
-> > +++ b/grub-core/disk/cryptodisk.c
-> > @@ -35,6 +35,17 @@ GRUB_MOD_LICENSE ("GPLv3+");
-> >
-> >  grub_cryptodisk_dev_t grub_cryptodisk_list;
-> >
-> > +enum
-> > +  {
-> > +    OPTION_UUID,
-> > +    OPTION_ALL,
-> > +    OPTION_BOOT,
-> > +    OPTION_PASSWORD,
-> > +    OPTION_KEYFILE,
-> > +    OPTION_KEYFILE_OFFSET,
-> > +    OPTION_KEYFILE_SIZE
-> > +  };
+----- On May 19, 2022, at 2:36 PM, Daniel Kiper dkiper@net-space.pl wrote:
+[...]
 > 
-> I would prefer constants here.
+> Could you do the same in util/grub.d/20_linux_xen.in? Both should be
+> kept in sync. And you are not first one who updates 10_linux.in only.
+> If you could make a patch which adds something like "Keep logic in sync
+> with..." to the util/grub.d/10_linux.in and util/grub.d/20_linux_xen.in
+> that would be perfect.
 
-I chose enum because that is consistent with many other commands. By
-"constants" do you mean CPP defined macros? I can imagine you would
-mean variables with the "const" property. Without having done an
-exhaustive search, I don't believe any commands use CPP macros for the
-index. Here's a list of files for commands that use enums as the index:
+AFAIU, 20_linux_xen.in does:
 
-grub-core/commands/i386/pc/drivemap.c
-grub-core/commands/file.c
-grub-core/commands/pgp.c
-grub-core/commands/search_wrap.c
-grub-core/term/gfxterm_background.c
-grub-core/term/serial.c
-grub-core/term/terminfo.c
+while [ "x${xen_list}" != "x" ] ; do
+    list="${linux_list}"
+    current_xen=`version_find_latest $xen_list`
+    [....]
+    while [ "x$list" != "x" ] ; do
+        linux=`version_find_latest $list`
+        [...]
+        list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
+    done
+    if [ x"$is_top_level" != xtrue ]; then
+        echo '  }'
+    fi
+    xen_list=`echo $xen_list | tr ' ' '\n' | fgrep -vx "$current_xen" | tr '\n' ' '`
+done
 
-The benefits of enum over CPP macro is that inserting into the enum
-list automatically renumbers the subsequent constants in the list. I
-failing to think of a good way to do that with CPP macros. Could you
-explain a little further precisely what you're wanting (maybe I've
-guessed wrong) and why you see it as superior to using enums?
+Which adds yet another loop iterating on each item of "xen_list". For each of those,
+there is an iteration on "linux_list".
 
-Glenn
+I can do the change, like I can do the change for other OSes, but I don't have
+the environment to test those changes. Would you be OK if I submit an untested
+patch for someone else to try out ?
+
+I notice that 10_hurd.in and 10_kfreebsd.in also have the exact same inefficient pattern.
+Would you be OK if I also change them and let the change be tested by those who have
+those environments ?
 
 > 
-> Otherwise patches LGTM.
+> Did you consider Oskari's comment sent in the other email?
+
+I just did, sorry for the delay, I missed his email because it was only
+sent to the list.
+
+Thanks,
+
+Mathieu
+
 > 
 > Daniel
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+http://www.efficios.com
 
