@@ -1,52 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ns3la-0008FM-Kv
+	id 1ns3la-0008Fd-QU
 	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 10:38:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51282)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51280)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1ns3lR-00086b-Ra
+ id 1ns3lR-00086Z-Nr
  for grub-devel@gnu.org; Fri, 20 May 2022 10:38:02 -0400
-Received: from mail.efficios.com ([167.114.26.124]:48410)
+Received: from mail.efficios.com ([167.114.26.124]:48422)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1ns3lO-00066h-Uy
+ id 1ns3lO-00066n-V1
  for grub-devel@gnu.org; Fri, 20 May 2022 10:38:01 -0400
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 25D713EF2C3;
- Fri, 20 May 2022 10:37:54 -0400 (EDT)
+ by mail.efficios.com (Postfix) with ESMTP id 5657C3EF59C
+ for <grub-devel@gnu.org>; Fri, 20 May 2022 10:37:54 -0400 (EDT)
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id b3gc5rN_MQSF; Fri, 20 May 2022 10:37:53 -0400 (EDT)
+ with ESMTP id 8Yu3m316RVel; Fri, 20 May 2022 10:37:54 -0400 (EDT)
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id BA3F13EF46F;
+ by mail.efficios.com (Postfix) with ESMTP id CB59C3EEFFA;
  Fri, 20 May 2022 10:37:51 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com BA3F13EF46F
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com CB59C3EEFFA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
  s=default; t=1653057471;
- bh=5iW6z6oVuJE+VIGGJTMQsuScR51/X4ZyaFyE2J6AzNA=;
+ bh=GkaxVZ6S6IwtbA92BmlSUSl0C7UAOCZItl/rKqS0MoQ=;
  h=From:To:Date:Message-Id:MIME-Version;
- b=lkprOEjkoAoeTiFbb8DvPhAtI+r8xzL/vZFs2lyqUMyXC5SNTEgLv3hUOBmpovaCa
- iHZDRpwIQfwKRchf1gyi9GpXhkQD4Gy6PSwl0kENbtyI7g1JEm2yDi0tWH6b/AruOc
- iyArjpY40AELvTOt0jLNdFeEZLYzUGHAQGTRCupqLcSYGAoJPPVJJqA6Bpz5jvDDEd
- MMAzHtS26iuySHAaE7XsjSOh6H3GcWjI5iutykm+vefbuBhb2HL7UV1EF1H9Z8CvKk
- dE8jK1YZX/eeroCwySDgB2BPR+2YPRteQHqUTsL7zZwYIKqPYUdz9cgEYCXHjlGkSr
- /b7SbUOcCO5+w==
+ b=kognL2KUcI7k3QxiTxl/bIksEZcBr4SUPdjNywybVD/iCx5qHr2rBtPgapW455n9o
+ DcYU8OGmgYL3GHZsNgFmZYXfESFbImquCb3yilbvSHvoSv+AtLRDHhfTi6Q3sckT1Z
+ y/oy5nOKkY9XkbXE3x1VbqKLHdkBwIi0PAbdZX1PSgvWUUDUXCf3HPIs96VBUSyDYV
+ rHUNxsUmborUNPLt52DckJYKyV0+SZHlWePMVI2nwRCy/hfyr8KHjsUrQWvvVPJ1yo
+ 2uWDukWQ/9ls4dx2X7/V/+614GbJONRQLRpTwwXtUgfCKQxQ4P6xXt4V+ksIaXK/Th
+ kpPe/7NZNSkmw==
 X-Virus-Scanned: amavisd-new at efficios.com
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id 2XF23ZBi0Gaw; Fri, 20 May 2022 10:37:51 -0400 (EDT)
+ with ESMTP id 7vSRYst9QDFe; Fri, 20 May 2022 10:37:51 -0400 (EDT)
 Received: from thinkos.internal.efficios.com (192-222-180-24.qc.cable.ebox.net
  [192.222.180.24])
- by mail.efficios.com (Postfix) with ESMTPSA id 8C9683EF150;
+ by mail.efficios.com (Postfix) with ESMTPSA id BFDFC3EF151;
  Fri, 20 May 2022 10:37:50 -0400 (EDT)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: grub-devel@gnu.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Samuel Thibault <samuel.thibault@ens-lyon.org>
-Subject: [RFC PATCH v3 3/5] grub-mkconfig hurd: Fix quadratic algorithm for
- sorting menu items
-Date: Fri, 20 May 2022 10:37:39 -0400
-Message-Id: <20220520143741.217690-4-mathieu.desnoyers@efficios.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH v3 5/5] Cleanup: grub-mkconfig_lib: remove unused version
+ comparison functions
+Date: Fri, 20 May 2022 10:37:41 -0400
+Message-Id: <20220520143741.217690-6-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
 References: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
@@ -75,65 +74,83 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 20 May 2022 14:38:03 -0000
 
-The current implementation of the 10_hurd script implements its menu
-items sorting in bash with a quadratic algorithm, calling "sed", "sort",
-"head", and "grep" to compare versions between individual lines, which
-is annoyingly slow for kernel developers who can easily end up with
-50-100 kernels in their boot partition.
-
-This fix is ported from the 10_linux script, which has a similar
-quadratic code pattern.
-
-[ Note: this is untested. I would be grateful if anyone with a Hurd
-  environment could test it before it is merged. ]
+There are no users left of version_find_latest(), version_test_gt(), and
+version_test_numeric(). Remove those unused helper functions. Using
+those helper functions is what caused the quadratic sorting performance
+issues in the first place, so removing them is a net win.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
 ---
- util/grub.d/10_hurd.in | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ util/grub-mkconfig_lib.in | 51 ---------------------------------------
+ 1 file changed, 51 deletions(-)
 
-diff --git a/util/grub.d/10_hurd.in b/util/grub.d/10_hurd.in
-index 2ab3a97e6..e0f290ae8 100644
---- a/util/grub.d/10_hurd.in
-+++ b/util/grub.d/10_hurd.in
-@@ -195,11 +195,17 @@ title_correction_code=3D
- # Extra indentation to add to menu entries in a submenu. We're not in a =
-submenu
- # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
- submenu_indentation=3D""
--is_top_level=3Dtrue
+diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+index fc14afdb3..de1bb5310 100644
+--- a/util/grub-mkconfig_lib.in
++++ b/util/grub-mkconfig_lib.in
+@@ -218,57 +218,6 @@ version_sort ()
+    esac
+ }
 =20
--while [ "x$kernels" !=3D "x" ] ; do
--  kernel=3D`version_find_latest $kernels`
-+# Perform a reverse version sort on the entire kernels list.
-+# Temporarily replace the '.old' suffix by ' 1' and append ' 2' for all
-+# other files to order the '.old' files after their non-old counterpart
-+# in reverse-sorted order.
-+
-+reverse_sorted_kernels=3D$(echo ${kernels} | tr ' ' '\n' | sed -e 's/\.o=
-ld$/ 1/' -e '/ 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/' -e =
-'s/ 2$//')
-=20
-+is_top_level=3Dtrue
-+
-+for kernel in ${reverse_sorted_kernels}; do
-   # The GRUB_DISABLE_SUBMENU option used to be different than others sin=
-ce it was
-   # mentioned in the documentation that has to be set to 'y' instead of =
-'true' to
-   # enable it. This caused a lot of confusion to users that set the opti=
-on to 'y',
-@@ -219,8 +225,6 @@ while [ "x$kernels" !=3D "x" ] ; do
-=20
-   hurd_entry "$kernel" advanced
-   hurd_entry "$kernel" recovery
+-version_test_numeric ()
+-{
+-  version_test_numeric_a=3D"$1"
+-  version_test_numeric_cmp=3D"$2"
+-  version_test_numeric_b=3D"$3"
+-  if [ "$version_test_numeric_a" =3D "$version_test_numeric_b" ] ; then
+-    case "$version_test_numeric_cmp" in
+-      ge|eq|le) return 0 ;;
+-      gt|lt) return 1 ;;
+-    esac
+-  fi
+-  if [ "$version_test_numeric_cmp" =3D "lt" ] ; then
+-    version_test_numeric_c=3D"$version_test_numeric_a"
+-    version_test_numeric_a=3D"$version_test_numeric_b"
+-    version_test_numeric_b=3D"$version_test_numeric_c"
+-  fi
+-  if (echo "$version_test_numeric_a" ; echo "$version_test_numeric_b") |=
+ version_sort | head -n 1 | grep -qx "$version_test_numeric_b" ; then
+-    return 0
+-  else
+-    return 1
+-  fi
+-}
 -
--  kernels=3D`echo $kernels | tr ' ' '\n' | fgrep -vx "$kernel" | tr '\n'=
- ' '`
- done
-=20
- # If at least one kernel was found, then we need to
+-version_test_gt ()
+-{
+-  version_test_gt_a=3D"`echo "$1" | sed -e "s/[^-]*-//"`"
+-  version_test_gt_b=3D"`echo "$2" | sed -e "s/[^-]*-//"`"
+-  version_test_gt_cmp=3Dgt
+-  if [ "x$version_test_gt_b" =3D "x" ] ; then
+-    return 0
+-  fi
+-  case "$version_test_gt_a:$version_test_gt_b" in
+-    *.old:*.old) ;;
+-    *.old:*) version_test_gt_a=3D"`echo "$version_test_gt_a" | sed -e 's=
+/\.old$//'`" ; version_test_gt_cmp=3Dgt ;;
+-    *:*.old) version_test_gt_b=3D"`echo "$version_test_gt_b" | sed -e 's=
+/\.old$//'`" ; version_test_gt_cmp=3Dge ;;
+-  esac
+-  version_test_numeric "$version_test_gt_a" "$version_test_gt_cmp" "$ver=
+sion_test_gt_b"
+-  return "$?"
+-}
+-
+-version_find_latest ()
+-{
+-  version_find_latest_a=3D""
+-  for i in "$@" ; do
+-    if version_test_gt "$i" "$version_find_latest_a" ; then
+-      version_find_latest_a=3D"$i"
+-    fi
+-  done
+-  echo "$version_find_latest_a"
+-}
+-
+ # One layer of quotation is eaten by "" and the second by sed; so this t=
+urns
+ # ' into \'.
+ grub_quote () {
 --=20
 2.30.2
 
