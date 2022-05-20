@@ -1,51 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ns3la-0008F8-Fs
+	id 1ns3la-0008FM-Kv
 	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 10:38:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51288)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51282)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1ns3lS-00086d-1B
+ id 1ns3lR-00086b-Ra
  for grub-devel@gnu.org; Fri, 20 May 2022 10:38:02 -0400
-Received: from mail.efficios.com ([167.114.26.124]:48370)
+Received: from mail.efficios.com ([167.114.26.124]:48410)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1ns3lO-00066Q-Uy
+ id 1ns3lO-00066h-Uy
  for grub-devel@gnu.org; Fri, 20 May 2022 10:38:01 -0400
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id B3D993EEFF9
- for <grub-devel@gnu.org>; Fri, 20 May 2022 10:37:51 -0400 (EDT)
+ by mail.efficios.com (Postfix) with ESMTP id 25D713EF2C3;
+ Fri, 20 May 2022 10:37:54 -0400 (EDT)
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id 3GRBEo9fotkD; Fri, 20 May 2022 10:37:50 -0400 (EDT)
+ with ESMTP id b3gc5rN_MQSF; Fri, 20 May 2022 10:37:53 -0400 (EDT)
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 743253EEFF8;
- Fri, 20 May 2022 10:37:50 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 743253EEFF8
+ by mail.efficios.com (Postfix) with ESMTP id BA3F13EF46F;
+ Fri, 20 May 2022 10:37:51 -0400 (EDT)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com BA3F13EF46F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=default; t=1653057470;
- bh=/4V1AwUSvaxxlYlXNQe5Zy372n8rTbUR8vZ9kRmxnT0=;
+ s=default; t=1653057471;
+ bh=5iW6z6oVuJE+VIGGJTMQsuScR51/X4ZyaFyE2J6AzNA=;
  h=From:To:Date:Message-Id:MIME-Version;
- b=WyLhv9fwWb+pe5t6dDF2VwGHjRObFnqJl1CJFqmGt4SOPUw2HeTi1f4sGDBTJmA1P
- 5C/X61L2FtWZJjnxSG0vwidALN3gUHwAtGQUMF8J+K5n6q+EZPK8hBaLJ1cxnF966N
- CVc3nE2MSFAgtAHVwwlrPtul26XNY/2YN7FOGV/zUXJ9SnZE6yZXK+xPjwMJ953Q6Z
- 8dXrif/xbeH6wwZdJrqOabld7aE+FUOCaTy/nz5Z7cBVL59DXvN0jtYcm/MbCcuLnA
- 0ZZjRwspjX6ArpisR0Er3PYIY6JaCtneRRnM/rcPA2sgZcNbSSryy41WcoEa1arOQS
- RTqAQ32JIywtg==
+ b=lkprOEjkoAoeTiFbb8DvPhAtI+r8xzL/vZFs2lyqUMyXC5SNTEgLv3hUOBmpovaCa
+ iHZDRpwIQfwKRchf1gyi9GpXhkQD4Gy6PSwl0kENbtyI7g1JEm2yDi0tWH6b/AruOc
+ iyArjpY40AELvTOt0jLNdFeEZLYzUGHAQGTRCupqLcSYGAoJPPVJJqA6Bpz5jvDDEd
+ MMAzHtS26iuySHAaE7XsjSOh6H3GcWjI5iutykm+vefbuBhb2HL7UV1EF1H9Z8CvKk
+ dE8jK1YZX/eeroCwySDgB2BPR+2YPRteQHqUTsL7zZwYIKqPYUdz9cgEYCXHjlGkSr
+ /b7SbUOcCO5+w==
 X-Virus-Scanned: amavisd-new at efficios.com
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id 4c2mNyb2kYts; Fri, 20 May 2022 10:37:50 -0400 (EDT)
+ with ESMTP id 2XF23ZBi0Gaw; Fri, 20 May 2022 10:37:51 -0400 (EDT)
 Received: from thinkos.internal.efficios.com (192-222-180-24.qc.cable.ebox.net
  [192.222.180.24])
- by mail.efficios.com (Postfix) with ESMTPSA id 58EBE3EEFF5;
+ by mail.efficios.com (Postfix) with ESMTPSA id 8C9683EF150;
  Fri, 20 May 2022 10:37:50 -0400 (EDT)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: grub-devel@gnu.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Subject: [RFC PATCH v3 1/5] grub-mkconfig linux: Fix quadratic algorithm for
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Samuel Thibault <samuel.thibault@ens-lyon.org>
+Subject: [RFC PATCH v3 3/5] grub-mkconfig hurd: Fix quadratic algorithm for
  sorting menu items
-Date: Fri, 20 May 2022 10:37:37 -0400
-Message-Id: <20220520143741.217690-2-mathieu.desnoyers@efficios.com>
+Date: Fri, 20 May 2022 10:37:39 -0400
+Message-Id: <20220520143741.217690-4-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
 References: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
@@ -74,142 +75,62 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 20 May 2022 14:38:03 -0000
 
-The current implementation of the 10_linux script implements its menu
+The current implementation of the 10_hurd script implements its menu
 items sorting in bash with a quadratic algorithm, calling "sed", "sort",
 "head", and "grep" to compare versions between individual lines, which
 is annoyingly slow for kernel developers who can easily end up with
-50-100 kernels in /boot.
+50-100 kernels in their boot partition.
 
-As an example, on a Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz, running:
+This fix is ported from the 10_linux script, which has a similar
+quadratic code pattern.
 
-  /usr/sbin/grub-mkconfig > /dev/null
-
-With 44 kernels in /boot, this command takes 10-15 seconds to complete.
-After this fix, the same command runs in 5 seconds.
-
-With 116 kernels in /boot, this command takes 40 seconds to complete.
-After this fix, the same command runs in 8 seconds.
-
-For reference, the quadratic algorithm here is:
-
-while [ "x$list" !=3D "x" ] ; do      <--- outer loop
-  linux=3D`version_find_latest $list`
-    version_find_latest()
-      for i in "$@" ; do            <--- inner loop
-        version_test_gt()
-          fork+exec sed
-            version_test_numeric()
-              version_sort
-                fork+exec sort
-              fork+exec head -n 1
-              fork+exec grep
-  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
-    tr
-    fgrep
-    tr
-
-So all commands executed under version_test_gt() are executed
-O(n^2) times where n is the number of kernel images in /boot.
-
-Here is the improved algorithm proposed:
-
-- Prepare a list with all the relevant information for ordering by a sing=
-le
-  sort(1) execution. This is done by renaming ".old" suffixes by " 1" and
-  by suffixing all other files with " 2", thus making sure the ".old" ent=
-ries
-  will follow the non-old entries in reverse-sorted-order.
-- Call version_reverse_sort on the list (sort -r -V): A single execution =
-of
-  sort(1). For instance, GNU coreutils' sort will reverse-sort the list i=
-n
-  O(n*log(n)) with a merge sort.
-- Replace the " 1" suffixes by ".old", and remove the " 2" suffixes.
-- Iterate on the reverse-sorted list to output each menu entry item.
-
-Therefore, the algorithm proposed has O(n*log(n)) complexity with GNU
-coreutils' sort compared to the prior O(n^2) complexity. Moreover, the
-constant time required for each list entry is much less because sorting
-is done within a single execution of sort(1) rather than requiring
-O(n^2) executions of sed(1), sort(1), head(1), and grep(1) in
-sub-shells.
+[ Note: this is untested. I would be grateful if anyone with a Hurd
+  environment could test it before it is merged. ]
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
 ---
-Changes since v1:
-- Escape the dot from .old in the sed match pattern, thus ensuring it
-  matches ".old" rather than "[any character]old".
-- Use "sed" rather than "sed -e" everywhere for consistency.
-- Document the new algorithm in the commit message.
+ util/grub.d/10_hurd.in | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Changes since v2:
-- Rename version_reverse_sort_sort_has_v to version_sort_sort_has_v,
-- Combine multiple sed executions into a single sed -e ... -e ...
-
-Changes since v3:
-- Modify version_sort to expect arguments, and call "version_sort -r",
-  rather than copying it as a "version_reverse_sort".
-- Specify that O(n*log(n)) merge sort is specific to GNU coreutils' sort.
----
- util/grub-mkconfig_lib.in |  8 ++++----
- util/grub.d/10_linux.in   | 12 ++++++++----
- 2 files changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-index 301d1ac22..fc14afdb3 100644
---- a/util/grub-mkconfig_lib.in
-+++ b/util/grub-mkconfig_lib.in
-@@ -204,16 +204,16 @@ version_sort ()
- {
-   case $version_sort_sort_has_v in
-     yes)
--      LC_ALL=3DC sort -V;;
-+      LC_ALL=3DC sort -V $@;;
-     no)
--      LC_ALL=3DC sort -n;;
-+      LC_ALL=3DC sort -n $@;;
-     *)
-       if sort -V </dev/null > /dev/null 2>&1; then
-         version_sort_sort_has_v=3Dyes
--	LC_ALL=3DC sort -V
-+	LC_ALL=3DC sort -V $@
-       else
-         version_sort_sort_has_v=3Dno
--        LC_ALL=3DC sort -n
-+        LC_ALL=3DC sort -n $@
-       fi;;
-    esac
- }
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index ca068038e..001a97ce3 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -195,9 +195,15 @@ title_correction_code=3D
+diff --git a/util/grub.d/10_hurd.in b/util/grub.d/10_hurd.in
+index 2ab3a97e6..e0f290ae8 100644
+--- a/util/grub.d/10_hurd.in
++++ b/util/grub.d/10_hurd.in
+@@ -195,11 +195,17 @@ title_correction_code=3D
+ # Extra indentation to add to menu entries in a submenu. We're not in a =
+submenu
  # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
  submenu_indentation=3D""
+-is_top_level=3Dtrue
 =20
-+# Perform a reverse version sort on the entire list.
+-while [ "x$kernels" !=3D "x" ] ; do
+-  kernel=3D`version_find_latest $kernels`
++# Perform a reverse version sort on the entire kernels list.
 +# Temporarily replace the '.old' suffix by ' 1' and append ' 2' for all
 +# other files to order the '.old' files after their non-old counterpart
 +# in reverse-sorted order.
 +
-+reverse_sorted_list=3D$(echo $list | tr ' ' '\n' | sed -e 's/\.old$/ 1/'=
- -e '/ 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/' -e 's/ 2$//=
-')
++reverse_sorted_kernels=3D$(echo ${kernels} | tr ' ' '\n' | sed -e 's/\.o=
+ld$/ 1/' -e '/ 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/' -e =
+'s/ 2$//')
+=20
++is_top_level=3Dtrue
 +
- is_top_level=3Dtrue
--while [ "x$list" !=3D "x" ] ; do
--  linux=3D`version_find_latest $list`
-+for linux in ${reverse_sorted_list}; do
-   gettext_printf "Found linux image: %s\n" "$linux" >&2
-   basename=3D`basename $linux`
-   dirname=3D`dirname $linux`
-@@ -293,8 +299,6 @@ while [ "x$list" !=3D "x" ] ; do
-     linux_entry "${OS}" "${version}" recovery \
-                 "${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}"
-   fi
++for kernel in ${reverse_sorted_kernels}; do
+   # The GRUB_DISABLE_SUBMENU option used to be different than others sin=
+ce it was
+   # mentioned in the documentation that has to be set to 'y' instead of =
+'true' to
+   # enable it. This caused a lot of confusion to users that set the opti=
+on to 'y',
+@@ -219,8 +225,6 @@ while [ "x$kernels" !=3D "x" ] ; do
+=20
+   hurd_entry "$kernel" advanced
+   hurd_entry "$kernel" recovery
 -
--  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
+-  kernels=3D`echo $kernels | tr ' ' '\n' | fgrep -vx "$kernel" | tr '\n'=
+ ' '`
  done
 =20
  # If at least one kernel was found, then we need to
