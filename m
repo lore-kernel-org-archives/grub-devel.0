@@ -1,44 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ns7FA-0006ih-R7
-	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 14:20:56 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42050)
+	id 1ns7FC-0006k9-W2
+	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 14:20:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42056)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1ns7F8-0006iT-HE
- for grub-devel@gnu.org; Fri, 20 May 2022 14:20:54 -0400
-Received: from jpoiret.xyz ([206.189.101.64]:35378)
+ (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1ns7F9-0006ia-6D
+ for grub-devel@gnu.org; Fri, 20 May 2022 14:20:56 -0400
+Received: from jpoiret.xyz ([206.189.101.64]:35304)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1ns7F6-0007V1-VN
+ (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1ns7F5-0007Ux-Ol
  for grub-devel@gnu.org; Fri, 20 May 2022 14:20:54 -0400
 Received: from authenticated-user (jpoiret.xyz [206.189.101.64])
- by jpoiret.xyz (Postfix) with ESMTPA id E6E081851E0;
- Fri, 20 May 2022 18:20:48 +0000 (UTC)
+ by jpoiret.xyz (Postfix) with ESMTPA id 2AAE5184F64;
+ Fri, 20 May 2022 18:20:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jpoiret.xyz; s=dkim;
- t=1653070849;
+ t=1653070847;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=pMpL+4LGTrtGyO/3vsevCLzs2Z51iiE07nlmyykE7ag=;
- b=RyWNuidipqMkxEqxKQIDgF2KzpTSfXJPeXZ8OwkmxRlpJQVbfhbOvy0NZrVWtf1Kso3dBY
- 3AOCrqjGPLIpPZjhANmnvMfYgSDb8dHBB1U0u1LlnQsB9drl1jvQXlDkYFsF+m+cALIVGB
- 5wgbVg+sq5ptWPnPIycA4GkohCVDrT1/GhVOqoK0lPfNflRZBNVbA/0TK/iLAOFNUqsdRo
- 3SiV+nLpDrJwreA8znRPTfZoIpANSxT5FkPYMuXZv21A/4LA/HpPhh0gqBRzMuHTUgY5Io
- dI2Pc6l/6mv5A9W1U0SaG2ryOqgQtQl51NTO0xziSADSZjCZJVybWOl9v9zFUw==
+ bh=bdAJ3Y2LxvmEtimF6D19dLrwkaorzN5zaNIh9qiZTmw=;
+ b=A6xLQJrqJeTt05+09NhiS6UMhS0GbZMgZ6hWA7h4yReGxZwxVDz4oSWUkKig/UQ6ymCB3x
+ 0kd3pr3chdwHqBXAHjqMEWyhMi6EU+l47YdlmK7Yx1xHQ4CRsW6TAet8X0giVdhPhk8dKb
+ M3OHWpOF5vuqMnkJjspNr2fI/HcRMc3beut4z1ST5bpIGgfYU67SGHSOo0IrvEVEjjgLSP
+ Z+G2+yF+WARo8L3HqJgs0kHNdbgeVY9C/3MTM5FBPdSLtle1koEhHRRFROWBNFRSZwzndz
+ ZfxAEZWN6efV8v1xDtOxw7zYakYPTD0zdYn2nkBQoqLZZqEZy987TOsSVSP5hg==
 From: Josselin Poiret <dev@jpoiret.xyz>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org,
 	Josselin Poiret <dev@jpoiret.xyz>
-Subject: [PATCH v3 1/2] devmapper/getroot: Have devmapper recognize LUKS2
-Date: Fri, 20 May 2022 20:20:38 +0200
-Message-Id: <20220520182039.21654-2-dev@jpoiret.xyz>
-In-Reply-To: <20220520182039.21654-1-dev@jpoiret.xyz>
+Subject: [PATCH v3 0/2] Have LUKS2 cryptomounts be useable with grub-probe
+Date: Fri, 20 May 2022 20:20:37 +0200
+Message-Id: <20220520182039.21654-1-dev@jpoiret.xyz>
+In-Reply-To: <20220512173852.5cb23d65@crass-HP-ZBook-15-G2>
 References: <20220512173852.5cb23d65@crass-HP-ZBook-15-G2>
- <20220520182039.21654-1-dev@jpoiret.xyz>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Authentication-Results: jpoiret.xyz;
  auth=pass smtp.auth=jpoiret@jpoiret.xyz smtp.mailfrom=dev@jpoiret.xyz
-X-Spamd-Bar: /
+X-Spamd-Bar: ++++
 Received-SPF: pass client-ip=206.189.101.64; envelope-from=dev@jpoiret.xyz;
  helo=jpoiret.xyz
 X-Spam_score_int: 4
@@ -60,50 +59,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 May 2022 18:20:54 -0000
+X-List-Received-Date: Fri, 20 May 2022 18:20:56 -0000
 
-Changes UUID comparisons so that LUKS1 and LUKS2 are both recognized
-as being LUKS cryptodisks.
----
- grub-core/osdep/devmapper/getroot.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Hello Glenn,
 
-diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
-index 9ba5c9865..ad1daf9c8 100644
---- a/grub-core/osdep/devmapper/getroot.c
-+++ b/grub-core/osdep/devmapper/getroot.c
-@@ -138,7 +138,7 @@ grub_util_get_dm_abstraction (const char *os_dev)
-       grub_free (uuid);
-       return GRUB_DEV_ABSTRACTION_LVM;
-     }
--  if (strncmp (uuid, "CRYPT-LUKS1-", 12) == 0)
-+  if (strncmp (uuid, "CRYPT-LUKS", sizeof ("CRYPT-LUKS") - 1) == 0)
-     {
-       grub_free (uuid);
-       return GRUB_DEV_ABSTRACTION_LUKS;
-@@ -179,7 +179,7 @@ grub_util_pull_devmapper (const char *os_dev)
- 	  grub_util_pull_device (subdev);
- 	}
-     }
--  if (uuid && strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
-+  if (uuid && strncmp (uuid, "CRYPT-LUKS", sizeof ("CRYPT-LUKS") - 1) == 0
-       && lastsubdev)
-     {
-       char *grdev = grub_util_get_grub_dev (lastsubdev);
-@@ -253,11 +253,11 @@ grub_util_get_devmapper_grub_dev (const char *os_dev)
-       {
- 	char *dash;
- 
--	dash = grub_strchr (uuid + sizeof ("CRYPT-LUKS1-") - 1, '-');
-+	dash = grub_strchr (uuid + sizeof ("CRYPT-LUKS*-") - 1, '-');
- 	if (dash)
- 	  *dash = 0;
- 	grub_dev = grub_xasprintf ("cryptouuid/%s",
--				   uuid + sizeof ("CRYPT-LUKS1-") - 1);
-+				   uuid + sizeof ("CRYPT-LUKS*-") - 1);
- 	grub_free (uuid);
- 	return grub_dev;
-       }
+Thanks for your review!  I've adressed all of your comments with these
+revised patches (only the second one has changed), with the caveats below:
+
+Glenn Washburn <development@efficientek.com> writes:
+>
+>> +                grub_util_error (_("can't set dm task name to `%s'"), name);
+>> +              if (!dm_task_run (dmt))
+>> +                grub_util_error (_("can't run dm task for `%s'"), name);
+>> +              dm_get_next_target (dmt, NULL, &start, &length,
+>> +                                  &target_type, &params);
+>
+> It looks like this might return NULL on error? Or does it never error
+> here?
+
+dm_get_next_target only unpacks the result of a dm_task, it does no
+error handling at all.  We only need the first (and only) target here,
+hence the NULL parameter.
+
+> [...]
+>
+>> +              /* This is the only hash usable by PBKDF2, so set it as such */
+>> +              cryptodisk->hash = grub_crypto_lookup_md_by_name ("sha256");
+>
+> So does this mean that when/if argon2 support is added, that this will
+> need to be detected as well? If so, is there a way to get the hash via
+> devmapper? It doesn't show up with the table command, so I'm guessing
+> not. On the otherhand, I don't think cryptodisk->hash is ever used in
+> the user-space utilities because the cryptodisk is never attempted to
+> be unlocked, so there's no password to hash. Perhaps this should be
+> NULL with a comment that its not used (if I'm right about that).
+
+Looking at the LUKS2 spec (see Key Derivation Object, section 3.2.5 of
+[1]), it doesn't seem that argon2 has a way to specify different hash
+functions, so I don't think we would need to detect that.  We need to
+set cryptodisk->hash though so that the right abstractions are picked
+up and included by grub-install in the binary (this was my motivation
+for this whole thing in the first place)!
+
+> [...]
+>
+>> +                          else
+>> +                            sector_size_str = c;
+>> +                          sector_size = grub_strtoull (sector_size_str, NULL, 10);
+>
+> This should check for in grub_strtoull errors as is done in commit
+> ac8a37dda (net/http: Allow use of non-standard TCP/IP ports).
+
+I didn't spot anything out of the ordinary in that commit, but note
+that just after grub_strtoull, we check that sector_size is either
+512, 1024, 2048 or 4096, and error if it isn't (unlikely).
+
+In any case, I've tested this in a VM with a LUKS2 device that has a
+4096 sector_size, and `-v` does indeed report the right sector_size as
+well as the number of (encryption) sectors!  Installation of GNU Guix
+went as expected on it, I even stacked LVM with BTRFS on top and
+everything worked properly.
+
+[1] https://gitlab.com/cryptsetup/LUKS2-docs/blob/master/luks2_doc_wip.pdf
+
+Best,
+Josselin Poiret (2):
+  devmapper/getroot: Have devmapper recognize LUKS2
+  devmapper/getroot: Set up cheated LUKS2 cryptodisk mount from DM
+    parameters
+
+ grub-core/osdep/devmapper/getroot.c | 138 +++++++++++++++++++++++++++-
+ 1 file changed, 133 insertions(+), 5 deletions(-)
+
 -- 
 2.36.0
 
