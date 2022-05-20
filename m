@@ -1,38 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ns09c-0001Fl-Ub
-	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 06:46:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41914)
+	id 1ns0Nv-0005VJ-CX
+	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 07:01:32 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43938)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ns09U-0001DZ-VF
- for grub-devel@gnu.org; Fri, 20 May 2022 06:46:38 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:36157)
+ id 1ns0Ns-0005TY-Lr
+ for grub-devel@gnu.org; Fri, 20 May 2022 07:01:28 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:36174)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ns09T-00028H-8M
- for grub-devel@gnu.org; Fri, 20 May 2022 06:46:36 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53488 "EHLO
+ id 1ns0Nj-000424-Pq
+ for grub-devel@gnu.org; Fri, 20 May 2022 07:01:28 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53496 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2133009AbiETKq0 (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 20 May 2022 12:46:26 +0200
+ id S2088821AbiETLBI (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 20 May 2022 13:01:08 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 20 May 2022 12:46:24 +0200
+Date: Fri, 20 May 2022 13:01:06 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
- Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
-Subject: Re: [PATCH v2 4/5] cryptodisk: Use enum constants as indexes into
- cryptomount option array
-Message-ID: <20220520104624.ld7jjfphbtwtkjg2@tomti.i.net-space.pl>
-References: <cover.1652461132.git.development@efficientek.com>
- <e7fd2c8cb26f85ac5beae8e54596fe8cad056ac0.1652461132.git.development@efficientek.com>
- <20220519182411.avtawk6w2zr7aegm@tomti.i.net-space.pl>
- <20220519153148.5f135aca@crass-HP-ZBook-15-G2>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ Vladimir phcoder Serbinenko <phcoder@gmail.com>,
+ grub-devel <grub-devel@gnu.org>, Paul Menzel <pmenzel@molgen.mpg.de>,
+ Robbie Harwood <rharwood@redhat.com>, samuel.thibault@ens-lyon.org
+Subject: Re: [PATCH v3] grub-mkconfig linux: Fix quadratic algorithm for
+ sorting menu items
+Message-ID: <20220520110106.dwnarpdvvgwmgv5u@tomti.i.net-space.pl>
+References: <20220505142456.58107-1-mathieu.desnoyers@efficios.com>
+ <20220519183603.i2i4qz67ume3eagd@tomti.i.net-space.pl>
+ <1711366171.63066.1652993574862.JavaMail.zimbra@efficios.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220519153148.5f135aca@crass-HP-ZBook-15-G2>
+In-Reply-To: <1711366171.63066.1652993574862.JavaMail.zimbra@efficios.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -40,7 +41,8 @@ X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ T_SCC_BODY_TEXT_LINE=-0.01,
+ T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -53,61 +55,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 May 2022 10:46:40 -0000
+X-List-Received-Date: Fri, 20 May 2022 11:01:29 -0000
 
-On Thu, May 19, 2022 at 03:31:48PM -0500, Glenn Washburn wrote:
-> On Thu, 19 May 2022 20:24:11 +0200
-> Daniel Kiper <dkiper@net-space.pl> wrote:
->
-> > On Fri, May 13, 2022 at 12:00:50PM -0500, Glenn Washburn wrote:
-> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > ---
-> > >  grub-core/disk/cryptodisk.c | 53 ++++++++++++++++++++++---------------
-> > >  1 file changed, 32 insertions(+), 21 deletions(-)
-> > >
-> > > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> > > index 94640b502..ecbda7ce9 100644
-> > > --- a/grub-core/disk/cryptodisk.c
-> > > +++ b/grub-core/disk/cryptodisk.c
-> > > @@ -35,6 +35,17 @@ GRUB_MOD_LICENSE ("GPLv3+");
-> > >
-> > >  grub_cryptodisk_dev_t grub_cryptodisk_list;
-> > >
-> > > +enum
-> > > +  {
-> > > +    OPTION_UUID,
-> > > +    OPTION_ALL,
-> > > +    OPTION_BOOT,
-> > > +    OPTION_PASSWORD,
-> > > +    OPTION_KEYFILE,
-> > > +    OPTION_KEYFILE_OFFSET,
-> > > +    OPTION_KEYFILE_SIZE
-> > > +  };
+On Thu, May 19, 2022 at 04:52:54PM -0400, Mathieu Desnoyers wrote:
+> ----- On May 19, 2022, at 2:36 PM, Daniel Kiper dkiper@net-space.pl wrote:
+> [...]
 > >
-> > I would prefer constants here.
+> > Could you do the same in util/grub.d/20_linux_xen.in? Both should be
+> > kept in sync. And you are not first one who updates 10_linux.in only.
+> > If you could make a patch which adds something like "Keep logic in sync
+> > with..." to the util/grub.d/10_linux.in and util/grub.d/20_linux_xen.in
+> > that would be perfect.
 >
-> I chose enum because that is consistent with many other commands. By
-> "constants" do you mean CPP defined macros? I can imagine you would
-> mean variables with the "const" property. Without having done an
-> exhaustive search, I don't believe any commands use CPP macros for the
-> index. Here's a list of files for commands that use enums as the index:
+> AFAIU, 20_linux_xen.in does:
 >
-> grub-core/commands/i386/pc/drivemap.c
-> grub-core/commands/file.c
-> grub-core/commands/pgp.c
-> grub-core/commands/search_wrap.c
-> grub-core/term/gfxterm_background.c
-> grub-core/term/serial.c
-> grub-core/term/terminfo.c
+> while [ "x${xen_list}" != "x" ] ; do
+>     list="${linux_list}"
+>     current_xen=`version_find_latest $xen_list`
+>     [....]
+>     while [ "x$list" != "x" ] ; do
+>         linux=`version_find_latest $list`
+>         [...]
+>         list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
+>     done
+>     if [ x"$is_top_level" != xtrue ]; then
+>         echo '  }'
+>     fi
+>     xen_list=`echo $xen_list | tr ' ' '\n' | fgrep -vx "$current_xen" | tr '\n' ' '`
+> done
 >
-> The benefits of enum over CPP macro is that inserting into the enum
-> list automatically renumbers the subsequent constants in the list. I
-> failing to think of a good way to do that with CPP macros. Could you
-> explain a little further precisely what you're wanting (maybe I've
-> guessed wrong) and why you see it as superior to using enums?
+> Which adds yet another loop iterating on each item of "xen_list". For each of those,
+> there is an iteration on "linux_list".
+>
+> I can do the change, like I can do the change for other OSes, but I don't have
+> the environment to test those changes. Would you be OK if I submit an untested
+> patch for someone else to try out ?
 
-If enum is used in the other commands please ignore my comment.
-Sorry for the noise.
+In case of Xen I think you can CC xen-devel@lists.xenproject.org and ask
+for help there.
+
+> I notice that 10_hurd.in and 10_kfreebsd.in also have the exact same inefficient pattern.
+
+I think Samuel, CC-ed, could help with Hurd. Samuel? Just CC him when
+you send next patch.
+
+I am not sure who could help with FreeBSD.
+
+> Would you be OK if I also change them and let the change be tested by those who have
+> those environments ?
+
+Yeah, it is OK.
+
+FYI, I am going to push at the beginning of next week Oskari's patch
+which updates both util/grub.d/10_linux.in and util/grub.d/20_linux_xen.in.
+So, please hold on with posting your patches until then to avoid
+conflicts later.
+
+> > Did you consider Oskari's comment sent in the other email?
+>
+> I just did, sorry for the delay, I missed his email because it was only
+> sent to the list.
+
+No worries. It happens.
 
 Daniel
 
