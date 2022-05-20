@@ -1,52 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ns3lZ-0008CF-Ar
-	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 10:38:09 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51300)
+	id 1ns3la-0008F8-Fs
+	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 10:38:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51288)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1ns3lT-000878-5d
- for grub-devel@gnu.org; Fri, 20 May 2022 10:38:03 -0400
-Received: from mail.efficios.com ([167.114.26.124]:48460)
+ id 1ns3lS-00086d-1B
+ for grub-devel@gnu.org; Fri, 20 May 2022 10:38:02 -0400
+Received: from mail.efficios.com ([167.114.26.124]:48370)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1ns3lR-00067C-HH
- for grub-devel@gnu.org; Fri, 20 May 2022 10:38:02 -0400
+ id 1ns3lO-00066Q-Uy
+ for grub-devel@gnu.org; Fri, 20 May 2022 10:38:01 -0400
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 5D9433EF1FF;
- Fri, 20 May 2022 10:37:54 -0400 (EDT)
+ by mail.efficios.com (Postfix) with ESMTP id B3D993EEFF9
+ for <grub-devel@gnu.org>; Fri, 20 May 2022 10:37:51 -0400 (EDT)
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id EqWH1xgirnRf; Fri, 20 May 2022 10:37:54 -0400 (EDT)
+ with ESMTP id 3GRBEo9fotkD; Fri, 20 May 2022 10:37:50 -0400 (EDT)
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id C6B0B3EF506;
- Fri, 20 May 2022 10:37:51 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com C6B0B3EF506
+ by mail.efficios.com (Postfix) with ESMTP id 743253EEFF8;
+ Fri, 20 May 2022 10:37:50 -0400 (EDT)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 743253EEFF8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=default; t=1653057471;
- bh=3r9a1BrIFVxpGAPggnKAMzLJ6z5kGqTmWvVbvX4a+fs=;
+ s=default; t=1653057470;
+ bh=/4V1AwUSvaxxlYlXNQe5Zy372n8rTbUR8vZ9kRmxnT0=;
  h=From:To:Date:Message-Id:MIME-Version;
- b=NkRHZcPuWuDzrvsymlmmAIFoVR8INXzdqTGkOq++LVaBcBHFSV52jl/2P0EHK9ekK
- YHEeT5I1kYLq9vV1paqSO3F8p/ibK16Rvf5VclNTTXnB8XsMtY1Q9ym18C1s3zoXrh
- PNEOhqBcTIRJdy6CThwhuUmX0iIyS7eZTFCbViRIw1x8e+yizwJkETzr6Ut84gRhcE
- O1G/LXHULRQDlWVIKeldz5+ZMxm3PfEkX4Z2uS81bnMCcLtbJfrhzJshDNx3Pk2Jbp
- PbLtsFkCdydmzeYAPHtGFFKeydJzHJq38xzlZpG1ioQBI9B5JR4dV+auI2oiXbnxe+
- vTl5KJMuZ0IMA==
+ b=WyLhv9fwWb+pe5t6dDF2VwGHjRObFnqJl1CJFqmGt4SOPUw2HeTi1f4sGDBTJmA1P
+ 5C/X61L2FtWZJjnxSG0vwidALN3gUHwAtGQUMF8J+K5n6q+EZPK8hBaLJ1cxnF966N
+ CVc3nE2MSFAgtAHVwwlrPtul26XNY/2YN7FOGV/zUXJ9SnZE6yZXK+xPjwMJ953Q6Z
+ 8dXrif/xbeH6wwZdJrqOabld7aE+FUOCaTy/nz5Z7cBVL59DXvN0jtYcm/MbCcuLnA
+ 0ZZjRwspjX6ArpisR0Er3PYIY6JaCtneRRnM/rcPA2sgZcNbSSryy41WcoEa1arOQS
+ RTqAQ32JIywtg==
 X-Virus-Scanned: amavisd-new at efficios.com
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id mAW85PIIJ-x6; Fri, 20 May 2022 10:37:51 -0400 (EDT)
+ with ESMTP id 4c2mNyb2kYts; Fri, 20 May 2022 10:37:50 -0400 (EDT)
 Received: from thinkos.internal.efficios.com (192-222-180-24.qc.cable.ebox.net
  [192.222.180.24])
- by mail.efficios.com (Postfix) with ESMTPSA id A67D83EF58C;
+ by mail.efficios.com (Postfix) with ESMTPSA id 58EBE3EEFF5;
  Fri, 20 May 2022 10:37:50 -0400 (EDT)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: grub-devel@gnu.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- debian-bsd@lists.debian.org
-Subject: [RFC PATCH v3 4/5] grub-mkconfig kfreebsd: Fix quadratic algorithm
- for sorting menu items
-Date: Fri, 20 May 2022 10:37:40 -0400
-Message-Id: <20220520143741.217690-5-mathieu.desnoyers@efficios.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH v3 1/5] grub-mkconfig linux: Fix quadratic algorithm for
+ sorting menu items
+Date: Fri, 20 May 2022 10:37:37 -0400
+Message-Id: <20220520143741.217690-2-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
 References: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
@@ -73,31 +72,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 May 2022 14:38:04 -0000
+X-List-Received-Date: Fri, 20 May 2022 14:38:03 -0000
 
-The current implementation of the 10_kfreebsd script implements its menu
+The current implementation of the 10_linux script implements its menu
 items sorting in bash with a quadratic algorithm, calling "sed", "sort",
 "head", and "grep" to compare versions between individual lines, which
 is annoyingly slow for kernel developers who can easily end up with
-50-100 kernels in their boot partition.
+50-100 kernels in /boot.
 
-This fix is ported from the 10_linux script, which has a similar
-quadratic code pattern.
+As an example, on a Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz, running:
 
-[ Note: this is untested. I would be grateful if anyone with a kfreebsd
-  environment could test it before it is merged. ]
+  /usr/sbin/grub-mkconfig > /dev/null
+
+With 44 kernels in /boot, this command takes 10-15 seconds to complete.
+After this fix, the same command runs in 5 seconds.
+
+With 116 kernels in /boot, this command takes 40 seconds to complete.
+After this fix, the same command runs in 8 seconds.
+
+For reference, the quadratic algorithm here is:
+
+while [ "x$list" !=3D "x" ] ; do      <--- outer loop
+  linux=3D`version_find_latest $list`
+    version_find_latest()
+      for i in "$@" ; do            <--- inner loop
+        version_test_gt()
+          fork+exec sed
+            version_test_numeric()
+              version_sort
+                fork+exec sort
+              fork+exec head -n 1
+              fork+exec grep
+  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
+    tr
+    fgrep
+    tr
+
+So all commands executed under version_test_gt() are executed
+O(n^2) times where n is the number of kernel images in /boot.
+
+Here is the improved algorithm proposed:
+
+- Prepare a list with all the relevant information for ordering by a sing=
+le
+  sort(1) execution. This is done by renaming ".old" suffixes by " 1" and
+  by suffixing all other files with " 2", thus making sure the ".old" ent=
+ries
+  will follow the non-old entries in reverse-sorted-order.
+- Call version_reverse_sort on the list (sort -r -V): A single execution =
+of
+  sort(1). For instance, GNU coreutils' sort will reverse-sort the list i=
+n
+  O(n*log(n)) with a merge sort.
+- Replace the " 1" suffixes by ".old", and remove the " 2" suffixes.
+- Iterate on the reverse-sorted list to output each menu entry item.
+
+Therefore, the algorithm proposed has O(n*log(n)) complexity with GNU
+coreutils' sort compared to the prior O(n^2) complexity. Moreover, the
+constant time required for each list entry is much less because sorting
+is done within a single execution of sort(1) rather than requiring
+O(n^2) executions of sed(1), sort(1), head(1), and grep(1) in
+sub-shells.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: debian-bsd@lists.debian.org
 ---
- util/grub.d/10_kfreebsd.in | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Changes since v1:
+- Escape the dot from .old in the sed match pattern, thus ensuring it
+  matches ".old" rather than "[any character]old".
+- Use "sed" rather than "sed -e" everywhere for consistency.
+- Document the new algorithm in the commit message.
 
-diff --git a/util/grub.d/10_kfreebsd.in b/util/grub.d/10_kfreebsd.in
-index 199b20e16..930d8df9c 100644
---- a/util/grub.d/10_kfreebsd.in
-+++ b/util/grub.d/10_kfreebsd.in
-@@ -157,10 +157,16 @@ title_correction_code=3D
+Changes since v2:
+- Rename version_reverse_sort_sort_has_v to version_sort_sort_has_v,
+- Combine multiple sed executions into a single sed -e ... -e ...
+
+Changes since v3:
+- Modify version_sort to expect arguments, and call "version_sort -r",
+  rather than copying it as a "version_reverse_sort".
+- Specify that O(n*log(n)) merge sort is specific to GNU coreutils' sort.
+---
+ util/grub-mkconfig_lib.in |  8 ++++----
+ util/grub.d/10_linux.in   | 12 ++++++++----
+ 2 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+index 301d1ac22..fc14afdb3 100644
+--- a/util/grub-mkconfig_lib.in
++++ b/util/grub-mkconfig_lib.in
+@@ -204,16 +204,16 @@ version_sort ()
+ {
+   case $version_sort_sort_has_v in
+     yes)
+-      LC_ALL=3DC sort -V;;
++      LC_ALL=3DC sort -V $@;;
+     no)
+-      LC_ALL=3DC sort -n;;
++      LC_ALL=3DC sort -n $@;;
+     *)
+       if sort -V </dev/null > /dev/null 2>&1; then
+         version_sort_sort_has_v=3Dyes
+-	LC_ALL=3DC sort -V
++	LC_ALL=3DC sort -V $@
+       else
+         version_sort_sort_has_v=3Dno
+-        LC_ALL=3DC sort -n
++        LC_ALL=3DC sort -n $@
+       fi;;
+    esac
+ }
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index ca068038e..001a97ce3 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -195,9 +195,15 @@ title_correction_code=3D
  # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
  submenu_indentation=3D""
 =20
@@ -106,25 +193,23 @@ index 199b20e16..930d8df9c 100644
 +# other files to order the '.old' files after their non-old counterpart
 +# in reverse-sorted order.
 +
-+reverse_sorted_list=3D$(echo ${list} | tr ' ' '\n' | sed -e 's/\.old$/ 1=
-/' -e '/ 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/' -e 's/ 2$=
-//')
++reverse_sorted_list=3D$(echo $list | tr ' ' '\n' | sed -e 's/\.old$/ 1/'=
+ -e '/ 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/' -e 's/ 2$//=
+')
 +
  is_top_level=3Dtrue
-=20
 -while [ "x$list" !=3D "x" ] ; do
--  kfreebsd=3D`version_find_latest $list`
-+for kfreebsd in ${reverse_sorted_list}; do
-   gettext_printf "Found kernel of FreeBSD: %s\n" "$kfreebsd" >&2
-   basename=3D`basename $kfreebsd`
-   dirname=3D`dirname $kfreebsd`
-@@ -238,8 +244,6 @@ while [ "x$list" !=3D "x" ] ; do
-   if [ "x${GRUB_DISABLE_RECOVERY}" !=3D "xtrue" ]; then
-     kfreebsd_entry "${OS}" "${version}" recovery "-s"
+-  linux=3D`version_find_latest $list`
++for linux in ${reverse_sorted_list}; do
+   gettext_printf "Found linux image: %s\n" "$linux" >&2
+   basename=3D`basename $linux`
+   dirname=3D`dirname $linux`
+@@ -293,8 +299,6 @@ while [ "x$list" !=3D "x" ] ; do
+     linux_entry "${OS}" "${version}" recovery \
+                 "${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}"
    fi
 -
--  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$kfreebsd" | tr '\n' ' '=
-`
+-  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
  done
 =20
  # If at least one kernel was found, then we need to
