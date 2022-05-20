@@ -1,85 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nrukT-0006cj-SB
-	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 01:00:25 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36976)
+	id 1ns09c-0001Fl-Ub
+	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 06:46:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41914)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1nrukR-0006cY-KE
- for grub-devel@gnu.org; Fri, 20 May 2022 01:00:24 -0400
-Received: from mail-qt1-x82b.google.com ([2607:f8b0:4864:20::82b]:36840)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1nrukP-0000vc-VJ
- for grub-devel@gnu.org; Fri, 20 May 2022 01:00:23 -0400
-Received: by mail-qt1-x82b.google.com with SMTP id v14so6269543qtc.3
- for <grub-devel@gnu.org>; Thu, 19 May 2022 22:00:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=date:from:to:cc:subject:message-id:mail-followup-to:references
- :mime-version:content-disposition:in-reply-to;
- bh=0mueUjtzu2iuL/av1KVKte+Kw5u8zv0R82/H2+23+GE=;
- b=cEdsBofOIQa3wwwSPDTNPFLVmEPVEie2dwChmirZtakw8VKnmDmST+Lj3V5YMo7noR
- Z0jHKtAOzOjbggX552vlzPq0B69S3h91n1JW23I2K3CbZrl9uH5bkkDFqdnCAl0y2/6J
- +3eo7wKDAFWtEAHBrnn13EPNv1/lN1Q12e6frTvqzmxi4gwJSrD04xdzPDovvDBrPLuh
- yvXl8Mwx4dvyNJeLenEgUQrteh0zX1JTQyw6QkW+BAiDjr3jzhZlIk5zHxm6U6I33p+B
- 30Xgbr1fmVWKReUhIxHw8gcW1HEukKFEKJ8z6KTNcYZ0meuh3kzDlrQ9gpSY7prCH65n
- nx9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id
- :mail-followup-to:references:mime-version:content-disposition
- :in-reply-to;
- bh=0mueUjtzu2iuL/av1KVKte+Kw5u8zv0R82/H2+23+GE=;
- b=grZ+7xXMTq3pae+aD12rgK4l506s/moSX0Nch6GFiylvu7H63yRMEq4JwMO13epMiU
- OlWp+3AVXsjs06q7OZGy98S3xYFORznsnB3TdAxs1XuNLAQ18rj7V7yNu0iKi9Ery9Uq
- 09UQqdfKpzxQu3OkzfIL+02pVjxpG0PHq74va9ibqLsxKQMXFt1RMNKnlO2ECdyVuVEe
- +0KlyzT//kInzos/SJu8wFC5gDb+qQKaq9zYWjlwWQ5ztdzVDwxmHy8cONqYAV/SgzH2
- 0iXAANzM0dah2UAcqkBZsL9wsukJ/wm8+PpetaICT6/cvrvxMXUXxY4JgFQ/MvkY7QMQ
- yAUA==
-X-Gm-Message-State: AOAM53051xHxD8wK8nqhcqOq3DvhwY9G4wJtssAy5+nTslK8kLMY5viM
- ah0srtrWfZjhi7BxtTIFhDQ=
-X-Google-Smtp-Source: ABdhPJyS8CfJNk1P+AlFPRvlr9Ktq8IN9KwAS9Y4TXKyE+ZD7QAAIWYvoHoSO0piGq0GaGKEZOLLsQ==
-X-Received: by 2002:ac8:5a16:0:b0:2f4:3ba:c22f with SMTP id
- n22-20020ac85a16000000b002f403bac22fmr6476276qta.161.1653022820004; 
- Thu, 19 May 2022 22:00:20 -0700 (PDT)
-Received: from dj3ntoo (88.sub-72-109-207.myvzw.com. [72.109.207.88])
- by smtp.gmail.com with ESMTPSA id
- i186-20020a3754c3000000b0069fc13ce23dsm2515763qkb.110.2022.05.19.22.00.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 19 May 2022 22:00:19 -0700 (PDT)
-Date: Fri, 20 May 2022 00:00:16 -0500
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Daniel Kiper <dkiper@net-space.pl>, Daniel Kiper <daniel.kiper@oracle.com>,
- Vladimir phcoder Serbinenko <phcoder@gmail.com>,
- grub-devel <grub-devel@gnu.org>, Paul Menzel <pmenzel@molgen.mpg.de>,
- Robbie Harwood <rharwood@redhat.com>
-Subject: Re: [PATCH v3] grub-mkconfig linux: Fix quadratic algorithm for
- sorting menu items
-Message-ID: <YocgYMyoa5EGRqJs@dj3ntoo>
-Mail-Followup-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Daniel Kiper <dkiper@net-space.pl>,
- Daniel Kiper <daniel.kiper@oracle.com>,
- Vladimir phcoder Serbinenko <phcoder@gmail.com>,
- grub-devel <grub-devel@gnu.org>,
- Paul Menzel <pmenzel@molgen.mpg.de>,
- Robbie Harwood <rharwood@redhat.com>
-References: <20220505142456.58107-1-mathieu.desnoyers@efficios.com>
- <20220519183603.i2i4qz67ume3eagd@tomti.i.net-space.pl>
- <1711366171.63066.1652993574862.JavaMail.zimbra@efficios.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ns09U-0001DZ-VF
+ for grub-devel@gnu.org; Fri, 20 May 2022 06:46:38 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:36157)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ns09T-00028H-8M
+ for grub-devel@gnu.org; Fri, 20 May 2022 06:46:36 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53488 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2133009AbiETKq0 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 20 May 2022 12:46:26 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 20 May 2022 12:46:24 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
+Subject: Re: [PATCH v2 4/5] cryptodisk: Use enum constants as indexes into
+ cryptomount option array
+Message-ID: <20220520104624.ld7jjfphbtwtkjg2@tomti.i.net-space.pl>
+References: <cover.1652461132.git.development@efficientek.com>
+ <e7fd2c8cb26f85ac5beae8e54596fe8cad056ac0.1652461132.git.development@efficientek.com>
+ <20220519182411.avtawk6w2zr7aegm@tomti.i.net-space.pl>
+ <20220519153148.5f135aca@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="/O5j8RJLA85t66oK"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1711366171.63066.1652993574862.JavaMail.zimbra@efficios.com>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-qt1-x82b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+In-Reply-To: <20220519153148.5f135aca@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -92,38 +53,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 May 2022 05:00:24 -0000
+X-List-Received-Date: Fri, 20 May 2022 10:46:40 -0000
 
+On Thu, May 19, 2022 at 03:31:48PM -0500, Glenn Washburn wrote:
+> On Thu, 19 May 2022 20:24:11 +0200
+> Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> > On Fri, May 13, 2022 at 12:00:50PM -0500, Glenn Washburn wrote:
+> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > ---
+> > >  grub-core/disk/cryptodisk.c | 53 ++++++++++++++++++++++---------------
+> > >  1 file changed, 32 insertions(+), 21 deletions(-)
+> > >
+> > > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> > > index 94640b502..ecbda7ce9 100644
+> > > --- a/grub-core/disk/cryptodisk.c
+> > > +++ b/grub-core/disk/cryptodisk.c
+> > > @@ -35,6 +35,17 @@ GRUB_MOD_LICENSE ("GPLv3+");
+> > >
+> > >  grub_cryptodisk_dev_t grub_cryptodisk_list;
+> > >
+> > > +enum
+> > > +  {
+> > > +    OPTION_UUID,
+> > > +    OPTION_ALL,
+> > > +    OPTION_BOOT,
+> > > +    OPTION_PASSWORD,
+> > > +    OPTION_KEYFILE,
+> > > +    OPTION_KEYFILE_OFFSET,
+> > > +    OPTION_KEYFILE_SIZE
+> > > +  };
+> >
+> > I would prefer constants here.
+>
+> I chose enum because that is consistent with many other commands. By
+> "constants" do you mean CPP defined macros? I can imagine you would
+> mean variables with the "const" property. Without having done an
+> exhaustive search, I don't believe any commands use CPP macros for the
+> index. Here's a list of files for commands that use enums as the index:
+>
+> grub-core/commands/i386/pc/drivemap.c
+> grub-core/commands/file.c
+> grub-core/commands/pgp.c
+> grub-core/commands/search_wrap.c
+> grub-core/term/gfxterm_background.c
+> grub-core/term/serial.c
+> grub-core/term/terminfo.c
+>
+> The benefits of enum over CPP macro is that inserting into the enum
+> list automatically renumbers the subsequent constants in the list. I
+> failing to think of a good way to do that with CPP macros. Could you
+> explain a little further precisely what you're wanting (maybe I've
+> guessed wrong) and why you see it as superior to using enums?
 
---/O5j8RJLA85t66oK
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+If enum is used in the other commands please ignore my comment.
+Sorry for the noise.
 
-On Thu, May 19, 2022 at 04:52:54PM -0400, Mathieu Desnoyers wrote:
-> ----- On May 19, 2022, at 2:36 PM, Daniel Kiper dkiper@net-space.pl wrote:
-> > Did you consider Oskari's comment sent in the other email?
->=20
-> I just did, sorry for the delay, I missed his email because it was only
-> sent to the list.
-
-My bad. That's on me for making assumptions on how people filter mailing
-lists from their inbox.
-
-Hopefully this one will arrive sooner ;)
-
-- Oskari
-
---/O5j8RJLA85t66oK
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCYocgVgAKCRCp8he9GGIf
-EWzNAQDMXB5bS9eUUpziHOC6XtuAZ4XdlhK/8nymmg6KCULpMgD/ZODPV3iALvCK
-QuuT2nheWb4bG59eoydlKUikDDUXnwA=
-=zjWv
------END PGP SIGNATURE-----
-
---/O5j8RJLA85t66oK--
+Daniel
 
