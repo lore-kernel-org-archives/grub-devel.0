@@ -1,54 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ns7FD-0006kY-5l
-	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 14:20:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42062)
+	id 1ns8Mm-0004Ig-UG
+	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 15:32:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53750)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1ns7FC-0006jP-Bw
- for grub-devel@gnu.org; Fri, 20 May 2022 14:20:58 -0400
-Received: from jpoiret.xyz ([206.189.101.64]:35466)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1ns7F6-0007V5-Vm
- for grub-devel@gnu.org; Fri, 20 May 2022 14:20:55 -0400
-Received: from authenticated-user (jpoiret.xyz [206.189.101.64])
- by jpoiret.xyz (Postfix) with ESMTPA id 2638C1852FB;
- Fri, 20 May 2022 18:20:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jpoiret.xyz; s=dkim;
- t=1653070850;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=LHRdukHgEQZ7Te9F6vTAEWUMJ2xp5uxB+QDCZZ954Xg=;
- b=QGy8KWdxnT3Dd1TsHLMXke1/XF7mE6uddXXWnHIwY1nWSeJcZg84LXHJi077524nwoEsux
- FY36oJLMZtMvMcVNlzi+UE0yi7EDDCoRZY1C5IlMErdoASlCbP+EmLcnfHNMNaB+gIwFAv
- MWNrYgDCFONUv1IvNPlw+3Pd+HdVnRdFKfdvpMsGGSd7SpHJ7BsrYodDGqBecHpHWgju23
- maKKT91skykV4igrwQSZjClxo3+ToJBx05m0xflukjtz7x4CRi5wY/VVsNJcrmnjCk8IGl
- geJArYG0bY0Wmtdk2w/m1f8iz/U5lOBnUykHJCD3TOBL0g0TR9wKPixWBKbfTQ==
-From: Josselin Poiret <dev@jpoiret.xyz>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org,
-	Josselin Poiret <dev@jpoiret.xyz>
-Subject: [PATCH v3 2/2] devmapper/getroot: Set up cheated LUKS2 cryptodisk
- mount from DM parameters
-Date: Fri, 20 May 2022 20:20:39 +0200
-Message-Id: <20220520182039.21654-3-dev@jpoiret.xyz>
-In-Reply-To: <20220520182039.21654-1-dev@jpoiret.xyz>
-References: <20220512173852.5cb23d65@crass-HP-ZBook-15-G2>
- <20220520182039.21654-1-dev@jpoiret.xyz>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1ns8Mk-0004Gx-FL
+ for grub-devel@gnu.org; Fri, 20 May 2022 15:32:50 -0400
+Received: from mail-vs1-xe30.google.com ([2607:f8b0:4864:20::e30]:36531)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1ns8Mi-0000lS-D8
+ for grub-devel@gnu.org; Fri, 20 May 2022 15:32:50 -0400
+Received: by mail-vs1-xe30.google.com with SMTP id a127so9343431vsa.3
+ for <grub-devel@gnu.org>; Fri, 20 May 2022 12:32:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=VDfY6IfLD8ghkz/dMFjWQ1Wa+utNUnubmX7Eea9i+b8=;
+ b=J2/IktSVuJS1fAFEePNSO7EBV+p+NDaIE5+D/JECQFKJJj/zuP/UM89CiYA2UAOZTc
+ C4A+HgtIJaqgUgYlPZpLx3Tg/jRh9pMEJkwyaDcsKJ9yjYsb5WjnNIkfpRiRPHlLkqUP
+ pB+honrZirzkegESrDW/kQmY+5+4lvjMGyBgpebj4ba6IxxGy7sOpaoLr9P68LhBTaVY
+ llyCS495mbnGDLOnUw03WbvO4ctsL2veXNJ1VORG6C9C6kDDqbKrvzCwIfk43FQ0+Tje
+ n1Zqd6YFmYqc+QwBRkCvqiLDUPeXxSt2jkFt9dlYPdTd8BnNfqK9bJpmOW4qwtvSzX9L
+ E7ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=VDfY6IfLD8ghkz/dMFjWQ1Wa+utNUnubmX7Eea9i+b8=;
+ b=6U0kjFfOc2/rlEGlFAQbDqri44CA7gJEK2+mISkSi/6aNi8P50eZf8Zw6DFxHqwp6c
+ nnx6l5YAM2DlBP9lCs2Zn7UKZJ12rEdPDD5PwDopDmO5ig4vtBPqUsmkhPTQt6Vk/ut9
+ ayH+Enc4PCbv61TPyqqsBSG4gGIKx7oLqXTyVUMnzkV10pdznyTA8Vryx2dB7e5rJ7R3
+ bovy4kDMErGdTopRUaL8X8/MI48hpzwFXAb1iCSBvcrj1CdNKe5sDna1M6MwT55XMBcs
+ MedUC70wPwQCaNriXfCRWQhnOB8WebI2X3dGAw1a0F6lHcookeGw6/QyVfly2Vn5Qaqa
+ L6Rw==
+X-Gm-Message-State: AOAM532LuKStz/4SDBBht0J3MgbKkem3V7j0V1etrmubFSN81XZDcKKB
+ JN++qI+uAeaV7EWMt9MkdOBnBSg0yg5nfw==
+X-Google-Smtp-Source: ABdhPJwcViT9iVbLzS73rnisTBa1mAyA5DeSEbeq0WLw3cG+/8dRz0lYiR/F82pAarO91k0F8DAd9w==
+X-Received: by 2002:a67:c894:0:b0:324:c5da:a9b5 with SMTP id
+ v20-20020a67c894000000b00324c5daa9b5mr5291580vsk.33.1653075166570; 
+ Fri, 20 May 2022 12:32:46 -0700 (PDT)
+Received: from localhost.localdomain ([37.218.244.249])
+ by smtp.gmail.com with ESMTPSA id
+ g27-20020a056102081b00b00335baca067dsm519143vsb.2.2022.05.20.12.32.44
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 20 May 2022 12:32:45 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v3 0/5] Cryptomount keyfile support
+Date: Fri, 20 May 2022 14:32:14 -0500
+Message-Id: <cover.1653074546.git.development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Authentication-Results: jpoiret.xyz;
- auth=pass smtp.auth=jpoiret@jpoiret.xyz smtp.mailfrom=dev@jpoiret.xyz
-X-Spamd-Bar: /
-Received-SPF: pass client-ip=206.189.101.64; envelope-from=dev@jpoiret.xyz;
- helo=jpoiret.xyz
-X-Spam_score_int: 4
-X-Spam_score: 0.4
-X-Spam_bar: /
-X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FROM_SUSPICIOUS_NTLD=0.499,
- PDS_OTHER_BAD_TLD=1.997, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e30;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe30.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -61,178 +78,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 May 2022 18:20:58 -0000
+X-List-Received-Date: Fri, 20 May 2022 19:32:50 -0000
 
-This lets a LUKS2 cryptodisk have all the cipher, hash, and sizes
-filled out, otherwise they wouldn't be initialized if cheat mounted.
----
- grub-core/osdep/devmapper/getroot.c | 130 +++++++++++++++++++++++++++-
- 1 file changed, 129 insertions(+), 1 deletion(-)
+Uupdates from v2:
+ * Use one error message for all string to interger conversion errors,
+   suggested by Daniel
+ * Move placement of keyfile_size == 0 check
 
-diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
-index ad1daf9c8..b8d66029a 100644
---- a/grub-core/osdep/devmapper/getroot.c
-+++ b/grub-core/osdep/devmapper/getroot.c
-@@ -43,6 +43,8 @@
- #include <grub/osdep/major.h>
- #include <libdevmapper.h>
+Updates from v1:
+ * Make some changes suggested by Daniel
+ * Improve error message for grub_strtoull() failures
+ * Add patch to use enum constants to index parsed option array
+
+Glenn
+
+Denis 'GNUtoo' Carikli (2):
+  cryptodisk: luks: Unify grub_cryptodisk_dev function names
+  cryptodisk: geli: Unify grub_cryptodisk_dev function names
+
+Glenn Washburn (2):
+  cryptodisk: Use enum constants as indexes into cryptomount option
+    array
+  docs: Add documentation on keyfile option to cryptomount
+
+John Lane (1):
+  cryptodisk: Add options to cryptomount to support keyfiles
+
+ docs/grub.texi              |  14 +++--
+ grub-core/disk/cryptodisk.c | 110 ++++++++++++++++++++++++++++++++----
+ grub-core/disk/geli.c       |   8 +--
+ grub-core/disk/luks.c       |   4 +-
+ include/grub/cryptodisk.h   |   2 +
+ include/grub/file.h         |   2 +
+ 6 files changed, 119 insertions(+), 21 deletions(-)
+
+Interdiff against v2:
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index ecbda7ce9..e2b8636e4 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -1188,7 +1188,6 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
  
-+#define DM_LOG_SECTOR_SIZE 9
-+
- #include <grub/types.h>
- #include <grub/util/misc.h>
- 
-@@ -51,6 +53,8 @@
- #include <grub/emu/misc.h>
- #include <grub/emu/hostdisk.h>
- 
-+#include <grub/cryptodisk.h>
-+
- static int
- grub_util_open_dm (const char *os_dev, struct dm_tree **tree,
- 		   struct dm_tree_node **node)
-@@ -183,7 +187,6 @@ grub_util_pull_devmapper (const char *os_dev)
-       && lastsubdev)
+   if (state[OPTION_KEYFILE].set) /* keyfile */
      {
-       char *grdev = grub_util_get_grub_dev (lastsubdev);
--      dm_tree_free (tree);
-       if (grdev)
- 	{
- 	  grub_err_t err;
-@@ -191,7 +194,132 @@ grub_util_pull_devmapper (const char *os_dev)
- 	  if (err)
- 	    grub_util_error (_("can't mount encrypted volume `%s': %s"),
- 			     lastsubdev, grub_errmsg);
-+          if (strncmp (uuid, "CRYPT-LUKS2-", sizeof ("CRYPT-LUKS2-") - 1) == 0)
-+            {
-+              /* set LUKS2 cipher and size from dm parameters, since it is not
-+               * possible to determine the correct ones without unlocking, as
-+               * there might be multiple segments.
-+               */
-+              grub_disk_t source;
-+              grub_cryptodisk_t cryptodisk;
-+              grub_addr_t start, length;
-+              char *target_type;
-+              char *params;
-+              const char *name;
-+              char *cipher, *cipher_mode;
-+              struct dm_task *dmt;
-+
-+              source = grub_disk_open (grdev);
-+              cryptodisk = grub_cryptodisk_get_by_source_disk (source);
-+              grub_disk_close (source);
-+
-+              name = dm_tree_node_get_name (node);
-+
-+              grub_util_info ("populating parameters of cryptomount `%s' from DM device `%s'",
-+                              uuid, name);
-+
-+              dmt = dm_task_create (DM_DEVICE_TABLE);
-+              if (dmt == 0)
-+                grub_util_error (_("can't create dm task DM_DEVICE_TABLE"));
-+              if (dm_task_set_name (dmt, name) == 0)
-+                grub_util_error (_("can't set dm task name to `%s'"), name);
-+              if (dm_task_run (dmt) == 0)
-+                grub_util_error (_("can't run dm task for `%s'"), name);
-+              /* dm_get_next_target doesn't have any error modes, everything has
-+               * been handled by dm_task_run.
-+               */
-+              dm_get_next_target (dmt, NULL, &start, &length,
-+                                  &target_type, &params);
-+              if (strncmp (target_type, "crypt", sizeof ("crypt")) != 0)
-+                grub_util_error (_("dm target of type `%s' is not `crypt'"),
-+                                 target_type);
-+
-+              cryptodisk->total_sectors = length;
-+              cryptodisk->log_sector_size = DM_LOG_SECTOR_SIZE;
-+
-+              /* dm target parameters for dm-crypt is
-+               * <cipher> <key> <iv_offset> <device path> <offset> [<#opt_params> <opt_param1> ...]
-+               */
-+              char *seek_head, *c;
-+              unsigned int remaining;
-+              c = params;
-+              remaining = grub_strlen (c);
-+
-+              /* first, get the cipher name from the cipher */
-+              if (!(seek_head = grub_memchr (c, '-', remaining)))
-+                grub_util_error (_("can't get cipher from dm-crypt parameters `%s'"),
-+                                 params);
-+              cipher = grub_strndup (c, seek_head - c);
-+              remaining -= seek_head - c;
-+              c = seek_head + 1;
-+
-+              /* now, the cipher mode */
-+              if (!(seek_head = grub_memchr (c, ' ', remaining)))
-+                grub_util_error (_("can't get cipher mode from dm-crypt parameters `%s'"),
-+                                 params);
-+              cipher_mode = grub_strndup (c, seek_head - c);
-+              remaining -= seek_head - c;
-+              c = seek_head + 1;
-+
-+              grub_cryptodisk_setcipher (cryptodisk, cipher, cipher_mode);
-+
-+              grub_free (cipher);
-+              grub_free (cipher_mode);
-+
-+              /* This is the only hash usable by PBKDF2, so set it as such */
-+              cryptodisk->hash = grub_crypto_lookup_md_by_name ("sha256");
-+
-+              /* drop key, iv_offset, device path and offset */
-+              for (char dropped_tokens = 0; dropped_tokens < 4; dropped_tokens++)
-+                {
-+                  seek_head = grub_memchr (c, ' ', remaining);
-+                  remaining -= seek_head - c;
-+                  c = seek_head + 1;
-+                }
-+
-+              /* if we have optional parameters, skip #opt_params */
-+              if (seek_head && (seek_head = grub_memchr (c, ' ', remaining)))
-+                {
-+                  remaining -= seek_head - c;
-+                  c = seek_head + 1;
-+                  while (remaining > 0)
-+                    {
-+                      if (strncmp (c, "sector_size:", sizeof ("sector_size:") - 1) == 0)
-+                        {
-+                          char *sector_size_str;
-+                          unsigned long long sector_size;
-+                          c += sizeof ("sector_size:") - 1;
-+                          remaining -= sizeof ("sector_size:") - 1;
-+                          seek_head = grub_memchr (c, ' ', remaining);
-+                          if (seek_head)
-+                            sector_size_str = grub_strndup (c, seek_head - c);
-+                          else
-+                            sector_size_str = grub_strndup (c, remaining);
-+                          sector_size = grub_strtoull (sector_size_str, NULL, 10);
-+                          grub_free (sector_size_str);
-+
-+                          if (sector_size != 512 && sector_size != 1024 &&
-+                              sector_size != 2048 && sector_size != 4096)
-+                            grub_util_error (_("dm-crypt parameter sector_size `%s' is not a valid LUKS2 sector size"),
-+                                             sector_size_str);
-+                          cryptodisk->log_sector_size = grub_log2ull (sector_size);
-+                          cryptodisk->total_sectors = cryptodisk->total_sectors /
-+                            (sector_size / (1 << DM_LOG_SECTOR_SIZE));
-+                          grub_util_info ("set sector_size for cryptodisk `%s' to `%d', total_sectors to `%lu'",
-+                                          name, 1 << cryptodisk->log_sector_size,
-+                                          cryptodisk->total_sectors);
-+                          break;
-+                        }
-+                      seek_head = grub_memchr (c, ' ', remaining);
-+                      remaining -= seek_head - c;
-+                      c = seek_head + 1;
-+                    }
-+                }
-+
-+              dm_task_destroy (dmt);
-+            }
+-      char tmp_errmsg[GRUB_MAX_ERRMSG];
+       const char *p = NULL;
+       grub_file_t keyfile;
+       unsigned long long keyfile_offset = 0, keyfile_size = 0;
+@@ -1199,20 +1198,9 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+ 	  keyfile_offset = grub_strtoull (state[OPTION_KEYFILE_OFFSET].arg, &p, 0);
+ 
+ 	  if (state[OPTION_KEYFILE_OFFSET].arg[0] == '\0' || *p != '\0')
+-	    {
+-	      if (grub_errno != GRUB_ERR_NONE)
+-		{
+-		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
+-		  return grub_error (grub_errno,
+-				     N_("non-numeric or invalid keyfile offset `%s': %s"),
+-				     state[OPTION_KEYFILE_OFFSET].arg, tmp_errmsg);
+-		}
+-	      else
+-		return grub_error (GRUB_ERR_BAD_ARGUMENT,
+-				   N_("invalid keyfile offset `%s': non-numeric"
+-				      " characters at end of number"),
+-				   state[OPTION_KEYFILE_OFFSET].arg);
+-	    }
++	    return grub_error (grub_errno,
++			       N_("non-numeric or invalid keyfile offset `%s'"),
++			       state[OPTION_KEYFILE_OFFSET].arg);
  	}
-+      dm_tree_free (tree);
-       grub_free (grdev);
-     }
-   else
+ 
+       if (state[OPTION_KEYFILE_SIZE].set) /* keyfile-size */
+@@ -1221,28 +1209,17 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+ 	  keyfile_size = grub_strtoull (state[OPTION_KEYFILE_SIZE].arg, &p, 0);
+ 
+ 	  if (state[OPTION_KEYFILE_SIZE].arg[0] == '\0' || *p != '\0')
+-	    {
+-	      if (grub_errno != GRUB_ERR_NONE)
+-		{
+-		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
+-		  return grub_error (grub_errno,
+-				     N_("non-numeric or invalid keyfile offset `%s': %s"),
+-				     state[OPTION_KEYFILE_SIZE].arg, tmp_errmsg);
+-		}
+-	      else
+-		return grub_error (GRUB_ERR_BAD_ARGUMENT,
+-				   N_("invalid keyfile offset `%s': non-numeric"
+-				      " characters at end of number"),
+-				   state[OPTION_KEYFILE_SIZE].arg);
+-	    }
++	    return grub_error (grub_errno,
++			       N_("non-numeric or invalid keyfile size `%s'"),
++			       state[OPTION_KEYFILE_SIZE].arg);
++
++	  if (keyfile_size == 0)
++	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
+ 
+ 	  if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
+ 	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+ 			       N_("key file size exceeds maximum (%d)"),
+ 			       GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
+-
+-	  if (keyfile_size == 0)
+-	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
+ 	}
+ 
+       keyfile = grub_file_open (state[OPTION_KEYFILE].arg,
 -- 
-2.36.0
+2.34.1
 
 
