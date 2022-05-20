@@ -1,58 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ns3la-0008Fd-QU
-	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 10:38:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51280)
+	id 1ns5Ak-0004Bq-UY
+	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 12:08:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43584)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1ns3lR-00086Z-Nr
- for grub-devel@gnu.org; Fri, 20 May 2022 10:38:02 -0400
-Received: from mail.efficios.com ([167.114.26.124]:48422)
+ (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
+ id 1ns5Ag-00049Z-GK
+ for grub-devel@gnu.org; Fri, 20 May 2022 12:08:10 -0400
+Received: from mail.efficios.com ([167.114.26.124]:51904)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1ns3lO-00066n-V1
- for grub-devel@gnu.org; Fri, 20 May 2022 10:38:01 -0400
+ (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
+ id 1ns5Ad-0003dm-9q
+ for grub-devel@gnu.org; Fri, 20 May 2022 12:08:10 -0400
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 5657C3EF59C
- for <grub-devel@gnu.org>; Fri, 20 May 2022 10:37:54 -0400 (EDT)
+ by mail.efficios.com (Postfix) with ESMTP id 37F114002E4
+ for <grub-devel@gnu.org>; Fri, 20 May 2022 12:08:06 -0400 (EDT)
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id 8Yu3m316RVel; Fri, 20 May 2022 10:37:54 -0400 (EDT)
+ with ESMTP id uGJuJ8JChwlQ for <grub-devel@gnu.org>;
+ Fri, 20 May 2022 12:08:05 -0400 (EDT)
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id CB59C3EEFFA;
- Fri, 20 May 2022 10:37:51 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com CB59C3EEFFA
+ by mail.efficios.com (Postfix) with ESMTP id 991704002E3
+ for <grub-devel@gnu.org>; Fri, 20 May 2022 12:08:05 -0400 (EDT)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 991704002E3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=default; t=1653057471;
- bh=GkaxVZ6S6IwtbA92BmlSUSl0C7UAOCZItl/rKqS0MoQ=;
- h=From:To:Date:Message-Id:MIME-Version;
- b=kognL2KUcI7k3QxiTxl/bIksEZcBr4SUPdjNywybVD/iCx5qHr2rBtPgapW455n9o
- DcYU8OGmgYL3GHZsNgFmZYXfESFbImquCb3yilbvSHvoSv+AtLRDHhfTi6Q3sckT1Z
- y/oy5nOKkY9XkbXE3x1VbqKLHdkBwIi0PAbdZX1PSgvWUUDUXCf3HPIs96VBUSyDYV
- rHUNxsUmborUNPLt52DckJYKyV0+SZHlWePMVI2nwRCy/hfyr8KHjsUrQWvvVPJ1yo
- 2uWDukWQ/9ls4dx2X7/V/+614GbJONRQLRpTwwXtUgfCKQxQ4P6xXt4V+ksIaXK/Th
- kpPe/7NZNSkmw==
+ s=default; t=1653062885;
+ bh=5l1FYMK17O3coP7wC0Ll82YqCPEOz0mvUPKU/U7RlNs=;
+ h=Date:From:To:Message-ID:MIME-Version;
+ b=FLc63Wiz/Uh7d2MgmM96QUOLHP6q5gkDLhf6AxpGV/HbIn0LSEQxQfzAnLq24DkdE
+ q/nOblBHpujJZ3oDoegAk+2E3Hz2bkRLMBMVVhAh9eTlUFXMJix56ISvieLESQ4inW
+ nuwhIbiN7a3I9ENhCGLaEBru2/BPBOzG81nPKugDShKyY9da9kwF0F8lG5fe3xZGQn
+ utqIsNRAIAsQctvmDHr3+cN7yze9qFg3vtK54RzpAfzZuSR+cMtHR4J14CfsNKBHJ7
+ 2Ouoe3aD6bCwL0NwpCcdMbrNm1hY3PKWOwwr7hPBv7igfIykgGNZXOor3kicdxnR8A
+ C4wrzFdnBWhAw==
 X-Virus-Scanned: amavisd-new at efficios.com
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id 7vSRYst9QDFe; Fri, 20 May 2022 10:37:51 -0400 (EDT)
-Received: from thinkos.internal.efficios.com (192-222-180-24.qc.cable.ebox.net
- [192.222.180.24])
- by mail.efficios.com (Postfix) with ESMTPSA id BFDFC3EF151;
- Fri, 20 May 2022 10:37:50 -0400 (EDT)
+ with ESMTP id dgGiDzkr7Vd4 for <grub-devel@gnu.org>;
+ Fri, 20 May 2022 12:08:05 -0400 (EDT)
+Received: from mail03.efficios.com (mail03.efficios.com [167.114.26.124])
+ by mail.efficios.com (Postfix) with ESMTP id 90B944002E2
+ for <grub-devel@gnu.org>; Fri, 20 May 2022 12:08:05 -0400 (EDT)
+Date: Fri, 20 May 2022 12:08:05 -0400 (EDT)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: grub-devel@gnu.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Subject: [RFC PATCH v3 5/5] Cleanup: grub-mkconfig_lib: remove unused version
- comparison functions
-Date: Fri, 20 May 2022 10:37:41 -0400
-Message-Id: <20220520143741.217690-6-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.30.2
+To: grub-devel <grub-devel@gnu.org>
+Message-ID: <1243265157.64153.1653062885546.JavaMail.zimbra@efficios.com>
 In-Reply-To: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
 References: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
+Subject: Re: [RFC PATCH v3 0/5] grub-mkconfig: Fix quadratic algorithm for
+ sorting menu items
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=167.114.26.124;
- envelope-from=mathieu.desnoyers@efficios.com; helo=mail.efficios.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [167.114.26.124]
+X-Mailer: Zimbra 8.8.15_GA_4257 (ZimbraWebClient - FF100
+ (Linux)/8.8.15_GA_4257)
+Thread-Topic: grub-mkconfig: Fix quadratic algorithm for sorting menu items
+Thread-Index: CKNMIs6j0ricmvMRhJYTCLkhU4+4mA==
+Received-SPF: pass client-ip=167.114.26.124; envelope-from=compudj@efficios.com;
+ helo=mail.efficios.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -72,86 +77,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 May 2022 14:38:03 -0000
+X-List-Received-Date: Fri, 20 May 2022 16:08:10 -0000
 
-There are no users left of version_find_latest(), version_test_gt(), and
-version_test_numeric(). Remove those unused helper functions. Using
-those helper functions is what caused the quadratic sorting performance
-issues in the first place, so removing them is a net win.
+Sorry, the subject prefix for this patch series should have been [RFC PATCH v4 n/5].
 
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
----
- util/grub-mkconfig_lib.in | 51 ---------------------------------------
- 1 file changed, 51 deletions(-)
+----- On May 20, 2022, at 10:37 AM, Mathieu Desnoyers mathieu.desnoyers@efficios.com wrote:
 
-diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-index fc14afdb3..de1bb5310 100644
---- a/util/grub-mkconfig_lib.in
-+++ b/util/grub-mkconfig_lib.in
-@@ -218,57 +218,6 @@ version_sort ()
-    esac
- }
-=20
--version_test_numeric ()
--{
--  version_test_numeric_a=3D"$1"
--  version_test_numeric_cmp=3D"$2"
--  version_test_numeric_b=3D"$3"
--  if [ "$version_test_numeric_a" =3D "$version_test_numeric_b" ] ; then
--    case "$version_test_numeric_cmp" in
--      ge|eq|le) return 0 ;;
--      gt|lt) return 1 ;;
--    esac
--  fi
--  if [ "$version_test_numeric_cmp" =3D "lt" ] ; then
--    version_test_numeric_c=3D"$version_test_numeric_a"
--    version_test_numeric_a=3D"$version_test_numeric_b"
--    version_test_numeric_b=3D"$version_test_numeric_c"
--  fi
--  if (echo "$version_test_numeric_a" ; echo "$version_test_numeric_b") |=
- version_sort | head -n 1 | grep -qx "$version_test_numeric_b" ; then
--    return 0
--  else
--    return 1
--  fi
--}
--
--version_test_gt ()
--{
--  version_test_gt_a=3D"`echo "$1" | sed -e "s/[^-]*-//"`"
--  version_test_gt_b=3D"`echo "$2" | sed -e "s/[^-]*-//"`"
--  version_test_gt_cmp=3Dgt
--  if [ "x$version_test_gt_b" =3D "x" ] ; then
--    return 0
--  fi
--  case "$version_test_gt_a:$version_test_gt_b" in
--    *.old:*.old) ;;
--    *.old:*) version_test_gt_a=3D"`echo "$version_test_gt_a" | sed -e 's=
-/\.old$//'`" ; version_test_gt_cmp=3Dgt ;;
--    *:*.old) version_test_gt_b=3D"`echo "$version_test_gt_b" | sed -e 's=
-/\.old$//'`" ; version_test_gt_cmp=3Dge ;;
--  esac
--  version_test_numeric "$version_test_gt_a" "$version_test_gt_cmp" "$ver=
-sion_test_gt_b"
--  return "$?"
--}
--
--version_find_latest ()
--{
--  version_find_latest_a=3D""
--  for i in "$@" ; do
--    if version_test_gt "$i" "$version_find_latest_a" ; then
--      version_find_latest_a=3D"$i"
--    fi
--  done
--  echo "$version_find_latest_a"
--}
--
- # One layer of quotation is eaten by "" and the second by sed; so this t=
-urns
- # ' into \'.
- grub_quote () {
---=20
-2.30.2
+> This series of patches fixes a O(n^2) algorithm in the menu items
+> generation scripts.
+> 
+> Testing is still needed on linux_xen, hurd, and kfreebsd.
+> 
+> Mathieu
+> 
+> Mathieu Desnoyers (5):
+>  grub-mkconfig linux: Fix quadratic algorithm for sorting menu items
+>  grub-mkconfig linux_xen: Fix quadratic algorithm for sorting menu
+>    items
+>  grub-mkconfig hurd: Fix quadratic algorithm for sorting menu items
+>  grub-mkconfig kfreebsd: Fix quadratic algorithm for sorting menu items
+>  Cleanup: grub-mkconfig_lib: remove unused version comparison functions
+> 
+> util/grub-mkconfig_lib.in   | 59 +++----------------------------------
+> util/grub.d/10_hurd.in      | 14 +++++----
+> util/grub.d/10_kfreebsd.in  | 12 +++++---
+> util/grub.d/10_linux.in     | 12 +++++---
+> util/grub.d/20_linux_xen.in | 18 ++++++-----
+> 5 files changed, 39 insertions(+), 76 deletions(-)
+> 
+> --
+> 2.30.2
 
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+http://www.efficios.com
 
