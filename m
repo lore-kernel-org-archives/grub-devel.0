@@ -1,65 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ns8Mm-0004Ig-UG
-	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 15:32:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53750)
+	id 1ns8Mo-0004Lo-3w
+	for mharc-grub-devel@gnu.org; Fri, 20 May 2022 15:32:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53764)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1ns8Mk-0004Gx-FL
- for grub-devel@gnu.org; Fri, 20 May 2022 15:32:50 -0400
-Received: from mail-vs1-xe30.google.com ([2607:f8b0:4864:20::e30]:36531)
+ id 1ns8Ml-0004HC-Ui
+ for grub-devel@gnu.org; Fri, 20 May 2022 15:32:52 -0400
+Received: from mail-vs1-xe2e.google.com ([2607:f8b0:4864:20::e2e]:45900)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1ns8Mi-0000lS-D8
- for grub-devel@gnu.org; Fri, 20 May 2022 15:32:50 -0400
-Received: by mail-vs1-xe30.google.com with SMTP id a127so9343431vsa.3
- for <grub-devel@gnu.org>; Fri, 20 May 2022 12:32:47 -0700 (PDT)
+ id 1ns8Mk-0000lb-DY
+ for grub-devel@gnu.org; Fri, 20 May 2022 15:32:51 -0400
+Received: by mail-vs1-xe2e.google.com with SMTP id e19so9299051vsu.12
+ for <grub-devel@gnu.org>; Fri, 20 May 2022 12:32:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=VDfY6IfLD8ghkz/dMFjWQ1Wa+utNUnubmX7Eea9i+b8=;
- b=J2/IktSVuJS1fAFEePNSO7EBV+p+NDaIE5+D/JECQFKJJj/zuP/UM89CiYA2UAOZTc
- C4A+HgtIJaqgUgYlPZpLx3Tg/jRh9pMEJkwyaDcsKJ9yjYsb5WjnNIkfpRiRPHlLkqUP
- pB+honrZirzkegESrDW/kQmY+5+4lvjMGyBgpebj4ba6IxxGy7sOpaoLr9P68LhBTaVY
- llyCS495mbnGDLOnUw03WbvO4ctsL2veXNJ1VORG6C9C6kDDqbKrvzCwIfk43FQ0+Tje
- n1Zqd6YFmYqc+QwBRkCvqiLDUPeXxSt2jkFt9dlYPdTd8BnNfqK9bJpmOW4qwtvSzX9L
- E7ow==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=fieWzEt336LdQo32sTlDpfn1LCU70cFXLyKpBMchVtQ=;
+ b=ye/dYbO9JN9Hb+djwK/28rOinBJ63YXeNChCIiRloZNLvT2g31/+/CjzjkCy8TvR6H
+ Sd3u2cEwAW60qYehRKsjjGH5191e0MnbMvlyZaKNm76frvH+x7Cv0hmnWN/h4EP28mX7
+ j6I1U5dnznEP08NeXZP1zkhPnZ+S6jUOd+EVuGYCKqw9ywwsRG2ytsaW6qZ3O7Ok0I/R
+ wFpLlBLrG5ZoKwp4QEhBCR4VNlaYzCnrqQdfxtL3q2+PhhsfLyCDM1EahNR8Kg8OZpzz
+ QrTQSS5KA/yZpeQymglbwaXviLi9ZEu/hGUyxale6poL2sxF4YfqHWXODp+vbCf0pBYJ
+ Hy6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=VDfY6IfLD8ghkz/dMFjWQ1Wa+utNUnubmX7Eea9i+b8=;
- b=6U0kjFfOc2/rlEGlFAQbDqri44CA7gJEK2+mISkSi/6aNi8P50eZf8Zw6DFxHqwp6c
- nnx6l5YAM2DlBP9lCs2Zn7UKZJ12rEdPDD5PwDopDmO5ig4vtBPqUsmkhPTQt6Vk/ut9
- ayH+Enc4PCbv61TPyqqsBSG4gGIKx7oLqXTyVUMnzkV10pdznyTA8Vryx2dB7e5rJ7R3
- bovy4kDMErGdTopRUaL8X8/MI48hpzwFXAb1iCSBvcrj1CdNKe5sDna1M6MwT55XMBcs
- MedUC70wPwQCaNriXfCRWQhnOB8WebI2X3dGAw1a0F6lHcookeGw6/QyVfly2Vn5Qaqa
- L6Rw==
-X-Gm-Message-State: AOAM532LuKStz/4SDBBht0J3MgbKkem3V7j0V1etrmubFSN81XZDcKKB
- JN++qI+uAeaV7EWMt9MkdOBnBSg0yg5nfw==
-X-Google-Smtp-Source: ABdhPJwcViT9iVbLzS73rnisTBa1mAyA5DeSEbeq0WLw3cG+/8dRz0lYiR/F82pAarO91k0F8DAd9w==
-X-Received: by 2002:a67:c894:0:b0:324:c5da:a9b5 with SMTP id
- v20-20020a67c894000000b00324c5daa9b5mr5291580vsk.33.1653075166570; 
- Fri, 20 May 2022 12:32:46 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=fieWzEt336LdQo32sTlDpfn1LCU70cFXLyKpBMchVtQ=;
+ b=1GuVln74puTYuqYMxgyFOolSN9kPF+SmgIOcdBNxXoi8uqEs7jnYKhk0pKmzg6reB7
+ Zt6H/yvLTLysU5VNot+6Ht9P6VCE6DU6vwvnzbsJlX6Hjiz1aa8x+NW653jGLVTiECSq
+ I51KAuuFE3RQ0PRY9c3o/qbkDRALk/HkiCiCKLhIQ9hbr6wLQ06x9kf88uDHx6e8rXI+
+ eUe2mZUc9U/qG7qyRks0vM4t+xAwME/r4OyQpIaiFiB9OzHfmgFdcEhl/r2S9vVJUE7y
+ sBYXWvz3pAH2DmuwdmsiKgXCvGZZifBsSk9xdjj+Wl+R8J4JYv4F8h5WzVMTbcwwx6W2
+ CNIA==
+X-Gm-Message-State: AOAM532JQuxALxkrLB2M6IQV1kNu0cO4J6cO4q6PAV3SvzQPoBYc81EM
+ Ke1TpeZF+wZNfqywSr0OV2JHTKw2PhORIg==
+X-Google-Smtp-Source: ABdhPJwhWdXSdWvXcNBn3QT0UhYSuT1s82YGtvXeMayDuUw97DeH/16qyw3v2HoL7zr2+7IjiNBarw==
+X-Received: by 2002:a67:c08d:0:b0:32d:64a9:bab with SMTP id
+ x13-20020a67c08d000000b0032d64a90babmr4522264vsi.7.1653075169339; 
+ Fri, 20 May 2022 12:32:49 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- g27-20020a056102081b00b00335baca067dsm519143vsb.2.2022.05.20.12.32.44
+ g27-20020a056102081b00b00335baca067dsm519143vsb.2.2022.05.20.12.32.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 20 May 2022 12:32:45 -0700 (PDT)
+ Fri, 20 May 2022 12:32:48 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 0/5] Cryptomount keyfile support
-Date: Fri, 20 May 2022 14:32:14 -0500
-Message-Id: <cover.1653074546.git.development@efficientek.com>
+ Glenn Washburn <development@efficientek.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v3 1/5] cryptodisk: luks: Unify grub_cryptodisk_dev function
+ names
+Date: Fri, 20 May 2022 14:32:15 -0500
+Message-Id: <3f426b04d4e0cc9182207c2d5eea38a91e79e6c9.1653074546.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1653074546.git.development@efficientek.com>
+References: <cover.1653074546.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e30;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe30.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e2e;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe2e.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,112 +82,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 May 2022 19:32:50 -0000
+X-List-Received-Date: Fri, 20 May 2022 19:32:52 -0000
 
-Uupdates from v2:
- * Use one error message for all string to interger conversion errors,
-   suggested by Daniel
- * Move placement of keyfile_size == 0 check
+From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
 
-Updates from v1:
- * Make some changes suggested by Daniel
- * Improve error message for grub_strtoull() failures
- * Add patch to use enum constants to index parsed option array
+Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+Reviewed-by: Patrick Steinhardt <ps@pks.im>
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ grub-core/disk/luks.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Glenn
-
-Denis 'GNUtoo' Carikli (2):
-  cryptodisk: luks: Unify grub_cryptodisk_dev function names
-  cryptodisk: geli: Unify grub_cryptodisk_dev function names
-
-Glenn Washburn (2):
-  cryptodisk: Use enum constants as indexes into cryptomount option
-    array
-  docs: Add documentation on keyfile option to cryptomount
-
-John Lane (1):
-  cryptodisk: Add options to cryptomount to support keyfiles
-
- docs/grub.texi              |  14 +++--
- grub-core/disk/cryptodisk.c | 110 ++++++++++++++++++++++++++++++++----
- grub-core/disk/geli.c       |   8 +--
- grub-core/disk/luks.c       |   4 +-
- include/grub/cryptodisk.h   |   2 +
- include/grub/file.h         |   2 +
- 6 files changed, 119 insertions(+), 21 deletions(-)
-
-Interdiff against v2:
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index ecbda7ce9..e2b8636e4 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -1188,7 +1188,6 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+index 46ae734ef..7f837d52c 100644
+--- a/grub-core/disk/luks.c
++++ b/grub-core/disk/luks.c
+@@ -63,7 +63,7 @@ gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
+ 			  grub_size_t blocknumbers);
  
-   if (state[OPTION_KEYFILE].set) /* keyfile */
-     {
--      char tmp_errmsg[GRUB_MAX_ERRMSG];
-       const char *p = NULL;
-       grub_file_t keyfile;
-       unsigned long long keyfile_offset = 0, keyfile_size = 0;
-@@ -1199,20 +1198,9 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 	  keyfile_offset = grub_strtoull (state[OPTION_KEYFILE_OFFSET].arg, &p, 0);
+ static grub_cryptodisk_t
+-configure_ciphers (grub_disk_t disk, grub_cryptomount_args_t cargs)
++luks_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
+ {
+   grub_cryptodisk_t newdev;
+   const char *iptr;
+@@ -297,7 +297,7 @@ luks_recover_key (grub_disk_t source,
+ }
  
- 	  if (state[OPTION_KEYFILE_OFFSET].arg[0] == '\0' || *p != '\0')
--	    {
--	      if (grub_errno != GRUB_ERR_NONE)
--		{
--		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
--		  return grub_error (grub_errno,
--				     N_("non-numeric or invalid keyfile offset `%s': %s"),
--				     state[OPTION_KEYFILE_OFFSET].arg, tmp_errmsg);
--		}
--	      else
--		return grub_error (GRUB_ERR_BAD_ARGUMENT,
--				   N_("invalid keyfile offset `%s': non-numeric"
--				      " characters at end of number"),
--				   state[OPTION_KEYFILE_OFFSET].arg);
--	    }
-+	    return grub_error (grub_errno,
-+			       N_("non-numeric or invalid keyfile offset `%s'"),
-+			       state[OPTION_KEYFILE_OFFSET].arg);
- 	}
+ struct grub_cryptodisk_dev luks_crypto = {
+-  .scan = configure_ciphers,
++  .scan = luks_scan,
+   .recover_key = luks_recover_key
+ };
  
-       if (state[OPTION_KEYFILE_SIZE].set) /* keyfile-size */
-@@ -1221,28 +1209,17 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 	  keyfile_size = grub_strtoull (state[OPTION_KEYFILE_SIZE].arg, &p, 0);
- 
- 	  if (state[OPTION_KEYFILE_SIZE].arg[0] == '\0' || *p != '\0')
--	    {
--	      if (grub_errno != GRUB_ERR_NONE)
--		{
--		  grub_strncpy (tmp_errmsg, grub_errmsg, GRUB_MAX_ERRMSG);
--		  return grub_error (grub_errno,
--				     N_("non-numeric or invalid keyfile offset `%s': %s"),
--				     state[OPTION_KEYFILE_SIZE].arg, tmp_errmsg);
--		}
--	      else
--		return grub_error (GRUB_ERR_BAD_ARGUMENT,
--				   N_("invalid keyfile offset `%s': non-numeric"
--				      " characters at end of number"),
--				   state[OPTION_KEYFILE_SIZE].arg);
--	    }
-+	    return grub_error (grub_errno,
-+			       N_("non-numeric or invalid keyfile size `%s'"),
-+			       state[OPTION_KEYFILE_SIZE].arg);
-+
-+	  if (keyfile_size == 0)
-+	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
- 
- 	  if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
- 	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
- 			       N_("key file size exceeds maximum (%d)"),
- 			       GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
--
--	  if (keyfile_size == 0)
--	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
- 	}
- 
-       keyfile = grub_file_open (state[OPTION_KEYFILE].arg,
 -- 
 2.34.1
 
