@@ -1,48 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nschV-0002Jf-1t
-	for mharc-grub-devel@gnu.org; Sat, 21 May 2022 23:56:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38658)
+	id 1nscyh-0007wl-Jp
+	for mharc-grub-devel@gnu.org; Sun, 22 May 2022 00:14:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40072)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangweilst@126.com>)
- id 1nschT-0002C4-61
- for grub-devel@gnu.org; Sat, 21 May 2022 23:56:15 -0400
-Received: from m1552.mail.126.com ([220.181.15.52]:6200)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <zhangweilst@126.com>) id 1nschN-0008HU-Cf
- for grub-devel@gnu.org; Sat, 21 May 2022 23:56:12 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
- s=s110527; h=Date:From:Subject:MIME-Version:Message-ID; bh=sMOQ2
- fj89oDBBMzimEZjNPTIphtUxcdkrE+VHAXCVBQ=; b=g0Ngsu8ud1SL7lb/lXqLW
- tWNCWgYVG3uNc1pMuOwJliX50Ej69SBh7F8us33ZXIdCCwf5WKbX0rdfYFrVuJTt
- HhPIOvyTC+uUMlL4e+5lDF+MwCOVIL+F90+aLYBNaobRunayG3+l7k9nrAF2RHoG
- hycQKFiVnQRr2RIwWbyA8s=
-Received: from zhangweilst$126.com ( [183.195.37.133] ) by
- ajax-webmail-wmsvr52 (Coremail) ; Sun, 22 May 2022 11:24:20 +0800 (CST)
-X-Originating-IP: [183.195.37.133]
-Date: Sun, 22 May 2022 11:24:20 +0800 (CST)
-From: "Wei Zhang" <zhangweilst@126.com>
-To: grub-devel@gnu.org
-Subject: [RFC] 64-bit boot protocol for Linux x86
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version XT5.0.13 build 20220113(9671e152)
- Copyright (c) 2002-2022 www.mailtech.cn 126com
-Content-Type: multipart/alternative; 
- boundary="----=_Part_5471_555829234.1653189860503"
+ (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
+ id 1nscye-0007vi-91
+ for grub-devel@gnu.org; Sun, 22 May 2022 00:14:00 -0400
+Received: from mail-oa1-x34.google.com ([2001:4860:4864:20::34]:39591)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
+ id 1nscyc-0002BI-NA
+ for grub-devel@gnu.org; Sun, 22 May 2022 00:14:00 -0400
+Received: by mail-oa1-x34.google.com with SMTP id
+ 586e51a60fabf-f1d5464c48so14551159fac.6
+ for <grub-devel@gnu.org>; Sat, 21 May 2022 21:13:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=Y/mVewBopjchhiH4FsGEB/f2z0LDnA43VVGxCCcCl9U=;
+ b=AIdvRlXPy7ng6abfTn6JPdlIPpQtOVBhWnXBgj3P5uBNkv8ZMMsIQIPSxbLA2ILoLL
+ nyvJMcCjjvSqdO+L4UHzCVkIFJ5bCATjqkj6vF8KDn6sMuvvJ7JL5RoPR8kaQmdVC+BY
+ KDOpZfyjoiXq905ex0xD80Af30yAVoVzeoHITCXvAnc6Jxf+x7mVi7412kJHx3GE49ZO
+ WY2fV1RiETenTM+PdVVUzVuhVS3h08pMy5VjqtbzVSCswkV/PkXuiGgtYRCGTKSF1ky0
+ JP8yG5JUkvs9endTsz75qkrGDlB80TTMMUT/nN8U51ls6Jf9YIq6yZTopzZzUs8VTLrp
+ 97Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=Y/mVewBopjchhiH4FsGEB/f2z0LDnA43VVGxCCcCl9U=;
+ b=JC0zXGRjdqPvKjp+XIuFUWtd07XYR4LhZ4nR804fOEaKd/2goWCFl3SK9mj4kJG8Xw
+ okANUgbSXFawtiXtmrMEd5B5IwNes4RHSVNFFYzCXRhugEB1Sf0rEmEsVvx6yHBrN14Q
+ 0CTcjjzRkeH2BetWb6G1HTFpnVrdLJd5wEjfVHFSlW2MHpHzzRutKDNAATHr+iPGGST0
+ 4De35VyZLbOVxYUXi8xsf7AUzHmWtCcJ47VpxAQUKVXbtnc34jcHaFR0k2DWNVy9XM5X
+ x9NK8rm6QdIntAkXRvBL1UPNw8KX2zAb37zVqsRiaO1jM4zbQHQpBzbI4jY92GQXzj/1
+ fYZw==
+X-Gm-Message-State: AOAM5328xccyau2WNDMQQXba89oEQVWbigAqWccD2qgmC1D1aAN+QX+D
+ IhMKoJrEpx1baY/MOEZfY3D7ifZ0mWII8awEc5pZmj7dF7E=
+X-Google-Smtp-Source: ABdhPJzT5MNr1/ndvQQiLMcO+Hi9ifp1oFzTSsV86yfxw1ml1tD8EV5upP6r/aEK6fm+LkczVrrpR/SylFIl3Dy0lKM=
+X-Received: by 2002:a05:6870:1c7:b0:f1:957b:8fb0 with SMTP id
+ n7-20020a05687001c700b000f1957b8fb0mr9620577oad.134.1653192837270; Sat, 21
+ May 2022 21:13:57 -0700 (PDT)
 MIME-Version: 1.0
-Message-ID: <12163cb.5da.180e9cb5c97.Coremail.zhangweilst@126.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID: NMqowAB3+57lrIli+B0UAA--.6502W
-X-CM-SenderInfo: x2kd0wxzhlz2bw6rjloofrz/1tbiFwUJxFpEEBVnWgAAs5
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
-Received-SPF: pass client-ip=220.181.15.52; envelope-from=zhangweilst@126.com;
- helo=m1552.mail.126.com
-X-Spam_score_int: -1
-X-Spam_score: -0.2
-X-Spam_bar: /
-X-Spam_report: (-0.2 / 5.0 requ) BAYES_40=-0.001, DKIM_SIGNED=0.1,
+References: <12163cb.5da.180e9cb5c97.Coremail.zhangweilst@126.com>
+In-Reply-To: <12163cb.5da.180e9cb5c97.Coremail.zhangweilst@126.com>
+From: Wei Zhang <zhangweilst@gmail.com>
+Date: Sun, 22 May 2022 12:13:46 +0800
+Message-ID: <CAOWMExy6kFQtBs-OJ9Ex3ziCVuyc+aAuVOPGTGdeCAuSR3+vVw@mail.gmail.com>
+Subject: Re: [RFC] 64-bit boot protocol for Linux x86
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2001:4860:4864:20::34;
+ envelope-from=zhangweilst@gmail.com; helo=mail-oa1-x34.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -55,45 +70,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 May 2022 03:56:15 -0000
+X-List-Received-Date: Sun, 22 May 2022 04:14:00 -0000
 
-------=_Part_5471_555829234.1653189860503
-Content-Type: text/plain; charset=GBK
-Content-Transfer-Encoding: base64
+Sorry about having sent the message twice, please ignore the previous one.
 
-SGkgZ3V5cywKSWYgSSB1bmRlcnN0YW5kIHRoZSBMaW51eCBib290IGNvcnJlY3RseSwgR1JVQiAy
-IHdpbGwgZHJvcCBMaW51eCBpbiBhIDMyLWJpdCBwcm90ZWN0ZWQgbW9kZSwKdXNpbmcgdGhlIExp
-bnV4IDMyLWJpdCBib290IHByb3RvY29sLgpTaW5jZSBMaW51eCBoYXMgYSA2NC1iaXQgYm9vdCBw
-cm90b2NvbCwgSSdtIHRoaW5raW5nIHRoYXQgd2UgY2FuIG1ha2UgdXNlIG9mIHRoYXQuIE9uIHg4
-Nl82NAp0YXJnZXQsIGlmIHdlIGNhbiBtYWtlIHVzZSBvZiA2NC1iaXQgYm9vdCBwcm90b2NvbCwg
-d2UnbGwgZHJvcCBMaW51eCBpbiBsb25nIG1vZGUgZGlyZWN0bHksIHRodXMKbGVzcyBjb2RlIGV4
-ZWN1dGVkIGluIHRoZSBHUlVCIHNpZGUsIGFuZCBsZXNzIGNvZGUgaW4gTGludXggc2lkZS4KT2J2
-aW91c2x5IGl0J3MgY2xlYW5lciB0byBqdXN0IHVzZSAzMi1iaXQgcHJvdG9jb2wgdG8gYm9vdCBi
-b3RoIGkzODYgYW5kIHg4Nl82NCBrZXJuZWwsIGJ1dCB0aGlzCndpbGwgbm90IGFkZCBtdWNoIGNv
-bXBsZXhpdHkuCkp1c3QgbmV3IHRvIHRoaXMgbWFpbGluZyBsaXN0LCBhbSBJIG1pc3NpbmcgYW55
-dGhpbmc/IAoKCldlaSBaaGFuZw==
-------=_Part_5471_555829234.1653189860503
-Content-Type: text/html; charset=GBK
-Content-Transfer-Encoding: base64
+Wei Zhang
 
-PGRpdiBzdHlsZT0ibGluZS1oZWlnaHQ6MS43O2NvbG9yOiMwMDAwMDA7Zm9udC1zaXplOjE0cHg7
-Zm9udC1mYW1pbHk6QXJpYWwiPjxkaXYgc3R5bGU9Im1hcmdpbjogMHB4OyI+SGkgZ3V5cyw8L2Rp
-dj48ZGl2IHN0eWxlPSJtYXJnaW46IDBweDsiPklmIEkgdW5kZXJzdGFuZCB0aGUgTGludXggYm9v
-dCBjb3JyZWN0bHksIEdSVUIgMiB3aWxsIGRyb3AgTGludXggaW4gYSAzMi1iaXQgcHJvdGVjdGVk
-IG1vZGUsPC9kaXY+PGRpdiBzdHlsZT0ibWFyZ2luOiAwcHg7Ij51c2luZyB0aGUgTGludXggMzIt
-Yml0IGJvb3QgcHJvdG9jb2wuPC9kaXY+PGRpdiBzdHlsZT0ibWFyZ2luOiAwcHg7Ij5TaW5jZSBM
-aW51eCBoYXMgYSA2NC1iaXQgYm9vdCBwcm90b2NvbCwgSSdtIHRoaW5raW5nIHRoYXQgd2UgY2Fu
-IG1ha2UgdXNlIG9mIHRoYXQuIE9uIHg4Nl82NDwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjogMHB4
-OyI+dGFyZ2V0LCBpZiB3ZSBjYW4gbWFrZSB1c2Ugb2YgNjQtYml0IGJvb3QgcHJvdG9jb2wsIHdl
-J2xsIGRyb3AgTGludXggaW4gbG9uZyBtb2RlIGRpcmVjdGx5LCB0aHVzPC9kaXY+PGRpdiBzdHls
-ZT0ibWFyZ2luOiAwcHg7Ij5sZXNzIGNvZGUgZXhlY3V0ZWQgaW4gdGhlIEdSVUIgc2lkZSwgYW5k
-IGxlc3MgY29kZSBpbiBMaW51eCBzaWRlLjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjogMHB4OyI+
-T2J2aW91c2x5IGl0J3MgY2xlYW5lciB0byBqdXN0IHVzZSAzMi1iaXQgcHJvdG9jb2wgdG8gYm9v
-dCBib3RoIGkzODYgYW5kIHg4Nl82NCBrZXJuZWwsIGJ1dCB0aGlzPC9kaXY+PGRpdiBzdHlsZT0i
-bWFyZ2luOiAwcHg7Ij53aWxsIG5vdCBhZGQgbXVjaCBjb21wbGV4aXR5LjwvZGl2PjxkaXYgc3R5
-bGU9Im1hcmdpbjogMHB4OyI+SnVzdCBuZXcgdG8gdGhpcyBtYWlsaW5nIGxpc3QsIGFtIEkgbWlz
-c2luZyBhbnl0aGluZz8mbmJzcDs8L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46IDBweDsiPjxicj48
-L2Rpdj48ZGl2IHN0eWxlPSJtYXJnaW46IDBweDsiPldlaSBaaGFuZzwvZGl2PjwvZGl2Pg==
-------=_Part_5471_555829234.1653189860503--
-
+On Sun, May 22, 2022 at 11:56 AM Wei Zhang <zhangweilst@126.com> wrote:
+>
+> Hi guys,
+> If I understand the Linux boot correctly, GRUB 2 will drop Linux in a 32-bit protected mode,
+> using the Linux 32-bit boot protocol.
+> Since Linux has a 64-bit boot protocol, I'm thinking that we can make use of that. On x86_64
+> target, if we can make use of 64-bit boot protocol, we'll drop Linux in long mode directly, thus
+> less code executed in the GRUB side, and less code in Linux side.
+> Obviously it's cleaner to just use 32-bit protocol to boot both i386 and x86_64 kernel, but this
+> will not add much complexity.
+> Just new to this mailing list, am I missing anything?
+>
+> Wei Zhang
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
