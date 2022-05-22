@@ -1,69 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nsMjP-00022h-V2
-	for mharc-grub-devel@gnu.org; Sat, 21 May 2022 06:53:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38924)
+	id 1nscb7-0007zx-Ul
+	for mharc-grub-devel@gnu.org; Sat, 21 May 2022 23:49:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38114)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fvogt@suse.de>) id 1nsMjO-00022W-2O
- for grub-devel@gnu.org; Sat, 21 May 2022 06:53:10 -0400
-Received: from smtp-out2.suse.de ([195.135.220.29]:43760)
+ (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
+ id 1nscb6-0007zn-OQ
+ for grub-devel@gnu.org; Sat, 21 May 2022 23:49:40 -0400
+Received: from mail-oa1-x2f.google.com ([2001:4860:4864:20::2f]:42883)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <fvogt@suse.de>) id 1nsMjM-00066Q-2o
- for grub-devel@gnu.org; Sat, 21 May 2022 06:53:09 -0400
-Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id E11231F898;
- Sat, 21 May 2022 10:53:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1653130384; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=ejF8xo5QfgMeg9cEW2xntevdZtKVWDaC9bQrJtcOaWg=;
- b=Mb5jkzRrxmyEMwH+WtzjHe/eCZekl0OmmJAUo6jCXoVx31Y/cANj79kYhVSThyYxz9Yx8R
- dIe5tE4aJlmK6FHpxdZJMqgxNwEcZBffe5uw6nlkwll/dfg/mBrFO1CSRd1n60tttRCoD0
- QWX0F9rZAq+nqtpiAj/k2IX74RwLCZ4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1653130384;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=ejF8xo5QfgMeg9cEW2xntevdZtKVWDaC9bQrJtcOaWg=;
- b=2NgWXGUjXAbBPZfcDx19luNxuYq0gZ+CL+UVx7MbpTJta5kEy6Tdb3P2S7AaXDpmInpakw
- rg7KnMsER0Kf0yDw==
-Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id A6F6B13A8B;
- Sat, 21 May 2022 10:53:04 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([192.168.254.65])
- by imap2.suse-dmz.suse.de with ESMTPSA id qpTxJpDEiGLcaAAAMHmgww
- (envelope-from <fvogt@suse.de>); Sat, 21 May 2022 10:53:04 +0000
-From: Fabian Vogt <fvogt@suse.de>
-To: Josselin Poiret via Grub-devel <grub-devel@gnu.org>,
- Josselin Poiret <dev@jpoiret.xyz>, development@efficientek.com
-Cc: Patrick Steinhardt <ps@pks.im>, Michael Chang <mchang@suse.com>,
- Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr>
-Subject: Re: [PATCH 3/4] luks2: set up dummy sector size during scan
-Date: Sat, 21 May 2022 12:53:04 +0200
-Message-ID: <5598827.DvuYhMxLoT@fabians-envy>
-In-Reply-To: <20220520191353.2d55b59a@crass-HP-ZBook-15-G2>
-References: <cover.1590840835.git.ps@pks.im> <877da6rf6s.fsf@jpoiret.xyz>
- <20220520191353.2d55b59a@crass-HP-ZBook-15-G2>
+ (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
+ id 1nscb5-0007LN-2M
+ for grub-devel@gnu.org; Sat, 21 May 2022 23:49:40 -0400
+Received: by mail-oa1-x2f.google.com with SMTP id
+ 586e51a60fabf-edf3b6b0f2so14488812fac.9
+ for <grub-devel@gnu.org>; Sat, 21 May 2022 20:49:38 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=mime-version:from:date:message-id:subject:to;
+ bh=W4q5DHT5duUOsZlxvPeBqL9nfxO1C/ZJDQ2VD+nK9uw=;
+ b=o7ckaHxz3qFRNjv87VtwRk/GRG8uCTPNMr1EJBiPMJVkTE5LYW6J9TtuVz3IuMajy4
+ bBlExLz2LDX8O4fyu1PNgOWijz046k75NAJL6q6XjXN8661hg/VD5U0Dbdj28wObUgPw
+ 5yGEjQJr1NbFD/mMYFmPDQ7L2rKi8ImzdIPSLCJVYqnjZ8PedT2gtxoa5pqdwhX08t5Z
+ rwezCkuN1U0kic+Ra8AjM0DClqUmi2VUcW5vHiRxbxi4G0RJSFSJF4bPPlg/m3cwrC1L
+ S2z7yMQsVNPC1NnvBQwRLRuzlSZH6Q04KVKzG4w6O5UtyTWFPxbnIIS/KwNUX8XZE4rZ
+ u4eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+ bh=W4q5DHT5duUOsZlxvPeBqL9nfxO1C/ZJDQ2VD+nK9uw=;
+ b=x+cC2A8OkOKMIsry9Au+yqhoFyhnuVkq5nhLme2cZPVTX+hH8FW5xJ8bDIG/MXOog+
+ K8/Z5ZQzHQin7Sal91yrO51J+oivENX8aTWoWLG1/o/SfHOmOtE2QnUD3vV1LTCrmvIU
+ 5AnRafNGLd4oHj5BtBkkzVZMI82vGOb8sEvmCEpLJQ7Wrd3e+lbqN5Lr5NDieNndjf0G
+ ee0hc0e/Colrk12huUMyqpybNAPKEIqlrlTOZvZxBTP4hcsF1XL4H1qHWYoB9nBvlHSd
+ x274IYTBrB5grSxktuIdPlgzSSayWfCjbY1e4BRwDtK2NycaBiR145TuWMatzKV8pyYt
+ +PDw==
+X-Gm-Message-State: AOAM531Nxzc2gjL9wWDls5M8HbxkZKXyjdbEC12w0joUbzCcdUQqtDtM
+ AaECbD6LluvPpT0g2SiL4BGWdrPiCNm+gOIJ/iBxqYzk6wDkZw==
+X-Google-Smtp-Source: ABdhPJwjzoHoP4N2Dpc7wiVPiFeMDwXr/aCok/lJLCb7hqnx8EQOxkcS6QL7I47cDw0pj5WojwNxXymm7KRCEWe1hJg=
+X-Received: by 2002:a05:6870:e0c8:b0:f1:a781:f67e with SMTP id
+ a8-20020a056870e0c800b000f1a781f67emr9562332oab.43.1653191377413; Sat, 21 May
+ 2022 20:49:37 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=195.135.220.29; envelope-from=fvogt@suse.de;
- helo=smtp-out2.suse.de
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+From: wei zhang <zhangweilst@gmail.com>
+Date: Sun, 22 May 2022 11:49:26 +0800
+Message-ID: <CAOWMExwxTL=Bm7Fder=fHCGy9Wm7uRX_w2h6UKXECfLt--tGRQ@mail.gmail.com>
+Subject: [RFC] 64-bit boot protocol for Linux x86
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2001:4860:4864:20::2f;
+ envelope-from=zhangweilst@gmail.com; helo=mail-oa1-x2f.google.com
+X-Spam_score_int: 6
+X-Spam_score: 0.6
+X-Spam_bar: /
+X-Spam_report: (0.6 / 5.0 requ) BAYES_50=0.8, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -77,76 +67,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 May 2022 10:53:10 -0000
+X-List-Received-Date: Sun, 22 May 2022 03:49:41 -0000
 
-Hi,
+Hi guys,
+If I understand the Linux boot correctly, GRUB 2 will drop Linux in a
+32-bit protected mode,
+using the Linux 32-bit boot protocol.
+Since Linux has a 64-bit boot protocol, I'm thinking that we can make
+use of that. On x86_64
+target, if we can use 64-bit boot protocol, we'll drop Linux in long
+mode directly, thus
+less code executed in the GRUB side, and less code in Linux side.
+Obviously it's cleaner to just use 32-bit protocol to boot both i386
+and x86_64 kernel, but this
+will not add much complexity.
+Just new to this mailing list, am I missing anything?
 
-Am Samstag, 21. Mai 2022, 02:13:53 CEST schrieb Glenn Washburn:
-> On Mon, 07 Feb 2022 14:15:07 +0100
-> Josselin Poiret via Grub-devel <grub-devel@gnu.org> wrote:
-> 
-> > Hi Fabian,
-> > 
-> > Fabian Vogt <fvogt@suse.de> writes:
-> > 
-> > > Did you have a look at my approach? That effectively does the same, but using a
-> > > single ioctl instead of anything complex with DM directly.
-> 
-> I skipped this thread because I didn't really care about probing for
-> LUKS2 (I don't use it). However, things change and now I'm evaluating
-> the different patch series that implement this. I had missed Fabian's
-> patch and I'm just now seeing it and this thread.
-> 
-> Now that I've taken a look at Fabian's patch, I think its the better
-> way to go for getting the sector size. The reason is that it uses
-> grub_util_get_fd_size() to get the size and sector size of the cheat
-> mount device. That function's implementation is platform dependant. So,
-> for instance, if FreeBSD has a LUKS* implementation that is not
-> libdevicemapper based, we'll correctly get the number of sectors and
-> sector size. But yes, its very unlikely that FreeBSD will support LUKS.
-> However, this same code should allow us to get the correct sector size
-> for GELI devices also. I don't believe GRUB has GELI probe support, so
-> ths would make things easier for whoever wants to develop it. The same
-> goes for future cryptodisk backends.
-> 
-> > I agree that it's sufficient for sector_size, but we still need the
-> > cryptodisk algorithm so that grub-install will know which crypto modules
-> > to include.  libdm is actually a helper library around dm-specific
-> 
-> I'm now thinking that GRUB should use Fabian's patch to get the sector
-> size and number of sectors and Josselin's method of querying device
-> mapper to get the other properies. We could have Josselin's patch first
-> check if log_sector_size is set and if not then try to get it from DM.
-> However, I think that's overkill and not really useful because
-> grub_util_get_fd_size() should always give us the correct information,
-> otherwise we've found a kernel bug. Also, by not having to parse out
-> the sector size from the dm-crypt params string, we avoid much the
-> complexity of that code, which has been the source of several bugs in
-> reviewing a couple iterations of that patch.
-> 
-> > ioctls, since they are apparently annoying to use, so in the end we're
-> > still using the same interface :)
-> 
-> Technically different interface, the code Fabian is using is not using
-> device mapper related ioctls, they are generic block device ioctls (on
-> Linux systems).
-> 
-> > As for the 4 patches, since the actual sector_size is available to us, I
-> > think using 512 in all cases or adding a specific 0 sector_size is
-> > something we should avoid.
-> 
-> I agree.
-> 
-> Fabian, would you be able to send an updated patch with Patrick's
-> suggestions in the near future?
-
-Sure! I'll be back from vacation after end of May, I hope that still counts.
-
-Cheers,
-Fabian
-
-> Glenn
-
-
-
+Wei Zhang
 
