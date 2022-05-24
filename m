@@ -1,54 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ntBaz-0007Oa-4Q
-	for mharc-grub-devel@gnu.org; Mon, 23 May 2022 13:11:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56352)
+	id 1ntWtf-0008F2-VS
+	for mharc-grub-devel@gnu.org; Tue, 24 May 2022 11:56:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46928)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ansiwen@gmail.com>) id 1ntBaw-0007Nv-G9
- for grub-devel@gnu.org; Mon, 23 May 2022 13:11:50 -0400
-Received: from mail-oi1-f181.google.com ([209.85.167.181]:34382)
+ (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
+ id 1ntWtZ-0008Bn-3V
+ for grub-devel@gnu.org; Tue, 24 May 2022 11:56:29 -0400
+Received: from mail-oi1-x236.google.com ([2607:f8b0:4864:20::236]:40844)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <ansiwen@gmail.com>) id 1ntBau-0004Eo-GC
- for grub-devel@gnu.org; Mon, 23 May 2022 13:11:50 -0400
-Received: by mail-oi1-f181.google.com with SMTP id y66so12518283oia.1
- for <grub-devel@gnu.org>; Mon, 23 May 2022 10:11:44 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
+ id 1ntWtX-00082l-Dp
+ for grub-devel@gnu.org; Tue, 24 May 2022 11:56:28 -0400
+Received: by mail-oi1-x236.google.com with SMTP id t144so18633338oie.7
+ for <grub-devel@gnu.org>; Tue, 24 May 2022 08:56:24 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=Ax/3vR/bJZum6+tSLDeLJlBgUcc/SclTvQJDfjMGKF0=;
+ b=KSzSAYBMY006BUF+xYf9+ox1lQNxfhKiqVxAJiBjCfQ5UtBfSMd+BbEMZdRXnvNYlq
+ I+j5zXoYNRw4xHY+CBe6VKenHWRF4eIDAzM8K1gfRdpqye1Z5W9qdAlfGSq1ToEaum44
+ DwL0a/CmjuWEugroboxPf1qdShiuiTnCnQ1+4T0JpLnj07Zid6mv+pid5LmSHOFW8TQ7
+ 1xS+TnCr97oJQ3V4o4w31qCtaYYQjLAj2FXi6V/1CylLslBvQsY5oFW4P8zH1CJQx0lO
+ LwxcFa+T+lPPClWWt+vVCqEj5qso6LOTrwM0k1cfYRz0qAsyqlop/F7WoX6xeYYLSM+w
+ hpuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=3EqZqVvddOtujNmVgt41EF3ecUUPOqmD1DcUM0zCWkg=;
- b=NZYOL70I+RZu0n1VoBLR0r6UtFTvLhvKvCiBYbeOsx4C/hMph5qCecIyCQjEjfl/t9
- Ljk512be1VKaU75wrLMJr9b6P2GcYa0Pb6yZUwyoMyO8Wjxbc07ERLZn7DPH5Mg03smY
- 7ZYEbR/bN1Bhf+3VP0MibKP+q+Rm3W7i5pinOV4u3f0W7+NCyW4aTbGzBunL5s8yQTRj
- XGI7jdkcNAsYuKhBEo3LnWJ0VYeLT9u/+Z39SQqYoCa+UJMnvjAirqKckR9M93gu6qY0
- /bf4vyCT4gdyavIeDGaOJ27y8Oq5vOFDCo+ldNm8bm8li2CYqaJyrtGbMfREuZ+CjfX5
- g+ZA==
-X-Gm-Message-State: AOAM533wCSZXDjP0siysbmqTiinHHwp/KjTcTNgXzrzJJ57FOQToQNA8
- /0L/QBdG0bRSYbH+NVg2TOkgHYyN9TyLAzuUz4M=
-X-Google-Smtp-Source: ABdhPJxM5Lzd6W/lrJBOSFEdSnk0kTF2JXm+ErTVz0v3mRS7OF/Jgtn1JdclLL6y2Cuu+WfrZJfBDzcRcT6b83bBvgo=
-X-Received: by 2002:a05:6808:16ac:b0:2f9:52e5:da90 with SMTP id
- bb44-20020a05680816ac00b002f952e5da90mr14091oib.5.1653325902327; Mon, 23 May
- 2022 10:11:42 -0700 (PDT)
+ :message-id:subject:to;
+ bh=Ax/3vR/bJZum6+tSLDeLJlBgUcc/SclTvQJDfjMGKF0=;
+ b=3mac8c5G/VA8FJNS6cyTzyeWcTLtI89OZmPTgT3uMxANnsjD7q81ZOWj1QqlLjEk9q
+ 0kVLZca9GOi63mgI53/Be5NtX6vRGCjvsVjX/JwhqnnRd3VadsDGidoGKJrPGzuK7sht
+ eCeBjEwxTZ1aDfQukKombvvf2KLlMr8C4Ph7EX3akBnoBFhgFFTQmj9eyiXGCfBvS66v
+ MR3rVdLk1HWxgmwnvhanNcwOw7lYvMGz1uazcU3LlNx+JQxyAo+tonpiurqANpn66bs+
+ OmP1HVuUo5HnFhMHi/BMzmIBLXWCgcRMRfhQ5Xg7XTblR7apd9KvRrsloXaw76Y6U1J0
+ u/XA==
+X-Gm-Message-State: AOAM530GcA5DtBS7nbGyPVA01F1uU3kJJD1ZSQyvCkAHLkAlhT0eqqa4
+ KOhCte/icMf0RoUuQHCt2hMOaXNDM2LTVMsB+xhjV0d7ZwFzag==
+X-Google-Smtp-Source: ABdhPJyLp5LEseq4/ZUOWr5CUASGJEG/PFuxOUDbuQ2C3K/xqAGWImMlWeb08kR7tLcV5VmBFWsi8BrHuYp2pTwYJ4w=
+X-Received: by 2002:a05:6808:2125:b0:32a:f1fd:8e01 with SMTP id
+ r37-20020a056808212500b0032af1fd8e01mr2604214oiw.43.1653407783373; Tue, 24
+ May 2022 08:56:23 -0700 (PDT)
 MIME-Version: 1.0
-References: <20210318220728.495970-1-benh@kernel.crashing.org>
- <20210318220728.495970-4-benh@kernel.crashing.org>
-In-Reply-To: <20210318220728.495970-4-benh@kernel.crashing.org>
-From: Sven Anderson <sven@anderson.de>
-Date: Mon, 23 May 2022 19:11:31 +0200
-Message-ID: <CAAQhRycnu8WyieWZ8uGT7T+in_s9rASQndRtCMhkMnOibPqKOQ@mail.gmail.com>
-Subject: Re: [PATCH 3/5] ns8250: Add base support for MMIO UARTs
-To: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-Cc: grub-devel@gnu.org, Matthias Lange <matthias.lange@kernkonzept.com>
-Content-Type: multipart/alternative; boundary="0000000000001b365a05dfb0efba"
-Received-SPF: pass client-ip=209.85.167.181; envelope-from=ansiwen@gmail.com;
- helo=mail-oi1-f181.google.com
-X-Spam_score_int: -13
-X-Spam_score: -1.4
-X-Spam_bar: -
-X-Spam_report: (-1.4 / 5.0 requ) BAYES_00=-1.9,
- FREEMAIL_FORGED_FROMDOMAIN=0.249, FREEMAIL_FROM=0.001,
- HEADER_FROM_DIFFERENT_DOMAINS=0.249, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+References: <12163cb.5da.180e9cb5c97.Coremail.zhangweilst@126.com>
+In-Reply-To: <12163cb.5da.180e9cb5c97.Coremail.zhangweilst@126.com>
+From: Wei Zhang <zhangweilst@gmail.com>
+Date: Tue, 24 May 2022 23:56:12 +0800
+Message-ID: <CAOWMExzGPsO-oVcoybOjGbtETsn1DTz8ZRLOn+e7bbx-k-RhuA@mail.gmail.com>
+Subject: Re: [RFC] 64-bit boot protocol for Linux x86
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::236;
+ envelope-from=zhangweilst@gmail.com; helo=mail-oi1-x236.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -61,124 +69,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 May 2022 17:11:50 -0000
+X-List-Received-Date: Tue, 24 May 2022 15:56:29 -0000
 
---0000000000001b365a05dfb0efba
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+I already have a working code, and I did three things:
+1, Using xloadflags (linux boot protocol 2.12+) to determine whether
+it's a 64-bit kernel.
+2, Setting up an identity mapped page table for the 64-bit kernel.
+3, Using grub_relocator64_boot instead of grub_relocator32_boot to boot.
 
-Hi all,
+The main concern here may be that the page table will take up 6 pages,
+24KB, and I allocated the space right after the protected kernel. On
+most systems 24KB is not an issue, but I'm not one hundred percent
+sure.
 
-Am Do., 18. M=C3=A4rz 2021 um 23:08 Uhr schrieb Benjamin Herrenschmidt <
-benh@kernel.crashing.org>:
+Wei Zhang
 
-> This adds the ability for the driver to access UARTs via MMIO instead
-> of PIO selectively at runtime, and exposes a new function to add an
-> MMIO port.
+On Sun, May 22, 2022 at 11:56 AM Wei Zhang <zhangweilst@126.com> wrote:
 >
-
-I had a couple of sleepless nights trying to find out why this didn't work
-for my MMIO UART (Intel Cannon Lake PCH Intel C246), so I thought I would
-share my findings with others in a similar situation. (See below.)
-
-
-> diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
-> index 39809d042..183e14b3b 100644
-> --- a/grub-core/term/ns8250.c
-> +++ b/grub-core/term/ns8250.c
-> @@ -44,6 +44,24 @@ static int dead_ports =3D 0;
->  #define DEFAULT_BASE_CLOCK 115200
->  #endif
+> Hi guys,
+> If I understand the Linux boot correctly, GRUB 2 will drop Linux in a 32-bit protected mode,
+> using the Linux 32-bit boot protocol.
+> Since Linux has a 64-bit boot protocol, I'm thinking that we can make use of that. On x86_64
+> target, if we can make use of 64-bit boot protocol, we'll drop Linux in long mode directly, thus
+> less code executed in the GRUB side, and less code in Linux side.
+> Obviously it's cleaner to just use 32-bit protocol to boot both i386 and x86_64 kernel, but this
+> will not add much complexity.
+> Just new to this mailing list, am I missing anything?
 >
-> +static inline unsigned char
-> +ns8250_reg_read (struct grub_serial_port *port, grub_addr_t reg)
-> +{
-> +  asm volatile("" : : : "memory");
-> +  if (port->mmio)
-> +    return *((volatile unsigned char *)(port->mmio_base + reg));
-> +  return grub_inb (port->port + reg);
-> +}
-> +
-> +static inline void
-> +ns8250_reg_write (struct grub_serial_port *port, unsigned char value,
-> grub_addr_t reg)
-> +{
-> +  asm volatile("" : : : "memory");
-> +  if (port->mmio)
-> +    *((volatile char *)(port->mmio_base + reg)) =3D value;
-> +  else
-> +    grub_outb (value, port->port + reg);
-> +}
->
-
-This code assumes that the registers are only 8 bit wide. Apparently for my
-chipset they are 32 bits wide, so it only (finally) worked when I rewrote
-this code to address and write full grub_uint32_t values, like this:
-
-------
-  volatile grub_uint32_t* p =3D (void*)(port->mmio_base);
-  *(p + reg) =3D (grub_uint32_t)(value);
-------
-
-Cheers
-
-Sven
-
---0000000000001b365a05dfb0efba
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>Hi all,</div><div><br></div><div dir=3D"ltr">Am Do., =
-18. M=C3=A4rz 2021 um 23:08=C2=A0Uhr schrieb Benjamin Herrenschmidt &lt;<a =
-href=3D"mailto:benh@kernel.crashing.org">benh@kernel.crashing.org</a>&gt;:<=
-br></div><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=
-=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding=
--left:1ex">This adds the ability for the driver to access UARTs via MMIO in=
-stead<br>
-of PIO selectively at runtime, and exposes a new function to add an<br>
-MMIO port.<br></blockquote><div><br></div><div>I had a couple of sleepless =
-nights trying to find out why this didn&#39;t work for my MMIO UART (Intel =
-Cannon Lake PCH=C2=A0<span style=3D"font-family:&quot;Helvetica Neue&quot;;=
-font-size:13px">Intel=C2=A0</span>C246), so I thought I would share my find=
-ings with others in a similar=C2=A0situation. (See below.)</div><div>=C2=A0=
-<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8=
-ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">diff --git a/gr=
-ub-core/term/ns8250.c b/grub-core/term/ns8250.c<br>
-index 39809d042..183e14b3b 100644<br>
---- a/grub-core/term/ns8250.c<br>
-+++ b/grub-core/term/ns8250.c<br>
-@@ -44,6 +44,24 @@ static int dead_ports =3D 0;<br>
-=C2=A0#define DEFAULT_BASE_CLOCK 115200<br>
-=C2=A0#endif<br>
-<br>
-+static inline unsigned char<br>
-+ns8250_reg_read (struct grub_serial_port *port, grub_addr_t reg)<br>
-+{<br>
-+=C2=A0 asm volatile(&quot;&quot; : : : &quot;memory&quot;);<br>
-+=C2=A0 if (port-&gt;mmio)<br>
-+=C2=A0 =C2=A0 return *((volatile unsigned char *)(port-&gt;mmio_base + reg=
-));<br>
-+=C2=A0 return grub_inb (port-&gt;port + reg);<br>
-+}<br>
-+<br>
-+static inline void<br>
-+ns8250_reg_write (struct grub_serial_port *port, unsigned char value, grub=
-_addr_t reg)<br>
-+{<br>
-+=C2=A0 asm volatile(&quot;&quot; : : : &quot;memory&quot;);<br>
-+=C2=A0 if (port-&gt;mmio)<br>
-+=C2=A0 =C2=A0 *((volatile char *)(port-&gt;mmio_base + reg)) =3D value;<br=
->
-+=C2=A0 else<br>
-+=C2=A0 =C2=A0 grub_outb (value, port-&gt;port + reg);<br>
-+}<br></blockquote><div><br></div><div>This code assumes that the registers=
- are only 8 bit wide. Apparently for my chipset they are 32 bits wide, so i=
-t only (finally) worked when I rewrote this code to address=C2=A0and write =
-full grub_uint32_t values, like this:=C2=A0</div><div><br></div><div>------=
-</div><div>=C2=A0 volatile grub_uint32_t* p =3D (void*)(port-&gt;mmio_base)=
-;</div>=C2=A0 *(p + reg) =3D (grub_uint32_t)(value);<br><div>------</div><d=
-iv><br></div><div>Cheers</div><div><br></div><div>Sven</div><div><br></div>=
-<div><br></div></div></div>
-
---0000000000001b365a05dfb0efba--
+> Wei Zhang
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
