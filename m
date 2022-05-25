@@ -1,38 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nthVP-0001C3-Ph
-	for mharc-grub-devel@gnu.org; Tue, 24 May 2022 23:16:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60586)
+	id 1ntqZO-0007Hz-EU
+	for mharc-grub-devel@gnu.org; Wed, 25 May 2022 08:56:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46240)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1nthVN-00019P-PU
- for grub-devel@gnu.org; Tue, 24 May 2022 23:16:13 -0400
-Received: from gate.crashing.org ([63.228.1.57]:41025)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1nthVL-0007nI-C4
- for grub-devel@gnu.org; Tue, 24 May 2022 23:16:13 -0400
-Received: from ip6-localhost (localhost.localdomain [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 24P3Duef012303;
- Tue, 24 May 2022 22:13:58 -0500
-Message-ID: <07634cfd8ac9b7de6a72b96b7662cf1df2f52ee4.camel@kernel.crashing.org>
-Subject: Re: [PATCH 3/5] ns8250: Add base support for MMIO UARTs
-From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-To: Sven Anderson <sven@anderson.de>
-Cc: grub-devel@gnu.org, Matthias Lange <matthias.lange@kernkonzept.com>
-Date: Wed, 25 May 2022 13:13:56 +1000
-In-Reply-To: <CAAQhRycnu8WyieWZ8uGT7T+in_s9rASQndRtCMhkMnOibPqKOQ@mail.gmail.com>
-References: <20210318220728.495970-1-benh@kernel.crashing.org>
- <20210318220728.495970-4-benh@kernel.crashing.org>
- <CAAQhRycnu8WyieWZ8uGT7T+in_s9rASQndRtCMhkMnOibPqKOQ@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.36.5-0ubuntu1 
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ntqZJ-0007G4-9j; Wed, 25 May 2022 08:56:53 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:40553)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ntqZG-0002nD-LV; Wed, 25 May 2022 08:56:52 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60596 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1902113AbiEYM4k (ORCPT <rfc822;bug-hurd@gnu.org> + 1 other);
+ Wed, 25 May 2022 14:56:40 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 25 May 2022 14:56:38 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: samuel.thibault@ens-lyon.org
+Cc: grub-devel@gnu.org, bug-hurd@gnu.org
+Subject: Re: [PATCH] hurd: Use part: qualifier
+Message-ID: <20220525125638.es6qupxojtpy2yv6@tomti.i.net-space.pl>
+References: <20220226115118.ndxy6wbjs35vfx32@begin>
+ <20220517144345.svtim7s7ldnxane4@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=63.228.1.57;
- envelope-from=benh@kernel.crashing.org; helo=gate.crashing.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20220517144345.svtim7s7ldnxane4@tomti.i.net-space.pl>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -46,66 +47,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 May 2022 03:16:14 -0000
+X-List-Received-Date: Wed, 25 May 2022 12:56:53 -0000
 
-On Mon, 2022-05-23 at 19:11 +0200, Sven Anderson wrote:
-> Hi all,
-> 
-> Am Do., 18. März 2021 um 23:08 Uhr schrieb Benjamin Herrenschmidt <benh@kernel.crashing.org>:
-> > This adds the ability for the driver to access UARTs via MMIO instead
-> > of PIO selectively at runtime, and exposes a new function to add an
-> > MMIO port.
-> 
-> I had a couple of sleepless nights trying to find out why this didn't
-> work for my MMIO UART (Intel Cannon Lake PCH Intel C246), so I
-> thought I would share my findings with others in a similar situation.
-> (See below.)
+On Tue, May 17, 2022 at 04:43:45PM +0200, Daniel Kiper wrote:
+> On Sat, Feb 26, 2022 at 12:51:18PM +0100, Samuel Thibault wrote:
+> > When using userland drivers such as rumpdisk, we'd rather make ext2fs use
+> > parted-based libstore partitioning support. That can be used for kernelland
+> > drivers as well, so we can just make grub always use the part: qualifier to
+> > switch ext2fs to it.
+> >
+> > grub_util_find_hurd_root_device then has to understand this syntax and translate
+> > it into the /dev/ entry name.
+> >
+> > Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Thanks ! I'm overdue to re-submit those patches :-)
+Sadly this patch does not apply. I suppose it conflicts with "hurd:
+Support device entries with @/dev/disk: qualifier" patch which I pushed
+into master. If you want me to get this patch please rebase it on the
+latest master and post on the grub-devel again.
 
-> > diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
-> > index 39809d042..183e14b3b 100644
-> > --- a/grub-core/term/ns8250.c
-> > +++ b/grub-core/term/ns8250.c
-> > @@ -44,6 +44,24 @@ static int dead_ports = 0;
-> >  #define DEFAULT_BASE_CLOCK 115200
-> >  #endif
-> > 
-> > +static inline unsigned char
-> > +ns8250_reg_read (struct grub_serial_port *port, grub_addr_t reg)
-> > +{
-> > +  asm volatile("" : : : "memory");
-> > +  if (port->mmio)
-> > +    return *((volatile unsigned char *)(port->mmio_base + reg));
-> > +  return grub_inb (port->port + reg);
-> > +}
-> > +
-> > +static inline void
-> > +ns8250_reg_write (struct grub_serial_port *port, unsigned char value, grub_addr_t reg)
-> > +{
-> > +  asm volatile("" : : : "memory");
-> > +  if (port->mmio)
-> > +    *((volatile char *)(port->mmio_base + reg)) = value;
-> > +  else
-> > +    grub_outb (value, port->port + reg);
-> > +}
-> 
-> This code assumes that the registers are only 8 bit wide. Apparently
-> for my chipset they are 32 bits wide, so it only (finally) worked
-> when I rewrote this code to address and write full grub_uint32_t
-> values, like this: 
-
-Ah yes, there are all sort of "interesting" variations of MMIO UART
-layout and my patch didn't add >8 bits as I didn't need it. The
-information is available via SPCR though, so when I finally get a
-chance to respin this series, I'll try to add something and ask you to
-test if you don't mind ?
-
-PS. I'm quite swamped this week, in absence of news from me in a couple
-of weeks, feel free to poke for a heads up !
-
-Cheers,
-Ben.
-
-
+Daniel
 
