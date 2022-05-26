@@ -1,72 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nuIJw-0006oP-Bn
-	for mharc-grub-devel@gnu.org; Thu, 26 May 2022 14:34:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47758)
+	id 1nuIgT-0000Om-R3
+	for mharc-grub-devel@gnu.org; Thu, 26 May 2022 14:58:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51590)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
- id 1nuIJu-0006oG-Fs
- for grub-devel@gnu.org; Thu, 26 May 2022 14:34:50 -0400
-Received: from mail.efficios.com ([167.114.26.124]:36254)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <compudj@efficios.com>)
- id 1nuIJs-00042X-Cx
- for grub-devel@gnu.org; Thu, 26 May 2022 14:34:50 -0400
-Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 253C340D018;
- Thu, 26 May 2022 14:34:45 -0400 (EDT)
-Received: from mail.efficios.com ([127.0.0.1])
- by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id hlNU7ENqkXWr; Thu, 26 May 2022 14:34:42 -0400 (EDT)
-Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 1002F40D015;
- Thu, 26 May 2022 14:34:42 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 1002F40D015
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=default; t=1653590082;
- bh=z/pwBdMy8Drqx/FEMciSDDSBFy6CmrtH5YrvuKZx7Nk=;
- h=Date:From:To:Message-ID:MIME-Version;
- b=YruBoiIKeo6NyiCgzdtPULmarzLPnHWpLNCQkOutIbrb04rfalF0UGNeWJQFs1NUK
- NPzp5qpau8jrUF4dP1KTlOeu8uFTZyU7stf/XlJ1e+5+CRcoWU104du+cBcd+uIO3u
- AppUyhijcF9FBtdULks5s4rt8keXF2ViBNRf9ug4cz/iXYGlV/z4gEJ30v9Eo9TyD5
- qOIWrVKkXO6IN0Up2kzuC+oEWaesjGY0zn3CgAWwRiKi9ZL/RbEemcC/qy1gPz+pig
- 5ZFGiHpTNoGrxbhmxpvi9oT70igmpfj0wTdUSko9l78CxxoeJ8uDpTZyMaPxSd5F2i
- wGRL7Y2EYczzQ==
-X-Virus-Scanned: amavisd-new at efficios.com
-Received: from mail.efficios.com ([127.0.0.1])
- by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id h5Y0_qZLaTnr; Thu, 26 May 2022 14:34:42 -0400 (EDT)
-Received: from mail03.efficios.com (mail03.efficios.com [167.114.26.124])
- by mail.efficios.com (Postfix) with ESMTP id 03BA040D095;
- Thu, 26 May 2022 14:34:42 -0400 (EDT)
-Date: Thu, 26 May 2022 14:34:41 -0400 (EDT)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nuIgS-0000O5-M4
+ for grub-devel@gnu.org; Thu, 26 May 2022 14:58:08 -0400
+Received: from mail-vk1-xa2e.google.com ([2607:f8b0:4864:20::a2e]:37814)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1nuIgQ-0007xU-CF
+ for grub-devel@gnu.org; Thu, 26 May 2022 14:58:08 -0400
+Received: by mail-vk1-xa2e.google.com with SMTP id bs5so1101955vkb.4
+ for <grub-devel@gnu.org>; Thu, 26 May 2022 11:58:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=9HBRlerYzPvQNqK9XNRrZrht9i7pIJ81LMJAQ/85LIM=;
+ b=WhDvkJAKpDXfhEeFkBDEiqxUzbUDZPH6FWDOLUYlcdKfoM9XDPRDvctxDW2os8QH6d
+ PpQVS2hRLOuxMM6LS4h0bsnSSI+acWmMo7ZGjbmtbNsVl9VqxRNeRva3Dlk+3l01Zq0E
+ WCU28LVj9EahO/yg7tsctvUI/P4iL3FJ3i5eDsJfhahXPSLA0itJY1GGcOqjBJv58bi7
+ 7XHq0t+4CR97GcX6FVImXBP2Z+SORy+0FxdDoFUwtzutQb4KPZuPCElhQEbQQwj00w+P
+ 39CXqKCiNn+8b+bOvgvEwLSnyWpo/JOzq+nt+wj/EDuzjB9qfgagOKU/luDup2RkVvb9
+ uYHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=9HBRlerYzPvQNqK9XNRrZrht9i7pIJ81LMJAQ/85LIM=;
+ b=UADKqDxQCicjXMCbtanxJc/khwatIJJCvaQFdxzFEgcrrAK3VQJBIciI8YvC4ZVt0J
+ MKyaCuglN0fDLWXz1BuJX0RvMtz5BKn+wR1OIUGYDdeS2uzcgCa998foH6iHiDFIBFVD
+ m04n3NWigOZAIRvHoU30X5oP9KwiJ1rS5+pBv53bEjlgHH9fynTjSwLYfhz2cWJcPpZM
+ ZD2PGpnQdYT1oOVPkqyfEMTmIkPyBOext77n9yRLGKv0IQJGoEUAwmj9F3K0HT2JcDJ9
+ o4Xib7JNyhT3+IaHAe5iWq6niyh19Xt+rR4CkzAHAOzgI0m3cW/nBb/AnxIL68QmeNnK
+ b6dw==
+X-Gm-Message-State: AOAM533gEdhEtWMSQggELv1nLzMrDB79qmy13IfTY+aUOV/Uawq3uxQG
+ F+0gQ2QwX2Cuanv41ja2NfQyovlDKb+hWg==
+X-Google-Smtp-Source: ABdhPJyc9h7lyvDDW0b3CBlEvCApHyDtDO/2N9zFP19r/nvxNRpRtmDuDZTRUuNCbkBrjhAIhqW/zQ==
+X-Received: by 2002:a1f:cd86:0:b0:356:fe6e:787c with SMTP id
+ d128-20020a1fcd86000000b00356fe6e787cmr14251505vkg.33.1653591484705; 
+ Thu, 26 May 2022 11:58:04 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
+ by smtp.gmail.com with ESMTPSA id
+ u25-20020ab02999000000b003626f894df5sm231675uap.35.2022.05.26.11.58.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 26 May 2022 11:58:04 -0700 (PDT)
+Date: Thu, 26 May 2022 13:57:56 -0500
+From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel <grub-devel@gnu.org>
-Message-ID: <1783848152.3008.1653590081863.JavaMail.zimbra@efficios.com>
-In-Reply-To: <20220526151345.wvmto4tmgjzlym4s@tomti.i.net-space.pl>
-References: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
- <20220520143741.217690-2-mathieu.desnoyers@efficios.com>
- <20220526151345.wvmto4tmgjzlym4s@tomti.i.net-space.pl>
-Subject: Re: [RFC PATCH v3 1/5] grub-mkconfig linux: Fix quadratic algorithm
- for sorting menu items
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
+Subject: Re: [PATCH v3 3/5] cryptodisk: Add options to cryptomount to
+ support keyfiles
+Message-ID: <20220526135756.26f377d9@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220526142413.izh7uh5etqcqzhzz@tomti.i.net-space.pl>
+References: <cover.1653074546.git.development@efficientek.com>
+ <bc6e02ab0bbbebce265c42cbf9867597d4d37844.1653074546.git.development@efficientek.com>
+ <20220526142413.izh7uh5etqcqzhzz@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Originating-IP: [167.114.26.124]
-X-Mailer: Zimbra 8.8.15_GA_4272 (ZimbraWebClient - FF100
- (Linux)/8.8.15_GA_4257)
-Thread-Topic: grub-mkconfig linux: Fix quadratic algorithm for sorting menu
- items
-Thread-Index: jgvxhFDuqsrFWfpO7sZ0AiONybEOOg==
-Received-SPF: pass client-ip=167.114.26.124; envelope-from=compudj@efficios.com;
- helo=mail.efficios.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a2e;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa2e.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -79,156 +83,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 May 2022 18:34:50 -0000
+X-List-Received-Date: Thu, 26 May 2022 18:58:08 -0000
 
------ On May 26, 2022, at 11:13 AM, Daniel Kiper dkiper@net-space.pl wrote:
+On Thu, 26 May 2022 16:24:13 +0200
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> On Fri, May 20, 2022 at 10:37:37AM -0400, Mathieu Desnoyers wrote:
->> The current implementation of the 10_linux script implements its menu
->> items sorting in bash with a quadratic algorithm, calling "sed", "sort",
->> "head", and "grep" to compare versions between individual lines, which
->> is annoyingly slow for kernel developers who can easily end up with
->> 50-100 kernels in /boot.
->>
->> As an example, on a Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz, running:
->>
->>   /usr/sbin/grub-mkconfig > /dev/null
->>
->> With 44 kernels in /boot, this command takes 10-15 seconds to complete.
->> After this fix, the same command runs in 5 seconds.
->>
->> With 116 kernels in /boot, this command takes 40 seconds to complete.
->> After this fix, the same command runs in 8 seconds.
->>
->> For reference, the quadratic algorithm here is:
->>
->> while [ "x$list" != "x" ] ; do      <--- outer loop
->>   linux=`version_find_latest $list`
->>     version_find_latest()
->>       for i in "$@" ; do            <--- inner loop
->>         version_test_gt()
->>           fork+exec sed
->>             version_test_numeric()
->>               version_sort
->>                 fork+exec sort
->>               fork+exec head -n 1
->>               fork+exec grep
->>   list=`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
->>     tr
->>     fgrep
->>     tr
->>
->> So all commands executed under version_test_gt() are executed
->> O(n^2) times where n is the number of kernel images in /boot.
->>
->> Here is the improved algorithm proposed:
->>
->> - Prepare a list with all the relevant information for ordering by a single
->>   sort(1) execution. This is done by renaming ".old" suffixes by " 1" and
->>   by suffixing all other files with " 2", thus making sure the ".old" entries
->>   will follow the non-old entries in reverse-sorted-order.
->> - Call version_reverse_sort on the list (sort -r -V): A single execution of
->>   sort(1). For instance, GNU coreutils' sort will reverse-sort the list in
->>   O(n*log(n)) with a merge sort.
->> - Replace the " 1" suffixes by ".old", and remove the " 2" suffixes.
->> - Iterate on the reverse-sorted list to output each menu entry item.
->>
->> Therefore, the algorithm proposed has O(n*log(n)) complexity with GNU
->> coreutils' sort compared to the prior O(n^2) complexity. Moreover, the
->> constant time required for each list entry is much less because sorting
->> is done within a single execution of sort(1) rather than requiring
->> O(n^2) executions of sed(1), sort(1), head(1), and grep(1) in
->> sub-shells.
->>
->> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
->> ---
->> Changes since v1:
->> - Escape the dot from .old in the sed match pattern, thus ensuring it
->>   matches ".old" rather than "[any character]old".
->> - Use "sed" rather than "sed -e" everywhere for consistency.
->> - Document the new algorithm in the commit message.
->>
->> Changes since v2:
->> - Rename version_reverse_sort_sort_has_v to version_sort_sort_has_v,
->> - Combine multiple sed executions into a single sed -e ... -e ...
->>
->> Changes since v3:
->> - Modify version_sort to expect arguments, and call "version_sort -r",
->>   rather than copying it as a "version_reverse_sort".
->> - Specify that O(n*log(n)) merge sort is specific to GNU coreutils' sort.
->> ---
->>  util/grub-mkconfig_lib.in |  8 ++++----
->>  util/grub.d/10_linux.in   | 12 ++++++++----
->>  2 files changed, 12 insertions(+), 8 deletions(-)
->>
->> diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
->> index 301d1ac22..fc14afdb3 100644
->> --- a/util/grub-mkconfig_lib.in
->> +++ b/util/grub-mkconfig_lib.in
->> @@ -204,16 +204,16 @@ version_sort ()
->>  {
->>    case $version_sort_sort_has_v in
->>      yes)
->> -      LC_ALL=C sort -V;;
->> +      LC_ALL=C sort -V $@;;
->>      no)
->> -      LC_ALL=C sort -n;;
->> +      LC_ALL=C sort -n $@;;
->>      *)
->>        if sort -V </dev/null > /dev/null 2>&1; then
->>          version_sort_sort_has_v=yes
->> -	LC_ALL=C sort -V
->> +	LC_ALL=C sort -V $@
->>        else
->>          version_sort_sort_has_v=no
->> -        LC_ALL=C sort -n
->> +        LC_ALL=C sort -n $@
->>        fi;;
->>     esac
->>  }
->> diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
->> index ca068038e..001a97ce3 100644
->> --- a/util/grub.d/10_linux.in
->> +++ b/util/grub.d/10_linux.in
->> @@ -195,9 +195,15 @@ title_correction_code=
->>  # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
->>  submenu_indentation=""
->>
->> +# Perform a reverse version sort on the entire list.
->> +# Temporarily replace the '.old' suffix by ' 1' and append ' 2' for all
->> +# other files to order the '.old' files after their non-old counterpart
->> +# in reverse-sorted order.
->> +
->> +reverse_sorted_list=$(echo $list | tr ' ' '\n' | sed -e 's/\.old$/ 1/' -e '/
->> 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/' -e 's/ 2$//')
+> On Fri, May 20, 2022 at 02:32:17PM -0500, Glenn Washburn wrote:
+> > From: John Lane <john@lane.uk.net>
+> >
+> > Add the options --key-file, --keyfile-offset, and --keyfile-size to
+> > cryptomount and code to put read the requested key file data and pass
+> > via the cargs struct. Note, key file data is for all intents and purposes
+> > equivalent to a password given to cryptomount. So there is no need to
+> > enable support for key files in the various crypto backends (eg. LUKS1)
+> > because the key data is passed just as if it were a password.
+> >
+> > Signed-off-by: John Lane <john@lane.uk.net>
+> > GNUtoo@cyberdimension.org: rebase, patch split, small fixes, commit message
+> > Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+> > development@efficientek.com: rebase and rework to use cryptomount arg passing,
+> >   minor fixes, improve commit message
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/disk/cryptodisk.c | 81 ++++++++++++++++++++++++++++++++++++-
+> >  include/grub/cryptodisk.h   |  2 +
+> >  include/grub/file.h         |  2 +
+> >  3 files changed, 84 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> > index 9f5dc7acb..1198cb0e6 100644
+> > --- a/grub-core/disk/cryptodisk.c
+> > +++ b/grub-core/disk/cryptodisk.c
+> > @@ -42,6 +42,9 @@ static const struct grub_arg_option options[] =
+> >      {"all", 'a', 0, N_("Mount all."), 0, 0},
+> >      {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
+> >      {"password", 'p', 0, N_("Password to open volumes."), 0, ARG_TYPE_STRING},
+> > +    {"key-file", 'k', 0, N_("Key file"), 0, ARG_TYPE_STRING},
+> > +    {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
+> > +    {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
+> >      {0, 0, 0, 0, 0, 0}
+> >    };
+> >
+> > @@ -1172,6 +1175,80 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+> >        cargs.key_len = grub_strlen (state[3].arg);
+> >      }
+> >
+> > +  if (state[4].set) /* keyfile */
+> > +    {
+> > +      const char *p = NULL;
+> > +      grub_file_t keyfile;
+> > +      unsigned long long keyfile_offset = 0, keyfile_size = 0;
+> > +
+> > +      if (state[5].set) /* keyfile-offset */
+> > +	{
+> > +	  grub_errno = GRUB_ERR_NONE;
+> > +	  keyfile_offset = grub_strtoull (state[5].arg, &p, 0);
+> > +
+> > +	  if (state[5].arg[0] == '\0' || *p != '\0')
+> > +	    return grub_error (grub_errno,
+> > +			       N_("non-numeric or invalid keyfile offset `%s'"),
+> > +			       state[5].arg);
+> > +	}
+> > +
+> > +      if (state[6].set) /* keyfile-size */
+> > +	{
+> > +	  grub_errno = GRUB_ERR_NONE;
+> > +	  keyfile_size = grub_strtoull (state[6].arg, &p, 0);
+> > +
+> > +	  if (state[6].arg[0] == '\0' || *p != '\0')
+> > +	    return grub_error (grub_errno,
+> > +			       N_("non-numeric or invalid keyfile size `%s'"),
+> > +			       state[6].arg);
+> > +
+> > +	  if (keyfile_size == 0)
+> > +	    return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("key file size is 0"));
+> > +
+> > +	  if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
+> > +	    return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> > +			       N_("key file size exceeds maximum (%d)"),
+> > +			       GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
+> > +	}
+> > +
+> > +      keyfile = grub_file_open (state[4].arg,
+> > +				GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY);
+> > +      if (keyfile == NULL)
+> > +	return grub_errno;
+> > +
+> > +      if (keyfile_offset > keyfile->size)
+> > +	return grub_error (GRUB_ERR_OUT_OF_RANGE,
+> > +			   N_("Keyfile offset, %llu, is greater than"
+> > +			      "keyfile size, %" PRIuGRUB_UINT64_T),
+> > +			   keyfile_offset, keyfile->size);
+> > +
+> > +      if (grub_file_seek (keyfile, (grub_off_t) keyfile_offset) == (grub_off_t) -1)
+> > +	return grub_errno;
+> > +
+> > +      if (keyfile_size != 0)
+> > +	{
+> > +	  if (keyfile_size > (keyfile->size - keyfile_offset))
+> > +	    return grub_error (GRUB_ERR_FILE_READ_ERROR,
+> > +			       N_("keyfile is too small: requested %llu bytes,"
+> > +				  " but the file only has %" PRIuGRUB_UINT64_T
 > 
-> Nit, I think you can use one "-e" argument for sed, e.g. sed -e 's/\.old$/ 1/; /
-> 1$/! s/$/ 2/'.
-
-Good point, done.
-
+> If you cast subtraction result to grub_size_t below then PRIuGRUB_UINT64_T
+> should be replaced with PRIuGRUB_SIZE. Or maybe it would be safer if we
+> do s/grub_size_t/grub_off_t/ instead of changing format string. This does
+> not matter today but...
 > 
-> Otherwise patches LGTM.
-> 
-> Please hold on with rebase. I am going to push one more patch before
-> your patch series which may potentially conflict with your changes.
+> Otherwise all patches LGTM -> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> So, I can fix the issue mentioned above for you before push.
 
-OK.
+Sounds great. Glad to finally get this series off my plate.
 
-> I will drop you a line when you can do it.
-
-Allright, I'll wait for you to reach out before sending the rebased final
-non-RFC series.
-
-Thanks,
-
-Mathieu
-
-> 
-> Daniel
-
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-http://www.efficios.com
+Glenn
 
