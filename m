@@ -1,79 +1,129 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nuKhY-0004U1-75
-	for mharc-grub-devel@gnu.org; Thu, 26 May 2022 17:07:24 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47992)
+	id 1nuT94-0006WN-Kd
+	for mharc-grub-devel@gnu.org; Fri, 27 May 2022 02:08:23 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34572)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nuKhW-0004To-Du
- for grub-devel@gnu.org; Thu, 26 May 2022 17:07:22 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:44509)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1nuT8v-0006TS-Ew
+ for grub-devel@gnu.org; Fri, 27 May 2022 02:08:13 -0400
+Received: from de-smtp-delivery-102.mimecast.com ([194.104.109.102]:49673)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1nuKhS-0003aX-B8
- for grub-devel@gnu.org; Thu, 26 May 2022 17:07:20 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1653599236;
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1nuT8j-0003rB-71
+ for grub-devel@gnu.org; Fri, 27 May 2022 02:08:02 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
+ s=mimecast20200619; t=1653631676;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=cMjEcIImsltN3enM3822EmyDYOY0IhRwF4R9RCNOK24=;
- b=ZN4j6sFlITgEnye+nQ2aS/7NY/RM10vPpVECKdPnIzRjN+aQyL2KPj6p+Tkvy6AUOGjBFH
- iRxr5anA6YJE8WOj7b4ECqh+m5dckesqFQcZq6QDGuHFYQEHOCmCxXi5J9k4PJ9lP8Rut0
- H2f39OOnqMiflVtAgv1XgVosASykHcA=
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-395-aIScB0OcPtSVXsCwA50-bQ-1; Thu, 26 May 2022 17:07:14 -0400
-X-MC-Unique: aIScB0OcPtSVXsCwA50-bQ-1
-Received: by mail-qk1-f198.google.com with SMTP id
- m26-20020a05620a13ba00b006a32a7adb78so2454112qki.10
- for <grub-devel@gnu.org>; Thu, 26 May 2022 14:07:14 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=cMjEcIImsltN3enM3822EmyDYOY0IhRwF4R9RCNOK24=;
- b=O2qaVh4C35+7mgEwlChaDILZK173BNcTcexPFnyfc9Um/XumQIYqSHoI/2vIl+lwqV
- 9093qDTwfq+4Jn2po9HubP+DlNHTBd+YzI/F5yzwg2KkFJVZElv5BtTQFNAbIdEwBtZO
- h+XKRNiDtTtFxVfrxZialVrU612vfg/0vT8ER+IhKaEXruoxzT7z5ZEhA+aQjcSqQN7S
- DNtQniZsyyfIE4u72RVEDtn9KgkMJQto9wx3ynqKJaNfXjUkSHkcnnu3nERQa8J+FXsS
- nsNYLfQrH8fy3QkqyN77hMb/anKA/y7gZVWnlHyU/+/KmBs+pG5EgkVQjG0fQyLhL7Mu
- wK1A==
-X-Gm-Message-State: AOAM531ImX94Ng+hS/HzsD6D210NBkoSjllRZ4fyzS0tN944j0RnfsVg
- up9E3Fb0XoG4nqcbUh8PGATMQw8DiAbF1QW2JztYht3s5s9qEJHRr34yME5nMdBJIzE7Xm4tHEV
- r7plAy8rcPzU=
-X-Received: by 2002:a05:620a:2442:b0:6a5:a0ac:ab3a with SMTP id
- h2-20020a05620a244200b006a5a0acab3amr6037728qkn.32.1653599233719; 
- Thu, 26 May 2022 14:07:13 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJxSNM77aE3h2Jqh7ogz3iGzQQphGRaVbVGMhNv/cPD1T4Rqr4YAjepvj/LLHohRd6skIRSRcA==
-X-Received: by 2002:a05:620a:2442:b0:6a5:a0ac:ab3a with SMTP id
- h2-20020a05620a244200b006a5a0acab3amr6037697qkn.32.1653599233263; 
- Thu, 26 May 2022 14:07:13 -0700 (PDT)
-Received: from localhost (c-73-227-130-153.hsd1.ma.comcast.net.
- [73.227.130.153]) by smtp.gmail.com with ESMTPSA id
- a85-20020ae9e858000000b0069fc13ce257sm1709971qkg.136.2022.05.26.14.07.12
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 26 May 2022 14:07:12 -0700 (PDT)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, grub-devel@gnu.org
+ bh=8bB2OEeASZ3WMKJdZQh0DvWAMQaC2amzASaiEmunnqc=;
+ b=OPIv28+WEjNgb6XomKGm49sHFQvXWak60W5p8+njkxXdYb6Kz28yFIynn7/ZYZ7QyargNU
+ gsZWYly7/aIzny37vSjxSRlK3+l1LzpToyJRhN1Wy8uigh4nnfOe3cUvgXONIhOGsss5pW
+ OmiiuuYNR+t+KZpoocH0GE6lvV+bH04=
+Received: from EUR02-AM5-obe.outbound.protection.outlook.com
+ (mail-am5eur02lp2053.outbound.protection.outlook.com [104.47.4.53]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ de-mta-23-uq1fCSDWOx2gRSwbsPuHMA-1; Fri, 27 May 2022 08:07:54 +0200
+X-MC-Unique: uq1fCSDWOx2gRSwbsPuHMA-1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=Pl+h6Lf7F+cDV0IeKylA3jp61sqjTpnPWJXnMXqi/8iW06gcEhON30ri4mmWOZWRBpihRbmtphYIT//UBKYvW5keA3SxrsGpUySYML3k9YxAUVKiVNOkKAB3STks1xiFc4YmGuE99JshFppcNOjq856I2ovV2eQCJszLnOCDXWOl9S0oIOZDTal2/NPcvdM2vYohTPrl0kd/v4V7nf8avlQlPP1O4DOxQvWhoSlJB/SRTdsvXwYHFQS4MNR3G5G0u7btEovi9aIvDMmf7qk1AiWQxLuvc+2XDKN9sD7JJW5+yWvi1oTa6eMTRC8dCnmk01NTA6FFUf6/aMPch2Vn5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8bB2OEeASZ3WMKJdZQh0DvWAMQaC2amzASaiEmunnqc=;
+ b=JnQLr3s1hgX5sUHwPVzDYIzoXoIJfrVe7yBj5Y5GwPxrUHqJ177NxWv2O8sEItW7Y3+xVZsIiiBklNAELjMdOngG4scRe7uRgiONxiG99iznGhJw0Weots0wFWoPbqpkY85jf/C9uCsG2kbeUOnP7JdjDIeIQ5i7aKI6hF86BY8jv7qr6RTpHDTVjZ+XV6Uq0u2vIgHELuuajEpTtTzfU0xQ4g4/60HAMUNBj1AELFiNkBu/FIUMSNMFqwdretKK1SoSTZest+aDIypEyIhDAyHAn3WYA67Av2l9j80siiGrpIeQevjqxjLMBPY3Hw4RWjfVnu/btDb8EJPqJhwrrw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=suse.com;
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
+ by VI1PR04MB6878.eurprd04.prod.outlook.com (2603:10a6:803:12f::7)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5293.13; Fri, 27 May
+ 2022 06:07:53 +0000
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::bcf1:779a:12b7:ee7b]) by DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::bcf1:779a:12b7:ee7b%6]) with mapi id 15.20.5293.013; Fri, 27 May 2022
+ 06:07:53 +0000
+Date: Fri, 27 May 2022 14:07:46 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Subject: Re: [RFC PATCH v3 5/5] Cleanup: grub-mkconfig_lib: remove unused
  version comparison functions
-In-Reply-To: <20220520143741.217690-6-mathieu.desnoyers@efficios.com>
+Message-ID: <20220527060746.GA8033@mazu>
 References: <20220520143741.217690-1-mathieu.desnoyers@efficios.com>
  <20220520143741.217690-6-mathieu.desnoyers@efficios.com>
-Date: Thu, 26 May 2022 17:07:11 -0400
-Message-ID: <jlgsfow2ebk.fsf@redhat.com>
+ <jlgsfow2ebk.fsf@redhat.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <jlgsfow2ebk.fsf@redhat.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-ClientProxiedBy: HKAPR04CA0017.apcprd04.prod.outlook.com
+ (2603:1096:203:d0::27) To DU2PR04MB9081.eurprd04.prod.outlook.com
+ (2603:10a6:10:2f0::13)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 7692c6a5-6791-4647-cffe-08da3fa73c4e
+X-MS-TrafficTypeDiagnostic: VI1PR04MB6878:EE_
+X-Microsoft-Antispam-PRVS: <VI1PR04MB68785C42BB8C46E7915CE754ABD89@VI1PR04MB6878.eurprd04.prod.outlook.com>
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: fsdevtEVnnOOJiPmhnlLDiTuGlB1MXHlF+FCOKv915yOXB1b1fQ8gDWNyq5rS8zYZ+EZb3CgSKUOORieISX1wXQivnSasUJYhFF2mpyJZy2073ZIvIM3c6xvAfd3eGWmCLtClaW1ZDAbErz0ZYz+ysr4uvIBbwEtP2e7JacI4yTzx3nNBj5FmI63PgKSaq9a+JLASSwfK8LOaWSBgMkF2E1WWb9EmfmTss5NWok0q0ojy8HEYMhh0p721mGulHd1EyV2U4BSkdxteOLfFbmaC5WEZAdzjBowI34xc2izfdogQngpl07EDTP+Kp3UqhVl3ldVdh/pGCN5GjQ8XhbSYS4WLFz0cD5IDfvuDyQ+lyxarkm68acTJ//NymjmuAumX3cAd/QgshLgLKerThOQO5yYMuJpZJ7YvDwtgpjJM1gmO/KB+GkFi3NmmCh2VzKV+rFd6HjQIxOLzx+CGC6ZF4YxQAdKvjKSlnbofpC9oQ9KXaU808TDtw72wqPZAIsLpQ2RL59a85eZxDxCZCgiTjlF6/+mEgORxwsK8mexKdR77TOSncbZkyjJDnajIpXYi7+FNm8FsMZqzdrv0dCBWh29GbVsqL/Fn7ImyWkqW9FLMyCpNZSqCgswSKY2JyE1EZHjTf05e0LUi02qJMQW80UqLOI+1hUQOzEYHrDxhy9Q5qWoXirihg52OKbURjhVL7BWJcrpBUWebOX6sWOXXLJm7s8/vLbLNJcYC+WyxISR4WZ6kUkJ6aif8lhuenFc
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230001)(7916004)(366004)(33656002)(6666004)(33716001)(5660300002)(186003)(66476007)(6916009)(1076003)(38100700002)(2906002)(316002)(8936002)(86362001)(6506007)(966005)(6486002)(6512007)(508600001)(9686003)(8676002)(66946007)(4326008)(66556008);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3EcruiRph0hOw4a3VEI+86NBa16vOhMZkhvNb2kLbjmVV/tG03/hziOB2PJK?=
+ =?us-ascii?Q?9a5j/6+xeN6bbmuoIGMIrdEANNbCowwumps7Tkqxmfp+muAoEWc6J9d2l3af?=
+ =?us-ascii?Q?PnMUqIb593zQ0bmNNpKbmIY3tvT3592QDA+L6LPowB473+Krgg0jmcJQN+Yb?=
+ =?us-ascii?Q?tHTAUHdm0KIfuegezsgthcYt04aIrjMy1XBbuR082arOqLN9uBJfDGt/mEsL?=
+ =?us-ascii?Q?axs+jIqPawpVq1ygFhRnslbcXTxwjDbYJttTXF/eGvh7P3LfgfgKasM9fn/7?=
+ =?us-ascii?Q?bOW3HDTYiYMLgZGwhR71RpPc3FSs3EdMhgllHh0BTFCTcFnw8Dcmso9Focdw?=
+ =?us-ascii?Q?24Q8V+UvnirZG/sx1BZ50hHrmMNwVqxsxSyVhFa3uSgCfsRf5ocxz0kxqP5v?=
+ =?us-ascii?Q?MMCKmlVWC4hGq74P+DSQ6t1sK9h+8GCKhYFdTUcU10GjBWmjSO55V/legdui?=
+ =?us-ascii?Q?JwytzXovF5mf+XauPVm6wsdDsELgGW0yNjs0kjW6vjzhpS4wS2Rx3f6OiYXd?=
+ =?us-ascii?Q?+/e/7UrWvwstsM9PoAMfIvSnomyR+OnYAYFSM8DRyDtS+omkkhVIVoKHhHX7?=
+ =?us-ascii?Q?+zkSF19irUYTCm4shYweNbff/ZZC9vNdiNIj9waDvE+qn+1QlrtNPVa3fX8a?=
+ =?us-ascii?Q?ETb38YYZxDgr93l5N+ckrE9/PpDVcV/gWhUxASya2eUg8Sf84rvCi8dKn6G9?=
+ =?us-ascii?Q?MxuTdQwEwK4VHkCTDsCnL+YAWZ4DCxrV2ZrZOuYbjqzRvGrtzle3q/1ja/1Y?=
+ =?us-ascii?Q?tjcrYjMoJBXjckgvmg/oDAow7cY5rv1Y+0xQDHFIG2YG9c+MuEbhPGxf+aB3?=
+ =?us-ascii?Q?Rb1PZXxE6atktlZGM94YaB0gmj9wFtkqeX3GdSpIrM5nXmFF/GODaUx/+P3A?=
+ =?us-ascii?Q?v2JLjImZs30kiYPQJvgVuVqNzkaZzpRrwBoPIpHH6NmYy3O+9RWhrtroMzOf?=
+ =?us-ascii?Q?3NMYnY5yDh/VV6wSTUxtc2VV9KKN6vvt7yGgKWaNJGWTc3cCXHIYtHWSvWaU?=
+ =?us-ascii?Q?z3SZ12rTynnXdKEbwrpEw9zva6X8+h+qY/uHt4K0xoMtzIJ64wAAnVE7FeZW?=
+ =?us-ascii?Q?Z2CTSZtEgMiCu2AgTETn2mkN0tiWt7vQhJwQKmFFtUswUEildbiJjwCKWTKH?=
+ =?us-ascii?Q?MQUKTEm74V654kBhCgmOw0Epoiqyhui7D7Qg69YVWAVKgsmHfeo7EESgHwhv?=
+ =?us-ascii?Q?wltLvlejVWQHAYGvOcVptSp3IbwfrtddSV9GpMRuBHQ8lpdy2ZVX//ioSv+X?=
+ =?us-ascii?Q?J744t8On8pYuxuEDmv3MbdEDxEMiivTsw94aIHaJIHJOU5ZEplqyluVJFlwX?=
+ =?us-ascii?Q?sBdSvL4GIxy6ZWlj+LqpCWYwCmXeND6B5SYLanGIsLqh+yp+U+/iCVpHVjxg?=
+ =?us-ascii?Q?o5BrrI80xaZqB5ZHw5UNL/RVaruMEJRQCV9M2W2fsFoI5lFkoreK4FodQ07e?=
+ =?us-ascii?Q?BrcQ9qeMoN2KYcskmDsY85ym4y6yn6hO3prFxVlNn9zCRm3wtAshsrGVQT80?=
+ =?us-ascii?Q?YwDHMiyD5N/aue2ZcqaIycJCiUhFxtlinDFOw/1OjfNOdGc5q2gBOtqHyNPK?=
+ =?us-ascii?Q?V65LpIRf9HL3+HQld8S+FFciR603FXQQ+7pht09X2dlW2qC4IIb/Ufn2n3w6?=
+ =?us-ascii?Q?3bwUN4nYyiOxYeM8fazzKLrHB7V+aGx9Xi4ACDYdWISZJErcvJSpuqCeOfYb?=
+ =?us-ascii?Q?wfMm4He9F9l2seHcNyyoMclW9QXvosAkFy+EKO9wmST5qhAR5O3yA2GWRwLf?=
+ =?us-ascii?Q?jja3rdivrb3yvwtkJo3B4nx90TBBhY7DCQ3HIdKAJXWUCHB8BtDT+MFJAPez?=
+X-MS-Exchange-AntiSpam-MessageData-1: GwZwyq5fMdTA2w==
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7692c6a5-6791-4647-cffe-08da3fa73c4e
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 May 2022 06:07:53.4450 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: N1ms8cef16NqIoV8QPKUREOP0Ge9aenFV0tjeOxJTbbOQEst8shkIOB3sb2rXtkT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB6878
+Received-SPF: pass client-ip=194.104.109.102; envelope-from=mchang@suse.com;
+ helo=de-smtp-delivery-102.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -88,45 +138,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 May 2022 21:07:22 -0000
+X-List-Received-Date: Fri, 27 May 2022 06:08:13 -0000
 
---=-=-=
-Content-Type: text/plain
+On Thu, May 26, 2022 at 05:07:11PM -0400, Robbie Harwood wrote:
+> Mathieu Desnoyers <mathieu.desnoyers@efficios.com> writes:
+> 
+> > There are no users left of version_find_latest(), version_test_gt(), and
+> > version_test_numeric(). Remove those unused helper functions. Using
+> > those helper functions is what caused the quadratic sorting performance
+> > issues in the first place, so removing them is a net win.
+> >
+> > Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> 
+> Reviewed-by: Robbie Harwood <rharwood@redhat.com>
 
-Mathieu Desnoyers <mathieu.desnoyers@efficios.com> writes:
+Hm. This seems to contradict your proposed patch to use distro specific
+sort by hooking into those functions got removed here.
 
-> There are no users left of version_find_latest(), version_test_gt(), and
-> version_test_numeric(). Remove those unused helper functions. Using
-> those helper functions is what caused the quadratic sorting performance
-> issues in the first place, so removing them is a net win.
->
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+ mkconfig: use distro sorts when available
+ https://www.mail-archive.com/grub-devel@gnu.org/msg33357.html
 
-Reviewed-by: Robbie Harwood <rharwood@redhat.com>
+I'd like to know more your comments about this as those hooks might
+still be needed or where to keep distribution's sort ?  
 
-Be well,
---Robbie
+Thanks,
+Michael
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
+> 
+> Be well,
+> --Robbie
 
------BEGIN PGP SIGNATURE-----
 
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmKP6/8UHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEIMXBAAlWf96HPRQE/KS1Gme2e6HnmJr7yt
-ZnwqzrJcYJDyJUv67QX9ej8b8/8AvClvl5oWsCdTkDAji488QRHvuKz3hTq5at4m
-vNSHORhxDVv75bun/KWCogZhb2eXSQ/pSafPxrSpl1gkcEkNjJw/B20mSUTHXutR
-pFuic4/a3FnsK9F0Jw4FGu5t10eE4xfOTYKKV9tr7tAOV7iNT93F4k36oqUb3nqV
-c5aCaaQUlnT/A4W8/ImQvVUrLJza/eQGRXkrDMtXCOa+01NyXkf9PJ1KaDyhvTRF
-vE+hn7GClWQ1Z1ZzZFoxsQmmVo2aF11t+aroQwrNyEaR3c1Po2lgyal+8KM2oDxx
-lDukUre1pYn325IRlvlohK/7d/c2DvBidsJk32tlyec8+AIg2GSIJ2jG4/VYaV8l
-W5GPIDRrBYay1mSmU2Q8ecjEsHl/SrY7N7pAK2ggOGRIpqwIGFDNMz5/Aw/yC4Pu
-C/AD24hurAjnJx9M2V3fSw218fLFZD7fy6yKiUHvOUz/xU73cleDvnCH7NEd4MOX
-43IH9tGbebqEV9RWqilB1i0v7OmAlKnbwmK57C4vZWZlDDx3AQAZs6maQUQtH1uc
-aMCg4RFWgm49ELSmJ3Ks3+nh5YmQ09szMtu5b/4bOrPoE4EIrzkalhAxBea25x8o
-FI3HbSyqi/7Immc=
-=4ne8
------END PGP SIGNATURE-----
---=-=-=--
+
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
