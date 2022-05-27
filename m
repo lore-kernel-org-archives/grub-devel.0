@@ -1,36 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nuhfe-0000IR-Fb
-	for mharc-grub-devel@gnu.org; Fri, 27 May 2022 17:38:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52282)
+	id 1nuhjD-00024r-Tg
+	for mharc-grub-devel@gnu.org; Fri, 27 May 2022 17:42:40 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52866)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nuhfb-0000GR-Di
- for grub-devel@gnu.org; Fri, 27 May 2022 17:38:57 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:42558)
+ id 1nuhjB-00023i-U2
+ for grub-devel@gnu.org; Fri, 27 May 2022 17:42:37 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:42568)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1nuhfZ-0002MC-Qe
- for grub-devel@gnu.org; Fri, 27 May 2022 17:38:55 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35286 "EHLO
+ id 1nuhjA-0003CD-DF
+ for grub-devel@gnu.org; Fri, 27 May 2022 17:42:37 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35290 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1968428AbiE0Viq (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 27 May 2022 23:38:46 +0200
+ id S1968428AbiE0Vmd (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 27 May 2022 23:42:33 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 27 May 2022 23:38:32 +0200
+Date: Fri, 27 May 2022 23:42:31 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
- Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
-Subject: Re: [PATCH v2 0/3] Cryptomount detached headers
-Message-ID: <20220527213832.knjh5vnqcxywlcz7@tomti.i.net-space.pl>
-References: <cover.1652736873.git.development@efficientek.com>
- <20220527140642.5htz7rmshfflvf6e@tomti.i.net-space.pl>
- <20220527152026.5e5ca9c0@crass-HP-ZBook-15-G2>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 1/4] tests: Show host determined fs UUID when hfs UUID
+ test fails
+Message-ID: <20220527214231.nyil37bdsdkmtqm4@tomti.i.net-space.pl>
+References: <cover.1652325160.git.development@efficientek.com>
+ <e6b58ebfc67c29770b19b2a5f3e596c503f9d2c0.1652325160.git.development@efficientek.com>
+ <20220527141648.hyvzf5xsafs4fajj@tomti.i.net-space.pl>
+ <20220527133925.44e7f27e@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220527152026.5e5ca9c0@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220527133925.44e7f27e@crass-HP-ZBook-15-G2>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,39 +52,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 May 2022 21:38:57 -0000
+X-List-Received-Date: Fri, 27 May 2022 21:42:38 -0000
 
-On Fri, May 27, 2022 at 03:20:26PM -0500, Glenn Washburn wrote:
-> On Fri, 27 May 2022 16:06:42 +0200
+On Fri, May 27, 2022 at 01:39:25PM -0500, Glenn Washburn wrote:
+> On Fri, 27 May 2022 16:16:48 +0200
 > Daniel Kiper <dkiper@net-space.pl> wrote:
-> > On Mon, May 16, 2022 at 04:49:45PM -0500, Glenn Washburn wrote:
-> > > Note: Description here has changed since last time, the last few sentences,
-> > > which describe a method for allowing backends to bypass the read hook on
-> > > the source disk.
-> > >
-> > > Updates since v1:
-> > >  * Add marge comment block describing at a high level the read hook operation
-> > >    and assumptions.
-> > >  * Add code to unset read hook on source disk when exiting
-> > >    grub_cryptodisk_scan_device_real(). A couple return calls were converted
-> > >    into gotos so that logical flows to one exit point.
-> > >
-> > > This patch series is, I believe, a better approach to supporting detached
-> > > headers for cryptomount and backends. This series will probably not apply
-> > > cleanly without the changes from the recent series entitled "[PATCH 0/4]
-> > > Cryptomount keyfile support". But its only because they touch code in the
-> > > same vicinity, not because there's any real dependency.
-> >
-> > Does not this series require rebase on master after merging "Cryptomount
-> > keyfile support" patch set? If yes I will review these patches after
-> > rebase. I hope it will be quick turn around.
 >
-> The keyfile changes haven't hit master yet, so I can't be sure. But, I
-> think this should apply cleanly. Randgediff shows no difference between
-> the patches in the branch for this series and the branch for the latest
-> keyfile series.
+> > On Wed, May 11, 2022 at 10:19:44PM -0500, Glenn Washburn wrote:
+> > > On failure, the hfs test should show both the host and GRUB determined fs
+> > > UUID. Prior to this change, both outputs where generated by GRUB, which is
+> > > less helpful in determining the cause of failure.
+> > >
+> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > ---
+> > >  tests/util/grub-fs-tester.in | 2 +-
+> > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > >
+> > > diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+> > > index 3c1d712de..d323665d2 100644
+> > > --- a/tests/util/grub-fs-tester.in
+> > > +++ b/tests/util/grub-fs-tester.in
+> > > @@ -1353,7 +1353,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+> > >  			:
+> > >  		    else
+> > >  			echo UUID FAIL
+> > > -			echo "$LSOUT"
+> > > +			echo "$FSUUID"
+> >
+> > I am not sure why you drop 'echo "$LSOUT"' here.
+>
+> I dropped it because I didn't see the utility in keeping it. Perhaps
+> there is though, and I'm generally in favor of more output on error
+> than less. I'm not opposed to keeping it in. If you're like to keep
 
-If there are no difference I will review these patches.
+I prefer to leave it to be in par with other messages in the file.
+
+> that line, do you want me to spin a new patch series or can you handle
+> it in the merge?
+
+I will fix it myself before the push.
 
 Thanks,
 
