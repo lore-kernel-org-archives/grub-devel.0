@@ -1,69 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nufD8-0001fn-Ml
-	for mharc-grub-devel@gnu.org; Fri, 27 May 2022 15:01:24 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51628)
+	id 1nugUE-0008T6-Um
+	for mharc-grub-devel@gnu.org; Fri, 27 May 2022 16:23:06 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37358)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nufD6-0001YY-D3
- for grub-devel@gnu.org; Fri, 27 May 2022 15:01:20 -0400
-Received: from mail-vk1-xa35.google.com ([2607:f8b0:4864:20::a35]:39674)
+ id 1nugUA-0008GH-5d
+ for grub-devel@gnu.org; Fri, 27 May 2022 16:23:02 -0400
+Received: from mail-vk1-xa2c.google.com ([2607:f8b0:4864:20::a2c]:37381)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nufD4-0002aT-6t
- for grub-devel@gnu.org; Fri, 27 May 2022 15:01:20 -0400
-Received: by mail-vk1-xa35.google.com with SMTP id j11so2405036vka.6
- for <grub-devel@gnu.org>; Fri, 27 May 2022 12:01:16 -0700 (PDT)
+ id 1nugU7-00071E-NH
+ for grub-devel@gnu.org; Fri, 27 May 2022 16:23:01 -0400
+Received: by mail-vk1-xa2c.google.com with SMTP id bs5so2488601vkb.4
+ for <grub-devel@gnu.org>; Fri, 27 May 2022 13:22:59 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=6F6ErmuaWMd6ON6GUNG5VVCb/ysQ0SY3LY9wOTTjo5U=;
- b=hZjbHhQ8lJjmgS3xiclfr6CfAPpQ4jF/MbSeZvwWF+WDULPYnRIqRRj5RfEQiDpxBV
- eEbZdxY2xmwRMs+WPBH0GS05kOm1AnY9J3T2yh8gXA8DyQMHVsquEkpq9QMsjzmzgxUp
- SyR2lkiVLFOKSTTIA1P9k2XxMD5ncSerSkUCr6WoD7KM+ThbR/72peJ6A8ILoflwZZ7Z
- f0F823h2t19w7dIDG1tqA+o/Yk1EtwtK4gsFDc1hf5J9ovpGVkrzsoVCmkeR42NwrHdJ
- MycjS4Nr+PsIoMLEtUli7ZYa3kNZgQmErjNj4qPF21CA2vsxQHTfVXxSvOd0lL9BkyEB
- dSZw==
+ bh=Zz6vBMPjl3/2ksX7L+3CrU6dA4qDeHG0O4/rGmKzqSg=;
+ b=Zy64OLi3zYwKd6lSsJWRkrpCFz/Bwtp5U3KjdQxV+R1bvStNAvDsrNIk9cSCS99P0T
+ 0Zr0qpCyntOnXyhvi0uAbI/tm/nEcdgMoegbuXuu3OniwW4PcWMpLF1wdOAGZkS5dyy7
+ JSY1uvjClyN/01Jxh8AnSdBeogg+8E27Mc9cQ2Cmwel0PbPyqJDTeoHWDO24T8TxUs0m
+ HvDgP1yXy5+/bjcLnRyBtIxR4ddzfarhJAgKVsRhqL6abclaltkG55PHS9MGnxYVhuBp
+ FQP8xEFJUJg/r19hBekWE93PlFRJYL/ABHNs8+mLyNoUN8H71aJrFrYTtrxoTz8MWvtx
+ 9ZVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=6F6ErmuaWMd6ON6GUNG5VVCb/ysQ0SY3LY9wOTTjo5U=;
- b=YiogmFC7ygQzMvEIMf+QgXIQh/H9Cwov9hM8DgJP/sEm3gnSLbV+z2pCQzqDbAuLxI
- E3tVAuQ0cMvLRUA2HLpXixFPgVK7PWn1jrMFzyjJZYRlgqXMUeYCbvuFn6Kk08QYYaiw
- MI8Rz86UvyGvvtjS+ylShDXWeVdmeZGXDrhPQLspDpmDbXxFvsRzU311paa7PIQ/S9H9
- W9x+Y5cWsuwxKCbaKsX9ktzFzSSTJSCCVFDRbuc34Wc7PWc43FKuRjfhSwgL0foKR0MG
- sto76YU+fR8XQJ4de8ARTWs6yXw6gOnWVDrYtgs/dOBMjd1sAqBjfDKPtLqWyQHU8F6b
- HBVw==
-X-Gm-Message-State: AOAM532NsnaOaU/xlTKq3i56usyIws5kNstNWYDvxQgW+CJnC9gk1Nq0
- YhmdN1B3v14N8jUelT7n8N1OmBwqz9MC0g==
-X-Google-Smtp-Source: ABdhPJyzYITz0aNDDnejRETAT4iPMz2oDDExLZ8r+BGjIARhoNm6qXjVFDJllG3TwRUPjeKh5xr+lg==
-X-Received: by 2002:a1f:3407:0:b0:357:9e60:1660 with SMTP id
- b7-20020a1f3407000000b003579e601660mr10916013vka.18.1653678075099; 
- Fri, 27 May 2022 12:01:15 -0700 (PDT)
+ bh=Zz6vBMPjl3/2ksX7L+3CrU6dA4qDeHG0O4/rGmKzqSg=;
+ b=VVHyGCuA5YUXDscfXyIRwrn9Fe1erpGeUwA4N7sNOv1JIBzfrVAec61Vj+bKDYHp2C
+ WiDeXx8+T6WBhghI1dA/N5AjBuNmSH6ubg1pXSeXHlZhxw+9Lnaz4vH67+OFJa6gqGAb
+ e8POLP3k58Y+OG03bpLPL23X+KquCa1ebtHjKlSaBsAVPiFJA2CZU2uCLBkk8qxiKlzd
+ HcsgSW0kwA8IspK8cnZKhsRozyMQm/z6y8PQGzCcXvGPcws62kcGs1zmNqOgR4NfXhKW
+ qnKfXhx9gxc4Q8avHZVACLXMOzMWS66Zo/Sdzn600WpOdxquh8i+pnNLlZ6P1I8tCBTB
+ xqAQ==
+X-Gm-Message-State: AOAM532Jzl26Y1IH8HBauYrRCY82md4Y5Z5KbwLx8VUVwaXQjjgqACN/
+ vk5ZGoffl9tBsjCeKaXvPWAj6uH3MUeJEw==
+X-Google-Smtp-Source: ABdhPJw5m+c/GwlQlTRC5j8qNlfWTHR1lUTBFCuSgOxknRq66fZZuwB0Gbgd9rM3kE3viLfeJDBWIw==
+X-Received: by 2002:a05:6122:981:b0:359:1e72:bfbb with SMTP id
+ g1-20020a056122098100b003591e72bfbbmr3870243vkd.2.1653682978464; 
+ Fri, 27 May 2022 13:22:58 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- cz11-20020a056102290b00b00335ccd899e4sm509777vsb.7.2022.05.27.12.01.13
+ f20-20020ab03014000000b00362c5d5a021sm733342ual.32.2022.05.27.13.22.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 27 May 2022 12:01:14 -0700 (PDT)
-Date: Fri, 27 May 2022 13:39:25 -0500
+ Fri, 27 May 2022 13:22:57 -0700 (PDT)
+Date: Fri, 27 May 2022 15:20:26 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 1/4] tests: Show host determined fs UUID when hfs UUID
- test fails
-Message-ID: <20220527133925.44e7f27e@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220527141648.hyvzf5xsafs4fajj@tomti.i.net-space.pl>
-References: <cover.1652325160.git.development@efficientek.com>
- <e6b58ebfc67c29770b19b2a5f3e596c503f9d2c0.1652325160.git.development@efficientek.com>
- <20220527141648.hyvzf5xsafs4fajj@tomti.i.net-space.pl>
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Patrick Steinhardt <ps@pks.im>, John Lane <john@lane.uk.net>
+Subject: Re: [PATCH v2 0/3] Cryptomount detached headers
+Message-ID: <20220527152026.5e5ca9c0@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220527140642.5htz7rmshfflvf6e@tomti.i.net-space.pl>
+References: <cover.1652736873.git.development@efficientek.com>
+ <20220527140642.5htz7rmshfflvf6e@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.18.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a35;
- envelope-from=development@efficientek.com; helo=mail-vk1-xa35.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a2c;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa2c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,39 +81,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 May 2022 19:01:20 -0000
+X-List-Received-Date: Fri, 27 May 2022 20:23:02 -0000
 
-On Fri, 27 May 2022 16:16:48 +0200
+On Fri, 27 May 2022 16:06:42 +0200
 Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> On Wed, May 11, 2022 at 10:19:44PM -0500, Glenn Washburn wrote:
-> > On failure, the hfs test should show both the host and GRUB determined fs
-> > UUID. Prior to this change, both outputs where generated by GRUB, which is
-> > less helpful in determining the cause of failure.
+> On Mon, May 16, 2022 at 04:49:45PM -0500, Glenn Washburn wrote:
+> > Note: Description here has changed since last time, the last few sentences,
+> > which describe a method for allowing backends to bypass the read hook on
+> > the source disk.
 > >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  tests/util/grub-fs-tester.in | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > Updates since v1:
+> >  * Add marge comment block describing at a high level the read hook operation
+> >    and assumptions.
+> >  * Add code to unset read hook on source disk when exiting
+> >    grub_cryptodisk_scan_device_real(). A couple return calls were converted
+> >    into gotos so that logical flows to one exit point.
 > >
-> > diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-> > index 3c1d712de..d323665d2 100644
-> > --- a/tests/util/grub-fs-tester.in
-> > +++ b/tests/util/grub-fs-tester.in
-> > @@ -1353,7 +1353,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
-> >  			:
-> >  		    else
-> >  			echo UUID FAIL
-> > -			echo "$LSOUT"
-> > +			echo "$FSUUID"
+> > This patch series is, I believe, a better approach to supporting detached
+> > headers for cryptomount and backends. This series will probably not apply
+> > cleanly without the changes from the recent series entitled "[PATCH 0/4]
+> > Cryptomount keyfile support". But its only because they touch code in the
+> > same vicinity, not because there's any real dependency.
 > 
-> I am not sure why you drop 'echo "$LSOUT"' here.
+> Does not this series require rebase on master after merging "Cryptomount
+> keyfile support" patch set? If yes I will review these patches after
+> rebase. I hope it will be quick turn around.
 
-I dropped it because I didn't see the utility in keeping it. Perhaps
-there is though, and I'm generally in favor of more output on error
-than less. I'm not opposed to keeping it in. If you're like to keep
-that line, do you want me to spin a new patch series or can you handle
-it in the merge?
+The keyfile changes haven't hit master yet, so I can't be sure. But, I
+think this should apply cleanly. Randgediff shows no difference between
+the patches in the branch for this series and the branch for the latest
+keyfile series.
 
 Glenn
 
