@@ -1,93 +1,155 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nvD3e-0001jA-PV
-	for mharc-grub-devel@gnu.org; Sun, 29 May 2022 03:09:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59380)
+	id 1nvbIZ-0006Nb-2z
+	for mharc-grub-devel@gnu.org; Mon, 30 May 2022 05:02:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54950)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nvD3c-0001h1-0l
- for grub-devel@gnu.org; Sun, 29 May 2022 03:09:48 -0400
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:50555)
+ (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
+ id 1nvbIW-0006LQ-Qt
+ for grub-devel@gnu.org; Mon, 30 May 2022 05:02:49 -0400
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:31930)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nvD3Z-0006vB-QD
- for grub-devel@gnu.org; Sun, 29 May 2022 03:09:47 -0400
-Received: from compute5.internal (compute5.nyi.internal [10.202.2.45])
- by mailout.west.internal (Postfix) with ESMTP id A87BB3200805;
- Sun, 29 May 2022 03:09:43 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute5.internal (MEProxy); Sun, 29 May 2022 03:09:44 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
- :content-type:date:date:from:from:in-reply-to:in-reply-to
- :message-id:mime-version:references:reply-to:sender:subject
- :subject:to:to; s=fm1; t=1653808183; x=1653894583; bh=RB6brGVm/q
- wSZwl8ebiBeeZjHwQ2VIwbS9OuDopHLnA=; b=eCLlh7dobtDP4cS8X0RfSdIiNQ
- 952Ds3RVDNt5wJ2APW5IRDImAChYYTfC+WbVo5cd6VDlBg3LzugtnjccYqNrd7WD
- lmVQ/SdqKuKHnysY+BEzdOEFD1holCVq9qQ5fx63ysTCktDtJG0lJ7zWGpwiA3tT
- WIprW7edv+gVxJIJe3a6iH1o9J8d0gOnhk/LTa6hkueVSA4Iu6mbqUR/oBTgeK0u
- jVuV0AcpCPjXkmMkTOEV6oXK9nJYOSZt2hpst3wGEHDT6zF4bgb7Jz9a8lJJebYr
- tl0SxLl17c3rTjXOZRci4nD81UZlpST3XxOZEgIgDFL9xrqXzuR66a3K0zOw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
- :feedback-id:from:from:in-reply-to:in-reply-to:message-id
- :mime-version:references:reply-to:sender:subject:subject:to:to
- :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; t=1653808183; x=1653894583; bh=RB6brGVm/qwSZwl8ebiBeeZjHwQ2
- VIwbS9OuDopHLnA=; b=DTH0kAnLhpY9oFAeuhKaU1SaEEe39Sf6kQI8ytgJ4xj2
- 7Ne50JMjtFB36bphbwAbwCBoypXzGCXAndSPtd0nEEt/rjDGvLW6gTKLfmxcKRuZ
- tCIUDvdrEDUh1bMdkWeYXVEcQd5LgvA0XbR39NLcdpiEQW9mpYscFGGI75iafVFC
- RkJGvCr/aDnSrQ+3mdxxX28udsBNkcIZyUs3PmyJU09rn8rz4Xu/rMLHp+PIm/PI
- fJUUNzYj7FK+LBQHRCJzva/KxhRGSRT1qLPHxALpT3mH7rh1SvdxPMfWNRLsq33+
- j6+ajs911p1jnPTOQEINBGk8uWGbol4I/0qr5/08Kw==
-X-ME-Sender: <xms:NhyTYkjG-MogtlLik_e8LdHpRS3qtjGQbrH7mZhx9206l3LgnlDdJA>
- <xme:NhyTYtA4Z3CLqgR0hdr4XRyK-icNJO2D-ipebk-xRm1OihFMvbpnaWM5i4VRP1lTc
- hD2DLX9oCSzg6nArQ>
-X-ME-Received: <xmr:NhyTYsFoHlBI_WIsvPepit1SRg5OLr4Ht62vLhS7KqQAzZ4WB0_qTv96wcqXOE_5MBT3VF6_OzhtgztzrwSU1tm22OocU3Y-3rl064it1vFYlvubDM0GS1Y>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrkeefgdduudcutefuodetggdotefrodftvf
- curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
- uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenfg
- hrlhcuvffnffculddujedmnecujfgurhepfffhvfevuffkfhggtggujgesghdtreertddt
- vdenucfhrhhomheprfgrthhrihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrd
- himheqnecuggftrfgrthhtvghrnhepfeevfeduleffffduffelteffjedtvdejudeufedt
- geetueekvefftdffudffffeinecuffhomhgrihhnpehgnhhurdhorhhgpdhpkhhsrdhimh
- enucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshes
- phhkshdrihhm
-X-ME-Proxy: <xmx:NhyTYlRs36MWG67HFktE557Y7Wu13AIHq5moktV_i5TRoZgdkNAGFw>
- <xmx:NhyTYhxcKHNGleC8UlWMicMZGKfgu53nA9NwFAHAlRwYW4JVXabq_w>
- <xmx:NhyTYj78pv2ROvJadarjSELqSCIMqWLnk5Ik-0HI_VwKO3xIICiZHg>
- <xmx:NxyTYp9rz0UrhNy0tJKJYyacUIRuoReAxzF7vDeg2i3U2G7qOXZHHA>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 May 2022 03:09:41 -0400 (EDT)
-Received: from localhost (xps [10.192.0.12])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id f95cab28
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 29 May 2022 07:09:39 +0000 (UTC)
-Date: Sun, 29 May 2022 09:09:38 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Josselin Poiret <dev@jpoiret.xyz>,
- Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr>,
- Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v2 3/3] grub-core/kern/disk.c: handle LUKS2 devices
-Message-ID: <YpMcMqoUpA2NoWtH@xps>
-References: <20220329103158.4096409-1-pierre-louis.bonicoli@libregerbil.fr>
- <20220329103158.4096409-4-pierre-louis.bonicoli@libregerbil.fr>
- <20220504164708.5322406a@crass-HP-ZBook-15-G2>
- <87ee12tpsd.fsf@jpoiret.xyz>
- <20220510225552.1b9aaa94@crass-HP-ZBook-15-G2>
+ (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
+ id 1nvbIS-0005sF-0S
+ for grub-devel@gnu.org; Mon, 30 May 2022 05:02:47 -0400
+Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 24U7riD5013956
+ for <grub-devel@gnu.org>; Mon, 30 May 2022 09:02:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=from : to : cc :
+ subject : in-reply-to : references : date : message-id : content-type :
+ mime-version; s=corp-2021-07-09;
+ bh=KVc6zojkTAa+CSbuIVFX7KRnwa8C8CYcuZOk5rDTOcU=;
+ b=UmuaDqbhZTyR24gmxqbgdsrXdpTMlTiHRTn6vakh8hR8EL96K06hqVpYNrPNTSIajb9L
+ qlP23UEk9EnH7NBoo9Vcdk7bGfp/tSLLVzoAhVrBb+JPZQazLzAQR5RpHoRJPuMc0kqb
+ NTiP/wIa0prXTJRJGZHBKVCkQoVuNZQBZs1KIFfAltez8gTs1JnApFqM6OlDgUHf7WN2
+ pZYLv/QwBGyWqN53hgHE0IeC1I5/Q4uyLzyN7baNtESYmZ5mUEQ6U0W4j8dOB0cOX1Fh
+ j+cLPmqqqAELG/QA3auG2O1zYv9ZP5oJrC9xoixc0Hp1zHASzQyjdKIXo95ZQmvfuG2n nQ== 
+Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3gbcaujha4-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Mon, 30 May 2022 09:02:36 +0000
+Received: from pps.filterd
+ (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
+ with SMTP id 24U91WnI010902
+ for <grub-devel@gnu.org>; Mon, 30 May 2022 09:02:35 GMT
+Received: from nam11-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam11lp2172.outbound.protection.outlook.com [104.47.57.172])
+ by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com with ESMTP id
+ 3gc8kdrv5y-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Mon, 30 May 2022 09:02:35 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=NOzsHI4MWfRiv195L46ZPte0qP3PkABbpc9mA5d6sniAtw8O1XN26tWUQ1WKxBFRILX0bSF7Dtt/Yqew0DgM13j6YDTRQpoXAcVLjpV8RfepNHWEpm0Fbr0Snr1yKNZPOFZyNidl9spwNzd+AtEHeEmwrV4RI4VthaxKC/8RfBs6CqT2SlRBjETwmdd+Gj3lQQKo43XWvr8/wn+GV0d8NLHGSWp1CJZ2HJ1J2MfF5jT40IW4CJW8DZ3nd01vamLFpoJ2x/IykTU2+wCMYeFXrMHaUku5OxcUN8WxeokUpRdfFOvjCqzWigr0t+I9NxL1e5qPVX8GhY3fJMipXdqHyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KVc6zojkTAa+CSbuIVFX7KRnwa8C8CYcuZOk5rDTOcU=;
+ b=L2VZQeQG/JVuRZnuoN+5w0uQVVTpRPfk/NXmYn90xmeEi6YiOCKHXOl+DWY9J0bd0owRVVJ+yAGE6w++kjPdcxcCcb/5ARHY/LQokHneQPNzQpxYGMs+ZKxZqLpIrlCYfKTQmbnImk/u2GHpEZzYFWV4lP4yDN0mg91Juw9MOcRq49xd4kFTDf96K2KHcWgJ+jvDXAXLoTdrN5BjsSvrXgJgdq026jwq8G3NfBEecwv66ZfC0ql7W3br0dHXMN2DxorrTLm6725ZCC/Bagfdlan1NHzA2cZsJMk0GnC8ZsBjwF526zx3bNmOKcxKvIEdS9SEOe/+JsynZWK+A02PJw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KVc6zojkTAa+CSbuIVFX7KRnwa8C8CYcuZOk5rDTOcU=;
+ b=f+BtZ/GhAMRlDoHdkT0mIPAr1CUFtkv8RNB2RLxAGjpgMaYwBbNLtNIpHM55Ko/0CevEbxW1JxG3dCZ9gPATYHhFCP2e8SFYigXge5htNNbaVKZzEgjIVL+Oii0IA9QzAq6EwJARqsq7I/f54B6hEycA1mj9C7juPtiDynlid18=
+Received: from BLAPR10MB5138.namprd10.prod.outlook.com (2603:10b6:208:322::8)
+ by SJ0PR10MB5534.namprd10.prod.outlook.com (2603:10b6:a03:3fd::21)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5293.13; Mon, 30 May
+ 2022 09:02:33 +0000
+Received: from BLAPR10MB5138.namprd10.prod.outlook.com
+ ([fe80::94bf:816a:120e:37e7]) by BLAPR10MB5138.namprd10.prod.outlook.com
+ ([fe80::94bf:816a:120e:37e7%8]) with mapi id 15.20.5293.019; Mon, 30 May 2022
+ 09:02:33 +0000
+From: Darren Kenny <darren.kenny@oracle.com>
+To: Alec Brown <alec.r.brown@oracle.com>, grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, alec.r.brown@oracle.com
+Subject: Re: [PATCH 0/6] Fix coverity bugs and add checks for elf values in
+ grub-core
+In-Reply-To: <1653593392-1932-1-git-send-email-alec.r.brown@oracle.com>
+References: <1653593392-1932-1-git-send-email-alec.r.brown@oracle.com>
+Date: Mon, 30 May 2022 10:02:29 +0100
+Message-ID: <m2ilpncs0q.fsf@oracle.com>
+Content-Type: text/plain
+X-ClientProxiedBy: DB7PR05CA0031.eurprd05.prod.outlook.com
+ (2603:10a6:10:36::44) To BLAPR10MB5138.namprd10.prod.outlook.com
+ (2603:10b6:208:322::8)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="ORbKx4B+R9P8SVPK"
-Content-Disposition: inline
-In-Reply-To: <20220510225552.1b9aaa94@crass-HP-ZBook-15-G2>
-Received-SPF: pass client-ip=64.147.123.21; envelope-from=ps@pks.im;
- helo=wout5-smtp.messagingengine.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 411da8ff-fcc2-4bfb-29cd-08da421b224a
+X-MS-TrafficTypeDiagnostic: SJ0PR10MB5534:EE_
+X-Microsoft-Antispam-PRVS: <SJ0PR10MB5534285D3C05BD800D4ECFC8F4DD9@SJ0PR10MB5534.namprd10.prod.outlook.com>
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: W0B7ot00cowmUVq3OXNUsHN1X+RjyXrNTqBLtSYrqHaprTexMA3D52lNULT+LaFuIsytUwMY5i1BRWkGcNU/D86vB0RHQbdXbTJqxIF08LuzsYsoebUl0KAlIqQeiIsl71XKcGxX7DB8hBelDi2wZKK7MSphAj6Zuze7bbSd9E6oNgY877G40l7iS7XPzwjmfxEr/d4ZRcjkTe42xZRzQEmk4/EC/XwoCZvNU3DcKfn7SuZl+O3jD1uy8O6T3wrRFRqPG6jCARK37pIPG/stvfHD79gklQVkhO9c5/73XOjge03HbVOxgCHsg3Ux32Hk1Y8wRUSxwiszNZUo0haPPW1x8JNOCpNb5jdQgGPWPncvI8UVUDEoceyi9Y2CYeqe8QRb526DcLMkxSWIGiAB5N7CzjstydlUBIT3hZyxQHwc2PYi722nqKh6e2cQMpzFFbVGhqPFpuggkvIQ3ejlzjKxtOjntxqJGxaAAYQqhe4hwzwYPkZa9+N33ncZYMHFgwFIbGVVneFqRciOJ+tEaSEJhY/J1AwDq6c6nE0moGpD5/8VvT8Ucxb/4GfcASbgaWDB0h/nR6Sa+OL9lhbNBF7RNcq08++Zmh2TUPhaDxFbksuJY7aIkqh4izTOycaeB6dTsKzFCHvHn+pCzPYywQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BLAPR10MB5138.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230001)(366004)(44832011)(6506007)(6666004)(5660300002)(83380400001)(38100700002)(316002)(6486002)(4326008)(66476007)(66946007)(66556008)(2906002)(6512007)(2616005)(8936002)(26005)(86362001)(36756003)(508600001)(8676002)(107886003)(186003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+Ezm3WCEvc9T4KHoB5fti1yKc0Z93spty1b7vj9wfM5yWl6p9l/WKyVZoe/K?=
+ =?us-ascii?Q?tT885K95dPTRFUO1e8BUf97cQnhNHWT7nLSgEAJsr5bCSlIe43CrwPaZ68uE?=
+ =?us-ascii?Q?FPt5Rb/80l1AMgBWB+RojupL7y6ru3dDKTES9X6geyqIZB528xfdMbEDvswN?=
+ =?us-ascii?Q?9MmEJfe3fSj3WuZBcJHOFmNgyxvDSzD+wSLGFGXQxI+1oYvLiRCmiKv9PKnI?=
+ =?us-ascii?Q?lqZbtgcm7jMjyXzaQqMZhNwPfFjI3rBu43REhCayRJceS2SLqCcu3sv+0ZE5?=
+ =?us-ascii?Q?bU/z+KcOcNLYG+/TzCPcnJvtrDRMM6i1f7MABvX66VG2IRk32lH3EhxrU02a?=
+ =?us-ascii?Q?jWZXE4iGSWrwo4opk/+7APrBtfsVt6d3TCVdEpc82O7pKncG6Y6wehq8PziM?=
+ =?us-ascii?Q?/WBnSpKTsaVChy/wYUWwtJ642c3kwdfwYx2MIxp4f0iq5eNFGNogsGfeaQLf?=
+ =?us-ascii?Q?+zxkw+Mb4ukMvRqGoGxH8P4AkrDDLkjMn4hIhbtjJG7vrBqcyFlNH8lbGIr/?=
+ =?us-ascii?Q?X6cpygGf84dR5TF7qynt8+SgbfdW6983UjIMs/ke0grpDE+ZXIGkxp8C2hS/?=
+ =?us-ascii?Q?T6kMgsHKs9nkdqPp19PKqUnbUD+gaZeeWj6zV6LjiuvnV3pGDaLgeqxMRC5v?=
+ =?us-ascii?Q?HE40d1K2SClVOjjNufW4TqyBBeadee7HA2LqNCsk8zNG4c396u2uvRaPRx9o?=
+ =?us-ascii?Q?zQnztkBZkEkba8PuS+1XAk+nN9zZmz3ZOie6BXYqSVMDFXkZqnnkdyaYfm7T?=
+ =?us-ascii?Q?qsg2Zt/iLX87reQ0h48uiQHoL5YcDElCPfbBvYv/8R1uhq+zfmelGRWPG1vY?=
+ =?us-ascii?Q?wGteUIXCIpfbFj+MjaTXwnYVUkXtneNHh4q1h35b1MFeKP+dpx7sqpJxMdOO?=
+ =?us-ascii?Q?BrlhejQJV949HSHomweGnh9nJpgOizLlhwQh8D42osauVcDf9ixYhPvaz1WX?=
+ =?us-ascii?Q?3tNUYhn4IOu3XexyvxK9D2OwTeUyOsQnNOc7xnWGKqSNp8O87qjqRY0E6bw1?=
+ =?us-ascii?Q?jBmEQeln5yk4cUS+vxvG39VvpiEL8tC30hl89xPPlgVqUshJIInVoGZkqMeC?=
+ =?us-ascii?Q?pJ0DcOgYgWLxvAGEU3bnLsCtmf50yjeKyS+J+Wp1BSqk+8hPBqWDZve9auof?=
+ =?us-ascii?Q?NGA3DGqBZgKFmlRI7aeZ+VjTAn5DoqbGS7McmMfOCXAaDadgPLjRx6UJkdKG?=
+ =?us-ascii?Q?xp2tu1MUfxV9FOPxQhFfLyoxxt9cuOCXAcd3Oi2lbuMeZO1Yt3MVQcSP3k3L?=
+ =?us-ascii?Q?wtcSYSaEH71SB1SyN8ugnfqzYg44zaG9EiBC/ojIRLqZHHbPVYM1Y6Xnwip8?=
+ =?us-ascii?Q?C13wurvmAWtbofocfYdY7DgwpTBXbEJXLfYNAr8UMF5nPY3R42NmLRLnkMf5?=
+ =?us-ascii?Q?PZAD3pBcpz2qpssZol7UyMB4jyZmffgN10k1B83gGjwko5oUSH4ttSmbsVqe?=
+ =?us-ascii?Q?SrrG32G38kiRlLsG9gvbX97viivjpsWsRmWStLPKPHcU8d65lWBjFRzN0e8Q?=
+ =?us-ascii?Q?yo/XkwSMOULIR2VzS4bCR04n2EwyFZKGpbaB4ASGFCsZyOIpOroaaT4zs7Fq?=
+ =?us-ascii?Q?u1nnQWymzqGM7pHMwTC9yy0wRoAb06QFZg0AZkttxCOogupSwHlSWOdyN4gK?=
+ =?us-ascii?Q?zseaRoc9xBWK1SxNXDpq6zUWzKKrO4eDR/V28Uy90YxUhqsMma9t/MWaTjLI?=
+ =?us-ascii?Q?7GLry3ByQa9nNkTqHLumR7nXX9fteGMpLlreIWhm3hxpWJW4wawYnt9yos28?=
+ =?us-ascii?Q?klj1byGUsoiuMdayGojus4PVcPiuMnU=3D?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 411da8ff-fcc2-4bfb-29cd-08da421b224a
+X-MS-Exchange-CrossTenant-AuthSource: BLAPR10MB5138.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 May 2022 09:02:33.5213 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OhBxfQe7WQq1YLlr1K2OLDJEzEetoIAmPDjZ2dVJm8iJ+aC/IXXaDvrX+V8y/N3Mhvx/G1RsQk3XYjmYkBwy/w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR10MB5534
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.486, 18.0.874
+ definitions=2022-05-30_03:2022-05-27,
+ 2022-05-30 signatures=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
+ mlxscore=0 phishscore=0
+ suspectscore=0 mlxlogscore=971 bulkscore=0 spamscore=0 malwarescore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2204290000
+ definitions=main-2205300047
+X-Proofpoint-ORIG-GUID: JCT1J5N_MxsTihuPc3kRcZaJeiRXYx-8
+X-Proofpoint-GUID: JCT1J5N_MxsTihuPc3kRcZaJeiRXYx-8
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=darren.kenny@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -100,141 +162,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 May 2022 07:09:49 -0000
+X-List-Received-Date: Mon, 30 May 2022 09:02:49 -0000
 
+Hi Alec,
 
---ORbKx4B+R9P8SVPK
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+All of these look great, so:
 
-On Tue, May 10, 2022 at 10:55:52PM -0500, Glenn Washburn wrote:
-> On Mon, 09 May 2022 22:27:30 +0200
-> Josselin Poiret <dev@jpoiret.xyz> wrote:
->=20
-> > Hello everyone,
-> >=20
-> > Glenn Washburn <development@efficientek.com> writes:
-> >=20
-> > > I don't really like this, but it gets the job done and is a work-arou=
-nd
-> > > for a peculiarity of the LUKS2 backend. The cheat mount code for
-> > > cryptodisk does only calls scan() and not recover_key(). For LUKS1 sc=
-an
-> > > will return a grub_cryptodisk_t with log_sector_size set, but LUKS2
-> > > will not. This is because for LUKS1 the log_sector_size is constant
-> > > (LUKS1 also sets most of the other properties of the cryptodisk devic=
-e,
-> > > like crypto algorithm, because they are in the binary header). Howeve=
-r,
-> > > for LUKS2 the sector size (along with other properties) is in the json
-> > > header, which isn't getting parsed in scan().=20
-> > >
-> > > For single segment LUKS2 containers, scan() could get the sector size
-> > > from the json segment object. The LUKS2 spec says that normal LUKS2
-> > > devices are single segment[1], so this should work in the the cases t=
-he
-> > > care about (currently). scan() would not be able to fill in the other
-> > > properties, like crypto algorithm, because that depends on the keyslot
-> > > used, which needs key recovery to be determined. To avoid parsing the
-> > > json data twice, once in scan() and once in recover_key(), which shou=
-ld
-> > > be avoided, the parsed json object could be put in the grub_cryptodis=
-k_t
-> > > in scan(), and used and freed in recover_key(). We'd probably also wa=
-nt
-> > > to add a way for grub_cryptodisk_t objects to get cleaned up by the
-> > > backend using them, so that the json object could be freed even if
-> > > recover_key() is never called.
-> > >
-> > > I think the above is the real fix, a moderate amount more work, and n=
-ot
-> > > something I'd expect Pierre-Louis to take up. So if we're not going to
-> > > do this to get this functionality to work, we'll need a hack to get it
-> > > working. However, I'd prefer a different one.
-> > >
-> > > I've not tested this, but it seems to me that we can set the
-> > > log_sector_size field to GRUB_DISK_SECTOR_BITS _if_ it equals zero in
-> > > grub_cryptodisk_cheat_insert(). This limits the hack to only GRUB
-> > > host/user-space code.
-> >=20
-> > Regarding these last lines, it's also possible to directly ask dm for
-> > the actual sector size when cheatmounting, as well as the crypto
-> > algorithm, bypassing the whole issue of parsing the json and finding the
-> > right slot.  This is roughly what's done in patch 2 of [1], maybe this
-> > workaround would be more to your liking?
->=20
-> Hah! Yes, thanks for reminding me. I forgot I'd suggested this and its
-> a better approach than what I suggested above. And probably the one I'd
-> support, but I need to more thoroughly take a look at it.
->=20
-> > I've distributed this patch to several people that were having issues on
-> > GNU Guix and they've been happily using LUKS2 with GRUB with it.
->=20
-> Yes, this does work and too much of a hack as-is. Regardless, your
-> contribution is appreciated. I'd like to get your patch with the GRUB fs
-> tests merged. Do you want to make the changes I suggested and send a new
-> patch here? If not, at some point I'll probably make them myself and
-> submit it to the list.
->=20
-> > [1] https://lists.gnu.org/archive/html/grub-devel/2021-12/msg00079.html
-> > (20211211122945.6326-1-dev@jpoiret.xyz)
->=20
-> Glenn
+Reviewed-by: Darren Kenny <darren.kenny@oracle.com>
 
-I very much agree that we should land the test-patches regardless of
-what happens to the rest: they cover an important test gap.
+Thanks for looking at the Coverity issues,
 
-Other than that the patches look sane to me. The biggest question to me
-is which of the three patch series we want to include in the end:
+Darren.
 
-    - Yours has the extra benefit of added tests, but these can go in
-      independently.
-
-    - Josselin's patches [1] have the benefit that they try to derive a
-      "proper" sector size via device-mapper.
-
-    - My own patches [2] include two additional patches: one to strip
-      dashes of the UUID so that findfs is easier to use and the same
-      across LUKS and LUKS2. And one out-of-bounds copy of the UUID in
-      LUKS. Both are kind of orthogonal though. One more thing I like
-      better about this patch series is that it clearly discerns LUKS
-      and LUKS2 devices.
-
-So ultimately it feels like all of the patch series have their own
-advantages, but they should be combinable. The tests and my own
-orthogonal patches can be split out. And if we combined the approach in
-Josselin's patches to use DM to get the sector size with a proper
-conceptual split of LUKS and LUKS2 as in my own patches then I'd be more
-than happy.
-
-I may very well be biased here though given that one of the patch series
-is my own.
-
-Patrick
-
-[1]: <20220520182039.21654-1-dev@jpoiret.xyz>
-[2]: <cover.1590840835.git.ps@pks.im>
-
---ORbKx4B+R9P8SVPK
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmKTHDEACgkQVbJhu7ck
-PpRHJA//ZLQPd7RwP+pCJiTLDbgtBBYhtqO9wTQg0Wvsac3bDB3VQlYvWC/+iS66
-SoaC1zVSMIF7QJcjDRkjExenEDTyBDIhJgcL2gjPDRKLfCjM8Gmt8BlwrksjUrU5
-4nmnkzG3Tstrubz4z3yjEeh34cAFG9Neem1Gl9C8GfCiqnOi2okVcNCItQLoLAGf
-b0JbGT/6VjZuOYzvJ0ATQQp/ReGULoCCcNTNwcqJfMifWFLSVYsYvpBA1RAV63UY
-TAEu6XatSJp8eN3/6apCYfO5Fh+/LrTNDtZUBL95L3iToiBC+/N8c01kO9kUncXO
-my8JjDwm82g666nKiGfHjaokFEZAdZq6Ustk4M02lINuYn6iPlAvoHETcLtOPZWC
-STweZkyAaSuNl+MTiU69oam6XgWMG8B9waMbDuUWzAL8E6lblULeUgTD1aMwa2QA
-C2+RF7M+7iQykMor+rdWBmNPoObi2+HPulo0jIzkio7MNkNsKL7FEsTH/gaPSmAH
-YPAP5R9xQDV3uQG77J/3XTTjzSUpzBc6j4UKlhs7cqJnVt3sjtJ0XVeAlNxtHhIT
-fCqI1uXQTesXfcvvV8kpbF9JivT8sm0t+CRd8nWjg9tYbL4rxDWwjGq42q2FL4UO
-HAWsD6sYFr8ieVm1P1aSkW+HiwtRvhCi8TgmSKmcdLcliOHyWT8=
-=vlH1
------END PGP SIGNATURE-----
-
---ORbKx4B+R9P8SVPK--
+On Thursday, 2022-05-26 at 15:29:46 -04, Alec Brown wrote:
+> Coverity identified several untrusted loop bounds and untrusted allocation size
+> bugs in grub-core/loader/i386/bsdXX.c and grub-core/loader/multiboot_elfXX.c.
+> Upon review of these bugs, I found that specific checks weren't being made to
+> various elf header values based on the elf manual page. The first four patches
+> in this patch series address the coverity bugs, as well as adds functions to
+> check for the correct elf header values. The last two patches adds fixes to 
+> previous work done in util/grub-module-verifierXX.c that also relates to making
+> checks of elf header values. 
+>
+> The Coverity bugs being addressed are:
+> CID 314018
+> CID 314030
+> CID 314031
+> CID 314039
+>
+> Alec Brown (6):
+>       grub-core/loader/i386/bsdXX.c: Avoid downcasting (char *) to (Elf_Shdr *)
+>       elf: Validate number of elf section header table entries
+>       elf: Validate elf section header table index for section name string table
+>       elf: Validate number of elf program header table entries
+>       util/grub-module-verifierXX.c: Add e_shoff check in get_shdr()
+>       util/grub-module-verifierXX.c: Changed get_shnum() return type
+>
+>  grub-core/kern/elf.c               |  18 ++++++++++++++++++
+>  grub-core/kern/elfXX.c             | 101 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+>  grub-core/loader/i386/bsdXX.c      | 142 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---------------------------------------------------------
+>  grub-core/loader/multiboot_elfxx.c |  79 ++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------------
+>  include/grub/elf.h                 |  23 +++++++++++++++++++++++
+>  util/grub-module-verifierXX.c      |  13 +++++++++----
+>  6 files changed, 290 insertions(+), 86 deletions(-)
 
