@@ -1,76 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nvhoW-0002N2-7R
-	for mharc-grub-devel@gnu.org; Mon, 30 May 2022 12:00:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37096)
+	id 1nvhoa-0002PL-P2
+	for mharc-grub-devel@gnu.org; Mon, 30 May 2022 12:00:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37088)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nvhoQ-0002Kf-2N
- for grub-devel@gnu.org; Mon, 30 May 2022 12:00:10 -0400
-Received: from out4-smtp.messagingengine.com ([66.111.4.28]:47463)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nvhoK-0005qB-2X
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nvhoP-0002KK-LN
  for grub-devel@gnu.org; Mon, 30 May 2022 12:00:09 -0400
-Received: from compute5.internal (compute5.nyi.internal [10.202.2.45])
- by mailout.nyi.internal (Postfix) with ESMTP id 736985C01D6;
+Received: from out4-smtp.messagingengine.com ([66.111.4.28]:52783)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1nvhoJ-0005r1-Ky
+ for grub-devel@gnu.org; Mon, 30 May 2022 12:00:09 -0400
+Received: from compute2.internal (compute2.nyi.internal [10.202.2.46])
+ by mailout.nyi.internal (Postfix) with ESMTP id D5F0D5C01E0;
  Mon, 30 May 2022 12:00:01 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute5.internal (MEProxy); Mon, 30 May 2022 12:00:01 -0400
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute2.internal (MEProxy); Mon, 30 May 2022 12:00:01 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
- :content-type:date:date:from:from:in-reply-to:message-id
- :mime-version:reply-to:sender:subject:subject:to:to; s=fm1; t=
- 1653926401; x=1654012801; bh=sJhbFV/tYifgP9gVZLVKmQ7te2YDRTWTioy
- 2wHe0mA4=; b=U0J9FP5J/gKw4NXHv6flryqbBrn5rlyjW7S/O/Q3a6m7eJmHLq4
- 9tNymnBEee8NB6vAcJCuDOLEWYEXd4GVjUYqkQVqIzatUy0Ch+TgAmAiwFEPnT8z
- Mnoct/wQeAIisOTCZjUvFHU3810WB0xe5ePECp8EckIrA1tuZr/m8M8Hk3GL8QBX
- FT4qTYqNTURh+XLBrdqdkXpt7mIfhcQmQO+nrD3DEfindcYPyJbVTMgHwtBUkigP
- xqb/CdgEw7jBVWGR0PGeE1l57vw3lESTDCD1BJoe/cfBkQK5PkOxipszP8nINHQJ
- rvfV6Sw6E+tiJUHpO6DYgL9psoy233JGk3g==
+ :content-type:date:date:from:from:in-reply-to:in-reply-to
+ :message-id:mime-version:references:reply-to:sender:subject
+ :subject:to:to; s=fm1; t=1653926401; x=1654012801; bh=Ku9kc64adW
+ ymmcE8vjCPZhixf1ZX/CgYbxRDhQeT4wA=; b=ehDiH+iqCavnHQBebDKqaeTUX6
+ JIXJrH/EY2OrtlCYsSO+/GhfjYZPPqQtqiJqlhyoZbRAbTxmwKtrfZBuBm+1p5Wz
+ WNmHuah47bDis9GAYfA/3PyLyMx+iXByUnVFu0VdSM4+Ksq6OekoBBmkYoAmD02a
+ k/pz1MVd3BswMoPI8DE7ZXt8s9ntzhQ8myAzCPeZwjbdjw6XO44Xf5ai480h2IbX
+ wITkqk6nJrpsXB9oiYDLI5uPexR4qALIg1IqB7uA70SCgDGfnUPHNMts4yV9NtDb
+ Su+LC+xKJ9XL/cPkiPhG1VpEKbkaMXzLwuzXBN0Rwntxcnvooxs7py/591HQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
- :feedback-id:from:from:in-reply-to:message-id:mime-version
- :reply-to:sender:subject:subject:to:to:x-me-proxy:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1653926401; x=
- 1654012801; bh=sJhbFV/tYifgP9gVZLVKmQ7te2YDRTWTioy2wHe0mA4=; b=U
- Ef78yHCiEGUdMJvJGzxsclTbkEcDIlyExvxOuoCj27qXCQLqrbZgF/5tO/GVldAl
- 00Wk+GCG3Gd3kRIXKO3SXXzC9U03sPlqyPvbmZXBIsO5Ev4hQQVvlJnEqJvRTXRk
- D1U9xKWMNQwn+iFyGnXBHOiF+ZaVbrN14Fx7cVgoTUXFLBl0MDTcb6hW4X0Bsm4t
- eSbmTkME9PJA7uiJIkwa4wxZy6HD13cKyCCUqPx6tlN/OwUAe1we3BFBCMdayol7
- Sg0SoRDC+0p5hG/chwoDI47p7bqXIpM67TdkY7LwrlMlY0fPwgdGkO8Sh6SwTKLg
- eYufp6XAg1M7fXDFdrqMg==
-X-ME-Sender: <xms:AeqUYrFxWhRnyvZVWzZwPc2ggHl2pddW-GcxBObT5dYEHtlm7BIbsA>
- <xme:AeqUYoWKyYF3ewsjx6PAFS-Ei91JYYPqsIiPeR48CTS4ikuHrUu4z-S49umcK94ZY
- Fopf4M9EezqP-dQdg>
-X-ME-Received: <xmr:AeqUYtLQP1VDAYiYAJsTqgxWcQmhL06pgYeooFHRqjJC-8KEE4A7e2IPAqzJPCaGEWCHXwgWpiYOP3EEpu3WSTlzquBZlO63XNUHOGDmth3ycHt-lbwfOg>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrkeeigdeludcutefuodetggdotefrodftvf
+ :feedback-id:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:sender:subject:subject:to:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm1; t=1653926401; x=1654012801; bh=Ku9kc64adWymmcE8vjCPZhixf1ZX
+ /CgYbxRDhQeT4wA=; b=zB0VkCu23I6jjiYm8siAO+5zd3KkaU4H8hNq6B4E3ytB
+ wZlGeJTsimACpxe5xEd7BT7cZ9r02JKMH8jWXcqBBvh1NTkdJ57TFj0FFPZPT4pO
+ ClBO4U8Kn+nVcKkjscHWQlv8WjkwRrDhzGy0bBhHaihhUKT6T+z1KIKqXRbH/3S1
+ QxB36nnOta2RSg1f4cCVyKUNSMc89JNOnbjVsstWI76V4lx+0IqiO0htYKS2ROaF
+ oJYfsfZmWDoxElQAXE+chty1osZV3obiQFkLYXntfYNTj1cEbzzBoh040M1wWQdw
+ alQgETfisJc7uXFhBHD4XLmEfK3wRzjCI+F/JP3yZQ==
+X-ME-Sender: <xms:AeqUYhl6PQLb62rACTSHocSC6CQisLzCjhGGDvazHoHrHHVnP-m1Qg>
+ <xme:AeqUYs2O4bSy0LUk2C4iFBCtm2hWrgKIXuJVDdn08DRuOeDAcxQuxuQf8Q0SXJPIL
+ J6btvmnbTJ8foKZ5A>
+X-ME-Received: <xmr:AeqUYnpTsgz18RuEafawAR-4TW9KXfXkpXhYk-K41lzFTztMhSqyBOMYx2Yh7jG882eGkzvKY9-SBf4X8D2VfsuzYP8JPyIyVphqNBbAZA1GQWlKn-BdJA>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrkeeigdelvdcutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvvefukfggtggusehgtderredttddvnecuhfhrohhmpefrrghtrhhitghk
- ucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrhhnpe
- dvfeejudduffefgfduueeuueeigfdvtdeijedufeegjeeugeeihefgteefueffheenucff
- ohhmrghinhepihgvthhfrdhorhhgnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrg
- hmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:AeqUYpEBRIR0YeooF3L34ExgTYvJZjaVwAqzNGB3djDr1n_9f2tK1Q>
- <xmx:AeqUYhW1TNbLx-gGrklki0bFK3I0zlT3y8rrftJDhycNtRGkojrWGw>
- <xmx:AeqUYkOUnM8NhWG85hkvkOHVg3eO8qbkx1GN0aMYSZFcgO28mnayZw>
- <xmx:AeqUYgdOCa4Hjca28hv4PlhYXT2HhBuqH9ljhunKazrRM3tUxJQvUA>
+ fjughrpeffhffvvefukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
+ hnpeehgeeghfeileeuvedufffgveegkeefieettdejgeeghedtjeehtdfgfeetheelueen
+ ucffohhmrghinhepihgvthhfrdhorhhgnecuvehluhhsthgvrhfuihiivgeptdenucfrrg
+ hrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
+X-ME-Proxy: <xmx:AeqUYhmTSKTVJh18OVYU3ksHJSlVbv6abc9kRfWfWLeK1W9jnV0MMA>
+ <xmx:AeqUYv3bXqwxmZiFXQFes1DB6QBmNrN9beuuILzejiDdYc7paucJaw>
+ <xmx:AeqUYguVK1LwO5J4w3v1CygqNOtZyW72wLXh4QsqlUJ-BN0nwZ5cEA>
+ <xmx:AeqUYo-IqyV1A_yG_GWOPbI0Tc2a74u8tiME_2ZE61ZIHZnxjFFWHQ>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
  30 May 2022 12:00:00 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 7c73b020
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 11ab4027
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Mon, 30 May 2022 15:59:56 +0000 (UTC)
-Date: Mon, 30 May 2022 18:00:56 +0200
+ Mon, 30 May 2022 16:00:00 +0000 (UTC)
+Date: Mon, 30 May 2022 18:01:01 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 0/2] luks2: Fix decoding of digests and salts with escaped
- chars
-Message-ID: <cover.1653926123.git.ps@pks.im>
+Subject: [PATCH v3 1/2] json: Add function to unescape JSON-encoded strings
+Message-ID: <3055f9f2fb2e2b418c037a4a3c1059b05f8b2701.1653926123.git.ps@pks.im>
+References: <cover.1653926123.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="l1yRPcuEMfMBqj5g"
+ protocol="application/pgp-signature"; boundary="hxcT2NXnbbLSn9Vp"
 Content-Disposition: inline
+In-Reply-To: <cover.1653926123.git.ps@pks.im>
 Received-SPF: pass client-ip=66.111.4.28; envelope-from=ps@pks.im;
  helo=out4-smtp.messagingengine.com
 X-Spam_score_int: -27
@@ -93,184 +94,186 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 May 2022 16:00:11 -0000
+X-List-Received-Date: Mon, 30 May 2022 16:00:10 -0000
 
 
---l1yRPcuEMfMBqj5g
+--hxcT2NXnbbLSn9Vp
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+JSON strings require certain characters to be encoded, either by using a
+single reverse solidus character "\" for a set of popular characters, or
+by using a Unicode representation of "\uXXXXX". The jsmn library doesn't
+handle unescaping for us, so we must implement this functionality for
+ourselves.
 
-this is the third version of my patch series which fixes decoding of
-digests and salts in LUKS2 headers in case they happen to contain
-escaped characters. While modern cryptsetup versions in fact don't
-escape any characters part of the Base64 alphabet, old versions of
-cryptsetup did this until v2.0.2.
+Add a new function `grub_json_unescape ()` that takes a potentially
+escaped JSON string as input and returns a new unescaped string.
 
-Changes compared to v2:
-
-    - I've split out the logic to unescape JSON-escaped strings into a
-      new `grub_json_unescape ()` function. This function now provides
-      full support for unescaping as specified in the JSON standard.
-
-    - I've converted the errors returned by `luks2_base64_decode ()` to
-      use `grub_error ()` to provide more context. Note though that I
-      haven't yet started to use `grub_error_push ()` as Glenn proposes:
-      as he said, that's a more general refactoring and I thus feel like
-      it should be part of a different patch series.
-
-    - I've done my research and finally found out why this was only
-      happening on Ubuntu 18.04, which uses cryptsetup v2.0.2, and
-      documented this in the commit message.
-
-Patrick
-
-Patrick Steinhardt (2):
-  json: Add function to unescape JSON-encoded strings
-  luks2: Fix decoding of digests and salts with escaped chars
-
- grub-core/disk/luks2.c    | 28 +++++++++--
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
+---
  grub-core/lib/json/json.c | 98 +++++++++++++++++++++++++++++++++++++++
  grub-core/lib/json/json.h | 12 +++++
- 3 files changed, 134 insertions(+), 4 deletions(-)
+ 2 files changed, 110 insertions(+)
 
-Range-diff against v2:
--:  --------- > 1:  3055f9f2f json: Add function to unescape JSON-encoded s=
-trings
-1:  b5a9fcdb5 ! 2:  69424b2d1 luks2: Fix decoding of digests and salts with=
- escaped chars
-    @@ Commit message
-    =20
-         As it turns out, the root cause is that json-c, which is used by
-         cryptsetup to read and write the JSON header, will escape some
-    -    characters by prepending a backslash when writing JSON strings. Mo=
-st
-    -    importantly, this also includes the forward slash, which is part o=
-f the
-    -    Base64 alphabet and which may optionally be escaped. Because GRUB
-    -    doesn't know to unescape such characters, decoding this string will
-    -    rightfully fail.
-    +    characters by prepending a backslash when writing JSON strings by
-    +    default. Most importantly, json-c also escapes the forward slash, =
-which
-    +    is part of the Base64 alphabet. Because GRUB doesn't know to unesc=
-ape
-    +    such characters, decoding this string will rightfully fail.
-    =20
-    -    Fix the issue by stripping the escape character for forward slashe=
-s.
-    -    There is no need to do so for any other escaped character given th=
-at
-    -    valid Base64 does not contain anything else.
-    +    Interestingly, this issue has until now only been reported by user=
-s of
-    +    Ubuntu 18.04. And a bit of digging in fact reveals that cryptsetup=
- has
-    +    changed the logic in a054206d (Suppress useless slash escaping in =
-json
-    +    lib, 2018-04-20), which has been released with cryptsetup v2.0.3. =
-Ubuntu
-    +    18.04 is still shipping with cryptsetup v2.0.2 though, which expla=
-ins
-    +    why this is not a more frequent issue.
-    +
-    +    Fix the issue by using our new `grub_json_unescape ()` helper func=
-tion
-    +    that handles unescaping for us.
-    =20
-         Reported-by: Afdal
-         Signed-off-by: Patrick Steinhardt <ps@pks.im>
-    =20
-      ## grub-core/disk/luks2.c ##
-    -@@ grub-core/disk/luks2.c: luks2_scan (grub_disk_t disk, const char *c=
-heck_uuid, int check_boot)
-    +@@ grub-core/disk/luks2.c: luks2_scan (grub_disk_t disk, grub_cryptomo=
-unt_args_t cargs)
-        return cryptodisk;
-      }
-     =20
-     +static grub_err_t
-    -+luks2_base64_decode (const char *in, size_t inlen, grub_uint8_t *deco=
-ded, size_t *decodedlen)
-    ++luks2_base64_decode (const char *in, size_t inlen, grub_uint8_t *deco=
-ded, idx_t *decodedlen)
-     +{
-    ++  size_t unescaped_len;
-     +  char *unescaped;
-     +  bool successful;
-    -+  size_t i, j;
-     +
-    -+  unescaped =3D grub_malloc (inlen);
-    -+  if (!unescaped)
-    -+    return GRUB_ERR_OUT_OF_MEMORY;
-    ++  if (grub_json_unescape (&unescaped, &unescaped_len, in, inlen) !=3D=
- GRUB_ERR_NONE)
-    ++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not unescape Bas=
-e64 string");
-     +
-    -+  grub_memmove (unescaped, in, inlen);
-    -+
-    -+  /*
-    -+   * Characters in JSON strings may be escaped, either via their six-=
-character
-    -+   * "\uXXXX" representation or (at least for a subset of characters)=
- via a
-    -+   * single backslash. In context of the Base64-encoded string we exp=
-ect here,
-    -+   * the only character that gets escaped by cryptsetup is the forwar=
-d slash.
-    -+   * So while incomplete, we only strip away the escape character if =
-we see
-    -+   * '\/' in the input.
-    -+   *
-    -+   * See https://datatracker.ietf.org/doc/html/rfc8259#section-7 for =
-more
-    -+   * information on escaping in JSON.
-    -+   */
-    -+  for (i =3D j =3D 0; i < inlen; i++) {
-    -+    if (i + 1 < inlen && unescaped[i] =3D=3D '\\' && unescaped[i + 1]=
- =3D=3D '/')
-    -+      continue;
-    -+    unescaped[j++] =3D unescaped[i];
-    -+  }
-    -+
-    -+  successful =3D base64_decode (unescaped, j, (char *)decoded, decode=
-dlen);
-    ++  successful =3D base64_decode (unescaped, unescaped_len, (char *)dec=
-oded, decodedlen);
-     +  grub_free (unescaped);
-     +  if (!successful)
-    -+    return GRUB_ERR_BAD_ARGUMENT;
-    ++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not decode Base6=
-4 string");
-     +
-     +  return GRUB_ERR_NONE;
-     +}
+diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
+index 1c20c75ea..3e5e25f79 100644
+--- a/grub-core/lib/json/json.c
++++ b/grub-core/lib/json/json.c
+@@ -262,3 +262,101 @@ grub_json_getint64 (grub_int64_t *out, const grub_jso=
+n_t *parent, const char *ke
+=20
+   return GRUB_ERR_NONE;
+ }
++
++grub_err_t
++grub_json_unescape (char **out, size_t *outlen, const char *in, size_t inl=
+en)
++{
++  grub_err_t ret =3D GRUB_ERR_NONE;
++  size_t inpos, resultpos;
++  char *result;
++
++  result =3D grub_calloc (1, inlen + 1);
++
++  for (inpos =3D resultpos =3D 0; inpos < inlen; inpos++)
++    {
++      if (in[inpos] =3D=3D '\\')
++	{
++	  inpos++;
++	  if (inpos >=3D inlen)
++	    {
++	      ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "Expected escaped charac=
+ter");
++	      goto err;
++	    }
++
++	  switch (in[inpos])
++	    {
++	      case '"':
++		result[resultpos++] =3D '"'; break;
++	      case '/':
++		result[resultpos++] =3D '/'; break;
++	      case '\\':
++		result[resultpos++] =3D '\\'; break;
++	      case 'b':
++		result[resultpos++] =3D '\b'; break;
++	      case 'f':
++		result[resultpos++] =3D '\f'; break;
++	      case 'r':
++		result[resultpos++] =3D '\r'; break;
++	      case 'n':
++		result[resultpos++] =3D '\n'; break;
++	      case 't':
++		result[resultpos++] =3D '\t'; break;
++	      case 'u':
++		{
++		  unsigned char values[4] =3D {0};
++		  int i;
++
++		  inpos++;
++		  if (inpos + ARRAY_SIZE(values) > inlen)
++		    {
++		      ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "Unicode sequence too s=
+hort");
++		      goto err;
++		    }
++
++		  for (i =3D 0; i < 4; i++)
++		    {
++		      char c =3D in[inpos++];
++
++		      if (c >=3D '0' && c <=3D '9')
++			values[i] =3D c - '0';
++		      else if (c >=3D 'A' && c <=3D 'F')
++			values[i] =3D c - 'A' + 10;
++		      else if (c >=3D 'a' && c <=3D 'f')
++			values[i] =3D c - 'a' + 10;
++		      else
++			{
++			  ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT,
++					    "Unicode sequence with invalid character '%c'", c);
++			  goto err;
++			}
++		    }
++
++		  if (values[0] !=3D 0 || values[1] !=3D 0)
++		    result[resultpos++] =3D values[0] << 4 | values[1];
++		  result[resultpos++] =3D values[2] << 4 | values[3];
++
++		  /* Offset the increment that's coming in via the loop increment. */
++		  inpos--;
++
++		  break;
++		}
++	      default:
++		ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "Unrecognized escaped charact=
+er '%c'", in[inpos]);
++		goto err;
++	    }
++	}
++      else
++	{
++	  result[resultpos++] =3D in[inpos];
++	}
++    }
++
++  *out =3D result;
++  *outlen =3D resultpos;
++
++err:
++  if (ret !=3D GRUB_ERR_NONE)
++    grub_free (result);
++
++  return GRUB_ERR_NONE;
++}
+diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
+index 4ea2a22d8..37a5a5f57 100644
+--- a/grub-core/lib/json/json.h
++++ b/grub-core/lib/json/json.h
+@@ -125,4 +125,16 @@ extern grub_err_t EXPORT_FUNC(grub_json_getint64) (gru=
+b_int64_t *out,
+ 						   const grub_json_t *parent,
+ 						   const char *key);
+=20
++/*
++ * Unescape escaped characters and Unicode sequences in the
++ * given JSON-encoded string. Returns a newly allocated string
++ * passed back via the `out` parameter that has a length of
++ * `*outlen`.
++ *
++ * See https://datatracker.ietf.org/doc/html/rfc8259#section-7 for more
++ * information on escaping in JSON.
++ */
++extern grub_err_t EXPORT_FUNC(grub_json_unescape) (char **out, size_t *out=
+len,
++						   const char *in, size_t inlen);
++
+ #endif
 --=20
 2.36.1
 
 
---l1yRPcuEMfMBqj5g
+--hxcT2NXnbbLSn9Vp
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmKU6jgACgkQVbJhu7ck
-PpTM2w/9FiED2FrYvqugOaHDGDOokwaZAgnUmIAxCIy86e+5icdl+Zdk3OmxjHei
-PvjQIf0lreMS741S9QUerL+sYKwHt8dQ5lLcd/unIXQh+7bP96vbjhk6JV9UcI1S
-IYYfW6Smj0soGmVTkso/BJ07G6eGonU97ugIGOMzKFmnQmEHSAmKKfDUmg7DFehC
-iUJMA2Ajp0I+LkfRj22+oqja3My7/NzIao9HVUao9jajKCcawPeLH/xtoeys0+Aa
-P2ZUP5BobHQNd5YGcMf4ROS5TPEG/jacLFHBeJw7ZRF5TJ6dGaKo7lZ0ZzKiIatR
-yIBY72PvEVR5x4uLiX573YAM6CAAUnRfTBZERFL2YlMjK2DTZHlrMhmo95HXLcMr
-nqlTVLVJWeJKtvrQDuYSi8sIunZqg4Ieu/OY7Ba7BuDYrGtt6zKvzAFoa4zOivIk
-c8+CUJGxp5aYlGo8L6JICxKPEW6bJTzo283wM1FsnyGfwi9douuBZCqPodzEu/iK
-Xx4AAnxnyHCe1I8jygGXL9A3aRcd4+yGv5OSXe9+7CkkH1d5griH29he3eTCOmVr
-clw6MWSgwegOlKh2K7YTA6yyS5VDcln8OrOr1iy6GJycKVr7NLXdaGKuJc1lwuau
-OzGeZJlf+QSfTHmVrfl2VRi+4KG3LbT6x74l6KTKvtjSz/nN2mg=
-=ws2M
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmKU6jwACgkQVbJhu7ck
+PpSttg//VtYRzeXCaGB8x9KTrXtLpfwl0e1LQxrCJRn08UtP+mNFzk86g/H6TndI
+x3D0CUtJeNltJys1sWFTIfrgqCgsXlAQv7tKC+Gb06/VKFCwe7DvQd+tDd6I2Sb7
+bBTL+DDJir5aFpyhAoBE1hxPaITJBOIYuvg/L39lbJv+AF9+3p3QP1pTjHihAbC2
+9RfjPuOGkHOhcTu7wGpoKUAobRLVyx5YFmajhr8ktl1Y7H1gKK6cnce9RQ1L5O81
+O+GKe9hqgnnkWL+ZoEl1X1yWyQzQykMtEqqUKaBpLd4Qm4E8JHawYzAOdDEKkoyp
+oI/XE6dHsX1DTAm4GhpBjdCoTVfC/p3qJjqKMzTIRx5d59ceLWwY9GNcy/V3SJs8
+lUpmCoW6yB2RaQSiRC1/HpKjqqA2+2ktI2gsgC+7b1Buga/McXK/gTL5Nj356D5o
+E45e63uXlk0iPgolC/GYHHqTAa0LsPGDHKHZZxPafD4UOcXE/vdji8OU9DUvO7J7
+ImHa1ABDkzP3LMiGB+bZ5g6jHd5kAyxhW87iH+d3yn1KiJapI7aQveT3QcJLxArn
+h9Adg9cGIEQAPpFtsHhGBTwAH8EZuQapFoi82pP5iGqpwpBWeFhjff3uMT8ruCxI
+oYK+fUefKtJ/NlvCrSu/FBFn5tVVCVLIZKtDbcMkrSqJ0HSffHo=
+=5IfP
 -----END PGP SIGNATURE-----
 
---l1yRPcuEMfMBqj5g--
+--hxcT2NXnbbLSn9Vp--
 
