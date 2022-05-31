@@ -1,62 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nvzN3-0005DI-TT
-	for mharc-grub-devel@gnu.org; Tue, 31 May 2022 06:45:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46770)
+	id 1nvzN7-0005H1-E6
+	for mharc-grub-devel@gnu.org; Tue, 31 May 2022 06:45:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46816)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1nvzN2-0005Aw-IL
- for grub-devel@gnu.org; Tue, 31 May 2022 06:45:04 -0400
-Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530]:45851)
+ id 1nvzN6-0005Fj-BC
+ for grub-devel@gnu.org; Tue, 31 May 2022 06:45:08 -0400
+Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f]:38523)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1nvzN0-0004lX-Fo
- for grub-devel@gnu.org; Tue, 31 May 2022 06:45:04 -0400
-Received: by mail-pg1-x530.google.com with SMTP id a63so6289396pge.12
- for <grub-devel@gnu.org>; Tue, 31 May 2022 03:45:01 -0700 (PDT)
+ id 1nvzN4-0004nG-7e
+ for grub-devel@gnu.org; Tue, 31 May 2022 06:45:08 -0400
+Received: by mail-pg1-x52f.google.com with SMTP id 137so12466965pgb.5
+ for <grub-devel@gnu.org>; Tue, 31 May 2022 03:45:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=ux9bGhgJfdLen8tq5SNd1NzyAIua3aNjpI+pStzgoMQ=;
- b=e7Dv5v7RTP0a0bHlNlmpeT2gRA5nK+eMeAy1JWJes6b59gR5fubsrgoE1cKOxD4Bz/
- 9v5ntepKNdSX0VUG0uaYsVQtCsgsqQWYxu6U9OcPreOmUANZJ4PtyCgiEqgdFrfllyPT
- kt0YrUuwoHCB/2O/a3SvvRRqIe3YF3M1eeubVnFdnlUKGHWTMaipV+7t+COzGu7sanvj
- qqlEJBLYGYf2Y7uS410eRRozf0k2soNsIjO2W0KPkTvES5RmnH3TVopl+UD4E4YbJYvz
- bMoRLPQ9HMvmZT+o7bry+MI38gir158RAOdKhba/7NbWIMlDFRKFBmLLDGKtwVbi5C58
- f9bA==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=Cj8BabaRh1LFcnRqOIUVj0wCpOXHoeY10f9EX8mqIsc=;
+ b=BZ/ASyNmTBdbc9e+kYVpc7oDennNlMcQ5pe4rzJggVjqX4iQhmQsJfZ+AZugwLvGRN
+ K5oC/4Xz7sIqU8qfaLlTNx9g0W/TA1CWFUKQgRYcaajW5DYMC0XFTMahlF/cZlgIpG5J
+ tNLqxh935Ar74vqJwbQ95eD8Emv0dCh4GPKQoKPdN7Szfc4jZvXlDE20sQAUb/LlNfW6
+ MidBYLFwAsVti1i/vIYWTGS13uMwU9vY9SyfSRVJO84TE7EZlhY1Zutc7iqmZfbZKB34
+ xh4b2/7FSTjNibaM5P7dOquGR1aH4erbnMjZVFIjPd67coISjer9ZqzD2A30CBEPkK8A
+ dVVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=ux9bGhgJfdLen8tq5SNd1NzyAIua3aNjpI+pStzgoMQ=;
- b=E7NgfLLccrpxJ5ePbrnO3DQGIkBcBtPtNrt8tdq85AxwCZL1NkccjFqRlgyBS63ljn
- Pvx0KA0UBX1T9t9d7DgPVqwwlBsMHTuYKh5dMIxc6JOPgeYjCbtl9Z+0OMnfUX5e01YO
- K+v/hBMF50ONpPxc3DMBf57W2822hIyalf9RkNpdR+u16QSTe9itHG/h+D0DdYAoYDKp
- CPhsNNhocYV5SkkwX619Ocx02Pua3eGaQCq2n7gArthHC7pV/oUX+JDPQ+bzoEqireRJ
- PEfJuL4VrF6AvjKwZtb4XLG7nyv5qeWYpyzmAC5hW50uf9gNisX5OU8WnFLTuhdnj7Hy
- ENjw==
-X-Gm-Message-State: AOAM533SRLRferX+xp5FKLJGHrid8PAOjCJ5q2ihpTgxl6ky1vwBX+ws
- ssHToM5j2peVboPLHKMf9euezUHSOOc=
-X-Google-Smtp-Source: ABdhPJwrHZc9dzOeYVl7FjO0YDVq21oU2kE9MvxVFsbBXEyPOSGRoiKG9fDI5GfBqWJtX6TtHPTKTg==
-X-Received: by 2002:a63:2c8a:0:b0:3fa:6b31:5918 with SMTP id
- s132-20020a632c8a000000b003fa6b315918mr33966108pgs.485.1653993900829; 
- Tue, 31 May 2022 03:45:00 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=Cj8BabaRh1LFcnRqOIUVj0wCpOXHoeY10f9EX8mqIsc=;
+ b=KJ5SrbjUuxxLsEoHD7+p30yll2U7v3C1WuvxGyWc9SYfTAYlRbphYIkk6INdmBBeFD
+ +035PA81EwDRW5ton+CZC24+vPm1aB0Wen50on9DToAerCDSCUbjtl9OOO9dopPo188g
+ koItz1vkcWQm3hfcbf773M6pXTiaZDpD4agAwZ9XBEaYC9oqGdsziLekowNXTQX8vdSm
+ af9bBKU82nDeoHnWKpQq8JMWy3RLZfwhEFBKG0JbdgVRGwE9PpEwTWjDEjfp/dR5cggI
+ zqC0O+tqKuNrC0SRFNzzGaYhACCqtSTjDkFwXGhhPEX8haZthFGtgCw9KaDc24cWtF1e
+ 6M1g==
+X-Gm-Message-State: AOAM532wE3tGOC/YB9RXPa8XEMKikOppzHmcpHm9HYtfdYZmpAd5Foj6
+ mjQU1NS/iO2LL4erj85TYJk8BC4lC8E=
+X-Google-Smtp-Source: ABdhPJy61Xc0GRyg24HSjTwccPoVleS/5HoQC3zybICXUg56eP5w8t9+zQ2dr988PDHdlBDleUvdSw==
+X-Received: by 2002:a63:1a55:0:b0:3fc:675:c643 with SMTP id
+ a21-20020a631a55000000b003fc0675c643mr9161311pgm.230.1653993904865; 
+ Tue, 31 May 2022 03:45:04 -0700 (PDT)
 Received: from localhost.localdomain
  (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- g2-20020aa796a2000000b00518764d09cdsm10406568pfk.164.2022.05.31.03.44.59
+ g2-20020aa796a2000000b00518764d09cdsm10406568pfk.164.2022.05.31.03.45.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 31 May 2022 03:45:00 -0700 (PDT)
+ Tue, 31 May 2022 03:45:04 -0700 (PDT)
 From: Zhang Boyang <zhangboyang.id@gmail.com>
 To: grub-devel@gnu.org
 Cc: Zhang Boyang <zhangboyang.id@gmail.com>
-Subject: [PATCH 1/2] font: Add font scaling feature to grub_font_draw_glyph()
-Date: Tue, 31 May 2022 18:44:49 +0800
-Message-Id: <20220531104450.427508-1-zhangboyang.id@gmail.com>
+Subject: [PATCH 2/2] term/gfxterm: Preliminary HiDPI support
+Date: Tue, 31 May 2022 18:44:50 +0800
+Message-Id: <20220531104450.427508-2-zhangboyang.id@gmail.com>
 X-Mailer: git-send-email 2.30.2
+In-Reply-To: <20220531104450.427508-1-zhangboyang.id@gmail.com>
+References: <20220531104450.427508-1-zhangboyang.id@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pg1-x530.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pg1-x52f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -76,159 +78,171 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 May 2022 10:45:05 -0000
+X-List-Received-Date: Tue, 31 May 2022 10:45:09 -0000
 
-This patch adds an argument 'scale' to grub_font_draw_glyph(). If
-scale > 1, then the function will scale the bitmap of the drawing glyph
-on the fly, and draw the scaled glyph. The scaled bitmap is placed in a
-local static buffer, so it will not affect the glyph or font itself.
+Currently GRUB's default font is too small to see on a HiDPI monitor.
+This patch adds preliminary HiDPI support to gfxterm. If default font
+and a HiDPI monitor are both detected, it will scale the font size on
+the fly.
 
 Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
 ---
- grub-core/commands/videotest.c |  4 +--
- grub-core/font/font.c          | 54 ++++++++++++++++++++++++++++++----
- grub-core/gfxmenu/font.c       |  2 +-
- grub-core/term/gfxterm.c       |  2 +-
- include/grub/font.h            |  3 +-
- 5 files changed, 55 insertions(+), 10 deletions(-)
+ grub-core/term/gfxterm.c | 55 +++++++++++++++++++++++++---------------
+ 1 file changed, 35 insertions(+), 20 deletions(-)
 
-diff --git a/grub-core/commands/videotest.c b/grub-core/commands/videotest.c
-index ac145afc2..d95ee411d 100644
---- a/grub-core/commands/videotest.c
-+++ b/grub-core/commands/videotest.c
-@@ -87,7 +87,7 @@ grub_cmd_videotest (grub_command_t cmd __attribute__ ((unused)),
-       return grub_error (GRUB_ERR_BAD_FONT, "no font loaded");
- 
-     glyph = grub_font_get_glyph (fixed, '*');
--    grub_font_draw_glyph (glyph, color, 200 ,0);
-+    grub_font_draw_glyph (glyph, color, 200, 0, 1);
- 
-     color = grub_video_map_rgb (255, 255, 255);
- 
-@@ -148,7 +148,7 @@ grub_cmd_videotest (grub_command_t cmd __attribute__ ((unused)),
-       {
- 	color = grub_video_map_color (i);
- 	palette[i] = color;
--	grub_font_draw_glyph (glyph, color, 16 + i * 16, 220);
-+	grub_font_draw_glyph (glyph, color, 16 + i * 16, 220, 1);
-       }
-   }
- 
-diff --git a/grub-core/font/font.c b/grub-core/font/font.c
-index 42189c325..ab74fddee 100644
---- a/grub-core/font/font.c
-+++ b/grub-core/font/font.c
-@@ -1568,9 +1568,12 @@ grub_font_construct_glyph (grub_font_t hinted_font,
-    side location of the character.  */
- grub_err_t
- grub_font_draw_glyph (struct grub_font_glyph * glyph,
--		      grub_video_color_t color, int left_x, int baseline_y)
-+		      grub_video_color_t color, int left_x, int baseline_y,
-+		      int scale)
- {
-   struct grub_video_bitmap glyph_bitmap;
-+  static grub_uint8_t *buffer = NULL;
-+  static grub_size_t max_buffer_size = 0;
- 
-   /* Don't try to draw empty glyphs (U+0020, etc.).  */
-   if (glyph->width == 0 || glyph->height == 0)
-@@ -1601,11 +1604,52 @@ grub_font_draw_glyph (struct grub_font_glyph * glyph,
- 			  &glyph_bitmap.mode_info.fg_alpha);
-   glyph_bitmap.data = glyph->bitmap;
- 
--  int bitmap_left = left_x + glyph->offset_x;
--  int bitmap_bottom = baseline_y - glyph->offset_y;
--  int bitmap_top = bitmap_bottom - glyph->height;
-+  /* Try to scale glyph bitmap */
-+  grub_size_t new_buffer_size =
-+    ((glyph->width * scale) * (glyph->height * scale) + 7) / 8;
-+  if (scale > 1)
-+    {
-+      if (max_buffer_size < new_buffer_size)
-+	{
-+	  grub_uint8_t *new_buffer = grub_malloc(new_buffer_size);
-+	  if (new_buffer)
-+	    {
-+	      grub_free(buffer);
-+	      buffer = new_buffer;
-+	      max_buffer_size = new_buffer_size;
-+	    }
-+	}
-+      if (max_buffer_size < new_buffer_size)
-+	{
-+	  /* Unable to alloc buffer, fallback to no-scale */
-+	  scale = 1;
-+	}
-+    }
-+  if (scale > 1)
-+    {
-+      /* FIXME: Scale bitmap pixel by pixel is slow */
-+      int i, j;
-+      grub_memset(buffer, 0, new_buffer_size);
-+      for (i = 0; i < glyph->height * scale; i++)
-+	for (j = 0; j < glyph->width * scale; j++)
-+	  {
-+	    int n = (i / scale) * glyph->width + (j / scale);
-+	    int m = i * (glyph->width * scale) + j;
-+	    int pixel = (glyph->bitmap[n / 8] >> (7 - n % 8)) & 1;
-+	    buffer[m / 8] |= pixel << (7 - m % 8);
-+	  }
-+      glyph_bitmap.mode_info.width = glyph->width * scale;
-+      glyph_bitmap.mode_info.height = glyph->height * scale;
-+      glyph_bitmap.mode_info.pitch = glyph->width * scale;
-+      glyph_bitmap.data = buffer;
-+    }
-+
-+  int bitmap_left = left_x + glyph->offset_x * scale;
-+  int bitmap_bottom = baseline_y - glyph->offset_y * scale;
-+  int bitmap_top = bitmap_bottom - glyph->height * scale;
- 
-   return grub_video_blit_bitmap (&glyph_bitmap, GRUB_VIDEO_BLIT_BLEND,
- 				 bitmap_left, bitmap_top,
--				 0, 0, glyph->width, glyph->height);
-+				 0, 0,
-+				 glyph->width * scale, glyph->height * scale);
- }
-diff --git a/grub-core/gfxmenu/font.c b/grub-core/gfxmenu/font.c
-index 756c24f20..ed59ca954 100644
---- a/grub-core/gfxmenu/font.c
-+++ b/grub-core/gfxmenu/font.c
-@@ -67,7 +67,7 @@ grub_font_draw_string (const char *str, grub_font_t font,
- 	  err = grub_errno;
- 	  goto out;
- 	}
--      err = grub_font_draw_glyph (glyph, color, x, baseline_y);
-+      err = grub_font_draw_glyph (glyph, color, x, baseline_y, 1);
-       if (err)
- 	goto out;
-       x += glyph->device_width;
 diff --git a/grub-core/term/gfxterm.c b/grub-core/term/gfxterm.c
-index 3c468f459..4512dee6f 100644
+index 4512dee6f..8c6bb8e83 100644
 --- a/grub-core/term/gfxterm.c
 +++ b/grub-core/term/gfxterm.c
-@@ -656,7 +656,7 @@ paint_char (unsigned cx, unsigned cy)
+@@ -82,6 +82,7 @@ struct grub_virtual_screen
+ 
+   /* Font settings. */
+   grub_font_t font;
++  unsigned int scale;
+ 
+   /* Terminal color settings.  */
+   grub_uint8_t standard_color_setting;
+@@ -204,7 +205,7 @@ grub_virtual_screen_free (void)
+ static grub_err_t
+ grub_virtual_screen_setup (unsigned int x, unsigned int y,
+                            unsigned int width, unsigned int height,
+-			   grub_font_t font)
++			   grub_font_t font, unsigned int scale)
+ {
+   unsigned int i;
+ 
+@@ -213,6 +214,7 @@ grub_virtual_screen_setup (unsigned int x, unsigned int y,
+ 
+   /* Initialize with default data.  */
+   virtual_screen.font = font;
++  virtual_screen.scale = scale;
+   virtual_screen.width = width;
+   virtual_screen.height = height;
+   virtual_screen.offset_x = x;
+@@ -220,9 +222,9 @@ grub_virtual_screen_setup (unsigned int x, unsigned int y,
+   virtual_screen.normal_char_width =
+     calculate_normal_character_width (virtual_screen.font);
+   virtual_screen.normal_char_height =
+-    grub_font_get_max_char_height (virtual_screen.font);
++    grub_font_get_max_char_height (virtual_screen.font) * virtual_screen.scale;
+   if (virtual_screen.normal_char_height == 0)
+-    virtual_screen.normal_char_height = 16;
++    virtual_screen.normal_char_height = 16 * virtual_screen.scale;
+   virtual_screen.cursor_x = 0;
+   virtual_screen.cursor_y = 0;
+   virtual_screen.cursor_state = 1;
+@@ -299,17 +301,29 @@ grub_gfxterm_set_window (struct grub_video_render_target *target,
+ 			 int double_repaint,
+ 			 grub_font_t font, int border_width)
+ {
++  int scale;
++
+   /* Clean up any prior instance.  */
+   destroy_window ();
+ 
+   /* Set the render target.  */
+   render_target = target;
+ 
++  /* Decide font scale factor. */
++  scale = 1;
++  if (font->max_char_height == 16) /* FIXME: Better logic */
++    {
++      if (width > 3840 && height > 2160)
++	scale = 4;
++      else if (width > 1920 && height > 1080)
++	scale = 2;
++    }
++
+   /* Create virtual screen.  */
+-  if (grub_virtual_screen_setup (border_width, border_width,
+-                                 width - 2 * border_width,
+-                                 height - 2 * border_width,
+-                                 font)
++  if (grub_virtual_screen_setup (border_width * scale, border_width * scale,
++                                 width - 2 * border_width * scale,
++                                 height - 2 * border_width * scale,
++                                 font, scale)
+       != GRUB_ERR_NONE)
+     {
+       return grub_errno;
+@@ -642,7 +656,7 @@ paint_char (unsigned cx, unsigned cy)
+       grub_errno = GRUB_ERR_NONE;
+       return;
+     }
+-  ascent = grub_font_get_ascent (virtual_screen.font);
++  ascent = grub_font_get_ascent (virtual_screen.font) * virtual_screen.scale;
+ 
+   width = virtual_screen.normal_char_width * calculate_character_width(glyph);
+   height = virtual_screen.normal_char_height;
+@@ -656,7 +670,7 @@ paint_char (unsigned cx, unsigned cy)
    /* Render glyph to text layer.  */
    grub_video_set_active_render_target (text_layer);
    grub_video_fill_rect (bgcolor, x, y, width, height);
--  grub_font_draw_glyph (glyph, color, x, y + ascent);
-+  grub_font_draw_glyph (glyph, color, x, y + ascent, 1);
+-  grub_font_draw_glyph (glyph, color, x, y + ascent, 1);
++  grub_font_draw_glyph (glyph, color, x, y + ascent, virtual_screen.scale);
    grub_video_set_active_render_target (render_target);
  
    /* Mark character to be drawn.  */
-diff --git a/include/grub/font.h b/include/grub/font.h
-index 708fa42ac..5d66ba523 100644
---- a/include/grub/font.h
-+++ b/include/grub/font.h
-@@ -141,7 +141,8 @@ struct grub_font_glyph *EXPORT_FUNC (grub_font_get_glyph_with_fallback) (grub_fo
+@@ -690,9 +704,9 @@ draw_cursor (int show)
+     return;
  
- grub_err_t EXPORT_FUNC (grub_font_draw_glyph) (struct grub_font_glyph *glyph,
- 					       grub_video_color_t color,
--					       int left_x, int baseline_y);
-+					       int left_x, int baseline_y,
-+					       int scale);
+   /* Ensure that cursor doesn't go outside of character box.  */
+-  ascent = grub_font_get_ascent(virtual_screen.font);
+-  if (ascent > virtual_screen.normal_char_height - 2)
+-    ascent = virtual_screen.normal_char_height - 2;
++  ascent = grub_font_get_ascent(virtual_screen.font) * virtual_screen.scale;
++  if (ascent > virtual_screen.normal_char_height - 2 * virtual_screen.scale)
++    ascent = virtual_screen.normal_char_height - 2 * virtual_screen.scale;
  
- int
- EXPORT_FUNC (grub_font_get_constructed_device_width) (grub_font_t hinted_font,
+   /* Determine cursor properties and position on text layer. */
+   x = virtual_screen.cursor_x * virtual_screen.normal_char_width;
+@@ -701,7 +715,7 @@ draw_cursor (int show)
+   y = ((virtual_screen.cursor_y + virtual_screen.total_scroll)
+        * virtual_screen.normal_char_height
+        + ascent);
+-  height = 2;
++  height = 2 * virtual_screen.scale;
+ 
+   /* Render cursor to text layer.  */
+   grub_video_set_active_render_target (text_layer);
+@@ -957,18 +971,18 @@ calculate_normal_character_width (grub_font_t font)
+ 	width = glyph->device_width;
+     }
+   if (!width)
+-    return 8;
++    return 8 * virtual_screen.scale;
+ 
+-  return width;
++  return width * virtual_screen.scale;
+ }
+ 
+ static unsigned char
+ calculate_character_width (struct grub_font_glyph *glyph)
+ {
+   if (! glyph || glyph->device_width == 0)
+-    return 1;
++    return 1 * virtual_screen.scale;
+ 
+-  return (glyph->device_width
++  return (glyph->device_width * virtual_screen.scale
+           + (virtual_screen.normal_char_width - 1))
+          / virtual_screen.normal_char_width;
+ }
+@@ -981,10 +995,11 @@ grub_gfxterm_getcharwidth (struct grub_term_output *term __attribute__ ((unused)
+   dev_width = grub_font_get_constructed_device_width (virtual_screen.font, c);
+ 
+   if (dev_width == 0)
+-    return 1;
++    return 1 * virtual_screen.scale;
+ 
+-  return (dev_width + (virtual_screen.normal_char_width - 1))
+-    / virtual_screen.normal_char_width;
++  return (dev_width * virtual_screen.scale
++          + (virtual_screen.normal_char_width - 1))
++         / virtual_screen.normal_char_width;
+ }
+ 
+ static struct grub_term_coordinate
 -- 
 2.30.2
 
