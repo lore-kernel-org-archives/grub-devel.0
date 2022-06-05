@@ -1,67 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nxvVC-0001LK-40
-	for mharc-grub-devel@gnu.org; Sun, 05 Jun 2022 15:01:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37068)
+	id 1nxvZD-0002h2-5G
+	for mharc-grub-devel@gnu.org; Sun, 05 Jun 2022 15:05:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37572)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nxvV9-0001JG-Ba
- for grub-devel@gnu.org; Sun, 05 Jun 2022 15:01:27 -0400
-Received: from mail-vs1-xe31.google.com ([2607:f8b0:4864:20::e31]:46068)
+ id 1nxvZ9-0002gt-RI
+ for grub-devel@gnu.org; Sun, 05 Jun 2022 15:05:36 -0400
+Received: from mail-vs1-xe33.google.com ([2607:f8b0:4864:20::e33]:33647)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nxvV6-0005ja-8f
- for grub-devel@gnu.org; Sun, 05 Jun 2022 15:01:25 -0400
-Received: by mail-vs1-xe31.google.com with SMTP id q14so11973202vsr.12
- for <grub-devel@gnu.org>; Sun, 05 Jun 2022 12:01:23 -0700 (PDT)
+ id 1nxvZ7-0006Kq-K0
+ for grub-devel@gnu.org; Sun, 05 Jun 2022 15:05:35 -0400
+Received: by mail-vs1-xe33.google.com with SMTP id x187so12038998vsb.0
+ for <grub-devel@gnu.org>; Sun, 05 Jun 2022 12:05:26 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=edAsQ9YVyZwNvZxpj27dkhqOIVczgJQT0i8jPxVf9K0=;
- b=rTkRb1yQvVXFjD5h2G/YNBuy4NYcNTYNLaHFjnyryvDwxepvmraUkEi9Ae7+B45w5E
- bL+Nc7TP86dL47UIaNVFu6R5p0kCr3grHkkfPlIyeTQhtRlq0QDyTMvtGWx1S/kkghVb
- TyUmF/qeX6+n4+Kvx3dlPC+bqz+MhrrH24Q6jomzHkEETokXTzQvxCT1cwnnKVNWYjG0
- yvSWYd9B9INK9Bx4j6kfIEoQDZqc2Yb7QVMBprligaNNJw3obID6XBXiNa0lJqOv08ki
- pN/JXSU3CVl2MqK4VLnB9voBuD4E50MVIMziA+bXV3TmVxqany4B96wMxRVpnSW8nga6
- KAQQ==
+ bh=g0UThmMbwUJOyQtHkenUP2CXtKCf53s8tzgJblz5pvY=;
+ b=apdZ+d0kI3L55+bAguzm54+I+4RBs/4rRHb0n+Y4Rap2AgvVAE5yP3/sV6xQnEmQ2i
+ djH9Fk2ah4BNb7b2j0WSpQIeE6oNw5GXx4iNq0XdDEUxnIq/z9WXNgAr8x+vrFchnHT0
+ l0BUVvs9zXcQZo2X1nIrxNxsVECBRshkSX49wdqGwAN1FZazuxkfz5zA2yvVv2IEC+a9
+ PQdZEQmv+yrIBNztTJQrOvdD/sJq4/NYgG5p7gZVEkcSBL6uKJ/OZ832K03yPy1W1O92
+ NychC++UQMpFvtXIXC9oXUEAoST+bCn8+6xstM+QmjIdRJGVzyR7Sq+pc9Z8wAKiTupP
+ u3iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=edAsQ9YVyZwNvZxpj27dkhqOIVczgJQT0i8jPxVf9K0=;
- b=cyJFCIM9Gz8ezQJWA1TMpCswmdhIwqS/trGoVEEB3BNIsoePbmnYiOcpV7TC+YYXVA
- OOvOuBscgpR8TboSqXbOQiaqlvAgS15qBHVGPT782WDKgKUmSy8HV5qXtqSgclS4Xaq6
- 6LBo3sSuotb1q6CotIPLZJ5k7pp71f7wpNBxyovnQUQ/t9ZdeQ3fJfFOyDtdZB9MVfX2
- Bmobeju/UKNvz4TxXByYpncMSJlA3YyZrV1fo3mt3UPBgKLbT5/Z4BqV4gRndrrfT8Dn
- 652zE43SrQl5FlhtoctJqI0TRBANiJbFlXScF3NEdmpq8WnneeQT/iVVRoHp0D1wJxTB
- 8pvA==
-X-Gm-Message-State: AOAM533z/fnfZPtTA81zsygD5tkgZOZqU90CgRVOX3twsDvL7tR1VVF7
- 0FlYX0Q4JMU4h3K7/XU5IQD+EQ==
-X-Google-Smtp-Source: ABdhPJzr8F/DJOOh7GWTv095TnN/yiy2pJlZV9G8N8HbuSdom3m+qgsZ5aIkbxpE2WqybBRwQSNAzQ==
-X-Received: by 2002:a05:6102:a84:b0:34b:b9a7:f174 with SMTP id
- n4-20020a0561020a8400b0034bb9a7f174mr779050vsg.71.1654455682833; 
- Sun, 05 Jun 2022 12:01:22 -0700 (PDT)
+ bh=g0UThmMbwUJOyQtHkenUP2CXtKCf53s8tzgJblz5pvY=;
+ b=BU+hJhIoHaL28lNvhKFkEzWtn9pqL8Gz+zfSttZsgWHFIMJSA24a959vz4F7DvRlFJ
+ rDKC+eNCZGq+Y0HM4WEkmSdFT+8NfEI6rXo5/4oc6ZjmiyNWO21hNcNiMDcWu5lsw+Yl
+ 05PHunZw13VrJdCp4rmYqMqtNzfXUj39S3o6tkhaIgt5Xfp79lnxtetNOQFz7RSfztb7
+ 7mIbJjilFP7faCntYa9VCH+GucbzCZaptcyKxvIWq/pv46zadr1u4bQg2mJxbzn4bxYQ
+ xmnBZz7zk1nys/1EGIV5VuP2AjiVNfD020IsqvVjandSErzlGHju08+eLfKiNCsJSD//
+ UaoQ==
+X-Gm-Message-State: AOAM532Sc2rPGOpq8GvMjvLzyNJUgVePvXX5T5yu+rfirhsPxwJUGRWR
+ 3jTC4LD0J2gqa1TBwKZb/gEqgg==
+X-Google-Smtp-Source: ABdhPJwZfq6T5VI39lfdsQrEXbnXWRoJdMibE4jvnRxtQNiYltfRba5P193AQMVthFv2Y0msocWqcw==
+X-Received: by 2002:a67:2246:0:b0:34a:46d:4f48 with SMTP id
+ i67-20020a672246000000b0034a046d4f48mr8061982vsi.4.1654455926026; 
+ Sun, 05 Jun 2022 12:05:26 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- s5-20020a67eac5000000b00348d42f7de6sm1444584vso.14.2022.06.05.12.01.21
+ n18-20020a67ee92000000b00349784de39dsm1369040vsp.3.2022.06.05.12.05.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 05 Jun 2022 12:01:22 -0700 (PDT)
-Date: Sun, 5 Jun 2022 14:00:44 -0500
+ Sun, 05 Jun 2022 12:05:25 -0700 (PDT)
+Date: Sun, 5 Jun 2022 14:04:02 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Patrick Steinhardt <ps@pks.im>
 Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v3 1/2] json: Add function to unescape JSON-encoded strings
-Message-ID: <20220605140044.5140c94e@crass-HP-ZBook-15-G2>
-In-Reply-To: <3055f9f2fb2e2b418c037a4a3c1059b05f8b2701.1653926123.git.ps@pks.im>
+Subject: Re: [PATCH v3 2/2] luks2: Fix decoding of digests and salts with
+ escaped chars
+Message-ID: <20220605135912.7367be4b@crass-HP-ZBook-15-G2>
+In-Reply-To: <69424b2d168490f425e1931b81a73c6149110372.1653926123.git.ps@pks.im>
 References: <cover.1653926123.git.ps@pks.im>
- <3055f9f2fb2e2b418c037a4a3c1059b05f8b2701.1653926123.git.ps@pks.im>
+ <69424b2d168490f425e1931b81a73c6149110372.1653926123.git.ps@pks.im>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e31;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe31.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e33;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe33.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,179 +81,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Jun 2022 19:01:27 -0000
+X-List-Received-Date: Sun, 05 Jun 2022 19:05:36 -0000
 
-On Mon, 30 May 2022 18:01:01 +0200
+On Mon, 30 May 2022 18:01:05 +0200
 Patrick Steinhardt <ps@pks.im> wrote:
 
-> JSON strings require certain characters to be encoded, either by using a
-> single reverse solidus character "\" for a set of popular characters, or
-> by using a Unicode representation of "\uXXXXX". The jsmn library doesn't
-> handle unescaping for us, so we must implement this functionality for
-> ourselves.
+> It was reported in the #grub IRC channel on Libera that decryption of
+> LUKS2 partitions fails with errors about invalid digests and/or salts.
+> In all of these cases, what failed was decoding the Base64
+> representation of these, where the encoded data contained invalid
+> characters.
 > 
-> Add a new function `grub_json_unescape ()` that takes a potentially
-> escaped JSON string as input and returns a new unescaped string.
+> As it turns out, the root cause is that json-c, which is used by
+> cryptsetup to read and write the JSON header, will escape some
+> characters by prepending a backslash when writing JSON strings by
+> default. Most importantly, json-c also escapes the forward slash, which
+> is part of the Base64 alphabet. Because GRUB doesn't know to unescape
+> such characters, decoding this string will rightfully fail.
 > 
+> Interestingly, this issue has until now only been reported by users of
+> Ubuntu 18.04. And a bit of digging in fact reveals that cryptsetup has
+> changed the logic in a054206d (Suppress useless slash escaping in json
+> lib, 2018-04-20), which has been released with cryptsetup v2.0.3. Ubuntu
+> 18.04 is still shipping with cryptsetup v2.0.2 though, which explains
+> why this is not a more frequent issue.
+> 
+> Fix the issue by using our new `grub_json_unescape ()` helper function
+> that handles unescaping for us.
+> 
+> Reported-by: Afdal
 > Signed-off-by: Patrick Steinhardt <ps@pks.im>
 > ---
->  grub-core/lib/json/json.c | 98 +++++++++++++++++++++++++++++++++++++++
->  grub-core/lib/json/json.h | 12 +++++
->  2 files changed, 110 insertions(+)
+>  grub-core/disk/luks2.c | 28 ++++++++++++++++++++++++----
+>  1 file changed, 24 insertions(+), 4 deletions(-)
 > 
-> diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
-> index 1c20c75ea..3e5e25f79 100644
-> --- a/grub-core/lib/json/json.c
-> +++ b/grub-core/lib/json/json.c
-> @@ -262,3 +262,101 @@ grub_json_getint64 (grub_int64_t *out, const grub_json_t *parent, const char *ke
->  
->    return GRUB_ERR_NONE;
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index bf741d70f..623607794 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -384,6 +384,24 @@ luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
+>    return cryptodisk;
 >  }
-> +
-> +grub_err_t
-> +grub_json_unescape (char **out, size_t *outlen, const char *in, size_t inlen)
+>  
+> +static grub_err_t
+> +luks2_base64_decode (const char *in, size_t inlen, grub_uint8_t *decoded, idx_t *decodedlen)
 
-Why not grub_size_t instead of size_t?
+We should use grub_size_t instead of size_t here and below.
 
 > +{
-> +  grub_err_t ret = GRUB_ERR_NONE;
-> +  size_t inpos, resultpos;
+> +  size_t unescaped_len;
+> +  char *unescaped;
 
-Same here.
+I like initializing this to NULL so that its explicit to
+grub_json_unescape() that it doesn't point to a valid buffer. But not
+as important if grub_json_unescape() never tries to read from it.
 
-> +  char *result;
+> +  bool successful;
 > +
-> +  result = grub_calloc (1, inlen + 1);
+> +  if (grub_json_unescape (&unescaped, &unescaped_len, in, inlen) != GRUB_ERR_NONE)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not unescape Base64 string");
+> +
+> +  successful = base64_decode (unescaped, unescaped_len, (char *)decoded, decodedlen);
 
-Should check for grub_calloc failure.
+Here we call outside of GRUB land and so unescaped_len will get coerced
+to size_t. Would this cause any problems? (I suspect not, but we should
+do an explicit cast)
 
-I like the idea of being able to do an inplace conversion if in ==
-*out, which would save on memory and be safe as the out string length
-should always be less than or equal to the length of the in string.
-I'll admit its not really necessary for the current use-case.
-
-> +
-> +  for (inpos = resultpos = 0; inpos < inlen; inpos++)
-> +    {
-> +      if (in[inpos] == '\\')
-> +	{
-> +	  inpos++;
-> +	  if (inpos >= inlen)
-> +	    {
-> +	      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Expected escaped character");
-> +	      goto err;
-> +	    }
-> +
-> +	  switch (in[inpos])
-> +	    {
-> +	      case '"':
-> +		result[resultpos++] = '"'; break;
-> +	      case '/':
-> +		result[resultpos++] = '/'; break;
-> +	      case '\\':
-> +		result[resultpos++] = '\\'; break;
-> +	      case 'b':
-> +		result[resultpos++] = '\b'; break;
-> +	      case 'f':
-> +		result[resultpos++] = '\f'; break;
-> +	      case 'r':
-> +		result[resultpos++] = '\r'; break;
-> +	      case 'n':
-> +		result[resultpos++] = '\n'; break;
-> +	      case 't':
-> +		result[resultpos++] = '\t'; break;
-> +	      case 'u':
-> +		{
-> +		  unsigned char values[4] = {0};
-> +		  int i;
-> +
-> +		  inpos++;
-> +		  if (inpos + ARRAY_SIZE(values) > inlen)
-> +		    {
-> +		      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unicode sequence too short");
-> +		      goto err;
-> +		    }
-> +
-> +		  for (i = 0; i < 4; i++)
-> +		    {
-> +		      char c = in[inpos++];
-> +
-> +		      if (c >= '0' && c <= '9')
-> +			values[i] = c - '0';
-> +		      else if (c >= 'A' && c <= 'F')
-> +			values[i] = c - 'A' + 10;
-> +		      else if (c >= 'a' && c <= 'f')
-> +			values[i] = c - 'a' + 10;
-> +		      else
-> +			{
-> +			  ret = grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +					    "Unicode sequence with invalid character '%c'", c);
-> +			  goto err;
-> +			}
-> +		    }
-> +
-> +		  if (values[0] != 0 || values[1] != 0)
-> +		    result[resultpos++] = values[0] << 4 | values[1];
-> +		  result[resultpos++] = values[2] << 4 | values[3];
-> +
-> +		  /* Offset the increment that's coming in via the loop increment. */
-> +		  inpos--;
-> +
-> +		  break;
-> +		}
-> +	      default:
-> +		ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unrecognized escaped character '%c'", in[inpos]);
-> +		goto err;
-> +	    }
-> +	}
-> +      else
-> +	{
-> +	  result[resultpos++] = in[inpos];
-> +	}
-
-Iirc, Daniel has questioned the need for brackets when the block is
-one line.
-
-> +    }
-> +
-> +  *out = result;
-> +  *outlen = resultpos;
-
-Might be good to check these, out and outlen, pointers for NULL before
-using.
-
-> +
-> +err:
-> +  if (ret != GRUB_ERR_NONE)
-> +    grub_free (result);
+> +  grub_free (unescaped);
+> +  if (!successful)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not decode Base64 string");
 > +
 > +  return GRUB_ERR_NONE;
-
-This should be "return ret;", otherwise this function always returns
-success, even when it sets grub_errno.
-
 > +}
-> diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
-> index 4ea2a22d8..37a5a5f57 100644
-> --- a/grub-core/lib/json/json.h
-> +++ b/grub-core/lib/json/json.h
-> @@ -125,4 +125,16 @@ extern grub_err_t EXPORT_FUNC(grub_json_getint64) (grub_int64_t *out,
->  						   const grub_json_t *parent,
->  						   const char *key);
->  
-> +/*
-> + * Unescape escaped characters and Unicode sequences in the
-> + * given JSON-encoded string. Returns a newly allocated string
-> + * passed back via the `out` parameter that has a length of
-> + * `*outlen`.
-> + *
-> + * See https://datatracker.ietf.org/doc/html/rfc8259#section-7 for more
-> + * information on escaping in JSON.
-> + */
-> +extern grub_err_t EXPORT_FUNC(grub_json_unescape) (char **out, size_t *outlen,
-> +						   const char *in, size_t inlen);
 > +
->  #endif
+>  static grub_err_t
+>  luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
+>  		  grub_size_t candidate_key_len)
+> @@ -395,9 +413,11 @@ luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
+>    gcry_err_code_t gcry_ret;
+>  
+>    /* Decode both digest and salt */
+> -  if (!base64_decode (d->digest, grub_strlen (d->digest), (char *)digest, &digestlen))
+> +  if (luks2_base64_decode (d->digest, grub_strlen (d->digest),
+
+grub_strlen() returns a grub_size_t, which is getting coerced to size_t
+here. I would prefer to have the luks2_base64_decode() signature
+changed.
+
+> +			   digest, &digestlen) != GRUB_ERR_NONE)
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest");
+> -  if (!base64_decode (d->salt, grub_strlen (d->salt), (char *)salt, &saltlen))
+> +  if (luks2_base64_decode (d->salt, grub_strlen (d->salt),
+> +			   salt, &saltlen) != GRUB_ERR_NONE)
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest salt");
+>  
+>    /* Configure the hash used for the digest. */
+> @@ -435,8 +455,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+>    gcry_err_code_t gcry_ret;
+>    grub_err_t ret;
+>  
+> -  if (!base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
+> -		     (char *)salt, &saltlen))
+> +  if (luks2_base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
+> +			   salt, &saltlen) != GRUB_ERR_NONE)
+>      {
+>        ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot salt");
+>        goto err;
 
 Glenn
 
