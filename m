@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nyGUF-0008HF-IS
-	for mharc-grub-devel@gnu.org; Mon, 06 Jun 2022 13:25:55 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35724)
+	id 1nyGUe-0000GX-RF
+	for mharc-grub-devel@gnu.org; Mon, 06 Jun 2022 13:26:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35796)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nyGUE-0008Fo-QC
- for grub-devel@gnu.org; Mon, 06 Jun 2022 13:25:54 -0400
-Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636]:37698)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nyGUd-0000E3-3c
+ for grub-devel@gnu.org; Mon, 06 Jun 2022 13:26:19 -0400
+Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b]:41873)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nyGU8-0003cZ-Hz
- for grub-devel@gnu.org; Mon, 06 Jun 2022 13:25:51 -0400
-Received: by mail-ej1-x636.google.com with SMTP id gl15so16418276ejb.4
- for <grub-devel@gnu.org>; Mon, 06 Jun 2022 10:25:47 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nyGUb-0003lB-0V
+ for grub-devel@gnu.org; Mon, 06 Jun 2022 13:26:18 -0400
+Received: by mail-ej1-x62b.google.com with SMTP id u12so30300045eja.8
+ for <grub-devel@gnu.org>; Mon, 06 Jun 2022 10:26:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=unl+tpy1qNPPkzuCiYhco2CaqGR4OXVkwYgtDkFtUFY=;
- b=YS9i0mJlcSz6TRKZOVCIboCD/WFsMzVQLlP1vcXkilZZaeHZXsS6AtJaqf5Wr5DIQV
- w3CJ3mQHsD9tVQ4CQVISJgA9gEExT3z3Ih8kgxTU8omeThjgwQDCU1pKFaoKVCHklU9x
- dUEpaSg7h/qjgVSAss7y0EpktTDgJnQCLlHJv6D/Qaq4dORQ2v084uNv5BPwsMgn0ffr
- litdW1Y2SSr2sL3/QgnpQi6Hb2izS66fyoO1qXSxWsbmkKKf8I/Gdixrl+sHdwpto/AN
- kADXFydW3bkE8GtY0XMyyDwX/lHqf1e4+OBcw7Et3SLmodguYXiyu2OSWopUjAR/oUMo
- E6IA==
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=LOnqcnog3JaBPXckCGRke/6QrvIls7eiRMNJPMSyj4c=;
+ b=omdyWUtB7O35aTLB7z+E1lDeTLBAi7RxCWiM2FHztfnjuxhsxqwK0rTXDkcWmkD3um
+ ZzJahVK5zieWYClo3zb9vDGCWgMr4slTrr8xvME/TMHv4NhtCebbl672jPv3d2fkVUzR
+ gt/4hoQHFVT66FirV/AQBS+Ci8YMf1SWxEd+n1K6Lce5SUCQLDljPb85OvPZ54Bk2gnk
+ bSTyC/DzWZnTxkArMKWY6/TTf0h5YMe71qXz6HBnTOwKEpD0XEG9Y2pNJ5bsdX6gNWuf
+ al2XSK3YsvX2zWOsqUIoJ7zXyiQkP39xMIESP+t2CKdQfPO/8ddHsG0J5fmX1Luuhrph
+ Kp1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=unl+tpy1qNPPkzuCiYhco2CaqGR4OXVkwYgtDkFtUFY=;
- b=J7WpFQUdCpJy4BgwUl+dDJP5opArM4CU6tCY4P6opw2+4u5zpzuER5qHk3Myx9I91y
- dnVXF4USYxTw1/5PLiQnTSwSktfw0jWOyysm1xNHLIGBdt0nkzS9Qrx8DJ9hDFI8W/o4
- adrJxn5wp3VxqElFP/+/k0M8aTX4IABMn9/KK0+Lc9RxB80+dBBEgcUnIi0FyLN0Mt8U
- QwQz6Ozj25uvX5U3kOnjYJ7RUCO4vNqZ3zdVeSrLb6I3u5oTtA+9/MIZ+fYxiPbQAHGT
- 6ybzWelhA6mPlSmFqDayBLFV9xus74m+lpu+1Ev8KGTC8uDj99+byS+gnpuDQzNCcZXe
- mz+w==
-X-Gm-Message-State: AOAM533/jHbwP3W1R88D9RHa94DQACMhJYiOk7n+HFXwjzPpvUXi1HPo
- uTSfjjJ17jpMY2GqzHdh1m9UDVqvQHRbAYs2VR62shT7
-X-Google-Smtp-Source: ABdhPJwqeXlcKMuh0vi7PxroQUDf9Z/bKwIiD+QdGhwkjfSFNPC0Y0GrngRKzlcnbbq1NZBKYekh/+NHPWu2YfyWbnU=
-X-Received: by 2002:a17:906:f2d7:b0:710:54d3:f052 with SMTP id
- gz23-20020a170906f2d700b0071054d3f052mr13694748ejb.599.1654536345418; Mon, 06
- Jun 2022 10:25:45 -0700 (PDT)
+ :message-id:subject:to;
+ bh=LOnqcnog3JaBPXckCGRke/6QrvIls7eiRMNJPMSyj4c=;
+ b=Xc0R5aVnf4vgbFpStoczUVb2KI5LMH47UHihFCMbB5r12Q23CbGOOU1STexkhWuslz
+ 6lBjEQxYUST5IzN4jT6pwQ2l+YXW4mT/m/aCDWSNfmAyqVgMoSymHVdj+ZpaX4sB23iN
+ WrzNvq3aDqrfABFEQFAzCSAXM9omkovg+xDgSj2PSDmZXZ8gp1Mu7ZYkivDq6P+akfUy
+ yUt3I6NrGaLacCipcXJnRCyQn58ucJ6R6TV1zQpPbYIttpnWuFhHtXf2Akdqh8tupuV2
+ KqKdAR2qNjDXPjFrEfzsCmCcVUl/roLqlZF9OHEUEAW4qDo2kfqBx6qsPKLjSsFnqxN9
+ +2kA==
+X-Gm-Message-State: AOAM530jRjV60aMWt8ZPk0WmNw27gQWohs3Hr4LjyhBohEdIzThJq5qZ
+ bvsvem1SubhXQblD9rTIefRPX0Nwxff0nY+M3HKnF2Eu
+X-Google-Smtp-Source: ABdhPJyTYDzpTORgp4wx9uZWaHaqYHl51+kXT0hhGhjCRBsE1ezB899adKgRZjk4A0nttU/eRmHb4i1kBMgib/SZ3Jc=
+X-Received: by 2002:a17:907:7f8d:b0:711:d8db:2714 with SMTP id
+ qk13-20020a1709077f8d00b00711d8db2714mr2635745ejc.63.1654536374271; Mon, 06
+ Jun 2022 10:26:14 -0700 (PDT)
 MIME-Version: 1.0
 References: <20220606163656.1044299-1-robert@leblancnet.us>
-In-Reply-To: <20220606163656.1044299-1-robert@leblancnet.us>
+ <CAEaD8JNQ6W5VQXOLLzg+OxyO-dLz4digs3nSQLoO1jjDUGY-KQ@mail.gmail.com>
+In-Reply-To: <CAEaD8JNQ6W5VQXOLLzg+OxyO-dLz4digs3nSQLoO1jjDUGY-KQ@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 6 Jun 2022 19:25:32 +0200
-Message-ID: <CAEaD8JNQ6W5VQXOLLzg+OxyO-dLz4digs3nSQLoO1jjDUGY-KQ@mail.gmail.com>
+Date: Mon, 6 Jun 2022 19:26:02 +0200
+Message-ID: <CAEaD8JPNh9Kvmz-zdKGbBOCPMOHg3FaSoWQ4K7cF58mD8+UUvw@mail.gmail.com>
 Subject: Re: [PATCH] Add some randomness to TCP source port selection.
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Robert LeBlanc <robert@leblancnet.us>
-Content-Type: multipart/alternative; boundary="0000000000002302c705e0cac373"
-Received-SPF: pass client-ip=2a00:1450:4864:20::636;
- envelope-from=phcoder@gmail.com; helo=mail-ej1-x636.google.com
+Content-Type: multipart/alternative; boundary="000000000000db442d05e0cac472"
+Received-SPF: pass client-ip=2a00:1450:4864:20::62b;
+ envelope-from=phcoder@gmail.com; helo=mail-ej1-x62b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -68,82 +68,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Jun 2022 17:25:55 -0000
+X-List-Received-Date: Mon, 06 Jun 2022 17:26:19 -0000
 
---0000000000002302c705e0cac373
+--000000000000db442d05e0cac472
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-256 is a bad modulo. A prime would be a much better one for those purposes.
-Also get_time_ms counts up from arbitrary point in time, often boot. I
-suggest using some combination of etc and get_time to seed an LFSR algorith=
-m
+Le lun. 6 juin 2022, 19:25, Vladimir 'phcoder' Serbinenko <phcoder@gmail.co=
+m>
+a =C3=A9crit :
 
-Le lun. 6 juin 2022, 18:37, Robert LeBlanc <robert@leblancnet.us> a =C3=A9c=
-rit :
+> 256 is a bad modulo. A prime would be a much better one for those
+> purposes. Also get_time_ms counts up from arbitrary point in time, often
+> boot. I suggest using some combination of etc
+>
+RTC, not etc
 
-> GRUB uses a static source TCP port and increments for each new
-> connection. When rapidly restarting GRUB this can cause issues with some
-> firewalls that suspect that a reply attack is happening. In addition
-> GRUB does not ACK the last FIN,ACK when booting the kernel and initrd
-> from HTTP for example. This cause the remote HTTP server to keep the TCP
-> session in TIME_WAIT and reject new connections from the same port
-> combination when restarted quickly. This helps to work around both
-> problems by shifting the source port by a small amount based on time.
 >
-> The missing final ACK should also be addressed, but I'm not sure how to
-> resolve that.
+>  and get_time to seed an LFSR algorithm
 >
-> Signed-off-by: Robert LeBlanc <robert@leblancnet.us>
-> ---
->  grub-core/net/tcp.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> Le lun. 6 juin 2022, 18:37, Robert LeBlanc <robert@leblancnet.us> a
+> =C3=A9crit :
 >
-> diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
-> index 93dee0caa..2eefd3168 100644
-> --- a/grub-core/net/tcp.c
-> +++ b/grub-core/net/tcp.c
-> @@ -569,7 +569,7 @@ grub_net_tcp_open (char *server,
->    struct grub_net_network_level_interface *inf;
->    grub_net_network_level_address_t gateway;
->    grub_net_tcp_socket_t socket;
-> -  static grub_uint16_t in_port =3D 21550;
-> +  grub_uint16_t in_port =3D 21550 + grub_get_time_ms () % 256;
->    struct grub_net_buff *nb;
->    struct tcphdr *tcph;
->    int i;
-> @@ -603,7 +603,7 @@ grub_net_tcp_open (char *server,
->    socket->inf =3D inf;
->    socket->out_nla =3D addr;
->    socket->ll_target_addr =3D ll_target_addr;
-> -  socket->in_port =3D in_port++;
-> +  socket->in_port =3D in_port;
->    socket->recv_hook =3D recv_hook;
->    socket->error_hook =3D error_hook;
->    socket->fin_hook =3D fin_hook;
-> --
-> 2.35.1
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+>> GRUB uses a static source TCP port and increments for each new
+>> connection. When rapidly restarting GRUB this can cause issues with some
+>> firewalls that suspect that a reply attack is happening. In addition
+>> GRUB does not ACK the last FIN,ACK when booting the kernel and initrd
+>> from HTTP for example. This cause the remote HTTP server to keep the TCP
+>> session in TIME_WAIT and reject new connections from the same port
+>> combination when restarted quickly. This helps to work around both
+>> problems by shifting the source port by a small amount based on time.
+>>
+>> The missing final ACK should also be addressed, but I'm not sure how to
+>> resolve that.
+>>
+>> Signed-off-by: Robert LeBlanc <robert@leblancnet.us>
+>> ---
+>>  grub-core/net/tcp.c | 4 ++--
+>>  1 file changed, 2 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
+>> index 93dee0caa..2eefd3168 100644
+>> --- a/grub-core/net/tcp.c
+>> +++ b/grub-core/net/tcp.c
+>> @@ -569,7 +569,7 @@ grub_net_tcp_open (char *server,
+>>    struct grub_net_network_level_interface *inf;
+>>    grub_net_network_level_address_t gateway;
+>>    grub_net_tcp_socket_t socket;
+>> -  static grub_uint16_t in_port =3D 21550;
+>> +  grub_uint16_t in_port =3D 21550 + grub_get_time_ms () % 256;
+>>    struct grub_net_buff *nb;
+>>    struct tcphdr *tcph;
+>>    int i;
+>> @@ -603,7 +603,7 @@ grub_net_tcp_open (char *server,
+>>    socket->inf =3D inf;
+>>    socket->out_nla =3D addr;
+>>    socket->ll_target_addr =3D ll_target_addr;
+>> -  socket->in_port =3D in_port++;
+>> +  socket->in_port =3D in_port;
+>>    socket->recv_hook =3D recv_hook;
+>>    socket->error_hook =3D error_hook;
+>>    socket->fin_hook =3D fin_hook;
+>> --
+>> 2.35.1
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
 >
 
---0000000000002302c705e0cac373
+--000000000000db442d05e0cac472
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">256 is a bad modulo. A prime would be a much better one f=
-or those purposes. Also get_time_ms counts up from arbitrary point in time,=
- often boot. I suggest using some combination of etc and get_time to seed a=
-n LFSR algorithm</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=
-=3D"gmail_attr">Le lun. 6 juin 2022, 18:37, Robert LeBlanc &lt;<a href=3D"m=
-ailto:robert@leblancnet.us">robert@leblancnet.us</a>&gt; a =C3=A9crit=C2=A0=
-:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;bor=
-der-left:1px #ccc solid;padding-left:1ex">GRUB uses a static source TCP por=
-t and increments for each new<br>
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le lun. 6 juin 2022, 19:25, Vladimir &#39;phcoder&#39;=
+ Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&=
+gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D=
+"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div dir=3D=
+"auto">256 is a bad modulo. A prime would be a much better one for those pu=
+rposes. Also get_time_ms counts up from arbitrary point in time, often boot=
+. I suggest using some combination of etc</div><div dir=3D"auto"></div></bl=
+ockquote></div></div><div>RTC, not etc</div><div><div class=3D"gmail_quote"=
+><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
+px #ccc solid;padding-left:1ex"><div dir=3D"auto"><br></div><div dir=3D"aut=
+o">=C2=A0and get_time to seed an LFSR algorithm</div><br><div class=3D"gmai=
+l_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. 6 juin 2022, 18:37, =
+Robert LeBlanc &lt;<a href=3D"mailto:robert@leblancnet.us" target=3D"_blank=
+" rel=3D"noreferrer">robert@leblancnet.us</a>&gt; a =C3=A9crit=C2=A0:<br></=
+div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-lef=
+t:1px #ccc solid;padding-left:1ex">GRUB uses a static source TCP port and i=
+ncrements for each new<br>
 connection. When rapidly restarting GRUB this can cause issues with some<br=
 >
 firewalls that suspect that a reply attack is happening. In addition<br>
@@ -158,8 +176,9 @@ The missing final ACK should also be addressed, but I&#39;m not sure how to=
 <br>
 resolve that.<br>
 <br>
-Signed-off-by: Robert LeBlanc &lt;<a href=3D"mailto:robert@leblancnet.us" t=
-arget=3D"_blank" rel=3D"noreferrer">robert@leblancnet.us</a>&gt;<br>
+Signed-off-by: Robert LeBlanc &lt;<a href=3D"mailto:robert@leblancnet.us" r=
+el=3D"noreferrer noreferrer" target=3D"_blank">robert@leblancnet.us</a>&gt;=
+<br>
 ---<br>
 =C2=A0grub-core/net/tcp.c | 4 ++--<br>
 =C2=A01 file changed, 2 insertions(+), 2 deletions(-)<br>
@@ -192,12 +211,13 @@ index 93dee0caa..2eefd3168 100644<br>
 <br>
 _______________________________________________<br>
 Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
+<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">Grub-devel@gnu.org</a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
+rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
+/listinfo/grub-devel</a><br>
 </blockquote></div>
+</blockquote></div></div></div>
 
---0000000000002302c705e0cac373--
+--000000000000db442d05e0cac472--
 
