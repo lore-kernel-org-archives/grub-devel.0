@@ -1,60 +1,157 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nyGUe-0000GX-RF
-	for mharc-grub-devel@gnu.org; Mon, 06 Jun 2022 13:26:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35796)
+	id 1nyHgh-0001Jg-RN
+	for mharc-grub-devel@gnu.org; Mon, 06 Jun 2022 14:42:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48714)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nyGUd-0000E3-3c
- for grub-devel@gnu.org; Mon, 06 Jun 2022 13:26:19 -0400
-Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b]:41873)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1nyGUb-0003lB-0V
- for grub-devel@gnu.org; Mon, 06 Jun 2022 13:26:18 -0400
-Received: by mail-ej1-x62b.google.com with SMTP id u12so30300045eja.8
- for <grub-devel@gnu.org>; Mon, 06 Jun 2022 10:26:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=LOnqcnog3JaBPXckCGRke/6QrvIls7eiRMNJPMSyj4c=;
- b=omdyWUtB7O35aTLB7z+E1lDeTLBAi7RxCWiM2FHztfnjuxhsxqwK0rTXDkcWmkD3um
- ZzJahVK5zieWYClo3zb9vDGCWgMr4slTrr8xvME/TMHv4NhtCebbl672jPv3d2fkVUzR
- gt/4hoQHFVT66FirV/AQBS+Ci8YMf1SWxEd+n1K6Lce5SUCQLDljPb85OvPZ54Bk2gnk
- bSTyC/DzWZnTxkArMKWY6/TTf0h5YMe71qXz6HBnTOwKEpD0XEG9Y2pNJ5bsdX6gNWuf
- al2XSK3YsvX2zWOsqUIoJ7zXyiQkP39xMIESP+t2CKdQfPO/8ddHsG0J5fmX1Luuhrph
- Kp1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=LOnqcnog3JaBPXckCGRke/6QrvIls7eiRMNJPMSyj4c=;
- b=Xc0R5aVnf4vgbFpStoczUVb2KI5LMH47UHihFCMbB5r12Q23CbGOOU1STexkhWuslz
- 6lBjEQxYUST5IzN4jT6pwQ2l+YXW4mT/m/aCDWSNfmAyqVgMoSymHVdj+ZpaX4sB23iN
- WrzNvq3aDqrfABFEQFAzCSAXM9omkovg+xDgSj2PSDmZXZ8gp1Mu7ZYkivDq6P+akfUy
- yUt3I6NrGaLacCipcXJnRCyQn58ucJ6R6TV1zQpPbYIttpnWuFhHtXf2Akdqh8tupuV2
- KqKdAR2qNjDXPjFrEfzsCmCcVUl/roLqlZF9OHEUEAW4qDo2kfqBx6qsPKLjSsFnqxN9
- +2kA==
-X-Gm-Message-State: AOAM530jRjV60aMWt8ZPk0WmNw27gQWohs3Hr4LjyhBohEdIzThJq5qZ
- bvsvem1SubhXQblD9rTIefRPX0Nwxff0nY+M3HKnF2Eu
-X-Google-Smtp-Source: ABdhPJyTYDzpTORgp4wx9uZWaHaqYHl51+kXT0hhGhjCRBsE1ezB899adKgRZjk4A0nttU/eRmHb4i1kBMgib/SZ3Jc=
-X-Received: by 2002:a17:907:7f8d:b0:711:d8db:2714 with SMTP id
- qk13-20020a1709077f8d00b00711d8db2714mr2635745ejc.63.1654536374271; Mon, 06
- Jun 2022 10:26:14 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1nyHga-0001IK-Ga
+ for grub-devel@gnu.org; Mon, 06 Jun 2022 14:42:46 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:3918)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1nyHgW-0006fT-J5
+ for grub-devel@gnu.org; Mon, 06 Jun 2022 14:42:44 -0400
+Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 256HJ0M6019941
+ for <grub-devel@gnu.org>; Mon, 6 Jun 2022 18:42:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : content-type : in-reply-to :
+ mime-version; s=corp-2021-07-09;
+ bh=Q3wI4oetDl3mtILlRPCplzUI2Q5yGCGvfFWKIEob/R4=;
+ b=vZjOe02thRjIcU+p3Y8bigSxEfIfbXqN7Z/5bX1Gbb28LR+BZlPQO40/LAb4Mw0LUwCW
+ rlNszl4K3wEg7LDj6fiIlL+Q7kJskmCXNk/LgLE6Ru2GPFyxhlDBg/yO34UZ5LXtORiR
+ ytZeQmvr5cTGuVL+vdTK8i0q3gxrrwK4TSTHlZDu8pp4l3SZ0kuKzCyWl/85RfjSE1Q3
+ V2HIPRQFEdRD4IlquqSF/+ceRq9lgkvmsgUNPr7uREB8yUS65wgczUjZo96P1FbQhwbw
+ mlo+QV8u8BKPzuQEuyDyN4ZT0NU43j19Q1v5/iTxjgWZcW5gJBsruU1T6f0djL6hKJoo AA== 
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3ggvxmt8ws-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Mon, 06 Jun 2022 18:42:32 +0000
+Received: from pps.filterd
+ (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
+ with SMTP id 256IeDCT034281
+ for <grub-devel@gnu.org>; Mon, 6 Jun 2022 18:42:31 GMT
+Received: from nam11-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam11lp2169.outbound.protection.outlook.com [104.47.57.169])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com with ESMTP id
+ 3gfwu29mny-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Mon, 06 Jun 2022 18:42:31 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=hNyo8TKJbC2S9JgN0SH7itiil6l7h9T1McD9TxEJ/68Oo7fl38GX079RiqWMooDBR1wXfajsPVwKTvRlyW6umYrDoA5l3YSNARHe4knq6+Wa7lQm2uIFYlLbH5Flyhe6Y7FSnRHzj7qwzTk3ggBzJb+eFUimzV/TvYEV6gFHotviJ/6mrVnc7Ji45bkrpvOiHBtUL1ZSC5Ze9t/Ixal/3onQ9IRgQPw6wuR4skGblGq46dtoaj+UMmKGsujNXruxVD9XbxSwP/5r07xXBiHX2oGSyOZUqngwj72qhaJonxEiTFQPaUDZflatOqIg+9La8UaNvQCux08STycjaiInTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Q3wI4oetDl3mtILlRPCplzUI2Q5yGCGvfFWKIEob/R4=;
+ b=VlK8jwvN1MHtMEh2r6pU7mRpWGIGC0JhAlngGEwiJEuzuIUTWf4/KrrZKPJ0i4VRvTcDs1qIBRKn0I5z43v7CEQ2salrBIFyQNFpQoNlimROP7d2clv58DJ1oLNfsDDgIxMsXw2hsya+O1fSTU2RTadnGn6JPCXeWaCUAugcBMUUhw+WUpLDwhMs76sf8m4hGGrpkdMQgkcg/OfaeedxMPga3sRX/fannuxWk/aleQrglVWE0LxE6SuuCO5weGRx0Vde4CAhvXkif1YKsGOiijewXDN8KQeLEygr1miyoqDSiGdLFNJlVW06HWlnujK2SOb2m3D7fdo8hcLIywP1Qw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Q3wI4oetDl3mtILlRPCplzUI2Q5yGCGvfFWKIEob/R4=;
+ b=IHuoNj5TH2d70q3I3qZi1uGW1gcJ09pAEZrNXWbyRnjsNnKuyGrF5xrNVQd//Oiqju2uYlp9bvM9KMP3yeYeBVcw6g/2XhjvQAOk4QikD7FOpFxHWQ9Sx0zpVM68u22sg7ksLjHBIVMk34II6mdKCxnzeHQnAVtgy2df2ckskAs=
+Received: from BN0PR10MB4822.namprd10.prod.outlook.com (2603:10b6:408:124::13)
+ by BN8PR10MB3297.namprd10.prod.outlook.com (2603:10b6:408:ce::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5314.12; Mon, 6 Jun
+ 2022 18:42:29 +0000
+Received: from BN0PR10MB4822.namprd10.prod.outlook.com
+ ([fe80::b83f:8a21:4959:6d3a]) by BN0PR10MB4822.namprd10.prod.outlook.com
+ ([fe80::b83f:8a21:4959:6d3a%8]) with mapi id 15.20.5314.019; Mon, 6 Jun 2022
+ 18:42:29 +0000
+Date: Mon, 6 Jun 2022 20:42:24 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Darren Kenny <darren.kenny@oracle.com>
+Cc: Jagannathan Raman <jag.raman@oracle.com>, grub-devel@gnu.org,
+ alec.r.brown@oracle.com
+Subject: Re: GRUB coverity fixes for CIDs 314020 and 314023
+Message-ID: <20220606184224.ul3emeqldodu74kp@tomti.i.net-space.pl>
+References: <cover.1654182611.git.jag.raman@oracle.com>
+ <m2czfp99i7.fsf@oracle.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <m2czfp99i7.fsf@oracle.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-ClientProxiedBy: AS9PR06CA0196.eurprd06.prod.outlook.com
+ (2603:10a6:20b:45d::22) To BN0PR10MB4822.namprd10.prod.outlook.com
+ (2603:10b6:408:124::13)
 MIME-Version: 1.0
-References: <20220606163656.1044299-1-robert@leblancnet.us>
- <CAEaD8JNQ6W5VQXOLLzg+OxyO-dLz4digs3nSQLoO1jjDUGY-KQ@mail.gmail.com>
-In-Reply-To: <CAEaD8JNQ6W5VQXOLLzg+OxyO-dLz4digs3nSQLoO1jjDUGY-KQ@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 6 Jun 2022 19:26:02 +0200
-Message-ID: <CAEaD8JPNh9Kvmz-zdKGbBOCPMOHg3FaSoWQ4K7cF58mD8+UUvw@mail.gmail.com>
-Subject: Re: [PATCH] Add some randomness to TCP source port selection.
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000db442d05e0cac472"
-Received-SPF: pass client-ip=2a00:1450:4864:20::62b;
- envelope-from=phcoder@gmail.com; helo=mail-ej1-x62b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 26761816-e311-43a9-1dce-08da47ec4f06
+X-MS-TrafficTypeDiagnostic: BN8PR10MB3297:EE_
+X-Microsoft-Antispam-PRVS: <BN8PR10MB32976AD710393F50CFA9A0BEE3A29@BN8PR10MB3297.namprd10.prod.outlook.com>
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: /hw1mHRGjVaOSbiTIRa216JDpSgaCAldXKxFdMmIEIXxlmdWf//W8DtBkmr4jkOm8S29tw/Jt3U/7hfW2nkFEhujh+TfKElkJcGbuCR+HjWeIxLffRiUSRipdxYa1vXhxJRNUTIbdqXnqmrqyii7dPHHOQva2IeUV+Ji7YF40TwJ8Ibc3sfh2Iy+NHrEtcxRAeMdUIDVUyA6stmgrpP84gYAWgFVJzpgSbc8XECrGiv7bN4fmaCMcxUsq2B3Rnrt6IwobCY0WcYR+qNG6GUa0AL+RlskfQaGADYaBRBK9cBMXuI7oN5bV60hZfrcnPYYlH+ODAXme0F58LPJwvi8Tp2z2/mI9ameJyNZa6KI+LseV407jb4O4oplssYVYYWn1Q6iKqV3QXiNjIoSDO9U4In47QTDyL+2gMXJxTsd8Vwu5/gl3+z7yNt4MPsKtTOk64vWuK2k7MfLTP5+3VPbvXS/pJRVrBczbbu1bsBHOOSBmXrSvEzCkTDobkN5PFgkcVAqHDFHWW8+xzJOz3z/h/3tVRc3fa39+2RhuCuvaEeUpf6npaNoFZRrhg3QgTBcKOiOsrGftkmR7wLEZlL5jKFQlunfZGsELeIHNThca11zwbxrDL1r236+Af4ofn6Byy7jCFPcGiGO25V7mw92Zoxjbqnu14bi+UwGOfhXiuUA1l5UYjGmvPq2dh2gAY3ZzwqVVre6d/+WJkuMSAZr9w==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BN0PR10MB4822.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230001)(366004)(44832011)(6512007)(9686003)(6636002)(26005)(86362001)(6666004)(8936002)(4744005)(52116002)(6506007)(38100700002)(316002)(5660300002)(186003)(6486002)(508600001)(1076003)(107886003)(4326008)(6862004)(66946007)(8676002)(2906002)(66476007)(38350700002)(66556008);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?yunKekXGJIzgLjmGQsaPbqUVb6oY7YY4lGukYYE6DEOxrJ2qafzYGqogVLtX?=
+ =?us-ascii?Q?cfWhOuA+lZ5Hip7OqWNxWUPkn0BNJfeVbnyh91BxV6a+jgHvHRoxGI23kJkV?=
+ =?us-ascii?Q?ODy1/cRu5ZpGMImdUhYJzJ+e49u/I+O13vRYuioi9zmSBV1GzSaBmeaWqIdJ?=
+ =?us-ascii?Q?mgHM18pmtmPuKuiuIDLpxiqzrrzfQfjdY2bjxzmnryJqwsyr7Sq4h4efm5+q?=
+ =?us-ascii?Q?U3sgo4OsNXYehh910rLsC4OYOju8Y2pCounPn7QCo7rzbuCInkdL9tKgTu3V?=
+ =?us-ascii?Q?Z0LCPz2jDSmdEvPLKWgZYQs9eXyGtl5+spcOhWQEl2D0d4HFu3HXWzl1aGZp?=
+ =?us-ascii?Q?2vnt7CYDMN32RpEkuPpyyEucMP9JVmRz6Y25wcZonuLRuxaZKX8ItNTi1TUu?=
+ =?us-ascii?Q?bfla1jfXtnF6cmIoVXnZZB1Px8I2GWSlanjKLi5xMnWxio7M3gCOlmj3BOch?=
+ =?us-ascii?Q?NEAckdb1Uo/+qdOAO9vSBLMwdt4VhhmWw3aIhVba9xtdlQqCevaiKFirzOBf?=
+ =?us-ascii?Q?hXFzJWivUUc0LREPlhtEFak6tEtwIpVbEsRMpiWLqjNLi8dUgq4pI4aKdAm5?=
+ =?us-ascii?Q?MdG2QSxIEB/UHK8uUUcur+yo2KbEssmZggLsECiV0ZpGlRyJ13F7vYr3HNv3?=
+ =?us-ascii?Q?I308b/ThyL0UyfZSYCb6hHX36kyfrvK/PXyJZ9xZKTojJkohYUFXW3/nckYw?=
+ =?us-ascii?Q?ZoxFAd4AHtC+a1aH8UhLehlSSVc68e+fRzi5ZJUTTtm9B7cSRxv5L5dZrQHr?=
+ =?us-ascii?Q?FRCvwrrgHaAObmVH6dvJddNLExufVcj8rExwaERQbt9RnnvuLOKGcAcOGFW2?=
+ =?us-ascii?Q?LP6/5ZJAGfGAmYgwMV5LZUI93QC9OfbySU4pdrMgTjOQPT+gMcuJW5cfic4e?=
+ =?us-ascii?Q?nH0bxEY3sbz9fp1XOj5lMClnCvUJeRJewFsLrloHeOIYISozLWRP6feUllk+?=
+ =?us-ascii?Q?mntaCGB41WoZenbE43b7UOb65T32fjeSeKpUPvlpMR0kHDAP/rHqMAlP6O6h?=
+ =?us-ascii?Q?VyeiQCGZeSj3OC4JkHbbbcw3v23nwlKhXo8iLeImtDWZAPSsE/L2MLZmb0UA?=
+ =?us-ascii?Q?0ytYJB4MhlHdUpiUjNPHdGfTJHreaqEQr0rZpXs9neIlx5A/HiJgUqpruBiY?=
+ =?us-ascii?Q?jtn7g3wQSaJnb0B4mZ2xroJ61X67+fX4O/Oq5L0od8Xdojv2TuiyU0+YLyoW?=
+ =?us-ascii?Q?CZuXSU7Xu0nJWElVh1+j+bSMscc4XusSGcsrfW1HU4j1RMIlGY17xIRqVuAr?=
+ =?us-ascii?Q?jjtphul+ykA3D+r0LShPoXRCA+KClHzWo+Gh2cRDR3fJ7CSZDrUyq0MfnO0S?=
+ =?us-ascii?Q?uvsF188rwX39BWF+pPZk7vaajG1HNnle9KTjcmZRS36Ta/NI+44PvCkgSdkV?=
+ =?us-ascii?Q?lDb+BAfbzMm3i8Ox9PLnn9cDaM/fqdnJasFa3U+R48ZAPq/HE44vJAs6x8jc?=
+ =?us-ascii?Q?k9bzKxhKCaPZvcX7gtIaa3NGg0WP++4LRQlZ2+bF4pJ4aoeC1XuzpLAQHcG9?=
+ =?us-ascii?Q?0Qu9F3wOsJViOJFE9RTIRKleU94G1ZvEnGV1KPSO6bvQAy5hsTwOUT9vYCXs?=
+ =?us-ascii?Q?zfyjhoHm42zPfxIwQ/fhv+9siSbBfWIYXfGQUObt/vpGI5AyuACr5c0iHGpP?=
+ =?us-ascii?Q?1LUq/NFGOBtCXLXz+HS1hgPN5Gxx6E3pHr3AWEncwAQ1GYlJrEbJJDy9KUMz?=
+ =?us-ascii?Q?ucWnXkOR3ZTVew2a9Pumaz1fIJAZJvUbloV9USYaLGOtMCwLMOla3vanwu9R?=
+ =?us-ascii?Q?Ap+Wj1nCsQ=3D=3D?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26761816-e311-43a9-1dce-08da47ec4f06
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB4822.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Jun 2022 18:42:29.1563 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7tNSSQ6b4d9aMTiyXZtgJ7pkAxpQc+663Y9g8+o/4gQYkBQyzJULPqBnTMnnloxxUCyxSpjt7b7AfsqUphleUg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN8PR10MB3297
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.517, 18.0.874
+ definitions=2022-06-06_05:2022-06-02,
+ 2022-06-06 signatures=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ mlxscore=0 bulkscore=0
+ malwarescore=0 phishscore=0 adultscore=0 suspectscore=0 mlxlogscore=978
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2204290000
+ definitions=main-2206060077
+X-Proofpoint-GUID: Rv4FXQPNeqKqSZW7QRvtHbKo_NKbLmge
+X-Proofpoint-ORIG-GUID: Rv4FXQPNeqKqSZW7QRvtHbKo_NKbLmge
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -68,156 +165,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Jun 2022 17:26:19 -0000
+X-List-Received-Date: Mon, 06 Jun 2022 18:42:48 -0000
 
---000000000000db442d05e0cac472
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Fri, Jun 03, 2022 at 02:12:00PM +0100, Darren Kenny wrote:
+> On Thursday, 2022-06-02 at 15:18:25 UTC, Jagannathan Raman wrote:
+> > Hi,
+> >
+> > This series addresses a couple of untrusted loop bounds flagged by
+> > Coverity in "grub-core/fs/zfs". Both the bugs addressed in this series
+> > are of the same type - caused by downcast of pointer from a strict type
+> > to a less strict type.
+> >
+> > Please share your thoughts on this.
+> >
+>
+> These changes look good to me, thanks for looking at them Jag.
+>
+> Reviewed-by: Darren Kenny <darren.kenny@oracle.com>
 
-Le lun. 6 juin 2022, 19:25, Vladimir 'phcoder' Serbinenko <phcoder@gmail.co=
-m>
-a =C3=A9crit :
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-> 256 is a bad modulo. A prime would be a much better one for those
-> purposes. Also get_time_ms counts up from arbitrary point in time, often
-> boot. I suggest using some combination of etc
->
-RTC, not etc
-
->
->  and get_time to seed an LFSR algorithm
->
-> Le lun. 6 juin 2022, 18:37, Robert LeBlanc <robert@leblancnet.us> a
-> =C3=A9crit :
->
->> GRUB uses a static source TCP port and increments for each new
->> connection. When rapidly restarting GRUB this can cause issues with some
->> firewalls that suspect that a reply attack is happening. In addition
->> GRUB does not ACK the last FIN,ACK when booting the kernel and initrd
->> from HTTP for example. This cause the remote HTTP server to keep the TCP
->> session in TIME_WAIT and reject new connections from the same port
->> combination when restarted quickly. This helps to work around both
->> problems by shifting the source port by a small amount based on time.
->>
->> The missing final ACK should also be addressed, but I'm not sure how to
->> resolve that.
->>
->> Signed-off-by: Robert LeBlanc <robert@leblancnet.us>
->> ---
->>  grub-core/net/tcp.c | 4 ++--
->>  1 file changed, 2 insertions(+), 2 deletions(-)
->>
->> diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
->> index 93dee0caa..2eefd3168 100644
->> --- a/grub-core/net/tcp.c
->> +++ b/grub-core/net/tcp.c
->> @@ -569,7 +569,7 @@ grub_net_tcp_open (char *server,
->>    struct grub_net_network_level_interface *inf;
->>    grub_net_network_level_address_t gateway;
->>    grub_net_tcp_socket_t socket;
->> -  static grub_uint16_t in_port =3D 21550;
->> +  grub_uint16_t in_port =3D 21550 + grub_get_time_ms () % 256;
->>    struct grub_net_buff *nb;
->>    struct tcphdr *tcph;
->>    int i;
->> @@ -603,7 +603,7 @@ grub_net_tcp_open (char *server,
->>    socket->inf =3D inf;
->>    socket->out_nla =3D addr;
->>    socket->ll_target_addr =3D ll_target_addr;
->> -  socket->in_port =3D in_port++;
->> +  socket->in_port =3D in_port;
->>    socket->recv_hook =3D recv_hook;
->>    socket->error_hook =3D error_hook;
->>    socket->fin_hook =3D fin_hook;
->> --
->> 2.35.1
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
-
---000000000000db442d05e0cac472
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le lun. 6 juin 2022, 19:25, Vladimir &#39;phcoder&#39;=
- Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&=
-gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D=
-"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div dir=3D=
-"auto">256 is a bad modulo. A prime would be a much better one for those pu=
-rposes. Also get_time_ms counts up from arbitrary point in time, often boot=
-. I suggest using some combination of etc</div><div dir=3D"auto"></div></bl=
-ockquote></div></div><div>RTC, not etc</div><div><div class=3D"gmail_quote"=
-><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
-px #ccc solid;padding-left:1ex"><div dir=3D"auto"><br></div><div dir=3D"aut=
-o">=C2=A0and get_time to seed an LFSR algorithm</div><br><div class=3D"gmai=
-l_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. 6 juin 2022, 18:37, =
-Robert LeBlanc &lt;<a href=3D"mailto:robert@leblancnet.us" target=3D"_blank=
-" rel=3D"noreferrer">robert@leblancnet.us</a>&gt; a =C3=A9crit=C2=A0:<br></=
-div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-lef=
-t:1px #ccc solid;padding-left:1ex">GRUB uses a static source TCP port and i=
-ncrements for each new<br>
-connection. When rapidly restarting GRUB this can cause issues with some<br=
->
-firewalls that suspect that a reply attack is happening. In addition<br>
-GRUB does not ACK the last FIN,ACK when booting the kernel and initrd<br>
-from HTTP for example. This cause the remote HTTP server to keep the TCP<br=
->
-session in TIME_WAIT and reject new connections from the same port<br>
-combination when restarted quickly. This helps to work around both<br>
-problems by shifting the source port by a small amount based on time.<br>
-<br>
-The missing final ACK should also be addressed, but I&#39;m not sure how to=
-<br>
-resolve that.<br>
-<br>
-Signed-off-by: Robert LeBlanc &lt;<a href=3D"mailto:robert@leblancnet.us" r=
-el=3D"noreferrer noreferrer" target=3D"_blank">robert@leblancnet.us</a>&gt;=
-<br>
----<br>
-=C2=A0grub-core/net/tcp.c | 4 ++--<br>
-=C2=A01 file changed, 2 insertions(+), 2 deletions(-)<br>
-<br>
-diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c<br>
-index 93dee0caa..2eefd3168 100644<br>
---- a/grub-core/net/tcp.c<br>
-+++ b/grub-core/net/tcp.c<br>
-@@ -569,7 +569,7 @@ grub_net_tcp_open (char *server,<br>
-=C2=A0 =C2=A0struct grub_net_network_level_interface *inf;<br>
-=C2=A0 =C2=A0grub_net_network_level_address_t gateway;<br>
-=C2=A0 =C2=A0grub_net_tcp_socket_t socket;<br>
--=C2=A0 static grub_uint16_t in_port =3D 21550;<br>
-+=C2=A0 grub_uint16_t in_port =3D 21550 + grub_get_time_ms () % 256;<br>
-=C2=A0 =C2=A0struct grub_net_buff *nb;<br>
-=C2=A0 =C2=A0struct tcphdr *tcph;<br>
-=C2=A0 =C2=A0int i;<br>
-@@ -603,7 +603,7 @@ grub_net_tcp_open (char *server,<br>
-=C2=A0 =C2=A0socket-&gt;inf =3D inf;<br>
-=C2=A0 =C2=A0socket-&gt;out_nla =3D addr;<br>
-=C2=A0 =C2=A0socket-&gt;ll_target_addr =3D ll_target_addr;<br>
--=C2=A0 socket-&gt;in_port =3D in_port++;<br>
-+=C2=A0 socket-&gt;in_port =3D in_port;<br>
-=C2=A0 =C2=A0socket-&gt;recv_hook =3D recv_hook;<br>
-=C2=A0 =C2=A0socket-&gt;error_hook =3D error_hook;<br>
-=C2=A0 =C2=A0socket-&gt;fin_hook =3D fin_hook;<br>
--- <br>
-2.35.1<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
-=3D"_blank">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
-/listinfo/grub-devel</a><br>
-</blockquote></div>
-</blockquote></div></div></div>
-
---000000000000db442d05e0cac472--
+Daniel
 
