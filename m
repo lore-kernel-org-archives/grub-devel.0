@@ -1,74 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nxvZD-0002h2-5G
-	for mharc-grub-devel@gnu.org; Sun, 05 Jun 2022 15:05:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37572)
+	id 1ny57j-0005Rl-KB
+	for mharc-grub-devel@gnu.org; Mon, 06 Jun 2022 01:17:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:32876)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nxvZ9-0002gt-RI
- for grub-devel@gnu.org; Sun, 05 Jun 2022 15:05:36 -0400
-Received: from mail-vs1-xe33.google.com ([2607:f8b0:4864:20::e33]:33647)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1nxvZ7-0006Kq-K0
- for grub-devel@gnu.org; Sun, 05 Jun 2022 15:05:35 -0400
-Received: by mail-vs1-xe33.google.com with SMTP id x187so12038998vsb.0
- for <grub-devel@gnu.org>; Sun, 05 Jun 2022 12:05:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=g0UThmMbwUJOyQtHkenUP2CXtKCf53s8tzgJblz5pvY=;
- b=apdZ+d0kI3L55+bAguzm54+I+4RBs/4rRHb0n+Y4Rap2AgvVAE5yP3/sV6xQnEmQ2i
- djH9Fk2ah4BNb7b2j0WSpQIeE6oNw5GXx4iNq0XdDEUxnIq/z9WXNgAr8x+vrFchnHT0
- l0BUVvs9zXcQZo2X1nIrxNxsVECBRshkSX49wdqGwAN1FZazuxkfz5zA2yvVv2IEC+a9
- PQdZEQmv+yrIBNztTJQrOvdD/sJq4/NYgG5p7gZVEkcSBL6uKJ/OZ832K03yPy1W1O92
- NychC++UQMpFvtXIXC9oXUEAoST+bCn8+6xstM+QmjIdRJGVzyR7Sq+pc9Z8wAKiTupP
- u3iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=g0UThmMbwUJOyQtHkenUP2CXtKCf53s8tzgJblz5pvY=;
- b=BU+hJhIoHaL28lNvhKFkEzWtn9pqL8Gz+zfSttZsgWHFIMJSA24a959vz4F7DvRlFJ
- rDKC+eNCZGq+Y0HM4WEkmSdFT+8NfEI6rXo5/4oc6ZjmiyNWO21hNcNiMDcWu5lsw+Yl
- 05PHunZw13VrJdCp4rmYqMqtNzfXUj39S3o6tkhaIgt5Xfp79lnxtetNOQFz7RSfztb7
- 7mIbJjilFP7faCntYa9VCH+GucbzCZaptcyKxvIWq/pv46zadr1u4bQg2mJxbzn4bxYQ
- xmnBZz7zk1nys/1EGIV5VuP2AjiVNfD020IsqvVjandSErzlGHju08+eLfKiNCsJSD//
- UaoQ==
-X-Gm-Message-State: AOAM532Sc2rPGOpq8GvMjvLzyNJUgVePvXX5T5yu+rfirhsPxwJUGRWR
- 3jTC4LD0J2gqa1TBwKZb/gEqgg==
-X-Google-Smtp-Source: ABdhPJwZfq6T5VI39lfdsQrEXbnXWRoJdMibE4jvnRxtQNiYltfRba5P193AQMVthFv2Y0msocWqcw==
-X-Received: by 2002:a67:2246:0:b0:34a:46d:4f48 with SMTP id
- i67-20020a672246000000b0034a046d4f48mr8061982vsi.4.1654455926026; 
- Sun, 05 Jun 2022 12:05:26 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- n18-20020a67ee92000000b00349784de39dsm1369040vsp.3.2022.06.05.12.05.24
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 05 Jun 2022 12:05:25 -0700 (PDT)
-Date: Sun, 5 Jun 2022 14:04:02 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Patrick Steinhardt <ps@pks.im>
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1ny57g-0005Pd-9x
+ for grub-devel@gnu.org; Mon, 06 Jun 2022 01:17:52 -0400
+Received: from out1-smtp.messagingengine.com ([66.111.4.25]:59525)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1ny57d-0000hq-Ho
+ for grub-devel@gnu.org; Mon, 06 Jun 2022 01:17:51 -0400
+Received: from compute2.internal (compute2.nyi.internal [10.202.2.46])
+ by mailout.nyi.internal (Postfix) with ESMTP id CA0065C00F5;
+ Mon,  6 Jun 2022 01:17:39 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute2.internal (MEProxy); Mon, 06 Jun 2022 01:17:39 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+ :content-type:date:date:from:from:in-reply-to:in-reply-to
+ :message-id:mime-version:references:reply-to:sender:subject
+ :subject:to:to; s=fm2; t=1654492659; x=1654579059; bh=qJvoK5bC9Y
+ CxavShBRynyiuqpeqiSVYcCSNdKJCy79w=; b=xw5haayj7jMWCUlFItuLaKkuz+
+ zLrCemwNPF2IMSyd89cV6tIVs3bvXeGFppcBWHqoXkHUx5XhPOkVjRCfj2MEpPF8
+ FHNewv7tRtFg0uT2w7Dpr3AENx4PyNtMBOB0iI0yRTnLAptOYwj/ty6HBuItk0bC
+ 9R0euM15cg+YMDxWeokBLLNb5Jfeid751Ga7r9zw1Q9sUwjR929dnnP3VERdyPzU
+ VbeYQpDXrj5gbm2BfElYb3YK+0IrzrXlTBTlVmGB0carjkAdyx8NGaEBovph7MMq
+ aapJQ7HJAXQdnFP9IBd/bta+XzwKMiumh08qQDanz7OwPTSE4gatew6zzjNA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
+ :feedback-id:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:sender:subject:subject:to:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm2; t=1654492659; x=1654579059; bh=qJvoK5bC9YCxavShBRynyiuqpeqi
+ SVYcCSNdKJCy79w=; b=NeLKZXdZnXOTwc606XlNA6mE4ocmKVdWyNjBywn/H95Y
+ YEylHOTIO8PKUr6j8RVe5z0ILPDWaR8S8f5eqBLSeDjta4YAvuLLlhmObN/Rd7AR
+ w0h9JKj3bto4ll9bApxQ3upQhdngMWM4gCZ8iuqeDZUUGTnyETKnduFzXF5sy9ZX
+ hkGEFa8yxbA/kYURUXGNqyrq9P04rTKTAVzBqA3BT2mfV2nrwqN+m6FGxk6AbBeQ
+ v9E4Hd7R9js+aDKACo1XwHjiH4k8hpX2dQbckJSCk35u/+PIPwFLsrZGdTtL1pY6
+ xZc40JBAJXLuFC4H+f8IX205tOhwx9tG1HcuGmCdaQ==
+X-ME-Sender: <xms:842dYp9ViBwJ7l8xYv8W_sY9_j9vp3iSRncSPp8xYLaI1QiO_AmqmQ>
+ <xme:842dYttqg7voJAdIdnGZCdUC4bhCPHURzKscGZb38HBK_e13il0SVt1YMDLvUjvIj
+ loRbWfjbIZWOfpaDQ>
+X-ME-Received: <xmr:842dYnCZOUzJRm5H6evtakJPN2ldWm1c0lQI74s-_O89sJZn5peTfipiZwM6kA_bvQ2CZ_RM-g6mPRdT20UeaR90iphJriaitvBhj412m3z2AdkpwApJxFs>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedruddtuddgleefucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvfevuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
+ ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
+ hrnhepueektdevtdffveeljeetgfehheeigeekleduvdeffeeghefgledttdehjeelffet
+ necuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhsse
+ hpkhhsrdhimh
+X-ME-Proxy: <xmx:842dYtdghAyeZ5tckPgOK-b8sFDBkF_u8IRHdd83NOInfPGhJTIezg>
+ <xmx:842dYuMp1jdz5xlNrB6o1wAkRxDt4xFcVc21ltYBP43wCP6zvnASrw>
+ <xmx:842dYvlj_CdG2RU6cb7pOuz0T9bKTbWhNTbdSQGtg40GoR4o9ylKqg>
+ <xmx:842dYg0QoHgKYk1yGozBHnI7x7pnFC2RJDR9WDqzeeR-MyscjMOSPg>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 6 Jun 2022 01:17:38 -0400 (EDT)
+Received: from localhost (tanuki [10.192.0.23])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 3f6cb797
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Mon, 6 Jun 2022 05:17:31 +0000 (UTC)
+Date: Mon, 6 Jun 2022 07:18:28 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v3 2/2] luks2: Fix decoding of digests and salts with
- escaped chars
-Message-ID: <20220605135912.7367be4b@crass-HP-ZBook-15-G2>
-In-Reply-To: <69424b2d168490f425e1931b81a73c6149110372.1653926123.git.ps@pks.im>
+Subject: Re: [PATCH v3 1/2] json: Add function to unescape JSON-encoded strings
+Message-ID: <Yp2OJEo47DwwPVMU@tanuki>
 References: <cover.1653926123.git.ps@pks.im>
- <69424b2d168490f425e1931b81a73c6149110372.1653926123.git.ps@pks.im>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+ <3055f9f2fb2e2b418c037a4a3c1059b05f8b2701.1653926123.git.ps@pks.im>
+ <20220605140044.5140c94e@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e33;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe33.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="+8RvQ1WLZthiQmfB"
+Content-Disposition: inline
+In-Reply-To: <20220605140044.5140c94e@crass-HP-ZBook-15-G2>
+Received-SPF: pass client-ip=66.111.4.25; envelope-from=ps@pks.im;
+ helo=out1-smtp.messagingengine.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,112 +95,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Jun 2022 19:05:36 -0000
+X-List-Received-Date: Mon, 06 Jun 2022 05:17:52 -0000
 
-On Mon, 30 May 2022 18:01:05 +0200
-Patrick Steinhardt <ps@pks.im> wrote:
 
-> It was reported in the #grub IRC channel on Libera that decryption of
-> LUKS2 partitions fails with errors about invalid digests and/or salts.
-> In all of these cases, what failed was decoding the Base64
-> representation of these, where the encoded data contained invalid
-> characters.
-> 
-> As it turns out, the root cause is that json-c, which is used by
-> cryptsetup to read and write the JSON header, will escape some
-> characters by prepending a backslash when writing JSON strings by
-> default. Most importantly, json-c also escapes the forward slash, which
-> is part of the Base64 alphabet. Because GRUB doesn't know to unescape
-> such characters, decoding this string will rightfully fail.
-> 
-> Interestingly, this issue has until now only been reported by users of
-> Ubuntu 18.04. And a bit of digging in fact reveals that cryptsetup has
-> changed the logic in a054206d (Suppress useless slash escaping in json
-> lib, 2018-04-20), which has been released with cryptsetup v2.0.3. Ubuntu
-> 18.04 is still shipping with cryptsetup v2.0.2 though, which explains
-> why this is not a more frequent issue.
-> 
-> Fix the issue by using our new `grub_json_unescape ()` helper function
-> that handles unescaping for us.
-> 
-> Reported-by: Afdal
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> ---
->  grub-core/disk/luks2.c | 28 ++++++++++++++++++++++++----
->  1 file changed, 24 insertions(+), 4 deletions(-)
-> 
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index bf741d70f..623607794 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -384,6 +384,24 @@ luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
->    return cryptodisk;
->  }
->  
-> +static grub_err_t
-> +luks2_base64_decode (const char *in, size_t inlen, grub_uint8_t *decoded, idx_t *decodedlen)
+--+8RvQ1WLZthiQmfB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-We should use grub_size_t instead of size_t here and below.
+On Sun, Jun 05, 2022 at 02:00:44PM -0500, Glenn Washburn wrote:
+> On Mon, 30 May 2022 18:01:01 +0200
+> Patrick Steinhardt <ps@pks.im> wrote:
+>=20
+> > JSON strings require certain characters to be encoded, either by using a
+> > single reverse solidus character "\" for a set of popular characters, or
+> > by using a Unicode representation of "\uXXXXX". The jsmn library doesn't
+> > handle unescaping for us, so we must implement this functionality for
+> > ourselves.
+> >=20
+> > Add a new function `grub_json_unescape ()` that takes a potentially
+> > escaped JSON string as input and returns a new unescaped string.
+> >=20
+> > Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> > ---
+> >  grub-core/lib/json/json.c | 98 +++++++++++++++++++++++++++++++++++++++
+> >  grub-core/lib/json/json.h | 12 +++++
+> >  2 files changed, 110 insertions(+)
+> >=20
+> > diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
+> > index 1c20c75ea..3e5e25f79 100644
+> > --- a/grub-core/lib/json/json.c
+> > +++ b/grub-core/lib/json/json.c
+> > @@ -262,3 +262,101 @@ grub_json_getint64 (grub_int64_t *out, const grub=
+_json_t *parent, const char *ke
+> > =20
+> >    return GRUB_ERR_NONE;
+> >  }
+> > +
+> > +grub_err_t
+> > +grub_json_unescape (char **out, size_t *outlen, const char *in, size_t=
+ inlen)
+>=20
+> Why not grub_size_t instead of size_t?
+>=20
+> > +{
+> > +  grub_err_t ret =3D GRUB_ERR_NONE;
+> > +  size_t inpos, resultpos;
+>=20
+> Same here.
+>=20
+> > +  char *result;
+> > +
+> > +  result =3D grub_calloc (1, inlen + 1);
+>=20
+> Should check for grub_calloc failure.
+>=20
+> I like the idea of being able to do an inplace conversion if in =3D=3D
+> *out, which would save on memory and be safe as the out string length
+> should always be less than or equal to the length of the in string.
+> I'll admit its not really necessary for the current use-case.
+[snip]
 
-> +{
-> +  size_t unescaped_len;
-> +  char *unescaped;
+Yeah, I thought about this, and in fact my first iteration did exactly
+that. But it complicates the interface somewhat given that you now have
+to pass in the caller-allocated size, return the end result's size and
+also have to somehow handle NUL-terminating the result. So altogether it
+added complexity and felt a lot more fragile compared to just allocating
+the result array.
 
-I like initializing this to NULL so that its explicit to
-grub_json_unescape() that it doesn't point to a valid buffer. But not
-as important if grub_json_unescape() never tries to read from it.
+Patrick
 
-> +  bool successful;
-> +
-> +  if (grub_json_unescape (&unescaped, &unescaped_len, in, inlen) != GRUB_ERR_NONE)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not unescape Base64 string");
-> +
-> +  successful = base64_decode (unescaped, unescaped_len, (char *)decoded, decodedlen);
+--+8RvQ1WLZthiQmfB
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Here we call outside of GRUB land and so unescaped_len will get coerced
-to size_t. Would this cause any problems? (I suspect not, but we should
-do an explicit cast)
+-----BEGIN PGP SIGNATURE-----
 
-> +  grub_free (unescaped);
-> +  if (!successful)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not decode Base64 string");
-> +
-> +  return GRUB_ERR_NONE;
-> +}
-> +
->  static grub_err_t
->  luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
->  		  grub_size_t candidate_key_len)
-> @@ -395,9 +413,11 @@ luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
->    gcry_err_code_t gcry_ret;
->  
->    /* Decode both digest and salt */
-> -  if (!base64_decode (d->digest, grub_strlen (d->digest), (char *)digest, &digestlen))
-> +  if (luks2_base64_decode (d->digest, grub_strlen (d->digest),
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmKdjiMACgkQVbJhu7ck
+PpT0NBAAnPaGdxJr4L1mDM3DJabtx+B6GqDbtPc64E0zPgFVMxut5xfKvU9aT7DC
+2suSPtCjb6T4o/k8Jgeuc5TKrsLbQ4+Clf2aDyfGhrSel/vgtDHk+ndkdJ9Tp5x9
+A9UQjKk0LOEkttGoV+KNw4e9WgkWvGLbqz21mv84/V9nKFC11zITlutxMK8sMFZu
+iUkiTPOvPoEQLUumfIPXz7SQezk7io7J4yqKM61HawvhiRXJdoy4GLmNc6BoTJy0
+mYAat0dfrKDt6YqIl3yAMzlXXMs6jc28Hk9wDUqMudB6ZWKP334CXVxS7snV1Sl0
+TpYAnqxo+6LwJpf9OY8FJ04QLpz+iV53Bc9Bi7glFd/be1Fx5LdaPgv+zZDJ3aFt
+cKF2OiNqecAaGtVilxgOjwaX6+C8IJ68b++cejvU8NPpoRsxkAVBJWCNEALguOhw
+9156yDtxTwcfAD4RZpXSNbHBO8F1qvcxyW0b4UNRXrdpRW7G8NH0SZR7Otfb+0Ow
++8W8tyrY9+YrCnb5SEBLhKaDMBUdiR548xzIC9plX3Pnxsad4GHD060H5US/d73t
+aJV6tPthqv5eNd5kBLVog1MJ87OhfX3joIlScJYGb5Jj3sfnEwRZZqbobxcj6nfG
+FjU9H635tBWpiTqyp/lu2avrtjoXsbB2I3UgEmKBFZp1UC3fMpg=
+=UJ2X
+-----END PGP SIGNATURE-----
 
-grub_strlen() returns a grub_size_t, which is getting coerced to size_t
-here. I would prefer to have the luks2_base64_decode() signature
-changed.
-
-> +			   digest, &digestlen) != GRUB_ERR_NONE)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest");
-> -  if (!base64_decode (d->salt, grub_strlen (d->salt), (char *)salt, &saltlen))
-> +  if (luks2_base64_decode (d->salt, grub_strlen (d->salt),
-> +			   salt, &saltlen) != GRUB_ERR_NONE)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest salt");
->  
->    /* Configure the hash used for the digest. */
-> @@ -435,8 +455,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
->    gcry_err_code_t gcry_ret;
->    grub_err_t ret;
->  
-> -  if (!base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
-> -		     (char *)salt, &saltlen))
-> +  if (luks2_base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
-> +			   salt, &saltlen) != GRUB_ERR_NONE)
->      {
->        ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot salt");
->        goto err;
-
-Glenn
+--+8RvQ1WLZthiQmfB--
 
