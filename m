@@ -1,75 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nycbB-0007md-FM
-	for mharc-grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37410)
+	id 1nycbD-0007nV-Gt
+	for mharc-grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37436)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1nycb3-0007fi-3J
+ id 1nycb4-0007fp-Ay
  for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:26 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:62902)
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:4178)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1nycaw-0005Qz-Er
- for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:24 -0400
-Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 257F90dP018341
- for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:17 GMT
+ id 1nycay-0005RF-84
+ for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:26 -0400
+Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 257F99l0006877
+ for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:19 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : subject :
  date : message-id : in-reply-to : references : content-type :
  mime-version; s=corp-2021-07-09;
- bh=tfSv3l4vJ4QjRxwH9y2WmTW2tpGUm6EKPHaQ+ZPA8Do=;
- b=H++AINetpmf4gjP025lIc2ZfXMtABNTFdand4iAQBw5We7s7W9XJPzxJOKuky5GcPiUY
- /B3GQvRVtmWnhG1eRqew6W4Q5EGQCGqUrppLlTr5JnuAHZ6PEQkbAktq2E72nsOsgCNB
- 1HS6uqZZjb/ijuOGO5E5a2X7BGpJ3a4y9YYuQ4ysDi331/s10PfD5mu2r3BJccKgCqqj
- I6RDDGbCm2KBf89bmFPwHlceHjGdOYmUs2wUuKvMetGRwkfGt4EvUXRW+OAtYdC+uF8k
- Q086dow9GsnZZm2rIwSKr4XpiAxQZUwQ2lj72wT3tSA+kPdFJ3HLXTo7cZv4uBPRg0up gw== 
+ bh=LSRW1h2L7yKZN5+p7aTGAvY5y62SP1Mxq0IExTMsk6M=;
+ b=ZaYIvNl3ZmqxVvuLH6aDrj8+BaJ+/nDGXCYACtwfPwfDPExDSm7/Xov7oEt4ZpuZt08L
+ tLRMi+rgaaIDW4LSKqLtwivoGWjgHrqJx8/0TNdvbHdy2u6jAOGztRBaL8bmANLHO4GW
+ dTJZW+36o9Is9aBknxn712NFtH/hqrTCWtKJ99r1KmoV5dlAPsvEi39yde2rgvuVTooM
+ IOPlXzfD6Ug48PrxUU5BzFK2rnt0cWUZHYxUO2bKKuryRzFX0NQxWCTvbFdUywyTts8p
+ ogeMoNMI3sJqCuHlIHfDxCx7fihMUG6bpsSEN1qqF9mcW9kMF8ujYQ0wc/R3rNk1llvE ug== 
 Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
  (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3gfyeke9sw-1
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3ghexebrtu-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:16 +0000
+ for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:18 +0000
 Received: from pps.filterd
  (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
  by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
- with SMTP id 257H0RFi012607
- for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:14 GMT
-Received: from nam11-co1-obe.outbound.protection.outlook.com
- (mail-co1nam11lp2170.outbound.protection.outlook.com [104.47.56.170])
+ with SMTP id 257H0Ri9012583
+ for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:17 GMT
+Received: from nam12-mw2-obe.outbound.protection.outlook.com
+ (mail-mw2nam12lp2042.outbound.protection.outlook.com [104.47.66.42])
  by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com with ESMTP id
- 3gfwu2pxym-1
+ 3gfwu2py57-2
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:14 +0000
+ for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:17 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=Dj/XZ+vkfNhXqZFYUk/JwtHZhmDS92uLxqNFm/kWcBMPyBbU8HYjmA3oHVVk4ZX7uWL9DLyqJfSFV4V+03g5OPaNU1OlQ4NDCNApfDx7ir8qZk1zen3Yql7cb8Tr0xhCMrip5jiRrIricxJZT4uEsU0c6iR9zbh3qJxzu6bEkzan9nskY1zOTFMy5nMsgdaRcK+WqXt9i/SrfSAL4cmrS4HQcuU6T5dYJwpEM3lPHEXsBYy6P4vuL8IhQuNl0zLomjWNop9cdJlLk9I2kX8beg2l5qk5QJdNKOYCftZIN65taw6rH9sNc7BwpdM8dOhgiY1bbyp80iNDhm8ThQTGBQ==
+ b=VBcb4HaXDFnNt+nGlzNsVanuusn0SyQMJv7cH9D0X06x45qFZpgLb2SkXNkC+y6wN/GXmJfBMbFvbQ7POybuffUWXEpCl0uxwEuAFXScZf/ZgdQfwWv7wBvwiC0pUSbYufZeI77gqhslmFLWpY6G6M0+fK7A9b0LYXJ8boUNSPlsmuEnE/09DMT2w2+dPnQLp8CrOu0hMiKtWvci9AJDu5yXmaTyLba2Ah+TuZ4ZFsiAG7Q5apiZQ3bIbWaJqKx6zYXg0Lvj/nMlOKrqemIvayr1fKreqT5IdZhbvu2w54E/j4S9BHFL929oSosVznQ7UWHxjIXqCDZVRiAhazkWtg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tfSv3l4vJ4QjRxwH9y2WmTW2tpGUm6EKPHaQ+ZPA8Do=;
- b=YtCem1Qovng01j6ZANWwQGokvCEk9FknZKXMnOcFOoOTSOaKnrzYkmuilYcDl1bV+SKQHxu5YjwxYYiCdXVGVUMznan0HzgcTRVNe/cminf7NIj0I+sGcvyBLV0DLSeL3EAqAtvleUKIobW62vU0J/QjI04HJSeII1KMbkZqWQq+uIiQi7LzP5678fIqH4cDcGc1DqoRbmTtQZuQlLrkV16L2hZSQoom+73nXebMfAsWEe6UE7EwFq6jyJeU5ne3c4gNQPkXcDvIFLySj6Y41mXi4UaPTct1Epi2cMhR96vCpAXovntosNBQ+IYMlvh6a4wLp9lFA7UNy06O4ZZyJQ==
+ bh=LSRW1h2L7yKZN5+p7aTGAvY5y62SP1Mxq0IExTMsk6M=;
+ b=JoVX+0uhVfyENwBzA3j6gfL4+HoHZl4h/+/MlzgdKb52BZGyaxTLiAQSKFhLg4TE5JHx5f3MGcOnW6dxgbRsCColXbb2ct7F4ZF2dYrmaRqJefTeCB2AyrtoKVsg9dVXDp3OnM6qlJgLHCMhd9VOlJ1nXsndZHilAaHNei0xWvg4H98GLbyqG96kndsLG/N4HHgwgmj7/EMgICsqCGwg5ok/nTU2tM4l6oTnrSjRExzHich2PHoWI+CczOidoYDLEr3LPAsH7dveYc/whHeNpimTgcz0QS9ScylCHrzntLsm+3KXAcQfm11h6dZaqF8MaNlrXatTIoF/A4B2+CUIkw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tfSv3l4vJ4QjRxwH9y2WmTW2tpGUm6EKPHaQ+ZPA8Do=;
- b=faEj054a7Bvn11ug6UFf/HpjPjRxRIii0A2/ZggIJ4y6f6B7C/xcXB9c7kKPCku0FTHHVfe63gh97f9aAMuCPD+QI7t/X/e+EpeZs/YMn5wxwLL6e4OjV2Uae7yGuMYml7E31jFpMaDf5NZ6u1ppBxko9ejT2hZsQf2vNDPAGVo=
+ bh=LSRW1h2L7yKZN5+p7aTGAvY5y62SP1Mxq0IExTMsk6M=;
+ b=zA8n/hDrc2bOMOnRkXssgo9wl3bvnjdAFV+zDkn0AQYtmpdlbH2hNySyyQ8Hu+QXRpTOkRDMMHd6kqRBxEo5ei+vJB0XG9jt/WRfftSDOjU2cRTeGUbJqUn+pCvzuEs6I/5z3KqUBv9RZBcfJ+V0Uc06f5A1q5e/5ep/Qqv0rdA=
 Received: from BN0PR10MB4822.namprd10.prod.outlook.com (2603:10b6:408:124::13)
  by SJ0PR10MB5787.namprd10.prod.outlook.com (2603:10b6:a03:3dd::6)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5314.12; Tue, 7 Jun
- 2022 17:02:12 +0000
+ 2022 17:02:16 +0000
 Received: from BN0PR10MB4822.namprd10.prod.outlook.com
  ([fe80::b83f:8a21:4959:6d3a]) by BN0PR10MB4822.namprd10.prod.outlook.com
  ([fe80::b83f:8a21:4959:6d3a%8]) with mapi id 15.20.5314.019; Tue, 7 Jun 2022
- 17:02:11 +0000
+ 17:02:15 +0000
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 11/30] video/readers/jpeg: Abort sooner if a read
- operation fails
-Date: Tue,  7 Jun 2022 19:01:20 +0200
-Message-Id: <20220607170139.19968-11-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 16/30] net/ip: Do IP fragment maths safely
+Date: Tue,  7 Jun 2022 19:01:25 +0200
+Message-Id: <20220607170139.19968-16-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20220607170032.cnhkkxtnsvrzg6te@tomti.i.net-space.pl>
 References: <20220607170032.cnhkkxtnsvrzg6te@tomti.i.net-space.pl>
@@ -79,57 +78,57 @@ X-ClientProxiedBy: AS8P250CA0004.EURP250.PROD.OUTLOOK.COM
  (2603:10b6:408:124::13)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: a22822d1-6934-448b-57a0-08da48a776b0
+X-MS-Office365-Filtering-Correlation-Id: ff5a0944-8b8e-4ba9-67bb-08da48a77942
 X-MS-TrafficTypeDiagnostic: SJ0PR10MB5787:EE_
-X-Microsoft-Antispam-PRVS: <SJ0PR10MB5787D907E661753863D65E0DE3A59@SJ0PR10MB5787.namprd10.prod.outlook.com>
+X-Microsoft-Antispam-PRVS: <SJ0PR10MB578726B32DF574CE0E92DEEDE3A59@SJ0PR10MB5787.namprd10.prod.outlook.com>
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: qK+uyoOLgXLLy6TGo+oe8dNiVCNZ4kuZGdqBM86iqa8CA/bdDRYkQw+fMtYQZ4iLwglGACrwBp/WuiZc9ROS/0sn+xspkh7l0wSBxYF71aAhZeOoF00K3ru325IH5/Yci44RNlVDGmMICRnUMo0CPupvY6egtd89CjcFjhQzLR+ayL1vrt/iyRYTHUgPeXXduu1J8G+4eSd9xhat1flmE6KcuLFDi6MLckzimlpI/Q00kL8g0s8h/IkEdHNuzjqICrWVKV7EZO2oQoiNHZmUhlz8PivJj9w7d4Bm2dIlbIhTH88fhUlKu3jwrGAMJWt7pX8Q0wmboeDqbAxWxiEg+ZdeuDGWLaPF/8lvWbdJA/c+9kMFqO4+9Ca6YHqOgMIkcz9JPUI5vYSMVtHr4vlFul7UBF/g51QcyjBM9jb9wbbTBXXjcja2a6XtDNuBe8hf7+bfRSm5Bdx7Lv+RAEMchm9Owq6WOV6s+23xA1dQo9HYdgTSGiX1r5XILqlwUh714kPEH11Kob1JQnVs2jhQzpqEmFE/rHeeANmARWllzySvllHM6lY7y3LcaVyFzjROYD0W7Dq93YW+E8TPeY0bqIDZagveKpQPN8shn6k/TBRtyDhd7sCsl046II6mUOSeVoP1cc7zWqmITF2sgE5Zi4QbBP0qCFDepyUJwxcp9+QIqmPg11R8w01xUvdofRTTHyYrJt88LZj2QxS9J4Gbnw==
+X-Microsoft-Antispam-Message-Info: u70zmVP/H8uzNQAbtRdc3cEbQWWRF8sEeGl2fWKZNCwhf3MWGne2vfFBMKZkCOXKwdBxlYkmmzUjIbR5hIzxwqQFIdb7k7Vr1PlH7BuzsN+2FWJrwZdrosrdvhcONyxutRrV6gP5HQHlETDEsHlil8a0+r9dYdIO7BjJtj2FkotV0VbEk9Auzd7UMKJPACTm02iKuIGNTahgUYtMNmA/DyQmGGKHBTFGQIskAOhsVIcjtRJPcT4lRP6boRJLslULMVCmeudyK9ScN0FA1SJ0KW2bsIRfOTlGosTWjXvGDqzysOkxo4sCa4Qrw63sIUWtqypJoABv5yMryjUC6EcmooHK+YJFT9gHY+sr5J++3ZOPCfRRaYFcoYTQWVZL9Cdh84vRNhZzjALH3eQMDaURaWRmIQXWDLSpo0lFS+yU/LQzPQLQj4EQJIxichPLjfJPOzw8hxIjDmX+kVryiNQ0jlCAltzeR09C6pm+DnfPZqBS7JgMnWZFdqWRSEMhuOUmMbhOa5yFQeYqfmXhGME2hsL17we9UAubS8AoK8ZlLcaGjeehkh3nigsDs6fqBYe9EiV1cnbGYlQhKFQ1LZ03VqUS6AAtlb8PPXIlXgQcPJ9pt+LRD/dLc+cZNiWkOI8w7DH00tfDCVovAtlnQhvZOy9It5uXCchJzV+6M+g4COaKV0rufLouhCiQlYhtN2qCwgo0HMAMHMnXkp6DL5NxkQ==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BN0PR10MB4822.namprd10.prod.outlook.com; PTR:; CAT:NONE;
  SFS:(13230001)(366004)(186003)(8936002)(8676002)(2906002)(36756003)(5660300002)(44832011)(38100700002)(38350700002)(66946007)(66476007)(66556008)(83380400001)(316002)(6666004)(86362001)(508600001)(6486002)(52116002)(6916009)(6506007)(6512007)(26005)(1076003)(2616005);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?gwXh7FSXgdiMCcXwppL+bkYhCo6NSLnbE6k1NUM05iaodpGUl3PPJibLTRXe?=
- =?us-ascii?Q?9E+4S7g73BjSZuGG4QRDSKuBJfrxi6E5V2qAkpuNcRyx1YN16kcSEhH23LEP?=
- =?us-ascii?Q?gcRCdxCQ8s9zS79XfvDDVwpwVWSU6A80OGPZa0mI+J58fT5O9EqzdSYNOtwY?=
- =?us-ascii?Q?MGLBR3ZP3HqNggHV0Yp0hK6gAFFSA9GwHdn3escieuji/mkP2772/j7npLjE?=
- =?us-ascii?Q?mc/G3mH9WEjk7RM/42Ljg8Pm9JW/BMv/GZGLpVlhy0kXt2o7TpjSLXAVYATq?=
- =?us-ascii?Q?uG83I03OT39ORIw+WWyUoKQqCK7HC/dUYuOql5XvrRF67tpiqCsfxeDweWqk?=
- =?us-ascii?Q?q+SRwAGIMiCWWpX55ZdQSwxLqdsw3xZqwI+MTt+00i7ZVYXwxA2kgLUggspI?=
- =?us-ascii?Q?i3wijQNwW8UZiUM0t7jxpyXph4sybbUydXo0Vx7CWzbtt1KyR1Sbw0N3xs6R?=
- =?us-ascii?Q?JETcb71JkTmuH85UiD0ck2O2RQ/PQunaltxgw7/Ruuix/2YKJzElzIo/UTGf?=
- =?us-ascii?Q?EisIaz3KvN0Xms3rSZYvsW4q6NyEnj8g3FvaoYHxp4/m17r7KXlSes7a+KO3?=
- =?us-ascii?Q?MLo6fNnRJvcqU31OGsLxGOjbguzr+CCRb4BsdTK8GJoaCmiNsQORal21iPYn?=
- =?us-ascii?Q?RIgWhS+4ZXj4LOgECUBrbEcv0COdmgpHyhLRrqsm5PHNnR/nD6SJsBZjYfQ0?=
- =?us-ascii?Q?pLXe4W4PjiUToTKy/wVm/d90BIMOhGz+KaS/Pk8QvRuJsy9txhi9Hv58vUFi?=
- =?us-ascii?Q?SR+mkqM3POWXWz6wmYb/MXysDNceG+z8KKv9+0op1bcJu7XMwQNGF8Py7Kkn?=
- =?us-ascii?Q?Y5D/mM7LNcLlRfEQkDeEgywMTdBUykk9rRgdIS/U7iTVELjKJ/K9P17EK4jW?=
- =?us-ascii?Q?7QUXfTPpjiTlWXqFfiy2BukYZW+ZhzYqbrXdJp3gtiVk15JeVFCLjNc7G0Dq?=
- =?us-ascii?Q?3/FKGQmQh1dPiaMvBaFqYrr1uvewdI6SXPauZw0F5r6L0EGIcDB4xEEDwX+g?=
- =?us-ascii?Q?/GlQPVw9YD1vR+CwEVu9xjfwYRqc406d2HuCnPcviJCTuuBj+dGlUuCK9hun?=
- =?us-ascii?Q?XVsNVcwknYXGR29ByA9Y9uSswEBqNVP9NCs/jCtolDXsaHrXQ3OA48iC6+G8?=
- =?us-ascii?Q?iDZoV7qOCvdRCRaR9Ce9ycCVamOBWTE6Cfppo+FLj8l2GGP9qd1EdlkEqVW3?=
- =?us-ascii?Q?eQrfer2v27h3fq/fyLKJ/Iah8pIDZDMc5k4g7tKaHZA+uU+1tfF5Bq5enGvo?=
- =?us-ascii?Q?PQUKWlcZ7PjFPP5OL9rNfZu4G441OgDgjRsPWVgGwMVqSjhW5MaYIYnK3FJL?=
- =?us-ascii?Q?4kpvqYa/sABLuip+YgBaOUbgsl9NrZDMjrqvxaZZ4zhTElWCmS7dF+j10tAg?=
- =?us-ascii?Q?nuagfonnrrUubGyq4gHIb3BdJmmVApOqxuqKgHf7+kllbQqJDy9aK+C1sqRT?=
- =?us-ascii?Q?iuioIkJ00r8szNq6HTwtTzQSUrhCbxPBnnaWW/J7RQoHZ0W+uXpDjCkSRIp1?=
- =?us-ascii?Q?fLjgEdT8hgvckcOI1TG7lSOq9bnWEEb/33prqOsHSJFQADnVJy0Q/3rQ0uhs?=
- =?us-ascii?Q?zb3osGIiA9fc8jVBTWX4zdWyceyNdZsZwZTXmwHlvl8m6une1KakIRigPeGz?=
- =?us-ascii?Q?bqs+LV39IbiIxwE1r2JFxGAMrGJcpKK17QipC9qmuhgWI+FXFx2lxPrzk2XJ?=
- =?us-ascii?Q?G/YklbKRE7YbQs++YJdlh3KRHJbta2LPmZjHCs5yTKmtmx4/zDJhzMcWLZQU?=
- =?us-ascii?Q?MFYOQyQsY5IANYXihY+ZyQ0xr26Ywj0=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?qG01uNAAsPZ8APPrMaLxc07uI9T09ZVALw+cJ8vr8gNiusVpB4WzCp3ImTRG?=
+ =?us-ascii?Q?FjFLtDNFnZr6sPnvjca1ai83Fhx+7RpotSsRGRc4Y8niY+5905EjQ6+3apCw?=
+ =?us-ascii?Q?zExmykgusl2akBNFZGXUaO8WyWCiTT9zHo71QRe6+7J0g87FT6k30fUmF/pR?=
+ =?us-ascii?Q?YHhodUMGuRoec2Ki8SqVPkhCsrWi4eVk1m+/XtyHW3RSl5GkXwRHL1AJArmQ?=
+ =?us-ascii?Q?HiKRXrkM/7LLvEcXLyc80JKRyWpwBcza+SihJyx9KB9rnJgXfjcl8l8iQKH8?=
+ =?us-ascii?Q?g4RKn0VRL/OXGv1BUzMNHN+bmsU7p4uGMOY93DwpccG9LH/XnxdCqBGUuLap?=
+ =?us-ascii?Q?JjX3zqS0CSs92WewKCAQstTlV5ocjy4YWHVMB+HQyp8t4sUNSrxyd2U3RXAz?=
+ =?us-ascii?Q?fSeVj2fry4c4jyw0oVdQpP31DdTW5YbwN7/nvByPUmT4PaZNTdkUB8HvcU2C?=
+ =?us-ascii?Q?ykmrpOEYyuyFyYYvgmUMSz3/GcstQNuOTRIeX2nxGPmGzBvN+t15qoFaKNgr?=
+ =?us-ascii?Q?x01iwRsj/X1gBl6W1U4O2hcc+IM7XSYCmyl5d8b9gOPGIsdiRLWqyxWsMlvz?=
+ =?us-ascii?Q?EhAd5F1Hw0Ei55q4P5sw7DZvbZefBbyO2n/B3iV1cgo554uPdKsCP26TAaXK?=
+ =?us-ascii?Q?As9oa6rd+UKDmaqEFeAFBDWqAXrVUlDws6ULAR1i6AjpUjMw/so9wNYMm2IA?=
+ =?us-ascii?Q?6CMbZrGD6KyAp7BRp/IoUZs7bY8XkEB84WuvZIuW+lw4l/fxBa1375SkQspw?=
+ =?us-ascii?Q?avJkD820jUPphEnc0jOUyxSMW0R3EAg7WD4lphSiiJfZn+ZW7bPyhAO9zfWr?=
+ =?us-ascii?Q?6TuaBxjb0dCznHCkHEzNUgnTgxMZX7SH+iPnBFznr7Lx4JfLs49qjlt9N1T/?=
+ =?us-ascii?Q?ZGehHDYbixmSjnifrRYYX2xfQwglqzuMMeEjIYLRa3lIsgszDqwF5S5lTKEQ?=
+ =?us-ascii?Q?sEGahAeiBKkaY3Cgp+/CZ5a92ucXXiYmYyXzy8Av3C9qpbQAbjjidjiXKqrQ?=
+ =?us-ascii?Q?JdwhfdD7HZfb1vjtbLaZ/l/pblxHywFyFJaKWtLaH2M29JPP5FzTSzOutrHE?=
+ =?us-ascii?Q?YkrP2NPgYSQj7NDb0+VofPcugF4YgcgG3+fIoz3CtRWPi9gGNB+fZCXiYUq+?=
+ =?us-ascii?Q?If+8052oon/yDAD+rttk62fSP3WWXeXi+1W2fuBsnHkIwqjT8259mAxFWP0x?=
+ =?us-ascii?Q?tMzeFUJX7GRnD5/GIxIzI9vx3n5GPst6paFI6oWHY8MpsAdu8n6XfTpn9nBk?=
+ =?us-ascii?Q?N7w6Qx8Q1F5d+r97fGI3kPMuOUAcDgef1ATSXYcnZkjUZ2so+srCXifMXqzD?=
+ =?us-ascii?Q?1lRFGkjOut5vHBZDZvwP2tDXLS8wPaI5btpfl5dWiGw4nFmhDZXVC5dnJc42?=
+ =?us-ascii?Q?bDBFgX1RZ4N/pXyyRBWuUiGwdc/nutdjRU6bO+g3/NWINPjU5Uz0xmEQ9zpd?=
+ =?us-ascii?Q?MhNjK+pM05g5xIZuAaiKB6XCJImn4HzpdSvfpFNMGChGC8IJ41uTzC3vTJGK?=
+ =?us-ascii?Q?zzNqB9R2WU3nkJmukD87Ic5Zu0Tj/st4lkTmbRwUnfrJzYaWP9LaFTgp5n4R?=
+ =?us-ascii?Q?9V8woLRVv+WFfHvyCJRTD9RAZ2j4qaVDzMHFAfjnunKaAqLLHzoiqKP5W8y0?=
+ =?us-ascii?Q?8gTgveaV7j2LCCID1UgFtj8qJScuYesHD132KvdadlUR7crksIjVZnc5rJO6?=
+ =?us-ascii?Q?gESH7qpZkmtrPX0Lviu9mDtHs89ElxcGj2v8/5lTZ2XCbEe6/jEf0S3UuYJr?=
+ =?us-ascii?Q?FRGgw6ZKFD08KnUl2K77sRuJAcqHOw0=3D?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a22822d1-6934-448b-57a0-08da48a776b0
+X-MS-Exchange-CrossTenant-Network-Message-Id: ff5a0944-8b8e-4ba9-67bb-08da48a77942
 X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB4822.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Jun 2022 17:02:11.6071 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Jun 2022 17:02:15.8901 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aT6a7vPbq/Vb6+OscnBLoVISNs1jXK3eCl7Z/XQ0kamGiK9HkalGFHGDjf9j7I5Z0QxE2eMcW3oh8JtryEqvjg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: YFwInPw+kU/R0hPgfnMsLrKAnkVgjbAe1uF0GpJuRp2A3zFv3d0bBYlDsBafggcTZtbym5zQCqvpzTCOBH7g5g==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR10MB5787
 X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.517, 18.0.874
  definitions=2022-06-07_07:2022-06-07,
@@ -139,8 +138,8 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
  phishscore=0 mlxscore=0 adultscore=0 suspectscore=0 mlxlogscore=999
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2204290000
  definitions=main-2206070070
-X-Proofpoint-GUID: vyJenNXzCr1C8S70tH8Rs20821F2s8yX
-X-Proofpoint-ORIG-GUID: vyJenNXzCr1C8S70tH8Rs20821F2s8yX
+X-Proofpoint-GUID: NC02yQ8NGfVp4Gs_R9UELJmcGBsFrY5X
+X-Proofpoint-ORIG-GUID: NC02yQ8NGfVp4Gs_R9UELJmcGBsFrY5X
 Received-SPF: pass client-ip=205.220.177.32;
  envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
 X-Spam_score_int: -27
@@ -166,255 +165,52 @@ X-List-Received-Date: Tue, 07 Jun 2022 17:02:26 -0000
 
 From: Daniel Axtens <dja@axtens.net>
 
-Fuzzing revealed some inputs that were taking a long time, potentially
-forever, because they did not bail quickly upon encountering an I/O error.
+We can receive packets with invalid IP fragmentation information. This
+can lead to rsm->total_len underflowing and becoming very large.
 
-Try to catch I/O errors sooner and bail out.
+Then, in grub_netbuff_alloc(), we add to this very large number, which can
+cause it to overflow and wrap back around to a small positive number.
+The allocation then succeeds, but the resulting buffer is too small and
+subsequent operations can write past the end of the buffer.
+
+Catch the underflow here.
+
+Fixes: CVE-2022-28733
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/video/readers/jpeg.c | 86 ++++++++++++++++++++++++++++++++++--------
- 1 file changed, 70 insertions(+), 16 deletions(-)
+ grub-core/net/ip.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/video/readers/jpeg.c b/grub-core/video/readers/jpeg.c
-index c47ffd651..806c56c78 100644
---- a/grub-core/video/readers/jpeg.c
-+++ b/grub-core/video/readers/jpeg.c
-@@ -109,9 +109,17 @@ static grub_uint8_t
- grub_jpeg_get_byte (struct grub_jpeg_data *data)
- {
-   grub_uint8_t r;
-+  grub_ssize_t bytes_read;
+diff --git a/grub-core/net/ip.c b/grub-core/net/ip.c
+index e3d62e97f..3c3d0be0e 100644
+--- a/grub-core/net/ip.c
++++ b/grub-core/net/ip.c
+@@ -25,6 +25,7 @@
+ #include <grub/net/netbuff.h>
+ #include <grub/mm.h>
+ #include <grub/priority_queue.h>
++#include <grub/safemath.h>
+ #include <grub/time.h>
  
-   r = 0;
--  grub_file_read (data->file, &r, 1);
-+  bytes_read = grub_file_read (data->file, &r, 1);
-+
-+  if (bytes_read != 1)
-+    {
-+      grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		  "jpeg: unexpected end of data");
-+      return 0;
-+    }
- 
-   return r;
- }
-@@ -120,9 +128,17 @@ static grub_uint16_t
- grub_jpeg_get_word (struct grub_jpeg_data *data)
- {
-   grub_uint16_t r;
-+  grub_ssize_t bytes_read;
- 
-   r = 0;
--  grub_file_read (data->file, &r, sizeof (grub_uint16_t));
-+  bytes_read = grub_file_read (data->file, &r, sizeof (grub_uint16_t));
-+
-+  if (bytes_read != sizeof (grub_uint16_t))
-+    {
-+      grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		  "jpeg: unexpected end of data");
-+      return 0;
-+    }
- 
-   return grub_be_to_cpu16 (r);
- }
-@@ -135,6 +151,11 @@ grub_jpeg_get_bit (struct grub_jpeg_data *data)
-   if (data->bit_mask == 0)
+ struct iphdr {
+@@ -512,7 +513,14 @@ grub_net_recv_ip4_packets (struct grub_net_buff *nb,
      {
-       data->bit_save = grub_jpeg_get_byte (data);
-+      if (grub_errno != GRUB_ERR_NONE) {
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "jpeg: file read error");
-+	return 0;
-+      }
-       if (data->bit_save == JPEG_ESC_CHAR)
+       rsm->total_len = (8 * (grub_be_to_cpu16 (iph->frags) & OFFSET_MASK)
+ 			+ (nb->tail - nb->data));
+-      rsm->total_len -= ((iph->verhdrlen & 0xf) * sizeof (grub_uint32_t));
++
++      if (grub_sub (rsm->total_len, (iph->verhdrlen & 0xf) * sizeof (grub_uint32_t),
++		    &rsm->total_len))
++	{
++	  grub_dprintf ("net", "IP reassembly size underflow\n");
++	  return GRUB_ERR_NONE;
++	}
++
+       rsm->asm_netbuff = grub_netbuff_alloc (rsm->total_len);
+       if (!rsm->asm_netbuff)
  	{
- 	  if (grub_jpeg_get_byte (data) != 0)
-@@ -143,6 +164,11 @@ grub_jpeg_get_bit (struct grub_jpeg_data *data)
- 			  "jpeg: invalid 0xFF in data stream");
- 	      return 0;
- 	    }
-+	  if (grub_errno != GRUB_ERR_NONE)
-+	    {
-+	      grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: file read error");
-+	      return 0;
-+	    }
- 	}
-       data->bit_mask = 0x80;
-     }
-@@ -161,7 +187,7 @@ grub_jpeg_get_number (struct grub_jpeg_data *data, int num)
-     return 0;
- 
-   msb = value = grub_jpeg_get_bit (data);
--  for (i = 1; i < num; i++)
-+  for (i = 1; i < num && grub_errno == GRUB_ERR_NONE; i++)
-     value = (value << 1) + (grub_jpeg_get_bit (data) != 0);
-   if (!msb)
-     value += 1 - (1 << num);
-@@ -208,6 +234,8 @@ grub_jpeg_decode_huff_table (struct grub_jpeg_data *data)
-   while (data->file->offset + sizeof (count) + 1 <= next_marker)
-     {
-       id = grub_jpeg_get_byte (data);
-+      if (grub_errno != GRUB_ERR_NONE)
-+	return grub_errno;
-       ac = (id >> 4) & 1;
-       id &= 0xF;
-       if (id > 1)
-@@ -258,6 +286,8 @@ grub_jpeg_decode_quan_table (struct grub_jpeg_data *data)
- 
-   next_marker = data->file->offset;
-   next_marker += grub_jpeg_get_word (data);
-+  if (grub_errno != GRUB_ERR_NONE)
-+    return grub_errno;
- 
-   if (next_marker > data->file->size)
-     {
-@@ -269,6 +299,8 @@ grub_jpeg_decode_quan_table (struct grub_jpeg_data *data)
- 	 <= next_marker)
-     {
-       id = grub_jpeg_get_byte (data);
-+      if (grub_errno != GRUB_ERR_NONE)
-+        return grub_errno;
-       if (id >= 0x10)		/* Upper 4-bit is precision.  */
- 	return grub_error (GRUB_ERR_BAD_FILE_TYPE,
- 			   "jpeg: only 8-bit precision is supported");
-@@ -300,6 +332,9 @@ grub_jpeg_decode_sof (struct grub_jpeg_data *data)
-   next_marker = data->file->offset;
-   next_marker += grub_jpeg_get_word (data);
- 
-+  if (grub_errno != GRUB_ERR_NONE)
-+    return grub_errno;
-+
-   if (grub_jpeg_get_byte (data) != 8)
-     return grub_error (GRUB_ERR_BAD_FILE_TYPE,
- 		       "jpeg: only 8-bit precision is supported");
-@@ -325,6 +360,8 @@ grub_jpeg_decode_sof (struct grub_jpeg_data *data)
- 	return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid index");
- 
-       ss = grub_jpeg_get_byte (data);	/* Sampling factor.  */
-+      if (grub_errno != GRUB_ERR_NONE)
-+	return grub_errno;
-       if (!id)
- 	{
- 	  grub_uint8_t vs, hs;
-@@ -504,7 +541,7 @@ grub_jpeg_idct_transform (jpeg_data_unit_t du)
-     }
- }
- 
--static void
-+static grub_err_t
- grub_jpeg_decode_du (struct grub_jpeg_data *data, int id, jpeg_data_unit_t du)
- {
-   int h1, h2, qt;
-@@ -519,6 +556,9 @@ grub_jpeg_decode_du (struct grub_jpeg_data *data, int id, jpeg_data_unit_t du)
-   data->dc_value[id] +=
-     grub_jpeg_get_number (data, grub_jpeg_get_huff_code (data, h1));
- 
-+  if (grub_errno != GRUB_ERR_NONE)
-+    return grub_errno;
-+
-   du[0] = data->dc_value[id] * (int) data->quan_table[qt][0];
-   pos = 1;
-   while (pos < ARRAY_SIZE (data->quan_table[qt]))
-@@ -533,11 +573,13 @@ grub_jpeg_decode_du (struct grub_jpeg_data *data, int id, jpeg_data_unit_t du)
-       num >>= 4;
-       pos += num;
- 
-+      if (grub_errno != GRUB_ERR_NONE)
-+        return grub_errno;
-+
-       if (pos >= ARRAY_SIZE (jpeg_zigzag_order))
- 	{
--	  grub_error (GRUB_ERR_BAD_FILE_TYPE,
--		      "jpeg: invalid position in zigzag order!?");
--	  return;
-+	  return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			     "jpeg: invalid position in zigzag order!?");
- 	}
- 
-       du[jpeg_zigzag_order[pos]] = val * (int) data->quan_table[qt][pos];
-@@ -545,6 +587,7 @@ grub_jpeg_decode_du (struct grub_jpeg_data *data, int id, jpeg_data_unit_t du)
-     }
- 
-   grub_jpeg_idct_transform (du);
-+  return GRUB_ERR_NONE;
- }
- 
- static void
-@@ -603,7 +646,8 @@ grub_jpeg_decode_sos (struct grub_jpeg_data *data)
-   data_offset += grub_jpeg_get_word (data);
- 
-   cc = grub_jpeg_get_byte (data);
--
-+  if (grub_errno != GRUB_ERR_NONE)
-+    return grub_errno;
-   if (cc != 3 && cc != 1)
-     return grub_error (GRUB_ERR_BAD_FILE_TYPE,
- 		       "jpeg: component count must be 1 or 3");
-@@ -616,7 +660,8 @@ grub_jpeg_decode_sos (struct grub_jpeg_data *data)
-       id = grub_jpeg_get_byte (data) - 1;
-       if ((id < 0) || (id >= 3))
- 	return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid index");
--
-+      if (grub_errno != GRUB_ERR_NONE)
-+	return grub_errno;
-       ht = grub_jpeg_get_byte (data);
-       data->comp_index[id][1] = (ht >> 4);
-       data->comp_index[id][2] = (ht & 0xF) + 2;
-@@ -624,11 +669,14 @@ grub_jpeg_decode_sos (struct grub_jpeg_data *data)
-       if ((data->comp_index[id][1] < 0) || (data->comp_index[id][1] > 3) ||
- 	  (data->comp_index[id][2] < 0) || (data->comp_index[id][2] > 3))
- 	return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid hufftable index");
-+      if (grub_errno != GRUB_ERR_NONE)
-+	return grub_errno;
-     }
- 
-   grub_jpeg_get_byte (data);	/* Skip 3 unused bytes.  */
-   grub_jpeg_get_word (data);
--
-+  if (grub_errno != GRUB_ERR_NONE)
-+    return grub_errno;
-   if (data->file->offset != data_offset)
-     return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: extra byte in sos");
- 
-@@ -646,6 +694,7 @@ grub_jpeg_decode_data (struct grub_jpeg_data *data)
- {
-   unsigned c1, vb, hb, nr1, nc1;
-   int rst = data->dri;
-+  grub_err_t err = GRUB_ERR_NONE;
- 
-   vb = 8 << data->log_vs;
-   hb = 8 << data->log_hs;
-@@ -666,17 +715,22 @@ grub_jpeg_decode_data (struct grub_jpeg_data *data)
- 
- 	for (r2 = 0; r2 < (1U << data->log_vs); r2++)
- 	  for (c2 = 0; c2 < (1U << data->log_hs); c2++)
--	    grub_jpeg_decode_du (data, 0, data->ydu[r2 * 2 + c2]);
-+            {
-+              err = grub_jpeg_decode_du (data, 0, data->ydu[r2 * 2 + c2]);
-+              if (err != GRUB_ERR_NONE)
-+                return err;
-+            }
- 
- 	if (data->color_components >= 3)
- 	  {
--	    grub_jpeg_decode_du (data, 1, data->cbdu);
--	    grub_jpeg_decode_du (data, 2, data->crdu);
-+	    err = grub_jpeg_decode_du (data, 1, data->cbdu);
-+	    if (err != GRUB_ERR_NONE)
-+	      return err;
-+	    err = grub_jpeg_decode_du (data, 2, data->crdu);
-+	    if (err != GRUB_ERR_NONE)
-+	      return err;
- 	  }
- 
--	if (grub_errno)
--	  return grub_errno;
--
- 	nr2 = (data->r1 == nr1 - 1) ? (data->image_height - data->r1 * vb) : vb;
- 	nc2 = (c1 == nc1 - 1) ? (data->image_width - c1 * hb) : hb;
- 
 -- 
 2.11.0
 
