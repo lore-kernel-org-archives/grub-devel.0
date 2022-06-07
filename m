@@ -1,75 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nycbb-00084X-Dd
+	id 1nycbb-00084t-J1
 	for mharc-grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37604)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37834)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1nycbB-0007lc-3r
- for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:33 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:6746)
+ id 1nycbR-0007wJ-Qw
+ for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:50 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:8130)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1nycb8-0005T2-89
- for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:32 -0400
-Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 257F9R4p027364
- for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:28 GMT
+ id 1nycb9-0005Rf-J1
+ for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:48 -0400
+Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 257F98FV014268
+ for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:20 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : subject :
  date : message-id : in-reply-to : references : content-type :
  mime-version; s=corp-2021-07-09;
- bh=5POMZnXv035770P6eZUNloOVMXAWAsqkq1iJdhbXOYw=;
- b=V8A/1omcrozbF300CndZ4W8nmTc9eEFVBQWUMaO3CDHgKO+AeiIgOpJiSfjCOAJ1Cgd+
- LYXzDiKsppJpaHtPIsPrfG0P4oBVZvqGIvHYSH2SGxF3gezwZHi/F0BEaweaDEts0pDG
- +f8UWIS9Z/a+qSeECEiVU0et2fYBjv0eoJMM8kKO79nJyx6mdSpDcL6Vx7vYblEPximX
- n4iz3rlnAjO3NhWrUqea5xHS5bCxlCcTrFf30WJHg7+QSP8WMeAZHOSBSUFqf41GnijP
- btb7yekAoZM0aKzhHWXQkTTyBoJ+nRMBqvLVYj9s/Whxd/QlJv711PFMcusI3iR9ngai 9A== 
-Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3gfydqpb6s-1
+ bh=K2aqv4ThhBgWoX4gHtR2gT3UqeoDzn7i9J73YqH4/dg=;
+ b=apb6SMWQ7+FM9cyiPsU24knGdWnL7npyqc0VGwjKhEdWofTJoqy7bL+dzhsnmUf1b6+M
+ fRL24IHjkeUcMOkUXoXsbMg8HkVKghtBgCOSPKsZzMqppHk7DBmc0GmJHyUbwE+1mjjD
+ 6opymsNwzw1pFtHtTmjT6juNrFqcUNNyXmSB+43p/KJ8yNiIQGyMfffSIE7U0MuvqQHc
+ I6e3wU24VTk5VZTz1ivEiWvt5jLCufJhKGJvbFwjIZcToC1z9PJrvNYeWL33HSrLfMz4
+ QtMsaOkj8xizUCH5BHzf49vzvqFwrWCN3hajI2HRavwRC5s6JPhU9bLPYnYOM+yB7hLd mA== 
+Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3ggvxmvm0w-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:28 +0000
+ for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:20 +0000
 Received: from pps.filterd
- (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
- with SMTP id 257H1BQb026510
- for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:27 GMT
+ (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
+ with SMTP id 257H0Wjs035791
+ for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:19 GMT
 Received: from nam10-mw2-obe.outbound.protection.outlook.com
- (mail-mw2nam10lp2105.outbound.protection.outlook.com [104.47.55.105])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com with ESMTP id
- 3gfwu9vvgf-1
+ (mail-mw2nam10lp2106.outbound.protection.outlook.com [104.47.55.106])
+ by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com with ESMTP id
+ 3gfwu2qyet-2
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:27 +0000
+ for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:19 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=YWFvk+3Rx3BAe0a1+ELjQLTPZ3tTZzvm7XbDmNaTXUIqF8MXLHkVR6x+C32ZzGFLXOTVey3GCy8EMDcpOEwBQn+ZWVVkyOEu03FOxU+qHsOqU9brybub55/6WpTBQcqmTGkOQLSMXPQncMp+mKHzC65Y2WTM/ERSdX3mGT1bkYKWcuBPTDgBuLCvyl8LBqZMjT2yL8Vc7JQR7OeFILC++SDuyXoPv6KU9Lwvf3ptyaSm5LD6+0l+jWyI24jI/m+L3Ax+5J+4Ycelji2jXvPbqnUHRXmPJ+GFzI6pwpP3yhm4uCIQyf0rhxlQ6nYsKo4nutKi9VTMu1+zVq77lQhOow==
+ b=aHmnRHJ4Q142IXjXlY5w1lPwks3IebkR/VEbzlGnd2OV0iQbL6oA0UFdNT33yyz1uTHsPNQOBiDLW6GhcN4pBch5kZ91KYZ+PUvguMPEAf1rC5TYnnMt2QgOEh4XmZ/KThoWkmSCjAxITrzyLRRQzS+JCAotk5HRvnc5jACJx8Yp2n8MxRrgLnY99MtWiFVHV0Pqhw3ithXDyo1/WU6mY80NwFWn1MWEE1bn3OwDGppor1EbK6UWAP7Q03xCGMFc83Wppn7gH41CLvzz2cfk7ee0+z6NVEY9XdhwvtYlmLvTzFFzKastcMKOS0WRfffMZC6MgS+HgTZTn1XySsm44Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5POMZnXv035770P6eZUNloOVMXAWAsqkq1iJdhbXOYw=;
- b=bs027s3XqxgStv7zxu+fLXhPYCbFYZWpvaHDL9juLRfIXYAk2A00zzpCAdwMopwrbTc9GAaKNrCSZgTll1vWGsXUjZWKWXLIz8fFmb/+79J7J+MFTn0pHhkMwz/wfg19p91hHlVoFcIQQgnsGcekh1k45VZzxV+vOdaspZ7jNeG3TNIjSwspPiVmz+Lw29fTMhQCqwSl87cXhlr643667Hs3W4PHgIWO1dLe2YlobqGPwe6OaDba1huUwbQMNVlcsPPPGMbUe4rD0iGOC7YpcCxN2Qqium/VPfKFXibm0txf0DJHXzaJhwwb45f8ICkcUU3Eq78VtIGXJQXCvntPnA==
+ bh=K2aqv4ThhBgWoX4gHtR2gT3UqeoDzn7i9J73YqH4/dg=;
+ b=jekWaR5XJnVDJzH4tHG6kWREYTba+DOL/80WY8ZKIqhVO2V813YezrpoLrJcc2zH/gTtiOj5E1eLFPjDqeJp9nfV/Be+QVTdTaBvqE2Nt1D7+YA3fNJQ4ta5T7k2C6F1P4jc1RYVHKghunqm36xdKBZC8DIBUolTcHr2bs1CpdRdHgqSEzkEwiLw7F5jC1hn1fcTHK26fdhfF9Q5ptNBxg6aQFW51kgNtpY7bMQjImKn7k88HbJ6oYCkMiTMNitLUbZQB2spwVgxWqOA/1fB6ZaCftBApKWUe7DdEfm5aSp7g7S/PoHinyIRwExZf4MVKXtx86znf6hNUw6vfaj04g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5POMZnXv035770P6eZUNloOVMXAWAsqkq1iJdhbXOYw=;
- b=T60P4Lgud8Z0bFeGZJYdtQAvqyTAMiFQUxVTajYnkSHIKebFOy6SIAaLj8/eKlMnb2Np1F94DO/M9k/7MAEfGITJRI5vQlqiFJDdb1cSelfJZk+ayRfGYLZhxebdKwK9SGP20KR/PIiXf35+JN/JclcPG/8opzR2c3wtUo8LxZw=
+ bh=K2aqv4ThhBgWoX4gHtR2gT3UqeoDzn7i9J73YqH4/dg=;
+ b=M7ZSncLtTkXBkupXH/dUkRXRtT1CyUnSvpc1eAXj9HQMSNz3uVODICoTGIfoCcvh7t3XRtBncCS77EZhKE2ISUlcHfEjB/NP5sNPhS4S8NYQPGCNaHjY/6gp9nFBUZ7kcs+Xj/fJ5qDhGbJAe7QgCvxoyRjZs8nOubwFRfXeaPM=
 Received: from BN0PR10MB4822.namprd10.prod.outlook.com (2603:10b6:408:124::13)
  by BN6PR1001MB2180.namprd10.prod.outlook.com (2603:10b6:405:32::23)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5314.17; Tue, 7 Jun
- 2022 17:02:19 +0000
+ 2022 17:02:17 +0000
 Received: from BN0PR10MB4822.namprd10.prod.outlook.com
  ([fe80::b83f:8a21:4959:6d3a]) by BN0PR10MB4822.namprd10.prod.outlook.com
  ([fe80::b83f:8a21:4959:6d3a%8]) with mapi id 15.20.5314.019; Tue, 7 Jun 2022
- 17:02:19 +0000
+ 17:02:17 +0000
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 20/30] net/tftp: Prevent a UAF and double-free from a
- failed seek
-Date: Tue,  7 Jun 2022 19:01:29 +0200
-Message-Id: <20220607170139.19968-20-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 18/30] net/dns: Fix double-free addresses on corrupt
+ DNS response
+Date: Tue,  7 Jun 2022 19:01:27 +0200
+Message-Id: <20220607170139.19968-18-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20220607170032.cnhkkxtnsvrzg6te@tomti.i.net-space.pl>
 References: <20220607170032.cnhkkxtnsvrzg6te@tomti.i.net-space.pl>
@@ -79,76 +79,75 @@ X-ClientProxiedBy: AS8P250CA0004.EURP250.PROD.OUTLOOK.COM
  (2603:10b6:408:124::13)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 658a8abd-716b-4685-a0c0-08da48a77b56
+X-MS-Office365-Filtering-Correlation-Id: a2bd536c-b7c9-4dce-be2e-08da48a77a3a
 X-MS-TrafficTypeDiagnostic: BN6PR1001MB2180:EE_
-X-Microsoft-Antispam-PRVS: <BN6PR1001MB21807CDFB8F183B3179B8946E3A59@BN6PR1001MB2180.namprd10.prod.outlook.com>
+X-Microsoft-Antispam-PRVS: <BN6PR1001MB2180D67FCA431E3E01A70872E3A59@BN6PR1001MB2180.namprd10.prod.outlook.com>
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: a7VN1LTOYE9mte22qZfczRpSF9oys95xy7QhXY3lwXtGqMGsaKUI2Rv62COg9NZdFzxYWWIk6zoe8BBKDDuDlEYiHLmGwcxYEZ8oGCK1GD0xFzsEm+TScbTnMApBIy4Afy0Qv2SBKYa37O89xScGRrUixsqsbv1fZ89NIO1OmC+gebSCpYrJBDjTEgfIw4J9bizbOpLOp8gOOzhYmu79EU1PFiIIYzmak0KkGriJEokiAkQplSJ1QX3bIuQcSWtezkagYsGguR3kPg5MsDldGdUV/cAcTZil7lQKVndMIyp4S02D1VGD4rEKEyeffh7nPkRWkljK8HYdDLlXO8i/eR3xSaS8BFc6cfHRCjfPeML+Ls7bvjpTl16ZKJL4+I6Ss9/CZYCFbtPvo7Uen9BuLpFZF14ZtPHwoD1c3l06+geF2fzmx2wMj7l0Ezal1lj0AGhqjKvmSpEp51ZOY3Q++bp78mkzIh87FvrphWVdP1NfVU2vGDte2ewFVPWamyChEh+EJGykAwiqvK2S22urTmacozgoKcOXOSovmHdefBzmCDSzYiSGxrl09haXsGwRFprBV9LFOSZxkHJyT9NWd2OiTbUWH9LN9Cix+CSsBJwMkvT2NPFeWfED0ny0RVdLczMlM5L8OVGBSuNxbz8H68XOH9m2IlcyriP5CsM3me+Dn5YOpMDaUerqJvVyh5FmqrMn80UDSTo1pO4KOWxITg==
+X-Microsoft-Antispam-Message-Info: Fz0hKJL2/cSzIL15WYahaqka1/RxgyuXkcNYmTAA1BWkDkMv6Fca96kexh7adbb/r/liZwT6ldZF9BNCuxZmn6OagLlDxipZm7iGqh1daMoygwq3Gv87KwdIvfbn+7RatUYm9NACkAAdlDDeGBwp2jAQTUggIVsqgWacyu9d/W9zu8hGyGPmIviPTTe4Cmih0Rh/tFKRTnqR2BtHcQL7FxFK+1tPtbM//N6kiR9tchR+/2xZqjgB03EG0w7qv6G8ANc1QR+1BJlHUUfBM3SzP8LSpZvJUWkdgpjhH9pmp82jJ16Fb9kJxbwHYzRiFx08eMVmNspQ8tYiUcHCdDjzkQW3I6Ejp0vxo8OUUho22tr7ZZmghka8gB3dqOA99mn40aZlqtasadx/V+pTSBjjgZKNtcAHUhZ0qEU0gbBr7AmdCvTgAfpfhOpWPQSxStYmN24gfijh8t9VtAgzeE/hVmaK5Nd2EgNl6cqnhJzhUc9/FH1VzfJJ66SjQbkqZDankBSbkjkGMBf5vkOoJPCu42IcLk9SGBRtnGGjeiVJ689YzkeB1zuuv4IYna6jseSaweAaQ/87tqGcYSz5vNICgJU/BCogi6mkunwPXn79v/76MHijy6z4SQoHjf8+YhkbvkXPj7q+q8DiB6b81Bk6XntgsPRTpWUakdikr+WShvk2hDVYqP10tQf/xK3cMiGmzP41Gfzl4Tfhv8Bojc1ZGQ==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BN0PR10MB4822.namprd10.prod.outlook.com; PTR:; CAT:NONE;
  SFS:(13230001)(366004)(186003)(2616005)(26005)(8936002)(52116002)(1076003)(38100700002)(66476007)(66946007)(66556008)(6512007)(6666004)(6506007)(2906002)(44832011)(8676002)(36756003)(316002)(6916009)(6486002)(508600001)(5660300002)(38350700002)(86362001)(83380400001);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/dT3tTW7aDQ0fYZl92QvtA+zwqYJVF2BTeHXAkzmdDI6MlFvDFHEwL64EXGr?=
- =?us-ascii?Q?RHgeuhJsnmGfmGFfPpjS+pTSLHtWqO+iRbrEfgXgPDYANHtX3vSmr+K/7N9s?=
- =?us-ascii?Q?xffcQ89IbwfIlrU76+xTBGkIImRX5btWLnFKekm8b6dx0ublxC1syGk862u5?=
- =?us-ascii?Q?aQo5mdXeh2TDLL/9Xp0Su0OPgVGaso6aUyUMCmAZgLMgtUH15NFYd58xzsrE?=
- =?us-ascii?Q?zPr4TklVegvUqxUrAJ/PGHLIx1E0GRiU9KbFiVoVPV1ByzHgz1NIMPUkWjnP?=
- =?us-ascii?Q?EN5UB7IZZ6af7Kyxh2AG/0YBBEyuPEeUCgIFKKCRzzI3j3dfJPCjaCNathE0?=
- =?us-ascii?Q?JxdV0xHKO2pwbVxa8kUwpjm3LfUDUA2y91MvGYRLj2fxFEKKaCg+r1Wf96RL?=
- =?us-ascii?Q?P3j2hnPgVv5Il3tarwHhtih7jdhiRLYrMJ/4dnzN2GdDjZG6WLJIaB3Xr1so?=
- =?us-ascii?Q?RP37FFOS3BMZw6AbzRqH+4IpF8YkvKxMdl6DMCZULldIhunrC8Nbz1/lIfcf?=
- =?us-ascii?Q?IlqR5dj8VjFAM3nKO2/kZMgq8mHNMpqCrVI8bgh7U7Ad8VBdRvRUWOmUT3C5?=
- =?us-ascii?Q?pVWyy555CEold4G821cyntcubz3JM9JuNXInX0XyJaA/3NIhYiZ4pU7c1jAu?=
- =?us-ascii?Q?S6bwJRXgJbpObQrzIbN5fG8jBCmEBETLy8/hJ705fWbqQiDCJEPOu4AmYSHb?=
- =?us-ascii?Q?AVWc6r6q2yqz+lw62936tK17c2GfxMvcVGGPuUXho2x1eFRvZd0lh4o0dwql?=
- =?us-ascii?Q?kb02/rCshXmIVeXGdliRN9s6Ln7Im/ANd/4jgFmIrKH75qNgzmrDuKQNVcvQ?=
- =?us-ascii?Q?aqm9gpjipGtyo4ShnnE7L9J67MQW/kDVMybrZGZTvcTbj56KH7fw2DkeYVe6?=
- =?us-ascii?Q?nutLp+XF2F4L3C8WuqEerBBpkA9PunLBIcnIGNTjUBUu2C9BKY2kz2p/m/k8?=
- =?us-ascii?Q?6r1iJPM4RyYtCYNhoQkYbdlL4puIxWOB/d2iKrT6of2njj+NSqPqXacHWlzl?=
- =?us-ascii?Q?HkA1cpoildIOEGjSigQdXp1ng7i8a/4g23n8u4rC0nMaDeiOcQEBYWtcC5m2?=
- =?us-ascii?Q?LVEDSPYMPvthpJGRqrBLaNCSi6U2ZfH3ruhcUFXa669khYO5n2VxiS/wKsq6?=
- =?us-ascii?Q?yyFyz2ffPIDKF+rZvc05MOVfuUkvHgMPbvsKP+h3cCZVZz0mv5alOUJYVeYf?=
- =?us-ascii?Q?uuwIOsNLdbUbfuW72dU4AIPfFqskyQusgmMbRXD4IhMqyAT22AEz9vZzS5/N?=
- =?us-ascii?Q?jGukLpBlHZujq/s8axuF3lNg7kyyKJ/DI1BEtldT79aqmGdmLfq8hIBjK+yf?=
- =?us-ascii?Q?7L9d38xXsaDz7QjPMnvzB6cs6wcoJwuomNdjCCq2G/LC3wivGxYa8vSBHbcb?=
- =?us-ascii?Q?jWZvmv2/dPeSrZV4wkr7fHSEUkPKxgA283cvj5PP24oCr9yahNTXY69Jf74m?=
- =?us-ascii?Q?AgVHa9ahals9F7bvkwphAU1jSPhOa30qKVRZZGADDhH3WnADZStZMf/8lR63?=
- =?us-ascii?Q?SZYN32Ls1xeQivw7+vxn0JT0kKNW/BP+orP+0hhuofpOsrQ3edQPCzWjL4ym?=
- =?us-ascii?Q?oIlPbpV5kWvocbW37tTbzv/4g76R2T7Td5tEJZmNcac7ZCt+GusxByytu9+5?=
- =?us-ascii?Q?YVIjnOinSO5kvZ3BE10Qz3y+RvlY+VhPtR0Fv3s7wHqmUfW1sb9HGQPrZp0B?=
- =?us-ascii?Q?UrBN8+oGOyVrcQP8NryCNzfYZZIFeYTjfUPGW8FT61SoLQE8pVD0LzirnyKo?=
- =?us-ascii?Q?ZBgCq6ghqAcPRMmmKoKbtV2YLjnG6Ug=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?y7WIQkkqVxXgd8Y0ygRIL1tH7qZhvOkZU0bmUSBKs3CqmREht6VJ6qL9N4Z5?=
+ =?us-ascii?Q?pyHcTSAA7eeX/9uqlf8DK/iuMec5cN1n/+29NLb/ZX+3h66pVhJsOstg6Yla?=
+ =?us-ascii?Q?FqbeYzJskOWD3uNPvfBRbo6h6CVWqxPV91baf1PMCWoX19eMKjcnQLH+1TR4?=
+ =?us-ascii?Q?ANExBxqjvgG1dMV4flFpIcv5zZv2iUJ4DPINnwCB9Vky3zt+a0bhAylMjSvT?=
+ =?us-ascii?Q?1I3oQ7A4hb6fGVtbayh7aNGEF+ib/6VQBRyEBrWJ5Hlt7LPmJSVZskwALkP3?=
+ =?us-ascii?Q?9UDKbcousSjHIT+5qOrLeirdcb4/td4QK2FO//vqa+ZXtxtnP4l1HgA+Bc6o?=
+ =?us-ascii?Q?nkegqka+juMZPA3kAqwn1JZd+drNjZqyxWNMP+yu6vhKb5BvxdGnzMe4tL4F?=
+ =?us-ascii?Q?XT8RL3fvjZ6Lqy4aYUo5KPkelaZ8IGDB2+HUdhk3SGQNXIeoGcvtIO1OSYpe?=
+ =?us-ascii?Q?yeDuUvQjGT48UGq6+vS7aR/SYKwzHEumfXG4C5LQl1vn4cKa1y83BHq2DXhy?=
+ =?us-ascii?Q?puOOUwPkKuUsKlSxCPTiJROc/1zqNXGIaVeDSkfSm2tgavKfocUyhUFHhmP6?=
+ =?us-ascii?Q?gwDaJl9TpwTT3dOFHPTzBfBB/ZfqYmm4CAW0mxjkHah9abJMEdvIMt4gp4yt?=
+ =?us-ascii?Q?hn5kW8zmJlinGopguH2JDFMyHftV4wbqbxva2o1HdY5bimErvxldO1x2difE?=
+ =?us-ascii?Q?9pjaj+62CtRQgvTy3Gn8F7HOtR9IWX1rwPf9kqQ7fwwylhazgv3opLJjaLo3?=
+ =?us-ascii?Q?JfVf8UEaxUKxyKRNSfX53b3gAB4ESsbEj5uOQ2IKXqbjv/G/eaFpKZmNCClx?=
+ =?us-ascii?Q?DuKSrXTsORj391E59rrjvQAsxWIG5p9/uPfHNKkfES+izxx4f9tMDCtsxXl3?=
+ =?us-ascii?Q?EcFFregEtt2ZhgJjbbgvGg22Onk6HLT+ewUV1unhFwtL6HpiTsJ9449YRf3c?=
+ =?us-ascii?Q?nPmTXIL8AYOiVOro+YvIX9KLE6WpTMBapQYsfN6zksRQqVzhagKjq1UuzjvD?=
+ =?us-ascii?Q?UcwSye9MVOOjpPcF7L0a/XRCh6cUjjMnGcWh0F6xNtUw7dVBfudttAwaemkK?=
+ =?us-ascii?Q?05WCKuyXUo/x3GYYfc36xsvWRqlhemwyW9ZeJ7o0u089wh/m/F7Ib+IRSTSN?=
+ =?us-ascii?Q?i/brAFlVbr3hvERjQF9FM1IbkVH7bxf+V7nlAOb1bw13X1lS9/vSvg+yDQaK?=
+ =?us-ascii?Q?UNmE1escgVNmzoEDgGdLGF0sepMxgPZ/tE68PB7qe+Hf2IZvcaM6GC2QQmrz?=
+ =?us-ascii?Q?uEVZKen3cVf8Juk4+c+8geY7xw9pFgjDXYnenUHsttNrff4jNnluMAmQt5/b?=
+ =?us-ascii?Q?6NPURlEl3R2O0BSEUpc7gUJAo+0splcm0EjbWmy9ULvdIuAYHHGfbFl3clzZ?=
+ =?us-ascii?Q?zNaWZDnp6CCFqkJHyuYG9HJ7ZLXCLlS77YNW1DHvdlTRowPb2vhbGCs9n2H8?=
+ =?us-ascii?Q?PjAdpZKnI8sZGXqO6qjgNzgZBkL+BtcGCiTQEeeuE/wrYEMz/b7YRJ3TJuJ+?=
+ =?us-ascii?Q?1adc8VFqJXlX+4iesluV04qqmSwv1D9TbzYjctQ8PGthgWS3urzAMC4A0H8Q?=
+ =?us-ascii?Q?6mcCWAp9deiq+kDDcMhoVykd1HRV7h+gzwuqhOSacJIi6vqKAldapjMUgsol?=
+ =?us-ascii?Q?NKT2x5oJKMRClIPirTvSkkOZ+UJMhtLf7laqZBrR7XZeypCVkIzmMFjhwNBY?=
+ =?us-ascii?Q?owi7j+frYYZCbZHmgPrHnJdrrtDUVtcEqV2vpQIaQR4N8lLw3pBiTQ5Nk0qE?=
+ =?us-ascii?Q?WFlzxVL3wLtk1RYqi1qT1Zt53i9CgLY=3D?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 658a8abd-716b-4685-a0c0-08da48a77b56
+X-MS-Exchange-CrossTenant-Network-Message-Id: a2bd536c-b7c9-4dce-be2e-08da48a77a3a
 X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB4822.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Jun 2022 17:02:19.3765 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Jun 2022 17:02:17.5160 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TVZxba8sAgwM/7hJkgL4vLyyGHRBGcmg+gxusQ9BukHGYWkkkhK74aomOBUKADmjzJkBvvhsiqxyCrTisE7xyA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: +6qMIR8HFJImacNW+y5Ilhx8LPHU50sHPzKnIbgrwsPhFdO7jRPZ3VUh5ebKETDKxOXAHz4RIjrbNx3asfOkpA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN6PR1001MB2180
 X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.517, 18.0.874
  definitions=2022-06-07_07:2022-06-07,
  2022-06-07 signatures=0
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- bulkscore=0
- malwarescore=0 mlxlogscore=988 adultscore=0 mlxscore=0 phishscore=0
- spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=983
+ spamscore=0
+ adultscore=0 suspectscore=0 malwarescore=0 phishscore=0 bulkscore=0
+ mlxscore=0 classifier=spam adjust=0 reason=mlx scancount=1
  engine=8.12.0-2204290000 definitions=main-2206070070
-X-Proofpoint-GUID: _xpwEQEmCIuyWIjM5SicHopIXMJVlUZV
-X-Proofpoint-ORIG-GUID: _xpwEQEmCIuyWIjM5SicHopIXMJVlUZV
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+X-Proofpoint-GUID: 88syIjTIg6r4l7cOSuLtUCAKUskWbql_
+X-Proofpoint-ORIG-GUID: 88syIjTIg6r4l7cOSuLtUCAKUskWbql_
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -162,116 +161,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Jun 2022 17:02:33 -0000
+X-List-Received-Date: Tue, 07 Jun 2022 17:02:50 -0000
 
 From: Daniel Axtens <dja@axtens.net>
 
-A malicious tftp server can cause UAFs and a double free.
+grub_net_dns_lookup() takes as inputs a pointer to an array of addresses
+("addresses") for the given name, and pointer to a number of addresses
+("naddresses"). grub_net_dns_lookup() is responsible for allocating
+"addresses", and the caller is responsible for freeing it if
+"naddresses" > 0.
 
-An attempt to read from a network file is handled by grub_net_fs_read(). If
-the read is at an offset other than the current offset, grub_net_seek_real()
-is invoked.
+The DNS recv_hook will sometimes set and free the addresses array,
+for example if the packet is too short:
 
-In grub_net_seek_real(), if a backwards seek cannot be satisfied from the
-currently received packets, and the underlying transport does not provide
-a seek method, then grub_net_seek_real() will close and reopen the network
-protocol layer.
+      if (ptr + 10 >= nb->tail)
+	{
+	  if (!*data->naddresses)
+	    grub_free (*data->addresses);
+	  grub_netbuff_free (nb);
+	  return GRUB_ERR_NONE;
+	}
 
-For tftp, the ->close() call goes to tftp_close() and frees the tftp_data_t
-file->data. The file->data pointer is not nulled out after the free.
+Later on the nslookup command code unconditionally frees the "addresses"
+array. Normally this is fine: the array is either populated with valid
+data or is NULL. But in these sorts of error cases it is neither NULL
+nor valid and we get a double-free.
 
-If the ->open() call fails, the file->data will not be reallocated and will
-continue point to a freed memory block. This could happen from a server
-refusing to send the requisite ack to the new tftp request, for example.
+Only free "addresses" if "naddresses" > 0.
 
-The seek and the read will then fail, but the grub_file continues to exist:
-the failed seek does not necessarily cause the entire file to be thrown
-away (e.g. where the file is checked to see if it is gzipped/lzio/xz/etc.,
-a read failure is interpreted as a decompressor passing on the file, not as
-an invalidation of the entire grub_file_t structure).
-
-This means subsequent attempts to read or seek the file will use the old
-file->data after free. Eventually, the file will be close()d again and
-file->data will be freed again.
-
-Mark a net_fs file that doesn't reopen as broken. Do not permit read() or
-close() on a broken file (seek is not exposed directly to the file API -
-it is only called as part of read, so this blocks seeks as well).
-
-As an additional defence, null out the ->data pointer if tftp_open() fails.
-That would have lead to a simple null pointer dereference rather than
-a mess of UAFs.
-
-This may affect other protocols, I haven't checked.
+It looks like the other use of grub_net_dns_lookup() is not affected.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/net/net.c  | 11 +++++++++--
- grub-core/net/tftp.c |  1 +
- include/grub/net.h   |  1 +
- 3 files changed, 11 insertions(+), 2 deletions(-)
+ grub-core/net/dns.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index 2b6771523..9f09f8e48 100644
---- a/grub-core/net/net.c
-+++ b/grub-core/net/net.c
-@@ -1521,7 +1521,8 @@ grub_net_fs_close (grub_file_t file)
-       grub_netbuff_free (file->device->net->packs.first->nb);
-       grub_net_remove_packet (file->device->net->packs.first);
+diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
+index 27c5f4142..841ede51e 100644
+--- a/grub-core/net/dns.c
++++ b/grub-core/net/dns.c
+@@ -667,9 +667,11 @@ grub_cmd_nslookup (struct grub_command *cmd __attribute__ ((unused)),
+       grub_net_addr_to_str (&addresses[i], buf);
+       grub_printf ("%s\n", buf);
      }
--  file->device->net->protocol->close (file);
-+  if (!file->device->net->broken)
-+    file->device->net->protocol->close (file);
-   grub_free (file->device->net->name);
-   return GRUB_ERR_NONE;
+-  grub_free (addresses);
+   if (naddresses)
+-    return GRUB_ERR_NONE;
++    {
++      grub_free (addresses);
++      return GRUB_ERR_NONE;
++    }
+   return grub_error (GRUB_ERR_NET_NO_DOMAIN, N_("no DNS record found"));
  }
-@@ -1744,7 +1745,10 @@ grub_net_seek_real (struct grub_file *file, grub_off_t offset)
-     file->device->net->stall = 0;
-     err = file->device->net->protocol->open (file, file->device->net->name);
-     if (err)
--      return err;
-+      {
-+	file->device->net->broken = 1;
-+	return err;
-+      }
-     grub_net_fs_read_real (file, NULL, offset);
-     return grub_errno;
-   }
-@@ -1753,6 +1757,9 @@ grub_net_seek_real (struct grub_file *file, grub_off_t offset)
- static grub_ssize_t
- grub_net_fs_read (grub_file_t file, char *buf, grub_size_t len)
- {
-+  if (file->device->net->broken)
-+    return -1;
-+
-   if (file->offset != file->device->net->offset)
-     {
-       grub_err_t err;
-diff --git a/grub-core/net/tftp.c b/grub-core/net/tftp.c
-index ebbafe7a1..ee305e18a 100644
---- a/grub-core/net/tftp.c
-+++ b/grub-core/net/tftp.c
-@@ -400,6 +400,7 @@ tftp_open (struct grub_file *file, const char *filename)
-     {
-       grub_net_udp_close (data->sock);
-       grub_free (data);
-+      file->data = NULL;
-       return grub_errno;
-     }
  
-diff --git a/include/grub/net.h b/include/grub/net.h
-index db21e792f..a64a04cc8 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -276,6 +276,7 @@ typedef struct grub_net
-   grub_fs_t fs;
-   int eof;
-   int stall;
-+  int broken;
- } *grub_net_t;
- 
- extern grub_net_t (*EXPORT_VAR (grub_net_open)) (const char *name);
 -- 
 2.11.0
 
