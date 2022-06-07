@@ -1,75 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nycau-0007aj-3D
-	for mharc-grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37276)
+	id 1nycax-0007c7-9t
+	for mharc-grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37300)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1nycao-0007Yj-BH
- for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:10 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:28318)
+ id 1nycau-0007an-V1
+ for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:17 -0400
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:64990)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1nycam-0005QF-5H
- for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:09 -0400
-Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 257F91Qf005933
+ id 1nycam-0005Q8-5m
+ for grub-devel@gnu.org; Tue, 07 Jun 2022 13:02:16 -0400
+Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 257F9e8s010480
  for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:06 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : subject :
  date : message-id : in-reply-to : references : content-type :
  mime-version; s=corp-2021-07-09;
- bh=zCOONA0k0iOrZ39FnG6BbR6cFYi6rhM6QJ8FvrW3Q6s=;
- b=l+RyI0yHkkhCU+6O/GHjGMlfeJ3zoQapdl+dc4bvnDtr893HtREcXw4RB0kN6XqYkggE
- qvTSwLRAivPbvm8mNehYi1vhtanF0KThXNJaHfe1FNxRXtjfBmVp63oWj7WVxwBzi0fX
- 3nagsBVWy+7DsCx6gjggVR/Vh0DkPgDh+VqiUg1qqHE9pOXE6rAhCY75ve0Su53O0tX6
- wNInf7yUI4alDp4Sehi567siYIjPrxvEi+P/JVfz6LclSU4LaSmFUlzPMXBaVz+IPa20
- 6Gacg+0Dk7o0ppK6xhRAf0Gc6miuL+4McgKBkE7H98LeCEDdNComm+jr/nLgni+PEfbs Nw== 
+ bh=tO0cAYfsrTnMDnKpzhFmGJi+fVtPEFzuJLo1pzLMuy8=;
+ b=Yd5P0q3olcuty5X6kso+otUXJc3X/iubqG0HwuNX3oAK5jFaYfp4SwTbBRSVXNeMlai8
+ qWHcu5iEfFYHnIFXmWyaaku+PM7Dun4s3r+Ypcfqsbb/jx0ri/vXH56Kobau4tVXzXqG
+ KF1PYEsZ2shP8P426wcI9wn2Zaw+7o4CfCjEu/1olhZAaxlIvPW5BnX0WZe+MdDqL9Wu
+ /SuTdbI5sL6q7BzPrtGRAnmvg8W12k0ioG+RY/JrQ90XbKqb0hHXCjpfxjwbCb1/WLao
+ TKxiK9hSONxo8KaviZR5RZt3GIZxXp0Jy0j8Gn3hljJKxNe93UvpLKkhPcEWmstJ6UZ5 0g== 
 Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
  (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3ghexebrs8-1
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3gfyxsegdc-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:05 +0000
+ for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:06 +0000
 Received: from pps.filterd
  (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
  by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
- with SMTP id 257H1npf030103
- for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:05 GMT
+ with SMTP id 257H1npe030103
+ for <grub-devel@gnu.org>; Tue, 7 Jun 2022 17:02:04 GMT
 Received: from nam10-bn7-obe.outbound.protection.outlook.com
  (mail-bn7nam10lp2108.outbound.protection.outlook.com [104.47.70.108])
  by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com with ESMTP id
- 3gfwu8u85t-2
+ 3gfwu8u85t-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:05 +0000
+ for <grub-devel@gnu.org>; Tue, 07 Jun 2022 17:02:04 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=HQijWoPP11PNQYJNkRBY6vKkuaQ7cs6fZ8FCFN54fqmZGq0H/2wD9J4Kzj5d0LoGzHXPPPPR3p8XSWkseZO4dL7xd5CmYch6kJ86R22SOBZp776Fdx/uYe1/SGrN09ODCik2gvZ1MJ1khpzGLoHRvne1V0BepXeFqCsK4UEX1J8uZ3j62eOyGayfiXdsmv6bDLi3kzIOiWPzbGaTpx5FQFIU407jZzDY1HP+OqxA/jXTL3qv2p0eF8TA0GM1GyJyDIWKOH7leQhgX5qljevFFTj3dRPN9yVR6Er0KqsjuD+hzUtIGnc3dQ8AURCOaz9lGtZTUjEHUpCgP26y05TlDA==
+ b=Dk3HM0Uhq1V7XmFncdYWClf37E0a5YWIpU63SS7LHvcggB/1zCSXCSjeVawCqnWDoBO3OYNFjBKlYo/p/1oc4QoXr2AKR0c7pC26keN957DP2n4Wo6X2+b9iNxwptHvpJA+QF3PIgyJBvSKI8MPKNSEotahlm7a/75NaIX7QdEk959Cyfvc3XPssJuaFy8nLr5fFnMhAJB/a5bHnhf0s4ixYSO7e+x/rjWmhfH3xldWDH9Lh3hIE/Ku0or3wInIgO0Mbw/9GkcQP8jedWrWBPxDBjP6MhAers4v3zHTw4qzT4H/ZKmC1y+qmJiwRb56Fx3cJwi3bp/EvxJLNw1/XlQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zCOONA0k0iOrZ39FnG6BbR6cFYi6rhM6QJ8FvrW3Q6s=;
- b=RRUhznxVCtyFW2z/9ITosDGw8niMgMgV+vdUMmY2fluYQD3oRMCS9b4P4EMXph/jaND4eLgXvOGenw0sCNoKqhd8RJzGqT93KvYb7xyZQBKRaWa3uAjXhkwnJv0tlcKkcpuYLB9ZI4qryUpXB+EWXpVt5F3gNBseeP5jv/lTs8V3o1FO//hWqZf/91Q44yfPA+wPxJVp17HmarrLR8fcFxvt8W0L1n/AOyZXbLBmH+BL/lzAoOJ0SP0w086Ziw3c2pgpn5TAMNPN0PVKlFucsCSpNscHzjmrcPb0YyHfvSMSmkwsC8Yx5sWIL+p1Pk2AhzF4SK3AjjRYc+PRA0OaJw==
+ bh=tO0cAYfsrTnMDnKpzhFmGJi+fVtPEFzuJLo1pzLMuy8=;
+ b=g9MAkTDD4aGyDpTktBlwrSByUNyfvEOju6RhY52mAPuZNxeyvx+jR92FeDSefN0tnRE30xgdUT/woAzrRbodv3h5w/0lojH4QYBBW7VaylnTCip5dQhl4Z6scSNs9706hbOmuYr0t4aUtZpzcLp3j3IxL6A0v8Vf704USBo7Chk2wbBaYfvdwi9A9FACRiKuc4uHI20FKA2aHRchb/tSEN639ujo7aelEgp/0z6ZP/Ckm+zW431dwL4RwkZrE6Mlne6Z+GGjEw6WpYjujmVrrUxgEmxeW+mPmM1KVsXcN1KctC2w0K6uOxd3RnqjPm1gJCON+LLca32fskJeDza68g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zCOONA0k0iOrZ39FnG6BbR6cFYi6rhM6QJ8FvrW3Q6s=;
- b=ICsNuFp14q134DyOYZdy8qlbmpMMCEVTW+dlW1ulV+sCqk8dsvaDGNzQWmqQq0TB6CZfPiPJkvJk4N5dq7h8GDE9kqH7NgM5vYzgJa+yHjOSyVE5syDYzvW+rj4avF2fDmowbq9n6mvyv5TkSyfwV6Y2YRA8Dqma8CnN33LuEvY=
+ bh=tO0cAYfsrTnMDnKpzhFmGJi+fVtPEFzuJLo1pzLMuy8=;
+ b=GWj7vrutH0wNkyBg+pAWh/RFzprUy8mnChFvANA5SE+19bamBqS/7YqEzLWS1+IxywjAFWtGM0VrVIXHpWTrsDZwcibWacVxfe5hWFIhaIgfcWuk4zOyOk3IaIzXJYikx+MqwbfPnvfMJLyF5hAOewDqe9l/oyYKFm6ZMkyj0+g=
 Received: from BN0PR10MB4822.namprd10.prod.outlook.com (2603:10b6:408:124::13)
  by BY5PR10MB4020.namprd10.prod.outlook.com (2603:10b6:a03:1b5::15)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5314.15; Tue, 7 Jun
- 2022 17:02:03 +0000
+ 2022 17:02:02 +0000
 Received: from BN0PR10MB4822.namprd10.prod.outlook.com
  ([fe80::b83f:8a21:4959:6d3a]) by BN0PR10MB4822.namprd10.prod.outlook.com
  ([fe80::b83f:8a21:4959:6d3a%8]) with mapi id 15.20.5314.019; Tue, 7 Jun 2022
- 17:02:03 +0000
+ 17:02:02 +0000
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 02/30] commands/boot: Add API to pass context to
- loader
-Date: Tue,  7 Jun 2022 19:01:11 +0200
-Message-Id: <20220607170139.19968-2-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 01/30] loader/efi/chainloader: Simplify the loader
+ state
+Date: Tue,  7 Jun 2022 19:01:10 +0200
+Message-Id: <20220607170139.19968-1-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20220607170032.cnhkkxtnsvrzg6te@tomti.i.net-space.pl>
 References: <20220607170032.cnhkkxtnsvrzg6te@tomti.i.net-space.pl>
@@ -79,57 +79,57 @@ X-ClientProxiedBy: AS8P250CA0004.EURP250.PROD.OUTLOOK.COM
  (2603:10b6:408:124::13)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 3d14eb46-d13e-4f70-ce16-08da48a771d6
+X-MS-Office365-Filtering-Correlation-Id: 164a0ade-905e-490c-d99b-08da48a7715a
 X-MS-TrafficTypeDiagnostic: BY5PR10MB4020:EE_
-X-Microsoft-Antispam-PRVS: <BY5PR10MB4020599EF7609A251F6C6A4AE3A59@BY5PR10MB4020.namprd10.prod.outlook.com>
+X-Microsoft-Antispam-PRVS: <BY5PR10MB4020F7DFD94D3FC5A0282CF2E3A59@BY5PR10MB4020.namprd10.prod.outlook.com>
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: IJsl87R84oQY1N3ZgtQ1w36rwzDmydjjaNHdnY7Gb66+PLwoBhje/wubAq3ezHyfpmPRVpqOtheFF5DxkfdUT0VWdc0hfeVEoFHZhn62I3fEW/9qaGPUFScbZHDIM53Lu9D1H79mSNh/GLCmKyoER/Xh8ijwtteUFd8g4TYA8vlnwkc+7d99OwVWriaBG1OQdWfUHmtNP33rvUGW8J6I3GnVfr0D+0i9cjitajdDWXVviQs9uj8ceCzpmhlLlj7nppuix/4ApEgxRnP/ZbN6jDL1VAmVpHyLGSPzbylLA69Lill0cRFrq4Lmd7h+3bPSUjPjguBLtDxYq+5ha15GlLMJ5DGsDO5wgLZ5jQzYTXLz+FZnpwkBNiQLTG9Acbj0jDFk/+tqAnGdWomsMd8lowtwF1UUep9qeDq1La3W6zbIhiYjvFz97+YWBHYTBPHt3iX+gdFXD03loFwbnTdrFMhYxjFsmEOwF8NJ+GNWipkTEINnQvTyqg8ZX8Sa4Qjjp+4krNx9vzr5K5joxRWyMmxUbOqHbWGuJYX+UCRvrEyLnUZbFCKbGPTWXYEnEej9a8J6jurQWEYuI4QriqLcegpyQbjrLLJOHYvwIFUNLhXq0RQnO0eWNxBvFF4x77bGd/rXwbX/hlhcnOINnMy4xelnTIMHbsUCFcB2qSVMpLK2Uc3WaT+ysYgJfTiJRA1EDKtTDszSjJP+ZIz41haNJw==
+X-Microsoft-Antispam-Message-Info: UMXTSBeNo7qMijFNwvt9HHZklYrEbWDrWEx/619Wfp6DAA8t1lKnqadXQ8b7LWLowAs6EHz81YNfI+DOuk24QvHIg1SHnBOBt6peMfGR5OdDdvvPHmM5i/m8yoX1UoklDBa68m014d1DGnn6nXHW2D9bOlJp1SH1uGFLS5YeFrAIGMk+bDpsXwFKUDxby6eaDqxcWV4GqY7OI6qsAIkd4pnlrVa3+JbKfWmnyFtSYtdEXW4asmU8bK7OyyHAXlcYdKMcZ01EH3XVZpqVbRQiTlyZq7+z0MqWVG2kQgBhiejvANbF7Cd+s4sSVQzyn5g1BGLxAPMWkg12ViazL9loHqFYUWYZ4wtXlvJ2HSRztFoLnSyHqQLODlWWB08E+lfS7/q+nbZTuzSF4v41yV1KsUkk96BP9uIZ1P+3/mILtbpeGu+aqieJve4W2FjS6tzssSBZdeARETjUm0Rn+rZqeWHnX+6H2wYVG+Ag2z6K6Ei96vOnWXB9LaoFUYnlowh/E0D2d+qWYrkBBf1IgxpAUKgZ0BI9u1Eynb3A9kWbrulQYTmM048Gzf8Mb8tSvcgXdgO8XkyNfNBAOX7Y1CQO7jnoPdQQu4BiSi2uQqotXIUZf1Lg83VKZuwE0GFckyzYxPeZuMQ/XeAuy5pOg0kJzhdcRdc/YXBzxwAT2Qbln/aSRZuNYX25LSIZocDO7dEa5/c4kAw5Pxpy2iKpkFsymA==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BN0PR10MB4822.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230001)(366004)(38350700002)(66476007)(2616005)(2906002)(38100700002)(15650500001)(1076003)(86362001)(6506007)(52116002)(6666004)(316002)(6916009)(26005)(6512007)(66556008)(66946007)(186003)(36756003)(8676002)(83380400001)(6486002)(508600001)(5660300002)(44832011)(8936002);
+ SFS:(13230001)(366004)(38350700002)(66476007)(2616005)(2906002)(38100700002)(1076003)(86362001)(6506007)(52116002)(6666004)(316002)(6916009)(26005)(6512007)(66556008)(66946007)(186003)(36756003)(8676002)(83380400001)(6486002)(508600001)(5660300002)(44832011)(8936002);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?JihcXnpsZNrH63PvfUIEF/7/AhjKDjyVit1eErA7s4qAkbFcq3H2GScAWlSJ?=
- =?us-ascii?Q?YawwdLsn8nDxQd1UuKEj+YtkPh0oVmX8mcORX4LaQg+/XgqAzUsIb5rAwfUP?=
- =?us-ascii?Q?2UzDuhaANQtElxWOdCUQqqXhgk4DLbT6MiAelpPZBK/69DerNqm6IojUiZIr?=
- =?us-ascii?Q?LH4CMozSeyoYbmNsT9wEdRBm0q8RpUeXcnS1RK1+jUy+3xEGq4yRV5jGzQCE?=
- =?us-ascii?Q?gCLi5x3eE0DEYsGxP3dVOakS1WWKGkiZ7R64jIIt7wQhQ0oQhy5L9tmzfm9Z?=
- =?us-ascii?Q?QiIgubLKtpg1mqsBmFMf0zKYYHdV8RuQAhOpitcd1nrv9S5yTUkZZxe9dR7d?=
- =?us-ascii?Q?jKfrfEZ0AYF1n4ld+haGeqz9ZOXK6fQTxKlnGpOZUCiW0Lq21ySS+4M4g8Z7?=
- =?us-ascii?Q?uyDYYDPH0UbcGxDn6eWntUj8OPXFHW8HORunFCDhBXLVk9AmhiVhaKCSJiYG?=
- =?us-ascii?Q?yroBfBzT1q/qAmBoXIJMKCC8gbbNhlmSgHeRYXpSHmb2A6tbq3AY5nqSAPBL?=
- =?us-ascii?Q?8jFb4JPIYx1KxeyFD/vj+gyz4YtR9jTUFXIm+0LoWD6qkrvbA5vQrEljiebQ?=
- =?us-ascii?Q?298fzHmRiC+tBvek/zGWEOcos6Lr8OBhyzpLW7ah+AeKnhpVDx+3XEZkDZ3h?=
- =?us-ascii?Q?9ZtQI6gtRheqg6J3Po4nNmF8ncFhGSSDN44JZ9cyGgrMA7YOZttIs6DsrkBc?=
- =?us-ascii?Q?JXbbcRXE8TaMheKUpXkeYpG+HR0vK3ZBamItMHrZcEu3V5zfjU9c7zLRfFiT?=
- =?us-ascii?Q?hs9mDbz8A0yBEwhCAnKK7bJn77/uvYaeTfIoqK4Cq/85B3U45fI2vlv0cCa7?=
- =?us-ascii?Q?1HlAqfHT3s88OEo4BFsthOxeBqXRyEqg2b3NhkiFgOIhZTYDQtxSOM4zZATJ?=
- =?us-ascii?Q?WGkhEATJsgc1U0al3WQyG9wNVKaz8l1tWLQ3VVaMQcvufPPIsCY2Jql5KsKE?=
- =?us-ascii?Q?p8mziYlNTHHzTd1x2qzeZG2BJMrqMlU9RlsziSNv2qul36lnMTNOTaFkLBT3?=
- =?us-ascii?Q?nbdGb4pxpTgvhFvxT9c4o4ntDY3qgDwM1aOlc0Spc3DuJqoV4E8JaWJRjNxj?=
- =?us-ascii?Q?NoVNTz5/6CF6VztjE0f9jx+GLKqIDWtbVIGv097yzP59rNBQNVynUFa7j1l0?=
- =?us-ascii?Q?xrKblX6YIlConiYVgBHkLNdlGnahVy/KgGJqDpqbqrWeaJHToOp/kIZdDdub?=
- =?us-ascii?Q?YkOnQMQ/9+tn+qY3MK6xrEJNQM4CwQJhT+B0GF2aUK9gVLgMLw7d64WYQWX7?=
- =?us-ascii?Q?A9mHm+VMVcG9Up3qriVw74GorhSrfEvQcxCAXFvc5FUKUx50Bd6BiJpu7PPN?=
- =?us-ascii?Q?vr35IE++4QxdXYaQuIlzVAVVifTV3haAZYacn9EUCMkDbONE76WpVR1KfFmR?=
- =?us-ascii?Q?MANmbIk/+sJzSA06LlLzbkXv42wnEEjCSPECMURRCWjxjznxH9mnQlyvIkXw?=
- =?us-ascii?Q?1HlLS2Omz1/WxFrX/Q5GZBf8DFd+bU7/REK8g0eVtSHNZWmcJ5iKnEqncJf1?=
- =?us-ascii?Q?tjiKB1HSZu0EnnwWaI7NS3oj6cXtyVpdNR8KkdB9hIC/xhqEWGuB1dgZe5rf?=
- =?us-ascii?Q?WQP+LHFs0CqzxlHYGHyU0l1ytKrKHXyqjWGhy8K9fXKztoFslCLf6pl+yM1z?=
- =?us-ascii?Q?AznF10Ws7nciWt8vBf72nCs6As6Pps7b7W7sfnCP4Ba3cdcO61J13VQWd+73?=
- =?us-ascii?Q?kCEUCrYgRYmABBjLo1QrDnw+xq360ly6CC9hW4Z52lscQYjbyHUS34y9D1k3?=
- =?us-ascii?Q?ZZbOuW+Edw=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?36N93uJtv12E4CRn+8ZmkPK09MpywhdgMYvIZIg1ctMuCObgUbhyiEQ1NbVB?=
+ =?us-ascii?Q?lLqJoV3tIrQQaI/zOOIsUZrjJyc3U7T69Mv+FT/SxHvnmuMep04Nm1LGpOUt?=
+ =?us-ascii?Q?x3+SCW/fIQKiezKV1JNjlGmScpmvbMZlqn4ZrOrszzWXs8FL0Z6omRVFqST3?=
+ =?us-ascii?Q?pj+n2kLKtFWy2J4+nxfP2es7ds4TWz4IvX1xG830hx4wwgik9PmxSEKBe+dP?=
+ =?us-ascii?Q?MblmNSI+jVGZyGGXM3FWdg8FUEXyvmQB9OLn3gXGMlXDL207FnYE9um23+Ij?=
+ =?us-ascii?Q?OuqPP0cZalPUQDSrNwx3xSbHXKKBLPXxCjkEUNvehiJbNBEUf9ukdCvSKDoA?=
+ =?us-ascii?Q?joPKIZ9dyMgyWc5hwZZhH5SUfkuBJhV2CS7WU/922uWCFVTLpR7ZYjKwsZwN?=
+ =?us-ascii?Q?wOdicLPf3r2NMATuCmzwZcvvGnpvlURE6RXUEsasJOcJy95iECFk2pehld+F?=
+ =?us-ascii?Q?ZRsE1bEpV9UDwyoRUu375nEVBntnKJpthZ3qY7gU1ed50dazCLctnBPfRk9O?=
+ =?us-ascii?Q?C+AG2yhywiUfndSf7iFMjKTvPlg01hJdSqAB5PuH0RijBd3P/vF4uBWGy9Qd?=
+ =?us-ascii?Q?QZgpA4kf1UBOvC2haW83ABeh2P2X85Da1dZkvZQuYQAFMrYO5l26jZ4YtpJE?=
+ =?us-ascii?Q?jl1O9fgCy+2VK6V6xV+3RbPsWrOAS0m1HBkLpTiMS2dxoZu/4di8LBysVkYy?=
+ =?us-ascii?Q?AbXWlXvMhgg/HZFY+tGMtmkmxDIomr5L1NvaRg72Ln/ZrVZPyluJSil+STDY?=
+ =?us-ascii?Q?V9bGc/4TWHDL9mk4q6dgFwBvRsRcYXLczJZ9wNI8YfHYP4yrTJP+TaXJ9KCj?=
+ =?us-ascii?Q?q7tN8GtHDfxW3JEqAhmfU7p8Wb+YtPcGzw1xa9pKkviE6ZlXmrxxnaYXGL8v?=
+ =?us-ascii?Q?f+GiLObWEityavHj3wKbPfKShV+AB3i9yKoKdKhg3F8XZK8zg4H3g+qXbUb+?=
+ =?us-ascii?Q?4egrGp5nfT4+faf2DTOLtFYJplvY4qMc/fTl04VyPgEUP3hHh1rPGoC071/x?=
+ =?us-ascii?Q?7IS/dEZzMfvJzjD2gSuZLkAM3q07s8LTIurspa06C398NoH+mY4JsqTV3mED?=
+ =?us-ascii?Q?6LDfYHL1LLyQ05Hxa6HbBtkOk6Sc5gznfW8GBnGi9ZfBxkFxiyk3kUN2rhvz?=
+ =?us-ascii?Q?iAIt8/88dxUvT9fwBUHjvOI7ikRwNbJKREaVQ11yb3V+Y0g+t2/+SQH67kJ0?=
+ =?us-ascii?Q?bZVwzq6hR/JOyjFSBooN9T26PDMhJF3cXJISJn86AZbRWbjs4qUgTTNDCtTz?=
+ =?us-ascii?Q?OJlFkQknf642+5WPgF4pxVrnJBySPI5dd6jN8Rh+r7pFTRWU2P3QPKbHYZD7?=
+ =?us-ascii?Q?XTbVM9c25hCkS/gMLjXSMNSmY59FNTg97xv5xi+eMKWh/rpX5o1oP/CATdWI?=
+ =?us-ascii?Q?hv/CXFOgZ5HrDIjMUPaI+Ja+JjPVx+ChYUxUp2vrk9GM4aPplEZYqfDpSlTA?=
+ =?us-ascii?Q?Hwf2GTRVERir2a1fJNRapfOe9iDR1c/vB+KJJsWlPB/xpRfmfPE6dMP4Q44t?=
+ =?us-ascii?Q?icfs42yHVm9kyFcXWbYfABBBicgmltCttvEUzLVpQZKQb8ZbxMOjjyPxvaJn?=
+ =?us-ascii?Q?s0fflMV5j7cVS5gGbJpIXyjUwN5SPV/JFhMJwljiGJLm2TtHo+Cvoc1Akf+i?=
+ =?us-ascii?Q?2Ri6BiQjw7ma7j2GYCNIM57RtRlE9AZb6cou8ZmiPnmIv85eYV3qiY5VNTlp?=
+ =?us-ascii?Q?JBwUlGQRyINKT6a6pr93oQKGrIL8KZ9HVHzoKmrbEC7duzOev/qcsNNFIj0y?=
+ =?us-ascii?Q?2qTT8JRi5w=3D=3D?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3d14eb46-d13e-4f70-ce16-08da48a771d6
+X-MS-Exchange-CrossTenant-Network-Message-Id: 164a0ade-905e-490c-d99b-08da48a7715a
 X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB4822.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Jun 2022 17:02:03.4393 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Jun 2022 17:02:02.6426 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JUz91kUXzI7zAQlls6NvINynXRuZipUZHFXjG3NgCa0UBX0D8wGmccsZIy8UkCAI1fXDUqHy1B+AWxiFnHFImg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: MrjEQqFodsJnw/42KON5kFjGJSlVcM57H5P2fDbpzO5eEgaGftyFCWOGhCyxmP9mOtB+Ldh9cC4uqtNIAnyeHA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR10MB4020
 X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.517, 18.0.874
  definitions=2022-06-07_07:2022-06-07,
@@ -139,10 +139,10 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
  adultscore=0 bulkscore=0 mlxscore=0 suspectscore=0 malwarescore=0
  spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
  engine=8.12.0-2204290000 definitions=main-2206070070
-X-Proofpoint-GUID: NNODcd1seR_jYj_0AiLLBk5nly8CT_ci
-X-Proofpoint-ORIG-GUID: NNODcd1seR_jYj_0AiLLBk5nly8CT_ci
-Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Proofpoint-ORIG-GUID: K9t5nP_mrTdWK0Us6dXBoDWcsnL51tJR
+X-Proofpoint-GUID: K9t5nP_mrTdWK0Us6dXBoDWcsnL51tJR
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -162,163 +162,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Jun 2022 17:02:10 -0000
+X-List-Received-Date: Tue, 07 Jun 2022 17:02:17 -0000
 
 From: Chris Coulson <chris.coulson@canonical.com>
 
-Loaders rely on global variables for saving context which is consumed
-in the boot hook and freed in the unload hook. In the case where a loader
-command is executed twice, calling grub_loader_set() a second time executes
-the unload hook, but in some cases this runs when the loader's global
-context has already been updated, resulting in the updated context being
-freed and potential use-after-free bugs when the boot hook is subsequently
-called.
-
-This adds a new API, grub_loader_set_ex(), which allows a loader to specify
-context that is passed to its boot and unload hooks. This is an alternative
-to requiring that loaders call grub_loader_unset() before mutating their
-global context.
+The chainloader command retains the source buffer and device path passed
+to LoadImage(), requiring the unload hook passed to grub_loader_set() to
+free them. It isn't required to retain this state though - they aren't
+required by StartImage() or anything else in the boot hook, so clean them
+up before grub_cmd_chainloader() finishes.
 
 Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/commands/boot.c | 66 +++++++++++++++++++++++++++++++++++++++++------
- include/grub/loader.h     |  5 ++++
- 2 files changed, 63 insertions(+), 8 deletions(-)
+ grub-core/loader/efi/chainloader.c | 38 +++++++++++++++++++++-----------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
 
-diff --git a/grub-core/commands/boot.c b/grub-core/commands/boot.c
-index bbca81e94..61514788e 100644
---- a/grub-core/commands/boot.c
-+++ b/grub-core/commands/boot.c
-@@ -27,10 +27,20 @@
+diff --git a/grub-core/loader/efi/chainloader.c b/grub-core/loader/efi/chainloader.c
+index 2bd80f4db..d1602c89b 100644
+--- a/grub-core/loader/efi/chainloader.c
++++ b/grub-core/loader/efi/chainloader.c
+@@ -44,25 +44,20 @@ GRUB_MOD_LICENSE ("GPLv3+");
  
- GRUB_MOD_LICENSE ("GPLv3+");
+ static grub_dl_t my_mod;
  
--static grub_err_t (*grub_loader_boot_func) (void);
--static grub_err_t (*grub_loader_unload_func) (void);
-+static grub_err_t (*grub_loader_boot_func) (void *context);
-+static grub_err_t (*grub_loader_unload_func) (void *context);
-+static void *grub_loader_context;
- static int grub_loader_flags;
+-static grub_efi_physical_address_t address;
+-static grub_efi_uintn_t pages;
+-static grub_efi_device_path_t *file_path;
+ static grub_efi_handle_t image_handle;
+-static grub_efi_char16_t *cmdline;
  
-+struct grub_simple_loader_hooks
-+{
-+  grub_err_t (*boot) (void);
-+  grub_err_t (*unload) (void);
-+};
-+
-+/* Don't heap allocate this to avoid making grub_loader_set() fallible. */
-+static struct grub_simple_loader_hooks simple_loader_hooks;
-+
- struct grub_preboot
+ static grub_err_t
+ grub_chainloader_unload (void)
  {
-   grub_err_t (*preboot_func) (int);
-@@ -44,6 +54,29 @@ static int grub_loader_loaded;
- static struct grub_preboot *preboots_head = 0,
-   *preboots_tail = 0;
++  grub_efi_loaded_image_t *loaded_image;
+   grub_efi_boot_services_t *b;
  
-+static grub_err_t
-+grub_simple_boot_hook (void *context)
-+{
-+  struct grub_simple_loader_hooks *hooks;
++  loaded_image = grub_efi_get_loaded_image (image_handle);
++  if (loaded_image != NULL)
++    grub_free (loaded_image->load_options);
 +
-+  hooks = (struct grub_simple_loader_hooks *) context;
-+  return hooks->boot ();
-+}
+   b = grub_efi_system_table->boot_services;
+   efi_call_1 (b->unload_image, image_handle);
+-  efi_call_2 (b->free_pages, address, pages);
+-
+-  grub_free (file_path);
+-  grub_free (cmdline);
+-  cmdline = 0;
+-  file_path = 0;
+ 
+   grub_dl_unref (my_mod);
+   return GRUB_ERR_NONE;
+@@ -140,7 +135,7 @@ make_file_path (grub_efi_device_path_t *dp, const char *filename)
+   char *dir_start;
+   char *dir_end;
+   grub_size_t size;
+-  grub_efi_device_path_t *d;
++  grub_efi_device_path_t *d, *file_path;
+ 
+   dir_start = grub_strchr (filename, ')');
+   if (! dir_start)
+@@ -222,11 +217,14 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+   grub_efi_status_t status;
+   grub_efi_boot_services_t *b;
+   grub_device_t dev = 0;
+-  grub_efi_device_path_t *dp = 0;
++  grub_efi_device_path_t *dp = NULL, *file_path = NULL;
+   grub_efi_loaded_image_t *loaded_image;
+   char *filename;
+   void *boot_image = 0;
+   grub_efi_handle_t dev_handle = 0;
++  grub_efi_physical_address_t address = 0;
++  grub_efi_uintn_t pages = 0;
++  grub_efi_char16_t *cmdline = NULL;
+ 
+   if (argc == 0)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+@@ -234,11 +232,6 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+ 
+   grub_dl_ref (my_mod);
+ 
+-  /* Initialize some global variables.  */
+-  address = 0;
+-  image_handle = 0;
+-  file_path = 0;
+-
+   b = grub_efi_system_table->boot_services;
+ 
+   file = grub_file_open (filename, GRUB_FILE_TYPE_EFI_CHAINLOADED_IMAGE);
+@@ -408,6 +401,10 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+   grub_file_close (file);
+   grub_device_close (dev);
+ 
++  /* We're finished with the source image buffer and file path now. */
++  efi_call_2 (b->free_pages, address, pages);
++  grub_free (file_path);
 +
-+static grub_err_t
-+grub_simple_unload_hook (void *context)
-+{
-+  struct grub_simple_loader_hooks *hooks;
-+  grub_err_t ret;
+   grub_loader_set (grub_chainloader_boot, grub_chainloader_unload, 0);
+   return 0;
+ 
+@@ -419,11 +416,18 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+   if (file)
+     grub_file_close (file);
+ 
++  grub_free (cmdline);
+   grub_free (file_path);
+ 
+   if (address)
+     efi_call_2 (b->free_pages, address, pages);
+ 
++  if (image_handle != NULL)
++    {
++      efi_call_1 (b->unload_image, image_handle);
++      image_handle = NULL;
++    }
 +
-+  hooks = (struct grub_simple_loader_hooks *) context;
-+
-+  ret = hooks->unload ();
-+  grub_memset (hooks, 0, sizeof (*hooks));
-+
-+  return ret;
-+}
-+
- int
- grub_loader_is_loaded (void)
- {
-@@ -110,28 +143,45 @@ grub_loader_unregister_preboot_hook (struct grub_preboot *hnd)
- }
+   grub_dl_unref (my_mod);
  
- void
--grub_loader_set (grub_err_t (*boot) (void),
--		 grub_err_t (*unload) (void),
--		 int flags)
-+grub_loader_set_ex (grub_err_t (*boot) (void *context),
-+		    grub_err_t (*unload) (void *context),
-+		    void *context,
-+		    int flags)
- {
-   if (grub_loader_loaded && grub_loader_unload_func)
--    grub_loader_unload_func ();
-+    grub_loader_unload_func (grub_loader_context);
- 
-   grub_loader_boot_func = boot;
-   grub_loader_unload_func = unload;
-+  grub_loader_context = context;
-   grub_loader_flags = flags;
- 
-   grub_loader_loaded = 1;
- }
- 
- void
-+grub_loader_set (grub_err_t (*boot) (void),
-+		 grub_err_t (*unload) (void),
-+		 int flags)
-+{
-+  grub_loader_set_ex (grub_simple_boot_hook,
-+		      grub_simple_unload_hook,
-+		      &simple_loader_hooks,
-+		      flags);
-+
-+  simple_loader_hooks.boot = boot;
-+  simple_loader_hooks.unload = unload;
-+}
-+
-+void
- grub_loader_unset(void)
- {
-   if (grub_loader_loaded && grub_loader_unload_func)
--    grub_loader_unload_func ();
-+    grub_loader_unload_func (grub_loader_context);
- 
-   grub_loader_boot_func = 0;
-   grub_loader_unload_func = 0;
-+  grub_loader_context = 0;
- 
-   grub_loader_loaded = 0;
- }
-@@ -158,7 +208,7 @@ grub_loader_boot (void)
- 	  return err;
- 	}
-     }
--  err = (grub_loader_boot_func) ();
-+  err = (grub_loader_boot_func) (grub_loader_context);
- 
-   for (cur = preboots_tail; cur; cur = cur->prev)
-     if (! err)
-diff --git a/include/grub/loader.h b/include/grub/loader.h
-index b20864282..97f231054 100644
---- a/include/grub/loader.h
-+++ b/include/grub/loader.h
-@@ -40,6 +40,11 @@ void EXPORT_FUNC (grub_loader_set) (grub_err_t (*boot) (void),
- 				    grub_err_t (*unload) (void),
- 				    int flags);
- 
-+void EXPORT_FUNC (grub_loader_set_ex) (grub_err_t (*boot) (void *context),
-+				       grub_err_t (*unload) (void *context),
-+				       void *context,
-+				       int flags);
-+
- /* Unset current loader, if any.  */
- void EXPORT_FUNC (grub_loader_unset) (void);
- 
+   return grub_errno;
 -- 
 2.11.0
 
