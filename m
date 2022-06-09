@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nzNFG-00084b-Cw
+	id 1nzNFG-000855-K3
 	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2022 14:51:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46546)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46568)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1nzNEv-0007sl-Ns
- for grub-devel@gnu.org; Thu, 09 Jun 2022 14:50:45 -0400
-Received: from mail.efficios.com ([167.114.26.124]:43178)
+ id 1nzNF1-0007yO-RK
+ for grub-devel@gnu.org; Thu, 09 Jun 2022 14:50:50 -0400
+Received: from mail.efficios.com ([167.114.26.124]:43254)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1nzNEp-0000SK-J8
- for grub-devel@gnu.org; Thu, 09 Jun 2022 14:50:38 -0400
+ id 1nzNEu-0000X4-LU
+ for grub-devel@gnu.org; Thu, 09 Jun 2022 14:50:47 -0400
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 758AE412CCE;
- Thu,  9 Jun 2022 14:50:29 -0400 (EDT)
+ by mail.efficios.com (Postfix) with ESMTP id B8447412E0C;
+ Thu,  9 Jun 2022 14:50:31 -0400 (EDT)
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id Bg4g299233cr; Thu,  9 Jun 2022 14:50:29 -0400 (EDT)
+ with ESMTP id RolsVqfLVjaF; Thu,  9 Jun 2022 14:50:31 -0400 (EDT)
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 619ED412D44;
- Thu,  9 Jun 2022 14:50:28 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 619ED412D44
+ by mail.efficios.com (Postfix) with ESMTP id 7C94C412E8C;
+ Thu,  9 Jun 2022 14:50:30 -0400 (EDT)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 7C94C412E8C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=default; t=1654800628;
- bh=5/oQZ3XChVYNR/+wnYml7D8P8IwC85S6MuitJfInikQ=;
+ s=default; t=1654800630;
+ bh=fdrXDouUNFVY1wU+SryrbOvXL1eCdaTITEtVygutAvg=;
  h=From:To:Date:Message-Id:MIME-Version;
- b=hTBfAAxIXH+OPSO5YPL5tUsVW7/aifi5qG6g7mVioMrSWvmP0I+fPMR26VBoiExy1
- 991r9g25Sy6vwHmfNCSizw9iWAw03G3F+PhzmNLotd4tXCJwpiMeEZhI+DZUUVgsF/
- 5tOvAXosnAYZfK6oum3CPe7n3Di2JY/L8ScZ87zVmcV92PjV5lZjLBNtKlxhDcCBLN
- 8USYLz24aQnfvRKocA2lAHQZBzSYFgiKD6ZVg+LYGPc6cd4byaGbEjt6fE4Vk9MaWE
- 7CIBRy9oqTmgsdXuJBCcLJVaqiA/9DJfcCt50pUU3cLCZyNytTb94YnWobE8ZafOBw
- osLeIznArsBUA==
+ b=Q/iCiIMf6WMcCHUvcnnBGnao8cFr3VtpMj9tHwou/yYz9//kLMBiqrChbXJVXKfYG
+ nuhDtOb6iM2j88B4Eyb2OQJ6AavKGeLIId6MfZS5l8bDhA5pGfnMYR0zAViPJs0sWG
+ OzfQL/RcOPQxZc2hkLO7jc/Vld05Cs+VrFenwf7oedS99XOJn0FXxNNSWyj3j1bghg
+ PwiyhyQUBgyUb92P4laxUiAAA67ibDJYUK2eHFc2MJOmonVwoBgBJkuJ1LIlf7anEU
+ PHbo99HDF5C4i/a5UWx8/zIInk6S+yERkOgzdA9P2IToFXUkeyTVTnQAxO5k8/yQsV
+ 5Ff5tpuzHglmw==
 X-Virus-Scanned: amavisd-new at efficios.com
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id BW7mPn2kF9pd; Thu,  9 Jun 2022 14:50:28 -0400 (EDT)
+ with ESMTP id vSVxZpw6RigL; Thu,  9 Jun 2022 14:50:30 -0400 (EDT)
 Received: from thinkos.internal.efficios.com (192-222-180-24.qc.cable.ebox.net
  [192.222.180.24])
- by mail.efficios.com (Postfix) with ESMTPSA id CDCD6412BF8;
+ by mail.efficios.com (Postfix) with ESMTPSA id EBF294128F4;
  Thu,  9 Jun 2022 14:50:27 -0400 (EDT)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- debian-bsd@lists.debian.org
-Subject: [PATCH v5 4/5] grub-mkconfig kfreebsd: Fix quadratic algorithm for
- sorting menu items
-Date: Thu,  9 Jun 2022 14:50:23 -0400
-Message-Id: <20220609185024.447922-5-mathieu.desnoyers@efficios.com>
+ Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH v5 5/5] Cleanup: grub-mkconfig_lib: remove unused version
+ comparison functions
+Date: Thu,  9 Jun 2022 14:50:24 -0400
+Message-Id: <20220609185024.447922-6-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20220609185024.447922-1-mathieu.desnoyers@efficios.com>
 References: <20220609185024.447922-1-mathieu.desnoyers@efficios.com>
@@ -74,63 +74,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Jun 2022 18:50:46 -0000
+X-List-Received-Date: Thu, 09 Jun 2022 18:50:51 -0000
 
-The current implementation of the 10_kfreebsd script implements its menu
-items sorting in bash with a quadratic algorithm, calling "sed", "sort",
-"head", and "grep" to compare versions between individual lines, which
-is annoyingly slow for kernel developers who can easily end up with
-50-100 kernels in their boot partition.
-
-This fix is ported from the 10_linux script, which has a similar
-quadratic code pattern.
-
-[ Note: this is untested. I would be grateful if anyone with a kfreebsd
-  environment could test it before it is merged. ]
+There are no users left of version_find_latest(), version_test_gt(), and
+version_test_numeric(). Remove those unused helper functions. Using
+those helper functions is what caused the quadratic sorting performance
+issues in the first place, so removing them is a net win.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: debian-bsd@lists.debian.org
+Reviewed-by: Robbie Harwood <rharwood@redhat.com>
 ---
-Changes since v4:
-- Combine sed -e '...' -e '...' into sed -e '...; ...'
----
- util/grub.d/10_kfreebsd.in | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ util/grub-mkconfig_lib.in | 51 ---------------------------------------
+ 1 file changed, 51 deletions(-)
 
-diff --git a/util/grub.d/10_kfreebsd.in b/util/grub.d/10_kfreebsd.in
-index 199b20e16..0a67decaa 100644
---- a/util/grub.d/10_kfreebsd.in
-+++ b/util/grub.d/10_kfreebsd.in
-@@ -157,10 +157,16 @@ title_correction_code=3D
- # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
- submenu_indentation=3D""
+diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+index fc14afdb3..de1bb5310 100644
+--- a/util/grub-mkconfig_lib.in
++++ b/util/grub-mkconfig_lib.in
+@@ -218,57 +218,6 @@ version_sort ()
+    esac
+ }
 =20
-+# Perform a reverse version sort on the entire list.
-+# Temporarily replace the '.old' suffix by ' 1' and append ' 2' for all
-+# other files to order the '.old' files after their non-old counterpart
-+# in reverse-sorted order.
-+
-+reverse_sorted_list=3D$(echo ${list} | tr ' ' '\n' | sed -e 's/\.old$/ 1=
-/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
-+
- is_top_level=3Dtrue
-=20
--while [ "x$list" !=3D "x" ] ; do
--  kfreebsd=3D`version_find_latest $list`
-+for kfreebsd in ${reverse_sorted_list}; do
-   gettext_printf "Found kernel of FreeBSD: %s\n" "$kfreebsd" >&2
-   basename=3D`basename $kfreebsd`
-   dirname=3D`dirname $kfreebsd`
-@@ -238,8 +244,6 @@ while [ "x$list" !=3D "x" ] ; do
-   if [ "x${GRUB_DISABLE_RECOVERY}" !=3D "xtrue" ]; then
-     kfreebsd_entry "${OS}" "${version}" recovery "-s"
-   fi
+-version_test_numeric ()
+-{
+-  version_test_numeric_a=3D"$1"
+-  version_test_numeric_cmp=3D"$2"
+-  version_test_numeric_b=3D"$3"
+-  if [ "$version_test_numeric_a" =3D "$version_test_numeric_b" ] ; then
+-    case "$version_test_numeric_cmp" in
+-      ge|eq|le) return 0 ;;
+-      gt|lt) return 1 ;;
+-    esac
+-  fi
+-  if [ "$version_test_numeric_cmp" =3D "lt" ] ; then
+-    version_test_numeric_c=3D"$version_test_numeric_a"
+-    version_test_numeric_a=3D"$version_test_numeric_b"
+-    version_test_numeric_b=3D"$version_test_numeric_c"
+-  fi
+-  if (echo "$version_test_numeric_a" ; echo "$version_test_numeric_b") |=
+ version_sort | head -n 1 | grep -qx "$version_test_numeric_b" ; then
+-    return 0
+-  else
+-    return 1
+-  fi
+-}
 -
--  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$kfreebsd" | tr '\n' ' '=
-`
- done
-=20
- # If at least one kernel was found, then we need to
+-version_test_gt ()
+-{
+-  version_test_gt_a=3D"`echo "$1" | sed -e "s/[^-]*-//"`"
+-  version_test_gt_b=3D"`echo "$2" | sed -e "s/[^-]*-//"`"
+-  version_test_gt_cmp=3Dgt
+-  if [ "x$version_test_gt_b" =3D "x" ] ; then
+-    return 0
+-  fi
+-  case "$version_test_gt_a:$version_test_gt_b" in
+-    *.old:*.old) ;;
+-    *.old:*) version_test_gt_a=3D"`echo "$version_test_gt_a" | sed -e 's=
+/\.old$//'`" ; version_test_gt_cmp=3Dgt ;;
+-    *:*.old) version_test_gt_b=3D"`echo "$version_test_gt_b" | sed -e 's=
+/\.old$//'`" ; version_test_gt_cmp=3Dge ;;
+-  esac
+-  version_test_numeric "$version_test_gt_a" "$version_test_gt_cmp" "$ver=
+sion_test_gt_b"
+-  return "$?"
+-}
+-
+-version_find_latest ()
+-{
+-  version_find_latest_a=3D""
+-  for i in "$@" ; do
+-    if version_test_gt "$i" "$version_find_latest_a" ; then
+-      version_find_latest_a=3D"$i"
+-    fi
+-  done
+-  echo "$version_find_latest_a"
+-}
+-
+ # One layer of quotation is eaten by "" and the second by sed; so this t=
+urns
+ # ' into \'.
+ grub_quote () {
 --=20
 2.30.2
 
