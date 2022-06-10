@@ -1,67 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nzNFJ-00088R-Q1
-	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2022 14:51:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46554)
+	id 1nzhhV-0004fB-GD
+	for mharc-grub-devel@gnu.org; Fri, 10 Jun 2022 12:41:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43574)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1nzNF0-0007wb-3z
- for grub-devel@gnu.org; Thu, 09 Jun 2022 14:50:46 -0400
-Received: from mail.efficios.com ([167.114.26.124]:43130)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1nzhhT-0004dm-Tj
+ for grub-devel@gnu.org; Fri, 10 Jun 2022 12:41:31 -0400
+Received: from ams.source.kernel.org ([2604:1380:4601:e00::1]:51834)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1nzNEq-0000Rf-Dd
- for grub-devel@gnu.org; Thu, 09 Jun 2022 14:50:40 -0400
-Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id E167A412E08;
- Thu,  9 Jun 2022 14:50:27 -0400 (EDT)
-Received: from mail.efficios.com ([127.0.0.1])
- by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id B04_bA9ZBc4Q; Thu,  9 Jun 2022 14:50:27 -0400 (EDT)
-Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 7A35D412E04;
- Thu,  9 Jun 2022 14:50:27 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 7A35D412E04
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=default; t=1654800627;
- bh=Qu9V66r4hbS5l8rhXrBtaA8TkYbhJ0XfTmPKxK+oLBw=;
- h=From:To:Date:Message-Id:MIME-Version;
- b=XGsIjI1z27OXtI913ewp369vwKUTjPpJ+FkvhX0GbAlNh2BBo8xSs0wFMzY0RfFoB
- h/mk+8SlJeyirK/DZvnpLNgEEw1moaZ/N1lgAgn4nREeJB53xKNci/KpduFZCrDL2D
- TZrLTtsZyx+3K+7VPnf7aQp8cmhM6RptO/ncKvOKOtOp75UdXkznNXpvJk7MJhcYTo
- wrJLPItzqqMA8Ym1uQQTG68z5pa78h53qpdPrtucl/SVfHON3CIoV4besx2rOqmAoz
- iwpslAjwn/Ltfa5KZAmpKmfBdq5udnRN2S9qqNe2sVJ+FOtwrGJg3WOm2twbF302wE
- R1tc+9MdfxO0Q==
-X-Virus-Scanned: amavisd-new at efficios.com
-Received: from mail.efficios.com ([127.0.0.1])
- by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id rin10_FaVx4s; Thu,  9 Jun 2022 14:50:27 -0400 (EDT)
-Received: from thinkos.internal.efficios.com (192-222-180-24.qc.cable.ebox.net
- [192.222.180.24])
- by mail.efficios.com (Postfix) with ESMTPSA id 54D5D412DA3;
- Thu,  9 Jun 2022 14:50:27 -0400 (EDT)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v5 1/5] grub-mkconfig linux: Fix quadratic algorithm for
- sorting menu items
-Date: Thu,  9 Jun 2022 14:50:20 -0400
-Message-Id: <20220609185024.447922-2-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20220609185024.447922-1-mathieu.desnoyers@efficios.com>
-References: <20220609185024.447922-1-mathieu.desnoyers@efficios.com>
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1nzhhL-00040n-6L
+ for grub-devel@gnu.org; Fri, 10 Jun 2022 12:41:31 -0400
+Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by ams.source.kernel.org (Postfix) with ESMTPS id 977EEB8364F
+ for <grub-devel@gnu.org>; Fri, 10 Jun 2022 16:41:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465CDC34114
+ for <grub-devel@gnu.org>; Fri, 10 Jun 2022 16:41:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+ s=k20201202; t=1654879268;
+ bh=pAdz++aE+4RP4T7B3ruJVc+D7hErfuaYU5oKbDu8EmI=;
+ h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
+ b=gEcl11kmgr1KMeIZwSXSRyCvo8ObflBhq7pv7JRikFEbkisNF3tF+fC4NRJ3sGUoU
+ TBH61xWMTbVLCtjKHBEOqc9mxWsO054eHFpI+fqz5m9r31Cw57q+Ic9OSVE5/TZsw3
+ Zvxnbi2fzOv6nHO/c1Xb2yEGnspXECYgnptK69AZXUGYaDml8h9UT1fFd5oAI7nqUa
+ JeapFlydkDt1KKjxuBYByl6mEmQAfCoy855YvD+hcu+RICZyBfQAQ1zDWWr09j8yrM
+ y4HXO7+EJG+h0OkxSDfGNafSX+4hMoSDCxRBIioqqlWYlc8xTKyfLmla7GS4mVjt5w
+ /9kWOO8GoYtug==
+Received: by mail-oi1-f174.google.com with SMTP id p129so31569911oig.3
+ for <grub-devel@gnu.org>; Fri, 10 Jun 2022 09:41:08 -0700 (PDT)
+X-Gm-Message-State: AOAM531r8b4X/Fuig500SJccD1z6gon3N+lrGxa74u2gdAqBecxcJdXN
+ wZEFWxfXifU+iIy0DD/emgYhwpqom9i5hEcg+LY=
+X-Google-Smtp-Source: ABdhPJztkPGLoTJZN81zwpZywu2nmc1BbqQHx87+gMgcUq4NGlSgUjSKcQyiEiYhxPTeDcflatIExEqxx60IF4YDUf0=
+X-Received: by 2002:a05:6808:300e:b0:32c:425e:df34 with SMTP id
+ ay14-20020a056808300e00b0032c425edf34mr397582oib.126.1654879267364; Fri, 10
+ Jun 2022 09:41:07 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=167.114.26.124;
- envelope-from=mathieu.desnoyers@efficios.com; helo=mail.efficios.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+References: <20220329174057.GA17778@srcf.ucam.org>
+ <f9622b47-c45f-8c91-cb85-e5db7fd541cf@apertussolutions.com>
+In-Reply-To: <f9622b47-c45f-8c91-cb85-e5db7fd541cf@apertussolutions.com>
+From: Ard Biesheuvel <ardb@kernel.org>
+Date: Fri, 10 Jun 2022 18:40:54 +0200
+X-Gmail-Original-Message-ID: <CAMj1kXEUT8BK_akqjF1Wx0JkLniFyV_h9s1TfQnPqfxCHsKfWw@mail.gmail.com>
+Message-ID: <CAMj1kXEUT8BK_akqjF1Wx0JkLniFyV_h9s1TfQnPqfxCHsKfWw@mail.gmail.com>
+Subject: Re: Linux DRTM on UEFI platforms
+To: "Daniel P. Smith" <dpsmith@apertussolutions.com>
+Cc: Matthew Garrett <mjg59@srcf.ucam.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>, 
+ Alec Brown <alec.r.brown@oracle.com>,
+ Kanth Ghatraju <kanth.ghatraju@oracle.com>, 
+ Ross Philipson <ross.philipson@oracle.com>,
+ "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>, 
+ "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
+ "persaur@gmail.com" <persaur@gmail.com>, 
+ "Yoder, Stuart" <stuart.yoder@arm.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>, 
+ James Bottomley <James.Bottomley@hansenpartnership.com>, 
+ "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>, linux-efi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, grub-devel@gnu.org, 
+ James Morris <jmorris@namei.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2604:1380:4601:e00::1;
+ envelope-from=ardb@kernel.org; helo=ams.source.kernel.org
+X-Spam_score_int: -71
+X-Spam_score: -7.2
+X-Spam_bar: -------
+X-Spam_report: (-7.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, T_SCC_BODY_TEXT_LINE=-0.01,
+ T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -74,151 +81,199 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Jun 2022 18:50:46 -0000
+X-List-Received-Date: Fri, 10 Jun 2022 16:41:32 -0000
 
-The current implementation of the 10_linux script implements its menu
-items sorting in bash with a quadratic algorithm, calling "sed", "sort",
-"head", and "grep" to compare versions between individual lines, which
-is annoyingly slow for kernel developers who can easily end up with
-50-100 kernels in /boot.
+On Thu, 19 May 2022 at 22:59, Daniel P. Smith
+<dpsmith@apertussolutions.com> wrote:
+>
+>
+> Greetings,
+>
+> Based on the discussions that occurred in this thread, there seems to be
+> two issues at hand that should be decoupled, as their solutions can and
+> should be implemented independently. These are:
+> - the handling of the Dynamic Launch preamble
+> - providing the complete kernel configuration for measurement
+>
+> For the former, it is believed there is a consensus that Matthew's
+> proposed callback approach would be the preferred method. Through some
+> contemplating and prototyping, the determination is that this will in
+> fact be an approach that will ultimately benefit the TrenchBoot project
+> itself.
+>
+> In general, the preamble consists of two activities: 1. preparing the
+> contents in memory and 2. preparing the hardware in order to call the
+> Dynamic Launch instruction. In past implementations, these two
+> activities were conducted sequentially, but in reality the time delta
+> between the two may be arbitrary. Introducing this separation does not
+> introduce any security concerns due to how the Dynamic Launch works. Any
+> tampering of the contents in memory will either cause the Dynamic Launch
+> to fail or result in a detectable difference in the Dynamic Launch
+> measurement chain.
+>
+> In order to separate the hardware interactions into what will be called
+> the DLE Handler, this will require a collection of information regarding
+> how the environment is set up. When working through what would be
+> required, this led to the realization that this really should be
+> generalized into a formal specification for TrenchBoot's Secure Launch.
+> This will enable a reusable solution for the TrenchBoot project, versus
+> implementing a one-off solution for Linux. A prototype of is near
+> completion, for which below is a visual depiction along with a
+> step-by-step walk through of how it would work for efi-stub.
+>
+> Secure Launch Flow:
+>
+>                          +-----------------+
+>                          |                 |
+>          +-------------->| Secure Launch   +---------------+
+>          |               | Resource Table  |               |
+>          |               |                 |    +------|---------------+
+>          |               +--------+--------+    |      |         DLME  |
+>          |                        |             |      v               |
+>          |                        |             | +---------------+    |
+>    +-----+---------+              v             | |               |    |
+> +--+-------------+ |       +-------------+      | | Secure Launch |    |
+> |                | +------>|             +------->|     Entry     |    |
+> | Bootloader(s)  | |       | DLE Handler |      | |               |    |
+> |                +-+       |             |      | +---------------+    |
+> +----------------+         +-------------+      +----------------------+
+>
+> A quick note on the flow diagram, for simplicity all entities prior to
+> the DLE Handler are represented by the "Bootloader(s)" block due to the
+> fact that what entities are involved can and will vary. This is where
+> both GRUB and efi-stub are being represented even though for Linux EFI,
+> GRUB is considered the bootmanager while efi-stub is the bootloader.
+>
+> An efi-stub walk-thru:
+>
+> 1. - GRUB
+> 1.1 - GRUB will initialize the Secure Launch Resource Table (SLRT)
+> 1.2 - GRUB will set up DLE Handler and register it in SLRT
+> 1.5 - GRUB will load Linux kernel
+> 1.3 - GRUB will set up DL environment appropriately for HW platform
+> 1.4 - GRUB will record DL setup in SLRT
+> 1.5 - GRUB will record SLRT location in platform's DL config structure
+> 1.5 - GRUB will register SLRT in EFI configuration table under SL GUID
+> 1.6 - GRUB will invoke efi-stub
+>
+> 2. - efi-stub
+> 2.1 - efi-stub will check if SL GUID is in EFI configuration table
+> 2.2 - for each efi-stub config action, an SLRT EFI config event will be
+>       recorded
+> 2.3 - efi-stub calls EBS() then jumps to DLE Handler registered in SLRT
+>       while passing the SLRT address
+>
+> 3. - DL Handler
+> 3.1 - DL Handler will retrieve SL Entry from SLRT
+> 3.2 - DL Handler will prepare HW for calling DL CPU instruction
+> 3.3 - DL Handler will execute DL CPU instruction
+>
+> 4. SL Entry
+> 4.1 SL Entry will retrieve SLRT address from platform's DL config struct
+> 4.2 SL Entry will use policy in SLRT to determine what to measure
+> 4.3 SL Entry will set up HW to what Linux expects
+> 4.4 SL Entry will jump into Linux setup kernel
+> 4.5 SL Entry will record measurements into TPM prior to init process
+>     starting
+>
+> While Matthew's original proposal was around having a location in the
+> efi-stub for the callback to be registered, it is felt that it would be
+> better suited as part of the Secure Launch specification. What is
+> proposed is for the address of the DL Handler to be stored in the SLRT,
+> details for the SLRT are below. Then the bootloader that is responsible
+> for loading the DL Handler will register the SLRT in the EFI
+> configuration table. Checking for the SLRT GUID in the EFI configuration
+> table will enable the EFI bootoader responsible for calling EBS, in this
+> case efi-stub, to know that a Dynamic Launch has been requested. It also
+> seems this would be more in line with how EFI tends to work, versus a
+> Linux-specific callback boot param or something similar.
+>
 
-As an example, on a Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz, running:
+This all looks reasonable but it is not clear to me what a 'Linux
+setup kernel' is, and what the boot protocol is for that handover.
 
-  /usr/sbin/grub-mkconfig > /dev/null
+The EFI stub to core kernel handover ABI is private to Linux,
+architecture specific, and subject to change. This is basically the
+point I made before: if you want to boot Linux in EFI mode, you have
+to go via the EFI stub, and the EFI stub is in charge of booting the
+kernel proper. This is why I (we?) suggested some kind of callback
+mechanism, where the EFI stub makes a D-RTM specific call after EBS(),
+but does regain control over the boot flow.
 
-With 44 kernels in /boot, this command takes 10-15 seconds to complete.
-After this fix, the same command runs in 5 seconds.
+If we add another entry point into the kernel proper for the Secure
+Launch Entry component to use, we are again exposing an internal ABI
+in a way that limits our future ability to make changes to the EFI <->
+kernel handover.
 
-With 116 kernels in /boot, this command takes 40 seconds to complete.
-After this fix, the same command runs in 8 seconds.
+> Hopefully this resolves the first of the two issues mentioned at the
+> beginning of this email in a manner that addresses most of the concerns
+> raised in the earlier discussions. This leaves the second issue over how
+> to get an accurate measurement of how the kernel was configured by
+> efi-stub. When reviewing the comments in the discussion, it was realized
+> the originally requested approach was in fact in reverse. Instead of
+> asking for efi-stub's internal API/ABI to be documented, Secure Launch
+> should specify an ABI for how any bootloader should be invoking a Secure
+> Launch entrypoint, particularly capturing how an EFI bootloader
+> configured the environment. This is the second motivation for devising
+> the SLRT. Specifying this ABI also provided the opportunity to
+> incorporate a measurement policy and thus allowing for it to be
+> separated away from sl-stub, as it is in the current implementation. For
+> this discussion the focus will be on the portions of the SLRT relating
+> to EFI Environments and in particular the EFI config event record
+> mentioned in step 2.2 of the efi-stub walk-thru.
+>
+> First, a short review of what the Secure Launch Resource Table is and
+> its purpose. The SLRT is to provide a platform and kernel agnostic
+> configuration table of the meta-data pertinent to the Secure Launch
+> entry points for the variety of kernels the TrenchBoot project will be
+> seeking to support. The specification for the table is in progress, but
+> the consensus is that it will consist of a header structure followed by
+> a packed series of TLV records. The specification will describe the
+> various types of records, but the ones of interests in this discussion
+> are those that efi-stub would use to record how it configured the
+> environment.
+>
+> The initially proposed TLV record, see below, for EFI configuration
+> information was devised around allowing an EFI bootloader to save
+> multiple config events under a single TLV record. In discussions on the
+> specification thus far, there are questions if it would be better to
+> have a TLV record for each config event or the proposed multiple events
+> per TLV record. It is worth noting that an assumption is being made in
+> the proposed record. The assumption is that a config event will either
+> be setting a configuration value between 1 and 8 bytes, or it will be a
+> data blob for which the address and size will be recorded. The question
+> is whether that covers all actions the efi-stub does or expects that it
+> will have to do in the near future.
+>
+> struct slrt_entry_efi_config_event {
+>         struct slrt_entry_hdr hdr;
+>         uint32_t identifier;                /* EFI bootloader ID */
+>         uint16_t reserved;
+>         uint16_t nr_entries;                /* Num cfg records */
+>         struct efi_cfg_value values[0];     /* Array of cfg values */
+>     };
+>
+>     struct efi_cfg_value {
+>         uint64_t data;          /* cfg data (address or value) */
+>         uint32_t size;          /* data size if data is an addr */
+>         uint32_t flags;         /* 1L<0 IS_ADDR: data is an addr */
+>         char evt_info[8];       /* event info str for TPM event log */
+>     };
+>
+> Hopefully the general approach here is agreeable, as IMHO it does
+> provide a fairly elegant approach to resolving the issues at hand.
+> Details can always be negotiated to address various implementation
+> concerns. Provided this is acceptable, then everyone here is welcome to
+> provide input on the Secure Launch specification, link forthcoming.
+>
 
-For reference, the quadratic algorithm here is:
+Given that this is EFI, I would expect all these implementation
+details to be exposed via a protocol that the stub can invoke, in a
+way that will likely be similar (or the same?) as the TCG protocol
+used for recording PCR measurements.
 
-while [ "x$list" !=3D "x" ] ; do      <--- outer loop
-  linux=3D`version_find_latest $list`
-    version_find_latest()
-      for i in "$@" ; do            <--- inner loop
-        version_test_gt()
-          fork+exec sed
-            version_test_numeric()
-              version_sort
-                fork+exec sort
-              fork+exec head -n 1
-              fork+exec grep
-  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
-    tr
-    fgrep
-    tr
-
-So all commands executed under version_test_gt() are executed
-O(n^2) times where n is the number of kernel images in /boot.
-
-Here is the improved algorithm proposed:
-
-- Prepare a list with all the relevant information for ordering by a sing=
-le
-  sort(1) execution. This is done by renaming ".old" suffixes by " 1" and
-  by suffixing all other files with " 2", thus making sure the ".old" ent=
-ries
-  will follow the non-old entries in reverse-sorted-order.
-- Call version_reverse_sort on the list (sort -r -V): A single execution =
-of
-  sort(1). For instance, GNU coreutils' sort will reverse-sort the list i=
-n
-  O(n*log(n)) with a merge sort.
-- Replace the " 1" suffixes by ".old", and remove the " 2" suffixes.
-- Iterate on the reverse-sorted list to output each menu entry item.
-
-Therefore, the algorithm proposed has O(n*log(n)) complexity with GNU
-coreutils' sort compared to the prior O(n^2) complexity. Moreover, the
-constant time required for each list entry is much less because sorting
-is done within a single execution of sort(1) rather than requiring
-O(n^2) executions of sed(1), sort(1), head(1), and grep(1) in
-sub-shells.
-
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Robbie Harwood <rharwood@redhat.com>
----
-Changes since v1:
-- Escape the dot from .old in the sed match pattern, thus ensuring it
-  matches ".old" rather than "[any character]old".
-- Use "sed" rather than "sed -e" everywhere for consistency.
-- Document the new algorithm in the commit message.
-
-Changes since v2:
-- Rename version_reverse_sort_sort_has_v to version_sort_sort_has_v,
-- Combine multiple sed executions into a single sed -e ... -e ...
-
-Changes since v3:
-- Modify version_sort to expect arguments, and call "version_sort -r",
-  rather than copying it as a "version_reverse_sort".
-- Specify that O(n*log(n)) merge sort is specific to GNU coreutils' sort.
-
-Changes since v4:
-- Combine sed -e '...' -e '...' into sed -e '...; ...'
----
- util/grub-mkconfig_lib.in |  8 ++++----
- util/grub.d/10_linux.in   | 12 ++++++++----
- 2 files changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-index 301d1ac22..fc14afdb3 100644
---- a/util/grub-mkconfig_lib.in
-+++ b/util/grub-mkconfig_lib.in
-@@ -204,16 +204,16 @@ version_sort ()
- {
-   case $version_sort_sort_has_v in
-     yes)
--      LC_ALL=3DC sort -V;;
-+      LC_ALL=3DC sort -V $@;;
-     no)
--      LC_ALL=3DC sort -n;;
-+      LC_ALL=3DC sort -n $@;;
-     *)
-       if sort -V </dev/null > /dev/null 2>&1; then
-         version_sort_sort_has_v=3Dyes
--	LC_ALL=3DC sort -V
-+	LC_ALL=3DC sort -V $@
-       else
-         version_sort_sort_has_v=3Dno
--        LC_ALL=3DC sort -n
-+        LC_ALL=3DC sort -n $@
-       fi;;
-    esac
- }
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index b4a4d6900..c6a1ec935 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -195,9 +195,15 @@ title_correction_code=3D
- # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
- submenu_indentation=3D""
-=20
-+# Perform a reverse version sort on the entire list.
-+# Temporarily replace the '.old' suffix by ' 1' and append ' 2' for all
-+# other files to order the '.old' files after their non-old counterpart
-+# in reverse-sorted order.
-+
-+reverse_sorted_list=3D$(echo $list | tr ' ' '\n' | sed -e 's/\.old$/ 1/;=
- / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
-+
- is_top_level=3Dtrue
--while [ "x$list" !=3D "x" ] ; do
--  linux=3D`version_find_latest $list`
-+for linux in ${reverse_sorted_list}; do
-   gettext_printf "Found linux image: %s\n" "$linux" >&2
-   basename=3D`basename $linux`
-   dirname=3D`dirname $linux`
-@@ -295,8 +301,6 @@ while [ "x$list" !=3D "x" ] ; do
-     linux_entry "${OS}" "${version}" recovery \
-                 "${GRUB_CMDLINE_LINUX_RECOVERY} ${GRUB_CMDLINE_LINUX}"
-   fi
--
--  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
- done
-=20
- # If at least one kernel was found, then we need to
---=20
-2.30.2
-
+So could you elaborate on the types of actions? Is this simply things
+like the command line, initrd contents, initrd load address, kernel
+load address etc etc? There isn't generally that much going on in the
+stub beyond that.
 
