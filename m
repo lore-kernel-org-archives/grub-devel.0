@@ -1,74 +1,152 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nzhhV-0004fB-GD
-	for mharc-grub-devel@gnu.org; Fri, 10 Jun 2022 12:41:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43574)
+	id 1nziJv-0002h2-67
+	for mharc-grub-devel@gnu.org; Fri, 10 Jun 2022 13:21:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50440)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1nzhhT-0004dm-Tj
- for grub-devel@gnu.org; Fri, 10 Jun 2022 12:41:31 -0400
-Received: from ams.source.kernel.org ([2604:1380:4601:e00::1]:51834)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1nziJt-0002gu-Tc
+ for grub-devel@gnu.org; Fri, 10 Jun 2022 13:21:13 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:17306)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1nzhhL-00040n-6L
- for grub-devel@gnu.org; Fri, 10 Jun 2022 12:41:31 -0400
-Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by ams.source.kernel.org (Postfix) with ESMTPS id 977EEB8364F
- for <grub-devel@gnu.org>; Fri, 10 Jun 2022 16:41:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465CDC34114
- for <grub-devel@gnu.org>; Fri, 10 Jun 2022 16:41:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1654879268;
- bh=pAdz++aE+4RP4T7B3ruJVc+D7hErfuaYU5oKbDu8EmI=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=gEcl11kmgr1KMeIZwSXSRyCvo8ObflBhq7pv7JRikFEbkisNF3tF+fC4NRJ3sGUoU
- TBH61xWMTbVLCtjKHBEOqc9mxWsO054eHFpI+fqz5m9r31Cw57q+Ic9OSVE5/TZsw3
- Zvxnbi2fzOv6nHO/c1Xb2yEGnspXECYgnptK69AZXUGYaDml8h9UT1fFd5oAI7nqUa
- JeapFlydkDt1KKjxuBYByl6mEmQAfCoy855YvD+hcu+RICZyBfQAQ1zDWWr09j8yrM
- y4HXO7+EJG+h0OkxSDfGNafSX+4hMoSDCxRBIioqqlWYlc8xTKyfLmla7GS4mVjt5w
- /9kWOO8GoYtug==
-Received: by mail-oi1-f174.google.com with SMTP id p129so31569911oig.3
- for <grub-devel@gnu.org>; Fri, 10 Jun 2022 09:41:08 -0700 (PDT)
-X-Gm-Message-State: AOAM531r8b4X/Fuig500SJccD1z6gon3N+lrGxa74u2gdAqBecxcJdXN
- wZEFWxfXifU+iIy0DD/emgYhwpqom9i5hEcg+LY=
-X-Google-Smtp-Source: ABdhPJztkPGLoTJZN81zwpZywu2nmc1BbqQHx87+gMgcUq4NGlSgUjSKcQyiEiYhxPTeDcflatIExEqxx60IF4YDUf0=
-X-Received: by 2002:a05:6808:300e:b0:32c:425e:df34 with SMTP id
- ay14-20020a056808300e00b0032c425edf34mr397582oib.126.1654879267364; Fri, 10
- Jun 2022 09:41:07 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1nziJq-0001WK-Nt
+ for grub-devel@gnu.org; Fri, 10 Jun 2022 13:21:13 -0400
+Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 25AEOJ53028051
+ for <grub-devel@gnu.org>; Fri, 10 Jun 2022 17:21:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to :
+ subject : message-id : content-type : mime-version; s=corp-2021-07-09;
+ bh=bd+CvE0jS/+7a/qlmVvz6zfhzF51fRomMVD7pQeekRE=;
+ b=URpTFVN3E9gd38wnP4jL651bBL2KUTZTRZ8RvhrD7yh9BbP0/IlWO2cSqU+C6JXUoh4V
+ PRcdmjldJ8FtOV714zkwkVXK/1lfd3B4Jxw9A+7Dzin4HLg/u4AkiQ+5JbztL27pWwyx
+ BhsfBKgEDKbK9/w0WQi8nx63VlkBLEzgNRnN04Iwo0Il405P+OLIeHqVNEXcLrSfzmiy
+ U/9fgg7WbHHr0Pc6dvsc7XrfvowMZVz+t3e/4eAO2a8gjIbOoxi77SfcmsofVRs/xaIL
+ wRcD3WWCWglSF/WE+pYXcEJhDnE+mSE0UoO5jdT5PZhVpoNWdIDbuJW3v7NmwveC4+Mf 4g== 
+Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3ggvxn47f4-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Fri, 10 Jun 2022 17:21:07 +0000
+Received: from pps.filterd
+ (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
+ with SMTP id 25AHG77m029973
+ for <grub-devel@gnu.org>; Fri, 10 Jun 2022 17:21:06 GMT
+Received: from nam02-dm3-obe.outbound.protection.outlook.com
+ (mail-dm3nam02lp2048.outbound.protection.outlook.com [104.47.56.48])
+ by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com with ESMTP id
+ 3gfwu67sp2-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Fri, 10 Jun 2022 17:21:06 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=QKcZo7f5wRitDyyJO8tSGTj6ubszc5sBX0Vd/XrFmMRVTkzqGRkt83XTdwRVmCkLsdZJQoTEQOKXcvuwXzk45mlclxyauC+iW+gUdKyz6Qf0/lFUZC7wo144hju0CraLGkt+WjgLPibSE+tfGikfRkVeoIOl6LebDwXSfPDsmLF28seFKQl+44WvSPrSMk0tEFha0lV4WdwsFOPLVJHoujFxj/zriTUEytG9k+NiPPq/+MNTMP34oyNDntuQCgTvHPe+5wOqYyAl0BrZggELIMDasjFaE47aADCqCR1KQQogrS4lcKe7GXRpfzE9Gk5s3/NU8Y5L9xZklkh0L5iz2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bd+CvE0jS/+7a/qlmVvz6zfhzF51fRomMVD7pQeekRE=;
+ b=KSMBWT+CT/oBfvUQ+ro7XNVcmSVWNE/l27JfQijMfPE0o7X4KMO0o89Z21GoyoPlYAyj3gGK7SOWh4JTW8RXpYfJe1iMmhDs/LjYKV19UB7wBi14ZBndhsAOZJ/i/cUqMIQXrFwl8VlonkAi6xsrtgfl4FwOIRScmaWyeF1smSR268zVLHiFMTuLRsO++hAjHbYwKeRFIkMWkF0f9qcSQz/7/SuUzt/70UFkC0DeUzkO6DaMBjITsMWksHDXfWjWyvUGXMogTc6YLdmFYt/Ltl5/wz2kmEZu18hq286TVfgIdr0TvkTgVGZqRLGK1fX2pEjQaeEP1/WzV9sztXBIMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bd+CvE0jS/+7a/qlmVvz6zfhzF51fRomMVD7pQeekRE=;
+ b=RZ5VF8lr6IdE7EyglRSmaCvXK74Gz4BojG+Ecl2T3RLuVX3y7MifpPy3P5EwuLEesOfEek0x8JPosCHN2+ItAQcvH/auRmc8jxS0rD3qi88riRAdeU+n32CodxWixkCLolbXzfMdlG2sGRK8JX49dJ0pOYZQ1Lnpw5PUi5xsYuM=
+Received: from BN0PR10MB4822.namprd10.prod.outlook.com (2603:10b6:408:124::13)
+ by BN6PR10MB1682.namprd10.prod.outlook.com (2603:10b6:405:9::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5314.17; Fri, 10 Jun
+ 2022 17:21:04 +0000
+Received: from BN0PR10MB4822.namprd10.prod.outlook.com
+ ([fe80::b83f:8a21:4959:6d3a]) by BN0PR10MB4822.namprd10.prod.outlook.com
+ ([fe80::b83f:8a21:4959:6d3a%9]) with mapi id 15.20.5332.014; Fri, 10 Jun 2022
+ 17:21:04 +0000
+Date: Fri, 10 Jun 2022 19:20:58 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: grub-devel@gnu.org
+Subject: GRUB 2.12 release, etc.
+Message-ID: <20220610172058.6qqt4mkgktg5zlan@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-ClientProxiedBy: AM6P191CA0025.EURP191.PROD.OUTLOOK.COM
+ (2603:10a6:209:8b::38) To BN0PR10MB4822.namprd10.prod.outlook.com
+ (2603:10b6:408:124::13)
 MIME-Version: 1.0
-References: <20220329174057.GA17778@srcf.ucam.org>
- <f9622b47-c45f-8c91-cb85-e5db7fd541cf@apertussolutions.com>
-In-Reply-To: <f9622b47-c45f-8c91-cb85-e5db7fd541cf@apertussolutions.com>
-From: Ard Biesheuvel <ardb@kernel.org>
-Date: Fri, 10 Jun 2022 18:40:54 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXEUT8BK_akqjF1Wx0JkLniFyV_h9s1TfQnPqfxCHsKfWw@mail.gmail.com>
-Message-ID: <CAMj1kXEUT8BK_akqjF1Wx0JkLniFyV_h9s1TfQnPqfxCHsKfWw@mail.gmail.com>
-Subject: Re: Linux DRTM on UEFI platforms
-To: "Daniel P. Smith" <dpsmith@apertussolutions.com>
-Cc: Matthew Garrett <mjg59@srcf.ucam.org>,
- Daniel Kiper <daniel.kiper@oracle.com>, 
- Alec Brown <alec.r.brown@oracle.com>,
- Kanth Ghatraju <kanth.ghatraju@oracle.com>, 
- Ross Philipson <ross.philipson@oracle.com>,
- "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>, 
- "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
- "persaur@gmail.com" <persaur@gmail.com>, 
- "Yoder, Stuart" <stuart.yoder@arm.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>, 
- "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>, 
- James Bottomley <James.Bottomley@hansenpartnership.com>, 
- "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>, linux-efi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, grub-devel@gnu.org, 
- James Morris <jmorris@namei.org>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2604:1380:4601:e00::1;
- envelope-from=ardb@kernel.org; helo=ams.source.kernel.org
-X-Spam_score_int: -71
-X-Spam_score: -7.2
-X-Spam_bar: -------
-X-Spam_report: (-7.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, T_SCC_BODY_TEXT_LINE=-0.01,
- T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 646ceea5-7228-4645-a7df-08da4b059925
+X-MS-TrafficTypeDiagnostic: BN6PR10MB1682:EE_
+X-Microsoft-Antispam-PRVS: <BN6PR10MB168229A775FD6D28FA9916A0E3A69@BN6PR10MB1682.namprd10.prod.outlook.com>
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: iRl6hS8YasBKIJdicL9ePiSrZq/t7ILv3kHYr4s5dcm7rZfwY6/yhHQoVqxnPCjl4ZFZA3OGXpUmDFMJTNQS5Lk0wrL02SnPpQFDu0FGF6W5d8jmP9DDG2FouO2c2OXPYzHCoSO257d1+663WcCYpWLWXUrud0oh/nWATPojus/E0YL8+5rQ3Gp6Ey1NJR8WPWoh0f+V5VnhlgX0eV+Qv9bij5F7BY3xMCIukpgPXVo+bMcsAa/s4+61a9dJskHcXfafbvq/MxHDoJUySPe9SpVhsD7ylSqpSz9I++PlKFTded79m+VAiQU7sdLOUVngciDaYAmYZej/71oK3sLGkUpcfWKJW7nCcDJvKRkV6a4nbU3Qus+qLX8FKthfzzCpbPki3xDGyynmFks7x/AW472Qz+5DxC3PtZygPB1HrHsZ+1b5ngVLjwqqysOW0EqBIGRQePM76n7+lVOkSEfBHxh2CR5TsTGyCbJVBC9N4oMs4NHRPKmUMKqGWXd2csmZwrlI0zP8kL1ItF5OOQtfNAVeAmHEk8WumNKJV3sbuohh8t3sNbbgOLE3yP7gLujbdWU+EdXG4mD7Px3YrmFp4nbFaqRwqOR/QtrS7/BQv23ZeVYcR9upHbIEWkNYr0fMOO1zu4ksq64IXmOnoLBoS9H0/dP0QLkRw2xsO5WQkK8AMjB/X/q9Mgf47leaIuEzzbXBroX5IN6kZsjbjxXr2A==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BN0PR10MB4822.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230001)(366004)(66946007)(86362001)(1076003)(8936002)(6916009)(66476007)(66556008)(26005)(8676002)(316002)(6666004)(38100700002)(38350700002)(52116002)(9686003)(6512007)(6506007)(4744005)(186003)(2906002)(6486002)(508600001)(83380400001)(44832011)(5660300002);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?yFJYt/KAjyIXn3f3vTBv+AFa8uvo0+VDTRlmDLG5gSxP5ZqJSCS1CQCtwayy?=
+ =?us-ascii?Q?Hjy6etAtdpUufQ+T8+eT6aOY5f69r/DvWsEsyIxIau6N3iEZ1yaXOXFZtj2L?=
+ =?us-ascii?Q?gorezwinchxTY8iIjpfAp1F7BPFtiIvuIVY8bDd+z+cvaGY55A2p39QrHXSp?=
+ =?us-ascii?Q?xsh9r2QnvZ6TiCTu2cv26t7jxim+lmf0pKlOKpzuMno+SWaHZuGiCpJcJxWy?=
+ =?us-ascii?Q?Z9Iz/yjWgQW0aTpxeSwed1I2I+lFSWk3vnVGJi2sWqjT7eVGxRCNaMTuYvKS?=
+ =?us-ascii?Q?JX+WxeLkZbvDA/85CdP1FCsxfKBkzuP7scq3cROEramVQIA9XDqJ4YIXywGl?=
+ =?us-ascii?Q?AvliA77mq0pxz1t2oi0/NWvOuQNdpeGucEiPAOCVYCo4a0Pft0qfbAN2q+Rv?=
+ =?us-ascii?Q?kd9oKRQC3wDDZvhiz8H2m/iZDWJDHMhcCmi4q0L707oIBp3ew5dJ9jyaRQrt?=
+ =?us-ascii?Q?4gCUxBMHMlUXvmx427nnKtc5AYnoQOw/3EbSagx/FIHS+bTcY5eeX3jse6pO?=
+ =?us-ascii?Q?+CryDq5vNtPUtYfso7NG+gQYbGv+x5UiD1LbOZ7mJWZmYwxgs2FHC12+Wwfa?=
+ =?us-ascii?Q?YcijoOPXmfNfApMgTd/jIvfNvuVrf38OtJn05zFR7vzHwy05qTbdHgzjUTD1?=
+ =?us-ascii?Q?gmUj6AqNcmbWrcJL4nPQW+1RWgI9u6Cb9WJDL+5Sw2F5xBJmeCnQLzdU4uGu?=
+ =?us-ascii?Q?3a+TDxgIjxygWIP7wzPkvIzM3P2rd7L3ao1M3W2cmLZ3vYqf5VEiDCh18ysW?=
+ =?us-ascii?Q?4bRAmflida7+QFIxXAlGfVWJuawS5KkhmEaZ6AyGrkFlQXMdcfnyYMtFlqc/?=
+ =?us-ascii?Q?/hR7TnJwhnD7Rgn3hJ/6HcXhGAXMnY7pllw5cVXuaf06aalA0H89Qmg/yjpu?=
+ =?us-ascii?Q?JFYNvOXburNCENUtYlhiB1yQfWTqkVxxZ+5qQjVwlae+3HqT4xZZD64LJ83U?=
+ =?us-ascii?Q?DrncnRo7xdAl0eHSSxhQpSbb9tl1eECFOmD80MMraZ0s6dw50aw6YE0ZMwYW?=
+ =?us-ascii?Q?FVzw7gi5kD0Ylb4Hg4s1pN3BOctqf9DZInKx9DfBAxiN9UOJS9irjyjVsZu0?=
+ =?us-ascii?Q?aRMfFJAuoQ52gaACnEELWvwZaiPzGl/l4A81Ny/zOe7XXJpKdTi7+QzL0/LD?=
+ =?us-ascii?Q?uX7Og+kcYJfO3OcPXeoFyb4ZJFR1K5hbp6+JrpLAymncVdUdqqveUayadc26?=
+ =?us-ascii?Q?suU1JnGc4vuSzMu/VYsRK08TGRx8OXRK4Xgk/c/dn2+WeUwZxtdNZ/BItMy5?=
+ =?us-ascii?Q?lG3tWGqRsUCJPtLcJZa0ns9z6kMTISjZD2xMSqyVgf+00LrRv5k0qfPHqqCL?=
+ =?us-ascii?Q?MntnJ65AOwjWMBks/n3cyr4gG7ghHKFXoSneuaD734ZrkgO4PopgrzYHByfE?=
+ =?us-ascii?Q?LnCKqj8TGMUomsrpIxkiJGnyAZxt1uUizfv4po44jP1WVKTT3CpJs7Dzyn3X?=
+ =?us-ascii?Q?napajXH6nDghyflYoh/QJxqSRpL9gtBzB/5P4cud/+jvXY/QKOPuesNBdstg?=
+ =?us-ascii?Q?4bUzxsQVn/teq++7C1nRydlw5vCPrMYyAiTxAObLTeTd//EVAgOqKzSoMgL0?=
+ =?us-ascii?Q?nUbBVgcUaoE71AprEBRO7bGl4saGHQ4ySdCyRkBSy5kefKl2MbPKhikIpY0o?=
+ =?us-ascii?Q?At6aaqadFALRrVSzqRegotY0hiGDFJMdne8uL0iXqmN/JNmIMQt76VJWbbP4?=
+ =?us-ascii?Q?pL93NzV9yv6Dt56wOMZqoiMbQeBOSCEQ9u9LGuOSu9CuWCmbOSVSa95RP9Oy?=
+ =?us-ascii?Q?DRPxIiH5uUjAUj6C8A6HH8YZ9eluzYc=3D?=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 646ceea5-7228-4645-a7df-08da4b059925
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB4822.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Jun 2022 17:21:04.3585 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CxTAHDPzi3RWpXb5Yul3KyThwZHuQmANvTFTI8xLN0gULDcYrrgg///63XT+exDtkNPYXxyw6+zITD4jO52oYg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN6PR10MB1682
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.517, 18.0.874
+ definitions=2022-06-10_06:2022-06-09,
+ 2022-06-10 signatures=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ mlxscore=0 adultscore=0
+ spamscore=0 suspectscore=0 bulkscore=0 malwarescore=0 mlxlogscore=593
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2204290000
+ definitions=main-2206100068
+X-Proofpoint-GUID: Lb7A47S01jT9CIEwRvhC8xMKrtFyvMo4
+X-Proofpoint-ORIG-GUID: Lb7A47S01jT9CIEwRvhC8xMKrtFyvMo4
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,199 +159,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Jun 2022 16:41:32 -0000
+X-List-Received-Date: Fri, 10 Jun 2022 17:21:14 -0000
 
-On Thu, 19 May 2022 at 22:59, Daniel P. Smith
-<dpsmith@apertussolutions.com> wrote:
->
->
-> Greetings,
->
-> Based on the discussions that occurred in this thread, there seems to be
-> two issues at hand that should be decoupled, as their solutions can and
-> should be implemented independently. These are:
-> - the handling of the Dynamic Launch preamble
-> - providing the complete kernel configuration for measurement
->
-> For the former, it is believed there is a consensus that Matthew's
-> proposed callback approach would be the preferred method. Through some
-> contemplating and prototyping, the determination is that this will in
-> fact be an approach that will ultimately benefit the TrenchBoot project
-> itself.
->
-> In general, the preamble consists of two activities: 1. preparing the
-> contents in memory and 2. preparing the hardware in order to call the
-> Dynamic Launch instruction. In past implementations, these two
-> activities were conducted sequentially, but in reality the time delta
-> between the two may be arbitrary. Introducing this separation does not
-> introduce any security concerns due to how the Dynamic Launch works. Any
-> tampering of the contents in memory will either cause the Dynamic Launch
-> to fail or result in a detectable difference in the Dynamic Launch
-> measurement chain.
->
-> In order to separate the hardware interactions into what will be called
-> the DLE Handler, this will require a collection of information regarding
-> how the environment is set up. When working through what would be
-> required, this led to the realization that this really should be
-> generalized into a formal specification for TrenchBoot's Secure Launch.
-> This will enable a reusable solution for the TrenchBoot project, versus
-> implementing a one-off solution for Linux. A prototype of is near
-> completion, for which below is a visual depiction along with a
-> step-by-step walk through of how it would work for efi-stub.
->
-> Secure Launch Flow:
->
->                          +-----------------+
->                          |                 |
->          +-------------->| Secure Launch   +---------------+
->          |               | Resource Table  |               |
->          |               |                 |    +------|---------------+
->          |               +--------+--------+    |      |         DLME  |
->          |                        |             |      v               |
->          |                        |             | +---------------+    |
->    +-----+---------+              v             | |               |    |
-> +--+-------------+ |       +-------------+      | | Secure Launch |    |
-> |                | +------>|             +------->|     Entry     |    |
-> | Bootloader(s)  | |       | DLE Handler |      | |               |    |
-> |                +-+       |             |      | +---------------+    |
-> +----------------+         +-------------+      +----------------------+
->
-> A quick note on the flow diagram, for simplicity all entities prior to
-> the DLE Handler are represented by the "Bootloader(s)" block due to the
-> fact that what entities are involved can and will vary. This is where
-> both GRUB and efi-stub are being represented even though for Linux EFI,
-> GRUB is considered the bootmanager while efi-stub is the bootloader.
->
-> An efi-stub walk-thru:
->
-> 1. - GRUB
-> 1.1 - GRUB will initialize the Secure Launch Resource Table (SLRT)
-> 1.2 - GRUB will set up DLE Handler and register it in SLRT
-> 1.5 - GRUB will load Linux kernel
-> 1.3 - GRUB will set up DL environment appropriately for HW platform
-> 1.4 - GRUB will record DL setup in SLRT
-> 1.5 - GRUB will record SLRT location in platform's DL config structure
-> 1.5 - GRUB will register SLRT in EFI configuration table under SL GUID
-> 1.6 - GRUB will invoke efi-stub
->
-> 2. - efi-stub
-> 2.1 - efi-stub will check if SL GUID is in EFI configuration table
-> 2.2 - for each efi-stub config action, an SLRT EFI config event will be
->       recorded
-> 2.3 - efi-stub calls EBS() then jumps to DLE Handler registered in SLRT
->       while passing the SLRT address
->
-> 3. - DL Handler
-> 3.1 - DL Handler will retrieve SL Entry from SLRT
-> 3.2 - DL Handler will prepare HW for calling DL CPU instruction
-> 3.3 - DL Handler will execute DL CPU instruction
->
-> 4. SL Entry
-> 4.1 SL Entry will retrieve SLRT address from platform's DL config struct
-> 4.2 SL Entry will use policy in SLRT to determine what to measure
-> 4.3 SL Entry will set up HW to what Linux expects
-> 4.4 SL Entry will jump into Linux setup kernel
-> 4.5 SL Entry will record measurements into TPM prior to init process
->     starting
->
-> While Matthew's original proposal was around having a location in the
-> efi-stub for the callback to be registered, it is felt that it would be
-> better suited as part of the Secure Launch specification. What is
-> proposed is for the address of the DL Handler to be stored in the SLRT,
-> details for the SLRT are below. Then the bootloader that is responsible
-> for loading the DL Handler will register the SLRT in the EFI
-> configuration table. Checking for the SLRT GUID in the EFI configuration
-> table will enable the EFI bootoader responsible for calling EBS, in this
-> case efi-stub, to know that a Dynamic Launch has been requested. It also
-> seems this would be more in line with how EFI tends to work, versus a
-> Linux-specific callback boot param or something similar.
->
+Hi,
 
-This all looks reasonable but it is not clear to me what a 'Linux
-setup kernel' is, and what the boot protocol is for that handover.
+I am going to release GRUB 2.12 around October 2022. I will publish
+exact dates closer to the release and at least month before freeze date.
+If you think some features and fixes should land in the GRUB 2.12 please
+replay to this email.
 
-The EFI stub to core kernel handover ABI is private to Linux,
-architecture specific, and subject to change. This is basically the
-point I made before: if you want to boot Linux in EFI mode, you have
-to go via the EFI stub, and the EFI stub is in charge of booting the
-kernel proper. This is why I (we?) suggested some kind of callback
-mechanism, where the EFI stub makes a D-RTM specific call after EBS(),
-but does regain control over the boot flow.
+I am not going to release any of earlier released versions with recent
+security fixes on top of them. Though if somebody wants to step up and
+prepare them I am happy to create relevant branch in the GRUB git repository.
 
-If we add another entry point into the kernel proper for the Secure
-Launch Entry component to use, we are again exposing an internal ABI
-in a way that limits our future ability to make changes to the EFI <->
-kernel handover.
-
-> Hopefully this resolves the first of the two issues mentioned at the
-> beginning of this email in a manner that addresses most of the concerns
-> raised in the earlier discussions. This leaves the second issue over how
-> to get an accurate measurement of how the kernel was configured by
-> efi-stub. When reviewing the comments in the discussion, it was realized
-> the originally requested approach was in fact in reverse. Instead of
-> asking for efi-stub's internal API/ABI to be documented, Secure Launch
-> should specify an ABI for how any bootloader should be invoking a Secure
-> Launch entrypoint, particularly capturing how an EFI bootloader
-> configured the environment. This is the second motivation for devising
-> the SLRT. Specifying this ABI also provided the opportunity to
-> incorporate a measurement policy and thus allowing for it to be
-> separated away from sl-stub, as it is in the current implementation. For
-> this discussion the focus will be on the portions of the SLRT relating
-> to EFI Environments and in particular the EFI config event record
-> mentioned in step 2.2 of the efi-stub walk-thru.
->
-> First, a short review of what the Secure Launch Resource Table is and
-> its purpose. The SLRT is to provide a platform and kernel agnostic
-> configuration table of the meta-data pertinent to the Secure Launch
-> entry points for the variety of kernels the TrenchBoot project will be
-> seeking to support. The specification for the table is in progress, but
-> the consensus is that it will consist of a header structure followed by
-> a packed series of TLV records. The specification will describe the
-> various types of records, but the ones of interests in this discussion
-> are those that efi-stub would use to record how it configured the
-> environment.
->
-> The initially proposed TLV record, see below, for EFI configuration
-> information was devised around allowing an EFI bootloader to save
-> multiple config events under a single TLV record. In discussions on the
-> specification thus far, there are questions if it would be better to
-> have a TLV record for each config event or the proposed multiple events
-> per TLV record. It is worth noting that an assumption is being made in
-> the proposed record. The assumption is that a config event will either
-> be setting a configuration value between 1 and 8 bytes, or it will be a
-> data blob for which the address and size will be recorded. The question
-> is whether that covers all actions the efi-stub does or expects that it
-> will have to do in the near future.
->
-> struct slrt_entry_efi_config_event {
->         struct slrt_entry_hdr hdr;
->         uint32_t identifier;                /* EFI bootloader ID */
->         uint16_t reserved;
->         uint16_t nr_entries;                /* Num cfg records */
->         struct efi_cfg_value values[0];     /* Array of cfg values */
->     };
->
->     struct efi_cfg_value {
->         uint64_t data;          /* cfg data (address or value) */
->         uint32_t size;          /* data size if data is an addr */
->         uint32_t flags;         /* 1L<0 IS_ADDR: data is an addr */
->         char evt_info[8];       /* event info str for TPM event log */
->     };
->
-> Hopefully the general approach here is agreeable, as IMHO it does
-> provide a fairly elegant approach to resolving the issues at hand.
-> Details can always be negotiated to address various implementation
-> concerns. Provided this is acceptable, then everyone here is welcome to
-> provide input on the Secure Launch specification, link forthcoming.
->
-
-Given that this is EFI, I would expect all these implementation
-details to be exposed via a protocol that the stub can invoke, in a
-way that will likely be similar (or the same?) as the TCG protocol
-used for recording PCR measurements.
-
-So could you elaborate on the types of actions? Is this simply things
-like the command line, initrd contents, initrd load address, kernel
-load address etc etc? There isn't generally that much going on in the
-stub beyond that.
+Daniel
 
