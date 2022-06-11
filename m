@@ -1,70 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1nzygT-0008D8-P7
-	for mharc-grub-devel@gnu.org; Sat, 11 Jun 2022 06:49:38 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45410)
+	id 1o0AxV-0003Du-Jj
+	for mharc-grub-devel@gnu.org; Sat, 11 Jun 2022 19:56:01 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56178)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1nzygQ-0008A1-OC
- for grub-devel@gnu.org; Sat, 11 Jun 2022 06:49:34 -0400
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331]:38832)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1nzygN-0008Ow-NL
- for grub-devel@gnu.org; Sat, 11 Jun 2022 06:49:34 -0400
-Received: by mail-wm1-x331.google.com with SMTP id
- m39-20020a05600c3b2700b0039c511ebbacso2247203wms.3
- for <grub-devel@gnu.org>; Sat, 11 Jun 2022 03:49:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akeo.ie; s=google;
- h=message-id:date:mime-version:user-agent:subject:content-language:to
- :references:from:in-reply-to:content-transfer-encoding;
- bh=zXYJohkxo0gk99vz9C9+6RojTDnyE1z7VCudNcBMe+c=;
- b=ehIFnrJ97kohH/7otl4mmzbN69NynZK+DpUZ7ei4zGqReMBIUNxWBdddbM4/2V7vQJ
- 2EU+jdrsNf4tTHPdrXtg68EM7GHdiok/8w/FxPrf+G9vitS3oNuyCmgiZ8K1tPohpNZO
- 4SGGx2J3NLbGqx8jYgLibuUMaoOt4OugJSSZ0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
- :content-language:to:references:from:in-reply-to
- :content-transfer-encoding;
- bh=zXYJohkxo0gk99vz9C9+6RojTDnyE1z7VCudNcBMe+c=;
- b=QN3Dvy01quWdB78djp/arZNYW8BotsNGifqy5ctgF1rFZeCMI5FAytaASUtR1sJxU4
- 9kHsey9uJJoaLrcAArxyebpx+T358Bpv/lUpX0ht9QfNbQsYBp6SA9xdwWYqGFpUfgLg
- DICqt5ZegafRIOM/yc7kuUaf3ndPiSgP3FQ9x2iq7Yqkm5uee51rfeswMF9SeOR/W8N8
- AKqUlEPz6hgzy2f/afL4BFB7npydINOxtwaDCy+8AhagJ81J1gWgkc9Hpdg/dmCga0Kk
- QdaUwEN28j9p1wquL9Fg1VoCNif7Qn6pDm2uF2HJ7uujQ76k/Ygwe0SNnhDSWPCL0pMK
- illw==
-X-Gm-Message-State: AOAM531RLDomAxf0Rah9Lkr7tDcpldWoQ4BhHD4AHm2cHkQHAVBFJLtX
- 1e8fErY1MNO29Ccu2tO+jKANo5pdjaKYhA==
-X-Google-Smtp-Source: ABdhPJz3aLivLb1rrEu731a+ztXatVVvigQ/wSfEBu57cqN4PfdFC0C7juBCSIpdxYqlgJqD2kDVOg==
-X-Received: by 2002:a05:600c:3d18:b0:39c:474c:eb with SMTP id
- bh24-20020a05600c3d1800b0039c474c00ebmr4226231wmb.87.1654944569205; 
- Sat, 11 Jun 2022 03:49:29 -0700 (PDT)
-Received: from [10.0.0.104] (ip-84-203-44-37.broadband.digiweb.ie.
- [84.203.44.37]) by smtp.googlemail.com with ESMTPSA id
- t7-20020a05600c198700b0039c5fb1f592sm2292901wmq.14.2022.06.11.03.49.28
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sat, 11 Jun 2022 03:49:28 -0700 (PDT)
-Message-ID: <0f005252-8727-3443-1932-62e76c5f5d1a@akeo.ie>
-Date: Sat, 11 Jun 2022 11:49:27 +0100
+ (Exim 4.90_1) (envelope-from
+ <SRS0=G8uy=WS=ens-lyon.org=samuel.thibault@bounce.ens-lyon.org>)
+ id 1o0AxT-0003DG-HG
+ for grub-devel@gnu.org; Sat, 11 Jun 2022 19:55:59 -0400
+Received: from sonata.ens-lyon.org ([140.77.166.138]:38420)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from
+ <SRS0=G8uy=WS=ens-lyon.org=samuel.thibault@bounce.ens-lyon.org>)
+ id 1o0AxD-0001BH-2D
+ for grub-devel@gnu.org; Sat, 11 Jun 2022 19:55:58 -0400
+Received: from localhost (localhost [127.0.0.1])
+ by sonata.ens-lyon.org (Postfix) with ESMTP id 0BB502016F;
+ Sun, 12 Jun 2022 01:55:40 +0200 (CEST)
+Received: from sonata.ens-lyon.org ([127.0.0.1])
+ by localhost (sonata.ens-lyon.org [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id NaF6Eavw7IPU; Sun, 12 Jun 2022 01:55:39 +0200 (CEST)
+Received: from begin (anantes-655-1-33-15.w83-195.abo.wanadoo.fr
+ [83.195.225.15])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by sonata.ens-lyon.org (Postfix) with ESMTPSA id 915BC20163;
+ Sun, 12 Jun 2022 01:55:39 +0200 (CEST)
+Received: from samy by begin with local (Exim 4.95)
+ (envelope-from <samuel.thibault@ens-lyon.org>) id 1o0Ax8-004BFw-Vu;
+ Sun, 12 Jun 2022 01:55:38 +0200
+Date: Sun, 12 Jun 2022 01:55:38 +0200
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v5 3/5] grub-mkconfig hurd: Fix quadratic algorithm for
+ sorting menu items
+Message-ID: <20220611235538.cuhnfipf6radhbfv@begin>
+References: <20220609185024.447922-1-mathieu.desnoyers@efficios.com>
+ <20220609185024.447922-4-mathieu.desnoyers@efficios.com>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:91.0) Gecko/20100101
- Thunderbird/91.10.0
-Subject: Re: GRUB 2.12 release, etc.
-Content-Language: en-GB
-To: grub-devel@gnu.org
-References: <20220610172058.6qqt4mkgktg5zlan@tomti.i.net-space.pl>
-From: Pete Batard <pete@akeo.ie>
-In-Reply-To: <20220610172058.6qqt4mkgktg5zlan@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::331; envelope-from=pete@akeo.ie;
- helo=mail-wm1-x331.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20220609185024.447922-4-mathieu.desnoyers@efficios.com>
+Organization: I am not organized
+User-Agent: NeoMutt/20170609 (1.8.3)
+Received-SPF: pass client-ip=140.77.166.138;
+ envelope-from=SRS0=G8uy=WS=ens-lyon.org=samuel.thibault@bounce.ens-lyon.org;
+ helo=sonata.ens-lyon.org
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01,
+ T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -77,43 +66,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Jun 2022 10:49:35 -0000
+X-List-Received-Date: Sat, 11 Jun 2022 23:55:59 -0000
 
-Hi Daniel.
+Hello,
 
-Thanks for keeping the list posted on your release plans.
+Mathieu Desnoyers, le jeu. 09 juin 2022 14:50:22 -0400, a ecrit:
+> The current implementation of the 10_hurd script implements its menu
+> items sorting in bash with a quadratic algorithm, calling "sed", "sort",
+> "head", and "grep" to compare versions between individual lines, which
+> is annoyingly slow for kernel developers who can easily end up with
+> 50-100 kernels in their boot partition.
+> 
+> This fix is ported from the 10_linux script, which has a similar
+> quadratic code pattern.
+> 
+> [ Note: this is untested. I would be grateful if anyone with a Hurd
+>   environment could test it before it is merged. ]
+> 
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
 
-On 2022.06.10 18:20, Daniel Kiper wrote:
-> If you think some features and fixes should land in the GRUB 2.12 please
-> replay to this email.
+Tested-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
 
-Well, I sure would like the grub-mkrescue patches I posted on 06/06, 
-that fix support for EFI file system transposition, to be included in 
-the next formal release as, I am directly aware of this issue negatively 
-impacting users of Proxmox and Super Grub2 Disk for instance, and I have 
-validated that an updated grub-mkrescue would immediately fix the 
-problem we've been seeing there.
+> ---
+> Changes since v4:
+> - Combine sed -e '...' -e '...' into sed -e '...; ...'
+> ---
+>  util/grub.d/10_hurd.in | 14 +++++++++-----
+>  1 file changed, 9 insertions(+), 5 deletions(-)
+> 
+> diff --git a/util/grub.d/10_hurd.in b/util/grub.d/10_hurd.in
+> index 2fafa4e59..4294bbe4c 100644
+> --- a/util/grub.d/10_hurd.in
+> +++ b/util/grub.d/10_hurd.in
+> @@ -197,11 +197,17 @@ title_correction_code=
+>  # Extra indentation to add to menu entries in a submenu. We're not in a submenu
+>  # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
+>  submenu_indentation=""
+> -is_top_level=true
+>  
+> -while [ "x$kernels" != "x" ] ; do
+> -  kernel=`version_find_latest $kernels`
+> +# Perform a reverse version sort on the entire kernels list.
+> +# Temporarily replace the '.old' suffix by ' 1' and append ' 2' for all
+> +# other files to order the '.old' files after their non-old counterpart
+> +# in reverse-sorted order.
+> +
+> +reverse_sorted_kernels=$(echo ${kernels} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+>  
+> +is_top_level=true
+> +
+> +for kernel in ${reverse_sorted_kernels}; do
+>    # The GRUB_DISABLE_SUBMENU option used to be different than others since it was
+>    # mentioned in the documentation that has to be set to 'y' instead of 'true' to
+>    # enable it. This caused a lot of confusion to users that set the option to 'y',
+> @@ -221,8 +227,6 @@ while [ "x$kernels" != "x" ] ; do
+>  
+>    hurd_entry "$kernel" advanced
+>    hurd_entry "$kernel" recovery
+> -
+> -  kernels=`echo $kernels | tr ' ' '\n' | fgrep -vx "$kernel" | tr '\n' ' '`
+>  done
+>  
+>  # If at least one kernel was found, then we need to
+> -- 
+> 2.30.2
+> 
 
-And that is not counting how it would dramatically improve the lives of 
-users who create EFI bootable media on Windows (for whom I believe have 
-provided enough direct examples of how not having ISOHybrid media that 
-supports EFI file system transposition is resulting in a very subpar 
-first time experience... if they actually decide to boot their Linux 
-media at all) as well as open the door to some very desirable modes of 
-using the boot media, such as one drive installation (for which I gave 
-an example with RPi4/ARM64, but which is far from being limited to SoCs 
-or ARM64 -- for instance, because Debian does make a deliberate effort 
-to support file system transposition, it is very much possible for 
-anyone to perform a one-media system boot & installation of Debian 11 on 
-AMD64 in UEFI mode).
-
-In other words, I am currently sitting on way too many examples of how 
-the lack of EFI file system transposition support for the grub-mkrescue 
-produced ISOhybrid images is negatively impacting end-users, not to want 
-to flag it as something that should be included as a matter of priority 
-in GRUB 2.12.
-
-Thank you,
-
-/Pete
+-- 
+Samuel
+---
+Pour une évaluation indépendante, transparente et rigoureuse !
+Je soutiens la Commission d'Évaluation de l'Inria.
 
