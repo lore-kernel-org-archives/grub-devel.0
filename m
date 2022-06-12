@@ -1,69 +1,98 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o0MHb-0001G3-QY
-	for mharc-grub-devel@gnu.org; Sun, 12 Jun 2022 08:01:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35398)
+	id 1o0TD6-0005lP-Db
+	for mharc-grub-devel@gnu.org; Sun, 12 Jun 2022 15:25:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52652)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1o0MHR-0001DM-8m
- for grub-devel@gnu.org; Sun, 12 Jun 2022 08:01:23 -0400
-Received: from mout.gmx.net ([212.227.15.15]:48609)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1o0TD4-0005ko-Kq
+ for grub-devel@gnu.org; Sun, 12 Jun 2022 15:25:18 -0400
+Received: from out2-smtp.messagingengine.com ([66.111.4.26]:58939)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <schierlm@gmx.de>) id 1o0MHN-0006U0-2F
- for grub-devel@gnu.org; Sun, 12 Jun 2022 08:01:20 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1655035254;
- bh=YLEsmDO4kTVBSYn0aOFRn8y5ekoncRW3j99DXE4nxT4=;
- h=X-UI-Sender-Class:Date:Subject:To:Cc:References:From:In-Reply-To;
- b=Z8lTvCMO0WhzusUS3930go+wiI9L0JuEn45YaxN/eUAmaFvGJ9s2DrgIdT62wvltI
- K3B3XbKRViHKp1HHRGX1InYcut8R5C/9/B6m15WdlNbVeEAu5PJjcJ99ONdaRB0vVy
- 9aJqjpI1lJr/+9JCluR6U54+kYdkovDxaHWiazRE=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.178.23] ([84.145.191.24]) by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MjS5A-1nL1Ei1PgY-00l176; Sun, 12
- Jun 2022 14:00:54 +0200
-Message-ID: <28647d19-4590-126b-b1fd-7835afa46340@gmx.de>
-Date: Sun, 12 Jun 2022 14:00:53 +0200
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1o0TD2-0006Kd-2v
+ for grub-devel@gnu.org; Sun, 12 Jun 2022 15:25:18 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.nyi.internal (Postfix) with ESMTP id A88735C00AB;
+ Sun, 12 Jun 2022 15:25:13 -0400 (EDT)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute3.internal (MEProxy); Sun, 12 Jun 2022 15:25:13 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+ :content-type:date:date:from:from:in-reply-to:in-reply-to
+ :message-id:mime-version:references:reply-to:sender:subject
+ :subject:to:to; s=fm2; t=1655061913; x=1655148313; bh=KOXed9mp/H
+ Z7Joh3td4LVnoYjFGeAgsXbrSWFCRaakM=; b=ausRY/mFrM2zXKBtrUW9FcP0UV
+ 9yb0pOWv8f+1cBKysasT4339r9O7YVE37eHqxRZnMthBRJBJ5ZBJMk5vUsoFROC+
+ OMp8s0AeCwf7/ovfA06+P+iLqaYPJF1EFC8fSaTvwtx/AghOjk6TPpoa43I2RtGm
+ M6OTjmFOVYW+CLJjUDOGPgzN+jFHtJfCqGmpBcVRdsu/e3cUoveQV0KbAGddq1ir
+ x0DDU5SH75F2TSjfAeKokL+U/QSAqwo6woEsVa6zTuM5uJcm1R2lg5E4a7XKA57m
+ PcrQ47YkiaOBY7jZUnoTE8+bWSC0wUeEq9Hs3XKSSTWnaZ3oFJ76f3qZkGFQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
+ :feedback-id:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:sender:subject:subject:to:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm2; t=1655061913; x=1655148313; bh=KOXed9mp/HZ7Joh3td4LVnoYjFGe
+ AgsXbrSWFCRaakM=; b=lCHzkelCXT78ZZvsAglR+1hoTG4GzWiLTwev2CP+qf2N
+ 3RK807/IDiH3CtM3VIP2/g9RQoUKBj8Eb8WRqDNODLha3rLbvzLZiX3V4GVOXXos
+ 8XnmgvvQ0ihbytDozQSONnLhnd5GwCPDBZwSVcZUoV2ofe0iAYO2Oc0Y2x+Aln+N
+ gGLIagtZoNKriUA3XCvwZ4BcXLGsTgJ13iMSqz+WQAA/Gtrq1RUWvuQXqH9M2Uha
+ ol6986LcZGl2J34b0ezw56s4G40/N1j4FTju6t4yl7gQXCXOFxyYWY8epN+pQ/7Y
+ 2bmL6lt7GA4781aGHUcdv9O9DfaadLwp62g7xmBeIw==
+X-ME-Sender: <xms:mD2mYgPs6rW_6DHyT0fhExNIbu-U8waxjvyv3CP_T3XZ3CEbJxK7NQ>
+ <xme:mD2mYm9Ly_mSnBGYo7YHrWtY5AO6KI67buZInP5pF8BENJYU7_suJeXC_-tPUwWBl
+ UQN-bMYkAo_AWN-qQ>
+X-ME-Received: <xmr:mD2mYnQwCcVVPFwIAOhnVG1TC1stgWaDDRbZapBnvB4S3UvA5ybwr2Zh_ERzJ2g6TUxHStOBnI1Z--_chwklLwxWatSbWqsPkfYVv6ytjD4CYwlyyht9-ek>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrudduhedgudeffecutefuodetggdotefrod
+ ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
+ necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
+ enfghrlhcuvffnffculddujedmnecujfgurhepfffhvfevuffkfhggtggujgesghdtreer
+ tddtvdenucfhrhhomheprfgrthhrihgtkhcuufhtvghinhhhrghrughtuceophhssehpkh
+ hsrdhimheqnecuggftrfgrthhtvghrnhephfeiieeuvdffveeigeejjeffkeektdehleek
+ vdekheeilefgkeefvdegtdekfeeinecuffhomhgrihhnpehgnhhurdhorhhgnecuvehluh
+ hsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhi
+ mh
+X-ME-Proxy: <xmx:mD2mYotFRa5y-7Izv-SLcSc19Bg7hwwNjgMLvd05oB9ppYBvEj5aGg>
+ <xmx:mD2mYodCYVK834xSkytwiS_TiFBRqYFhuOC1ey7-76QTfN3Bgv1NjQ>
+ <xmx:mD2mYs05iVzJdwU966oM24kznDYJ8O2Lt7ti0ssBhHCmLMAiMgUung>
+ <xmx:mT2mYg4s4Lt8gYnICpOX5dORQRU0ZXsCu7VwQcyGzWc9am7dKiqQ8A>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 12 Jun 2022 15:25:11 -0400 (EDT)
+Received: from localhost (xps [10.192.0.12])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 24b0fb51
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Sun, 12 Jun 2022 19:25:04 +0000 (UTC)
+Date: Sun, 12 Jun 2022 21:25:03 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Glenn Washburn <development@efficientek.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Josselin Poiret <dev@jpoiret.xyz>,
+ Pierre-Louis Bonicoli <pierre-louis.bonicoli@libregerbil.fr>,
+ Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v2 3/3] grub-core/kern/disk.c: handle LUKS2 devices
+Message-ID: <YqY9j7LEX0W2ziBP@xps>
+References: <20220329103158.4096409-1-pierre-louis.bonicoli@libregerbil.fr>
+ <20220329103158.4096409-4-pierre-louis.bonicoli@libregerbil.fr>
+ <20220504164708.5322406a@crass-HP-ZBook-15-G2>
+ <87ee12tpsd.fsf@jpoiret.xyz>
+ <20220510225552.1b9aaa94@crass-HP-ZBook-15-G2>
+ <YpMcMqoUpA2NoWtH@xps>
+ <20220605134318.075d9e87@crass-HP-ZBook-15-G2>
+ <Yp2ReAGnW45vC2D8@tanuki>
+ <20220606121139.38c18779@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:91.0) Gecko/20100101
- Thunderbird/91.10.0
-Subject: Re: [PATCH 0/3] Add support for EFI file system transposition
-Content-Language: de-DE
-To: Pete Batard <pete@akeo.ie>, grub-devel@gnu.org
-Cc: scdbackup@gmx.net
-References: <20220606165034.811-1-pete@akeo.ie>
-From: Michael Schierl <schierlm@gmx.de>
-In-Reply-To: <20220606165034.811-1-pete@akeo.ie>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:8niga7z8g/xW96gq4nsa9be9jk7lUr5YncLFdKNkVaux9FoyzM0
- LZmuM89zG+730Qc6MmcdLmlPzAEjtukX/QchJ1UsL+u+kW92e6g7elUQHHmJ4CaTRuE1SeR
- X2zY3csN+UyZOvh96gT74+RGlFpPfXtpb38IUyZ0jTcbMD8uaBbr1VDlhq7pP4yPnRwjYsd
- 00h7sKkUQTcoRqaApxPww==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:6WwBPNRSyjk=:jzafh/0xVNQ0/+Fh2Q7aKC
- syF2agN4BGMPH9q8ILPb0clBwVfwiBM2vCXHkAdOsjABgfSSnIwbZFz9CRW2tSROceFdmJLom
- laR5+69gsk/pZJfYP32e5nDExLSKuJyKBBYIktBr0ZMuuNA+wkEL3r0S5hTRNcvZIqkuQ8ejo
- PaInry68k2iyETd7ybo+YxWad/cVipP7ffls08kbdjcviHbAePhIIB+NX9K6X/pjrnzWOrNkn
- KJrdxh8WUbzsxZ66YQeObjoFluC2oRtEBVA9pyih3/+1PPjnVNsg5vzcLrXGMTT3grC54+Ep9
- FEy7Vg5wnzTZwu8EQtP/weS4g3R+8kimKvVxOgUMBi7ktALxpO38GZ5zHd+LurkNbtJxO9rH7
- 96GFDNaE2bHnBPVCRe5kQ6N097gqDSMuPuymreHRdkwi1S6AK/TITIVUEXVy3dxZ2GIU/4t2q
- uRK3k3IWC8/4W0lFXgw9huRFgy+QX/JClPxC4sbo0qmrd5PswxS6kqELY2RcjX9DHDG8aSlk0
- 1dQTE2L5ok/7/u+LK0M7qYuJcxF4lWY2Fw8wqvBO2+g7h9WGuhW31aUiaOKVwA6WbSsR98xVo
- msD3UE2MC27mlM6ldzJQvbFdRDWuSUvH4eN/XpjftuvUPUEFhc2ja/eatPo/ZWDGa9D1V+InA
- Mqb5ndx1b1Fv36wkCgWq7NQtCi587Uhz0gIolRz4IbZ6GfQA6R29epgBYD27KkvvGmO23b6tp
- WbHboRR0eiVfqnyq1RpD5EA99Lwl9mcO/zeXQS4SZCt6Eb09UfI0OUv+2H+H4pFIdCXOkagXX
- 8lT9iHjfxOJ4f/4Gt48azRy+Qje3PUHMwV2JzXELvST3+S7zTjQRPrBbO3xoxGcQVMIa1Gldk
- 0ymIr99L4ng2b0QhRvK3lLZLeDr/G5tkFs6lXo6kjW0ebf/pvVNw0wPffWum/ppTyxBOF1WQq
- fiXfRMulA9HzCIemryDxrQ/yK3S6ZGPdzfUa5CmxlSDXVzJRVIfBYMMHYh8tg5KynxZD17Y5i
- q3ENUJAiiS6ggMrfRS60jhoHQky4SBiYHo1vxshT/bxx6fJxq1mGPyt0FBoTP/CWg7aIXtsTN
- 8t6ZLNILw26gG206E1O5q9NGELgNjYwcljW7gNirUeMmC9iiYQ+++1pjQ==
-Received-SPF: pass client-ip=212.227.15.15; envelope-from=schierlm@gmx.de;
- helo=mout.gmx.net
-X-Spam_score_int: -25
-X-Spam_score: -2.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="JH0RSOPsjoHHbClc"
+Content-Disposition: inline
+In-Reply-To: <20220606121139.38c18779@crass-HP-ZBook-15-G2>
+Received-SPF: pass client-ip=66.111.4.26; envelope-from=ps@pks.im;
+ helo=out2-smtp.messagingengine.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -76,69 +105,205 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Jun 2022 12:01:29 -0000
+X-List-Received-Date: Sun, 12 Jun 2022 19:25:19 -0000
 
 
-Hello Pete et al,
+--JH0RSOPsjoHHbClc
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Jun 06, 2022 at 12:11:39PM -0500, Glenn Washburn wrote:
+> On Mon, 6 Jun 2022 07:32:40 +0200
+> Patrick Steinhardt <ps@pks.im> wrote:
+>=20
+> > On Sun, Jun 05, 2022 at 01:43:18PM -0500, Glenn Washburn wrote:
+> > > On Sun, 29 May 2022 09:09:38 +0200
+> > > Patrick Steinhardt <ps@pks.im> wrote:
+> > >=20
+> > > > On Tue, May 10, 2022 at 10:55:52PM -0500, Glenn Washburn wrote:
+> > > > > On Mon, 09 May 2022 22:27:30 +0200
+> > > > > Josselin Poiret <dev@jpoiret.xyz> wrote:
+> > > > >=20
+> > > > > > Hello everyone,
+> > > > > >=20
+> > > > > > Glenn Washburn <development@efficientek.com> writes:
+> > > > > >=20
+> > > > > > > I don't really like this, but it gets the job done and is a w=
+ork-around
+> > > > > > > for a peculiarity of the LUKS2 backend. The cheat mount code =
+for
+> > > > > > > cryptodisk does only calls scan() and not recover_key(). For =
+LUKS1 scan
+> > > > > > > will return a grub_cryptodisk_t with log_sector_size set, but=
+ LUKS2
+> > > > > > > will not. This is because for LUKS1 the log_sector_size is co=
+nstant
+> > > > > > > (LUKS1 also sets most of the other properties of the cryptodi=
+sk device,
+> > > > > > > like crypto algorithm, because they are in the binary header)=
+=2E However,
+> > > > > > > for LUKS2 the sector size (along with other properties) is in=
+ the json
+> > > > > > > header, which isn't getting parsed in scan().=20
+> > > > > > >
+> > > > > > > For single segment LUKS2 containers, scan() could get the sec=
+tor size
+> > > > > > > from the json segment object. The LUKS2 spec says that normal=
+ LUKS2
+> > > > > > > devices are single segment[1], so this should work in the the=
+ cases the
+> > > > > > > care about (currently). scan() would not be able to fill in t=
+he other
+> > > > > > > properties, like crypto algorithm, because that depends on th=
+e keyslot
+> > > > > > > used, which needs key recovery to be determined. To avoid par=
+sing the
+> > > > > > > json data twice, once in scan() and once in recover_key(), wh=
+ich should
+> > > > > > > be avoided, the parsed json object could be put in the grub_c=
+ryptodisk_t
+> > > > > > > in scan(), and used and freed in recover_key(). We'd probably=
+ also want
+> > > > > > > to add a way for grub_cryptodisk_t objects to get cleaned up =
+by the
+> > > > > > > backend using them, so that the json object could be freed ev=
+en if
+> > > > > > > recover_key() is never called.
+> > > > > > >
+> > > > > > > I think the above is the real fix, a moderate amount more wor=
+k, and not
+> > > > > > > something I'd expect Pierre-Louis to take up. So if we're not=
+ going to
+> > > > > > > do this to get this functionality to work, we'll need a hack =
+to get it
+> > > > > > > working. However, I'd prefer a different one.
+> > > > > > >
+> > > > > > > I've not tested this, but it seems to me that we can set the
+> > > > > > > log_sector_size field to GRUB_DISK_SECTOR_BITS _if_ it equals=
+ zero in
+> > > > > > > grub_cryptodisk_cheat_insert(). This limits the hack to only =
+GRUB
+> > > > > > > host/user-space code.
+> > > > > >=20
+> > > > > > Regarding these last lines, it's also possible to directly ask =
+dm for
+> > > > > > the actual sector size when cheatmounting, as well as the crypto
+> > > > > > algorithm, bypassing the whole issue of parsing the json and fi=
+nding the
+> > > > > > right slot.  This is roughly what's done in patch 2 of [1], may=
+be this
+> > > > > > workaround would be more to your liking?
+> > > > >=20
+> > > > > Hah! Yes, thanks for reminding me. I forgot I'd suggested this an=
+d its
+> > > > > a better approach than what I suggested above. And probably the o=
+ne I'd
+> > > > > support, but I need to more thoroughly take a look at it.
+> > > > >=20
+> > > > > > I've distributed this patch to several people that were having =
+issues on
+> > > > > > GNU Guix and they've been happily using LUKS2 with GRUB with it.
+> > > > >=20
+> > > > > Yes, this does work and too much of a hack as-is. Regardless, your
+> > > > > contribution is appreciated. I'd like to get your patch with the =
+GRUB fs
+> > > > > tests merged. Do you want to make the changes I suggested and sen=
+d a new
+> > > > > patch here? If not, at some point I'll probably make them myself =
+and
+> > > > > submit it to the list.
+> > > > >=20
+> > > > > > [1] https://lists.gnu.org/archive/html/grub-devel/2021-12/msg00=
+079.html
+> > > > > > (20211211122945.6326-1-dev@jpoiret.xyz)
+> > > > >=20
+> > > > > Glenn
+> > > >=20
+> > > > I very much agree that we should land the test-patches regardless of
+> > > > what happens to the rest: they cover an important test gap.
+> > > >=20
+> > > > Other than that the patches look sane to me. The biggest question t=
+o me
+> > > > is which of the three patch series we want to include in the end:
+> > > >=20
+> > > >     - Yours has the extra benefit of added tests, but these can go =
+in
+> > > >       independently.
+> > > >=20
+> > > >     - Josselin's patches [1] have the benefit that they try to deri=
+ve a
+> > > >       "proper" sector size via device-mapper.
+> > > >=20
+> > > >     - My own patches [2] include two additional patches: one to str=
+ip
+> > > >       dashes of the UUID so that findfs is easier to use and the sa=
+me
+> > > >       across LUKS and LUKS2. And one out-of-bounds copy of the UUID=
+ in
+> > > >       LUKS. Both are kind of orthogonal though. One more thing I li=
+ke
+> > > >       better about this patch series is that it clearly discerns LU=
+KS
+> > > >       and LUKS2 devices.
+> > > >=20
+> > > > So ultimately it feels like all of the patch series have their own
+> > > > advantages, but they should be combinable. The tests and my own
+> > > > orthogonal patches can be split out. And if we combined the approac=
+h in
+> > > > Josselin's patches to use DM to get the sector size with a proper
+> > > > conceptual split of LUKS and LUKS2 as in my own patches then I'd be=
+ more
+> > > > than happy.
+> > >=20
+> > > I think[1] Fabian's patch[2] for getting sector size is actually bett=
+er
+> > > and more general than using DM. My preference is for a combination of
+> > > Fabian's and Josselin's patches.
+> >=20
+> > I also noted that my own two orthogonal patches to fix the out-of-bounds
+> > copy and dash-stripping have landed in `master` already. So I agree that
+> > a combination of the other two series would be best.
+>=20
+> I think those should be a different series, since they are orthogonal.
+> I prefer my patch series for handling uuids[1], which allows searching
+> with dashes. This would allow the user to search using uuids that
+> contain dashes (or without dashes for backwards compatibility), which
+> would be consistent with filesystem uuid searching.
+>=20
+> Glenn
+>=20
+> [1] https://lists.gnu.org/archive/html/grub-devel/2022-02/msg00101.html
 
-Am 06.06.2022 um 18:50 schrieb Pete Batard:
-> Hello everyone,
->
-> This series of patches adds file system transposition support, for UEFI =
-boot media created with grub-mkrescue.
->
-> File system transposition means the ability to take the content of a UEF=
-I bootable media and copy it, at the file system level, to a partition tha=
-t was independently created and formatted by the user, while preserving th=
-e ability of the media to boot in UEFI mode.
->
-> We see this as a much needed improvement to GRUB when one of the core co=
-ncept of EFI is to do away with the requirement to have to create boot med=
-ia at the block level, one of the major pain points of BIOS systems' users=
-.
+I think we misunderstood. The two patches already _are_ in the `master`
+branch:
 
+    - ee12785f7 (luks2: Strip dashes off of the UUID, 2020-05-30)
+    - 1066336dc (luks: Fix out-of-bounds copy of UUID, 2020-09-07)
 
-I fully agree to these efforts, yet for a different reason.
+So there's nothing that needs to be done here anymore.
 
+Patrick
 
-It happens from time to time that I am (without any preparation) asked
-to fix somebody else's computer (which probably does not boot or there
-is another problem to use it for accessing the internet). In that case,
-I always have a USB flash drive in my wallet that is USB2go capable
-(i.e. has a second plug to connect to my smartphone) which is
-partitioned as a single large FAT32 partition full of rescue tools
-(acting as ESP) and some magic to be able to use some of the tools also
-when booting in BIOS mode. Most of the tools are selectable from my GRUB
-boot menu (secure boot capable, of course), yet some depend on specific
-file names on the ESP, so I first need to rename some files on the
-device to use them (which is not a problem as I can do this on my
-Android smartphone prior to booting from the drive).
+--JH0RSOPsjoHHbClc
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Also, sometimes while trying to help, I encounter an article about yet
-another tool in the Internet, which I would like to download on my
-smartphone and add to my USB drive to use right away. And here is the
-caveat: To be able to do so, it either needs to come as an .iso (hybrid
-or not) which is loopback.cfg bootable (i.e. has a loopback.cfg which
-can be loaded from GRUB and then search the .iso on the ESP and boot
-from it), or as an archive of an EFI system partition I can extract on
-my smartphone (i.e. .zip or .iso) and copy to my USB drive (moving away
-files that are in the way so that I can restore them afterwards).
+-----BEGIN PGP SIGNATURE-----
 
-And while lots of tools nowadays are "fit for UEFI" (unfortunately, not
-so often Secure boot), finding an way to get those files on my USB drive
-from my smartphone is often impossible, which means I cannot help them
-right now and probably will have to do some "homework" before I meet
-them next time.
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmKmPY4ACgkQVbJhu7ck
+PpTPKA//bxmhe/bEtxYUkpIwzBNBN1+nJ/3tPIYa6UA4QDqhkQEf+eflP2zSPFVz
+6u8byuy3FmIjEqnSOVj0DNzcil1E4V3xMKPEswGBWvZZQyz2rv1K0XxpM0t6e2pt
+XnzaSGiKc099zuNs07C4hqV+/3feFJaUD70tARylfnmBehfg2KK6QvuZZTeK/DPX
+HyFFR1hh+EpoAMj+J1KH+qFh9pDInrp3bKRgOYdkngNWpeRDEGSQWMLUB+gEWNCC
+eul2/8X+oZHfERUhFzjMSwQgsrCrJleyTj2TWVYyhfiQjbwzokgqomTwTOBV6H+e
+4roxPCcTCaQ+W+CVR997gF82eVsIfFLWM5TLouhNGRtneRc0qI5C9Z0zdtE+TTeg
+g6snCPDPvuBvqnvLoAI0s0O8oWSfPOUSz5mfYz35YsWd2Pd41knjz8g5lgsqQYTN
+c/t503u0OZQo5Rc+HinGuuBKRSsSdIclN3qFJTs57LpPGzbBxI3hRYgA6YRZhIoo
+nS/abPKuKlV6JajFjzU3WHFIgeFhlQTT/AXLkXBwos2GmvNZ2D7/70hD5IEAtiTA
+slojHu/knjIAYwnlpEKnRfa1+OqKtsRQ2EGtQBrF0NoE+/PatUYu+uwSbkB8Bs9p
+f4SqH5kWinVaRdEn7dZI8pj+3o5wzfoxTn3Oy510K+FTN+OtgaM=
+=KMOC
+-----END PGP SIGNATURE-----
 
-Therefore, having more software that can be booted via either of the two
-mentioned ways would help me as well (or other standard ways that
-support the use case of adding software on demand without special apps
-on an Android smartphone).
-
-
-Just my 2=C2=A2,
-
-
-Michael
+--JH0RSOPsjoHHbClc--
 
