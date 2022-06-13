@@ -1,56 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o0kk6-0008A5-LU
+	id 1o0kk6-0008Af-TV
 	for mharc-grub-devel@gnu.org; Mon, 13 Jun 2022 10:08:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41362)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41354)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1o0kk1-00083X-EM
- for grub-devel@gnu.org; Mon, 13 Jun 2022 10:08:29 -0400
-Received: from mail.efficios.com ([167.114.26.124]:34676)
+ id 1o0kk0-00082Q-Ab
+ for grub-devel@gnu.org; Mon, 13 Jun 2022 10:08:28 -0400
+Received: from mail.efficios.com ([167.114.26.124]:34582)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.desnoyers@efficios.com>)
- id 1o0kjz-0003Vg-Dw
- for grub-devel@gnu.org; Mon, 13 Jun 2022 10:08:29 -0400
+ id 1o0kjv-0003Uo-QK
+ for grub-devel@gnu.org; Mon, 13 Jun 2022 10:08:27 -0400
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id EA7703B1BE9;
- Mon, 13 Jun 2022 10:08:26 -0400 (EDT)
+ by mail.efficios.com (Postfix) with ESMTP id CEC3D3B1625;
+ Mon, 13 Jun 2022 10:08:21 -0400 (EDT)
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10032)
- with ESMTP id V3s-iCkYQFHI; Mon, 13 Jun 2022 10:08:26 -0400 (EDT)
+ with ESMTP id hnG7njx9ZFsC; Mon, 13 Jun 2022 10:08:21 -0400 (EDT)
 Received: from localhost (localhost [127.0.0.1])
- by mail.efficios.com (Postfix) with ESMTP id 54F163B1BCF;
- Mon, 13 Jun 2022 10:08:24 -0400 (EDT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 54F163B1BCF
+ by mail.efficios.com (Postfix) with ESMTP id 84FC13B157C;
+ Mon, 13 Jun 2022 10:08:21 -0400 (EDT)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.efficios.com 84FC13B157C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=default; t=1655129304;
- bh=5/oQZ3XChVYNR/+wnYml7D8P8IwC85S6MuitJfInikQ=;
+ s=default; t=1655129301;
+ bh=tE1yAyT7G1HNwBm7uASukTlFPXWXpwvquojVHN1Tsww=;
  h=From:To:Date:Message-Id:MIME-Version;
- b=XuuA0oIPwUaa9gonT3N5d8cTAeOQYX2lEqcvLwXPnn/bqD8HDRLzLgRMa3QAdFPLv
- oVpKKEEeEl4gF7zWQUCkO8KJlFGN4nYnGC0iPuuft/zbLc0lhd4+KKFBUvhS7qN9hp
- OiQy4hDNa00TfQa0Y0Q9cyqb/s6nMlMHG9rusTnD9j7PLxcKLrlQqah4Qh7OPI2ov/
- LohgHd4LNP6W17WW51x//nsrQZD30SW42yBnrpDYobLf9WlQ1Qh6dsZi+4T62jV7Xd
- ZICf9qU+6Lrcf41qFyOqYg27ITHIgV5mD06I9a34WdR6XycVi7gVIJIAfPR8gVo0ML
- 2ySFO0GLK4cgw==
+ b=D+9lqMZyVTCK7aA7w15l9mw6Cl+qrzeKCHEQH9e4zBhIY6K+q5TDnWsSmdZ4Kj7vT
+ CeWbiHyFq8pfcizwNGEoPKiMkc2Z9/WSPC+6dtOXPqIBaw9gAPw0iekCDyE1EOOWiF
+ 6qBSoTY3Ap6DsNerlmYQaG7UyKrEXabzf/vkGLiYvUhRnmD6W+nJcC8PcK5LpzOH0K
+ ebbvAXtSe1pQjoInpqVfnlX7+vysFlSSCyBJpx25JpFpTvSInWeicjjNhop4AKCVMc
+ DeWNqxSGD8QC1NGtZw1KCtiLfBS6/UlHRrKcR16LeVtsLyTBh/PqHXQp+l+5FsObiL
+ EPbI25W1wNH8g==
 X-Virus-Scanned: amavisd-new at efficios.com
 Received: from mail.efficios.com ([127.0.0.1])
  by localhost (mail03.efficios.com [127.0.0.1]) (amavisd-new, port 10026)
- with ESMTP id r4JSGsWhRbl7; Mon, 13 Jun 2022 10:08:24 -0400 (EDT)
+ with ESMTP id u2yWfBXBvqpn; Mon, 13 Jun 2022 10:08:21 -0400 (EDT)
 Received: from thinkos.internal.efficios.com (192-222-180-24.qc.cable.ebox.net
  [192.222.180.24])
- by mail.efficios.com (Postfix) with ESMTPSA id D94D63B1BB9;
+ by mail.efficios.com (Postfix) with ESMTPSA id 552D53B1916;
  Mon, 13 Jun 2022 10:08:21 -0400 (EDT)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- debian-bsd@lists.debian.org
-Subject: [PATCH v6 4/5] grub-mkconfig kfreebsd: Fix quadratic algorithm for
- sorting menu items
-Date: Mon, 13 Jun 2022 10:08:25 -0400
-Message-Id: <20220613140826.571036-5-mathieu.desnoyers@efficios.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [PATCH v6 0/5] grub-mkconfig: Fix quadratic algorithm for sorting
+ menu items
+Date: Mon, 13 Jun 2022 10:08:21 -0400
+Message-Id: <20220613140826.571036-1-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20220613140826.571036-1-mathieu.desnoyers@efficios.com>
-References: <20220613140826.571036-1-mathieu.desnoyers@efficios.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Received-SPF: pass client-ip=167.114.26.124;
@@ -74,63 +71,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Jun 2022 14:08:29 -0000
+X-List-Received-Date: Mon, 13 Jun 2022 14:08:28 -0000
 
-The current implementation of the 10_kfreebsd script implements its menu
-items sorting in bash with a quadratic algorithm, calling "sed", "sort",
-"head", and "grep" to compare versions between individual lines, which
-is annoyingly slow for kernel developers who can easily end up with
-50-100 kernels in their boot partition.
+This series of patches fixes a O(n^2) algorithm in the menu items
+generation scripts.
 
-This fix is ported from the 10_linux script, which has a similar
-quadratic code pattern.
+Since v5, add Tested-by tags, and update patch 1 to apply bash best
+practices.
 
-[ Note: this is untested. I would be grateful if anyone with a kfreebsd
-  environment could test it before it is merged. ]
+Testing is still needed on kfreebsd.
 
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: debian-bsd@lists.debian.org
----
-Changes since v4:
-- Combine sed -e '...' -e '...' into sed -e '...; ...'
----
- util/grub.d/10_kfreebsd.in | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Mathieu
 
-diff --git a/util/grub.d/10_kfreebsd.in b/util/grub.d/10_kfreebsd.in
-index 199b20e16..0a67decaa 100644
---- a/util/grub.d/10_kfreebsd.in
-+++ b/util/grub.d/10_kfreebsd.in
-@@ -157,10 +157,16 @@ title_correction_code=3D
- # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
- submenu_indentation=3D""
-=20
-+# Perform a reverse version sort on the entire list.
-+# Temporarily replace the '.old' suffix by ' 1' and append ' 2' for all
-+# other files to order the '.old' files after their non-old counterpart
-+# in reverse-sorted order.
-+
-+reverse_sorted_list=3D$(echo ${list} | tr ' ' '\n' | sed -e 's/\.old$/ 1=
-/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
-+
- is_top_level=3Dtrue
-=20
--while [ "x$list" !=3D "x" ] ; do
--  kfreebsd=3D`version_find_latest $list`
-+for kfreebsd in ${reverse_sorted_list}; do
-   gettext_printf "Found kernel of FreeBSD: %s\n" "$kfreebsd" >&2
-   basename=3D`basename $kfreebsd`
-   dirname=3D`dirname $kfreebsd`
-@@ -238,8 +244,6 @@ while [ "x$list" !=3D "x" ] ; do
-   if [ "x${GRUB_DISABLE_RECOVERY}" !=3D "xtrue" ]; then
-     kfreebsd_entry "${OS}" "${version}" recovery "-s"
-   fi
--
--  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$kfreebsd" | tr '\n' ' '=
-`
- done
-=20
- # If at least one kernel was found, then we need to
+Mathieu Desnoyers (5):
+  grub-mkconfig linux: Fix quadratic algorithm for sorting menu items
+  grub-mkconfig linux_xen: Fix quadratic algorithm for sorting menu
+    items
+  grub-mkconfig hurd: Fix quadratic algorithm for sorting menu items
+  grub-mkconfig kfreebsd: Fix quadratic algorithm for sorting menu items
+  Cleanup: grub-mkconfig_lib: remove unused version comparison functions
+
+ util/grub-mkconfig_lib.in   | 59 +++----------------------------------
+ util/grub.d/10_hurd.in      | 14 +++++----
+ util/grub.d/10_kfreebsd.in  | 12 +++++---
+ util/grub.d/10_linux.in     | 12 +++++---
+ util/grub.d/20_linux_xen.in | 18 ++++++-----
+ 5 files changed, 39 insertions(+), 76 deletions(-)
+
 --=20
 2.30.2
 
