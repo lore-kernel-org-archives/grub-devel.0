@@ -1,69 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o1BHK-0007zr-Mg
-	for mharc-grub-devel@gnu.org; Tue, 14 Jun 2022 14:28:38 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41666)
+	id 1o1BKI-0000ti-1S
+	for mharc-grub-devel@gnu.org; Tue, 14 Jun 2022 14:31:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42156)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o1BHG-0007zd-O7
- for grub-devel@gnu.org; Tue, 14 Jun 2022 14:28:34 -0400
-Received: from mail-qv1-xf2a.google.com ([2607:f8b0:4864:20::f2a]:33377)
+ id 1o1BKA-0000qe-6O
+ for grub-devel@gnu.org; Tue, 14 Jun 2022 14:31:38 -0400
+Received: from mail-qt1-x82a.google.com ([2607:f8b0:4864:20::82a]:44701)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o1BHE-0000W0-9z
- for grub-devel@gnu.org; Tue, 14 Jun 2022 14:28:34 -0400
-Received: by mail-qv1-xf2a.google.com with SMTP id 89so7098077qvc.0
- for <grub-devel@gnu.org>; Tue, 14 Jun 2022 11:28:31 -0700 (PDT)
+ id 1o1BK7-00010O-FY
+ for grub-devel@gnu.org; Tue, 14 Jun 2022 14:31:32 -0400
+Received: by mail-qt1-x82a.google.com with SMTP id t21so6714219qtw.11
+ for <grub-devel@gnu.org>; Tue, 14 Jun 2022 11:31:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=QhXgEnJbNfHkD5CE3RH4Nej+RuHBkorHVz5XYGZ7IFo=;
- b=hrJKXMmgSHYNF9fKF5voaPkpQMtj7m1WUqzwrqIP3hbCLJDYgge/iB+MESPMWQvOfZ
- sTJEXKMzjQ9OoQ3H+NXFMZxb3Dma10ASDmSoJYnXe0YeotsDYAN/47bBzrfv0ZQf/a1W
- 5pw+K8n/giqGhWintcpMg7l0hEnrLFcU/wi6HAh9ly1i9ZfPhanIbU88w3YUTAlG+GSJ
- 5CeF1j4peLf163YJzSLPQ6myRkzHJ7uYsreUVsguOg7fu4J5mHfXnWSzLMNihMPMpSIU
- LmUzTHCMsPxCbaB6syKpO6YUCO5czDQTXvP5aFIMDAQP5CeXGGhGEgtxvZW+wMb4pBdb
- gAKw==
+ bh=f1UuySi6u8wfOYeAXKwzoHUON4c8w4W84oS4c++mlTA=;
+ b=clfk4gSZkcv3y9ZwSxmIm7rxZIA01TyuDRW5XJMWtkNDxhQOgZU1eIPazwQPEO08lK
+ 3umdptpPHKFJCZTrDY0/oQyg1zA8491vYc6QbwgSGDUAl5rCsG5flllRU8z+0UY0hegR
+ sbaEv2dbJR6LbFCoHw32Bgzz3SfKEog8jhiv3M/o/gEtx3pBy+ZuPoslY2NR/N3jNph0
+ bpLj6dS+ylIAofSBPM0GVClBzeBiiogXHF/pQLAYtCVw3PIdDTZGUwUCrM8vHwOhXDW9
+ O1pH3UKE6C0Rx87Ro4Ey2JnCbGH0pecrItmg3lRKuoIRFg/zxyw+9+8wvdJpndm6LuXp
+ XHQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=QhXgEnJbNfHkD5CE3RH4Nej+RuHBkorHVz5XYGZ7IFo=;
- b=B9OYYOAb180/n0OweeAA7i6DjWMpzx3oVfEVY51Q3iKdgFUw5uZExScsOs2KPhEVpD
- Oo2K+pUMxueyO9TiWB8L0APMoVwhFlGeLjgtVmGDMfQ3c6z8uM6BBu1RFUwgzP0QWmRK
- UhA2kw5WIQ0C9wQeq8sImbUZy6jOIhpkQ5RtPZFrY0jagxQvPjlahSsyTAKxJUllODPj
- SldY0tQUkl/Fh02eK4GCBQNl34cdAyT5mAgtkE1q2fapGvd9aBgkj7oeq+4Rq7EzOgm8
- SEohOhDC0vQXr8Y/t6F8yh9/fCWfWf2FGWImKXIv8mBI6rJd5Qd4sx9Dy6cEjo5xeyUP
- Cnsg==
-X-Gm-Message-State: AJIora9r+Ip+QM4hxwdi/4VzgsVbDNEGDddge3RVYctXbYTsTFBYKbVf
- QfBaNa+Q9NQ+51PtQWOEiX+a/TFoKJP+dQ==
-X-Google-Smtp-Source: AGRyM1vRcnuy624SWbI7H9cnQe+nOHNiHwP4csrx+MoTbG+qbjVhK0rbGhosGfkezih3DhzbfSkcwg==
-X-Received: by 2002:a05:6214:2a46:b0:46b:bacd:df1f with SMTP id
- jf6-20020a0562142a4600b0046bbacddf1fmr4970797qvb.3.1655231310846; 
- Tue, 14 Jun 2022 11:28:30 -0700 (PDT)
+ bh=f1UuySi6u8wfOYeAXKwzoHUON4c8w4W84oS4c++mlTA=;
+ b=2ptyyp/IZf4xs7Ip0U6GkFWCI0rfz0aVhdkcfbADSzgPgW529Gd/MJsrKz6Yl5RgYX
+ aU0Ercd2F4rOmJ3qKgWOYuW1RqxU5XnupXk4QhUDggJtcjWbxXMBVbKDJkxHZVFWggqF
+ jRg/b1p/gcml5vAbdlBLdH7DFC6o5Qc9/JHQ549M5uitckWPB+o60fCrfXGnWVEa6fhs
+ pz0xVEvn+rNDdpfTAazzfWS4H76/2V3B0l3FEWfNi3fpII2dWGLc9WpcQgpyu311Xg0D
+ vwFBl9C2nyDFktrvTrT/cdDaNutZMtfPIJd0AfR93f4vPWXyxs5fDheY2Y1Nf9pdrHkM
+ A4ZQ==
+X-Gm-Message-State: AOAM531mWfh4KchDxVf5iZ/KWLpI3wBk9cO7/dm3HBLca4bVFX5ZPc3o
+ iSMcaO2nkeJ7SJkoUSRG2r/A9A==
+X-Google-Smtp-Source: ABdhPJwSpHVfrzmkkyiE5zfQFHaydeRERkOQcqWQsTRGBl8ijrIfeXlEbT2KkxadZl73VJOQYF4oRw==
+X-Received: by 2002:ac8:5b15:0:b0:306:6c1b:fc08 with SMTP id
+ m21-20020ac85b15000000b003066c1bfc08mr1736924qtw.196.1655231488897; 
+ Tue, 14 Jun 2022 11:31:28 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- o7-20020ac841c7000000b0030515120916sm7447015qtm.44.2022.06.14.11.28.29
+ o134-20020a37a58c000000b006a6539862f8sm9908940qke.40.2022.06.14.11.31.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 14 Jun 2022 11:28:30 -0700 (PDT)
-Date: Tue, 14 Jun 2022 13:28:22 -0500
+ Tue, 14 Jun 2022 11:31:28 -0700 (PDT)
+Date: Tue, 14 Jun 2022 13:31:20 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Josselin Poiret <dev@jpoiret.xyz>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4 2/2] devmapper/getroot: Set up cheated LUKS2
- cryptodisk mount from DM parameters
-Message-ID: <20220614132822.6513098f@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220614134730.7439-3-dev@jpoiret.xyz>
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>, Patrick
+ Steinhardt <ps@pks.im>
+Subject: Re: [PATCH v4 0/2] Have LUKS2 cryptomounts be useable with grub-probe
+Message-ID: <20220614133120.48d489e2@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220614134730.7439-1-dev@jpoiret.xyz>
 References: <20220520192035.313b5ede@crass-HP-ZBook-15-G2>
  <20220614134730.7439-1-dev@jpoiret.xyz>
- <20220614134730.7439-3-dev@jpoiret.xyz>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2a;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,143 +81,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Jun 2022 18:28:36 -0000
+X-List-Received-Date: Tue, 14 Jun 2022 18:31:39 -0000
 
-On Tue, 14 Jun 2022 15:47:30 +0200
+On Tue, 14 Jun 2022 15:47:28 +0200
 Josselin Poiret <dev@jpoiret.xyz> wrote:
 
-> This lets a LUKS2 cryptodisk have its cipher and hash filled out,
-> otherwise they wouldn't be initialized if cheat mounted.
-> ---
->  grub-core/osdep/devmapper/getroot.c | 91 ++++++++++++++++++++++++++++-
->  1 file changed, 90 insertions(+), 1 deletion(-)
+> Hello Glenn,
 > 
-> diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
-> index 2bf4264cf..ac90761ea 100644
-> --- a/grub-core/osdep/devmapper/getroot.c
-> +++ b/grub-core/osdep/devmapper/getroot.c
-> @@ -51,6 +51,8 @@
->  #include <grub/emu/misc.h>
->  #include <grub/emu/hostdisk.h>
->  
-> +#include <grub/cryptodisk.h>
-> +
->  static int
->  grub_util_open_dm (const char *os_dev, struct dm_tree **tree,
->  		   struct dm_tree_node **node)
-> @@ -186,7 +188,6 @@ grub_util_pull_devmapper (const char *os_dev)
->        && lastsubdev)
->      {
->        char *grdev = grub_util_get_grub_dev (lastsubdev);
-> -      dm_tree_free (tree);
->        if (grdev)
->  	{
->  	  grub_err_t err;
-> @@ -194,7 +195,95 @@ grub_util_pull_devmapper (const char *os_dev)
->  	  if (err)
->  	    grub_util_error (_("can't mount encrypted volume `%s': %s"),
->  			     lastsubdev, grub_errmsg);
-> +          if (strncmp (uuid, "CRYPT-LUKS2-", sizeof ("CRYPT-LUKS2-") - 1) == 0)
-> +            {
-> +              /* set LUKS2 cipher from dm parameters, since it is not
-> +               * possible to determine the correct one without
-> +               * unlocking, as there might be multiple segments.
-> +               */
-> +              grub_disk_t source;
-> +              grub_cryptodisk_t cryptodisk;
-> +              grub_addr_t start, length;
-> +              char *target_type;
-> +              char *params;
-> +              const char *name;
-> +              char *cipher, *cipher_mode;
-> +              struct dm_task *dmt;
-> +              char *seek_head, *c;
-> +              unsigned int remaining;
-> +
-> +              source = grub_disk_open (grdev);
-> +              cryptodisk = grub_cryptodisk_get_by_source_disk (source);
-> +              grub_disk_close (source);
-> +
-> +              name = dm_tree_node_get_name (node);
-> +
-> +              grub_util_info ("populating parameters of cryptomount `%s' from DM device `%s'",
-> +                              uuid, name);
-> +
-> +              dmt = dm_task_create (DM_DEVICE_TABLE);
-> +              if (dmt == 0)
-> +                grub_util_error (_("can't create dm task DM_DEVICE_TABLE"));
-> +              if (dm_task_set_name (dmt, name) == 0)
-> +                grub_util_error (_("can't set dm task name to `%s'"), name);
-> +              if (dm_task_run (dmt) == 0)
-> +                grub_util_error (_("can't run dm task for `%s'"), name);
-> +              /* dm_get_next_target doesn't have any error modes, everything has
-> +               * been handled by dm_task_run.
-> +               */
-> +              dm_get_next_target (dmt, NULL, &start, &length,
-> +                                  &target_type, &params);
-> +              if (strncmp (target_type, "crypt", sizeof ("crypt")) != 0)
-> +                grub_util_error (_("dm target of type `%s' is not `crypt'"),
-> +                                 target_type);
-> +
-> +              /* dm target parameters for dm-crypt is
-> +               * <cipher> <key> <iv_offset> <device path> <offset> [<#opt_params> <opt_param1> ...]
-> +               */
-> +              c = params;
-> +              remaining = grub_strlen (c);
-> +
-> +              /* first, get the cipher name from the cipher */
-> +              if (!(seek_head = grub_memchr (c, '-', remaining)))
-> +                grub_util_error (_("can't get cipher from dm-crypt parameters `%s'"),
-> +                                 params);
-> +              cipher = grub_strndup (c, seek_head - c);
-> +              remaining -= seek_head - c + 1;
-> +              c = seek_head + 1;
-> +
-> +              /* now, the cipher mode */
-> +              if (!(seek_head = grub_memchr (c, ' ', remaining)))
-> +                grub_util_error (_("can't get cipher mode from dm-crypt parameters `%s'"),
-> +                                 params);
-> +              cipher_mode = grub_strndup (c, seek_head - c);
-> +              remaining -= seek_head - c + 1;
-> +              c = seek_head + 1;
-> +
-> +              err = grub_cryptodisk_setcipher (cryptodisk, cipher, cipher_mode);
-> +              if (err)
-> +                {
-> +                  grub_util_error (_("can't set cipher of cryptodisk `%s' to `%s' with mode `%s'"),
-> +                                   uuid, cipher, cipher_mode);
-> +                }
+> I took the time to rebase all the patches on the latest master, then
+> remove the problematic parsing, keeping only the cipher part, as well
+> as add some additional error checking for grub_cryptodisk_setcipher
+> and grub_crypto_lookup_md_by_name.  I also took note of another mail
+> saying that we shouldn't pretend to support LUKS3 if it ever comes
+> out, so I've modified the first patch to only recognize LUKS1 and
+> LUKS2.  With Fabian's patch [1] applied, this made grub-install
+> install fine on a LUKS2 drive with a 4096 sector size.
+> 
+> I hope all the logic errors were corrected (removing the complicated
+> part should have helped).
 
-One small nit, Daniel will likely request that the curly braces be
-removed above.
+Great, thanks for the update! Except for a couple minor nits, it all
+looks good to me. Adding Patrick and Daniel.
 
-> +
-> +              grub_free (cipher);
-> +              grub_free (cipher_mode);
-> +
-> +              /* This is the only hash usable by PBKDF2, and we don't
-> +               * have Argon2 support yet, so set it by default,
-> +               * otherwise grub-probe would miss the required
-> +               * abstraction
-> +               */
-> +              cryptodisk->hash = grub_crypto_lookup_md_by_name ("sha256");
-> +              if (cryptodisk->hash == 0)
-> +                {
-> +                  grub_util_error (_("can't lookup hash sha256 by name"));
-> +                }
-
-Same here for curly braces.
-
-> +
-> +              dm_task_destroy (dmt);
-> +            }
->  	}
-> +      dm_tree_free (tree);
->        grub_free (grdev);
->      }
->    else
-
-Other than that, looks good.
+For the whole series:
+  Reviewed-by: Glenn Washburn <development@efficientek.com>
 
 Glenn
+
+> 
+> [1] 8075647.T7Z3S40VBb@linux-e202.suse.de
+>     (https://lists.gnu.org/archive/html/grub-devel/2022-06/msg00097.html)
+> 
+> Best,
+> Josselin Poiret (2):
+>   devmapper/getroot: Have devmapper recognize LUKS2
+>   devmapper/getroot: Set up cheated LUKS2 cryptodisk mount from DM
+>     parameters
+> 
+>  grub-core/osdep/devmapper/getroot.c | 102 ++++++++++++++++++++++++++--
+>  1 file changed, 97 insertions(+), 5 deletions(-)
+> 
 
