@@ -1,74 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o1BKI-0000ti-1S
-	for mharc-grub-devel@gnu.org; Tue, 14 Jun 2022 14:31:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42156)
+	id 1o1EsQ-0004xi-S0
+	for mharc-grub-devel@gnu.org; Tue, 14 Jun 2022 18:19:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58280)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o1BKA-0000qe-6O
- for grub-devel@gnu.org; Tue, 14 Jun 2022 14:31:38 -0400
-Received: from mail-qt1-x82a.google.com ([2607:f8b0:4864:20::82a]:44701)
+ (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
+ id 1o1EsO-0004wn-Rv
+ for grub-devel@gnu.org; Tue, 14 Jun 2022 18:19:08 -0400
+Received: from mail-qt1-x82e.google.com ([2607:f8b0:4864:20::82e]:34358)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o1BK7-00010O-FY
- for grub-devel@gnu.org; Tue, 14 Jun 2022 14:31:32 -0400
-Received: by mail-qt1-x82a.google.com with SMTP id t21so6714219qtw.11
- for <grub-devel@gnu.org>; Tue, 14 Jun 2022 11:31:31 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=f1UuySi6u8wfOYeAXKwzoHUON4c8w4W84oS4c++mlTA=;
- b=clfk4gSZkcv3y9ZwSxmIm7rxZIA01TyuDRW5XJMWtkNDxhQOgZU1eIPazwQPEO08lK
- 3umdptpPHKFJCZTrDY0/oQyg1zA8491vYc6QbwgSGDUAl5rCsG5flllRU8z+0UY0hegR
- sbaEv2dbJR6LbFCoHw32Bgzz3SfKEog8jhiv3M/o/gEtx3pBy+ZuPoslY2NR/N3jNph0
- bpLj6dS+ylIAofSBPM0GVClBzeBiiogXHF/pQLAYtCVw3PIdDTZGUwUCrM8vHwOhXDW9
- O1pH3UKE6C0Rx87Ro4Ey2JnCbGH0pecrItmg3lRKuoIRFg/zxyw+9+8wvdJpndm6LuXp
- XHQg==
+ (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
+ id 1o1EsK-0002tY-1x
+ for grub-devel@gnu.org; Tue, 14 Jun 2022 18:19:08 -0400
+Received: by mail-qt1-x82e.google.com with SMTP id l3so5834294qtp.1
+ for <grub-devel@gnu.org>; Tue, 14 Jun 2022 15:19:03 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=mvOVFAO/roTOqzHD1CIQXNhu6Z56A1k/aEq/p2RkUSw=;
+ b=R2on2cSYy+u+G4Bb4n82PgefQcWL4243Akl3QKZuwMLsnWHvHCnZXylQ4Lq4nqQqVb
+ 9PrhnqA+shuBJFILBwKdKE8lcfE8p8NP8b/lg7SpCJPaplkfWDlAJ2IpbwPtmtKzpsCa
+ Hk7MjavUGImB/EtZ8Se7q2RQWX5QH8FI41NKZfzG7V1/NrXqRLlltTTlAjQWTu/Epdxp
+ lPHXE6zMSrzCN/7Y0jWZv9kU3kwWQduz/Oh7awfVV5q9nRY+PsHwkU1kN3AGbkya+GW7
+ yxYzAf4kH4+ik1UgZeSgSKiLBAltmd6D2u4jkn4fC7WIQhD+8w1Io4SgdS+TP61Qgtro
+ PqdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=f1UuySi6u8wfOYeAXKwzoHUON4c8w4W84oS4c++mlTA=;
- b=2ptyyp/IZf4xs7Ip0U6GkFWCI0rfz0aVhdkcfbADSzgPgW529Gd/MJsrKz6Yl5RgYX
- aU0Ercd2F4rOmJ3qKgWOYuW1RqxU5XnupXk4QhUDggJtcjWbxXMBVbKDJkxHZVFWggqF
- jRg/b1p/gcml5vAbdlBLdH7DFC6o5Qc9/JHQ549M5uitckWPB+o60fCrfXGnWVEa6fhs
- pz0xVEvn+rNDdpfTAazzfWS4H76/2V3B0l3FEWfNi3fpII2dWGLc9WpcQgpyu311Xg0D
- vwFBl9C2nyDFktrvTrT/cdDaNutZMtfPIJd0AfR93f4vPWXyxs5fDheY2Y1Nf9pdrHkM
- A4ZQ==
-X-Gm-Message-State: AOAM531mWfh4KchDxVf5iZ/KWLpI3wBk9cO7/dm3HBLca4bVFX5ZPc3o
- iSMcaO2nkeJ7SJkoUSRG2r/A9A==
-X-Google-Smtp-Source: ABdhPJwSpHVfrzmkkyiE5zfQFHaydeRERkOQcqWQsTRGBl8ijrIfeXlEbT2KkxadZl73VJOQYF4oRw==
-X-Received: by 2002:ac8:5b15:0:b0:306:6c1b:fc08 with SMTP id
- m21-20020ac85b15000000b003066c1bfc08mr1736924qtw.196.1655231488897; 
- Tue, 14 Jun 2022 11:31:28 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- o134-20020a37a58c000000b006a6539862f8sm9908940qke.40.2022.06.14.11.31.27
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=mvOVFAO/roTOqzHD1CIQXNhu6Z56A1k/aEq/p2RkUSw=;
+ b=xWEAcfl+F5zqmH8yQXOT4v08BuEvbabhMCd025MdRLDNuzId4Eg7Gb45SnhSSKjhCq
+ yxoHVWQlUg1P/49RV7IsBHhPWBqNs6Hq274+QisPVeXeyj9DAiyN5IsKgZsH4DeA3nnV
+ MkEy7fVb6YpmAcsX2QU+i1QVzFhZx+SaWS1w2DS5uVnvl/n3mywyMUSf9pB77kIYkyEx
+ ZlbecB9jI1Y4DQ8aa43Ud+W/UuQ6DnXLx82NsBs4r9nNPJi6fRgwqMIot/3hrZK/FFgw
+ ifrl0RqJHW6P/V44w/7Z08V9iJQzpdaN0sasPPnZ7Y49yY0Ywe8LxIAC5qlvYnqIpXBF
+ YvhQ==
+X-Gm-Message-State: AOAM533Mf5hfVfeF340K4ApNJp9ozRaM5E84bx2vPdMxpY14lwoPdZc7
+ iRqfmWpI90sG1OaY3UduVrU2UkzCdwg=
+X-Google-Smtp-Source: ABdhPJwoSiFFr6fXYIY6vJMmPL16+OTQ/1I/aMopKvnotruCVXj4P2CXLUA8EThj2LR3lPsyg0cloA==
+X-Received: by 2002:ac8:7dc9:0:b0:304:ea31:4247 with SMTP id
+ c9-20020ac87dc9000000b00304ea314247mr6186604qte.561.1655245142231; 
+ Tue, 14 Jun 2022 15:19:02 -0700 (PDT)
+Received: from localhost.localdomain ([2602:ae:1883:e000:e23f:49ff:fe19:abd0])
+ by smtp.googlemail.com with ESMTPSA id
+ ay42-20020a05620a17aa00b006a3296726e2sm10199979qkb.43.2022.06.14.15.19.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 14 Jun 2022 11:31:28 -0700 (PDT)
-Date: Tue, 14 Jun 2022 13:31:20 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Josselin Poiret <dev@jpoiret.xyz>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>, Patrick
- Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v4 0/2] Have LUKS2 cryptomounts be useable with grub-probe
-Message-ID: <20220614133120.48d489e2@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220614134730.7439-1-dev@jpoiret.xyz>
-References: <20220520192035.313b5ede@crass-HP-ZBook-15-G2>
- <20220614134730.7439-1-dev@jpoiret.xyz>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+ Tue, 14 Jun 2022 15:19:01 -0700 (PDT)
+From: Nicholas Vinson <nvinson234@gmail.com>
+To: grub-devel@gnu.org
+Cc: Nicholas Vinson <nvinson234@gmail.com>
+Subject: [PATCH] configure.ac: warn if stack-protector not allowed
+Date: Tue, 14 Jun 2022 18:19:00 -0400
+Message-Id: <d700463b3350785961f55a4b4314e0e02549427e.1655244900.git.nvinson234@gmail.com>
+X-Mailer: git-send-email 2.35.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82e;
+ envelope-from=nvinson234@gmail.com; helo=mail-qt1-x82e.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01,
+ T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,44 +76,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Jun 2022 18:31:39 -0000
+X-List-Received-Date: Tue, 14 Jun 2022 22:19:09 -0000
 
-On Tue, 14 Jun 2022 15:47:28 +0200
-Josselin Poiret <dev@jpoiret.xyz> wrote:
+Previous version of configure.ac would error out when
+--enable-stack-protector was given and a selected GRUB platform did not
+support the flag.  The new behavior is to warn that the flag is not
+supported and force disable it for that platform.
 
-> Hello Glenn,
-> 
-> I took the time to rebase all the patches on the latest master, then
-> remove the problematic parsing, keeping only the cipher part, as well
-> as add some additional error checking for grub_cryptodisk_setcipher
-> and grub_crypto_lookup_md_by_name.  I also took note of another mail
-> saying that we shouldn't pretend to support LUKS3 if it ever comes
-> out, so I've modified the first patch to only recognize LUKS1 and
-> LUKS2.  With Fabian's patch [1] applied, this made grub-install
-> install fine on a LUKS2 drive with a 4096 sector size.
-> 
-> I hope all the logic errors were corrected (removing the complicated
-> part should have helped).
+Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
+---
+ configure.ac | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Great, thanks for the update! Except for a couple minor nits, it all
-looks good to me. Adding Patrick and Daniel.
+diff --git a/configure.ac b/configure.ac
+index 57fb70945..9bdc102b2 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1349,7 +1349,8 @@ if test "x$enable_stack_protector" = xno; then
+     TARGET_CFLAGS="$TARGET_CFLAGS -fno-stack-protector"
+   fi
+ elif test "x$platform" != xefi; then
+-  AC_MSG_ERROR([--enable-stack-protector is only supported on EFI platforms])
++  AC_MSG_WARN([--enable-stack-protector is only supported on EFI platforms])
++  enable_stack_protector=no
+ elif test "x$ssp_global_possible" != xyes; then
+   AC_MSG_ERROR([--enable-stack-protector is not supported (compiler doesn't support -mstack-protector-guard=global)])
+ else
+-- 
+2.35.1
 
-For the whole series:
-  Reviewed-by: Glenn Washburn <development@efficientek.com>
-
-Glenn
-
-> 
-> [1] 8075647.T7Z3S40VBb@linux-e202.suse.de
->     (https://lists.gnu.org/archive/html/grub-devel/2022-06/msg00097.html)
-> 
-> Best,
-> Josselin Poiret (2):
->   devmapper/getroot: Have devmapper recognize LUKS2
->   devmapper/getroot: Set up cheated LUKS2 cryptodisk mount from DM
->     parameters
-> 
->  grub-core/osdep/devmapper/getroot.c | 102 ++++++++++++++++++++++++++--
->  1 file changed, 97 insertions(+), 5 deletions(-)
-> 
 
