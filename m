@@ -1,78 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o0w9q-0007jw-Nv
-	for mharc-grub-devel@gnu.org; Mon, 13 Jun 2022 22:19:54 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33678)
+	id 1o13AO-0007Vu-Kj
+	for mharc-grub-devel@gnu.org; Tue, 14 Jun 2022 05:48:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50672)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o0w9p-0007jo-EA
- for grub-devel@gnu.org; Mon, 13 Jun 2022 22:19:53 -0400
-Received: from mail-qk1-x731.google.com ([2607:f8b0:4864:20::731]:40552)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o0w9n-0001tF-Ed
- for grub-devel@gnu.org; Mon, 13 Jun 2022 22:19:53 -0400
-Received: by mail-qk1-x731.google.com with SMTP id o73so5444392qke.7
- for <grub-devel@gnu.org>; Mon, 13 Jun 2022 19:19:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=2hCUCoKLgi7RBC0XWiE7v46z5OS2d2i8fs7BlFQ15y0=;
- b=KmDq4aYXbAdRqQbI7oUVHFvTOqw+jZSvkOUw1jpP3NvsQPQerZ3jTzS1GJlxJhpbKT
- CD7PQFzStS0yNgvIcgpp4C/iF5O1/BYDcKA5+af8Mhpd+M8jFVgfNt6/o8SGhpAsCy7c
- GKvKAjIRqzNaP9urR0zVKQWO+xY4xxk/Xr13Y1bdlRed/TLPdOBMOMUkLZBMrWx0drK5
- I1Qo6wivBgGWc2NT5HI9xkuPzvWpXBvdyRnUaF7y0LlgifuqdHrGukeA/IJQXG7uS8yk
- HWug4g1F7OoZ+sT1+6sL4ZrvX6QuCKRVu7aN6zHBbB3RrkGU72/Q4UCBDrw2RL8fntNN
- 2UCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=2hCUCoKLgi7RBC0XWiE7v46z5OS2d2i8fs7BlFQ15y0=;
- b=MLZXG/LQg8Ukf6BWsFHvaJMEWxSu0ZaPNTpZtPxlcTXWny18+TLmCYgVUGkRNVFt7D
- HVfYfynk+tqHuSzGnekZlboad8/ElFeEI2+BQ+rfHHhaS8odZ2d6+z4K+aHF59LyakEn
- 7ixFNgu+uN8MVFtxpZLnJAxy08Ed6VkMgcG97tRle5ofJIwiVoHlgJs/WvP0uQDGmSGB
- 2bz43GRd0iufWgEMxesmaqQxcgKczHvk0lQM8Mwg7HgnW4iHFZjXMlpDUAHLrxUuqCQk
- 2SzmZu5pvX9Z3QMRnsCb56EdAjs2eGU1keGgIJCoVxu7cKOxKCa7XCHOCV/ZQv+NUDZ8
- fSaA==
-X-Gm-Message-State: AOAM532hwqeYzFMlD4ZJqB9tBjdA/KLevTPXGTVMGQIBMKXUI1WLxzsX
- bdxkW3zQM7285yVQh4t04ligHoK0IbfbZg==
-X-Google-Smtp-Source: ABdhPJxES+8ZaAuC0G7eDC2QfC0xZIHLqHVkD85ibwiHe3VoBYRFB92efoSOa6JMJwx6hi6rMAzvTQ==
-X-Received: by 2002:a05:620a:142a:b0:6a6:8a05:f862 with SMTP id
- k10-20020a05620a142a00b006a68a05f862mr2380218qkj.11.1655173189727; 
- Mon, 13 Jun 2022 19:19:49 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- o7-20020ac841c7000000b0030515120916sm6071303qtm.44.2022.06.13.19.19.47
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 13 Jun 2022 19:19:49 -0700 (PDT)
-Date: Mon, 13 Jun 2022 21:19:42 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Fabian Vogt <fvogt@suse.de>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, Josselin Poiret
- <dev@jpoiret.xyz>, Patrick Steinhardt <ps@pks.im>, Michael Chang
- <mchang@suse.com>, Pierre-Louis Bonicoli
- <pierre-louis.bonicoli@libregerbil.fr>, aplanas@suse.de
-Subject: Re: [PATCH v2] disk/cryptodisk: When cheatmounting, use the sector
- info  of the cheat device
-Message-ID: <20220613211942.76d843f7@crass-HP-ZBook-15-G2>
-In-Reply-To: <8075647.T7Z3S40VBb@linux-e202.suse.de>
-References: <cover.1590840835.git.ps@pks.im> <877da6rf6s.fsf@jpoiret.xyz>
- <20220520191353.2d55b59a@crass-HP-ZBook-15-G2>
- <8075647.T7Z3S40VBb@linux-e202.suse.de>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1o13AM-0007Sx-4M
+ for grub-devel@gnu.org; Tue, 14 Jun 2022 05:48:54 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:46006 helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1o13AF-0001dT-MC
+ for grub-devel@gnu.org; Tue, 14 Jun 2022 05:48:53 -0400
+Received: from [10.40.24.75] (unknown [192.168.200.1])
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9Cxr+Z4WahiA+5AAA--.2742S3;
+ Tue, 14 Jun 2022 17:48:40 +0800 (CST)
+Subject: Re: GRUB 2.12 release, etc.
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+References: <20220610172058.6qqt4mkgktg5zlan@tomti.i.net-space.pl>
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+Cc: WANG Xuerui <git@xen0n.name>
+Message-ID: <8de55d6a-3c1a-e803-b1b7-cf17c89607f4@loongson.cn>
+Date: Tue, 14 Jun 2022 17:48:39 +0800
+User-Agent: Mozilla/5.0 (X11; Linux mips64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::731;
- envelope-from=development@efficientek.com; helo=mail-qk1-x731.google.com
+In-Reply-To: <20220610172058.6qqt4mkgktg5zlan@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Content-Language: en-US
+X-CM-TRANSID: AQAAf9Cxr+Z4WahiA+5AAA--.2742S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxJryxAw1UJry8Jr18tw13urg_yoW8XFy5pa
+ 1fuF4agrZrJr4DX3Wqkay7WF4FvryxGrW7Jw1rKry7ArWDXF1UJryrJ3WY9FW7Aw1fWr12
+ qw1UW345WayDZFJanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQARCF3QvPli8gAAsA
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01,
+ T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -85,100 +54,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Jun 2022 02:19:53 -0000
+X-List-Received-Date: Tue, 14 Jun 2022 09:48:54 -0000
 
-On Mon, 13 Jun 2022 16:29:48 +0200
-Fabian Vogt <fvogt@suse.de> wrote:
+Hi Daniel.
 
-> When using grub-probe with cryptodisk, the mapped block device from the host
-> is used directly instead of decrypting the source device in GRUB code.
-> In that case, the sector size and count of the host device needs to be used.
-> This is especially important when using luks2, which does not assign
-> total_sectors and log_sector_size when scanning, but only later when the
-> segments in the JSON area are evaluated. With an unset log_sector_size,
-> grub_open_device complains.
-> 
-> This fixes grub-probe failing with
-> "error: sector sizes of 1 bytes aren't supported yet."
-> 
-> Signed-off-by: Fabian Vogt <fvogt@suse.de>
-> ---
-> v2: Moved new code from grub_cryptodisk_cheat_mount to grub_cryptodisk_open,
->     which allowed to simplify the code a bit. Also improved error handling.
+Thank you for your release plan.
 
-Yes, I like this patch even better.
+I would like to ask, can GRUB-2.12 add a new LoongArch architecture support?
 
-> 
->  grub-core/disk/cryptodisk.c | 22 ++++++++++++++++++++--
->  1 file changed, 20 insertions(+), 2 deletions(-)
-> 
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index c80cf9907..14e105b84 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -686,6 +686,11 @@ static grub_err_t
->  grub_cryptodisk_open (const char *name, grub_disk_t disk)
->  {
->    grub_cryptodisk_t dev;
-> +#ifdef GRUB_UTIL
-> +  grub_uint64_t cheat_dev_size;
-> +  unsigned int cheat_log_sector_size;
-> +  const char *errmsg;
-> +#endif
+LoongArch is a RISC instruction set from China. Currently, Linux-5.19 
+adds LoongArch CPU support and will support complete EFIStub in version 
+5.20.
 
-I think these variable declarations would be better put ...
+On GRUB, including 2 patch sets:
 
->  
->    if (grub_memcmp (name, "crypto", sizeof ("crypto") - 1) != 0)
->      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "No such device");
-> @@ -709,8 +714,6 @@ grub_cryptodisk_open (const char *name, grub_disk_t disk)
->    if (!dev)
->      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "No such device");
->  
-> -  disk->log_sector_size = dev->log_sector_size;
-> -
->  #ifdef GRUB_UTIL
->    if (dev->cheat)
->      {
+1. Add the basic support of LoongArch so that GRUB can run on the 
+LoongArch machine. See 
+https://github.com/loongarch64/grub/tree/dev/patchwork/base
 
-... here.
+2. Add the loader for kernel, but it depends on a series of patch of 
+Loadfile2. See https://github.com/loongarch64/grub/tree/dev/patchwork/efi
 
-> @@ -719,6 +722,20 @@ grub_cryptodisk_open (const char *name, grub_disk_t disk)
->        if (!GRUB_UTIL_FD_IS_VALID (dev->cheat_fd))
->  	return grub_error (GRUB_ERR_IO, N_("cannot open `%s': %s"),
->  			   dev->cheat, grub_util_fd_strerror ());
-> +
-> +      /* Use the sector size and count of the cheat device */
-> +      cheat_dev_size = grub_util_get_fd_size (dev->cheat_fd, dev->cheat, &cheat_log_sector_size);
-> +      if (cheat_dev_size == -1)
-> +        {
-> +          errmsg = grub_util_fd_strerror ();
-> +          grub_util_fd_close (dev->cheat_fd);
-> +          dev->cheat_fd = GRUB_UTIL_FD_INVALID;
-> +          return grub_error (GRUB_ERR_IO, N_("failed to query size of device `%s': %s"),
-> +                             dev->cheat, errmsg);
-> +        }
-> +
-> +      dev->log_sector_size = cheat_log_sector_size;
-> +      dev->total_sectors = cheat_dev_size >> dev->log_sector_size;
+These patchs are already available, and tested on CLFS and Archlinux for 
+LoongArch.
 
-Small nit, I think it reads better to have "cheat_dev_size >>
-cheat_log_sector_size".
+If we plan to support LoongArch in GRUB-2.12, I will update these patchs 
+and release the 4th version of the patch for review.
 
->      }
->  #endif
->  
-> @@ -732,6 +749,7 @@ grub_cryptodisk_open (const char *name, grub_disk_t disk)
->      }
->  
->    disk->data = dev;
-> +  disk->log_sector_size = dev->log_sector_size;
->    disk->total_sectors = dev->total_sectors;
->    disk->max_agglomerate = GRUB_DISK_MAX_MAX_AGGLOMERATE;
->    disk->id = dev->id;
+Thanks
 
-Regardless whether the suggestions above are made:
-Reviewed-by: Glenn Washburn <development@efficientek.com>
+在 2022/6/11 上午1:20, Daniel Kiper 写道:
+> Hi,
+>
+> I am going to release GRUB 2.12 around October 2022. I will publish
+> exact dates closer to the release and at least month before freeze date.
+> If you think some features and fixes should land in the GRUB 2.12 please
+> replay to this email.
+>
+> I am not going to release any of earlier released versions with recent
+> security fixes on top of them. Though if somebody wants to step up and
+> prepare them I am happy to create relevant branch in the GRUB git repository.
+>
+> Daniel
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-Glenn
 
