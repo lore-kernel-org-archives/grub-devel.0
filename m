@@ -1,70 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o1EsQ-0004xi-S0
-	for mharc-grub-devel@gnu.org; Tue, 14 Jun 2022 18:19:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58280)
+	id 1o1FAk-00018l-3D
+	for mharc-grub-devel@gnu.org; Tue, 14 Jun 2022 18:38:06 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38538)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1o1EsO-0004wn-Rv
- for grub-devel@gnu.org; Tue, 14 Jun 2022 18:19:08 -0400
-Received: from mail-qt1-x82e.google.com ([2607:f8b0:4864:20::82e]:34358)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1o1EsK-0002tY-1x
- for grub-devel@gnu.org; Tue, 14 Jun 2022 18:19:08 -0400
-Received: by mail-qt1-x82e.google.com with SMTP id l3so5834294qtp.1
- for <grub-devel@gnu.org>; Tue, 14 Jun 2022 15:19:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=mvOVFAO/roTOqzHD1CIQXNhu6Z56A1k/aEq/p2RkUSw=;
- b=R2on2cSYy+u+G4Bb4n82PgefQcWL4243Akl3QKZuwMLsnWHvHCnZXylQ4Lq4nqQqVb
- 9PrhnqA+shuBJFILBwKdKE8lcfE8p8NP8b/lg7SpCJPaplkfWDlAJ2IpbwPtmtKzpsCa
- Hk7MjavUGImB/EtZ8Se7q2RQWX5QH8FI41NKZfzG7V1/NrXqRLlltTTlAjQWTu/Epdxp
- lPHXE6zMSrzCN/7Y0jWZv9kU3kwWQduz/Oh7awfVV5q9nRY+PsHwkU1kN3AGbkya+GW7
- yxYzAf4kH4+ik1UgZeSgSKiLBAltmd6D2u4jkn4fC7WIQhD+8w1Io4SgdS+TP61Qgtro
- PqdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=mvOVFAO/roTOqzHD1CIQXNhu6Z56A1k/aEq/p2RkUSw=;
- b=xWEAcfl+F5zqmH8yQXOT4v08BuEvbabhMCd025MdRLDNuzId4Eg7Gb45SnhSSKjhCq
- yxoHVWQlUg1P/49RV7IsBHhPWBqNs6Hq274+QisPVeXeyj9DAiyN5IsKgZsH4DeA3nnV
- MkEy7fVb6YpmAcsX2QU+i1QVzFhZx+SaWS1w2DS5uVnvl/n3mywyMUSf9pB77kIYkyEx
- ZlbecB9jI1Y4DQ8aa43Ud+W/UuQ6DnXLx82NsBs4r9nNPJi6fRgwqMIot/3hrZK/FFgw
- ifrl0RqJHW6P/V44w/7Z08V9iJQzpdaN0sasPPnZ7Y49yY0Ywe8LxIAC5qlvYnqIpXBF
- YvhQ==
-X-Gm-Message-State: AOAM533Mf5hfVfeF340K4ApNJp9ozRaM5E84bx2vPdMxpY14lwoPdZc7
- iRqfmWpI90sG1OaY3UduVrU2UkzCdwg=
-X-Google-Smtp-Source: ABdhPJwoSiFFr6fXYIY6vJMmPL16+OTQ/1I/aMopKvnotruCVXj4P2CXLUA8EThj2LR3lPsyg0cloA==
-X-Received: by 2002:ac8:7dc9:0:b0:304:ea31:4247 with SMTP id
- c9-20020ac87dc9000000b00304ea314247mr6186604qte.561.1655245142231; 
- Tue, 14 Jun 2022 15:19:02 -0700 (PDT)
-Received: from localhost.localdomain ([2602:ae:1883:e000:e23f:49ff:fe19:abd0])
- by smtp.googlemail.com with ESMTPSA id
- ay42-20020a05620a17aa00b006a3296726e2sm10199979qkb.43.2022.06.14.15.19.00
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 14 Jun 2022 15:19:01 -0700 (PDT)
-From: Nicholas Vinson <nvinson234@gmail.com>
-To: grub-devel@gnu.org
-Cc: Nicholas Vinson <nvinson234@gmail.com>
-Subject: [PATCH] configure.ac: warn if stack-protector not allowed
-Date: Tue, 14 Jun 2022 18:19:00 -0400
-Message-Id: <d700463b3350785961f55a4b4314e0e02549427e.1655244900.git.nvinson234@gmail.com>
-X-Mailer: git-send-email 2.35.1
+ (Exim 4.90_1) (envelope-from <eugene@bright.gdn>) id 1o1DEI-0001UO-B5
+ for grub-devel@gnu.org; Tue, 14 Jun 2022 16:33:38 -0400
+Received: from eugene2.servers.bright.gdn ([95.216.136.5]:52140)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <eugene@bright.gdn>) id 1o1DEF-0002Uh-Ap
+ for grub-devel@gnu.org; Tue, 14 Jun 2022 16:33:38 -0400
+Received: from [192.168.88.238] (unknown [188.163.22.14])
+ by eugene2.servers.bright.gdn (Postfix) with ESMTPSA id 8DB6952D3E6
+ for <grub-devel@gnu.org>; Tue, 14 Jun 2022 22:17:07 +0300 (MSK)
+DKIM-Filter: OpenDKIM Filter v2.10.3 eugene2.servers.bright.gdn 8DB6952D3E6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bright.gdn; s=mail;
+ t=1655234227; bh=riy/SAehIwu9DRccn7RIII688LI64a0P7mDYjug3Mz8=;
+ h=Date:From:Subject:To:From;
+ b=BE08UZJftc4YR2ph86h0nwlFhU8O2AC/QRHa4O223cvfZQFY+mpr/o3LqV8Z1tg87
+ Qb2+CP6DydEBuX6zh5tN8PXMIto5NS5+gtNWB3tVPhNlvOeyDklbZEaEKp1tjgoj2x
+ pnMUGkUK5mPfyNxj2LLOVIMidx4CSsjSVnZFhdB3OyX7QJcWu9S847wr+4g4KfPGpG
+ NsdJx0bmHce1M79d2SpvhddHSiWLISGZgU3QFLmsEp3kA2x+sHHIlKJAMr1hHaVLIh
+ f4ANSnkyxSHwmy5RSreBdy98trJ3LsQanBcnEBTnIT7q8+VXdaKK5V8DeaDgEkA+9J
+ vrL9Zh2wYlu+cHSP8h8Q5me2aTciR/mNpQRA+2OaxKpZ80THaIiuxKANtvgpmL7o/L
+ o610znstLdfXt6EjLGtw3OMSnfe5jxSPncDKSlyknFWAO5/09JY/S0KLwx0l7ciG1q
+ l28ELE65wxmwNlTKRadSjiP7FIe0KBwekcTjYKL69N81zQlGaW0cfcVq/qnJU5fagu
+ FKs31XEvAX2bEgl8RQbwobpAyeC56dpLoR0njeQJ/kip+rRmCV4fj8WiWcgCSnrDy2
+ gQE4G3eNX8wo2cN7dJaw9QPwFgPHaaKspc690G598OvM6l6Itl3D3Ree2bKR1CLZ5v
+ XlU3y/k+SymqrfM3/UAwXFGg=
+Message-ID: <6ca8ea13-4fd7-9887-1310-644464dda433@bright.gdn>
+Date: Tue, 14 Jun 2022 22:17:07 +0300
 MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.6.1
+Content-Language: en-US
+From: Eugene Bright <eugene@bright.gdn>
+Subject: grub-mkimage ignores compression option
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82e;
- envelope-from=nvinson234@gmail.com; helo=mail-qt1-x82e.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01,
- T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=95.216.136.5; envelope-from=eugene@bright.gdn;
+ helo=eugene2.servers.bright.gdn
+X-Spam_score_int: 24
+X-Spam_score: 2.4
+X-Spam_bar: ++
+X-Spam_report: (2.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FROM_SUSPICIOUS_NTLD=0.499,
+ FROM_SUSPICIOUS_NTLD_FP=1.997, PDS_OTHER_BAD_TLD=1.997, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Tue, 14 Jun 2022 18:38:02 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -76,33 +60,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Jun 2022 22:19:09 -0000
+X-List-Received-Date: Tue, 14 Jun 2022 20:33:38 -0000
 
-Previous version of configure.ac would error out when
---enable-stack-protector was given and a selected GRUB platform did not
-support the flag.  The new behavior is to warn that the flag is not
-supported and force disable it for that platform.
+Option --compression doesn't affect the core image size.
+Does it work at all?
 
-Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
----
- configure.ac | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Running it without compression `none`
+ > # grub-mkimage -v -O i386-pc -p /boot btrfs -C none | wc -c
+ > grub-mkimage: info: the total module size is 0x1a380.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/kernel.img.
+ > grub-mkimage: info: locating the section .text at 0x0.
+ > grub-mkimage: info: locating the section .rodata at 0x5d14.
+ > grub-mkimage: info: locating the section .data at 0x6f40.
+ > grub-mkimage: info: locating the section .module_license at 0x77c0.
+ > grub-mkimage: info: locating the section .bss at 0x77e0.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/crypto.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/gcry_crc.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/gzio.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/diskfilter.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/raid6rec.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/lzopio.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/zstd.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/btrfs.mod.
+ > grub-mkimage: info: kernel_img=0x7f5fb6bc1010, kernel_size=0x77cf.
+ > grub-mkimage: info: the core size is 0x10092.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/lzma_decompress.img.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/diskboot.img.
+ > grub-mkimage: info: writing 0x200 bytes.
+ > grub-mkimage: info: writing 0x10ba2 bytes.
+ > grub-mkimage: error: cannot sync `stdout': Invalid argument.
+ > 69026
 
-diff --git a/configure.ac b/configure.ac
-index 57fb70945..9bdc102b2 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1349,7 +1349,8 @@ if test "x$enable_stack_protector" = xno; then
-     TARGET_CFLAGS="$TARGET_CFLAGS -fno-stack-protector"
-   fi
- elif test "x$platform" != xefi; then
--  AC_MSG_ERROR([--enable-stack-protector is only supported on EFI platforms])
-+  AC_MSG_WARN([--enable-stack-protector is only supported on EFI platforms])
-+  enable_stack_protector=no
- elif test "x$ssp_global_possible" != xyes; then
-   AC_MSG_ERROR([--enable-stack-protector is not supported (compiler doesn't support -mstack-protector-guard=global)])
- else
+Running it without compression `xz`
+ > # grub-mkimage -v -O i386-pc -p /boot btrfs -C xz | wc -c
+ > grub-mkimage: info: the total module size is 0x1a380.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/kernel.img.
+ > grub-mkimage: info: locating the section .text at 0x0.
+ > grub-mkimage: info: locating the section .rodata at 0x5d14.
+ > grub-mkimage: info: locating the section .data at 0x6f40.
+ > grub-mkimage: info: locating the section .module_license at 0x77c0.
+ > grub-mkimage: info: locating the section .bss at 0x77e0.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/crypto.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/gcry_crc.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/gzio.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/diskfilter.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/raid6rec.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/lzopio.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/zstd.mod.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/btrfs.mod.
+ > grub-mkimage: info: kernel_img=0x7f42a5b1d010, kernel_size=0x77cf.
+ > grub-mkimage: info: the core size is 0x10092.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/lzma_decompress.img.
+ > grub-mkimage: info: reading /usr/lib/grub/i386-pc/diskboot.img.
+ > grub-mkimage: info: writing 0x200 bytes.
+ > grub-mkimage: info: writing 0x10ba2 bytes.
+ > grub-mkimage: error: cannot sync `stdout': Invalid argument.
+ > 69026
+
+Is it a problem or am I missing something?
+
+Compression could alleviate `core.img is unusually large.  It
+won't fit in the embedding area.` issue.
+
+https://lists.gnu.org/archive/html/grub-devel/2019-11/msg00057.html
+
 -- 
-2.35.1
+Eugene Bright
+Tel.: +380635426132
 
 
