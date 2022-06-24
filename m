@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o4mBF-0002cD-BO
-	for mharc-grub-devel@gnu.org; Fri, 24 Jun 2022 12:29:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53822)
+	id 1o4mLX-0002Ck-4m
+	for mharc-grub-devel@gnu.org; Fri, 24 Jun 2022 12:39:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56018)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1o4mBC-0002ZC-I3
- for grub-devel@gnu.org; Fri, 24 Jun 2022 12:29:10 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58378)
+ id 1o4mLP-0002Bh-D9
+ for grub-devel@gnu.org; Fri, 24 Jun 2022 12:39:43 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58399)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1o4mB7-0008Hs-V4
- for grub-devel@gnu.org; Fri, 24 Jun 2022 12:29:10 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45416 "EHLO
+ id 1o4mLN-0001UD-Q4
+ for grub-devel@gnu.org; Fri, 24 Jun 2022 12:39:43 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45436 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2145841AbiFXQ2w (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 24 Jun 2022 18:28:52 +0200
+ id S2148689AbiFXQja (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 24 Jun 2022 18:39:30 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 24 Jun 2022 18:28:50 +0200
+Date: Fri, 24 Jun 2022 18:39:28 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Nicholas Vinson <nvinson234@gmail.com>
-Cc: grub-devel@gnu.org, chris.coulson@canonical.com
-Subject: Re: [PATCH] configure.ac: warn if stack-protector not allowed
-Message-ID: <20220624162850.ahxddr3hld6khxgx@tomti.i.net-space.pl>
-References: <d700463b3350785961f55a4b4314e0e02549427e.1655244900.git.nvinson234@gmail.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v6 0/5] grub-mkconfig: Fix quadratic algorithm for
+ sorting menu items
+Message-ID: <20220624163928.bj26ga45jlj6i26o@tomti.i.net-space.pl>
+References: <20220613140826.571036-1-mathieu.desnoyers@efficios.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d700463b3350785961f55a4b4314e0e02549427e.1655244900.git.nvinson234@gmail.com>
+In-Reply-To: <20220613140826.571036-1-mathieu.desnoyers@efficios.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,40 +49,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jun 2022 16:29:11 -0000
+X-List-Received-Date: Fri, 24 Jun 2022 16:39:43 -0000
 
-Adding Chris...
-
-On Tue, Jun 14, 2022 at 06:19:00PM -0400, Nicholas Vinson wrote:
-> Previous version of configure.ac would error out when
-> --enable-stack-protector was given and a selected GRUB platform did not
-> support the flag.  The new behavior is to warn that the flag is not
-> supported and force disable it for that platform.
-
-Could you explain why do we need this change? I think it is safer to
-fail in this case than warn.
-
-> Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
-> ---
->  configure.ac | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+On Mon, Jun 13, 2022 at 10:08:21AM -0400, Mathieu Desnoyers wrote:
+> This series of patches fixes a O(n^2) algorithm in the menu items
+> generation scripts.
 >
-> diff --git a/configure.ac b/configure.ac
-> index 57fb70945..9bdc102b2 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -1349,7 +1349,8 @@ if test "x$enable_stack_protector" = xno; then
->      TARGET_CFLAGS="$TARGET_CFLAGS -fno-stack-protector"
->    fi
->  elif test "x$platform" != xefi; then
-> -  AC_MSG_ERROR([--enable-stack-protector is only supported on EFI platforms])
-> +  AC_MSG_WARN([--enable-stack-protector is only supported on EFI platforms])
-> +  enable_stack_protector=no
->  elif test "x$ssp_global_possible" != xyes; then
->    AC_MSG_ERROR([--enable-stack-protector is not supported (compiler doesn't support -mstack-protector-guard=global)])
->  else
-> --
-> 2.35.1
+> Since v5, add Tested-by tags, and update patch 1 to apply bash best
+> practices.
+>
+> Testing is still needed on kfreebsd.
+
+For all the patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+
+Thank you for fixing this!
 
 Daniel
 
