@@ -1,75 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o4uLB-0006P7-7i
-	for mharc-grub-devel@gnu.org; Fri, 24 Jun 2022 21:12:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35434)
+	id 1o4zt1-0001ht-AT
+	for mharc-grub-devel@gnu.org; Sat, 25 Jun 2022 03:07:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53016)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o4uLA-0006Oy-I3
- for grub-devel@gnu.org; Fri, 24 Jun 2022 21:12:00 -0400
-Received: from mail-qk1-x734.google.com ([2607:f8b0:4864:20::734]:46922)
+ (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
+ id 1o4zsz-0001hZ-N7
+ for grub-devel@gnu.org; Sat, 25 Jun 2022 03:07:17 -0400
+Received: from mail-qv1-xf2a.google.com ([2607:f8b0:4864:20::f2a]:46903)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o4uL8-0002e9-KV
- for grub-devel@gnu.org; Fri, 24 Jun 2022 21:12:00 -0400
-Received: by mail-qk1-x734.google.com with SMTP id r138so3032587qke.13
- for <grub-devel@gnu.org>; Fri, 24 Jun 2022 18:11:57 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=5IxoVeXVoolXwPssrAznYumKsJzEH5NZBr1qeNwj0Iw=;
- b=fELtrBM7jKajrhZ125o7SnZMmyLxnPLTrmy3JxRH8hjfnuOnXic0IJJkSUeu433XCc
- XvyNS6xcR3hnAz+WBELyEmrcZPHAC4MebXn3VDpUYPCmicIERk6QowwZ64heGeAgBS/9
- zYF/mDLVK5J6MDyPx7NiF/hgis35lV/J8qu63mOE6NYla//aJgVU+KBGLmgeChguIWdX
- EVErxMapFUq0SPJx7E3EkCgm2MdAVkIjudsY2rXAlCcaSpmCaaMe1Ta3+4IE2bNQaCYb
- un6ieVa0NgL80NIF3mbrUjd0tnhsZXwi/VJTxt1nD4wH7KoHOsDb3uf7e94oWMvmLigN
- gj3A==
+ (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
+ id 1o4zsu-0002yG-Dz
+ for grub-devel@gnu.org; Sat, 25 Jun 2022 03:07:17 -0400
+Received: by mail-qv1-xf2a.google.com with SMTP id i17so7639877qvo.13
+ for <grub-devel@gnu.org>; Sat, 25 Jun 2022 00:07:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=message-id:date:mime-version:user-agent:subject:content-language:to
+ :cc:references:from:in-reply-to:content-transfer-encoding;
+ bh=V53HgPE9kqk6gjHivtIPMO6pd7+3LGmi7B6e6b4BBK8=;
+ b=TUm1XhiE7JeSRFebv640vgjpYmtUOkTnAHgfs+X7Nep6FB867GrmC1fkL3zGzHWo7Z
+ ROXgByBgwvj0QLOmKJEL6ulR3o8xCF/SaNx2fvmJhNy7rChmAtxLaPvJT/JOTEnVBFud
+ Zm4HSnPvMSY3+zBhOgz5bY9+SgRiwc48R4k1tB8CF9ZUa2YB9dP/5+g7N5S1D0MNB720
+ Ipf+f03ePDQu1i70UeKuWS1C0qaBtazDCWXw0P7gEJdkh4eHrOBm0mW6h/EJ4AyrWwsh
+ hPXufZymXJGpvck1t9BFLrO2C0b3XYDIzm+88WKkIV390MxW2hvmSKhAkHbD/yTNB1if
+ Thpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=5IxoVeXVoolXwPssrAznYumKsJzEH5NZBr1qeNwj0Iw=;
- b=bxoDIzhazD3HwhAxUT89E3B45W4A18R38SnRmg7nl98+YpDIcICdTt6bo+2PJauQbB
- YjYVYwyq3O26zPkrT+uhqvOHrd9QW3YavwjVzeyICEqoKK/wflkXK3Msq0DW1oToxt/W
- GJgV7Rpt1cEJIOJT3FUeD5e7+nXWsPHdbzEFKUt0C8QvANsA/eOAgiipvrF28GQ0x/ze
- TOpbmUI2qNYXTo3umhJeXONMzKIoaYqUQFmTTVszsdJ3uE8+G+lqNMgHoVpzCNs65Jtd
- MEWYmN7RPmGgOFgvexecDh0nPjqu7GUQhWf+gogmNdDyiuOZYT8edpi2WrAN51HodTRw
- go8w==
-X-Gm-Message-State: AJIora8F2sNckvwuZG0ia4UBkqezUWR4jL0X/SOrFxuTI1PNYESbjHSb
- Cxy/MsDlbJPjGnVBFTYYzU4f8HynFzQeUg==
-X-Google-Smtp-Source: AGRyM1sedH8TpN3E9oleiy0Hz1kMysNYUEm5HX8Q9n9GdH1DWwHWRIyfj3XFXrvhVhG2vqLdVW2kkA==
-X-Received: by 2002:a05:620a:2849:b0:6a6:5998:f743 with SMTP id
- h9-20020a05620a284900b006a65998f743mr1529223qkp.757.1656119516997; 
- Fri, 24 Jun 2022 18:11:56 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
+ :content-language:to:cc:references:from:in-reply-to
+ :content-transfer-encoding;
+ bh=V53HgPE9kqk6gjHivtIPMO6pd7+3LGmi7B6e6b4BBK8=;
+ b=7vL6YrraelvxxxOqYVsR/RXaYMxFoi7GjaiabYpA0G4RdC41FB0y+ZDoQD1cbRhjob
+ LfAbFwy9A06W7woNzm4hi6f5yi/NrOseY/fwmnp0dsNJGOxAzO6NFvjYod/2x2gwtgOH
+ quXR4uZqVzprOmzscLC8kWjEyNMsUlNROfD7IN9w7Px9DuwhlGu5XA2QRdpOemymozqa
+ TQ5OXtxd3QM01e536+nSqUG/LgrlLRJkXILMRhPK/MQ3EJ48G05csNYhZ0PvS3IwbrSv
+ cJzU81jIIWKFNy6pqMnxC8WZVG/i+/QkL/uFwm5wj+AP4KAX0SMTpskdPn+IQGNGQ8Yi
+ HK+w==
+X-Gm-Message-State: AJIora9exDkvS0Cnanlk7Pt5aEb8ecqOY2FKd48bUqeKec3PghjvlXKl
+ NGstYmRAGx9hE6HJR4y3Vm2FFbce/oM=
+X-Google-Smtp-Source: AGRyM1tz6qd3NEiWO/OjvtOjKms4rfUGk+E0xY7KEq96wwSqGrIZK12beiykQJ0D6bGawJLDHnuz1Q==
+X-Received: by 2002:a05:622a:1054:b0:306:3216:4f00 with SMTP id
+ f20-20020a05622a105400b0030632164f00mr2099357qte.109.1656140831129; 
+ Sat, 25 Jun 2022 00:07:11 -0700 (PDT)
+Received: from ?IPV6:2602:47:d930:400:9002:16b2:bdbf:6f2b?
+ ([2602:47:d930:400:9002:16b2:bdbf:6f2b])
  by smtp.gmail.com with ESMTPSA id
- l142-20020a37a294000000b006a780aa9fc4sm2891613qke.96.2022.06.24.18.11.56
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 24 Jun 2022 18:11:56 -0700 (PDT)
-Date: Fri, 24 Jun 2022 20:11:52 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Nicholas Vinson <nvinson234@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>, chris.coulson@canonical.com
+ az14-20020a05620a170e00b006a708baa069sm3579651qkb.101.2022.06.25.00.07.10
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sat, 25 Jun 2022 00:07:10 -0700 (PDT)
+Message-ID: <2bc8df34-431e-3b9f-469e-123ee8f71ad5@gmail.com>
+Date: Sat, 25 Jun 2022 03:07:09 -0400
+MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.9.1
 Subject: Re: [PATCH] configure.ac: warn if stack-protector not allowed
-Message-ID: <20220624201152.06c72a52@crass-HP-ZBook-15-G2>
-In-Reply-To: <8ccbc9dc-3327-f2ea-8309-17d88dce67c7@gmail.com>
+Content-Language: en-US
+To: development@efficientek.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>, chris.coulson@canonical.com
 References: <d700463b3350785961f55a4b4314e0e02549427e.1655244900.git.nvinson234@gmail.com>
  <20220624162850.ahxddr3hld6khxgx@tomti.i.net-space.pl>
  <8ccbc9dc-3327-f2ea-8309-17d88dce67c7@gmail.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+ <20220624201152.06c72a52@crass-HP-ZBook-15-G2>
+From: Nicholas Vinson <nvinson234@gmail.com>
+In-Reply-To: <20220624201152.06c72a52@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::734;
- envelope-from=development@efficientek.com; helo=mail-qk1-x734.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2a;
+ envelope-from=nvinson234@gmail.com; helo=mail-qv1-xf2a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -82,100 +87,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jun 2022 01:12:00 -0000
+X-List-Received-Date: Sat, 25 Jun 2022 07:07:18 -0000
 
-On Fri, 24 Jun 2022 14:12:44 -0400
-Nicholas Vinson <nvinson234@gmail.com> wrote:
+On 6/24/22 21:11, Glenn Washburn wrote:
+> On Fri, 24 Jun 2022 14:12:44 -0400
+> Nicholas Vinson <nvinson234@gmail.com> wrote:
+> 
+>> On 6/24/22 12:28, Daniel Kiper wrote:
+>>> Adding Chris...
+>>>
+>>> On Tue, Jun 14, 2022 at 06:19:00PM -0400, Nicholas Vinson wrote:
+>>>> Previous version of configure.ac would error out when
+>>>> --enable-stack-protector was given and a selected GRUB platform did not
+>>>> support the flag.  The new behavior is to warn that the flag is not
+>>>> supported and force disable it for that platform.
+>>>
+>>> Could you explain why do we need this change? I think it is safer to
+>>> fail in this case than warn.
+>>
+>> What happened is I tried to modify Gentoo's GRUB ebuild so it would
+>> unconditionally pass --enable-stack-protector to configure. However, the
+>> ebuild also has a GRUB_PLATFORMS variable which allows it to build for
+>> multiple GRUB platforms simultaneously for. For me the value of that
+>> variable is set to "pc efi-64". Therefore, when I tried to install GRUB
+>> the build would fail because the GRUB "pc" platform does not support
+>> --enable-stack-protector.
+>>
+>> This essentially means that for any wrapper script that has some
+>> variation of:
+>>
+>>       for p in SELECTED_GRUB_PLATFORMS; \
+>> 	do configure --enable-stack-protector \
+>> 	--with-platform${P} ... || die; \
+>>       done
+>>       make
+>>
+>> will fail to build if SELECTED_GRUB_PLATFORMS contains a platform that
+>> does not support SSP.
+>>
+>> Therefore, the only way to work-around this issue is to modify the above
+>> for-loop, so it conditionally passes '--enable-stack-protector' to
+>> configure.
+>>
+>> If I modify the above example to have the conditional list, its behavior
+>> is effectively the same as the change I'm proposing (sans warning
+>> message). However, it does mean that the list of SSP supported platforms
+>> is now in 2 places. One in the configure script and one in my
+>> hypothetical for-loop. Furthermore, if the second list is not properly
+>> maintained it could mistakenly disable SSP for a platform that later
+>> gained support for it.
+>>
+>> In this particular case, the safety of warn vs error is about the same
+>> and switching the statement to warn makes it easier to automate building
+>> multiple GRUB platforms while passing '--enable-stack-protector' to
+>> configure.
+> 
+> I've run across this issue too and support doing something about it for
+> the reasons listed here. I'm fine with the current implementation.
+> However, I think a better solution would be to have
+> '--enable-stack-protector=warn' issue a warning when it can not be
+> enabled and '--enable-stack-protector' or
+> '--enable-stack-protector=yes' be the current behavior.
+> 
+> Glenn
+> 
 
-> On 6/24/22 12:28, Daniel Kiper wrote:
-> > Adding Chris...
-> > 
-> > On Tue, Jun 14, 2022 at 06:19:00PM -0400, Nicholas Vinson wrote:
-> >> Previous version of configure.ac would error out when
-> >> --enable-stack-protector was given and a selected GRUB platform did not
-> >> support the flag.  The new behavior is to warn that the flag is not
-> >> supported and force disable it for that platform.
-> > 
-> > Could you explain why do we need this change? I think it is safer to
-> > fail in this case than warn.
-> 
-> What happened is I tried to modify Gentoo's GRUB ebuild so it would 
-> unconditionally pass --enable-stack-protector to configure. However, the 
-> ebuild also has a GRUB_PLATFORMS variable which allows it to build for 
-> multiple GRUB platforms simultaneously for. For me the value of that 
-> variable is set to "pc efi-64". Therefore, when I tried to install GRUB 
-> the build would fail because the GRUB "pc" platform does not support 
-> --enable-stack-protector.
-> 
-> This essentially means that for any wrapper script that has some 
-> variation of:
-> 
->      for p in SELECTED_GRUB_PLATFORMS; \
-> 	do configure --enable-stack-protector \
-> 	--with-platform${P} ... || die; \
->      done
->      make
-> 
-> will fail to build if SELECTED_GRUB_PLATFORMS contains a platform that 
-> does not support SSP.
-> 
-> Therefore, the only way to work-around this issue is to modify the above 
-> for-loop, so it conditionally passes '--enable-stack-protector' to 
-> configure.
-> 
-> If I modify the above example to have the conditional list, its behavior 
-> is effectively the same as the change I'm proposing (sans warning 
-> message). However, it does mean that the list of SSP supported platforms 
-> is now in 2 places. One in the configure script and one in my 
-> hypothetical for-loop. Furthermore, if the second list is not properly 
-> maintained it could mistakenly disable SSP for a platform that later 
-> gained support for it.
-> 
-> In this particular case, the safety of warn vs error is about the same 
-> and switching the statement to warn makes it easier to automate building 
-> multiple GRUB platforms while passing '--enable-stack-protector' to 
-> configure.
+Currently --enable-stack-protector accepts 'yes' and 'strong' as
+arguments, and is used to select between '-fstack-protector' and
+'-fstack-protector-strong'.
 
-I've run across this issue too and support doing something about it for
-the reasons listed here. I'm fine with the current implementation.
-However, I think a better solution would be to have
-'--enable-stack-protector=warn' issue a warning when it can not be
-enabled and '--enable-stack-protector' or
-'--enable-stack-protector=yes' be the current behavior.
+To keep that behavior and allow for the builder to choose between a
+warning and an error might require a new switch.
 
-Glenn
+Otherwise, I propose dropping -fstack-protector support and let
+--enable-stack-protector=[yes,warn] always enable
+-fstack-protector-strong.
 
-> 
-> Thanks,
-> Nicholas Vinson
-> 
-> > 
-> >> Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
-> >> ---
-> >>   configure.ac | 3 ++-
-> >>   1 file changed, 2 insertions(+), 1 deletion(-)
-> >>
-> >> diff --git a/configure.ac b/configure.ac
-> >> index 57fb70945..9bdc102b2 100644
-> >> --- a/configure.ac
-> >> +++ b/configure.ac
-> >> @@ -1349,7 +1349,8 @@ if test "x$enable_stack_protector" = xno; then
-> >>       TARGET_CFLAGS="$TARGET_CFLAGS -fno-stack-protector"
-> >>     fi
-> >>   elif test "x$platform" != xefi; then
-> >> -  AC_MSG_ERROR([--enable-stack-protector is only supported on EFI platforms])
-> >> +  AC_MSG_WARN([--enable-stack-protector is only supported on EFI platforms])
-> >> +  enable_stack_protector=no
-> >>   elif test "x$ssp_global_possible" != xyes; then
-> >>     AC_MSG_ERROR([--enable-stack-protector is not supported (compiler doesn't support -mstack-protector-guard=global)])
-> >>   else
-> >> --
-> >> 2.35.1
-> > 
-> > Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Thanks,
+Nicholas Vinson
+
+>>
+>> Thanks,
+>> Nicholas Vinson
+>>
+>>>
+>>>> Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
+>>>> ---
+>>>>    configure.ac | 3 ++-
+>>>>    1 file changed, 2 insertions(+), 1 deletion(-)
+>>>>
+>>>> diff --git a/configure.ac b/configure.ac
+>>>> index 57fb70945..9bdc102b2 100644
+>>>> --- a/configure.ac
+>>>> +++ b/configure.ac
+>>>> @@ -1349,7 +1349,8 @@ if test "x$enable_stack_protector" = xno; then
+>>>>        TARGET_CFLAGS="$TARGET_CFLAGS -fno-stack-protector"
+>>>>      fi
+>>>>    elif test "x$platform" != xefi; then
+>>>> -  AC_MSG_ERROR([--enable-stack-protector is only supported on EFI platforms])
+>>>> +  AC_MSG_WARN([--enable-stack-protector is only supported on EFI platforms])
+>>>> +  enable_stack_protector=no
+>>>>    elif test "x$ssp_global_possible" != xyes; then
+>>>>      AC_MSG_ERROR([--enable-stack-protector is not supported (compiler doesn't support -mstack-protector-guard=global)])
+>>>>    else
+>>>> --
+>>>> 2.35.1
+>>>
+>>> Daniel
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
 
