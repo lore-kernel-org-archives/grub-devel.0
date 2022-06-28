@@ -1,47 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o5qbQ-0008SD-NT
-	for mharc-grub-devel@gnu.org; Mon, 27 Jun 2022 11:24:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38350)
+	id 1o63Sg-0003pK-GQ
+	for mharc-grub-devel@gnu.org; Tue, 28 Jun 2022 01:08:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45364)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1o5qbP-0008S3-Bk
- for grub-devel@gnu.org; Mon, 27 Jun 2022 11:24:39 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:35871)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1o5qbL-00023k-3y
- for grub-devel@gnu.org; Mon, 27 Jun 2022 11:24:39 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35192 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2132374AbiF0PYT (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 27 Jun 2022 17:24:19 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Mon, 27 Jun 2022 17:24:15 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Nicholas Vinson <nvinson234@gmail.com>
-Cc: development@efficientek.com,
- The development of GNU GRUB <grub-devel@gnu.org>,
- chris.coulson@canonical.com
-Subject: Re: [PATCH] configure.ac: warn if stack-protector not allowed
-Message-ID: <20220627152415.6xosxvgri24mxneo@tomti.i.net-space.pl>
-References: <d700463b3350785961f55a4b4314e0e02549427e.1655244900.git.nvinson234@gmail.com>
- <20220624162850.ahxddr3hld6khxgx@tomti.i.net-space.pl>
- <8ccbc9dc-3327-f2ea-8309-17d88dce67c7@gmail.com>
- <20220624201152.06c72a52@crass-HP-ZBook-15-G2>
- <2bc8df34-431e-3b9f-469e-123ee8f71ad5@gmail.com>
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1o63SZ-0003kg-SE
+ for grub-devel@gnu.org; Tue, 28 Jun 2022 01:08:23 -0400
+Received: from mail-4323.proton.ch ([185.70.43.23]:60057)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1o63ST-0001sf-Pm
+ for grub-devel@gnu.org; Tue, 28 Jun 2022 01:08:21 -0400
+Date: Tue, 28 Jun 2022 05:07:43 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
+ s=protonmail; t=1656392872; x=1656652072;
+ bh=FoJ82FnR2ntvQLnh6Bl6lvLyqKIOWgN1AOWcT81cBeU=;
+ h=Date:To:From:Reply-To:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID;
+ b=P9fisq+TXH2i+4WHcNLoN8T/mxQGJtRvOmso+2hQQP4oY5ieSE7EczQYywMk/FaoM
+ /ABCU33x6ymC3jheQ2qAG9phCUOVunTb7HmNcq5F6mU92H9XJ4YP0uP/HvUuuiBFiq
+ +ZkBtfJbKpqbLbDyz9r7FExqHdRHJAvJgbgthukU2DjJg8qQC7qZ4It5oHuib1AWhS
+ cU0pP7geVctSh+3WAMpPaZKApG0n/Ia9vcEBpEmHBVFGhSXU14PAjRZzWNLS10qX/i
+ bEm9qBWxw/CQK2I+/slR4lu4Mp635xjBNISuiN1BEZmqGcPMegaB2Ec0GIiHH5fxtg
+ mG8s9QZ+qAGkQ==
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: Maxim Fomin <maxim@fomin.one>
+Reply-To: Maxim Fomin <maxim@fomin.one>
+Subject: Re: [PATCH v3 1/1] plainmount: Support plain encryption mode.
+Message-ID: <GYqdy8gJSSCnXIuLRpX9HQtQ6YQ8IXuKvHjfUa4HeQjCGgxU43MBowlYdsvz1QoHz64xjUyGiOab3Xpnm75U9gNoHcS3RG9kICkaQ6mDs-Y=@fomin.one>
+In-Reply-To: <20220626162028.4cec8a7a@crass-HP-ZBook-15-G2>
+References: <SoYjMzHStRHhg6kisVGaVuS2crh-D4eKOEv0hTJDMXqhCcYGbWeuYL6GdwEuCRbIQoIm-m-6ZCRv9j_KYJ205ly0h3W1Zx-MAvF0NmmgjUI=@fomin.one>
+ <20220624195541.1bf8fd17@crass-HP-ZBook-15-G2>
+ <f-FjdHBuLSYMIKzdca2JR7VzqFoH9G_KHPFSp79JXv1uMrvrXwTyMqjBdT1ojFdKgh961KOndbeF4HdMq7OwwH79EFnsLEf7usESC27oqZ4=@fomin.one>
+ <20220626162028.4cec8a7a@crass-HP-ZBook-15-G2>
+Feedback-ID: 10594471:user:proton
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2bc8df34-431e-3b9f-469e-123ee8f71ad5@gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.70.43.23; envelope-from=maxim@fomin.one;
+ helo=mail-4323.proton.ch
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -54,73 +57,163 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Jun 2022 15:24:39 -0000
+X-List-Received-Date: Tue, 28 Jun 2022 05:08:24 -0000
 
-On Sat, Jun 25, 2022 at 03:07:09AM -0400, Nicholas Vinson wrote:
-> On 6/24/22 21:11, Glenn Washburn wrote:
-> > On Fri, 24 Jun 2022 14:12:44 -0400
-> > Nicholas Vinson <nvinson234@gmail.com> wrote:
+------- Original Message -------
+On Sunday, June 26th, 2022 at 9:20 PM, Glenn Washburn <development@efficien=
+tek.com> wrote:
+>
+>
+> On Sun, 26 Jun 2022 13:37:07 +0000
+> Maxim Fomin maxim@fomin.one wrote:
+>
+> > ------- Original Message -------
+> > On Saturday, June 25th, 2022 at 12:55 AM, Glenn Washburn development@ef=
+ficientek.com wrote:
 > >
-> > > On 6/24/22 12:28, Daniel Kiper wrote:
-> > > > Adding Chris...
-> > > >
-> > > > On Tue, Jun 14, 2022 at 06:19:00PM -0400, Nicholas Vinson wrote:
-> > > > > Previous version of configure.ac would error out when
-> > > > > --enable-stack-protector was given and a selected GRUB platform did not
-> > > > > support the flag.  The new behavior is to warn that the flag is not
-> > > > > supported and force disable it for that platform.
-> > > >
-> > > > Could you explain why do we need this change? I think it is safer to
-> > > > fail in this case than warn.
+> > > Hmm, I wasn't suggesting this be added. I hope you didn't think I was
+> > > suggesting this. What I was suggesting was that the block list syntax
+> > > already supported in GRUB for device paths be used, not creating a ne=
+w
+> > > block list syntax just for this command. You shouldn't need to add an=
+y
+> > > new code for what I was suggesting.
 > > >
-> > > What happened is I tried to modify Gentoo's GRUB ebuild so it would
-> > > unconditionally pass --enable-stack-protector to configure. However, the
-> > > ebuild also has a GRUB_PLATFORMS variable which allows it to build for
-> > > multiple GRUB platforms simultaneously for. For me the value of that
-> > > variable is set to "pc efi-64". Therefore, when I tried to install GRUB
-> > > the build would fail because the GRUB "pc" platform does not support
-> > > --enable-stack-protector.
+> > > For instance, if you know that your plain mount volume is on device
+> > > (hd0) at offset 1M and have a keyfile at (hd1)/path/to/keyfile where
+> > > the key material is offset 35235 bytes into that file you would use:
 > > >
-> > > This essentially means that for any wrapper script that has some
-> > > variation of:
+> > > loopback cplain0 (hd0)2048+
+> > > plainmount -c ... -s ... -d (hd1)/path/to/keyfile -O 35235 (cplain0)
 > > >
-> > >       for p in SELECTED_GRUB_PLATFORMS; \
-> > > 	do configure --enable-stack-protector \
-> > > 	--with-platform${P} ... || die; \
-> > >       done
-> > >       make
+> > > If the keyfile data is on disk (hd1) at offset 16708 (16*1024 + 324),
+> > > then use:
 > > >
-> > > will fail to build if SELECTED_GRUB_PLATFORMS contains a platform that
-> > > does not support SSP.
+> > > plainmount -c ... -s ... -d (hd1)32+ -O 324 (cplain0)
 > > >
-> > > Therefore, the only way to work-around this issue is to modify the above
-> > > for-loop, so it conditionally passes '--enable-stack-protector' to
-> > > configure.
+> > > or
 > > >
-> > > If I modify the above example to have the conditional list, its behavior
-> > > is effectively the same as the change I'm proposing (sans warning
-> > > message). However, it does mean that the list of SSP supported platforms
-> > > is now in 2 places. One in the configure script and one in my
-> > > hypothetical for-loop. Furthermore, if the second list is not properly
-> > > maintained it could mistakenly disable SSP for a platform that later
-> > > gained support for it.
+> > > plainmount -c ... -s ... -d (hd1)+ -O 16708 (cplain0)
 > > >
-> > > In this particular case, the safety of warn vs error is about the same
-> > > and switching the statement to warn makes it easier to automate building
-> > > multiple GRUB platforms while passing '--enable-stack-protector' to
-> > > configure.
+> > > Here the '+' is needed after (hd1) to turn it into a file because -d
+> > > should only take a file. It would be nice to have (hd1) be treated as
+> > > (hd1)+ when used as a file, but that would be a different patch.
+> > >
+> > > The drawback to what I'm suggesting is that you can't do "-d
+> > > (hd1)16K+". This could be something interesting to add to GRUB
+> > > blocklist syntax, but as a separate patch.
+> > >
+> > > I believe there's also a confusion here on the usage of blocklist
+> > > syntax. Blocklist syntax is about specifying a range of blocks, not a=
+n
+> > > offset or specific block number. So for instance, "(hd1)+16" means
+> > > blocks 0-15, a total of 8K bytes, so bytes past 8K are unreadable. On
+> > > the other hand, "(hd1)16+" means blocks 16 to end of device. I think =
+the
+> > > latter is what you want.
 > >
-> > I've run across this issue too and support doing something about it for
-> > the reasons listed here. I'm fine with the current implementation.
-> > However, I think a better solution would be to have
-> > '--enable-stack-protector=warn' issue a warning when it can not be
-> > enabled and '--enable-stack-protector' or
-> > '--enable-stack-protector=yes' be the current behavior.
+> > ...
+> >
+> > > > +/ Read keyfile as a disk segment */
+> > > > +static grub_err_t
+> > > > +plainmount_configure_keydisk (grub_cryptodisk_t dev, char *keyfile=
+, grub_uint8_t *key_data,
+> > > > + grub_size_t key_size, grub_size_t keyfile_offset)
+> > >
+> > > I don't think this function should exist either. Using GRUB's already
+> > > existing blocklist syntax (see example above) and with -O for
+> > > specifying keyfile offset, we don't need this.
+> >
+> > ...
+> >
+> > > > + / Configure keyfile/keydisk/password */
+> > > > + if (cargs.keyfile)
+> > > > + if (cargs.keyfile[0] =3D=3D '/' ||
+> > > > + (grub_strchr (cargs.keyfile, ')') < grub_strrchr(cargs.keyfile,'/=
+')))
+> > > > + err =3D plainmount_configure_keyfile (dev, cargs.keyfile, cargs.k=
+ey_data,
+> > > > + cargs.key_size, cargs.keyfile_offset);
+> > > > + else
+> > > > + err =3D plainmount_configure_keydisk (dev, cargs.keyfile, cargs.k=
+ey_data,
+> > > > + cargs.key_size, cargs.keyfile_offset);
+> > >
+> > > We shouldn't support sending a device as a keyfile and only support
+> > > files. As noted above, if the keyfile data is only accessibly via som=
+e
+> > > blocks on a disk device, then use the builtin blocklist syntax
+> > > potentially with the -O keyfile offset.
+> > >
+> > > Glenn
+> >
+> > I don't quite understand this. Irrespective of how device argument is s=
+ent (and syntax used),
+> > processing device blocks in 'configure_keyfile()' differes from process=
+ing a file. I tested
+>
+>
+> This isn't making sense to me. The function
+> plainmount_configure_keyfile(), which I presume you are referring to
+> above, uses grub_file_open(), so it expects a file-type argument (which
+> is a (dev)/path/to/file path or (dev)N+M blocklist). How does this
+> differ from processing a file?
 
-If Chris do not object I am OK with this (please CC Chris when you sent v2).
-However, please add an explanation to the commit message why this patch is
-needed. I think you can copy more or less text from your first reply in
-the thread.
+I wanted to say 'configure_keydisk' instead of 'configure_keyfile'. But the=
+ comment below shows
+you understood my point.
 
-Daniel
+> > grub_file_open() on a loopback device and it does not work. It makes se=
+nse, because neither
+> > '(hdx,gpty)NNN+' nor a loopback node on top of it is a file. So, I thin=
+k that supporting
+>
+>
+> Yes, grub_file_open() does not open raw devices (although I think it
+> should). However, you also seem to say that '(hdx,gpty)NNN+' is not a
+> file, which I take to mean that it can not be opened by
+> grub_file_open(). But look at the source for grub_file_open() in
+> grub-core/kern/file.c (search for the comment with the word
+> "blocklist"). There you will find that grub_file_open does open
+> blocklists, so blocklists can be used where file paths are used.
+
+After rechecking this issue it seems 'grub_file_open()' indeed supports blo=
+cklist syntax.
+
+> > blocks on disk requires some additional code in 'configure_keyfile()'. =
+Perhaps you mean moving
+> > 'configure_keydisk()' code inside 'plainmount_configure_keyfile()' and =
+removing it definition?
+>
+>
+> Nope, I'm saying to get rid of plainmount_configure_keydisk()
+> completely. I haven't precisely tested this case, so I'm not 100%
+> certain of the above, but I'm over 90% certain that its true.
+>
+> For instance, note that the cat command uses grub_file_open() and the
+> following works: cat (dev)+1.
+
+I will completely remove 'configure_keydisk' as it is not necessary.
+
+One more point - are you sure the '-O' option mentioned in the previous ema=
+il is really needed if
+the keyfile offset can be specified with the blocklist syntax? It looks str=
+ange not to have '-o' option for
+encrypted device (relying on loopback file with blocklist syntax) but havin=
+g '-O' option for keyfile offset
+(which can be specified with blocklist syntax too - in this case even witho=
+ut loopback).
+
+Also, I am thinking whether it will be easier from the user perspective to =
+support blocklist syntax (without
+loopback) for device argument too - having the same syntax for device and o=
+ffset arguments is more clear.
+However, it will works only if 'grub_file_t' provides interface to 'grub_di=
+sk_t' object which is needed for
+cryptodisk to read encrypted data. I didn't look at it, but if it works, th=
+e command syntax can be simplified
+to blocklist syntax for both device and offset argument.
+
+Best regards,
+Maxim Fomin
 
