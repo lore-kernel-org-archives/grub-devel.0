@@ -1,72 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o70A2-0001t5-0P
-	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2022 15:49:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56840)
+	id 1o71Ni-0001fp-Qw
+	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2022 17:07:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45614)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o709w-0001o7-Qs
- for grub-devel@gnu.org; Thu, 30 Jun 2022 15:49:06 -0400
-Received: from mail-qk1-x731.google.com ([2607:f8b0:4864:20::731]:34765)
+ id 1o71Ng-0001ff-WC
+ for grub-devel@gnu.org; Thu, 30 Jun 2022 17:07:21 -0400
+Received: from mail-qv1-xf34.google.com ([2607:f8b0:4864:20::f34]:37548)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1o709q-0007Ns-V3
- for grub-devel@gnu.org; Thu, 30 Jun 2022 15:49:02 -0400
-Received: by mail-qk1-x731.google.com with SMTP id k20so40434qkj.1
- for <grub-devel@gnu.org>; Thu, 30 Jun 2022 12:48:58 -0700 (PDT)
+ id 1o71Ne-0008Sa-H7
+ for grub-devel@gnu.org; Thu, 30 Jun 2022 17:07:20 -0400
+Received: by mail-qv1-xf34.google.com with SMTP id u7so1131813qvm.4
+ for <grub-devel@gnu.org>; Thu, 30 Jun 2022 14:07:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=oWgzAjGGmwwMJ7kYLB5o5jYjKnuPAvum9Lge9adhCn8=;
- b=N3KTkLuf+Ex5mlpfsUzcsHMQNXqpWSkhHlgDKyTPqTFqgtqwCad8wrXJp0v6bVvuNw
- zBhii5xSQ5KDc4Zlwb8+o+XU6uaSzqapCwiGmLaMvJQIes/0wRegK5gFGv9tu2zMvOkW
- 0yldp/vRJZ3+YAuRi+lXHX14KEnlXwliV+EKLzXd1F5j2TjLAoptyJTvfK6bGoznbQK0
- IZ9QOIivAohtUKTnSkhfY6COv8+qVSwJMGQH2sp+Hw4uWeEy+U2s0E5Fg1lTsxl9TD8f
- J9BPd1oSa7m7J0alqakS1nMmPnsCbRBWzbHlTVEZ3eEg5MHfnIAWj0nUJ/q9tEh8YWAM
- 3wPA==
+ bh=jNjK2Sasvsd8DMZYEra0Ii0kPhLInEozM8SPsA6GAz0=;
+ b=EMzk+c8+bxW+fSSHIwosTWypa9i1+xeFAwznVD948WKNIyFP/PEP2e8UCGyLd/8bpD
+ RJ2xKE9/Hq90AjGlo/FaN2i/PK2Z7ECOAHhVkhQuCwYNlgwDLXrw+iq9wXJK0kStQjEt
+ PPgVQhHRIC0Pow0WSQ6msyJfLYwLWPlca/1kRiTKl+7h5hWEUr8mUmEAr12ZVerM2YL0
+ sOPPDFDk//MWgvxqPXfMmvhXmOF/Bpi6LZTNzYmPpBS2M5ToIVww88itle4w8sgF51IX
+ jwFuMMwktfXlg1ls5aC8vfUgPBX86dj5KJ1KuO6y4TV+wqcsEKA+6hXVoP96FIKNzMoE
+ 0AMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=oWgzAjGGmwwMJ7kYLB5o5jYjKnuPAvum9Lge9adhCn8=;
- b=mUisKXAPetBj8eeo6DRAfSPJiKfFoRDWkQKQ4ml+GgJ6S7HvEdw8KJzB/Jet64P5X4
- xgUWhBefF2h1dYa/UGRlpeHGKzDn73SjNktxeQUuJCmnXsAnLu/cJ3W5BA23/j/U8q43
- IZ/vWB3woSRpXfuTWYyf/OpXVoW1ogH7Qg+7iXGsjrWLClKbNEjvkGCNb1dGvN4Klmfm
- wgT1LW1D52l4auFAzmsSrT1KLmIMtOZftSRK/tGdSvIJDY043bzh7nY8BYdJvb42Bquq
- wCXTK4JWZDqkYgMiN61XmTyoh2wNn31Ujx4pSpiCgdOvHzYRYE6/86wN6YzKFW42xvZ1
- FEgA==
-X-Gm-Message-State: AJIora+6Q8hlrTTm6clhYejWH7ZnHWqFnmyM+1qpnX2BEHyQaoT4pBjz
- Ogl5/nYVRw8M+P2dQJlHOzGNdGWUUW6Atg==
-X-Google-Smtp-Source: AGRyM1uLZqHXfDG17qEsACDTX3kxxR6bE3zLg0Lt1TwnFDhvxhVwqeDv1OUDtRRkLXVOC+zz1r9slA==
-X-Received: by 2002:a05:620a:13b4:b0:6b1:17a5:a489 with SMTP id
- m20-20020a05620a13b400b006b117a5a489mr7716969qki.144.1656618537365; 
- Thu, 30 Jun 2022 12:48:57 -0700 (PDT)
+ bh=jNjK2Sasvsd8DMZYEra0Ii0kPhLInEozM8SPsA6GAz0=;
+ b=c5ok4MJX5p+sGBLHN/RypMwudrKYmKuokoI/U4sr7ywvm6DL+nBlvqZb6LJTA3JWT6
+ wcwPsgbvTK+Xy2+EmoQO9EGQUqYa7GtBcKu8gOKaKb7a2FeVDAlAdQvUhgyM4ilzbEcb
+ E2VtHS1UcCrkM8W8/8p1vyDO13yko3t8qVs1qMIqDDAP3w1PI5TWr2i/tuTRlQBVI0oZ
+ /sT0NiK/ydshJlbHm0oB3vzXeeGd8Uog+74U+EnU/3zHnmilcyFJPhj7YguploFQ/TiY
+ 86UU/vKjk7Ow0v1Fv7j5RACiKFWq4dKMZKnnBi//lFXIuk1LZ2G4LaHl7cIT8Np/+dx0
+ Wh9A==
+X-Gm-Message-State: AJIora/J1tWItCYj79rgL8b0W+6sD0t0js57rokNTKHAcZuQ+IqDC5qp
+ eexGYR8anpPO2NrFA5Xw+GzeipxGRHI8lQ==
+X-Google-Smtp-Source: AGRyM1slPmRMGu7XHRNbjtYg1lWmbA0UPjpa4WagmcjPWP6nLpKg4h1OU5RsWiVjF9F4mebqkbv9ww==
+X-Received: by 2002:ad4:4ea9:0:b0:471:c3cf:149c with SMTP id
+ ed9-20020ad44ea9000000b00471c3cf149cmr13419739qvb.84.1656623237005; 
+ Thu, 30 Jun 2022 14:07:17 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- t16-20020a37aa10000000b006a760640118sm16151657qke.27.2022.06.30.12.48.56
+ ay37-20020a05620a17a500b006af0d99c7fesm5341025qkb.132.2022.06.30.14.07.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 30 Jun 2022 12:48:57 -0700 (PDT)
-Date: Thu, 30 Jun 2022 14:43:10 -0500
+ Thu, 30 Jun 2022 14:07:16 -0700 (PDT)
+Date: Thu, 30 Jun 2022 16:04:49 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Maxim Fomin <maxim@fomin.one>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v3 1/1] plainmount: Support plain encryption mode.
-Message-ID: <20220630144310.1e6dae97@crass-HP-ZBook-15-G2>
-In-Reply-To: <UzzHUUiI2hxz4naLKBn7ew1OTbB3nMFEkkPlRM_OmO5LqR5tVspEVyFusBO7NcD64gPKPIn2CJPJrFqmyoP5mhmKvtrnYSx04ZoNRZyZppk=@fomin.one>
-References: <SoYjMzHStRHhg6kisVGaVuS2crh-D4eKOEv0hTJDMXqhCcYGbWeuYL6GdwEuCRbIQoIm-m-6ZCRv9j_KYJ205ly0h3W1Zx-MAvF0NmmgjUI=@fomin.one>
- <20220624195541.1bf8fd17@crass-HP-ZBook-15-G2>
- <f-FjdHBuLSYMIKzdca2JR7VzqFoH9G_KHPFSp79JXv1uMrvrXwTyMqjBdT1ojFdKgh961KOndbeF4HdMq7OwwH79EFnsLEf7usESC27oqZ4=@fomin.one>
- <20220626162028.4cec8a7a@crass-HP-ZBook-15-G2>
- <GYqdy8gJSSCnXIuLRpX9HQtQ6YQ8IXuKvHjfUa4HeQjCGgxU43MBowlYdsvz1QoHz64xjUyGiOab3Xpnm75U9gNoHcS3RG9kICkaQ6mDs-Y=@fomin.one>
- <20220628124613.21eba3cb@crass-HP-ZBook-15-G2>
- <UzzHUUiI2hxz4naLKBn7ew1OTbB3nMFEkkPlRM_OmO5LqR5tVspEVyFusBO7NcD64gPKPIn2CJPJrFqmyoP5mhmKvtrnYSx04ZoNRZyZppk=@fomin.one>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Xiaotian Wu <wuxiaotian@loongson.cn>, The development of GNU GRUB
+ <grub-devel@gnu.org>, WANG Xuerui <git@xen0n.name>
+Subject: Re: GRUB 2.12 release, etc.
+Message-ID: <20220630160449.66c23ac4@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220630131213.tsubekvxwcgu2zzh@tomti.i.net-space.pl>
+References: <20220610172058.6qqt4mkgktg5zlan@tomti.i.net-space.pl>
+ <8de55d6a-3c1a-e803-b1b7-cf17c89607f4@loongson.cn>
+ <20220614113047.2a024bce@crass-HP-ZBook-15-G2>
+ <20220630131213.tsubekvxwcgu2zzh@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::731;
- envelope-from=development@efficientek.com; helo=mail-qk1-x731.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f34;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf34.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -85,90 +83,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jun 2022 19:49:06 -0000
+X-List-Received-Date: Thu, 30 Jun 2022 21:07:21 -0000
 
-On Tue, 28 Jun 2022 21:07:47 +0000
-Maxim Fomin <maxim@fomin.one> wrote:
+On Thu, 30 Jun 2022 15:12:13 +0200
+Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-> ------- Original Message -------
-> On Tuesday, June 28th, 2022 at 5:46 PM, Glenn Washburn <development@efficientek.com> wrote:
-> > The reason that we need '-O', or keyfile offset, is because block
-> > syntax is for specifying block ranges, not byte ranges. Blocks are
-> > sized in the native GRUB block size, which is 512 bytes. If we do not
-> > have '-O', then keyfile data must be aligned on 512-byte boundaries,
-> > which I think is an unreasonable restriction.
-> 
-> Agreed.
-> 
-> > On the other hand, I don't think that a '-o' option is needed because
-> > restricting plainmount encrypted data to be 512-byte aligned seems a
-> > reasonable restriction. If the data is not 512-byte aligned, I suspect
-> > you're going to get poorer read/write performance. This is maybe not a
-> > problem for small plainmounts that may contain key material for
-> > unlocking other volumes. So I'm open to this being a desirable feature,
-> > and not dead-set against it.
+> On Tue, Jun 14, 2022 at 11:30:47AM -0500, Glenn Washburn wrote:
+> > On Tue, 14 Jun 2022 17:48:39 +0800
+> > Xiaotian Wu <wuxiaotian@loongson.cn> wrote:
 > >
-> > It would be interesting to verify that cryptsetup cannot create a
-> > LUKS1/LUKS2 volume where the data offset is not 512-byte aligned. I
-> > think this is true, but the LUKS2 standard has the offset in bytes, so
-> > its technically possible. If cryptsetup can create a volume where the
-> > encrypted data is not 512-aligned, then there's a good case for adding
-> > '-o'.
+> > > Hi Daniel.
+> > >
+> > > Thank you for your release plan.
+> > >
+> > > I would like to ask, can GRUB-2.12 add a new LoongArch architecture support?
+> > >
+> > > LoongArch is a RISC instruction set from China. Currently, Linux-5.19
+> > > adds LoongArch CPU support and will support complete EFIStub in version
+> > > 5.20.
+> > >
+> > > On GRUB, including 2 patch sets:
+> > >
+> > > 1. Add the basic support of LoongArch so that GRUB can run on the
+> > > LoongArch machine. See
+> > > https://github.com/loongarch64/grub/tree/dev/patchwork/base
+> > >
+> > > 2. Add the loader for kernel, but it depends on a series of patch of
+> > > Loadfile2. See https://github.com/loongarch64/grub/tree/dev/patchwork/efi
+> > >
+> > > These patchs are already available, and tested on CLFS and Archlinux for
+> > > LoongArch.
+> > >
+> > > If we plan to support LoongArch in GRUB-2.12, I will update these patchs
+> > > and release the 4th version of the patch for review.
+> >
+> > I think it would be great to have LoongArch in GRUB. It should be a hard
+> > requirement that support for the architecture be added for the make
+> > check tests. This will require that QEMU have support for LoongArch. It
+> > looks like the current release of QEMU does not have support for
+> > LoongArch, but there is a patch series[1] which adds it. I presume that
 > 
-> cryptsetup supports only 512 byte block alignment for LUKS1 and 512-4096 alignment for LUKS2. Its offset parameter is specified in terms of the number of 512 byte blocks.
+> What is the status of this patch series right now? If it is in or close
+> by I would ask for at least minimal tests for the LoongArch support in
+> the GRUB.
 
-The LUKS1 payload offset is in 512-byte sectors. However, the LUKS2
-segment offset is in _bytes_[1]. So my point still stands.
-
-[1]
-https://fossies.org/linux/cryptsetup/docs/on-disk-format-luks2.pdf#subsection.3.3
-
-> > > Also, I am thinking whether it will be easier from the user perspective to support blocklist syntax (without
-> > > loopback) for device argument too - having the same syntax for device and offset arguments is more clear.
-> >
-> >
-> > Do you mean "file argument" instead of "device argument" here? Because
-> > devices already support blocklist syntax.
-> >
-> > > However, it will works only if 'grub_file_t' provides interface to 'grub_disk_t' object which is needed for
-> > > cryptodisk to read encrypted data. I didn't look at it, but if it works, the command syntax can be simplified
-> > > to blocklist syntax for both device and offset argument.
-> >
-> >
-> > I'm not sure I'm understanding this. Can you give some examples of what
-> > the new command syntax that you're thinking of might look like? How
-> > would blocklist syntax be used for the offset argument? That sounds
-> > like it could be confusing.
-> >
-> > Glenn
-> >
-> 
-> I was not saying about some new syntax for some device offset argument.
-> I am speaking about this:
-> 
-> loopback node (hd0,gpt2)2048+
-> plainmount node            -c aes-xts-plain64 -h sha512 // works
-> plainmount (hd0,gpt2)2048+ -c aes-xts-plain64 -h sha512 // currently - no
-> 
-> Currently the second command does not work without loopback, I am thinking about removing this limitation in plainmount.
-
-Ahh, yes, that does not work. Instead of removing this limitation for
-plainmount, I think it would be better to remove this limitation for
-all instances where devices are given to commands. Basically allow
-grub_device_open to open blocklist syntax. Without much research, I
-think this would entail adding an offset grub_disk_t and refactoring
-grub_fs_blocklist_open() to use a common function that does the block
-list parsing and that can then be reused in grub_disk_open(). I do not
-really like the idea of having this as a special case for plainmount.
+After more investigation, it looks like that patch series is dead. I
+think WANG Xuerui should be able to confirm this and tell us the
+roadmap looks like for QEMU system support. The latest series that
+looks to add support to QEMU (and appears to be on the verge of getting
+merged) looks like its only linux-user emulation, not full system
+emulation[1], which we need. Looking again at the originally mentioned
+patch series[2], I'm seeing now that that series was for adding support
+for emulating various architectures on LoongArch, not visa-versa. So
+maybe full-system emulation is still far off, but I'd like confirmation
+from WANG Xuerui or Xiaotian Wu.
 
 Glenn
 
+[1]
+https://patchew.org/QEMU/20220624031049.1716097-1-gaosong@loongson.cn/
+[2] https://patchew.org/QEMU/20210920080451.408655-1-git@xen0n.name/
+
+> > will get accepted at some point. I'd suggest the tests be made assuming
+> > that (or some other patch LoongArch patch series) will get accepted.
+> > The INSTALL file can be updated to indicate that QEMU > 7 is required,
+> > or something like that. Also, if there's any special build requirements
+> > those should also be noted in the INSTALL file and docs/grub*.texi
+> > should be updated for the new arch. For example, what's the minimum GCC
+> > version needed to compile?
 > 
-> Best regards,
-> Maxim Fomin
+> Yeah, that would be nice if INSTALL file is updated too.
 > 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> Daniel
 
