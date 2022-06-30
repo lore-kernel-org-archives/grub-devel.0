@@ -1,43 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o6uGJ-0002I0-0w
-	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2022 09:31:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44326)
+	id 1o6uxC-0007BG-MO
+	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2022 10:15:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33282)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1o6uGH-0002EL-JH
- for grub-devel@gnu.org; Thu, 30 Jun 2022 09:31:13 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:45530)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1o6uGG-0007qY-3i
- for grub-devel@gnu.org; Thu, 30 Jun 2022 09:31:13 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59252 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2149195AbiF3NZu (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 30 Jun 2022 15:25:50 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 30 Jun 2022 15:25:42 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Erwan Velu <erwanaliasr1@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: GRUB 2.12 release, etc.
-Message-ID: <20220630132542.polrpvzy4ejvwzwp@tomti.i.net-space.pl>
-References: <20220610172058.6qqt4mkgktg5zlan@tomti.i.net-space.pl>
- <CAL2Jzuxc=2vE6sKcbeEBquxxc7erQ6K2OX1P=+DdC3zR59XcXQ@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1o6uxA-00079x-MV
+ for grub-devel@gnu.org; Thu, 30 Jun 2022 10:15:33 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:48981)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1o6ux8-0004Y5-1H
+ for grub-devel@gnu.org; Thu, 30 Jun 2022 10:15:32 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.95) with esmtps (TLS1.3)
+ tls TLS_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1o6uwl-00098p-PJ; Thu, 30 Jun 2022 16:15:07 +0200
+Received: from p57bd9477.dip0.t-ipconnect.de ([87.189.148.119]
+ helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.95)
+ with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1o6uwl-000YGF-J5; Thu, 30 Jun 2022 16:15:07 +0200
+Message-ID: <5ad7365b-04c5-b760-b895-8de87ca1623f@physik.fu-berlin.de>
+Date: Thu, 30 Jun 2022 16:15:07 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAL2Jzuxc=2vE6sKcbeEBquxxc7erQ6K2OX1P=+DdC3zR59XcXQ@mail.gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.10.0
+Subject: Re: GRUB 2.12 release, etc.
+Content-Language: en-US
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Cc: WANG Xuerui <git@xen0n.name>, Rui Wang <wangrui@loongson.cn>
+References: <8de55d6a-3c1a-e803-b1b7-cf17c89607f4@loongson.cn>
+ <83EE171B-6B86-4EB7-BB9F-9291F46AA16E@physik.fu-berlin.de>
+ <20220630131549.jhbmterfe2ygup7s@tomti.i.net-space.pl>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+In-Reply-To: <20220630131549.jhbmterfe2ygup7s@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 87.189.148.119
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -50,31 +61,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jun 2022 13:31:13 -0000
+X-List-Received-Date: Thu, 30 Jun 2022 14:15:33 -0000
 
-Hey,
+Hi!
 
-On Wed, Jun 15, 2022 at 01:38:40PM +0200, Erwan Velu wrote:
-> Le ven. 10 juin 2022 à 19:21, Daniel Kiper <daniel.kiper@oracle.com> a écrit :
->      Hi,
->
->      {...}
->      I am not going to release any of earlier released versions with
->      recent
->      security fixes on top of them. Though if somebody wants to step up
->      and
->      prepare them I am happy to create relevant branch in the GRUB git
->      repository.
->
-> Daniel,
-> Can you list the tasks and time required to perform such point release for Grub
-> ?
+On 6/30/22 15:15, Daniel Kiper wrote:
+> On Tue, Jun 14, 2022 at 07:01:23PM +0200, John Paul Adrian Glaubitz wrote:
+>> Hello!
+>>
+>>      On Jun 14, 2022, at 11:52 AM, Xiaotian Wu <wuxiaotian@loongson.cn>
+>>      wrote:
+>>
+>>      I would like to ask, can GRUB-2.12 add a new LoongArch architecture
+>>      support?
+>>
+>> It would also be great if the patches that add support for 64-bit MIPS EFI
+>> could be added as well.
+> 
+> Did anybody post them on the grub-devel? I do not think so. Any volunteers?
 
-Just prepare patches which should be added on top of 2.06, bump the
-version to 2.06.1 and send a bundle for review to the grub-devel. When
-everybody is OK with it I will create new branch, tag and do release as
-usual. Please do not expect I will do extensive testing except usual
-build tests.
+According to the people I talked to at Loongson, these patches were written by
+Rui Wang <wangrui@loongson.cn> (CC'ed).
 
-Daniel
+Rui, do you think you can post them on the grub-devel mailing list?
+
+>> See: https://github.com/AOSC-Dev/grub-loongson3
+>>
+>> I have hardware available for testing these.
+> 
+> Good to now!
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer
+`. `'   Physicist
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+
 
