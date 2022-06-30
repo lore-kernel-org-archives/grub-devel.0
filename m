@@ -1,66 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o6wAR-0003a1-U1
-	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2022 11:33:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54690)
+	id 1o6wfp-0005Wp-8D
+	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2022 12:05:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34632)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1o6wAQ-0003Zq-Es
- for grub-devel@gnu.org; Thu, 30 Jun 2022 11:33:18 -0400
-Received: from dfw.source.kernel.org ([139.178.84.217]:59540)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1o6wAO-0008CT-Gb
- for grub-devel@gnu.org; Thu, 30 Jun 2022 11:33:18 -0400
-Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 699D3615B5
- for <grub-devel@gnu.org>; Thu, 30 Jun 2022 15:33:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD525C341CD
- for <grub-devel@gnu.org>; Thu, 30 Jun 2022 15:33:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1656603192;
- bh=Js7uMRBSjZUpRwwXhNcMmXoDGE+ZmcveJMgIRU12Q6A=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=FHBgqUwYs5I6hz6LPFUHO7Uoc9v7IvuSRYkZBy1r4wyYWWEeeDxNpXLvwuegyGmcl
- ogX9JFO2qQPuBjxRw3DnyUPk400cXbKlcYq/KhQdD7tIl3FhwD9gFgxaWPlyjeQa54
- rao1jYsBr5n+3R+RlIKFtXi8Ys/sr3st+wp5COqvBPZTudnOTJKQUxXnAvalPesBU3
- Ll62ScjgqwCCaxEEjSH5Y7tsQUPZHtt3sPy3Euvssx4DoaSrSY4YNnP5FjlRkcJYyo
- UogsYU1U2zSg3I4KorFLEiRQRsZzbcb5W6/1DY1y2fGZYG/m198rtuQ8TQN+pbxKs1
- nsXcChVN0D5DQ==
-Received: by mail-oa1-f45.google.com with SMTP id
- 586e51a60fabf-fb6b4da1dfso26291625fac.4
- for <grub-devel@gnu.org>; Thu, 30 Jun 2022 08:33:12 -0700 (PDT)
-X-Gm-Message-State: AJIora8/YVNtjuJKa1PyoKjOUUwfUuCpnMOr5NFqxTGdqziXX8QD/jg5
- ZBqiTaUxyFiTXz2NExyq0hvacl2OsR5ce1SWyrA=
-X-Google-Smtp-Source: AGRyM1t2CV1GDzYg3xeeag6VAd/lWn0drf2pHadKMPGH/JXLOSVv6ZpnHUZhUDtYkWTlscvXQz+A1ZwNu8quWA09gZ8=
-X-Received: by 2002:a05:6870:e98b:b0:fe:219a:2449 with SMTP id
- r11-20020a056870e98b00b000fe219a2449mr6383406oao.228.1656603191943; Thu, 30
- Jun 2022 08:33:11 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1o6wfU-0005QM-52
+ for grub-devel@gnu.org; Thu, 30 Jun 2022 12:05:32 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:45894)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1o6wfQ-0000Qj-QW
+ for grub-devel@gnu.org; Thu, 30 Jun 2022 12:05:22 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:59976 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2088319AbiF3QFP (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 30 Jun 2022 18:05:15 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 30 Jun 2022 18:05:12 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Glenn Washburn <development@efficientek.com>
+Subject: Re: [PATCH v4 2/2] luks2: Fix decoding of digests and salts with
+ escaped chars
+Message-ID: <20220630160512.7rjbtccuxrnzgodv@tomti.i.net-space.pl>
+References: <cover.1654493022.git.ps@pks.im>
+ <84370adbaf018be5f3a0b34acef783f78e3500bb.1654493022.git.ps@pks.im>
 MIME-Version: 1.0
-References: <20220610172058.6qqt4mkgktg5zlan@tomti.i.net-space.pl>
- <8de55d6a-3c1a-e803-b1b7-cf17c89607f4@loongson.cn>
- <20220630130018.hrlw3zzijfxda7ks@tomti.i.net-space.pl>
-In-Reply-To: <20220630130018.hrlw3zzijfxda7ks@tomti.i.net-space.pl>
-From: Ard Biesheuvel <ardb@kernel.org>
-Date: Thu, 30 Jun 2022 17:32:58 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXGRSVcCR5wKPky=Tw7nEh65g6JsxJmUU=0s+URgdrgFAA@mail.gmail.com>
-Message-ID: <CAMj1kXGRSVcCR5wKPky=Tw7nEh65g6JsxJmUU=0s+URgdrgFAA@mail.gmail.com>
-Subject: Re: GRUB 2.12 release, etc.
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Xiaotian Wu <wuxiaotian@loongson.cn>, 
- The development of GNU GRUB <grub-devel@gnu.org>, WANG Xuerui <git@xen0n.name>,
- Nikita Ermakov <arei@altlinux.org>, 
- Atish Patra <atish.patra@wdc.com>, Leif Lindholm <leif@nuviainc.com>,
- tekkamanninja@gmail.com, Heinrich Schuchardt <xypron.glpk@gmx.de>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
- helo=dfw.source.kernel.org
-X-Spam_score_int: -71
-X-Spam_score: -7.2
-X-Spam_bar: -------
-X-Spam_report: (-7.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <84370adbaf018be5f3a0b34acef783f78e3500bb.1654493022.git.ps@pks.im>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -73,57 +50,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jun 2022 15:33:18 -0000
+X-List-Received-Date: Thu, 30 Jun 2022 16:05:34 -0000
 
-On Thu, 30 Jun 2022 at 15:01, Daniel Kiper <daniel.kiper@oracle.com> wrote:
+On Mon, Jun 06, 2022 at 07:29:00AM +0200, Patrick Steinhardt wrote:
+> It was reported in the #grub IRC channel on Libera that decryption of
+> LUKS2 partitions fails with errors about invalid digests and/or salts.
+> In all of these cases, what failed was decoding the Base64
+> representation of these, where the encoded data contained invalid
+> characters.
 >
-> Hi,
+> As it turns out, the root cause is that json-c, which is used by
+> cryptsetup to read and write the JSON header, will escape some
+> characters by prepending a backslash when writing JSON strings by
+> default. Most importantly, json-c also escapes the forward slash, which
+> is part of the Base64 alphabet. Because GRUB doesn't know to unescape
+> such characters, decoding this string will rightfully fail.
 >
-> Adding Ard, Atish, Fu, Heinrich, Leif and Nikita...
+> Interestingly, this issue has until now only been reported by users of
+> Ubuntu 18.04. And a bit of digging in fact reveals that cryptsetup has
+> changed the logic in a054206d (Suppress useless slash escaping in json
+> lib, 2018-04-20), which has been released with cryptsetup v2.0.3. Ubuntu
+> 18.04 is still shipping with cryptsetup v2.0.2 though, which explains
+> why this is not a more frequent issue.
 >
-> On Tue, Jun 14, 2022 at 05:48:39PM +0800, Xiaotian Wu wrote:
-> > Hi Daniel.
-> >
-> > Thank you for your release plan.
-> >
-> > I would like to ask, can GRUB-2.12 add a new LoongArch architecture support?
+> Fix the issue by using our new `grub_json_unescape ()` helper function
+> that handles unescaping for us.
 >
-> Sure, I will start reviewing them in the following weeks...
->
-> > LoongArch is a RISC instruction set from China. Currently, Linux-5.19 adds
-> > LoongArch CPU support and will support complete EFIStub in version 5.20.
-> >
-> > On GRUB, including 2 patch sets:
-> >
-> > 1. Add the basic support of LoongArch so that GRUB can run on the LoongArch
-> > machine. See https://github.com/loongarch64/grub/tree/dev/patchwork/base
-> >
+> Reported-by: Afdal
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
 
-Can we get rid of the magic number check at the same time? I noticed
-this is still in the arm64 code as well, but for pure PE/COFF EFI
-boot, there is really no point in checking the image for magic numbers
-- we are doing essentially the same as a chainload, and we could boot
-arbitrary PE/COFF binaries from GRUB if we wanted to.
+I think this patch should be merged with the first one. Of course it
+requires similar fixes mentioned in my earlier reply. Plus a few
+additional ones mentioned below...
 
-> > 2. Add the loader for kernel, but it depends on a series of patch of
-> > Loadfile2. See https://github.com/loongarch64/grub/tree/dev/patchwork/efi
+>  grub-core/disk/luks2.c | 28 ++++++++++++++++++++++++----
+>  1 file changed, 24 insertions(+), 4 deletions(-)
 >
-> Oh, LoadFile2, I think it would be nice if somebody revives this patch
-> series [1], [2]. I sent my comments a few months ago and nothing happened.
-> Nikita or anybody else, could you take my comments into account and post v4?
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index bf741d70f..728f93a8c 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -384,6 +384,24 @@ luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
+>    return cryptodisk;
+>  }
 >
-> > These patchs are already available, and tested on CLFS and Archlinux for
-> > LoongArch.
-> >
-> > If we plan to support LoongArch in GRUB-2.12, I will update these patchs and
-> > release the 4th version of the patch for review.
->
-> If you could rebase them on latest master that would be perfect.
->
+> +static grub_err_t
+> +luks2_base64_decode (const char *in, grub_size_t inlen, grub_uint8_t *decoded, idx_t *decodedlen)
+> +{
+> +  grub_size_t unescaped_len = 0;
+> +  char *unescaped = NULL;
+> +  bool successful;
+> +
+> +  if (grub_json_unescape (&unescaped, &unescaped_len, in, inlen) != GRUB_ERR_NONE)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not unescape Base64 string");
+> +
+> +  successful = base64_decode (unescaped, (size_t)unescaped_len, (char *)decoded, decodedlen);
 
-Please cc me when sending out the patches, and I will take time to
-review the pieces that are specific to EFI and Linux.
+s/(char *)decoded/(char *) decoded/
 
-Thanks,
-Ard.
+You need an additional space here.
+
+s/(size_t)unescaped_len/(size_t) unescaped_len/
+
+s/size_t/grub_size_t/? Hmmm... It is idx_t in declaration...
+Do we need cast here at all?
+
+> +  grub_free (unescaped);
+> +  if (!successful)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not decode Base64 string");
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+>  static grub_err_t
+>  luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
+>  		  grub_size_t candidate_key_len)
+> @@ -395,9 +413,11 @@ luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
+>    gcry_err_code_t gcry_ret;
+>
+>    /* Decode both digest and salt */
+> -  if (!base64_decode (d->digest, grub_strlen (d->digest), (char *)digest, &digestlen))
+> +  if (luks2_base64_decode (d->digest, grub_strlen (d->digest),
+> +			   digest, &digestlen) != GRUB_ERR_NONE)
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest");
+> -  if (!base64_decode (d->salt, grub_strlen (d->salt), (char *)salt, &saltlen))
+> +  if (luks2_base64_decode (d->salt, grub_strlen (d->salt),
+> +			   salt, &saltlen) != GRUB_ERR_NONE)
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest salt");
+>
+>    /* Configure the hash used for the digest. */
+> @@ -435,8 +455,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+>    gcry_err_code_t gcry_ret;
+>    grub_err_t ret;
+>
+> -  if (!base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
+> -		     (char *)salt, &saltlen))
+> +  if (luks2_base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
+> +			   salt, &saltlen) != GRUB_ERR_NONE)
+>      {
+>        ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot salt");
+>        goto err;
+
+Daniel
 
