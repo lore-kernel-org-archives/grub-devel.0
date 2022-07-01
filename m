@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o7DJu-0006kP-QY
-	for mharc-grub-devel@gnu.org; Fri, 01 Jul 2022 05:52:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34038)
+	id 1o7DJw-0006lN-Rq
+	for mharc-grub-devel@gnu.org; Fri, 01 Jul 2022 05:52:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34102)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1o7DJd-0006ee-VM
- for grub-devel@gnu.org; Fri, 01 Jul 2022 05:51:58 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:45528 helo=loongson.cn)
+ id 1o7DJi-0006g1-L4
+ for grub-devel@gnu.org; Fri, 01 Jul 2022 05:52:02 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:45556 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1o7DJa-0004iC-8K
- for grub-devel@gnu.org; Fri, 01 Jul 2022 05:51:57 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1o7DJe-0004iT-Qg
+ for grub-devel@gnu.org; Fri, 01 Jul 2022 05:52:01 -0400
 Received: from localhost.localdomain (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxSeGiw75i7OEAAA--.3036S9;
- Fri, 01 Jul 2022 17:51:51 +0800 (CST)
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxSeGiw75i7OEAAA--.3036S10; 
+ Fri, 01 Jul 2022 17:51:53 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, Xiaotian Wu <wuxiaotian@loongson.cn>,
  Zhou Yang <zhouyang@loongson.cn>
-Subject: [PATCH v4 7/8] LoongArch: Add auxiliary files
-Date: Fri,  1 Jul 2022 17:50:57 +0800
-Message-Id: <20220701095057.8512-8-wuxiaotian@loongson.cn>
+Subject: [PATCH v4 8/8] LoongArch: Add to build system
+Date: Fri,  1 Jul 2022 17:50:58 +0800
+Message-Id: <20220701095057.8512-9-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20220701095057.8512-1-wuxiaotian@loongson.cn>
 References: <20220701095057.8512-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf9AxSeGiw75i7OEAAA--.3036S9
-X-Coremail-Antispam: 1UD129KBjvAXoW3uF1fAryDAF4kWFyrJr1xAFb_yoW8WryDto
- WSvFW7Wws7Krs8Ar48Kr1FvFy7XFyFkFW3Z3y3Zw4DJF48Xw15Cry2k34a9a93AF1kC3y8
- Gay7ArWxtrZ7Kr97n29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+X-CM-TRANSID: AQAAf9AxSeGiw75i7OEAAA--.3036S10
+X-Coremail-Antispam: 1UD129KBjvAXoWfZr13CFyfWFyUWF15CF48JFb_yoW8ZFW5Ao
+ W2vFZ3ArZxG34avr45Gw1ruayrtF1qkrWrZF13Kw1UCw4xXF15Jr1Fkwn3tF47Jr48Ca95
+ Wa1IkFW7tFZ2qryxn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
  AaLaJ3UjIYCTnIWjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUUUUUUUUU=
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAOCF3QvPwNMAAAs3
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAOCF3QvPwNMgAAs1
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -50,454 +50,473 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Jul 2022 09:51:59 -0000
+X-List-Received-Date: Fri, 01 Jul 2022 09:52:05 -0000
 
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
 ---
- grub-core/kern/efi/mm.c                  |   3 +-
- grub-core/kern/loongarch64/cache.c       |  39 +++++++++
- grub-core/kern/loongarch64/cache_flush.S |  33 +++++++
- grub-core/kern/loongarch64/efi/init.c    |  77 ++++++++++++++++
- grub-core/lib/efi/halt.c                 |   2 +-
- include/grub/efi/efi.h                   |   2 +-
- include/grub/loongarch64/efi/memory.h    |  24 +++++
- include/grub/loongarch64/reloc.h         | 107 +++++++++++++++++++++++
- include/grub/loongarch64/time.h          |  28 ++++++
- include/grub/loongarch64/types.h         |  34 +++++++
- 10 files changed, 346 insertions(+), 3 deletions(-)
- create mode 100644 grub-core/kern/loongarch64/cache.c
- create mode 100644 grub-core/kern/loongarch64/cache_flush.S
- create mode 100644 grub-core/kern/loongarch64/efi/init.c
- create mode 100644 include/grub/loongarch64/efi/memory.h
- create mode 100644 include/grub/loongarch64/reloc.h
- create mode 100644 include/grub/loongarch64/time.h
- create mode 100644 include/grub/loongarch64/types.h
+ Makefile.util.def           |  1 +
+ conf/Makefile.common        |  3 +++
+ configure.ac                |  5 ++++
+ gentpl.py                   | 25 ++++++++++---------
+ grub-core/Makefile.am       |  6 +++++
+ grub-core/Makefile.core.def | 15 ++++++++++++
+ include/grub/efi/api.h      |  2 +-
+ include/grub/util/install.h |  1 +
+ util/grub-install-common.c  | 49 +++++++++++++++++++------------------
+ util/grub-install.c         | 16 ++++++++++++
+ util/grub-mknetdir.c        |  1 +
+ util/grub-mkrescue.c        |  8 ++++++
+ util/mkimage.c              | 16 ++++++++++++
+ 13 files changed, 111 insertions(+), 37 deletions(-)
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index d8e411454..1dce99882 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -659,7 +659,8 @@ grub_efi_mm_init (void)
- 		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
- }
+diff --git a/Makefile.util.def b/Makefile.util.def
+index d919c562c..765c6fea2 100644
+--- a/Makefile.util.def
++++ b/Makefile.util.def
+@@ -163,6 +163,7 @@ library = {
+   common = grub-core/kern/ia64/dl_helper.c;
+   common = grub-core/kern/arm/dl_helper.c;
+   common = grub-core/kern/arm64/dl_helper.c;
++  common = grub-core/kern/loongarch64/dl_helper.c;
+   common = grub-core/lib/minilzo/minilzo.c;
+   common = grub-core/lib/xzembed/xz_dec_bcj.c;
+   common = grub-core/lib/xzembed/xz_dec_lzma2.c;
+diff --git a/conf/Makefile.common b/conf/Makefile.common
+index 2d8f1bf2e..fad6d5ae0 100644
+--- a/conf/Makefile.common
++++ b/conf/Makefile.common
+@@ -17,6 +17,9 @@ endif
+ if COND_arm64
+   CFLAGS_PLATFORM += -mcmodel=large
+ endif
++if COND_loongarch64
++  CPPFLAGS_PLATFORM = -Wa,-mla-global-with-abs -mcmodel=large
++endif
+ if COND_powerpc_ieee1275
+   CFLAGS_PLATFORM += -mcpu=powerpc
+ endif
+diff --git a/configure.ac b/configure.ac
+index 57fb70945..c2340c8fc 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -115,6 +115,7 @@ case "$target_cpu" in
+ 		;;
+   arm*)		target_cpu=arm ;;
+   aarch64*)	target_cpu=arm64 ;;
++  loongarch64)	target_cpu=loongarch64 ;;
+   riscv32*)	target_cpu=riscv32 ;;
+   riscv64*)	target_cpu=riscv64 ;;
+ esac
+@@ -140,6 +141,7 @@ if test "x$with_platform" = x; then
+     ia64-*) platform=efi ;;
+     arm-*) platform=uboot ;;
+     arm64-*) platform=efi ;;
++    loongarch64-*) platform=efi;;
+     riscv32-*) platform=efi ;;
+     riscv64-*) platform=efi ;;
+     *)
+@@ -190,6 +192,7 @@ case "$target_cpu"-"$platform" in
+   arm-coreboot) ;;
+   arm-efi) ;;
+   arm64-efi) ;;
++  loongarch64-efi) ;;
+   riscv32-efi) ;;
+   riscv64-efi) ;;
+   *-emu) ;;
+@@ -1987,6 +1990,8 @@ AM_CONDITIONAL([COND_i386_coreboot], [test x$target_cpu = xi386 -a x$platform =
+ AM_CONDITIONAL([COND_i386_multiboot], [test x$target_cpu = xi386 -a x$platform = xmultiboot])
+ AM_CONDITIONAL([COND_i386_xen], [test x$target_cpu = xi386 -a x$platform = xxen])
+ AM_CONDITIONAL([COND_i386_xen_pvh], [test x$target_cpu = xi386 -a x$platform = xxen_pvh])
++AM_CONDITIONAL([COND_loongarch64], [test x$target_cpu = xloongarch64])
++AM_CONDITIONAL([COND_loongarch64_efi], [test x$target_cpu = xloongarch64 -a x$platform = xefi])
+ AM_CONDITIONAL([COND_mips], [test x$target_cpu = xmips -o x$target_cpu = xmipsel])
+ AM_CONDITIONAL([COND_mips_arc], [test "(" x$target_cpu = xmips -o x$target_cpu = xmipsel ")"  -a x$platform = xarc])
+ AM_CONDITIONAL([COND_mips_loongson], [test x$target_cpu = xmipsel -a x$platform = xloongson])
+diff --git a/gentpl.py b/gentpl.py
+index 9f51e4fb6..fa53e17e8 100644
+--- a/gentpl.py
++++ b/gentpl.py
+@@ -32,27 +32,28 @@ GRUB_PLATFORMS = [ "emu", "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot",
+                    "mips_loongson", "sparc64_ieee1275",
+                    "powerpc_ieee1275", "mips_arc", "ia64_efi",
+                    "mips_qemu_mips", "arm_uboot", "arm_efi", "arm64_efi",
+-                   "arm_coreboot", "riscv32_efi", "riscv64_efi" ]
++                   "arm_coreboot", "loongarch64_efi", "riscv32_efi", "riscv64_efi" ]
  
--#if defined (__aarch64__) || defined (__arm__) || defined (__riscv)
-+#if defined (__aarch64__) || defined (__arm__) || defined (__riscv) || \
-+  defined (__loongarch__)
- grub_err_t
- grub_efi_get_ram_base(grub_addr_t *base_addr)
- {
-diff --git a/grub-core/kern/loongarch64/cache.c b/grub-core/kern/loongarch64/cache.c
-new file mode 100644
-index 000000000..43d314df9
---- /dev/null
-+++ b/grub-core/kern/loongarch64/cache.c
-@@ -0,0 +1,39 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/cache.h>
-+#include <grub/misc.h>
-+
-+/* Prototypes for asm functions. */
-+void grub_arch_clean_dcache_range (void);
-+void grub_arch_invalidate_icache_range (void);
-+
-+void
-+grub_arch_sync_caches (void *address __attribute__((unused)),
-+		       grub_size_t len __attribute__((unused)))
-+{
-+  grub_arch_clean_dcache_range ();
-+  grub_arch_invalidate_icache_range ();
-+}
-+
-+void
-+grub_arch_sync_dma_caches (volatile void *address __attribute__((unused)),
-+			   grub_size_t len __attribute__((unused)))
-+{
-+  /* DMA non-coherent devices not supported yet */
-+}
-diff --git a/grub-core/kern/loongarch64/cache_flush.S b/grub-core/kern/loongarch64/cache_flush.S
-new file mode 100644
-index 000000000..43b97d822
---- /dev/null
-+++ b/grub-core/kern/loongarch64/cache_flush.S
-@@ -0,0 +1,33 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/symbol.h>
-+
-+	.file	"cache_flush.S"
-+	.text
-+/*
-+ * No further work to do because cache consistency is maintained by hardware on
-+ * LoongArch.
-+ */
-+FUNCTION(grub_arch_clean_dcache_range)
-+	dbar 0
-+	jr $ra
-+
-+FUNCTION(grub_arch_invalidate_icache_range)
-+	ibar 0
-+	jr $ra
-diff --git a/grub-core/kern/loongarch64/efi/init.c b/grub-core/kern/loongarch64/efi/init.c
-new file mode 100644
-index 000000000..8cbeafaba
---- /dev/null
-+++ b/grub-core/kern/loongarch64/efi/init.c
-@@ -0,0 +1,77 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/env.h>
-+#include <grub/kernel.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <grub/time.h>
-+#include <grub/efi/efi.h>
-+#include <grub/loader.h>
-+
-+#define EFI_TIMER_PERIOD_MILLISECONDS(ms) ((grub_uint64_t)(ms * 10000))
-+
-+static grub_uint64_t tmr;
-+static grub_efi_event_t tmr_evt;
-+
-+static grub_uint64_t
-+grub_efi_get_time_ms (void)
-+{
-+  return tmr;
-+}
-+
-+static void
-+grub_loongson_increment_timer (grub_efi_event_t event __attribute__ ((unused)),
-+			       void *context __attribute__ ((unused)))
-+{
-+  tmr += 10;
-+}
-+
-+void
-+grub_machine_init (void)
-+{
-+  grub_efi_boot_services_t *b;
-+
-+  grub_efi_init ();
-+
-+  b = grub_efi_system_table->boot_services;
-+  efi_call_5 (b->create_event, GRUB_EFI_EVT_TIMER | GRUB_EFI_EVT_NOTIFY_SIGNAL,
-+	      GRUB_EFI_TPL_CALLBACK, grub_loongson_increment_timer, NULL, &tmr_evt);
-+  efi_call_3 (b->set_timer, tmr_evt, GRUB_EFI_TIMER_PERIODIC, EFI_TIMER_PERIOD_MILLISECONDS(10));
-+
-+  grub_install_get_time_ms (grub_efi_get_time_ms);
-+}
-+
-+void
-+grub_machine_fini (int flags)
-+{
-+  grub_efi_boot_services_t *b;
-+
-+  if (!(flags & GRUB_LOADER_FLAG_NORETURN))
-+    return;
-+
-+  b = grub_efi_system_table->boot_services;
-+
-+  efi_call_3 (b->set_timer, tmr_evt, GRUB_EFI_TIMER_CANCEL, 0);
-+  efi_call_1 (b->close_event, tmr_evt);
-+
-+  grub_efi_fini ();
-+
-+  if (!(flags & GRUB_LOADER_FLAG_EFI_KEEP_ALLOCATED_MEMORY))
-+    grub_efi_memory_fini ();
-+}
-diff --git a/grub-core/lib/efi/halt.c b/grub-core/lib/efi/halt.c
-index 29d413641..e6356894a 100644
---- a/grub-core/lib/efi/halt.c
-+++ b/grub-core/lib/efi/halt.c
-@@ -31,7 +31,7 @@ grub_halt (void)
-   grub_machine_fini (GRUB_LOADER_FLAG_NORETURN |
- 		     GRUB_LOADER_FLAG_EFI_KEEP_ALLOCATED_MEMORY);
- #if !defined(__ia64__) && !defined(__arm__) && !defined(__aarch64__) && \
--    !defined(__riscv)
-+    !defined(__loongarch__) && !defined(__riscv)
-   grub_acpi_halt ();
- #endif
-   efi_call_4 (grub_efi_system_table->runtime_services->reset_system,
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index eb2dfdfce..6f1a6254e 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -98,7 +98,7 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
- 						char **device,
- 						char **path);
+ GROUPS = {}
  
--#if defined(__arm__) || defined(__aarch64__) || defined(__riscv)
-+#if defined(__arm__) || defined(__aarch64__) || defined(__riscv) || defined(__loongarch__)
- void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
- grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
- #include <grub/cpu/linux.h>
-diff --git a/include/grub/loongarch64/efi/memory.h b/include/grub/loongarch64/efi/memory.h
-new file mode 100644
-index 000000000..ca8dbfea5
---- /dev/null
-+++ b/include/grub/loongarch64/efi/memory.h
-@@ -0,0 +1,24 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
+ GROUPS["common"]   = GRUB_PLATFORMS[:]
+ 
+ # Groups based on CPU
+-GROUPS["i386"]     = [ "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot", "i386_multiboot", "i386_ieee1275" ]
+-GROUPS["x86_64"]   = [ "x86_64_efi" ]
+-GROUPS["x86"]      = GROUPS["i386"] + GROUPS["x86_64"]
+-GROUPS["mips"]     = [ "mips_loongson", "mips_qemu_mips", "mips_arc" ]
+-GROUPS["sparc64"]  = [ "sparc64_ieee1275" ]
+-GROUPS["powerpc"]  = [ "powerpc_ieee1275" ]
+-GROUPS["arm"]      = [ "arm_uboot", "arm_efi", "arm_coreboot" ]
+-GROUPS["arm64"]    = [ "arm64_efi" ]
+-GROUPS["riscv32"]  = [ "riscv32_efi" ]
+-GROUPS["riscv64"]  = [ "riscv64_efi" ]
++GROUPS["i386"]        = [ "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot", "i386_multiboot", "i386_ieee1275" ]
++GROUPS["x86_64"]      = [ "x86_64_efi" ]
++GROUPS["x86"]         = GROUPS["i386"] + GROUPS["x86_64"]
++GROUPS["mips"]        = [ "mips_loongson", "mips_qemu_mips", "mips_arc" ]
++GROUPS["sparc64"]     = [ "sparc64_ieee1275" ]
++GROUPS["powerpc"]     = [ "powerpc_ieee1275" ]
++GROUPS["arm"]         = [ "arm_uboot", "arm_efi", "arm_coreboot" ]
++GROUPS["arm64"]       = [ "arm64_efi" ]
++GROUPS["loongarch64"] = [ "loongarch64_efi" ]
++GROUPS["riscv32"]     = [ "riscv32_efi" ]
++GROUPS["riscv64"]     = [ "riscv64_efi" ]
+ 
+ # Groups based on firmware
+ GROUPS["efi"]  = [ "i386_efi", "x86_64_efi", "ia64_efi", "arm_efi", "arm64_efi",
+-		   "riscv32_efi", "riscv64_efi" ]
++		   "loongarch64_efi", "riscv32_efi", "riscv64_efi" ]
+ GROUPS["ieee1275"]   = [ "i386_ieee1275", "sparc64_ieee1275", "powerpc_ieee1275" ]
+ GROUPS["uboot"] = [ "arm_uboot" ]
+ GROUPS["xen"]  = [ "i386_xen", "x86_64_xen" ]
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index ee88e44e9..aa933b93c 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -288,6 +288,12 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
+ endif
+ 
++if COND_loongarch64_efi
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
++endif
 +
-+#ifndef GRUB_MEMORY_CPU_HEADER
-+#include <grub/efi/memory.h>
+ if COND_riscv32_efi
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 715994872..1ec7eefa7 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -67,6 +67,9 @@ kernel = {
+   arm64_efi_ldflags          = '-Wl,-r';
+   arm64_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
+ 
++  loongarch64_efi_ldflags      = '-Wl,-r';
++  loongarch64_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
 +
-+#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL
+   riscv32_efi_ldflags      = '-Wl,-r';
+   riscv32_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
+ 
+@@ -122,6 +125,7 @@ kernel = {
+   arm_coreboot_startup = kern/arm/startup.S;
+   arm_efi_startup = kern/arm/efi/startup.S;
+   arm64_efi_startup = kern/arm64/efi/startup.S;
++  loongarch64_efi_startup = kern/loongarch64/efi/startup.S;
+   riscv32_efi_startup = kern/riscv/efi/startup.S;
+   riscv64_efi_startup = kern/riscv/efi/startup.S;
+ 
+@@ -260,6 +264,9 @@ kernel = {
+   arm64_efi = kern/arm64/efi/init.c;
+   arm64_efi = kern/efi/fdt.c;
+ 
++  loongarch64_efi = kern/loongarch64/efi/init.c;
++  loongarch64_efi = kern/efi/fdt.c;
 +
-+#endif /* ! GRUB_MEMORY_CPU_HEADER */
-diff --git a/include/grub/loongarch64/reloc.h b/include/grub/loongarch64/reloc.h
-new file mode 100644
-index 000000000..3f6b0792a
---- /dev/null
-+++ b/include/grub/loongarch64/reloc.h
-@@ -0,0 +1,107 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
+   riscv32_efi = kern/riscv/efi/init.c;
+   riscv32_efi = kern/efi/fdt.c;
+ 
+@@ -338,6 +345,11 @@ kernel = {
+   arm64 = kern/arm64/dl.c;
+   arm64 = kern/arm64/dl_helper.c;
+ 
++  loongarch64 = kern/loongarch64/cache.c;
++  loongarch64 = kern/loongarch64/cache_flush.S;
++  loongarch64 = kern/loongarch64/dl.c;
++  loongarch64 = kern/loongarch64/dl_helper.c;
 +
-+#ifndef GRUB_LOONGARCH64_RELOC_H
-+#define GRUB_LOONGARCH64_RELOC_H 1
-+#include <grub/types.h>
+   riscv32 = kern/riscv/cache.c;
+   riscv32 = kern/riscv/cache_flush.S;
+   riscv32 = kern/riscv/dl.c;
+@@ -832,6 +844,7 @@ module = {
+   enable = arm64_efi;
+   enable = arm_uboot;
+   enable = arm_coreboot;
++  enable = loongarch64_efi;
+   enable = riscv32_efi;
+   enable = riscv64_efi;
+ };
+@@ -1814,6 +1827,7 @@ module = {
+   arm_efi = loader/arm64/linux.c;
+   arm_uboot = loader/arm/linux.c;
+   arm64 = loader/arm64/linux.c;
++  loongarch64 = loader/loongarch64/linux.c;
+   riscv32 = loader/riscv/linux.c;
+   riscv64 = loader/riscv/linux.c;
+   common = loader/linux.c;
+@@ -1910,6 +1924,7 @@ module = {
+   enable = ia64_efi;
+   enable = arm_efi;
+   enable = arm64_efi;
++  enable = loongarch64_efi;
+   enable = riscv32_efi;
+   enable = riscv64_efi;
+   enable = mips;
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index d4cadd8b5..553d557fe 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -1745,7 +1745,7 @@ typedef struct grub_efi_rng_protocol grub_efi_rng_protocol_t;
+ 
+ #if (GRUB_TARGET_SIZEOF_VOID_P == 4) || defined (__ia64__) \
+   || defined (__aarch64__) || defined (__MINGW64__) || defined (__CYGWIN__) \
+-  || defined(__riscv)
++  || defined(__riscv) || defined (__loongarch__)
+ 
+ #define efi_call_0(func)		func()
+ #define efi_call_1(func, a)		func(a)
+diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+index 7d7445af9..35cf17a8d 100644
+--- a/include/grub/util/install.h
++++ b/include/grub/util/install.h
+@@ -107,6 +107,7 @@ enum grub_install_plat
+     GRUB_INSTALL_PLATFORM_I386_XEN_PVH,
+     GRUB_INSTALL_PLATFORM_ARM64_EFI,
+     GRUB_INSTALL_PLATFORM_ARM_COREBOOT,
++    GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI,
+     GRUB_INSTALL_PLATFORM_RISCV32_EFI,
+     GRUB_INSTALL_PLATFORM_RISCV64_EFI,
+     GRUB_INSTALL_PLATFORM_MAX
+diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+index 347558bf5..20d56ee12 100644
+--- a/util/grub-install-common.c
++++ b/util/grub-install-common.c
+@@ -881,30 +881,31 @@ static struct
+   const char *platform;
+ } platforms[GRUB_INSTALL_PLATFORM_MAX] =
+   {
+-    [GRUB_INSTALL_PLATFORM_I386_PC] =          { "i386",    "pc"        },
+-    [GRUB_INSTALL_PLATFORM_I386_EFI] =         { "i386",    "efi"       },
+-    [GRUB_INSTALL_PLATFORM_I386_QEMU] =        { "i386",    "qemu"      },
+-    [GRUB_INSTALL_PLATFORM_I386_COREBOOT] =    { "i386",    "coreboot"  },
+-    [GRUB_INSTALL_PLATFORM_I386_MULTIBOOT] =   { "i386",    "multiboot" },
+-    [GRUB_INSTALL_PLATFORM_I386_IEEE1275] =    { "i386",    "ieee1275"  },
+-    [GRUB_INSTALL_PLATFORM_X86_64_EFI] =       { "x86_64",  "efi"       },
+-    [GRUB_INSTALL_PLATFORM_I386_XEN] =         { "i386",    "xen"       },
+-    [GRUB_INSTALL_PLATFORM_X86_64_XEN] =       { "x86_64",  "xen"       },
+-    [GRUB_INSTALL_PLATFORM_I386_XEN_PVH] =     { "i386",    "xen_pvh"   },
+-    [GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON] =  { "mipsel",  "loongson"  },
+-    [GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS] = { "mipsel",  "qemu_mips" },
+-    [GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS] =   { "mips",    "qemu_mips" },
+-    [GRUB_INSTALL_PLATFORM_MIPSEL_ARC] =       { "mipsel",  "arc"       },
+-    [GRUB_INSTALL_PLATFORM_MIPS_ARC] =         { "mips",    "arc"       },
+-    [GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275] = { "sparc64", "ieee1275"  },
+-    [GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275] = { "powerpc", "ieee1275"  },
+-    [GRUB_INSTALL_PLATFORM_IA64_EFI] =         { "ia64",    "efi"       },
+-    [GRUB_INSTALL_PLATFORM_ARM_EFI] =          { "arm",     "efi"       },
+-    [GRUB_INSTALL_PLATFORM_ARM64_EFI] =        { "arm64",   "efi"       },
+-    [GRUB_INSTALL_PLATFORM_ARM_UBOOT] =        { "arm",     "uboot"     },
+-    [GRUB_INSTALL_PLATFORM_ARM_COREBOOT] =     { "arm",     "coreboot"  },
+-    [GRUB_INSTALL_PLATFORM_RISCV32_EFI] =      { "riscv32", "efi"       },
+-    [GRUB_INSTALL_PLATFORM_RISCV64_EFI] =      { "riscv64", "efi"       },
++    [GRUB_INSTALL_PLATFORM_I386_PC] =          { "i386",        "pc"        },
++    [GRUB_INSTALL_PLATFORM_I386_EFI] =         { "i386",        "efi"       },
++    [GRUB_INSTALL_PLATFORM_I386_QEMU] =        { "i386",        "qemu"      },
++    [GRUB_INSTALL_PLATFORM_I386_COREBOOT] =    { "i386",        "coreboot"  },
++    [GRUB_INSTALL_PLATFORM_I386_MULTIBOOT] =   { "i386",        "multiboot" },
++    [GRUB_INSTALL_PLATFORM_I386_IEEE1275] =    { "i386",        "ieee1275"  },
++    [GRUB_INSTALL_PLATFORM_X86_64_EFI] =       { "x86_64",      "efi"       },
++    [GRUB_INSTALL_PLATFORM_I386_XEN] =         { "i386",        "xen"       },
++    [GRUB_INSTALL_PLATFORM_X86_64_XEN] =       { "x86_64",      "xen"       },
++    [GRUB_INSTALL_PLATFORM_I386_XEN_PVH] =     { "i386",        "xen_pvh"   },
++    [GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON] =  { "mipsel",      "loongson"  },
++    [GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS] = { "mipsel",      "qemu_mips" },
++    [GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS] =   { "mips",        "qemu_mips" },
++    [GRUB_INSTALL_PLATFORM_MIPSEL_ARC] =       { "mipsel",      "arc"       },
++    [GRUB_INSTALL_PLATFORM_MIPS_ARC] =         { "mips",        "arc"       },
++    [GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275] = { "sparc64",     "ieee1275"  },
++    [GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275] = { "powerpc",     "ieee1275"  },
++    [GRUB_INSTALL_PLATFORM_IA64_EFI] =         { "ia64",        "efi"       },
++    [GRUB_INSTALL_PLATFORM_ARM_EFI] =          { "arm",         "efi"       },
++    [GRUB_INSTALL_PLATFORM_ARM64_EFI] =        { "arm64",       "efi"       },
++    [GRUB_INSTALL_PLATFORM_ARM_UBOOT] =        { "arm",         "uboot"     },
++    [GRUB_INSTALL_PLATFORM_ARM_COREBOOT] =     { "arm",         "coreboot"  },
++    [GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI] =  { "loongarch64", "efi"       },
++    [GRUB_INSTALL_PLATFORM_RISCV32_EFI] =      { "riscv32",     "efi"       },
++    [GRUB_INSTALL_PLATFORM_RISCV64_EFI] =      { "riscv64",     "efi"       },
+   };
+ 
+ char *
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 7b04bd3c5..aa868e6b5 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -324,6 +324,8 @@ get_default_platform (void)
+    return "arm64-efi";
+ #elif defined (__amd64__) || defined (__x86_64__) || defined (__i386__)
+    return grub_install_get_default_x86_platform ();
++#elif defined (__loongarch64)
++   return "loongarch64-efi";
+ #elif defined (__riscv)
+ #if __riscv_xlen == 32
+    return "riscv32-efi";
+@@ -485,6 +487,7 @@ have_bootdev (enum grub_install_plat pl)
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_I386_IEEE1275:
+@@ -910,6 +913,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+@@ -957,6 +961,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+@@ -1012,6 +1017,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+@@ -1132,6 +1138,9 @@ main (int argc, char *argv[])
+ 	    case GRUB_INSTALL_PLATFORM_ARM64_EFI:
+ 	      efi_file = "BOOTAA64.EFI";
+ 	      break;
++	    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
++	      efi_file = "BOOTLOONGARCH64.EFI";
++	      break;
+ 	    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+ 	      efi_file = "BOOTRISCV32.EFI";
+ 	      break;
+@@ -1165,6 +1174,9 @@ main (int argc, char *argv[])
+ 	    case GRUB_INSTALL_PLATFORM_ARM64_EFI:
+ 	      efi_file = "grubaa64.efi";
+ 	      break;
++	    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
++	      efi_file = "grubloongarch64.efi";
++	      break;
+ 	    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+ 	      efi_file = "grubriscv32.efi";
+ 	      break;
+@@ -1473,6 +1485,7 @@ main (int argc, char *argv[])
+ 		  case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+ 		  case GRUB_INSTALL_PLATFORM_ARM_EFI:
+ 		  case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++		  case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
+ 		  case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+ 		  case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+ 		  case GRUB_INSTALL_PLATFORM_IA64_EFI:
+@@ -1568,6 +1581,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+@@ -1673,6 +1687,7 @@ main (int argc, char *argv[])
+       break;
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+@@ -1927,6 +1942,7 @@ main (int argc, char *argv[])
+       /* FALLTHROUGH */
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+     case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+diff --git a/util/grub-mknetdir.c b/util/grub-mknetdir.c
+index d609ff94c..46f304c2b 100644
+--- a/util/grub-mknetdir.c
++++ b/util/grub-mknetdir.c
+@@ -108,6 +108,7 @@ static const struct
+     [GRUB_INSTALL_PLATFORM_IA64_EFI] = { "ia64-efi", "efinet", ".efi" },
+     [GRUB_INSTALL_PLATFORM_ARM_EFI] = { "arm-efi", "efinet", ".efi" },
+     [GRUB_INSTALL_PLATFORM_ARM64_EFI] = { "arm64-efi", "efinet", ".efi" },
++    [GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI] = { "loongarch64-efi", "efinet", ".efi" },
+     [GRUB_INSTALL_PLATFORM_RISCV32_EFI] = { "riscv32-efi", "efinet", ".efi" },
+     [GRUB_INSTALL_PLATFORM_RISCV64_EFI] = { "riscv64-efi", "efinet", ".efi" },
+   };
+diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
+index ba89b1394..145aeed74 100644
+--- a/util/grub-mkrescue.c
++++ b/util/grub-mkrescue.c
+@@ -542,6 +542,7 @@ main (int argc, char *argv[])
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_IA64_EFI]
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_ARM_EFI]
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_ARM64_EFI]
++	  || source_dirs[GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI]
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_RISCV32_EFI]
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_RISCV64_EFI]
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_X86_64_EFI])
+@@ -742,6 +743,7 @@ main (int argc, char *argv[])
+       || source_dirs[GRUB_INSTALL_PLATFORM_IA64_EFI]
+       || source_dirs[GRUB_INSTALL_PLATFORM_ARM_EFI]
+       || source_dirs[GRUB_INSTALL_PLATFORM_ARM64_EFI]
++      || source_dirs[GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI]
+       || source_dirs[GRUB_INSTALL_PLATFORM_RISCV32_EFI]
+       || source_dirs[GRUB_INSTALL_PLATFORM_RISCV64_EFI])
+     {
+@@ -778,6 +780,12 @@ main (int argc, char *argv[])
+ 			     imgname);
+       free (imgname);
+ 
++      imgname = grub_util_path_concat (2, efidir_efi_boot, "bootloongarch64.efi");
++      make_image_fwdisk_abs (GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI,
++			     "loongarch64-efi",
++			     imgname);
++      free (imgname);
 +
-+#define LOONGARCH64_STACK_MAX 16
-+
-+struct grub_loongarch64_stack
-+{
-+  grub_uint64_t data[LOONGARCH64_STACK_MAX];
-+  int count;
-+  int top;
-+};
-+
-+typedef struct grub_loongarch64_stack* grub_loongarch64_stack_t;
-+
-+void grub_loongarch64_stack_init	     (grub_loongarch64_stack_t stack);
-+void grub_loongarch64_sop_push		     (grub_loongarch64_stack_t stack,
-+					      grub_int64_t offset);
-+void grub_loongarch64_sop_sub		     (grub_loongarch64_stack_t stack);
-+void grub_loongarch64_sop_sl		     (grub_loongarch64_stack_t stack);
-+void grub_loongarch64_sop_sr		     (grub_loongarch64_stack_t stack);
-+void grub_loongarch64_sop_add		     (grub_loongarch64_stack_t stack);
-+void grub_loongarch64_sop_and		     (grub_loongarch64_stack_t stack);
-+void grub_loongarch64_sop_if_else	     (grub_loongarch64_stack_t stack);
-+void grub_loongarch64_sop_32_s_10_5	     (grub_loongarch64_stack_t stack,
-+					      grub_uint64_t *place);
-+void grub_loongarch64_sop_32_u_10_12	     (grub_loongarch64_stack_t stack,
-+					      grub_uint64_t *place);
-+void grub_loongarch64_sop_32_s_10_12	     (grub_loongarch64_stack_t stack,
-+					      grub_uint64_t *place);
-+void grub_loongarch64_sop_32_s_10_16	     (grub_loongarch64_stack_t stack,
-+					      grub_uint64_t *place);
-+void grub_loongarch64_sop_32_s_10_16_s2	     (grub_loongarch64_stack_t stack,
-+					      grub_uint64_t *place);
-+void grub_loongarch64_sop_32_s_5_20	     (grub_loongarch64_stack_t stack,
-+					      grub_uint64_t *place);
-+void grub_loongarch64_sop_32_s_0_5_10_16_s2  (grub_loongarch64_stack_t stack,
-+					      grub_uint64_t *place);
-+void grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
-+					      grub_uint64_t *place);
-+
-+#define GRUB_LOONGARCH64_RELOCATION(STACK, PLACE, OFFSET)	\
-+  case R_LARCH_SOP_PUSH_ABSOLUTE:				\
-+    grub_loongarch64_sop_push (STACK, OFFSET);			\
-+    break;							\
-+  case R_LARCH_SOP_SUB:						\
-+    grub_loongarch64_sop_sub (STACK);				\
-+    break;							\
-+  case R_LARCH_SOP_SL:		      				\
-+    grub_loongarch64_sop_sl (STACK);				\
-+    break;			      				\
-+  case R_LARCH_SOP_SR:		      				\
-+    grub_loongarch64_sop_sr (STACK);				\
-+    break;					    		\
-+  case R_LARCH_SOP_ADD:		      		    		\
-+    grub_loongarch64_sop_add (STACK); 		    		\
-+    break;			      		    		\
-+  case R_LARCH_SOP_AND:		      		    		\
-+    grub_loongarch64_sop_and (STACK);		    		\
-+    break;					    		\
-+  case R_LARCH_SOP_IF_ELSE:			    		\
-+    grub_loongarch64_sop_if_else (STACK);	    		\
-+    break;					    		\
-+  case R_LARCH_SOP_POP_32_S_10_5:		    		\
-+    grub_loongarch64_sop_32_s_10_5 (STACK, PLACE);  		\
-+    break;					    		\
-+  case R_LARCH_SOP_POP_32_U_10_12:		    		\
-+    grub_loongarch64_sop_32_u_10_12 (STACK, PLACE);		\
-+    break;							\
-+  case R_LARCH_SOP_POP_32_S_10_12:				\
-+    grub_loongarch64_sop_32_s_10_12 (STACK, PLACE);		\
-+    break;							\
-+  case R_LARCH_SOP_POP_32_S_10_16:				\
-+    grub_loongarch64_sop_32_s_10_16 (STACK, PLACE);		\
-+    break;							\
-+  case R_LARCH_SOP_POP_32_S_10_16_S2:				\
-+    grub_loongarch64_sop_32_s_10_16_s2 (STACK, PLACE);		\
-+    break;							\
-+  case R_LARCH_SOP_POP_32_S_5_20:				\
-+    grub_loongarch64_sop_32_s_5_20 (STACK, PLACE);		\
-+    break;							\
-+  case R_LARCH_SOP_POP_32_S_0_5_10_16_S2:			\
-+    grub_loongarch64_sop_32_s_0_5_10_16_s2 (STACK, PLACE);	\
-+    break;							\
-+  case R_LARCH_SOP_POP_32_S_0_10_10_16_S2:			\
-+    grub_loongarch64_sop_32_s_0_10_10_16_s2 (STACK, PLACE);	\
-+    break;
-+
-+#endif /* GRUB_LOONGARCH64_RELOC_H */
-diff --git a/include/grub/loongarch64/time.h b/include/grub/loongarch64/time.h
-new file mode 100644
-index 000000000..e5724bd83
---- /dev/null
-+++ b/include/grub/loongarch64/time.h
-@@ -0,0 +1,28 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef KERNEL_CPU_TIME_HEADER
-+#define KERNEL_CPU_TIME_HEADER	1
-+
-+static inline void
-+grub_cpu_idle(void)
-+{
-+  __asm__ __volatile__("idle 0");
-+}
-+
-+#endif
-diff --git a/include/grub/loongarch64/types.h b/include/grub/loongarch64/types.h
-new file mode 100644
-index 000000000..a9e09171a
---- /dev/null
-+++ b/include/grub/loongarch64/types.h
-@@ -0,0 +1,34 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_TYPES_CPU_HEADER
-+#define GRUB_TYPES_CPU_HEADER	1
-+
-+/* The size of void *.  */
-+#define GRUB_TARGET_SIZEOF_VOID_P	8
-+
-+/* The size of long.  */
-+#define GRUB_TARGET_SIZEOF_LONG		8
-+
-+/* LoongArch is little-endian.  */
-+#undef GRUB_TARGET_WORDS_BIGENDIAN
-+
-+/* Unaligned accesses are only supported if MMU is enabled.  */
-+#undef GRUB_HAVE_UNALIGNED_ACCESS
-+
-+#endif /* ! GRUB_TYPES_CPU_HEADER */
+       imgname = grub_util_path_concat (2, efidir_efi_boot, "bootriscv32.efi");
+       make_image_fwdisk_abs (GRUB_INSTALL_PLATFORM_RISCV32_EFI, "riscv32-efi",
+ 			     imgname);
+diff --git a/util/mkimage.c b/util/mkimage.c
+index 43078c71c..4237383ac 100644
+--- a/util/mkimage.c
++++ b/util/mkimage.c
+@@ -622,6 +622,22 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .pe_target = GRUB_PE32_MACHINE_ARM64,
+       .elf_target = EM_AARCH64,
+     },
++    {
++      .dirname = "loongarch64-efi",
++      .names = { "loongarch64-efi", NULL },
++      .voidp_sizeof = 8,
++      .bigendian = 0,
++      .id = IMAGE_EFI,
++      .flags = PLATFORM_FLAGS_NONE,
++      .total_module_size = TARGET_NO_FIELD,
++      .decompressor_compressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_addr = TARGET_NO_FIELD,
++      .section_align = GRUB_PE32_SECTION_ALIGNMENT,
++      .vaddr_offset = EFI64_HEADER_SIZE,
++      .pe_target = GRUB_PE32_MACHINE_LOONGARCH64,
++      .elf_target = EM_LOONGARCH,
++    },
+     {
+       .dirname = "riscv32-efi",
+       .names = { "riscv32-efi", NULL },
 -- 
 2.35.1
 
