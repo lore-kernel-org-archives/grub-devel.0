@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o7DJY-0006cQ-R7
-	for mharc-grub-devel@gnu.org; Fri, 01 Jul 2022 05:51:54 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33958)
+	id 1o7DJl-0006hY-Kp
+	for mharc-grub-devel@gnu.org; Fri, 01 Jul 2022 05:52:06 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33990)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1o7DJU-0006Z2-AI
- for grub-devel@gnu.org; Fri, 01 Jul 2022 05:51:48 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:45470 helo=loongson.cn)
+ id 1o7DJY-0006bv-4y
+ for grub-devel@gnu.org; Fri, 01 Jul 2022 05:51:52 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:45500 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1o7DJS-0004ff-1o
- for grub-devel@gnu.org; Fri, 01 Jul 2022 05:51:48 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1o7DJW-0004hG-0U
+ for grub-devel@gnu.org; Fri, 01 Jul 2022 05:51:51 -0400
 Received: from localhost.localdomain (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxSeGiw75i7OEAAA--.3036S5;
- Fri, 01 Jul 2022 17:51:43 +0800 (CST)
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxSeGiw75i7OEAAA--.3036S7;
+ Fri, 01 Jul 2022 17:51:47 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
-Cc: git@xen0n.name, Xiaotian Wu <wuxiaotian@loongson.cn>,
- Zhou Yang <zhouyang@loongson.cn>, Sun Haiyong <sunhaiyong@loongson.cn>
-Subject: [PATCH v4 3/8] LoongArch: Add setjmp implementation
-Date: Fri,  1 Jul 2022 17:50:53 +0800
-Message-Id: <20220701095057.8512-4-wuxiaotian@loongson.cn>
+Cc: git@xen0n.name,
+	Xiaotian Wu <wuxiaotian@loongson.cn>
+Subject: [PATCH v4 5/8] LoongArch: Add stubs for Linux loading commands
+Date: Fri,  1 Jul 2022 17:50:55 +0800
+Message-Id: <20220701095057.8512-6-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20220701095057.8512-1-wuxiaotian@loongson.cn>
 References: <20220701095057.8512-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf9AxSeGiw75i7OEAAA--.3036S5
-X-Coremail-Antispam: 1UD129KBjvJXoWxAr1rtFyxZF17JF43AF4xZwb_yoWrXw48pF
- W3uFWfKF4kG347AFWfJF17Zr13CFyfZF17Xay3Ka1j9r17JF18Arn3tF13Ka93Xw4a9FWY
- vF1Ik3W5uF1kZaUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: AQAAf9AxSeGiw75i7OEAAA--.3036S7
+X-Coremail-Antispam: 1UD129KBjvJXoWxGr1ruF45XryDJr4kJw45Awb_yoWrJrWxpF
+ W3uF15Ka1kGFy3GrZ3JFy5WF45ZFs7uFy2gFy3GanFkr9rJF1xXrn2kFy3K3WkAw42kFWY
+ 9FnxWFWUWaykZFJanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAOCF3QvPwNKQAAsu
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAOCF3QvPwNLQAAsq
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -50,25 +50,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Jul 2022 09:51:48 -0000
+X-List-Received-Date: Fri, 01 Jul 2022 09:51:52 -0000
 
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
-Signed-off-by: Sun Haiyong <sunhaiyong@loongson.cn>
 ---
- grub-core/lib/loongarch64/setjmp.S | 69 ++++++++++++++++++++++++++++++
- grub-core/lib/setjmp.S             |  2 +
- include/grub/loongarch64/setjmp.h  | 27 ++++++++++++
- 3 files changed, 98 insertions(+)
- create mode 100644 grub-core/lib/loongarch64/setjmp.S
- create mode 100644 include/grub/loongarch64/setjmp.h
+ grub-core/loader/loongarch64/linux.c | 59 ++++++++++++++++++++++++++++
+ include/grub/loongarch64/linux.h     | 31 +++++++++++++++
+ 2 files changed, 90 insertions(+)
+ create mode 100644 grub-core/loader/loongarch64/linux.c
+ create mode 100644 include/grub/loongarch64/linux.h
 
-diff --git a/grub-core/lib/loongarch64/setjmp.S b/grub-core/lib/loongarch64/setjmp.S
+diff --git a/grub-core/loader/loongarch64/linux.c b/grub-core/loader/loongarch64/linux.c
 new file mode 100644
-index 000000000..41d58f569
+index 000000000..d9d39a20c
 --- /dev/null
-+++ b/grub-core/lib/loongarch64/setjmp.S
-@@ -0,0 +1,69 @@
++++ b/grub-core/loader/loongarch64/linux.c
+@@ -0,0 +1,59 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2022 Free Software Foundation, Inc.
@@ -87,76 +84,53 @@ index 000000000..41d58f569
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
++#include <grub/command.h>
 +#include <grub/dl.h>
++#include <grub/lib/cmdline.h>
 +
-+	.file	"setjmp.S"
++GRUB_MOD_LICENSE ("GPLv3+");
 +
-+GRUB_MOD_LICENSE "GPLv3+"
++static grub_err_t
++grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
++		 int argc __attribute__ ((unused)),
++		 char *argv[] __attribute__ ((unused)))
++{
++  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
 +
-+	.text
++  return grub_errno;
++}
 +
-+/*
-+ * int grub_setjmp (jmp_buf env)
-+ */
-+FUNCTION(grub_setjmp)
-+	st.d $s0, $a0, 0x0
-+	st.d $s1, $a0, 0x8
-+	st.d $s2, $a0, 0x10
-+	st.d $s3, $a0, 0x18
-+	st.d $s4, $a0, 0x20
-+	st.d $s5, $a0, 0x28
-+	st.d $s6, $a0, 0x30
-+	st.d $s7, $a0, 0x38
-+	st.d $s8, $a0, 0x40
-+	st.d $fp, $a0, 0x48
-+	st.d $sp, $a0, 0x50
-+	st.d $ra, $a0, 0x58
++static grub_err_t
++grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
++		int argc __attribute__ ((unused)),
++		char *argv[] __attribute__ ((unused)))
++{
++  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
 +
-+	move $a0, $zero
-+	jr   $ra
++  return grub_errno;
++}
 +
-+/*
-+ * void grub_longjmp (jmp_buf env, int val)
-+ */
-+FUNCTION(grub_longjmp)
-+	ld.d $s0, $a0, 0x0
-+	ld.d $s1, $a0, 0x8
-+	ld.d $s2, $a0, 0x10
-+	ld.d $s3, $a0, 0x18
-+	ld.d $s4, $a0, 0x20
-+	ld.d $s5, $a0, 0x28
-+	ld.d $s6, $a0, 0x30
-+	ld.d $s7, $a0, 0x38
-+	ld.d $s8, $a0, 0x40
-+	ld.d $fp, $a0, 0x48
-+	ld.d $sp, $a0, 0x50
-+	ld.d $ra, $a0, 0x58
++static grub_command_t cmd_linux, cmd_initrd;
 +
-+	/* Return 1 if passed 0, otherwise returns the value in place. */
-+	li.w $a0, 1
-+	beqz $a1, 1f
-+	move $a0, $a1
-+1:
-+	jr   $ra
-diff --git a/grub-core/lib/setjmp.S b/grub-core/lib/setjmp.S
-index 9c8721088..cba1d546d 100644
---- a/grub-core/lib/setjmp.S
-+++ b/grub-core/lib/setjmp.S
-@@ -19,6 +19,8 @@
- #include "./arm/setjmp.S"
- #elif defined(__aarch64__)
- #include "./arm64/setjmp.S"
-+#elif defined(__loongarch64)
-+#include "./loongarch64/setjmp.S"
- #elif defined(__riscv)
- #include "./riscv/setjmp.S"
- #else
-diff --git a/include/grub/loongarch64/setjmp.h b/include/grub/loongarch64/setjmp.h
++GRUB_MOD_INIT (linux)
++{
++  cmd_linux = grub_register_command ("linux", grub_cmd_linux,
++				     N_("FILE [ARGS...]"), N_("Load Linux."));
++  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
++				      N_("FILE"), N_("Load initrd."));
++}
++
++GRUB_MOD_FINI (linux)
++{
++  grub_unregister_command (cmd_linux);
++  grub_unregister_command (cmd_initrd);
++}
+diff --git a/include/grub/loongarch64/linux.h b/include/grub/loongarch64/linux.h
 new file mode 100644
-index 000000000..cb3e17763
+index 000000000..76fe693f4
 --- /dev/null
-+++ b/include/grub/loongarch64/setjmp.h
-@@ -0,0 +1,27 @@
++++ b/include/grub/loongarch64/linux.h
+@@ -0,0 +1,31 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2022 Free Software Foundation, Inc.
@@ -175,15 +149,19 @@ index 000000000..cb3e17763
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#ifndef GRUB_SETJMP_CPU_HEADER
-+#define GRUB_SETJMP_CPU_HEADER	1
++#ifndef GRUB_LOONGARCH64_LINUX_HEADER
++#define GRUB_LOONGARCH64_LINUX_HEADER 1
 +
-+typedef grub_uint64_t grub_jmp_buf[12];
++struct linux_loongarch64_kernel_header
++{
++  /*
++   * TODO
++   */
++};
 +
-+int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
-+void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
++#define linux_arch_kernel_header linux_loongarch64_kernel_header
 +
-+#endif /* ! GRUB_SETJMP_CPU_HEADER */
++#endif /* ! GRUB_LOONGARCH64_LINUX_HEADER */
 -- 
 2.35.1
 
