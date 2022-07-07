@@ -1,33 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o9RO9-00006R-DY
-	for mharc-grub-devel@gnu.org; Thu, 07 Jul 2022 09:17:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49118)
+	id 1o9Re7-0005e3-5i
+	for mharc-grub-devel@gnu.org; Thu, 07 Jul 2022 09:34:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55504)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1o9RO5-0008WG-GM
- for grub-devel@gnu.org; Thu, 07 Jul 2022 09:17:47 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:36169)
+ id 1o9Re5-0005dh-9a
+ for grub-devel@gnu.org; Thu, 07 Jul 2022 09:34:17 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:36194)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1o9RNz-0007mk-V4
- for grub-devel@gnu.org; Thu, 07 Jul 2022 09:17:45 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43556 "EHLO
+ id 1o9Re3-0001oc-KF
+ for grub-devel@gnu.org; Thu, 07 Jul 2022 09:34:17 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43586 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2094088AbiGGNRX (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 7 Jul 2022 15:17:23 +0200
+ id S2145843AbiGGNeH (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 7 Jul 2022 15:34:07 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 7 Jul 2022 15:17:20 +0200
+Date: Thu, 7 Jul 2022 15:34:05 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Nicholas Vinson <nvinson234@gmail.com>
+To: hanson.char@gmail.com, hchar@amazon.com
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2] configure.ac: warn if stack-protector not allowed
-Message-ID: <20220707131720.lxzuc2mauhw25vzd@tomti.i.net-space.pl>
-References: <20220706072558.5781-1-nvinson234@gmail.com>
+Subject: Re: [PATCH] Relax memory constraints on required_pages for EFI boot
+Message-ID: <20220707133405.glvuhjke3vzqvqma@tomti.i.net-space.pl>
+References: <20210117224349.70436-1-hchar@amazon.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220706072558.5781-1-nvinson234@gmail.com>
+In-Reply-To: <20210117224349.70436-1-hchar@amazon.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,88 +48,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jul 2022 13:17:48 -0000
+X-List-Received-Date: Thu, 07 Jul 2022 13:34:17 -0000
 
-On Wed, Jul 06, 2022 at 03:25:58AM -0400, Nicholas Vinson wrote:
-> Introduce ERROR_PLATFORM_NOT_SUPPORT_SSP environment variable to treat
-> the '--enable-stack-protector is only supported on EFI platforms'
-> message as a warning instead of an error. If
-> ERROR_PLATFORM_NOT_SUPPORT_SSP is set to 'no' (case-insensitive), then
-> the message will be printed as a warning.  Otherwise, it prints as an
-> error. The default behavior is to print the message as an error.
->
-> For any wrapper build script that has some variation of:
->
->     for p in SELECTED_GRUB_PLATFORMS; do    \
->         configure --enable-stack-protector  \
->             --with-platform${P} ... || die; \
->     done
->     make
->
-> GRUB will fail to build if SELECTED_GRUB_PLATFORMS contains a platform
-> that does not support SSP.
->
-> Such wrapper scripts need to work-around this issue by modifying the
-> above for-loop, so it conditionally passes '--enable-stack-protector' to
-> configure for the proper GRUB platform(s).
->
-> However, if the above example is modified to have to conditionally pass
-> in --enable-stack-protector, its behavior is effectively the same as the
-> proposed change. Additionally, The list of SSP supported platforms is
-> now in 2 places. One in the configure script and one in the build
-> wrapper script. If the second list is not properly maintained it could
-> mistakenly disable SSP for a platform that later gained support for it.
->
-> Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
+Hi,
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-But one nit below...
-
-> ---
->  configure.ac | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
+On Sun, Jan 17, 2021 at 02:43:50PM -0800, Hanson Char via Grub-devel wrote:
+> (Finally figured out how to git send-email on this patch properly.)
 >
-> diff --git a/configure.ac b/configure.ac
-> index 57fb70945..a08f3285e 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -36,6 +36,10 @@ dnl description of the relationships between them.
+> As reported earlier, when booted in UEFI mode, Grub would fail to load a
+> ramdisk of size larger than "(total_pages >> 2)" with
 >
->  AC_INIT([GRUB],[2.11],[bug-grub@gnu.org])
+>     "error: out of memory"
 >
-> +AS_CASE(["$ERROR_PLATFORM_NOT_SUPPORT_SSP"],
-> +  [n | no | nO | N | No | NO], [ERROR_PLATFORM_NOT_SUPPORT_SSP=no],
-> +  [ERROR_PLATFORM_NOT_SUPPORT_SSP=yes])
-> +
->  # We don't want -g -O2 by default in CFLAGS
->  : ${CFLAGS=""}
+> (https://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/kern/efi/mm.c#n616)
 >
-> @@ -1342,6 +1346,7 @@ AC_ARG_ENABLE([stack-protector],
->  			     [enable the stack protector]),
->  	      [],
->  	      [enable_stack_protector=no])
-> +
+> Further investigation into the EFI memory map indicates the current limit of
+> MAX_HEAP_MEMORY and the use of a quarter of the total_pages returned from EFI
+> available memory (type 7) as the default seems arbitrary and unnecessary.
+>
+> Therefore this proposed patch removes the aribrary limit, and lets Grub make
+> full use of the EFI available memory reported by the BIOS.
+>
+> The patch has been successfully tested to load large ramdisk with size that
+> would otherwise fail.
 
-I think this change can be dropped...
-
->  if test "x$enable_stack_protector" = xno; then
->    if test "x$ssp_possible" = xyes; then
->      # Need that, because some distributions ship compilers that include
-> @@ -1349,7 +1354,12 @@ if test "x$enable_stack_protector" = xno; then
->      TARGET_CFLAGS="$TARGET_CFLAGS -fno-stack-protector"
->    fi
->  elif test "x$platform" != xefi; then
-> -  AC_MSG_ERROR([--enable-stack-protector is only supported on EFI platforms])
-> +  if test "$ERROR_PLATFORM_NOT_SUPPORT_SSP" = "yes"; then
-> +    AC_MSG_ERROR([--enable-stack-protector is only supported on EFI platforms])
-> +  else
-> +    AC_MSG_WARN([--enable-stack-protector is only supported on EFI platforms])
-> +  fi
-> +  enable_stack_protector=no
->  elif test "x$ssp_global_possible" != xyes; then
->    AC_MSG_ERROR([--enable-stack-protector is not supported (compiler doesn't support -mstack-protector-guard=global)])
->  else
+I am not sure you still care about the issue but I want to give you
+heads up we have just merged alternative solution into the GRUB upstream
+which should solve your problem. It would be nice if you could test it
+and tell us how it works for you.
 
 Daniel
 
