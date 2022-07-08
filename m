@@ -1,58 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1o9g2o-0001Nj-Ka
-	for mharc-grub-devel@gnu.org; Fri, 08 Jul 2022 00:56:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41066)
+	id 1o9kse-00008a-2S
+	for mharc-grub-devel@gnu.org; Fri, 08 Jul 2022 06:06:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47076)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjg59@codon.org.uk>)
- id 1o9g2m-0001NY-MR
- for grub-devel@gnu.org; Fri, 08 Jul 2022 00:56:44 -0400
-Received: from cavan.codon.org.uk ([176.126.240.207]:40520)
+ (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1o9ksW-0008TX-7o
+ for grub-devel@gnu.org; Fri, 08 Jul 2022 06:06:28 -0400
+Received: from jpoiret.xyz ([206.189.101.64]:38980)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjg59@codon.org.uk>)
- id 1o9g2k-0005i2-4X
- for grub-devel@gnu.org; Fri, 08 Jul 2022 00:56:44 -0400
-Received: by cavan.codon.org.uk (Postfix, from userid 1000)
- id 3424340A61; Fri,  8 Jul 2022 05:56:38 +0100 (BST)
-Date: Fri, 8 Jul 2022 05:56:38 +0100
-From: Matthew Garrett <mjg59@srcf.ucam.org>
-To: Brendan Trotter <btrotter@gmail.com>
-Cc: "Daniel P. Smith" <dpsmith@apertussolutions.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
- Alec Brown <alec.r.brown@oracle.com>,
- Kanth Ghatraju <kanth.ghatraju@oracle.com>,
- Ross Philipson <ross.philipson@oracle.com>,
- "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>,
- "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
- "persaur@gmail.com" <persaur@gmail.com>,
- "Yoder, Stuart" <stuart.yoder@arm.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>,
- James Bottomley <James.Bottomley@hansenpartnership.com>,
- "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>,
- linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
- James Morris <jmorris@namei.org>
-Subject: Re: Linux DRTM on UEFI platforms
-Message-ID: <20220708045638.GA27939@srcf.ucam.org>
-References: <20220329174057.GA17778@srcf.ucam.org>
- <f9622b47-c45f-8c91-cb85-e5db7fd541cf@apertussolutions.com>
- <CAMj1kXEUT8BK_akqjF1Wx0JkLniFyV_h9s1TfQnPqfxCHsKfWw@mail.gmail.com>
- <7aab2990-9c57-2456-b08d-299ae96ac919@apertussolutions.com>
- <CAELHeEfZ-feZnexp7Gx3VAJPerENcoO1Uccbe3xxUX95jvLUdA@mail.gmail.com>
- <b1e7b545-8e66-5dc0-ff5a-9f69d1751a5f@apertussolutions.com>
- <CAELHeEcEN=4YrPJROvzHoOiqqe5Bk0f8pDCZDnQ6aS=2LdwNow@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <dev@jpoiret.xyz>) id 1o9ksU-0006r1-Eu
+ for grub-devel@gnu.org; Fri, 08 Jul 2022 06:06:27 -0400
+Received: from authenticated-user (jpoiret.xyz [206.189.101.64])
+ by jpoiret.xyz (Postfix) with ESMTPA id B5C2A185303;
+ Fri,  8 Jul 2022 10:06:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jpoiret.xyz; s=dkim;
+ t=1657274784;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=o+oHFjCpJEhR0knE6Yr54Noxj17McbMrfN+qS8gEWsg=;
+ b=pxAxjtTek1UFJxzZLwTiJIncTY2Vwja3l6byOM6qtDhWF2EtTKA3C9+RMpnarsM0EWDSmd
+ ZEgtztXE4oxDnQ7TcQAYWRcODP1GU+SCmrKnIDrLmQtTDmARG13ARNip3o+4cvJAsg6YCv
+ sCBROT3wV5yAicYObqYMaou8/UtXIcWUcKJ4f9gCLwyd2LelMCnrML1yrVKTtNlD8JTErJ
+ lN7QioLaapXgr1jmdBfsIKb8vcfZ3cXZBLLeZ6fz6w6qsBJrTvCD3z9wzY9wG9hFa0w99R
+ dmzOBfBWNw9SCXJACKWOFdCkzZC2q/2NqNWRkRJBpbjHvt9Qh352kWWC6HDh7g==
+From: Josselin Poiret <dev@jpoiret.xyz>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: development@efficientek.com, Daniel Kiper <daniel.kiper@oracle.com>,
+ Patrick Steinhardt <ps@pks.im>, Michael Chang <mchang@suse.com>,
+ grub-devel@gnu.org, Josselin Poiret <dev@jpoiret.xyz>
+Subject: [PATCH v6 1/2] devmapper/getroot: Have devmapper recognize LUKS2
+Date: Fri,  8 Jul 2022 12:06:07 +0200
+Message-Id: <f4cbda4142fba7a5c975aea33a15c78e74e8a607.1657273978.git.dev@jpoiret.xyz>
+In-Reply-To: <cover.1657273978.git.dev@jpoiret.xyz>
+References: <cover.1657273978.git.dev@jpoiret.xyz>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAELHeEcEN=4YrPJROvzHoOiqqe5Bk0f8pDCZDnQ6aS=2LdwNow@mail.gmail.com>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-Received-SPF: pass client-ip=176.126.240.207; envelope-from=mjg59@codon.org.uk;
- helo=cavan.codon.org.uk
-X-Spam_score_int: -16
-X-Spam_score: -1.7
-X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9,
- HEADER_FROM_DIFFERENT_DOMAINS=0.249, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+Content-Transfer-Encoding: 8bit
+Authentication-Results: jpoiret.xyz;
+ auth=pass smtp.auth=jpoiret@jpoiret.xyz smtp.mailfrom=dev@jpoiret.xyz
+X-Spamd-Bar: /
+Received-SPF: pass client-ip=206.189.101.64; envelope-from=dev@jpoiret.xyz;
+ helo=jpoiret.xyz
+X-Spam_score_int: 4
+X-Spam_score: 0.4
+X-Spam_bar: /
+X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FROM_SUSPICIOUS_NTLD=0.499,
+ PDS_OTHER_BAD_TLD=1.997, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -66,21 +60,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jul 2022 04:56:44 -0000
+X-List-Received-Date: Fri, 08 Jul 2022 10:06:28 -0000
 
-On Fri, Jul 08, 2022 at 01:06:19PM +0930, Brendan Trotter wrote:
+Changes UUID comparisons so that LUKS1 and LUKS2 are both recognized
+as being LUKS cryptodisks.
 
-> This leaves me wondering what your true motivation is. Are you trying
-> to benefit GRUB/Trenchboot (at the expense of security, end-user
-> convenience, distro installer hassle, etc); or trying to manufacture
-> scope for future man-in-the middle attacks (by promoting a solution
-> that requires something between firmware and kernel)?
+Signed-off-by: Josselin Poiret <dev@jpoiret.xyz>
+---
+ grub-core/osdep/devmapper/getroot.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-The described mechanism doesn't require trusting the code that's in the 
-middle - if the state is perturbed by this code, the measurements will 
-be different, and the system will be untrusted. I agree that this 
-implementation is more complicated than just leaving it all up to the 
-kernel, but I'm having a *lot* of trouble seeing how this has any impact 
-on its security. Jumping immediately to impugning the motivation of the 
-people involved is entirely inappropriate.
+diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
+index 9ba5c9865..2bf4264cf 100644
+--- a/grub-core/osdep/devmapper/getroot.c
++++ b/grub-core/osdep/devmapper/getroot.c
+@@ -138,7 +138,8 @@ grub_util_get_dm_abstraction (const char *os_dev)
+       grub_free (uuid);
+       return GRUB_DEV_ABSTRACTION_LVM;
+     }
+-  if (strncmp (uuid, "CRYPT-LUKS1-", 12) == 0)
++  if (strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
++      || strncmp (uuid, "CRYPT-LUKS2-", sizeof ("CRYPT-LUKS2-") - 1) == 0)
+     {
+       grub_free (uuid);
+       return GRUB_DEV_ABSTRACTION_LUKS;
+@@ -179,7 +180,9 @@ grub_util_pull_devmapper (const char *os_dev)
+ 	  grub_util_pull_device (subdev);
+ 	}
+     }
+-  if (uuid && strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
++  if (uuid
++      && (strncmp (uuid, "CRYPT-LUKS1-", sizeof ("CRYPT-LUKS1-") - 1) == 0
++          || strncmp (uuid, "CRYPT-LUKS2-", sizeof ("CRYPT-LUKS2-") - 1) == 0)
+       && lastsubdev)
+     {
+       char *grdev = grub_util_get_grub_dev (lastsubdev);
+@@ -253,11 +256,11 @@ grub_util_get_devmapper_grub_dev (const char *os_dev)
+       {
+ 	char *dash;
+ 
+-	dash = grub_strchr (uuid + sizeof ("CRYPT-LUKS1-") - 1, '-');
++	dash = grub_strchr (uuid + sizeof ("CRYPT-LUKS*-") - 1, '-');
+ 	if (dash)
+ 	  *dash = 0;
+ 	grub_dev = grub_xasprintf ("cryptouuid/%s",
+-				   uuid + sizeof ("CRYPT-LUKS1-") - 1);
++				   uuid + sizeof ("CRYPT-LUKS*-") - 1);
+ 	grub_free (uuid);
+ 	return grub_dev;
+       }
+-- 
+2.36.1
+
 
