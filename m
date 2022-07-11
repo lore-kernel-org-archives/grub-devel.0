@@ -1,77 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oAt97-0000eu-HG
-	for mharc-grub-devel@gnu.org; Mon, 11 Jul 2022 09:08:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55530)
+	id 1oAzD5-0001cs-0r
+	for mharc-grub-devel@gnu.org; Mon, 11 Jul 2022 15:36:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49224)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1oAt95-0000ZG-Ie
- for grub-devel@gnu.org; Mon, 11 Jul 2022 09:08:15 -0400
-Received: from mail-qv1-xf2d.google.com ([2607:f8b0:4864:20::f2d]:39478)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1oAt93-0001lx-K7
- for grub-devel@gnu.org; Mon, 11 Jul 2022 09:08:15 -0400
-Received: by mail-qv1-xf2d.google.com with SMTP id nd6so299597qvb.6
- for <grub-devel@gnu.org>; Mon, 11 Jul 2022 06:08:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=message-id:date:mime-version:user-agent:subject:content-language:to
- :references:from:in-reply-to:content-transfer-encoding;
- bh=6Yl7JmZ/OEMDoMis7vbAvepP5l5pi832+rknP/+vp3c=;
- b=EnmYGPrqCJjBafzzHdzGFE3yLg6WsKuE+Alfr6zYNqTJzsgINFgnkEQxuAFy59T90C
- 37K6fa7gjjyPKe0HdTl5W/1Dr9nRZ5FQ6Guq0J1R79ZM8NIjLraWFQFF//xydVlS77yT
- PdBJ8JzgJX28XNPIBcyKP26lLlkJfyZtYVC9aUMhL4s9V1j6FRLNQtNFCFwe3UfCO5O2
- cyLqiugfJul0jW6nAkBMt5lLdETJ/sEOwBeb2amQNt52hBkBCTSNAfPIAnywBTWUdghF
- 4I24r5w5FGf4dB6BAggQBTCwW5z1BAFkd4SCp+r37lYLqnnYcuvwJpF+PjZM7EtrF/d2
- Gkpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:message-id:date:mime-version:user-agent:subject
- :content-language:to:references:from:in-reply-to
- :content-transfer-encoding;
- bh=6Yl7JmZ/OEMDoMis7vbAvepP5l5pi832+rknP/+vp3c=;
- b=fF7PGriosoyGg0VdcGeEkBKhgHtk/5ENJHCSA50/yfZHuZtglQ39UnSQfHPMJtzpW+
- tjiArBqMzcg5Kbf1+6n7ZCkb+Hgp850cTOtWrGfwT9Q4QRKp9ET7okKA3O4c/mVogYY3
- skjGnLsQMJTvRDOzLXZmjWsdDnew3XyEBgwQJNy718FoMlbguJk5qzJu3YSYQSHV7x5p
- RF87t0AGHntLlBojzxzVeEesPWIubLh6uLEIdBPgkTp5oMiNHYsFOIJMWKOrBrHstR9z
- uOzTpr7Aff5pY+EL/aQPD26lZo310oykWtur8x118N/TINpvGrhXBW2q614yNjRG/FrF
- 2B9A==
-X-Gm-Message-State: AJIora/Ls6paEePhpBh2xlwSdQunUtejSR6tMwWLtkvv5a/3fbKfoEx4
- TGmtDl1b4UOaxM86ONuSqI2H05MRtT4=
-X-Google-Smtp-Source: AGRyM1tIsGA/WgpRD+DSDoGso6GauRCFzu/JzJvI3t4jm9PawSAzfgG8ZQrIQSw/O/bc8GBKZd7tDw==
-X-Received: by 2002:ad4:5aee:0:b0:473:6a3f:bd4c with SMTP id
- c14-20020ad45aee000000b004736a3fbd4cmr4323980qvh.105.1657544891046; 
- Mon, 11 Jul 2022 06:08:11 -0700 (PDT)
-Received: from ?IPV6:2602:47:d930:400:4a:b95f:f603:b11d?
- ([2602:47:d930:400:4a:b95f:f603:b11d])
- by smtp.gmail.com with ESMTPSA id
- i5-20020ac87645000000b00304efba3d84sm5272826qtr.25.2022.07.11.06.08.09
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 11 Jul 2022 06:08:10 -0700 (PDT)
-Message-ID: <a062b089-f51b-3a21-16ce-06d63bce6fbd@gmail.com>
-Date: Mon, 11 Jul 2022 09:08:09 -0400
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1oAzD3-0001ca-HX
+ for grub-devel@gnu.org; Mon, 11 Jul 2022 15:36:45 -0400
+Received: from mail-4018.proton.ch ([185.70.40.18]:43480)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1oAzCn-0003H0-Gc
+ for grub-devel@gnu.org; Mon, 11 Jul 2022 15:36:36 -0400
+Date: Mon, 11 Jul 2022 19:35:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
+ s=protonmail; t=1657568161; x=1657827361;
+ bh=mxMJ2MUz4jY10kpcI5zIgSRCryBqwNiWcXWLLc37IHs=;
+ h=Date:To:From:Reply-To:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID;
+ b=eKAUKV/Z9dzu8mlfHxKam8YB222XyU+r9j9LUVtBztx49QI1tuqdLNehH3r4s80fi
+ vnO0E9OP12XPPUhb+q/ZNUz2jc8N8eGMVl5aitEE7Zf+gUJrM+RdNROuyeTK8068zi
+ Pu+sKRIIVo/EDoV+nbsvUoE2OGPdOzqEAkZIowErpFFei/qX/oizqFsZplaS8079lW
+ KbHwgCMUYMkqjkr+NfPsci1pMFxPmoVk4ohP9zJOnCAnhxUrrfR7V/vaI75ZX7ZKNu
+ vAPSuuVeBpXpsK5IsdT5to3rzK3YUTlzkQDoW+Rv4c0yEbO/BfYslxgsvT5+Tp+8Wt
+ ShU9CWtEyhHRQ==
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: Maxim Fomin <maxim@fomin.one>
+Reply-To: Maxim Fomin <maxim@fomin.one>
+Subject: [PATCH v4 1/1] plainmount: Support plain encryption mode
+Message-ID: <CoBoeYwTVdvvyog82a7nP5h8wbkd0v1QfTF4k3-wExchYEgcJVJ9Ujt5hs4xej-rtQRedJjlP0u5pIHS2D98EtrkPXcagfuWBjUNG10BnZg=@fomin.one>
+In-Reply-To: <20220710160753.7b8a243c@crass-HP-ZBook-15-G2>
+References: <mAa5F5ttTvw3qHB4UM8vhRKYYxveJRHjHhha2kcReKDsKDUwDmlQQ6Fe2DIVgiDlKfFW5PiBKyfaeCB0fa2SDqyrto-WAKgs93siVUgv-os=@fomin.one>
+ <20220710160753.7b8a243c@crass-HP-ZBook-15-G2>
+Feedback-ID: 10594471:user:proton
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.9.1
-Subject: Re: [PATCH v5 1/2] json: Add function to unescape JSON-encoded strings
-Content-Language: en-US
-To: grub-devel@gnu.org
-References: <cover.1657536104.git.ps@pks.im>
- <ebab6b092c923d41b573b9c35ca0244a550225a1.1657536104.git.ps@pks.im>
-From: Nicholas Vinson <nvinson234@gmail.com>
-In-Reply-To: <ebab6b092c923d41b573b9c35ca0244a550225a1.1657536104.git.ps@pks.im>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2d;
- envelope-from=nvinson234@gmail.com; helo=mail-qv1-xf2d.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.70.40.18; envelope-from=maxim@fomin.one;
+ helo=mail-4018.proton.ch
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -84,203 +54,250 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Jul 2022 13:08:15 -0000
+X-List-Received-Date: Mon, 11 Jul 2022 19:36:45 -0000
 
-On 7/11/22 06:44, Patrick Steinhardt wrote:
-> JSON strings require certain characters to be encoded, either by using a
-> single reverse solidus character "\" for a set of popular characters, or
-> by using a Unicode representation of "\uXXXXX". The jsmn library doesn't
-> handle unescaping for us, so we must implement this functionality for
-> ourselves.
-> 
-> Add a new function `grub_json_unescape ()` that takes a potentially
-> escaped JSON string as input and returns a new unescaped string.
-> 
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> ---
->   grub-core/lib/json/json.c | 118 ++++++++++++++++++++++++++++++++++++++
->   grub-core/lib/json/json.h |  12 ++++
->   2 files changed, 130 insertions(+)
-> 
-> diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
-> index 1c20c75ea..1eadd1ce9 100644
-> --- a/grub-core/lib/json/json.c
-> +++ b/grub-core/lib/json/json.c
-> @@ -262,3 +262,121 @@ grub_json_getint64 (grub_int64_t *out, const grub_json_t *parent, const char *ke
->   
->     return GRUB_ERR_NONE;
->   }
-> +
-> +grub_err_t
-> +grub_json_unescape (char **out, grub_size_t *outlen, const char *in, grub_size_t inlen)
-> +{
-> +  grub_err_t ret = GRUB_ERR_NONE;
-> +  grub_size_t inpos, resultpos;
-> +  char *result;
-> +
-> +  if (out == NULL || outlen == NULL)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("output parameters are not set"));
-> +
-> +  result = grub_calloc (1, inlen + 1);
-> +  if (result == NULL)
-> +    return GRUB_ERR_OUT_OF_MEMORY;
-> +
-> +  for (inpos = resultpos = 0; inpos < inlen; inpos++)
-> +    {
-> +      if (in[inpos] == '\\')
-> +	{
-> +	  inpos++;
-> +	  if (inpos >= inlen)
-> +	    {
-> +	      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("expected escaped character"));
-> +	      goto err;
-> +	    }
-> +
-> +	  switch (in[inpos])
-> +	    {
-> +	      case '"':
-> +		result[resultpos++] = '"';
-> +		break;
-> +
-> +	      case '/':
-> +		result[resultpos++] = '/';
-> +		break;
-> +
-> +	      case '\\':
-> +		result[resultpos++] = '\\';
-> +		break;
-> +
-> +	      case 'b':
-> +		result[resultpos++] = '\b';
-> +		break;
-> +
-> +	      case 'f':
-> +		result[resultpos++] = '\f';
-> +		break;
-> +
-> +	      case 'r':
-> +		result[resultpos++] = '\r';
-> +		break;
-> +
-> +	      case 'n':
-> +		result[resultpos++] = '\n';
-> +		break;
-> +
-> +	      case 't':
-> +		result[resultpos++] = '\t';
-> +		break;
-> +
-> +	      case 'u':
-> +		{
-> +		  char values[4] = {0};
-> +		  unsigned i;
-> +
-> +		  inpos++;
-> +		  if (inpos + ARRAY_SIZE(values) > inlen)
-> +		    {
-> +		      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unicode sequence too short"));
-> +		      goto err;
-> +		    }
+------- Original Message -------
+On Sunday, July 10th, 2022 at 9:07 PM, Glenn Washburn <development@efficien=
+tek.com> wrote:
 
-I recommend relaxing these errors a little bit. While technically
-correct, I'm thinking it might serve GRUB better to be a bit more
-forgiving.
+> > +
+> > +plainmount hd0,gpt1 -o 1048576
+> > +
+> > +
+> > +both create virtual devices with 1MiB offset on top of the specified p=
+artition. The
+> > +option @option{-o} is useful to specify offset which is not aligned to=
+ 512 byte
+>
+>
+> I just noticed that the code takes this parameter and turns it into a
+> number of sectors that the data is offset from the start of the device.
+> Thus internally this gets rounded down to be sector aligned anyway. In
+> fact, its aligned to the size of the sector specified with the -S
+> option. So we should get rid of the -o entirely. In fact, -o will not
+> work if it is not a multiple of the sector size specified with -S.
 
-Perhaps something like:
+Option -o is taken as a byte number, not as a sector number, it is not mult=
+iplied
+by 512 or by sector size. However later, indeed it is truncated to a sector=
+ size,
+loosing its meaning. I agree with the rest of the comment, this option is i=
+rrelevant
+and should be removed.
 
-if the input is '\u????' where ? is not a hex digit, set the value to
-'u', and process ???? separately.
+>
+> > +sector size. Note: current cryptsetup implementation of plain mode and=
+ LUKS v1 restricts
+> > +alignment to 512 byte sector size. Specifying arbitrary byte alignment=
+ is useful only to
+> > +open LUKS v2 volume if master key is known or to open the volume encry=
+pted by other
+> > +cryptographic implementation. Note: in LUKS revealing master key is no=
+t recommended
+> > +because it allows to open encrypted device directly bypassing the head=
+er and LUKS
+> > +security features.
+>
+>
+> These "Notes" should probably be reorganized as @footnote{Put note
+> inside of this.} You have two notes here, so perhaps two foot notes,
+> although it looks like here you have a nested note. I'm not sure if you
+> can have nested footnotes.
 
-if ???? is less than ARRAY_SIZE chars, left-pad ???? with 0s* until it's
-the correct length then convert the value.
+I can change them to be just a single note.
 
-(* I don't mean to literally pad. I mean to treat the short number as if
-it was left-padded with 0s)
+> > +
+> > +Password can be specified in two ways: as a password data from a keyfi=
+le or as a secret
+> > +passphrase. The keyfile parameter @option{-d} specifies path to the ke=
+yfile containing
+> > +password data and has higher priority than the other password method. =
+Specified password
+> > +data in this mode is not hashed. The option @option{-O} specifies offs=
+et in terms of bytes
+>
+>
+> Hmm its not hashed? I thought a keyfile that contains 4 characters
+> "pass" would be the same as entering "pass" as the secret passphrase.
+> If the keyfile is not hashed, then the derived master key is different.
+> Are you Am I mistaken or missing something?
 
-> +
-> +		  for (i = 0; i < ARRAY_SIZE(values); i++)
-> +		    {
-> +		      char c = in[inpos++];
-> +
-> +		      if (c >= '0' && c <= '9')
-> +			values[i] = c - '0';
-> +		      else if (c >= 'A' && c <= 'F')
-> +			values[i] = c - 'A' + 10;
-> +		      else if (c >= 'a' && c <= 'f')
-> +			values[i] = c - 'a' + 10;
-> +		      else
-> +			{
+I have taken this behavior from cryptsetup. Having binary key file data dir=
+ectly allows
+to have arbitrary password (not necessarily typable with a keyboard). Such =
+feature is not
+very popular, but it exists. This feature is connected with use cases where=
+ user types
+password in non-English keyboard (possibly, a letter which is not easily en=
+coded in UTF,
+or which encoding depends on keyboard layout), which cannot be typed at ano=
+ther computer.
 
-With a similar argument here. Treat the short ???? as suggested above
-and resume normal processing at the non-hex digit position.
+> > +of the password data from the start of the keyfile. This option has no=
+ effect without the
+> > +option @option{-d}. Offset of password data in the keyfile can be spec=
+ified directly with
+> > +option @option{-d} and GRUB blocklist syntax (for example: '-d (hd0,gp=
+t1)2048+').
+>
+>
+> Should this be -O instead of -d?
 
-> +			  ret = grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +					    N_("unicode sequence with invalid character '%c'"), c);
-> +			  goto err;
-> +			}
-> +		    }
-> +
-> +		  if (values[0] != 0 || values[1] != 0)
-> +		    result[resultpos++] = values[0] << 4 | values[1];
-> +		  result[resultpos++] = values[2] << 4 | values[3];
-> +
-> +		  /* Offset the increment that's coming in via the loop increment. */
-> +		  inpos--;
-> +
-> +		  break;
-> +		}
-> +
-> +	      default:
-> +		ret = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized escaped character '%c'"), in[inpos]);
-> +		goto err;
+Why? The last part of quoted text says that alternative to option -O is the=
+ blocklist syntax
+which is part of the -d option.
 
-And the final prong of the suggestion would be here. Treat the improper
-escape as if it had not been escaped at all or as '\\?' where '?' is the
-escaped character.
+> > +configured when creating the encrypted volume. Attempting to decrypt s=
+uch volume with
+> > +different sector size than it was created with will not result in an e=
+rror, but will
+> > +decrypt to random bytes and thus prevent accessing the volume.
+>
+>
+> Actually, some sectors will be decrypted correctly. So perhaps we
+> should say "but not all sectors will be properly decrypted, generally
+> causing the volume to be inaccessible"
 
-Thanks,
-Nicholas Vinson
+I would not complicate explanation. The difference between decrypted in suc=
+h 'strange'
+scenario FS and normal FS is so large, that no fs will work. For example, I=
+ have a BTRFS
+on top of -S 4096 encrypted partition. Once on live system (not GRUB) I for=
+got to type
+-S 4096 and received internal BTRFS error in dmesg saying something about b=
+ad internal
+metadata state and then general mount error. So yes, BTRFS can recognize th=
+at this is a
+BTRFS partition, but will refuse to mount. In GRUB mode such device (wrong =
+sector size)
+is not recognized too. I think what can be added here is at most a line say=
+ing that FS
+may ocassionally detect underlying FS, but will refuse to mount.
 
-> +	    }
-> +	}
-> +      else
-> +	  result[resultpos++] = in[inpos];
-> +    }
-> +
-> +  *out = result;
-> +  *outlen = resultpos;
-> +
-> + err:
-> +  if (ret != GRUB_ERR_NONE)
-> +    grub_free (result);
-> +
-> +  return ret;
-> +}
-> diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
-> index 4ea2a22d8..626074c35 100644
-> --- a/grub-core/lib/json/json.h
-> +++ b/grub-core/lib/json/json.h
-> @@ -125,4 +125,16 @@ extern grub_err_t EXPORT_FUNC(grub_json_getint64) (grub_int64_t *out,
->   						   const grub_json_t *parent,
->   						   const char *key);
->   
-> +/*
-> + * Unescape escaped characters and Unicode sequences in the
-> + * given JSON-encoded string. Returns a newly allocated string
-> + * passed back via the `out` parameter that has a length of
-> + * `*outlen`.
-> + *
-> + * See https://datatracker.ietf.org/doc/html/rfc8259#section-7 for more
-> + * information on escaping in JSON.
-> + */
-> +extern grub_err_t EXPORT_FUNC(grub_json_unescape) (char **out, grub_size_t *outlen,
-> +						   const char *in, grub_size_t inlen);
-> +
->   #endif
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+> > +
+> > +Successfully decrypted disks are named as (cryptoX) and have linear nu=
+meration
+> > +with other decrypted by cryptodisk devices. If the encrypted disk host=
+s some higher
+> > +level abstraction (like LVM2 or MDRAID) it will be created under a sep=
+arate device
+> > +namespace in addition to the cryptodisk namespace.
+>
+>
+> This is standard cryptomount behavior. I think it makes more sense to
+> have some version of this paragraph in cryptomount and make a note here
+> that it behaves like cryptomount.
+
+Do you mean to add this information in cryptomount doc as a part of this pa=
+tch?
+
+
+> > +#include <grub/cryptodisk.h>
+> > +#include <grub/dl.h>
+> > +#include <grub/err.h>
+> > +#include <grub/extcmd.h>
+> > +#include <grub/partition.h>
+> > +#include <grub/file.h>
+> > +
+> > +
+> > +GRUB_MOD_LICENSE ("GPLv3+");
+> > +char PLAINMOUNT_DEFAULT_UUID[] =3D "109fea84-a6b7-34a8-4bd1-1c506305a4=
+00";
+> > +#define BITS_PER_BYTE 8
+> > +#define PLAINMOUNT_DEFAULT_SECTOR_SIZE 512
+>
+>
+> Minor nit, I'd rather have these defines before the definition of
+> PLAINMOUNT_DEFAULT_UUID.
+
+The comment later says about making it a #define instead of char[]. I made =
+it
+char[] because it was more convenient for previous version of the code whic=
+h
+is not true in current version. Yes, I can change that.
+
+
+>
+> > +{
+> > + grub_size_t pos =3D 0;
+> > +
+> > + /* Size of user_uuid is checked in main func /
+> > + if (user_uuid)
+> > + grub_memcpy (dev->uuid, user_uuid, grub_strlen (user_uuid));
+> > + else
+> > + {
+> > + /
+> > + * Set default UUID. Last digits start from 1 and are incremented for
+> > + * each new plainmount device.
+> > + * snprintf() sets uuid to ' ...x' where x starts from 1.
+> > + */
+> > + grub_snprintf (dev->uuid, sizeof (dev->uuid)-1, "%36lx", dev->id+1);
+> > + while (dev->uuid[pos++] =3D=3D ' ');
+> > + grub_memcpy (dev->uuid, PLAINMOUNT_DEFAULT_UUID, pos-1);
+>
+>
+> I'm wondering if there's a good reason to have PLAINMOUNT_DEFAULT_UUID
+> not be a #define, which I think makes more sense and would be expected
+> if just reading this part of the code.
+
+OK.
+
+> > + if (dev->total_sectors =3D=3D 0)
+> > + return grub_error (GRUB_ERR_BAD_DEVICE, N_("cannot set specified sect=
+or size on disk %s"),
+> > + disk->name);
+> > +
+> > + /* Configure device offset */
+> > + dev->offset_sectors =3D grub_divmod64 (offset, sector_size, NULL);
+>
+>
+> Something I didn't catch before. Since there is only offset_sectors,
+> there can be no non-sector aligned offsets. Thus it really doesn't make
+> sense to have a '-o' option, blocklists will do everything that is
+> needed, and more actually. If you have a plainmount volume with sector
+> size 4096 at offset 2048 in (hd0), you can not access it using "-o
+> 2048". That will cause grub_divmod64() above to return 0 (2048/4096).
+> However creating a loopback device using "(hd0)+4" will work. This is
+> partly a limitation of the current cryptodisk code. Perhaps there
+> should be a dev->offset_partial that is the number of bytes to add to
+>
+> the offset_sectors to get the byte offset. That would be a different
+> patch series though. And I'm not convinced that its very useful (if you
+> have a convincing use-case I'm open to it).
+
+I also think that -o option is useless in current conditions.
+
+> > +
+> > + if (len > size)
+> > + len =3D size;
+> > +
+> > + grub_crypto_hash (dev->hash, dh, p, grub_strlen (p));
+> > + }
+> > + grub_free (p);
+> > + return plainmount_setkey (dev, derived_hash, key_size);
+> > +}
+> > +
+> > +
+> > +/* Read key material from keyfile */
+> > +static grub_err_t
+> > +plainmount_configure_keyfile (grub_cryptodisk_t dev, char *keyfile, gr=
+ub_uint8_t *key_data,
+>
+>
+> I don't think key_data needs to be passed here. Its only used to put
+> data read from the key file, but never used outside of this function.
+> My guess is that you're wanting to avoid allocating a buffer of
+> GRUB_CRYPTODISK_MAX_PASSPHRASE twice. But its strange to have a
+> function that takes a buffer that it unconditionally overwrites and
+> where that buffer is not used after the function.
+>
+> Thinking about it more, plainmount_configure_password and
+> plainmount_configure_keyfile should probably be refactored. I'm
+> thinking that neither function should call plainmount_setkey(), but
+> should have key_data as an out parameter and have plainmount_setkey()
+> called from grub_cmd_plainmount(). I'm also open to something other
+> than my above suggestion too.
+
+I am OK with moving a call to setkey() outside of these two functions.
 
