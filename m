@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oBFyO-0006FF-8k
-	for mharc-grub-devel@gnu.org; Tue, 12 Jul 2022 09:30:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37782)
+	id 1oBG6s-0006j4-RG
+	for mharc-grub-devel@gnu.org; Tue, 12 Jul 2022 09:39:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40664)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oBFyD-00069b-TC
- for grub-devel@gnu.org; Tue, 12 Jul 2022 09:30:34 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:42204)
+ id 1oBG6k-0006fF-6H
+ for grub-devel@gnu.org; Tue, 12 Jul 2022 09:39:23 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:42215)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oBFyB-000168-T1
- for grub-devel@gnu.org; Tue, 12 Jul 2022 09:30:33 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44544 "EHLO
+ id 1oBG6i-0003Nl-Bu
+ for grub-devel@gnu.org; Tue, 12 Jul 2022 09:39:21 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44550 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2145843AbiGLNaY (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 12 Jul 2022 15:30:24 +0200
+ id S2145843AbiGLNjP (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 12 Jul 2022 15:39:15 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 12 Jul 2022 15:30:22 +0200
+Date: Tue, 12 Jul 2022 15:39:13 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Glenn Washburn <development@efficientek.com>
-Subject: Re: [PATCH v5 2/2] luks2: Fix decoding of digests and salts with
- escaped chars
-Message-ID: <20220712133022.ybsq6w3foq5ynlhv@tomti.i.net-space.pl>
+To: ps@pks.im
+Cc: grub-devel@gnu.org, Nicholas Vinson <nvinson234@gmail.com>
+Subject: Re: [PATCH v5 1/2] json: Add function to unescape JSON-encoded strings
+Message-ID: <20220712133913.ze6dkcbrlp5q5hkq@tomti.i.net-space.pl>
 References: <cover.1657536104.git.ps@pks.im>
- <60ccd669d4d7fc24b92e453a9a95f3fd915b1f8e.1657536104.git.ps@pks.im>
+ <ebab6b092c923d41b573b9c35ca0244a550225a1.1657536104.git.ps@pks.im>
+ <a062b089-f51b-3a21-16ce-06d63bce6fbd@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <60ccd669d4d7fc24b92e453a9a95f3fd915b1f8e.1657536104.git.ps@pks.im>
+In-Reply-To: <a062b089-f51b-3a21-16ce-06d63bce6fbd@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,101 +50,163 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jul 2022 13:30:35 -0000
+X-List-Received-Date: Tue, 12 Jul 2022 13:39:29 -0000
 
-On Mon, Jul 11, 2022 at 12:44:59PM +0200, Patrick Steinhardt wrote:
-> It was reported in the #grub IRC channel on Libera that decryption of
-> LUKS2 partitions fails with errors about invalid digests and/or salts.
-> In all of these cases, what failed was decoding the Base64
-> representation of these, where the encoded data contained invalid
-> characters.
+On Mon, Jul 11, 2022 at 09:08:09AM -0400, Nicholas Vinson wrote:
+> On 7/11/22 06:44, Patrick Steinhardt wrote:
+> > JSON strings require certain characters to be encoded, either by using a
+> > single reverse solidus character "\" for a set of popular characters, or
+> > by using a Unicode representation of "\uXXXXX". The jsmn library doesn't
+> > handle unescaping for us, so we must implement this functionality for
+> > ourselves.
+> >
+> > Add a new function `grub_json_unescape ()` that takes a potentially
+> > escaped JSON string as input and returns a new unescaped string.
+> >
+> > Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> > ---
+> >   grub-core/lib/json/json.c | 118 ++++++++++++++++++++++++++++++++++++++
+> >   grub-core/lib/json/json.h |  12 ++++
+> >   2 files changed, 130 insertions(+)
+> >
+> > diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
+> > index 1c20c75ea..1eadd1ce9 100644
+> > --- a/grub-core/lib/json/json.c
+> > +++ b/grub-core/lib/json/json.c
+> > @@ -262,3 +262,121 @@ grub_json_getint64 (grub_int64_t *out, const grub_json_t *parent, const char *ke
+> >     return GRUB_ERR_NONE;
+> >   }
+> > +
+> > +grub_err_t
+> > +grub_json_unescape (char **out, grub_size_t *outlen, const char *in, grub_size_t inlen)
+> > +{
+> > +  grub_err_t ret = GRUB_ERR_NONE;
+> > +  grub_size_t inpos, resultpos;
+> > +  char *result;
+> > +
+> > +  if (out == NULL || outlen == NULL)
+> > +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("output parameters are not set"));
+> > +
+> > +  result = grub_calloc (1, inlen + 1);
+> > +  if (result == NULL)
+> > +    return GRUB_ERR_OUT_OF_MEMORY;
+> > +
+> > +  for (inpos = resultpos = 0; inpos < inlen; inpos++)
+> > +    {
+> > +      if (in[inpos] == '\\')
+> > +	{
+> > +	  inpos++;
+> > +	  if (inpos >= inlen)
+> > +	    {
+> > +	      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("expected escaped character"));
+> > +	      goto err;
+> > +	    }
+> > +
+> > +	  switch (in[inpos])
+> > +	    {
+> > +	      case '"':
+> > +		result[resultpos++] = '"';
+> > +		break;
+> > +
+> > +	      case '/':
+> > +		result[resultpos++] = '/';
+> > +		break;
+> > +
+> > +	      case '\\':
+> > +		result[resultpos++] = '\\';
+> > +		break;
+> > +
+> > +	      case 'b':
+> > +		result[resultpos++] = '\b';
+> > +		break;
+> > +
+> > +	      case 'f':
+> > +		result[resultpos++] = '\f';
+> > +		break;
+> > +
+> > +	      case 'r':
+> > +		result[resultpos++] = '\r';
+> > +		break;
+> > +
+> > +	      case 'n':
+> > +		result[resultpos++] = '\n';
+> > +		break;
+> > +
+> > +	      case 't':
+> > +		result[resultpos++] = '\t';
+> > +		break;
+> > +
+> > +	      case 'u':
+> > +		{
+> > +		  char values[4] = {0};
+> > +		  unsigned i;
+> > +
+> > +		  inpos++;
+> > +		  if (inpos + ARRAY_SIZE(values) > inlen)
+> > +		    {
+> > +		      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unicode sequence too short"));
+> > +		      goto err;
+> > +		    }
 >
-> As it turns out, the root cause is that json-c, which is used by
-> cryptsetup to read and write the JSON header, will escape some
-> characters by prepending a backslash when writing JSON strings by
-> default. Most importantly, json-c also escapes the forward slash, which
-> is part of the Base64 alphabet. Because GRUB doesn't know to unescape
-> such characters, decoding this string will rightfully fail.
+> I recommend relaxing these errors a little bit. While technically
+> correct, I'm thinking it might serve GRUB better to be a bit more
+> forgiving.
 >
-> Interestingly, this issue has until now only been reported by users of
-> Ubuntu 18.04. And a bit of digging in fact reveals that cryptsetup has
-> changed the logic in a054206d (Suppress useless slash escaping in json
-> lib, 2018-04-20), which has been released with cryptsetup v2.0.3. Ubuntu
-> 18.04 is still shipping with cryptsetup v2.0.2 though, which explains
-> why this is not a more frequent issue.
+> Perhaps something like:
 >
-> Fix the issue by using our new `grub_json_unescape ()` helper function
-> that handles unescaping for us.
+> if the input is '\u????' where ? is not a hex digit, set the value to
+> 'u', and process ???? separately.
 >
-> Reported-by: Afdal
+> if ???? is less than ARRAY_SIZE chars, left-pad ???? with 0s* until it's
+> the correct length then convert the value.
+>
+> (* I don't mean to literally pad. I mean to treat the short number as if
+> it was left-padded with 0s)
+>
+> > +
+> > +		  for (i = 0; i < ARRAY_SIZE(values); i++)
+> > +		    {
+> > +		      char c = in[inpos++];
+> > +
+> > +		      if (c >= '0' && c <= '9')
+> > +			values[i] = c - '0';
+> > +		      else if (c >= 'A' && c <= 'F')
+> > +			values[i] = c - 'A' + 10;
+> > +		      else if (c >= 'a' && c <= 'f')
+> > +			values[i] = c - 'a' + 10;
+> > +		      else
+> > +			{
+>
+> With a similar argument here. Treat the short ???? as suggested above
+> and resume normal processing at the non-hex digit position.
+>
+> > +			  ret = grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > +					    N_("unicode sequence with invalid character '%c'"), c);
+> > +			  goto err;
+> > +			}
+> > +		    }
+> > +
+> > +		  if (values[0] != 0 || values[1] != 0)
+> > +		    result[resultpos++] = values[0] << 4 | values[1];
+> > +		  result[resultpos++] = values[2] << 4 | values[3];
+> > +
+> > +		  /* Offset the increment that's coming in via the loop increment. */
+> > +		  inpos--;
+> > +
+> > +		  break;
+> > +		}
+> > +
+> > +	      default:
+> > +		ret = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized escaped character '%c'"), in[inpos]);
+> > +		goto err;
+>
+> And the final prong of the suggestion would be here. Treat the improper
+> escape as if it had not been escaped at all or as '\\?' where '?' is the
+> escaped character.
 
-Any chance to add this guy email here?
+Nicholas comments make sense for me.
 
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> ---
->  grub-core/disk/luks2.c | 28 ++++++++++++++++++++++++----
->  1 file changed, 24 insertions(+), 4 deletions(-)
->
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index bf741d70f..c24c6e98d 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -384,6 +384,24 @@ luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
->    return cryptodisk;
->  }
->
-> +static grub_err_t
-> +luks2_base64_decode (const char *in, grub_size_t inlen, grub_uint8_t *decoded, idx_t *decodedlen)
-> +{
-> +  grub_size_t unescaped_len = 0;
-> +  char *unescaped = NULL;
-> +  bool successful;
-> +
-> +  if (grub_json_unescape (&unescaped, &unescaped_len, in, inlen) != GRUB_ERR_NONE)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("could not unescape Base64 string"));
-> +
-> +  successful = base64_decode (unescaped, (grub_size_t) unescaped_len, (char *) decoded, decodedlen);
-
-Now (grub_size_t) cast seems redundant because unescaped_len is defined
-as grub_size_t.
-
-Otherwise patch LGTM. So, if you fix this you can add my RB.
-
-> +  grub_free (unescaped);
-> +  if (!successful)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("could not decode Base64 string"));
-> +
-> +  return GRUB_ERR_NONE;
-> +}
-> +
->  static grub_err_t
->  luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
->  		  grub_size_t candidate_key_len)
-> @@ -395,9 +413,11 @@ luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
->    gcry_err_code_t gcry_ret;
->
->    /* Decode both digest and salt */
-> -  if (!base64_decode (d->digest, grub_strlen (d->digest), (char *)digest, &digestlen))
-> +  if (luks2_base64_decode (d->digest, grub_strlen (d->digest),
-> +			   digest, &digestlen) != GRUB_ERR_NONE)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest");
-> -  if (!base64_decode (d->salt, grub_strlen (d->salt), (char *)salt, &saltlen))
-> +  if (luks2_base64_decode (d->salt, grub_strlen (d->salt),
-> +			   salt, &saltlen) != GRUB_ERR_NONE)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest salt");
->
->    /* Configure the hash used for the digest. */
-> @@ -435,8 +455,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
->    gcry_err_code_t gcry_ret;
->    grub_err_t ret;
->
-> -  if (!base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
-> -		     (char *)salt, &saltlen))
-> +  if (luks2_base64_decode (k->kdf.salt, grub_strlen (k->kdf.salt),
-> +			   salt, &saltlen) != GRUB_ERR_NONE)
->      {
->        ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot salt");
->        goto err;
+Patrick?
 
 Daniel
 
