@@ -1,150 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oBzyw-0001nX-Ig
-	for mharc-grub-devel@gnu.org; Thu, 14 Jul 2022 10:38:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36404)
+	id 1oC5yW-0006yr-Ug
+	for mharc-grub-devel@gnu.org; Thu, 14 Jul 2022 17:02:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42262)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
- id 1oBzyu-0001mQ-FR
- for grub-devel@gnu.org; Thu, 14 Jul 2022 10:38:20 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:30870)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
- id 1oBzyr-0001HS-A9
- for grub-devel@gnu.org; Thu, 14 Jul 2022 10:38:20 -0400
-Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 26EDcoLp006437
- for <grub-devel@gnu.org>; Thu, 14 Jul 2022 14:38:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : in-reply-to : references : date : message-id : content-type :
- mime-version; s=corp-2021-07-09;
- bh=gtFN0LMDjWnvZFMC+EjkqRNe5/3LZrBLvhGxz4BKqu0=;
- b=s5FqWAx3Er0ei93xDIbfyGrAYHrwc/Fb/wimIYhjPYTR7KUJS1UuQmGnJVVL6VYmWVcJ
- 9IuPJbT4oIfsu1qrc+HVmjZ6FS2DedfSR7KrY8uCPVgifij0xjqLOvlCKZafMYDiCIeW
- huYvD98PBxEeLADp/nRNTWYE97otvl9BUSGpyHf2RJOAP+IKelEde2YrwYUMyQy2pIbw
- EpG83MpPmYMgxJR5mcmnsINIpzeuBw8rqZyP4KkO/7QIE9O7nTRiUY1wkdHa1z5iyZsq
- HFLWBGDy+dfbZhxV6YAlbiRui/lctmwyPUSj6Y8hlU+BkFwBMh5dXQQZsi3YEIgS0F1Y XA== 
-Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3h71rg56uk-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 14 Jul 2022 14:38:12 +0000
-Received: from pps.filterd
- (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.16.1.2/8.16.1.2)
- with SMTP id 26EEYqu7036590
- for <grub-devel@gnu.org>; Thu, 14 Jul 2022 14:38:10 GMT
-Received: from nam02-bn1-obe.outbound.protection.outlook.com
- (mail-bn1nam07lp2041.outbound.protection.outlook.com [104.47.51.41])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com with ESMTP id
- 3h7045v9nn-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 14 Jul 2022 14:38:10 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=DB2KppfQvb/tBy0znMSqKtZ+BejASuZZBXPZorwtvwubD5W/413Mcv8ZUjLRfrKXFtAkpiSFVvp75Fe8dPmE6wrl60puTbh4pkGa1441/eaUWyzII63ZlT5A7KRnTzN48emuzT0M+e10YBi8FoHZg+avSTb7zEutoBNSgHv+r3c24lJ7M57jBE6HOF1HqWkZI6lHOVXlQQVTh3oHux5waQgakZ6rc/mDdkAb6LgKOBFQ5iamqXuJ/sv+seKCMpp9cHQdMduObwHIHdBOC2mWH2Zwm9shvG4OLc45YbrAU86LxoaFgLCS9QMYdwdAPDcFcVDOcJFE1rYA/zgBVo/+JA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gtFN0LMDjWnvZFMC+EjkqRNe5/3LZrBLvhGxz4BKqu0=;
- b=jvs9DCAUnuj/LD3zPFgxr12iHosy7ycP6lpT0gpzT9YUa3O8Dgy+oeoijYH42vzVRzjX5CpEVcDZAe5Oue+/Z5cZQgPDJstV8TIK2U/fjo9rBJoWqrapBzYr6Tyx24RyMf9P7sfJWWcoIo2fpKamwSwtXiH1vSZaMdSQ5EVQ8KR94/ZrmuKw+9q2i2U6Uz5U20CzTR06x7FPdyOVFVs4Jc2EB4Xb8lO0gAU2iwQlzZi8vH9GrD/MeLmZe60k6phijlq68mNMXP8lK/o0BghztijrwSYy2masWfFro4dsLGy3qQxfYi86TgMz6QFHuXsNdeZdYRHh84t5Nnl1zkYW6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oC5yU-0006xx-TP
+ for grub-devel@gnu.org; Thu, 14 Jul 2022 17:02:18 -0400
+Received: from mail-ot1-x32b.google.com ([2607:f8b0:4864:20::32b]:44011)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oC5yS-0008C2-5r
+ for grub-devel@gnu.org; Thu, 14 Jul 2022 17:02:18 -0400
+Received: by mail-ot1-x32b.google.com with SMTP id
+ k8-20020a9d4b88000000b0061c7f8c4f77so1159994otf.10
+ for <grub-devel@gnu.org>; Thu, 14 Jul 2022 14:02:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gtFN0LMDjWnvZFMC+EjkqRNe5/3LZrBLvhGxz4BKqu0=;
- b=rOSporMsOEsJ27HRiAR8Cn00UtdKf2fTZZXLcZDz4OQ1ui6IkpacIfnAbNbNi7u4VAm4FpkFxBEnIFC+chhN3xa9IZTmIGZ6+DgUcXb8Pve44q99rZRrYPkWMZXq2QfTcrrBjPfFeoCvzKxn4u4Wfm+usx0wqRdxPdDIhxtzMY0=
-Received: from BLAPR10MB5138.namprd10.prod.outlook.com (2603:10b6:208:322::8)
- by BYAPR10MB3685.namprd10.prod.outlook.com (2603:10b6:a03:124::33)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5417.26; Thu, 14 Jul
- 2022 14:38:08 +0000
-Received: from BLAPR10MB5138.namprd10.prod.outlook.com
- ([fe80::89fe:338:779d:6bb0]) by BLAPR10MB5138.namprd10.prod.outlook.com
- ([fe80::89fe:338:779d:6bb0%8]) with mapi id 15.20.5438.014; Thu, 14 Jul 2022
- 14:38:08 +0000
-From: Darren Kenny <darren.kenny@oracle.com>
-To: Ross Philipson <ross.philipson@oracle.com>, grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, ross.philipson@oracle.com,
- alec.r.brown@oracle.com, jag.raman@oracle.com
-Subject: Re: [PATCH] Initialize local relocator subchunk struct to all zeros
-In-Reply-To: <1657806088-4908-1-git-send-email-ross.philipson@oracle.com>
-References: <1657806088-4908-1-git-send-email-ross.philipson@oracle.com>
-Date: Thu, 14 Jul 2022 15:38:04 +0100
-Message-ID: <m2a69bzrn7.fsf@oracle.com>
-Content-Type: text/plain
-X-ClientProxiedBy: DBBPR09CA0025.eurprd09.prod.outlook.com
- (2603:10a6:10:d4::13) To BLAPR10MB5138.namprd10.prod.outlook.com
- (2603:10b6:208:322::8)
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=W1lTbv58KeWtBwFfTghhwefDsOS7Dnf6WNfxUXmbHcI=;
+ b=CFjCywhknUEuWFsUBzMolirspGpHSybnbh2JaCDa/jDmIvSytmMF1v8g9LW1W4BTUn
+ DcyBODd/2xSe0g3aZ7WokTcwT75it8j+2y6m3MGcuxYRFthkthPXmyQGs6HdLCxE1kPh
+ 2juuRm2RgmNwymF0GbTH3oTbjztFvlYY91CRpxjIOjDkY2vVktRD7WqIFFCfqRuQnzgY
+ RghLmG1CXS7kS4GlRfXt9T0PMSomsa8EQ/i/tbVFHF+VkpIGnQId35rtKgfcfLxlQB1b
+ ggoAvEVDuouTHia7q+3IaduUo6CsI9wZlwnfSAEF2TmqYnCgn+65riIa1UuO1K+emQC1
+ qTKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=W1lTbv58KeWtBwFfTghhwefDsOS7Dnf6WNfxUXmbHcI=;
+ b=gz+2UULQ+ZJ5eas0Hl177N7J8W6uTQPnveQnKJatiDH39aAxtImhqt8qtvcRpDCQMe
+ Bf9pmqCtKIrRHbYwZgFY3wczJJHoUQD2+4SPUc+uN2anMmmDmqwjlaJpcVUjeyLMNGEG
+ bWzhK5FMHCNGGJtlY3qLAgeeJIUET88eYll3M3nuHVpO/y2A/ucTl4QWwolswrrlFwqX
+ RzmAevfZRzVjE82chGB2ClGJqqpuOJkqAIFSEEmnvkLUDA6+ekwH47tnZRmre+TtNHLO
+ pL5wlIGm6Wkid88iG0JmVm70oHs3iF9vZpxR2oV/buAxQiTXMglVhmv96YJLXZjwm7od
+ 5HUA==
+X-Gm-Message-State: AJIora/LaHowIPXBoQ24qvXNddGsfkvUI3dLkKP3EbA2tK/ARKWp89cy
+ fDMI8jygF6MOwWqYShKnQAfJsUZHXe/7vg==
+X-Google-Smtp-Source: AGRyM1vofilqxr/hstl4spoA93F5nIZ5RkXOQUd+OkeP+aohL7hvG5X0CLYZdKdNtqhSi/54jDiNfw==
+X-Received: by 2002:a9d:1d4:0:b0:61c:7b4e:9847 with SMTP id
+ e78-20020a9d01d4000000b0061c7b4e9847mr1572530ote.106.1657832533247; 
+ Thu, 14 Jul 2022 14:02:13 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id
+ b18-20020a4ae812000000b0035eb4e5a6b6sm1100443oob.12.2022.07.14.14.02.12
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 14 Jul 2022 14:02:12 -0700 (PDT)
+Date: Thu, 14 Jul 2022 16:02:03 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Maxim Fomin <maxim@fomin.one>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH v4 1/1] plainmount: Support plain encryption mode
+Message-ID: <20220714160203.1491a22c@crass-HP-ZBook-15-G2>
+In-Reply-To: <CoBoeYwTVdvvyog82a7nP5h8wbkd0v1QfTF4k3-wExchYEgcJVJ9Ujt5hs4xej-rtQRedJjlP0u5pIHS2D98EtrkPXcagfuWBjUNG10BnZg=@fomin.one>
+References: <mAa5F5ttTvw3qHB4UM8vhRKYYxveJRHjHhha2kcReKDsKDUwDmlQQ6Fe2DIVgiDlKfFW5PiBKyfaeCB0fa2SDqyrto-WAKgs93siVUgv-os=@fomin.one>
+ <20220710160753.7b8a243c@crass-HP-ZBook-15-G2>
+ <CoBoeYwTVdvvyog82a7nP5h8wbkd0v1QfTF4k3-wExchYEgcJVJ9Ujt5hs4xej-rtQRedJjlP0u5pIHS2D98EtrkPXcagfuWBjUNG10BnZg=@fomin.one>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 34146b28-4f73-4d22-9005-08da65a67842
-X-MS-TrafficTypeDiagnostic: BYAPR10MB3685:EE_
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: E2eiLvORjYT8KTFoXqdQTOPAgjM7WQr8yKQRobGwiG9ahx/Sb+3VRblHvdREIap+HIagAFOk+Aq6FOHLXNbyoXZvHflUmAJL43/KyTDWDCguIlPOdTaEyHH/8s/mL/K/I1UfD3qDxa6zFa6g2WIDvCo/hQpLlB4wFTcHE/ZqRED6282fnIAay5aL/pXs3Sm+K7AY4z957o39rjGj26jqoPMRca9Wb7vCp9XNl2hl/vIDR5gsVxZUv7+bey5FAD8SWdIdAVtDRRIkT2wu5vtZPVa709POudeoECaXaM/+fCekbyu5XtPn7Pt0JRU7vsSqx0o+2kj1zu8r+y7dM3nrOlfGLApLHTJa0Xy9U2WyipEu72BWEZRCLJAPfZnfflqadgIBch0mat3TOvzDIKOo2CoADeY545crQavSxDdLCe8Ix4anKKEg0Sct7f2P5E9RLnHDmKQj0ptIok0OUnfh372DvL1OlW/Y0VKJ9IiH+zvqPRwX1NhbCCK6jz+vBQBu+rfiseETkSRU4HB5nLo1UQRC8WA4X/vGw7ZjZoz3x6udlQPKtmux7DL0VaLtKCLkCr6R1Ez3CCuKGdwK6W3bM/e9ZXBd0XjiFK3PX6TUn0vIamDLPowfZNpC901N2HV/h2SCu8rJUPlcPXLkUZFPg9MfHmR+IWnl22/HSqVoJ+1Mj3SrAch80hPNit7yGsusMAR9tuUpTGNrPImVuPWt3E5ga/xICNh5dyYIEII6U8woTPToKrB5qFxCVvvfkh5k
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BLAPR10MB5138.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230016)(39860400002)(366004)(346002)(376002)(396003)(136003)(66476007)(66946007)(86362001)(316002)(66556008)(38100700002)(8676002)(8936002)(41300700001)(5660300002)(6666004)(4326008)(26005)(36756003)(6486002)(107886003)(2616005)(83380400001)(6512007)(6506007)(478600001)(44832011)(186003)(2906002);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?oljPdPHT3QG1Nf28JrUx/XtJalHOU/BZpRk5xIUPdoq+epE3OvlGNK//QSRP?=
- =?us-ascii?Q?rEmpIAsQtiHBY8WmwliqJP12KQotK4DMV8qt2W3TiHwFJ0rnTpsgEC3EvjnM?=
- =?us-ascii?Q?Dt28l6HOVDqescNiwbWZIGCNZs13YkJ+udP+E9ToXwpLfBVd822FSfegS84w?=
- =?us-ascii?Q?sbpmWzPObSbOE0TAMeXIZ3sO6EP42UwSOC76jDHSUWvKP6frdqOpAK5Khvho?=
- =?us-ascii?Q?8kP/PjKgSt4CScLq2XXo+SekFxKxO5KkxlngRpkwDLpukVnCIWQNCq4W2Z6Y?=
- =?us-ascii?Q?OfE3iJvzz6ctFLRpHKSq8xTfKSB2+IkWAW2gdUefDzdiJbcZ9pgV5rgHIjdF?=
- =?us-ascii?Q?c13L+ZStQ+0k+NLjPWOlM85FFgytVYb+X2J7b/7MlL12FmY3MnQE63q0CGf9?=
- =?us-ascii?Q?iKCxK6YVjiUm66Twa7EDtwpdJRMfWwUe8GqoAVUUlCWosuE8CsMh/eYPjg5C?=
- =?us-ascii?Q?WldlRedDZvk+CTaZ44/xyxP8RW3buEQHBeZC8v4nGZ4hTzXLtNtYxhOL9yEM?=
- =?us-ascii?Q?WXEKy+UeLorODPpKM7yx43+QU94yH4p+OdMCpKsWurdbsXGCy3RhEpX2iPlr?=
- =?us-ascii?Q?AjfGY7xnQW8aFuidJ58iEzNGrA4mJ/zRZUjrhsYRPIFTAFBZfKA5C6MgmQpV?=
- =?us-ascii?Q?zYvnKBJrTYNTZ6WekU5bs8Lvn6LyM/GNx22hQhddb55FiJ7giLiJPfcn0Een?=
- =?us-ascii?Q?BBINr4PEcxiE0fJmzk/SJsu0XZa8ngMC3oScLRtbyr+D+X2MDX2b9b0nWUFa?=
- =?us-ascii?Q?OP2+HQ96VlctB2VSiecy4wA8QBOuX2SyVgHB7gUIHaJEIGOfr0Qb9NrjBEfH?=
- =?us-ascii?Q?iNz6JGYd9AACWrQmTt8UbcWDZuky/VHuLa8U6WqwjQsyPXFlAixkMRG2TmYB?=
- =?us-ascii?Q?DBINPrScB5yMzXwFr9AcUWfLLZTb7w9Cu/6sPAmHzRZEtJ1RRc7S/Q6WuxV2?=
- =?us-ascii?Q?wiGYne6PMoTWYFEmytxQaDyY2iTlhqvWW6I2Xi13zX7K0blxOGcmTeQtH+XG?=
- =?us-ascii?Q?avkFPXqTswowQhpEn+TI+q4jwfv5tLvsqlpVti2+Dj9X6uZMX2gGVLGQ9Ho7?=
- =?us-ascii?Q?WCQPrxfwR3csldb0/Ug9Jv4zcbLXDzGVl39ip67q59O/umOTPN76zjiHxblv?=
- =?us-ascii?Q?ch0Wgh4lkFXs3THW77Tsp4NQQpHvo7Vg+hyKp73cjEgNGWfAgdV02r5uM5kz?=
- =?us-ascii?Q?+HUQSdqQDqCs4htONiyx6SxaVo/GGsHvKWD8bcFCKiS7/1dfpjbtzZbESx5f?=
- =?us-ascii?Q?8T0ntC0dADd1ySZYCfzPoODFwfr9x6RAooY6wrU3p49TLJ7UET7ixfh9o9XC?=
- =?us-ascii?Q?os+BjqkaikLIL32CafC3dKHPof8HXydse4TATXqbeEm0FrmO7JAGy5kKF8pB?=
- =?us-ascii?Q?vwtMYgHV1uJzuDoC49e5Xact8AHMBsqIAb+zxozAG7kjlffCD6+GrEQF2UVv?=
- =?us-ascii?Q?3EY4MqDorOJsS2iFklvvrr8+i6cQQJRbuP2ohpNWAqNoa+DRwc+SlLOZsY9Q?=
- =?us-ascii?Q?J894TkUQm1o5GwcOzcGqoyffKIk7tDvJJFeoHCgopaFuQlZbpFoRE3kLnfc/?=
- =?us-ascii?Q?mBT6JEu6DB2IaaFarc+Na3oNjT5JbUrwJq5/hwBN?=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34146b28-4f73-4d22-9005-08da65a67842
-X-MS-Exchange-CrossTenant-AuthSource: BLAPR10MB5138.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Jul 2022 14:38:08.4669 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: AiTlQTAX+UmyNeE62zxplRNp0dF9rxnhhl8ArbejMn4SSqRrBFn0RcYkeosWo8gcNV5sCdZt/A9NKAP0+8GrTA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BYAPR10MB3685
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.517, 18.0.883
- definitions=2022-07-14_10:2022-07-14,
- 2022-07-14 signatures=0
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- mlxlogscore=999 mlxscore=0
- suspectscore=0 phishscore=0 spamscore=0 malwarescore=0 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2206140000
- definitions=main-2207140062
-X-Proofpoint-GUID: 4dOwdmInr-YBSUOfyAEfS8cUEtunzfBg
-X-Proofpoint-ORIG-GUID: 4dOwdmInr-YBSUOfyAEfS8cUEtunzfBg
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=darren.kenny@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::32b;
+ envelope-from=development@efficientek.com; helo=mail-ot1-x32b.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -158,45 +82,231 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Jul 2022 14:38:20 -0000
+X-List-Received-Date: Thu, 14 Jul 2022 21:02:19 -0000
 
-Hi Ross,
+On Mon, 11 Jul 2022 19:35:47 +0000
+Maxim Fomin <maxim@fomin.one> wrote:
 
-This looks good to me.
+> ------- Original Message -------
+> On Sunday, July 10th, 2022 at 9:07 PM, Glenn Washburn <development@efficientek.com> wrote:
+> 
+> > > +
+> > > +plainmount hd0,gpt1 -o 1048576
+> > > +
+> > > +
+> > > +both create virtual devices with 1MiB offset on top of the specified partition. The
+> > > +option @option{-o} is useful to specify offset which is not aligned to 512 byte
+> >
+> >
+> > I just noticed that the code takes this parameter and turns it into a
+> > number of sectors that the data is offset from the start of the device.
+> > Thus internally this gets rounded down to be sector aligned anyway. In
+> > fact, its aligned to the size of the sector specified with the -S
+> > option. So we should get rid of the -o entirely. In fact, -o will not
+> > work if it is not a multiple of the sector size specified with -S.
+> 
+> Option -o is taken as a byte number, not as a sector number, it is not multiplied
+> by 512 or by sector size. However later, indeed it is truncated to a sector size,
+> loosing its meaning. I agree with the rest of the comment, this option is irrelevant
+> and should be removed.
 
-On Thursday, 2022-07-14 at 09:41:28 -04, Ross Philipson wrote:
-> The way the code is written the tofree variable would never be
-> passed to the free_subchunk() function uninitialized. Coverity
-> cannot determine this and flags the situation as "Using uninitialized
-> value...". The fix is just to initialize the local struct.
->
-> Fixes: CID 314016
->
-> Signed-off-by: Ross Philipson <ross.philipson@oracle.com>
+I never did say above that the -o value gets multiplied, it gets
+aligned. Anyway, I think we agree here.
 
-Reviewed-by: Darren Kenny <darren.kenny@oracle.com>
+> 
+> >
+> > > +sector size. Note: current cryptsetup implementation of plain mode and LUKS v1 restricts
+> > > +alignment to 512 byte sector size. Specifying arbitrary byte alignment is useful only to
+> > > +open LUKS v2 volume if master key is known or to open the volume encrypted by other
+> > > +cryptographic implementation. Note: in LUKS revealing master key is not recommended
+> > > +because it allows to open encrypted device directly bypassing the header and LUKS
+> > > +security features.
+> >
+> >
+> > These "Notes" should probably be reorganized as @footnote{Put note
+> > inside of this.} You have two notes here, so perhaps two foot notes,
+> > although it looks like here you have a nested note. I'm not sure if you
+> > can have nested footnotes.
+> 
+> I can change them to be just a single note.
+> 
+> > > +
+> > > +Password can be specified in two ways: as a password data from a keyfile or as a secret
+> > > +passphrase. The keyfile parameter @option{-d} specifies path to the keyfile containing
+> > > +password data and has higher priority than the other password method. Specified password
+> > > +data in this mode is not hashed. The option @option{-O} specifies offset in terms of bytes
+> >
+> >
+> > Hmm its not hashed? I thought a keyfile that contains 4 characters
+> > "pass" would be the same as entering "pass" as the secret passphrase.
+> > If the keyfile is not hashed, then the derived master key is different.
+> > Are you Am I mistaken or missing something?
+> 
+> I have taken this behavior from cryptsetup. Having binary key file data directly allows
+> to have arbitrary password (not necessarily typable with a keyboard). Such feature is not
+> very popular, but it exists. This feature is connected with use cases where user types
+> password in non-English keyboard (possibly, a letter which is not easily encoded in UTF,
+> or which encoding depends on keyboard layout), which cannot be typed at another computer.
 
-Thanks,
+Ok, yes, I was mistaken. Perhaps we should say after "not hashed", ",
+and and will be used as the cipher key."
 
-Darren.
+> 
+> > > +of the password data from the start of the keyfile. This option has no effect without the
+> > > +option @option{-d}. Offset of password data in the keyfile can be specified directly with
+> > > +option @option{-d} and GRUB blocklist syntax (for example: '-d (hd0,gpt1)2048+').
+> >
+> >
+> > Should this be -O instead of -d?
+> 
+> Why? The last part of quoted text says that alternative to option -O is the blocklist syntax
+> which is part of the -d option.
 
-> ---
->  grub-core/lib/relocator.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/grub-core/lib/relocator.c b/grub-core/lib/relocator.c
-> index 68ef128..bfcc70d 100644
-> --- a/grub-core/lib/relocator.c
-> +++ b/grub-core/lib/relocator.c
-> @@ -989,7 +989,7 @@ malloc_in_range (struct grub_relocator *rel,
->  	if (j != 0 && events[j - 1].pos != events[j].pos)
->  	  {
->  	    grub_addr_t alloc_start, alloc_end;
-> -	    struct grub_relocator_subchunk tofree;
-> +	    struct grub_relocator_subchunk tofree = {0};
->  	    struct grub_relocator_subchunk *curschu = &tofree;
->  	    if (!oom)
->  	      curschu = &res->subchunks[cural];
-> -- 
-> 1.8.3.1
+Ok, I got confused by the wording. I think it should use "using" instead
+of "and", eg. "Offset of password data in the keyfile can be specified
+directly with option @option{-d} using GRUB blocklist syntax"
+
+> 
+> > > +configured when creating the encrypted volume. Attempting to decrypt such volume with
+> > > +different sector size than it was created with will not result in an error, but will
+> > > +decrypt to random bytes and thus prevent accessing the volume.
+> >
+> >
+> > Actually, some sectors will be decrypted correctly. So perhaps we
+> > should say "but not all sectors will be properly decrypted, generally
+> > causing the volume to be inaccessible"
+> 
+> I would not complicate explanation. The difference between decrypted in such 'strange'
+> scenario FS and normal FS is so large, that no fs will work. For example, I have a BTRFS
+> on top of -S 4096 encrypted partition. Once on live system (not GRUB) I forgot to type
+> -S 4096 and received internal BTRFS error in dmesg saying something about bad internal
+> metadata state and then general mount error. So yes, BTRFS can recognize that this is a
+> BTRFS partition, but will refuse to mount. In GRUB mode such device (wrong sector size)
+> is not recognized too. I think what can be added here is at most a line saying that FS
+> may ocassionally detect underlying FS, but will refuse to mount.
+
+Your suggestion works for me.
+
+> 
+> > > +
+> > > +Successfully decrypted disks are named as (cryptoX) and have linear numeration
+> > > +with other decrypted by cryptodisk devices. If the encrypted disk hosts some higher
+> > > +level abstraction (like LVM2 or MDRAID) it will be created under a separate device
+> > > +namespace in addition to the cryptodisk namespace.
+> >
+> >
+> > This is standard cryptomount behavior. I think it makes more sense to
+> > have some version of this paragraph in cryptomount and make a note here
+> > that it behaves like cryptomount.
+> 
+> Do you mean to add this information in cryptomount doc as a part of this patch?
+
+I hadn't thought much about it, but I think its fine to add to this
+patch.
+
+> 
+> > > +#include <grub/cryptodisk.h>
+> > > +#include <grub/dl.h>
+> > > +#include <grub/err.h>
+> > > +#include <grub/extcmd.h>
+> > > +#include <grub/partition.h>
+> > > +#include <grub/file.h>
+> > > +
+> > > +
+> > > +GRUB_MOD_LICENSE ("GPLv3+");
+> > > +char PLAINMOUNT_DEFAULT_UUID[] = "109fea84-a6b7-34a8-4bd1-1c506305a400";
+> > > +#define BITS_PER_BYTE 8
+> > > +#define PLAINMOUNT_DEFAULT_SECTOR_SIZE 512
+> >
+> >
+> > Minor nit, I'd rather have these defines before the definition of
+> > PLAINMOUNT_DEFAULT_UUID.
+> 
+> The comment later says about making it a #define instead of char[]. I made it
+> char[] because it was more convenient for previous version of the code which
+> is not true in current version. Yes, I can change that.
+> 
+> 
+> >
+> > > +{
+> > > + grub_size_t pos = 0;
+> > > +
+> > > + /* Size of user_uuid is checked in main func /
+> > > + if (user_uuid)
+> > > + grub_memcpy (dev->uuid, user_uuid, grub_strlen (user_uuid));
+> > > + else
+> > > + {
+> > > + /
+> > > + * Set default UUID. Last digits start from 1 and are incremented for
+> > > + * each new plainmount device.
+> > > + * snprintf() sets uuid to ' ...x' where x starts from 1.
+> > > + */
+> > > + grub_snprintf (dev->uuid, sizeof (dev->uuid)-1, "%36lx", dev->id+1);
+> > > + while (dev->uuid[pos++] == ' ');
+> > > + grub_memcpy (dev->uuid, PLAINMOUNT_DEFAULT_UUID, pos-1);
+> >
+> >
+> > I'm wondering if there's a good reason to have PLAINMOUNT_DEFAULT_UUID
+> > not be a #define, which I think makes more sense and would be expected
+> > if just reading this part of the code.
+> 
+> OK.
+> 
+> > > + if (dev->total_sectors == 0)
+> > > + return grub_error (GRUB_ERR_BAD_DEVICE, N_("cannot set specified sector size on disk %s"),
+> > > + disk->name);
+> > > +
+> > > + /* Configure device offset */
+> > > + dev->offset_sectors = grub_divmod64 (offset, sector_size, NULL);
+> >
+> >
+> > Something I didn't catch before. Since there is only offset_sectors,
+> > there can be no non-sector aligned offsets. Thus it really doesn't make
+> > sense to have a '-o' option, blocklists will do everything that is
+> > needed, and more actually. If you have a plainmount volume with sector
+> > size 4096 at offset 2048 in (hd0), you can not access it using "-o
+> > 2048". That will cause grub_divmod64() above to return 0 (2048/4096).
+> > However creating a loopback device using "(hd0)+4" will work. This is
+> > partly a limitation of the current cryptodisk code. Perhaps there
+> > should be a dev->offset_partial that is the number of bytes to add to
+> >
+> > the offset_sectors to get the byte offset. That would be a different
+> > patch series though. And I'm not convinced that its very useful (if you
+> > have a convincing use-case I'm open to it).
+> 
+> I also think that -o option is useless in current conditions.
+> 
+> > > +
+> > > + if (len > size)
+> > > + len = size;
+> > > +
+> > > + grub_crypto_hash (dev->hash, dh, p, grub_strlen (p));
+> > > + }
+> > > + grub_free (p);
+> > > + return plainmount_setkey (dev, derived_hash, key_size);
+> > > +}
+> > > +
+> > > +
+> > > +/* Read key material from keyfile */
+> > > +static grub_err_t
+> > > +plainmount_configure_keyfile (grub_cryptodisk_t dev, char *keyfile, grub_uint8_t *key_data,
+> >
+> >
+> > I don't think key_data needs to be passed here. Its only used to put
+> > data read from the key file, but never used outside of this function.
+> > My guess is that you're wanting to avoid allocating a buffer of
+> > GRUB_CRYPTODISK_MAX_PASSPHRASE twice. But its strange to have a
+> > function that takes a buffer that it unconditionally overwrites and
+> > where that buffer is not used after the function.
+> >
+> > Thinking about it more, plainmount_configure_password and
+> > plainmount_configure_keyfile should probably be refactored. I'm
+> > thinking that neither function should call plainmount_setkey(), but
+> > should have key_data as an out parameter and have plainmount_setkey()
+> > called from grub_cmd_plainmount(). I'm also open to something other
+> > than my above suggestion too.
+> 
+> I am OK with moving a call to setkey() outside of these two functions.
+
+Glenn
 
