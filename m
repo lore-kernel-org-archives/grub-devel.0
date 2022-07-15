@@ -1,48 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oC6dQ-0000dH-1S
-	for mharc-grub-devel@gnu.org; Thu, 14 Jul 2022 17:44:36 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50964)
+	id 1oCRgc-0007LH-Rj
+	for mharc-grub-devel@gnu.org; Fri, 15 Jul 2022 16:13:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56214)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oC6dO-0000c4-BN
- for grub-devel@gnu.org; Thu, 14 Jul 2022 17:44:34 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:24894)
+ id 1oCRga-0007Ks-D8
+ for grub-devel@gnu.org; Fri, 15 Jul 2022 16:13:16 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:32501)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oC6dM-00075y-5G
- for grub-devel@gnu.org; Thu, 14 Jul 2022 17:44:33 -0400
+ id 1oCRgW-0005m3-4L
+ for grub-devel@gnu.org; Fri, 15 Jul 2022 16:13:14 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1657835070;
+ s=mimecast20190719; t=1657915990;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=Q9g2nXPi6kt8o7H3cIyAIpFCSPsGjE/77QXOyT70Zm8=;
- b=B0PrDql5rqfOOa/UDKiDAHvQLnZ11aUpt27POEaPlt3ehX3zY44jBnXfA3rZB5tcxiHVwS
- Aijsjm9QsDp0cq7So5D+zEp2H4AtHtMyqMr7l32zNxymlAo9BZxLtSHOV5fslZ+ugK9PnW
- pPn/0ygTHxC4WbLknVawQerFxllNgmA=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=rSj2a23tTlIZvME5GnjK02H1rRU8URwjCj181xiIda4=;
+ b=I2UVrJ7opyjRsxjyvFOUTfptmRiroXM9dOp+HdNpWij1158kLEic+7P6lJ2wiQMWv7V3zN
+ ZUyqFzzSCccJRgqlyjgm6Mz4Z4pMOuALM9MIWO91BApf8Vdw4jO68QUE/X8SmmIZsolZV4
+ OYjNzUJtRvOxqXK0PtJU9MWFkw6v5hg=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-454-AxGgLbnIMu-ARucGA1In5A-1; Thu, 14 Jul 2022 17:42:59 -0400
-X-MC-Unique: AxGgLbnIMu-ARucGA1In5A-1
-Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
- [10.11.54.6])
+ us-mta-621-dbtG7sHXNrSe6NZdjfgBUQ-1; Fri, 15 Jul 2022 16:13:08 -0400
+X-MC-Unique: dbtG7sHXNrSe6NZdjfgBUQ-1
+Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.9])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 19D3B85A584
- for <grub-devel@gnu.org>; Thu, 14 Jul 2022 21:42:59 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.19.65])
- by smtp.corp.redhat.com (Postfix) with ESMTP id DD5CD2166B26;
- Thu, 14 Jul 2022 21:42:58 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 76C0A280EE00
+ for <grub-devel@gnu.org>; Fri, 15 Jul 2022 20:13:08 +0000 (UTC)
+Received: from eesha.redhat.com (unknown [10.22.32.145])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 5605F492C3B;
+ Fri, 15 Jul 2022 20:13:08 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v3 0/1] i386: Make pmtimer tsc calibration not take 51 seconds
- to fail
-Date: Thu, 14 Jul 2022 17:42:50 -0400
-Message-Id: <20220714214251.20375-1-rharwood@redhat.com>
+Subject: [PATCH v1 1/3] grub-probe: document the behavior of multiple -v
+Date: Fri, 15 Jul 2022 16:13:00 -0400
+Message-Id: <20220715201302.16108-2-rharwood@redhat.com>
+In-Reply-To: <20220715201302.16108-1-rharwood@redhat.com>
+References: <20220715201302.16108-1-rharwood@redhat.com>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.78 on 10.11.54.6
+X-Scanned-By: MIMEDefang 2.85 on 10.11.54.9
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
 X-Mimecast-Spam-Score: 0
@@ -70,24 +72,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Jul 2022 21:44:35 -0000
+X-List-Received-Date: Fri, 15 Jul 2022 20:13:16 -0000
 
-This is actually the fourth time this patch has been posted, but last
-time it was v2, so I guess we're zero-indexing.
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ util/grub-probe.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Changes from v2:
-- Rebase forward 6 months
-- Grammar pass over commit message to address Paul Menzel's review
-
-Be well,
---Robbie
-
-Peter Jones (1):
-  i386: Make pmtimer tsc calibration not take 51 seconds to fail
-
- grub-core/kern/i386/tsc_pmtimer.c | 112 ++++++++++++++++++++++++------
- 1 file changed, 92 insertions(+), 20 deletions(-)
-
+diff --git a/util/grub-probe.c b/util/grub-probe.c
+index 01d26bb87d..446bd25532 100644
+--- a/util/grub-probe.c
++++ b/util/grub-probe.c
+@@ -732,7 +732,8 @@ static struct argp_option options[] = {
+   {"device-map",  'm', N_("FILE"), 0,
+    N_("use FILE as the device map [default=%s]"), 0},
+   {"target",  't', N_("TARGET"), 0, 0, 0},
+-  {"verbose",     'v', 0,      0, N_("print verbose messages."), 0},
++  {"verbose",     'v', 0,      0,
++   N_("print verbose messages (pass twice to enable debug printing)."), 0},
+   {0, '0', 0, 0, N_("separate items in output using ASCII NUL characters"), 0},
+   { 0, 0, 0, 0, 0, 0 }
+ };
 -- 
 2.35.1
 
