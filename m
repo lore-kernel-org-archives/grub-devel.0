@@ -1,64 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oCRgc-0007LH-Rj
-	for mharc-grub-devel@gnu.org; Fri, 15 Jul 2022 16:13:18 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56214)
+	id 1oCRgh-0007Mw-Tx
+	for mharc-grub-devel@gnu.org; Fri, 15 Jul 2022 16:13:23 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56212)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oCRga-0007Ks-D8
+ id 1oCRga-0007Kr-AG
  for grub-devel@gnu.org; Fri, 15 Jul 2022 16:13:16 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:32501)
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:57867)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oCRgW-0005m3-4L
+ id 1oCRgW-0005lx-4R
  for grub-devel@gnu.org; Fri, 15 Jul 2022 16:13:14 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1657915990;
+ s=mimecast20190719; t=1657915989;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=rSj2a23tTlIZvME5GnjK02H1rRU8URwjCj181xiIda4=;
- b=I2UVrJ7opyjRsxjyvFOUTfptmRiroXM9dOp+HdNpWij1158kLEic+7P6lJ2wiQMWv7V3zN
- ZUyqFzzSCccJRgqlyjgm6Mz4Z4pMOuALM9MIWO91BApf8Vdw4jO68QUE/X8SmmIZsolZV4
- OYjNzUJtRvOxqXK0PtJU9MWFkw6v5hg=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
+ content-transfer-encoding:content-transfer-encoding;
+ bh=w0ZG38WWrEnkbi0V/9+xP4120sHMWOUHZS25TdGtvYI=;
+ b=JsROhvtYayguRa0TWX/si1BjIOrCgAMQZP7SdmuvUcIdTjggEU9vivNrLExDG6881tZHty
+ 2QRy/m35YXKb9fNohKA2hE0YxUGSBNXNFa+YCqoPxrL+8vQsKwvgTEocpazs7/DyTNeI92
+ leODzgC5omVYmguAVWDdjGlQ4tUDNkk=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-621-dbtG7sHXNrSe6NZdjfgBUQ-1; Fri, 15 Jul 2022 16:13:08 -0400
-X-MC-Unique: dbtG7sHXNrSe6NZdjfgBUQ-1
+ us-mta-498-FyU3Tp0iOJOxaAoOjl7gZA-1; Fri, 15 Jul 2022 16:13:08 -0400
+X-MC-Unique: FyU3Tp0iOJOxaAoOjl7gZA-1
 Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
  [10.11.54.9])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 76C0A280EE00
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 4A757185A7BA
  for <grub-devel@gnu.org>; Fri, 15 Jul 2022 20:13:08 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.32.145])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 5605F492C3B;
- Fri, 15 Jul 2022 20:13:08 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 1F7C6492C3B;
+ Fri, 15 Jul 2022 20:13:07 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v1 1/3] grub-probe: document the behavior of multiple -v
-Date: Fri, 15 Jul 2022 16:13:00 -0400
-Message-Id: <20220715201302.16108-2-rharwood@redhat.com>
-In-Reply-To: <20220715201302.16108-1-rharwood@redhat.com>
-References: <20220715201302.16108-1-rharwood@redhat.com>
+Subject: [PATCH v1 0/3] FAT: fix mtime 0 breaking updates
+Date: Fri, 15 Jul 2022 16:12:59 -0400
+Message-Id: <20220715201302.16108-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 2.85 on 10.11.54.9
 Authentication-Results: relay.mimecast.com;
  auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+X-Spam_score_int: -21
+X-Spam_score: -2.2
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -74,25 +71,28 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 15 Jul 2022 20:13:16 -0000
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- util/grub-probe.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The first two commits are to make debugging grub-probe failures easier, while
+the third is the actual fix.
 
-diff --git a/util/grub-probe.c b/util/grub-probe.c
-index 01d26bb87d..446bd25532 100644
---- a/util/grub-probe.c
-+++ b/util/grub-probe.c
-@@ -732,7 +732,8 @@ static struct argp_option options[] = {
-   {"device-map",  'm', N_("FILE"), 0,
-    N_("use FILE as the device map [default=%s]"), 0},
-   {"target",  't', N_("TARGET"), 0, 0, 0},
--  {"verbose",     'v', 0,      0, N_("print verbose messages."), 0},
-+  {"verbose",     'v', 0,      0,
-+   N_("print verbose messages (pass twice to enable debug printing)."), 0},
-   {0, '0', 0, 0, N_("separate items in output using ASCII NUL characters"), 0},
-   { 0, 0, 0, 0, 0, 0 }
- };
+A Fedora user reported a problem with grub2-mkconfig failing on their system.
+This was caused by a grub2-probe failure probing the ESP.  It transpired that
+some files on the ESP had mtime of 0, which was a fatal error for fs/fat.
+While this is not the first time we have encountered 0 mtimes on the ESP, it's
+not clear what causes it at this time.
+
+Be well,
+--Robbie
+
+Robbie Harwood (3):
+  grub-probe: document the behavior of multiple -v
+  grub_fs_probe(): dprint errors from filesystems
+  fs/fat: don't error when mtime is 0
+
+ grub-core/fs/fat.c  | 3 ---
+ grub-core/kern/fs.c | 1 +
+ util/grub-probe.c   | 3 ++-
+ 3 files changed, 3 insertions(+), 4 deletions(-)
+
 -- 
 2.35.1
 
