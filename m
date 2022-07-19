@@ -1,70 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oDtOu-0001I6-U0
-	for mharc-grub-devel@gnu.org; Tue, 19 Jul 2022 16:01:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48490)
+	id 1oDu0R-0003rd-HZ
+	for mharc-grub-devel@gnu.org; Tue, 19 Jul 2022 16:39:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49208)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brunoce@kolabnow.com>)
- id 1oDndK-0003Uj-9m
- for grub-devel@gnu.org; Tue, 19 Jul 2022 09:51:31 -0400
-Received: from mx.kolabnow.com ([212.103.80.153]:60344)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1oDu0Q-0003qs-3w
+ for grub-devel@gnu.org; Tue, 19 Jul 2022 16:39:46 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:23720)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brunoce@kolabnow.com>)
- id 1oDndH-0002pP-Nh
- for grub-devel@gnu.org; Tue, 19 Jul 2022 09:51:29 -0400
-Received: from localhost (unknown [127.0.0.1])
- by mx.kolabnow.com (Postfix) with ESMTP id 57A0A4186D
- for <grub-devel@gnu.org>; Tue, 19 Jul 2022 15:51:19 +0200 (CEST)
-Authentication-Results: ext-mx-out003.mykolab.com (amavisd-new);
- dkim=pass (4096-bit key) reason="pass (just generated, assumed good)"
- header.d=kolabnow.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kolabnow.com; h=
- message-id:subject:subject:date:date:mime-version:from:from
- :content-transfer-encoding:content-type:content-type:received
- :received:received; s=dkim20160331; t=1658238679; x=1660053080;
- bh=qGUXPr/kyOknuFE0wuJdYUMFpcBtfjhZxLuNsWC/ltM=; b=22l99/W/S9ll
- QBkdA88VyKyx/qtcMQDtLqJt6BB7SDRwc1lXaV47s9Z+drKXvui6IWONJMfoTiEM
- Vk/m1r2jiBmSeKKv4EFBw39rSwKYe71GMnwYN/hI0zdK6abKXCJc/+yvIfVNa6vR
- iP+oA56R2KwYeERBVhK5P6tQEGTWOuAIA5fXxQLnV+KAJomUOiQLj/FrIox6HQJY
- R3sdRQiwUDkF0shLoZy/+6m65YV4zl5yA0Af4RwNzXTAE1wAlzt/Gn833NsDa3bx
- r5+GF3DeVtp1dBN5WaFWcgtIO7MuU85QzcJwbokNGeOOGuAC6wTOEvXwSb0s+rts
- UpFiEnWQ1Hl9B3cXXI5ez3DAqjmKhpFowF1SUxxriT6jXqxBgfqG0DmaCzKGWjqV
- zSI+u9+dBs8EUb0APJo37FZJnbnL6GgI1ept/ZKUUkUHmZqLIg9wtcRs4m5FCQmo
- PpoOdZSLlg3D68UwMltrW/Dvv9ZRoEaSk3jkd0O/2Lr+GV4JfT3wJjIRQ/FT1NVq
- HcXu0Cnk8zmoPk9JVFfI9WAGOhlymHHDbA5N8kwRb+i71HkysKjXmYewqQZN1Mgg
- 30BUoVQe0L/Stk4s3SCmd2ZLgjwBh9UMdGHlIIh0ZrNqhyszVonmWGJfALGesyhM
- Lm/e2T1KvHjq3gAExmT9XeCA1hbXxGM=
-X-Virus-Scanned: amavisd-new at mykolab.com
-X-Spam-Score: -1.898
-Received: from mx.kolabnow.com ([127.0.0.1])
- by localhost (ext-mx-out003.mykolab.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id wJtayda3wHiw for <grub-devel@gnu.org>;
- Tue, 19 Jul 2022 15:51:19 +0200 (CEST)
-Received: from int-mx001.mykolab.com (unknown [10.9.13.1])
- by mx.kolabnow.com (Postfix) with ESMTPS id 6319740EB9
- for <grub-devel@gnu.org>; Tue, 19 Jul 2022 15:51:01 +0200 (CEST)
-Received: from ext-subm001.mykolab.com (unknown [10.9.6.1])
- by int-mx001.mykolab.com (Postfix) with ESMTPS id E67BE10466
- for <grub-devel@gnu.org>; Tue, 19 Jul 2022 15:50:58 +0200 (CEST)
-Content-Type: multipart/alternative;
- boundary=Apple-Mail-714F33D5-CCCB-4F05-85C8-B76FEA01A196
-Content-Transfer-Encoding: 7bit
-From: Bruno <brunoce@kolabnow.com>
-Mime-Version: 1.0 (1.0)
-Date: Tue, 19 Jul 2022 14:50:42 +0100
-Subject: Re: multiboot2 and module2 boot issues via GRUB2
-Message-Id: <50CB0822-25C8-45DB-B48F-5F8D4F867328@kolabnow.com>
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1oDu0M-0001bx-O3
+ for grub-devel@gnu.org; Tue, 19 Jul 2022 16:39:44 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1658263181;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=I7BwHauyay4V/4dkUb5if37W+tQA2xfg4xG8c6UMZY0=;
+ b=g23ueZhLrZMpGl/qC9l9slJNaJahllROvyFOOGTsdkncL4yGfEeWD2c9r+ErKEI57RY8HJ
+ XD7VuFnF6uVSqRgDcIUR9KKqzFGMVtXBA5k7MVA6dqYZ0rOe9OlkfER+32RtgnZ2MUI7OI
+ DVc9dnAc+78s+sded4JZFmzV0XXOGHI=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-126-EE4p200QPJSucTWLuKc02Q-1; Tue, 19 Jul 2022 16:39:38 -0400
+X-MC-Unique: EE4p200QPJSucTWLuKc02Q-1
+Received: from smtp.corp.redhat.com (int-mx07.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.7])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 07080185A7A4;
+ Tue, 19 Jul 2022 20:39:38 +0000 (UTC)
+Received: from eesha.redhat.com (unknown [10.22.9.134])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 92E1E141511A;
+ Tue, 19 Jul 2022 20:39:37 +0000 (UTC)
+From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
-Received-SPF: pass client-ip=212.103.80.153; envelope-from=brunoce@kolabnow.com;
- helo=mx.kolabnow.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Cc: Raymund Will <rw@suse.com>, John Jolly <jjolly@suse.com>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH v2 1/1] Add support for grub-emu to kexec Linux menu entries
+Date: Tue, 19 Jul 2022 16:39:34 -0400
+Message-Id: <20220719203934.319797-1-rharwood@redhat.com>
+MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 2.85 on 10.11.54.7
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"; x-default=true
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -21
+X-Spam_score: -2.2
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- MIME_QP_LONG_LINE=0.001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 19 Jul 2022 16:00:48 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -76,41 +71,380 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jul 2022 13:51:31 -0000
+X-List-Received-Date: Tue, 19 Jul 2022 20:39:46 -0000
 
+From: Raymund Will <rw@suse.com>
 
---Apple-Mail-714F33D5-CCCB-4F05-85C8-B76FEA01A196
-Content-Type: text/plain;
-	charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+The GRUB emulator is used as a debugging utility but it could also be used
+as a user-space bootloader if there is support to boot an operating system.
 
-Hello folks.
+The Linux kernel is already able to (re)boot another kernel via the kexec
+boot mechanism. So the grub-emu tool could rely on this feature and have
+linux and initrd commands that are used to pass a kernel, initramfs image
+and command line parameters to kexec for booting a selected menu entry.
 
-Thank you for this. I a incurring the same problem, can=E2=80=99t boot into X=
-en.
+By default the systemctl kexec option is used so systemd can shutdown all
+of the running services before doing a reboot using kexec. But if this is
+not present, it fallbacks to executing the kexec user-space tool directly.
 
-Did anyone implement the grub2 patch? Is there any way around this?
+Signed-off-by: Raymund Will <rw@suse.com>
+Signed-off-by: John Jolly <jjolly@suse.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ grub-core/Makefile.am        |   1 +
+ grub-core/Makefile.core.def  |   2 +-
+ grub-core/kern/emu/main.c    |   4 +
+ grub-core/kern/emu/misc.c    |  18 +++-
+ grub-core/loader/emu/linux.c | 182 +++++++++++++++++++++++++++++++++++
+ include/grub/emu/exec.h      |   4 +-
+ include/grub/emu/hostfile.h  |   3 +-
+ include/grub/emu/misc.h      |   3 +
+ 8 files changed, 213 insertions(+), 4 deletions(-)
+ create mode 100644 grub-core/loader/emu/linux.c
 
-I have posted it on stackexchange with more details and the config files:
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index ee88e44e97..80e7a83edf 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -307,6 +307,7 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/net.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/hostdisk.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/hostfile.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/extcmd.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/exec.h
+ if COND_GRUB_EMU_SDL
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/sdl.h
+ endif
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 7159948721..5350408601 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1816,9 +1816,9 @@ module = {
+   arm64 = loader/arm64/linux.c;
+   riscv32 = loader/riscv/linux.c;
+   riscv64 = loader/riscv/linux.c;
++  emu = loader/emu/linux.c;
+   common = loader/linux.c;
+   common = lib/cmdline.c;
+-  enable = noemu;
+ };
+ 
+ module = {
+diff --git a/grub-core/kern/emu/main.c b/grub-core/kern/emu/main.c
+index 44e087e988..b4da9d21cf 100644
+--- a/grub-core/kern/emu/main.c
++++ b/grub-core/kern/emu/main.c
+@@ -107,6 +107,7 @@ static struct argp_option options[] = {
+    N_("use GRUB files in the directory DIR [default=%s]"), 0},
+   {"verbose",     'v', 0,      0, N_("print verbose messages."), 0},
+   {"hold",     'H', N_("SECS"),      OPTION_ARG_OPTIONAL, N_("wait until a debugger will attach"), 0},
++  {"kexec",       'X', 0,      0, N_("use kexec to boot Linux kernels."), 0},
+   { 0, 0, 0, 0, 0, 0 }
+ };
+ 
+@@ -164,6 +165,9 @@ argp_parser (int key, char *arg, struct argp_state *state)
+     case 'v':
+       verbosity++;
+       break;
++    case 'X':
++      grub_util_set_kexecute ();
++      break;
+ 
+     case ARGP_KEY_ARG:
+       {
+diff --git a/grub-core/kern/emu/misc.c b/grub-core/kern/emu/misc.c
+index d0e7a107e7..521220b49d 100644
+--- a/grub-core/kern/emu/misc.c
++++ b/grub-core/kern/emu/misc.c
+@@ -39,6 +39,7 @@
+ #include <grub/emu/misc.h>
+ 
+ int verbosity;
++int kexecute;
+ 
+ void
+ grub_util_warn (const char *fmt, ...)
+@@ -82,7 +83,7 @@ grub_util_error (const char *fmt, ...)
+   vfprintf (stderr, fmt, ap);
+   va_end (ap);
+   fprintf (stderr, ".\n");
+-  exit (1);
++  grub_exit ();
+ }
+ 
+ void *
+@@ -153,6 +154,9 @@ xasprintf (const char *fmt, ...)
+ void
+ grub_exit (void)
+ {
++#if defined (GRUB_KERNEL)
++  grub_reboot ();
++#endif
+   exit (1);
+ }
+ #endif
+@@ -214,3 +218,15 @@ grub_util_load_image (const char *path, char *buf)
+ 
+   fclose (fp);
+ }
++
++void
++grub_util_set_kexecute (void)
++{
++  kexecute++;
++}
++
++int
++grub_util_get_kexecute (void)
++{
++  return kexecute;
++}
+diff --git a/grub-core/loader/emu/linux.c b/grub-core/loader/emu/linux.c
+new file mode 100644
+index 0000000000..020cf56cd1
+--- /dev/null
++++ b/grub-core/loader/emu/linux.c
+@@ -0,0 +1,182 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2006,2007,2008,2009,2010  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/loader.h>
++#include <grub/dl.h>
++#include <grub/command.h>
++#include <grub/time.h>
++
++#include <grub/emu/exec.h>
++#include <grub/emu/hostfile.h>
++#include <grub/emu/misc.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++static grub_dl_t my_mod;
++
++static char *kernel_path;
++static char *initrd_path;
++static char *boot_cmdline;
++
++static grub_err_t
++grub_linux_boot (void)
++{
++  grub_err_t rc = GRUB_ERR_NONE;
++  char *initrd_param;
++  const char *kexec[] = { "kexec", "-l", kernel_path, boot_cmdline, NULL, NULL };
++  const char *systemctl[] = { "systemctl", "kexec", NULL };
++  int kexecute = grub_util_get_kexecute ();
++
++  if (initrd_path)
++    {
++      initrd_param = grub_xasprintf ("--initrd=%s", initrd_path);
++      kexec[3] = initrd_param;
++      kexec[4] = boot_cmdline;
++    }
++  else
++    {
++      initrd_param = grub_xasprintf ("%s", "");
++    }
++
++  grub_dprintf ("linux", "%serforming 'kexec -l %s %s %s'\n",
++                (kexecute) ? "P" : "Not p",
++                kernel_path, initrd_param, boot_cmdline);
++
++  if (kexecute)
++    rc = grub_util_exec (kexec);
++
++  grub_free(initrd_param);
++
++  if (rc != GRUB_ERR_NONE)
++    {
++      grub_error (rc, N_("Error trying to perform kexec load operation."));
++      grub_sleep (3);
++      return rc;
++    }
++
++  if (kexecute < 1)
++    grub_fatal (N_("Use '"PACKAGE"-emu --kexec' to force a system restart."));
++
++  grub_dprintf ("linux", "Performing 'systemctl kexec' (%s) ",
++		(kexecute==1) ? "do-or-die" : "just-in-case");
++  rc = grub_util_exec (systemctl);
++
++  if (rc == GRUB_ERR_NONE)
++    return rc;
++
++  grub_error (rc, N_("Error trying to perform 'systemctl kexec'"));
++
++  /* need to check read-only root before resetting hard!? */
++  grub_dprintf ("linux", "Performing 'kexec -e -x'");
++  kexec[1] = "-e";
++  kexec[2] = "-x";
++  kexec[3] = NULL;
++  rc = grub_util_exec (kexec);
++  if ( rc != GRUB_ERR_NONE )
++    grub_fatal (N_("Error trying to directly perform 'kexec -e'."));
++
++  return rc;
++}
++
++static grub_err_t
++grub_linux_unload (void)
++{
++  grub_dl_unref (my_mod);
++  if ( boot_cmdline != NULL )
++    grub_free (boot_cmdline);
++  boot_cmdline = NULL;
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)), int argc, char *argv[])
++{
++  int i;
++  char *tempstr;
++
++  grub_dl_ref (my_mod);
++
++  if (argc == 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
++
++  if ( !grub_util_is_regular (argv[0]) )
++    return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("Cannot find kernel file %s"), argv[0]);
++
++  if ( kernel_path != NULL )
++    grub_free (kernel_path);
++
++  kernel_path = grub_xasprintf ("%s", argv[0]);
++
++  if ( boot_cmdline != NULL )
++    {
++      grub_free(boot_cmdline);
++      boot_cmdline = NULL;
++    }
++
++  if ( argc > 1 )
++    {
++      boot_cmdline = grub_xasprintf("--command-line=%s", argv[1]);
++      for ( i = 2; i < argc; i++ )
++        {
++          tempstr = grub_xasprintf("%s %s", boot_cmdline, argv[i]);
++          grub_free(boot_cmdline);
++          boot_cmdline = tempstr;
++        }
++    }
++
++  grub_loader_set (grub_linux_boot, grub_linux_unload, 0);
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)), int argc, char *argv[])
++{
++  if (argc == 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
++
++  if ( !grub_util_is_regular (argv[0]) )
++    return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("Cannot find initrd file %s"), argv[0]);
++
++  if ( initrd_path != NULL )
++    grub_free (initrd_path);
++
++  initrd_path = grub_xasprintf("%s", argv[0]);
++
++  grub_dl_unref (my_mod);
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_command_t cmd_linux, cmd_initrd;
++
++GRUB_MOD_INIT (linux)
++{
++  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0, N_("Load Linux."));
++  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0, N_("Load initrd."));
++  my_mod = mod;
++  kernel_path = NULL;
++  initrd_path = NULL;
++  boot_cmdline = NULL;
++}
++
++GRUB_MOD_FINI (linux)
++{
++  grub_unregister_command (cmd_linux);
++  grub_unregister_command (cmd_initrd);
++}
+diff --git a/include/grub/emu/exec.h b/include/grub/emu/exec.h
+index d1073ef86a..1b61b4a2e5 100644
+--- a/include/grub/emu/exec.h
++++ b/include/grub/emu/exec.h
+@@ -23,6 +23,8 @@
+ #include <stdarg.h>
+ 
+ #include <sys/types.h>
++#include <grub/symbol.h>
++
+ pid_t
+ grub_util_exec_pipe (const char *const *argv, int *fd);
+ pid_t
+@@ -32,7 +34,7 @@ int
+ grub_util_exec_redirect_all (const char *const *argv, const char *stdin_file,
+ 			     const char *stdout_file, const char *stderr_file);
+ int
+-grub_util_exec (const char *const *argv);
++EXPORT_FUNC(grub_util_exec) (const char *const *argv);
+ int
+ grub_util_exec_redirect (const char *const *argv, const char *stdin_file,
+ 			 const char *stdout_file);
+diff --git a/include/grub/emu/hostfile.h b/include/grub/emu/hostfile.h
+index cfb1e2b566..a61568e36e 100644
+--- a/include/grub/emu/hostfile.h
++++ b/include/grub/emu/hostfile.h
+@@ -22,6 +22,7 @@
+ #include <grub/disk.h>
+ #include <grub/partition.h>
+ #include <sys/types.h>
++#include <grub/symbol.h>
+ #include <grub/osdep/hostfile.h>
+ 
+ int
+@@ -29,7 +30,7 @@ grub_util_is_directory (const char *path);
+ int
+ grub_util_is_special_file (const char *path);
+ int
+-grub_util_is_regular (const char *path);
++EXPORT_FUNC(grub_util_is_regular) (const char *path);
+ 
+ char *
+ grub_util_path_concat (size_t n, ...);
+diff --git a/include/grub/emu/misc.h b/include/grub/emu/misc.h
+index ff9c48a649..01056954b9 100644
+--- a/include/grub/emu/misc.h
++++ b/include/grub/emu/misc.h
+@@ -57,6 +57,9 @@ void EXPORT_FUNC(grub_util_warn) (const char *fmt, ...) __attribute__ ((format (
+ void EXPORT_FUNC(grub_util_info) (const char *fmt, ...) __attribute__ ((format (GNU_PRINTF, 1, 2)));
+ void EXPORT_FUNC(grub_util_error) (const char *fmt, ...) __attribute__ ((format (GNU_PRINTF, 1, 2), noreturn));
+ 
++void EXPORT_FUNC(grub_util_set_kexecute) (void);
++int EXPORT_FUNC(grub_util_get_kexecute) (void) WARN_UNUSED_RESULT;
++
+ grub_uint64_t EXPORT_FUNC (grub_util_get_cpu_time_ms) (void);
+ 
+ #ifdef HAVE_DEVICE_MAPPER
+-- 
+2.35.1
 
-https://unix.stackexchange.com/q/710400/375983
-
-
-
---Apple-Mail-714F33D5-CCCB-4F05-85C8-B76FEA01A196
-Content-Type: text/html;
-	charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-<html><head><meta http-equiv=3D"content-type" content=3D"text/html; charset=3D=
-utf-8"></head><body dir=3D"auto">Hello folks.<div dir=3D"ltr"></div><div><br=
-></div><div>Thank you for this. I a incurring the same problem, can=E2=80=99=
-t boot into Xen.</div><div><br></div><div>Did anyone implement the grub2 pat=
-ch? Is there any way around this?</div><div><br></div><div>I have posted it o=
-n stackexchange with more details and the config files:</div><div><br></div>=
-<div><a href=3D"https://unix.stackexchange.com/q/710400/375983">https://unix=
-.stackexchange.com/q/710400/375983</a></div><div><br></div><div><br></div></=
-body></html>=
-
---Apple-Mail-714F33D5-CCCB-4F05-85C8-B76FEA01A196--
 
