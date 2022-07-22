@@ -1,71 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oEney-0005vH-GN
-	for mharc-grub-devel@gnu.org; Fri, 22 Jul 2022 04:05:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34256)
+	id 1oEwNN-0005CE-CM
+	for mharc-grub-devel@gnu.org; Fri, 22 Jul 2022 13:23:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44660)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oEnen-0005uM-Qd
- for grub-devel@gnu.org; Fri, 22 Jul 2022 04:05:12 -0400
-Received: from mail-qt1-x82b.google.com ([2607:f8b0:4864:20::82b]:39475)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oEnel-0008FZ-Tc
- for grub-devel@gnu.org; Fri, 22 Jul 2022 04:05:09 -0400
-Received: by mail-qt1-x82b.google.com with SMTP id r24so3011340qtx.6
- for <grub-devel@gnu.org>; Fri, 22 Jul 2022 01:05:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=zIgpHuowdVQEtCScav72Knlo5gtBW7alKJHdKCYdlOo=;
- b=StzTBmaSi8p7CHQqXWkWjb9V/sY2d4jt77ApEqJ9fXK+oVYqf2v58KENNACNgoKkmN
- kEVmDbp/Q6qEQPId++2puIt1X3qbH3yKlhsMct24tWcNWstAUy2zF/U4HNlTE7uHgk7p
- giNtJpRSyG2rHQZlYa+MI0/q8gJar1eYN0sSmPhDU+GeUiLX+lt1Z/SG1OaT7m0zyWfC
- ud5VNCJQwLQBRlvYuI4Gk86wodVSfJFbjIZsxtzCnxdBuKlB/COyq6p0IBxukCqvVp5+
- 9mtuqHYoBREbFn8yli78X0gTwprpm/1y6294toV6X6BrhcIJUnRc+x6+ONMTKbJEmtdA
- q0fA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=zIgpHuowdVQEtCScav72Knlo5gtBW7alKJHdKCYdlOo=;
- b=sI1goPPb3eY+ywOmQkkKOjGpgePL3O91e2ZYxnIjrGcqEzuquOjQ6w3+VmGDsSNOZq
- cx8BqEfXM5nxfT3lg+9zqXamvv1lpDrCYvcsaSDsTRwiHCjxrfza7EFQ6bCZesJJmq1G
- vDKILz3dveX0JozCTsCVABT8MSBu+gfzb0wBVTlD1gSmu0WHnikRUdb4nTUskvTWYwv7
- usC3X3EhbIEyV1/AdhzzF5fuaZs/IygFN6rCQnZ14bgoLVXHKDm8DTp81f1PIZI9a21k
- 7RndYcj3LzelWpDRcr75+eSm2qO90C/uBF+3yys8StRnW5s6HDeiH5HVzFI6jtOWzQS1
- L+Mw==
-X-Gm-Message-State: AJIora9yiFXZvaNLWJRlFgN7wdZigS+SwPusEP6qNn/Fl6U0ZURDKnko
- edNgmOFocTTKJ2EZRBWbjuW0wnFlVAtpoQ==
-X-Google-Smtp-Source: AGRyM1u7zSdo3E8+J1A9LW52xPyVkeXd+wGvDHd7yVb6EgE06FQEzRb8b7R68welVWK17/TS+nfptw==
-X-Received: by 2002:a05:622a:1820:b0:31e:e8d0:3eb3 with SMTP id
- t32-20020a05622a182000b0031ee8d03eb3mr2133690qtc.74.1658477106582; 
- Fri, 22 Jul 2022 01:05:06 -0700 (PDT)
-Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- y17-20020a37f611000000b006b5e50057basm2918070qkj.95.2022.07.22.01.05.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 22 Jul 2022 01:05:06 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Patrick Steinhardt <ps@pks.im>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] luks2: Continue trying all keyslots even if there are some
- failures
-Date: Fri, 22 Jul 2022 03:04:50 -0500
-Message-Id: <20220722080450.1289623-1-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
+ (Exim 4.90_1) (envelope-from <dpsmith@apertussolutions.com>)
+ id 1oEwNM-0005Ae-41
+ for grub-devel@gnu.org; Fri, 22 Jul 2022 13:23:44 -0400
+Received: from sender4-of-o51.zoho.com ([136.143.188.51]:21184)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <dpsmith@apertussolutions.com>)
+ id 1oEwNJ-0004c0-GX
+ for grub-devel@gnu.org; Fri, 22 Jul 2022 13:23:43 -0400
+ARC-Seal: i=1; a=rsa-sha256; t=1658510616; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=oLE/xSyopDRdiQD9by3ZOyYRAzwXvXil06mIY0ZRnhJxilmzIKH5ega5YYyq0l0roHolKUecvLZ2MpWyt1OD55LqeGV+YkpuvEOCu4RwNGABZ8GBd80bx2plFzcZX/ynBKE4gmO1rZk4s08T+nR+eXy1tyKxXXccjMsSgXN1uho=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1658510616;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:References:Subject:To;
+ bh=i8J8/49TBgNkUqXEblX9lJU0d7k8Kp9hDHUEwKzEqkk=; 
+ b=JoGmMkAHhgVvoXd3jkt/NyzB3EDQBLEkfwMgsyCznNfCnzTXInEFNofgWndgEcXbxlEpNnA7r5BuNLfXulwfuSHzMud0fviGx92Tbzow+O7AibKp7SdbE+cQGLKjk6tN/wU4FiaxReNmzopdXQnksL7ttUjQL5ixhssM3t7yY5Y=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=apertussolutions.com;
+ spf=pass  smtp.mailfrom=dpsmith@apertussolutions.com;
+ dmarc=pass header.from=<dpsmith@apertussolutions.com>
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1658510616; 
+ s=zoho; d=apertussolutions.com; i=dpsmith@apertussolutions.com;
+ h=Message-ID:Date:Date:MIME-Version:From:From:Subject:Subject:To:To:Cc:Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding:Message-Id:Reply-To;
+ bh=i8J8/49TBgNkUqXEblX9lJU0d7k8Kp9hDHUEwKzEqkk=;
+ b=mQ/kSohoTF1EJTSklVNTZZibgQODRpmNIp1lqpPHgE6z7DuEeCZF2C60tIyOgpAc
+ p9tp3Ow4zUYAdmG/rthLYovIbp8ayd9OA8tRJkFlzkCIKCw8+Hwf+5M5jEZQEijTxb6
+ YoJIc6qk2jRU4qAYd469XWWX7ogUV20jIZ8bkIF8=
+Received: from [10.10.1.138] (static-72-81-132-2.bltmmd.fios.verizon.net
+ [72.81.132.2]) by mx.zohomail.com
+ with SMTPS id 1658510614838765.644692493946;
+ Fri, 22 Jul 2022 10:23:34 -0700 (PDT)
+Message-ID: <f09fe749-e139-db6a-b2ad-45db76da04ae@apertussolutions.com>
+Date: Fri, 22 Jul 2022 13:23:09 -0400
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+From: "Daniel P. Smith" <dpsmith@apertussolutions.com>
+Subject: Re: Linux DRTM on UEFI platforms
+To: Brendan Trotter <btrotter@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Ard Biesheuvel <ardb@kernel.org>, Matthew Garrett <mjg59@srcf.ucam.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>, Alec Brown
+ <alec.r.brown@oracle.com>, Kanth Ghatraju <kanth.ghatraju@oracle.com>,
+ Ross Philipson <ross.philipson@oracle.com>,
+ "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>,
+ "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
+ "persaur@gmail.com" <persaur@gmail.com>, "Yoder, Stuart"
+ <stuart.yoder@arm.com>, Andrew Cooper <andrew.cooper3@citrix.com>,
+ "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>,
+ James Bottomley <James.Bottomley@hansenpartnership.com>,
+ "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, James Morris <jmorris@namei.org>
+References: <20220329174057.GA17778@srcf.ucam.org>
+ <f9622b47-c45f-8c91-cb85-e5db7fd541cf@apertussolutions.com>
+ <CAMj1kXEUT8BK_akqjF1Wx0JkLniFyV_h9s1TfQnPqfxCHsKfWw@mail.gmail.com>
+ <7aab2990-9c57-2456-b08d-299ae96ac919@apertussolutions.com>
+ <CAELHeEfZ-feZnexp7Gx3VAJPerENcoO1Uccbe3xxUX95jvLUdA@mail.gmail.com>
+ <b1e7b545-8e66-5dc0-ff5a-9f69d1751a5f@apertussolutions.com>
+ <CAELHeEcEN=4YrPJROvzHoOiqqe5Bk0f8pDCZDnQ6aS=2LdwNow@mail.gmail.com>
+Content-Language: en-US
+In-Reply-To: <CAELHeEcEN=4YrPJROvzHoOiqqe5Bk0f8pDCZDnQ6aS=2LdwNow@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
+Received-SPF: pass client-ip=136.143.188.51;
+ envelope-from=dpsmith@apertussolutions.com; helo=sender4-of-o51.zoho.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -78,41 +88,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Jul 2022 08:05:14 -0000
+X-List-Received-Date: Fri, 22 Jul 2022 17:23:44 -0000
 
-luks2_get_keyslot can fail for a variety of reasons that do not neccesarily
-mean the next keyslot should not be tried (eg. a new kdf type). So always
-try the next slot. This will make GRUB more resilient to non-spec json data
-that 3rd party systems may add. We do not care if some of the keyslots are
-unusable, only if there is at least one that is.
+On 7/7/22 23:36, Brendan Trotter wrote:
+> Hi,
+> 
+> On Thu, Jul 7, 2022 at 7:18 PM Daniel P. Smith
+> <dpsmith@apertussolutions.com> wrote:
+>> On 7/5/22 20:03, Brendan Trotter wrote:
+>> Greetings!
+>>
+>> Not sure why I got dropped from distro, but no worries.
+>>
+>>> On Wed, Jul 6, 2022 at 4:52 AM Daniel P. Smith
+>>> <dpsmith@apertussolutions.com> wrote:
+>>>> On 6/10/22 12:40, Ard Biesheuvel wrote:> On Thu, 19 May 2022 at 22:59,
+>>>> To help provide clarity, consider the following flows for comparison,
+>>>>
+>>>> Normal/existing efi-stub:
+>>>>    EFI -> efi-stub -> head_64.S
+>>>>
+>>>> Proposed secure launch:
+>>>>    EFI -> efi-stub -> dl-handler -> [cpu] -> sl_stub ->head_64.S
+>>>
+>>> For more clarity; the entire point is to ensure that the kernel only
+>>> has to trust itself and the CPU/TPM hardware (and does not have to
+>>> trust a potentially malicious boot loader)..Any attempt to avoid a
+>>> one-off solution for Linux is an attempt to weaken security.
+>>
+>> Please elaborate so I might understand how this entrypoint allows for
+>> the kernel to only trust itself and the CPU/TPM.
+> 
+> Is this a serious request?
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/disk/luks2.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Yes, it was serious because I found the statements to be terse and open
+to interpretation. Specifically, when I read it, it almost seemed that
+the position is that dynamic launch is not needed, and that the kernel
+could just establish its own RoT.
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index bf741d70f..d8d3180ed 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -610,7 +610,15 @@ luks2_recover_key (grub_disk_t source,
-       grub_errno = GRUB_ERR_NONE;
-       ret = luks2_get_keyslot (&keyslot, &digest, &segment, json, json_idx);
-       if (ret)
--	goto err;
-+	{
-+	  /*
-+	   * luks2_get_keyslot can fail for a variety of reasons that do not
-+	   * neccesarily mean the next keyslot should not be tried (eg. a new
-+	   * kdf type). So always try the next slot.
-+	   */
-+	  grub_dprintf ("luks2", "Failed to get keyslot %" PRIuGRUB_UINT64_T "\n", keyslot.idx);
-+	  continue;
-+	}
-       if (grub_errno != GRUB_ERR_NONE)
- 	  grub_dprintf ("luks2", "Ignoring unhandled error %d from luks2_get_keyslot\n", grub_errno);
- 
--- 
-2.34.1
+> Kernel is started (via. firmware using the kernel's efi-stub, or via.
+> "kexec()", or..); and regardless of how the kernel was started the
+> kernel establishes its own dynamic root of trust.(e.g. AMD"s SKINIT or
+> Intel's TXT, followed by measuring the remainder of itself and
+> anything passed from firmware like APCI tables) without relying on a
+> call-back provided by "untrusted by kernel" third-parties that don't
+> exist in most cases. The dynamic root of trust that kernel creates
+> depends on the kernel, CPU, TPM, etc (and excludes untrusted and
+> unnecessary third parties)..
+
+This clarifies the previous statements and I would say, yes, this is one
+approach. Considering the challenges we have/are facing in getting a
+minimal post-launch handling (sl-stub) into the setup kernel, I would be
+hard-pressed to believe adding all the pre-launch handling would be
+found to be acceptable. If the intent is to have it completely
+self-contained, this would require,
+  1) the introduction of a TPM driver into the setup kernel, a hole I
+     would rather not go down again
+  2) potentially the ability to load files from disk if it is not
+     acceptable for the bootloader to load the DCE (ACM/SLB)
+  3) miscellaneous system evaluations, memory table, machine check, etc.
+
+The only thing that is gained from such an approach is to make dynamic
+launch for Linux be self-contained in the kernel. It does not reduce the
+TCB because the whole design of the dynamic launch is to provide a
+controlled process that establishes a new trust chain/TCB that is
+started from an untrusted state. Specifically, dynamic launch starts
+with the CPU being provided all the material for the process by
+untrusted code that is currently in control at the time the launch is
+initiated.
+
+> The only potential benefit that the callback solution provides is that
+> it, in theory, it could reduce duplication of work for other operating
+> systems (FreeBSD, Solaris, Haiku, Fuchsia, .. could use the same
+> callback instead of doing it themselves); but previous discussions
+> (talk of formalising the contract between the boot stub and the Linux
+> kernel) suggest that you aren't interested in any other OS.
+
+With all due respect, but this is where I would have to disagree. There
+is substantial benefit,
+  1) a single code base that needs to be reviewed vs multiple OS
+     specific versions
+  2) establishes an API that decouples pre- and post-launch
+  3) reduces the complexity required to enable adoption by an OS
+  4) zero reduction in the security properties of the architecture
+
+> This leaves me wondering what your true motivation is. Are you trying
+> to benefit GRUB/Trenchboot (at the expense of security, end-user
+> convenience, distro installer hassle, etc); or trying to manufacture
+> scope for future man-in-the middle attacks (by promoting a solution
+> that requires something between firmware and kernel)?
+
+As a loyal member of the tinfoil hat brigade, I will always advocate for
+accept nothing and question everything. All I can ask is to evaluate the
+technical merit of the presentations [1][2][3] and the patch series [4].
+If there is anything concerning with the theory or the implementation,
+then it should be raised so that it may be addressed. A means to do so
+is the "what if" game, as it is great to formulate a hypothesis. In this
+case, the "what if" postulated is the assumption that the approach is to
+allow a future MitM attack. Then the challenge is to examine the
+process, their underlying mechanism, and the security properties of
+those mechanisms to see if a MitM can be discerned. I will gladly engage
+with anyone that presents an analysis demonstrating an assumption I
+made/missed that opens the possibility for subversion of the launch
+integrity attempting to be built.
+
+[1] https://www.platformsecuritysummit.com/2018/speaker/smith/
+[2]
+https://events19.linuxfoundation.org/events/linux-security-summit-north-america-2019/program/schedule/
+[3] https://lpc.events/event/7/contributions/739/
+[4] https://lkml.org/lkml/2022/2/18/699
 
 
