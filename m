@@ -1,53 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oFCDa-0006oC-95
-	for mharc-grub-devel@gnu.org; Sat, 23 Jul 2022 06:18:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57796)
+	id 1oFCL7-0002oy-Ru
+	for mharc-grub-devel@gnu.org; Sat, 23 Jul 2022 06:26:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59516)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangweilst@126.com>)
- id 1oFCDW-0006gw-Dy
- for grub-devel@gnu.org; Sat, 23 Jul 2022 06:18:39 -0400
-Received: from m15114.mail.126.com ([220.181.15.114]:23059)
+ id 1oFCKs-0002l2-UZ
+ for grub-devel@gnu.org; Sat, 23 Jul 2022 06:26:16 -0400
+Received: from m15114.mail.126.com ([220.181.15.114]:34005)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <zhangweilst@126.com>) id 1oFCDQ-0004Lx-3j
- for grub-devel@gnu.org; Sat, 23 Jul 2022 06:18:36 -0400
+ (envelope-from <zhangweilst@126.com>) id 1oFCKn-0007mQ-Jo
+ for grub-devel@gnu.org; Sat, 23 Jul 2022 06:26:12 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
- s=s110527; h=From:Subject:Date:Message-Id:MIME-Version; bh=+6Vff
- 9yUsfRcy+YdNHttQhbQDrGAvwrax1tI8VSN2AI=; b=oq24oEkP2f5lOyx8nPK9D
- UVXHjyZ3K/L9Ppb8BkW7NC5+zWqZIi/d2xVq+qypKco8vzsb3AQFB9HGl7z6NGvi
- BiqyRXGrijIZn+lcJu+TJd7ZuGTrM+j3QxdtY5wxLJNz+gsWlIhHJ7pk8uoxXhBC
- xAVFTH1cKczgfRW2U6v2lE=
+ s=s110527; h=From:Subject:Date:Message-Id:MIME-Version; bh=pwrhz
+ YjWY91UPmoKM9jNWwx42Nyah3UBrqVMBrtvXJw=; b=Fcm9VlDAQl9m+SQOKh6M2
+ sYa0X8iComzGSqDwf57YrjuEA3kx8yjNg29PppNCR/TBoDe+n4j0nmZoge9/W0rg
+ cOA/ITQeMeQi2XU5cwyKxK7A9pIG+p4s1We1ZZIc762WCW17sS1Ylh6gLiEhY5sF
+ 4HtYF6dew1gZCnUBs8czQk=
 Received: from localhost (unknown [183.195.32.227])
- by smtp7 (Coremail) with SMTP id DsmowACn5fRfw9tidiN6Fg--.56864S2;
- Sat, 23 Jul 2022 17:46:07 +0800 (CST)
-From: Wei Zhang <zhangweilst@gmail.com>
+ by smtp7 (Coremail) with SMTP id DsmowACXZvK0zNticHN8Fg--.38576S2;
+ Sat, 23 Jul 2022 18:25:57 +0800 (CST)
+From: Wei Zhang <zhangweilst@126.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
-	Wei Zhang <zhangweilst@gmail.com>
+	Wei Zhang <zhangweilst@126.com>
 Subject: [PATCH] i386: Using 64-bit boot protocol for 64-bit linux kernel
-Date: Sat, 23 Jul 2022 17:45:55 +0800
-Message-Id: <20220723094554.36231-1-zhangweilst@gmail.com>
+Date: Sat, 23 Jul 2022 18:25:42 +0800
+Message-Id: <20220723102541.40362-1-zhangweilst@126.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: DsmowACn5fRfw9tidiN6Fg--.56864S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XFyUKw4rKF15Ar4rAF4fKrg_yoW7tF1kpF
+X-CM-TRANSID: DsmowACXZvK0zNticHN8Fg--.38576S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XFyUKw4rKF15Ar4rAF4fKrg_yoW7tF1fpF
  srWryagrs5JrWxAF4xta1qvws8Z34fZ343Jr97GrZYyF93Kw18JrnrZrWxta93ua4xGF15
- AF4qg3yrKaykJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j5ID7UUUUU=
+ AF4qg3yrKaykJ3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEasj7UUUUU=
 X-Originating-IP: [183.195.32.227]
-Sender: zhangweilst@126.com
-X-CM-SenderInfo: x2kd0wxzhlz2bw6rjloofrz/1tbi2QBHxFpEEv5fYAAAsX
+X-CM-SenderInfo: x2kd0wxzhlz2bw6rjloofrz/1tbiFxhHxFpEEiZK7QABsA
 Received-SPF: pass client-ip=220.181.15.114; envelope-from=zhangweilst@126.com;
  helo=m15114.mail.126.com
-X-Spam_score_int: 4
-X-Spam_score: 0.4
-X-Spam_bar: /
-X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_ADSP_CUSTOM_MED=0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, FORGED_GMAIL_RCVD=1,
- FREEMAIL_FORGED_FROMDOMAIN=0.249, FREEMAIL_FROM=0.001,
- HEADER_FROM_DIFFERENT_DOMAINS=0.249, NML_ADSP_CUSTOM_MED=0.9,
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -60,7 +57,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Jul 2022 10:18:39 -0000
+X-List-Received-Date: Sat, 23 Jul 2022 10:26:17 -0000
 
 Currently GRUB boots linux with 32-bit protocol even for 64 bit kernel. Thus if both GRUB and linux kernel are in 64-bit, we'll have to go through 64-bit grub -> 32-bit boot protocol -> 64-bit kernel transitions, and extra instructions will be executed in the kernel.
 
@@ -72,7 +69,7 @@ So if we're in 32-bit GRUB to boot a 64-bit kernel, the transition will happen b
 
 Tested on my 64-bit machine and QEMU.
 
-Signed-off-by: Wei Zhang <zhangweilst@gmail.com>
+Signed-off-by: Wei Zhang <zhangweilst@126.com>
 ---
  grub-core/loader/i386/linux.c | 91 ++++++++++++++++++++++++++++++++---
  include/grub/i386/linux.h     |  2 +-
