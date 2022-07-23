@@ -1,43 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oFCL7-0002oy-Ru
-	for mharc-grub-devel@gnu.org; Sat, 23 Jul 2022 06:26:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59516)
+	id 1oFDCL-0006DG-DA
+	for mharc-grub-devel@gnu.org; Sat, 23 Jul 2022 07:21:29 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39212)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangweilst@126.com>)
- id 1oFCKs-0002l2-UZ
- for grub-devel@gnu.org; Sat, 23 Jul 2022 06:26:16 -0400
-Received: from m15114.mail.126.com ([220.181.15.114]:34005)
+ id 1oFDCJ-0006Cv-MV
+ for grub-devel@gnu.org; Sat, 23 Jul 2022 07:21:27 -0400
+Received: from m15112.mail.126.com ([220.181.15.112]:41886)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <zhangweilst@126.com>) id 1oFCKn-0007mQ-Jo
- for grub-devel@gnu.org; Sat, 23 Jul 2022 06:26:12 -0400
+ (envelope-from <zhangweilst@126.com>) id 1oFDCB-0004kd-JL
+ for grub-devel@gnu.org; Sat, 23 Jul 2022 07:21:23 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
- s=s110527; h=From:Subject:Date:Message-Id:MIME-Version; bh=pwrhz
- YjWY91UPmoKM9jNWwx42Nyah3UBrqVMBrtvXJw=; b=Fcm9VlDAQl9m+SQOKh6M2
- sYa0X8iComzGSqDwf57YrjuEA3kx8yjNg29PppNCR/TBoDe+n4j0nmZoge9/W0rg
- cOA/ITQeMeQi2XU5cwyKxK7A9pIG+p4s1We1ZZIc762WCW17sS1Ylh6gLiEhY5sF
- 4HtYF6dew1gZCnUBs8czQk=
+ s=s110527; h=From:Subject:Date:Message-Id:MIME-Version; bh=7NWSM
+ 7czE9eUG0OP2lTH8vGRuesq4sWSS0pzX+38eWg=; b=bdDvIvHZgc/7Az6q35Im5
+ 6yISZYp+Sqw+NL0nMelj37QgdeYO4QqEPHDhCp/HhYPVVCIA7s0J1uJejafy24e8
+ NVBHYA1jw8MNZkVuBLnb068OXoSBMAl6XEhj0TSpRdT2tL6eOu5eHT8KXI2RY83d
+ OCRGA2fB5GtrPr5lS246Vw=
 Received: from localhost (unknown [183.195.32.227])
- by smtp7 (Coremail) with SMTP id DsmowACXZvK0zNticHN8Fg--.38576S2;
- Sat, 23 Jul 2022 18:25:57 +0800 (CST)
+ by smtp2 (Coremail) with SMTP id DMmowADH1_+f2dtid2pLFg--.36822S2;
+ Sat, 23 Jul 2022 19:21:04 +0800 (CST)
 From: Wei Zhang <zhangweilst@126.com>
 To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl,
-	Wei Zhang <zhangweilst@126.com>
-Subject: [PATCH] i386: Using 64-bit boot protocol for 64-bit linux kernel
-Date: Sat, 23 Jul 2022 18:25:42 +0800
-Message-Id: <20220723102541.40362-1-zhangweilst@126.com>
+Cc: dkiper@net-space.pl, Wei Zhang <zhangweilst@gmail.com>,
+ Wei Zhang <zhangweilst@126.com>
+Subject: [PATCH V2] i386: Using 64-bit boot protocol for 64-bit linux kernel
+Date: Sat, 23 Jul 2022 19:20:43 +0800
+Message-Id: <20220723112042.43157-1-zhangweilst@126.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: DsmowACXZvK0zNticHN8Fg--.38576S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XFyUKw4rKF15Ar4rAF4fKrg_yoW7tF1fpF
- srWryagrs5JrWxAF4xta1qvws8Z34fZ343Jr97GrZYyF93Kw18JrnrZrWxta93ua4xGF15
- AF4qg3yrKaykJ3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEasj7UUUUU=
+X-CM-TRANSID: DMmowADH1_+f2dtid2pLFg--.36822S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XFyUKw4rKF15Ar4rAF4fKrg_yoW7Kr13pF
+ srWryagFs5JrWxAF4xta1qvws8Z34fZw13Jr97GrZYyF93Kw18JrnrZrWxJa93ua4xGF15
+ AF4qg3yrKaykJ3DanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zi6VbPUUUUU=
 X-Originating-IP: [183.195.32.227]
-X-CM-SenderInfo: x2kd0wxzhlz2bw6rjloofrz/1tbiFxhHxFpEEiZK7QABsA
-Received-SPF: pass client-ip=220.181.15.114; envelope-from=zhangweilst@126.com;
- helo=m15114.mail.126.com
+X-CM-SenderInfo: x2kd0wxzhlz2bw6rjloofrz/1tbiFwFHxFpEEiZ3LwAAsn
+Received-SPF: pass client-ip=220.181.15.112; envelope-from=zhangweilst@126.com;
+ helo=m15112.mail.126.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -57,13 +57,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Jul 2022 10:26:17 -0000
+X-List-Received-Date: Sat, 23 Jul 2022 11:21:27 -0000
 
-Currently GRUB boots linux with 32-bit protocol even for 64 bit kernel. Thus if both GRUB and linux kernel are in 64-bit, we'll have to go through 64-bit grub -> 32-bit boot protocol -> 64-bit kernel transitions, and extra instructions will be executed in the kernel.
+From: Wei Zhang <zhangweilst@gmail.com>
 
-Since linux has long supported 64-bit boot protocol, we can take advantage of that to directly boot to 64-bit kernel.
+Currently GRUB boots linux with 32-bit protocol for 64 bit kernel. Thus if both GRUB and linux kernel are in 64-bit, we'll have to go through 64-bit grub -> 32-bit boot protocol -> 64-bit kernel transitions, and extra instructions have to be executed in the kernel.
 
-To do this, first we determine whether the kernel is 64-bit by xloadflags (since linux boot protocol 2.13), then we build the identity-mapped page table required by the 64-bit kernel, and that's it. The memory needed by the page table is allocated after the protected kernel image proper.
+Since linux has long ago supported 64-bit boot protocol, we can take advantage of that to directly boot to 64-bit kernel.
+
+To do this, first we determine whether the kernel is 64-bit by xloadflags (since linux boot protocol 2.12), then we build the identity-mapped page table required by the 64-bit kernel, and that's it. The memory needed by the page table is allocated after the protected kernel image proper.
 
 So if we're in 32-bit GRUB to boot a 64-bit kernel, the transition will happen before handing over to the kernel, and if we're in 64-bit GRUB, we don't have to go down to 32-bit and back to 64-bit. The 32-bit kernel boot process will not be affected.
 
@@ -71,12 +73,12 @@ Tested on my 64-bit machine and QEMU.
 
 Signed-off-by: Wei Zhang <zhangweilst@126.com>
 ---
- grub-core/loader/i386/linux.c | 91 ++++++++++++++++++++++++++++++++---
+ grub-core/loader/i386/linux.c | 93 ++++++++++++++++++++++++++++++++---
  include/grub/i386/linux.h     |  2 +-
- 2 files changed, 84 insertions(+), 9 deletions(-)
+ 2 files changed, 86 insertions(+), 9 deletions(-)
 
 diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index c5984d4b2..949dacea1 100644
+index c5984d4b2..376b72aba 100644
 --- a/grub-core/loader/i386/linux.c
 +++ b/grub-core/loader/i386/linux.c
 @@ -63,12 +63,24 @@ GRUB_MOD_LICENSE ("GPLv3+");
@@ -202,7 +204,7 @@ index c5984d4b2..949dacea1 100644
  }
  
  static grub_err_t
-@@ -748,6 +815,14 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+@@ -748,6 +815,16 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
      {
        min_align = lh.min_alignment;
        prot_size = grub_le_to_cpu32 (lh.init_size);
@@ -212,8 +214,10 @@ index c5984d4b2..949dacea1 100644
 +          is_64bit = 1;
 +          prot_size += LINUX_PGT_SIZE_64;
 +          grub_dprintf ("linux", "using 64-bit boot protocol, "
-+	  		"extra bytes allocated: %d\n", LINUX_PGT_SIZE_64);
++	  		"extra %d bytes will be allocated\n", LINUX_PGT_SIZE_64);
 +        }
++      else
++	is_64bit = 0;
        prot_init_space = page_align (prot_size);
        if (relocatable)
  	preferred_address = grub_le_to_cpu64 (lh.pref_address);
