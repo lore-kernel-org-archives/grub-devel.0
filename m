@@ -1,165 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oH4W1-0003Dt-SK
-	for mharc-grub-devel@gnu.org; Thu, 28 Jul 2022 10:29:29 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47970)
+	id 1oH8LO-0004V3-3z
+	for mharc-grub-devel@gnu.org; Thu, 28 Jul 2022 14:34:46 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38360)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
- id 1oH4Vz-00038Y-8d
- for grub-devel@gnu.org; Thu, 28 Jul 2022 10:29:27 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:50988)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1oH8LN-0004Rf-9T
+ for grub-devel@gnu.org; Thu, 28 Jul 2022 14:34:45 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:40704)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
- id 1oH4Vt-00032p-W2
- for grub-devel@gnu.org; Thu, 28 Jul 2022 10:29:27 -0400
-Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 26SD33QC018492;
- Thu, 28 Jul 2022 14:29:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : in-reply-to : references : date : message-id : content-type :
- content-transfer-encoding : mime-version; s=corp-2022-7-12;
- bh=srDjJ04qxgErt3jprrqhs5eb2/O60tx+lR/7nuIJViQ=;
- b=oE1lAxkeSU/Z3T18KteTq4582L0M5qdPRQOIg/fkcuNywFq8C/fD8Mh4lBhOjp5WqTgT
- Fx/0PUUUYoIklnmfEF2PRO5cK9gbM0qNmg6e/8uoOqayqIKV6oCttAuCnxs60DX6+ams
- ygcIXYKcUlKwOMyPzTkqU4wct9V8K454yQiskIb8f8RLThgCA7Lr2rh4QqLshK0uo2FE
- IP99Z8Ou2TwSZwJ7M7mJJxL7eviOXcFQsyVNnJzsakdJe8V7bOMbybVRQ2PHBaIYNzZy
- 2LXPTpbfG3DUg6GFRgMWSQjkGEUtY0fmtfjLUmc0chAyqachwQKk7PE7fHS7FUlP4mRS wg== 
-Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3hg94gmq6j-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 28 Jul 2022 14:29:13 +0000
-Received: from pps.filterd
- (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 26SEOepx017150; Thu, 28 Jul 2022 14:29:12 GMT
-Received: from nam11-dm6-obe.outbound.protection.outlook.com
- (mail-dm6nam11lp2174.outbound.protection.outlook.com [104.47.57.174])
- by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 3hh653ba52-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 28 Jul 2022 14:29:12 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=K11s2cGlQstkSzs6jmTcIcPlWjX57gPXc4philYFQGYPK6ojmb/5Gd8ilNZ1W4nssp1RnWxIaqG67dBDP9jEsZcAnFNGXWC+MZaL4uEfeHgBfAFov5vVwZAdKCg0KzBuIWZfBS80WpzorXvU0aEpOWbstBbOaK4iFdhpxxm8aAEovj+OEaFw8q8lYvZB12mrW+VmQ/5dsx6Eq9JPVKAeufHUCNkXRRDvh17yhDnhF3gBY82GANcqtYEfHpbQXwoxIU9qxS8t0jljIekLM7AhJARBl4/rkBAVYJ34pfYY8JvXLs8jWBsyowJc3rLxPW1ogMPiaa+5P8uz0kKGdGp29g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=srDjJ04qxgErt3jprrqhs5eb2/O60tx+lR/7nuIJViQ=;
- b=itE2njND9YHmzl/qwAXA5Xjn4cG2YiRXWyRRVygCFSY6AFhILUPeTvnQAwj4On+K5rS70B7RuGyF7OqEaYKJ/PL+x4/1Q5hGhFu0wjR+LpmTgOP1dIy62UHBJtAxiELwMieVpqM1t/Z44NBkB9PVA4Mfa5LJZIfi+8PH5yreS7MZMTW7R4iaS4YzUk8IBes8E71e3z6nBJsrcjAajB0hfVwhD6X1Nvvtspz0cOSFqppqjn7XB/bIGZ9fbEhI3cjkg+a6MeXKmIrTGX0Y5I/6+H+32vCfpgrq7V/YMYQZVhAhPcv8cXnhRkqF0w+C2jCgDBBDKFoMPSQynM8kgr5ZEw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=srDjJ04qxgErt3jprrqhs5eb2/O60tx+lR/7nuIJViQ=;
- b=b+1ehCFHIItyhtbbkzr5hoGMSOzZAD/o6KcKUq2zAeOsPO1FJlBZiwcHuugQz/BRIE24Dt/PjhbPdOIg3hg/7x+Aq8+mlbiAOeHcJTeS+a39d7PcKImbcAL0rfwEH5ZxALkSH3vbeuI81lVcXtSR+ydy56TLT+Z0h0M7tf5YcgA=
-Received: from BLAPR10MB5138.namprd10.prod.outlook.com (2603:10b6:208:322::8)
- by MWHPR10MB1887.namprd10.prod.outlook.com (2603:10b6:300:10b::10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5458.21; Thu, 28 Jul
- 2022 14:29:10 +0000
-Received: from BLAPR10MB5138.namprd10.prod.outlook.com
- ([fe80::89fe:338:779d:6bb0]) by BLAPR10MB5138.namprd10.prod.outlook.com
- ([fe80::89fe:338:779d:6bb0%8]) with mapi id 15.20.5482.011; Thu, 28 Jul 2022
- 14:29:10 +0000
-From: Darren Kenny <darren.kenny@oracle.com>
-To: Glenn Washburn <development@efficientek.com>, Vladimir 'phcoder'
- Serbinenko <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>
-Subject: Re: [PATCH 1/1] gensymlist: fix clang build with exporting of
- __builtin_trap
-In-Reply-To: <20220614131643.2651e9a0@crass-HP-ZBook-15-G2>
-References: <cover.1655213266.git.darren.kenny@oracle.com>
- <27577c50039bf5debf47faefa9f03d8bc9d128e8.1655213266.git.darren.kenny@oracle.com>
- <CAEaD8JNVbZpjdk7ize2JYuUVNY58yP7E5GuheMdYVG2okekmFw@mail.gmail.com>
- <20220614131643.2651e9a0@crass-HP-ZBook-15-G2>
-Date: Thu, 28 Jul 2022 15:29:05 +0100
-Message-ID: <m2a68tcnv2.fsf@oracle.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DB7PR05CA0013.eurprd05.prod.outlook.com
- (2603:10a6:10:36::26) To BLAPR10MB5138.namprd10.prod.outlook.com
- (2603:10b6:208:322::8)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1oH8LH-0001HX-TX
+ for grub-devel@gnu.org; Thu, 28 Jul 2022 14:34:42 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1659033279;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=igcKWBuQ+cedI+OsQaKVRe90uSElwJNP0dib9nUoTeo=;
+ b=ZUc7g/83p6hsQxfGUgzP4nCkvOIeNkfE4o/r0wkCuJOA34+gIVlcnAsu8IdlwoDavMzSVy
+ BQsxFEMAYrB9hIXG33+PEad3hB0uAdbCMEeb4ovA8yCJ5Jmj2VoazmkrXpo8O+E5LQ5Pxy
+ d1SG7CdcvdbwsH+961I+PmnNS2dDLgM=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-114-s9Hxuh6iO1qqRvNgdIv5jA-1; Thu, 28 Jul 2022 14:34:36 -0400
+X-MC-Unique: s9Hxuh6iO1qqRvNgdIv5jA-1
+Received: from smtp.corp.redhat.com (int-mx08.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.8])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 9C50C84AC7B;
+ Thu, 28 Jul 2022 18:34:32 +0000 (UTC)
+Received: from eesha.redhat.com (unknown [10.22.8.141])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 54F8CC27D95;
+ Thu, 28 Jul 2022 18:34:32 +0000 (UTC)
+From: Robbie Harwood <rharwood@redhat.com>
+To: grub-devel@gnu.org
+Cc: dkiper@net-space.pl, Peter Jones <pjones@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH v4 1/1] i386: Make pmtimer tsc calibration not take 51 seconds
+ to fail
+Date: Thu, 28 Jul 2022 14:34:16 -0400
+Message-Id: <20220728183416.97749-2-rharwood@redhat.com>
+In-Reply-To: <20220728183416.97749-1-rharwood@redhat.com>
+References: <20220728183416.97749-1-rharwood@redhat.com>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 59addba2-5dc9-469b-c7ae-08da70a588ad
-X-MS-TrafficTypeDiagnostic: MWHPR10MB1887:EE_
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: Qv3JAPp4BeX9lO/6Tl0V0fPXc3pkLF2YWFx4VHhqqwNiDg1nWGDTWFzP4/DNH2SvaBesHmaW7wnPO9cf88ZSCgHa63+KqoP1rfcWswuvgt/y+o5cbq2QfKZ109t99uNJ8lymK6ji34v6UQ5noK7a90Q1mI+nouN2lzlwg1c3isGrghaxc9bPtrHBU4rMMJvjqa52DmhijM8aMf1BpW9aqYw566QK0dcdhhqepaFBxAzja6Y2GknT8jlCDK9l8BMQqkCFuSA4jD8TzDmMu+74oeAeYYvLBufw+I8sKe9UcuUU8nDs51Eni5bTzqqwGG+2JKDif0u8u5E+Xma9uYt28zHeC6GDl5IdsP1ieQ2mG4KhHlbuSWcwe180TzRaV2HW7nI2CQTUFXHYgavVCgwT2JVagd41bZYWNuirZkqjHpAHuG9CaRFnpVfmsb/JXWCJCmO4La7tg6J3cLUjJ9mcUtE+26wbKKE1Wg1fkK8BF1nYOtjtE1Kf3xbOWr54rUVlApylk6mkMPt9nHUo1KXNR0KxarpMn7IwCY1IRGDDMApsuF0fYUKeAJLiNZQyg4FuYoeHOkZ+h3Wm3BHaBnW9OXMU5Jot1dWX2pfRPHjOBiTBXiDlTYeiuYPTaBZghvMBeXKP2jWR2McLeP/KADQeerXh/EfEwUSTK3Fhjt5aH3GiOEzSLBRHpKkhPDfxz+sP5t5VOEK45bz6syBQYB9jq/CV0faKIpRo9Laoo3g3d4QHmLJnTO5a58FtVVcwLr75KOwSp05wt+ZZlhlJIoOUz4FwJVFabOPOXwF97a6YohPGp9A+TKy9mq+/ADVV1JT8
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BLAPR10MB5138.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230016)(376002)(136003)(39860400002)(396003)(366004)(346002)(41300700001)(6486002)(2906002)(966005)(6512007)(26005)(478600001)(44832011)(36756003)(4326008)(86362001)(54906003)(6506007)(110136005)(6666004)(316002)(8676002)(83380400001)(5660300002)(8936002)(66476007)(66556008)(66946007)(38100700002)(2616005)(186003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Wk12ZUF4YUp6eG1BM0lteXV0aFRXR01sc1JYQjR1cnJtUWhFR0VxTVBjSGZC?=
- =?utf-8?B?RG5iZWV1RmhLNk5tMVRJSGtqbG5nTVUyTEFHSGYvWGNJZFhsaE9hV0JPYWlm?=
- =?utf-8?B?WTZKS1ljZkZobmltSmcrdGJIVGxEZEpKbGtTaS9uYUszNTdtcHJRa3RhL3B6?=
- =?utf-8?B?YlM4UTNuYWxkeGlBVXVKYVNSTjUvZk1FZFhackluK2k1ZDhoem16VEI4aVYz?=
- =?utf-8?B?Q3VHWmxnL3dEbjRFTmR1aTRVUlNiS0dNQ2JJcURSSVBPV2dKcWlsRGVsMmoy?=
- =?utf-8?B?VFNQc0JybUFCQ1BCVVhZbG53YWhSdFlMc01jVkpSbnVOMUFaY0hhb0xIZ1Jo?=
- =?utf-8?B?Zyt4MkZGWFgycXFsYldyUmFYdngxVjFLcDNrMm8rNkZ2NVNYSTBQaTRpS1hs?=
- =?utf-8?B?V3p3ZS80cHFsZHhnUHhIcW1KY0VOYXd4V0dLQ2V5ZjV2Vnl0cWptbFUxSHhI?=
- =?utf-8?B?SkdGZENvaC9qNTR3Rm1yNTFLVFlVa3I4NlBVclMyelRyby9YbHArQmlHeXlo?=
- =?utf-8?B?VVRyQUlsa1ZERmNtdmdxTFo5anJkNmZpbnlJaGFIUmc0UDlTZkFUa214YVM2?=
- =?utf-8?B?cWVvUElCaGdTbTNuYkdjRzFvR0txMWFiZUlEWEhmMFNxT2RhZjY0TnNlKyta?=
- =?utf-8?B?dWtub1pJWnZPWmY3bjUwblk0ZnpjOHgwa21JMUo3Yis2TmE1Ty9BekZMNC9G?=
- =?utf-8?B?dG9SVWdJNjZJZk5qZFM5V0czMW5KTUtHVHJwYW1hcFVLdS83VGNVZmp2YWcw?=
- =?utf-8?B?cjREOXB0Z3ljWFNhS2ZnOG9YaWovSFUvV2xJREljbzZIVzQ4eG9rbVgwQWMv?=
- =?utf-8?B?UmlpY3FVTUxvL2FJaitGWkdTSVBoSGQ2MVZ5SmkvSXB2aGRSTjBObmJRaTMv?=
- =?utf-8?B?eURrQUlJQ2IyeGdabTBsNjYxeEw1UklpYkpLdlhPZkt3cnFMOEpJUUFmL0Zw?=
- =?utf-8?B?U243S0ExMUN2NzdYbUd5MFU4Nzh3MkF2SUtoT3dJZjdOZkFsRkNlVzNCNzFa?=
- =?utf-8?B?eFFXYW4yZEdDQ1ZKTlBBelJDSHBBd2VqMzV3TXp3c0Zoc0tFNzVGUVNMQ2xo?=
- =?utf-8?B?VWNGS0hoei96Rmc0MlNlbzFPVW01MWpjb0NiTDZNL0RhYXJ1Ykw3Q0hpSi93?=
- =?utf-8?B?M0YvVWs2T1hoNmFPQWJsS3A0SURDS1o1TDNmZWF4RkJYMTIrejA4RnRPMFhT?=
- =?utf-8?B?NnZLZmFRV0RVRkdEK2UvZmNuK2t0U0p5SW1PcExLUlZrS0I2WUsreTBjZFdT?=
- =?utf-8?B?ZW5Bd1U1QzhNWXNZWmhQbEZna29MQ0ExV3FzYUZ2ZCtuWkJ2UkFjN3g3amJ5?=
- =?utf-8?B?ZTlGdmV3R1FsZFh1UkgwMUJlMXM2NDNYRHNVL3pGbGFFdnJCdlhoTGErbmVR?=
- =?utf-8?B?ZDlzcWVMZVRlRUx1azI3RXZKVDZEZDc4Mm9pK1VxWlQ0ZFo1UUl3emQ4VGRh?=
- =?utf-8?B?WXVrNEZSYTBGMFk2OU8vajNkMHJFOHFxMTh4aUp2SlZqWXpicUhldnNOU0hR?=
- =?utf-8?B?OG5qMU1hY3Q4ZFovVXJkaFFuZmNiajBGNWxvUHFHa1duWG5rcnhpR01BYUZH?=
- =?utf-8?B?WTNpcHI2N2hqNE4zKzBKNWdQdXVpOXhVM3dPczBUUTZNRlFlYjJEdm5pdkNo?=
- =?utf-8?B?ZGFpVll1T3NBRHBmUnJBZmxNSzBVdDllTjZIRnZucDF0cWtscW1JK2xYYkdZ?=
- =?utf-8?B?b0hWMHRIaER6RTR5dURObS9ONEM4bElCbVBSL3V6UnA4SGxNOGpjWXk3aW4r?=
- =?utf-8?B?NUoydTU4K21uWFd3a1FheWNsODVGQVZZVVEvLy9XTzlpMndLZFJ0U0xLRkZt?=
- =?utf-8?B?OVZQMkpkT0VDS0daZklhWEdFZ2tPT3RHVHRvbDUzemx4OXJWS3hzZFQ4ZTZa?=
- =?utf-8?B?WVRXTWdzWEZ6WE9TSEFYTGlKLzZwU0Y3S2RJOEdzSmRrMDFpazZNcUc1ZjFE?=
- =?utf-8?B?ekhGU0ZlTi9TdUhwN2xIWStqS2QyK2Y4NnNRUzNxZEc1K3FBZ2c5RXh1eFIx?=
- =?utf-8?B?SzB2OHF2amp6c3ZoaFVnSFArbmhabm0zTXlOUExSOUpLNmQ0NjFmK1FXa0ZC?=
- =?utf-8?B?QzBJWFYvNkNuamdHUWE0bHQvd0hLQWZELzhmNVRPTnBjVzBmdFFRME5iRU1w?=
- =?utf-8?Q?MFVJMbMP8AM4KZFgapbIow6Qr?=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 59addba2-5dc9-469b-c7ae-08da70a588ad
-X-MS-Exchange-CrossTenant-AuthSource: BLAPR10MB5138.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Jul 2022 14:29:10.1674 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EqaUeyrW2xdQrpyxnq3pwJzTS/D8/QazGb6JDkHKIJtW6sbZ7XcYDS7/uaa/ssY9WLbnCvdI6dUEPQ2E13iHQA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MWHPR10MB1887
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.205,Aquarius:18.0.883,Hydra:6.0.517,FMLib:17.11.122.1
- definitions=2022-07-28_05,2022-07-28_02,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
- phishscore=0 bulkscore=0
- adultscore=0 mlxscore=0 mlxlogscore=999 spamscore=0 suspectscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2206140000
- definitions=main-2207280065
-X-Proofpoint-GUID: fcHfPNsxSAaQlWAM_qVs1V_BzkCVkmmK
-X-Proofpoint-ORIG-GUID: fcHfPNsxSAaQlWAM_qVs1V_BzkCVkmmK
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=darren.kenny@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+X-Scanned-By: MIMEDefang 2.85 on 10.11.54.8
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"; x-default=true
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -21
+X-Spam_score: -2.2
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -172,80 +75,203 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Jul 2022 14:29:27 -0000
+X-List-Received-Date: Thu, 28 Jul 2022 18:34:45 -0000
 
-Hi Glenn,
+From: Peter Jones <pjones@redhat.com>
 
-Finally managed to get a look at this again, and I agree Glenn that your
-patch fixes this issue too, so I withdraw my patch.
+On my laptop running at 2.4GHz, if I run a VM where tsc calibration
+using pmtimer will fail presuming a broken pmtimer, it takes ~51 seconds
+to do so (as measured with the stopwatch on my phone), with a tsc delta
+of 0x1cd1c85300, or around 125 billion cycles.
 
-Thanks,
+If instead of trying to wait for 5-200ms to show up on the pmtimer, we try
+to wait for 5-200us, it decides it's broken in ~0x2626aa0 TSCs, aka ~2.4
+million cycles, or more or less instantly.
 
-Darren.
+Additionally, this reading the pmtimer was returning 0xffffffff anyway,
+and that's obviously an invalid return.  I've added a check for that and
+0 so we don't bother waiting for the test if what we're seeing is dead
+pins with no response at all.
 
-On Tuesday, 2022-06-14 at 13:18:43 -05, Glenn Washburn wrote:
-> On Tue, 14 Jun 2022 18:55:18 +0200
-> "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> wrote:
->
->> Correct solution is to provide __builtin_trap ourselves. Likely it would=
- be
->> a wrapper around grub_abort
->
-> This seems like tacit support for at least the direction of my patch
-> removing the use of __builtin_trap[1] which was introduced recently in
-> cd37d3d39 (gnulib: Drop no-abort.patch) and which uses grub_abort()
-> instead of __builtin_trap. The only other place that could potentially
-> use __builtin_trap is in grub-core/lib/gnulib/verify.h in the "assume"
-> macro. However, I don't see anywhere that macro is being used. Though
-> Daniel was wondering what was wrong with defining abort in
-> grub-core/lib/posix_wrap/stdlib.h as had been done in db7337a3d
-> (grub-core/lib/posix_wrap/stdlib.h (abort): Removed).
->
-> Glenn
->
-> [1] https://lists.gnu.org/archive/html/grub-devel/2022-03/msg00220.html
->
->>=20
->> Le mar. 14 juin 2022, 15:37, Darren Kenny <darren.kenny@oracle.com> a
->> =C3=A9crit :
->>=20
->> > clang expands the abort function to __builtin_trap, but that cannot be
->> > exported.
->> >
->> > The script that generates the symlist.c file should also exclude any
->> > symbols that start with __builtin_.
->> >
->> > Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
->> > ---
->> >  grub-core/gensymlist.sh | 1 +
->> >  1 file changed, 1 insertion(+)
->> >
->> > diff --git a/grub-core/gensymlist.sh b/grub-core/gensymlist.sh
->> > index 5074ef6aad58..a2e5b85d0a71 100644
->> > --- a/grub-core/gensymlist.sh
->> > +++ b/grub-core/gensymlist.sh
->> > @@ -58,6 +58,7 @@ EOF
->> >
->> >  (while read LINE; do echo $LINE; done) \
->> >    | grep -v '^#' \
->> > +  | grep -v 'EXPORT_FUNC *(__builtin_[a-zA-Z0-9_]*)' \
->> >    | sed -n \
->> >          -e '/EXPORT_FUNC *([a-zA-Z0-9_]*)/{s/.*EXPORT_FUNC
->> > *(\([a-zA-Z0-9_]*\)).*/      {"\1", \1, 1},/;p;}' \
->> >          -e '/EXPORT_VAR *([a-zA-Z0-9_]*)/{s/.*EXPORT_VAR
->> > *(\([a-zA-Z0-9_]*\)).*/      {"\1", (void *) \&\1, 0},/;p;}' \
->> > --
->> > 2.31.1
->> >
->> >
->> > _______________________________________________
->> > Grub-devel mailing list
->> > Grub-devel@gnu.org
->> > https://lists.gnu.org/mailman/listinfo/grub-devel
->> >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+If "debug" includes "pmtimer", you will see one of the following three
+outcomes.  If pmtimer gives all 0 or all 1 bits, you will see:
+
+pmtimer: 0xffffff bad_reads: 1
+pmtimer: 0xffffff bad_reads: 2
+pmtimer: 0xffffff bad_reads: 3
+pmtimer: 0xffffff bad_reads: 4
+pmtimer: 0xffffff bad_reads: 5
+pmtimer: 0xffffff bad_reads: 6
+pmtimer: 0xffffff bad_reads: 7
+pmtimer: 0xffffff bad_reads: 8
+pmtimer: 0xffffff bad_reads: 9
+pmtimer: 0xffffff bad_reads: 10
+timer is broken; giving up.
+
+This outcome was tested using qemu+kvm with UEFI (OVMF) firmware and
+these options: -machine pc-q35-2.10 -cpu Broadwell-noTSX
+
+If pmtimer gives any other bit patterns but is not actually marching
+forward fast enough to use for clock calibration, you will see:
+
+pmtimer delta is 0x0 (1904 iterations)
+tsc delta is implausible: 0x2626aa0
+
+This outcome was tested using grub patched to not ignore bad reads using
+qemu+kvm with UEFI (OVMF) firmware, and these options: -machine
+pc-q35-2.10 -cpu Broadwell-noTSX
+
+If pmtimer actually works, you'll see something like:
+
+pmtimer delta is 0xdff
+tsc delta is 0x278756
+
+This outcome was tested using qemu+kvm with UEFI (OVMF) firmware, and
+these options: -machine pc-i440fx-2.4 -cpu Broadwell-noTSX
+
+I've also tested this outcome on a real Intel Xeon E3-1275v3 on an Intel
+Server Board S1200V3RPS using the SDV.RP.B8 "Release" build here:
+https://firmware.intel.com/sites/default/files/UEFIDevKit_S1200RP_vB8.zip
+
+Signed-off-by: Peter Jones <pjones@redhat.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ grub-core/kern/i386/tsc_pmtimer.c | 99 +++++++++++++++++++++++++------
+ 1 file changed, 80 insertions(+), 19 deletions(-)
+
+diff --git a/grub-core/kern/i386/tsc_pmtimer.c b/grub-core/kern/i386/tsc_pmtimer.c
+index c9c3616997..2bb2e9f227 100644
+--- a/grub-core/kern/i386/tsc_pmtimer.c
++++ b/grub-core/kern/i386/tsc_pmtimer.c
+@@ -33,35 +33,90 @@ grub_pmtimer_wait_count_tsc (grub_port_t pmtimer,
+ 			     grub_uint16_t num_pm_ticks)
+ {
+   grub_uint32_t start;
+-  grub_uint32_t last;
+-  grub_uint32_t cur, end;
++  grub_uint64_t cur, end;
+   grub_uint64_t start_tsc;
+   grub_uint64_t end_tsc;
+-  int num_iter = 0;
++  grub_uint32_t num_iter = 0;
++  int bad_reads = 0;
+ 
+-  start = grub_inl (pmtimer) & 0xffffff;
+-  last = start;
++  /*
++   * Some timers are 24-bit and some are 32-bit, but it doesn't make much
++   * difference to us.  Caring which one we have isn't really worth it since
++   * the low-order digits will give us enough data to calibrate TSC.  So just
++   * mask the top-order byte off.
++   */
++  cur = start = grub_inl (pmtimer) & 0x00ffffffUL;
+   end = start + num_pm_ticks;
+   start_tsc = grub_get_tsc ();
+   while (1)
+     {
+-      cur = grub_inl (pmtimer) & 0xffffff;
+-      if (cur < last)
+-	cur |= 0x1000000;
+-      num_iter++;
++      cur &= 0xffffffffff000000ULL;
++      /*
++       * Only take the low-order 24-bit for the reason explained above.
++       */
++      cur |= grub_inl (pmtimer) & 0x00ffffffUL;
++
++      end_tsc = grub_get_tsc();
++
++      /*
++       * If we get 10 reads in a row that are obviously dead pins, there's no
++       * reason to do this thousands of times.
++       */
++      if (cur == 0xffffffUL || cur == 0)
++	{
++	  bad_reads++;
++	  grub_dprintf ("pmtimer",
++			"pmtimer: 0x%"PRIxGRUB_UINT64_T" bad_reads: %d\n",
++			cur, bad_reads);
++
++	  if (bad_reads == 10)
++            {
++              grub_dprintf ("pmtimer", "timer is broken; giving up.\n");
++              return 0;
++            }
++	}
++
++      if (cur < start)
++	cur += 0x1000000;
++
+       if (cur >= end)
+ 	{
+-	  end_tsc = grub_get_tsc ();
++	  grub_dprintf ("pmtimer", "pmtimer delta is 0x%"PRIxGRUB_UINT64_T"\n",
++			cur - start);
++	  grub_dprintf ("pmtimer", "tsc delta is 0x%"PRIxGRUB_UINT64_T"\n",
++			end_tsc - start_tsc);
+ 	  return end_tsc - start_tsc;
+ 	}
+-      /* Check for broken PM timer.
+-	 50000000 TSCs is between 5 ms (10GHz) and 200 ms (250 MHz)
+-	 if after this time we still don't have 1 ms on pmtimer, then
+-	 pmtimer is broken.
++
++      /*
++       * Check for broken PM timer.  1ms at 10GHz should be 1E+7 TSCs; at
++       * 250MHz it should be 2.5E5.  So if after 4E+7 TSCs on a 10GHz machine,
++       * we should have seen pmtimer show 4ms of change (i.e. cur =~
++       * start+14320); on a 250MHz machine that should be 160ms (start+572800).
++       * If after this a time we still don't have 1ms on pmtimer, then pmtimer
++       * is broken.
++       *
++       * Likewise, if our code is perfectly efficient and introduces no delays
++       * whatsoever, on a 10GHz system we should see a TSC delta of 3580 in
++       * ~3580 iterations.  On a 250MHz machine that should be ~900 iterations.
++       *
++       * With those factors in mind, there are two limits here.  There's a hard
++       * limit here at 8x our desired pm timer delta. This limit was picked as
++       * an arbitrarily large value that's still not a lot of time to humans,
++       * because if we get that far this is either an implausibly fast machine
++       * or the pmtimer is not running.  And there is another limit on a 4 ms TSC
++       * delta on a 10 GHz clock, without seeing cur converge on our target value.
+        */
+-      if ((num_iter & 0xffffff) == 0 && grub_get_tsc () - start_tsc > 5000000) {
+-	return 0;
+-      }
++      if ((++num_iter > (grub_uint32_t) num_pm_ticks << 3UL) || end_tsc - start_tsc > 40000000)
++	{
++	  grub_dprintf ("pmtimer",
++			"pmtimer delta is 0x%"PRIxGRUB_UINT64_T" (%"PRIxGRUB_UINT32_T" iterations)\n",
++			cur - start, num_iter);
++	  grub_dprintf ("pmtimer",
++			"tsc delta is implausible: 0x%"PRIxGRUB_UINT64_T"\n",
++			end_tsc - start_tsc);
++	  return 0;
++	}
+     }
+ }
+ 
+@@ -74,10 +129,16 @@ grub_tsc_calibrate_from_pmtimer (void)
+ 
+   fadt = grub_acpi_find_fadt ();
+   if (!fadt)
+-    return 0;
++    {
++      grub_dprintf ("pmtimer", "No FADT found; not using pmtimer.\n");
++      return 0;
++    }
+   pmtimer = fadt->pmtimer;
+   if (!pmtimer)
+-    return 0;
++    {
++      grub_dprintf ("pmtimer", "FADT does not specify pmtimer; skipping.\n");
++      return 0;
++    }
+ 
+   /* It's 3.579545 MHz clock. Wait 1 ms.  */
+   tsc_diff = grub_pmtimer_wait_count_tsc (pmtimer, 3580);
+-- 
+2.35.1
+
 
