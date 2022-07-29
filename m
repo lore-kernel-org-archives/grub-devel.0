@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oHKAv-0006XG-HL
-	for mharc-grub-devel@gnu.org; Fri, 29 Jul 2022 03:12:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48072)
+	id 1oHKAx-0006ZR-0w
+	for mharc-grub-devel@gnu.org; Fri, 29 Jul 2022 03:12:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48108)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1oHKAW-0006Us-BA
- for grub-devel@gnu.org; Fri, 29 Jul 2022 03:12:24 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:41064 helo=loongson.cn)
+ id 1oHKAZ-0006Uy-By
+ for grub-devel@gnu.org; Fri, 29 Jul 2022 03:12:25 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:41114 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1oHKAR-00075n-Kv
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oHKAR-000784-Kv
  for grub-devel@gnu.org; Fri, 29 Jul 2022 03:12:20 -0400
 Received: from localhost.localdomain (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9DxT+NDiONi215BAA--.43146S4; 
- Fri, 29 Jul 2022 15:12:08 +0800 (CST)
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9DxT+NDiONi215BAA--.43146S7; 
+ Fri, 29 Jul 2022 15:12:12 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, daniel.kiper@oracle.com,
- Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
-Subject: [PATCH v5 2/9] Add LoongArch definitions
-Date: Fri, 29 Jul 2022 15:11:54 +0800
-Message-Id: <20220729071201.26223-3-wuxiaotian@loongson.cn>
+ Xiaotian Wu <wuxiaotian@loongson.cn>
+Subject: [PATCH v5 5/9] LoongArch: Add stubs for Linux loading commands
+Date: Fri, 29 Jul 2022 15:11:57 +0800
+Message-Id: <20220729071201.26223-6-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20220729071201.26223-1-wuxiaotian@loongson.cn>
 References: <20220729071201.26223-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf9DxT+NDiONi215BAA--.43146S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7CF4kJFWkCryxXF17WFy5XFb_yoW8WFyxpr
- nrZFyrta1jkFs7u3WaqFn5t3W3XFy0vFWUJrWUXw48ta1DJ34xCw13Ww43KayUWrZYk34f
- X39Yqw15GasrXrDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: AQAAf9DxT+NDiONi215BAA--.43146S7
+X-Coremail-Antispam: 1UD129KBjvJXoWxGr1ruF45XryDJr4kJw45Awb_yoWrJrWxpF
+ W3uF15Ka1kGFy3GrZ3JFy5WF45ZFs7uFy2gFy3GanFkr9rJF1xXrn2kFy3K3WkAw42kFWY
+ 9FnxWFWUWaykZFJanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQACCF3QvP8w7AAAsZ
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQACCF3QvP8w8wAAsG
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -53,52 +53,115 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 X-List-Received-Date: Fri, 29 Jul 2022 07:12:29 -0000
 
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
 ---
- include/grub/elf.h | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ grub-core/loader/loongarch64/linux.c | 59 ++++++++++++++++++++++++++++
+ include/grub/loongarch64/linux.h     | 31 +++++++++++++++
+ 2 files changed, 90 insertions(+)
+ create mode 100644 grub-core/loader/loongarch64/linux.c
+ create mode 100644 include/grub/loongarch64/linux.h
 
-diff --git a/include/grub/elf.h b/include/grub/elf.h
-index c478933ee..1c8d4f5d5 100644
---- a/include/grub/elf.h
-+++ b/include/grub/elf.h
-@@ -248,6 +248,7 @@ typedef struct
- #define EM_NUM		95
- #define EM_AARCH64	183		/* ARM 64-bit architecture */
- #define EM_RISCV	243		/* RISC-V */
-+#define EM_LOONGARCH	258		/* LoongArch */
- 
- /* If it is necessary to assign new unofficial EM_* values, please
-    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
-@@ -2531,6 +2532,28 @@ typedef Elf32_Addr Elf32_Conflict;
- #define R_RISCV_SET32           56
- #define R_RISCV_32_PCREL        57
- 
-+/* LoongArch relocations */
-+#define R_LARCH_NONE			      0
-+#define R_LARCH_64			      2
-+#define R_LARCH_MARK_LA			      20
-+#define R_LARCH_SOP_PUSH_PCREL		      22
-+#define R_LARCH_SOP_PUSH_ABSOLUTE	      23
-+#define R_LARCH_SOP_PUSH_PLT_PCREL	      29
-+#define R_LARCH_SOP_SUB			      32
-+#define R_LARCH_SOP_SL			      33
-+#define R_LARCH_SOP_SR			      34
-+#define R_LARCH_SOP_ADD			      35
-+#define R_LARCH_SOP_AND			      36
-+#define R_LARCH_SOP_IF_ELSE		      37
-+#define R_LARCH_SOP_POP_32_S_10_5	      38
-+#define R_LARCH_SOP_POP_32_U_10_12	      39
-+#define R_LARCH_SOP_POP_32_S_10_12	      40
-+#define R_LARCH_SOP_POP_32_S_10_16	      41
-+#define R_LARCH_SOP_POP_32_S_10_16_S2	      42
-+#define R_LARCH_SOP_POP_32_S_5_20	      43
-+#define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
-+#define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
+diff --git a/grub-core/loader/loongarch64/linux.c b/grub-core/loader/loongarch64/linux.c
+new file mode 100644
+index 000000000..d9d39a20c
+--- /dev/null
++++ b/grub-core/loader/loongarch64/linux.c
+@@ -0,0 +1,59 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
 +
- #ifdef GRUB_TARGET_WORDSIZE
- #if GRUB_TARGET_WORDSIZE == 32
- 
++#include <grub/command.h>
++#include <grub/dl.h>
++#include <grub/lib/cmdline.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++static grub_err_t
++grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
++		 int argc __attribute__ ((unused)),
++		 char *argv[] __attribute__ ((unused)))
++{
++  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
++
++  return grub_errno;
++}
++
++static grub_err_t
++grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
++		int argc __attribute__ ((unused)),
++		char *argv[] __attribute__ ((unused)))
++{
++  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
++
++  return grub_errno;
++}
++
++static grub_command_t cmd_linux, cmd_initrd;
++
++GRUB_MOD_INIT (linux)
++{
++  cmd_linux = grub_register_command ("linux", grub_cmd_linux,
++				     N_("FILE [ARGS...]"), N_("Load Linux."));
++  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
++				      N_("FILE"), N_("Load initrd."));
++}
++
++GRUB_MOD_FINI (linux)
++{
++  grub_unregister_command (cmd_linux);
++  grub_unregister_command (cmd_initrd);
++}
+diff --git a/include/grub/loongarch64/linux.h b/include/grub/loongarch64/linux.h
+new file mode 100644
+index 000000000..76fe693f4
+--- /dev/null
++++ b/include/grub/loongarch64/linux.h
+@@ -0,0 +1,31 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_LOONGARCH64_LINUX_HEADER
++#define GRUB_LOONGARCH64_LINUX_HEADER 1
++
++struct linux_loongarch64_kernel_header
++{
++  /*
++   * TODO
++   */
++};
++
++#define linux_arch_kernel_header linux_loongarch64_kernel_header
++
++#endif /* ! GRUB_LOONGARCH64_LINUX_HEADER */
 -- 
 2.35.1
 
