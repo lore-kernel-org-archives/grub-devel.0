@@ -1,53 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oHPgr-0002LE-8x
-	for mharc-grub-devel@gnu.org; Fri, 29 Jul 2022 09:06:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51164)
+	id 1oHVA1-0002H5-6J
+	for mharc-grub-devel@gnu.org; Fri, 29 Jul 2022 14:56:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37052)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <i.grub@xen0n.name>) id 1oHKTc-0000bB-1h
- for grub-devel@gnu.org; Fri, 29 Jul 2022 03:32:04 -0400
-Received: from mail.xen0n.name ([115.28.160.31]:54604
- helo=mailbox.box.xen0n.name)
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oHV9u-0002Gt-VN
+ for grub-devel@gnu.org; Fri, 29 Jul 2022 14:56:26 -0400
+Received: from msg-1.mailo.com ([213.182.54.11]:36622)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <i.grub@xen0n.name>) id 1oHKTZ-00053y-4B
- for grub-devel@gnu.org; Fri, 29 Jul 2022 03:32:03 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=xen0n.name; s=mail;
- t=1659079909; bh=u9ojbIGPAcI+iKCMkBMjgrP7aEJV3qESP7k0x6/kMaE=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=S4RKBmnN07CBXBWFo/z52ZrtjdtINa4K1SaURNiKkzS/GOgsdSPwEs4hubk2fwatO
- 1NvwBBsGzqi88rgWrf0CsaZqH5rCnft5uR9SYKQyj0RVxa0vdrbj+DaKJc5/l+V6j+
- 9pnvmxnKO/gSXtzWB5GLU2m29DlwVo9i3vUwlJ8M=
-Received: from [100.100.57.219] (unknown [220.248.53.61])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits))
- (No client certificate requested)
- by mailbox.box.xen0n.name (Postfix) with ESMTPSA id 077F060104;
- Fri, 29 Jul 2022 15:31:48 +0800 (CST)
-Message-ID: <8da0df18-649e-84e7-a4fd-1f12f453fbd7@xen0n.name>
-Date: Fri, 29 Jul 2022 15:31:48 +0800
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oHV9s-0001VN-Rq
+ for grub-devel@gnu.org; Fri, 29 Jul 2022 14:56:26 -0400
+Received: by www.mailo.com with http webmail; Fri, 29 Jul 2022
+ 20:56:18 +0200 (CEST)
+X-EA-Auth: BvJTdnFUnnA8HZTAfFq6JxlDmawKQx4yeRrGpeN+PT1esw9SKBaIWMVBWXdTgQvAvX+YaXwL6N9eROxH6OqOWcI21s9hXuHC
+From: brutser@perso.be
+To: grub-devel@gnu.org
+Cc: dkiper@net-space.pl,
+ development@efficientek.com,
+ ps@pks.im
+Date: Fri, 29 Jul 2022 20:56:18 +0200 (CEST)
+Subject: [PATCH v3 0/3] Cryptomount detached headers
+X-Priority: 3
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:105.0)
- Gecko/20100101 Thunderbird/105.0a1
-Subject: Re: [PATCH v5 2/9] Add LoongArch definitions
-Content-Language: en-US
-To: Xiaotian Wu <wuxiaotian@loongson.cn>, grub-devel@gnu.org
-Cc: git@xen0n.name, daniel.kiper@oracle.com, Zhou Yang <zhouyang@loongson.cn>
-References: <20220729071201.26223-1-wuxiaotian@loongson.cn>
- <20220729071201.26223-3-wuxiaotian@loongson.cn>
-From: WANG Xuerui <i.grub@xen0n.name>
-In-Reply-To: <20220729071201.26223-3-wuxiaotian@loongson.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=115.28.160.31; envelope-from=i.grub@xen0n.name;
- helo=mailbox.box.xen0n.name
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
+X-Mailer: COMS/EA22.05/r20220615
+Message-ID: <ea-mime-62e42d52-3d39-40e2decc@www.mailo.com>
+Content-Type: multipart/alternative;
+ boundary="----=_NextPart_001_62e42d52_3d39_4067612e"
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=brutser@perso.be;
+ helo=msg-1.mailo.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Fri, 29 Jul 2022 09:06:04 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,68 +45,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jul 2022 07:32:04 -0000
+X-List-Received-Date: Fri, 29 Jul 2022 18:56:27 -0000
 
-On 2022/7/29 15:11, Xiaotian Wu wrote:
-> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-> Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
-> ---
->   include/grub/elf.h | 23 +++++++++++++++++++++++
->   1 file changed, 23 insertions(+)
->
-> diff --git a/include/grub/elf.h b/include/grub/elf.h
-> index c478933ee..1c8d4f5d5 100644
-> --- a/include/grub/elf.h
-> +++ b/include/grub/elf.h
-> @@ -248,6 +248,7 @@ typedef struct
->   #define EM_NUM		95
->   #define EM_AARCH64	183		/* ARM 64-bit architecture */
->   #define EM_RISCV	243		/* RISC-V */
-> +#define EM_LOONGARCH	258		/* LoongArch */
->   
->   /* If it is necessary to assign new unofficial EM_* values, please
->      pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
-> @@ -2531,6 +2532,28 @@ typedef Elf32_Addr Elf32_Conflict;
->   #define R_RISCV_SET32           56
->   #define R_RISCV_32_PCREL        57
->   
-> +/* LoongArch relocations */
-> +#define R_LARCH_NONE			      0
-> +#define R_LARCH_64			      2
-> +#define R_LARCH_MARK_LA			      20
-> +#define R_LARCH_SOP_PUSH_PCREL		      22
-> +#define R_LARCH_SOP_PUSH_ABSOLUTE	      23
-> +#define R_LARCH_SOP_PUSH_PLT_PCREL	      29
-> +#define R_LARCH_SOP_SUB			      32
-> +#define R_LARCH_SOP_SL			      33
-> +#define R_LARCH_SOP_SR			      34
-> +#define R_LARCH_SOP_ADD			      35
-> +#define R_LARCH_SOP_AND			      36
-> +#define R_LARCH_SOP_IF_ELSE		      37
-> +#define R_LARCH_SOP_POP_32_S_10_5	      38
-> +#define R_LARCH_SOP_POP_32_U_10_12	      39
-> +#define R_LARCH_SOP_POP_32_S_10_12	      40
-> +#define R_LARCH_SOP_POP_32_S_10_16	      41
-> +#define R_LARCH_SOP_POP_32_S_10_16_S2	      42
-> +#define R_LARCH_SOP_POP_32_S_5_20	      43
-> +#define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
-> +#define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
-> +
+------=_NextPart_001_62e42d52_3d39_4067612e
+Content-Type: text/plain;
+ charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Welp. This almost certainly needs some additional work, now that the 
-new-style relocs [1][2] are upstreamed, and bound to be generated with 
-the combo of binutils 2.40 trunk and gcc 13.0 trunk. So we'll need to 
-support both flavors in order to stay compatible with both older and 
-newer toolchains.
 
-Do you think this part could be finished relatively quickly so as to not 
-miss the next grub release?
+testing detached header failed:
 
-[1]: 
-https://sourceware.org/git/?p=binutils-gdb.git;a=commitdiff;h=6d13722a97cee3fd397e116bde3bcedbb1e220be
-[2]: https://github.com/loongson/LoongArch-Documentation/pull/57
 
->   #ifdef GRUB_TARGET_WORDSIZE
->   #if GRUB_TARGET_WORDSIZE == 32
->   
+
+1. built grub payload with following modules: ahci usb_keyboard part_msdos=
+ part_gpt at_keyboard cbfs cryptodisk luks2 lvm gcry_rijndael gcry_sha1 gcr=
+y_sha256 gcry_sha512
+
+2. encrypt a partition: cryptsetup luksFormat --type luks2 -q -h sha512 -s=
+ 512 --pbkdf pbkdf2 --header /path/to/header --luks2-metadata-size=3D16k --=
+luks2-keyslots-size=3D512k /dev/sda1
+
+(where --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k is optiona=
+l, this is just to minimize header size, but I also tested without).
+
+3. from the grub cmd, i try to decrypt this partition using: cryptomount -=
+H /path/to/header (ahci0,msdos1)
+
+
+
+4. I also tried luks1 encryption with detached header.
+
+
+
+whatever I try, I always get the same error:
+
+"no cryptodisk module can handle this device"
+
+
+
+Is this feature not 100% implemented yet, I saw people already verifying t=
+he patches and would expect this to be working, so if yes, this seems like =
+a bug.
+
+
+
+
+------=_NextPart_001_62e42d52_3d39_4067612e
+Content-Type: text/html;
+ charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<br><div>testing detached header failed:</div><div><br></div><div>1. built =
+grub payload with following modules: ahci=20
+usb_keyboard part_msdos part_gpt at_keyboard cbfs cryptodisk luks2 lvm=20
+gcry_rijndael gcry_sha1 gcry_sha256 gcry_sha512</div><div>2. encrypt a par=
+tition: cryptsetup
+ luksFormat --type luks2 -q -h sha512 -s 512 --pbkdf pbkdf2 --header=20
+/path/to/header --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k=
+=20
+/dev/sda1</div><div>(where --luks2-metadata-size=3D16k --luks2-keyslots-si=
+ze=3D512k is optional, this is just to minimize header size, but I also tes=
+ted without).</div><div>3. from the grub cmd, i try to decrypt this partiti=
+on using: cryptomount -H /path/to/header (ahci0,msdos1)</div><div><br></div=
+><div>4. I also tried luks1 encryption with detached header.</div><div><br>=
+</div><div>whatever I try, I always get the same error:</div><div><div><b>&=
+quot;no cryptodisk module can handle this device&quot;</b></div><div><b><br=
+></b></div><div>Is this feature not 100% implemented yet, I saw people alre=
+ady verifying the patches and would expect this to be working, so if yes, t=
+his seems like a bug.<br></div></div>
+
+------=_NextPart_001_62e42d52_3d39_4067612e--
+
+
 
