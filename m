@@ -1,64 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oH8LP-0004Yv-9Y
-	for mharc-grub-devel@gnu.org; Thu, 28 Jul 2022 14:34:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38378)
+	id 1oHKAv-0006XG-HL
+	for mharc-grub-devel@gnu.org; Fri, 29 Jul 2022 03:12:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48072)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oH8LO-0004WP-Mb
- for grub-devel@gnu.org; Thu, 28 Jul 2022 14:34:46 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:56597)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oH8LF-0001H3-VH
- for grub-devel@gnu.org; Thu, 28 Jul 2022 14:34:46 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1659033275;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=xQSC2ix3qMWk1eUjd2s3t+og2w38SrGjorfJr/98EAw=;
- b=VNxfjFuimhvHXJjp4PwtnJkMAeUwqvoBAXJ+NNQBA9Y3mAN4eeUtPCT41c48HmcKzKoX3H
- 1CjZpA/PoORB1+5vDmKEIrYxc8V5wDhxIbPkNAU0qzPA4idEHl+mAj1EMowmx6iSESQvHC
- nQz+0ku2H7RY+O5uw5WUIw0IciKfnhA=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-90-bDq9I29KM_GMpU61xwJl0w-1; Thu, 28 Jul 2022 14:34:33 -0400
-X-MC-Unique: bDq9I29KM_GMpU61xwJl0w-1
-Received: from smtp.corp.redhat.com (int-mx08.intmail.prod.int.rdu2.redhat.com
- [10.11.54.8])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 9BC58382C998;
- Thu, 28 Jul 2022 18:34:26 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.8.141])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 4C259C04482;
- Thu, 28 Jul 2022 18:34:26 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1oHKAW-0006Us-BA
+ for grub-devel@gnu.org; Fri, 29 Jul 2022 03:12:24 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:41064 helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oHKAR-00075n-Kv
+ for grub-devel@gnu.org; Fri, 29 Jul 2022 03:12:20 -0400
+Received: from localhost.localdomain (unknown [192.168.200.1])
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9DxT+NDiONi215BAA--.43146S4; 
+ Fri, 29 Jul 2022 15:12:08 +0800 (CST)
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl,
-	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v4 0/1] i386: Make pmtimer tsc calibration not take 51 seconds
- to fail
-Date: Thu, 28 Jul 2022 14:34:15 -0400
-Message-Id: <20220728183416.97749-1-rharwood@redhat.com>
+Cc: git@xen0n.name, daniel.kiper@oracle.com,
+ Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
+Subject: [PATCH v5 2/9] Add LoongArch definitions
+Date: Fri, 29 Jul 2022 15:11:54 +0800
+Message-Id: <20220729071201.26223-3-wuxiaotian@loongson.cn>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20220729071201.26223-1-wuxiaotian@loongson.cn>
+References: <20220729071201.26223-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.85 on 10.11.54.8
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=rharwood@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -21
-X-Spam_score: -2.2
-X-Spam_bar: --
-X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-CM-TRANSID: AQAAf9DxT+NDiONi215BAA--.43146S4
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF4kJFWkCryxXF17WFy5XFb_yoW8WFyxpr
+ nrZFyrta1jkFs7u3WaqFn5t3W3XFy0vFWUJrWUXw48ta1DJ34xCw13Ww43KayUWrZYk34f
+ X39Yqw15GasrXrDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQACCF3QvP8w7AAAsZ
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -71,26 +50,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Jul 2022 18:34:47 -0000
+X-List-Received-Date: Fri, 29 Jul 2022 07:12:29 -0000
 
-This version is to address comments from dkiper's review:
+Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
+---
+ include/grub/elf.h | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-- Dropped GRUB_PMTIMER_IGNORE_BAD_READS.  The "define this to turn a behavior
-  off" was too confusing, especially since it hid which case (defined or no)
-  we cared about.
-- Move a grub_dprintf() to be more relevant.
-- Adjust type of num_iter and fix spacing/line lengths.
-- Drop comment styling adjustment.
-
-Be well,
---Robbie
-
-Peter Jones (1):
-  i386: Make pmtimer tsc calibration not take 51 seconds to fail
-
- grub-core/kern/i386/tsc_pmtimer.c | 99 +++++++++++++++++++++++++------
- 1 file changed, 80 insertions(+), 19 deletions(-)
-
+diff --git a/include/grub/elf.h b/include/grub/elf.h
+index c478933ee..1c8d4f5d5 100644
+--- a/include/grub/elf.h
++++ b/include/grub/elf.h
+@@ -248,6 +248,7 @@ typedef struct
+ #define EM_NUM		95
+ #define EM_AARCH64	183		/* ARM 64-bit architecture */
+ #define EM_RISCV	243		/* RISC-V */
++#define EM_LOONGARCH	258		/* LoongArch */
+ 
+ /* If it is necessary to assign new unofficial EM_* values, please
+    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
+@@ -2531,6 +2532,28 @@ typedef Elf32_Addr Elf32_Conflict;
+ #define R_RISCV_SET32           56
+ #define R_RISCV_32_PCREL        57
+ 
++/* LoongArch relocations */
++#define R_LARCH_NONE			      0
++#define R_LARCH_64			      2
++#define R_LARCH_MARK_LA			      20
++#define R_LARCH_SOP_PUSH_PCREL		      22
++#define R_LARCH_SOP_PUSH_ABSOLUTE	      23
++#define R_LARCH_SOP_PUSH_PLT_PCREL	      29
++#define R_LARCH_SOP_SUB			      32
++#define R_LARCH_SOP_SL			      33
++#define R_LARCH_SOP_SR			      34
++#define R_LARCH_SOP_ADD			      35
++#define R_LARCH_SOP_AND			      36
++#define R_LARCH_SOP_IF_ELSE		      37
++#define R_LARCH_SOP_POP_32_S_10_5	      38
++#define R_LARCH_SOP_POP_32_U_10_12	      39
++#define R_LARCH_SOP_POP_32_S_10_12	      40
++#define R_LARCH_SOP_POP_32_S_10_16	      41
++#define R_LARCH_SOP_POP_32_S_10_16_S2	      42
++#define R_LARCH_SOP_POP_32_S_5_20	      43
++#define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
++#define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
++
+ #ifdef GRUB_TARGET_WORDSIZE
+ #if GRUB_TARGET_WORDSIZE == 32
+ 
 -- 
 2.35.1
 
