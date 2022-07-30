@@ -1,37 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oHWAs-00029x-Ay
-	for mharc-grub-devel@gnu.org; Fri, 29 Jul 2022 16:01:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49110)
+	id 1oHeut-0001CQ-4J
+	for mharc-grub-devel@gnu.org; Sat, 30 Jul 2022 01:21:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52312)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oHWAl-00028Q-T9
- for grub-devel@gnu.org; Fri, 29 Jul 2022 16:01:23 -0400
-Received: from msg-2.mailo.com ([213.182.54.12]:59474)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oHWAj-0006sP-4x
- for grub-devel@gnu.org; Fri, 29 Jul 2022 16:01:23 -0400
-Received: by www.mailo.com with http webmail; Fri, 29 Jul 2022
- 22:01:17 +0200 (CEST)
-X-EA-Auth: 9hJbJGidNAWW+rd0q70nL1lV9cesOUgKEDVSuIKBWEfJM9JJxNPhAfwybABc2o4zFt944+Gln/SlsizhuXVYspNIxI4lXR7v
-From: brutser@perso.be
-To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl,
- ps@pks.im
-Date: Fri, 29 Jul 2022 22:01:17 +0200 (CEST)
-Subject: Re: [PATCH v3 0/3] Cryptomount detached headers
-X-Priority: 3
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oHeup-000191-ND
+ for grub-devel@gnu.org; Sat, 30 Jul 2022 01:21:31 -0400
+Received: from mail-oi1-x22c.google.com ([2607:f8b0:4864:20::22c]:40795)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oHeul-0003Fc-1g
+ for grub-devel@gnu.org; Sat, 30 Jul 2022 01:21:31 -0400
+Received: by mail-oi1-x22c.google.com with SMTP id c185so7762385oia.7
+ for <grub-devel@gnu.org>; Fri, 29 Jul 2022 22:21:26 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
+ bh=C+5QrvWtr8uvc3aGqD8d9G/3EM6sZOGaJBXarXvhulI=;
+ b=lJRjChpoKOerokY6ECY3y9x1RF4A0jx8/uMUu8Xg30LDYhiLZrdyXpw8cil3TBoQIT
+ 0gG5KgKCB3sMWoPhU5RJBQ30aqWk5m3BG6FtVr6k39x1PEBJBy4wbdUt+ij1+MCkm8ZJ
+ NdJ+Tv7FKTr6pf668CMIPAXhabejbSxuezjXe4Cgxjd2omwSBAamWE8MH4msxepnYJCC
+ aA8iZLA1Th06sfTfQIdtArp6LZe+3QCy8UDbG6+XaUiT4MCcGTwjNjnJz8iMabru5ueN
+ K6tc7iEAJ1udBQ7gE5nEBivKWroFomVNUhKa5XXJzspupGRhKNL44LZYZ1r2Snum3hpx
+ 6sLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc;
+ bh=C+5QrvWtr8uvc3aGqD8d9G/3EM6sZOGaJBXarXvhulI=;
+ b=jntPnWufbLsvXJVIsctAJ/gt+gPTXsvbGacsFpH4h7U0TMbsv2I36JS4MBcbewQ6jE
+ SphbcQtjk7HH1RC+WK5p1XgQfyr0xsQbbx3uoMW46mFCBUn4wmTwHqWH4BcX6ReFLwkJ
+ v5ggHhQE7j6VtjymXk9z0TfC2OqedYiY7Li+0AMIr8m8uOoK5KE3oSc/Svhj0u9UTRap
+ Dn8CXVlSBLwXXZ0h75W5d7Q9fgcz3jlQ6xlXcWPeGKpYbiQKlL2q1Q7Cs5tgOnPQFqzv
+ dR7zQ0qH4s73xWp8P4w7VBtloi24K/AMYA3jZW3WmeQIfiO1e+SUQSTRL+xsxivMztSn
+ 2NOA==
+X-Gm-Message-State: AJIora9A2Ad9uv116J4nr1NwfdpDZriVQfEvXO/vF3BHlJHftDV/2KQu
+ leoBbIM/5Umx4NFI0Az7E6dRjh21pUk5/Q==
+X-Google-Smtp-Source: AGRyM1vlfH8mjUbzqYo35mnXDuABoT3qkV86tOIxqI/cWzDTjmsnycO0eTtrZognSZEL73x8pVDG+Q==
+X-Received: by 2002:a05:6808:f03:b0:33a:a9b4:9847 with SMTP id
+ m3-20020a0568080f0300b0033aa9b49847mr3154237oiw.9.1659158485410; 
+ Fri, 29 Jul 2022 22:21:25 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id
+ 66-20020a9d0c48000000b0061ca7aa0cc8sm1574901otr.50.2022.07.29.22.21.24
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 29 Jul 2022 22:21:25 -0700 (PDT)
+Date: Sat, 30 Jul 2022 00:21:21 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Xiaotian Wu <wuxiaotian@loongson.cn>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, git@xen0n.name,
+ daniel.kiper@oracle.com
+Subject: Re: [PATCH v5 0/9] Add support for LoongArch
+Message-ID: <20220730002121.332b7ff3@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220729071201.26223-1-wuxiaotian@loongson.cn>
+References: <20220729071201.26223-1-wuxiaotian@loongson.cn>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-X-Mailer: COMS/EA22.05/r20220615
-Message-ID: <ea-mime-62e43c8d-1ceb-3a4b7a27@www.mailo.com>
-Content-Type: multipart/alternative;
- boundary="----=_NextPart_001_62e43c8d_1ceb_4735d7f3"
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=brutser@perso.be;
- helo=msg-2.mailo.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22c;
+ envelope-from=development@efficientek.com; helo=mail-oi1-x22c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -44,251 +81,148 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jul 2022 20:01:24 -0000
+X-List-Received-Date: Sat, 30 Jul 2022 05:21:31 -0000
 
-------=_NextPart_001_62e43c8d_1ceb_4735d7f3
-Content-Type: text/plain;
- charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Fri, 29 Jul 2022 15:11:52 +0800
+Xiaotian Wu <wuxiaotian@loongson.cn> wrote:
 
-Hi Glenn,=20
+> LoongArch is a new Loongson 3A5000 CPU instruction set, you can read
+> documents[1] or visit the development community[2] to get more information.
+> 
+> [1]: https://loongson.github.io/LoongArch-Documentation/README-EN.html
+> [2]: https://github.com/loongson
+> 
+> This patch series will add the basic support for LoongArch architecture, it can
+> compile on LoongArch and display the GRUB UI.
+> 
+> The full LoongArch patch has two parts, this is the first part.
+> 
+> The second part needs to wait for the LoadFile2 patch to be merged upstream first.
+> See: https://github.com/loongarch64/grub/tree/dev/patchwork/efi
+> 
+> Please review the patches, thank you.
+> 
+> v1->v2:
+> - rebase on the last commit.
+> - fix some errors.
+> - change the year to 2022 for the new files.
+> 
+> v2->v3:
+> - based on the last commit.
+> - add a comment to setjmp.S
+> - complete LoongArch support for grub-mkrescue
+> 
+> v3->v4:
+> - based on the last commit.
+> 
+> v4->v5:
+> - Fix make distcheck failed.
+> - Add tests support.
+> - based on the last commit.
+> 
+> Here is the test results:
+> 
+> =================================
+>    GRUB 2.11: ./test-suite.log
+> =================================
+> 
+> # TOTAL: 82
+> # PASS:  52
+> # SKIP:  8
+> # XFAIL: 0
+> # FAIL:  2
+> # XPASS: 0
+> # ERROR: 20
+> 
+> The full test log is here: https://github.com/loongarch64/grub/files/9216733/test-suite.log
 
+Thanks for doing this testing. What are the values passed for the
+configure options --build, --host, and --target?
 
+Also, would you be able to run these tests again on a system with as
+many of the make check test prerequisites installed? They are listed in
+the INSTALL file in the repository root. This would allow the testing
+of various GRUB filesystem code which is not happening now (the reason
+many tests fail with ERROR).
 
-To explain in more detail how I run my tests, because the whole picture ca=
-n give you a better understanding as to why it fails with me:
-
-1. As grub payload is used for coreboot, I first build coreboot for the sy=
-stem (default build, nothing special).
-
-2. To build grub:
-
-git clone https://git.savannah.gnu.org/git/grub.git
-
-./bootstrap
-
-./autogen.sh
-
-./configure --with-platform=3Dcoreboot --disable-werror
-
-make
-
-
-
-3. Change modules in Makefile to match the ones I wrote earlier.
-
-4. make default_payload.elf
-
-
-
-5. Installation debian (expert install)
-
-6. Encrypt partition
-
-cryptsetup luksFormat --type luks2 -q -h sha512 -s 512 --pbkdf pbkdf2 --he=
-ader /path/to/header --luks2-metadata-size=3D16k --luks2-keyslots-size=3D51=
-2k /dev/sda1
-
-or LUKS1:
-
-cryptsetup luksFormat --cipher aes-xts-plain64 --hash=3Dsha256 --key-size=
-=3D512 --header /path/to/header --type luks1 /dev/sda1
-
-7. Create necessary logical volumes and start installation debian
-
-8. add crypttab, copy the header and keyfiles to target system.
-
-
-
-This exact same setup works fine with grub 2.04 and john lane's patches: h=
-ttps://grub.johnlane.ie/ (obviously only LUKS1 support).
-
-
-
-I will try to debug, not really experience with that, but will try to figu=
-re it out.
-
-
-
-Van: Glenn Washburn <development@efficientek.com>
-Aan: brutser@perso.be
-Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers
-Datum: 29/07/2022 21:27:48 Europe/Paris
-Cc: grub-devel@gnu.org;
-=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;
-=C2=A0=C2=A0=C2=A0ps@pks.im
-
-On Fri, 29 Jul 2022 20:56:18 +0200 (CEST)
-brutser@perso.be wrote:
-
->=20
-> testing detached header failed:
->=20
->=20
->=20
-> 1. built grub payload with following modules: ahci usb_keyboard part_msd=
-os part_gpt at_keyboard cbfs cryptodisk luks2 lvm gcry_rijndael gcry_sha1 g=
-cry_sha256 gcry_sha512
->=20
-> 2. encrypt a partition: cryptsetup luksFormat --type luks2 -q -h sha512 =
--s 512 --pbkdf pbkdf2 --header /path/to/header --luks2-metadata-size=3D16k =
---luks2-keyslots-size=3D512k /dev/sda1
->=20
-> (where --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k is optio=
-nal, this is just to minimize header size, but I also tested without).
->=20
-> 3. from the grub cmd, i try to decrypt this partition using: cryptomount=
- -H /path/to/header (ahci0,msdos1)
->=20
->=20
->=20
-> 4. I also tried luks1 encryption with detached header.
->=20
->=20
->=20
-> whatever I try, I always get the same error:
->=20
-> "no cryptodisk module can handle this device"
->=20
->=20
->=20
-> Is this feature not 100% implemented yet, I saw people already verifying=
- the patches and would expect this to be working, so if yes, this seems lik=
-e a bug.
-
-This feature should be working in all cases, and if not there may be a
-bug. I responded to your off-list email before seeing this one. I'll
-repeat what I said there and let's continue this discussion on the list.
-
-I see nothing obviously wrong with what you're doing, given the
-information above. To further debug this, would you be able to send a
-log of the serial output when the GRUB envvar debug is set to "all"
-while running the cryptomount command? If so, please send compressed in
-a reply to this email on the list.
-
-If you can't because of hardware issues, would you be able to replicate
-this in QEMU and grab the serial output from there? If you can boot the
-system via other means, you should be able to use the raw disks (the
-one with the LUKS volume and the other with the filesystem containing
-the header file).
+There are two actual failure in the provided log. One is the functional
+test, which are not expected to be working. The other is the partmap
+test, which should be working. Its not clear exactly which sub-test of
+the partmap test is failing (due to output not being very verbose). If
+you add 'set -x' to the top of partmap_test and rerun the tests, I can
+get a clearer picture of what's going on.
 
 Glenn
 
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-https://lists.gnu.org/mailman/listinfo/grub-devel
-
-
-------=_NextPart_001_62e43c8d_1ceb_4735d7f3
-Content-Type: text/html;
- charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div>Hi Glenn, <br></div><div><br></div><div>To explain in more detail how =
-I run my tests, because the whole picture can give you a better understandi=
-ng as to why it fails with me:</div><div>1. As grub payload is used for cor=
-eboot, I first build coreboot for the system (default build, nothing specia=
-l).</div><div>2. To build grub:</div><div>git clone https://git.savannah.gn=
-u.org/git/grub.git</div><div>./bootstrap</div><div>./autogen.sh</div><div>.=
-/configure --with-platform=3Dcoreboot --disable-werror</div><div>make</div>=
-<div><br></div><div>3. Change modules in Makefile to match the ones I wrote=
- earlier.</div><div>4. make default_payload.elf</div><div><br></div><div>5.=
- Installation debian (expert install)</div><div>6. Encrypt partition<br></d=
-iv><div>cryptsetup luksFormat --type luks2 -q -h sha512 -s 512 --pbkdf pbkd=
-f2=20
---header /path/to/header --luks2-metadata-size=3D16k=20
---luks2-keyslots-size=3D512k /dev/sda1</div><div>or LUKS1:</div><div>crypt=
-setup luksFormat --cipher aes-xts-plain64 --hash=3Dsha256 --key-size=3D512 =
---header /path/to/header --type luks1 /dev/sda1</div><div>7. Create necessa=
-ry logical volumes and start installation debian</div><div>8. add crypttab,=
- copy the header and keyfiles to target system.</div><div><br></div><div>Th=
-is exact same setup works fine with grub 2.04 and john lane's patches: http=
-s://grub.johnlane.ie/ (obviously only LUKS1 support).</div><div><br></div><=
-div>I will try to debug, not really experience with that, but will try to f=
-igure it out.<br></div><br><br><blockquote type=3D"cite" style=3D"margin:0 =
-0 0 0.5em;border-left:1px #00f solid;padding-left:1em;">Van: Glenn Washburn=
- &lt;development@efficientek.com&gt;<br>
-Aan: brutser@perso.be<br>
-Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
-Datum: 29/07/2022 21:27:48 Europe/Paris<br>
-Cc: grub-devel@gnu.org;<br>
-=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;<br>
-=C2=A0=C2=A0=C2=A0ps@pks.im<br>
-<br>
-On Fri, 29 Jul 2022 20:56:18 +0200 (CEST)<br>
-brutser@perso.be wrote:<br>
-<br>
-&gt; <br>
-&gt; testing detached header failed:<br>
-&gt; <br>
-&gt; <br>
-&gt; <br>
-&gt; 1. built grub payload with following modules: ahci usb_keyboard part_=
-msdos part_gpt at_keyboard cbfs cryptodisk luks2 lvm gcry_rijndael gcry_sha=
-1 gcry_sha256 gcry_sha512<br>
-&gt; <br>
-&gt; 2. encrypt a partition: cryptsetup luksFormat --type luks2 -q -h sha5=
-12 -s 512 --pbkdf pbkdf2 --header /path/to/header --luks2-metadata-size=3D1=
-6k --luks2-keyslots-size=3D512k /dev/sda1<br>
-&gt; <br>
-&gt; (where --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k is op=
-tional, this is just to minimize header size, but I also tested without).<b=
-r>
-&gt; <br>
-&gt; 3. from the grub cmd, i try to decrypt this partition using: cryptomo=
-unt -H /path/to/header (ahci0,msdos1)<br>
-&gt; <br>
-&gt; <br>
-&gt; <br>
-&gt; 4. I also tried luks1 encryption with detached header.<br>
-&gt; <br>
-&gt; <br>
-&gt; <br>
-&gt; whatever I try, I always get the same error:<br>
-&gt; <br>
-&gt; &quot;no cryptodisk module can handle this device&quot;<br>
-&gt; <br>
-&gt; <br>
-&gt; <br>
-&gt; Is this feature not 100% implemented yet, I saw people already verify=
-ing the patches and would expect this to be working, so if yes, this seems =
-like a bug.<br>
-<br>
-This feature should be working in all cases, and if not there may be a<br>=
-
-bug. I responded to your off-list email before seeing this one. I'll<br>
-repeat what I said there and let's continue this discussion on the list.<b=
-r>
-<br>
-I see nothing obviously wrong with what you're doing, given the<br>
-information above. To further debug this, would you be able to send a<br>
-log of the serial output when the GRUB envvar debug is set to &quot;all&qu=
-ot;<br>
-while running the cryptomount command? If so, please send compressed in<br=
->
-a reply to this email on the list.<br>
-<br>
-If you can't because of hardware issues, would you be able to replicate<br=
->
-this in QEMU and grab the serial output from there? If you can boot the<br=
->
-system via other means, you should be able to use the raw disks (the<br>
-one with the LUKS volume and the other with the filesystem containing<br>
-the header file).<br>
-<br>
-Glenn<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-Grub-devel@gnu.org<br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"noref=
-errer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br></=
-blockquote>
-
-------=_NextPart_001_62e43c8d_1ceb_4735d7f3--
-
-
+> 
+> Xiaotian Wu (9):
+>   PE: Add LoongArch definitions
+>   Add LoongArch definitions
+>   LoongArch: Add setjmp implementation
+>   LoongArch: Add early startup code
+>   LoongArch: Add stubs for Linux loading commands
+>   LoongArch: Add awareness for LoongArch relocations
+>   LoongArch: Add auxiliary files
+>   LoongArch: Add to build system
+>   tests: add support for LoongArch
+> 
+>  Makefile.util.def                        |   1 +
+>  configure.ac                             |  22 ++-
+>  gentpl.py                                |  25 +--
+>  grub-core/Makefile.am                    |   6 +
+>  grub-core/Makefile.core.def              |  16 ++
+>  grub-core/kern/dl.c                      |   9 +-
+>  grub-core/kern/efi/mm.c                  |   3 +-
+>  grub-core/kern/loongarch64/cache.c       |  39 +++++
+>  grub-core/kern/loongarch64/cache_flush.S |  33 ++++
+>  grub-core/kern/loongarch64/dl.c          | 102 ++++++++++++
+>  grub-core/kern/loongarch64/dl_helper.c   | 198 +++++++++++++++++++++++
+>  grub-core/kern/loongarch64/efi/init.c    |  77 +++++++++
+>  grub-core/kern/loongarch64/efi/startup.S |  34 ++++
+>  grub-core/lib/efi/halt.c                 |   2 +-
+>  grub-core/lib/loongarch64/setjmp.S       |  69 ++++++++
+>  grub-core/lib/setjmp.S                   |   2 +
+>  grub-core/loader/loongarch64/linux.c     |  59 +++++++
+>  include/grub/dl.h                        |   1 +
+>  include/grub/efi/api.h                   |   2 +-
+>  include/grub/efi/efi.h                   |   2 +-
+>  include/grub/efi/pe32.h                  |  36 +++--
+>  include/grub/elf.h                       |  23 +++
+>  include/grub/loongarch64/efi/memory.h    |  24 +++
+>  include/grub/loongarch64/linux.h         |  31 ++++
+>  include/grub/loongarch64/reloc.h         | 107 ++++++++++++
+>  include/grub/loongarch64/setjmp.h        |  27 ++++
+>  include/grub/loongarch64/time.h          |  28 ++++
+>  include/grub/loongarch64/types.h         |  34 ++++
+>  include/grub/util/install.h              |   1 +
+>  tests/ahci_test.in                       |   2 +-
+>  tests/ehci_test.in                       |   2 +-
+>  tests/ohci_test.in                       |   2 +-
+>  tests/partmap_test.in                    |   2 +-
+>  tests/pata_test.in                       |   2 +-
+>  tests/uhci_test.in                       |   2 +-
+>  tests/util/grub-shell.in                 |  16 ++
+>  util/grub-install-common.c               |  49 +++---
+>  util/grub-install.c                      |  16 ++
+>  util/grub-mkimagexx.c                    |  79 +++++++++
+>  util/grub-mknetdir.c                     |   1 +
+>  util/grub-mkrescue.c                     |   8 +
+>  util/grub-module-verifier.c              |  26 +++
+>  util/mkimage.c                           |  16 ++
+>  43 files changed, 1170 insertions(+), 66 deletions(-)
+>  create mode 100644 grub-core/kern/loongarch64/cache.c
+>  create mode 100644 grub-core/kern/loongarch64/cache_flush.S
+>  create mode 100644 grub-core/kern/loongarch64/dl.c
+>  create mode 100644 grub-core/kern/loongarch64/dl_helper.c
+>  create mode 100644 grub-core/kern/loongarch64/efi/init.c
+>  create mode 100644 grub-core/kern/loongarch64/efi/startup.S
+>  create mode 100644 grub-core/lib/loongarch64/setjmp.S
+>  create mode 100644 grub-core/loader/loongarch64/linux.c
+>  create mode 100644 include/grub/loongarch64/efi/memory.h
+>  create mode 100644 include/grub/loongarch64/linux.h
+>  create mode 100644 include/grub/loongarch64/reloc.h
+>  create mode 100644 include/grub/loongarch64/setjmp.h
+>  create mode 100644 include/grub/loongarch64/time.h
+>  create mode 100644 include/grub/loongarch64/types.h
+> 
 
