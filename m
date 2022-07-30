@@ -1,46 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oHgKo-0007nJ-Bp
-	for mharc-grub-devel@gnu.org; Sat, 30 Jul 2022 02:52:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37744)
+	id 1oHieX-0005pX-Vc
+	for mharc-grub-devel@gnu.org; Sat, 30 Jul 2022 05:20:57 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36740)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1oHgKh-0007jQ-A3
- for grub-devel@gnu.org; Sat, 30 Jul 2022 02:52:19 -0400
-Received: from mail-4317.proton.ch ([185.70.43.17]:24997)
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oHieR-0005ox-Pm
+ for grub-devel@gnu.org; Sat, 30 Jul 2022 05:20:51 -0400
+Received: from msg-2.mailo.com ([213.182.54.12]:47658)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1oHgKd-0001TK-8s
- for grub-devel@gnu.org; Sat, 30 Jul 2022 02:52:18 -0400
-Date: Sat, 30 Jul 2022 06:51:51 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
- s=protonmail; t=1659163917; x=1659423117;
- bh=08x/nPe0QAaa+3wV7PQGRXv0akTZd6/4r38W5OfxBN8=;
- h=Date:To:From:Reply-To:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID;
- b=wFDR8JnM8xqoUMikmdRc9Tx8Qyhx18KHm0GxTKngDpqVenwQHQSMFvsDb1OrCefQK
- 7v4DkktTfHSPH74o5tuXDui8sVnGjzCtzdFv1WAnsz1BW7Qe/GtTXE9NZJs4sJMEQF
- b5xBXOeEo3B3pd+aM9D73IQmkjfDAkzCGpsTooWVgpFNz1WRkn5uf4aFxvgQgpHFQ8
- XL+EAEhfFX3t7Yl7Z+Kjb+PIEy4tf0ZDBJkWOknt78hK3pwadldjcfHuqW1wEqQSFH
- DkJe2CMdKeYKZBlMLZM0by6a0zm4z792dgeQ9wXcCBfZFXyxY+2MCp2fV+FiQUR27p
- 4N6QqVaqilnkw==
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: Maxim Fomin <maxim@fomin.one>
-Reply-To: Maxim Fomin <maxim@fomin.one>
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oHieP-0000OE-FZ
+ for grub-devel@gnu.org; Sat, 30 Jul 2022 05:20:51 -0400
+Received: by www.mailo.com with http webmail; Sat, 30 Jul 2022
+ 11:20:44 +0200 (CEST)
+X-EA-Auth: Ptr1PTi0ZcSabylkSpYlFFysaOOnjXX6B9PhCTSdAZC6NV6RpxxlQ/lLXykYuXfB9jK6vGeQxC/4XpbpEU4PMQn2BOX6Rm5F
+From: brutser@perso.be
+To: grub-devel@gnu.org
+Date: Sat, 30 Jul 2022 11:20:44 +0200 (CEST)
 Subject: Re: [PATCH v3 0/3] Cryptomount detached headers
-Message-ID: <yczXq5A7IRMJuUDeDAVkykyklRLI6Zxyu4u5Sf94KK1Gox5JcDpsndTm2fIMHJQzQB4X5LaU5QCulfHkejnyMohmROcWTQhJ5qNI0kTDot4=@fomin.one>
-In-Reply-To: <ea-mime-62e42d52-3d39-40e2decc@www.mailo.com>
-References: <ea-mime-62e42d52-3d39-40e2decc@www.mailo.com>
-Feedback-ID: 10594471:user:proton
+X-Priority: 3
 MIME-Version: 1.0
+X-Mailer: COMS/EA22.05/r20220615
+Message-ID: <ea-mime-62e4f7ec-503-998e75b@www.mailo.com>
+In-Reply-To: <yczXq5A7IRMJuUDeDAVkykyklRLI6Zxyu4u5Sf94KK1Gox5JcDpsndTm2fIMHJQzQB4X5LaU5QCulfHkejnyMohmROcWTQhJ5qNI0kTDot4=@fomin.one>
 Content-Type: multipart/alternative;
- boundary="b1_iP5N5AFvzdkDkqXJ9AyA7rC2ccOB1JaLQQnatPmdHI"
-Received-SPF: pass client-ip=185.70.43.17; envelope-from=maxim@fomin.one;
- helo=mail-4317.proton.ch
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ boundary="----=_NextPart_001_62e4f7ec_503_325891f5"
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=brutser@perso.be;
+ helo=msg-2.mailo.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -54,84 +43,156 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Jul 2022 06:52:19 -0000
+X-List-Received-Date: Sat, 30 Jul 2022 09:20:52 -0000
 
-This is a multi-part message in MIME format.
+------=_NextPart_001_62e4f7ec_503_325891f5
+Content-Type: text/plain;
+ charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
---b1_iP5N5AFvzdkDkqXJ9AyA7rC2ccOB1JaLQQnatPmdHI
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: base64
+Maxim, thanks for the reply!
 
-LS0tLS0tLSBPcmlnaW5hbCBNZXNzYWdlIC0tLS0tLS0KCk9uIEZyaWRheSwgSnVseSAyOXRoLCAy
-MDIyIGF0IDY6NTYgUE0sIGJydXRzZXItLS0gdmlhIEdydWItZGV2ZWwgPGdydWItZGV2ZWxAZ251
-Lm9yZz4gd3JvdGU6Cgo+IHRlc3RpbmcgZGV0YWNoZWQgaGVhZGVyIGZhaWxlZDoKPgo+IDEuIGJ1
-aWx0IGdydWIgcGF5bG9hZCB3aXRoIGZvbGxvd2luZyBtb2R1bGVzOiBhaGNpIHVzYl9rZXlib2Fy
-ZCBwYXJ0X21zZG9zIHBhcnRfZ3B0IGF0X2tleWJvYXJkIGNiZnMgY3J5cHRvZGlzayBsdWtzMiBs
-dm0gZ2NyeV9yaWpuZGFlbCBnY3J5X3NoYTEgZ2NyeV9zaGEyNTYgZ2NyeV9zaGE1MTIKPiAyLiBl
-bmNyeXB0IGEgcGFydGl0aW9uOiBjcnlwdHNldHVwIGx1a3NGb3JtYXQgLS10eXBlIGx1a3MyIC1x
-IC1oIHNoYTUxMiAtcyA1MTIgLS1wYmtkZiBwYmtkZjIgLS1oZWFkZXIgL3BhdGgvdG8vaGVhZGVy
-IC0tbHVrczItbWV0YWRhdGEtc2l6ZT0xNmsgLS1sdWtzMi1rZXlzbG90cy1zaXplPTUxMmsgL2Rl
-di9zZGExCj4gKHdoZXJlIC0tbHVrczItbWV0YWRhdGEtc2l6ZT0xNmsgLS1sdWtzMi1rZXlzbG90
-cy1zaXplPTUxMmsgaXMgb3B0aW9uYWwsIHRoaXMgaXMganVzdCB0byBtaW5pbWl6ZSBoZWFkZXIg
-c2l6ZSwgYnV0IEkgYWxzbyB0ZXN0ZWQgd2l0aG91dCkuCj4gMy4gZnJvbSB0aGUgZ3J1YiBjbWQs
-IGkgdHJ5IHRvIGRlY3J5cHQgdGhpcyBwYXJ0aXRpb24gdXNpbmc6IGNyeXB0b21vdW50IC1IIC9w
-YXRoL3RvL2hlYWRlciAoYWhjaTAsbXNkb3MxKQo+Cj4gNC4gSSBhbHNvIHRyaWVkIGx1a3MxIGVu
-Y3J5cHRpb24gd2l0aCBkZXRhY2hlZCBoZWFkZXIuCj4KPiB3aGF0ZXZlciBJIHRyeSwgSSBhbHdh
-eXMgZ2V0IHRoZSBzYW1lIGVycm9yOgo+ICJubyBjcnlwdG9kaXNrIG1vZHVsZSBjYW4gaGFuZGxl
-IHRoaXMgZGV2aWNlIgo+Cj4gSXMgdGhpcyBmZWF0dXJlIG5vdCAxMDAlIGltcGxlbWVudGVkIHll
-dCwgSSBzYXcgcGVvcGxlIGFscmVhZHkgdmVyaWZ5aW5nIHRoZSBwYXRjaGVzIGFuZCB3b3VsZCBl
-eHBlY3QgdGhpcyB0byBiZSB3b3JraW5nLCBzbyBpZiB5ZXMsIHRoaXMgc2VlbXMgbGlrZSBhIGJ1
-Zy4KClRoaXMgZXJyb3IgbWVzc2FnZSBzb3VuZHMgbGlrZSBsdWtzIChvciBsdWtzMikgbW9kdWxl
-IHdhcyBub3QgbG9hZGVkLiBEaWQgeW91IGxvYWQgaXQgYmVmb3JlIHJ1bm5pbmcgY3J5cHRvbW91
-bnQgY29tbWFuZD8KCkJlc3QgcmVnYXJkcywKTWF4aW0gRm9taW7igIs=
-
---b1_iP5N5AFvzdkDkqXJ9AyA7rC2ccOB1JaLQQnatPmdHI
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: base64
-
-LS0tLS0tLSBPcmlnaW5hbCBNZXNzYWdlIC0tLS0tLS08YnI+PGRpdiBjbGFzcz0icHJvdG9ubWFp
-bF9xdW90ZSI+DQogICAgICAgIE9uIEZyaWRheSwgSnVseSAyOXRoLCAyMDIyIGF0IDY6NTYgUE0s
-IGJydXRzZXItLS0gdmlhIEdydWItZGV2ZWwgJmx0O2dydWItZGV2ZWxAZ251Lm9yZyZndDsgd3Jv
-dGU6PGJyPjxicj4NCiAgICAgICAgPGJsb2NrcXVvdGUgY2xhc3M9InByb3Rvbm1haWxfcXVvdGUi
-IHR5cGU9ImNpdGUiPg0KICAgICAgICAgICAgPGJyPjxkaXY+dGVzdGluZyBkZXRhY2hlZCBoZWFk
-ZXIgZmFpbGVkOjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+MS4gYnVpbHQgZ3J1YiBwYXlsb2Fk
-IHdpdGggZm9sbG93aW5nIG1vZHVsZXM6IGFoY2kNCnVzYl9rZXlib2FyZCBwYXJ0X21zZG9zIHBh
-cnRfZ3B0IGF0X2tleWJvYXJkIGNiZnMgY3J5cHRvZGlzayBsdWtzMiBsdm0NCmdjcnlfcmlqbmRh
-ZWwgZ2NyeV9zaGExIGdjcnlfc2hhMjU2IGdjcnlfc2hhNTEyPC9kaXY+PGRpdj4yLiBlbmNyeXB0
-IGEgcGFydGl0aW9uOiBjcnlwdHNldHVwDQogbHVrc0Zvcm1hdCAtLXR5cGUgbHVrczIgLXEgLWgg
-c2hhNTEyIC1zIDUxMiAtLXBia2RmIHBia2RmMiAtLWhlYWRlcg0KL3BhdGgvdG8vaGVhZGVyIC0t
-bHVrczItbWV0YWRhdGEtc2l6ZT0xNmsgLS1sdWtzMi1rZXlzbG90cy1zaXplPTUxMmsNCi9kZXYv
-c2RhMTwvZGl2PjxkaXY+KHdoZXJlIC0tbHVrczItbWV0YWRhdGEtc2l6ZT0xNmsgLS1sdWtzMi1r
-ZXlzbG90cy1zaXplPTUxMmsgaXMgb3B0aW9uYWwsIHRoaXMgaXMganVzdCB0byBtaW5pbWl6ZSBo
-ZWFkZXIgc2l6ZSwgYnV0IEkgYWxzbyB0ZXN0ZWQgd2l0aG91dCkuPC9kaXY+PGRpdj4zLiBmcm9t
-IHRoZSBncnViIGNtZCwgaSB0cnkgdG8gZGVjcnlwdCB0aGlzIHBhcnRpdGlvbiB1c2luZzogY3J5
-cHRvbW91bnQgLUggL3BhdGgvdG8vaGVhZGVyIChhaGNpMCxtc2RvczEpPC9kaXY+PGRpdj48YnI+
-PC9kaXY+PGRpdj40LiBJIGFsc28gdHJpZWQgbHVrczEgZW5jcnlwdGlvbiB3aXRoIGRldGFjaGVk
-IGhlYWRlci48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PndoYXRldmVyIEkgdHJ5LCBJIGFsd2F5
-cyBnZXQgdGhlIHNhbWUgZXJyb3I6PC9kaXY+PGRpdj48ZGl2PjxiPiJubyBjcnlwdG9kaXNrIG1v
-ZHVsZSBjYW4gaGFuZGxlIHRoaXMgZGV2aWNlIjwvYj48L2Rpdj48ZGl2PjxiPjxicj48L2I+PC9k
-aXY+PGRpdj5JcyB0aGlzIGZlYXR1cmUgbm90IDEwMCUgaW1wbGVtZW50ZWQgeWV0LCBJIHNhdyBw
-ZW9wbGUgYWxyZWFkeSB2ZXJpZnlpbmcgdGhlIHBhdGNoZXMgYW5kIHdvdWxkIGV4cGVjdCB0aGlz
-IHRvIGJlIHdvcmtpbmcsIHNvIGlmIHllcywgdGhpcyBzZWVtcyBsaWtlIGEgYnVnLjxicj48L2Rp
-dj48L2Rpdj4NCg0KICAgICAgICA8L2Jsb2NrcXVvdGU+PC9kaXY+PGRpdiBjbGFzcz0icHJvdG9u
-bWFpbF9xdW90ZSIgc3R5bGU9ImZvbnQtZmFtaWx5OiBBcmlhbDsgZm9udC1zaXplOiAxNHB4OyBj
-b2xvcjogcmdiKDAsIDAsIDApOyI+PGJyPjwvZGl2PjxkaXYgY2xhc3M9InByb3Rvbm1haWxfcXVv
-dGUiIHN0eWxlPSJmb250LWZhbWlseTogQXJpYWw7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJn
-YigwLCAwLCAwKTsiPjxicj48L2Rpdj48ZGl2IGNsYXNzPSJwcm90b25tYWlsX3F1b3RlIiBzdHls
-ZT0iZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwg
-MCk7Ij5UaGlzIGVycm9yIG1lc3NhZ2Ugc291bmRzIGxpa2UgbHVrcyAob3IgbHVrczIpIG1vZHVs
-ZSB3YXMgbm90IGxvYWRlZC4gRGlkIHlvdSBsb2FkIGl0IGJlZm9yZSBydW5uaW5nIGNyeXB0b21v
-dW50IGNvbW1hbmQ/PGJyPjwvZGl2PjxkaXYgY2xhc3M9InByb3Rvbm1haWxfcXVvdGUiIHN0eWxl
-PSJmb250LWZhbWlseTogQXJpYWw7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAw
-KTsiPjxicj48L2Rpdj48ZGl2IGNsYXNzPSJwcm90b25tYWlsX3F1b3RlIiBzdHlsZT0iZm9udC1m
-YW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5CZXN0
-IHJlZ2FyZHMsPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6
-IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5NYXhpbSBGb21pbjxzcGFuIHN0eWxlPSJmb250
-LWZhbWlseTogQXJpYWw7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsiPuKA
-izwvc3Bhbj48YnI+PC9kaXY+PGRpdiBjbGFzcz0icHJvdG9ubWFpbF9xdW90ZSI+DQogICAgPC9k
-aXY+
+I built the grub payload with the luks2 module as you can see. In the grub=
+ config, but also when i test manually, i load at least:
 
 
---b1_iP5N5AFvzdkDkqXJ9AyA7rC2ccOB1JaLQQnatPmdHI--
+
+insmod ahci
+insmod lvm
+insmod cryptodisk
+insmod luks2
+
+insmod part_msdos
+insmod ext2
+
+
+
+
+Van: Maxim Fomin <maxim@fomin.one>
+Aan: The development of GNU GRUB <grub-devel@gnu.org>
+Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers
+Datum: 30/07/2022 08:51:51 Europe/Paris
+
+------- Original Message -------
+
+On Friday, July 29th, 2022 at 6:56 PM, brutser--- via Grub-devel <grub-dev=
+el@gnu.org> wrote:
+
+
+testing detached header failed:
+
+
+
+1. built grub payload with following modules: ahci usb_keyboard part_msdos=
+ part_gpt at_keyboard cbfs cryptodisk luks2 lvm gcry_rijndael gcry_sha1 gcr=
+y_sha256 gcry_sha512
+
+2. encrypt a partition: cryptsetup luksFormat --type luks2 -q -h sha512 -s=
+ 512 --pbkdf pbkdf2 --header /path/to/header --luks2-metadata-size=3D16k --=
+luks2-keyslots-size=3D512k /dev/sda1
+
+(where --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k is optiona=
+l, this is just to minimize header size, but I also tested without).
+
+3. from the grub cmd, i try to decrypt this partition using: cryptomount -=
+H /path/to/header (ahci0,msdos1)
+
+
+
+4. I also tried luks1 encryption with detached header.
+
+
+
+whatever I try, I always get the same error:
+
+"no cryptodisk module can handle this device"
+
+
+
+Is this feature not 100% implemented yet, I saw people already verifying t=
+he patches and would expect this to be working, so if yes, this seems like =
+a bug.
+
+
+
+
+
+
+
+This error message sounds like luks (or luks2) module was not loaded. Did =
+you load it before running cryptomount command?
+
+
+
+Best regards,
+
+Maxim Fomin=E2=80=8B
+
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+------=_NextPart_001_62e4f7ec_503_325891f5
+Content-Type: text/html;
+ charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div>Maxim, thanks for the reply!</div><div>I built the grub payload with t=
+he luks2 module as you can see. In the grub config, but also when i test ma=
+nually, i load at least:<br></div><div><br></div><div>insmod ahci<br>insmod=
+ lvm<br>insmod cryptodisk<br>insmod luks2</div><div>insmod part_msdos<br>in=
+smod ext2<br></div><div><br></div><br><blockquote type=3D"cite" style=3D"ma=
+rgin:0 0 0 0.5em;border-left:1px #00f solid;padding-left:1em;">Van: Maxim F=
+omin &lt;maxim@fomin.one&gt;<br>
+Aan: The development of GNU GRUB &lt;grub-devel@gnu.org&gt;<br>
+Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
+Datum: 30/07/2022 08:51:51 Europe/Paris<br>
+<br>
+------- Original Message -------<br><div class=3D"protonmail_quote">
+        On Friday, July 29th, 2022 at 6:56 PM, brutser--- via Grub-devel &=
+lt;grub-devel@gnu.org&gt; wrote:<br><br>
+        <blockquote class=3D"protonmail_quote" type=3D"cite">
+            <br><div>testing detached header failed:</div><div><br></div><=
+div>1. built grub payload with following modules: ahci
+usb_keyboard part_msdos part_gpt at_keyboard cbfs cryptodisk luks2 lvm
+gcry_rijndael gcry_sha1 gcry_sha256 gcry_sha512</div><div>2. encrypt a par=
+tition: cryptsetup
+ luksFormat --type luks2 -q -h sha512 -s 512 --pbkdf pbkdf2 --header
+/path/to/header --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k
+/dev/sda1</div><div>(where --luks2-metadata-size=3D16k --luks2-keyslots-si=
+ze=3D512k is optional, this is just to minimize header size, but I also tes=
+ted without).</div><div>3. from the grub cmd, i try to decrypt this partiti=
+on using: cryptomount -H /path/to/header (ahci0,msdos1)</div><div><br></div=
+><div>4. I also tried luks1 encryption with detached header.</div><div><br>=
+</div><div>whatever I try, I always get the same error:</div><div><div><b>&=
+quot;no cryptodisk module can handle this device&quot;</b></div><div><b><br=
+></b></div><div>Is this feature not 100% implemented yet, I saw people alre=
+ady verifying the patches and would expect this to be working, so if yes, t=
+his seems like a bug.<br></div></div>
+
+        </blockquote></div><div class=3D"protonmail_quote" style=3D"font-f=
+amily:Arial;font-size:14px;color:rgb(0, 0, 0);"><br></div><div class=3D"pro=
+tonmail_quote" style=3D"font-family:Arial;font-size:14px;color:rgb(0, 0, 0)=
+;"><br></div><div class=3D"protonmail_quote" style=3D"font-family:Arial;fon=
+t-size:14px;color:rgb(0, 0, 0);">This error message sounds like luks (or lu=
+ks2) module was not loaded. Did you load it before running cryptomount comm=
+and?<br></div><div class=3D"protonmail_quote" style=3D"font-family:Arial;fo=
+nt-size:14px;color:rgb(0, 0, 0);"><br></div><div class=3D"protonmail_quote"=
+ style=3D"font-family:Arial;font-size:14px;color:rgb(0, 0, 0);">Best regard=
+s,</div><div style=3D"font-family:Arial;font-size:14px;color:rgb(0, 0, 0);"=
+>Maxim Fomin<span style=3D"font-family:Arial;font-size:14px;color:rgb(0, 0,=
+ 0);">=E2=80=8B</span><br></div><div class=3D"protonmail_quote">
+    </div>_______________________________________________<br>
+Grub-devel mailing list<br>
+Grub-devel@gnu.org<br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"noref=
+errer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br></=
+blockquote>
+
+------=_NextPart_001_62e4f7ec_503_325891f5--
+
 
 
