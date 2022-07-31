@@ -1,37 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oHrWO-0001Ul-LA
-	for mharc-grub-devel@gnu.org; Sat, 30 Jul 2022 14:49:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53120)
+	id 1oI6NA-0008QV-6v
+	for mharc-grub-devel@gnu.org; Sun, 31 Jul 2022 06:40:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50132)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oHrWH-0001UQ-V9
- for grub-devel@gnu.org; Sat, 30 Jul 2022 14:49:02 -0400
-Received: from ip-15.mailobj.net ([213.182.54.15]:56384 helo=msg-4.mailo.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oHrWF-00069W-Hp
- for grub-devel@gnu.org; Sat, 30 Jul 2022 14:49:01 -0400
-Received: by www.mailo.com with http webmail; Sat, 30 Jul 2022
- 20:48:54 +0200 (CEST)
-X-EA-Auth: 5KNsO5Kk/D31Zhv96NzT5BoVuFd0stNCc6v2E4cNHIRchuPZsI3BA9KW0jfh9hVuzWodOUwGFVDRPLYspljADsI5c8dUs/N/
-From: brutser@perso.be
-To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl,
- ps@pks.im
-Date: Sat, 30 Jul 2022 20:48:54 +0200 (CEST)
-Subject: Re: [PATCH v3 0/3] Cryptomount detached headers
-X-Priority: 3
+ (Exim 4.90_1) (envelope-from <fabio.ornellas@gmail.com>)
+ id 1oI6N8-0008Q4-Hw
+ for grub-devel@gnu.org; Sun, 31 Jul 2022 06:40:34 -0400
+Received: from mail-oa1-x34.google.com ([2001:4860:4864:20::34]:47089)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <fabio.ornellas@gmail.com>)
+ id 1oI6N6-00008L-Rt
+ for grub-devel@gnu.org; Sun, 31 Jul 2022 06:40:34 -0400
+Received: by mail-oa1-x34.google.com with SMTP id
+ 586e51a60fabf-1013ecaf7e0so10494841fac.13
+ for <grub-devel@gnu.org>; Sun, 31 Jul 2022 03:40:31 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=mime-version:from:date:message-id:subject:to;
+ bh=PhWkoHKg2UMtvxXLw85KbnT6OQSGTgGM+lgjNaOSXco=;
+ b=i5Yg73Sr5M6NrshZYYBiTyupga8Jw710IPQKpBJIamzGlCsHthFt5pTZFQy0M9NCpg
+ zNs/odg8McFAnjTEdim6F2H6lZnefWUphg685fJmhd5PL4zd41gGaa+7LsahZK18M4u+
+ 5mlJu61ft0J8MXeNnJJppiAaddX7EhkGDyv5lVeiW6J1/2b/UgJrp5jl/CK+4eP7AsAJ
+ HDLBOJzcXogp1A9g05PWP6vQ44f33F4GGhJEtvR29hNG6IP8tQnZVL/B0W9O/yGt+QI4
+ RlrkpXD8DpT0JAVFjns1+igkPLtF3rw9s5AIVTLQF7pEqLHcmDKGrKSsid+QWejyvNiP
+ G90w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+ bh=PhWkoHKg2UMtvxXLw85KbnT6OQSGTgGM+lgjNaOSXco=;
+ b=r/+0Trg25oPUzavia0HePDfJfRqD/cp35akhoMLnn3v3oIPNgZwN+t1TGx7QAcFMeM
+ rYRnU3BTk+qh6husCDl3PI/HG9nyhoDMxVyCCEqfuLyUyBUrbZWnHwZ4k59wWi9caQkq
+ i3gm703ZjcL6Ghp+6f3ujvgMYMxWvu7WfRP2Jaq2vgOCW5aiavRsLflKnGg5F/0moDEB
+ 4jf6GLBvL0BNSHbGnjKfAIqw3vOq4H7JivDbw8GUs3KaXsjTp9oglOJSDdjieAavcws1
+ DhC//X6djTsH6sajk9wWCNHF1E1fKROQ/ojsNoLMsXws7ihz1BGLiJVKSwIngdehTykY
+ BlOw==
+X-Gm-Message-State: AJIora+XaafeA28FWorU3c11qVveh2J3/UPgpWO/PkrznqCoKuHK7OvE
+ DIRV2n7EPulJLDF10S929hjN76YFD97MiWaXiitn5bmtd4tCbg==
+X-Google-Smtp-Source: AGRyM1tIiVtw+szvRaAWFx/DqWl8VFWMIwPp0Q63pontUuiKafsX3F3zuZtXd8HlHCbAFLzOONTpj2OmLPE7PA0pT7A=
+X-Received: by 2002:a05:6870:171c:b0:10e:40b9:8cd0 with SMTP id
+ h28-20020a056870171c00b0010e40b98cd0mr5911394oae.283.1659264030618; Sun, 31
+ Jul 2022 03:40:30 -0700 (PDT)
 MIME-Version: 1.0
-X-Mailer: COMS/EA22.05/r20220615
-Message-ID: <ea-mime-62e57d16-1ffc-60743024@www.mailo.com>
-In-Reply-To: <ea-mime-62e4ffd8-36bf-56c3b46c@www.mailo.com>
-Content-Type: multipart/alternative;
- boundary="----=_NextPart_001_62e57d16_1ffc_648d5c1e"
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=brutser@perso.be;
- helo=msg-4.mailo.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+From: Fabio Pugliese Ornellas <fabio.ornellas@gmail.com>
+Date: Sun, 31 Jul 2022 11:39:54 +0100
+Message-ID: <CADgii4Oz=xDAvZ0RmTOy8XsLeOkBVDrnuVEenSDhAg+N3i_Y3Q@mail.gmail.com>
+Subject: Fix keyboard layouts other than us
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="00000000000022bfbb05e517832d"
+Received-SPF: pass client-ip=2001:4860:4864:20::34;
+ envelope-from=fabio.ornellas@gmail.com; helo=mail-oa1-x34.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -45,231 +67,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Jul 2022 18:49:02 -0000
+X-List-Received-Date: Sun, 31 Jul 2022 10:40:34 -0000
 
-------=_NextPart_001_62e57d16_1ffc_648d5c1e
-Content-Type: text/plain;
- charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+--00000000000022bfbb05e517832d
+Content-Type: text/plain; charset="UTF-8"
 
-Glenn,
+Hi there,
 
+I've been trying to set up my grub for my Dvorak keyboard. It seems
+that everywhere I look points to something like:
 
+insmod keylayouts
+keymap /boot/grub/bepo.gkb
 
-The most obvious error that jumps out:=20
+In practice however, this does NOT work at all.
 
-Read out of range: sector 0x32000 (attempt to read or write outside partit=
-ion)
+After some debugging, here's what I've found:
 
+- grub-core/commands/keylayouts.c has grub_term_map_key() which does
+the actual mapping.
+- This function is only referred by
+  - grub-core/term/at_keyboard.c (via ps2.c)
+  - grub-core/term/usb_keyboard.c
 
-Van: brutser--- via Grub-devel <grub-devel@gnu.org>
-Aan: grub-devel@gnu.org
-Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers
-Datum: 30/07/2022 11:54:32 Europe/Paris
-Cc: brutser@perso.be;
-=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;
-=C2=A0=C2=A0=C2=A0ps@pks.im
+In my case, at GRUB command prompt, terminal_input tells:
 
-Glenn,
+- Current terminal is console.
+- Neither at_keyboard nor usb_keyboard are available.
 
+So no wonder the keymap does not work...
 
+I drafted the attached patch to grub-core/term/efi/console.c and
+grub-core/i386/pc/console.c, which should make use of
+grub_term_map_key() and fix the problem. I unfortunately can't test it
+because of this Ubuntu build issue
+https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1914953/comments/7
+... separate issue though.
 
-As I had no idea how to get the debug logs from qemu, I made screenshots, =
-find them attached. As this is probably something I am doing wrong, I hope =
-it shows from the logs.
+Anyhow, any advice on whether this patch would / would not work?
 
+It seems reasonable to me that keyboard mapping should happen at
+grub-core/kern/term.c at grub_getkey_noblock() instead though, as
+fixing it there (immediately after term->getkey (term) call), in
+theory, would fix things for all cases.
 
+WDYT?
 
-https://imgur.com/a/rAlfZ77
+Thanks.
 
+Fabio Pugliese Ornellas
 
+--00000000000022bfbb05e517832d
+Content-Type: text/x-patch; charset="US-ASCII"; name="fix.diff"
+Content-Disposition: attachment; filename="fix.diff"
+Content-Transfer-Encoding: base64
+Content-ID: <f_l696u0cn0>
+X-Attachment-Id: f_l696u0cn0
 
-
-Van: Glenn Washburn <development@efficientek.com>
-Aan: brutser@perso.be
-Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers
-Datum: 29/07/2022 21:27:48 Europe/Paris
-Cc: grub-devel@gnu.org;
-=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;
-=C2=A0=C2=A0=C2=A0ps@pks.im
-
-On Fri, 29 Jul 2022 20:56:18 +0200 (CEST)
-brutser@perso.be wrote:
-
->=20
-> testing detached header failed:
->=20
->=20
->=20
-> 1. built grub payload with following modules: ahci usb_keyboard part_msd=
-os part_gpt at_keyboard cbfs cryptodisk luks2 lvm gcry_rijndael gcry_sha1 g=
-cry_sha256 gcry_sha512
->=20
-> 2. encrypt a partition: cryptsetup luksFormat --type luks2 -q -h sha512 =
--s 512 --pbkdf pbkdf2 --header /path/to/header --luks2-metadata-size=3D16k =
---luks2-keyslots-size=3D512k /dev/sda1
->=20
-> (where --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k is optio=
-nal, this is just to minimize header size, but I also tested without).
->=20
-> 3. from the grub cmd, i try to decrypt this partition using: cryptomount=
- -H /path/to/header (ahci0,msdos1)
->=20
->=20
->=20
-> 4. I also tried luks1 encryption with detached header.
->=20
->=20
->=20
-> whatever I try, I always get the same error:
->=20
-> "no cryptodisk module can handle this device"
->=20
->=20
->=20
-> Is this feature not 100% implemented yet, I saw people already verifying=
- the patches and would expect this to be working, so if yes, this seems lik=
-e a bug.
-
-This feature should be working in all cases, and if not there may be a
-bug. I responded to your off-list email before seeing this one. I'll
-repeat what I said there and let's continue this discussion on the list.
-
-I see nothing obviously wrong with what you're doing, given the
-information above. To further debug this, would you be able to send a
-log of the serial output when the GRUB envvar debug is set to "all"
-while running the cryptomount command? If so, please send compressed in
-a reply to this email on the list.
-
-If you can't because of hardware issues, would you be able to replicate
-this in QEMU and grab the serial output from there? If you can boot the
-system via other means, you should be able to use the raw disks (the
-one with the LUKS volume and the other with the filesystem containing
-the header file).
-
-Glenn
-
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-https://lists.gnu.org/mailman/listinfo/grub-devel
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-https://lists.gnu.org/mailman/listinfo/grub-devel
-
-
-------=_NextPart_001_62e57d16_1ffc_648d5c1e
-Content-Type: text/html;
- charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div>Glenn,</div><div><br></div><div>The most obvious error that jumps out:=
- <br></div><div>Read out of range: sector 0x32000 (attempt to read or write=
- outside partition)</div><br><br><blockquote type=3D"cite" style=3D"margin:=
-0 0 0 0.5em;border-left:1px #00f solid;padding-left:1em;">Van: brutser--- v=
-ia Grub-devel &lt;grub-devel@gnu.org&gt;<br>
-Aan: grub-devel@gnu.org<br>
-Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
-Datum: 30/07/2022 11:54:32 Europe/Paris<br>
-Cc: brutser@perso.be;<br>
-=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;<br>
-=C2=A0=C2=A0=C2=A0ps@pks.im<br>
-<br>
-<div>Glenn,</div><div><br></div><div>As I had no idea how to get the debug=
- logs from qemu, I made screenshots, find them attached. As this is probabl=
-y something I am doing wrong, I hope it shows from the logs.</div><div><br>=
-</div><div><a href=3D"https://imgur.com/a/rAlfZ77" rel=3D"noreferrer noopen=
-er">https://imgur.com/a/rAlfZ77</a></div><div><br></div><br><blockquote typ=
-e=3D"cite" style=3D"margin:0 0 0 0.5em;border-left:1px #00f solid;padding-l=
-eft:1em;">Van: Glenn Washburn &lt;development@efficientek.com&gt;<br>
-Aan: brutser@perso.be<br>
-Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
-Datum: 29/07/2022 21:27:48 Europe/Paris<br>
-Cc: grub-devel@gnu.org;<br>
-=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;<br>
-=C2=A0=C2=A0=C2=A0ps@pks.im<br>
-<br>
-On Fri, 29 Jul 2022 20:56:18 +0200 (CEST)<br>
-brutser@perso.be wrote:<br>
-<br>
-&gt; <br>
-&gt; testing detached header failed:<br>
-&gt; <br>
-&gt; <br>
-&gt; <br>
-&gt; 1. built grub payload with following modules: ahci usb_keyboard part_=
-msdos part_gpt at_keyboard cbfs cryptodisk luks2 lvm gcry_rijndael gcry_sha=
-1 gcry_sha256 gcry_sha512<br>
-&gt; <br>
-&gt; 2. encrypt a partition: cryptsetup luksFormat --type luks2 -q -h sha5=
-12 -s 512 --pbkdf pbkdf2 --header /path/to/header --luks2-metadata-size=3D1=
-6k --luks2-keyslots-size=3D512k /dev/sda1<br>
-&gt; <br>
-&gt; (where --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k is op=
-tional, this is just to minimize header size, but I also tested without).<b=
-r>
-&gt; <br>
-&gt; 3. from the grub cmd, i try to decrypt this partition using: cryptomo=
-unt -H /path/to/header (ahci0,msdos1)<br>
-&gt; <br>
-&gt; <br>
-&gt; <br>
-&gt; 4. I also tried luks1 encryption with detached header.<br>
-&gt; <br>
-&gt; <br>
-&gt; <br>
-&gt; whatever I try, I always get the same error:<br>
-&gt; <br>
-&gt; &quot;no cryptodisk module can handle this device&quot;<br>
-&gt; <br>
-&gt; <br>
-&gt; <br>
-&gt; Is this feature not 100% implemented yet, I saw people already verify=
-ing the patches and would expect this to be working, so if yes, this seems =
-like a bug.<br>
-<br>
-This feature should be working in all cases, and if not there may be a<br>=
-
-bug. I responded to your off-list email before seeing this one. I'll<br>
-repeat what I said there and let's continue this discussion on the list.<b=
-r>
-<br>
-I see nothing obviously wrong with what you're doing, given the<br>
-information above. To further debug this, would you be able to send a<br>
-log of the serial output when the GRUB envvar debug is set to &quot;all&qu=
-ot;<br>
-while running the cryptomount command? If so, please send compressed in<br=
->
-a reply to this email on the list.<br>
-<br>
-If you can't because of hardware issues, would you be able to replicate<br=
->
-this in QEMU and grab the serial output from there? If you can boot the<br=
->
-system via other means, you should be able to use the raw disks (the<br>
-one with the LUKS volume and the other with the filesystem containing<br>
-the header file).<br>
-<br>
-Glenn<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-Grub-devel@gnu.org<br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"noref=
-errer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br></=
-blockquote>
-
-_______________________________________________<br>
-Grub-devel mailing list<br>
-Grub-devel@gnu.org<br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"noref=
-errer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br></=
-blockquote>
-
-------=_NextPart_001_62e57d16_1ffc_648d5c1e--
-
-
+ZGlmZiAtLWdpdCBhL2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZiBiL2dydWItY29yZS9NYWtl
+ZmlsZS5jb3JlLmRlZgppbmRleCA3MTU5OTQ4NzIuLmUyNDYwM2MzMiAxMDA2NDQKLS0tIGEvZ3J1
+Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCisrKyBiL2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRl
+ZgpAQCAtMjA1LDYgKzIwNSw3IEBAIGtlcm5lbCA9IHsKICAgZWZpID0ga2Vybi9lZmkvaW5pdC5j
+OwogICBlZmkgPSBrZXJuL2VmaS9tbS5jOwogICBlZmkgPSB0ZXJtL2VmaS9jb25zb2xlLmM7Cisg
+IGVmaSA9IGNvbW1hbmRzL2tleWxheW91dHMuYzsKICAgZWZpID0ga2Vybi9hY3BpLmM7CiAgIGVm
+aSA9IGtlcm4vZWZpL2FjcGkuYzsKICAgZWZpID0ga2Vybi9lZmkvc2IuYzsKQEAgLTI2OSw2ICsy
+NzAsNyBAQCBrZXJuZWwgPSB7CiAgIGkzODZfcGMgPSBrZXJuL2kzODYvcGMvaW5pdC5jOwogICBp
+Mzg2X3BjID0ga2Vybi9pMzg2L3BjL21tYXAuYzsKICAgaTM4Nl9wYyA9IHRlcm0vaTM4Ni9wYy9j
+b25zb2xlLmM7CisgIGkzODZfcGMgPSBjb21tYW5kcy9rZXlsYXlvdXRzLmM7CiAKICAgaTM4Nl9x
+ZW11ID0gYnVzL3BjaS5jOwogICBpMzg2X3FlbXUgPSBrZXJuL3ZnYV9pbml0LmM7CmRpZmYgLS1n
+aXQgYS9ncnViLWNvcmUvdGVybS9lZmkvY29uc29sZS5jIGIvZ3J1Yi1jb3JlL3Rlcm0vZWZpL2Nv
+bnNvbGUuYwppbmRleCBhMzYyMmU0ZmUuLjM3ZDVhOTcxYiAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3Jl
+L3Rlcm0vZWZpL2NvbnNvbGUuYworKysgYi9ncnViLWNvcmUvdGVybS9lZmkvY29uc29sZS5jCkBA
+IC0yMyw2ICsyMyw3IEBACiAjaW5jbHVkZSA8Z3J1Yi9lZmkvZWZpLmg+CiAjaW5jbHVkZSA8Z3J1
+Yi9lZmkvYXBpLmg+CiAjaW5jbHVkZSA8Z3J1Yi9lZmkvY29uc29sZS5oPgorI2luY2x1ZGUgPGdy
+dWIva2V5Ym9hcmRfbGF5b3V0cy5oPgogCiB0eXBlZGVmIGVudW0gewogICAgIEdSVUJfVEVYVF9N
+T0RFX1VOREVGSU5FRCA9IC0xLApAQCAtMzc0LDEzICszNzUsMjUgQEAgZ3J1Yl9lZmlfY29uc29s
+ZV9pbnB1dF9pbml0IChzdHJ1Y3QgZ3J1Yl90ZXJtX2lucHV0ICp0ZXJtKQogc3RhdGljIGludAog
+Z3J1Yl9jb25zb2xlX2dldGtleSAoc3RydWN0IGdydWJfdGVybV9pbnB1dCAqdGVybSkKIHsKKyAg
+aW50IGtleTsKKyAgaW50IHN0YXR1cyA9IDA7CisKICAgaWYgKGdydWJfZWZpX2lzX2ZpbmlzaGVk
+KQogICAgIHJldHVybiAwOwogCiAgIGlmICh0ZXJtLT5kYXRhKQotICAgIHJldHVybiBncnViX2Nv
+bnNvbGVfZ2V0a2V5X2V4KHRlcm0pOworICAgIGtleSA9IGdydWJfY29uc29sZV9nZXRrZXlfZXgo
+dGVybSk7CiAgIGVsc2UKLSAgICByZXR1cm4gZ3J1Yl9jb25zb2xlX2dldGtleV9jb24odGVybSk7
+CisgICAga2V5ID0gZ3J1Yl9jb25zb2xlX2dldGtleV9jb24odGVybSk7CisKKyAgaWYgKGtleSAm
+IEdSVUJfVEVSTV9TSElGVCkKKyAgICBzdGF0dXMgfD0gR1JVQl9URVJNX1NUQVRVU19SU0hJRlQ7
+CisgIGlmIChrZXkgJiBHUlVCX1RFUk1fQUxUKQorICAgIHN0YXR1cyB8PSBHUlVCX1RFUk1fU1RB
+VFVTX1JBTFQ7CisgIGlmIChrZXkgJiBHUlVCX1RFUk1fQ1RSTCkKKyAgICBzdGF0dXMgfD0gR1JV
+Ql9URVJNX1NUQVRVU19SQ1RSTAorCisgIHJldHVybiBncnViX3Rlcm1fbWFwX2tleShrZXkgJiBH
+UlVCX1RFUk1fS0VZX01BU0ssIHN0YXR1cyk7CiB9CiAKIHN0YXRpYyBzdHJ1Y3QgZ3J1Yl90ZXJt
+X2Nvb3JkaW5hdGUKZGlmZiAtLWdpdCBhL2dydWItY29yZS90ZXJtL2kzODYvcGMvY29uc29sZS5j
+IGIvZ3J1Yi1jb3JlL3Rlcm0vaTM4Ni9wYy9jb25zb2xlLmMKaW5kZXggOTQwMzM5MGYxLi5iN2Iz
+YmZjMTIgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS90ZXJtL2kzODYvcGMvY29uc29sZS5jCisrKyBi
+L2dydWItY29yZS90ZXJtL2kzODYvcGMvY29uc29sZS5jCkBAIC0yMSw2ICsyMSw3IEBACiAjaW5j
+bHVkZSA8Z3J1Yi90ZXJtLmg+CiAjaW5jbHVkZSA8Z3J1Yi90eXBlcy5oPgogI2luY2x1ZGUgPGdy
+dWIvbWFjaGluZS9pbnQuaD4KKyNpbmNsdWRlIDxncnViL2tleWJvYXJkX2xheW91dHMuaD4KIAog
+c3RhdGljIGdydWJfdWludDhfdCBncnViX2NvbnNvbGVfY3VyX2NvbG9yID0gMHg3OwogCkBAIC0x
+ODMsNiArMTg0LDIxIEBAIGdydWJfY29uc29sZV9zZXRjdXJzb3IgKHN0cnVjdCBncnViX3Rlcm1f
+b3V0cHV0ICp0ZXJtIF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSwKICAgZ3J1Yl9iaW9zX2ludGVy
+cnVwdCAoMHgxMCwgJnJlZ3MpOwogfQogCitzdGF0aWMgaW50CittYXBfa2V5IChpbnQga2V5KQor
+eworICBpbnQgc3RhdHVzID0gMDsKKworICBpZiAoa2V5ICYgR1JVQl9URVJNX1NISUZUKQorICAg
+IHN0YXR1cyB8PSBHUlVCX1RFUk1fU1RBVFVTX1JTSElGVDsKKyAgaWYgKGtleSAmIEdSVUJfVEVS
+TV9BTFQpCisgICAgc3RhdHVzIHw9IEdSVUJfVEVSTV9TVEFUVVNfUkFMVDsKKyAgaWYgKGtleSAm
+IEdSVUJfVEVSTV9DVFJMKQorICAgIHN0YXR1cyB8PSBHUlVCX1RFUk1fU1RBVFVTX1JDVFJMOwor
+CisgIHJldHVybiBncnViX3Rlcm1fbWFwX2tleShrZXkgJiBHUlVCX1RFUk1fS0VZX01BU0ssIHN0
+YXR1cyk7Cit9CisKIC8qCiAgKglpZiB0aGVyZSBpcyBhIGNoYXJhY3RlciBwZW5kaW5nLCByZXR1
+cm4gaXQ7IG90aGVyd2lzZSByZXR1cm4gLTEKICAqIEJJT1MgY2FsbCAiSU5UIDE2SCBGdW5jdGlv
+biAwMUgiIHRvIGNoZWNrIHdoZXRoZXIgYSBjaGFyYWN0ZXIgaXMgcGVuZGluZwpAQCAtMjI2LDE2
+ICsyNDIsMTYgQEAgZ3J1Yl9jb25zb2xlX2dldGtleSAoc3RydWN0IGdydWJfdGVybV9pbnB1dCAq
+dGVybSBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSkpCiAgIHJlZ3MuZmxhZ3MgPSBHUlVCX0NQVV9J
+TlRfRkxBR1NfREVGQVVMVDsKICAgZ3J1Yl9iaW9zX2ludGVycnVwdCAoMHgxNiwgJnJlZ3MpOwog
+ICBpZiAoIShyZWdzLmVheCAmIDB4ZmYpKQotICAgIHJldHVybiAoKHJlZ3MuZWF4ID4+IDgpICYg
+MHhmZikgfCBHUlVCX1RFUk1fRVhURU5ERUQ7CisgICAgcmV0dXJuIG1hcF9rZXkgKCgocmVncy5l
+YXggPj4gOCkgJiAweGZmKSB8IEdSVUJfVEVSTV9FWFRFTkRFRCk7CiAKICAgaWYgKChyZWdzLmVh
+eCAmIDB4ZmYpID49ICcgJykKLSAgICByZXR1cm4gcmVncy5lYXggJiAweGZmOworICAgIHJldHVy
+biBtYXBfa2V5IChyZWdzLmVheCAmIDB4ZmYpOwogCiAgIGZvciAoaSA9IDA7IGkgPCBBUlJBWV9T
+SVpFIChieXBhc3NfdGFibGUpOyBpKyspCiAgICAgaWYgKGJ5cGFzc190YWJsZVtpXSA9PSAocmVn
+cy5lYXggJiAweGZmZmYpKQotICAgICAgcmV0dXJuIHJlZ3MuZWF4ICYgMHhmZjsKKyAgICAgIHJl
+dHVybiBtYXBfa2V5IChyZWdzLmVheCAmIDB4ZmYpOwogCi0gIHJldHVybiAocmVncy5lYXggJiAw
+eGZmKSArICgoJ2EnIC0gMSkgfCBHUlVCX1RFUk1fQ1RSTCk7CisgIHJldHVybiBtYXBfa2V5ICgo
+cmVncy5lYXggJiAweGZmKSArICgoJ2EnIC0gMSkgfCBHUlVCX1RFUk1fQ1RSTCkpOwogfQogCiBz
+dGF0aWMgaW50Cg==
+--00000000000022bfbb05e517832d--
 
