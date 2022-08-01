@@ -1,74 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oIemQ-0001lT-KK
-	for mharc-grub-devel@gnu.org; Mon, 01 Aug 2022 19:24:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49722)
+	id 1oIf8u-0005Vq-MB
+	for mharc-grub-devel@gnu.org; Mon, 01 Aug 2022 19:48:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53112)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oIemO-0001lH-Jb
- for grub-devel@gnu.org; Mon, 01 Aug 2022 19:24:56 -0400
-Received: from mail-qt1-x82e.google.com ([2607:f8b0:4864:20::82e]:46740)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oIemM-0000VJ-F4
- for grub-devel@gnu.org; Mon, 01 Aug 2022 19:24:56 -0400
-Received: by mail-qt1-x82e.google.com with SMTP id x11so9215401qts.13
- for <grub-devel@gnu.org>; Mon, 01 Aug 2022 16:24:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=kv0Qu2DKLVPOQJBnRli2DWUnIgVLteFgJ91NtOGhE/A=;
- b=y0cVeAVi/Sx+6BHabTDWVm3M7oIYp7dU6CP/Js2WiitmyTotpHSVE21/xJTn26hrCV
- kLCrfONIkd/OOb2LXToSPCybXqy5RIJuTbm0Ll8hL5zneEifcUeVZ0Q0tYqa7bMObOAw
- IrWN4nPPBJMIAo7+FR8rqifWPUp3vPMq2dtnMVfbnbN95DyS9Ak8vhFdSko9rt08tbA0
- SKAPGKdMvooWqtUjKyYh61GBA9qcKUILD1mcnLEYddHZfVSeooMykm0XBx+ovzMBZMDD
- 4gzjumvbL9R8o7+vjbHwLM3+Xu2AFlybwx3anPYoyWW88jLS+oLGLofQFwlZEPs2zfy0
- xF7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc;
- bh=kv0Qu2DKLVPOQJBnRli2DWUnIgVLteFgJ91NtOGhE/A=;
- b=t/ztHazVtUrLZCURNQvfkLcdQICzQF9Tga/Y30qcZT3b93QkDammJEdWx0L2gJ+BzA
- GOvysgmR+iW3dGgh2Mo8kcsMTzVxjlY2H/z33ns60JoFpyVugZmRgTe/99gSSJlkwUQW
- Sritr0j5wU6J9JdRCX2f60sli20pXcdH+yGjHAqd4Cdm1BinF2Z5RdhwPgJodpOVJl/5
- SdwGMNQEHje5Ce9BILUedvMHB02rfLVdt06HR8ExlN9eWIt7SuVl5eWAprzUSEnCHuYn
- ouRkzxx35salLtVvtVfaYhbyQo5LmmJDpGlCIrpDdDc/UauYK8UkHAtXKbwPMLvnXhif
- XUww==
-X-Gm-Message-State: AJIora9Y67Xy24VBKIGNpI8SCJqiXG9YZMgzFjzRi6gP6L19v5Y9IkuB
- U1+9eLMDvRMhJUhJsxty1VzoVzi+NmNkv5cl
-X-Google-Smtp-Source: AGRyM1tGWBfNd/Wfx3DoC9T7jMT5Mhwo6AiIpQQrT1YxxdFPYsQeWsYgjrJomJGxDhtlJXXl7zfgkg==
-X-Received: by 2002:a05:622a:15c9:b0:31f:3783:bd0e with SMTP id
- d9-20020a05622a15c900b0031f3783bd0emr16216823qty.507.1659396292864; 
- Mon, 01 Aug 2022 16:24:52 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([185.220.103.12])
- by smtp.gmail.com with ESMTPSA id
- do54-20020a05620a2b3600b006b5e833d996sm9434825qkb.22.2022.08.01.16.24.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 01 Aug 2022 16:24:52 -0700 (PDT)
-Date: Mon, 1 Aug 2022 18:24:47 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: brutser--- via Grub-devel <grub-devel@gnu.org>
-Cc: brutser@perso.be, dkiper@net-space.pl, ps@pks.im
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oIf8o-0005Vg-MR
+ for grub-devel@gnu.org; Mon, 01 Aug 2022 19:48:06 -0400
+Received: from msg-1.mailo.com ([213.182.54.11]:47724)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oIf8k-0004ee-Qs
+ for grub-devel@gnu.org; Mon, 01 Aug 2022 19:48:06 -0400
+Received: by www.mailo.com with http webmail; Tue,  2 Aug 2022
+ 01:47:57 +0200 (CEST)
+X-EA-Auth: h+Fjs1vTu9dJyfO32qO+3nOEaRd7QCwjJJZHR8vPtw/HFl6qK8mWxEY2AlsB7gzXzJkflK800tab6hpqfbKT9341kWDUZKLc
+From: brutser@perso.be
+To: grub-devel@gnu.org
+Cc: dkiper@net-space.pl,
+ ps@pks.im
+Date: Tue,  2 Aug 2022 01:47:57 +0200 (CEST)
 Subject: Re: [PATCH v3 0/3] Cryptomount detached headers
-Message-ID: <20220801182447.2cca083c@crass-HP-ZBook-15-G2>
-In-Reply-To: <ea-mime-62e851d5-1e7d-56dd7781@www.mailo.com>
-References: <20220801155027.7fc6ee9c@crass-HP-ZBook-15-G2>
- <ea-mime-62e851d5-1e7d-56dd7781@www.mailo.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+X-Priority: 3
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82e;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82e.google.com
+X-Mailer: COMS/EA22.05/r20220615
+Message-ID: <ea-mime-62e8662d-2739-19d4e0ef@www.mailo.com>
+Content-Type: multipart/alternative;
+ boundary="----=_NextPart_001_62e8662d_2739_49f69f5"
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=brutser@perso.be;
+ helo=msg-1.mailo.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,9 +44,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Aug 2022 23:24:57 -0000
+X-List-Received-Date: Mon, 01 Aug 2022 23:48:06 -0000
 
-On Tue,  2 Aug 2022 00:21:09 +0200 (CEST)
+------=_NextPart_001_62e8662d_2739_49f69f5
+Content-Type: text/plain;
+ charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+Debian 11.4 for all the testing.
+
+as i said, i execute shell during installation, then simply enter the comm=
+ands I wrote earlier:
+
+
+
+cryptsetup luksFormat --type luks2 -q -h sha512 -s 512 --pbkdf pbkdf2 --he=
+ader /root/header.bin --luks2-metadata-size=3D16k --luks2-keyslots-size=3D5=
+12k /dev/sda2
+
+cryptsetup luksOpen --header /root/header.bin /dev/sda2 sda2crypt
+
+pvcreate /dev/mapper/sda2crypt
+
+vgcreate testvg /dev/mapper/sda2crypt
+
+lvcreate -L 2G -n root testvg
+
+
+
+- continue install debian 11.4
+
+- chroot into system
+
+- copy header
+
+- populate crypttab etc.
+
+
+
+this whole process works 100% fine with grub 2.04 and luks1 as i said befo=
+re...
+
+
+
+
+
+Van: Glenn Washburn <development@efficientek.com>
+Aan: brutser--- via Grub-devel <grub-devel@gnu.org>
+Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers
+Datum: 02/08/2022 01:24:47 Europe/Paris
+Cc: brutser@perso.be;
+=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;
+=C2=A0=C2=A0=C2=A0ps@pks.im
+
+On Tue, 2 Aug 2022 00:21:09 +0200 (CEST)
 brutser--- via Grub-devel <grub-devel@gnu.org> wrote:
 
 > Glenn,
@@ -132,9 +148,9 @@ Glenn
 > >=20
 > >=20
 > >=20
-> > As I had no idea how to get the debug logs from qemu, I made screenshot=
-s, find them attached. As this is probably something I am doing wrong, I ho=
-pe it shows from the logs.
+> > As I had no idea how to get the debug logs from qemu, I made screensho=
+ts, find them attached. As this is probably something I am doing wrong, I h=
+ope it shows from the logs.
 > >=20
 > > https://imgur.com/a/rAlfZ77
 >=20
@@ -168,19 +184,19 @@ pe it shows from the logs.
 > > >=20
 > > >=20
 > > >=20
-> > > 1. built grub payload with following modules: ahci usb_keyboard part_=
-msdos part_gpt at_keyboard cbfs cryptodisk luks2 lvm gcry_rijndael gcry_sha=
-1 gcry_sha256 gcry_sha512
+> > > 1. built grub payload with following modules: ahci usb_keyboard part=
+_msdos part_gpt at_keyboard cbfs cryptodisk luks2 lvm gcry_rijndael gcry_sh=
+a1 gcry_sha256 gcry_sha512
 > > >=20
-> > > 2. encrypt a partition: cryptsetup luksFormat --type luks2 -q -h sha5=
-12 -s 512 --pbkdf pbkdf2 --header /path/to/header --luks2-metadata-size=3D1=
-6k --luks2-keyslots-size=3D512k /dev/sda1
+> > > 2. encrypt a partition: cryptsetup luksFormat --type luks2 -q -h sha=
+512 -s 512 --pbkdf pbkdf2 --header /path/to/header --luks2-metadata-size=3D=
+16k --luks2-keyslots-size=3D512k /dev/sda1
 > > >=20
-> > > (where --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k is op=
-tional, this is just to minimize header size, but I also tested without).
+> > > (where --luks2-metadata-size=3D16k --luks2-keyslots-size=3D512k is o=
+ptional, this is just to minimize header size, but I also tested without).
 > > >=20
-> > > 3. from the grub cmd, i try to decrypt this partition using: cryptomo=
-unt -H /path/to/header (ahci0,msdos1)
+> > > 3. from the grub cmd, i try to decrypt this partition using: cryptom=
+ount -H /path/to/header (ahci0,msdos1)
 > > >=20
 > > >=20
 > > >=20
@@ -194,22 +210,26 @@ unt -H /path/to/header (ahci0,msdos1)
 > > >=20
 > > >=20
 > > >=20
-> > > Is this feature not 100% implemented yet, I saw people already verify=
-ing the patches and would expect this to be working, so if yes, this seems =
-like a bug.
+> > > Is this feature not 100% implemented yet, I saw people already verif=
+ying the patches and would expect this to be working, so if yes, this seems=
+ like a bug.
 > >=20
 > > This feature should be working in all cases, and if not there may be a
 > > bug. I responded to your off-list email before seeing this one. I'll
-> > repeat what I said there and let's continue this discussion on the list.
+> > repeat what I said there and let's continue this discussion on the lis=
+t.
 > >=20
 > > I see nothing obviously wrong with what you're doing, given the
 > > information above. To further debug this, would you be able to send a
 > > log of the serial output when the GRUB envvar debug is set to "all"
-> > while running the cryptomount command? If so, please send compressed in
+> > while running the cryptomount command? If so, please send compressed i=
+n
 > > a reply to this email on the list.
 > >=20
-> > If you can't because of hardware issues, would you be able to replicate
-> > this in QEMU and grab the serial output from there? If you can boot the
+> > If you can't because of hardware issues, would you be able to replicat=
+e
+> > this in QEMU and grab the serial output from there? If you can boot th=
+e
 > > system via other means, you should be able to use the raw disks (the
 > > one with the LUKS volume and the other with the filesystem containing
 > > the header file).
@@ -228,4 +248,222 @@ like a bug.
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+------=_NextPart_001_62e8662d_2739_49f69f5
+Content-Type: text/html;
+ charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><div>Debian 11.4 for all the testing.</div><div>as i said, i=
+ execute shell during installation, then simply enter the commands I wrote =
+earlier:</div><div><br></div><div>cryptsetup luksFormat --type luks2 -q -h =
+sha512 -s 512 --pbkdf pbkdf2 --header /root/header.bin --luks2-metadata-siz=
+e=3D16k --luks2-keyslots-size=3D512k /dev/sda2</div><div>cryptsetup luksOpe=
+n --header /root/header.bin /dev/sda2 sda2crypt</div><div>pvcreate /dev/map=
+per/sda2crypt</div><div>vgcreate testvg /dev/mapper/sda2crypt</div><div>lvc=
+reate -L 2G -n root testvg</div><div><br></div><div>- continue install debi=
+an 11.4</div><div>- chroot into system</div><div>- copy header</div><div>- =
+populate crypttab etc.</div><div><br></div><div>this whole process works 10=
+0% fine with grub 2.04 and luks1 as i said before...</div><div><br></div><b=
+r><br><blockquote type=3D"cite" style=3D"margin:0 0 0 0.5em;border-left:1px=
+ #00f solid;padding-left:1em;">Van: Glenn Washburn &lt;development@efficien=
+tek.com&gt;<br>
+Aan: brutser--- via Grub-devel &lt;grub-devel@gnu.org&gt;<br>
+Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
+Datum: 02/08/2022 01:24:47 Europe/Paris<br>
+Cc: brutser@perso.be;<br>
+=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;<br>
+=C2=A0=C2=A0=C2=A0ps@pks.im<br>
+<br>
+On Tue,  2 Aug 2022 00:21:09 +0200 (CEST)<br>
+brutser--- via Grub-devel &lt;grub-devel@gnu.org&gt; wrote:<br>
+<br>
+&gt; Glenn,<br>
+&gt; <br>
+&gt; <br>
+&gt; <br>
+&gt; Still resorted to screenshots for the debug (with the added dprintf):=
+<br>
+&gt; <br>
+&gt; <br>
+&gt; <br>
+&gt; <a href=3D"https://imgur.com/a/YkVMdBe" rel=3D"noreferrer noopener">h=
+ttps://imgur.com/a/YkVMdBe</a><br>
+<br>
+Ok, that confirms that the luks2 module is loaded and that the scan is<br>=
+
+happening. Based on the output I think luks2_read_header must be<br>
+failing. That means that either disk reads are failing, which doesn't<br>
+seem like the case, the disk read hook is failing or the LUKS2 magic<br>
+bytes are not what they should be.<br>
+<br>
+Have you verified that after creating the volume and header file that<br>
+cryptsetup/dm can open the volume successfully?<br>
+<br>
+What architecture and endianness is the machine you're running<br>
+cryptsetup on and what is it for the one GRUB is running on?<br>
+<br>
+To test the read hook, add 'grub_dprintf(&quot;luks2&quot;, &quot;read hoo=
+k<br>
+successed&quot;);' just before the last return statement in the function<b=
+r>
+cryptodisk_read_hook in grub-core/disk/cryptodisk.c.<br>
+<br>
+Glenn<br>
+<br>
+&gt; <br>
+&gt; <br>
+&gt; <br>
+&gt; Van: Glenn Washburn &lt;development@efficientek.com&gt;<br>
+&gt; Aan: brutser--- via Grub-devel &lt;grub-devel@gnu.org&gt;<br>
+&gt; Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
+&gt; Datum: 01/08/2022 22:50:27 Europe/Paris<br>
+&gt; Cc: brutser@perso.be;<br>
+&gt; =C2=A0=C2=A0=C2=A0dkiper@net-space.pl;<br>
+&gt; =C2=A0=C2=A0=C2=A0ps@pks.im<br>
+&gt; <br>
+&gt; On Sat, 30 Jul 2022 11:54:32 +0200 (CEST)<br>
+&gt; brutser--- via Grub-devel &lt;grub-devel@gnu.org&gt; wrote:<br>
+&gt; <br>
+&gt; &gt; Glenn,<br>
+&gt; &gt; <br>
+&gt; &gt; <br>
+&gt; &gt; <br>
+&gt; &gt; As I had no idea how to get the debug logs from qemu, I made scr=
+eenshots, find them attached. As this is probably something I am doing wron=
+g, I hope it shows from the logs.<br>
+&gt; &gt; <br>
+&gt; &gt; <a href=3D"https://imgur.com/a/rAlfZ77" rel=3D"noreferrer noopen=
+er">https://imgur.com/a/rAlfZ77</a><br>
+&gt; <br>
+&gt; Getting the output to go to serial depends on the target. For i386<br=
+>
+&gt; using seabios, use &quot;-fw_cfg name=3Detc/sercon-port,string=3D0 -s=
+erial<br>
+&gt; stdio&quot;.<br>
+&gt; <br>
+&gt; Unfortunately, I'm now seeing that there are no debug log messages<br=
+>
+&gt; in the luks2 module that would be shown in this case. How about putti=
+ng<br>
+&gt; the line 'grub_dprintf(&quot;entering luks_scan&quot;);' at the start=
+ of the<br>
+&gt; function luks2_scan in grub-core/disk/luks2.c and then recompiling an=
+d<br>
+&gt; getting the output?<br>
+&gt; <br>
+&gt; Glenn<br>
+&gt; <br>
+&gt; <br>
+&gt; &gt; <br>
+&gt; &gt; Van: Glenn Washburn &lt;development@efficientek.com&gt;<br>
+&gt; &gt; Aan: brutser@perso.be<br>
+&gt; &gt; Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
+&gt; &gt; Datum: 29/07/2022 21:27:48 Europe/Paris<br>
+&gt; &gt; Cc: grub-devel@gnu.org;<br>
+&gt; &gt; =C2=A0=C2=A0=C2=A0dkiper@net-space.pl;<br>
+&gt; &gt; =C2=A0=C2=A0=C2=A0ps@pks.im<br>
+&gt; &gt; <br>
+&gt; &gt; On Fri, 29 Jul 2022 20:56:18 +0200 (CEST)<br>
+&gt; &gt; brutser@perso.be wrote:<br>
+&gt; &gt; <br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; testing detached header failed:<br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; 1. built grub payload with following modules: ahci usb_keyb=
+oard part_msdos part_gpt at_keyboard cbfs cryptodisk luks2 lvm gcry_rijndae=
+l gcry_sha1 gcry_sha256 gcry_sha512<br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; 2. encrypt a partition: cryptsetup luksFormat --type luks2 =
+-q -h sha512 -s 512 --pbkdf pbkdf2 --header /path/to/header --luks2-metadat=
+a-size=3D16k --luks2-keyslots-size=3D512k /dev/sda1<br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; (where --luks2-metadata-size=3D16k --luks2-keyslots-size=3D=
+512k is optional, this is just to minimize header size, but I also tested w=
+ithout).<br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; 3. from the grub cmd, i try to decrypt this partition using=
+: cryptomount -H /path/to/header (ahci0,msdos1)<br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; 4. I also tried luks1 encryption with detached header.<br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; whatever I try, I always get the same error:<br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; &quot;no cryptodisk module can handle this device&quot;<br>=
+
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; <br>
+&gt; &gt; &gt; Is this feature not 100% implemented yet, I saw people alre=
+ady verifying the patches and would expect this to be working, so if yes, t=
+his seems like a bug.<br>
+&gt; &gt; <br>
+&gt; &gt; This feature should be working in all cases, and if not there ma=
+y be a<br>
+&gt; &gt; bug. I responded to your off-list email before seeing this one. =
+I'll<br>
+&gt; &gt; repeat what I said there and let's continue this discussion on t=
+he list.<br>
+&gt; &gt; <br>
+&gt; &gt; I see nothing obviously wrong with what you're doing, given the<=
+br>
+&gt; &gt; information above. To further debug this, would you be able to s=
+end a<br>
+&gt; &gt; log of the serial output when the GRUB envvar debug is set to &q=
+uot;all&quot;<br>
+&gt; &gt; while running the cryptomount command? If so, please send compre=
+ssed in<br>
+&gt; &gt; a reply to this email on the list.<br>
+&gt; &gt; <br>
+&gt; &gt; If you can't because of hardware issues, would you be able to re=
+plicate<br>
+&gt; &gt; this in QEMU and grab the serial output from there? If you can b=
+oot the<br>
+&gt; &gt; system via other means, you should be able to use the raw disks =
+(the<br>
+&gt; &gt; one with the LUKS volume and the other with the filesystem conta=
+ining<br>
+&gt; &gt; the header file).<br>
+&gt; &gt; <br>
+&gt; &gt; Glenn<br>
+&gt; &gt; <br>
+&gt; &gt; <br>
+&gt; &gt; _______________________________________________<br>
+&gt; &gt; Grub-devel mailing list<br>
+&gt; &gt; Grub-devel@gnu.org<br>
+&gt; &gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" re=
+l=3D"noreferrer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel=
+</a><br>
+&gt; &gt; <br>
+&gt; <br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; Grub-devel@gnu.org<br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"=
+noreferrer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><=
+br>
+&gt; <br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+Grub-devel@gnu.org<br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"noref=
+errer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br></=
+blockquote>
+
+------=_NextPart_001_62e8662d_2739_49f69f5--
+
+
 
