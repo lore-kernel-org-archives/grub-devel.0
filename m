@@ -1,29 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oIf8u-0005Vq-MB
-	for mharc-grub-devel@gnu.org; Mon, 01 Aug 2022 19:48:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53112)
+	id 1oIfkh-0001By-FR
+	for mharc-grub-devel@gnu.org; Mon, 01 Aug 2022 20:27:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59732)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oIf8o-0005Vg-MR
- for grub-devel@gnu.org; Mon, 01 Aug 2022 19:48:06 -0400
-Received: from msg-1.mailo.com ([213.182.54.11]:47724)
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oIfka-0001BC-Ha
+ for grub-devel@gnu.org; Mon, 01 Aug 2022 20:27:08 -0400
+Received: from msg-1.mailo.com ([213.182.54.11]:48278)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oIf8k-0004ee-Qs
- for grub-devel@gnu.org; Mon, 01 Aug 2022 19:48:06 -0400
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oIfkV-0002ay-RI
+ for grub-devel@gnu.org; Mon, 01 Aug 2022 20:27:08 -0400
 Received: by www.mailo.com with http webmail; Tue,  2 Aug 2022
- 01:47:57 +0200 (CEST)
-X-EA-Auth: h+Fjs1vTu9dJyfO32qO+3nOEaRd7QCwjJJZHR8vPtw/HFl6qK8mWxEY2AlsB7gzXzJkflK800tab6hpqfbKT9341kWDUZKLc
+ 02:26:58 +0200 (CEST)
+X-EA-Auth: JMyXc9cCPpVqZbdJwJ/NZqTGypfuhwbwQlHcY97XAGW2ehih++9SQukH/coArlsFl0XIJ0UYRTBDdFag2Oyb/yNLAAidS6IR
 From: brutser@perso.be
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
  ps@pks.im
-Date: Tue,  2 Aug 2022 01:47:57 +0200 (CEST)
+Date: Tue,  2 Aug 2022 02:26:58 +0200 (CEST)
 Subject: Re: [PATCH v3 0/3] Cryptomount detached headers
 X-Priority: 3
 MIME-Version: 1.0
 X-Mailer: COMS/EA22.05/r20220615
-Message-ID: <ea-mime-62e8662d-2739-19d4e0ef@www.mailo.com>
+Message-ID: <ea-mime-62e86f52-2aab-7025582c@www.mailo.com>
+In-Reply-To: <ea-mime-62e8662d-2739-19d4e0ef@www.mailo.com>
 Content-Type: multipart/alternative;
- boundary="----=_NextPart_001_62e8662d_2739_49f69f5"
+ boundary="----=_NextPart_001_62e86f52_2aab_361e0fb4"
 Received-SPF: pass client-ip=213.182.54.11; envelope-from=brutser@perso.be;
  helo=msg-1.mailo.com
 X-Spam_score_int: -18
@@ -44,12 +45,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Aug 2022 23:48:06 -0000
+X-List-Received-Date: Tue, 02 Aug 2022 00:27:08 -0000
 
-------=_NextPart_001_62e8662d_2739_49f69f5
+------=_NextPart_001_62e86f52_2aab_361e0fb4
 Content-Type: text/plain;
  charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+
+
+
+Glenn,
+
+
+
+But my testing is very limited, i only create grub payload for coreboot an=
+d then i create the encrypted sda2 from the debian expert installer etc.
+
+If you got suggestions with this setup, how i can do another way of testin=
+g, let me know and I will do it.
+
+
+
+
+
+Van: brutser--- via Grub-devel <grub-devel@gnu.org>
+Aan: grub-devel@gnu.org
+Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers
+Datum: 02/08/2022 01:47:57 Europe/Paris
+Cc: brutser@perso.be;
+=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;
+=C2=A0=C2=A0=C2=A0ps@pks.im
 
 
 
@@ -253,27 +278,45 @@ _______________________________________________
 Grub-devel mailing list
 Grub-devel@gnu.org
 https://lists.gnu.org/mailman/listinfo/grub-devel
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
-------=_NextPart_001_62e8662d_2739_49f69f5
+------=_NextPart_001_62e86f52_2aab_361e0fb4
 Content-Type: text/html;
  charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div><br></div><div>Debian 11.4 for all the testing.</div><div>as i said, i=
- execute shell during installation, then simply enter the commands I wrote =
-earlier:</div><div><br></div><div>cryptsetup luksFormat --type luks2 -q -h =
-sha512 -s 512 --pbkdf pbkdf2 --header /root/header.bin --luks2-metadata-siz=
-e=3D16k --luks2-keyslots-size=3D512k /dev/sda2</div><div>cryptsetup luksOpe=
-n --header /root/header.bin /dev/sda2 sda2crypt</div><div>pvcreate /dev/map=
-per/sda2crypt</div><div>vgcreate testvg /dev/mapper/sda2crypt</div><div>lvc=
-reate -L 2G -n root testvg</div><div><br></div><div>- continue install debi=
-an 11.4</div><div>- chroot into system</div><div>- copy header</div><div>- =
-populate crypttab etc.</div><div><br></div><div>this whole process works 10=
-0% fine with grub 2.04 and luks1 as i said before...</div><div><br></div><b=
-r><br><blockquote type=3D"cite" style=3D"margin:0 0 0 0.5em;border-left:1px=
- #00f solid;padding-left:1em;">Van: Glenn Washburn &lt;development@efficien=
-tek.com&gt;<br>
+<div><br></div><div>Glenn,</div><div><br></div><div>But my testing is very =
+limited, i only create grub payload for coreboot and then i create the encr=
+ypted sda2 from the debian expert installer etc.</div><div>If you got sugge=
+stions with this setup, how i can do another way of testing, let me know an=
+d I will do it.<br></div><div><br></div><br><br><blockquote type=3D"cite" s=
+tyle=3D"margin:0 0 0 0.5em;border-left:1px #00f solid;padding-left:1em;">Va=
+n: brutser--- via Grub-devel &lt;grub-devel@gnu.org&gt;<br>
+Aan: grub-devel@gnu.org<br>
+Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
+Datum: 02/08/2022 01:47:57 Europe/Paris<br>
+Cc: brutser@perso.be;<br>
+=C2=A0=C2=A0=C2=A0dkiper@net-space.pl;<br>
+=C2=A0=C2=A0=C2=A0ps@pks.im<br>
+<br>
+<div><br></div><div>Debian 11.4 for all the testing.</div><div>as i said, =
+i execute shell during installation, then simply enter the commands I wrote=
+ earlier:</div><div><br></div><div>cryptsetup luksFormat --type luks2 -q -h=
+ sha512 -s 512 --pbkdf pbkdf2 --header /root/header.bin --luks2-metadata-si=
+ze=3D16k --luks2-keyslots-size=3D512k /dev/sda2</div><div>cryptsetup luksOp=
+en --header /root/header.bin /dev/sda2 sda2crypt</div><div>pvcreate /dev/ma=
+pper/sda2crypt</div><div>vgcreate testvg /dev/mapper/sda2crypt</div><div>lv=
+create -L 2G -n root testvg</div><div><br></div><div>- continue install deb=
+ian 11.4</div><div>- chroot into system</div><div>- copy header</div><div>-=
+ populate crypttab etc.</div><div><br></div><div>this whole process works 1=
+00% fine with grub 2.04 and luks1 as i said before...</div><div><br></div><=
+br><br><blockquote type=3D"cite" style=3D"margin:0 0 0 0.5em;border-left:1p=
+x #00f solid;padding-left:1em;">Van: Glenn Washburn &lt;development@efficie=
+ntek.com&gt;<br>
 Aan: brutser--- via Grub-devel &lt;grub-devel@gnu.org&gt;<br>
 Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
 Datum: 02/08/2022 01:24:47 Europe/Paris<br>
@@ -463,7 +506,14 @@ Grub-devel@gnu.org<br>
 errer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br></=
 blockquote>
 
-------=_NextPart_001_62e8662d_2739_49f69f5--
+_______________________________________________<br>
+Grub-devel mailing list<br>
+Grub-devel@gnu.org<br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"noref=
+errer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br></=
+blockquote>
+
+------=_NextPart_001_62e86f52_2aab_361e0fb4--
 
 
 
