@@ -1,70 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oIwSW-0004a6-7V
-	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2022 14:17:36 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34178)
+	id 1oIwyA-0006VE-1a
+	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2022 14:50:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41172)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oIwSU-0004Zu-4n
- for grub-devel@gnu.org; Tue, 02 Aug 2022 14:17:34 -0400
-Received: from mail-qk1-x72b.google.com ([2607:f8b0:4864:20::72b]:35809)
+ id 1oIwy8-0006V5-Ei
+ for grub-devel@gnu.org; Tue, 02 Aug 2022 14:50:16 -0400
+Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732]:45770)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oIwSS-0000sY-68
- for grub-devel@gnu.org; Tue, 02 Aug 2022 14:17:33 -0400
-Received: by mail-qk1-x72b.google.com with SMTP id e12so8654780qkl.2
- for <grub-devel@gnu.org>; Tue, 02 Aug 2022 11:17:31 -0700 (PDT)
+ id 1oIwy6-0003AU-0j
+ for grub-devel@gnu.org; Tue, 02 Aug 2022 14:50:16 -0400
+Received: by mail-qk1-x732.google.com with SMTP id m16so11286855qka.12
+ for <grub-devel@gnu.org>; Tue, 02 Aug 2022 11:50:12 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=oFlYm+aHPB9Xaj/oqqFA5GYPS4APkpFFIf5zriDNCUk=;
- b=bQy7uhU2CzCO//t4CpilYJsXRqdGr9l6E5NJBYyqDQoKfY3zMpKbPyKpEo2THukr42
- JkYqJNZSUWlobp6cIMZsPEvHjmhk70Dv41dWXxzcfA0UZreoggKT71xeOLTabHZdIasq
- N/fhfdN+JWw3B7HXlwmgzMY70/o/NLZqgEAdkCIT2bSQNdbnAly/x+27tvPVufNQDbZI
- usBm7sqHY0poUqxfiaquZT6EXZwy5/7ykVitvBFeNWigQbX9V5jX6uSW/KPKAgFK5Gnv
- Qjwa8rDsOkaaYih4ev97uSQSZ0P8FazWvX7glYFzXokKji1quj/wBP60vMheNLJVHvyt
- 0MDg==
+ bh=PRi1O4/NJ5CpqQYq6eOOEQXAu/oRzweiRO0fMk4SWc0=;
+ b=n8XFAbIZIIhV6TvHCO0s2bx9vysBOfrNOkGOWUudVuZcUGXqz4pkNNLfH5O03IQCSY
+ rwlWm9q6LoBrQPZum+9mBgT2rCsiMm11kDx7pHS1mOsbh7ncTr8boKLIfoZST/oJaau4
+ VXb9nE45fsOejpijvr9d3dtMyZf/0cgXht2ro3SZ1FNKGLFOHAriUk2hkK9YfE3QHOiK
+ TYZJDmMGPRRrlqs+YmgfcSTa158Qjf0KlcZgt9/fMf2j0gJXT+9IkE/Tuf5TOyIG6s8g
+ A5KzZu5TehhglopoOUGyWBG3U52r6RU7rjCDnkZyNH1Bsu5lOl+bCt6r4RD8di0Ir3q4
+ /McA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
  :from:to:cc;
- bh=oFlYm+aHPB9Xaj/oqqFA5GYPS4APkpFFIf5zriDNCUk=;
- b=z1A06WnrcdEUUH6F7jljZGvNMv00o0E/miGk/Kn5qDGqeRsnDrGLxfCkLNEYRc3GVY
- FNVfDDVAhXk8Bh4OL8B1TIYNwv6UN0eNUt9P2Fuo6hvqm0tXh6u7eTbpZZdzzbOEGLnX
- IjY9or8XKdrC3rwAji/s4iUQa9rqnf2fjf6MdPkEcQri7wIKRMJKRMuYk7rxfIGVcavK
- Y3DujBdj6c38GhUlVi2j+lQTRXiFQOX+uTsvee2nnlsNMzKZYzeEpv2YzY3PdO7aZnbl
- Do8NOdwo9ZEwjXmFEER8/6OynK+I4m5oSyc0PSzldQcB+bwQCP2d9X2Ss4Ssk9X/wOOb
- QVYA==
-X-Gm-Message-State: AJIora/zSodBx1UNYzfAmectnPgIXu3c4960cibCSxmzGlHl4IhkVeel
- oCZfb6SiTDypFF2vcIv8+unmOw==
-X-Google-Smtp-Source: AGRyM1sQP13VD9ovC/kQ0P3QkKTR1iq0FkLNmIq8MwPX3dm1M9ZfLKxD7LvfbpYNRhYkxYimtLSspQ==
-X-Received: by 2002:a05:620a:8018:b0:6b6:5df:977 with SMTP id
- ee24-20020a05620a801800b006b605df0977mr16040937qkb.320.1659464250790; 
- Tue, 02 Aug 2022 11:17:30 -0700 (PDT)
+ bh=PRi1O4/NJ5CpqQYq6eOOEQXAu/oRzweiRO0fMk4SWc0=;
+ b=K+EBf/JguhGTxCHnyMGHwyfvGBH1f4iutZcYdZrzzn/MKp48yvwPpOl4Tha442s7VN
+ xWeIEbXuCFBr9yj529u5gKKD9LPnwTjhEulrb7MDkEHfVbwH+tvF+3I9+z0RD1k9xW80
+ nxQNTpcFiduhFv59lrrIuUFVuVcukNTeUi80Otf5Gdo3jJ0XBE9jcJoOjFX5EPF0Td8I
+ YaU+BNXO3yY02JOzs7awdgJLAd0pxcGkjBXxj3pk16CNjsuOPx8ypML9Gk+SMuyZQbsA
+ +WrQ4yWHpdF/PX+lPHlmkLqkzSi/MXP6oioybYdNVnY4CSPGIztKZfNCNUvw0VfhEBqi
+ Z0VA==
+X-Gm-Message-State: AJIora+yr8/hEYsWyPmh97xmCRqbZHWHNXXX2i9wt36BMnRqYcn74Cdn
+ tiRgBfBWKMFutF47kMQqNql+pA==
+X-Google-Smtp-Source: AGRyM1sM768IFd8/KaVbgyFTEdsIQXZe3BLWhrBYfpqH4I0+8HYeCgUhx78sLazHVv3dJ69uvmCHpw==
+X-Received: by 2002:a05:620a:31a7:b0:6b6:18f3:7a15 with SMTP id
+ bi39-20020a05620a31a700b006b618f37a15mr16071643qkb.374.1659466212108; 
+ Tue, 02 Aug 2022 11:50:12 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([185.220.103.12])
  by smtp.gmail.com with ESMTPSA id
- j10-20020a05620a410a00b006a65c58db99sm10685760qko.64.2022.08.02.11.17.29
+ h4-20020a05620a244400b006b58d8f6181sm11406476qkn.72.2022.08.02.11.50.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 02 Aug 2022 11:17:30 -0700 (PDT)
-Date: Tue, 2 Aug 2022 13:17:25 -0500
+ Tue, 02 Aug 2022 11:50:11 -0700 (PDT)
+Date: Tue, 2 Aug 2022 13:50:06 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v4 2/2] cryptodisk: Allows UUIDs to be compared in a
- dash-insensitive manner
-Message-ID: <20220802131725.1d5acc06@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220802161744.jixqhfqulxax7pso@tomti.i.net-space.pl>
-References: <cover.1658475502.git.development@efficientek.com>
- <6a659219877d8cd96e75401a6c90e2538b541f9a.1658475502.git.development@efficientek.com>
- <20220802161744.jixqhfqulxax7pso@tomti.i.net-space.pl>
+To: Xiaotian Wu <wuxiaotian@loongson.cn>
+Cc: grub-devel@gnu.org, git@xen0n.name, daniel.kiper@oracle.com
+Subject: Re: [PATCH v6 10/10] tests: add support for LoongArch
+Message-ID: <20220802135006.1053702d@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220802071336.10910-11-wuxiaotian@loongson.cn>
+References: <20220802071336.10910-1-wuxiaotian@loongson.cn>
+ <20220802071336.10910-11-wuxiaotian@loongson.cn>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72b;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x732.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -83,98 +81,146 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Aug 2022 18:17:34 -0000
+X-List-Received-Date: Tue, 02 Aug 2022 18:50:16 -0000
 
-On Tue, 2 Aug 2022 18:17:44 +0200
-Daniel Kiper <dkiper@net-space.pl> wrote:
+On Tue,  2 Aug 2022 15:13:37 +0800
+Xiaotian Wu <wuxiaotian@loongson.cn> wrote:
 
-> On Fri, Jul 22, 2022 at 02:43:14AM -0500, Glenn Washburn wrote:
-> > A user can now specify UUID strings with dashes, instead of having to remove
-> > dashes. This is backwards-compatability preserving and also fixes a source
-> > of user confusion over the inconsistency with how UUIDs are specified
-> > between file system UUIDs and cryptomount UUIDs. Since cryptsetup, the
-> > reference implementation for LUKS, displays and generates UUIDs with dashes
-> > there has been additional confusion when using the UUID strings from
-> > cryptsetup as exact input into GRUB does not find the expected cryptodisk.
+> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+> ---
+>  tests/ahci_test.in       |  2 +-
+>  tests/ehci_test.in       |  2 +-
+>  tests/ohci_test.in       |  2 +-
+>  tests/pata_test.in       |  2 +-
+>  tests/uhci_test.in       |  2 +-
+>  tests/util/grub-shell.in | 14 ++++++++++++++
+>  6 files changed, 19 insertions(+), 5 deletions(-)
 > 
-> I expect the confusion comes from differences between older and newer
-> cryptsetup implementations. AIUI older versions used UUIDs without
-> dashes, and this is what GRUB expects today, but newer ones use UUIDs
-> with dashes. Right? If it is true it took me some time to get it from
-> the text above. So, I think it should be improved a bit to make it more
-> clear...
+> diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+> index 6d2e61d4e..70646a24e 100644
+> --- a/tests/ahci_test.in
+> +++ b/tests/ahci_test.in
+> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>      mips*-arc | mips*-qemu_mips)
+>  	exit 77;;
+>      # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>  	exit 77;;
+>  esac
+>  
+> diff --git a/tests/ehci_test.in b/tests/ehci_test.in
+> index df671b4b6..bf823a5de 100644
+> --- a/tests/ehci_test.in
+> +++ b/tests/ehci_test.in
+> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>      mips*-arc | mips*-qemu_mips)
+>  	exit 77;;
+>      # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>  	exit 77;;
+>  esac
+>  
+> diff --git a/tests/ohci_test.in b/tests/ohci_test.in
+> index 741ad881f..a40d3bc0a 100644
+> --- a/tests/ohci_test.in
+> +++ b/tests/ohci_test.in
+> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>      mips*-arc | mips*-qemu_mips)
+>  	exit 77;;
+>      # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>  	exit 77;;
+>  esac
+>  
+> diff --git a/tests/pata_test.in b/tests/pata_test.in
+> index 31144a8fd..4d0e7d573 100644
+> --- a/tests/pata_test.in
+> +++ b/tests/pata_test.in
+> @@ -33,7 +33,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>      i386-efi)
+>  	exit 77;;
+>      # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>  	exit 77;;
+>      i386-ieee1275)
+>  	disk=hdb
+> diff --git a/tests/uhci_test.in b/tests/uhci_test.in
+> index 5aa5eb726..de199a281 100644
+> --- a/tests/uhci_test.in
+> +++ b/tests/uhci_test.in
+> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>      mips*-arc | mips*-qemu_mips)
+>  	exit 77;;
+>      # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>  	exit 77;;
+>  esac
+>  
+> diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+> index 4828afb7c..e0cfe6f01 100644
+> --- a/tests/util/grub-shell.in
+> +++ b/tests/util/grub-shell.in
+> @@ -194,6 +194,16 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>  	disk="device virtio-blk-device,drive=hd1 -drive if=none,id=hd1,file="
+>  	serial_port=efi0
+>  	;;
+> +    loongarch64-efi)
+> +	qemu=qemu-system-loongarch64
+> +	boot=hd
+> +	console=console
+> +	trim=1
+> +	qemuopts="-machine virt -cpu la464 -smp 2 -nographic -L ${srcdir} \
+> +		  -bios /usr/share/qemu/edk2-loongarch64-code.fd $qemuopts"
 
-This may be true, I honestly don't know nor recall that being old
-behavior of cryptsetup. Do you want me to assume that it is true, and
-to modify the commit message accordingly? I could hedge and add a
-sentence here like: "It is possible that very old versions of
-cryptsetup displayed the UUID without dashes, accounting for the LUKS
-handling of UUIDs without dashes".
+The firmware should not be specified with an absolute path because that
+effectively disables searching for the firmware and make the -L option
+useless. So I believe it should just be "-bios edk2-loongarch64-code.fd".
 
-> 
-> > A new function grub_uuidcasecmp is added that is general enough to be used
-> > other places where UUIDs are being compared.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/disk/cryptodisk.c |  4 ++--
-> >  grub-core/disk/geli.c       |  2 +-
-> >  grub-core/disk/luks.c       | 21 ++++-----------------
-> >  grub-core/disk/luks2.c      | 15 ++++-----------
-> >  include/grub/misc.h         | 27 +++++++++++++++++++++++++++
-> >  5 files changed, 38 insertions(+), 31 deletions(-)
-> 
-> [...]
-> 
-> > diff --git a/include/grub/misc.h b/include/grub/misc.h
-> > index 776dbf8af..39957ecf9 100644
-> > --- a/include/grub/misc.h
-> > +++ b/include/grub/misc.h
-> > @@ -243,6 +243,33 @@ grub_strncasecmp (const char *s1, const char *s2, grub_size_t n)
-> >      - (int) grub_tolower ((grub_uint8_t) *s2);
-> >  }
-> >
-> > +/* Do a case insensitive compare of two UUID strings by ignoring all dashes */
-> > +static inline int
-> > +grub_uuidcasecmp (const char *uuid1, const char *uuid2, grub_size_t n)
-> > +{
-> > +  if (n == 0)
-> > +    return 0;
-> > +
-> > +  while (*s1 && *s2 && --n)
-> > +    {
-> > +      /* Skip forward to non-dash on both UUIDs. */
-> > +      while ('-' == *s1)
-> > +        ++s1;
-> > +
-> > +      while ('-' == *s2)
-> > +        ++s2;
-> > +
-> > +      if (grub_tolower (*s1) != grub_tolower (*s2))
-> 
-> I think you took this code from grub_strncasecmp(). It is missing grub_uint8_t
-> casts here too. However, if you take a look at grub_strcasecmp(), a few lines
-> above, you can see casts in similar place. It is really confusing. I thing the
-> casts has been added to drop sign. If I am right then grub_strncasecmp() and
-> grub_uuidcasecmp() both should be fixed.
+> +	disk="device virtio-blk-pci,drive=hd1 -drive if=none,id=hd1,file="
 
-Yes, this part was just copied. So I'll add the casts here and to
-grub_strcasecmp(). Should I add the changes to grub_strcasecmp() in
-this patch and add a note in the commit message of the change?
+I realize now that I was confused by the hd1 here. This is just an identifier
+and has no other meaning. In fact, this disk gets set as the first disk
+in QEMU. Looking at the code again, the extra disk handling code really needs
+to be updated and reworked. I think this line is fine for now.
 
-> 
-> > +	break;
-> > +
-> > +      s1++;
-> > +      s2++;
-> > +    }
-> > +
-> > +  return (int) grub_tolower ((grub_uint8_t) *s1)
-> > +    - (int) grub_tolower ((grub_uint8_t) *s2);
-> 
-> ... and these casts suggests again something is wrong above too...
-> 
-> Daniel
+> +	serial_port=
+> +	;;
+>      *)
+>  	boot=hd
+>  	qemu=qemu-system-i386
+> @@ -395,6 +405,8 @@ fi
+>  if [ x$boot = xhd ]; then
+>      if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
+>  	device="device virtio-blk-device,drive=hd0 -drive if=none,id=hd0,file="
+> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
+> +	device="device virtio-blk-pci,drive=hd0 -drive if=none,id=hd0,file="
+
+The hd0 here is also misleading, as it will get set as the last of a series
+of disks, which in the case of the partmap_test will the the second disk.
+I know this is essentially copied from the if block above it, but instead
+of using hd0, how about using "grubdev", which seems a more accurate name.
+
+Also, I'm wondering why use "virtio-blk-pci" instead of "virtio-blk-device"
+as ARM does above? I this just the more preferred way to do this with QEMU
+now, or is there an important functional difference?
 
 Glenn
+
+>      elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = mips-arc ]; then
+>  	device="hdb "
+>      else
+> @@ -405,6 +417,8 @@ fi
+>  if [ x$boot = xcd ]; then
+>      if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
+>  	device="device virtio-blk-device,drive=cd0 -drive if=none,id=cd0,media=cdrom,file="
+> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
+> +	device="device virtio-blk-pci,drive=cd0 -drive if=none,id=cd0,media=cdrom,file="
+>      elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = powerpc-ieee1275 ] && [ x$pseries != xy ] ; then
+>  	device="-drive if=ide,media=cdrom,file="
+>      else
 
