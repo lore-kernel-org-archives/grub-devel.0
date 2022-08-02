@@ -1,49 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oIk0Q-0005xc-2d
-	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2022 00:59:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52134)
+	id 1oIm74-00058K-EX
+	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2022 03:14:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50104)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1oIk0N-0005x6-Cl
- for grub-devel@gnu.org; Tue, 02 Aug 2022 00:59:43 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:35282 helo=loongson.cn)
+ id 1oIm6u-00055V-LD
+ for grub-devel@gnu.org; Tue, 02 Aug 2022 03:14:37 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:53312 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1oIk0K-0004Gs-EP
- for grub-devel@gnu.org; Tue, 02 Aug 2022 00:59:43 -0400
-Received: from [10.40.24.75] (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9DxIM82r+hiahcBAA--.6258S3;
- Tue, 02 Aug 2022 12:59:35 +0800 (CST)
-Subject: Re: [PATCH v5 9/9] tests: add support for LoongArch
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Glenn Washburn <development@efficientek.com>
-Cc: git@xen0n.name, daniel.kiper@oracle.com
-References: <20220729071201.26223-1-wuxiaotian@loongson.cn>
- <20220729071201.26223-10-wuxiaotian@loongson.cn>
- <20220801173301.569e35c3@crass-HP-ZBook-15-G2>
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oIm6q-0001iJ-OD
+ for grub-devel@gnu.org; Tue, 02 Aug 2022 03:14:36 -0400
+Received: from localhost.localdomain (unknown [192.168.200.1])
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9BxoM_AzuhidDkBAA--.6711S8;
+ Tue, 02 Aug 2022 15:14:21 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
-Message-ID: <92ec08d6-cd01-510b-52bc-4339cc155ab9@loongson.cn>
-Date: Tue, 2 Aug 2022 12:59:34 +0800
-User-Agent: Mozilla/5.0 (X11; Linux mips64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+To: grub-devel@gnu.org
+Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
+ Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
+Subject: [PATCH v6 06/10] LoongArch: Add awareness for LoongArch relocations
+Date: Tue,  2 Aug 2022 15:13:33 +0800
+Message-Id: <20220802071336.10910-7-wuxiaotian@loongson.cn>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20220802071336.10910-1-wuxiaotian@loongson.cn>
+References: <20220802071336.10910-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
-In-Reply-To: <20220801173301.569e35c3@crass-HP-ZBook-15-G2>
-Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Language: en-US
-X-CM-TRANSID: AQAAf9DxIM82r+hiahcBAA--.6258S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxtrW5ZrWDZFy7ZF4xuFy8Krg_yoWxtry7pa
- y7Xa4FkF4xGr17C3WIg3WUJr4fCw10vryfCryaqw1Fka95C3sIqF1ftFn8CF13X3sxW3WI
- vr18Kr9YqFsxZw7anT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAGCF3QvP9kygABsu
+X-CM-TRANSID: AQAAf9BxoM_AzuhidDkBAA--.6711S8
+X-Coremail-Antispam: 1UD129KBjvAXoWfXF1kJFyxuF1UXFy7XrWDJwb_yoW8uryDWo
+ WFvFyxuw4fKwn0yw48Kr9YqF97tFy0kFyfZw43Zw4DKF48Ww15CFy5Ar1a9ayxAFyDA3yk
+ Ga4jkrW8KrZ7tr95n29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+ AaLaJ3UjIYCTnIWjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUUUUUUUUU=
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAGCF3QvP9pxwABsu
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -56,180 +50,647 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Aug 2022 04:59:44 -0000
+X-List-Received-Date: Tue, 02 Aug 2022 07:14:37 -0000
 
+Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
+---
+ grub-core/kern/dl.c                    |   9 +-
+ grub-core/kern/loongarch64/dl.c        | 102 +++++++++++++
+ grub-core/kern/loongarch64/dl_helper.c | 202 +++++++++++++++++++++++++
+ include/grub/dl.h                      |   1 +
+ include/grub/loongarch64/reloc.h       | 107 +++++++++++++
+ util/grub-mkimagexx.c                  |  79 ++++++++++
+ util/grub-module-verifier.c            |  26 ++++
+ 7 files changed, 523 insertions(+), 3 deletions(-)
+ create mode 100644 grub-core/kern/loongarch64/dl.c
+ create mode 100644 grub-core/kern/loongarch64/dl_helper.c
+ create mode 100644 include/grub/loongarch64/reloc.h
 
-在 2022/8/2 上午6:33, Glenn Washburn 写道:
-> On Fri, 29 Jul 2022 15:12:01 +0800
-> Xiaotian Wu <wuxiaotian@loongson.cn> wrote:
->
->> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
->> ---
->>   tests/ahci_test.in       |  2 +-
->>   tests/ehci_test.in       |  2 +-
->>   tests/ohci_test.in       |  2 +-
->>   tests/partmap_test.in    |  2 +-
->>   tests/pata_test.in       |  2 +-
->>   tests/uhci_test.in       |  2 +-
->>   tests/util/grub-shell.in | 16 ++++++++++++++++
->>   7 files changed, 22 insertions(+), 6 deletions(-)
->>
->> diff --git a/tests/ahci_test.in b/tests/ahci_test.in
->> index 6d2e61d4e..70646a24e 100644
->> --- a/tests/ahci_test.in
->> +++ b/tests/ahci_test.in
->> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->>       mips*-arc | mips*-qemu_mips)
->>   	exit 77;;
->>       # FIXME: No native drivers are available for those
->> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
->> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->>   	exit 77;;
->>   esac
->>   
->> diff --git a/tests/ehci_test.in b/tests/ehci_test.in
->> index df671b4b6..bf823a5de 100644
->> --- a/tests/ehci_test.in
->> +++ b/tests/ehci_test.in
->> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->>       mips*-arc | mips*-qemu_mips)
->>   	exit 77;;
->>       # FIXME: No native drivers are available for those
->> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
->> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->>   	exit 77;;
->>   esac
->>   
->> diff --git a/tests/ohci_test.in b/tests/ohci_test.in
->> index 741ad881f..a40d3bc0a 100644
->> --- a/tests/ohci_test.in
->> +++ b/tests/ohci_test.in
->> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->>       mips*-arc | mips*-qemu_mips)
->>   	exit 77;;
->>       # FIXME: No native drivers are available for those
->> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
->> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->>   	exit 77;;
->>   esac
->>   
->> diff --git a/tests/partmap_test.in b/tests/partmap_test.in
->> index 4138e88fe..6db59ce38 100644
->> --- a/tests/partmap_test.in
->> +++ b/tests/partmap_test.in
->> @@ -90,7 +90,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->>       mipsel-arc)
->>   	disk=arc/scsi0/disk0/rdisk0
->>   	;;
->> -    arm*-efi)
->> +    arm*-efi|loongarch64-efi)
->>   	disk=hd2
-> The "loongarch64-efi" pattern should be separate and have "disk=hd1"
-> because the drive is set to show up as hd1 in the grub-shell.in changes
-> below.
-
-This is indeed a issue. When I delete loongarch64-efi and use the 
-default hd0 directly, the partmap_test passed.
-
-
->>   	;;
->>       *)
->> diff --git a/tests/pata_test.in b/tests/pata_test.in
->> index 31144a8fd..4d0e7d573 100644
->> --- a/tests/pata_test.in
->> +++ b/tests/pata_test.in
->> @@ -33,7 +33,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->>       i386-efi)
->>   	exit 77;;
->>       # FIXME: No native drivers are available for those
->> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
->> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->>   	exit 77;;
->>       i386-ieee1275)
->>   	disk=hdb
->> diff --git a/tests/uhci_test.in b/tests/uhci_test.in
->> index 5aa5eb726..de199a281 100644
->> --- a/tests/uhci_test.in
->> +++ b/tests/uhci_test.in
->> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->>       mips*-arc | mips*-qemu_mips)
->>   	exit 77;;
->>       # FIXME: No native drivers are available for those
->> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
->> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->>   	exit 77;;
->>   esac
->>   
->> diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
->> index 4828afb7c..b82c8243f 100644
->> --- a/tests/util/grub-shell.in
->> +++ b/tests/util/grub-shell.in
->> @@ -194,6 +194,15 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->>   	disk="device virtio-blk-device,drive=hd1 -drive if=none,id=hd1,file="
->>   	serial_port=efi0
->>   	;;
->> +    loongarch64-efi)
->> +	qemu=qemu-system-loongarch64
->> +	boot=hd
->> +	console=console
->> +	trim=1
->> +	qemuopts="-machine virt -cpu la464 -smp 2 -nographic -bios /usr/share/qemu/edk2-loongarch64-code.fd $qemuopts"
-> This would be better as:
->
->    qemuopts="-machine virt -cpu la464 -smp 2 -nographic -L "${srcdir}"
-> -bios edk2-loongarch64-code.fd $qemuopts"
->
-> This allows a non-system bios to be used when placed in the grub source
-> directory and otherwise the file will be searched for in
-> /usr/share/qemu and other system paths.
-Ok, I will change it in the v6 patch series.
->> +	disk="device virtio-blk-pci,drive=hd1 -drive if=none,id=hd1,file="
->> +	serial_port=
->> +	;;
->>       *)
->>   	boot=hd
->>   	qemu=qemu-system-i386
->> @@ -395,6 +404,8 @@ fi
->>   if [ x$boot = xhd ]; then
->>       if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
->>   	device="device virtio-blk-device,drive=hd0 -drive if=none,id=hd0,file="
->> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
->> +	device="device virtio-blk-pci,drive=hd0 -drive if=none,id=hd0,file="
->>       elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = mips-arc ]; then
->>   	device="hdb "
->>       else
->> @@ -405,6 +416,8 @@ fi
->>   if [ x$boot = xcd ]; then
->>       if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
->>   	device="device virtio-blk-device,drive=cd0 -drive if=none,id=cd0,media=cdrom,file="
->> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
->> +	device="device virtio-blk-pci,drive=cd0 -drive if=none,id=cd0,media=cdrom,file="
->>       elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = powerpc-ieee1275 ] && [ x$pseries != xy ] ; then
->>   	device="-drive if=ide,media=cdrom,file="
->>       else
->> @@ -509,6 +522,9 @@ elif [ x$boot = xemu ]; then
->>       test -n "$debug" || rm -rf "$rootdir"
->>       test -n "$debug" || rm -f "$roottar"
->>   else
->> +    if [ -n "$debug" ]; then
->> +      echo "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} >> /tmp/grub-shell.run
->> +    fi
-> This change should not be in this patch series. I have similar
-> functionality that should get included in the grub-shell patch series I
-> have pending review.
-Sorry, this is my carelessness, this is just for my own debugging.
-> Glenn
->
->>       timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} | cat | tr -d "\r" | do_trim
->>   fi
->>   if [ x$boot = xcoreboot ]; then
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+index e447fd0fa..0bf40caa6 100644
+--- a/grub-core/kern/dl.c
++++ b/grub-core/kern/dl.c
+@@ -225,7 +225,8 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
+   unsigned i;
+   const Elf_Shdr *s;
+   grub_size_t tsize = 0, talign = 1;
+-#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv)
++#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv) && \
++  !defined (__loongarch__)
+   grub_size_t tramp;
+   grub_size_t got;
+   grub_err_t err;
+@@ -241,7 +242,8 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
+ 	talign = s->sh_addralign;
+     }
+ 
+-#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv)
++#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv) && \
++  !defined (__loongarch__)
+   err = grub_arch_dl_get_tramp_got_size (e, &tramp, &got);
+   if (err)
+     return err;
+@@ -304,7 +306,8 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
+ 	  mod->segment = seg;
+ 	}
+     }
+-#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv)
++#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv) && \
++  !defined (__loongarch__)
+   ptr = (char *) ALIGN_UP ((grub_addr_t) ptr, GRUB_ARCH_DL_TRAMP_ALIGN);
+   mod->tramp = ptr;
+   mod->trampptr = ptr;
+diff --git a/grub-core/kern/loongarch64/dl.c b/grub-core/kern/loongarch64/dl.c
+new file mode 100644
+index 000000000..3a6aa91cd
+--- /dev/null
++++ b/grub-core/kern/loongarch64/dl.c
+@@ -0,0 +1,102 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/dl.h>
++#include <grub/elf.h>
++#include <grub/misc.h>
++#include <grub/err.h>
++#include <grub/types.h>
++#include <grub/mm.h>
++#include <grub/i18n.h>
++#include <grub/cpu/reloc.h>
++
++/* Check if EHDR is a valid ELF header.  */
++grub_err_t
++grub_arch_dl_check_header (void *ehdr)
++{
++  Elf_Ehdr *e = ehdr;
++
++  /* Check the magic numbers.  */
++  if (e->e_ident[EI_CLASS] != ELFCLASS64
++      || e->e_ident[EI_DATA] != ELFDATA2LSB || e->e_machine != EM_LOONGARCH)
++    return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-dependent ELF magic"));
++
++  return GRUB_ERR_NONE;
++}
++
++#pragma GCC diagnostic ignored "-Wcast-align"
++
++/*
++ * Unified function for both REL and RELA.
++ */
++grub_err_t
++grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
++			       Elf_Shdr *s, grub_dl_segment_t seg)
++{
++  Elf_Rel *rel, *max;
++  struct grub_loongarch64_stack stack;
++  grub_loongarch64_stack_init (&stack);
++
++  for (rel = (Elf_Rel *) ((char *) ehdr + s->sh_offset),
++	 max = (Elf_Rel *) ((char *) rel + s->sh_size);
++       rel < max;
++       rel = (Elf_Rel *) ((char *) rel + s->sh_entsize))
++    {
++      Elf_Sym *sym;
++      grub_uint64_t *place;
++      grub_uint64_t sym_addr;
++
++      if (rel->r_offset >= seg->size)
++	return grub_error (GRUB_ERR_BAD_MODULE,
++			   "reloc offset is outside the segment");
++
++      sym = (Elf_Sym *) ((char*)mod->symtab
++			 + mod->symsize * ELF_R_SYM (rel->r_info));
++
++      sym_addr = sym->st_value;
++      if (s->sh_type == SHT_RELA)
++	sym_addr += ((Elf_Rela *) rel)->r_addend;
++
++      place = (grub_uint64_t *) ((grub_addr_t)seg->addr + rel->r_offset);
++
++      switch (ELF_R_TYPE (rel->r_info))
++	{
++	case R_LARCH_64:
++	  *place = sym_addr;
++	  break;
++	case R_LARCH_MARK_LA:
++	  break;
++	case R_LARCH_SOP_PUSH_PCREL:
++	case R_LARCH_SOP_PUSH_PLT_PCREL:
++	  grub_loongarch64_sop_push (&stack, sym_addr - (grub_uint64_t)place);
++	  break;
++	GRUB_LOONGARCH64_RELOCATION (&stack, place, sym_addr)
++	default:
++	  {
++	    char rel_info[17]; /* log16(2^64) = 16, plus NUL.  */
++
++	    grub_snprintf (rel_info, sizeof (rel_info) - 1, "%" PRIxGRUB_UINT64_T,
++			   (grub_uint64_t) ELF_R_TYPE (rel->r_info));
++	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++			       N_("relocation 0x%s is not implemented yet"), rel_info);
++	  }
++	  break;
++	}
++    }
++  return GRUB_ERR_NONE;
++}
+diff --git a/grub-core/kern/loongarch64/dl_helper.c b/grub-core/kern/loongarch64/dl_helper.c
+new file mode 100644
+index 000000000..627d1fff2
+--- /dev/null
++++ b/grub-core/kern/loongarch64/dl_helper.c
+@@ -0,0 +1,202 @@
++/* dl_helper.c - relocation helper functions for modules and grub-mkimage */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/dl.h>
++#include <grub/elf.h>
++#include <grub/misc.h>
++#include <grub/err.h>
++#include <grub/mm.h>
++#include <grub/i18n.h>
++#include <grub/loongarch64/reloc.h>
++
++static void grub_loongarch64_stack_push (grub_loongarch64_stack_t stack, grub_uint64_t x);
++static grub_uint64_t grub_loongarch64_stack_pop (grub_loongarch64_stack_t stack);
++
++void
++grub_loongarch64_stack_init (grub_loongarch64_stack_t stack)
++{
++  stack->top = -1;
++  stack->count = LOONGARCH64_STACK_MAX;
++}
++
++static void
++grub_loongarch64_stack_push (grub_loongarch64_stack_t stack, grub_uint64_t x)
++{
++  if (stack->top == stack->count)
++    return;
++  stack->data[++stack->top] = x;
++}
++
++static grub_uint64_t
++grub_loongarch64_stack_pop (grub_loongarch64_stack_t stack)
++{
++  if (stack->top == -1)
++    return -1;
++  return stack->data[stack->top--];
++}
++
++void
++grub_loongarch64_sop_push (grub_loongarch64_stack_t stack, grub_int64_t offset)
++{
++  grub_loongarch64_stack_push (stack, offset);
++}
++
++/* opr2 = pop (), opr1 = pop (), push (opr1 - opr2) */
++void
++grub_loongarch64_sop_sub (grub_loongarch64_stack_t stack)
++{
++  grub_uint64_t a, b;
++  b = grub_loongarch64_stack_pop (stack);
++  a = grub_loongarch64_stack_pop (stack);
++  grub_loongarch64_stack_push (stack, a - b);
++}
++
++/* opr2 = pop (), opr1 = pop (), push (opr1 << opr2) */
++void
++grub_loongarch64_sop_sl (grub_loongarch64_stack_t stack)
++{
++  grub_uint64_t a, b;
++  b = grub_loongarch64_stack_pop (stack);
++  a = grub_loongarch64_stack_pop (stack);
++  grub_loongarch64_stack_push (stack, a << b);
++}
++
++/* opr2 = pop (), opr1 = pop (), push (opr1 >> opr2) */
++void
++grub_loongarch64_sop_sr (grub_loongarch64_stack_t stack)
++{
++  grub_uint64_t a, b;
++  b = grub_loongarch64_stack_pop (stack);
++  a = grub_loongarch64_stack_pop (stack);
++  grub_loongarch64_stack_push (stack, a >> b);
++}
++
++/* opr2 = pop (), opr1 = pop (), push (opr1 + opr2) */
++void
++grub_loongarch64_sop_add (grub_loongarch64_stack_t stack)
++{
++  grub_uint64_t a, b;
++  b = grub_loongarch64_stack_pop (stack);
++  a = grub_loongarch64_stack_pop (stack);
++  grub_loongarch64_stack_push (stack, a + b);
++}
++
++/* opr2 = pop (), opr1 = pop (), push (opr1 & opr2) */
++void
++grub_loongarch64_sop_and (grub_loongarch64_stack_t stack)
++{
++  grub_uint64_t a, b;
++  b = grub_loongarch64_stack_pop (stack);
++  a = grub_loongarch64_stack_pop (stack);
++  grub_loongarch64_stack_push (stack, a & b);
++}
++
++/* opr3 = pop (), opr2 = pop (), opr1 = pop (), push (opr1 ? opr2 : opr3) */
++void
++grub_loongarch64_sop_if_else (grub_loongarch64_stack_t stack)
++{
++  grub_uint64_t a, b, c;
++  c = grub_loongarch64_stack_pop (stack);
++  b = grub_loongarch64_stack_pop (stack);
++  a = grub_loongarch64_stack_pop (stack);
++
++  if (a) {
++      grub_loongarch64_stack_push (stack, b);
++  } else {
++      grub_loongarch64_stack_push (stack, c);
++  }
++}
++
++/* opr1 = pop (), (*(uint32_t *) PC) [14 ... 10] = opr1 [4 ... 0] */
++void
++grub_loongarch64_sop_32_s_10_5 (grub_loongarch64_stack_t stack,
++				grub_uint64_t *place)
++{
++  grub_uint64_t a = grub_loongarch64_stack_pop (stack);
++  *place |= ((a & 0x1f) << 10);
++}
++
++/* opr1 = pop (), (*(uint32_t *) PC) [21 ... 10] = opr1 [11 ... 0] */
++void
++grub_loongarch64_sop_32_u_10_12 (grub_loongarch64_stack_t stack,
++				 grub_uint64_t *place)
++{
++  grub_uint64_t a = grub_loongarch64_stack_pop (stack);
++  *place = *place | ((a & 0xfff) << 10);
++}
++
++/* opr1 = pop (), (*(uint32_t *) PC) [21 ... 10] = opr1 [11 ... 0] */
++void
++grub_loongarch64_sop_32_s_10_12 (grub_loongarch64_stack_t stack,
++				 grub_uint64_t *place)
++{
++  grub_uint64_t a = grub_loongarch64_stack_pop (stack);
++  *place = (*place) | ((a & 0xfff) << 10);
++}
++
++/* opr1 = pop (), (*(uint32_t *) PC) [25 ... 10] = opr1 [15 ... 0] */
++void
++grub_loongarch64_sop_32_s_10_16 (grub_loongarch64_stack_t stack,
++				 grub_uint64_t *place)
++{
++  grub_uint64_t a = grub_loongarch64_stack_pop (stack);
++  *place = (*place) | ((a & 0xffff) << 10);
++}
++
++/* opr1 = pop (), (*(uint32_t *) PC) [25 ... 10] = opr1 [17 ... 2] */
++void
++grub_loongarch64_sop_32_s_10_16_s2 (grub_loongarch64_stack_t stack,
++				    grub_uint64_t *place)
++{
++  grub_uint64_t a = grub_loongarch64_stack_pop (stack);
++  *place = (*place) | (((a >> 2) & 0xffff) << 10);
++}
++
++/* opr1 = pop (), (*(uint32_t *) PC) [24 ... 5] = opr1 [19 ... 0] */
++void
++grub_loongarch64_sop_32_s_5_20 (grub_loongarch64_stack_t stack, grub_uint64_t *place)
++{
++  grub_uint64_t a = grub_loongarch64_stack_pop (stack);
++  *place = (*place) | ((a & 0xfffff)<<5);
++}
++
++/* opr1 = pop (), (*(uint32_t *) PC) [4 ... 0] = opr1 [22 ... 18] */
++void
++grub_loongarch64_sop_32_s_0_5_10_16_s2 (grub_loongarch64_stack_t stack,
++					grub_uint64_t *place)
++{
++  grub_uint64_t a = grub_loongarch64_stack_pop (stack);
++
++  *place =(*place) | (((a >> 2) & 0xffff) << 10);
++  *place =(*place) | ((a >> 18) & 0x1f);
++}
++
++/*
++   opr1 = pop ()
++   (*(uint32_t *) PC) [9 ... 0] = opr1 [27 ... 18],
++   (*(uint32_t *) PC) [25 ... 10] = opr1 [17 ... 2]
++*/
++void
++grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
++					 grub_uint64_t *place)
++{
++  grub_uint64_t a = grub_loongarch64_stack_pop (stack);
++  *place =(*place) | (((a >> 2) & 0xffff) << 10);
++  *place =(*place) | ((a >> 18) & 0x3ff);
++}
+diff --git a/include/grub/dl.h b/include/grub/dl.h
+index acb4d4232..cf79b1ce1 100644
+--- a/include/grub/dl.h
++++ b/include/grub/dl.h
+@@ -300,6 +300,7 @@ grub_arch_dl_get_tramp_got_size (const void *ehdr, grub_size_t *tramp,
+ #endif
+ 
+ #if defined (__aarch64__) || defined (__sparc__) || \
++    defined (__loongarch64) || \
+     (defined(__riscv) && (__riscv_xlen == 64))
+ #define GRUB_ARCH_DL_TRAMP_ALIGN 8
+ #define GRUB_ARCH_DL_GOT_ALIGN 8
+diff --git a/include/grub/loongarch64/reloc.h b/include/grub/loongarch64/reloc.h
+new file mode 100644
+index 000000000..0b7d66ddc
+--- /dev/null
++++ b/include/grub/loongarch64/reloc.h
+@@ -0,0 +1,107 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_LOONGARCH64_RELOC_H
++#define GRUB_LOONGARCH64_RELOC_H 1
++#include <grub/types.h>
++
++#define LOONGARCH64_STACK_MAX 16
++
++struct grub_loongarch64_stack
++{
++  grub_uint64_t data[LOONGARCH64_STACK_MAX];
++  int count;
++  int top;
++};
++
++typedef struct grub_loongarch64_stack* grub_loongarch64_stack_t;
++
++void grub_loongarch64_stack_init	     (grub_loongarch64_stack_t stack);
++void grub_loongarch64_sop_push		     (grub_loongarch64_stack_t stack,
++					      grub_int64_t offset);
++void grub_loongarch64_sop_sub		     (grub_loongarch64_stack_t stack);
++void grub_loongarch64_sop_sl		     (grub_loongarch64_stack_t stack);
++void grub_loongarch64_sop_sr		     (grub_loongarch64_stack_t stack);
++void grub_loongarch64_sop_add		     (grub_loongarch64_stack_t stack);
++void grub_loongarch64_sop_and		     (grub_loongarch64_stack_t stack);
++void grub_loongarch64_sop_if_else	     (grub_loongarch64_stack_t stack);
++void grub_loongarch64_sop_32_s_10_5	     (grub_loongarch64_stack_t stack,
++					      grub_uint64_t *place);
++void grub_loongarch64_sop_32_u_10_12	     (grub_loongarch64_stack_t stack,
++					      grub_uint64_t *place);
++void grub_loongarch64_sop_32_s_10_12	     (grub_loongarch64_stack_t stack,
++					      grub_uint64_t *place);
++void grub_loongarch64_sop_32_s_10_16	     (grub_loongarch64_stack_t stack,
++					      grub_uint64_t *place);
++void grub_loongarch64_sop_32_s_10_16_s2	     (grub_loongarch64_stack_t stack,
++					      grub_uint64_t *place);
++void grub_loongarch64_sop_32_s_5_20	     (grub_loongarch64_stack_t stack,
++					      grub_uint64_t *place);
++void grub_loongarch64_sop_32_s_0_5_10_16_s2  (grub_loongarch64_stack_t stack,
++					      grub_uint64_t *place);
++void grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
++					      grub_uint64_t *place);
++
++#define GRUB_LOONGARCH64_RELOCATION(STACK, PLACE, OFFSET)	\
++  case R_LARCH_SOP_PUSH_ABSOLUTE:				\
++    grub_loongarch64_sop_push (STACK, OFFSET);			\
++    break;							\
++  case R_LARCH_SOP_SUB:						\
++    grub_loongarch64_sop_sub (STACK);				\
++    break;							\
++  case R_LARCH_SOP_SL:						\
++    grub_loongarch64_sop_sl (STACK);				\
++    break;							\
++  case R_LARCH_SOP_SR:						\
++    grub_loongarch64_sop_sr (STACK);				\
++    break;							\
++  case R_LARCH_SOP_ADD:						\
++    grub_loongarch64_sop_add (STACK);				\
++    break;							\
++  case R_LARCH_SOP_AND:						\
++    grub_loongarch64_sop_and (STACK);				\
++    break;							\
++  case R_LARCH_SOP_IF_ELSE:					\
++    grub_loongarch64_sop_if_else (STACK);			\
++    break;							\
++  case R_LARCH_SOP_POP_32_S_10_5:				\
++    grub_loongarch64_sop_32_s_10_5 (STACK, PLACE);		\
++    break;							\
++  case R_LARCH_SOP_POP_32_U_10_12:				\
++    grub_loongarch64_sop_32_u_10_12 (STACK, PLACE);		\
++    break;							\
++  case R_LARCH_SOP_POP_32_S_10_12:				\
++    grub_loongarch64_sop_32_s_10_12 (STACK, PLACE);		\
++    break;							\
++  case R_LARCH_SOP_POP_32_S_10_16:				\
++    grub_loongarch64_sop_32_s_10_16 (STACK, PLACE);		\
++    break;							\
++  case R_LARCH_SOP_POP_32_S_10_16_S2:				\
++    grub_loongarch64_sop_32_s_10_16_s2 (STACK, PLACE);		\
++    break;							\
++  case R_LARCH_SOP_POP_32_S_5_20:				\
++    grub_loongarch64_sop_32_s_5_20 (STACK, PLACE);		\
++    break;							\
++  case R_LARCH_SOP_POP_32_S_0_5_10_16_S2:			\
++    grub_loongarch64_sop_32_s_0_5_10_16_s2 (STACK, PLACE);	\
++    break;							\
++  case R_LARCH_SOP_POP_32_S_0_10_10_16_S2:			\
++    grub_loongarch64_sop_32_s_0_10_10_16_s2 (STACK, PLACE);	\
++    break;
++
++#endif /* GRUB_LOONGARCH64_RELOC_H */
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index a1927e786..358b9ab47 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -44,6 +44,7 @@
+ #include <grub/arm/reloc.h>
+ #include <grub/arm64/reloc.h>
+ #include <grub/ia64/reloc.h>
++#include <grub/loongarch64/reloc.h>
+ #include <grub/osdep/hostfile.h>
+ #include <grub/util/install.h>
+ #include <grub/util/mkimage.h>
+@@ -784,6 +785,8 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
+   struct grub_ia64_trampoline *tr = (void *) (pe_target + tramp_off);
+   grub_uint64_t *gpptr = (void *) (pe_target + got_off);
+   unsigned unmatched_adr_got_page = 0;
++  struct grub_loongarch64_stack stack;
++  grub_loongarch64_stack_init (&stack);
+ #define MASK19 ((1 << 19) - 1)
+ #else
+   grub_uint32_t *tr = (void *) (pe_target + tramp_off);
+@@ -1123,6 +1126,31 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
+ 		   }
+ 	       break;
+ 	       }
++	     case EM_LOONGARCH:
++	       {
++		 sym_addr += addend;
++		 switch (ELF_R_TYPE (info))
++		   {
++		   case R_LARCH_64:
++		     *target = grub_host_to_target64 (grub_target_to_host64 (*target) + sym_addr);
++		     break;
++		   case R_LARCH_MARK_LA:
++		     break;
++		   case R_LARCH_SOP_PUSH_PCREL:
++		   case R_LARCH_SOP_PUSH_PLT_PCREL:
++		     grub_loongarch64_sop_push (&stack, sym_addr
++						-(target_section_addr
++						  +offset
++						  +image_target->vaddr_offset));
++		     break;
++		   GRUB_LOONGARCH64_RELOCATION (&stack, target, sym_addr)
++		   default:
++		     grub_util_error (_("relocation 0x%x is not implemented yet"),
++				      (unsigned int) ELF_R_TYPE (info));
++		     break;
++		   }
++		 break;
++	       }
+ #endif
+ #if defined(MKIMAGE_ELF32)
+ 	     case EM_ARM:
+@@ -1667,6 +1695,57 @@ translate_relocation_pe (struct translate_context *ctx,
+ 			   (unsigned int) ELF_R_TYPE (info));
+ 	  break;
+ 	}
++#endif /* defined(MKIMAGE_ELF64) */
++      break;
++    case EM_LOONGARCH:
++#if defined(MKIMAGE_ELF64)
++      switch (ELF_R_TYPE (info))
++	{
++	case R_LARCH_64:
++	  {
++	    ctx->current_address = add_fixup_entry (&ctx->lst,
++						    GRUB_PE32_REL_BASED_DIR64,
++						    addr, 0, ctx->current_address,
++						    image_target);
++	  }
++	  break;
++	case R_LARCH_MARK_LA:
++	  {
++	    ctx->current_address = add_fixup_entry (&ctx->lst,
++						    GRUB_PE32_REL_BASED_LOONGARCH64_MARK_LA,
++						    addr, 0, ctx->current_address,
++						    image_target);
++	  }
++	  break;
++	  /* Relative relocations do not require fixup entries. */
++	case R_LARCH_NONE:
++	case R_LARCH_SOP_PUSH_PCREL:
++	case R_LARCH_SOP_PUSH_ABSOLUTE:
++	case R_LARCH_SOP_PUSH_PLT_PCREL:
++	case R_LARCH_SOP_SUB:
++	case R_LARCH_SOP_SL:
++	case R_LARCH_SOP_SR:
++	case R_LARCH_SOP_ADD:
++	case R_LARCH_SOP_AND:
++	case R_LARCH_SOP_IF_ELSE:
++	case R_LARCH_SOP_POP_32_S_10_5:
++	case R_LARCH_SOP_POP_32_U_10_12:
++	case R_LARCH_SOP_POP_32_S_10_12:
++	case R_LARCH_SOP_POP_32_S_10_16:
++	case R_LARCH_SOP_POP_32_S_10_16_S2:
++	case R_LARCH_SOP_POP_32_S_5_20:
++	case R_LARCH_SOP_POP_32_S_0_5_10_16_S2:
++	case R_LARCH_SOP_POP_32_S_0_10_10_16_S2:
++	  grub_util_info ("  %s:  not adding fixup: 0x%08x : 0x%08x",
++			  __FUNCTION__,
++			  (unsigned int) addr,
++			  (unsigned int) ctx->current_address);
++	  break;
++	default:
++	  grub_util_error (_("relocation 0x%x is not implemented yet"),
++			   (unsigned int) ELF_R_TYPE (info));
++	  break;
++	}
+ #endif /* defined(MKIMAGE_ELF64) */
+       break;
+ #if defined(MKIMAGE_ELF32)
+diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
+index 163529ca9..b510461fa 100644
+--- a/util/grub-module-verifier.c
++++ b/util/grub-module-verifier.c
+@@ -119,6 +119,32 @@ struct grub_module_verifier_arch archs[] = {
+       R_AARCH64_PREL32,
+       -1
+     } },
++  { "loongarch64", 8, 0, EM_LOONGARCH, GRUB_MODULE_VERIFY_SUPPORTS_REL | GRUB_MODULE_VERIFY_SUPPORTS_RELA, (int[]){
++      R_LARCH_NONE,
++      R_LARCH_64,
++      R_LARCH_MARK_LA,
++      R_LARCH_SOP_PUSH_PCREL,
++      R_LARCH_SOP_PUSH_ABSOLUTE,
++      R_LARCH_SOP_PUSH_PLT_PCREL,
++      R_LARCH_SOP_SUB,
++      R_LARCH_SOP_SL,
++      R_LARCH_SOP_SR,
++      R_LARCH_SOP_ADD,
++      R_LARCH_SOP_AND,
++      R_LARCH_SOP_IF_ELSE,
++      R_LARCH_SOP_POP_32_S_10_5,
++      R_LARCH_SOP_POP_32_U_10_12,
++      R_LARCH_SOP_POP_32_S_10_12,
++      R_LARCH_SOP_POP_32_S_10_16,
++      R_LARCH_SOP_POP_32_S_10_16_S2,
++      R_LARCH_SOP_POP_32_S_5_20,
++      R_LARCH_SOP_POP_32_S_0_5_10_16_S2,
++      R_LARCH_SOP_POP_32_S_0_10_10_16_S2,
++      -1
++    }, (int[]){
++      -1
++    }
++  },
+   { "riscv32", 4, 0, EM_RISCV, GRUB_MODULE_VERIFY_SUPPORTS_REL | GRUB_MODULE_VERIFY_SUPPORTS_RELA, (int[]){
+       R_RISCV_32,
+       R_RISCV_64,
 -- 
-Best Regards
-Xiaotian Wu
+2.35.1
 
 
