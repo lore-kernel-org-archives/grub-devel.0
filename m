@@ -1,37 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oJE3l-0002Ld-Rv
-	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2022 09:05:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44654)
+	id 1oJET7-0005ln-2k
+	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2022 09:31:26 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52786)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oJE3h-0002Jn-Kl
- for grub-devel@gnu.org; Wed, 03 Aug 2022 09:05:10 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:52411)
+ id 1oJESp-0005ig-BW
+ for grub-devel@gnu.org; Wed, 03 Aug 2022 09:31:09 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:52430)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oJE3c-0002ym-Bj
- for grub-devel@gnu.org; Wed, 03 Aug 2022 09:05:09 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:55666 "EHLO
+ id 1oJESn-0001Nz-Ms
+ for grub-devel@gnu.org; Wed, 03 Aug 2022 09:31:07 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55684 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2149468AbiHCNDa (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 3 Aug 2022 15:03:30 +0200
+ id S2132347AbiHCNbA (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 3 Aug 2022 15:31:00 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 3 Aug 2022 15:03:28 +0200
+Date: Wed, 3 Aug 2022 15:30:58 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v4 2/2] cryptodisk: Allows UUIDs to be compared in a
- dash-insensitive manner
-Message-ID: <20220803130328.diadgdq2eg6sd4jh@tomti.i.net-space.pl>
+Subject: Re: [PATCH v4 1/2] luks, luks2: Force header.uuid to be NULL
+ terminated
+Message-ID: <20220803133058.2f5nkrp55jjulvgx@tomti.i.net-space.pl>
 References: <cover.1658475502.git.development@efficientek.com>
- <6a659219877d8cd96e75401a6c90e2538b541f9a.1658475502.git.development@efficientek.com>
- <20220802161744.jixqhfqulxax7pso@tomti.i.net-space.pl>
- <20220802131725.1d5acc06@crass-HP-ZBook-15-G2>
+ <5b736b245bc6470b77c08073410c0d1d0e0d5a62.1658475502.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220802131725.1d5acc06@crass-HP-ZBook-15-G2>
+In-Reply-To: <5b736b245bc6470b77c08073410c0d1d0e0d5a62.1658475502.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,89 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Aug 2022 13:05:11 -0000
+X-List-Received-Date: Wed, 03 Aug 2022 13:31:10 -0000
 
-On Tue, Aug 02, 2022 at 01:17:25PM -0500, Glenn Washburn wrote:
-> On Tue, 2 Aug 2022 18:17:44 +0200
-> Daniel Kiper <dkiper@net-space.pl> wrote:
+On Fri, Jul 22, 2022 at 02:43:13AM -0500, Glenn Washburn wrote:
+> According to the LUKS specification the uuid header field is of data type
+> "char[]", which is defined as "a string stored as null terminated sequence
+> of 8-bit characters". So enforce this by adding a null byte as the last byte
+> of the uuid. The LUKS2 specification defers to the LUKS1 specification in
+> this regard.
 >
-> > On Fri, Jul 22, 2022 at 02:43:14AM -0500, Glenn Washburn wrote:
-> > > A user can now specify UUID strings with dashes, instead of having to remove
-> > > dashes. This is backwards-compatability preserving and also fixes a source
-> > > of user confusion over the inconsistency with how UUIDs are specified
-> > > between file system UUIDs and cryptomount UUIDs. Since cryptsetup, the
-> > > reference implementation for LUKS, displays and generates UUIDs with dashes
-> > > there has been additional confusion when using the UUID strings from
-> > > cryptsetup as exact input into GRUB does not find the expected cryptodisk.
-> >
-> > I expect the confusion comes from differences between older and newer
-> > cryptsetup implementations. AIUI older versions used UUIDs without
-> > dashes, and this is what GRUB expects today, but newer ones use UUIDs
-> > with dashes. Right? If it is true it took me some time to get it from
-> > the text above. So, I think it should be improved a bit to make it more
-> > clear...
->
-> This may be true, I honestly don't know nor recall that being old
-> behavior of cryptsetup. Do you want me to assume that it is true, and
-> to modify the commit message accordingly? I could hedge and add a
-> sentence here like: "It is possible that very old versions of
-> cryptsetup displayed the UUID without dashes, accounting for the LUKS
-> handling of UUIDs without dashes".
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 
-I thought you know this. If not you can ignore my comment.
+In general Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
 
-> > > A new function grub_uuidcasecmp is added that is general enough to be used
-> > > other places where UUIDs are being compared.
-> > >
-> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > ---
-> > >  grub-core/disk/cryptodisk.c |  4 ++--
-> > >  grub-core/disk/geli.c       |  2 +-
-> > >  grub-core/disk/luks.c       | 21 ++++-----------------
-> > >  grub-core/disk/luks2.c      | 15 ++++-----------
-> > >  include/grub/misc.h         | 27 +++++++++++++++++++++++++++
-> > >  5 files changed, 38 insertions(+), 31 deletions(-)
-> >
-> > [...]
-> >
-> > > diff --git a/include/grub/misc.h b/include/grub/misc.h
-> > > index 776dbf8af..39957ecf9 100644
-> > > --- a/include/grub/misc.h
-> > > +++ b/include/grub/misc.h
-> > > @@ -243,6 +243,33 @@ grub_strncasecmp (const char *s1, const char *s2, grub_size_t n)
-> > >      - (int) grub_tolower ((grub_uint8_t) *s2);
-> > >  }
-> > >
-> > > +/* Do a case insensitive compare of two UUID strings by ignoring all dashes */
-> > > +static inline int
-> > > +grub_uuidcasecmp (const char *uuid1, const char *uuid2, grub_size_t n)
-> > > +{
-> > > +  if (n == 0)
-> > > +    return 0;
-> > > +
-> > > +  while (*s1 && *s2 && --n)
-> > > +    {
-> > > +      /* Skip forward to non-dash on both UUIDs. */
-> > > +      while ('-' == *s1)
-> > > +        ++s1;
-> > > +
-> > > +      while ('-' == *s2)
-> > > +        ++s2;
-> > > +
-> > > +      if (grub_tolower (*s1) != grub_tolower (*s2))
-> >
-> > I think you took this code from grub_strncasecmp(). It is missing grub_uint8_t
-> > casts here too. However, if you take a look at grub_strcasecmp(), a few lines
-> > above, you can see casts in similar place. It is really confusing. I thing the
-> > casts has been added to drop sign. If I am right then grub_strncasecmp() and
-> > grub_uuidcasecmp() both should be fixed.
->
-> Yes, this part was just copied. So I'll add the casts here and to
-> grub_strcasecmp(). Should I add the changes to grub_strcasecmp() in
-> this patch and add a note in the commit message of the change?
+Though I want to ask you to add a sentence to the commit message saying
+why current code works now. And a second sentence should say the part of
+existing code making it work will be removed by subsequent patch.
+Otherwise it is not really clear why this patch is needed...
 
-Please fix grub_strcasecmp() in separate patch. However, it can be a
-part of this patch series.
+Or maybe we should merge patch #1 and #2... However, I do not have strong
+opinion here.
 
 Daniel
 
