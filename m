@@ -1,32 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oJMpj-00081B-6E
-	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2022 18:27:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39096)
+	id 1oJOCh-0007Dc-0l
+	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2022 19:55:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38810)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oJMpc-0007l5-Bk
- for grub-devel@gnu.org; Wed, 03 Aug 2022 18:27:12 -0400
-Received: from msg-1.mailo.com ([213.182.54.11]:39074)
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oJOCZ-0007Cx-Pi
+ for grub-devel@gnu.org; Wed, 03 Aug 2022 19:54:59 -0400
+Received: from ip-15.mailobj.net ([213.182.54.15]:59384 helo=msg-4.mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oJMpW-0002D3-5S
- for grub-devel@gnu.org; Wed, 03 Aug 2022 18:27:11 -0400
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oJOCQ-0003je-2a
+ for grub-devel@gnu.org; Wed, 03 Aug 2022 19:54:56 -0400
 Received: by www.mailo.com with http webmail; Thu,  4 Aug 2022
- 00:26:58 +0200 (CEST)
-X-EA-Auth: 4cf/UKujXMJYgPHQxK64jaIa4RTSaRhQcvoBJk4hlkCt2vp6a2WWoXT3MOeRgOQNdpxadbiQDsa1xTl8OQQlS5NRKSpjxEah
+ 01:54:39 +0200 (CEST)
+X-EA-Auth: cUtP5lGN6gr7ItLUzgG0C53rfOOxnCaEuky8DnoUWXZenLXcuqdNLCKXzpbTLo7+scRxaen5+BE0zOF1pm7SFrzBTQcx7yHP
 From: brutser@perso.be
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
  ps@pks.im
-Date: Thu,  4 Aug 2022 00:26:58 +0200 (CEST)
+Date: Thu,  4 Aug 2022 01:54:39 +0200 (CEST)
 Subject: Re: [PATCH v3 0/3] Cryptomount detached headers
 X-Priority: 3
 MIME-Version: 1.0
 X-Mailer: COMS/EA22.05/r20220615
-Message-ID: <ea-mime-62eaf632-3e34-46b0e094@www.mailo.com>
-In-Reply-To: <20220803145414.42d7867f@crass-HP-ZBook-15-G2>
+Message-ID: <ea-mime-62eb0abf-41ff-5f1f141d@www.mailo.com>
 Content-Type: multipart/alternative;
- boundary="----=_NextPart_001_62eaf632_3e34_7422a3c1"
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=brutser@perso.be;
- helo=msg-1.mailo.com
+ boundary="----=_NextPart_001_62eb0abf_41ff_79ffa814"
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=brutser@perso.be;
+ helo=msg-4.mailo.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -45,12 +44,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Aug 2022 22:27:12 -0000
+X-List-Received-Date: Wed, 03 Aug 2022 23:55:00 -0000
 
-------=_NextPart_001_62eaf632_3e34_7422a3c1
+------=_NextPart_001_62eb0abf_41ff_79ffa814
 Content-Type: text/plain;
  charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+
+New comments below.
 
 See comments below.
 
@@ -131,6 +132,28 @@ o finish the encryption
 =C2=A0=C2=A0=C2=A0 cryptomount -H (hd0,msdos1)/header.bin (hd0,msdos2)
 
 result: error: no cryptodisk module can handle this device.
+
+>>> New comments:
+
+Getting closer to a solution here, I was just playing around with it and s=
+uddenly I was asked passphrase when entering this line:
+cryptomount -H (hd0,msdos1)/header.bin (hd0)
+
+or when I tried this in the coreboot setup, I changed to: cryptomount -H (=
+ahci0,msdos1)/header.bin (ahci0)
+
+wrong passphrase and I get the correct error and correct passphrase and I =
+get Slot "0" opened and "ls /" is showing me: (crypto0)
+
+though it can't handle the logical volume and a simple "ls (crypto0)/" wil=
+l give error: unknown filesystem.
+
+But why does it accept (hd0), while we clearly encrypted the 2nd partition=
+ /dev/sda2 (hd0,msdos2) ?
+
+Anyway, hope this helps.
+
+
 
 >=20
 > Let me be clear on my testing environment, I was purely testing latest g=
@@ -442,14 +465,15 @@ Grub-devel@gnu.org
 https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
-------=_NextPart_001_62eaf632_3e34_7422a3c1
+------=_NextPart_001_62eb0abf_41ff_79ffa814
 Content-Type: text/html;
  charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-See comments below.<br><br><br><blockquote type=3D"cite" style=3D"margin:0 =
-0 0 0.5em;border-left:1px #00f solid;padding-left:1em;">Van: Glenn Washburn=
- &lt;development@efficientek.com&gt;<br>
+<div>New comments below.<br></div><div>See comments below.</div><br><br><bl=
+ockquote type=3D"cite" style=3D"margin:0 0 0 0.5em;border-left:1px #00f sol=
+id;padding-left:1em;">Van: Glenn Washburn &lt;development@efficientek.com&g=
+t;<br>
 Aan: brutser--- via Grub-devel &lt;grub-devel@gnu.org&gt;<br>
 Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
 Datum: 03/08/2022 21:54:14 Europe/Paris<br>
@@ -512,7 +536,18 @@ rypttab, some scripts to finish the encryption<br><br>7. Finish installatio=
 n and reboot.<br>8. Exit to Grub cmd &gt;<br>=C2=A0=C2=A0=C2=A0 insmod luks=
 2<br>=C2=A0=C2=A0=C2=A0 insmod lvm<br>=C2=A0=C2=A0=C2=A0 insmod cryptodisk<=
 br>=C2=A0=C2=A0=C2=A0 cryptomount -H (hd0,msdos1)/header.bin (hd0,msdos2)<b=
-r><br>result: error: no cryptodisk module can handle this device.<br>
+r><br>result: error: no cryptodisk module can handle this device.<br><br>&g=
+t;&gt;&gt; New comments:<br><br>Getting closer to a solution here, I was ju=
+st playing around with it and suddenly I was asked passphrase when entering=
+ this line:<br>cryptomount -H (hd0,msdos1)/header.bin (hd0)<br><br>or when =
+I tried this in the coreboot setup, I changed to: cryptomount -H (ahci0,msd=
+os1)/header.bin (ahci0)<br><br>wrong passphrase and I get the correct error=
+ and correct passphrase and I get Slot &quot;0&quot; opened and &quot;ls /&=
+quot; is showing me: (crypto0)<br><br>though it can't handle the logical vo=
+lume and a simple &quot;ls (crypto0)/&quot; will give error: unknown filesy=
+stem.<br><br>But why does it accept (hd0), while we clearly encrypted the 2=
+nd partition /dev/sda2 (hd0,msdos2) ?<br><br>Anyway, hope this helps.<br><b=
+r><br>
 <br>
 &gt; <br>
 &gt; Let me be clear on my testing environment, I was purely testing lates=
@@ -883,7 +918,7 @@ Grub-devel@gnu.org<br>
 errer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br></=
 blockquote>
 
-------=_NextPart_001_62eaf632_3e34_7422a3c1--
+------=_NextPart_001_62eb0abf_41ff_79ffa814--
 
 
 
