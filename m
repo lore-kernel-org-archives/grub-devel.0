@@ -1,65 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oJ9pK-0002Ey-4G
-	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2022 04:34:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42802)
+	id 1oJE3l-0002Ld-Rv
+	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2022 09:05:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44654)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fabio.ornellas@gmail.com>)
- id 1oJ9ow-0002Dd-UL
- for grub-devel@gnu.org; Wed, 03 Aug 2022 04:33:41 -0400
-Received: from mail-oi1-x236.google.com ([2607:f8b0:4864:20::236]:44684)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <fabio.ornellas@gmail.com>)
- id 1oJ9ov-0007MW-1F
- for grub-devel@gnu.org; Wed, 03 Aug 2022 04:33:38 -0400
-Received: by mail-oi1-x236.google.com with SMTP id bb16so19178241oib.11
- for <grub-devel@gnu.org>; Wed, 03 Aug 2022 01:33:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :content-transfer-encoding;
- bh=fZj7h32tS0grO9NmXp7RV4jK3Vro384FBeurs8edPdA=;
- b=cxo9BZ1jOqwXdCyGVvp6i4reIG52Goyw/IBeU2AibL58sJUbCZgR6kqGiH7W8Dt5h7
- cGfSjCi2/YbsehBmoHQaXStrN3fHcp0tThzO9o5yavMEHP1TVjcmmuSgF68kg9l+f7xj
- KuneMhMe15QP2JpcMyGzq8PvAU9+Rj1h0zBqapQlwcm5eCDjR1TH1TY0ZeyBqzl0lgCE
- XKKvgir9IOaF2NhjKBBEY20uToqRUwNOWq2/46oAinXa1HhvieCy0IVKn23ZUucE7HlT
- O6vfQ7ZeFDly7gGlmVfYQiJH7INZmsI32QTxZkNYp06ure205FQ4M19ae0mtQ6q5CWbg
- JnUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:content-transfer-encoding;
- bh=fZj7h32tS0grO9NmXp7RV4jK3Vro384FBeurs8edPdA=;
- b=69zvzkuwW76FpPK4Bzb2oWJBATEiawi5Yr8AmJ8K4DKlkzFzwGvJvW46NVZbQbdctw
- P86k4cPp2x8la5B6G/1HBM5VHTTpGzHMtXR+yRHv7npCCwF18y5w28hQDy32JcrnvZ76
- ggf5696eqW4/xh/xIlZrHCXeB2C1Z4emQgY2F6VF5f9NwI323Crr623uJrzr1+puav7k
- w7qlBS5NdC6FQZtzuPq1qkdiUI6eSuzXD4xDwBUBBm4qm8skOvTZqRdX4KQIjD7oM/4R
- bVNQs+abdQQWKohoUHlvkI6M1HkDp6rBbd6jBe7uXilL4CSacbW9roXQmI/KFUntbo8k
- pIGA==
-X-Gm-Message-State: ACgBeo2Yhf/XBvur5voH4eLSq9T1gNJ72REr7SO7MEInBtOk6+1SOeEj
- m3y47mj5Fhxp3O5VSb4/yB0b/h5Nd7CKsAp2xemZLZ3VN0Y=
-X-Google-Smtp-Source: AA6agR6rrS8Ho08422QnUmgA2uDCFojx4EGfKRgkP86PkkJixtKTXBSTRdXCOIl6WeZMb+gwMu1Oyw1Y8bVD72SCh3g=
-X-Received: by 2002:a05:6808:1446:b0:33a:c7e0:e88d with SMTP id
- x6-20020a056808144600b0033ac7e0e88dmr1240553oiv.123.1659515613533; Wed, 03
- Aug 2022 01:33:33 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1oJE3h-0002Jn-Kl
+ for grub-devel@gnu.org; Wed, 03 Aug 2022 09:05:10 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:52411)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1oJE3c-0002ym-Bj
+ for grub-devel@gnu.org; Wed, 03 Aug 2022 09:05:09 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55666 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2149468AbiHCNDa (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 3 Aug 2022 15:03:30 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 3 Aug 2022 15:03:28 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH v4 2/2] cryptodisk: Allows UUIDs to be compared in a
+ dash-insensitive manner
+Message-ID: <20220803130328.diadgdq2eg6sd4jh@tomti.i.net-space.pl>
+References: <cover.1658475502.git.development@efficientek.com>
+ <6a659219877d8cd96e75401a6c90e2538b541f9a.1658475502.git.development@efficientek.com>
+ <20220802161744.jixqhfqulxax7pso@tomti.i.net-space.pl>
+ <20220802131725.1d5acc06@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-References: <CADgii4Oz=xDAvZ0RmTOy8XsLeOkBVDrnuVEenSDhAg+N3i_Y3Q@mail.gmail.com>
- <CAEaD8JOfuB8wbKfda1pJCkQcoyzdTujZ-eB9RQkG7yHR0GMZUQ@mail.gmail.com>
-In-Reply-To: <CAEaD8JOfuB8wbKfda1pJCkQcoyzdTujZ-eB9RQkG7yHR0GMZUQ@mail.gmail.com>
-From: Fabio Pugliese Ornellas <fabio.ornellas@gmail.com>
-Date: Wed, 3 Aug 2022 09:32:57 +0100
-Message-ID: <CADgii4PdkdJQnfg6HbYUtSQQFCoqhZrWWrb2nVvJBG54M7X8yw@mail.gmail.com>
-Subject: Re: Fix keyboard layouts other than us
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::236;
- envelope-from=fabio.ornellas@gmail.com; helo=mail-oi1-x236.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20220802131725.1d5acc06@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -72,85 +52,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Aug 2022 08:33:43 -0000
+X-List-Received-Date: Wed, 03 Aug 2022 13:05:11 -0000
 
-Vladmir, not sure I get your point. Eg: I use Dvorak, which merely
-requires translation of "regular" keys. For this case (and many other
-similar layouts), the patch I suggested simply applies translation on
-TOP of whatever the console driver gave back. If you check for USB
-keyboard drivers for example, there's already code that should be able
-to handle keyboard mapping in place.
+On Tue, Aug 02, 2022 at 01:17:25PM -0500, Glenn Washburn wrote:
+> On Tue, 2 Aug 2022 18:17:44 +0200
+> Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> > On Fri, Jul 22, 2022 at 02:43:14AM -0500, Glenn Washburn wrote:
+> > > A user can now specify UUID strings with dashes, instead of having to remove
+> > > dashes. This is backwards-compatability preserving and also fixes a source
+> > > of user confusion over the inconsistency with how UUIDs are specified
+> > > between file system UUIDs and cryptomount UUIDs. Since cryptsetup, the
+> > > reference implementation for LUKS, displays and generates UUIDs with dashes
+> > > there has been additional confusion when using the UUID strings from
+> > > cryptsetup as exact input into GRUB does not find the expected cryptodisk.
+> >
+> > I expect the confusion comes from differences between older and newer
+> > cryptsetup implementations. AIUI older versions used UUIDs without
+> > dashes, and this is what GRUB expects today, but newer ones use UUIDs
+> > with dashes. Right? If it is true it took me some time to get it from
+> > the text above. So, I think it should be improved a bit to make it more
+> > clear...
+>
+> This may be true, I honestly don't know nor recall that being old
+> behavior of cryptsetup. Do you want me to assume that it is true, and
+> to modify the commit message accordingly? I could hedge and add a
+> sentence here like: "It is possible that very old versions of
+> cryptsetup displayed the UUID without dashes, accounting for the LUKS
+> handling of UUIDs without dashes".
 
-Wouldn't it make sense to push for keyboard layout for console driver,
-even if it means that a subset of keyboard layouts would work? It
-certainly would beat 100% of non-us keyboards not working :-P
+I thought you know this. If not you can ignore my comment.
 
-Fabio Pugliese Ornellas
+> > > A new function grub_uuidcasecmp is added that is general enough to be used
+> > > other places where UUIDs are being compared.
+> > >
+> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > ---
+> > >  grub-core/disk/cryptodisk.c |  4 ++--
+> > >  grub-core/disk/geli.c       |  2 +-
+> > >  grub-core/disk/luks.c       | 21 ++++-----------------
+> > >  grub-core/disk/luks2.c      | 15 ++++-----------
+> > >  include/grub/misc.h         | 27 +++++++++++++++++++++++++++
+> > >  5 files changed, 38 insertions(+), 31 deletions(-)
+> >
+> > [...]
+> >
+> > > diff --git a/include/grub/misc.h b/include/grub/misc.h
+> > > index 776dbf8af..39957ecf9 100644
+> > > --- a/include/grub/misc.h
+> > > +++ b/include/grub/misc.h
+> > > @@ -243,6 +243,33 @@ grub_strncasecmp (const char *s1, const char *s2, grub_size_t n)
+> > >      - (int) grub_tolower ((grub_uint8_t) *s2);
+> > >  }
+> > >
+> > > +/* Do a case insensitive compare of two UUID strings by ignoring all dashes */
+> > > +static inline int
+> > > +grub_uuidcasecmp (const char *uuid1, const char *uuid2, grub_size_t n)
+> > > +{
+> > > +  if (n == 0)
+> > > +    return 0;
+> > > +
+> > > +  while (*s1 && *s2 && --n)
+> > > +    {
+> > > +      /* Skip forward to non-dash on both UUIDs. */
+> > > +      while ('-' == *s1)
+> > > +        ++s1;
+> > > +
+> > > +      while ('-' == *s2)
+> > > +        ++s2;
+> > > +
+> > > +      if (grub_tolower (*s1) != grub_tolower (*s2))
+> >
+> > I think you took this code from grub_strncasecmp(). It is missing grub_uint8_t
+> > casts here too. However, if you take a look at grub_strcasecmp(), a few lines
+> > above, you can see casts in similar place. It is really confusing. I thing the
+> > casts has been added to drop sign. If I am right then grub_strncasecmp() and
+> > grub_uuidcasecmp() both should be fixed.
+>
+> Yes, this part was just copied. So I'll add the casts here and to
+> grub_strcasecmp(). Should I add the changes to grub_strcasecmp() in
+> this patch and add a note in the commit message of the change?
 
-On Sun, Jul 31, 2022 at 1:07 PM Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
->
->
->
-> Le dim. 31 juil. 2022, 12:41, Fabio Pugliese Ornellas <fabio.ornellas@gma=
-il.com> a =C3=A9crit :
->>
->> Hi there,
->>
->> I've been trying to set up my grub for my Dvorak keyboard. It seems
->> that everywhere I look points to something like:
->>
->> insmod keylayouts
->> keymap /boot/grub/bepo.gkb
->>
->> In practice however, this does NOT work at all.
->>
->> After some debugging, here's what I've found:
->>
->> - grub-core/commands/keylayouts.c has grub_term_map_key() which does
->> the actual mapping.
->> - This function is only referred by
->>   - grub-core/term/at_keyboard.c (via ps2.c)
->>   - grub-core/term/usb_keyboard.c
->>
->> In my case, at GRUB command prompt, terminal_input tells:
->>
->> - Current terminal is console.
->> - Neither at_keyboard nor usb_keyboard are available.
->>
->> So no wonder the keymap does not work...
->>
->> I drafted the attached patch to grub-core/term/efi/console.c and
->> grub-core/i386/pc/console.c, which should make use of
->> grub_term_map_key() and fix the problem. I unfortunately can't test it
->> because of this Ubuntu build issue
->> https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1914953/comments/7
->> ... separate issue though.
->>
->> Anyhow, any advice on whether this patch would / would not work?
->>
->> It seems reasonable to me that keyboard mapping should happen at
->> grub-core/kern/term.c at grub_getkey_noblock() instead though, as
->> fixing it there (immediately after term->getkey (term) call), in
->> theory, would fix things for all cases.
->>
->> WDYT?
->
-> Mostly doesn't work. Firmware services and (even more) serial terminal la=
-ck information like Right Alt press and 102nd key. Without them many layout=
-s are unusable
->>
->>
->> Thanks.
->>
->> Fabio Pugliese Ornellas
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Please fix grub_strcasecmp() in separate patch. However, it can be a
+part of this patch series.
+
+Daniel
 
