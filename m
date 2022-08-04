@@ -1,31 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oJdem-0003mL-MV
-	for mharc-grub-devel@gnu.org; Thu, 04 Aug 2022 12:25:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38276)
+	id 1oJe9Y-0002LA-Ev
+	for mharc-grub-devel@gnu.org; Thu, 04 Aug 2022 12:56:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44342)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oJdee-0003jB-9v
- for grub-devel@gnu.org; Thu, 04 Aug 2022 12:25:00 -0400
-Received: from msg-2.mailo.com ([213.182.54.12]:43942)
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oJe9S-00027I-1c
+ for grub-devel@gnu.org; Thu, 04 Aug 2022 12:56:50 -0400
+Received: from msg-1.mailo.com ([213.182.54.11]:52234)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oJdeZ-00087A-Vp
- for grub-devel@gnu.org; Thu, 04 Aug 2022 12:24:59 -0400
+ (Exim 4.90_1) (envelope-from <brutser@perso.be>) id 1oJe9N-00053j-OP
+ for grub-devel@gnu.org; Thu, 04 Aug 2022 12:56:49 -0400
 Received: by www.mailo.com with http webmail; Thu,  4 Aug 2022
- 18:24:49 +0200 (CEST)
-X-EA-Auth: J3I5TCmybjDV9RvyJnqY5MgABOiVrajEN9HJs3BNx9W/xZisCdfsw+x045jP/fk7fWhMQZvRfc3On8UsW7Um9dsruup2KAyr
+ 18:56:40 +0200 (CEST)
+X-EA-Auth: Yi8+ASlKO+25DHCiPTUHiuhWEbYxfa5E6QJDxqKSNdatXL9/bJJFwu8lxLU1yqkQ1SV8Mc/fHia4l+IOB2z6GVnXOoIxEXRD
 From: brutser@perso.be
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
  ps@pks.im
-Date: Thu,  4 Aug 2022 18:24:49 +0200 (CEST)
+Date: Thu,  4 Aug 2022 18:56:40 +0200 (CEST)
 Subject: Re: [PATCH v3 0/3] Cryptomount detached headers
 X-Priority: 3
 MIME-Version: 1.0
 X-Mailer: COMS/EA22.05/r20220615
-Message-ID: <ea-mime-62ebf2d1-1d6d-14b2c5b@www.mailo.com>
+Message-ID: <ea-mime-62ebfa48-a55-7241e433@www.mailo.com>
 Content-Type: multipart/alternative;
- boundary="----=_NextPart_001_62ebf2d1_1d6d_43bb4da8"
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=brutser@perso.be;
- helo=msg-2.mailo.com
+ boundary="----=_NextPart_001_62ebfa48_a55_2c0db4b5"
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=brutser@perso.be;
+ helo=msg-1.mailo.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -44,12 +44,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Aug 2022 16:25:00 -0000
+X-List-Received-Date: Thu, 04 Aug 2022 16:56:50 -0000
 
-------=_NextPart_001_62ebf2d1_1d6d_43bb4da8
+------=_NextPart_001_62ebfa48_a55_2c0db4b5
 Content-Type: text/plain;
  charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+
+More testing done:
+
+the problem most likely is triggered when encrypting partitions (see all m=
+y other comments to get a better picture).
+
+I tested encrypting a complete device /dev/sdb with detached header and th=
+is worked fine, no issues, with logical volumes created.
+
+
+
+So the problem now is consistent, coreboot, or no coreboot, when encryptin=
+g a partition, in my tests /dev/sda2, with a detached header, you cannot de=
+crypt successfully using cryptomount.
+
+
+
+cryptomount -H (hd0,msdos1)/header.bin (hd0,msdos2)
+
+will ALWAYS result in the error:=20
+
+
+
+"no cryptodisk module can handle this device"
+
+
+
+Strange is that it seems to be possible to ignore the partition and simply=
+ try to 'decrypt the device', which should not be possible of course, but i=
+t validates the passphrase (as seen below in comments), but
+
+although it opens a crypto0 slot, this is not usable decrypted data.
+
+
+
+
+
+
 
 Debug logs: https://imgur.com/a/onRBSMd
 
@@ -469,16 +507,31 @@ Grub-devel@gnu.org
 https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
-------=_NextPart_001_62ebf2d1_1d6d_43bb4da8
+------=_NextPart_001_62ebfa48_a55_2c0db4b5
 Content-Type: text/html;
  charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div>Debug logs: https://imgur.com/a/onRBSMd<br></div><div><br></div><div>N=
-ew comments below.<br></div><div>See comments below.</div><br><br><blockquo=
-te type=3D"cite" style=3D"margin:0 0 0 0.5em;border-left:1px #00f solid;pad=
-ding-left:1em;">Van: Glenn Washburn &lt;development@efficientek.com&gt;<br>=
-
+<div>More testing done:</div><div>the problem most likely is triggered when=
+ encrypting partitions (see all my other comments to get a better picture).=
+</div><div>I tested encrypting a complete device /dev/sdb with detached hea=
+der and this worked fine, no issues, with logical volumes created.</div><di=
+v><br></div><div>So the problem now is consistent, coreboot, or no coreboot=
+, when encrypting a partition, in my tests /dev/sda2, with a detached heade=
+r, you cannot decrypt successfully using cryptomount.</div><div><br></div><=
+div>cryptomount -H (hd0,msdos1)/header.bin (hd0,msdos2)</div><div>will ALWA=
+YS result in the error: <br></div><div><br></div><div>&quot;no cryptodisk m=
+odule can handle this device&quot;</div><div><br></div><div>Strange is that=
+ it seems to be possible to ignore the partition and simply try to 'decrypt=
+ the device', which should not be possible of course, but it validates the =
+passphrase (as seen below in comments), but</div><div>although it opens a c=
+rypto0 slot, this is not usable decrypted data.</div><div><br></div><div><b=
+r></div><div><br></div><div>Debug logs: <a href=3D"https://imgur.com/a/onRB=
+SMd" rel=3D"noreferrer noopener">https://imgur.com/a/onRBSMd</a><br></div><=
+div><br></div><div>New comments below.<br></div><div>See comments below.</d=
+iv><br><br><blockquote type=3D"cite" style=3D"margin:0 0 0 0.5em;border-lef=
+t:1px #00f solid;padding-left:1em;">Van: Glenn Washburn &lt;development@eff=
+icientek.com&gt;<br>
 Aan: brutser--- via Grub-devel &lt;grub-devel@gnu.org&gt;<br>
 Onderwerp: Re: [PATCH v3 0/3] Cryptomount detached headers<br>
 Datum: 03/08/2022 21:54:14 Europe/Paris<br>
@@ -923,7 +976,7 @@ Grub-devel@gnu.org<br>
 errer noopener">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br></=
 blockquote>
 
-------=_NextPart_001_62ebf2d1_1d6d_43bb4da8--
+------=_NextPart_001_62ebfa48_a55_2c0db4b5--
 
 
 
