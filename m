@@ -1,43 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oJXeu-0007Vt-6k
-	for mharc-grub-devel@gnu.org; Thu, 04 Aug 2022 06:00:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40236)
+	id 1oJaUf-0008UD-Sm
+	for mharc-grub-devel@gnu.org; Thu, 04 Aug 2022 09:02:29 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44684)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefan@agner.ch>) id 1oJXep-0007VS-DU
- for grub-devel@gnu.org; Thu, 04 Aug 2022 06:00:47 -0400
-Received: from mail.kmu-office.ch ([2a02:418:6a02::a2]:35866)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefan@agner.ch>) id 1oJXel-0002H6-GJ
- for grub-devel@gnu.org; Thu, 04 Aug 2022 06:00:47 -0400
-Received: from allenwind.lan (unknown [IPv6:2a02:169:3df5:10::ed4])
- by mail.kmu-office.ch (Postfix) with ESMTPSA id 4CFAE5C8A40;
- Thu,  4 Aug 2022 12:00:38 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=agner.ch; s=dkim;
- t=1659607238;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:
- content-transfer-encoding:content-transfer-encoding:in-reply-to:
- references; bh=NqAqIG78kHxyhWTJL5hWE5vVm6VpAnjuKpJe1U3gJZc=;
- b=B4d2sZz5vJBCSqCtC83VfUYUMWyVIrOka/L3zFudleapBIPsBrwXvk8QZVgOenuHNmBBWZ
- r7lVX0BNQbJLb2LKXQ3jI5llNrjm3hr07dKGH9z+FQsARFStxq9dA2bJHSEJ36BMh90t5F
- 7QU3tmxbbJpm203TGZiyLqK/im6PddY=
-From: Stefan Agner <stefan@agner.ch>
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1oJaUL-0008PU-Jo
+ for grub-devel@gnu.org; Thu, 04 Aug 2022 09:02:09 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:52560 helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oJaUI-000885-Sb
+ for grub-devel@gnu.org; Thu, 04 Aug 2022 09:02:09 -0400
+Received: from localhost.localdomain (unknown [192.168.200.1])
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9BxoM8_w+tiM+gFAA--.23817S6; 
+ Thu, 04 Aug 2022 21:02:02 +0800 (CST)
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
-Cc: yann.morin.1998@free.fr,
-	Stefan Agner <stefan@agner.ch>
-Subject: [PATCH] Makefile: Make grub_fstest.pp depend on config-util.h
-Date: Thu,  4 Aug 2022 11:57:49 +0200
-Message-Id: <2ad0b32a5c7a94c10b982139934a931c547929b3.1659606262.git.stefan@agner.ch>
-X-Mailer: git-send-email 2.37.1
+Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
+ Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
+Subject: [PATCH v7 04/10] LoongArch: Add early startup code
+Date: Thu,  4 Aug 2022 21:01:38 +0800
+Message-Id: <20220804130143.9406-5-wuxiaotian@loongson.cn>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20220804130143.9406-1-wuxiaotian@loongson.cn>
+References: <20220804130143.9406-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a02:418:6a02::a2; envelope-from=stefan@agner.ch;
- helo=mail.kmu-office.ch
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+X-CM-TRANSID: AQAAf9BxoM8_w+tiM+gFAA--.23817S6
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF4kJFWfur43uF4UWr15urg_yoW8Xw4xpr
+ W3urn3KF4xGFy3Krs3GrWUZF13AF4rGFnIqFy3Gws8Jr13tF10q3ZYqF1fKayxA3yIkF4j
+ vFnIvFZrKan3AFJanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAICF3QvP+i+gABsW
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -51,36 +50,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Aug 2022 10:00:50 -0000
+X-List-Received-Date: Thu, 04 Aug 2022 13:02:10 -0000
 
-If you build with "make -j25", sometimes you see:
-/build/output_generic_x86_64/host/bin/x86_64-buildroot-linux-gnu-gcc -E -DHAVE_CONFIG_H -I. -I..  -Wall -W -DGRUB_UTIL=1 -D_FILE_OFFSET_BITS=64 -I./include -DGRUB_FILE=\"util/grub-fstest.c\" -I. -I.. -I. -I.. -I../include -I./include -I../grub-core/lib/libgcrypt-grub/src/ -I./grub-core/lib/gnulib -I../grub-core/lib/gnulib  -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Os -fno-stack-protector -D_FILE_OFFSET_BITS=64 \
-  -D'GRUB_MOD_INIT(x)=@MARKER@x@' ../util/grub-fstest.c ../grub-core/kern/emu/hostfs.c ../grub-core/disk/host.c ../grub-core/osdep/init.c > grub_fstest.pp || (rm -f grub_fstest.pp; exit 1)
-config.status: creating config-util.h
-../grub-core/kern/emu/hostfs.c:20:10: fatal error: config-util.h: No such file or directory
-   20 | #include <config-util.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-
-Signed-off-by: Stefan Agner <stefan@agner.ch>
+Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
 ---
- Makefile.am | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ grub-core/kern/loongarch64/efi/startup.S | 34 ++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 grub-core/kern/loongarch64/efi/startup.S
 
-diff --git a/Makefile.am b/Makefile.am
-index 42e121feb..43635d5ff 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -60,7 +60,7 @@ libgrub_a_init.c: libgrub_a_init.lst $(top_srcdir)/geninit.sh
- CLEANFILES += libgrub_a_init.c
- 
- # For grub-fstest
--grub_fstest.pp: $(grub_fstest_SOURCES)
-+grub_fstest.pp: config-util.h $(grub_fstest_SOURCES)
- 	$(CPP) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(grub_fstest_CPPFLAGS) $(CPPFLAGS) \
- 	  -D'GRUB_MOD_INIT(x)=@MARKER@x@' $^ > $@ || (rm -f $@; exit 1)
- CLEANFILES += grub_fstest.pp
+diff --git a/grub-core/kern/loongarch64/efi/startup.S b/grub-core/kern/loongarch64/efi/startup.S
+new file mode 100644
+index 000000000..fc8123f8c
+--- /dev/null
++++ b/grub-core/kern/loongarch64/efi/startup.S
+@@ -0,0 +1,34 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/symbol.h>
++
++	.file 	"startup.S"
++	.text
++
++FUNCTION(_start)
++	/*
++	 *  EFI_SYSTEM_TABLE and EFI_HANDLE are passed in $a1/$a0.
++	 */
++
++	la 		$a2, EXT_C(grub_efi_image_handle)
++	st.d		$a0, $a2, 0
++	la		$a2, EXT_C(grub_efi_system_table)
++	st.d		$a1, $a2, 0
++
++	b		EXT_C(grub_main)
 -- 
-2.37.1
+2.35.1
 
 
