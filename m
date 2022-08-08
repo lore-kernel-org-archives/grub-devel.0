@@ -1,80 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oLAre-0008Al-M4
-	for mharc-grub-devel@gnu.org; Mon, 08 Aug 2022 18:04:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33634)
+	id 1oLBP0-0006JJ-0J
+	for mharc-grub-devel@gnu.org; Mon, 08 Aug 2022 18:39:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38952)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mfo@canonical.com>) id 1oLArX-00085m-9w
- for grub-devel@gnu.org; Mon, 08 Aug 2022 18:04:39 -0400
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122]:56570)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mfo@canonical.com>) id 1oLArV-0005aS-AZ
- for grub-devel@gnu.org; Mon, 08 Aug 2022 18:04:39 -0400
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com
- [209.85.221.198])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 0DFEB3F465
- for <grub-devel@gnu.org>; Mon,  8 Aug 2022 22:04:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1659996271;
- bh=kldukfmdYoEUCOZySTmwvjEQE3YioVAYarnXLotipdQ=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version:Content-Type;
- b=OYti1/tM/NPecuITfa9d9SHC1WBeaShqedE0Ggz4E3eTPjJZL2i10e7cAw3GKSUjN
- zn6wm0r2agVI2u3G6cTf6+lRFMHKUgQ2PiGkG6peuQGixZOb9xkoY7FX6KoMrHv5NG
- aJkh0tiasZyNoYa4b4QawnplEtdbhvHaTcph66d03QQiyEXo0EGkeQRcI0Eo5nDrIQ
- o7cPO3zRar7qIydATLH87K3PCWviZ5t0q6UDyUUEhUZ46lmIUQE2Yp3VVP9A53ZFIw
- KWaWymBHDj3M0hEFaQNoPpG3seuQwdHIc/DJBRVRgHYNRNZTjI/nTawsWBuWqc90E9
- ds4JrUPE16dGA==
-Received: by mail-vk1-f198.google.com with SMTP id
- d207-20020a1f1dd8000000b003790375c6b7so1265950vkd.8
- for <grub-devel@gnu.org>; Mon, 08 Aug 2022 15:04:31 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oLBOy-0006HX-S7
+ for grub-devel@gnu.org; Mon, 08 Aug 2022 18:39:12 -0400
+Received: from mail-qk1-x734.google.com ([2607:f8b0:4864:20::734]:46047)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oLBOw-0001rv-4R
+ for grub-devel@gnu.org; Mon, 08 Aug 2022 18:39:12 -0400
+Received: by mail-qk1-x734.google.com with SMTP id m22so7544972qkm.12
+ for <grub-devel@gnu.org>; Mon, 08 Aug 2022 15:39:09 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
+ bh=bmKIqbEv83/ZhQUd8YOROC9CZWehHxCiEaJLQDZ/T0g=;
+ b=La5K9YASbh5VVHBC2UO/uT90inxVvphaweWE+IU71wykuDXbJW8QH/IxSfw4NSBEKT
+ dEPrftc4yVjASY8L7VF0Afet/lU9r/8/MVOHIc+ZsLin8nG7YzM8Yk1vjpC1QFhL5inD
+ SRaREpnKI6SLbGK6mzlmkjWEf4g6Bbq2M326Co2gfseotAWnVTL/8sCMKJ0Zgl0wudve
+ oUz1TsWnK6qnQeoY5VX9cWGM+OiNIDnU+olsyEqFeI+TEJ4OGeV8b9rNfUwmA66zdg6T
+ G34ayi+eXPq1I8f4OmlsQYxvyE+3gwA+WuIaOVJQGAm8/KDXJIJE5JqlU8NVF2mlisso
+ cnrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc;
- bh=kldukfmdYoEUCOZySTmwvjEQE3YioVAYarnXLotipdQ=;
- b=HUa7g6j5rWXoWDoebsveblxIWIPzj5tNUpWgAroxF/NRGqKk6d2ge9TsN45htktkRD
- FLoglilvXZXCSLlDZwWdE/XLELJ4kLcgOGRdYUGTIHmyP5Yv48E7zmscJEkaHmYugU3e
- hE4KfgceTMGWiEGyh4vD16wUrmbjXDcBrSb740zpbf4OZuuCCDLdEROC/ZJS8BecT/n2
- I4nqYKk9Bt3Y/E0OhGiTGIExnzfFKORIa1VeTHKplgJw+d7EDvjVrjv2LTYvBFPDqs2i
- kKsLr5xK/yee4d2Qmixi7iJQXH2XtlmwU9ibJdm10uzLAGxilFfY5SsYDjocDgg6KPlN
- 3Fvg==
-X-Gm-Message-State: ACgBeo1I4MlAFq93+1UcsejTPE7SO4n3+YenoC7iX3PEkFYSWcjFK3rV
- KEOoLVK42T7PtsUM9tnwOLy1pY2/mj8U26p1hnUBvcMQxy4MtxwAYhI8FFaaz/77RJV4HsZNEpE
- HkzXmxRhnCQOwm3XpnTZoJyWtWgMZ
-X-Received: by 2002:a67:1d03:0:b0:358:4217:a20d with SMTP id
- d3-20020a671d03000000b003584217a20dmr8901200vsd.70.1659996269447; 
- Mon, 08 Aug 2022 15:04:29 -0700 (PDT)
-X-Google-Smtp-Source: AA6agR4SALyStfN11bGbwZ6UyCSxMoOcm5sveOKHKta2oqvUc0OVnaryUB752nF8oGJUClSaTgclbg==
-X-Received: by 2002:a67:1d03:0:b0:358:4217:a20d with SMTP id
- d3-20020a671d03000000b003584217a20dmr8901191vsd.70.1659996269102; 
- Mon, 08 Aug 2022 15:04:29 -0700 (PDT)
-Received: from mfo-t470.. ([2804:14c:4e1:83a2:57f5:8be0:d968:5770])
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc;
+ bh=bmKIqbEv83/ZhQUd8YOROC9CZWehHxCiEaJLQDZ/T0g=;
+ b=mVPCQ6aQIQAObZE5jVptgBN1nLS3ZbiHErRfWYXQBlpyAYiDP6jck4ww+qYVHm9TFp
+ Hdn42QdEE/ZRB6TQBRNfYuOze9/y9o9WRWgWPXEZPt1rZnrA1Gx3CvapHhn0S8BNddG9
+ CkhqdgCL2dKSiyFpt9O9/Wtu82KZTW8sykKDWhJOdmOmzEygXLaNHVTZPOblSLM9AWOg
+ 7ezYzZxOuJtuMBWO1+OOMNMJkbrpofCDFm5AJuHYROAiuIZzMRuDvCH2Ev/lSnQbC/wL
+ xvg9odhI610rRDa9u8TMDvr1klAogHXGssThWBfgfwuO5TqRHY2wcSc0+EnokQH5mreM
+ mGCg==
+X-Gm-Message-State: ACgBeo2Xaeiq/4kO1zMAWistCWs2I5kxqjmvh9q+FhjP1ObjM4F7VS5T
+ 3FYsZ73dP3s/t9eYVB2+qsX9ig==
+X-Google-Smtp-Source: AA6agR6MxITsWBPJDP/us496RcdxsF5MAZVB02/dCHMcF9BEsQLfyTpEv0tQrffoavRaA2jjhummaw==
+X-Received: by 2002:a05:620a:4046:b0:6b5:f68a:bb7f with SMTP id
+ i6-20020a05620a404600b006b5f68abb7fmr15743821qko.62.1659998348538; 
+ Mon, 08 Aug 2022 15:39:08 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([185.220.103.12])
  by smtp.gmail.com with ESMTPSA id
- a11-20020a1f980b000000b00377ada9f9f2sm9843448vke.1.2022.08.08.15.04.27
+ v11-20020a05622a014b00b0033b30e8e7a5sm9270706qtw.58.2022.08.08.15.39.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 08 Aug 2022 15:04:28 -0700 (PDT)
-From: Mauricio Faria de Oliveira <mfo@canonical.com>
-To: grub-devel@gnu.org
-Cc: =?UTF-8?q?Peter=20Gro=C3=9Fe?= <pegro@friiks.de>,
- Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH 0/2] templates/linux_xen: Properly handle multiple initrd files
-Date: Mon,  8 Aug 2022 19:04:23 -0300
-Message-Id: <20220808220425.2544313-1-mfo@canonical.com>
-X-Mailer: git-send-email 2.34.1
+ Mon, 08 Aug 2022 15:39:08 -0700 (PDT)
+Date: Mon, 8 Aug 2022 17:39:03 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Xiaotian Wu <wuxiaotian@loongson.cn>
+Cc: grub-devel@gnu.org, git@xen0n.name, daniel.kiper@oracle.com
+Subject: Re: [PATCH v7 10/10] tests: add support for LoongArch
+Message-ID: <20220808173903.2b17113f@crass-HP-ZBook-15-G2>
+In-Reply-To: <81ecc6ac-11bf-a2d6-77b3-fc2ffa87f59a@loongson.cn>
+References: <20220804130143.9406-1-wuxiaotian@loongson.cn>
+ <20220804130143.9406-11-wuxiaotian@loongson.cn>
+ <20220804235829.7de86e1c@crass-HP-ZBook-15-G2>
+ <81ecc6ac-11bf-a2d6-77b3-fc2ffa87f59a@loongson.cn>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.122; envelope-from=mfo@canonical.com;
- helo=smtp-relay-internal-0.canonical.com
-X-Spam_score_int: -44
-X-Spam_score: -4.5
-X-Spam_bar: ----
-X-Spam_report: (-4.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::734;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x734.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -87,161 +83,172 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Aug 2022 22:04:39 -0000
+X-List-Received-Date: Mon, 08 Aug 2022 22:39:13 -0000
 
-The linux_xen template seems to be broken for multiple initrd files.
-Linux fails to boot when it needs a real initrd but early/microcode
-initrd(s) are found by grub-mkconfig.
+On Mon, 8 Aug 2022 16:08:55 +0800
+Xiaotian Wu <wuxiaotian@loongson.cn> wrote:
 
-Patch 1 allows initrd(s) other than the first early/microcode initrd
-to be loaded at all, fixing an implementation error for multiboot[2].
+>=20
+> =E5=9C=A8 2022/8/5 =E4=B8=8B=E5=8D=8812:58, Glenn Washburn =E5=86=99=E9=
+=81=93:
+> > On Thu,  4 Aug 2022 21:01:44 +0800
+> > Xiaotian Wu <wuxiaotian@loongson.cn> wrote:
+> >
+> >> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+> >> ---
+> >>   tests/ahci_test.in       |  2 +-
+> >>   tests/ehci_test.in       |  2 +-
+> >>   tests/ohci_test.in       |  2 +-
+> >>   tests/pata_test.in       |  2 +-
+> >>   tests/uhci_test.in       |  2 +-
+> >>   tests/util/grub-shell.in | 14 ++++++++++++++
+> >>   6 files changed, 19 insertions(+), 5 deletions(-)
+> >>
+> >> diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+> >> index 6d2e61d4e..70646a24e 100644
+> >> --- a/tests/ahci_test.in
+> >> +++ b/tests/ahci_test.in
+> >> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_plat=
+form}" in
+> >>       mips*-arc | mips*-qemu_mips)
+> >>   	exit 77;;
+> >>       # FIXME: No native drivers are available for those
+> >> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> >> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+> >>   	exit 77;;
+> >>   esac
+> >>  =20
+> >> diff --git a/tests/ehci_test.in b/tests/ehci_test.in
+> >> index df671b4b6..bf823a5de 100644
+> >> --- a/tests/ehci_test.in
+> >> +++ b/tests/ehci_test.in
+> >> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_plat=
+form}" in
+> >>       mips*-arc | mips*-qemu_mips)
+> >>   	exit 77;;
+> >>       # FIXME: No native drivers are available for those
+> >> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> >> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+> >>   	exit 77;;
+> >>   esac
+> >>  =20
+> >> diff --git a/tests/ohci_test.in b/tests/ohci_test.in
+> >> index 741ad881f..a40d3bc0a 100644
+> >> --- a/tests/ohci_test.in
+> >> +++ b/tests/ohci_test.in
+> >> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_plat=
+form}" in
+> >>       mips*-arc | mips*-qemu_mips)
+> >>   	exit 77;;
+> >>       # FIXME: No native drivers are available for those
+> >> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> >> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+> >>   	exit 77;;
+> >>   esac
+> >>  =20
+> >> diff --git a/tests/pata_test.in b/tests/pata_test.in
+> >> index 31144a8fd..4d0e7d573 100644
+> >> --- a/tests/pata_test.in
+> >> +++ b/tests/pata_test.in
+> >> @@ -33,7 +33,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_plat=
+form}" in
+> >>       i386-efi)
+> >>   	exit 77;;
+> >>       # FIXME: No native drivers are available for those
+> >> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> >> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+> >>   	exit 77;;
+> >>       i386-ieee1275)
+> >>   	disk=3Dhdb
+> >> diff --git a/tests/uhci_test.in b/tests/uhci_test.in
+> >> index 5aa5eb726..de199a281 100644
+> >> --- a/tests/uhci_test.in
+> >> +++ b/tests/uhci_test.in
+> >> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_plat=
+form}" in
+> >>       mips*-arc | mips*-qemu_mips)
+> >>   	exit 77;;
+> >>       # FIXME: No native drivers are available for those
+> >> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> >> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+> >>   	exit 77;;
+> >>   esac
+> >>  =20
+> >> diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+> >> index 4828afb7c..edf738c2a 100644
+> >> --- a/tests/util/grub-shell.in
+> >> +++ b/tests/util/grub-shell.in
+> >> @@ -194,6 +194,16 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_p=
+latform}" in
+> >>   	disk=3D"device virtio-blk-device,drive=3Dhd1 -drive if=3Dnone,id=3D=
+hd1,file=3D"
+> >>   	serial_port=3Defi0
+> >>   	;;
+> >> +    loongarch64-efi)
+> >> +	qemu=3Dqemu-system-loongarch64
+> >> +	boot=3Dhd
+> >> +	console=3Dconsole
+> >> +	trim=3D1
+> >> +	qemuopts=3D"-machine virt -cpu la464 -smp 2 -nographic -L ${srcdir} \
+> >> +		  -bios edk2-loongarch64-code.fd $qemuopts"
+> >> +	disk=3D"device virtio-blk-pci,drive=3Dhd1 -drive if=3Dnone,id=3Dhd1,=
+file=3D"
+> >> +	serial_port=3D
+> >> +	;;
+> >>       *)
+> >>   	boot=3Dhd
+> >>   	qemu=3Dqemu-system-i386
+> >> @@ -395,6 +405,8 @@ fi
+> >>   if [ x$boot =3D xhd ]; then
+> >>       if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D a=
+rm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D a=
+rm-efi ]; then
+> >>   	device=3D"device virtio-blk-device,drive=3Dhd0 -drive if=3Dnone,id=
+=3Dhd0,file=3D"
+> >> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D =
+loongarch64-efi ]; then
+> >> +	device=3D"device virtio-blk-pci,drive=3Dhd0 -drive if=3Dnone,id=3Dhd=
+0,file=3D"
+> > I thought you were going to change hd0 to "grubdisk" (I actually
+> > suggested grubdev, but I think grubdisk is better).
+> OK, maybe in this patch, I should change the "hd0" to "grubdisk0", "hd1"=
+=20
+> to "grubdisk1", and change the "cd0" to "grubcd"?
 
-Patch 2 allows Linux to get the real initrd as initrd (vs. an early/
-microcode-only initrd), thus being able to boot if it needs a initrd.
+Not exactly, "hd0" should be "grubdisk" and "cd0" should be "grubcd".
+This is to signify that that is where GRUB is being booted from. We do
+not want "hd1" to be "grubdisk1" because GRUB will not be on that disk.
 
-Synthetic tests:
----
+I think I'm seeing a problem with this (and the arm* targets) if --disk
+is given more than once. This in case, there will be multiple drives
+with id=3Dhd1, does qemu get confused by this? The disk handling code in
+grub-shell needs to be updated (not necessarily by you though).
 
-    # touch /boot/xen /boot/microcode.cpio
+Glenn
 
-Original:
-
-    # grub-mkconfig 2>/dev/null | grep -P '^\t(multiboot|module)'
-            multiboot       /boot/xen ...
-            module  /boot/vmlinuz-5.4.0-122-generic ...
-            module  --nounzip   /boot/microcode.cpio /boot/initrd.img-5.4.0-122-generic
-
-Patch 1:
-
-    # grub-mkconfig 2>/dev/null | grep -P '^\t(multiboot|module)'
-            multiboot      /boot/xen ...
-            module  /boot/vmlinuz-5.4.0-122-generic ...
-            module  --nounzip   /boot/microcode.cpio
-            module  --nounzip   /boot/initrd.img-5.4.0-122-generic
-
-Patch 2:
-
-    # grub-mkconfig 2>/dev/null | grep -P '^\t(multiboot|module)'
-            multiboot      /boot/xen ...
-            module  /boot/vmlinuz-5.4.0-122-generic ...
-            module  --nounzip   /boot/initrd.img-5.4.0-122-generic
-            module  --nounzip   /boot/microcode.cpio
-
-    With fake multiboot2 header:
-
-    # echo -en '\xd6\x50\x52\xe8\x00\x00\x00\x00' > /boot/xen
-    # echo -en '\x00\x00\x00\x00\x2a\xaf\xad\x17' >> /boot/xen
-    # echo -en '\x00\x00\x00\x00\x00\x00\x00\x00' >> /boot/xen
-    # echo -en '\x00\x00\x00\x00\x00\x00\x00\x00' >> /boot/xen
-
-    # grub-file --is-x86-multiboot2 /boot/xen; echo $?
-    0
-    
-    # grub-mkconfig 2>/dev/null | grep -P '^\t(multiboot|module)'
-            multiboot2      /boot/xen ...
-            module2 /boot/vmlinuz-5.4.0-122-generic ...
-            module2 --nounzip   /boot/initrd.img-5.4.0-122-generic
-            module2 --nounzip   /boot/microcode.cpio
-
-Regular tests:
----
-
-Debug patch:
-
-    __start_xen() @ xen.git:xen/arch/x86/setup.c
-    ...
-    +for (i = 0; i < mbi->mods_count; i++)
-    +   printk("MODULE %d size %d string %s\n",
-    +          i, mod[i].mod_end - mod[i].mod_start, (char*)__va(mod[i].string));
-    +
-     bitmap_fill(module_map, mbi->mods_count);
-     __clear_bit(0, module_map); /* Dom0 kernel is always first */
-
-For /boot/microcode.cpio:
-
-    $ sudo apt install microcode-initrd # on Ubuntu
-
-    $ du --bytes /boot/...
-    13660416 /boot/vmlinuz-5.4.0-122-generic
-    33062542 /boot/initrd.img-5.4.0-122-generic
-    5045248  /boot/microcode.cpio
-
-Original:
-
-    (XEN) MODULE 0 size 13660416 string placeholder root=UUID=74dd579c-a377-487d-b8f7-bc7c6df13ba1 ro console=ttyS0
-    (XEN) MODULE 1 size 5045248 string /boot/initrd.img-5.4.0-122-generic
-    ...
-    [    2.505207] Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)
-
-Patch 1:
-
-    (XEN) MODULE 0 size 13660416 string placeholder root=UUID=74dd579c-a377-487d-b8f7-bc7c6df13ba1 ro console=ttyS0
-    (XEN) MODULE 1 size 5045248 string
-    (XEN) MODULE 2 size 33062542 string
-    ...
-    [    1.890498] Freeing initrd memory: 4928K
-    ...
-    [    2.710948] Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)
-
-Patch 2:
-
-    (XEN) MODULE 0 size 13660416 string placeholder root=UUID=74dd579c-a377-487d-b8f7-bc7c6df13ba1 ro console=ttyS0
-    (XEN) MODULE 1 size 33062542 string
-    (XEN) MODULE 2 size 5045248 string
-    ...
-    [    1.968578] Freeing initrd memory: 32288K
-    ...
-    [    2.844889] Run /init as init process
-    [    2.916532] systemd-udevd[148]: Starting version 245.4-4ubuntu3.17
-
-Xen code:
----
-
-Key code path for this patchset:
-
-    @ xen.git:xen/arch/x86/setup.c:
-
-    void __init noreturn __start_xen(unsigned long mbi_p)
-    {
-    ...
-        unsigned int initrdidx, ...
-        multiboot_info_t *mbi;
-        module_t *mod;
-        unsigned long ..., module_map[1];
-    ...
-        mbi = __va(mbi_p);
-    ...
-        mod = __va(mbi->mods_addr);
-    ...
-        bitmap_fill(module_map, mbi->mods_count);
-        __clear_bit(0, module_map); /* Dom0 kernel is always first */
-    ...
-        microcode_grab_module(module_map, mbi);
-           # ucode=number can __test_and_clear_bit(number, module_map),
-           # ucode=scan can't.
-    ...
-        initrdidx = find_first_bit(module_map, mbi->mods_count);
-        if ( bitmap_weight(module_map, mbi->mods_count) > 1 )
-        printk(XENLOG_WARNING
-               "Multiple initrd candidates, picking module #%u\n",
-               initrdidx);
-    ...
-        /*
-         * ... The second module, if present, is an initrd ramdisk.
-         */
-        dom0 = create_dom0(mod, modules_headroom,
-                           initrdidx < mbi->mods_count ? mod + initrdidx : NULL,
-                           kextra, loader);
-    ...
-
-Mauricio Faria de Oliveira (2):
-  templates/linux_xen: Properly load multiple initrd files
-  templates/linux_xen: Properly order the multiple initrd files
-
- util/grub.d/20_linux_xen.in | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
--- 
-2.34.1
-
+> >
+> >>       elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D=
+ mips-arc ]; then
+> >>   	device=3D"hdb "
+> >>       else
+> >> @@ -405,6 +417,8 @@ fi
+> >>   if [ x$boot =3D xcd ]; then
+> >>       if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D a=
+rm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D a=
+rm-efi ]; then
+> >>   	device=3D"device virtio-blk-device,drive=3Dcd0 -drive if=3Dnone,id=
+=3Dcd0,media=3Dcdrom,file=3D"
+> >> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D =
+loongarch64-efi ]; then
+> >> +	device=3D"device virtio-blk-pci,drive=3Dcd0 -drive if=3Dnone,id=3Dcd=
+0,media=3Dcdrom,file=3D"
+> > Would be nice to change cd0 to "grubcd" also.
+> >
+> > Glenn
+> >
+> >>       elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D=
+ powerpc-ieee1275 ] && [ x$pseries !=3D xy ] ; then
+> >>   	device=3D"-drive if=3Dide,media=3Dcdrom,file=3D"
+> >>       else
+>=20
 
