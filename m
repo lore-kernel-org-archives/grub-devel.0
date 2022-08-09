@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oLP7q-0002kn-7W
-	for mharc-grub-devel@gnu.org; Tue, 09 Aug 2022 09:18:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57036)
+	id 1oLPEn-0007Na-LY
+	for mharc-grub-devel@gnu.org; Tue, 09 Aug 2022 09:25:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58948)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oLP7i-0002hU-Pl
- for grub-devel@gnu.org; Tue, 09 Aug 2022 09:18:24 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:57467)
+ id 1oLPEm-0007NR-E2
+ for grub-devel@gnu.org; Tue, 09 Aug 2022 09:25:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:57478)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oLP7f-0006Xe-IA
- for grub-devel@gnu.org; Tue, 09 Aug 2022 09:18:18 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59384 "EHLO
+ id 1oLPEk-000834-Ue
+ for grub-devel@gnu.org; Tue, 09 Aug 2022 09:25:36 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:59392 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2149449AbiHINSF (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 9 Aug 2022 15:18:05 +0200
+ id S2153762AbiHINZa (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 9 Aug 2022 15:25:30 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 9 Aug 2022 15:17:59 +0200
+Date: Tue, 9 Aug 2022 15:25:28 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, brutser@perso.be
-Subject: Re: [PATCH] cryptodisk: Support encrypted volumes using detached
- headers on a partition
-Message-ID: <20220809131759.hpv7dwly2qde47ko@tomti.i.net-space.pl>
-References: <20220807051852.1783126-1-development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] grub-shell: Use shell variable instead of autoconf
+Message-ID: <20220809132528.5ylpcjsiuc6rn6re@tomti.i.net-space.pl>
+References: <20220806062631.1679392-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220807051852.1783126-1-development@efficientek.com>
+In-Reply-To: <20220806062631.1679392-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,26 +48,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Aug 2022 13:18:24 -0000
+X-List-Received-Date: Tue, 09 Aug 2022 13:25:36 -0000
 
-On Sun, Aug 07, 2022 at 12:18:52AM -0500, Glenn Washburn wrote:
-> Update the read hook to take into account encrypted volumes on a partition.
-> Grub disk read hooks supply an absolute sector number at which the read is
-> started from. If the encrypted volume is in a partition, the sector number
-> given to the read hook will be offset by the number of the sector at the
-> start of the partition. The read hook then needs to subtract the partition
-> start from the supplied sector to get the correct start sector for the read
-> into the detached header file.
+On Sat, Aug 06, 2022 at 01:26:31AM -0500, Glenn Washburn wrote:
+> By using shell variable that are set once by the expansion of an autoconf
+> variable, the resulting shell script is more easily moved and modified
+> from the build/install directory it was generated for. The resulting
+> script is more readable as well.
 >
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-brutser, may I add on your behalf:
-  Reported-by: brutser <brutser@perso.be>
-  Tested-by: brutser <brutser@perso.be>
-
-Glenn, thank you for fixing this issue!
 
 Daniel
 
