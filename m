@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oLEbb-0006oP-UK
-	for mharc-grub-devel@gnu.org; Mon, 08 Aug 2022 22:04:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33088)
+	id 1oLEbc-0006p6-4H
+	for mharc-grub-devel@gnu.org; Mon, 08 Aug 2022 22:04:28 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33134)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1oLEbQ-0006Zl-C1
- for grub-devel@gnu.org; Mon, 08 Aug 2022 22:04:17 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:55514 helo=loongson.cn)
+ id 1oLEbW-0006db-3z
+ for grub-devel@gnu.org; Mon, 08 Aug 2022 22:04:22 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:55618 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1oLEbN-0003fI-4u
- for grub-devel@gnu.org; Mon, 08 Aug 2022 22:04:16 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oLEbU-0003hJ-2F
+ for grub-devel@gnu.org; Mon, 08 Aug 2022 22:04:21 -0400
 Received: from localhost.localdomain (unknown [192.168.200.1])
- by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxKsyLwPFiqaoKAA--.4507S7;
- Tue, 09 Aug 2022 10:04:07 +0800 (CST)
+ by mail.loongson.cn (Coremail) with SMTP id AQAAf9AxKsyLwPFiqaoKAA--.4507S12; 
+ Tue, 09 Aug 2022 10:04:17 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
  Xiaotian Wu <wuxiaotian@loongson.cn>
-Subject: [PATCH v8 05/10] LoongArch: Add stubs for Linux loading commands
-Date: Tue,  9 Aug 2022 10:03:36 +0800
-Message-Id: <20220809020340.606-6-wuxiaotian@loongson.cn>
+Subject: [PATCH v8 10/10] tests: add support for LoongArch
+Date: Tue,  9 Aug 2022 10:03:41 +0800
+Message-Id: <20220809020340.606-11-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20220809020340.606-1-wuxiaotian@loongson.cn>
 References: <20220809020340.606-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf9AxKsyLwPFiqaoKAA--.4507S7
-X-Coremail-Antispam: 1UD129KBjvJXoWxGr1ruF45XryDJr4kJw45Awb_yoWrJrWxpF
- W3uF15Ka1kGFy3GrZ3JFy5WF45ZFs7uFy2gFy3GanFkr9rJF1xXrn2kFy3K3WkAw42kFWY
- 9FnxWFWUWaykZFJanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: AQAAf9AxKsyLwPFiqaoKAA--.4507S12
+X-Coremail-Antispam: 1UD129KBjvJXoWxWF4fKFy5Gryxuw4rXF1kXwb_yoWrtF4rpa
+ y7Xa4FyF4xGF17W3W8Wa47Jr48Aw4xZryfCryagw4rCan5C34qqF1ay3Z5AF15XasxW3WS
+ vr18Kr9Yqanxuw7anT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQANCF3QvP-ougAAsY
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQANCF3QvP-owgABsh
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -50,118 +50,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Aug 2022 02:04:18 -0000
+X-List-Received-Date: Tue, 09 Aug 2022 02:04:22 -0000
 
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 ---
- grub-core/loader/loongarch64/linux.c | 59 ++++++++++++++++++++++++++++
- include/grub/loongarch64/linux.h     | 31 +++++++++++++++
- 2 files changed, 90 insertions(+)
- create mode 100644 grub-core/loader/loongarch64/linux.c
- create mode 100644 include/grub/loongarch64/linux.h
+ tests/ahci_test.in       |  2 +-
+ tests/ehci_test.in       |  2 +-
+ tests/ohci_test.in       |  2 +-
+ tests/pata_test.in       |  2 +-
+ tests/uhci_test.in       |  2 +-
+ tests/util/grub-shell.in | 14 ++++++++++++++
+ 6 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/grub-core/loader/loongarch64/linux.c b/grub-core/loader/loongarch64/linux.c
-new file mode 100644
-index 000000000..d9d39a20c
---- /dev/null
-+++ b/grub-core/loader/loongarch64/linux.c
-@@ -0,0 +1,59 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/command.h>
-+#include <grub/dl.h>
-+#include <grub/lib/cmdline.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+static grub_err_t
-+grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-+		 int argc __attribute__ ((unused)),
-+		 char *argv[] __attribute__ ((unused)))
-+{
-+  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
-+
-+  return grub_errno;
-+}
-+
-+static grub_err_t
-+grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-+		int argc __attribute__ ((unused)),
-+		char *argv[] __attribute__ ((unused)))
-+{
-+  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
-+
-+  return grub_errno;
-+}
-+
-+static grub_command_t cmd_linux, cmd_initrd;
-+
-+GRUB_MOD_INIT (linux)
-+{
-+  cmd_linux = grub_register_command ("linux", grub_cmd_linux,
-+				     N_("FILE [ARGS...]"), N_("Load Linux."));
-+  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
-+				      N_("FILE"), N_("Load initrd."));
-+}
-+
-+GRUB_MOD_FINI (linux)
-+{
-+  grub_unregister_command (cmd_linux);
-+  grub_unregister_command (cmd_initrd);
-+}
-diff --git a/include/grub/loongarch64/linux.h b/include/grub/loongarch64/linux.h
-new file mode 100644
-index 000000000..76fe693f4
---- /dev/null
-+++ b/include/grub/loongarch64/linux.h
-@@ -0,0 +1,31 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_LOONGARCH64_LINUX_HEADER
-+#define GRUB_LOONGARCH64_LINUX_HEADER 1
-+
-+struct linux_loongarch64_kernel_header
-+{
-+  /*
-+   * TODO
-+   */
-+};
-+
-+#define linux_arch_kernel_header linux_loongarch64_kernel_header
-+
-+#endif /* ! GRUB_LOONGARCH64_LINUX_HEADER */
+diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+index 6d2e61d4e..70646a24e 100644
+--- a/tests/ahci_test.in
++++ b/tests/ahci_test.in
+@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     mips*-arc | mips*-qemu_mips)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+ esac
+ 
+diff --git a/tests/ehci_test.in b/tests/ehci_test.in
+index df671b4b6..bf823a5de 100644
+--- a/tests/ehci_test.in
++++ b/tests/ehci_test.in
+@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     mips*-arc | mips*-qemu_mips)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+ esac
+ 
+diff --git a/tests/ohci_test.in b/tests/ohci_test.in
+index 741ad881f..a40d3bc0a 100644
+--- a/tests/ohci_test.in
++++ b/tests/ohci_test.in
+@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     mips*-arc | mips*-qemu_mips)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+ esac
+ 
+diff --git a/tests/pata_test.in b/tests/pata_test.in
+index 31144a8fd..4d0e7d573 100644
+--- a/tests/pata_test.in
++++ b/tests/pata_test.in
+@@ -33,7 +33,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     i386-efi)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+     i386-ieee1275)
+ 	disk=hdb
+diff --git a/tests/uhci_test.in b/tests/uhci_test.in
+index 5aa5eb726..de199a281 100644
+--- a/tests/uhci_test.in
++++ b/tests/uhci_test.in
+@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     mips*-arc | mips*-qemu_mips)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+ esac
+ 
+diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+index 4828afb7c..2bb213eb9 100644
+--- a/tests/util/grub-shell.in
++++ b/tests/util/grub-shell.in
+@@ -194,6 +194,16 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	disk="device virtio-blk-device,drive=hd1 -drive if=none,id=hd1,file="
+ 	serial_port=efi0
+ 	;;
++    loongarch64-efi)
++	qemu=qemu-system-loongarch64
++	boot=hd
++	console=console
++	trim=1
++	qemuopts="-machine virt -cpu la464 -smp 2 -nographic -L ${srcdir} \
++		  -bios edk2-loongarch64-code.fd $qemuopts"
++	disk="device virtio-blk-pci,drive=hd1 -drive if=none,id=hd1,file="
++	serial_port=
++	;;
+     *)
+ 	boot=hd
+ 	qemu=qemu-system-i386
+@@ -395,6 +405,8 @@ fi
+ if [ x$boot = xhd ]; then
+     if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
+ 	device="device virtio-blk-device,drive=hd0 -drive if=none,id=hd0,file="
++    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
++	device="device virtio-blk-pci,drive=grubdisk -drive if=none,id=grubdisk,file="
+     elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = mips-arc ]; then
+ 	device="hdb "
+     else
+@@ -405,6 +417,8 @@ fi
+ if [ x$boot = xcd ]; then
+     if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
+ 	device="device virtio-blk-device,drive=cd0 -drive if=none,id=cd0,media=cdrom,file="
++    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
++	device="device virtio-blk-pci,drive=grubcd -drive if=none,id=grubcd,media=cdrom,file="
+     elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = powerpc-ieee1275 ] && [ x$pseries != xy ] ; then
+ 	device="-drive if=ide,media=cdrom,file="
+     else
 -- 
 2.35.1
 
