@@ -1,61 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oME0X-0006zL-2Z
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 15:38:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38568)
+	id 1oMEEy-0003gI-KJ
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 15:53:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40186)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oME0U-0006yy-1v
- for grub-devel@gnu.org; Thu, 11 Aug 2022 15:38:14 -0400
-Received: from mail-qv1-xf2f.google.com ([2607:f8b0:4864:20::f2f]:34629)
+ id 1oMEEw-0003g8-Vy
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 15:53:11 -0400
+Received: from mail-qv1-xf2f.google.com ([2607:f8b0:4864:20::f2f]:37687)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oME0S-0005BX-Dw
- for grub-devel@gnu.org; Thu, 11 Aug 2022 15:38:13 -0400
-Received: by mail-qv1-xf2f.google.com with SMTP id u8so14108191qvv.1
- for <grub-devel@gnu.org>; Thu, 11 Aug 2022 12:38:11 -0700 (PDT)
+ id 1oMEEu-00078f-IP
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 15:53:10 -0400
+Received: by mail-qv1-xf2f.google.com with SMTP id m10so14107605qvu.4
+ for <grub-devel@gnu.org>; Thu, 11 Aug 2022 12:53:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=1AvvNtwsyoZ74C08AA+oZ8AS09QAwj2V/0SIgdg+DMw=;
- b=2zmzTzG2V/aAcXiepOWIbDc/z7eoh5N2BTTO9UpfsUlsJ4r16nItn06fuIt1W5mPWk
- kh81P9gogDB/NT7be6nkym2Hu/IHpp0WkaB9CNSgywr6hSeBKA0+NiuJjtj0oI5yS3uj
- JshKpeseEkjqBc6mOx/Uy+JH0n+8FnUCyjKtIH5ssnijJcP9z3vyITOozfjlcrfiaCKt
- LOnDLw2wgLqI6nbB6ZzhtNC9Ory3ipyjIEt0XXszkBqGj+aza5wHHOmgTUczrhSkc2Tv
- 4ONmbotJ4+Yhnqmk/Wn+irbeOJ0hlIWcZQty9jwOsOv3Yrom8zHJKPTSqAs0/xWZw+Cs
- YaUg==
+ bh=iUdV+2v7EW1cGCmG9vltX3AtuA49IH0myMDo8c7FPv0=;
+ b=y/P8piZlPKbmMtztQgXENGcWNonAMxqptCjFAbTElWVuqiVoNxoD+riW56DyIYzL1R
+ UrvCUsapRF4kLmtlrnKAZBp90337BO2pE/CLTtVofio94j9icU6Ka1zKRIRyaLxVSjut
+ ql8WdZAua0rL3S8qZ9ppLKkea9wUb72s2VLXJIZcwKohzsLeN1pZ3zPp5JWekGnW4znZ
+ 2cY1psVjoXkUootH0Zz0MNe3MB9WJtJ3CesSeqPiCuwgpK9T/WLLcdw1xtHexxBsCiWQ
+ 5eYGDs2l6Jyvz6DIvyW+YrO8X3f/DqED2moRnlKBJcXcq153YGmI8/YHhXVuW+avkwxM
+ AJ3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
  :from:to:cc;
- bh=1AvvNtwsyoZ74C08AA+oZ8AS09QAwj2V/0SIgdg+DMw=;
- b=y8a0aDGUrix/YYWIwetQZ0zjqrvFKXFth3umfxa/t0oLyWEKOWfhwlah8PainJoP+v
- /4c4xWPnqD6bWOMjpJwZet2jKcJxBzi5n2ituz4fQH9zRA5XSEvvMkc8TMBfJSRQ/HGX
- Qb95XB7+iyE9ipciFyKaz4n2ca0pnu+chjqXzmmLBEhd+7UMt5OETMzzGMIx087JrMZc
- dkvYTRE2dDpsu1kR0vArI7LJzyBYmmvawLmCctJg5y3mfGCEfiA36DQOXxetwfoj/n7p
- F0VOAUzBLHgfrQU3YXZThEMpgejQzamgFxQIMINtofAhXtfnZZdZi8bqG6PxeuFb8FpX
- 6xOw==
-X-Gm-Message-State: ACgBeo3s36GhI+JqNmfwYhJVNHU+00USHOiedtZFZ9yLJa45oronqXSe
- rZ9U2vUFf+wZjYiYM5Jsgg2uIA==
-X-Google-Smtp-Source: AA6agR6GxUPmsw5SC3qyfUPgu2VtTzYXKss0d+qas8+rOnWnkGESzTz0xQCMkD8zdtSNIPALOAc6rw==
-X-Received: by 2002:ad4:596f:0:b0:484:10b3:4653 with SMTP id
- eq15-20020ad4596f000000b0048410b34653mr661623qvb.86.1660246691241; 
- Thu, 11 Aug 2022 12:38:11 -0700 (PDT)
+ bh=iUdV+2v7EW1cGCmG9vltX3AtuA49IH0myMDo8c7FPv0=;
+ b=5vzG2wShqAr3riFVOJ+ovHkTbWOOxxkxHNYS6EVd+s9OYZ5Xls2LQyX6Ha8KifeGHC
+ ML8PtaNO69Ca3sDMoSlbI2dGyM4wfSglzQ6Oo2r6E3ms2jAT4926lzmZKRWduknofx3J
+ S3VDOoIcw3W+OYV7q/jtpG4Q7R5y8F0oCX4Pz3PkS1ujddgTnKp8s5WWfMo4BfLj0n5P
+ pc7lHNZwe+r0SelVXAxTdiQJ6fOL1MxRrh37IzLpn4W9ZHYYElJpxYoAWKdguJ4ADHMD
+ 3bCghX4HeqdML2G83n2Uks2xg3SaOwpzlK7351E0LxsuDXFFj+2nDPb3yj8g9MxvEThd
+ WMGw==
+X-Gm-Message-State: ACgBeo2xPUig2qRfNdD2/5eMnt61qbokBe186EOlj57Rl1Y/2igKgTLf
+ xlmiDNrPrtBjMz13f7QpaQ5ZyQ==
+X-Google-Smtp-Source: AA6agR678Xup9Gfk26fj3MAbyWpNMSKIgqTG7AX4tm+0PwSRrUzo3g8q2SqVeVOtM+RvjZwooZp+vQ==
+X-Received: by 2002:ad4:5de2:0:b0:477:f5e6:e13 with SMTP id
+ jn2-20020ad45de2000000b00477f5e60e13mr667857qvb.31.1660247587163; 
+ Thu, 11 Aug 2022 12:53:07 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([199.58.83.12])
  by smtp.gmail.com with ESMTPSA id
- br15-20020a05620a460f00b006b99975ad62sm116881qkb.48.2022.08.11.12.38.10
+ m6-20020a05620a24c600b006b60d5a7205sm170739qkn.51.2022.08.11.12.53.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 11 Aug 2022 12:38:11 -0700 (PDT)
-Date: Thu, 11 Aug 2022 14:38:07 -0500
+ Thu, 11 Aug 2022 12:53:07 -0700 (PDT)
+Date: Thu, 11 Aug 2022 14:53:02 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: "Andrea G. Monaco" <andrea.monaco@autistici.org>, Daniel Kiper
- <dkiper@net-space.pl>
+To: Dmitry <reagentoo@gmail.com>, Daniel Kiper <dkiper@net-space.pl>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Add a link to environment variables inside docs
-Message-ID: <20220811143807.1c18fea7@crass-HP-ZBook-15-G2>
-In-Reply-To: <87v9c6x8s5.fsf@autistici.org>
-References: <87v9c6x8s5.fsf@autistici.org>
+Subject: Re: search: Support searching for partition UUID with --part-uuid
+Message-ID: <20220811145302.11cfa636@crass-HP-ZBook-15-G2>
+In-Reply-To: <CABqXoScYM+BnN7joFqfkH3frDNPjKnGg4v2AH4MhNfQhyJJcwQ@mail.gmail.com>
+References: <CABqXoScYM+BnN7joFqfkH3frDNPjKnGg4v2AH4MhNfQhyJJcwQ@mail.gmail.com>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
@@ -81,41 +80,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2022 19:38:14 -0000
+X-List-Received-Date: Thu, 11 Aug 2022 19:53:11 -0000
 
-On Sat, 09 Jan 2021 19:30:34 +0100
-"Andrea G. Monaco" <andrea.monaco@autistici.org> wrote:
+On Tue, 3 Nov 2020 20:45:23 +0300
+Dmitry <reagentoo@gmail.com> wrote:
 
+> Hello,
 > 
-> This is trivial, but it might save some time to beginners. Please
-> consider for insertion.
+> Please review and accept a patch from attachments.
 
-Reviewed-by: Glenn Washburn <development@efficientek.com>
+Attaching a patch makes it hard to review, please resubmit inline using
+git send-email. Also make sure to have your SOB (Signed-off-by) line at
+the end of the commit message.
 
 Glenn
 
+> The changes are similar to the next commits in the upstream (--part-uuid
+> for probe cmd):
+> https://git.savannah.gnu.org/cgit/grub.git/patch/?id=f2b9083f859c7dbf44a7a8e96ee0cf202f9a4187
+> https://git.savannah.gnu.org/cgit/grub.git/patch/?id=c7cb11b2198a07098143ecc67b19497ba25df28f
 > 
-> Cheers,
-> Andrea Monaco
+> Usage:
+> search -p "${partuuid}" -s my_dev
+> or
+> search --part-uuid "${partuuid}" -s my_dev
 > 
 > 
-> ---
->  docs/grub.texi | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+> Thanks,
 > 
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index eeac9b2ce..99343d272 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -5121,7 +5121,9 @@ This command is only available on PC BIOS systems.
->  
->  @deffn Command set [envvar=value]
->  Set the environment variable @var{envvar} to @var{value}. If invoked with no
-> -arguments, print all environment variables with their values.
-> +arguments, print all environment variables with their values. For the list of
-> +environment variables currently used by GRUB itself see the relevant section
-> +@pxref{Environment}.
->  @end deffn
->  
->  
+> Dmitry
 
