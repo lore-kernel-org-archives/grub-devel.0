@@ -1,67 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMC4z-00065h-UL
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 13:34:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46128)
+	id 1oMCBV-0004qg-7M
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 13:41:29 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47296)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <diegodo@linux.vnet.ibm.com>)
- id 1oMC4u-00063o-Ns
- for grub-devel@gnu.org; Thu, 11 Aug 2022 13:34:41 -0400
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:7244)
+ id 1oMCBO-0004nQ-S4
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 13:41:23 -0400
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:16910)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <diegodo@linux.vnet.ibm.com>)
- id 1oMC4s-0003dn-LN
- for grub-devel@gnu.org; Thu, 11 Aug 2022 13:34:40 -0400
-Received: from pps.filterd (m0187473.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 27BHEGPX038455;
- Thu, 11 Aug 2022 17:33:34 GMT
+ id 1oMCBL-0004hX-AR
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 13:41:20 -0400
+Received: from pps.filterd (m0098409.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 27BHRlFX032365;
+ Thu, 11 Aug 2022 17:41:17 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
  h=from : to : cc : subject
  : date : message-id : content-transfer-encoding : mime-version; s=pp1;
  bh=Yp3yTiAMplC6RwBN2Qj81sdL4wRipW01srmpPq3+kgw=;
- b=oBNKGDA8gqmPEW2tvuW40zAfZlhOTccPODmdhnvg+UTwidyuYc/XFVk+XQLkMTXeVzSE
- bKE4WHjn3K7+6EMVxYTsUbZgMEG04wRG4qWYay1Dz60gVVgt4mVXGf+9MqkZxJhXjrjM
- XsiUuvR0udZMvgwrmNGW58zq4DLM+JIKC8FidNPZ5Gvx1itm/EOmFQu1jHhmHsduC5EG
- Gw9TY6AmZHCUKXCXhRfLYS2RpFjXbqfYUUG2/xbIPSdmaI0ZWgf4rAETRpzDKbQsiEiu
- 1lOAB3VMyz6oSoUz3BsTFiti5b3KyFEDBifIt6lcZIDhbwOHw9NiRy5/Yitdcqq1t0xW JQ== 
-Received: from ppma05wdc.us.ibm.com (1b.90.2fa9.ip4.static.sl-reverse.com
- [169.47.144.27])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3hw6010g04-1
+ b=qtP0Ir4CAgcDJPruQikHTI1FT7AZy3umY+zIq1DrGeuXVnlcxu/dlMUpgapxnrxaa7Z8
+ AuWQ61xy+5X37PDDxeKFizFenGTfJnLaQx/9imTbexbrQclYy5TNIQ9+Rd8pBXYgAdoh
+ TA3kubO/0Nux9qNF+5i5jDkSPRc296F81clVAgHnhzeifdQEHITOk0MN+Tvr2e4MJj90
+ bG7JKKMRj5nacJeDVIKGyGIp88igWeVbDMz9i+C5tcmsLiFd6ppbg3DTQrmA4RR/qFXJ
+ X7++HbFGLcS3sWj8JWgcs3KSItt1z+Em1awTeq4y/58HtYFn0m2yvWbN99Zh0vjd3ZrX XA== 
+Received: from ppma03dal.us.ibm.com (b.bd.3ea9.ip4.static.sl-reverse.com
+ [169.62.189.11])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3hw66m8db4-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 11 Aug 2022 17:33:34 +0000
-Received: from pps.filterd (ppma05wdc.us.ibm.com [127.0.0.1])
- by ppma05wdc.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 27BH4nZr014591;
- Thu, 11 Aug 2022 17:33:33 GMT
-Received: from b03cxnp07029.gho.boulder.ibm.com
- (b03cxnp07029.gho.boulder.ibm.com [9.17.130.16])
- by ppma05wdc.us.ibm.com with ESMTP id 3hvcmrfn62-1
+ Thu, 11 Aug 2022 17:41:16 +0000
+Received: from pps.filterd (ppma03dal.us.ibm.com [127.0.0.1])
+ by ppma03dal.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 27BHZL7c032498;
+ Thu, 11 Aug 2022 17:41:16 GMT
+Received: from b01cxnp23032.gho.pok.ibm.com (b01cxnp23032.gho.pok.ibm.com
+ [9.57.198.27]) by ppma03dal.us.ibm.com with ESMTP id 3huwvkqbfn-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 11 Aug 2022 17:33:32 +0000
-Received: from b03ledav005.gho.boulder.ibm.com
- (b03ledav005.gho.boulder.ibm.com [9.17.130.236])
- by b03cxnp07029.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 27BHXVVW36897216
+ Thu, 11 Aug 2022 17:41:16 +0000
+Received: from b01ledav006.gho.pok.ibm.com (b01ledav006.gho.pok.ibm.com
+ [9.57.199.111])
+ by b01cxnp23032.gho.pok.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 27BHfFJk4391540
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 11 Aug 2022 17:33:32 GMT
-Received: from b03ledav005.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id DB492BE051;
- Thu, 11 Aug 2022 17:33:31 +0000 (GMT)
-Received: from b03ledav005.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 0901CBE04F;
- Thu, 11 Aug 2022 17:33:30 +0000 (GMT)
+ Thu, 11 Aug 2022 17:41:15 GMT
+Received: from b01ledav006.gho.pok.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 26909AC05E;
+ Thu, 11 Aug 2022 17:41:15 +0000 (GMT)
+Received: from b01ledav006.gho.pok.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 1289DAC05B;
+ Thu, 11 Aug 2022 17:41:14 +0000 (GMT)
 Received: from li-a164bb4c-3059-11b2-a85c-f2835233ac47.ibm.com.com (unknown
- [9.211.95.36])
- by b03ledav005.gho.boulder.ibm.com (Postfix) with ESMTP;
- Thu, 11 Aug 2022 17:33:30 +0000 (GMT)
+ [9.211.95.36]) by b01ledav006.gho.pok.ibm.com (Postfix) with ESMTP;
+ Thu, 11 Aug 2022 17:41:13 +0000 (GMT)
 From: Diego Domingos <diegodo@linux.vnet.ibm.com>
 To: grub-devel@gnu.org
 Cc: stefanb@linux.ibm.com, dja@axtens.net
-Subject: [PATCH 0/6] Dynamic allocation of memory regions and IBM vTPM v2
-Date: Thu, 11 Aug 2022 14:33:12 -0300
-Message-Id: <20220811173318.1147780-1-diegodo@linux.vnet.ibm.com>
+Subject: [PATCH 0/6] Dynamic allocation of memory regions and IBM vTPM v2 
+Date: Thu, 11 Aug 2022 14:40:58 -0300
+Message-Id: <20220811174104.1148447-1-diegodo@linux.vnet.ibm.com>
 X-Mailer: git-send-email 2.31.1
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: NLXmHOerrdED-l-T-aIWwzQJUPWM0REc
-X-Proofpoint-ORIG-GUID: NLXmHOerrdED-l-T-aIWwzQJUPWM0REc
+X-Proofpoint-GUID: NgtCY_J3T_ej_CMBjnlcn19cijh_r2A2
+X-Proofpoint-ORIG-GUID: NgtCY_J3T_ej_CMBjnlcn19cijh_r2A2
 Content-Transfer-Encoding: 8bit
 X-Proofpoint-UnRewURL: 0 URL was un-rewritten
 MIME-Version: 1.0
@@ -69,11 +67,11 @@ X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.205,Aquarius:18.0.883,Hydra:6.0.517,FMLib:17.11.122.1
  definitions=2022-08-11_11,2022-08-11_01,2022-06-22_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0
- priorityscore=1501 malwarescore=0 phishscore=0 mlxscore=0 clxscore=1011
- impostorscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0
- mlxlogscore=999 adultscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.12.0-2207270000 definitions=main-2208110057
+ impostorscore=0
+ lowpriorityscore=0 suspectscore=0 mlxlogscore=999 malwarescore=0
+ bulkscore=0 adultscore=0 phishscore=0 priorityscore=1501 clxscore=1015
+ spamscore=0 mlxscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2207270000 definitions=main-2208110057
 Received-SPF: none client-ip=148.163.156.1;
  envelope-from=diegodo@linux.vnet.ibm.com; helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -19
@@ -95,7 +93,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2022 17:34:42 -0000
+X-List-Received-Date: Thu, 11 Aug 2022 17:41:23 -0000
 
 Hello,
 
@@ -125,6 +123,7 @@ Daniel Axtens (4):
 
 Stefan Berger (1):
   ibmvtpm: Add support for trusted boot using a vTPM 2.0
+
 
 
 
