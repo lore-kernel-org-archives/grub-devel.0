@@ -1,82 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMCBv-00058t-8I
+	id 1oMCBv-00059J-Gh
 	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 13:41:55 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47420)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47392)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <diegodo@linux.vnet.ibm.com>)
- id 1oMCBc-0004xs-KS
- for grub-devel@gnu.org; Thu, 11 Aug 2022 13:41:39 -0400
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:38944)
+ id 1oMCBZ-0004vu-1l
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 13:41:33 -0400
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:15740)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <diegodo@linux.vnet.ibm.com>)
- id 1oMCBa-0004kc-Ta
- for grub-devel@gnu.org; Thu, 11 Aug 2022 13:41:36 -0400
-Received: from pps.filterd (m0098410.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 27BHRAs4029253;
- Thu, 11 Aug 2022 17:41:33 GMT
+ id 1oMCBV-0004jr-FH
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 13:41:31 -0400
+Received: from pps.filterd (m0127361.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 27BHbrGe003917;
+ Thu, 11 Aug 2022 17:41:28 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
  h=from : to : cc : subject
- : date : message-id : in-reply-to : references : mime-version :
- content-transfer-encoding; s=pp1;
- bh=cW24/J1lrMm2OFttpHrP/ZxiburWjUeO2EN/rzBod9I=;
- b=Exu6tu5sXqbnjKTJiLoC/8ED652+z/Wm59w8NFzVyXL+MpH5A3fM35ss2OcKTX0/PqL+
- sZQAhltx1wMEUofW+RcWn1Thk2PjaoyLq6Jd0eXQNc5UuEmaYwzBujn9hSWphi9mRSft
- tE8hZ+LzLzYjbWtFZOl3Hu5FWO4U8Mc/0D1g5Y2lhWuSKzXuwklTVlqPua6rKsVpRm1I
- BLz7NYFIR6bX5asdXYQdHZXfwnBM8VERjtaPtZMTOGh/lEKWKSf+wt2UGDmPJYVDAd1r
- gcp/3HMY5jOfvxU8pglEkeBpwxfKs1QzEhQhMGrI0W55nDByMuFljd4FxS+jGqAZruZp TA== 
-Received: from ppma01wdc.us.ibm.com (fd.55.37a9.ip4.static.sl-reverse.com
- [169.55.85.253])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3hw664rbun-1
+ : date : message-id : in-reply-to : references : content-transfer-encoding
+ : mime-version; s=pp1; bh=ZdKaK+UXaPS+NqFSqwNBk8T2f1MXdoMFrAnwKT9S2pM=;
+ b=jeAvqX37A7/cb1DhtOs0sCO5lyp47wWkLjtyRP4mCrlXWddC02KQlbasSiCisJtdKsEd
+ g0ZMtfZbUVlt9KsYNQn7xREOP1uPL/jzvLhlQ5pYsAA7AAU8ynD5UIVbka1EmswDnJbd
+ kZlQW54nMmQgLpHm32wtjaBzIzbRXuCqbHvt5bxTyvHvrrkb4kXd9hwAymaw7ssa0u5l
+ Q+8fRo5/a7k46AwhGl7fd+btqI6q4HI0PrAgsQ00eDfanRxzCUMyoxaIyZ5Y5bqC9aPn
+ svXaDqda2/qBPzcB7iX73EuRybGqGOFdpPGYchm+qap5wNaAHMQx2AiQL9LuXYyVq2M2 Pg== 
+Received: from ppma05wdc.us.ibm.com (1b.90.2fa9.ip4.static.sl-reverse.com
+ [169.47.144.27])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3hw5hwhq6p-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 11 Aug 2022 17:41:32 +0000
-Received: from pps.filterd (ppma01wdc.us.ibm.com [127.0.0.1])
- by ppma01wdc.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 27BHZmBa030683;
- Thu, 11 Aug 2022 17:41:31 GMT
-Received: from b01cxnp23034.gho.pok.ibm.com (b01cxnp23034.gho.pok.ibm.com
- [9.57.198.29]) by ppma01wdc.us.ibm.com with ESMTP id 3huwvqm4d8-1
+ Thu, 11 Aug 2022 17:41:27 +0000
+Received: from pps.filterd (ppma05wdc.us.ibm.com [127.0.0.1])
+ by ppma05wdc.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 27BHYmb7012794;
+ Thu, 11 Aug 2022 17:41:27 GMT
+Received: from b01cxnp22034.gho.pok.ibm.com (b01cxnp22034.gho.pok.ibm.com
+ [9.57.198.24]) by ppma05wdc.us.ibm.com with ESMTP id 3hvcmrfp73-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 11 Aug 2022 17:41:31 +0000
+ Thu, 11 Aug 2022 17:41:27 +0000
 Received: from b01ledav006.gho.pok.ibm.com (b01ledav006.gho.pok.ibm.com
  [9.57.199.111])
- by b01cxnp23034.gho.pok.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 27BHfVGt57606618
+ by b01cxnp22034.gho.pok.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 27BHfQUj40829432
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 11 Aug 2022 17:41:31 GMT
+ Thu, 11 Aug 2022 17:41:26 GMT
 Received: from b01ledav006.gho.pok.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 2F73BAC05B;
- Thu, 11 Aug 2022 17:41:31 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 49B8DAC059;
+ Thu, 11 Aug 2022 17:41:26 +0000 (GMT)
 Received: from b01ledav006.gho.pok.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id DE166AC059;
- Thu, 11 Aug 2022 17:41:29 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 36385AC05B;
+ Thu, 11 Aug 2022 17:41:25 +0000 (GMT)
 Received: from li-a164bb4c-3059-11b2-a85c-f2835233ac47.ibm.com.com (unknown
  [9.211.95.36]) by b01ledav006.gho.pok.ibm.com (Postfix) with ESMTP;
- Thu, 11 Aug 2022 17:41:29 +0000 (GMT)
+ Thu, 11 Aug 2022 17:41:24 +0000 (GMT)
 From: Diego Domingos <diegodo@linux.vnet.ibm.com>
 To: grub-devel@gnu.org
-Cc: stefanb@linux.ibm.com, dja@axtens.net,
- Diego Domingos <diegodo@linux.vnet.ibm.com>
-Subject: [PATCH 6/6] ieee1275: implement vec5 for cas negotiation
-Date: Thu, 11 Aug 2022 14:41:04 -0300
-Message-Id: <20220811174104.1148447-7-diegodo@linux.vnet.ibm.com>
+Cc: stefanb@linux.ibm.com, dja@axtens.net
+Subject: [PATCH 4/6] Add memtool module with memory allocation stress-test
+Date: Thu, 11 Aug 2022 14:41:02 -0300
+Message-Id: <20220811174104.1148447-5-diegodo@linux.vnet.ibm.com>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <20220811174104.1148447-1-diegodo@linux.vnet.ibm.com>
 References: <20220811174104.1148447-1-diegodo@linux.vnet.ibm.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: drrb902kv8TCSkSXk28788ecBtQ0Py7l
-X-Proofpoint-ORIG-GUID: drrb902kv8TCSkSXk28788ecBtQ0Py7l
+X-Proofpoint-ORIG-GUID: 2kG_yxJdvrgTjZmjw_5Oei7i8jP3mgm5
+X-Proofpoint-GUID: 2kG_yxJdvrgTjZmjw_5Oei7i8jP3mgm5
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+MIME-Version: 1.0
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.205,Aquarius:18.0.883,Hydra:6.0.517,FMLib:17.11.122.1
  definitions=2022-08-11_11,2022-08-11_01,2022-06-22_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015
- adultscore=0 mlxscore=0 phishscore=0 lowpriorityscore=0 suspectscore=0
- priorityscore=1501 bulkscore=0 mlxlogscore=999 malwarescore=0
- impostorscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ impostorscore=0
+ lowpriorityscore=0 phishscore=0 mlxscore=0 priorityscore=1501
+ mlxlogscore=999 malwarescore=0 adultscore=0 clxscore=1015 bulkscore=0
+ suspectscore=0 spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
  engine=8.12.0-2207270000 definitions=main-2208110057
-Received-SPF: none client-ip=148.163.156.1;
- envelope-from=diegodo@linux.vnet.ibm.com; helo=mx0a-001b2d01.pphosted.com
+Received-SPF: none client-ip=148.163.158.5;
+ envelope-from=diegodo@linux.vnet.ibm.com; helo=mx0b-001b2d01.pphosted.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -96,74 +95,228 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2022 17:41:39 -0000
+X-List-Received-Date: Thu, 11 Aug 2022 17:41:34 -0000
 
-As a legacy support, if the vector 5 is not implemented, Power Hypervisor will
-consider the max CPUs as 64 instead 256 currently supported during
-client-architecture-support negotiation.
+From: Daniel Axtens <dja@axtens.net>
 
-This patch implements the vector 5 and set the MAX CPUs to 256 while setting the
-others values to 0 (default).
+When working on memory, it's nice to be able to test your work.
 
-Signed-off-by: Diego Domingos <diegodo@linux.vnet.ibm.com>
+Add a memtest module. When compiled with --enable-mm-debug, it exposes
+3 commands:
 
+ * lsmem - print all allocations and free space in all regions
+ * lsfreemem - print free space in all regions
+
+ * stress_big_allocs - stress test large allocations:
+  - how much memory can we allocate in one chunk?
+  - how many 1MB chunks can we allocate?
+  - check that gap-filling works with a 1MB aligned 900kB alloc + a
+     100kB alloc.
+
+Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/kern/ieee1275/init.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ grub-core/Makefile.core.def   |   5 ++
+ grub-core/commands/memtools.c | 155 ++++++++++++++++++++++++++++++++++
+ grub-core/kern/mm.c           |   4 +
+ 3 files changed, 164 insertions(+)
+ create mode 100644 grub-core/commands/memtools.c
 
-diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index ec591e6e1..26d3c7a33 100644
---- a/grub-core/kern/ieee1275/init.c
-+++ b/grub-core/kern/ieee1275/init.c
-@@ -494,6 +494,19 @@ struct option_vector2 {
-   grub_uint8_t max_pft_size;
- } __attribute__((packed));
- 
-+struct option_vector5 {
-+        grub_uint8_t byte1;
-+        grub_uint8_t byte2;
-+        grub_uint8_t byte3;
-+        grub_uint8_t cmo;
-+        grub_uint8_t associativity;
-+        grub_uint8_t bin_opts;
-+        grub_uint8_t micro_checkpoint;
-+        grub_uint8_t reserved0;
-+        grub_uint32_t max_cpus;
-+} __attribute__((packed));
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 5212dfab1..485169d53 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -2538,3 +2538,8 @@ module = {
+   common = commands/i386/wrmsr.c;
+   enable = x86;
+ };
++
++module = {
++  name = memtools;
++  common = commands/memtools.c;
++};
+diff --git a/grub-core/commands/memtools.c b/grub-core/commands/memtools.c
+new file mode 100644
+index 000000000..bb4ad359e
+--- /dev/null
++++ b/grub-core/commands/memtools.c
+@@ -0,0 +1,155 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2021 Free Software Foundation, Inc.
++ *  Copyright (C) 2021 IBM Corporation
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <config.h>
++#include <grub/dl.h>
++#include <grub/misc.h>
++#include <grub/command.h>
++#include <grub/i18n.h>
++#include <grub/memory.h>
++#include <grub/mm.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++#ifdef MM_DEBUG
++
++static grub_err_t
++grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
++		 int argc __attribute__ ((unused)),
++		 char **args __attribute__ ((unused)))
++
++{
++#ifndef GRUB_MACHINE_EMU
++  grub_mm_dump(0);
++#endif
++
++  return 0;
++}
++
++static grub_err_t
++grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
++		    int argc __attribute__ ((unused)),
++		    char **args __attribute__ ((unused)))
++
++{
++#ifndef GRUB_MACHINE_EMU
++  grub_mm_dump_free();
++#endif
++
++  return 0;
++}
 +
 +
- struct pvr_entry {
-   grub_uint32_t mask;
-   grub_uint32_t entry;
-@@ -512,6 +525,8 @@ struct cas_vector {
-   grub_uint16_t vec3;
-   grub_uint8_t vec4_size;
-   grub_uint16_t vec4;
-+  grub_uint8_t vec5_size;
-+  struct option_vector5 vec5;
- } __attribute__((packed));
- 
- /*
-@@ -534,7 +549,7 @@ grub_ieee1275_ibm_cas (void)
-   } args;
-   struct cas_vector vector = {
-     .pvr_list = { { 0x00000000, 0xffffffff } }, /* any processor */
--    .num_vecs = 4 - 1,
-+    .num_vecs = 5 - 1,
-     .vec1_size = 0,
-     .vec1 = 0x80, /* ignore */
-     .vec2_size = 1 + sizeof(struct option_vector2) - 2,
-@@ -545,6 +560,10 @@ grub_ieee1275_ibm_cas (void)
-     .vec3 = 0x00e0, /* ask for FP + VMX + DFP but don't halt if unsatisfied */
-     .vec4_size = 2 - 1,
-     .vec4 = 0x0001, /* set required minimum capacity % to the lowest value */
-+    .vec5_size = 1 + sizeof(struct option_vector5) - 2,
-+    .vec5 = {
-+	0, 0, 0, 0, 0, 0, 0, 0, 256
++static grub_err_t
++grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ ((unused)),
++			    int argc __attribute__ ((unused)),
++			    char **args __attribute__ ((unused)))
++{
++  int i, max_mb, blocks_alloced;
++  void *mem;
++  void **blocklist;
++
++  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
++  for (i = 1; i < 1024; i++) {
++    grub_printf ("%d MB . ", i);
++    mem = grub_malloc (i * 1024 * 1024);
++    if (mem == NULL)
++      {
++	grub_printf ("failed\n");
++	break;
++      }
++    else
++      grub_free (mem);
++
++    if (i % 10 == 0)
++      grub_printf ("\n");
++  }
++
++  max_mb = i - 1;
++  grub_printf ("Max sized allocation we did was %d MB\n", max_mb);
++  
++  grub_printf ("Test 2: 1MB at a time, max 4GB\n");
++  blocklist = grub_calloc (4096, sizeof (void *));
++  for (i = 0; i < 4096; i++)
++    {
++      blocklist[i] = grub_malloc (1024 * 1024);
++      if (!blocklist[i])
++	{
++	  grub_printf ("Ran out of memory at iteration %d\n", i);
++	  break;
++	}
 +    }
-   };
++  blocks_alloced = i;
++  for (i = 0; i < blocks_alloced; i++)
++    grub_free (blocklist[i]);
++
++  grub_printf ("\nTest 3: 1MB aligned 900kB + 100kB\n");
++  //grub_mm_debug=1;
++  for (i = 0; i < 4096; i += 2)
++    {
++      blocklist[i] = grub_memalign (1024 * 1024, 900 * 1024);
++      if (!blocklist[i])
++	{
++	  grub_printf ("Failed big allocation, iteration %d\n", i);
++	  blocks_alloced = i;
++	  break;
++	}
++
++      blocklist[i + 1] = grub_malloc (100 * 1024);
++      if (!blocklist[i + 1])
++	{
++	  grub_printf ("Failed small allocation, iteration %d\n", i);
++	  blocks_alloced = i + 1;
++	  break;
++	}
++      grub_printf (".");
++    }
++  for (i = 0; i < blocks_alloced; i++)
++    grub_free (blocklist[i]);
++
++  grub_free (blocklist);
++
++  grub_errno = GRUB_ERR_NONE;
++  return GRUB_ERR_NONE;
++}
++
++static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;
++
++#endif /* MM_DEBUG */
++
++GRUB_MOD_INIT(memtools)
++{
++#ifdef MM_DEBUG
++  cmd_lsmem = grub_register_command ("lsmem", grub_cmd_lsmem,
++				     0, N_("List free and allocated memory blocks."));
++  cmd_lsfreemem = grub_register_command ("lsfreemem", grub_cmd_lsfreemem,
++					 0, N_("List free memory blocks."));
++  cmd_sba = grub_register_command ("stress_big_allocs", grub_cmd_stress_big_allocs,
++  				   0, N_("Stress test large allocations."));
++#endif
++}
++
++GRUB_MOD_FINI(memtools)
++{
++#ifdef MM_DEBUG
++  grub_unregister_command (cmd_lsmem);
++  grub_unregister_command (cmd_lsfreemem);
++  grub_unregister_command (cmd_sba);
++#endif
++}
+diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+index 75f6eacbe..c341d4f60 100644
+--- a/grub-core/kern/mm.c
++++ b/grub-core/kern/mm.c
+@@ -664,6 +664,8 @@ grub_mm_dump_free (void)
+     {
+       grub_mm_header_t p;
  
-   INIT_IEEE1275_COMMON (&args.common, "call-method", 3, 2);
++      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
++
+       /* Follow the free list.  */
+       p = r->first;
+       do
+@@ -691,6 +693,8 @@ grub_mm_dump (unsigned lineno)
+     {
+       grub_mm_header_t p;
+ 
++      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
++
+       for (p = (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + 1),
+ 					    GRUB_MM_ALIGN);
+ 	   (grub_addr_t) p < (grub_addr_t) (r+1) + r->size;
 -- 
 2.31.1
 
