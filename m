@@ -1,76 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMDZj-0003zo-7z
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 15:10:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34854)
+	id 1oMDdt-0000up-V3
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 15:14:53 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35400)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mfo@canonical.com>) id 1oMDZg-0003w2-Ib
- for grub-devel@gnu.org; Thu, 11 Aug 2022 15:10:32 -0400
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122]:47314)
+ (Exim 4.90_1) (envelope-from <mauricio.oliveira@canonical.com>)
+ id 1oMDdj-0000rk-FV
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 15:14:45 -0400
+Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122]:47428)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mfo@canonical.com>) id 1oMDZe-0001QY-Q8
- for grub-devel@gnu.org; Thu, 11 Aug 2022 15:10:32 -0400
-Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com
- [209.85.222.72])
+ (Exim 4.90_1) (envelope-from <mauricio.oliveira@canonical.com>)
+ id 1oMDdg-0001iE-Ox
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 15:14:42 -0400
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com
+ [209.85.167.197])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 7E6943FB95
- for <grub-devel@gnu.org>; Thu, 11 Aug 2022 19:10:29 +0000 (UTC)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 60DA13FB91
+ for <grub-devel@gnu.org>; Thu, 11 Aug 2022 19:14:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1660245029;
- bh=Bku1QWFjoN5ugmM4WYD4XEpuzkdpLBaIxy3t9egl2dU=;
- h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
- MIME-Version;
- b=veFCjXNrgHwp7PlSgIkzJ1re+NvzmQA+5bK55VyPrRJu1741Kv9qZA4nWt48kicLO
- xQrPFEYlXl+eblhmvpll7gZvsTjN+dUG8gELao8HH9V73nhzXtD47buRKu+O9Ww6yl
- otyi14ZjS5VXKq+vhPeQNJ2FVCN4Q3wVsqwV9o8zAn7c7nlZU/hdo1vEDp9e9VeY8p
- gi1AXSaOtPkhhO6F0e16UAXTa4THhlicoDpTnYx/NH5H/a0HI80ruPIzDLqP7qQhHO
- uAawwc29Q2L7FgDb/xfeSqbLxcdHX2812vvfAfAqrYgKCltXVezny8eiRbYoU97/KC
- zuY5JIfq7Gt0A==
-Received: by mail-ua1-f72.google.com with SMTP id
- o16-20020a9f3510000000b00384cbd2f765so3773417uao.2
- for <grub-devel@gnu.org>; Thu, 11 Aug 2022 12:10:29 -0700 (PDT)
+ s=20210705; t=1660245278;
+ bh=m48GXp1Gcpr/aMdQxUGRjCEJWNXfCdxDvOzB3EZS6AQ=;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+ To:Cc:Content-Type;
+ b=Y92xsZMf8QjtZ1WBPBcppfho7ltuTCK1g3t1T1kMlFScYl2IafTgFwuk3DPd6LWfu
+ PxzV9K65mGaZKHwcD8fkQXlZhHhkBWosEWgxK8NWF3tAMr+0rbkHuKrLvdK/DcogjX
+ zQO9cbWtghosL6A1cUYKeOZWoToP1IjAmoHVMvvsrh3S8SAyyLcoqpvdf/+V6qKGWU
+ R/IHiludzdoARW4FhOhVDW41j5rKz49PXSCFsIzJ8w38t5+LhdRl/tf+FCowo988D8
+ eFPfA2ZcpzYkex7Pt2HWFaJRAnEIrdg3WLZrujeK9RfRzlgigdJ/yHKoVTQHvZMJS9
+ Dz5XBSNDBTzhQ==
+Received: by mail-oi1-f197.google.com with SMTP id
+ bj34-20020a05680819a200b00343644f7ddeso339781oib.2
+ for <grub-devel@gnu.org>; Thu, 11 Aug 2022 12:14:38 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc;
- bh=Bku1QWFjoN5ugmM4WYD4XEpuzkdpLBaIxy3t9egl2dU=;
- b=3JrQX+bDLynRVtzi719yg0vS+TTJtMTjOGumUQNN/xNV3g08SRIjZtcll+5yPUh8aK
- dB2gEUEgrPHmtwWSyP63pqEKA25lXb9r0KNB46LmuIAIll5s7fhgxj6YZiJ5PbGJa99n
- 3KhJjQgpRJxwU8/gEvob5n3DlhCB+X5jcEn3kuOIihwEbzt3cK5S4WU+6GRxJ91VeGE/
- YMrXTsFUyslmbwFI0bVUs3je3UAwYxHqCKIVLMQQodMsm4Pj8oEig0ZudozQ/yMahqkZ
- WVgIYOToyaA5H0RTMUrgAphQRiO3kgQCKs4ovJzI+3odmFEnvJvc+K2vrvgYUuXfT7nn
- lfxw==
-X-Gm-Message-State: ACgBeo2V8tSSqQg10KtcI4tFIR3LGwkyZIaNGcuWrVHSgkjNef4Yyo95
- Yxu4TMy7JpkbPBM+RkN+5+msYTzCv434zNP5Bj8dA/dX+Bpc6Y6sARJL9zPP9T2uIXXWL5RX1WP
- 4gpd4nReMquoDg8TgarC7I5eZ6Luz
-X-Received: by 2002:a05:6102:238d:b0:388:b4aa:9f37 with SMTP id
- v13-20020a056102238d00b00388b4aa9f37mr343527vsr.31.1660245028264; 
- Thu, 11 Aug 2022 12:10:28 -0700 (PDT)
-X-Google-Smtp-Source: AA6agR7sJF0r7Bab4TEClDzx3QZJkVijmAqmhpwSOj/n3f6ue0JTLlUNFDAzWPlrmv2No7ACNyKt7g==
-X-Received: by 2002:a05:6102:238d:b0:388:b4aa:9f37 with SMTP id
- v13-20020a056102238d00b00388b4aa9f37mr343511vsr.31.1660245027975; 
- Thu, 11 Aug 2022 12:10:27 -0700 (PDT)
-Received: from localhost.localdomain ([2804:14c:4e1:83a2:2ee9:2118:a2dc:3dd6])
- by smtp.gmail.com with ESMTPSA id
- g7-20020a67ea07000000b00384b60a5160sm120094vso.12.2022.08.11.12.10.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 11 Aug 2022 12:10:27 -0700 (PDT)
-From: Mauricio Faria de Oliveira <mfo@canonical.com>
-To: xen-devel@lists.xenproject.org,
-	grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>,
- =?UTF-8?q?Peter=20Gro=C3=9Fe?= <pegro@friiks.de>
-Subject: [PATCH 2/2] templates/linux_xen: Properly order the multiple initrd
- files
-Date: Thu, 11 Aug 2022 16:10:14 -0300
-Message-Id: <20220811191014.139882-3-mfo@canonical.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20220811191014.139882-1-mfo@canonical.com>
-References: <20220811191014.139882-1-mfo@canonical.com>
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc;
+ bh=m48GXp1Gcpr/aMdQxUGRjCEJWNXfCdxDvOzB3EZS6AQ=;
+ b=DrovAA0yEzW0GpOuumzr3bZ8XamBUlE6w9YeEYh3ydYX9OWxwX+dNaNSTWl5006dmg
+ 6kMAqTk0AaA58LvJDdPfsph+P1xEdxP9Dy1eM7W6K2Opy+t9KbvD4eL3WEmI+xRBFDGO
+ E7TuMmqktMQWYg5DWgA1DC2t2qPR6v2n0IROYULd2EfZnTfOp72fOFj2tZWhBe6q0sBt
+ wW2OAT4cP0gEfnfbLitbdz9OCvQVXpF1ePLIUSBg5wB7FzDB8+bmApOi2on1KEn/NV2z
+ TuvyJQNBDfQ9RM2osh5DScyHR2z/wwSrXvTOEx1/sIyvUj6dTQU56cqj3TIGTs6z0pyI
+ Bb8w==
+X-Gm-Message-State: ACgBeo24cVx3+rtPuM6iI8H1qQJrax2LcbGCxCig78ilhVUmGpdPadYJ
+ P4pZqQJSzxmNZ0y8DH3u14uPO+Gf6zXK1l20JrJpCrGjX3Ntq9vl9yCedqoNu3fK/+y98pIIfnn
+ CVVXWHSxjcRWiiVzkPX6FYtxOTcjQVjxEVNTW/PteQ/Mg
+X-Received: by 2002:a05:6870:33a5:b0:f5:febe:1b27 with SMTP id
+ w37-20020a05687033a500b000f5febe1b27mr4070678oae.229.1660245276873; 
+ Thu, 11 Aug 2022 12:14:36 -0700 (PDT)
+X-Google-Smtp-Source: AA6agR4KcIBmDudlTdRKezZbawY6wqncXi4wzDBCa2GAUXKrKdOHRsZbiosl0mPRHlvMpoaNnyl3sg4Vjsg2cuPV9KY=
+X-Received: by 2002:a05:6870:33a5:b0:f5:febe:1b27 with SMTP id
+ w37-20020a05687033a500b000f5febe1b27mr4070619oae.229.1660245276307; Thu, 11
+ Aug 2022 12:14:36 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.122; envelope-from=mfo@canonical.com;
+References: <20220808220425.2544313-1-mfo@canonical.com>
+ <20220811165122.v2psa3kyabym7hy4@tomti.i.net-space.pl>
+In-Reply-To: <20220811165122.v2psa3kyabym7hy4@tomti.i.net-space.pl>
+From: Mauricio Faria de Oliveira <mfo@canonical.com>
+Date: Thu, 11 Aug 2022 16:14:24 -0300
+Message-ID: <CAO9xwp3VDiiehgU8P26HaRO8YDeJFq8BDNEq2OnzLjNWC83RYw@mail.gmail.com>
+Subject: Re: [PATCH 0/2] templates/linux_xen: Properly handle multiple initrd
+ files
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, =?UTF-8?B?UGV0ZXIgR3Jvw59l?= <pegro@friiks.de>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=185.125.188.122;
+ envelope-from=mauricio.oliveira@canonical.com;
  helo=smtp-relay-internal-0.canonical.com
 X-Spam_score_int: -44
 X-Spam_score: -4.5
@@ -91,90 +87,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2022 19:10:32 -0000
+X-List-Received-Date: Thu, 11 Aug 2022 19:14:45 -0000
 
-The linux_xen template orders the "early" initrd file(s) _first_
-(i.e., before the "real" initrd files) and that seems reasonable,
-as microcode updates usually come first.
+On Thu, Aug 11, 2022 at 1:51 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> On Mon, Aug 08, 2022 at 07:04:23PM -0300, Mauricio Faria de Oliveira wrote:
+> > The linux_xen template seems to be broken for multiple initrd files.
+> > Linux fails to boot when it needs a real initrd but early/microcode
+> > initrd(s) are found by grub-mkconfig.
+> >
+> > Patch 1 allows initrd(s) other than the first early/microcode initrd
+> > to be loaded at all, fixing an implementation error for multiboot[2].
+> >
+> > Patch 2 allows Linux to get the real initrd as initrd (vs. an early/
+> > microcode-only initrd), thus being able to boot if it needs a initrd.
+>
+> In general patches LGTM. However, I would prefer to hear an opinion from Xen
+> folks too. So, please repost the patch set and add xen-devel@lists.xenproject.org
+> to the list of recipients.
 
-However, this usually breaks Linux boot with initrd under Xen
-because Xen assumes the real initrd is the first multiboot[2]
-module after the kernel, passing its address over to Linux in
-Xen's start_info struct.
+Sure, I just reposted it with the xen-devel list added. Thanks for the
+initial review.
 
-So, if a microcode-only initrd (i.e., without init/userspace)
-is found by grub-mkconfig, it ends up considered as a normal
-initrd by the Linux kernel, which cannot do anything with it
-(as it has no other files) and panic()s unable to mount root
-if it depends on a initrd to do that (e.g., root=UUID=...).
+>
+> Daniel
 
-...
 
-Well, since Xen doesn't actually use the provided microcode
-by default / unless the 'ucode=<module number|scan>' option
-is enabled, this isn't used in the general case (and breaks).
 
-Additionally, if an user enables the 'ucode=' option, that
-either specifies which module is to be used for microcode,
-or scans all modules (regardless of being first) for that.
-
-Thus, for Xen:
-- it is *not required* to have microcode first,
-- but it is *required* to have real initrd first
-
-So, fix it by ordering the real initrd before early initrd(s).
-
-After:
-
-    # touch /boot/xen /boot/microcode.cpio
-    # grub-mkconfig 2>/dev/null | grep -P '^\t(multiboot|module)'
-            multiboot      /boot/xen ...
-            module  /boot/vmlinuz-5.4.0-122-generic ...
-            module  --nounzip   /boot/initrd.img-5.4.0-122-generic
-            module  --nounzip   /boot/microcode.cpio
-
-...
-
-Corner case specific to Xen implementation details:
-
-It is actually _possible_ to have a microcode initrd first,
-but that requires a non-default option (so can't rely on it),
-and it turns out to be inconsistent with its counterpart
-(really shouldn't rely on it, as it may get confusing; below).
-
-'ucode=1' does manually specify the first module is microcode
-_AND_ clears its bit in the module bitmap. The next module is
-now the 'new first', and gets passed to Linux as initrd. Good.
-
-'ucode=scan' checks all modules for microcode, but does _NOT_
-clear a bit if it finds one (reasonable, as it can find that
-prepended in a "real" initrd anyway, which needs to be used).
-The first module still gets passed to Linux as initrd. Bad.
-
-Fixes: e86f6aafb8de ("grub-mkconfig/20_linux_xen: Support multiple early initrd images")
-
-Signed-off-by: Mauricio Faria de Oliveira <mfo@canonical.com>
----
- util/grub.d/20_linux_xen.in | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index 50c62562b730..626aed40cbfd 100644
---- a/util/grub.d/20_linux_xen.in
-+++ b/util/grub.d/20_linux_xen.in
-@@ -307,7 +307,10 @@ for current_xen in ${reverse_sorted_xen_list}; do
- 
- 	initrd=
- 	if test -n "${initrd_early}" || test -n "${initrd_real}"; then
--	    initrd="${initrd_early} ${initrd_real}"
-+	    # Xen assumes the real initrd is the first module after the kernel.
-+	    # Additional (later) initrds can also be used for microcode update,
-+	    # with Xen option 'ucode=<scan|module number> (non-default anyway).
-+	    initrd="${initrd_real} ${initrd_early}"
- 
- 	    initrd_display=
- 	    for i in ${initrd}; do
 -- 
-2.34.1
-
+Mauricio Faria de Oliveira
 
