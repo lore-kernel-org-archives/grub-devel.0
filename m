@@ -1,62 +1,89 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oLwWb-0001NL-Lw
-	for mharc-grub-devel@gnu.org; Wed, 10 Aug 2022 20:58:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60234)
+	id 1oM4vI-0002fH-5X
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 05:56:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34630)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <calvin.ngei@gmail.com>)
- id 1oLubd-0006ju-6R
- for grub-devel@gnu.org; Wed, 10 Aug 2022 18:55:17 -0400
-Received: from mail-vs1-xe30.google.com ([2607:f8b0:4864:20::e30]:43003)
+ (Exim 4.90_1) (envelope-from <btrotter@gmail.com>)
+ id 1oM4vG-0002a1-Kg
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 05:56:14 -0400
+Received: from mail-yw1-x1131.google.com ([2607:f8b0:4864:20::1131]:33622)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <calvin.ngei@gmail.com>)
- id 1oLuba-0003Qd-1k
- for grub-devel@gnu.org; Wed, 10 Aug 2022 18:55:15 -0400
-Received: by mail-vs1-xe30.google.com with SMTP id b124so16637862vsc.9
- for <grub-devel@gnu.org>; Wed, 10 Aug 2022 15:55:11 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <btrotter@gmail.com>)
+ id 1oM4vD-0002hO-Nc
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 05:56:14 -0400
+Received: by mail-yw1-x1131.google.com with SMTP id
+ 00721157ae682-32a09b909f6so63564397b3.0
+ for <grub-devel@gnu.org>; Thu, 11 Aug 2022 02:56:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=to:subject:message-id:date:from:mime-version:from:to:cc;
- bh=ROpBqMWLSj9nG3P8Oa2WoUue9wOWNCYT7FjJUOH5L6Y=;
- b=gaCyH36Q0+ALAUG8vkAIwUpMcQcpIhLEYA4Em52xmtnEIZTa+7FzQT5PQZMDTYhlbZ
- fVnQ8RY4rd8OgJLoKBhJafUTv+R1YcLzRzB59mg/g4BCXPS8YlWzkk6HlohmLyt/Qa3H
- rcS+4NEHLbb9tbovROGdNB+mOQCaWZ6pZELmeFDwdH6rbIeaxkdVhhzpq2N50nvIdIVt
- JWw0T6++NEZFoerHotbv1Lb0LrUnMRAct//J+vMOEcl1eU9dpYWLbunbbYg5w1ON6WLZ
- 6K4saMijhK/HcKhVyjf2/1r0/xRRoGgjDlUlgKVqU/f9UTK9pZ6nJWNfnFp5HaDFEvcC
- ehtQ==
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc;
+ bh=fwQUcv5ujbxHFhmwZIXEpylzN9K6eYzKvdzq8gW460k=;
+ b=W2JCmFyw36TPiiYlXpt8XIMhf4jL8fBeavxF3RVQ4MO0ioDG9T36XnEIZcELI2I3Ez
+ cAMWu4kgNZhbqn9DOfqbJROWucC2nnQZawxNo1iWeS2j9sZWn/QKU0WTACStWXgwDH02
+ 4EKq3aDoivjGqql07n3S1Th2IVf93gvjIMmQ2iGFW8sjEQrIw/G7yvyQylYiOjEDkiNz
+ bEdqQeuexai4xwvy6VU/OUNzQ5EEqVd8+tWTZsROrAN2WlmBPgcEH8nwoTFqnQkwDiZa
+ tXdy19QKEH2LsapBp3HjN7GM/2VRZrP2YfwbwqNw8aLcKjrdctgs3AnXc9AAnJgm7h8j
+ KC6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=to:subject:message-id:date:from:mime-version:x-gm-message-state
- :from:to:cc;
- bh=ROpBqMWLSj9nG3P8Oa2WoUue9wOWNCYT7FjJUOH5L6Y=;
- b=cd+bcEdeyuwIqYY6pXqUzkk1rPNBtX5uDouyv0vk80S8zDH7CJkNoSFVpnRSDVcUkl
- LwFRy4+p8fHpFfPpRKXGmqDis8rzieKvYGcdMSQXh0rZW2pVJt1uzeSMMrfypH95fze7
- Z14z/4bO3TJmSqFkOoKlwrdYX2zx5DyjUsAkVXs4EA7ymAphE2vPc9Th5hkx+xLiGGtY
- BpbwjRfZWJKYAbKDftYxzf0HgFENSC4Htz7XwHltHXE52w1Ohoim9TW/EccLCNa0uzh0
- z+fxQ/PiUYM4JLsoFBQKtOdI3MyFLKPU8gdShun+s2t1JYxzV6CNRwmPMXCCzgdNhA9X
- kO2w==
-X-Gm-Message-State: ACgBeo3qzNKW6wQQradBHsGdUuIcyW0NtJbSAzsNdx78/J3wsY0iPAGK
- fjrRDjkd3/OJ+loh1NtTR6nUj0Ni1lGT0eQRho5MQ6soVl6ywKCW
-X-Google-Smtp-Source: AA6agR5cI1Fng9LJWUnSkm0V/it+223Tgnt9Y2/Kd09xlU9pX1hLhDqHN7ZLTWPKG53tKK1tu2A5Rr202hPuNECIfiY=
-X-Received: by 2002:a05:6102:300f:b0:383:c534:a3f2 with SMTP id
- s15-20020a056102300f00b00383c534a3f2mr12578700vsa.60.1660172111153; Wed, 10
- Aug 2022 15:55:11 -0700 (PDT)
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc;
+ bh=fwQUcv5ujbxHFhmwZIXEpylzN9K6eYzKvdzq8gW460k=;
+ b=ca1u6Vi/WcdnFbP/UPl0DWK7Jnhd/JxF/RRYfGDIv/v5RgxYiLVfOlNEXR6rLOJEwN
+ Po5pPoC/YNvu7D7YZhWHMERrmRohF2Is5jT3L3dsagHv7DGBooLC2RlbQv7f4wIqbhsV
+ gyEVeUqoVIboIn0OXNDFFyH4eVsrNCl5mIh/eplX8CuozSeU1eTrw7A5EVD0x00ymPyd
+ QKY7wMlaa1ItaV1Ercd/i5CCLBTieHFgcjqTmvFTftFs8Y9l7KZW3R3dHs3wgSgtIrhV
+ RMwuvkpCYx8C/Di5GmaNnQ4Ve2eSN1YPrEcqex/yXbtElEMTvtkZdaCPggTMSiSRF3W0
+ tVUQ==
+X-Gm-Message-State: ACgBeo0sskjrmfehawI3b0eW4X82jWHAJArG8/DcPKGwzKVa0z+P28zS
+ VmC7LpBHh69aA8A/B8toiGYGTpXD4tI7/85sH8c=
+X-Google-Smtp-Source: AA6agR5/WapTssfcQ/DA4O1gE5u+PT2nJab9miAW7BuViSfiBauMIkLdsipQpxhXUp0NVgxB2l+QT0VGV90rNz5y0L0=
+X-Received: by 2002:a0d:e252:0:b0:322:eca5:eaf3 with SMTP id
+ l79-20020a0de252000000b00322eca5eaf3mr33153433ywe.219.1660211770246; Thu, 11
+ Aug 2022 02:56:10 -0700 (PDT)
 MIME-Version: 1.0
-From: Calvin Ngei <calvin.ngei@gmail.com>
-Date: Thu, 11 Aug 2022 06:55:00 +0800
-Message-ID: <CAOaALRft=cxmWGt4SGa2uG_bgcM=47EyQo37YWWmPt6-TrrqPA@mail.gmail.com>
-Subject: Request adding support for zstd compressed squashfs files.
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="000000000000f38f6b05e5eaf011"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e30;
- envelope-from=calvin.ngei@gmail.com; helo=mail-vs1-xe30.google.com
+References: <f9622b47-c45f-8c91-cb85-e5db7fd541cf@apertussolutions.com>
+ <CAMj1kXEUT8BK_akqjF1Wx0JkLniFyV_h9s1TfQnPqfxCHsKfWw@mail.gmail.com>
+ <7aab2990-9c57-2456-b08d-299ae96ac919@apertussolutions.com>
+ <CAELHeEfZ-feZnexp7Gx3VAJPerENcoO1Uccbe3xxUX95jvLUdA@mail.gmail.com>
+ <b1e7b545-8e66-5dc0-ff5a-9f69d1751a5f@apertussolutions.com>
+ <CAELHeEcEN=4YrPJROvzHoOiqqe5Bk0f8pDCZDnQ6aS=2LdwNow@mail.gmail.com>
+ <f09fe749-e139-db6a-b2ad-45db76da04ae@apertussolutions.com>
+ <CAELHeEe5H8BNf8K22XRm3hXf=_imHBnf-MHcFYvPCXX7GYkt4w@mail.gmail.com>
+ <203110bb-b70b-b4f1-9453-46136659f84c@apertussolutions.com>
+ <CAELHeEe2CiTXfMf3OYu3bzc_kH=rs4qzC-4XQL12AM=Nq8Csjw@mail.gmail.com>
+ <20220810174638.GA7906@srcf.ucam.org>
+In-Reply-To: <20220810174638.GA7906@srcf.ucam.org>
+From: Brendan Trotter <btrotter@gmail.com>
+Date: Thu, 11 Aug 2022 19:25:58 +0930
+Message-ID: <CAELHeEdNgYCh_kQwWpEc4aXw-YL-KGrAeDCL-VaG3ChFs6LNVw@mail.gmail.com>
+Subject: Re: Linux DRTM on UEFI platforms
+To: Matthew Garrett <mjg59@srcf.ucam.org>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Ard Biesheuvel <ardb@kernel.org>, 
+ Daniel Kiper <daniel.kiper@oracle.com>, Alec Brown <alec.r.brown@oracle.com>, 
+ Kanth Ghatraju <kanth.ghatraju@oracle.com>,
+ Ross Philipson <ross.philipson@oracle.com>, 
+ "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>, 
+ "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
+ "persaur@gmail.com" <persaur@gmail.com>, 
+ "Yoder, Stuart" <stuart.yoder@arm.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>, 
+ James Bottomley <James.Bottomley@hansenpartnership.com>, 
+ "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>, linux-efi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, James Morris <jmorris@namei.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1131;
+ envelope-from=btrotter@gmail.com; helo=mail-yw1-x1131.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Wed, 10 Aug 2022 20:58:10 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,46 +95,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Aug 2022 22:55:17 -0000
+X-List-Received-Date: Thu, 11 Aug 2022 09:56:14 -0000
 
---000000000000f38f6b05e5eaf011
-Content-Type: text/plain; charset="UTF-8"
+Hi,
 
-Zstd is well known for its high compression ratio, much faster
-decompression speed and lower CPU usage. Squashfs has already supported
-zstd compression for several years and now the newly released Linux kernel
-5.19 can boot from zstd compressed squashfs firmwares. But GRUB2's squash4
-module still does not support reading zstd compressed squashfs files,
-making it not possible to load kernels inside zstd-compressed squashfs
-files and boot the squashfs compressed live system.
+On Thu, Aug 11, 2022 at 3:16 AM Matthew Garrett <mjg59@srcf.ucam.org> wrote:
+> On Wed, Aug 10, 2022 at 06:37:18PM +0930, Brendan Trotter wrote:
+>
+> > [1] doesn't provide any useful information. How does a kernel know
+> > that the callback provided by boot loader actually measures what it's
+> > supposed to measure, or even does anything at all?
+>
+> The kernel has no way to know this - *any* code you've run before
+> performing a measurement could tamper with the kernel such that it
+> believes it's fine. This is just as true in DRTM as it is in SRTM. But
+> you know what the expected measurements should be, so you're able to
+> either seal secrets to those PCR values or rely on remote attestation.
 
-So adding zstd to GRUB2's squash4 module is really important and necessary.
-It should not be difficult because GRUB2's Btrfs module already supports
-zstd decompression. I don't know C/C++. If I do, I would like to do this
-job and contribute my code.
+In this scenario the kernel has no idea what the measurement should
+be, it only knows the measurement that a potentially malicious boot
+loader felt like giving the kernel previously (e.g. when the kernel
+was installed).
 
---000000000000f38f6b05e5eaf011
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+> > [1] doesn't provide any useful information. Senter and skinit don't
+> > provide a method for kernel to detect that (e.g.) a MiTM boot loader
+> > has always measured a forgery and has changed unmeasured code in a
+> > different way every time you boot.
+>
+> Measurements are not opaque objects. If you're not able to reconstruct
+> the expected measurement then you're doing it wrong.
 
-<div dir=3D"ltr"><p dir=3D"auto" style=3D"box-sizing:border-box;margin-bott=
-om:16px;color:rgb(221,216,209);font-family:-apple-system,BlinkMacSystemFont=
-,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif,&quot;Apple Color Emoji&qu=
-ot;,&quot;Segoe UI Emoji&quot;;font-size:14px;margin-top:0px">Zstd is well =
-known for its high compression ratio, much faster decompression speed and l=
-ower CPU usage. Squashfs has already supported zstd compression for several=
- years and now the newly released Linux kernel 5.19 can boot from zstd comp=
-ressed squashfs firmwares. But GRUB2&#39;s squash4 module still does not su=
-pport reading zstd compressed squashfs files, making it not possible to loa=
-d kernels inside zstd-compressed squashfs files and boot the squashfs compr=
-essed live system.</p><p dir=3D"auto" style=3D"box-sizing:border-box;margin=
--top:0px;color:rgb(221,216,209);font-family:-apple-system,BlinkMacSystemFon=
-t,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif,&quot;Apple Color Emoji&q=
-uot;,&quot;Segoe UI Emoji&quot;;font-size:14px;margin-bottom:0px">So adding=
- zstd to GRUB2&#39;s squash4 module is really important and necessary. It s=
-hould not be difficult because GRUB2&#39;s Btrfs module already supports zs=
-td decompression. I don&#39;t know C/C++. If I do, I would like to do this =
-job and contribute my code.</p></div>
+OK; so to detect if boot loader has always given kernel a bad/forged
+measurement; the kernel repeats all of the steps involved in creating
+the measurement itself exactly the same as the boot loader should have
+(but might not have) so that kernel can compare a "known
+good/trustworthy" measurement with the useless measurement that the
+boot loader created for no sane reason whatsoever?
 
---000000000000f38f6b05e5eaf011--
+- Brendan
 
