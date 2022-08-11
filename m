@@ -1,67 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMCJP-0006Au-1z
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 13:49:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48966)
+	id 1oMCJQ-0006Fi-PC
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 13:49:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48944)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oMCJN-00066z-Ir
- for grub-devel@gnu.org; Thu, 11 Aug 2022 13:49:37 -0400
-Received: from mail-qv1-xf30.google.com ([2607:f8b0:4864:20::f30]:34558)
+ id 1oMCJM-00063M-Iu
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 13:49:36 -0400
+Received: from mail-qt1-x82b.google.com ([2607:f8b0:4864:20::82b]:40513)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oMCJK-0005nY-Ro
- for grub-devel@gnu.org; Thu, 11 Aug 2022 13:49:37 -0400
-Received: by mail-qv1-xf30.google.com with SMTP id u8so13892366qvv.1
- for <grub-devel@gnu.org>; Thu, 11 Aug 2022 10:49:34 -0700 (PDT)
+ id 1oMCJK-0005nW-83
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 13:49:36 -0400
+Received: by mail-qt1-x82b.google.com with SMTP id w28so5888979qtc.7
+ for <grub-devel@gnu.org>; Thu, 11 Aug 2022 10:49:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc;
- bh=rWSeDPOMKIuoa8ueZJfLEACshHVqa+7DpeWXExkQWSg=;
- b=qP0nMt1YpZqGNZEh6ABveHjVATx6LZQQAW99gPPn9xjMObO7wmlhXzDpgyCKHbJLX+
- R1w0+z26ZLKOr4so5WfV8NSJ2EDTF4OU51cTaTB1BTx5yvYl9zSBA/oOoRjrq66NedMQ
- Wa60dCBqbb44hjH8zainELh+u8fAU0ubVFhpS+nDtESpDniLSG59ISeZR4YW5YEi6wtG
- UMCQe0wmLoEXdS4KNnWWkqq0SfSSnvIMX7SNgacumhZDoZpfokP0FXrffzy5eznDTESr
- V1pWYwBfGNPjDgsd+tuZh+BWvJb7moRTY7Z5RJCr+dHJ/dXa9ferojWQUXtfwa1mvk+h
- yXIQ==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc;
+ bh=mYEyXpFe0OzU/y9gU/XEzxVALrLuGTT0k9BLNkf+PF0=;
+ b=L72RYGTb7K/A5/hEUhQLGtzbwM3hembYS7ioz91maEMserOSVTA6paPRHEvUaZCImM
+ 9JtsY9VPlhfGp/BawrNlpDubqq2P0hPfEb+Xo7D6Z9J8QS3kkrHdPHgu54QrzXG9w18c
+ 0Ih7v31vlquQaSN9ywVa1HkC+vRoYnMtf1N28eQbND+QRF5+PKX2hWQscF/COue6uZWt
+ kBq4m8Uat5kI+KWIIfC7itgaA+IPE2W/gsLRyJM0ir4G8fzGD5cjaY40i6CKQKeOPnUG
+ s7GzKKJYxgQO2YlAyXZKZadMMh0yESwRG4arVpiZ1oJ1hB07rEnplDPX6D4wDAwEG8zv
+ cmKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc;
- bh=rWSeDPOMKIuoa8ueZJfLEACshHVqa+7DpeWXExkQWSg=;
- b=5DylItGFtOlkMyCO4Ob7ogkpmTmofJqkA5lFHnqTAYb24bDsJ/Y71zznc0mD345wNe
- /T0ZhDlbZXu/pbHlErEVvR6j6qNMZiS5T8mXdTFY/L52pShJFgPN/tyaeNGm7q8CpWb8
- tEzTMZEO+nJPW27ejyoP2F8tjmB7+ckIZokpl4marGTmc/JgmhO6m+d3yFxJtiQ+4yAD
- xkZousDGo8JRR7QM3GABnk7zugiRAyTjKJtGxll6hmt2afkaYeD/jWicrvM44GLhr0os
- /g2GQLKLRl17jumFFgqyCmDSBWI7amE5MQDHKoGlZB3oh8zbkAy+O0AesXGnvmBtE1vx
- R/Ow==
-X-Gm-Message-State: ACgBeo0AX5CIaiOmw+8f3tsSFlROAuBrpwP1qayISinditF1EEr19w+A
- u8Aq22ErTdvxNaL7xpQKSuf1UWqhyXEzD+QF
-X-Google-Smtp-Source: AA6agR7okqru/yUNpcYhI4/czY7LVhhWKplucWA8CZSUApZrEPkA1oEtmFwMkpvd3SSKfZ7bnfIxuA==
-X-Received: by 2002:a05:6214:1c8c:b0:473:408f:ddd6 with SMTP id
- ib12-20020a0562141c8c00b00473408fddd6mr277772qvb.74.1660240172821; 
- Thu, 11 Aug 2022 10:49:32 -0700 (PDT)
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc;
+ bh=mYEyXpFe0OzU/y9gU/XEzxVALrLuGTT0k9BLNkf+PF0=;
+ b=O/gawZFbZXY24G1BWcEc3Zg1C44AZiaAaYcG/DX/xzkdMCcDbxVr57jz5LU892rARM
+ t7nHDJmvCwnA4uveCORRl8K7heAvPXae4HA/Sr1WqgY7vmKaarZ6fyGo7iqzCr00oZC+
+ kTDFGjAqxGzwfYw/CfzbI2cHL6KuXjiIzKC2k2aQlgZU6exDuzapHZ/5DYN9/i5SvKVx
+ HTjg1yHZGgjd11vba2rDLPGcGASLmEDDPhuWc28UxEK772wTKP2hx4OrZdEkAMd/Ys7q
+ CC/u//5FbJPMInACekEVUMC+gyp1Gd4nP0mppO73SUkd1t2wlT4em2IgL4fhjztEzoZR
+ psyw==
+X-Gm-Message-State: ACgBeo2sAkQvjn1UwZkGnxdiNUdoNwcNNyi1ETH2Jg82FSJZbWHuT1uu
+ fH6xfOHi3olvstCxsBfv6deB3VFNIMO3bE36
+X-Google-Smtp-Source: AA6agR5mEfI6nwvlEgaN5+0iUycI58nQCr0y+oxAnQJ2F+nHSDsAh/Jfqipd3KywDUprmvehDpqcww==
+X-Received: by 2002:ac8:5a8c:0:b0:326:5711:b77a with SMTP id
+ c12-20020ac85a8c000000b003265711b77amr214380qtc.139.1660240171474; 
+ Thu, 11 Aug 2022 10:49:31 -0700 (PDT)
 Received: from localhost.localdomain ([199.58.83.12])
  by smtp.gmail.com with ESMTPSA id
- s11-20020a05620a0bcb00b006b5c061844fsm2584657qki.49.2022.08.11.10.49.31
+ s11-20020a05620a0bcb00b006b5c061844fsm2584657qki.49.2022.08.11.10.49.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 11 Aug 2022 10:49:32 -0700 (PDT)
+ Thu, 11 Aug 2022 10:49:30 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Patrick Steinhardt <ps@pks.im>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 1/2] misc: Add cast in grub_strncasecmp() to drop sign when
- calling grub_tolower()
-Date: Thu, 11 Aug 2022 12:48:42 -0500
-Message-Id: <2e1f2bb38b3525373c8ac84c32e8de47c315ef70.1659560233.git.development@efficientek.com>
+Subject: [PATCH v5 0/2] cryptodisk: Allows UUIDs to be compared in a
+ dash-insensitive manner
+Date: Thu, 11 Aug 2022 12:48:41 -0500
+Message-Id: <cover.1659560233.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1659560233.git.development@efficientek.com>
-References: <cover.1659560233.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f30;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf30.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,32 +78,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2022 17:49:38 -0000
+X-List-Received-Date: Thu, 11 Aug 2022 17:49:36 -0000
 
-Note this cast was fixed in grub_strcasecmp() in commit ce41ab7aab
-(* grub-core/kern/misc.c (grub_strcmp): Use unsigned comparison as per
-common usage and preffered in several parts of code.), but this commit
-omitted fixing it in grub_strncasecmp().
+Updates since v4:
+ * Add patch to add missing casts to grub_strncasecmp()
+ * Remove patch forcing null termination of uuid from header
+ * Use correct patch for uuid comparison. The previous had bad
+   variable name usage, but the logic is the same.
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- include/grub/misc.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Glenn
 
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index 776dbf8af..1c25c1767 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -232,7 +232,8 @@ grub_strncasecmp (const char *s1, const char *s2, grub_size_t n)
- 
-   while (*s1 && *s2 && --n)
-     {
--      if (grub_tolower (*s1) != grub_tolower (*s2))
-+      if (grub_tolower ((grub_uint8_t) *s1)
-+	  != grub_tolower ((grub_uint8_t) *s2))
- 	break;
- 
-       s1++;
+Glenn Washburn (2):
+  misc: Add cast in grub_strncasecmp() to drop sign when calling
+    grub_tolower()
+  cryptodisk: Allows UUIDs to be compared in a dash-insensitive manner
+
+ grub-core/disk/cryptodisk.c |  4 ++--
+ grub-core/disk/geli.c       |  2 +-
+ grub-core/disk/luks.c       | 21 ++++-----------------
+ grub-core/disk/luks2.c      | 15 ++++-----------
+ include/grub/misc.h         | 31 ++++++++++++++++++++++++++++++-
+ 5 files changed, 41 insertions(+), 32 deletions(-)
+
 -- 
 2.34.1
 
