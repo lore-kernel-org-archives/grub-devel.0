@@ -1,63 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMNd6-0002cz-5H
-	for mharc-grub-devel@gnu.org; Fri, 12 Aug 2022 01:54:44 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60568)
+	id 1oMNnh-0007Qy-5B
+	for mharc-grub-devel@gnu.org; Fri, 12 Aug 2022 02:05:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35394)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjg59@codon.org.uk>)
- id 1oMNd4-0002cp-MG
- for grub-devel@gnu.org; Fri, 12 Aug 2022 01:54:42 -0400
-Received: from irc.codon.org.uk ([2a00:1098:84:22e::2]:52302
- helo=cavan.codon.org.uk)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjg59@codon.org.uk>)
- id 1oMNd1-0006Vu-Le
- for grub-devel@gnu.org; Fri, 12 Aug 2022 01:54:42 -0400
-Received: by cavan.codon.org.uk (Postfix, from userid 1000)
- id 168AC40A77; Fri, 12 Aug 2022 06:54:37 +0100 (BST)
-Date: Fri, 12 Aug 2022 06:54:37 +0100
-From: Matthew Garrett <mjg59@srcf.ucam.org>
-To: Brendan Trotter <btrotter@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
- Alec Brown <alec.r.brown@oracle.com>,
- Kanth Ghatraju <kanth.ghatraju@oracle.com>,
- Ross Philipson <ross.philipson@oracle.com>,
- "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>,
- "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
- "persaur@gmail.com" <persaur@gmail.com>,
- "Yoder, Stuart" <stuart.yoder@arm.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>,
- James Bottomley <James.Bottomley@hansenpartnership.com>,
- "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>,
- linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
- James Morris <jmorris@namei.org>
-Subject: Re: Linux DRTM on UEFI platforms
-Message-ID: <20220812055437.GA10952@srcf.ucam.org>
-References: <b1e7b545-8e66-5dc0-ff5a-9f69d1751a5f@apertussolutions.com>
- <CAELHeEcEN=4YrPJROvzHoOiqqe5Bk0f8pDCZDnQ6aS=2LdwNow@mail.gmail.com>
- <f09fe749-e139-db6a-b2ad-45db76da04ae@apertussolutions.com>
- <CAELHeEe5H8BNf8K22XRm3hXf=_imHBnf-MHcFYvPCXX7GYkt4w@mail.gmail.com>
- <203110bb-b70b-b4f1-9453-46136659f84c@apertussolutions.com>
- <CAELHeEe2CiTXfMf3OYu3bzc_kH=rs4qzC-4XQL12AM=Nq8Csjw@mail.gmail.com>
- <20220810174638.GA7906@srcf.ucam.org>
- <CAELHeEdNgYCh_kQwWpEc4aXw-YL-KGrAeDCL-VaG3ChFs6LNVw@mail.gmail.com>
- <20220811182502.GA32433@srcf.ucam.org>
- <CAELHeEcfHSXewFCywsYeN_g8Q_BNG+4tP-QENO5QBw8Dj91yMA@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <jgross@suse.com>) id 1oMNnf-0007O4-6f
+ for grub-devel@gnu.org; Fri, 12 Aug 2022 02:05:39 -0400
+Received: from smtp-out1.suse.de ([195.135.220.28]:42112)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <jgross@suse.com>) id 1oMNnc-0000Dv-J8
+ for grub-devel@gnu.org; Fri, 12 Aug 2022 02:05:38 -0400
+Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
+ (No client certificate requested)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id 6175F3F61C;
+ Fri, 12 Aug 2022 06:05:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+ t=1660284330; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=jdjyMlK2tgCDyADD5QRs3O36UaPIIVEioddscvW5Amw=;
+ b=lNy+xqLG672OsNx+5treZKsmUobS0cNaRHhdGoeu2XmOzm4R+VSZgwx3OtJxVc7HFhm4Ht
+ myhusQ2Na4wG/wxK1Ib5UzWLjS98lE92Wwo+e/51wdxweopcNQd8oXYY9ysbNPx6HEB2al
+ qrCBu2UdsZ4nihnWPmrG234t6DmNlig=
+Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
+ (No client certificate requested)
+ by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id 239D313305;
+ Fri, 12 Aug 2022 06:05:30 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([192.168.254.65])
+ by imap2.suse-dmz.suse.de with ESMTPSA id 3wijBqrt9WIZZgAAMHmgww
+ (envelope-from <jgross@suse.com>); Fri, 12 Aug 2022 06:05:30 +0000
+Message-ID: <67aeb4bf-36dd-a775-4b15-c6aaf14eee06@suse.com>
+Date: Fri, 12 Aug 2022 08:05:29 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAELHeEcfHSXewFCywsYeN_g8Q_BNG+4tP-QENO5QBw8Dj91yMA@mail.gmail.com>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-Received-SPF: neutral client-ip=2a00:1098:84:22e::2;
- envelope-from=mjg59@codon.org.uk; helo=cavan.codon.org.uk
-X-Spam_score_int: -5
-X-Spam_score: -0.6
-X-Spam_bar: /
-X-Spam_report: (-0.6 / 5.0 requ) BAYES_00=-1.9,
- HEADER_FROM_DIFFERENT_DOMAINS=0.249, KHOP_HELO_FCRDNS=0.187,
- SPF_HELO_NEUTRAL=0.112, SPF_NEUTRAL=0.779,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH 0/2] templates/linux_xen: Properly handle multiple initrd
+ files
+Content-Language: en-US
+To: Mauricio Faria de Oliveira <mfo@canonical.com>,
+ xen-devel@lists.xenproject.org, grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>, =?UTF-8?Q?Peter_Gro=c3=9fe?=
+ <pegro@friiks.de>
+References: <20220811191014.139882-1-mfo@canonical.com>
+From: Juergen Gross <jgross@suse.com>
+In-Reply-To: <20220811191014.139882-1-mfo@canonical.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------rsZC6tImMZLVjeNB4lKezClA"
+Received-SPF: pass client-ip=195.135.220.28; envelope-from=jgross@suse.com;
+ helo=smtp-out1.suse.de
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -70,57 +71,224 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Aug 2022 05:54:42 -0000
+X-List-Received-Date: Fri, 12 Aug 2022 06:05:39 -0000
 
-On Fri, Aug 12, 2022 at 12:52:58PM +0930, Brendan Trotter wrote:
-> Hi,
-> 
-> On Fri, Aug 12, 2022 at 3:55 AM Matthew Garrett <mjg59@srcf.ucam.org> wrote:
-> > On Thu, Aug 11, 2022 at 07:25:58PM +0930, Brendan Trotter wrote:
-> > > On Thu, Aug 11, 2022 at 3:16 AM Matthew Garrett <mjg59@srcf.ucam.org> wrote:
-> > > > The kernel has no way to know this - *any* code you've run before
-> > > > performing a measurement could tamper with the kernel such that it
-> > > > believes it's fine. This is just as true in DRTM as it is in SRTM. But
-> > > > you know what the expected measurements should be, so you're able to
-> > > > either seal secrets to those PCR values or rely on remote attestation.
-> > >
-> > > In this scenario the kernel has no idea what the measurement should
-> > > be, it only knows the measurement that a potentially malicious boot
-> > > loader felt like giving the kernel previously (e.g. when the kernel
-> > > was installed).
-> >
-> > Even if the kernel has an idea of what the measurement should be, it has
-> > no way to verify that what it believes to be true is true - any
-> > malicious code could simply have modified the kernel to believe that
-> > anything it asks the TPM returns the "correct" answer.
-> 
-> Right. To achieve the best possible security; you'd need Secure Boot
-> to ensure that the kernel itself wasn't modified, and then the kernel
-> establishes a dynamic root of trust itself.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------rsZC6tImMZLVjeNB4lKezClA
+Content-Type: multipart/mixed; boundary="------------LGQhPH7PIr14dx3JBlRAQt8u";
+ protected-headers="v1"
+From: Juergen Gross <jgross@suse.com>
+To: Mauricio Faria de Oliveira <mfo@canonical.com>,
+ xen-devel@lists.xenproject.org, grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>, =?UTF-8?Q?Peter_Gro=c3=9fe?=
+ <pegro@friiks.de>
+Message-ID: <67aeb4bf-36dd-a775-4b15-c6aaf14eee06@suse.com>
+Subject: Re: [PATCH 0/2] templates/linux_xen: Properly handle multiple initrd
+ files
+References: <20220811191014.139882-1-mfo@canonical.com>
+In-Reply-To: <20220811191014.139882-1-mfo@canonical.com>
 
-You can't rely on Secure Boot because compromised firmware might fail to 
-implement it, so you're back to relying on dynamic trust.
+--------------LGQhPH7PIr14dx3JBlRAQt8u
+Content-Type: multipart/mixed; boundary="------------LLN5KQEfHGFphatgt0RVJCRd"
 
-> Anything involving a boot loader (e.g. Secure Boot ensure's boot
-> loader wasn't modified, then boot loader ensure's kernel wasn't
-> modified, then ....) increases the attack surface for no benefit.
+--------------LLN5KQEfHGFphatgt0RVJCRd
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-I honestly feel like we're talking about different things. Can you 
-describe the attack vector you're concerned about here?
+T24gMTEuMDguMjIgMjE6MTAsIE1hdXJpY2lvIEZhcmlhIGRlIE9saXZlaXJhIHdyb3RlOg0K
+PiBBZGRpbmcgdGhlIHhlbi1kZXZlbCBsaXN0IGFzIHJlcXVlc3RlZCBpbiBncnViLWRldmVs
+IFswXToNCj4gDQo+IE9uIFRodSwgQXVnIDExLCAyMDIyIGF0IDE6NTEgUE0gRGFuaWVsIEtp
+cGVyIDxka2lwZXJAbmV0LXNwYWNlLnBsPiB3cm90ZToNCj4+IEluIGdlbmVyYWwgcGF0Y2hl
+cyBMR1RNLiBIb3dldmVyLCBJIHdvdWxkIHByZWZlciB0byBoZWFyIGFuIG9waW5pb24gZnJv
+bSBYZW4NCj4+IGZvbGtzIHRvby4gU28sIHBsZWFzZSByZXBvc3QgdGhlIHBhdGNoIHNldCBh
+bmQgYWRkIHhlbi1kZXZlbEBsaXN0cy54ZW5wcm9qZWN0Lm9yZw0KPj4gdG8gdGhlIGxpc3Qg
+b2YgcmVjaXBpZW50cy4NCj4gDQo+IFswXSBodHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2
+ZS9odG1sL2dydWItZGV2ZWwvMjAyMi0wOC9tc2cwMDExNS5odG1sDQo+IA0KPiBUaGFua3Ms
+DQo+IE1hdXJpY2lvDQo+IA0KPiAuLi4NCj4gDQo+IFRoZSBsaW51eF94ZW4gdGVtcGxhdGUg
+c2VlbXMgdG8gYmUgYnJva2VuIGZvciBtdWx0aXBsZSBpbml0cmQgZmlsZXMuDQo+IExpbnV4
+IGZhaWxzIHRvIGJvb3Qgd2hlbiBpdCBuZWVkcyBhIHJlYWwgaW5pdHJkIGJ1dCBlYXJseS9t
+aWNyb2NvZGUNCj4gaW5pdHJkKHMpIGFyZSBmb3VuZCBieSBncnViLW1rY29uZmlnLg0KPiAN
+Cj4gUGF0Y2ggMSBhbGxvd3MgaW5pdHJkKHMpIG90aGVyIHRoYW4gdGhlIGZpcnN0IGVhcmx5
+L21pY3JvY29kZSBpbml0cmQNCj4gdG8gYmUgbG9hZGVkIGF0IGFsbCwgZml4aW5nIGFuIGlt
+cGxlbWVudGF0aW9uIGVycm9yIGZvciBtdWx0aWJvb3RbMl0uDQo+IA0KPiBQYXRjaCAyIGFs
+bG93cyBMaW51eCB0byBnZXQgdGhlIHJlYWwgaW5pdHJkIGFzIGluaXRyZCAodnMuIGFuIGVh
+cmx5Lw0KPiBtaWNyb2NvZGUtb25seSBpbml0cmQpLCB0aHVzIGJlaW5nIGFibGUgdG8gYm9v
+dCBpZiBpdCBuZWVkcyBhIGluaXRyZC4NCj4gDQo+IFN5bnRoZXRpYyB0ZXN0czoNCj4gLS0t
+DQo+IA0KPiAgICAgICMgdG91Y2ggL2Jvb3QveGVuIC9ib290L21pY3JvY29kZS5jcGlvDQo+
+IA0KPiBPcmlnaW5hbDoNCj4gDQo+ICAgICAgIyBncnViLW1rY29uZmlnIDI+L2Rldi9udWxs
+IHwgZ3JlcCAtUCAnXlx0KG11bHRpYm9vdHxtb2R1bGUpJw0KPiAgICAgICAgICAgICAgbXVs
+dGlib290ICAgICAgIC9ib290L3hlbiAuLi4NCj4gICAgICAgICAgICAgIG1vZHVsZSAgL2Jv
+b3Qvdm1saW51ei01LjQuMC0xMjItZ2VuZXJpYyAuLi4NCj4gICAgICAgICAgICAgIG1vZHVs
+ZSAgLS1ub3VuemlwICAgL2Jvb3QvbWljcm9jb2RlLmNwaW8gL2Jvb3QvaW5pdHJkLmltZy01
+LjQuMC0xMjItZ2VuZXJpYw0KPiANCj4gUGF0Y2ggMToNCj4gDQo+ICAgICAgIyBncnViLW1r
+Y29uZmlnIDI+L2Rldi9udWxsIHwgZ3JlcCAtUCAnXlx0KG11bHRpYm9vdHxtb2R1bGUpJw0K
+PiAgICAgICAgICAgICAgbXVsdGlib290ICAgICAgL2Jvb3QveGVuIC4uLg0KPiAgICAgICAg
+ICAgICAgbW9kdWxlICAvYm9vdC92bWxpbnV6LTUuNC4wLTEyMi1nZW5lcmljIC4uLg0KPiAg
+ICAgICAgICAgICAgbW9kdWxlICAtLW5vdW56aXAgICAvYm9vdC9taWNyb2NvZGUuY3Bpbw0K
+PiAgICAgICAgICAgICAgbW9kdWxlICAtLW5vdW56aXAgICAvYm9vdC9pbml0cmQuaW1nLTUu
+NC4wLTEyMi1nZW5lcmljDQo+IA0KPiBQYXRjaCAyOg0KPiANCj4gICAgICAjIGdydWItbWtj
+b25maWcgMj4vZGV2L251bGwgfCBncmVwIC1QICdeXHQobXVsdGlib290fG1vZHVsZSknDQo+
+ICAgICAgICAgICAgICBtdWx0aWJvb3QgICAgICAvYm9vdC94ZW4gLi4uDQo+ICAgICAgICAg
+ICAgICBtb2R1bGUgIC9ib290L3ZtbGludXotNS40LjAtMTIyLWdlbmVyaWMgLi4uDQo+ICAg
+ICAgICAgICAgICBtb2R1bGUgIC0tbm91bnppcCAgIC9ib290L2luaXRyZC5pbWctNS40LjAt
+MTIyLWdlbmVyaWMNCj4gICAgICAgICAgICAgIG1vZHVsZSAgLS1ub3VuemlwICAgL2Jvb3Qv
+bWljcm9jb2RlLmNwaW8NCj4gDQo+ICAgICAgV2l0aCBmYWtlIG11bHRpYm9vdDIgaGVhZGVy
+Og0KPiANCj4gICAgICAjIGVjaG8gLWVuICdceGQ2XHg1MFx4NTJceGU4XHgwMFx4MDBceDAw
+XHgwMCcgPiAvYm9vdC94ZW4NCj4gICAgICAjIGVjaG8gLWVuICdceDAwXHgwMFx4MDBceDAw
+XHgyYVx4YWZceGFkXHgxNycgPj4gL2Jvb3QveGVuDQo+ICAgICAgIyBlY2hvIC1lbiAnXHgw
+MFx4MDBceDAwXHgwMFx4MDBceDAwXHgwMFx4MDAnID4+IC9ib290L3hlbg0KPiAgICAgICMg
+ZWNobyAtZW4gJ1x4MDBceDAwXHgwMFx4MDBceDAwXHgwMFx4MDBceDAwJyA+PiAvYm9vdC94
+ZW4NCj4gDQo+ICAgICAgIyBncnViLWZpbGUgLS1pcy14ODYtbXVsdGlib290MiAvYm9vdC94
+ZW47IGVjaG8gJD8NCj4gICAgICAwDQo+ICAgICAgDQo+ICAgICAgIyBncnViLW1rY29uZmln
+IDI+L2Rldi9udWxsIHwgZ3JlcCAtUCAnXlx0KG11bHRpYm9vdHxtb2R1bGUpJw0KPiAgICAg
+ICAgICAgICAgbXVsdGlib290MiAgICAgIC9ib290L3hlbiAuLi4NCj4gICAgICAgICAgICAg
+IG1vZHVsZTIgL2Jvb3Qvdm1saW51ei01LjQuMC0xMjItZ2VuZXJpYyAuLi4NCj4gICAgICAg
+ICAgICAgIG1vZHVsZTIgLS1ub3VuemlwICAgL2Jvb3QvaW5pdHJkLmltZy01LjQuMC0xMjIt
+Z2VuZXJpYw0KPiAgICAgICAgICAgICAgbW9kdWxlMiAtLW5vdW56aXAgICAvYm9vdC9taWNy
+b2NvZGUuY3Bpbw0KPiANCj4gUmVndWxhciB0ZXN0czoNCj4gLS0tDQo+IA0KPiBEZWJ1ZyBw
+YXRjaDoNCj4gDQo+ICAgICAgX19zdGFydF94ZW4oKSBAIHhlbi5naXQ6eGVuL2FyY2gveDg2
+L3NldHVwLmMNCj4gICAgICAuLi4NCj4gICAgICArZm9yIChpID0gMDsgaSA8IG1iaS0+bW9k
+c19jb3VudDsgaSsrKQ0KPiAgICAgICsgICBwcmludGsoIk1PRFVMRSAlZCBzaXplICVkIHN0
+cmluZyAlc1xuIiwNCj4gICAgICArICAgICAgICAgIGksIG1vZFtpXS5tb2RfZW5kIC0gbW9k
+W2ldLm1vZF9zdGFydCwgKGNoYXIqKV9fdmEobW9kW2ldLnN0cmluZykpOw0KPiAgICAgICsN
+Cj4gICAgICAgYml0bWFwX2ZpbGwobW9kdWxlX21hcCwgbWJpLT5tb2RzX2NvdW50KTsNCj4g
+ICAgICAgX19jbGVhcl9iaXQoMCwgbW9kdWxlX21hcCk7IC8qIERvbTAga2VybmVsIGlzIGFs
+d2F5cyBmaXJzdCAqLw0KPiANCj4gRm9yIC9ib290L21pY3JvY29kZS5jcGlvOg0KPiANCj4g
+ICAgICAkIHN1ZG8gYXB0IGluc3RhbGwgbWljcm9jb2RlLWluaXRyZCAjIG9uIFVidW50dQ0K
+PiANCj4gICAgICAkIGR1IC0tYnl0ZXMgL2Jvb3QvLi4uDQo+ICAgICAgMTM2NjA0MTYgL2Jv
+b3Qvdm1saW51ei01LjQuMC0xMjItZ2VuZXJpYw0KPiAgICAgIDMzMDYyNTQyIC9ib290L2lu
+aXRyZC5pbWctNS40LjAtMTIyLWdlbmVyaWMNCj4gICAgICA1MDQ1MjQ4ICAvYm9vdC9taWNy
+b2NvZGUuY3Bpbw0KPiANCj4gT3JpZ2luYWw6DQo+IA0KPiAgICAgIChYRU4pIE1PRFVMRSAw
+IHNpemUgMTM2NjA0MTYgc3RyaW5nIHBsYWNlaG9sZGVyIHJvb3Q9VVVJRD03NGRkNTc5Yy1h
+Mzc3LTQ4N2QtYjhmNy1iYzdjNmRmMTNiYTEgcm8gY29uc29sZT10dHlTMA0KPiAgICAgIChY
+RU4pIE1PRFVMRSAxIHNpemUgNTA0NTI0OCBzdHJpbmcgL2Jvb3QvaW5pdHJkLmltZy01LjQu
+MC0xMjItZ2VuZXJpYw0KPiAgICAgIC4uLg0KPiAgICAgIFsgICAgMi41MDUyMDddIEtlcm5l
+bCBwYW5pYyAtIG5vdCBzeW5jaW5nOiBWRlM6IFVuYWJsZSB0byBtb3VudCByb290IGZzIG9u
+IHVua25vd24tYmxvY2soMCwwKQ0KPiANCj4gUGF0Y2ggMToNCj4gDQo+ICAgICAgKFhFTikg
+TU9EVUxFIDAgc2l6ZSAxMzY2MDQxNiBzdHJpbmcgcGxhY2Vob2xkZXIgcm9vdD1VVUlEPTc0
+ZGQ1NzljLWEzNzctNDg3ZC1iOGY3LWJjN2M2ZGYxM2JhMSBybyBjb25zb2xlPXR0eVMwDQo+
+ICAgICAgKFhFTikgTU9EVUxFIDEgc2l6ZSA1MDQ1MjQ4IHN0cmluZw0KPiAgICAgIChYRU4p
+IE1PRFVMRSAyIHNpemUgMzMwNjI1NDIgc3RyaW5nDQo+ICAgICAgLi4uDQo+ICAgICAgWyAg
+ICAxLjg5MDQ5OF0gRnJlZWluZyBpbml0cmQgbWVtb3J5OiA0OTI4Sw0KPiAgICAgIC4uLg0K
+PiAgICAgIFsgICAgMi43MTA5NDhdIEtlcm5lbCBwYW5pYyAtIG5vdCBzeW5jaW5nOiBWRlM6
+IFVuYWJsZSB0byBtb3VudCByb290IGZzIG9uIHVua25vd24tYmxvY2soMCwwKQ0KPiANCj4g
+UGF0Y2ggMjoNCj4gDQo+ICAgICAgKFhFTikgTU9EVUxFIDAgc2l6ZSAxMzY2MDQxNiBzdHJp
+bmcgcGxhY2Vob2xkZXIgcm9vdD1VVUlEPTc0ZGQ1NzljLWEzNzctNDg3ZC1iOGY3LWJjN2M2
+ZGYxM2JhMSBybyBjb25zb2xlPXR0eVMwDQo+ICAgICAgKFhFTikgTU9EVUxFIDEgc2l6ZSAz
+MzA2MjU0MiBzdHJpbmcNCj4gICAgICAoWEVOKSBNT0RVTEUgMiBzaXplIDUwNDUyNDggc3Ry
+aW5nDQo+ICAgICAgLi4uDQo+ICAgICAgWyAgICAxLjk2ODU3OF0gRnJlZWluZyBpbml0cmQg
+bWVtb3J5OiAzMjI4OEsNCj4gICAgICAuLi4NCj4gICAgICBbICAgIDIuODQ0ODg5XSBSdW4g
+L2luaXQgYXMgaW5pdCBwcm9jZXNzDQo+ICAgICAgWyAgICAyLjkxNjUzMl0gc3lzdGVtZC11
+ZGV2ZFsxNDhdOiBTdGFydGluZyB2ZXJzaW9uIDI0NS40LTR1YnVudHUzLjE3DQo+IA0KPiBY
+ZW4gY29kZToNCj4gLS0tDQo+IA0KPiBLZXkgY29kZSBwYXRoIGZvciB0aGlzIHBhdGNoc2V0
+Og0KPiANCj4gICAgICBAIHhlbi5naXQ6eGVuL2FyY2gveDg2L3NldHVwLmM6DQo+IA0KPiAg
+ICAgIHZvaWQgX19pbml0IG5vcmV0dXJuIF9fc3RhcnRfeGVuKHVuc2lnbmVkIGxvbmcgbWJp
+X3ApDQo+ICAgICAgew0KPiAgICAgIC4uLg0KPiAgICAgICAgICB1bnNpZ25lZCBpbnQgaW5p
+dHJkaWR4LCAuLi4NCj4gICAgICAgICAgbXVsdGlib290X2luZm9fdCAqbWJpOw0KPiAgICAg
+ICAgICBtb2R1bGVfdCAqbW9kOw0KPiAgICAgICAgICB1bnNpZ25lZCBsb25nIC4uLiwgbW9k
+dWxlX21hcFsxXTsNCj4gICAgICAuLi4NCj4gICAgICAgICAgbWJpID0gX192YShtYmlfcCk7
+DQo+ICAgICAgLi4uDQo+ICAgICAgICAgIG1vZCA9IF9fdmEobWJpLT5tb2RzX2FkZHIpOw0K
+PiAgICAgIC4uLg0KPiAgICAgICAgICBiaXRtYXBfZmlsbChtb2R1bGVfbWFwLCBtYmktPm1v
+ZHNfY291bnQpOw0KPiAgICAgICAgICBfX2NsZWFyX2JpdCgwLCBtb2R1bGVfbWFwKTsgLyog
+RG9tMCBrZXJuZWwgaXMgYWx3YXlzIGZpcnN0ICovDQo+ICAgICAgLi4uDQo+ICAgICAgICAg
+IG1pY3JvY29kZV9ncmFiX21vZHVsZShtb2R1bGVfbWFwLCBtYmkpOw0KPiAgICAgICAgICAg
+ICAjIHVjb2RlPW51bWJlciBjYW4gX190ZXN0X2FuZF9jbGVhcl9iaXQobnVtYmVyLCBtb2R1
+bGVfbWFwKSwNCj4gICAgICAgICAgICAgIyB1Y29kZT1zY2FuIGNhbid0Lg0KPiAgICAgIC4u
+Lg0KPiAgICAgICAgICBpbml0cmRpZHggPSBmaW5kX2ZpcnN0X2JpdChtb2R1bGVfbWFwLCBt
+YmktPm1vZHNfY291bnQpOw0KPiAgICAgICAgICBpZiAoIGJpdG1hcF93ZWlnaHQobW9kdWxl
+X21hcCwgbWJpLT5tb2RzX2NvdW50KSA+IDEgKQ0KPiAgICAgICAgICBwcmludGsoWEVOTE9H
+X1dBUk5JTkcNCj4gICAgICAgICAgICAgICAgICJNdWx0aXBsZSBpbml0cmQgY2FuZGlkYXRl
+cywgcGlja2luZyBtb2R1bGUgIyV1XG4iLA0KPiAgICAgICAgICAgICAgICAgaW5pdHJkaWR4
+KTsNCj4gICAgICAuLi4NCj4gICAgICAgICAgLyoNCj4gICAgICAgICAgICogLi4uIFRoZSBz
+ZWNvbmQgbW9kdWxlLCBpZiBwcmVzZW50LCBpcyBhbiBpbml0cmQgcmFtZGlzay4NCj4gICAg
+ICAgICAgICovDQo+ICAgICAgICAgIGRvbTAgPSBjcmVhdGVfZG9tMChtb2QsIG1vZHVsZXNf
+aGVhZHJvb20sDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBpbml0cmRpZHggPCBt
+YmktPm1vZHNfY291bnQgPyBtb2QgKyBpbml0cmRpZHggOiBOVUxMLA0KPiAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAga2V4dHJhLCBsb2FkZXIpOw0KPiAgICAgIC4uLg0KPiANCj4g
+TWF1cmljaW8gRmFyaWEgZGUgT2xpdmVpcmEgKDIpOg0KPiAgICB0ZW1wbGF0ZXMvbGludXhf
+eGVuOiBQcm9wZXJseSBsb2FkIG11bHRpcGxlIGluaXRyZCBmaWxlcw0KPiAgICB0ZW1wbGF0
+ZXMvbGludXhfeGVuOiBQcm9wZXJseSBvcmRlciB0aGUgbXVsdGlwbGUgaW5pdHJkIGZpbGVz
+DQo+IA0KPiAgIHV0aWwvZ3J1Yi5kLzIwX2xpbnV4X3hlbi5pbiB8IDExICsrKysrKystLS0t
+DQo+ICAgMSBmaWxlIGNoYW5nZWQsIDcgaW5zZXJ0aW9ucygrKSwgNCBkZWxldGlvbnMoLSkN
+Cj4gDQoNCkZvciBib3RoIHBhdGNoZXM6DQoNCkFja2VkLWJ5OiBKdWVyZ2VuIEdyb3NzIDxq
+Z3Jvc3NAc3VzZS5jb20+DQoNCg0KSnVlcmdlbg0K
+--------------LLN5KQEfHGFphatgt0RVJCRd
+Content-Type: application/pgp-keys; name="OpenPGP_0xB0DE9DD628BF132F.asc"
+Content-Disposition: attachment; filename="OpenPGP_0xB0DE9DD628BF132F.asc"
+Content-Description: OpenPGP public key
+Content-Transfer-Encoding: quoted-printable
 
-> I'm not convinced an external agent can detect "bad/forged
-> measurement" either. E.g. if a MiTM boot loader always provided a
-> bad/forged measurement the external agent won't detect it (as the
-> measurement always matches the expected measurement), and then if the
-> MiTM boot loader is replaced by a good/honest boot loader the external
-> agent will decide that the good/honest boot loader is malicious
-> because its measurement doesn't match the expected bad/forged
-> measurement.
+-----BEGIN PGP PUBLIC KEY BLOCK-----
 
-The point of DRTM is that the platform (in the form of an authenticated 
-code module running on the CPU, outside of the control of the OS) 
-performs a measreument of a specific point in time. The policy it's 
-provided with allows an external agent to identify which component of 
-the runtime system is being measured. If an external malicious agent has 
-been executed then the measurement will be different as a result.
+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
+jR/i1DG86lem3iBDXzXsZDn8R38=3D
+=3D2wuH
+-----END PGP PUBLIC KEY BLOCK-----
+
+--------------LLN5KQEfHGFphatgt0RVJCRd--
+
+--------------LGQhPH7PIr14dx3JBlRAQt8u--
+
+--------------rsZC6tImMZLVjeNB4lKezClA
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature"
+
+-----BEGIN PGP SIGNATURE-----
+
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmL17akFAwAAAAAACgkQsN6d1ii/Ey9D
+qwf/T+O6oEwPLUVilV/uc7PUnzKu+YxHqJcmYku7UYJPSbogUVDanbASGCBhoPi7BI3Iete1vBA3
+dnSNnGEGDYIj8rajhC5WJuSTNn3ou5Yj8pGGbcHOBoFymgKCslCsYTVq3R4NCxjYzbUBXbnCtxDe
+VfdASMSNyd9cCQyxlBzzgrr5oT4tDkeuLzLdP3u3zkoKNpx3veAv/cYk33zg3t/kBbaTQsmc0sGt
+SzKKAEES9sxGCEc15QHzs/rnJ8Ezdd3U38L0HS7ir35CGWSKFx8Vynrt0/ZjiniGo3G82EzWHlwF
+Zfgy5kN710G5XBJWBoPmCDwNjesxnq+bfaZ0/ueM0Q==
+=WbVs
+-----END PGP SIGNATURE-----
+
+--------------rsZC6tImMZLVjeNB4lKezClA--
 
