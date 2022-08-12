@@ -1,67 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMEEy-0003gI-KJ
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 15:53:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40186)
+	id 1oMIUd-0001Qg-Jd
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 20:25:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48794)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oMEEw-0003g8-Vy
- for grub-devel@gnu.org; Thu, 11 Aug 2022 15:53:11 -0400
-Received: from mail-qv1-xf2f.google.com ([2607:f8b0:4864:20::f2f]:37687)
+ id 1oMIUb-0001QV-RQ
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 20:25:37 -0400
+Received: from mail-qt1-x831.google.com ([2607:f8b0:4864:20::831]:41641)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oMEEu-00078f-IP
- for grub-devel@gnu.org; Thu, 11 Aug 2022 15:53:10 -0400
-Received: by mail-qv1-xf2f.google.com with SMTP id m10so14107605qvu.4
- for <grub-devel@gnu.org>; Thu, 11 Aug 2022 12:53:07 -0700 (PDT)
+ id 1oMIUZ-0003AS-Vk
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 20:25:37 -0400
+Received: by mail-qt1-x831.google.com with SMTP id c20so4920632qtw.8
+ for <grub-devel@gnu.org>; Thu, 11 Aug 2022 17:25:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=iUdV+2v7EW1cGCmG9vltX3AtuA49IH0myMDo8c7FPv0=;
- b=y/P8piZlPKbmMtztQgXENGcWNonAMxqptCjFAbTElWVuqiVoNxoD+riW56DyIYzL1R
- UrvCUsapRF4kLmtlrnKAZBp90337BO2pE/CLTtVofio94j9icU6Ka1zKRIRyaLxVSjut
- ql8WdZAua0rL3S8qZ9ppLKkea9wUb72s2VLXJIZcwKohzsLeN1pZ3zPp5JWekGnW4znZ
- 2cY1psVjoXkUootH0Zz0MNe3MB9WJtJ3CesSeqPiCuwgpK9T/WLLcdw1xtHexxBsCiWQ
- 5eYGDs2l6Jyvz6DIvyW+YrO8X3f/DqED2moRnlKBJcXcq153YGmI8/YHhXVuW+avkwxM
- AJ3w==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:subject:cc:to:from:date:from:to:cc;
+ bh=tQ19JJIh5X7Fzdxym1WQ8jrYscdw3D2ScwTMvboe3kA=;
+ b=4KZA05A/Sp0NjVmYcNU6tNV8w5nIqisrgsI2OdL/dWVVHSN/zf6w+5G5b+D56nFD4b
+ URYoUiNQfixaqt5Xnme314xK1MNYxuJt99k8IuOE/8w47sBRSoCBv7JKHITeRqF5ZGN+
+ 7XsrPbW81FV3tcFuxDSPDXC0m7kkUlNvLQNLZkUUX/R+faxhHpDyElDNeu6dN7vSWAZ8
+ nGCLShqPZWKjwkPoQe6VGvW71ii80YVRtBp6fFuCKhU/q7wCLApl2esfR58nyj5LnCWi
+ FZCsZDGf8zoPNlYmqXPfNHt/rAzY3xaUT2GbzAY845Ur7sN0ug7Sy3Oo1t31xUwVLR0J
+ lS5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc;
- bh=iUdV+2v7EW1cGCmG9vltX3AtuA49IH0myMDo8c7FPv0=;
- b=5vzG2wShqAr3riFVOJ+ovHkTbWOOxxkxHNYS6EVd+s9OYZ5Xls2LQyX6Ha8KifeGHC
- ML8PtaNO69Ca3sDMoSlbI2dGyM4wfSglzQ6Oo2r6E3ms2jAT4926lzmZKRWduknofx3J
- S3VDOoIcw3W+OYV7q/jtpG4Q7R5y8F0oCX4Pz3PkS1ujddgTnKp8s5WWfMo4BfLj0n5P
- pc7lHNZwe+r0SelVXAxTdiQJ6fOL1MxRrh37IzLpn4W9ZHYYElJpxYoAWKdguJ4ADHMD
- 3bCghX4HeqdML2G83n2Uks2xg3SaOwpzlK7351E0LxsuDXFFj+2nDPb3yj8g9MxvEThd
- WMGw==
-X-Gm-Message-State: ACgBeo2xPUig2qRfNdD2/5eMnt61qbokBe186EOlj57Rl1Y/2igKgTLf
- xlmiDNrPrtBjMz13f7QpaQ5ZyQ==
-X-Google-Smtp-Source: AA6agR678Xup9Gfk26fj3MAbyWpNMSKIgqTG7AX4tm+0PwSRrUzo3g8q2SqVeVOtM+RvjZwooZp+vQ==
-X-Received: by 2002:ad4:5de2:0:b0:477:f5e6:e13 with SMTP id
- jn2-20020ad45de2000000b00477f5e60e13mr667857qvb.31.1660247587163; 
- Thu, 11 Aug 2022 12:53:07 -0700 (PDT)
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:subject:cc:to:from:date:x-gm-message-state:from:to:cc;
+ bh=tQ19JJIh5X7Fzdxym1WQ8jrYscdw3D2ScwTMvboe3kA=;
+ b=OhjROQ1MyoZv4asvNXSQNcmIoqXCZbvTlVy4ht8bl8gpQ8U6XNVk9RHQUPNGsULBV6
+ /SqFC5DbIabxsetRIMcB1h5kK8qEqVB0aIy32P2i8BLSY32SSHV2DABSMdRVcJw9kZet
+ +r70eDcUtSo3k96eyN/9NQ8OruXhg+TXn3Nlb6zabkYqqpqjyjn1C8L79cIxDShQDgrN
+ 8tNK+1AsGROtkV7gU5DxXt4XY4jV06Ga5hJsJuPpNlTEm31caGqs/shl57GwXtJcb9ZN
+ zI8wvOw3iGCDVgzE3okm+hLMcuGBTGa/5hT/cc839ARAeJXi8X0id3QfhFIjxKxDOGXh
+ VD6A==
+X-Gm-Message-State: ACgBeo3U1zfGiAeidsWOdomqus42rh6UOpidZnKJZGedElZWBE38guSJ
+ oSDCrc2fnsx6aeA1oeJnjMjhq9LVaXtnPJ++
+X-Google-Smtp-Source: AA6agR4KPrCT6FIOukRglKXzViWtGXIq1I2X2snkihyzmmAEZKwioO6Fgt7e8N1EnaWyLElNCGPRyg==
+X-Received: by 2002:a05:622a:393:b0:342:e821:674 with SMTP id
+ j19-20020a05622a039300b00342e8210674mr1595565qtx.151.1660263934587; 
+ Thu, 11 Aug 2022 17:25:34 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([199.58.83.12])
  by smtp.gmail.com with ESMTPSA id
- m6-20020a05620a24c600b006b60d5a7205sm170739qkn.51.2022.08.11.12.53.06
+ f4-20020a05620a280400b006aedb35d8a1sm557110qkp.74.2022.08.11.17.25.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 11 Aug 2022 12:53:07 -0700 (PDT)
-Date: Thu, 11 Aug 2022 14:53:02 -0500
+ Thu, 11 Aug 2022 17:25:34 -0700 (PDT)
+Date: Thu, 11 Aug 2022 19:25:28 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Dmitry <reagentoo@gmail.com>, Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: search: Support searching for partition UUID with --part-uuid
-Message-ID: <20220811145302.11cfa636@crass-HP-ZBook-15-G2>
-In-Reply-To: <CABqXoScYM+BnN7joFqfkH3frDNPjKnGg4v2AH4MhNfQhyJJcwQ@mail.gmail.com>
-References: <CABqXoScYM+BnN7joFqfkH3frDNPjKnGg4v2AH4MhNfQhyJJcwQ@mail.gmail.com>
-Reply-To: development@efficientek.com
+To: Sean Nyekjaer <sean@geanix.com>, Daniel Kiper <dkiper@net-space.pl>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Wagenknecht
+ <dwagenknecht@emlix.com>
+Subject: Re: [PATCH] search: Support searching for GPT partition label with
+ --part-label
+Message-ID: <20220811192528.547c2e63@crass-HP-ZBook-15-G2>
+In-Reply-To: <ba5a04aa-0dd6-a732-6b0c-f684a1bbc48b@geanix.com>
+References: <09c73ba961ad1574f6fe061c441ab9f59389ec91.camel@emlix.com>
+ <ba5a04aa-0dd6-a732-6b0c-f684a1bbc48b@geanix.com>
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2f;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::831;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x831.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,33 +81,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2022 19:53:11 -0000
+X-List-Received-Date: Fri, 12 Aug 2022 00:25:38 -0000
 
-On Tue, 3 Nov 2020 20:45:23 +0300
-Dmitry <reagentoo@gmail.com> wrote:
+On Tue, 22 Feb 2022 16:16:09 +0100
+Sean Nyekjaer <sean@geanix.com> wrote:
 
-> Hello,
+> Hi,
 > 
-> Please review and accept a patch from attachments.
+> I have rebased this to grub-2.06.
+> 
+> Still seems to function, any plans to apply this?
 
-Attaching a patch makes it hard to review, please resubmit inline using
-git send-email. Also make sure to have your SOB (Signed-off-by) line at
-the end of the commit message.
+This patch now needs to be rebased on to latest with minor updates to
+reflect changes in the search code. I don't think Daniel K saw this
+because he was not a direct recipient of this patch (in the TO or CC).
+
+Daniel W, would you mind resubmitting this patch after rebasing with
+necessary changes and include Daniel K? I would like to see this
+functionality included in master and I don't see any objection to that.
 
 Glenn
 
-> The changes are similar to the next commits in the upstream (--part-uuid
-> for probe cmd):
-> https://git.savannah.gnu.org/cgit/grub.git/patch/?id=f2b9083f859c7dbf44a7a8e96ee0cf202f9a4187
-> https://git.savannah.gnu.org/cgit/grub.git/patch/?id=c7cb11b2198a07098143ecc67b19497ba25df28f
 > 
-> Usage:
-> search -p "${partuuid}" -s my_dev
-> or
-> search --part-uuid "${partuuid}" -s my_dev
+> /Sean
 > 
-> 
-> Thanks,
-> 
-> Dmitry
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
