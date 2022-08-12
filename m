@@ -1,71 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMd5Q-00080l-VT
-	for mharc-grub-devel@gnu.org; Fri, 12 Aug 2022 18:25:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43806)
+	id 1oMd5T-000837-58
+	for mharc-grub-devel@gnu.org; Fri, 12 Aug 2022 18:25:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43826)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1oMd5M-0007yD-Kn
- for grub-devel@gnu.org; Fri, 12 Aug 2022 18:24:56 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:50842)
+ id 1oMd5O-0007ym-Ep
+ for grub-devel@gnu.org; Fri, 12 Aug 2022 18:24:58 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:50844)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1oMd5J-0004lO-F4
- for grub-devel@gnu.org; Fri, 12 Aug 2022 18:24:56 -0400
+ id 1oMd5J-0004lP-FW
+ for grub-devel@gnu.org; Fri, 12 Aug 2022 18:24:58 -0400
 Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 27CLcpY8019614
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 27CLcpeD019601
  for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references; s=corp-2022-7-12;
- bh=AJb7nJd9Fuz+5I+UxhraEX+LOE/69M+y3ZtEj95BrCk=;
- b=BUw2+pErmnbG1WJ49ywI0iYRzPbo4J2ZvUSu4wl4Po6v0/h4HUuf5wSu4ptZOsqkddlt
- Mon4wOdenl/mpokOdiSYNtd71DLGp4JiBndAqOyIyXixj9E94eWFUaHjQk5rMzI4kmS0
- T2OSLx4ccoqK5IKo+9TIbA7WvTnBoXZ5OqxiAuXT1jZSCG1s1y2C0xwG9qKzM9NkEzxo
- XQ0zwS6D83EVlqmqEceIHXpiGK/yV+w6nplbvGbxkjFGI1/omyyPKasdvdOG0R+p69iK
- cIcMKc0RU8la31Zq8YBB05mWYBHZlZ4kGjlURijtrYsX5PPXre+yIE47XUvGvhfoKssa FQ== 
-Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3huwq98umk-1
+ bh=sZ6cknsXb/FPNLPGA6WZ0rNmRBs+PrKIv7/BmUws0V0=;
+ b=XiER9ZK0r4GTyyF42SAYUq2yoamwU8RYGG34MdUM3G7bAQsUTpuioOqR+69Z1fW8QRCw
+ nm4q677M5StbC6wahPgRrfK8h4A02milT0UKoBztdKkyeoPxb7k/LJCgNhQ2V07Dpv2C
+ mZo0Anb0aYmeYR61UlrRHHom6yjqUoeUrWzofINZtR4tzfp8cLP3IkbFuf2cdsBgv7mX
+ Lx9jL36R7PDN9V3AJS865M1pjf6Wt/UKStomxEkfJslqMKf5oWKd97efUIg08lkZMph3
+ vNDFWZCAH0KvJ/jas8LpHWzcND3WrNZIkK6qy+9+G2LNOIPWVwcIsyCdvc6KvL8eY4w4 Tg== 
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3huwq98umj-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
  for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:50 +0000
 Received: from pps.filterd
- (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 27CIekwa035371
- for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:50 GMT
+ (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
+ with ESMTP id 27CJe13L040772
+ for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:49 GMT
 Received: from pps.reinject (localhost [127.0.0.1])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3huwqmgwxc-1
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3huwqj7jw8-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:50 +0000
-Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 27CMOnF4032841
+ for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:49 +0000
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 27CMNl4w009068
  for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:49 GMT
 Received: from localhost (dhcp-10-152-14-18.usdhcp.oraclecorp.com
  [10.152.14.18])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
- 3huwqmgwx5-1; Fri, 12 Aug 2022 22:24:49 +0000
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
+ 3huwqj7jw1-1; Fri, 12 Aug 2022 22:24:49 +0000
 From: Alec Brown <alec.r.brown@oracle.com>
 To: grub-devel@gnu.org
 Cc: daniel.kiper@oracle.com, darren.kenny@oracle.com, alec.r.brown@oracle.com
-Subject: [PATCH v2 3/5] elf: Validate number of elf program header table
- entries
-Date: Fri, 12 Aug 2022 18:25:47 -0400
-Message-Id: <1660343149-8188-4-git-send-email-alec.r.brown@oracle.com>
+Subject: [PATCH v2 2/5] elf: Validate elf section header table index for
+ section name string table
+Date: Fri, 12 Aug 2022 18:25:46 -0400
+Message-Id: <1660343149-8188-3-git-send-email-alec.r.brown@oracle.com>
 X-Mailer: git-send-email 1.8.3.1
 In-Reply-To: <1660343149-8188-1-git-send-email-alec.r.brown@oracle.com>
 References: <1660343149-8188-1-git-send-email-alec.r.brown@oracle.com>
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.205,Aquarius:18.0.883,Hydra:6.0.517,FMLib:17.11.122.1
  definitions=2022-08-12_10,2022-08-11_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- spamscore=0 mlxscore=0
- adultscore=0 bulkscore=0 mlxlogscore=999 phishscore=0 malwarescore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ phishscore=0 adultscore=0
+ mlxlogscore=999 mlxscore=0 bulkscore=0 malwarescore=0 suspectscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2207270000
  definitions=main-2208120060
-X-Proofpoint-GUID: T-c28kjCy0TW8VoJ3PHqxG6Rv6_3gzAQ
-X-Proofpoint-ORIG-GUID: T-c28kjCy0TW8VoJ3PHqxG6Rv6_3gzAQ
+X-Proofpoint-GUID: UDUux0Gp2ROhOuBQks_DQhxZrrgyjB9A
+X-Proofpoint-ORIG-GUID: UDUux0Gp2ROhOuBQks_DQhxZrrgyjB9A
 Received-SPF: pass client-ip=205.220.177.32;
  envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
 X-Spam_score_int: -27
@@ -87,274 +87,194 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Aug 2022 22:24:57 -0000
+X-List-Received-Date: Fri, 12 Aug 2022 22:24:58 -0000
 
-In bsdXX.c and multiboot_elfxx.c, e_phnum is used to obtain the number of
-program header table entries, but it wasn't being checked if the value was
-there.
+In multiboot_elfxx.c, e_shstrndx is used to obtain the section header table
+index of the section name string table, but it wasn't being checked if the value
+was there.
 
 According to the elf(5) manual page,
-"If the number of entries in the program header table is larger than or equal to
-PN_XNUM (0xffff), this member holds PN_XNUM (0xffff) and the real number of
-entries in the program header table is held in the sh_info member of the
-initial entry in section header table.  Otherwise, the sh_info member of the
-initial entry contains the value zero."
+"If the index of section name string table section is larger than or equal to
+SHN_LORESERVE (0xff00), this member holds SHN_XINDEX (0xffff) and the real
+index of the section name string table section is held in the sh_link member of
+the initial entry in section header table. Otherwise, the sh_link member of the
+initial entry in section header table contains the value zero."
 
-Since this check wasn't being made, grub_elfXX_get_phnum() is being added to
-elfXX.c to make this check and use e_phnum if it doesn't have PN_XNUM as a
-value, else use sh_info. We also need to make sure e_phnum isn't greater than
-PN_XNUM and sh_info isn't less than PN_XNUM.
+Since this check wasn't being made, grub_elfXX_get_shstrndx() is being added to
+elfXX.c to make this check and use e_shstrndx if it doesn't have SHN_XINDEX as a
+value, else use sh_link. We also need to make sure e_shstrndx isn't greater than
+or equal to SHN_LORESERVE and sh_link isn't less than SHN_LORESERVE.
 
 Note that even though elf.c and elfXX.c are located in grub-core/kern, they are
 compiled as modules and don't need the EXPORT_FUNC macro to define the functions
 in elf.h.
 
-Also, changed casts of phnum to match variables being set as well as dropped
-casts when unnecessary.
-
 Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
 ---
  grub-core/kern/elf.c               |  3 +++
- grub-core/kern/elfXX.c             | 34 ++++++++++++++++++++++++++++++
- grub-core/loader/i386/bsdXX.c      | 11 +++++++---
- grub-core/loader/multiboot_elfxx.c | 19 +++++++++++------
- include/grub/elf.h                 |  5 +++++
- 5 files changed, 63 insertions(+), 9 deletions(-)
+ grub-core/kern/elfXX.c             | 33 ++++++++++++++++++++++++++++++
+ grub-core/loader/multiboot_elfxx.c | 13 +++++++++++-
+ include/grub/elf.h                 |  4 ++++
+ 4 files changed, 52 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/kern/elf.c b/grub-core/kern/elf.c
-index c676db694..077a8500c 100644
+index 66b69293e..c676db694 100644
 --- a/grub-core/kern/elf.c
 +++ b/grub-core/kern/elf.c
-@@ -177,6 +177,7 @@ grub_elf_open (const char *name, enum grub_file_type type)
+@@ -176,6 +176,7 @@ grub_elf_open (const char *name, enum grub_file_type type)
+ #define grub_swap_bytes_XwordXX grub_swap_bytes32
  #define grub_elfXX_check_endianess_and_bswap_ehdr grub_elf32_check_endianess_and_bswap_ehdr
  #define grub_elfXX_get_shnum grub_elf32_get_shnum
- #define grub_elfXX_get_shstrndx grub_elf32_get_shstrndx
-+#define grub_elfXX_get_phnum grub_elf32_get_phnum
++#define grub_elfXX_get_shstrndx grub_elf32_get_shstrndx
  
  #include "elfXX.c"
  
-@@ -200,6 +201,7 @@ grub_elf_open (const char *name, enum grub_file_type type)
+@@ -198,6 +199,7 @@ grub_elf_open (const char *name, enum grub_file_type type)
+ #undef grub_swap_bytes_XwordXX
  #undef grub_elfXX_check_endianess_and_bswap_ehdr
  #undef grub_elfXX_get_shnum
- #undef grub_elfXX_get_shstrndx
-+#undef grub_elfXX_get_phnum
++#undef grub_elfXX_get_shstrndx
  
  
  /* 64-bit */
-@@ -223,5 +225,6 @@ grub_elf_open (const char *name, enum grub_file_type type)
+@@ -220,5 +222,6 @@ grub_elf_open (const char *name, enum grub_file_type type)
+ #define grub_swap_bytes_XwordXX grub_swap_bytes64
  #define grub_elfXX_check_endianess_and_bswap_ehdr grub_elf64_check_endianess_and_bswap_ehdr
  #define grub_elfXX_get_shnum grub_elf64_get_shnum
- #define grub_elfXX_get_shstrndx grub_elf64_get_shstrndx
-+#define grub_elfXX_get_phnum grub_elf64_get_phnum
++#define grub_elfXX_get_shstrndx grub_elf64_get_shstrndx
  
  #include "elfXX.c"
 diff --git a/grub-core/kern/elfXX.c b/grub-core/kern/elfXX.c
-index 4e3254fa5..aabf4b9d7 100644
+index 48b7745a5..4e3254fa5 100644
 --- a/grub-core/kern/elfXX.c
 +++ b/grub-core/kern/elfXX.c
-@@ -272,3 +272,37 @@ grub_elfXX_get_shstrndx (ElfXX_Ehdr *e, ElfXX_Word *shstrndx)
-     }
+@@ -239,3 +239,36 @@ grub_elfXX_get_shnum (ElfXX_Ehdr *e, ElfXX_Shnum *shnum)
+ 
    return GRUB_ERR_NONE;
  }
 +
 +grub_err_t
-+grub_elfXX_get_phnum (ElfXX_Ehdr *e, ElfXX_Word *phnum)
++grub_elfXX_get_shstrndx (ElfXX_Ehdr *e, ElfXX_Word *shstrndx)
 +{
 +  ElfXX_Shdr *s;
 +
-+  if (phnum == NULL)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("NULL pointer passed for phnum"));
++  if (shstrndx == NULL)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("NULL pointer passed for shstrndx"));
 +
-+  /* Set *phnum to 0 so that phnum doesn't return junk on error */
-+  *phnum = 0;
++  /* Set *shstrndx to 0 so that shstrndx doesn't return junk on error */
++  *shstrndx = 0;
 +
 +  if (e == NULL)
 +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("NULL pointer passed for elf header"));
 +
-+  *phnum = e->e_phnum;
-+  if (*phnum == PN_XNUM)
++  *shstrndx = e->e_shstrndx;
++  if (*shstrndx == SHN_XINDEX)
 +    {
 +      if (e->e_shoff == 0)
 +	return grub_error (GRUB_ERR_BAD_NUMBER, N_("invalid section header table offset in e_shoff"));
 +
 +      s = (ElfXX_Shdr *) ((grub_uint8_t *) e + e->e_shoff);
-+      *phnum = s->sh_info;
-+      if (*phnum < PN_XNUM)
-+	return grub_error (GRUB_ERR_BAD_NUMBER, N_("invalid number of program header table entries in sh_info: %d"), *phnum);
++      *shstrndx = s->sh_link;
++      if (*shstrndx < SHN_LORESERVE)
++	return grub_error (GRUB_ERR_BAD_NUMBER, N_("invalid section header table index in sh_link: %d"), *shstrndx);
 +    }
 +  else
 +    {
-+      if (*phnum >= PN_XNUM)
-+	return grub_error (GRUB_ERR_BAD_NUMBER, N_("invalid number of program header table entries in e_phnum: %d"), *phnum);
++      if (*shstrndx >= SHN_LORESERVE)
++	return grub_error (GRUB_ERR_BAD_NUMBER, N_("invalid section header table index in e_shstrndx: %d"), *shstrndx);
 +    }
-+
 +  return GRUB_ERR_NONE;
 +}
-diff --git a/grub-core/loader/i386/bsdXX.c b/grub-core/loader/i386/bsdXX.c
-index 2d91fd44d..dffa79d56 100644
---- a/grub-core/loader/i386/bsdXX.c
-+++ b/grub-core/loader/i386/bsdXX.c
-@@ -183,6 +183,7 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
-   Elf_Ehdr e;
-   Elf_Shdr *s, *shdr = NULL;
-   Elf_Shnum shnum;
-+  Elf_Word phnum;
-   grub_addr_t curload, module;
-   grub_err_t err;
-   grub_size_t chunk_size = 0;
-@@ -198,6 +199,10 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
-   if (err != GRUB_ERR_NONE)
-     goto out;
- 
-+  err = grub_elf_get_phnum (&e, &phnum);
-+  if (err != GRUB_ERR_NONE)
-+    goto out;
-+
-   for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize);
-        s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
-     {
-@@ -212,7 +217,7 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
- 
-   if (chunk_size < sizeof (e))
-     chunk_size = sizeof (e);
--  chunk_size += (grub_uint32_t) e.e_phnum * e.e_phentsize;
-+  chunk_size += (grub_size_t) phnum * e.e_phentsize;
-   chunk_size += (grub_size_t) shnum * e.e_shentsize;
- 
-   {
-@@ -269,9 +274,9 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
-   curload += (grub_addr_t) shnum * e.e_shentsize;
- 
-   load (file, argv[0], (grub_uint8_t *) chunk_src + curload - *kern_end, e.e_phoff,
--	(grub_uint32_t) e.e_phnum * e.e_phentsize);
-+	(grub_size_t) phnum * e.e_phentsize);
-   e.e_phoff = curload - module;
--  curload +=  (grub_uint32_t) e.e_phnum * e.e_phentsize;
-+  curload += (grub_addr_t) phnum * e.e_phentsize;
- 
-   *kern_end = curload;
- 
 diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-index ec4ba3b8d..b6c0e23ca 100644
+index ed5a4ae9d..ec4ba3b8d 100644
 --- a/grub-core/loader/multiboot_elfxx.c
 +++ b/grub-core/loader/multiboot_elfxx.c
-@@ -27,6 +27,7 @@
+@@ -23,8 +23,10 @@
+ # define Elf_Ehdr		Elf32_Ehdr
+ # define Elf_Phdr		Elf32_Phdr
+ # define Elf_Shdr		Elf32_Shdr
++# define Elf_Word		Elf32_Word
  # define Elf_Shnum		Elf32_Shnum
  # define grub_multiboot_elf_get_shnum		grub_elf32_get_shnum
- # define grub_multiboot_elf_get_shstrndx	grub_elf32_get_shstrndx
-+# define grub_multiboot_elf_get_phnum		grub_elf32_get_phnum
++# define grub_multiboot_elf_get_shstrndx	grub_elf32_get_shstrndx
  #elif defined(MULTIBOOT_LOAD_ELF64)
  # define XX			64
  # define E_MACHINE		MULTIBOOT_ELF64_MACHINE
-@@ -38,6 +39,7 @@
+@@ -32,8 +34,10 @@
+ # define Elf_Ehdr		Elf64_Ehdr
+ # define Elf_Phdr		Elf64_Phdr
+ # define Elf_Shdr		Elf64_Shdr
++# define Elf_Word		Elf64_Word
  # define Elf_Shnum		Elf64_Shnum
  # define grub_multiboot_elf_get_shnum		grub_elf64_get_shnum
- # define grub_multiboot_elf_get_shstrndx	grub_elf64_get_shstrndx
-+# define grub_multiboot_elf_get_phnum		grub_elf64_get_phnum
++# define grub_multiboot_elf_get_shstrndx	grub_elf64_get_shstrndx
  #else
  #error "I'm confused"
  #endif
-@@ -67,7 +69,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+@@ -63,6 +67,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
    grub_relocator_chunk_t ch;
    grub_uint32_t load_offset = 0, load_size;
    Elf_Shnum shnum;
--  Elf_Word shstrndx;
-+  Elf_Word shstrndx, phnum;
++  Elf_Word shstrndx;
    unsigned int i;
    void *source = NULL;
  
-@@ -93,8 +95,12 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+@@ -84,6 +89,10 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
    if (err != GRUB_ERR_NONE)
      return err;
  
-+  err = grub_multiboot_elf_get_phnum (ehdr, &phnum);
++  err = grub_multiboot_elf_get_shstrndx (ehdr, &shstrndx);
 +  if (err != GRUB_ERR_NONE)
 +    return err;
 +
    /* FIXME: Should we support program headers at strange locations?  */
--  if (ehdr->e_phoff + (grub_uint32_t) ehdr->e_phnum * ehdr->e_phentsize > MULTIBOOT_SEARCH)
-+  if (ehdr->e_phoff + phnum * ehdr->e_phentsize > MULTIBOOT_SEARCH)
+   if (ehdr->e_phoff + (grub_uint32_t) ehdr->e_phnum * ehdr->e_phentsize > MULTIBOOT_SEARCH)
      return grub_error (GRUB_ERR_BAD_OS, "program header at a too high offset");
- 
-   phdr_base = (char *) mld->buffer + ehdr->e_phoff;
-@@ -103,7 +109,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
-   mld->link_base_addr = ~0;
- 
-   /* Calculate lowest and highest load address.  */
--  for (i = 0; i < ehdr->e_phnum; i++)
-+  for (i = 0; i < phnum; i++)
-     if (phdr(i)->p_type == PT_LOAD)
-       {
- 	mld->link_base_addr = grub_min (mld->link_base_addr, phdr(i)->p_paddr);
-@@ -149,7 +155,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 		mld->link_base_addr, mld->load_base_addr);
- 
-   /* Load every loadable segment in memory.  */
--  for (i = 0; i < ehdr->e_phnum; i++)
-+  for (i = 0; i < phnum; i++)
-     {
-       if (phdr(i)->p_type == PT_LOAD)
-         {
-@@ -198,7 +204,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
-         }
+@@ -291,7 +300,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	  sh->sh_addr = target;
+ 	}
+       GRUB_MULTIBOOT (add_elfsyms) (shnum, ehdr->e_shentsize,
+-				    ehdr->e_shstrndx, shdr);
++				    shstrndx, shdr);
      }
  
--  for (i = 0; i < ehdr->e_phnum; i++)
-+  for (i = 0; i < phnum; i++)
-     if (phdr(i)->p_vaddr <= ehdr->e_entry
- 	&& phdr(i)->p_vaddr + phdr(i)->p_memsz > ehdr->e_entry)
-       {
-@@ -220,7 +226,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 	break;
-       }
- 
--  if (i == ehdr->e_phnum)
-+  if (i == phnum)
-     return grub_error (GRUB_ERR_BAD_OS, "entry point isn't in a segment");
- 
- #if defined (__i386__) || defined (__x86_64__)
-@@ -318,3 +324,4 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ #undef phdr
+@@ -305,5 +314,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ #undef Elf_Ehdr
+ #undef Elf_Phdr
+ #undef Elf_Shdr
++#undef Elf_Word
  #undef Elf_Shnum
  #undef grub_multiboot_elf_get_shnum
- #undef grub_multiboot_elf_get_shstrndx
-+#undef grub_multiboot_elf_get_phnum
++#undef grub_multiboot_elf_get_shstrndx
 diff --git a/include/grub/elf.h b/include/grub/elf.h
-index 43c4809ed..0e70651d4 100644
+index ce2f5609a..43c4809ed 100644
 --- a/include/grub/elf.h
 +++ b/include/grub/elf.h
-@@ -570,6 +570,7 @@ typedef struct
- #define PT_HIOS		0x6fffffff	/* End of OS-specific */
- #define PT_LOPROC	0x70000000	/* Start of processor-specific */
- #define PT_HIPROC	0x7fffffff	/* End of processor-specific */
-+#define PN_XNUM		0xffff
- 
- /* Legal values for p_flags (segment flags).  */
- 
-@@ -2537,9 +2538,11 @@ typedef Elf32_Addr Elf32_Conflict;
+@@ -2536,8 +2536,10 @@ typedef Elf32_Addr Elf32_Conflict;
+ #define R_RISCV_32_PCREL        57
  
  extern grub_err_t grub_elf32_get_shnum (Elf32_Ehdr *e, Elf32_Shnum *shnum);
- extern grub_err_t grub_elf32_get_shstrndx (Elf32_Ehdr *e, Elf32_Word *shstrndx);
-+extern grub_err_t grub_elf32_get_phnum (Elf32_Ehdr *e, Elf32_Word *phnum);
++extern grub_err_t grub_elf32_get_shstrndx (Elf32_Ehdr *e, Elf32_Word *shstrndx);
  
  extern grub_err_t grub_elf64_get_shnum (Elf64_Ehdr *e, Elf64_Shnum *shnum);
- extern grub_err_t grub_elf64_get_shstrndx (Elf64_Ehdr *e, Elf64_Word *shstrndx);
-+extern grub_err_t grub_elf64_get_phnum (Elf64_Ehdr *e, Elf64_Word *phnum);
++extern grub_err_t grub_elf64_get_shstrndx (Elf64_Ehdr *e, Elf64_Word *shstrndx);
  
  #ifdef GRUB_TARGET_WORDSIZE
  #if GRUB_TARGET_WORDSIZE == 32
-@@ -2570,6 +2573,7 @@ typedef Elf32_Shnum Elf_Shnum;
+@@ -2567,6 +2569,7 @@ typedef Elf32_Shnum Elf_Shnum;
+ #define ELF_R_INFO(sym, type)	ELF32_R_INFO(sym, type)
  
  #define grub_elf_get_shnum	grub_elf32_get_shnum
- #define grub_elf_get_shstrndx	grub_elf32_get_shstrndx
-+#define grub_elf_get_phnum	grub_elf32_get_phnum
++#define grub_elf_get_shstrndx	grub_elf32_get_shstrndx
  
  #elif GRUB_TARGET_WORDSIZE == 64
  
-@@ -2598,6 +2602,7 @@ typedef Elf64_Shnum Elf_Shnum;
+@@ -2594,6 +2597,7 @@ typedef Elf64_Shnum Elf_Shnum;
+ #define ELF_R_INFO(sym, type)	ELF64_R_INFO(sym, type)
  
  #define grub_elf_get_shnum	grub_elf64_get_shnum
- #define grub_elf_get_shstrndx	grub_elf64_get_shstrndx
-+#define grub_elf_get_phnum	grub_elf64_get_phnum
++#define grub_elf_get_shstrndx	grub_elf64_get_shstrndx
  
  #endif /* GRUB_TARGET_WORDSIZE == 64 */
  #endif
