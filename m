@@ -1,74 +1,87 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMIUd-0001Qg-Jd
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 20:25:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48794)
+	id 1oMLGZ-0004LJ-Pi
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 23:23:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43172)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oMIUb-0001QV-RQ
- for grub-devel@gnu.org; Thu, 11 Aug 2022 20:25:37 -0400
-Received: from mail-qt1-x831.google.com ([2607:f8b0:4864:20::831]:41641)
+ (Exim 4.90_1) (envelope-from <btrotter@gmail.com>)
+ id 1oMLGV-0004KK-AT
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 23:23:17 -0400
+Received: from mail-yb1-xb34.google.com ([2607:f8b0:4864:20::b34]:47048)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oMIUZ-0003AS-Vk
- for grub-devel@gnu.org; Thu, 11 Aug 2022 20:25:37 -0400
-Received: by mail-qt1-x831.google.com with SMTP id c20so4920632qtw.8
- for <grub-devel@gnu.org>; Thu, 11 Aug 2022 17:25:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:subject:cc:to:from:date:from:to:cc;
- bh=tQ19JJIh5X7Fzdxym1WQ8jrYscdw3D2ScwTMvboe3kA=;
- b=4KZA05A/Sp0NjVmYcNU6tNV8w5nIqisrgsI2OdL/dWVVHSN/zf6w+5G5b+D56nFD4b
- URYoUiNQfixaqt5Xnme314xK1MNYxuJt99k8IuOE/8w47sBRSoCBv7JKHITeRqF5ZGN+
- 7XsrPbW81FV3tcFuxDSPDXC0m7kkUlNvLQNLZkUUX/R+faxhHpDyElDNeu6dN7vSWAZ8
- nGCLShqPZWKjwkPoQe6VGvW71ii80YVRtBp6fFuCKhU/q7wCLApl2esfR58nyj5LnCWi
- FZCsZDGf8zoPNlYmqXPfNHt/rAzY3xaUT2GbzAY845Ur7sN0ug7Sy3Oo1t31xUwVLR0J
- lS5w==
+ (Exim 4.90_1) (envelope-from <btrotter@gmail.com>)
+ id 1oMLGT-0002JR-JM
+ for grub-devel@gnu.org; Thu, 11 Aug 2022 23:23:15 -0400
+Received: by mail-yb1-xb34.google.com with SMTP id b144so4512534yba.13
+ for <grub-devel@gnu.org>; Thu, 11 Aug 2022 20:23:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc;
+ bh=eZSj7ETI+iuiscrTI6+l4FTa1GjyXd9wkrgxBXiniks=;
+ b=kmfXn4pWniW5YaVUVmQJRgxp4P0vztk0rDkk1n7MkgohYDbPwkWOylHKvStBaBM9He
+ nuWiA3vqkXRP8uAMY0i8pk+iWIMhbQOk30vBCCfvJ5ST57loqYXGamTyzI39CVZ3KNQj
+ btt0hmkINxeGbiCJNHUioE2xMhMDpi5dTA0nbtJHOpvZKWL3Q0+kVV31FLZAbb+d7izr
+ Jb7YStTIoXHSacjYfBNshQ1s+ovjPWdzLCj9n2LLgwY8VS4G6viqqHDJ53rTGMHkFeDA
+ ESQ7NrtFBXOTzWes/2l2LpdXWdxSCpdyBz1RTC1hOOnxVYCqEkImdZDhkAhO9NM8Qml0
+ NjNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:subject:cc:to:from:date:x-gm-message-state:from:to:cc;
- bh=tQ19JJIh5X7Fzdxym1WQ8jrYscdw3D2ScwTMvboe3kA=;
- b=OhjROQ1MyoZv4asvNXSQNcmIoqXCZbvTlVy4ht8bl8gpQ8U6XNVk9RHQUPNGsULBV6
- /SqFC5DbIabxsetRIMcB1h5kK8qEqVB0aIy32P2i8BLSY32SSHV2DABSMdRVcJw9kZet
- +r70eDcUtSo3k96eyN/9NQ8OruXhg+TXn3Nlb6zabkYqqpqjyjn1C8L79cIxDShQDgrN
- 8tNK+1AsGROtkV7gU5DxXt4XY4jV06Ga5hJsJuPpNlTEm31caGqs/shl57GwXtJcb9ZN
- zI8wvOw3iGCDVgzE3okm+hLMcuGBTGa/5hT/cc839ARAeJXi8X0id3QfhFIjxKxDOGXh
- VD6A==
-X-Gm-Message-State: ACgBeo3U1zfGiAeidsWOdomqus42rh6UOpidZnKJZGedElZWBE38guSJ
- oSDCrc2fnsx6aeA1oeJnjMjhq9LVaXtnPJ++
-X-Google-Smtp-Source: AA6agR4KPrCT6FIOukRglKXzViWtGXIq1I2X2snkihyzmmAEZKwioO6Fgt7e8N1EnaWyLElNCGPRyg==
-X-Received: by 2002:a05:622a:393:b0:342:e821:674 with SMTP id
- j19-20020a05622a039300b00342e8210674mr1595565qtx.151.1660263934587; 
- Thu, 11 Aug 2022 17:25:34 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([199.58.83.12])
- by smtp.gmail.com with ESMTPSA id
- f4-20020a05620a280400b006aedb35d8a1sm557110qkp.74.2022.08.11.17.25.32
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 11 Aug 2022 17:25:34 -0700 (PDT)
-Date: Thu, 11 Aug 2022 19:25:28 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Sean Nyekjaer <sean@geanix.com>, Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Wagenknecht
- <dwagenknecht@emlix.com>
-Subject: Re: [PATCH] search: Support searching for GPT partition label with
- --part-label
-Message-ID: <20220811192528.547c2e63@crass-HP-ZBook-15-G2>
-In-Reply-To: <ba5a04aa-0dd6-a732-6b0c-f684a1bbc48b@geanix.com>
-References: <09c73ba961ad1574f6fe061c441ab9f59389ec91.camel@emlix.com>
- <ba5a04aa-0dd6-a732-6b0c-f684a1bbc48b@geanix.com>
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc;
+ bh=eZSj7ETI+iuiscrTI6+l4FTa1GjyXd9wkrgxBXiniks=;
+ b=Kl23apOctk2R+fxAwrVN3lnBE7rXsXjMJte369t7sxOLBpgAQmaUymjYp4sVtVYIYj
+ RYql6X6Wk5A7b7IdlNli/a/R6z5SlfS1ZgHol4z1nlM8eeoy0ghEUBlP2GUgI7n8F5IX
+ obKfYtQFoGaaZvEU66YbUJ9B9DkLVGuKuujKoAmzWe9mL/n3rPAuCDbpTxRve6JjbMAA
+ L6tiz2eZ7BFSNID1GHvyU0/OfrCciy7/lcphWt+9auU4RAsomgnkf3tYj6zgxhAKhs6R
+ ZexkfKAw7Y4B61UZeEzfax8ptxopWwMJWZTZy7s+J60sWPuNvLI0N5SPi23BEHpNtiFE
+ kgIQ==
+X-Gm-Message-State: ACgBeo3oraBG/74mNUP2W42yFgqxfAs2VGKA2VJLctH/dwEl9BUksavI
+ qX2sKE6geg+813Ptl6977YSVgEzYYAnYR8k0kfY=
+X-Google-Smtp-Source: AA6agR6+0FuRGI5TkiB4BlZTULVdxm6BPysYRXCjl1Lvw21aXjGFDJcxkUrwkO1xgExZUY+iSDkf0QG3Iz/sfn/N41A=
+X-Received: by 2002:a25:d658:0:b0:67b:37ca:dc04 with SMTP id
+ n85-20020a25d658000000b0067b37cadc04mr1944514ybg.431.1660274591570; Thu, 11
+ Aug 2022 20:23:11 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::831;
- envelope-from=development@efficientek.com; helo=mail-qt1-x831.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+References: <7aab2990-9c57-2456-b08d-299ae96ac919@apertussolutions.com>
+ <CAELHeEfZ-feZnexp7Gx3VAJPerENcoO1Uccbe3xxUX95jvLUdA@mail.gmail.com>
+ <b1e7b545-8e66-5dc0-ff5a-9f69d1751a5f@apertussolutions.com>
+ <CAELHeEcEN=4YrPJROvzHoOiqqe5Bk0f8pDCZDnQ6aS=2LdwNow@mail.gmail.com>
+ <f09fe749-e139-db6a-b2ad-45db76da04ae@apertussolutions.com>
+ <CAELHeEe5H8BNf8K22XRm3hXf=_imHBnf-MHcFYvPCXX7GYkt4w@mail.gmail.com>
+ <203110bb-b70b-b4f1-9453-46136659f84c@apertussolutions.com>
+ <CAELHeEe2CiTXfMf3OYu3bzc_kH=rs4qzC-4XQL12AM=Nq8Csjw@mail.gmail.com>
+ <20220810174638.GA7906@srcf.ucam.org>
+ <CAELHeEdNgYCh_kQwWpEc4aXw-YL-KGrAeDCL-VaG3ChFs6LNVw@mail.gmail.com>
+ <20220811182502.GA32433@srcf.ucam.org>
+In-Reply-To: <20220811182502.GA32433@srcf.ucam.org>
+From: Brendan Trotter <btrotter@gmail.com>
+Date: Fri, 12 Aug 2022 12:52:58 +0930
+Message-ID: <CAELHeEcfHSXewFCywsYeN_g8Q_BNG+4tP-QENO5QBw8Dj91yMA@mail.gmail.com>
+Subject: Re: Linux DRTM on UEFI platforms
+To: Matthew Garrett <mjg59@srcf.ucam.org>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Ard Biesheuvel <ardb@kernel.org>, 
+ Daniel Kiper <daniel.kiper@oracle.com>, Alec Brown <alec.r.brown@oracle.com>, 
+ Kanth Ghatraju <kanth.ghatraju@oracle.com>,
+ Ross Philipson <ross.philipson@oracle.com>, 
+ "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>, 
+ "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
+ "persaur@gmail.com" <persaur@gmail.com>, 
+ "Yoder, Stuart" <stuart.yoder@arm.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>, 
+ James Bottomley <James.Bottomley@hansenpartnership.com>, 
+ "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>, linux-efi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, James Morris <jmorris@namei.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b34;
+ envelope-from=btrotter@gmail.com; helo=mail-yb1-xb34.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,32 +94,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Aug 2022 00:25:38 -0000
+X-List-Received-Date: Fri, 12 Aug 2022 03:23:17 -0000
 
-On Tue, 22 Feb 2022 16:16:09 +0100
-Sean Nyekjaer <sean@geanix.com> wrote:
+Hi,
 
-> Hi,
-> 
-> I have rebased this to grub-2.06.
-> 
-> Still seems to function, any plans to apply this?
+On Fri, Aug 12, 2022 at 3:55 AM Matthew Garrett <mjg59@srcf.ucam.org> wrote:
+> On Thu, Aug 11, 2022 at 07:25:58PM +0930, Brendan Trotter wrote:
+> > On Thu, Aug 11, 2022 at 3:16 AM Matthew Garrett <mjg59@srcf.ucam.org> wrote:
+> > > The kernel has no way to know this - *any* code you've run before
+> > > performing a measurement could tamper with the kernel such that it
+> > > believes it's fine. This is just as true in DRTM as it is in SRTM. But
+> > > you know what the expected measurements should be, so you're able to
+> > > either seal secrets to those PCR values or rely on remote attestation.
+> >
+> > In this scenario the kernel has no idea what the measurement should
+> > be, it only knows the measurement that a potentially malicious boot
+> > loader felt like giving the kernel previously (e.g. when the kernel
+> > was installed).
+>
+> Even if the kernel has an idea of what the measurement should be, it has
+> no way to verify that what it believes to be true is true - any
+> malicious code could simply have modified the kernel to believe that
+> anything it asks the TPM returns the "correct" answer.
 
-This patch now needs to be rebased on to latest with minor updates to
-reflect changes in the search code. I don't think Daniel K saw this
-because he was not a direct recipient of this patch (in the TO or CC).
+Right. To achieve the best possible security; you'd need Secure Boot
+to ensure that the kernel itself wasn't modified, and then the kernel
+establishes a dynamic root of trust itself.
 
-Daniel W, would you mind resubmitting this patch after rebasing with
-necessary changes and include Daniel K? I would like to see this
-functionality included in master and I don't see any objection to that.
+Anything involving a boot loader (e.g. Secure Boot ensure's boot
+loader wasn't modified, then boot loader ensure's kernel wasn't
+modified, then ....) increases the attack surface for no benefit.
 
-Glenn
+> > > Measurements are not opaque objects. If you're not able to reconstruct
+> > > the expected measurement then you're doing it wrong.
+> >
+> > OK; so to detect if boot loader has always given kernel a bad/forged
+> > measurement; the kernel repeats all of the steps involved in creating
+> > the measurement itself exactly the same as the boot loader should have
+> > (but might not have) so that kernel can compare a "known
+> > good/trustworthy" measurement with the useless measurement that the
+> > boot loader created for no sane reason whatsoever?
+>
+> No, some external agent does. Code running on the local machine can
+> never determine whether the machine is trustworthy.
 
-> 
-> /Sean
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+This part of the conversation evolved from "there's no way for kernel
+to detect a MiTM boot loader (that provides a bad/forged
+measurement)".
+
+I'm not convinced an external agent can detect "bad/forged
+measurement" either. E.g. if a MiTM boot loader always provided a
+bad/forged measurement the external agent won't detect it (as the
+measurement always matches the expected measurement), and then if the
+MiTM boot loader is replaced by a good/honest boot loader the external
+agent will decide that the good/honest boot loader is malicious
+because its measurement doesn't match the expected bad/forged
+measurement.
+
+- Brendan
 
