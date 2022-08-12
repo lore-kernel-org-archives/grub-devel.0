@@ -1,64 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMNnh-0007Qy-5B
-	for mharc-grub-devel@gnu.org; Fri, 12 Aug 2022 02:05:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35394)
+	id 1oMd5P-0007za-DZ
+	for mharc-grub-devel@gnu.org; Fri, 12 Aug 2022 18:24:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43810)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jgross@suse.com>) id 1oMNnf-0007O4-6f
- for grub-devel@gnu.org; Fri, 12 Aug 2022 02:05:39 -0400
-Received: from smtp-out1.suse.de ([195.135.220.28]:42112)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jgross@suse.com>) id 1oMNnc-0000Dv-J8
- for grub-devel@gnu.org; Fri, 12 Aug 2022 02:05:38 -0400
-Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id 6175F3F61C;
- Fri, 12 Aug 2022 06:05:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
- t=1660284330; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=jdjyMlK2tgCDyADD5QRs3O36UaPIIVEioddscvW5Amw=;
- b=lNy+xqLG672OsNx+5treZKsmUobS0cNaRHhdGoeu2XmOzm4R+VSZgwx3OtJxVc7HFhm4Ht
- myhusQ2Na4wG/wxK1Ib5UzWLjS98lE92Wwo+e/51wdxweopcNQd8oXYY9ysbNPx6HEB2al
- qrCBu2UdsZ4nihnWPmrG234t6DmNlig=
-Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
- (No client certificate requested)
- by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id 239D313305;
- Fri, 12 Aug 2022 06:05:30 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([192.168.254.65])
- by imap2.suse-dmz.suse.de with ESMTPSA id 3wijBqrt9WIZZgAAMHmgww
- (envelope-from <jgross@suse.com>); Fri, 12 Aug 2022 06:05:30 +0000
-Message-ID: <67aeb4bf-36dd-a775-4b15-c6aaf14eee06@suse.com>
-Date: Fri, 12 Aug 2022 08:05:29 +0200
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.11.0
-Subject: Re: [PATCH 0/2] templates/linux_xen: Properly handle multiple initrd
- files
-Content-Language: en-US
-To: Mauricio Faria de Oliveira <mfo@canonical.com>,
- xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>, =?UTF-8?Q?Peter_Gro=c3=9fe?=
- <pegro@friiks.de>
-References: <20220811191014.139882-1-mfo@canonical.com>
-From: Juergen Gross <jgross@suse.com>
-In-Reply-To: <20220811191014.139882-1-mfo@canonical.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------rsZC6tImMZLVjeNB4lKezClA"
-Received-SPF: pass client-ip=195.135.220.28; envelope-from=jgross@suse.com;
- helo=smtp-out1.suse.de
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1oMd5O-0007yT-9S
+ for grub-devel@gnu.org; Fri, 12 Aug 2022 18:24:58 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32]:49312)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1oMd5J-0004l0-B8
+ for grub-devel@gnu.org; Fri, 12 Aug 2022 18:24:56 -0400
+Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 27CLcrod032235
+ for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=from : to : cc :
+ subject : date : message-id : in-reply-to : references; s=corp-2022-7-12;
+ bh=8S1+VhImRGgsYq5z9Bh/tjdD82xtKH87PYmR5O49BUQ=;
+ b=YLDVQlAqhG6rPVBtnDevRTA0TvCxZRnwOow2Tt0FahW8LionS5s+tB78WmY164QkNpIG
+ M1eSHlcjShV7nyGw9Y9rhLL6mxEl068lRQI7IrdHlyppGY9e0uII88Pb2E+uh1w8dMIj
+ miN+4dlBLtzm+GistdmgDEItuRawXVb7+LWJ63gE8nECyfcag/1WILuwSvnXeHPCKzBQ
+ Dks81K+kDzKBD0rGrgfsFoBjvzTY0RyCh1OcY4R/e2nxgPiy1SGzU2Q/teuGsTCYhZip
+ SdlK2Onf1TrRpMV5cxvzbg9eFb9KFg+2pV++YCF6ZcG1GVGQ8sr2WEX0MaP+7hnmZzcz bA== 
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3huwq9rfek-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:49 +0000
+Received: from pps.filterd
+ (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
+ with ESMTP id 27CIs5jV035368
+ for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:49 GMT
+Received: from pps.reinject (localhost [127.0.0.1])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3huwqmgwws-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:48 +0000
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 27CMOmL3032812
+ for <grub-devel@gnu.org>; Fri, 12 Aug 2022 22:24:48 GMT
+Received: from localhost (dhcp-10-152-14-18.usdhcp.oraclecorp.com
+ [10.152.14.18])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
+ 3huwqmgwwm-1; Fri, 12 Aug 2022 22:24:48 +0000
+From: Alec Brown <alec.r.brown@oracle.com>
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, darren.kenny@oracle.com, alec.r.brown@oracle.com
+Subject: [PATCH v2 1/5] elf: Validate number of elf section header table
+ entries
+Date: Fri, 12 Aug 2022 18:25:45 -0400
+Message-Id: <1660343149-8188-2-git-send-email-alec.r.brown@oracle.com>
+X-Mailer: git-send-email 1.8.3.1
+In-Reply-To: <1660343149-8188-1-git-send-email-alec.r.brown@oracle.com>
+References: <1660343149-8188-1-git-send-email-alec.r.brown@oracle.com>
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.205,Aquarius:18.0.883,Hydra:6.0.517,FMLib:17.11.122.1
+ definitions=2022-08-12_10,2022-08-11_01,2022-06-22_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ spamscore=0 mlxscore=0
+ adultscore=0 bulkscore=0 mlxlogscore=999 phishscore=0 malwarescore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2207270000
+ definitions=main-2208120060
+X-Proofpoint-ORIG-GUID: gzf9AyNGbyuqr_nvmmWVUqjzj3cxmth-
+X-Proofpoint-GUID: gzf9AyNGbyuqr_nvmmWVUqjzj3cxmth-
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -71,224 +87,569 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Aug 2022 06:05:39 -0000
+X-List-Received-Date: Fri, 12 Aug 2022 22:24:58 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------rsZC6tImMZLVjeNB4lKezClA
-Content-Type: multipart/mixed; boundary="------------LGQhPH7PIr14dx3JBlRAQt8u";
- protected-headers="v1"
-From: Juergen Gross <jgross@suse.com>
-To: Mauricio Faria de Oliveira <mfo@canonical.com>,
- xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>, =?UTF-8?Q?Peter_Gro=c3=9fe?=
- <pegro@friiks.de>
-Message-ID: <67aeb4bf-36dd-a775-4b15-c6aaf14eee06@suse.com>
-Subject: Re: [PATCH 0/2] templates/linux_xen: Properly handle multiple initrd
- files
-References: <20220811191014.139882-1-mfo@canonical.com>
-In-Reply-To: <20220811191014.139882-1-mfo@canonical.com>
+In bsdXX.c and multiboot_elfxx.c, e_shnum is used to obtain the number of
+section header table entries, but it wasn't being checked if the value was
+there.
 
---------------LGQhPH7PIr14dx3JBlRAQt8u
-Content-Type: multipart/mixed; boundary="------------LLN5KQEfHGFphatgt0RVJCRd"
+According to the elf(5) manual page,
+"If the number of entries in the section header table is larger than or equal to
+SHN_LORESERVE (0xff00), e_shnum holds the value zero and the real number of
+entries in the section header table is held in the sh_size member of the intial
+entry in section header table. Otherwise, the sh_size member of the initial
+entry in the section header table holds the value zero."
 
---------------LLN5KQEfHGFphatgt0RVJCRd
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Since this check wasn't being made, grub_elfXX_get_shnum() is being added to
+elfXX.c to make this check and use whichever member doesn't have a value of
+zero. If both are zero, then we must return an error. We also need to make sure
+that e_shnum doesn't have a value greater than or equal to SHN_LORESERVE and
+sh_size isn't less than SHN_LORESERVE.
 
-T24gMTEuMDguMjIgMjE6MTAsIE1hdXJpY2lvIEZhcmlhIGRlIE9saXZlaXJhIHdyb3RlOg0K
-PiBBZGRpbmcgdGhlIHhlbi1kZXZlbCBsaXN0IGFzIHJlcXVlc3RlZCBpbiBncnViLWRldmVs
-IFswXToNCj4gDQo+IE9uIFRodSwgQXVnIDExLCAyMDIyIGF0IDE6NTEgUE0gRGFuaWVsIEtp
-cGVyIDxka2lwZXJAbmV0LXNwYWNlLnBsPiB3cm90ZToNCj4+IEluIGdlbmVyYWwgcGF0Y2hl
-cyBMR1RNLiBIb3dldmVyLCBJIHdvdWxkIHByZWZlciB0byBoZWFyIGFuIG9waW5pb24gZnJv
-bSBYZW4NCj4+IGZvbGtzIHRvby4gU28sIHBsZWFzZSByZXBvc3QgdGhlIHBhdGNoIHNldCBh
-bmQgYWRkIHhlbi1kZXZlbEBsaXN0cy54ZW5wcm9qZWN0Lm9yZw0KPj4gdG8gdGhlIGxpc3Qg
-b2YgcmVjaXBpZW50cy4NCj4gDQo+IFswXSBodHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2
-ZS9odG1sL2dydWItZGV2ZWwvMjAyMi0wOC9tc2cwMDExNS5odG1sDQo+IA0KPiBUaGFua3Ms
-DQo+IE1hdXJpY2lvDQo+IA0KPiAuLi4NCj4gDQo+IFRoZSBsaW51eF94ZW4gdGVtcGxhdGUg
-c2VlbXMgdG8gYmUgYnJva2VuIGZvciBtdWx0aXBsZSBpbml0cmQgZmlsZXMuDQo+IExpbnV4
-IGZhaWxzIHRvIGJvb3Qgd2hlbiBpdCBuZWVkcyBhIHJlYWwgaW5pdHJkIGJ1dCBlYXJseS9t
-aWNyb2NvZGUNCj4gaW5pdHJkKHMpIGFyZSBmb3VuZCBieSBncnViLW1rY29uZmlnLg0KPiAN
-Cj4gUGF0Y2ggMSBhbGxvd3MgaW5pdHJkKHMpIG90aGVyIHRoYW4gdGhlIGZpcnN0IGVhcmx5
-L21pY3JvY29kZSBpbml0cmQNCj4gdG8gYmUgbG9hZGVkIGF0IGFsbCwgZml4aW5nIGFuIGlt
-cGxlbWVudGF0aW9uIGVycm9yIGZvciBtdWx0aWJvb3RbMl0uDQo+IA0KPiBQYXRjaCAyIGFs
-bG93cyBMaW51eCB0byBnZXQgdGhlIHJlYWwgaW5pdHJkIGFzIGluaXRyZCAodnMuIGFuIGVh
-cmx5Lw0KPiBtaWNyb2NvZGUtb25seSBpbml0cmQpLCB0aHVzIGJlaW5nIGFibGUgdG8gYm9v
-dCBpZiBpdCBuZWVkcyBhIGluaXRyZC4NCj4gDQo+IFN5bnRoZXRpYyB0ZXN0czoNCj4gLS0t
-DQo+IA0KPiAgICAgICMgdG91Y2ggL2Jvb3QveGVuIC9ib290L21pY3JvY29kZS5jcGlvDQo+
-IA0KPiBPcmlnaW5hbDoNCj4gDQo+ICAgICAgIyBncnViLW1rY29uZmlnIDI+L2Rldi9udWxs
-IHwgZ3JlcCAtUCAnXlx0KG11bHRpYm9vdHxtb2R1bGUpJw0KPiAgICAgICAgICAgICAgbXVs
-dGlib290ICAgICAgIC9ib290L3hlbiAuLi4NCj4gICAgICAgICAgICAgIG1vZHVsZSAgL2Jv
-b3Qvdm1saW51ei01LjQuMC0xMjItZ2VuZXJpYyAuLi4NCj4gICAgICAgICAgICAgIG1vZHVs
-ZSAgLS1ub3VuemlwICAgL2Jvb3QvbWljcm9jb2RlLmNwaW8gL2Jvb3QvaW5pdHJkLmltZy01
-LjQuMC0xMjItZ2VuZXJpYw0KPiANCj4gUGF0Y2ggMToNCj4gDQo+ICAgICAgIyBncnViLW1r
-Y29uZmlnIDI+L2Rldi9udWxsIHwgZ3JlcCAtUCAnXlx0KG11bHRpYm9vdHxtb2R1bGUpJw0K
-PiAgICAgICAgICAgICAgbXVsdGlib290ICAgICAgL2Jvb3QveGVuIC4uLg0KPiAgICAgICAg
-ICAgICAgbW9kdWxlICAvYm9vdC92bWxpbnV6LTUuNC4wLTEyMi1nZW5lcmljIC4uLg0KPiAg
-ICAgICAgICAgICAgbW9kdWxlICAtLW5vdW56aXAgICAvYm9vdC9taWNyb2NvZGUuY3Bpbw0K
-PiAgICAgICAgICAgICAgbW9kdWxlICAtLW5vdW56aXAgICAvYm9vdC9pbml0cmQuaW1nLTUu
-NC4wLTEyMi1nZW5lcmljDQo+IA0KPiBQYXRjaCAyOg0KPiANCj4gICAgICAjIGdydWItbWtj
-b25maWcgMj4vZGV2L251bGwgfCBncmVwIC1QICdeXHQobXVsdGlib290fG1vZHVsZSknDQo+
-ICAgICAgICAgICAgICBtdWx0aWJvb3QgICAgICAvYm9vdC94ZW4gLi4uDQo+ICAgICAgICAg
-ICAgICBtb2R1bGUgIC9ib290L3ZtbGludXotNS40LjAtMTIyLWdlbmVyaWMgLi4uDQo+ICAg
-ICAgICAgICAgICBtb2R1bGUgIC0tbm91bnppcCAgIC9ib290L2luaXRyZC5pbWctNS40LjAt
-MTIyLWdlbmVyaWMNCj4gICAgICAgICAgICAgIG1vZHVsZSAgLS1ub3VuemlwICAgL2Jvb3Qv
-bWljcm9jb2RlLmNwaW8NCj4gDQo+ICAgICAgV2l0aCBmYWtlIG11bHRpYm9vdDIgaGVhZGVy
-Og0KPiANCj4gICAgICAjIGVjaG8gLWVuICdceGQ2XHg1MFx4NTJceGU4XHgwMFx4MDBceDAw
-XHgwMCcgPiAvYm9vdC94ZW4NCj4gICAgICAjIGVjaG8gLWVuICdceDAwXHgwMFx4MDBceDAw
-XHgyYVx4YWZceGFkXHgxNycgPj4gL2Jvb3QveGVuDQo+ICAgICAgIyBlY2hvIC1lbiAnXHgw
-MFx4MDBceDAwXHgwMFx4MDBceDAwXHgwMFx4MDAnID4+IC9ib290L3hlbg0KPiAgICAgICMg
-ZWNobyAtZW4gJ1x4MDBceDAwXHgwMFx4MDBceDAwXHgwMFx4MDBceDAwJyA+PiAvYm9vdC94
-ZW4NCj4gDQo+ICAgICAgIyBncnViLWZpbGUgLS1pcy14ODYtbXVsdGlib290MiAvYm9vdC94
-ZW47IGVjaG8gJD8NCj4gICAgICAwDQo+ICAgICAgDQo+ICAgICAgIyBncnViLW1rY29uZmln
-IDI+L2Rldi9udWxsIHwgZ3JlcCAtUCAnXlx0KG11bHRpYm9vdHxtb2R1bGUpJw0KPiAgICAg
-ICAgICAgICAgbXVsdGlib290MiAgICAgIC9ib290L3hlbiAuLi4NCj4gICAgICAgICAgICAg
-IG1vZHVsZTIgL2Jvb3Qvdm1saW51ei01LjQuMC0xMjItZ2VuZXJpYyAuLi4NCj4gICAgICAg
-ICAgICAgIG1vZHVsZTIgLS1ub3VuemlwICAgL2Jvb3QvaW5pdHJkLmltZy01LjQuMC0xMjIt
-Z2VuZXJpYw0KPiAgICAgICAgICAgICAgbW9kdWxlMiAtLW5vdW56aXAgICAvYm9vdC9taWNy
-b2NvZGUuY3Bpbw0KPiANCj4gUmVndWxhciB0ZXN0czoNCj4gLS0tDQo+IA0KPiBEZWJ1ZyBw
-YXRjaDoNCj4gDQo+ICAgICAgX19zdGFydF94ZW4oKSBAIHhlbi5naXQ6eGVuL2FyY2gveDg2
-L3NldHVwLmMNCj4gICAgICAuLi4NCj4gICAgICArZm9yIChpID0gMDsgaSA8IG1iaS0+bW9k
-c19jb3VudDsgaSsrKQ0KPiAgICAgICsgICBwcmludGsoIk1PRFVMRSAlZCBzaXplICVkIHN0
-cmluZyAlc1xuIiwNCj4gICAgICArICAgICAgICAgIGksIG1vZFtpXS5tb2RfZW5kIC0gbW9k
-W2ldLm1vZF9zdGFydCwgKGNoYXIqKV9fdmEobW9kW2ldLnN0cmluZykpOw0KPiAgICAgICsN
-Cj4gICAgICAgYml0bWFwX2ZpbGwobW9kdWxlX21hcCwgbWJpLT5tb2RzX2NvdW50KTsNCj4g
-ICAgICAgX19jbGVhcl9iaXQoMCwgbW9kdWxlX21hcCk7IC8qIERvbTAga2VybmVsIGlzIGFs
-d2F5cyBmaXJzdCAqLw0KPiANCj4gRm9yIC9ib290L21pY3JvY29kZS5jcGlvOg0KPiANCj4g
-ICAgICAkIHN1ZG8gYXB0IGluc3RhbGwgbWljcm9jb2RlLWluaXRyZCAjIG9uIFVidW50dQ0K
-PiANCj4gICAgICAkIGR1IC0tYnl0ZXMgL2Jvb3QvLi4uDQo+ICAgICAgMTM2NjA0MTYgL2Jv
-b3Qvdm1saW51ei01LjQuMC0xMjItZ2VuZXJpYw0KPiAgICAgIDMzMDYyNTQyIC9ib290L2lu
-aXRyZC5pbWctNS40LjAtMTIyLWdlbmVyaWMNCj4gICAgICA1MDQ1MjQ4ICAvYm9vdC9taWNy
-b2NvZGUuY3Bpbw0KPiANCj4gT3JpZ2luYWw6DQo+IA0KPiAgICAgIChYRU4pIE1PRFVMRSAw
-IHNpemUgMTM2NjA0MTYgc3RyaW5nIHBsYWNlaG9sZGVyIHJvb3Q9VVVJRD03NGRkNTc5Yy1h
-Mzc3LTQ4N2QtYjhmNy1iYzdjNmRmMTNiYTEgcm8gY29uc29sZT10dHlTMA0KPiAgICAgIChY
-RU4pIE1PRFVMRSAxIHNpemUgNTA0NTI0OCBzdHJpbmcgL2Jvb3QvaW5pdHJkLmltZy01LjQu
-MC0xMjItZ2VuZXJpYw0KPiAgICAgIC4uLg0KPiAgICAgIFsgICAgMi41MDUyMDddIEtlcm5l
-bCBwYW5pYyAtIG5vdCBzeW5jaW5nOiBWRlM6IFVuYWJsZSB0byBtb3VudCByb290IGZzIG9u
-IHVua25vd24tYmxvY2soMCwwKQ0KPiANCj4gUGF0Y2ggMToNCj4gDQo+ICAgICAgKFhFTikg
-TU9EVUxFIDAgc2l6ZSAxMzY2MDQxNiBzdHJpbmcgcGxhY2Vob2xkZXIgcm9vdD1VVUlEPTc0
-ZGQ1NzljLWEzNzctNDg3ZC1iOGY3LWJjN2M2ZGYxM2JhMSBybyBjb25zb2xlPXR0eVMwDQo+
-ICAgICAgKFhFTikgTU9EVUxFIDEgc2l6ZSA1MDQ1MjQ4IHN0cmluZw0KPiAgICAgIChYRU4p
-IE1PRFVMRSAyIHNpemUgMzMwNjI1NDIgc3RyaW5nDQo+ICAgICAgLi4uDQo+ICAgICAgWyAg
-ICAxLjg5MDQ5OF0gRnJlZWluZyBpbml0cmQgbWVtb3J5OiA0OTI4Sw0KPiAgICAgIC4uLg0K
-PiAgICAgIFsgICAgMi43MTA5NDhdIEtlcm5lbCBwYW5pYyAtIG5vdCBzeW5jaW5nOiBWRlM6
-IFVuYWJsZSB0byBtb3VudCByb290IGZzIG9uIHVua25vd24tYmxvY2soMCwwKQ0KPiANCj4g
-UGF0Y2ggMjoNCj4gDQo+ICAgICAgKFhFTikgTU9EVUxFIDAgc2l6ZSAxMzY2MDQxNiBzdHJp
-bmcgcGxhY2Vob2xkZXIgcm9vdD1VVUlEPTc0ZGQ1NzljLWEzNzctNDg3ZC1iOGY3LWJjN2M2
-ZGYxM2JhMSBybyBjb25zb2xlPXR0eVMwDQo+ICAgICAgKFhFTikgTU9EVUxFIDEgc2l6ZSAz
-MzA2MjU0MiBzdHJpbmcNCj4gICAgICAoWEVOKSBNT0RVTEUgMiBzaXplIDUwNDUyNDggc3Ry
-aW5nDQo+ICAgICAgLi4uDQo+ICAgICAgWyAgICAxLjk2ODU3OF0gRnJlZWluZyBpbml0cmQg
-bWVtb3J5OiAzMjI4OEsNCj4gICAgICAuLi4NCj4gICAgICBbICAgIDIuODQ0ODg5XSBSdW4g
-L2luaXQgYXMgaW5pdCBwcm9jZXNzDQo+ICAgICAgWyAgICAyLjkxNjUzMl0gc3lzdGVtZC11
-ZGV2ZFsxNDhdOiBTdGFydGluZyB2ZXJzaW9uIDI0NS40LTR1YnVudHUzLjE3DQo+IA0KPiBY
-ZW4gY29kZToNCj4gLS0tDQo+IA0KPiBLZXkgY29kZSBwYXRoIGZvciB0aGlzIHBhdGNoc2V0
-Og0KPiANCj4gICAgICBAIHhlbi5naXQ6eGVuL2FyY2gveDg2L3NldHVwLmM6DQo+IA0KPiAg
-ICAgIHZvaWQgX19pbml0IG5vcmV0dXJuIF9fc3RhcnRfeGVuKHVuc2lnbmVkIGxvbmcgbWJp
-X3ApDQo+ICAgICAgew0KPiAgICAgIC4uLg0KPiAgICAgICAgICB1bnNpZ25lZCBpbnQgaW5p
-dHJkaWR4LCAuLi4NCj4gICAgICAgICAgbXVsdGlib290X2luZm9fdCAqbWJpOw0KPiAgICAg
-ICAgICBtb2R1bGVfdCAqbW9kOw0KPiAgICAgICAgICB1bnNpZ25lZCBsb25nIC4uLiwgbW9k
-dWxlX21hcFsxXTsNCj4gICAgICAuLi4NCj4gICAgICAgICAgbWJpID0gX192YShtYmlfcCk7
-DQo+ICAgICAgLi4uDQo+ICAgICAgICAgIG1vZCA9IF9fdmEobWJpLT5tb2RzX2FkZHIpOw0K
-PiAgICAgIC4uLg0KPiAgICAgICAgICBiaXRtYXBfZmlsbChtb2R1bGVfbWFwLCBtYmktPm1v
-ZHNfY291bnQpOw0KPiAgICAgICAgICBfX2NsZWFyX2JpdCgwLCBtb2R1bGVfbWFwKTsgLyog
-RG9tMCBrZXJuZWwgaXMgYWx3YXlzIGZpcnN0ICovDQo+ICAgICAgLi4uDQo+ICAgICAgICAg
-IG1pY3JvY29kZV9ncmFiX21vZHVsZShtb2R1bGVfbWFwLCBtYmkpOw0KPiAgICAgICAgICAg
-ICAjIHVjb2RlPW51bWJlciBjYW4gX190ZXN0X2FuZF9jbGVhcl9iaXQobnVtYmVyLCBtb2R1
-bGVfbWFwKSwNCj4gICAgICAgICAgICAgIyB1Y29kZT1zY2FuIGNhbid0Lg0KPiAgICAgIC4u
-Lg0KPiAgICAgICAgICBpbml0cmRpZHggPSBmaW5kX2ZpcnN0X2JpdChtb2R1bGVfbWFwLCBt
-YmktPm1vZHNfY291bnQpOw0KPiAgICAgICAgICBpZiAoIGJpdG1hcF93ZWlnaHQobW9kdWxl
-X21hcCwgbWJpLT5tb2RzX2NvdW50KSA+IDEgKQ0KPiAgICAgICAgICBwcmludGsoWEVOTE9H
-X1dBUk5JTkcNCj4gICAgICAgICAgICAgICAgICJNdWx0aXBsZSBpbml0cmQgY2FuZGlkYXRl
-cywgcGlja2luZyBtb2R1bGUgIyV1XG4iLA0KPiAgICAgICAgICAgICAgICAgaW5pdHJkaWR4
-KTsNCj4gICAgICAuLi4NCj4gICAgICAgICAgLyoNCj4gICAgICAgICAgICogLi4uIFRoZSBz
-ZWNvbmQgbW9kdWxlLCBpZiBwcmVzZW50LCBpcyBhbiBpbml0cmQgcmFtZGlzay4NCj4gICAg
-ICAgICAgICovDQo+ICAgICAgICAgIGRvbTAgPSBjcmVhdGVfZG9tMChtb2QsIG1vZHVsZXNf
-aGVhZHJvb20sDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBpbml0cmRpZHggPCBt
-YmktPm1vZHNfY291bnQgPyBtb2QgKyBpbml0cmRpZHggOiBOVUxMLA0KPiAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAga2V4dHJhLCBsb2FkZXIpOw0KPiAgICAgIC4uLg0KPiANCj4g
-TWF1cmljaW8gRmFyaWEgZGUgT2xpdmVpcmEgKDIpOg0KPiAgICB0ZW1wbGF0ZXMvbGludXhf
-eGVuOiBQcm9wZXJseSBsb2FkIG11bHRpcGxlIGluaXRyZCBmaWxlcw0KPiAgICB0ZW1wbGF0
-ZXMvbGludXhfeGVuOiBQcm9wZXJseSBvcmRlciB0aGUgbXVsdGlwbGUgaW5pdHJkIGZpbGVz
-DQo+IA0KPiAgIHV0aWwvZ3J1Yi5kLzIwX2xpbnV4X3hlbi5pbiB8IDExICsrKysrKystLS0t
-DQo+ICAgMSBmaWxlIGNoYW5nZWQsIDcgaW5zZXJ0aW9ucygrKSwgNCBkZWxldGlvbnMoLSkN
-Cj4gDQoNCkZvciBib3RoIHBhdGNoZXM6DQoNCkFja2VkLWJ5OiBKdWVyZ2VuIEdyb3NzIDxq
-Z3Jvc3NAc3VzZS5jb20+DQoNCg0KSnVlcmdlbg0K
---------------LLN5KQEfHGFphatgt0RVJCRd
-Content-Type: application/pgp-keys; name="OpenPGP_0xB0DE9DD628BF132F.asc"
-Content-Disposition: attachment; filename="OpenPGP_0xB0DE9DD628BF132F.asc"
-Content-Description: OpenPGP public key
-Content-Transfer-Encoding: quoted-printable
+In order to get this function to work, the type ElfXX_Shnum is being added where
+Elf32_Shnum defines Elf32_Word and Elf64_Shnum defines Elf64_Xword. This new
+type is needed because if shnum obtains a value from sh_size, sh_size could be
+of type El32_Word for Elf32_Shdr structures or Elf64_Xword for Elf64_Shdr
+structures.
 
------BEGIN PGP PUBLIC KEY BLOCK-----
+Note that even though elf.c and elfXX.c are located in grub-core/kern, they are
+compiled as modules and don't need the EXPORT_FUNC macro to define the functions
+in elf.h.
 
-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
-jR/i1DG86lem3iBDXzXsZDn8R38=3D
-=3D2wuH
------END PGP PUBLIC KEY BLOCK-----
+For a few smaller changes, changed casts of shnum to match variables being set
+as well as dropped casts when unnecessary and fixed spacing errors in bsdXX.c.
+Also, shnum is an unsigned integer and is compared to int i in
+multiboot_elfxx.c, it should be unsigned to match shnum.
 
---------------LLN5KQEfHGFphatgt0RVJCRd--
+Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
+---
+ grub-core/kern/elf.c               | 12 +++++
+ grub-core/kern/elfXX.c             | 34 +++++++++++++
+ grub-core/loader/i386/bsdXX.c      | 82 ++++++++++++++++++++++--------
+ grub-core/loader/multiboot_elfxx.c | 49 +++++++++++-------
+ include/grub/elf.h                 | 14 +++++
+ 5 files changed, 150 insertions(+), 41 deletions(-)
 
---------------LGQhPH7PIr14dx3JBlRAQt8u--
+diff --git a/grub-core/kern/elf.c b/grub-core/kern/elf.c
+index 9d7149b38..66b69293e 100644
+--- a/grub-core/kern/elf.c
++++ b/grub-core/kern/elf.c
+@@ -167,11 +167,15 @@ grub_elf_open (const char *name, enum grub_file_type type)
+ #define grub_elfXX_load_phdrs grub_elf32_load_phdrs
+ #define ElfXX_Phdr Elf32_Phdr
+ #define ElfXX_Ehdr Elf32_Ehdr
++#define ElfXX_Shdr Elf32_Shdr
++#define ElfXX_Word Elf32_Word
++#define ElfXX_Shnum Elf32_Shnum
+ #define grub_uintXX_t grub_uint32_t
+ #define grub_swap_bytes_addrXX grub_swap_bytes32
+ #define grub_swap_bytes_offXX grub_swap_bytes32
+ #define grub_swap_bytes_XwordXX grub_swap_bytes32
+ #define grub_elfXX_check_endianess_and_bswap_ehdr grub_elf32_check_endianess_and_bswap_ehdr
++#define grub_elfXX_get_shnum grub_elf32_get_shnum
+ 
+ #include "elfXX.c"
+ 
+@@ -185,11 +189,15 @@ grub_elf_open (const char *name, enum grub_file_type type)
+ #undef grub_elfXX_load_phdrs
+ #undef ElfXX_Phdr
+ #undef ElfXX_Ehdr
++#undef ElfXX_Shdr
++#undef ElfXX_Word
++#undef ElfXX_Shnum
+ #undef grub_uintXX_t
+ #undef grub_swap_bytes_addrXX
+ #undef grub_swap_bytes_offXX
+ #undef grub_swap_bytes_XwordXX
+ #undef grub_elfXX_check_endianess_and_bswap_ehdr
++#undef grub_elfXX_get_shnum
+ 
+ 
+ /* 64-bit */
+@@ -203,10 +211,14 @@ grub_elf_open (const char *name, enum grub_file_type type)
+ #define grub_elfXX_load_phdrs grub_elf64_load_phdrs
+ #define ElfXX_Phdr Elf64_Phdr
+ #define ElfXX_Ehdr Elf64_Ehdr
++#define ElfXX_Shdr Elf64_Shdr
++#define ElfXX_Word Elf64_Word
++#define ElfXX_Shnum Elf64_Shnum
+ #define grub_uintXX_t grub_uint64_t
+ #define grub_swap_bytes_addrXX grub_swap_bytes64
+ #define grub_swap_bytes_offXX grub_swap_bytes64
+ #define grub_swap_bytes_XwordXX grub_swap_bytes64
+ #define grub_elfXX_check_endianess_and_bswap_ehdr grub_elf64_check_endianess_and_bswap_ehdr
++#define grub_elfXX_get_shnum grub_elf64_get_shnum
+ 
+ #include "elfXX.c"
+diff --git a/grub-core/kern/elfXX.c b/grub-core/kern/elfXX.c
+index 1859d1880..48b7745a5 100644
+--- a/grub-core/kern/elfXX.c
++++ b/grub-core/kern/elfXX.c
+@@ -205,3 +205,37 @@ grub_elfXX_check_endianess_and_bswap_ehdr (grub_elf_t elf)
+ 
+   return 0;
+ }
++
++grub_err_t
++grub_elfXX_get_shnum (ElfXX_Ehdr *e, ElfXX_Shnum *shnum)
++{
++  ElfXX_Shdr *s;
++
++  if (shnum == NULL)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("NULL pointer passed for shnum"));
++
++  /* Set *shnum to 0 so that shnum doesn't return junk on error */
++  *shnum = 0;
++
++  if (e == NULL)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("NULL pointer passed for elf header"));
++
++  *shnum = e->e_shnum;
++  if (*shnum == SHN_UNDEF)
++    {
++      if (e->e_shoff == 0)
++	return grub_error (GRUB_ERR_BAD_NUMBER, N_("invalid section header table offset in e_shoff"));
++
++      s = (ElfXX_Shdr *) ((grub_uint8_t *) e + e->e_shoff);
++      *shnum = s->sh_size;
++      if (*shnum < SHN_LORESERVE)
++	return grub_error (GRUB_ERR_BAD_NUMBER, N_("invalid number of section header table entries in sh_size: %" PRIuGRUB_UINT64_T), (grub_uint64_t) *shnum);
++    }
++  else
++    {
++      if (*shnum >= SHN_LORESERVE)
++	return grub_error (GRUB_ERR_BAD_NUMBER, N_("invalid number of section header table entries in e_shnum: %" PRIuGRUB_UINT64_T), (grub_uint64_t) *shnum);
++    }
++
++  return GRUB_ERR_NONE;
++}
+diff --git a/grub-core/loader/i386/bsdXX.c b/grub-core/loader/i386/bsdXX.c
+index e6edc6fb6..2d91fd44d 100644
+--- a/grub-core/loader/i386/bsdXX.c
++++ b/grub-core/loader/i386/bsdXX.c
+@@ -26,7 +26,10 @@ load (grub_file_t file, const char *filename, void *where, grub_off_t off, grub_
+ static inline grub_err_t
+ read_headers (grub_file_t file, const char *filename, Elf_Ehdr *e, Elf_Shdr **shdr)
+ {
+- if (grub_file_seek (file, 0) == (grub_off_t) -1)
++  Elf_Shnum shnum;
++  grub_err_t err;
++
++  if (grub_file_seek (file, 0) == (grub_off_t) -1)
+     return grub_errno;
+ 
+   if (grub_file_read (file, (char *) e, sizeof (*e)) != sizeof (*e))
+@@ -48,15 +51,19 @@ read_headers (grub_file_t file, const char *filename, Elf_Ehdr *e, Elf_Shdr **sh
+   if (e->e_ident[EI_CLASS] != SUFFIX (ELFCLASS))
+     return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-dependent ELF magic"));
+ 
+-  *shdr = grub_calloc (e->e_shnum, e->e_shentsize);
++  err = grub_elf_get_shnum (e, &shnum);
++  if (err != GRUB_ERR_NONE)
++    return err;
++
++  *shdr = grub_calloc (shnum, e->e_shentsize);
+   if (! *shdr)
+     return grub_errno;
+ 
+   if (grub_file_seek (file, e->e_shoff) == (grub_off_t) -1)
+     return grub_errno;
+ 
+-  if (grub_file_read (file, *shdr, (grub_uint32_t) e->e_shnum * e->e_shentsize)
+-      != (grub_ssize_t) ((grub_uint32_t) e->e_shnum * e->e_shentsize))
++  if (grub_file_read (file, *shdr, shnum * e->e_shentsize)
++      != ((grub_ssize_t) shnum * e->e_shentsize))
+     {
+       if (grub_errno)
+ 	return grub_errno;
+@@ -78,6 +85,7 @@ SUFFIX (grub_freebsd_load_elfmodule_obj) (struct grub_relocator *relocator,
+ {
+   Elf_Ehdr e;
+   Elf_Shdr *s, *shdr = NULL;
++  Elf_Shnum shnum;
+   grub_addr_t curload, module;
+   grub_err_t err;
+   grub_size_t chunk_size = 0;
+@@ -89,7 +97,11 @@ SUFFIX (grub_freebsd_load_elfmodule_obj) (struct grub_relocator *relocator,
+   if (err)
+     goto out;
+ 
+-  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
++  err = grub_elf_get_shnum (&e, &shnum);
++  if (err != GRUB_ERR_NONE)
++    goto out;
++
++  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize);
+        s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
+     {
+       if (s->sh_size == 0)
+@@ -111,7 +123,7 @@ SUFFIX (grub_freebsd_load_elfmodule_obj) (struct grub_relocator *relocator,
+     chunk_src = get_virtual_current_address (ch);
+   }
+ 
+-  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
++  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize);
+        s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
+     {
+       if (s->sh_size == 0)
+@@ -154,7 +166,7 @@ SUFFIX (grub_freebsd_load_elfmodule_obj) (struct grub_relocator *relocator,
+   if (! err)
+     err = grub_bsd_add_meta (FREEBSD_MODINFO_METADATA
+ 			     | FREEBSD_MODINFOMD_SHDR,
+-			     shdr, e.e_shnum * e.e_shentsize);
++			     shdr, shnum * e.e_shentsize);
+ 
+ out:
+   grub_free (shdr);
+@@ -170,6 +182,7 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
+ {
+   Elf_Ehdr e;
+   Elf_Shdr *s, *shdr = NULL;
++  Elf_Shnum shnum;
+   grub_addr_t curload, module;
+   grub_err_t err;
+   grub_size_t chunk_size = 0;
+@@ -181,7 +194,11 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
+   if (err)
+     goto out;
+ 
+-  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
++  err = grub_elf_get_shnum (&e, &shnum);
++  if (err != GRUB_ERR_NONE)
++    goto out;
++
++  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize);
+        s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
+     {
+       if (s->sh_size == 0)
+@@ -196,7 +213,7 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
+   if (chunk_size < sizeof (e))
+     chunk_size = sizeof (e);
+   chunk_size += (grub_uint32_t) e.e_phnum * e.e_phentsize;
+-  chunk_size += (grub_uint32_t) e.e_shnum * e.e_shentsize;
++  chunk_size += (grub_size_t) shnum * e.e_shentsize;
+ 
+   {
+     grub_relocator_chunk_t ch;
+@@ -209,7 +226,7 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
+     chunk_src = get_virtual_current_address (ch);
+   }
+ 
+-  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
++  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize);
+        s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
+     {
+       if (s->sh_size == 0)
+@@ -247,9 +264,9 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
+     curload = module + sizeof (e);
+ 
+   load (file, argv[0], (grub_uint8_t *) chunk_src + curload - *kern_end, e.e_shoff,
+-	(grub_uint32_t) e.e_shnum * e.e_shentsize);
++	(grub_size_t) shnum * e.e_shentsize);
+   e.e_shoff = curload - module;
+-  curload +=  (grub_uint32_t) e.e_shnum * e.e_shentsize;
++  curload += (grub_addr_t) shnum * e.e_shentsize;
+ 
+   load (file, argv[0], (grub_uint8_t *) chunk_src + curload - *kern_end, e.e_phoff,
+ 	(grub_uint32_t) e.e_phnum * e.e_phentsize);
+@@ -279,6 +296,7 @@ SUFFIX (grub_freebsd_load_elf_meta) (struct grub_relocator *relocator,
+   grub_err_t err;
+   Elf_Ehdr e;
+   Elf_Shdr *s, *shdr = NULL;
++  Elf_Shnum shnum;
+   unsigned symoff, stroff, symsize, strsize;
+   grub_freebsd_addr_t symstart, symend, symentsize, dynamic;
+   Elf_Sym *sym;
+@@ -293,17 +311,21 @@ SUFFIX (grub_freebsd_load_elf_meta) (struct grub_relocator *relocator,
+   if (err)
+     goto out;
+ 
++  err = grub_elf_get_shnum (&e, &shnum);
++  if (err != GRUB_ERR_NONE)
++    goto out;
++
+   err = grub_bsd_add_meta (FREEBSD_MODINFO_METADATA |
+ 			   FREEBSD_MODINFOMD_ELFHDR, &e,
+ 			   sizeof (e));
+   if (err)
+     goto out;
+ 
+-  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
++  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize);
+        s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
+       if (s->sh_type == SHT_SYMTAB)
+ 	break;
+-  if (s >= (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize))
++  if (s >= (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize))
+     {
+       err = grub_error (GRUB_ERR_BAD_OS, N_("no symbol table"));
+       goto out;
+@@ -418,6 +440,7 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
+   grub_err_t err;
+   Elf_Ehdr e;
+   Elf_Shdr *s, *symsh, *strsh, *shdr = NULL;
++  Elf_Shnum shnum;
+   unsigned symsize, strsize;
+   void *sym_chunk;
+   grub_uint8_t *curload;
+@@ -433,11 +456,18 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
+       return grub_errno;
+     }
+ 
+-  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
++  err = grub_elf_get_shnum (&e, &shnum);
++  if (err != GRUB_ERR_NONE)
++    {
++      grub_free (shdr);
++      return err;
++    }
++
++  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize);
+        s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
+       if (s->sh_type == SHT_SYMTAB)
+ 	break;
+-  if (s >= (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize))
++  if (s >= (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize))
+     {
+       grub_free (shdr);
+       return GRUB_ERR_NONE;
+@@ -450,7 +480,7 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
+ 
+   chunk_size = ALIGN_UP (symsize, sizeof (grub_freebsd_addr_t))
+     + ALIGN_UP (strsize, sizeof (grub_freebsd_addr_t))
+-    + sizeof (e) + (grub_uint32_t) e.e_shnum * e.e_shentsize;
++    + sizeof (e) + shnum * e.e_shentsize;
+ 
+   symtarget = ALIGN_UP (*kern_end, sizeof (grub_freebsd_addr_t));
+   {
+@@ -478,17 +508,17 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
+ 
+   curload += sizeof (e);
+ 
+-  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
++  for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize);
+        s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
+     {
+       Elf_Shdr *s2;
+       s2 = (Elf_Shdr *) curload;
+       grub_memcpy (curload, s, e.e_shentsize);
+       if (s == symsh)
+-	s2->sh_offset = sizeof (e) + (grub_uint32_t) e.e_shnum * e.e_shentsize;
++	s2->sh_offset = sizeof (e) + shnum * e.e_shentsize;
+       else if (s == strsh)
+ 	s2->sh_offset = ALIGN_UP (symsize, sizeof (grub_freebsd_addr_t))
+-	  + sizeof (e) + (grub_uint32_t) e.e_shnum * e.e_shentsize;
++	  + sizeof (e) + shnum * e.e_shentsize;
+       else
+ 	s2->sh_offset = 0;
+       s2->sh_addr = s2->sh_offset;
+@@ -552,6 +582,7 @@ SUFFIX(grub_openbsd_find_ramdisk) (grub_file_t file,
+     grub_err_t err;
+     Elf_Ehdr e;
+     Elf_Shdr *s, *shdr = NULL;
++    Elf_Shnum shnum;
+ 
+     err = read_headers (file, filename, &e, &shdr);
+     if (err)
+@@ -560,11 +591,18 @@ SUFFIX(grub_openbsd_find_ramdisk) (grub_file_t file,
+ 	return err;
+       }
+ 
+-    for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize);
++    err = grub_elf_get_shnum (&e, &shnum);
++    if (err != GRUB_ERR_NONE)
++      {
++	grub_free (shdr);
++	return err;
++      }
++
++    for (s = shdr; s < (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize);
+ 	 s = (Elf_Shdr *) ((grub_uint8_t *) s + e.e_shentsize))
+       if (s->sh_type == SHT_SYMTAB)
+ 	break;
+-    if (s >= (Elf_Shdr *) ((grub_uint8_t *) shdr + e.e_shnum * e.e_shentsize))
++    if (s >= (Elf_Shdr *) ((grub_uint8_t *) shdr + shnum * e.e_shentsize))
+       {
+ 	grub_free (shdr);
+ 	return GRUB_ERR_NONE;
+diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+index 6801f0ddf..ed5a4ae9d 100644
+--- a/grub-core/loader/multiboot_elfxx.c
++++ b/grub-core/loader/multiboot_elfxx.c
+@@ -17,19 +17,23 @@
+  */
+ 
+ #if defined(MULTIBOOT_LOAD_ELF32)
+-# define XX		32
+-# define E_MACHINE	MULTIBOOT_ELF32_MACHINE
+-# define ELFCLASSXX	ELFCLASS32
+-# define Elf_Ehdr	Elf32_Ehdr
+-# define Elf_Phdr	Elf32_Phdr
+-# define Elf_Shdr	Elf32_Shdr
++# define XX			32
++# define E_MACHINE		MULTIBOOT_ELF32_MACHINE
++# define ELFCLASSXX		ELFCLASS32
++# define Elf_Ehdr		Elf32_Ehdr
++# define Elf_Phdr		Elf32_Phdr
++# define Elf_Shdr		Elf32_Shdr
++# define Elf_Shnum		Elf32_Shnum
++# define grub_multiboot_elf_get_shnum		grub_elf32_get_shnum
+ #elif defined(MULTIBOOT_LOAD_ELF64)
+-# define XX		64
+-# define E_MACHINE	MULTIBOOT_ELF64_MACHINE
+-# define ELFCLASSXX	ELFCLASS64
+-# define Elf_Ehdr	Elf64_Ehdr
+-# define Elf_Phdr	Elf64_Phdr
+-# define Elf_Shdr	Elf64_Shdr
++# define XX			64
++# define E_MACHINE		MULTIBOOT_ELF64_MACHINE
++# define ELFCLASSXX		ELFCLASS64
++# define Elf_Ehdr		Elf64_Ehdr
++# define Elf_Phdr		Elf64_Phdr
++# define Elf_Shdr		Elf64_Shdr
++# define Elf_Shnum		Elf64_Shnum
++# define grub_multiboot_elf_get_shnum		grub_elf64_get_shnum
+ #else
+ #error "I'm confused"
+ #endif
+@@ -58,7 +62,8 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+   grub_err_t err;
+   grub_relocator_chunk_t ch;
+   grub_uint32_t load_offset = 0, load_size;
+-  int i;
++  Elf_Shnum shnum;
++  unsigned int i;
+   void *source = NULL;
+ 
+   if (ehdr->e_ident[EI_MAG0] != ELFMAG0
+@@ -75,6 +80,10 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+   if (ehdr->e_type != ET_EXEC && ehdr->e_type != ET_DYN)
+     return grub_error (GRUB_ERR_UNKNOWN_OS, N_("this ELF file is not of the right type"));
+ 
++  err = grub_multiboot_elf_get_shnum (ehdr, &shnum);
++  if (err != GRUB_ERR_NONE)
++    return err;
++
+   /* FIXME: Should we support program headers at strange locations?  */
+   if (ehdr->e_phoff + (grub_uint32_t) ehdr->e_phnum * ehdr->e_phentsize > MULTIBOOT_SEARCH)
+     return grub_error (GRUB_ERR_BAD_OS, "program header at a too high offset");
+@@ -213,11 +222,11 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ #error Please complete this
+ #endif
+ 
+-  if (ehdr->e_shnum)
++  if (shnum)
+     {
+       grub_uint8_t *shdr, *shdrptr;
+ 
+-      shdr = grub_calloc (ehdr->e_shnum, ehdr->e_shentsize);
++      shdr = grub_calloc (shnum, ehdr->e_shentsize);
+       if (!shdr)
+ 	return grub_errno;
+ 
+@@ -227,8 +236,8 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	  return grub_errno;
+ 	}
+ 
+-      if (grub_file_read (mld->file, shdr, (grub_uint32_t) ehdr->e_shnum * ehdr->e_shentsize)
+-              != (grub_ssize_t) ehdr->e_shnum * ehdr->e_shentsize)
++      if (grub_file_read (mld->file, shdr, shnum * ehdr->e_shentsize)
++              != (grub_ssize_t) shnum * ehdr->e_shentsize)
+ 	{
+ 	  if (!grub_errno)
+ 	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
+@@ -236,7 +245,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	  return grub_errno;
+ 	}
+ 
+-      for (shdrptr = shdr, i = 0; i < ehdr->e_shnum;
++      for (shdrptr = shdr, i = 0; i < shnum;
+ 	   shdrptr += ehdr->e_shentsize, i++)
+ 	{
+ 	  Elf_Shdr *sh = (Elf_Shdr *) shdrptr;
+@@ -281,7 +290,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	    }
+ 	  sh->sh_addr = target;
+ 	}
+-      GRUB_MULTIBOOT (add_elfsyms) (ehdr->e_shnum, ehdr->e_shentsize,
++      GRUB_MULTIBOOT (add_elfsyms) (shnum, ehdr->e_shentsize,
+ 				    ehdr->e_shstrndx, shdr);
+     }
+ 
+@@ -296,3 +305,5 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ #undef Elf_Ehdr
+ #undef Elf_Phdr
+ #undef Elf_Shdr
++#undef Elf_Shnum
++#undef grub_multiboot_elf_get_shnum
+diff --git a/include/grub/elf.h b/include/grub/elf.h
+index c478933ee..ce2f5609a 100644
+--- a/include/grub/elf.h
++++ b/include/grub/elf.h
+@@ -23,6 +23,7 @@
+ /* Standard ELF types.  */
+ 
+ #include <grub/types.h>
++#include <grub/err.h>
+ 
+ /* Type for a 16-bit quantity.  */
+ typedef grub_uint16_t Elf32_Half;
+@@ -56,6 +57,9 @@ typedef grub_uint16_t Elf64_Section;
+ typedef Elf32_Half Elf32_Versym;
+ typedef Elf64_Half Elf64_Versym;
+ 
++/* Type for number of section header table entries */
++typedef Elf32_Word Elf32_Shnum;
++typedef Elf64_Xword Elf64_Shnum;
+ 
+ /* The ELF file header.  This appears at the start of every ELF file.  */
+ 
+@@ -2531,6 +2535,10 @@ typedef Elf32_Addr Elf32_Conflict;
+ #define R_RISCV_SET32           56
+ #define R_RISCV_32_PCREL        57
+ 
++extern grub_err_t grub_elf32_get_shnum (Elf32_Ehdr *e, Elf32_Shnum *shnum);
++
++extern grub_err_t grub_elf64_get_shnum (Elf64_Ehdr *e, Elf64_Shnum *shnum);
++
+ #ifdef GRUB_TARGET_WORDSIZE
+ #if GRUB_TARGET_WORDSIZE == 32
+ 
+@@ -2548,6 +2556,7 @@ typedef Elf32_Sword Elf_Sword;
+ typedef Elf32_Sym Elf_Sym;
+ typedef Elf32_Word Elf_Word;
+ typedef Elf32_Xword Elf_Xword;
++typedef Elf32_Shnum Elf_Shnum;
+ 
+ #define ELF_ST_BIND(val)	ELF32_ST_BIND(val)
+ #define ELF_ST_TYPE(val)	ELF32_ST_TYPE(val)
+@@ -2557,6 +2566,8 @@ typedef Elf32_Xword Elf_Xword;
+ #define ELF_R_TYPE(val)		ELF32_R_TYPE(val)
+ #define ELF_R_INFO(sym, type)	ELF32_R_INFO(sym, type)
+ 
++#define grub_elf_get_shnum	grub_elf32_get_shnum
++
+ #elif GRUB_TARGET_WORDSIZE == 64
+ 
+ typedef Elf64_Addr Elf_Addr;
+@@ -2573,6 +2584,7 @@ typedef Elf64_Sword Elf_Sword;
+ typedef Elf64_Sym Elf_Sym;
+ typedef Elf64_Word Elf_Word;
+ typedef Elf64_Xword Elf_Xword;
++typedef Elf64_Shnum Elf_Shnum;
+ 
+ #define ELF_ST_BIND(val)	ELF64_ST_BIND (val)
+ #define ELF_ST_TYPE(val)	ELF64_ST_TYPE (val)
+@@ -2581,6 +2593,8 @@ typedef Elf64_Xword Elf_Xword;
+ #define ELF_R_TYPE(val)		ELF64_R_TYPE(val)
+ #define ELF_R_INFO(sym, type)	ELF64_R_INFO(sym, type)
+ 
++#define grub_elf_get_shnum	grub_elf64_get_shnum
++
+ #endif /* GRUB_TARGET_WORDSIZE == 64 */
+ #endif
+ 
+-- 
+2.27.0
 
---------------rsZC6tImMZLVjeNB4lKezClA
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature"
-
------BEGIN PGP SIGNATURE-----
-
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmL17akFAwAAAAAACgkQsN6d1ii/Ey9D
-qwf/T+O6oEwPLUVilV/uc7PUnzKu+YxHqJcmYku7UYJPSbogUVDanbASGCBhoPi7BI3Iete1vBA3
-dnSNnGEGDYIj8rajhC5WJuSTNn3ou5Yj8pGGbcHOBoFymgKCslCsYTVq3R4NCxjYzbUBXbnCtxDe
-VfdASMSNyd9cCQyxlBzzgrr5oT4tDkeuLzLdP3u3zkoKNpx3veAv/cYk33zg3t/kBbaTQsmc0sGt
-SzKKAEES9sxGCEc15QHzs/rnJ8Ezdd3U38L0HS7ir35CGWSKFx8Vynrt0/ZjiniGo3G82EzWHlwF
-Zfgy5kN710G5XBJWBoPmCDwNjesxnq+bfaZ0/ueM0Q==
-=WbVs
------END PGP SIGNATURE-----
-
---------------rsZC6tImMZLVjeNB4lKezClA--
 
