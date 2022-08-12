@@ -1,80 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oMLGZ-0004LJ-Pi
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2022 23:23:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43172)
+	id 1oMNOo-0005rM-F2
+	for mharc-grub-devel@gnu.org; Fri, 12 Aug 2022 01:39:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59030)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <btrotter@gmail.com>)
- id 1oMLGV-0004KK-AT
- for grub-devel@gnu.org; Thu, 11 Aug 2022 23:23:17 -0400
-Received: from mail-yb1-xb34.google.com ([2607:f8b0:4864:20::b34]:47048)
+ (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
+ id 1oMNOm-0005pY-O7
+ for grub-devel@gnu.org; Fri, 12 Aug 2022 01:39:56 -0400
+Received: from mail-yb1-xb2d.google.com ([2607:f8b0:4864:20::b2d]:33735)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <btrotter@gmail.com>)
- id 1oMLGT-0002JR-JM
- for grub-devel@gnu.org; Thu, 11 Aug 2022 23:23:15 -0400
-Received: by mail-yb1-xb34.google.com with SMTP id b144so4512534yba.13
- for <grub-devel@gnu.org>; Thu, 11 Aug 2022 20:23:12 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
+ id 1oMNOk-0004L4-Ta
+ for grub-devel@gnu.org; Fri, 12 Aug 2022 01:39:56 -0400
+Received: by mail-yb1-xb2d.google.com with SMTP id 7so5518ybw.0
+ for <grub-devel@gnu.org>; Thu, 11 Aug 2022 22:39:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:from:to:cc;
- bh=eZSj7ETI+iuiscrTI6+l4FTa1GjyXd9wkrgxBXiniks=;
- b=kmfXn4pWniW5YaVUVmQJRgxp4P0vztk0rDkk1n7MkgohYDbPwkWOylHKvStBaBM9He
- nuWiA3vqkXRP8uAMY0i8pk+iWIMhbQOk30vBCCfvJ5ST57loqYXGamTyzI39CVZ3KNQj
- btt0hmkINxeGbiCJNHUioE2xMhMDpi5dTA0nbtJHOpvZKWL3Q0+kVV31FLZAbb+d7izr
- Jb7YStTIoXHSacjYfBNshQ1s+ovjPWdzLCj9n2LLgwY8VS4G6viqqHDJ53rTGMHkFeDA
- ESQ7NrtFBXOTzWes/2l2LpdXWdxSCpdyBz1RTC1hOOnxVYCqEkImdZDhkAhO9NM8Qml0
- NjNw==
+ bh=fVAdi2BjIVhxzwcrIhYHYg1FkfFoOorOB+dn0z/wAvA=;
+ b=j5GyFtKwvvBUvmBFI/NIzN1tNQxkRI4HMdimi4z/JPquI/vhShM6iFvieU5Ti5f6WU
+ UREHlakYJGLM5RDEBisYNzgItgtzspUK/D6y66eGSmNg3TZRkV0frGStw/tkYLDukK7Q
+ L0I6x4R8xHjciTSa6S5Fo4A4qAu6R7AG1w45nO1onmA88CBLN8z1pR5qZf+wLgX/KBzA
+ /qjTcEkVhRag0n9Qh4t9XIMWlr5LYddbZuTaYSPBN1hLtWnE8o2xJ/AAsZ1D7ZTNv6nG
+ DPGCxSJ1CpO85fcuWCWyvscVZv4tH8dgYK9Dtp42aGCGD3g8jNJ5YzI8f3wZBd273d8L
+ PZKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:x-gm-message-state:from:to:cc;
- bh=eZSj7ETI+iuiscrTI6+l4FTa1GjyXd9wkrgxBXiniks=;
- b=Kl23apOctk2R+fxAwrVN3lnBE7rXsXjMJte369t7sxOLBpgAQmaUymjYp4sVtVYIYj
- RYql6X6Wk5A7b7IdlNli/a/R6z5SlfS1ZgHol4z1nlM8eeoy0ghEUBlP2GUgI7n8F5IX
- obKfYtQFoGaaZvEU66YbUJ9B9DkLVGuKuujKoAmzWe9mL/n3rPAuCDbpTxRve6JjbMAA
- L6tiz2eZ7BFSNID1GHvyU0/OfrCciy7/lcphWt+9auU4RAsomgnkf3tYj6zgxhAKhs6R
- ZexkfKAw7Y4B61UZeEzfax8ptxopWwMJWZTZy7s+J60sWPuNvLI0N5SPi23BEHpNtiFE
- kgIQ==
-X-Gm-Message-State: ACgBeo3oraBG/74mNUP2W42yFgqxfAs2VGKA2VJLctH/dwEl9BUksavI
- qX2sKE6geg+813Ptl6977YSVgEzYYAnYR8k0kfY=
-X-Google-Smtp-Source: AA6agR6+0FuRGI5TkiB4BlZTULVdxm6BPysYRXCjl1Lvw21aXjGFDJcxkUrwkO1xgExZUY+iSDkf0QG3Iz/sfn/N41A=
-X-Received: by 2002:a25:d658:0:b0:67b:37ca:dc04 with SMTP id
- n85-20020a25d658000000b0067b37cadc04mr1944514ybg.431.1660274591570; Thu, 11
- Aug 2022 20:23:11 -0700 (PDT)
+ bh=fVAdi2BjIVhxzwcrIhYHYg1FkfFoOorOB+dn0z/wAvA=;
+ b=ZgDVMdtaVB6adTwF+jd0+sQXoM7yTYqu7dGPQVyUaVqjESAe9Aduhpn70rUdn2WBIP
+ sKKQd7NYkK1ULXuWA2DgtoeqaZBMfQpxVbd7I9/dywUFpiEFleFVhbXeQr8F65FEjXc2
+ OkKJm7+nPGfCRY8j7Bp0q5J6wQt7MYed+AYA2H+WoLjh48s/9RABvWfOvY2C5IAdzV+q
+ xjQSu8RhN0d73yMrFhGN4QYG/iSORIsZLj/RgniAomV5wz6fOMbeFoBbfmAiT6GN8D3x
+ 3aSoPvW6lNwqEJQ55HMF4TtO6sUmWDhJWxXiVW3eN0LuO//rfJDoYmslcC2YQx8n34er
+ zvOQ==
+X-Gm-Message-State: ACgBeo2g65UJdGGq5eLlxJU6Hu8P+LqiT6IWxJBjfPVvrMWtctS/eB+B
+ PF2TqhYXsQlye+nQDFE/rGJviMIEcHgtBCLt0Zw=
+X-Google-Smtp-Source: AA6agR7UdSbSlsawutdipT0/eHUJfKPRPCi5nObLnmXTNXk9BRyboV484Qe1wrRRMsl9TzklawkhN8/aTs7DnsmjKzA=
+X-Received: by 2002:a25:f201:0:b0:683:d3df:792b with SMTP id
+ i1-20020a25f201000000b00683d3df792bmr77761ybe.576.1660282793375; Thu, 11 Aug
+ 2022 22:39:53 -0700 (PDT)
 MIME-Version: 1.0
-References: <7aab2990-9c57-2456-b08d-299ae96ac919@apertussolutions.com>
- <CAELHeEfZ-feZnexp7Gx3VAJPerENcoO1Uccbe3xxUX95jvLUdA@mail.gmail.com>
- <b1e7b545-8e66-5dc0-ff5a-9f69d1751a5f@apertussolutions.com>
- <CAELHeEcEN=4YrPJROvzHoOiqqe5Bk0f8pDCZDnQ6aS=2LdwNow@mail.gmail.com>
- <f09fe749-e139-db6a-b2ad-45db76da04ae@apertussolutions.com>
- <CAELHeEe5H8BNf8K22XRm3hXf=_imHBnf-MHcFYvPCXX7GYkt4w@mail.gmail.com>
- <203110bb-b70b-b4f1-9453-46136659f84c@apertussolutions.com>
- <CAELHeEe2CiTXfMf3OYu3bzc_kH=rs4qzC-4XQL12AM=Nq8Csjw@mail.gmail.com>
- <20220810174638.GA7906@srcf.ucam.org>
- <CAELHeEdNgYCh_kQwWpEc4aXw-YL-KGrAeDCL-VaG3ChFs6LNVw@mail.gmail.com>
- <20220811182502.GA32433@srcf.ucam.org>
-In-Reply-To: <20220811182502.GA32433@srcf.ucam.org>
-From: Brendan Trotter <btrotter@gmail.com>
-Date: Fri, 12 Aug 2022 12:52:58 +0930
-Message-ID: <CAELHeEcfHSXewFCywsYeN_g8Q_BNG+4tP-QENO5QBw8Dj91yMA@mail.gmail.com>
-Subject: Re: Linux DRTM on UEFI platforms
-To: Matthew Garrett <mjg59@srcf.ucam.org>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Ard Biesheuvel <ardb@kernel.org>, 
- Daniel Kiper <daniel.kiper@oracle.com>, Alec Brown <alec.r.brown@oracle.com>, 
- Kanth Ghatraju <kanth.ghatraju@oracle.com>,
- Ross Philipson <ross.philipson@oracle.com>, 
- "piotr.krol@3mdeb.com" <piotr.krol@3mdeb.com>, 
- "krystian.hebel@3mdeb.com" <krystian.hebel@3mdeb.com>,
- "persaur@gmail.com" <persaur@gmail.com>, 
- "Yoder, Stuart" <stuart.yoder@arm.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>, 
- "michal.zygowski@3mdeb.com" <michal.zygowski@3mdeb.com>, 
- James Bottomley <James.Bottomley@hansenpartnership.com>, 
- "lukasz@hawrylko.pl" <lukasz@hawrylko.pl>, linux-efi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, James Morris <jmorris@namei.org>
+References: <20220723112042.43157-1-zhangweilst@126.com>
+ <20220803153305.heiwfxtmv74wwme2@tomti.i.net-space.pl>
+ <CAOWMExzqWrJnRYGanTqAXeRbAQXD6PfzF5jUM-PdaqDJcc=37w@mail.gmail.com>
+ <20220811171828.bvozp7vsoiqj2d2x@tomti.i.net-space.pl>
+In-Reply-To: <20220811171828.bvozp7vsoiqj2d2x@tomti.i.net-space.pl>
+From: Wei Zhang <zhangweilst@gmail.com>
+Date: Fri, 12 Aug 2022 13:39:42 +0800
+Message-ID: <CAOWMExwKMQ8pXKDDH0gtvAPD+o=t79dFBAHpqWbjRfo3s=e6uA@mail.gmail.com>
+Subject: Re: [PATCH V2] i386: Using 64-bit boot protocol for 64-bit linux
+ kernel
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Wei Zhang <zhangweilst@126.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b34;
- envelope-from=btrotter@gmail.com; helo=mail-yb1-xb34.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b2d;
+ envelope-from=zhangweilst@gmail.com; helo=mail-yb1-xb2d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -94,62 +76,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Aug 2022 03:23:17 -0000
+X-List-Received-Date: Fri, 12 Aug 2022 05:39:57 -0000
 
-Hi,
-
-On Fri, Aug 12, 2022 at 3:55 AM Matthew Garrett <mjg59@srcf.ucam.org> wrote:
-> On Thu, Aug 11, 2022 at 07:25:58PM +0930, Brendan Trotter wrote:
-> > On Thu, Aug 11, 2022 at 3:16 AM Matthew Garrett <mjg59@srcf.ucam.org> wrote:
-> > > The kernel has no way to know this - *any* code you've run before
-> > > performing a measurement could tamper with the kernel such that it
-> > > believes it's fine. This is just as true in DRTM as it is in SRTM. But
-> > > you know what the expected measurements should be, so you're able to
-> > > either seal secrets to those PCR values or rely on remote attestation.
-> >
-> > In this scenario the kernel has no idea what the measurement should
-> > be, it only knows the measurement that a potentially malicious boot
-> > loader felt like giving the kernel previously (e.g. when the kernel
-> > was installed).
+On Fri, Aug 12, 2022 at 1:18 AM Daniel Kiper <dkiper@net-space.pl> wrote:
 >
-> Even if the kernel has an idea of what the measurement should be, it has
-> no way to verify that what it believes to be true is true - any
-> malicious code could simply have modified the kernel to believe that
-> anything it asks the TPM returns the "correct" answer.
-
-Right. To achieve the best possible security; you'd need Secure Boot
-to ensure that the kernel itself wasn't modified, and then the kernel
-establishes a dynamic root of trust itself.
-
-Anything involving a boot loader (e.g. Secure Boot ensure's boot
-loader wasn't modified, then boot loader ensure's kernel wasn't
-modified, then ....) increases the attack surface for no benefit.
-
-> > > Measurements are not opaque objects. If you're not able to reconstruct
-> > > the expected measurement then you're doing it wrong.
+> On Thu, Aug 04, 2022 at 11:07:30PM +0800, Wei Zhang wrote:
+> > On Wed, Aug 3, 2022 at 11:33 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+> > >
+> > > On Sat, Jul 23, 2022 at 07:20:43PM +0800, Wei Zhang wrote:
+> > > > From: Wei Zhang <zhangweilst@gmail.com>
+> > > >
+> > > > Currently GRUB boots linux with 32-bit protocol for 64 bit kernel.
+> > > > Thus if both GRUB and linux kernel are in 64-bit, we'll have to go
+> > > > through 64-bit grub -> 32-bit boot protocol -> 64-bit kernel
+> > > > transitions, and extra instructions have to be executed in the kernel.
+> > > >
+> > > > Since linux has long ago supported 64-bit boot protocol, we can take
+> > > > advantage of that to directly boot to 64-bit kernel.
+> > > >
+> > > > To do this, first we determine whether the kernel is 64-bit by
+> > > > xloadflags (since linux boot protocol 2.12), then we build the
+> > > > identity-mapped page table required by the 64-bit kernel, and that's
+> > > > it. The memory needed by the page table is allocated after the
+> > > > protected kernel image proper.
+> > > >
+> > > > So if we're in 32-bit GRUB to boot a 64-bit kernel, the transition
+> > > > will happen before handing over to the kernel, and if we're in 64-bit
+> > > > GRUB, we don't have to go down to 32-bit and back to 64-bit. The
+> > > > 32-bit kernel boot process will not be affected.
+> > > >
+> > > > Tested on my 64-bit machine and QEMU.
+> > >
+> > > Could you tell us what target and platform you configure for the GRUB?
+> > > Or send us full GRUB configure command you use?
 > >
-> > OK; so to detect if boot loader has always given kernel a bad/forged
-> > measurement; the kernel repeats all of the steps involved in creating
-> > the measurement itself exactly the same as the boot loader should have
-> > (but might not have) so that kernel can compare a "known
-> > good/trustworthy" measurement with the useless measurement that the
-> > boot loader created for no sane reason whatsoever?
+> > Sure, I mainly focused on x86, and my configure command is:
+> > ./configure --target=x86_64 --with-platform=efi
 >
-> No, some external agent does. Code running on the local machine can
-> never determine whether the machine is trustworthy.
+> This is what I expected. I appreciate your work. Sadly this is not
+> a direction which we are heading. So, I have to NAK your patch.
 
-This part of the conversation evolved from "there's no way for kernel
-to detect a MiTM boot loader (that provides a bad/forged
-measurement)".
+That's OK. This is just a random thought I had when I was going
+through the kernel boot code, and I'm happy that you took a look.
 
-I'm not convinced an external agent can detect "bad/forged
-measurement" either. E.g. if a MiTM boot loader always provided a
-bad/forged measurement the external agent won't detect it (as the
-measurement always matches the expected measurement), and then if the
-MiTM boot loader is replaced by a good/honest boot loader the external
-agent will decide that the good/honest boot loader is malicious
-because its measurement doesn't match the expected bad/forged
-measurement.
+> However,
+> if you want to improve the EFI boot protocol in the GRUB please take
+> a look at [1] and my comments starting at [2]. I would really want to
+> see the patch set at [1] updated and at some point merged into the GRUB
+> upstream.
 
-- Brendan
+I haven't looked into it, but I'll take it if it's not too far beyond my scope:)
+
+>
+> If you have any questions please drop us a line.
+>
+> Daniel
+>
+> [1] https://lists.gnu.org/archive/html/grub-devel/2021-10/msg00209.html
+> [2] https://lists.gnu.org/archive/html/grub-devel/2021-11/msg00084.html
+
+Wei Zhang
 
