@@ -1,65 +1,86 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oNZxR-0001xE-2h
-	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2022 09:16:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51770)
+	id 1oNbvz-000529-2N
+	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2022 11:23:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49570)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rw@suse.de>) id 1oNZx6-0001u1-JY
- for grub-devel@gnu.org; Mon, 15 Aug 2022 09:16:20 -0400
-Received: from smtp-out1.suse.de ([2001:67c:2178:6::1c]:39588)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <rw@suse.de>) id 1oNZx4-0001Sk-PP
- for grub-devel@gnu.org; Mon, 15 Aug 2022 09:16:20 -0400
-Received: from relay2.suse.de (relay2.suse.de [149.44.160.134])
- by smtp-out1.suse.de (Postfix) with ESMTP id BB2A837426;
- Mon, 15 Aug 2022 13:16:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1660569375; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=YiMypjFOBQI1PyAKuIl8L+2EQ+OQiw73+na5RrHcPn4=;
- b=DCjBEnXwIeOhcaKOsCV7YW2ZuPFpfm00x8Hg3TQzXmcvGU3CZO/MVKxPWOXpe0bxWEyAkS
- 3va7wjMsKf84F5klLqCkTHPwMazD7k/HKeL3tOn5H94mpQcF+CIcSVE2hqGqZvJkPGqYDy
- VxOZtZjwfhE5fZ2tPX/Jz1feUQqHHTA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1660569375;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=YiMypjFOBQI1PyAKuIl8L+2EQ+OQiw73+na5RrHcPn4=;
- b=1fyu/bQi43ws6jnbOEnzRvEKGneev4TxK8PBZnK7uedU+zI/NMl0z3SCpXErzqhk4bbqoo
- MI09S4j4lkxWZfBw==
-Received: from wotan.suse.de (wotan.suse.de [10.160.0.1])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by relay2.suse.de (Postfix) with ESMTPS id A3F7D2C1C6;
- Mon, 15 Aug 2022 13:16:15 +0000 (UTC)
-Received: by wotan.suse.de (Postfix, from userid 16060)
- id 843D46878; Mon, 15 Aug 2022 13:16:15 +0000 (UTC)
-Date: Mon, 15 Aug 2022 15:16:15 +0200
-From: Raymund Will <rw@suse.de>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Robbie Harwood <rharwood@redhat.com>, grub-devel@gnu.org,
- John Jolly <jjolly@suse.com>, Javier Martinez Canillas <javierm@redhat.com>
-Subject: Re: [PATCH v2 1/1] Add support for grub-emu to kexec Linux menu
- entries
-Message-ID: <20220815131615.GA9135@suse.de>
-References: <20220719203934.319797-1-rharwood@redhat.com>
- <20220803152639.cne3dtxofhqakjqr@tomti.i.net-space.pl>
- <jlgiln2lg01.fsf@redhat.com>
- <20220811180820.asy5a4h5rh3vfr4y@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1oNbvx-00051p-LE
+ for grub-devel@gnu.org; Mon, 15 Aug 2022 11:23:17 -0400
+Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:60913)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1oNbvs-0005LJ-Hv
+ for grub-devel@gnu.org; Mon, 15 Aug 2022 11:23:17 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.west.internal (Postfix) with ESMTP id 36A823200937;
+ Mon, 15 Aug 2022 11:23:09 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute3.internal (MEProxy); Mon, 15 Aug 2022 11:23:09 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+ :content-type:date:date:from:from:in-reply-to:in-reply-to
+ :message-id:mime-version:references:reply-to:sender:subject
+ :subject:to:to; s=fm1; t=1660576988; x=1660663388; bh=HHOvjwycr/
+ THSiTow4zZ+sQgcn+QMOuGC1hixh8Iw2w=; b=ZdxoCe3H9YNOT0F8aygYwqs2fb
+ nfhuLyo91Am470vVu9Fnnw5v32EAcviWbfTwwau7K3N4zdGpjc/O2Q6f0T1dSs4U
+ 1Xd4MyT+e2u+CXWu/lOP9FwHm2Q0TbNbLwr3AxZW6BA0NZ1Ykz7yZNxNPT4cFdR5
+ pbjkDxto0uzaNBMz1+zCPEJX6L/bfsAYBqcI2SBhfpGkTvZBtg2VXREE1yQyqBIF
+ rg1ghZdIIgtOO/DSdLGckr3ZizKgD81efJqFr8nlKQS64m3lDE5k4ETlEdCtJd2C
+ +ctTZS4cftJ9Tnsg3gxWNaW51EY5uf2IvTroBhb1Fz2gV6dYEZ2yMyIpzF3w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
+ :feedback-id:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:sender:subject:subject:to:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm1; t=1660576988; x=1660663388; bh=HHOvjwycr/THSiTow4zZ+sQgcn+Q
+ MOuGC1hixh8Iw2w=; b=0J4r2z6pl1QqjsZiT+oqZTlT1JfTqXwd39Mw0dEMtXyn
+ vKltNomC4yh/sqQolyK+663Weqgic5vhRXLSom0kQ4qRi22kBwaNhphMTmLft5iS
+ Z/NIDJvDKhh8dU7fd9wr6WSwz1u4oeDOIexJe4JIXQ4etfJuBSp13Qnu4Sdqy8GS
+ pAnX8geq1dqlxLreNwGAF6SK4o7jPnSrlkh0tLHYSUv78EEcyD3JGpbxGhjwwTeE
+ OrNqgB3tVqppqwTaYDc4aAudc9cIsBbqq2EcS2UtYaPMOGs4Wby9JcWnTF3tYm2T
+ wECIB5SXmR+SJhLaacwrwxzgchDVeOTq33c+bhgu2Q==
+X-ME-Sender: <xms:3GT6YoiQNxtE4zjrAPsLBQkwDVLW8n4DaQ5iUTv9QZ5MCkeriYhMYg>
+ <xme:3GT6YhDW2PdPUVZpl4EXyP6dFQNu9BYmyKiu4I3ajqkz9j7glq6raExaY4dDnUCOK
+ f9oagayr1JNjGlRrQ>
+X-ME-Received: <xmr:3GT6YgHdxYXDPoRaVJIKpNxWh2nU1NZaRNoLv4paqbvmp_Emk2J5NFX2suqrHW-7py9TtQc_X8u6M6aXqN9KE0NbjngyKaniZQWDE5zkf6EWa9nDer54ZfI>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrvdehvddgkeekucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvfevuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
+ ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
+ hrnhepueektdevtdffveeljeetgfehheeigeekleduvdeffeeghefgledttdehjeelffet
+ necuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhsse
+ hpkhhsrdhimh
+X-ME-Proxy: <xmx:3GT6YpRrnZk2hxhXHbznW0p-KbSgfdfWRWMckAG6YERrvKnEC304sw>
+ <xmx:3GT6YlyKYZdOqYkalspe4zQNnJM6u0i2KENoaNCRc8abSt3WBVpyWw>
+ <xmx:3GT6Yn4tjez80iiUv8Al3HNNbd7lJOLCwmjEd1DRnixeBoG5mc4rKw>
+ <xmx:3GT6YmrV1iZ_awLf4sVHG7we_TMTO-vCLLyVIbScDWn9_oj7WlU2mg>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 15 Aug 2022 11:23:07 -0400 (EDT)
+Received: from localhost (xps [10.192.0.12])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 46ac2215
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Mon, 15 Aug 2022 15:23:03 +0000 (UTC)
+Date: Mon, 15 Aug 2022 17:23:15 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH] luks2: Continue trying all keyslots even if there are
+ some failures
+Message-ID: <Yvpk41plfgQkN2TP@xps>
+References: <20220722080450.1289623-1-development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="ryENA7qXeFOf/UGO"
 Content-Disposition: inline
-In-Reply-To: <20220811180820.asy5a4h5rh3vfr4y@tomti.i.net-space.pl>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-Received-SPF: pass client-ip=2001:67c:2178:6::1c; envelope-from=rw@suse.de;
- helo=smtp-out1.suse.de
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+In-Reply-To: <20220722080450.1289623-1-development@efficientek.com>
+Received-SPF: pass client-ip=64.147.123.25; envelope-from=ps@pks.im;
+ helo=wout2-smtp.messagingengine.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01,
+ T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -72,63 +93,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Aug 2022 13:16:26 -0000
+X-List-Received-Date: Mon, 15 Aug 2022 15:23:17 -0000
 
-Hi,
 
-please let me try to add a bit of context and explain three IMHO
-crucial points of the proposed patch.
+--ryENA7qXeFOf/UGO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-First, it is meant to work without any changes to config-files
-on 'linux'-systems, simply by calling `grub-emu --kexec`.
-And, called this way, it actually uses `systemctl kexec` exclusively
-to instruct `systemd` to perform the "kexec"-reboot in a sane and
-safe manner.
+On Fri, Jul 22, 2022 at 03:04:50AM -0500, Glenn Washburn wrote:
+> luks2_get_keyslot can fail for a variety of reasons that do not neccesari=
+ly
+> mean the next keyslot should not be tried (eg. a new kdf type). So always
+> try the next slot. This will make GRUB more resilient to non-spec json da=
+ta
+> that 3rd party systems may add. We do not care if some of the keyslots are
+> unusable, only if there is at least one that is.
+>=20
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  grub-core/disk/luks2.c | 10 +++++++++-
+>  1 file changed, 9 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index bf741d70f..d8d3180ed 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -610,7 +610,15 @@ luks2_recover_key (grub_disk_t source,
+>        grub_errno =3D GRUB_ERR_NONE;
+>        ret =3D luks2_get_keyslot (&keyslot, &digest, &segment, json, json=
+_idx);
+>        if (ret)
+> -	goto err;
+> +	{
+> +	  /*
+> +	   * luks2_get_keyslot can fail for a variety of reasons that do not
+> +	   * neccesarily mean the next keyslot should not be tried (eg. a new
+> +	   * kdf type). So always try the next slot.
+> +	   */
+> +	  grub_dprintf ("luks2", "Failed to get keyslot %" PRIuGRUB_UINT64_T "\=
+n", keyslot.idx);
+> +	  continue;
+> +	}
+>        if (grub_errno !=3D GRUB_ERR_NONE)
+>  	  grub_dprintf ("luks2", "Ignoring unhandled error %d from luks2_get_ke=
+yslot\n", grub_errno);
+> =20
+> --=20
+> 2.34.1
+>=20
 
-Second, it only supports a very limited set of commands in `grub.cfg`,
-as `grub-emu` can not implement the full functionality of a firmware-
-loaded `grub` binary (like raw-device access) and it hinges massively
-on proper `kexec`-support from the machine/firmware, so unfortunately
-it won't be universally useful,
+Reviewed-by: Patrick Steinhardt <ps@pks.im>
 
-Third, for use in a "pre-boot environment" (i.e. initrd/chroot), which
-has full control over it's state, but no (fully) working `systemd`,
-a call to `grub-emu --kexec --kexec` changes the behavior to allow a
-fall-forward to `kexec -e`.  As a safe-guard for the adventurously
-minded `systemctl kexec` is still tried first!
+--ryENA7qXeFOf/UGO
+Content-Type: application/pgp-signature; name="signature.asc"
 
-This third point describes the use-case the original patch-set was
-developed for and the second doesn't hurt (much) on the systems it
-is deployed/used in the field.  But the first was found to be really
-useful, especially on machines, which can reliably `kexec`, but are
-dead slow through cold-boot (think "huge memory", "tons of devices")
-and/or have "exotic" console setups ("3215" anybody?).  Note that,
-as the boot configuration (namely `grub.cfg`) wasn't changed, regular
-boot can't be affected by this short-cut (particularly, when `kexec`
-might have failed).
+-----BEGIN PGP SIGNATURE-----
 
-Granted, the duplication of `--kexec` to signify "force it", might
-as well be spelled out as `--force-kexec` (or something similar).
-(But that change will provoke inconsistencies during an indefinite
-migration phase, where pre-boot images don't match binaries in the
-root filesystem, notably, when rollback snapshots come into play.)
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmL6ZOIACgkQVbJhu7ck
+PpQnDg/+MF0P6vGvniRmPAth6HaMgwezT5zz7DVWDg8MqKGy10J+y7F43wINpMVW
+VU5eZBBLZJuL6sCe0XoAprAqFFPkAP38KH7FZjtV8DKgZk9sefRU6opXW/5hGIjR
+EOrcxNKGPcrFxqQv/PI8KAY9NTaTxQZHb/abDeozX1EhcNJ8Z6ieIT9uHERQMsRL
+Z//bKkHtOpJB2WTAgKMEfBcV+kK3JNtQG9JU/MRFIJfxTxMG+3fgFlizGnf1JAto
+Qwv+GWItZL6J1iSUgK8RGEwjCWEFrzkfsQv64j1olDAg8pZ+EndKsz+nnwfqMyHm
+YjDIqu1UBuRjD9Z+NFdWQlvYPDBKLtC+8t0ATKkhBGe4TPvtPS5jV7vyLbrs/ASV
+PrdivpFV7z1/gObc699EEMTRsnQOEsv/eB6VFnnbXYKzO/2h/voVMX4KkLJjDiXf
+7/gpjgdUrB3+p5aT7mqKS/D/aDiMbabIdJPVt/4aie1Z/mfH2VgGcJJ1NP7FuJIf
+rzXR8ziwjrDJLEcgF/kcAsLxier2I7noDmSPEqMUOSWnv9mSkq6vV1W2toea4eyI
+2EEySxBp9kEKKtTnYuZq/eiVPLMKq/dFtEFpytLenuyBiOBEuv5zGOa/bbnl29n9
+Tk++2N3UxQFh2wX5HwQ0KApfymlgeakUwVjaCduiv9mAg0YoaB4=
+=ZRSn
+-----END PGP SIGNATURE-----
 
-Config-overrides in `grub.cfg` in turn would be a nice addition, but
-are relatively expensive to implement, as they'd probably need to be
-parsed and split into an array for `grub_util_exec()`, right?
-
-But, please, still leave sane defaults in the binary, for out-of-
-the-box, no-config-changes-necessary usage, pretty please!
-
-Would it be possible to re-evaluate the proposed patch with this
-in mind?
-
-PS: in light of my statements above, the "description" of this
-patch definitely needs re-wording...
-
-Thanks,
--- 
-Raymund WILL                                                  rw@SUSE.de
-SUSE Software Solutions Germany GmbH, Frankenstr. 146, D-90461 Nuernberg
-Geschaeftsfuehrer: Ivo Totev, et al            (HRB 36809, AG Nuernberg)
+--ryENA7qXeFOf/UGO--
 
