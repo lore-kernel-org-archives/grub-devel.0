@@ -1,62 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oNcJo-0003rq-MR
-	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2022 11:47:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35544)
+	id 1oNcJw-0003sH-Or
+	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2022 11:48:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58962)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <sunhaiyong@loongson.cn>)
- id 1oNasV-0005Tt-01
- for grub-devel@gnu.org; Mon, 15 Aug 2022 10:15:39 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:43918 helo=loongson.cn)
+ id 1oNaXO-0002Oc-HC
+ for grub-devel@gnu.org; Mon, 15 Aug 2022 09:53:50 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:42508 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <sunhaiyong@loongson.cn>) id 1oNasM-0002l7-QM
- for grub-devel@gnu.org; Mon, 15 Aug 2022 10:15:38 -0400
-Received: from [192.168.1.102] (unknown [180.110.104.153])
- by localhost.localdomain (Coremail) with SMTP id
- AQAAf8CxYOL6VPpilrIBAA--.9455S3; 
- Mon, 15 Aug 2022 22:15:22 +0800 (CST)
-Message-ID: <df6ee1b7-341c-7511-3cba-e265ddee75e8@loongson.cn>
-Date: Mon, 15 Aug 2022 22:14:00 +0800
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
- Thunderbird/102.1.2
+ (envelope-from <sunhaiyong@loongson.cn>) id 1oNaXL-0007Xe-LV
+ for grub-devel@gnu.org; Mon, 15 Aug 2022 09:53:50 -0400
+Received: from sunhaiyong$loongson.cn ( [180.110.104.153] ) by
+ ajax-webmail-localhost.localdomain (Coremail) ; Mon, 15 Aug 2022 21:53:36
+ +0800 (GMT+08:00)
+X-Originating-IP: [180.110.104.153]
+Date: Mon, 15 Aug 2022 21:53:36 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2Z5rW35YuH?= <sunhaiyong@loongson.cn>
+To: "Xiaotian Wu" <wuxiaotian@loongson.cn>
+Cc: grub-devel@gnu.org, git@xen0n.name, development@efficientek.com, 
+ daniel.kiper@oracle.com, "Zhou Yang" <zhouyang@loongson.cn>
 Subject: Re: [PATCH v9 03/10] LoongArch: Add setjmp implementation
-To: grub-devel@gnu.org, Xiaotian Wu <wuxiaotian@loongson.cn>
-Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
- Zhou Yang <zhouyang@loongson.cn>
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version XT5.0.14 build 20220411(feba7c69)
+ Copyright (c) 2002-2022 www.mailtech.cn .loongson.cn
+In-Reply-To: <20220811122824.615-4-wuxiaotian@loongson.cn>
 References: <20220811122824.615-1-wuxiaotian@loongson.cn>
  <20220811122824.615-4-wuxiaotian@loongson.cn>
-From: =?UTF-8?B?5a2Z5rW35YuH?= <sunhaiyong@loongson.cn>
-In-Reply-To: <20220811122824.615-4-wuxiaotian@loongson.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8CxYOL6VPpilrIBAA--.9455S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxGr4xAw45Xry7GF4UKry5XFb_yoWrZw1fpF
- W3uFWfKF4kJ347ArWfJF17Xrn8CFyfuFy2qa9xK3WUCr17Jr18Jrn0qF13KayrXw4a9FWY
- vFn2kF43u3WDXaUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUvFb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
- A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
- jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
- 8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
- 64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8Jw
- Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzVAYIcxG8wCY
- 02Avz4vE14v_Xryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxV
- Aqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r12
- 6r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6x
- kF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AK
- xVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvj
- xUqRBTDUUUU
-X-CM-SenderInfo: xvxqxtxl1r0wo6or00hjvr0hdfq/
+Content-Transfer-Encoding: base64
+X-CM-CTRLDATA: fVHd2WZvb3Rlcl90eHQ9NDkwNDo2MTI=
+Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Message-ID: <1f4bd650.5f2.182a1c805ea.Coremail.sunhaiyong@loongson.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID: AQAAf8Ax1OHgT_piALABAA--.197W
+X-CM-SenderInfo: xvxqxtxl1r0wo6or00hjvr0hdfq/1tbiAQATDGL45dgOVgACsj
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWDJw
+ CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+ daVFxhVjvjDU=
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=sunhaiyong@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 15 Aug 2022 11:47:53 -0400
+X-Mailman-Approved-At: Mon, 15 Aug 2022 11:47:51 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,149 +58,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Aug 2022 14:15:39 -0000
+X-List-Received-Date: Mon, 15 Aug 2022 13:53:50 -0000
 
-Hi
-
-      I've tested this patch set on a physical machine, the OS 
-environment is a CLFS system I made based on LoongArch and they work 
-well. It would be great if this patch set could be merged into the 
-master branch. That way, I can happily boot my system directly with the 
-official code.
-
-
-在 2022/8/11 20:28, Xiaotian Wu 写道:
-> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-> Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
-> Signed-off-by: Sun Haiyong <sunhaiyong@loongson.cn>
-> ---
->   grub-core/lib/loongarch64/setjmp.S | 69 ++++++++++++++++++++++++++++++
->   grub-core/lib/setjmp.S             |  2 +
->   include/grub/loongarch64/setjmp.h  | 27 ++++++++++++
->   3 files changed, 98 insertions(+)
->   create mode 100644 grub-core/lib/loongarch64/setjmp.S
->   create mode 100644 include/grub/loongarch64/setjmp.h
->
-> diff --git a/grub-core/lib/loongarch64/setjmp.S b/grub-core/lib/loongarch64/setjmp.S
-> new file mode 100644
-> index 000000000..41d58f569
-> --- /dev/null
-> +++ b/grub-core/lib/loongarch64/setjmp.S
-> @@ -0,0 +1,69 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2022 Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/dl.h>
-> +
-> +	.file	"setjmp.S"
-> +
-> +GRUB_MOD_LICENSE "GPLv3+"
-> +
-> +	.text
-> +
-> +/*
-> + * int grub_setjmp (jmp_buf env)
-> + */
-> +FUNCTION(grub_setjmp)
-> +	st.d $s0, $a0, 0x0
-> +	st.d $s1, $a0, 0x8
-> +	st.d $s2, $a0, 0x10
-> +	st.d $s3, $a0, 0x18
-> +	st.d $s4, $a0, 0x20
-> +	st.d $s5, $a0, 0x28
-> +	st.d $s6, $a0, 0x30
-> +	st.d $s7, $a0, 0x38
-> +	st.d $s8, $a0, 0x40
-> +	st.d $fp, $a0, 0x48
-> +	st.d $sp, $a0, 0x50
-> +	st.d $ra, $a0, 0x58
-> +
-> +	move $a0, $zero
-> +	jr   $ra
-> +
-> +/*
-> + * void grub_longjmp (jmp_buf env, int val)
-> + */
-> +FUNCTION(grub_longjmp)
-> +	ld.d $s0, $a0, 0x0
-> +	ld.d $s1, $a0, 0x8
-> +	ld.d $s2, $a0, 0x10
-> +	ld.d $s3, $a0, 0x18
-> +	ld.d $s4, $a0, 0x20
-> +	ld.d $s5, $a0, 0x28
-> +	ld.d $s6, $a0, 0x30
-> +	ld.d $s7, $a0, 0x38
-> +	ld.d $s8, $a0, 0x40
-> +	ld.d $fp, $a0, 0x48
-> +	ld.d $sp, $a0, 0x50
-> +	ld.d $ra, $a0, 0x58
-> +
-> +	/* Return 1 if passed 0, otherwise returns the value in place. */
-> +	li.w $a0, 1
-> +	beqz $a1, 1f
-> +	move $a0, $a1
-> +1:
-> +	jr   $ra
-> diff --git a/grub-core/lib/setjmp.S b/grub-core/lib/setjmp.S
-> index 9c8721088..cba1d546d 100644
-> --- a/grub-core/lib/setjmp.S
-> +++ b/grub-core/lib/setjmp.S
-> @@ -19,6 +19,8 @@
->   #include "./arm/setjmp.S"
->   #elif defined(__aarch64__)
->   #include "./arm64/setjmp.S"
-> +#elif defined(__loongarch64)
-> +#include "./loongarch64/setjmp.S"
->   #elif defined(__riscv)
->   #include "./riscv/setjmp.S"
->   #else
-> diff --git a/include/grub/loongarch64/setjmp.h b/include/grub/loongarch64/setjmp.h
-> new file mode 100644
-> index 000000000..cb3e17763
-> --- /dev/null
-> +++ b/include/grub/loongarch64/setjmp.h
-> @@ -0,0 +1,27 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2022 Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_SETJMP_CPU_HEADER
-> +#define GRUB_SETJMP_CPU_HEADER	1
-> +
-> +typedef grub_uint64_t grub_jmp_buf[12];
-> +
-> +int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
-> +void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
-> +
-> +#endif /* ! GRUB_SETJMP_CPU_HEADER */
-
+SGkKCiAgICAgSSd2ZSB0ZXN0ZWQgdGhpcyBwYXRjaCBzZXQgb24gYSBwaHlzaWNhbCBtYWNoaW5l
+LCB0aGUgT1MgZW52aXJvbm1lbnQgaXMgYSBDTEZTIHN5c3RlbSBJIG1hZGUgYmFzZWQgb24gTG9v
+bmdBcmNoIGFuZCB0aGV5IHdvcmsgd2VsbC4gSXQgd291bGQgYmUgZ3JlYXQgaWYgdGhpcyBwYXRj
+aCBzZXQgY291bGQgYmUgbWVyZ2VkIGludG8gdGhlIG1hc3RlciBicmFuY2guIFRoYXQgd2F5LCBJ
+IGNhbiBoYXBwaWx5IGJvb3QgbXkgc3lzdGVtIGRpcmVjdGx5IHdpdGggdGhlIG9mZmljaWFsIGNv
+ZGUuCgoKPiAtLS0tLeWOn+Wni+mCruS7ti0tLS0tCj4g5Y+R5Lu25Lq6OiAiWGlhb3RpYW4gV3Ui
+IDx3dXhpYW90aWFuQGxvb25nc29uLmNuPgo+IOWPkemAgeaXtumXtDoyMDIyLTA4LTExIDIwOjI4
+OjE4ICjmmJ/mnJ/lm5spCj4g5pS25Lu25Lq6OiBncnViLWRldmVsQGdudS5vcmcKPiDmioTpgIE6
+IGdpdEB4ZW4wbi5uYW1lLCBkZXZlbG9wbWVudEBlZmZpY2llbnRlay5jb20sIGRhbmllbC5raXBl
+ckBvcmFjbGUuY29tLCAiWGlhb3RpYW4gV3UiIDx3dXhpYW90aWFuQGxvb25nc29uLmNuPiwgIlpo
+b3UgWWFuZyIgPHpob3V5YW5nQGxvb25nc29uLmNuPiwgIlN1biBIYWl5b25nIiA8c3VuaGFpeW9u
+Z0Bsb29uZ3Nvbi5jbj4KPiDkuLvpopg6IFtQQVRDSCB2OSAwMy8xMF0gTG9vbmdBcmNoOiBBZGQg
+c2V0am1wIGltcGxlbWVudGF0aW9uCj4gCj4gU2lnbmVkLW9mZi1ieTogWGlhb3RpYW4gV3UgPHd1
+eGlhb3RpYW5AbG9vbmdzb24uY24+Cj4gU2lnbmVkLW9mZi1ieTogWmhvdSBZYW5nIDx6aG91eWFu
+Z0Bsb29uZ3Nvbi5jbj4KPiBTaWduZWQtb2ZmLWJ5OiBTdW4gSGFpeW9uZyA8c3VuaGFpeW9uZ0Bs
+b29uZ3Nvbi5jbj4KPiAtLS0KPiAgZ3J1Yi1jb3JlL2xpYi9sb29uZ2FyY2g2NC9zZXRqbXAuUyB8
+IDY5ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKwo+ICBncnViLWNvcmUvbGliL3NldGpt
+cC5TICAgICAgICAgICAgIHwgIDIgKwo+ICBpbmNsdWRlL2dydWIvbG9vbmdhcmNoNjQvc2V0am1w
+LmggIHwgMjcgKysrKysrKysrKysrCj4gIDMgZmlsZXMgY2hhbmdlZCwgOTggaW5zZXJ0aW9ucygr
+KQo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgZ3J1Yi1jb3JlL2xpYi9sb29uZ2FyY2g2NC9zZXRqbXAu
+Uwo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgaW5jbHVkZS9ncnViL2xvb25nYXJjaDY0L3NldGptcC5o
+Cj4gCj4gZGlmZiAtLWdpdCBhL2dydWItY29yZS9saWIvbG9vbmdhcmNoNjQvc2V0am1wLlMgYi9n
+cnViLWNvcmUvbGliL2xvb25nYXJjaDY0L3NldGptcC5TCj4gbmV3IGZpbGUgbW9kZSAxMDA2NDQK
+PiBpbmRleCAwMDAwMDAwMDAuLjQxZDU4ZjU2OQo+IC0tLSAvZGV2L251bGwKPiArKysgYi9ncnVi
+LWNvcmUvbGliL2xvb25nYXJjaDY0L3NldGptcC5TCj4gQEAgLTAsMCArMSw2OSBAQAo+ICsvKgo+
+ICsgKiAgR1JVQiAgLS0gIEdSYW5kIFVuaWZpZWQgQm9vdGxvYWRlcgo+ICsgKiAgQ29weXJpZ2h0
+IChDKSAyMDIyIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgo+ICsgKgo+ICsgKiAgR1JV
+QiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5
+Cj4gKyAqICBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNl
+bnNlIGFzIHB1Ymxpc2hlZCBieQo+ICsgKiAgdGhlIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwg
+ZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUgTGljZW5zZSwgb3IKPiArICogIChhdCB5b3VyIG9wdGlv
+bikgYW55IGxhdGVyIHZlcnNpb24uCj4gKyAqCj4gKyAqICBHUlVCIGlzIGRpc3RyaWJ1dGVkIGlu
+IHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2VmdWwsCj4gKyAqICBidXQgV0lUSE9VVCBBTlkg
+V0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJyYW50eSBvZgo+ICsgKiAgTUVS
+Q0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRo
+ZQo+ICsgKiAgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy4KPiAr
+ICoKPiArICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5l
+cmFsIFB1YmxpYyBMaWNlbnNlCj4gKyAqICBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3QsIHNlZSA8
+aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCj4gKyAqLwo+ICsKPiArI2luY2x1ZGUgPGdy
+dWIvZGwuaD4KPiArCj4gKwkuZmlsZQkic2V0am1wLlMiCj4gKwo+ICtHUlVCX01PRF9MSUNFTlNF
+ICJHUEx2MysiCj4gKwo+ICsJLnRleHQKPiArCj4gKy8qCj4gKyAqIGludCBncnViX3NldGptcCAo
+am1wX2J1ZiBlbnYpCj4gKyAqLwo+ICtGVU5DVElPTihncnViX3NldGptcCkKPiArCXN0LmQgJHMw
+LCAkYTAsIDB4MAo+ICsJc3QuZCAkczEsICRhMCwgMHg4Cj4gKwlzdC5kICRzMiwgJGEwLCAweDEw
+Cj4gKwlzdC5kICRzMywgJGEwLCAweDE4Cj4gKwlzdC5kICRzNCwgJGEwLCAweDIwCj4gKwlzdC5k
+ICRzNSwgJGEwLCAweDI4Cj4gKwlzdC5kICRzNiwgJGEwLCAweDMwCj4gKwlzdC5kICRzNywgJGEw
+LCAweDM4Cj4gKwlzdC5kICRzOCwgJGEwLCAweDQwCj4gKwlzdC5kICRmcCwgJGEwLCAweDQ4Cj4g
+KwlzdC5kICRzcCwgJGEwLCAweDUwCj4gKwlzdC5kICRyYSwgJGEwLCAweDU4Cj4gKwo+ICsJbW92
+ZSAkYTAsICR6ZXJvCj4gKwlqciAgICRyYQo+ICsKPiArLyoKPiArICogdm9pZCBncnViX2xvbmdq
+bXAgKGptcF9idWYgZW52LCBpbnQgdmFsKQo+ICsgKi8KPiArRlVOQ1RJT04oZ3J1Yl9sb25nam1w
+KQo+ICsJbGQuZCAkczAsICRhMCwgMHgwCj4gKwlsZC5kICRzMSwgJGEwLCAweDgKPiArCWxkLmQg
+JHMyLCAkYTAsIDB4MTAKPiArCWxkLmQgJHMzLCAkYTAsIDB4MTgKPiArCWxkLmQgJHM0LCAkYTAs
+IDB4MjAKPiArCWxkLmQgJHM1LCAkYTAsIDB4MjgKPiArCWxkLmQgJHM2LCAkYTAsIDB4MzAKPiAr
+CWxkLmQgJHM3LCAkYTAsIDB4MzgKPiArCWxkLmQgJHM4LCAkYTAsIDB4NDAKPiArCWxkLmQgJGZw
+LCAkYTAsIDB4NDgKPiArCWxkLmQgJHNwLCAkYTAsIDB4NTAKPiArCWxkLmQgJHJhLCAkYTAsIDB4
+NTgKPiArCj4gKwkvKiBSZXR1cm4gMSBpZiBwYXNzZWQgMCwgb3RoZXJ3aXNlIHJldHVybnMgdGhl
+IHZhbHVlIGluIHBsYWNlLiAqLwo+ICsJbGkudyAkYTAsIDEKPiArCWJlcXogJGExLCAxZgo+ICsJ
+bW92ZSAkYTAsICRhMQo+ICsxOgo+ICsJanIgICAkcmEKPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3Jl
+L2xpYi9zZXRqbXAuUyBiL2dydWItY29yZS9saWIvc2V0am1wLlMKPiBpbmRleCA5Yzg3MjEwODgu
+LmNiYTFkNTQ2ZCAxMDA2NDQKPiAtLS0gYS9ncnViLWNvcmUvbGliL3NldGptcC5TCj4gKysrIGIv
+Z3J1Yi1jb3JlL2xpYi9zZXRqbXAuUwo+IEBAIC0xOSw2ICsxOSw4IEBACj4gICNpbmNsdWRlICIu
+L2FybS9zZXRqbXAuUyIKPiAgI2VsaWYgZGVmaW5lZChfX2FhcmNoNjRfXykKPiAgI2luY2x1ZGUg
+Ii4vYXJtNjQvc2V0am1wLlMiCj4gKyNlbGlmIGRlZmluZWQoX19sb29uZ2FyY2g2NCkKPiArI2lu
+Y2x1ZGUgIi4vbG9vbmdhcmNoNjQvc2V0am1wLlMiCj4gICNlbGlmIGRlZmluZWQoX19yaXNjdikK
+PiAgI2luY2x1ZGUgIi4vcmlzY3Yvc2V0am1wLlMiCj4gICNlbHNlCj4gZGlmZiAtLWdpdCBhL2lu
+Y2x1ZGUvZ3J1Yi9sb29uZ2FyY2g2NC9zZXRqbXAuaCBiL2luY2x1ZGUvZ3J1Yi9sb29uZ2FyY2g2
+NC9zZXRqbXAuaAo+IG5ldyBmaWxlIG1vZGUgMTAwNjQ0Cj4gaW5kZXggMDAwMDAwMDAwLi5jYjNl
+MTc3NjMKPiAtLS0gL2Rldi9udWxsCj4gKysrIGIvaW5jbHVkZS9ncnViL2xvb25nYXJjaDY0L3Nl
+dGptcC5oCj4gQEAgLTAsMCArMSwyNyBAQAo+ICsvKgo+ICsgKiAgR1JVQiAgLS0gIEdSYW5kIFVu
+aWZpZWQgQm9vdGxvYWRlcgo+ICsgKiAgQ29weXJpZ2h0IChDKSAyMDIyIEZyZWUgU29mdHdhcmUg
+Rm91bmRhdGlvbiwgSW5jLgo+ICsgKgo+ICsgKiAgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3Ug
+Y2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5Cj4gKyAqICBpdCB1bmRlciB0aGUgdGVy
+bXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQo+ICsg
+KiAgdGhlIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUg
+TGljZW5zZSwgb3IKPiArICogIChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uCj4g
+KyAqCj4gKyAqICBHUlVCIGlzIGRpc3RyaWJ1dGVkIGluIHRoZSBob3BlIHRoYXQgaXQgd2lsbCBi
+ZSB1c2VmdWwsCj4gKyAqICBidXQgV0lUSE9VVCBBTlkgV0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0
+aGUgaW1wbGllZCB3YXJyYW50eSBvZgo+ICsgKiAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1Mg
+Rk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQo+ICsgKiAgR05VIEdlbmVyYWwgUHVi
+bGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy4KPiArICoKPiArICogIFlvdSBzaG91bGQgaGF2
+ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlCj4gKyAq
+ICBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3QsIHNlZSA8aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vu
+c2VzLz4uCj4gKyAqLwo+ICsKPiArI2lmbmRlZiBHUlVCX1NFVEpNUF9DUFVfSEVBREVSCj4gKyNk
+ZWZpbmUgR1JVQl9TRVRKTVBfQ1BVX0hFQURFUgkxCj4gKwo+ICt0eXBlZGVmIGdydWJfdWludDY0
+X3QgZ3J1Yl9qbXBfYnVmWzEyXTsKPiArCj4gK2ludCBncnViX3NldGptcCAoZ3J1Yl9qbXBfYnVm
+IGVudikgUkVUVVJOU19UV0lDRTsKPiArdm9pZCBncnViX2xvbmdqbXAgKGdydWJfam1wX2J1ZiBl
+bnYsIGludCB2YWwpIF9fYXR0cmlidXRlX18gKChub3JldHVybikpOwo+ICsKPiArI2VuZGlmIC8q
+ICEgR1JVQl9TRVRKTVBfQ1BVX0hFQURFUiAqLwo+IC0tIAo+IDIuMzUuMQoNCg0K5pys6YKu5Lu2
+5Y+K5YW26ZmE5Lu25ZCr5pyJ6b6Z6Iqv5Lit56eR55qE5ZWG5Lia56eY5a+G5L+h5oGv77yM5LuF
+6ZmQ5LqO5Y+R6YCB57uZ5LiK6Z2i5Zyw5Z2A5Lit5YiX5Ye655qE5Liq5Lq65oiW576k57uE44CC
+56aB5q2i5Lu75L2V5YW25LuW5Lq65Lul5Lu75L2V5b2i5byP5L2/55So77yI5YyF5ous5L2G5LiN
+6ZmQ5LqO5YWo6YOo5oiW6YOo5YiG5Zyw5rOE6Zyy44CB5aSN5Yi25oiW5pWj5Y+R77yJ5pys6YKu
+5Lu25Y+K5YW26ZmE5Lu25Lit55qE5L+h5oGv44CC5aaC5p6c5oKo6ZSZ5pS25pys6YKu5Lu277yM
+6K+35oKo56uL5Y2z55S16K+d5oiW6YKu5Lu26YCa55+l5Y+R5Lu25Lq65bm25Yig6Zmk5pys6YKu
+5Lu244CCIA0KVGhpcyBlbWFpbCBhbmQgaXRzIGF0dGFjaG1lbnRzIGNvbnRhaW4gY29uZmlkZW50
+aWFsIGluZm9ybWF0aW9uIGZyb20gTG9vbmdzb24gVGVjaG5vbG9neSAsIHdoaWNoIGlzIGludGVu
+ZGVkIG9ubHkgZm9yIHRoZSBwZXJzb24gb3IgZW50aXR5IHdob3NlIGFkZHJlc3MgaXMgbGlzdGVk
+IGFib3ZlLiBBbnkgdXNlIG9mIHRoZSBpbmZvcm1hdGlvbiBjb250YWluZWQgaGVyZWluIGluIGFu
+eSB3YXkgKGluY2x1ZGluZywgYnV0IG5vdCBsaW1pdGVkIHRvLCB0b3RhbCBvciBwYXJ0aWFsIGRp
+c2Nsb3N1cmUsIHJlcHJvZHVjdGlvbiBvciBkaXNzZW1pbmF0aW9uKSBieSBwZXJzb25zIG90aGVy
+IHRoYW4gdGhlIGludGVuZGVkIHJlY2lwaWVudChzKSBpcyBwcm9oaWJpdGVkLiBJZiB5b3UgcmVj
+ZWl2ZSB0aGlzIGVtYWlsIGluIGVycm9yLCBwbGVhc2Ugbm90aWZ5IHRoZSBzZW5kZXIgYnkgcGhv
+bmUgb3IgZW1haWwgaW1tZWRpYXRlbHkgYW5kIGRlbGV0ZSBpdC4g
 
