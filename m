@@ -1,52 +1,87 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oNcJw-0003sH-Or
-	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2022 11:48:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58962)
+	id 1oNcOV-0006TS-4m
+	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2022 11:52:48 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54510)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sunhaiyong@loongson.cn>)
- id 1oNaXO-0002Oc-HC
- for grub-devel@gnu.org; Mon, 15 Aug 2022 09:53:50 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:42508 helo=loongson.cn)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <sunhaiyong@loongson.cn>) id 1oNaXL-0007Xe-LV
- for grub-devel@gnu.org; Mon, 15 Aug 2022 09:53:50 -0400
-Received: from sunhaiyong$loongson.cn ( [180.110.104.153] ) by
- ajax-webmail-localhost.localdomain (Coremail) ; Mon, 15 Aug 2022 21:53:36
- +0800 (GMT+08:00)
-X-Originating-IP: [180.110.104.153]
-Date: Mon, 15 Aug 2022 21:53:36 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2Z5rW35YuH?= <sunhaiyong@loongson.cn>
-To: "Xiaotian Wu" <wuxiaotian@loongson.cn>
-Cc: grub-devel@gnu.org, git@xen0n.name, development@efficientek.com, 
- daniel.kiper@oracle.com, "Zhou Yang" <zhouyang@loongson.cn>
-Subject: Re: [PATCH v9 03/10] LoongArch: Add setjmp implementation
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version XT5.0.14 build 20220411(feba7c69)
- Copyright (c) 2002-2022 www.mailtech.cn .loongson.cn
-In-Reply-To: <20220811122824.615-4-wuxiaotian@loongson.cn>
-References: <20220811122824.615-1-wuxiaotian@loongson.cn>
- <20220811122824.615-4-wuxiaotian@loongson.cn>
-Content-Transfer-Encoding: base64
-X-CM-CTRLDATA: fVHd2WZvb3Rlcl90eHQ9NDkwNDo2MTI=
-Content-Type: text/plain; charset=UTF-8
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1oNcOQ-0006Ru-IX
+ for grub-devel@gnu.org; Mon, 15 Aug 2022 11:52:42 -0400
+Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:57129)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1oNcOO-00017p-FP
+ for grub-devel@gnu.org; Mon, 15 Aug 2022 11:52:42 -0400
+Received: from compute4.internal (compute4.nyi.internal [10.202.2.44])
+ by mailout.west.internal (Postfix) with ESMTP id 81C0E320090A;
+ Mon, 15 Aug 2022 11:52:38 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute4.internal (MEProxy); Mon, 15 Aug 2022 11:52:38 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+ :content-type:date:date:from:from:in-reply-to:message-id
+ :mime-version:reply-to:sender:subject:subject:to:to; s=fm1; t=
+ 1660578758; x=1660665158; bh=JZ2IZot2YIcNxL0GqCy4jg7giPW302vC+z7
+ DlnOe8j0=; b=hxg//vIlHinUCyYoF6Xcsa6K+gHh00ssTwn2658FYdX7/w1SR++
+ EsyTRg49FDg62U3pVAY02gWxI/NG+Qo09/VDWczAaezFxtYGNmQXxOyx3mLkUXqi
+ f4Vw7nCx7MXN5nVds4IsxqvuRK17qmJ7Wbw53p29BZBvcdvz03L+RQxorufLQJid
+ aHjObH6ty8sLRPFqJHaN8QJCKK/zjwlKhUu7RKT7b5qoS2erUtbv/hkAxxiOWuKT
+ VwmYevQYjslf80jyCwwPdeWrqvdwdoAwT7nMIGS7Icm440VRJvF3mSYKv9HCW9oI
+ z4lNX7dZf+FUJJHu4CxWLBsL6mCwNGI2jzg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
+ :feedback-id:from:from:in-reply-to:message-id:mime-version
+ :reply-to:sender:subject:subject:to:to:x-me-proxy:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1660578758; x=
+ 1660665158; bh=JZ2IZot2YIcNxL0GqCy4jg7giPW302vC+z7DlnOe8j0=; b=X
+ F7Acf4YnuGr6zJw2ugu7Xv6WQ+z5qfdrNNV3msv2Bd1j5yNK5YzTHu8wDuhJGx3X
+ 85d+FaZW+uRVDDYALsBNkJyYUEU7k4ujmF0jGhbuweMnwBNvbTeHr73aHwxF/keJ
+ DHZgL8dfCApr1Tmtx7aqjYL+WPJrDlrg72dQScciYukO3I7g2JNzbTThJW2MiNkr
+ 4KWyuXg0xgl+LaCHiaNcrBabmMbZb/vDGp0nBbreWq7tdcSAxZcfewpNTDTVasLk
+ cfY3A+XDwcOxY9/adVtQjylUtBdg2eAri5vvjt0sYK93FNPp3viVJvZKkkizY3Jq
+ HJKqAXq/PfHjSJN1tqmFw==
+X-ME-Sender: <xms:xWv6YiXwFiwd9eWE6Jomrm7to2BfXTXIquDCYgZMnVIwvqakH4D7hw>
+ <xme:xWv6YumZlyFJs5XbbOrOlaj9KPjVZxdPl_L1yywl3vIDwf5I7BhcndEYbMzEo0uLr
+ ijuXUzREdPOPwD6sA>
+X-ME-Received: <xmr:xWv6YmY2AGqydOM6C7JwpF9zimvRwXUaFNteDfXN56YszSDLU8KkzREAcrlp4cKWDtggr_3xKZy7EjvMS4Q46orci-oVgpn-ujGeqWfzKO-RTNQgBAW6V8c>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrvdehvddgleehucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvfevuffkgggtugesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
+ khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
+ epuefguedtueeiheetleevgedujeekjeehleejjefhhffghfevgfekueekjedtieejnecu
+ vehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkh
+ hsrdhimh
+X-ME-Proxy: <xmx:xWv6YpU54jFD3SWOe5p3kiNgSX4WlaYRkrEbM7OWf7lIa_lI9Sr9Bg>
+ <xmx:xWv6YskmrgQCAI1B-OvpLlAVw3G06avUbGdgyMMidreyYsLCMT7UGw>
+ <xmx:xWv6Yue1MQV3o3yB-qwneTpKGTvOq60ktMTtmowgQ6Ec9y3GFYlw-A>
+ <xmx:xmv6YhzkYfPd2l-NvWwirzYWjrUzZT23v7LwDrWlJbQZedTTDOwvKQ>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 15 Aug 2022 11:52:36 -0400 (EDT)
+Received: from localhost (xps [10.192.0.12])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 75f9cccc
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Mon, 15 Aug 2022 15:52:35 +0000 (UTC)
+Date: Mon, 15 Aug 2022 17:52:45 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>,
+ Nicholas Vinson <nvinson234@gmail.com>
+Subject: [PATCH v6 0/2] luks2: Fix decoding of digests and salts with escaped
+ chars
+Message-ID: <cover.1660578567.git.ps@pks.im>
 MIME-Version: 1.0
-Message-ID: <1f4bd650.5f2.182a1c805ea.Coremail.sunhaiyong@loongson.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID: AQAAf8Ax1OHgT_piALABAA--.197W
-X-CM-SenderInfo: xvxqxtxl1r0wo6or00hjvr0hdfq/1tbiAQATDGL45dgOVgACsj
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWDJw
- CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
- daVFxhVjvjDU=
-Received-SPF: pass client-ip=114.242.206.163;
- envelope-from=sunhaiyong@loongson.cn; helo=loongson.cn
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="8PRgIX42Mysd0/wv"
+Content-Disposition: inline
+Received-SPF: pass client-ip=64.147.123.25; envelope-from=ps@pks.im;
+ helo=wout2-smtp.messagingengine.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 15 Aug 2022 11:47:51 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,108 +93,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Aug 2022 13:53:50 -0000
+X-List-Received-Date: Mon, 15 Aug 2022 15:52:42 -0000
 
-SGkKCiAgICAgSSd2ZSB0ZXN0ZWQgdGhpcyBwYXRjaCBzZXQgb24gYSBwaHlzaWNhbCBtYWNoaW5l
-LCB0aGUgT1MgZW52aXJvbm1lbnQgaXMgYSBDTEZTIHN5c3RlbSBJIG1hZGUgYmFzZWQgb24gTG9v
-bmdBcmNoIGFuZCB0aGV5IHdvcmsgd2VsbC4gSXQgd291bGQgYmUgZ3JlYXQgaWYgdGhpcyBwYXRj
-aCBzZXQgY291bGQgYmUgbWVyZ2VkIGludG8gdGhlIG1hc3RlciBicmFuY2guIFRoYXQgd2F5LCBJ
-IGNhbiBoYXBwaWx5IGJvb3QgbXkgc3lzdGVtIGRpcmVjdGx5IHdpdGggdGhlIG9mZmljaWFsIGNv
-ZGUuCgoKPiAtLS0tLeWOn+Wni+mCruS7ti0tLS0tCj4g5Y+R5Lu25Lq6OiAiWGlhb3RpYW4gV3Ui
-IDx3dXhpYW90aWFuQGxvb25nc29uLmNuPgo+IOWPkemAgeaXtumXtDoyMDIyLTA4LTExIDIwOjI4
-OjE4ICjmmJ/mnJ/lm5spCj4g5pS25Lu25Lq6OiBncnViLWRldmVsQGdudS5vcmcKPiDmioTpgIE6
-IGdpdEB4ZW4wbi5uYW1lLCBkZXZlbG9wbWVudEBlZmZpY2llbnRlay5jb20sIGRhbmllbC5raXBl
-ckBvcmFjbGUuY29tLCAiWGlhb3RpYW4gV3UiIDx3dXhpYW90aWFuQGxvb25nc29uLmNuPiwgIlpo
-b3UgWWFuZyIgPHpob3V5YW5nQGxvb25nc29uLmNuPiwgIlN1biBIYWl5b25nIiA8c3VuaGFpeW9u
-Z0Bsb29uZ3Nvbi5jbj4KPiDkuLvpopg6IFtQQVRDSCB2OSAwMy8xMF0gTG9vbmdBcmNoOiBBZGQg
-c2V0am1wIGltcGxlbWVudGF0aW9uCj4gCj4gU2lnbmVkLW9mZi1ieTogWGlhb3RpYW4gV3UgPHd1
-eGlhb3RpYW5AbG9vbmdzb24uY24+Cj4gU2lnbmVkLW9mZi1ieTogWmhvdSBZYW5nIDx6aG91eWFu
-Z0Bsb29uZ3Nvbi5jbj4KPiBTaWduZWQtb2ZmLWJ5OiBTdW4gSGFpeW9uZyA8c3VuaGFpeW9uZ0Bs
-b29uZ3Nvbi5jbj4KPiAtLS0KPiAgZ3J1Yi1jb3JlL2xpYi9sb29uZ2FyY2g2NC9zZXRqbXAuUyB8
-IDY5ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKwo+ICBncnViLWNvcmUvbGliL3NldGpt
-cC5TICAgICAgICAgICAgIHwgIDIgKwo+ICBpbmNsdWRlL2dydWIvbG9vbmdhcmNoNjQvc2V0am1w
-LmggIHwgMjcgKysrKysrKysrKysrCj4gIDMgZmlsZXMgY2hhbmdlZCwgOTggaW5zZXJ0aW9ucygr
-KQo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgZ3J1Yi1jb3JlL2xpYi9sb29uZ2FyY2g2NC9zZXRqbXAu
-Uwo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgaW5jbHVkZS9ncnViL2xvb25nYXJjaDY0L3NldGptcC5o
-Cj4gCj4gZGlmZiAtLWdpdCBhL2dydWItY29yZS9saWIvbG9vbmdhcmNoNjQvc2V0am1wLlMgYi9n
-cnViLWNvcmUvbGliL2xvb25nYXJjaDY0L3NldGptcC5TCj4gbmV3IGZpbGUgbW9kZSAxMDA2NDQK
-PiBpbmRleCAwMDAwMDAwMDAuLjQxZDU4ZjU2OQo+IC0tLSAvZGV2L251bGwKPiArKysgYi9ncnVi
-LWNvcmUvbGliL2xvb25nYXJjaDY0L3NldGptcC5TCj4gQEAgLTAsMCArMSw2OSBAQAo+ICsvKgo+
-ICsgKiAgR1JVQiAgLS0gIEdSYW5kIFVuaWZpZWQgQm9vdGxvYWRlcgo+ICsgKiAgQ29weXJpZ2h0
-IChDKSAyMDIyIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgo+ICsgKgo+ICsgKiAgR1JV
-QiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5
-Cj4gKyAqICBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNl
-bnNlIGFzIHB1Ymxpc2hlZCBieQo+ICsgKiAgdGhlIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwg
-ZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUgTGljZW5zZSwgb3IKPiArICogIChhdCB5b3VyIG9wdGlv
-bikgYW55IGxhdGVyIHZlcnNpb24uCj4gKyAqCj4gKyAqICBHUlVCIGlzIGRpc3RyaWJ1dGVkIGlu
-IHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2VmdWwsCj4gKyAqICBidXQgV0lUSE9VVCBBTlkg
-V0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJyYW50eSBvZgo+ICsgKiAgTUVS
-Q0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRo
-ZQo+ICsgKiAgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy4KPiAr
-ICoKPiArICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5l
-cmFsIFB1YmxpYyBMaWNlbnNlCj4gKyAqICBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3QsIHNlZSA8
-aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCj4gKyAqLwo+ICsKPiArI2luY2x1ZGUgPGdy
-dWIvZGwuaD4KPiArCj4gKwkuZmlsZQkic2V0am1wLlMiCj4gKwo+ICtHUlVCX01PRF9MSUNFTlNF
-ICJHUEx2MysiCj4gKwo+ICsJLnRleHQKPiArCj4gKy8qCj4gKyAqIGludCBncnViX3NldGptcCAo
-am1wX2J1ZiBlbnYpCj4gKyAqLwo+ICtGVU5DVElPTihncnViX3NldGptcCkKPiArCXN0LmQgJHMw
-LCAkYTAsIDB4MAo+ICsJc3QuZCAkczEsICRhMCwgMHg4Cj4gKwlzdC5kICRzMiwgJGEwLCAweDEw
-Cj4gKwlzdC5kICRzMywgJGEwLCAweDE4Cj4gKwlzdC5kICRzNCwgJGEwLCAweDIwCj4gKwlzdC5k
-ICRzNSwgJGEwLCAweDI4Cj4gKwlzdC5kICRzNiwgJGEwLCAweDMwCj4gKwlzdC5kICRzNywgJGEw
-LCAweDM4Cj4gKwlzdC5kICRzOCwgJGEwLCAweDQwCj4gKwlzdC5kICRmcCwgJGEwLCAweDQ4Cj4g
-KwlzdC5kICRzcCwgJGEwLCAweDUwCj4gKwlzdC5kICRyYSwgJGEwLCAweDU4Cj4gKwo+ICsJbW92
-ZSAkYTAsICR6ZXJvCj4gKwlqciAgICRyYQo+ICsKPiArLyoKPiArICogdm9pZCBncnViX2xvbmdq
-bXAgKGptcF9idWYgZW52LCBpbnQgdmFsKQo+ICsgKi8KPiArRlVOQ1RJT04oZ3J1Yl9sb25nam1w
-KQo+ICsJbGQuZCAkczAsICRhMCwgMHgwCj4gKwlsZC5kICRzMSwgJGEwLCAweDgKPiArCWxkLmQg
-JHMyLCAkYTAsIDB4MTAKPiArCWxkLmQgJHMzLCAkYTAsIDB4MTgKPiArCWxkLmQgJHM0LCAkYTAs
-IDB4MjAKPiArCWxkLmQgJHM1LCAkYTAsIDB4MjgKPiArCWxkLmQgJHM2LCAkYTAsIDB4MzAKPiAr
-CWxkLmQgJHM3LCAkYTAsIDB4MzgKPiArCWxkLmQgJHM4LCAkYTAsIDB4NDAKPiArCWxkLmQgJGZw
-LCAkYTAsIDB4NDgKPiArCWxkLmQgJHNwLCAkYTAsIDB4NTAKPiArCWxkLmQgJHJhLCAkYTAsIDB4
-NTgKPiArCj4gKwkvKiBSZXR1cm4gMSBpZiBwYXNzZWQgMCwgb3RoZXJ3aXNlIHJldHVybnMgdGhl
-IHZhbHVlIGluIHBsYWNlLiAqLwo+ICsJbGkudyAkYTAsIDEKPiArCWJlcXogJGExLCAxZgo+ICsJ
-bW92ZSAkYTAsICRhMQo+ICsxOgo+ICsJanIgICAkcmEKPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3Jl
-L2xpYi9zZXRqbXAuUyBiL2dydWItY29yZS9saWIvc2V0am1wLlMKPiBpbmRleCA5Yzg3MjEwODgu
-LmNiYTFkNTQ2ZCAxMDA2NDQKPiAtLS0gYS9ncnViLWNvcmUvbGliL3NldGptcC5TCj4gKysrIGIv
-Z3J1Yi1jb3JlL2xpYi9zZXRqbXAuUwo+IEBAIC0xOSw2ICsxOSw4IEBACj4gICNpbmNsdWRlICIu
-L2FybS9zZXRqbXAuUyIKPiAgI2VsaWYgZGVmaW5lZChfX2FhcmNoNjRfXykKPiAgI2luY2x1ZGUg
-Ii4vYXJtNjQvc2V0am1wLlMiCj4gKyNlbGlmIGRlZmluZWQoX19sb29uZ2FyY2g2NCkKPiArI2lu
-Y2x1ZGUgIi4vbG9vbmdhcmNoNjQvc2V0am1wLlMiCj4gICNlbGlmIGRlZmluZWQoX19yaXNjdikK
-PiAgI2luY2x1ZGUgIi4vcmlzY3Yvc2V0am1wLlMiCj4gICNlbHNlCj4gZGlmZiAtLWdpdCBhL2lu
-Y2x1ZGUvZ3J1Yi9sb29uZ2FyY2g2NC9zZXRqbXAuaCBiL2luY2x1ZGUvZ3J1Yi9sb29uZ2FyY2g2
-NC9zZXRqbXAuaAo+IG5ldyBmaWxlIG1vZGUgMTAwNjQ0Cj4gaW5kZXggMDAwMDAwMDAwLi5jYjNl
-MTc3NjMKPiAtLS0gL2Rldi9udWxsCj4gKysrIGIvaW5jbHVkZS9ncnViL2xvb25nYXJjaDY0L3Nl
-dGptcC5oCj4gQEAgLTAsMCArMSwyNyBAQAo+ICsvKgo+ICsgKiAgR1JVQiAgLS0gIEdSYW5kIFVu
-aWZpZWQgQm9vdGxvYWRlcgo+ICsgKiAgQ29weXJpZ2h0IChDKSAyMDIyIEZyZWUgU29mdHdhcmUg
-Rm91bmRhdGlvbiwgSW5jLgo+ICsgKgo+ICsgKiAgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3Ug
-Y2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5Cj4gKyAqICBpdCB1bmRlciB0aGUgdGVy
-bXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQo+ICsg
-KiAgdGhlIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUg
-TGljZW5zZSwgb3IKPiArICogIChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uCj4g
-KyAqCj4gKyAqICBHUlVCIGlzIGRpc3RyaWJ1dGVkIGluIHRoZSBob3BlIHRoYXQgaXQgd2lsbCBi
-ZSB1c2VmdWwsCj4gKyAqICBidXQgV0lUSE9VVCBBTlkgV0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0
-aGUgaW1wbGllZCB3YXJyYW50eSBvZgo+ICsgKiAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1Mg
-Rk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQo+ICsgKiAgR05VIEdlbmVyYWwgUHVi
-bGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy4KPiArICoKPiArICogIFlvdSBzaG91bGQgaGF2
-ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlCj4gKyAq
-ICBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3QsIHNlZSA8aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vu
-c2VzLz4uCj4gKyAqLwo+ICsKPiArI2lmbmRlZiBHUlVCX1NFVEpNUF9DUFVfSEVBREVSCj4gKyNk
-ZWZpbmUgR1JVQl9TRVRKTVBfQ1BVX0hFQURFUgkxCj4gKwo+ICt0eXBlZGVmIGdydWJfdWludDY0
-X3QgZ3J1Yl9qbXBfYnVmWzEyXTsKPiArCj4gK2ludCBncnViX3NldGptcCAoZ3J1Yl9qbXBfYnVm
-IGVudikgUkVUVVJOU19UV0lDRTsKPiArdm9pZCBncnViX2xvbmdqbXAgKGdydWJfam1wX2J1ZiBl
-bnYsIGludCB2YWwpIF9fYXR0cmlidXRlX18gKChub3JldHVybikpOwo+ICsKPiArI2VuZGlmIC8q
-ICEgR1JVQl9TRVRKTVBfQ1BVX0hFQURFUiAqLwo+IC0tIAo+IDIuMzUuMQoNCg0K5pys6YKu5Lu2
-5Y+K5YW26ZmE5Lu25ZCr5pyJ6b6Z6Iqv5Lit56eR55qE5ZWG5Lia56eY5a+G5L+h5oGv77yM5LuF
-6ZmQ5LqO5Y+R6YCB57uZ5LiK6Z2i5Zyw5Z2A5Lit5YiX5Ye655qE5Liq5Lq65oiW576k57uE44CC
-56aB5q2i5Lu75L2V5YW25LuW5Lq65Lul5Lu75L2V5b2i5byP5L2/55So77yI5YyF5ous5L2G5LiN
-6ZmQ5LqO5YWo6YOo5oiW6YOo5YiG5Zyw5rOE6Zyy44CB5aSN5Yi25oiW5pWj5Y+R77yJ5pys6YKu
-5Lu25Y+K5YW26ZmE5Lu25Lit55qE5L+h5oGv44CC5aaC5p6c5oKo6ZSZ5pS25pys6YKu5Lu277yM
-6K+35oKo56uL5Y2z55S16K+d5oiW6YKu5Lu26YCa55+l5Y+R5Lu25Lq65bm25Yig6Zmk5pys6YKu
-5Lu244CCIA0KVGhpcyBlbWFpbCBhbmQgaXRzIGF0dGFjaG1lbnRzIGNvbnRhaW4gY29uZmlkZW50
-aWFsIGluZm9ybWF0aW9uIGZyb20gTG9vbmdzb24gVGVjaG5vbG9neSAsIHdoaWNoIGlzIGludGVu
-ZGVkIG9ubHkgZm9yIHRoZSBwZXJzb24gb3IgZW50aXR5IHdob3NlIGFkZHJlc3MgaXMgbGlzdGVk
-IGFib3ZlLiBBbnkgdXNlIG9mIHRoZSBpbmZvcm1hdGlvbiBjb250YWluZWQgaGVyZWluIGluIGFu
-eSB3YXkgKGluY2x1ZGluZywgYnV0IG5vdCBsaW1pdGVkIHRvLCB0b3RhbCBvciBwYXJ0aWFsIGRp
-c2Nsb3N1cmUsIHJlcHJvZHVjdGlvbiBvciBkaXNzZW1pbmF0aW9uKSBieSBwZXJzb25zIG90aGVy
-IHRoYW4gdGhlIGludGVuZGVkIHJlY2lwaWVudChzKSBpcyBwcm9oaWJpdGVkLiBJZiB5b3UgcmVj
-ZWl2ZSB0aGlzIGVtYWlsIGluIGVycm9yLCBwbGVhc2Ugbm90aWZ5IHRoZSBzZW5kZXIgYnkgcGhv
-bmUgb3IgZW1haWwgaW1tZWRpYXRlbHkgYW5kIGRlbGV0ZSBpdC4g
+
+--8PRgIX42Mysd0/wv
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+Hi,
+
+this is the sixth version of my patch series which fixes decoding of
+digests and salts in LUKS2 headers in case they happen to contain
+escaped characters. While modern cryptsetup versions in fact don't
+escape any characters part of the Base64 alphabet, old versions of
+cryptsetup did this until v2.0.2.
+
+There's only a single change compared to v5, which is a removed type
+cast that was not in fact needed. I didn't include the feedback from
+Nicholas to make the JSON string parsing more lenient. While sensible,
+it's rather a theoretical concern right now as theer was only a single
+version of cryptsetup that ever wrote escaped characters, and even then
+of the Base64 alphabet only the backslash may have been escaped. So I
+think we should rather defer any improvements until there we discover
+real-world problems or until there are more usecases for this function.
+
+Patrick
+
+Patrick Steinhardt (2):
+  json: Add function to unescape JSON-encoded strings
+  luks2: Fix decoding of digests and salts with escaped chars
+
+ grub-core/disk/luks2.c    |  28 +++++++--
+ grub-core/lib/json/json.c | 118 ++++++++++++++++++++++++++++++++++++++
+ grub-core/lib/json/json.h |  12 ++++
+ 3 files changed, 154 insertions(+), 4 deletions(-)
+
+Range-diff against v5:
+1:  ebab6b092 ! 1:  c44675566 json: Add function to unescape JSON-encoded s=
+trings
+    @@ Commit message
+         Add a new function `grub_json_unescape ()` that takes a potentially
+         escaped JSON string as input and returns a new unescaped string.
+    =20
+    +    Reviewed-by: Daniel Kiper <dkiper@net-space.pl>
+         Signed-off-by: Patrick Steinhardt <ps@pks.im>
+    =20
+      ## grub-core/lib/json/json.c ##
+2:  60ccd669d ! 2:  16ae4ef05 luks2: Fix decoding of digests and salts with=
+ escaped chars
+    @@ Commit message
+         that handles unescaping for us.
+    =20
+         Reported-by: Afdal
+    +    Reviewed-by: Daniel Kiper <dkiper@net-space.pl>
+         Signed-off-by: Patrick Steinhardt <ps@pks.im>
+    =20
+      ## grub-core/disk/luks2.c ##
+    @@ grub-core/disk/luks2.c: luks2_scan (grub_disk_t disk, grub_cryptomou=
+nt_args_t ca
+     +  if (grub_json_unescape (&unescaped, &unescaped_len, in, inlen) !=3D=
+ GRUB_ERR_NONE)
+     +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("could not unescape =
+Base64 string"));
+     +
+    -+  successful =3D base64_decode (unescaped, (grub_size_t) unescaped_le=
+n, (char *) decoded, decodedlen);
+    ++  successful =3D base64_decode (unescaped, unescaped_len, (char *) de=
+coded, decodedlen);
+     +  grub_free (unescaped);
+     +  if (!successful)
+     +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("could not decode Ba=
+se64 string"));
+--=20
+2.37.1
+
+
+--8PRgIX42Mysd0/wv
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmL6a80ACgkQVbJhu7ck
+PpRR2g/8D9qYQIy9kWg2CBScV/gk6mWTjCE28E3qpePTdjy6voKVgs+krR/sXX5W
+H7BCz5/wUIMFDUEScBEMdBe3U/FL6KF2BQz8tT3HJzeErwUzKAWA4DUss+GYAc9B
+pNvq1T/XH0nWP3Y3n2f66yLYaZTUqHLG2phbIZTEGUwRDm2/4T4577cqvBJM3D/M
+zsNXA4VMgk0lEXG5PnZffC+JwJvA2Erd4bwzna47oGRiwXSGDr27wiixGff419L1
+q91GsYXupTRG7nwgo8QoRTMTSOy6g+GnOiwcc4JDkG+3oGv57QJb4fFeLokI6zpY
+LjKXtIgqc3DoS74RFg2kmPjvdqqNSI8kxJkCwQ+Gv/ovIWrWj4wk4glPMoXoQLyu
+75hPi1h5iVFcTPoggBPyGnk2PrKdXlkSEGBZ6riP1ynHRaD7O55sk5IrCGybLAhu
+0+/OgwiVlT8RaPU31ngFuZACE9CbdwDjU6RcVLqqpcU4AO2avCBuDo+7G3uA1ka8
+raBXVUhD6Nd9l2wokhd6bO1aNKV1ZCTWPpiU7UmIhR5CfiaVahUGUuiNVZ2A1ZnJ
+16K2u5WGI4bDF1pAbN62FIhZ3CzJOJEI5YS2bpA8MUuEnUgMSy3xspGMDr6LORUz
+1JHiBzRUQI8+/QeZbIMHxzfw8GnzkaTJFcuRvAvPDnymEN0XWLo=
+=tXyM
+-----END PGP SIGNATURE-----
+
+--8PRgIX42Mysd0/wv--
 
