@@ -1,64 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oOP46-00005a-Rk
-	for mharc-grub-devel@gnu.org; Wed, 17 Aug 2022 15:50:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55668)
+	id 1oOQHO-0004ef-Gb
+	for mharc-grub-devel@gnu.org; Wed, 17 Aug 2022 17:08:46 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37756)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oOP43-0008Ln-38
- for grub-devel@gnu.org; Wed, 17 Aug 2022 15:50:55 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:29131)
+ (Exim 4.90_1) (envelope-from <mauricio.oliveira@canonical.com>)
+ id 1oOQHM-0004dH-4o
+ for grub-devel@gnu.org; Wed, 17 Aug 2022 17:08:44 -0400
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123]:60296)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oOP41-0002ow-J9
- for grub-devel@gnu.org; Wed, 17 Aug 2022 15:50:54 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1660765853;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=E3whtM05Jd2MI2gB2DDxmn/8FUgOkwNZzYhr/U/cOZA=;
- b=OxWyVo3QDk81krYFw/tFl6YKA5aM75MvqM4/eiVbvaWXBTQ7FTxEmw/nLibavgb+gFJjFj
- NX05AO0wF/eN4MrMXsszEE6TIsZrzJkLz7rKqrvhIuP5rxuR3t/+UAAsdZ8IcVZUvICxQq
- cxAp6XRDO2ERPscvMlLC9b8ywwZD4xc=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-498-EH3DFAngO4CkIlboHYpRNw-1; Wed, 17 Aug 2022 15:50:42 -0400
-X-MC-Unique: EH3DFAngO4CkIlboHYpRNw-1
-Received: from smtp.corp.redhat.com (int-mx10.intmail.prod.int.rdu2.redhat.com
- [10.11.54.10])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (Exim 4.90_1) (envelope-from <mauricio.oliveira@canonical.com>)
+ id 1oOQH9-0004u5-6H
+ for grub-devel@gnu.org; Wed, 17 Aug 2022 17:08:43 -0400
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com
+ [209.85.160.71])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 21E31180F6E4;
- Wed, 17 Aug 2022 19:50:42 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.33.251])
- by smtp.corp.redhat.com (Postfix) with ESMTP id E3055492C3B;
- Wed, 17 Aug 2022 19:50:41 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
-To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl, pmenzel@molgen.mpg.de, javierm@redhat.com,
- Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v2 1/4] commands/efi/efifwsetup: Add missing grub_free()s
-Date: Wed, 17 Aug 2022 15:50:31 -0400
-Message-Id: <20220817195034.265292-2-rharwood@redhat.com>
-In-Reply-To: <20220817195034.265292-1-rharwood@redhat.com>
-References: <20220817195034.265292-1-rharwood@redhat.com>
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 95DAC3F13A
+ for <grub-devel@gnu.org>; Wed, 17 Aug 2022 21:08:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1660770505;
+ bh=GIxXGkzFC18WmeyxCm4F+yTIErEsCwDsjDFMQe8AnYc=;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+ To:Cc:Content-Type;
+ b=t7lf7RkLJlvzTuf1N9ww0d2m6dqdrZC4AlvEzR3Qls/H7+HIYinuV+yLu87i4Ru4R
+ zTW8/B7eWzTX7gYM/u5gXumx4f0oiS2E470dxr+MJlvmMPHlVL9STr3UFf9CXINcGN
+ qLxDE8XNQnfcqCh22sLB0HtlCQpL1+O5kjOUoEJwNIVYjuMj9AB8i6eGOHE8rvBeru
+ MYhpbCV4/rcgW7ov4o87RtmkWa9P52zlQ1g08OtjbvOQ66E1BO0aCx4D8Oh7xq1oIN
+ SDXFy6PK52NYRbnKDksFvpyrKxg2P9k4AeEGBMZ6XSU2wx88Ge5PNSB0x7fdFEggL7
+ h8TyYqE6DR/YQ==
+Received: by mail-oa1-f71.google.com with SMTP id
+ 586e51a60fabf-11ba59dbdb5so3828480fac.18
+ for <grub-devel@gnu.org>; Wed, 17 Aug 2022 14:08:25 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc;
+ bh=GIxXGkzFC18WmeyxCm4F+yTIErEsCwDsjDFMQe8AnYc=;
+ b=kbZO6aXPSUQP6w5st/bNcbc6RKd5IhcoBU/4XHUSTT8IGDYW4ML+kIDnTpUaSecfbh
+ eN02CDrHvBcd+QfLggP+hYpZmNFG8+pcLZZ2luVbBKm18MANFCm/LafvB2c+QHXaCRvC
+ C4uL1MmUPkxvFiRNaRAGDhmRJbMvOn4vqDszHVyRm3gAjB9IEyoB/lUNu4ZxzzMjY1YA
+ 7WRjZHlRumZnGeYZRipBHrwCTMqodcvwzPgUS1la5rNEUaDRCqJxJTQmYG+I14wIn6ZQ
+ /tj9bqd2PG87EZvEP0bIj0ZhnNA9VFlRvo5+i8+MWGg13UY/5z97b8TzQBkxfBpt6MWW
+ x4LA==
+X-Gm-Message-State: ACgBeo0j26jytHaJJNjN+b0EydekkEdAx3ljToa6FNzyJhecuataDe7a
+ 5v0JCUTwgANPUg0GxJFlckPG148gwLd6pr9yNRbUbLI3086sPa173dWv4MVJpeoSw65XM1/3+AI
+ z11foJmL1bB03/nT7l0Q8FLY2WJIBtFe8zQHt8k1sE4Lm
+X-Received: by 2002:a54:4598:0:b0:344:e71e:3a13 with SMTP id
+ z24-20020a544598000000b00344e71e3a13mr2338307oib.239.1660770504095; 
+ Wed, 17 Aug 2022 14:08:24 -0700 (PDT)
+X-Google-Smtp-Source: AA6agR4PvXeBnngm39/R48wxOSUfcd+v7N2POtt0dRG2lxdJBkY/fXv2JZZH4va0mmdoov95EnPiHEcFQnyt6qHW4gM=
+X-Received: by 2002:a54:4598:0:b0:344:e71e:3a13 with SMTP id
+ z24-20020a544598000000b00344e71e3a13mr2338299oib.239.1660770503841; Wed, 17
+ Aug 2022 14:08:23 -0700 (PDT)
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.85 on 10.11.54.10
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -21
-X-Spam_score: -2.2
-X-Spam_bar: --
-X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+References: <20220811191014.139882-1-mfo@canonical.com>
+ <67aeb4bf-36dd-a775-4b15-c6aaf14eee06@suse.com>
+In-Reply-To: <67aeb4bf-36dd-a775-4b15-c6aaf14eee06@suse.com>
+From: Mauricio Faria de Oliveira <mfo@canonical.com>
+Date: Wed, 17 Aug 2022 18:08:12 -0300
+Message-ID: <CAO9xwp2A=929D+NS2kixXfwh_zOyYnzB5fGbC+vFyqpW34ch9g@mail.gmail.com>
+Subject: Re: [PATCH 0/2] templates/linux_xen: Properly handle multiple initrd
+ files
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, =?UTF-8?B?UGV0ZXIgR3Jvw59l?= <pegro@friiks.de>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=mauricio.oliveira@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -16
+X-Spam_score: -1.7
+X-Spam_bar: -
+X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -71,53 +86,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Aug 2022 19:50:55 -0000
+X-List-Received-Date: Wed, 17 Aug 2022 21:08:44 -0000
 
-Each call of grub_efi_get_variable() needs a grub_free().
+[removing xen-devel and Juergen Gross]
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- grub-core/commands/efi/efifwsetup.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Hi Daniel,
 
-diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
-index eaca032838..b5b1f106c6 100644
---- a/grub-core/commands/efi/efifwsetup.c
-+++ b/grub-core/commands/efi/efifwsetup.c
-@@ -44,6 +44,8 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
-   if (old_os_indications != NULL && oi_size == sizeof (os_indications))
-     os_indications |= *old_os_indications;
- 
-+  grub_free (old_os_indications);
-+
-   status = grub_efi_set_variable ("OsIndications", &global, &os_indications,
- 				  sizeof (os_indications));
-   if (status != GRUB_ERR_NONE)
-@@ -62,17 +64,20 @@ efifwsetup_is_supported (void)
-   grub_efi_uint64_t *os_indications_supported = NULL;
-   grub_size_t oi_size = 0;
-   grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-+  grub_boolean_t ret = 0;
- 
-   grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
- 			 (void **) &os_indications_supported);
- 
-   if (!os_indications_supported)
--    return 0;
-+    goto done;
- 
-   if (*os_indications_supported & GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI)
--    return 1;
-+    ret = 1;
- 
--  return 0;
-+ done:
-+  grub_free (os_indications_supported);
-+  return ret;
- }
- 
- GRUB_MOD_INIT (efifwsetup)
+On Fri, Aug 12, 2022 at 3:05 AM Juergen Gross <jgross@suse.com> wrote:
+>
+> On 11.08.22 21:10, Mauricio Faria de Oliveira wrote:
+> > Adding the xen-devel list as requested in grub-devel [0]:
+> >
+> > On Thu, Aug 11, 2022 at 1:51 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+> >> In general patches LGTM. However, I would prefer to hear an opinion from Xen
+> >> folks too. So, please repost the patch set and add xen-devel@lists.xenproject.org
+> >> to the list of recipients.
+> >
+> > [0] https://lists.gnu.org/archive/html/grub-devel/2022-08/msg00115.html
+[snip]
+>
+> For both patches:
+>
+> Acked-by: Juergen Gross <jgross@suse.com>
+>
+>
+> Juergen
+
+Just following up on this patchset, now that it's been Acked-by in
+xen-devel, as you requested.
+
+Thanks,
+
 -- 
-2.35.1
-
+Mauricio Faria de Oliveira
 
