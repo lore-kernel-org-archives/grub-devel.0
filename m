@@ -1,31 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oOgts-0004nD-Ft
-	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:36 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36548)
+	id 1oOgtt-0004nr-DV
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36550)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgtq-0004i7-GO
- for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:34 -0400
-Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1]:37924)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgtr-0004kE-Gi
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:35 -0400
+Received: from ams.source.kernel.org ([2604:1380:4601:e00::1]:51138)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgto-0001Cv-EN
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgto-0001Cw-FR
  for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:34 -0400
 Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 8046F6114B;
+ by ams.source.kernel.org (Postfix) with ESMTPS id B92D1B8218F;
+ Thu, 18 Aug 2022 14:53:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5853DC433C1;
  Thu, 18 Aug 2022 14:53:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D25F3C433B5;
- Thu, 18 Aug 2022 14:53:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1660834404;
- bh=7CflXfsjfQu+3AVCdzTPes+78/Ar0iiAb7vEd4ZVKBo=;
+ s=k20201202; t=1660834407;
+ bh=k2UO8HelSkz+8GRaRPGWyK8im8ylx1c2njdpoI2nOpU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=E56q/rhop9CEgF70nyZmDM2fhRS/d4MiXu9QEIYHt2tzq15fz2SEdBD5Cwr8fNtAw
- hs3igzcKHiFpCITC7gjnc2N0V8YhBqwGmccewANT6YDfEtnnaRNmrjpog6hd8OFmT7
- 7cDJXoRcuW1bUmD5AJIXVsMcHqhlV7J8u9aDLPclHxtUSgis54V1dE9MaI8GYlUWys
- 5+l5ElYJ6vIUxRxvCTTWnRvsE0eKqEE3QSLamzRuamTX+iwqUbknYjxy1rpKD33E4t
- bhXu53Zf0m7umMCxTemi64SVDR//GNEVt8tmxN4my9SY6TS0ss3MfpjxsReTMw0uJK
- z3fEsVMzhmj8Q==
+ b=jErMdp9znw9GOWiCRbeMNwW1ChQWO0RcPa5iABtMVW9te6Be00lHoN5gVMIEH2q/7
+ a65ka/+5VNEXlxaVnjhHKaVY9Qm8jfnEN2+RnHK0fC42xr58aM9+JQPxSrJUmUyY0W
+ L0HGdshKDQFni+vG02VswEh03OU+Wy1k0Ok77pTgTVcjC3zp8sqWUwzZu3AwXd49HY
+ ghasshHLYqUPFZfI5i4sVXARIs22pcPRN6mTI82/HOc6z75udYnhqeJ+lTXfbxKA5X
+ Lc42HvHsCa2tbPmJvmG2teicNOwXkZ9PE6bclLWPqOIZxT22YhQuPDchIX5e/vMYV0
+ 2PBoN46UM/Lvg==
 From: Ard Biesheuvel <ardb@kernel.org>
 To: grub-devel@gnu.org
 Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
@@ -35,29 +35,30 @@ Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
  Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
  dann frazier <dann.frazier@canonical.com>,
  Julian Andres Klode <julian.klode@canonical.com>
-Subject: [PATCH v3 1/8] loader: drop argv[] argument in grub_initrd_load()
-Date: Thu, 18 Aug 2022 16:51:28 +0200
-Message-Id: <20220818145135.2208251-2-ardb@kernel.org>
+Subject: [PATCH v3 2/8] efi: move MS-DOS stub out of generic PE header
+ definition
+Date: Thu, 18 Aug 2022 16:51:29 +0200
+Message-Id: <20220818145135.2208251-3-ardb@kernel.org>
 X-Mailer: git-send-email 2.35.1
 In-Reply-To: <20220818145135.2208251-1-ardb@kernel.org>
 References: <20220818145135.2208251-1-ardb@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7014; i=ardb@kernel.org;
- h=from:subject; bh=2wTtPJFjytK231tAFeGFYE0/uZJiguaG1unigpXCzHU=;
- b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBi/lHlGmE5aPzcwWa0LyEDkaGJ0M5ZFh1T4w2j4JXs
- iGmppemJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYv5R5QAKCRDDTyI5ktmPJL7tC/
- 9N9ZoWPHjGFdivy2txIsfmcTa8R7loUBBi5AcBhPmsZZmjlF6EX80Z4aPagnZzL/bacTih87Yss/Hd
- 1UvEc6bsDyr7/orRfEdnl3VnFLz9Jm03xewuADLa/n6zAYNcgevqQ9kS5lZTI6zKJAP8In8ApzapEi
- 1B/Ow7nyGHc+DvDV2Ks+eyP1XhuW6y9KqAfZwIC6q3M2gTzIU5zJtnXWU2n7+dx1E7WzfJVuAiP0vo
- Aao1+0PWAbeGT1c2bacX4U5l8q2+Y6D4steQhVz0sYGmvBTjFs55thMgCFdg7bjqNcIauQr+LEkidD
- iEFappSUXW/QhGSh0AuP07xIyndsUCCiJdKnW31kpaG3971XmjUptNDFSi3e9hTjnGPo0WDF1zS+g+
- t6TrJ1AvXswsez+dnfYV0jRzH+NitPJT8TZKmPDf8Jz9MfJr7jKCU+BAkF/4vDYwOHyjFzv7ULkZEG
- Sbrfi8g0/RyCUP53aVxtarjeKD+coyeSW33nIhQS5lRt0=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2567; i=ardb@kernel.org;
+ h=from:subject; bh=k2UO8HelSkz+8GRaRPGWyK8im8ylx1c2njdpoI2nOpU=;
+ b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBi/lHnQdqCnOdynwO+RnWMsZoYnJV20mPQ/Lae/HQB
+ bKHn2jiJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYv5R5wAKCRDDTyI5ktmPJGwQC/
+ 9eJ9ZE9TDSG8qE/FbADcZIsszcrbqkqxqgC+dhXmZIH6R6KG0d6bEgwrM44nUenZBd5X3NsV+pNsff
+ nbxQQSeXqoeK8ztzd6kgu+8Lj6uxp2BaXvqy3d7il50Aideu1sM7xw+nsFPm0SH9JdZkBBPVcAo3YJ
+ 2VC/SZOBFFEZq/xpuTKfDFLTl2p9meCwftqt+s37Pmv7yNf29t2QrGRfik6J3Kdv4Qbt3UpbjJEEqN
+ lSX3+hBvh1Sc0brHfXG7j8QXmJX/1mGs1mTNG1BLBhBqr6H2I9zlvwBkRQCK2m7LQ772scEERB7O/L
+ /34//fN6+waIP/3bmg3kDt4tf+o9h2xGQtQAD5rZs5TJ3YoFAwCQr18bhW/0hK6dYpqdyQk0yeRSAi
+ IKXeocfvIBlOrN8wjaiQLoqFiMKDabwjZWFCD7OOCYMMH1z5j6rHyTq3W+oW0G7sitp09OdKJ9jhku
+ AI4JAz5dYyCVn+324yg1UBZYRvh8hPQxPN5nHmkWgK6Mk=
 X-Developer-Key: i=ardb@kernel.org; a=openpgp;
  fpr=F43D03328115A198C90016883D200E9CA6329909
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2604:1380:4641:c500::1;
- envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
+Received-SPF: pass client-ip=2604:1380:4601:e00::1;
+ envelope-from=ardb@kernel.org; helo=ams.source.kernel.org
 X-Spam_score_int: -71
 X-Spam_score: -7.2
 X-Spam_bar: -------
@@ -77,182 +78,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Aug 2022 14:53:34 -0000
+X-List-Received-Date: Thu, 18 Aug 2022 14:53:35 -0000
 
-From: Nikita Ermakov <arei@altlinux.org>
+The PE/COFF spec permits the COFF signature and file header to appear
+anywhere in the file, and the actual offset is recorded in 4 byte
+little endian field at offset 0x3c of the image.
 
-In the case of an error grub_initrd_load() uses argv[] to print the
-filename that caused the error. It is also possible to obtain the
-filename from the file handles and there is no need to duplicate that
-information in argv[], so let's drop it.
+When GRUB is emitted as a PE/COFF binary, we reuse the 128 byte MS-DOS
+stub (even for non-x86 architectures), putting the COFF signature and
+file header at offset 0x80. However, other PE/COFF images may use
+different values, and non-x86 Linux kernels use an offset of 0x40
+instead.
 
-Signed-off-by: Nikita Ermakov <arei@altlinux.org>
+So let's get rid of the grub_pe32_header struct from pe32.h, given that
+it does not represent anything defined by the PE/COFF spec. Instead,
+use the GRUB_PE32_MSDOS_STUB_SIZE macro explicitly to reference the
+COFF header in the only place in the code where we rely on this.
+
+The remaining fields are moved into a struct grub_coff_image_header,
+which we will use later to access COFF header fields of arbitrary
+images (and which may therefore appear at different offsets)
+
 Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/loader/arm/linux.c              | 2 +-
- grub-core/loader/arm64/linux.c            | 2 +-
- grub-core/loader/i386/linux.c             | 2 +-
- grub-core/loader/i386/pc/linux.c          | 2 +-
- grub-core/loader/i386/xen.c               | 3 +--
- grub-core/loader/ia64/efi/linux.c         | 2 +-
- grub-core/loader/linux.c                  | 4 ++--
- grub-core/loader/mips/linux.c             | 2 +-
- grub-core/loader/powerpc/ieee1275/linux.c | 2 +-
- grub-core/loader/sparc64/ieee1275/linux.c | 2 +-
- include/grub/linux.h                      | 2 +-
- 11 files changed, 12 insertions(+), 13 deletions(-)
+ grub-core/kern/efi/efi.c | 5 +++--
+ include/grub/efi/pe32.h  | 5 +----
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
-index 30b366601c39..f00b538ebad0 100644
---- a/grub-core/loader/arm/linux.c
-+++ b/grub-core/loader/arm/linux.c
-@@ -422,7 +422,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-   grub_dprintf ("loader", "Loading initrd to 0x%08x\n",
- 		(grub_addr_t) initrd_start);
- 
--  if (grub_initrd_load (&initrd_ctx, argv, (void *) initrd_start))
-+  if (grub_initrd_load (&initrd_ctx, (void *) initrd_start))
-     goto fail;
- 
-   initrd_end = initrd_start + size;
-diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-index ef3e9f9444ca..aed7a200b848 100644
---- a/grub-core/loader/arm64/linux.c
-+++ b/grub-core/loader/arm64/linux.c
-@@ -266,7 +266,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-       goto fail;
-     }
- 
--  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
-+  if (grub_initrd_load (&initrd_ctx, initrd_mem))
-     goto fail;
- 
-   initrd_start = (grub_addr_t) initrd_mem;
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index c5984d4b27e9..edd6c2bb1d23 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -1107,7 +1107,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-     initrd_mem_target = get_physical_target_address (ch);
-   }
- 
--  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
-+  if (grub_initrd_load (&initrd_ctx, initrd_mem))
-     goto fail;
- 
-   grub_dprintf ("linux", "Initrd, addr=0x%x, size=0x%x\n",
-diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
-index 7b89d431051e..4adeee9ae001 100644
---- a/grub-core/loader/i386/pc/linux.c
-+++ b/grub-core/loader/i386/pc/linux.c
-@@ -462,7 +462,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-     initrd_addr = get_physical_target_address (ch);
-   }
- 
--  if (grub_initrd_load (&initrd_ctx, argv, initrd_chunk))
-+  if (grub_initrd_load (&initrd_ctx, initrd_chunk))
-     goto fail;
- 
-   lh->ramdisk_image = initrd_addr;
-diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index cd24874ca324..3b856e842709 100644
---- a/grub-core/loader/i386/xen.c
-+++ b/grub-core/loader/i386/xen.c
-@@ -809,8 +809,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-       if (err)
- 	goto fail;
- 
--      if (grub_initrd_load (&initrd_ctx, argv,
--			    get_virtual_current_address (ch)))
-+      if (grub_initrd_load (&initrd_ctx, get_virtual_current_address (ch)))
- 	goto fail;
-     }
- 
-diff --git a/grub-core/loader/ia64/efi/linux.c b/grub-core/loader/ia64/efi/linux.c
-index 41266109e03c..fb9b961f71a2 100644
---- a/grub-core/loader/ia64/efi/linux.c
-+++ b/grub-core/loader/ia64/efi/linux.c
-@@ -563,7 +563,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-   grub_dprintf ("linux", "[addr=0x%lx, size=0x%lx]\n",
- 		(grub_uint64_t) initrd_mem, initrd_size);
- 
--  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
-+  if (grub_initrd_load (&initrd_ctx, initrd_mem))
-     goto fail;
-  fail:
-   grub_initrd_close (&initrd_ctx);
-diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
-index ade9b2fef470..830360172c3d 100644
---- a/grub-core/loader/linux.c
-+++ b/grub-core/loader/linux.c
-@@ -271,7 +271,7 @@ grub_initrd_close (struct grub_linux_initrd_context *initrd_ctx)
- 
- grub_err_t
- grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
--		  char *argv[], void *target)
-+		  void *target)
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index e8a976a22f15..8bef81663853 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -302,7 +302,7 @@ grub_addr_t
+ grub_efi_modules_addr (void)
  {
-   grub_uint8_t *ptr = target;
-   int i;
-@@ -317,7 +317,7 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
- 	{
- 	  if (!grub_errno)
- 	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
--			argv[i]);
-+			initrd_ctx->components[i].file->name);
- 	  grub_initrd_close (initrd_ctx);
- 	  return grub_errno;
- 	}
-diff --git a/grub-core/loader/mips/linux.c b/grub-core/loader/mips/linux.c
-index 2f912c61ccda..7264ba2b663b 100644
---- a/grub-core/loader/mips/linux.c
-+++ b/grub-core/loader/mips/linux.c
-@@ -452,7 +452,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-     initrd_dest = get_physical_target_address (ch) | 0x80000000;
-   }
+   grub_efi_loaded_image_t *image;
+-  struct grub_pe32_header *header;
++  struct grub_coff_image_header *header;
+   struct grub_pe32_coff_header *coff_header;
+   struct grub_pe32_section_table *sections;
+   struct grub_pe32_section_table *section;
+@@ -313,7 +313,8 @@ grub_efi_modules_addr (void)
+   if (! image)
+     return 0;
  
--  if (grub_initrd_load (&initrd_ctx, argv, initrd_src))
-+  if (grub_initrd_load (&initrd_ctx, initrd_src))
-     goto fail;
+-  header = image->image_base;
++  header = (struct grub_coff_image_header *) ((char *) image->image_base
++                                             + GRUB_PE32_MSDOS_STUB_SIZE);
+   coff_header = &(header->coff_header);
+   sections
+     = (struct grub_pe32_section_table *) ((char *) coff_header
+diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+index 0ed8781f0376..a2da4b318c85 100644
+--- a/include/grub/efi/pe32.h
++++ b/include/grub/efi/pe32.h
+@@ -254,11 +254,8 @@ struct grub_pe32_section_table
  
- #ifdef GRUB_MACHINE_MIPS_QEMU_MIPS
-diff --git a/grub-core/loader/powerpc/ieee1275/linux.c b/grub-core/loader/powerpc/ieee1275/linux.c
-index 6fdd86313083..e6d071508d8d 100644
---- a/grub-core/loader/powerpc/ieee1275/linux.c
-+++ b/grub-core/loader/powerpc/ieee1275/linux.c
-@@ -349,7 +349,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+ #define GRUB_PE32_SIGNATURE_SIZE 4
  
-   grub_dprintf ("loader", "Loading initrd at 0x%x, size 0x%x\n", addr, size);
+-struct grub_pe32_header
++struct grub_coff_image_header
+ {
+-  /* This should be filled in with GRUB_PE32_MSDOS_STUB.  */
+-  grub_uint8_t msdos_stub[GRUB_PE32_MSDOS_STUB_SIZE];
+-
+   /* This is always PE\0\0.  */
+   char signature[GRUB_PE32_SIGNATURE_SIZE];
  
--  if (grub_initrd_load (&initrd_ctx, argv, (void *) addr))
-+  if (grub_initrd_load (&initrd_ctx, (void *) addr))
-     goto fail;
- 
-   initrd_addr = addr;
-diff --git a/grub-core/loader/sparc64/ieee1275/linux.c b/grub-core/loader/sparc64/ieee1275/linux.c
-index bb47ee0cc640..ac2206f3c051 100644
---- a/grub-core/loader/sparc64/ieee1275/linux.c
-+++ b/grub-core/loader/sparc64/ieee1275/linux.c
-@@ -413,7 +413,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-   grub_dprintf ("loader", "Loading initrd at vaddr 0x%lx, paddr 0x%lx, size 0x%lx\n",
- 		addr, paddr, size);
- 
--  if (grub_initrd_load (&initrd_ctx, argv, (void *) addr))
-+  if (grub_initrd_load (&initrd_ctx, (void *) addr))
-     goto fail;
- 
-   initrd_addr = addr;
-diff --git a/include/grub/linux.h b/include/grub/linux.h
-index 594a3f3079b0..a96ac20483d3 100644
---- a/include/grub/linux.h
-+++ b/include/grub/linux.h
-@@ -21,4 +21,4 @@ grub_initrd_close (struct grub_linux_initrd_context *initrd_ctx);
- 
- grub_err_t
- grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
--		  char *argv[], void *target);
-+		  void *target);
 -- 
 2.35.1
 
