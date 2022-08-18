@@ -1,47 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oOjeu-0007tm-Uy
-	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:21 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40610)
+	id 1oOjf2-00082m-HY
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:28 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40608)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oOjet-0007tW-GZ
+ id 1oOjet-0007tT-71
  for grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:20 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:51207)
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:43191)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oOjer-0002EA-UC
- for grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:19 -0400
+ id 1oOjer-0002E5-Eo
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:18 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1660845017;
+ s=mimecast20190719; t=1660845016;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=P7TCncocAYfth6Sk7t4S4j4R2HeOCw/s0E+Ocm1QywE=;
- b=WEZ1AJRSopYYvy7RqxhWLOPuBrHLqcHpw9A9TNbQwiU5w8nT4fa2Jjrulm7mOEZV9Wwk77
- TESTPWALNRjbgqktO5sAEhAkqUIhQwoDKaMK/4ahjuUyOEHOWbaZhknBlqdaUhDn6oELfZ
- esFm8gu0jwfNFwHRe2HdqOCb6V5fNwI=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=E3whtM05Jd2MI2gB2DDxmn/8FUgOkwNZzYhr/U/cOZA=;
+ b=FuVR/ev9/nqlW4SZmhztiZruNShnWE56mspcbWfkt3CfaZx4twE33lXtwePvOTz+PqquPK
+ FMjnP2V0e7HqcnLNR/Y4VCo4WF8OJjq5r9VJnCIZZbP6KQnSH94X6B1G7mGQlUqtPLNrtm
+ qbr0GhphtuZGvIyTMJOjLY8idK28oRc=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-456-QAVGpeaxOQilqQia8-jI2A-1; Thu, 18 Aug 2022 13:50:16 -0400
-X-MC-Unique: QAVGpeaxOQilqQia8-jI2A-1
+ us-mta-461-aqevlhxtOEO0G8YWJiLiiQ-1; Thu, 18 Aug 2022 13:50:15 -0400
+X-MC-Unique: aqevlhxtOEO0G8YWJiLiiQ-1
 Received: from smtp.corp.redhat.com (int-mx08.intmail.prod.int.rdu2.redhat.com
  [10.11.54.8])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id BBF1585A597;
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 6F1522932492;
  Thu, 18 Aug 2022 17:50:15 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.10.250])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 7B6F7C15BB8;
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 33028C15BB8;
  Thu, 18 Aug 2022 17:50:15 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl, pmenzel@molgen.mpg.de, javierm@redhat.com,
  development@efficientek.com, Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v4 2/5] Make all grub_efi_guid_t variables static
-Date: Thu, 18 Aug 2022 13:50:10 -0400
-Message-Id: <20220818175013.82579-3-rharwood@redhat.com>
+Subject: [PATCH v4 1/5] commands/efi/efifwsetup: Add missing grub_free()s
+Date: Thu, 18 Aug 2022 13:50:09 -0400
+Message-Id: <20220818175013.82579-2-rharwood@redhat.com>
 In-Reply-To: <20220818175013.82579-1-rharwood@redhat.com>
 References: <20220818175013.82579-1-rharwood@redhat.com>
 MIME-Version: 1.0
@@ -50,14 +50,14 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -21
-X-Spam_score: -2.2
+X-Spam_score_int: -28
+X-Spam_score: -2.9
 X-Spam_bar: --
-X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -73,95 +73,50 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 18 Aug 2022 17:50:20 -0000
 
-This is believed to result in smaller code.
+Each call of grub_efi_get_variable() needs a grub_free().
 
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- grub-core/commands/efi/efifwsetup.c  | 4 ++--
- grub-core/efiemu/i386/pc/cfgtables.c | 6 +++---
- grub-core/kern/efi/fdt.c             | 2 +-
- grub-core/loader/efi/fdt.c           | 2 +-
- grub-core/term/efi/console.c         | 2 +-
- 5 files changed, 8 insertions(+), 8 deletions(-)
+ grub-core/commands/efi/efifwsetup.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
-index b5b1f106c6..51bb2ace3b 100644
+index eaca032838..b5b1f106c6 100644
 --- a/grub-core/commands/efi/efifwsetup.c
 +++ b/grub-core/commands/efi/efifwsetup.c
-@@ -36,7 +36,7 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
-   grub_efi_uint64_t os_indications = GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI;
-   grub_err_t status;
-   grub_size_t oi_size;
--  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-+  static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+@@ -44,6 +44,8 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
+   if (old_os_indications != NULL && oi_size == sizeof (os_indications))
+     os_indications |= *old_os_indications;
  
-   grub_efi_get_variable ("OsIndications", &global, &oi_size,
- 			 (void **) &old_os_indications);
-@@ -63,7 +63,7 @@ efifwsetup_is_supported (void)
- {
++  grub_free (old_os_indications);
++
+   status = grub_efi_set_variable ("OsIndications", &global, &os_indications,
+ 				  sizeof (os_indications));
+   if (status != GRUB_ERR_NONE)
+@@ -62,17 +64,20 @@ efifwsetup_is_supported (void)
    grub_efi_uint64_t *os_indications_supported = NULL;
    grub_size_t oi_size = 0;
--  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-+  static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-   grub_boolean_t ret = 0;
+   grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  grub_boolean_t ret = 0;
  
    grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
-diff --git a/grub-core/efiemu/i386/pc/cfgtables.c b/grub-core/efiemu/i386/pc/cfgtables.c
-index e5fffb7d4a..1098f0b79f 100644
---- a/grub-core/efiemu/i386/pc/cfgtables.c
-+++ b/grub-core/efiemu/i386/pc/cfgtables.c
-@@ -29,9 +29,9 @@ grub_machine_efiemu_init_tables (void)
- {
-   void *table;
-   grub_err_t err;
--  grub_efi_guid_t smbios = GRUB_EFI_SMBIOS_TABLE_GUID;
--  grub_efi_guid_t acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
--  grub_efi_guid_t acpi = GRUB_EFI_ACPI_TABLE_GUID;
-+  static grub_efi_guid_t smbios = GRUB_EFI_SMBIOS_TABLE_GUID;
-+  static grub_efi_guid_t acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
-+  static grub_efi_guid_t acpi = GRUB_EFI_ACPI_TABLE_GUID;
+ 			 (void **) &os_indications_supported);
  
-   err = grub_efiemu_unregister_configuration_table (smbios);
-   if (err)
-diff --git a/grub-core/kern/efi/fdt.c b/grub-core/kern/efi/fdt.c
-index 30100c61c1..24f955289f 100644
---- a/grub-core/kern/efi/fdt.c
-+++ b/grub-core/kern/efi/fdt.c
-@@ -24,7 +24,7 @@ void *
- grub_efi_get_firmware_fdt (void)
- {
-   grub_efi_configuration_table_t *tables;
--  grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-+  static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-   void *firmware_fdt = NULL;
-   unsigned int i;
+   if (!os_indications_supported)
+-    return 0;
++    goto done;
  
-diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
-index c86f283d75..80d7088747 100644
---- a/grub-core/loader/efi/fdt.c
-+++ b/grub-core/loader/efi/fdt.c
-@@ -86,7 +86,7 @@ grub_err_t
- grub_fdt_install (void)
- {
-   grub_efi_boot_services_t *b;
--  grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-+  static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-   grub_efi_status_t status;
+   if (*os_indications_supported & GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI)
+-    return 1;
++    ret = 1;
  
-   b = grub_efi_system_table->boot_services;
-diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
-index a3622e4fe5..532948a8e1 100644
---- a/grub-core/term/efi/console.c
-+++ b/grub-core/term/efi/console.c
-@@ -353,7 +353,7 @@ grub_console_getkeystatus (struct grub_term_input *term)
- static grub_err_t
- grub_efi_console_input_init (struct grub_term_input *term)
- {
--  grub_efi_guid_t text_input_ex_guid =
-+  static grub_efi_guid_t text_input_ex_guid =
-     GRUB_EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID;
+-  return 0;
++ done:
++  grub_free (os_indications_supported);
++  return ret;
+ }
  
-   if (grub_efi_is_finished)
+ GRUB_MOD_INIT (efifwsetup)
 -- 
 2.35.1
 
