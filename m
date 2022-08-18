@@ -1,53 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oOjZl-0004Ls-CN
-	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 13:45:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36002)
+	id 1oOjeu-0007tm-Uy
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:21 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40610)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oOjZi-0004JA-IK
- for grub-devel@gnu.org; Thu, 18 Aug 2022 13:44:59 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:36542)
+ id 1oOjet-0007tW-GZ
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:20 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:51207)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oOjZf-0000ti-Qy
- for grub-devel@gnu.org; Thu, 18 Aug 2022 13:44:58 -0400
+ id 1oOjer-0002EA-UC
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:19 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1660844695;
+ s=mimecast20190719; t=1660845017;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=ZYhMJzjsfA0L5LNZkzgJg5imDu5gecko5Ft48AhdEOs=;
- b=FL8MtOgvF8qPyDYxc/Y4NYGuspFbUqocxW9AwbfTD/N3v8Zb3sH9HDpWhgjb/WK1VwZh4m
- nxyD2buZi34BFeWtmqSSBXCogr5cxt4jJixTYqJNhtZaEdU2Up6awrFarhavztW+Fmlt/H
- /aJ3b0MDWVFQ6SwtGj6srWZ02oYosbQ=
+ bh=P7TCncocAYfth6Sk7t4S4j4R2HeOCw/s0E+Ocm1QywE=;
+ b=WEZ1AJRSopYYvy7RqxhWLOPuBrHLqcHpw9A9TNbQwiU5w8nT4fa2Jjrulm7mOEZV9Wwk77
+ TESTPWALNRjbgqktO5sAEhAkqUIhQwoDKaMK/4ahjuUyOEHOWbaZhknBlqdaUhDn6oELfZ
+ esFm8gu0jwfNFwHRe2HdqOCb6V5fNwI=
 Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
  [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-156-y9kXgZPyMe2v3LbbDUYGdg-1; Thu, 18 Aug 2022 13:44:51 -0400
-X-MC-Unique: y9kXgZPyMe2v3LbbDUYGdg-1
-Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
- [10.11.54.9])
+ us-mta-456-QAVGpeaxOQilqQia8-jI2A-1; Thu, 18 Aug 2022 13:50:16 -0400
+X-MC-Unique: QAVGpeaxOQilqQia8-jI2A-1
+Received: from smtp.corp.redhat.com (int-mx08.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.8])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id EFAB8811E81;
- Thu, 18 Aug 2022 17:44:50 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id BBF1585A597;
+ Thu, 18 Aug 2022 17:50:15 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.10.250])
- by smtp.corp.redhat.com (Postfix) with ESMTP id B1573492CA4;
- Thu, 18 Aug 2022 17:44:50 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 7B6F7C15BB8;
+ Thu, 18 Aug 2022 17:50:15 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl, pmenzel@molgen.mpg.de, javierm@redhat.com,
  development@efficientek.com, Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v3 4/5] efi: Print an error if boot to firmware setup is not
- supported
-Date: Thu, 18 Aug 2022 13:44:36 -0400
-Message-Id: <20220818174437.82289-4-rharwood@redhat.com>
-In-Reply-To: <20220818174437.82289-1-rharwood@redhat.com>
-References: <20220818174027.25516-1-rharwood@redhat.com>
- <20220818174437.82289-1-rharwood@redhat.com>
+Subject: [PATCH v4 2/5] Make all grub_efi_guid_t variables static
+Date: Thu, 18 Aug 2022 13:50:10 -0400
+Message-Id: <20220818175013.82579-3-rharwood@redhat.com>
+In-Reply-To: <20220818175013.82579-1-rharwood@redhat.com>
+References: <20220818175013.82579-1-rharwood@redhat.com>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.85 on 10.11.54.9
+X-Scanned-By: MIMEDefang 2.85 on 10.11.54.8
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
@@ -73,66 +71,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Aug 2022 17:44:59 -0000
+X-List-Received-Date: Thu, 18 Aug 2022 17:50:20 -0000
 
-From: Javier Martinez Canillas <javierm@redhat.com>
+This is believed to result in smaller code.
 
-The "fwsetup" command is only registered if the firmware supports booting
-to the firmware setup UI. But it could be possible that the GRUB config
-already contains a "fwsetup" entry, because it was generated in a machine
-that has support for this feature.
-
-To prevent users getting an error like:
-
-    error: ../../grub-core/script/function.c:109:can't find command `fwsetup'.
-
-if it is not supported by the firmware, let's just always register the
-command but print a more accurate message if the firmware doesn't
-support this option.
-
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- grub-core/commands/efi/efifwsetup.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ grub-core/commands/efi/efifwsetup.c  | 4 ++--
+ grub-core/efiemu/i386/pc/cfgtables.c | 6 +++---
+ grub-core/kern/efi/fdt.c             | 2 +-
+ grub-core/loader/efi/fdt.c           | 2 +-
+ grub-core/term/efi/console.c         | 2 +-
+ 5 files changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
-index 51bb2ace3b..cb4b6ff18c 100644
+index b5b1f106c6..51bb2ace3b 100644
 --- a/grub-core/commands/efi/efifwsetup.c
 +++ b/grub-core/commands/efi/efifwsetup.c
-@@ -27,6 +27,8 @@
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-+static grub_efi_boolean_t efifwsetup_is_supported (void);
-+
- static grub_err_t
- grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
- 		  int argc __attribute__ ((unused)),
-@@ -38,6 +40,10 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
+@@ -36,7 +36,7 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
+   grub_efi_uint64_t os_indications = GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI;
+   grub_err_t status;
    grub_size_t oi_size;
-   static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+-  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
  
-+  if (!efifwsetup_is_supported ())
-+	  return grub_error (GRUB_ERR_INVALID_COMMAND,
-+			     N_("reboot to firmware setup is not supported by the current firmware"));
-+
    grub_efi_get_variable ("OsIndications", &global, &oi_size,
  			 (void **) &old_os_indications);
- 
-@@ -82,10 +88,8 @@ efifwsetup_is_supported (void)
- 
- GRUB_MOD_INIT (efifwsetup)
+@@ -63,7 +63,7 @@ efifwsetup_is_supported (void)
  {
--  if (efifwsetup_is_supported ())
--    cmd = grub_register_command ("fwsetup", grub_cmd_fwsetup, NULL,
--				 N_("Reboot into firmware setup menu."));
--
-+  cmd = grub_register_command ("fwsetup", grub_cmd_fwsetup, NULL,
-+                               N_("Reboot into firmware setup menu."));
- }
+   grub_efi_uint64_t *os_indications_supported = NULL;
+   grub_size_t oi_size = 0;
+-  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+   grub_boolean_t ret = 0;
  
- GRUB_MOD_FINI (efifwsetup)
+   grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
+diff --git a/grub-core/efiemu/i386/pc/cfgtables.c b/grub-core/efiemu/i386/pc/cfgtables.c
+index e5fffb7d4a..1098f0b79f 100644
+--- a/grub-core/efiemu/i386/pc/cfgtables.c
++++ b/grub-core/efiemu/i386/pc/cfgtables.c
+@@ -29,9 +29,9 @@ grub_machine_efiemu_init_tables (void)
+ {
+   void *table;
+   grub_err_t err;
+-  grub_efi_guid_t smbios = GRUB_EFI_SMBIOS_TABLE_GUID;
+-  grub_efi_guid_t acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
+-  grub_efi_guid_t acpi = GRUB_EFI_ACPI_TABLE_GUID;
++  static grub_efi_guid_t smbios = GRUB_EFI_SMBIOS_TABLE_GUID;
++  static grub_efi_guid_t acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
++  static grub_efi_guid_t acpi = GRUB_EFI_ACPI_TABLE_GUID;
+ 
+   err = grub_efiemu_unregister_configuration_table (smbios);
+   if (err)
+diff --git a/grub-core/kern/efi/fdt.c b/grub-core/kern/efi/fdt.c
+index 30100c61c1..24f955289f 100644
+--- a/grub-core/kern/efi/fdt.c
++++ b/grub-core/kern/efi/fdt.c
+@@ -24,7 +24,7 @@ void *
+ grub_efi_get_firmware_fdt (void)
+ {
+   grub_efi_configuration_table_t *tables;
+-  grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
++  static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
+   void *firmware_fdt = NULL;
+   unsigned int i;
+ 
+diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
+index c86f283d75..80d7088747 100644
+--- a/grub-core/loader/efi/fdt.c
++++ b/grub-core/loader/efi/fdt.c
+@@ -86,7 +86,7 @@ grub_err_t
+ grub_fdt_install (void)
+ {
+   grub_efi_boot_services_t *b;
+-  grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
++  static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
+   grub_efi_status_t status;
+ 
+   b = grub_efi_system_table->boot_services;
+diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
+index a3622e4fe5..532948a8e1 100644
+--- a/grub-core/term/efi/console.c
++++ b/grub-core/term/efi/console.c
+@@ -353,7 +353,7 @@ grub_console_getkeystatus (struct grub_term_input *term)
+ static grub_err_t
+ grub_efi_console_input_init (struct grub_term_input *term)
+ {
+-  grub_efi_guid_t text_input_ex_guid =
++  static grub_efi_guid_t text_input_ex_guid =
+     GRUB_EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID;
+ 
+   if (grub_efi_is_finished)
 -- 
 2.35.1
 
