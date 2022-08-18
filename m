@@ -1,31 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oOgu1-0004z6-AY
-	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39290)
+	id 1oOgu2-00052g-37
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:46 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39296)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgtu-0004py-0F
- for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:38 -0400
-Received: from dfw.source.kernel.org ([139.178.84.217]:49432)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgu0-0004vm-Ii
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:44 -0400
+Received: from ams.source.kernel.org ([145.40.68.75]:58040)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgtr-0001IH-2W
- for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:37 -0400
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgtu-0001K8-23
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:42 -0400
 Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 9B76A6114F;
+ by ams.source.kernel.org (Postfix) with ESMTPS id 33CD5B821C8;
+ Thu, 18 Aug 2022 14:53:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D532EC433C1;
  Thu, 18 Aug 2022 14:53:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B275C433B5;
- Thu, 18 Aug 2022 14:53:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1660834412;
- bh=J6A6dWdEir0BbOuEt8vCg3aRhfPyn7L5Yj1djqNZlsA=;
+ s=k20201202; t=1660834414;
+ bh=a+eFr/WWVWSZD8tqmOLBJll8Nv1OKzhzVxe2gHJjaUY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=R8ezd6k6mFNhdjkthYu7KcrM2lSx94T/jAXdrZ0kn8Kp2vAP7yzIKV5qMgNVrKlyQ
- TFIsknBwc78qrBtxXiE3WN/ruO/eo4G6AdtqzhSYVTaDfTHv5oNpekkFR7S2I+DA8/
- j6K/jLJOELng6yfp5umlqIaT7aHDDcVPUO+eelwe8pUKwyErG4TS/pda1jvWtegPOb
- rNMTbksyZW3VPa/1ZWpIo8L1JxN9mD1AUiAL+SLDlE9GzGvUH+YHjwZAMi7ju2FbHW
- BbWl0ivay08rpmKVdhPekw9gNwrrEYK9z2wPiX2cmnD/f2u2tAKD+vMChJe54h1jTl
- u9Xh2+AwedyEA==
+ b=erPH73DtnjfTCRgvwz0eaOE7IGcKM766bE/5HuKLJvgHJgJScBAcYp/5iVBjpJRhC
+ r5eSAbfvqdvO6nqQx+X+D3J6+wl5u02DIOGS1/drY46PaUJIPAbZWYFVYS1/M68gV6
+ kjO8ZT/+DaeIaOEald2alxyD/0slT8M9RIyMmpChXXt8zpteNVu9/k/O+Ux1FjRozV
+ rpdz5FYf6LPCHTDTF6kk6LP18A0lKT0O86wS/Wfh5zR+bgfIONnhS7NHok78zeQ6R7
+ gtbyrycKO0gj81xCFezeO6Ly4Hw2+rl3kN33osIXqqhcO0R3Wfsj9Y/1wO15SAQrtU
+ cvRxdCkjJvgjg==
 From: Ard Biesheuvel <ardb@kernel.org>
 To: grub-devel@gnu.org
 Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
@@ -35,30 +35,30 @@ Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
  Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
  dann frazier <dann.frazier@canonical.com>,
  Julian Andres Klode <julian.klode@canonical.com>
-Subject: [PATCH v3 4/8] linux/arm: unify ARM/arm64 vs Xen PE/COFF header
- handling
-Date: Thu, 18 Aug 2022 16:51:31 +0200
-Message-Id: <20220818145135.2208251-5-ardb@kernel.org>
+Subject: [PATCH v3 5/8] linux/arm: account for COFF headers appearing at
+ unexpected offsets
+Date: Thu, 18 Aug 2022 16:51:32 +0200
+Message-Id: <20220818145135.2208251-6-ardb@kernel.org>
 X-Mailer: git-send-email 2.35.1
 In-Reply-To: <20220818145135.2208251-1-ardb@kernel.org>
 References: <20220818145135.2208251-1-ardb@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6213; i=ardb@kernel.org;
- h=from:subject; bh=J6A6dWdEir0BbOuEt8vCg3aRhfPyn7L5Yj1djqNZlsA=;
- b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBi/lHsoTrcSD5ck8E6gpLDjyV5xGj4YdLIU0Fu32o3
- QlY1JCiJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYv5R7AAKCRDDTyI5ktmPJHJDC/
- 42+oM2MwrSjuI6RLXK2fDBLXgCRblmKStw8FL77daaMt5t5zf8VaBDIdmEnZ5N+MlhDcIV1eHiahC3
- YVjuTMXXSwZkOoAQwu/mIv8BkS6tXxs13SVr4J19ndmYjq1CctL45EtujKmUWKNmrSp7fMwwqwOXn5
- 5L2YH6GcUNHXmlmtp23KfcYK1Badu6U0o/NUCDtAK3jq635o5hpkalZxkUqOOfWqrbGLjc6VskoeEJ
- bunGaDEX7FvDr61dVRI550ZwaTJgMJuwmqjbyLeRJvUCzt4EmKvDYTojeKlVWNIJBw9g+Esx84TGJK
- zBgoLCiHju7hUlnHdo+82UZxEcLZ8rmBy9e3hFCHjLQQNT4z0uEJdmwjztA6LK8jeUOgVfLB/q18OO
- peO7WY7IJoFu+UXKdI+tZbE2nUgozCW7B6hRjyFcWpO9MGfjxz0M4XdbDtN5KbtwSblrRbYcplO66y
- 39ySaJd8syd4rrU4jO73NHA3YFSci+jz15tkDC8IF/iUY=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1728; i=ardb@kernel.org;
+ h=from:subject; bh=a+eFr/WWVWSZD8tqmOLBJll8Nv1OKzhzVxe2gHJjaUY=;
+ b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBi/lHufuSyB/c1hJQvT4WLgOeT3CQgUVdcUMdP0I4U
+ 6vQwkCWJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYv5R7gAKCRDDTyI5ktmPJJqRDA
+ C7xMGYsZRFS39mlF1KVNgTynJ1r00rfR1G5cLY2UFqbcbPGGgxxeoy2NFGJWm0uOo2moEf9HkvP5N0
+ aiMrY+xv17l3QNXFNIsh5zxL5ULTNqWXnnz327tHM39TgguGaHVc33ELXQu70/X1yWxC8FYL+zRo5I
+ hsbMUsB10ip7jGdxVduv9k3xpZlUMyqxI7isOSslRiEBFJdXLG9BJP3gVcuBHjL+gb+DQcCOzZ1uNk
+ 1ZoKrAzoIk4rhavV3IW/JXwP6SYkxZt2UYe79bdy4RrtctIkxC2+BEgw0A9l2DyqmLnPTyYy8SUqs9
+ oTMjZXH8k3wMk+gU59E6b/t/xZnseQ1VOh1KfGD84s2mZuFvg+ofoynNSHY4/hQ+6N3emZeeWy8YgK
+ 6gHwPUtt5DOpqcvvKOHiExLVAXdXImBzkJcqMB+4g45fWEzimpojEWac44fW9w25I0InG7yoDuKE3F
+ Bq+K6Rpvwm4DPpHApKVbeEXeI95+e5SHJqvPufcELjk2M=
 X-Developer-Key: i=ardb@kernel.org; a=openpgp;
  fpr=F43D03328115A198C90016883D200E9CA6329909
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
- helo=dfw.source.kernel.org
+Received-SPF: pass client-ip=145.40.68.75; envelope-from=ardb@kernel.org;
+ helo=ams.source.kernel.org
 X-Spam_score_int: -71
 X-Spam_score: -7.2
 X-Spam_bar: -------
@@ -78,176 +78,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Aug 2022 14:53:38 -0000
+X-List-Received-Date: Thu, 18 Aug 2022 14:53:44 -0000
 
-Xen has its own version of the image header, to account for the
-additional PE/COFF header fields. Since we are adding references to
-those in the shared EFI loader code, update the common definitions
-and drop the Xen specific one which no longer has a purpose.
+The way we load the Linux and PE/COFF image headers depends on a fixed
+placement of the COFF header at offset 0x40 into the file. This is a
+reasonable default, given that this is where Linux emits it today.
+However, in order to comply with the PE/COFF spec, which allows this
+header to appear anywhere in the file, let's ensure that we read the
+header from where it actually appears in the file if it is not located
+at offset 0x40.
 
 Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 ---
- grub-core/loader/arm64/linux.c    | 12 +++++-----
- grub-core/loader/arm64/xen_boot.c | 23 ++++----------------
- include/grub/arm/linux.h          |  6 +++++
- include/grub/arm64/linux.h        |  4 ++++
- include/grub/efi/efi.h            |  4 +++-
- 5 files changed, 24 insertions(+), 25 deletions(-)
+ grub-core/loader/arm64/linux.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-index b5b559c236e0..7c0f17cf933d 100644
+index 7c0f17cf933d..56ba8d0a6ea3 100644
 --- a/grub-core/loader/arm64/linux.c
 +++ b/grub-core/loader/arm64/linux.c
-@@ -49,8 +49,13 @@ static grub_addr_t initrd_start;
- static grub_addr_t initrd_end;
+@@ -63,6 +63,21 @@ grub_arch_efi_linux_load_image_header (grub_file_t file,
+   grub_dprintf ("linux", "UEFI stub kernel:\n");
+   grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
  
- grub_err_t
--grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
-+grub_arch_efi_linux_load_image_header (grub_file_t file,
-+                                      struct linux_arch_kernel_header * lh)
- {
-+  grub_file_seek (file, 0);
-+  if (grub_file_read (file, lh, sizeof (*lh)) < (long) sizeof (*lh))
-+    return grub_error(GRUB_ERR_FILE_READ_ERROR, "failed to read Linux image header");
++  /*
++   * The PE/COFF spec permits the COFF header to appear anywhere in the file, so
++   * we need to double check whether it was where we expected it, and if not, we
++   * must load it from the correct offset into the coff_image_header field of
++   * struct linux_arch_kernel_header.
++   */
++  if ((grub_uint8_t *) lh + lh->hdr_offset != (grub_uint8_t *) &lh->coff_image_header)
++    {
++      grub_file_seek (file, lh->hdr_offset);
 +
-   if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
-     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		       N_("plain image kernel not supported - rebuild with CONFIG_(U)EFI_STUB enabled"));
-@@ -301,10 +306,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 
-   kernel_size = grub_file_size (file);
- 
--  if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
--    return grub_errno;
--
--  if (grub_arch_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
-+  if (grub_arch_efi_linux_load_image_header (file, &lh) != GRUB_ERR_NONE)
-     goto fail;
- 
-   grub_loader_unset();
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index 22cc25eccd9d..e5895ee78218 100644
---- a/grub-core/loader/arm64/xen_boot.c
-+++ b/grub-core/loader/arm64/xen_boot.c
-@@ -31,7 +31,6 @@
- #include <grub/efi/efi.h>
- #include <grub/efi/fdtload.h>
- #include <grub/efi/memory.h>
--#include <grub/efi/pe32.h>	/* required by struct xen_hypervisor_header */
- #include <grub/i18n.h>
- #include <grub/lib/cmdline.h>
- 
-@@ -65,18 +64,6 @@ enum module_type
- };
- typedef enum module_type module_type_t;
- 
--struct xen_hypervisor_header
--{
--  struct linux_arm64_kernel_header efi_head;
--
--  /* This is always PE\0\0.  */
--  grub_uint8_t signature[GRUB_PE32_SIGNATURE_SIZE];
--  /* The COFF file header.  */
--  struct grub_pe32_coff_header coff_header;
--  /* The Optional header.  */
--  struct grub_pe64_optional_header optional_header;
--};
--
- struct xen_boot_binary
- {
-   struct xen_boot_binary *next;
-@@ -452,7 +439,7 @@ static grub_err_t
- grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
- 			 int argc, char *argv[])
- {
--  struct xen_hypervisor_header sh;
-+  struct linux_arm64_kernel_header lh;
-   grub_file_t file = NULL;
- 
-   grub_dl_ref (my_mod);
-@@ -467,10 +454,7 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
-   if (!file)
-     goto fail;
- 
--  if (grub_file_read (file, &sh, sizeof (sh)) != (long) sizeof (sh))
--    goto fail;
--  if (grub_arch_efi_linux_check_image
--      ((struct linux_arch_kernel_header *) &sh) != GRUB_ERR_NONE)
-+  if (grub_arch_efi_linux_load_image_header (file, &lh) != GRUB_ERR_NONE)
-     goto fail;
-   grub_file_seek (file, 0);
- 
-@@ -484,7 +468,8 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
-     return grub_errno;
- 
-   xen_hypervisor->is_hypervisor = 1;
--  xen_hypervisor->align = (grub_size_t) sh.optional_header.section_alignment;
-+  xen_hypervisor->align
-+    = (grub_size_t) lh.coff_image_header.optional_header.section_alignment;
- 
-   xen_boot_binary_load (xen_hypervisor, file, argc, argv);
-   if (grub_errno == GRUB_ERR_NONE)
-diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-index bfab334dd87f..f2a2c0379795 100644
---- a/include/grub/arm/linux.h
-+++ b/include/grub/arm/linux.h
-@@ -22,6 +22,8 @@
- 
- #include "system.h"
- 
-+#include <grub/efi/pe32.h>
++      if (grub_file_read (file, &lh->coff_image_header, sizeof(struct grub_coff_image_header))
++         != sizeof(struct grub_coff_image_header))
++       return grub_error(GRUB_ERR_FILE_READ_ERROR, "failed to read COFF image header");
++    }
 +
- #define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
+   return GRUB_ERR_NONE;
+ }
  
- struct linux_arm_kernel_header {
-@@ -32,6 +34,10 @@ struct linux_arm_kernel_header {
-   grub_uint32_t end;   /* _edata */
-   grub_uint32_t reserved2[3];
-   grub_uint32_t hdr_offset;
-+
-+#if defined GRUB_MACHINE_EFI
-+  struct grub_coff_image_header coff_image_header;
-+#endif
- };
- 
- #if defined(__arm__)
-diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-index 96f1494e05a2..e00bbcfa2ff2 100644
---- a/include/grub/arm64/linux.h
-+++ b/include/grub/arm64/linux.h
-@@ -21,6 +21,8 @@
- 
- #include <grub/types.h>
- 
-+#include <grub/efi/pe32.h>
-+
- #define GRUB_LINUX_ARM64_MAGIC_SIGNATURE 0x644d5241 /* 'ARM\x64' */
- 
- /* From linux/Documentation/arm64/booting.txt */
-@@ -36,6 +38,8 @@ struct linux_arm64_kernel_header
-   grub_uint64_t res4;		/* reserved */
-   grub_uint32_t magic;		/* Magic number, little endian, "ARM\x64" */
-   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
-+
-+  struct grub_coff_image_header coff_image_header;
- };
- 
- #if defined(__aarch64__)
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index eb2dfdfce9f8..e61272de5330 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -102,7 +102,9 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
- void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
- grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
- #include <grub/cpu/linux.h>
--grub_err_t grub_arch_efi_linux_check_image(struct linux_arch_kernel_header *lh);
-+#include <grub/file.h>
-+grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
-+                                                struct linux_arch_kernel_header *lh);
- grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-                                            char *args);
- #endif
 -- 
 2.35.1
 
