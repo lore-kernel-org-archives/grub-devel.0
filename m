@@ -1,31 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oObKc-0006W8-MR
+	id 1oObKc-0006X4-V1
 	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 04:56:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50202)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49900)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oObJw-0006FF-Lo
- for grub-devel@gnu.org; Thu, 18 Aug 2022 04:56:11 -0400
-Received: from ams.source.kernel.org ([145.40.68.75]:35392)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oObK3-0006Im-TR
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 04:56:16 -0400
+Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1]:50966)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oObJp-00018W-Uo
- for grub-devel@gnu.org; Thu, 18 Aug 2022 04:56:07 -0400
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oObJy-0001NK-0Q
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 04:56:12 -0400
 Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by ams.source.kernel.org (Postfix) with ESMTPS id 8559BB8212C;
- Thu, 18 Aug 2022 08:55:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151D9C433C1;
- Thu, 18 Aug 2022 08:55:44 +0000 (UTC)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id 253ED6130D;
+ Thu, 18 Aug 2022 08:56:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AE8FC43140;
+ Thu, 18 Aug 2022 08:56:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1660812947;
- bh=Ng5VHilNrFpPcQUAtJKXBrjz3/vRDGr2J8pIR0GUI5U=;
- h=From:To:Cc:Subject:Date:From;
- b=FwC8WQ8vOcW7c51GmWA+bjopA9xnwgCd70fLXBXEHg6V1CtQDxqhbHy+/h4f3dgcC
- 8QfLFHCD5SWbiYzuckM9kQ1jBHUA8oWZG+X/D7qAkBmZiqwkJeZBytqnE7EHdbQV6D
- CQtyq3e8LKKP9KPKoKNjKL0uIlonFWfbeffSDRykScjngqvnfbhmtOMDaf/07Q+oEn
- /qz+wykJ64joyL+cFUl7kHtYZJ+e7+QYaMXuXZyNnWZpAptuaBWUhHTVSnlzZSyitX
- rP5XDyPeB94a1x1i4iD6hPeUZop/13ihWGRxPj5uQIpDsezPJhBSvkWhjqwSoD4ADG
- zmzVmZU6/0yow==
+ s=k20201202; t=1660812968;
+ bh=E4aJPGS29hqrXtOm2Rk8yZNBA1ShxPq6XnAQv0Yzdgo=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=pGjOnN8PI/DBiZRpR0DFQSN3Tc6TFo8n7RiLBcsksYTKIlDsSKQHdq9mQweHetldU
+ BgPYEOdv5Y8gidQS/J+Yq0K/XLdh0LR6mOLrB0dLy4rMl/jugvGiVJtmI26+6VLVDg
+ m8wH7YNeBosKbcfwwIfhioeVHLpQKUQpyTsvg1Oj6p0I6zpNZf4Dw68WqCOwZE+Moy
+ WqbGDyFFkWYnzOtPyxIFtN8KFNxiinytVXOEdiRujeNoaCVVGb3Jy164SaKZ8v7WIB
+ U0uB7s/yEosGWYivVrOBWMfq3fbzGSgZ0q2RETPFGY8ab9NshbbacVPRximJzxFpMk
+ S7qZsjNmMwcyQ==
 From: Ard Biesheuvel <ardb@kernel.org>
 To: grub-devel@nongnu.org
 Cc: linux-efi@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>,
@@ -35,27 +35,30 @@ Cc: linux-efi@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>,
  Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
  dann frazier <dann.frazier@canonical.com>,
  Julian Andres Klode <julian.klode@canonical.com>
-Subject: [PATCH resend 0/9] linux: implement LoadFile2 initrd loading
-Date: Thu, 18 Aug 2022 10:55:30 +0200
-Message-Id: <20220818085540.2075028-1-ardb@kernel.org>
+Subject: [PATCH resend 8/9] efi: implement LoadFile2 initrd loading protocol
+ for Linux
+Date: Thu, 18 Aug 2022 10:55:38 +0200
+Message-Id: <20220818085540.2075028-9-ardb@kernel.org>
 X-Mailer: git-send-email 2.35.1
+In-Reply-To: <20220818085540.2075028-1-ardb@kernel.org>
+References: <20220818085540.2075028-1-ardb@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4434; i=ardb@kernel.org;
- h=from:subject; bh=Ng5VHilNrFpPcQUAtJKXBrjz3/vRDGr2J8pIR0GUI5U=;
- b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBi/f527GRv0Iido393xsjjOo4NXUf5hs0OPb5DVY1l
- VbGKiN6JAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYv3+dgAKCRDDTyI5ktmPJCCoC/
- 9MYTrb9pcb6mMaFJU/+MAxhlMXC0TYF1iq4hQejNmk1VjesVTA3FQ3L8JIshgv5s/9RlXuWTLkGc+C
- 7lIDPdyI74jsbhkbdA2PX9hLIybJ+92xtLcAYSRgVvfsZlPSHS3ibB828JsolY1dqEjcmKxS1QjjtV
- EK7BuWztXpWjPGVlImsLAx50BAPt8ZSiL1Hs/dIDYx3ivniIP4G1dvOqdUd47iL28XdOw5kuDaj/DB
- 7OJjebV9roA8spjNK55NqPHFsNr0uWtIW2r/1WXYGzbiW1RaHwAn3B/pwJZTgAkUHLUmyx2fuixhFd
- k//G6gQfHanJOirwYxMHtORQD3HMIMIhcnIAZoJs2LUEpG6QtZYcIRr7KIqeQHHaAKbwVjIwZhtMTL
- fYbQAOwCwY3dQq/sZr7n2ce/r1/cvFvTNZU5OF/rVM5QmydVoozDVn2h5jXIXxdYeopE7jo5nBGMzb
- 8x2G4b7WxizCtwxf00Dq8HryhqnzgMZfsChO4yYqmXpJ8=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7202; i=ardb@kernel.org;
+ h=from:subject; bh=E4aJPGS29hqrXtOm2Rk8yZNBA1ShxPq6XnAQv0Yzdgo=;
+ b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBi/f6Hzl0gppHvBOfmhXqtA5gFYm+ewwTuCZwrrFvz
+ zuPY55SJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYv3+hwAKCRDDTyI5ktmPJHIRC/
+ 0Zdod2xED5yDq3AmetnuExsEacDpDuIlX1tgQoJjIVUehQeCMopwYHl5SgopAk7ep2u9iAqpSGPQOb
+ D04IQOEPe5FQdkt1XpvwS4Vu0fkc5HW4GgMWfW5irXSoBlD7tDhpZKYwFLDhwKQJGQzmnX8d8i3Wct
+ 1pS+xMIV82alG0c9Xwtz6KOjcwyHtDEk8B92c6AWh2W9xVdDq1MGMcNyxf0pEZvq1DHTB4ZN5dQfAT
+ swhv7Nc4zf5ky2e0EChG50WW05u+HnbUouC0ES2R623u5173YWIjZZ9eq+zsuFDF6x71JdpXzmb6Og
+ K+5ti/HaVwa32eF5i1b4JsHA62NTmgj18BDRas3939yUCCYnmxdGLCZ2HIHoZOWMa/jxn1s9tsRI9W
+ k2AOMLAMwioKTOocL5bREv+OCFw0b9lP81NHQVKdFBjrJNE7qFmjzn6KBNXqzRb4rKl4dp/srwnX5v
+ HsY155z4pgqNrYpR5OS0t1qTJLpo6wH6TpsAfNMca/9uA=
 X-Developer-Key: i=ardb@kernel.org; a=openpgp;
  fpr=F43D03328115A198C90016883D200E9CA6329909
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=145.40.68.75; envelope-from=ardb@kernel.org;
- helo=ams.source.kernel.org
+Received-SPF: pass client-ip=2604:1380:4641:c500::1;
+ envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
 X-Spam_score_int: -71
 X-Spam_score: -7.2
 X-Spam_bar: -------
@@ -75,97 +78,208 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Aug 2022 08:56:13 -0000
+X-List-Received-Date: Thu, 18 Aug 2022 08:56:26 -0000
 
-This implements the LoadFile2 initrd loading protocol, which is
-essentially a callback interface into the bootloader to load the initrd
-data into a caller provided buffer. This means the bootloader no longer
-has to contain any policy regarding where to load the initrd (which
-differs between architectures and kernel versions) and no longer has to
-manipulate arch specific data structures such as DT or struct bootparams
-to inform the OS where the initrd resides in memory. This is especially
-relevant for the upcoming LoongArch support, which does not use either
-DT or struct bootparams, and would have to rely on the initrd= command
-line interface, which is deprecated and of limited utility [0].
+Recent Linux kernels will invoke the LoadFile2 protocol installed on
+a well-known vendor media path to load the initrd if it is exposed by
+the firmware. Using this method is preferred for two reasons:
+- the Linux kernel is in charge of allocating the memory, and so it can
+  implement any placement policy it wants (given that these tend to
+  change between kernel versions),
+- it is no longer necessary to modify the device tree provided by the
+  firmware.
 
-Sample output from booting a recent Linux/arm64 kernel:
+So let's install this protocol when handling the 'initrd' command if
+such a recent kernel was detected (based on the PE/COFF image version),
+and defer loading the initrd contents until the point where the kernel
+invokes the LoadFile2 protocol.
 
-  grub> insmod part_msdos
-  grub> linux (hd0,msdos1)/Image
-  grub> initrd (hd0,msdos1)/initrd.img
-  grub> boot
-  EFI stub: Booting Linux Kernel...
-  EFI stub: EFI_RNG_PROTOCOL unavailable, KASLR will be disabled
-  EFI stub: Generating empty DTB
-  EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
-  EFI stub: Exiting boot services and installing virtual address map...
-  [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+---
+ grub-core/loader/arm64/linux.c | 129 +++++++++++++++++++-
+ 1 file changed, 128 insertions(+), 1 deletion(-)
 
-This is mostly a resend of my original v2 [1], although I did
-cherry-pick Nikita's version of the first patch, which incorporates
-Heinrich's suggestion to simply drop the argv[] argument from
-grub_initrd_load(). I also included the patch I sent out the other day
-to remove the pointless header magic number check, and included a fix
-for the PXE boot issue reported by dann [2].
-
-[0] The initrd= command line loader can only access files that reside on
-the same volume as the loaded image, which means GRUB would have to
-present this volume abstraction in order to serve the initrd file.
-Another reason why this method is problematic is generic EFI zboot,
-which is being added to Linux, and which calls loadimage on another,
-embedded PE/COFF image which would also need to expose this volume
-abstraction.
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2020-10/msg00124.html
-[2] https://lists.gnu.org/archive/html/grub-devel/2022-04/msg00055.html
-
-Cc: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Nikita Ermakov <arei@altlinux.org>
-Cc: Atish Patra <atishp@atishpatra.org>
-Cc: Huacai Chen <chenhuacai@loongson.cn>
-Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: dann frazier <dann.frazier@canonical.com>
-Cc: Julian Andres Klode <julian.klode@canonical.com>
-
-Ard Biesheuvel (8):
-  efi: move MS-DOS stub out of generic PE header definition
-  arm64/linux: Remove magic number header field check
-  linux/arm: unify ARM/arm64 vs Xen PE/COFF header handling
-  linux/arm: account for COFF headers appearing at unexpected offsets
-  efi: add definition of LoadFile2 protocol
-  efi/efinet: Don't close connections at fini_hw() time
-  efi: implement LoadFile2 initrd loading protocol for Linux
-  linux: ignore FDT unless we need to modify it
-
-Nikita Ermakov (1):
-  loader: drop argv[] argument in grub_initrd_load()
-
- grub-core/commands/efi/lsefi.c            |   1 +
- grub-core/kern/efi/efi.c                  |   5 +-
- grub-core/loader/arm/linux.c              |   2 +-
- grub-core/loader/arm64/linux.c            | 181 +++++++++++++++++---
- grub-core/loader/arm64/xen_boot.c         |  23 +--
- grub-core/loader/efi/fdt.c                |   7 +-
- grub-core/loader/i386/linux.c             |   2 +-
- grub-core/loader/i386/pc/linux.c          |   2 +-
- grub-core/loader/i386/xen.c               |   3 +-
- grub-core/loader/ia64/efi/linux.c         |   2 +-
- grub-core/loader/linux.c                  |   4 +-
- grub-core/loader/mips/linux.c             |   2 +-
- grub-core/loader/powerpc/ieee1275/linux.c |   2 +-
- grub-core/loader/sparc64/ieee1275/linux.c |   2 +-
- grub-core/net/drivers/efi/efinet.c        |  10 +-
- grub-core/net/net.c                       |   2 +-
- include/grub/arm/linux.h                  |   7 +-
- include/grub/arm64/linux.h                |   5 +-
- include/grub/efi/api.h                    |  15 ++
- include/grub/efi/efi.h                    |   4 +-
- include/grub/efi/pe32.h                   |   5 +-
- include/grub/linux.h                      |   2 +-
- include/grub/net.h                        |   3 +-
- 23 files changed, 226 insertions(+), 65 deletions(-)
-
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index 56ba8d0a6ea3..82c7558b4c4c 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -48,6 +48,48 @@ static grub_uint32_t cmdline_size;
+ static grub_addr_t initrd_start;
+ static grub_addr_t initrd_end;
+ 
++static grub_efi_guid_t load_file2_guid = GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID;
++static grub_efi_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
++static struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
++static grub_efi_handle_t initrd_lf2_handle;
++static int initrd_use_loadfile2;
++
++struct initrd_media_device_path {
++  grub_efi_vendor_media_device_path_t  vendor;
++  grub_efi_device_path_t               end;
++} GRUB_PACKED;
++
++#define LINUX_EFI_INITRD_MEDIA_GUID  \
++  { 0x5568e427, 0x68fc, 0x4f3d, \
++    { 0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68 } \
++  }
++
++static struct initrd_media_device_path initrd_lf2_device_path = {
++  {
++    {
++      GRUB_EFI_MEDIA_DEVICE_PATH_TYPE,
++      GRUB_EFI_VENDOR_MEDIA_DEVICE_PATH_SUBTYPE,
++      sizeof(grub_efi_vendor_media_device_path_t),
++    },
++    LINUX_EFI_INITRD_MEDIA_GUID
++  }, {
++    GRUB_EFI_END_DEVICE_PATH_TYPE,
++    GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE,
++    sizeof(grub_efi_device_path_t)
++  }
++};
++
++static grub_efi_status_t
++grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
++                           grub_efi_device_path_t *device_path,
++                           grub_efi_boolean_t boot_policy,
++                           grub_efi_uintn_t *buffer_size,
++                           void *buffer);
++
++static grub_efi_load_file2_t initrd_lf2 = {
++  grub_efi_initrd_load_file2
++};
++
+ grub_err_t
+ grub_arch_efi_linux_load_image_header (grub_file_t file,
+                                       struct linux_arch_kernel_header * lh)
+@@ -78,6 +120,18 @@ grub_arch_efi_linux_load_image_header (grub_file_t file,
+        return grub_error(GRUB_ERR_FILE_READ_ERROR, "failed to read COFF image header");
+     }
+ 
++  /*
++   * Linux kernels built for any architecture are guaranteed to support the
++   * LoadFile2 based initrd loading protocol if the image version is >= 1.
++   */
++  if (lh->coff_image_header.optional_header.major_image_version >= 1)
++    initrd_use_loadfile2 = 1;
++   else
++    initrd_use_loadfile2 = 0;
++
++  grub_dprintf ("linux", "LoadFile2 initrd loading %sabled\n",
++                initrd_use_loadfile2 ? "en" : "dis");
++
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -197,6 +251,8 @@ grub_linux_boot (void)
+ static grub_err_t
+ grub_linux_unload (void)
+ {
++  grub_efi_boot_services_t *b;
++
+   grub_dl_unref (my_mod);
+   loaded = 0;
+   if (initrd_start)
+@@ -208,6 +264,19 @@ grub_linux_unload (void)
+     grub_efi_free_pages ((grub_addr_t) kernel_addr,
+ 			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
+   grub_fdt_unload ();
++
++  if (initrd_lf2_handle)
++    {
++      b = grub_efi_system_table->boot_services;
++      b->uninstall_multiple_protocol_interfaces (initrd_lf2_handle,
++                                                 &load_file2_guid,
++                                                 &initrd_lf2,
++                                                 &device_path_guid,
++                                                 &initrd_lf2_device_path,
++                                                 NULL);
++      initrd_lf2_handle = NULL;
++      initrd_use_loadfile2 = 0;
++    }
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -247,13 +316,50 @@ allocate_initrd_mem (int initrd_pages)
+ 				       GRUB_EFI_LOADER_DATA);
+ }
+ 
++static grub_efi_status_t
++grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
++                          grub_efi_device_path_t *device_path,
++                          grub_efi_boolean_t boot_policy,
++                          grub_efi_uintn_t *buffer_size,
++                          void *buffer)
++{
++  grub_efi_status_t status = GRUB_EFI_SUCCESS;
++  grub_efi_uintn_t initrd_size;
++
++  if (!this || this != &initrd_lf2 || !buffer_size)
++    return GRUB_EFI_INVALID_PARAMETER;
++
++  if (device_path->type != GRUB_EFI_END_DEVICE_PATH_TYPE ||
++      device_path->subtype != GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE)
++    return GRUB_EFI_NOT_FOUND;
++
++  if (boot_policy)
++    return GRUB_EFI_UNSUPPORTED;
++
++  initrd_size = grub_get_initrd_size (&initrd_ctx);
++  if (!buffer || *buffer_size < initrd_size)
++    {
++      *buffer_size = initrd_size;
++      return GRUB_EFI_BUFFER_TOO_SMALL;
++    }
++
++  grub_dprintf ("linux", "Providing initrd via LOAD_FILE2_PROTOCOL\n");
++
++  if (grub_initrd_load (&initrd_ctx, buffer))
++    status = GRUB_EFI_LOAD_ERROR;
++
++  grub_initrd_close (&initrd_ctx);
++  return status;
++}
++
+ static grub_err_t
+ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+ 		 int argc, char *argv[])
+ {
+-  struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
+   int initrd_size, initrd_pages;
+   void *initrd_mem = NULL;
++  grub_efi_boot_services_t *b;
++  grub_efi_status_t status;
+ 
+   if (argc == 0)
+     {
+@@ -271,6 +377,27 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+   if (grub_initrd_init (argc, argv, &initrd_ctx))
+     goto fail;
+ 
++  if (initrd_use_loadfile2)
++    {
++      if (!initrd_lf2_handle)
++        {
++          b = grub_efi_system_table->boot_services;
++          status = b->install_multiple_protocol_interfaces (&initrd_lf2_handle,
++                                                            &load_file2_guid,
++                                                            &initrd_lf2,
++                                                            &device_path_guid,
++                                                            &initrd_lf2_device_path,
++                                                            NULL);
++          if (status == GRUB_EFI_OUT_OF_RESOURCES)
++            {
++              grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
++              return grub_errno;
++            }
++        }
++      grub_dprintf ("linux", "Using LoadFile2 initrd loading protocol\n");
++      return GRUB_ERR_NONE;
++    }
++
+   initrd_size = grub_get_initrd_size (&initrd_ctx);
+   grub_dprintf ("linux", "Loading initrd\n");
+ 
 -- 
 2.35.1
 
