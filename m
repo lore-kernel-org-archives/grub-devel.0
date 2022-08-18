@@ -1,76 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oORnE-0005jA-2D
-	for mharc-grub-devel@gnu.org; Wed, 17 Aug 2022 18:45:44 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43488)
+	id 1oObKa-0006Ob-7k
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 04:56:48 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50208)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oORnC-0005ir-Ak
- for grub-devel@gnu.org; Wed, 17 Aug 2022 18:45:42 -0400
-Received: from mail-qt1-x82b.google.com ([2607:f8b0:4864:20::82b]:40598)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oORnA-0000be-00
- for grub-devel@gnu.org; Wed, 17 Aug 2022 18:45:41 -0400
-Received: by mail-qt1-x82b.google.com with SMTP id w28so11491234qtc.7
- for <grub-devel@gnu.org>; Wed, 17 Aug 2022 15:45:39 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=E3PruQs+ZfSjdZJGtS0baFUI71/svyq6HWPbp05Pefc=;
- b=nzlhYJ8Kd+gwG5H7ia3GeqrpYKeP9O8nBPfPh1QKwnJoNGl2/u5pGH4VdoE/ee5rVm
- eOS4lzE9AmFs1a3tVXPWjoWQ6n5ke4K9RUecw897spwvCHFbcyMmb3rGKrT0mlgI7ZKK
- clUtUA5/5uXw5rN2iX6eW6wiYYwxsZfiWJATyO/JpeyHQPZtacx6qTP5RtP+9xAe4JjQ
- ipe6ADUMq+ppWIr0nDLbPsaSGc6XCQ0G3CCN6COoSxwRgPMO4jZkMwsep8UB+AtJQpdg
- M1a9nOKzoGIbbvjBIbHJhe0JfRCzOxfVG/RfWDVS9JmHc5plS+JO/2E7bwTZLviADNT+
- 3sBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc;
- bh=E3PruQs+ZfSjdZJGtS0baFUI71/svyq6HWPbp05Pefc=;
- b=ZiBxh3igAJJTdsoyItFkdfacsrkQjAoDTspsOpW10H4Ne/viPqkpm6rbA6x+ye+k+c
- bzd0EmlP3lVKgRNCPiCcZ1iuq2CTwmtvFQxC4tGH/cEo+FD6/WkeptAQjhddZw+ZAOHL
- 9LVZ7YGqnBAFT9XNa5RtYlRbFtKMEcrCTfS1I4baeSHJph6LBJadBtwK0N58FtxTVHg+
- W4HYpdBDDaWl8iXnCJVa85V8Vt5r+TA9kq9QXKdAPvAKc+kx4yjTtqx1gkFbL7YamC++
- t/pliWUH+vvnX6HT/ZL3UhThqfBvel2t31BSFFtyVcQdq1md1VuBrApyYsEw9zZtwIKo
- Qf9w==
-X-Gm-Message-State: ACgBeo1y+jStyG0xTtwB3k9N5qiN/onQuRimfh0mbMtexU5sdvqZrnXz
- tLo9DxXnz2qfU37sKDU+20nNVQ==
-X-Google-Smtp-Source: AA6agR7GvQ2MRzm0HJieI2xsoSyo2KysJO6Ivv1mQ6qY3OTJqGR0QmODEl6ZV/F0FAttW9OY5XikOw==
-X-Received: by 2002:ac8:570d:0:b0:343:63be:e072 with SMTP id
- 13-20020ac8570d000000b0034363bee072mr391039qtw.267.1660776338482; 
- Wed, 17 Aug 2022 15:45:38 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- az44-20020a05620a172c00b006bb87c4833asm58749qkb.109.2022.08.17.15.45.36
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 17 Aug 2022 15:45:38 -0700 (PDT)
-Date: Wed, 17 Aug 2022 17:45:33 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Robbie Harwood <rharwood@redhat.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, dkiper@net-space.pl,
- pmenzel@molgen.mpg.de, javierm@redhat.com
-Subject: Re: [PATCH v2 3/4] templates: Check for EFI at runtime instead of
- config generation time
-Message-ID: <20220817174533.2f634d6c@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220817195034.265292-4-rharwood@redhat.com>
-References: <20220817195034.265292-1-rharwood@redhat.com>
- <20220817195034.265292-4-rharwood@redhat.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oObJw-0006FI-LT
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 04:56:11 -0400
+Received: from ams.source.kernel.org ([145.40.68.75]:35506)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oObJp-0001Ag-W6
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 04:56:07 -0400
+Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by ams.source.kernel.org (Postfix) with ESMTPS id 29093B8213E;
+ Thu, 18 Aug 2022 08:55:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1538C433B5;
+ Thu, 18 Aug 2022 08:55:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+ s=k20201202; t=1660812957;
+ bh=J6A6dWdEir0BbOuEt8vCg3aRhfPyn7L5Yj1djqNZlsA=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=KjCuPZf4J5/nnlemCbYp8mgMUz8uD+EV5HYL5aK+43M1wsQ0lipqnA0YIDPZjuxxS
+ pgJt/KaarhH2NzR5jzo1LAiSa1FNS3QvQzP2n2vqICAd4TK10hEepw7zT1T7oceZJL
+ CVdZutq2UZwz2pukIr6ikgtHKigX6eo9mbvoSlPlOxEbUTERK6A95wVv0nlrgwYoHV
+ rtdb6kjxwuFJc0RKrSpKE38pwhAoeR3ViTZ7phbSwSOmv1TxIM4ZFEUQ/srQ30yqPT
+ I94btamKNWEvbu+bCcGTdOgmMHcliWI0nZIUIgzZzb5a83w40dkYIhAXTlpolkC4jR
+ f7It0EvozG3Og==
+From: Ard Biesheuvel <ardb@kernel.org>
+To: grub-devel@nongnu.org
+Cc: linux-efi@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>,
+ grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
+ Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>,
+ Huacai Chen <chenhuacai@loongson.cn>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ dann frazier <dann.frazier@canonical.com>,
+ Julian Andres Klode <julian.klode@canonical.com>
+Subject: [PATCH resend 4/9] linux/arm: unify ARM/arm64 vs Xen PE/COFF header
+ handling
+Date: Thu, 18 Aug 2022 10:55:34 +0200
+Message-Id: <20220818085540.2075028-5-ardb@kernel.org>
+X-Mailer: git-send-email 2.35.1
+In-Reply-To: <20220818085540.2075028-1-ardb@kernel.org>
+References: <20220818085540.2075028-1-ardb@kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6213; i=ardb@kernel.org;
+ h=from:subject; bh=J6A6dWdEir0BbOuEt8vCg3aRhfPyn7L5Yj1djqNZlsA=;
+ b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBi/f5/oTrcSD5ck8E6gpLDjyV5xGj4YdLIU0Fu32o3
+ QlY1JCiJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYv3+fwAKCRDDTyI5ktmPJM4tC/
+ oDdU9LA9WkkPVjZPNFNF1I+luM7QhEq+k6nSZoDzfD32pXV7L9aZefPT1hh8xldREmF7vv9H/cg2N5
+ aWF1y2B1AAWev0IXGFdWsee0svEEkBXGfjOwEpbPhO/tsNOl0ES0qnpIc09HycQCdr5kaXEemedgl5
+ tfn8Ey/FsaF3yEH06s+O/FagOC7o97d1+NDLJSUluiNCgnUmbCmbTnTKCpOSju6S3maAsIjD6c05XS
+ zuZHKYNG13BUtcoaHs4Xa2wp4s7xYz7/q1NcjQ44coEs+CCEckBjl/UrRcy1o1O0QPV5z1NEOqQoH3
+ O5/KnXOpPyqh4jXm6a8adxtY2vbk0DZD2Qu4RsK9M8KrnSowS7mlOQGeH+6+PbvM30WWDE03OUx69c
+ NMdon4AXJ2O+pkboY6czOjwjFQvUv5L+K5Yqmr9WdqSQRyfqR1zDp76WHoM25JoFGbl3ovoYTI8OkN
+ au0lqvNg+IIbe533IhcFYmiIy2KBmdMMoNbqzPEl4HPKk=
+X-Developer-Key: i=ardb@kernel.org; a=openpgp;
+ fpr=F43D03328115A198C90016883D200E9CA6329909
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=145.40.68.75; envelope-from=ardb@kernel.org;
+ helo=ams.source.kernel.org
+X-Spam_score_int: -71
+X-Spam_score: -7.2
+X-Spam_bar: -------
+X-Spam_report: (-7.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -83,79 +78,177 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Aug 2022 22:45:42 -0000
+X-List-Received-Date: Thu, 18 Aug 2022 08:56:13 -0000
 
-On Wed, 17 Aug 2022 15:50:33 -0400
-Robbie Harwood <rharwood@redhat.com> wrote:
+Xen has its own version of the image header, to account for the
+additional PE/COFF header fields. Since we are adding references to
+those in the shared EFI loader code, update the common definitions
+and drop the Xen specific one which no longer has a purpose.
 
-> From: Javier Martinez Canillas <javierm@redhat.com>
-> 
-> The 30_uefi-firmware template checks if an OsIndicationsSupported UEFI var
-> exists and EFI_OS_INDICATIONS_BOOT_TO_FW_UI bit is set, to decide whether
-> a "fwsetup" menu entry would be added or not to the GRUB menu.
-> 
-> But this has the problem that it will only work if the configuration file
-> was created on an UEFI machine that supports booting to a firmware UI.
-> 
-> This for example doesn't support creating GRUB config files when executing
-> on systems that support both UEFI and legacy BIOS booting. Since creating
-> the config file from legacy BIOS wouldn't allow to access the firmware UI.
-> 
-> To prevent this, make the template to unconditionally create the grub.cfg
-> snippet but check at runtime if was booted through UEFI to decide if this
-> entry should be added. That way it won't be added when booting with BIOS.
-> 
-> There's no need to check if EFI_OS_INDICATIONS_BOOT_TO_FW_UI bit is set,
-> since that's already done by the "fwsetup" command when is executed.
-> 
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-> ---
->  util/grub.d/30_uefi-firmware.in | 21 ++++++++-------------
->  1 file changed, 8 insertions(+), 13 deletions(-)
-> 
-> diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware.in
-> index d344d3883d..b6041b55e2 100644
-> --- a/util/grub.d/30_uefi-firmware.in
-> +++ b/util/grub.d/30_uefi-firmware.in
-> @@ -26,19 +26,14 @@ export TEXTDOMAINDIR="@localedir@"
->  
->  . "$pkgdatadir/grub-mkconfig_lib"
->  
-> -EFI_VARS_DIR=/sys/firmware/efi/efivars
-> -EFI_GLOBAL_VARIABLE=8be4df61-93ca-11d2-aa0d-00e098032b8c
-> -OS_INDICATIONS="$EFI_VARS_DIR/OsIndicationsSupported-$EFI_GLOBAL_VARIABLE"
-> +LABEL="UEFI Firmware Settings"
->  
-> -if [ -e "$OS_INDICATIONS" ] && \
-> -   [ "$(( $(printf 0x%x \'"$(cat $OS_INDICATIONS | cut -b5)"\') & 1 ))" = 1 ]; then
-> -  LABEL="UEFI Firmware Settings"
-> +gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
->  
-> -  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
-> -
-> -  cat << EOF
-> -menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
-> -	fwsetup
-> -}
-> -EOF
-> +cat << EOF
-> +if [ "\$grub_platform" = "efi" ]; then
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+---
+ grub-core/loader/arm64/linux.c    | 12 +++++-----
+ grub-core/loader/arm64/xen_boot.c | 23 ++++----------------
+ include/grub/arm/linux.h          |  6 +++++
+ include/grub/arm64/linux.h        |  4 ++++
+ include/grub/efi/efi.h            |  4 +++-
+ 5 files changed, 24 insertions(+), 25 deletions(-)
 
-I think it would be even better if this was not displayed if
-efifwsetup_is_supported () returns false. This could be done with
-another condition on the output of "fwsetup --is-supported" and in the
-following patch or an additional patch add support for the
-"--is-supported" argument which should just return success if
-efifwsetup_is_supported () is true and false otherwise. This addition
-would preserve the current behavior which this patch otherwise does not
-completely preserve.
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index b5b559c236e0..7c0f17cf933d 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -49,8 +49,13 @@ static grub_addr_t initrd_start;
+ static grub_addr_t initrd_end;
+ 
+ grub_err_t
+-grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
++grub_arch_efi_linux_load_image_header (grub_file_t file,
++                                      struct linux_arch_kernel_header * lh)
+ {
++  grub_file_seek (file, 0);
++  if (grub_file_read (file, lh, sizeof (*lh)) < (long) sizeof (*lh))
++    return grub_error(GRUB_ERR_FILE_READ_ERROR, "failed to read Linux image header");
++
+   if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
+     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+ 		       N_("plain image kernel not supported - rebuild with CONFIG_(U)EFI_STUB enabled"));
+@@ -301,10 +306,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+ 
+   kernel_size = grub_file_size (file);
+ 
+-  if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
+-    return grub_errno;
+-
+-  if (grub_arch_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
++  if (grub_arch_efi_linux_load_image_header (file, &lh) != GRUB_ERR_NONE)
+     goto fail;
+ 
+   grub_loader_unset();
+diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
+index 22cc25eccd9d..e5895ee78218 100644
+--- a/grub-core/loader/arm64/xen_boot.c
++++ b/grub-core/loader/arm64/xen_boot.c
+@@ -31,7 +31,6 @@
+ #include <grub/efi/efi.h>
+ #include <grub/efi/fdtload.h>
+ #include <grub/efi/memory.h>
+-#include <grub/efi/pe32.h>	/* required by struct xen_hypervisor_header */
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
+ 
+@@ -65,18 +64,6 @@ enum module_type
+ };
+ typedef enum module_type module_type_t;
+ 
+-struct xen_hypervisor_header
+-{
+-  struct linux_arm64_kernel_header efi_head;
+-
+-  /* This is always PE\0\0.  */
+-  grub_uint8_t signature[GRUB_PE32_SIGNATURE_SIZE];
+-  /* The COFF file header.  */
+-  struct grub_pe32_coff_header coff_header;
+-  /* The Optional header.  */
+-  struct grub_pe64_optional_header optional_header;
+-};
+-
+ struct xen_boot_binary
+ {
+   struct xen_boot_binary *next;
+@@ -452,7 +439,7 @@ static grub_err_t
+ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
+ 			 int argc, char *argv[])
+ {
+-  struct xen_hypervisor_header sh;
++  struct linux_arm64_kernel_header lh;
+   grub_file_t file = NULL;
+ 
+   grub_dl_ref (my_mod);
+@@ -467,10 +454,7 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
+   if (!file)
+     goto fail;
+ 
+-  if (grub_file_read (file, &sh, sizeof (sh)) != (long) sizeof (sh))
+-    goto fail;
+-  if (grub_arch_efi_linux_check_image
+-      ((struct linux_arch_kernel_header *) &sh) != GRUB_ERR_NONE)
++  if (grub_arch_efi_linux_load_image_header (file, &lh) != GRUB_ERR_NONE)
+     goto fail;
+   grub_file_seek (file, 0);
+ 
+@@ -484,7 +468,8 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
+     return grub_errno;
+ 
+   xen_hypervisor->is_hypervisor = 1;
+-  xen_hypervisor->align = (grub_size_t) sh.optional_header.section_alignment;
++  xen_hypervisor->align
++    = (grub_size_t) lh.coff_image_header.optional_header.section_alignment;
+ 
+   xen_boot_binary_load (xen_hypervisor, file, argc, argv);
+   if (grub_errno == GRUB_ERR_NONE)
+diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
+index bfab334dd87f..f2a2c0379795 100644
+--- a/include/grub/arm/linux.h
++++ b/include/grub/arm/linux.h
+@@ -22,6 +22,8 @@
+ 
+ #include "system.h"
+ 
++#include <grub/efi/pe32.h>
++
+ #define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
+ 
+ struct linux_arm_kernel_header {
+@@ -32,6 +34,10 @@ struct linux_arm_kernel_header {
+   grub_uint32_t end;   /* _edata */
+   grub_uint32_t reserved2[3];
+   grub_uint32_t hdr_offset;
++
++#if defined GRUB_MACHINE_EFI
++  struct grub_coff_image_header coff_image_header;
++#endif
+ };
+ 
+ #if defined(__arm__)
+diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
+index 96f1494e05a2..e00bbcfa2ff2 100644
+--- a/include/grub/arm64/linux.h
++++ b/include/grub/arm64/linux.h
+@@ -21,6 +21,8 @@
+ 
+ #include <grub/types.h>
+ 
++#include <grub/efi/pe32.h>
++
+ #define GRUB_LINUX_ARM64_MAGIC_SIGNATURE 0x644d5241 /* 'ARM\x64' */
+ 
+ /* From linux/Documentation/arm64/booting.txt */
+@@ -36,6 +38,8 @@ struct linux_arm64_kernel_header
+   grub_uint64_t res4;		/* reserved */
+   grub_uint32_t magic;		/* Magic number, little endian, "ARM\x64" */
+   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
++
++  struct grub_coff_image_header coff_image_header;
+ };
+ 
+ #if defined(__aarch64__)
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index eb2dfdfce9f8..e61272de5330 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -102,7 +102,9 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
+ void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
+ grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
+ #include <grub/cpu/linux.h>
+-grub_err_t grub_arch_efi_linux_check_image(struct linux_arch_kernel_header *lh);
++#include <grub/file.h>
++grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
++                                                struct linux_arch_kernel_header *lh);
+ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+                                            char *args);
+ #endif
+-- 
+2.35.1
 
-Glenn
-
-> +	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
-> +		fwsetup
-> +	}
->  fi
-> +EOF
 
