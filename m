@@ -1,31 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oOgtq-0004hU-8I
-	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36546)
+	id 1oOgts-0004nD-Ft
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36548)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgto-0004hD-ND
- for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:32 -0400
-Received: from ams.source.kernel.org ([145.40.68.75]:57916)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgtq-0004i7-GO
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:34 -0400
+Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1]:37924)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgti-0001Bi-GF
- for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:28 -0400
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oOgto-0001Cv-EN
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 10:53:34 -0400
 Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by ams.source.kernel.org (Postfix) with ESMTPS id AF60AB821C8;
- Thu, 18 Aug 2022 14:53:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E39CC433D7;
- Thu, 18 Aug 2022 14:53:20 +0000 (UTC)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id 8046F6114B;
+ Thu, 18 Aug 2022 14:53:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D25F3C433B5;
+ Thu, 18 Aug 2022 14:53:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1660834402;
- bh=k8vyF2FBdOXl9Ni7aJ6ddq2+1AEu7XG7n19BHIldGGk=;
- h=From:To:Cc:Subject:Date:From;
- b=rDcAdmQMCiZfCs/9gA3aiTEbbI5YcoNqzwqpn92CApUTSMv2GD494EsEfkrKnOiA8
- h5Ny1FXzjJPQnuyJiCjdGKvktqbi/m7fFR7/Zy9ctK1Wl3hk9FAv6qka0lX0YYTDb+
- ldGpavcOQkrxAfRE3Us+jfh/Qh+TI0Y3oacBf5de3yw5wRwrHaFa0FqM8SYtCO8oVA
- p+Cp5hxU4WFdRPmOiafPIHrQ5wFS8IiCQlENbeBbkRAcXR6g1osLf8+L4vd6gmqlnx
- JXdiOFNIYoRw5c+9qblgiov1JzAAjfeNOSP0CEpMne05SvyuW6vUYxfElNADnZTve5
- d+tb3W9K+HPcw==
+ s=k20201202; t=1660834404;
+ bh=7CflXfsjfQu+3AVCdzTPes+78/Ar0iiAb7vEd4ZVKBo=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=E56q/rhop9CEgF70nyZmDM2fhRS/d4MiXu9QEIYHt2tzq15fz2SEdBD5Cwr8fNtAw
+ hs3igzcKHiFpCITC7gjnc2N0V8YhBqwGmccewANT6YDfEtnnaRNmrjpog6hd8OFmT7
+ 7cDJXoRcuW1bUmD5AJIXVsMcHqhlV7J8u9aDLPclHxtUSgis54V1dE9MaI8GYlUWys
+ 5+l5ElYJ6vIUxRxvCTTWnRvsE0eKqEE3QSLamzRuamTX+iwqUbknYjxy1rpKD33E4t
+ bhXu53Zf0m7umMCxTemi64SVDR//GNEVt8tmxN4my9SY6TS0ss3MfpjxsReTMw0uJK
+ z3fEsVMzhmj8Q==
 From: Ard Biesheuvel <ardb@kernel.org>
 To: grub-devel@gnu.org
 Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
@@ -35,27 +35,29 @@ Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
  Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
  dann frazier <dann.frazier@canonical.com>,
  Julian Andres Klode <julian.klode@canonical.com>
-Subject: [PATCH v3 0/8] linux: implement LoadFile2 initrd loading
-Date: Thu, 18 Aug 2022 16:51:27 +0200
-Message-Id: <20220818145135.2208251-1-ardb@kernel.org>
+Subject: [PATCH v3 1/8] loader: drop argv[] argument in grub_initrd_load()
+Date: Thu, 18 Aug 2022 16:51:28 +0200
+Message-Id: <20220818145135.2208251-2-ardb@kernel.org>
 X-Mailer: git-send-email 2.35.1
+In-Reply-To: <20220818145135.2208251-1-ardb@kernel.org>
+References: <20220818145135.2208251-1-ardb@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4621; i=ardb@kernel.org;
- h=from:subject; bh=k8vyF2FBdOXl9Ni7aJ6ddq2+1AEu7XG7n19BHIldGGk=;
- b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBi/lHjksrus+TCOdA243cWO5FedfS5eKGkUyF3F4EZ
- aT4WqGiJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYv5R4wAKCRDDTyI5ktmPJERyDA
- CX8st5wfbuh6KGHiJf5piZmY43FaTw8/u0RXfOKnazuRm906RNy8BxENe9S8nsVk8Mtybpyy5KFqBu
- TOuk22tnlDWb2e7YqS86h0jivLFa3Odej96Qb1OGfNACnvME8LeNcEx72WeQ5WX2LRKHNsVwqg2sq7
- ZnVraCJsYNAyO5CLi84yAgAQT++qrCM+tN4P+q+Cu4ha9JGrg8lpN9xrguwz9cw8JHOYIHIBCGf6mp
- LBklEQWY1JfWcBohyW7atzkmVU4CKRkbjKE6KMv6VDy/0gwizNDye9cjA0J+WNBvbduWLHl0tBB9td
- o3BKoU6RNeQ13nGCVY8NyezUfplvTHRlsxVTNb4PfzZM3cO+wVDN0gbAjiZGeQsGRZpdeh7z1ZJsnO
- SKhZIDu0wKIQbeZSgPP6aI304fXksVZdxVIJVz+ivnnxmUAloBzNXlaZzlHpU5+U+UnekQ0FEnjS29
- BgcAjL+jrz0QeX4zDum2+eovRWwnQ8/l1C2WaA/P44Fcc=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7014; i=ardb@kernel.org;
+ h=from:subject; bh=2wTtPJFjytK231tAFeGFYE0/uZJiguaG1unigpXCzHU=;
+ b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBi/lHlGmE5aPzcwWa0LyEDkaGJ0M5ZFh1T4w2j4JXs
+ iGmppemJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYv5R5QAKCRDDTyI5ktmPJL7tC/
+ 9N9ZoWPHjGFdivy2txIsfmcTa8R7loUBBi5AcBhPmsZZmjlF6EX80Z4aPagnZzL/bacTih87Yss/Hd
+ 1UvEc6bsDyr7/orRfEdnl3VnFLz9Jm03xewuADLa/n6zAYNcgevqQ9kS5lZTI6zKJAP8In8ApzapEi
+ 1B/Ow7nyGHc+DvDV2Ks+eyP1XhuW6y9KqAfZwIC6q3M2gTzIU5zJtnXWU2n7+dx1E7WzfJVuAiP0vo
+ Aao1+0PWAbeGT1c2bacX4U5l8q2+Y6D4steQhVz0sYGmvBTjFs55thMgCFdg7bjqNcIauQr+LEkidD
+ iEFappSUXW/QhGSh0AuP07xIyndsUCCiJdKnW31kpaG3971XmjUptNDFSi3e9hTjnGPo0WDF1zS+g+
+ t6TrJ1AvXswsez+dnfYV0jRzH+NitPJT8TZKmPDf8Jz9MfJr7jKCU+BAkF/4vDYwOHyjFzv7ULkZEG
+ Sbrfi8g0/RyCUP53aVxtarjeKD+coyeSW33nIhQS5lRt0=
 X-Developer-Key: i=ardb@kernel.org; a=openpgp;
  fpr=F43D03328115A198C90016883D200E9CA6329909
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=145.40.68.75; envelope-from=ardb@kernel.org;
- helo=ams.source.kernel.org
+Received-SPF: pass client-ip=2604:1380:4641:c500::1;
+ envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
 X-Spam_score_int: -71
 X-Spam_score: -7.2
 X-Spam_bar: -------
@@ -75,101 +77,182 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Aug 2022 14:53:32 -0000
+X-List-Received-Date: Thu, 18 Aug 2022 14:53:34 -0000
 
-This implements the LoadFile2 initrd loading protocol, which is
-essentially a callback interface into the bootloader to load the initrd
-data into a caller provided buffer. This means the bootloader no longer
-has to contain any policy regarding where to load the initrd (which
-differs between architectures and kernel versions) and no longer has to
-manipulate arch specific data structures such as DT or struct bootparams
-to inform the OS where the initrd resides in memory. This is especially
-relevant for the upcoming LoongArch support, which does not use either
-DT or struct bootparams, and would have to rely on the initrd= command
-line interface, which is deprecated and of limited utility [0].
+From: Nikita Ermakov <arei@altlinux.org>
 
-Sample output from booting a recent Linux/arm64 kernel:
+In the case of an error grub_initrd_load() uses argv[] to print the
+filename that caused the error. It is also possible to obtain the
+filename from the file handles and there is no need to duplicate that
+information in argv[], so let's drop it.
 
-  grub> insmod part_msdos
-  grub> linux (hd0,msdos1)/Image
-  grub> initrd (hd0,msdos1)/initrd.img
-  grub> boot
-  EFI stub: Booting Linux Kernel...
-  EFI stub: EFI_RNG_PROTOCOL unavailable, KASLR will be disabled
-  EFI stub: Generating empty DTB
-  EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
-  EFI stub: Exiting boot services and installing virtual address map...
-  [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+Signed-off-by: Nikita Ermakov <arei@altlinux.org>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ grub-core/loader/arm/linux.c              | 2 +-
+ grub-core/loader/arm64/linux.c            | 2 +-
+ grub-core/loader/i386/linux.c             | 2 +-
+ grub-core/loader/i386/pc/linux.c          | 2 +-
+ grub-core/loader/i386/xen.c               | 3 +--
+ grub-core/loader/ia64/efi/linux.c         | 2 +-
+ grub-core/loader/linux.c                  | 4 ++--
+ grub-core/loader/mips/linux.c             | 2 +-
+ grub-core/loader/powerpc/ieee1275/linux.c | 2 +-
+ grub-core/loader/sparc64/ieee1275/linux.c | 2 +-
+ include/grub/linux.h                      | 2 +-
+ 11 files changed, 12 insertions(+), 13 deletions(-)
 
-This is mostly a resend of my original v2 [1], although I did
-cherry-pick Nikita's version of the first patch, which incorporates
-Heinrich's suggestion to simply drop the argv[] argument from
-grub_initrd_load(). I also included the patch I sent out the other day
-to remove the pointless header magic number check, and included a fix
-for the PXE boot issue reported by dann [2].
-
-Changes since v2:
-- incorporate some ancient feedback from Daniel that I never saw until
-  today. (this is why I am sending two versions of the same series on
-  the same day - apologies for the spam)
-
-[0] The initrd= command line loader can only access files that reside on
-the same volume as the loaded image, which means GRUB would have to
-present this volume abstraction in order to serve the initrd file.
-Another reason why this method is problematic is generic EFI zboot,
-which is being added to Linux, and which calls loadimage on another,
-embedded PE/COFF image which would also need to expose this volume
-abstraction.
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2020-10/msg00124.html
-[2] https://lists.gnu.org/archive/html/grub-devel/2022-04/msg00055.html
-
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Leif Lindholm <quic_llindhol@quicinc.com>
-Cc: Nikita Ermakov <arei@altlinux.org>
-Cc: Atish Patra <atishp@atishpatra.org>
-Cc: Huacai Chen <chenhuacai@loongson.cn>
-Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: dann frazier <dann.frazier@canonical.com>
-Cc: Julian Andres Klode <julian.klode@canonical.com>
-
-Ard Biesheuvel (7):
-  efi: move MS-DOS stub out of generic PE header definition
-  arm64/linux: Remove magic number header field check
-  linux/arm: unify ARM/arm64 vs Xen PE/COFF header handling
-  linux/arm: account for COFF headers appearing at unexpected offsets
-  efi/efinet: Don't close connections at fini_hw() time
-  efi: implement LoadFile2 initrd loading protocol for Linux
-  linux: ignore FDT unless we need to modify it
-
-Nikita Ermakov (1):
-  loader: drop argv[] argument in grub_initrd_load()
-
- grub-core/commands/efi/lsefi.c            |   1 +
- grub-core/kern/efi/efi.c                  |   5 +-
- grub-core/loader/arm/linux.c              |   2 +-
- grub-core/loader/arm64/linux.c            | 175 +++++++++++++++++---
- grub-core/loader/arm64/xen_boot.c         |  23 +--
- grub-core/loader/efi/fdt.c                |   7 +-
- grub-core/loader/i386/linux.c             |   2 +-
- grub-core/loader/i386/pc/linux.c          |   2 +-
- grub-core/loader/i386/xen.c               |   3 +-
- grub-core/loader/ia64/efi/linux.c         |   2 +-
- grub-core/loader/linux.c                  |   4 +-
- grub-core/loader/mips/linux.c             |   2 +-
- grub-core/loader/powerpc/ieee1275/linux.c |   2 +-
- grub-core/loader/sparc64/ieee1275/linux.c |   2 +-
- grub-core/net/drivers/efi/efinet.c        |  10 +-
- grub-core/net/net.c                       |   2 +-
- include/grub/arm/linux.h                  |   7 +-
- include/grub/arm64/linux.h                |   5 +-
- include/grub/efi/api.h                    |  40 +++++
- include/grub/efi/efi.h                    |   4 +-
- include/grub/efi/pe32.h                   |   5 +-
- include/grub/linux.h                      |   2 +-
- include/grub/net.h                        |   3 +-
- 23 files changed, 245 insertions(+), 65 deletions(-)
-
+diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
+index 30b366601c39..f00b538ebad0 100644
+--- a/grub-core/loader/arm/linux.c
++++ b/grub-core/loader/arm/linux.c
+@@ -422,7 +422,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+   grub_dprintf ("loader", "Loading initrd to 0x%08x\n",
+ 		(grub_addr_t) initrd_start);
+ 
+-  if (grub_initrd_load (&initrd_ctx, argv, (void *) initrd_start))
++  if (grub_initrd_load (&initrd_ctx, (void *) initrd_start))
+     goto fail;
+ 
+   initrd_end = initrd_start + size;
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index ef3e9f9444ca..aed7a200b848 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -266,7 +266,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+       goto fail;
+     }
+ 
+-  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
++  if (grub_initrd_load (&initrd_ctx, initrd_mem))
+     goto fail;
+ 
+   initrd_start = (grub_addr_t) initrd_mem;
+diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+index c5984d4b27e9..edd6c2bb1d23 100644
+--- a/grub-core/loader/i386/linux.c
++++ b/grub-core/loader/i386/linux.c
+@@ -1107,7 +1107,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+     initrd_mem_target = get_physical_target_address (ch);
+   }
+ 
+-  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
++  if (grub_initrd_load (&initrd_ctx, initrd_mem))
+     goto fail;
+ 
+   grub_dprintf ("linux", "Initrd, addr=0x%x, size=0x%x\n",
+diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
+index 7b89d431051e..4adeee9ae001 100644
+--- a/grub-core/loader/i386/pc/linux.c
++++ b/grub-core/loader/i386/pc/linux.c
+@@ -462,7 +462,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+     initrd_addr = get_physical_target_address (ch);
+   }
+ 
+-  if (grub_initrd_load (&initrd_ctx, argv, initrd_chunk))
++  if (grub_initrd_load (&initrd_ctx, initrd_chunk))
+     goto fail;
+ 
+   lh->ramdisk_image = initrd_addr;
+diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+index cd24874ca324..3b856e842709 100644
+--- a/grub-core/loader/i386/xen.c
++++ b/grub-core/loader/i386/xen.c
+@@ -809,8 +809,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+       if (err)
+ 	goto fail;
+ 
+-      if (grub_initrd_load (&initrd_ctx, argv,
+-			    get_virtual_current_address (ch)))
++      if (grub_initrd_load (&initrd_ctx, get_virtual_current_address (ch)))
+ 	goto fail;
+     }
+ 
+diff --git a/grub-core/loader/ia64/efi/linux.c b/grub-core/loader/ia64/efi/linux.c
+index 41266109e03c..fb9b961f71a2 100644
+--- a/grub-core/loader/ia64/efi/linux.c
++++ b/grub-core/loader/ia64/efi/linux.c
+@@ -563,7 +563,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+   grub_dprintf ("linux", "[addr=0x%lx, size=0x%lx]\n",
+ 		(grub_uint64_t) initrd_mem, initrd_size);
+ 
+-  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
++  if (grub_initrd_load (&initrd_ctx, initrd_mem))
+     goto fail;
+  fail:
+   grub_initrd_close (&initrd_ctx);
+diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+index ade9b2fef470..830360172c3d 100644
+--- a/grub-core/loader/linux.c
++++ b/grub-core/loader/linux.c
+@@ -271,7 +271,7 @@ grub_initrd_close (struct grub_linux_initrd_context *initrd_ctx)
+ 
+ grub_err_t
+ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
+-		  char *argv[], void *target)
++		  void *target)
+ {
+   grub_uint8_t *ptr = target;
+   int i;
+@@ -317,7 +317,7 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
+ 	{
+ 	  if (!grub_errno)
+ 	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
+-			argv[i]);
++			initrd_ctx->components[i].file->name);
+ 	  grub_initrd_close (initrd_ctx);
+ 	  return grub_errno;
+ 	}
+diff --git a/grub-core/loader/mips/linux.c b/grub-core/loader/mips/linux.c
+index 2f912c61ccda..7264ba2b663b 100644
+--- a/grub-core/loader/mips/linux.c
++++ b/grub-core/loader/mips/linux.c
+@@ -452,7 +452,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+     initrd_dest = get_physical_target_address (ch) | 0x80000000;
+   }
+ 
+-  if (grub_initrd_load (&initrd_ctx, argv, initrd_src))
++  if (grub_initrd_load (&initrd_ctx, initrd_src))
+     goto fail;
+ 
+ #ifdef GRUB_MACHINE_MIPS_QEMU_MIPS
+diff --git a/grub-core/loader/powerpc/ieee1275/linux.c b/grub-core/loader/powerpc/ieee1275/linux.c
+index 6fdd86313083..e6d071508d8d 100644
+--- a/grub-core/loader/powerpc/ieee1275/linux.c
++++ b/grub-core/loader/powerpc/ieee1275/linux.c
+@@ -349,7 +349,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+ 
+   grub_dprintf ("loader", "Loading initrd at 0x%x, size 0x%x\n", addr, size);
+ 
+-  if (grub_initrd_load (&initrd_ctx, argv, (void *) addr))
++  if (grub_initrd_load (&initrd_ctx, (void *) addr))
+     goto fail;
+ 
+   initrd_addr = addr;
+diff --git a/grub-core/loader/sparc64/ieee1275/linux.c b/grub-core/loader/sparc64/ieee1275/linux.c
+index bb47ee0cc640..ac2206f3c051 100644
+--- a/grub-core/loader/sparc64/ieee1275/linux.c
++++ b/grub-core/loader/sparc64/ieee1275/linux.c
+@@ -413,7 +413,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+   grub_dprintf ("loader", "Loading initrd at vaddr 0x%lx, paddr 0x%lx, size 0x%lx\n",
+ 		addr, paddr, size);
+ 
+-  if (grub_initrd_load (&initrd_ctx, argv, (void *) addr))
++  if (grub_initrd_load (&initrd_ctx, (void *) addr))
+     goto fail;
+ 
+   initrd_addr = addr;
+diff --git a/include/grub/linux.h b/include/grub/linux.h
+index 594a3f3079b0..a96ac20483d3 100644
+--- a/include/grub/linux.h
++++ b/include/grub/linux.h
+@@ -21,4 +21,4 @@ grub_initrd_close (struct grub_linux_initrd_context *initrd_ctx);
+ 
+ grub_err_t
+ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
+-		  char *argv[], void *target);
++		  void *target);
 -- 
 2.35.1
 
