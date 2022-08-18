@@ -1,48 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oOjf3-000856-Mj
-	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:29 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40616)
+	id 1oOjf4-000871-1d
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40618)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oOjew-0007vA-Om
- for grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:24 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:60842)
+ id 1oOjez-0007wi-Ih
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:27 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:32005)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oOjev-0002GE-3L
- for grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:22 -0400
+ id 1oOjex-0002Hd-0L
+ for grub-devel@gnu.org; Thu, 18 Aug 2022 13:50:24 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1660845020;
+ s=mimecast20190719; t=1660845022;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=3yh2yCwiSNSjH39x6wPH04WIgj4VmjPOn9kLmN7F3wA=;
- b=AvV5bYylAgaiQ40FfmUnzbQ+LKPRsz7N30JBm8926ddQ5DJipr2Gk93HqI8FIWwH+qvhnS
- kFtl9A4erMK7vOPuMHPeQ5L0tVLA/TDIvt3s2aY6SdDRTAMpUp1QTxZrlRXktySgBr8cXf
- m8kuoF9SraCx/XwR7zdZqIWB8GZw/yg=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=40Fbz1NIbxLKkiRyMPmIb4bdeMEm5j47ekbazDhBh1Y=;
+ b=DtNep7PVr8C0K2bf4AzLcB5Mkmtv9hWyukZFmNWm2VzvxWEpHlsXBBAjnSNoTfgjmkU59x
+ tUlbLNw0/BzU1NVFlseQz0Oss50megNPe5QPIz5Sy9Kd4wDDs75pFyW8SyGHIMfUzP6EG6
+ 7m63deqVszabLwmcjYxca9vMrqBs7WY=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-135-C4pOgmuWNfiLfp1hcMMCpA-1; Thu, 18 Aug 2022 13:50:16 -0400
-X-MC-Unique: C4pOgmuWNfiLfp1hcMMCpA-1
+ us-mta-110-P_vpvPaYM4yoHFmzRQ3WNA-1; Thu, 18 Aug 2022 13:50:17 -0400
+X-MC-Unique: P_vpvPaYM4yoHFmzRQ3WNA-1
 Received: from smtp.corp.redhat.com (int-mx08.intmail.prod.int.rdu2.redhat.com
  [10.11.54.8])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 2716C800124;
- Thu, 18 Aug 2022 17:50:16 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 4D4F92932491;
+ Thu, 18 Aug 2022 17:50:17 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.10.250])
- by smtp.corp.redhat.com (Postfix) with ESMTP id CC106C15BB8;
- Thu, 18 Aug 2022 17:50:15 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 11E1CC15BB8;
+ Thu, 18 Aug 2022 17:50:17 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl, pmenzel@molgen.mpg.de, javierm@redhat.com,
  development@efficientek.com, Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v4 3/5] templates: Check for EFI at runtime instead of config
- generation time
-Date: Thu, 18 Aug 2022 13:50:11 -0400
-Message-Id: <20220818175013.82579-4-rharwood@redhat.com>
+Subject: [PATCH v4 5/5] Don't display a uefi-firmware entry if it's not
+ supported
+Date: Thu, 18 Aug 2022 13:50:13 -0400
+Message-Id: <20220818175013.82579-6-rharwood@redhat.com>
 In-Reply-To: <20220818175013.82579-1-rharwood@redhat.com>
 References: <20220818175013.82579-1-rharwood@redhat.com>
 MIME-Version: 1.0
@@ -51,14 +51,14 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+X-Spam_score_int: -21
+X-Spam_score: -2.2
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -74,64 +74,42 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 18 Aug 2022 17:50:27 -0000
 
-From: Javier Martinez Canillas <javierm@redhat.com>
+Add a new --is-supported option to commands/efi/efifwsetup and
+conditionalize display on it.
 
-The 30_uefi-firmware template checks if an OsIndicationsSupported UEFI var
-exists and EFI_OS_INDICATIONS_BOOT_TO_FW_UI bit is set, to decide whether
-a "fwsetup" menu entry would be added or not to the GRUB menu.
-
-But this has the problem that it will only work if the configuration file
-was created on an UEFI machine that supports booting to a firmware UI.
-
-This for example doesn't support creating GRUB config files when executing
-on systems that support both UEFI and legacy BIOS booting. Since creating
-the config file from legacy BIOS wouldn't allow to access the firmware UI.
-
-To prevent this, make the template to unconditionally create the grub.cfg
-snippet but check at runtime if was booted through UEFI to decide if this
-entry should be added. That way it won't be added when booting with BIOS.
-
-There's no need to check if EFI_OS_INDICATIONS_BOOT_TO_FW_UI bit is set,
-since that's already done by the "fwsetup" command when is executed.
-
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- util/grub.d/30_uefi-firmware.in | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ grub-core/commands/efi/efifwsetup.c | 3 +++
+ util/grub.d/30_uefi-firmware.in     | 2 +-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
+diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
+index cb4b6ff18c..53d23deea7 100644
+--- a/grub-core/commands/efi/efifwsetup.c
++++ b/grub-core/commands/efi/efifwsetup.c
+@@ -40,6 +40,9 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
+   grub_size_t oi_size;
+   static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+ 
++  if (argc >= 1 && grub_strcmp(args[0], "--is-supported") == 0)
++    return !efifwsetup_is_supported ();
++
+   if (!efifwsetup_is_supported ())
+ 	  return grub_error (GRUB_ERR_INVALID_COMMAND,
+ 			     N_("reboot to firmware setup is not supported by the current firmware"));
 diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware.in
-index d344d3883d..b6041b55e2 100644
+index b6041b55e2..78aef67d78 100644
 --- a/util/grub.d/30_uefi-firmware.in
 +++ b/util/grub.d/30_uefi-firmware.in
-@@ -26,19 +26,14 @@ export TEXTDOMAINDIR="@localedir@"
+@@ -31,7 +31,7 @@ LABEL="UEFI Firmware Settings"
+ gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
  
- . "$pkgdatadir/grub-mkconfig_lib"
- 
--EFI_VARS_DIR=/sys/firmware/efi/efivars
--EFI_GLOBAL_VARIABLE=8be4df61-93ca-11d2-aa0d-00e098032b8c
--OS_INDICATIONS="$EFI_VARS_DIR/OsIndicationsSupported-$EFI_GLOBAL_VARIABLE"
-+LABEL="UEFI Firmware Settings"
- 
--if [ -e "$OS_INDICATIONS" ] && \
--   [ "$(( $(printf 0x%x \'"$(cat $OS_INDICATIONS | cut -b5)"\') & 1 ))" = 1 ]; then
--  LABEL="UEFI Firmware Settings"
-+gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
- 
--  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
--
--  cat << EOF
--menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
--	fwsetup
--}
--EOF
-+cat << EOF
-+if [ "\$grub_platform" = "efi" ]; then
-+	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
-+		fwsetup
-+	}
- fi
-+EOF
+ cat << EOF
+-if [ "\$grub_platform" = "efi" ]; then
++if [ "\$grub_platform" = "efi" ] && fwsetup --is-supported; then
+ 	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
+ 		fwsetup
+ 	}
 -- 
 2.35.1
 
