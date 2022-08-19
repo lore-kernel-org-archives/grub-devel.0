@@ -1,63 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oP91O-0001iZ-8T
-	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 16:55:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35344)
+	id 1oP98Z-0008WN-5L
+	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 17:02:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40778)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oP91K-0001dC-IU
- for grub-devel@gnu.org; Fri, 19 Aug 2022 16:55:12 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:31071)
+ id 1oP98X-0008R2-I2
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 17:02:37 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:50774)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oP913-0002Mv-Jx
- for grub-devel@gnu.org; Fri, 19 Aug 2022 16:55:10 -0400
+ id 1oP98U-0003XV-LD
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 17:02:36 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1660942493;
+ s=mimecast20190719; t=1660942953;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=P7TCncocAYfth6Sk7t4S4j4R2HeOCw/s0E+Ocm1QywE=;
- b=Dg6JVq+14l3APMnP7kaqHh/Z+r1r/eFaxSB53jqUmT6Do8fVsBS8IPJ2LzGiX291886vC1
- wtsSjlK1Ax2/apRHURMtd7lLqbE0NcaJsUL6NzMHqS1W3PiXEVlbeyAxZ9OKwVLrQ2Jivp
- U+EXg1+EjfVdYTTc9w6Ths1MZ9Oo/F8=
+ bh=sXdei3FhJby32buWFEbcaS9uwSXgFb7E9AEk9F0yUC4=;
+ b=AvZpATSLbb6vixaTjHK5nXP/fqUjNJJ0qMxxas9qmszynw24ElefvzUDsoYvkbUiFVpd9S
+ 0XtmzdTofrusnIhya3TVacZGAxhC7sJSnitfGgTgf7a2gKa3WkyaA6BKN3LRghJrSzzJua
+ wiaIB2nrXtEWD/hojGxyL0JxXbHx1Y0=
 Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
  [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-642-mp2ZfdL6NJiizKnxAzvY1A-1; Fri, 19 Aug 2022 16:54:50 -0400
-X-MC-Unique: mp2ZfdL6NJiizKnxAzvY1A-1
-Received: from smtp.corp.redhat.com (int-mx08.intmail.prod.int.rdu2.redhat.com
- [10.11.54.8])
+ us-mta-627-lXexk3P3OFaWSjyhP0BqIA-1; Fri, 19 Aug 2022 17:02:30 -0400
+X-MC-Unique: lXexk3P3OFaWSjyhP0BqIA-1
+Received: from smtp.corp.redhat.com (int-mx02.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.2])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 1E5B8185A7BA;
- Fri, 19 Aug 2022 20:54:50 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 44756811E75;
+ Fri, 19 Aug 2022 21:02:30 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.32.204])
- by smtp.corp.redhat.com (Postfix) with ESMTP id EA355C15BBA;
- Fri, 19 Aug 2022 20:54:49 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 1F04B40D2827;
+ Fri, 19 Aug 2022 21:02:30 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
 	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v4 2/5] Make all grub_efi_guid_t variables static
-Date: Fri, 19 Aug 2022 16:54:41 -0400
-Message-Id: <20220819205444.14525-7-rharwood@redhat.com>
-In-Reply-To: <20220819205444.14525-1-rharwood@redhat.com>
-References: <20220819205444.14525-1-rharwood@redhat.com>
+Subject: [PATCH v2 1/2] grub.text: Document fwsetup command
+Date: Fri, 19 Aug 2022 17:02:26 -0400
+Message-Id: <20220819210227.15124-2-rharwood@redhat.com>
+In-Reply-To: <20220819210227.15124-1-rharwood@redhat.com>
+References: <20220819210227.15124-1-rharwood@redhat.com>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.85 on 10.11.54.8
+X-Scanned-By: MIMEDefang 2.84 on 10.11.54.2
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -16
-X-Spam_score: -1.7
-X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+X-Spam_score_int: -28
+X-Spam_score: -2.9
+X-Spam_bar: --
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.082,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -70,97 +71,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Aug 2022 20:55:12 -0000
-
-This is believed to result in smaller code.
+X-List-Received-Date: Fri, 19 Aug 2022 21:02:37 -0000
 
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- grub-core/commands/efi/efifwsetup.c  | 4 ++--
- grub-core/efiemu/i386/pc/cfgtables.c | 6 +++---
- grub-core/kern/efi/fdt.c             | 2 +-
- grub-core/loader/efi/fdt.c           | 2 +-
- grub-core/term/efi/console.c         | 2 +-
- 5 files changed, 8 insertions(+), 8 deletions(-)
+ docs/grub.texi | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
-index b5b1f106c6..51bb2ace3b 100644
---- a/grub-core/commands/efi/efifwsetup.c
-+++ b/grub-core/commands/efi/efifwsetup.c
-@@ -36,7 +36,7 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
-   grub_efi_uint64_t os_indications = GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI;
-   grub_err_t status;
-   grub_size_t oi_size;
--  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-+  static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+diff --git a/docs/grub.texi b/docs/grub.texi
+index b848d0928b..949b5a3601 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4242,6 +4242,7 @@ you forget a command, you can run the command @command{help}
+ * eval::                        Evaluate agruments as GRUB commands
+ * export::                      Export an environment variable
+ * false::                       Do nothing, unsuccessfully
++* fwsetup::                     Reboot into the firmware setup menu
+ * gettext::                     Translate a string
+ * gptsync::                     Fill an MBR based on GPT entries
+ * halt::                        Shut down your computer
+@@ -4754,6 +4755,16 @@ such as @code{if} and @code{while} (@pxref{Shell-like scripting}).
+ @end deffn
  
-   grub_efi_get_variable ("OsIndications", &global, &oi_size,
- 			 (void **) &old_os_indications);
-@@ -63,7 +63,7 @@ efifwsetup_is_supported (void)
- {
-   grub_efi_uint64_t *os_indications_supported = NULL;
-   grub_size_t oi_size = 0;
--  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-+  static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-   grub_boolean_t ret = 0;
  
-   grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
-diff --git a/grub-core/efiemu/i386/pc/cfgtables.c b/grub-core/efiemu/i386/pc/cfgtables.c
-index e5fffb7d4a..1098f0b79f 100644
---- a/grub-core/efiemu/i386/pc/cfgtables.c
-+++ b/grub-core/efiemu/i386/pc/cfgtables.c
-@@ -29,9 +29,9 @@ grub_machine_efiemu_init_tables (void)
- {
-   void *table;
-   grub_err_t err;
--  grub_efi_guid_t smbios = GRUB_EFI_SMBIOS_TABLE_GUID;
--  grub_efi_guid_t acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
--  grub_efi_guid_t acpi = GRUB_EFI_ACPI_TABLE_GUID;
-+  static grub_efi_guid_t smbios = GRUB_EFI_SMBIOS_TABLE_GUID;
-+  static grub_efi_guid_t acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
-+  static grub_efi_guid_t acpi = GRUB_EFI_ACPI_TABLE_GUID;
++@node fwsetup
++@subsection fwsetup
++
++@deffn Command fwsetup [@option{--is-supported}]
++Reboot into the firmware setup menu.  If @option{--is-supported} option is
++specified, instead check whether the firmware supports a setup menu and
++exit successfully if so.
++@end deffn
++
++
+ @node gettext
+ @subsection gettext
  
-   err = grub_efiemu_unregister_configuration_table (smbios);
-   if (err)
-diff --git a/grub-core/kern/efi/fdt.c b/grub-core/kern/efi/fdt.c
-index 30100c61c1..24f955289f 100644
---- a/grub-core/kern/efi/fdt.c
-+++ b/grub-core/kern/efi/fdt.c
-@@ -24,7 +24,7 @@ void *
- grub_efi_get_firmware_fdt (void)
- {
-   grub_efi_configuration_table_t *tables;
--  grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-+  static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-   void *firmware_fdt = NULL;
-   unsigned int i;
- 
-diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
-index c86f283d75..80d7088747 100644
---- a/grub-core/loader/efi/fdt.c
-+++ b/grub-core/loader/efi/fdt.c
-@@ -86,7 +86,7 @@ grub_err_t
- grub_fdt_install (void)
- {
-   grub_efi_boot_services_t *b;
--  grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-+  static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-   grub_efi_status_t status;
- 
-   b = grub_efi_system_table->boot_services;
-diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
-index a3622e4fe5..532948a8e1 100644
---- a/grub-core/term/efi/console.c
-+++ b/grub-core/term/efi/console.c
-@@ -353,7 +353,7 @@ grub_console_getkeystatus (struct grub_term_input *term)
- static grub_err_t
- grub_efi_console_input_init (struct grub_term_input *term)
- {
--  grub_efi_guid_t text_input_ex_guid =
-+  static grub_efi_guid_t text_input_ex_guid =
-     GRUB_EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID;
- 
-   if (grub_efi_is_finished)
+@@ -5939,7 +5950,6 @@ GRUB shell may provide more information on parameters and usage.
+ @item @command{fix_video} - Fix video problem.
+ @item @command{fpswa} - Display FPSWA version.
+ @item @command{functional_test} - Run all loaded functional tests.
+-@item @command{fwsetup} - Reboot into firmware setup menu.
+ @item @command{gdbstub_break} - Break into GDB
+ @item @command{gdbstub} -  Start GDB stub on given port
+ @item @command{gdbstub_stop} - Stop GDB stub
 -- 
 2.35.1
 
