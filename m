@@ -1,76 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oPARg-0005mE-Gf
-	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 18:26:28 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39608)
+	id 1oPAew-0007N9-E8
+	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 18:40:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34382)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oPARf-0005m3-JL
- for grub-devel@gnu.org; Fri, 19 Aug 2022 18:26:27 -0400
-Received: from mail-qv1-xf32.google.com ([2607:f8b0:4864:20::f32]:37762)
+ id 1oPAeq-0007N0-Cp
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 18:40:04 -0400
+Received: from mail-qv1-xf2a.google.com ([2607:f8b0:4864:20::f2a]:45893)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oPARd-0007Uo-4p
- for grub-devel@gnu.org; Fri, 19 Aug 2022 18:26:27 -0400
-Received: by mail-qv1-xf32.google.com with SMTP id m5so1496825qvo.4
- for <grub-devel@gnu.org>; Fri, 19 Aug 2022 15:26:24 -0700 (PDT)
+ id 1oPAeb-0000Qm-Fb
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 18:40:03 -0400
+Received: by mail-qv1-xf2a.google.com with SMTP id de16so2000042qvb.12
+ for <grub-devel@gnu.org>; Fri, 19 Aug 2022 15:39:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=yXG1/OybeKQTH6yURnEx5+lRJzIPu8WywSjPRMvGHGM=;
- b=iv3nnAJKAc7Rw88G4dqwHT+cKPQ+pwf9yhFua8vSyvoKx0ATGtdKVvmX2Sf9TJ4s0S
- 2f2d1m/30XTMcqqlL8gU7esIEDGFjPaMJsYP9x9RoPzwvMGeSOAzukH0y7zK51+Hr/6r
- lrZI4CxT5c07e3+9KReA3SuDgZlTpv4DAbaWxGPQvaCKN4FBzhAEUgFRakj34x4G51oD
- kkhG3AxkwCNtl+IkkMIvnjnfLqk4+ny0N054XVQg0XqmAdmhYtAhULfF7rsuP1ivk13H
- 6jYgH3H3CdSpQHJpMDw3tOM9H+OszHCxK2FhZrsLOnU+2d/CJJ6DGwDad34S3C/JnZs0
- c0OA==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc;
+ bh=qQ1h45dMs52gW9XgpI/MAxRh2oEZHWU9oxFXRNpg4CQ=;
+ b=q3sA+4H2kW163vfH8E9cbUlP09cDh9Ak2wAm7T+4JyqL4QSMNpq1Mq+6NLjBnkqiDp
+ odIGHEV9/jI6wQlqYF1mqRK1NGhWU2ArQov8lzJINzqgCByxfxisYH4gP8Sz0OEyyNIP
+ o8ZdF67JGx8s+T5IR8qQe1z5RwKpqajZbPSe4SuMFm0HoQWQ4ZtXKq2X2FqLm3SNsPDq
+ nFZpPO1Hl6FHrhWD/CJpI7ITZGrB4ORLr6tchMZoJa28cEHmeN4BWTemIlpXtNgX+QYE
+ zJypaBk+5VxIKs019IdzvudPePVt0oEjsFLjz+BjtK3MQ3Kr4E5LpXuZeSFKLAA6RIED
+ Dx+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc;
- bh=yXG1/OybeKQTH6yURnEx5+lRJzIPu8WywSjPRMvGHGM=;
- b=ErST0/MkBLMHFyzGxsbnus8Z10XL2sCJScIoLL/PQnmYYBT0fnLU06dOkO1GFouCLQ
- Ep5jEtu+bT+x03gPUgqqHMO2xVhubKgATnX9FMgpu0IxP2IZw1MAi5y5Jg3XI8G5B/Vz
- qoJy2EWFcCG7VOHRzLHhmpJz3Q0fR+1Et0FLR0VxeJQjMexuZ4nn59Zs8fvUpa2Thvlq
- ivE6kGoSztHMeSp3jwxNSUyCKUS6MyTzAbjA4SDyCFUz5X6l5/wR5dX46cOwx32gy4A5
- FJ3VxlwiJYBaINwvdI59pe2gJi4qYGsfukcCvEmFUzZ5PF6zJImzlePb5TSy3Jz9d8QD
- gj7g==
-X-Gm-Message-State: ACgBeo01NGeksGAkoxmb2O5GRjTnZYGXnvdULNl6PMqc2nl1hSN1AMaE
- HihvByHFosPwjuynVur6hJ580Q==
-X-Google-Smtp-Source: AA6agR7/nLF8hRge8yZ+TJjmk2kL4rB4CBSGnqr6Th5lx/dHjS4OFmlfzFZSr59oNb4Sz0HJjkT6Iw==
-X-Received: by 2002:a05:6214:21e2:b0:494:6076:123c with SMTP id
- p2-20020a05621421e200b004946076123cmr7928211qvj.104.1660947983790; 
- Fri, 19 Aug 2022 15:26:23 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc;
+ bh=qQ1h45dMs52gW9XgpI/MAxRh2oEZHWU9oxFXRNpg4CQ=;
+ b=rRoxKEKAjL/9zpWtvOVeYlNF0f4Z8sxA19missqoc3aVonflNvQri55w19nyIUggQt
+ 0TkYpB6MkOaMlheZp+HdboAI8n+3fIRcM6kb2PLBiFpeYm/J+ygsggA/auawrWpC6SSH
+ C6iXoH1f3z39YmVuXrTZfnslD/oFhlWhrnrifSQkcp7FuZKrOo2t96BHxdm2AmkBDR3Y
+ MdVt2r1MJJoUImrHzThpvszuJdmJGmaj9BTEYFk3KAvSGoqie72kUV3Lr6qlgsDU5/8Q
+ ADOU+B7KcpXRSvuv2B9ytf2ka5JtsDL0J9J4fTXTLIAI/yFfB7CWFDHsKx/5++yy6dp3
+ HeoQ==
+X-Gm-Message-State: ACgBeo2/+kGclE+9afeIzO8MFHwZtFcT+LCtxpaww8U2Izr6gRT3u29o
+ XpwK4guoWH8dRX7lmfDXffrAcWEUCyRwXA==
+X-Google-Smtp-Source: AA6agR7i11WL0PLwGSXBECzQNXmV0vLB9Yw1aYSgNyURbwqSc+Gk4dQproGAzQTSzJAGuQrcwkf4OQ==
+X-Received: by 2002:a05:6214:226e:b0:474:9a8b:3853 with SMTP id
+ gs14-20020a056214226e00b004749a8b3853mr8020254qvb.85.1660948787276; 
+ Fri, 19 Aug 2022 15:39:47 -0700 (PDT)
+Received: from localhost.localdomain ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- s11-20020a05620a0bcb00b006bb9125363fsm4864666qki.121.2022.08.19.15.26.22
+ q205-20020a3743d6000000b006bb296e3298sm4310505qka.20.2022.08.19.15.39.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 19 Aug 2022 15:26:23 -0700 (PDT)
-Date: Fri, 19 Aug 2022 17:26:19 -0500
+ Fri, 19 Aug 2022 15:39:46 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
-To: Robbie Harwood <rharwood@redhat.com>
-Cc: grub-devel@gnu.org, dkiper@net-space.pl, pmenzel@molgen.mpg.de,
- javierm@redhat.com
-Subject: Re: [PATCH v4 5/5] Don't display a uefi-firmware entry if it's not
- supported
-Message-ID: <20220819172619.777e928e@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220818175013.82579-6-rharwood@redhat.com>
-References: <20220818175013.82579-1-rharwood@redhat.com>
- <20220818175013.82579-6-rharwood@redhat.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v2] grub-core/kern/corecmd: Quote variable values when
+ displayed by the set command
+Date: Fri, 19 Aug 2022 17:38:24 -0500
+Message-Id: <20220819223824.421556-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f32;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf32.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2a;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2a.google.com
+X-Spam_score_int: -16
+X-Spam_score: -1.7
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -83,56 +77,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Aug 2022 22:26:27 -0000
+X-List-Received-Date: Fri, 19 Aug 2022 22:40:04 -0000
 
-On Thu, 18 Aug 2022 13:50:13 -0400
-Robbie Harwood <rharwood@redhat.com> wrote:
+Variable values may contain spaces at the end or newlines. However, when
+displayed without quotes this is not obvious and can lead to confusion as
+to the actual contents of variables. Also for some variables grub_env_get()
+returns a NULL pointer instead of a pointer to an empty string and
+previously would be printed as 'var=(null)'. Now such variables will be
+displayed as 'var=""'.
 
-> Add a new --is-supported option to commands/efi/efifwsetup and
-> conditionalize display on it.
-> 
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-> ---
->  grub-core/commands/efi/efifwsetup.c | 3 +++
->  util/grub.d/30_uefi-firmware.in     | 2 +-
->  2 files changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
-> index cb4b6ff18c..53d23deea7 100644
-> --- a/grub-core/commands/efi/efifwsetup.c
-> +++ b/grub-core/commands/efi/efifwsetup.c
-> @@ -40,6 +40,9 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
->    grub_size_t oi_size;
->    static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
->  
-> +  if (argc >= 1 && grub_strcmp(args[0], "--is-supported") == 0)
-> +    return !efifwsetup_is_supported ();
-> +
->    if (!efifwsetup_is_supported ())
->  	  return grub_error (GRUB_ERR_INVALID_COMMAND,
->  			     N_("reboot to firmware setup is not supported by the current firmware"));
-> diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware.in
-> index b6041b55e2..78aef67d78 100644
-> --- a/util/grub.d/30_uefi-firmware.in
-> +++ b/util/grub.d/30_uefi-firmware.in
-> @@ -31,7 +31,7 @@ LABEL="UEFI Firmware Settings"
->  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
->  
->  cat << EOF
-> -if [ "\$grub_platform" = "efi" ]; then
-> +if [ "\$grub_platform" = "efi" ] && fwsetup --is-supported; then
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ grub-core/kern/corecmd.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-I don't believe that grub currently supported the && syntax. I just
-tested and I'm getting syntax errors.
+diff --git a/grub-core/kern/corecmd.c b/grub-core/kern/corecmd.c
+index fc54f43f2..10b595d6b 100644
+--- a/grub-core/kern/corecmd.c
++++ b/grub-core/kern/corecmd.c
+@@ -40,7 +40,10 @@ grub_core_cmd_set (struct grub_command *cmd __attribute__ ((unused)),
+     {
+       struct grub_env_var *env;
+       FOR_SORTED_ENV (env)
+-	grub_printf ("%s=%s\n", env->name, grub_env_get (env->name));
++	{
++	  val = grub_env_get (env->name);
++	  grub_printf ("%s=\"%s\"\n", env->name, val ? val : "");
++	}
+       return 0;
+     }
+ 
+-- 
+2.34.1
 
-Untested, but I believe the following should work:
-
-  fwsetup --is-supported
-  if [ "\$grub_platform" = "efi" -a "\$?" = "0" ]; then
-
-Glenn
-
->  	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
->  		fwsetup
->  	}
 
