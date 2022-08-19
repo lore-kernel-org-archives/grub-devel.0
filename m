@@ -1,47 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oP91B-0001HF-HF
+	id 1oP91B-0001I7-ST
 	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 16:55:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35236)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35238)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oP916-000178-EQ
+ id 1oP916-000179-Eb
  for grub-devel@gnu.org; Fri, 19 Aug 2022 16:54:56 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:37431)
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:55441)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oP913-0002Mh-5J
+ id 1oP913-0002MN-6Y
  for grub-devel@gnu.org; Fri, 19 Aug 2022 16:54:55 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1660942492;
+ s=mimecast20190719; t=1660942490;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=7p39HVWtio1kh/YepYoq4XiY19cJs7OaO/lTIrmhjcg=;
- b=NVfi4oOjQdwATXBygVXtFupyeL4RkuRNoz+T71qNkJq1iZPRMovFF/qE06m09r5AN9wuCT
- hKDc9ZMLsZB1Y76HaxsLLEbUG6ySDZ96nE7gu/FEsge80TdgyHjVXSZKKOpGI6CifGTiuA
- OsDDztp85Pm0/+Rq3shDMTqL9ubyy7M=
+ bh=sXdei3FhJby32buWFEbcaS9uwSXgFb7E9AEk9F0yUC4=;
+ b=BNjpC0r3f5s8b+ASd3v1revN+svn4IAiNm6nj8HVmxoVhwro1Th3Ypwk0CKoshaZyJExIo
+ /r0Z+hgii0KjsKAFmX2Dgar0cong2tj0qTwMrILNMqWyDu7yvxnF/x3dM9IJQ5w8Am+zc/
+ eF33WLn4AtbLWm1G6AtlTJhXfjxoASU=
 Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
  [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-636-O0gnHAcsOUqKAmy2S1nfuQ-1; Fri, 19 Aug 2022 16:54:49 -0400
-X-MC-Unique: O0gnHAcsOUqKAmy2S1nfuQ-1
+ us-mta-636-b-GlxaY0N_SHxPSYEe9sIA-1; Fri, 19 Aug 2022 16:54:49 -0400
+X-MC-Unique: b-GlxaY0N_SHxPSYEe9sIA-1
 Received: from smtp.corp.redhat.com (int-mx08.intmail.prod.int.rdu2.redhat.com
  [10.11.54.8])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 11D0329AA2E7;
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 43D8D29AA2ED;
  Fri, 19 Aug 2022 20:54:49 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.32.204])
- by smtp.corp.redhat.com (Postfix) with ESMTP id DE079C15BBA;
- Fri, 19 Aug 2022 20:54:48 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 1E859C15BBA;
+ Fri, 19 Aug 2022 20:54:49 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
 	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH 1/1] grub.texi: Fix mismatched brackets in halt command
-Date: Fri, 19 Aug 2022 16:54:36 -0400
-Message-Id: <20220819205444.14525-2-rharwood@redhat.com>
+Subject: [PATCH 1/2] grub.text: Document fwsetup command
+Date: Fri, 19 Aug 2022 16:54:37 -0400
+Message-Id: <20220819205444.14525-3-rharwood@redhat.com>
 In-Reply-To: <20220819205444.14525-1-rharwood@redhat.com>
 References: <20220819205444.14525-1-rharwood@redhat.com>
 MIME-Version: 1.0
@@ -75,22 +75,46 @@ X-List-Received-Date: Fri, 19 Aug 2022 20:54:56 -0000
 
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- docs/grub.texi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ docs/grub.texi | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/docs/grub.texi b/docs/grub.texi
-index 949b5a3601..ac1f401a52 100644
+index b848d0928b..949b5a3601 100644
 --- a/docs/grub.texi
 +++ b/docs/grub.texi
-@@ -4800,7 +4800,7 @@ type are omitted, then the partition will be inactive.
- @node halt
- @subsection halt
+@@ -4242,6 +4242,7 @@ you forget a command, you can run the command @command{help}
+ * eval::                        Evaluate agruments as GRUB commands
+ * export::                      Export an environment variable
+ * false::                       Do nothing, unsuccessfully
++* fwsetup::                     Reboot into the firmware setup menu
+ * gettext::                     Translate a string
+ * gptsync::                     Fill an MBR based on GPT entries
+ * halt::                        Shut down your computer
+@@ -4754,6 +4755,16 @@ such as @code{if} and @code{while} (@pxref{Shell-like scripting}).
+ @end deffn
  
--@deffn Command halt [@option{--no-apm}[
-+@deffn Command halt [@option{--no-apm}]
- The command halts the computer. On the i386-pc target, the @option{--no-apm}
- option, or short @option{-n}, is specified, no APM BIOS call is performed.
- Otherwise, the computer is shut down using APM on that target.
+ 
++@node fwsetup
++@subsection fwsetup
++
++@deffn Command fwsetup [@option{--is-supported}]
++Reboot into the firmware setup menu.  If @option{--is-supported} option is
++specified, instead check whether the firmware supports a setup menu and
++exit successfully if so.
++@end deffn
++
++
+ @node gettext
+ @subsection gettext
+ 
+@@ -5939,7 +5950,6 @@ GRUB shell may provide more information on parameters and usage.
+ @item @command{fix_video} - Fix video problem.
+ @item @command{fpswa} - Display FPSWA version.
+ @item @command{functional_test} - Run all loaded functional tests.
+-@item @command{fwsetup} - Reboot into firmware setup menu.
+ @item @command{gdbstub_break} - Break into GDB
+ @item @command{gdbstub} -  Start GDB stub on given port
+ @item @command{gdbstub_stop} - Stop GDB stub
 -- 
 2.35.1
 
