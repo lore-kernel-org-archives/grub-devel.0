@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oP9LG-0005sR-0e
-	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 17:15:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55050)
+	id 1oP9NB-0006bx-Ap
+	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 17:17:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43596)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oP9LE-0005sI-CW
- for grub-devel@gnu.org; Fri, 19 Aug 2022 17:15:44 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:54235)
+ id 1oP9N9-0006bJ-Lm
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 17:17:43 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:54244)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oP9LC-0005PT-Px
- for grub-devel@gnu.org; Fri, 19 Aug 2022 17:15:44 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:37200 "EHLO
+ id 1oP9N8-0005ba-DC
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 17:17:43 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:37208 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2155403AbiHSVPj (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 19 Aug 2022 23:15:39 +0200
+ id S2155486AbiHSVRk (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 19 Aug 2022 23:17:40 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 19 Aug 2022 23:15:37 +0200
+Date: Fri, 19 Aug 2022 23:17:38 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Robbie Harwood <rharwood@redhat.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4 0/5] Improve logic to check for fwsetup support
-Message-ID: <20220819211537.c5iwxq6wicyycssy@tomti.i.net-space.pl>
-References: <20220819205444.14525-1-rharwood@redhat.com>
- <20220819205444.14525-5-rharwood@redhat.com>
+Subject: Re: [PATCH v2 0/2] Document fwsetup and fix typo
+Message-ID: <20220819211738.kadwdatlfnla5jav@tomti.i.net-space.pl>
+References: <20220819210227.15124-1-rharwood@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220819205444.14525-5-rharwood@redhat.com>
+In-Reply-To: <20220819210227.15124-1-rharwood@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,32 +48,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Aug 2022 21:15:45 -0000
+X-List-Received-Date: Fri, 19 Aug 2022 21:17:43 -0000
 
-On Fri, Aug 19, 2022 at 04:54:39PM -0400, Robbie Harwood wrote:
-> In this version: fix wrong arg parsing in patch to address Glenn's review.
+On Fri, Aug 19, 2022 at 05:02:25PM -0400, Robbie Harwood wrote:
+> Resend because I chunked a bunch of other stuff that didn't belong into the
+> original.  Original message:
+>
+> As requested in review of the recent fwsetup support series, document fwsetup
+> (and its option), and fix a nearby typo I noticed that caused halt's options
+> to not render correctly.
 >
 > Be well,
 > --Robbie
 >
-> Javier Martinez Canillas (2):
->   templates: Check for EFI at runtime instead of config generation time
->   efi: Print an error if boot to firmware setup is not supported
->
-> Robbie Harwood (3):
->   commands/efi/efifwsetup: Add missing grub_free()s
->   Make all grub_efi_guid_t variables static
->   Don't display a uefi-firmware entry if it's not supported
->
->  grub-core/commands/efi/efifwsetup.c  | 30 +++++++++++++++++++---------
->  grub-core/efiemu/i386/pc/cfgtables.c |  6 +++---
->  grub-core/kern/efi/fdt.c             |  2 +-
->  grub-core/loader/efi/fdt.c           |  2 +-
->  grub-core/term/efi/console.c         |  2 +-
->  util/grub.d/30_uefi-firmware.in      | 21 ++++++++-----------
->  6 files changed, 35 insertions(+), 28 deletions(-)
+> Robbie Harwood (2):
+>   grub.text: Document fwsetup command
+>   grub.texi: Fix mismatched brackets in halt command
 
-It seems to me you sent this once again by mistake...
+For both patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
 
 Daniel
 
