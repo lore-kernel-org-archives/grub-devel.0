@@ -1,70 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oPAew-0007N9-E8
-	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 18:40:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34382)
+	id 1oPAlf-0008VW-Ji
+	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 18:47:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41444)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oPAeq-0007N0-Cp
- for grub-devel@gnu.org; Fri, 19 Aug 2022 18:40:04 -0400
-Received: from mail-qv1-xf2a.google.com ([2607:f8b0:4864:20::f2a]:45893)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oPAeb-0000Qm-Fb
- for grub-devel@gnu.org; Fri, 19 Aug 2022 18:40:03 -0400
-Received: by mail-qv1-xf2a.google.com with SMTP id de16so2000042qvb.12
- for <grub-devel@gnu.org>; Fri, 19 Aug 2022 15:39:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc;
- bh=qQ1h45dMs52gW9XgpI/MAxRh2oEZHWU9oxFXRNpg4CQ=;
- b=q3sA+4H2kW163vfH8E9cbUlP09cDh9Ak2wAm7T+4JyqL4QSMNpq1Mq+6NLjBnkqiDp
- odIGHEV9/jI6wQlqYF1mqRK1NGhWU2ArQov8lzJINzqgCByxfxisYH4gP8Sz0OEyyNIP
- o8ZdF67JGx8s+T5IR8qQe1z5RwKpqajZbPSe4SuMFm0HoQWQ4ZtXKq2X2FqLm3SNsPDq
- nFZpPO1Hl6FHrhWD/CJpI7ITZGrB4ORLr6tchMZoJa28cEHmeN4BWTemIlpXtNgX+QYE
- zJypaBk+5VxIKs019IdzvudPePVt0oEjsFLjz+BjtK3MQ3Kr4E5LpXuZeSFKLAA6RIED
- Dx+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc;
- bh=qQ1h45dMs52gW9XgpI/MAxRh2oEZHWU9oxFXRNpg4CQ=;
- b=rRoxKEKAjL/9zpWtvOVeYlNF0f4Z8sxA19missqoc3aVonflNvQri55w19nyIUggQt
- 0TkYpB6MkOaMlheZp+HdboAI8n+3fIRcM6kb2PLBiFpeYm/J+ygsggA/auawrWpC6SSH
- C6iXoH1f3z39YmVuXrTZfnslD/oFhlWhrnrifSQkcp7FuZKrOo2t96BHxdm2AmkBDR3Y
- MdVt2r1MJJoUImrHzThpvszuJdmJGmaj9BTEYFk3KAvSGoqie72kUV3Lr6qlgsDU5/8Q
- ADOU+B7KcpXRSvuv2B9ytf2ka5JtsDL0J9J4fTXTLIAI/yFfB7CWFDHsKx/5++yy6dp3
- HeoQ==
-X-Gm-Message-State: ACgBeo2/+kGclE+9afeIzO8MFHwZtFcT+LCtxpaww8U2Izr6gRT3u29o
- XpwK4guoWH8dRX7lmfDXffrAcWEUCyRwXA==
-X-Google-Smtp-Source: AA6agR7i11WL0PLwGSXBECzQNXmV0vLB9Yw1aYSgNyURbwqSc+Gk4dQproGAzQTSzJAGuQrcwkf4OQ==
-X-Received: by 2002:a05:6214:226e:b0:474:9a8b:3853 with SMTP id
- gs14-20020a056214226e00b004749a8b3853mr8020254qvb.85.1660948787276; 
- Fri, 19 Aug 2022 15:39:47 -0700 (PDT)
-Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- q205-20020a3743d6000000b006bb296e3298sm4310505qka.20.2022.08.19.15.39.46
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 19 Aug 2022 15:39:46 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2] grub-core/kern/corecmd: Quote variable values when
- displayed by the set command
-Date: Fri, 19 Aug 2022 17:38:24 -0500
-Message-Id: <20220819223824.421556-1-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1oPAle-0008VM-2K
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 18:47:06 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:54485)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1oPAlc-0001VE-BI
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 18:47:05 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:37530 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2154334AbiHSWq5 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Sat, 20 Aug 2022 00:46:57 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Sat, 20 Aug 2022 00:46:53 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: "Andrea G. Monaco" <andrea.monaco@autistici.org>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Add a link to environment variables inside docs
+Message-ID: <20220819224653.frvnuaztnimomf77@tomti.i.net-space.pl>
+References: <87v9c6x8s5.fsf@autistici.org>
+ <20220811143807.1c18fea7@crass-HP-ZBook-15-G2>
+ <20220819143616.lstngrubsxmkijy4@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2a;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2a.google.com
-X-Spam_score_int: -16
-X-Spam_score: -1.7
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20220819143616.lstngrubsxmkijy4@tomti.i.net-space.pl>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -77,37 +51,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Aug 2022 22:40:04 -0000
+X-List-Received-Date: Fri, 19 Aug 2022 22:47:06 -0000
 
-Variable values may contain spaces at the end or newlines. However, when
-displayed without quotes this is not obvious and can lead to confusion as
-to the actual contents of variables. Also for some variables grub_env_get()
-returns a NULL pointer instead of a pointer to an empty string and
-previously would be printed as 'var=(null)'. Now such variables will be
-displayed as 'var=""'.
+On Fri, Aug 19, 2022 at 04:36:16PM +0200, Daniel Kiper wrote:
+> On Thu, Aug 11, 2022 at 02:38:07PM -0500, Glenn Washburn wrote:
+> > On Sat, 09 Jan 2021 19:30:34 +0100
+> > "Andrea G. Monaco" <andrea.monaco@autistici.org> wrote:
+> >
+> > > This is trivial, but it might save some time to beginners. Please
+> > > consider for insertion.
+> >
+> > Reviewed-by: Glenn Washburn <development@efficientek.com>
+>
+> Huh! Somehow this fell off from my radar. Glenn, thank you for reminding
+> me about it. Andrea, sorry for delay.
+>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/kern/corecmd.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Andrea, I allowed myself to add "Signed-off-by: Andrea G. Monaco <andrea.monaco@autistici.org>"
+to the commit message on your behalf. I hope it is not a problem.
 
-diff --git a/grub-core/kern/corecmd.c b/grub-core/kern/corecmd.c
-index fc54f43f2..10b595d6b 100644
---- a/grub-core/kern/corecmd.c
-+++ b/grub-core/kern/corecmd.c
-@@ -40,7 +40,10 @@ grub_core_cmd_set (struct grub_command *cmd __attribute__ ((unused)),
-     {
-       struct grub_env_var *env;
-       FOR_SORTED_ENV (env)
--	grub_printf ("%s=%s\n", env->name, grub_env_get (env->name));
-+	{
-+	  val = grub_env_get (env->name);
-+	  grub_printf ("%s=\"%s\"\n", env->name, val ? val : "");
-+	}
-       return 0;
-     }
- 
--- 
-2.34.1
-
+Daniel
 
