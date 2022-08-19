@@ -1,69 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oPADr-0001zR-AR
-	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 18:12:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42530)
+	id 1oPARg-0005mE-Gf
+	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 18:26:28 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39608)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oPADq-0001yq-Bz
- for grub-devel@gnu.org; Fri, 19 Aug 2022 18:12:10 -0400
-Received: from mail-qt1-x836.google.com ([2607:f8b0:4864:20::836]:36457)
+ id 1oPARf-0005m3-JL
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 18:26:27 -0400
+Received: from mail-qv1-xf32.google.com ([2607:f8b0:4864:20::f32]:37762)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oPADo-00051u-FM
- for grub-devel@gnu.org; Fri, 19 Aug 2022 18:12:10 -0400
-Received: by mail-qt1-x836.google.com with SMTP id h21so4352260qta.3
- for <grub-devel@gnu.org>; Fri, 19 Aug 2022 15:12:07 -0700 (PDT)
+ id 1oPARd-0007Uo-4p
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 18:26:27 -0400
+Received: by mail-qv1-xf32.google.com with SMTP id m5so1496825qvo.4
+ for <grub-devel@gnu.org>; Fri, 19 Aug 2022 15:26:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=vKO/q42n2k/iWjvs6FQA5Gc2VWp7jcDRjjLyP4PPyyE=;
- b=kR/fUWI+8VABRCEY+S770sHUryiMgBhNtRSmn1gvS6jI9gPp6H8ErkYnDzfbddoRHd
- kn3yhS0HbjYRDOcU9BU1arFgrwXQlL8BHq7hiPt0g4t8rB3N005pskUpUjY7/BXen9MY
- U3dxx8ipGrQ+xIkTmKTqZEvQkPwXuDbrO0AAGhK1udH8D2GeF3iAeSjJQpsftyv7uRTY
- H7qdvGrU8pr2JW0IH1GZ7FYQHbO/BwApGfOa9i5kNftVRw+i6azScwWnjpJe8YdFhHq2
- g4oVO7t5XxGjOoyFIaCa/V6Ghc/4SOYCz6igmRkDQUHXatP/7GltbubZZoMh5paX4O9e
- CpDA==
+ bh=yXG1/OybeKQTH6yURnEx5+lRJzIPu8WywSjPRMvGHGM=;
+ b=iv3nnAJKAc7Rw88G4dqwHT+cKPQ+pwf9yhFua8vSyvoKx0ATGtdKVvmX2Sf9TJ4s0S
+ 2f2d1m/30XTMcqqlL8gU7esIEDGFjPaMJsYP9x9RoPzwvMGeSOAzukH0y7zK51+Hr/6r
+ lrZI4CxT5c07e3+9KReA3SuDgZlTpv4DAbaWxGPQvaCKN4FBzhAEUgFRakj34x4G51oD
+ kkhG3AxkwCNtl+IkkMIvnjnfLqk4+ny0N054XVQg0XqmAdmhYtAhULfF7rsuP1ivk13H
+ 6jYgH3H3CdSpQHJpMDw3tOM9H+OszHCxK2FhZrsLOnU+2d/CJJ6DGwDad34S3C/JnZs0
+ c0OA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
  :from:to:cc;
- bh=vKO/q42n2k/iWjvs6FQA5Gc2VWp7jcDRjjLyP4PPyyE=;
- b=emJLw5TGVzr24blXTGyzWOWp8g7Fcn+lZ3cldlP0ms1zB73bpxbZzT6fS91qNSgH1V
- zSku1HvHfBD9stmYiw/ElANijwcddcNYmF16PbRszzOmIRoVg8kSOGPuw63n/F/Alxvi
- fB5HcxMwaZuzmNB1nk0BFhZJcZV6ULZqDeowuHHUY27Fmp8PxKIVUcJelRuT4uy3Itpf
- r7xoPUt7N1Czx+M88fqpcFuSOdx63Vqmckb0RNrwMOiM/ezbbD4VM5vT5JR/cyMnHMHb
- qzPMz5Rbfu62mMH7QF3rxtuMZDqiExhNnGehtFG5Rhah1fD/pJrW01hNM/3DaWNuFloP
- 2aPA==
-X-Gm-Message-State: ACgBeo0OoBzxRcfMp1bbD7IqFfGdF77dijHzL+VNYME7D3PkGWBMkjCV
- hWcCrGZnYWTqQ5PRT3A70FgeJe50uJkRUg==
-X-Google-Smtp-Source: AA6agR7WnKAxSVFaLfyTCK2kJ6kTaDoPU20WowrYot7AtP3Gx7zbSd9hpGeI1uRhZxf6Keub6woSYw==
-X-Received: by 2002:ac8:5981:0:b0:344:789e:20d6 with SMTP id
- e1-20020ac85981000000b00344789e20d6mr8220056qte.213.1660947126824; 
- Fri, 19 Aug 2022 15:12:06 -0700 (PDT)
+ bh=yXG1/OybeKQTH6yURnEx5+lRJzIPu8WywSjPRMvGHGM=;
+ b=ErST0/MkBLMHFyzGxsbnus8Z10XL2sCJScIoLL/PQnmYYBT0fnLU06dOkO1GFouCLQ
+ Ep5jEtu+bT+x03gPUgqqHMO2xVhubKgATnX9FMgpu0IxP2IZw1MAi5y5Jg3XI8G5B/Vz
+ qoJy2EWFcCG7VOHRzLHhmpJz3Q0fR+1Et0FLR0VxeJQjMexuZ4nn59Zs8fvUpa2Thvlq
+ ivE6kGoSztHMeSp3jwxNSUyCKUS6MyTzAbjA4SDyCFUz5X6l5/wR5dX46cOwx32gy4A5
+ FJ3VxlwiJYBaINwvdI59pe2gJi4qYGsfukcCvEmFUzZ5PF6zJImzlePb5TSy3Jz9d8QD
+ gj7g==
+X-Gm-Message-State: ACgBeo01NGeksGAkoxmb2O5GRjTnZYGXnvdULNl6PMqc2nl1hSN1AMaE
+ HihvByHFosPwjuynVur6hJ580Q==
+X-Google-Smtp-Source: AA6agR7/nLF8hRge8yZ+TJjmk2kL4rB4CBSGnqr6Th5lx/dHjS4OFmlfzFZSr59oNb4Sz0HJjkT6Iw==
+X-Received: by 2002:a05:6214:21e2:b0:494:6076:123c with SMTP id
+ p2-20020a05621421e200b004946076123cmr7928211qvj.104.1660947983790; 
+ Fri, 19 Aug 2022 15:26:23 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- j20-20020a05620a411400b006b9a24dc9d7sm4535882qko.7.2022.08.19.15.12.05
+ s11-20020a05620a0bcb00b006bb9125363fsm4864666qki.121.2022.08.19.15.26.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 19 Aug 2022 15:12:06 -0700 (PDT)
-Date: Fri, 19 Aug 2022 17:11:56 -0500
+ Fri, 19 Aug 2022 15:26:23 -0700 (PDT)
+Date: Fri, 19 Aug 2022 17:26:19 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] grub-core/kern/corecmd: Quote variable values when
- displayed by the set command
-Message-ID: <20220819171156.517b7b85@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220819140303.dlsmwwh2ybuqkp6b@tomti.i.net-space.pl>
-References: <20220816202253.258771-1-development@efficientek.com>
- <20220819140303.dlsmwwh2ybuqkp6b@tomti.i.net-space.pl>
+To: Robbie Harwood <rharwood@redhat.com>
+Cc: grub-devel@gnu.org, dkiper@net-space.pl, pmenzel@molgen.mpg.de,
+ javierm@redhat.com
+Subject: Re: [PATCH v4 5/5] Don't display a uefi-firmware entry if it's not
+ supported
+Message-ID: <20220819172619.777e928e@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220818175013.82579-6-rharwood@redhat.com>
+References: <20220818175013.82579-1-rharwood@redhat.com>
+ <20220818175013.82579-6-rharwood@redhat.com>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::836;
- envelope-from=development@efficientek.com; helo=mail-qt1-x836.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f32;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf32.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,50 +83,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Aug 2022 22:12:10 -0000
+X-List-Received-Date: Fri, 19 Aug 2022 22:26:27 -0000
 
-On Fri, 19 Aug 2022 16:03:03 +0200
-Daniel Kiper <dkiper@net-space.pl> wrote:
+On Thu, 18 Aug 2022 13:50:13 -0400
+Robbie Harwood <rharwood@redhat.com> wrote:
 
-> On Tue, Aug 16, 2022 at 03:22:53PM -0500, Glenn Washburn wrote:
-> > Variable values may contain spaces at the end or newlines. However, when
-> > displayed without quotes this is not obvious and can lead to confusion as
-> > to the actual contents of variables.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> Add a new --is-supported option to commands/efi/efifwsetup and
+> conditionalize display on it.
 > 
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+> ---
+>  grub-core/commands/efi/efifwsetup.c | 3 +++
+>  util/grub.d/30_uefi-firmware.in     | 2 +-
+>  2 files changed, 4 insertions(+), 1 deletion(-)
 > 
-> ... but I have strange feeling I should wait a bit before merging it.
-> 
-> Anyway, if I do not hear any objections I will take this patch...
+> diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
+> index cb4b6ff18c..53d23deea7 100644
+> --- a/grub-core/commands/efi/efifwsetup.c
+> +++ b/grub-core/commands/efi/efifwsetup.c
+> @@ -40,6 +40,9 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
+>    grub_size_t oi_size;
+>    static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+>  
+> +  if (argc >= 1 && grub_strcmp(args[0], "--is-supported") == 0)
+> +    return !efifwsetup_is_supported ();
+> +
+>    if (!efifwsetup_is_supported ())
+>  	  return grub_error (GRUB_ERR_INVALID_COMMAND,
+>  			     N_("reboot to firmware setup is not supported by the current firmware"));
+> diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware.in
+> index b6041b55e2..78aef67d78 100644
+> --- a/util/grub.d/30_uefi-firmware.in
+> +++ b/util/grub.d/30_uefi-firmware.in
+> @@ -31,7 +31,7 @@ LABEL="UEFI Firmware Settings"
+>  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
+>  
+>  cat << EOF
+> -if [ "\$grub_platform" = "efi" ]; then
+> +if [ "\$grub_platform" = "efi" ] && fwsetup --is-supported; then
 
-So I have noticed that this patch can be improved. There are some
-variables whose value is a null pointer, not a pointer to the empty
-string. Before this patch, such a variable would be displayed as
-'var=(null)', with this patch it gets displayed as 'var="(null)"'. I
-think this patch should instead print 'var=""'. Does this sound good
-for a v2?
+I don't believe that grub currently supported the && syntax. I just
+tested and I'm getting syntax errors.
+
+Untested, but I believe the following should work:
+
+  fwsetup --is-supported
+  if [ "\$grub_platform" = "efi" -a "\$?" = "0" ]; then
 
 Glenn
 
-> 
-> > ---
-> >  grub-core/kern/corecmd.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/grub-core/kern/corecmd.c b/grub-core/kern/corecmd.c
-> > index fc54f43f2..ac976e4c6 100644
-> > --- a/grub-core/kern/corecmd.c
-> > +++ b/grub-core/kern/corecmd.c
-> > @@ -40,7 +40,7 @@ grub_core_cmd_set (struct grub_command *cmd __attribute__ ((unused)),
-> >      {
-> >        struct grub_env_var *env;
-> >        FOR_SORTED_ENV (env)
-> > -	grub_printf ("%s=%s\n", env->name, grub_env_get (env->name));
-> > +	grub_printf ("%s=\"%s\"\n", env->name, grub_env_get (env->name));
-> >        return 0;
-> >      }
-> 
-> Daniel
+>  	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
+>  		fwsetup
+>  	}
 
