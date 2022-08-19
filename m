@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oP2Vh-0000jf-3P
-	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 09:58:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46742)
+	id 1oP2ai-0001rU-LF
+	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 10:03:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43846)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oP2Vf-0000id-JC
- for grub-devel@gnu.org; Fri, 19 Aug 2022 09:58:03 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:53110)
+ id 1oP2ae-0001qM-SY
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 10:03:14 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:53119)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oP2Ve-0007Gj-1W
- for grub-devel@gnu.org; Fri, 19 Aug 2022 09:58:03 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35990 "EHLO
+ id 1oP2ac-00087W-Kg
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 10:03:11 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36000 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2150996AbiHSN55 (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 19 Aug 2022 15:57:57 +0200
+ id S2150996AbiHSODF (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 19 Aug 2022 16:03:05 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 19 Aug 2022 15:57:55 +0200
+Date: Fri, 19 Aug 2022 16:03:03 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Daniel Axtens <dja@axtens.net>
+To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] Remove HFS support
-Message-ID: <20220819135755.vpfkmfyvysmdbzov@tomti.i.net-space.pl>
-References: <20220819133826.7456-1-dja@axtens.net>
+Subject: Re: [PATCH] grub-core/kern/corecmd: Quote variable values when
+ displayed by the set command
+Message-ID: <20220819140303.dlsmwwh2ybuqkp6b@tomti.i.net-space.pl>
+References: <20220816202253.258771-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220819133826.7456-1-dja@axtens.net>
+In-Reply-To: <20220816202253.258771-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,51 +49,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Aug 2022 13:58:03 -0000
+X-List-Received-Date: Fri, 19 Aug 2022 14:03:15 -0000
 
-On Fri, Aug 19, 2022 at 11:38:26PM +1000, Daniel Axtens wrote:
-> HFS is so so very old now. According to Wikipedia, HFS was
-> introduced in 1985 and the successor HFS+ came out in January
-> 1998. Mac OS dropped support for writing HFS in 2009 and dropped
-> support for reading HFS in 2019 with macOS 10.15.
+On Tue, Aug 16, 2022 at 03:22:53PM -0500, Glenn Washburn wrote:
+> Variable values may contain spaces at the end or newlines. However, when
+> displayed without quotes this is not obvious and can lead to confusion as
+> to the actual contents of variables.
 >
-> Grub's support for it doesn't survive contact with a fuzzer, and
-> the issues involve some horrible mess of mutual recursion that
-> would be time-consuming to sort out.
->
-> HFS has been disabled under lockdown since commit 1c15848838d9
-> ("fs/hfs: Disable under lockdown") which was part of an earlier
-> spin of security fixes.
->
-> I think it's time to consign HFS to the dustbin of history. It's
-> firmly in the category of retrocomputing at this stage.
->
-> This should not affect HFS+.
->
-> There's a little bit of mess remaining: the macbless runtime
-> command and HFS+ need the HFS headers for embedded volume support.
-> I don't think that's really deployed any more, as it would have
-> been part of the HFS->HFS+ transition, but I'm not really game to
-> mess with either, in particular as macbless writes(!) to disk live.
-> (I'm fairly sure the grub-macbless tool invokes code from the
-> macbless module as well.)
->
-> Signed-off-by: Daniel Axtens <dja@axtens.net>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Daniel, thank you for preparing this patch!
+... but I have strange feeling I should wait a bit before merging it.
 
-If I do not hear any major objections in the following weeks I will
-merge this patch or a variant of it in the second half of September.
+Anyway, if I do not hear any objections I will take this patch...
 
 > ---
+>  grub-core/kern/corecmd.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> `make check` is unchanged except for not running the hfs test any more. However,
-> I don't have any macs set up to boot linux with HFS+, so I can't say much more for
-> certain. If anyone can check grub-macbless in particular that would be wonderful.
-
-Yeah, that would be prefect. Any volunteers?
+> diff --git a/grub-core/kern/corecmd.c b/grub-core/kern/corecmd.c
+> index fc54f43f2..ac976e4c6 100644
+> --- a/grub-core/kern/corecmd.c
+> +++ b/grub-core/kern/corecmd.c
+> @@ -40,7 +40,7 @@ grub_core_cmd_set (struct grub_command *cmd __attribute__ ((unused)),
+>      {
+>        struct grub_env_var *env;
+>        FOR_SORTED_ENV (env)
+> -	grub_printf ("%s=%s\n", env->name, grub_env_get (env->name));
+> +	grub_printf ("%s=\"%s\"\n", env->name, grub_env_get (env->name));
+>        return 0;
+>      }
 
 Daniel
 
