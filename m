@@ -1,49 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oP98Z-00005E-9y
-	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 17:02:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40776)
+	id 1oP98h-00008g-25
+	for mharc-grub-devel@gnu.org; Fri, 19 Aug 2022 17:02:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40782)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oP98X-0008Qs-IW
- for grub-devel@gnu.org; Fri, 19 Aug 2022 17:02:37 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:58374)
+ id 1oP98Z-0008Vm-0m
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 17:02:39 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:45050)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oP98U-0003XY-LD
- for grub-devel@gnu.org; Fri, 19 Aug 2022 17:02:35 -0400
+ id 1oP98X-0003YO-LT
+ for grub-devel@gnu.org; Fri, 19 Aug 2022 17:02:38 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1660942953;
+ s=mimecast20190719; t=1660942957;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=7p39HVWtio1kh/YepYoq4XiY19cJs7OaO/lTIrmhjcg=;
- b=QuXdVKn8yUCMS2ySiUiYheg3Kv+zvoMEK3wxFuAilgvvaBcm3PjxiqVWVOEZEMin8xyVCe
- zbtZU7+94UfsE+J01Szk4IjMs7ab5zjiUHBX/G3Y950qwWzPBTo2+EzCWnzqgigQgr+Cz4
- oK94XHKtj0oIIhyLGojHM4jw0Fle3NA=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
+ content-transfer-encoding:content-transfer-encoding;
+ bh=SGTf1PIL8CA6T0ylsG0Yt3qRyPcqit6NiJfYYcPYuRQ=;
+ b=N7RzIP90rbS/a307hVgRwsRMqeVd2OoKm7hxCt+vxrByABjvv/zjLGZz7qUgM6FPaJWFRh
+ Itg+0e1/NMtbf5Ch87P5VWimhYKYsSXce/fY8ULQq582R1Cz+BgG32PPS6hIdtLeHDZGu5
+ vxv/UP++WkwJ5YGo7ZfxErser/Gv+Hs=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-627-cLnPfEDAMGCwe0tpQqOoAA-1; Fri, 19 Aug 2022 17:02:30 -0400
-X-MC-Unique: cLnPfEDAMGCwe0tpQqOoAA-1
+ us-mta-623-r6PSnvq9MGqk4L3OJbY5WA-1; Fri, 19 Aug 2022 17:02:30 -0400
+X-MC-Unique: r6PSnvq9MGqk4L3OJbY5WA-1
 Received: from smtp.corp.redhat.com (int-mx02.intmail.prod.int.rdu2.redhat.com
  [10.11.54.2])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 74F461C06EDD;
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 13B0F80A0C2;
  Fri, 19 Aug 2022 21:02:30 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.32.204])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 50C1B40D2827;
- Fri, 19 Aug 2022 21:02:30 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id D1DBD40D2827;
+ Fri, 19 Aug 2022 21:02:28 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl,
 	Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v2 2/2] grub.texi: Fix mismatched brackets in halt command
-Date: Fri, 19 Aug 2022 17:02:27 -0400
-Message-Id: <20220819210227.15124-3-rharwood@redhat.com>
-In-Reply-To: <20220819210227.15124-1-rharwood@redhat.com>
-References: <20220819210227.15124-1-rharwood@redhat.com>
+Subject: [PATCH v2 0/2] Document fwsetup and fix typo
+Date: Fri, 19 Aug 2022 17:02:25 -0400
+Message-Id: <20220819210227.15124-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 2.84 on 10.11.54.2
 X-Mimecast-Spam-Score: 0
@@ -71,26 +68,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Aug 2022 21:02:37 -0000
+X-List-Received-Date: Fri, 19 Aug 2022 21:02:39 -0000
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- docs/grub.texi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Resend because I chunked a bunch of other stuff that didn't belong into the
+original.  Original message:
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 949b5a3601..ac1f401a52 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -4800,7 +4800,7 @@ type are omitted, then the partition will be inactive.
- @node halt
- @subsection halt
- 
--@deffn Command halt [@option{--no-apm}[
-+@deffn Command halt [@option{--no-apm}]
- The command halts the computer. On the i386-pc target, the @option{--no-apm}
- option, or short @option{-n}, is specified, no APM BIOS call is performed.
- Otherwise, the computer is shut down using APM on that target.
+As requested in review of the recent fwsetup support series, document fwsetup
+(and its option), and fix a nearby typo I noticed that caused halt's options
+to not render correctly.
+
+Be well,
+--Robbie
+
+Robbie Harwood (2):
+  grub.text: Document fwsetup command
+  grub.texi: Fix mismatched brackets in halt command
+
+ docs/grub.texi | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
 -- 
 2.35.1
 
