@@ -1,87 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oPKNi-0006ML-KE
-	for mharc-grub-devel@gnu.org; Sat, 20 Aug 2022 05:03:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50562)
+	id 1oPME5-0000jG-RV
+	for mharc-grub-devel@gnu.org; Sat, 20 Aug 2022 07:01:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57296)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1oPKNg-0006Li-JD
- for grub-devel@gnu.org; Sat, 20 Aug 2022 05:03:00 -0400
-Received: from wout1-smtp.messagingengine.com ([64.147.123.24]:54867)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1oPKNd-0000Vt-Cr
- for grub-devel@gnu.org; Sat, 20 Aug 2022 05:03:00 -0400
-Received: from compute2.internal (compute2.nyi.internal [10.202.2.46])
- by mailout.west.internal (Postfix) with ESMTP id AD73532000D9;
- Sat, 20 Aug 2022 05:02:53 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute2.internal (MEProxy); Sat, 20 Aug 2022 05:02:53 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
- :content-type:date:date:from:from:in-reply-to:in-reply-to
- :message-id:mime-version:references:reply-to:sender:subject
- :subject:to:to; s=fm1; t=1660986173; x=1661072573; bh=Oo5r73ZLGm
- VCUHK3WIpTE4KEcsxMfkqGFZdNt4Ud+e4=; b=KKyNThsa/TO9NUkhIsYYsP8ShB
- 7u2GPhqCmY+MVP6C3+xrbvQot7NvmORJ57nFaj3a5hoQ9/97aHYVXwTpgoAMLOGZ
- nIjMguHUduV/xcs3sUGCN4iauklZQQ3aFLH3/sOcIRrxgXlU72I8Ma58JwXbzyjO
- c8TPhJQPsvTJfCGeMPsWqjdDYzg/vfTjZC4DcBCoddbVN0vC/n1oAWvdwFTQl50f
- y+HE3jTzpXu5GVmp79ik0sY0ur+JMYjk2V78P9OqEIYAfWE+Jz0id1ZJiyyz9zcV
- u2VRTitBUdnDk58lY/JZs/LuZ4lY6aH/6V6GiWso1vcmRRKEud247C+dm8Uw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
- :feedback-id:from:from:in-reply-to:in-reply-to:message-id
- :mime-version:references:reply-to:sender:subject:subject:to:to
- :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; t=1660986173; x=1661072573; bh=Oo5r73ZLGmVCUHK3WIpTE4KEcsxM
- fkqGFZdNt4Ud+e4=; b=ZGq9SHdbp1BuPkq5pA4cTJlB29hUq+diTgRa4mPsR81Z
- yafukR6g1YQvF89eY2vccd74Yi0aCMG/LQR1dY/XvSZ3qhqPlH0O+QfFniGoJjvB
- 0oWMm9bUxM7heeSYJVC3of+oaGl7MDhAPlrdhIQrt17ZLA2PT+ppUsb4uAZ2ful7
- w78nxqo+LUkZpKubmeMnoUMZo/kZwqD009/kasmSZtKVBxrbz1zVPLXz+xIkTKl8
- 2VUcUZdJQlQAMMO+9amn8zvSol3l4n9z7xFvNNzT56ygJe2VxZw1hs+cqxr+qNp0
- s3jSlO25Z9AHvLdzIsc0qsgQk35FSKzj31QTuOKRHw==
-X-ME-Sender: <xms:PKMAY6XJJKkMAsVDFb-wQhiDduBWqlh5inXLg6F2BWKeBozMWVnHqA>
- <xme:PKMAY2k15lON-z4h7911NwG_QiPhLr9cQ77qk0GZrGS9ggnotQ7AqH9Dk44BthvKH
- EWZY4IgX-WMnzOS-g>
-X-ME-Received: <xmr:PKMAY-ZrLc9xATnyck28_NIwqIDQnMJ0JtGZK1C3DfUInbggsTv0QYfo7Y4Ohfub0EWrJjgKaAUNi5EioHP28OsaY4gPbAz7MJDPMqhrm_gZ63ti_N8p1EhJeYU>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrvdeifedguddvucetufdoteggodetrfdotf
- fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvfevuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
- ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
- hrnhepueektdevtdffveeljeetgfehheeigeekleduvdeffeeghefgledttdehjeelffet
- necuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhsse
- hpkhhsrdhimh
-X-ME-Proxy: <xmx:PKMAYxUBMzZxjjv1nI7okD2r3N9j_LS3zrIObBXi9My_nT1nS_LFMA>
- <xmx:PKMAY0kYUFjydrqNQ8UXWtkpyvXtQDW853flYc_fvLQxQYSqM_ybNQ>
- <xmx:PKMAY2eJHsL4rTlfUab1BFz5XYiqznmkf05Ichz00so-74_excyf7Q>
- <xmx:PaMAY7vfaYWzfyJuCcr4uc9g5tmrSa8qEDJhUNXuClO2G9WZkoLRhw>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 20 Aug 2022 05:02:52 -0400 (EDT)
-Received: from localhost (xps [10.192.0.12])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 78d526c5
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sat, 20 Aug 2022 09:02:44 +0000 (UTC)
-Date: Sat, 20 Aug 2022 11:02:57 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: Re: [PATCH] luks2: Continue trying all keyslots even if there are
- some failures
-Message-ID: <YwCjQe/Dkrl+yDij@xps>
-References: <20220722080450.1289623-1-development@efficientek.com>
- <Yvpk41plfgQkN2TP@xps>
- <20220819141044.wyz7fjwmds4lz2th@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1oPME2-0000j5-6b
+ for grub-devel@gnu.org; Sat, 20 Aug 2022 07:01:11 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:56096)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1oPME0-00086P-BF
+ for grub-devel@gnu.org; Sat, 20 Aug 2022 07:01:09 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:40384 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2155519AbiHTLAu (ORCPT <rfc822;grub-devel@gnu.org>);
+ Sat, 20 Aug 2022 13:00:50 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Sat, 20 Aug 2022 13:00:48 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Wei Zhang <zhangweilst@gmail.com>
+Cc: Wei Zhang <zhangweilst@126.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH V2] i386: Using 64-bit boot protocol for 64-bit linux
+ kernel
+Message-ID: <20220820110048.z6c44vislr2gerfj@tomti.i.net-space.pl>
+References: <20220723112042.43157-1-zhangweilst@126.com>
+ <20220803153305.heiwfxtmv74wwme2@tomti.i.net-space.pl>
+ <CAOWMExzqWrJnRYGanTqAXeRbAQXD6PfzF5jUM-PdaqDJcc=37w@mail.gmail.com>
+ <20220811171828.bvozp7vsoiqj2d2x@tomti.i.net-space.pl>
+ <CAOWMExwKMQ8pXKDDH0gtvAPD+o=t79dFBAHpqWbjRfo3s=e6uA@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="EMk1eMURt/uLB0vg"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220819141044.wyz7fjwmds4lz2th@tomti.i.net-space.pl>
-Received-SPF: pass client-ip=64.147.123.24; envelope-from=ps@pks.im;
- helo=wout1-smtp.messagingengine.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+In-Reply-To: <CAOWMExwKMQ8pXKDDH0gtvAPD+o=t79dFBAHpqWbjRfo3s=e6uA@mail.gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -95,92 +54,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Aug 2022 09:03:00 -0000
+X-List-Received-Date: Sat, 20 Aug 2022 11:01:12 -0000
 
-
---EMk1eMURt/uLB0vg
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Fri, Aug 19, 2022 at 04:10:44PM +0200, Daniel Kiper wrote:
-> On Mon, Aug 15, 2022 at 05:23:15PM +0200, Patrick Steinhardt wrote:
-> > On Fri, Jul 22, 2022 at 03:04:50AM -0500, Glenn Washburn wrote:
-> > > luks2_get_keyslot can fail for a variety of reasons that do not necce=
-sarily
-> > > mean the next keyslot should not be tried (eg. a new kdf type). So al=
-ways
-> > > try the next slot. This will make GRUB more resilient to non-spec jso=
-n data
-> > > that 3rd party systems may add. We do not care if some of the keyslot=
-s are
-> > > unusable, only if there is at least one that is.
+On Fri, Aug 12, 2022 at 01:39:42PM +0800, Wei Zhang wrote:
+> On Fri, Aug 12, 2022 at 1:18 AM Daniel Kiper <dkiper@net-space.pl> wrote:
+> > On Thu, Aug 04, 2022 at 11:07:30PM +0800, Wei Zhang wrote:
+> > > On Wed, Aug 3, 2022 at 11:33 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+> > > > On Sat, Jul 23, 2022 at 07:20:43PM +0800, Wei Zhang wrote:
+> > > > > From: Wei Zhang <zhangweilst@gmail.com>
+> > > > >
+> > > > > Currently GRUB boots linux with 32-bit protocol for 64 bit kernel.
+> > > > > Thus if both GRUB and linux kernel are in 64-bit, we'll have to go
+> > > > > through 64-bit grub -> 32-bit boot protocol -> 64-bit kernel
+> > > > > transitions, and extra instructions have to be executed in the kernel.
+> > > > >
+> > > > > Since linux has long ago supported 64-bit boot protocol, we can take
+> > > > > advantage of that to directly boot to 64-bit kernel.
+> > > > >
+> > > > > To do this, first we determine whether the kernel is 64-bit by
+> > > > > xloadflags (since linux boot protocol 2.12), then we build the
+> > > > > identity-mapped page table required by the 64-bit kernel, and that's
+> > > > > it. The memory needed by the page table is allocated after the
+> > > > > protected kernel image proper.
+> > > > >
+> > > > > So if we're in 32-bit GRUB to boot a 64-bit kernel, the transition
+> > > > > will happen before handing over to the kernel, and if we're in 64-bit
+> > > > > GRUB, we don't have to go down to 32-bit and back to 64-bit. The
+> > > > > 32-bit kernel boot process will not be affected.
+> > > > >
+> > > > > Tested on my 64-bit machine and QEMU.
+> > > >
+> > > > Could you tell us what target and platform you configure for the GRUB?
+> > > > Or send us full GRUB configure command you use?
 > > >
-> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > ---
-> > >  grub-core/disk/luks2.c | 10 +++++++++-
-> > >  1 file changed, 9 insertions(+), 1 deletion(-)
-> > >
-> > > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > > index bf741d70f..d8d3180ed 100644
-> > > --- a/grub-core/disk/luks2.c
-> > > +++ b/grub-core/disk/luks2.c
-> > > @@ -610,7 +610,15 @@ luks2_recover_key (grub_disk_t source,
-> > >        grub_errno =3D GRUB_ERR_NONE;
-> > >        ret =3D luks2_get_keyslot (&keyslot, &digest, &segment, json, =
-json_idx);
-> > >        if (ret)
-> > > -	goto err;
-> > > +	{
-> > > +	  /*
-> > > +	   * luks2_get_keyslot can fail for a variety of reasons that do not
-> > > +	   * neccesarily mean the next keyslot should not be tried (eg. a n=
-ew
-> > > +	   * kdf type). So always try the next slot.
-> > > +	   */
-> > > +	  grub_dprintf ("luks2", "Failed to get keyslot %" PRIuGRUB_UINT64_=
-T "\n", keyslot.idx);
-> > > +	  continue;
-> > > +	}
-> > >        if (grub_errno !=3D GRUB_ERR_NONE)
-> > >  	  grub_dprintf ("luks2", "Ignoring unhandled error %d from luks2_ge=
-t_keyslot\n", grub_errno);
-> > >
-> > > --
-> > > 2.34.1
-> > >
+> > > Sure, I mainly focused on x86, and my configure command is:
+> > > ./configure --target=x86_64 --with-platform=efi
 > >
-> > Reviewed-by: Patrick Steinhardt <ps@pks.im>
->=20
-> Thank you for review but I have merged this patch earlier and cannot add
-> your RB now... :-(
->=20
-> Daniel
+> > This is what I expected. I appreciate your work. Sadly this is not
+> > a direction which we are heading. So, I have to NAK your patch.
+>
+> That's OK. This is just a random thought I had when I was going
+> through the kernel boot code, and I'm happy that you took a look.
+>
+> > However,
+> > if you want to improve the EFI boot protocol in the GRUB please take
+> > a look at [1] and my comments starting at [2]. I would really want to
+> > see the patch set at [1] updated and at some point merged into the GRUB
+> > upstream.
+>
+> I haven't looked into it, but I'll take it if it's not too far beyond my scope:)
 
-No worries! I assumed as much when I reviewed this but was too lazy to
-check ;)
+FYI, Ard reposted it [1].
 
-Patrick
+Daniel
 
---EMk1eMURt/uLB0vg
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmMAo0EACgkQVbJhu7ck
-PpSoChAAkXvYX9kuSKjcBDo8qj5ubsbqc0rZj7vU1hrgEsx4aDeF8zmSatOCSzJ4
-PgAAVCcrL8p9QujI1dzCDphpB06DlGQOEheX6xwfAa6PD2fo8qDZWpWp00DzZs32
-hPwfURldVm4g2y0qpqEKMW1bViBKBQNiTKKFlHjVNS/AZaJ/6K8tPBks3qdSUWW+
-VHI5ZhmxJCJIk1tvHZGQgT7PUCa7hdcGkFQBY6JnllGi+tF1jtc1xbXpAkZaMmzo
-SvH65NPthD+TFAHQrsxl5rj8mPbZrHj7Zodh6HiKqrLIOLNOadTWtC7uOfAnQ947
-AJJNum95btSma2hJRS/34z240NoN0bZ+DyxJmu2ye+TNE1in1dRP5KUSO3z5DDSg
-SggNsIPuYCXeL9c11LmXON/6rfxV5voOxeVhw+icI7+s39PlduKiecAap1EPJk0N
-RHD1QZAop8x3RKrWk954UiQw1tyfljmvUqL/oUnVadKSRiANMsWreOU5YC81Tuv7
-uvNtTjL5asRQ7fJi3fo2zHAQQN+VPoaq7+cb3LXmEZjZ1fnmy2rWReclFMtQHT+z
-jk4CWcBorAGhHFfPLZXFfLtgfVG8op4nmrhhawmNUBbMtmydMRm+W/f2608VKxi2
-Q148kOgcg2dithINNwrUe49MvDLMvMaPUA+BVp44FtTZOpyRKPY=
-=e1g9
------END PGP SIGNATURE-----
-
---EMk1eMURt/uLB0vg--
+[1] https://lists.gnu.org/archive/html/grub-devel/2022-08/msg00187.html
 
