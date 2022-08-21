@@ -1,72 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oPZCr-0000KH-G8
-	for mharc-grub-devel@gnu.org; Sat, 20 Aug 2022 20:52:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57922)
+	id 1oPi8C-0002VD-PV
+	for mharc-grub-devel@gnu.org; Sun, 21 Aug 2022 06:24:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55942)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
- id 1oPZCp-0000K8-I6
- for grub-devel@gnu.org; Sat, 20 Aug 2022 20:52:47 -0400
-Received: from mail-yw1-x1133.google.com ([2607:f8b0:4864:20::1133]:45909)
+ (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
+ id 1oPi8C-0002V5-0l
+ for grub-devel@gnu.org; Sun, 21 Aug 2022 06:24:36 -0400
+Received: from mail-qt1-x82d.google.com ([2607:f8b0:4864:20::82d]:45602)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhangweilst@gmail.com>)
- id 1oPZCn-0000c1-Ir
- for grub-devel@gnu.org; Sat, 20 Aug 2022 20:52:47 -0400
-Received: by mail-yw1-x1133.google.com with SMTP id
- 00721157ae682-3246910dac3so208942687b3.12
- for <grub-devel@gnu.org>; Sat, 20 Aug 2022 17:52:44 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
+ id 1oPi8A-0003Ww-CM
+ for grub-devel@gnu.org; Sun, 21 Aug 2022 06:24:35 -0400
+Received: by mail-qt1-x82d.google.com with SMTP id j17so6094859qtp.12
+ for <grub-devel@gnu.org>; Sun, 21 Aug 2022 03:24:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc;
- bh=8p+IPJ+UOS79AJouxJ9D2UBzbWWt0Dz/ThOxT1fZtOM=;
- b=hFpAe9Pq9xqWVGxqZdk8lSLjMnWa9Kqkr6kOoFGXveEaeGhwqbhZLQgKE347G8Ppkm
- 4wq7M08H9X6qnSynqCak1a03G3Uqi8XGwsAKvilEwNNi9lVpArR9H9jlH60ngIfiJVus
- XetILjf1qWaHfhvmwkj+V8x63HeiEJhKg8vevvwXWW4itz+9Q3zrrnFyy8tk8Jf8UR/R
- EeWi0uKXfp8RiwOOHeTwr+yCWwTLLX5VAf1LB8dc9184tYe+bv1lWNUW7K/lv9gt02ug
- k2so86MNb0ScKW4zu31ciTqVbDtm432SsuG4aFSsHBx4ogbf3b6aMk5PCh+s0bMtOJN5
- TFew==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:from:to:cc;
+ bh=Gm3s3sFvOFgBn733h6tzqAKyoORE0QbGkk/oz1JCo1I=;
+ b=h1Zop8HNyodEv0spI2uAdio7FO8K0PIONDlp7coXQQEMVy++4/jPQ8POj3wnRrCfAI
+ 0dQOxcp5TxNaH4UthYs+zDCfhz/CuMEizjO62na90lcWnhFijY1rSZdDDrwYtIfoZcbO
+ DkBKfp3EyhJ4oCdA1rdrkIf29J0FRjY1jMMokM4TUbxg5b0i30U7pGQYvcv0vQFJuAC8
+ O6/sp+xEzokaqcNRA0V4FghufgDjNPQCS8jwVo9DviRcOv1aVXZkNrcbCY/MXw6JVNeA
+ 4Gdrfh12W9D1wtSM7CNp4Y2rmxwgm+/rMhvKOWkrAjv+YO4kaSPZTjXwgX2oOH1RltVM
+ 08Ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc;
- bh=8p+IPJ+UOS79AJouxJ9D2UBzbWWt0Dz/ThOxT1fZtOM=;
- b=0Djy0BWJLwb738qFkWzMfDLATo2Szepfz5+hnANKGTbLG757XCyvQPxuASbSMinMGc
- 1TX/hnt9HNAt/67bI6QgtFu5IDj1pef1zd5pyy78W8GwgSwmD61C5j9TkCFa0TlQ0uZW
- WT6CnqcPNfuycXsCD4GvqG/jAAjNsIPicSAzcK5I6dwDzBKXlorYbdqqRUZKdfTl3RHS
- XToYiPcYu54aFXcsdWxpvZ9Vyrf8SYOOcu55drD2qbLqovjbASUWVujQO5SmjWDQ8WII
- 44Wza4FJeUuHfOAFlp64RfHbvAz1/v7S6qEQ7igiQr/zfRB5tFiAO3CvtqizN8zoaiQ6
- F+lA==
-X-Gm-Message-State: ACgBeo2fEw6rPFFQiqV4Juye1VDZ2Pjlml/uoSl8j3hpmcDCxL9gT72V
- QGYeMgFy/aVHaiEQqli1ErInO2JsbF9JkfIWoLs=
-X-Google-Smtp-Source: AA6agR595zVrMjiujtbdxOQfWdE/SnXmgQdX4+WQZpZ2ncCSF4k3ksJOIjVn3FX2p2OkMbp5wjbqr2MgbriIFRJYkXA=
-X-Received: by 2002:a81:1946:0:b0:334:9d98:c562 with SMTP id
- 67-20020a811946000000b003349d98c562mr13906906ywz.425.1661043163924; Sat, 20
- Aug 2022 17:52:43 -0700 (PDT)
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-message-state:from:to:cc;
+ bh=Gm3s3sFvOFgBn733h6tzqAKyoORE0QbGkk/oz1JCo1I=;
+ b=jmm554T49kJpW/kllX82krjBPNO2XWn9BVGCUOOGwBMhbYlqTlIrpojsC0FpwFuHIp
+ CuPBgNBQGB9Zak2wbmXC5XYSIqWK1yr3yfFsH2brHQWgFWRP/Kd7YPdcCpQBjJ5j2bw/
+ 9jHIC6//CEnCLUCqBtsk5b6sjWQMnW/5BhNrRqI9QOfvwdlIJAuKhwp21CL+z7BWKusI
+ WFwVrA4OedyIZmRl426RZngpFWAIJxIMz16Go3N1usV3At4TjZFhu/SLq3qOmlE905c1
+ 8vg+7yaE09DiSWLTjcvZWTHSh78uJ7JjGSJ7gHPMQ81tfRNEbNo8UZg9Sx2OAXxJvvPJ
+ 8xiw==
+X-Gm-Message-State: ACgBeo2WHoIx44h/FhubytEmKraT7XVVSCVpuRxE1Y4nU4c3uoTu9O12
+ Lvk+X/hjhkHM2rdQmQtBJE5pnT/QPNU=
+X-Google-Smtp-Source: AA6agR6O9sDvefheOAlxtQA68KrdFvWRLqqjq/9xdLKeWO0tzVNS78muJMCU4LtKMZF4hQ7yEcTC+A==
+X-Received: by 2002:a05:622a:143:b0:344:95bf:8f02 with SMTP id
+ v3-20020a05622a014300b0034495bf8f02mr10013822qtw.202.1661077472797; 
+ Sun, 21 Aug 2022 03:24:32 -0700 (PDT)
+Received: from archbookpro.ht.home
+ (cpe688f2ec66813-cm688f2ec66810.cpe.net.fido.ca. [72.137.15.250])
+ by smtp.gmail.com with ESMTPSA id
+ s13-20020a05620a254d00b006b633dc839esm8500177qko.66.2022.08.21.03.24.32
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 21 Aug 2022 03:24:32 -0700 (PDT)
+From: Denton Liu <liu.denton@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] templates: introduce GRUB_TOP_LEVEL_* vars
+Date: Sun, 21 Aug 2022 06:24:21 -0400
+Message-Id: <20220821102421.169229-1-liu.denton@gmail.com>
+X-Mailer: git-send-email 2.37.2
 MIME-Version: 1.0
-References: <20220723112042.43157-1-zhangweilst@126.com>
- <20220803153305.heiwfxtmv74wwme2@tomti.i.net-space.pl>
- <CAOWMExzqWrJnRYGanTqAXeRbAQXD6PfzF5jUM-PdaqDJcc=37w@mail.gmail.com>
- <20220811171828.bvozp7vsoiqj2d2x@tomti.i.net-space.pl>
- <CAOWMExwKMQ8pXKDDH0gtvAPD+o=t79dFBAHpqWbjRfo3s=e6uA@mail.gmail.com>
- <20220820110048.z6c44vislr2gerfj@tomti.i.net-space.pl>
-In-Reply-To: <20220820110048.z6c44vislr2gerfj@tomti.i.net-space.pl>
-From: Wei Zhang <zhangweilst@gmail.com>
-Date: Sun, 21 Aug 2022 08:52:33 +0800
-Message-ID: <CAOWMExyV6BEaV=W0s56_+u-ZFmb5SWmxwHKmgN4qmEMmstu05w@mail.gmail.com>
-Subject: Re: [PATCH V2] i386: Using 64-bit boot protocol for 64-bit linux
- kernel
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Wei Zhang <zhangweilst@126.com>
-Content-Type: multipart/alternative; boundary="000000000000be0abd05e6b5bf0b"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1133;
- envelope-from=zhangweilst@gmail.com; helo=mail-yw1-x1133.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82d;
+ envelope-from=liu.denton@gmail.com; helo=mail-qt1-x82d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -79,191 +76,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Aug 2022 00:52:47 -0000
+X-List-Received-Date: Sun, 21 Aug 2022 10:24:36 -0000
 
---000000000000be0abd05e6b5bf0b
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+A user may wish to use an image that is not sorted as the "latest"
+version as the top-level entry. For example, in Arch Linux, if a user
+has the LTS and regular kernels installed, `/boot/vmlinuz-linux-lts`
+gets sorted as the "latest" compared to `/boot/vmlinuz-linux`. However,
+a user may wish to use the regular kernel as the default with the LTS
+only existing as a backup.
 
-Daniel Kiper <dkiper@net-space.pl>=E4=BA=8E2022=E5=B9=B48=E6=9C=8820=E6=97=
-=A5 =E5=91=A8=E5=85=AD19:01=E5=86=99=E9=81=93=EF=BC=9A
+Introduce the GRUB_TOP_LEVEL_LINUX and GRUB_TOP_LEVEL_XEN variables to
+allow users to specify the top-level entry.
 
-> On Fri, Aug 12, 2022 at 01:39:42PM +0800, Wei Zhang wrote:
-> > On Fri, Aug 12, 2022 at 1:18 AM Daniel Kiper <dkiper@net-space.pl>
-> wrote:
-> > > On Thu, Aug 04, 2022 at 11:07:30PM +0800, Wei Zhang wrote:
-> > > > On Wed, Aug 3, 2022 at 11:33 PM Daniel Kiper <dkiper@net-space.pl>
-> wrote:
-> > > > > On Sat, Jul 23, 2022 at 07:20:43PM +0800, Wei Zhang wrote:
-> > > > > > From: Wei Zhang <zhangweilst@gmail.com>
-> > > > > >
-> > > > > > Currently GRUB boots linux with 32-bit protocol for 64 bit
-> kernel.
-> > > > > > Thus if both GRUB and linux kernel are in 64-bit, we'll have to
-> go
-> > > > > > through 64-bit grub -> 32-bit boot protocol -> 64-bit kernel
-> > > > > > transitions, and extra instructions have to be executed in the
-> kernel.
-> > > > > >
-> > > > > > Since linux has long ago supported 64-bit boot protocol, we can
-> take
-> > > > > > advantage of that to directly boot to 64-bit kernel.
-> > > > > >
-> > > > > > To do this, first we determine whether the kernel is 64-bit by
-> > > > > > xloadflags (since linux boot protocol 2.12), then we build the
-> > > > > > identity-mapped page table required by the 64-bit kernel, and
-> that's
-> > > > > > it. The memory needed by the page table is allocated after the
-> > > > > > protected kernel image proper.
-> > > > > >
-> > > > > > So if we're in 32-bit GRUB to boot a 64-bit kernel, the
-> transition
-> > > > > > will happen before handing over to the kernel, and if we're in
-> 64-bit
-> > > > > > GRUB, we don't have to go down to 32-bit and back to 64-bit. Th=
-e
-> > > > > > 32-bit kernel boot process will not be affected.
-> > > > > >
-> > > > > > Tested on my 64-bit machine and QEMU.
-> > > > >
-> > > > > Could you tell us what target and platform you configure for the
-> GRUB?
-> > > > > Or send us full GRUB configure command you use?
-> > > >
-> > > > Sure, I mainly focused on x86, and my configure command is:
-> > > > ./configure --target=3Dx86_64 --with-platform=3Defi
-> > >
-> > > This is what I expected. I appreciate your work. Sadly this is not
-> > > a direction which we are heading. So, I have to NAK your patch.
-> >
-> > That's OK. This is just a random thought I had when I was going
-> > through the kernel boot code, and I'm happy that you took a look.
-> >
-> > > However,
-> > > if you want to improve the EFI boot protocol in the GRUB please take
-> > > a look at [1] and my comments starting at [2]. I would really want to
-> > > see the patch set at [1] updated and at some point merged into the GR=
-UB
-> > > upstream.
-> >
-> > I haven't looked into it, but I'll take it if it's not too far beyond m=
-y
-> scope:)
->
-> FYI, Ard reposted it [1].
->
-> Daniel
->
-> [1] https://lists.gnu.org/archive/html/grub-devel/2022-08/msg00187.html
+Signed-off-by: Denton Liu <liu.denton@gmail.com>
+---
+ docs/grub.texi              |  5 +++++
+ util/grub-mkconfig.in       |  2 ++
+ util/grub-mkconfig_lib.in   | 21 +++++++++++++++++++++
+ util/grub.d/10_linux.in     |  4 ++++
+ util/grub.d/20_linux_xen.in |  7 +++++++
+ 5 files changed, 39 insertions(+)
 
-<https://lists.gnu.org/archive/html/grub-devel/2022-08/msg00187.html>
->
-Right, I saw it last night too, thanks.
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 107f66ebc..54bd32882 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1444,6 +1444,11 @@ for all respectively normal entries.
+ The values of these options replace the values of @samp{GRUB_CMDLINE_LINUX}
+ and @samp{GRUB_CMDLINE_LINUX_DEFAULT} for Linux and Xen menu entries.
+ 
++@item GRUB_TOP_LEVEL_LINUX
++@item GRUB_TOP_LEVEL_XEN
++If this option is provided, the given image file will be made the top-level
++entry if the image file is found in the scan.
++
+ @item GRUB_EARLY_INITRD_LINUX_CUSTOM
+ @itemx GRUB_EARLY_INITRD_LINUX_STOCK
+ List of space-separated early initrd images to be loaded from @samp{/boot}.
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index 62335d027..f7ad160b4 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -233,6 +233,8 @@ export GRUB_DEFAULT \
+   GRUB_CMDLINE_NETBSD \
+   GRUB_CMDLINE_NETBSD_DEFAULT \
+   GRUB_CMDLINE_GNUMACH \
++  GRUB_TOP_LEVEL_LINUX \
++  GRUB_TOP_LEVEL_XEN \
+   GRUB_EARLY_INITRD_LINUX_CUSTOM \
+   GRUB_EARLY_INITRD_LINUX_STOCK \
+   GRUB_TERMINAL_INPUT \
+diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+index 634bc8a50..5be49a07c 100644
+--- a/util/grub-mkconfig_lib.in
++++ b/util/grub-mkconfig_lib.in
+@@ -218,6 +218,27 @@ version_sort ()
+    esac
+ }
+ 
++grub_move_entry_to_front ()
++{
++  entry="$1"
++  shift
++
++  entry_found=false
++  for i in "$@"; do
++    if [ "x$i" = "x$entry" ]; then
++      entry_found=true
++    fi
++  done
++
++  if [ "x$entry_found" = xtrue ]; then
++    echo "$entry"
++  fi
++  for i in "$@"; do
++    if [ "x$i" = "x$entry" ]; then continue; fi
++    echo "$i"
++  done
++}
++
+ # One layer of quotation is eaten by "" and the second by sed; so this turns
+ # ' into \'.
+ grub_quote () {
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index c6a1ec935..05e01fc85 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -202,6 +202,10 @@ submenu_indentation=""
+ 
+ reverse_sorted_list=$(echo $list | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ 
++if [ "x$GRUB_TOP_LEVEL_LINUX" != x ]; then
++  reverse_sorted_list=$(grub_move_entry_to_front "$GRUB_TOP_LEVEL_LINUX" ${reverse_sorted_list})
++fi
++
+ is_top_level=true
+ for linux in ${reverse_sorted_list}; do
+   gettext_printf "Found linux image: %s\n" "$linux" >&2
+diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+index 626aed40c..c32bb979f 100644
+--- a/util/grub.d/20_linux_xen.in
++++ b/util/grub.d/20_linux_xen.in
+@@ -245,6 +245,13 @@ submenu_indentation=""
+ reverse_sorted_xen_list=$(echo ${xen_list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ reverse_sorted_linux_list=$(echo ${linux_list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ 
++if [ "x$GRUB_TOP_LEVEL_XEN" != x ]; then
++  reverse_sorted_xen_list=$(grub_move_entry_to_front "$GRUB_TOP_LEVEL_XEN" ${reverse_sorted_xen_list})
++fi
++if [ "x$GRUB_TOP_LEVEL_LINUX" != x ]; then
++  reverse_sorted_linux_list=$(grub_move_entry_to_front "$GRUB_TOP_LEVEL_LINUX" ${reverse_sorted_linux_list})
++fi
++
+ is_top_level=true
+ 
+ for current_xen in ${reverse_sorted_xen_list}; do
+-- 
+2.37.2
 
---=20
-Wei Zhang
-
---000000000000be0abd05e6b5bf0b
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div><br></div><div><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gm=
-ail_attr">Daniel Kiper &lt;<a href=3D"mailto:dkiper@net-space.pl">dkiper@ne=
-t-space.pl</a>&gt;=E4=BA=8E2022=E5=B9=B48=E6=9C=8820=E6=97=A5 =E5=91=A8=E5=
-=85=AD19:01=E5=86=99=E9=81=93=EF=BC=9A<br></div><blockquote class=3D"gmail_=
-quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left-=
-style:solid;padding-left:1ex;border-left-color:rgb(204,204,204)">On Fri, Au=
-g 12, 2022 at 01:39:42PM +0800, Wei Zhang wrote:<br>
-&gt; On Fri, Aug 12, 2022 at 1:18 AM Daniel Kiper &lt;<a href=3D"mailto:dki=
-per@net-space.pl" target=3D"_blank">dkiper@net-space.pl</a>&gt; wrote:<br>
-&gt; &gt; On Thu, Aug 04, 2022 at 11:07:30PM +0800, Wei Zhang wrote:<br>
-&gt; &gt; &gt; On Wed, Aug 3, 2022 at 11:33 PM Daniel Kiper &lt;<a href=3D"=
-mailto:dkiper@net-space.pl" target=3D"_blank">dkiper@net-space.pl</a>&gt; w=
-rote:<br>
-&gt; &gt; &gt; &gt; On Sat, Jul 23, 2022 at 07:20:43PM +0800, Wei Zhang wro=
-te:<br>
-&gt; &gt; &gt; &gt; &gt; From: Wei Zhang &lt;<a href=3D"mailto:zhangweilst@=
-gmail.com" target=3D"_blank">zhangweilst@gmail.com</a>&gt;<br>
-&gt; &gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt; &gt; Currently GRUB boots linux with 32-bit protocol fo=
-r 64 bit kernel.<br>
-&gt; &gt; &gt; &gt; &gt; Thus if both GRUB and linux kernel are in 64-bit, =
-we&#39;ll have to go<br>
-&gt; &gt; &gt; &gt; &gt; through 64-bit grub -&gt; 32-bit boot protocol -&g=
-t; 64-bit kernel<br>
-&gt; &gt; &gt; &gt; &gt; transitions, and extra instructions have to be exe=
-cuted in the kernel.<br>
-&gt; &gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt; &gt; Since linux has long ago supported 64-bit boot pro=
-tocol, we can take<br>
-&gt; &gt; &gt; &gt; &gt; advantage of that to directly boot to 64-bit kerne=
-l.<br>
-&gt; &gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt; &gt; To do this, first we determine whether the kernel =
-is 64-bit by<br>
-&gt; &gt; &gt; &gt; &gt; xloadflags (since linux boot protocol 2.12), then =
-we build the<br>
-&gt; &gt; &gt; &gt; &gt; identity-mapped page table required by the 64-bit =
-kernel, and that&#39;s<br>
-&gt; &gt; &gt; &gt; &gt; it. The memory needed by the page table is allocat=
-ed after the<br>
-&gt; &gt; &gt; &gt; &gt; protected kernel image proper.<br>
-&gt; &gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt; &gt; So if we&#39;re in 32-bit GRUB to boot a 64-bit ke=
-rnel, the transition<br>
-&gt; &gt; &gt; &gt; &gt; will happen before handing over to the kernel, and=
- if we&#39;re in 64-bit<br>
-&gt; &gt; &gt; &gt; &gt; GRUB, we don&#39;t have to go down to 32-bit and b=
-ack to 64-bit. The<br>
-&gt; &gt; &gt; &gt; &gt; 32-bit kernel boot process will not be affected.<b=
-r>
-&gt; &gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt; &gt; Tested on my 64-bit machine and QEMU.<br>
-&gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt; Could you tell us what target and platform you configur=
-e for the GRUB?<br>
-&gt; &gt; &gt; &gt; Or send us full GRUB configure command you use?<br>
-&gt; &gt; &gt;<br>
-&gt; &gt; &gt; Sure, I mainly focused on x86, and my configure command is:<=
-br>
-&gt; &gt; &gt; ./configure --target=3Dx86_64 --with-platform=3Defi<br>
-&gt; &gt;<br>
-&gt; &gt; This is what I expected. I appreciate your work. Sadly this is no=
-t<br>
-&gt; &gt; a direction which we are heading. So, I have to NAK your patch.<b=
-r>
-&gt;<br>
-&gt; That&#39;s OK. This is just a random thought I had when I was going<br=
->
-&gt; through the kernel boot code, and I&#39;m happy that you took a look.<=
-br>
-&gt;<br>
-&gt; &gt; However,<br>
-&gt; &gt; if you want to improve the EFI boot protocol in the GRUB please t=
-ake<br>
-&gt; &gt; a look at [1] and my comments starting at [2]. I would really wan=
-t to<br>
-&gt; &gt; see the patch set at [1] updated and at some point merged into th=
-e GRUB<br>
-&gt; &gt; upstream.<br>
-&gt;<br>
-&gt; I haven&#39;t looked into it, but I&#39;ll take it if it&#39;s not too=
- far beyond my scope:)<br>
-<br>
-FYI, Ard reposted it [1].<br>
-<br>
-Daniel<br>
-<br>
-[1] <a href=3D"https://lists.gnu.org/archive/html/grub-devel/2022-08/msg001=
-87.html" rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/archive=
-/html/grub-devel/2022-08/msg00187.html</a></blockquote><blockquote class=3D=
-"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;borde=
-r-left-style:solid;padding-left:1ex;border-left-color:rgb(204,204,204)" dir=
-=3D"auto"><a href=3D"https://lists.gnu.org/archive/html/grub-devel/2022-08/=
-msg00187.html" rel=3D"noreferrer" target=3D"_blank"></a><br>
-</blockquote></div></div>Right, I saw it last night too, thanks.<div><br></=
-div>-- <br><div dir=3D"ltr" class=3D"gmail_signature" data-smartmail=3D"gma=
-il_signature">Wei Zhang</div>
-
---000000000000be0abd05e6b5bf0b--
 
