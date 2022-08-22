@@ -1,83 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oQDlp-0001h2-2Y
-	for mharc-grub-devel@gnu.org; Mon, 22 Aug 2022 16:11:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51216)
+	id 1oQELW-0001MQ-RS
+	for mharc-grub-devel@gnu.org; Mon, 22 Aug 2022 16:48:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39788)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oQDln-0001gr-Ek
- for grub-devel@gnu.org; Mon, 22 Aug 2022 16:11:35 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:46691)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oQDll-0001vP-3L
- for grub-devel@gnu.org; Mon, 22 Aug 2022 16:11:34 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1661199090;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=3BOfUSZDFPcwA+wt+ix3UKsqUPvrQkc3ZFRatSDgwbk=;
- b=iNW62AW63iUc4RT2jIWO/7FDz5FDABzLrtULXMItX6dW7UY8/tS5czSGVRg9k03UA2WKbJ
- YKX3arQeWIzQ71jqxTN921joi0xe4hSvd9e+dIr8cTPGBI+RiwNFAWSKlVDaR5NwqCUDrQ
- XqwCK78t6CAXpzkE+7UsCjZjyksIjqs=
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-131-DHmJcSF8OVaneixYGLab4Q-1; Mon, 22 Aug 2022 16:11:26 -0400
-X-MC-Unique: DHmJcSF8OVaneixYGLab4Q-1
-Received: by mail-qt1-f199.google.com with SMTP id
- y12-20020ac8708c000000b00342f1bb8428so9037249qto.5
- for <grub-devel@gnu.org>; Mon, 22 Aug 2022 13:11:26 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oQELS-0001KS-ER
+ for grub-devel@gnu.org; Mon, 22 Aug 2022 16:48:26 -0400
+Received: from mail-qk1-x730.google.com ([2607:f8b0:4864:20::730]:41922)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oQELP-00074U-EQ
+ for grub-devel@gnu.org; Mon, 22 Aug 2022 16:48:26 -0400
+Received: by mail-qk1-x730.google.com with SMTP id w18so8851869qki.8
+ for <grub-devel@gnu.org>; Mon, 22 Aug 2022 13:48:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
+ bh=fRyDIU/GZPPrKrnq/+HLJ6qhX2M7DrFcO/DwOh2beYY=;
+ b=x3Q1iZN56w73TzCxTlCWQ7GywZ/Vs8GEC0cHn/PWVEu0UUxnUZTYmt+DMNzY4Nu/JA
+ /aFaJfRutRTuZmWa0sHjifWht6wew6bvYAFDMgSN0YfeVe4cDgp3EAGeXW7lWnNqaPe1
+ ARevjTGVffG0EdA6+mQzkEG1wNWWrpCdW2IrnIUTxBDKitDCz+sBTp6SUHjVnwq0onxj
+ peO3QvkVWlGxwjv7prA6g6XL4W0zWaPNwgDiMbJotpDTINhDxvxdDw0mG79virA66aFd
+ oK5W/mJVUcesBL8AmazZRKSgYMZyvIXhfT3taJFH2d1zxURHg39C8/LJ7z3lnOGSnW2W
+ /d7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:x-gm-message-state:from:to:cc;
- bh=3BOfUSZDFPcwA+wt+ix3UKsqUPvrQkc3ZFRatSDgwbk=;
- b=gwxJ5cpoIXCWJOCTLJ1YrS6f3WDupR5aZpJe0Dayk43LZ/MZuP4DBqfBjV9+YRDnlf
- DvztrI7l+R97LSbZbqsVwiUj32eMN34zfvGZ26zDK7LUp1M5WYGGGuHYsxFVmVhPKcp8
- di/Gcx97c73apN27CvD50RQ9OeFjxTnFjNwQvjybZ1ucIY/ATVT4kftEa26tvrCG93Ye
- LWwkU3YceIaHByYIIk6Ao4aFStZOc7hQAOzKO2vFCRPnGGu4Kkn1U4Ol+iWRrkTOt9t/
- 7az9RDa54VATBPNjc/GhT9LIkT9v0p8bNMaCDTOB2r7GnJJuZRuzGzgzLxzUQFibXZsu
- LdIQ==
-X-Gm-Message-State: ACgBeo0NM0qWFkGX6O4AwboZHmnkDOe0wCs5Cr6PPa5ISo2KUaQVlpjx
- pMqTgHVwj730uEuHOI4VS7I3YHR9Ekzt9lcMGWC2R2zMUXDSpzon6ZJ7dUjVj4qEPmsRrLEfF7m
- aYdJgqQ1UNTY=
-X-Received: by 2002:a05:6214:1c8c:b0:46e:15b2:3f35 with SMTP id
- ib12-20020a0562141c8c00b0046e15b23f35mr17501071qvb.76.1661199086244; 
- Mon, 22 Aug 2022 13:11:26 -0700 (PDT)
-X-Google-Smtp-Source: AA6agR6+QcC62/pdC2HracKtBUj6vkXazug/FgjpXhqTYEMC1CpMRhjPovZOIzsM2ryw/DOwSWGRTg==
-X-Received: by 2002:a05:6214:1c8c:b0:46e:15b2:3f35 with SMTP id
- ib12-20020a0562141c8c00b0046e15b23f35mr17501044qvb.76.1661199085941; 
- Mon, 22 Aug 2022 13:11:25 -0700 (PDT)
-Received: from localhost ([2601:184:4181:74c0:862e:5809:ed9e:e10e])
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc;
+ bh=fRyDIU/GZPPrKrnq/+HLJ6qhX2M7DrFcO/DwOh2beYY=;
+ b=YzbBttY9sXbYL4rYJKoQ8waDqoOBCXBRIv4ujLQpn5wzbhACWJtrDVkRr5elPUTPzO
+ cFBRow8D5OHBbs5dScecipcolRMOrA5bx5DRPOccaVEVJ68VUr62luF86bUflWxprFV8
+ rW/VGmzg8J5Dv31i1tnej2+wUoq6LtWTU/yPYO802Z73Htb3UvztWjPEXXGvaqFbjTtD
+ 6KcV+3PKhpyxTMgzxiPL2D0Vg3zdIL21E/sgXNkqXlLB8bkQS3DY7nABtwossfonjFyA
+ ruvdsg2PCcsXAbR4tohyum5VJsFjlNE52+bbaORDEwc/IWeA4IvujGEt5DU31v5hX5Xw
+ I+Xg==
+X-Gm-Message-State: ACgBeo28nKil9DLxLLVoA8Vea5gGn4uO2aYhyjF0ek9WiZjbHv1xQMNC
+ hTp3ZQBReFiOYs5n3st5l3yDnXbrIi41iQ==
+X-Google-Smtp-Source: AA6agR6nHF9/k63ZaeGuh+iLMxRk8eqmN+S4mdTrP81oJA2pTrsmuRGm1QuzAqa/AwS/Al1TEPGtXA==
+X-Received: by 2002:a37:bb04:0:b0:6b8:f051:924b with SMTP id
+ l4-20020a37bb04000000b006b8f051924bmr13695666qkf.32.1661201300240; 
+ Mon, 22 Aug 2022 13:48:20 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- f22-20020a05620a409600b006bad20a6cfesm12894463qko.102.2022.08.22.13.11.25
+ cf17-20020a05622a401100b0034358bfc3c8sm9584211qtb.67.2022.08.22.13.48.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 22 Aug 2022 13:11:25 -0700 (PDT)
-From: Robbie Harwood <rharwood@redhat.com>
-To: development@efficientek.com
-Cc: grub-devel@gnu.org, dkiper@net-space.pl, pmenzel@molgen.mpg.de,
- javierm@redhat.com
-Subject: Re: [PATCH v4 5/5] Don't display a uefi-firmware entry if it's not
- supported
-In-Reply-To: <20220819172619.777e928e@crass-HP-ZBook-15-G2>
-References: <20220818175013.82579-1-rharwood@redhat.com>
- <20220818175013.82579-6-rharwood@redhat.com>
- <20220819172619.777e928e@crass-HP-ZBook-15-G2>
-Date: Mon, 22 Aug 2022 16:11:22 -0400
-Message-ID: <jlgczcsm42d.fsf@redhat.com>
+ Mon, 22 Aug 2022 13:48:19 -0700 (PDT)
+Date: Mon, 22 Aug 2022 15:48:16 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2] grub-core/kern/corecmd: Quote variable values when
+ displayed by the set command
+Message-ID: <20220822154816.72200b70@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220819230735.6ys2fdnaagvrwgsw@tomti.i.net-space.pl>
+References: <20220819223824.421556-1-development@efficientek.com>
+ <20220819230735.6ys2fdnaagvrwgsw@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::730;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x730.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -90,89 +82,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Aug 2022 20:11:35 -0000
+X-List-Received-Date: Mon, 22 Aug 2022 20:48:28 -0000
 
---=-=-=
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+On Sat, 20 Aug 2022 01:07:35 +0200
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-Glenn Washburn <development@efficientek.com> writes:
+> On Fri, Aug 19, 2022 at 05:38:24PM -0500, Glenn Washburn wrote:
+> > Variable values may contain spaces at the end or newlines. However, when
+> > displayed without quotes this is not obvious and can lead to confusion as
+> > to the actual contents of variables. Also for some variables grub_env_get()
+> > returns a NULL pointer instead of a pointer to an empty string and
+> > previously would be printed as 'var=(null)'. Now such variables will be
+> > displayed as 'var=""'.
+> 
+> Better but...
+> 
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/kern/corecmd.c | 5 ++++-
+> >  1 file changed, 4 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/grub-core/kern/corecmd.c b/grub-core/kern/corecmd.c
+> > index fc54f43f2..10b595d6b 100644
+> > --- a/grub-core/kern/corecmd.c
+> > +++ b/grub-core/kern/corecmd.c
+> > @@ -40,7 +40,10 @@ grub_core_cmd_set (struct grub_command *cmd __attribute__ ((unused)),
+> >      {
+> >        struct grub_env_var *env;
+> >        FOR_SORTED_ENV (env)
+> > -	grub_printf ("%s=%s\n", env->name, grub_env_get (env->name));
+> > +	{
+> > +	  val = grub_env_get (env->name);
+> > +	  grub_printf ("%s=\"%s\"\n", env->name, val ? val : "");
+> 
+> Maybe I am overzealous but what will happen if value contains "$"
+> character, e.g. "$var", and somebody wants copy-pasta this value with
+> "" around?  I think '' instead of "" would be better here. IIRC '' works
+> in GRUB shell like it works in regular shell.
 
-> On Thu, 18 Aug 2022 13:50:13 -0400
-> Robbie Harwood <rharwood@redhat.com> wrote:
->
->> Add a new --is-supported option to commands/efi/efifwsetup and
->> conditionalize display on it.
->>=20
->> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
->> ---
->>  grub-core/commands/efi/efifwsetup.c | 3 +++
->>  util/grub.d/30_uefi-firmware.in     | 2 +-
->>  2 files changed, 4 insertions(+), 1 deletion(-)
->>=20
->> diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/ef=
-i/efifwsetup.c
->> index cb4b6ff18c..53d23deea7 100644
->> --- a/grub-core/commands/efi/efifwsetup.c
->> +++ b/grub-core/commands/efi/efifwsetup.c
->> @@ -40,6 +40,9 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((u=
-nused)),
->>    grub_size_t oi_size;
->>    static grub_efi_guid_t global =3D GRUB_EFI_GLOBAL_VARIABLE_GUID;
->>=20=20
->> +  if (argc >=3D 1 && grub_strcmp(args[0], "--is-supported") =3D=3D 0)
->> +    return !efifwsetup_is_supported ();
->> +
->>    if (!efifwsetup_is_supported ())
->>  	  return grub_error (GRUB_ERR_INVALID_COMMAND,
->>  			     N_("reboot to firmware setup is not supported by the current fi=
-rmware"));
->> diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmw=
-are.in
->> index b6041b55e2..78aef67d78 100644
->> --- a/util/grub.d/30_uefi-firmware.in
->> +++ b/util/grub.d/30_uefi-firmware.in
->> @@ -31,7 +31,7 @@ LABEL=3D"UEFI Firmware Settings"
->>  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n=
-" >&2
->>=20=20
->>  cat << EOF
->> -if [ "\$grub_platform" =3D "efi" ]; then
->> +if [ "\$grub_platform" =3D "efi" ] && fwsetup --is-supported; then
->
-> I don't believe that grub currently supported the && syntax. I just
-> tested and I'm getting syntax errors.
->
-> Untested, but I believe the following should work:
->
->   fwsetup --is-supported
->   if [ "\$grub_platform" =3D "efi" -a "\$?" =3D "0" ]; then
+Sure, single quotes seem good.
 
-Good catch, thanks.
+> 
+> Additionally, what if the value contains '"' characters? Should we
+> escape them?
 
-Be well,
-=2D-Robbie
+Yes, this would be ideal. I don't really want to be the one to implement
+this though. The use case that I care about it seeing when variables
+have whitespace at the end of the value. This is more for debugging
+GRUB script that is _not_ created with the intention of making the
+output of set trick the user. Also I don't have grub script in
+variables (though this could be reasonable with someone using exec), so
+its not an issue for me.
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
+> 
+> And a nit... I prefer s/val ?/(val != NULL) ?/.
 
------BEGIN PGP SIGNATURE-----
+Yep, of course.
 
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmMD4usUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEJQexAAo7kXV9yRXUfVqXEvkQe4MVb2Lo4j
-97D18Fmjo1+QzE2Ots0uuCciZTjjup60T4VBggdGBLPDKG0OksXdvZoqPC26Qy39
-qnSL23r8Lg/0uLv+HNF779GV1AADIr4FB1IzXQlJzdtKhUbJ7bubbyWD2TG8Cchd
-kinMqxWltBL3aK2M8bxEnBerrYnkoMTvrw9zGihIvSvWSNkX7E/XKj4obG7ZH20q
-M3UAyOw9EyZJScRNb3RdBP7Xt9vQA8SDFU40sUEJsVaXkWmtUECyFlsBP2979AZr
-NLKbGHEj1Ahq3JqnVaWK7Molnkw0Nkxmx5fha0HIaZb5Wtd2QHKTpvPi9Zz3MHKe
-ns2Q0xFtWMCmvmw8SChmfn3GpnwhDj/NrtVZvfxK6T8/mT0FMjiAC/WemqqM7zpR
-Tj+IPsEK/5JAkXs7/9FPBCvvxL/dTGSVGb2PSx1ln1x0fWwGLw1UPo6JOEcTNMOO
-50XWhmJfinQNSI7Y27n+3AAV96HimWaNuqp/UH0A7AdZQh5O6iQhp2pznX8BR+dQ
-YuFazL61TiEokTL4HrUtjJKWPP0yCAuXaCfUlUr/RWljkwYE9c22/YMLDEEfuYsE
-ggU78mAiDQTVEb1deNeFnuSp0etdoEQqe9yV8YbXXQ3qO+0gF8GI+qHNLySRMNqX
-jz6obWPOYU4nwco=
-=hM9W
------END PGP SIGNATURE-----
---=-=-=--
-
+Glenn
 
