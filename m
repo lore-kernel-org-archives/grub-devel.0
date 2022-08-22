@@ -1,53 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oPnaW-00018D-8K
-	for mharc-grub-devel@gnu.org; Sun, 21 Aug 2022 12:14:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47126)
+	id 1oQ9m5-0004Le-C5
+	for mharc-grub-devel@gnu.org; Mon, 22 Aug 2022 11:55:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52762)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcan@marcan.st>) id 1oPnaU-00017q-3n
- for grub-devel@gnu.org; Sun, 21 Aug 2022 12:14:10 -0400
-Received: from marcansoft.com ([212.63.210.85]:45638 helo=mail.marcansoft.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcan@marcan.st>) id 1oPnaR-0008ID-CE
- for grub-devel@gnu.org; Sun, 21 Aug 2022 12:14:09 -0400
-Received: from [127.0.0.1] (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- (Authenticated sender: marcan@marcan.st)
- by mail.marcansoft.com (Postfix) with ESMTPSA id 7540842614;
- Sun, 21 Aug 2022 16:14:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=marcan.st; s=default;
- t=1661098442; bh=gYPSTM7aUIvBjSLeBSMsweLzMW9hksNlMmR4Ebeh/RU=;
- h=Date:To:References:From:Subject:In-Reply-To;
- b=k+iISQYYNOfqN0mEp/pjXiWzk2lU/jBrf15IDNrPV+lTu8RhQ2zn4KSnl7NbCkZyx
- LxVM+ZYz6JC8squ7MhuMb4Yv/bgBabqPjJooO/++Gf3ilgnpi4o2TFcZ8fTiUck186
- O62PQvcTI9PaDihQoHaB1hQn2VLxtwrTE/8V18RjTSg2aLTYI7SAwOTaQPKCw/9vAP
- u8gpLuc58tJtwy+j2Cj0OUothd8TpZMBU5u8CnO0wcaN3XScu0H2RwT9vUIf9mycRI
- Du/gn7KgwXd7ZMy14XrvBvI8F3NtkL85RL4EYI5t9hFOK1HCjd/ua/GMHyqJYX0WfO
- 7qqC1ol2fmwYA==
-Message-ID: <bfdcd04e-a642-64d7-a6ef-3e93ef5baefa@marcan.st>
-Date: Mon, 22 Aug 2022 01:13:57 +0900
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1oQ9m3-0004GY-Nz
+ for grub-devel@gnu.org; Mon, 22 Aug 2022 11:55:35 -0400
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629]:46846)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1oQ9m2-0005mT-3o
+ for grub-devel@gnu.org; Mon, 22 Aug 2022 11:55:35 -0400
+Received: by mail-pl1-x629.google.com with SMTP id jm11so10287590plb.13
+ for <grub-devel@gnu.org>; Mon, 22 Aug 2022 08:55:33 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=mime-version:message-id:date:references:in-reply-to:subject:to:from
+ :from:to:cc; bh=KQdzHshp29HelrYYvaLvWwMOswtdaz3XWzh2ALeIfZg=;
+ b=GWDwgAgGuWvff7USLQs2ACAOoWViCFaYz6Lw/FSGvKQUgCaIo9jFuGR0BI3SMwamSA
+ HdYZfJOBFxl3XSroF0VxdHZqcHyepGwQOKmSfrjiO76drv+IoIBr8ki53n9/l8FovnRj
+ wNgpNeTR2UaJDzRcs56/qU0csyMBPeDsxnWOQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=mime-version:message-id:date:references:in-reply-to:subject:to:from
+ :x-gm-message-state:from:to:cc;
+ bh=KQdzHshp29HelrYYvaLvWwMOswtdaz3XWzh2ALeIfZg=;
+ b=b2zhgl6smuYbZEqE4oQhDNm3i/e1KkwFU2AOML6IR2kSWOvldOyElxtSiknz6iB/+o
+ De8MoA2xQyO9zK1gXYIGXDZn7WiB1Ty5g+lZ6bt0tAQLbFKoF+WN0q36LOhGf7qKfBm1
+ z3vBpNE+mCrsZJhLhoriiTufOA9vVJqFoU/i1pJgBF0fCs8BSBn3NVvwpTkbzcThpi6B
+ uH0yoi1gtk4/BWSXcvACH8iwyVR/+e34/eL0i9CK+SwDf20kwipaHcKoXBHKLOaTCMWN
+ cezhXj/hy8CnhsmTBmnReKicfe3i9VXkjbXnTAaWqEUqHoWZmiySRqk82xNpdNBjP+FD
+ xXOw==
+X-Gm-Message-State: ACgBeo2o/Y4uY2Pywbvc54hDST5qXD4vvLwA6xd7mDjIfTTUU8UaVjFF
+ cErTlczlN6yJHMLWTbA+B6GQjlBhGBPkZQ==
+X-Google-Smtp-Source: AA6agR66X+57Jw5h6qSD6Wp7eh28Hkocr3ooOW3bBzkCiVMQcDcz69wBYBIF/yPTmVV17OU/qSpJzg==
+X-Received: by 2002:a17:90b:3b46:b0:1fb:5993:f893 with SMTP id
+ ot6-20020a17090b3b4600b001fb5993f893mr587691pjb.229.1661183731700; 
+ Mon, 22 Aug 2022 08:55:31 -0700 (PDT)
+Received: from localhost ([2001:4479:e300:5b00:159b:82e5:ae2c:2c01])
+ by smtp.gmail.com with ESMTPSA id
+ x64-20020a628643000000b005368192372fsm3213659pfd.200.2022.08.22.08.55.30
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 22 Aug 2022 08:55:31 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH 2/2] diskfilter: don't make a RAID array with more than
+ 1024 disks
+In-Reply-To: <20220821122236.32491-2-dja@axtens.net>
+References: <20220821122236.32491-1-dja@axtens.net>
+ <20220821122236.32491-2-dja@axtens.net>
+Date: Tue, 23 Aug 2022 01:55:26 +1000
+Message-ID: <877d30uvbl.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.9.1
-Content-Language: es-ES
-To: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
- Patrick Steinhardt <ps@pks.im>
-References: <20220820152412.158952-1-marcan@marcan.st>
- <87mtbxojuk.fsf@dja-thinkpad.axtens.net>
-From: Hector Martin <marcan@marcan.st>
-Subject: Re: [PATCH] kern/efi/mm: Double the default heap size
-In-Reply-To: <87mtbxojuk.fsf@dja-thinkpad.axtens.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=212.63.210.85; envelope-from=marcan@marcan.st;
- helo=mail.marcansoft.com
+Content-Type: text/plain
+Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x629.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -61,56 +72,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Aug 2022 16:14:10 -0000
+X-List-Received-Date: Mon, 22 Aug 2022 15:55:36 -0000
 
-On 21/08/2022 21.35, Daniel Axtens wrote:
-> Hi Hector,
-> 
-> Thanks for your patch and for taking the trouble to put it together.
-> 
->> GRUB is already running out of memory on Apple M1 systems, causing
->> graphics init to fail, as of the latest Git changes. Since dynamic
->> growing of the heap isn't done yet, double the default heap size for
->> now.
-> 
-> Huh, weird - those changes have landed in git, see commit 887f98f0db43
-> ("mm: Allow dynamically requesting additional memory regions") for the
-> overarching support and commit 1df2934822df ("kern/efi/mm: Implement
-> runtime addition of pages"). It's not done on PowerPC, but if you're in
-> EFI-land then it should complete.
-> 
-> The only reason I can think of off the top of my head where you would be
-> having issues that your patch fixes is if we somehow need more memory to
-> even get to the point where we can ask firmware for more memory. I
-> suppose that's within the realm of possibility.
+Daniel Axtens <dja@axtens.net> writes:
 
-Interesting. I missed the indirection through the function pointer...
-but either way, I do indeed have those commits in the broken tree that
-Arch Linux ARM started shipping yesterday (0c6c1aff2a, which isn't
-actually current master but it's from a couple weeks ago). The previous
-version was 2f4430cc0, which doesn't have it, so I wonder if there was
-actually a regression involved?
+> This is 'belt and braces' with the last fix: we end up trying to use
+> too much memory in situations like corrupted Linux software raid setups
+> purporting to usew a huge number of disks. Simply refuse to permit such
+> configurations.
+>
+> 1024 is a bit arbitrary, yes, and I feel a bit like I'm tempting fate
+> here, but I think 1024 disks in an array (that grub has to read to boot!)
+> should be enough for anyone.
+>
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
+> ---
+>  grub-core/disk/diskfilter.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+>
+> diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
+> index 4ac50320ef4e..79c5f4db940a 100644
+> --- a/grub-core/disk/diskfilter.c
+> +++ b/grub-core/disk/diskfilter.c
+> @@ -1046,6 +1046,13 @@ grub_diskfilter_make_raid (grub_size_t uuidlen, char *uuid, int nmemb,
+>    struct grub_diskfilter_pv *pv;
+>    grub_err_t err;
+>  
+> +  /* We choose not to support more than 1024 disks */
+> +  if (nmemb > 1024)
 
-What I see is that GRUB briefly flashes an out of memory error and fails
-to set the graphics mode, then ends up in text mode. My best guess
-without digging further is that it fails to allocate a framebuffer or
-console text buffer (since these machines have higher resolution screens
-than most, this might not have come up elsewhere). But I don't see why
-that would have to happen before it's allowed?
+Ergh, nmemb is an int; I will do a v2 that also checks that it's greater
+than 0 (or 1, given that it's RAID? I will do some tests.)
 
-> I f my maths are right, this bumps up the initial allocation from 1M to
-> 2M.
-
-Correct.
-
-> I think your experience tends to disprove the hypothesis that we
-> could get away with a very small initial allocation (which was the
-> thinking when the initial dynamic allocation patch set went in), so I'm
-> wondering if we should take this opportunity to allocate 16M or 32M or
-> something. My powerpc proposal kept the initial allocation at 32MB, I
-> think that's probably sane for EFI too?
-
-I think that makes sense.
-
-- Hector
+-- d
 
