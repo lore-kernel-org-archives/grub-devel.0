@@ -1,53 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oQkhz-0003Zt-MR
-	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2022 03:21:51 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60844)
+	id 1oQknd-0007am-7D
+	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2022 03:27:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35452)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1oQkht-0003X5-LM
- for grub-devel@gnu.org; Wed, 24 Aug 2022 03:21:50 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:49503)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1oQkhq-0004wY-37
- for grub-devel@gnu.org; Wed, 24 Aug 2022 03:21:44 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.95) with esmtps (TLS1.3)
- tls TLS_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1oQkhn-0029Eg-Rt; Wed, 24 Aug 2022 09:21:39 +0200
-Received: from p57bd967e.dip0.t-ipconnect.de ([87.189.150.126]
- helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.95)
- with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1oQkhn-004BaV-Lm; Wed, 24 Aug 2022 09:21:39 +0200
-Message-ID: <181a0e9e-cf1c-a11f-e30f-2b14093462ad@physik.fu-berlin.de>
-Date: Wed, 24 Aug 2022 09:21:39 +0200
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1oQknb-0007Yw-JV
+ for grub-devel@gnu.org; Wed, 24 Aug 2022 03:27:39 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:39468 helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oQknQ-0005pY-8R
+ for grub-devel@gnu.org; Wed, 24 Aug 2022 03:27:37 -0400
+Received: from localhost.localdomain (unknown [192.168.200.1])
+ by localhost.localdomain (Coremail) with SMTP id
+ AQAAf8Bx5OHU0gVj94gIAA--.38405S2; 
+ Wed, 24 Aug 2022 15:27:16 +0800 (CST)
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+To: grub-devel@gnu.org
+Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
+ Xiaotian Wu <wuxiaotian@loongson.cn>
+Subject: [PATCH v10 00/11] Add support for LoongArch
+Date: Wed, 24 Aug 2022 15:26:53 +0800
+Message-Id: <20220824072703.6469-1-wuxiaotian@loongson.cn>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.1.2
-Subject: Re: [PATCH] Remove HFS support
-Content-Language: en-US
-To: Daniel Axtens <dja@axtens.net>
-References: <20220819135755.vpfkmfyvysmdbzov@tomti.i.net-space.pl>
- <0F68F479-0EC8-4BF8-B21D-81B5FC725226@physik.fu-berlin.de>
- <871qtbowcj.fsf@dja-thinkpad.axtens.net>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-In-Reply-To: <871qtbowcj.fsf@dja-thinkpad.axtens.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 87.189.150.126
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: AQAAf8Bx5OHU0gVj94gIAA--.38405S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGFy5Cw4Dur1UKr4kuF17Jrb_yoWrXr4kpF
+ W5uF1fKr48Gry7Aws7JasrWF43Aa1xuFy3W3Wagr1UCry2yr18XF4aqF13Za43Z39rKryj
+ grn7K3W8W3ZrZaDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAICGMEw1kSZwACsL
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -60,53 +49,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Aug 2022 07:21:50 -0000
+X-List-Received-Date: Wed, 24 Aug 2022 07:27:39 -0000
 
-On 8/20/22 15:53, Daniel Axtens wrote:
-> Really, plain HFS, not HFS+? Wowsers!
+LoongArch is a new Loongson 3A5000 CPU instruction set, you can read
+documents[1] or visit the development community[2] to get more information.
 
-Yes, we're currently using HFS.
+[1]: https://loongson.github.io/LoongArch-Documentation/README-EN.html
+[2]: https://github.com/loongson
 
-> Just to be clear, by PowerMacs you mean Macs with PowerPC chips, so
-> machines last produced around 2006?
+This patchset adds support for LoongArch to boot the kernel.
 
-Yes.
+Please review the patches, thank you.
 
-> Have you checked that you can't boot them with HFS+? Because HFS+
-> came in 1998, which was (AFAICT) pretty early on in the G3 lifecycle. So
-> I'd be really surprised if the firmware didn't support booting from
-> HFS+. I'd be very keen to hear.
+v1->v2:
+- rebase on the last commit.
+- fix some errors.
+- change the year to 2022 for the new files.
 
-I have not tested that due to lack of time. The problem is that some early
-firmware versions might have issues with HFS+ that we haven't verified
-yet.
+v2->v3:
+- based on the last commit.
+- add a comment to setjmp.S
+- complete LoongArch support for grub-mkrescue
 
-> Anyway, if I've understood correctly, the _most recent_ PowerMacs date
-> from around 16 years ago, and potentially the machines broken by this
-> would be even older. I still think that's in the domain of
-> retrocomputing and I don't understand the use case for running modern
-> software on something where the performance per watt is worse than a
-> recent raspberry pi.
+v3->v4:
+- based on the last commit.
 
-What's wrong with retrocomputing? Debian's popcon currently reports more
-machines running the 32-bit big-endian Debian port than the 64-bit little
-endian port, see [1].
+v4->v5:
+- Fix make distcheck failed.
+- Add tests support.
+- based on the last commit.
 
-I understand the need to sometimes get rid of old code, but since the HFS
-module can be blacklisted as Vladimir explains, I don't really understand
-the reasoning in this particular case.
+v5->v6:
+- Support new relocation types.
+- Fix some test cases.
 
-FWIW, Gentoo also still uses HFS for booting PowerMacs [2].
+v6->v7:
+- Fix typo
+- change for test cases.
 
-Adrian
+v7->v8:
+- change for test cases.
 
-> [1] https://popcon.debian.org/
-> [2] https://wiki.gentoo.org/wiki/GRUB_on_Open_Firmware_(PowerPC)
+v8->v9:
+- limit memory allocation to less than 4G
+
+v9->v10:
+- based on the last commit.
+- add efistub kernel support
+
+Xiaotian Wu (11):
+  PE: Add LoongArch definitions
+  Add LoongArch definitions
+  LoongArch: Add setjmp implementation
+  LoongArch: Add early startup code
+  LoongArch: Add stubs for Linux loading commands
+  LoongArch: Add awareness for LoongArch relocations
+  LoongArch: Add auxiliary files
+  LoongArch: Add to build system
+  LoongArch: Support new relocation types
+  LoongArch: add efistub kernel support
+  tests: add support for LoongArch
+
+ Makefile.util.def                        |   1 +
+ conf/Makefile.common                     |   3 +
+ configure.ac                             |  24 +-
+ gentpl.py                                |  27 +-
+ grub-core/Makefile.am                    |   6 +
+ grub-core/Makefile.core.def              |  16 +
+ grub-core/kern/efi/mm.c                  |   3 +-
+ grub-core/kern/loongarch64/cache.c       |  39 +++
+ grub-core/kern/loongarch64/cache_flush.S |  33 ++
+ grub-core/kern/loongarch64/dl.c          | 167 ++++++++++
+ grub-core/kern/loongarch64/dl_helper.c   | 270 ++++++++++++++++
+ grub-core/kern/loongarch64/efi/init.c    |  77 +++++
+ grub-core/kern/loongarch64/efi/startup.S |  34 +++
+ grub-core/lib/efi/halt.c                 |   2 +-
+ grub-core/lib/loongarch64/setjmp.S       |  69 +++++
+ grub-core/lib/setjmp.S                   |   2 +
+ grub-core/loader/loongarch64/linux.c     | 374 +++++++++++++++++++++++
+ include/grub/dl.h                        |   1 +
+ include/grub/efi/api.h                   |   2 +-
+ include/grub/efi/efi.h                   |   2 +-
+ include/grub/efi/pe32.h                  |  36 ++-
+ include/grub/elf.h                       |  28 ++
+ include/grub/loongarch64/efi/memory.h    |  24 ++
+ include/grub/loongarch64/linux.h         |  43 +++
+ include/grub/loongarch64/reloc.h         | 111 +++++++
+ include/grub/loongarch64/setjmp.h        |  27 ++
+ include/grub/loongarch64/time.h          |  28 ++
+ include/grub/loongarch64/types.h         |  34 +++
+ include/grub/util/install.h              |   1 +
+ tests/ahci_test.in                       |   2 +-
+ tests/ehci_test.in                       |   2 +-
+ tests/ohci_test.in                       |   2 +-
+ tests/pata_test.in                       |   2 +-
+ tests/uhci_test.in                       |   2 +-
+ tests/util/grub-shell.in                 |  14 +
+ util/grub-install-common.c               |  49 +--
+ util/grub-install.c                      |  16 +
+ util/grub-mkimagexx.c                    | 164 +++++++++-
+ util/grub-mknetdir.c                     |   1 +
+ util/grub-mkrescue.c                     |   8 +
+ util/grub-module-verifier.c              |  31 ++
+ util/mkimage.c                           |  16 +
+ 42 files changed, 1729 insertions(+), 64 deletions(-)
+ create mode 100644 grub-core/kern/loongarch64/cache.c
+ create mode 100644 grub-core/kern/loongarch64/cache_flush.S
+ create mode 100644 grub-core/kern/loongarch64/dl.c
+ create mode 100644 grub-core/kern/loongarch64/dl_helper.c
+ create mode 100644 grub-core/kern/loongarch64/efi/init.c
+ create mode 100644 grub-core/kern/loongarch64/efi/startup.S
+ create mode 100644 grub-core/lib/loongarch64/setjmp.S
+ create mode 100644 grub-core/loader/loongarch64/linux.c
+ create mode 100644 include/grub/loongarch64/efi/memory.h
+ create mode 100644 include/grub/loongarch64/linux.h
+ create mode 100644 include/grub/loongarch64/reloc.h
+ create mode 100644 include/grub/loongarch64/setjmp.h
+ create mode 100644 include/grub/loongarch64/time.h
+ create mode 100644 include/grub/loongarch64/types.h
 
 -- 
-  .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer
-`. `'   Physicist
-   `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+2.35.1
 
 
