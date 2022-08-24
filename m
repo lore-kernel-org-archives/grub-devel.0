@@ -1,43 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oQkdx-00025Y-Ny
-	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2022 03:17:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48054)
+	id 1oQkhz-0003Zt-MR
+	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2022 03:21:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60844)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1oQkdn-00024G-5B
- for grub-devel@gnu.org; Wed, 24 Aug 2022 03:17:40 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:33063)
+ id 1oQkht-0003X5-LM
+ for grub-devel@gnu.org; Wed, 24 Aug 2022 03:21:50 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:49503)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1oQkdg-00047G-2t
- for grub-devel@gnu.org; Wed, 24 Aug 2022 03:17:25 -0400
+ id 1oQkhq-0004wY-37
+ for grub-devel@gnu.org; Wed, 24 Aug 2022 03:21:44 -0400
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
  by outpost.zedat.fu-berlin.de (Exim 4.95) with esmtps (TLS1.3)
  tls TLS_AES_256_GCM_SHA384
  (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1oQkde-0027zf-7k; Wed, 24 Aug 2022 09:17:22 +0200
+ id 1oQkhn-0029Eg-Rt; Wed, 24 Aug 2022 09:21:39 +0200
 Received: from p57bd967e.dip0.t-ipconnect.de ([87.189.150.126]
  helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.95)
  with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
  (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1oQkde-004Ark-2H; Wed, 24 Aug 2022 09:17:22 +0200
-Message-ID: <30dd8b86-ed91-7732-1d5a-30b3e2b72fd5@physik.fu-berlin.de>
-Date: Wed, 24 Aug 2022 09:17:21 +0200
+ id 1oQkhn-004BaV-Lm; Wed, 24 Aug 2022 09:21:39 +0200
+Message-ID: <181a0e9e-cf1c-a11f-e30f-2b14093462ad@physik.fu-berlin.de>
+Date: Wed, 24 Aug 2022 09:21:39 +0200
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.1.2
 Subject: Re: [PATCH] Remove HFS support
 Content-Language: en-US
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+To: Daniel Axtens <dja@axtens.net>
 References: <20220819135755.vpfkmfyvysmdbzov@tomti.i.net-space.pl>
  <0F68F479-0EC8-4BF8-B21D-81B5FC725226@physik.fu-berlin.de>
- <20220819180916.GG2668594@tack.einval.com>
- <a601f459-311a-28ba-95cb-3473ca4a6312@physik.fu-berlin.de>
- <CADWks+ZFLj5vvOAZun42eK9wV7Ab++daPnFwDVpbiLh6NdSumg@mail.gmail.com>
- <CAEaD8JOeerA3SB1B5tLEJyy4A4yngFQadAJoKUYxZP2XVgm4rA@mail.gmail.com>
+ <871qtbowcj.fsf@dja-thinkpad.axtens.net>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-In-Reply-To: <CAEaD8JOeerA3SB1B5tLEJyy4A4yngFQadAJoKUYxZP2XVgm4rA@mail.gmail.com>
+In-Reply-To: <871qtbowcj.fsf@dja-thinkpad.axtens.net>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-Original-Sender: glaubitz@physik.fu-berlin.de
@@ -63,20 +60,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Aug 2022 07:17:40 -0000
+X-List-Received-Date: Wed, 24 Aug 2022 07:21:50 -0000
 
-Hi Vladimir!
+On 8/20/22 15:53, Daniel Axtens wrote:
+> Really, plain HFS, not HFS+? Wowsers!
 
-On 8/19/22 21:45, Vladimir 'phcoder' Serbinenko wrote:
-> This kind of consideration was taken into account when designing security system and
-> even when GRUB2 itself was designed. The solution is modules whitelist. There are many
-> modules that can be dropped from signed build not just filesystems but also commands
-> or loaders. There is no need to cut old systems from new grub if existing infrastructure
-> can handle it.
+Yes, we're currently using HFS.
 
-Thank you! I don't understand why maintainers concerned with security can't just do that.
+> Just to be clear, by PowerMacs you mean Macs with PowerPC chips, so
+> machines last produced around 2006?
+
+Yes.
+
+> Have you checked that you can't boot them with HFS+? Because HFS+
+> came in 1998, which was (AFAICT) pretty early on in the G3 lifecycle. So
+> I'd be really surprised if the firmware didn't support booting from
+> HFS+. I'd be very keen to hear.
+
+I have not tested that due to lack of time. The problem is that some early
+firmware versions might have issues with HFS+ that we haven't verified
+yet.
+
+> Anyway, if I've understood correctly, the _most recent_ PowerMacs date
+> from around 16 years ago, and potentially the machines broken by this
+> would be even older. I still think that's in the domain of
+> retrocomputing and I don't understand the use case for running modern
+> software on something where the performance per watt is worse than a
+> recent raspberry pi.
+
+What's wrong with retrocomputing? Debian's popcon currently reports more
+machines running the 32-bit big-endian Debian port than the 64-bit little
+endian port, see [1].
+
+I understand the need to sometimes get rid of old code, but since the HFS
+module can be blacklisted as Vladimir explains, I don't really understand
+the reasoning in this particular case.
+
+FWIW, Gentoo also still uses HFS for booting PowerMacs [2].
 
 Adrian
+
+> [1] https://popcon.debian.org/
+> [2] https://wiki.gentoo.org/wiki/GRUB_on_Open_Firmware_(PowerPC)
 
 -- 
   .''`.  John Paul Adrian Glaubitz
