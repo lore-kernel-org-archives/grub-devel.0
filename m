@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oQknf-0007eX-Cm
-	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2022 03:27:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35454)
+	id 1oQknh-0007hS-Gg
+	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2022 03:27:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35458)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1oQknd-0007au-Dc
- for grub-devel@gnu.org; Wed, 24 Aug 2022 03:27:41 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:39524 helo=loongson.cn)
+ id 1oQknf-0007dx-0v
+ for grub-devel@gnu.org; Wed, 24 Aug 2022 03:27:43 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:39542 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1oQknb-0005rT-DI
- for grub-devel@gnu.org; Wed, 24 Aug 2022 03:27:41 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oQknb-0005ri-KV
+ for grub-devel@gnu.org; Wed, 24 Aug 2022 03:27:42 -0400
 Received: from localhost.localdomain (unknown [192.168.200.1])
  by localhost.localdomain (Coremail) with SMTP id
- AQAAf8Bx5OHU0gVj94gIAA--.38405S4; 
- Wed, 24 Aug 2022 15:27:32 +0800 (CST)
+ AQAAf8Bx5OHU0gVj94gIAA--.38405S5; 
+ Wed, 24 Aug 2022 15:27:33 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
- Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
-Subject: [PATCH v10 02/11] Add LoongArch definitions
-Date: Wed, 24 Aug 2022 15:26:55 +0800
-Message-Id: <20220824072703.6469-3-wuxiaotian@loongson.cn>
+ Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>,
+ Sun Haiyong <sunhaiyong@loongson.cn>
+Subject: [PATCH v10 03/11] LoongArch: Add setjmp implementation
+Date: Wed, 24 Aug 2022 15:26:56 +0800
+Message-Id: <20220824072703.6469-4-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20220824072703.6469-1-wuxiaotian@loongson.cn>
 References: <20220824072703.6469-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8Bx5OHU0gVj94gIAA--.38405S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7CF4kJFWkCryxXF17AF48tFb_yoW8Cryrpr
- nruFyrtw40kFs7u3WIqr1rJ3ZxXFyvvFWUJrWUXw40vF4DJ34xA347Ww43K3yUWrZ5K34f
- X3909w1rK39rXrDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: AQAAf8Bx5OHU0gVj94gIAA--.38405S5
+X-Coremail-Antispam: 1UD129KBjvJXoWxAr1rtFyxZF17JF43AF4xZwb_yoWrXw48pF
+ W3uFWfKF4kG347AFWfJF17Zr13CFyfZF17Xay3Ka1j9r17JF18Arn3tF13Ka93Xw4a9FWY
+ vF1Ik3W5uF1kZaUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAICGMEw1kSjAAAsi
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAICGMEw1kSjgAAsg
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -51,55 +52,140 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Aug 2022 07:27:41 -0000
+X-List-Received-Date: Wed, 24 Aug 2022 07:27:43 -0000
 
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
+Signed-off-by: Sun Haiyong <sunhaiyong@loongson.cn>
 ---
- include/grub/elf.h | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ grub-core/lib/loongarch64/setjmp.S | 69 ++++++++++++++++++++++++++++++
+ grub-core/lib/setjmp.S             |  2 +
+ include/grub/loongarch64/setjmp.h  | 27 ++++++++++++
+ 3 files changed, 98 insertions(+)
+ create mode 100644 grub-core/lib/loongarch64/setjmp.S
+ create mode 100644 include/grub/loongarch64/setjmp.h
 
-diff --git a/include/grub/elf.h b/include/grub/elf.h
-index 0e70651d4..beef94512 100644
---- a/include/grub/elf.h
-+++ b/include/grub/elf.h
-@@ -252,6 +252,7 @@ typedef struct
- #define EM_NUM		95
- #define EM_AARCH64	183		/* ARM 64-bit architecture */
- #define EM_RISCV	243		/* RISC-V */
-+#define EM_LOONGARCH	258		/* LoongArch */
- 
- /* If it is necessary to assign new unofficial EM_* values, please
-    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
-@@ -2536,6 +2537,28 @@ typedef Elf32_Addr Elf32_Conflict;
- #define R_RISCV_SET32           56
- #define R_RISCV_32_PCREL        57
- 
-+/* LoongArch relocations */
-+#define R_LARCH_NONE			      0
-+#define R_LARCH_64			      2
-+#define R_LARCH_MARK_LA			      20
-+#define R_LARCH_SOP_PUSH_PCREL		      22
-+#define R_LARCH_SOP_PUSH_ABSOLUTE	      23
-+#define R_LARCH_SOP_PUSH_PLT_PCREL	      29
-+#define R_LARCH_SOP_SUB			      32
-+#define R_LARCH_SOP_SL			      33
-+#define R_LARCH_SOP_SR			      34
-+#define R_LARCH_SOP_ADD			      35
-+#define R_LARCH_SOP_AND			      36
-+#define R_LARCH_SOP_IF_ELSE		      37
-+#define R_LARCH_SOP_POP_32_S_10_5	      38
-+#define R_LARCH_SOP_POP_32_U_10_12	      39
-+#define R_LARCH_SOP_POP_32_S_10_12	      40
-+#define R_LARCH_SOP_POP_32_S_10_16	      41
-+#define R_LARCH_SOP_POP_32_S_10_16_S2	      42
-+#define R_LARCH_SOP_POP_32_S_5_20	      43
-+#define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
-+#define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
+diff --git a/grub-core/lib/loongarch64/setjmp.S b/grub-core/lib/loongarch64/setjmp.S
+new file mode 100644
+index 000000000..41d58f569
+--- /dev/null
++++ b/grub-core/lib/loongarch64/setjmp.S
+@@ -0,0 +1,69 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
 +
- extern grub_err_t grub_elf32_get_shnum (Elf32_Ehdr *e, Elf32_Shnum *shnum);
- extern grub_err_t grub_elf32_get_shstrndx (Elf32_Ehdr *e, Elf32_Word *shstrndx);
- extern grub_err_t grub_elf32_get_phnum (Elf32_Ehdr *e, Elf32_Word *phnum);
++#include <grub/dl.h>
++
++	.file	"setjmp.S"
++
++GRUB_MOD_LICENSE "GPLv3+"
++
++	.text
++
++/*
++ * int grub_setjmp (jmp_buf env)
++ */
++FUNCTION(grub_setjmp)
++	st.d $s0, $a0, 0x0
++	st.d $s1, $a0, 0x8
++	st.d $s2, $a0, 0x10
++	st.d $s3, $a0, 0x18
++	st.d $s4, $a0, 0x20
++	st.d $s5, $a0, 0x28
++	st.d $s6, $a0, 0x30
++	st.d $s7, $a0, 0x38
++	st.d $s8, $a0, 0x40
++	st.d $fp, $a0, 0x48
++	st.d $sp, $a0, 0x50
++	st.d $ra, $a0, 0x58
++
++	move $a0, $zero
++	jr   $ra
++
++/*
++ * void grub_longjmp (jmp_buf env, int val)
++ */
++FUNCTION(grub_longjmp)
++	ld.d $s0, $a0, 0x0
++	ld.d $s1, $a0, 0x8
++	ld.d $s2, $a0, 0x10
++	ld.d $s3, $a0, 0x18
++	ld.d $s4, $a0, 0x20
++	ld.d $s5, $a0, 0x28
++	ld.d $s6, $a0, 0x30
++	ld.d $s7, $a0, 0x38
++	ld.d $s8, $a0, 0x40
++	ld.d $fp, $a0, 0x48
++	ld.d $sp, $a0, 0x50
++	ld.d $ra, $a0, 0x58
++
++	/* Return 1 if passed 0, otherwise returns the value in place. */
++	li.w $a0, 1
++	beqz $a1, 1f
++	move $a0, $a1
++1:
++	jr   $ra
+diff --git a/grub-core/lib/setjmp.S b/grub-core/lib/setjmp.S
+index 9c8721088..cba1d546d 100644
+--- a/grub-core/lib/setjmp.S
++++ b/grub-core/lib/setjmp.S
+@@ -19,6 +19,8 @@
+ #include "./arm/setjmp.S"
+ #elif defined(__aarch64__)
+ #include "./arm64/setjmp.S"
++#elif defined(__loongarch64)
++#include "./loongarch64/setjmp.S"
+ #elif defined(__riscv)
+ #include "./riscv/setjmp.S"
+ #else
+diff --git a/include/grub/loongarch64/setjmp.h b/include/grub/loongarch64/setjmp.h
+new file mode 100644
+index 000000000..cb3e17763
+--- /dev/null
++++ b/include/grub/loongarch64/setjmp.h
+@@ -0,0 +1,27 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_SETJMP_CPU_HEADER
++#define GRUB_SETJMP_CPU_HEADER	1
++
++typedef grub_uint64_t grub_jmp_buf[12];
++
++int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
++void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
++
++#endif /* ! GRUB_SETJMP_CPU_HEADER */
 -- 
 2.35.1
 
