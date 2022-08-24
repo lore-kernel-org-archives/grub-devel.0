@@ -1,81 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oQs28-0008HR-CR
-	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2022 11:11:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38094)
+	id 1oQsJ4-0007nJ-61
+	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2022 11:28:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42834)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ross.philipson@oracle.com>)
- id 1oQs26-0008G5-ET
- for grub-devel@gnu.org; Wed, 24 Aug 2022 11:11:06 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:17744)
+ (Exim 4.90_1) (envelope-from <peterz@infradead.org>)
+ id 1oQoYT-0004wp-Qz
+ for grub-devel@gnu.org; Wed, 24 Aug 2022 07:28:17 -0400
+Received: from desiato.infradead.org
+ ([2001:8b0:10b:1:d65d:64ff:fe57:4e05]:55326)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ross.philipson@oracle.com>)
- id 1oQs1z-0003c6-Ih
- for grub-devel@gnu.org; Wed, 24 Aug 2022 11:11:06 -0400
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 27OF9UpF019278
- for <grub-devel@gnu.org>; Wed, 24 Aug 2022 15:10:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : date : message-id; s=corp-2022-7-12;
- bh=jUgtggoOGkoGxUV+5SExTDwl5Cq3WIP39aVOV6/YYSU=;
- b=yhkMqNZXepPHoSsqqKRqjzSZ+PU6gGbaTDHGB4VOWZflPgM2MdexL7quXEBnfPXgYMa0
- RX8DiVXOBwa0z9v33cqTo47l3vNE9mMHUbVurM/I7lyE7/GvIIYjC3dT61nyP2oHwdVi
- 4hz7S4WTQysoE9HC3f3sZ915n2TielmnisUuHWpNCUM7FAGFIj/Hd14TggsW/0hWfg5O
- mGO4vTEw2ZVEUoGwSc6Zbk+JnJJXUsJMfF8ab7QvQEXKmQAP9y21yJXYmLQ9FqEgSfJE
- 5o/4YN0GtTzQpNveXy836p1N6893geC8hbr7JctxyCvbaRYy6Yh3meifUz4ZCB2xBIxK CA== 
-Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3j4w23uuu4-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Wed, 24 Aug 2022 15:10:46 +0000
-Received: from pps.filterd
- (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 27OEp4Hp009045
- for <grub-devel@gnu.org>; Wed, 24 Aug 2022 15:10:45 GMT
-Received: from pps.reinject (localhost [127.0.0.1])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3j5n6n3x7r-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO)
- for <grub-devel@gnu.org>; Wed, 24 Aug 2022 15:10:45 +0000
-Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 27OFAiJc012446
- for <grub-devel@gnu.org>; Wed, 24 Aug 2022 15:10:44 GMT
-Received: from bur-virt-x6-2-100.us.oracle.com
- (bur-virt-x6-2-100.us.oracle.com [10.153.92.40])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3j5n6n3x79-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
- Wed, 24 Aug 2022 15:10:44 +0000
-From: Ross Philipson <ross.philipson@oracle.com>
+ (Exim 4.90_1) (envelope-from <peterz@infradead.org>)
+ id 1oQoYN-0002N3-OZ
+ for grub-devel@gnu.org; Wed, 24 Aug 2022 07:28:17 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=infradead.org; s=desiato.20200630; h=Content-Type:MIME-Version:Message-ID:
+ Subject:To:From:Date:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
+ Content-Description:In-Reply-To:References;
+ bh=PS1zuf/3xBQOUKsijrjeW7qavo+h5fY1LqzS11rbOkc=; b=BRU4nj4U9vRQmJoo6yHZ5WQVBq
+ thIl3EO+e28050i3/3VK3a1l+/2BW7Vx6A5ruBIuiEBv4RujsQ2WXV4X1gkCvS2PSxSJrQPWXiQzt
+ MpF1Nrfk/+Ulah3PCvbdNoQLNGxN3kVBfKY7/O7wX3wwVGhg1VSlPouKt2WXDHANOdiRDBLmHYPBA
+ y2wJEBJETY7AoR7ubDzRzgsOYHrotAxAg26VA9tO5gz10ZV8FmT/7usMyaX19gsM+JsoEu80n4Mnk
+ M9kLsnB0z4YYDm+6pexPozlKxSHSDEBbaJOqfS/uJ9KclsDUnHgNQgDIc8yVpl6dh+t5oQtUsCkn6
+ N8XwbE2g==;
+Received: from j130084.upc-j.chello.nl ([24.132.130.84]
+ helo=worktop.programming.kicks-ass.net)
+ by desiato.infradead.org with esmtpsa (Exim 4.94.2 #2 (Red Hat Linux))
+ id 1oQoYH-005hzX-LO
+ for grub-devel@gnu.org; Wed, 24 Aug 2022 11:28:06 +0000
+Received: by worktop.programming.kicks-ass.net (Postfix, from userid 1000)
+ id 19A53980BE2; Wed, 24 Aug 2022 13:28:04 +0200 (CEST)
+Date: Wed, 24 Aug 2022 13:28:03 +0200
+From: Peter Zijlstra <peterz@infradead.org>
 To: grub-devel@gnu.org
-Cc: ross.philipson@oracle.com, daniel.kiper@oracle.com,
- darren.kenny@oracle.com, alec.r.brown@oracle.com
-Subject: [PATCH] Initialize BSD relocator state variables
-Date: Wed, 24 Aug 2022 10:47:02 -0400
-Message-Id: <1661352422-30504-1-git-send-email-ross.philipson@oracle.com>
-X-Mailer: git-send-email 1.8.3.1
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.205,Aquarius:18.0.895,Hydra:6.0.517,FMLib:17.11.122.1
- definitions=2022-08-24_08,2022-08-22_02,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- phishscore=0 spamscore=0
- bulkscore=0 adultscore=0 mlxscore=0 malwarescore=0 mlxlogscore=999
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2207270000
- definitions=main-2208240058
-X-Proofpoint-ORIG-GUID: vHgRv4SvbHPa7yLmgRjDe-L3HftY_cuD
-X-Proofpoint-GUID: vHgRv4SvbHPa7yLmgRjDe-L3HftY_cuD
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=ross.philipson@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Subject: [PATCH] term/serial: Add support for PCI serial devices
+Message-ID: <YwYLQ0YUNq387CzN@worktop.programming.kicks-ass.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Received-SPF: none client-ip=2001:8b0:10b:1:d65d:64ff:fe57:4e05;
+ envelope-from=peterz@infradead.org; helo=desiato.infradead.org
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_MED=-2.3, SPF_NONE=0.001, T_SCC_BODY_TEXT_LINE=-0.01,
+ T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 24 Aug 2022 11:28:37 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,44 +59,154 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Aug 2022 15:11:06 -0000
+X-List-Received-Date: Wed, 24 Aug 2022 11:28:18 -0000
 
-Numerous register fields in the relocator state are simply not
-used depending on the relocator. This causes Coverity to flag
-these fields but there is no real bug here. Simply initializing
-the variable to {0} solves the issue. Fixed in the else case too
-for consistency.
 
-Fixes: CID 396932
+Loosely based on early_pci_serial_init() from Linux, allow GRUB to make
+use of PCI serial devices.
 
-Signed-off-by: Ross Philipson <ross.philipson@oracle.com>
+Specifically, my Alderlake NUC exposes the Intel AMT SoL UART as a PCI
+enumerated device but doesn't include it in the EFI tables.
+
+Tested and confirmed working on a "Lenovo P360 Tiny" with Intel AMT
+enabled. This specific machine has (from lspci -vv):
+
+00:16.3 Serial controller: Intel Corporation Device 7aeb (rev 11) (prog-if 02 [16550])
+        DeviceName: Onboard - Other
+        Subsystem: Lenovo Device 330e
+        Control: I/O+ Mem+ BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+        Status: Cap+ 66MHz+ UDF- FastB2B+ ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+        Interrupt: pin D routed to IRQ 19
+        Region 0: I/O ports at 40a0 [size=8]
+        Region 1: Memory at b4224000 (32-bit, non-prefetchable) [size=4K]
+        Capabilities: [40] MSI: Enable- Count=1/1 Maskable- 64bit+
+                Address: 0000000000000000  Data: 0000
+        Capabilities: [50] Power Management version 3
+                Flags: PMEClk- DSI+ D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)
+                Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+        Kernel driver in use: serial
+
+From which the following config (/etc/default/grub) gets a working
+serial setup:
+
+GRUB_CMDLINE_LINUX="console=tty0 earlyprintk=pciserial,00:16.3,115200 console=ttyS0,115200"
+GRUB_SERIAL_COMMAND="serial --port=0x40a0 --speed=115200"
+GRUB_TERMINAL="serial console"
+
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 ---
- grub-core/loader/i386/bsd.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ grub-core/term/serial.c |   59 ++++++++++++++++++++++++++++++++++++++++++++++++
+ include/grub/pci.h      |    3 ++
+ include/grub/serial.h   |    2 +
+ 3 files changed, 64 insertions(+)
 
-diff --git a/grub-core/loader/i386/bsd.c b/grub-core/loader/i386/bsd.c
-index 5838fc8f4..1f9128f6f 100644
---- a/grub-core/loader/i386/bsd.c
-+++ b/grub-core/loader/i386/bsd.c
-@@ -728,7 +728,7 @@ grub_freebsd_boot (void)
+Index: grub2-2.06/grub-core/term/serial.c
+===================================================================
+--- grub2-2.06.orig/grub-core/term/serial.c
++++ grub2-2.06/grub-core/term/serial.c
+@@ -34,6 +34,7 @@
+ #ifdef GRUB_MACHINE_IEEE1275
+ #include <grub/ieee1275/console.h>
+ #endif
++#include <grub/pci.h>
  
-   if (is_64bit)
-     {
--      struct grub_relocator64_state state;
-+      struct grub_relocator64_state state = {0};
-       grub_uint8_t *pagetable;
-       grub_uint32_t *stack;
-       grub_addr_t stack_target;
-@@ -767,7 +767,7 @@ grub_freebsd_boot (void)
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -448,6 +449,7 @@ GRUB_MOD_INIT(serial)
+ #ifdef GRUB_MACHINE_ARC
+   grub_arcserial_init ();
+ #endif
++  grub_pciserial_init ();
+ }
+ 
+ GRUB_MOD_FINI(serial)
+@@ -461,3 +463,60 @@ GRUB_MOD_FINI(serial)
      }
-   else
-     {
--      struct grub_relocator32_state state;
-+      struct grub_relocator32_state state = {0};
-       grub_uint32_t *stack;
-       grub_addr_t stack_target;
+   grub_unregister_extcmd (cmd);
+ }
++
++#define GRUB_SERIAL_PORT_NUM 4
++static char com_names[GRUB_SERIAL_PORT_NUM][20];
++static struct grub_serial_port com_ports[GRUB_SERIAL_PORT_NUM];
++static int ports = 0;
++
++static int
++find_pciserial (grub_pci_device_t dev, grub_pci_id_t pciid, void *data)
++{
++  grub_pci_address_t cmd_addr, class_addr, bar_addr;
++  grub_uint32_t class, bar;
++  grub_uint16_t cmdreg;
++  int err, i = ports;
++
++  (void)data;
++  (void)pciid;
++
++  cmd_addr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
++  cmdreg = grub_pci_read (cmd_addr);
++
++  class_addr = grub_pci_make_address (dev, GRUB_PCI_REG_REVISION);
++  class = grub_pci_read (class_addr);
++
++  bar_addr = grub_pci_make_address (dev, GRUB_PCI_REG_ADDRESS_REG0);
++  bar = grub_pci_read (bar_addr);
++
++  /* MODEM, SERIAL or MAGIC */
++  if (((class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_MODEM &&
++       (class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_SERIAL) ||
++      ((class >> 8) & 0xff) != 0x02)
++	  return 0;
++
++  if (!(bar & 1)) /* Not I/O */
++	  return 0;
++
++  grub_pci_write (cmd_addr, cmdreg | GRUB_PCI_COMMAND_IO_ENABLED);
++
++  grub_snprintf (com_names[i], sizeof (com_names[i]), "pci%d", i);
++  com_ports[i].name = com_names[i];
++  com_ports[i].driver = &grub_ns8250_driver;
++  com_ports[i].port = bar & 0xfffffffc;
++  err = grub_serial_config_defaults (&com_ports[i]);
++  if (err) {
++	  grub_print_error();
++	  return 0;
++  }
++
++  grub_serial_register (&com_ports[i]);
++
++  return ++ports >= GRUB_SERIAL_PORT_NUM;
++}
++
++void
++grub_pciserial_init (void)
++{
++	grub_pci_iterate (find_pciserial, NULL);
++}
+Index: grub2-2.06/include/grub/serial.h
+===================================================================
+--- grub2-2.06.orig/include/grub/serial.h
++++ grub2-2.06/include/grub/serial.h
+@@ -193,6 +193,8 @@ const char *
+ grub_arcserial_add_port (const char *path);
+ #endif
  
--- 
-2.37.1
++void grub_pciserial_init (void);
++
+ struct grub_serial_port *grub_serial_find (const char *name);
+ extern struct grub_serial_driver grub_ns8250_driver;
+ void EXPORT_FUNC(grub_serial_unregister_driver) (struct grub_serial_driver *driver);
+Index: grub2-2.06/include/grub/pci.h
+===================================================================
+--- grub2-2.06.orig/include/grub/pci.h
++++ grub2-2.06/include/grub/pci.h
+@@ -83,6 +83,9 @@
+ #define  GRUB_PCI_CLASS_SUBCLASS_VGA  0x0300
+ #define  GRUB_PCI_CLASS_SUBCLASS_USB  0x0c03
+ 
++#define  GRUB_PCI_CLASS_COMMUNICATION_SERIAL  0x0700
++#define  GRUB_PCI_CLASS_COMMUNICATION_MODEM   0x0703
++
+ #ifndef ASM_FILE
+ 
+ enum
 
 
