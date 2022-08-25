@@ -1,50 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oRIbu-0006qb-UX
-	for mharc-grub-devel@gnu.org; Thu, 25 Aug 2022 15:33:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44312)
+	id 1oRJ0a-0006lB-3s
+	for mharc-grub-devel@gnu.org; Thu, 25 Aug 2022 15:59:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58866)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peterz@infradead.org>)
- id 1oRIbs-0006oy-Ue
- for grub-devel@gnu.org; Thu, 25 Aug 2022 15:33:48 -0400
+ id 1oRJ0W-0006k2-GB
+ for grub-devel@gnu.org; Thu, 25 Aug 2022 15:59:16 -0400
 Received: from desiato.infradead.org
- ([2001:8b0:10b:1:d65d:64ff:fe57:4e05]:40716)
+ ([2001:8b0:10b:1:d65d:64ff:fe57:4e05]:34714)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peterz@infradead.org>)
- id 1oRIbq-0002ee-CE
- for grub-devel@gnu.org; Thu, 25 Aug 2022 15:33:48 -0400
+ id 1oRJ0S-0006lY-Ne
+ for grub-devel@gnu.org; Thu, 25 Aug 2022 15:59:16 -0400
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
  References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
  Content-Transfer-Encoding:Content-ID:Content-Description;
- bh=wK3mt2f6eMIaO1EA0hZXgvfFBlp7tn6puQcLKkEl0GI=; b=Y3IC+CmFbEQfyTeR9HEhyQl1/u
- E9Z8mEulCWf8RN854hn90PLXTCrzBQMdeS2h3BLz40epFpGLH2FH78RxwRhN66XcUHZfeH4MIXebF
- h6aJIzxOryKSm3dRHJgmiEixQYihBtviwKRHaK6wKD8qSuze/eRGxjxOLNkr03iZorkZ6szoQlSoM
- wzQopI78/oyvWv2XDxv7O9a+P1PVcVP2uTVuGoMlgbSM87a6FDpnAsgfSSWCeQf/zYFdVj6FJcW5m
- p9rRZ5YO7sWMxlQ41GtgSLmzBTNX7waA/efuwIyak9TCqX/NMdiLd1zGedXKQV2v5HlVp2Epcg3F5
- GhiT3qiA==;
+ bh=oGXSH9pQ7/gXzBWRD7OGDaYXnd2azXtNQrxqCMYde1g=; b=NWFmBvslpbPMOVXg4OjIDmdAND
+ T8x/fB6yXVEKgsth/PqXoRIIOEMUZm9/Py1cvngaby3WLEXNCTTKh2MRjumNvrW5u9F2Kat9D7GrU
+ fmjhN19B/Vez1JjGqT9y+UQb2I5dnhiyoqQUUbswjAoA2lL8X2F9Lc/Pgedeg8Uj0IjS5Dxfkjecr
+ HXZe43mqj+wO4I6j1jcXqaGsXzkHxi9IkoHY/IdE9wiimoY+27glx1uOhIkgtJEj+i4AQ8ECyC2kC
+ cgkRU7sW8k5lZ2gp+oWmmaQGPKOWD8YXOcs0I/3d4vKB9wtyMpv9/DyZUd/rjX/gI36RlRy0tWFiw
+ SMdCzWCw==;
 Received: from j130084.upc-j.chello.nl ([24.132.130.84]
  helo=worktop.programming.kicks-ass.net)
  by desiato.infradead.org with esmtpsa (Exim 4.94.2 #2 (Red Hat Linux))
- id 1oRIbd-0065dQ-8q; Thu, 25 Aug 2022 19:33:33 +0000
+ id 1oRJ0I-0065yo-Pz; Thu, 25 Aug 2022 19:59:03 +0000
 Received: by worktop.programming.kicks-ass.net (Postfix, from userid 1000)
- id 21795980051; Thu, 25 Aug 2022 21:33:31 +0200 (CEST)
-Date: Thu, 25 Aug 2022 21:33:31 +0200
+ id D2F129800E6; Thu, 25 Aug 2022 21:59:01 +0200 (CEST)
+Date: Thu, 25 Aug 2022 21:59:01 +0200
 From: Peter Zijlstra <peterz@infradead.org>
 To: Glenn Washburn <development@efficientek.com>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>,
  Daniel Kiper <dkiper@net-space.pl>
 Subject: Re: [PATCH] term/serial: Add support for PCI serial devices
-Message-ID: <YwfOi1cik4eD/uFV@worktop.programming.kicks-ass.net>
+Message-ID: <YwfUharQEbykNhYp@worktop.programming.kicks-ass.net>
 References: <YwYLQ0YUNq387CzN@worktop.programming.kicks-ass.net>
  <20220824151355.6312d89d@crass-HP-ZBook-15-G2>
  <YwaRovV+dHhXZB1M@worktop.programming.kicks-ass.net>
  <20220824183627.62abec4e@crass-HP-ZBook-15-G2>
- <YwcrbNjMmOXc2Sah@worktop.programming.kicks-ass.net>
- <20220825105129.65b7b9f0@crass-HP-ZBook-15-G2>
+ <YwcuhbNktRBM6sPT@worktop.programming.kicks-ass.net>
+ <20220825142320.47e09095@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220825105129.65b7b9f0@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220825142320.47e09095@crass-HP-ZBook-15-G2>
 Received-SPF: none client-ip=2001:8b0:10b:1:d65d:64ff:fe57:4e05;
  envelope-from=peterz@infradead.org; helo=desiato.infradead.org
 X-Spam_score_int: -43
@@ -66,27 +66,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Aug 2022 19:33:49 -0000
+X-List-Received-Date: Thu, 25 Aug 2022 19:59:16 -0000
 
-On Thu, Aug 25, 2022 at 10:51:29AM -0500, Glenn Washburn wrote:
-> On Thu, 25 Aug 2022 09:57:32 +0200
-> Peter Zijlstra <peterz@infradead.org> wrote:
+On Thu, Aug 25, 2022 at 02:23:34PM -0500, Glenn Washburn wrote:
+
+> > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> > index 5212dfab1369..c0683da2353b 100644
+> > --- a/grub-core/Makefile.core.def
+> > +++ b/grub-core/Makefile.core.def
+> > @@ -224,12 +224,14 @@ kernel = {
+> >  
+> >    i386_efi = kern/i386/efi/init.c;
+> >    i386_efi = bus/pci.c;
+> > +  i386_efi_cppflags = '-DGRUB_HAS_PCI';
 > 
-> > On Wed, Aug 24, 2022 at 06:36:27PM -0500, Glenn Washburn wrote:
-> > > You will need to run the bootstrap script in the root of the repo to
-> > > rebuild the build scripts before running configure and make.
-> > 
-> > FWIW bootstrap scribbles INSTALL
-> 
-> Its been a while since I've looked at this. But I believe that INSTALL
-> is copied to INSTALL.grub. Is INSTALL getting overwritten with a
-> default INSTALL not related to GRUB? I'm unsure of what you're really
-> wanting to convey here. Something actionable?
+> I imagine this should be enabled for all i386 and x86_64 targets, not
+> just the few that you have here. For instance, what about i386-pc,
+> which is the 32-bit BIOS target?
 
-When you do ./bootstrap; git diff returns a fairly sizable diff on
-INSTALL, which is a bit weird and tends to sneak into patches (had to
-kill it twice etc..).
+So what I did was put that _cppflags thing right next to all the
+'bus/pci.c' instances I found, with exception of the pci module.
 
-So either add INSTALL to .gitignore, or fix it so that INSTALL doesn't
-get scribbled would be my suggestion.
+Where do i386-pc and friends get it from? IOW, what obvious place did I
+miss?
 
