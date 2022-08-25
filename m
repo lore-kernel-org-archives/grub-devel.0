@@ -1,75 +1,115 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oQzvO-0007le-RA
-	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2022 19:36:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52200)
+	id 1oR4Ur-0002gB-Py
+	for mharc-grub-devel@gnu.org; Thu, 25 Aug 2022 00:29:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45364)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oQzvM-0007lT-L1
- for grub-devel@gnu.org; Wed, 24 Aug 2022 19:36:40 -0400
-Received: from mail-qv1-xf32.google.com ([2607:f8b0:4864:20::f32]:37720)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oQzvK-0000yy-67
- for grub-devel@gnu.org; Wed, 24 Aug 2022 19:36:40 -0400
-Received: by mail-qv1-xf32.google.com with SMTP id m5so11278016qvo.4
- for <grub-devel@gnu.org>; Wed, 24 Aug 2022 16:36:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=89ERsE+DEz5bllu0bLbfmsjIteJ+3p0yonwKci3jCDM=;
- b=A7AQ4qcy70SXqA48fAroiqSwxA8p7vomSXffeWB6Y4owYOVA5CpNHncrWXZER761Sy
- BTGsfkiJPfST8H4tWXK/QiWqEpUUwewDiVEW8uL52GpPoQEjkWj6rB9RwC0ZL1VsYevh
- /947rGuiehi9KFy+4E58ZiRF8Wt0bdFlK8489iau6bTmQm8wDOedP7JMs9Xu6N2Yrz9W
- A7p1llj7PM39ZvFw6eQMxCpQN0RvROjoTVxXdvDpUCUW3i69WlEJMCak0HwuXl/C4+IK
- kXmmlDaUJKdAb2B0AUAJPcFjKsvQGmBPTynEQJ94xVFd+alhuDmX/3DC6uUnRPgBCMud
- lttg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc;
- bh=89ERsE+DEz5bllu0bLbfmsjIteJ+3p0yonwKci3jCDM=;
- b=pARekkjPKVhQRd1qDTxAmNZhcVN1Puy1vpB+y3jVDI5AIG4wHdku7CZuEXGNk1KY47
- VjFswtINKraNkV3k6ugbs5U3jyCZ+/WTQ5u3SyIBjfQ56G2rMPZHsOSStT7ahmVD3qTX
- Uvxmu7LXw6fZ3/FzjQNw0LH0Mmd61Snpmq5Tmi+e7pE/tAxmbXm8g4nUtxTPBJK5hRHl
- 9CsBWuws/L111TdUr5mL/LAnJeQUUBBmrYHmf1QvNSRVppu6Iq8p+34oq4zt6CFpFIHo
- qs5h9JfAG1175NSXjNL6O2kiqzSCLufp844096YQCCpB/sMfxXOX8luWsOhVqlRadn5b
- NxzQ==
-X-Gm-Message-State: ACgBeo1l2peAcPtWtB97mS+zhTiz3APquFwJEOqlf5F1Hpv2LNSjIZBL
- +vxA7auGORBJxdWOGtOZ0xSuUFBYvg7Jsg==
-X-Google-Smtp-Source: AA6agR5QpjRGC3PFtA6gnDbjZLG3BuSzi7+7V8kKfWzVbhEsmO0/6J6tQ5SRUvwHlkkO6+02pIG2Vg==
-X-Received: by 2002:a05:6214:27e4:b0:476:f199:40c with SMTP id
- jt4-20020a05621427e400b00476f199040cmr1397591qvb.118.1661384196252; 
- Wed, 24 Aug 2022 16:36:36 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- s11-20020a05620a29cb00b006bb49cfe147sm16604005qkp.84.2022.08.24.16.36.34
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 24 Aug 2022 16:36:35 -0700 (PDT)
-Date: Wed, 24 Aug 2022 18:36:27 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>
-Subject: Re: [PATCH] term/serial: Add support for PCI serial devices
-Message-ID: <20220824183627.62abec4e@crass-HP-ZBook-15-G2>
-In-Reply-To: <YwaRovV+dHhXZB1M@worktop.programming.kicks-ass.net>
-References: <YwYLQ0YUNq387CzN@worktop.programming.kicks-ass.net>
- <20220824151355.6312d89d@crass-HP-ZBook-15-G2>
- <YwaRovV+dHhXZB1M@worktop.programming.kicks-ass.net>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1oR4Uq-0002fz-3U
+ for grub-devel@gnu.org; Thu, 25 Aug 2022 00:29:36 -0400
+Received: from mail-ve1eur01on061b.outbound.protection.outlook.com
+ ([2a01:111:f400:fe1f::61b]:21476
+ helo=EUR01-VE1-obe.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1oR4Un-0007NF-Pp
+ for grub-devel@gnu.org; Thu, 25 Aug 2022 00:29:35 -0400
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=P09jd6v8hbJNDV5kRQoGxcAI7STpn89v125wCBExlXngyXYx9+fQpKUH6NXlgrwiCISP/AL4gcMITw7Z4YqLHOrt0Xhd/l7z1zyXlZvE3+36qf/6CCYdpLErG0BQrvaH0i8cGe2OvGBviJ9+FHhSG2JAqgjfMYun9+AvbRG9fqf6RWtQbSINIGzP3bJSqr7qkvqhdqY7PTo7jLPGF66KPr1PoawvBrIOQpuieF3XH7JyYJ6ScI2HsPUzrKAG74NfrXOX0M9pCjQ+m6lrnW4KU3uBWyIYPrwtxsAGY/tHHfm/Uu/4F4vYE5GoZtUsv+vvXnPeLHiskllmcDHxZmpz9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZyWeZiDY1SilqwL4htEo8qscAthWzrWjlddQyZqs8uI=;
+ b=dW72/PIIVppAleOtxYvXIF4iHB6UTr6ckjmWlQ/BvKF8JfAVx3DydtSz+Nu3KfV0ATAG4iayVABfjI2UxJzfCDAdm4knO5Wa5HEJlBNo99Bq3tuxNNEmVbjC4FKqt5bXAy6A7JzMIIE8zDYrPiAE4OWKHD7GmowEuUSMD45IkUwG00BE18PRft7tp9bHykpJ5bJwhKbMUdngO9iJG+AnNSvINV/lepu6xTp6iBJTDStZJJxjCd8QA6vznZg+pkbww1FyqU5yG03W6GH0RQtM/LInhITFJu3CNFWNyTUYH7yUbnaIRlx53b7Nx96l7JD1Qi/pg3QVmxz2+u9twHn3Fg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZyWeZiDY1SilqwL4htEo8qscAthWzrWjlddQyZqs8uI=;
+ b=Rzp/acPM1+eDST8V3hZy95AmdL6pEVlSL2IxKfJ6gU3F4e15ZVkbtKiRFmcAo9HNuD9QpCYovD2U+NhJcOtsPwQiFT13e1z8csTU3wEBpAKn2qjJdxtT71v2WlNK0ue1jsX6VGlF3gHff0xMMlt9wcezDuh2Za+6+5UPy929NOvpZSb/FMUaLqy2pOQs36K4z/PZErw3fNFai/So+5zoPnF0YoCRmKHsQjOdLqiKYrjWuHZ5qbFO6g6mViw5K7IfOVfuJua4sm+Y+0onA8reu6fMdlu1b8x0OJG1IIduYhwDfHY28CvdNGsZ+12opqAV5+24Fe2YlPd1B/J4ScslSg==
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=suse.com;
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
+ by AS8PR04MB8434.eurprd04.prod.outlook.com (2603:10a6:20b:406::18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5566.15; Thu, 25 Aug
+ 2022 04:24:25 +0000
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::b589:af91:d7ea:3f48]) by DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::b589:af91:d7ea:3f48%9]) with mapi id 15.20.5546.022; Thu, 25 Aug 2022
+ 04:24:25 +0000
+Date: Thu, 25 Aug 2022 12:24:17 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Ismael Luceno <iluceno@suse.de>
+Subject: Re: [PATCH 2/2] Ensure nvram is available and functional on IEEE1275
+Message-ID: <20220825042416.GA14934@mazu>
+References: <20220824160311.21160-1-iluceno@suse.de>
+ <20220824160311.21160-3-iluceno@suse.de>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20220824160311.21160-3-iluceno@suse.de>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-ClientProxiedBy: TYCP286CA0085.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:2b3::8) To DU2PR04MB9081.eurprd04.prod.outlook.com
+ (2603:10a6:10:2f0::13)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f32;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf32.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: fd8c4526-5dbb-4df0-5e44-08da8651b19d
+X-MS-TrafficTypeDiagnostic: AS8PR04MB8434:EE_
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: Yw+9l5UF0q9pRX2A9fEDXJoy9DUPf2b9yMOrAjQ+KpI6IyZ5KOitgLfimjCRylN/e6OGI3Id5BGd6m9PbZy84dWboqoTZw3WIUu+gJkGJA7ItrCltx8lhYJKnUz+tG6bAO/nh3Pccjh1skRYYKloSxoAW0/pkAZVT9gOdlMqlaFvEyzdUGu03wfqd6vg/mp+mKotErgKQEe+iD36Dm2TyhB7qbcc8kLNkDnyfyQLvzqG2R30wT7fdAWtCHyoqm7PF/fU9xC4DHatUugff9IutnZP2lkU1rlMHN9oWKYqtwXP2mRgPSmwbGUMwQLH2jmM9O3u1+BTtW6P/bqAq+qMP0C8JF4VHgfNhOivOMOTACNrFsfNvJu/lVSSun8tPe67K0pzSK6eidO0vACk9O+qLaetvrfpscJ7D0gQAw+UvV0qx/cy6rFSSPVOi4nFMKo2MoBCMMhrPTp4XUToCCDp3QpAGfaKQo/wLkUdqs9NNXE2OvU4Fgu9UJwWuIEwmtNlPfAAiLd5XwLLVYBVpzcoUGAvHzPpHceFh04M34Zws/6Mixzpn4I1lnnrxLNVl/4fqdxICqjfs/JNudYpNbfFHva7Jmvm4FboMLvmfEbogR8oCmYNUDh4tUWMgRtMbSG7P9qY81EtnpzLBRCpI5WJNBUpEGOg0YHgh2FGhAw9lk6/yufbD953p603M3p+wGleV8N5RVTi4jjYZ3LQ6dUQalUCECc4EFGY0qiC97ZfAJdFXGyzUpoMeH6Y+CQF9fVo2hg3MQrt455edtuKo09+sPXZNDegqwKtB2FlKJ/+3eE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230016)(7916004)(366004)(346002)(376002)(39860400002)(396003)(136003)(6506007)(6486002)(966005)(41300700001)(478600001)(186003)(6512007)(83380400001)(9686003)(1076003)(2906002)(8936002)(5660300002)(316002)(33716001)(6916009)(6666004)(4326008)(8676002)(66476007)(66556008)(38100700002)(66946007)(86362001)(33656002)(131093003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?cze1nfABb2uLAS7m3U0+bEo2O5JR+l1yf/G1ubvTTZSmhOtx3aTaxIaa17eK?=
+ =?us-ascii?Q?0ThHU0i3Gh94RnnChpljSUR823tCWxADyUaKalAXYbQl521Yp/uu0r5sUsxK?=
+ =?us-ascii?Q?gQvO07TgOl2yAn9k/pX20xKqdJ+gKEt7zP7lO6iDLcEZ26dBw4BnBIxg/Lih?=
+ =?us-ascii?Q?fLFtvmzCwtppMtwv7AtZ5SQgzR5uSnuv9dwDUJLqvpZGb7rySLGwr+852U8o?=
+ =?us-ascii?Q?z020E9vdisFrqr2LGLQCSWJpsQbVLX7stwbOUvm+pXGK0M+YjxLHbC9Nmj8i?=
+ =?us-ascii?Q?yokWaeGojRkDkLu4QS1CjI5pJuhKf/Z0ZTP84SnIKME4WEpgmMq+r9R6wNRZ?=
+ =?us-ascii?Q?djh6qzBy14VipOHIQaaaZiP0kv4DclG1CB4jXOqc+so5tAi0eAVlpJfVPyTH?=
+ =?us-ascii?Q?XVhZp350QqXM8dKCNiz/SLEB8gcwavN5+LKiRL5/dP+IMgJxoL7wMmBJ+lS3?=
+ =?us-ascii?Q?DliV+RF1/cNmM4/GitirVPl8f/Sd43S325KpPCZFZbI9+69MlaNw/wEDLpZa?=
+ =?us-ascii?Q?dTOxU+UzSzXCwjP+EhznmfI3evDIMTVdHGD09FA7kiUddvVqUCk2L/JM5W/8?=
+ =?us-ascii?Q?cVlu8EUitEc2n9uiJUHbM8ZyI+Hn3Pr0PCugpKofonq7w+aBwSNOZJ0FTO/l?=
+ =?us-ascii?Q?lyeTYDEatx0YMFHi1L/fqRfWBm9OA7+l3tJ8a0GQPyK3M8rWehcXzPk8kton?=
+ =?us-ascii?Q?+8kRQvdns/7z8Z49RmXRFlXtwjjxG7HcP6OGj2LmQ9l00zfkmkxOp7JJLPMM?=
+ =?us-ascii?Q?XmSodw+K6EhZIedkOPpHlRe1OYPidXy9CPl0R4UnKdfG9liX5AFf6kOmBFyI?=
+ =?us-ascii?Q?2LM6ztXLUe8VCLpcUD4KsDY60RzI6ZSScVkid4uQD9QX9H6/k4vLrHOY1FDA?=
+ =?us-ascii?Q?cyQBkT7iL+9RIYJZgLMGBUK1oByobAg1swfCwkmNob5deHQyXYTrHnVTHkYU?=
+ =?us-ascii?Q?TRz6FpBhzM6wDyX2j7zAoxqos34R6miZWoLJPEqsVKz89z3nlb+1gfy7gEgm?=
+ =?us-ascii?Q?HT2iONZWVg0h3/7sCkVtCD1vCPsWX7HgJx6xLUsK1v5FbWsKpp1aoREjxWAL?=
+ =?us-ascii?Q?3RaDv+Yo2JWmBz2EJW33/AwSAFKKaBGMskT7XJuFHEOmGTjh4WaUmMspF1tF?=
+ =?us-ascii?Q?QALWXj7hPh5J1j/xViIFoEHGrcwGBPJHuNyYCjiMPZNgRpbpkgF/QnXROKof?=
+ =?us-ascii?Q?BwbDkRd+DrvXk1YDiGOdcK1ZrX2W7NBknJYncOZ93EKF5lusQQRbVXLQDBV6?=
+ =?us-ascii?Q?pC/uUbs6FSS1JMd3ayVWnflrnvzE6eP/xbpWxhh8nx/qkdb3HgJ/WjslDqe7?=
+ =?us-ascii?Q?wPIHS/ksgN9wDzU2XeLx2nYEeDYG+J0L5Ja4/sDXeD8OzcQmh9GEMZoWxBNj?=
+ =?us-ascii?Q?Dr5BTKus/CuYIb5bydb6/C8cFmoPqYYII750zVx8i3QRffkuDADijUpCOfap?=
+ =?us-ascii?Q?T+DV3VRzJCBY+sWkhozjW5Ie/IGU1JJhNQW8BNfxdhlCORnbQLnPKqV/c639?=
+ =?us-ascii?Q?Wtoa8qjvIe/PVCu3a0tUJwq1tYoIwhd1Jiz+3SumaAChaGz/pykyMvCFCP4W?=
+ =?us-ascii?Q?CAWMNhZxj7Tf6T43y8ZF6lD6qAIW6QkHiX1nv8orardKpQGw+OFijySXiXZS?=
+ =?us-ascii?Q?bwiRX8Vkujx6BHlYfXpuJ5K0bLnogFnNb+Hgck5rhfjm?=
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fd8c4526-5dbb-4df0-5e44-08da8651b19d
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Aug 2022 04:24:25.8105 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: owLuXMA4a06i1prqfjhc9wYnBGxHxlneR7J2v/Q7kUy0QbAXXNHRGQ66r+Adk/tS
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8434
+Received-SPF: pass client-ip=2a01:111:f400:fe1f::61b;
+ envelope-from=MChang@suse.com;
+ helo=EUR01-VE1-obe.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -83,251 +123,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Aug 2022 23:36:40 -0000
+X-List-Received-Date: Thu, 25 Aug 2022 04:29:36 -0000
 
-On Wed, 24 Aug 2022 23:01:22 +0200
-Peter Zijlstra <peterz@infradead.org> wrote:
-
-> On Wed, Aug 24, 2022 at 03:13:55PM -0500, Glenn Washburn wrote:
-> > Hi Peter,
-> > 
-> > Thanks for the submission. I'm adding Daniel, the maintainer, because
-> > otherwise he might not see it. Please TO or CC him on further
-> > submissions.
+On Wed, Aug 24, 2022 at 06:03:11PM +0200, Ismael Luceno wrote:
+> Otherwise the installation will fail, and the system will be left in an
+> unbootable state.
 > 
-> Sure thing; not too familiar with the grub community.
+> On ppc64le, the boot process shows:
 > 
-> > On Wed, 24 Aug 2022 13:28:03 +0200
-> > Peter Zijlstra <peterz@infradead.org> wrote:
-> > 
-> > > 
-> > > Loosely based on early_pci_serial_init() from Linux, allow GRUB to make
-> > > use of PCI serial devices.
-> > > 
-> > > Specifically, my Alderlake NUC exposes the Intel AMT SoL UART as a PCI
-> > > enumerated device but doesn't include it in the EFI tables.
-> > > 
-> > > Tested and confirmed working on a "Lenovo P360 Tiny" with Intel AMT
-> > > enabled. This specific machine has (from lspci -vv):
-> > > 
-> > > 00:16.3 Serial controller: Intel Corporation Device 7aeb (rev 11) (prog-if 02 [16550])
-> > >         DeviceName: Onboard - Other
-> > >         Subsystem: Lenovo Device 330e
-> > >         Control: I/O+ Mem+ BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
-> > >         Status: Cap+ 66MHz+ UDF- FastB2B+ ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> > >         Interrupt: pin D routed to IRQ 19
-> > >         Region 0: I/O ports at 40a0 [size=8]
-> > >         Region 1: Memory at b4224000 (32-bit, non-prefetchable) [size=4K]
-> > >         Capabilities: [40] MSI: Enable- Count=1/1 Maskable- 64bit+
-> > >                 Address: 0000000000000000  Data: 0000
-> > >         Capabilities: [50] Power Management version 3
-> > >                 Flags: PMEClk- DSI+ D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)
-> > >                 Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
-> > >         Kernel driver in use: serial
-> > > 
-> > > From which the following config (/etc/default/grub) gets a working
-> > > serial setup:
-> > > 
-> > > GRUB_CMDLINE_LINUX="console=tty0 earlyprintk=pciserial,00:16.3,115200 console=ttyS0,115200"
-> > > GRUB_SERIAL_COMMAND="serial --port=0x40a0 --speed=115200"
-> > > GRUB_TERMINAL="serial console"
-> > > 
-> > > Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-> > > ---
-> > >  grub-core/term/serial.c |   59 ++++++++++++++++++++++++++++++++++++++++++++++++
-> > >  include/grub/pci.h      |    3 ++
-> > >  include/grub/serial.h   |    2 +
-> > >  3 files changed, 64 insertions(+)
-> > > 
-> > > Index: grub2-2.06/grub-core/term/serial.c
-> > > ===================================================================
-> > > --- grub2-2.06.orig/grub-core/term/serial.c
-> > > +++ grub2-2.06/grub-core/term/serial.c
-> > 
-> > It looks like this series is based of 2.06. I'm not sure if the patches
-> > are identical when rebased on master, but you should make sure. Its
-> > best practice to create patches off of master.
+> 	Welcome to GRUB!
 > 
-> Worse; it's based off of whatever: 'apt source grub2' got me for
-> debian testing.
-> 
-> I should indeed have checked out grub.git once it worked, but alas, I
-> was elated grub worked so I could get on with the day job of crashing
-> the kernel at will.
+> 	error: ../../grub-core/kern/dl.c:380:symbol `grub_disk_get_size' not found.
+> 	Entering rescue mode...
+> 	grub rescue>
 
-Nice day job, sincerely, we need more good folks crashing the kernel. :)
+The symbol looking up failure due to failed grub-install attempt should
+not happen in the first place given this commit should bail it out.
 
-> > This doesn't seem like the right place to put this code. Perhaps
-> > grub-core/term/pci/serial.c is more consistent with other serial code.
-> 
-> I did in fact first try to create term/pciserial.c but got lost in the
-> Makefile goo and gave up. Adding a file there is actually harder than
-> writing the patch :/
+  8ddbdc3bc2 grub-install: Add backup and restore
 
-Yeah, it can get tricky. Its kind of custom build system layered on top
-of autotools. The file you're looking for is
-grub-core/Makefile.core.def.
-
-Looking at this again, it looks like pci is only supported on x86 and
-mips_loongson. So this is not as simple as it could be. I believe
-you'll want to add the following lines to the serial module definition
-(search for "name = serial;"):
-
-  mips_loongson = term/pci/serial.c;
-  x86 = term/pci/serial.c;
-
-Also, the call to grub_pciserial_init() in grub-core/term/serial.c
-should be ifdef'd to only be included for those platforms, otherwise
-the other builds will break.
-
-You will need to run the bootstrap script in the root of the repo to
-rebuild the build scripts before running configure and make.
-
-> > > +
-> > > +#define GRUB_SERIAL_PORT_NUM 4
-> > 
-> > Is 4 an arbitrary number? I would think we'd want to configure all
-> > available. Is this to bound this in case something if off and we
-> > indefinitely loop through PCI devices?
-> 
-> It the same arbitrary number all the other serial code seems to use --
-> see for example ns8250.c; also I didn't try and figure out if there's
-> dynamic memory allocation available in grub.
-
-GRUB_SERIAL_PORT_NUM is only statically set to 4 when compiling for the
-PCBIOS target, otherwise it varies depending on target. Since this code
-is dynamically configuring serial ports based on what it finds via PCI,
-why not just let it do all of them? There may be a good reason not to,
-but this isn't my area of expertise so I don't know of one.
+Apparently there's missing grub_set_install_backup_ponr between
+successful image embedding and grub_install_register_ieee1275 and we
+should fix that as well.
 
 > 
-> > > +static char com_names[GRUB_SERIAL_PORT_NUM][20];
-> > > +static struct grub_serial_port com_ports[GRUB_SERIAL_PORT_NUM];
-> > > +static int ports = 0;
-> > 
-> > I think these globals would be better as static variables in
-> > grub_pciserial_init() and passed in via the data argument in
-> > find_pciserial().
+> Signed-off-by: Ismael Luceno <iluceno@suse.de>
+> ---
+>  grub-core/osdep/unix/platform.c | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
 > 
-> This was modeled after the style of ns8250.c, but sure.
+> diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platform.c
+> index a5bf064b7cf5..fd23176e58a0 100644
+> --- a/grub-core/osdep/unix/platform.c
+> +++ b/grub-core/osdep/unix/platform.c
+> @@ -192,12 +192,30 @@ grub_install_register_efi (grub_device_t efidir_grub_dev,
+>    return ret;
+>  }
+>  
+> +static void
+> +linux_ensure_nvram (void)
+> +{
+> +  int fd;
+> +#ifndef __linux__
+> +  return 0;
+> +#endif
+> +  if (linux_kmod_load("nvram"))
+> +    grub_util_error (_("%s: kernel module not found"), "nvram");
+> +  fd = open ("/dev/nvram", O_RDWR);
+> +  if (fd == -1)
+> +    grub_util_error ("/dev/nvram: %s", strerror(errno));
+> +  close (fd);
+> +}
+> +
 
-Its done that way in ns8250.c cause those globals are needed in
-grub_serial_find() in grub-core/term/serial.c. I don't see this code
-having those issues.
+I'm wondering why it is needed. The nvram module should be loaded
+on-demand via linux kernel's request_module() and modalias trick whever
+/dev/nvram is accessed.
 
-> 
-> > > +static int
-> > > +find_pciserial (grub_pci_device_t dev, grub_pci_id_t pciid, void *data)
-> > > +{
-> > > +  grub_pci_address_t cmd_addr, class_addr, bar_addr;
-> > > +  grub_uint32_t class, bar;
-> > > +  grub_uint16_t cmdreg;
-> > > +  int err, i = ports;
-> > > +
-> > > +  (void)data;
-> > > +  (void)pciid;
-> > > +
-> > > +  cmd_addr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
-> > > +  cmdreg = grub_pci_read (cmd_addr);
-> > > +
-> > > +  class_addr = grub_pci_make_address (dev, GRUB_PCI_REG_REVISION);
-> > > +  class = grub_pci_read (class_addr);
-> > > +
-> > > +  bar_addr = grub_pci_make_address (dev, GRUB_PCI_REG_ADDRESS_REG0);
-> > > +  bar = grub_pci_read (bar_addr);
-> > > +
-> > > +  /* MODEM, SERIAL or MAGIC */
-> > 
-> > This comment is confusing to me. I think it would make more sense as
-> > /* 16550 compatible MODEM or SERIAL */
-> > 
-> > > +  if (((class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_MODEM &&
-> > > +       (class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_SERIAL) ||
-> > > +      ((class >> 8) & 0xff) != 0x02)
-> > 
-> > Perhaps a good macro name of 0x2 would be
-> > GRUB_PCI_SERIAL_16550_COMPATIBLE, which appears to be the meaning of
-> > the 0x2[1].
-> > 
-> > [1] https://wiki.osdev.org/PCI#Class_Codes
-> 
-> Now you're going to make me clean up the Linux code I 'borrowed' that
-> thing from. That is indeed much better.
-> 
-> > > +	  return 0;
-> > > +
-> > > +  if (!(bar & 1)) /* Not I/O */
-> > 
-> > Would it be more appropriate to use GRUB_PCI_ADDR_SPACE_MASK here
-> > instead of 1?
-> > 
-> > > +	  return 0;
-> > > +
-> > > +  grub_pci_write (cmd_addr, cmdreg | GRUB_PCI_COMMAND_IO_ENABLED);
-> > > +
-> > > +  grub_snprintf (com_names[i], sizeof (com_names[i]), "pci%d", i);
-> > > +  com_ports[i].name = com_names[i];
-> > > +  com_ports[i].driver = &grub_ns8250_driver;
-> > > +  com_ports[i].port = bar & 0xfffffffc;
-> > 
-> > I think this could this be GRUB_PCI_ADDR_IO_MASK instead of 0xfffffffc.
-> 
-> Indeed; I failed to check if there were appropriate defines for them.
-> 
-> > > +  err = grub_serial_config_defaults (&com_ports[i]);
-> > > +  if (err) {
-> > > +	  grub_print_error();
-> > 
-> > Missing space before '('.
-> 
-> Argh, this coding style... :-)
-> 
-> > > +	  return 0;
-> > > +  }
-> > > +
-> > > +  grub_serial_register (&com_ports[i]);
-> > > +
-> > > +  return ++ports >= GRUB_SERIAL_PORT_NUM;
-> > > +}
-> > > +
-> > > +void
-> > > +grub_pciserial_init (void)
-> > > +{
-> > > +	grub_pci_iterate (find_pciserial, NULL);
-> > > +}
-> > > Index: grub2-2.06/include/grub/serial.h
-> > > ===================================================================
-> > > --- grub2-2.06.orig/include/grub/serial.h
-> > > +++ grub2-2.06/include/grub/serial.h
-> > > @@ -193,6 +193,8 @@ const char *
-> > >  grub_arcserial_add_port (const char *path);
-> > >  #endif
-> > >  
-> > > +void grub_pciserial_init (void);
-> > > +
-> > >  struct grub_serial_port *grub_serial_find (const char *name);
-> > >  extern struct grub_serial_driver grub_ns8250_driver;
-> > >  void EXPORT_FUNC(grub_serial_unregister_driver) (struct grub_serial_driver *driver);
-> > > Index: grub2-2.06/include/grub/pci.h
-> > > ===================================================================
-> > > --- grub2-2.06.orig/include/grub/pci.h
-> > > +++ grub2-2.06/include/grub/pci.h
-> > > @@ -83,6 +83,9 @@
-> > >  #define  GRUB_PCI_CLASS_SUBCLASS_VGA  0x0300
-> > >  #define  GRUB_PCI_CLASS_SUBCLASS_USB  0x0c03
-> > 
-> > These are inconsistent with the naming of the added macros below, but I
-> > prefer the more informative naming style below. Would you be
-> > interested in creating a second following patch in your v2 which
-> > changes these above to GRUB_PCI_CLASS_DISPLAY_VGA and
-> > GRUB_PCI_CLASS_SERIAL_USB?
-> 
-> I supose I can do that, should be a fairly simple matter of running sed
-> over the output of git-grep I suppose ;-)
+Thanks,
+Michael
 
-Yeah, I've grepped the source and its like than 10 places. And I think
-there's no need for the blank line in the middle of the
-GRUB_PCI_CLASS_* macros (the pre-existing ones and your new ones).
-
-Glenn
+>  void
+>  grub_install_register_ieee1275 (int is_prep, const char *install_device,
+>  				int partno, const char *relpath)
+>  {
+>    char *boot_device;
+>  
+> +  /* On Linux, ensure nvram is available and functional.  */
+> +  linux_ensure_nvram ();
+> +
+>    if (grub_util_exec_redirect_null ((const char * []){ "ofpathname", "--version", NULL }))
+>      {
+>        /* TRANSLATORS: This message is shown when required executable `%s'
+> -- 
+> 2.37.1
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
