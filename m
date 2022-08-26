@@ -1,74 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oRQYW-0006QL-AL
-	for mharc-grub-devel@gnu.org; Fri, 26 Aug 2022 00:02:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46862)
+	id 1oRQen-0000NL-Tq
+	for mharc-grub-devel@gnu.org; Fri, 26 Aug 2022 00:09:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44224)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oRQYP-0006Ov-7v
- for grub-devel@gnu.org; Fri, 26 Aug 2022 00:02:45 -0400
-Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732]:44928)
+ id 1oRQel-0000N9-Tz
+ for grub-devel@gnu.org; Fri, 26 Aug 2022 00:09:19 -0400
+Received: from mail-qt1-x82b.google.com ([2607:f8b0:4864:20::82b]:41482)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oRQYM-0004jC-Qh
- for grub-devel@gnu.org; Fri, 26 Aug 2022 00:02:44 -0400
-Received: by mail-qk1-x732.google.com with SMTP id g16so303944qkl.11
- for <grub-devel@gnu.org>; Thu, 25 Aug 2022 21:02:42 -0700 (PDT)
+ id 1oRQej-0005wV-Dc
+ for grub-devel@gnu.org; Fri, 26 Aug 2022 00:09:18 -0400
+Received: by mail-qt1-x82b.google.com with SMTP id c20so448312qtw.8
+ for <grub-devel@gnu.org>; Thu, 25 Aug 2022 21:09:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=peJwZYVOHAsmU72Eu2vXnn021DW4BLSL5CXj58lSxTk=;
- b=TGKLwJfh35KXSs6NFjjOwI+bdoT2j9wOUR1YXBbXcOuEiHIgK7pIJi6fkfNr+k0eAN
- C8B0JP/YzlJRd8q9MW4RU+wD/2AMkl59O4Hrl/AP2a5X9defk5cb4VU5skeWGybmruiu
- 7OQSIV5TlV2pforCAN72jHuRabmhdvEyUoRe4LW0CeOhRS5RJjTpj8EmJgjBpc0q76BO
- AKwCKoRbl3+PsSw9EMXzO2/ljOqTzHpzAtCPkqVh7QB6hEeEtu+MzZmzpoWBNotQQO5+
- 58tiWm6qSPdiRq2tfvnUljkB6KW8seBQYrKFU8hxUzLDq+geqwazYAHVUHaAksvD1DHB
- 11jQ==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc;
+ bh=NY+psM7zGHYRXDxWGf1DQEs6D+hxwzvYaWaCL53LaqY=;
+ b=uSzUxM0+gKccobUgVlrWJbqZlG/0e2koQxUowpJ7fT4lnBSQXPu0Y1jq2VcQ43JUtw
+ If1P/773rMBqKVEwdQuvapmNNN9bFOp9b1a7sBpVm00ciwrNi4j/+lb4dx9kSJEKcAGC
+ d1htrJe0DEb9NMQktu9dcyb2sTD9KMacKPGAMPAjdgI0FK73V/V6ZBx1fQ7c/bbisncW
+ WxcF3nW1rjYVMiT5vvo4Y7o/Iqv4ZZHuj5VI4seLr/cp0y7DHGMdjnJ9I+Yn2dv8PHuj
+ pGH7EVB1cQf620Kdw2eWaM7aRz2rE0ehvhQ6spRy3a0S7wcG2xqtP/yBxHczfQcVQ0Gi
+ GTxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc;
- bh=peJwZYVOHAsmU72Eu2vXnn021DW4BLSL5CXj58lSxTk=;
- b=e3pgdZAQ4+DwTKB0TXpI6RMgGwuM1tl8wka0wIZNVZ+usRgrcX4YhmCmpcFfTyMVYc
- v5TmegUx7c9gEaLbRnMyN83UJzj4DwLtnirG3LrXNTcJW7JsqtK50a33uZG4VZRgA24O
- whL1rIzqDScMsrdBVJA1vPUZlYsIOqGQQCWj96oWGEjavN1B5bJ8URREocTV+tgVSC5w
- sFoselK5lgIP30f8o4uKmJyNzW2xA3d3ts5ct/G4EscR023XdPdp0/s4EEeNtios/99h
- 9uZeA1+DxmQDJRoNdSHy5iurGFz3dX28ovX4G9dmfgT10M/Mgx/QmIjkV+EKiYEw7WJJ
- qijg==
-X-Gm-Message-State: ACgBeo3frzkp957VKJ+lcmN9IOyBcw8PPgib9KZZJ5o4eCi2k+KGhpiE
- BCFZzGjfdjpmWJjmLky4G1yz5A==
-X-Google-Smtp-Source: AA6agR5KSzRXHrOWRAVRgIuj6n97SpfJdVC+xAWakbQxQmq6rgzywJP/VqLZFxaq0ioINrzIxctLTw==
-X-Received: by 2002:ae9:e709:0:b0:6bc:2dfd:5859 with SMTP id
- m9-20020ae9e709000000b006bc2dfd5859mr5302841qka.610.1661486561659; 
- Thu, 25 Aug 2022 21:02:41 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc;
+ bh=NY+psM7zGHYRXDxWGf1DQEs6D+hxwzvYaWaCL53LaqY=;
+ b=VRDMa2/lz0lyfQd9C6qGbtXvL9zrxi7mVAVYcKW49TTa/kukeZ7oD83XUrS99zdVlC
+ PC1+VXrjfbR7eNhgIizMFhj1o66J1EkIcKtUDNZwg+OidDSSjMCIbb/zUqM7Zqv5o/O2
+ 8yNPRBV7p1fIr3ZcoDlSYUEVuiJw9D/O8TUuI9XXizfEWWFK2YtiXBWVKMxPv4lBp9GY
+ BPOB34SI3P0oyN1C9bg5yVp7+r26HrYw/AldQ46qzEFGR/OI62lvEOXo9/+xV+gbhfDi
+ OtGFXO0vJv+OYGVF2lhXtFF77Z3kXgKC07sqwOOqJXH5zcCf+/r+fBSqZWkOkx/ysTT7
+ 1kZw==
+X-Gm-Message-State: ACgBeo1o/PqvjqSDIBN5YqcE91iB8ZEqlF4IJH5e94kIxqn0/8tkmRjA
+ SoyAno26HQMsdVSPGyNwuHyNWvVh3NatsQ==
+X-Google-Smtp-Source: AA6agR4MVi+Zuksvif//88NH6IGleD6GMuyiX4T/QPhgr7AB2O0M3smz8jTojdBUCG3kdcj+gxVdnQ==
+X-Received: by 2002:ac8:5b0d:0:b0:344:8ba5:420b with SMTP id
+ m13-20020ac85b0d000000b003448ba5420bmr6583205qtw.391.1661486955563; 
+ Thu, 25 Aug 2022 21:09:15 -0700 (PDT)
+Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- bj6-20020a05620a190600b006b93ef659c3sm981504qkb.39.2022.08.25.21.02.41
+ c3-20020ac81e83000000b0031eb5648b86sm587300qtm.41.2022.08.25.21.09.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 25 Aug 2022 21:02:41 -0700 (PDT)
-Date: Thu, 25 Aug 2022 23:02:38 -0500
+ Thu, 25 Aug 2022 21:09:15 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>
-Subject: Re: [PATCH] term/serial: Add support for PCI serial devices
-Message-ID: <20220825230238.1399f041@crass-HP-ZBook-15-G2>
-In-Reply-To: <YwfUharQEbykNhYp@worktop.programming.kicks-ass.net>
-References: <YwYLQ0YUNq387CzN@worktop.programming.kicks-ass.net>
- <20220824151355.6312d89d@crass-HP-ZBook-15-G2>
- <YwaRovV+dHhXZB1M@worktop.programming.kicks-ass.net>
- <20220824183627.62abec4e@crass-HP-ZBook-15-G2>
- <YwcuhbNktRBM6sPT@worktop.programming.kicks-ass.net>
- <20220825142320.47e09095@crass-HP-ZBook-15-G2>
- <YwfUharQEbykNhYp@worktop.programming.kicks-ass.net>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Glenn Washburn <development@efficientek.com>, Li Gen <ligenlive@gmail.com>
+Subject: [PATCH] loopback: Support transparent decompression of backing file
+Date: Thu, 25 Aug 2022 23:08:57 -0500
+Message-Id: <20220826040858.708967-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
- envelope-from=development@efficientek.com; helo=mail-qk1-x732.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -87,61 +76,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Aug 2022 04:02:45 -0000
+X-List-Received-Date: Fri, 26 Aug 2022 04:09:20 -0000
 
-On Thu, 25 Aug 2022 21:59:01 +0200
-Peter Zijlstra <peterz@infradead.org> wrote:
+A new option is added to the loopback command, -D or --decompress, which
+when specified transparently decompresses the backing file. This allows
+compressed images to be used as if they were uncompressed.
 
-> On Thu, Aug 25, 2022 at 02:23:34PM -0500, Glenn Washburn wrote:
-> 
-> > > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> > > index 5212dfab1369..c0683da2353b 100644
-> > > --- a/grub-core/Makefile.core.def
-> > > +++ b/grub-core/Makefile.core.def
-> > > @@ -224,12 +224,14 @@ kernel = {
-> > >  
-> > >    i386_efi = kern/i386/efi/init.c;
-> > >    i386_efi = bus/pci.c;
-> > > +  i386_efi_cppflags = '-DGRUB_HAS_PCI';
-> > 
-> > I imagine this should be enabled for all i386 and x86_64 targets, not
-> > just the few that you have here. For instance, what about i386-pc,
-> > which is the 32-bit BIOS target?
-> 
-> So what I did was put that _cppflags thing right next to all the
-> 'bus/pci.c' instances I found, with exception of the pci module.
-> 
-> Where do i386-pc and friends get it from? IOW, what obvious place did I
-> miss?
+Add documentation to support this change.
 
-The main missed place is in the definition of the serial module in
-Makefile.core.def. That module will not be built with -DGRUB_HAS_PCI
-even on tagets, like i386-efi, in which you added -DGRUB_HAS_PCI in the
-kernel. Because the CPPFLAGS for the kernel don't get used for the
-modules.
+Suggested-by: Li Gen <ligenlive@gmail.com>
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ docs/grub.texi            |  5 ++++-
+ grub-core/disk/loopback.c | 10 +++++++---
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-Looking at this more and its worse than I thought. What we want is
-for all pci enabled builds to get -DGRUB_HAS_PCI. You just added it for
-C/C++ files used when building the kernel, but it should happen for all
-C/C++ files on targets that GRUB supports PCI. It doesn't appear there
-is a good way to do this right now.
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 9ce3a1b488..a463f9e354 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4938,7 +4938,7 @@ suffix @samp{.pf2} appended. @xref{Theme file format,,Fonts}.
+ @node loopback
+ @subsection loopback
+ 
+-@deffn Command loopback [@option{-d}] device file
++@deffn Command loopback [@option{-d}] [@option{-D}] device file
+ Make the device named @var{device} correspond to the contents of the
+ filesystem image in @var{file}.  For example:
+ 
+@@ -4947,6 +4947,9 @@ loopback loop0 /path/to/image
+ ls (loop0)/
+ @end example
+ 
++Specifying the @option{-D} option allows the loopback file to be tranparently
++decompressed if there is an appropriate decompressor loaded.
++
+ With the @option{-d} option, delete a device previously created using this
+ command.
+ @end deffn
+diff --git a/grub-core/disk/loopback.c b/grub-core/disk/loopback.c
+index 41bebd14fe..2cfc53a916 100644
+--- a/grub-core/disk/loopback.c
++++ b/grub-core/disk/loopback.c
+@@ -43,6 +43,7 @@ static const struct grub_arg_option options[] =
+     /* TRANSLATORS: The disk is simply removed from the list of available ones,
+        not wiped, avoid to scare user.  */
+     {"delete", 'd', 0, N_("Delete the specified loopback drive."), 0, 0},
++    {"decompress", 'D', 0, N_("Transparently decompress backing file."), 0, 0},
+     {0, 0, 0, 0, 0, 0}
+   };
+ 
+@@ -79,6 +80,7 @@ grub_cmd_loopback (grub_extcmd_context_t ctxt, int argc, char **args)
+ {
+   struct grub_arg_list *state = ctxt->state;
+   grub_file_t file;
++  enum grub_file_type type = GRUB_FILE_TYPE_LOOPBACK;
+   struct grub_loopback *newdev;
+   grub_err_t ret;
+ 
+@@ -89,6 +91,9 @@ grub_cmd_loopback (grub_extcmd_context_t ctxt, int argc, char **args)
+   if (state[0].set)
+       return delete_loopback (args[0]);
+ 
++  if (!state[1].set)
++    type |= GRUB_FILE_TYPE_NO_DECOMPRESS;
++
+   if (argc < 2)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+ 
+@@ -97,8 +102,7 @@ grub_cmd_loopback (grub_extcmd_context_t ctxt, int argc, char **args)
+     if (grub_strcmp (newdev->devname, args[0]) == 0)
+       return grub_error (GRUB_ERR_BAD_ARGUMENT, "device name already exists");
+ 
+-  file = grub_file_open (args[1], GRUB_FILE_TYPE_LOOPBACK
+-			 | GRUB_FILE_TYPE_NO_DECOMPRESS);
++  file = grub_file_open (args[1], type);
+   if (! file)
+     return grub_errno;
+ 
+@@ -226,7 +230,7 @@ static grub_extcmd_t cmd;
+ GRUB_MOD_INIT(loopback)
+ {
+   cmd = grub_register_extcmd ("loopback", grub_cmd_loopback, 0,
+-			      N_("[-d] DEVICENAME FILE."),
++			      N_("[-d] [-D] DEVICENAME FILE."),
+ 			      /* TRANSLATORS: The file itself is not destroyed
+ 				 or transformed into drive.  */
+ 			      N_("Make a virtual drive from a file."), options);
+-- 
+2.34.1
 
-So I've created a patch that I think is the RightWay(TM) to do it (see
-patch titled "[PATCH] configure: Add -DGRUB_HAS_PCI when compiling
-C/C++ files on targets that support PCI"). Using this patch you should
-be able to use GRUB_HAS_PCI in the C files. The next patch version
-should not include -DGRUB_HAS_PCI in the Makefile.core.def.
-
-Also, the added lines:
-
-  x86 = term/pci/serial.c;
-  mips_loongson = term/pci/serial.c;
-
-Should be instead be one line:
-
-  pci = term/pci/serial.c;
-
-Let me know if something doesn't work.
-
-Glenn
 
