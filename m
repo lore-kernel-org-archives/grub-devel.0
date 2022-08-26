@@ -1,71 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oRdfV-0003Dz-AC
-	for mharc-grub-devel@gnu.org; Fri, 26 Aug 2022 14:02:57 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39438)
+	id 1oRe8A-0004Tt-KJ
+	for mharc-grub-devel@gnu.org; Fri, 26 Aug 2022 14:32:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34656)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oRdfU-0003Dp-0e
- for grub-devel@gnu.org; Fri, 26 Aug 2022 14:02:56 -0400
-Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829]:47035)
+ id 1oRe89-0004TC-A4
+ for grub-devel@gnu.org; Fri, 26 Aug 2022 14:32:33 -0400
+Received: from mail-qv1-xf30.google.com ([2607:f8b0:4864:20::f30]:40611)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oRdfR-0000QU-Dd
- for grub-devel@gnu.org; Fri, 26 Aug 2022 14:02:55 -0400
-Received: by mail-qt1-x829.google.com with SMTP id cr9so1813410qtb.13
- for <grub-devel@gnu.org>; Fri, 26 Aug 2022 11:02:52 -0700 (PDT)
+ id 1oRe86-0005LF-Jw
+ for grub-devel@gnu.org; Fri, 26 Aug 2022 14:32:32 -0400
+Received: by mail-qv1-xf30.google.com with SMTP id m17so1692553qvv.7
+ for <grub-devel@gnu.org>; Fri, 26 Aug 2022 11:32:29 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=AtbEMk7pOep/7O+TnZojU6NEHCtQldgRm0JejJuKDUw=;
- b=VchRqo7NGsNk+OH4iYy/UvfP15ma1vGKqxytCajXY+HgSntrpHJWQJYD5pHPO9AtiK
- P8/NKa+GcMdSOrEgcfuKWVYJKOHnwTaNHo0IvWjDhjevyZ07gq7uDEV9YPiEne6sDQ7y
- a+CH3m+J6ByWm/ehRqMZq7xHd3Rg3x4o/QMpR0zMoMrHaleuGzgitLYPrlQpU82x7a7H
- r5/ACM6JW+7p+4VdipUYfTpSksOwtKMtYuS2ZV26ajj+mZYSTDYjjwz343vrfKzDBSsv
- ZnGWfyuHYdlFwtIrqok/ybbLM46Ovpn4mjV5Io5XCEVxZAVq7PKLCu8pLJKOlxAxSO5h
- jZnQ==
+ bh=4PkJGz1uWybWGo8tWXQOjGt7+bgFDMojUeCpE7D+tmM=;
+ b=SwWnSdFmmIqmeXAwUw234zMqGqlbmH2Wuc8JfYGqG3jlnRzC5r5e2lsZyZiyRU8AwV
+ d+NFConDtQ3sToclc5csNql1h/OxeuwYWKQf4XkptXGC9l5+snkqFD+sGN3VBMgwWA3n
+ Enssn1TVJse0e0uRTEV4BOIScs0AJCG/yuK6sHNwC2Y56imAf0pFk98kHMWboU9ufUMg
+ WWyBqlLWue+pLdzH7tDacDB2p+Ohmlp7h3P1K96jx3zHBfGpCsHHwENYYz5ZC13CrsQ0
+ UXS77dpbT33aL/8N8Gytx+n29jVSVE2k8xDomxRSdcGOLuvDuB3Nc/5mmFw4C0yMyWXm
+ KOxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
  :from:to:cc;
- bh=AtbEMk7pOep/7O+TnZojU6NEHCtQldgRm0JejJuKDUw=;
- b=rrGj6mtaXTmZ6/wp8p0ksZ3TyHdP5Zb9+jYSb9tDpy93FCibjRSzmuYD9kzg1b2slq
- aPvzbzzhsMgpvmKfSOHSFkQfUJUl3QflXawwUoC/ro7mYnOr9BpPMpIHTm1A4EuBkV42
- 5uNPQypi76BblOJfw81Ao5rOthxZ9hm7t6+RWQMZ435frmm1wj5VQ9KXFCxRbjg7qamE
- TO1eMgezqZSFgJN+3efBD/v50fCOUruwjVkqdpw6sgF8ihJVbnyMSk6DMMW47eEzamVb
- XbE/Byu1Cya3Qtu/usc29t3G5TbfjYpTkQrjDAeIkYomRK7pjQvtgONfnserhMu4DcBs
- 2i3w==
-X-Gm-Message-State: ACgBeo1BxOb0hsqZgabOTGfETnSvxkzVsl3H6hl/4XrlspNN0V4pFBji
- Cvw5EtpA2RR4LjVUulkrAAFukQ==
-X-Google-Smtp-Source: AA6agR7MxGsLt39cmLIQTxKz+aGV3ZbH41UjwNBeDljYVP2gPJvOkx9f6kJR4MF/O8Q1gdeZFcCkcA==
-X-Received: by 2002:a05:622a:206:b0:344:a554:e555 with SMTP id
- b6-20020a05622a020600b00344a554e555mr780621qtx.187.1661536971790; 
- Fri, 26 Aug 2022 11:02:51 -0700 (PDT)
+ bh=4PkJGz1uWybWGo8tWXQOjGt7+bgFDMojUeCpE7D+tmM=;
+ b=Me17Y+7RICUADPDdncHpU1JpTkqQJMeGl8m38E+rTL+vpqyHpEumDSUEqFJwg09o7h
+ WSVqUqcbgPfrclTDi8xeYdatcvUuJiqwUiDTg0Dw2G7eIswWegbLd+A5bR5oqXJM4r2m
+ mAF9vVmibR83/mjb0E3qHME++Ayu5kjcWanWp+EGpS0lduIIKiTk1qD0Jd5w4TzWrsA+
+ 1DyUKHCxH6HvmVsb34XOPcziy6IlHW5Up7nrvb3ei400UJG92TqE3OCzCxQZJeE/Wy3J
+ 0uYvqIuY0rcPZmfU4zVhn71XxJHfJP3ieFZ3QSl8Ku94Rr0wtFiuf1fwmDtHQ36V5/yn
+ ekSA==
+X-Gm-Message-State: ACgBeo1zQ7eB1k8jOlAScormcJFnQQbKVDXbB9ddTSQo6P3SZNkSy/Og
+ AgtxKgxFBQ3w3I3F5dWXk79QCA==
+X-Google-Smtp-Source: AA6agR79B0TUmaG0Jfxy6U2zzZBv0YZbi47TVXA2JQmmkrbO8tA7a4cMyn3y/zSf47YVh9bYU8Sx0Q==
+X-Received: by 2002:ad4:5bcd:0:b0:496:e924:5351 with SMTP id
+ t13-20020ad45bcd000000b00496e9245351mr799684qvt.37.1661538749165; 
+ Fri, 26 Aug 2022 11:32:29 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- az11-20020a05620a170b00b006bbd0ae9c05sm166926qkb.130.2022.08.26.11.02.51
+ r6-20020a05620a298600b006b98315c6fbsm344153qkp.1.2022.08.26.11.32.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 26 Aug 2022 11:02:51 -0700 (PDT)
-Date: Fri, 26 Aug 2022 13:02:47 -0500
+ Fri, 26 Aug 2022 11:32:29 -0700 (PDT)
+Date: Fri, 26 Aug 2022 13:32:25 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Dimitri John Ledkov <dimitri.ledkov@canonical.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>, Ard Biesheuvel <ardb@kernel.org>
-Subject: Re: [PATCH 1/2] efi/chainloader: Do not require a valid $root when
- chainloading
-Message-ID: <20220826130247.27637738@crass-HP-ZBook-15-G2>
-In-Reply-To: <CADWks+aujGdbU5BqYthLoNmjFDPqE-YwZsQkqHD_SiSusaD9NQ@mail.gmail.com>
-References: <cover.1661487848.git.development@efficientek.com>
- <eed74ee4b128b11d8b2b75c992f2efa0f2d6c3b0.1661487848.git.development@efficientek.com>
- <CADWks+aujGdbU5BqYthLoNmjFDPqE-YwZsQkqHD_SiSusaD9NQ@mail.gmail.com>
+To: peterz@infradead.org
+Cc: grub-devel@gnu.org, dkiper@net-space.pl
+Subject: Re: [PATCH v2 2/3] term/serial: Add support for PCI serial devices
+Message-ID: <20220826133225.2471c2aa@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220826111358.334758397@alderlake.programming.kicks-ass.net>
+References: <20220826110142.966628595@alderlake.programming.kicks-ass.net>
+ <20220826111358.334758397@alderlake.programming.kicks-ass.net>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::829;
- envelope-from=development@efficientek.com; helo=mail-qt1-x829.google.com
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f30;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf30.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -84,195 +81,221 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Aug 2022 18:02:56 -0000
+X-List-Received-Date: Fri, 26 Aug 2022 18:32:34 -0000
 
-On Fri, 26 Aug 2022 10:12:18 +0100
-Dimitri John Ledkov <dimitri.ledkov@canonical.com> wrote:
+On Fri, 26 Aug 2022 13:01:44 +0200
+peterz@infradead.org wrote:
 
-> Hi,
->=20
-> This is interesting. I had to work around this same issue in loopback
-> to allow chainloading from loopback devices see
-> https://github.com/rhboot/grub2/commit/0e5cb733f3cb227293ea58397ea1089151=
-9095f0
+> Loosely based on early_pci_serial_init() from Linux, allow GRUB to make
+> use of PCI serial devices.
+> 
+> Specifically, my Alderlake NUC exposes the Intel AMT SoL UART as a PCI
+> enumerated device but doesn't include it in the EFI tables.
+> 
+> Tested and confirmed working on a "Lenovo P360 Tiny" with Intel AMT
+> enabled. This specific machine has (from lspci -vv):
+> 
+> 00:16.3 Serial controller: Intel Corporation Device 7aeb (rev 11) (prog-if 02 [16550])
+>         DeviceName: Onboard - Other
+>         Subsystem: Lenovo Device 330e
+>         Control: I/O+ Mem+ BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+>         Status: Cap+ 66MHz+ UDF- FastB2B+ ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+>         Interrupt: pin D routed to IRQ 19
+>         Region 0: I/O ports at 40a0 [size=8]
+>         Region 1: Memory at b4224000 (32-bit, non-prefetchable) [size=4K]
+>         Capabilities: [40] MSI: Enable- Count=1/1 Maskable- 64bit+
+>                 Address: 0000000000000000  Data: 0000
+>         Capabilities: [50] Power Management version 3
+>                 Flags: PMEClk- DSI+ D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)
+>                 Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+>         Kernel driver in use: serial
+> 
+> >From which the following config (/etc/default/grub) gets a working
+> serial setup:
+> 
+> GRUB_CMDLINE_LINUX="console=tty0 earlyprintk=pciserial,00:16.3,115200 console=ttyS0,115200"
+> GRUB_SERIAL_COMMAND="serial --port=0x40a0 --speed=115200"
 
-Hmm, now that I think about this more, the current code is in some way
-more general. For instance, here's how you can get around your loopback
-issue. Suppose you have a loopback device, (d), backed by a file,
-(hd0,1)/fat.img, with an efi application at /efi/app.efi and you want to
-chainload that. To achieve the same thing as your patch, but with
-current code you would do:
+Forgive my ignorance, I'm a bit confused why the above line does not
+work without the patch, or does it? Is it because the line
+"grub_pci_write (cmd_addr, cmdreg | GRUB_PCI_COMMAND_IO_ENABLED);" was
+needed to enable that IO port?
 
-  root=3D(hd0,1)
-  chainloader (d)/efi/app.efi
+Either way, I think it would be better to example would be something
+like:
 
-So the current code allows settings the device_handle independently of
-where the chainloaded file is residing. Its annoying for me when my
-root is a memdisk, which forces me to change root. I'm guessing you
-have your root set to the loopback device, which is what caused you
-headaches. My question for the EFI gurus or anyone who might have
-experience with the expectation of other EFI apps is: How are EFI
-apps in the wild known to use the device_handle of their loaded image?
-Are there any that do bad things when it is NULL? And if so, do we
-really care about them? And how might apps do something undesirable if
-passed a device_handle not associated with where they were actually
-loaded from? As I'm seeing it, the device_handle is meant to be
-basically like a handle to CWD.
+  GRUB_SERIAL_COMMAND="serial --speed=115200 pci0"
 
-So now I'm thinking that perhaps a better way to do this to preserve
-functionality with existing code is to add a "-d" option to chainloader
-that where the device_handle can be passed implicitly. The new way to
-do the above would be like this:
+Otherwise, LGTM.
 
-  chainloader -d (hd0,1) (d)/efi/app.efi
-
-The default behavior should be what the end user most likely would
-want. So I'm thinking that not providing a -d would try to get the
-device handle from the chainloaded file. If that fails use root, and if
-that fails provide a NULL device_handle. Or should we not do fallbacks
-and just have NULL device_handle if getting a device path for the file
-fails?
-
-=46rom my perspective as a user (before understanding the issue more), it
-didn't make sense that I should have to set root to chainload a file on
-a device, partition, and filesystem that the firmware natively
-understood. So I don't think chainloader should have this behavior to
-avoid confusion (though thankfully there is an error message that clued
-me in to how to resolve the issue).
+Reviewed-by: Glenn Washburn <development@efficientek.com>
 
 Glenn
 
->=20
-> On Fri, 26 Aug 2022 at 05:34, Glenn Washburn
-> <development@efficientek.com> wrote:
-> >
-> > The EFI chainloader checks that a device path can be created for the $r=
-oot
-> > device before allowing chainloading to a given file. This is probably to
-> > ensure that the given file can be accessed and loaded by the firmware.
-> > However, since GRUB is loading the image itself, the firmware need not
-> > be able to access the file location of the image. So remove this check.
-> >
-> > Also, this fixes an issue where chainloading an image file on a location
-> > that is accessible by the firmware, eg. (hd0,1)/efi/boot.efi, would
-> > fail when root is a location inaccessible by the firmware, eg. memdisk.
-> >
-> > Use GRUB_EFI_BYTES_TO_PAGES() instead of donig the calculation explicit=
-ly.
-> >
-> > Add comment noting the section where the load options for the chainload=
-ed
-> > EFI application is constructed.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/loader/efi/chainloader.c | 31 +++++++++++-------------------
-> >  1 file changed, 11 insertions(+), 20 deletions(-)
-> >
-> > diff --git a/grub-core/loader/efi/chainloader.c b/grub-core/loader/efi/=
-chainloader.c
-> > index 7557eb269b..5aac3c59fd 100644
-> > --- a/grub-core/loader/efi/chainloader.c
-> > +++ b/grub-core/loader/efi/chainloader.c
-> > @@ -32,6 +32,7 @@
-> >  #include <grub/efi/api.h>
-> >  #include <grub/efi/efi.h>
-> >  #include <grub/efi/disk.h>
-> > +#include <grub/efi/memory.h>
-> >  #include <grub/command.h>
-> >  #include <grub/i18n.h>
-> >  #include <grub/net.h>
-> > @@ -239,11 +240,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribu=
-te__ ((unused)),
-> >    if (! file)
-> >      goto fail;
-> >
-> > -  /* Get the root device's device path.  */
-> > -  dev =3D grub_device_open (0);
-> > -  if (! dev)
-> > -    goto fail;
-> > -
-> > +  dev =3D file->device;
-> >    if (dev->disk)
-> >      dev_handle =3D grub_efidisk_get_device_handle (dev->disk);
-> >    else if (dev->net && dev->net->server)
-> > @@ -267,18 +264,15 @@ grub_cmd_chainloader (grub_command_t cmd __attrib=
-ute__ ((unused)),
-> >    if (dev_handle)
-> >      dp =3D grub_efi_get_device_path (dev_handle);
-> >
-> > -  if (! dp)
-> > +  if (dp !=3D NULL)
-> >      {
-> > -      grub_error (GRUB_ERR_BAD_DEVICE, "not a valid root device");
-> > -      goto fail;
-> > -    }
-> > -
-> > -  file_path =3D make_file_path (dp, filename);
-> > -  if (! file_path)
-> > -    goto fail;
-> > +      file_path =3D make_file_path (dp, filename);
-> > +      if (file_path =3D=3D NULL)
-> > +       goto fail;
-> >
-> > -  grub_printf ("file path: ");
-> > -  grub_efi_print_device_path (file_path);
-> > +      grub_printf ("file path: ");
-> > +      grub_efi_print_device_path (file_path);
-> > +    }
-> >
-> >    size =3D grub_file_size (file);
-> >    if (!size)
-> > @@ -287,7 +281,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribut=
-e__ ((unused)),
-> >                   filename);
-> >        goto fail;
-> >      }
-> > -  pages =3D (((grub_efi_uintn_t) size + ((1 << 12) - 1)) >> 12);
-> > +  pages =3D (grub_efi_uintn_t) GRUB_EFI_BYTES_TO_PAGES (size);
-> >
-> >    status =3D efi_call_4 (b->allocate_pages, GRUB_EFI_ALLOCATE_ANY_PAGE=
-S,
-> >                               GRUB_EFI_LOADER_CODE,
-> > @@ -370,6 +364,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribut=
-e__ ((unused)),
-> >      }
-> >    loaded_image->device_handle =3D dev_handle;
-> >
-> > +  /* Build load options with arguments from chainloader command line. =
-*/
-> >    if (argc > 1)
-> >      {
-> >        int i, len;
-> > @@ -400,7 +395,6 @@ grub_cmd_chainloader (grub_command_t cmd __attribut=
-e__ ((unused)),
-> >      }
-> >
-> >    grub_file_close (file);
-> > -  grub_device_close (dev);
-> >
-> >    /* We're finished with the source image buffer and file path now. */
-> >    efi_call_2 (b->free_pages, address, pages);
-> > @@ -411,9 +405,6 @@ grub_cmd_chainloader (grub_command_t cmd __attribut=
-e__ ((unused)),
-> >
-> >   fail:
-> >
-> > -  if (dev)
-> > -    grub_device_close (dev);
-> > -
-> >    if (file)
-> >      grub_file_close (file);
-> >
-> > --
-> > 2.34.1
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
->=20
->=20
+> GRUB_TERMINAL="serial console"
+> 
+> Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+> ---
+> 
+> Index: grub/grub-core/Makefile.core.def
+> ===================================================================
+> --- grub.orig/grub-core/Makefile.core.def
+> +++ grub/grub-core/Makefile.core.def
+> @@ -2047,6 +2047,7 @@ module = {
+>    ieee1275 = term/ieee1275/serial.c;
+>    mips_arc = term/arc/serial.c;
+>    efi = term/efi/serial.c;
+> +  pci = term/pci/serial.c;
+>  
+>    enable = terminfomodule;
+>    enable = ieee1275;
+> Index: grub/grub-core/term/pci/serial.c
+> ===================================================================
+> --- /dev/null
+> +++ grub/grub-core/term/pci/serial.c
+> @@ -0,0 +1,95 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2022  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#include <grub/serial.h>
+> +#include <grub/term.h>
+> +#include <grub/types.h>
+> +#include <grub/pci.h>
+> +#include <grub/mm.h>
+> +#include <grub/misc.h>
+> +
+> +static int
+> +find_pciserial (grub_pci_device_t dev, grub_pci_id_t pciid, void *data)
+> +{
+> +  grub_pci_address_t cmd_addr, class_addr, bar_addr;
+> +  struct grub_serial_port *port;
+> +  grub_uint32_t class, bar;
+> +  grub_uint16_t cmdreg;
+> +  int *port_num = data;
+> +  grub_err_t err;
+> +
+> +  (void)pciid;
+> +
+> +  cmd_addr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
+> +  cmdreg = grub_pci_read (cmd_addr);
+> +
+> +  class_addr = grub_pci_make_address (dev, GRUB_PCI_REG_REVISION);
+> +  class = grub_pci_read (class_addr);
+> +
+> +  bar_addr = grub_pci_make_address (dev, GRUB_PCI_REG_ADDRESS_REG0);
+> +  bar = grub_pci_read (bar_addr);
+> +
+> +  /* 16550 compattible MODEM or SERIAL */
+> +  if (((class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_MODEM &&
+> +       (class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_SERIAL) ||
+> +      ((class >> 8) & 0xff) != GRUB_PCI_SERIAL_16550_COMPATIBLE)
+> +    return 0;
+> +
+> +  if ((bar & GRUB_PCI_ADDR_SPACE_MASK) != GRUB_PCI_ADDR_SPACE_IO)
+> +    return 0;
+> +
+> +  port = grub_zalloc (sizeof (*port));
+> +  if (port == NULL)
+> +    return 0;
+> +
+> +  port->name = grub_xasprintf ("pci%d", (*port_num));
+> +  if (port->name == NULL)
+> +    goto error;
+> +
+> +  grub_pci_write (cmd_addr, cmdreg | GRUB_PCI_COMMAND_IO_ENABLED);
+> +
+> +  port->driver = &grub_ns8250_driver;
+> +  port->port = bar & GRUB_PCI_ADDR_IO_MASK;
+> +  err = grub_serial_config_defaults (port);
+> +  if (err != GRUB_ERR_NONE)
+> +    {
+> +      grub_print_error ();
+> +      goto error;
+> +    }
+> +
+> +  err = grub_serial_register (port);
+> +  if (err != GRUB_ERR_NONE)
+> +    goto error;
+> +
+> +  (*port_num)++;
+> +
+> +  return 0;
+> +
+> +error:
+> +  grub_free (port->name);
+> +  grub_free (port);
+> +  return 0;
+> +}
+> +
+> +void
+> +grub_pciserial_init (void)
+> +{
+> +  int port_num;
+> +
+> +  grub_pci_iterate (find_pciserial, &port_num);
+> +}
+> Index: grub/grub-core/term/serial.c
+> ===================================================================
+> --- grub.orig/grub-core/term/serial.c
+> +++ grub/grub-core/term/serial.c
+> @@ -448,6 +448,9 @@ GRUB_MOD_INIT(serial)
+>  #ifdef GRUB_MACHINE_ARC
+>    grub_arcserial_init ();
+>  #endif
+> +#ifdef GRUB_HAS_PCI
+> +  grub_pciserial_init ();
+> +#endif
+>  }
+>  
+>  GRUB_MOD_FINI(serial)
+> Index: grub/include/grub/pci.h
+> ===================================================================
+> --- grub.orig/include/grub/pci.h
+> +++ grub/include/grub/pci.h
+> @@ -80,8 +80,13 @@
+>  
+>  #define  GRUB_PCI_STATUS_DEVSEL_TIMING_SHIFT 9
+>  #define  GRUB_PCI_STATUS_DEVSEL_TIMING_MASK 0x0600
+> +
+>  #define  GRUB_PCI_CLASS_SUBCLASS_VGA  0x0300
+>  #define  GRUB_PCI_CLASS_SUBCLASS_USB  0x0c03
+> +#define  GRUB_PCI_CLASS_COMMUNICATION_SERIAL  0x0700
+> +#define  GRUB_PCI_CLASS_COMMUNICATION_MODEM   0x0703
+> +
+> +#define  GRUB_PCI_SERIAL_16550_COMPATIBLE 0x02
+>  
+>  #ifndef ASM_FILE
+>  
+> Index: grub/include/grub/serial.h
+> ===================================================================
+> --- grub.orig/include/grub/serial.h
+> +++ grub/include/grub/serial.h
+> @@ -193,6 +193,10 @@ const char *
+>  grub_arcserial_add_port (const char *path);
+>  #endif
+>  
+> +#ifdef GRUB_HAS_PCI
+> +void grub_pciserial_init (void);
+> +#endif
+> +
+>  struct grub_serial_port *grub_serial_find (const char *name);
+>  extern struct grub_serial_driver grub_ns8250_driver;
+>  void EXPORT_FUNC(grub_serial_unregister_driver) (struct grub_serial_driver *driver);
+> 
+> 
 
