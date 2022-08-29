@@ -1,59 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oSfsX-0007QL-Vq
-	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2022 10:36:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37268)
+	id 1oSfwa-0001mG-1g
+	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2022 10:40:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35284)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <iluceno@suse.de>) id 1oSfsU-0007LX-0e
- for grub-devel@gnu.org; Mon, 29 Aug 2022 10:36:38 -0400
-Received: from smtp-out1.suse.de ([195.135.220.28]:41958)
+ (Exim 4.90_1) (envelope-from <iluceno@suse.de>) id 1oSfwY-0001ly-N3
+ for grub-devel@gnu.org; Mon, 29 Aug 2022 10:40:50 -0400
+Received: from smtp-out1.suse.de ([195.135.220.28]:33090)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <iluceno@suse.de>) id 1oSfsR-0002CS-QQ
- for grub-devel@gnu.org; Mon, 29 Aug 2022 10:36:37 -0400
+ (Exim 4.90_1) (envelope-from <iluceno@suse.de>) id 1oSfwX-0002nf-64
+ for grub-devel@gnu.org; Mon, 29 Aug 2022 10:40:50 -0400
 Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
  (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id 62ED1336A0;
- Mon, 29 Aug 2022 14:36:33 +0000 (UTC)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id 1CD6233693;
+ Mon, 29 Aug 2022 14:40:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1661783793; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
+ t=1661784048; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=OMQwG5/DRu6+yJqUpKw/XPGe6tjgNJJOHRHPSSfAR+I=;
- b=w3mH/awuneH315q4bu3Kwe3BGeg1S3LIeysEY1WIsDNWs1K9WV6QKwIpNw38nl/0W0HNZH
- uqqLCQ+gLF7aAr9FJlx/zK51F5N7amxx7Ox6redraJAbnuXpWYWqpkQzNs+mR7lf7AHDeI
- awWRwYin9NOrUO5KZTU1f4bHOZ9QwdE=
+ bh=N1LYQAGvUKDeEhO4VOhqZexTed0PKdvYFAA6K+gN5JU=;
+ b=XvSrYt0hXm7G1GyCdhmy+QqYZHBxD+BPk++goYqmYr+GXjSEAhAbptDV1+VPCfafVhROcP
+ wMWpwh1MnE2fdTBG0gSXRVbSTgI3nuZNqdA+b+8m89k5hkBcuONuAh1TiqUM7kgD/+z+f+
+ 0pmu6knps7MXQ5FKLTTyIWEGglqxE48=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1661783793;
+ s=susede2_ed25519; t=1661784048;
  h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:
+ mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=OMQwG5/DRu6+yJqUpKw/XPGe6tjgNJJOHRHPSSfAR+I=;
- b=jsKHSQpOZubwpUA6Y4DaW/bri6V3ztnCC2AWnLg4sMfwzgyyyjqApXepbVWzbzJIeDP5WL
- 0B1OmCyc8gmDz2CA==
+ bh=N1LYQAGvUKDeEhO4VOhqZexTed0PKdvYFAA6K+gN5JU=;
+ b=LMiIEwHJMKglgd6OKY2zDDhjlEAFTp7Caw/N/0bNhGn4RPYfDREfwCCfEAKhX2gctW2EVV
+ ln+mZHmxjqkMJWBw==
 Received: from imap2.suse-dmz.suse.de (imap2.suse-dmz.suse.de [192.168.254.74])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (P-521) server-digest SHA512)
  (No client certificate requested)
- by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id 48398133A6;
- Mon, 29 Aug 2022 14:36:33 +0000 (UTC)
+ by imap2.suse-dmz.suse.de (Postfix) with ESMTPS id CCAC4133A6;
+ Mon, 29 Aug 2022 14:40:47 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([192.168.254.65])
- by imap2.suse-dmz.suse.de with ESMTPSA id DTlfD/HODGPvbwAAMHmgww
- (envelope-from <iluceno@suse.de>); Mon, 29 Aug 2022 14:36:33 +0000
+ by imap2.suse-dmz.suse.de with ESMTPSA id 4mDLLu/PDGMYcgAAMHmgww
+ (envelope-from <iluceno@suse.de>); Mon, 29 Aug 2022 14:40:47 +0000
+Date: Mon, 29 Aug 2022 16:40:46 +0200
 From: Ismael Luceno <iluceno@suse.de>
-To: grub-devel@gnu.org
-Cc: Ismael Luceno <iluceno@suse.de>
-Subject: [PATCH v2 1/2] grub-install: Add missing points of no return for
- IEEE1275 on i386/powerpc
-Date: Mon, 29 Aug 2022 16:36:24 +0200
-Message-Id: <20220829143625.23769-2-iluceno@suse.de>
-X-Mailer: git-send-email 2.37.1
-In-Reply-To: <20220829143625.23769-1-iluceno@suse.de>
-References: <20220829143625.23769-1-iluceno@suse.de>
+To: Michael Chang <mchang@suse.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 2/2] Ensure nvram is available and functional on IEEE1275
+Message-ID: <20220829164046.441e4216@pirotess>
+In-Reply-To: <20220825042416.GA14934@mazu>
+References: <20220824160311.21160-1-iluceno@suse.de>
+ <20220824160311.21160-3-iluceno@suse.de>
+ <20220825042416.GA14934@mazu>
+Organization: SUSE
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=195.135.220.28; envelope-from=iluceno@suse.de;
  helo=smtp-out1.suse.de
 X-Spam_score_int: -43
@@ -75,34 +77,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Aug 2022 14:36:38 -0000
+X-List-Received-Date: Mon, 29 Aug 2022 14:40:51 -0000
 
-Signed-off-by: Ismael Luceno <iluceno@suse.de>
----
- util/grub-install.c | 2 ++
- 1 file changed, 2 insertions(+)
+On Thu, 25 Aug 2022 12:24:17 +0800
+Michael Chang <mchang@suse.com> wrote:
+<...> 
+> Apparently there's missing grub_set_install_backup_ponr between
+> successful image embedding and grub_install_register_ieee1275 and we
+> should fix that as well.
 
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 7b04bd3c534b..527b85e27aa7 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -1835,6 +1835,7 @@ main (int argc, char *argv[])
- 	    {
- 	      if (write_to_disk (ins_dev, imgfile))
- 		grub_util_error ("%s", _("failed to copy Grub to the PReP partition"));
-+	      grub_set_install_backup_ponr ();
- 	    }
- 	  else
- 	    {
-@@ -1859,6 +1860,7 @@ main (int argc, char *argv[])
- 	  partno = grub_dev->disk->partition
- 	    ? grub_dev->disk->partition->number + 1 : 0;
- 	  dev = grub_util_get_os_disk (grub_devices[0]);
-+	  grub_set_install_backup_ponr ();
- 	  grub_install_register_ieee1275 (0, dev,
- 					  partno, relpath);
- 	}
--- 
-2.37.1
+Thanks for the feedback; I've sent v2.
 
+<...>
+> > +  if (linux_kmod_load("nvram"))
+> > +    grub_util_error (_("%s: kernel module not found"), "nvram");
+> > +  fd = open ("/dev/nvram", O_RDWR);
+> > +  if (fd == -1)
+> > +    grub_util_error ("/dev/nvram: %s", strerror(errno));
+<...> 
+> I'm wondering why it is needed. The nvram module should be loaded
+> on-demand via linux kernel's request_module() and modalias trick
+> whever /dev/nvram is accessed.
+
+It was based on another patch that did so but without the extra
+checking, I guess both are wrong.
+
+It's enough checking /dev/nvram is operational; it's necessary
+to fail early because other commands down the line may get ENODEV if
+the module fails to load (e.g. the file may have been removed). I moved
+this to an earlier point in grub-install.
 
