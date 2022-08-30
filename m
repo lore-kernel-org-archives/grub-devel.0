@@ -1,77 +1,83 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oT7bN-0001JC-0v
-	for mharc-grub-devel@gnu.org; Tue, 30 Aug 2022 16:12:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54132)
+	id 1oT7fZ-00032b-Qg
+	for mharc-grub-devel@gnu.org; Tue, 30 Aug 2022 16:17:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45718)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oT7bK-0001ED-Vz
- for grub-devel@gnu.org; Tue, 30 Aug 2022 16:12:47 -0400
-Received: from mail-vs1-xe33.google.com ([2607:f8b0:4864:20::e33]:34380)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1oT7bF-0003hw-6j
- for grub-devel@gnu.org; Tue, 30 Aug 2022 16:12:46 -0400
-Received: by mail-vs1-xe33.google.com with SMTP id b128so9022692vsc.1
- for <grub-devel@gnu.org>; Tue, 30 Aug 2022 13:12:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
- bh=vCD1QHwLHzWuBq4QbyLG5/+eLAPQKt/QnOjV4XAVqKI=;
- b=v0XjQuw33PhwgL0T271RdyAegiP7autOFxjGW4nzTn0wJ8B7BECsOhn/NcayaKBzZP
- iV5BrANVVdhDLVVqYwnA6HVrM+V9wJdjLAihCqeFDwxaotqFYrVcOKC5AY/lUb/oKdi8
- F9BL19FaGORKBkoXdJ0EfHy4hvqn877PC9co10Jphs01P33zCNOD29H2Ry2KlXgOPULx
- bkVHo697pgGuro2oZnWl8aCCzSITwxVDqpVDT+kOfKdtJP9W/hhv17dRFUlNQrQDz3c7
- zUfxPfpjFy7jVGHKT2hH0mY/UTebX/nYNsdWpqwBvCtigKXKO/j2LWf46peleedHOWKW
- LlyA==
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1oT7fW-000313-BM
+ for grub-devel@gnu.org; Tue, 30 Aug 2022 16:17:07 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:26642)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1oT7fU-0004LS-MQ
+ for grub-devel@gnu.org; Tue, 30 Aug 2022 16:17:05 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1661890624;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=LN4Y2Dto3l7Ze6ytpPU+2PKOtDMkHbNxdb9fQxlzZNk=;
+ b=TVBnkOkIcIQUmE5UDF05lg93GpGsxLi79MhitKWOUCoJlg7aFY4v4qWfh3qS6Wh6dMi94+
+ 9ugWwHRw7Yox9WgJXzQcyBjaYqfzLVCUMM7yADTz05ghmKG0rsZqGTURTwC4aCqqaHOSxM
+ eJoVM+DpiVQhsTaSlkCLS7LVUoRJWiI=
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
+ us-mta-217-BLMBPM5WM7OefsHQd45rlA-1; Tue, 30 Aug 2022 16:17:01 -0400
+X-MC-Unique: BLMBPM5WM7OefsHQd45rlA-1
+Received: by mail-qk1-f200.google.com with SMTP id
+ az11-20020a05620a170b00b006bc374c71e8so10118746qkb.17
+ for <grub-devel@gnu.org>; Tue, 30 Aug 2022 13:17:01 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc;
- bh=vCD1QHwLHzWuBq4QbyLG5/+eLAPQKt/QnOjV4XAVqKI=;
- b=IUhyOuQ0c2OvOaVsurikYl/07nTWefIC8U+zQSXK4R9Mb/HYaXE9jh4Ajs+CmKvcP/
- g45MlhLhCdd5FtTPhvusQIT6CyZo/JKmqvnH1JoKK3mAmaNW5QFk0LYXc96c6fSsy7PN
- JtitpVz0ezYIoEdEd5fjSonHmiR2ibrOT4qtYS1ekqwS22uRPkeFtBYHFbAodWQiMsoQ
- UAyVUZF35zcl0zsHKcT5QVn71wGebyfHoxpNA/nInn9IrS16TE2j+DMbyXmiSfhuA6Kk
- J9qqFkOU6Le0RyiglU6xE0N0C/AOqeb+QGMqWtAkGwUZqYYnyeY8DMiKYOCwHN79GULC
- jNnQ==
-X-Gm-Message-State: ACgBeo1NMAowD1bMBs4A3uQnL9v5apIBbBUq5m6bVzJRxuDli3FpkpvG
- 4ASUPui6tWcr89IKW1eFTdGDLA==
-X-Google-Smtp-Source: AA6agR4KpuWy98yNxrvmpDOjxJtF7kcBHrN7ee07x6ds8zyuy0Ow5FbNKDyDtTSXXT/VUk8d9oQErw==
-X-Received: by 2002:a05:6102:145:b0:392:96b8:aee1 with SMTP id
- a5-20020a056102014500b0039296b8aee1mr1248530vsr.61.1661890359622; 
- Tue, 30 Aug 2022 13:12:39 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- p16-20020ab07450000000b0039b131444cbsm2641738uaq.0.2022.08.30.13.12.39
+ h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
+ :from:x-gm-message-state:from:to:cc;
+ bh=LN4Y2Dto3l7Ze6ytpPU+2PKOtDMkHbNxdb9fQxlzZNk=;
+ b=grA2lg+4AAt1YLc+XcsaTU/r4ZvHbDO7dK+UXlFHYK5YfT5cypO15bc1eFZGxv4e3A
+ ftM6bXa3u1qGAoxQAXJPo0C6CBIDV44Un3ViDPUUamZqFpWagY8fmZlB1yVrg6NPRtcj
+ CE+f8c1A29PEGaVlW2yZz0Pj7RXEqvw9s+gtTBdxwi7qBfxB/2ughjOk+VKapAI1AzN3
+ DZuGmhIOyf4aBH6n8D6ri3E76nZFH4Fu5I7WDVIgUJY88L9a817DBzun3Fucy8YWIGnr
+ ZDTsNhmB6dSLli1ukfYmaX+kZKvuH9hcRW2okHi2e+fiqM9OsO+/+DcbYlF0hdxUorXe
+ ftdg==
+X-Gm-Message-State: ACgBeo0zzUXoWhdz1Qm7UVFXutuaVpjcBnivgn/CV8IfeYiLO2PGt65I
+ 1g0YWXxvIOartnCKhPmvJaknxmJKyBY0o31QIhQR+n6Zpi7VFRLh8MeAB0tdIznIMF38Ub4j8b5
+ byENfxy2HSU0=
+X-Received: by 2002:a05:622a:303:b0:343:6eb2:31fe with SMTP id
+ q3-20020a05622a030300b003436eb231femr16229904qtw.439.1661890620647; 
+ Tue, 30 Aug 2022 13:17:00 -0700 (PDT)
+X-Google-Smtp-Source: AA6agR4MNMBJzv1quFVdQbD3fGrAHB2GDugadzrJqn9pn9hcq8Cl5xgzsVJ43i4DXhgVJObSvigiQw==
+X-Received: by 2002:a05:622a:303:b0:343:6eb2:31fe with SMTP id
+ q3-20020a05622a030300b003436eb231femr16229875qtw.439.1661890620329; 
+ Tue, 30 Aug 2022 13:17:00 -0700 (PDT)
+Received: from localhost (pool-96-237-164-50.bstnma.fios.verizon.net.
+ [96.237.164.50]) by smtp.gmail.com with ESMTPSA id
+ bk42-20020a05620a1a2a00b006aedb35d8a1sm8940041qkb.74.2022.08.30.13.16.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 30 Aug 2022 13:12:39 -0700 (PDT)
-Date: Tue, 30 Aug 2022 15:12:36 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v6 2/2] cryptodisk: Allows UUIDs to be compared in a
- dash-insensitive manner
-Message-ID: <20220830151236.4e8c12ca@crass-HP-ZBook-15-G2>
-In-Reply-To: <YwxQ0Pg7DLCEvJo+@ncase>
-References: <cover.1660950080.git.development@efficientek.com>
- <df54b07b0834ba4af1c4e2d4eb988b82ce75c02e.1660950080.git.development@efficientek.com>
- <YwxQ0Pg7DLCEvJo+@ncase>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+ Tue, 30 Aug 2022 13:16:59 -0700 (PDT)
+From: Robbie Harwood <rharwood@redhat.com>
+To: Philip =?utf-8?Q?M=C3=BCller?= <philm@manjaro.org>, Daniel Kiper
+ <daniel.kiper@oracle.com>, Javier Martinez Canillas <javierm@redhat.com>
+Cc: Bernhard Landauer <bernhard@manjaro.org>, Mark Wagie <mark@manjaro.org>,
+ grub-devel@gnu.org
+Subject: Re: [Regression] efi: Don't display a uefi-firmware entry if it's
+ not supported
+In-Reply-To: <897c60aa-a254-09e3-9efa-a221cd58d2a9@manjaro.org>
+References: <9274cc62-1922-76c8-925b-b172389b6c3d@manjaro.org>
+ <897c60aa-a254-09e3-9efa-a221cd58d2a9@manjaro.org>
+Date: Tue, 30 Aug 2022 16:16:57 -0400
+Message-ID: <jlgtu5tbi6e.fsf@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e33;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe33.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- T_SCC_BODY_TEXT_LINE=-0.01,
- T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -84,260 +90,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Aug 2022 20:12:47 -0000
+X-List-Received-Date: Tue, 30 Aug 2022 20:17:08 -0000
 
-On Mon, 29 Aug 2022 07:38:24 +0200
-Patrick Steinhardt <ps@pks.im> wrote:
+--=-=-=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> On Fri, Aug 19, 2022 at 06:06:15PM -0500, Glenn Washburn wrote:
-> > A user can now specify UUID strings with dashes, instead of having to remove
-> > dashes. This is backwards-compatability preserving and also fixes a source
-> > of user confusion over the inconsistency with how UUIDs are specified
-> > between file system UUIDs and cryptomount UUIDs. Since cryptsetup, the
-> > reference implementation for LUKS, displays and generates UUIDs with dashes
-> > there has been additional confusion when using the UUID strings from
-> > cryptsetup as exact input into GRUB does not find the expected cryptodisk.
-> > 
-> > A new function grub_uuidcasecmp is added that is general enough to be used
-> > other places where UUIDs are being compared.
-> > 
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/disk/cryptodisk.c |  4 ++--
-> >  grub-core/disk/geli.c       |  2 +-
-> >  grub-core/disk/luks.c       | 21 ++++-----------------
-> >  grub-core/disk/luks2.c      | 15 ++++-----------
-> >  include/grub/misc.h         | 32 ++++++++++++++++++++++++++++++++
-> >  5 files changed, 43 insertions(+), 31 deletions(-)
-> > 
-> > diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> > index e89430812..a4cd8445f 100644
-> > --- a/grub-core/disk/cryptodisk.c
-> > +++ b/grub-core/disk/cryptodisk.c
-> > @@ -702,7 +702,7 @@ grub_cryptodisk_open (const char *name, grub_disk_t disk)
-> >    if (grub_memcmp (name, "cryptouuid/", sizeof ("cryptouuid/") - 1) == 0)
-> >      {
-> >        for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
-> > -	if (grub_strcasecmp (name + sizeof ("cryptouuid/") - 1, dev->uuid) == 0)
-> > +	if (grub_uuidcasecmp (name + sizeof ("cryptouuid/") - 1, dev->uuid, sizeof (dev->uuid)) == 0)
-> >  	  break;
-> >      }
-> >    else
-> > @@ -929,7 +929,7 @@ grub_cryptodisk_get_by_uuid (const char *uuid)
-> >  {
-> >    grub_cryptodisk_t dev;
-> >    for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
-> > -    if (grub_strcasecmp (dev->uuid, uuid) == 0)
-> > +    if (grub_uuidcasecmp (dev->uuid, uuid, sizeof (dev->uuid)) == 0)
-> >        return dev;
-> >    return NULL;
-> >  }
-> > diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-> > index e190066f9..722910d64 100644
-> > --- a/grub-core/disk/geli.c
-> > +++ b/grub-core/disk/geli.c
-> > @@ -305,7 +305,7 @@ geli_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >        return NULL;
-> >      }
-> >  
-> > -  if (cargs->search_uuid != NULL && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-> > +  if (cargs->search_uuid != NULL && grub_uuidcasecmp (cargs->search_uuid, uuid, sizeof (uuid)) != 0)
-> >      {
-> >        grub_dprintf ("geli", "%s != %s\n", uuid, cargs->search_uuid);
-> >        return NULL;
-> > diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-> > index 7f837d52c..9e1e6a5d9 100644
-> > --- a/grub-core/disk/luks.c
-> > +++ b/grub-core/disk/luks.c
-> > @@ -66,10 +66,7 @@ static grub_cryptodisk_t
-> >  luks_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >  {
-> >    grub_cryptodisk_t newdev;
-> > -  const char *iptr;
-> >    struct grub_luks_phdr header;
-> > -  char *optr;
-> > -  char uuid[sizeof (header.uuid) + 1];
-> >    char ciphername[sizeof (header.cipherName) + 1];
-> >    char ciphermode[sizeof (header.cipherMode) + 1];
-> >    char hashspec[sizeof (header.hashSpec) + 1];
-> > @@ -92,19 +89,9 @@ luks_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >        || grub_be_to_cpu16 (header.version) != 1)
-> >      return NULL;
-> >  
-> > -  grub_memset (uuid, 0, sizeof (uuid));
-> > -  optr = uuid;
-> > -  for (iptr = header.uuid; iptr < &header.uuid[ARRAY_SIZE (header.uuid)];
-> > -       iptr++)
-> > +  if (cargs->search_uuid != NULL && grub_uuidcasecmp (cargs->search_uuid, header.uuid, sizeof (header.uuid)) != 0)
-> >      {
-> > -      if (*iptr != '-')
-> > -	*optr++ = *iptr;
-> > -    }
-> > -  *optr = 0;
-> > -
-> > -  if (cargs->search_uuid != NULL && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-> > -    {
-> > -      grub_dprintf ("luks", "%s != %s\n", uuid, cargs->search_uuid);
-> > +      grub_dprintf ("luks", "%s != %s\n", header.uuid, cargs->search_uuid);
-> >        return NULL;
-> >      }
-> 
-> I haven't noticed this in my previous review round, but I think this is
-> wrong because `header.uuid` is never NUL-terminated. It is explicitly 40
-> characters long and read directly from disk, so there wouldn't be any
-> room for it to be NUL-terminated.
+Philip M=C3=BCller <philm@manjaro.org> writes:
 
-Why not? UUIDs are 32 hex characters with typically 4 dashes, that
-makes 37 bytes needed including the NULL byte. In fact, I believe that
-cryptsetup always creates the uuid field NULL terminated. Also, the
-LUKS1 spec, and by extension LUKS2 spec, mandates NULL termination. The
-uuid field is specified as "char[]" and "char[], a string stored as null
-terminated sequence of 8-bit characters7".
+>> Hello Robbie, hello Daniel,
+>>
+>> with the commit 26031d3b101648352e4e427f04bf69d320088e77
+>> 30_uefi-firmware will always call `fwsetup --is-supported' to check
+>> if the system supports EFI or not. However most installed grub
+>> versions on MBR don't support the '--is-supported' flag and crash the
+>> menu creation routine.
+>>
+>> Arch Linux is tracking the issue here: https://bugs.archlinux.org/task/7=
+5701
+>>
+>> What would be the best approach with older installations of grub via
+>> grub-install not having to reinstall grub to MBR as some users don't
+>> even know on how to install grub properly as that job a graphical
+>> installer does.
+>
+> Hi all,
 
-> 
-> So we'd rather have to:
-> 
->     grub_dprintf ("luks2", "%.*s != %s\n", header.uuid, sizeof (header.uuid),
->                   cargs->search_uuid);
-> 
-> Sorry for not catching this in my first round.
+Adding grub-devel to CC.
 
-This seems reasonable for what should be a very uncommon and non-spec
-compliant case of having a uuid field with no NULL byte. I originally
-had a patch before this that explicitly put a NULL byte at the end of
-header.uuid so this problem didn't exist. I dropped it because it was
-generally redundant as pointed out by Daniel, but I didn't take this
-case into account. Perhaps its worth merging that with this one for
-clarity.
+> I looked into the '30_uefi-firmware' changes a little more and also=20
+> commented my findings at the Arch-Bugtracker:=20
+> https://bugs.archlinux.org/task/75701#comment210684
+>
+> Before Menu changes we simply had this:
+>
+> ### BEGIN /etc/grub.d/30_uefi-firmware ###
+> menuentry 'UEFI Firmware Settings' $menuentry_id_option 'uefi-firmware' {
+>    fwsetup
+> }
+> ### END /etc/grub.d/30_uefi-firmware ###
+>
+> After Menu changes we went to that:
+>
+> ### BEGIN /etc/grub.d/30_uefi-firmware ###
+> fwsetup --is-supported
+> if [ "$grub_platform" =3D "efi" -a "$?" =3D 0 ]; then
+>    menuentry 'UEFI Firmware Settings' $menuentry_id_option 'uefi-firmware=
+' {
+>      fwsetup
+>    }
+> fi
+> ### END /etc/grub.d/30_uefi-firmware ###
+>
+> So 0eb684e8bfb0a9d2d42017a354740be25947babe I get and=20
+> 26031d3b101648352e4e427f04bf69d320088e77 tries to improve things,=20
+> however doesn't count in what will happen if 'fwsetup' is not supporting=
+=20
+> the flag. It may either crash due to=20
+> 1e79bbfbda24a08cb856ff30f8b1bec460779b91 or start UEFI firmware instead.
 
-> 
-> >  
-> > @@ -123,7 +110,7 @@ luks_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >    newdev->source_disk = NULL;
-> >    newdev->log_sector_size = GRUB_LUKS1_LOG_SECTOR_SIZE;
-> >    newdev->total_sectors = grub_disk_native_sectors (disk) - newdev->offset_sectors;
-> > -  grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
-> > +  grub_memcpy (newdev->uuid, header.uuid, sizeof (header.uuid));
-> >    newdev->modname = "luks";
-> 
-> This should be fine though because `newdev->uuid` is initialized to
-> all-zeroes.
-> 
-> >    /* Configure the hash used for the AF splitter and HMAC.  */
-> > @@ -143,7 +130,7 @@ luks_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >        return NULL;
-> >      }
-> >  
-> > -  COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= sizeof (uuid));
-> > +  COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= sizeof (header.uuid));
-> >    return newdev;
-> >  }
-> 
-> This has an off-by-one bug now though: `sizeof(uuid)` is not the same as
-> `sizeof(header.uuid)`, but instead it was `sizeof(header.uuid)+1` to
-> account for the trailing NUL-byte. So we have to make this:
-> 
->     COMPILE_TIME_ASSERT (sizeof (newdev->uuid) > sizeof (header.uuid));
+Why doesn't grub on the MBR get updated when you install a new grub
+package?  That seems like the real issue here - what am I missing?
 
-I don't think this is needed per above.
+Regardless, if we can't count on fwsetup being updated, then I think we
+need to go back to the original version of my patch which doesn't have
+=2D-is-supported.
 
-Please let me know if I've missed something and thanks for being
-cautious. 
+> Simply don't break user-space when older grub got installed to MBR.=20
+> Somehow this idea needs some more thinking and a solution for that
+> case too.
 
-Glenn
+Sure, what do you suggest?
 
-> 
-> > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > index 5b3b36c8a..1174c4c2b 100644
-> > --- a/grub-core/disk/luks2.c
-> > +++ b/grub-core/disk/luks2.c
-> > @@ -350,8 +350,6 @@ luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >  {
-> >    grub_cryptodisk_t cryptodisk;
-> >    grub_luks2_header_t header;
-> > -  char uuid[sizeof (header.uuid) + 1];
-> > -  grub_size_t i, j;
-> >  
-> >    if (cargs->check_boot)
-> >      return NULL;
-> > @@ -362,14 +360,9 @@ luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >        return NULL;
-> >      }
-> >  
-> > -  for (i = 0, j = 0; i < sizeof (header.uuid); i++)
-> > -    if (header.uuid[i] != '-')
-> > -      uuid[j++] = header.uuid[i];
-> > -  uuid[j] = '\0';
-> > -
-> > -  if (cargs->search_uuid != NULL && grub_strcasecmp (cargs->search_uuid, uuid) != 0)
-> > +  if (cargs->search_uuid != NULL && grub_uuidcasecmp (cargs->search_uuid, header.uuid, sizeof (header.uuid)) != 0)
-> >      {
-> > -      grub_dprintf ("luks2", "%s != %s\n", uuid, cargs->search_uuid);
-> > +      grub_dprintf ("luks2", "%s != %s\n", header.uuid, cargs->search_uuid);
-> >        return NULL;
-> >      }
-> 
-> Same here.
-> 
-> > @@ -377,8 +370,8 @@ luks2_scan (grub_disk_t disk, grub_cryptomount_args_t cargs)
-> >    if (!cryptodisk)
-> >      return NULL;
-> >  
-> > -  COMPILE_TIME_ASSERT (sizeof (cryptodisk->uuid) >= sizeof (uuid));
-> > -  grub_memcpy (cryptodisk->uuid, uuid, sizeof (uuid));
-> > +  COMPILE_TIME_ASSERT (sizeof (cryptodisk->uuid) >= sizeof (header.uuid));
-> > +  grub_memcpy (cryptodisk->uuid, header.uuid, sizeof (header.uuid));
-> 
-> And here.
-> 
-> Patrick
-> 
-> >    cryptodisk->modname = "luks2";
-> >    return cryptodisk;
-> > diff --git a/include/grub/misc.h b/include/grub/misc.h
-> > index 1c25c1767..76c5c7992 100644
-> > --- a/include/grub/misc.h
-> > +++ b/include/grub/misc.h
-> > @@ -244,6 +244,38 @@ grub_strncasecmp (const char *s1, const char *s2, grub_size_t n)
-> >      - (int) grub_tolower ((grub_uint8_t) *s2);
-> >  }
-> >  
-> > +/*
-> > + * Do a case insensitive compare of two UUID strings by ignoring all dashes.
-> > + * Note that the parameter n, is the number of significant characters to
-> > + * compare, where significant characters are any except the dash.
-> > + */
-> > +static inline int
-> > +grub_uuidcasecmp (const char *uuid1, const char *uuid2, grub_size_t n)
-> > +{
-> > +  if (n == 0)
-> > +    return 0;
-> > +
-> > +  while (*uuid1 && *uuid2 && --n)
-> > +    {
-> > +      /* Skip forward to non-dash on both UUIDs. */
-> > +      while ('-' == *uuid1)
-> > +        ++uuid1;
-> > +
-> > +      while ('-' == *uuid2)
-> > +        ++uuid2;
-> > +
-> > +      if (grub_tolower ((grub_uint8_t) *uuid1)
-> > +	  != grub_tolower ((grub_uint8_t) *uuid2))
-> > +	break;
-> > +
-> > +      uuid1++;
-> > +      uuid2++;
-> > +    }
-> > +
-> > +  return (int) grub_tolower ((grub_uint8_t) *uuid1)
-> > +    - (int) grub_tolower ((grub_uint8_t) *uuid2);
-> > +}
-> > +
-> >  /*
-> >   * Note that these differ from the C standard's definitions of strtol,
-> >   * strtoul(), and strtoull() by the addition of two const qualifiers on the end
-> > -- 
-> > 2.34.1
-> > 
+Be well,
+=2D-Robbie
+
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmMOcDkUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEKDSRAAtMXGl9Nn2FiMVcCtOE4jn3v+xL8m
+jdMoEH/POClUrP+1/USkA11A6IyR/TOSAVnK6a5MvhLDBxM1m+2nL6M00QpPB5ou
+WT5RK+Vp2jcPm95FAR9nALeFZSYzCWSTpaw7MDEUwCAgP58UCF8xzXXQI6g6p6DI
+hJPCeN8n0wnXyLoRrE0xrj+IvmgddHXaTN+XgpR2hz7Fw/UDqmYBJtvSJMgMGCFa
+QUbManA6MwANEIc90fJBJA60lv7zFvLS416PXf1Jdp02eGR6lz1KrkDrIkCLuFeT
+Xc+gzrc6E2ghUJGn9cw7FtkyKFmi2OVlRtOA/v8JkFm4OdCRK4P4S8OKcMtiYjDD
+A+AGigfcX8YSIAhsWCZNU7pNQaTyuLc16IteKiKwor7WKjOs8sovIOcrCBkjnUo+
+XO8/drFw1TN93+hxeB1XFVeQXXcHQ2X5EIAH0jDR7RDVLPZuWcZZM5B/zgF3jUVH
+nMhhOnmqXTmngdJseLG4++DP4esixyVXDdsiMZAResyiruGwkOO6a1b9QX75XMHO
+HrjJvZPwzFfjKyY3AOkGIrSriT7TB8513W2ZqwDWY0A3SGplqy8SyzhZ8W+iBjE0
+sVZzTZVOmZU0b9k/tgk72mmx1vTqF1FcUOEZHuXFHFavAx7Fb7U43ZnDZ/D98pJ4
+NkSTGK7nzPHvCMk=
+=FJsG
+-----END PGP SIGNATURE-----
+--=-=-=--
+
 
