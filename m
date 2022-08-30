@@ -1,85 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oT6Dk-0003YT-OC
-	for mharc-grub-devel@gnu.org; Tue, 30 Aug 2022 14:44:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50238)
+	id 1oT7HG-0000Hq-95
+	for mharc-grub-devel@gnu.org; Tue, 30 Aug 2022 15:52:02 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41066)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oT6Db-0003Vg-Or
- for grub-devel@gnu.org; Tue, 30 Aug 2022 14:44:12 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:50422)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oT6Da-0005TE-0s
- for grub-devel@gnu.org; Tue, 30 Aug 2022 14:44:11 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1661885049;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=Arhl4mD4UjuhY0XnYmatn+B0a38R+MDjC0JAbzJSK28=;
- b=jUCG+IRDNZe6e5heBgiI9tPf9TsaGBZQe55Lu5h3SA81oEAOTbH39nKW+Li54xwlD8Xt7V
- 5fsiUDVsm17BXZP9pAYW0wtrNeT6L3p8ktZWFO0YC3Dm7eLuHvHY3Kufw2clAiIkDd5Itj
- tDBMbJQMTFv4Sk4Fzz/MQQ6gTDOJBGo=
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-640-Qkg8BqiXNySTUW6bLR5ocA-1; Tue, 30 Aug 2022 14:44:07 -0400
-X-MC-Unique: Qkg8BqiXNySTUW6bLR5ocA-1
-Received: by mail-qv1-f70.google.com with SMTP id
- ll5-20020a056214598500b0049905d71166so3656862qvb.14
- for <grub-devel@gnu.org>; Tue, 30 Aug 2022 11:44:07 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oT7H6-0000H2-68
+ for grub-devel@gnu.org; Tue, 30 Aug 2022 15:51:54 -0400
+Received: from mail-vk1-xa2d.google.com ([2607:f8b0:4864:20::a2d]:33523)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oT7H1-0008Nv-VE
+ for grub-devel@gnu.org; Tue, 30 Aug 2022 15:51:50 -0400
+Received: by mail-vk1-xa2d.google.com with SMTP id u11so3108173vkk.0
+ for <grub-devel@gnu.org>; Tue, 30 Aug 2022 12:51:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc;
+ bh=gibfFq6EKbjLwl9VEm8xKpXo5QpDc7AGBlbSKxJeAuU=;
+ b=OlMDWhkjm4EP1m33enzkbYLlLKEm63yKbz8kSgPyCCEZmln4uhKOWX+opB2HjBEnVs
+ ResYuiszT/JwmKtCXlQcP33xWh/R/8MkQv3D0+sfdh0Ra3wz91v2RIsxKvVspdJTSH92
+ xppGANHrk1ZhoyNJnZA3syMPziYd9L9Yg6mDwZq1t8JL6x4jwnIKbeJAPZLIH5EOQSOp
+ dDoEZg2hkg35xfekYgOfpHEajHbMw/blxH7XQjOKqrRh1PFTE8DMZSmViD3AS+QEjGcY
+ jNoAShPxyHu9mW39QU0J9I9QnoGPEifD2zZq7bZfe3tKhe5XP8cz7DiIfZDdMBDA/ABx
+ cfZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:x-gm-message-state:from:to:cc;
- bh=Arhl4mD4UjuhY0XnYmatn+B0a38R+MDjC0JAbzJSK28=;
- b=kWvhbAKKvogezrZO3hsrTyYr2s7q5u1wShOcbUSXCa5M615JRQqSaizjlyjb7ArZNO
- 2nFUk/sZhfX0MiLY8LAAsc98/h2qXjTwf3JmKnXk4EE/qGXkujVdG6HJ47r64RtMNMzA
- /2rJxbxlmJkBMxc9yvZgafbBDHuUpkJbtQCqvxuLHVglGMGUTZwcitL5lENvJxNJo55l
- Uke+cR4KjkRug8h4V4spfzJ/p3rN8leQpYX1ZQ93ykXSUDYcFECUgblF4mVWo3oPmZYE
- CaCU1cqN6sQ5nWH/QiEHpP89Y5ur2cVQyJhe9tQl9mNCq6+LypEpYh4dzN9GEm+ob1nb
- WT+w==
-X-Gm-Message-State: ACgBeo1NDy0/PdG9AOKeHIw6kkx31NWih7EJET+ONlspWX5Tj1gBT5N6
- khQ6hHH8ppYYfKDUZOwhXX7VuXqtHEW6CsFlwq+JiIHyTUrWHzShBuNkFT51OAaXRq0SZLrBBqD
- 22pI37CZ6ELU=
-X-Received: by 2002:a05:622a:607:b0:343:4f06:fdd4 with SMTP id
- z7-20020a05622a060700b003434f06fdd4mr15581255qta.321.1661885046738; 
- Tue, 30 Aug 2022 11:44:06 -0700 (PDT)
-X-Google-Smtp-Source: AA6agR7a4kRK4X1jwfovdcCz5CkuxAyiOMlPUEI+1awDeWQ2kTu+fEXbTy80Ik1D4eH3t+124FJz8w==
-X-Received: by 2002:a05:622a:607:b0:343:4f06:fdd4 with SMTP id
- z7-20020a05622a060700b003434f06fdd4mr15581233qta.321.1661885046415; 
- Tue, 30 Aug 2022 11:44:06 -0700 (PDT)
-Received: from localhost (pool-96-237-164-50.bstnma.fios.verizon.net.
- [96.237.164.50]) by smtp.gmail.com with ESMTPSA id
- bs31-20020a05620a471f00b006bb83c2be40sm8696723qkb.59.2022.08.30.11.44.05
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc;
+ bh=gibfFq6EKbjLwl9VEm8xKpXo5QpDc7AGBlbSKxJeAuU=;
+ b=BE47VAceqDlDzoFsV+8Dil7YXTtabnL0ptzl9z3VQBItRPwjDcCl+5DDypirITLWoA
+ 1fAwV7A4b6r1enFle4Ku1IjsYIDCX5tJtSNyhEd/OR8kuxyzIUDVaStuLwCb0MENXzDX
+ EZ2i2B34lKPe7yOQYK2W0u5I+Gzs//0ZNc2koSNjRgQfJvTFni3fVKdH4GvzNfV4WdTg
+ qQVzxxJPRONhRVzezJyUTehfkYlx+/UAA4H3BGS4iCdkDeMRlz3Drvz1Rg3ckJNSfAqd
+ IIynOqPtdUdFiFnLRxoE0BzkCoDXn8q+KaQpf0YUUwO+mqoQpComIWzVG+GY294Dy68l
+ Wr9w==
+X-Gm-Message-State: ACgBeo3qh/ScegQ3P6swUkMJk1mELgK6hbpkuLaDdhWAJiu3chwiwAc+
+ VAKfYW5vWNl1btlHQGe4XHOpNw==
+X-Google-Smtp-Source: AA6agR5qqlR4ED6JhaARkkhWOsBLgmeV4nUoq3woZFPMJKDrwqq5EkBiD09HplzrX3zBzehoUMorWA==
+X-Received: by 2002:a1f:fe4f:0:b0:394:9b89:f9fb with SMTP id
+ l76-20020a1ffe4f000000b003949b89f9fbmr1639325vki.2.1661889106099; 
+ Tue, 30 Aug 2022 12:51:46 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
+ by smtp.gmail.com with ESMTPSA id
+ a123-20020a1fca81000000b003768e235513sm2482597vkg.0.2022.08.30.12.51.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 30 Aug 2022 11:44:05 -0700 (PDT)
-From: Robbie Harwood <rharwood@redhat.com>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Daniel Axtens
- <dja@axtens.net>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Remove HFS support
-In-Reply-To: <6ff3b636-a06b-58ec-511f-d8c5c1ae675d@physik.fu-berlin.de>
-References: <20220819135755.vpfkmfyvysmdbzov@tomti.i.net-space.pl>
- <0F68F479-0EC8-4BF8-B21D-81B5FC725226@physik.fu-berlin.de>
- <871qtbowcj.fsf@dja-thinkpad.axtens.net>
- <181a0e9e-cf1c-a11f-e30f-2b14093462ad@physik.fu-berlin.de>
- <871qt3uo53.fsf@dja-thinkpad.axtens.net> <jlg4jxtd6wc.fsf@redhat.com>
- <6ff3b636-a06b-58ec-511f-d8c5c1ae675d@physik.fu-berlin.de>
-Date: Tue, 30 Aug 2022 14:43:58 -0400
-Message-ID: <jlgy1v5bmhd.fsf@redhat.com>
+ Tue, 30 Aug 2022 12:51:45 -0700 (PDT)
+Date: Tue, 30 Aug 2022 14:51:39 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: grub-devel@gnu.org, dkiper@net-space.pl
+Subject: Re: [PATCH v2 2/3] term/serial: Add support for PCI serial devices
+Message-ID: <20220830145139.767fba4b@crass-HP-ZBook-15-G2>
+In-Reply-To: <YwyawtvGiZBc/3zJ@hirez.programming.kicks-ass.net>
+References: <20220826110142.966628595@alderlake.programming.kicks-ass.net>
+ <20220826111358.334758397@alderlake.programming.kicks-ass.net>
+ <20220826133225.2471c2aa@crass-HP-ZBook-15-G2>
+ <YwyawtvGiZBc/3zJ@hirez.programming.kicks-ass.net>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a2d;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa2d.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -92,89 +83,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Aug 2022 18:44:14 -0000
+X-List-Received-Date: Tue, 30 Aug 2022 19:51:57 -0000
 
---=-=-=
-Content-Type: text/plain
+On Mon, 29 Aug 2022 12:53:54 +0200
+Peter Zijlstra <peterz@infradead.org> wrote:
 
-John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> writes:
+> On Fri, Aug 26, 2022 at 01:32:25PM -0500, Glenn Washburn wrote:
+> > On Fri, 26 Aug 2022 13:01:44 +0200
+> > peterz@infradead.org wrote:
+> > 
+> > > Loosely based on early_pci_serial_init() from Linux, allow GRUB to make
+> > > use of PCI serial devices.
+> > > 
+> > > Specifically, my Alderlake NUC exposes the Intel AMT SoL UART as a PCI
+> > > enumerated device but doesn't include it in the EFI tables.
+> > > 
+> > > Tested and confirmed working on a "Lenovo P360 Tiny" with Intel AMT
+> > > enabled. This specific machine has (from lspci -vv):
+> > > 
+> > > 00:16.3 Serial controller: Intel Corporation Device 7aeb (rev 11) (prog-if 02 [16550])
+> > >         DeviceName: Onboard - Other
+> > >         Subsystem: Lenovo Device 330e
+> > >         Control: I/O+ Mem+ BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+> > >         Status: Cap+ 66MHz+ UDF- FastB2B+ ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> > >         Interrupt: pin D routed to IRQ 19
+> > >         Region 0: I/O ports at 40a0 [size=8]
+> > >         Region 1: Memory at b4224000 (32-bit, non-prefetchable) [size=4K]
+> > >         Capabilities: [40] MSI: Enable- Count=1/1 Maskable- 64bit+
+> > >                 Address: 0000000000000000  Data: 0000
+> > >         Capabilities: [50] Power Management version 3
+> > >                 Flags: PMEClk- DSI+ D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)
+> > >                 Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+> > >         Kernel driver in use: serial
+> > > 
+> > > >From which the following config (/etc/default/grub) gets a working
+> > > serial setup:
+> > > 
+> > > GRUB_CMDLINE_LINUX="console=tty0 earlyprintk=pciserial,00:16.3,115200 console=ttyS0,115200"
+> > > GRUB_SERIAL_COMMAND="serial --port=0x40a0 --speed=115200"
+> > 
+> > Forgive my ignorance, I'm a bit confused why the above line does not
+> > work without the patch, or does it? Is it because the line
+> > "grub_pci_write (cmd_addr, cmdreg | GRUB_PCI_COMMAND_IO_ENABLED);" was
+> > needed to enable that IO port?
+> 
+> Correct. Without that the IO port doesn't function and life is sad :-)
+> 
+> > Either way, I think it would be better to example would be something
+> > like:
+> > 
+> >   GRUB_SERIAL_COMMAND="serial --speed=115200 pci0"
+> 
+> This made me think the below delta might be a better option.
+> Then we could write:
+> 
+>    GRUB_SERIAL_COMMAND="serial --speed=115200 pci,00:16.3"
+> 
+> Hmm?
 
-> On 8/30/22 18:37, Robbie Harwood wrote:
->
->> As the person currently responsible for the Red Hat tree: I am also
->> not happy about this state of affairs.
->
-> I don't want to sound rude, but GRUB isn't a RedHat-only project, it's a
-> community project.
+Hmm, I like this idea because its more descriptive for the user. I
+don't particularly like the comma separator. Perhaps dash, underscore,
+or forward slash are better or maybe no separator at all. I also don't
+feel that strongly about it.
 
-Nowhere in my post did I say I was speaking for grub - the tag at the
-top literally says that my post is intended as the Red Hat tree
-maintainer.
+Glenn
 
-I'm not an upstream maintainer and it is not reasonable to presume that
-I speak for grub, or that my views represent those of the project.
-
-> So, while I understand RH's point of view, I would also like to ask
-> you to see other people's perspectives.
-
-If you're going to make claims like this, you need to actually engage
-with what others are saying.  Seeing someone else's perspective doesn't
-mean you think they're right: it means you're trying to engage with
-their viewpoint in order to reach consensus.  I do not see engagement
-with my viewpoint from you, and meanwhile I'm trying to engage with
-yours.
-
->> If a use case is to be supported, someone needs to actually do the
->> leg work to support it.  Bug reports are all well and good, but if no
->> one's actually able to fix them, they're just making a pile that's in
->> the way.
->
-> Vladimir has asked multiple times for bug reports on the issues and he
-> said, he would fix them. I also offered that we do a crowd-funding
-> campaign to fund the development. I would be happy to throw in some
-> money as well.
-
-That's nice of you to offer, but you should know that those of us
-already employed full-time in software will likely be unable to receive
-those funds.  It is also not the same thing as having that work get
-done.  For my part, I reviewed the original POWER patch and am happy to
-review changes to make it powermac compatible.
-
-> So, if we could get some report on what needs to be addressed, that would
-> be great.
-
-I think I was pretty clear about this in the part of my message that you
-trimmed out, but I'll reiterate just in case: the series Daniel Axtens
-and I are talking about is "powerpc-ieee1275: support larger core.elf
-images" on which you provided feedback on 2021-11-23.  Daniel Axtens
-last asked you on-list for additional debugging information on
-2022-05-17, to which you have not replied.  Daniel also indicated in
-that post that they are likely at the limit of their ability to debug
-the failure regardless.
-
-Be well,
---Robbie
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmMOWm8UHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEJbOA/+O1/GZopP9YpcFR5t5D3Ei5tJkWeH
-fe1pSV/itejBRDZ42TY6vgEe7V5dVwQMF4ySnXIYTe+mMbYCZALV1WICWOfMlFj2
-ZZMOWFvoxInQzryivQyyNxa46B/h7Ed63L0iz/gFfh8E0+ke/gsdii3gBKgbsNmr
-+MHD0UXQ4gs5pesXttF8TfAfStNraBKuMxbYNbO5KidkKp3ZLrqB5NeE8MPNpZic
-DnKEZnS2wPVwsUH4kMjzS6V5O8OFP0vL0/nJNZEem2GJAuRNoYmUy/sfQbkkIn9P
-M0xOkKrS8gccVLZCZckGGAYDFhyaYiro2XYeV0ezYOmx3tfAlzQ4VxWKmM0ZLvCc
-l0Ell7XRbNnKM6R5DSaKAgO8VXIdXbYmsl2GNXYqKsk7rUujmzjPIZwUcQtKGwdn
-J0bwQuMgfqGff7TGSszpT8SnvYNDnScsu+b3dB7eSXGtejoa73LFnSQwy83vAOuh
-6oAy8y6YVTMosAKOlD4CHY3Ua1JAEonP/KRpFwX/t3qoA//Gs9rapvQv6OJxhgKr
-SstmZWl5BLOZpk6GrgmSxfaz6SjAVaRxOqmdcJV8sLkMLBZfSp8EeoTBLnHHasxk
-2ZPpA/ZMxiXLDzO9ew1NjGRQ1/lTZYpfxDYjIBY6g3pJiU5jlW+BCFO6Bc8U9OYC
-Biu/CoF7y4ebCIQ=
-=naPZ
------END PGP SIGNATURE-----
---=-=-=--
-
+> 
+> ---
+> 
+> Index: grub/grub-core/term/pci/serial.c
+> ===================================================================
+> --- grub.orig/grub-core/term/pci/serial.c
+> +++ grub/grub-core/term/pci/serial.c
+> @@ -30,10 +30,10 @@ find_pciserial (grub_pci_device_t dev, g
+>    struct grub_serial_port *port;
+>    grub_uint32_t class, bar;
+>    grub_uint16_t cmdreg;
+> -  int *port_num = data;
+>    grub_err_t err;
+>  
+>    (void)pciid;
+> +  (void)data;
+>  
+>    cmd_addr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
+>    cmdreg = grub_pci_read (cmd_addr);
+> @@ -57,7 +57,10 @@ find_pciserial (grub_pci_device_t dev, g
+>    if (port == NULL)
+>      return 0;
+>  
+> -  port->name = grub_xasprintf ("pci%d", (*port_num));
+> +  port->name = grub_xasprintf ("pci,%02x:%02x.%x",
+> +			       grub_pci_get_bus (dev),
+> +			       grub_pci_get_device (dev),
+> +			       grub_pci_get_function (dev));
+>    if (port->name == NULL)
+>      goto error;
+>  
+> @@ -76,8 +79,6 @@ find_pciserial (grub_pci_device_t dev, g
+>    if (err != GRUB_ERR_NONE)
+>      goto error;
+>  
+> -  (*port_num)++;
+> -
+>    return 0;
+>  
+>  error:
+> @@ -89,7 +90,5 @@ error:
+>  void
+>  grub_pciserial_init (void)
+>  {
+> -  int port_num;
+> -
+> -  grub_pci_iterate (find_pciserial, &port_num);
+> +  grub_pci_iterate (find_pciserial, NULL);
+>  }
 
