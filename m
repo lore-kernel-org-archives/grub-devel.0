@@ -1,60 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oTASE-0007n2-Mq
-	for mharc-grub-devel@gnu.org; Tue, 30 Aug 2022 19:15:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52570)
+	id 1oTDlU-0007s1-VZ
+	for mharc-grub-devel@gnu.org; Tue, 30 Aug 2022 22:47:40 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51364)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philm@manjaro.org>) id 1oTASC-0007mk-OH
- for grub-devel@gnu.org; Tue, 30 Aug 2022 19:15:33 -0400
-Received: from mail.manjaro.org ([2a01:4f8:c0c:51f3::1]:60216)
- by eggs.gnu.org with esmtps (TLS1.2:DHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philm@manjaro.org>) id 1oTAS9-0007ED-Q8
- for grub-devel@gnu.org; Tue, 30 Aug 2022 19:15:31 -0400
-Message-ID: <8ae9bea7-4dee-e389-721e-15d7a9d0dadf@manjaro.org>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=manjaro.org; s=2021;
- t=1661901327;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=cKKy1WU9r4Ols/2jNr6wJQfzxzpJYzWREKn7V3ixtPw=;
- b=OkrOIxnXwQ5GrmhaiAcPOFQBNM4IDX0zvTbn6CuM9zLp8eizwDL0OXevUYVU6dD/dtcXSB
- LqxyI/OcZq5QAGanlzAGvn7x/dnI+1of+ybh2sX8PJ/4uCuHGi3ue/DFPSKMStlJBT4mjR
- LlNIPyNh7KipUdo0HBqtbtp94iRwjVJrFAFfTLuIsq1qIAKJ0wG85IH2pXP4dN74d/pQ/P
- /p0y5WAtpdwpZQKhK/ycOoe7UvsCcI6//EJZK6JQIMgJqeBol+enuDJ7H57iBbZBy+G2bI
- rB7IhIvlUz0obTUHFlrTrrCKkVwD1rohDAirtH54qlyx36vHKAH+e/O+FORh1Q==
-Date: Wed, 31 Aug 2022 01:15:25 +0200
+ (Exim 4.90_1) (envelope-from <tytso@mit.edu>) id 1oTDlT-0007rp-RM
+ for grub-devel@gnu.org; Tue, 30 Aug 2022 22:47:40 -0400
+Received: from outgoing-auth-1.mit.edu ([18.9.28.11]:59489
+ helo=outgoing.mit.edu)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <tytso@mit.edu>) id 1oTDlP-0004pW-UP
+ for grub-devel@gnu.org; Tue, 30 Aug 2022 22:47:39 -0400
+Received: from cwcc.thunk.org (pool-173-48-120-46.bstnma.fios.verizon.net
+ [173.48.120.46]) (authenticated bits=0)
+ (User authenticated as tytso@ATHENA.MIT.EDU)
+ by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 27V2g64i019335
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Tue, 30 Aug 2022 22:42:07 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
+ t=1661913727; bh=ZIkyufetK5cZ3KNAip4Xp/heLy0EzABPFtu/avlS5g4=;
+ h=From:To:Cc:Subject:Date;
+ b=jbPDQKhToTZy16tt1tuHsRobId3JJdkhKMlyY3hj2ZfG+0iR3Lb3Vrv2CeAP2ukYc
+ eOsV7ooz1sW1HUWUquo1NRy7yZaX72I3PBeibe615Wpjl197pYCB2HDKFyZVcD88U/
+ XK5Zv08pVOIwyhHpjZWcl2GI5TSmnUZpIwv1KsC50kkXmoJFwKipuesDs7+rkz8jjb
+ b5BlZKgE89s9V+cXDU5iRQB6tem2BgX5mOc6NC2KTvbJRJmj1JDjcdSh1HpHRhh32a
+ mkt9nL8vsnD/lKa8WDqFi3+peTB8KZRjj5wfhHxCCuL3DKofYlHk8CQLSvV7zWx+lL
+ IwfOY7gOhTpiA==
+Received: by cwcc.thunk.org (Postfix, from userid 15806)
+ id E10D815C524F; Tue, 30 Aug 2022 22:42:05 -0400 (EDT)
+From: "Theodore Ts'o" <tytso@mit.edu>
+To: grub-devel@gnu.org
+Cc: tytso@mit.edu
+Subject: [PATCH] fs/ext2: ignore the large_dir incompat feature
+Date: Tue, 30 Aug 2022 22:41:59 -0400
+Message-Id: <20220831024159.1219231-1-tytso@mit.edu>
+X-Mailer: git-send-email 2.31.0
 MIME-Version: 1.0
-Subject: Re: [Regression] efi: Don't display a uefi-firmware entry if it's not
- supported
-Content-Language: en-US
-To: Javier Martinez Canillas <javierm@redhat.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Mike Gilbert <floppym@gentoo.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- Bernhard Landauer <bernhard@manjaro.org>, Mark Wagie <mark@manjaro.org>,
- Robbie Harwood <rharwood@redhat.com>
-References: <9274cc62-1922-76c8-925b-b172389b6c3d@manjaro.org>
- <897c60aa-a254-09e3-9efa-a221cd58d2a9@manjaro.org>
- <jlgtu5tbi6e.fsf@redhat.com>
- <CAJ0EP42xbM9ZLx+-yu4jbx2p9HBs=3zhfxP+JgGgpoAAYatyXw@mail.gmail.com>
- <7207213e-e5ee-d44e-150e-c70bde9a4fd2@redhat.com>
- <617d8190-0999-9b5f-f809-c4fccf7572cc@manjaro.org>
- <1894ac74-5868-f54f-8013-79aaca385f9f@redhat.com>
-From: =?UTF-8?Q?Philip_M=c3=bcller?= <philm@manjaro.org>
-Organization: Manjaro Community
-In-Reply-To: <1894ac74-5868-f54f-8013-79aaca385f9f@redhat.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------8YUEF7GDkghzatiW7fMiV22a"
-Authentication-Results: ORIGINATING;
- auth=pass smtp.auth=philm@manjaro.org smtp.mailfrom=philm@manjaro.org
-Received-SPF: pass client-ip=2a01:4f8:c0c:51f3::1;
- envelope-from=philm@manjaro.org; helo=mail.manjaro.org
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=18.9.28.11; envelope-from=tytso@mit.edu;
+ helo=outgoing.mit.edu
+X-Spam_score_int: -39
+X-Spam_score: -4.0
+X-Spam_bar: ----
+X-Spam_report: (-4.0 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -67,60 +56,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Aug 2022 23:15:33 -0000
+X-List-Received-Date: Wed, 31 Aug 2022 02:47:40 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------8YUEF7GDkghzatiW7fMiV22a
-Content-Type: multipart/mixed; boundary="------------wubh29u7TN1KzsvHqdRXAi44";
- protected-headers="v1"
-From: =?UTF-8?Q?Philip_M=c3=bcller?= <philm@manjaro.org>
-To: Javier Martinez Canillas <javierm@redhat.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Mike Gilbert <floppym@gentoo.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- Bernhard Landauer <bernhard@manjaro.org>, Mark Wagie <mark@manjaro.org>,
- Robbie Harwood <rharwood@redhat.com>
-Message-ID: <8ae9bea7-4dee-e389-721e-15d7a9d0dadf@manjaro.org>
-Subject: Re: [Regression] efi: Don't display a uefi-firmware entry if it's not
- supported
-References: <9274cc62-1922-76c8-925b-b172389b6c3d@manjaro.org>
- <897c60aa-a254-09e3-9efa-a221cd58d2a9@manjaro.org>
- <jlgtu5tbi6e.fsf@redhat.com>
- <CAJ0EP42xbM9ZLx+-yu4jbx2p9HBs=3zhfxP+JgGgpoAAYatyXw@mail.gmail.com>
- <7207213e-e5ee-d44e-150e-c70bde9a4fd2@redhat.com>
- <617d8190-0999-9b5f-f809-c4fccf7572cc@manjaro.org>
- <1894ac74-5868-f54f-8013-79aaca385f9f@redhat.com>
-In-Reply-To: <1894ac74-5868-f54f-8013-79aaca385f9f@redhat.com>
+Recently, ext4 added the a large_dRecently, ext4 added the a large_dir
+feature, which adds support for a 3 level htree directory support.
 
---------------wubh29u7TN1KzsvHqdRXAi44
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Grub supports existing file systems with htree directories by ignoring
+their existence, and since the index nodes for the hash tree look like
+deleted directory entries (by design), grub can simply do a brute
+force O(n) linear search of directories.  The same is true for 3 level
+deep htrees indicated by large_dir feature flag.
 
-T24gMzEuMDguMjIgMDA6NDMsIEphdmllciBNYXJ0aW5leiBDYW5pbGxhcyB3cm90ZToNCj4g
-VG8gcHJldmVudCB0aGF0LCBsZXQncyBwYXJ0aWFsbHkgcmV2ZXJ0IHRoZSBtZW50aW9uZWQg
-Y29tbWl0IGFuZCBrZWVwIHRoZQ0KPiBvbGQgbG9naWMgdGhhdCBkaWRuJ3QgZXhlY3V0ZSB0
-aGUgYGZ3c2V0dXBgIGNvbW1hbmQgYW5kIGp1c3QgaW5jbHVkZWQgYW4NCj4gZW50cnkgZm9y
-IGl0IGlmIEdSVUIgaXMgZXhlY3V0ZWQgaW4gYW4gRUZJIHBsYXRmb3JtLg0KDQpJIHdhcyBh
-Ym91dCB0byBkbyB0aGUgc2FtZSBvbiBteSBlbmQgd2hlbiB3ZSBkaXNjdXNzZWQgaXQgaW50
-ZXJuYWxseSAuLi4NCg0KLS0gDQpCZXN0LCBQaGlsaXANCg0K
+Hence, it is safe for gub to ignore the large_dir incompat feature.
 
---------------wubh29u7TN1KzsvHqdRXAi44--
+Fixes: https://savannah.gnu.org/bugs/?61606
 
---------------8YUEF7GDkghzatiW7fMiV22a
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature"
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+---
 
------BEGIN PGP SIGNATURE-----
+I submitted this patch back in December 2021, not realizing that
+apparently no one is actually scanning the bug tracking system on
+savannah.gnu.org even though it is listed as the official bug tracking
+system for GRUB.  So I'm trying to submit this via grub-devel.
 
-wsB5BAABCAAjFiEE5M3+UKLahdWMioxwyqallhHH8H4FAmMOmg0FAwAAAAAACgkQyqallhHH8H42
-3ggAt8Ab7rlz12o23M35qNIwMe/L17B7Vi8QfA+141+VI81vwLLnR0cMlUIGj9u1sr+sbfMINZdA
-3nCp4cFGO3HDGf2tcJEbNkZCZrtpqU0HaBVusTQCll/F73d/fP+PJ9XYm+Jd9xlK8Xj2131wcz1U
-beTmBZH0A2bLBfAJrSXj4ii/NyxkFnlhKsFDH5nSkVhbbMuicxO7b5u8CV/tQcVSZiwfo0eGVqMa
-mj1YGIEIp9DK/eImVg/fln3iDns23ZonYSCNZoTonr+vcNOTxM32f5z9Qte1e580JjA82bpWjdgU
-PyAVPmojUHCymshmQfOXK60CcqjGPmRhLk0DDj701g==
-=/XJ0
------END PGP SIGNATURE-----
+ grub-core/fs/ext2.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
---------------8YUEF7GDkghzatiW7fMiV22a--
+diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c
+index 0989e26e1..654580e9d 100644
+--- a/grub-core/fs/ext2.c
++++ b/grub-core/fs/ext2.c
+@@ -104,6 +104,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ #define EXT4_FEATURE_INCOMPAT_MMP		0x0100
+ #define EXT4_FEATURE_INCOMPAT_FLEX_BG		0x0200
+ #define EXT4_FEATURE_INCOMPAT_CSUM_SEED		0x2000
++#define EXT4_FEATURE_INCOMPAT_LARGEDIR		0x4000 /* >2GB or 3-lvl htree */
+ #define EXT4_FEATURE_INCOMPAT_ENCRYPT          0x10000
+ 
+ /* The set of back-incompatible features this driver DOES support. Add (OR)
+@@ -129,10 +130,17 @@ GRUB_MOD_LICENSE ("GPLv3+");
+  *                 checksummed filesystem. Safe to ignore for now since the
+  *                 driver doesn't support checksum verification. However, it
+  *                 has to be removed from this list if the support is added later.
++ * large_dir:      Not back-incompatible given that the grub ext2 driver does
++ *                 not implement EXT2_FEATURE_COMPAT_DIR_INDEX.   If grub
++ *                 eventually supports the htree feature (aka dir_index)
++ *                 it should support 3 level htrees and then move
++ *                 EXT4_FEATURE_INCOMPAT_LARGEDIR to
++ *                 EXT2_DRIVER_SUPPORTED_INCOMPAT.
+  */
+ #define EXT2_DRIVER_IGNORED_INCOMPAT ( EXT3_FEATURE_INCOMPAT_RECOVER \
+ 				     | EXT4_FEATURE_INCOMPAT_MMP \
+-				     | EXT4_FEATURE_INCOMPAT_CSUM_SEED)
++				     | EXT4_FEATURE_INCOMPAT_CSUM_SEED \
++				     | EXT4_FEATURE_INCOMPAT_LARGEDIR)
+ 
+ #define EXT3_JOURNAL_MAGIC_NUMBER	0xc03b3998U
+ 
+-- 
+2.31.0
+
 
