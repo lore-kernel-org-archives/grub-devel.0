@@ -1,86 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oTeg8-0001H9-Ga
-	for mharc-grub-devel@gnu.org; Thu, 01 Sep 2022 03:31:56 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36032)
+	id 1oTklU-0005je-7s
+	for mharc-grub-devel@gnu.org; Thu, 01 Sep 2022 10:01:53 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51624)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1oTeg5-0001Dj-4V
- for grub-devel@gnu.org; Thu, 01 Sep 2022 03:31:54 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:54266)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1oTefu-0000Nu-VH
- for grub-devel@gnu.org; Thu, 01 Sep 2022 03:31:44 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1662017502;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=UAseA+94UB5GvVhtaT5f0hMto+X0/VFQc6sCqf0QjJc=;
- b=JRk3+hNkjRVmQTdf4aS9BilY4ATJoy9vKVyZ2FhUFOswaU7mq9ViKBHdtraTQHxg9DJfzd
- Rv8WFgNB+rghGG/cWkT4ETC9NipjYhipWO9yWBFVK+bQi98mn3MBnkedMjD1iE6BEvCspk
- WhyMkd8OKUUbHY0czdTh/YOfYOrk3+4=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-611-m8cHsfDHOiWAu03xXfaw_g-1; Thu, 01 Sep 2022 03:31:38 -0400
-X-MC-Unique: m8cHsfDHOiWAu03xXfaw_g-1
-Received: by mail-wm1-f71.google.com with SMTP id
- m22-20020a7bca56000000b003a652939bd1so500191wml.9
- for <grub-devel@gnu.org>; Thu, 01 Sep 2022 00:31:38 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1oTklS-0005jJ-ND
+ for grub-devel@gnu.org; Thu, 01 Sep 2022 10:01:50 -0400
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530]:36461)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1oTklQ-0001mP-O5
+ for grub-devel@gnu.org; Thu, 01 Sep 2022 10:01:50 -0400
+Received: by mail-pg1-x530.google.com with SMTP id s206so16480653pgs.3
+ for <grub-devel@gnu.org>; Thu, 01 Sep 2022 07:01:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=content-transfer-encoding:mime-version:message-id:date:references
+ :in-reply-to:subject:to:from:from:to:cc:subject:date;
+ bh=vu7njE/rD//FOZSkj3tplcie2ACTyD4Ca/sM/EVH0/8=;
+ b=Y3KnvIAyc1+jmxI0BJqj1BFxWNZmO7Y0IxZiamSzGRpagUHtH0oeByDYPXNqTs1wmu
+ xQ4/PI430B8riaeADXxLhqmmEsMQwRpwpCkPjsJI06vsw5LeV46YiUO+Z/gcHxPtZbQm
+ 4ebUz2Yc/IucYcFYH4TtKYEDAqwmxCR72YN8k=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=in-reply-to:from:references:cc:to:content-language:subject
- :user-agent:mime-version:date:message-id:x-gm-message-state:from:to
- :cc:subject:date;
- bh=UAseA+94UB5GvVhtaT5f0hMto+X0/VFQc6sCqf0QjJc=;
- b=HmsHXFJjKD4v+BJJh7K6gJTfjONNwWPOS9uTAqEB3CcP8ewxdC/dl2N7KLunowszvy
- O8VLrhOuLmuOTUAFp38oOBwS5AN1oSsR5MmwQqOb9I3PnuzRPUgXyVMAAuysPLXMcfOQ
- 7SCu8LCj5dPI1l6XcznT4I6AnJ8FhCcKcDCJwVbNbMAyemBRshfAxU50tZxsaTQseKKB
- z9QtGf9nFKhqbWgROsCA6hMtsOCMlscnwxjpPxU/JX8X7X+OJFfRvBH/0MNnz0F4hZhF
- Yxhtr4bn6V5xrKKJLNPJRKcq4vhITMhxTnAqPNiqDFd+MAiaBNCLT5CVinisaYr4hYUP
- qUAQ==
-X-Gm-Message-State: ACgBeo18GsnBYphXp06CCnyxs4dtb9J9MICh37r2zRqUfIAwsGpL1nWK
- RoE3zac4tUg4x8iZlhP10mDjTymO2/MMl271GFbSn/BfDC3KheGemqzxGCCTziRhbJ5eXOs/0ZY
- 1H3sbb6GTWuY=
-X-Received: by 2002:adf:f250:0:b0:226:cf7b:d5ba with SMTP id
- b16-20020adff250000000b00226cf7bd5bamr14339218wrp.570.1662017497502; 
- Thu, 01 Sep 2022 00:31:37 -0700 (PDT)
-X-Google-Smtp-Source: AA6agR7b/Sm5rF7rJzhyPBm3Rh1ISLsV6POC58OTf5UsSblX5DojrUWeLM/60tk1suPSES+/anWP/Q==
-X-Received: by 2002:adf:f250:0:b0:226:cf7b:d5ba with SMTP id
- b16-20020adff250000000b00226cf7bd5bamr14339210wrp.570.1662017497287; 
- Thu, 01 Sep 2022 00:31:37 -0700 (PDT)
-Received: from [192.168.1.40] (82-64-217-13.subs.proxad.net. [82.64.217.13])
+ h=content-transfer-encoding:mime-version:message-id:date:references
+ :in-reply-to:subject:to:from:x-gm-message-state:from:to:cc:subject
+ :date;
+ bh=vu7njE/rD//FOZSkj3tplcie2ACTyD4Ca/sM/EVH0/8=;
+ b=vC+9f1OpFFdW9GW2d/5yLdJZya00fLtJJ4tluON5tCXgtuc92k9S29+cI/VV0lVqlm
+ uRk+H/P113ZibLL5e0+4ZzuWD1TJYxA3Bb12NSbye8/uJboppHuBHKBX+5thEIoVPCAB
+ u+OrA9187Io2pTKf0acIL+ayTL/YgHmNkEmHBMEJYc6X8zksgBEPneiZ+52RVX2AvzXq
+ yvDktrXv7DGfsYEsfWoUPDn86/WFcMfZDQSWKD6qYbbZTFKlYI6hkU7IDSVVEAF4GuNz
+ YFo0PZUBCgSXN9Xc6+jN3bGU2lUbvRtq3615ZRcp78tPmfO5DlNT8OhTIVfdU2TPkQOc
+ M9cg==
+X-Gm-Message-State: ACgBeo3D5aV6sT3Huy84qj+/pw9HRnPV8ntBbRdzGS/dD6U1Q9gk/A3Q
+ 49qoxvFo5JXSPooGlPBkwqu6aA==
+X-Google-Smtp-Source: AA6agR629AxG7oU3jZ2Q4CHGJ9+UG+GH7my03dG4lB2swNP37jeSrzvn/RsVqx/A6DLDXy3IF1Z8PQ==
+X-Received: by 2002:a63:2a02:0:b0:42b:3b16:5759 with SMTP id
+ q2-20020a632a02000000b0042b3b165759mr26359308pgq.564.1662040906497; 
+ Thu, 01 Sep 2022 07:01:46 -0700 (PDT)
+Received: from localhost ([2001:4479:e300:5b00:4dfe:e18d:6009:b022])
  by smtp.gmail.com with ESMTPSA id
- i2-20020a5d55c2000000b00226dd738b9dsm8771365wrw.46.2022.09.01.00.31.36
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 01 Sep 2022 00:31:36 -0700 (PDT)
-Message-ID: <7fe96aac-eb8d-340e-2faa-ce0f751b7925@redhat.com>
-Date: Thu, 1 Sep 2022 09:31:36 +0200
+ 187-20020a6215c4000000b0052d33bf14d6sm13237962pfv.63.2022.09.01.07.01.44
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 01 Sep 2022 07:01:45 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Remove HFS support
+In-Reply-To: <CAEaD8JMPR9qrnVueUY=WQGpPP1Y_wOkYF4mTQ9+iQpPdMww-3A@mail.gmail.com>
+References: <20220819135755.vpfkmfyvysmdbzov@tomti.i.net-space.pl>
+ <0F68F479-0EC8-4BF8-B21D-81B5FC725226@physik.fu-berlin.de>
+ <871qtbowcj.fsf@dja-thinkpad.axtens.net>
+ <181a0e9e-cf1c-a11f-e30f-2b14093462ad@physik.fu-berlin.de>
+ <871qt3uo53.fsf@dja-thinkpad.axtens.net>
+ <CAEaD8JMPR9qrnVueUY=WQGpPP1Y_wOkYF4mTQ9+iQpPdMww-3A@mail.gmail.com>
+Date: Fri, 02 Sep 2022 00:01:42 +1000
+Message-ID: <87h71rnqgp.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.12.0
-Subject: Re: efi: new 'connectefi' command
-Content-Language: fr-FR
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>
-References: <20220215130522.88835-1-rmetrich@redhat.com>
- <20220828145109.20ed3087@crass-HP-ZBook-15-G2>
-From: =?UTF-8?Q?Renaud_M=c3=a9trich?= <rmetrich@redhat.com>
-In-Reply-To: <20220828145109.20ed3087@crass-HP-ZBook-15-G2>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------lrS0msST3EUpI8EHEjuZLy6o"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rmetrich@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
+ envelope-from=dja@axtens.net; helo=mail-pg1-x530.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -93,77 +78,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Sep 2022 07:31:54 -0000
+X-List-Received-Date: Thu, 01 Sep 2022 14:01:50 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------lrS0msST3EUpI8EHEjuZLy6o
-Content-Type: multipart/mixed; boundary="------------fzUZyf3RY0K8IHYr36pUIozH";
- protected-headers="v1"
-From: =?UTF-8?Q?Renaud_M=c3=a9trich?= <rmetrich@redhat.com>
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>
-Message-ID: <7fe96aac-eb8d-340e-2faa-ce0f751b7925@redhat.com>
-Subject: Re: efi: new 'connectefi' command
-References: <20220215130522.88835-1-rmetrich@redhat.com>
- <20220828145109.20ed3087@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220828145109.20ed3087@crass-HP-ZBook-15-G2>
+"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> writes:
 
---------------fzUZyf3RY0K8IHYr36pUIozH
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+> Le ven. 26 ao=C3=BBt 2022, 15:47, Daniel Axtens <dja@axtens.net> a =C3=A9=
+crit :
+>
+>> Let me answer this out of order.
+>>
+>> > I understand the need to sometimes get rid of old code, but since the =
+HFS
+>> > module can be blacklisted as Vladimir explains, I don't really underst=
+and
+>> > the reasoning in this particular case.
+>>
+>> I want _all_ grub code to reach a minimum standard of not crashing or
+>> corrupting memory in the presence of malicious input. HFS does not reach
+>> that standard.
+>>
+> That is a very high standard. Products with a huge security team like
+> Chrome don't reach this standard. It's reasonable that you submit the
+> improvements. Also it's reasonable for you to blacklist code that gets in
+> the way of security. E.g. all compressors that are not used should be
+> blacklisted.
 
-SGkgR2xlbm4sDQoNClRoYW5rcyBmb3IgcmV2aWV3aW5nIHRoaXMuDQoNCkkgcmV3b3JrZWQg
-dGhlIGZlYXR1cmUgYmFzZWQgb24geW91ciBjb21tZW50czoNCg0KLSB1c2VkIGdydWJfbGlz
-dA0KDQotIHJlbmFtZWQgaW50byAiZWZpY29ubmVjdCINCg0KLSBhZGRlZCAiYWxsIiBvcHRp
-b24NCg0KU2VlICJbUEFUQ0ggdjQgMS8yXSBsc2VmaTogZml4ZWQgbWVtb3J5IGxlYWtzICh1
-bmNoYW5nZWQpIg0KDQphbmQgIltQQVRDSCB2NCAyLzJdIGVmaTogbmV3ICdlZmljb25uZWN0
-JyBjb21tYW5kIg0KDQpSZW5hdWQuDQoNCkxlIDgvMjgvMjIgw6AgMjE6NTEsIEdsZW5uIFdh
-c2hidXJuIGEgw6ljcml0wqA6DQo+IE9uIFR1ZSwgMTUgRmViIDIwMjIgMTQ6MDU6MjAgKzAx
-MDANCj4gUmVuYXVkIE3DqXRyaWNoIDxybWV0cmljaEByZWRoYXQuY29tPiB3cm90ZToNCj4N
-Cj4+IFRoaXMgc2V0IG9mIHBhdGNoZXMgZml4ZXMgYSBtZW1vcnkgbGVhayBpbiAnbHNlZmkn
-IGNvbW1hbmQgYW5kDQo+PiBpbnRyb2R1Y2VzIGEgbmV3ICdjb25uZWN0ZWZpIHBjaXJvb3R8
-c2NzaScgY29tbWFuZCB3aGljaCByZWN1cnNpdmVseQ0KPj4gY29ubmVjdHMgdGhlIGNvcnJl
-c3BvbmRpbmcgRUZJIGhhbmRsZXMuDQo+IEkgdGhpbmsgYm90aCBvZiB0aGVzZSBwYXRjaGVz
-IHdvdWxkIGJlIGdyZWF0IHRvIGdldCBpbiBiZWZvcmUgdGhlDQo+IHVwY29taW5nIGZlYXR1
-cmUgZnJlZXplLiBJcyB0aGVyZSBpbnRlcmVzdCBpbiB1cGRhdGluZyB0aGVtIHRvIGdldCB0
-aGVtDQo+IHdvcnRoeSBvZiBpbmNsdXNpb24/DQo+DQo+IEdsZW5uDQo+DQo+PiBUaGlzIGlz
-IHJlcXVpcmVkIG9uIFZNV2FyZSB3aXRoIGVmaS5xdWlja0Jvb3QgZW5hYmxlZCB3aGVuIGNo
-YWlubG9hZGluZw0KPj4gdG8gZ3J1YiBvbiB0aGUgaGFyZGRpc2sgZnJvbSBhIG5ldHdvcmsg
-Ym9vdCwgb3RoZXJ3aXNlIG5vbmUgb2YgdGhlIGhhcmQNCj4+IGRpc2tzIGFyZSBmb3VuZCAo
-YW5kIHNvbWV0aW1lcyB0aGUgaGFyZCBkaXNrIGlzIGZvdW5kIGJ1dCBub3QgdGhlDQo+PiB1
-bmRlcm5lYXRoIHBhcnRpdGlvbnMpLg0KPj4NCj4+IFRoaXMgaXMgY2xvc2VseSByZWxhdGVk
-IHRvIHRoZSBmb2xsb3dpbmcgcGF0Y2hzZXQ6DQo+PiBbUEFUQ0ggdjMgMS8yXSBzZWFyY2g6
-IGZpeGVkIGJ1ZyBzdG9wcGluZyBpdGVyYXRpb24gd2hlbiAtLW5vLWZsb3BweSBpcyB1c2Vk
-DQo+PiBbUEFUQ0ggdjMgMi8yXSBzZWFyY2g6IG5ldyAtLWVmaWRpc2stb25seSBvcHRpb24g
-b24gRUZJIHN5c3RlbXMNCj4+DQo+Pg0KPj4NCj4+IF9fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fDQo+PiBHcnViLWRldmVsIG1haWxpbmcgbGlzdA0K
-Pj4gR3J1Yi1kZXZlbEBnbnUub3JnDQo+PiBodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1h
-bi9saXN0aW5mby9ncnViLWRldmVsDQo=
+ext and fat file systems (and several other more obsure file systems)
+and all our image parsers reach this standard, best as I can tell. As
+far as I can tell the grub IPv4 networking stack does too, although I am
+not as certain that my coverage was very thorough.
 
---------------fzUZyf3RY0K8IHYr36pUIozH--
+Several of us are actively working to get all of grub to this
+standard. grub is a lot simpler than Chrome, so I am optimistic.
 
---------------lrS0msST3EUpI8EHEjuZLy6o
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature"
+>> If you or someone else (someone from Gentoo, perhaps?) want make it fuzz
+>> clean, then that'd be great. If no-one is able to bring it up to what is
+>> *not* an especially high standard, then it should be considered
+>> abandoned by developers and therefore removed.
+>>
+> Show me the fuzzes that create problems and I'll improve the code
 
------BEGIN PGP SIGNATURE-----
+The following two files cause crashes on stock grub-fstest
 
-wsF5BAABCAAjFiEEDdWGHF0SM+2VX5h9XRKQlPtuQyYFAmMQX9gFAwAAAAAACgkQXRKQlPtuQybq
-mRAAm8WzAiJoiBFINnifmNdtP3x8rpqS0YKqrvtm8I2VkC8BTBAKQA+RFYg7TPZ/Orqb6jI7/E8I
-l3o/h8qemk5ZCCmOjHuJ0WQ28vBW4XurROYVXmkX8DL9lJDQOUsm6kfjN0Py6slDmVWa6bg/Qjih
-PJTNtfnkvLH3G30MpDSJoXwjuQM2cg2iHATqE4MCekf39CuzhkJ/NQHQvjtAEQ+OEB3fQdRZ0tmg
-kIDJVXNYstpQfZ+02nYdM6oAsKf1q06fpLrQYRMUPVai0SmIRZhZxBX0tYkWeDc1dr+aufRXkAU2
-GNH/err+FiOitB1TRbaLbAam6SoDPacqxmDqG/tm4AcXL18klM5wdz6jUj2chKWCLz5dB8EJC6xK
-mY8R6lHabi0LuczZkPHGg1oNc2XeDSVo+OISjDcFyGZ6UXoS6vsCJJm9bdOqnGiIJn0FCvzLiKqq
-yJoSBqaR1P92SFkuWYV6hN/VMRLPTbTXCozLMqlcLnDTbVHpn5A3NL9yBo5ycOazyKUwcF+yQ+hs
-nUOx7+biUazuYGUixO6qCXcL/dJMwThKyKVQ0Jz06pGDY5bjdZYbFck54X85cmtAhmokiRV2NHkE
-xxySMKQgutTa9o5/B+wVMfRejED4CbQK8jTzPm/RcC38EtoV5XPe/zia4e46mQ23caT+cmqZ3wIi
-GEc=
-=eDdW
------END PGP SIGNATURE-----
+stack overflow (unbounded recursion): files.intermittent.network/grub/hfs.s=
+tack-overflow
+stack buffer overflow -> eventual segv: files.intermittent.network/grub/hfs=
+.stack-buffer-overflow
 
---------------lrS0msST3EUpI8EHEjuZLy6o--
+There are an additional set of files that cause crashes when grub is
+compiled with ASAN:
 
+files.intermittent.network/grub/hfs.tar.xz (18MB, 210MB uncompressed)
+
+There are 222 files. The corpus is not de-duplicated (there are not
+222 unique bugs) and includes the two files called out above, plus
+other some different heap buffer overflows.
+
+I compile grub with ASAN using:
+ASAN_OPTIONS=3Ddetect_leaks=3D0 make CFLAGS=3D"-fsanitize=3Daddress" -j8
+
+Modern gcc works fine. grub-emu will fail to link, but grub-fstest
+should build fine.
+
+In all cases, the crashes reproduce with:
+
+./grub-fstest <file> ls '(loop0)/'
+
+Good luck, the stack-overflow one in particular looks especially
+painful.
+
+I will leave your other points for others to address.=20
+
+Kind regards,
+Daniel
 
