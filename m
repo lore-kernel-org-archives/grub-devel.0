@@ -1,82 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oTShZ-0006tz-5P
-	for mharc-grub-devel@gnu.org; Wed, 31 Aug 2022 14:44:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43838)
+	id 1oTeex-0008OM-U7
+	for mharc-grub-devel@gnu.org; Thu, 01 Sep 2022 03:30:44 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55894)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oTShX-0006tb-J3
- for grub-devel@gnu.org; Wed, 31 Aug 2022 14:44:35 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:35872)
+ (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
+ id 1oTeen-0008MC-Vw
+ for grub-devel@gnu.org; Thu, 01 Sep 2022 03:30:34 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:52096)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oTShT-0006pN-QG
- for grub-devel@gnu.org; Wed, 31 Aug 2022 14:44:33 -0400
+ (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
+ id 1oTeei-0000Hi-Gc
+ for grub-devel@gnu.org; Thu, 01 Sep 2022 03:30:31 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1661971469;
+ s=mimecast20190719; t=1662017427;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=EC6iutwVEMUFbpr7ucw0GFEqBGwvKoHjXbwKnjvSSRg=;
- b=TrihJa8CjIr1V777UjQdecS4z7k1Kp1r3p/3P6krICv9gVsb3P4G5qSsw9drOTWdjtB7YW
- rjjzZYeRHBPhohPJtwA94naqBFU5G1zWOv1aWlPyoblaFNil5+mgBqN0/FxVtT8NgjW4J8
- jMDmGxn0mw8ZI08292l3w/RzGEoi4E0=
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=XQCqAYrFXIymNALyx7HIOmWVkpWADw3L1r80gwhTKjw=;
+ b=K6mMs9gNLBKk1/YQtDIyOYAuZKtYQVB5DfaMbiqmrzAGtYRJQv7uO0ShQCsxTJEeVo8bhh
+ VT58UZNq6XdoMtMlk4ct/t2pYdJ3oAVSo9VrkTuqNv0yO0Mku6kk0B7M19KVRn80jidiga
+ gSCI5DQit90FDEaxKNhPUyHOvTm3y/8=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-637-RPK0u0AaMNukikq8EvpTqg-1; Wed, 31 Aug 2022 14:44:28 -0400
-X-MC-Unique: RPK0u0AaMNukikq8EvpTqg-1
-Received: by mail-qt1-f198.google.com with SMTP id
- v13-20020a05622a188d00b00343794bd1daso12006828qtc.23
- for <grub-devel@gnu.org>; Wed, 31 Aug 2022 11:44:28 -0700 (PDT)
+ us-mta-389-dPU2MRN2MUaoBQpPI_-8AA-1; Thu, 01 Sep 2022 03:29:16 -0400
+X-MC-Unique: dPU2MRN2MUaoBQpPI_-8AA-1
+Received: by mail-wm1-f69.google.com with SMTP id
+ i132-20020a1c3b8a000000b003a537064611so9443041wma.4
+ for <grub-devel@gnu.org>; Thu, 01 Sep 2022 00:29:16 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:x-gm-message-state:from:to:cc;
- bh=EC6iutwVEMUFbpr7ucw0GFEqBGwvKoHjXbwKnjvSSRg=;
- b=oObfCMZoG63PsHsDciAGHufvxNqRl+/Y5rIB+fs98pkNHAYNoU408iXdh+dXoM7fWI
- kaiWgwdRmjTZ+RHRfOCTEF7TLfc0m2W9Ij24XhubzkXWeejJBAnNol7qPTRF6DoKZMp1
- S6jCo4D4uEhyMOM7RduwRf9bHxay8sDrPZ1pR3Vr9uGL5eyXDFHJsWVPiyTkqh0ClkYb
- RcdyEIOoe7QCfU5HQQEY3Q+tCowOOU2L265Ro2BhO5+VpvqPZwdiAt2dVXDlf9AobgFz
- kIN825Rm67I9sQ/rsUVGMpt1DpQ1mSUBF7MgQDvsm84TUbfkDLwEmWmxSy6RJMP3k/S1
- GqRA==
-X-Gm-Message-State: ACgBeo0nGEb1GEpt9v/9exfWJVCIfm0ncycozKv9fZuJ6mdGPT87Hj3S
- WkCr1cQEg8JRc4QRndI7TgdFbF2MZFSVUYXmzIy8E8omg/qai+RbxxvNxK6locK74hX950xTDiy
- yj0Zt9WAIKzY=
-X-Received: by 2002:a0c:90f1:0:b0:47b:46b7:2eaf with SMTP id
- p104-20020a0c90f1000000b0047b46b72eafmr20567854qvp.97.1661971467081; 
- Wed, 31 Aug 2022 11:44:27 -0700 (PDT)
-X-Google-Smtp-Source: AA6agR721hqT4A+RmxvaO4Ch0w5J6Ag0kxR815dS1kqgGIuA+MZE8uMzcbHd4Xv9nX4sHdGL4OeGmA==
-X-Received: by 2002:a0c:90f1:0:b0:47b:46b7:2eaf with SMTP id
- p104-20020a0c90f1000000b0047b46b72eafmr20567836qvp.97.1661971466734; 
- Wed, 31 Aug 2022 11:44:26 -0700 (PDT)
-Received: from localhost (pool-96-252-89-222.bstnma.fios.verizon.net.
- [96.252.89.222]) by smtp.gmail.com with ESMTPSA id
- hf11-20020a05622a608b00b00344b807bb95sm8775201qtb.74.2022.08.31.11.44.26
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date;
+ bh=XQCqAYrFXIymNALyx7HIOmWVkpWADw3L1r80gwhTKjw=;
+ b=PWoP5m9PUyR7m5Cpxl+sR9n2Q6zamk/WpTSuyfekPZbYT/wWbdtEiFOZF81uI9Gx5r
+ oo8Xl4gb1R/AktCronnt/ceiPdNiSiEaDyYtEtqyScNx72GoMfVItNKYWfiQ/JljOBpP
+ vw8a82v5Xg6G3FCFq0pI3p+/SjVP3A73i1aJdxfmpNEhZM9/dFkE4vqOifUbmv+hiiJD
+ 8UGBNKlC+/JBLQaXk1KaCMlra8I3zPt03d902iVC3gmplIaDpuMdTVVAcG4dH8gv1bXo
+ Cdt9o0zPRPMLd0UPcCikTG9BAAhD+1BX4eZ455x5+PPXL8EbJfPD7AleWI1KFGC6keWf
+ mOMA==
+X-Gm-Message-State: ACgBeo26ml/pFwP1D4jpTUwrbi2094Q8/OYwmYDnDOOQ6rBWbrVBR0XQ
+ GBAKdGHPKk/B6VWCw+gY4OxaqHcgLYAYlwVhxyFXHfzvCYkjZ3qeFGjX/Oq6c53pEZp/FGxrka2
+ ZqAqkBOGOQqzTKX9auIuaXFwICXgmONHwl9iklb1BL30oYw8Q3ozaYK9e7qgYjmE=
+X-Received: by 2002:a5d:5a0e:0:b0:226:e451:3e7e with SMTP id
+ bq14-20020a5d5a0e000000b00226e4513e7emr6168055wrb.409.1662017355030; 
+ Thu, 01 Sep 2022 00:29:15 -0700 (PDT)
+X-Google-Smtp-Source: AA6agR7wtCaD359e7kx7Z5ucL4hQYy+o5gxCcEvDYNgKY5XS/5yDegMJf7YhSY0XDqCccIMsCVnyhw==
+X-Received: by 2002:a5d:5a0e:0:b0:226:e451:3e7e with SMTP id
+ bq14-20020a5d5a0e000000b00226e4513e7emr6168038wrb.409.1662017354618; 
+ Thu, 01 Sep 2022 00:29:14 -0700 (PDT)
+Received: from t590.redhat.com (82-64-217-13.subs.proxad.net. [82.64.217.13])
+ by smtp.gmail.com with ESMTPSA id
+ b11-20020a05600c4e0b00b003a50924f1c0sm5208303wmq.18.2022.09.01.00.29.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 31 Aug 2022 11:44:26 -0700 (PDT)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Javier Martinez Canillas <javierm@redhat.com>, Philip =?utf-8?Q?M?=
- =?utf-8?Q?=C3=BCller?=
- <philm@manjaro.org>, The development of GNU GRUB <grub-devel@gnu.org>,
- Mike Gilbert <floppym@gentoo.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Bernhard Landauer
- <bernhard@manjaro.org>, Mark Wagie <mark@manjaro.org>
-Subject: Re: [Regression] efi: Don't display a uefi-firmware entry if it's
- not supported
-In-Reply-To: <1894ac74-5868-f54f-8013-79aaca385f9f@redhat.com>
-References: <9274cc62-1922-76c8-925b-b172389b6c3d@manjaro.org>
- <897c60aa-a254-09e3-9efa-a221cd58d2a9@manjaro.org>
- <jlgtu5tbi6e.fsf@redhat.com>
- <CAJ0EP42xbM9ZLx+-yu4jbx2p9HBs=3zhfxP+JgGgpoAAYatyXw@mail.gmail.com>
- <7207213e-e5ee-d44e-150e-c70bde9a4fd2@redhat.com>
- <617d8190-0999-9b5f-f809-c4fccf7572cc@manjaro.org>
- <1894ac74-5868-f54f-8013-79aaca385f9f@redhat.com>
-Date: Wed, 31 Aug 2022 14:44:23 -0400
-Message-ID: <jlgzgfkdzi0.fsf@redhat.com>
+ Thu, 01 Sep 2022 00:29:14 -0700 (PDT)
+From: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
+To: grub-devel@gnu.org
+Cc: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
+Subject: [PATCH v4 2/2] efi: new 'eficonnect' command
+Date: Thu,  1 Sep 2022 09:28:54 +0200
+Message-Id: <20220901072854.152640-2-rmetrich@redhat.com>
+X-Mailer: git-send-email 2.37.2
+In-Reply-To: <20220901072854.152640-1-rmetrich@redhat.com>
+References: <20220901072854.152640-1-rmetrich@redhat.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rmetrich@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -97,143 +91,413 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 31 Aug 2022 18:44:35 -0000
+X-List-Received-Date: Thu, 01 Sep 2022 07:30:37 -0000
 
---=-=-=
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+When efi.quickboot is enabled on VMWare (which is the default for
+hardware release 16 and later), it may happen that not all EFI devices
+are connected. Due to this, browsing the devices in make_devices() just
+fails to find devices, in particular disks or partitions for a given
+disk.
+This typically happens when network booting, then trying to chainload to
+local disk (this is used in deployment tools such as Red Hat Satellite),
+which is done through using the following grub.cfg snippet:
+-------- 8< ---------------- 8< ---------------- 8< --------
+unset prefix
+search --file --set=prefix /EFI/redhat/grubx64.efi
+if [ -n "$prefix" ]; then
+  chainloader ($prefix)/EFI/redhat/grubx64/efi
+...
+-------- 8< ---------------- 8< ---------------- 8< --------
 
-Javier Martinez Canillas <javierm@redhat.com> writes:
+With efi.quickboot, none of the devices are connected, causing "search"
+to fail. Sometimes devices are connected but not the partition of the
+disk matching $prefix, causing partition to not be found by
+"chainloader".
 
-> On 8/31/22 00:07, Philip M=C3=BCller wrote:
->> On 30.08.22 23:34, Javier Martinez Canillas wrote:
->>>> You could add a feature flag, which causes grub-core to set an
->>>> environment variable when a new feature is supported. See the features
->>>> array in grub-core/normal/main.c.
->>>>
->>>> You would then check for this feature flag in the grub.d snippet
->>>> before calling fwsetup --is-supported.
->>>>
->>> Please don't. As mentioned, I think we should aim to simplify the grub.=
-cfg
->>> instead of making it more complicated.
->>=20
->> Well I think it would be the best approach to add backward compatibility=
-=20
->> as most users don't even know on how to install grub via grub-install.
->> That is done via the graphical installer Calamares on most Arch-based=20
->> Distributions. Updating the grub menu is common if you install multiple=
-=20
->> kernels or use snapshots via BTRFS.
->>=20
->> Simply calling 'fwsetup' is a big NO-NO to me and others. The old=20
->> version runs into the EFI firware or simply turn off the PC during boot,=
-=20
->> which creates boot loops for some or unbootable systems.
->
-> I'm OK to not call fwsetup at all, that's what we originally had in the
-> series posted by Robbie, for example in v2:
->
-> https://lists.gnu.org/archive/html/grub-devel/2022-08/msg00169.html
->
-> Then they added the fwsetup --is-supported option as mentioned because
-> other developer asked for that. That patch was included in v3 onward:
->
-> https://lists.gnu.org/archive/html/grub-devel/2022-08/msg00196.html
->=20=20
->> I checked on my end with an older grub in /boot and the updated menu.cfg=
-=20
->> script. Only when removing the snippet of 30_uefi-firmware the system is=
-=20
->> bootable again.
->>
->
-> That's fair. Then probably what we should do is to partially revert
-> commit 26031d3b1016 ("efi: Don't display a uefi-firmware entry if
-> it's not supported"). Something like the following patch perhaps ?
->
-> From c3edc64687686d9a5a54f769ec03101b2c4cdef1 Mon Sep 17 00:00:00 2001
-> From: Javier Martinez Canillas <javierm@redhat.com>
-> Date: Wed, 31 Aug 2022 00:30:31 +0200
-> Subject: [PATCH] templates: Don't execute fwsetup unconditionally
-> MIME-Version: 1.0
-> Content-Type: text/plain; charset=3DUTF-8
-> Content-Transfer-Encoding: 8bit
->
-> Commit 26031d3b1016 ("efi: Don't display a uefi-firmware entry if it's not
-> supported") added a new `fwsetup --is-supported` option that could be used
-> to check if the firmware allows to enter into a firmware user interface.
->
-> That option was then used by /etc/grub.d/30_uefi-firmware script to figure
-> out whether a `fwsetup` entry should be included or not in the boot menu.
->
-> But unfortunately, old GRUB images will fail to boot if are booted with an
-> updated GRUB config file. Since the `fwsetup --is-supported` call would be
-> taken as a plan `fwsetup` with no options.
->
-> This could either lead to a crash (i.e: on legacy BIOS systems where that
-> is not supported) or to the machine entering into the firmware settings.
->
-> To prevent that, let's partially revert the mentioned commit and keep the
-> old logic that didn't execute the `fwsetup` command and just included an
-> entry for it if GRUB is executed in an EFI platform.
->
-> Fixes: 26031d3b1016 ("efi: Don't display a uefi-firmware entry if it's no=
-t supported")
-> Reported-by: Philip M=C3=BCller <philm@manjaro.org>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> ---
->  util/grub.d/30_uefi-firmware.in | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
-> diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmwa=
-re.in
-> index c1731e5bbbb3..b6041b55e2a0 100644
-> --- a/util/grub.d/30_uefi-firmware.in
-> +++ b/util/grub.d/30_uefi-firmware.in
-> @@ -31,8 +31,7 @@ LABEL=3D"UEFI Firmware Settings"
->  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n"=
- >&2
->=20=20
->  cat << EOF
-> -fwsetup --is-supported
-> -if [ "\$grub_platform" =3D "efi" -a "\$?" =3D 0 ]; then
-> +if [ "\$grub_platform" =3D "efi" ]; then
->  	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
->  		fwsetup
->  	}
-> --=20
-> 2.37.1
+This patch introduces a new "eficonnect pciroot|scsi|all" command whic
+recursively connects all EFI devices starting from a given controller
+type:
+- if 'pciroot' is specified, recursion is performed for all PCI root
+  handles
+- if 'scsi' is specified, recursion is performed for all SCSI I/O
+  handles (recommended usage to avoid connecting unwanted handles which
+  may impact Grub performances)
+- if 'all' is specified, recursion is performed on all handles (not
+  recommended since it may heavily impact Grub performances)
 
-While we could revert the entire --is-supported logic as well, since
-this is upstream pre-release code, it's probably easier for the
-downstreams that pulled this change if we don't, so:
+Typical grub.cfg snippet would then be:
+-------- 8< ---------------- 8< ---------------- 8< --------
+eficonnect scsi
+unset prefix
+search --file --set=prefix /EFI/redhat/grubx64.efi
+if [ -n "$prefix" ]; then
+  chainloader ($prefix)/EFI/redhat/grubx64/efi
+...
+-------- 8< ---------------- 8< ---------------- 8< --------
 
-Reviewed-by: Robbie Harwood <rharwood@redhat.com>.
+The code is easily extensible to handle other arguments in the future if
+needed.
 
-Be well,
-=2D-Robbie
+Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
+---
+ NEWS                                |   5 +-
+ grub-core/Makefile.core.def         |   6 +
+ grub-core/commands/efi/eficonnect.c | 211 ++++++++++++++++++++++++++++
+ grub-core/commands/efi/lsefi.c      |   1 +
+ grub-core/disk/efi/efidisk.c        |  13 ++
+ grub-core/kern/efi/efi.c            |  13 ++
+ include/grub/efi/disk.h             |   2 +
+ include/grub/efi/efi.h              |   5 +
+ 8 files changed, 255 insertions(+), 1 deletion(-)
+ create mode 100644 grub-core/commands/efi/eficonnect.c
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmMPrAcUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpELjGBAAkTjX2IT68AZqACi8l+SZ8xyV+G8n
-8JrVq95VYmYmEGgwyXu18/e4/czDE2rW2maAjoTeVXorLSVKS0lyC+pYoZ+vHNlu
-lxBxrYd3QOA74VoD7amCExMKiSkHK/mjFwbtpLlnXn5vC9jjGSnhy/Jj40WILxCy
-27QCB/mNWyTaqJ6uIZLu5s2YOMBnVI0yuojpxWxRcLinOK9Oud2YYo8fLxcRrMYr
-KP+SldXNSpdNOwaLWrD1N1BdyXGfBJK2LuqlXdqQZOh3XpVOPtV5r9C7lShPOjTY
-nS4IV4ZNBOdtHBsZDd2kuAH0sawZ/Zd2a7Y9wPFRcDntBB80s8ckzy7ON3KcEotm
-fjxPuuscwxiFSmdAmKWWiyqNY0RHKJ4HA5ZbKIOFyK23SO+HHjo4Hei3AINFVJLo
-Kzh4ZuV6OGHKHr2s/sm/6aj3JsUrRLsakCLda0tJ0uJ/alOgVZJjhydez44hIdOr
-FlpYaqEF4/bNahHSCHUcoVGJyBCRZUmWLIcTJzLCYlLNXmC14E0Q+n6np6DLBbb0
-ImIFQPIpwrzMV2YtZJWL7lZNOoGrr8PSKodujhuxXoo1vq9n3S42Xtuyj1pxYihj
-pgLt19Lv7ZBnZVpE2mTVINq2RfQJdRnvWhXv6JMAlRBLBdI51K+dx86kLXkGw7+A
-con+7RQfThpO2ms=
-=82Hv
------END PGP SIGNATURE-----
---=-=-=--
+diff --git a/NEWS b/NEWS
+index 73b8492bc..618c3cdcd 100644
+--- a/NEWS
++++ b/NEWS
+@@ -12,6 +12,9 @@ New in 2.06:
+ * BootHole and BootHole2 fixes.
+ * ...and tons of other fixes and cleanups...
+ 
++* New/improved platform support:
++  * New `eficonnect' command on EFI platforms.
++
+ New in 2.04:
+ 
+ * GCC 8 and 9 support.
+@@ -98,7 +101,7 @@ New in 2.02:
+   * Prefer pmtimer for TSC calibration.
+ 
+ * New/improved platform support:
+-  * New `efifwsetup' and `lsefi' commands on EFI platforms.
++  * New `efifwsetup', `lsefi' commands on EFI platforms.
+   * New `cmosdump' and `cmosset' commands on platforms with CMOS support.
+   * New command `pcidump' for PCI platforms.
+   * Improve opcode parsing in ACPI halt implementation.
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 5212dfab1..304764148 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -819,6 +819,12 @@ module = {
+   enable = efi;
+ };
+ 
++module = {
++  name = eficonnect;
++  efi = commands/efi/eficonnect.c;
++  enable = efi;
++};
++
+ module = {
+   name = blocklist;
+   common = commands/blocklist.c;
+diff --git a/grub-core/commands/efi/eficonnect.c b/grub-core/commands/efi/eficonnect.c
+new file mode 100644
+index 000000000..360b5b412
+--- /dev/null
++++ b/grub-core/commands/efi/eficonnect.c
+@@ -0,0 +1,211 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++#include <grub/types.h>
++#include <grub/mm.h>
++#include <grub/misc.h>
++#include <grub/efi/api.h>
++#include <grub/efi/pci.h>
++#include <grub/efi/efi.h>
++#include <grub/command.h>
++#include <grub/err.h>
++#include <grub/i18n.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++struct grub_efi_already_handled
++{
++  struct grub_efi_already_handled *next;
++  struct grub_efi_already_handled **prev;
++  grub_efi_handle_t handle;
++};
++
++static struct grub_efi_already_handled *already_handled;
++
++static struct grub_efi_already_handled *
++is_in_list (grub_efi_handle_t handle)
++{
++  struct grub_efi_already_handled *e;
++
++  FOR_LIST_ELEMENTS (e, already_handled)
++    if (e->handle == handle)
++      return e;
++
++  return NULL;
++}
++
++static void
++free_handle_list (void)
++{
++  struct grub_efi_already_handled *e;
++  while ((e = already_handled) != NULL)
++    {
++      already_handled = already_handled->next;
++      grub_free (e);
++    }
++}
++
++typedef enum searched_item_flag
++{
++  SEARCHED_ITEM_FLAG_LOOP = 1,
++  SEARCHED_ITEM_FLAG_RECURSIVE = 2
++} searched_item_flags;
++
++typedef struct searched_item
++{
++  grub_efi_guid_t guid;
++  const char *name;
++  searched_item_flags flags;
++} searched_items;
++
++static grub_err_t
++grub_cmd_eficonnect (grub_command_t cmd __attribute__ ((unused)),
++		     int argc, char **args)
++{
++  unsigned s;
++  searched_items pciroot_items[] =
++    {
++      { GRUB_EFI_PCI_ROOT_IO_GUID, "PCI root", SEARCHED_ITEM_FLAG_RECURSIVE }
++    };
++  searched_items scsi_items[] =
++    {
++      { GRUB_EFI_PCI_ROOT_IO_GUID, "PCI root", 0 },
++      { GRUB_EFI_PCI_IO_GUID, "PCI", SEARCHED_ITEM_FLAG_LOOP },
++      { GRUB_EFI_SCSI_IO_PROTOCOL_GUID, "SCSI I/O", SEARCHED_ITEM_FLAG_RECURSIVE }
++    };
++  searched_items *items = NULL;
++  unsigned nitems = 0;
++  grub_err_t grub_err = GRUB_ERR_NONE;
++  unsigned total_connected = 0;
++
++  if (argc != 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
++
++  if (grub_strcmp(args[0], "pciroot") == 0)
++    {
++      items = pciroot_items;
++      nitems = ARRAY_SIZE (pciroot_items);
++    }
++  else if (grub_strcmp(args[0], "scsi") == 0)
++    {
++      items = scsi_items;
++      nitems = ARRAY_SIZE (scsi_items);
++    }
++  else if (grub_strcmp(args[0], N_("all")) == 0)
++    {
++      items = NULL;
++      nitems = 1;
++    }
++  else
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		       N_("unexpected argument `%s'"), args[0]);
++
++  for (s = 0; s < nitems; s++)
++    {
++      grub_efi_handle_t *handles;
++      grub_efi_uintn_t num_handles;
++      unsigned i, connected = 0, loop = 0;
++
++loop:
++      loop++;
++      if (items != NULL)
++	{
++	  grub_dprintf ("efi", "step '%s' loop %d:\n", items[s].name, loop);
++	  handles = grub_efi_locate_handle (GRUB_EFI_BY_PROTOCOL,
++					    &items[s].guid, 0, &num_handles);
++	}
++      else
++	handles = grub_efi_locate_handle (GRUB_EFI_ALL_HANDLES,
++					  NULL, NULL, &num_handles);
++
++      if (!handles)
++	continue;
++
++      for (i = 0; i < num_handles; i++)
++	{
++	  grub_efi_handle_t handle = handles[i];
++	  grub_efi_status_t status;
++	  unsigned j;
++
++	  /* Skip already handled handles  */
++	  if (is_in_list (handle) != NULL)
++	    {
++	      grub_dprintf ("efi", "  handle %p: already processed\n",
++				   handle);
++	      continue;
++	    }
++
++	  status = grub_efi_connect_controller(handle, NULL, NULL,
++			!items || items[s].flags & SEARCHED_ITEM_FLAG_RECURSIVE ? 1 : 0);
++	  if (status == GRUB_EFI_SUCCESS)
++	    {
++	      connected++;
++	      total_connected++;
++	      grub_dprintf ("efi", "  handle %p: connected\n", handle);
++	    }
++	  else
++	    grub_dprintf ("efi", "  handle %p: failed to connect (%d)\n",
++				 handle, (grub_efi_int8_t) status);
++
++	  struct grub_efi_already_handled *item = grub_malloc(sizeof (*item));
++	  if (!item)
++	    break; /* fatal  */
++	  grub_list_push (GRUB_AS_LIST_P (&already_handled), GRUB_AS_LIST (item));
++	  item->handle = handle;
++	}
++
++      grub_free (handles);
++      if (grub_err != GRUB_ERR_NONE)
++	break; /* fatal  */
++
++      if (items && items[s].flags & SEARCHED_ITEM_FLAG_LOOP && connected)
++	{
++	  connected = 0;
++	  goto loop;
++	}
++
++      free_handle_list ();
++    }
++
++  free_handle_list ();
++
++  if (total_connected)
++    grub_efidisk_reenumerate_disks ();
++
++  return grub_err;
++}
++
++static grub_command_t cmd;
++
++GRUB_MOD_INIT(eficonnect)
++{
++  cmd = grub_register_command ("eficonnect", grub_cmd_eficonnect,
++			       /* TRANSLATORS: only translate 'all' keyword */
++			       N_("pciroot|scsi|all"),
++			       N_("Connect EFI handles."
++				  " If 'pciroot' is specified, connect PCI"
++				  " root EFI handles recursively."
++				  " If 'scsi' is specified, connect SCSI"
++				  " I/O EFI handles recursively."
++				  " If 'all' is specified, connect all"
++				  " EFI handles recursively."));
++}
++
++GRUB_MOD_FINI(eficonnect)
++{
++  grub_unregister_command (cmd);
++}
+diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/efi/lsefi.c
+index 241be79f9..887c0ddd0 100644
+--- a/grub-core/commands/efi/lsefi.c
++++ b/grub-core/commands/efi/lsefi.c
+@@ -19,6 +19,7 @@
+ #include <grub/mm.h>
+ #include <grub/misc.h>
+ #include <grub/efi/api.h>
++#include <grub/efi/disk.h>
+ #include <grub/efi/edid.h>
+ #include <grub/efi/pci.h>
+ #include <grub/efi/efi.h>
+diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+index d7540040e..4f17748e9 100644
+--- a/grub-core/disk/efi/efidisk.c
++++ b/grub-core/disk/efi/efidisk.c
+@@ -396,6 +396,19 @@ enumerate_disks (void)
+   free_devices (devices);
+ }
+ 
++void
++grub_efidisk_reenumerate_disks (void)
++{
++  free_devices (fd_devices);
++  free_devices (hd_devices);
++  free_devices (cd_devices);
++  fd_devices = 0;
++  hd_devices = 0;
++  cd_devices = 0;
++
++  enumerate_disks ();
++}
++
+ static int
+ grub_efidisk_iterate (grub_disk_dev_iterate_hook_t hook, void *hook_data,
+ 		      grub_disk_pull_t pull)
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index e8a976a22..e8b5de07c 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -95,6 +95,19 @@ grub_efi_locate_handle (grub_efi_locate_search_type_t search_type,
+   return buffer;
+ }
+ 
++grub_efi_status_t
++grub_efi_connect_controller (grub_efi_handle_t controller_handle,
++			     grub_efi_handle_t *driver_image_handle,
++			     grub_efi_device_path_protocol_t *remaining_device_path,
++			     grub_efi_boolean_t recursive)
++{
++  grub_efi_boot_services_t *b;
++
++  b = grub_efi_system_table->boot_services;
++  return efi_call_4 (b->connect_controller, controller_handle,
++		     driver_image_handle, remaining_device_path, recursive);
++}
++
+ void *
+ grub_efi_open_protocol (grub_efi_handle_t handle,
+ 			grub_efi_guid_t *protocol,
+diff --git a/include/grub/efi/disk.h b/include/grub/efi/disk.h
+index 254475c84..6845c2f1f 100644
+--- a/include/grub/efi/disk.h
++++ b/include/grub/efi/disk.h
+@@ -27,6 +27,8 @@ grub_efi_handle_t
+ EXPORT_FUNC(grub_efidisk_get_device_handle) (grub_disk_t disk);
+ char *EXPORT_FUNC(grub_efidisk_get_device_name) (grub_efi_handle_t *handle);
+ 
++void EXPORT_FUNC(grub_efidisk_reenumerate_disks) (void);
++
+ void grub_efidisk_init (void);
+ void grub_efidisk_fini (void);
+ 
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index eb2dfdfce..db2b37166 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -32,6 +32,11 @@ EXPORT_FUNC(grub_efi_locate_handle) (grub_efi_locate_search_type_t search_type,
+ 				     grub_efi_guid_t *protocol,
+ 				     void *search_key,
+ 				     grub_efi_uintn_t *num_handles);
++grub_efi_status_t
++EXPORT_FUNC(grub_efi_connect_controller) (grub_efi_handle_t controller_handle,
++					  grub_efi_handle_t *driver_image_handle,
++					  grub_efi_device_path_protocol_t *remaining_device_path,
++					  grub_efi_boolean_t recursive);
+ void *EXPORT_FUNC(grub_efi_open_protocol) (grub_efi_handle_t handle,
+ 					   grub_efi_guid_t *protocol,
+ 					   grub_efi_uint32_t attributes);
+-- 
+2.37.2
 
 
