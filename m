@@ -1,71 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oU41Z-0006Lr-L4
-	for mharc-grub-devel@gnu.org; Fri, 02 Sep 2022 06:35:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33494)
+	id 1oU4ED-0006cF-9V
+	for mharc-grub-devel@gnu.org; Fri, 02 Sep 2022 06:48:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56466)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1oU41W-0006JS-9T
- for grub-devel@gnu.org; Fri, 02 Sep 2022 06:35:44 -0400
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122]:54888)
+ id 1oU4Dj-0006Zq-Mk
+ for grub-devel@gnu.org; Fri, 02 Sep 2022 06:48:24 -0400
+Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122]:55314)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1oU41Q-0000Po-JC
- for grub-devel@gnu.org; Fri, 02 Sep 2022 06:35:42 -0400
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71])
+ id 1oU4Df-00072f-13
+ for grub-devel@gnu.org; Fri, 02 Sep 2022 06:48:17 -0400
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 391A93F466
- for <grub-devel@gnu.org>; Fri,  2 Sep 2022 10:35:34 +0000 (UTC)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 9A5FC3F482
+ for <grub-devel@gnu.org>; Fri,  2 Sep 2022 10:48:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1662114934;
- bh=Cn4DhIMQjeLfr7JdDPgiRTbhxG/rFMBauRKouaYawnY=;
+ s=20210705; t=1662115692;
+ bh=wXRBABW57CjLu68WIdhfXeKB9+M+9+QbTPZNMlZC0+M=;
  h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
  In-Reply-To:Content-Type;
- b=HhWG+visMJwyeXPC+691JvsH+gkJlFGMwr7gYml8MBLMm4nBvXaeuwIAGwo6TlwfN
- VIarcNl5cFERSwjsL515N5juQ2Lf7Gp8lYh7+3muyt6tuZg2EDDTuj1QgSQUqhV0Ti
- YNElNxi+3xpu7zPLZ4xlMXgvkTwj7cDDOqk6qiA9TAEdWGWQ5yVmPpxnXjkk9Mp7/I
- 2j4sC+hSjASlrzakcV09rNHFBVKY2LDkPwk48FlhRT19Ay9Ww/Qnr0PYYO5ATzYF7y
- la9fOxsahoZRBW67ySDlrY/EeWJQ67jz0A4W161giZrfEauILDK7a8HzVtZidL0gNY
- sz96/uZe0LQow==
-Received: by mail-wm1-f71.google.com with SMTP id
- n7-20020a1c2707000000b003a638356355so1001745wmn.2
- for <grub-devel@gnu.org>; Fri, 02 Sep 2022 03:35:34 -0700 (PDT)
+ b=MWDA7jAjWBxOkixhmy9tQYzYrRiI7/kcr/h13DRPtTZCSojeJruFUeRSECuSWZPVp
+ cZzBe/8FuUByL+5wxphAp3BXsh5j4OixPrnmOMavEuwKNODz70neQdAY1jWeGrYI4a
+ 6DmUOVDu+bqhTOKVP2syEeA/+4ryLQ6j9PSvNBl/9rc7JcE9OT7+js3VnhIDK7eZ3i
+ vonQhKpdi/P13koQBX7mj8o8z6YGDVoy/yRUUjUJOZy8ocjFDgOWe6TNSXqVC8PHPs
+ gXMuvrlbz2VLh/GgHUU6aD5Oct23ghw4IJUcNVfclVxLndsp0BBcYXLy7T84aoVIm0
+ R+qygVgozIRuQ==
+Received: by mail-wm1-f72.google.com with SMTP id
+ v67-20020a1cac46000000b003a615c4893dso1012780wme.3
+ for <grub-devel@gnu.org>; Fri, 02 Sep 2022 03:48:12 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:in-reply-to:from:references:cc:to
  :content-language:subject:user-agent:mime-version:date:message-id
  :x-gm-message-state:from:to:cc:subject:date;
- bh=Cn4DhIMQjeLfr7JdDPgiRTbhxG/rFMBauRKouaYawnY=;
- b=qgvV89AJwZOtUS0BguhgQ/7Pu4qZ6nKo/YUO6tANZtfJQzoIVh1c5NXMmbX+PlBE2f
- jX1WLSDC2EkWILcMwCadYznmbclSk2Mgq1GYY10RRurkjWkhESxf20zoJXoThgc+tx9S
- D7mbd0WsagXqk24TzQrubDJ/7FRHexjZbou45bMwiWc+w10qTR+2z6ke61/0pq/CSvxx
- tm8YC+6FcyumEVLVa5T0PONRnGhV11o2pv4ip3B4lP9TGSHlDv1nMxJX5GQoc5ooAuCX
- /KHQ4oJVChpTri9uPtKwaK1+i9cuFv30zgyESCdVrc61ROFHQiDkVqx+EcQ9t73Zwxt9
- Ny+w==
-X-Gm-Message-State: ACgBeo3DxBEDp6WgcCRcfvX2meHUr5O58ToeLHkjSmdbQs5e8cUF+8cq
- FJhGla0p0xgtGqsNE50rxiLMFk+S6KoO9c1yflTAElDnp/dTJdXE9aDtmnQtA9FmzxuYZhVFZNd
- JWl06LDq6h6A2xSsBop0409LogMWA
-X-Received: by 2002:a5d:534f:0:b0:226:eb0a:d2c5 with SMTP id
- t15-20020a5d534f000000b00226eb0ad2c5mr7201581wrv.302.1662114933880; 
- Fri, 02 Sep 2022 03:35:33 -0700 (PDT)
-X-Google-Smtp-Source: AA6agR5RRESQkPHw3GmScpngEw9UbNfd7c5vqVZqiRjBML8T1D8Dn5W+SHaeNHa70NifBW+7PWX40A==
-X-Received: by 2002:a5d:534f:0:b0:226:eb0a:d2c5 with SMTP id
- t15-20020a5d534f000000b00226eb0ad2c5mr7201565wrv.302.1662114933575; 
- Fri, 02 Sep 2022 03:35:33 -0700 (PDT)
+ bh=wXRBABW57CjLu68WIdhfXeKB9+M+9+QbTPZNMlZC0+M=;
+ b=1435L9twk0PLW3U14aA22iKIJsTgP4TPBidDFOawYCp99fkdS0kcOkebYQ1CfSRpFl
+ 1d6bAg6jXhg9OiA9wtUMijF0gOK/mSEMIUhbK/UyLJC0rWbi8z74vBhzXmyKJHK42yjF
+ /xglr6Wlx4oWKVuw/mOyDB73TUWK9sZS9K8WFGYHzxYokJMryw7vZuw9HIc7i3OM0ZBU
+ C4bqUevcXWC9/U7Hlth6nHazCqNOhS4kq0cF3BSi4/3wEhZCZyaET3R+xZAafg9Y65Ns
+ zAi8pIL1w+x6DlVuy++uxwpSVcGtJ5K7fN55ahrhMvWyNA7MU6Z630FrD1LBb8w/tJ9d
+ xHng==
+X-Gm-Message-State: ACgBeo23Q5Fcqp0hK0FZiqmz2nCxb8PN4B8Ca2wmiJHz50m9Ijc4Y/ZQ
+ DPP09MTs4C8dfzwhTw84FtSNoQ1BMh1xEIAMu2G4vsRlODy3+83LizAu9tsOTZ4JJ5A9XeWtQkU
+ FyOGefujCJ5gGdQC5hqk6D36tpmyl
+X-Received: by 2002:a05:6000:381:b0:221:7507:bb24 with SMTP id
+ u1-20020a056000038100b002217507bb24mr17828991wrf.373.1662115692297; 
+ Fri, 02 Sep 2022 03:48:12 -0700 (PDT)
+X-Google-Smtp-Source: AA6agR4OW4r1DpxiWWxPgjq8H0saFvua92aHix5eXj9V6daOA+UASoxopnDyvjgi62Uuu8QLu0vFJw==
+X-Received: by 2002:a05:6000:381:b0:221:7507:bb24 with SMTP id
+ u1-20020a056000038100b002217507bb24mr17828976wrf.373.1662115692076; 
+ Fri, 02 Sep 2022 03:48:12 -0700 (PDT)
 Received: from [192.168.123.67] (ip-084-118-157-002.um23.pools.vodafone-ip.de.
  [84.118.157.2]) by smtp.gmail.com with ESMTPSA id
- ba10-20020a0560001c0a00b00226fa6cf1d3sm1172636wrb.7.2022.09.02.03.35.32
+ u2-20020a5d5142000000b00225232154d7sm1198479wrt.110.2022.09.02.03.48.11
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 02 Sep 2022 03:35:32 -0700 (PDT)
-Message-ID: <3a2a2bb3-8cf1-5548-ab95-bbdd74e4fc26@canonical.com>
-Date: Fri, 2 Sep 2022 12:35:31 +0200
+ Fri, 02 Sep 2022 03:48:11 -0700 (PDT)
+Message-ID: <2be597b2-3df5-4957-2fe0-7c256efb5c77@canonical.com>
+Date: Fri, 2 Sep 2022 12:48:10 +0200
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.2.1
-Subject: Re: [PATCH v3 6/8] efi/efinet: Don't close connections at fini_hw()
- time
+Subject: Re: [PATCH v3 7/8] efi: implement LoadFile2 initrd loading protocol
+ for Linux
 Content-Language: en-US
 To: Ard Biesheuvel <ardb@kernel.org>
 Cc: Daniel Kiper <daniel.kiper@oracle.com>,
@@ -75,9 +75,9 @@ Cc: Daniel Kiper <daniel.kiper@oracle.com>,
  dann frazier <dann.frazier@canonical.com>,
  Julian Andres Klode <julian.klode@canonical.com>, grub-devel@gnu.org
 References: <20220818145135.2208251-1-ardb@kernel.org>
- <20220818145135.2208251-7-ardb@kernel.org>
+ <20220818145135.2208251-8-ardb@kernel.org>
 From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-In-Reply-To: <20220818145135.2208251-7-ardb@kernel.org>
+In-Reply-To: <20220818145135.2208251-8-ardb@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=185.125.188.122;
@@ -102,34 +102,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Sep 2022 10:35:44 -0000
+X-List-Received-Date: Fri, 02 Sep 2022 10:48:39 -0000
 
 On 8/18/22 16:51, Ard Biesheuvel wrote:
-> When GRUB runs on top of EFI firmware, it only has access to block and
-> network device abstractions exposed by the firmware, and it is up to the
-> firmware to quiesce the underlying hardware when handing over to the OS.
-
-I guess you refer to ExitBootServices() here.
-
+> Recent Linux kernels will invoke the LoadFile2 protocol installed on
+> a well-known vendor media path to load the initrd if it is exposed by
+> the firmware. Using this method is preferred for two reasons:
+> - the Linux kernel is in charge of allocating the memory, and so it can
+>    implement any placement policy it wants (given that these tend to
+>    change between kernel versions),
+> - it is no longer necessary to modify the device tree provided by the
+>    firmware.
 > 
-> This is especially important for network devices, to prevent incoming
-> packets from being DMA'd straight into memory after the OS has taken
-> over but before it has managed to reconfigure the network hardware.
-
-This is even more true considering that an EFI binary started by GRUB 
-may return to GRUB and the user expects that all commands in the console 
-are still usable.
-
-> 
-> GRUB handles this by means of the grub_net_fini_hw() preboot hook, which
-> is executed before calling into the booted image. This means that all
-> network devices disappear or become inoperable before the EFI stub
-> executes on EFI targeted builds. This is problematic as it prevents the
-> EFI stub from calling back into GRUB provided protocols such as
-> LoadFile2 for the initrd, which we will provide in a subsequent patch.
-> 
-> So add a flag that indicates to the network core that EFI network
-> devices should not be closed when grub_net_fini_hw() is called.
+> So let's install this protocol when handling the 'initrd' command if
+> such a recent kernel was detected (based on the PE/COFF image version),
+> and defer loading the initrd contents until the point where the kernel
+> invokes the LoadFile2 protocol.
 > 
 > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 
