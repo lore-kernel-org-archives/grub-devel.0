@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oU38x-0007CX-0O
-	for mharc-grub-devel@gnu.org; Fri, 02 Sep 2022 05:39:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50282)
+	id 1oU392-0007Fj-DX
+	for mharc-grub-devel@gnu.org; Fri, 02 Sep 2022 05:39:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37792)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1oU38p-0007AZ-Np
- for grub-devel@gnu.org; Fri, 02 Sep 2022 05:39:12 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:58726 helo=loongson.cn)
+ id 1oU38w-0007CW-Ju
+ for grub-devel@gnu.org; Fri, 02 Sep 2022 05:39:20 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:58760 helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1oU38n-0005ZM-2x
- for grub-devel@gnu.org; Fri, 02 Sep 2022 05:39:11 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oU38u-0005aT-EB
+ for grub-devel@gnu.org; Fri, 02 Sep 2022 05:39:18 -0400
 Received: from localhost.localdomain (unknown [192.168.200.1])
  by localhost.localdomain (Coremail) with SMTP id
- AQAAf8CxrmsgzxFjV7kPAA--.54002S11; 
- Fri, 02 Sep 2022 17:39:05 +0800 (CST)
+ AQAAf8CxrmsgzxFjV7kPAA--.54002S13; 
+ Fri, 02 Sep 2022 17:39:13 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
  Xiaotian Wu <wuxiaotian@loongson.cn>
-Subject: [PATCH v11 09/11] LoongArch: Support new relocation types in v2.00 ABI
-Date: Fri,  2 Sep 2022 17:38:25 +0800
-Message-Id: <20220902093826.12144-10-wuxiaotian@loongson.cn>
+Subject: [PATCH v11 11/11] tests: add support for LoongArch
+Date: Fri,  2 Sep 2022 17:38:27 +0800
+Message-Id: <20220902093826.12144-12-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20220902093826.12144-1-wuxiaotian@loongson.cn>
 References: <20220902093826.12144-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8CxrmsgzxFjV7kPAA--.54002S11
-X-Coremail-Antispam: 1UD129KBjvJXoWfJFyfXF13tF18Zw48CFyDZFb_yoWkGFykpr
- sFvry3Kr4kAFy7Gws2yFyrZa15Zws7urW7ta4aqws5Cr4Iqry8GFWUAryIyayUuw4jyFy0
- vw17ur48ua1kXw7anT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: AQAAf8CxrmsgzxFjV7kPAA--.54002S13
+X-Coremail-Antispam: 1UD129KBjvJXoWxWF4fKFy5Gryxuw4rXF1kXwb_yoWrtF4rpa
+ y7Xa4FyF4xGr17W3W8Wa47Jr48Aw4xZryfCryagw4rCan5C34qqF1ay3Z5AF15XasxW3WS
+ vr18Kr9Yqanxuw7anT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQARCGMQoNobEgAAsY
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQARCGMQoNobGAAAsS
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -51,332 +51,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Sep 2022 09:39:12 -0000
+X-List-Received-Date: Fri, 02 Sep 2022 09:39:20 -0000
 
-Link: https://github.com/loongson/LoongArch-Documentation/pull/57
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 ---
- configure.ac                           | 17 ++++----
- grub-core/kern/loongarch64/dl.c        | 54 +++++++++++++++++++++--
- grub-core/kern/loongarch64/dl_helper.c | 59 ++++++++++++++++++++++++++
- include/grub/elf.h                     |  7 +++
- include/grub/loongarch64/reloc.h       |  6 +++
- util/grub-mkimagexx.c                  | 49 ++++++++++++++++++++-
- util/grub-module-verifier.c            |  7 +++
- 7 files changed, 187 insertions(+), 12 deletions(-)
+ tests/ahci_test.in       |  2 +-
+ tests/ehci_test.in       |  2 +-
+ tests/ohci_test.in       |  2 +-
+ tests/pata_test.in       |  2 +-
+ tests/uhci_test.in       |  2 +-
+ tests/util/grub-shell.in | 14 ++++++++++++++
+ 6 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/configure.ac b/configure.ac
-index 71f65a70d..e7c0b3f88 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -859,17 +859,18 @@ if ( test "x$target_cpu" = xi386 || test "x$target_cpu" = xx86_64 ); then
- fi
+diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+index 6d2e61d4e..70646a24e 100644
+--- a/tests/ahci_test.in
++++ b/tests/ahci_test.in
+@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     mips*-arc | mips*-qemu_mips)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+ esac
  
- if test "x$target_cpu" = xloongarch64; then
--  AC_CACHE_CHECK([whether -Wa,-mla-global-with-abs works], [grub_cv_cc_mla_global_with_abs], [
--    CFLAGS="$TARGET_CFLAGS -Wa,-mla-global-with-abs -Werror"
-+  AC_CACHE_CHECK([whether _mno_explicit_relocs works], [grub_cv_cc_mno_explicit_relocs], [
-+    CFLAGS="$TARGET_CFLAGS -mno-explicit-relocs -Werror"
-     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
--	[grub_cv_cc_mla_global_with_abs=yes],
--	[grub_cv_cc_mla_global_with_abs=no])
-+	[grub_cv_cc_mno_explicit_relocs=yes],
-+	[grub_cv_cc_mno_explicit_relocs=no])
-   ])
--
--  if test "x$grub_cv_cc_mla_global_with_abs" = xyes; then
--    TARGET_CFLAGS="$TARGET_CFLAGS -Wa,-mla-global-with-abs"
--    TARGET_CCASFLAGS="$TARGET_CCASFLAGS -Wa,-mla-global-with-abs"
-+  if test "x$grub_cv_cc_mno_explicit_relocs" = xyes; then
-+    TARGET_CFLAGS="$TARGET_CFLAGS -mno-explicit-relocs -fno-plt"
-+    TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mno-explicit-relocs -fno-plt"
-   fi
-+  TARGET_CFLAGS="$TARGET_CFLAGS -Wa,-mla-global-with-abs"
-+  TARGET_CCASFLAGS="$TARGET_CCASFLAGS -Wa,-mla-global-with-abs"
- fi
+diff --git a/tests/ehci_test.in b/tests/ehci_test.in
+index df671b4b6..bf823a5de 100644
+--- a/tests/ehci_test.in
++++ b/tests/ehci_test.in
+@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     mips*-arc | mips*-qemu_mips)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+ esac
  
- # GRUB doesn't use float or doubles at all. Yet some toolchains may decide
-diff --git a/grub-core/kern/loongarch64/dl.c b/grub-core/kern/loongarch64/dl.c
-index 3a6aa91cd..47196a219 100644
---- a/grub-core/kern/loongarch64/dl.c
-+++ b/grub-core/kern/loongarch64/dl.c
-@@ -58,7 +58,7 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
-        rel = (Elf_Rel *) ((char *) rel + s->sh_entsize))
-     {
-       Elf_Sym *sym;
--      grub_uint64_t *place;
-+      void *place;
-       grub_uint64_t sym_addr;
+diff --git a/tests/ohci_test.in b/tests/ohci_test.in
+index 741ad881f..a40d3bc0a 100644
+--- a/tests/ohci_test.in
++++ b/tests/ohci_test.in
+@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     mips*-arc | mips*-qemu_mips)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+ esac
  
-       if (rel->r_offset >= seg->size)
-@@ -72,12 +72,19 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
-       if (s->sh_type == SHT_RELA)
- 	sym_addr += ((Elf_Rela *) rel)->r_addend;
+diff --git a/tests/pata_test.in b/tests/pata_test.in
+index 31144a8fd..4d0e7d573 100644
+--- a/tests/pata_test.in
++++ b/tests/pata_test.in
+@@ -33,7 +33,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     i386-efi)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+     i386-ieee1275)
+ 	disk=hdb
+diff --git a/tests/uhci_test.in b/tests/uhci_test.in
+index 5aa5eb726..de199a281 100644
+--- a/tests/uhci_test.in
++++ b/tests/uhci_test.in
+@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+     mips*-arc | mips*-qemu_mips)
+ 	exit 77;;
+     # FIXME: No native drivers are available for those
+-    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
++    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+ 	exit 77;;
+ esac
  
--      place = (grub_uint64_t *) ((grub_addr_t)seg->addr + rel->r_offset);
-+      place = (void *) ((grub_addr_t)seg->addr + rel->r_offset);
- 
-       switch (ELF_R_TYPE (rel->r_info))
- 	{
- 	case R_LARCH_64:
--	  *place = sym_addr;
-+	  {
-+	    grub_uint64_t *abs_place = place;
-+
-+	    grub_dprintf ("dl", "reloc_abs64 %p => 0x%016llx, %p\n",
-+			  place, (unsigned long long) sym_addr, abs_place);
-+
-+	    *abs_place += (grub_uint64_t) sym_addr;
-+	  }
- 	  break;
- 	case R_LARCH_MARK_LA:
- 	  break;
-@@ -85,6 +92,47 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 	case R_LARCH_SOP_PUSH_PLT_PCREL:
- 	  grub_loongarch64_sop_push (&stack, sym_addr - (grub_uint64_t)place);
- 	  break;
-+	case R_LARCH_B26:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+
-+	    grub_loongarch64_b26 (abs_place, off);
-+	  }
-+	  break;
-+	case R_LARCH_ABS_HI20:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_loongarch64_xxx_hi20 (abs_place, sym_addr);
-+	  }
-+	  break;
-+	case R_LARCH_ABS64_LO20:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_loongarch64_xxx64_lo20 (abs_place, sym_addr);
-+	  }
-+	  break;
-+	case R_LARCH_ABS64_HI12:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_loongarch64_xxx64_hi12 (abs_place, sym_addr);
-+	  }
-+	  break;
-+	case R_LARCH_PCALA_HI20:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_int32_t off = (((sym_addr + 0x800) & ~0xfffULL) - ((grub_addr_t)place & ~0xfffULL));
-+
-+	    grub_loongarch64_xxx_hi20 (abs_place, off);
-+	  }
-+	  break;
-+	case R_LARCH_ABS_LO12:
-+	case R_LARCH_PCALA_LO12:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_loongarch64_xxx_lo12 (abs_place, sym_addr);
-+	  }
-+	  break;
- 	GRUB_LOONGARCH64_RELOCATION (&stack, place, sym_addr)
- 	default:
- 	  {
-diff --git a/grub-core/kern/loongarch64/dl_helper.c b/grub-core/kern/loongarch64/dl_helper.c
-index 627d1fff2..c15cd739f 100644
---- a/grub-core/kern/loongarch64/dl_helper.c
-+++ b/grub-core/kern/loongarch64/dl_helper.c
-@@ -200,3 +200,62 @@ grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
-   *place =(*place) | (((a >> 2) & 0xffff) << 10);
-   *place =(*place) | ((a >> 18) & 0x3ff);
- }
-+
-+void grub_loongarch64_b26 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  grub_uint32_t val;
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc000000);
-+
-+  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%llx\n",
-+		place, offset > 0 ? '+' : '-',
-+		offset < 0 ? (long long) -(unsigned long long) offset : offset);
-+
-+  val = ((offset >> 18) & 0x3ff) | (((offset >> 2) & 0xffff) << 10);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-+
-+void grub_loongarch64_xxx_hi20 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfe00001f);
-+  grub_uint32_t val;
-+
-+  offset >>= 12;
-+  val = ((offset & 0xfffff) << 5);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-+
-+void grub_loongarch64_xxx_lo12 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xffc003ff);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (offset << 10) & ~insmask;
-+}
-+
-+void grub_loongarch64_xxx64_hi12 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xffc003ff);
-+  grub_uint32_t val;
-+
-+  offset >>= 52;
-+  val = ((offset & 0xfff) << 10);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-+
-+void grub_loongarch64_xxx64_lo20 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfe00001f);
-+  grub_uint32_t val;
-+
-+  offset >>= 32;
-+  val = ((offset & 0xfffff) << 5);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-diff --git a/include/grub/elf.h b/include/grub/elf.h
-index beef94512..b2fda0d35 100644
---- a/include/grub/elf.h
-+++ b/include/grub/elf.h
-@@ -2558,6 +2558,13 @@ typedef Elf32_Addr Elf32_Conflict;
- #define R_LARCH_SOP_POP_32_S_5_20	      43
- #define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
- #define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
-+#define R_LARCH_B26			      66
-+#define R_LARCH_ABS_HI20		      67
-+#define R_LARCH_ABS_LO12		      68
-+#define R_LARCH_ABS64_LO20		      69
-+#define R_LARCH_ABS64_HI12		      70
-+#define R_LARCH_PCALA_HI20		      71
-+#define R_LARCH_PCALA_LO12		      72
- 
- extern grub_err_t grub_elf32_get_shnum (Elf32_Ehdr *e, Elf32_Shnum *shnum);
- extern grub_err_t grub_elf32_get_shstrndx (Elf32_Ehdr *e, Elf32_Word *shstrndx);
-diff --git a/include/grub/loongarch64/reloc.h b/include/grub/loongarch64/reloc.h
-index 0b7d66ddc..2106ba22c 100644
---- a/include/grub/loongarch64/reloc.h
-+++ b/include/grub/loongarch64/reloc.h
-@@ -57,6 +57,12 @@ void grub_loongarch64_sop_32_s_0_5_10_16_s2  (grub_loongarch64_stack_t stack,
- void grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
- 					      grub_uint64_t *place);
- 
-+void grub_loongarch64_b26	  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_xxx_hi20	  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_xxx_lo12	  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_xxx64_hi12  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_xxx64_lo20  (grub_uint32_t *place, grub_int64_t offset);
-+
- #define GRUB_LOONGARCH64_RELOCATION(STACK, PLACE, OFFSET)	\
-   case R_LARCH_SOP_PUSH_ABSOLUTE:				\
-     grub_loongarch64_sop_push (STACK, OFFSET);			\
-diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index 358b9ab47..baf3a472d 100644
---- a/util/grub-mkimagexx.c
-+++ b/util/grub-mkimagexx.c
-@@ -1128,11 +1128,20 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 	       }
- 	     case EM_LOONGARCH:
- 	       {
-+		 grub_int64_t pc;
-+
-+		 grub_uint32_t *t32 = (grub_uint32_t *) target;
- 		 sym_addr += addend;
-+
-+		 pc = offset + target_section_addr + image_target->vaddr_offset;
-+
- 		 switch (ELF_R_TYPE (info))
- 		   {
- 		   case R_LARCH_64:
--		     *target = grub_host_to_target64 (grub_target_to_host64 (*target) + sym_addr);
-+		     {
-+		       grub_uint64_t *t64 = (grub_uint64_t *) target;
-+		       *t64 = grub_host_to_target64 (grub_target_to_host64 (*t64) + sym_addr);
-+		     }
- 		     break;
- 		   case R_LARCH_MARK_LA:
- 		     break;
-@@ -1143,6 +1152,37 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 						  +offset
- 						  +image_target->vaddr_offset));
- 		     break;
-+		   case R_LARCH_B26:
-+		     {
-+		       grub_int64_t off;
-+
-+		       off = sym_addr - target_section_addr - offset - image_target->vaddr_offset;
-+
-+		       grub_loongarch64_b26 (t32, off);
-+		     }
-+		     break;
-+		   case R_LARCH_ABS_HI20:
-+		     grub_loongarch64_xxx_hi20 (t32, sym_addr);
-+		     break;
-+		   case R_LARCH_ABS64_LO20:
-+		     grub_loongarch64_xxx64_lo20 (t32, sym_addr);
-+		     break;
-+		   case R_LARCH_ABS64_HI12:
-+		     grub_loongarch64_xxx64_hi12 (t32, sym_addr);
-+		     break;
-+		   case R_LARCH_PCALA_HI20:
-+		     {
-+		       grub_int32_t hi20;
-+
-+		       hi20 = (((sym_addr + 0x800) & ~0xfffULL) - (pc & ~0xfffULL));
-+
-+		       grub_loongarch64_xxx_hi20 (t32, hi20);
-+		     }
-+		     break;
-+		   case R_LARCH_ABS_LO12:
-+		   case R_LARCH_PCALA_LO12:
-+		     grub_loongarch64_xxx_lo12 (t32, sym_addr);
-+		     break;
- 		   GRUB_LOONGARCH64_RELOCATION (&stack, target, sym_addr)
- 		   default:
- 		     grub_util_error (_("relocation 0x%x is not implemented yet"),
-@@ -1736,6 +1776,13 @@ translate_relocation_pe (struct translate_context *ctx,
- 	case R_LARCH_SOP_POP_32_S_5_20:
- 	case R_LARCH_SOP_POP_32_S_0_5_10_16_S2:
- 	case R_LARCH_SOP_POP_32_S_0_10_10_16_S2:
-+	case R_LARCH_B26:
-+	case R_LARCH_ABS_HI20:
-+	case R_LARCH_ABS_LO12:
-+	case R_LARCH_ABS64_LO20:
-+	case R_LARCH_ABS64_HI12:
-+	case R_LARCH_PCALA_HI20:
-+	case R_LARCH_PCALA_LO12:
- 	  grub_util_info ("  %s:  not adding fixup: 0x%08x : 0x%08x",
- 			  __FUNCTION__,
- 			  (unsigned int) addr,
-diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
-index b510461fa..91d9e8f88 100644
---- a/util/grub-module-verifier.c
-+++ b/util/grub-module-verifier.c
-@@ -140,6 +140,13 @@ struct grub_module_verifier_arch archs[] = {
-       R_LARCH_SOP_POP_32_S_5_20,
-       R_LARCH_SOP_POP_32_S_0_5_10_16_S2,
-       R_LARCH_SOP_POP_32_S_0_10_10_16_S2,
-+      R_LARCH_B26,
-+      R_LARCH_ABS_HI20,
-+      R_LARCH_ABS_LO12,
-+      R_LARCH_ABS64_LO20,
-+      R_LARCH_ABS64_HI12,
-+      R_LARCH_PCALA_HI20,
-+      R_LARCH_PCALA_LO12,
-       -1
-     }, (int[]){
-       -1
+diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+index ce431757c..a16d7b7ee 100644
+--- a/tests/util/grub-shell.in
++++ b/tests/util/grub-shell.in
+@@ -205,6 +205,16 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+ 	disk="device virtio-blk-device,drive=hd1 -drive if=none,id=hd1,file="
+ 	serial_port=efi0
+ 	;;
++    loongarch64-efi)
++	qemu=qemu-system-loongarch64
++	boot=hd
++	console=console
++	trim=1
++	qemuopts="-machine virt -cpu la464 -smp 2 -nographic -L ${srcdir} \
++		  -bios edk2-loongarch64-code.fd $qemuopts"
++	disk="device virtio-blk-pci,drive=hd1 -drive if=none,id=hd1,file="
++	serial_port=
++	;;
+     *)
+ 	boot=hd
+ 	qemu=qemu-system-i386
+@@ -408,6 +418,8 @@ fi
+ if [ x$boot = xhd ]; then
+     if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
+ 	device="device virtio-blk-device,drive=hd0 -drive if=none,id=hd0,file="
++    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
++	device="device virtio-blk-pci,drive=grubdisk -drive if=none,id=grubdisk,file="
+     elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = mips-arc ]; then
+ 	device="hdb "
+     else
+@@ -418,6 +430,8 @@ fi
+ if [ x$boot = xcd ]; then
+     if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
+ 	device="device virtio-blk-device,drive=cd0 -drive if=none,id=cd0,media=cdrom,file="
++    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
++	device="device virtio-blk-pci,drive=grubcd -drive if=none,id=grubcd,media=cdrom,file="
+     elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = powerpc-ieee1275 ] && [ x$pseries != xy ] ; then
+ 	device="-drive if=ide,media=cdrom,file="
+     else
 -- 
 2.35.1
 
