@@ -1,31 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oTzwR-0001Lh-Kr
-	for mharc-grub-devel@gnu.org; Fri, 02 Sep 2022 02:14:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42416)
+	id 1oU076-000050-CY
+	for mharc-grub-devel@gnu.org; Fri, 02 Sep 2022 02:25:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33546)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1oTzwP-0001Ha-GQ
- for grub-devel@gnu.org; Fri, 02 Sep 2022 02:14:09 -0400
-Received: from gate.crashing.org ([63.228.1.57]:54384)
+ id 1oU073-0008VZ-Es
+ for grub-devel@gnu.org; Fri, 02 Sep 2022 02:25:09 -0400
+Received: from gate.crashing.org ([63.228.1.57]:35114)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1oTzwJ-0007KS-I1
- for grub-devel@gnu.org; Fri, 02 Sep 2022 02:14:09 -0400
-Received: from u9a582362680a51.ant.amazon.com (localhost.localdomain
- [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2826CpoU022956;
- Fri, 2 Sep 2022 01:13:00 -0500
+ (envelope-from <benh@kernel.crashing.org>) id 1oU071-0004RF-VF
+ for grub-devel@gnu.org; Fri, 02 Sep 2022 02:25:09 -0400
+Received: from [IPv6:::1] (localhost.localdomain [127.0.0.1])
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2826O3Q0023318
+ for <grub-devel@gnu.org>; Fri, 2 Sep 2022 01:24:04 -0500
+Message-ID: <ffa0167cc755a489d046b6578b744c73c0a0ec51.camel@kernel.crashing.org>
+Subject: Re: [PATCH 0/7] Add MMIO serial ports support and SPCR detection
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-To: grub-devel@gnu.org
-Cc: Benjamin Herrenschmidt <benh@amazon.com>
-Subject: [PATCH 5/7] ns8250: Use ACPI SPCR table when available to configure
- serial
-Date: Fri,  2 Sep 2022 16:12:20 +1000
-Message-Id: <20220902061222.1086343-6-benh@kernel.crashing.org>
-X-Mailer: git-send-email 2.34.1
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Fri, 02 Sep 2022 16:23:37 +1000
 In-Reply-To: <20220902061222.1086343-1-benh@kernel.crashing.org>
 References: <20220902061222.1086343-1-benh@kernel.crashing.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.44.1-0ubuntu1 
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=63.228.1.57;
  envelope-from=benh@kernel.crashing.org; helo=gate.crashing.org
 X-Spam_score_int: -18
@@ -45,207 +43,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Sep 2022 06:14:09 -0000
+X-List-Received-Date: Fri, 02 Sep 2022 06:25:09 -0000
 
-From: Benjamin Herrenschmidt <benh@amazon.com>
+On Fri, 2022-09-02 at 16:12 +1000, Benjamin Herrenschmidt wrote:
+> This series improves our legacy serial support to add the ability
+> to use MMIO based serial ports on x86 and to use ACPI's SPCR to
+> automatically configure the default port.
+>=20
+> An MMIO serial port can be specified explicitely using the
+> "mmio," prefix for the --port argument to the 'serial' command,
+> the register access size can also be specified via a suffix,
+> and when 'serial' is used without arguments, it will try to use
+> an ACPI SPCR entry (if any) to add the default port and configure
+> it appropriately (speed, parity etc...)
 
-"serial auto" is now equivalent to just "serial" and will use the
-SPCR to discover the port if present, otherwise defaults to "com0"
-as before.
+I forgot to mention that typically MMIO UARTs are found on AWS EC2
+"metal" instances, whose firmware also conveniently populates SPCR.
 
-This allows to support MMIO ports specified by ACPI which is needed
-on AWS EC2 "metal" instances, and will enable grub to pickup the
-port configuration specified by ACPI in other cases.
+This allows grub serial to work on these.
 
-Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
----
- docs/grub.texi               | 10 ++++-
- grub-core/Makefile.core.def  |  1 +
- grub-core/term/ns8250-spcr.c | 82 ++++++++++++++++++++++++++++++++++++
- grub-core/term/serial.c      | 13 +++++-
- include/grub/serial.h        |  1 +
- 5 files changed, 105 insertions(+), 2 deletions(-)
- create mode 100644 grub-core/term/ns8250-spcr.c
-
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 107f66ebc..d0f2a2fd3 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -2693,6 +2693,10 @@ you want to use COM2, you must specify @samp{--unit=1} instead. This
- command accepts many other options, so please refer to @ref{serial},
- for more details.
- 
-+Without argument or with @samp{--port=auto}, GRUB will attempt to use
-+ACPI when available to auto-detect the default serial port and its
-+configuration.
-+
- The commands @command{terminal_input} (@pxref{terminal_input}) and
- @command{terminal_output} (@pxref{terminal_output}) choose which type of
- terminal you want to use. In the case above, the terminal will be a
-@@ -2711,7 +2715,6 @@ implements few VT100 escape sequences. If you specify this option then
- GRUB provides you with an alternative menu interface, because the normal
- menu requires several fancy features of your terminal.
- 
--
- @node Vendor power-on keys
- @chapter Using GRUB with vendor power-on keys
- 
-@@ -4133,6 +4136,11 @@ be in the range 5-8 and stop bits must be 1 or 2. Default is 8 data
- bits and one stop bit. @var{parity} is one of @samp{no}, @samp{odd},
- @samp{even} and defaults to @samp{no}.
- 
-+In passed no @var{unit} nor @var{port}, or if @var{port} is set to
-+@samp{auto} then GRUB will attempt to use ACPI to automatically detect
-+the system default serial port and its configuration. If this information
-+is not available, it will default to @var{unit} 0.
-+
- The serial port is not used as a communication channel unless the
- @command{terminal_input} or @command{terminal_output} command is used
- (@pxref{terminal_input}, @pxref{terminal_output}).
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 5212dfab1..fd081019d 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2044,6 +2044,7 @@ module = {
-   name = serial;
-   common = term/serial.c;
-   x86 = term/ns8250.c;
-+  x86 = term/ns8250-spcr.c;
-   ieee1275 = term/ieee1275/serial.c;
-   mips_arc = term/arc/serial.c;
-   efi = term/efi/serial.c;
-diff --git a/grub-core/term/ns8250-spcr.c b/grub-core/term/ns8250-spcr.c
-new file mode 100644
-index 000000000..0786aee1b
---- /dev/null
-+++ b/grub-core/term/ns8250-spcr.c
-@@ -0,0 +1,82 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2000,2001,2002,2003,2004,2005,2007,2008,2009,2010  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/serial.h>
-+#include <grub/ns8250.h>
-+#include <grub/types.h>
-+#include <grub/dl.h>
-+#include <grub/acpi.h>
-+
-+char *
-+grub_ns8250_spcr_init (void)
-+{
-+  struct grub_acpi_spcr *spcr;
-+  struct grub_serial_config config;
-+
-+  spcr = grub_acpi_find_table (GRUB_ACPI_SPCR_SIGNATURE);
-+  if (!spcr)
-+    return 0;
-+  if (spcr->hdr.revision < 2)
-+    return 0;
-+  if (spcr->intf_type != GRUB_ACPI_SPCR_INTF_TYPE_16550 &&
-+      spcr->intf_type != GRUB_ACPI_SPCR_INTF_TYPE_16550X)
-+    return 0;
-+  /* For now, we only support byte accesses */
-+  if (spcr->base_addr.access_size != GRUB_ACPI_GENADDR_SIZE_BYTE &&
-+      spcr->base_addr.access_size != GRUB_ACPI_GENADDR_SIZE_LGCY)
-+    return 0;
-+  config.word_len = 8;
-+  config.parity = GRUB_SERIAL_PARITY_NONE;
-+  config.stop_bits = GRUB_SERIAL_STOP_BITS_1;
-+  config.base_clock = 1843200;
-+  if (spcr->flow_control & GRUB_ACPI_SPCR_FC_RTSCTS)
-+    config.rtscts = 1;
-+  else
-+    config.rtscts = 0;
-+  switch (spcr->baud_rate)
-+    {
-+      case GRUB_ACPI_SPCR_BAUD_9600:
-+        config.speed = 9600;
-+        break;
-+      case GRUB_ACPI_SPCR_BAUD_19200:
-+        config.speed = 19200;
-+        break;
-+      case GRUB_ACPI_SPCR_BAUD_57600:
-+        config.speed = 57600;
-+        break;
-+      case GRUB_ACPI_SPCR_BAUD_115200:
-+        config.speed = 115200;
-+        break;
-+      case GRUB_ACPI_SPCR_BAUD_CURRENT:
-+      default:
-+       /* We don't (yet) have a way to read the currently
-+        * configured speed in HW, so let's use a sane default
-+        */
-+        config.speed = 115200;
-+        break;
-+    };
-+  switch (spcr->base_addr.space_id)
-+    {
-+      case GRUB_ACPI_GENADDR_MEM_SPACE:
-+        return grub_serial_ns8250_add_mmio(spcr->base_addr.addr, &config);
-+      case GRUB_ACPI_GENADDR_IO_SPACE:
-+        return grub_serial_ns8250_add_port(spcr->base_addr.addr, &config);
-+      default:
-+        return 0;
-+    };
-+}
-diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
-index a1707d2f7..f57fe45ef 100644
---- a/grub-core/term/serial.c
-+++ b/grub-core/term/serial.c
-@@ -160,6 +160,17 @@ grub_serial_find (const char *name)
-       if (!name)
- 	return NULL;
- 
-+      FOR_SERIAL_PORTS (port)
-+	if (grub_strcmp (port->name, name) == 0)
-+	  break;
-+    }
-+  if (!port && grub_strcmp (name, "auto") == 0)
-+    {
-+      /* Look for an SPCR if any. If not, default to com0 */
-+      name = grub_ns8250_spcr_init();
-+      if (!name)
-+        name = "com0";
-+
-       FOR_SERIAL_PORTS (port)
- 	if (grub_strcmp (port->name, name) == 0)
- 	  break;
-@@ -214,7 +225,7 @@ grub_cmd_serial (grub_extcmd_context_t ctxt, int argc, char **args)
-     name = args[0];
- 
-   if (!name)
--    name = "com0";
-+    name = "auto";
- 
-   port = grub_serial_find (name);
-   if (!port)
-diff --git a/include/grub/serial.h b/include/grub/serial.h
-index 7efc956b0..646bdf1bb 100644
---- a/include/grub/serial.h
-+++ b/include/grub/serial.h
-@@ -185,6 +185,7 @@ grub_serial_config_defaults (struct grub_serial_port *port)
- 
- #if defined(__mips__) || defined (__i386__) || defined (__x86_64__)
- void grub_ns8250_init (void);
-+char * grub_ns8250_spcr_init (void);
- char *grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config);
- char *grub_serial_ns8250_add_mmio(grub_addr_t addr, struct grub_serial_config *config);
- #endif
--- 
-2.34.1
-
+Cheers,
+Ben.
 
