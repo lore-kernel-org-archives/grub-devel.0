@@ -1,66 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oUxrC-0003xz-Pt
-	for mharc-grub-devel@gnu.org; Sun, 04 Sep 2022 18:12:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55266)
+	id 1oUzrs-00042O-Nz
+	for mharc-grub-devel@gnu.org; Sun, 04 Sep 2022 20:21:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48352)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oUxrA-0003xa-VL
- for grub-devel@gnu.org; Sun, 04 Sep 2022 18:12:45 -0400
-Received: from dfw.source.kernel.org ([139.178.84.217]:34582)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oUxr8-0001Ms-Rb
- for grub-devel@gnu.org; Sun, 04 Sep 2022 18:12:44 -0400
-Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id C084761036
- for <grub-devel@gnu.org>; Sun,  4 Sep 2022 22:12:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 180ACC433C1
- for <grub-devel@gnu.org>; Sun,  4 Sep 2022 22:12:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1662329559;
- bh=Rdg7340Mtm3LcnpIyok+4LylTCnl7oPWTbUYsQvukDo=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=ZTCUuh7eRB4f4Y5E8YNwpDyLMZksz1tOfNzsg+mURMh9BFr0sM5ebi0JGNyGng3Dg
- mNvs42loA5625u8hb1ax6JmgQfg9YyYmnxG+pAj3pLbWXpQeGSO4bxdmVFrx4O0sDA
- +C4T8UW55YvezxcVEfa3yrACAQnC4su5AKvEOD/ovNXN0sLm54re4jfiDbDjDV5ACy
- okJ9dtH83DJUTADPJsHxEDtT4K5HMMwFAyQwXml13TSeSCLi48hnjw2Z4lvRiZePqD
- sq2vvPOcmwtQ6fPs60esqh7wZOK73YhVZcwQYGjqxbZsPisFyADCIZeHv+DVZMZUdz
- bQjZD1eWp1pTw==
-Received: by mail-lf1-f48.google.com with SMTP id p7so10759815lfu.3
- for <grub-devel@gnu.org>; Sun, 04 Sep 2022 15:12:38 -0700 (PDT)
-X-Gm-Message-State: ACgBeo3HyNI2KnNYwr1W10GdKtpisQT9IOWWh0SEFPLxhFKH7/G5b6AC
- Jrg2Hg2NhhpOZy+iHZzihBAQIl51I9Hkx5zZA9k=
-X-Google-Smtp-Source: AA6agR6uPsHz+alZx5AgKLvkGlRcNKhXLo98eTkcjErw/d9bop5UkwdMqtle0i9dp1QCINNuSoD8Wm+NmfxDot2KIFw=
-X-Received: by 2002:a05:6512:150e:b0:492:d9fd:9bdf with SMTP id
- bq14-20020a056512150e00b00492d9fd9bdfmr14828929lfb.583.1662329557062; Sun, 04
- Sep 2022 15:12:37 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oUzrq-0003z0-Ae
+ for grub-devel@gnu.org; Sun, 04 Sep 2022 20:21:34 -0400
+Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832]:36746)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1oUzro-00035J-CR
+ for grub-devel@gnu.org; Sun, 04 Sep 2022 20:21:33 -0400
+Received: by mail-qt1-x832.google.com with SMTP id h21so5225277qta.3
+ for <grub-devel@gnu.org>; Sun, 04 Sep 2022 17:21:31 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date; bh=x7xNJkmFG1CCujYWZPhGFJ1dffhc21wrP0I17Tfpbcc=;
+ b=8CdwhbsJMr6cOvomhsfv8xhNTgr+pu0NcoilA0C4TK0i81FO4QXMT/iPc1B/8VyA7C
+ 5MUVqB3LMYqU4biMFlIE6iIgFuDZZOquvqhLyctWVTuVp0wbtHb12Ar83HVOf4fwwP0X
+ rs5m+aE6hDQcFuhfbRdSTM9XdfrHNa6u/Y2RLn72iSd3BZREMwJSHVJRG1uCVf1ElDBz
+ BmkYIX1xXWOTca1SniBC9rgb/aC6RoBa47N2DSEq6s6NBJYiIV12//NDDeUI139e5Lq8
+ IsHXt8nG+dSpPUbNYd9AZONSNyCLJLzHEdHbH4diFtNd7KvjurYbpdXkIT2xI/S7D+Tp
+ IYIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date;
+ bh=x7xNJkmFG1CCujYWZPhGFJ1dffhc21wrP0I17Tfpbcc=;
+ b=ysQLTwTjGy0UzADMhZRqENZFb9bXBHEHoAj/zhlNTSBk30s7UinZ/zymSJoKKtWKXU
+ 7QEoJKzvftfM1CGDPS6pzShRXaF8MQjcjZGIqyNxkSGRP93dLPPRS+8UR5Zucc5Oo5KK
+ OFV0aTSdc6bI9vpFzUcZDGh+51Jzm4hcXDYaKNFrPt885Bpfo9IIQI0P4VrEAy+VF+ka
+ nusfXu/aiExZ1QYt2Ns9pQRvLEkc4IZf/TzDFSNgblz43oLTQEsrji5mM7q7le/xA/GT
+ 7saCXUAPKwb0SRx6U7iWvlTc6FZ3GrT/d5EcbIkyWpop8mt17XWwSY8i05WzSAh9itb3
+ /P8w==
+X-Gm-Message-State: ACgBeo2YSfU23bBG4Mc3yl6x32AF/Io/VkIFazHvr1jTO44u0tWIwsaS
+ g4ogPsHIu5KkWTyKRCCntMMQnc2bCpiJMw==
+X-Google-Smtp-Source: AA6agR5RfaqYJB9dslmf/9oM0pHHJazZ8o5eIGP/1K3KXvJel3vq9DSieDtmL+UJhuzKiNnCMn3hXA==
+X-Received: by 2002:ac8:58c8:0:b0:344:87c2:c495 with SMTP id
+ u8-20020ac858c8000000b0034487c2c495mr37267269qta.631.1662337290852; 
+ Sun, 04 Sep 2022 17:21:30 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
+ by smtp.gmail.com with ESMTPSA id
+ t12-20020ac8760c000000b003434d1a7a14sm5828044qtq.62.2022.09.04.17.21.29
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 04 Sep 2022 17:21:30 -0700 (PDT)
+Date: Sun, 4 Sep 2022 19:21:22 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Renaud =?UTF-8?B?TcOpdHJpY2g=?= <rmetrich@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH v4 1/2] lsefi: fixed memory leaks
+Message-ID: <20220904192122.3b2c343d@crass-HP-ZBook-15-G2>
+In-Reply-To: <20220901072854.152640-1-rmetrich@redhat.com>
+References: <20220901072854.152640-1-rmetrich@redhat.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-References: <20220818145135.2208251-1-ardb@kernel.org>
- <20220818145135.2208251-6-ardb@kernel.org>
- <be2ddf89-5892-3b9e-e81b-c634265229fc@canonical.com>
-In-Reply-To: <be2ddf89-5892-3b9e-e81b-c634265229fc@canonical.com>
-From: Ard Biesheuvel <ardb@kernel.org>
-Date: Mon, 5 Sep 2022 00:12:25 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXGRbHuATB-e=kzvx6iYfuxendLS+kyuvVO_HT5ZynmhMA@mail.gmail.com>
-Message-ID: <CAMj1kXGRbHuATB-e=kzvx6iYfuxendLS+kyuvVO_HT5ZynmhMA@mail.gmail.com>
-Subject: Re: [PATCH v3 5/8] linux/arm: account for COFF headers appearing at
- unexpected offsets
-To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- Leif Lindholm <quic_llindhol@quicinc.com>, 
- Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>, 
- Huacai Chen <chenhuacai@loongson.cn>, dann frazier <dann.frazier@canonical.com>,
- Julian Andres Klode <julian.klode@canonical.com>, grub-devel@gnu.org
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
- helo=dfw.source.kernel.org
-X-Spam_score_int: -70
-X-Spam_score: -7.1
-X-Spam_bar: -------
-X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::832;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x832.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -73,82 +80,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Sep 2022 22:12:45 -0000
+X-List-Received-Date: Mon, 05 Sep 2022 00:21:34 -0000
 
-On Fri, 2 Sept 2022 at 12:02, Heinrich Schuchardt
-<heinrich.schuchardt@canonical.com> wrote:
->
-> On 8/18/22 16:51, Ard Biesheuvel wrote:
-> > The way we load the Linux and PE/COFF image headers depends on a fixed
-> > placement of the COFF header at offset 0x40 into the file. This is a
-> > reasonable default, given that this is where Linux emits it today.
-> > However, in order to comply with the PE/COFF spec, which allows this
-> > header to appear anywhere in the file, let's ensure that we read the
-> > header from where it actually appears in the file if it is not located
-> > at offset 0x40.
-> >
-> > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-> > ---
-> >   grub-core/loader/arm64/linux.c | 15 +++++++++++++++
-> >   1 file changed, 15 insertions(+)
-> >
-> > diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-> > index 7c0f17cf933d..56ba8d0a6ea3 100644
-> > --- a/grub-core/loader/arm64/linux.c
-> > +++ b/grub-core/loader/arm64/linux.c
-> > @@ -63,6 +63,21 @@ grub_arch_efi_linux_load_image_header (grub_file_t file,
-> >     grub_dprintf ("linux", "UEFI stub kernel:\n");
-> >     grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
-> >
-> > +  /*
-> > +   * The PE/COFF spec permits the COFF header to appear anywhere in the file, so
-> > +   * we need to double check whether it was where we expected it, and if not, we
-> > +   * must load it from the correct offset into the coff_image_header field of
-> > +   * struct linux_arch_kernel_header.
-> > +   */
-> > +  if ((grub_uint8_t *) lh + lh->hdr_offset != (grub_uint8_t *) &lh->coff_image_header)
-> > +    {
-> > +      grub_file_seek (file, lh->hdr_offset);
-> > +
-> > +      if (grub_file_read (file, &lh->coff_image_header, sizeof(struct grub_coff_image_header))
-> > +         != sizeof(struct grub_coff_image_header))
-> > +       return grub_error(GRUB_ERR_FILE_READ_ERROR, "failed to read COFF image header");
-> > +    }
->
-> Why do we use multiple reads? We need the whole binary for booting.
+On Thu,  1 Sep 2022 09:28:53 +0200
+Renaud M=C3=A9trich <rmetrich@redhat.com> wrote:
 
-We need multiple reads because the PE/COFF header describes the
-mapping from file offsets to memory offsets - even if Linux kernels
-generally use a 1:1 mapping between the location of a PE/COFF section
-in the file and in memory, the PE/COFF spec does not require this at
-all.
+> Signed-off-by: Renaud M=C3=A9trich <rmetrich@redhat.com>
+> ---
+>  grub-core/commands/efi/lsefi.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>=20
+> diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/efi/lsef=
+i.c
+> index f46ba3b49..241be79f9 100644
+> --- a/grub-core/commands/efi/lsefi.c
+> +++ b/grub-core/commands/efi/lsefi.c
+> @@ -136,8 +136,12 @@ grub_cmd_lsefi (grub_command_t cmd __attribute__ ((u=
+nused)),
+>  			 (unsigned) protocols[j]->data4[7]);
+>  	}
+> =20
+> +      if (protocols)
+> +	grub_efi_free_pool (protocols);
 
-So reading the whole file into memory might require multiple
-memcpy/memmove calls to rearrange the copied file in memory so it
-matches the section layout as the header describes it.
+This has the same issue that Daniel mentioned on a prior version of
+this series, namely that GRUB has no function named
+grub_efi_free_pool(). I think it would be a good idea to add one
+though. In the future, I recommend rebasing your patches onto the GRUB
+master branch before submitting patches to the list. It appears as
+though you're still using a branch with Redhat specific patches on it.
 
-Therefore, reading just the header is a reasonable thing to do here.
-And note that the second read only happens when the header layout
-deviates from the expected default.
+Glenn
 
-> Reading the complete file into memory once should be good enough. But
-> that seems to be more a question of overall design.
->
-> In grub_efi_modules_addr() the same logic is needed.
-
-Not really. grub_efi_modules_addr() is only used to load GRUB's own
-PE/COFF image, and its layout is known a priori. So having this logic
-there is essentially dead code.
-
-> It is not ARM
-> specific. Please, move it to a common code module.
->
-
-That makes sense - I'll move it to an appropriate common source file.
-
-
-> >     return GRUB_ERR_NONE;
-> >   }
-> >
->
+>      }
+> =20
+> +  grub_free (handles);
+> +
+>    return 0;
+>  }
+> =20
 
