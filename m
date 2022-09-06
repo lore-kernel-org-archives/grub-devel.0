@@ -1,112 +1,110 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oVTsE-0002QV-6x
-	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2022 04:23:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45644)
+	id 1oVTwP-0005Fx-Hv
+	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2022 04:28:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53628)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1oVTsC-0002LW-Fj
- for grub-devel@gnu.org; Tue, 06 Sep 2022 04:23:56 -0400
-Received: from mail-eopbgr130047.outbound.protection.outlook.com
- ([40.107.13.47]:15106 helo=EUR01-HE1-obe.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1oVTwH-0005DA-Up
+ for grub-devel@gnu.org; Tue, 06 Sep 2022 04:28:12 -0400
+Received: from mail-vi1eur04on0609.outbound.protection.outlook.com
+ ([2a01:111:f400:fe0e::609]:60583
+ helo=EUR04-VI1-obe.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1oVTs7-00037v-UZ
- for grub-devel@gnu.org; Tue, 06 Sep 2022 04:23:53 -0400
+ (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1oVTwG-0003jm-7R
+ for grub-devel@gnu.org; Tue, 06 Sep 2022 04:28:09 -0400
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=fuLMSLRcJugf4Ljj1jKA3m23iYfghKlwSf9d5THDtNTsNDnHWXKHbYkDjI25FZ91K1e7IWkPzKMUw5bqB7TWqsBReRY95PApafLrjFkKb1/xcnv/s8OAkpRolHUMc5h+wekjdRppGO6WPb48zpXvIXvvC5DDMs7TJFgA4b7pqReaOE6/dcgxwfLBJnZPXOkG8uyAdIGx03m8498atvK/DFX2N2AG7NK5l/dzT/lwuzjAFBj11rQ7msS4yZt/CDbVVlnjKZDYbzRJR0rzuNxV7cXIcBGiVFITd4hBDq5H3bmxibfe+C5MXkVu0YMBk7p9ffrSYBnNKyREKXrQ7AgmDA==
+ b=gjFT0PlT9dCW5CuNXsEk7Dnsoe62s54d2J/aoDTDel1Sx3CbIUPxo8vZJ/aX59JRStI5bCoZZPMQ0n4yOw7o3CmzqB0MnYKMGW72K/kJqZ53k3P4G4bgPaJkUZoA2cD/YCmPK1afEgQ1DH3NSx1XGdv5Ct9NB2PVch3dp/e1kHPebetbrzmq2SUDFX1j1HizNWUcyCx9+eGgm5DreM8vwSs2UaVV+WaqFLs6fkZLvtGaEdMUHxf0Pq46g24Yt8SxTvPYeqQrf9l0VhluPeeAtT/C2ld8W4/RUcS0i7AIpjxswoRLfjV8GxTP74JV5T3kd77qZdgVo2oR5FquO45VaQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+ZhT3CxJoXKAc1n+DgB/NzisL6XLxZV9ec6h8HLbrzM=;
- b=BzLxT41eJDlgr79+9kxwAC9ioRoJRMPC+gN6DpFIHtH0SDOxeqHKpmJd/R2sbWJu37IdCGcYQpqGoyO6x8GBewRs/pTGA3PE1CQ7BCK3DcHVHP59A2urW9PX1qt8ulQavoEByNcnrEk8JR3w5nVez0G5BEeh9v7pGmZmCNsdQB5drPHo9qRBbxn2iVd9mdBr27Wn0ik+laW48K3QE48aeSCAdPMbvleL2u5UYanm3vWStaT7q9eGlatf2g/RLoI39mZdn3hJgeBkrlreDV3evibWMVDu/UfQ6hQh8Uld1MhQ1Zh5+jYgUmThN7dGl312iymQSRu/Q7Laip7MIZ/WRQ==
+ bh=tSIOrUmN6gxvSJWcMRidZNNWge4A5T3gCbNVfwjcyeE=;
+ b=ORUneT/d+aJ/RMkes4Ibj/a/746FDMdYrrM8wKJUuiLfIt+cqy3VDDfI70m6lvYBp0TzGbGGgGPCdFJplxoDknBBapDEurrh/vyOsQVSBoh6U0EyomLgjQ3F/Cm9mluNkDwBEZsn9m7LIeAnJwz9SN4ExJX4+6XtR+fvyCmvwMwQE9DBtUghJCKchKZYmuq/BQA6V8jR6TxO4f9hGfxogntlXO3ub2t7Ad8Td0hrR/5DaHV/oGB8JEIubsfwhKXMOlygyt5O9lhc8KIsiGt6Yp958zVbQ/HO4djJzMjChZTBCraCr2yN9Olg5ODdT6UzHUqJdS7kCz7bktNbs0ITzw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+ZhT3CxJoXKAc1n+DgB/NzisL6XLxZV9ec6h8HLbrzM=;
- b=h8VzE/4aFwJ2rVjH1iMsTA4Zq/2BrSgz6NClFhoLJQhoeyWce40BZicCt1k3qPHoLNKl5qilsxoWv58XR9iHC62P+0Srz4+M8qonjFH7W3mjV8eDzQnYj5yRo9vBfC2J8phOy/WEDQMG1cHesNcPxW+S/70lbRCOoDyzHV4N2c1cP5AXAhPAQ5eRUBcZDPGW387cXbpqKZhUU7kp7nrUzikhnthQwqOH35i3VHzGhHufEPcetVYL90tnuO0YikPlnGZOmbUIq+HWTs2WuNQs6kPxopcWjMIg8OExawC7uqsELzyrgSKEl83Wlfem874HIOenRaRZA02QEULVV/dv2A==
+ bh=tSIOrUmN6gxvSJWcMRidZNNWge4A5T3gCbNVfwjcyeE=;
+ b=oQQapu11Q9mvVl+cSM+D/jL6o5x99mPk/7nuVGh6a8pFYuQ1WIkh1/Gqz8E2FYuuOELr02pO7qrx/z6eWVSa+3ydhlQFRaHaXoyvh42XEr8BsWDqhJKE32XEETeO19aM/CNjni11PnE3NSUXOZZXOCY4oCQb65DKu4H7HOCcGzUIvw0B7oMR4mRVoWsjuqdbXHdF4t7a6jHTv8b9gbI6LrWiLY8mZWvNlZ5MeBw9vm78j8XP2ONK4UogONin0wbbAHAq/lJV+xnnu9etHoi38hVldcQFRHsKxHf1uRKAdXKKIUvfSlRd8tVb78/R1Wswf5BwbfdGU/YOQvedLthEOQ==
 Authentication-Results: dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=suse.com;
 Received: from DBBPR04MB6140.eurprd04.prod.outlook.com (2603:10a6:10:c7::18)
  by PR3PR04MB7404.eurprd04.prod.outlook.com (2603:10a6:102:8f::16) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5588.18; Tue, 6 Sep
- 2022 08:23:08 +0000
+ 2022 08:23:00 +0000
 Received: from DBBPR04MB6140.eurprd04.prod.outlook.com
  ([fe80::3c9d:640a:1d48:fc6a]) by DBBPR04MB6140.eurprd04.prod.outlook.com
  ([fe80::3c9d:640a:1d48:fc6a%4]) with mapi id 15.20.5588.018; Tue, 6 Sep 2022
- 08:23:08 +0000
+ 08:23:00 +0000
 From: Gary Lin <glin@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH 2/2] kern/efi/mm: Allocate the initial heap based on the
- available memory
-Date: Tue,  6 Sep 2022 16:22:56 +0800
-Message-Id: <20220906082256.1277-3-glin@suse.com>
+Subject: [PATCH 0/2] Adjust the default heap size for EFI
+Date: Tue,  6 Sep 2022 16:22:54 +0800
+Message-Id: <20220906082256.1277-1-glin@suse.com>
 X-Mailer: git-send-email 2.35.3
-In-Reply-To: <20220906082256.1277-1-glin@suse.com>
-References: <20220906082256.1277-1-glin@suse.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: FR3P281CA0072.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:4b::23) To DBBPR04MB6140.eurprd04.prod.outlook.com
+X-ClientProxiedBy: FR3P281CA0059.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:4b::21) To DBBPR04MB6140.eurprd04.prod.outlook.com
  (2603:10a6:10:c7::18)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 73dbb06e-efd0-4433-34cb-08da8fe10719
+X-MS-Office365-Filtering-Correlation-Id: ea692093-2553-45c6-b515-08da8fe102d7
 X-MS-TrafficTypeDiagnostic: PR3PR04MB7404:EE_
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: ZksAdRZJawSdw+WPywbGherEJay2i6xAcuC2RrBDk7eMEHB3GtCmGRoJJ3PZkK4E0zO0qgcl31MM9IPIVCYZkE31tcQh6aPde7Jl/a+miyTjnpybcPSGcUqF+bXgdDZDRnidCNExmxtR1lTLz4gL2y8FKm8H9uZDZR+RaESwo2mcJs4uHrEzI5omeMjwbuHODA/SDZjrR80CuT+JwQd14lFhRiRG4vWX32NOY93HYsZu/qHHaLlCZI/GW2lK9IH2Y+ZF9BWF2ikG+16box8EPzYMtCow4VafIGVmzFP+dLt6xCZiuy4PgZEieV8O7nrveAkSiEYgewZ2iF7ump2/Qx/+NTrscxeduwSIZiEgcCJqOj9ggBB6IEqUTpnaNYkPNsUwmxQYMwmcYpQ4yQsVEypxj77crSsNhHb73iTtr7Dp43zQJW9QYW8YhjIOXeueDViF5QO3RUAOoeKQf4TbYsgNZNw6cSK3L4c6vAsM0ANRd4J1GLg/k5yG02SJKDe9G88O4HukhvWuj0ePoobT5tqhmmTsjuCcMZjEkYEWJPax+rx3FAP4yt8psvAieNEEK8b5wSyDJmF/HTYinZK+EYoA9/+yRzX3vmW008JA4EZzo8e8mpU8ucc8gEfaGRxLji2zwcLN2rS+ptomYbllcw5zGnuIipJ++ZLYUSKzA7xduEAmYfHDIZLioC7EirAfy2Zf4O6wfrUR7HOcR2RvaBCGGjiv85vGEn4kOYZ+biJwPguoR7IGQ/+AOX5DyjbiiSD3DfvkWH4tClwSwlVAFQ==
+X-Microsoft-Antispam-Message-Info: Cge+6IvyrWRbbQfrrBAKX+8GiwyNw8/rd1aftVEWhSZwuGgyXPN6um4xk4WONwHj2kz3i4Bcae9cZNjuVpTs6PNHkOi2DYN2OEoPTpKj331afE/+j25gdNhHyj2eVInXUy9UkWJWIS3RUOFqhR/Q+f8qv7ScI2gDk61ADleZY205wF+JndNuUqrUihPbcHWbkejHUEu1TBTEye1JSIsxc6Anfa4kOaXF4NEbsmNxx2iUXjewxcXGukJiiUCWJ5lRlpAAKYia7HwVsELL4OyFr/VaxEkgsHnzFYJPU+8+tkH8YBWNZP2I5Kr5jUu9UDIBDR1sc3UhnzX7HWDAjkVYbukuo366F1i13i++G0+ajkN0x5lAggtwnydwns/1iCB6/6+KcpiLExU1XRyrCxcYkVllyeaOGYzRMsKDY5v8WOvQGZ1m8TW+19fmCSQFBLi5xbCA9ClBiIKXNxNSF2c34mO9tSyaDdmHJpxKBjWrPfc57zwTw5xTCzK1r7n+VxgNtivDuad5wxwqSg/e64KEMkzkNQQfOfT4PD16luSGnWtckD37w2tE0dtzM/cypCu/fe5zARjo8QLdw4qs4PCnDMP63xHNR9NJ45jYj+237XGrh2IJXgJktk0u1Xel8xEtcupnmqRDxySqoOUBBuSztkPrCswu2BGEnNEvJhowARXdYpydXHdyNHpSY0FaRnP7yYC4wTU7bt8xI9Dh3gsHZA==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DBBPR04MB6140.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230016)(366004)(39860400002)(346002)(376002)(136003)(396003)(186003)(6916009)(1076003)(83380400001)(316002)(2616005)(26005)(6486002)(2906002)(966005)(8936002)(36756003)(478600001)(41300700001)(6512007)(5660300002)(8676002)(6506007)(38100700002)(66946007)(66476007)(86362001)(66556008)(6666004);
+ SFS:(13230016)(366004)(39860400002)(346002)(376002)(136003)(396003)(186003)(6916009)(1076003)(83380400001)(316002)(2616005)(26005)(6486002)(2906002)(8936002)(36756003)(478600001)(41300700001)(6512007)(5660300002)(8676002)(6506007)(38100700002)(4744005)(66946007)(66476007)(86362001)(66556008)(6666004);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?u4EyUiKDx1XA6/YNVCo86DtmH2x3RBDcC/aX3cIlB/GgYsqp1aDqXW9ivLJI?=
- =?us-ascii?Q?ABvn5CZRD2U1eMomE+hpHtxVjVgYFM1kk+0dplz1DSVHcpYhKf6EMqG/1HO8?=
- =?us-ascii?Q?cqA+lGJlU9VkRx9IBl2mWIwBytRDtaGHj2TVD6N5TB4gBYvRHFvs1oHCCKer?=
- =?us-ascii?Q?9e11Larl71UJA0B3eX0ou+wARep870zghPTt9LOyUTNC8L+EUhBQA7+VEwTt?=
- =?us-ascii?Q?LSis+CKBOsDe1I3qb428zxU+roTbFmP2ewdL8vxuk7saLZF1v39HEL5Dtzd6?=
- =?us-ascii?Q?bYT2Mfif5n07psCUQtFgBU9BaSZTg8Ldf7cI+6ZfkvsxgUBX1nGAsdqs6TQT?=
- =?us-ascii?Q?KnuzNa+XNrQD/SqHXMoPfD0i5U4KQKYiCgRgggEQ4znAFYlW6kN5pkdCBOjh?=
- =?us-ascii?Q?tfu5nAM9XQJXaLa/zcGrjICRLHmYB+9zAmWVOOSG1DYJdxS5gkcOfQ2CoM67?=
- =?us-ascii?Q?7NrGnL7D63Ivzk4LfvciTGAaichOoqNnvbdCFoCw8/zVsSHc20eNneM4pNzF?=
- =?us-ascii?Q?hTgaWKc7IYkPyNneu3Eekt6kcqtqCz0wm8aTRMg1cOUE/nR8Ckr5fxzpYDgj?=
- =?us-ascii?Q?EK/91bH2nnMKit3djwjLS/ZCoYay01BYXF2zXkDhfBwmhHpqt58ShAwZ8kF3?=
- =?us-ascii?Q?GFNnZLzBHkIm9YIK1g9RmN9cRLS8dP9b5vYC770wxUH0Zj+ufq0n2PSGh/B/?=
- =?us-ascii?Q?6wExI/WHaQEHzYCpe68ZbRVGa7F3OvD+pWPtetYslnzhaIybYGB9SrXDOQFY?=
- =?us-ascii?Q?j2fb0sbPz7SQaUIyvVB2H6fX+FgIsMjw9q48bc/n/+2YHmqPrzWEEGxNIUJn?=
- =?us-ascii?Q?X7QBf+WyuJ7p2vvfODQ4E4bIlhsXf5yWPRQ0vPmztcZtOLUHSVhy4amp/8in?=
- =?us-ascii?Q?bgphpBVVx0BPCHD6o0g5G46Yx8aOw6+p8VJ12TcRnie3Z4qmU81CZ+RfzsVp?=
- =?us-ascii?Q?tz2vXOjZcwnWBSU2KyhMHLHDnV2X3lWlG8KjgnneUkK++cRimkxlbsGpJOnB?=
- =?us-ascii?Q?ps+2qy58D8BzFtFYfwiOPzIv7gk2yl+r/nXzAofWY6sss0qu6NbxjECC6W8M?=
- =?us-ascii?Q?oOLaMP/L78sSegdqVyc2K48WWClyUdDAdITYiaw0vFkZ7UVNE6DC17OQUa4K?=
- =?us-ascii?Q?A+gUaD0L/05BeEvyRhVoC/60CLHBdYFaKiLEWUacoijIwqfcwqmsrU1sulhU?=
- =?us-ascii?Q?/fHeo3V3pOaKrQpJ+I+u8cJ0lULsxQWtokuhIUOhWTg7HZFyiYUvQJMlAYnb?=
- =?us-ascii?Q?kmY8O6H4WRS89Jf4uMZBtza4OTe5LvxVXf6J/Wf504MehkbqLbiNUUjQiOg1?=
- =?us-ascii?Q?+Z4jolfbK1vdU2qSyGVcacBVO5fn4CLyvWKhymcHl/WAbrNcCOtuwrg1sUDb?=
- =?us-ascii?Q?EcMf/ZnsU8BL5qs17yv3RPEvD4SSnOwA9gtyItkzrA+HhMC8O/Gh4E6s2+W+?=
- =?us-ascii?Q?uWHU8pmc/fDTjaH6RHwIwyo/fjFY69MpZlP5boqjrZYhSCrahBV2AWwLYqtt?=
- =?us-ascii?Q?sPfvonxzKKEnJI5rM0UIDFLm4gd0HEdWD/026b0f3Y2ElbCk9Rxr6sg+eYSB?=
- =?us-ascii?Q?cl1H6CIGbpK8R0c+gt8=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?LiwGRE7QMbNBQpPfcJmj3t0hSaOiJM6Yahj6eUof891n8/+5no8PYYqVUEgu?=
+ =?us-ascii?Q?bx/+N7QwcOQUWkLm2n1rXpXP68h/fJmNcIKNTF+PQSGdH4ecZTEwxGt9vpRl?=
+ =?us-ascii?Q?WFwN8iFTQOUJ6RTdFQc6mJlz1oKYU73ZCpaKeBaRBeBeFAm2xdDkSVvYVhW9?=
+ =?us-ascii?Q?I57mfZouZ3nYG3mEn5BVXLj6XqyxaBF2eBoDgcxXa1D1Ix8vRpNay24Rkzfp?=
+ =?us-ascii?Q?aGfW01X8VL2hZ0P8a0jx6Y9gDhwd6e2LnMERaD7S5rK509kRu1DIvitxM9Py?=
+ =?us-ascii?Q?IkBzIiQny0j12MnVRSO1qYD2iHnHuDIwXbVNY3AzHyxizWbs3qodQmSVJx69?=
+ =?us-ascii?Q?qMZ82XP4YiLAyhdfgTEIh8NTAINDJ+yCcTOg1H/h+ZiskZGB1dGhJMKjeMv1?=
+ =?us-ascii?Q?m5hGusfHkuiZFFR2HtwzL7x/ufjpE47m74/n0J2pL8VLrubDuZsGUk3uhdPI?=
+ =?us-ascii?Q?8IqtcRhAAoHKCZGRAiN4ebwLv3ZxCzmkDqtLjEORAfjNt+MUB8BT/QVFPioQ?=
+ =?us-ascii?Q?FgWjbAa6JCpUcIi+UfXl94zh/STjk+70qKzttseG9fqpFuPHoREZUAjB4v19?=
+ =?us-ascii?Q?FZzUCytZ++DBfNQffofipmq9Os7nd9XL/MfK53epbEEP3z7Fxw24C8KBuR5r?=
+ =?us-ascii?Q?nJry0MOAVHf+7o4t4rRxZWgki/hRYb8mLTHGt7okWMFNdd799cErkwzhgFkB?=
+ =?us-ascii?Q?hkTieVNZmEliCM/gEUSpFhsoIN2LinwI9JrEnMGAa5AmaGWlGnKSUBWFuvZX?=
+ =?us-ascii?Q?XKuXR6zPYJwGy+iWlqO/cY16najkzezfPIVkZWE7EK5DbD0RtKqowKYB72aa?=
+ =?us-ascii?Q?ue01XgHRRmnd3P8ngZtrWz44h132czq5aoKwYcWTnGYcG9GoQvfH4kDZp1Ym?=
+ =?us-ascii?Q?3gHZ9AYU3d1jlqADcqjKJhq8yix+XvAYkjQ/P378FtoeH+oItXpOwq6roVev?=
+ =?us-ascii?Q?nrnbwOPYRBcbOSROUHBpCJfINlszfKm5Z18acWI4phdCXx1QV4zBSEinmCTX?=
+ =?us-ascii?Q?q+hEnXbye10KQBLiKGfavt/RNI3VqtDGaEZUs8pyMCD38EcnszO5UqI3YPOK?=
+ =?us-ascii?Q?5ngJxGx7lJb+TlaSWeO0eLX8GYYRq8ESnyTxy/SnjZrHoD/SUZnCta7H/KTP?=
+ =?us-ascii?Q?bEBL+Cv7WJVQJlUO2uwrb3XgXdQv2VA5Dx6obuQZT/4lq5FAZSGsbIvvtx/d?=
+ =?us-ascii?Q?97ksXAio3YtmivI3IWEFtjb5jDszDzCgax9AI+HOaXlBZVoTu+f0JeQsJ+uj?=
+ =?us-ascii?Q?h42J27T9kZ6v8pv3FENMPx1edadB+7l2XLswaNnE1Gm4LrtSX8FPo0XYGbWE?=
+ =?us-ascii?Q?Og7RWfEyAAMth23bFTTtJ1BvRiOGxYn+8+EUuc8pLEf4YfN+S16lYgSkve8X?=
+ =?us-ascii?Q?kif1+AvHDvzd71WL4NJe3ILb+9Qxq44Tf7LMMAqPwshJcanY/hXUP8AeWI/y?=
+ =?us-ascii?Q?2aTu9xf8TCf0s2/3j+BrFdUn2RwmLT91NBCHT+AL3rnUE61ny+LOrt6ZvPdF?=
+ =?us-ascii?Q?ImUDB77BMV7xodX+gKPykh7OZmydhmBhijrjNvz8d97oRkVzSZ9S3sPJLQ3C?=
+ =?us-ascii?Q?FUP4y6EMoJ+8L2d4wvs=3D?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 73dbb06e-efd0-4433-34cb-08da8fe10719
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea692093-2553-45c6-b515-08da8fe102d7
 X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB6140.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Sep 2022 08:23:08.3195 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Sep 2022 08:23:00.6638 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: W8bc1gjp8CmkVyAWOb7Q83LUrXgSM2FhHfHCdHYZtJDNVcU0/dUKOOnbPKeD5siR
+X-MS-Exchange-CrossTenant-UserPrincipalName: mr2thg7uSGqgE8Y7M/p8pQGlZ1TfITiGNB24kH9TUsosbiBhexH5MJcQLu2PFRGZ
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR04MB7404
-Received-SPF: pass client-ip=40.107.13.47; envelope-from=GLin@suse.com;
- helo=EUR01-HE1-obe.outbound.protection.outlook.com
+Received-SPF: pass client-ip=2a01:111:f400:fe0e::609;
+ envelope-from=GLin@suse.com;
+ helo=EUR04-VI1-obe.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -120,126 +118,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Sep 2022 08:23:57 -0000
+X-List-Received-Date: Tue, 06 Sep 2022 08:28:13 -0000
 
-We currently request 1MB memory as the initial heap and then request
-pages on demand. However, it caused some noticeable delays(*) due to the
-small heap size. To mitigate the delays, this patch reimplements the
-previous heap size: a quarter of the available memory. The setting may
-not be ideal but already works for years, so it would fulfill the known
-good cases and the dynamic allocation mechanism could cover the
-additional memory demands.
+The current default heap size (1MB) is too small for some cases and
+causes noticeable delays when loading files. This patch series
+reimplements the previous heap size setting to allocate a larger
+heap to avoid the some possible delays.
 
-(*) https://lists.gnu.org/archive/html/grub-devel/2022-09/msg00005.html
-    https://bugzilla.opensuse.org/show_bug.cgi?id=1202438#c20
+Gary Lin (2):
+  kern/efi/mm: Extract function to get the filtered memory map
+  kern/efi/mm: Allocate the initial heap based on the available memory
 
-Signed-off-by: Gary Lin <glin@suse.com>
----
- grub-core/kern/efi/mm.c | 81 +++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 78 insertions(+), 3 deletions(-)
+ grub-core/kern/efi/mm.c | 134 +++++++++++++++++++++++++++++++++-------
+ 1 file changed, 112 insertions(+), 22 deletions(-)
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 8fd89b7d4..11f0852b2 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -38,8 +38,9 @@
-    a multiplier of 4KB.  */
- #define MEMORY_MAP_SIZE	0x3000
- 
--/* The default heap size for GRUB itself in bytes.  */
--#define DEFAULT_HEAP_SIZE	0x100000
-+/* The minimum and maximum heap size for GRUB itself.  */
-+#define MIN_HEAP_SIZE	0x100000
-+#define MAX_HEAP_SIZE	(1600 * 0x100000)
- 
- static void *finish_mmap_buf = 0;
- static grub_efi_uintn_t finish_mmap_size = 0;
-@@ -661,10 +662,84 @@ grub_efi_mm_add_regions (grub_size_t required_bytes, unsigned int flags)
-   return GRUB_ERR_NONE;
- }
- 
-+/* Return the total number of pages.  */
-+static grub_efi_uint64_t
-+get_total_pages (grub_efi_memory_descriptor_t *memory_map,
-+		 grub_efi_uintn_t desc_size,
-+		 grub_efi_memory_descriptor_t *memory_map_end)
-+{
-+  grub_efi_memory_descriptor_t *desc;
-+  grub_efi_uint64_t total = 0;
-+
-+  for (desc = memory_map;
-+       desc < memory_map_end;
-+       desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
-+    total += desc->num_pages;
-+
-+  return total;
-+}
-+
-+static grub_err_t
-+grub_efi_mm_add_first_region (void)
-+{
-+  grub_efi_memory_descriptor_t *memory_map = NULL;
-+  grub_efi_memory_descriptor_t *filtered_memory_map = NULL;
-+  grub_efi_memory_descriptor_t *filtered_memory_map_end = NULL;
-+  grub_efi_uintn_t desc_size = 0;
-+  grub_efi_uint64_t total_pages;
-+  grub_efi_uint64_t required_pages;
-+  grub_err_t err;
-+
-+  err = get_filtered_memory_map (&memory_map, &filtered_memory_map,
-+                                 &filtered_memory_map_end, &desc_size);
-+  if (err != GRUB_ERR_NONE)
-+    return err;
-+
-+  /* By default, request a quarter of the available memory.  */
-+  total_pages = get_total_pages (filtered_memory_map, desc_size,
-+				 filtered_memory_map_end);
-+  required_pages = (total_pages >> 2);
-+  if (required_pages < BYTES_TO_PAGES (MIN_HEAP_SIZE))
-+    required_pages = BYTES_TO_PAGES (MIN_HEAP_SIZE);
-+  else if (required_pages > BYTES_TO_PAGES (MAX_HEAP_SIZE))
-+    required_pages = BYTES_TO_PAGES (MAX_HEAP_SIZE);
-+
-+  /* Sort the filtered descriptors, so that GRUB can allocate pages
-+     from smaller regions.  */
-+  sort_memory_map (filtered_memory_map, desc_size, filtered_memory_map_end);
-+
-+  /* Allocate memory regions for GRUB's memory management.  */
-+  err = add_memory_regions (filtered_memory_map, desc_size,
-+			    filtered_memory_map_end,
-+			    required_pages,
-+			    GRUB_MM_ADD_REGION_NONE);
-+  if (err != GRUB_ERR_NONE)
-+    return err;
-+
-+#if 0
-+  /* For debug.  */
-+  map_size = MEMORY_MAP_SIZE;
-+
-+  if (grub_efi_get_memory_map (&map_size, memory_map, 0, &desc_size, 0) < 0)
-+    grub_fatal ("cannot get memory map");
-+
-+  grub_printf ("printing memory map\n");
-+  print_memory_map (memory_map, desc_size,
-+		    NEXT_MEMORY_DESCRIPTOR (memory_map, map_size));
-+  grub_fatal ("Debug. ");
-+#endif
-+
-+  /* Release the memory maps.  */
-+  grub_efi_free_pages ((grub_addr_t) memory_map,
-+		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
-+
-+  return GRUB_ERR_NONE;
-+}
-+
- void
- grub_efi_mm_init (void)
- {
--  if (grub_efi_mm_add_regions (DEFAULT_HEAP_SIZE, GRUB_MM_ADD_REGION_NONE) != GRUB_ERR_NONE)
-+  if (grub_efi_mm_add_first_region () != GRUB_ERR_NONE)
-     grub_fatal ("%s", grub_errmsg);
-   grub_mm_add_region_fn = grub_efi_mm_add_regions;
- }
 -- 
 2.35.3
 
