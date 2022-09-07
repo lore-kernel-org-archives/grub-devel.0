@@ -1,38 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oVxoD-0001hW-JW
-	for mharc-grub-devel@gnu.org; Wed, 07 Sep 2022 12:21:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36414)
+	id 1oVzqJ-0003Ob-AQ
+	for mharc-grub-devel@gnu.org; Wed, 07 Sep 2022 14:32:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39804)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oVxo6-0001dG-Qf
- for grub-devel@gnu.org; Wed, 07 Sep 2022 12:21:43 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:60699)
+ id 1oVzqF-0003Mh-FC
+ for grub-devel@gnu.org; Wed, 07 Sep 2022 14:32:03 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:60957)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oVxo4-0000QO-Q6
- for grub-devel@gnu.org; Wed, 07 Sep 2022 12:21:42 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60582 "EHLO
+ id 1oVzqD-0004vN-7H
+ for grub-devel@gnu.org; Wed, 07 Sep 2022 14:32:03 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60992 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2157602AbiIGQVJ (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 7 Sep 2022 18:21:09 +0200
+ id S2150992AbiIGSb4 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 7 Sep 2022 20:31:56 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 7 Sep 2022 18:21:07 +0200
+Date: Wed, 7 Sep 2022 20:31:53 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Gary Lin <glin@suse.com>
-Cc: grub-devel@gnu.org, Daniel Axtens <dja@axtens.net>,
- Luna Jernberg <droidbittin@gmail.com>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Marcel Langner <langner.marcel@myiq.de>, Hector Martin <marcan@marcan.st>,
- Patrick Steinhardt <ps@pks.im>
-Subject: Re: Slow(er) loading of Grub starting after commit 887f98f0d
-Message-ID: <20220907162107.zov2yixqtaswnxju@tomti.i.net-space.pl>
-References: <d423c383-50c0-6e20-bfd5-9e6df9d0e631@myiq.de>
- <20220902054528.uzdd4ite7ohncgtx@GaryLaptop>
+To: Theodore Ts'o <tytso@mit.edu>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] fs/ext2: ignore the large_dir incompat feature
+Message-ID: <20220907183153.67sfomf3pu4qfc4i@tomti.i.net-space.pl>
+References: <20220831024159.1219231-1-tytso@mit.edu>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220902054528.uzdd4ite7ohncgtx@GaryLaptop>
+In-Reply-To: <20220831024159.1219231-1-tytso@mit.edu>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -53,73 +48,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Sep 2022 16:21:43 -0000
+X-List-Received-Date: Wed, 07 Sep 2022 18:32:04 -0000
 
-Adding folks who may be interested in this...
-
-Sorry for delay but I was on vacation...
-
-Somehow related issue was reported here [1]...
-
-On Fri, Sep 02, 2022 at 01:45:28PM +0800, Gary Lin via Grub-devel wrote:
-> On Thu, Sep 01, 2022 at 06:44:24PM +0200, Marcel Langner via Grub-devel wrote:
-> > Hi,
-> > just subscribed coming from arch forum
-> > (https://bbs.archlinux.org/viewtopic.php?id=279006) to report slower loading
-> > of grub after commit 887f98f0d.
-> > The additional delay is around 20s and happens right after I get the message
-> > Slot 0 opened (as I have a luks encrypted partition) and after selecting a
-> > menu entry.
-> I also encountered a similar delay when backporting
-> 887f98f0db4..1df2934822df to openSUSE grub2. The loading of the grub2
-> menu with openSUSE theme was delayed around 2~3 seconds after applying
-> the patch set. Without the patch set, the menu showed right after the
-> "Welcome to Grub" message.
+On Tue, Aug 30, 2022 at 10:41:59PM -0400, Theodore Ts'o wrote:
+> Recently, ext4 added the a large_dRecently, ext4 added the a large_dir
+> feature, which adds support for a 3 level htree directory support.
 >
-> > From what I have figured out already a new way of allocating memory more
-> > dynamically was introduced.
-> > So I played a bit with the code and figured out, that increasing the newly
-> > introduced DEFAULT_HEAP_SIZE speeds up the boot process again, until it has
-> > reached no noticeable change from before. At 2MB it was already faster
-> > loading, at 4MB I could not see any difference from before the change
-> > anymore.
-> >
-> For my case, I have to increase the default heap size to 8MB to eliminate
-> the delay totally.
+> Grub supports existing file systems with htree directories by ignoring
+> their existence, and since the index nodes for the hash tree look like
+> deleted directory entries (by design), grub can simply do a brute
+> force O(n) linear search of directories.  The same is true for 3 level
+> deep htrees indicated by large_dir feature flag.
 >
-> > My guess is that the now additional calls to get the needed memory slows
-> > down the process. Not all users that reported in the arch forum seem to be
-> > impacted. I guess it depends on what modules they use and how much memory
-> > internally is used depending on what is individually configured and how
-> > (e.g. encryption, type of root fs...).
-> >
-> > I understood the former logic of allocation in a way that (if needed) either
-> > a maximum 1.6GB of memory is allocated or 1/4 of the installed memory. For
-> > my system the new code now starts at 1MB (instead of over 1GB) and needs to
-> > work its way up.
-> > This new way of allocating seems to try to not simply cancel if a hard coded
-> > allocation value fails but starts at a very low minimum and tries until the
-> > available system memory is really exhausted. So basically tries to also
-> > support lower memory situations better but assuming a minimum of 1MB.
-> > So far my understanding.
-> >
-> > Assuming my findings can be supported by you, maybe an adjusted allocation
-> > scheme where 1/4 of the available memory can be used as the default and if
-> > this is not 1MB one could still cancel and throw errors?
-> >
-> It sounds feasible to bring back the old heap size setting since the setting
-> already works for years, and the extra memory demands can be covered by the
-> new dynamic allocation patches.
+> Hence, it is safe for gub to ignore the large_dir incompat feature.
+>
+> Fixes: https://savannah.gnu.org/bugs/?61606
+>
+> Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 
-IMO it is an overkill. I think we should increase DEFAULT_HEAP_SIZE to
-32 MiB first as it was suggested by Daniel A. in the [1] thread. Or more
-if needed. I would revert old behavior if increasing DEFAULT_HEAP_SIZE
-does not work well.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Daniel A., could you also fix the issue which you mentioned here [2]?
+> ---
+>
+> I submitted this patch back in December 2021, not realizing that
+> apparently no one is actually scanning the bug tracking system on
+> savannah.gnu.org even though it is listed as the official bug tracking
+> system for GRUB.  So I'm trying to submit this via grub-devel.
+
+Thank you for sending this to grub-devel. Sadly due to lack of resources
+we are not able to actively check our bug tracking system. I will update
+the GRUB web page appropriately. Sorry for inconvenience.
 
 Daniel
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2022-08/msg00263.html
-[2] https://lists.gnu.org/archive/html/grub-devel/2022-08/msg00272.html
 
