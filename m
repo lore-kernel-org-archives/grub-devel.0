@@ -1,31 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oWHcJ-0007wk-Ab
-	for mharc-grub-devel@gnu.org; Thu, 08 Sep 2022 09:30:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56048)
+	id 1oWHcU-000808-4y
+	for mharc-grub-devel@gnu.org; Thu, 08 Sep 2022 09:31:02 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56050)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oWHcG-0007tG-Gz
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oWHcG-0007tI-KI
  for grub-devel@gnu.org; Thu, 08 Sep 2022 09:30:48 -0400
-Received: from dfw.source.kernel.org ([139.178.84.217]:59826)
+Received: from dfw.source.kernel.org ([139.178.84.217]:59806)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oWHcE-00036q-Hv
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oWHcE-00036a-HN
  for grub-devel@gnu.org; Thu, 08 Sep 2022 09:30:48 -0400
 Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id C208F61CE6;
- Thu,  8 Sep 2022 13:30:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CABFC4347C;
+ by dfw.source.kernel.org (Postfix) with ESMTPS id 8342461B51;
  Thu,  8 Sep 2022 13:30:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73BAC433D6;
+ Thu,  8 Sep 2022 13:30:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1662643845;
- bh=PUH8ubi1inN+sPHNwcOFPPEDn/oy1ETIJeGxkRhlphk=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=KiBGT4EIAXhprNYgy/uLPoyQaVcSrbMPqsrlmrx85a2RMNWP9SN0yLvQiS6DxAcsW
- WovV6r9ZvdJxasQkq6VtFp0FgWwN9JeMmal9n+qMa4YAXX/Sft+0oVjgmrM16TQzna
- kW8A2SBLiMMsXQ0xO2XxzTkaA1w3V8vTUcC5o/z30kERl7OrTSr1YfIxjqSeScZ2Ly
- 6awiBmUHAB9n4YmH3oZjTSEX/EywkhPx8ARWJxdftDco/48mHAVHVn2BrgCCiLnba1
- s5VwqH+bU9eXv4IujVDCloOiC8rUXqVgHGZFELavPcvT8kdwgjHka2i8mAU0lPGE2D
- gwIkQE5fvjWTQ==
+ s=k20201202; t=1662643842;
+ bh=2BzjO+dzcv5F215+93mf1Xff2OVO8e7VmTPhThJLlcQ=;
+ h=From:To:Cc:Subject:Date:From;
+ b=dZ4kJ2pekmnKCYGlRY9BqRYmzvGizz2Vv8Qe/NeJMAUySiZIKL2vDgHjfVwA0F+xh
+ jZIjjeO9LgMEA7pu6ohxQwoeRbIeXsv99Lmc4YyioDyfVtVHWQh8lAfuv7y3mjMRv5
+ gJgoXLLApItPXwfBCUujTM37fWa2C7DXUaYjlvs791nJRMUm4kvcKI+OwfFckHtGvD
+ SA/wXVdEyBUf93BDEUPyXZXLYKHc5q0mET4AtlB2oD4B+2609vvzLZ4G2MOqpI21AA
+ bfXjBExc93dgoN03Esy4ZlZj4A9iMQeXb0CGQllNu9+BctJWT50M6GFId5njK4Ctzk
+ 0MsC+RMH4LjPw==
 From: Ard Biesheuvel <ardb@kernel.org>
 To: grub-devel@gnu.org
 Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
@@ -36,25 +36,22 @@ Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
  dann frazier <dann.frazier@canonical.com>,
  Julian Andres Klode <julian.klode@canonical.com>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Subject: [PATCH v4 1/6] efi: move MS-DOS stub out of generic PE header
- definition
-Date: Thu,  8 Sep 2022 15:30:12 +0200
-Message-Id: <20220908133017.1464494-2-ardb@kernel.org>
+Subject: [PATCH v4 0/6] linux: implement LoadFile2 initrd loading
+Date: Thu,  8 Sep 2022 15:30:11 +0200
+Message-Id: <20220908133017.1464494-1-ardb@kernel.org>
 X-Mailer: git-send-email 2.35.1
-In-Reply-To: <20220908133017.1464494-1-ardb@kernel.org>
-References: <20220908133017.1464494-1-ardb@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3347; i=ardb@kernel.org;
- h=from:subject; bh=PUH8ubi1inN+sPHNwcOFPPEDn/oy1ETIJeGxkRhlphk=;
- b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBjGe5fPD5tXwbnUl9v/H2Wn94iMp9gbfbyl/gDTAwW
- 1AF0u5iJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYxnuXwAKCRDDTyI5ktmPJNSyDA
- CUA1RfyGDiRveQqPFNjoP8NqcXq9hy+h3r8EMwREIS9h7jDLFAzwrAG42AqQFJRYfqGESRCodp7x74
- PNFKEKrFfU4WNOsXRXsnrAt3fGHAuWiN6UNgCBLgH/imX7jX5zFX+polCBgxDi7hT/3pTnIrORK5WA
- fTapBNJj7+N7Heni8mcDVh8DFTreb08d4+hELhO3QuxZP0aSq8GPiXlwjDKtQBrVyegnGP/hQVM+ei
- o+4eQ3BvQ9yeSRJl11K4jXkfHlFvyBjuGwG+2qKSUoip+BAyukzr9XxnHpDmWF09HXy7wsaCx2TyQ7
- zJopvdltltOPgO0FzWeQx/NYBLul3t3bUJ9kJydybwo/S+832rS1Z0439bif3z//hTFWiUvcY9CoT8
- tUuJtSQAKfQNlg5BMm1c092XIUrgucirjJELMRTnZ/qsJCIsh5RqFBefMaoLHmiJ3KrS8BEk7mCdtc
- G+XiTEW/ii6btRS84d94ct389aFz7rcTzqt3PCK/vHTPY=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3632; i=ardb@kernel.org;
+ h=from:subject; bh=2BzjO+dzcv5F215+93mf1Xff2OVO8e7VmTPhThJLlcQ=;
+ b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBjGe5e1mY7gEBDGsoi90J7vbc7v3Zi2Ivn3rYJnx/Z
+ LNv8d2qJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCYxnuXgAKCRDDTyI5ktmPJBj4DA
+ CJ4BAwPvNwEUk909mIKtOssMpsPe21MP2S9s+RNQ1jQSjYh+nv1OitrCwkpcg7estwgl633lzq4v+r
+ fmP61Sdc0hnp7jDwzF93i/YhByzp7pUoyUEjnZDAL8fS5Tf88F8T1pK9vG8S5UQO5wIkkzjNfRQUe6
+ fo94XlWbXaaWxZZlX+JsohHhbrjeH43kYV+p4rki6exnXWYnpu1VmdWjny8M49qUueWdYN6t0Wy+4j
+ 8moA+HU7H/MbGX3l0SD5sQ9mXkvNXGlbUmz/xY25mJkoyvahlJaiEyuA8sOm+1CPnKMsLMMFfuWA3y
+ 2v1iUL3Wz8AgkOOh85zCn2yzIjrqBP0vKQztHpDfufJx+4TVuhN0a5DI6aTWmrYt8/eZiYtdz9cLzM
+ cx5Fb0OsJMOxklQs48XEHH/NG31oWcc3j1+1tYjVsp28+6GC4OgT6oTSjrh/C0EmnPFRP0iO2baXJI
+ AvyPvs5wRiNmt3nKK2exvnMcwO1ZQedYleZrPn+RYV+gA=
 X-Developer-Key: i=ardb@kernel.org; a=openpgp;
  fpr=F43D03328115A198C90016883D200E9CA6329909
 Content-Transfer-Encoding: 8bit
@@ -81,94 +78,83 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 08 Sep 2022 13:30:48 -0000
 
-The PE/COFF spec permits the COFF signature and file header to appear
-anywhere in the file, and the actual offset is recorded in 4 byte
-little endian field at offset 0x3c of the image.
+This implements the LoadFile2 initrd loading protocol, which is
+essentially a callback interface into the bootloader to load the initrd
+data into a caller provided buffer. This means the bootloader no longer
+has to contain any policy regarding where to load the initrd (which
+differs between architectures and kernel versions) and no longer has to
+manipulate arch specific data structures such as DT or struct bootparams
+to inform the OS where the initrd resides in memory. This is especially
+relevant for the upcoming LoongArch support, which does not use either
+DT or struct bootparams, and would have to rely on the initrd= command
+line interface, which is deprecated and of limited utility [0].
 
-When GRUB is emitted as a PE/COFF binary, we reuse the 128 byte MS-DOS
-stub (even for non-x86 architectures), putting the COFF signature and
-file header at offset 0x80. However, other PE/COFF images may use
-different values, and non-x86 Linux kernels use an offset of 0x40
-instead.
+Sample output from booting a recent Linux/arm64 kernel:
 
-So let's get rid of the grub_pe32_header struct from pe32.h, given that
-it does not represent anything defined by the PE/COFF spec. Instead,
-introduce a minimal struct grub_msdos_image_header type based on the
-PE/COFF spec's description of the image header, and use the offset
-recorded at file position 0x3c to discover the actual location of the PE
-signature and the COFF image header.
+  grub> insmod part_msdos
+  grub> linux (hd0,msdos1)/Image
+  grub> initrd (hd0,msdos1)/initrd.img
+  grub> boot
+  EFI stub: Booting Linux Kernel...
+  EFI stub: EFI_RNG_PROTOCOL unavailable, KASLR will be disabled
+  EFI stub: Generating empty DTB
+  EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+  EFI stub: Exiting boot services and installing virtual address map...
+  [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
 
-The remaining fields are moved into a struct grub_coff_image_header,
-which we will use later to access COFF header fields of arbitrary
-images (and which may therefore appear at different offsets)
+Changes since v3:
+- drop a couple of patches that have been merged independently in the
+  meantime
+- update patch #1 to read the PE image header offset from the file
+  instead of using the harcoded offset
+- add acks from Heinrich and Ilias
 
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
----
- grub-core/kern/efi/efi.c |  8 ++++++--
- include/grub/efi/pe32.h  | 16 ++++++++++++----
- 2 files changed, 18 insertions(+), 6 deletions(-)
+Changes since v2:
+- incorporate some ancient feedback from Daniel that I never saw until
+  today. (this is why I am sending two versions of the same series on
+  the same day - apologies for the spam)
 
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index e8a976a22f15..f85587d66635 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -302,7 +302,8 @@ grub_addr_t
- grub_efi_modules_addr (void)
- {
-   grub_efi_loaded_image_t *image;
--  struct grub_pe32_header *header;
-+  struct grub_msdos_image_header *dos_header;
-+  struct grub_coff_image_header *header;
-   struct grub_pe32_coff_header *coff_header;
-   struct grub_pe32_section_table *sections;
-   struct grub_pe32_section_table *section;
-@@ -313,7 +314,10 @@ grub_efi_modules_addr (void)
-   if (! image)
-     return 0;
- 
--  header = image->image_base;
-+  dos_header = (struct grub_msdos_image_header *)image->image_base;
-+
-+  header = (struct grub_coff_image_header *) ((char *) dos_header
-+                                              + dos_header->pe_signature_offset);
-   coff_header = &(header->coff_header);
-   sections
-     = (struct grub_pe32_section_table *) ((char *) coff_header
-diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
-index 0ed8781f0376..6688d96c0046 100644
---- a/include/grub/efi/pe32.h
-+++ b/include/grub/efi/pe32.h
-@@ -48,6 +48,17 @@
- 
- #define GRUB_PE32_MAGIC			0x5a4d
- 
-+struct grub_msdos_image_header
-+{
-+  /* This is always 'MZ'. (GRUB_PE32_MAGIC)  */
-+  grub_uint16_t msdos_magic;
-+
-+  grub_uint16_t reserved[29];
-+
-+  /* The file offset of the PE signature and COFF image header. */
-+  grub_uint32_t pe_signature_offset;
-+};
-+
- /* According to the spec, the minimal alignment is 512 bytes...
-    But some examples (such as EFI drivers in the Intel
-    Sample Implementation) use 32 bytes (0x20) instead, and it seems
-@@ -254,11 +265,8 @@ struct grub_pe32_section_table
- 
- #define GRUB_PE32_SIGNATURE_SIZE 4
- 
--struct grub_pe32_header
-+struct grub_coff_image_header
- {
--  /* This should be filled in with GRUB_PE32_MSDOS_STUB.  */
--  grub_uint8_t msdos_stub[GRUB_PE32_MSDOS_STUB_SIZE];
--
-   /* This is always PE\0\0.  */
-   char signature[GRUB_PE32_SIGNATURE_SIZE];
- 
+[0] The initrd= command line loader can only access files that reside on
+the same volume as the loaded image, which means GRUB would have to
+present this volume abstraction in order to serve the initrd file.
+Another reason why this method is problematic is generic EFI zboot,
+which is being added to Linux, and which calls loadimage on another,
+embedded PE/COFF image which would also need to expose this volume
+abstraction.
+
+Cc: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Leif Lindholm <quic_llindhol@quicinc.com>
+Cc: Nikita Ermakov <arei@altlinux.org>
+Cc: Atish Patra <atishp@atishpatra.org>
+Cc: Huacai Chen <chenhuacai@loongson.cn>
+Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: dann frazier <dann.frazier@canonical.com>
+Cc: Julian Andres Klode <julian.klode@canonical.com>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+
+Ard Biesheuvel (6):
+  efi: move MS-DOS stub out of generic PE header definition
+  linux/arm: unify ARM/arm64 vs Xen PE/COFF header handling
+  linux/arm: account for COFF headers appearing at unexpected offsets
+  efi/efinet: Don't close connections at fini_hw() time
+  efi: implement LoadFile2 initrd loading protocol for Linux
+  linux: ignore FDT unless we need to modify it
+
+ grub-core/commands/efi/lsefi.c     |   1 +
+ grub-core/kern/efi/efi.c           |   8 +-
+ grub-core/loader/arm64/linux.c     | 172 ++++++++++++++++++--
+ grub-core/loader/arm64/xen_boot.c  |  23 +--
+ grub-core/loader/efi/fdt.c         |   7 +-
+ grub-core/net/drivers/efi/efinet.c |  10 +-
+ grub-core/net/net.c                |   2 +-
+ include/grub/arm/linux.h           |   6 +
+ include/grub/arm64/linux.h         |   4 +
+ include/grub/efi/api.h             |  40 +++++
+ include/grub/efi/efi.h             |   4 +-
+ include/grub/efi/pe32.h            |  16 +-
+ include/grub/net.h                 |   3 +-
+ 13 files changed, 248 insertions(+), 48 deletions(-)
+
 -- 
 2.35.1
 
