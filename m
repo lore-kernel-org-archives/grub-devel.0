@@ -1,43 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oWMkr-00070i-Bm
-	for mharc-grub-devel@gnu.org; Thu, 08 Sep 2022 15:00:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58734)
+	id 1oWadX-00040f-3k
+	for mharc-grub-devel@gnu.org; Fri, 09 Sep 2022 05:49:23 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42198)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oWMkp-000701-Rq
- for grub-devel@gnu.org; Thu, 08 Sep 2022 14:59:59 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:39241)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oWMkn-0008Dq-Qo
- for grub-devel@gnu.org; Thu, 08 Sep 2022 14:59:59 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43094 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2135746AbiIHS7p (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 8 Sep 2022 20:59:45 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 8 Sep 2022 20:59:38 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Gary Lin <glin@suse.com>
-Cc: grub-devel@gnu.org, Daniel Axtens <dja@axtens.net>,
- Luna Jernberg <droidbittin@gmail.com>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Marcel Langner <langner.marcel@myiq.de>, Hector Martin <marcan@marcan.st>,
- Patrick Steinhardt <ps@pks.im>
-Subject: Re: Slow(er) loading of Grub starting after commit 887f98f0d
-Message-ID: <20220908185938.7rhscsdcgkpqtdvm@tomti.i.net-space.pl>
-References: <d423c383-50c0-6e20-bfd5-9e6df9d0e631@myiq.de>
- <20220902054528.uzdd4ite7ohncgtx@GaryLaptop>
- <20220907162107.zov2yixqtaswnxju@tomti.i.net-space.pl>
- <20220908074903.2pyzdjdi3uyxiim5@GaryLaptop>
+ (Exim 4.90_1) (envelope-from <dwagenknecht@emlix.com>)
+ id 1oWadV-0003yO-Hq
+ for grub-devel@gnu.org; Fri, 09 Sep 2022 05:49:21 -0400
+Received: from mx1.emlix.com ([136.243.223.33]:52806)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <dwagenknecht@emlix.com>)
+ id 1oWadT-0002DD-6S
+ for grub-devel@gnu.org; Fri, 09 Sep 2022 05:49:21 -0400
+Received: from mailer.emlix.com (p5098be52.dip0.t-ipconnect.de [80.152.190.82])
+ (using TLSv1.2 with cipher ADH-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by mx1.emlix.com (Postfix) with ESMTPS id 2574260564;
+ Fri,  9 Sep 2022 11:49:15 +0200 (CEST)
+From: Daniel Wagenknecht <dwagenknecht@emlix.com>
+To: grub-devel@gnu.org,
+	dkiper@net-space.pl
+Cc: development@efficientek.com,
+	sean@geanix.com,
+	mainlining@emlix.com
+Subject: [PATCH v2] search: Support searching for GPT partition label
+Date: Fri,  9 Sep 2022 11:49:13 +0200
+Message-Id: <20220909094913.2963273-1-dwagenknecht@emlix.com>
+X-Mailer: git-send-email 2.36.0
+In-Reply-To: <20220811192528.547c2e63@crass-HP-ZBook-15-G2>
+References: <20201123205157.87281-1-dwagenknecht@emlix.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20220908074903.2pyzdjdi3uyxiim5@GaryLaptop>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=136.243.223.33;
+ envelope-from=dwagenknecht@emlix.com; helo=mx1.emlix.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -55,86 +49,216 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Sep 2022 19:00:00 -0000
+X-List-Received-Date: Fri, 09 Sep 2022 09:49:21 -0000
 
-On Thu, Sep 08, 2022 at 03:49:03PM +0800, Gary Lin wrote:
-> On Wed, Sep 07, 2022 at 06:21:07PM +0200, Daniel Kiper wrote:
-> > Adding folks who may be interested in this...
-> >
-> > Sorry for delay but I was on vacation...
-> >
-> > Somehow related issue was reported here [1]...
-> >
-> > On Fri, Sep 02, 2022 at 01:45:28PM +0800, Gary Lin via Grub-devel wrote:
-> > > On Thu, Sep 01, 2022 at 06:44:24PM +0200, Marcel Langner via Grub-devel wrote:
-> > > > Hi,
-> > > > just subscribed coming from arch forum
-> > > > (https://bbs.archlinux.org/viewtopic.php?id=279006) to report slower loading
-> > > > of grub after commit 887f98f0d.
-> > > > The additional delay is around 20s and happens right after I get the message
-> > > > Slot 0 opened (as I have a luks encrypted partition) and after selecting a
-> > > > menu entry.
-> > > I also encountered a similar delay when backporting
-> > > 887f98f0db4..1df2934822df to openSUSE grub2. The loading of the grub2
-> > > menu with openSUSE theme was delayed around 2~3 seconds after applying
-> > > the patch set. Without the patch set, the menu showed right after the
-> > > "Welcome to Grub" message.
-> > >
-> > > > From what I have figured out already a new way of allocating memory more
-> > > > dynamically was introduced.
-> > > > So I played a bit with the code and figured out, that increasing the newly
-> > > > introduced DEFAULT_HEAP_SIZE speeds up the boot process again, until it has
-> > > > reached no noticeable change from before. At 2MB it was already faster
-> > > > loading, at 4MB I could not see any difference from before the change
-> > > > anymore.
-> > > >
-> > > For my case, I have to increase the default heap size to 8MB to eliminate
-> > > the delay totally.
-> > >
-> > > > My guess is that the now additional calls to get the needed memory slows
-> > > > down the process. Not all users that reported in the arch forum seem to be
-> > > > impacted. I guess it depends on what modules they use and how much memory
-> > > > internally is used depending on what is individually configured and how
-> > > > (e.g. encryption, type of root fs...).
-> > > >
-> > > > I understood the former logic of allocation in a way that (if needed) either
-> > > > a maximum 1.6GB of memory is allocated or 1/4 of the installed memory. For
-> > > > my system the new code now starts at 1MB (instead of over 1GB) and needs to
-> > > > work its way up.
-> > > > This new way of allocating seems to try to not simply cancel if a hard coded
-> > > > allocation value fails but starts at a very low minimum and tries until the
-> > > > available system memory is really exhausted. So basically tries to also
-> > > > support lower memory situations better but assuming a minimum of 1MB.
-> > > > So far my understanding.
-> > > >
-> > > > Assuming my findings can be supported by you, maybe an adjusted allocation
-> > > > scheme where 1/4 of the available memory can be used as the default and if
-> > > > this is not 1MB one could still cancel and throw errors?
-> > > >
-> > > It sounds feasible to bring back the old heap size setting since the setting
-> > > already works for years, and the extra memory demands can be covered by the
-> > > new dynamic allocation patches.
-> >
-> > IMO it is an overkill. I think we should increase DEFAULT_HEAP_SIZE to
-> > 32 MiB first as it was suggested by Daniel A. in the [1] thread. Or more
-> > if needed. I would revert old behavior if increasing DEFAULT_HEAP_SIZE
-> > does not work well.
-> >
-> 32 MiB sounds a good start. Besides the default heap size, I'm thinking
-> about setting a minimal size, say 1 MiB, for dynamic allocation. For
-> example, when the default heap is used up and the verifier is loading
-> several small files, allocating a large enough chunk beforehand may
-> reduce the frequency to go through the memory allocation path.
+GPT partitions have a name property that is useable for identifying the
+partition in Linux via root=PARTLABEL=<partlabel> boot argument or via
+/dev/disk/by-partlabel/<partlabel>. Add support for searching for it in
+GRUB. Compared to the fs label, the partition label does not change when
+reformatting a partition.
 
-Make sense for me.
+Signed-off-by: Daniel Wagenknecht <dwagenknecht@emlix.com>
+---
 
-I did a bit deeper investigation and found out that latest Debian
-testing kernel size is 7.3 MiB and the initrd with all drivers size is
-43 MiB. If we assume we will use 32 MiB as DEFAULT_HEAP_SIZE then the
-GRUB will need to call EFI alloc functions at least once. Potentially we
-could increase initial size to, e.g., 64 MiB. However, I think we should
-stay with 32 MiB to reduce minimal memory requirements to bare minimum
-which does not impact performance.
+This is a resend of a patch from 2020. Glenn Washburn suggested to rebase and
+resend with Daniel Kiper explicitely added to the recipients.
 
-Daniel
+The rebase required some changes to adapt to the changes in no_floppy search
+flags but is otherwise unchanged.
+
+Tested by manually searching for a partition by GPT partition label in grub in
+qemu.
+
+Cheers
+Daniel Wagenknecht
+
+
+ grub-core/Makefile.core.def           |  5 +++
+ grub-core/commands/search.c           | 57 +++++++++++++++++++++++++++
+ grub-core/commands/search_partlabel.c |  5 +++
+ grub-core/commands/search_wrap.c      |  9 ++++-
+ include/grub/search.h                 |  3 ++
+ 5 files changed, 77 insertions(+), 2 deletions(-)
+ create mode 100644 grub-core/commands/search_partlabel.c
+
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 5212dfab1..d76c47113 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1084,6 +1084,11 @@ module = {
+   common = commands/search_label.c;
+ };
+ 
++module = {
++  name = search_part_label;
++  common = commands/search_partlabel.c;
++};
++
+ module = {
+   name = setpci;
+   common = commands/setpci.c;
+diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
+index 263f1501c..56aa97278 100644
+--- a/grub-core/commands/search.c
++++ b/grub-core/commands/search.c
+@@ -30,6 +30,8 @@
+ #include <grub/i18n.h>
+ #include <grub/disk.h>
+ #include <grub/partition.h>
++#include <grub/gpt_partition.h>
++#include <grub/charset.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -54,6 +56,29 @@ struct search_ctx
+   int is_cache;
+ };
+ 
++/* helper for grub_search_part_label */
++static char *
++get_utf8 (grub_uint8_t *in, grub_size_t len)
++{
++  grub_uint8_t *buf;
++  grub_uint16_t *tmp;
++  grub_size_t i;
++
++  buf = grub_malloc (len *  GRUB_MAX_UTF8_PER_UTF16 + 1);
++  tmp = grub_malloc (len * sizeof (tmp[0]));
++  if (!buf || !tmp)
++    {
++      grub_free (buf);
++      grub_free (tmp);
++      return NULL;
++    }
++  for (i = 0; i < len; i++)
++    tmp[i] = grub_le_to_cpu16 (grub_get_unaligned16 (in + 2 * i));
++  *grub_utf16_to_utf8 (buf, tmp, len) = '\0';
++  grub_free (tmp);
++  return (char *) buf;
++}
++
+ /* Helper for FUNC_NAME.  */
+ static int
+ iterate_device (const char *name, void *data)
+@@ -110,6 +135,34 @@ iterate_device (const char *name, void *data)
+ 	}
+       grub_free (buf);
+     }
++#elif defined (DO_SEARCH_PART_LABEL)
++    {
++      grub_device_t dev;
++      char *buf;
++
++      dev = grub_device_open (name);
++      if (dev && dev->disk && dev->disk->partition)
++	{
++	  grub_partition_t p = dev->disk->partition;
++	  grub_disk_t disk = grub_disk_open(dev->disk->name);
++
++	  if (!disk)
++	    return 1;
++	  if (grub_strcmp (p->partmap->name, "gpt") == 0)
++	    {
++	      struct grub_gpt_partentry gptdata;
++
++	      if (grub_disk_read (disk, p->offset, p->index, sizeof (gptdata), &gptdata))
++		return 1;
++	      buf = get_utf8(gptdata.name, 36);
++	      if (compare_fn (buf, ctx->key) == 0)
++		found = 1;
++	      grub_free (buf);
++	    }
++	  grub_disk_close(disk);
++	  grub_device_close (dev);
++	}
++    }
+ #else
+     {
+       /* SEARCH_FS_UUID or SEARCH_LABEL */
+@@ -333,6 +386,8 @@ static grub_command_t cmd;
+ 
+ #ifdef DO_SEARCH_FILE
+ GRUB_MOD_INIT(search_fs_file)
++#elif defined (DO_SEARCH_PART_LABEL)
++GRUB_MOD_INIT(search_part_label)
+ #elif defined (DO_SEARCH_FS_UUID)
+ GRUB_MOD_INIT(search_fs_uuid)
+ #else
+@@ -347,6 +402,8 @@ GRUB_MOD_INIT(search_label)
+ 
+ #ifdef DO_SEARCH_FILE
+ GRUB_MOD_FINI(search_fs_file)
++#elif defined (DO_SEARCH_PART_LABEL)
++GRUB_MOD_FINI(search_part_label)
+ #elif defined (DO_SEARCH_FS_UUID)
+ GRUB_MOD_FINI(search_fs_uuid)
+ #else
+diff --git a/grub-core/commands/search_partlabel.c b/grub-core/commands/search_partlabel.c
+new file mode 100644
+index 000000000..8784d909e
+--- /dev/null
++++ b/grub-core/commands/search_partlabel.c
+@@ -0,0 +1,5 @@
++#define DO_SEARCH_PART_LABEL 1
++#define FUNC_NAME grub_search_part_label
++#define COMMAND_NAME "search.part_label"
++#define HELP_MESSAGE N_("Search devices by GPT partition label. If VARIABLE is specified, the first device found is set to a variable.")
++#include "search.c"
+diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
+index 318581f3b..6d1935bed 100644
+--- a/grub-core/commands/search_wrap.c
++++ b/grub-core/commands/search_wrap.c
+@@ -34,6 +34,8 @@ static const struct grub_arg_option options[] =
+     {"file",		'f', 0, N_("Search devices by a file."), 0, 0},
+     {"label",		'l', 0, N_("Search devices by a filesystem label."),
+      0, 0},
++    {"part-label",	0,   0, N_("Search devices by a GPT partition label."),
++     0, 0},
+     {"fs-uuid",		'u', 0, N_("Search devices by a filesystem UUID."),
+      0, 0},
+     {"set",		's', GRUB_ARG_OPTION_OPTIONAL,
+@@ -71,6 +73,7 @@ enum options
+   {
+     SEARCH_FILE,
+     SEARCH_LABEL,
++    SEARCH_PART_LABEL,
+     SEARCH_FS_UUID,
+     SEARCH_SET,
+     SEARCH_NO_FLOPPY,
+@@ -191,6 +194,8 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
+ 
+   if (state[SEARCH_LABEL].set)
+     grub_search_label (id, var, flags, hints, nhints);
++  else if (state[SEARCH_PART_LABEL].set)
++    grub_search_part_label (id, var, flags, hints, nhints);
+   else if (state[SEARCH_FS_UUID].set)
+     grub_search_fs_uuid (id, var, flags, hints, nhints);
+   else if (state[SEARCH_FILE].set)
+@@ -212,8 +217,8 @@ GRUB_MOD_INIT(search)
+ 			  GRUB_COMMAND_FLAG_EXTRACTOR | GRUB_COMMAND_ACCEPT_DASH,
+ 			  N_("[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT] ...]"
+ 			     " NAME"),
+-			  N_("Search devices by file, filesystem label"
+-			     " or filesystem UUID."
++			  N_("Search devices by file, filesystem label,"
++			     " GPT partition label or filesystem UUID."
+ 			     " If --set is specified, the first device found is"
+ 			     " set to a variable. If no variable name is"
+ 			     " specified, `root' is used."),
+diff --git a/include/grub/search.h b/include/grub/search.h
+index ffd2411ca..ce61078a0 100644
+--- a/include/grub/search.h
++++ b/include/grub/search.h
+@@ -35,5 +35,8 @@ void grub_search_fs_uuid (const char *key, const char *var,
+ void grub_search_label (const char *key, const char *var,
+ 			enum search_flags flags,
+ 			char **hints, unsigned nhints);
++void grub_search_part_label (const char *key, const char *var,
++			enum search_flags flags,
++			char **hints, unsigned nhints);
+ 
+ #endif
+-- 
+2.36.0
+
 
