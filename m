@@ -1,79 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oX1pe-0002tq-7V
-	for mharc-grub-devel@gnu.org; Sat, 10 Sep 2022 10:51:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57546)
+	id 1oX2Uw-0002dz-HD
+	for mharc-grub-devel@gnu.org; Sat, 10 Sep 2022 11:34:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39542)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1oX1pb-0002tJ-Ua
- for grub-devel@gnu.org; Sat, 10 Sep 2022 10:51:39 -0400
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b]:44928)
+ (Exim 4.90_1) (envelope-from <felipe.contreras@gmail.com>)
+ id 1oX1mh-0002IX-Un
+ for grub-devel@gnu.org; Sat, 10 Sep 2022 10:48:39 -0400
+Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332]:34317)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1oX1pa-0000zR-3B
- for grub-devel@gnu.org; Sat, 10 Sep 2022 10:51:39 -0400
-Received: by mail-pg1-x52b.google.com with SMTP id c24so4184175pgg.11
- for <grub-devel@gnu.org>; Sat, 10 Sep 2022 07:51:36 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <felipe.contreras@gmail.com>)
+ id 1oX1mf-0000e6-MM
+ for grub-devel@gnu.org; Sat, 10 Sep 2022 10:48:39 -0400
+Received: by mail-ot1-x332.google.com with SMTP id
+ q39-20020a056830442700b0063889adc0ddso2926584otv.1
+ for <grub-devel@gnu.org>; Sat, 10 Sep 2022 07:48:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:cc:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date;
- bh=jifH1hhtkWJOzkoZIvZSxJf9l90OY90EU4I305jNpWQ=;
- b=aetzw3uxQrtplugnAGFFEqCtaFTizaQKMID6ZxCc/Gwj7wWsd1TM264fEdYXBNVrf4
- ixAw96bxQdHIjl2FRD2Le8xxTCrVMfs/wRLAlwVGrDuPylylRhv5iWvSHpEpJVs/vIPs
- sqAIqaO09eDfDDe1c+CZlBfWaMrCb7Pk4/ldDZ9FOtNi/RdXp3OaJ52OjJnL66zRugnz
- Vx+fYzB/F09qxNYGplm2sWOkoB/+9jHI5MNDJo3MdwvWANNeP2dtgCfW+M1zfPecZV7R
- aOBI1XjZzkvpzhNW+Legz7eRDiU5wWUJDMdokmIgS3NiR4L2j3ziax8yzsf7YO+zC0zE
- sZnw==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date;
+ bh=7NWEtCtaK8zF50lZ6GNwJEkCYtQ9GZL+eW0xphqEfQg=;
+ b=GeQcsURarlG7ZZIZsG6M36rCsin3x5ULJMKIq3q7xT3PFIRepGN5g/c/471x8TEO8k
+ ElNROf4cCOTEmst2Gw1z1tJWODlgxMBdSQEG+A8QOCGuiwxDOlCSmVY3GL/Ps0w/FcNO
+ vMPqs3mMN8vmRlW+Fsr9Z0o9PXShaDqSofMIuRPzpPNnxfdNHk9Id7B6r/G56xk1tR2M
+ zs1sECZkBJAq35tmXxDeZe6sz06/U2huq/x4U6ACAIzflIizz9MSSBDCdK1QBXWKCNsd
+ QvkUTGJ94qen3lXpGS4gD1TLkFBIgEN7Y9qSsecD0VadH6uSmParupWg8tXJ04PFKyoa
+ D0vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:cc:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date;
- bh=jifH1hhtkWJOzkoZIvZSxJf9l90OY90EU4I305jNpWQ=;
- b=7gzjgwpmR4joJOlt5/xaIp7VFI0b5Vvi1QRxoVL+yEOrQ8oJvfZNcGkuQx76gieLmt
- 4awiv5MvP5S8G3/uBC6TNnOa/yrqsJ3NyT67tvXQfXCY31V0y+xiladqD3HDAWQzHHZj
- JVfO6CwZyZMwesrJss1SWqXTdZpF+eTs4M4xGzxCxsnqkyDLLRLjb4tn+uecCU8+qQd7
- 2k5Licl69uojaOtwkDEV3Xqguq/xjyCW93odhvLunK/iQ3TIEVgfPJCJGOOmk11fSJBk
- AxETZkojFln+V4eqPbDZaneyrTzpVSXkQxHXFwaHBV5+QNiwcgxu0CqPPtczbHdS/s02
- g5Iw==
-X-Gm-Message-State: ACgBeo246f+EY/6J0h/0PZmi+cEB69qliFA0zsSwUveCnqIs5/2mwJEo
- pYbAOTOmQUkFL9KTPnkIuA0zul/+3xttcw==
-X-Google-Smtp-Source: AA6agR6tk03yr8Xl442Pr0S3hmbYk8MyQn4bb8A68II9QrFHrLyO7ewrPTVAXjwbEJtHGWicN0nU0Q==
-X-Received: by 2002:a63:ff5a:0:b0:42c:61f:b81 with SMTP id
- s26-20020a63ff5a000000b0042c061f0b81mr16486506pgk.254.1662821495226; 
- Sat, 10 Sep 2022 07:51:35 -0700 (PDT)
-Received: from [0.0.0.0]
- (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date;
+ bh=7NWEtCtaK8zF50lZ6GNwJEkCYtQ9GZL+eW0xphqEfQg=;
+ b=2FS2aEAai2q7XnjdgSkMWU/aQn8itKFILJ7iP6E9FLqEMujz7aKzEdaNFtPDgyTNVQ
+ c3ggtSZbtd1o1tldFjL2jCvmQd0i+sWhMljwYfOC8eZlvkqbZQNX6IFDhiYSo/Tj2K7I
+ kkc71mayoQJ1xxHvYxC+6u48EIY9yP+LNiJJuVr2oZnR8MpvcPxwynPN5jrnwTIoatje
+ asIGKZ3uj4AL/EH6el6SFGsarH7HK1puhyI1Hh/LDKsj38H1iMwwraUT9QbUvIS8GHr4
+ yurwiDAJEGz7Fv8JFGyAZW7QInI+JG/2yNjksxShQTyK6e3ewqIRY9EJmP3br8Wjkbcj
+ lHCA==
+X-Gm-Message-State: ACgBeo1+c+dEqeJK09dC0xNcdHTK/K9RKG1sEOKW8vQ4uojWXlES5eon
+ TcV2ABxY2/2sMWGGp7Cdvgcl3Bvz+jM=
+X-Google-Smtp-Source: AA6agR6E+hZjdw1yD3uS2LVgtmT/0PGisKluo1GopVAcXP80xpJzWsMGxHBRtdWq1JGMbmdW2pyIrQ==
+X-Received: by 2002:a9d:748a:0:b0:637:1cf2:c8c4 with SMTP id
+ t10-20020a9d748a000000b006371cf2c8c4mr7382700otk.274.1662821315483; 
+ Sat, 10 Sep 2022 07:48:35 -0700 (PDT)
+Received: from localhost ([2806:2f0:4060:fff1:4ae7:daff:fe31:3285])
  by smtp.gmail.com with ESMTPSA id
- s9-20020a170902ea0900b0015e8d4eb26esm2372207plg.184.2022.09.10.07.51.31
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sat, 10 Sep 2022 07:51:34 -0700 (PDT)
-Message-ID: <bce06a36-24eb-12aa-c967-8f3bf466f09a@gmail.com>
-Date: Sat, 10 Sep 2022 22:51:30 +0800
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.13.0
-Subject: Re: Slow loading and GRUB work after commit 938c3760b
-Content-Language: en-US
+ f11-20020a9d7b4b000000b006394136eae0sm1419653oto.57.2022.09.10.07.48.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 10 Sep 2022 07:48:34 -0700 (PDT)
+From: Felipe Contreras <felipe.contreras@gmail.com>
 To: grub-devel@gnu.org
-References: <cc5b5650-a8ff-7702-2578-e3b606f88fb8@mail.ru>
-Cc: jim945@mail.ru, glin@suse.com, dja@axtens.net, dkiper@net-space.pl,
- droidbittin@gmail.com, heinrich.schuchardt@canonical.com,
- langner.marcel@myiq.de, marcan@marcan.st, ps@pks.im
-From: Zhang Boyang <zhangboyang.id@gmail.com>
-In-Reply-To: <cc5b5650-a8ff-7702-2578-e3b606f88fb8@mail.ru>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52b;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pg1-x52b.google.com
-X-Spam_score_int: -22
-X-Spam_score: -2.3
+Cc: Felipe Contreras <felipe.contreras@gmail.com>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Robbie Harwood <rharwood@redhat.com>, Dimitri John Ledkov <xnox@ubuntu.com>
+Subject: [PATCH] efi: add feature_efifwsetup_check
+Date: Sat, 10 Sep 2022 09:48:33 -0500
+Message-Id: <20220910144833.2986-1-felipe.contreras@gmail.com>
+X-Mailer: git-send-email 2.37.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::332;
+ envelope-from=felipe.contreras@gmail.com; helo=mail-ot1-x332.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-0.214, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Sat, 10 Sep 2022 11:34:21 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,34 +79,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Sep 2022 14:51:40 -0000
+X-List-Received-Date: Sat, 10 Sep 2022 14:48:40 -0000
 
-Hi
+In commit 26031d3b1 (efi: Don't display a uefi-firmware entry if it's
+not supported, 2022-08-18) an unconditional call to `fwsetup
+--is-supported` was added which causes the system to reboot if
+`grub-install` hasn't been run because `fwsetup` doesn't have the new
+option.
 
-On 2022/9/10 14:33, jim945 via Grub-devel wrote:
-> Hi,
-> 
-> I am compiling grubx64.efi with modulescpio exfat ext2 fat gzio iso9660 
-> loopback lzopio newc normal ntfs part_gpt part_msdos probe read search 
-> tar test configfile echo xzio squash4 sfs memdisk
-> 
-> The prefix is stored in the sfs container.
-> 
-> After applying patch 938c3760b, the boot time before the menu appears 
-> reaches 15-20 minutes. The work is very slow.
-> 
-> And in Qemu this problem does not appear.
-> 
+This is a huge regression.
 
-I'm not sure if this can help, could you please test if swapping "case 
-0:" and "case 1:" at this position can reduce the problem? 
-"https://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/kern/mm.c?id=d9b4638c50b16d4722e66d334e2c1a674b4a45cc#n443"
+To make sure `fwsetup --is-supported` works we add a new feature that
+only newer GRUB installations have: feature_efifwsetup_check.
 
-It seems GRUB is likely to try freeing disk cache first before 
-requesting new pages. Although I'm not sure, but I think swapping "case 
-0:" and "case 1:" may fix this problem.
+If the feature is available the current behavior is maintained (`fwsetup
+--is-supported`) but if it's not available the behavior before 26031d3b1
+is maintained (unconditionally show the menu entry on EFI platforms).
 
+Also do this only on the EFI platform as Dimitri John Ledkov suggested.
 
-Best Regards,
-Zhang Boyang
+Cc: Javier Martinez Canillas <javierm@redhat.com>
+Cc: Robbie Harwood <rharwood@redhat.com>
+Cc: Dimitri John Ledkov <xnox@ubuntu.com>
+Signed-off-by: Felipe Contreras <felipe.contreras@gmail.com>
+---
+ grub-core/normal/main.c         |  2 +-
+ util/grub.d/30_uefi-firmware.in | 16 +++++++++++-----
+ 2 files changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+index cb0e8e7fd..072e8e681 100644
+--- a/grub-core/normal/main.c
++++ b/grub-core/normal/main.c
+@@ -506,7 +506,7 @@ static const char *features[] = {
+   "feature_chainloader_bpb", "feature_ntldr", "feature_platform_search_hint",
+   "feature_default_font_path", "feature_all_video_module",
+   "feature_menuentry_id", "feature_menuentry_options", "feature_200_final",
+-  "feature_nativedisk_cmd", "feature_timeout_style"
++  "feature_nativedisk_cmd", "feature_timeout_style", "feature_efifwsetup_check"
+ };
+ 
+ GRUB_MOD_INIT(normal)
+diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware.in
+index c1731e5bb..c23d84741 100644
+--- a/util/grub.d/30_uefi-firmware.in
++++ b/util/grub.d/30_uefi-firmware.in
+@@ -31,10 +31,16 @@ LABEL="UEFI Firmware Settings"
+ gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
+ 
+ cat << EOF
+-fwsetup --is-supported
+-if [ "\$grub_platform" = "efi" -a "\$?" = 0 ]; then
+-	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
+-		fwsetup
+-	}
++if [ "\$grub_platform" = "efi" ]; then
++  if [ "\$feature_efifwsetup_check" = "y" ] ; then
++    fwsetup --is-supported
++  else
++    true
++  fi
++  if [ "\$?" = 0 ]; then
++	  menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
++		  fwsetup
++	  }
++  fi
+ fi
+ EOF
+-- 
+2.37.3
+
 
