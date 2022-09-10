@@ -1,41 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oWadX-00040f-3k
-	for mharc-grub-devel@gnu.org; Fri, 09 Sep 2022 05:49:23 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42198)
+	id 1oWuBa-0001Xr-Ow
+	for mharc-grub-devel@gnu.org; Sat, 10 Sep 2022 02:41:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52164)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dwagenknecht@emlix.com>)
- id 1oWadV-0003yO-Hq
- for grub-devel@gnu.org; Fri, 09 Sep 2022 05:49:21 -0400
-Received: from mx1.emlix.com ([136.243.223.33]:52806)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dwagenknecht@emlix.com>)
- id 1oWadT-0002DD-6S
- for grub-devel@gnu.org; Fri, 09 Sep 2022 05:49:21 -0400
-Received: from mailer.emlix.com (p5098be52.dip0.t-ipconnect.de [80.152.190.82])
- (using TLSv1.2 with cipher ADH-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by mx1.emlix.com (Postfix) with ESMTPS id 2574260564;
- Fri,  9 Sep 2022 11:49:15 +0200 (CEST)
-From: Daniel Wagenknecht <dwagenknecht@emlix.com>
-To: grub-devel@gnu.org,
-	dkiper@net-space.pl
-Cc: development@efficientek.com,
-	sean@geanix.com,
-	mainlining@emlix.com
-Subject: [PATCH v2] search: Support searching for GPT partition label
-Date: Fri,  9 Sep 2022 11:49:13 +0200
-Message-Id: <20220909094913.2963273-1-dwagenknecht@emlix.com>
-X-Mailer: git-send-email 2.36.0
-In-Reply-To: <20220811192528.547c2e63@crass-HP-ZBook-15-G2>
-References: <20201123205157.87281-1-dwagenknecht@emlix.com>
+ (Exim 4.90_1) (envelope-from <nfieraru@gmail.com>)
+ id 1oWuBN-0001XB-G5
+ for grub-devel@gnu.org; Sat, 10 Sep 2022 02:41:40 -0400
+Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f]:53091)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <nfieraru@gmail.com>)
+ id 1oWuBL-0007Ez-T1
+ for grub-devel@gnu.org; Sat, 10 Sep 2022 02:41:37 -0400
+Received: by mail-pj1-x102f.google.com with SMTP id pj10so3369579pjb.2
+ for <grub-devel@gnu.org>; Fri, 09 Sep 2022 23:41:33 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date; bh=oy5cbxYpKP7oNzr/k/YobYPutG7ITuB+uwMGW+F9NgA=;
+ b=Qd5fSpVIblh204s0cw8lUYkcrgcLumnAXTUzQEbrbUjVgkyZ5+9VkjK234l6mQSDkK
+ 1OnS/UUK4Ez/e4itaYdvVqlpKaAAlcD6oQKtNiUPh8km9vfXlqnpGpjmLIWgoWiHFL1Y
+ u5fV1Rd+JAdFy5+F6eKU+8vrVThus0l2FjCsc0Ihagng3GGpdUbavv15GIf/xhjmtQL1
+ 5y4Pt1OAxUV7GS5lgjrlb9OLELfjsiKZ8W/fTDtbvmMttWgul88geF1oEW5eNpntGUjs
+ FcM4W5o4HPjWShFpC7tDYHgrI5KgOF0kfzDt6NT1+y8wu0NpE64QWt7MH476Cy1X99VP
+ uEAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ :from:to:cc:subject:date;
+ bh=oy5cbxYpKP7oNzr/k/YobYPutG7ITuB+uwMGW+F9NgA=;
+ b=M3zBhONnbKy1v5lhfs4LuPbCuXTs6wqFxoZeEnG26PBl5913nlO8bJX2bLHGmsz0YX
+ k8TBZG4SFNjjfGb+ZQXOCHDTbtv1Njku7ul1WArJDfbfdU9PA6zr1F7VXVlR+28j7v6J
+ dcu04wet+Vhf9ViMzd8G9zxRC1+3+GlxdC/U28L5z9pj4Xpjhc6twmgTy2FW4WAGyV4o
+ YB2SOzAl1GVauB9dep3tE8npw0AUU3KOZuObewbgv8Mec0AmJF+LEC+EW8AjxO6HeSoT
+ pv2YCjWlhy0dPXqV+OKGtz6zkScdlZ/Hmrw86xqvSj8QnkPoY53ymlZYTe6w/Nw4zaTD
+ qF8A==
+X-Gm-Message-State: ACgBeo1OGoL1nq/Rt1s3G68i+Gr7gllLgIgPJw8kYVmh3btEZ2qOoGUf
+ 1069YkutWx3HXjAOyQ1qhuQCDnxtKbn+KjNYEpx1Tez0
+X-Google-Smtp-Source: AA6agR7/3yVyYyxy0yn7QQCeSLDwWULiqC4w64XLriRFTX84JhtqwgPQPPjexLQOExMwHGhOazO9KlOtM2oO2JqxJl4=
+X-Received: by 2002:a17:902:f712:b0:171:29d0:6f9f with SMTP id
+ h18-20020a170902f71200b0017129d06f9fmr17389014plo.84.1662792092028; Fri, 09
+ Sep 2022 23:41:32 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=136.243.223.33;
- envelope-from=dwagenknecht@emlix.com; helo=mx1.emlix.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+From: Nick F <nfieraru@gmail.com>
+Date: Sat, 10 Sep 2022 16:41:21 +1000
+Message-ID: <CAJC=hwfyOhjLu3m4zbVOjSrEOfxXJNeuB5RxRT_qTYpFj+wBTw@mail.gmail.com>
+Subject: Suggestion for grub beep notification
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="000000000000fb171605e84cf397"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
+ envelope-from=nfieraru@gmail.com; helo=mail-pj1-x102f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -49,216 +67,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Sep 2022 09:49:21 -0000
+X-List-Received-Date: Sat, 10 Sep 2022 06:41:45 -0000
 
-GPT partitions have a name property that is useable for identifying the
-partition in Linux via root=PARTLABEL=<partlabel> boot argument or via
-/dev/disk/by-partlabel/<partlabel>. Add support for searching for it in
-GRUB. Compared to the fs label, the partition label does not change when
-reformatting a partition.
+--000000000000fb171605e84cf397
+Content-Type: text/plain; charset="UTF-8"
 
-Signed-off-by: Daniel Wagenknecht <dwagenknecht@emlix.com>
----
+Hi guys,
 
-This is a resend of a patch from 2020. Glenn Washburn suggested to rebase and
-resend with Daniel Kiper explicitely added to the recipients.
+I am using grub to book a dual OS computer. When I start/restart the
+computer, I want to be notified by a beep, so I can make the OS selection.
+I enabled the beep by uncommenting the line GRUB_INIT_TUNE in
+/etc/default/grub but the beep comes up a few seconds before the grub  menu
+is displayed. While this is not a big issue, is it possible to change some
+configuration so that the beep happens after the start menu is displayed?
+It doesn't make much sense to me to have a beep then look at the black
+screen for five seconds or more before I can make a selection.
+ I use OpenSuse Leap 15.4 in case it matters.
 
-The rebase required some changes to adapt to the changes in no_floppy search
-flags but is otherwise unchanged.
+Kind regards,
+Nicolae
 
-Tested by manually searching for a partition by GPT partition label in grub in
-qemu.
+--000000000000fb171605e84cf397
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Cheers
-Daniel Wagenknecht
+<div dir=3D"ltr">Hi guys,<div><br><div>I am using grub to book a dual OS co=
+mputer. When I start/restart the computer, I want to be notified by a beep,=
+ so I can make the OS selection. I enabled the beep by uncommenting the lin=
+e GRUB_INIT_TUNE in /etc/default/grub but the beep comes up a few seconds b=
+efore the grub=C2=A0 menu is displayed. While this is not a big issue, is i=
+t possible to change some configuration so that the beep happens after the =
+start menu is displayed? It doesn&#39;t=C2=A0make much sense to me to=C2=A0=
+have a beep then look at the black screen for five seconds or more before I=
+ can make a selection.</div><div>=C2=A0I use OpenSuse Leap 15.4 in case it =
+matters.</div><div><br></div><div>Kind regards,</div><div>Nicolae</div></di=
+v></div>
 
-
- grub-core/Makefile.core.def           |  5 +++
- grub-core/commands/search.c           | 57 +++++++++++++++++++++++++++
- grub-core/commands/search_partlabel.c |  5 +++
- grub-core/commands/search_wrap.c      |  9 ++++-
- include/grub/search.h                 |  3 ++
- 5 files changed, 77 insertions(+), 2 deletions(-)
- create mode 100644 grub-core/commands/search_partlabel.c
-
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 5212dfab1..d76c47113 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1084,6 +1084,11 @@ module = {
-   common = commands/search_label.c;
- };
- 
-+module = {
-+  name = search_part_label;
-+  common = commands/search_partlabel.c;
-+};
-+
- module = {
-   name = setpci;
-   common = commands/setpci.c;
-diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
-index 263f1501c..56aa97278 100644
---- a/grub-core/commands/search.c
-+++ b/grub-core/commands/search.c
-@@ -30,6 +30,8 @@
- #include <grub/i18n.h>
- #include <grub/disk.h>
- #include <grub/partition.h>
-+#include <grub/gpt_partition.h>
-+#include <grub/charset.h>
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-@@ -54,6 +56,29 @@ struct search_ctx
-   int is_cache;
- };
- 
-+/* helper for grub_search_part_label */
-+static char *
-+get_utf8 (grub_uint8_t *in, grub_size_t len)
-+{
-+  grub_uint8_t *buf;
-+  grub_uint16_t *tmp;
-+  grub_size_t i;
-+
-+  buf = grub_malloc (len *  GRUB_MAX_UTF8_PER_UTF16 + 1);
-+  tmp = grub_malloc (len * sizeof (tmp[0]));
-+  if (!buf || !tmp)
-+    {
-+      grub_free (buf);
-+      grub_free (tmp);
-+      return NULL;
-+    }
-+  for (i = 0; i < len; i++)
-+    tmp[i] = grub_le_to_cpu16 (grub_get_unaligned16 (in + 2 * i));
-+  *grub_utf16_to_utf8 (buf, tmp, len) = '\0';
-+  grub_free (tmp);
-+  return (char *) buf;
-+}
-+
- /* Helper for FUNC_NAME.  */
- static int
- iterate_device (const char *name, void *data)
-@@ -110,6 +135,34 @@ iterate_device (const char *name, void *data)
- 	}
-       grub_free (buf);
-     }
-+#elif defined (DO_SEARCH_PART_LABEL)
-+    {
-+      grub_device_t dev;
-+      char *buf;
-+
-+      dev = grub_device_open (name);
-+      if (dev && dev->disk && dev->disk->partition)
-+	{
-+	  grub_partition_t p = dev->disk->partition;
-+	  grub_disk_t disk = grub_disk_open(dev->disk->name);
-+
-+	  if (!disk)
-+	    return 1;
-+	  if (grub_strcmp (p->partmap->name, "gpt") == 0)
-+	    {
-+	      struct grub_gpt_partentry gptdata;
-+
-+	      if (grub_disk_read (disk, p->offset, p->index, sizeof (gptdata), &gptdata))
-+		return 1;
-+	      buf = get_utf8(gptdata.name, 36);
-+	      if (compare_fn (buf, ctx->key) == 0)
-+		found = 1;
-+	      grub_free (buf);
-+	    }
-+	  grub_disk_close(disk);
-+	  grub_device_close (dev);
-+	}
-+    }
- #else
-     {
-       /* SEARCH_FS_UUID or SEARCH_LABEL */
-@@ -333,6 +386,8 @@ static grub_command_t cmd;
- 
- #ifdef DO_SEARCH_FILE
- GRUB_MOD_INIT(search_fs_file)
-+#elif defined (DO_SEARCH_PART_LABEL)
-+GRUB_MOD_INIT(search_part_label)
- #elif defined (DO_SEARCH_FS_UUID)
- GRUB_MOD_INIT(search_fs_uuid)
- #else
-@@ -347,6 +402,8 @@ GRUB_MOD_INIT(search_label)
- 
- #ifdef DO_SEARCH_FILE
- GRUB_MOD_FINI(search_fs_file)
-+#elif defined (DO_SEARCH_PART_LABEL)
-+GRUB_MOD_FINI(search_part_label)
- #elif defined (DO_SEARCH_FS_UUID)
- GRUB_MOD_FINI(search_fs_uuid)
- #else
-diff --git a/grub-core/commands/search_partlabel.c b/grub-core/commands/search_partlabel.c
-new file mode 100644
-index 000000000..8784d909e
---- /dev/null
-+++ b/grub-core/commands/search_partlabel.c
-@@ -0,0 +1,5 @@
-+#define DO_SEARCH_PART_LABEL 1
-+#define FUNC_NAME grub_search_part_label
-+#define COMMAND_NAME "search.part_label"
-+#define HELP_MESSAGE N_("Search devices by GPT partition label. If VARIABLE is specified, the first device found is set to a variable.")
-+#include "search.c"
-diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
-index 318581f3b..6d1935bed 100644
---- a/grub-core/commands/search_wrap.c
-+++ b/grub-core/commands/search_wrap.c
-@@ -34,6 +34,8 @@ static const struct grub_arg_option options[] =
-     {"file",		'f', 0, N_("Search devices by a file."), 0, 0},
-     {"label",		'l', 0, N_("Search devices by a filesystem label."),
-      0, 0},
-+    {"part-label",	0,   0, N_("Search devices by a GPT partition label."),
-+     0, 0},
-     {"fs-uuid",		'u', 0, N_("Search devices by a filesystem UUID."),
-      0, 0},
-     {"set",		's', GRUB_ARG_OPTION_OPTIONAL,
-@@ -71,6 +73,7 @@ enum options
-   {
-     SEARCH_FILE,
-     SEARCH_LABEL,
-+    SEARCH_PART_LABEL,
-     SEARCH_FS_UUID,
-     SEARCH_SET,
-     SEARCH_NO_FLOPPY,
-@@ -191,6 +194,8 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
- 
-   if (state[SEARCH_LABEL].set)
-     grub_search_label (id, var, flags, hints, nhints);
-+  else if (state[SEARCH_PART_LABEL].set)
-+    grub_search_part_label (id, var, flags, hints, nhints);
-   else if (state[SEARCH_FS_UUID].set)
-     grub_search_fs_uuid (id, var, flags, hints, nhints);
-   else if (state[SEARCH_FILE].set)
-@@ -212,8 +217,8 @@ GRUB_MOD_INIT(search)
- 			  GRUB_COMMAND_FLAG_EXTRACTOR | GRUB_COMMAND_ACCEPT_DASH,
- 			  N_("[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT] ...]"
- 			     " NAME"),
--			  N_("Search devices by file, filesystem label"
--			     " or filesystem UUID."
-+			  N_("Search devices by file, filesystem label,"
-+			     " GPT partition label or filesystem UUID."
- 			     " If --set is specified, the first device found is"
- 			     " set to a variable. If no variable name is"
- 			     " specified, `root' is used."),
-diff --git a/include/grub/search.h b/include/grub/search.h
-index ffd2411ca..ce61078a0 100644
---- a/include/grub/search.h
-+++ b/include/grub/search.h
-@@ -35,5 +35,8 @@ void grub_search_fs_uuid (const char *key, const char *var,
- void grub_search_label (const char *key, const char *var,
- 			enum search_flags flags,
- 			char **hints, unsigned nhints);
-+void grub_search_part_label (const char *key, const char *var,
-+			enum search_flags flags,
-+			char **hints, unsigned nhints);
- 
- #endif
--- 
-2.36.0
-
+--000000000000fb171605e84cf397--
 
