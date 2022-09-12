@@ -1,80 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oXgf1-0000Hv-Iq
-	for mharc-grub-devel@gnu.org; Mon, 12 Sep 2022 06:27:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33998)
+	id 1oXgzt-00020e-P3
+	for mharc-grub-devel@gnu.org; Mon, 12 Sep 2022 06:49:01 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59476)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oXgez-00008u-43
- for grub-devel@gnu.org; Mon, 12 Sep 2022 06:27:25 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:32682)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oXget-0007ml-1z
- for grub-devel@gnu.org; Mon, 12 Sep 2022 06:27:23 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1662978435;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=+4StsMgCjsAiGRGMp9clotrljEH4/NKBSWhRRrYK6lM=;
- b=AAA75AUBX/JYww0QgWG3RJY83dyUTNLrqIdwt+PsbdH+qyxbRscpQeeKBVXpnA7QrHhHEi
- xOdrw9/V7xMl33oQGPiADCNZhDADb5qkMgO/VjMRORnl6XZEoCojhZ7vRkwLQJQ/CibVY5
- MmvpOvssi/IeWsXR9MC48BiWU2ZZbSI=
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-203-cSEqzD6xMt-xJ9g51cZVfw-1; Mon, 12 Sep 2022 06:27:06 -0400
-X-MC-Unique: cSEqzD6xMt-xJ9g51cZVfw-1
-Received: by mail-qk1-f200.google.com with SMTP id
- g6-20020a05620a40c600b006bbdeb0b1f2so7030350qko.22
- for <grub-devel@gnu.org>; Mon, 12 Sep 2022 03:27:06 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <felipe.contreras@gmail.com>)
+ id 1oXgzo-0001yK-Jh
+ for grub-devel@gnu.org; Mon, 12 Sep 2022 06:48:57 -0400
+Received: from mail-ed1-x533.google.com ([2a00:1450:4864:20::533]:37643)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <felipe.contreras@gmail.com>)
+ id 1oXgzm-0002om-B5
+ for grub-devel@gnu.org; Mon, 12 Sep 2022 06:48:55 -0400
+Received: by mail-ed1-x533.google.com with SMTP id a41so256459edf.4
+ for <grub-devel@gnu.org>; Mon, 12 Sep 2022 03:48:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date;
+ bh=q3w+NihtdfautgK8lvWTrB6NOgJv3BUF7lpHh0l7gmY=;
+ b=G87VFjvrOzuT2thUzSFmOr9aRsS7kA0CSyCuvcHRDdt745ukb+8iataEgSZpcdBFFK
+ Gwf566H+/4i7EwLqBF58sER4Z0nUg1MWJVqJML9W96tASNCfftYKpE5qDr95KPh3GysX
+ ubfmS4PQ6fC3Ns72D9BN4sfCvHWSsvFvjYHalRrVdtTiHrdcuQgAtS/ad6K2O46tDsj8
+ nS/ggsZ+ofQbAnA+UtiNQXrDDjy/qnM5dc00gdo6esUKvpKbGc36OH5h9A3z/etltRW6
+ IGZUthsxmQV+iQS7V7nxnQY4fJslx26V9rOq81Bl41lrKoabjkjd2SrQjue/+6Ihx7Df
+ 5z6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:x-gm-message-state:from:to:cc:subject:date;
- bh=+4StsMgCjsAiGRGMp9clotrljEH4/NKBSWhRRrYK6lM=;
- b=2uDkPXJhpYw2m8/Bh3VHLAneaD59B356M6D1bZJ08ww18eHxsQ0MQ3B8Y4wL/K1U6m
- HJFDsjPnSvtyc12JMBTzwkp27seqWnLGIeUsBXffO85xfUkZEMd9CA2HNvzZB08Nyb9g
- 3aiOwqqxuyTOQhKWyexV0MQGzOuyfpzKOSGpBoetpID6D6mA7ZXjjPYoAvzeKi69w7pN
- WcKvaDdioEU5IUvCBJS8lq09ib0J2wc6hNX6lu7MV4Me5/oEPwbR2EfDbZkPWUm7hacn
- 0RAkXUTcyFUWX/p0p21Zm3ZRPi+8QwLndh9CZKduVVzdD8xrqxDM1VJcbIAGoAnhq/05
- 28bQ==
-X-Gm-Message-State: ACgBeo2rNi6zymX+cS6UE51GfECCrZSqtQ3CU1lDAzgfT2rbhMfoHlyc
- OBlk1srP25oLXYJa1TLGax7lou/6umbVUT0xMQeOFvFin4AdasEcQNZIqxbs53CtMXubGyPyx3Q
- ado0MeTf6eNw=
-X-Received: by 2002:a05:620a:2809:b0:6bc:5e0d:d7b1 with SMTP id
- f9-20020a05620a280900b006bc5e0dd7b1mr18362796qkp.545.1662978426111; 
- Mon, 12 Sep 2022 03:27:06 -0700 (PDT)
-X-Google-Smtp-Source: AA6agR48fsBigcW1N0d4vCmfzCAN8FdCpUI6etbnIzxf8KEKblfopwiYPa4vT2twaOxcy7ErNRf0oA==
-X-Received: by 2002:a05:620a:2809:b0:6bc:5e0d:d7b1 with SMTP id
- f9-20020a05620a280900b006bc5e0dd7b1mr18362781qkp.545.1662978425769; 
- Mon, 12 Sep 2022 03:27:05 -0700 (PDT)
-Received: from localhost (pool-96-252-89-222.bstnma.fios.verizon.net.
- [96.252.89.222]) by smtp.gmail.com with ESMTPSA id
- s5-20020a05620a254500b006b9b7879964sm7319545qko.28.2022.09.12.03.27.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 12 Sep 2022 03:27:05 -0700 (PDT)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Felipe Contreras <felipe.contreras@gmail.com>, grub-devel@gnu.org
-Cc: Felipe Contreras <felipe.contreras@gmail.com>, Javier Martinez Canillas
- <javierm@redhat.com>, Dimitri John Ledkov <xnox@ubuntu.com>
-Subject: Re: [PATCH] efi: add feature_efifwsetup_check
-In-Reply-To: <20220910144833.2986-1-felipe.contreras@gmail.com>
-References: <20220910144833.2986-1-felipe.contreras@gmail.com>
-Date: Mon, 12 Sep 2022 06:26:59 -0400
-Message-ID: <jlgsfkwubv0.fsf@redhat.com>
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date;
+ bh=q3w+NihtdfautgK8lvWTrB6NOgJv3BUF7lpHh0l7gmY=;
+ b=sEK+YLF9JIjXu4Jb383SVI5sVtXpFZJfwGBCg/oO6k6uWph5TIF/FEfEqBhA3V+A7R
+ YEwka8Xkw8hysxqXlZ7dVnMJnPglEUifmbqXYZXvCT5LNgM1VRjPhiBrbsO6IEHCiSfR
+ IVnCN4Gj853medke2idksip9Gp2amPielv1B7jt2XPJrg4v2ncsUrMI5T6OTVvRdbvXP
+ LHc666LyARwz2GGTWPor4BoH1JogzzlKvVGBHAmPY4GIRgPXKMBwFxywTKnikR9+zpSo
+ t4i3KA765j7d0ly5F7ER5wrTcseva6j+qIFG+jTPTAeiWed54YZe7rVciQXJ0BP2yOX0
+ K9Pg==
+X-Gm-Message-State: ACgBeo0dUZIUsp105eirhYrMvNsJ6JFySl5vfHtyOHBLgBVgbczc3hiH
+ 4HcbXZHTsMmzpat4qeigmeyuSW71+NlD9COfCcs=
+X-Google-Smtp-Source: AA6agR40cl9YWuXjvp1PK9xI5sRnsQDOKxvXO2l420foy73QfxpAN57IbrJwAkRlTrz2K+AAHMQzElA1OwdfvqB81No=
+X-Received: by 2002:aa7:cc8a:0:b0:446:7668:2969 with SMTP id
+ p10-20020aa7cc8a000000b0044676682969mr5511016edt.206.1662979731715; Mon, 12
+ Sep 2022 03:48:51 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+References: <20220910144833.2986-1-felipe.contreras@gmail.com>
+ <jlgsfkwubv0.fsf@redhat.com>
+In-Reply-To: <jlgsfkwubv0.fsf@redhat.com>
+From: Felipe Contreras <felipe.contreras@gmail.com>
+Date: Mon, 12 Sep 2022 05:48:40 -0500
+Message-ID: <CAMP44s38hqVm4SN3wCoKgdnPbbAv9EbFjbij0p2c1=ee6C_EgQ@mail.gmail.com>
+Subject: Re: [PATCH] efi: add feature_efifwsetup_check
+To: Robbie Harwood <rharwood@redhat.com>
+Cc: grub-devel@gnu.org, Javier Martinez Canillas <javierm@redhat.com>, 
+ Dimitri John Ledkov <xnox@ubuntu.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2a00:1450:4864:20::533;
+ envelope-from=felipe.contreras@gmail.com; helo=mail-ed1-x533.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, T_SCC_BODY_TEXT_LINE=-0.01,
- T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -87,112 +73,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Sep 2022 10:27:25 -0000
+X-List-Received-Date: Mon, 12 Sep 2022 10:48:57 -0000
 
---=-=-=
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-
-Felipe Contreras <felipe.contreras@gmail.com> writes:
-
-> In commit 26031d3b1 (efi: Don't display a uefi-firmware entry if it's
-> not supported, 2022-08-18) an unconditional call to `fwsetup
-> --is-supported` was added which causes the system to reboot if
-> `grub-install` hasn't been run because `fwsetup` doesn't have the new
-> option.
+On Mon, Sep 12, 2022 at 5:27 AM Robbie Harwood <rharwood@redhat.com> wrote:
 >
-> This is a huge regression.
+> Felipe Contreras <felipe.contreras@gmail.com> writes:
 >
-> To make sure `fwsetup --is-supported` works we add a new feature that
-> only newer GRUB installations have: feature_efifwsetup_check.
+> > In commit 26031d3b1 (efi: Don't display a uefi-firmware entry if it's
+> > not supported, 2022-08-18) an unconditional call to `fwsetup
+> > --is-supported` was added which causes the system to reboot if
+> > `grub-install` hasn't been run because `fwsetup` doesn't have the new
+> > option.
+> >
+> > This is a huge regression.
+> >
+> > To make sure `fwsetup --is-supported` works we add a new feature that
+> > only newer GRUB installations have: feature_efifwsetup_check.
+> >
+> > If the feature is available the current behavior is maintained (`fwsetup
+> > --is-supported`) but if it's not available the behavior before 26031d3b1
+> > is maintained (unconditionally show the menu entry on EFI platforms).
+> >
+> > Also do this only on the EFI platform as Dimitri John Ledkov suggested.
+> >
+> > Cc: Javier Martinez Canillas <javierm@redhat.com>
+> > Cc: Robbie Harwood <rharwood@redhat.com>
+> > Cc: Dimitri John Ledkov <xnox@ubuntu.com>
+> > Signed-off-by: Felipe Contreras <felipe.contreras@gmail.com>
+> > ---
+> >  grub-core/normal/main.c         |  2 +-
+> >  util/grub.d/30_uefi-firmware.in | 16 +++++++++++-----
+> >  2 files changed, 12 insertions(+), 6 deletions(-)
+> >
+> > diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+> > index cb0e8e7fd..072e8e681 100644
+> > --- a/grub-core/normal/main.c
+> > +++ b/grub-core/normal/main.c
+> > @@ -506,7 +506,7 @@ static const char *features[] = {
+> >    "feature_chainloader_bpb", "feature_ntldr", "feature_platform_search_hint",
+> >    "feature_default_font_path", "feature_all_video_module",
+> >    "feature_menuentry_id", "feature_menuentry_options", "feature_200_final",
+> > -  "feature_nativedisk_cmd", "feature_timeout_style"
+> > +  "feature_nativedisk_cmd", "feature_timeout_style", "feature_efifwsetup_check"
+> >  };
+> >
+> >  GRUB_MOD_INIT(normal)
+> > diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware.in
+> > index c1731e5bb..c23d84741 100644
+> > --- a/util/grub.d/30_uefi-firmware.in
+> > +++ b/util/grub.d/30_uefi-firmware.in
+> > @@ -31,10 +31,16 @@ LABEL="UEFI Firmware Settings"
+> >  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
+> >
+> >  cat << EOF
+> > -fwsetup --is-supported
+> > -if [ "\$grub_platform" = "efi" -a "\$?" = 0 ]; then
+> > -     menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
+> > -             fwsetup
+> > -     }
+> > +if [ "\$grub_platform" = "efi" ]; then
+> > +  if [ "\$feature_efifwsetup_check" = "y" ] ; then
+> > +    fwsetup --is-supported
+> > +  else
+> > +    true
+> > +  fi
+> > +  if [ "\$?" = 0 ]; then
+> > +       menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
+> > +               fwsetup
+> > +       }
+> > +  fi
+> >  fi
+> >  EOF
+> > --
+> > 2.37.3
 >
-> If the feature is available the current behavior is maintained (`fwsetup
-> --is-supported`) but if it's not available the behavior before 26031d3b1
-> is maintained (unconditionally show the menu entry on EFI platforms).
->
-> Also do this only on the EFI platform as Dimitri John Ledkov suggested.
->
-> Cc: Javier Martinez Canillas <javierm@redhat.com>
-> Cc: Robbie Harwood <rharwood@redhat.com>
-> Cc: Dimitri John Ledkov <xnox@ubuntu.com>
-> Signed-off-by: Felipe Contreras <felipe.contreras@gmail.com>
-> ---
->  grub-core/normal/main.c         |  2 +-
->  util/grub.d/30_uefi-firmware.in | 16 +++++++++++-----
->  2 files changed, 12 insertions(+), 6 deletions(-)
->
-> diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-> index cb0e8e7fd..072e8e681 100644
-> --- a/grub-core/normal/main.c
-> +++ b/grub-core/normal/main.c
-> @@ -506,7 +506,7 @@ static const char *features[] =3D {
->    "feature_chainloader_bpb", "feature_ntldr", "feature_platform_search_h=
-int",
->    "feature_default_font_path", "feature_all_video_module",
->    "feature_menuentry_id", "feature_menuentry_options", "feature_200_fina=
-l",
-> -  "feature_nativedisk_cmd", "feature_timeout_style"
-> +  "feature_nativedisk_cmd", "feature_timeout_style", "feature_efifwsetup=
-_check"
->  };
->=20=20
->  GRUB_MOD_INIT(normal)
-> diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmwa=
-re.in
-> index c1731e5bb..c23d84741 100644
-> --- a/util/grub.d/30_uefi-firmware.in
-> +++ b/util/grub.d/30_uefi-firmware.in
-> @@ -31,10 +31,16 @@ LABEL=3D"UEFI Firmware Settings"
->  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n"=
- >&2
->=20=20
->  cat << EOF
-> -fwsetup --is-supported
-> -if [ "\$grub_platform" =3D "efi" -a "\$?" =3D 0 ]; then
-> -	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
-> -		fwsetup
-> -	}
-> +if [ "\$grub_platform" =3D "efi" ]; then
-> +  if [ "\$feature_efifwsetup_check" =3D "y" ] ; then
-> +    fwsetup --is-supported
-> +  else
-> +    true
-> +  fi
-> +  if [ "\$?" =3D 0 ]; then
-> +	  menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
-> +		  fwsetup
-> +	  }
-> +  fi
->  fi
->  EOF
-> --=20
-> 2.37.3
+> Thanks for your interest, but I prefer Javier's proposed approach.
 
-Thanks for your interest, but I prefer Javier's proposed approach.
+Just to be clear: Javier's patch will *always* show a menu entry for
+UEFI firmware UI, even if the machine doesn't support it, so the user
+will click the entry, and an error will appear.
 
-Be well,
-=2D-Robbie
+And also will make it so nothing uses `fwsetup --is-supported`. Should
+the option be removed then?
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmMfCXMUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEJS2BAAu7uT0ODlWqkXcVi8/ueduPqchZCR
-UH62lxqAR2kULtXjvTvbE/oWyg72NN3qXAImvcHPomQNeDln2ps9U+p6TUwWb5c9
-ROMpZ5YaZaqiDzTNZjhkCxjlEw/OCRq1qg5ZI+55iI49s7vZtA8XF6+4QCCQYa/c
-oKvDCiRidu12U1so1rhptksSIUYWMoahU4YoPRZ3eQOaaPbkt33ww5iIX16pD898
-VnJu5iT4wabFmlfpi6P0ya2gcFhiF2tuMv9uPLnPPPBqw6sRdDdT5C7rHEsWAoKR
-UUxANPWLO+0StJSmr86e1K2Igd27/5zMbUUHubVZvr1Y8FXvHLxtsoBbRaSyXkt7
-ddz4tS1/MCH02dOeVmCiMIrB9t9vzCRh0uZMbsl1Y41H7OC1+nSkhOtKclYyRwdP
-UgDM6N0yZy7p1lT6KaCLCQxhjkTKu4SNpQHFKAwfXD7VaoFHsw5cQemK8yFmNV2/
-7658pp/y7PRkl0JZxudGomkvi0GCm/Z+Hxs4i0Jcqi70okSv1r2LMYKYFTCgWTec
-0IB5GJiki1CasdQM9cMqG43QFXVufUzB4o6hjL4Zn9VtDoeV6zsaTTjhJ4UHB1ko
-JzqRQeHKSsxug0PUc8T2bV9tq8n1m2MCUzxsHerR+mTvHhAelEFn4ygRrOBgltN6
-U0fn3GRvKQgbfqk=
-=HwGk
------END PGP SIGNATURE-----
---=-=-=--
-
+-- 
+Felipe Contreras
 
