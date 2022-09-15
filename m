@@ -1,50 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oYhQp-0003Wr-Sr
-	for mharc-grub-devel@gnu.org; Thu, 15 Sep 2022 01:28:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50986)
+	id 1oYnpf-0006Ir-Hi
+	for mharc-grub-devel@gnu.org; Thu, 15 Sep 2022 08:19:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47414)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1oYhQn-0003Wg-Q6
- for grub-devel@gnu.org; Thu, 15 Sep 2022 01:28:58 -0400
-Received: from mail-4317.proton.ch ([185.70.43.17]:48013)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1oYhQi-0007ZW-HC
- for grub-devel@gnu.org; Thu, 15 Sep 2022 01:28:57 -0400
-Date: Thu, 15 Sep 2022 05:28:40 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
- s=protonmail; t=1663219723; x=1663478923;
- bh=pvF1V4HfYx8C+qJ/toVNUxXFp5U8ERS4wsqxqKm6O88=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID;
- b=rtByTIW83fp4eX8FwnRTFWPuslw5mVOQzJen3ajUuvKmaTQr8Mee6OCeRUcUsHQB0
- 8OMWnfC0+k3GS2MieiXP1Kz9kL0Gr+NwcfaCNDW8NzNH5ivnz/POQHtDF97LWtChzf
- wtTWZYHEL7D+kSrv7mFNXSxVxDKwdlUV1cPOpbL0xrt2/CCSN+uHV8JQtx7rZwg6Qr
- itM2AmmCX9AcFQkIRWLEmQ5B1WgolbbhoKZBBEJRrP56XR16d1I79O3Oi4KGFjzyeE
- UJszCXDTjmx3GW5gSdaojI063JKgcZqwViXlCf6XZkA8Xwzu1AcKg02LxXZ59Be5ll
- wMsKuU1g7HodA==
-To: development@efficientek.com
-From: Maxim Fomin <maxim@fomin.one>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, "ps@pks.im" <ps@pks.im>
-Subject: Re: [PATCH v6 1/1] plainmount: Support plain encryption mode
-Message-ID: <u-ZTGOp8_8rJEjkOLSvnJtlvy_9xxVaPTxkxk8WVq1AZpvYwn1u3byTXegktcocdW81duulUbyQYX0z0NQMtbZM0L3MXss6vn0JNy3AGpsI=@fomin.one>
-In-Reply-To: <20220914195457.0ccbc79f@crass-HP-ZBook-15-G2>
-References: <A4xXyFnWk7olgGo4EprgiU_Vez1zS5a0qiEdkWAo6CV2U8h6SBjIW9EH7tcIbTr-He_9Iw03Mb_ePxgCSk_WpEZtl8PkcV_m3_wO90kBVuI=@fomin.one>
- <20220823011417.2598923f@crass-HP-ZBook-15-G2>
- <vyFkdznsl3u-NINLq9Jl0QyxDEc5bnkQNGhkD0yNzXZC_lMS4vxSXAOCey8O0aJ2pZEe5Q-y9PnFi74MUPqM7UwgWCxQN4Kjf5sPQlr613Q=@fomin.one>
- <20220914195457.0ccbc79f@crass-HP-ZBook-15-G2>
-Feedback-ID: 10594471:user:proton
+ (Exim 4.90_1) (envelope-from <quic_llindhol@quicinc.com>)
+ id 1oYnpa-0006IZ-Sb
+ for grub-devel@gnu.org; Thu, 15 Sep 2022 08:18:58 -0400
+Received: from alexa-out-sd-02.qualcomm.com ([199.106.114.39]:39557)
+ by eggs.gnu.org with esmtps (TLS1.2:RSA_AES_256_CBC_SHA1:256)
+ (Exim 4.90_1) (envelope-from <quic_llindhol@quicinc.com>)
+ id 1oYnpY-0004yC-51
+ for grub-devel@gnu.org; Thu, 15 Sep 2022 08:18:57 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=quicinc.com; i=@quicinc.com; q=dns/txt; s=qcdkim;
+ t=1663244336; x=1694780336;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=cI8Xkwwwgbn/H1TWbly26mkpxyQflWd13p4GENq6mU4=;
+ b=Hr7oqDDRjr6VGLnFsx44aMj7Cla30U8W44kp83v/dbTJOUupGbwbuI1K
+ FBZcwylLvp/8uEFDj1/4KFluAxpbLPVVH89ZmtI+m/a+lWSWQJHOWzaKS
+ i0xMW5mD0Eu2KxV6x0OQvqQQMnkFxh9TvxjZlFF6NdyrlIxNbWJUcycVH M=;
+Received: from unknown (HELO ironmsg04-sd.qualcomm.com) ([10.53.140.144])
+ by alexa-out-sd-02.qualcomm.com with ESMTP; 15 Sep 2022 05:18:51 -0700
+X-QCInternal: smtphost
+Received: from nasanex01c.na.qualcomm.com ([10.45.79.139])
+ by ironmsg04-sd.qualcomm.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Sep 2022 05:18:51 -0700
+Received: from qc-i7.hemma.eciton.net (10.80.80.8) by
+ nasanex01c.na.qualcomm.com (10.45.79.139) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.986.29; Thu, 15 Sep 2022 05:18:49 -0700
+Date: Thu, 15 Sep 2022 13:18:46 +0100
+From: Leif Lindholm <quic_llindhol@quicinc.com>
+To: Ard Biesheuvel <ardb@kernel.org>
+CC: <grub-devel@gnu.org>, Daniel Kiper <daniel.kiper@oracle.com>, Nikita
+ Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>, Huacai Chen
+ <chenhuacai@loongson.cn>, Heinrich Schuchardt
+ <heinrich.schuchardt@canonical.com>, dann frazier
+ <dann.frazier@canonical.com>, Julian Andres Klode
+ <julian.klode@canonical.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Subject: Re: [PATCH v4 1/6] efi: move MS-DOS stub out of generic PE header
+ definition
+Message-ID: <YyMYJo0fvY9T6/oo@qc-i7.hemma.eciton.net>
+References: <20220908133017.1464494-1-ardb@kernel.org>
+ <20220908133017.1464494-2-ardb@kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=185.70.43.17; envelope-from=maxim@fomin.one;
- helo=mail-4317.proton.ch
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20220908133017.1464494-2-ardb@kernel.org>
+X-Originating-IP: [10.80.80.8]
+X-ClientProxiedBy: nasanex01a.na.qualcomm.com (10.52.223.231) To
+ nasanex01c.na.qualcomm.com (10.45.79.139)
+Received-SPF: pass client-ip=199.106.114.39;
+ envelope-from=quic_llindhol@quicinc.com; helo=alexa-out-sd-02.qualcomm.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -57,143 +72,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Sep 2022 05:28:58 -0000
+X-List-Received-Date: Thu, 15 Sep 2022 12:18:59 -0000
 
-------- Original Message -------
-On Thursday, September 15th, 2022 at 12:54 AM, Glenn Washburn <development@=
-efficientek.com> wrote:
->=20
-> On Wed, 14 Sep 2022 16:15:56 +0000
-> Maxim Fomin maxim@fomin.one wrote:
->=20
-> > ------- Original Message -------
-> > On Tuesday, August 23rd, 2022 at 6:14 AM, Glenn Washburn development@ef=
-ficientek.com wrote:
-> >=20
-> > > Why does the return type changed from v5? I like it was better before=
-,
-> > > and I'm thinking the signature should be more like hash() in
-> > > cryptsetup, that is have password and password_size arguments, to get
-> > > rid of the non-NULL byte assumption. Moving the password asking code
-> > > out of this function is fine though.
-> > >=20
-> > > > +{
-> > > > + grub_uint8_t *derived_hash, *dh;
-> > > > + char p;
-> > > > + unsigned int round, i;
-> > > > + unsigned int len, size;
-> > > > +
-> > > > + / Support none (plain) hash /
-> > > > + if (grub_strcmp (hash, "plain") =3D=3D 0)
-> > > > + {
-> > > > + dev->hash =3D NULL;
-> > > > + return key_data;
-> > > > + }
-> > > > +
-> > > > + / Hash argument was checked at main func */
-> > >=20
-> > > This should password_size + (key_size / len). I forget what the 2 abo=
-ve
-> > > should be from (NULL byte and something else?), but I'm not sure its
-> > > needed. The hash() function in cryptsetup allows for NULL bytes in th=
-e
-> > > password string. I think we should also, so p doesn't need to be NULL
-> > > terminated.
-> > >=20
-> > > > + derived_hash =3D grub_zalloc (GRUB_CRYPTODISK_MAX_KEYLEN * 2);
-> > > > + if (p =3D=3D NULL || derived_hash =3D=3D NULL)
-> > > > + {
-> > > > + grub_free (p);
-> > > > + grub_free (derived_hash);
-> > > > + grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
-> > > > + return NULL;
-> > > > + }
-> > > > + dh =3D derived_hash;
-> > > > +
-> > > > + /*
-> > > > + * Hash password. Adapted from cryptsetup.
-> > > > + * https://gitlab.com/cryptsetup/cryptsetup/-/blob/main/lib/crypt_=
-plain.c
-> > > > + /
-> > > > + for (round =3D 0, size =3D key_size; size; round++, dh +=3D len, =
-size -=3D len)
-> > > > + {
-> > > > + for (i =3D 0; i < round; i++)
-> > > > + p[i] =3D 'A';
-> > > > +
-> > > > + grub_strcpy (p + i, (char) key_data);
-> > >=20
-> > > This assumes that there are no NULL bytes in key_data.
-> > >=20
-> > > > +
-> > > > + if (len > size)
-> > > > + len =3D size;
-> > > > +
-> > > > + grub_crypto_hash (dev->hash, dh, p, grub_strlen (p));
-> > >=20
-> > > This also has a non-NULL byte assumption.
-> >=20
-> > Regarding NULL byte assumption. You mention it in the context of supply=
-ing password
-> > from grub terminal via interactive console or via '-p' option. How user=
- is supposed
-> > to input NULL character? I couldn't find how to do it. If supplying NUL=
-L byte is not
-> > possible, then supporting this feature is useless. In cryptsetup 'passw=
-ord size' is
->=20
->=20
-> Yes, I don't think there is currently a way to add NULL bytes into the
-> password string. This could change in the future (eg. patch to allow
-> \xXX or \oOOO character escapes). Making this NULL byte agnostic will
-> future proof this code. Do you think it will take much effort to make
-> the change? If you are really against this, I can accept that, but in
-> that case there should be at a minimum a comment above the function
-> stating that it does not handle passwords containing NULL bytes.
+On Thu, Sep 08, 2022 at 15:30:12 +0200, Ard Biesheuvel wrote:
+> The PE/COFF spec permits the COFF signature and file header to appear
+> anywhere in the file, and the actual offset is recorded in 4 byte
+> little endian field at offset 0x3c of the image.
+> 
+> When GRUB is emitted as a PE/COFF binary, we reuse the 128 byte MS-DOS
+> stub (even for non-x86 architectures), putting the COFF signature and
+> file header at offset 0x80. However, other PE/COFF images may use
+> different values, and non-x86 Linux kernels use an offset of 0x40
+> instead.
+> 
+> So let's get rid of the grub_pe32_header struct from pe32.h, given that
+> it does not represent anything defined by the PE/COFF spec. Instead,
+> introduce a minimal struct grub_msdos_image_header type based on the
+> PE/COFF spec's description of the image header, and use the offset
+> recorded at file position 0x3c to discover the actual location of the PE
+> signature and the COFF image header.
+> 
+> The remaining fields are moved into a struct grub_coff_image_header,
+> which we will use later to access COFF header fields of arbitrary
+> images (and which may therefore appear at different offsets)
+> 
+> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+> ---
+>  grub-core/kern/efi/efi.c |  8 ++++++--
+>  include/grub/efi/pe32.h  | 16 ++++++++++++----
+>  2 files changed, 18 insertions(+), 6 deletions(-)
+> 
+> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+> index e8a976a22f15..f85587d66635 100644
+> --- a/grub-core/kern/efi/efi.c
+> +++ b/grub-core/kern/efi/efi.c
+> @@ -302,7 +302,8 @@ grub_addr_t
+>  grub_efi_modules_addr (void)
+>  {
+>    grub_efi_loaded_image_t *image;
+> -  struct grub_pe32_header *header;
+> +  struct grub_msdos_image_header *dos_header;
+> +  struct grub_coff_image_header *header;
+>    struct grub_pe32_coff_header *coff_header;
+>    struct grub_pe32_section_table *sections;
+>    struct grub_pe32_section_table *section;
+> @@ -313,7 +314,10 @@ grub_efi_modules_addr (void)
+>    if (! image)
+>      return 0;
+>  
+> -  header = image->image_base;
+> +  dos_header = (struct grub_msdos_image_header *)image->image_base;
+> +
+> +  header = (struct grub_coff_image_header *) ((char *) dos_header
+> +                                              + dos_header->pe_signature_offset);
+>    coff_header = &(header->coff_header);
 
-I am not against this change, actually I already implemented it. I just wan=
-ted to clatify
-this issue - I was not sure that currently there is no way to type NULL byt=
-e. I will make
-the code NULL agnostic and write a big comment explaining current situation=
-.
+This is where I get semantically confused.
+We now have a coff_image_header called header (pointing at the space
+for the PE\0\0 signature, which comes immediately before the COFF
+header, and isn't part of it).
 
->=20
-> > not used to support NULL byte in password, it is used for different pur=
-pose: the key
-> > size (-s in terms of plainmount syntax) parameter is optional, so 'pass=
-word size'
-> > parameter keeps password size. In plainmount key size is mandatory and =
-should match
-> > the actual password size, so 'password size' parameter is not needed.
->=20
->=20
-> No, the 'password size' is not used to determine the 'key size' when
-> key size is not given, nor is it to support NULL bytes in the password
-> string. It is to support passwords that are a different size from the
-> key size. What I was saying is that this allows the use of NULL bytes
-> in the password hashing code (I've not tried sending a password with
-> NULL bytes from the command line to see if there is a way for a user
-> to put NULL bytes in the password string).
->=20
-> Why should key size match password size? Why shouldn't I be able to
-> have a password not equal to key size? The hash function should hash
-> the password of any size to a string of bytes that is key size long.
-> And that is what the cryptsetup code does.
->=20
-> Glenn
+And then we have a pe32_coff_header called coff_header, pointing at
+the machine field (the start) of the COFF header.
 
-I was incorrect when saying that key size must match password size. Current=
- plainmount
-implementaion truncates hashed password if key size < len(hash(password)) a=
-nd zero-padds
-hash if key size > len(hash(password)). This happens if key size !=3D len(h=
-ash()). This
-behavior matches cryptsetup. However, I believe most users choose key size =
-length that
-matches len(hash_algorithm), so those 'corner cases' do not arise in practi=
-ce.
+Since "header" is no longer referring to an image header, could we
+chuck out the signature as well from the structure and add
+GRUB_PE32_SIGNATURE_SIZE when calculating?
 
-Best regards,
-Maxim
+I.e. drop "header" altogether and do:
+
+  dos_header = (struct grub_msdos_image_header *)image->image_base;
+
+  coff_header = (struct grub_coff_image_header *) ((char *) dos_header
+                                              + dos_header->pe_signature_offset
+					      + GRUB_PE32_SIGNATURE_SIZE
+					      );
+?
+
+/
+    Leif
+
+>    sections
+>      = (struct grub_pe32_section_table *) ((char *) coff_header
+> diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+> index 0ed8781f0376..6688d96c0046 100644
+> --- a/include/grub/efi/pe32.h
+> +++ b/include/grub/efi/pe32.h
+> @@ -48,6 +48,17 @@
+>  
+>  #define GRUB_PE32_MAGIC			0x5a4d
+>  
+> +struct grub_msdos_image_header
+> +{
+> +  /* This is always 'MZ'. (GRUB_PE32_MAGIC)  */
+> +  grub_uint16_t msdos_magic;
+> +
+> +  grub_uint16_t reserved[29];
+> +
+> +  /* The file offset of the PE signature and COFF image header. */
+> +  grub_uint32_t pe_signature_offset;
+> +};
+> +
+>  /* According to the spec, the minimal alignment is 512 bytes...
+>     But some examples (such as EFI drivers in the Intel
+>     Sample Implementation) use 32 bytes (0x20) instead, and it seems
+> @@ -254,11 +265,8 @@ struct grub_pe32_section_table
+>  
+>  #define GRUB_PE32_SIGNATURE_SIZE 4
+>  
+> -struct grub_pe32_header
+> +struct grub_coff_image_header
+>  {
+> -  /* This should be filled in with GRUB_PE32_MSDOS_STUB.  */
+> -  grub_uint8_t msdos_stub[GRUB_PE32_MSDOS_STUB_SIZE];
+> -
+>    /* This is always PE\0\0.  */
+>    char signature[GRUB_PE32_SIGNATURE_SIZE];
+>  
+> -- 
+> 2.35.1
+> 
 
