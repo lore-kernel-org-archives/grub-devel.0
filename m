@@ -1,65 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oaHnf-0003LB-OS
-	for mharc-grub-devel@gnu.org; Mon, 19 Sep 2022 10:31:07 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33900)
+	id 1oaMuh-00020F-Fl
+	for mharc-grub-devel@gnu.org; Mon, 19 Sep 2022 15:58:44 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58260)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1oaHne-0003Iy-Fe
- for grub-devel@gnu.org; Mon, 19 Sep 2022 10:31:06 -0400
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030]:42520)
+ (Exim 4.90_1) (envelope-from <petaflops@gmail.com>)
+ id 1oaLWn-0001kx-AB
+ for grub-devel@gnu.org; Mon, 19 Sep 2022 14:29:58 -0400
+Received: from mail-yw1-x1134.google.com ([2607:f8b0:4864:20::1134]:38856)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1oaHnZ-0002Kz-Tv
- for grub-devel@gnu.org; Mon, 19 Sep 2022 10:31:05 -0400
-Received: by mail-pj1-x1030.google.com with SMTP id
- s90-20020a17090a2f6300b00203a685a1aaso285658pjd.1
- for <grub-devel@gnu.org>; Mon, 19 Sep 2022 07:31:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date;
- bh=6+EZBrcs/Xe1NIZeuOL+H0ADrZdaEiJTMsmIped4RJQ=;
- b=KDDXDbniHVyWvi8WmOZFcVe28XSo/69DFpWnJmlL9RNaqLfuheF0Ico0UYQQL58lre
- HlU9PrkVJXzswpngtW47ymMZQghaCRfFtGuqAkTRMT7vvxdryDgkUCrtXSM8GNXr1Kiw
- vF4nyM/fJKYf6VQx6biNYEY64A3LrSu+vv8qI=
+ (Exim 4.90_1) (envelope-from <petaflops@gmail.com>)
+ id 1oaLWW-0003A8-Ua
+ for grub-devel@gnu.org; Mon, 19 Sep 2022 14:29:56 -0400
+Received: by mail-yw1-x1134.google.com with SMTP id
+ 00721157ae682-3321c2a8d4cso245877b3.5
+ for <grub-devel@gnu.org>; Mon, 19 Sep 2022 11:29:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date; bh=4fVrLlUgvTPgNydyfbQH8FuFsCyAp/s5PLHS85CMjvQ=;
+ b=eGlM3KNxr9RA0znh/bR0A+WyefHx1uy6pd7czp56Gfo0+RbS6qNHMUC1NGsFprUBG/
+ bKmeBG3SceYUuzIxvCCVq7/wcJvtKLlTeXnjLaPOySogNB2CKcFToFkvvHDM3F4u0MeS
+ 1KpoEDz6VMo+5S/VZa0KkAudXqOGx6XI1vBnz5YOAVwiYXGtVrf4q82wa8SUiw9gAkn/
+ L9dQzin3KMpSlTqxeOz7Ww2UWSFWTJTrJreHw/apNaNd7C6TdEOtOLpCgRUy1QkEqLYw
+ BI6yyN9VA6gFVEwr7qYD9DnsnFYSsvTkOU92K3Ol/McVU2kvFcilAQk5ChzK+qD5R+/E
+ u05Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date;
- bh=6+EZBrcs/Xe1NIZeuOL+H0ADrZdaEiJTMsmIped4RJQ=;
- b=aL2DZOw+LSJoQ0Agin1AoFByekBbGcdKbO7odhAcrBNweMJairebv9dGE0vJZh7vFh
- c+OzN2gYVqTwjsSwG1Bzo9fnWSZ1fx40LEes6OhScrupCJQY7eNaOpoWD8+eS76L/KVW
- wCayqTj8MJ6Pg4maZDfQBJ6vSWd27SkCeIhb6I4RecF51VoZQtlL5irf//S3cycnNhNF
- ZvgkctZVoii3iukpQpaT/zq9gOW0hvwO2c0tAjGfebW5Zzmw6u9zwHX8KVBTuvBSm17n
- RiZ47Mr8KxIQeS278rafqDJgyM09f9qD9j9gYf2oDl5zsbqvvqqBnmZxZkyJHI7cfU5/
- mueg==
-X-Gm-Message-State: ACgBeo2y81AwKiT6fg23pkA1ltW48zpCFAO6UsI6phsMsXtltV1TMbG0
- NtcbFSOLYE7ioZ4pefqMjx6NacmUT31+rA==
-X-Google-Smtp-Source: AMsMyM5EgLX6uvI81THUT96UCfCwP/zhI4wG3qzDaSWr4/A+yY4fy4NbRh3qMyTsPMZ6vrn+ys82RA==
-X-Received: by 2002:a17:90b:350d:b0:202:ff91:a0bd with SMTP id
- ls13-20020a17090b350d00b00202ff91a0bdmr31327462pjb.46.1663597859737; 
- Mon, 19 Sep 2022 07:30:59 -0700 (PDT)
-Received: from linkitivity.lan ([2001:4479:e300:5b00:d865:3ff8:c9bd:3254])
- by smtp.gmail.com with ESMTPSA id
- b186-20020a62cfc3000000b005480167b921sm12252276pfg.172.2022.09.19.07.30.57
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 19 Sep 2022 07:30:59 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
-Cc: Daniel Axtens <dja@axtens.net>
-Subject: [PATCH] efi: Increase default memory allocation to 32MB
-Date: Tue, 20 Sep 2022 00:30:30 +1000
-Message-Id: <20220919143030.355141-1-dja@axtens.net>
-X-Mailer: git-send-email 2.25.1
+ h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ :from:to:cc:subject:date;
+ bh=4fVrLlUgvTPgNydyfbQH8FuFsCyAp/s5PLHS85CMjvQ=;
+ b=CZgAc946+CKGbKk2TNYHH09dAzcnipf4chWJiLZXVMTeRmLkvJdrxRpqDEVDE2/CqC
+ 4GcYJIei8OiZD0UP3ZQWh595P4pxWTPcrKcuk0sWK3h/dqnq6FtwK1qaWT7IZlvGRWkG
+ lFX18NXQh+lgIOeWHfJom0bZk6bQwPa6SrXBHF+xaBbfOEdphQzUobWDJFyEOLw8ZYkt
+ g8wOoJ0mbANu0EP7VYNyAylla8IljAUHt/CHXfXAvanw8nsn+U9ejo/UWxkMMMRQik/i
+ K98/gtVMeNkJe11UhV4dkzHbgda0evt048auElIcqhdptgcXIVdJLOwKcBtD9QEyaGcW
+ Hbhw==
+X-Gm-Message-State: ACrzQf1d2WUT6hxmppYd3NnQedTkdsKBPVdxlPIJfzCe6H6iWfkOByef
+ LKdoQ3s++isAoBIPpEbXqZZy430WWbItUcjI1BZ6lQw3sx0=
+X-Google-Smtp-Source: AMsMyM6eyCbSdTffOsAcOroAWze8jcwtsxuGUW1CMwSrZSp2/35+5zDQxnbw6PLsjVz5LQcrg4eOHa3GWnYmX7zWVb8=
+X-Received: by 2002:a81:1e97:0:b0:345:5eaa:ff99 with SMTP id
+ e145-20020a811e97000000b003455eaaff99mr16302531ywe.194.1663612179173; Mon, 19
+ Sep 2022 11:29:39 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
- envelope-from=dja@axtens.net; helo=mail-pj1-x1030.google.com
+From: "PetaFLOPS Computing Ltd." <petaflops@gmail.com>
+Date: Mon, 19 Sep 2022 20:29:18 +0200
+Message-ID: <CAP_WnRwrvACX1TSTvcPcsyOGvwe7J=8O7iMSOV+AkXQtstm71g@mail.gmail.com>
+Subject: error symbol 'grub_disk_native_sectors' not found
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="000000000000fbd9b505e90be401"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1134;
+ envelope-from=petaflops@gmail.com; helo=mail-yw1-x1134.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 19 Sep 2022 15:58:39 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,33 +69,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Sep 2022 14:31:06 -0000
+X-List-Received-Date: Mon, 19 Sep 2022 18:29:58 -0000
 
-We have multiple reports of things being slower with a 1MB initial static
-allocation, and a report (more difficult to nail down) of a boot failure
-as a result of the smaller initial allocation.
+--000000000000fbd9b505e90be401
+Content-Type: text/plain; charset="UTF-8"
 
-Make the initial memory allocation 32MB.
+Hello,
 
-Signed-off-by: Daniel Axtens <dja@axtens.net>
----
- grub-core/kern/efi/mm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Please check this MX-Linux forum thread:
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index d290c9a76270..3705b8b1b465 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -39,7 +39,7 @@
- #define MEMORY_MAP_SIZE	0x3000
- 
- /* The default heap size for GRUB itself in bytes.  */
--#define DEFAULT_HEAP_SIZE	0x100000
-+#define DEFAULT_HEAP_SIZE	0x2000000
- 
- static void *finish_mmap_buf = 0;
- static grub_efi_uintn_t finish_mmap_size = 0;
--- 
-2.25.1
+http://forum.mxlinux.org/viewtopic.php?p=696219
 
+(my post there is #10)
+
+as well as this earlier communication:
+
+https://www.mail-archive.com/grub-devel@gnu.org/msg31333.html
+
+Kind regards,
+
+PanicanWhyasker
+
+--000000000000fbd9b505e90be401
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><pre><code>Hello,<br><br></code></pre><pre><code>Please ch=
+eck this MX-Linux forum thread:<br><br><a href=3D"http://forum.mxlinux.org/=
+viewtopic.php?p=3D696219">http://forum.mxlinux.org/viewtopic.php?p=3D696219=
+</a><br></code></pre><pre><code>(my post there is #10)<br></code></pre><pre=
+><code>as well as this earlier communication:<br><br><a href=3D"https://www=
+.mail-archive.com/grub-devel@gnu.org/msg31333.html">https://www.mail-archiv=
+e.com/grub-devel@gnu.org/msg31333.html</a><br><br></code></pre><pre><code>K=
+ind regards,<br><br></code></pre><pre><code>PanicanWhyasker<br></code></pre=
+></div>
+
+--000000000000fbd9b505e90be401--
 
