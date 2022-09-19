@@ -1,46 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oaCCw-0000sj-17
-	for mharc-grub-devel@gnu.org; Mon, 19 Sep 2022 04:32:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37102)
+	id 1oaCpH-0007oI-Ga
+	for mharc-grub-devel@gnu.org; Mon, 19 Sep 2022 05:12:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43272)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1oaCCo-0000ma-Hs
- for grub-devel@gnu.org; Mon, 19 Sep 2022 04:32:46 -0400
-Received: from mail.loongson.cn ([114.242.206.163]:43192 helo=loongson.cn)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1oaCCh-0002mT-LE
- for grub-devel@gnu.org; Mon, 19 Sep 2022 04:32:41 -0400
-Received: from [10.40.24.75] (unknown [192.168.200.1])
- by localhost.localdomain (Coremail) with SMTP id
- AQAAf8Bx5OEZKShjb58dAA--.46159S3; 
- Mon, 19 Sep 2022 16:32:25 +0800 (CST)
-Subject: Re: [PATCH v11 00/11] Add support for LoongArch
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com
-References: <20220902093826.12144-1-wuxiaotian@loongson.cn>
-From: Xiaotian Wu <wuxiaotian@loongson.cn>
-Message-ID: <e6446be2-1aed-f650-abbf-a1551be27d4e@loongson.cn>
-Date: Mon, 19 Sep 2022 16:32:25 +0800
-User-Agent: Mozilla/5.0 (X11; Linux mips64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+ (Exim 4.90_1) (envelope-from <sean@geanix.com>) id 1oaCpF-0007kn-Of
+ for grub-devel@gnu.org; Mon, 19 Sep 2022 05:12:25 -0400
+Received: from first.geanix.com ([116.203.34.67]:58710)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <sean@geanix.com>) id 1oaCpB-0001Ks-Ah
+ for grub-devel@gnu.org; Mon, 19 Sep 2022 05:12:25 -0400
+Received: from Seans-MBP.hadsten (_gateway [172.25.0.1])
+ by first.geanix.com (Postfix) with ESMTPSA id D9D58E495B;
+ Mon, 19 Sep 2022 09:12:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=geanix.com; s=first;
+ t=1663578736; bh=ShUZCRcKhgttY34BYvB+138qGcFG8mcMb3Z4jjlb2dA=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=TFPTX6m3Y0Uoik9MX0g8cQW179I8ASRC99fo0XB5FxRYQ5+deF9LMidshPljL5P5n
+ jSlX0cvbxBAFX1EVUBGjRZuj2hK3kGXodewHIP4TJ2zs75rb7eKymtmSZwB2PpS3oI
+ 2QE8nICELPQX5fY9wZ08mydLrXqsta+KhmGIu/xKi4ABUgeigxsrM/z7FJocpnsYaq
+ WKpdSs6C1l7ixTDUWTnJqI+AqxA+zHSdHz+88MFdBFgOfKvpDEeK7CxmYacsLXvt9m
+ e3nKB7vU/4sbS3eAYw68PTQygr5f5UmcdE8ngS783Cf1obAZTCZtkPYf3oR5XQql08
+ pR6n2+ExYUmmA==
+Date: Mon, 19 Sep 2022 11:12:15 +0200
+From: Sean Nyekjaer <sean@geanix.com>
+To: Daniel Wagenknecht <dwagenknecht@emlix.com>
+Cc: grub-devel@gnu.org, dkiper@net-space.pl, development@efficientek.com,
+ mainlining@emlix.com
+Subject: Re: [PATCH v2] search: Support searching for GPT partition label
+Message-ID: <20220919091215.6yycja3szclujeaz@Seans-MBP.hadsten>
+References: <20201123205157.87281-1-dwagenknecht@emlix.com>
+ <20220909094913.2963273-1-dwagenknecht@emlix.com>
 MIME-Version: 1.0
-In-Reply-To: <20220902093826.12144-1-wuxiaotian@loongson.cn>
-Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Language: en-US
-X-CM-TRANSID: AQAAf8Bx5OEZKShjb58dAA--.46159S3
-X-Coremail-Antispam: 1UD129KBjvJXoW3JFWfAry5XFW5ur13ZrW3trb_yoWxCr1xp3
- 98CryftF48JFy7Jw4xJa1DXr45AF48KFy7W3Z3Jr1UKw12kF1UAF1YqF1jqa4xu39Fvr4v
- qw1kG3W8XanrZF7anT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAOCGMnCl0LdAAAsr
-Received-SPF: pass client-ip=114.242.206.163;
- envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
-X-Spam_score_int: -55
-X-Spam_score: -5.6
-X-Spam_bar: -----
-X-Spam_report: (-5.6 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-3.657,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20220909094913.2963273-1-dwagenknecht@emlix.com>
+Received-SPF: pass client-ip=116.203.34.67; envelope-from=sean@geanix.com;
+ helo=first.geanix.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -53,279 +55,230 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Sep 2022 08:32:47 -0000
+X-List-Received-Date: Mon, 19 Sep 2022 09:12:26 -0000
 
-This is the result of the test case, please review, thank you.
+On Fri, Sep 09, 2022 at 11:49:13AM +0200, Daniel Wagenknecht wrote:
+> GPT partitions have a name property that is useable for identifying the
+> partition in Linux via root=PARTLABEL=<partlabel> boot argument or via
+> /dev/disk/by-partlabel/<partlabel>. Add support for searching for it in
+> GRUB. Compared to the fs label, the partition label does not change when
+> reformatting a partition.
+> 
+> Signed-off-by: Daniel Wagenknecht <dwagenknecht@emlix.com>
+Tested-by: Sean Nyekjaer <sean@geanix.com>
+> ---
+> 
+> This is a resend of a patch from 2020. Glenn Washburn suggested to rebase and
+> resend with Daniel Kiper explicitely added to the recipients.
+> 
+> The rebase required some changes to adapt to the changes in no_floppy search
+> flags but is otherwise unchanged.
+> 
+> Tested by manually searching for a partition by GPT partition label in grub in
+> qemu.
+> 
+> Cheers
+> Daniel Wagenknecht
+> 
+> 
+>  grub-core/Makefile.core.def           |  5 +++
+>  grub-core/commands/search.c           | 57 +++++++++++++++++++++++++++
+>  grub-core/commands/search_partlabel.c |  5 +++
+>  grub-core/commands/search_wrap.c      |  9 ++++-
+>  include/grub/search.h                 |  3 ++
+>  5 files changed, 77 insertions(+), 2 deletions(-)
+>  create mode 100644 grub-core/commands/search_partlabel.c
+> 
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 5212dfab1..d76c47113 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -1084,6 +1084,11 @@ module = {
+>    common = commands/search_label.c;
+>  };
+>  
+> +module = {
+> +  name = search_part_label;
+> +  common = commands/search_partlabel.c;
+> +};
+> +
+>  module = {
+>    name = setpci;
+>    common = commands/setpci.c;
+> diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
+> index 263f1501c..56aa97278 100644
+> --- a/grub-core/commands/search.c
+> +++ b/grub-core/commands/search.c
+> @@ -30,6 +30,8 @@
+>  #include <grub/i18n.h>
+>  #include <grub/disk.h>
+>  #include <grub/partition.h>
+> +#include <grub/gpt_partition.h>
+> +#include <grub/charset.h>
+>  
+>  GRUB_MOD_LICENSE ("GPLv3+");
+>  
+> @@ -54,6 +56,29 @@ struct search_ctx
+>    int is_cache;
+>  };
+>  
+> +/* helper for grub_search_part_label */
+> +static char *
+> +get_utf8 (grub_uint8_t *in, grub_size_t len)
+> +{
+> +  grub_uint8_t *buf;
+> +  grub_uint16_t *tmp;
+> +  grub_size_t i;
+> +
+> +  buf = grub_malloc (len *  GRUB_MAX_UTF8_PER_UTF16 + 1);
+> +  tmp = grub_malloc (len * sizeof (tmp[0]));
+> +  if (!buf || !tmp)
+> +    {
+> +      grub_free (buf);
+> +      grub_free (tmp);
+> +      return NULL;
+> +    }
+> +  for (i = 0; i < len; i++)
+> +    tmp[i] = grub_le_to_cpu16 (grub_get_unaligned16 (in + 2 * i));
+> +  *grub_utf16_to_utf8 (buf, tmp, len) = '\0';
+> +  grub_free (tmp);
+> +  return (char *) buf;
+> +}
+> +
+>  /* Helper for FUNC_NAME.  */
+>  static int
+>  iterate_device (const char *name, void *data)
+> @@ -110,6 +135,34 @@ iterate_device (const char *name, void *data)
+>  	}
+>        grub_free (buf);
+>      }
+> +#elif defined (DO_SEARCH_PART_LABEL)
+> +    {
+> +      grub_device_t dev;
+> +      char *buf;
+> +
+> +      dev = grub_device_open (name);
+> +      if (dev && dev->disk && dev->disk->partition)
+> +	{
+> +	  grub_partition_t p = dev->disk->partition;
+> +	  grub_disk_t disk = grub_disk_open(dev->disk->name);
+> +
+> +	  if (!disk)
+> +	    return 1;
+> +	  if (grub_strcmp (p->partmap->name, "gpt") == 0)
+> +	    {
+> +	      struct grub_gpt_partentry gptdata;
+> +
+> +	      if (grub_disk_read (disk, p->offset, p->index, sizeof (gptdata), &gptdata))
+> +		return 1;
+> +	      buf = get_utf8(gptdata.name, 36);
+> +	      if (compare_fn (buf, ctx->key) == 0)
+> +		found = 1;
+> +	      grub_free (buf);
+> +	    }
+> +	  grub_disk_close(disk);
+> +	  grub_device_close (dev);
+> +	}
+> +    }
+>  #else
+>      {
+>        /* SEARCH_FS_UUID or SEARCH_LABEL */
+> @@ -333,6 +386,8 @@ static grub_command_t cmd;
+>  
+>  #ifdef DO_SEARCH_FILE
+>  GRUB_MOD_INIT(search_fs_file)
+> +#elif defined (DO_SEARCH_PART_LABEL)
+> +GRUB_MOD_INIT(search_part_label)
+>  #elif defined (DO_SEARCH_FS_UUID)
+>  GRUB_MOD_INIT(search_fs_uuid)
+>  #else
+> @@ -347,6 +402,8 @@ GRUB_MOD_INIT(search_label)
+>  
+>  #ifdef DO_SEARCH_FILE
+>  GRUB_MOD_FINI(search_fs_file)
+> +#elif defined (DO_SEARCH_PART_LABEL)
+> +GRUB_MOD_FINI(search_part_label)
+>  #elif defined (DO_SEARCH_FS_UUID)
+>  GRUB_MOD_FINI(search_fs_uuid)
+>  #else
+> diff --git a/grub-core/commands/search_partlabel.c b/grub-core/commands/search_partlabel.c
+> new file mode 100644
+> index 000000000..8784d909e
+> --- /dev/null
+> +++ b/grub-core/commands/search_partlabel.c
+> @@ -0,0 +1,5 @@
+> +#define DO_SEARCH_PART_LABEL 1
+> +#define FUNC_NAME grub_search_part_label
+> +#define COMMAND_NAME "search.part_label"
+> +#define HELP_MESSAGE N_("Search devices by GPT partition label. If VARIABLE is specified, the first device found is set to a variable.")
+> +#include "search.c"
+> diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
+> index 318581f3b..6d1935bed 100644
+> --- a/grub-core/commands/search_wrap.c
+> +++ b/grub-core/commands/search_wrap.c
+> @@ -34,6 +34,8 @@ static const struct grub_arg_option options[] =
+>      {"file",		'f', 0, N_("Search devices by a file."), 0, 0},
+>      {"label",		'l', 0, N_("Search devices by a filesystem label."),
+>       0, 0},
+> +    {"part-label",	0,   0, N_("Search devices by a GPT partition label."),
+> +     0, 0},
+>      {"fs-uuid",		'u', 0, N_("Search devices by a filesystem UUID."),
+>       0, 0},
+>      {"set",		's', GRUB_ARG_OPTION_OPTIONAL,
+> @@ -71,6 +73,7 @@ enum options
+>    {
+>      SEARCH_FILE,
+>      SEARCH_LABEL,
+> +    SEARCH_PART_LABEL,
+>      SEARCH_FS_UUID,
+>      SEARCH_SET,
+>      SEARCH_NO_FLOPPY,
+> @@ -191,6 +194,8 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
+>  
+>    if (state[SEARCH_LABEL].set)
+>      grub_search_label (id, var, flags, hints, nhints);
+> +  else if (state[SEARCH_PART_LABEL].set)
+> +    grub_search_part_label (id, var, flags, hints, nhints);
+>    else if (state[SEARCH_FS_UUID].set)
+>      grub_search_fs_uuid (id, var, flags, hints, nhints);
+>    else if (state[SEARCH_FILE].set)
+> @@ -212,8 +217,8 @@ GRUB_MOD_INIT(search)
+>  			  GRUB_COMMAND_FLAG_EXTRACTOR | GRUB_COMMAND_ACCEPT_DASH,
+>  			  N_("[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT] ...]"
+>  			     " NAME"),
+> -			  N_("Search devices by file, filesystem label"
+> -			     " or filesystem UUID."
+> +			  N_("Search devices by file, filesystem label,"
+> +			     " GPT partition label or filesystem UUID."
+>  			     " If --set is specified, the first device found is"
+>  			     " set to a variable. If no variable name is"
+>  			     " specified, `root' is used."),
+> diff --git a/include/grub/search.h b/include/grub/search.h
+> index ffd2411ca..ce61078a0 100644
+> --- a/include/grub/search.h
+> +++ b/include/grub/search.h
+> @@ -35,5 +35,8 @@ void grub_search_fs_uuid (const char *key, const char *var,
+>  void grub_search_label (const char *key, const char *var,
+>  			enum search_flags flags,
+>  			char **hints, unsigned nhints);
+> +void grub_search_part_label (const char *key, const char *var,
+> +			enum search_flags flags,
+> +			char **hints, unsigned nhints);
+>  
+>  #endif
+> -- 
+> 2.36.0
+> 
 
-=================================
-    GRUB 2.11: ./test-suite.log
-=================================
-
-# TOTAL: 82
-# PASS:  57
-# SKIP:  8
-# XFAIL: 0
-# FAIL:  1
-# XPASS: 0
-# ERROR: 16
-
-.. contents:: :depth: 2
-
-ERROR: ext234_test
-==================
-
-ERROR ext234_test (exit status: 99)
-
-ERROR: hfsplus_test
-===================
-
-ERROR hfsplus_test (exit status: 99)
-
-ERROR: ntfs_test
-================
-
-ERROR ntfs_test (exit status: 99)
-
-ERROR: reiserfs_test
-====================
-
-ERROR reiserfs_test (exit status: 99)
-
-ERROR: fat_test
-===============
-
-ERROR fat_test (exit status: 99)
-
-ERROR: minixfs_test
-===================
-
-ERROR minixfs_test (exit status: 99)
-
-ERROR: xfs_test
-===============
-
-ERROR xfs_test (exit status: 99)
-
-ERROR: f2fs_test
-================
-
-ERROR f2fs_test (exit status: 99)
-
-ERROR: nilfs2_test
-==================
-
-ERROR nilfs2_test (exit status: 99)
-
-ERROR: romfs_test
-=================
-
-genromfs not installed; cannot test romfs.
-ERROR romfs_test (exit status: 99)
-
-ERROR: exfat_test
-=================
-
-ERROR exfat_test (exit status: 99)
-
-ERROR: udf_test
-===============
-
-ERROR udf_test (exit status: 99)
-
-ERROR: hfs_test
-===============
-
-ERROR hfs_test (exit status: 99)
-
-ERROR: jfs_test
-===============
-
-ERROR jfs_test (exit status: 99)
-
-ERROR: btrfs_test
-=================
-
-ERROR btrfs_test (exit status: 99)
-
-ERROR: zfs_test
-===============
-
-ERROR zfs_test (exit status: 99)
-
-SKIP: pata_test
-===============
-
-SKIP pata_test (exit status: 77)
-
-SKIP: ahci_test
-===============
-
-SKIP ahci_test (exit status: 77)
-
-SKIP: uhci_test
-===============
-
-SKIP uhci_test (exit status: 77)
-
-SKIP: ohci_test
-===============
-
-SKIP ohci_test (exit status: 77)
-
-SKIP: ehci_test
-===============
-
-SKIP ehci_test (exit status: 77)
-
-SKIP: fddboot_test
-==================
-
-SKIP fddboot_test (exit status: 77)
-
-SKIP: netboot_test
-==================
-
-SKIP netboot_test (exit status: 77)
-
-SKIP: pseries_test
-==================
-
-SKIP pseries_test (exit status: 77)
-
-FAIL: grub_func_test
-====================
-
-WARNING: Image format was not specified for '/tmp/tmp.0G2fcnVpDW' and 
-probing guessed raw.
-          Automatically detecting the format is dangerous for raw 
-images, write operations on block 0 will be restricted.
-          Specify the 'raw' format explicitly to remove the restrictions.
-qemu-system-loongarch64: ram_size must be greater than 1G.
-Functional test failure:
-FAIL grub_func_test (exit status: 1)
-
-在 2022/9/2 下午5:38, Xiaotian Wu 写道:
-> This patchset adds support for the LoongArch instruction set.
->
-> I tested it on QEMU, 3A5000 pc and 3C5000L server and it worked fine.
->
-> Please review the patches and let me know if changes are needed.
->
-> I hope it can be merged into the 2.12 release, thanks.
->
-> v1->v2:
-> - rebase on the last commit.
-> - fix some errors.
-> - change the year to 2022 for the new files.
->
-> v2->v3:
-> - based on the last commit.
-> - add a comment to setjmp.S
-> - complete LoongArch support for grub-mkrescue
->
-> v3->v4:
-> - based on the last commit.
->
-> v4->v5:
-> - Fix make distcheck failed.
-> - Add tests support.
-> - based on the last commit.
->
-> v5->v6:
-> - Support new relocation types.
-> - Fix some test cases.
->
-> v6->v7:
-> - Fix typo
-> - change for test cases.
->
-> v7->v8:
-> - change for test cases.
->
-> v8->v9:
-> - limit memory allocation to less than 4G
->
-> v9->v10:
-> - based on the last commit.
-> - add efistub kernel support
->
-> v10->v11:
-> - based on the last commit.
-> - fix new relocation types issue.
->
-> Xiaotian Wu (11):
->    PE: Add LoongArch definitions
->    Add LoongArch definitions
->    LoongArch: Add setjmp implementation
->    LoongArch: Add early startup code
->    LoongArch: Add stubs for Linux loading commands
->    LoongArch: Add awareness for LoongArch relocations
->    LoongArch: Add auxiliary files
->    LoongArch: Add to build system
->    LoongArch: Support new relocation types in v2.00 ABI
->    LoongArch: add efistub kernel support
->    tests: add support for LoongArch
->
->   Makefile.util.def                        |   1 +
->   configure.ac                             |  23 +-
->   gentpl.py                                |  27 +-
->   grub-core/Makefile.am                    |   6 +
->   grub-core/Makefile.core.def              |  16 +
->   grub-core/kern/dl.c                      |   9 +-
->   grub-core/kern/efi/mm.c                  |   3 +-
->   grub-core/kern/loongarch64/cache.c       |  39 +++
->   grub-core/kern/loongarch64/cache_flush.S |  33 ++
->   grub-core/kern/loongarch64/dl.c          | 150 +++++++++
->   grub-core/kern/loongarch64/dl_helper.c   | 261 ++++++++++++++++
->   grub-core/kern/loongarch64/efi/init.c    |  77 +++++
->   grub-core/kern/loongarch64/efi/startup.S |  34 +++
->   grub-core/lib/efi/halt.c                 |   2 +-
->   grub-core/lib/loongarch64/setjmp.S       |  69 +++++
->   grub-core/lib/setjmp.S                   |   2 +
->   grub-core/loader/loongarch64/linux.c     | 374 +++++++++++++++++++++++
->   include/grub/dl.h                        |   1 +
->   include/grub/efi/api.h                   |   2 +-
->   include/grub/efi/efi.h                   |   2 +-
->   include/grub/efi/pe32.h                  |  36 ++-
->   include/grub/elf.h                       |  30 ++
->   include/grub/loongarch64/efi/memory.h    |  24 ++
->   include/grub/loongarch64/linux.h         |  40 +++
->   include/grub/loongarch64/reloc.h         | 113 +++++++
->   include/grub/loongarch64/setjmp.h        |  27 ++
->   include/grub/loongarch64/time.h          |  28 ++
->   include/grub/loongarch64/types.h         |  34 +++
->   include/grub/util/install.h              |   1 +
->   tests/ahci_test.in                       |   2 +-
->   tests/ehci_test.in                       |   2 +-
->   tests/ohci_test.in                       |   2 +-
->   tests/pata_test.in                       |   2 +-
->   tests/uhci_test.in                       |   2 +-
->   tests/util/grub-shell.in                 |  14 +
->   util/grub-install-common.c               |  49 +--
->   util/grub-install.c                      |  16 +
->   util/grub-mkimagexx.c                    | 126 ++++++++
->   util/grub-mknetdir.c                     |   1 +
->   util/grub-mkrescue.c                     |   8 +
->   util/grub-module-verifier.c              |  33 ++
->   util/mkimage.c                           |  16 +
->   42 files changed, 1671 insertions(+), 66 deletions(-)
->   create mode 100644 grub-core/kern/loongarch64/cache.c
->   create mode 100644 grub-core/kern/loongarch64/cache_flush.S
->   create mode 100644 grub-core/kern/loongarch64/dl.c
->   create mode 100644 grub-core/kern/loongarch64/dl_helper.c
->   create mode 100644 grub-core/kern/loongarch64/efi/init.c
->   create mode 100644 grub-core/kern/loongarch64/efi/startup.S
->   create mode 100644 grub-core/lib/loongarch64/setjmp.S
->   create mode 100644 grub-core/loader/loongarch64/linux.c
->   create mode 100644 include/grub/loongarch64/efi/memory.h
->   create mode 100644 include/grub/loongarch64/linux.h
->   create mode 100644 include/grub/loongarch64/reloc.h
->   create mode 100644 include/grub/loongarch64/setjmp.h
->   create mode 100644 include/grub/loongarch64/time.h
->   create mode 100644 include/grub/loongarch64/types.h
->
 -- 
-Best Regards
-Xiaotian Wu
+Best regards
+Sean Nyekjær
+Embedded Linux Consultant
 
++45 42427326
+sean@geanix.com
+
+Geanix ApS
+https://geanix.com
+DK39600706
 
