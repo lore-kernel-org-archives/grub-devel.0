@@ -1,51 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oa5U6-0001gJ-06
-	for mharc-grub-devel@gnu.org; Sun, 18 Sep 2022 21:22:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34904)
+	id 1oaCCw-0000sj-17
+	for mharc-grub-devel@gnu.org; Mon, 19 Sep 2022 04:32:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37102)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1oa5U4-0001cS-CV
- for grub-devel@gnu.org; Sun, 18 Sep 2022 21:22:04 -0400
-Received: from szxga01-in.huawei.com ([45.249.212.187]:4521)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1oa5U0-0003kz-9N
- for grub-devel@gnu.org; Sun, 18 Sep 2022 21:22:04 -0400
-Received: from dggemv703-chm.china.huawei.com (unknown [172.30.72.56])
- by szxga01-in.huawei.com (SkyGuard) with ESMTP id 4MW6H66sjyzlVxf;
- Mon, 19 Sep 2022 09:17:38 +0800 (CST)
-Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
- dggemv703-chm.china.huawei.com (10.3.19.46) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.31; Mon, 19 Sep 2022 09:21:42 +0800
-Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
- (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Mon, 19 Sep
- 2022 09:21:42 +0800
-From: t.feng <fengtao40@huawei.com>
-To: <grub-devel@gnu.org>
-CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
- <zhaowei23@huawei.com>
-Subject: [PATCH 2/2] bash-completion:fix shellcheck warning
-Date: Mon, 19 Sep 2022 09:20:14 +0800
-Message-ID: <20220919012014.499082-3-fengtao40@huawei.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <20220919012014.499082-1-fengtao40@huawei.com>
-References: <20220919012014.499082-1-fengtao40@huawei.com>
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1oaCCo-0000ma-Hs
+ for grub-devel@gnu.org; Mon, 19 Sep 2022 04:32:46 -0400
+Received: from mail.loongson.cn ([114.242.206.163]:43192 helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oaCCh-0002mT-LE
+ for grub-devel@gnu.org; Mon, 19 Sep 2022 04:32:41 -0400
+Received: from [10.40.24.75] (unknown [192.168.200.1])
+ by localhost.localdomain (Coremail) with SMTP id
+ AQAAf8Bx5OEZKShjb58dAA--.46159S3; 
+ Mon, 19 Sep 2022 16:32:25 +0800 (CST)
+Subject: Re: [PATCH v11 00/11] Add support for LoongArch
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com
+References: <20220902093826.12144-1-wuxiaotian@loongson.cn>
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+Message-ID: <e6446be2-1aed-f650-abbf-a1551be27d4e@loongson.cn>
+Date: Mon, 19 Sep 2022 16:32:25 +0800
+User-Agent: Mozilla/5.0 (X11; Linux mips64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 MIME-Version: 1.0
+In-Reply-To: <20220902093826.12144-1-wuxiaotian@loongson.cn>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-Originating-IP: [10.44.134.232]
-X-ClientProxiedBy: dggems706-chm.china.huawei.com (10.3.19.183) To
- kwepemm600019.china.huawei.com (7.193.23.64)
-X-CFilter-Loop: Reflected
-Received-SPF: pass client-ip=45.249.212.187; envelope-from=fengtao40@huawei.com;
- helo=szxga01-in.huawei.com
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Language: en-US
+X-CM-TRANSID: AQAAf8Bx5OEZKShjb58dAA--.46159S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3JFWfAry5XFW5ur13ZrW3trb_yoWxCr1xp3
+ 98CryftF48JFy7Jw4xJa1DXr45AF48KFy7W3Z3Jr1UKw12kF1UAF1YqF1jqa4xu39Fvr4v
+ qw1kG3W8XanrZF7anT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAOCGMnCl0LdAAAsr
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -55
+X-Spam_score: -5.6
+X-Spam_bar: -----
+X-Spam_report: (-5.6 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-3.657,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -58,118 +53,279 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Sep 2022 01:22:04 -0000
+X-List-Received-Date: Mon, 19 Sep 2022 08:32:47 -0000
 
-SC2207 (warning): Prefer mapfile or read -a to split
-command output (or quote to avoid splitting).
-SC2120 (warning): __grub_get_options_from_help references arguments,
-but none are ever passed.
-SC2155 (warning): Declare and assign separately to avoid
-masking return values.
+This is the result of the test case, please review, thank you.
 
-In grub-completion.bash.in line 56:
-        COMPREPLY=($(compgen -P "${2-}" -W "${1-}" -S "${4-}" --
-"$cur"))
-                   ^-- SC2207 (warning)
+=================================
+    GRUB 2.11: ./test-suite.log
+=================================
 
-In grub-completion.bash.in line 63:
-__grub_get_options_from_help () {
-^-- SC2120 (warning)
+# TOTAL: 82
+# PASS:  57
+# SKIP:  8
+# XFAIL: 0
+# FAIL:  1
+# XPASS: 0
+# ERROR: 16
 
-In grub-completion.bash.in line 115:
-    local config_file=$(__grub_dir)/grub.cfg
-          ^---------^ SC2155 (warning)
+.. contents:: :depth: 2
 
-In grub-completion.bash.in line 119:
-        COMPREPLY=( $(compgen \
-                    ^-- SC2207 (warning)
+ERROR: ext234_test
+==================
 
-In grub-completion.bash.in line 126:
-    local grub_dir=$(__grub_dir)
-          ^------^ SC2155 (warning)
+ERROR ext234_test (exit status: 99)
 
-In grub-completion.bash.in line 128:
-    COMPREPLY=( $( compgen -f -X '!*/*.mod' -- "${grub_dir}/$cur" | {
-                ^-- SC2207 (warning)
+ERROR: hfsplus_test
+===================
 
-SC2120: the current code meets the exception and does not need to be
-modified
+ERROR hfsplus_test (exit status: 99)
 
-ref:https://github.com/koalaman/shellcheck/wiki/SC2207
-ref:https://github.com/koalaman/shellcheck/wiki/SC2120
-ref:https://github.com/koalaman/shellcheck/wiki/SC2155
+ERROR: ntfs_test
+================
 
----
- .../bash-completion.d/grub-completion.bash.in | 40 ++++++++++++-------
- 1 file changed, 25 insertions(+), 15 deletions(-)
+ERROR ntfs_test (exit status: 99)
 
-diff --git a/util/bash-completion.d/grub-completion.bash.in b/util/bash-completion.d/grub-completion.bash.in
-index 93d143480..7449e629a 100644
---- a/util/bash-completion.d/grub-completion.bash.in
-+++ b/util/bash-completion.d/grub-completion.bash.in
-@@ -53,7 +53,10 @@ __grubcomp () {
-         ;;
-     *)
-         local IFS=' '$'\t'$'\n'
--        COMPREPLY=($(compgen -P "${2-}" -W "${1-}" -S "${4-}" -- "$cur"))
-+        COMPREPLY=()
-+        while read -r line; do
-+            COMPREPLY+=("${line}")
-+        done < <(compgen -P "${2-}" -W "${1-}" -S "${4-}" -- "$cur")
-         ;;
-     esac
- }
-@@ -112,28 +115,35 @@ __grub_get_last_option () {
- 
- __grub_list_menuentries () {
-     local cur="${COMP_WORDS[COMP_CWORD]}"
--    local config_file=$(__grub_dir)/grub.cfg
-+    local config_file
-+    config_file=$(__grub_dir)/grub.cfg
- 
-     if [ -f "$config_file" ];then
-         local IFS=$'\n'
--        COMPREPLY=( $(compgen \
--            -W "$( awk -F "[\"']" '/menuentry/ { print $2 }' $config_file )" \
--            -- "$cur" )) #'# Help emacs syntax highlighting
-+        COMPREPLY=()
-+        while read -r line; do
-+            COMPREPLY+=("${line}")
-+        done < <(compgen \
-+                -W "$( awk -F "[\"']" '/menuentry/ { print $2 }' $config_file )" \
-+                -- "$cur" ) #'# Help emacs syntax highlighting
-     fi
- }
- 
- __grub_list_modules () {
--    local grub_dir=$(__grub_dir)
-+    local grub_dir
-+    grub_dir=$(__grub_dir)
-     local IFS=$'\n'
--    COMPREPLY=( $( compgen -f -X '!*/*.mod' -- "${grub_dir}/$cur" | {
--         while read -r tmp; do
--             [ -n "$tmp" ] && {
--                 tmp=${tmp##*/}
--                 printf '%s\n' ${tmp%.mod}
--             }
--         done
--         }
--        ))
-+    COMPREPLY=()
-+    while read -r line; do
-+        COMPREPLY+=("${line}")
-+    done < <(compgen -f -X '!*/*.mod' -- "${grub_dir}/$cur" | {
-+        while read -r tmp; do
-+            [ -n "$tmp "] && {
-+                tmp=${tmp##*/}
-+                printf '%s\n' ${tmp%.mod}
-+            }
-+        done
-+    })
- }
- 
- #
+ERROR: reiserfs_test
+====================
+
+ERROR reiserfs_test (exit status: 99)
+
+ERROR: fat_test
+===============
+
+ERROR fat_test (exit status: 99)
+
+ERROR: minixfs_test
+===================
+
+ERROR minixfs_test (exit status: 99)
+
+ERROR: xfs_test
+===============
+
+ERROR xfs_test (exit status: 99)
+
+ERROR: f2fs_test
+================
+
+ERROR f2fs_test (exit status: 99)
+
+ERROR: nilfs2_test
+==================
+
+ERROR nilfs2_test (exit status: 99)
+
+ERROR: romfs_test
+=================
+
+genromfs not installed; cannot test romfs.
+ERROR romfs_test (exit status: 99)
+
+ERROR: exfat_test
+=================
+
+ERROR exfat_test (exit status: 99)
+
+ERROR: udf_test
+===============
+
+ERROR udf_test (exit status: 99)
+
+ERROR: hfs_test
+===============
+
+ERROR hfs_test (exit status: 99)
+
+ERROR: jfs_test
+===============
+
+ERROR jfs_test (exit status: 99)
+
+ERROR: btrfs_test
+=================
+
+ERROR btrfs_test (exit status: 99)
+
+ERROR: zfs_test
+===============
+
+ERROR zfs_test (exit status: 99)
+
+SKIP: pata_test
+===============
+
+SKIP pata_test (exit status: 77)
+
+SKIP: ahci_test
+===============
+
+SKIP ahci_test (exit status: 77)
+
+SKIP: uhci_test
+===============
+
+SKIP uhci_test (exit status: 77)
+
+SKIP: ohci_test
+===============
+
+SKIP ohci_test (exit status: 77)
+
+SKIP: ehci_test
+===============
+
+SKIP ehci_test (exit status: 77)
+
+SKIP: fddboot_test
+==================
+
+SKIP fddboot_test (exit status: 77)
+
+SKIP: netboot_test
+==================
+
+SKIP netboot_test (exit status: 77)
+
+SKIP: pseries_test
+==================
+
+SKIP pseries_test (exit status: 77)
+
+FAIL: grub_func_test
+====================
+
+WARNING: Image format was not specified for '/tmp/tmp.0G2fcnVpDW' and 
+probing guessed raw.
+          Automatically detecting the format is dangerous for raw 
+images, write operations on block 0 will be restricted.
+          Specify the 'raw' format explicitly to remove the restrictions.
+qemu-system-loongarch64: ram_size must be greater than 1G.
+Functional test failure:
+FAIL grub_func_test (exit status: 1)
+
+在 2022/9/2 下午5:38, Xiaotian Wu 写道:
+> This patchset adds support for the LoongArch instruction set.
+>
+> I tested it on QEMU, 3A5000 pc and 3C5000L server and it worked fine.
+>
+> Please review the patches and let me know if changes are needed.
+>
+> I hope it can be merged into the 2.12 release, thanks.
+>
+> v1->v2:
+> - rebase on the last commit.
+> - fix some errors.
+> - change the year to 2022 for the new files.
+>
+> v2->v3:
+> - based on the last commit.
+> - add a comment to setjmp.S
+> - complete LoongArch support for grub-mkrescue
+>
+> v3->v4:
+> - based on the last commit.
+>
+> v4->v5:
+> - Fix make distcheck failed.
+> - Add tests support.
+> - based on the last commit.
+>
+> v5->v6:
+> - Support new relocation types.
+> - Fix some test cases.
+>
+> v6->v7:
+> - Fix typo
+> - change for test cases.
+>
+> v7->v8:
+> - change for test cases.
+>
+> v8->v9:
+> - limit memory allocation to less than 4G
+>
+> v9->v10:
+> - based on the last commit.
+> - add efistub kernel support
+>
+> v10->v11:
+> - based on the last commit.
+> - fix new relocation types issue.
+>
+> Xiaotian Wu (11):
+>    PE: Add LoongArch definitions
+>    Add LoongArch definitions
+>    LoongArch: Add setjmp implementation
+>    LoongArch: Add early startup code
+>    LoongArch: Add stubs for Linux loading commands
+>    LoongArch: Add awareness for LoongArch relocations
+>    LoongArch: Add auxiliary files
+>    LoongArch: Add to build system
+>    LoongArch: Support new relocation types in v2.00 ABI
+>    LoongArch: add efistub kernel support
+>    tests: add support for LoongArch
+>
+>   Makefile.util.def                        |   1 +
+>   configure.ac                             |  23 +-
+>   gentpl.py                                |  27 +-
+>   grub-core/Makefile.am                    |   6 +
+>   grub-core/Makefile.core.def              |  16 +
+>   grub-core/kern/dl.c                      |   9 +-
+>   grub-core/kern/efi/mm.c                  |   3 +-
+>   grub-core/kern/loongarch64/cache.c       |  39 +++
+>   grub-core/kern/loongarch64/cache_flush.S |  33 ++
+>   grub-core/kern/loongarch64/dl.c          | 150 +++++++++
+>   grub-core/kern/loongarch64/dl_helper.c   | 261 ++++++++++++++++
+>   grub-core/kern/loongarch64/efi/init.c    |  77 +++++
+>   grub-core/kern/loongarch64/efi/startup.S |  34 +++
+>   grub-core/lib/efi/halt.c                 |   2 +-
+>   grub-core/lib/loongarch64/setjmp.S       |  69 +++++
+>   grub-core/lib/setjmp.S                   |   2 +
+>   grub-core/loader/loongarch64/linux.c     | 374 +++++++++++++++++++++++
+>   include/grub/dl.h                        |   1 +
+>   include/grub/efi/api.h                   |   2 +-
+>   include/grub/efi/efi.h                   |   2 +-
+>   include/grub/efi/pe32.h                  |  36 ++-
+>   include/grub/elf.h                       |  30 ++
+>   include/grub/loongarch64/efi/memory.h    |  24 ++
+>   include/grub/loongarch64/linux.h         |  40 +++
+>   include/grub/loongarch64/reloc.h         | 113 +++++++
+>   include/grub/loongarch64/setjmp.h        |  27 ++
+>   include/grub/loongarch64/time.h          |  28 ++
+>   include/grub/loongarch64/types.h         |  34 +++
+>   include/grub/util/install.h              |   1 +
+>   tests/ahci_test.in                       |   2 +-
+>   tests/ehci_test.in                       |   2 +-
+>   tests/ohci_test.in                       |   2 +-
+>   tests/pata_test.in                       |   2 +-
+>   tests/uhci_test.in                       |   2 +-
+>   tests/util/grub-shell.in                 |  14 +
+>   util/grub-install-common.c               |  49 +--
+>   util/grub-install.c                      |  16 +
+>   util/grub-mkimagexx.c                    | 126 ++++++++
+>   util/grub-mknetdir.c                     |   1 +
+>   util/grub-mkrescue.c                     |   8 +
+>   util/grub-module-verifier.c              |  33 ++
+>   util/mkimage.c                           |  16 +
+>   42 files changed, 1671 insertions(+), 66 deletions(-)
+>   create mode 100644 grub-core/kern/loongarch64/cache.c
+>   create mode 100644 grub-core/kern/loongarch64/cache_flush.S
+>   create mode 100644 grub-core/kern/loongarch64/dl.c
+>   create mode 100644 grub-core/kern/loongarch64/dl_helper.c
+>   create mode 100644 grub-core/kern/loongarch64/efi/init.c
+>   create mode 100644 grub-core/kern/loongarch64/efi/startup.S
+>   create mode 100644 grub-core/lib/loongarch64/setjmp.S
+>   create mode 100644 grub-core/loader/loongarch64/linux.c
+>   create mode 100644 include/grub/loongarch64/efi/memory.h
+>   create mode 100644 include/grub/loongarch64/linux.h
+>   create mode 100644 include/grub/loongarch64/reloc.h
+>   create mode 100644 include/grub/loongarch64/setjmp.h
+>   create mode 100644 include/grub/loongarch64/time.h
+>   create mode 100644 include/grub/loongarch64/types.h
+>
 -- 
-2.27.0
+Best Regards
+Xiaotian Wu
 
 
