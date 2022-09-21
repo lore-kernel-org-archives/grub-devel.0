@@ -1,60 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oaQAQ-0006We-1P
-	for mharc-grub-devel@gnu.org; Mon, 19 Sep 2022 19:27:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57238)
+	id 1oaxoT-0005jT-EJ
+	for mharc-grub-devel@gnu.org; Wed, 21 Sep 2022 07:22:46 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47102)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1oaQAK-0006Jn-VZ
- for grub-devel@gnu.org; Mon, 19 Sep 2022 19:27:05 -0400
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a]:44810)
+ (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
+ id 1oaxoQ-0005i4-H1
+ for grub-devel@gnu.org; Wed, 21 Sep 2022 07:22:43 -0400
+Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e]:38910)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1oaQAI-0003Fm-9I
- for grub-devel@gnu.org; Mon, 19 Sep 2022 19:27:04 -0400
-Received: by mail-ej1-x62a.google.com with SMTP id r18so2152960eja.11
- for <grub-devel@gnu.org>; Mon, 19 Sep 2022 16:27:01 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
+ id 1oaxoK-0004fb-Py
+ for grub-devel@gnu.org; Wed, 21 Sep 2022 07:22:39 -0400
+Received: by mail-pl1-x62e.google.com with SMTP id x1so5318187plv.5
+ for <grub-devel@gnu.org>; Wed, 21 Sep 2022 04:22:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date;
- bh=2T1Vuwu0LgMpZPoCbNr8jTR0Fd8odV9zyounJJ7gIOc=;
- b=SPmmDEcN8NHlCTbwULitW90ZiQQTnF1TVXA8KcPGK51H2UBFLA8PMJOTBiZuIGrRwa
- B42ty2KypSDvdRVszUmQ1S65y4lsx/gowMOnapbgo6kEBO1SDWbzsu8Ya69Qo5NxDzX2
- VgpxTsXaRVuruCTEu4dsE+DNewh1FzEIfGYku012eQ6p1W/cDCQ0wnJ4R1TBFs7npttD
- JuZzgxDq9WJiDNM+kPK8P51aLDBVwVxZ2A0wWDCQUhnaRxeAr6CJ9HdjQUmSQVy0HMuI
- DaoN4OmFim+Ojqx3Ey8TWWIqskZaU4pmXmrCyOIr+bZ1R0v6qQcv2ArDOPn2LzVbS0ra
- p92A==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:to:from:from:to:cc:subject:date;
+ bh=d3iyROCWG11XCASoBUgV4aDYF1gVrCcsM8b4GE9/Ybw=;
+ b=OGr9Fy849QyNySNzmn0eRhCGpfQ9iVWkg8XLY5CqUhDP6qEOLXTacmZPgfzhbQCDeF
+ UO1glla23OFsI0uXKhxO3S8rz13T/sMY9hvpzuzqqRxDGIfvuyAg43BfE1Tc86IcLPOf
+ HKeKC8rRpSSdvP48yy40LVDOPOW8YkJuGELLxj+nk3nVCsu2r9KfzbJOxgTxRR5mcEgt
+ xL+gw/m+cpCS4Dk/A/7tkkPCfogwCRLe86BRp53un3Gnl+nBuivVlhZWiGfvaTFCcCPA
+ yP+22Cg3eCyYV6vInuxVC7+Ec90JokcvSmoGPGrw3RCkMMpP2kLNSgrU/fDSAhLAXYPI
+ Qh1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date;
- bh=2T1Vuwu0LgMpZPoCbNr8jTR0Fd8odV9zyounJJ7gIOc=;
- b=V1I8S7sD/jfxySwKFEJy6Lesi61KEHcPsgjsPk4nRVG1WAPFJirvvxHVEHj0pSR0rI
- 94jTv6ovkgawuZKvwmz9EA08pPAZEqh3rmOFv3NKFtuIagrJb9ciP/5MLrOoXZKpmbv4
- pJ80bSIVyRnbJuQN8Gp0ToMc12WeP5L104Es0UtaTGs7SZkl82BbRKQCS5Wd4M5I2/w+
- 2ILr+DTvIkmc+ChDlPpM0/Hz80/OHwq2o7ODW1WiiTvtXU9VW3KpcrrW+Jj3l/3pBH1l
- S+xdfYbvkV4Fq/8kmlBNcCO0GS/gNmFNGvxXwQTxbGSOAEFSS2DWImjA8W6DeqIGuVj4
- jNfg==
-X-Gm-Message-State: ACrzQf2S163v/Vr6QNpBIkji51e9AZJaZi4xldHyaVqw6El1waEO7KB2
- 8WOfaAatDaAYRPsxYi8gVuNY9H8PJuy8ZuTywwXcthuJHTazgQ==
-X-Google-Smtp-Source: AMsMyM7xAQbZBGVeowA0rOXk6FzsUGrthHQDieA55DuWVqLqZh9fBZN8OmpxQ9oHb2GNuZkN0I3rqJUTt7JPSh0zRKA=
-X-Received: by 2002:a17:907:3fa6:b0:77c:3420:ab42 with SMTP id
- hr38-20020a1709073fa600b0077c3420ab42mr15390116ejc.141.1663630019216; Mon, 19
- Sep 2022 16:26:59 -0700 (PDT)
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:to:from:x-gm-message-state:from:to:cc
+ :subject:date;
+ bh=d3iyROCWG11XCASoBUgV4aDYF1gVrCcsM8b4GE9/Ybw=;
+ b=p99lSjGe2Z+6UnRMeLC73MUoxhkm9fqeJYQj5aXyiPWM+jl1n/nOJ+Unpia850f03h
+ rqtWfnaD/vWFHQXMcQx2sDyKOqepAMm27PLFAsWA1cFGvq0t4IDOQsADOK2AtqUh4q4J
+ UGNBVo18T1/Mhc1bcF0cu2qqyN49WE/16VPtuD83N2GdZFh1rjO32F8LWF6jLy2Uvktc
+ nV5Bkl7J04MgQ4Y/G6eMHN0MnsdJ9+KHm7HBw5/wJ7biGIqegDh74D53EQWX7uhjzGg3
+ iyK6Zv+LN+6fcar/vXVk52A2N0Y872QQ4Xc9tTW8rISIpwb40lWRhZzAfM98TkGlGk3p
+ CxxA==
+X-Gm-Message-State: ACrzQf0lkOGhA/ocK8XjREjJz8qDJPpX2dXa1GWDU1vNN5ZzwxypNZ65
+ Rq10tl55GGuv/2/x8YSr2QQZ1VW1GLQ=
+X-Google-Smtp-Source: AMsMyM62xKZeL0NXcrj7iz2AmKVhvJltO++NaiUHAyAWxB1v1fq3mCUh6Ql2KrPYiHw5DDxbO2EDsA==
+X-Received: by 2002:a17:902:d50f:b0:178:6505:fae3 with SMTP id
+ b15-20020a170902d50f00b001786505fae3mr4337647plg.54.1663759354290; 
+ Wed, 21 Sep 2022 04:22:34 -0700 (PDT)
+Received: from archbookpro.localdomain (136-25-1-99.cab.webpass.net.
+ [136.25.1.99]) by smtp.gmail.com with ESMTPSA id
+ i1-20020a626d01000000b005363bc65bafsm1855330pfc.57.2022.09.21.04.22.33
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 21 Sep 2022 04:22:33 -0700 (PDT)
+From: Denton Liu <liu.denton@gmail.com>
+To: grub-devel@gnu.org
+Subject: [RESEND RESEND PATCH] templates: introduce GRUB_TOP_LEVEL_* vars
+Date: Wed, 21 Sep 2022 04:22:25 -0700
+Message-Id: <20220921112225.145616-1-liu.denton@gmail.com>
+X-Mailer: git-send-email 2.37.3
+In-Reply-To: <20220829061133.4085-1-liu.denton@gmail.com>
+References: <20220829061133.4085-1-liu.denton@gmail.com>
 MIME-Version: 1.0
-References: <CAP_WnRwrvACX1TSTvcPcsyOGvwe7J=8O7iMSOV+AkXQtstm71g@mail.gmail.com>
-In-Reply-To: <CAP_WnRwrvACX1TSTvcPcsyOGvwe7J=8O7iMSOV+AkXQtstm71g@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 20 Sep 2022 01:26:48 +0200
-Message-ID: <CAEaD8JNBVdgS-DMxVgoiYS_H8DHk4q52DeHpAhjWzZDGA3=Ohw@mail.gmail.com>
-Subject: Re: error symbol 'grub_disk_native_sectors' not found
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000554b1b05e9100c88"
-Received-SPF: pass client-ip=2a00:1450:4864:20::62a;
- envelope-from=phcoder@gmail.com; helo=mail-ej1-x62a.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62e;
+ envelope-from=liu.denton@gmail.com; helo=mail-pl1-x62e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -68,67 +78,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Sep 2022 23:27:05 -0000
+X-List-Received-Date: Wed, 21 Sep 2022 11:22:44 -0000
 
---000000000000554b1b05e9100c88
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+A user may wish to use an image that is not sorted as the "latest"
+version as the top-level entry. For example, in Arch Linux, if a user
+has the LTS and regular kernels installed, `/boot/vmlinuz-linux-lts`
+gets sorted as the "latest" compared to `/boot/vmlinuz-linux`. However,
+a user may wish to use the regular kernel as the default with the LTS
+only existing as a backup.
 
-You run grub-install on wrong drive
+Introduce the GRUB_TOP_LEVEL_LINUX and GRUB_TOP_LEVEL_XEN variables to
+allow users to specify the top-level entry.
 
-Le lun. 19 sept. 2022, 22:05, PetaFLOPS Computing Ltd. <petaflops@gmail.com=
->
-a =C3=A9crit :
+Signed-off-by: Denton Liu <liu.denton@gmail.com>
+---
+ docs/grub.texi              |  5 +++++
+ util/grub-mkconfig.in       |  2 ++
+ util/grub-mkconfig_lib.in   | 21 +++++++++++++++++++++
+ util/grub.d/10_linux.in     |  4 ++++
+ util/grub.d/20_linux_xen.in |  7 +++++++
+ 5 files changed, 39 insertions(+)
 
-> Hello,
->
-> Please check this MX-Linux forum thread:
->
-> http://forum.mxlinux.org/viewtopic.php?p=3D696219
->
-> (my post there is #10)
->
-> as well as this earlier communication:
->
-> https://www.mail-archive.com/grub-devel@gnu.org/msg31333.html
->
-> Kind regards,
->
-> PanicanWhyasker
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 107f66ebc..54bd32882 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1444,6 +1444,11 @@ for all respectively normal entries.
+ The values of these options replace the values of @samp{GRUB_CMDLINE_LINUX}
+ and @samp{GRUB_CMDLINE_LINUX_DEFAULT} for Linux and Xen menu entries.
+ 
++@item GRUB_TOP_LEVEL_LINUX
++@item GRUB_TOP_LEVEL_XEN
++If this option is provided, the given image file will be made the top-level
++entry if the image file is found in the scan.
++
+ @item GRUB_EARLY_INITRD_LINUX_CUSTOM
+ @itemx GRUB_EARLY_INITRD_LINUX_STOCK
+ List of space-separated early initrd images to be loaded from @samp{/boot}.
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index 62335d027..f7ad160b4 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -233,6 +233,8 @@ export GRUB_DEFAULT \
+   GRUB_CMDLINE_NETBSD \
+   GRUB_CMDLINE_NETBSD_DEFAULT \
+   GRUB_CMDLINE_GNUMACH \
++  GRUB_TOP_LEVEL_LINUX \
++  GRUB_TOP_LEVEL_XEN \
+   GRUB_EARLY_INITRD_LINUX_CUSTOM \
+   GRUB_EARLY_INITRD_LINUX_STOCK \
+   GRUB_TERMINAL_INPUT \
+diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+index 634bc8a50..5be49a07c 100644
+--- a/util/grub-mkconfig_lib.in
++++ b/util/grub-mkconfig_lib.in
+@@ -218,6 +218,27 @@ version_sort ()
+    esac
+ }
+ 
++grub_move_entry_to_front ()
++{
++  entry="$1"
++  shift
++
++  entry_found=false
++  for i in "$@"; do
++    if [ "x$i" = "x$entry" ]; then
++      entry_found=true
++    fi
++  done
++
++  if [ "x$entry_found" = xtrue ]; then
++    echo "$entry"
++  fi
++  for i in "$@"; do
++    if [ "x$i" = "x$entry" ]; then continue; fi
++    echo "$i"
++  done
++}
++
+ # One layer of quotation is eaten by "" and the second by sed; so this turns
+ # ' into \'.
+ grub_quote () {
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index c6a1ec935..05e01fc85 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -202,6 +202,10 @@ submenu_indentation=""
+ 
+ reverse_sorted_list=$(echo $list | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ 
++if [ "x$GRUB_TOP_LEVEL_LINUX" != x ]; then
++  reverse_sorted_list=$(grub_move_entry_to_front "$GRUB_TOP_LEVEL_LINUX" ${reverse_sorted_list})
++fi
++
+ is_top_level=true
+ for linux in ${reverse_sorted_list}; do
+   gettext_printf "Found linux image: %s\n" "$linux" >&2
+diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+index 626aed40c..c32bb979f 100644
+--- a/util/grub.d/20_linux_xen.in
++++ b/util/grub.d/20_linux_xen.in
+@@ -245,6 +245,13 @@ submenu_indentation=""
+ reverse_sorted_xen_list=$(echo ${xen_list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ reverse_sorted_linux_list=$(echo ${linux_list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ 
++if [ "x$GRUB_TOP_LEVEL_XEN" != x ]; then
++  reverse_sorted_xen_list=$(grub_move_entry_to_front "$GRUB_TOP_LEVEL_XEN" ${reverse_sorted_xen_list})
++fi
++if [ "x$GRUB_TOP_LEVEL_LINUX" != x ]; then
++  reverse_sorted_linux_list=$(grub_move_entry_to_front "$GRUB_TOP_LEVEL_LINUX" ${reverse_sorted_linux_list})
++fi
++
+ is_top_level=true
+ 
+ for current_xen in ${reverse_sorted_xen_list}; do
+-- 
+2.37.3
 
---000000000000554b1b05e9100c88
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">You run grub-install on wrong drive</div><br><div class=
-=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. 19 sept. 202=
-2, 22:05, PetaFLOPS Computing Ltd. &lt;<a href=3D"mailto:petaflops@gmail.co=
-m">petaflops@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote cla=
-ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
-dding-left:1ex"><div dir=3D"ltr"><pre><code>Hello,<br><br></code></pre><pre=
-><code>Please check this MX-Linux forum thread:<br><br><a href=3D"http://fo=
-rum.mxlinux.org/viewtopic.php?p=3D696219" target=3D"_blank" rel=3D"noreferr=
-er">http://forum.mxlinux.org/viewtopic.php?p=3D696219</a><br></code></pre><=
-pre><code>(my post there is #10)<br></code></pre><pre><code>as well as this=
- earlier communication:<br><br><a href=3D"https://www.mail-archive.com/grub=
--devel@gnu.org/msg31333.html" target=3D"_blank" rel=3D"noreferrer">https://=
-www.mail-archive.com/grub-devel@gnu.org/msg31333.html</a><br><br></code></p=
-re><pre><code>Kind regards,<br><br></code></pre><pre><code>PanicanWhyasker<=
-br></code></pre></div>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---000000000000554b1b05e9100c88--
 
