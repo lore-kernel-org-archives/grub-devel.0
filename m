@@ -1,33 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1obPqt-0007lV-Mt
-	for mharc-grub-devel@gnu.org; Thu, 22 Sep 2022 13:19:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58010)
+	id 1obPxq-0001JR-LX
+	for mharc-grub-devel@gnu.org; Thu, 22 Sep 2022 13:26:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43826)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1obPqm-0007hg-6N
- for grub-devel@gnu.org; Thu, 22 Sep 2022 13:19:04 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:33604)
+ id 1obPxi-0001HA-RJ
+ for grub-devel@gnu.org; Thu, 22 Sep 2022 13:26:11 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:33620)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1obPqk-0005rj-Hb
- for grub-devel@gnu.org; Thu, 22 Sep 2022 13:18:59 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:55638 "EHLO
+ id 1obPxe-0007lZ-Mw
+ for grub-devel@gnu.org; Thu, 22 Sep 2022 13:26:09 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55664 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2152572AbiIVRSw (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 22 Sep 2022 19:18:52 +0200
+ id S2155702AbiIVR0A (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 22 Sep 2022 19:26:00 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 22 Sep 2022 19:18:50 +0200
+Date: Thu, 22 Sep 2022 19:25:57 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Steve McIntyre <steve@einval.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] Explicitly unset SOURCE_DATE_EPOCH before running fs tests
-Message-ID: <20220922171850.xwd4xnm5oecq2bs5@tomti.i.net-space.pl>
-References: <20220918221202.145764-1-steve@einval.com>
+To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ GRUB development <grub-devel@gnu.org>
+Subject: Re: [PATCH 1/1] commands/efi/lsefisystab: Short text for
+ EFI_CONFORMANCE_PROFILES_TABLE
+Message-ID: <20220922172557.6aglngyfzenmfep7@tomti.i.net-space.pl>
+References: <20220902125845.316505-1-heinrich.schuchardt@canonical.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220918221202.145764-1-steve@einval.com>
+In-Reply-To: <20220902125845.316505-1-heinrich.schuchardt@canonical.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,38 +50,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Sep 2022 17:19:04 -0000
+X-List-Received-Date: Thu, 22 Sep 2022 17:26:12 -0000
 
-On Sun, Sep 18, 2022 at 11:12:02PM +0100, Steve McIntyre wrote:
-> In some filesystem utils like mksquashfs, they will silently change
-> behaviour and cause timestamps to unexpectedly change. Build
-> environments like Debian's set SOURCE_DATE_EPOCH in the environment,
-> so remove it. Reproducible builds are good and useful for shipped
-> artifacts, but this causes build-time tests to fail.
+On Fri, Sep 02, 2022 at 02:58:45PM +0200, Heinrich Schuchardt wrote:
+> The EFI_CONFORMANCE_PROFILES_TABLE_GUID is used for a table of GUIDs for
+> conformance profiles (cf. UEFI specification 2.10,
+> 4.6.5 EFI_CONFORMANCE_PROFILE_TABLE).
 >
-> Signed-off-by: Steve McIntyre <steve@einval.com>
+> The lsefisystab command is used to display installed EFI configuration
+> tables. Currently it only shows the GUID but not a short text for the
+> table.
+>
+> Provide a short text for the EFI_CONFORMANCE_PROFILES_TABLE_GUID.
+>
+> Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> but...
-
-> ---
->  tests/util/grub-fs-tester.in | 3 +++
->  1 file changed, 3 insertions(+)
->
-> diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-> index 43f6175c3..6d70967e6 100644
-> --- a/tests/util/grub-fs-tester.in
-> +++ b/tests/util/grub-fs-tester.in
-> @@ -5,6 +5,9 @@ export BLKID_FILE=/dev/null
->
->  fs="$1"
->
-> +# We can't have this set, or filesystem tests will fail
-> +unset SOURCE_DATE_EPOCH
-> +
-
-... I would put this change before fs assignment above. It would be next
-to export and look more logically. At least for me... :-) If you do not
-object I will make this change before applying the patch.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
