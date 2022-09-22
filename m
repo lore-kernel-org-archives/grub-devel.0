@@ -1,36 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1obOqD-0005VS-Tc
-	for mharc-grub-devel@gnu.org; Thu, 22 Sep 2022 12:14:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47488)
+	id 1obPiY-0005WE-M8
+	for mharc-grub-devel@gnu.org; Thu, 22 Sep 2022 13:10:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39966)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1obOqB-0005QQ-HV
- for grub-devel@gnu.org; Thu, 22 Sep 2022 12:14:19 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:33417)
+ id 1obPiQ-0005Sh-Pq
+ for grub-devel@gnu.org; Thu, 22 Sep 2022 13:10:27 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:33585)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1obOq9-0000oF-SJ
- for grub-devel@gnu.org; Thu, 22 Sep 2022 12:14:19 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:55332 "EHLO
+ id 1obPiO-0003vi-O8
+ for grub-devel@gnu.org; Thu, 22 Sep 2022 13:10:21 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55612 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2152572AbiIVP7h (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 22 Sep 2022 17:59:37 +0200
+ id S2159261AbiIVRKM (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 22 Sep 2022 19:10:12 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 22 Sep 2022 17:59:34 +0200
+Date: Thu, 22 Sep 2022 19:10:08 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Daniel Axtens <dja@axtens.net>
-Cc: grub-devel@gnu.org, droidbittin@gmail.com, glin@suse.com,
- heinrich.schuchardt@canonical.com, jim945@mail.ru,
- langner.marcel@myiq.de, marcan@marcan.st, ps@pks.im,
- zhangboyang.id@gmail.com
-Subject: Re: [PATCH] efi: Increase default memory allocation to 32MB
-Message-ID: <20220922155934.7eyw2e6a3pgvmikv@tomti.i.net-space.pl>
-References: <20220919143030.355141-1-dja@axtens.net>
+To: Christian Hesse <list@eworm.de>
+Cc: grub-devel <grub-devel@gnu.org>, Christian Hesse <mail@eworm.de>
+Subject: Re: [PATCH 1/1] templates: filter C.UTF-8 locale for translation
+Message-ID: <20220922171008.v3vwwmzmkj3btcfj@tomti.i.net-space.pl>
+References: <20220919133128.67173-1-list@eworm.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220919143030.355141-1-dja@axtens.net>
+In-Reply-To: <20220919133128.67173-1-list@eworm.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,43 +48,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Sep 2022 16:14:20 -0000
+X-List-Received-Date: Thu, 22 Sep 2022 17:10:28 -0000
 
-Adding some folks who may be interested in this thing too...
-
-On Tue, Sep 20, 2022 at 12:30:30AM +1000, Daniel Axtens wrote:
-> We have multiple reports of things being slower with a 1MB initial static
-> allocation, and a report (more difficult to nail down) of a boot failure
-> as a result of the smaller initial allocation.
+On Mon, Sep 19, 2022 at 03:31:28PM +0200, Christian Hesse wrote:
+> From: Christian Hesse <mail@eworm.de>
 >
-> Make the initial memory allocation 32MB.
+> In addition to C locale there is also C.UTF-8 locale now. Filter that as
+> well, by using ${grub_lang}, which contains a stripped value.
+> This fixes the following message and resulting boot failure:
 >
-> Signed-off-by: Daniel Axtens <dja@axtens.net>
+>     error: file `/boot/grub/locale/C.gmo' not found.
+>
+> Signed-off-by: Christian Hesse <mail@eworm.de>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-However, I think we should consider [1] patch set too. I will be
-looking at it in the following days.
-
 Daniel
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2022-09/msg00080.html
-
-> ---
->  grub-core/kern/efi/mm.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-> index d290c9a76270..3705b8b1b465 100644
-> --- a/grub-core/kern/efi/mm.c
-> +++ b/grub-core/kern/efi/mm.c
-> @@ -39,7 +39,7 @@
->  #define MEMORY_MAP_SIZE	0x3000
->
->  /* The default heap size for GRUB itself in bytes.  */
-> -#define DEFAULT_HEAP_SIZE	0x100000
-> +#define DEFAULT_HEAP_SIZE	0x2000000
->
->  static void *finish_mmap_buf = 0;
->  static grub_efi_uintn_t finish_mmap_size = 0;
 
