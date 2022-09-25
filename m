@@ -1,78 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ocSB1-0007rx-Ao
-	for mharc-grub-devel@gnu.org; Sun, 25 Sep 2022 10:00:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49396)
+	id 1ocSER-0002xu-UL
+	for mharc-grub-devel@gnu.org; Sun, 25 Sep 2022 10:03:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46964)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1ocSAw-0007qp-9t
- for grub-devel@gnu.org; Sun, 25 Sep 2022 10:00:06 -0400
-Received: from out5-smtp.messagingengine.com ([66.111.4.29]:37251)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1ocSEP-0002wM-RF
+ for grub-devel@gnu.org; Sun, 25 Sep 2022 10:03:43 -0400
+Received: from out5-smtp.messagingengine.com ([66.111.4.29]:40565)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1ocSAq-0002iP-FZ
- for grub-devel@gnu.org; Sun, 25 Sep 2022 10:00:06 -0400
-Received: from compute4.internal (compute4.nyi.internal [10.202.2.44])
- by mailout.nyi.internal (Postfix) with ESMTP id 8236D5C0092;
- Sun, 25 Sep 2022 09:59:57 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute4.internal (MEProxy); Sun, 25 Sep 2022 09:59:57 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1ocSEN-0003Vy-S7
+ for grub-devel@gnu.org; Sun, 25 Sep 2022 10:03:41 -0400
+Received: from compute2.internal (compute2.nyi.internal [10.202.2.46])
+ by mailout.nyi.internal (Postfix) with ESMTP id E19815C0041;
+ Sun, 25 Sep 2022 10:03:38 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute2.internal (MEProxy); Sun, 25 Sep 2022 10:03:38 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
  :content-type:date:date:from:from:in-reply-to:in-reply-to
  :message-id:mime-version:references:reply-to:sender:subject
- :subject:to:to; s=fm2; t=1664114397; x=1664200797; bh=D8FBEAwW/O
- k0wy9v74jHt+VwT+ISfKQymVcqpF9taJw=; b=XNbd3Mt5vvJJDlmFM4L7+rqBWi
- +6I4ATpSK0zLsgDyaY/5/kOi4bPJeUp7vWt5kTwRY1sqdjfnBspRUlix4OJ9CuLH
- 03ILpo5JbldVATn5pcKApc+08Fm49bNplTY9noltl1M+Oaf27YpBNchxQIp4g4Ca
- pkZLKTPqs1oiFRrIPac9UEl3fH/cSECqkEMmgBlNW2d7LuVbswOHS1k2VveP/LWG
- W39fPTxpSAaQlR9lnlCpaX/OrqOXom61oPbVviF1Q84CuC4/1PvF0U4zLOsROFep
- 2qDmR/bdAkr22pmda683swKueaCofQFBmbxvQUn3pPgbEXbh6xcMgpSZ4eeg==
+ :subject:to:to; s=fm2; t=1664114618; x=1664201018; bh=Aluene1r8j
+ b5S7RakfFQQPggCdfsRfCLpY6iGtjq4gs=; b=CRJH4FRS6s6CSY/PlZyxqEkGLB
+ m/IfmrTsMBdl0PEaR+yEuAwttcXfkh/1qmxLWL90wRiFQG7e3/dfKj2yhB/3jJET
+ f8O7sKPILokM6rxhURV54VldekFRFBiOmxuKZFmraUTWL6gif6mXFs2WxeEpIGhz
+ he2fi77zGNnCxXan0lDeXH8NYN7ifWVs3RpUh4RH10YUGzrN+1N6M7lu9vERcrvw
+ 63A6zvNyZA8L1nQNYffdQ7P92ZRZ0maqYNmnK5/JhbKTVawYxGwOaooPZfoj9Fdg
+ hCA8wnoY/V679JLVCRVH2+VLftiiO1Hj+ROm7PrnxzsXi2qYKvq0Z6sR6HOA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
  :feedback-id:from:from:in-reply-to:in-reply-to:message-id
  :mime-version:references:reply-to:sender:subject:subject:to:to
  :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm2; t=1664114397; x=1664200797; bh=D8FBEAwW/Ok0wy9v74jHt+VwT+IS
- fKQymVcqpF9taJw=; b=zuZU88bKo7bJy+cWIW6s51qBAYDnfL0hlCUKYm8dGyfZ
- ot5h6lRjGjLw3rvluTIDe6UY/tuOq6anke+u3phX0GUrPrzsm8OoAyXKU7vE85W6
- 33nve0bVWkzOo3uRz8n9BL3HQOfaAPQa8F7LrgpZGtBGM+NB1mm/12yHbOOLpyOe
- b3tiT7HFOzVitRhzAbEplZ1jeEZbj9FgZdwYmeoPXNPQAcpt9B01eSYJJFtxtp4s
- MPxsuKnhNwTjVRXw5yvDxyHCc1eTmVzJOzwN2AyqPM982jFw7G1GCnDqCKujev7h
- FYWtdM0QVnqubEjTBSP9YxcvyC5znb0n+6zovEreaw==
-X-ME-Sender: <xms:3F4wYzVAesNrx7zK-xNmo24O7FZpQDMRkqaKj1SK6MkIkoShD1igmA>
- <xme:3F4wY7kQj3_DIXYIbg9b6D8VrFXSUng7sBNt8dYQGIWm19TfY1UxQgrV_ReXYC-9c
- JZMfs6jICiQaWDQOA>
-X-ME-Received: <xmr:3F4wY_as3KhnLtPa46cSPjDNVC-UeT0kP6kiCOGxoDqa8syPPgTvuezdVBv8sAhPTiprTzbIa597ym4yE7DQciW_xSSKLFunqrgZ5pIHcXtF17iWZRfvaODr>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrfeegtddgjedvucetufdoteggodetrfdotf
+ fm2; t=1664114618; x=1664201018; bh=Aluene1r8jb5S7RakfFQQPggCdfs
+ RfCLpY6iGtjq4gs=; b=f7JCSWPS85TUUacvuC1KhjbR8B3twL8Ylf0ped5KbZ+9
+ PBudHl0TqxZFRgKRsn2trfgXpAsIX98pXG32JZ4cWJLxvZt9w/m4HqMRuNT5RyP7
+ 0awaCr5WmPGUpJ/66jz5dEoTnpDCUW5eb91qDhtHLB1CxCLuGAT5/2ZxmqKEfOJ8
+ 5hRv751EtAPQhrejqeX1a1rAX5Ug8U9fHeJzed4EOXVvYpINAawyn2JmSvCiNcBy
+ c8hoITkHnsXnxd7G71mfnUVmRxTXDirRuwY0j1TUXp6WCKK9qZ6ON4gLLU3d2Raf
+ s2G8+NDWLA2zniB5ZWoLO7JNzgp9eA8fh9CVyf+N+w==
+X-ME-Sender: <xms:ul8wY7rk4E4DmyjOzLdCPFj508yU4j1V9vCvraNkYSEITx4uWw4klA>
+ <xme:ul8wY1qbrhJBTqKM-IUTu3zU7V27BuaRnc5GAwJ31QTeZ62p20c2JimNb02OgSoOj
+ NWCrG--e2MBu1Isag>
+X-ME-Received: <xmr:ul8wY4NZQw4ra7brlaTGjKCsJ1fHz_TxFphGwAEUveat4XHBE-y5XI0efAB-ha16D9kKXHXebzq_qRAvzAjHf44XCjal8nZiYoCqIZkTMSOqyA4b8UD7RnQS>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvfedrfeegtddgjeefucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucenucfjughrpeffhffvvefukfhfgggtuggjsehgtd
- erredttddvnecuhfhrohhmpefrrghtrhhitghkucfuthgvihhnhhgrrhguthcuoehpshes
- phhkshdrihhmqeenucggtffrrghtthgvrhhnpeeukedtvedtffevleejtefgheehieegke
- eluddvfeefgeehgfeltddtheejleffteenucevlhhushhtvghrufhiiigvpedtnecurfgr
- rhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:3F4wY-UUBjWpQjAL43mKVDywogSotRW7dlM7295oh3PZaqd-Rk320Q>
- <xmx:3F4wY9lnvB9pslkc4n62wVlPZi3h5EptNnQ92YonKppaRQ45K8fS2g>
- <xmx:3F4wY7fJdzPyd_Yisi2PKD-S-937C92hKopue3w1sbdz_q6s-OjmUQ>
- <xmx:3V4wY_6-iHA5NxOFkw6i1U9C1E5r3_I0JBhyKwxrxpt1bASf5fcvXA>
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvfevuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
+ ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
+ hrnhephfeiieeuvdffveeigeejjeffkeektdehleekvdekheeilefgkeefvdegtdekfeei
+ necuffhomhgrihhnpehgnhhurdhorhhgnecuvehluhhsthgvrhfuihiivgeptdenucfrrg
+ hrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
+X-ME-Proxy: <xmx:ul8wY-46wPgMBnABFp474VuPP6Ob3WMciZxGAFLiWPYEXYkJQT_UhA>
+ <xmx:ul8wY66vdpLfDBEfFuPz8lmh1kkR3CvRUSt3o59qZqnEGhjvDj7GIw>
+ <xmx:ul8wY2i9rVcZiKLphT8hsC4d0FY7fq6iymYaTFWQgksBjcpHfI6_sw>
+ <xmx:ul8wY8uo1wyxxnWvGnWRmCHjvfBT_DoSn_Hne2H0aDs2M-oGLSCqJA>
 Feedback-ID: i197146af:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 25 Sep 2022 09:59:54 -0400 (EDT)
+ 25 Sep 2022 10:03:36 -0400 (EDT)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 118c659e
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id f8f2eabc
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 25 Sep 2022 13:59:51 +0000 (UTC)
-Date: Sun, 25 Sep 2022 15:59:50 +0200
+ Sun, 25 Sep 2022 14:03:35 +0000 (UTC)
+Date: Sun, 25 Sep 2022 16:03:34 +0200
 From: Patrick Steinhardt <ps@pks.im>
-To: Zhang Boyang <zhangboyang.id@gmail.com>
-Cc: grub-devel@gnu.org, jim945@mail.ru, glin@suse.com, dkiper@net-space.pl,
- dja@axtens.net, droidbittin@gmail.com,
- heinrich.schuchardt@canonical.com, langner.marcel@myiq.de, marcan@marcan.st
-Subject: Re: [PATCH v2 1/1] mm: Better handling of adding new regions
-Message-ID: <YzBewfBr7OlfTGfU@ncase>
-References: <20220912174952.3046-1-zhangboyang.id@gmail.com>
- <20220912174952.3046-2-zhangboyang.id@gmail.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
+ droidbittin@gmail.com, glin@suse.com,
+ heinrich.schuchardt@canonical.com, jim945@mail.ru,
+ langner.marcel@myiq.de, marcan@marcan.st, zhangboyang.id@gmail.com
+Subject: Re: [PATCH] efi: Increase default memory allocation to 32MB
+Message-ID: <YzBftiBMBRwFTvX0@ncase>
+References: <20220919143030.355141-1-dja@axtens.net>
+ <20220922155934.7eyw2e6a3pgvmikv@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="uDc/XEzd5xSE1c96"
+ protocol="application/pgp-signature"; boundary="zAA4H01LjEZBWK/d"
 Content-Disposition: inline
-In-Reply-To: <20220912174952.3046-2-zhangboyang.id@gmail.com>
+In-Reply-To: <20220922155934.7eyw2e6a3pgvmikv@tomti.i.net-space.pl>
 Received-SPF: pass client-ip=66.111.4.29; envelope-from=ps@pks.im;
  helo=out5-smtp.messagingengine.com
 X-Spam_score_int: -27
@@ -94,174 +96,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Sep 2022 14:00:06 -0000
+X-List-Received-Date: Sun, 25 Sep 2022 14:03:43 -0000
 
 
---uDc/XEzd5xSE1c96
+--zAA4H01LjEZBWK/d
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Sep 13, 2022 at 01:49:52AM +0800, Zhang Boyang wrote:
-> The code of dynamically adding new regions has two problems. First, it
-> always invalidate disk caches, which decreases performance severely.
-> Second, it request exactly "size" bytes for new region, ignoring region
-> management overheads.
+On Thu, Sep 22, 2022 at 05:59:34PM +0200, Daniel Kiper wrote:
+> Adding some folks who may be interested in this thing too...
 >=20
-> This patch makes adding new regions more priority than disk cache
-> invalidating. This patch also use "size + align + GRUB_MM_HEAP_GROW" as
-> the size of new region. GRUB_MM_HEAP_GROW is set to 1MiB. This value can
-> address the region overheads, and it can also improve the performance of
-> small allocations when default heap is full.
+> On Tue, Sep 20, 2022 at 12:30:30AM +1000, Daniel Axtens wrote:
+> > We have multiple reports of things being slower with a 1MB initial stat=
+ic
+> > allocation, and a report (more difficult to nail down) of a boot failure
+> > as a result of the smaller initial allocation.
+> >
+> > Make the initial memory allocation 32MB.
+> >
+> > Signed-off-by: Daniel Axtens <dja@axtens.net>
 >=20
-> Fixes: 887f98f0db43 (mm: Allow dynamically requesting additional memory r=
-egions)
-
-It might be sensible to split this up into two patches, one to change
-when we drop caches and one to round requested sizes more intelligently.
-
-> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
-> ---
->  grub-core/kern/mm.c | 27 +++++++++++++++------------
->  include/grub/mm.h   |  2 ++
->  2 files changed, 17 insertions(+), 12 deletions(-)
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 >=20
-> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-> index 75f6eacbe..0836b9538 100644
-> --- a/grub-core/kern/mm.c
-> +++ b/grub-core/kern/mm.c
-> @@ -410,18 +410,21 @@ grub_memalign (grub_size_t align, grub_size_t size)
->  {
->    grub_mm_region_t r;
->    grub_size_t n =3D ((size + GRUB_MM_ALIGN - 1) >> GRUB_MM_ALIGN_LOG2) +=
- 1;
-> +  grub_size_t grow;
->    int count =3D 0;
-> =20
->    if (!grub_mm_base)
->      goto fail;
-> =20
-> -  if (size > ~(grub_size_t) align)
-> +  if (size > ~(grub_size_t) align ||
-> +      (size + align) > ~(grub_size_t) GRUB_MM_HEAP_GROW)
->      goto fail;
-> =20
->    /* We currently assume at least a 32-bit grub_size_t,
-> -     so limiting allocations to <adress space size> - 1MiB
-> +     so limiting heap growth to <adress space size> - 1MiB
->       in name of sanity is beneficial. */
-> -  if ((size + align) > ~(grub_size_t) 0x100000)
-> +  grow =3D size + align + GRUB_MM_HEAP_GROW;
-> +  if (grow > ~(grub_size_t) 0x100000)
->      goto fail;
+> However, I think we should consider [1] patch set too. I will be
+> looking at it in the following days.
+>=20
+> Daniel
+>=20
+> [1] https://lists.gnu.org/archive/html/grub-devel/2022-09/msg00080.html
 
-I wonder whether we want to be a bit more intelligent. It feels like the
-wrong thing to do to always add 1MB to the request regardless of the
-requested size. It is probably sensible for small requests, but when you
-request hundreds of megabytes adding a single megabyte feels rather
-worthless to me.
+Agreed, we should definitely merge some form of fixes to improve the
+page request patterns. I'm also happy with bumping the default heap size
+in addition.
 
-Maybe we could use some kind of buckets instead, e.g.:
-
-    - Up to 256kB: allocate 1MB.
-    - Up to 2048kB: allocate 8MB.
-    - Up to 16MB: allocate 64MB.
-
-I just make up these numbers, but they should help demonstrate what I
-mean.
-
->    align =3D (align >> GRUB_MM_ALIGN_LOG2);
-> @@ -443,22 +446,16 @@ grub_memalign (grub_size_t align, grub_size_t size)
->    switch (count)
->      {
->      case 0:
-> -      /* Invalidate disk caches.  */
-> -      grub_disk_cache_invalidate_all ();
-> -      count++;
-> -      goto again;
-> -
-> -    case 1:
-
-It feels sensible to reverse the order here so that we end up trying to
-satisfy allocations by requesting new pages first. So only when we get
-into the situation where we really cannot satisfy the request we try to
-reclaim memory as a last-effort strategy.
+Out of curiosity: do we have any kind of minimum system requirements
+documented somewhere that would allow us to come up with a default heap
+size?
 
 Patrick
 
->        /* Request additional pages, contiguous */
->        count++;
-> =20
->        if (grub_mm_add_region_fn !=3D NULL &&
-> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) =
-=3D=3D GRUB_ERR_NONE)
-> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_CONSECUTIVE) =
-=3D=3D GRUB_ERR_NONE)
->  	goto again;
-> =20
->        /* fallthrough  */
-> =20
-> -    case 2:
-> +    case 1:
->        /* Request additional pages, anything at all */
->        count++;
-> =20
-> @@ -468,12 +465,18 @@ grub_memalign (grub_size_t align, grub_size_t size)
->             * Try again even if this fails, in case it was able to partia=
-lly
->             * satisfy the request
->             */
-> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
-> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_NONE);
->            goto again;
->          }
-> =20
->        /* fallthrough */
-> +    case 2:
-> +      /* Invalidate disk caches.  */
-> +      grub_disk_cache_invalidate_all ();
-> +      count++;
-> +      goto again;
-> +
->      default:
->        break;
->      }
-> diff --git a/include/grub/mm.h b/include/grub/mm.h
-> index f3bf87fa0..463096cd8 100644
-> --- a/include/grub/mm.h
-> +++ b/include/grub/mm.h
-> @@ -29,6 +29,8 @@
->  # define NULL	((void *) 0)
->  #endif
-> =20
-> +#define GRUB_MM_HEAP_GROW 0x100000
-> +
->  #define GRUB_MM_ADD_REGION_NONE        0
->  #define GRUB_MM_ADD_REGION_CONSECUTIVE (1 << 0)
-> =20
-> --=20
-> 2.30.2
 >=20
+> > ---
+> >  grub-core/kern/efi/mm.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> > index d290c9a76270..3705b8b1b465 100644
+> > --- a/grub-core/kern/efi/mm.c
+> > +++ b/grub-core/kern/efi/mm.c
+> > @@ -39,7 +39,7 @@
+> >  #define MEMORY_MAP_SIZE	0x3000
+> >
+> >  /* The default heap size for GRUB itself in bytes.  */
+> > -#define DEFAULT_HEAP_SIZE	0x100000
+> > +#define DEFAULT_HEAP_SIZE	0x2000000
+> >
+> >  static void *finish_mmap_buf =3D 0;
+> >  static grub_efi_uintn_t finish_mmap_size =3D 0;
 
---uDc/XEzd5xSE1c96
+--zAA4H01LjEZBWK/d
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmMwXtUACgkQVbJhu7ck
-PpSE7w//QmCxg6yT+4qnM42F4VmXwWmldbeOHCAvWZLGCr3zCIUAOnL4qdLyKQzP
-HdlLSakFBqVkbUJHxLmD5eFFoaDXhcsiU9wmVcGeqQqLC+7MCr3FDEcVp6O9QPDb
-wu4sR2+N6nI3g4YsRMUw+a4PdyCrE/OivqW5CtJ+fB9dRJzKKzpp77IqrfLzyfHy
-cfV/iwrBzBHYDllEI90Tj7hdJFWXLEfIytVg+XEzGNiuO7+w/hrAi2yvhHbaZJFm
-lwzUfBJsZvByFHFUPQjLpCqBesrphZrZqUkAO5Oba4MwvCjd8+exPbOCwv3nEEi3
-Dhg4sMMIIQuVXsy0z9rJBPAZoVF+1em1mcJq0X8qyv95A35qiDQj0MyBGywAw93B
-yTTKCv/cVmCy+ssyHKyQzxllfp5yUooljU3n48ZHXoyRVuJddMAnKfr2e1yv8oHB
-LkL8zstOsDyHHJzylWo9qacuWK2PKlTkCnZ+sXJKVcxXwGF8OSJuJt696UqYWCFw
-OHuNQOxYSXTBm7yQahA+Yf8E0PXSxWaF4JpiAkhUhu3QIi3pEyRsxFyq/LpnZIYK
-5/25no1t0pxf3ng7CV3yxpHghSfmZ5obgF9/wFAN8O+pgSWUdOXFNvTvAASv9eTt
-jCuCpkCiLzr/a7Ygk029kmxkAevHIT9JK0YKeuDVNQyMxqTBU1c=
-=R+0j
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmMwX7UACgkQVbJhu7ck
+PpRZQA//U4hE5+xdfXDkcv5l/s7NuTh10VACySrYkn7e8kDQcEWu1m1r8NLLCaBT
+zsKhzXqu40Y37vnEDkrfX2kdAoWnLzGOXws6/zogHEw9/SvIexd+w72qhTHJFA5+
+N/KXZmR9vLTKnJg4fQWUiIHGkr/cAfMsIiCwpix4Z2rNcYz1tgx7MvO5cQSAMPaJ
+v/SKmbt/7YOcKz/WF5MeMwAE8YpLEMM/DIiwUMd8vw388HVVDkv/VZxYA6ucVOgv
+oV+Hw8bsfHyWn1ibLILVeDq13qe1RwWCEkX8Uz1fDRP+htZTU/zl1US3W6rm7r+Y
+rEiDbgpGHpbI04YMBvrQE76xh6LkyLkLyIkDBKmvfYbDxg1WRrHsluDljlvAf6wA
+Txd23/RTxattZgAIGcEu+20h2e4/b/RpbxoINoYSI4m1owkOdSrGHgD1+WNoBnci
+XX8bbh0l784RkGv/myonhpujgAa3Jzrqved2Fn5OsqnMeHwmJmrtM/uEVhtU1v9U
+ABbHPEkXCSgNBWtSAdeevzUdSaK+GdBAUolu1TDtlcXsWvo/LfGTSICB2v89op5M
+tPzA1y+B8pGsVtWc1mymNb9YN0JFv1eHEkaa8gVO9Qklc0ZU6Md2XTiq8GHvrQl6
+x3+B0ibR/LHR3V36WdxqBm7dzYoSeR8ywkK8O/rkmmoXA/Ep2Xg=
+=0VIQ
 -----END PGP SIGNATURE-----
 
---uDc/XEzd5xSE1c96--
+--zAA4H01LjEZBWK/d--
 
