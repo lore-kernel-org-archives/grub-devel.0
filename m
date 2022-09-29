@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1odu6J-0002z7-4C
-	for mharc-grub-devel@gnu.org; Thu, 29 Sep 2022 10:01:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56878)
+	id 1odvkB-0005Hp-10
+	for mharc-grub-devel@gnu.org; Thu, 29 Sep 2022 11:46:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48038)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1odu6H-0002uE-PO
- for grub-devel@gnu.org; Thu, 29 Sep 2022 10:01:17 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:50952)
+ id 1odvk9-0005EE-Cp
+ for grub-devel@gnu.org; Thu, 29 Sep 2022 11:46:33 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:51123)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1odu6F-0000U2-9v
- for grub-devel@gnu.org; Thu, 29 Sep 2022 10:01:16 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60860 "EHLO
+ id 1odvk7-0002rT-Vs
+ for grub-devel@gnu.org; Thu, 29 Sep 2022 11:46:33 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:32892 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2155995AbiI2OBB (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 29 Sep 2022 16:01:01 +0200
+ id S2155997AbiI2PqX (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 29 Sep 2022 17:46:23 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 29 Sep 2022 16:00:59 +0200
+Date: Thu, 29 Sep 2022 17:46:21 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Li Gen <ligenlive@gmail.com>
-Subject: Re: [PATCH] cmp: Only return success when both files have the same
- contents
-Message-ID: <20220929140059.uzmyupoezwx7vdkd@tomti.i.net-space.pl>
-References: <20220826005629.360450-1-development@efficientek.com>
+Subject: Re: [PATCH] read: Fix overflow in grub_getline()
+Message-ID: <20220929154621.zvh4nzrwlazz2kte@tomti.i.net-space.pl>
+References: <20220826005909.360621-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220826005629.360450-1-development@efficientek.com>
+In-Reply-To: <20220826005909.360621-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,39 +48,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Sep 2022 14:01:18 -0000
+X-List-Received-Date: Thu, 29 Sep 2022 15:46:33 -0000
 
-On Thu, Aug 25, 2022 at 07:56:29PM -0500, Glenn Washburn wrote:
+On Thu, Aug 25, 2022 at 07:59:09PM -0500, Glenn Washburn wrote:
 > From: Li Gen <ligenlive@gmail.com>
 >
-> This allows the cmp command to be used in GRUB scripts to conditionally
-> run commands based on whether two files are the same.
+> Store returned value from grub_getkey() in int instead of char to
+> prevent throwing away the extended bits. This was a problem because,
+> for instance, the left arrow key press would return
+> (GRUB_TERM_EXTENDED | 0x4b), which would have the GRUB_TERM_EXTENDED
+> thrown away leaving 0x4b or 'K'. These extended keys should either
+> work as intended or do nothing. This change has them do nothing, instead
+> of inserting a key not pressed by the user.
 >
 > Signed-off-by: Li Gen <ligenlive@gmail.com>
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/commands/cmp.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/grub-core/commands/cmp.c b/grub-core/commands/cmp.c
-> index e9c3b25d34..e1665cf27b 100644
-> --- a/grub-core/commands/cmp.c
-> +++ b/grub-core/commands/cmp.c
-> @@ -38,6 +38,7 @@ grub_cmd_cmp (grub_command_t cmd __attribute__ ((unused)),
->    grub_file_t file2 = 0;
->    char *buf1 = 0;
->    char *buf2 = 0;
-> +  grub_err_t err = GRUB_ERR_TEST_FAILURE;
->
->    if (argc != 2)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("two arguments expected"));
-> @@ -91,6 +92,7 @@ grub_cmd_cmp (grub_command_t cmd __attribute__ ((unused)),
->
->        /* TRANSLATORS: it's always exactly 2 files.  */
->        grub_printf_ (N_("The files are identical.\n"));
 
-I think we should add a quite option to not switch video mode if it is
-not needed. And these new cmp features should be mentioned in doc.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
