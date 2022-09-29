@@ -1,66 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1od9zK-0008MX-Ip
-	for mharc-grub-devel@gnu.org; Tue, 27 Sep 2022 08:47:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48224)
+	id 1odmiq-0002YF-S2
+	for mharc-grub-devel@gnu.org; Thu, 29 Sep 2022 02:08:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44036)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1od9zI-0008Kc-Fv
- for grub-devel@gnu.org; Tue, 27 Sep 2022 08:47:00 -0400
-Received: from mail-pg1-x52a.google.com ([2607:f8b0:4864:20::52a]:36697)
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1odmiU-0002Sa-EK
+ for grub-devel@gnu.org; Thu, 29 Sep 2022 02:08:16 -0400
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333]:43635)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1od9zG-0006yU-Jo
- for grub-devel@gnu.org; Tue, 27 Sep 2022 08:47:00 -0400
-Received: by mail-pg1-x52a.google.com with SMTP id s206so9327265pgs.3
- for <grub-devel@gnu.org>; Tue, 27 Sep 2022 05:46:57 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:from:to:cc:subject:date;
- bh=31psIEw5hVm1iJTlePck1ubLd31ubYriATY7NLdo7yA=;
- b=SmXjK6BzfTORnQKFVzD0cEJhDvy3tWy6HAU4tx1ynXVTkQ9s2kY6FqExPU7UhGgY2Z
- ah1dbzNub2yMbAqB+wfH6EVGvG94Gsu8hVE460YYHkj9schBBTGg9Mxi37e0CS/096Ce
- 28N88uLHeZunXxvXxJb2eyQBosCZWtET33Shg=
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1odmiS-0002W1-6h
+ for grub-devel@gnu.org; Thu, 29 Sep 2022 02:08:13 -0400
+Received: by mail-wm1-x333.google.com with SMTP id
+ r3-20020a05600c35c300b003b4b5f6c6bdso198194wmq.2
+ for <grub-devel@gnu.org>; Wed, 28 Sep 2022 23:08:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
+ :subject:date; bh=81MnRfkT0bHVpNX0JPhC6c+BYZYKdtgsScinKTL6dFo=;
+ b=G2D9d+irKT+O15YdWivnfImzOUDR8Bqy9fK1SzBnzcHpTSDdROGN6kulGM4KPjB0Gz
+ aNe1h7PYS0rNSiWbwMopeHbaqGvv1g0RN/94WCccZYkd1b/jHpTCbkzvTxKa3sL8mOLa
+ IzwxCuV0jQIEDuHlV+uP6A1yzgPDhFueSu7NTgOCQyjeieiSlfGHLuGma2ChJyIYdx7N
+ yA8XXhy6hor4HT4juvuOPTjeX+cKYUX05o91ofJwB/w4fYBfYAn5DEDzyvhzudAT31MD
+ LZcb2TdbTngU/izvXV5S+hcDZ7uw5/bi6PtsObw/62QBxKdH90q79b/mEC38eV4tgWLD
+ ulZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:x-gm-message-state:from:to:cc:subject:date;
- bh=31psIEw5hVm1iJTlePck1ubLd31ubYriATY7NLdo7yA=;
- b=YJKuLtw6g1EITAY3YpzuKjtVa9Hb3oIebriCulEOpZM1NzvTQfCqr5LogrCarjZHI6
- YYn1MkdJmZhQn5NO/xQms20cP/4+k4cU4qDao/zd1kgyCaZxYsGzxQG3uNdRO8HzFzxf
- dfm3J1MzOxoJEFEJ2JFz1oajQsKkw88GByb0kGPa6Th1+T8loG0e6VG965qQseYjWbZB
- 0gzcnbrzHx3yHKDd5r7DFTWWdjs+rMW0wqFRDJZJY2jU6MB1FA5KLPt9AQsV7GIkOpS0
- CZ4beikIbJh3ZnruBIMCEouZvpqLPjMqyO4wW4O6QkTjAH50Jx9Wx0XzVo+nvAkKGnN4
- scbg==
-X-Gm-Message-State: ACrzQf12TR6xuk5dHnlk0bdgVGweClRgIixStyew9csqsO34P+vXN7kV
- DPcswFdp92F7cimkqK2LusgqQA==
-X-Google-Smtp-Source: AMsMyM6uyVBJoRBLIuuk8nw+lgKwVal1ekprAt+ICqPBvrTozgC27JU8dwtU+2MfOk0yeoH0c01riQ==
-X-Received: by 2002:a05:6a00:1a8d:b0:541:15a0:2cf7 with SMTP id
- e13-20020a056a001a8d00b0054115a02cf7mr29325248pfv.70.1664282816991; 
- Tue, 27 Sep 2022 05:46:56 -0700 (PDT)
-Received: from localhost ([2001:4479:e300:5b00:81a4:b2e3:21d9:93c6])
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date
+ :x-gm-message-state:from:to:cc:subject:date;
+ bh=81MnRfkT0bHVpNX0JPhC6c+BYZYKdtgsScinKTL6dFo=;
+ b=u1JnZ5MV/3bUfv2P1w8jJW8qLEtnS8/uGpAeddfzggXr+m1tG1Nbcma+EH5EECqr22
+ J8QvaJ8YFh5VprE5lxIMNnOgO+2lGe7CuwoPIES6x0XysgNC+S9d+r9Sbc2z8f4I+pg+
+ oq3pmCL723edtpXJh1QjaZVpXdsImhHxPxIQ1minFB2i8HIwIULci26rkqNfM7LqEHy8
+ JATdWEFgekc06D46vn8eABRPfbUAvn7yUrwk2+uiJ8/qJv+sQEKn85mgf91/06CTJ+/v
+ rAVMQc/E1qQsyC8ejQMI3f8Sd66IuPhMJ3RQyFXXOPwMDoz4PzV3/xllYY8I5f4Q0whI
+ uSfQ==
+X-Gm-Message-State: ACrzQf061OvfZsQzMynNgbXatAXDr+m6zftmHVkBrAMvqKZy402J2teD
+ 5+c93VjMSivJ1q4FUyDC3TUqj3Q+vGw=
+X-Google-Smtp-Source: AMsMyM7Aq/uvQOdYyf7fJrzvqsVS381v7f1tJDq1w5mrWvKFXsvDxq8b15ydQndwkYwOJIrjpOP1Kg==
+X-Received: by 2002:a7b:c38e:0:b0:3b4:84ae:bc4a with SMTP id
+ s14-20020a7bc38e000000b003b484aebc4amr954527wmj.97.1664431689678; 
+ Wed, 28 Sep 2022 23:08:09 -0700 (PDT)
+Received: from dj3ntoo (171.sub-72-110-15.myvzw.com. [72.110.15.171])
  by smtp.gmail.com with ESMTPSA id
- x15-20020a170902a38f00b0016dbe37cebdsm1382715pla.246.2022.09.27.05.46.55
+ y8-20020a5d4ac8000000b0022a403954c3sm5701626wrs.42.2022.09.28.23.08.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 27 Sep 2022 05:46:56 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, droidbittin@gmail.com, glin@suse.com,
- heinrich.schuchardt@canonical.com, jim945@mail.ru, langner.marcel@myiq.de,
- marcan@marcan.st, zhangboyang.id@gmail.com
-Subject: Re: [PATCH] efi: Increase default memory allocation to 32MB
-In-Reply-To: <YzBftiBMBRwFTvX0@ncase>
-References: <20220919143030.355141-1-dja@axtens.net>
- <20220922155934.7eyw2e6a3pgvmikv@tomti.i.net-space.pl>
- <YzBftiBMBRwFTvX0@ncase>
-Date: Tue, 27 Sep 2022 22:46:53 +1000
-Message-ID: <875yh9kmrm.fsf@dja-thinkpad.axtens.net>
+ Wed, 28 Sep 2022 23:08:08 -0700 (PDT)
+Date: Thu, 29 Sep 2022 01:08:03 -0500
+From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Denton Liu <liu.denton@gmail.com>
+Subject: Re: [RESEND RESEND RESEND PATCH] templates: introduce
+ GRUB_TOP_LEVEL_* vars
+Message-ID: <YzU2Q/SnMPe3gARo@dj3ntoo>
+Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ Denton Liu <liu.denton@gmail.com>
+References: <20220921112225.145616-1-liu.denton@gmail.com>
+ <20220927123045.100271-1-liu.denton@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52a;
- envelope-from=dja@axtens.net; helo=mail-pg1-x52a.google.com
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="YYIVlwMgdFV6Kbm6"
+Content-Disposition: inline
+In-Reply-To: <20220927123045.100271-1-liu.denton@gmail.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::333;
+ envelope-from=xxc3ncoredxx@gmail.com; helo=mail-wm1-x333.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -75,64 +85,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Sep 2022 12:47:00 -0000
+X-List-Received-Date: Thu, 29 Sep 2022 06:08:33 -0000
 
-Patrick Steinhardt <ps@pks.im> writes:
 
-> On Thu, Sep 22, 2022 at 05:59:34PM +0200, Daniel Kiper wrote:
->> Adding some folks who may be interested in this thing too...
->> 
->> On Tue, Sep 20, 2022 at 12:30:30AM +1000, Daniel Axtens wrote:
->> > We have multiple reports of things being slower with a 1MB initial static
->> > allocation, and a report (more difficult to nail down) of a boot failure
->> > as a result of the smaller initial allocation.
->> >
->> > Make the initial memory allocation 32MB.
->> >
->> > Signed-off-by: Daniel Axtens <dja@axtens.net>
->> 
->> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
->> 
->> However, I think we should consider [1] patch set too. I will be
->> looking at it in the following days.
->> 
->> Daniel
->> 
->> [1] https://lists.gnu.org/archive/html/grub-devel/2022-09/msg00080.html
->
-> Agreed, we should definitely merge some form of fixes to improve the
-> page request patterns. I'm also happy with bumping the default heap size
-> in addition.
+--YYIVlwMgdFV6Kbm6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Agreed also.
->
-> Out of curiosity: do we have any kind of minimum system requirements
-> documented somewhere that would allow us to come up with a default heap
-> size?
->
-Heh. That'd be nice, and I think valuable, but my experience trying to
-drop HFS suggests that it might be very controversial.
+On Tue, Sep 27, 2022 at 05:30:45 -0700, Denton Liu wrote:
+> A user may wish to use an image that is not sorted as the "latest"
+> version as the top-level entry. For example, in Arch Linux, if a user
+> has the LTS and regular kernels installed, `/boot/vmlinuz-linux-lts`
+> gets sorted as the "latest" compared to `/boot/vmlinuz-linux`. However,
+> a user may wish to use the regular kernel as the default with the LTS
+> only existing as a backup.
+>=20
+> Introduce the GRUB_TOP_LEVEL_LINUX and GRUB_TOP_LEVEL_XEN variables to
+> allow users to specify the top-level entry.
+>=20
 
-Kind regards,
-Daniel
-> Patrick
->
->> 
->> > ---
->> >  grub-core/kern/efi/mm.c | 2 +-
->> >  1 file changed, 1 insertion(+), 1 deletion(-)
->> >
->> > diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
->> > index d290c9a76270..3705b8b1b465 100644
->> > --- a/grub-core/kern/efi/mm.c
->> > +++ b/grub-core/kern/efi/mm.c
->> > @@ -39,7 +39,7 @@
->> >  #define MEMORY_MAP_SIZE	0x3000
->> >
->> >  /* The default heap size for GRUB itself in bytes.  */
->> > -#define DEFAULT_HEAP_SIZE	0x100000
->> > +#define DEFAULT_HEAP_SIZE	0x2000000
->> >
->> >  static void *finish_mmap_buf = 0;
->> >  static grub_efi_uintn_t finish_mmap_size = 0;
+A couple questions:
+
+- If all you're looking for is /boot/vmlinuz-linux to be booted, is
+  setting GRUB_DEFAULT in /etc/default/grub "good enough" for your use
+  case?
+- Is it possible to make this solution more universal? Maybe BSD users
+  would like to set their top level entry.
+- What about for os-prober? My understanding is that it creates its own
+  top level entries as well.
+
+Note with the 1st question: I'm not saying GRUB_TOP_LEVEL_* is a bad
+idea. I'm just curious.
+
+- Oskari
+
+--YYIVlwMgdFV6Kbm6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCYzU2PgAKCRCp8he9GGIf
+EToGAQDxHDSnidt/iR391JQBoY+B0ypQklXFoF3fECEqYods3wEAm4GtXIRDyMl5
+p+7+C3nHlS3cJx4uxll7Ldr1VbW8iQM=
+=JzzB
+-----END PGP SIGNATURE-----
+
+--YYIVlwMgdFV6Kbm6--
 
