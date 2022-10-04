@@ -1,76 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ofQCi-000634-DS
-	for mharc-grub-devel@gnu.org; Mon, 03 Oct 2022 14:30:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37714)
+	id 1ofinv-0007vp-6R
+	for mharc-grub-devel@gnu.org; Tue, 04 Oct 2022 10:21:55 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54276)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tphan@ventanamicro.com>)
- id 1ofQCc-00061w-9B
- for grub-devel@gnu.org; Mon, 03 Oct 2022 14:30:07 -0400
-Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029]:35479)
+ (Exim 4.90_1) (envelope-from <es20490446e@gmail.com>)
+ id 1ofhyT-000512-WC
+ for grub-devel@gnu.org; Tue, 04 Oct 2022 09:28:42 -0400
+Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d]:40681)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <tphan@ventanamicro.com>)
- id 1ofQCa-0002po-Lz
- for grub-devel@gnu.org; Mon, 03 Oct 2022 14:30:05 -0400
-Received: by mail-pj1-x1029.google.com with SMTP id
- d1-20020a17090a6a4100b002095b319b9aso10156382pjm.0
- for <grub-devel@gnu.org>; Mon, 03 Oct 2022 11:30:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ventanamicro.com; s=google;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date;
- bh=j0O20GODDIC7JPsFPfnhLR65OlvFh9NAu0yn1h7LqRE=;
- b=Rl8FIz+IXURL3m357n6hIcz0vKUfgE4VFP1IRPphIblDZRqVH93bUYYdDcPm2GfxN2
- mNhI+7YVXTS6ArDNk6R5vHle5tT6If82hVxsXQQ+6AuipVifDG5NBkDbU5JbIcK9hiTp
- IZaL5+CUl/nic7o6HFcqdTt4BMiNQ5i4njQXAVUYULrnfqTzgJ4LZzudVWePVd0vMYu7
- K13tIkUa7uf4Q/zLhdb0jm0thm1pKuhuym16gaHS0u7tTKCyf15sgtWmyRUaq0TF+91A
- 0loLFfhoFSApDIsl9ebG/3OMz2lQGbUW9b/5sOZFup/RhGM0sXT+Od4rApNfOrJauKXf
- TQQQ==
+ (Exim 4.90_1) (envelope-from <es20490446e@gmail.com>)
+ id 1ofhyS-0000PU-6Y
+ for grub-devel@gnu.org; Tue, 04 Oct 2022 09:28:41 -0400
+Received: by mail-yw1-x112d.google.com with SMTP id
+ 00721157ae682-35ad0584879so40082157b3.7
+ for <grub-devel@gnu.org>; Tue, 04 Oct 2022 06:28:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date; bh=+TbyTT+5tyjsHEQhydrk+PtUBhkAeoGFEJCfU/aFDPA=;
+ b=Kn+7SXNj8lLVZdUYm9bNdqE/5OVfi+WExlfYkJCNsw+L43wb0W/S+RaWawPtNKqUdS
+ xE/xL+ILtKTS0YEqPhW+vjEMR17yRJMcJsaG7R/rWjsZPSefDccJUv8jsgwU8vDOmnbF
+ GOrIEusgkpneRJrhN7VkLi1ZX9Wmg7qtcuxqzuk4/g92LGXQxVhX5192VdKiwBzZSbve
+ W2jGdHFEQ4Ok2jnCrcNPkkBNdkSxsaF+Wk4WKbUG5iNr3JCgz1bPHGP+vbl1B8xYlkSu
+ me8SYHUhI8yGtDQa0I1wvMiWS7z2bjT7CEgBN34RVdXQ3kSELp+elLMSW9T2n6eXGqdg
+ 8d5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date;
- bh=j0O20GODDIC7JPsFPfnhLR65OlvFh9NAu0yn1h7LqRE=;
- b=Esw3LGFbmQvXS9t2NUgJpvcJB9j+QSmS+KY21qqsY8dkWs2SJ9SfnY44JrHg8qwXAH
- 4V3/8tmwUwghUR4z3IOzSEQvoqfbDsYTTImdhrA77U1ukP9LdJkcyJ5OSVqQ0eQFy1a1
- 6omaUwZ0hGiB91s33cg6f3xwWNlj0eN0j233bIDudmpem1xM2mdLEb11CtSOzL8SoGUq
- 0pvAM+kXPJ/iVk9jW7Ey/DPvkgZMPPyO0cIQAjhO/ZIr2tSqHJGnCuGpV+c4auoXyVG5
- Is9uItQ+Ivn9Zkb350kh9lN/X+FZbRdXRpyAxJ3/raSqKUBTrWTiWcumM7mhoUCA8Rs/
- 8rog==
-X-Gm-Message-State: ACrzQf01oI6iuCUKAz/pdoKjABltMrZsQOruaXAIeVdEyeKjEf/ZVmgG
- VUVdhyaYt//yNhMfjKiK7VIl2tPiY3xGKw==
-X-Google-Smtp-Source: AMsMyM79c6F0fPaEQ24OjiXEn2h5UvmEw+rs2tCKZuVAIzSQUbnNBMrdpsMOzaAC8Fa7PlhRzjkXdw==
-X-Received: by 2002:a17:902:e801:b0:178:11e9:2ba2 with SMTP id
- u1-20020a170902e80100b0017811e92ba2mr22295271plg.26.1664821800655; 
- Mon, 03 Oct 2022 11:30:00 -0700 (PDT)
-Received: from DESKTOP-I1ETA6N.dc1.ventanamicro.com
- (c-174-50-177-95.hsd1.ca.comcast.net. [174.50.177.95])
- by smtp.gmail.com with ESMTPSA id
- im16-20020a170902bb1000b001730a1af0fbsm7484885plb.23.2022.10.03.11.29.57
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 03 Oct 2022 11:30:00 -0700 (PDT)
-From: Tuan Phan <tphan@ventanamicro.com>
-To: 
-Cc: grub-devel@gnu.org, Tuan Phan <tphan@ventanamicro.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v2] Fix __clzsi2 logic
-Date: Mon,  3 Oct 2022 11:29:21 -0700
-Message-Id: <20221003182921.15998-1-tphan@ventanamicro.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20221003152600.n5gyqa3yichfapal@tomti.i.net-space.pl>
-References: <20221003152600.n5gyqa3yichfapal@tomti.i.net-space.pl>
+ h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ :from:to:cc:subject:date;
+ bh=+TbyTT+5tyjsHEQhydrk+PtUBhkAeoGFEJCfU/aFDPA=;
+ b=zCJsC4srIGuzPS6dv36swqZglLPhiQLCmhgk0j3/6VREl3maiioeg+YCO5A0RaE2sM
+ n+qSWHNZ2aQtow7CjuMB/Pv833TReljQLii9jxhAasi8JyhW2PM0MAHdtbgeUXoSXjZe
+ IhacT4pUTWujZeWv6mGhdqoyJB9QZU5d3JNpANXcASBwovnr4/zCYQHJVKXNYFYEiu8n
+ tycRYszf28yaA98bPoJMxHa+9KTGduxlF6UOdVP75B8SPU+mNaqr3GZYty57e7iItbWe
+ hZmowoaJGij2vIO20xXSIiRXEXlr+13n/9q3s1RStwmGuUIC1O/duqT17bjQU2UVolKw
+ KiiQ==
+X-Gm-Message-State: ACrzQf0txPUvnaGwx90YEtU2CWAieb8mdjmP3h+9GjSY3XnDdrxqRgtG
+ m+icyKKwDHUFSCFDQkVRMcGtmzJJboLu5Jqy6uoxYDJFoxGfQw==
+X-Google-Smtp-Source: AMsMyM4UY3jk0kTiSQuS4VLBH9kdwyKF4lI0YJD7B7y/nteGm54SOWdRkgFminU78TEeqhONrWOoiQhBb4O+CoGtOWU=
+X-Received: by 2002:a81:3845:0:b0:349:ff9c:b3b3 with SMTP id
+ f66-20020a813845000000b00349ff9cb3b3mr25007812ywa.183.1664890118514; Tue, 04
+ Oct 2022 06:28:38 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1029;
- envelope-from=tphan@ventanamicro.com; helo=mail-pj1-x1029.google.com
+From: Alberto Salvia Novella <es20490446e@gmail.com>
+Date: Tue, 4 Oct 2022 15:28:27 +0200
+Message-ID: <CAHJvkbvDwOgicxpz95Hemii3Vrerz5p+Vi==0pwzj65TA88Ttw@mail.gmail.com>
+Subject: Automatically detecting empty configuration variables
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="0000000000001aae5105ea3570b5"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112d;
+ envelope-from=es20490446e@gmail.com; helo=mail-yw1-x112d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Tue, 04 Oct 2022 10:21:48 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,34 +69,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Oct 2022 18:30:09 -0000
+X-List-Received-Date: Tue, 04 Oct 2022 13:28:42 -0000
 
-Fix the incorrect return value of __clzsi2 function.
+--0000000000001aae5105ea3570b5
+Content-Type: text/plain; charset="UTF-8"
 
-Fixes: e795b90 ("RISC-V: Add libgcc helpers for clz")
-Signed-off-by: Tuan Phan <tphan@ventanamicro.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
-V2: Drop redundant brackets
-Signed-off-by: Tuan Phan <tphan@ventanamicro.com>
----
- grub-core/kern/compiler-rt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Greetings boyos!
 
-diff --git a/grub-core/kern/compiler-rt.c b/grub-core/kern/compiler-rt.c
-index 2057c2e0c..738bb8420 100644
---- a/grub-core/kern/compiler-rt.c
-+++ b/grub-core/kern/compiler-rt.c
-@@ -431,7 +431,7 @@ __clzsi2 (grub_uint32_t val)
- 
-   for (; j; j >>= 1)
-     {
--      if ((temp = val) >> j)
-+      if (temp = (val >> j))
-         {
-           if (j == 1)
-             {
--- 
-2.25.1
+I have developed a grub configuration file that, instead of asking the user
+manually setting all the grub variables, it figures them out by itself
+automatically.
 
+The file looks like this:
+https://pastebin.com/CUGHnckJ
+
+I was wondering if that logic could be included in GRUB C code itself. As
+if the configuration file misses a variable, GRUB assumes the variable
+shall be guessed automatically as in that config file.
+
+If you agree with this change, I can summit a patch.
+
+--0000000000001aae5105ea3570b5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Greetings boyos!<br></div><div><br></div><div>I have =
+developed a grub configuration file that, instead of asking the user manual=
+ly setting all the grub variables, it figures them out by itself automatica=
+lly.</div><div><br></div><div>The file looks like this:</div><div><a href=
+=3D"https://pastebin.com/CUGHnckJ">https://pastebin.com/CUGHnckJ</a></div><=
+div><br></div><div>I was wondering if that logic could be included in GRUB =
+C code itself. As if the configuration file misses a variable, GRUB assumes=
+ the variable shall be guessed automatically as in that config file.</div><=
+div><br></div><div>If you agree with this change, I can summit a patch.<br>=
+</div></div>
+
+--0000000000001aae5105ea3570b5--
 
