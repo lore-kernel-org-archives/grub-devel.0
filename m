@@ -1,64 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1og4m0-000274-0b
-	for mharc-grub-devel@gnu.org; Wed, 05 Oct 2022 09:49:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51042)
+	id 1ogQcA-0007GF-Bi
+	for mharc-grub-devel@gnu.org; Thu, 06 Oct 2022 09:08:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47262)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1og4lk-0001zr-LR
- for grub-devel@gnu.org; Wed, 05 Oct 2022 09:49:14 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:56781)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1og4lh-0000Ed-3e
- for grub-devel@gnu.org; Wed, 05 Oct 2022 09:49:02 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1664977740;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=r/r9iCc8qfnKO2fIjoDnCGRogDaymRB8jMAiReP4Cgo=;
- b=VvhSSVFGxBc/3bd57pprnqP02SvcB0tqHVzavRyYaPSwmiG0NOowsM7WFD3gvtCcsoVOkG
- GriaB5zlD32wICzkWvn8MHIpQkz2bBZU+q4f2U7j3GGyoiKKAJmmGm/wqzjm9YwoTzA64j
- Pv56JNIbgjZGlL2D/uq2dU5O79t5Ryw=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-433-a5Cu-TNOPRSkAAKr3WCaQg-1; Wed, 05 Oct 2022 09:48:57 -0400
-X-MC-Unique: a5Cu-TNOPRSkAAKr3WCaQg-1
-Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.rdu2.redhat.com
- [10.11.54.3])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 2D84D918871;
- Wed,  5 Oct 2022 13:48:51 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.34.222])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 4036B1121325;
- Wed,  5 Oct 2022 13:48:45 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
-To: grub-devel@gnu.org
-Cc: Peter Jones <pjones@redhat.com>, dkiper@net-space.pl,
- Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v5 1/1] grub-module-verifierxx.c: enable running standalone
- checkers
-Date: Wed,  5 Oct 2022 09:48:37 -0400
-Message-Id: <20221005134837.3840-2-rharwood@redhat.com>
-In-Reply-To: <20221005134837.3840-1-rharwood@redhat.com>
-References: <20221005134837.3840-1-rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ogQbK-00075Y-Nm
+ for grub-devel@gnu.org; Thu, 06 Oct 2022 09:07:49 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:35679)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ogQbJ-0000Cz-63
+ for grub-devel@gnu.org; Thu, 06 Oct 2022 09:07:46 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60410 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2157398AbiJFNHc (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 6 Oct 2022 15:07:32 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 6 Oct 2022 15:07:28 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Zhang Boyang <zhangboyang.id@gmail.com>, grub-devel@gnu.org,
+ jim945@mail.ru, glin@suse.com, dja@axtens.net,
+ droidbittin@gmail.com, heinrich.schuchardt@canonical.com,
+ langner.marcel@myiq.de, marcan@marcan.st
+Subject: Re: [PATCH v2 1/1] mm: Better handling of adding new regions
+Message-ID: <20221006130728.ln5c2pkxnnprqeyd@tomti.i.net-space.pl>
+References: <20220912174952.3046-1-zhangboyang.id@gmail.com>
+ <20220912174952.3046-2-zhangboyang.id@gmail.com>
+ <YzBewfBr7OlfTGfU@ncase>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.1 on 10.11.54.3
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <YzBewfBr7OlfTGfU@ncase>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -72,79 +53,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Oct 2022 13:49:17 -0000
+X-List-Received-Date: Thu, 06 Oct 2022 13:08:07 -0000
 
-From: Peter Jones <pjones@redhat.com>
+On Sun, Sep 25, 2022 at 03:59:50PM +0200, Patrick Steinhardt wrote:
+> On Tue, Sep 13, 2022 at 01:49:52AM +0800, Zhang Boyang wrote:
+> > The code of dynamically adding new regions has two problems. First, it
+> > always invalidate disk caches, which decreases performance severely.
+> > Second, it request exactly "size" bytes for new region, ignoring region
+> > management overheads.
+> >
+> > This patch makes adding new regions more priority than disk cache
+> > invalidating. This patch also use "size + align + GRUB_MM_HEAP_GROW" as
+> > the size of new region. GRUB_MM_HEAP_GROW is set to 1MiB. This value can
+> > address the region overheads, and it can also improve the performance of
+> > small allocations when default heap is full.
+> >
+> > Fixes: 887f98f0db43 (mm: Allow dynamically requesting additional memory regions)
+>
+> It might be sensible to split this up into two patches, one to change
+> when we drop caches and one to round requested sizes more intelligently.
 
-Allow treating grub-module-verifierxx.c as a file you can build directly
-so syntax checkers like vim's "syntastic" plugin, which uses "gcc -x c
--fsyntax-only" to build it, will work.
+Yes, I agree with Patrick.
 
-One still has to do whatever setup is required to make it pick the right
-include dirs, which -I options we use, etc., but this makes it so you
-can do the checking on the file you're editing, rather than on a
-different file.
+> > Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
+> > ---
+> >  grub-core/kern/mm.c | 27 +++++++++++++++------------
+> >  include/grub/mm.h   |  2 ++
+> >  2 files changed, 17 insertions(+), 12 deletions(-)
+> >
+> > diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+> > index 75f6eacbe..0836b9538 100644
+> > --- a/grub-core/kern/mm.c
+> > +++ b/grub-core/kern/mm.c
+> > @@ -410,18 +410,21 @@ grub_memalign (grub_size_t align, grub_size_t size)
+> >  {
+> >    grub_mm_region_t r;
+> >    grub_size_t n = ((size + GRUB_MM_ALIGN - 1) >> GRUB_MM_ALIGN_LOG2) + 1;
+> > +  grub_size_t grow;
+> >    int count = 0;
+> >
+> >    if (!grub_mm_base)
+> >      goto fail;
+> >
+> > -  if (size > ~(grub_size_t) align)
+> > +  if (size > ~(grub_size_t) align ||
+> > +      (size + align) > ~(grub_size_t) GRUB_MM_HEAP_GROW)
+> >      goto fail;
+> >
+> >    /* We currently assume at least a 32-bit grub_size_t,
+> > -     so limiting allocations to <adress space size> - 1MiB
+> > +     so limiting heap growth to <adress space size> - 1MiB
+> >       in name of sanity is beneficial. */
+> > -  if ((size + align) > ~(grub_size_t) 0x100000)
+> > +  grow = size + align + GRUB_MM_HEAP_GROW;
+> > +  if (grow > ~(grub_size_t) 0x100000)
+> >      goto fail;
+>
+> I wonder whether we want to be a bit more intelligent. It feels like the
+> wrong thing to do to always add 1MB to the request regardless of the
+> requested size. It is probably sensible for small requests, but when you
+> request hundreds of megabytes adding a single megabyte feels rather
+> worthless to me.
+>
+> Maybe we could use some kind of buckets instead, e.g.:
+>
+>     - Up to 256kB: allocate 1MB.
+>     - Up to 2048kB: allocate 8MB.
+>     - Up to 16MB: allocate 64MB.
+>
+> I just make up these numbers, but they should help demonstrate what I
+> mean.
 
-Signed-off-by: Peter Jones <pjones@redhat.com>
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- include/grub/elf.h            | 4 ++--
- util/grub-module-verifier32.c | 2 ++
- util/grub-module-verifier64.c | 2 ++
- util/grub-module-verifierXX.c | 9 +++++++++
- 4 files changed, 15 insertions(+), 2 deletions(-)
+Adding more than 1 MiB may lead to situation when we are not able to
+boot machine which still has e.g. 64 MiB essentially free but allocated
+for GRUB heap. So, I would stick with 1 MiB even if it is not very
+efficient for larger sizes. Additionally, assuming large memory
+allocations follow large allocations is not always (often?) true.
+Though I would improve algorithm a bit:
 
-diff --git a/include/grub/elf.h b/include/grub/elf.h
-index 0e70651d4b..e6f073bc90 100644
---- a/include/grub/elf.h
-+++ b/include/grub/elf.h
-@@ -2593,8 +2593,8 @@ typedef Elf64_Word Elf_Word;
- typedef Elf64_Xword Elf_Xword;
- typedef Elf64_Shnum Elf_Shnum;
- 
--#define ELF_ST_BIND(val)	ELF64_ST_BIND (val)
--#define ELF_ST_TYPE(val)	ELF64_ST_TYPE (val)
-+#define ELF_ST_BIND(val)	ELF64_ST_BIND(val)
-+#define ELF_ST_TYPE(val)	ELF64_ST_TYPE(val)
- #define ELF_ST_INFO(a,b)	ELF64_ST_INFO(a,b)
- #define ELF_R_SYM(val)		ELF64_R_SYM(val)
- #define ELF_R_TYPE(val)		ELF64_R_TYPE(val)
-diff --git a/util/grub-module-verifier32.c b/util/grub-module-verifier32.c
-index 257229f8f0..ba7d41aafe 100644
---- a/util/grub-module-verifier32.c
-+++ b/util/grub-module-verifier32.c
-@@ -1,2 +1,4 @@
- #define MODULEVERIFIER_ELF32 1
-+#ifndef GRUB_MODULE_VERIFIERXX
- #include "grub-module-verifierXX.c"
-+#endif
-diff --git a/util/grub-module-verifier64.c b/util/grub-module-verifier64.c
-index 4db6b4bedd..fc23ef800b 100644
---- a/util/grub-module-verifier64.c
-+++ b/util/grub-module-verifier64.c
-@@ -1,2 +1,4 @@
- #define MODULEVERIFIER_ELF64 1
-+#ifndef GRUB_MODULE_VERIFIERXX
- #include "grub-module-verifierXX.c"
-+#endif
-diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
-index 8e0cd91d90..d5907f268e 100644
---- a/util/grub-module-verifierXX.c
-+++ b/util/grub-module-verifierXX.c
-@@ -1,3 +1,12 @@
-+#define GRUB_MODULE_VERIFIERXX
-+#if !defined(MODULEVERIFIER_ELF32) && !defined(MODULEVERIFIER_ELF64)
-+#if __SIZEOF_POINTER__ == 8
-+#include "grub-module-verifier64.c"
-+#else
-+#include "grub-module-verifier32.c"
-+#endif
-+#endif
-+
- #include <string.h>
- 
- #include <grub/elf.h>
--- 
-2.35.1
+grow = ALIGN_UP (size + GRUB_MM_HEAP_GROW, GRUB_MM_HEAP_GROW);
 
+And more importantly this calculations should happen in switch below.
+
+> >    align = (align >> GRUB_MM_ALIGN_LOG2);
+> > @@ -443,22 +446,16 @@ grub_memalign (grub_size_t align, grub_size_t size)
+> >    switch (count)
+> >      {
+> >      case 0:
+> > -      /* Invalidate disk caches.  */
+> > -      grub_disk_cache_invalidate_all ();
+> > -      count++;
+> > -      goto again;
+> > -
+> > -    case 1:
+>
+> It feels sensible to reverse the order here so that we end up trying to
+> satisfy allocations by requesting new pages first. So only when we get
+> into the situation where we really cannot satisfy the request we try to
+> reclaim memory as a last-effort strategy.
+
+Yes, I agree.
+
+Daniel
 
