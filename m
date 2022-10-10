@@ -1,74 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ohxGX-0008C3-4U
-	for mharc-grub-devel@gnu.org; Mon, 10 Oct 2022 14:12:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54910)
+	id 1ohzMD-0002L2-KG
+	for mharc-grub-devel@gnu.org; Mon, 10 Oct 2022 16:26:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50046)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
- id 1ohxGU-00088J-GL
- for grub-devel@gnu.org; Mon, 10 Oct 2022 14:12:35 -0400
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030]:41517)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
- id 1ohxGP-0007Jx-H0
- for grub-devel@gnu.org; Mon, 10 Oct 2022 14:12:31 -0400
-Received: by mail-pj1-x1030.google.com with SMTP id
- q10-20020a17090a304a00b0020b1d5f6975so9906871pjl.0
- for <grub-devel@gnu.org>; Mon, 10 Oct 2022 11:12:28 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=rivosinc-com.20210112.gappssmtp.com; s=20210112;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=ZlGII4laYp8E++s7zmlQ5XKn58gKN7TimskJkScHQw8=;
- b=OKGMkQb1j5CW6Pskph1oBFZ9ZCYAlmvrEY7CnfQPHZIoSpt25DCKWHvPRVxtM/Ob8J
- mR39/M8EavuwJkL0Jo1kTInyzbFK0xfJKWCcvQ6TLEKi8qRxrGSJbNMHpBszB1IkndUE
- CHXz2AVdbSqyQc/DQdqnAQu956tEf6/AJ3zmWw8ZwHhz8SRQ3J40gvCQauaYaZUhWyZj
- ZI5sA15ceazDz3HWfM+XKW6jfGSERH2oFEFwiCdKdnD0/GVffjMONcX+jgrF78AMwSgF
- 390Iag49QQtKQnv41pCLIYtV4QInzG7sjT9+g0nPLAFccXwKSer7Y1rOMwaEbW4lRozZ
- GXLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=ZlGII4laYp8E++s7zmlQ5XKn58gKN7TimskJkScHQw8=;
- b=Go8okg/V6KMqm/mp2X8VfNwlrTBTo/Qex80MbeksIp1H5ZAo/PjxCpLiouYpG2zoQa
- nuAnxrDAfhhwa6j62eakfcFgkGIgPm6j73n/jHkZaA/Vl/hjIC+RsEDTus/TEZfNSOB1
- 7x9iamfYqnXCbzayeTuFfflH0WCaVGc1ZmPy3F7/QxfZsmeglMEteg8JmBXeHMDp2B2J
- rA7qpdCtEbOOn2a3yW2HsgXrAkXQkvzyYU0jHmsjy0B9E1jPyQtKQT5siuGL8q3bhn2G
- vD6WYdrZ2zTRhEJ1rHBwpqTk3Pv/MHJ/bdDIGX6mbbeAyjAxF6BRrz3320HbyzIcWHm1
- w3Xg==
-X-Gm-Message-State: ACrzQf2SDbPS0HnO7nJRoYr6SjyaXshoqAv5tliFmd7QukjF+iRLribe
- tkQT5N/6HAIcjSZgEokPSORmjaDcF7p1bSzTmtU3Lg==
-X-Google-Smtp-Source: AMsMyM7xKh7uWDVYdSHif7jdXZ8zL+foiIK6QW9xQgK5bDJ5kYRupvqzOKSjg/2FTE1NcvpFIAUHmJ9vVTbXAyuLmkQ=
-X-Received: by 2002:a17:902:7081:b0:178:6154:9d79 with SMTP id
- z1-20020a170902708100b0017861549d79mr20649302plk.79.1665425547102; Mon, 10
- Oct 2022 11:12:27 -0700 (PDT)
-MIME-Version: 1.0
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ohzMC-0002Kn-QJ
+ for grub-devel@gnu.org; Mon, 10 Oct 2022 16:26:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:49821)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ohzMA-00007L-VL
+ for grub-devel@gnu.org; Mon, 10 Oct 2022 16:26:36 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58426 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2156001AbiJJUZG (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 10 Oct 2022 22:25:06 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 10 Oct 2022 22:24:59 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Atish Patra <atishp@rivosinc.com>, grub-devel@gnu.org,
+ Daniel Kiper <daniel.kiper@oracle.com>, Fu Wei <tekkamanninja@gmail.com>,
+ Leif Lindholm <quic_llindhol@quicinc.com>,
+ Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Julian Andres Klode <julian.klode@canonical.com>,
+ Andreas Schwab <schwab@linux-m68k.org>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Subject: Re: [v5 PATCH 0/3] Unify ARM64 & RISC-V Linux Loader
+Message-ID: <20221010202459.php76xdlqjrhlbwv@tomti.i.net-space.pl>
 References: <20221007085030.341045-1-atishp@rivosinc.com>
  <20221010145324.zxuoasdiojx3qx6m@tomti.i.net-space.pl>
-In-Reply-To: <20221010145324.zxuoasdiojx3qx6m@tomti.i.net-space.pl>
-From: Atish Kumar Patra <atishp@rivosinc.com>
-Date: Mon, 10 Oct 2022 11:12:16 -0700
-Message-ID: <CAHBxVyGWQU=QzGjsaQhbRG4hyxrGTkUK4MXVkH-O-0sz67C6Mw@mail.gmail.com>
-Subject: Re: [v5 PATCH 0/3] Unify ARM64 & RISC-V Linux Loader
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Ard Biesheuvel <ardb@kernel.org>, 
- Daniel Kiper <daniel.kiper@oracle.com>, Fu Wei <tekkamanninja@gmail.com>, 
- Leif Lindholm <quic_llindhol@quicinc.com>, Nikita Ermakov <arei@altlinux.org>, 
- Atish Patra <atishp@atishpatra.org>, 
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
- Julian Andres Klode <julian.klode@canonical.com>,
- Andreas Schwab <schwab@linux-m68k.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Content-Type: multipart/alternative; boundary="00000000000022b3f005eab21a23"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
- envelope-from=atishp@rivosinc.com; helo=mail-pj1-x1030.google.com
+ <CAMj1kXE2exvp9nZeT+o5v5C8jUQKfQ+q5Xj--Fvqq6OK94+OLg@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAMj1kXE2exvp9nZeT+o5v5C8jUQKfQ+q5Xj--Fvqq6OK94+OLg@mail.gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,92 +57,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Oct 2022 18:12:35 -0000
+X-List-Received-Date: Mon, 10 Oct 2022 20:26:37 -0000
 
---00000000000022b3f005eab21a23
-Content-Type: text/plain; charset="UTF-8"
-
-On Mon, Oct 10, 2022 at 7:54 AM Daniel Kiper <dkiper@net-space.pl> wrote:
-
-> On Fri, Oct 07, 2022 at 01:50:27AM -0700, Atish Patra wrote:
-> > This series unifies the linux loader for ARM64 & RISC-V. The linux loader
-> > for ARM64 is pretty much arch independent. Thus, this series just moves
-> > it to the common directory and update the make files.
+On Mon, Oct 10, 2022 at 05:51:15PM +0200, Ard Biesheuvel wrote:
+> On Mon, 10 Oct 2022 at 16:58, Daniel Kiper <dkiper@net-space.pl> wrote:
+> > On Fri, Oct 07, 2022 at 01:50:27AM -0700, Atish Patra wrote:
+> > > This series unifies the linux loader for ARM64 & RISC-V. The linux loader
+> > > for ARM64 is pretty much arch independent. Thus, this series just moves
+> > > it to the common directory and update the make files.
+> > >
+> > > This series is rebased on top of Ard's LoadFile2 series[1].
+> > >
+> > > The unification effort was a little mess and I was to blame :(.
+> > > I started the effort but couldn't follow up after. Nikita picked it up
+> > > and rebased all the patches along with LoadFile2.
+> > >
+> > > However, Nikita did not follow up after v3 as well. Ard revised his
+> > > LoadFile2 series few weeks back. As the ocotober deadline for next grub
+> > > release is closing, I decided to rebase the patches so that RISC-V support
+> > > can be officially part of the release. Sorry for the mess/confusion.
 > >
-> > This series is rebased on top of Ard's LoadFile2 series[1].
+> > No worries, I know how it works. Thank you for rebase.
 > >
-> > The unification effort was a little mess and I was to blame :(.
-> > I started the effort but couldn't follow up after. Nikita picked it up
-> > and rebased all the patches along with LoadFile2.
-> >
-> > However, Nikita did not follow up after v3 as well. Ard revised his
-> > LoadFile2 series few weeks back. As the ocotober deadline for next grub
-> > release is closing, I decided to rebase the patches so that RISC-V
-> support
-> > can be officially part of the release. Sorry for the mess/confusion.
+> > Ard, Atish, your patch series seem to conflict. I think I would review
+> > and take Atish first. Then Ard would need to rebase. Any objections?
 >
-> No worries, I know how it works. Thank you for rebase.
->
-> Ard, Atish, your patch series seem to conflict. I think I would review
-> and take Atish first. Then Ard would need to rebase. Any objections?
->
->
-I have rebased this series on top of Ard's series already. So I think it
-would be easier if Ard's series
-is merged first. As this series has minimal changes, it won't take much
-time to rebase once again
-if required.
+> Why would you do that? You told me 2 months ago that you were going to
+> review the patches in september. Now you are telling me you are first
 
+Sorry for delay but...
 
+> going to review and merge a series that Atish sent out on 7 october,
+> forcing me to put in additional work to do the rebase?
 
-> Daniel
->
+Atish said he rebased his own patch set on top of yours and is OK to do
+it once again if it is needed. Then I will review and merge Ard's patch
+set first. I hope it will happen in the following week or two.
 
---00000000000022b3f005eab21a23
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote">=
-<div dir=3D"ltr" class=3D"gmail_attr">On Mon, Oct 10, 2022 at 7:54 AM Danie=
-l Kiper &lt;<a href=3D"mailto:dkiper@net-space.pl">dkiper@net-space.pl</a>&=
-gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0=
-px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">On Fr=
-i, Oct 07, 2022 at 01:50:27AM -0700, Atish Patra wrote:<br>
-&gt; This series unifies the linux loader for ARM64 &amp; RISC-V. The linux=
- loader<br>
-&gt; for ARM64 is pretty much arch independent. Thus, this series just move=
-s<br>
-&gt; it to the common directory and update the make files.<br>
-&gt;<br>
-&gt; This series is rebased on top of Ard&#39;s LoadFile2 series[1].<br>
-&gt;<br>
-&gt; The unification effort was a little mess and I was to blame :(.<br>
-&gt; I started the effort but couldn&#39;t follow up after. Nikita picked i=
-t up<br>
-&gt; and rebased all the patches along with LoadFile2.<br>
-&gt;<br>
-&gt; However, Nikita did not follow up after v3 as well. Ard revised his<br=
->
-&gt; LoadFile2 series few weeks back. As the ocotober deadline for next gru=
-b<br>
-&gt; release is closing, I decided to rebase the patches so that RISC-V sup=
-port<br>
-&gt; can be officially part of the release. Sorry for the mess/confusion.<b=
-r>
-<br>
-No worries, I know how it works. Thank you for rebase.<br>
-<br>
-Ard, Atish, your patch series seem to conflict. I think I would review<br>
-and take Atish first. Then Ard would need to rebase. Any objections?<br>
-<br></blockquote><div><br></div><div>I have rebased this series on top of A=
-rd&#39;s series already. So I think it would be easier if Ard&#39;s series=
-=C2=A0</div><div>is merged first. As this series has minimal changes, it wo=
-n&#39;t take much time to rebase once again</div><div>if required.</div><di=
-v><br></div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"mar=
-gin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1=
-ex">
-Daniel<br>
-</blockquote></div></div>
-
---00000000000022b3f005eab21a23--
+Daniel
 
