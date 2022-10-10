@@ -1,43 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ohzMF-0002Nt-Vz
-	for mharc-grub-devel@gnu.org; Mon, 10 Oct 2022 16:26:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50050)
+	id 1ohzPF-0003ip-UC
+	for mharc-grub-devel@gnu.org; Mon, 10 Oct 2022 16:29:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56672)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ohzME-0002Ln-FG
- for grub-devel@gnu.org; Mon, 10 Oct 2022 16:26:38 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:49821)
+ id 1ohzPE-0003iI-Gx
+ for grub-devel@gnu.org; Mon, 10 Oct 2022 16:29:44 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:49835)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ohzMD-00007L-2k
- for grub-devel@gnu.org; Mon, 10 Oct 2022 16:26:38 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58430 "EHLO
+ id 1ohzPD-0000SX-99
+ for grub-devel@gnu.org; Mon, 10 Oct 2022 16:29:44 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58446 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2161219AbiJJU02 (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 10 Oct 2022 22:26:28 +0200
+ id S2152287AbiJJU3l (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 10 Oct 2022 22:29:41 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 10 Oct 2022 22:26:26 +0200
+Date: Mon, 10 Oct 2022 22:29:38 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Atish Kumar Patra <atishp@rivosinc.com>
-Cc: grub-devel@gnu.org, Ard Biesheuvel <ardb@kernel.org>,
- Daniel Kiper <daniel.kiper@oracle.com>, Fu Wei <tekkamanninja@gmail.com>,
- Leif Lindholm <quic_llindhol@quicinc.com>,
- Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Julian Andres Klode <julian.klode@canonical.com>,
- Andreas Schwab <schwab@linux-m68k.org>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Subject: Re: [v5 PATCH 0/3] Unify ARM64 & RISC-V Linux Loader
-Message-ID: <20221010202626.26c6vkff7cv32bma@tomti.i.net-space.pl>
-References: <20221007085030.341045-1-atishp@rivosinc.com>
- <20221010145324.zxuoasdiojx3qx6m@tomti.i.net-space.pl>
- <CAHBxVyGWQU=QzGjsaQhbRG4hyxrGTkUK4MXVkH-O-0sz67C6Mw@mail.gmail.com>
+To: Tuan Phan <tphan@ventanamicro.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2] Fix __clzsi2 logic
+Message-ID: <20221010202938.zdtnqosxfffbpsnd@tomti.i.net-space.pl>
+References: <20221003152600.n5gyqa3yichfapal@tomti.i.net-space.pl>
+ <20221003182921.15998-1-tphan@ventanamicro.com>
+ <CABYABGR-G=k02Uh48yZXL7VpHL85F9+g1b2zvw8NDDv-uFrfRA@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHBxVyGWQU=QzGjsaQhbRG4hyxrGTkUK4MXVkH-O-0sz67C6Mw@mail.gmail.com>
+In-Reply-To: <CABYABGR-G=k02Uh48yZXL7VpHL85F9+g1b2zvw8NDDv-uFrfRA@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -58,45 +51,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Oct 2022 20:26:38 -0000
+X-List-Received-Date: Mon, 10 Oct 2022 20:29:44 -0000
 
-On Mon, Oct 10, 2022 at 11:12:16AM -0700, Atish Kumar Patra wrote:
-> On Mon, Oct 10, 2022 at 7:54 AM Daniel Kiper <dkiper@net-space.pl> wrote:
->      On Fri, Oct 07, 2022 at 01:50:27AM -0700, Atish Patra wrote:
->      > This series unifies the linux loader for ARM64 & RISC-V. The linux
->      loader
->      > for ARM64 is pretty much arch independent. Thus, this series just
->      moves
->      > it to the common directory and update the make files.
->      >
->      > This series is rebased on top of Ard's LoadFile2 series[1].
->      >
->      > The unification effort was a little mess and I was to blame :(.
->      > I started the effort but couldn't follow up after. Nikita picked it
->      up
->      > and rebased all the patches along with LoadFile2.
->      >
->      > However, Nikita did not follow up after v3 as well. Ard revised his
->      > LoadFile2 series few weeks back. As the ocotober deadline for next
->      grub
->      > release is closing, I decided to rebase the patches so that RISC-
->      V support
->      > can be officially part of the release. Sorry for the mess/
->      confusion.
+On Mon, Oct 10, 2022 at 09:43:20AM -0700, Tuan Phan wrote:
+> On Mon, Oct 3, 2022 at 11:30 AM Tuan Phan <tphan@ventanamicro.com> wrote:
+>      Fix the incorrect return value of __clzsi2 function.
 >
->      No worries, I know how it works. Thank you for rebase.
+>      Fixes: e795b90 ("RISC-V: Add libgcc helpers for clz")
+>      Signed-off-by: Tuan Phan <tphan@ventanamicro.com>
+>      Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+>      ---
+>      V2: Drop redundant brackets
+>      Signed-off-by: Tuan Phan <tphan@ventanamicro.com>
+>      ---
+>       grub-core/kern/compiler-rt.c | 2 +-
+>       1 file changed, 1 insertion(+), 1 deletion(-)
 >
->      Ard, Atish, your patch series seem to conflict. I think I would
->      review
->      and take Atish first. Then Ard would need to rebase. Any objections?
+>      diff --git a/grub-core/kern/compiler-rt.c b/grub-core/kern/compiler-
+>      rt.c
+>      index 2057c2e0c..738bb8420 100644
+>      --- a/grub-core/kern/compiler-rt.c
+>      +++ b/grub-core/kern/compiler-rt.c
+>      @@ -431,7 +431,7 @@ __clzsi2 (grub_uint32_t val)
 >
-> I have rebased this series on top of Ard's series already. So I think it would
-> be easier if Ard's series 
-> is merged first. As this series has minimal changes, it won't take much time to
-> rebase once again
-> if required.
+>         for (; j; j >>= 1)
+>           {
+>      -      if ((temp = val) >> j)
+>      +      if (temp = (val >> j))
+>               {
+>                 if (j == 1)
+>                   {
+>      --
+>      2.25.1
+>
+> Hi Daniel,
+> Any chances that this patch will be merged soon? 
 
-Cool! Thanks a lot!
+It has been merged together with other patches last week.
 
 Daniel
 
