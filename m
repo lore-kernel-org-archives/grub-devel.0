@@ -1,52 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oiEMT-0005rR-Tn
-	for mharc-grub-devel@gnu.org; Tue, 11 Oct 2022 08:27:54 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37366)
+	id 1oiEQ3-0008RS-Js
+	for mharc-grub-devel@gnu.org; Tue, 11 Oct 2022 08:31:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58154)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris.coulson@canonical.com>)
- id 1oiEMQ-0005pA-Nq
- for grub-devel@gnu.org; Tue, 11 Oct 2022 08:27:51 -0400
-Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120]:37292)
+ (Exim 4.90_1) (envelope-from <zhangqiumiao1@huawei.com>)
+ id 1oiEPl-0008Q1-PQ
+ for grub-devel@gnu.org; Tue, 11 Oct 2022 08:31:20 -0400
+Received: from szxga02-in.huawei.com ([45.249.212.188]:3824)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris.coulson@canonical.com>)
- id 1oiEMI-0008JX-WC
- for grub-devel@gnu.org; Tue, 11 Oct 2022 08:27:50 -0400
-Received: from localhost.localdomain
- (host31-48-139-223.range31-48.btcentralplus.com [31.48.139.223])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id 0BF073F092; 
- Tue, 11 Oct 2022 12:27:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1665491253;
- bh=9Dmuob7mXvgZxZpYFSChRkRqwHOt8ffNV+adbtx935c=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=q9VMBHUo3li68Zz+QIv0mI4aEKUMPz9qs9l4cmh17BuP+GEAPyvnSU5Lj6X95hlcs
- 2w7dILTo9jzTAPG2aXI2SNtu2aC5X6YPyBzswi+YdZJ/VrcJY4ib23kPTWQg7RYHy6
- upuycEfiAvLOQqWUegziG+xMWWCT9Wz8Mqlm2/RfNED+D//TuQiXdLNJqsirQahFLH
- qcIunSiqcxn6GhOHsi4qORVfijc49bZPXZQmnI0H72MtMckLPwj0IbHtpH0neigvob
- 8jRLx5xrH8OTrbkv1Gnou0/fMpMCeeQxgvxe+TaifVwgGcuLsUrzue3mmJqFJ0RPeZ
- cdQw91pZVqB4A==
-From: Chris Coulson <chris.coulson@canonical.com>
-To: grub-devel@gnu.org
-Cc: Chris Coulson <chris.coulson@canonical.com>
-Subject: [PATCH] efi: compile kernel.img with -fshort-wchar on all EFI targets
-Date: Tue, 11 Oct 2022 13:26:33 +0100
-Message-Id: <20221011122633.3361046-1-chris.coulson@canonical.com>
-X-Mailer: git-send-email 2.35.1
+ (Exim 4.90_1) (envelope-from <zhangqiumiao1@huawei.com>)
+ id 1oiEPi-0000vi-Ej
+ for grub-devel@gnu.org; Tue, 11 Oct 2022 08:31:17 -0400
+Received: from dggpeml500022.china.huawei.com (unknown [172.30.72.56])
+ by szxga02-in.huawei.com (SkyGuard) with ESMTP id 4Mmw4t1mfYzVhpS
+ for <grub-devel@gnu.org>; Tue, 11 Oct 2022 20:26:38 +0800 (CST)
+Received: from dggpeml500002.china.huawei.com (7.185.36.158) by
+ dggpeml500022.china.huawei.com (7.185.36.66) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.31; Tue, 11 Oct 2022 20:31:03 +0800
+Received: from huawei.com (10.136.117.208) by dggpeml500002.china.huawei.com
+ (7.185.36.158) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Tue, 11 Oct
+ 2022 20:31:03 +0800
+From: Qiumiao Zhang <zhangqiumiao1@huawei.com>
+To: <grub-devel@gnu.org>
+CC: <fengtao40@huawei.com>, <zhangqiumiao1@huawei.com>, <yanan@huawei.com>,
+ <zhaowei23@huawei.com>
+Subject: [PATCH] util/grub-mkfont: use valid conversion specifications in
+ printf and fprintf
+Date: Tue, 11 Oct 2022 20:31:02 +0800
+Message-ID: <20221011123102.2096-1-zhangqiumiao1@huawei.com>
+X-Mailer: git-send-email 2.28.0.windows.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.120;
- envelope-from=chris.coulson@canonical.com;
- helo=smtp-relay-canonical-0.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
+Content-Type: text/plain
+X-Originating-IP: [10.136.117.208]
+X-ClientProxiedBy: dggems701-chm.china.huawei.com (10.3.19.178) To
+ dggpeml500002.china.huawei.com (7.185.36.158)
+X-CFilter-Loop: Reflected
+Received-SPF: pass client-ip=45.249.212.188;
+ envelope-from=zhangqiumiao1@huawei.com; helo=szxga02-in.huawei.com
+X-Spam_score_int: -41
+X-Spam_score: -4.2
 X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -59,47 +57,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Oct 2022 12:27:52 -0000
+X-List-Received-Date: Tue, 11 Oct 2022 12:31:28 -0000
 
-The stack check logs a console message on failure, and the EFI API expects
-a NULL terminated UCS-2 string. In order to define a UCS-2 string literal,
-kernel.img on amd64 and i386 EFI targets is built with -fshort-wchar.
+For printf/fprintf functions, unsigned integers should use %u as the valid conversion specification instead of %d.
 
-Also compile kernel.img on other EFI targets with -fshort-wchar.
-
-Fixes: 37ddd94 (kern/efi/init: Log a console error during a stack check
-failure)
-
-Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
+Signed-off-by: Qiumiao Zhang <zhangqiumiao1@huawei.com>
 ---
- grub-core/Makefile.core.def | 4 ++++
- 1 file changed, 4 insertions(+)
+ util/grub-mkfont.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 5212dfab1..98714c68d 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -61,15 +61,19 @@ kernel = {
-   ia64_efi_ldflags = '-Wl,-r';
-   ia64_efi_stripflags = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
- 
-+  arm_efi_cflags           = '-fshort-wchar';
-   arm_efi_ldflags          = '-Wl,-r';
-   arm_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
- 
-+  arm64_efi_cflags           = '-fshort-wchar';
-   arm64_efi_ldflags          = '-Wl,-r';
-   arm64_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
- 
-+  riscv32_efi_cflags       = '-fshort-wchar';
-   riscv32_efi_ldflags      = '-Wl,-r';
-   riscv32_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
- 
-+  riscv64_efi_cflags       = '-fshort-wchar';
-   riscv64_efi_ldflags      = '-Wl,-r';
-   riscv64_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
- 
+diff --git a/util/grub-mkfont.c b/util/grub-mkfont.c
+index 17eefe15d..7624d7808 100644
+--- a/util/grub-mkfont.c
++++ b/util/grub-mkfont.c
+@@ -483,7 +483,7 @@ subst (const struct gsub_substitution *sub, grub_uint32_t glyph,
+   if (substtype == GSUB_SUBSTITUTION_DELTA)
+     add_subst (glyph, glyph + grub_be_to_cpu16 (sub->delta), target);
+   else if (*i >= grub_be_to_cpu16 (sub->count))
+-    printf (_("Out of range substitution (%d, %d)\n"), *i,
++    printf (_("Out of range substitution (%d, %u)\n"), *i,
+ 	    grub_be_to_cpu16 (sub->count));
+   else
+     add_subst (glyph, grub_be_to_cpu16 (sub->repl[(*i)++]), target);
+@@ -563,7 +563,7 @@ process_cursive (struct gsub_feature *feature,
+ 	  if (substtype != GSUB_SUBSTITUTION_MAP
+ 	      && substtype != GSUB_SUBSTITUTION_DELTA)
+ 	    {
+-	      printf (_("Unsupported substitution specification: %d\n"),
++	      printf (_("Unsupported substitution specification: %u\n"),
+ 		      substtype);
+ 	      continue;
+ 	    }
+@@ -610,7 +610,7 @@ process_cursive (struct gsub_feature *feature,
+ 	       This warning is thrown when another coverage specification
+ 	       is detected.  */
+ 	    fprintf (stderr,
+-		     _("Unsupported coverage specification: %d\n"), covertype);
++		     _("Unsupported coverage specification: %u\n"), covertype);
+ 	}
+     }
+ }
 -- 
-2.35.1
+2.28.0.windows.1
 
 
