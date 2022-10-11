@@ -1,62 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oiAvX-0002rp-Ak
-	for mharc-grub-devel@gnu.org; Tue, 11 Oct 2022 04:47:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53786)
+	id 1oiEMT-0005rR-Tn
+	for mharc-grub-devel@gnu.org; Tue, 11 Oct 2022 08:27:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37366)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1oiAvW-0002oS-38
- for grub-devel@gnu.org; Tue, 11 Oct 2022 04:47:50 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124]:52636)
+ (Exim 4.90_1) (envelope-from <chris.coulson@canonical.com>)
+ id 1oiEMQ-0005pA-Nq
+ for grub-devel@gnu.org; Tue, 11 Oct 2022 08:27:51 -0400
+Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120]:37292)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1oiAvS-0000sq-8w
- for grub-devel@gnu.org; Tue, 11 Oct 2022 04:47:47 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1665478064;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=bdNEFNMu3U35OPrUASk5+gzfpffD5H3M4IjHX2+MikQ=;
- b=B2726xdkLDz3lqg/DySNDxcoGKkbwLoyBID/WGmaaOfYzUB1FB13JI0vG17DG/QOpMQ5Pd
- qnaw2b9k+7djAhwR28mhB4eI8WnSU7dRAHtBgMzCT/9CqwbGqi0lzla3L/tsqXELPCPHRM
- mvavw4qa2WYVbSliXFFo8MTAbAhwgCQ=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-439-GRX81TAfM-uJ3vsXyz6sSg-1; Tue, 11 Oct 2022 04:47:43 -0400
-X-MC-Unique: GRX81TAfM-uJ3vsXyz6sSg-1
-Received: from smtp.corp.redhat.com (int-mx10.intmail.prod.int.rdu2.redhat.com
- [10.11.54.10])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (Exim 4.90_1) (envelope-from <chris.coulson@canonical.com>)
+ id 1oiEMI-0008JX-WC
+ for grub-devel@gnu.org; Tue, 11 Oct 2022 08:27:50 -0400
+Received: from localhost.localdomain
+ (host31-48-139-223.range31-48.btcentralplus.com [31.48.139.223])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 1B4893C30504
- for <grub-devel@gnu.org>; Tue, 11 Oct 2022 08:47:43 +0000 (UTC)
-Received: from sirius.home.kraxel.org (unknown [10.39.195.183])
- by smtp.corp.redhat.com (Postfix) with ESMTPS id D8776535D4A
- for <grub-devel@gnu.org>; Tue, 11 Oct 2022 08:47:42 +0000 (UTC)
-Received: by sirius.home.kraxel.org (Postfix, from userid 1000)
- id AE3371800082; Tue, 11 Oct 2022 10:47:35 +0200 (CEST)
-Date: Tue, 11 Oct 2022 10:47:35 +0200
-From: Gerd Hoffmann <kraxel@redhat.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] efi/chainloader: fix device path handed to loaded image
-Message-ID: <20221011084735.rujuwognt6icgio3@sirius.home.kraxel.org>
-References: <CA+bRGFrwT4nBvghC9J2=iua8LH6d=pfqjfCkfMNSEtDsgPvGyw@mail.gmail.com>
- <CA+bRGFoNcczZhKyOWmi-yAkj9=4w-gQxa7euNwo0+dEuuxQnbg@mail.gmail.com>
+ by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id 0BF073F092; 
+ Tue, 11 Oct 2022 12:27:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1665491253;
+ bh=9Dmuob7mXvgZxZpYFSChRkRqwHOt8ffNV+adbtx935c=;
+ h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
+ b=q9VMBHUo3li68Zz+QIv0mI4aEKUMPz9qs9l4cmh17BuP+GEAPyvnSU5Lj6X95hlcs
+ 2w7dILTo9jzTAPG2aXI2SNtu2aC5X6YPyBzswi+YdZJ/VrcJY4ib23kPTWQg7RYHy6
+ upuycEfiAvLOQqWUegziG+xMWWCT9Wz8Mqlm2/RfNED+D//TuQiXdLNJqsirQahFLH
+ qcIunSiqcxn6GhOHsi4qORVfijc49bZPXZQmnI0H72MtMckLPwj0IbHtpH0neigvob
+ 8jRLx5xrH8OTrbkv1Gnou0/fMpMCeeQxgvxe+TaifVwgGcuLsUrzue3mmJqFJ0RPeZ
+ cdQw91pZVqB4A==
+From: Chris Coulson <chris.coulson@canonical.com>
+To: grub-devel@gnu.org
+Cc: Chris Coulson <chris.coulson@canonical.com>
+Subject: [PATCH] efi: compile kernel.img with -fshort-wchar on all EFI targets
+Date: Tue, 11 Oct 2022 13:26:33 +0100
+Message-Id: <20221011122633.3361046-1-chris.coulson@canonical.com>
+X-Mailer: git-send-email 2.35.1
 MIME-Version: 1.0
-In-Reply-To: <CA+bRGFoNcczZhKyOWmi-yAkj9=4w-gQxa7euNwo0+dEuuxQnbg@mail.gmail.com>
-X-Scanned-By: MIMEDefang 3.1 on 10.11.54.10
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=kraxel@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=185.125.188.120;
+ envelope-from=chris.coulson@canonical.com;
+ helo=smtp-relay-canonical-0.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -69,20 +59,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Oct 2022 08:47:50 -0000
+X-List-Received-Date: Tue, 11 Oct 2022 12:27:52 -0000
 
-On Sun, Oct 02, 2022 at 05:18:05PM +0200, Oliver Steffen wrote:
-> According to UEFI Specification Version 2.9, Section 10.3.5
-> multiple File nodes are allowed in the path.  So this is not really
-> a bug.
+The stack check logs a console message on failure, and the EFI API expects
+a NULL terminated UCS-2 string. In order to define a UCS-2 string literal,
+kernel.img on amd64 and i386 EFI targets is built with -fshort-wchar.
 
-Even though the uefi specification allows using multiple File nodes
-actually doing so looks pointless to me.  We have extra code just to
-do the split, for no obvious reason ...
+Also compile kernel.img on other EFI targets with -fshort-wchar.
 
-So maybe apply the patch nevertheless?
+Fixes: 37ddd94 (kern/efi/init: Log a console error during a stack check
+failure)
 
-take care,
-  Gerd
+Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
+---
+ grub-core/Makefile.core.def | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 5212dfab1..98714c68d 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -61,15 +61,19 @@ kernel = {
+   ia64_efi_ldflags = '-Wl,-r';
+   ia64_efi_stripflags = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
+ 
++  arm_efi_cflags           = '-fshort-wchar';
+   arm_efi_ldflags          = '-Wl,-r';
+   arm_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version';
+ 
++  arm64_efi_cflags           = '-fshort-wchar';
+   arm64_efi_ldflags          = '-Wl,-r';
+   arm64_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
+ 
++  riscv32_efi_cflags       = '-fshort-wchar';
+   riscv32_efi_ldflags      = '-Wl,-r';
+   riscv32_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
+ 
++  riscv64_efi_cflags       = '-fshort-wchar';
+   riscv64_efi_ldflags      = '-Wl,-r';
+   riscv64_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
+ 
+-- 
+2.35.1
 
 
