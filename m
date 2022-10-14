@@ -1,44 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ojIb9-0004t8-Dh
-	for mharc-grub-devel@gnu.org; Fri, 14 Oct 2022 07:11:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59936)
+	id 1ojKPy-0002ZB-RX
+	for mharc-grub-devel@gnu.org; Fri, 14 Oct 2022 09:08:02 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44604)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ojIb8-0004qV-0T
- for grub-devel@gnu.org; Fri, 14 Oct 2022 07:11:26 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:33893)
+ id 1ojKPt-0002WH-Kq
+ for grub-devel@gnu.org; Fri, 14 Oct 2022 09:07:57 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:34198)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ojIb5-0006rX-Fm
- for grub-devel@gnu.org; Fri, 14 Oct 2022 07:11:25 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:51884 "EHLO
+ id 1ojKPY-0003Ed-Dq
+ for grub-devel@gnu.org; Fri, 14 Oct 2022 09:07:46 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52276 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2155767AbiJNLLT (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 14 Oct 2022 13:11:19 +0200
+ id S2155767AbiJNMwX (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 14 Oct 2022 14:52:23 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 14 Oct 2022 13:11:13 +0200
+Date: Fri, 14 Oct 2022 14:52:17 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Robbie Harwood <rharwood@redhat.com>
-Cc: grub-devel@gnu.org, Raymund Will <rw@suse.com>, rw@suse.de,
- John Jolly <jjolly@suse.com>, Javier Martinez Canillas <javierm@redhat.com>
-Subject: Re: [PATCH v4 1/1] Add support for grub-emu to kexec Linux menu
- entries
-Message-ID: <20221014111113.ptl44ny7vzrkeder@tomti.i.net-space.pl>
-References: <20221004191648.77723-1-rharwood@redhat.com>
- <20221004191648.77723-2-rharwood@redhat.com>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Leif Lindholm <quic_llindhol@quicinc.com>, grub-devel@gnu.org,
+ Daniel Kiper <daniel.kiper@oracle.com>, Nikita Ermakov <arei@altlinux.org>,
+ Atish Patra <atishp@atishpatra.org>, Huacai Chen <chenhuacai@loongson.cn>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ dann frazier <dann.frazier@canonical.com>,
+ Julian Andres Klode <julian.klode@canonical.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Subject: Re: [PATCH v4 1/6] efi: move MS-DOS stub out of generic PE header
+ definition
+Message-ID: <20221014125217.pgqsw3p6546uvc7z@tomti.i.net-space.pl>
+References: <20220908133017.1464494-1-ardb@kernel.org>
+ <20220908133017.1464494-2-ardb@kernel.org>
+ <YyMYJo0fvY9T6/oo@qc-i7.hemma.eciton.net>
+ <CAMj1kXHdYSCT-36xkZ3C+p0ZWjsXSEUkN-SaEqSseD7khtEhSw@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20221004191648.77723-2-rharwood@redhat.com>
+In-Reply-To: <CAMj1kXHdYSCT-36xkZ3C+p0ZWjsXSEUkN-SaEqSseD7khtEhSw@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_PASS=-0.001,
+ T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -51,316 +58,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Oct 2022 11:11:26 -0000
+X-List-Received-Date: Fri, 14 Oct 2022 13:07:58 -0000
 
-On Tue, Oct 04, 2022 at 03:16:48PM -0400, Robbie Harwood wrote:
-> From: Raymund Will <rw@suse.com>
+On Thu, Sep 15, 2022 at 04:03:36PM +0200, Ard Biesheuvel wrote:
+> On Thu, 15 Sept 2022 at 14:21, Leif Lindholm <quic_llindhol@quicinc.com> wrote:
+> >
+> > On Thu, Sep 08, 2022 at 15:30:12 +0200, Ard Biesheuvel wrote:
+> > > The PE/COFF spec permits the COFF signature and file header to appear
+> > > anywhere in the file, and the actual offset is recorded in 4 byte
+> > > little endian field at offset 0x3c of the image.
+> > >
+> > > When GRUB is emitted as a PE/COFF binary, we reuse the 128 byte MS-DOS
+> > > stub (even for non-x86 architectures), putting the COFF signature and
+> > > file header at offset 0x80. However, other PE/COFF images may use
+> > > different values, and non-x86 Linux kernels use an offset of 0x40
+> > > instead.
+> > >
+> > > So let's get rid of the grub_pe32_header struct from pe32.h, given that
+> > > it does not represent anything defined by the PE/COFF spec. Instead,
+> > > introduce a minimal struct grub_msdos_image_header type based on the
+> > > PE/COFF spec's description of the image header, and use the offset
+> > > recorded at file position 0x3c to discover the actual location of the PE
+> > > signature and the COFF image header.
+> > >
+> > > The remaining fields are moved into a struct grub_coff_image_header,
+> > > which we will use later to access COFF header fields of arbitrary
+> > > images (and which may therefore appear at different offsets)
+> > >
+> > > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+> > > ---
+> > >  grub-core/kern/efi/efi.c |  8 ++++++--
+> > >  include/grub/efi/pe32.h  | 16 ++++++++++++----
+> > >  2 files changed, 18 insertions(+), 6 deletions(-)
+> > >
+> > > diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+> > > index e8a976a22f15..f85587d66635 100644
+> > > --- a/grub-core/kern/efi/efi.c
+> > > +++ b/grub-core/kern/efi/efi.c
+> > > @@ -302,7 +302,8 @@ grub_addr_t
+> > >  grub_efi_modules_addr (void)
+> > >  {
+> > >    grub_efi_loaded_image_t *image;
+> > > -  struct grub_pe32_header *header;
+> > > +  struct grub_msdos_image_header *dos_header;
+> > > +  struct grub_coff_image_header *header;
+> > >    struct grub_pe32_coff_header *coff_header;
+> > >    struct grub_pe32_section_table *sections;
+> > >    struct grub_pe32_section_table *section;
+> > > @@ -313,7 +314,10 @@ grub_efi_modules_addr (void)
+> > >    if (! image)
+> > >      return 0;
+> > >
+> > > -  header = image->image_base;
+> > > +  dos_header = (struct grub_msdos_image_header *)image->image_base;
+> > > +
+> > > +  header = (struct grub_coff_image_header *) ((char *) dos_header
+> > > +                                              + dos_header->pe_signature_offset);
+> > >    coff_header = &(header->coff_header);
+> >
+> > This is where I get semantically confused.
+> > We now have a coff_image_header called header (pointing at the space
+> > for the PE\0\0 signature, which comes immediately before the COFF
+> > header, and isn't part of it).
+> >
+> > And then we have a pe32_coff_header called coff_header, pointing at
+> > the machine field (the start) of the COFF header.
+> >
+> > Since "header" is no longer referring to an image header, could we
+> > chuck out the signature as well from the structure and add
+> > GRUB_PE32_SIGNATURE_SIZE when calculating?
+> >
+> > I.e. drop "header" altogether and do:
+> >
+> >   dos_header = (struct grub_msdos_image_header *)image->image_base;
+> >
+> >   coff_header = (struct grub_coff_image_header *) ((char *) dos_header
+> >                                               + dos_header->pe_signature_offset
+> >                                               + GRUB_PE32_SIGNATURE_SIZE
+> >                                               );
+> > ?
+> >
 >
-> The GRUB emulator is used as a debugging utility but it could also be
-> used as a user-space bootloader if there is support to boot an operating
-> system.
->
-> The Linux kernel is already able to (re)boot another kernel via the
-> kexec boot mechanism.  So the grub-emu tool could rely on this feature
-> and have linux and initrd commands that are used to pass a kernel,
-> initramfs image and command line parameters to kexec for booting a
-> selected menu entry.
->
-> By default the systemctl kexec option is used so systemd can shutdown
-> all of the running services before doing a reboot using kexec.  But if
-> this is not present, it can fall back to executing the kexec user-space
-> tool directly.  The ability to force a kexec-reboot when systemctl kexec
-> fails must only be used in controlled environments to avoid possible
-> filesystem corruption and data loss.
->
-> Signed-off-by: Raymund Will <rw@suse.com>
-> Signed-off-by: John Jolly <jjolly@suse.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-> ---
->  grub-core/Makefile.am        |   1 +
->  grub-core/Makefile.core.def  |   2 +-
->  grub-core/kern/emu/main.c    |   4 +
->  grub-core/kern/emu/misc.c    |  18 +++-
->  grub-core/loader/emu/linux.c | 181 +++++++++++++++++++++++++++++++++++
->  include/grub/emu/exec.h      |   4 +-
->  include/grub/emu/hostfile.h  |   3 +-
->  include/grub/emu/misc.h      |   3 +
+> I suppose that should work, but it does mean we have to add  a 'char
+> signature[GRUB_PE32_SIGNATURE_SIZE];' member to the existing structs
+> that incorporate grub_coff_image_header, along with adding
+> GRUB_PE32_SIGNATURE_SIZE every time we refer to the PE header offset.
 
-Please document this functionality in the user documentation.
-
->  8 files changed, 212 insertions(+), 4 deletions(-)
->  create mode 100644 grub-core/loader/emu/linux.c
->
-> diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-> index ee88e44e97..80e7a83edf 100644
-> --- a/grub-core/Makefile.am
-> +++ b/grub-core/Makefile.am
-> @@ -307,6 +307,7 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/net.h
->  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/hostdisk.h
->  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/hostfile.h
->  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/extcmd.h
-> +KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/exec.h
->  if COND_GRUB_EMU_SDL
->  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/sdl.h
->  endif
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 7159948721..5350408601 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -1816,9 +1816,9 @@ module = {
->    arm64 = loader/arm64/linux.c;
->    riscv32 = loader/riscv/linux.c;
->    riscv64 = loader/riscv/linux.c;
-> +  emu = loader/emu/linux.c;
->    common = loader/linux.c;
->    common = lib/cmdline.c;
-> -  enable = noemu;
->  };
->
->  module = {
-> diff --git a/grub-core/kern/emu/main.c b/grub-core/kern/emu/main.c
-> index 44e087e988..855b11c3de 100644
-> --- a/grub-core/kern/emu/main.c
-> +++ b/grub-core/kern/emu/main.c
-> @@ -107,6 +107,7 @@ static struct argp_option options[] = {
->     N_("use GRUB files in the directory DIR [default=%s]"), 0},
->    {"verbose",     'v', 0,      0, N_("print verbose messages."), 0},
->    {"hold",     'H', N_("SECS"),      OPTION_ARG_OPTIONAL, N_("wait until a debugger will attach"), 0},
-> +  {"kexec",       'X', 0,      0, N_("use kexec to boot Linux kernels via systemctl (pass twice to enable dangerous fallback to non-systemctl)."), 0},
->    { 0, 0, 0, 0, 0, 0 }
->  };
->
-> @@ -164,6 +165,9 @@ argp_parser (int key, char *arg, struct argp_state *state)
->      case 'v':
->        verbosity++;
->        break;
-> +    case 'X':
-> +      grub_util_set_kexecute ();
-> +      break;
->
->      case ARGP_KEY_ARG:
->        {
-> diff --git a/grub-core/kern/emu/misc.c b/grub-core/kern/emu/misc.c
-> index d0e7a107e7..521220b49d 100644
-> --- a/grub-core/kern/emu/misc.c
-> +++ b/grub-core/kern/emu/misc.c
-> @@ -39,6 +39,7 @@
->  #include <grub/emu/misc.h>
->
->  int verbosity;
-> +int kexecute;
->
->  void
->  grub_util_warn (const char *fmt, ...)
-> @@ -82,7 +83,7 @@ grub_util_error (const char *fmt, ...)
->    vfprintf (stderr, fmt, ap);
->    va_end (ap);
->    fprintf (stderr, ".\n");
-> -  exit (1);
-> +  grub_exit ();
->  }
->
->  void *
-> @@ -153,6 +154,9 @@ xasprintf (const char *fmt, ...)
->  void
->  grub_exit (void)
->  {
-> +#if defined (GRUB_KERNEL)
-> +  grub_reboot ();
-> +#endif
->    exit (1);
->  }
->  #endif
-> @@ -214,3 +218,15 @@ grub_util_load_image (const char *path, char *buf)
->
->    fclose (fp);
->  }
-> +
-> +void
-> +grub_util_set_kexecute (void)
-> +{
-> +  kexecute++;
-> +}
-> +
-> +int
-> +grub_util_get_kexecute (void)
-> +{
-> +  return kexecute;
-> +}
-> diff --git a/grub-core/loader/emu/linux.c b/grub-core/loader/emu/linux.c
-> new file mode 100644
-> index 0000000000..bdcdbb0ff4
-> --- /dev/null
-> +++ b/grub-core/loader/emu/linux.c
-> @@ -0,0 +1,181 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2006,2007,2008,2009,2010  Free Software Foundation, Inc.
-
-s/2006,2007,2008,2009,2010/2022/
-
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/loader.h>
-> +#include <grub/dl.h>
-> +#include <grub/command.h>
-> +#include <grub/time.h>
-> +
-> +#include <grub/emu/exec.h>
-> +#include <grub/emu/hostfile.h>
-> +#include <grub/emu/misc.h>
-> +
-> +GRUB_MOD_LICENSE ("GPLv3+");
-> +
-> +static grub_dl_t my_mod;
-> +
-> +static char *kernel_path;
-> +static char *initrd_path;
-> +static char *boot_cmdline;
-> +
-> +static grub_err_t
-> +grub_linux_boot (void)
-> +{
-> +  grub_err_t rc = GRUB_ERR_NONE;
-> +  char *initrd_param;
-> +  const char *kexec[] = { "kexec", "-la", kernel_path, boot_cmdline, NULL, NULL };
-> +  const char *systemctl[] = { "systemctl", "kexec", NULL };
-
-Please drop spaces after "{" and before "}".
-
-> +  int kexecute = grub_util_get_kexecute ();
-> +
-> +  if (initrd_path)
-> +    {
-> +      initrd_param = grub_xasprintf ("--initrd=%s", initrd_path);
-> +      kexec[3] = initrd_param;
-> +      kexec[4] = boot_cmdline;
-> +    }
-> +  else
-> +    {
-> +      initrd_param = grub_xasprintf ("%s", "");
-> +    }
-
-Please drop these redundant curly braces.
-
-> +  grub_dprintf ("linux", "%serforming 'kexec -la %s %s %s'\n",
-> +                (kexecute) ? "P" : "Not p",
-> +                kernel_path, initrd_param, boot_cmdline);
-> +
-> +  if (kexecute)
-> +    rc = grub_util_exec (kexec);
-> +
-> +  grub_free(initrd_param);
-> +
-> +  if (rc != GRUB_ERR_NONE)
-> +    {
-> +      grub_error (rc, N_("Error trying to perform kexec load operation."));
-
-All error messages should start with lowercase and do not contain full
-stop at the end. Fix similar issues below too...
-
-> +      grub_sleep (3);
-> +      return rc;
-> +    }
-> +
-> +  if (kexecute < 1)
-> +    grub_fatal (N_("Use '"PACKAGE"-emu --kexec' to force a system restart."));
-> +
-> +  grub_dprintf ("linux", "Performing 'systemctl kexec' (%s) ",
-> +		(kexecute==1) ? "do-or-die" : "just-in-case");
-> +  rc = grub_util_exec (systemctl);
-> +
-> +  if (kexecute == 1)
-> +    grub_fatal (N_("Error trying to perform 'systemctl kexec'"));
-
-I would add '": %d", rc' to the end of fatal message.
-
-> +  /* WARNING: forcible reset should only be used in read-only environments.
-> +   * grub-emu cannot check for these - users beware. */
-
-Please format comment properly [1].
-
-> +  grub_dprintf ("linux", "Performing 'kexec -e -x'");
-> +  kexec[1] = "-e";
-> +  kexec[2] = "-x";
-> +  kexec[3] = NULL;
-> +  rc = grub_util_exec (kexec);
-> +  if ( rc != GRUB_ERR_NONE )
-
-Please drop space after "(" and before ")". Fix similar issues below too...
-
-> +    grub_fatal (N_("Error trying to directly perform 'kexec -e'."));
-
-Please display rc value as above.
-
-> +  return rc;
-> +}
-> +
-> +static grub_err_t
-> +grub_linux_unload (void)
-> +{
-> +  grub_dl_unref (my_mod);
-
-I understand that this marks this module as not in use. Right? If yes
-please add a comment before grub_dl_unref() call what exactly happens
-here and why. It took me a while to understand why it is needed. Please
-do the same below for all grub_dl_ref() and grub_dl_unref() calls.
-
-> +  if ( boot_cmdline != NULL )
-
-This if is redundant.
-
-> +    grub_free (boot_cmdline);
-> +  boot_cmdline = NULL;
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_err_t
-> +grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)), int argc, char *argv[])
-> +{
-> +  int i;
-> +  char *tempstr;
-> +
-> +  grub_dl_ref (my_mod);
-> +
-> +  if (argc == 0)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-> +
-> +  if ( !grub_util_is_regular (argv[0]) )
-> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("Cannot find kernel file %s"), argv[0]);
-> +
-> +  if ( kernel_path != NULL )
-
-This if is redundant too.
-
-> +    grub_free (kernel_path);
-> +
-> +  kernel_path = grub_xasprintf ("%s", argv[0]);
-> +
-> +  if ( boot_cmdline != NULL )
-
-Ditto. Please fix similar issues below too...
-
-> +    {
-> +      grub_free(boot_cmdline);
-
-Missing space before "(". Same things should be fixed below too...
+After checking the PE/COFF spec it seems to me the grub_coff_image_header
+should be renamed to grub_pe_image_header. Then everything should be OK.
 
 Daniel
-
-[1] https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Comments
 
