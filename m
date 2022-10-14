@@ -1,77 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ojMoj-0006OE-RR
-	for mharc-grub-devel@gnu.org; Fri, 14 Oct 2022 11:41:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54758)
+	id 1ojMor-0006P4-0y
+	for mharc-grub-devel@gnu.org; Fri, 14 Oct 2022 11:41:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44056)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
- id 1ojMoX-0006KD-Nb
+ id 1ojMob-0006Kb-7o
  for grub-devel@gnu.org; Fri, 14 Oct 2022 11:41:37 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:37500)
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32]:42278)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
- id 1ojMoV-0003mG-0R
- for grub-devel@gnu.org; Fri, 14 Oct 2022 11:41:33 -0400
-Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 29EFP26H024329;
- Fri, 14 Oct 2022 15:41:28 GMT
+ id 1ojMoW-0003mc-Ky
+ for grub-devel@gnu.org; Fri, 14 Oct 2022 11:41:36 -0400
+Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 29EFOjS7010347;
+ Fri, 14 Oct 2022 15:41:30 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references :
  content-transfer-encoding : content-type : mime-version; s=corp-2022-7-12;
- bh=NAJ1amFc7tRMLmjQ2pF+FBeebspnaP1asocqvcIm+SY=;
- b=RmdnJQfjW/AZi5qrUalwEfUHN/XIVZyOMYKs7rUfh5G6BC1KD+k2klxicbZM9TSMIayD
- v2ebR1uH4mZCD3fx/GJ7fxbPsYEzk4CxkfuzcO5FXiDjT40HOlc5ogQkzC9DyOiuhZ2x
- jWs3TEcgH5gMRq7ltC79Q7e2IYFfJ8hSe47woZGFJTmthjzPKqL8UqzgDKTo4XG/ujpp
- jDghVE2u92m3OaiOzigbWPsiIrMNqD4FWK+A0W29MhT6dvx9l1epGUAb+eLGqVj9V+Ud
- TLZhXrILgsu7spnmeNGJkJC43mMbqL1vphL2uJyYt3J+ysfreNt2jP7c3if4c/zu/oPn sQ== 
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3k795k0aa2-1
+ bh=uFaz0Aq5RI8Gj/n8VTh0i+19O+6dWJbGfd8KHIAHELI=;
+ b=Z/5SEygNHdOlIBS4NQjHlcF8i0qz5wQS5PhWCr8E6AnWFZ5uc9GKRuscNqk83gWwsp1f
+ tSlqtVF1NZR5yqNWWkl18QbbkDAdcG/cZOn3W+cojXhMNl5B2/pJgcFbwyaInLBiBIsF
+ 6sueOWYszq9lL1PwrUZOH1jnVYfrngnnFbNom6bFuZ8jA1+07x/Z3x34uOziI0cB/nlF
+ /wJ0iA23vPcFxj+lEgh9lBaP7g2toDXz4buKTBFfbsYSjAo9muFcFjogG7SBXev4PF+k
+ uriSJtkH9TRMhMhiaEimPBaNck8khNo9jwjCdYRYw3X8PvYVJDrwjfFrFPPTWKBROJuR Kw== 
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3k799sg8h2-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 14 Oct 2022 15:41:27 +0000
+ Fri, 14 Oct 2022 15:41:29 +0000
 Received: from pps.filterd
- (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 29EEPnMW030058; Fri, 14 Oct 2022 15:41:27 GMT
+ (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
+ with ESMTP id 29EEZ5TL015006; Fri, 14 Oct 2022 15:41:28 GMT
 Received: from nam02-bn1-obe.outbound.protection.outlook.com
- (mail-bn1nam07lp2049.outbound.protection.outlook.com [104.47.51.49])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 3k2yn76vxt-1
+ (mail-bn1nam07lp2044.outbound.protection.outlook.com [104.47.51.44])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3k2yne2prf-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 14 Oct 2022 15:41:27 +0000
+ Fri, 14 Oct 2022 15:41:28 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=Sw9VjzSW9HFRtKCGZYriP+bhqfHLkdWGmU5tlP6pWN9Vxys1CUgcZZgU5EXZJ+aNNKEdHPNqULXvJe+Wq/IfEqFadbt+j8MxkIEeffcvePN0JckwIDWdjkGWpQzlO4tbg97MReqUvWgvk4R38rbt+mYE68P0DN2AzLeHToeEX/8tmYmV5qTx6285Lfjr0jOZAMokDqjahRPNgynosKGxphjx+1Bib5LwGOz6wJrWJDZfBpj07732hxnMhMjKktw/bhkdBRywjlPrT8e/WFHe9fZFFi0yy91zX7q18flXHsTXmMxOcmIUTJaHPRRXnQUjK0nhgbpAeuAwjEzIT68X9A==
+ b=Yd/AfqcI0QzJKIePD3/eor4VqUwl8hwsCun0vv+xtAA0LaO7onRhplHsGgGkzswY8Q1gZ+zrvmBHIYTzagvOfPRnU+KnF/Vw5ejD035ToLnP+M7ND3f2ZJqioriwUyW0CM4hJQbhyDlmFKe/vcbcGryvqJSTbPAflYCHvaGm7bomQhLSpG9Ps9fShxGQJ7mCokdhj4zV+nMJH/rbz7BfPIoqxBJkg7CDvUgs+EbiXv6mUhNTCB3/nG1nM6HUSo1LCShygbs/SNOdflOyZXX7/i5fRbjzySDVkafvyRL/ecF6c39isHREll1VpV/pBw1Cm0hGjowACu9TQvlJ1RTC2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NAJ1amFc7tRMLmjQ2pF+FBeebspnaP1asocqvcIm+SY=;
- b=Xu+Wff68RrVDDIBojKr8wOEeKaVpcWtNYJFgkjFNqJc7INT8Ssr3tRP81vS5BXJJlPAinieeUF1byf3Z4KtR0dnGietv/ch1RW7fkzKrAB6A9VlzFsu8zpxDurYDuiY74rpkibhYPcUaPiYFBk3YUr/DTWdRxmhcXq4n3oYMHoZuWp0cNZjiOf+qUmIOyArRmg3nEeSJ0nKaNG7HiRadTBIGq9Z6DxtCaa+ANnJR4DaW6ZOu1s+uj80horYBNcQURErvwjIa7Kimyx9FHpnUG/YJ+zTJoA3VKKBzCnbQFGrlOqr0ZUwfOt/YYsshl6IICQm2jXWIOj/6UYIwr0ckkQ==
+ bh=uFaz0Aq5RI8Gj/n8VTh0i+19O+6dWJbGfd8KHIAHELI=;
+ b=b/1P+9XegJM0zar5n0VmG/IwCn24it9oNZiexKugUzNKyGuAGRD+k9igmeVurp9tT0MbEnQ8/cqYmRaT63awFCHqpA1MHMkYUm1dleMGQfb/mWI6mj5KoA3gptmeww3JjJhJdlRa6jXgPwtqe/4JM2azocZRWXkdDXXSGtpFHmcCyyY3RlhyMCGQrEHg/p+DWdfd97VploDJyhJnhRfq8DzTE2zybARaFnka2xf5TruyoFvvCTD9DkyIPaxezOrmDP07H9VBmb2vv+6+Z0MXsQ/uAQnBFuHt4QDxy3UGEdtXJNYO3vzwWl7HVWN7/zNFjGY/39aN7+8JdjdzsuiDgQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NAJ1amFc7tRMLmjQ2pF+FBeebspnaP1asocqvcIm+SY=;
- b=lT1zYPE06QABS4smjqGFK5NxkmvTPj6fqHfhA2qZc6w3LlJBlx1Ogfma51sgL0RBBYmj04bCP/aN+sX52I0lcUYY5HKFMr5I1KoYmduQ93zaNze2MaWqP4mQj7OIdf8V0bXxA/YD7JD+lPqG22+t595p1AlXw9krDpDfCr20q2k=
+ bh=uFaz0Aq5RI8Gj/n8VTh0i+19O+6dWJbGfd8KHIAHELI=;
+ b=W3QGszySDwend5HFnsqzDmpTy4NnmPvCTliMtSyL8IealuAGtXeSZzAlMgn6N/sMPRx3bdK2Kq1vhVGF0YOp4a9+mqFCv5n56QPUa/9+eaCDYCqOKA/oY0XGyPEJctD0dqWUCy++ypJu3shrzSPMuCuX3GGPgWu+OxeIYdpcHKY=
 Received: from BLAPR10MB5138.namprd10.prod.outlook.com (2603:10b6:208:322::8)
  by PH7PR10MB6626.namprd10.prod.outlook.com (2603:10b6:510:209::14)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5723.26; Fri, 14 Oct
- 2022 15:41:24 +0000
+ 2022 15:41:26 +0000
 Received: from BLAPR10MB5138.namprd10.prod.outlook.com
  ([fe80::c843:ed24:5250:26c6]) by BLAPR10MB5138.namprd10.prod.outlook.com
  ([fe80::c843:ed24:5250:26c6%2]) with mapi id 15.20.5723.026; Fri, 14 Oct 2022
- 15:41:24 +0000
+ 15:41:26 +0000
 From: Darren Kenny <darren.kenny@oracle.com>
 To: grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>,
  Robbie Harwood <rharwood@redhat.com>,
  Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
  daniel.kiper@oracle.com, darren.kenny@oracle.com
-Subject: [PATCH 1/2] gnulib: Provide abort() implementation for gnulib
-Date: Fri, 14 Oct 2022 15:41:11 +0000
-Message-Id: <d72f0df7885ce1cfe35848a1852d29c6aee81827.1665761421.git.darren.kenny@oracle.com>
+Subject: [PATCH 2/2] configure: Fix building with clang
+Date: Fri, 14 Oct 2022 15:41:12 +0000
+Message-Id: <fa2903a6d452bd0b0d90d2d1b5c0acb0e4ba7e30.1665761422.git.darren.kenny@oracle.com>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <cover.1665761421.git.darren.kenny@oracle.com>
 References: <cover.1665761421.git.darren.kenny@oracle.com>
@@ -83,64 +83,64 @@ X-ClientProxiedBy: SN7PR04CA0091.namprd04.prod.outlook.com
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BLAPR10MB5138:EE_|PH7PR10MB6626:EE_
-X-MS-Office365-Filtering-Correlation-Id: 94b735aa-ccbc-4a76-fabf-08daadfa8d06
+X-MS-Office365-Filtering-Correlation-Id: 3e6f4c86-ea42-4130-8136-08daadfa8dfa
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 78rgy1CKMsNtulQ/OBKZkuK7Gc5RSWeVKURYhoayBoAGRi3Lr53ZiIhnO9z1cgZewhthhdWZKfi6GIRVKP+ofUOslBByBu7dl51LGHKgxsuKUjIrl9Iv4Kd2KbLu2H2fB5uFTjurSbIXMLI2FMnYhzq7Zc0vQSDh/ylo9Pb9xf67pY7Pdr7q+iiKjTZscsOG3gugiknDLM8oSY07n0UwdICzsJ+anPczAJNYvmTHbEfP1qj6Re+O0gsn543G4u+1lBpOEvYuw5suSWToTz0/BuoWHoBMg9hJwIFnvkxqi99+9Deb7TlWkxfnzZXgmhc6pXmmjJwGzGnpTAbQvmDSj3TKWvZsy3h4Ci4vZx+KoxKRCA9LiaSfzdk5zF2yhurfQRua7DP1x05h+o6u+Dv/vDfYLr9XnuZZT9lIMQJauZbOT/1erzxi70UikL6qx8m4EgKbVDlSTPaW/yrRjGQDnuSDzbGEOxYU0PymI9S0rR4X8nolR2Uc5maANK9qJgm2awHWxhH0iGppkhhfl5YHnazeCOXriFmkKIhh5V5kjZUhc+aTkLofDoknSwnJ10LIlRvdIj2AD87neJyDu/MUzVQMRua56QxbGa2jjmGv+hZu0FZ7NOyPWvRLVKNbT2Qs9siRDaTRR9osXLLRepEKFDyVeTEO+sCqIGtlw0vKub+R8AQKgqXXC/Raih3Z2v4lhxxwRvIUicvluzuEJGrJ6yK4AErL9cqkFs5Iop5KpRtYpAHPzexryO211pI7ICOB
+X-Microsoft-Antispam-Message-Info: ezKBI6hm/oT6HE1b/nQx1lvQ3czHu/EXUXhSjgo5kv50TZnLnHm6XYpqRse9047E8JAbOrshRHOYAXtU1sURnQ7PnATJE0aPNcDQ5Mauyhf2a2RhacRyksQAf6yERKfawSkys0k3U3Yf1OZWZa41Q9vywZSKEuUs7+aNN9Z5mMcesTpPEFvfrKWTMBNyWBc1O/PzjxyUlzyP0GcIzGG5cdmBAzMI7DPxu36fjVRfANKQDXbbEmKJcNUeUGjz2M46gi67qwxoqkdegD+EGdAODyq+16Y7rK9ASWzBBJ2jTmeB7MqCFox79mNjrcpSyo7x7Tr6NrFten9YhSBIzmBwBsaHeGDzSPDP2BFvv+A5bq4VN/hvPD9I5i295l256UnRWp9QwnkimCuRuvsaD2Jtsbar9cXtvE1EFtPWDwSC2JDVBCJrKFneTJ2Ai0kXdcA4tta8aAjiH8nLUwHzLDElKIOgygwuZHcsWbJsPfUtaXSJ0VEHCCgDdbuuU+yJ4oxJuESUFQPmxZZJHA7w6hZPKdI3ouKpZLWX0maNgQDikbzc4DBoHMnjxgZ5Kyn57oELHJmto6Byy7xv9FniBdxXb6reDxLBngV9FBURsOaD6MfJqFxKF2qeShCbysqfGUfkjq0tWEK6H1i4WLqEgGZH2uuzt4S/tHct7S5TCHayK+WhWaza9ZfyjJJvEYS/5PEwFeGgQruWH/Y046FvkSXRXBluHEFlH1uCrEj0ivwE54rt38ZldhuyfnCbS89ydYKdxoy9rZ2eH317EeLS2h6feQ==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BLAPR10MB5138.namprd10.prod.outlook.com; PTR:; CAT:NONE;
  SFS:(13230022)(346002)(136003)(396003)(39860400002)(376002)(366004)(451199015)(36756003)(2616005)(52116002)(6512007)(26005)(186003)(66946007)(316002)(6916009)(66556008)(54906003)(41300700001)(66476007)(86362001)(4326008)(8676002)(8936002)(38350700002)(6666004)(38100700002)(107886003)(6506007)(478600001)(5660300002)(2906002)(6486002)(44832011)(83380400001);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?g04mJx0md9hGdyTKrUcCikBLm3HolQC6p+gUjhyqN+Drst53Lh9JZ5bas7b/?=
- =?us-ascii?Q?LEMMhYZlr5XfKQTB/AlLfXz7MoRJX9/Isn49Oa7cUyPcolDk34JaeVn9p7aY?=
- =?us-ascii?Q?sPbqgXHZ9xJyTdSnkh14bo83cus1XqK7l/9ktONLl1Q7FiBNBp1BJnMHWa0/?=
- =?us-ascii?Q?v7m2bxHdyxfWxXknj26m7BoU24WPvBsLX/5kZvmuA/h8z5Bo6aVwCbk1Ab8B?=
- =?us-ascii?Q?0cVnB+DCtdBunUtVIPVNrKwtiZIE7bxlnB8cfjCH/EHrQU8YRQcxpPUSfhXR?=
- =?us-ascii?Q?O63EdxJJ+QgdmwUz/wH9wu6lRGvpH0xV+/k6dDtJVtUYT/KYyk958Cx108u4?=
- =?us-ascii?Q?W+xqMgTux96qGoL/oF0g69ICe4JRqX7v6Uib3ANBh/qjeBsgEcuV8dzqX/Yj?=
- =?us-ascii?Q?Uty9CCgMOfEaFIeIkheSfJjb7qr+RXib4JGv9YQ8bVI3gZevDaqUCZRubEFe?=
- =?us-ascii?Q?Wow/QbfvWEApDZS8wNEE9f8XcwA2CJlwkhqOZeZwWTKPNxD1Qi0nhWw5lNtq?=
- =?us-ascii?Q?2WxMnoicLrx+3+jpPAuKAUAHfUy/oLFaUrSmqpflSlMbhP0CQWlN6TOELp4c?=
- =?us-ascii?Q?soo4aCqHw7t5ir1D9zR8hXeRkwlFzgthspTPgbFXBAEzhyOVaOMsGJCGkq82?=
- =?us-ascii?Q?Ne5qbgv5nLvrk+FIsOFWFxIKNBnA4RBucX3mVtO/0KBc1w+ptaBKDQLN6/Pp?=
- =?us-ascii?Q?E+JkwqX26Zlfni+GxTpwCXXIsKH6EEYUkNu4aiP1GTTX8Z4EKNCKIk7ct5Q6?=
- =?us-ascii?Q?n9mGLIwO27WBSBZsS8PvuC7YmnjNf89aQ4gkODQZrxFqy8gVJBoKZ1SOnbGK?=
- =?us-ascii?Q?pdCqbt2WWwr4s8V+Dj+g/vby7rZvOQO9x6/u+EB1c1fhWEWHWhRtsJxjg9vZ?=
- =?us-ascii?Q?hn7p4TwEhnpQ3uiY552VnypKo1Pk7KREIaoAN2Cs66A0f0N+iVCuwnI8MKkS?=
- =?us-ascii?Q?QCieBNxxsf8FEjgQTxzFajM850IjlAaFE89v0R1HEHDYA+4ovyRMYJF73hvI?=
- =?us-ascii?Q?igHYjOkQpfjtfZphUUoIh44FCBVONq7AMM5r4qgXb9ZJLAwI5pjwFJjIKsRr?=
- =?us-ascii?Q?c8dwGr74p7ov760iQ+HPvXhCwOQzANo5kdy0uugRopyg4EarSu/MBybBfPyr?=
- =?us-ascii?Q?1J2uShsjZF5WcIuIp1HXoM7KobjdDmz8MchFZ4EhMIxE1wxYDOlvYeKmn2vu?=
- =?us-ascii?Q?Cqh16SJsvu5vpUyl73jr7rotZ79Z+g1CagzgXmRVoDa5y+hSFAxTPcoIhNz9?=
- =?us-ascii?Q?s3eSIJk60kI81eJJ1/WcagpkX5SJUMYXhqWN+jg2ryiNyK/rbDvWGMwxmI3F?=
- =?us-ascii?Q?ahaIqP6gbj4FRtdd6E3dtx5csIRHc3Z3N61TY7t9GY5V+ZrOa70p8BLTmIZf?=
- =?us-ascii?Q?7z/udK58G30hr0lUvGqNuQoR6LzyApxbL/OtbzI9Hf2yn10aXP/CpbBWwCXb?=
- =?us-ascii?Q?7KwzobaKSXtjg1WpznL2ZRE1iqQZsOy6JttGr/7a3+wrVedR7rQemsHbhDCp?=
- =?us-ascii?Q?U3mY2uhDmlWpc2O6Caobb/DSLbu2PoJSPjngnkxPzmIFkmKb3PLt7kmdFbUP?=
- =?us-ascii?Q?Q+PZQlDeZJLAEGhrch9ymIc8SqJ22T+phAVNSBtBcd83jk1G5OxGuMsS9TVO?=
- =?us-ascii?Q?tw=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?yfYFvYTwKFAxNTp+1gDNefbiSpoPI5iI8KS2maroFLODKOFpiihExP6x/q/V?=
+ =?us-ascii?Q?5PD8WYeAHtwvX2GL68JjGH5CDSvAzBIKDb3SYZEN8P5pSOJwBjaAna9fSz1S?=
+ =?us-ascii?Q?ZqPk6Sq3hMmLNAJVK0rkYzp5wVd8xJj60Ah6r+qBqIE5hG5sCLec294GSG53?=
+ =?us-ascii?Q?VkdkJrvztb9H7MuLv1SkTdjxlxFcdhljLQyC6VyjkbxtjQr1/BxKAIPSCpQx?=
+ =?us-ascii?Q?x5REJQHdgadqxVo45YMoP5N44/FSdtmRv+OB6w0LWx3dsC3Aj+6nyDdtgWKw?=
+ =?us-ascii?Q?pH+i0yad729zIus+Ij/D9Eo/vSfaLiXX5pRFcXzBcpzabCN08WrLksY16uAT?=
+ =?us-ascii?Q?jJgFu6SRlzh9lMwBAI2Wy/6vHbqe9jzEa24Xb7k4PNlOEdmC3htno1pWFomh?=
+ =?us-ascii?Q?i7FCRY8nMYxm+wXzCfrxtpf9GlGg8fjY+WrKUXx7sfVMrOCtPqFkTD6MEI0u?=
+ =?us-ascii?Q?370sAttulk9xRc3uBHJAHEI7DOApFqJeZiW6WFU0rQpL0CUuX5bM8UvQsadf?=
+ =?us-ascii?Q?KJ96c8+vyKKrGRRodmbCyWeFE8p5ThKZOr/fYTOeCVIgtrDBa3S6fkX1Rv92?=
+ =?us-ascii?Q?0aGfn0sTWhmRtOTrNCcc/nDIABk3B0zSvjgZ2guT5eGtQ6KY0uKpJ2jAqPZk?=
+ =?us-ascii?Q?DQKXV0wwcYRKNN2v7FlbHkLxVz9BY9K9gPprxF5rAgUCpbf741ll/w1o7pjc?=
+ =?us-ascii?Q?oJ9hMIlvBn6W0QTWmBGTWmd2Rt0NeXjtHmZnzP+LasTprnW/lt8/R/+JhTpE?=
+ =?us-ascii?Q?dgD9Koa1zhjhJXw2yKkF2UyXxJBxJffPUIkeS1js6HSJBA2n55sSxNhJ27D3?=
+ =?us-ascii?Q?Sm9sqr+sYtjMIIdDk7lMjrvFw1lIolQIz0K1jj5Jm/EirRhPW292cOmDeh7+?=
+ =?us-ascii?Q?aLs8FsxL5YVstWMrQjqSVLZHxV7bwiuEz/NdqWOzRSiviuZ8QLw6zzb0UM1k?=
+ =?us-ascii?Q?zcigcEryeikIp+Ev3+vP6P/S2d1G61i6o/3HQH87iUdAXrFy+Jsm7uK+AJLV?=
+ =?us-ascii?Q?zp1G3i5R+18GjgMo6c6ZSuhiWh9gRREwVPlyhZRO74iEv7tKi5a/8KX9DgyR?=
+ =?us-ascii?Q?AtuVCXsWHdTLXDK8fu2+5esLGPYbCDKl6NLMcwXWZNqcp1IdnQDpp7aBu+xg?=
+ =?us-ascii?Q?pZHkBiaRRcrQ/KNVn03+WXRqjKEWmqeXqRcqtGwt4X2mpdpuOURhDTFFnzQo?=
+ =?us-ascii?Q?PlRstf16+Bj4L1EDjolfxVh2z1rk0jacpaodfDAx4VeU8Uz9SbWJg+YldhqY?=
+ =?us-ascii?Q?ZrIxpSS6GWEIA+J9Gl5Z5pLLrPDMacMQMdFHlliRA15uvwePT9NoWy+JOpbs?=
+ =?us-ascii?Q?lBESV4MaeBI0hP9+Olpm3vw3qhIHWvVx+TGJXm/wsAUIwmqEAOJwuNieul4k?=
+ =?us-ascii?Q?ASdwg2LXy2Cs3dJ9yC6xYy742UIMT/rXGlmeqA8btBCfY9t6EBpBtX32ylrB?=
+ =?us-ascii?Q?JdmR75ngnNOWEGR/PZQggLE4Y+MgSjEzeE5Yjd/GqqvJwkVxqyNMit2NhbFE?=
+ =?us-ascii?Q?+F8z039SXBmahDU8bZVyJ9RjA5v1EWhmmyWUGnD/a0S73MS/k5OxyMT/nlka?=
+ =?us-ascii?Q?6xin3FDggPIxlhXjeUXriSiAvNs3sYbkF85tQRwEZbJQHPydQKtVVsH9N4+r?=
+ =?us-ascii?Q?6g=3D=3D?=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 94b735aa-ccbc-4a76-fabf-08daadfa8d06
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3e6f4c86-ea42-4130-8136-08daadfa8dfa
 X-MS-Exchange-CrossTenant-AuthSource: BLAPR10MB5138.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Oct 2022 15:41:24.7394 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Oct 2022 15:41:26.5685 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /ZizjeNjPEhW2qzD+1fsmUijUcBpy4qGJiQVpHzS1MJ6nLvlg3isUk46UpcYMeYuomRG9URJCHsg+x7+v86Nkg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: EJxPSzEKEE1BARiPapDNbFJUEL94q6jLwgOML75yg/YaphMb2xmQaAZxAy3/IaUsAffr3MxIOnKVJLOSEjpLcQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR10MB6626
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.205,Aquarius:18.0.895,Hydra:6.0.545,FMLib:17.11.122.1
  definitions=2022-10-14_09,2022-10-14_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- bulkscore=0
- adultscore=0 malwarescore=0 phishscore=0 suspectscore=0 mlxscore=0
- spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
+ phishscore=0
+ malwarescore=0 mlxscore=0 spamscore=0 bulkscore=0 mlxlogscore=999
+ suspectscore=0 classifier=spam adjust=0 reason=mlx scancount=1
  engine=8.12.0-2209130000 definitions=main-2210140086
-X-Proofpoint-GUID: Bzr62Kpz4B-q0Sln5UhLNwx3erzCj72D
-X-Proofpoint-ORIG-GUID: Bzr62Kpz4B-q0Sln5UhLNwx3erzCj72D
+X-Proofpoint-GUID: QzoBEAt9y2veKEtZABeXcV-K03TKD6ma
+X-Proofpoint-ORIG-GUID: QzoBEAt9y2veKEtZABeXcV-K03TKD6ma
 Received-SPF: pass client-ip=205.220.165.32;
  envelope-from=darren.kenny@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
@@ -164,108 +164,40 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 14 Oct 2022 15:41:37 -0000
 
-The recent gnulib updates require an implemention of abort(), but the
-current macro provided by changeset:
+Building the current code with clang and the latest gnulib fails due to
+the use of a variable-length-array (vla) warning, which turns in to an
+error due to the presence of the -Werror during the build.
 
- cd37d3d3916c gnulib: Drop no-abort.patch
+The gnulib team stated that their code should not be built with -Werror.
 
-to config.h.in does not work with the clang compiler since it doesn't
-provide a __builtin_trap implementation, so this element of the
-changeset needs to be reverted, and replaced.
+At present, the only way to do this is for the complete code-base, by
+using the --disable-werror option to configure.
 
-After some discussion with Vladimir 'phcoder' Serbinenko and Daniel
-Kiper it was suggested to bring back in the change from the changeset:
-
- db7337a3d353 "* grub-core/gnulib/regcomp.c (regerror): ..."
-
-Which implements abort() as an inline call to grub_abort(), but since
-that was made static by changeset:
-
- a8f15bceeafe "* grub-core/kern/misc.c (grub_abort): Make static"
-
-it is also necessary to revert the specific part that makes it a static
-function too.
+Rather than doing this, and failing to gain any benefit that it
+provides, instead, if building with clang, this patch makes it possible
+to specifically not error on vlas, while retaining the -Werror
+functionality otherwise.
 
 Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
 ---
- config.h.in                       | 10 ----------
- grub-core/kern/misc.c             |  2 +-
- grub-core/lib/posix_wrap/stdlib.h |  6 ++++++
- include/grub/misc.h               |  5 +----
- 4 files changed, 8 insertions(+), 15 deletions(-)
+ configure.ac | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/config.h.in b/config.h.in
-index 01dcbbfc82f0..4d1e50eba79c 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -137,16 +137,6 @@ typedef __UINT_FAST32_TYPE__ uint_fast32_t;
-     void *								\
-     reallocarray (void *ptr, unsigned int nmemb, unsigned int size);
- #    define _GL_INLINE_HEADER_END   _Pragma ("GCC diagnostic pop")
--
--/*
-- * We don't have an abort() for gnulib to call in regexp.  Because gnulib is
-- * built as a separate object that is then linked with, it doesn't have any
-- * of our headers or functions around to use - so we unfortunately can't
-- * print anything.  Builds of emu include the system's stdlib, which includes
-- * a prototype for abort(), so leave this as a macro that doesn't take
-- * arguments.
-- */
--#    define abort __builtin_trap
- #  endif /* !_GL_INLINE_HEADER_BEGIN */
+diff --git a/configure.ac b/configure.ac
+index 1348b06a985a..93626b7982d4 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1939,6 +1939,10 @@ AC_ARG_ENABLE([werror],
+ if test x"$enable_werror" != xno ; then
+   TARGET_CFLAGS="$TARGET_CFLAGS -Werror"
+   HOST_CFLAGS="$HOST_CFLAGS -Werror"
++  if test "x$grub_cv_cc_target_clang" = xyes; then
++    TARGET_CFLAGS="$TARGET_CFLAGS -Wno-error=vla"
++    HOST_CFLAGS="$HOST_CFLAGS -Wno-error=vla"
++  fi
+ fi
  
- /* gnulib doesn't build cleanly with older compilers. */
-diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-index 6c0221cc336d..dfae4f9d7897 100644
---- a/grub-core/kern/misc.c
-+++ b/grub-core/kern/misc.c
-@@ -1249,7 +1249,7 @@ grub_printf_fmt_check (const char *fmt, const char *fmt_expected)
- 
- 
- /* Abort GRUB. This function does not return.  */
--static void __attribute__ ((noreturn))
-+void __attribute__ ((noreturn))
- grub_abort (void)
- {
-   grub_printf ("\nAborted.");
-diff --git a/grub-core/lib/posix_wrap/stdlib.h b/grub-core/lib/posix_wrap/stdlib.h
-index 148e9d94bde0..f5279756abef 100644
---- a/grub-core/lib/posix_wrap/stdlib.h
-+++ b/grub-core/lib/posix_wrap/stdlib.h
-@@ -58,4 +58,10 @@ abs (int c)
-   return (c >= 0) ? c : -c;
- }
- 
-+static inline void __attribute__ ((noreturn))
-+abort (void)
-+{
-+  grub_abort ();
-+}
-+
- #endif
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index 892ac6a42dda..ddac3aae8bcc 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -385,6 +385,7 @@ char *EXPORT_FUNC(grub_xasprintf) (const char *fmt, ...)
-      __attribute__ ((format (GNU_PRINTF, 1, 2))) WARN_UNUSED_RESULT;
- char *EXPORT_FUNC(grub_xvasprintf) (const char *fmt, va_list args) WARN_UNUSED_RESULT;
- void EXPORT_FUNC(grub_exit) (void) __attribute__ ((noreturn));
-+void EXPORT_FUNC(grub_abort) (void) __attribute__ ((noreturn));
- grub_uint64_t EXPORT_FUNC(grub_divmod64) (grub_uint64_t n,
- 					  grub_uint64_t d,
- 					  grub_uint64_t *r);
-@@ -454,10 +455,6 @@ void EXPORT_FUNC(grub_reboot) (void) __attribute__ ((noreturn));
- void grub_reboot (void) __attribute__ ((noreturn));
- #endif
- 
--#if defined (__clang__) && !defined (GRUB_UTIL)
--void __attribute__ ((noreturn)) EXPORT_FUNC (abort) (void);
--#endif
--
- #ifdef GRUB_MACHINE_PCBIOS
- /* Halt the system, using APM if possible. If NO_APM is true, don't
-  * use APM even if it is available.  */
+ TARGET_CPP="$TARGET_CC -E"
 -- 
 2.31.1
 
