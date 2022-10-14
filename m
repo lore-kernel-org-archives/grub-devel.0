@@ -1,23 +1,23 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ojKkw-0003Cq-MH
-	for mharc-grub-devel@gnu.org; Fri, 14 Oct 2022 09:29:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38288)
+	id 1ojLPp-0008R7-Hr
+	for mharc-grub-devel@gnu.org; Fri, 14 Oct 2022 10:11:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:32776)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ojKkr-0003A5-0E
- for grub-devel@gnu.org; Fri, 14 Oct 2022 09:29:37 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:34310)
+ id 1ojLPn-0008Qy-Tn
+ for grub-devel@gnu.org; Fri, 14 Oct 2022 10:11:55 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:34439)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ojKkp-0006wF-51
- for grub-devel@gnu.org; Fri, 14 Oct 2022 09:29:36 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52396 "EHLO
+ id 1ojLPm-0005Xb-9h
+ for grub-devel@gnu.org; Fri, 14 Oct 2022 10:11:55 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52500 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2161716AbiJNNZO (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 14 Oct 2022 15:25:14 +0200
+ id S2152858AbiJNNxw (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 14 Oct 2022 15:53:52 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 14 Oct 2022 15:25:10 +0200
+Date: Fri, 14 Oct 2022 15:53:46 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Ard Biesheuvel <ardb@kernel.org>
 Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
@@ -28,15 +28,15 @@ Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
  dann frazier <dann.frazier@canonical.com>,
  Julian Andres Klode <julian.klode@canonical.com>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Subject: Re: [PATCH v4 3/6] linux/arm: account for COFF headers appearing at
- unexpected offsets
-Message-ID: <20221014132510.cei2xbnxp467ywpf@tomti.i.net-space.pl>
+Subject: Re: [PATCH v4 4/6] efi/efinet: Don't close connections at fini_hw()
+ time
+Message-ID: <20221014135346.mckp7yacehhku76z@tomti.i.net-space.pl>
 References: <20220908133017.1464494-1-ardb@kernel.org>
- <20220908133017.1464494-4-ardb@kernel.org>
+ <20220908133017.1464494-5-ardb@kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220908133017.1464494-4-ardb@kernel.org>
+In-Reply-To: <20220908133017.1464494-5-ardb@kernel.org>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -57,50 +57,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Oct 2022 13:29:37 -0000
+X-List-Received-Date: Fri, 14 Oct 2022 14:11:56 -0000
 
-On Thu, Sep 08, 2022 at 03:30:14PM +0200, Ard Biesheuvel wrote:
-> The way we load the Linux and PE/COFF image headers depends on a fixed
-> placement of the COFF header at offset 0x40 into the file. This is a
-> reasonable default, given that this is where Linux emits it today.
-> However, in order to comply with the PE/COFF spec, which allows this
-> header to appear anywhere in the file, let's ensure that we read the
-> header from where it actually appears in the file if it is not located
-> at offset 0x40.
+On Thu, Sep 08, 2022 at 03:30:15PM +0200, Ard Biesheuvel wrote:
+> When GRUB runs on top of EFI firmware, it only has access to block and
+> network device abstractions exposed by the firmware, and it is up to the
+> firmware to quiesce the underlying hardware when exiting boot services
+> and handing over to the OS.
+>
+> This is especially important for network devices, to prevent incoming
+> packets from being DMA'd straight into memory after the OS has taken
+> over but before it has managed to reconfigure the network hardware.
+>
+> GRUB handles this by means of the grub_net_fini_hw() preboot hook, which
+> is executed before calling into the booted image. This means that all
+> network devices disappear or become inoperable before the EFI stub
+> executes on EFI targeted builds. This is problematic as it prevents the
+> EFI stub from calling back into GRUB provided protocols such as
+> LoadFile2 for the initrd, which we will provide in a subsequent patch.
+>
+> So add a flag that indicates to the network core that EFI network
+> devices should not be closed when grub_net_fini_hw() is called.
 >
 > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-> ---
->  grub-core/loader/arm64/linux.c | 15 +++++++++++++++
->  1 file changed, 15 insertions(+)
->
-> diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-> index 7c0f17cf933d..56ba8d0a6ea3 100644
-> --- a/grub-core/loader/arm64/linux.c
-> +++ b/grub-core/loader/arm64/linux.c
-> @@ -63,6 +63,21 @@ grub_arch_efi_linux_load_image_header (grub_file_t file,
->    grub_dprintf ("linux", "UEFI stub kernel:\n");
->    grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
->
-> +  /*
-> +   * The PE/COFF spec permits the COFF header to appear anywhere in the file, so
-> +   * we need to double check whether it was where we expected it, and if not, we
-> +   * must load it from the correct offset into the coff_image_header field of
-> +   * struct linux_arch_kernel_header.
-> +   */
-> +  if ((grub_uint8_t *) lh + lh->hdr_offset != (grub_uint8_t *) &lh->coff_image_header)
-> +    {
-> +      grub_file_seek (file, lh->hdr_offset);
+> Reviewed-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
 
-I would check if grub_file_seek() does not return -1.
-
-> +      if (grub_file_read (file, &lh->coff_image_header, sizeof(struct grub_coff_image_header))
-> +         != sizeof(struct grub_coff_image_header))
-
-Missing spaces before "("...
-
-> +       return grub_error(GRUB_ERR_FILE_READ_ERROR, "failed to read COFF image header");
-
-Please add missing spaces before return and after grub_error.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
