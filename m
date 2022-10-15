@@ -1,65 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ojhwr-0008Nm-Qg
-	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2022 10:15:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56922)
+	id 1ojhwv-0008RB-0K
+	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2022 10:15:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56924)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1ojhwp-0008JP-GP
- for grub-devel@gnu.org; Sat, 15 Oct 2022 10:15:31 -0400
-Received: from mail-pg1-x52a.google.com ([2607:f8b0:4864:20::52a]:36569)
+ id 1ojhwt-0008Pu-8v
+ for grub-devel@gnu.org; Sat, 15 Oct 2022 10:15:36 -0400
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634]:38487)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1ojhwo-0002qs-0p
- for grub-devel@gnu.org; Sat, 15 Oct 2022 10:15:31 -0400
-Received: by mail-pg1-x52a.google.com with SMTP id s196so5420617pgs.3
- for <grub-devel@gnu.org>; Sat, 15 Oct 2022 07:15:29 -0700 (PDT)
+ id 1ojhwr-0002uF-PJ
+ for grub-devel@gnu.org; Sat, 15 Oct 2022 10:15:35 -0400
+Received: by mail-pl1-x634.google.com with SMTP id o21so4740173ple.5
+ for <grub-devel@gnu.org>; Sat, 15 Oct 2022 07:15:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=CQZBB2qW5GDmkdg62Pjrgk+9evQIbe5Kk2pmO8vasys=;
- b=eZCoDDuDFg0ZHUV1WS/Blbx8e4i0cYcbZJjEhEWNFb2x9eizLA8TCdkWeKhowr9GhS
- 47jlZ1cZWJ3AGhnA8Z/sG5iseXhF4icANx8tzubMyfgpFN0uQellJVFdOGygxiDGhJWd
- 2wObWxQcruDLvxHmN2CpLgTv5IamlsWxqE50o5AzTxux3L1t6A+0iKzVJeO7Zh532qcG
- CITs/f/U4AVRnrFD/W3BD3mPDrujEWW/vKZ9xS5iEojYiW06htvWZS8BQI0INvQqLlLQ
- BicO2TmfInWw7uz60/Igd8iH4N7VY5NPzBni9uN0y2buLAj1aR3V2lXTjYpXrJDtdSsC
- dPcA==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=GE6At6AR1ZpUFN/RjWg1p7hHiotaZwvEE99sKRlkpis=;
+ b=i+uFmdz9if3OdJV7F4OtYAzxeVKdGE9R1OVmY8LIeYz01swpd6fXIAXJ7osIvD4CAB
+ KhA82bWQxr9wpa/gMSUx/40zsk/FOWgnQZJmfFQgH4cGAkU4OHZYn25TyeApxafV4ljK
+ apRFVWTsLGlYR0jQIaDd7+JJv2y0bOGt8vg/r73eQAX47iHZ7Xn5YOs2I9yWt3boK/rq
+ JF8cEcxnR+eevjb6BSiMpn60uVmxBzSdtdhIVp9erfFiuBGW1m3yCxDhkZ2PKkzovEUu
+ veor9V+ZDp4xqboIaAWZryGJAn8GezJsgerCzVh+x9DWzkAWqVrllQ1/9tFpsxKJtmVs
+ LcCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=CQZBB2qW5GDmkdg62Pjrgk+9evQIbe5Kk2pmO8vasys=;
- b=Mse5JcgQLvfRcNwzdTJL6TEkHJOF/LHlM4L3Qdx0YNJtsbii77g4gvoMLl30v9RyJH
- XQYeAzJDUxPxCL0xEMLotUFmescViF3gRE1bwPGy+dDTfvy9YNpqGdVffY/1Km0qwc28
- e5Whq6dtVcjcV6Hchc3P2rJsPCeweNe0id1b0V6yai+eZ7QOhIZWbHhDYL2AtOaCfuec
- k1QfIkJjKOhhtE+2VmJZNF1GPQregnnjqh0kMRBzBgSgTSw/4uhHicCgJuWJYcvR0ayp
- nnFefvNge4pBCG8e+bIifkVM11m2AdQ+bmlznL6t7tXnzdrNUfKMKZX87vr01FGjZHZm
- FW+w==
-X-Gm-Message-State: ACrzQf1S7aLkk3/Rw2yQ6M4W9vGnsGDbXzs/vRyzSGmt/LofnASmVlir
- W2NL1VxT+veXtTUnWLG2Y1mk4lG5jodHHA==
-X-Google-Smtp-Source: AMsMyM4VO/N/DFp+TJ3/al/jA2Vrc9M6c9jzKh3M80dVgD0MtJbxTvw5EAA+aVDNaD1iFTQk+4GmHg==
-X-Received: by 2002:a63:5762:0:b0:43c:c1b5:3e75 with SMTP id
- h34-20020a635762000000b0043cc1b53e75mr2727675pgm.380.1665843328441; 
- Sat, 15 Oct 2022 07:15:28 -0700 (PDT)
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=GE6At6AR1ZpUFN/RjWg1p7hHiotaZwvEE99sKRlkpis=;
+ b=w4oYb1Q9A9Dxu7p/O9i+87VbzveYGRtMBnz2mL5BKgclkMA2oBFDbYuEmdGD/1zKal
+ ljX8K44cpteUbjXc0EhKb+5KtcJNS9d/+oG2Or8vCL9gu2O0XqREktyWLkwEXKbyoWHi
+ XAxBEzGO54ic5qb2kk+eddUnkckj+1dgINc0pmV0uMa0lcyNG0tHeRPyP8YhXyO3Ws2Z
+ AOe7cF6/sKtVvI8SFqe4Z4xLKSM/pFDQKpIY8/06zAUgYl+vOXvgPZoM5z+aQSSVOjNI
+ oBEstf+hui4xEQY04K2BrRvHHzoAXI+gtljK4qYvrg9zZIo8bkcQocm3ozKMT8FyyzNt
+ 7xKw==
+X-Gm-Message-State: ACrzQf1UEsKbcqONJlhczf2aEJnPV6AnSI/rmcrC+6twBcM/ihrqUgPT
+ GG1Zv6AhEyi+x5Lgw8cDQurHepN1j9zIsw==
+X-Google-Smtp-Source: AMsMyM7lSxUj3q/kGPwoC8ZWolxsk62U1PuISITCdZnSmK9SOk4owHdevRCYbk0RqVs0R5E/+/3zCw==
+X-Received: by 2002:a17:902:8205:b0:185:33e:2a0e with SMTP id
+ x5-20020a170902820500b00185033e2a0emr3022135pln.92.1665843332339; 
+ Sat, 15 Oct 2022 07:15:32 -0700 (PDT)
 Received: from localhost.localdomain
  (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- i15-20020a62870f000000b00562adeac326sm3580890pfe.102.2022.10.15.07.15.25
+ i15-20020a62870f000000b00562adeac326sm3580890pfe.102.2022.10.15.07.15.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 15 Oct 2022 07:15:28 -0700 (PDT)
+ Sat, 15 Oct 2022 07:15:32 -0700 (PDT)
 From: Zhang Boyang <zhangboyang.id@gmail.com>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl, ps@pks.im, jim945@mail.ru, glin@suse.com,
  dja@axtens.net, droidbittin@gmail.com, heinrich.schuchardt@canonical.com,
- langner.marcel@myiq.de, marcan@marcan.st
-Subject: [PATCH v4 0/2] mm: Better handling of adding new regions
-Date: Sat, 15 Oct 2022 22:15:10 +0800
-Message-Id: <20221015141512.72193-1-zhangboyang.id@gmail.com>
+ langner.marcel@myiq.de, marcan@marcan.st,
+ Zhang Boyang <zhangboyang.id@gmail.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v4 1/2] mm: Try invalidate disk caches last when out of memory
+Date: Sat, 15 Oct 2022 22:15:11 +0800
+Message-Id: <20221015141512.72193-2-zhangboyang.id@gmail.com>
 X-Mailer: git-send-email 2.30.2
+In-Reply-To: <20221015141512.72193-1-zhangboyang.id@gmail.com>
+References: <20221015141512.72193-1-zhangboyang.id@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52a;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pg1-x52a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pl1-x634.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -79,46 +84,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Oct 2022 14:15:31 -0000
+X-List-Received-Date: Sat, 15 Oct 2022 14:15:36 -0000
 
-Hi,
+Previously, every heap grow will cause all disk caches invalidated,
+which decreases performance severely. This patch moves disk cache
+invalidation code to the last of memory squeezing measures, so disk
+caches are released only when no other ways to get free memory.
 
-Changes in V3 -> V4:
+Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Reviewed-by: Patrick Steinhardt <ps@pks.im>
+---
+ grub-core/kern/mm.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-* [PATCH v4 1/2] mm: Try invalidate disk caches last when out of memory
-  Added "Reviewed-by" tags.
-
-* [PATCH v4 2/2] mm: Better handling of adding new regions
-  Made this patch standalone.
-  Moved (and renamed back) new constants to "mm_private.h" from "mm.h".
-  Documented more details in comments.
-
-* The allocation type patch will be posted later.
-
-Best Regards,
-Zhang Boyang
-
-----
-
-Changes in V2 -> V3:
-
-1. Splited into two patches. One deal with the disk cache problem. The
-other is focused on improvement.
-2. Add types to regions. So small and large allocations are effectively
-seperated into different heaps. This facility can also seperate module
-segments and plain data chunks.
-3. Region management costs are now denoted by GRUB_MM_MAX_COST,
-seperated from GRUB_MM_GROW_SMALL ( =GRUB_MM_HEAP_GROW in previous
-patch).
-
-Some notes for the size of heap growth:
-
-In order to guarantee the success of allocation when heap exhausted, the
-new region size should be at least (size + align + GRUB_MM_MAX_COST).
-For small chunks, it's adjusted to (GRUB_MM_GROW_SMALL +
-GRUB_MM_MAX_COST) to improve performance.
-
-
-
+diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+index 75f6eacbe..ae2279133 100644
+--- a/grub-core/kern/mm.c
++++ b/grub-core/kern/mm.c
+@@ -443,12 +443,6 @@ grub_memalign (grub_size_t align, grub_size_t size)
+   switch (count)
+     {
+     case 0:
+-      /* Invalidate disk caches.  */
+-      grub_disk_cache_invalidate_all ();
+-      count++;
+-      goto again;
+-
+-    case 1:
+       /* Request additional pages, contiguous */
+       count++;
+ 
+@@ -458,7 +452,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+ 
+       /* fallthrough  */
+ 
+-    case 2:
++    case 1:
+       /* Request additional pages, anything at all */
+       count++;
+ 
+@@ -474,6 +468,12 @@ grub_memalign (grub_size_t align, grub_size_t size)
+ 
+       /* fallthrough */
+ 
++    case 2:
++      /* Invalidate disk caches.  */
++      grub_disk_cache_invalidate_all ();
++      count++;
++      goto again;
++
+     default:
+       break;
+     }
+-- 
+2.30.2
 
 
