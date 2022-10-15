@@ -1,49 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ojec1-0006df-0K
-	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2022 06:41:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50558)
+	id 1ojhwr-0008Nm-Qg
+	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2022 10:15:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56922)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1ojeby-0006c9-Be
- for grub-devel@gnu.org; Sat, 15 Oct 2022 06:41:46 -0400
-Received: from szxga08-in.huawei.com ([45.249.212.255]:3879)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1ojebv-0001Lw-TL
- for grub-devel@gnu.org; Sat, 15 Oct 2022 06:41:46 -0400
-Received: from dggemv711-chm.china.huawei.com (unknown [172.30.72.53])
- by szxga08-in.huawei.com (SkyGuard) with ESMTP id 4MqKSF0h2hz1P7CS;
- Sat, 15 Oct 2022 18:36:45 +0800 (CST)
-Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
- dggemv711-chm.china.huawei.com (10.1.198.66) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.31; Sat, 15 Oct 2022 18:41:23 +0800
-Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
- (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Sat, 15 Oct
- 2022 18:41:22 +0800
-From: t.feng <fengtao40@huawei.com>
-To: <grub-devel@gnu.org>
-CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
- <zhaowei23@huawei.com>
-Subject: [PATCH] multiboot: fix memory leak
-Date: Sat, 15 Oct 2022 18:41:12 +0800
-Message-ID: <20221015104112.2274927-1-fengtao40@huawei.com>
-X-Mailer: git-send-email 2.27.0
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1ojhwp-0008JP-GP
+ for grub-devel@gnu.org; Sat, 15 Oct 2022 10:15:31 -0400
+Received: from mail-pg1-x52a.google.com ([2607:f8b0:4864:20::52a]:36569)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1ojhwo-0002qs-0p
+ for grub-devel@gnu.org; Sat, 15 Oct 2022 10:15:31 -0400
+Received: by mail-pg1-x52a.google.com with SMTP id s196so5420617pgs.3
+ for <grub-devel@gnu.org>; Sat, 15 Oct 2022 07:15:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=CQZBB2qW5GDmkdg62Pjrgk+9evQIbe5Kk2pmO8vasys=;
+ b=eZCoDDuDFg0ZHUV1WS/Blbx8e4i0cYcbZJjEhEWNFb2x9eizLA8TCdkWeKhowr9GhS
+ 47jlZ1cZWJ3AGhnA8Z/sG5iseXhF4icANx8tzubMyfgpFN0uQellJVFdOGygxiDGhJWd
+ 2wObWxQcruDLvxHmN2CpLgTv5IamlsWxqE50o5AzTxux3L1t6A+0iKzVJeO7Zh532qcG
+ CITs/f/U4AVRnrFD/W3BD3mPDrujEWW/vKZ9xS5iEojYiW06htvWZS8BQI0INvQqLlLQ
+ BicO2TmfInWw7uz60/Igd8iH4N7VY5NPzBni9uN0y2buLAj1aR3V2lXTjYpXrJDtdSsC
+ dPcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=CQZBB2qW5GDmkdg62Pjrgk+9evQIbe5Kk2pmO8vasys=;
+ b=Mse5JcgQLvfRcNwzdTJL6TEkHJOF/LHlM4L3Qdx0YNJtsbii77g4gvoMLl30v9RyJH
+ XQYeAzJDUxPxCL0xEMLotUFmescViF3gRE1bwPGy+dDTfvy9YNpqGdVffY/1Km0qwc28
+ e5Whq6dtVcjcV6Hchc3P2rJsPCeweNe0id1b0V6yai+eZ7QOhIZWbHhDYL2AtOaCfuec
+ k1QfIkJjKOhhtE+2VmJZNF1GPQregnnjqh0kMRBzBgSgTSw/4uhHicCgJuWJYcvR0ayp
+ nnFefvNge4pBCG8e+bIifkVM11m2AdQ+bmlznL6t7tXnzdrNUfKMKZX87vr01FGjZHZm
+ FW+w==
+X-Gm-Message-State: ACrzQf1S7aLkk3/Rw2yQ6M4W9vGnsGDbXzs/vRyzSGmt/LofnASmVlir
+ W2NL1VxT+veXtTUnWLG2Y1mk4lG5jodHHA==
+X-Google-Smtp-Source: AMsMyM4VO/N/DFp+TJ3/al/jA2Vrc9M6c9jzKh3M80dVgD0MtJbxTvw5EAA+aVDNaD1iFTQk+4GmHg==
+X-Received: by 2002:a63:5762:0:b0:43c:c1b5:3e75 with SMTP id
+ h34-20020a635762000000b0043cc1b53e75mr2727675pgm.380.1665843328441; 
+ Sat, 15 Oct 2022 07:15:28 -0700 (PDT)
+Received: from localhost.localdomain
+ (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
+ by smtp.gmail.com with ESMTPSA id
+ i15-20020a62870f000000b00562adeac326sm3580890pfe.102.2022.10.15.07.15.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 15 Oct 2022 07:15:28 -0700 (PDT)
+From: Zhang Boyang <zhangboyang.id@gmail.com>
+To: grub-devel@gnu.org
+Cc: dkiper@net-space.pl, ps@pks.im, jim945@mail.ru, glin@suse.com,
+ dja@axtens.net, droidbittin@gmail.com, heinrich.schuchardt@canonical.com,
+ langner.marcel@myiq.de, marcan@marcan.st
+Subject: [PATCH v4 0/2] mm: Better handling of adding new regions
+Date: Sat, 15 Oct 2022 22:15:10 +0800
+Message-Id: <20221015141512.72193-1-zhangboyang.id@gmail.com>
+X-Mailer: git-send-email 2.30.2
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-Originating-IP: [10.44.134.232]
-X-ClientProxiedBy: dggems701-chm.china.huawei.com (10.3.19.178) To
- kwepemm600019.china.huawei.com (7.193.23.64)
-X-CFilter-Loop: Reflected
-Received-SPF: pass client-ip=45.249.212.255; envelope-from=fengtao40@huawei.com;
- helo=szxga08-in.huawei.com
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52a;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pg1-x52a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -56,82 +79,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Oct 2022 10:41:46 -0000
+X-List-Received-Date: Sat, 15 Oct 2022 14:15:31 -0000
 
-follow up the commit:
-eb33e61b31902a5493468895aaf83fa0b4f5f59d
+Hi,
 
-it seems that old commit can not fix memory leak completely.
+Changes in V3 -> V4:
 
----
- grub-core/loader/multiboot_elfxx.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+* [PATCH v4 1/2] mm: Try invalidate disk caches last when out of memory
+  Added "Reviewed-by" tags.
 
-diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-index b76451f73..056992d80 100644
---- a/grub-core/loader/multiboot_elfxx.c
-+++ b/grub-core/loader/multiboot_elfxx.c
-@@ -246,10 +246,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 	return grub_errno;
- 
-       if (grub_file_seek (mld->file, ehdr->e_shoff) == (grub_off_t) -1)
--	{
--	  grub_free (shdr);
--	  return grub_errno;
--	}
-+	goto fail;
- 
-       if (grub_file_read (mld->file, shdr, shnum * ehdr->e_shentsize)
-               != (grub_ssize_t) shnum * ehdr->e_shentsize)
-@@ -257,7 +254,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 	  if (!grub_errno)
- 	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
- 			mld->filename);
--	  return grub_errno;
-+	  goto fail;
- 	}
- 
-       for (shdrptr = shdr, i = 0; i < shnum;
-@@ -286,14 +283,15 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 						  mld->avoid_efi_boot_services);
- 	  if (err != GRUB_ERR_NONE)
- 	    {
-+	      grub_errno = err;
- 	      grub_dprintf ("multiboot_loader", "Error loading shdr %d\n", i);
--	      return err;
-+	      goto fail;
- 	    }
- 	  src = get_virtual_current_address (ch);
- 	  target = get_physical_target_address (ch);
- 
- 	  if (grub_file_seek (mld->file, sh->sh_offset) == (grub_off_t) -1)
--	    return grub_errno;
-+	    goto fail;
- 
-           if (grub_file_read (mld->file, src, sh->sh_size)
-               != (grub_ssize_t) sh->sh_size)
-@@ -301,16 +299,19 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 	      if (!grub_errno)
- 		grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
- 			    mld->filename);
--	      return grub_errno;
-+	      goto fail;
- 	    }
- 	  sh->sh_addr = target;
- 	}
-       GRUB_MULTIBOOT (add_elfsyms) (shnum, ehdr->e_shentsize,
- 				    shstrndx, shdr);
-+      return GRUB_ERR_NONE;
-     }
- 
- #undef phdr
- 
-+fail:
-+  grub_free (shdr);
-   return grub_errno;
- }
- 
--- 
-2.27.0
+* [PATCH v4 2/2] mm: Better handling of adding new regions
+  Made this patch standalone.
+  Moved (and renamed back) new constants to "mm_private.h" from "mm.h".
+  Documented more details in comments.
+
+* The allocation type patch will be posted later.
+
+Best Regards,
+Zhang Boyang
+
+----
+
+Changes in V2 -> V3:
+
+1. Splited into two patches. One deal with the disk cache problem. The
+other is focused on improvement.
+2. Add types to regions. So small and large allocations are effectively
+seperated into different heaps. This facility can also seperate module
+segments and plain data chunks.
+3. Region management costs are now denoted by GRUB_MM_MAX_COST,
+seperated from GRUB_MM_GROW_SMALL ( =GRUB_MM_HEAP_GROW in previous
+patch).
+
+Some notes for the size of heap growth:
+
+In order to guarantee the success of allocation when heap exhausted, the
+new region size should be at least (size + align + GRUB_MM_MAX_COST).
+For small chunks, it's adjusted to (GRUB_MM_GROW_SMALL +
+GRUB_MM_MAX_COST) to improve performance.
+
+
+
 
 
