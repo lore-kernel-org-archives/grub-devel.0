@@ -1,82 +1,115 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ok9A1-0007D7-IP
-	for mharc-grub-devel@gnu.org; Sun, 16 Oct 2022 15:18:57 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57366)
+	id 1okIc5-0008Rr-3M
+	for mharc-grub-devel@gnu.org; Mon, 17 Oct 2022 01:24:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49560)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1ok9A0-0007Ce-2Z
- for grub-devel@gnu.org; Sun, 16 Oct 2022 15:18:56 -0400
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b]:55226)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1ok99x-0000yo-HA
- for grub-devel@gnu.org; Sun, 16 Oct 2022 15:18:55 -0400
-Received: by mail-wm1-x32b.google.com with SMTP id iv17so7237039wmb.4
- for <grub-devel@gnu.org>; Sun, 16 Oct 2022 12:18:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
- :subject:date:message-id:reply-to;
- bh=XKkBBNoxGnm55AqUC2p8Gmjpmekdofzkxv8q6oo6AF0=;
- b=CGc8zyrqGJ11EJoyA62sYEP2tJaMlEqfm6mFSnAthzu8/XEWx3ihJSON78u6JUEyo9
- 0ct5r7jm4h7t7pcBY+zNvtAxOch38hKE5RBJLotmYL3CveyaStvfXCEyohe2hDQ0Uo1Y
- 73mQoP6rkxC/RNqY7WhBmecRDac7ydtdJHvuiZ69mnJ4JnkRurrfczVxav/ldVvD27HK
- HXdRAg4eLi3Sc9DdjhhVAb45RfP+2Q1QDUfoD+7XK3CnRC90r5hDAmHFX4anOIU4fQtQ
- 9tfJneujopX2AhqG5VbxU7Rnp2ffu+VIgKNpJZJycodkf9L/jGKWKLtxSiHs5J7CJszU
- qMQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=XKkBBNoxGnm55AqUC2p8Gmjpmekdofzkxv8q6oo6AF0=;
- b=IJSOhEvt/tJiSRKHzSPbkOJOAX9+Ilt/pGc1yWt+/VTPSdkfW9Qz5BoL5ZmUhrpgC8
- 5KaLjh/JKONFogQgv7PYWUI61OPZdOlYoWOXlCWcQkDQ6rf1s361urxBydls7+fNIlZ9
- iWNBCM/r2Z35hPs5yhkCVzi3AAM5z97WKZFoJ5NkwbKKxgu0MeAHwXO9B0FtyXy0LFC/
- 4+YTX1VgS6z+7Y+6VsNseIriHY492B/5svtJcFtXZgnVzQ87XRoIUwrithcBJmNdeuR4
- QKee8RnMasjketv8CR5aa3sNSqtq+17ysxhKAEQ4aODAS/6nUT9A0TAL5sEvjLKVlrx4
- 1VEQ==
-X-Gm-Message-State: ACrzQf368lip20r6R1INCz2KqAQYr78iyehBt3jmGaXSnEXaVJJdn9Vl
- du1ABq45CxrGksP51hnV5OxAreelnIbYog==
-X-Google-Smtp-Source: AMsMyM5kNrTIhJ2EaGFfU4tvkax6uPE+SrVlFSkYDUQZVgc6aqivF2LzcSvXtld3twI2NfXRUKyWVQ==
-X-Received: by 2002:a05:600c:4611:b0:3c5:e3a3:942a with SMTP id
- m17-20020a05600c461100b003c5e3a3942amr17259366wmo.82.1665947931076; 
- Sun, 16 Oct 2022 12:18:51 -0700 (PDT)
-Received: from dj3ntoo (171.sub-72-110-15.myvzw.com. [72.110.15.171])
- by smtp.gmail.com with ESMTPSA id
- d1-20020adff2c1000000b0022ac1be009esm6928600wrp.16.2022.10.16.12.18.48
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 16 Oct 2022 12:18:50 -0700 (PDT)
-Date: Sun, 16 Oct 2022 14:18:44 -0500
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1okIbw-0008P0-Q0
+ for grub-devel@gnu.org; Mon, 17 Oct 2022 01:24:26 -0400
+Received: from mail-db8eur05on20605.outbound.protection.outlook.com
+ ([2a01:111:f400:7e1a::605]:54336
+ helo=EUR05-DB8-obe.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1okIbu-0006j8-N7
+ for grub-devel@gnu.org; Mon, 17 Oct 2022 01:24:24 -0400
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=VeHFs5KLwbrduCjV8hGjAk1SWvk6XKPdXLibbqusv0rc+GKojDavCqfD3B8WfvfJ6y5pW6xxe4b9nJgp4uk56Z0cfeaUZ1sO281nQ2IEXZAp3fZsm2z+WurbT3dSeWpZ05dqDvo80HhJx5Xbiij/nBFDsg3wUQMqMqBhh6hmkwGTxNxlovS3Ttlk+Awx0uOx0PgLizbK9WPp8jQWkpgU15A/DUzlwoQxkO1QId2Oi9MT/l9yQDlZDEn9OaGFFemRuSkVBrqtlHpIZ0IVtF/P/WIsymybEd0oThe4OL7ncU6I0EOfUc09pwp+TCyYfwcoPRLf5sknEcN5jSSIpgmYqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uo5zFJwJ2haSrxprHB9hWfxnZjLfA0FHFpGWWCqQcRs=;
+ b=A9Y1FbVUlL2QYZeuKHZdBk7ZPaO2jtU5NOONKd7YJVzP8vN65RM8MqJ6+L49mSX+4Z8PSBEAAu8gIVsHzAPzooZ6MG5twwW+ZzQvNIcpygTbTdj5m5eq6pMXejrdYnXZVq/RVfnS9kchRJL7V/XICxZkxX3qz7zWycI2ft8D4NhejuTkJTzSEu6iWWarFZW0Vgzjuw0E8JorxEIiGf8u3xZL5LGiYzoMt86jyhvSsF84ZGATvQ4NtkvSb6UttAKzV3jjWu5goSiMebuyOpgjNcMtsxZRJdqjDYwqIaIYi5LDoZDCXrghDRLSz4f0Tj3myBVZdMdjCdxw0TSpJ2d6ug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uo5zFJwJ2haSrxprHB9hWfxnZjLfA0FHFpGWWCqQcRs=;
+ b=k8d+3INV+SaMa2mrIiagFD6Sy7R5xOGUXhWMQ0PqewEzF9Q8wvbAhRaybOg4pmAwAMu52YjMxOVh8+Oka6xvoopYZ7644awtS5LdbkoOzzIWyGeX1SUJSH0bq5EGiUHCW/jlZb5h4eDOWb5289nmE7f6DDaz4aVo6YIlgwqFk5dBXK/5Mg09RbtN9Wvom//nYLEtve78ZZknhFFvVklhnkFAjSh9RdIha8hY4f/wyTcs+hGxQsYFPOkCL/9+78diJ9EcjVmLwbXTUiHA5cHRP2fRgP38qItAH2iyqImCCausdcaEUE33kQ7Htn/b/2sPtxJ7kK2GgpXxDCeRIgZwyw==
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=suse.com;
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
+ by AS8PR04MB8165.eurprd04.prod.outlook.com (2603:10a6:20b:3fd::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5723.26; Mon, 17 Oct
+ 2022 05:19:17 +0000
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::a241:d3e4:c22b:a236]) by DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::a241:d3e4:c22b:a236%7]) with mapi id 15.20.5723.029; Mon, 17 Oct 2022
+ 05:19:17 +0000
+Date: Mon, 17 Oct 2022 13:19:08 +0800
+From: Michael Chang <mchang@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Raymund Will <rw@suse.com>, dkiper@net-space.pl, rw@suse.de,
- John Jolly <jjolly@suse.com>,
- Javier Martinez Canillas <javierm@redhat.com>,
- Robbie Harwood <rharwood@redhat.com>, base-system@gentoo.org
-Subject: Re: [PATCH v4 1/1] Add support for grub-emu to kexec Linux menu
- entries
-Message-ID: <Y0xZFOUJIkqVWb2h@dj3ntoo>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Raymund Will <rw@suse.com>, dkiper@net-space.pl, rw@suse.de,
- John Jolly <jjolly@suse.com>,
- Javier Martinez Canillas <javierm@redhat.com>,
- Robbie Harwood <rharwood@redhat.com>, base-system@gentoo.org
-References: <20221004191648.77723-1-rharwood@redhat.com>
- <20221004191648.77723-2-rharwood@redhat.com>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="vMOytMh8hy6sRmVH"
+Subject: Re: [PATCH v2] tpm: Disable tpm verifier if tpm is not present
+Message-ID: <20221017051908.GA21185@mazu>
+References: <20221007053710.18345-1-mchang@suse.com>
+ <20221014094001.dqoncqektby34etb@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20221004191648.77723-2-rharwood@redhat.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-wm1-x32b.google.com
+In-Reply-To: <20221014094001.dqoncqektby34etb@tomti.i.net-space.pl>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-ClientProxiedBy: TYCPR01CA0136.jpnprd01.prod.outlook.com
+ (2603:1096:400:2b7::6) To DU2PR04MB9081.eurprd04.prod.outlook.com
+ (2603:10a6:10:2f0::13)
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DU2PR04MB9081:EE_|AS8PR04MB8165:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7564a18c-28fa-4c49-35bc-08daafff234f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: womT37SsF5i6IMMW0+SSHVGDaoOw976RVdSNbJ1akJ2zvP620drvPh2JJZUylx+rVDj/5dApL1T/Pn6JaVuKRV6n13ypgMEY3emZ84ZqEqpSEq0F8K795FtfWqJ8/dDYapf8EQ76ZdybAC4DO2hJ6X6RyJjlLtJWXb08ojUm/oTbTicMVlMkKyLCFvxBO7yr3ovrrYSRubm3syboST6ZJLprEPEwFeCiGnOcwEZGgseQ5MiGqtxe9p3dy9xTnnvNTLfPDY1PbjgnHgA9kyv9V01rNBEm8jCC7Lndb+ft88cV2jdM8VGOMSx7P7mYCV4s6UNY1/QvcUatvH0s40vhkWwU2rCYdM7Lc2lkAGviJuLPWkuP6QB6EWs9aXSti+w+Eh4Yr9GOYwtqWhO5Su6aiss5KepsxOQMXHyDMAX9Ta3YBU2LG1mzDrvMHV8rwZooSmItLM+X/wsZZmmqH6v+9mmMe/aRpRU1dBGrsGcAgWRPWFx8LtmeHyp0p2ZPtjVYjzT61Yg2zmMrDLrSXMEQxSaPtuRMIuFuUEbiAjYlWrWgxeK6awtGx155vJeB4ZKn0cqLj0Qf8sD7uyglPs/4PE4a4+xf2anyVLuyobTqPss7Yzb1amve9YVeE8dDFqZsoLBv2vm+5DINipQvTix9+25Y7fZoftmDRK6yZRQ+x3rivLxIt/ooT2G7a1UxekXMNKMt67Ir5bN70wDsJRvUCiPDfJ/MF+7Uc4uR4K2YCww=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230022)(7916004)(136003)(396003)(39860400002)(366004)(346002)(376002)(451199015)(33716001)(33656002)(86362001)(38100700002)(6666004)(83380400001)(66946007)(66476007)(316002)(6916009)(66899015)(8676002)(5660300002)(966005)(6486002)(1076003)(186003)(2906002)(8936002)(6506007)(478600001)(9686003)(66556008)(6512007)(41300700001);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?v5+0LXEekaMAyR4/6TuLPGg6h6Abb1uP2lN1Vpk+tvWrSW4g/D7dyl4NlOJj?=
+ =?us-ascii?Q?mh94Npduno52H+njbFnZRIFv2nJwidiA7TDwIUtnLj8rKii29dvnLjh48YQ4?=
+ =?us-ascii?Q?Kbk/0JCaPpbMz9k0SfUCkCqxOPUHBu1pK5e8iFjg1sYIHyuB1skGuYn/KPlO?=
+ =?us-ascii?Q?yT5/q4TGDH/7Pq2YVXG8kwIv+RYscTrXGE9CL45HMQh5oRcUxa9BfDYPHv8j?=
+ =?us-ascii?Q?gbbiF96d7HHFSJ1beBR3XBKJN8TWUHiQ4qi9qRB2COVRkZtijhW65xazOBbm?=
+ =?us-ascii?Q?+nv1zfSpJTo7FyQG14ZjhQsPa5Rlhh6gB0pTae596tJfMKqplB17UJG1Ng6q?=
+ =?us-ascii?Q?dKyspTVnNCkBsKR0e6SuqewwBZXWQ70nAmUCBwcIBJUCnRDyXybtUaiofrGI?=
+ =?us-ascii?Q?6T+RDP7V5TwR0j9m99DdOUcpdOm5fnu9spiq9Yvv6jMDKz7hxjF8JWFmRwsJ?=
+ =?us-ascii?Q?XtFae46lkwGKBgQy2qY4KS3/eqDFJBi1BeeayXX48Jyz5VmZFWThwHY1b6vx?=
+ =?us-ascii?Q?dX7U2i7LHPNMRZaCBXqaGSFk8IkPRMP0EhN8LM7ceLmLSPIICLY1HG1Go0h4?=
+ =?us-ascii?Q?iu3wMEQvlUkvIyjGWjCAcMjDU9EShmFoQzs510vZex6ll5TKoHyFQJSnQfr+?=
+ =?us-ascii?Q?Cx8JtLr3cXcUvwJE7FPULEahZLKLAVqTBx9Dx6omfvstG7XmvMgZUgyjfQLB?=
+ =?us-ascii?Q?/59Vh0t3lq1nd7EwpnjG1/YROomgeuv0vrPfcBMoN/mo8SZI4TCXGm8JqVWZ?=
+ =?us-ascii?Q?/u+MlGC2zODCgmqVfecMVxkZp4u4O9dIA+oXWYRb/lgaFr9bcQr5YzGprPhL?=
+ =?us-ascii?Q?skl1zu6696SO/iUKwV7F5ubW0WpcO9Q7rvdz0CYk9xY6dFBKP88o2x8DmLR5?=
+ =?us-ascii?Q?YrukAKsHZRSB9f1DctYvYcI2iRuW1MAkyttqq0zimuHyGr+RolIQv7vOvrr1?=
+ =?us-ascii?Q?mQBy/kfv9JQeyF74h1DCSJBmQ8DQbvFTD4d7xbNitHWeWLsKCf35IRwlxt6Y?=
+ =?us-ascii?Q?RpRxoTn0ek7oPNK4tXP/uPDpmmUf+Q9cX3WPvdoMgomDwPwpjWyigk43tZ+J?=
+ =?us-ascii?Q?4sVpUcFNh5mJUlphf6drJjIT+kBNhbhitPfQZdH6X97VgiJ1W2cERpKCl8zi?=
+ =?us-ascii?Q?/+bpN7LZVuKaH+b1vGIZNU2WooeQKQZFo3Wvu8k+Dg7WmvyA7y5nZ7wRczmU?=
+ =?us-ascii?Q?z0FL3nMFdxuPL56xsqfTHj9qMlIb5xnejvJJSXxPYDbvwL9qpT4xkhSGqhsw?=
+ =?us-ascii?Q?KoIKZq6wVEHz1u9HKjcubzrk/7dDtgR/QZvpiha2KtQ9onXwAjAK8ALsN8Vz?=
+ =?us-ascii?Q?0hxZHgAVGUZdjOP3YPMJ6Bn1nPP7RiMjGVKd8CJSzcYU1w7I9BRUrcW5mW7B?=
+ =?us-ascii?Q?zZNU6xXXox50wxLAsiM5wlFHGUE7kEVC62FoGqbQI7wOviAjG8G9cEfWPzZ3?=
+ =?us-ascii?Q?2ZXdmz80iXTV+gYzyw4itJr/5heNYr4bXSFQLKdxkCj0ZGfhgB1Giyvx0hvw?=
+ =?us-ascii?Q?qmaNSSwCKOgmsdSs0NMYqhUfZsdxVSRXug0pEltHQYQsLDlC7JtNbGwDqS4j?=
+ =?us-ascii?Q?J6giVggAZS/xj8sMM2aC6EePT19OlBpCCVljGngnHEdweEneChWyoEQEbDfo?=
+ =?us-ascii?Q?PybYxhw1SOhMpgIYZYY20niSi+/Cl6l01epWoOMHNK0L?=
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7564a18c-28fa-4c49-35bc-08daafff234f
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Oct 2022 05:19:17.1823 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: T7fcLQY4QABh4ciQdLmXJ6pXEsaR6vtYQvB8A0yNc/p9Cpw9YT7zfp8zm5Bherba
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8165
+Received-SPF: pass client-ip=2a01:111:f400:7e1a::605;
+ envelope-from=MChang@suse.com;
+ helo=EUR05-DB8-obe.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -90,448 +123,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Oct 2022 19:18:56 -0000
+X-List-Received-Date: Mon, 17 Oct 2022 05:24:30 -0000
 
+On Fri, Oct 14, 2022 at 11:40:01AM +0200, Daniel Kiper wrote:
+> On Fri, Oct 07, 2022 at 01:37:10PM +0800, Michael Chang via Grub-devel wrote:
+> > This helps to prevent out of memory error when reading large files via disabling
+> > tpm device as verifier has to read all content into memory in one chunk to
+> > measure the hash and extend to tpm.
+> 
+> How does this patch help when the TPM is present in the system?
 
---vMOytMh8hy6sRmVH
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+If the firmware menu offers option to disable TPM device, then this
+patch can be useful to get around 'out of memory error' through
+disabling TPM device from firmware in order to make tpm verifier won't
+be in the way of reading huge files.
 
-On Tue, Oct 04, 2022 at 15:16:48 -0400, Robbie Harwood wrote:
-> From: Raymund Will <rw@suse.com>
->=20
-> The GRUB emulator is used as a debugging utility but it could also be
-> used as a user-space bootloader if there is support to boot an operating
-> system.
->=20
-> The Linux kernel is already able to (re)boot another kernel via the
-> kexec boot mechanism.  So the grub-emu tool could rely on this feature
-> and have linux and initrd commands that are used to pass a kernel,
-> initramfs image and command line parameters to kexec for booting a
-> selected menu entry.
->=20
-> By default the systemctl kexec option is used so systemd can shutdown
-> all of the running services before doing a reboot using kexec.  But if
-> this is not present, it can fall back to executing the kexec user-space
-> tool directly.  The ability to force a kexec-reboot when systemctl kexec
-> fails must only be used in controlled environments to avoid possible
-> filesystem corruption and data loss.
->=20
+This is essentially a compromised solution as long as tpm module can be
+a built-in module in signed image and at the same time user may come
+across the need to open huge files, for eg, loopback mount in grub for
+the rescue image. In this case they could be opted in to disable tpm
+device from firmware to proceed if they run into out of memory or other
+(slow) reading issues.
 
-Can the existence of systemd/systemctl be checked at configure-time? I
-run OpenRC where systemctl is unavailable, so it looks like it would
-always hit the error case unless I pass the arg twice. It could also
-cause confusion to users if they notice it fails to call systemctl when
-on non-systemd systems.
+Thanks,
+Michael
 
-The simplest/safest solution would be to just disable this if the
-configure check fails until `systemctl kexec`-equivalent code paths are
-added.
-
-I've CC-ed the Gentoo Base System project [1] in case some of them can
-provide additional input, such as how to get the safe path working with
-other init systems.
-
-- Oskari
-
-[1] https://wiki.gentoo.org/wiki/Project:Base
-
-> Signed-off-by: Raymund Will <rw@suse.com>
-> Signed-off-by: John Jolly <jjolly@suse.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-> ---
->  grub-core/Makefile.am        |   1 +
->  grub-core/Makefile.core.def  |   2 +-
->  grub-core/kern/emu/main.c    |   4 +
->  grub-core/kern/emu/misc.c    |  18 +++-
->  grub-core/loader/emu/linux.c | 181 +++++++++++++++++++++++++++++++++++
->  include/grub/emu/exec.h      |   4 +-
->  include/grub/emu/hostfile.h  |   3 +-
->  include/grub/emu/misc.h      |   3 +
->  8 files changed, 212 insertions(+), 4 deletions(-)
->  create mode 100644 grub-core/loader/emu/linux.c
->=20
-> diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-> index ee88e44e97..80e7a83edf 100644
-> --- a/grub-core/Makefile.am
-> +++ b/grub-core/Makefile.am
-> @@ -307,6 +307,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/e=
-mu/net.h
->  KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/emu/hostdisk.h
->  KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/emu/hostfile.h
->  KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/extcmd.h
-> +KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/emu/exec.h
->  if COND_GRUB_EMU_SDL
->  KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/sdl.h
->  endif
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 7159948721..5350408601 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -1816,9 +1816,9 @@ module =3D {
->    arm64 =3D loader/arm64/linux.c;
->    riscv32 =3D loader/riscv/linux.c;
->    riscv64 =3D loader/riscv/linux.c;
-> +  emu =3D loader/emu/linux.c;
->    common =3D loader/linux.c;
->    common =3D lib/cmdline.c;
-> -  enable =3D noemu;
->  };
-> =20
->  module =3D {
-> diff --git a/grub-core/kern/emu/main.c b/grub-core/kern/emu/main.c
-> index 44e087e988..855b11c3de 100644
-> --- a/grub-core/kern/emu/main.c
-> +++ b/grub-core/kern/emu/main.c
-> @@ -107,6 +107,7 @@ static struct argp_option options[] =3D {
->     N_("use GRUB files in the directory DIR [default=3D%s]"), 0},
->    {"verbose",     'v', 0,      0, N_("print verbose messages."), 0},
->    {"hold",     'H', N_("SECS"),      OPTION_ARG_OPTIONAL, N_("wait until=
- a debugger will attach"), 0},
-> +  {"kexec",       'X', 0,      0, N_("use kexec to boot Linux kernels vi=
-a systemctl (pass twice to enable dangerous fallback to non-systemctl)."), =
-0},
->    { 0, 0, 0, 0, 0, 0 }
->  };
-> =20
-> @@ -164,6 +165,9 @@ argp_parser (int key, char *arg, struct argp_state *s=
-tate)
->      case 'v':
->        verbosity++;
->        break;
-> +    case 'X':
-> +      grub_util_set_kexecute ();
-> +      break;
-> =20
->      case ARGP_KEY_ARG:
->        {
-> diff --git a/grub-core/kern/emu/misc.c b/grub-core/kern/emu/misc.c
-> index d0e7a107e7..521220b49d 100644
-> --- a/grub-core/kern/emu/misc.c
-> +++ b/grub-core/kern/emu/misc.c
-> @@ -39,6 +39,7 @@
->  #include <grub/emu/misc.h>
-> =20
->  int verbosity;
-> +int kexecute;
-> =20
->  void
->  grub_util_warn (const char *fmt, ...)
-> @@ -82,7 +83,7 @@ grub_util_error (const char *fmt, ...)
->    vfprintf (stderr, fmt, ap);
->    va_end (ap);
->    fprintf (stderr, ".\n");
-> -  exit (1);
-> +  grub_exit ();
->  }
-> =20
->  void *
-> @@ -153,6 +154,9 @@ xasprintf (const char *fmt, ...)
->  void
->  grub_exit (void)
->  {
-> +#if defined (GRUB_KERNEL)
-> +  grub_reboot ();
-> +#endif
->    exit (1);
->  }
->  #endif
-> @@ -214,3 +218,15 @@ grub_util_load_image (const char *path, char *buf)
-> =20
->    fclose (fp);
->  }
-> +
-> +void
-> +grub_util_set_kexecute (void)
-> +{
-> +  kexecute++;
-> +}
-> +
-> +int
-> +grub_util_get_kexecute (void)
-> +{
-> +  return kexecute;
-> +}
-> diff --git a/grub-core/loader/emu/linux.c b/grub-core/loader/emu/linux.c
-> new file mode 100644
-> index 0000000000..bdcdbb0ff4
-> --- /dev/null
-> +++ b/grub-core/loader/emu/linux.c
-> @@ -0,0 +1,181 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2006,2007,2008,2009,2010  Free Software Foundation, In=
-c.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/loader.h>
-> +#include <grub/dl.h>
-> +#include <grub/command.h>
-> +#include <grub/time.h>
-> +
-> +#include <grub/emu/exec.h>
-> +#include <grub/emu/hostfile.h>
-> +#include <grub/emu/misc.h>
-> +
-> +GRUB_MOD_LICENSE ("GPLv3+");
-> +
-> +static grub_dl_t my_mod;
-> +
-> +static char *kernel_path;
-> +static char *initrd_path;
-> +static char *boot_cmdline;
-> +
-> +static grub_err_t
-> +grub_linux_boot (void)
-> +{
-> +  grub_err_t rc =3D GRUB_ERR_NONE;
-> +  char *initrd_param;
-> +  const char *kexec[] =3D { "kexec", "-la", kernel_path, boot_cmdline, N=
-ULL, NULL };
-> +  const char *systemctl[] =3D { "systemctl", "kexec", NULL };
-> +  int kexecute =3D grub_util_get_kexecute ();
-> +
-> +  if (initrd_path)
-> +    {
-> +      initrd_param =3D grub_xasprintf ("--initrd=3D%s", initrd_path);
-> +      kexec[3] =3D initrd_param;
-> +      kexec[4] =3D boot_cmdline;
-> +    }
-> +  else
-> +    {
-> +      initrd_param =3D grub_xasprintf ("%s", "");
-> +    }
-> +
-> +  grub_dprintf ("linux", "%serforming 'kexec -la %s %s %s'\n",
-> +                (kexecute) ? "P" : "Not p",
-> +                kernel_path, initrd_param, boot_cmdline);
-> +
-> +  if (kexecute)
-> +    rc =3D grub_util_exec (kexec);
-> +
-> +  grub_free(initrd_param);
-> +
-> +  if (rc !=3D GRUB_ERR_NONE)
-> +    {
-> +      grub_error (rc, N_("Error trying to perform kexec load operation."=
-));
-> +      grub_sleep (3);
-> +      return rc;
-> +    }
-> +
-> +  if (kexecute < 1)
-> +    grub_fatal (N_("Use '"PACKAGE"-emu --kexec' to force a system restar=
-t."));
-> +
-> +  grub_dprintf ("linux", "Performing 'systemctl kexec' (%s) ",
-> +		(kexecute=3D=3D1) ? "do-or-die" : "just-in-case");
-> +  rc =3D grub_util_exec (systemctl);
-> +
-> +  if (kexecute =3D=3D 1)
-> +    grub_fatal (N_("Error trying to perform 'systemctl kexec'"));
-> +
-> +  /* WARNING: forcible reset should only be used in read-only environmen=
-ts.
-> +   * grub-emu cannot check for these - users beware. */
-> +  grub_dprintf ("linux", "Performing 'kexec -e -x'");
-> +  kexec[1] =3D "-e";
-> +  kexec[2] =3D "-x";
-> +  kexec[3] =3D NULL;
-> +  rc =3D grub_util_exec (kexec);
-> +  if ( rc !=3D GRUB_ERR_NONE )
-> +    grub_fatal (N_("Error trying to directly perform 'kexec -e'."));
-> +
-> +  return rc;
-> +}
-> +
-> +static grub_err_t
-> +grub_linux_unload (void)
-> +{
-> +  grub_dl_unref (my_mod);
-> +  if ( boot_cmdline !=3D NULL )
-> +    grub_free (boot_cmdline);
-> +  boot_cmdline =3D NULL;
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_err_t
-> +grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)), int argc, c=
-har *argv[])
-> +{
-> +  int i;
-> +  char *tempstr;
-> +
-> +  grub_dl_ref (my_mod);
-> +
-> +  if (argc =3D=3D 0)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-> +
-> +  if ( !grub_util_is_regular (argv[0]) )
-> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("Cannot find kernel f=
-ile %s"), argv[0]);
-> +
-> +  if ( kernel_path !=3D NULL )
-> +    grub_free (kernel_path);
-> +
-> +  kernel_path =3D grub_xasprintf ("%s", argv[0]);
-> +
-> +  if ( boot_cmdline !=3D NULL )
-> +    {
-> +      grub_free(boot_cmdline);
-> +      boot_cmdline =3D NULL;
-> +    }
-> +
-> +  if ( argc > 1 )
-> +    {
-> +      boot_cmdline =3D grub_xasprintf("--command-line=3D%s", argv[1]);
-> +      for ( i =3D 2; i < argc; i++ )
-> +        {
-> +          tempstr =3D grub_xasprintf("%s %s", boot_cmdline, argv[i]);
-> +          grub_free(boot_cmdline);
-> +          boot_cmdline =3D tempstr;
-> +        }
-> +    }
-> +
-> +  grub_loader_set (grub_linux_boot, grub_linux_unload, 0);
-> +
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_err_t
-> +grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)), int argc, =
-char *argv[])
-> +{
-> +  if (argc =3D=3D 0)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-> +
-> +  if ( !grub_util_is_regular (argv[0]) )
-> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("Cannot find initrd f=
-ile %s"), argv[0]);
-> +
-> +  if ( initrd_path !=3D NULL )
-> +    grub_free (initrd_path);
-> +
-> +  initrd_path =3D grub_xasprintf("%s", argv[0]);
-> +
-> +  grub_dl_unref (my_mod);
-> +
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_command_t cmd_linux, cmd_initrd;
-> +
-> +GRUB_MOD_INIT (linux)
-> +{
-> +  cmd_linux =3D grub_register_command ("linux", grub_cmd_linux, 0, N_("L=
-oad Linux."));
-> +  cmd_initrd =3D grub_register_command ("initrd", grub_cmd_initrd, 0, N_=
-("Load initrd."));
-> +  my_mod =3D mod;
-> +  kernel_path =3D NULL;
-> +  initrd_path =3D NULL;
-> +  boot_cmdline =3D NULL;
-> +}
-> +
-> +GRUB_MOD_FINI (linux)
-> +{
-> +  grub_unregister_command (cmd_linux);
-> +  grub_unregister_command (cmd_initrd);
-> +}
-> diff --git a/include/grub/emu/exec.h b/include/grub/emu/exec.h
-> index d1073ef86a..1b61b4a2e5 100644
-> --- a/include/grub/emu/exec.h
-> +++ b/include/grub/emu/exec.h
-> @@ -23,6 +23,8 @@
->  #include <stdarg.h>
-> =20
->  #include <sys/types.h>
-> +#include <grub/symbol.h>
-> +
->  pid_t
->  grub_util_exec_pipe (const char *const *argv, int *fd);
->  pid_t
-> @@ -32,7 +34,7 @@ int
->  grub_util_exec_redirect_all (const char *const *argv, const char *stdin_=
-file,
->  			     const char *stdout_file, const char *stderr_file);
->  int
-> -grub_util_exec (const char *const *argv);
-> +EXPORT_FUNC(grub_util_exec) (const char *const *argv);
->  int
->  grub_util_exec_redirect (const char *const *argv, const char *stdin_file,
->  			 const char *stdout_file);
-> diff --git a/include/grub/emu/hostfile.h b/include/grub/emu/hostfile.h
-> index cfb1e2b566..a61568e36e 100644
-> --- a/include/grub/emu/hostfile.h
-> +++ b/include/grub/emu/hostfile.h
-> @@ -22,6 +22,7 @@
->  #include <grub/disk.h>
->  #include <grub/partition.h>
->  #include <sys/types.h>
-> +#include <grub/symbol.h>
->  #include <grub/osdep/hostfile.h>
-> =20
->  int
-> @@ -29,7 +30,7 @@ grub_util_is_directory (const char *path);
->  int
->  grub_util_is_special_file (const char *path);
->  int
-> -grub_util_is_regular (const char *path);
-> +EXPORT_FUNC(grub_util_is_regular) (const char *path);
-> =20
->  char *
->  grub_util_path_concat (size_t n, ...);
-> diff --git a/include/grub/emu/misc.h b/include/grub/emu/misc.h
-> index ff9c48a649..01056954b9 100644
-> --- a/include/grub/emu/misc.h
-> +++ b/include/grub/emu/misc.h
-> @@ -57,6 +57,9 @@ void EXPORT_FUNC(grub_util_warn) (const char *fmt, ...)=
- __attribute__ ((format (
->  void EXPORT_FUNC(grub_util_info) (const char *fmt, ...) __attribute__ ((=
-format (GNU_PRINTF, 1, 2)));
->  void EXPORT_FUNC(grub_util_error) (const char *fmt, ...) __attribute__ (=
-(format (GNU_PRINTF, 1, 2), noreturn));
-> =20
-> +void EXPORT_FUNC(grub_util_set_kexecute) (void);
-> +int EXPORT_FUNC(grub_util_get_kexecute) (void) WARN_UNUSED_RESULT;
-> +
->  grub_uint64_t EXPORT_FUNC (grub_util_get_cpu_time_ms) (void);
-> =20
->  #ifdef HAVE_DEVICE_MAPPER
-> --=20
-> 2.35.1
->=20
->=20
+> 
+> Daniel
+> 
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
-
---vMOytMh8hy6sRmVH
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCY0xZDgAKCRCp8he9GGIf
-EbWVAQDh/ylUzAO2JHWjkKCd+WTs7vwdqhP7hELPI/N7O1E+CwEA8eEBLIJDMuka
-b43ASyaZRMzAMckWif5+4f4EnpcstgU=
-=lUEC
------END PGP SIGNATURE-----
-
---vMOytMh8hy6sRmVH--
 
