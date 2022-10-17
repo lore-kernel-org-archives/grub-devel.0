@@ -1,41 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1okS2r-00016q-5H
-	for mharc-grub-devel@gnu.org; Mon, 17 Oct 2022 11:28:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39274)
+	id 1okS6s-0003OO-AT
+	for mharc-grub-devel@gnu.org; Mon, 17 Oct 2022 11:32:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55848)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1okS2m-00015K-VK
- for grub-devel@gnu.org; Mon, 17 Oct 2022 11:28:46 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:42583)
+ id 1okS6e-0003LY-W6
+ for grub-devel@gnu.org; Mon, 17 Oct 2022 11:32:52 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:42607)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1okS2k-0006bq-Ex
- for grub-devel@gnu.org; Mon, 17 Oct 2022 11:28:44 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:37850 "EHLO
+ id 1okS6S-0007Lx-6T
+ for grub-devel@gnu.org; Mon, 17 Oct 2022 11:32:35 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:37874 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2161659AbiJQPZg (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 17 Oct 2022 17:25:36 +0200
+ id S170185AbiJQPc2 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 17 Oct 2022 17:32:28 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 17 Oct 2022 17:25:34 +0200
+Date: Mon, 17 Oct 2022 17:32:25 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
- Leif Lindholm <quic_llindhol@quicinc.com>,
- Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>,
- Huacai Chen <chenhuacai@loongson.cn>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- dann frazier <dann.frazier@canonical.com>,
- Julian Andres Klode <julian.klode@canonical.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Subject: Re: [PATCH v4 6/6] linux: ignore FDT unless we need to modify it
-Message-ID: <20221017152534.gk4s5bf6x4n2ikmh@tomti.i.net-space.pl>
-References: <20220908133017.1464494-1-ardb@kernel.org>
- <20220908133017.1464494-7-ardb@kernel.org>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Alec Brown <alec.r.brown@oracle.com>, grub-devel@gnu.org,
+ daniel.kiper@oracle.com, darren.kenny@oracle.com,
+ development@efficientek.com
+Subject: Re: [PATCH v2] grub-core/disk/cryptodisk.c: Fix unintentional
+ integer overflow
+Message-ID: <20221017153225.c2gmrhxvrienoxjt@tomti.i.net-space.pl>
+References: <1665784028-11871-1-git-send-email-alec.r.brown@oracle.com>
+ <Y0p5pYNBe2BawpM3@tanuki>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20220908133017.1464494-7-ardb@kernel.org>
+In-Reply-To: <Y0p5pYNBe2BawpM3@tanuki>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -56,94 +52,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Oct 2022 15:28:46 -0000
+X-List-Received-Date: Mon, 17 Oct 2022 15:32:54 -0000
 
-On Thu, Sep 08, 2022 at 03:30:17PM +0200, Ard Biesheuvel wrote:
-> Now that we implemented support for the LoadFile2 protocol for initrd
-> loading, there is no longer a need to pass the initrd parameters via
-> the device tree. This means that when the LoadFile2 protocol is being
-> used, there is no reason to update the device tree in the first place,
-> and so we can ignore it entirely.
+On Sat, Oct 15, 2022 at 11:13:09AM +0200, Patrick Steinhardt wrote:
+> On Fri, Oct 14, 2022 at 05:47:08PM -0400, Alec Brown wrote:
+> > In the function grub_cryptodisk_endecrypt(), a for loop is incrementing the
+> > variable i by (1U << log_sector_size). The variable i is of type grub_size_t
+> > which is a 64-bit unsigned integer on x86_64 architecture. On the other hand, 1U
+> > is a 32-bit unsigned integer. By performing a left shift on a 32-bit value and
+> > assigning it to a 64-bit variable, the 64-bit variable may have incorrect values
+> > in the high 32-bits if the shift has an overflow. To avoid this, we replace 1U
+> > with (grub_size_t) 1.
+> >
+> > Fixes: CID 307788
+> >
+> > Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
 >
-> The only remaining reason to deal with the devicetree is if we are
-> using the 'devicetree' command to load one from disk, so tweak the
-> logic in grub_fdt_install() to take that into account.
->
-> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-> Reviewed-by: Leif Lindholm <quic_llindhol@quicinc.com>
+> Reviewed-by: Patrick Steinhardt <ps@pks.im>
 
-Except three nits below Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
-
-> ---
->  grub-core/loader/arm64/linux.c | 22 ++++++++++----------
->  grub-core/loader/efi/fdt.c     |  7 +++++--
->  2 files changed, 16 insertions(+), 13 deletions(-)
->
-> diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-> index 8b7fbb35fb72..36396e9f7ff5 100644
-> --- a/grub-core/loader/arm64/linux.c
-> +++ b/grub-core/loader/arm64/linux.c
-> @@ -133,21 +133,21 @@ finalize_params_linux (void)
->
->    void *fdt;
->
-> -  fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
-> +  /* Set initrd info */
-> +  if (initrd_start && initrd_end > initrd_start)
-> +    {
-> +      fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
->
-> -  if (!fdt)
-> -    goto failure;
-> +      if (!fdt)
-> +       goto failure;
->
-> -  node = grub_fdt_find_subnode (fdt, 0, "chosen");
-> -  if (node < 0)
-> -    node = grub_fdt_add_subnode (fdt, 0, "chosen");
-> +      node = grub_fdt_find_subnode (fdt, 0, "chosen");
-> +      if (node < 0)
-> +       node = grub_fdt_add_subnode (fdt, 0, "chosen");
->
-> -  if (node < 1)
-> -    goto failure;
-> +      if (node < 1)
-> +       goto failure;
->
-> -  /* Set initrd info */
-> -  if (initrd_start && initrd_end > initrd_start)
-> -    {
->        grub_dprintf ("linux", "Initrd @ %p-%p\n",
->  		    (void *) initrd_start, (void *) initrd_end);
->
-> diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
-> index 80d70887474a..fd8093ac83c9 100644
-> --- a/grub-core/loader/efi/fdt.c
-> +++ b/grub-core/loader/efi/fdt.c
-> @@ -89,13 +89,16 @@ grub_fdt_install (void)
->    static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
->    grub_efi_status_t status;
->
-> +  if (!fdt && !loaded_fdt)
-
-fdt == NULL && loaded_fdt == NULL
-
-> +    return GRUB_ERR_NONE;
-> +
->    b = grub_efi_system_table->boot_services;
-> -  status = b->install_configuration_table (&fdt_guid, fdt);
-> +  status = b->install_configuration_table (&fdt_guid, fdt ?: loaded_fdt);
-
-s/?:/? fdt :/
-
->    if (status != GRUB_EFI_SUCCESS)
->      return grub_error (GRUB_ERR_IO, "failed to install FDT");
->
->    grub_dprintf ("fdt", "Installed/updated FDT configuration table @ %p\n",
-> -		fdt);
-> +		fdt ?: loaded_fdt);
-
-Ditto.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
