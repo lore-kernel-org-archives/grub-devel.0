@@ -1,80 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1okgDB-0006n8-4L
-	for mharc-grub-devel@gnu.org; Tue, 18 Oct 2022 02:36:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39680)
+	id 1okkWv-00073a-Gt
+	for mharc-grub-devel@gnu.org; Tue, 18 Oct 2022 07:13:05 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54422)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1okgCZ-0006cR-Kj
- for grub-devel@gnu.org; Tue, 18 Oct 2022 02:35:49 -0400
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a]:43840)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1okgCX-0002BZ-9u
- for grub-devel@gnu.org; Tue, 18 Oct 2022 02:35:46 -0400
-Received: by mail-wr1-x42a.google.com with SMTP id n12so21822022wrp.10
- for <grub-devel@gnu.org>; Mon, 17 Oct 2022 23:35:44 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
- :subject:date:message-id:reply-to;
- bh=2A9S3CXOTCwdn+lDuQPpMAFg52KVpluL8upUmekQkfE=;
- b=JyMsQR3qIyUWFoQba2C/2+utgcVKN46fWVFxbFVVzSfxcKa2TGDomP3fI0JCcSVpJs
- 9+SsVv/xbvTqnO5FCZJGGovhFsWNgeoe22zf108esG0Q5LyLPB1OOWVelV5WKpIMFPcT
- wg01TCcX+GOzUNQYgxtihyLZ+b8JFsAqyE8sGk/JPFipBv3UOt/gpfEV0i6WrgHmoA2b
- WnqwZsTpogUPTN7pj9pnfuK42rOsj8+zJTyEJp8OyN8u1s/Mjp68H44koyiNH9MgA/J/
- WSBUclB9VYsvIWqlTdU1YJNkpWzvsPG/fFu8nzjPCm2g0X+0eC5COXAkMcGcSU9mIlDX
- wWxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=2A9S3CXOTCwdn+lDuQPpMAFg52KVpluL8upUmekQkfE=;
- b=uuNNXjHsIsoBcbhfrJG6FBuvjGLQgkCEOqT8B5BSkhBIp11aYC+RQ1LUkwvY0HZePL
- EmVMQWbQDaAXZkwxD/XOJO5AM5fhvLLuwp4It3JHtY96XguegXk/reABGQEZaEFgf1H/
- qxg2TjQn/lyzKkyVQdO7DX7rds9l0+wb4WJJk1LoTyXvtPa0OIgI/FxOJxKQ6ZuDF3aM
- 9SVboT3jmkdPRVgiheutw/6jBNZ0fU/wD4RxRb2Hz7ZTzIFBTKOgs8paDLfDAmg3bkDC
- lSc0PKvS0F3Yd8XiDqqcpzuh01ey3gc/7ziPYjRrYJAfWBVa42XBBTipi6FJ2KumMuJr
- Oq0g==
-X-Gm-Message-State: ACrzQf1lcpj+eUJENwdk/HltqYUSR9Q3fXG6nKy86Ptt6YzQmPtdY3ZE
- 2/IFjW/a3BnZg/y/zEENjLvmo+y9OUuYyQ==
-X-Google-Smtp-Source: AMsMyM4ODs2Al3Bsn4YO641bipvzPdIt/3s/ruCqKG9waOoeXw09qbFzKhhVAQCLRUch6UatcLiWsQ==
-X-Received: by 2002:a05:6000:1541:b0:231:115e:9bb8 with SMTP id
- 1-20020a056000154100b00231115e9bb8mr852082wry.51.1666074942570; 
- Mon, 17 Oct 2022 23:35:42 -0700 (PDT)
-Received: from dj3ntoo (171.sub-72-110-15.myvzw.com. [72.110.15.171])
- by smtp.gmail.com with ESMTPSA id
- g8-20020a7bc4c8000000b003c0d504a92csm16848483wmk.22.2022.10.17.23.35.39
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 17 Oct 2022 23:35:41 -0700 (PDT)
-Date: Tue, 18 Oct 2022 01:35:35 -0500
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, mathieu.desnoyers@efficios.com,
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1okkWu-00073R-CP
+ for grub-devel@gnu.org; Tue, 18 Oct 2022 07:13:04 -0400
+Received: from mo4-p01-ob.smtp.rzone.de ([85.215.255.50]:43881)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1okkWo-0004ZW-9R
+ for grub-devel@gnu.org; Tue, 18 Oct 2022 07:13:04 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1666091562;
+ s=strato-dkim-0002; d=aepfle.de;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=LtcbZ9Iww575aSLIrkBg79ikIdVbb2hej8vnSDJr77Q=;
+ b=tKE5Cc6UXOo5coTpnKDUbm3BwCfN7cKEPctjvIR10G6e0MBvSyOYtJTaU9QznPhJlm
+ k7DW/yzD4Z30scpzGT+bNLMOPnkKWxlmeLJHOQT8fcZqiBUfY+xp8DbXkV+mtq9Qc2aP
+ sVKSTK1jMtIre5IqM09ZdSm5CSX7XOtjlaywy2gUlt0bqNXg9Ldcn6/ZgFYYZ3yIDSIG
+ 5ela96sFSVsuTIPy9PXgqC70a6WsxITox1JVLF9TGnyG4AiBDdU0E1jWhbexbBoAMjSK
+ Tmpg3TLY3B2muIWFVCHqIy9taktTWloTW7cIAMRb9jUf1oPSPN65e7eIB/4r1zZoCAf+
+ xieQ==
+Authentication-Results: strato.com;
+    dkim=none
+X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QLpd5ylWvMDX2j/OiDv7LX1ITFkr8sRtLhQJY8wcRJ+GvY"
+X-RZG-CLASS-ID: mo00
+Received: from sender by smtp.strato.de (RZmta 48.2.0 AUTH)
+ with ESMTPSA id z9e8dfy9IBCgpG5
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Tue, 18 Oct 2022 13:12:42 +0200 (CEST)
+Date: Tue, 18 Oct 2022 13:12:35 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: Denton Liu <liu.denton@gmail.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>, Oskari
+ Pirhonen <xxc3ncoredxx@gmail.com>, mathieu.desnoyers@efficios.com,
  rharwood@redhat.com, samuel.thibault@ens-lyon.org,
- debian-bsd@lists.debian.org, xen-devel@lists.xenproject.org,
- Denton Liu <liu.denton@gmail.com>
+ debian-bsd@lists.debian.org, xen-devel@lists.xenproject.org
 Subject: Re: [PATCH v4] templates: introduce GRUB_TOP_LEVEL_* vars
-Message-ID: <Y05JN1zyh/++s5RA@dj3ntoo>
-Mail-Followup-To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
- mathieu.desnoyers@efficios.com, rharwood@redhat.com,
- samuel.thibault@ens-lyon.org, debian-bsd@lists.debian.org,
- xen-devel@lists.xenproject.org, Denton Liu <liu.denton@gmail.com>
-References: <20221017103532.845293-1-liu.denton@gmail.com>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="hXVz/a4Innggs2yF"
-Content-Disposition: inline
+Message-ID: <20221018131235.5e70f0bc.olaf@aepfle.de>
 In-Reply-To: <20221017103532.845293-1-liu.denton@gmail.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-wr1-x42a.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20221017103532.845293-1-liu.denton@gmail.com>
+X-Mailer: Claws Mail 20220819T065813.516423bc hat ein Softwareproblem,
+ kann man nichts machen.
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/E6wAUjBaT41rYmMIlhKgAKC";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Received-SPF: none client-ip=85.215.255.50; envelope-from=olaf@aepfle.de;
+ helo=mo4-p01-ob.smtp.rzone.de
+X-Spam_score_int: -16
+X-Spam_score: -1.7
+X-Spam_bar: -
+X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ SPF_NONE=0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -87,53 +65,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Oct 2022 06:35:50 -0000
+X-List-Received-Date: Tue, 18 Oct 2022 11:13:04 -0000
 
-
---hXVz/a4Innggs2yF
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--Sig_/E6wAUjBaT41rYmMIlhKgAKC
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Oct 17, 2022 at 03:35:32 -0700, Denton Liu wrote:
+Mon, 17 Oct 2022 03:35:32 -0700 Denton Liu <liu.denton@gmail.com>:
+
 > A user may wish to use an image that is not sorted as the "latest"
-> version as the top-level entry. For example, in Arch Linux, if a user
-> has the LTS and regular kernels installed, `/boot/vmlinuz-linux-lts`
-> gets sorted as the "latest" compared to `/boot/vmlinuz-linux`. However,
-> a user may wish to use the regular kernel as the default with the LTS
-> only existing as a backup.
->=20
-> Introduce the GRUB_TOP_LEVEL, GRUB_TOP_LEVEL_XEN and
-> GRUB_TOP_LEVEL_OS_PROBER variables to allow users to specify the
-> top-level entry.
->=20
-> Create grub_move_to_front() as a helper function which moves entries to
-> the front of a list. This function does the heavy lifting of moving
-> the menu entry to the front in each script.
->=20
-> In 10_netbsd, since there isn't an explicit list variable, extract the
-> items that are being iterated through into a list so that we can
-> optionally apply grub_move_to_front() to the list before the loop.
->=20
-> Signed-off-by: Denton Liu <liu.denton@gmail.com>
+> version as the top-level entry.=20
 
-Reviewed-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+Correct.
 
-I've tested it on Linux, but the other platforms and os-prober are still
-untested.
+What is really required is some form of file pattern matching and to use --=
+id=3D in "menuentry title" commands.
 
-- Oskari
+That way one can have the "latest" of /boot/${short_pattern} as default ent=
+ry, in case there are multiple variants of files matching ${short_pattern}.=
+ The pattern gets enabled with "grub-set-default pattern".
 
---hXVz/a4Innggs2yF
-Content-Type: application/pgp-signature; name="signature.asc"
+Based on this, I have to NACK your patch.
+
+
+Olaf
+
+--Sig_/E6wAUjBaT41rYmMIlhKgAKC
+Content-Type: application/pgp-signature
+Content-Description: Digitale Signatur von OpenPGP
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCY05JMQAKCRCp8he9GGIf
-EQ0WAP0ZQxLfKP72sWT44WYI+U+sA+CLj0HtNgBM7y1Re5wnBwD8DVQv8NcQ8mkW
-qUNttUu8qfwYls2ccVNpvEHPvu9jGQE=
-=gtWi
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmNOiiMACgkQ86SN7mm1
+DoA4mRAAnXfdszjjzJS++3/9jLYMrjGScSHdTCxMkwofUdmS7PxjvHEI1Xofs0t5
+IdjAT2g7brdzynpd2y1PDYAcs9OXI5lowh+qWsPll9OVvBFppQoyg6dzAAmue6N3
+XWB8vyUgemZaLjphOsUkGRcFpafTF/8ChX8En+CkqLggDS6+wzGJAFnEL1lh5UuY
+ZBvnNHThRZ1FXQa/EOnDsdIXlAgu4tIeo5F6BY8acpM4rDb6q9LsMvzanKOkJoqv
+ckfurfIqvTjm76c+lmKJ5tcWsT/ouHuJ7BuRsWsyjAJ1dyw34Pj1LyTQ38DSP6s3
+DBidiRbApGz0Dn2Fzn07QSx2hRXqYqR3C7O7/ATHwbVQNdxyc0PG9ggCPZT6RyfG
+ia//22r1dNSE60Efc75Fbx2ru8MLokq1Uzf2GBfNPETF8IHTtJtCmAZs+9HVELbP
+t7Ugwyt4ga1I/EpKYEZpiXQBMVFhIROynFSXS9guNFWf2QrlXTTMBWTr7/TJBlqt
+s41KwF0SBNMD8rOs3rESwfyZjUTewaM1avm5ccjQcAVK87/CyBVXFbPXFIxRfWjg
+ysR/zYQt/DiiUBinNSB+BRpjOeHteyJMFBKlsUX8WDyDRIF4jFsoYo4vHlywd97C
+0BNjmZ4mypYVJXURcDHP5xs13aABYj2Q/9saYp1PONk+xtvvUY0=
+=Myb3
 -----END PGP SIGNATURE-----
 
---hXVz/a4Innggs2yF--
+--Sig_/E6wAUjBaT41rYmMIlhKgAKC--
 
