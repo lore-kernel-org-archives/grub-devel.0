@@ -1,74 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1olDSp-0004gt-BA
-	for mharc-grub-devel@gnu.org; Wed, 19 Oct 2022 14:06:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42152)
+	id 1olE9B-0007G5-FO
+	for mharc-grub-devel@gnu.org; Wed, 19 Oct 2022 14:50:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58886)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1olDSa-0004gL-RD
- for grub-devel@gnu.org; Wed, 19 Oct 2022 14:06:34 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:33197)
+ id 1olE98-0007FA-54
+ for grub-devel@gnu.org; Wed, 19 Oct 2022 14:50:30 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124]:60243)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1olDSY-0004wa-Uc
- for grub-devel@gnu.org; Wed, 19 Oct 2022 14:06:32 -0400
+ id 1olE95-0002Ov-5o
+ for grub-devel@gnu.org; Wed, 19 Oct 2022 14:50:29 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1666202787;
+ s=mimecast20190719; t=1666205426;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=qf9A7rnWqrb+EibYMN35A7PRUFMOnko0ijKD6eojRe0=;
- b=OhzOFCAnitlnaqOdryEiZ2mrvgTbB2K2NxeWxkFszvbF1Q/FnEUI7h0bQPwNoZSdwqSkEm
- k5ZHruxEAE/VuvM/lxvijuBE2hzAqWlY4iHGloHC6vZE9tjVbANHz7MOV3MfohaYvuemaR
- nYpl9gYG2JLztShTESV5em/spbOMIeg=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-428-eypsQ1ZYNgCrGxTajQsqvQ-1; Wed, 19 Oct 2022 14:06:25 -0400
-X-MC-Unique: eypsQ1ZYNgCrGxTajQsqvQ-1
-Received: by mail-qk1-f199.google.com with SMTP id
- j13-20020a05620a410d00b006e08208eb31so15343776qko.3
- for <grub-devel@gnu.org>; Wed, 19 Oct 2022 11:06:25 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=qf9A7rnWqrb+EibYMN35A7PRUFMOnko0ijKD6eojRe0=;
- b=yBJaBMgxvIjn2RzEXsaLNpC9SIWfm+PXzGI/t7+EN09OiNDrEmxnVNn7mIaSBI0mkm
- mC0IcB3yJHfSCckyQXvnrqLQhCbbktiqt4JkPB0p74XQbiMp3Kt0kTT/l2PC58Nn4JEk
- z9nCCMrFEoDcRSQqKsD+K7oTuB8Bd0/wnVWNGyACd/f27iVDG+unVci9AhIz8uahJC75
- fmJlqwT30lJYbsXvT3AULb4W+Pv3tgcWv2/omXhKBDzolSXzWGbB5aXdku+RX5vDbkFe
- dEvP6fpKzEodkSpTaRFtKSFCId55dUH+0aRavsEHShffqD7Pb5Ov0O+EkBRoWz7MtcYM
- 4E5A==
-X-Gm-Message-State: ACrzQf3WwNFMjg2eZ/fDBo2LpS9Lrz9aEnfbuBY02tQqp7shb7cUB+r9
- PWaJ4R6l5a3h7x3HVXnfXQHkmFfPZUBDdq3mYPg4vmD9lHjjM2afmdIzeh5fZkG2NMuPBQRFxVT
- j2gtt1I+yL0U=
-X-Received: by 2002:a05:620a:2a0c:b0:6cf:9085:683b with SMTP id
- o12-20020a05620a2a0c00b006cf9085683bmr6492496qkp.159.1666202784913; 
- Wed, 19 Oct 2022 11:06:24 -0700 (PDT)
-X-Google-Smtp-Source: AMsMyM7SIjw+54u4+08Fcc5p8ePSAbJDOdMfe9h+cCEO92SAJQNGhjZl/J8Q6NulPkIrSz1qOzI16w==
-X-Received: by 2002:a05:620a:2a0c:b0:6cf:9085:683b with SMTP id
- o12-20020a05620a2a0c00b006cf9085683bmr6492468qkp.159.1666202784559; 
- Wed, 19 Oct 2022 11:06:24 -0700 (PDT)
-Received: from localhost ([2600:4040:520a:8800:7d1c:f0a7:5c44:ed0e])
- by smtp.gmail.com with ESMTPSA id
- m15-20020a05620a13af00b006ee949b8051sm5271720qki.51.2022.10.19.11.06.23
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 19 Oct 2022 11:06:24 -0700 (PDT)
+ content-transfer-encoding:content-transfer-encoding;
+ bh=39WFjg1rNv6XAkDbFfLB9BilxC4IUJrVZg6z7Tfz46o=;
+ b=bMcrK8jVqw3rQ4iQXtJjBc4aHpwgqktmkSva8Mt4E7DrB7Zd5XMGKZTDGrzcG6wVTy0UNM
+ pS1GlSxp561aFNnTchMa1DZgrCbMfjJ4Mh+uLWGgntlgJhhHoc9bdkG+WIVlv/4Jk2M/BD
+ FgPQd5UehkIhIxukYqR7Hmcw+SdmMLw=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-564-c0ACcJx8Nhqlobj-V9deVw-1; Wed, 19 Oct 2022 14:50:22 -0400
+X-MC-Unique: c0ACcJx8Nhqlobj-V9deVw-1
+Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.6])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 65033185A794;
+ Wed, 19 Oct 2022 18:50:22 +0000 (UTC)
+Received: from eesha.redhat.com (unknown [10.22.34.55])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id A7F772166BB2;
+ Wed, 19 Oct 2022 18:50:20 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Raymund Will <rw@suse.com>, rw@suse.de, John Jolly
- <jjolly@suse.com>, Javier Martinez Canillas <javierm@redhat.com>
-Subject: Re: [PATCH v4 1/1] Add support for grub-emu to kexec Linux menu
- entries
-In-Reply-To: <20221014111113.ptl44ny7vzrkeder@tomti.i.net-space.pl>
-References: <20221004191648.77723-1-rharwood@redhat.com>
- <20221004191648.77723-2-rharwood@redhat.com>
- <20221014111113.ptl44ny7vzrkeder@tomti.i.net-space.pl>
-Date: Wed, 19 Oct 2022 14:06:15 -0400
-Message-ID: <jlgbkq77ko8.fsf@redhat.com>
+To: grub-devel@gnu.org
+Cc: Robbie Harwood <rharwood@redhat.com>, dkiper@net-space.pl,
+ xxc3ncoredxx@gmail.com
+Subject: [PATCH v5 0/1] Add support for grub-emu to kexec Linux menu entries
+Date: Wed, 19 Oct 2022 14:49:59 -0400
+Message-Id: <20221019185000.74493-1-rharwood@redhat.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.6
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"; x-default=true
 Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -23
@@ -90,56 +68,259 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Oct 2022 18:06:37 -0000
+X-List-Received-Date: Wed, 19 Oct 2022 18:50:30 -0000
 
---=-=-=
-Content-Type: text/plain
-
-Daniel Kiper <dkiper@net-space.pl> writes:
-
-> On Tue, Oct 04, 2022 at 03:16:48PM -0400, Robbie Harwood wrote:
->
->> +  return rc;
->> +}
->> +
->> +static grub_err_t
->> +grub_linux_unload (void)
->> +{
->> +  grub_dl_unref (my_mod);
->
-> I understand that this marks this module as not in use. Right? If yes
-> please add a comment before grub_dl_unref() call what exactly happens
-> here and why. It took me a while to understand why it is
-> needed. Please do the same below for all grub_dl_ref() and
-> grub_dl_unref() calls.
-
-I expect it's modeled after the other linux.c - e.g.,
-grub-core/loader/i386/linux.c has an almost identical
-grub_linux_unload() function.
+Address feedback from Daniel's review (interdiff attached).  Specifically,
+perform a style cleanup, add more documentation, and add three comments.
 
 Be well,
 --Robbie
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
+Raymund Will (1):
+  Add support for grub-emu to kexec Linux menu entries
 
------BEGIN PGP SIGNATURE-----
+ docs/grub.texi               |  28 ++++--
+ grub-core/Makefile.am        |   1 +
+ grub-core/Makefile.core.def  |   2 +-
+ grub-core/kern/emu/main.c    |   4 +
+ grub-core/kern/emu/misc.c    |  18 +++-
+ grub-core/loader/emu/linux.c | 183 +++++++++++++++++++++++++++++++++++
+ include/grub/emu/exec.h      |   4 +-
+ include/grub/emu/hostfile.h  |   3 +-
+ include/grub/emu/misc.h      |   3 +
+ 9 files changed, 233 insertions(+), 13 deletions(-)
+ create mode 100644 grub-core/loader/emu/linux.c
 
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmNQPJgUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEI/dg//cDcevPf3XG5c0phlcLQkU/7dFvIw
-h+0PYbzLhCSaJ0H6RmnV2YdeFizWm/Shwdm86pHyez7809bEVRc7stEQQZeF2+f0
-wnuMP/9arbochdwTNfT5yxKIOnXs9k680P+Vud1/D3kuCPLLkJL+CKWESPk/sk9U
-a0yGQT+WLtNUiidnHes0D+9MYRCrlu5KvbvGHE4I0arQi7sslozSWZ83kAfeNYWT
-Z/OGCHVtVOcZGSRlubi8WRAgCsXqxjrel8OOP2nUrxlqslOMCwgOtBsN1SHyAytp
-9/Mp2CW1XTiOc6l/LjgwnPPAg2tDqbtNc3sds853FLVnKotuG8IAsD12swalFYzm
-gqY3UmkVr2zwcq6yOtnvAXMnwIKnhG4uW8SwxD2YZmFXzFaUdHpt2ZKnQbtCM9GQ
-rAGde5mbBx2XS+trMVo8/BZ/hRpCfwk7ZFKM2BVYLpx2GGP8VjJZphTrGFzw4/8W
-d8ZWFrtNfFIY41J1ErJKQuIMHK7A5379e7Emm2uzDgGm+CczH5W/DXT8dMyIyyhC
-WgvYtDH3Og0oTqMp3CwmkBXhTftsyCz44MG3/OuQPB0G7hLjYsknfjmvXTWlldM1
-IeuL/7glW7NN4MqsijfR51OTP71XiZuweUXk80BIRaeXXt4A/r5Ie7Qr/j2Lo8T7
-sUAlWq2Xpj3TBPg=
-=mMxO
------END PGP SIGNATURE-----
---=-=-=--
+Interdiff against v4:
+diff --git a/docs/grub.texi b/docs/grub.texi
+index af119dea3b..1463e62e6b 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1,4 +1,4 @@
+-\input texinfo
++i\input texinfo
+ @c -*-texinfo-*-
+ @c %**start of header
+ @setfilename grub.info
+@@ -923,17 +923,17 @@ magic.
+ @node General boot methods
+ @section How to boot operating systems
+ 
+-GRUB has two distinct boot methods. One of the two is to load an
+-operating system directly, and the other is to chain-load another boot
+-loader which then will load an operating system actually. Generally
+-speaking, the former is more desirable, because you don't need to
+-install or maintain other boot loaders and GRUB is flexible enough to
+-load an operating system from an arbitrary disk/partition. However,
+-the latter is sometimes required, since GRUB doesn't support all the
+-existing operating systems natively.
++GRUB has three distinct boot methods: loading an operating system
++directly, using kexec from userspace, and chainloading another
++bootloader.  Generally speaking, the first two are more desirable
++because you don't need to install or maintain other boot loaders and
++GRUB is flexible enough to load an operating system from an arbitrary
++disk/partition.  However, chainloading is sometimes required, as GRUB
++doesn't support all existing operating systems natively.
+ 
+ @menu
+ * Loading an operating system directly::
++* Kexec::
+ * Chain-loading::
+ @end menu
+ 
+@@ -959,6 +959,16 @@ use more complicated instructions. @xref{DOS/Windows}, for more
+ information.
+ 
+ 
++@node Kexec
++@subsection Kexec with grub2-emu
++
++grub2 can be run in userspace by invoking the grub2-emu tool.  It will
++read all configuration scripts as if booting directly (see @xref{Loading
++an operating system directly}).  With the @code{--kexec} flag, and
++kexec(8) support from the operating system, the @command{linux} command
++will directly boot the target image.
++
++
+ @node Chain-loading
+ @subsection Chain-loading an OS
+ 
+diff --git a/grub-core/loader/emu/linux.c b/grub-core/loader/emu/linux.c
+index bdcdbb0ff4..f232f195b3 100644
+--- a/grub-core/loader/emu/linux.c
++++ b/grub-core/loader/emu/linux.c
+@@ -1,6 +1,6 @@
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2006,2007,2008,2009,2010  Free Software Foundation, Inc.
++ *  Copyright (C) 2022  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -38,8 +38,9 @@ grub_linux_boot (void)
+ {
+   grub_err_t rc = GRUB_ERR_NONE;
+   char *initrd_param;
+-  const char *kexec[] = { "kexec", "-la", kernel_path, boot_cmdline, NULL, NULL };
+-  const char *systemctl[] = { "systemctl", "kexec", NULL };
++  const char *kexec[] = {"kexec", "-la", kernel_path, boot_cmdline, NULL,
++	  NULL};
++  const char *systemctl[] = {"systemctl", "kexec", NULL};
+   int kexecute = grub_util_get_kexecute ();
+ 
+   if (initrd_path)
+@@ -49,9 +50,7 @@ grub_linux_boot (void)
+       kexec[4] = boot_cmdline;
+     }
+   else
+-    {
+-      initrd_param = grub_xasprintf ("%s", "");
+-    }
++    initrd_param = grub_xasprintf ("%s", "");
+ 
+   grub_dprintf ("linux", "%serforming 'kexec -la %s %s %s'\n",
+                 (kexecute) ? "P" : "Not p",
+@@ -64,30 +63,32 @@ grub_linux_boot (void)
+ 
+   if (rc != GRUB_ERR_NONE)
+     {
+-      grub_error (rc, N_("Error trying to perform kexec load operation."));
++      grub_error (rc, N_("error trying to perform kexec load operation"));
+       grub_sleep (3);
+       return rc;
+     }
+ 
+   if (kexecute < 1)
+-    grub_fatal (N_("Use '"PACKAGE"-emu --kexec' to force a system restart."));
++    grub_fatal (N_("use '"PACKAGE"-emu --kexec' to force a system restart"));
+ 
+   grub_dprintf ("linux", "Performing 'systemctl kexec' (%s) ",
+ 		(kexecute==1) ? "do-or-die" : "just-in-case");
+   rc = grub_util_exec (systemctl);
+ 
+   if (kexecute == 1)
+-    grub_fatal (N_("Error trying to perform 'systemctl kexec'"));
++    grub_fatal (N_("error trying to perform 'systemctl kexec': %d"), rc);
+ 
+-  /* WARNING: forcible reset should only be used in read-only environments.
+-   * grub-emu cannot check for these - users beware. */
++  /*
++   * WARNING: forcible reset should only be used in read-only environments.
++   * grub-emu cannot check for these - users beware.
++   */
+   grub_dprintf ("linux", "Performing 'kexec -e -x'");
+   kexec[1] = "-e";
+   kexec[2] = "-x";
+   kexec[3] = NULL;
+   rc = grub_util_exec (kexec);
+   if ( rc != GRUB_ERR_NONE )
+-    grub_fatal (N_("Error trying to directly perform 'kexec -e'."));
++    grub_fatal (N_("error trying to directly perform 'kexec -e': %d"), rc);
+ 
+   return rc;
+ }
+@@ -95,45 +96,43 @@ grub_linux_boot (void)
+ static grub_err_t
+ grub_linux_unload (void)
+ {
++  /* Unloading: we're no longer in use. */
+   grub_dl_unref (my_mod);
+-  if ( boot_cmdline != NULL )
+-    grub_free (boot_cmdline);
++  grub_free (boot_cmdline);
+   boot_cmdline = NULL;
+   return GRUB_ERR_NONE;
+ }
+ 
+ static grub_err_t
+-grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)), int argc, char *argv[])
++grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)), int argc,
++		char *argv[])
+ {
+   int i;
+   char *tempstr;
+ 
++  /* Mark ourselves as in-use. */
+   grub_dl_ref (my_mod);
+ 
+   if (argc == 0)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+ 
+-  if ( !grub_util_is_regular (argv[0]) )
+-    return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("Cannot find kernel file %s"), argv[0]);
+-
+-  if ( kernel_path != NULL )
+-    grub_free (kernel_path);
++  if (!grub_util_is_regular (argv[0]))
++    return grub_error (GRUB_ERR_FILE_NOT_FOUND,
++		       N_("cannot find kernel file %s"), argv[0]);
+ 
++  grub_free (kernel_path);
+   kernel_path = grub_xasprintf ("%s", argv[0]);
+ 
+-  if ( boot_cmdline != NULL )
+-    {
+-      grub_free(boot_cmdline);
+-      boot_cmdline = NULL;
+-    }
++  grub_free (boot_cmdline);
++  boot_cmdline = NULL;
+ 
+-  if ( argc > 1 )
++  if (argc > 1)
+     {
+-      boot_cmdline = grub_xasprintf("--command-line=%s", argv[1]);
++      boot_cmdline = grub_xasprintf ("--command-line=%s", argv[1]);
+       for ( i = 2; i < argc; i++ )
+         {
+-          tempstr = grub_xasprintf("%s %s", boot_cmdline, argv[i]);
+-          grub_free(boot_cmdline);
++          tempstr = grub_xasprintf ("%s %s", boot_cmdline, argv[i]);
++          grub_free (boot_cmdline);
+           boot_cmdline = tempstr;
+         }
+     }
+@@ -144,19 +143,20 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)), int argc, char *arg
+ }
+ 
+ static grub_err_t
+-grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)), int argc, char *argv[])
++grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)), int argc,
++		 char *argv[])
+ {
+   if (argc == 0)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+ 
+-  if ( !grub_util_is_regular (argv[0]) )
+-    return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("Cannot find initrd file %s"), argv[0]);
+-
+-  if ( initrd_path != NULL )
+-    grub_free (initrd_path);
++  if (!grub_util_is_regular (argv[0]))
++    return grub_error (GRUB_ERR_FILE_NOT_FOUND,
++		       N_("Cannot find initrd file %s"), argv[0]);
+ 
++  grub_free (initrd_path);
+   initrd_path = grub_xasprintf("%s", argv[0]);
+ 
++  /* We are done - mark ourselves as on longer in use. */
+   grub_dl_unref (my_mod);
+ 
+   return GRUB_ERR_NONE;
+@@ -166,8 +166,10 @@ static grub_command_t cmd_linux, cmd_initrd;
+ 
+ GRUB_MOD_INIT (linux)
+ {
+-  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0, N_("Load Linux."));
+-  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0, N_("Load initrd."));
++  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0,
++				     N_("Load Linux."));
++  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
++				      N_("Load initrd."));
+   my_mod = mod;
+   kernel_path = NULL;
+   initrd_path = NULL;
+-- 
+2.35.1
 
 
