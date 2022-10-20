@@ -1,42 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1olWon-00043I-83
-	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 10:46:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60482)
+	id 1olXEz-0005Ws-Bb
+	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 11:13:50 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49940)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1olWo6-0003U3-A3
- for grub-devel@gnu.org; Thu, 20 Oct 2022 10:46:05 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:52250)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1olWo1-0005P0-KQ
- for grub-devel@gnu.org; Thu, 20 Oct 2022 10:46:02 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44262 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2157497AbiJTOpx (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 20 Oct 2022 16:45:53 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 20 Oct 2022 16:45:22 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: "t.feng" <fengtao40@huawei.com>
-Cc: grub-devel@gnu.org, daniel.kiper@oracle.com, yanan@huawei.com,
- zhaowei23@huawei.com
-Subject: Re: [PATCH] multiboot: fix memory leak
-Message-ID: <20221020144522.fdaws6sqshb5yvyw@tomti.i.net-space.pl>
-References: <20221015104112.2274927-1-fengtao40@huawei.com>
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1olXEl-00051C-0i
+ for grub-devel@gnu.org; Thu, 20 Oct 2022 11:13:37 -0400
+Received: from mo4-p01-ob.smtp.rzone.de ([85.215.255.50]:38319)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1olXEh-0003vR-QD
+ for grub-devel@gnu.org; Thu, 20 Oct 2022 11:13:34 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1666278793;
+ s=strato-dkim-0002; d=aepfle.de;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=WRYwxSjI3fCCW9kQyLlQqS00GsQBKloy3nUEzOqqhr0=;
+ b=KIQ5yh0Asyfp7rVpFm2um9ejkqkt+4DMB7cUwKt74xPv0OBqISn3Mwp28dKQeCe50N
+ 8wt10cINDnuCwiXoykyU3RPEfLvrBJXiwE8cgQ21vmem5tvwCVz0nc8u1rmOg5Xz7Lat
+ FRurzENpVg9qgKtlyYpZ01Z2Clsf8+wtmb8k93M2ofJhv/ICwARHbGpq664y9YGvgjGw
+ 62rFvWRTGoSxUy2uSfZEbgeR41QkYSoTHkn3zNGkcaKsS2zWknfrrEYxK6MqrpvRRKOc
+ fEj8Xq+t38O3EpUYbVDarRFZWpUXME/c45fPHmR2VoG5V3aChv/b2bjj8f8OzKK1Jy8B
+ Qb4g==
+Authentication-Results: strato.com;
+    dkim=none
+X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QLpd5ylWvMDX3y/OuD5rXVisR4VUeIOBm64+d+5WUw9HQ/QxYfWfC38zdrSEMTow=="
+X-RZG-CLASS-ID: mo00
+Received: from sender by smtp.strato.de (RZmta 48.2.0 AUTH)
+ with ESMTPSA id z9e8dfy9KFDD1RW
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Thu, 20 Oct 2022 17:13:13 +0200 (CEST)
+Date: Thu, 20 Oct 2022 17:13:06 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: Denton Liu <liu.denton@gmail.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>, Oskari
+ Pirhonen <xxc3ncoredxx@gmail.com>, mathieu.desnoyers@efficios.com,
+ rharwood@redhat.com, samuel.thibault@ens-lyon.org,
+ debian-bsd@lists.debian.org, xen-devel@lists.xenproject.org
+Subject: Re: [PATCH v4] templates: introduce GRUB_TOP_LEVEL_* vars
+Message-ID: <20221020171306.45c275f9.olaf@aepfle.de>
+In-Reply-To: <Y0+CzFbQXxYiqgPC@generichostname>
+References: <20221017103532.845293-1-liu.denton@gmail.com>
+ <20221018131235.5e70f0bc.olaf@aepfle.de>
+ <Y06w0Oda0sHTHPNW@generichostname>
+ <20221018161821.149ee6fd.olaf@aepfle.de>
+ <Y0+CzFbQXxYiqgPC@generichostname>
+X-Mailer: Claws Mail 20220819T065813.516423bc hat ein Softwareproblem,
+ kann man nichts machen.
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20221015104112.2274927-1-fengtao40@huawei.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; boundary="Sig_/WRwpODX/p.BTjC5WHi9/0jq";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Received-SPF: none client-ip=85.215.255.50; envelope-from=olaf@aepfle.de;
+ helo=mo4-p01-ob.smtp.rzone.de
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -49,97 +70,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Oct 2022 14:46:06 -0000
+X-List-Received-Date: Thu, 20 Oct 2022 15:13:38 -0000
 
-On Sat, Oct 15, 2022 at 06:41:12PM +0800, t.feng via Grub-devel wrote:
-> follow up the commit:
-> eb33e61b31902a5493468895aaf83fa0b4f5f59d
->
-> it seems that old commit can not fix memory leak completely.
+--Sig_/WRwpODX/p.BTjC5WHi9/0jq
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-The commit message should look more or less like that:
+Tue, 18 Oct 2022 21:53:32 -0700 Denton Liu <liu.denton@gmail.com>:
 
-The commit eb33e61b3 (multiboot: fix memory leak) did not fix all
-issues. Fix all of them right now.
+> On Tue, Oct 18, 2022 at 04:18:21PM +0200, Olaf Hering wrote:
+> > Maybe the patch description lacks a specific example how the proposed c=
+hange is supposed to be used in your environment. =20
+> My patch description says:
+> 	Introduce the GRUB_TOP_LEVEL, GRUB_TOP_LEVEL_XEN and
+> 	GRUB_TOP_LEVEL_OS_PROBER variables to allow users to specify the
+> 	top-level entry.
+> and I'm not quite sure how to make it more clear other than, perhaps,
+> explaining what the top-level entry means.
 
-Fixes: eb33e61b3 (multiboot: fix memory leak)
+After reading the patch again, the newly added documentation states:
+"This option should be a path to a kernel image."
 
-Signed-off-by: t.feng <fengtao40@huawei.com>
+I think it needs to be more specific: is it expecting an absolute path, or =
+just the basename of the desired image?
 
-> ---
->  grub-core/loader/multiboot_elfxx.c | 17 +++++++++--------
->  1 file changed, 9 insertions(+), 8 deletions(-)
->
-> diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-> index b76451f73..056992d80 100644
-> --- a/grub-core/loader/multiboot_elfxx.c
-> +++ b/grub-core/loader/multiboot_elfxx.c
-> @@ -246,10 +246,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->  	return grub_errno;
->
->        if (grub_file_seek (mld->file, ehdr->e_shoff) == (grub_off_t) -1)
-> -	{
-> -	  grub_free (shdr);
-> -	  return grub_errno;
-> -	}
-> +	goto fail;
->
->        if (grub_file_read (mld->file, shdr, shnum * ehdr->e_shentsize)
->                != (grub_ssize_t) shnum * ehdr->e_shentsize)
-> @@ -257,7 +254,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->  	  if (!grub_errno)
->  	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
->  			mld->filename);
-> -	  return grub_errno;
-> +	  goto fail;
->  	}
->
->        for (shdrptr = shdr, i = 0; i < shnum;
 
-There is an additional leak in line 271. Please fix it too and double
-check there are no other ones.
+Olaf
 
-> @@ -286,14 +283,15 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->  						  mld->avoid_efi_boot_services);
->  	  if (err != GRUB_ERR_NONE)
->  	    {
-> +	      grub_errno = err;
->  	      grub_dprintf ("multiboot_loader", "Error loading shdr %d\n", i);
-> -	      return err;
-> +	      goto fail;
->  	    }
->  	  src = get_virtual_current_address (ch);
->  	  target = get_physical_target_address (ch);
->
->  	  if (grub_file_seek (mld->file, sh->sh_offset) == (grub_off_t) -1)
-> -	    return grub_errno;
-> +	    goto fail;
->
->            if (grub_file_read (mld->file, src, sh->sh_size)
->                != (grub_ssize_t) sh->sh_size)
-> @@ -301,16 +299,19 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->  	      if (!grub_errno)
->  		grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
->  			    mld->filename);
-> -	      return grub_errno;
-> +	      goto fail;
->  	    }
->  	  sh->sh_addr = target;
->  	}
->        GRUB_MULTIBOOT (add_elfsyms) (shnum, ehdr->e_shentsize,
->  				    shstrndx, shdr);
-> +      return GRUB_ERR_NONE;
->      }
->
->  #undef phdr
->
-> +fail:
+--Sig_/WRwpODX/p.BTjC5WHi9/0jq
+Content-Type: application/pgp-signature
+Content-Description: Digitale Signatur von OpenPGP
 
-Missing space before "fail:" label.
+-----BEGIN PGP SIGNATURE-----
 
-> +  grub_free (shdr);
->    return grub_errno;
->  }
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmNRZYIACgkQ86SN7mm1
+DoBewg/8CgSvlpBoJ4+VNyZOEvHOQF4y5qQkB5WhitIv3GmEztNrEYtLe4lo5MYf
+q/TcIK1B5VMo1axI8E0YZRvDD2e0++DaBBVH/8+MokgLKyMTHRuLAVwwxYXLdHId
+hnWjaB19Z8pJSXddeoDxg0WSDZI881478+zoKA+oOaQPRX/rkxYQ8AodEgPnNNk8
+n747EzPB0rFGhVS6/lPJKWrmLJeApr8LgDmhKao/ECrfoekQGxfGTYoPWrFnA7Fp
+qS/cHBd/cGi6NeCRay6zGgmMQn4B6CqRy62tozAEUS9W9lvibFuL2poH2gnUBflt
+WCmFl3K+2CHTZwXg0SQ24LOc3JW3OPccOZMGJoMIGnHNWx9PC6M96/lHNn+8l+jy
+mYqyggMvfFYJCI6eHAkmCp6/hTamSDFWpRKjm9HmVdcSuoYSNIp69eJulAkVewjO
+AJd0vrqe1k+Qfdl1H7x31+iRKvw4nwdsZweSW8sVG7oHOuQS9Zj/w6C6NtDNNvc5
+BB1P2XUgrmKkJxm+b66KCUUAB6N14KOBmHAIbKeqJ7j6xRMBi1s+9bkz72zXxX//
+HiX0mboyTHE1hUHCSlnZmkMkO7dEsfGXC9F2KHEKulSXXuo64lByjRltcQT5C7sy
+p+P616d6yKHk1GlDGX63q6T9za2mmcz/y+g+n6DDlEGnH4+x/2Q=
+=eJ4i
+-----END PGP SIGNATURE-----
 
-Daniel
+--Sig_/WRwpODX/p.BTjC5WHi9/0jq--
 
