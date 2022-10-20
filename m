@@ -1,39 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1olVG5-0004JO-6b
-	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 09:06:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53604)
+	id 1olVHq-0008Oh-MN
+	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 09:08:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59376)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1olVG0-0003mx-Md
- for grub-devel@gnu.org; Thu, 20 Oct 2022 09:06:44 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:52086)
+ id 1olVHd-0007zM-Vh
+ for grub-devel@gnu.org; Thu, 20 Oct 2022 09:08:34 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:52105)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1olVFa-0004TO-2d
- for grub-devel@gnu.org; Thu, 20 Oct 2022 09:06:20 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44062 "EHLO
+ id 1olVHb-00051R-6q
+ for grub-devel@gnu.org; Thu, 20 Oct 2022 09:08:25 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44066 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2152259AbiJTNFz (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 20 Oct 2022 15:05:55 +0200
+ id S2152259AbiJTNIV (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 20 Oct 2022 15:08:21 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 20 Oct 2022 15:05:53 +0200
+Date: Thu, 20 Oct 2022 15:08:18 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Zhang Boyang <zhangboyang.id@gmail.com>, grub-devel@gnu.org,
- jim945@mail.ru, glin@suse.com, dja@axtens.net,
- droidbittin@gmail.com, heinrich.schuchardt@canonical.com,
- langner.marcel@myiq.de, marcan@marcan.st
-Subject: Re: [RFC PATCH v3 2/2] mm: Separate different types of allocations
- into different regions
-Message-ID: <20221020130553.bxpzkicpy4de7g4y@tomti.i.net-space.pl>
-References: <20221013012919.173082-1-zhangboyang.id@gmail.com>
- <20221013012919.173082-3-zhangboyang.id@gmail.com>
- <Y0p2sxSR8Vs8xyph@tanuki>
+To: Daniel Axtens <dja@axtens.net>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] diskfilter: don't make a RAID array with more than 1024
+ disks
+Message-ID: <20221020130818.fgojutkk23mt5ht4@tomti.i.net-space.pl>
+References: <20221019092322.1299368-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <Y0p2sxSR8Vs8xyph@tanuki>
+In-Reply-To: <20221019092322.1299368-1-dja@axtens.net>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -54,55 +49,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Oct 2022 13:06:45 -0000
+X-List-Received-Date: Thu, 20 Oct 2022 13:08:37 -0000
 
-On Sat, Oct 15, 2022 at 11:00:35AM +0200, Patrick Steinhardt wrote:
-> On Thu, Oct 13, 2022 at 09:29:19AM +0800, Zhang Boyang wrote:
-> > This patch add type infomation to heap regions. Currently there are four
-> > types: GRUB_MM_SIZE_SMALL, GRUB_MM_SIZE_LARGE, GRUB_MM_CLASS_DATA,
-> > GRUB_MM_CLASS_MODULE. Each heap region can have its own mask of
-> > acceptable memory allocation types.
-> >
-> > The GRUB_MM_SIZE_* types denotes the relative size of an allocation.
-> > Allocations lesser than GRUB_MM_GROW_SMALL belong to GRUB_MM_SIZE_SMALL,
-> > otherwise they belong to GRUB_MM_SIZE_LARGE. Thus small and large chunks
-> > can be separated into different heaps. This might help reduce heap
-> > fragmentation.
-> >
-> > The GRUB_MM_CLASS_* types denotes whether an allocation is a module
-> > segment. Module segments are allocated with GRUB_MM_CLASS_MODULE flag
-> > set. Plain data chunks (and module metadata) are allocated with
-> > GRUB_MM_CLASS_DATA flag set. Thus module segments and plain data chunks
-> > can be separated into different heaps.
-> >
-> > On platforms with dynamic heap growth support, when heap space is
-> > exhausted, a new region will be allocated from firmware. The new region
-> > has same type flags as the allocation request itself. The size of new
-> > region will be (size + align + GRUB_MM_MAX_COST) for GRUB_MM_SIZE_LARGE
-> > requests, and (GRUB_MM_GROW_SMALL + GRUB_MM_MAX_COST) for
-> > GRUB_MM_SIZE_SMALL requests, with GRUB_MM_MAX_COST denotes the extra
-> > region management cost.
-> >
-> > On platforms without dynamic heap growth support, default heap will be
-> > created with GRUB_MM_TYPE_ALL, so any type of allocation can be
-> > fulfilled by default heap.
+On Wed, Oct 19, 2022 at 08:23:22PM +1100, Daniel Axtens wrote:
+> This is 'belt and braces' with commit 12e20a6a695f ("disk/diskfilter:
+> Check calloc() result for NULL"): we end up trying to use too much memory
+> in situations like corrupted Linux software raid setups purporting to
+> use a huge number of disks. Simply refuse to permit such configurations.
 >
-> I wonder whether we can again split this patch up into at least two
-> parts: the first one that starts to round memory allocations, and then
-> the second one to introduce memory types. The former would likely not be
-> all that controversial. So by splitting this patch up we can already
-> land the two patches to reorder disk cache invalidation and round
-> requests, both of which should provide immediate benefit to users.
+> 1024 is a bit arbitrary, yes, and I feel a bit like I'm tempting fate
+> here, but I think 1024 disks in an array (that grub has to read to boot!)
+> should be enough for anyone.
 >
-> The introduction of memory request types can then be discussed
-> separately.
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
 
-Yeah, I agree. Though first of all I would prefer fully understand all
-pros and cons of memory request types in the bootloader. At this point
-I would be more than happy if we simplify memory allocator/relocator than
-add more futures to it. I think the bootloader does not need complicated
-allocators covering all corner cases due to its quite short live time.
-I prefer something which is simple and reliable. And probably fast...
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
