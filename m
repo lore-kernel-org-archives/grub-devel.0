@@ -1,42 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1olZSv-0003xg-V3
-	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 13:36:21 -0400
+	id 1olb6i-0002nV-Us
+	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 15:21:33 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1olZSu-0003xX-9D
- for grub-devel@gnu.org; Thu, 20 Oct 2022 13:36:20 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:52590)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1olZSs-0007TP-AZ
- for grub-devel@gnu.org; Thu, 20 Oct 2022 13:36:20 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44590 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2157426AbiJTRgI (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 20 Oct 2022 19:36:08 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 20 Oct 2022 19:36:02 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Markus Scholz <scholz@novelsense.com>
-Cc: grub-devel@gnu.org, phcoder@gmail.com, pmenzel@molgen.mpg.de,
- zhangboyang.id@gmail.com
-Subject: Re: Adding --set to videoinfo to retrieve current video resolution
-Message-ID: <20221020173602.ls3hbhtnwhis4mrl@tomti.i.net-space.pl>
-References: <032301d8de3f$990fe010$cb2fa030$@novelsense.com>
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1olb6f-0002mp-NA
+ for grub-devel@gnu.org; Thu, 20 Oct 2022 15:21:31 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1olb6Q-0002EW-6p
+ for grub-devel@gnu.org; Thu, 20 Oct 2022 15:21:28 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1666293672;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=2BdgxoDZ/+kzofxo6io2OHsObDwwv0n6ttiin+2AcCI=;
+ b=Wq/8KqCgHT02F3cdEvfBXeMZsWPViyTEan0ZJlt66TbQCWSqndsFJENOkW8BDOFzgH6X3l
+ vR7MTWwsALeu0ttAYUDXYWvFbREDAo1IHqRA87PcaEBr1+0avp8383zoqof7U2pe3jYcpY
+ LvsuzNN5qBK0SPDezOqD5dRs3Cc91RU=
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
+ us-mta-246-SRKvPavGM9ibfIXRPTN2DA-1; Thu, 20 Oct 2022 15:21:11 -0400
+X-MC-Unique: SRKvPavGM9ibfIXRPTN2DA-1
+Received: by mail-qt1-f197.google.com with SMTP id
+ d25-20020ac847d9000000b0039d0dd90182so355286qtr.3
+ for <grub-devel@gnu.org>; Thu, 20 Oct 2022 12:21:11 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
+ :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=2BdgxoDZ/+kzofxo6io2OHsObDwwv0n6ttiin+2AcCI=;
+ b=3c+ZD8fYmnvm6DKs6NaCb87yDKc/h5I1lYEyOR0fgCy2GgTvFmTRUoaxSKMmkNcBsd
+ o5bKh5FgBY3Nnags1XSUCuTcS6Vny4926TzeksWLL131Vi5oo3I9O3jbnP9+YKlCBDkK
+ pocLAzDdcpc3VZiIZ5/PKqVlVJOO9u8HNDgKBqufsTRQNY31/uSqnQbqj50AWrltzTsP
+ 7gIXJnvwruDr1mMf5Nz9bQsVoyX0b+jMPECy2cYVCKN2QvRqWBzly5IDUTbC6ea6wfyJ
+ Q1VRaDugbLAxueQr3ybYFHtrw8eYKFOF1Frr8c6krjeP26tO963h32mlV9g0eSF+nYxU
+ MdRA==
+X-Gm-Message-State: ACrzQf2rJERCoTo2ssED6sCd5o8DguNreuwLYH912D+4zLyd6rTSRwW6
+ jV38gn/CtI9PxfK5LyNLb/MsXm2VhuZpCwolY4AGmNMa+IRQ2SdwuK1dVmM93Ogn9otUJxEiy1a
+ dld9Th1pYOiM=
+X-Received: by 2002:a05:622a:58b:b0:39c:fab9:3045 with SMTP id
+ c11-20020a05622a058b00b0039cfab93045mr9860393qtb.26.1666293670637; 
+ Thu, 20 Oct 2022 12:21:10 -0700 (PDT)
+X-Google-Smtp-Source: AMsMyM7A2My5UaV9zTxonR5VQJ+UthCqxPQaMk1MudZOmP3Cymzrs7DwW5pE6OxwfIw6KVx1ZI1mwQ==
+X-Received: by 2002:a05:622a:58b:b0:39c:fab9:3045 with SMTP id
+ c11-20020a05622a058b00b0039cfab93045mr9860368qtb.26.1666293670253; 
+ Thu, 20 Oct 2022 12:21:10 -0700 (PDT)
+Received: from localhost ([2600:4040:520a:8800:7d1c:f0a7:5c44:ed0e])
+ by smtp.gmail.com with ESMTPSA id
+ bq8-20020a05622a1c0800b00394fce5fa64sm6578270qtb.9.2022.10.20.12.21.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 20 Oct 2022 12:21:09 -0700 (PDT)
+From: Robbie Harwood <rharwood@redhat.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Raymund Will <rw@suse.com>, xxc3ncoredxx@gmail.com,
+ John Jolly <jjolly@suse.com>, Javier Martinez Canillas <javierm@redhat.com>
+Subject: Re: [PATCH v5 1/1] Add support for grub-emu to kexec Linux menu
+ entries
+In-Reply-To: <20221020134130.q6b6xnph2kswxlfb@tomti.i.net-space.pl>
+References: <20221019185000.74493-1-rharwood@redhat.com>
+ <20221019185000.74493-2-rharwood@redhat.com>
+ <20221020134130.q6b6xnph2kswxlfb@tomti.i.net-space.pl>
+Date: Thu, 20 Oct 2022 15:20:58 -0400
+Message-ID: <jlgzgdqti79.fsf@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <032301d8de3f$990fe010$cb2fa030$@novelsense.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -22
+X-Spam_score: -2.3
+X-Spam_bar: --
+X-Spam_report: (-2.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.251,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ SPF_HELO_NONE=0.001, T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -49,218 +89,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Oct 2022 17:36:20 -0000
+X-List-Received-Date: Thu, 20 Oct 2022 19:21:31 -0000
 
-Adding Paul, Vladimir, and Zhang...
+--=-=-=
+Content-Type: text/plain
 
-On Wed, Oct 12, 2022 at 03:36:13PM +0200, Markus Scholz wrote:
-> Dear Grub Developers,
->
-> recently we faced the problem the author in this old thread faced:
-> - https://lists.gnu.org/archive/html/grub-devel/2012-10/msg00009.html
->
-> Ie. our theme wouldn't display properly due to different screen resolutions.
-> Hence, I wanted to change specifically the font size of our theme given the
-> current resolution.
-> While the videoinfo module provides info about the current resolution I
-> wasn't able to
-> discover any way to get the info from the booted grub.
->
-> Following the aforementioned thread, I therefore patched the videoinfo mod
-> to add the ability
-> of a -set switch just like commands like "smbinfo" or "search" have.
->
-> Ie. the documentation of the videoinfo call could change as follows:
->
-> Command: videoinfo [--set var | [WxH]xD]
->
->     Retrieve available video modes. If --set is given, assign the currently
-> active resolution to var.
->     If --set is not provided the available video modes are listed.
->     If resolution is given, show only matching modes.
->
-> Attached is my patch proposal for the module; I probably made a lot mistakes
-> wrt.
-> coding style and guidelines - please bear with me.
->
-> I would be grateful regarding feedback what I could do / how I could improve
-> the patch to make it part of grub? If it possible at all with this approach?
+Daniel Kiper <dkiper@net-space.pl> writes:
 
-I think fix for similar problem has been proposed here [1] and
-I commented it here [2]. Sadly it ended in limbo. Could you work
-with Zhang on this issue?
+> On Wed, Oct 19, 2022 at 02:50:00PM -0400, Robbie Harwood wrote:
+>
+>> diff --git a/grub-core/kern/emu/misc.c b/grub-core/kern/emu/misc.c
+>> index d0e7a107e7..521220b49d 100644
+>> --- a/grub-core/kern/emu/misc.c
+>> +++ b/grub-core/kern/emu/misc.c
+>> @@ -39,6 +39,7 @@
+>>  #include <grub/emu/misc.h>
+>>
+>>  int verbosity;
+>> +int kexecute;
+>
+> We have bool type now so I would use it here. Or at least try it does
+> not break other builds... :-)
 
-Daniel
+As written, it's not actually a boolean... it keeps track of how many
+times the flag has been passed, and that's how the "pass twice" behavior
+is implemented.
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2022-06/msg00143.html
-[2] https://lists.gnu.org/archive/html/grub-devel/2022-07/msg00027.html
+Be well,
+--Robbie
 
-> Thank you for your reply & best,
-> Markus
->
-> ---
->
-> --- grub-mod/grub-core/commands/videoinfo.c	2022-10-12
-> 13:30:54.992451000 +0000
-> +++ grub/grub-core/commands/videoinfo.c	2022-10-12 13:31:37.715512000 +0000
-> @@ -30,7 +30,6 @@ GRUB_MOD_LICENSE ("GPLv3+");
->  struct hook_ctx
->  {
->    unsigned height, width, depth;
-> -  unsigned char set_variable;
->    struct grub_video_mode_info *current_mode;
->  };
->
-> @@ -39,9 +38,6 @@ hook (const struct grub_video_mode_info
->  {
->    struct hook_ctx *ctx = hook_arg;
->
-> -  if (ctx->set_variable) /* if variable should be set don't print all modes
-> */
-> -    return 0;
-> -
->    if (ctx->height && ctx->width && (info->width != ctx->width ||
-> info->height != ctx->height))
->      return 0;
->
-> @@ -136,40 +132,31 @@ grub_cmd_videoinfo (grub_command_t cmd _
->    grub_video_adapter_t adapter;
->    grub_video_driver_id_t id;
->    struct hook_ctx ctx;
-> -
-> -  ctx.height = ctx.width = ctx.depth = ctx.set_variable = 0;
-> -
-> +
-> +  ctx.height = ctx.width = ctx.depth = 0;
->    if (argc)
->      {
-> -      if (argc == 2 && grub_memcmp(args[0], "--set", sizeof ("--set") - 1)
-> == 0 )
-> -  ctx.set_variable = 1;
-> -      else
-> -        {
->        const char *ptr;
->        ptr = args[0];
->        ctx.width = grub_strtoul (ptr, &ptr, 0);
->        if (grub_errno)
-> -  return grub_errno;
-> +	return grub_errno;
->        if (*ptr != 'x')
-> -  return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> -        N_("invalid video mode specification `%s'"),
-> -        args[0]);
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +			   N_("invalid video mode specification `%s'"),
-> +			   args[0]);
->        ptr++;
->        ctx.height = grub_strtoul (ptr, &ptr, 0);
->        if (grub_errno)
-> -  return grub_errno;
-> +	return grub_errno;
->        if (*ptr == 'x')
-> -  {
-> -    ptr++;
-> -    ctx.depth = grub_strtoul (ptr, &ptr, 0);
-> -    if (grub_errno)
-> -      return grub_errno;
-> -  }
-> -        }
-> -
-> +	{
-> +	  ptr++;
-> +	  ctx.depth = grub_strtoul (ptr, &ptr, 0);
-> +	  if (grub_errno)
-> +	    return grub_errno;
-> +	}
->      }
-> -
-> -
->
->  #ifdef GRUB_MACHINE_PCBIOS
->    if (grub_strcmp (cmd->name, "vbeinfo") == 0)
-> @@ -177,23 +164,20 @@ grub_cmd_videoinfo (grub_command_t cmd _
->  #endif
->
->    id = grub_video_get_driver_id ();
-> -  if (!ctx.set_variable)
-> -    {
-> -grub_puts_ (N_("List of supported video modes:"));
-> -grub_puts_ (N_("Legend: mask/position=red/green/blue/reserved"));
-> -    }
-> -
-> +
-> +  grub_puts_ (N_("List of supported video modes:"));
-> +  grub_puts_ (N_("Legend: mask/position=red/green/blue/reserved"));
-> +
->    FOR_VIDEO_ADAPTERS (adapter)
->    {
->      struct grub_video_mode_info info;
->      struct grub_video_edid_info edid_info;
-> -    if (!ctx.set_variable)
-> -  grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
-> +
-> +    grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
->
->      if (!adapter->iterate)
->        {
-> -        if (!ctx.set_variable)
-> -    grub_puts_ (N_("  No info available"));
-> +	grub_puts_ (N_("  No info available"));
->  	continue;
->        }
->
-> @@ -202,18 +186,7 @@ grub_puts_ (N_("Legend: mask/position=re
->      if (adapter->id == id)
->        {
->  	if (grub_video_get_info (&info) == GRUB_ERR_NONE)
-> -    {
-> -      ctx.current_mode = &info;
-> -      if (ctx.set_variable)
-> -        {
-> -    /* set grub env var to current mode */
-> -    char screen_wxh[20];
-> -    unsigned int width = info.width;
-> -    unsigned int height = info.height;
-> -    grub_snprintf (screen_wxh, 20, "%ux%u", width, height);
-> -    grub_env_set (args[1], screen_wxh);
-> -        }
-> -    }
-> +	  ctx.current_mode = &info;
->  	else
->  	  /* Don't worry about errors.  */
->  	  grub_errno = GRUB_ERR_NONE;
-> @@ -263,26 +236,19 @@ GRUB_MOD_INIT(videoinfo)
->  			       /* TRANSLATORS: "x" has to be entered in,
->  				  like an identifier, so please don't
->  				  use better Unicode codepoints.  */
-> -			       N_("[--set var | [WxH]xD]"),
-> -			       N_("Retrieve available video modes. "
-> -             "--set is given, assign the currently"
-> -             "active resolution to var. If --set "
-> -             "is not provided the available video "
-> -             "modes are listed. If resolution is "
-> -             "given, show only matching modes."));
-> -
-> +			       N_("[WxH[xD]]"),
-> +			       N_("List available video modes. If "
-> +				     "resolution is given show only modes"
-> +				     " matching it."));
->  #ifdef GRUB_MACHINE_PCBIOS
->    cmd_vbe = grub_register_command ("vbeinfo", grub_cmd_videoinfo,
->  				   /* TRANSLATORS: "x" has to be entered in,
->  				      like an identifier, so please don't
->  				      use better Unicode codepoints.  */
-> -				   N_("[--set var | [WxH]xD]"),
-> -           N_("Retrieve available video modes. "
-> -           "--set is given, assign the currently"
-> -           "active resolution to var. If --set "
-> -           "is not provided the available video "
-> -           "modes are listed. If resolution is "
-> -           "given, show only matching modes."));
-> +				   N_("[WxH[xD]]"),
-> +				   N_("List available video modes. If "
-> +				      "resolution is given show only modes"
-> +				      " matching it."));
->  #endif
->  }
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmNRn5oUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEKZLA/+OxjsGoYP2NGjq5tQ+uLsRp6FPw2a
+ZvwR7rks2NWMx25gVQVBs/vKXtnE5IR18qX6LuS05qpOl5coYAj7Vr2EGawUxgyQ
+ypt2XN7cKgmoyS6F8dlQ3vgjhrGU4jTOPk7Txf3MrfOIA3wXw1Z2CyH7UjUY8A6k
+aOdN0c/Ox7t5Aq8hYtmwntPGy6xmvmaMzu5NCxZk6TSs05E3BQn660pfVnNAws+Y
+/q714T+2rkxfF1alxBWvidiL7LvJLFhuHundLy59r+c/0ymknp+hUBSwT9dlxJvB
++tK3bUeWk5jdxsQmW6aPtUniI7/mww9ehl3F0Lv0KvAR9Y+TQJJkIUdsXptXMiky
+3SlpUEN01lZIe1FIlPxYsv6Ag2HneXhoyaHiCCA6IlgytYfroYaaghOhrx4rY2b+
+joeK4u//POuWzqI7UuCErEK/xPdQuQArfJt8V0zI5m+qF9AT1fawXcx6WiP1+WAm
+qijE524gZyOulT2tmNY3r2w4TziAvGeaFDYp9NjzSTZiRPSNUPtCBnJ7VF6fnA7W
+eka+iu0mVI5TLMrt4rwcFiqpbhIcu98O4WoSgDB136WD4/bWlFs5Fw8v/Xqa0wjS
+HRPFxZAsUeeVYWR4xQXTsymGeIWciIxgU8Ip2cMFS0gZ5J03cHLYgM1e0uyGRQM3
+0mORPlSxx4XPlfw=
+=yVpQ
+-----END PGP SIGNATURE-----
+--=-=-=--
+
 
