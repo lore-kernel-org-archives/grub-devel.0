@@ -1,70 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1olcn5-00039o-Kg
-	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:23 -0400
+	id 1olcn6-0003Am-2O
+	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:24 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1olcn4-00037l-Fa
+ id 1olcn4-00038l-VC
  for grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:22 -0400
 Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1olcn2-0002P1-HJ
+ id 1olcn2-0002P2-UV
  for grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:22 -0400
 Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 29KKggDY019175
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 29KKaUtG019176
  for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:18 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
- subject : date : message-id : in-reply-to : references; s=corp-2022-7-12;
- bh=j14qQ13JicViWgTSW1cp+mGkqDK1CeOytJxbOvBML70=;
- b=JChspgy2e+4/+huILcPo/hH9XuT+KmI2inlQK7F3I88bbX5lz0ACf2XjIt/C1ylpffuS
- ocWmMm31xuXaovkqKJe/lxr/n505qJa4xs99h6GY6RGL7xbPlEWngUDu4X05448fbK5D
- Sp6WkvgE2jG45tzZNMR5SfLCzj3NavZ59SwT8S+jz1empXTZL1iKJsiqlosOYw888T8O
- qnAskmqgeRLt/gBZ1JMe5Gu50RfLnYV/kDi6PJGlvT0EcDoFRGNcIlRwc02VnNswTEkC
- pSJIu4Wd3u+dkzO0z36WUoSs/Xvk2vYb1Wp8YY+jTrSviuUYdTXkFTXg/bunzpuBRR+d tg== 
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3k7ndtqbf8-1
+ subject : date : message-id; s=corp-2022-7-12;
+ bh=cN0T2iCKREu7Fp1919BAyXkHbKPSSOEp53qtxbb5rzU=;
+ b=dFGdFp4p5Dnajp53dQwlgzcyu43vQaGqYGFG3Uia04rUyQEcA5JZ655BZz+WvSibqYWk
+ LSawGhYNRaqXjjV8PZBoz/z5oiiEbvNvlKu8syB4eaVX+FAv0T1guCvArecFEFFJfiiQ
+ 6R0chpMIr2xCoxM4wJsuiu4MvLbYsuwdP1BrjtWuP9gThcHBrNNYzP+Y1lOrGBrIIYAD
+ zxWZTTClGoDqAvmOlRk/yNdPsn1SbKdU+FV6fFNyBpbxA8WvtVQdPUQWcO/YBM5nFiQX
+ fp8InRvCIAi6VFyVHZ4HlztxZtivBOGN3BhSox4n+4zSlw3SYBE2opjeYlaa21VH+/9z 2g== 
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3k7ndtqbf6-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
  for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:18 +0000
 Received: from pps.filterd
- (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 29KL3XAI038711
- for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:12 GMT
-Received: from pps.reinject (localhost [127.0.0.1])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 3k8hr2mv16-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:12 +0000
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 29KL6vkr019682
+ (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
+ with ESMTP id 29KIEjhx014740
  for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:11 GMT
+Received: from pps.reinject (localhost [127.0.0.1])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3k8hu950gv-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:11 +0000
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 29KL9AXg015829
+ for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:10 GMT
 Received: from localhost (dhcp-10-152-14-18.usdhcp.oraclecorp.com
  [10.152.14.18])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
- 3k8hr2mv0v-1; Thu, 20 Oct 2022 21:09:11 +0000
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
+ 3k8hu950gh-1; Thu, 20 Oct 2022 21:09:10 +0000
 From: Alec Brown <alec.r.brown@oracle.com>
 To: grub-devel@gnu.org
 Cc: daniel.kiper@oracle.com, alec.r.brown@oracle.com, darren.kenny@oracle.com
-Subject: [PATCH 1/2] video/readers: Add artificial limit to image dimensions
-Date: Thu, 20 Oct 2022 17:11:13 -0400
-Message-Id: <1666300274-2151-2-git-send-email-alec.r.brown@oracle.com>
+Subject: [PATCH 0/2] Fix Coverity untrusted loop bound bugs in jpeg.c
+Date: Thu, 20 Oct 2022 17:11:12 -0400
+Message-Id: <1666300274-2151-1-git-send-email-alec.r.brown@oracle.com>
 X-Mailer: git-send-email 1.8.3.1
-In-Reply-To: <1666300274-2151-1-git-send-email-alec.r.brown@oracle.com>
-References: <1666300274-2151-1-git-send-email-alec.r.brown@oracle.com>
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.205,Aquarius:18.0.895,Hydra:6.0.545,FMLib:17.11.122.1
  definitions=2022-10-20_11,2022-10-20_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- adultscore=0 bulkscore=0
- malwarescore=0 phishscore=0 mlxlogscore=999 spamscore=0 mlxscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2209130000
- definitions=main-2210200132
-X-Proofpoint-ORIG-GUID: 7A5EPBleEglqbj1OGy4vczAaWOyZV6MD
-X-Proofpoint-GUID: 7A5EPBleEglqbj1OGy4vczAaWOyZV6MD
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ mlxlogscore=232
+ malwarescore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
+ mlxscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2209130000 definitions=main-2210200132
+X-Proofpoint-ORIG-GUID: 3ZpwYgJK4Cz3itz27HNDfekL2sPgTY0l
+X-Proofpoint-GUID: 3ZpwYgJK4Cz3itz27HNDfekL2sPgTY0l
 Received-SPF: pass client-ip=205.220.165.32;
  envelope-from=alec.r.brown@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
@@ -86,107 +84,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Oct 2022 21:09:22 -0000
+X-List-Received-Date: Thu, 20 Oct 2022 21:09:23 -0000
 
-In grub-core/video/readers/jpeg.c, the height and width of a JPEG image don't
-have an upper limit for how big the JPEG image can be. In coverity, this is
-getting flagged as an untrusted loop bound. This issue can also seen in PNG and
-TGA format images as well but coverity isn't flagging it. To prevent this, the
-constant IMAGE_HW_MAX_PX is being added to bitmap.h, which has a value of 16384,
-to act as an artifical limit and restrict the height and width of images. This
-value was picked as it is double the current max resolution size, which is 8K.
+In grub-core/video/readers/jpeg.c, Coverity identified an untrusted loop bound
+bug. After resolving this bug, a private Coverity scan identified another
+untrusted loop bound bug in a different function. Since this bug only shows up
+after resolving the first bug, there isn't a CID for the second bug.
 
-Fixes: CID 292450
+The Coverity bugs being addressed are:
+CID 292450
 
-Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
----
- docs/grub.texi                 | 3 ++-
- grub-core/video/readers/jpeg.c | 6 +++++-
- grub-core/video/readers/png.c  | 6 +++++-
- grub-core/video/readers/tga.c  | 7 +++++++
- include/grub/bitmap.h          | 2 ++
- 5 files changed, 21 insertions(+), 3 deletions(-)
+Alec Brown (2):
+      video/readers: Add artificial limit to image dimensions
+      video/readers/jpeg: Check next_marker is within file size
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 9835c878a..d448ca969 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1507,7 +1507,8 @@ resolution.  @xref{gfxmode}.
- Set a background image for use with the @samp{gfxterm} graphical terminal.
- The value of this option must be a file readable by GRUB at boot time, and
- it must end with @file{.png}, @file{.tga}, @file{.jpg}, or @file{.jpeg}.
--The image will be scaled if necessary to fit the screen.
-+The image will be scaled if necessary to fit the screen. Image height and
-+width will be restricted by an artificial limit of 16384.
- 
- @item GRUB_THEME
- Set a theme for use with the @samp{gfxterm} graphical terminal.
-diff --git a/grub-core/video/readers/jpeg.c b/grub-core/video/readers/jpeg.c
-index e31602f76..0eeea0e63 100644
---- a/grub-core/video/readers/jpeg.c
-+++ b/grub-core/video/readers/jpeg.c
-@@ -301,7 +301,11 @@ grub_jpeg_decode_sof (struct grub_jpeg_data *data)
-   data->image_height = grub_jpeg_get_word (data);
-   data->image_width = grub_jpeg_get_word (data);
- 
--  if ((!data->image_height) || (!data->image_width))
-+  grub_dprintf ("jpeg", "image height: %d\n", data->image_height);
-+  grub_dprintf ("jpeg", "image width: %d\n", data->image_width);
-+
-+  if ((!data->image_height) || (!data->image_width) ||
-+      (data->image_height > IMAGE_HW_MAX_PX) || (data->image_width > IMAGE_HW_MAX_PX))
-     return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid image size");
- 
-   cc = grub_jpeg_get_byte (data);
-diff --git a/grub-core/video/readers/png.c b/grub-core/video/readers/png.c
-index 54dfedf43..d658cbb0e 100644
---- a/grub-core/video/readers/png.c
-+++ b/grub-core/video/readers/png.c
-@@ -252,7 +252,11 @@ grub_png_decode_image_header (struct grub_png_data *data)
-   data->image_width = grub_png_get_dword (data);
-   data->image_height = grub_png_get_dword (data);
- 
--  if ((!data->image_height) || (!data->image_width))
-+  grub_dprintf ("png", "image height: %d\n", data->image_height);
-+  grub_dprintf ("png", "image width: %d\n", data->image_width);
-+
-+  if ((!data->image_height) || (!data->image_width) ||
-+      (data->image_height > IMAGE_HW_MAX_PX) || (data->image_width > IMAGE_HW_MAX_PX))
-     return grub_error (GRUB_ERR_BAD_FILE_TYPE, "png: invalid image size");
- 
-   color_bits = grub_png_get_byte (data);
-diff --git a/grub-core/video/readers/tga.c b/grub-core/video/readers/tga.c
-index a9ec3a1b6..f2f563d06 100644
---- a/grub-core/video/readers/tga.c
-+++ b/grub-core/video/readers/tga.c
-@@ -340,6 +340,13 @@ grub_video_reader_tga (struct grub_video_bitmap **bitmap,
-   data.image_width = grub_le_to_cpu16 (data.hdr.image_width);
-   data.image_height = grub_le_to_cpu16 (data.hdr.image_height);
- 
-+  grub_dprintf ("tga", "image height: %d\n", data.image_height);
-+  grub_dprintf ("tga", "image width: %d\n", data.image_width);
-+
-+  /* Check image height and width are within restrictions */
-+  if ((data.image_height > IMAGE_HW_MAX_PX) || (data.image_width > IMAGE_HW_MAX_PX))
-+    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "tga: invalid image size");
-+
-   /* Check that bitmap encoding is supported.  */
-   switch (data.hdr.image_type)
-     {
-diff --git a/include/grub/bitmap.h b/include/grub/bitmap.h
-index 5728f8ca3..149d37bfe 100644
---- a/include/grub/bitmap.h
-+++ b/include/grub/bitmap.h
-@@ -24,6 +24,8 @@
- #include <grub/types.h>
- #include <grub/video.h>
- 
-+#define IMAGE_HW_MAX_PX		16384
-+
- struct grub_video_bitmap
- {
-   /* Bitmap format description.  */
--- 
-2.27.0
+ docs/grub.texi                 |  3 ++-
+ grub-core/video/readers/jpeg.c | 12 +++++++++++-
+ grub-core/video/readers/png.c  |  6 +++++-
+ grub-core/video/readers/tga.c  |  7 +++++++
+ include/grub/bitmap.h          |  2 ++
+ 5 files changed, 27 insertions(+), 3 deletions(-)
 
 
