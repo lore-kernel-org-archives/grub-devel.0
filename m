@@ -1,72 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1olcn3-00035d-Fs
-	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:21 -0400
+	id 1olcn5-00039o-Kg
+	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:23 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1olcn1-00032Z-Ui
- for grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:19 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
+ id 1olcn4-00037l-Fa
+ for grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:22 -0400
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1olcn0-0002Jq-5f
- for grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:19 -0400
-Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 29KKkmDX027814
- for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:13 GMT
+ id 1olcn2-0002P1-HJ
+ for grub-devel@gnu.org; Thu, 20 Oct 2022 17:09:22 -0400
+Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 29KKggDY019175
+ for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:18 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references; s=corp-2022-7-12;
- bh=wBT2o40UScrdWae+d0iah2UL0TmbvXFnc584WgA27XQ=;
- b=VNoePf+1PxichCs7e8WxA5dF4lkM32Eyu1KKYkStckgsg9IcOQDSHwXmQgistE3bVOww
- VNUMvLNpzvPDfXSqzGkSJu2SI1RobmogLJfUiBuT3dkc4WiG2bpnTGvyBTTaZb8TjpM9
- oKetHn3PxtO51KDgou9vw1TJKI6VbGJpUVGiIz30VxQ4MsFHp/9Hs7W5ArNpNzYn/AKh
- YUk1xhKxLowOX3vftUBADTvTPi6Elh5MDr1Zfw3cQbH+yWHTbv88FeVORC7fCyXU8+zV
- RuaoVtEUI2f1behVNCGrqZZ8Vl5iNcftMgewWs8xjedjzDihRrpjBQD/pXHyC2TBj0rh 7A== 
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3k7mu06tuh-1
+ bh=j14qQ13JicViWgTSW1cp+mGkqDK1CeOytJxbOvBML70=;
+ b=JChspgy2e+4/+huILcPo/hH9XuT+KmI2inlQK7F3I88bbX5lz0ACf2XjIt/C1ylpffuS
+ ocWmMm31xuXaovkqKJe/lxr/n505qJa4xs99h6GY6RGL7xbPlEWngUDu4X05448fbK5D
+ Sp6WkvgE2jG45tzZNMR5SfLCzj3NavZ59SwT8S+jz1empXTZL1iKJsiqlosOYw888T8O
+ qnAskmqgeRLt/gBZ1JMe5Gu50RfLnYV/kDi6PJGlvT0EcDoFRGNcIlRwc02VnNswTEkC
+ pSJIu4Wd3u+dkzO0z36WUoSs/Xvk2vYb1Wp8YY+jTrSviuUYdTXkFTXg/bunzpuBRR+d tg== 
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3k7ndtqbf8-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:13 +0000
+ for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:18 +0000
 Received: from pps.filterd
- (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 29KKs0fe014683
+ (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
+ with ESMTP id 29KL3XAI038711
  for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:12 GMT
 Received: from pps.reinject (localhost [127.0.0.1])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 3k8hu950h9-1
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3k8hr2mv16-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
  for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:12 +0000
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 29KL9CfM015864
- for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:12 GMT
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 29KL6vkr019682
+ for <grub-devel@gnu.org>; Thu, 20 Oct 2022 21:09:11 GMT
 Received: from localhost (dhcp-10-152-14-18.usdhcp.oraclecorp.com
  [10.152.14.18])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
- 3k8hu950h3-1; Thu, 20 Oct 2022 21:09:12 +0000
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
+ 3k8hr2mv0v-1; Thu, 20 Oct 2022 21:09:11 +0000
 From: Alec Brown <alec.r.brown@oracle.com>
 To: grub-devel@gnu.org
 Cc: daniel.kiper@oracle.com, alec.r.brown@oracle.com, darren.kenny@oracle.com
-Subject: [PATCH 2/2] video/readers/jpeg: Check next_marker is within file size
-Date: Thu, 20 Oct 2022 17:11:14 -0400
-Message-Id: <1666300274-2151-3-git-send-email-alec.r.brown@oracle.com>
+Subject: [PATCH 1/2] video/readers: Add artificial limit to image dimensions
+Date: Thu, 20 Oct 2022 17:11:13 -0400
+Message-Id: <1666300274-2151-2-git-send-email-alec.r.brown@oracle.com>
 X-Mailer: git-send-email 1.8.3.1
 In-Reply-To: <1666300274-2151-1-git-send-email-alec.r.brown@oracle.com>
 References: <1666300274-2151-1-git-send-email-alec.r.brown@oracle.com>
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.205,Aquarius:18.0.895,Hydra:6.0.545,FMLib:17.11.122.1
  definitions=2022-10-20_11,2022-10-20_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- mlxlogscore=999
- malwarescore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
- mlxscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2209130000 definitions=main-2210200132
-X-Proofpoint-ORIG-GUID: N9lK2_TqdTfj9hhoQAhudOMy02raEkxc
-X-Proofpoint-GUID: N9lK2_TqdTfj9hhoQAhudOMy02raEkxc
-Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ adultscore=0 bulkscore=0
+ malwarescore=0 phishscore=0 mlxlogscore=999 spamscore=0 mlxscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2209130000
+ definitions=main-2210200132
+X-Proofpoint-ORIG-GUID: 7A5EPBleEglqbj1OGy4vczAaWOyZV6MD
+X-Proofpoint-GUID: 7A5EPBleEglqbj1OGy4vczAaWOyZV6MD
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=alec.r.brown@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -86,36 +86,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Oct 2022 21:09:20 -0000
+X-List-Received-Date: Thu, 20 Oct 2022 21:09:22 -0000
 
-In grub-core/video/readers/jpeg.c, the function grub_jpeg_decode_huff_table()
-has the variable next_marker which reads data from grub_jpeg_get_word() and
-then uses it as an upper limit in a while loop. However, the function isn't
-checking that next_marker is within the file size, so this check is being added
-to the function.
+In grub-core/video/readers/jpeg.c, the height and width of a JPEG image don't
+have an upper limit for how big the JPEG image can be. In coverity, this is
+getting flagged as an untrusted loop bound. This issue can also seen in PNG and
+TGA format images as well but coverity isn't flagging it. To prevent this, the
+constant IMAGE_HW_MAX_PX is being added to bitmap.h, which has a value of 16384,
+to act as an artifical limit and restrict the height and width of images. This
+value was picked as it is double the current max resolution size, which is 8K.
+
+Fixes: CID 292450
 
 Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
 ---
- grub-core/video/readers/jpeg.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ docs/grub.texi                 | 3 ++-
+ grub-core/video/readers/jpeg.c | 6 +++++-
+ grub-core/video/readers/png.c  | 6 +++++-
+ grub-core/video/readers/tga.c  | 7 +++++++
+ include/grub/bitmap.h          | 2 ++
+ 5 files changed, 21 insertions(+), 3 deletions(-)
 
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 9835c878a..d448ca969 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1507,7 +1507,8 @@ resolution.  @xref{gfxmode}.
+ Set a background image for use with the @samp{gfxterm} graphical terminal.
+ The value of this option must be a file readable by GRUB at boot time, and
+ it must end with @file{.png}, @file{.tga}, @file{.jpg}, or @file{.jpeg}.
+-The image will be scaled if necessary to fit the screen.
++The image will be scaled if necessary to fit the screen. Image height and
++width will be restricted by an artificial limit of 16384.
+ 
+ @item GRUB_THEME
+ Set a theme for use with the @samp{gfxterm} graphical terminal.
 diff --git a/grub-core/video/readers/jpeg.c b/grub-core/video/readers/jpeg.c
-index 0eeea0e63..c0f95fbf9 100644
+index e31602f76..0eeea0e63 100644
 --- a/grub-core/video/readers/jpeg.c
 +++ b/grub-core/video/readers/jpeg.c
-@@ -199,6 +199,12 @@ grub_jpeg_decode_huff_table (struct grub_jpeg_data *data)
-   next_marker = data->file->offset;
-   next_marker += grub_jpeg_get_word (data);
+@@ -301,7 +301,11 @@ grub_jpeg_decode_sof (struct grub_jpeg_data *data)
+   data->image_height = grub_jpeg_get_word (data);
+   data->image_width = grub_jpeg_get_word (data);
  
-+  if (next_marker > data->file->size)
-+    {
-+      /* Should never be set beyond the size of the file. */
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid next reference");
-+    }
+-  if ((!data->image_height) || (!data->image_width))
++  grub_dprintf ("jpeg", "image height: %d\n", data->image_height);
++  grub_dprintf ("jpeg", "image width: %d\n", data->image_width);
 +
-   while (data->file->offset + sizeof (count) + 1 <= next_marker)
++  if ((!data->image_height) || (!data->image_width) ||
++      (data->image_height > IMAGE_HW_MAX_PX) || (data->image_width > IMAGE_HW_MAX_PX))
+     return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid image size");
+ 
+   cc = grub_jpeg_get_byte (data);
+diff --git a/grub-core/video/readers/png.c b/grub-core/video/readers/png.c
+index 54dfedf43..d658cbb0e 100644
+--- a/grub-core/video/readers/png.c
++++ b/grub-core/video/readers/png.c
+@@ -252,7 +252,11 @@ grub_png_decode_image_header (struct grub_png_data *data)
+   data->image_width = grub_png_get_dword (data);
+   data->image_height = grub_png_get_dword (data);
+ 
+-  if ((!data->image_height) || (!data->image_width))
++  grub_dprintf ("png", "image height: %d\n", data->image_height);
++  grub_dprintf ("png", "image width: %d\n", data->image_width);
++
++  if ((!data->image_height) || (!data->image_width) ||
++      (data->image_height > IMAGE_HW_MAX_PX) || (data->image_width > IMAGE_HW_MAX_PX))
+     return grub_error (GRUB_ERR_BAD_FILE_TYPE, "png: invalid image size");
+ 
+   color_bits = grub_png_get_byte (data);
+diff --git a/grub-core/video/readers/tga.c b/grub-core/video/readers/tga.c
+index a9ec3a1b6..f2f563d06 100644
+--- a/grub-core/video/readers/tga.c
++++ b/grub-core/video/readers/tga.c
+@@ -340,6 +340,13 @@ grub_video_reader_tga (struct grub_video_bitmap **bitmap,
+   data.image_width = grub_le_to_cpu16 (data.hdr.image_width);
+   data.image_height = grub_le_to_cpu16 (data.hdr.image_height);
+ 
++  grub_dprintf ("tga", "image height: %d\n", data.image_height);
++  grub_dprintf ("tga", "image width: %d\n", data.image_width);
++
++  /* Check image height and width are within restrictions */
++  if ((data.image_height > IMAGE_HW_MAX_PX) || (data.image_width > IMAGE_HW_MAX_PX))
++    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "tga: invalid image size");
++
+   /* Check that bitmap encoding is supported.  */
+   switch (data.hdr.image_type)
      {
-       id = grub_jpeg_get_byte (data);
+diff --git a/include/grub/bitmap.h b/include/grub/bitmap.h
+index 5728f8ca3..149d37bfe 100644
+--- a/include/grub/bitmap.h
++++ b/include/grub/bitmap.h
+@@ -24,6 +24,8 @@
+ #include <grub/types.h>
+ #include <grub/video.h>
+ 
++#define IMAGE_HW_MAX_PX		16384
++
+ struct grub_video_bitmap
+ {
+   /* Bitmap format description.  */
 -- 
 2.27.0
 
