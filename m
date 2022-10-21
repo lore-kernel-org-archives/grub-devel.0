@@ -1,61 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ols9V-0008HX-0Q
-	for mharc-grub-devel@gnu.org; Fri, 21 Oct 2022 09:33:40 -0400
+	id 1ols9U-0008F1-Ny
+	for mharc-grub-devel@gnu.org; Fri, 21 Oct 2022 09:33:32 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
- id 1ols9G-0007wL-Jd
+ id 1ols9G-0007wM-M7
  for grub-devel@gnu.org; Fri, 21 Oct 2022 09:33:19 -0400
 Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <darren.kenny@oracle.com>)
- id 1ols9B-0006XZ-B2
+ id 1ols9A-0006XQ-UO
  for grub-devel@gnu.org; Fri, 21 Oct 2022 09:33:18 -0400
 Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 29LD4J7r018891;
- Fri, 21 Oct 2022 13:33:09 GMT
+ by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 29LD4JI2018888;
+ Fri, 21 Oct 2022 13:33:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references : mime-version :
  content-transfer-encoding; s=corp-2022-7-12;
- bh=Dm8oewW8nrqGa97kndQxvWlrHVYWiePvvZLqUnPJ+kY=;
- b=Fv+ZbgEHNCyD5TfgFlvSmsTkM3J6sKRb7ElwRpcCuGful3qcla27KssWAHvoJy+aowuP
- 5osGbKJY1aOkCz8Jvehd65FZAe9s50URRfbHAO9veY4fTzWhDLQ8f6rXIcbA9hBdxopx
- OwY/tM/veGwQ4Ex04ulmcPxLw4HXfIaPXgDvNxDOgZPizGYwx3rKMfO+maiMrcvpyS43
- GXk5uMK2HBFq+xpuiWDEHu/7w+wiAz9UWchSt2WR7gBdYNQXcRnuUHvuE+lhAvuyOEIL
- f/4ZYafDMY2J2mWxkH9u42ClAfVrr+nDry73jakGFdnNTMo2gDGh2ng/wXaIs+pz1yLc Xw== 
+ bh=uFaz0Aq5RI8Gj/n8VTh0i+19O+6dWJbGfd8KHIAHELI=;
+ b=1vysRbu/Rt+zo9ysc6dHVjJD0BVqTqD0VZcEVFOiBY79JpFFhGNMa6R15XmdEb60YdcX
+ KYDyvqQLtoeWeL739bF2wQvQLAiCs9+d4fjCUZHUXjIUvo1OOfi7M+oa9aQgoGavtMuc
+ 38T/z8mbWSfiMf2NFGOQbkymTSgpHfyxSbweSjn7guShMuZG8dCCFg48l42IGqfciTwX
+ id55gQwKspxaKEPc4urPB+054TABVqmnAJmDGuQj4g0eMdTtpC9WKNK+Jg8z+QG140ce
+ kzgUgp9HZq9FJdEzqe5zc9GGEuAYjJyo/JkwiMN9CMYCrlR6ikbWaJWq7sUNg/s/jZ3f IQ== 
 Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
  (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3k7mw3r8mj-1
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3k7mw3r8mg-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 21 Oct 2022 13:33:09 +0000
+ Fri, 21 Oct 2022 13:33:07 +0000
 Received: from pps.filterd
  (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
  by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 29LCSnI1007143; Fri, 21 Oct 2022 13:33:08 GMT
+ with ESMTP id 29LCSnHx007143; Fri, 21 Oct 2022 13:33:07 GMT
 Received: from pps.reinject (localhost [127.0.0.1])
  by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3k8hrdupmk-1
+ 3k8hrdupku-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 21 Oct 2022 13:33:08 +0000
+ Fri, 21 Oct 2022 13:33:06 +0000
 Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
  (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 29LDU4Ah028041;
- Fri, 21 Oct 2022 13:33:08 GMT
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 29LDU4Af028041;
+ Fri, 21 Oct 2022 13:33:06 GMT
 Received: from darrenk-20210928-1216.osdevelopm1lhr.oraclevcn.com
  (darrenk-20210928-1216.allregionallhrs.osdevelopm1lhr.oraclevcn.com
  [100.110.7.94])
  by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
- 3k8hrduph3-4; Fri, 21 Oct 2022 13:33:07 +0000
+ 3k8hrduph3-3; Fri, 21 Oct 2022 13:33:06 +0000
 From: Darren Kenny <darren.kenny@oracle.com>
 To: grub-devel@gnu.org
 Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
  Robbie Harwood <rharwood@redhat.com>,
  Glenn Washburn <development@efficientek.com>, daniel.kiper@oracle.com,
  darren.kenny@oracle.com
-Subject: [PATCH v2 3/3] build: Update to reflect minimum clang version 8.0
-Date: Fri, 21 Oct 2022 13:33:01 +0000
-Message-Id: <60ee60380ea973eb46710b9392cd2be64ae2c384.1666358457.git.darren.kenny@oracle.com>
+Subject: [PATCH v2 2/3] configure: Fix building with clang
+Date: Fri, 21 Oct 2022 13:33:00 +0000
+Message-Id: <d54ab1ea0686579c29a3c32653e95c76525d38d8.1666358457.git.darren.kenny@oracle.com>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <cover.1666358457.git.darren.kenny@oracle.com>
 References: <cover.1666358457.git.darren.kenny@oracle.com>
@@ -69,8 +69,8 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
  mlxscore=0 phishscore=0 suspectscore=0 adultscore=0 mlxlogscore=999
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2209130000
  definitions=main-2210210081
-X-Proofpoint-ORIG-GUID: ZTX93NB7KNV3CGg9GguWvjTvV_FlAUWW
-X-Proofpoint-GUID: ZTX93NB7KNV3CGg9GguWvjTvV_FlAUWW
+X-Proofpoint-ORIG-GUID: uDampGW0TEoQlb-6ZzEB_0VebVnulr1Q
+X-Proofpoint-GUID: uDampGW0TEoQlb-6ZzEB_0VebVnulr1Q
 Received-SPF: pass client-ip=205.220.177.32;
  envelope-from=darren.kenny@oracle.com; helo=mx0b-00069f02.pphosted.com
 X-Spam_score_int: -27
@@ -94,56 +94,40 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 21 Oct 2022 13:33:19 -0000
 
-After doing some validation with clang from versions 3.8 and up, the
-builds prior to version 8.0.0 fail due to the use of safemath functions
-at link time.
+Building the current code with clang and the latest gnulib fails due to
+the use of a variable-length-array (vla) warning, which turns in to an
+error due to the presence of the -Werror during the build.
 
-Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
+The gnulib team stated that their code should not be built with -Werror.
 
-fix
+At present, the only way to do this is for the complete code-base, by
+using the --disable-werror option to configure.
+
+Rather than doing this, and failing to gain any benefit that it
+provides, instead, if building with clang, this patch makes it possible
+to specifically not error on vlas, while retaining the -Werror
+functionality otherwise.
 
 Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
 ---
- INSTALL                 | 2 +-
- include/grub/safemath.h | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ configure.ac | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/INSTALL b/INSTALL
-index 7bca64f69881..620dcceb4814 100644
---- a/INSTALL
-+++ b/INSTALL
-@@ -16,7 +16,7 @@ you don't have any of them, please obtain and install them before
- configuring the GRUB.
+diff --git a/configure.ac b/configure.ac
+index 1348b06a985a..93626b7982d4 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1939,6 +1939,10 @@ AC_ARG_ENABLE([werror],
+ if test x"$enable_werror" != xno ; then
+   TARGET_CFLAGS="$TARGET_CFLAGS -Werror"
+   HOST_CFLAGS="$HOST_CFLAGS -Werror"
++  if test "x$grub_cv_cc_target_clang" = xyes; then
++    TARGET_CFLAGS="$TARGET_CFLAGS -Wno-error=vla"
++    HOST_CFLAGS="$HOST_CFLAGS -Wno-error=vla"
++  fi
+ fi
  
- * GCC 5.1.0 or later
--  Experimental support for clang 3.8.0 or later (results in much bigger binaries)
-+  Experimental support for clang 8.0.0 or later (results in much bigger binaries)
-   for i386, x86_64, arm (including thumb), arm64, mips(el), powerpc, sparc64
- * GNU Make
- * GNU Bison 2.3 or later
-diff --git a/include/grub/safemath.h b/include/grub/safemath.h
-index c17b89bba17b..c2e338263107 100644
---- a/include/grub/safemath.h
-+++ b/include/grub/safemath.h
-@@ -23,15 +23,15 @@
- 
- #include <grub/compiler.h>
- 
--/* These appear in gcc 5.1 and clang 3.8. */
--#if GNUC_PREREQ(5, 1) || CLANG_PREREQ(3, 8)
-+/* These appear in gcc 5.1 and clang 8.0 */
-+#if GNUC_PREREQ(5, 1) || CLANG_PREREQ(8, 0)
- 
- #define grub_add(a, b, res)	__builtin_add_overflow(a, b, res)
- #define grub_sub(a, b, res)	__builtin_sub_overflow(a, b, res)
- #define grub_mul(a, b, res)	__builtin_mul_overflow(a, b, res)
- 
- #else
--#error gcc 5.1 or newer or clang 3.8 or newer is required
-+#error gcc 5.1 or newer or clang 8.0 or newer is required
- #endif
- 
- #endif /* GRUB_SAFEMATH_H */
+ TARGET_CPP="$TARGET_CC -E"
 -- 
 2.31.1
 
