@@ -1,80 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1om5Zy-00004t-HP
-	for mharc-grub-devel@gnu.org; Fri, 21 Oct 2022 23:53:47 -0400
+	id 1om806-0004Bi-Ec
+	for mharc-grub-devel@gnu.org; Sat, 22 Oct 2022 02:28:55 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
- id 1om5Zv-0008WQ-6e
- for grub-devel@gnu.org; Fri, 21 Oct 2022 23:53:43 -0400
-Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
- id 1om5Zt-0007iM-HR
- for grub-devel@gnu.org; Fri, 21 Oct 2022 23:53:42 -0400
-Received: by mail-pg1-x530.google.com with SMTP id s196so4211744pgs.3
- for <grub-devel@gnu.org>; Fri, 21 Oct 2022 20:53:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
- bh=OJ3ihIRL9MraIVj9GE5SrhQO6XWcgV8rR2mvmSML20E=;
- b=QxzZKKIpfaY6qBU4kQ+KTqHvuXrEFztvWHqr2EZSQA2VzukverFpOVy5ZrjBIiIA7b
- lUsVla6Iyns0/9rRL+TkBEHq4+xGWveC6PFCR+MS+1hkn50dVdy74BqRJW1Ef3u28FU1
- RyHm7cDABG12QKbLaAx4DSrPWuzUOurTmoF+qzg85xIGRjiXfvM28JLer7tR8ajmjl77
- sjwqtjXMTAZ7522MAj5dXpRR4V59vcdTVP6n4iUEcCMY+PnTzE90STLJtWBryjhS5pHG
- gy/w0RCrrRBawYjwif/AzcpnPPDWpkYdoexKoOs7gngl5b6vXS+8UeijuBgdl0vOLiT8
- PYqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to;
- bh=OJ3ihIRL9MraIVj9GE5SrhQO6XWcgV8rR2mvmSML20E=;
- b=NH+gvT2LYoX0yQuwuOrMEJv1q90opWlASfu1jXSPxwSZHyX/9r49+T06SW9rQ0KQEG
- rOznmtFzVNdmYgXCsyVsyZxLKE7Q9AuLvcR5/mOv0H5soJn7yZA9gZ0XZUUHR6pL88Ma
- 3nSTD3u7U0szGS1noNgCXTMb5qX8hriiqKpu+zVthmjGYvcas6H+aJWmBWRTq1TAEFEn
- lEPxuH5qEtPE08PUu40fF/ZaCd9Z1RR50NGcx/SIWDjLgULPaugWfnJyBJVAOHOnc+Lc
- 5I5EBSV3O587h4qYOpc5LwS7ITrDKHL8SJX4R7n6GJFG4ua5211NEYv10gnomzcQ2jUw
- 0tdw==
-X-Gm-Message-State: ACrzQf27JwJT9lAOmmOaxM7k+TOvVTuBxaj9cC+jnoD2KSm5zdKciNu+
- PxpyhN458ifL3e+k5UjPvd4=
-X-Google-Smtp-Source: AMsMyM42y17bWkB/OFdTCrRm2xJDaYzraXMJRGfoX6jL/pbSMEDC528hQBUz2iqOxlgqLU8GmLUu3A==
-X-Received: by 2002:a63:6c07:0:b0:457:523c:4bd0 with SMTP id
- h7-20020a636c07000000b00457523c4bd0mr18881225pgc.101.1666410819578; 
- Fri, 21 Oct 2022 20:53:39 -0700 (PDT)
-Received: from generichostname (136-25-1-99.cab.webpass.net. [136.25.1.99])
- by smtp.gmail.com with ESMTPSA id
- p184-20020a625bc1000000b005618189b0ffsm15930477pfb.104.2022.10.21.20.53.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 21 Oct 2022 20:53:38 -0700 (PDT)
-Date: Fri, 21 Oct 2022 20:53:36 -0700
-From: Denton Liu <liu.denton@gmail.com>
-To: Olaf Hering <olaf@aepfle.de>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
- Oskari Pirhonen <xxc3ncoredxx@gmail.com>,
- mathieu.desnoyers@efficios.com, rharwood@redhat.com,
- samuel.thibault@ens-lyon.org, debian-bsd@lists.debian.org,
- xen-devel@lists.xenproject.org
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1om7zw-0004B4-Hv
+ for grub-devel@gnu.org; Sat, 22 Oct 2022 02:28:50 -0400
+Received: from mo4-p01-ob.smtp.rzone.de ([85.215.255.50])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1om7zu-0000xD-MI
+ for grub-devel@gnu.org; Sat, 22 Oct 2022 02:28:44 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1666420102;
+ s=strato-dkim-0002; d=aepfle.de;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=23FJD2PUTBFkSkSRbZ2gtwNWOatC1seYKW6e9NyIfzY=;
+ b=pkOhad0GZNO5+6QCReehqHDtsYvRdRydcvP6dgfk8FiAs4TkrngDgHanvZJ7DKfWLr
+ apqElnGt10YJs7Ylv1gB+NZGLQV4XTzOm1dS16w63po86pmKGAfjJJ7IKB6VpyK5DBuz
+ mo9vfwKOK6vqTaaZD7/iHC0mdPHsFFhze35/bE2EyvmEJMm21Dhf8wdgqeDdTWkCfEMV
+ hKFw1SACmQJ06Wvc+/kGDoid8dFVfzyR9F8+weAZYqvKjzkAmsH+O2IG8r7HjBjZm1k8
+ xjC2Rrtus57bc1PwjBTe1n5OYrg2rrmnYnu+23y67rTOOictHZlacpfw23itA6e7BC9d
+ Uv+g==
+Authentication-Results: strato.com;
+    dkim=none
+X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QLpd5ylWvMDX3y/OuD5rXVisR4VUeIOBm64+d+5WUw9HQ/QxYfWfC38zdrSEMTow=="
+X-RZG-CLASS-ID: mo00
+Received: from sender by smtp.strato.de (RZmta 48.2.0 AUTH)
+ with ESMTPSA id z9e8dfy9M6SL7by
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Sat, 22 Oct 2022 08:28:21 +0200 (CEST)
+Date: Sat, 22 Oct 2022 08:28:07 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: Denton Liu <liu.denton@gmail.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>, Oskari
+ Pirhonen <xxc3ncoredxx@gmail.com>, mathieu.desnoyers@efficios.com,
+ rharwood@redhat.com, samuel.thibault@ens-lyon.org,
+ debian-bsd@lists.debian.org, xen-devel@lists.xenproject.org
 Subject: Re: [PATCH v4] templates: introduce GRUB_TOP_LEVEL_* vars
-Message-ID: <Y1NpQKadAS1EgY1c@generichostname>
+Message-ID: <20221022082807.35eda90d.olaf@aepfle.de>
+In-Reply-To: <Y1NpQKadAS1EgY1c@generichostname>
 References: <20221017103532.845293-1-liu.denton@gmail.com>
  <20221018131235.5e70f0bc.olaf@aepfle.de>
  <Y06w0Oda0sHTHPNW@generichostname>
  <20221018161821.149ee6fd.olaf@aepfle.de>
  <Y0+CzFbQXxYiqgPC@generichostname>
  <20221020171306.45c275f9.olaf@aepfle.de>
+ <Y1NpQKadAS1EgY1c@generichostname>
+X-Mailer: Claws Mail 20220819T065813.516423bc hat ein Softwareproblem,
+ kann man nichts machen.
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20221020171306.45c275f9.olaf@aepfle.de>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
- envelope-from=liu.denton@gmail.com; helo=mail-pg1-x530.google.com
+Content-Type: multipart/signed; boundary="Sig_/Pazjidgh6E1Mr6=hT1MRHjX";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Received-SPF: none client-ip=85.215.255.50; envelope-from=olaf@aepfle.de;
+ helo=mo4-p01-ob.smtp.rzone.de
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -87,19 +72,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Oct 2022 03:53:43 -0000
+X-List-Received-Date: Sat, 22 Oct 2022 06:28:51 -0000
 
-Hi Olaf,
+--Sig_/Pazjidgh6E1Mr6=hT1MRHjX
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Oct 20, 2022 at 05:13:06PM +0200, Olaf Hering wrote:
-> After reading the patch again, the newly added documentation states:
-> "This option should be a path to a kernel image."
-> 
-> I think it needs to be more specific: is it expecting an absolute path, or just the basename of the desired image?
+Fri, 21 Oct 2022 20:53:36 -0700 Denton Liu <liu.denton@gmail.com>:
 
-Thanks for the feedback, it should be an absolute path. I can submit a
-new version of the patch later. However, before I do so, are you still
-a NAK on the general idea?
+> Thanks for the feedback, it should be an absolute path. I can submit a
+> new version of the patch later. However, before I do so, are you still
+> a NAK on the general idea?
 
--Denton
+It is not clear to me how useful it will be in practice.
+In the end I have no saying about what goes into grub.git.
+
+
+Olaf
+
+--Sig_/Pazjidgh6E1Mr6=hT1MRHjX
+Content-Type: application/pgp-signature
+Content-Description: Digitale Signatur von OpenPGP
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmNTjXcACgkQ86SN7mm1
+DoAUMw//TcGWCOQNUSJwXET9QTk8g5aFUsxP+XT+WNCNq7ZUfzbN5qPWZMTrfm6A
+l6rO+N0+Rg/9XNGFCVzVPPf/RXxxBRPnQCEnBMwPqVqKzY+xB58YhKu7F5vs/clb
+rVnz7upVLrFnEJ33kmpzLb0RHiwnwht+xzpB8d3iEs3BkUIhMYBLjrwg60nBEWtj
+Y3cKltJb3Vol02ay4IT0K29mgCYXRj/nniBsMAkhFzzXfaJHi2v2jjRtjmq6HMW3
+fNZ+OyjCj6TtgxKTorTBVs5QBV6JJ35+RwY0nz3XMofl9vWJxRp9XEr/rO47u6to
+8y3BWOIOUWN+T296NdeNlVsyK74Nfaeb7Phkm6dl6EQqTYP932Pq3d8y+Cw555oP
+CVjnCxIajHzwZBQKrFgARAkBS81/g6gRnWTLJBgXK5EQod5yO9pHX/S/BaVORiDW
+Mmb4MnhU71zzDgaBFrBefKL2Quwkb8XENIHw6dm8dep5lLLURWE8rs85QhEmWl/r
+afqrsFzlLE7lujnhe9HkWfUcl317fqZq7Ockizp3FKhZSqyohX43hMR6AJ+ElhuP
+2J/Vj1Eo/xqaqHTMS2ghSpb61PkpVqJ0Vp9gy1Hq2Q3i/u3F7hF4q2TsT8XoTVap
+7ZYHPjyT9Ipj+5bO/j+Zxo0jnQceBfkw/3gohx8vk6nzQA6K1fg=
+=5hVy
+-----END PGP SIGNATURE-----
+
+--Sig_/Pazjidgh6E1Mr6=hT1MRHjX--
 
