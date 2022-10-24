@@ -1,65 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1om806-0004Bi-Ec
-	for mharc-grub-devel@gnu.org; Sat, 22 Oct 2022 02:28:55 -0400
+	id 1omuzB-0004wP-T5
+	for mharc-grub-devel@gnu.org; Mon, 24 Oct 2022 06:47:14 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1om7zw-0004B4-Hv
- for grub-devel@gnu.org; Sat, 22 Oct 2022 02:28:50 -0400
-Received: from mo4-p01-ob.smtp.rzone.de ([85.215.255.50])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1om7zu-0000xD-MI
- for grub-devel@gnu.org; Sat, 22 Oct 2022 02:28:44 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1666420102;
- s=strato-dkim-0002; d=aepfle.de;
- h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
- From:Subject:Sender;
- bh=23FJD2PUTBFkSkSRbZ2gtwNWOatC1seYKW6e9NyIfzY=;
- b=pkOhad0GZNO5+6QCReehqHDtsYvRdRydcvP6dgfk8FiAs4TkrngDgHanvZJ7DKfWLr
- apqElnGt10YJs7Ylv1gB+NZGLQV4XTzOm1dS16w63po86pmKGAfjJJ7IKB6VpyK5DBuz
- mo9vfwKOK6vqTaaZD7/iHC0mdPHsFFhze35/bE2EyvmEJMm21Dhf8wdgqeDdTWkCfEMV
- hKFw1SACmQJ06Wvc+/kGDoid8dFVfzyR9F8+weAZYqvKjzkAmsH+O2IG8r7HjBjZm1k8
- xjC2Rrtus57bc1PwjBTe1n5OYrg2rrmnYnu+23y67rTOOictHZlacpfw23itA6e7BC9d
- Uv+g==
-Authentication-Results: strato.com;
-    dkim=none
-X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QLpd5ylWvMDX3y/OuD5rXVisR4VUeIOBm64+d+5WUw9HQ/QxYfWfC38zdrSEMTow=="
-X-RZG-CLASS-ID: mo00
-Received: from sender by smtp.strato.de (RZmta 48.2.0 AUTH)
- with ESMTPSA id z9e8dfy9M6SL7by
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
- (Client did not present a certificate);
- Sat, 22 Oct 2022 08:28:21 +0200 (CEST)
-Date: Sat, 22 Oct 2022 08:28:07 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: Denton Liu <liu.denton@gmail.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>, Oskari
- Pirhonen <xxc3ncoredxx@gmail.com>, mathieu.desnoyers@efficios.com,
+ (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
+ id 1omuz0-0004py-5m
+ for grub-devel@gnu.org; Mon, 24 Oct 2022 06:47:11 -0400
+Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
+ id 1omuyx-0001Gk-Fn
+ for grub-devel@gnu.org; Mon, 24 Oct 2022 06:47:01 -0400
+Received: by mail-pg1-x529.google.com with SMTP id h2so2235736pgp.4
+ for <grub-devel@gnu.org>; Mon, 24 Oct 2022 03:46:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=l6AhY/GgocFiQsWx0GNRklZOZuEHSlyNVvfWDCYvBt0=;
+ b=XEhzvuofVs+dNCgTlS0QKjX/d4rsXWAJPOwktzpAp81cOU/sZbjL4IMDYEH+y7El7o
+ wLJSaYMmFNt+75Ze3Kv0wgfIoKbRZGV8A6LsMdhBM2GRiCpnG9kNhnpv3meNNle7EvsR
+ kdeNZAsi0T9vkIzNV2sXWFrRAs/GdKBKpqp9EbxntjxgJJEFAN/JGfaxaymw9vDPDWfV
+ Ikxn78mXFd9+1aw0Vps66kVSp8tZEB+PlCpxyw27xKX2xvUV4Ijt/bm2E3LIXoqGaiCd
+ YkxHRTAHdyI+raELOL9qwMNWlFO8+HpL6th5KYJHDCkBYzL6gtkXW2hVSD3PjMSWnX8Z
+ 4Nsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=l6AhY/GgocFiQsWx0GNRklZOZuEHSlyNVvfWDCYvBt0=;
+ b=duAHzwdWqxV+TTXKOxCLKxAlCZJJzsTNXUxwgdldwIpAsnWe2p+7VC7gJZ5Ie+AbTo
+ Ebjgtgzfd4hfE6v/d27gKc+HdElfDtsLqkcOhRHyQ9UpI3LjJ/h5CxXnPv6oFF9BYn+1
+ 61I34bEK4LikCw/uVsawZzBSEIgV3QwedLOwR1YNRwE3J+VpKXlE7OCYsmO4n/RfAyp+
+ eg3PKOY1snYNyaqW42N2H4NgnED4s/Y5I0CPfZGPfzJeXDfYbQO2JL1WdJjyWbHyX4WH
+ D/gsPHaShgD07EhcjKivjSQZKsJ3ORu325QQmKZmzwph1D4S/DRiDXmnnehs0iHojvXL
+ 58DA==
+X-Gm-Message-State: ACrzQf1PnmZQdxPNZ8a99uCDpsb5CWRSYigPSQ+vFO9hMhwR55z2gwYI
+ Vca60aj+DQU6U7CKvC3X1oZWB5ujaRU=
+X-Google-Smtp-Source: AMsMyM4dGhnPStWHW5POV8kLzymbFegcb19ywLGDoRz5SJzAZ0n8VsXrumn6qPQY1KEQSle9OFgAfQ==
+X-Received: by 2002:a63:804a:0:b0:461:25fe:e7c5 with SMTP id
+ j71-20020a63804a000000b0046125fee7c5mr28185203pgd.395.1666608412430; 
+ Mon, 24 Oct 2022 03:46:52 -0700 (PDT)
+Received: from archbookpro.localdomain (136-25-1-99.cab.webpass.net.
+ [136.25.1.99]) by smtp.gmail.com with ESMTPSA id
+ t2-20020a170902e84200b00185002f0c6csm19475666plg.134.2022.10.24.03.46.50
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 24 Oct 2022 03:46:51 -0700 (PDT)
+From: Denton Liu <liu.denton@gmail.com>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ Oskari Pirhonen <xxc3ncoredxx@gmail.com>, mathieu.desnoyers@efficios.com,
  rharwood@redhat.com, samuel.thibault@ens-lyon.org,
- debian-bsd@lists.debian.org, xen-devel@lists.xenproject.org
-Subject: Re: [PATCH v4] templates: introduce GRUB_TOP_LEVEL_* vars
-Message-ID: <20221022082807.35eda90d.olaf@aepfle.de>
-In-Reply-To: <Y1NpQKadAS1EgY1c@generichostname>
-References: <20221017103532.845293-1-liu.denton@gmail.com>
- <20221018131235.5e70f0bc.olaf@aepfle.de>
- <Y06w0Oda0sHTHPNW@generichostname>
- <20221018161821.149ee6fd.olaf@aepfle.de>
- <Y0+CzFbQXxYiqgPC@generichostname>
- <20221020171306.45c275f9.olaf@aepfle.de>
- <Y1NpQKadAS1EgY1c@generichostname>
-X-Mailer: Claws Mail 20220819T065813.516423bc hat ein Softwareproblem,
- kann man nichts machen.
+ debian-bsd@lists.debian.org, xen-devel@lists.xenproject.org,
+ Olaf Hering <olaf@aepfle.de>
+Subject: [PATCH v5] templates: introduce GRUB_TOP_LEVEL_* vars
+Date: Mon, 24 Oct 2022 03:46:42 -0700
+Message-Id: <20221024104642.251016-1-liu.denton@gmail.com>
+X-Mailer: git-send-email 2.38.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/Pazjidgh6E1Mr6=hT1MRHjX";
- protocol="application/pgp-signature"; micalg=pgp-sha256
-Received-SPF: none client-ip=85.215.255.50; envelope-from=olaf@aepfle.de;
- helo=mo4-p01-ob.smtp.rzone.de
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::529;
+ envelope-from=liu.denton@gmail.com; helo=mail-pg1-x529.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -72,44 +80,306 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Oct 2022 06:28:51 -0000
+X-List-Received-Date: Mon, 24 Oct 2022 10:47:12 -0000
 
---Sig_/Pazjidgh6E1Mr6=hT1MRHjX
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+A user may wish to use an image that is not sorted as the "latest"
+version as the top-level entry. For example, in Arch Linux, if a user
+has the LTS and regular kernels installed, `/boot/vmlinuz-linux-lts`
+gets sorted as the "latest" compared to `/boot/vmlinuz-linux`, meaning
+the LTS kernel becomes the top-level entry. However, a user may wish to
+use the regular kernel as the top-level default with the LTS only
+existing as a backup.
 
-Fri, 21 Oct 2022 20:53:36 -0700 Denton Liu <liu.denton@gmail.com>:
+This need can be seen in Arch Linux's AUR with two user-submitted
+packages[0][1] providing an update hook which patches
+/etc/grub.d/10_linux to move the desired kernel to the top-level. This
+patch serves to solve this in a more generic way.
 
-> Thanks for the feedback, it should be an absolute path. I can submit a
-> new version of the patch later. However, before I do so, are you still
-> a NAK on the general idea?
+Introduce the GRUB_TOP_LEVEL, GRUB_TOP_LEVEL_XEN and
+GRUB_TOP_LEVEL_OS_PROBER variables to allow users to specify the
+top-level entry.
 
-It is not clear to me how useful it will be in practice.
-In the end I have no saying about what goes into grub.git.
+Create grub_move_to_front() as a helper function which moves entries to
+the front of a list. This function does the heavy lifting of moving
+the menu entry to the front in each script.
 
+In 10_netbsd, since there isn't an explicit list variable, extract the
+items that are being iterated through into a list so that we can
+optionally apply grub_move_to_front() to the list before the loop.
 
-Olaf
+[0]: https://aur.archlinux.org/packages/grub-linux-default-hook
+[1]: https://aur.archlinux.org/packages/grub-linux-rt-default-hook
 
---Sig_/Pazjidgh6E1Mr6=hT1MRHjX
-Content-Type: application/pgp-signature
-Content-Description: Digitale Signatur von OpenPGP
+Signed-off-by: Denton Liu <liu.denton@gmail.com>
+---
 
------BEGIN PGP SIGNATURE-----
+Notes:
+    The only file that was tested is 10_linux. I do not have access to any
+    of the other images or systems so they remain untested.
+    
+    Changes since v4:
+    
+    * Update docs to specify that GRUB_TOP_LEVEL and GRUB_TOP_LEVEL_XEN take
+      an absolute path
+    
+    * Add more justification in the commit message
+    
+    Changes since v3:
+    
+    * Fix if formatting nit
+    
+    * Rebase on top of latest 'master'
+    
+    Changes since v2:
+    
+    * Added more detail to GRUB_TOP_LEVEL docs
+    
+    * Moved GRUB_TOP_LEVEL_OS_PROBER to separate section in docs
+    
+    * Renamed grub_move_entry_to_front() to grub_move_to_front() and added
+      code comment
+    
+    * Give 10_netbsd an intermediate list of images to interact with
 
-iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmNTjXcACgkQ86SN7mm1
-DoAUMw//TcGWCOQNUSJwXET9QTk8g5aFUsxP+XT+WNCNq7ZUfzbN5qPWZMTrfm6A
-l6rO+N0+Rg/9XNGFCVzVPPf/RXxxBRPnQCEnBMwPqVqKzY+xB58YhKu7F5vs/clb
-rVnz7upVLrFnEJ33kmpzLb0RHiwnwht+xzpB8d3iEs3BkUIhMYBLjrwg60nBEWtj
-Y3cKltJb3Vol02ay4IT0K29mgCYXRj/nniBsMAkhFzzXfaJHi2v2jjRtjmq6HMW3
-fNZ+OyjCj6TtgxKTorTBVs5QBV6JJ35+RwY0nz3XMofl9vWJxRp9XEr/rO47u6to
-8y3BWOIOUWN+T296NdeNlVsyK74Nfaeb7Phkm6dl6EQqTYP932Pq3d8y+Cw555oP
-CVjnCxIajHzwZBQKrFgARAkBS81/g6gRnWTLJBgXK5EQod5yO9pHX/S/BaVORiDW
-Mmb4MnhU71zzDgaBFrBefKL2Quwkb8XENIHw6dm8dep5lLLURWE8rs85QhEmWl/r
-afqrsFzlLE7lujnhe9HkWfUcl317fqZq7Ockizp3FKhZSqyohX43hMR6AJ+ElhuP
-2J/Vj1Eo/xqaqHTMS2ghSpb61PkpVqJ0Vp9gy1Hq2Q3i/u3F7hF4q2TsT8XoTVap
-7ZYHPjyT9Ipj+5bO/j+Zxo0jnQceBfkw/3gohx8vk6nzQA6K1fg=
-=5hVy
------END PGP SIGNATURE-----
+Range-diff against v4:
+1:  d3a693804 ! 1:  ee633189b templates: introduce GRUB_TOP_LEVEL_* vars
+    @@ Commit message
+         A user may wish to use an image that is not sorted as the "latest"
+         version as the top-level entry. For example, in Arch Linux, if a user
+         has the LTS and regular kernels installed, `/boot/vmlinuz-linux-lts`
+    -    gets sorted as the "latest" compared to `/boot/vmlinuz-linux`. However,
+    -    a user may wish to use the regular kernel as the default with the LTS
+    -    only existing as a backup.
+    +    gets sorted as the "latest" compared to `/boot/vmlinuz-linux`, meaning
+    +    the LTS kernel becomes the top-level entry. However, a user may wish to
+    +    use the regular kernel as the top-level default with the LTS only
+    +    existing as a backup.
+    +
+    +    This need can be seen in Arch Linux's AUR with two user-submitted
+    +    packages[0][1] providing an update hook which patches
+    +    /etc/grub.d/10_linux to move the desired kernel to the top-level. This
+    +    patch serves to solve this in a more generic way.
+     
+         Introduce the GRUB_TOP_LEVEL, GRUB_TOP_LEVEL_XEN and
+         GRUB_TOP_LEVEL_OS_PROBER variables to allow users to specify the
+    @@ Commit message
+         items that are being iterated through into a list so that we can
+         optionally apply grub_move_to_front() to the list before the loop.
+     
+    +    [0]: https://aur.archlinux.org/packages/grub-linux-default-hook
+    +    [1]: https://aur.archlinux.org/packages/grub-linux-rt-default-hook
+    +
+         Signed-off-by: Denton Liu <liu.denton@gmail.com>
+     
+     
+    @@ Notes
+         The only file that was tested is 10_linux. I do not have access to any
+         of the other images or systems so they remain untested.
+     
+    +    Changes since v4:
+    +
+    +    * Update docs to specify that GRUB_TOP_LEVEL and GRUB_TOP_LEVEL_XEN take
+    +      an absolute path
+    +
+    +    * Add more justification in the commit message
+    +
+         Changes since v3:
+     
+         * Fix if formatting nit
+    @@ docs/grub.texi: for all respectively normal entries.
+      
+     +@item GRUB_TOP_LEVEL
+     +@item GRUB_TOP_LEVEL_XEN
+    -+This option should be a path to a kernel image. If provided, the image
+    -+specified will be made the top-level entry if it is found in the scan.
+    ++This option should be an absolute path to a kernel image. If provided, the
+    ++image specified will be made the top-level entry if it is found in the scan.
+     +
+     +@item GRUB_TOP_LEVEL_OS_PROBER
+     +This option should be a line of output from @command{os-prober}. As
 
---Sig_/Pazjidgh6E1Mr6=hT1MRHjX--
+ docs/grub.texi              | 10 ++++++++++
+ util/grub-mkconfig.in       |  3 +++
+ util/grub-mkconfig_lib.in   | 26 ++++++++++++++++++++++++++
+ util/grub.d/10_hurd.in      |  4 ++++
+ util/grub.d/10_kfreebsd.in  |  4 ++++
+ util/grub.d/10_linux.in     |  4 ++++
+ util/grub.d/10_netbsd.in    |  8 +++++++-
+ util/grub.d/20_linux_xen.in |  7 +++++++
+ util/grub.d/30_os-prober.in |  4 ++++
+ 9 files changed, 69 insertions(+), 1 deletion(-)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 0dbbdc374..641fb4ad3 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1444,6 +1444,16 @@ for all respectively normal entries.
+ The values of these options replace the values of @samp{GRUB_CMDLINE_LINUX}
+ and @samp{GRUB_CMDLINE_LINUX_DEFAULT} for Linux and Xen menu entries.
+ 
++@item GRUB_TOP_LEVEL
++@item GRUB_TOP_LEVEL_XEN
++This option should be an absolute path to a kernel image. If provided, the
++image specified will be made the top-level entry if it is found in the scan.
++
++@item GRUB_TOP_LEVEL_OS_PROBER
++This option should be a line of output from @command{os-prober}. As
++@samp{GRUB_TOP_LEVEL}, if provided, the image specified will be made the
++top-level entry if it is found in the scan.
++
+ @item GRUB_EARLY_INITRD_LINUX_CUSTOM
+ @itemx GRUB_EARLY_INITRD_LINUX_STOCK
+ List of space-separated early initrd images to be loaded from @samp{/boot}.
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index 62335d027..32c480dae 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -233,6 +233,9 @@ export GRUB_DEFAULT \
+   GRUB_CMDLINE_NETBSD \
+   GRUB_CMDLINE_NETBSD_DEFAULT \
+   GRUB_CMDLINE_GNUMACH \
++  GRUB_TOP_LEVEL \
++  GRUB_TOP_LEVEL_XEN \
++  GRUB_TOP_LEVEL_OS_PROBER \
+   GRUB_EARLY_INITRD_LINUX_CUSTOM \
+   GRUB_EARLY_INITRD_LINUX_STOCK \
+   GRUB_TERMINAL_INPUT \
+diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+index 634bc8a50..08953287c 100644
+--- a/util/grub-mkconfig_lib.in
++++ b/util/grub-mkconfig_lib.in
+@@ -218,6 +218,32 @@ version_sort ()
+    esac
+ }
+ 
++# Given an item as the first argument and a list as the subsequent arguments,
++# returns the list with the first argument moved to the front if it exists in
++# the list.
++grub_move_to_front ()
++{
++  item="$1"
++  shift
++
++  item_found=false
++  for i in "$@"; do
++    if [ "x$i" = "x$item" ]; then
++      item_found=true
++    fi
++  done
++
++  if [ "x$item_found" = xtrue ]; then
++    echo "$item"
++  fi
++  for i in "$@"; do
++    if [ "x$i" = "x$item" ]; then
++      continue
++    fi
++    echo "$i"
++  done
++}
++
+ # One layer of quotation is eaten by "" and the second by sed; so this turns
+ # ' into \'.
+ grub_quote () {
+diff --git a/util/grub.d/10_hurd.in b/util/grub.d/10_hurd.in
+index a021d02c2..b317a4b14 100644
+--- a/util/grub.d/10_hurd.in
++++ b/util/grub.d/10_hurd.in
+@@ -229,6 +229,10 @@ submenu_indentation=""
+ 
+ reverse_sorted_kernels=$(echo ${kernels} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ 
++if [ "x$GRUB_TOP_LEVEL" != x ]; then
++  reverse_sorted_kernels=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${reverse_sorted_kernels})
++fi
++
+ is_top_level=true
+ 
+ for kernel in ${reverse_sorted_kernels}; do
+diff --git a/util/grub.d/10_kfreebsd.in b/util/grub.d/10_kfreebsd.in
+index 0a67decaa..83e9636e8 100644
+--- a/util/grub.d/10_kfreebsd.in
++++ b/util/grub.d/10_kfreebsd.in
+@@ -164,6 +164,10 @@ submenu_indentation=""
+ 
+ reverse_sorted_list=$(echo ${list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ 
++if [ "x$GRUB_TOP_LEVEL" != x ]; then
++  reverse_sorted_list=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${reverse_sorted_list})
++fi
++
+ is_top_level=true
+ 
+ for kfreebsd in ${reverse_sorted_list}; do
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index c6a1ec935..7263f2983 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -202,6 +202,10 @@ submenu_indentation=""
+ 
+ reverse_sorted_list=$(echo $list | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ 
++if [ "x$GRUB_TOP_LEVEL" != x ]; then
++  reverse_sorted_list=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${reverse_sorted_list})
++fi
++
+ is_top_level=true
+ for linux in ${reverse_sorted_list}; do
+   gettext_printf "Found linux image: %s\n" "$linux" >&2
+diff --git a/util/grub.d/10_netbsd.in b/util/grub.d/10_netbsd.in
+index dc0cd1b17..3154e9e15 100644
+--- a/util/grub.d/10_netbsd.in
++++ b/util/grub.d/10_netbsd.in
+@@ -146,8 +146,14 @@ pattern="^ELF[^,]*executable.*statically linked"
+ # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
+ submenu_indentation=""
+ 
++list="/netbsd $(ls -t /netbsd?* 2>/dev/null)"
++
++if [ "x$GRUB_TOP_LEVEL" != x ]; then
++  list=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${list})
++fi
++
+ is_top_level=true
+-for k in /netbsd $(ls -t /netbsd?* 2>/dev/null) ; do
++for k in ${list}; do
+   if ! grub_file_is_not_garbage "$k" ; then
+     continue
+   fi
+diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+index 626aed40c..386bfb9be 100644
+--- a/util/grub.d/20_linux_xen.in
++++ b/util/grub.d/20_linux_xen.in
+@@ -245,6 +245,13 @@ submenu_indentation=""
+ reverse_sorted_xen_list=$(echo ${xen_list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ reverse_sorted_linux_list=$(echo ${linux_list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
+ 
++if [ "x$GRUB_TOP_LEVEL_XEN" != x ]; then
++  reverse_sorted_xen_list=$(grub_move_to_front "$GRUB_TOP_LEVEL_XEN" ${reverse_sorted_xen_list})
++fi
++if [ "x$GRUB_TOP_LEVEL" != x ]; then
++  reverse_sorted_linux_list=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${reverse_sorted_linux_list})
++fi
++
+ is_top_level=true
+ 
+ for current_xen in ${reverse_sorted_xen_list}; do
+diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
+index daa603778..656301eaf 100644
+--- a/util/grub.d/30_os-prober.in
++++ b/util/grub.d/30_os-prober.in
+@@ -113,6 +113,10 @@ EOF
+ 
+ used_osprober_linux_ids=
+ 
++if [ "x$GRUB_TOP_LEVEL_OS_PROBER" != x ]; then
++  OSPROBED=$(grub_move_to_front "$GRUB_TOP_LEVEL_OS_PROBER" ${OSPROBED})
++fi
++
+ for OS in ${OSPROBED} ; do
+   DEVICE="`echo ${OS} | cut -d ':' -f 1`"
+   LONGNAME="`echo ${OS} | cut -d ':' -f 2 | tr '^' ' '`"
+-- 
+2.38.1
+
 
