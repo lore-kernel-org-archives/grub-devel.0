@@ -1,62 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1omvYq-0001du-Pv
-	for mharc-grub-devel@gnu.org; Mon, 24 Oct 2022 07:24:04 -0400
+	id 1on2H4-0000lj-Ri
+	for mharc-grub-devel@gnu.org; Mon, 24 Oct 2022 14:34:12 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scholz@novelsense.com>)
- id 1omvYp-0001bd-BO
- for grub-devel@gnu.org; Mon, 24 Oct 2022 07:24:03 -0400
-Received: from mo4-p01-ob.smtp.rzone.de ([81.169.146.165])
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1on2Gy-0000lE-2s
+ for grub-devel@gnu.org; Mon, 24 Oct 2022 14:34:04 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scholz@novelsense.com>)
- id 1omvYk-0001d2-Ou
- for grub-devel@gnu.org; Mon, 24 Oct 2022 07:24:01 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1666610620;
- s=strato-dkim-0002; d=novelsense.com;
- h=Message-ID:Date:Subject:In-Reply-To:References:Cc:To:From:Cc:Date:
- From:Subject:Sender;
- bh=BlnbckkLI1nmI+vH4YBwMzT4+o4o4phK6nq9E5Js/wY=;
- b=lvETgPIB8eWzW5nxjJtlAc7Th3dqoBgommaGk+sXXpHzNcWWpkfqhLPrgjGPgH4Kyd
- xP6df94p8CORwz1PE2/PLUhcTFmQyuNwVPkJhZQdZJfgn7scki6qAFGIyc1ekGl5hFug
- PWicMd4lrtT0JJ8WfRu2hX3AeGZNZ8ZqeCas6A8tC1fFBhZENwdFynQBDkO/DU0siMH+
- Odt43eL6M044XJa6mPObDQ32uWdug4rhFrDYDPyc8tVZ6anpDYeJSGH6vNKUD+nBPGcL
- ZPwyrH95itcOLPLFbqDWcGP7wLKKISeFHzePRN8ybxwlX0SL5uIivqcJ2YH2L2i0ATcP
- wBMg==
-Authentication-Results: strato.com;
-    dkim=none
-X-RZG-AUTH: ":P28MekyyW/FuRqQOhYGtJMr0YcvcIev3suY5UMBvEvA20G1vQGGVl+SI6/0G9/d2MQO8ybbslUOpv/M8eN8rzC9w4FiO"
-X-RZG-CLASS-ID: mo00
-Received: from DESKTOP0NC8IKQ by smtp.strato.de (RZmta 48.2.0 AUTH)
- with ESMTPSA id N73bc2y9OBNdpO6
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256 bits))
- (Client did not present a certificate);
- Mon, 24 Oct 2022 13:23:39 +0200 (CEST)
-From: "Markus Scholz" <scholz@novelsense.com>
-To: <grub-devel@gnu.org>
-Cc: <phcoder@gmail.com>, <pmenzel@molgen.mpg.de>, <zhangboyang.id@gmail.com>,
- "'Daniel Kiper'" <dkiper@net-space.pl>
-References: <032301d8de3f$990fe010$cb2fa030$@novelsense.com>
- <20221020173602.ls3hbhtnwhis4mrl@tomti.i.net-space.pl>
-In-Reply-To: <20221020173602.ls3hbhtnwhis4mrl@tomti.i.net-space.pl>
-Subject: AW: Adding --set to videoinfo to retrieve current video resolution
-Date: Mon, 24 Oct 2022 13:23:38 +0200
-Message-ID: <00f501d8e79b$1073c7c0$315b5740$@novelsense.com>
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1on2Gw-0000vz-9g
+ for grub-devel@gnu.org; Mon, 24 Oct 2022 14:34:03 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1666636440;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=g5DwOVfrZZAMiNPP2DSiqp6QCvB42lugzvRkd9rTSsM=;
+ b=PnK9V+i9zVdyAqeOiGuG06jrPTc89ebbfFtjOIvTwatYwJ/bxG5aavgp32LrmyY2RqdXs3
+ bBlSxkDuTMavfVCc0SlQ/yBv49XC/QtwJuixEfyODTPuqCcHWt0NB4tQAZHZDaZboOpqZb
+ uvA3uZBhsJDpjlZJqIkBCZaA1GJLN9c=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-298-mQrXSiZUO1K21Y0dal0fMg-1; Mon, 24 Oct 2022 14:33:57 -0400
+X-MC-Unique: mQrXSiZUO1K21Y0dal0fMg-1
+Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.5])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id C4DA5833AEF;
+ Mon, 24 Oct 2022 18:33:56 +0000 (UTC)
+Received: from eesha.redhat.com (unknown [10.22.18.3])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 5ED5935429;
+ Mon, 24 Oct 2022 18:33:56 +0000 (UTC)
+From: Robbie Harwood <rharwood@redhat.com>
+To: grub-devel@gnu.org
+Cc: Robbie Harwood <rharwood@redhat.com>, dkiper@net-space.pl,
+ xxc3ncoredxx@gmail.com
+Subject: [PATCH v6 0/1] Add support for grub-emu to kexec Linux menu entries
+Date: Mon, 24 Oct 2022 14:33:49 -0400
+Message-Id: <20221024183350.72329-1-rharwood@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: AQFLl7k4ZvZDucrDEG2kx8inGONqLAJc4q4AryUc8jA=
-Content-Language: de
-Received-SPF: none client-ip=81.169.146.165;
- envelope-from=scholz@novelsense.com; helo=mo4-p01-ob.smtp.rzone.de
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.5
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"; x-default=true
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -25
+X-Spam_score: -2.6
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.503,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -69,258 +68,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Oct 2022 11:24:03 -0000
+X-List-Received-Date: Mon, 24 Oct 2022 18:34:04 -0000
 
-Hi all,
+Address feedback from Daniel's third review (interdiff attached).
 
-* I checked the links by Daniel (thanks for providing).
-* As I understand it Zhangs patches aim to add a high dpi scaling =
-feature
-for the fonts
-* In contrast, the patch I submitted (albeit having a similar use-case) =
-adds
-the possibility
-for grub "scripts" / config files to access & act upon the currently =
-used
-display resolution=20
-* for me both things would have their merit and independent use-cases
+Be well,
+--Robbie
 
-What is your opinion on having both features?
+Raymund Will (1):
+  Add support for grub-emu to kexec Linux menu entries
 
-Besides, I am willing to help progress both features - if someone can =
-guide
-me /give a hint
-how to proceed best?
+ docs/grub.texi               |  30 ++++--
+ grub-core/Makefile.am        |   1 +
+ grub-core/Makefile.core.def  |   2 +-
+ grub-core/kern/emu/main.c    |   4 +
+ grub-core/kern/emu/misc.c    |  18 +++-
+ grub-core/loader/emu/linux.c | 178 +++++++++++++++++++++++++++++++++++
+ include/grub/emu/exec.h      |   4 +-
+ include/grub/emu/hostfile.h  |   3 +-
+ include/grub/emu/misc.h      |   3 +
+ 9 files changed, 231 insertions(+), 12 deletions(-)
+ create mode 100644 grub-core/loader/emu/linux.c
 
-Thank you
-Markus
-
-
------Urspr=FCngliche Nachricht-----
-Von: Daniel Kiper <dkiper@net-space.pl>=20
-Gesendet: Donnerstag, 20. Oktober 2022 19:36
-An: Markus Scholz <scholz@novelsense.com>
-Cc: grub-devel@gnu.org; phcoder@gmail.com; pmenzel@molgen.mpg.de;
-zhangboyang.id@gmail.com
-Betreff: Re: Adding --set to videoinfo to retrieve current video =
-resolution
-
-Adding Paul, Vladimir, and Zhang...
-
-On Wed, Oct 12, 2022 at 03:36:13PM +0200, Markus Scholz wrote:
-> Dear Grub Developers,
->
-> recently we faced the problem the author in this old thread faced:
-> - https://lists.gnu.org/archive/html/grub-devel/2012-10/msg00009.html
->
-> Ie. our theme wouldn't display properly due to different screen
-resolutions.
-> Hence, I wanted to change specifically the font size of our theme=20
-> given the current resolution.
-> While the videoinfo module provides info about the current resolution=20
-> I wasn't able to discover any way to get the info from the booted=20
-> grub.
->
-> Following the aforementioned thread, I therefore patched the videoinfo =
-
-> mod to add the ability of a -set switch just like commands like=20
-> "smbinfo" or "search" have.
->
-> Ie. the documentation of the videoinfo call could change as follows:
->
-> Command: videoinfo [--set var | [WxH]xD]
->
->     Retrieve available video modes. If --set is given, assign the=20
-> currently active resolution to var.
->     If --set is not provided the available video modes are listed.
->     If resolution is given, show only matching modes.
->
-> Attached is my patch proposal for the module; I probably made a lot=20
-> mistakes wrt.
-> coding style and guidelines - please bear with me.
->
-> I would be grateful regarding feedback what I could do / how I could=20
-> improve the patch to make it part of grub? If it possible at all with =
-this
-approach?
-
-I think fix for similar problem has been proposed here [1] and I =
-commented
-it here [2]. Sadly it ended in limbo. Could you work with Zhang on this
-issue?
-
-Daniel
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2022-06/msg00143.html
-[2] https://lists.gnu.org/archive/html/grub-devel/2022-07/msg00027.html
-
-> Thank you for your reply & best,
-> Markus
->
-> ---
->
-> --- grub-mod/grub-core/commands/videoinfo.c	2022-10-12
-> 13:30:54.992451000 +0000
-> +++ grub/grub-core/commands/videoinfo.c	2022-10-12
-13:31:37.715512000 +0000
-> @@ -30,7 +30,6 @@ GRUB_MOD_LICENSE ("GPLv3+");  struct hook_ctx  {
->    unsigned height, width, depth;
-> -  unsigned char set_variable;
->    struct grub_video_mode_info *current_mode;  };
->
-> @@ -39,9 +38,6 @@ hook (const struct grub_video_mode_info  {
->    struct hook_ctx *ctx =3D hook_arg;
->
-> -  if (ctx->set_variable) /* if variable should be set don't print all =
-
-> modes */
-> -    return 0;
-> -
->    if (ctx->height && ctx->width && (info->width !=3D ctx->width ||
-> info->height !=3D ctx->height))
->      return 0;
->
-> @@ -136,40 +132,31 @@ grub_cmd_videoinfo (grub_command_t cmd _
->    grub_video_adapter_t adapter;
->    grub_video_driver_id_t id;
->    struct hook_ctx ctx;
-> -
-> -  ctx.height =3D ctx.width =3D ctx.depth =3D ctx.set_variable =3D 0;
-> -
-> +
-> +  ctx.height =3D ctx.width =3D ctx.depth =3D 0;
->    if (argc)
->      {
-> -      if (argc =3D=3D 2 && grub_memcmp(args[0], "--set", sizeof =
-("--set") -
-1)
-> =3D=3D 0 )
-> -  ctx.set_variable =3D 1;
-> -      else
-> -        {
->        const char *ptr;
->        ptr =3D args[0];
->        ctx.width =3D grub_strtoul (ptr, &ptr, 0);
->        if (grub_errno)
-> -  return grub_errno;
-> +	return grub_errno;
->        if (*ptr !=3D 'x')
-> -  return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> -        N_("invalid video mode specification `%s'"),
-> -        args[0]);
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +			   N_("invalid video mode specification `%s'"),
-> +			   args[0]);
->        ptr++;
->        ctx.height =3D grub_strtoul (ptr, &ptr, 0);
->        if (grub_errno)
-> -  return grub_errno;
-> +	return grub_errno;
->        if (*ptr =3D=3D 'x')
-> -  {
-> -    ptr++;
-> -    ctx.depth =3D grub_strtoul (ptr, &ptr, 0);
-> -    if (grub_errno)
-> -      return grub_errno;
-> -  }
-> -        }
-> -
-> +	{
-> +	  ptr++;
-> +	  ctx.depth =3D grub_strtoul (ptr, &ptr, 0);
-> +	  if (grub_errno)
-> +	    return grub_errno;
-> +	}
->      }
-> -
-> -
->
->  #ifdef GRUB_MACHINE_PCBIOS
->    if (grub_strcmp (cmd->name, "vbeinfo") =3D=3D 0) @@ -177,23 +164,20 =
-@@=20
-> grub_cmd_videoinfo (grub_command_t cmd _  #endif
->
->    id =3D grub_video_get_driver_id ();
-> -  if (!ctx.set_variable)
-> -    {
-> -grub_puts_ (N_("List of supported video modes:")); -grub_puts_=20
-> (N_("Legend: mask/position=3Dred/green/blue/reserved"));
-> -    }
-> -
-> +
-> +  grub_puts_ (N_("List of supported video modes:"));  grub_puts_=20
-> + (N_("Legend: mask/position=3Dred/green/blue/reserved"));
-> +
->    FOR_VIDEO_ADAPTERS (adapter)
->    {
->      struct grub_video_mode_info info;
->      struct grub_video_edid_info edid_info;
-> -    if (!ctx.set_variable)
-> -  grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
-> +
-> +    grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
->
->      if (!adapter->iterate)
->        {
-> -        if (!ctx.set_variable)
-> -    grub_puts_ (N_("  No info available"));
-> +	grub_puts_ (N_("  No info available"));
->  	continue;
->        }
->
-> @@ -202,18 +186,7 @@ grub_puts_ (N_("Legend: mask/position=3Dre
->      if (adapter->id =3D=3D id)
->        {
->  	if (grub_video_get_info (&info) =3D=3D GRUB_ERR_NONE)
-> -    {
-> -      ctx.current_mode =3D &info;
-> -      if (ctx.set_variable)
-> -        {
-> -    /* set grub env var to current mode */
-> -    char screen_wxh[20];
-> -    unsigned int width =3D info.width;
-> -    unsigned int height =3D info.height;
-> -    grub_snprintf (screen_wxh, 20, "%ux%u", width, height);
-> -    grub_env_set (args[1], screen_wxh);
-> -        }
-> -    }
-> +	  ctx.current_mode =3D &info;
->  	else
->  	  /* Don't worry about errors.  */
->  	  grub_errno =3D GRUB_ERR_NONE;
-> @@ -263,26 +236,19 @@ GRUB_MOD_INIT(videoinfo)
->  			       /* TRANSLATORS: "x" has to be entered in,
->  				  like an identifier, so please don't
->  				  use better Unicode codepoints.  */
-> -			       N_("[--set var | [WxH]xD]"),
-> -			       N_("Retrieve available video modes. "
-> -             "--set is given, assign the currently"
-> -             "active resolution to var. If --set "
-> -             "is not provided the available video "
-> -             "modes are listed. If resolution is "
-> -             "given, show only matching modes."));
-> -
-> +			       N_("[WxH[xD]]"),
-> +			       N_("List available video modes. If "
-> +				     "resolution is given show only modes"
-> +				     " matching it."));
->  #ifdef GRUB_MACHINE_PCBIOS
->    cmd_vbe =3D grub_register_command ("vbeinfo", grub_cmd_videoinfo,
->  				   /* TRANSLATORS: "x" has to be entered in,
->  				      like an identifier, so please don't
->  				      use better Unicode codepoints.  */
-> -				   N_("[--set var | [WxH]xD]"),
-> -           N_("Retrieve available video modes. "
-> -           "--set is given, assign the currently"
-> -           "active resolution to var. If --set "
-> -           "is not provided the available video "
-> -           "modes are listed. If resolution is "
-> -           "given, show only matching modes."));
-> +				   N_("[WxH[xD]]"),
-> +				   N_("List available video modes. If "
-> +				      "resolution is given show only modes"
-> +				      " matching it."));
->  #endif
->  }
+Interdiff against v5:
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 1463e62e6b..1663a076c0 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1,4 +1,4 @@
+-i\input texinfo
++\input texinfo
+ @c -*-texinfo-*-
+ @c %**start of header
+ @setfilename grub.info
+@@ -962,11 +962,15 @@ information.
+ @node Kexec
+ @subsection Kexec with grub2-emu
+ 
+-grub2 can be run in userspace by invoking the grub2-emu tool.  It will
++GRUB can be run in userspace by invoking the grub2-emu tool.  It will
+ read all configuration scripts as if booting directly (see @xref{Loading
+ an operating system directly}).  With the @code{--kexec} flag, and
+ kexec(8) support from the operating system, the @command{linux} command
+-will directly boot the target image.
++will directly boot the target image.  For systems that lack working
++systemctl(1) support for kexec, passing the @code{--kexec} flag twice
++will fallback to invoking kexec(8) directly; note however that this
++fallback may be unsafe outside read-only environments, as it does not
++invoke shutdown machinery.
+ 
+ 
+ @node Chain-loading
+diff --git a/grub-core/loader/emu/linux.c b/grub-core/loader/emu/linux.c
+index f232f195b3..0cf378a376 100644
+--- a/grub-core/loader/emu/linux.c
++++ b/grub-core/loader/emu/linux.c
+@@ -38,8 +38,7 @@ grub_linux_boot (void)
+ {
+   grub_err_t rc = GRUB_ERR_NONE;
+   char *initrd_param;
+-  const char *kexec[] = {"kexec", "-la", kernel_path, boot_cmdline, NULL,
+-	  NULL};
++  const char *kexec[] = {"kexec", "-la", kernel_path, boot_cmdline, NULL, NULL};
+   const char *systemctl[] = {"systemctl", "kexec", NULL};
+   int kexecute = grub_util_get_kexecute ();
+ 
+@@ -59,7 +58,7 @@ grub_linux_boot (void)
+   if (kexecute)
+     rc = grub_util_exec (kexec);
+ 
+-  grub_free(initrd_param);
++  grub_free (initrd_param);
+ 
+   if (rc != GRUB_ERR_NONE)
+     {
+@@ -82,13 +81,12 @@ grub_linux_boot (void)
+    * WARNING: forcible reset should only be used in read-only environments.
+    * grub-emu cannot check for these - users beware.
+    */
+-  grub_dprintf ("linux", "Performing 'kexec -e -x'");
+-  kexec[1] = "-e";
+-  kexec[2] = "-x";
+-  kexec[3] = NULL;
++  grub_dprintf ("linux", "Performing 'kexec -ex'");
++  kexec[1] = "-ex";
++  kexec[2] = NULL;
+   rc = grub_util_exec (kexec);
+-  if ( rc != GRUB_ERR_NONE )
+-    grub_fatal (N_("error trying to directly perform 'kexec -e': %d"), rc);
++  if (rc != GRUB_ERR_NONE)
++    grub_fatal (N_("error trying to directly perform 'kexec -ex': %d"), rc);
+ 
+   return rc;
+ }
+@@ -129,7 +127,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)), int argc,
+   if (argc > 1)
+     {
+       boot_cmdline = grub_xasprintf ("--command-line=%s", argv[1]);
+-      for ( i = 2; i < argc; i++ )
++      for (i = 2; i < argc; i++)
+         {
+           tempstr = grub_xasprintf ("%s %s", boot_cmdline, argv[i]);
+           grub_free (boot_cmdline);
+@@ -154,7 +152,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)), int argc,
+ 		       N_("Cannot find initrd file %s"), argv[0]);
+ 
+   grub_free (initrd_path);
+-  initrd_path = grub_xasprintf("%s", argv[0]);
++  initrd_path = grub_xasprintf ("%s", argv[0]);
+ 
+   /* We are done - mark ourselves as on longer in use. */
+   grub_dl_unref (my_mod);
+@@ -171,9 +169,6 @@ GRUB_MOD_INIT (linux)
+   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
+ 				      N_("Load initrd."));
+   my_mod = mod;
+-  kernel_path = NULL;
+-  initrd_path = NULL;
+-  boot_cmdline = NULL;
+ }
+ 
+ GRUB_MOD_FINI (linux)
+-- 
+2.35.1
 
 
