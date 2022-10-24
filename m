@@ -1,73 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1omuzB-0004wP-T5
-	for mharc-grub-devel@gnu.org; Mon, 24 Oct 2022 06:47:14 -0400
+	id 1omvYq-0001du-Pv
+	for mharc-grub-devel@gnu.org; Mon, 24 Oct 2022 07:24:04 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
- id 1omuz0-0004py-5m
- for grub-devel@gnu.org; Mon, 24 Oct 2022 06:47:11 -0400
-Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <liu.denton@gmail.com>)
- id 1omuyx-0001Gk-Fn
- for grub-devel@gnu.org; Mon, 24 Oct 2022 06:47:01 -0400
-Received: by mail-pg1-x529.google.com with SMTP id h2so2235736pgp.4
- for <grub-devel@gnu.org>; Mon, 24 Oct 2022 03:46:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=l6AhY/GgocFiQsWx0GNRklZOZuEHSlyNVvfWDCYvBt0=;
- b=XEhzvuofVs+dNCgTlS0QKjX/d4rsXWAJPOwktzpAp81cOU/sZbjL4IMDYEH+y7El7o
- wLJSaYMmFNt+75Ze3Kv0wgfIoKbRZGV8A6LsMdhBM2GRiCpnG9kNhnpv3meNNle7EvsR
- kdeNZAsi0T9vkIzNV2sXWFrRAs/GdKBKpqp9EbxntjxgJJEFAN/JGfaxaymw9vDPDWfV
- Ikxn78mXFd9+1aw0Vps66kVSp8tZEB+PlCpxyw27xKX2xvUV4Ijt/bm2E3LIXoqGaiCd
- YkxHRTAHdyI+raELOL9qwMNWlFO8+HpL6th5KYJHDCkBYzL6gtkXW2hVSD3PjMSWnX8Z
- 4Nsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=l6AhY/GgocFiQsWx0GNRklZOZuEHSlyNVvfWDCYvBt0=;
- b=duAHzwdWqxV+TTXKOxCLKxAlCZJJzsTNXUxwgdldwIpAsnWe2p+7VC7gJZ5Ie+AbTo
- Ebjgtgzfd4hfE6v/d27gKc+HdElfDtsLqkcOhRHyQ9UpI3LjJ/h5CxXnPv6oFF9BYn+1
- 61I34bEK4LikCw/uVsawZzBSEIgV3QwedLOwR1YNRwE3J+VpKXlE7OCYsmO4n/RfAyp+
- eg3PKOY1snYNyaqW42N2H4NgnED4s/Y5I0CPfZGPfzJeXDfYbQO2JL1WdJjyWbHyX4WH
- D/gsPHaShgD07EhcjKivjSQZKsJ3ORu325QQmKZmzwph1D4S/DRiDXmnnehs0iHojvXL
- 58DA==
-X-Gm-Message-State: ACrzQf1PnmZQdxPNZ8a99uCDpsb5CWRSYigPSQ+vFO9hMhwR55z2gwYI
- Vca60aj+DQU6U7CKvC3X1oZWB5ujaRU=
-X-Google-Smtp-Source: AMsMyM4dGhnPStWHW5POV8kLzymbFegcb19ywLGDoRz5SJzAZ0n8VsXrumn6qPQY1KEQSle9OFgAfQ==
-X-Received: by 2002:a63:804a:0:b0:461:25fe:e7c5 with SMTP id
- j71-20020a63804a000000b0046125fee7c5mr28185203pgd.395.1666608412430; 
- Mon, 24 Oct 2022 03:46:52 -0700 (PDT)
-Received: from archbookpro.localdomain (136-25-1-99.cab.webpass.net.
- [136.25.1.99]) by smtp.gmail.com with ESMTPSA id
- t2-20020a170902e84200b00185002f0c6csm19475666plg.134.2022.10.24.03.46.50
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 24 Oct 2022 03:46:51 -0700 (PDT)
-From: Denton Liu <liu.denton@gmail.com>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- Oskari Pirhonen <xxc3ncoredxx@gmail.com>, mathieu.desnoyers@efficios.com,
- rharwood@redhat.com, samuel.thibault@ens-lyon.org,
- debian-bsd@lists.debian.org, xen-devel@lists.xenproject.org,
- Olaf Hering <olaf@aepfle.de>
-Subject: [PATCH v5] templates: introduce GRUB_TOP_LEVEL_* vars
-Date: Mon, 24 Oct 2022 03:46:42 -0700
-Message-Id: <20221024104642.251016-1-liu.denton@gmail.com>
-X-Mailer: git-send-email 2.38.1
+ (Exim 4.90_1) (envelope-from <scholz@novelsense.com>)
+ id 1omvYp-0001bd-BO
+ for grub-devel@gnu.org; Mon, 24 Oct 2022 07:24:03 -0400
+Received: from mo4-p01-ob.smtp.rzone.de ([81.169.146.165])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scholz@novelsense.com>)
+ id 1omvYk-0001d2-Ou
+ for grub-devel@gnu.org; Mon, 24 Oct 2022 07:24:01 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1666610620;
+ s=strato-dkim-0002; d=novelsense.com;
+ h=Message-ID:Date:Subject:In-Reply-To:References:Cc:To:From:Cc:Date:
+ From:Subject:Sender;
+ bh=BlnbckkLI1nmI+vH4YBwMzT4+o4o4phK6nq9E5Js/wY=;
+ b=lvETgPIB8eWzW5nxjJtlAc7Th3dqoBgommaGk+sXXpHzNcWWpkfqhLPrgjGPgH4Kyd
+ xP6df94p8CORwz1PE2/PLUhcTFmQyuNwVPkJhZQdZJfgn7scki6qAFGIyc1ekGl5hFug
+ PWicMd4lrtT0JJ8WfRu2hX3AeGZNZ8ZqeCas6A8tC1fFBhZENwdFynQBDkO/DU0siMH+
+ Odt43eL6M044XJa6mPObDQ32uWdug4rhFrDYDPyc8tVZ6anpDYeJSGH6vNKUD+nBPGcL
+ ZPwyrH95itcOLPLFbqDWcGP7wLKKISeFHzePRN8ybxwlX0SL5uIivqcJ2YH2L2i0ATcP
+ wBMg==
+Authentication-Results: strato.com;
+    dkim=none
+X-RZG-AUTH: ":P28MekyyW/FuRqQOhYGtJMr0YcvcIev3suY5UMBvEvA20G1vQGGVl+SI6/0G9/d2MQO8ybbslUOpv/M8eN8rzC9w4FiO"
+X-RZG-CLASS-ID: mo00
+Received: from DESKTOP0NC8IKQ by smtp.strato.de (RZmta 48.2.0 AUTH)
+ with ESMTPSA id N73bc2y9OBNdpO6
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256 bits))
+ (Client did not present a certificate);
+ Mon, 24 Oct 2022 13:23:39 +0200 (CEST)
+From: "Markus Scholz" <scholz@novelsense.com>
+To: <grub-devel@gnu.org>
+Cc: <phcoder@gmail.com>, <pmenzel@molgen.mpg.de>, <zhangboyang.id@gmail.com>,
+ "'Daniel Kiper'" <dkiper@net-space.pl>
+References: <032301d8de3f$990fe010$cb2fa030$@novelsense.com>
+ <20221020173602.ls3hbhtnwhis4mrl@tomti.i.net-space.pl>
+In-Reply-To: <20221020173602.ls3hbhtnwhis4mrl@tomti.i.net-space.pl>
+Subject: AW: Adding --set to videoinfo to retrieve current video resolution
+Date: Mon, 24 Oct 2022 13:23:38 +0200
+Message-ID: <00f501d8e79b$1073c7c0$315b5740$@novelsense.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::529;
- envelope-from=liu.denton@gmail.com; helo=mail-pg1-x529.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQFLl7k4ZvZDucrDEG2kx8inGONqLAJc4q4AryUc8jA=
+Content-Language: de
+Received-SPF: none client-ip=81.169.146.165;
+ envelope-from=scholz@novelsense.com; helo=mo4-p01-ob.smtp.rzone.de
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -80,306 +69,258 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Oct 2022 10:47:12 -0000
+X-List-Received-Date: Mon, 24 Oct 2022 11:24:03 -0000
 
-A user may wish to use an image that is not sorted as the "latest"
-version as the top-level entry. For example, in Arch Linux, if a user
-has the LTS and regular kernels installed, `/boot/vmlinuz-linux-lts`
-gets sorted as the "latest" compared to `/boot/vmlinuz-linux`, meaning
-the LTS kernel becomes the top-level entry. However, a user may wish to
-use the regular kernel as the top-level default with the LTS only
-existing as a backup.
+Hi all,
 
-This need can be seen in Arch Linux's AUR with two user-submitted
-packages[0][1] providing an update hook which patches
-/etc/grub.d/10_linux to move the desired kernel to the top-level. This
-patch serves to solve this in a more generic way.
+* I checked the links by Daniel (thanks for providing).
+* As I understand it Zhangs patches aim to add a high dpi scaling =
+feature
+for the fonts
+* In contrast, the patch I submitted (albeit having a similar use-case) =
+adds
+the possibility
+for grub "scripts" / config files to access & act upon the currently =
+used
+display resolution=20
+* for me both things would have their merit and independent use-cases
 
-Introduce the GRUB_TOP_LEVEL, GRUB_TOP_LEVEL_XEN and
-GRUB_TOP_LEVEL_OS_PROBER variables to allow users to specify the
-top-level entry.
+What is your opinion on having both features?
 
-Create grub_move_to_front() as a helper function which moves entries to
-the front of a list. This function does the heavy lifting of moving
-the menu entry to the front in each script.
+Besides, I am willing to help progress both features - if someone can =
+guide
+me /give a hint
+how to proceed best?
 
-In 10_netbsd, since there isn't an explicit list variable, extract the
-items that are being iterated through into a list so that we can
-optionally apply grub_move_to_front() to the list before the loop.
+Thank you
+Markus
 
-[0]: https://aur.archlinux.org/packages/grub-linux-default-hook
-[1]: https://aur.archlinux.org/packages/grub-linux-rt-default-hook
 
-Signed-off-by: Denton Liu <liu.denton@gmail.com>
----
+-----Urspr=FCngliche Nachricht-----
+Von: Daniel Kiper <dkiper@net-space.pl>=20
+Gesendet: Donnerstag, 20. Oktober 2022 19:36
+An: Markus Scholz <scholz@novelsense.com>
+Cc: grub-devel@gnu.org; phcoder@gmail.com; pmenzel@molgen.mpg.de;
+zhangboyang.id@gmail.com
+Betreff: Re: Adding --set to videoinfo to retrieve current video =
+resolution
 
-Notes:
-    The only file that was tested is 10_linux. I do not have access to any
-    of the other images or systems so they remain untested.
-    
-    Changes since v4:
-    
-    * Update docs to specify that GRUB_TOP_LEVEL and GRUB_TOP_LEVEL_XEN take
-      an absolute path
-    
-    * Add more justification in the commit message
-    
-    Changes since v3:
-    
-    * Fix if formatting nit
-    
-    * Rebase on top of latest 'master'
-    
-    Changes since v2:
-    
-    * Added more detail to GRUB_TOP_LEVEL docs
-    
-    * Moved GRUB_TOP_LEVEL_OS_PROBER to separate section in docs
-    
-    * Renamed grub_move_entry_to_front() to grub_move_to_front() and added
-      code comment
-    
-    * Give 10_netbsd an intermediate list of images to interact with
+Adding Paul, Vladimir, and Zhang...
 
-Range-diff against v4:
-1:  d3a693804 ! 1:  ee633189b templates: introduce GRUB_TOP_LEVEL_* vars
-    @@ Commit message
-         A user may wish to use an image that is not sorted as the "latest"
-         version as the top-level entry. For example, in Arch Linux, if a user
-         has the LTS and regular kernels installed, `/boot/vmlinuz-linux-lts`
-    -    gets sorted as the "latest" compared to `/boot/vmlinuz-linux`. However,
-    -    a user may wish to use the regular kernel as the default with the LTS
-    -    only existing as a backup.
-    +    gets sorted as the "latest" compared to `/boot/vmlinuz-linux`, meaning
-    +    the LTS kernel becomes the top-level entry. However, a user may wish to
-    +    use the regular kernel as the top-level default with the LTS only
-    +    existing as a backup.
-    +
-    +    This need can be seen in Arch Linux's AUR with two user-submitted
-    +    packages[0][1] providing an update hook which patches
-    +    /etc/grub.d/10_linux to move the desired kernel to the top-level. This
-    +    patch serves to solve this in a more generic way.
-     
-         Introduce the GRUB_TOP_LEVEL, GRUB_TOP_LEVEL_XEN and
-         GRUB_TOP_LEVEL_OS_PROBER variables to allow users to specify the
-    @@ Commit message
-         items that are being iterated through into a list so that we can
-         optionally apply grub_move_to_front() to the list before the loop.
-     
-    +    [0]: https://aur.archlinux.org/packages/grub-linux-default-hook
-    +    [1]: https://aur.archlinux.org/packages/grub-linux-rt-default-hook
-    +
-         Signed-off-by: Denton Liu <liu.denton@gmail.com>
-     
-     
-    @@ Notes
-         The only file that was tested is 10_linux. I do not have access to any
-         of the other images or systems so they remain untested.
-     
-    +    Changes since v4:
-    +
-    +    * Update docs to specify that GRUB_TOP_LEVEL and GRUB_TOP_LEVEL_XEN take
-    +      an absolute path
-    +
-    +    * Add more justification in the commit message
-    +
-         Changes since v3:
-     
-         * Fix if formatting nit
-    @@ docs/grub.texi: for all respectively normal entries.
-      
-     +@item GRUB_TOP_LEVEL
-     +@item GRUB_TOP_LEVEL_XEN
-    -+This option should be a path to a kernel image. If provided, the image
-    -+specified will be made the top-level entry if it is found in the scan.
-    ++This option should be an absolute path to a kernel image. If provided, the
-    ++image specified will be made the top-level entry if it is found in the scan.
-     +
-     +@item GRUB_TOP_LEVEL_OS_PROBER
-     +This option should be a line of output from @command{os-prober}. As
+On Wed, Oct 12, 2022 at 03:36:13PM +0200, Markus Scholz wrote:
+> Dear Grub Developers,
+>
+> recently we faced the problem the author in this old thread faced:
+> - https://lists.gnu.org/archive/html/grub-devel/2012-10/msg00009.html
+>
+> Ie. our theme wouldn't display properly due to different screen
+resolutions.
+> Hence, I wanted to change specifically the font size of our theme=20
+> given the current resolution.
+> While the videoinfo module provides info about the current resolution=20
+> I wasn't able to discover any way to get the info from the booted=20
+> grub.
+>
+> Following the aforementioned thread, I therefore patched the videoinfo =
 
- docs/grub.texi              | 10 ++++++++++
- util/grub-mkconfig.in       |  3 +++
- util/grub-mkconfig_lib.in   | 26 ++++++++++++++++++++++++++
- util/grub.d/10_hurd.in      |  4 ++++
- util/grub.d/10_kfreebsd.in  |  4 ++++
- util/grub.d/10_linux.in     |  4 ++++
- util/grub.d/10_netbsd.in    |  8 +++++++-
- util/grub.d/20_linux_xen.in |  7 +++++++
- util/grub.d/30_os-prober.in |  4 ++++
- 9 files changed, 69 insertions(+), 1 deletion(-)
+> mod to add the ability of a -set switch just like commands like=20
+> "smbinfo" or "search" have.
+>
+> Ie. the documentation of the videoinfo call could change as follows:
+>
+> Command: videoinfo [--set var | [WxH]xD]
+>
+>     Retrieve available video modes. If --set is given, assign the=20
+> currently active resolution to var.
+>     If --set is not provided the available video modes are listed.
+>     If resolution is given, show only matching modes.
+>
+> Attached is my patch proposal for the module; I probably made a lot=20
+> mistakes wrt.
+> coding style and guidelines - please bear with me.
+>
+> I would be grateful regarding feedback what I could do / how I could=20
+> improve the patch to make it part of grub? If it possible at all with =
+this
+approach?
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 0dbbdc374..641fb4ad3 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1444,6 +1444,16 @@ for all respectively normal entries.
- The values of these options replace the values of @samp{GRUB_CMDLINE_LINUX}
- and @samp{GRUB_CMDLINE_LINUX_DEFAULT} for Linux and Xen menu entries.
- 
-+@item GRUB_TOP_LEVEL
-+@item GRUB_TOP_LEVEL_XEN
-+This option should be an absolute path to a kernel image. If provided, the
-+image specified will be made the top-level entry if it is found in the scan.
-+
-+@item GRUB_TOP_LEVEL_OS_PROBER
-+This option should be a line of output from @command{os-prober}. As
-+@samp{GRUB_TOP_LEVEL}, if provided, the image specified will be made the
-+top-level entry if it is found in the scan.
-+
- @item GRUB_EARLY_INITRD_LINUX_CUSTOM
- @itemx GRUB_EARLY_INITRD_LINUX_STOCK
- List of space-separated early initrd images to be loaded from @samp{/boot}.
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index 62335d027..32c480dae 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -233,6 +233,9 @@ export GRUB_DEFAULT \
-   GRUB_CMDLINE_NETBSD \
-   GRUB_CMDLINE_NETBSD_DEFAULT \
-   GRUB_CMDLINE_GNUMACH \
-+  GRUB_TOP_LEVEL \
-+  GRUB_TOP_LEVEL_XEN \
-+  GRUB_TOP_LEVEL_OS_PROBER \
-   GRUB_EARLY_INITRD_LINUX_CUSTOM \
-   GRUB_EARLY_INITRD_LINUX_STOCK \
-   GRUB_TERMINAL_INPUT \
-diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-index 634bc8a50..08953287c 100644
---- a/util/grub-mkconfig_lib.in
-+++ b/util/grub-mkconfig_lib.in
-@@ -218,6 +218,32 @@ version_sort ()
-    esac
- }
- 
-+# Given an item as the first argument and a list as the subsequent arguments,
-+# returns the list with the first argument moved to the front if it exists in
-+# the list.
-+grub_move_to_front ()
-+{
-+  item="$1"
-+  shift
-+
-+  item_found=false
-+  for i in "$@"; do
-+    if [ "x$i" = "x$item" ]; then
-+      item_found=true
-+    fi
-+  done
-+
-+  if [ "x$item_found" = xtrue ]; then
-+    echo "$item"
-+  fi
-+  for i in "$@"; do
-+    if [ "x$i" = "x$item" ]; then
-+      continue
-+    fi
-+    echo "$i"
-+  done
-+}
-+
- # One layer of quotation is eaten by "" and the second by sed; so this turns
- # ' into \'.
- grub_quote () {
-diff --git a/util/grub.d/10_hurd.in b/util/grub.d/10_hurd.in
-index a021d02c2..b317a4b14 100644
---- a/util/grub.d/10_hurd.in
-+++ b/util/grub.d/10_hurd.in
-@@ -229,6 +229,10 @@ submenu_indentation=""
- 
- reverse_sorted_kernels=$(echo ${kernels} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
- 
-+if [ "x$GRUB_TOP_LEVEL" != x ]; then
-+  reverse_sorted_kernels=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${reverse_sorted_kernels})
-+fi
-+
- is_top_level=true
- 
- for kernel in ${reverse_sorted_kernels}; do
-diff --git a/util/grub.d/10_kfreebsd.in b/util/grub.d/10_kfreebsd.in
-index 0a67decaa..83e9636e8 100644
---- a/util/grub.d/10_kfreebsd.in
-+++ b/util/grub.d/10_kfreebsd.in
-@@ -164,6 +164,10 @@ submenu_indentation=""
- 
- reverse_sorted_list=$(echo ${list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
- 
-+if [ "x$GRUB_TOP_LEVEL" != x ]; then
-+  reverse_sorted_list=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${reverse_sorted_list})
-+fi
-+
- is_top_level=true
- 
- for kfreebsd in ${reverse_sorted_list}; do
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index c6a1ec935..7263f2983 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -202,6 +202,10 @@ submenu_indentation=""
- 
- reverse_sorted_list=$(echo $list | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
- 
-+if [ "x$GRUB_TOP_LEVEL" != x ]; then
-+  reverse_sorted_list=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${reverse_sorted_list})
-+fi
-+
- is_top_level=true
- for linux in ${reverse_sorted_list}; do
-   gettext_printf "Found linux image: %s\n" "$linux" >&2
-diff --git a/util/grub.d/10_netbsd.in b/util/grub.d/10_netbsd.in
-index dc0cd1b17..3154e9e15 100644
---- a/util/grub.d/10_netbsd.in
-+++ b/util/grub.d/10_netbsd.in
-@@ -146,8 +146,14 @@ pattern="^ELF[^,]*executable.*statically linked"
- # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
- submenu_indentation=""
- 
-+list="/netbsd $(ls -t /netbsd?* 2>/dev/null)"
-+
-+if [ "x$GRUB_TOP_LEVEL" != x ]; then
-+  list=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${list})
-+fi
-+
- is_top_level=true
--for k in /netbsd $(ls -t /netbsd?* 2>/dev/null) ; do
-+for k in ${list}; do
-   if ! grub_file_is_not_garbage "$k" ; then
-     continue
-   fi
-diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index 626aed40c..386bfb9be 100644
---- a/util/grub.d/20_linux_xen.in
-+++ b/util/grub.d/20_linux_xen.in
-@@ -245,6 +245,13 @@ submenu_indentation=""
- reverse_sorted_xen_list=$(echo ${xen_list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
- reverse_sorted_linux_list=$(echo ${linux_list} | tr ' ' '\n' | sed -e 's/\.old$/ 1/; / 1$/! s/$/ 2/' | version_sort -r | sed -e 's/ 1$/.old/; s/ 2$//')
- 
-+if [ "x$GRUB_TOP_LEVEL_XEN" != x ]; then
-+  reverse_sorted_xen_list=$(grub_move_to_front "$GRUB_TOP_LEVEL_XEN" ${reverse_sorted_xen_list})
-+fi
-+if [ "x$GRUB_TOP_LEVEL" != x ]; then
-+  reverse_sorted_linux_list=$(grub_move_to_front "$GRUB_TOP_LEVEL" ${reverse_sorted_linux_list})
-+fi
-+
- is_top_level=true
- 
- for current_xen in ${reverse_sorted_xen_list}; do
-diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
-index daa603778..656301eaf 100644
---- a/util/grub.d/30_os-prober.in
-+++ b/util/grub.d/30_os-prober.in
-@@ -113,6 +113,10 @@ EOF
- 
- used_osprober_linux_ids=
- 
-+if [ "x$GRUB_TOP_LEVEL_OS_PROBER" != x ]; then
-+  OSPROBED=$(grub_move_to_front "$GRUB_TOP_LEVEL_OS_PROBER" ${OSPROBED})
-+fi
-+
- for OS in ${OSPROBED} ; do
-   DEVICE="`echo ${OS} | cut -d ':' -f 1`"
-   LONGNAME="`echo ${OS} | cut -d ':' -f 2 | tr '^' ' '`"
--- 
-2.38.1
+I think fix for similar problem has been proposed here [1] and I =
+commented
+it here [2]. Sadly it ended in limbo. Could you work with Zhang on this
+issue?
+
+Daniel
+
+[1] https://lists.gnu.org/archive/html/grub-devel/2022-06/msg00143.html
+[2] https://lists.gnu.org/archive/html/grub-devel/2022-07/msg00027.html
+
+> Thank you for your reply & best,
+> Markus
+>
+> ---
+>
+> --- grub-mod/grub-core/commands/videoinfo.c	2022-10-12
+> 13:30:54.992451000 +0000
+> +++ grub/grub-core/commands/videoinfo.c	2022-10-12
+13:31:37.715512000 +0000
+> @@ -30,7 +30,6 @@ GRUB_MOD_LICENSE ("GPLv3+");  struct hook_ctx  {
+>    unsigned height, width, depth;
+> -  unsigned char set_variable;
+>    struct grub_video_mode_info *current_mode;  };
+>
+> @@ -39,9 +38,6 @@ hook (const struct grub_video_mode_info  {
+>    struct hook_ctx *ctx =3D hook_arg;
+>
+> -  if (ctx->set_variable) /* if variable should be set don't print all =
+
+> modes */
+> -    return 0;
+> -
+>    if (ctx->height && ctx->width && (info->width !=3D ctx->width ||
+> info->height !=3D ctx->height))
+>      return 0;
+>
+> @@ -136,40 +132,31 @@ grub_cmd_videoinfo (grub_command_t cmd _
+>    grub_video_adapter_t adapter;
+>    grub_video_driver_id_t id;
+>    struct hook_ctx ctx;
+> -
+> -  ctx.height =3D ctx.width =3D ctx.depth =3D ctx.set_variable =3D 0;
+> -
+> +
+> +  ctx.height =3D ctx.width =3D ctx.depth =3D 0;
+>    if (argc)
+>      {
+> -      if (argc =3D=3D 2 && grub_memcmp(args[0], "--set", sizeof =
+("--set") -
+1)
+> =3D=3D 0 )
+> -  ctx.set_variable =3D 1;
+> -      else
+> -        {
+>        const char *ptr;
+>        ptr =3D args[0];
+>        ctx.width =3D grub_strtoul (ptr, &ptr, 0);
+>        if (grub_errno)
+> -  return grub_errno;
+> +	return grub_errno;
+>        if (*ptr !=3D 'x')
+> -  return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> -        N_("invalid video mode specification `%s'"),
+> -        args[0]);
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +			   N_("invalid video mode specification `%s'"),
+> +			   args[0]);
+>        ptr++;
+>        ctx.height =3D grub_strtoul (ptr, &ptr, 0);
+>        if (grub_errno)
+> -  return grub_errno;
+> +	return grub_errno;
+>        if (*ptr =3D=3D 'x')
+> -  {
+> -    ptr++;
+> -    ctx.depth =3D grub_strtoul (ptr, &ptr, 0);
+> -    if (grub_errno)
+> -      return grub_errno;
+> -  }
+> -        }
+> -
+> +	{
+> +	  ptr++;
+> +	  ctx.depth =3D grub_strtoul (ptr, &ptr, 0);
+> +	  if (grub_errno)
+> +	    return grub_errno;
+> +	}
+>      }
+> -
+> -
+>
+>  #ifdef GRUB_MACHINE_PCBIOS
+>    if (grub_strcmp (cmd->name, "vbeinfo") =3D=3D 0) @@ -177,23 +164,20 =
+@@=20
+> grub_cmd_videoinfo (grub_command_t cmd _  #endif
+>
+>    id =3D grub_video_get_driver_id ();
+> -  if (!ctx.set_variable)
+> -    {
+> -grub_puts_ (N_("List of supported video modes:")); -grub_puts_=20
+> (N_("Legend: mask/position=3Dred/green/blue/reserved"));
+> -    }
+> -
+> +
+> +  grub_puts_ (N_("List of supported video modes:"));  grub_puts_=20
+> + (N_("Legend: mask/position=3Dred/green/blue/reserved"));
+> +
+>    FOR_VIDEO_ADAPTERS (adapter)
+>    {
+>      struct grub_video_mode_info info;
+>      struct grub_video_edid_info edid_info;
+> -    if (!ctx.set_variable)
+> -  grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
+> +
+> +    grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
+>
+>      if (!adapter->iterate)
+>        {
+> -        if (!ctx.set_variable)
+> -    grub_puts_ (N_("  No info available"));
+> +	grub_puts_ (N_("  No info available"));
+>  	continue;
+>        }
+>
+> @@ -202,18 +186,7 @@ grub_puts_ (N_("Legend: mask/position=3Dre
+>      if (adapter->id =3D=3D id)
+>        {
+>  	if (grub_video_get_info (&info) =3D=3D GRUB_ERR_NONE)
+> -    {
+> -      ctx.current_mode =3D &info;
+> -      if (ctx.set_variable)
+> -        {
+> -    /* set grub env var to current mode */
+> -    char screen_wxh[20];
+> -    unsigned int width =3D info.width;
+> -    unsigned int height =3D info.height;
+> -    grub_snprintf (screen_wxh, 20, "%ux%u", width, height);
+> -    grub_env_set (args[1], screen_wxh);
+> -        }
+> -    }
+> +	  ctx.current_mode =3D &info;
+>  	else
+>  	  /* Don't worry about errors.  */
+>  	  grub_errno =3D GRUB_ERR_NONE;
+> @@ -263,26 +236,19 @@ GRUB_MOD_INIT(videoinfo)
+>  			       /* TRANSLATORS: "x" has to be entered in,
+>  				  like an identifier, so please don't
+>  				  use better Unicode codepoints.  */
+> -			       N_("[--set var | [WxH]xD]"),
+> -			       N_("Retrieve available video modes. "
+> -             "--set is given, assign the currently"
+> -             "active resolution to var. If --set "
+> -             "is not provided the available video "
+> -             "modes are listed. If resolution is "
+> -             "given, show only matching modes."));
+> -
+> +			       N_("[WxH[xD]]"),
+> +			       N_("List available video modes. If "
+> +				     "resolution is given show only modes"
+> +				     " matching it."));
+>  #ifdef GRUB_MACHINE_PCBIOS
+>    cmd_vbe =3D grub_register_command ("vbeinfo", grub_cmd_videoinfo,
+>  				   /* TRANSLATORS: "x" has to be entered in,
+>  				      like an identifier, so please don't
+>  				      use better Unicode codepoints.  */
+> -				   N_("[--set var | [WxH]xD]"),
+> -           N_("Retrieve available video modes. "
+> -           "--set is given, assign the currently"
+> -           "active resolution to var. If --set "
+> -           "is not provided the available video "
+> -           "modes are listed. If resolution is "
+> -           "given, show only matching modes."));
+> +				   N_("[WxH[xD]]"),
+> +				   N_("List available video modes. If "
+> +				      "resolution is given show only modes"
+> +				      " matching it."));
+>  #endif
+>  }
 
 
