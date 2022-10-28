@@ -1,49 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ooOqn-0000hp-6a
-	for mharc-grub-devel@gnu.org; Fri, 28 Oct 2022 08:52:50 -0400
+	id 1ooOu5-0002Bj-IA
+	for mharc-grub-devel@gnu.org; Fri, 28 Oct 2022 08:56:05 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1ooOqi-0000ce-LX
- for grub-devel@gnu.org; Fri, 28 Oct 2022 08:52:38 -0400
-Received: from szxga08-in.huawei.com ([45.249.212.255])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1ooOqf-00009a-MJ
- for grub-devel@gnu.org; Fri, 28 Oct 2022 08:52:36 -0400
-Received: from dggemv711-chm.china.huawei.com (unknown [172.30.72.54])
- by szxga08-in.huawei.com (SkyGuard) with ESMTP id 4MzMkz6zpBz15MLb;
- Fri, 28 Oct 2022 20:47:23 +0800 (CST)
-Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
- dggemv711-chm.china.huawei.com (10.1.198.66) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.31; Fri, 28 Oct 2022 20:52:19 +0800
-Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
- (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Fri, 28 Oct
- 2022 20:52:18 +0800
-From: t.feng <fengtao40@huawei.com>
-To: <grub-devel@gnu.org>
-CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
- <zhaowei23@huawei.com>
-Subject: [PATCH] multiboot: fix memory leak
-Date: Fri, 28 Oct 2022 20:52:01 +0800
-Message-ID: <20221028125201.443553-1-fengtao40@huawei.com>
-X-Mailer: git-send-email 2.27.0
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ooOu2-00027J-H3
+ for grub-devel@gnu.org; Fri, 28 Oct 2022 08:56:03 -0400
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1ooOu0-0000mx-KC
+ for grub-devel@gnu.org; Fri, 28 Oct 2022 08:56:02 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:56198 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2155834AbiJ1Mzy (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 28 Oct 2022 14:55:54 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 28 Oct 2022 14:55:52 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Dimitri John Ledkov <dimitri.ledkov@canonical.com>
+Cc: Glenn Washburn <development@efficientek.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ Philip =?iso-8859-1?Q?M=FCller?= <philm@manjaro.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Bernhard Landauer <bernhard@manjaro.org>, Mark Wagie <mark@manjaro.org>
+Subject: Re: [Regression] efi: Don't display a uefi-firmware entry if it's
+ not supported
+Message-ID: <20221028125552.iglltgikikozbudn@tomti.i.net-space.pl>
+References: <9274cc62-1922-76c8-925b-b172389b6c3d@manjaro.org>
+ <897c60aa-a254-09e3-9efa-a221cd58d2a9@manjaro.org>
+ <jlgtu5tbi6e.fsf@redhat.com>
+ <CADWks+bTwMYP4FUnxhOcAGjMF9BU2gdk1hzgDp7mginzTOs19A@mail.gmail.com>
+ <20220905174947.2508aa72@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-Originating-IP: [10.44.134.232]
-X-ClientProxiedBy: dggems705-chm.china.huawei.com (10.3.19.182) To
- kwepemm600019.china.huawei.com (7.193.23.64)
-X-CFilter-Loop: Reflected
-Received-SPF: pass client-ip=45.249.212.255; envelope-from=fengtao40@huawei.com;
- helo=szxga08-in.huawei.com
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20220905174947.2508aa72@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -56,91 +59,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Oct 2022 12:52:39 -0000
+X-List-Received-Date: Fri, 28 Oct 2022 12:56:04 -0000
 
-The commit eb33e61b3 (multiboot: fix memory leak) did not fix all
-issues. Fix all of them right now.
+On Mon, Sep 05, 2022 at 05:49:47PM -0500, Glenn Washburn wrote:
+> On Wed, 31 Aug 2022 16:14:42 +0100
+> Dimitri John Ledkov <dimitri.ledkov@canonical.com> wrote:
+> > On Tue, 30 Aug 2022 at 21:22, Robbie Harwood <rharwood@redhat.com> wrote:
+> > > Philip Müller <philm@manjaro.org> writes:
+> > >
+> > > >> Hello Robbie, hello Daniel,
+> > > >>
+> > > >> with the commit 26031d3b101648352e4e427f04bf69d320088e77
+> > > >> 30_uefi-firmware will always call `fwsetup --is-supported' to check
+> > > >> if the system supports EFI or not. However most installed grub
+> > > >> versions on MBR don't support the '--is-supported' flag and crash the
+> > > >> menu creation routine.
+> > > >>
+> > > >> Arch Linux is tracking the issue here: https://bugs.archlinux.org/task/75701
+> > > >>
+> > > >> What would be the best approach with older installations of grub via
+> > > >> grub-install not having to reinstall grub to MBR as some users don't
+> > > >> even know on how to install grub properly as that job a graphical
+> > > >> installer does.
+> > > >
+> > > > Hi all,
+> > >
+> > > Adding grub-devel to CC.
+> > >
+> > > > I looked into the '30_uefi-firmware' changes a little more and also
+> > > > commented my findings at the Arch-Bugtracker:
+> > > > https://bugs.archlinux.org/task/75701#comment210684
+> > > >
+> > > > Before Menu changes we simply had this:
+> > > >
+> > > > ### BEGIN /etc/grub.d/30_uefi-firmware ###
+> > > > menuentry 'UEFI Firmware Settings' $menuentry_id_option 'uefi-firmware' {
+> > > >    fwsetup
+> > > > }
+> > > > ### END /etc/grub.d/30_uefi-firmware ###
+> > > >
+> > > > After Menu changes we went to that:
+> > > >
+> > > > ### BEGIN /etc/grub.d/30_uefi-firmware ###
+> > > > fwsetup --is-supported
+> > > > if [ "$grub_platform" = "efi" -a "$?" = 0 ]; then
+> > > >    menuentry 'UEFI Firmware Settings' $menuentry_id_option 'uefi-firmware' {
+> > > >      fwsetup
+> > > >    }
+> > > > fi
+> >
+> > above code looks buggy to me. As far as I understand fwsetup only
+> > works on EFI grub_platform, and thus originally the menu entry and
+> > fwsetup call was scoped under efi platform. thus there should be two
+> > if conditions, not one:
+> >
+> > if [ "$grub_platform" = "efi" ]; then
+> > fwsetup --is-supported
+> > if [ "$?" = 0 ]; then
+> > menuetry 'UEFI Firmware Settings' $menuentry_id_option 'uefi-firmware' {
+> > fwsetup
+> > }
+> > fi
+> > fi
+>
+> I agree there's a bug, but I don't think its what is mentioned. The bug
+> is that $? is not set to 1 when a command does not exist. So in
+> i386-pc, where there is no fwsetup, executing "fwsetup --is-supported"
+> will fail because there is no command fwsetup. And $? should be set to
+> 1 in this case, which would allow the existing code to work as expected.
+>
+> Even if we fix the bug I mention, I support the above suggested change
+> because its easier to read.
 
-Fixes: eb33e61b3 (multiboot: fix memory leak)
+I concur.
 
----
- grub-core/loader/multiboot_elfxx.c | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+Dimitri, may I ask you to send a patch with fix as you suggested above?
 
-diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-index b76451f73..8cd96537f 100644
---- a/grub-core/loader/multiboot_elfxx.c
-+++ b/grub-core/loader/multiboot_elfxx.c
-@@ -246,10 +246,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 	return grub_errno;
- 
-       if (grub_file_seek (mld->file, ehdr->e_shoff) == (grub_off_t) -1)
--	{
--	  grub_free (shdr);
--	  return grub_errno;
--	}
-+	goto fail;
- 
-       if (grub_file_read (mld->file, shdr, shnum * ehdr->e_shentsize)
-               != (grub_ssize_t) shnum * ehdr->e_shentsize)
-@@ -257,7 +254,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 	  if (!grub_errno)
- 	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
- 			mld->filename);
--	  return grub_errno;
-+	  goto fail;
- 	}
- 
-       for (shdrptr = shdr, i = 0; i < shnum;
-@@ -268,7 +265,10 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 	  grub_addr_t target;
- 
- 	  if (mld->mbi_ver >= 2 && (sh->sh_type == SHT_REL || sh->sh_type == SHT_RELA))
--	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "ELF files with relocs are not supported yet");
-+	    {
-+	      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "ELF files with relocs are not supported yet");
-+	      goto fail;
-+	    }
- 
- 	  /* This section is a loaded section,
- 	     so we don't care.  */
-@@ -286,14 +286,15 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 						  mld->avoid_efi_boot_services);
- 	  if (err != GRUB_ERR_NONE)
- 	    {
-+	      grub_errno = err;
- 	      grub_dprintf ("multiboot_loader", "Error loading shdr %d\n", i);
--	      return err;
-+	      goto fail;
- 	    }
- 	  src = get_virtual_current_address (ch);
- 	  target = get_physical_target_address (ch);
- 
- 	  if (grub_file_seek (mld->file, sh->sh_offset) == (grub_off_t) -1)
--	    return grub_errno;
-+	    goto fail;
- 
-           if (grub_file_read (mld->file, src, sh->sh_size)
-               != (grub_ssize_t) sh->sh_size)
-@@ -301,12 +302,16 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 	      if (!grub_errno)
- 		grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
- 			    mld->filename);
--	      return grub_errno;
-+	      goto fail;
- 	    }
- 	  sh->sh_addr = target;
- 	}
-       GRUB_MULTIBOOT (add_elfsyms) (shnum, ehdr->e_shentsize,
- 				    shstrndx, shdr);
-+      return GRUB_ERR_NONE;
-+
-+ fail:
-+      grub_free (shdr);
-     }
- 
- #undef phdr
--- 
-2.27.0
-
+Daniel
 
