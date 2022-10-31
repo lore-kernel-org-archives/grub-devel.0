@@ -1,59 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1opcOA-00037D-OW
-	for mharc-grub-devel@gnu.org; Mon, 31 Oct 2022 17:32:21 -0400
+	id 1opcOj-0006Lj-3x
+	for mharc-grub-devel@gnu.org; Mon, 31 Oct 2022 17:32:45 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1opcNx-0001kN-Dv
- for grub-devel@gnu.org; Mon, 31 Oct 2022 17:31:57 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1opcNv-0001WM-FP
+ for grub-devel@gnu.org; Mon, 31 Oct 2022 17:31:55 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1opcNv-00062o-Mq
- for grub-devel@gnu.org; Mon, 31 Oct 2022 17:31:57 -0400
+ id 1opcNt-00062b-JW
+ for grub-devel@gnu.org; Mon, 31 Oct 2022 17:31:55 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1667251914;
+ s=mimecast20190719; t=1667251912;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=ZHdOBW8M49KJ6xPgpdtoOqtcfh29v+YFEF1EreEBXyA=;
- b=iMGyOthOP/guh2iWDvlizejOnJD5gHOJWSW9CgUWqA2T+KroTyljFUHIgmr+AsGLKONmBE
- QLKeLYKMHIXqpVbnA2h82+JAQUYMmtvFr71C8IfevYmsvvpIJXmdKjvivm/QOxMhpgGYhG
- 2w3NrIrLBaOYJTZaKwfMVP67kFo83m0=
+ content-transfer-encoding:content-transfer-encoding;
+ bh=TwrHanqK+izqoT7NIFvjdiz2VzQESHrgJKVu+KzMUXM=;
+ b=C3Zp8s7Wukhc1H4DhLLvVQa5VaXvsY8UQlGwXGhG2ynhBq3ifg62qNEf5PyurK8q4H2IEl
+ fIkZQyuBqssSFbqiwlJPRrJO1ANeylCwnFr+WgSw5bRLEmPgl1G4EJ0VZBl+7ZKvewgXGC
+ gVL80aIaey+DciFWCGlQbJOzKx9yReA=
 Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
  [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-590-bv_uLFUcPXqlRTgWFKMFpA-1; Mon, 31 Oct 2022 17:31:50 -0400
-X-MC-Unique: bv_uLFUcPXqlRTgWFKMFpA-1
+ us-mta-539-1ocRm2ZDO7G0sd9dREgnsg-1; Mon, 31 Oct 2022 17:31:50 -0400
+X-MC-Unique: 1ocRm2ZDO7G0sd9dREgnsg-1
 Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.rdu2.redhat.com
  [10.11.54.5])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 1A8D9185A7A3;
- Mon, 31 Oct 2022 21:31:50 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.35.111])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 86C2B35429;
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 7BB0B811E75;
  Mon, 31 Oct 2022 21:31:49 +0000 (UTC)
+Received: from eesha.redhat.com (unknown [10.22.35.111])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id EA2784EA4D;
+ Mon, 31 Oct 2022 21:31:48 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: Robbie Harwood <rharwood@redhat.com>, dkiper@net-space.pl,
  James.Bottomley@HansenPartnership.com, daniel.kiper@oracle.com,
  mathieu.trudel-lapierre@canonical.com, mtottenh@akamai.com,
- mathieu.tl@gmail.com, Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH v3 1/1] tpm: Don't propagate measurement failures to the
+ mathieu.tl@gmail.com
+Subject: [PATCH v3 0/1] tpm: Don't propagate measurement failures to the
  verifiers layer
-Date: Mon, 31 Oct 2022 17:31:40 -0400
-Message-Id: <20221031213140.175237-2-rharwood@redhat.com>
-In-Reply-To: <20221031213140.175237-1-rharwood@redhat.com>
-References: <20221031213140.175237-1-rharwood@redhat.com>
+Date: Mon, 31 Oct 2022 17:31:39 -0400
+Message-Id: <20221031213140.175237-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.1 on 10.11.54.5
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -30
 X-Spam_score: -3.1
@@ -74,28 +71,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Oct 2022 21:31:57 -0000
+X-List-Received-Date: Mon, 31 Oct 2022 21:31:56 -0000
 
-Currently if an EFI firmware fails to do a TPM measurement for a file,
-the error will be propagated to the verifiers framework which will
-prevent it to be opened.  This mean that buggy firmwares will lead to
-the system not booting because files won't be allowed to be loaded. But
-a failure to do a TPM measurement isn't expected to be a fatal error
-that causes the system to be unbootable.
+Address Daniel's and James's feedback on previous version by adding an
+environment variable to restore the TPM hard failure behavior.  Interdiff
+attached.
 
-To avoid this, don't return errors from .write and .verify_string
-callbacks and just print a debug message in the case of a TPM
-measurement failure.  Add an environment variable (tpm_fail_fatal) to
-restore the previous behavior.
+Be well,
+--Robbie
 
-Also-authored-by: Javier Martinez Canillas <javierm@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
+Robbie Harwood (1):
+  tpm: Don't propagate measurement failures to the verifiers layer
+
  docs/grub.texi           |  9 +++++++++
  grub-core/commands/tpm.c | 29 ++++++++++++++++++++++++++---
  2 files changed, 35 insertions(+), 3 deletions(-)
 
+Interdiff against v2:
 diff --git a/docs/grub.texi b/docs/grub.texi
 index 2d6cd83580..eb43d8970d 100644
 --- a/docs/grub.texi
@@ -124,7 +116,7 @@ index 2d6cd83580..eb43d8970d 100644
  @section The GRUB environment block
  
 diff --git a/grub-core/commands/tpm.c b/grub-core/commands/tpm.c
-index 2052c36eab..ca088055dd 100644
+index 24874ffacb..ca088055dd 100644
 --- a/grub-core/commands/tpm.c
 +++ b/grub-core/commands/tpm.c
 @@ -18,6 +18,7 @@
@@ -143,7 +135,7 @@ index 2052c36eab..ca088055dd 100644
  
  GRUB_MOD_LICENSE ("GPLv3+");
  
-@@ -39,10 +41,27 @@ grub_tpm_verify_init (grub_file_t io,
+@@ -39,14 +41,27 @@ grub_tpm_verify_init (grub_file_t io,
    return GRUB_ERR_NONE;
  }
  
@@ -161,9 +153,11 @@ index 2052c36eab..ca088055dd 100644
  static grub_err_t
  grub_tpm_verify_write (void *context, void *buf, grub_size_t size)
  {
--  return grub_tpm_measure (buf, size, GRUB_BINARY_PCR, context);
-+  grub_err_t status = grub_tpm_measure (buf, size, GRUB_BINARY_PCR, context);
-+
+   grub_err_t status = grub_tpm_measure (buf, size, GRUB_BINARY_PCR, context);
+ 
+-  if (status)
+-    grub_dprintf ("tpm", "Measuring buffer failed: %d\n", status);
+-  return GRUB_ERR_NONE;
 +  if (status == GRUB_ERR_NONE)
 +    return GRUB_ERR_NONE;
 +
@@ -172,20 +166,14 @@ index 2052c36eab..ca088055dd 100644
  }
  
  static grub_err_t
-@@ -66,7 +85,7 @@ grub_tpm_verify_string (char *str, enum grub_verify_string_type type)
-     }
-   description = grub_malloc (grub_strlen (str) + grub_strlen (prefix) + 1);
-   if (!description)
--    return grub_errno;
-+    return GRUB_ERR_NONE;
-   grub_memcpy (description, prefix, grub_strlen (prefix));
-   grub_memcpy (description + grub_strlen (prefix), str,
- 	       grub_strlen (str) + 1);
-@@ -74,7 +93,11 @@ grub_tpm_verify_string (char *str, enum grub_verify_string_type type)
+@@ -77,10 +92,12 @@ grub_tpm_verify_string (char *str, enum grub_verify_string_type type)
+   status =
      grub_tpm_measure ((unsigned char *) str, grub_strlen (str),
  		      GRUB_STRING_PCR, description);
+-  if (status)
+-    grub_dprintf ("tpm", "Measuring string %s failed: %d\n", str, status);
    grub_free (description);
--  return status;
+-  return GRUB_ERR_NONE;
 +  if (status == GRUB_ERR_NONE)
 +    return GRUB_ERR_NONE;
 +
