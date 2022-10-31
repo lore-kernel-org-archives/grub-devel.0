@@ -1,56 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1opaZi-0002dO-T6
-	for mharc-grub-devel@gnu.org; Mon, 31 Oct 2022 15:36:01 -0400
+	id 1opaZs-0002kG-K6
+	for mharc-grub-devel@gnu.org; Mon, 31 Oct 2022 15:36:08 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1opaZh-0002cB-Sc
- for grub-devel@gnu.org; Mon, 31 Oct 2022 15:35:57 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1opaZr-0002i1-7E
+ for grub-devel@gnu.org; Mon, 31 Oct 2022 15:36:07 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1opaZg-0002NI-F4
- for grub-devel@gnu.org; Mon, 31 Oct 2022 15:35:57 -0400
+ id 1opaZi-0002NV-GH
+ for grub-devel@gnu.org; Mon, 31 Oct 2022 15:35:59 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1667244954;
+ s=mimecast20190719; t=1667244957;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=sNnMJWv4s9ky6fLo2BmLv9zRplGiYZF/iD9RcwazN10=;
- b=HOibWw2xdtPRhhquTF/kj9vRN8bi4l8sxMIP3n56t4rUXu6rqiv2fUFo2PNgPbH0txQnLa
- 7r9Hcv4ag6HJ+rKrY1DWQXrpV8C4g/RkGlJNWKAAyMcVf6ANMlmnkKNEODftS5yJQ9B6Pk
- ot4WWqKmtlR0bmYkOf9rNOIYYlSAPPw=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
+ content-transfer-encoding:content-transfer-encoding;
+ bh=4uWGEfuN9k+cInkYwpvDT/ovHSJuGOQxLYCHiu9/6Cw=;
+ b=RSYeSHPEpNxWTgaFP1klMdCNQz0e3oPdnkz3Cv1PjSeOeJ7jSlPWYISqY3dEk+gPpFhkDm
+ 5mh5OmoB72VRXGubAVq8B7qOfS2e1r5c78n5F12cZaEpKBMiKkyRGk1OIrDo/FAm/Arf99
+ OPEOGk5+uFzS1N90V/lE0rF4LOupGqk=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-272-wkEIYLHkOaWuKpR-CTmT3g-1; Mon, 31 Oct 2022 15:35:52 -0400
-X-MC-Unique: wkEIYLHkOaWuKpR-CTmT3g-1
+ us-mta-633-fnsMvAaiNbWEvSrI_Jaebw-1; Mon, 31 Oct 2022 15:35:52 -0400
+X-MC-Unique: fnsMvAaiNbWEvSrI_Jaebw-1
 Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
  [10.11.54.9])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 65BE41C07585;
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 1BD7A185A792;
  Mon, 31 Oct 2022 19:35:52 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.35.111])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 27443477F5C;
- Mon, 31 Oct 2022 19:35:52 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id AD965477F5C;
+ Mon, 31 Oct 2022 19:35:51 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: Robbie Harwood <rharwood@redhat.com>, dkiper@net-space.pl,
  javierm@redhat.com, phcoder@gmail.com, mchang@suse.com
-Subject: [PATCH v2 1/1] normal: Add paging instructions to interactive prompt
-Date: Mon, 31 Oct 2022 15:35:49 -0400
-Message-Id: <20221031193549.92061-2-rharwood@redhat.com>
-In-Reply-To: <20221031193549.92061-1-rharwood@redhat.com>
-References: <20221031193549.92061-1-rharwood@redhat.com>
+Subject: [PATCH v2 0/1] Add paging instructions to interactive prompt
+Date: Mon, 31 Oct 2022 15:35:48 -0400
+Message-Id: <20221031193549.92061-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.1 on 10.11.54.9
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -30
 X-Spam_score: -3.1
@@ -71,66 +68,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Oct 2022 19:35:58 -0000
+X-List-Received-Date: Mon, 31 Oct 2022 19:36:07 -0000
 
-Conditionally add instructions for enabling paging to the prompt of
-interactive shells.  This is not an ideal solution, as ineractive users
-must always run a command in order to get the behavior they want, but it
-avoids problematic interactions between prompting and sourcing files.
+This patch replaces the earlier "Enable pager by default" from Peter and
+Javier with the solution requested by Vladimir.
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
+Be well,
+--Robbie
+
+Robbie Harwood (1):
+  normal: Add paging instructions to interactive prompt
+
  grub-core/normal/main.c | 4 +++-
  grub-core/normal/term.c | 6 ++++++
  include/grub/normal.h   | 1 +
  3 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-index cb0e8e7fd2..d9d7c4ad28 100644
---- a/grub-core/normal/main.c
-+++ b/grub-core/normal/main.c
-@@ -411,9 +411,11 @@ grub_normal_read_line_real (char **line, int cont, int nested)
-   if (cont)
-     /* TRANSLATORS: it's command line prompt.  */
-     prompt = _(">");
--  else
-+  else if (grub_get_more())
-     /* TRANSLATORS: it's command line prompt.  */
-     prompt = _("grub>");
-+  else
-+    prompt = _("(enable paging with `set pager=1`) grub>");
- 
-   if (!prompt)
-     return grub_errno;
-diff --git a/grub-core/normal/term.c b/grub-core/normal/term.c
-index c073eb4898..eec439d9b5 100644
---- a/grub-core/normal/term.c
-+++ b/grub-core/normal/term.c
-@@ -128,6 +128,12 @@ grub_set_more (int onoff)
-   grub_normal_reset_more ();
- }
- 
-+int
-+grub_get_more (void)
-+{
-+  return grub_more;
-+}
-+
- enum
-   {
-     GRUB_CP437_UPDOWNARROW     = 0x12,
-diff --git a/include/grub/normal.h b/include/grub/normal.h
-index 218cbabcca..556fd0fada 100644
---- a/include/grub/normal.h
-+++ b/include/grub/normal.h
-@@ -133,6 +133,7 @@ void read_crypto_list (const char *prefix);
- void read_terminal_list (const char *prefix);
- 
- void grub_set_more (int onoff);
-+int grub_get_more (void);
- 
- void grub_normal_reset_more (void);
- 
 -- 
 2.35.1
 
