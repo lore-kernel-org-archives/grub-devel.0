@@ -1,37 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oqc7T-0006KB-EY
-	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2022 11:27:03 -0400
+	id 1oqcOZ-0005Vz-46
+	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2022 11:44:43 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oqc7R-0006Jz-Ek
- for grub-devel@gnu.org; Thu, 03 Nov 2022 11:27:01 -0400
+ id 1oqcOT-0005Rl-DJ
+ for grub-devel@gnu.org; Thu, 03 Nov 2022 11:44:40 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oqc7P-0000hy-Si
- for grub-devel@gnu.org; Thu, 03 Nov 2022 11:27:01 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42408 "EHLO
+ id 1oqcOP-0003C8-Cl
+ for grub-devel@gnu.org; Thu, 03 Nov 2022 11:44:37 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42418 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2160130AbiKCP0u (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 3 Nov 2022 16:26:50 +0100
+ id S2152252AbiKCPoa (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 3 Nov 2022 16:44:30 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 3 Nov 2022 16:26:43 +0100
+Date: Thu, 3 Nov 2022 16:44:27 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Robbie Harwood <rharwood@redhat.com>
-Cc: grub-devel@gnu.org, Raymund Will <rw@suse.com>,
- xxc3ncoredxx@gmail.com, John Jolly <jjolly@suse.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: Re: [PATCH v6 1/1] Add support for grub-emu to kexec Linux menu
- entries
-Message-ID: <20221103152643.fy3uounficmiw2pv@tomti.i.net-space.pl>
-References: <20221024183350.72329-1-rharwood@redhat.com>
- <20221024183350.72329-2-rharwood@redhat.com>
+To: "t.feng" <fengtao40@huawei.com>
+Cc: grub-devel@gnu.org, yanan@huawei.com, zhaowei23@huawei.com
+Subject: Re: [PATCH] multiboot: fix memory leak
+Message-ID: <20221103154427.tqesvzzafhcyfb4q@tomti.i.net-space.pl>
+References: <20221028125201.443553-1-fengtao40@huawei.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20221024183350.72329-2-rharwood@redhat.com>
+In-Reply-To: <20221028125201.443553-1-fengtao40@huawei.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,35 +48,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Nov 2022 15:27:01 -0000
+X-List-Received-Date: Thu, 03 Nov 2022 15:44:40 -0000
 
-On Mon, Oct 24, 2022 at 02:33:50PM -0400, Robbie Harwood wrote:
-> From: Raymund Will <rw@suse.com>
+On Fri, Oct 28, 2022 at 08:52:01PM +0800, t.feng via Grub-devel wrote:
+> The commit eb33e61b3 (multiboot: fix memory leak) did not fix all
+> issues. Fix all of them right now.
 >
-> The GRUB emulator is used as a debugging utility but it could also be
-> used as a user-space bootloader if there is support to boot an operating
-> system.
->
-> The Linux kernel is already able to (re)boot another kernel via the
-> kexec boot mechanism.  So the grub-emu tool could rely on this feature
-> and have linux and initrd commands that are used to pass a kernel,
-> initramfs image and command line parameters to kexec for booting a
-> selected menu entry.
->
-> By default the systemctl kexec option is used so systemd can shutdown
-> all of the running services before doing a reboot using kexec.  But if
-> this is not present, it can fall back to executing the kexec user-space
-> tool directly.  The ability to force a kexec-reboot when systemctl kexec
-> fails must only be used in controlled environments to avoid possible
-> filesystem corruption and data loss.
->
-> Signed-off-by: Raymund Will <rw@suse.com>
-> Signed-off-by: John Jolly <jjolly@suse.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> [rharwood: documentation, code style]
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+> Fixes: eb33e61b3 (multiboot: fix memory leak)
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Much better. Thank you!
+
+However, please add
+
+Signed-off-by: "t.feng" <fengtao40@huawei.com>
+
+... or something like that here.
+
+> ---
+>  grub-core/loader/multiboot_elfxx.c | 23 ++++++++++++++---------
+>  1 file changed, 14 insertions(+), 9 deletions(-)
+>
+> diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+> index b76451f73..8cd96537f 100644
+> --- a/grub-core/loader/multiboot_elfxx.c
+> +++ b/grub-core/loader/multiboot_elfxx.c
+> @@ -246,10 +246,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>  	return grub_errno;
+>
+>        if (grub_file_seek (mld->file, ehdr->e_shoff) == (grub_off_t) -1)
+> -	{
+> -	  grub_free (shdr);
+> -	  return grub_errno;
+> -	}
+> +	goto fail;
+>
+>        if (grub_file_read (mld->file, shdr, shnum * ehdr->e_shentsize)
+>                != (grub_ssize_t) shnum * ehdr->e_shentsize)
+> @@ -257,7 +254,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>  	  if (!grub_errno)
+>  	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
+>  			mld->filename);
+> -	  return grub_errno;
+> +	  goto fail;
+>  	}
+>
+>        for (shdrptr = shdr, i = 0; i < shnum;
+> @@ -268,7 +265,10 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>  	  grub_addr_t target;
+>
+>  	  if (mld->mbi_ver >= 2 && (sh->sh_type == SHT_REL || sh->sh_type == SHT_RELA))
+> -	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "ELF files with relocs are not supported yet");
+> +	    {
+> +	      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "ELF files with relocs are not supported yet");
+> +	      goto fail;
+> +	    }
+>
+>  	  /* This section is a loaded section,
+>  	     so we don't care.  */
+> @@ -286,14 +286,15 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>  						  mld->avoid_efi_boot_services);
+>  	  if (err != GRUB_ERR_NONE)
+>  	    {
+> +	      grub_errno = err;
+
+This assignment...
+
+>  	      grub_dprintf ("multiboot_loader", "Error loading shdr %d\n", i);
+
+... should be moved here. Otherwise grub_dprintf() may wipe error code
+stored in grub_errno.
+
+> -	      return err;
+> +	      goto fail;
+>  	    }
+
+Otherwise patch LGTM.
 
 Daniel
 
