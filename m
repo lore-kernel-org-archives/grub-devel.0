@@ -1,63 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1opcOj-0006Lj-3x
-	for mharc-grub-devel@gnu.org; Mon, 31 Oct 2022 17:32:45 -0400
+	id 1oqY2n-000061-U3
+	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2022 07:05:58 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1opcNv-0001WM-FP
- for grub-devel@gnu.org; Mon, 31 Oct 2022 17:31:55 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1opcNt-00062b-JW
- for grub-devel@gnu.org; Mon, 31 Oct 2022 17:31:55 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1667251912;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=TwrHanqK+izqoT7NIFvjdiz2VzQESHrgJKVu+KzMUXM=;
- b=C3Zp8s7Wukhc1H4DhLLvVQa5VaXvsY8UQlGwXGhG2ynhBq3ifg62qNEf5PyurK8q4H2IEl
- fIkZQyuBqssSFbqiwlJPRrJO1ANeylCwnFr+WgSw5bRLEmPgl1G4EJ0VZBl+7ZKvewgXGC
- gVL80aIaey+DciFWCGlQbJOzKx9yReA=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-539-1ocRm2ZDO7G0sd9dREgnsg-1; Mon, 31 Oct 2022 17:31:50 -0400
-X-MC-Unique: 1ocRm2ZDO7G0sd9dREgnsg-1
-Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.rdu2.redhat.com
- [10.11.54.5])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 7BB0B811E75;
- Mon, 31 Oct 2022 21:31:49 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.35.111])
- by smtp.corp.redhat.com (Postfix) with ESMTP id EA2784EA4D;
- Mon, 31 Oct 2022 21:31:48 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
-To: grub-devel@gnu.org
-Cc: Robbie Harwood <rharwood@redhat.com>, dkiper@net-space.pl,
- James.Bottomley@HansenPartnership.com, daniel.kiper@oracle.com,
- mathieu.trudel-lapierre@canonical.com, mtottenh@akamai.com,
- mathieu.tl@gmail.com
-Subject: [PATCH v3 0/1] tpm: Don't propagate measurement failures to the
- verifiers layer
-Date: Mon, 31 Oct 2022 17:31:39 -0400
-Message-Id: <20221031213140.175237-1-rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1oqY2l-0008Rq-GW
+ for grub-devel@gnu.org; Thu, 03 Nov 2022 07:05:55 -0400
+Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oqY2d-0001Gu-QZ
+ for grub-devel@gnu.org; Thu, 03 Nov 2022 07:05:55 -0400
+Received: from loongson.cn (unknown [10.40.24.50])
+ by gateway (Coremail) with SMTP id _____8AxjreAoGNjkDcEAA--.9667S3;
+ Thu, 03 Nov 2022 19:05:36 +0800 (CST)
+Received: from [10.40.24.50] (unknown [10.40.24.50])
+ by localhost.localdomain (Coremail) with SMTP id
+ AQAAf8AxkOJ+oGNjWM8LAA--.11334S2; 
+ Thu, 03 Nov 2022 19:05:35 +0800 (CST)
+Message-ID: <9f22ffb0254b2164d029d55732c1724ca96cf6b0.camel@loongson.cn>
+Subject: Re: [v5 PATCH 0/3] Unify ARM64 & RISC-V Linux Loader
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+To: The development of GNU GRUB <grub-devel@gnu.org>, Atish Kumar Patra
+ <atishp@rivosinc.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, Fu Wei <tekkamanninja@gmail.com>, Leif
+ Lindholm <quic_llindhol@quicinc.com>, Nikita Ermakov <arei@altlinux.org>,
+ Atish Patra <atishp@atishpatra.org>, Heinrich Schuchardt
+ <heinrich.schuchardt@canonical.com>,  Julian Andres Klode
+ <julian.klode@canonical.com>, Andreas Schwab <schwab@linux-m68k.org>, Ilias
+ Apalodimas <ilias.apalodimas@linaro.org>
+Date: Thu, 03 Nov 2022 19:05:24 +0800
+In-Reply-To: <20221027191825.xy7q4mdffw5ybbql@tomti.i.net-space.pl>
+References: <20221007085030.341045-1-atishp@rivosinc.com>
+ <20221010145324.zxuoasdiojx3qx6m@tomti.i.net-space.pl>
+ <CAHBxVyGWQU=QzGjsaQhbRG4hyxrGTkUK4MXVkH-O-0sz67C6Mw@mail.gmail.com>
+ <20221027191825.xy7q4mdffw5ybbql@tomti.i.net-space.pl>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.44.4 
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.1 on 10.11.54.5
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -30
-X-Spam_score: -3.1
-X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.048,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+X-CM-TRANSID: AQAAf8AxkOJ+oGNjWM8LAA--.11334S2
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQATCGNiXeMbhAAAs6
+X-Coremail-Antispam: 1Uk129KBjvJXoW7uw4ftFW8ZF1DZFWDXw15XFb_yoW8CFWxpF
+ ZYqFZxJrZ8CrZ5Ar1Uuryjqry8X3WrG3Z8Jr1UtFy8JrWDWr12gr42qFnFga4UWr4rGr17
+ Zr1UJ347Zry7AF7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
+ bzkYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
+ 1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
+ wVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwA2z4
+ x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AI
+ xVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8CrVACY4xI64
+ kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8JwAm
+ 72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+ kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+ WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+ 0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+ JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
+ BIdaVFxhVjvjDU0xZFpf9x07j1WlkUUUUU=
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -71,118 +75,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Oct 2022 21:31:56 -0000
+X-List-Received-Date: Thu, 03 Nov 2022 11:05:55 -0000
 
-Address Daniel's and James's feedback on previous version by adding an
-environment variable to restore the TPM hard failure behavior.  Interdiff
-attached.
+Is there any new message?
 
-Be well,
---Robbie
-
-Robbie Harwood (1):
-  tpm: Don't propagate measurement failures to the verifiers layer
-
- docs/grub.texi           |  9 +++++++++
- grub-core/commands/tpm.c | 29 ++++++++++++++++++++++++++---
- 2 files changed, 35 insertions(+), 3 deletions(-)
-
-Interdiff against v2:
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 2d6cd83580..eb43d8970d 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3318,6 +3318,7 @@ These variables have special meaning to GRUB.
- * theme::
- * timeout::
- * timeout_style::
-+* tpm_fail_fatal::
- @end menu
- 
- 
-@@ -3825,6 +3826,14 @@ displaying the menu.  See the documentation of @samp{GRUB_TIMEOUT_STYLE}
- (@pxref{Simple configuration}) for details.
- 
- 
-+@node tpm_fail_fatal
-+@subsection tpm_fail_fatal
-+
-+If this variable is enabled, TPM measurements that fail will be treated
-+as fatal.  Otherwise, they will merely be debug-logged and boot will
-+continue.
-+
-+
- @node Environment block
- @section The GRUB environment block
- 
-diff --git a/grub-core/commands/tpm.c b/grub-core/commands/tpm.c
-index 24874ffacb..ca088055dd 100644
---- a/grub-core/commands/tpm.c
-+++ b/grub-core/commands/tpm.c
-@@ -18,6 +18,7 @@
-  *  Core TPM support code.
-  */
- 
-+#include <grub/env.h>
- #include <grub/err.h>
- #include <grub/i18n.h>
- #include <grub/misc.h>
-@@ -26,6 +27,7 @@
- #include <grub/term.h>
- #include <grub/verify.h>
- #include <grub/dl.h>
-+#include <stdbool.h>
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-@@ -39,14 +41,27 @@ grub_tpm_verify_init (grub_file_t io,
-   return GRUB_ERR_NONE;
- }
- 
-+static inline bool
-+is_tpm_fail_fatal (void)
-+{
-+  const char *val = grub_env_get ("tpm_fail_fatal");
-+
-+  if (val == NULL || grub_strlen (val) < 1 || grub_strcmp (val, "0") == 0 ||
-+      grub_strcmp (val, "false") == 0)
-+    return false;
-+  return true;
-+}
-+
- static grub_err_t
- grub_tpm_verify_write (void *context, void *buf, grub_size_t size)
- {
-   grub_err_t status = grub_tpm_measure (buf, size, GRUB_BINARY_PCR, context);
- 
--  if (status)
--    grub_dprintf ("tpm", "Measuring buffer failed: %d\n", status);
--  return GRUB_ERR_NONE;
-+  if (status == GRUB_ERR_NONE)
-+    return GRUB_ERR_NONE;
-+
-+  grub_dprintf ("tpm", "Measuring buffer failed: %d\n", status);
-+  return is_tpm_fail_fatal () ? status : GRUB_ERR_NONE;
- }
- 
- static grub_err_t
-@@ -77,10 +92,12 @@ grub_tpm_verify_string (char *str, enum grub_verify_string_type type)
-   status =
-     grub_tpm_measure ((unsigned char *) str, grub_strlen (str),
- 		      GRUB_STRING_PCR, description);
--  if (status)
--    grub_dprintf ("tpm", "Measuring string %s failed: %d\n", str, status);
-   grub_free (description);
--  return GRUB_ERR_NONE;
-+  if (status == GRUB_ERR_NONE)
-+    return GRUB_ERR_NONE;
-+
-+  grub_dprintf ("tpm", "Measuring string %s failed: %d\n", str, status);
-+  return is_tpm_fail_fatal () ? status : GRUB_ERR_NONE;
- }
- 
- struct grub_file_verifier grub_tpm_verifier = {
--- 
-2.35.1
+=E5=9C=A8 2022-10-27=E6=98=9F=E6=9C=9F=E5=9B=9B=E7=9A=84 21:18 +0200=EF=BC=
+=8CDaniel Kiper=E5=86=99=E9=81=93=EF=BC=9A
+> On Mon, Oct 10, 2022 at 11:12:16AM -0700, Atish Kumar Patra wrote:
+> > On Mon, Oct 10, 2022 at 7:54 AM Daniel Kiper <dkiper@net-space.pl>
+> > wrote:
+> > =C2=A0=C2=A0=C2=A0=C2=A0 On Fri, Oct 07, 2022 at 01:50:27AM -0700, Atis=
+h Patra wrote:
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > This series unifies the linux loader for ARM=
+64 & RISC-V. The
+> > linux
+> > =C2=A0=C2=A0=C2=A0=C2=A0 loader
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > for ARM64 is pretty much arch independent. T=
+hus, this series
+> > just
+> > =C2=A0=C2=A0=C2=A0=C2=A0 moves
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > it to the common directory and update the ma=
+ke files.
+> > =C2=A0=C2=A0=C2=A0=C2=A0 >
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > This series is rebased on top of Ard's LoadF=
+ile2 series[1].
+> > =C2=A0=C2=A0=C2=A0=C2=A0 >
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > The unification effort was a little mess and=
+ I was to blame
+> > :(.
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > I started the effort but couldn't follow up =
+after. Nikita
+> > picked it
+> > =C2=A0=C2=A0=C2=A0=C2=A0 up
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > and rebased all the patches along with LoadF=
+ile2.
+> > =C2=A0=C2=A0=C2=A0=C2=A0 >
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > However, Nikita did not follow up after v3 a=
+s well. Ard
+> > revised his
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > LoadFile2 series few weeks back. As the ocot=
+ober deadline
+> > for next
+> > =C2=A0=C2=A0=C2=A0=C2=A0 grub
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > release is closing, I decided to rebase the =
+patches so that
+> > RISC-
+> > =C2=A0=C2=A0=C2=A0=C2=A0 V support
+> > =C2=A0=C2=A0=C2=A0=C2=A0 > can be officially part of the release. Sorry=
+ for the mess/
+> > =C2=A0=C2=A0=C2=A0=C2=A0 confusion.
+> >=20
+> > =C2=A0=C2=A0=C2=A0=C2=A0 No worries, I know how it works. Thank you for=
+ rebase.
+> >=20
+> > =C2=A0=C2=A0=C2=A0=C2=A0 Ard, Atish, your patch series seem to conflict=
+. I think I
+> > would
+> > =C2=A0=C2=A0=C2=A0=C2=A0 review
+> > =C2=A0=C2=A0=C2=A0=C2=A0 and take Atish first. Then Ard would need to r=
+ebase. Any
+> > objections?
+> >=20
+> > I have rebased this series on top of Ard's series already. So I
+> > think it would
+> > be easier if Ard's series=C2=A0
+> > is merged first. As this series has minimal changes, it won't take
+> > much time to
+> > rebase once again
+> > if required.
+>=20
+> Aitsh, right now Ard's LoadFile2 series is in. Please rebase and
+> repost
+> your patch set.
+>=20
+> Daniel
 
 
