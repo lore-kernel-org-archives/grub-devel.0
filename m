@@ -1,54 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oqzKM-0001jj-LB
-	for mharc-grub-devel@gnu.org; Fri, 04 Nov 2022 12:13:54 -0400
+	id 1or08b-0003qp-0t
+	for mharc-grub-devel@gnu.org; Fri, 04 Nov 2022 13:05:49 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oqzKG-0001OZ-Ox
- for grub-devel@gnu.org; Fri, 04 Nov 2022 12:13:48 -0400
+ id 1or08Y-0003qG-Pv
+ for grub-devel@gnu.org; Fri, 04 Nov 2022 13:05:46 -0400
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1oqzKC-0000Ky-OI
- for grub-devel@gnu.org; Fri, 04 Nov 2022 12:13:48 -0400
+ id 1or08V-0007yL-UH
+ for grub-devel@gnu.org; Fri, 04 Nov 2022 13:05:45 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1667578423;
+ s=mimecast20190719; t=1667581542;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=0UDD8aMBEz1m+9q/Fk2W+q3Gb0IL8/bSxnKZjuIt9Q8=;
- b=MFwmmqNZYCTXcI+nLBOaGFvfOYel7pdwvCA5GzeAdNAfQmhjqvPRfZtora24MR6QLOKjz8
- wuuirqa3otKCNIANQnTc4tZ6j/9WtIQSyAQhleo5+mpe56JzFfhqQTvAKBtZvyUpT/so5r
- dAk6W+rp5HanjNi+h77w6iTy6sKZsjQ=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=Cum1nF3MQDbUdBrwBGLvgT5ptH7is4yTGNGhUuFdTW0=;
+ b=POUo4YHKkAMFInOv5SMCVY6Dy88Ze+GPPkPutcjLIihK9LvOUkfuiaZ5LPJVfz9dGI0TJk
+ bRIe2hhBLzuaukbLZieuajavOItAN3HfriEwi7xXmkNSCfuxKcOlCoDhx6Q8/FaciqaoV2
+ uTPjmXkl6uDYOIkockzWYHz3DYxtqXw=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-648-P8A33gA1OB-5UQrTbaZjrA-1; Fri, 04 Nov 2022 12:13:40 -0400
-X-MC-Unique: P8A33gA1OB-5UQrTbaZjrA-1
-Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.rdu2.redhat.com
- [10.11.54.1])
+ us-mta-60-NQEufdKfPRq_trm31N5Srg-1; Fri, 04 Nov 2022 13:05:39 -0400
+X-MC-Unique: NQEufdKfPRq_trm31N5Srg-1
+Received: from smtp.corp.redhat.com (int-mx10.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.10])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 1C157811E84;
- Fri,  4 Nov 2022 16:13:40 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 07EBC3817973;
+ Fri,  4 Nov 2022 17:05:39 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.32.73])
- by smtp.corp.redhat.com (Postfix) with ESMTP id C5F7240C83EC;
- Fri,  4 Nov 2022 16:13:39 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 889A9492B0D;
+ Fri,  4 Nov 2022 17:05:38 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: Robbie Harwood <rharwood@redhat.com>, dkiper@net-space.pl,
- James.Bottomley@HansenPartnership.com, daniel.kiper@oracle.com,
- mtottenh@akamai.com, mathieu.tl@gmail.com,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH v4 3/3] tpm: Don't propagate measurement failures to the
- verifiers layer
-Date: Fri,  4 Nov 2022 12:13:36 -0400
-Message-Id: <20221104161336.357344-4-rharwood@redhat.com>
-In-Reply-To: <20221104161336.357344-1-rharwood@redhat.com>
-References: <20221104161336.357344-1-rharwood@redhat.com>
+ javierm@redhat.com, phcoder@gmail.com, mchang@suse.com
+Subject: [PATCH v3 1/1] Add paging instructions to normal and help prompts
+Date: Fri,  4 Nov 2022 13:05:37 -0400
+Message-Id: <20221104170537.506302-2-rharwood@redhat.com>
+In-Reply-To: <20221104170537.506302-1-rharwood@redhat.com>
+References: <20221104170537.506302-1-rharwood@redhat.com>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.1 on 10.11.54.1
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.10
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
@@ -74,105 +71,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Nov 2022 16:13:49 -0000
+X-List-Received-Date: Fri, 04 Nov 2022 17:05:47 -0000
 
-Currently if an EFI firmware fails to do a TPM measurement for a file,
-the error will be propagated to the verifiers framework which will
-prevent it to be opened.  This mean that buggy firmwares will lead to
-the system not booting because files won't be allowed to be loaded. But
-a failure to do a TPM measurement isn't expected to be a fatal error
-that causes the system to be unbootable.
+This is not an ideal solution, as interactive users must always ru na
+command in order to get the behavior they want, but it avoids
+problematic interactions between prompting and sourcing files.
 
-To avoid this, don't return errors from .write and .verify_string
-callbacks and just print a debug message in the case of a TPM
-measurement failure.  Add an environment variable (tpm_fail_fatal) to
-restore the previous behavior.
-
-Also-authored-by: Javier Martinez Canillas <javierm@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- docs/grub.texi           | 10 ++++++++++
- grub-core/commands/tpm.c | 21 +++++++++++++++++++--
- 2 files changed, 29 insertions(+), 2 deletions(-)
+ grub-core/commands/help.c | 2 ++
+ grub-core/normal/main.c   | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 2d6cd83580..4ab5e9b588 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3318,6 +3318,7 @@ These variables have special meaning to GRUB.
- * theme::
- * timeout::
- * timeout_style::
-+* tpm_fail_fatal::
- @end menu
+diff --git a/grub-core/commands/help.c b/grub-core/commands/help.c
+index ac3907f9df..2c70c7b417 100644
+--- a/grub-core/commands/help.c
++++ b/grub-core/commands/help.c
+@@ -135,6 +135,8 @@ grub_cmd_help (grub_extcmd_context_t ctxt __attribute__ ((unused)), int argc,
+ 	}
+     }
  
- 
-@@ -3825,6 +3826,15 @@ displaying the menu.  See the documentation of @samp{GRUB_TIMEOUT_STYLE}
- (@pxref{Simple configuration}) for details.
- 
- 
-+@node tpm_fail_fatal
-+@subsection tpm_fail_fatal
++  grub_printf ("\n\nTo enable less(1)-like paging, `set pager=1`.\n");
 +
-+If this variable is set and true (i.e., not set to ``0'', ``false'',
-+``disable'', or ``no''), TPM measurements that fail will be treated as
-+fatal.  Otherwise, they will merely be debug-logged and boot will
-+continue.
-+
-+
- @node Environment block
- @section The GRUB environment block
- 
-diff --git a/grub-core/commands/tpm.c b/grub-core/commands/tpm.c
-index 2052c36eab..3437e8e03b 100644
---- a/grub-core/commands/tpm.c
-+++ b/grub-core/commands/tpm.c
-@@ -18,6 +18,7 @@
-  *  Core TPM support code.
-  */
- 
-+#include <grub/env.h>
- #include <grub/err.h>
- #include <grub/i18n.h>
- #include <grub/misc.h>
-@@ -39,10 +40,22 @@ grub_tpm_verify_init (grub_file_t io,
-   return GRUB_ERR_NONE;
+   return 0;
  }
  
-+static inline bool
-+is_tpm_fail_fatal (void)
-+{
-+  return grub_env_get_bool ("tpm_fail_fatal", false);
-+}
-+
- static grub_err_t
- grub_tpm_verify_write (void *context, void *buf, grub_size_t size)
- {
--  return grub_tpm_measure (buf, size, GRUB_BINARY_PCR, context);
-+  grub_err_t status = grub_tpm_measure (buf, size, GRUB_BINARY_PCR, context);
-+
-+  if (status == GRUB_ERR_NONE)
-+    return GRUB_ERR_NONE;
-+
-+  grub_dprintf ("tpm", "Measuring buffer failed: %d\n", status);
-+  return is_tpm_fail_fatal () ? status : GRUB_ERR_NONE;
- }
+diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+index cb0e8e7fd2..2cb48a94f5 100644
+--- a/grub-core/normal/main.c
++++ b/grub-core/normal/main.c
+@@ -380,7 +380,8 @@ grub_normal_reader_init (int nested)
  
- static grub_err_t
-@@ -74,7 +87,11 @@ grub_tpm_verify_string (char *str, enum grub_verify_string_type type)
-     grub_tpm_measure ((unsigned char *) str, grub_strlen (str),
- 		      GRUB_STRING_PCR, description);
-   grub_free (description);
--  return status;
-+  if (status == GRUB_ERR_NONE)
-+    return GRUB_ERR_NONE;
-+
-+  grub_dprintf ("tpm", "Measuring string %s failed: %d\n", str, status);
-+  return is_tpm_fail_fatal () ? status : GRUB_ERR_NONE;
- }
- 
- struct grub_file_verifier grub_tpm_verifier = {
+   msg_formatted = grub_xasprintf (_("Minimal BASH-like line editing is supported. For "
+ 				    "the first word, TAB lists possible command completions. Anywhere "
+-				    "else TAB lists possible device or file completions. %s"),
++				    "else TAB lists possible device or file completions.  To enable "
++                                    "less(1)-like paging, `set pager=1`.  %s"),
+ 				  nested ? msg_esc : "");
+   if (!msg_formatted)
+     return grub_errno;
 -- 
 2.35.1
 
