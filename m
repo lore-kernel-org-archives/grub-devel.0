@@ -1,69 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1or64u-00040m-G2
-	for mharc-grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:24 -0400
+	id 1or64v-000413-KV
+	for mharc-grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
- id 1or64p-00040A-FD
- for grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:19 -0400
-Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
+ id 1or64r-00040N-2z
+ for grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:21 -0400
+Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
- id 1or64n-0008Gn-Ib
- for grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:19 -0400
-Received: by mail-pl1-x62c.google.com with SMTP id p21so6223854plr.7
- for <grub-devel@gnu.org>; Fri, 04 Nov 2022 16:26:16 -0700 (PDT)
+ id 1or64p-0008Gz-9l
+ for grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:20 -0400
+Received: by mail-pj1-x1036.google.com with SMTP id
+ f5-20020a17090a4a8500b002131bb59d61so8456535pjh.1
+ for <grub-devel@gnu.org>; Fri, 04 Nov 2022 16:26:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=rivosinc-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=v+q9YOkSdfMtcGIZrv3UaHCvez0c8eN0rxG8+QqT9o4=;
- b=fMVi7x7C1RVTeq4MWoOHhsqEq+p2oLBKrr8yObYI2x18Mkb/FTy8J3k8J2+KUk1VW4
- /tgTDiw56NQWLe+msEicTr4VmivjEd02vdp0DqU94n+fSapelJGqwLnJbToK333PWjSs
- u2x9SVz798wO/Ju6Yq7t8qqWSMGzkhEYDNcdJc0LPcXjwDP6bYhWqTrJG0dm6d18HmmV
- tj6bEFxyWbIsKAKkAk0GRQl5FcRwtVJ/y9KgqOyPIlF8A++mWfuCY0HilYMsevmURkHF
- BxahC1RmxoO74hmP8YGoZFBAe4I9vxfushg7pndj434t4lwXru6t5axlwY1N9vajP7rw
- iFew==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=NEl5Z0IPCIN6X6PvG6pDI3aR39Egpy8oG3a/mvWYV/o=;
+ b=ro6H5WXHpRfimg5wXi+GBRHshl3LPtnUEulDUfxcTlX41aZ76aj762aIcAb7zx9fNY
+ IPOJqdq4N8p7Ctz42iY3B2RcowvffEGFKCtSoYqRm+EX3eXmy9IhBhUkwBUPe/vqqZts
+ 1qTgBkeecXSFlacZUBVYIFFhhLaEpRJ5jT3CqpXdjND8B+S0ijIRhbyeXYXRrLtI3vDE
+ LW1de/GxqtjSdWUsXmwRE9H8AyighoBWxoeGeo+q9DtU1UmtpdxEZ0TNXeUEB8MC3q6M
+ RJVKthjojY0ACEUW6/FHenfCn0cd5B7G1+FfQV0JhAHVWgGfL9xrl+DBmMB0LH735KbX
+ /Crw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=v+q9YOkSdfMtcGIZrv3UaHCvez0c8eN0rxG8+QqT9o4=;
- b=04Q4HA1phts0eZ7cg3ncs/D3WLFeO5RVbfbois8KCELTmq8W5Q2rvw6JSmEdtIEdfZ
- 387PbLQADsmpC+sichNmSnifwun5VeCSbbPZs8Vgkh3qPKLrhUHhMbBfg259hxNcSE8W
- zH5rwlpF/D7PYPQkfjIz2MKSecZqcN1RX6pS3fFJaiJ2VOwORMfjCL+JrYkvKX5I6bPR
- Hy2CtIcBtYpg16wbmGGXkRw0DzbyXES4S3033wokcHfWFbc5wvKqU69pIm/edekUTyWg
- agFRS9l9geEdsZGS0orOuFd5aQJFgQ15aoAECJ8dmLOgNgYS9EA2ltF0tU4qdhGyyLwn
- W2sg==
-X-Gm-Message-State: ACrzQf2JbtiJ5LSk0RaAjQkDdIQOkMJRtaW+GDnQ7iXsf9Z/Ucoal/NA
- cox9wNv949AbMS09cGRJSY3pIL/qY32bZw==
-X-Google-Smtp-Source: AMsMyM5GrfN7cbK5pGIkoXHrlXkjvcjI2/8K6Vq1E0xfuKZ1vRstRoLrJoiWGPJ7nGK6HDIK7birig==
-X-Received: by 2002:a17:90a:cb96:b0:213:1dc2:b1de with SMTP id
- a22-20020a17090acb9600b002131dc2b1demr54743195pju.21.1667604374502; 
- Fri, 04 Nov 2022 16:26:14 -0700 (PDT)
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=NEl5Z0IPCIN6X6PvG6pDI3aR39Egpy8oG3a/mvWYV/o=;
+ b=vsRpSsmsiQe91qQgx3z3qLo1kGwNsA45MktY20xOxIACPacYxodsX2TEErXRivxLBO
+ iGy7bSaf/GbVhPfd/qCE9LfXACN6w4/EdCl7NTjlyt4TNIqTuyo1w4fNha+tkEGPqc2n
+ AXNN7uEzrDzC09S3jxv7mFffG5BkjReh7UdNfcmeqWvOqlOmF9Nvidno7pa0wrZX/MFe
+ FDqBbNqP2EeL9YH7BbEeS08DH9XNTxcN8m9/cjMFAa18Nw9yoERYYtSrAfwr7Mq75Zlc
+ mbaMSxFfGzIk3icSO8oSyX1OOotqhUW0QbBqWLGqQlQlTbFuSn79/LtrYUeUZ9f1uYd9
+ HVmA==
+X-Gm-Message-State: ACrzQf3Dc0yK/QogMKP6wqzpHvr33ysdl6mY4yfCnz4RglTrLB6s6Zli
+ xwnRtUWe7n00XGJ/Uc0IK/JcI3X2I5ynsg==
+X-Google-Smtp-Source: AMsMyM6seuDcu1gsfYjY4K+CpQ+Rw2sYDXQZnaXF9hRptHVRkaprdrgcT+miuYyjFQKebHgfWUFSZg==
+X-Received: by 2002:a17:90b:3803:b0:213:9911:5efd with SMTP id
+ mq3-20020a17090b380300b0021399115efdmr37775382pjb.94.1667604377353; 
+ Fri, 04 Nov 2022 16:26:17 -0700 (PDT)
 Received: from atishp.ba.rivosinc.com ([66.220.2.162])
  by smtp.gmail.com with ESMTPSA id
- k1-20020a170902760100b00186abb95bfdsm296198pll.25.2022.11.04.16.26.13
+ k1-20020a170902760100b00186abb95bfdsm296198pll.25.2022.11.04.16.26.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Nov 2022 16:26:14 -0700 (PDT)
+ Fri, 04 Nov 2022 16:26:16 -0700 (PDT)
 From: Atish Patra <atishp@rivosinc.com>
 To: grub-devel@gnu.org
-Cc: Atish Patra <atishp@rivosinc.com>, Ard Biesheuvel <ardb@kernel.org>,
- Daniel Kiper <daniel.kiper@oracle.com>, Fu Wei <tekkamanninja@gmail.com>,
+Cc: Atish Patra <atishp@rivosinc.com>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Fu Wei <tekkamanninja@gmail.com>,
  Leif Lindholm <quic_llindhol@quicinc.com>,
  Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
  Julian Andres Klode <julian.klode@canonical.com>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Subject: [v6 PATCH 0/3] Unify ARM64 & RISC-V Linux Loader
-Date: Fri,  4 Nov 2022 16:26:04 -0700
-Message-Id: <20221104232607.1938285-1-atishp@rivosinc.com>
+Subject: [v6 PATCH 2/3] RISC-V: Update image header
+Date: Fri,  4 Nov 2022 16:26:06 -0700
+Message-Id: <20221104232607.1938285-3-atishp@rivosinc.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20221104232607.1938285-1-atishp@rivosinc.com>
+References: <20221104232607.1938285-1-atishp@rivosinc.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
- envelope-from=atishp@rivosinc.com; helo=mail-pl1-x62c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1036;
+ envelope-from=atishp@rivosinc.com; helo=mail-pj1-x1036.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,54 +87,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Nov 2022 23:26:19 -0000
+X-List-Received-Date: Fri, 04 Nov 2022 23:26:21 -0000
 
-This series unifies the linux loader for ARM64 & RISC-V. The linux loader
-for ARM64 is pretty much arch independent. Thus, this series just moves
-it to the common directory and update the make files.
+Update the RISC-V Linux kernel image headers as per the current header.
 
-This series is rebased on top of Ard's LoadFile2 series[1].
+Reference:
+<Linux kernel source>/Documentation/riscv/boot-image-header.rst
 
-The unification effort was a little mess and I was to blame :(.
-I started the effort but couldn't follow up after. Nikita picked it up
-and rebased all the patches along with LoadFile2.
+474efecb65dc: ("riscv: modify the Image header to improve compatibility with the ARM64 header")
 
-However, Nikita did not follow up after v3 as well. Ard revised his
-LoadFile2 series few weeks back. As the ocotober deadline for next grub
-release is closing, I decided to rebase the patches so that RISC-V support
-can be officially part of the release. Sorry for the mess/confusion.
+Acked-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Signed-off-by: Atish Patra <atishp@rivosinc.com>
+---
+ include/grub/riscv32/linux.h | 19 ++++++++++---------
+ include/grub/riscv64/linux.h | 19 +++++++++++--------
+ 2 files changed, 21 insertions(+), 17 deletions(-)
 
-This series has been tested with OpenSuse image in Qemu. It would be good
-to get more testing on ARM64 and real RISC-V boards as well.
-
-Changes from v5->v6:
-1. Rebased on top of Ard's latest LoadFile2 series.
-
-Changes from v4->v5:
-1. Removed redundant macros from header file and updated the rv32
-   kernel header structure.
-
-Changes from v3->V4:
-1. Added all the comments on v3.
-2. Dropped LoadFile2 patches as Ard's series[1] updated those patches
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2022-10/msg00093.html
-
-Atish Patra (3):
-loader: Move arm64 linux loader to common code
-RISC-V: Update image header
-RISC-V: Use common linux loader
-
-grub-core/Makefile.core.def             |  8 ++--
-grub-core/loader/{arm64 => efi}/linux.c |  0
-grub-core/loader/riscv/linux.c          | 59 -------------------------
-include/grub/riscv32/linux.h            | 19 ++++----
-include/grub/riscv64/linux.h            | 19 ++++----
-5 files changed, 25 insertions(+), 80 deletions(-)
-rename grub-core/loader/{arm64 => efi}/linux.c (100%)
-delete mode 100644 grub-core/loader/riscv/linux.c
-
---
+diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
+index 512b777c8a41..a884d4f4760c 100644
+--- a/include/grub/riscv32/linux.h
++++ b/include/grub/riscv32/linux.h
+@@ -19,21 +19,22 @@
+ #ifndef GRUB_RISCV32_LINUX_HEADER
+ #define GRUB_RISCV32_LINUX_HEADER 1
+ 
+-#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
+-
+-/* From linux/Documentation/riscv/booting.txt */
++/* From linux/Documentation/riscv/boot-image-header.rst */
+ struct linux_riscv_kernel_header
+ {
+   grub_uint32_t code0;		/* Executable code */
+   grub_uint32_t code1;		/* Executable code */
+-  grub_uint64_t text_offset;	/* Image load offset */
+-  grub_uint64_t res0;		/* reserved */
+-  grub_uint64_t res1;		/* reserved */
++  grub_uint64_t text_offset;	/* Image load offset, little endian */
++  grub_uint64_t image_size;	/* Effective Image size, little endian */
++  grub_uint64_t flags;		/* kernel flags, little endian */
++  grub_uint32_t version;	/* Version of this header */
++  grub_uint32_t res1;		/* reserved */
+   grub_uint64_t res2;		/* reserved */
+-  grub_uint64_t res3;		/* reserved */
+-  grub_uint64_t res4;		/* reserved */
+-  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
++  grub_uint64_t magic;		/* magic (RISC-V specifc, deprecated)*/
++  grub_uint32_t magic2;		/* Magic number 2 (to match the ARM64 'magic' field pos) */
+   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
++
++  struct grub_pe_image_header pe_image_header;
+ };
+ 
+ #define linux_arch_kernel_header linux_riscv_kernel_header
+diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
+index 3630c30fbf1a..a69046de34ef 100644
+--- a/include/grub/riscv64/linux.h
++++ b/include/grub/riscv64/linux.h
+@@ -19,23 +19,26 @@
+ #ifndef GRUB_RISCV64_LINUX_HEADER
+ #define GRUB_RISCV64_LINUX_HEADER 1
+ 
+-#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
++#include <grub/efi/pe32.h>
+ 
+ #define GRUB_EFI_PE_MAGIC	0x5A4D
+ 
+-/* From linux/Documentation/riscv/booting.txt */
++/* From linux/Documentation/riscv/boot-image-header.rst */
+ struct linux_riscv_kernel_header
+ {
+   grub_uint32_t code0;		/* Executable code */
+   grub_uint32_t code1;		/* Executable code */
+-  grub_uint64_t text_offset;	/* Image load offset */
+-  grub_uint64_t res0;		/* reserved */
+-  grub_uint64_t res1;		/* reserved */
++  grub_uint64_t text_offset;	/* Image load offset, little endian */
++  grub_uint64_t image_size;	/* Effective Image size, little endian */
++  grub_uint64_t flags;		/* kernel flags, little endian */
++  grub_uint32_t version;	/* Version of this header */
++  grub_uint32_t res1;		/* reserved */
+   grub_uint64_t res2;		/* reserved */
+-  grub_uint64_t res3;		/* reserved */
+-  grub_uint64_t res4;		/* reserved */
+-  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
++  grub_uint64_t magic;		/* magic (RISC-V specifc, deprecated)*/
++  grub_uint32_t magic2;		/* Magic number 2 (to match the ARM64 'magic' field pos) */
+   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
++
++  struct grub_pe_image_header pe_image_header;
+ };
+ 
+ #define linux_arch_kernel_header linux_riscv_kernel_header
+-- 
 2.25.1
 
 
