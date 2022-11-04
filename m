@@ -1,60 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1or08c-0003r6-ML
-	for mharc-grub-devel@gnu.org; Fri, 04 Nov 2022 13:05:50 -0400
+	id 1or64u-00040Z-5u
+	for mharc-grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:24 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1or08Z-0003qc-TN
- for grub-devel@gnu.org; Fri, 04 Nov 2022 13:05:47 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1or08Y-0007ya-6U
- for grub-devel@gnu.org; Fri, 04 Nov 2022 13:05:47 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1667581544;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=RH7iRdq9275AsE4w35XRpPBALaNRByb/yYmPuXJ2De8=;
- b=gFMc5mG6PO5ZhU5AR5v8VfrxknIiLWv2MoNgWwkP+nqj773B7C23f7sVG0QTvYb5jSb8qU
- w704CrXIxiz1jo5zGhBu1nR4s++u+3OsHyANktGj+4ci910MWs/I6OaXhm93INMwutf1Hm
- SbaRTIbTjWAkSrA2WI/ZUOcE3WYp7QE=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-561-vT3YmxIeMN2luo7OKrn3NA-1; Fri, 04 Nov 2022 13:05:38 -0400
-X-MC-Unique: vT3YmxIeMN2luo7OKrn3NA-1
-Received: from smtp.corp.redhat.com (int-mx10.intmail.prod.int.rdu2.redhat.com
- [10.11.54.10])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 73E54381796A;
- Fri,  4 Nov 2022 17:05:38 +0000 (UTC)
-Received: from eesha.redhat.com (unknown [10.22.32.73])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 16003492B0D;
- Fri,  4 Nov 2022 17:05:38 +0000 (UTC)
-From: Robbie Harwood <rharwood@redhat.com>
+ (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
+ id 1or64p-000409-C0
+ for grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:19 -0400
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
+ id 1or64n-0008Gt-Kr
+ for grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:19 -0400
+Received: by mail-pl1-x634.google.com with SMTP id l2so6197631pld.13
+ for <grub-devel@gnu.org>; Fri, 04 Nov 2022 16:26:17 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=rivosinc-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=jGt/X8mSuzied0JB7HVQVACVCG4nPguuP5r+W5zyq8o=;
+ b=s4paViV7n6oATO8fTpr3aTMzCAvVvEZRXLT1eMDJgtQelEhgFATV98ExCjfrl5+uIa
+ IIpk4zf3zujKZnLoZnKxBhR84acnkDS6hoDcujJ7oqB3hkYoq4yHBcdfiw0puN8yLCem
+ iaKb1DMxkcCBmPWgO2mCga9LsxPrq2+BcrKHblxvp5M+v6uK0J7/OIwW0Cgn8coGflJW
+ 00N/frdzHFoQDHWd+8xg/COMBP9mIrEuG9dYHexlcph3igwiwEGkd+ei46WqIxNKnxb0
+ bsPmHD14OnAEBDVasA8D5qYI+kAGlBKcTgDG9KoFKof26ycppbNqPdv2LOKDTJOnECmv
+ NYug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=jGt/X8mSuzied0JB7HVQVACVCG4nPguuP5r+W5zyq8o=;
+ b=wtUdcy3VOhyvpqF3kvV8hZ6jik2QJMiFoNq7kF/XkJICNn3uCnGo5D5FGYmOh/cbjM
+ HXHoggkppZjwuW3xEaJphIWhOAv9QHEs2X0FkJ7SomFoOZw6NY6BQB2lhoZyNF0n5oRj
+ Hr6U+7G5E9tCDCS3uvox8uoJTj6F2C45DTW6g9nuxP/Z5f9o/f+5HtWFNBit9pbqL7NE
+ AZeLygoUZ/JTjvpY0oG7hLBnASn0c4XIWrCcEY7CtmMKclt8acYE+rCwy3aipg6RyPU2
+ ZHFk9Fg8lhZxraB+qKipyAiewXSxHsZN+3C5+mxxYzXIf0myaWuBDkVEaX9AeCY5nXup
+ 5KDg==
+X-Gm-Message-State: ACrzQf1axCdmhKqssempuv9bezLDP3CTNe6YlUGEPWrcZPSyIhGDB/XF
+ HVsax6siUpmpfgBQaCpoF70kEuqY5cU8Aw==
+X-Google-Smtp-Source: AMsMyM65i0cE5uBo1rNZjKgvbFRmpnKiaw4bSDo8HbXynycfHdqbwy0VRZEuuWIGzT419Q3AzYlDBA==
+X-Received: by 2002:a17:903:41c2:b0:187:3fb8:79bc with SMTP id
+ u2-20020a17090341c200b001873fb879bcmr18958784ple.18.1667604375936; 
+ Fri, 04 Nov 2022 16:26:15 -0700 (PDT)
+Received: from atishp.ba.rivosinc.com ([66.220.2.162])
+ by smtp.gmail.com with ESMTPSA id
+ k1-20020a170902760100b00186abb95bfdsm296198pll.25.2022.11.04.16.26.14
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Nov 2022 16:26:15 -0700 (PDT)
+From: Atish Patra <atishp@rivosinc.com>
 To: grub-devel@gnu.org
-Cc: Robbie Harwood <rharwood@redhat.com>, dkiper@net-space.pl,
- javierm@redhat.com, phcoder@gmail.com, mchang@suse.com
-Subject: [PATCH v3 0/1] Add paging instructions to normal and help prompts
-Date: Fri,  4 Nov 2022 13:05:36 -0400
-Message-Id: <20221104170537.506302-1-rharwood@redhat.com>
+Cc: Atish Patra <atishp@rivosinc.com>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Ard Biesheuvel <ardb@kernel.org>, Fu Wei <tekkamanninja@gmail.com>,
+ Leif Lindholm <quic_llindhol@quicinc.com>,
+ Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Julian Andres Klode <julian.klode@canonical.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Subject: [v6 PATCH 1/3] loader: Move arm64 linux loader to common code
+Date: Fri,  4 Nov 2022 16:26:05 -0700
+Message-Id: <20221104232607.1938285-2-atishp@rivosinc.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20221104232607.1938285-1-atishp@rivosinc.com>
+References: <20221104232607.1938285-1-atishp@rivosinc.com>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.1 on 10.11.54.10
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -30
-X-Spam_score: -3.1
-X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.045,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
+ envelope-from=atishp@rivosinc.com; helo=mail-pl1-x634.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -68,22 +85,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Nov 2022 17:05:48 -0000
+X-List-Received-Date: Fri, 04 Nov 2022 23:26:19 -0000
 
-Rewrite to address review and clarifications with suggestion from Daniel
-(thanks).
+ARM64 linux loader code is written in such a way that it can be reused
+across different architectures without much change. Move it to common
+code so that RISC-V doesn't have to define a separate loader.
 
-Be well,
---Robbie
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Signed-off-by: Atish Patra <atishp@rivosinc.com>
+---
+ grub-core/Makefile.core.def             | 4 ++--
+ grub-core/loader/{arm64 => efi}/linux.c | 0
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename grub-core/loader/{arm64 => efi}/linux.c (100%)
 
-Robbie Harwood (1):
-  Add paging instructions to normal and help prompts
-
- grub-core/commands/help.c | 2 ++
- grub-core/normal/main.c   | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
-
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 5212dfab1369..ce95c76eaffa 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1817,9 +1817,9 @@ module = {
+   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
+   ia64_efi = loader/ia64/efi/linux.c;
+   arm_coreboot = loader/arm/linux.c;
+-  arm_efi = loader/arm64/linux.c;
++  arm_efi = loader/efi/linux.c;
+   arm_uboot = loader/arm/linux.c;
+-  arm64 = loader/arm64/linux.c;
++  arm64 = loader/efi/linux.c;
+   riscv32 = loader/riscv/linux.c;
+   riscv64 = loader/riscv/linux.c;
+   common = loader/linux.c;
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/efi/linux.c
+similarity index 100%
+rename from grub-core/loader/arm64/linux.c
+rename to grub-core/loader/efi/linux.c
 -- 
-2.35.1
+2.25.1
 
 
