@@ -1,79 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1or64x-00041P-PK
-	for mharc-grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:27 -0400
+	id 1ormiG-0007Es-Dt
+	for mharc-grub-devel@gnu.org; Sun, 06 Nov 2022 15:57:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
- id 1or64w-00041G-Av
- for grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:26 -0400
-Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
+ (Exim 4.90_1) (envelope-from <imitomx1978@gmail.com>)
+ id 1ormiF-0007Ei-8W
+ for grub-devel@gnu.org; Sun, 06 Nov 2022 15:57:51 -0500
+Received: from mail-io1-xd2f.google.com ([2607:f8b0:4864:20::d2f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
- id 1or64r-0008HG-6y
- for grub-devel@gnu.org; Fri, 04 Nov 2022 19:26:26 -0400
-Received: by mail-pj1-x1031.google.com with SMTP id
- d59-20020a17090a6f4100b00213202d77e1so9567714pjk.2
- for <grub-devel@gnu.org>; Fri, 04 Nov 2022 16:26:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=rivosinc-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=JN4miwGrMwTAr8vuA+CxQiPVjqHRbd4U4l+JJ7oe008=;
- b=h5vV/xqQ3L18apNZxguO6/c99oLpO8RHPtFia3QgUoxqDbG8wfC8jpNxbu0s9KjFAT
- F5UWD480HN84eGv3cJRKI3I5cju+m/00thFh9A31tWM29KSg9bpl0wTUipUxlMERf4h1
- C5Zjo7GaweDQVIcLb4OJkYbk1Yta3VdC7Ombk4F8p+R8hjdyQFi/AUJUuMfhln1hngSt
- lGVLjV2C6awm57CBcigvZJpykCGw+eKiKGewBWW6hsD7MIXVtYJBymn9Qk/Ct5p2oMtS
- SRJ9IsKbNwZ0B3EypvLPNkvt1LUraUpYiLEN73oViXPD1MjQ6bhzBUqzki2JOOmTuKsB
- /2zQ==
+ (Exim 4.90_1) (envelope-from <imitomx1978@gmail.com>)
+ id 1ormiD-0008CP-Eq
+ for grub-devel@gnu.org; Sun, 06 Nov 2022 15:57:51 -0500
+Received: by mail-io1-xd2f.google.com with SMTP id p141so7487215iod.6
+ for <grub-devel@gnu.org>; Sun, 06 Nov 2022 12:57:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=lHyaKpasgjxv+kZ1nI5ZBjTF+XXGJS1xapxPB46AxTQ=;
+ b=FuZ8udW/969l0dfdgU2VHFUtA82hh8Kmtg+ejsBxq3vDT9oXOGr03k1pgo6oe85AFn
+ zFq22Xu6LIFhi1MIIxKEdYrR8C/mXUfXWko+xFKIl8+hYylmjHVBkwc//Tnt0ZXdPRJG
+ YI2P3M4nxML8WnwrXFIy7JQ2gFN8CrbpjcW3av+k3kud6qIEhOxFBGO2YwQ4oFC4K/qh
+ wtkVw8fgl/NNRsfkx7vo8H8Lo5pGSpzriLRmJc8pkWB+pq8Rpz2qtHUEBIV/6aBasH33
+ hCSs6WOfU4JTC9lHhNncyWRiDAc6BKRhIvfjLcYXR0ODrNYdYXMFwocUFj6uj1YuDU4/
+ 4lfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=JN4miwGrMwTAr8vuA+CxQiPVjqHRbd4U4l+JJ7oe008=;
- b=YEL81jC+rz2X/QDWotSpVA7LfjwLYu/r4Cmllm9aUiB2/EKJvyW2ls5PlwRXCYcqmV
- yW8OpCo0D3EefMOETUHVXZP+4b6oCJ5QtXP8Wqwl0YO226connOrkNIRvEIDGiydAUD1
- O/DHzASSd0iG7Ph1zX3FuLq2ydflhdiaraTwuMNdfTgecMT1HBHNmRfWSOKOx1KomY5B
- YQG0oKZ5O8hDroPDypKGKLiEPWnQqGbWMEudoeKX8hNs5NZK8EyHYB5QFSBkrLGO5V08
- wbrYz5wfLUhrKOprhHtKSoVVOs1bNvJIx2Y1cCvF7yON26xajQlEcLRE0aGXXiGTk6py
- MmdA==
-X-Gm-Message-State: ACrzQf0e/iWlzkD61eqVYogWcpdVPrEADKJJfL0l3DQojrHUAoe8evi2
- lCyslbPt6QFzJMAKzKDXWlxeeAFnzyKupw==
-X-Google-Smtp-Source: AMsMyM5GZvApe41FeQwtjPrWoP7UWl+RNNzvunBRt0NcG0rcTSES3JSd3ybwzAdgEuAS+MeYCvwTwA==
-X-Received: by 2002:a17:90a:9f01:b0:213:258e:7435 with SMTP id
- n1-20020a17090a9f0100b00213258e7435mr379899pjp.137.1667604378774; 
- Fri, 04 Nov 2022 16:26:18 -0700 (PDT)
-Received: from atishp.ba.rivosinc.com ([66.220.2.162])
- by smtp.gmail.com with ESMTPSA id
- k1-20020a170902760100b00186abb95bfdsm296198pll.25.2022.11.04.16.26.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Nov 2022 16:26:18 -0700 (PDT)
-From: Atish Patra <atishp@rivosinc.com>
-To: grub-devel@gnu.org
-Cc: Atish Patra <atishp@rivosinc.com>, Ard Biesheuvel <ardb@kernel.org>,
- Daniel Kiper <daniel.kiper@oracle.com>, Fu Wei <tekkamanninja@gmail.com>,
- Leif Lindholm <quic_llindhol@quicinc.com>,
- Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Julian Andres Klode <julian.klode@canonical.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Subject: [v6 PATCH 3/3] RISC-V: Use common linux loader
-Date: Fri,  4 Nov 2022 16:26:07 -0700
-Message-Id: <20221104232607.1938285-4-atishp@rivosinc.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20221104232607.1938285-1-atishp@rivosinc.com>
-References: <20221104232607.1938285-1-atishp@rivosinc.com>
+ h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=lHyaKpasgjxv+kZ1nI5ZBjTF+XXGJS1xapxPB46AxTQ=;
+ b=JoEQlkURRZ0R+YWR8ceDaaSeAJF0IMqj4lu5rXlBDrCS+8NkaEAiTX3UKzid3xjm0f
+ eESVJ26/UbRbmAhodyPLsGxkWfAIq1h4tOkvO7jeHI3JWjhkUxLIxB+jsJ7OKv39nfxl
+ 7iFGAa2bs1nafeZpyVLojf/1LVUpZlVp7vCzg5O6/l62wX9yXzaHCtfpFuUcIE9O7pds
+ LB9Pc5AeWj+1Gnfsv7fqxAczwC/6iEDE4nywl5OmyJqG3gNLiB6TwqfyFnPrk9n3m8zv
+ 0uVDiudS6XIpNH9z1eK/31JDEK5UIT6gJP+UyO6IeHd4sXhLWnWsrWXMNcAI2pXFX3EE
+ BasA==
+X-Gm-Message-State: ACrzQf2FR0NBavY3/VtZjWF/YeXGiFBxh/BHr5prYRh48uldfIyhYh9I
+ FrWhASJ55U/oB7of1PHpLHDlNZzcziv/mRHrv1Qnkp1hXrQl2Q==
+X-Google-Smtp-Source: AMsMyM6/k78tidMpMHkip87Ab65+rgDqQCTGvV33N1+Ll0/6m0Q0XPIzL1nLy4WVYOnE4i8El6eePu7gZQ1dRG5u1Y8=
+X-Received: by 2002:a02:cc58:0:b0:375:4e26:f408 with SMTP id
+ i24-20020a02cc58000000b003754e26f408mr23509155jaq.230.1667768267728; Sun, 06
+ Nov 2022 12:57:47 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
- envelope-from=atishp@rivosinc.com; helo=mail-pj1-x1031.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
+From: James Wabi <imitomx1978@gmail.com>
+Date: Sun, 6 Nov 2022 17:57:38 -0300
+Message-ID: <CA+NG-u489OmWGOfjt8gJs+v4KnV2-8i7JPfAK_ZfPjoesj_vrQ@mail.gmail.com>
+Subject: Grub saved my Laptop, and made it usable. so i wanted to say thanks
+ to everybody that worked on it.
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="0000000000002a6a8505ecd38f14"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d2f;
+ envelope-from=imitomx1978@gmail.com; helo=mail-io1-xd2f.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -86,100 +70,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Nov 2022 23:26:26 -0000
+X-List-Received-Date: Sun, 06 Nov 2022 20:57:51 -0000
 
-RISC-V doesn't have to do anything very different from other architectures
-to loader EFI stub linux kernel. As a result, just use the common linux
-loader instead of defining a RISC-V specific linux loader.
+--0000000000002a6a8505ecd38f14
+Content-Type: text/plain; charset="UTF-8"
 
-Signed-off-by: Atish Patra <atishp@rivosinc.com>
----
- grub-core/Makefile.core.def    |  4 +--
- grub-core/loader/riscv/linux.c | 59 ----------------------------------
- 2 files changed, 2 insertions(+), 61 deletions(-)
- delete mode 100644 grub-core/loader/riscv/linux.c
+Hi.
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index ce95c76eaffa..d6cb8a673e1b 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1820,8 +1820,8 @@ module = {
-   arm_efi = loader/efi/linux.c;
-   arm_uboot = loader/arm/linux.c;
-   arm64 = loader/efi/linux.c;
--  riscv32 = loader/riscv/linux.c;
--  riscv64 = loader/riscv/linux.c;
-+  riscv32 = loader/efi/linux.c;
-+  riscv64 = loader/efi/linux.c;
-   common = loader/linux.c;
-   common = lib/cmdline.c;
-   enable = noemu;
-diff --git a/grub-core/loader/riscv/linux.c b/grub-core/loader/riscv/linux.c
-deleted file mode 100644
-index d17c488e118d..000000000000
---- a/grub-core/loader/riscv/linux.c
-+++ /dev/null
-@@ -1,59 +0,0 @@
--/*
-- *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2018  Free Software Foundation, Inc.
-- *
-- *  GRUB is free software: you can redistribute it and/or modify
-- *  it under the terms of the GNU General Public License as published by
-- *  the Free Software Foundation, either version 3 of the License, or
-- *  (at your option) any later version.
-- *
-- *  GRUB is distributed in the hope that it will be useful,
-- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-- *  GNU General Public License for more details.
-- *
-- *  You should have received a copy of the GNU General Public License
-- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-- */
--
--#include <grub/command.h>
--#include <grub/dl.h>
--#include <grub/lib/cmdline.h>
--
--GRUB_MOD_LICENSE ("GPLv3+");
--
--static grub_err_t
--grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
--		 int argc __attribute__ ((unused)),
--		 char *argv[] __attribute__ ((unused)))
--{
--  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
--
--  return grub_errno;
--}
--
--static grub_err_t
--grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
--		int argc __attribute__ ((unused)),
--		char *argv[] __attribute__ ((unused)))
--{
--  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
--
--  return grub_errno;
--}
--
--static grub_command_t cmd_linux, cmd_initrd;
--
--GRUB_MOD_INIT (linux)
--{
--  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0,
--				     N_("Load Linux."));
--  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
--				      N_("Load initrd."));
--}
--
--GRUB_MOD_FINI (linux)
--{
--  grub_unregister_command (cmd_linux);
--  grub_unregister_command (cmd_initrd);
--}
--- 
-2.25.1
+Thanks you all developers that workd on Grub. With grub and the Badram and
+Memmap command i was able to fix my Laptop with bad/broken soldered ram
+memory in the motherboard.
+Actually "memmap" was the one that worked, which reserved specific memory
+address making the OS bootable and stable.
 
+The catch was to install linux on a good working PC and edit the cfg
+/etc/default/grub  to include some specific memmap lines for the memory
+addresses that needed to be blocked, then transfer the hard drive to the
+broken memory laptop. This fixed everything. and the laptop has been
+running perfectly.
+
+I have not found a way, and there is no information online, if this is
+possible to do with a LIVE linux USB flash drive. As soon as you boot from
+a live USB flashdrive, the machine starts to use bad broken soldered
+memory. And i wish there was a way to edit the live usb boot flash drive so
+it has edited GRUB memmap commands  in order to boot with the USB live
+linux and blocking that memory address.
+
+I have read i should prepare the live-usb flashdrive with rufus, but the
+files are completely different from what you do with a linux that is
+already installed on a hard drive  and changing /etc/default/grub cfg
+
+If this can be done in the future it would really help, to most of us that
+have bad soldered memory on the motherboard. Would be nice to live boot a
+linux and block some memory addresses.
+
+thanks!
+
+--0000000000002a6a8505ecd38f14
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hi.</div><div><br></div>Thanks you all developers tha=
+t workd on Grub. With grub and the Badram and Memmap command i was able to =
+fix my Laptop with bad/broken soldered ram memory in the motherboard.<br>Ac=
+tually &quot;memmap&quot; was the one that worked, which reserved specific =
+memory address making the OS bootable and stable.<br><div><br></div><div>Th=
+e catch was to install linux on a good working PC and edit the cfg /etc/def=
+ault/grub =C2=A0to include some specific memmap lines for the memory addres=
+ses that needed to be blocked, then transfer the hard drive to the broken m=
+emory laptop. This fixed everything. and the laptop has been running perfec=
+tly.<br></div><br><div>I have not found a way, and there is no information =
+online, if this is possible to do with a LIVE linux USB flash drive. As soo=
+n as you boot from a live USB flashdrive, the machine starts to use bad bro=
+ken soldered memory. And i wish there was a way to edit the live usb boot f=
+lash drive so it has edited GRUB memmap commands=C2=A0 in order to boot wit=
+h the USB live linux and blocking that memory address.</div><div><br></div>=
+<div>I have read i should prepare the live-usb flashdrive with rufus, but t=
+he files are completely different from what you do with a linux that is alr=
+eady installed on a hard drive=C2=A0 and changing
+/etc/default/grub cfg<br></div><div><br></div><div>If this can be done in t=
+he future it would really help, to most of us that have bad soldered memory=
+ on the motherboard. Would be nice to live boot a linux and block some memo=
+ry addresses.<br></div><div><br></div><div>thanks!<br></div><br><br></div>
+
+--0000000000002a6a8505ecd38f14--
 
