@@ -1,79 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1orwzB-0003Im-7S
-	for mharc-grub-devel@gnu.org; Mon, 07 Nov 2022 02:56:01 -0500
+	id 1orxmt-0002jd-FJ
+	for mharc-grub-devel@gnu.org; Mon, 07 Nov 2022 03:47:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1orwzA-0003Ie-8a
- for grub-devel@gnu.org; Mon, 07 Nov 2022 02:56:00 -0500
-Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
+ id 1orxmj-0002jF-UJ
+ for grub-devel@gnu.org; Mon, 07 Nov 2022 03:47:22 -0500
+Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1orwz8-0000md-1y
- for grub-devel@gnu.org; Mon, 07 Nov 2022 02:56:00 -0500
-Received: by mail-pf1-x435.google.com with SMTP id i3so9844210pfc.11
- for <grub-devel@gnu.org>; Sun, 06 Nov 2022 23:55:54 -0800 (PST)
+ id 1orxmi-000580-0F
+ for grub-devel@gnu.org; Mon, 07 Nov 2022 03:47:13 -0500
+Received: by mail-pl1-x631.google.com with SMTP id j12so10443322plj.5
+ for <grub-devel@gnu.org>; Mon, 07 Nov 2022 00:47:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
  h=content-transfer-encoding:in-reply-to:from:references:cc:to
  :content-language:subject:user-agent:mime-version:date:message-id
  :from:to:cc:subject:date:message-id:reply-to;
- bh=1api2AHdID/cwaNcBG0p2ZUUZnxLtEEKkQ8SooXDMFw=;
- b=IStKCZby/+NfS9plHbIOUh3ctltXdcSo1IYPG2amv6PbxREQH5h+c6trGfe1CoqOcT
- ySVhtDt10OKrVaUP8qE8sqXNZyGBsnWFC1Oe90eKGCybWmO56ast+GA1JE/DH3ogJu7T
- Q8ngrsn4j5LVrd5u4x+Q6Q+VmZ2w+GAkd2+f0de00bpZtKMagDQ3C6eTns4aEjXHtKAO
- Pf6nawV1WkH6Y+ddV7oMugD9//WpnDM5qEMfgms/AaIEMxm7bHcWF1zS4UfJmtykSfkl
- Tjcw4biC11tWzci6cX5fo8XIngT87uuphz6HKPEN9moGH9GqzabsD5Ovs8fR1k5uf6zZ
- aVlQ==
+ bh=UWOBn0aRYY5RcqyfRziXkOmRqvCPWFKuznvygY+Zc9A=;
+ b=TfOO5GH2Ui3f/MIqIluU8OLPa0OeRYNzyIzvDUv0f3x1oKvM9Sgn0/lwvtdrkoCFwx
+ de4JnMEroavDxWjCL2bjbkgqp9tFB7Lj/QsepjsQT50BW7RoY2tFnIU4iSklECOO8Yx/
+ CnN/Ha8/+8an8e/sAdZQr3eO/3y+4CAtovqmJ4kQeRSZjrxZ+3sS90MyBiV7d2LBBjAd
+ XlqZd+7hCp+VS4XZWsmUVKnOlN6vgEFsXRwPUvCU0cqz6epDkMzUWapvworBD3lARmwB
+ i2PWJQlR5ZcpwdyxJZMmdphYMEH4EErujnQbzJ8oe8WhTGfCHZ8Gmxecv6kvB8AKMR4L
+ BN/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:in-reply-to:from:references:cc:to
  :content-language:subject:user-agent:mime-version:date:message-id
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=1api2AHdID/cwaNcBG0p2ZUUZnxLtEEKkQ8SooXDMFw=;
- b=pUrxanJkVArv+S7q61oOHQEKCDbOSj5XNt2MlGq1BuuG278ZiTRfylH5NzYbLPM4G+
- abHMxu4nrN/ytgF4wE7cne1Yemj1/rH5Q5qseO8ltTVt/OCXqqo2qDIpovOc6cGP0onF
- Ym2Jedfze+crl0pff8emL8OIF/N0U+YeyGfb3t4XqT0UTRMX7oCAxTI6NYu56q8trV7W
- QemQv/FgRzx2m4CwflQOYotoz8IwGkTCApT6UOIh6PXrBEWTTBARlyBQztI2BU1cWKK0
- yTK+c2JuiFdljp8L4B+7aUrRbwOZNUu8HgW6anblTsrS928Bbgu1djMeyJYbsmlW6H8p
- 5HGw==
-X-Gm-Message-State: ACrzQf139sefQ+OTmdYcVeSVU397fz5RDN0yBJjUlUWETXBzcRxyt8k1
- GsPRyd7uKW6vSqS9ECN/4vU=
-X-Google-Smtp-Source: AMsMyM73PUjDfTQVP9lCoRKsUGZAkJQML2yl8RZSij0+iiJVOduuVVG7SK39+3kcXbBdCrtzpeMxTQ==
-X-Received: by 2002:a05:6a00:3699:b0:56c:80f6:bee with SMTP id
- dw25-20020a056a00369900b0056c80f60beemr49911731pfb.13.1667807752819; 
- Sun, 06 Nov 2022 23:55:52 -0800 (PST)
+ bh=UWOBn0aRYY5RcqyfRziXkOmRqvCPWFKuznvygY+Zc9A=;
+ b=EiRqboPQX4xiBI5j4vIkfnom+Vq0g/emaU++DkbPu0ET0Mo7AAXGFfKzOfzQ7GqqRb
+ nSj6CrDmpL0M1UfKh1BouEXtKJLcLKXw8UzYdW6CzL0IhgPszPMwQd0G2ZiGtn+TNnRO
+ 5eJXyP4f2lUncKokRA5mx5bdxHQWzGCjoTM5BlHPm+/etv35a2AMv03S5X1725VY/Q1o
+ n6NFVtv5LHplPsSMV7fbRV7MJk93MMrwj8okn1rrgZEvXo0Pcrr+4f9Lr3NrDfMgoCO9
+ MZhuMdK4skhg5wROj20dfvFeDELSr4m0vxbUTkCUWaBmusF0zzjjwIb0CE5lGdhMsTQ2
+ AJQQ==
+X-Gm-Message-State: ACrzQf3fCLKuN4lXFSL3crD5vku/MJMFM3d1nRJ6ly0AQ8N0xI3gDDJJ
+ U91BPT4YVJmrz8lCbE5W1doJzZqsHgPOEg==
+X-Google-Smtp-Source: AMsMyM4vhj8u6W2QPgYEv/fsydvI/DxZS0LBp/K5yFQU/8qri9j8fibp07cP5sbmBxDvQVNhtAqd3w==
+X-Received: by 2002:a17:902:d1d1:b0:17f:8544:e0dd with SMTP id
+ g17-20020a170902d1d100b0017f8544e0ddmr798980plb.34.1667810830434; 
+ Mon, 07 Nov 2022 00:47:10 -0800 (PST)
 Received: from [0.0.0.0]
  (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- e4-20020a17090a684400b00212daa6f41dsm3621810pjm.28.2022.11.06.23.55.50
+ 83-20020a621456000000b0056b6c7a17c6sm4058861pfu.12.2022.11.07.00.47.06
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 06 Nov 2022 23:55:52 -0800 (PST)
-Message-ID: <45d8f1f2-9df5-fda8-d003-d61aef4f83e1@gmail.com>
-Date: Mon, 7 Nov 2022 15:55:47 +0800
+ Mon, 07 Nov 2022 00:47:10 -0800 (PST)
+Message-ID: <d867208e-0072-fb52-7852-579ee25f783e@gmail.com>
+Date: Mon, 7 Nov 2022 16:47:04 +0800
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.4.1
-Subject: Re: AW: Adding --set to videoinfo to retrieve current video resolution
+Subject: Re: [PATCH v4 2/2] mm: Better handling of adding new regions
 Content-Language: en-US
-To: Markus Scholz <scholz@novelsense.com>, grub-devel@gnu.org
-Cc: phcoder@gmail.com, pmenzel@molgen.mpg.de,
- 'Daniel Kiper' <dkiper@net-space.pl>
-References: <032301d8de3f$990fe010$cb2fa030$@novelsense.com>
- <20221020173602.ls3hbhtnwhis4mrl@tomti.i.net-space.pl>
- <00f501d8e79b$1073c7c0$315b5740$@novelsense.com>
+To: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Cc: ps@pks.im, jim945@mail.ru, glin@suse.com, dja@axtens.net,
+ droidbittin@gmail.com, heinrich.schuchardt@canonical.com,
+ langner.marcel@myiq.de, marcan@marcan.st
+References: <20221015141512.72193-1-zhangboyang.id@gmail.com>
+ <20221015141512.72193-3-zhangboyang.id@gmail.com>
+ <20221020125010.7vyjn5qynl7tgol3@tomti.i.net-space.pl>
 From: Zhang Boyang <zhangboyang.id@gmail.com>
-In-Reply-To: <00f501d8e79b$1073c7c0$315b5740$@novelsense.com>
+In-Reply-To: <20221020125010.7vyjn5qynl7tgol3@tomti.i.net-space.pl>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::435;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pf1-x435.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pl1-x631.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- FREEMAIL_REPLY=1, NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -86,269 +87,157 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Nov 2022 07:56:00 -0000
+X-List-Received-Date: Mon, 07 Nov 2022 08:47:22 -0000
 
 Hi,
 
-Sorry for late reply... I think my patch is almost independent of 
-Markus's, and it would be good to have both. However, I think there are 
-some point we can share opinions. I'd like to ask your opinions of the 
-mechanism of choosing font size automatically. In my patch 
-(preliminary), it scales Unifont(16x16) M times on a N x 1080p screen, 
-with M = pow(2,ceil(log2(N))), e.g. 2x when (1080p, 2160p], 4x when 
-(2160p, 4320p], 8x when (4320p, 8640p]. This approach seems not good 
-enough, and it might not suitable for custom themes. What's your opinion 
-on this from your perspective? I will probably go back to work on my 
-HiDPI patch after few weeks.
+On 2022/10/20 20:50, Daniel Kiper wrote:
+> On Sat, Oct 15, 2022 at 10:15:12PM +0800, Zhang Boyang wrote:
+>> Previously, there are two problems of the handling of adding new
+> 
+> Please drop "Previously". It is not needed...
+> 
+>> regions. First, it doesn't take region management cost into account.
+>> Adding a memory area of `x` bytes will result in a heap region of less
+>> than `x` bytes avaliable. Thus, the new region might not adequate for
+>> current allocation request. Second, it doesn't pre-allocate a big region
+>> for small allocations, so it might be slow for many small allocations.
+>>
+>> This patch introduces GRUB_MM_MAX_COST to address the cost of region
+>> management. The value of this constant should make
+>> `grub_mm_init_region (addr, size + GRUB_MM_MAX_COST)` initialize a
+>> region of at least `size` free bytes available. The size of heap growth
+>> is now adjusted according this value before calling
+>> grub_mm_add_region_fn ().
+> 
+> This should be separate patch...
+> 
+>> This patch also introduces GRUB_MM_HEAP_GROW to address the minimal heap
+>> growth granularity. When a small allocation encounters heap space
+>> exhaustion, the size of heap growth is now expended to this value, and a
+>> new region of bigger size will be added. Thus subsequent allocations can
+>> use the remaining space of that new region.
+> 
+> ... and this should be the second one, to be precise third patch in the series...
+> 
 
-By the way, if I understand correctly, you patch seems reversed, and 
-your mail client seems corrupted your patch. You might find "git 
-format-patch" and "git send-email" useful :)
+Will be fixed in next version.
+
+>> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
+>> ---
+>>   grub-core/kern/mm.c       | 18 +++++++++++++++---
+>>   include/grub/mm_private.h | 12 ++++++++++++
+>>   2 files changed, 27 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+>> index ae2279133..fe630f061 100644
+>> --- a/grub-core/kern/mm.c
+>> +++ b/grub-core/kern/mm.c
+>> @@ -410,7 +410,9 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>>   {
+>>     grub_mm_region_t r;
+>>     grub_size_t n = ((size + GRUB_MM_ALIGN - 1) >> GRUB_MM_ALIGN_LOG2) + 1;
+>> +  grub_size_t guarantee;
+>>     int count = 0;
+>> +  grub_size_t grow;
+>>
+>>     if (!grub_mm_base)
+>>       goto fail;
+>> @@ -418,10 +420,13 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>>     if (size > ~(grub_size_t) align)
+>>       goto fail;
+>>
+>> +  /* Allocation can always success if max continuous free chunk >= guarantee */
+>> +  guarantee = size + align;
+>> +
+>>     /* We currently assume at least a 32-bit grub_size_t,
+>>        so limiting allocations to <adress space size> - 1MiB
+>>        in name of sanity is beneficial. */
+>> -  if ((size + align) > ~(grub_size_t) 0x100000)
+>> +  if (guarantee > ~(grub_size_t) 0x100000)
+>>       goto fail;
+>>
+>>     align = (align >> GRUB_MM_ALIGN_LOG2);
+>> @@ -443,11 +448,18 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>>     switch (count)
+>>       {
+>>       case 0:
+>> +      /* Calculate optimal size of heap growth. */
+>> +      grow = grub_max(guarantee, GRUB_MM_HEAP_GROW);
+> 
+> Missing space before "(".
+> 
+>> +
+>> +      /* Adjust heap growth to address the cost of region management. */
+>> +      if (grub_add(grow, GRUB_MM_MAX_COST, &grow))
+> 
+> Ditto...
+> 
+>> +	goto fail;
+>> +
+>>         /* Request additional pages, contiguous */
+>>         count++;
+>>
+>>         if (grub_mm_add_region_fn != NULL &&
+>> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+>> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+>>   	goto again;
+>>
+>>         /* fallthrough  */
+>> @@ -462,7 +474,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>>              * Try again even if this fails, in case it was able to partially
+>>              * satisfy the request
+>>              */
+>> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
+>> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_NONE);
+>>             goto again;
+>>           }
+>>
+>> diff --git a/include/grub/mm_private.h b/include/grub/mm_private.h
+>> index 96c2d816b..a01ba2507 100644
+>> --- a/include/grub/mm_private.h
+>> +++ b/include/grub/mm_private.h
+>> @@ -95,6 +95,18 @@ typedef struct grub_mm_region
+>>   }
+>>   *grub_mm_region_t;
+>>
+>> +/*
+>> + * Set an upper bound of management cost of each region,
+>> + * with sizeof(struct grub_mm_region), sizeof(struct grub_mm_header) and
+>> + * any possible alignment or padding taken into account.
+> 
+> OK...
+> 
+>> + * The value should make `grub_mm_init_region (addr, size + GRUB_MM_MAX_COST)`
+>> + * initialize a region of at least `size` free bytes available.
+>> + */
+>> +#define GRUB_MM_MAX_COST 0x1000
+> 
+> ... but why do not you use sizeof() here then?
+
+There are complex alignments which are hard to predict (although it's 
+indeed possible). These alignments are determined by not only "size" but 
+also "addr". Calculating a tight upper bound value will be complex and 
+error prone. So I think it's better to give a sufficiently large value, 
+so complex calculations are avoided.
+
+> 
+>> +
+>> +/* Minimal heap growth granularity, when existing heap space is exhausted. */
+>> +#define GRUB_MM_HEAP_GROW 0x100000
+> 
+> It would be nice if you shortly explain in the comment before why you
+> come up with this value.
+> 
+
+It was chosen almost arbitrarily. However, if this value is too small, 
+the cost of small memory allocations will be expensive (more calls to 
+grub_mm_add_region_fn(), which might be slow). If this value is too 
+large, a lot of memory will be wasted and it might cause out-of-memory 
+on machines with small amount of RAM.
+
+> Daniel
 
 Best Regards,
 Zhang Boyang
-
-
-On 2022/10/24 19:23, Markus Scholz wrote:
-> Hi all,
-> 
-> * I checked the links by Daniel (thanks for providing).
-> * As I understand it Zhangs patches aim to add a high dpi scaling feature
-> for the fonts
-> * In contrast, the patch I submitted (albeit having a similar use-case) adds
-> the possibility
-> for grub "scripts" / config files to access & act upon the currently used
-> display resolution
-> * for me both things would have their merit and independent use-cases
-> 
-> What is your opinion on having both features?
-> 
-> Besides, I am willing to help progress both features - if someone can guide
-> me /give a hint
-> how to proceed best?
-> 
-> Thank you
-> Markus
-> 
-> 
-> -----Ursprüngliche Nachricht-----
-> Von: Daniel Kiper <dkiper@net-space.pl>
-> Gesendet: Donnerstag, 20. Oktober 2022 19:36
-> An: Markus Scholz <scholz@novelsense.com>
-> Cc: grub-devel@gnu.org; phcoder@gmail.com; pmenzel@molgen.mpg.de;
-> zhangboyang.id@gmail.com
-> Betreff: Re: Adding --set to videoinfo to retrieve current video resolution
-> 
-> Adding Paul, Vladimir, and Zhang...
-> 
-> On Wed, Oct 12, 2022 at 03:36:13PM +0200, Markus Scholz wrote:
->> Dear Grub Developers,
->>
->> recently we faced the problem the author in this old thread faced:
->> - https://lists.gnu.org/archive/html/grub-devel/2012-10/msg00009.html
->>
->> Ie. our theme wouldn't display properly due to different screen
-> resolutions.
->> Hence, I wanted to change specifically the font size of our theme
->> given the current resolution.
->> While the videoinfo module provides info about the current resolution
->> I wasn't able to discover any way to get the info from the booted
->> grub.
->>
->> Following the aforementioned thread, I therefore patched the videoinfo
->> mod to add the ability of a -set switch just like commands like
->> "smbinfo" or "search" have.
->>
->> Ie. the documentation of the videoinfo call could change as follows:
->>
->> Command: videoinfo [--set var | [WxH]xD]
->>
->>      Retrieve available video modes. If --set is given, assign the
->> currently active resolution to var.
->>      If --set is not provided the available video modes are listed.
->>      If resolution is given, show only matching modes.
->>
->> Attached is my patch proposal for the module; I probably made a lot
->> mistakes wrt.
->> coding style and guidelines - please bear with me.
->>
->> I would be grateful regarding feedback what I could do / how I could
->> improve the patch to make it part of grub? If it possible at all with this
-> approach?
-> 
-> I think fix for similar problem has been proposed here [1] and I commented
-> it here [2]. Sadly it ended in limbo. Could you work with Zhang on this
-> issue?
-> 
-> Daniel
-> 
-> [1] https://lists.gnu.org/archive/html/grub-devel/2022-06/msg00143.html
-> [2] https://lists.gnu.org/archive/html/grub-devel/2022-07/msg00027.html
-> 
->> Thank you for your reply & best,
->> Markus
->>
->> ---
->>
->> --- grub-mod/grub-core/commands/videoinfo.c	2022-10-12
->> 13:30:54.992451000 +0000
->> +++ grub/grub-core/commands/videoinfo.c	2022-10-12
-> 13:31:37.715512000 +0000
->> @@ -30,7 +30,6 @@ GRUB_MOD_LICENSE ("GPLv3+");  struct hook_ctx  {
->>     unsigned height, width, depth;
->> -  unsigned char set_variable;
->>     struct grub_video_mode_info *current_mode;  };
->>
->> @@ -39,9 +38,6 @@ hook (const struct grub_video_mode_info  {
->>     struct hook_ctx *ctx = hook_arg;
->>
->> -  if (ctx->set_variable) /* if variable should be set don't print all
->> modes */
->> -    return 0;
->> -
->>     if (ctx->height && ctx->width && (info->width != ctx->width ||
->> info->height != ctx->height))
->>       return 0;
->>
->> @@ -136,40 +132,31 @@ grub_cmd_videoinfo (grub_command_t cmd _
->>     grub_video_adapter_t adapter;
->>     grub_video_driver_id_t id;
->>     struct hook_ctx ctx;
->> -
->> -  ctx.height = ctx.width = ctx.depth = ctx.set_variable = 0;
->> -
->> +
->> +  ctx.height = ctx.width = ctx.depth = 0;
->>     if (argc)
->>       {
->> -      if (argc == 2 && grub_memcmp(args[0], "--set", sizeof ("--set") -
-> 1)
->> == 0 )
->> -  ctx.set_variable = 1;
->> -      else
->> -        {
->>         const char *ptr;
->>         ptr = args[0];
->>         ctx.width = grub_strtoul (ptr, &ptr, 0);
->>         if (grub_errno)
->> -  return grub_errno;
->> +	return grub_errno;
->>         if (*ptr != 'x')
->> -  return grub_error (GRUB_ERR_BAD_ARGUMENT,
->> -        N_("invalid video mode specification `%s'"),
->> -        args[0]);
->> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
->> +			   N_("invalid video mode specification `%s'"),
->> +			   args[0]);
->>         ptr++;
->>         ctx.height = grub_strtoul (ptr, &ptr, 0);
->>         if (grub_errno)
->> -  return grub_errno;
->> +	return grub_errno;
->>         if (*ptr == 'x')
->> -  {
->> -    ptr++;
->> -    ctx.depth = grub_strtoul (ptr, &ptr, 0);
->> -    if (grub_errno)
->> -      return grub_errno;
->> -  }
->> -        }
->> -
->> +	{
->> +	  ptr++;
->> +	  ctx.depth = grub_strtoul (ptr, &ptr, 0);
->> +	  if (grub_errno)
->> +	    return grub_errno;
->> +	}
->>       }
->> -
->> -
->>
->>   #ifdef GRUB_MACHINE_PCBIOS
->>     if (grub_strcmp (cmd->name, "vbeinfo") == 0) @@ -177,23 +164,20 @@
->> grub_cmd_videoinfo (grub_command_t cmd _  #endif
->>
->>     id = grub_video_get_driver_id ();
->> -  if (!ctx.set_variable)
->> -    {
->> -grub_puts_ (N_("List of supported video modes:")); -grub_puts_
->> (N_("Legend: mask/position=red/green/blue/reserved"));
->> -    }
->> -
->> +
->> +  grub_puts_ (N_("List of supported video modes:"));  grub_puts_
->> + (N_("Legend: mask/position=red/green/blue/reserved"));
->> +
->>     FOR_VIDEO_ADAPTERS (adapter)
->>     {
->>       struct grub_video_mode_info info;
->>       struct grub_video_edid_info edid_info;
->> -    if (!ctx.set_variable)
->> -  grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
->> +
->> +    grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
->>
->>       if (!adapter->iterate)
->>         {
->> -        if (!ctx.set_variable)
->> -    grub_puts_ (N_("  No info available"));
->> +	grub_puts_ (N_("  No info available"));
->>   	continue;
->>         }
->>
->> @@ -202,18 +186,7 @@ grub_puts_ (N_("Legend: mask/position=re
->>       if (adapter->id == id)
->>         {
->>   	if (grub_video_get_info (&info) == GRUB_ERR_NONE)
->> -    {
->> -      ctx.current_mode = &info;
->> -      if (ctx.set_variable)
->> -        {
->> -    /* set grub env var to current mode */
->> -    char screen_wxh[20];
->> -    unsigned int width = info.width;
->> -    unsigned int height = info.height;
->> -    grub_snprintf (screen_wxh, 20, "%ux%u", width, height);
->> -    grub_env_set (args[1], screen_wxh);
->> -        }
->> -    }
->> +	  ctx.current_mode = &info;
->>   	else
->>   	  /* Don't worry about errors.  */
->>   	  grub_errno = GRUB_ERR_NONE;
->> @@ -263,26 +236,19 @@ GRUB_MOD_INIT(videoinfo)
->>   			       /* TRANSLATORS: "x" has to be entered in,
->>   				  like an identifier, so please don't
->>   				  use better Unicode codepoints.  */
->> -			       N_("[--set var | [WxH]xD]"),
->> -			       N_("Retrieve available video modes. "
->> -             "--set is given, assign the currently"
->> -             "active resolution to var. If --set "
->> -             "is not provided the available video "
->> -             "modes are listed. If resolution is "
->> -             "given, show only matching modes."));
->> -
->> +			       N_("[WxH[xD]]"),
->> +			       N_("List available video modes. If "
->> +				     "resolution is given show only modes"
->> +				     " matching it."));
->>   #ifdef GRUB_MACHINE_PCBIOS
->>     cmd_vbe = grub_register_command ("vbeinfo", grub_cmd_videoinfo,
->>   				   /* TRANSLATORS: "x" has to be entered in,
->>   				      like an identifier, so please don't
->>   				      use better Unicode codepoints.  */
->> -				   N_("[--set var | [WxH]xD]"),
->> -           N_("Retrieve available video modes. "
->> -           "--set is given, assign the currently"
->> -           "active resolution to var. If --set "
->> -           "is not provided the available video "
->> -           "modes are listed. If resolution is "
->> -           "given, show only matching modes."));
->> +				   N_("[WxH[xD]]"),
->> +				   N_("List available video modes. If "
->> +				      "resolution is given show only modes"
->> +				      " matching it."));
->>   #endif
->>   }
-> 
 
