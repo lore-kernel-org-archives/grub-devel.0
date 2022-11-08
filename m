@@ -1,50 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1osDUk-0000Qg-UE
-	for mharc-grub-devel@gnu.org; Mon, 07 Nov 2022 20:33:42 -0500
+	id 1osPu2-0003qf-B5
+	for mharc-grub-devel@gnu.org; Tue, 08 Nov 2022 09:48:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <arsen@aarsen.me>) id 1osBS7-0007op-LG
- for grub-devel@gnu.org; Mon, 07 Nov 2022 18:22:52 -0500
-Received: from mout-p-103.mailbox.org ([2001:67c:2050:0:465::103])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
- (Exim 4.90_1) (envelope-from <arsen@aarsen.me>) id 1osBS5-0004sW-T2
- for grub-devel@gnu.org; Mon, 07 Nov 2022 18:22:51 -0500
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [10.196.197.2])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4N5nMN3MgQz9sm6;
- Tue,  8 Nov 2022 00:22:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aarsen.me; s=MBO0001; 
- t=1667863360;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding;
- bh=Y7us0jr0gkcOC+JFuLhD/HJcSQj6QqJp3LDzX1xCZHc=;
- b=nWUauzWJTi/2UIkXO1Mo14P/NqnfErjMjIS/8AuGRz+eJRTgzh3AOVSlivOEwuoDLR65m+
- 1tXnPWDX1OXzdhwXkjO+qzUT2TjABLqfTCges4oNmifnh99KcjCxSsxRmBU3VoRwYP0vHs
- hyyy6vDyV7tungCtoewuaGCzQbybceN4w91oWI3F+4pxEth7TaNwKspy3iQWX9cI25/XLQ
- NWoDrLgxpm/hU64FjH8FpS5/KvZwFfsk3k04BXmy+3AgtTD0IggVsmvx9MNDgOFOxkvAXx
- m00RLowrLgfDHYnteJl7jTgXzDjWwaOz/HWnMFn6iuoWvbecMP2OSz+RdcpNnA==
-From: =?UTF-8?q?Arsen=20Arsenovi=C4=87?= <arsen@aarsen.me>
-To: grub-devel@gnu.org
-Cc: =?UTF-8?q?Arsen=20Arsenovi=C4=87?= <arsen@aarsen.me>
-Subject: [PATCH] grub-core: Pass -P to zpool status
-Date: Tue,  8 Nov 2022 00:22:36 +0100
-Message-Id: <20221107232236.3693358-1-arsen@aarsen.me>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1osPu0-0003qN-7J
+ for grub-devel@gnu.org; Tue, 08 Nov 2022 09:48:36 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1osPty-00077B-J2
+ for grub-devel@gnu.org; Tue, 08 Nov 2022 09:48:35 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53436 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2165435AbiKHOs0 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 8 Nov 2022 15:48:26 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 8 Nov 2022 15:48:19 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Robbie Harwood <rharwood@redhat.com>
+Cc: grub-devel@gnu.org, javierm@redhat.com, phcoder@gmail.com, mchang@suse.com
+Subject: Re: [PATCH v3 1/1] Add paging instructions to normal and help prompts
+Message-ID: <20221108144819.cxkhlnkl2ls7vfnl@tomti.i.net-space.pl>
+References: <20221104170537.506302-1-rharwood@redhat.com>
+ <20221104170537.506302-2-rharwood@redhat.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2001:67c:2050:0:465::103;
- envelope-from=arsen@aarsen.me; helo=mout-p-103.mailbox.org
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20221104170537.506302-2-rharwood@redhat.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 07 Nov 2022 20:33:41 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,54 +49,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Nov 2022 23:22:54 -0000
+X-List-Received-Date: Tue, 08 Nov 2022 14:48:36 -0000
 
-zpool status by default prints basenames of VDEVs, which means that GRUB
-would have to go around guessing to see whether a VDEV exists.  Instead,
-it'd be more robust to simply tell zpool to give us full paths to VDEVs
-via -P.
----
-Hey there,
+On Fri, Nov 04, 2022 at 01:05:37PM -0400, Robbie Harwood wrote:
+> This is not an ideal solution, as interactive users must always ru na
+> command in order to get the behavior they want, but it avoids
+> problematic interactions between prompting and sourcing files.
+>
+> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 
-While setting up a new GNU+Linux install on a ZFS root, using /dev/disk/by-id/
-aliases for VDEVs rather than just /dev/?d* nodes, grub-mkconfig started
-failing as a result of (for instance) /dev/ata-... not existing.  This was
-caused by a workaround for zfs status not printing full paths to VDEVs by
-default, but this can be solved more directly by just telling zpool status to
-print full paths instead.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> but...
 
-Apologies if I missed anything, I'm writing this in a hurry during a very
-hectic week.
+> ---
+>  grub-core/commands/help.c | 2 ++
+>  grub-core/normal/main.c   | 3 ++-
+>  2 files changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/grub-core/commands/help.c b/grub-core/commands/help.c
+> index ac3907f9df..2c70c7b417 100644
+> --- a/grub-core/commands/help.c
+> +++ b/grub-core/commands/help.c
+> @@ -135,6 +135,8 @@ grub_cmd_help (grub_extcmd_context_t ctxt __attribute__ ((unused)), int argc,
+>  	}
+>      }
+>
+> +  grub_printf ("\n\nTo enable less(1)-like paging, `set pager=1`.\n");
 
-Thanks!
+Are you OK with s/`/\"/g? If yes I can do it for you before committing
+this patch?
 
- grub-core/osdep/unix/getroot.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> +
+>    return 0;
+>  }
+>
+> diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+> index cb0e8e7fd2..2cb48a94f5 100644
+> --- a/grub-core/normal/main.c
+> +++ b/grub-core/normal/main.c
+> @@ -380,7 +380,8 @@ grub_normal_reader_init (int nested)
+>
+>    msg_formatted = grub_xasprintf (_("Minimal BASH-like line editing is supported. For "
+>  				    "the first word, TAB lists possible command completions. Anywhere "
+> -				    "else TAB lists possible device or file completions. %s"),
+> +				    "else TAB lists possible device or file completions.  To enable "
+> +                                    "less(1)-like paging, `set pager=1`.  %s"),
 
-diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.c
-index 7d2a29f31..cde821eb9 100644
---- a/grub-core/osdep/unix/getroot.c
-+++ b/grub-core/osdep/unix/getroot.c
-@@ -229,14 +229,15 @@ grub_util_find_root_devices_from_poolname (char *poolname)
-   char name[PATH_MAX + 1], state[257], readlen[257], writelen[257];
-   char cksum[257], notes[257];
-   unsigned int dummy;
--  const char *argv[4];
-+  const char *argv[5];
-   pid_t pid;
-   int fd;
- 
-   argv[0] = "zpool";
-   argv[1] = "status";
--  argv[2] = poolname;
--  argv[3] = NULL;
-+  argv[2] = "-P";
-+  argv[3] = poolname;
-+  argv[4] = NULL;
- 
-   pid = grub_util_exec_pipe (argv, &fd);
-   if (!pid)
--- 
-2.38.1
+Do we need extra spaces here? I would be consistent with the rest of the
+message and use one space everywhere? Again, I can make these changes
+for you if you are OK with them.
 
+Daniel
 
