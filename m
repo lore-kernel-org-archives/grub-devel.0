@@ -1,73 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oslEY-0008Ky-9H
-	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2022 08:35:14 -0500
+	id 1oslsO-0000Ul-Oo
+	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2022 09:16:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oslEK-0008J2-6B
- for grub-devel@gnu.org; Wed, 09 Nov 2022 08:35:06 -0500
-Received: from ams.source.kernel.org ([145.40.68.75])
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oslsN-0000Ua-4L
+ for grub-devel@gnu.org; Wed, 09 Nov 2022 09:16:23 -0500
+Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oslE1-0006rw-JR
- for grub-devel@gnu.org; Wed, 09 Nov 2022 08:34:58 -0500
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1oslsJ-0003Uy-OD
+ for grub-devel@gnu.org; Wed, 09 Nov 2022 09:16:22 -0500
 Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by ams.source.kernel.org (Postfix) with ESMTPS id 11D54B81EBF
- for <grub-devel@gnu.org>; Wed,  9 Nov 2022 13:34:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3845FC4347C
- for <grub-devel@gnu.org>; Wed,  9 Nov 2022 13:34:35 +0000 (UTC)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id 1EDA761AC2;
+ Wed,  9 Nov 2022 14:16:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2DCC433C1;
+ Wed,  9 Nov 2022 14:16:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1668000875;
- bh=6YXRboXBa8Gx/yX8W6cJIC9jTFEZhcC9UTwOV0T3RsM=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=i6TRoKclOHcBWWCGKC6bSbnSHvS9XyhvMQ9yp6NBll4gclTfmxx25wqaJjT5D1UI/
- t+A03aCcaXq+V4w0lvSSiZ79jhbbmK2ScMO+FrLSNDL6oL67/TMl7yZGDJRhreYdok
- L7RKmERtfF33V6VsaPHWcEmdlhoUGN20kYTAPdiBsXqjF/MP2ooWv4lItgjfkJtG8r
- 1dZ2S3fM5eRMy6A4nvEeCCz9+IregTLOwFgbZdmkrUQEuFLuL79TmPaiYdmbseY1sz
- l6tPwxamz9JYh3YXnDtBD5voB5rYMxqOwVVUQdnE64l43sWpF8rc/Xxsiwpj07w3tt
- MLzcVt3TKrk6Q==
-Received: by mail-lj1-f178.google.com with SMTP id s24so25773820ljs.11
- for <grub-devel@gnu.org>; Wed, 09 Nov 2022 05:34:35 -0800 (PST)
-X-Gm-Message-State: ACrzQf3NWUTd1BMYP8gD0SPyDgf3f8mEhFiPgbt6I80mDSi8MvI/u6Qs
- 2mXr/SvjXEJZGIlyPzs52SeJdBRrnzis3onkrmI=
-X-Google-Smtp-Source: AMsMyM40ut/urURULRCGmcKV04Us64UDbrmGMklT+IHzi5vD6+IOsVH+j75xNwTcKzJu23JouU1LDJ+gvx0FnwRMld0=
-X-Received: by 2002:a2e:6119:0:b0:277:593e:c2af with SMTP id
- v25-20020a2e6119000000b00277593ec2afmr18219175ljb.516.1668000873096; Wed, 09
- Nov 2022 05:34:33 -0800 (PST)
-MIME-Version: 1.0
-References: <20221104232607.1938285-1-atishp@rivosinc.com>
- <20221104232607.1938285-3-atishp@rivosinc.com>
- <20221108155621.m4c3ir5x3wvxfktc@tomti.i.net-space.pl>
- <CAMj1kXF8BBGycNg1H4UaSyX201Un+TaLjAFYTynHOKKP8VqVZQ@mail.gmail.com>
- <Y2uNIYMmMNbJr1Qo@qc-i7.hemma.eciton.net>
- <CAMj1kXEr6vOZHx+wQFy6f1AtpQfxAOHohf9arMoYMKg34xxy6g@mail.gmail.com>
- <Y2uWkYdGelqBQYw9@qc-i7.hemma.eciton.net>
- <CAMj1kXH2EWjNiV1G09zBwvCZL9txcfh=QeRqMDVVw_f5zpj3xA@mail.gmail.com>
- <Y2ufPInuQftRvM2i@qc-i7.hemma.eciton.net>
- <CAMj1kXGznJiKDHiVhUvNYKXN=mrwy9mLnHt55JSc5yNFWJr_2Q@mail.gmail.com>
-In-Reply-To: <CAMj1kXGznJiKDHiVhUvNYKXN=mrwy9mLnHt55JSc5yNFWJr_2Q@mail.gmail.com>
+ s=k20201202; t=1668003377;
+ bh=v64yuFWFeFea3oGTCeciSzpRwhqc7uOuuSTBlkzmr3M=;
+ h=From:To:Cc:Subject:Date:From;
+ b=ceMAdKnl8v8VKBmHmicL/3fPGgds0eZrGEvg1TUp1SYgkEWMI52Y/+Is1cy7HPFY8
+ 6r1L9e+GXJrw0CQgqO2QgnesdOYOJFBGFgfspwwkA9f8QDLMdGY7YpeSWpvqyf39L1
+ fUm1ZZMX+bZx6PbqbXLPe5z6ksqK80G8zjm3f628rZtWfqDNqCgZ7ytsF+JTrLP883
+ 3mKeSVTAHzpnUUmwPWO00KBM+sQ+4NB7yJf9l3dIv91aKX8D7MCfVfQWHJdqpxMKIH
+ hpu7dE6Ktt2x1G2YJ8qUGnIOMJy3HW834/iNXSnjdCKxmwYCz7XKeQDsaiTuEbw4K3
+ e6D6CzvsA4JGA==
 From: Ard Biesheuvel <ardb@kernel.org>
-Date: Wed, 9 Nov 2022 14:34:21 +0100
-X-Gmail-Original-Message-ID: <CAMj1kXF4B=5s0OY+ate4czZFouyHtazJrMCh+QxJ_rAVspWciA@mail.gmail.com>
-Message-ID: <CAMj1kXF4B=5s0OY+ate4czZFouyHtazJrMCh+QxJ_rAVspWciA@mail.gmail.com>
-Subject: Re: [v6 PATCH 2/3] RISC-V: Update image header
-To: Leif Lindholm <quic_llindhol@quicinc.com>
-Cc: Daniel Kiper <dkiper@net-space.pl>, Atish Patra <atishp@rivosinc.com>,
- grub-devel@gnu.org, 
+To: linux-efi@vger.kernel.org
+Cc: grub-devel@gnu.org, Ard Biesheuvel <ardb@kernel.org>,
+ Huacai Chen <chenhuacai@kernel.org>, Atish Patra <atishp@rivosinc.com>,
  Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Fu Wei <tekkamanninja@gmail.com>, 
- Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>, 
- Julian Andres Klode <julian.klode@canonical.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=145.40.68.75; envelope-from=ardb@kernel.org;
- helo=ams.source.kernel.org
-X-Spam_score_int: -16
-X-Spam_score: -1.7
-X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ Leif Lindholm <quic_llindhol@quicinc.com>
+Subject: [RFC PATCH] efi: Put Linux specific magic number in the DOS header
+Date: Wed,  9 Nov 2022 15:16:11 +0100
+Message-Id: <20221109141611.2788009-1-ardb@kernel.org>
+X-Mailer: git-send-email 2.35.1
+MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4819; i=ardb@kernel.org;
+ h=from:subject; bh=v64yuFWFeFea3oGTCeciSzpRwhqc7uOuuSTBlkzmr3M=;
+ b=owEB7QES/pANAwAKAcNPIjmS2Y8kAcsmYgBja7YqxUKXUEedQ1tytKUfzP+/ES/yTYBRX2QwUO5l
+ LNrJYgOJAbMEAAEKAB0WIQT72WJ8QGnJQhU3VynDTyI5ktmPJAUCY2u2KgAKCRDDTyI5ktmPJNlVDA
+ CB3sVoF2WMb3lkvHf4QPLopbIuvCMhIStoEUJoQLCWoTLP5prfE2RD/RMsfVmFpKRhzZ6T/cdFnerg
+ pMMRcI1g6HMGXEcxz4yIrq36YFsd+8BpfeiMOwW+LukXDe0LNRUBxkYuka5UmIFKjMEF2Hp4BbgG15
+ 0Q26xgsW2bUk1OK5BYypON5xP/XkpESrqHC7VwrXz5SNSZSeNK4QZnLiHj6+nBIs/auInW6QzRC0ya
+ OQgO7o9xda8RDk7Lyke9DzZ64kU932Dhh4f5WM66np/f4Y0yPscY+QcuSbptxITEca2ocXD9q1kXTr
+ falRa76houi9Rhbs3NpQQoovLkn/b+RurFkea4cswdjlYthQpaZy8C8ZZcqx6/BPCooec+1cScQT1c
+ vAenJiz4psWs8YrZdqP0M6o4WVHiix3rw0KvLW9flBSIYGMmM8bAMnJl4l3etEmMnl3N9HoMG4fY7L
+ axKostuUqM9OOK0lv9QazJOppy7CvHz+4uP9bwgKMkcEk=
+X-Developer-Key: i=ardb@kernel.org; a=openpgp;
+ fpr=F43D03328115A198C90016883D200E9CA6329909
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2604:1380:4641:c500::1;
+ envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
+X-Spam_score_int: -70
+X-Spam_score: -7.1
+X-Spam_bar: -------
+X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -80,138 +73,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Nov 2022 13:35:06 -0000
+X-List-Received-Date: Wed, 09 Nov 2022 14:16:23 -0000
 
-On Wed, 9 Nov 2022 at 13:50, Ard Biesheuvel <ardb@kernel.org> wrote:
->
-> On Wed, 9 Nov 2022 at 13:38, Leif Lindholm <quic_llindhol@quicinc.com> wrote:
-> >
-> > On Wed, Nov 09, 2022 at 13:10:29 +0100, Ard Biesheuvel wrote:
-> > > > > > The drawback to that is that not all EFI executables are destined for
-> > > > > > the Linux loader. So while trying to boot them using the linux loader
-> > > > > > is definitely user error, that change removed a potentially useful
-> > > > > > user-visible error message.
-> > > > >
-> > > > > The new EFI zboot images don't have the arch specific magic numbers
-> > > > > either, and those are Linux images too.
-> > > > >
-> > > > > So pretending that Linux EFI PE/COFF images are always hybrid images
-> > > > > that could also boot in bare metal mode is no longer appropriate in
-> > > > > any case,
-> > > >
-> > > > Is that true for arm32 as well?
-> > >
-> > > Is what true?
-> >
-> > That arm32 linux images containing an EFI stub do not always contain
-> > the magic field?
-> >
->
-> No, but I'm not sure how that matters. We will have a generic EFI
-> loader for arm64, ARM and RISC-V, and shortly also for LoongArch.
-> Those images may not have magic numbers because they do not support
-> bare metal boot only EFI boot.
->
-> The fact that none of the images in the latter category happen to be
-> arm32 seems hardly relevant to me.
->
-> > > > Certainly for arm64, *a* change was needed.
-> > >
-> > > RISC-V, arm64 and LoongArch now all use the same compressed format,
-> > > which can decompress itself when executed as a EFI binary, or be
-> > > decompressed by a non-EFI loader using the metadata in the header.
-> > >
-> > > So it might make sense for GRUB to be able to identify this image type
-> > > specifically as well, but only if that information is useful in some
-> > > way.
-> >
-> > In order to be able to indicate to a user, who may *not* be a kernel
-> > developer, or even be aware of the concept of different types of
-> > kernel images, that they picked the wrong image some other way than
-> > the boot failing.
-> >
->
-> OK, so that information *is* useful in some way. Fair enough.
->
-> > > > > and we should really just deal with the fact that the linux
-> > > > > loader and the chainloader are mostly the same thing on EFI-only
-> > > > > architectures.
-> > > >
-> > > > Architectures that only support *linux* booting via EFI.
-> > > > Which arm32 isn't.
-> > >
-> > > I am not following you here.
-> > >
-> > > > *Dealing* with that would mean merging the linux- and chain-
-> > > > loaders. Not dropping sanity checks and keeping both.
-> > >
-> > > The sanity check had to be dropped because not all EFI Linux images
-> > > carry the magic number.
-> >
-> > No, the sanity check had to be *changed* because not all EFI Linux
-> > images carry the magic number.
-> >
-> > If there really is no way to tell the EFI xboot kernel from any other
-> > EFI executable for the same architecture, then:
-> > - that's going to be reasonably annoying also from within the OS when
-> >   using the file command.
-> > - we have lost the ability to warn users they (or their cross-upgrade)
-> >   picked the wrong file.
-> >
->
-> There is. The zboot image header clearly spells out 'zimg', the
-> compression type and the start and size of the compressed payload
-> inside the EFI binary.
->
-> > > Whether or not the chainloader and the linux loader are the same thing
-> > > is a different matter.
-> >
-> > You brought that point up, not me.
-> > I agree the chainloader should not go looking for further magic.
-> >
->
-> Ok, at least we agree on something :-)
->
-> > > > The change may have been the appropriate compromise, but it wasn't
-> > > > treated as one.
-> > >
-> > > It is not a compromise. GRUB should not reason about whether or not a
-> > > Linux EFI image is also bootable via the bare metal boot protocol
-> > > which it does not implement.
-> >
-> > GRUB should, where reasonable, provide helpful messages to end users.
-> >
-> > That means a loader for a specific operating system should do basic
-> > sanity checks to verify that the image is for that operating system
-> > where at all possible. Otherwise, it should not be using an
-> > os-specific loader.
-> >
-> > Of course, if the operating system decides that's an antifeature, it
-> > can always choose to not provide identifiable images.
-> >
->
-> In that case, we should add something to the PE headers of Linux
-> kernels built for any architecture to identify it as such. And we
-> should add the same thing to the zboot images, so they are
-> identifiable both as a zboot image and as a linux kernel.
+GRUB currently relies on the magic number in the image header of ARM and
+arm64 EFI kernel images to decide whether or not the image in question
+is a bootable kernel.
 
-OK, with the exception of arm32 (which should not hold us back imho),
-we could use offset 0x30 in the DOS header of all architectures as
-well as the zboot image to carry a magic number that conveys 'linux'
+However, the purpose of the magic number is to identify the image as one
+that implements the bare metal boot protocol, and so GRUB, which only
+does EFI boot, can only boot images that could potentially be booted in
+a non-EFI manner as well.
 
-RISC-V and arm64 already put their own magic numbers there. I propose
-to introduce a single new magic number value meaning 'generic linux,
-go and look at the PE machine type' that we can use for loongarch and
-for the zboot image, and for x86 in the future as well, once we merge
-the EFI loader support with x86 too.
+This is problematic for the new zboot decompressor image format, as it
+can only boot in EFI mode, and must therefore not use the bare metal
+boot magic number in its header.
 
-To Heinrich's point, I agree that rejecting a PE/COFF image that does
-not carry the expected magic number does not make sense, and so
-dropping the check in the loader patch was the right thing to do imo.
+For this reason, the strict magic number was dropped from GRUB, to
+permit essentially any kind of EFI executable to be booted via the
+'linux' command, blurring the line between the linux loader and the
+chainloader.
 
-But for identifying Linux images as such, I agree it makes sense to
-retain some of that logic.
+So let's use the same field in the DOS header that RISC-V and arm64
+already use for their 'bare metal' magic numbers to store a 'generic
+Linux kernel' magic number, which can be used to identify bootable
+kernel images in PE format which don't necessarily implement a bare
+metal boot protocol in the same binary.
 
-So the generic linux arch efi image header will have the magic at
-offset 0x30, and only arm32 will need to provide its own definition
+Let's set the generic magic number for x86 images as well: existing
+bootloaders already have their own methods to identify x86 Linux images
+that can be booted in a non-EFI manner, and having the magic number in
+place there will ease any future transitions in loader implementations
+to merge the x86 and non-x86 EFI boot paths.
+
+Note that 32-bit ARM already uses the same location in the header for a
+different purpose, but the ARM support is already widely implemented and
+the EFI zboot decompressor is not available on ARM anyway, so we just
+disregard it here.
+
+Cc: Huacai Chen <chenhuacai@kernel.org> 
+Cc: Atish Patra <atishp@rivosinc.com>
+Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Leif Lindholm <quic_llindhol@quicinc.com>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+---
+The idea is that, with this in place, the existing arm64 support in GRUB
+can be made generic, with the arm64 variant of the arch image header
+typedef being made generic as well.
+
+Any code that attempts to identify EFI images as kernel images should
+check for the arm64, RISC-V and generic values, and if the latter, look
+at the PE machine type if it wants to know the architecture.
+
+ arch/loongarch/kernel/head.S                | 3 ++-
+ arch/x86/boot/header.S                      | 3 ++-
+ drivers/firmware/efi/libstub/zboot-header.S | 3 ++-
+ include/linux/pe.h                          | 7 +++++++
+ 4 files changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/arch/loongarch/kernel/head.S b/arch/loongarch/kernel/head.S
+index 97425779ce9f3499..e1deea93aaafa069 100644
+--- a/arch/loongarch/kernel/head.S
++++ b/arch/loongarch/kernel/head.S
+@@ -25,7 +25,8 @@ _head:
+ 	.dword	kernel_entry		/* Kernel entry point */
+ 	.dword	_end - _text		/* Kernel image effective size */
+ 	.quad	0			/* Kernel image load offset from start of RAM */
+-	.org	0x3c			/* 0x20 ~ 0x3b reserved */
++	.org	0x38			/* 0x20 ~ 0x38 reserved */
++	.long	LINUX_PE_MAGIC
+ 	.long	pe_header - _head	/* Offset to the PE header */
+ 
+ pe_header:
+diff --git a/arch/x86/boot/header.S b/arch/x86/boot/header.S
+index d31982509654dcb1..9338c68e7413d6e6 100644
+--- a/arch/x86/boot/header.S
++++ b/arch/x86/boot/header.S
+@@ -80,10 +80,11 @@ bs_die:
+ 	ljmp	$0xf000,$0xfff0
+ 
+ #ifdef CONFIG_EFI_STUB
+-	.org	0x3c
++	.org	0x38
+ 	#
+ 	# Offset to the PE header.
+ 	#
++	.long	LINUX_PE_MAGIC
+ 	.long	pe_header
+ #endif /* CONFIG_EFI_STUB */
+ 
+diff --git a/drivers/firmware/efi/libstub/zboot-header.S b/drivers/firmware/efi/libstub/zboot-header.S
+index 9e6fe061ab07a008..97c2637337d79913 100644
+--- a/drivers/firmware/efi/libstub/zboot-header.S
++++ b/drivers/firmware/efi/libstub/zboot-header.S
+@@ -20,7 +20,8 @@ __efistub_efi_zboot_header:
+ 	.long		__efistub__gzdata_size - ZBOOT_SIZE_LEN	// payload size
+ 	.long		0, 0					// reserved
+ 	.asciz		COMP_TYPE				// compression type
+-	.org		.Ldoshdr + 0x3c
++	.org		.Ldoshdr + 0x38
++	.long		LINUX_PE_MAGIC
+ 	.long		.Lpehdr - .Ldoshdr			// PE header offset
+ 
+ .Lpehdr:
+diff --git a/include/linux/pe.h b/include/linux/pe.h
+index 1d3836ef9d92dcd8..fa176c24167c301c 100644
+--- a/include/linux/pe.h
++++ b/include/linux/pe.h
+@@ -31,6 +31,13 @@
+ #define LINUX_EFISTUB_MAJOR_VERSION		0x1
+ #define LINUX_EFISTUB_MINOR_VERSION		0x0
+ 
++/*
++ * LINUX_PE_MAGIC appears at offset 0x30 into the MSDOS header of EFI bootable
++ * Linux kernel images that target the architecture as specified by the PE/COFF
++ * header machine type field.
++ */
++#define LINUX_PE_MAGIC	0x818223cd
++
+ #define MZ_MAGIC	0x5a4d	/* "MZ" */
+ 
+ #define PE_MAGIC		0x00004550	/* "PE\0\0" */
+-- 
+2.35.1
+
 
