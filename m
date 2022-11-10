@@ -1,153 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1osuTt-00049c-KV
-	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2022 18:27:41 -0500
+	id 1ot1ZY-0002S1-87
+	for mharc-grub-devel@gnu.org; Thu, 10 Nov 2022 02:02:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1osuTs-00045v-AM
- for grub-devel@gnu.org; Wed, 09 Nov 2022 18:27:40 -0500
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
+ (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
+ id 1ot1ZW-0002M6-K8
+ for grub-devel@gnu.org; Thu, 10 Nov 2022 02:01:58 -0500
+Received: from szxga03-in.huawei.com ([45.249.212.189])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1osuTo-0006pD-NE
- for grub-devel@gnu.org; Wed, 09 Nov 2022 18:27:39 -0500
-Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.5/8.17.1.5) with ESMTP id 2A9NPCRA029771;
- Wed, 9 Nov 2022 23:27:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2022-7-12;
- bh=aQYGOuov8DxKXV4NSxyMd5mpQ9hOOH28B3dSzayt+sg=;
- b=PX82IFs3QkUf8IF7X6yiZS3nUML76SgKUFTwxOxTP0oogEOCLbMg9Y9KPYs23RD+PoEM
- hZIZz11RrRJpZuzJGGz0lhxn1Jj9D/oovQ+9yX0tV3nTn04QZ2yL3YiNa6ovL/1JIwQm
- ZDC3B3StX5+40Aw/4YPVefBz/xcWj/ZE6jrYFgsPkiakEhItPyuOm72zUT/oFR72BMMp
- Wv5KrJEYRqp5WffQDSFQLRmhJ1YrfFXU/mjhYf//Ovq5827wwrDIsBUz+dmPQO3SC2IS
- mahkWHh6qQNHjN+VgOAfq5+mtSvwJhQQBseXpbcDnMTg2fK3B2QP98dBeYI+x8P6rDeR Kg== 
-Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3krnuyr008-110
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 09 Nov 2022 23:27:29 +0000
-Received: from pps.filterd
- (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 2A9L4UeW039924; Wed, 9 Nov 2022 22:05:24 GMT
-Received: from nam10-mw2-obe.outbound.protection.outlook.com
- (mail-mw2nam10lp2103.outbound.protection.outlook.com [104.47.55.103])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3kpcqj4d6a-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 09 Nov 2022 22:05:24 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=YXJSr5bT0vkpdgmLhL9DKitRuPtbCvFCTjEcTaWkW/0iDZxnWTSxUJBxFtcmyncPnB/HTIQE9wFRRBwnbEV4R1MDZsrHjygbggqlQ5IZ6OoQDCtgl0J9eQb9roU1dm60cjhequg+fori8+NCerhQtEdsXcmtfGgq0V9NnbZToPQb124jKVf9q6BdVkJEpPkm6j0oP6fY16K0E0SGt8ezy1U/nTN5JwkXSdnFBBGJV/mXS7VrlqxkE4qR3rm2w6BpuwEo0F+bRV8ghg7lHiu5fc6SFcluoDGPEBW5X2XpZl0It3WxfSRXWt7R+pBm9G6GId0scXsw1fLgrbCCQ8e9ag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aQYGOuov8DxKXV4NSxyMd5mpQ9hOOH28B3dSzayt+sg=;
- b=hhNEPjXDEXkoY59OrnqKyJL9A0QlcLVicsji3W22aVihNkVodr5qqljPf2xSLkcNq0AQ9vdv/GY6NgAzL5gBqgrQuEfdoXNxkpeleiWbPM5wdPujncjFmxGIYpKceu9OZxFYafmldMUsKQnUVEbzr0A3a+j/SM01HTI3JlaYLHc6FTbfgi6Lm/j82Ngtaf5jz96o/oUnjvvdCdI17GkGF/jDPWWZYku6swMzbfb2GfI9ZAF+pL8xopA8/+UniBrTEJkk/cbNLAAL54gPK+nH2yM7QPSW6q0weqt2m/l6YXMqv9dC86tmrJnVMAy9i9NgdzyFlwyZJU01s349p+GMbA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aQYGOuov8DxKXV4NSxyMd5mpQ9hOOH28B3dSzayt+sg=;
- b=NBTmLwVm9Wnfn4/sRy5Tfc1CkzkO5yAKYnzB6ti9+csVg/TgL2vgFbpXp7dr398p/A0JoRGjX8oAYzuRpA8EV1Urj1hrRMNmAcAPWG9+Oe2hXH8du5E3K2Xz3vTsYRSw4+hLXaAHXagZhdrfqF4GJWkntmN2mVqT+hg2FvrPEgI=
-Received: from BN0PR10MB4822.namprd10.prod.outlook.com (2603:10b6:408:124::13)
- by MW4PR10MB6680.namprd10.prod.outlook.com (2603:10b6:303:21a::7)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5791.26; Wed, 9 Nov
- 2022 22:05:21 +0000
-Received: from BN0PR10MB4822.namprd10.prod.outlook.com
- ([fe80::57f4:23ef:5614:96a0]) by BN0PR10MB4822.namprd10.prod.outlook.com
- ([fe80::57f4:23ef:5614:96a0%2]) with mapi id 15.20.5791.026; Wed, 9 Nov 2022
- 22:05:21 +0000
-Date: Wed, 9 Nov 2022 23:05:14 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>, grub-devel@gnu.org,
- Huacai Chen <chenhuacai@kernel.org>, Atish Patra <atishp@rivosinc.com>,
- Leif Lindholm <quic_llindhol@quicinc.com>, linux-efi@vger.kernel.org
-Subject: Re: [RFC PATCH] efi: Put Linux specific magic number in the DOS header
-Message-ID: <Y2wkGmGEja5hUpZR@tomti.i.net-space.pl>
-References: <20221109141611.2788009-1-ardb@kernel.org>
- <594e304d-38f0-ed37-a2a8-7479ff850c8c@canonical.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <594e304d-38f0-ed37-a2a8-7479ff850c8c@canonical.com>
-X-ClientProxiedBy: BE1P281CA0044.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:b10:22::11) To BN0PR10MB4822.namprd10.prod.outlook.com
- (2603:10b6:408:124::13)
+ (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
+ id 1ot1ZU-00040z-0o
+ for grub-devel@gnu.org; Thu, 10 Nov 2022 02:01:58 -0500
+Received: from dggemv703-chm.china.huawei.com (unknown [172.30.72.54])
+ by szxga03-in.huawei.com (SkyGuard) with ESMTP id 4N7CNY2clyzJnbd;
+ Thu, 10 Nov 2022 14:58:37 +0800 (CST)
+Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
+ dggemv703-chm.china.huawei.com (10.3.19.46) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.31; Thu, 10 Nov 2022 15:01:39 +0800
+Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
+ (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Thu, 10 Nov
+ 2022 15:01:39 +0800
+From: t.feng <fengtao40@huawei.com>
+To: <grub-devel@gnu.org>
+CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
+ <zhaowei23@huawei.com>
+Subject: [PATCH V2] multiboot: fix memory leak
+Date: Thu, 10 Nov 2022 15:01:15 +0800
+Message-ID: <20221110070115.127268-1-fengtao40@huawei.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN0PR10MB4822:EE_|MW4PR10MB6680:EE_
-X-MS-Office365-Filtering-Correlation-Id: e65cbba6-0337-4e42-62e1-08dac29e7e9e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 1700+aNZnHPFJzoA4iIuWkMaVrbBKTcGqH2NEbnudBRL+Gnfdcswmukr2ehgzcuwuo0RNHIqJDsw2XhIZ4aIB+4tO75nRt1Yru/r7wqGBXxVhehGuNTmzO4R0DgUzd1PuVmv+xAJKLG/6/eie5QM6Iy7hdF/+Zp1tVa5FFBbMPuDEqJHb3aEjb4VSTdKWrrtI1SOUsNkuyRQjkudZDcPiJ0y0d5z6hdIbmD3jES7a5EJCAZ4ipF6JwcmurV+zraac0Yy7iadd7zJlxV39S5jSFDRg/Wz1qlAxTyJklRtZsSzuaUpyNUGjaR6AjuQRY5yrA4TBlWuOOWWHdaL7iVpPZ+lBL5Kn00OfE1aUYGu/z1MpiaMVUi9A5vLBg8/ebY7j42eF0TCpnc0JRSDjDkHloWvDHnvmDtprxM0F1qbAePh+MEpK4cc6GMzIO+HkT2FPHD1/PYuiNhRWMNehL9Hko8LsEO3nHh4UuwKNRsXwP9dDQwA5ogLRbShJt2gI4NGT7YLPAEjqxdgRa3DZa9J7jbQUmDgMZpVrUmm2uxaFKOdU6ws+CmWrid6nWDtO/XVHC9iTdjuPW8ZUjxeXdxQrZQjY0sZbyEamBkd72nUAYFTL/LOCdO8x3jfVTNcPGsjT/mJeGDv5y0KpZpALHOUwNJMFlj7yaLmvsXQsiL200C3m25n2Sjw5DGadnAAuzwyL5EMM+FbGetI8AM8SdOaS/u5+wrSHuwp40+jxsS6UeI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BN0PR10MB4822.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230022)(346002)(136003)(366004)(39860400002)(396003)(376002)(451199015)(54906003)(66899015)(316002)(8936002)(5660300002)(66556008)(66476007)(966005)(26005)(6486002)(83380400001)(2906002)(186003)(8676002)(44832011)(66946007)(41300700001)(478600001)(4326008)(6916009)(38100700002)(6512007)(53546011)(9686003)(6666004)(86362001)(6506007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?HL75EU7ojmOjNlEgTCL4x+ABVm0pSvgTzetLDIQeCi7pn3hnxFq3TOvwmv/U?=
- =?us-ascii?Q?jBl/qs2IP8lspanV69fzLI2Nw1sotvU4OZP5tGbkUQds5ofytKbAOdTQfbwQ?=
- =?us-ascii?Q?Uq5pFxslNk/JgSwQO4vgCBYTqUReNNBQ/fGmIYfd17nRuNE6Uf1y70LhaAQW?=
- =?us-ascii?Q?H7gkt0r0JbzClpXEKcnII5NFE3899nbJJeflOmB1S/RMThjkSlmmvZtnYHD/?=
- =?us-ascii?Q?K+qQRaiJz3EpBSylBb3t89MmJtxoI0dKHvABWinpuPCeT/eZv8r3BL+JZSwi?=
- =?us-ascii?Q?XhCruVdSSiD1zmsirag0JOYyAaVF2zIcxH2zK3CGVuC7Z/wN1U1W9j6mIUpo?=
- =?us-ascii?Q?QSGeXgHGSTrAimJheynHukqb3qlD5H0+2cxNgEQtcBywQ+c2zXjgvoMHqwQ2?=
- =?us-ascii?Q?QFuyCKWa6oy4dYZLRW4kfBEwunnLMI4VMNObxoncwaCyGxVXMa14PkvLe/59?=
- =?us-ascii?Q?sqzy1b6atX2t4597yOfk9j22E9sD6gErCDnL2evXb0OvT+OqMuGWpkVghZ1S?=
- =?us-ascii?Q?3X4R6AvE2Hdh3htTxpN+7m5nA7p1KsBIxSvQ/WF/DMx0n1mBn7i8uAluMZbi?=
- =?us-ascii?Q?Bv6gRleFgW7fOtOVQmZiOKbWNycIFsfG8JKf9tWFYpYcLO/oEPPvnBkXO0iX?=
- =?us-ascii?Q?b4CnqtWd9X0VdASTlMGQitQIxF8wjieR+ynUU9bmVQYBE9GAjm1MSCR9LLrU?=
- =?us-ascii?Q?qwhE/Lkqaxc6tdUXTbr5nTdxKxDqQsapau6sb3e1I3bsfoxD7pT1GuQVq9ey?=
- =?us-ascii?Q?CFg6trmGsHrP9z48HbrspdUQMdzxk1uGI48B89kcQxE4tsZWfo5m78vF/WiB?=
- =?us-ascii?Q?GmezNOQmgXjNCWVzgOeZEbmdRsNqN64GGhUnvWUGme3aZsdwe4BfCm7fY2h3?=
- =?us-ascii?Q?gvKUmZQdoNJYzSNruEGB9SqjDki0E3YLafQ4B5sOOqnIJbfG3PX/UlclcNmp?=
- =?us-ascii?Q?Eth1ztUxqOPYBANpDtvxZwFShgRVFoY/IVAR1xMUZvQ2HNpMYtZyRdGvsXJy?=
- =?us-ascii?Q?90MXVS6XRmpkv33ETYkbYUJIwNJ0/t6Rqz/H1LM/XAvPsnJBit1ax6knXFSW?=
- =?us-ascii?Q?XvS+ImMuTOmqX1r/NOIOUCDlc9qFkg3ortW9AN2Q+xtA64+UY6Kzo9fDR/Cs?=
- =?us-ascii?Q?Z60mnnwuVFOtov1SbiompPWozlpUJhYuqkrQVGy8K3bs/8zY3s8sr9UINRQ3?=
- =?us-ascii?Q?d2oKhrzFUXeqmyVIQtYxmaD0Fe5gI+lZyQcLjs26pbc1ZuYuNn3B+7FTPD+q?=
- =?us-ascii?Q?5hIRTdguNocyJ4QCf/BsTpXAUTgUTmc8mM5ah6u6pUecoSZbhOm5QSiDHsv3?=
- =?us-ascii?Q?YdqXTqTvo6Iy6vDugxitDkA0khcS0Ai3/USUxr8o+Wu5soviy1GvipHAj909?=
- =?us-ascii?Q?xQQHOI+EGJHDx7Cpl3jxzLJi1OhAsnqZAZKycq9k94/FrmAbAAPxlOtfGAZB?=
- =?us-ascii?Q?YFeFPCyLH5nsaQUXAld5lHU2Vawj/M+9cwCFUu9Cp4nGG9KdDxE3xk7tuKyS?=
- =?us-ascii?Q?QY1nhU3LDp3GOubaJT4+7eBIdj1CH9/c8phtMA35Jn68acRZXlwQ04DgwyDO?=
- =?us-ascii?Q?pqycxUYfNrTJ37iGmOqv8sprjpeljzLaPgx1p5Uw?=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e65cbba6-0337-4e42-62e1-08dac29e7e9e
-X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB4822.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Nov 2022 22:05:21.5338 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VQzyWsvSqEc1K24HY3GbD6EGE0fRiXvnxGSwosGoWWFsWLrT0UrYcdfE2yictPIQwaa0CWQ3OKaP/PmnklGUJQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR10MB6680
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.219,Aquarius:18.0.895,Hydra:6.0.545,FMLib:17.11.122.1
- definitions=2022-11-09_06,2022-11-09_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- adultscore=0 mlxscore=0
- suspectscore=0 spamscore=0 malwarescore=0 bulkscore=0 phishscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2210170000
- definitions=main-2211090166
-X-Proofpoint-GUID: PozJ-Xk7y9KWrbogkTyh7Khp1twd-22w
-X-Proofpoint-ORIG-GUID: PozJ-Xk7y9KWrbogkTyh7Khp1twd-22w
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Originating-IP: [10.44.134.232]
+X-ClientProxiedBy: dggems701-chm.china.huawei.com (10.3.19.178) To
+ kwepemm600019.china.huawei.com (7.193.23.64)
+X-CFilter-Loop: Reflected
+Received-SPF: pass client-ip=45.249.212.189; envelope-from=fengtao40@huawei.com;
+ helo=szxga03-in.huawei.com
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -160,160 +56,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Nov 2022 23:27:40 -0000
+X-List-Received-Date: Thu, 10 Nov 2022 07:01:58 -0000
 
-On Wed, Nov 09, 2022 at 04:01:27PM +0100, Heinrich Schuchardt wrote:
-> On 11/9/22 15:16, Ard Biesheuvel wrote:
-> > GRUB currently relies on the magic number in the image header of ARM and
-> > arm64 EFI kernel images to decide whether or not the image in question
-> > is a bootable kernel.
-> >
-> > However, the purpose of the magic number is to identify the image as one
-> > that implements the bare metal boot protocol, and so GRUB, which only
-> > does EFI boot, can only boot images that could potentially be booted in
-> > a non-EFI manner as well.
-> >
-> > This is problematic for the new zboot decompressor image format, as it
-> > can only boot in EFI mode, and must therefore not use the bare metal
-> > boot magic number in its header.
-> >
-> > For this reason, the strict magic number was dropped from GRUB, to
-> > permit essentially any kind of EFI executable to be booted via the
-> > 'linux' command, blurring the line between the linux loader and the
-> > chainloader.
-> >
-> > So let's use the same field in the DOS header that RISC-V and arm64
-> > already use for their 'bare metal' magic numbers to store a 'generic
-> > Linux kernel' magic number, which can be used to identify bootable
-> > kernel images in PE format which don't necessarily implement a bare
-> > metal boot protocol in the same binary.
-> >
-> > Let's set the generic magic number for x86 images as well: existing
-> > bootloaders already have their own methods to identify x86 Linux images
-> > that can be booted in a non-EFI manner, and having the magic number in
-> > place there will ease any future transitions in loader implementations
-> > to merge the x86 and non-x86 EFI boot paths.
-> >
-> > Note that 32-bit ARM already uses the same location in the header for a
-> > different purpose, but the ARM support is already widely implemented and
-> > the EFI zboot decompressor is not available on ARM anyway, so we just
-> > disregard it here.
-> >
-> > Cc: Huacai Chen <chenhuacai@kernel.org>
-> > Cc: Atish Patra <atishp@rivosinc.com>
-> > Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-> > Cc: Daniel Kiper <daniel.kiper@oracle.com>
-> > Cc: Leif Lindholm <quic_llindhol@quicinc.com>
-> > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-> > ---
-> > The idea is that, with this in place, the existing arm64 support in GRUB
-> > can be made generic, with the arm64 variant of the arch image header
-> > typedef being made generic as well.
-> >
-> > Any code that attempts to identify EFI images as kernel images should
-> > check for the arm64, RISC-V and generic values, and if the latter, look
-> > at the PE machine type if it wants to know the architecture.
-> >
-> >   arch/loongarch/kernel/head.S                | 3 ++-
-> >   arch/x86/boot/header.S                      | 3 ++-
-> >   drivers/firmware/efi/libstub/zboot-header.S | 3 ++-
-> >   include/linux/pe.h                          | 7 +++++++
-> >   4 files changed, 13 insertions(+), 3 deletions(-)
->
-> We need files in Documentation/ that describes the meaning and value of the
-> field per architecture.
->
-> We already have:
->
-> riscv: Documentation/riscv/boot-image-header.rst
-> arm64: Documentation/arm64/booting.rst
+The commit eb33e61b3 (multiboot: fix memory leak) did not fix all
+issues. Fix all of them right now.
 
-I think we should add something to the Documentation/x86/boot.rst too.
-Probably in or after "EFI Handover Protocol (deprecated)" section.
+Fixes: eb33e61b3 (multiboot: fix memory leak)
 
-> But other UEFI architectures are missing.
->
-> Otherwise I am fine with the change.
->
-> Best regards
->
-> Heinrich
->
-> >
-> > diff --git a/arch/loongarch/kernel/head.S b/arch/loongarch/kernel/head.S
-> > index 97425779ce9f3499..e1deea93aaafa069 100644
-> > --- a/arch/loongarch/kernel/head.S
-> > +++ b/arch/loongarch/kernel/head.S
-> > @@ -25,7 +25,8 @@ _head:
-> >   	.dword	kernel_entry		/* Kernel entry point */
-> >   	.dword	_end - _text		/* Kernel image effective size */
-> >   	.quad	0			/* Kernel image load offset from start of RAM */
-> > -	.org	0x3c			/* 0x20 ~ 0x3b reserved */
-> > +	.org	0x38			/* 0x20 ~ 0x38 reserved */
-> > +	.long	LINUX_PE_MAGIC
-> >   	.long	pe_header - _head	/* Offset to the PE header */
-> >   pe_header:
-> > diff --git a/arch/x86/boot/header.S b/arch/x86/boot/header.S
-> > index d31982509654dcb1..9338c68e7413d6e6 100644
-> > --- a/arch/x86/boot/header.S
-> > +++ b/arch/x86/boot/header.S
-> > @@ -80,10 +80,11 @@ bs_die:
-> >   	ljmp	$0xf000,$0xfff0
-> >   #ifdef CONFIG_EFI_STUB
-> > -	.org	0x3c
-> > +	.org	0x38
-> >   	#
-> >   	# Offset to the PE header.
-> >   	#
-> > +	.long	LINUX_PE_MAGIC
-> >   	.long	pe_header
-> >   #endif /* CONFIG_EFI_STUB */
-> > diff --git a/drivers/firmware/efi/libstub/zboot-header.S b/drivers/firmware/efi/libstub/zboot-header.S
-> > index 9e6fe061ab07a008..97c2637337d79913 100644
-> > --- a/drivers/firmware/efi/libstub/zboot-header.S
-> > +++ b/drivers/firmware/efi/libstub/zboot-header.S
-> > @@ -20,7 +20,8 @@ __efistub_efi_zboot_header:
-> >   	.long		__efistub__gzdata_size - ZBOOT_SIZE_LEN	// payload size
-> >   	.long		0, 0					// reserved
-> >   	.asciz		COMP_TYPE				// compression type
-> > -	.org		.Ldoshdr + 0x3c
-> > +	.org		.Ldoshdr + 0x38
-> > +	.long		LINUX_PE_MAGIC
-> >   	.long		.Lpehdr - .Ldoshdr			// PE header offset
-> >   .Lpehdr:
-> > diff --git a/include/linux/pe.h b/include/linux/pe.h
-> > index 1d3836ef9d92dcd8..fa176c24167c301c 100644
-> > --- a/include/linux/pe.h
-> > +++ b/include/linux/pe.h
-> > @@ -31,6 +31,13 @@
-> >   #define LINUX_EFISTUB_MAJOR_VERSION		0x1
-> >   #define LINUX_EFISTUB_MINOR_VERSION		0x0
-> > +/*
-> > + * LINUX_PE_MAGIC appears at offset 0x30 into the MSDOS header of EFI bootable
+Signed-off-by: "t.feng" <fengtao40@huawei.com>
+---
+ grub-core/loader/multiboot_elfxx.c | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-s/0x30/0x38/?
+diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+index b76451f73..e067d2d84 100644
+--- a/grub-core/loader/multiboot_elfxx.c
++++ b/grub-core/loader/multiboot_elfxx.c
+@@ -246,10 +246,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	return grub_errno;
+ 
+       if (grub_file_seek (mld->file, ehdr->e_shoff) == (grub_off_t) -1)
+-	{
+-	  grub_free (shdr);
+-	  return grub_errno;
+-	}
++	goto fail;
+ 
+       if (grub_file_read (mld->file, shdr, shnum * ehdr->e_shentsize)
+               != (grub_ssize_t) shnum * ehdr->e_shentsize)
+@@ -257,7 +254,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	  if (!grub_errno)
+ 	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
+ 			mld->filename);
+-	  return grub_errno;
++	  goto fail;
+ 	}
+ 
+       for (shdrptr = shdr, i = 0; i < shnum;
+@@ -268,7 +265,10 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	  grub_addr_t target;
+ 
+ 	  if (mld->mbi_ver >= 2 && (sh->sh_type == SHT_REL || sh->sh_type == SHT_RELA))
+-	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "ELF files with relocs are not supported yet");
++	    {
++	      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "ELF files with relocs are not supported yet");
++	      goto fail;
++	    }
+ 
+ 	  /* This section is a loaded section,
+ 	     so we don't care.  */
+@@ -287,13 +287,14 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	  if (err != GRUB_ERR_NONE)
+ 	    {
+ 	      grub_dprintf ("multiboot_loader", "Error loading shdr %d\n", i);
+-	      return err;
++	      grub_errno = err;
++	      goto fail;
+ 	    }
+ 	  src = get_virtual_current_address (ch);
+ 	  target = get_physical_target_address (ch);
+ 
+ 	  if (grub_file_seek (mld->file, sh->sh_offset) == (grub_off_t) -1)
+-	    return grub_errno;
++	    goto fail;
+ 
+           if (grub_file_read (mld->file, src, sh->sh_size)
+               != (grub_ssize_t) sh->sh_size)
+@@ -301,12 +302,16 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	      if (!grub_errno)
+ 		grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
+ 			    mld->filename);
+-	      return grub_errno;
++	      goto fail;
+ 	    }
+ 	  sh->sh_addr = target;
+ 	}
+       GRUB_MULTIBOOT (add_elfsyms) (shnum, ehdr->e_shentsize,
+ 				    shstrndx, shdr);
++      return GRUB_ERR_NONE;
++
++ fail:
++      grub_free (shdr);
+     }
+ 
+ #undef phdr
+-- 
+2.27.0
 
-However, it means you go into reserved part of MS-DOS header [1]. This
-should be safe here. Though I think it should be mentioned in the commit
-message and/or documentation.
-
-Another question which bothers me is: why do not use "OEM identifier"
-[1] and "OEM info" [1] to achieve what we want? IMO this would be more
-natural but on the other hand both fields are not well defined...
-
-Finally, current approach do not allow us easily encode info about
-images which support more than one boot protocol. Maybe not big deal at
-this point but I would ponder on it at least a bit...
-
-Daniel
-
-[1] https://wiki.osdev.org/MZ#PE_Extension
-
-> > + * Linux kernel images that target the architecture as specified by the PE/COFF
-> > + * header machine type field.
-> > + */
-> > +#define LINUX_PE_MAGIC	0x818223cd
-> > +
-> >   #define MZ_MAGIC	0x5a4d	/* "MZ" */
-> >   #define PE_MAGIC		0x00004550	/* "PE\0\0" */
 
