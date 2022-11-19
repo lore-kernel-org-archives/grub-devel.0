@@ -1,19 +1,19 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1owLH9-0002Tr-Hd
+	id 1owLH9-0002U6-QU
 	for mharc-grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1owLH4-0002Rz-R2
- for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:39 -0500
-Received: from szxga08-in.huawei.com ([45.249.212.255])
+ id 1owLH6-0002Sp-Tf
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:40 -0500
+Received: from szxga01-in.huawei.com ([45.249.212.187])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1owLH0-0008Hy-1g
- for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:38 -0500
-Received: from dggemv703-chm.china.huawei.com (unknown [172.30.72.55])
- by szxga08-in.huawei.com (SkyGuard) with ESMTP id 4NDqsj5qlnz15MbP;
- Sat, 19 Nov 2022 18:39:53 +0800 (CST)
+ id 1owLH0-0008Hs-1e
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:40 -0500
+Received: from dggemv703-chm.china.huawei.com (unknown [172.30.72.57])
+ by szxga01-in.huawei.com (SkyGuard) with ESMTP id 4NDqnm0HP1zqSSv;
+ Sat, 19 Nov 2022 18:36:28 +0800 (CST)
 Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
  dggemv703-chm.china.huawei.com (10.3.19.46) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
@@ -26,9 +26,9 @@ From: t.feng <fengtao40@huawei.com>
 To: <grub-devel@gnu.org>
 CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
  <zhaowei23@huawei.com>
-Subject: [PATCH 9/9] fs/xfs: Fix memory leaks in xfs
-Date: Sat, 19 Nov 2022 18:39:46 +0800
-Message-ID: <20221119103946.657744-10-fengtao40@huawei.com>
+Subject: [PATCH 8/9] fs/squash4: Fix memeory leak in grub_squash_iterate_dir
+Date: Sat, 19 Nov 2022 18:39:45 +0800
+Message-ID: <20221119103946.657744-9-fengtao40@huawei.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20221119103946.657744-1-fengtao40@huawei.com>
 References: <20221119103946.657744-1-fengtao40@huawei.com>
@@ -39,8 +39,8 @@ X-Originating-IP: [10.44.134.232]
 X-ClientProxiedBy: dggems703-chm.china.huawei.com (10.3.19.180) To
  kwepemm600019.china.huawei.com (7.193.23.64)
 X-CFilter-Loop: Reflected
-Received-SPF: pass client-ip=45.249.212.255; envelope-from=fengtao40@huawei.com;
- helo=szxga08-in.huawei.com
+Received-SPF: pass client-ip=45.249.212.187; envelope-from=fengtao40@huawei.com;
+ helo=szxga01-in.huawei.com
 X-Spam_score_int: -41
 X-Spam_score: -4.2
 X-Spam_bar: ----
@@ -58,51 +58,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Nov 2022 10:40:40 -0000
+X-List-Received-Date: Sat, 19 Nov 2022 10:40:41 -0000
 
-Fix memory leaks in xfs.
+Fix memory leaks in grub_squash_iterate_dir.
+
+Fixes: 20dd511c8(Handle "." and ".." on squashfs.)
 
 Signed-off-by: "t.feng" <fengtao40@huawei.com>
 ---
- grub-core/fs/xfs.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ grub-core/fs/squash4.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-index d6de7f1a2..b67407690 100644
---- a/grub-core/fs/xfs.c
-+++ b/grub-core/fs/xfs.c
-@@ -585,7 +585,10 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
-           if (grub_disk_read (node->data->disk,
-                               GRUB_XFS_FSB_TO_BLOCK (node->data, get_fsb (keys, i - 1 + recoffset)) << (node->data->sblock.log2_bsize - GRUB_DISK_SECTOR_BITS),
-                               0, node->data->bsize, leaf))
--            return 0;
-+            {
-+              grub_free (leaf);
-+              return 0;
-+            }
+diff --git a/grub-core/fs/squash4.c b/grub-core/fs/squash4.c
+index 02b1f9b6d..a30e6ebe1 100644
+--- a/grub-core/fs/squash4.c
++++ b/grub-core/fs/squash4.c
+@@ -550,7 +550,10 @@ grub_squash_iterate_dir (grub_fshelp_node_t dir,
+ 			  + node->stack[node->stsize - 1].ino_chunk,
+ 			  node->stack[node->stsize - 1].ino_offset);
+ 	if (err)
+-	  return 0;
++	  {
++	    grub_free (node);
++	    return 0;
++	  }
  
- 	  if ((!node->data->hascrc &&
- 	       grub_strncmp ((char *) leaf->magic, "BMAP", 4)) ||
-@@ -751,6 +754,7 @@ static int iterate_dir_call_hook (grub_uint64_t ino, const char *filename,
-   if (err)
-     {
-       grub_print_error ();
-+      grub_free (fdiro);
-       return 0;
-     }
+ 	if (hook ("..", GRUB_FSHELP_DIR, node, hook_data))
+ 	  return 1;
+@@ -600,7 +603,10 @@ grub_squash_iterate_dir (grub_fshelp_node_t dir,
+ 			    grub_le_to_cpu64 (dir->data->sb.diroffset)
+ 			    + chunk, off);
+ 	  if (err)
+-	    return 0;
++	    {
++	      grub_free (buf);
++	      return 0;
++	    }
  
-@@ -861,7 +865,10 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 					  blk << dirblk_log2,
- 					  dirblk_size, dirblock, 0);
- 	    if (numread != dirblk_size)
--	      return 0;
-+	      {
-+	        grub_free (dirblock);
-+	        return 0;
-+	      }
+ 	  off += grub_le_to_cpu16 (di.namelen) + 1;
+ 	  buf[grub_le_to_cpu16 (di.namelen) + 1] = 0;
+@@ -612,11 +618,17 @@ grub_squash_iterate_dir (grub_fshelp_node_t dir,
+ 	  if (grub_add (dir->stsize, 1, &sz) ||
+ 	      grub_mul (sz, sizeof (dir->stack[0]), &sz) ||
+ 	      grub_add (sz, sizeof (*node), &sz))
+-	    return 0;
++	    {
++	      grub_free (buf);
++	      return 0;
++	    }
  
- 	    entries = (grub_be_to_cpu32 (tail->leaf_count)
- 		       - grub_be_to_cpu32 (tail->leaf_stale));
+ 	  node = grub_malloc (sz);
+ 	  if (! node)
+-	    return 0;
++	    {
++	      grub_free (buf);
++	      return 0;
++	    }
+ 
+ 	  grub_memcpy (node, dir, sz - sizeof(dir->stack[0]));
+ 
 -- 
 2.27.0
 
