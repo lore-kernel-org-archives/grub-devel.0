@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1owLH6-0002S5-05
-	for mharc-grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:40 -0500
+	id 1owLH9-0002TJ-2P
+	for mharc-grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1owLH2-0002RH-3f
- for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:36 -0500
+ id 1owLH3-0002Rd-Uf
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:37 -0500
 Received: from szxga08-in.huawei.com ([45.249.212.255])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1owLGw-0008Gg-7r
- for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:34 -0500
-Received: from dggemv703-chm.china.huawei.com (unknown [172.30.72.53])
- by szxga08-in.huawei.com (SkyGuard) with ESMTP id 4NDqsg6HD7z15MZQ;
- Sat, 19 Nov 2022 18:39:51 +0800 (CST)
+ id 1owLH0-0008Gf-1g
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:37 -0500
+Received: from dggemv704-chm.china.huawei.com (unknown [172.30.72.57])
+ by szxga08-in.huawei.com (SkyGuard) with ESMTP id 4NDqsj02Y4z15Mb6;
+ Sat, 19 Nov 2022 18:39:53 +0800 (CST)
 Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
- dggemv703-chm.china.huawei.com (10.3.19.46) with Microsoft SMTP Server
+ dggemv704-chm.china.huawei.com (10.3.19.47) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.31; Sat, 19 Nov 2022 18:40:17 +0800
+ 15.1.2375.31; Sat, 19 Nov 2022 18:40:18 +0800
 Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
  (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Sat, 19 Nov
- 2022 18:40:16 +0800
+ 2022 18:40:17 +0800
 From: t.feng <fengtao40@huawei.com>
 To: <grub-devel@gnu.org>
 CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
  <zhaowei23@huawei.com>
-Subject: [PATCH 3/9] fs/minix: Fix memory leak in grub_minix_lookup_symlink
-Date: Sat, 19 Nov 2022 18:39:40 +0800
-Message-ID: <20221119103946.657744-4-fengtao40@huawei.com>
+Subject: [PATCH 6/9] fs/hfsplus: Fix memory leak in grub_hfsplus_btree_search
+Date: Sat, 19 Nov 2022 18:39:43 +0800
+Message-ID: <20221119103946.657744-7-fengtao40@huawei.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20221119103946.657744-1-fengtao40@huawei.com>
 References: <20221119103946.657744-1-fengtao40@huawei.com>
@@ -58,49 +58,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Nov 2022 10:40:36 -0000
+X-List-Received-Date: Sat, 19 Nov 2022 10:40:38 -0000
 
-Fix memory leaks in grub_minix_lookup_symlink.
+Fix memory leak in grub_hfsplus_btree_search.
 
-Fixes: a07e6ad01(Remove variable length arrays)
+Fixes: 58ea11d5b(Don't fetch a key beyond the end of the node)
 
 Signed-off-by: "t.feng" <fengtao40@huawei.com>
 ---
- grub-core/fs/minix.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ grub-core/fs/hfsplus.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/fs/minix.c b/grub-core/fs/minix.c
-index 953df1191..2176b6e93 100644
---- a/grub-core/fs/minix.c
-+++ b/grub-core/fs/minix.c
-@@ -374,7 +374,10 @@ grub_minix_lookup_symlink (struct grub_minix_data *data, grub_minix_ino_t ino)
-   if (!symlink)
-     return grub_errno;
-   if (grub_minix_read_file (data, 0, 0, 0, sz, symlink) < 0)
--    return grub_errno;
-+    {
-+      grub_free (symlink);
-+      return grub_errno;
-+    }
+diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
+index 6337cbfcb..11393ca34 100644
+--- a/grub-core/fs/hfsplus.c
++++ b/grub-core/fs/hfsplus.c
+@@ -652,7 +652,10 @@ grub_hfsplus_btree_search (struct grub_hfsplus_btree *btree,
+ 			 + 2);
  
-   symlink[sz] = '\0';
+ 	      if ((char *) pointer > node + btree->nodesize - 2)
+-		return grub_error (GRUB_ERR_BAD_FS, "HFS+ key beyond end of node");
++	        {
++	          grub_free (node);
++	          return grub_error (GRUB_ERR_BAD_FS, "HFS+ key beyond end of node");
++	        }
  
-@@ -384,10 +387,14 @@ grub_minix_lookup_symlink (struct grub_minix_data *data, grub_minix_ino_t ino)
- 
-   /* Now load in the old inode.  */
-   if (grub_minix_read_inode (data, ino))
--    return grub_errno;
-+    {
-+      grub_free (symlink);
-+      return grub_errno;
-+    }
- 
-   grub_minix_find_file (data, symlink);
- 
-+  grub_free (symlink);
-   return grub_errno;
- }
- 
+ 	      currnode = grub_be_to_cpu32 (grub_get_unaligned32 (pointer));
+ 	      match = 1;
 -- 
 2.27.0
 
