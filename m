@@ -1,37 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1owLH9-0002U6-QU
-	for mharc-grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:43 -0500
+	id 1owLHA-0002UL-0d
+	for mharc-grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1owLH6-0002Sp-Tf
- for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:40 -0500
+ id 1owLH7-0002Sy-CN
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:41 -0500
 Received: from szxga01-in.huawei.com ([45.249.212.187])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1owLH0-0008Hs-1e
- for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:40 -0500
-Received: from dggemv703-chm.china.huawei.com (unknown [172.30.72.57])
- by szxga01-in.huawei.com (SkyGuard) with ESMTP id 4NDqnm0HP1zqSSv;
- Sat, 19 Nov 2022 18:36:28 +0800 (CST)
+ id 1owLH0-0008GT-1h
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:41 -0500
+Received: from dggemv704-chm.china.huawei.com (unknown [172.30.72.56])
+ by szxga01-in.huawei.com (SkyGuard) with ESMTP id 4NDqnj3fYxzqSQN;
+ Sat, 19 Nov 2022 18:36:25 +0800 (CST)
 Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
- dggemv703-chm.china.huawei.com (10.3.19.46) with Microsoft SMTP Server
+ dggemv704-chm.china.huawei.com (10.3.19.47) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.31; Sat, 19 Nov 2022 18:40:19 +0800
+ 15.1.2375.31; Sat, 19 Nov 2022 18:40:16 +0800
 Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
  (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Sat, 19 Nov
- 2022 18:40:18 +0800
+ 2022 18:40:15 +0800
 From: t.feng <fengtao40@huawei.com>
 To: <grub-devel@gnu.org>
 CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
  <zhaowei23@huawei.com>
-Subject: [PATCH 8/9] fs/squash4: Fix memeory leak in grub_squash_iterate_dir
-Date: Sat, 19 Nov 2022 18:39:45 +0800
-Message-ID: <20221119103946.657744-9-fengtao40@huawei.com>
+Subject: [PATCH 0/9] fix memory leaks in fs module
+Date: Sat, 19 Nov 2022 18:39:37 +0800
+Message-ID: <20221119103946.657744-1-fengtao40@huawei.com>
 X-Mailer: git-send-email 2.27.0
-In-Reply-To: <20221119103946.657744-1-fengtao40@huawei.com>
-References: <20221119103946.657744-1-fengtao40@huawei.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
@@ -60,63 +58,34 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sat, 19 Nov 2022 10:40:41 -0000
 
-Fix memory leaks in grub_squash_iterate_dir.
+Hi all,
+I am doing code review in grub-core/fs module and I found some
+memory leaks.
 
-Fixes: 20dd511c8(Handle "." and ".." on squashfs.)
+*************************
 
-Signed-off-by: "t.feng" <fengtao40@huawei.com>
----
+t.feng (9):
+  fs/affs:Fix memory leaks in grub_affs_create_node
+  fs/btrfs: Fix memory leak in find_path
+  fs/minix: Fix memory leak in grub_minix_lookup_symlink
+  fs/ntfs: Fix memory leak in  grub_ntfs_read_symlink
+  fs/bfs: Fix memory leak in read_bfs_file
+  fs/hfsplus: Fix memory leak in grub_hfsplus_btree_search
+  fs/iso9660: Fix memory leak in grub_iso9660_susp_iterate
+  fs/squash4: Fix memeory leak in grub_squash_iterate_dir
+  fs/xfs: Fix memory leaks in xfs
+
+ grub-core/fs/affs.c    | 11 +++--------
+ grub-core/fs/bfs.c     |  2 ++
+ grub-core/fs/btrfs.c   |  7 ++++++-
+ grub-core/fs/hfsplus.c |  5 ++++-
+ grub-core/fs/iso9660.c | 10 ++++++++--
+ grub-core/fs/minix.c   | 11 +++++++++--
+ grub-core/fs/ntfs.c    | 26 ++++++++++++++++++++++----
  grub-core/fs/squash4.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ grub-core/fs/xfs.c     | 11 +++++++++--
+ 9 files changed, 79 insertions(+), 24 deletions(-)
 
-diff --git a/grub-core/fs/squash4.c b/grub-core/fs/squash4.c
-index 02b1f9b6d..a30e6ebe1 100644
---- a/grub-core/fs/squash4.c
-+++ b/grub-core/fs/squash4.c
-@@ -550,7 +550,10 @@ grub_squash_iterate_dir (grub_fshelp_node_t dir,
- 			  + node->stack[node->stsize - 1].ino_chunk,
- 			  node->stack[node->stsize - 1].ino_offset);
- 	if (err)
--	  return 0;
-+	  {
-+	    grub_free (node);
-+	    return 0;
-+	  }
- 
- 	if (hook ("..", GRUB_FSHELP_DIR, node, hook_data))
- 	  return 1;
-@@ -600,7 +603,10 @@ grub_squash_iterate_dir (grub_fshelp_node_t dir,
- 			    grub_le_to_cpu64 (dir->data->sb.diroffset)
- 			    + chunk, off);
- 	  if (err)
--	    return 0;
-+	    {
-+	      grub_free (buf);
-+	      return 0;
-+	    }
- 
- 	  off += grub_le_to_cpu16 (di.namelen) + 1;
- 	  buf[grub_le_to_cpu16 (di.namelen) + 1] = 0;
-@@ -612,11 +618,17 @@ grub_squash_iterate_dir (grub_fshelp_node_t dir,
- 	  if (grub_add (dir->stsize, 1, &sz) ||
- 	      grub_mul (sz, sizeof (dir->stack[0]), &sz) ||
- 	      grub_add (sz, sizeof (*node), &sz))
--	    return 0;
-+	    {
-+	      grub_free (buf);
-+	      return 0;
-+	    }
- 
- 	  node = grub_malloc (sz);
- 	  if (! node)
--	    return 0;
-+	    {
-+	      grub_free (buf);
-+	      return 0;
-+	    }
- 
- 	  grub_memcpy (node, dir, sz - sizeof(dir->stack[0]));
- 
 -- 
 2.27.0
 
