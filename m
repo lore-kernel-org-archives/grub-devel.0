@@ -1,55 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1owN7l-0002RT-3r
-	for mharc-grub-devel@gnu.org; Sat, 19 Nov 2022 07:39:10 -0500
+	id 1owNR9-0006xD-EL
+	for mharc-grub-devel@gnu.org; Sat, 19 Nov 2022 07:59:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1owN7i-0002RJ-JF
- for grub-devel@gnu.org; Sat, 19 Nov 2022 07:39:06 -0500
-Received: from mout.gmx.net ([212.227.17.22])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1owNQz-0006vO-IQ
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 07:59:03 -0500
+Received: from mout.gmx.net ([212.227.15.19])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1owN7g-00028r-Fr
- for grub-devel@gnu.org; Sat, 19 Nov 2022 07:39:06 -0500
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1owNQx-0000iM-U4
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 07:59:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1668861524; bh=PP/zZbt/KIfU0kra1Kf0any6dpxkGYwulRPUwpnubZE=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Cc;
- b=B9vAxqw25yuAygt3IXxYbMb75uw4BDbt5EQzRBqb6oGKwmsURig2d7efFPNGBSKWE
- u467wkOSBRpmNa2BBB3kci8O89gslpPVzQnEyypohY+R72z9FhgTw29iNLcxgvt/C5
- aqjewl28juBkvr4QEGa3qEimayfeOgOgFHSs0nmtjAZgIBGvEMqmiIIh+0OMJeqlAF
- tU0yN7o8d4jDNO8N0TN2SbqauByu4n3/U1Rg/WBHgeM1lpy6hSenbId4VKMsDTV3Pd
- z1r2/6LtrBBxi/1nwu2pKv7Wt7ec2BBQW2hp2XcrVpB6CyL948G7mHNKnVeFYmkkR2
- Mz9Jlh5pluG/w==
+ t=1668862706; bh=xU4b80hZmelOhqKZG0MNfPf4KEcf9Aab7QHDDW55l1w=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=tuUwuroB8u2Si5tNMbzTqRWy+MYrgQOUMMpicPF1dlpSnh7HJ2r/AzwTqOM7BZ/Xf
+ jpVGAt+TRm2iwg7gyn+b1GAGP5mdeldaVH2gp5D1INEk6SxHA4UKSIGceI7V4S9f0D
+ ElP+Gv+JG9QdIVcEfOuJOtt3Zcs4i49rXQG/FVaOY3rCrXSDdIyW9DTx+CakonbEwN
+ WTRXu+ZP5bnSE0cdoSX2jEtAG5qY0Sj30VcdOOfWVBK8NZgV6OzgXrilto8rwPx78J
+ YXB3ed5nOjxya249oTSB1GtIBg2VzbDbocziT/TSsvmKQHQiTyznFU4a3AOF4h7u6M
+ aFmrKApon8b1g==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from scdbackup.webframe.org ([84.179.236.73]) by mail.gmx.net
- (mrgmx105 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MkYbu-1pM6Qs2xmo-00m1pp; Sat, 19 Nov 2022 13:38:44 +0100
-Date: Sat, 19 Nov 2022 13:38:17 +0100
+ (mrgmx004 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1MAfUo-1olQ7u1eu0-00B5uP; Sat, 19 Nov 2022 13:58:26 +0100
+Date: Sat, 19 Nov 2022 13:57:59 +0100
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Subject: Possible memory fault in fs/iso9660
+Subject: Re: Possible memory fault in fs/iso9660 (correction)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
 Cc: fengtao40@huawei.com
-Message-Id: <3122440041805325292@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:ro+r0BrILsl2TrKh3fX5InhZD816vGK8bRoUTJD8jCrS+0VeWrQ
- phSpctAWWd5XR9JPq6dwt2kkB90eDJcWRk60zFXJ+TSfQnlArxHKZ4QwUyXAm1QEhZVWsdW
- e68q8wSFZqPOucsF4O8DZK2WJwKblRd6Gyz3QyGLLBkEeS86gsuWZezUfdGlXWMhFJV6MgL
- 2G6XZucJZ6WQ641CVQLAg==
-UI-OutboundReport: notjunk:1;M01:P0:0V502u7fcPk=;nGG26Im0nGeTKLGi9MH+yy0FsB2
- eAgaYT23e1XeMmCtRbW9LJrpFdV5rOR2v+1OYESSBdmr1XGtoQUfAwK7FC3A5GQF9b7A2Y3vO
- j3Gcx52s/jZhJ/6u+1MKbF4C+j2XSDjdNpjefhqRcUtNw+PxVTRxXrRS9kFynYj5mxuW8XwN7
- MfrzdmgBniiLra4c7PPAYWaLXADh5T/tWKQyrZyXiMlDLUji9735Sfmzp+ka2vXRHMS1q/5dH
- S7SStkHuLF/jK1mObiDadQ1btoFHM0e6FFmZXevCYWjo5DlCKsyT81lqu3/NGBhTdUdZY67j6
- PCbOVUDWFMKNwqNB4P3Nf0cmeH1lBWN0wQSmaBHr8/yWDbjQW4kpTH6ZpNG5T3vRn13qfZF36
- R1wZJbyW+YcMGrMnpt/0rjT8oud6GgoHj6baA9SHCohNgiZ7hvLjfMkZjQssLQEuTXyAqhWyp
- iUdBFcrD+EYwh/eX0SxxuG1Y2V8ghEOSJgTdD1X7f9r14tCwdRI8ZFPqPAFpfGv/f6EKG6tXz
- gq0ytXL0F+qdKquNL3Iq7FkHwF8o1iDhYjXT475nNxuExCTlBMAabh0m8CqwEog2np4FSWyGs
- zHgEsl3pIvp177Vpz4QGW6odbk2O1LIxt7hu6eEha/6aEIGMM94q+4xmN0AxtYKhKWe7bTgTq
- KxLGNLAv/AcaTfdc/rK9Dnp0LOatm/b+vAZfgFdJztBGVaB6azYFjYDxiHpdquNRY08ndQ1WP
- WzEE/EzHx3oMVsdPBfoe/rIbQeEfni7xgTq6I87v4Frn0PWdCP0dduljFXWCiIKTZNt640rS4
- yeib2AqowAlQI7PjAoHKcKaqASCl5pFLnJWqzS0njbe67YcGLlubiL3ivWz+f0+/hSIlXfpgZ
- vYjspYd9tvqX3zhH5YXr4nlXFJDOpS9209OGuf++aZkX6mrjd1HoiUMSZ6xfjwMlA0jZkJ2f3
- oq4R0meVXjT/DB9w6iBbDYZyGHk=
-Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
+References: <3122440041805325292@scdbackup.webframe.org>
+In-Reply-To: <3122440041805325292@scdbackup.webframe.org>
+Message-Id: <31282400423403277134@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:m1mkM5u7SQKopSRHSBVrLDWUYNK9m+BWkTYub0QQMq9y9HnvFuK
+ iSiPeUjIG4IPTB2kYeIOfeSl3r9rLOlRrRTMYV9+anOOb60VNLlBfOhEbFcgVKqJ8DMjRw0
+ bQXd7o+UVuzeF1ChYccfYHCM9yxcpAUSQoiTjJrpIotqU/sFtTe38DfYg/V6/8SS5tPEsYG
+ M7PxRa6Qo2RuojFYN8Mhw==
+UI-OutboundReport: notjunk:1;M01:P0:VEMis3PjWOE=;nmJ+k6EdvRRw9QGZQphnjcR65pW
+ zkrIicHwrZ92gBpSYKTEZQZGuqx9VWjlnWH7ItRMg+OAK8FezLSWUZXW10I4iJ9ZKlcVSuCPL
+ TBGZnREhNL8V3g9NPKgRbnzWwJOvnrTt7VndWisdewGDsK6Ev/SECjbFQACgPoWg4culbJv+7
+ ebfKHMQ00PdOhsIJaiIA4IXupMMECd7aEWJhNR3H4IYIDSwVk177Y165W8J+vQureaIuSXD3a
+ nl06YFKy5qiPyk+niMgsdcc1M4eVHmfIeAxlpyVUSRYQGxe3uMPMEGfk8OAry0CjTAhEdJ72i
+ YgfaJzMVWq4I4guqZWLCX7x8QnayahHBPNKXNDecNdTXWCalIuLuzRY+uu45X566Fe018C5lU
+ Kq0rYkx2pwW/ky1WxOC/+0WTgN43lY+JNY6aXclKRH7YwKoHyvlXPzFLtJWCBOqs/QJEA5ht2
+ rJkH9DKLEOYhfaFTu9foesNldRcIHVS++pZ5FieyBbf+RWpPckntl2n7JxtGUVPpfPiqOti+U
+ uPMfdXi7KngnavXClp6DwXrGaJlqMC8wdULBPFNVan+jg68+s2KgnxWapvL0CpHzVIINOSWTL
+ LOQQ7bEC76nONweFCOs6d1wDOOyYp54/RqjuvI419vExdqDbwOC662/RbJSlnEn47e53r0CDf
+ tIwMR5I68eDVg073Xk4bMceEftlEPSP+fcWfLllJOEeUIXktRn02aH2QwmPa9kxBx7jbIgkJ9
+ DqvMzxI1rVZ/Jkrlwjm3WdyCS6U2atxWudQcAz8j4xXw0deE/554UO34N8Qix5bt26gtoiRBX
+ 5TkCisG7/J07mj/yml8iFHobeISUz8LsjG6N8z4xjHRt1j23oriaYudtPy4/te5wwqYRpqmWJ
+ kcc+rFXovQvAqXuu2FrL5NRsp0LFm3eLdXW4q9V+6m6gdAE7u81PpxtDNSY+tDvaloITpS6FS
+ LIU3NVFUruUutjePnRiBSV4Gckw=
+Received-SPF: pass client-ip=212.227.15.19; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -70,72 +71,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Nov 2022 12:39:08 -0000
+X-List-Received-Date: Sat, 19 Nov 2022 12:59:04 -0000
 
 Hi,
 
-(Cc-ing t.feng in the hope that this issue can become part of the code
-review.)
+i wrote:
+> I think the loop end condition should use 4 rather than 1:
+>       (char *) entry < (char *) sua + sua_size - 4 && entry->len > 0
 
-While reviewing "[PATCH 7/9]" by t.feng, i wonder whether there is a bug
-in grub_iso9660_susp_iterate() in regard to the end of the SUSP data:
+Urm ... better "3 rather than 1":
 
-  for (entry =3D (struct grub_iso9660_susp_entry *) sua; (char *) entry < =
-(char *) sua + sua_size - 1 && entry->len > 0;
-       entry =3D (struct grub_iso9660_susp_entry *)
-	 ((char *) entry + entry->len))
-    {
+       (char *) entry < (char *) sua + sua_size - 3 && entry->len > 0
 
-I think the loop end condition should use 4 rather than 1:
-
-       (char *) entry < (char *) sua + sua_size - 4 && entry->len > 0
-
-The entry struct has at least 4 bytes:
-
-  struct grub_iso9660_susp_entry
-  {
-    grub_uint8_t sig[2];
-    grub_uint8_t len;
-    grub_uint8_t version;
-    grub_uint8_t data[0];
-  } GRUB_PACKED;
-
-Especially the expression
-  entry->len > 0
-reads beyond the end of the allocated buffer sua if
-
-  entry >=3D sua + sua_size - 3
+The memory fault by entry->len will appear if
+  entry >= sua + sua_size - 2
 
 
-It does not look as if there are guard rails installed yet:
-
-The size of the allocated space (parameter sua_size) is determined by the
-callers of grub_iso9660_susp_iterate from struct grub_iso9660_dir objects,
-which obviously represent ISO 9660 directory entry bytes as read from the
-filesystem.
-
-=2D-----------------------------------------------------------------------=
----
-
-So the producer of the ISO filesystem can create in GRUB the impression
-of trailing bytes which form no valid SUSP entry. This may even happen in
-good faith because a ISO 9660 System Use field may hold data which are not
-under control of the SUSP protocol.
-
-There is a "ST" entry specified which explcitely ends the range of SUSP.
-But the SUSP specs, both 1.10 and 1.12, mention that a System Use field
-or a Continuation area may end without ST entry with up to 3 remaining
-bytes which shall be ignored. From SUSP 1.12:
-
-  If the remaining allocated space following the last recorded System Use
-  Entry in a System Use field or Continuation Area is less than four bytes
-  long, it cannot contain a System Use Entry and shall be ignored.
-  Otherwise an "ST" System Use Entry (see section 5.4) shall be the last
-  System Use Entry recorded in a System Use field or Continuation Area.
-
-Neither mkisofs/genisominage nor libisofs write any ST entries. At least
-for libisofs i can state that there is no trailing non-SUSP data announced
-by the size of the directory entry or the Continuation Area.
+(Only good i did not submit a patch attempt.
+Why is that "- 1" present anyways ? Shall it ensure the presence of
+entry->type ?)
 
 
 Have a nice day :)
