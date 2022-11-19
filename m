@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1owLH9-0002Tc-Cf
+	id 1owLH9-0002Tr-Hd
 	for mharc-grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1owLH3-0002Rc-UD
- for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:37 -0500
-Received: from szxga02-in.huawei.com ([45.249.212.188])
+ id 1owLH4-0002Rz-R2
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:39 -0500
+Received: from szxga08-in.huawei.com ([45.249.212.255])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1owLH0-0008GS-1f
- for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:36 -0500
-Received: from dggemv704-chm.china.huawei.com (unknown [172.30.72.56])
- by szxga02-in.huawei.com (SkyGuard) with ESMTP id 4NDqsW3qn4zHvnQ;
- Sat, 19 Nov 2022 18:39:43 +0800 (CST)
+ id 1owLH0-0008Hy-1g
+ for grub-devel@gnu.org; Sat, 19 Nov 2022 05:40:38 -0500
+Received: from dggemv703-chm.china.huawei.com (unknown [172.30.72.55])
+ by szxga08-in.huawei.com (SkyGuard) with ESMTP id 4NDqsj5qlnz15MbP;
+ Sat, 19 Nov 2022 18:39:53 +0800 (CST)
 Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
- dggemv704-chm.china.huawei.com (10.3.19.47) with Microsoft SMTP Server
+ dggemv703-chm.china.huawei.com (10.3.19.46) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.31; Sat, 19 Nov 2022 18:40:16 +0800
+ 15.1.2375.31; Sat, 19 Nov 2022 18:40:19 +0800
 Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
  (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Sat, 19 Nov
- 2022 18:40:16 +0800
+ 2022 18:40:18 +0800
 From: t.feng <fengtao40@huawei.com>
 To: <grub-devel@gnu.org>
 CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
  <zhaowei23@huawei.com>
-Subject: [PATCH 1/9] fs/affs:Fix memory leaks in grub_affs_create_node
-Date: Sat, 19 Nov 2022 18:39:38 +0800
-Message-ID: <20221119103946.657744-2-fengtao40@huawei.com>
+Subject: [PATCH 9/9] fs/xfs: Fix memory leaks in xfs
+Date: Sat, 19 Nov 2022 18:39:46 +0800
+Message-ID: <20221119103946.657744-10-fengtao40@huawei.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20221119103946.657744-1-fengtao40@huawei.com>
 References: <20221119103946.657744-1-fengtao40@huawei.com>
@@ -39,8 +39,8 @@ X-Originating-IP: [10.44.134.232]
 X-ClientProxiedBy: dggems703-chm.china.huawei.com (10.3.19.180) To
  kwepemm600019.china.huawei.com (7.193.23.64)
 X-CFilter-Loop: Reflected
-Received-SPF: pass client-ip=45.249.212.188; envelope-from=fengtao40@huawei.com;
- helo=szxga02-in.huawei.com
+Received-SPF: pass client-ip=45.249.212.255; envelope-from=fengtao40@huawei.com;
+ helo=szxga08-in.huawei.com
 X-Spam_score_int: -41
 X-Spam_score: -4.2
 X-Spam_bar: ----
@@ -58,71 +58,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Nov 2022 10:40:38 -0000
+X-List-Received-Date: Sat, 19 Nov 2022 10:40:40 -0000
 
-hashtable is unfreed in case GRUB_AFFS_FILETYPE_HARDLINK if
-grub_disk_read failed. Because, if grub_affs_create_node
-return not zero, the hashtable should be freed.
-By the way hashtable is unused in grub_affs_create_node, so we can
-remove the parameter and take care of it in grub_affs_iterate_dir.
-(which one allocate the memory and it should be responsible for releasing)
-
-This is why commit ebf32bc4e9(fs/affs: Fix resource leaks), missing
-this memory leak.
-
-Fixs: ebf32bc4e9(fs/affs: Fix resource leaks)
+Fix memory leaks in xfs.
 
 Signed-off-by: "t.feng" <fengtao40@huawei.com>
 ---
- grub-core/fs/affs.c | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ grub-core/fs/xfs.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/fs/affs.c b/grub-core/fs/affs.c
-index 631d3d58a..ed606b3f1 100644
---- a/grub-core/fs/affs.c
-+++ b/grub-core/fs/affs.c
-@@ -321,7 +321,6 @@ static int
- grub_affs_create_node (grub_fshelp_node_t dir,
- 		       grub_fshelp_iterate_dir_hook_t hook, void *hook_data,
- 		       struct grub_fshelp_node **node,
--		       grub_uint32_t **hashtable,
- 		       grub_uint32_t block, const struct grub_affs_file *fil)
- {
-   struct grub_affs_data *data = dir->data;
-@@ -332,10 +331,7 @@ grub_affs_create_node (grub_fshelp_node_t dir,
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index d6de7f1a2..b67407690 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -585,7 +585,10 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+           if (grub_disk_read (node->data->disk,
+                               GRUB_XFS_FSB_TO_BLOCK (node->data, get_fsb (keys, i - 1 + recoffset)) << (node->data->sblock.log2_bsize - GRUB_DISK_SECTOR_BITS),
+                               0, node->data->bsize, leaf))
+-            return 0;
++            {
++              grub_free (leaf);
++              return 0;
++            }
  
-   *node = grub_zalloc (sizeof (**node));
-   if (!*node)
--    {
--      grub_free (*hashtable);
--      return 1;
--    }
-+    return 1;
- 
-   (*node)->data = data;
-   (*node)->block = block;
-@@ -395,7 +391,6 @@ grub_affs_create_node (grub_fshelp_node_t dir,
- 
-   if (hook ((char *) name_u8, type, *node, hook_data))
+ 	  if ((!node->data->hascrc &&
+ 	       grub_strncmp ((char *) leaf->magic, "BMAP", 4)) ||
+@@ -751,6 +754,7 @@ static int iterate_dir_call_hook (grub_uint64_t ino, const char *filename,
+   if (err)
      {
--      grub_free (*hashtable);
-       *node = 0;
-       return 1;
+       grub_print_error ();
++      grub_free (fdiro);
+       return 0;
      }
-@@ -460,11 +455,11 @@ grub_affs_iterate_dir (grub_fshelp_node_t dir,
- 	  if (grub_errno)
- 	    goto fail;
  
--	  if (grub_affs_create_node (dir, hook, hook_data, &node, &hashtable,
--				     next, &file))
-+	  if (grub_affs_create_node (dir, hook, hook_data, &node, next, &file))
- 	    {
- 	      /* Node has been replaced in function. */
- 	      grub_free (orig_node);
-+	      grub_free (hashtable);
- 	      return 1;
- 	    }
+@@ -861,7 +865,10 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 					  blk << dirblk_log2,
+ 					  dirblk_size, dirblock, 0);
+ 	    if (numread != dirblk_size)
+-	      return 0;
++	      {
++	        grub_free (dirblock);
++	        return 0;
++	      }
  
+ 	    entries = (grub_be_to_cpu32 (tail->leaf_count)
+ 		       - grub_be_to_cpu32 (tail->leaf_stale));
 -- 
 2.27.0
 
