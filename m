@@ -1,67 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oxln1-0004Wn-OQ
-	for mharc-grub-devel@gnu.org; Wed, 23 Nov 2022 04:11:31 -0500
+	id 1oxr0H-0004WY-CC
+	for mharc-grub-devel@gnu.org; Wed, 23 Nov 2022 09:45:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1oxlmy-0004WB-1g
- for grub-devel@gnu.org; Wed, 23 Nov 2022 04:11:29 -0500
-Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1oxlmv-00053f-6X
- for grub-devel@gnu.org; Wed, 23 Nov 2022 04:11:27 -0500
-Received: from loongson.cn (unknown [192.168.200.1])
- by gateway (Coremail) with SMTP id _____8BxVPCy431jezMAAA--.615S3;
- Wed, 23 Nov 2022 17:11:14 +0800 (CST)
-Received: from [10.40.24.8] (unknown [192.168.200.1])
- by localhost.localdomain (Coremail) with SMTP id
- AQAAf8Cx3VSv431j2aQYAA--.228S2; 
- Wed, 23 Nov 2022 17:11:11 +0800 (CST)
-Message-ID: <bdc5a92d67cc3d3b8f29c00f6fcc85973996ad52.camel@loongson.cn>
-Subject: Re: [v6 PATCH 2/3] RISC-V: Update image header
-From: Xiaotian Wu <wuxiaotian@loongson.cn>
-To: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>
-Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, Ard Biesheuvel
- <ardb@kernel.org>, Fu Wei <tekkamanninja@gmail.com>, Leif Lindholm
- <quic_llindhol@quicinc.com>, Nikita Ermakov <arei@altlinux.org>, Atish
- Patra <atishp@atishpatra.org>, Julian Andres Klode
- <julian.klode@canonical.com>,  Ilias Apalodimas
- <ilias.apalodimas@linaro.org>
-Date: Wed, 23 Nov 2022 17:11:11 +0800
-In-Reply-To: <CAHBxVyHP67U0MyyvLgb+EbxtPmUu5XNqygD4+1LoVVMLuS00-w@mail.gmail.com>
-References: <20221104232607.1938285-1-atishp@rivosinc.com>
- <20221104232607.1938285-3-atishp@rivosinc.com>
- <20221108155621.m4c3ir5x3wvxfktc@tomti.i.net-space.pl>
- <CAHBxVyHP67U0MyyvLgb+EbxtPmUu5XNqygD4+1LoVVMLuS00-w@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.46.1 
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1oxqzr-0004Hr-Qr
+ for grub-devel@gnu.org; Wed, 23 Nov 2022 09:45:07 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1oxqzp-0002xa-W9
+ for grub-devel@gnu.org; Wed, 23 Nov 2022 09:45:07 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58304 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2151632AbiKWOo7 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 23 Nov 2022 15:44:59 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 23 Nov 2022 15:44:54 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Gary Lin <glin@suse.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] loader: Ensure the newc pathname is NULL-terminated
+Message-ID: <20221123144454.ycs4imug346evrh7@tomti.i.net-space.pl>
+References: <20221123064021.7318-1-glin@suse.com>
 MIME-Version: 1.0
-X-CM-TRANSID: AQAAf8Cx3VSv431j2aQYAA--.228S2
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQATCGN8u+YWwgAAsM
-X-Coremail-Antispam: 1Uk129KBjvJXoWxtFWftr18Aw47Zr4rZrW7CFg_yoWxArW8pa
- 1kJFya9rWrJr1fJw18Jr17ZrWjq3yUX3WUW345WFyvyFW0qrnIgFy8Xrn09F1UW3y8KF45
- Zr43Gr4fuF1DXF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
- qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
- bF8Fc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4
- AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF
- 7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7
- CjxVAFwI0_Gr1j6F4UJwAaw2AFwI0_Jrv_JF1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAq
- jxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6c
- x26rWlOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxAIw28IcxkI7VAKI48JMxAI
- w28IcVCjz48v1sIEY20_WwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXV
- WUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
- 1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
- IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
- x4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnU
- UI43ZEXa7xRihFxUUUUUU==
-Received-SPF: pass client-ip=114.242.206.163;
- envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20221123064021.7318-1-glin@suse.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -75,211 +48,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Nov 2022 09:11:29 -0000
+X-List-Received-Date: Wed, 23 Nov 2022 14:45:08 -0000
 
-Is there a new patch?
+On Wed, Nov 23, 2022 at 02:40:21PM +0800, Gary Lin via Grub-devel wrote:
+> Per "man 5 cpio", the namesize in the cpio header includes the trailing
+> NULL byte of the pathname and the pathname is followed by NULL bytes, but
 
-=E5=9C=A8 2022-11-08=E6=98=9F=E6=9C=9F=E4=BA=8C=E7=9A=84 23:59 -0800=EF=BC=
-=8CAtish Kumar Patra=E5=86=99=E9=81=93=EF=BC=9A
->=20
->=20
-> On Tue, Nov 8, 2022 at 7:56 AM Daniel Kiper <dkiper@net-space.pl>
-> wrote:
-> > On Fri, Nov 04, 2022 at 04:26:06PM -0700, Atish Patra wrote:
-> > > Update the RISC-V Linux kernel image headers as per the current
-> > > header.
-> > >=20
-> > > Reference:
-> > > <Linux kernel source>/Documentation/riscv/boot-image-header.rst
-> > >=20
-> > > 474efecb65dc: ("riscv: modify the Image header to improve
-> > > compatibility with the ARM64 header")
-> >=20
-> > The latest commit which updates Documentation/riscv/boot-image-
-> > header.rst is
-> > 1d5c17e47028 (RISC-V: Typo fixes in image header and
-> > documentation).
-> >=20
-> >=20
->=20
->=20
-> Yes. I was pointing out the commit the image header was actually
-> modified.
-> I will modify the commit text to reflect the latest commit for the
-> documentation as you suggested.
-> =C2=A0
-> > > Acked-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-> > > Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> >=20
-> > The order of these lines should be reversed...
-> >=20
-> >=20
->=20
->=20
-> Sure. Will do.
-> =C2=A0
-> > > ---
-> > > =C2=A0 include/grub/riscv32/linux.h | 19 ++++++++++---------
-> > > =C2=A0 include/grub/riscv64/linux.h | 19 +++++++++++--------
-> > > =C2=A0 2 files changed, 21 insertions(+), 17 deletions(-)
-> > >=20
-> > > diff --git a/include/grub/riscv32/linux.h
-> > > b/include/grub/riscv32/linux.h
-> > > index 512b777c8a41..a884d4f4760c 100644
-> > > --- a/include/grub/riscv32/linux.h
-> > > +++ b/include/grub/riscv32/linux.h
-> > > @@ -19,21 +19,22 @@
-> > > =C2=A0 #ifndef GRUB_RISCV32_LINUX_HEADER
-> > > =C2=A0 #define GRUB_RISCV32_LINUX_HEADER 1
-> > >=20
-> > > -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-> > > -
-> > > -/* From linux/Documentation/riscv/booting.txt */
-> > > +/* From linux/Documentation/riscv/boot-image-header.rst */
-> > > =C2=A0 struct linux_riscv_kernel_header
-> > > =C2=A0 {
-> > > =C2=A0 =C2=A0 grub_uint32_t code0;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0/* Executable code */
-> > > =C2=A0 =C2=A0 grub_uint32_t code1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0/* Executable code */
-> > > -=C2=A0 grub_uint64_t text_offset; /* Image load offset */
-> > > -=C2=A0 grub_uint64_t res0;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > -=C2=A0 grub_uint64_t res1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > +=C2=A0 grub_uint64_t text_offset; /* Image load offset, little endia=
-n
-> > > */
-> > > +=C2=A0 grub_uint64_t image_size;=C2=A0 /* Effective Image size, litt=
-le
-> > > endian */
-> > > +=C2=A0 grub_uint64_t flags;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0/* kernel flags, little
-> > > endian */
-> > > +=C2=A0 grub_uint32_t version;=C2=A0 =C2=A0 =C2=A0/* Version of this =
-header */
-> > > +=C2=A0 grub_uint32_t res1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > =C2=A0 =C2=A0 grub_uint64_t res2;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 /* reserved */
-> > > -=C2=A0 grub_uint64_t res3;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > -=C2=A0 grub_uint64_t res4;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > -=C2=A0 grub_uint32_t magic;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0/* Magic number, little
-> > > endian, "RSCV" */
-> > > +=C2=A0 grub_uint64_t magic;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0/* magic (RISC-V specifc,
-> > > deprecated)*/
-> > > +=C2=A0 grub_uint32_t magic2;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 /* Magic number 2 (to match
-> > > the ARM64 'magic' field pos) */
-> > > =C2=A0 =C2=A0 grub_uint32_t hdr_offset;=C2=A0 /* Offset of PE/COFF he=
-ader */
-> >=20
-> > I can agree that hdr_offset makes more sense but
-> > Documentation/riscv/boot-image-header.rst names this member as
-> > res3.
-> > So, I would rename hdr_offset to res3 too. Or fix
-> > Documentation/riscv/boot-image-header.rst in the kernel. Or, least
-> > preferred, explain in the commit message why you do not rename this
-> > member and add to the comment that this member is named res3 in the
-> > documentation.
-> >=20
-> > > +
-> > > +=C2=A0 struct grub_pe_image_header pe_image_header;
-> >=20
-> > This struct should not be part of linux_riscv_kernel_header struct.
-> > Please take a look at the commit 6d7bb89ef (efi: Move MS-DOS stub
-> > out of
-> > generic PE header definition). And right now I can see this comes
-> > from
-> > ARM headers. I am not sure why we did not spotted and fixed this
-> > issue
-> > when we worked on LoadFile2 series. Atish, could you fix this too?
-> > Of
-> > course in separate patch before this one. And if you could align
-> > ARM
-> > headers structs with current Linux documentation that would be
-> > perfect...
-> >=20
->=20
-> =C2=A0
-> > Same comments apply below...
-> >=20
-> > > =C2=A0 };
-> > >=20
-> > > =C2=A0 #define linux_arch_kernel_header linux_riscv_kernel_header
-> > > diff --git a/include/grub/riscv64/linux.h
-> > > b/include/grub/riscv64/linux.h
-> > > index 3630c30fbf1a..a69046de34ef 100644
-> > > --- a/include/grub/riscv64/linux.h
-> > > +++ b/include/grub/riscv64/linux.h
-> > > @@ -19,23 +19,26 @@
-> > > =C2=A0 #ifndef GRUB_RISCV64_LINUX_HEADER
-> > > =C2=A0 #define GRUB_RISCV64_LINUX_HEADER 1
-> > >=20
-> > > -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-> > > +#include <grub/efi/pe32.h>
-> > >=20
-> > > =C2=A0 #define GRUB_EFI_PE_MAGIC=C2=A0 =C2=A0 0x5A4D
-> > >=20
-> > > -/* From linux/Documentation/riscv/booting.txt */
-> > > +/* From linux/Documentation/riscv/boot-image-header.rst */
-> > > =C2=A0 struct linux_riscv_kernel_header
-> > > =C2=A0 {
-> > > =C2=A0 =C2=A0 grub_uint32_t code0;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0/* Executable code */
-> > > =C2=A0 =C2=A0 grub_uint32_t code1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0/* Executable code */
-> > > -=C2=A0 grub_uint64_t text_offset; /* Image load offset */
-> > > -=C2=A0 grub_uint64_t res0;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > -=C2=A0 grub_uint64_t res1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > +=C2=A0 grub_uint64_t text_offset; /* Image load offset, little endia=
-n
-> > > */
-> > > +=C2=A0 grub_uint64_t image_size;=C2=A0 /* Effective Image size, litt=
-le
-> > > endian */
-> > > +=C2=A0 grub_uint64_t flags;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0/* kernel flags, little
-> > > endian */
-> > > +=C2=A0 grub_uint32_t version;=C2=A0 =C2=A0 =C2=A0/* Version of this =
-header */
-> > > +=C2=A0 grub_uint32_t res1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > =C2=A0 =C2=A0 grub_uint64_t res2;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 /* reserved */
-> > > -=C2=A0 grub_uint64_t res3;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > -=C2=A0 grub_uint64_t res4;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 /* reserved */
-> > > -=C2=A0 grub_uint32_t magic;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0/* Magic number, little
-> > > endian, "RSCV" */
-> > > +=C2=A0 grub_uint64_t magic;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0/* magic (RISC-V specifc,
-> > > deprecated)*/
-> > > +=C2=A0 grub_uint32_t magic2;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 /* Magic number 2 (to match
-> > > the ARM64 'magic' field pos) */
-> > > =C2=A0 =C2=A0 grub_uint32_t hdr_offset;=C2=A0 /* Offset of PE/COFF he=
-ader */
-> > > +
-> > > +=C2=A0 struct grub_pe_image_header pe_image_header;
-> > > =C2=A0 };
-> >=20
-> > Daniel
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+s/NULL/NUL/ and below please...
 
---=20
-Best Regards
-Xiaotian Wu
+> the current implementation excludes the trailing NULL byte when making
+> the newc header plus the pathname. Although make_header() would pad the
+> pathname string, the padding won't happen when strlen(name) +
+> sizeof(struct newc_head) is a multiple of 4, and the non-NULL-terminated
+> pathname may lead to unexpected results.
+>
+> For example, when loading linux with the following command:
+>
+>     linux /boot/vmlinuz
+>     initrd newc:test12:/boot/test12 /boot/initrd
+>
+> Since strlen("test12") + sizeof(struct newc_head) is 116 = 29 * 4, there
+> is no padding for the pathname, and the following error may show during
+> linux boot:
+>
+>     Initramfs unpacking failed: ZSTD-compressed data is trunc
+>
+> To avoid the potential problems, this commit includes the NULL byte when
+> calling make_header() and adjusts the initrd size accordingly.
+>
+> Signed-off-by: Gary Lin <glin@suse.com>
+> ---
+>  grub-core/loader/linux.c | 16 +++++++++-------
+>  1 file changed, 9 insertions(+), 7 deletions(-)
+>
+> diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+> index 830360172..2b26d293f 100644
+> --- a/grub-core/loader/linux.c
+> +++ b/grub-core/loader/linux.c
+> @@ -127,12 +127,14 @@ insert_dir (const char *name, struct dir **root,
+>  	  n->name = grub_strndup (cb, ce - cb);
+>  	  if (ptr)
+>  	    {
+> +              char *tmp_name = grub_strndup (name, ce - name);
 
+Why is this needed? And if it is needed you have to check for NULL here.
+I do not mention that formatting is broken too. You use spaces instead
+of tabs here and below.
+
+>  	      grub_dprintf ("linux", "Creating directory %s, %s\n", name, ce);
+> -	      ptr = make_header (ptr, name, ce - name,
+> +	      ptr = make_header (ptr, tmp_name, ce - name + 1,
+>  				 040777, 0);
+> +              grub_free (tmp_name);
+>  	    }
+>  	  if (grub_add (*size,
+> -		        ALIGN_UP ((ce - (char *) name)
+> +		        ALIGN_UP ((ce - (char *) name + 1)
+>  				  + sizeof (struct newc_head), 4),
+>  			size))
+>  	    {
+> @@ -191,7 +193,7 @@ grub_initrd_init (int argc, char *argv[],
+>  		  grub_initrd_close (initrd_ctx);
+>  		  return grub_errno;
+>  		}
+> -	      name_len = grub_strlen (initrd_ctx->components[i].newc_name);
+> +	      name_len = grub_strlen (initrd_ctx->components[i].newc_name) + 1;
+>  	      if (grub_add (initrd_ctx->size,
+>  			    ALIGN_UP (sizeof (struct newc_head) + name_len, 4),
+>  			    &initrd_ctx->size) ||
+> @@ -205,7 +207,7 @@ grub_initrd_init (int argc, char *argv[],
+>  	{
+>  	  if (grub_add (initrd_ctx->size,
+>  			ALIGN_UP (sizeof (struct newc_head)
+> -				  + sizeof ("TRAILER!!!") - 1, 4),
+> +				  + sizeof ("TRAILER!!!"), 4),
+
+This change looks strange and begs for explanation in the patch.
+
+>  			&initrd_ctx->size))
+>  	    goto overflow;
+>  	  free_dir (root);
+> @@ -233,7 +235,7 @@ grub_initrd_init (int argc, char *argv[],
+>        initrd_ctx->size = ALIGN_UP (initrd_ctx->size, 4);
+>        if (grub_add (initrd_ctx->size,
+>  		    ALIGN_UP (sizeof (struct newc_head)
+> -			      + sizeof ("TRAILER!!!") - 1, 4),
+> +			      + sizeof ("TRAILER!!!"), 4),
+
+Ditto and bellow...
+
+>  		    &initrd_ctx->size))
+>  	goto overflow;
+>        free_dir (root);
+> @@ -304,7 +306,7 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
+>  	}
+>        else if (newc)
+>  	{
+> -	  ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!") - 1,
+> +	  ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!"),
+>  			     0, 0);
+>  	  free_dir (root);
+>  	  root = 0;
+> @@ -327,7 +329,7 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
+>      {
+>        grub_memset (ptr, 0, ALIGN_UP_OVERHEAD (cursize, 4));
+>        ptr += ALIGN_UP_OVERHEAD (cursize, 4);
+> -      ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!") - 1, 0, 0);
+> +      ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!"), 0, 0);
+
+Daniel
 
