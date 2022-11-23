@@ -1,85 +1,111 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oxMpc-0005IF-Rp
-	for mharc-grub-devel@gnu.org; Tue, 22 Nov 2022 01:32:32 -0500
+	id 1oxjW8-0004uD-P4
+	for mharc-grub-devel@gnu.org; Wed, 23 Nov 2022 01:45:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1oxMpa-0005G4-MG
- for grub-devel@gnu.org; Tue, 22 Nov 2022 01:32:31 -0500
-Received: from out4-smtp.messagingengine.com ([66.111.4.28])
+ (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1oxjW7-0004u4-7A
+ for grub-devel@gnu.org; Wed, 23 Nov 2022 01:45:55 -0500
+Received: from mail-am0eur02on2062d.outbound.protection.outlook.com
+ ([2a01:111:f400:fe13::62d]
+ helo=EUR02-AM0-obe.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1oxMpY-0006zF-Mz
- for grub-devel@gnu.org; Tue, 22 Nov 2022 01:32:30 -0500
-Received: from compute5.internal (compute5.nyi.internal [10.202.2.45])
- by mailout.nyi.internal (Postfix) with ESMTP id D8A605C05A5;
- Tue, 22 Nov 2022 01:32:25 -0500 (EST)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute5.internal (MEProxy); Tue, 22 Nov 2022 01:32:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
- :content-type:date:date:from:from:in-reply-to:in-reply-to
- :message-id:mime-version:references:reply-to:sender:subject
- :subject:to:to; s=fm1; t=1669098745; x=1669185145; bh=eSCDLnCWYF
- wzUMk+1T6jES3SjNuPmGriQvX0z/gV5JE=; b=JBZNH9k+i8+MvWbywZvrUgprym
- m948RJDz5gxlT+GTrEloP2izvtI8yAYVDMuVTK+gpka3wr3tTNdKcEylZLBlZ7N9
- TqpFz9IQQMk7tum2F4P8HYGtRGzX4UpWQTdR7A1/I8wrfWk67+Msu7bOb+a2VtO1
- owkebZ/P2vYXGf6bc1BuKBiHnhWkqctH3+/mD166Uv3b6/pjyBRyAZjSvVNF7RRF
- DFan/TTIuApiIDY1cor0+NNLT4TB7CvaUvbJSQUSRst4RFJQNwG3ofkplEnFblp3
- hw5bZ9qA9O0tcUoCa8hQSd08oKAuZxcYIufPXP6WIRWaj4IBV/gJirI2IiMw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
- :feedback-id:from:from:in-reply-to:in-reply-to:message-id
- :mime-version:references:reply-to:sender:subject:subject:to:to
- :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; t=1669098745; x=1669185145; bh=eSCDLnCWYFwzUMk+1T6jES3SjNuP
- mGriQvX0z/gV5JE=; b=kQ7gQibMTU3MaYg6lH9PNG5JloU601RjjyMo8/VRb8J/
- DLfVykAswc7tGvoy9QVtbw+3HDVZ30e/WH5OB/Lo5+oXhI0M8CZTgIZNuzKrc6qw
- kj6z4BAydM2DE5iKI/fXA9wN5cRtxwapoDWwbCpbTkuENfbOsrVq7rslOM/PFHg2
- NzJkD3n9oe2zjAZCFVbJuwkYWacflcfftORvR/JA1J4cheHJOQN+RzGGqnQcjUMC
- F+51nqLVK03Gau3pUXxEmLLm9uiHKOHa35SxCktTfy+YrwnaubmaaQS5t1sSlKtt
- /8Vg0a5ZAm06/mdiDbNBCcOtv4gmqOPo0xZXCc0YLw==
-X-ME-Sender: <xms:-Wx8YxN_NMm2Z0V5YkvAEiKSwpCE9TRtt9esrZWf1MyfxLh90M0OAg>
- <xme:-Wx8Yz9J_7wqJVspa_zQyXcYRJY4IBGLLWWMRCEYyonyK-moTlYNEo7GKjX4KjZzK
- g5i_rYI_zUbOvv2hQ>
-X-ME-Received: <xmr:-Wx8YwQi9fNr9cxwfXqi1w8BIofBAzZPNVGlqfHkTvvx_vh1GNDTGe7SUkLkDI1nZeh28pjYg_FcmKyApNd9bqBu8JvHz3rMNlueOzwIJG0_VwU>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvgedrheejgdelkecutefuodetggdotefrodftvf
- curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
- uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvvefukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
- tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
- hnpeeukedtvedtffevleejtefgheehieegkeeluddvfeefgeehgfeltddtheejleffteen
- ucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshesph
- hkshdrihhm
-X-ME-Proxy: <xmx:-Wx8Y9t_gjSgQ96IAZVU4nlcdMLqx9Vuc-rIYeqkC1TzOubL-eXQXQ>
- <xmx:-Wx8Y5f2lp6FFyTu4LImtzsFCdgSjaZxA3oGCAN9g5nLXdpBdtrBuA>
- <xmx:-Wx8Y51E7e0Ko4rfMc7VGA7jvcsQS46tLinp5tpAVSLnkKGKFCLCVA>
- <xmx:-Wx8Y5n7mkF9LMtKXEy-nIOrt7xwGEUXO_wROhbmNRSzShj8b9Zt4A>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Nov 2022 01:32:24 -0500 (EST)
-Received: by pks.im (OpenSMTPD) with ESMTPSA id c8c3b2f6
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Tue, 22 Nov 2022 06:32:16 +0000 (UTC)
-Date: Tue, 22 Nov 2022 07:32:19 +0100
-From: Patrick Steinhardt <ps@pks.im>
+ (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1oxjW3-0002AL-J8
+ for grub-devel@gnu.org; Wed, 23 Nov 2022 01:45:54 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=ky3adlnnlPDTdjerGGkFA8SDw+L6YVDNuYdV06cIIvVMrmgwUG1h/Jq5J2K6dzhYvUv0+zLlkL65GqgJ86WsesuLnAKR7zBOnAphZ+WL9hm1b1cQdBkR9oXzZBpdEHT9bzrRzZaUPIuJr5yzj5OQ/an/esp7MmZP7q38GAh91ktzaxO9UnomatCVrgpgOapYkmHfwlOYGCcIZdb+jrG4M9Gw/pVmeKd8VRF2BfB2h1933D4R5euAhI+IkChTI1WR01un1n9T1vaAkxl2dOwJQpOqkPxMfuFeDlmhIGTGMhfktpcIpXDMICfrwNwykq2STlFZKenWyZaXs0BLOx83Ew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RlypYxq3/9bCLbZLTrDMFDIlx7icK+PEYHOFOWpvWJA=;
+ b=blHiGleTasPr2XnW+JcAjetUvHwIbMZpjfMnhmlcV+2+tOD7g5XLUsRfpb63jbCFekpaVXm4kEJfkL+C6UbcBc5DIubMzaLXVaxIaVTZt+0vN+n/yhuYoUfASgc10TnGkk7sdHyavFeC9bjlYwKcOAz+tYHEZISMv7wLH3S2L7lhYzI+H9si5TLuQifQLw1lItXPRv5c9ihJ2QfwWYgo9+KS1KO2uMvxXVJP/qkwK23NRtToZJZ8IYxzqRpSioQyQnn6/1NTSCP3BtLYt/pNOPMtHgZNBE2qzDa9m9A8gpZkmEQE52VpA9Nz8vGYdgNJvLPV1CkjsbPzwZFpjApdaQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RlypYxq3/9bCLbZLTrDMFDIlx7icK+PEYHOFOWpvWJA=;
+ b=3nCx/tZNBX/YC627WYiH5st4zlOKbup47T+l1EeLmk3Ndj9fgN5OmVL8sM/St9wBRntpI8j5Qd5/kno9njolmz6VZkM7YhYT4vhCtkk4nz54H1R9nR1/UirJGdRsaegWEFQOuoL4sCCGfdoYD27zBgOQZNNx35oiWzvfteHRN53+SSZYD5QjbvnqYIoXNi8WxDu3TZEsARHFRVk7AxcWUGqd3kdQInRe5sGmrfpKZ5jMgZg54VLHvmr8uxIq7C9TDxwJngeQWmskMVq4tb8uc1XJ7PMCp8homeVY3JcVCLfd/TgEi5PicGXF/rlGHYalx+iUcaErs6iATv8zYpOCrA==
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=suse.com;
+Received: from DBBPR04MB6140.eurprd04.prod.outlook.com (2603:10a6:10:c7::18)
+ by AM8PR04MB7810.eurprd04.prod.outlook.com (2603:10a6:20b:237::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5834.11; Wed, 23 Nov
+ 2022 06:40:29 +0000
+Received: from DBBPR04MB6140.eurprd04.prod.outlook.com
+ ([fe80::c3d7:a3aa:ceaa:6acf]) by DBBPR04MB6140.eurprd04.prod.outlook.com
+ ([fe80::c3d7:a3aa:ceaa:6acf%4]) with mapi id 15.20.5834.015; Wed, 23 Nov 2022
+ 06:40:29 +0000
+From: Gary Lin <glin@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Michael Chang <mchang@suse.com>
-Subject: Re: GRUB 2.12 release - update
-Message-ID: <Y3xs82f11kZSSi5I@ncase>
-References: <20221026145209.l47qg4rjldxadp74@tomti.i.net-space.pl>
- <20221122024645.GA8027@mazu>
+Subject: [PATCH] loader: Ensure the newc pathname is NULL-terminated
+Date: Wed, 23 Nov 2022 14:40:21 +0800
+Message-Id: <20221123064021.7318-1-glin@suse.com>
+X-Mailer: git-send-email 2.35.3
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TYAPR01CA0240.jpnprd01.prod.outlook.com
+ (2603:1096:404:11e::36) To DBBPR04MB6140.eurprd04.prod.outlook.com
+ (2603:10a6:10:c7::18)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="Igx7raXjDMUg3J5G"
-Content-Disposition: inline
-In-Reply-To: <20221122024645.GA8027@mazu>
-Received-SPF: pass client-ip=66.111.4.28; envelope-from=ps@pks.im;
- helo=out4-smtp.messagingengine.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DBBPR04MB6140:EE_|AM8PR04MB7810:EE_
+X-MS-Office365-Filtering-Correlation-Id: 53a82bf5-4bc3-496c-5f5d-08dacd1d9c6f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: VFdHAoqN6A+WwJct+9COGKFDCC5w7W6QyWcfj2MUiluYb3TcOPVRHMuuvfxfvOAssACxJ7GF/tByW5h/UmpnR7qvk7RUFvaSHAeN46RzJMLV7ju5FPbPD+yGCBDa0481aKSjrEE3+t+a6CA60/t28Bw9T47MMgX4ynDCUFrlWDIWi2WC8lExVgdkunHbr+zbzUK8L8wLj76gwWJKTVo39SWh6qKXAfQmjKybw/qgSyw+sw4n+KrY5vUcXWDN2vVoOw+rBHZUXzu7JE8w0tfgA/pApfGPxOIpuo/dRMDDKvqeS6Cind2QHn2PM3V0QQvpBxB38XTb9NnoGZEmkHUePNH/pF+XgcvrPajzTkZNV035/7VsbRzar3FLn9LsKKkhmfk+PKsKEn0a7iJH0aH201Ioyo487R8C2TXsayL2CfQ7yqK4GcqDzU87oA6+10QcnKTXGyW/IKNf/r1OaBP8T7NT5AVRvY7DZce829NIwt85wzxmF4bngz1PTWW1sLRt5Z/ced2/4r+7w/n7JZERsh1Qv1jKWWEVJnWnDcfYoUkUzNBWDmRA2VyCYgDme0IvElpIUT4ui6fo3hQw0HL+X99epZ0awJv3eJABP5XlNS2C0YDGHIlPRtRLJbOUuCJ4
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DBBPR04MB6140.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230022)(136003)(366004)(376002)(346002)(39860400002)(396003)(451199015)(36756003)(86362001)(26005)(38100700002)(2616005)(186003)(2906002)(6512007)(1076003)(83380400001)(6916009)(8936002)(5660300002)(478600001)(6506007)(6666004)(66556008)(41300700001)(66476007)(8676002)(6486002)(316002)(66946007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ZziPk9CpJmzaol1OWt5oG6UUzIysfqtG1gB12AY1haGuMkTR0a+FP1qhn3Du?=
+ =?us-ascii?Q?u9gnhb3OYwbSwmfyh3p8H+YHrGW/mrx5QaF8Iy+tg1tuFxnBoCUK+5FeWTNX?=
+ =?us-ascii?Q?HDTkTF2lhVMK7WmTtFvKJ9T3ao5NLXyQmFXySRifoVZfx+XGdtQG/FY0qHYd?=
+ =?us-ascii?Q?0HvIlIHW+VjQJWwzLfzL28df/uQsURcJLqScxf0mzSQT2NQhPdRHeeHTJfLx?=
+ =?us-ascii?Q?qKNOta+iBK43sW2qvsiiJWhdmjgdTHg1PbCo2dLx8pYg6LL8fMs1yXcwXSDe?=
+ =?us-ascii?Q?fFWAJ8IBiCvBguF2AdG3E0EhKnT7uCTgsOwLnv/Ol9VUJ5o8dtS5P2hYutPJ?=
+ =?us-ascii?Q?sXDVjoM5Mayk6W11z/TU9qWuAj2lr4d0LcY33Qw4chhhNVyUlmkurf3Dajcd?=
+ =?us-ascii?Q?H/nLcMh7KcHHy0DDvdn2PvsWRWp42kjB5LwiUQmZCqmHUZ48YMccYhIxAn2k?=
+ =?us-ascii?Q?DIhfEytJ5FIEEQunsvv2bnRzxUUA4ZWnlRqeZ9BWU9IXxmx8G81Lcs5+1qeA?=
+ =?us-ascii?Q?kVV/7YPexmyM/dp+7oD7w28g3cnu9/HCvSbsYZPXW3ratJfcuP9Gp9qOa80m?=
+ =?us-ascii?Q?gDDsd2w0uec329NvEZmDE/RTignM1IVDxMwaaGR/QNyj1ITYLkh7ZYXvV4y9?=
+ =?us-ascii?Q?bDzSXDSBFs7NPWpiwt+kn9Uq+PGng8/AYMXSxjlO7kwkGlNgvfipXsCTpHwq?=
+ =?us-ascii?Q?QpsdpdMiZF496yWiSYENa1VQPyZh2CCW94NtmP+zMkQHzP/qmYgHjXk7miwI?=
+ =?us-ascii?Q?oUEliig1NiUPX2JTPD/K+UG52e3gzmjLQwCvwMx2AKuq8fJnY4n/z8m+9Xci?=
+ =?us-ascii?Q?NMglDtOlyDmcN2L2PQdYdxyWACjgaBosBzkhTX8X9f6NXO+wJn8zTaWlo/6D?=
+ =?us-ascii?Q?xv5e656rynVo+zxHa80r2KvIyviLkYUf1HTXC9OHHsw3PIMMivymjysOoT2e?=
+ =?us-ascii?Q?nS/ijdeEb0KvgT9GGLIofGG3fYNiAogOIsmCwA58gWCy+z7OoNseqrdwh5V2?=
+ =?us-ascii?Q?Jlfq13/B25jCX+FuEqSwcMRSjYcWcCLoRcS/zwQFwLUyaF5zv6WFw/JA1jdT?=
+ =?us-ascii?Q?5iZ4J7pkqnvHsb/dlE1VMqY7OOyiwDgptKtok/99HyLPhVfzw2kHQxwal+Hv?=
+ =?us-ascii?Q?1jPfFHed3pNrYrrcyHpqRLU39nViuZYycyhjMq+tmdW4OA1pUH731tQkIk9U?=
+ =?us-ascii?Q?oloi63DomqzKz4xEYTLM2euu0msbsOA7doOH9KrnweD/W7q7IR7y9I1iA4WW?=
+ =?us-ascii?Q?sdb8YfI1lnH2J4QAlILY9utImGaA1Ziy+hfVgI6tqqsx0ZZfShpJYcGfVp5i?=
+ =?us-ascii?Q?8SY7RLEQTYej6fJuWjxMJkd9v1iWab1Y2oLKhjSwOTulnJPUChUJKwkOFcz5?=
+ =?us-ascii?Q?9VQUxDyCjZDI2c2+Sl1FIrAkpi8fRN/jS418IifqrCbmDlgUqsQDc2+zXToF?=
+ =?us-ascii?Q?IhJiTLg0sZtTSDh+fCOWGnXWNMjXiA0GFd62W1ElyGiTNfSnPDjUjupkLciU?=
+ =?us-ascii?Q?O2yx/EY53Oh3DZ5xh3G1E7TXYZl3fWYal+bikSIbIgTxzs04k1pCv0G06Y9K?=
+ =?us-ascii?Q?KTjmadsK88SvbbyBW2M=3D?=
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 53a82bf5-4bc3-496c-5f5d-08dacd1d9c6f
+X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB6140.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Nov 2022 06:40:29.2386 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3qA6p89dXq2S35R842l/mTXNREs8GrLXvfSjeoT8DNXa/kU7GyzPYH4RO2A9jHME
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7810
+Received-SPF: pass client-ip=2a01:111:f400:fe13::62d;
+ envelope-from=GLin@suse.com;
+ helo=EUR02-AM0-obe.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -92,92 +118,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Nov 2022 06:32:31 -0000
+X-List-Received-Date: Wed, 23 Nov 2022 06:45:55 -0000
 
+Per "man 5 cpio", the namesize in the cpio header includes the trailing
+NULL byte of the pathname and the pathname is followed by NULL bytes, but
+the current implementation excludes the trailing NULL byte when making
+the newc header plus the pathname. Although make_header() would pad the
+pathname string, the padding won't happen when strlen(name) +
+sizeof(struct newc_head) is a multiple of 4, and the non-NULL-terminated
+pathname may lead to unexpected results.
 
---Igx7raXjDMUg3J5G
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+For example, when loading linux with the following command:
 
-On Tue, Nov 22, 2022 at 10:46:45AM +0800, Michael Chang via Grub-devel wrot=
-e:
-> Dear Daniel,
->=20
-> On Wed, Oct 26, 2022 at 04:52:09PM +0200, Daniel Kiper wrote:
-> > Hi,
-> >=20
-> > We are getting closer to the 2.12 release. Sadly we still do not have
-> > many of important patch sets in the tree. So, I am going to spend more
-> > time on reviews in the following weeks. Below you can find my list of
-> > key patch sets which should land in the release:
-> >   - Dynamic allocation of memory regions and IBM vTPM v2,
-> >   - Unify ARM64 & RISC-V Linux Loader,
-> >   - Add support for LoongArch,
-> >   - plainmount: Support plain encryption mode,
-> >   - Glenn's tests fixes.
-> >=20
-> > Of course all patches which got my RB or are under review will be merge=
-d too.
-> >=20
-> > There is also "nice to have" list but I do not consider lack of this
-> > patch sets as release blockers:
-> >   - Add support for EFI file system transposition,
-> >   - term/serial: Add support for PCI serial devices,
-> >   - Add MMIO serial ports support and SPCR detection,
-> >   - Glenn's gdb patch set.
-> >=20
-> > I hope I will be able to review and merge all patch sets from first list
-> > during November. Then if everything goes well we will make code freeze
-> > in December and release at the beginning of next year, preferably in Ja=
-nuary.
-> >=20
-> > I am considering to not block merges for tests and documentation during
-> > code freeze.
-> >=20
-> > If you have any comments on that plan please drop me a line.
->=20
-> Is there any chance to get argon2 support [1] in 2.12 ? Given the required
-> memory manager patch has been merged to allow allocating huge chunks of
-> data in heap, it seems all is ready to go now ?
->=20
-> This is the major feature brought by LUKS2 making it really a successor
-> to LUKS1 IMHO.
+    linux /boot/vmlinuz
+    initrd newc:test12:/boot/test12 /boot/initrd
 
-No, I don't think this would be realistic. I'd love to finally implement
-it, and theoretically-speaking the patches I sent a while ago would work
-now with the changes in the memory manager. But meanwhile libgcrypt has
-landed support for Argon2, so using its implementation instead of the
-reference implementation is very much preferable. Unfortunately though,
-the version of libgcrypt we have in our tree is ancient, and updating it
-to a more recent version is a _major_ effort.
+Since strlen("test12") + sizeof(struct newc_head) is 116 = 29 * 4, there
+is no padding for the pathname, and the following error may show during
+linux boot:
 
-I have taken a look at this several times already, but each time I
-quickly felt overwhelmed with the adjustments I'd have to do to do this.
-I do plan to have another go at it eventually, but if anybody else feels
-like updating our vendored libgcrypt version I wouldn't mind at all.
+    Initramfs unpacking failed: ZSTD-compressed data is trunc
 
-Patrick
+To avoid the potential problems, this commit includes the NULL byte when
+calling make_header() and adjusts the initrd size accordingly.
 
---Igx7raXjDMUg3J5G
-Content-Type: application/pgp-signature; name="signature.asc"
+Signed-off-by: Gary Lin <glin@suse.com>
+---
+ grub-core/loader/linux.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
------BEGIN PGP SIGNATURE-----
+diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+index 830360172..2b26d293f 100644
+--- a/grub-core/loader/linux.c
++++ b/grub-core/loader/linux.c
+@@ -127,12 +127,14 @@ insert_dir (const char *name, struct dir **root,
+ 	  n->name = grub_strndup (cb, ce - cb);
+ 	  if (ptr)
+ 	    {
++              char *tmp_name = grub_strndup (name, ce - name);
+ 	      grub_dprintf ("linux", "Creating directory %s, %s\n", name, ce);
+-	      ptr = make_header (ptr, name, ce - name,
++	      ptr = make_header (ptr, tmp_name, ce - name + 1,
+ 				 040777, 0);
++              grub_free (tmp_name);
+ 	    }
+ 	  if (grub_add (*size,
+-		        ALIGN_UP ((ce - (char *) name)
++		        ALIGN_UP ((ce - (char *) name + 1)
+ 				  + sizeof (struct newc_head), 4),
+ 			size))
+ 	    {
+@@ -191,7 +193,7 @@ grub_initrd_init (int argc, char *argv[],
+ 		  grub_initrd_close (initrd_ctx);
+ 		  return grub_errno;
+ 		}
+-	      name_len = grub_strlen (initrd_ctx->components[i].newc_name);
++	      name_len = grub_strlen (initrd_ctx->components[i].newc_name) + 1;
+ 	      if (grub_add (initrd_ctx->size,
+ 			    ALIGN_UP (sizeof (struct newc_head) + name_len, 4),
+ 			    &initrd_ctx->size) ||
+@@ -205,7 +207,7 @@ grub_initrd_init (int argc, char *argv[],
+ 	{
+ 	  if (grub_add (initrd_ctx->size,
+ 			ALIGN_UP (sizeof (struct newc_head)
+-				  + sizeof ("TRAILER!!!") - 1, 4),
++				  + sizeof ("TRAILER!!!"), 4),
+ 			&initrd_ctx->size))
+ 	    goto overflow;
+ 	  free_dir (root);
+@@ -233,7 +235,7 @@ grub_initrd_init (int argc, char *argv[],
+       initrd_ctx->size = ALIGN_UP (initrd_ctx->size, 4);
+       if (grub_add (initrd_ctx->size,
+ 		    ALIGN_UP (sizeof (struct newc_head)
+-			      + sizeof ("TRAILER!!!") - 1, 4),
++			      + sizeof ("TRAILER!!!"), 4),
+ 		    &initrd_ctx->size))
+ 	goto overflow;
+       free_dir (root);
+@@ -304,7 +306,7 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
+ 	}
+       else if (newc)
+ 	{
+-	  ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!") - 1,
++	  ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!"),
+ 			     0, 0);
+ 	  free_dir (root);
+ 	  root = 0;
+@@ -327,7 +329,7 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
+     {
+       grub_memset (ptr, 0, ALIGN_UP_OVERHEAD (cursize, 4));
+       ptr += ALIGN_UP_OVERHEAD (cursize, 4);
+-      ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!") - 1, 0, 0);
++      ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!"), 0, 0);
+     }
+   free_dir (root);
+   root = 0;
+-- 
+2.35.3
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmN8bPIACgkQVbJhu7ck
-PpQjuRAAm0fqzOmJ44kNHQzMgK1NFjzCQ7UW8q2hcZWq08YtxVdF9VhMaa0UnGlS
-ndM9VPqFRv/ODuAAdSH9gH+++XfS9wfthdgA18rBSIdynnHnLfthA/b16t0xBrjZ
-MZ8D0WbqYy4PTGxPHxRvQQWdEi2c7oShr3VVys8qU6lNcnwJ+nZ1+PKhE6WbWHZU
-QjtWJRcbi/D+p1/FPOvVxSKnM+eTXaX81aaFn7ffqgwsNVh74rlcQkLvUIWlJ5mc
-UhyKr7AkrNBY37SjIKj9dHZWrvh4t/KTo2+l13GIRrcjScJ74s2uT+xzERwnJzn+
-TkjLSB4Lypk5+1dYeYlIE9ryBh5u5vRHYIq71UElmBcuC6c5/FU0OyCfcPpl5JMu
-aVfJKXcpXwvSIZntxJ4IoTLUHumIn4A4YiiIaQUl2jX+gIIu44Uu9A9oIHxI3nhD
-HcbKClHZTrT3i6gBQqvGxxR13D2s3f+ydliSQgosBaxS5H1sIxl4/nJcxcEFPs0w
-gYWJjh+iLFlM5YtMSqm+xwEVyYTRSMdePjeg3Vi8MRccyoZOOXChzS9N7LsDg9Bz
-sKmo4Bb7eELumjQLn2BAazRN1LLSMyggdaLVDmP2wK12xTmrKwH3vcoGfjwKn6nN
-TxZLV9yHc7fqEAkyHojdnPT/LIylmYAr4Y65ditrhfUM3sAFrIA=
-=iOR9
------END PGP SIGNATURE-----
-
---Igx7raXjDMUg3J5G--
 
