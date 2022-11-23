@@ -1,110 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oxjW8-0004uD-P4
-	for mharc-grub-devel@gnu.org; Wed, 23 Nov 2022 01:45:57 -0500
+	id 1oxln1-0004Wn-OQ
+	for mharc-grub-devel@gnu.org; Wed, 23 Nov 2022 04:11:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1oxjW7-0004u4-7A
- for grub-devel@gnu.org; Wed, 23 Nov 2022 01:45:55 -0500
-Received: from mail-am0eur02on2062d.outbound.protection.outlook.com
- ([2a01:111:f400:fe13::62d]
- helo=EUR02-AM0-obe.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1oxjW3-0002AL-J8
- for grub-devel@gnu.org; Wed, 23 Nov 2022 01:45:54 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=ky3adlnnlPDTdjerGGkFA8SDw+L6YVDNuYdV06cIIvVMrmgwUG1h/Jq5J2K6dzhYvUv0+zLlkL65GqgJ86WsesuLnAKR7zBOnAphZ+WL9hm1b1cQdBkR9oXzZBpdEHT9bzrRzZaUPIuJr5yzj5OQ/an/esp7MmZP7q38GAh91ktzaxO9UnomatCVrgpgOapYkmHfwlOYGCcIZdb+jrG4M9Gw/pVmeKd8VRF2BfB2h1933D4R5euAhI+IkChTI1WR01un1n9T1vaAkxl2dOwJQpOqkPxMfuFeDlmhIGTGMhfktpcIpXDMICfrwNwykq2STlFZKenWyZaXs0BLOx83Ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RlypYxq3/9bCLbZLTrDMFDIlx7icK+PEYHOFOWpvWJA=;
- b=blHiGleTasPr2XnW+JcAjetUvHwIbMZpjfMnhmlcV+2+tOD7g5XLUsRfpb63jbCFekpaVXm4kEJfkL+C6UbcBc5DIubMzaLXVaxIaVTZt+0vN+n/yhuYoUfASgc10TnGkk7sdHyavFeC9bjlYwKcOAz+tYHEZISMv7wLH3S2L7lhYzI+H9si5TLuQifQLw1lItXPRv5c9ihJ2QfwWYgo9+KS1KO2uMvxXVJP/qkwK23NRtToZJZ8IYxzqRpSioQyQnn6/1NTSCP3BtLYt/pNOPMtHgZNBE2qzDa9m9A8gpZkmEQE52VpA9Nz8vGYdgNJvLPV1CkjsbPzwZFpjApdaQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RlypYxq3/9bCLbZLTrDMFDIlx7icK+PEYHOFOWpvWJA=;
- b=3nCx/tZNBX/YC627WYiH5st4zlOKbup47T+l1EeLmk3Ndj9fgN5OmVL8sM/St9wBRntpI8j5Qd5/kno9njolmz6VZkM7YhYT4vhCtkk4nz54H1R9nR1/UirJGdRsaegWEFQOuoL4sCCGfdoYD27zBgOQZNNx35oiWzvfteHRN53+SSZYD5QjbvnqYIoXNi8WxDu3TZEsARHFRVk7AxcWUGqd3kdQInRe5sGmrfpKZ5jMgZg54VLHvmr8uxIq7C9TDxwJngeQWmskMVq4tb8uc1XJ7PMCp8homeVY3JcVCLfd/TgEi5PicGXF/rlGHYalx+iUcaErs6iATv8zYpOCrA==
-Authentication-Results: dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=suse.com;
-Received: from DBBPR04MB6140.eurprd04.prod.outlook.com (2603:10a6:10:c7::18)
- by AM8PR04MB7810.eurprd04.prod.outlook.com (2603:10a6:20b:237::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5834.11; Wed, 23 Nov
- 2022 06:40:29 +0000
-Received: from DBBPR04MB6140.eurprd04.prod.outlook.com
- ([fe80::c3d7:a3aa:ceaa:6acf]) by DBBPR04MB6140.eurprd04.prod.outlook.com
- ([fe80::c3d7:a3aa:ceaa:6acf%4]) with mapi id 15.20.5834.015; Wed, 23 Nov 2022
- 06:40:29 +0000
-From: Gary Lin <glin@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH] loader: Ensure the newc pathname is NULL-terminated
-Date: Wed, 23 Nov 2022 14:40:21 +0800
-Message-Id: <20221123064021.7318-1-glin@suse.com>
-X-Mailer: git-send-email 2.35.3
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TYAPR01CA0240.jpnprd01.prod.outlook.com
- (2603:1096:404:11e::36) To DBBPR04MB6140.eurprd04.prod.outlook.com
- (2603:10a6:10:c7::18)
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1oxlmy-0004WB-1g
+ for grub-devel@gnu.org; Wed, 23 Nov 2022 04:11:29 -0500
+Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1oxlmv-00053f-6X
+ for grub-devel@gnu.org; Wed, 23 Nov 2022 04:11:27 -0500
+Received: from loongson.cn (unknown [192.168.200.1])
+ by gateway (Coremail) with SMTP id _____8BxVPCy431jezMAAA--.615S3;
+ Wed, 23 Nov 2022 17:11:14 +0800 (CST)
+Received: from [10.40.24.8] (unknown [192.168.200.1])
+ by localhost.localdomain (Coremail) with SMTP id
+ AQAAf8Cx3VSv431j2aQYAA--.228S2; 
+ Wed, 23 Nov 2022 17:11:11 +0800 (CST)
+Message-ID: <bdc5a92d67cc3d3b8f29c00f6fcc85973996ad52.camel@loongson.cn>
+Subject: Re: [v6 PATCH 2/3] RISC-V: Update image header
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+To: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
+ <dkiper@net-space.pl>
+Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, Ard Biesheuvel
+ <ardb@kernel.org>, Fu Wei <tekkamanninja@gmail.com>, Leif Lindholm
+ <quic_llindhol@quicinc.com>, Nikita Ermakov <arei@altlinux.org>, Atish
+ Patra <atishp@atishpatra.org>, Julian Andres Klode
+ <julian.klode@canonical.com>,  Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>
+Date: Wed, 23 Nov 2022 17:11:11 +0800
+In-Reply-To: <CAHBxVyHP67U0MyyvLgb+EbxtPmUu5XNqygD4+1LoVVMLuS00-w@mail.gmail.com>
+References: <20221104232607.1938285-1-atishp@rivosinc.com>
+ <20221104232607.1938285-3-atishp@rivosinc.com>
+ <20221108155621.m4c3ir5x3wvxfktc@tomti.i.net-space.pl>
+ <CAHBxVyHP67U0MyyvLgb+EbxtPmUu5XNqygD4+1LoVVMLuS00-w@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.46.1 
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DBBPR04MB6140:EE_|AM8PR04MB7810:EE_
-X-MS-Office365-Filtering-Correlation-Id: 53a82bf5-4bc3-496c-5f5d-08dacd1d9c6f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: VFdHAoqN6A+WwJct+9COGKFDCC5w7W6QyWcfj2MUiluYb3TcOPVRHMuuvfxfvOAssACxJ7GF/tByW5h/UmpnR7qvk7RUFvaSHAeN46RzJMLV7ju5FPbPD+yGCBDa0481aKSjrEE3+t+a6CA60/t28Bw9T47MMgX4ynDCUFrlWDIWi2WC8lExVgdkunHbr+zbzUK8L8wLj76gwWJKTVo39SWh6qKXAfQmjKybw/qgSyw+sw4n+KrY5vUcXWDN2vVoOw+rBHZUXzu7JE8w0tfgA/pApfGPxOIpuo/dRMDDKvqeS6Cind2QHn2PM3V0QQvpBxB38XTb9NnoGZEmkHUePNH/pF+XgcvrPajzTkZNV035/7VsbRzar3FLn9LsKKkhmfk+PKsKEn0a7iJH0aH201Ioyo487R8C2TXsayL2CfQ7yqK4GcqDzU87oA6+10QcnKTXGyW/IKNf/r1OaBP8T7NT5AVRvY7DZce829NIwt85wzxmF4bngz1PTWW1sLRt5Z/ced2/4r+7w/n7JZERsh1Qv1jKWWEVJnWnDcfYoUkUzNBWDmRA2VyCYgDme0IvElpIUT4ui6fo3hQw0HL+X99epZ0awJv3eJABP5XlNS2C0YDGHIlPRtRLJbOUuCJ4
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DBBPR04MB6140.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230022)(136003)(366004)(376002)(346002)(39860400002)(396003)(451199015)(36756003)(86362001)(26005)(38100700002)(2616005)(186003)(2906002)(6512007)(1076003)(83380400001)(6916009)(8936002)(5660300002)(478600001)(6506007)(6666004)(66556008)(41300700001)(66476007)(8676002)(6486002)(316002)(66946007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ZziPk9CpJmzaol1OWt5oG6UUzIysfqtG1gB12AY1haGuMkTR0a+FP1qhn3Du?=
- =?us-ascii?Q?u9gnhb3OYwbSwmfyh3p8H+YHrGW/mrx5QaF8Iy+tg1tuFxnBoCUK+5FeWTNX?=
- =?us-ascii?Q?HDTkTF2lhVMK7WmTtFvKJ9T3ao5NLXyQmFXySRifoVZfx+XGdtQG/FY0qHYd?=
- =?us-ascii?Q?0HvIlIHW+VjQJWwzLfzL28df/uQsURcJLqScxf0mzSQT2NQhPdRHeeHTJfLx?=
- =?us-ascii?Q?qKNOta+iBK43sW2qvsiiJWhdmjgdTHg1PbCo2dLx8pYg6LL8fMs1yXcwXSDe?=
- =?us-ascii?Q?fFWAJ8IBiCvBguF2AdG3E0EhKnT7uCTgsOwLnv/Ol9VUJ5o8dtS5P2hYutPJ?=
- =?us-ascii?Q?sXDVjoM5Mayk6W11z/TU9qWuAj2lr4d0LcY33Qw4chhhNVyUlmkurf3Dajcd?=
- =?us-ascii?Q?H/nLcMh7KcHHy0DDvdn2PvsWRWp42kjB5LwiUQmZCqmHUZ48YMccYhIxAn2k?=
- =?us-ascii?Q?DIhfEytJ5FIEEQunsvv2bnRzxUUA4ZWnlRqeZ9BWU9IXxmx8G81Lcs5+1qeA?=
- =?us-ascii?Q?kVV/7YPexmyM/dp+7oD7w28g3cnu9/HCvSbsYZPXW3ratJfcuP9Gp9qOa80m?=
- =?us-ascii?Q?gDDsd2w0uec329NvEZmDE/RTignM1IVDxMwaaGR/QNyj1ITYLkh7ZYXvV4y9?=
- =?us-ascii?Q?bDzSXDSBFs7NPWpiwt+kn9Uq+PGng8/AYMXSxjlO7kwkGlNgvfipXsCTpHwq?=
- =?us-ascii?Q?QpsdpdMiZF496yWiSYENa1VQPyZh2CCW94NtmP+zMkQHzP/qmYgHjXk7miwI?=
- =?us-ascii?Q?oUEliig1NiUPX2JTPD/K+UG52e3gzmjLQwCvwMx2AKuq8fJnY4n/z8m+9Xci?=
- =?us-ascii?Q?NMglDtOlyDmcN2L2PQdYdxyWACjgaBosBzkhTX8X9f6NXO+wJn8zTaWlo/6D?=
- =?us-ascii?Q?xv5e656rynVo+zxHa80r2KvIyviLkYUf1HTXC9OHHsw3PIMMivymjysOoT2e?=
- =?us-ascii?Q?nS/ijdeEb0KvgT9GGLIofGG3fYNiAogOIsmCwA58gWCy+z7OoNseqrdwh5V2?=
- =?us-ascii?Q?Jlfq13/B25jCX+FuEqSwcMRSjYcWcCLoRcS/zwQFwLUyaF5zv6WFw/JA1jdT?=
- =?us-ascii?Q?5iZ4J7pkqnvHsb/dlE1VMqY7OOyiwDgptKtok/99HyLPhVfzw2kHQxwal+Hv?=
- =?us-ascii?Q?1jPfFHed3pNrYrrcyHpqRLU39nViuZYycyhjMq+tmdW4OA1pUH731tQkIk9U?=
- =?us-ascii?Q?oloi63DomqzKz4xEYTLM2euu0msbsOA7doOH9KrnweD/W7q7IR7y9I1iA4WW?=
- =?us-ascii?Q?sdb8YfI1lnH2J4QAlILY9utImGaA1Ziy+hfVgI6tqqsx0ZZfShpJYcGfVp5i?=
- =?us-ascii?Q?8SY7RLEQTYej6fJuWjxMJkd9v1iWab1Y2oLKhjSwOTulnJPUChUJKwkOFcz5?=
- =?us-ascii?Q?9VQUxDyCjZDI2c2+Sl1FIrAkpi8fRN/jS418IifqrCbmDlgUqsQDc2+zXToF?=
- =?us-ascii?Q?IhJiTLg0sZtTSDh+fCOWGnXWNMjXiA0GFd62W1ElyGiTNfSnPDjUjupkLciU?=
- =?us-ascii?Q?O2yx/EY53Oh3DZ5xh3G1E7TXYZl3fWYal+bikSIbIgTxzs04k1pCv0G06Y9K?=
- =?us-ascii?Q?KTjmadsK88SvbbyBW2M=3D?=
-X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 53a82bf5-4bc3-496c-5f5d-08dacd1d9c6f
-X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB6140.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Nov 2022 06:40:29.2386 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3qA6p89dXq2S35R842l/mTXNREs8GrLXvfSjeoT8DNXa/kU7GyzPYH4RO2A9jHME
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7810
-Received-SPF: pass client-ip=2a01:111:f400:fe13::62d;
- envelope-from=GLin@suse.com;
- helo=EUR02-AM0-obe.outbound.protection.outlook.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+X-CM-TRANSID: AQAAf8Cx3VSv431j2aQYAA--.228S2
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQATCGN8u+YWwgAAsM
+X-Coremail-Antispam: 1Uk129KBjvJXoWxtFWftr18Aw47Zr4rZrW7CFg_yoWxArW8pa
+ 1kJFya9rWrJr1fJw18Jr17ZrWjq3yUX3WUW345WFyvyFW0qrnIgFy8Xrn09F1UW3y8KF45
+ Zr43Gr4fuF1DXF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
+ bF8Fc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4
+ AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF
+ 7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7
+ CjxVAFwI0_Gr1j6F4UJwAaw2AFwI0_Jrv_JF1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAq
+ jxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6c
+ x26rWlOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxAIw28IcxkI7VAKI48JMxAI
+ w28IcVCjz48v1sIEY20_WwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXV
+ WUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
+ 1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
+ IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
+ x4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnU
+ UI43ZEXa7xRihFxUUUUUU==
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -118,102 +75,211 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Nov 2022 06:45:55 -0000
+X-List-Received-Date: Wed, 23 Nov 2022 09:11:29 -0000
 
-Per "man 5 cpio", the namesize in the cpio header includes the trailing
-NULL byte of the pathname and the pathname is followed by NULL bytes, but
-the current implementation excludes the trailing NULL byte when making
-the newc header plus the pathname. Although make_header() would pad the
-pathname string, the padding won't happen when strlen(name) +
-sizeof(struct newc_head) is a multiple of 4, and the non-NULL-terminated
-pathname may lead to unexpected results.
+Is there a new patch?
 
-For example, when loading linux with the following command:
+=E5=9C=A8 2022-11-08=E6=98=9F=E6=9C=9F=E4=BA=8C=E7=9A=84 23:59 -0800=EF=BC=
+=8CAtish Kumar Patra=E5=86=99=E9=81=93=EF=BC=9A
+>=20
+>=20
+> On Tue, Nov 8, 2022 at 7:56 AM Daniel Kiper <dkiper@net-space.pl>
+> wrote:
+> > On Fri, Nov 04, 2022 at 04:26:06PM -0700, Atish Patra wrote:
+> > > Update the RISC-V Linux kernel image headers as per the current
+> > > header.
+> > >=20
+> > > Reference:
+> > > <Linux kernel source>/Documentation/riscv/boot-image-header.rst
+> > >=20
+> > > 474efecb65dc: ("riscv: modify the Image header to improve
+> > > compatibility with the ARM64 header")
+> >=20
+> > The latest commit which updates Documentation/riscv/boot-image-
+> > header.rst is
+> > 1d5c17e47028 (RISC-V: Typo fixes in image header and
+> > documentation).
+> >=20
+> >=20
+>=20
+>=20
+> Yes. I was pointing out the commit the image header was actually
+> modified.
+> I will modify the commit text to reflect the latest commit for the
+> documentation as you suggested.
+> =C2=A0
+> > > Acked-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+> > > Signed-off-by: Atish Patra <atishp@rivosinc.com>
+> >=20
+> > The order of these lines should be reversed...
+> >=20
+> >=20
+>=20
+>=20
+> Sure. Will do.
+> =C2=A0
+> > > ---
+> > > =C2=A0 include/grub/riscv32/linux.h | 19 ++++++++++---------
+> > > =C2=A0 include/grub/riscv64/linux.h | 19 +++++++++++--------
+> > > =C2=A0 2 files changed, 21 insertions(+), 17 deletions(-)
+> > >=20
+> > > diff --git a/include/grub/riscv32/linux.h
+> > > b/include/grub/riscv32/linux.h
+> > > index 512b777c8a41..a884d4f4760c 100644
+> > > --- a/include/grub/riscv32/linux.h
+> > > +++ b/include/grub/riscv32/linux.h
+> > > @@ -19,21 +19,22 @@
+> > > =C2=A0 #ifndef GRUB_RISCV32_LINUX_HEADER
+> > > =C2=A0 #define GRUB_RISCV32_LINUX_HEADER 1
+> > >=20
+> > > -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
+> > > -
+> > > -/* From linux/Documentation/riscv/booting.txt */
+> > > +/* From linux/Documentation/riscv/boot-image-header.rst */
+> > > =C2=A0 struct linux_riscv_kernel_header
+> > > =C2=A0 {
+> > > =C2=A0 =C2=A0 grub_uint32_t code0;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0/* Executable code */
+> > > =C2=A0 =C2=A0 grub_uint32_t code1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0/* Executable code */
+> > > -=C2=A0 grub_uint64_t text_offset; /* Image load offset */
+> > > -=C2=A0 grub_uint64_t res0;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > -=C2=A0 grub_uint64_t res1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > +=C2=A0 grub_uint64_t text_offset; /* Image load offset, little endia=
+n
+> > > */
+> > > +=C2=A0 grub_uint64_t image_size;=C2=A0 /* Effective Image size, litt=
+le
+> > > endian */
+> > > +=C2=A0 grub_uint64_t flags;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0/* kernel flags, little
+> > > endian */
+> > > +=C2=A0 grub_uint32_t version;=C2=A0 =C2=A0 =C2=A0/* Version of this =
+header */
+> > > +=C2=A0 grub_uint32_t res1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > =C2=A0 =C2=A0 grub_uint64_t res2;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 /* reserved */
+> > > -=C2=A0 grub_uint64_t res3;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > -=C2=A0 grub_uint64_t res4;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > -=C2=A0 grub_uint32_t magic;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0/* Magic number, little
+> > > endian, "RSCV" */
+> > > +=C2=A0 grub_uint64_t magic;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0/* magic (RISC-V specifc,
+> > > deprecated)*/
+> > > +=C2=A0 grub_uint32_t magic2;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 /* Magic number 2 (to match
+> > > the ARM64 'magic' field pos) */
+> > > =C2=A0 =C2=A0 grub_uint32_t hdr_offset;=C2=A0 /* Offset of PE/COFF he=
+ader */
+> >=20
+> > I can agree that hdr_offset makes more sense but
+> > Documentation/riscv/boot-image-header.rst names this member as
+> > res3.
+> > So, I would rename hdr_offset to res3 too. Or fix
+> > Documentation/riscv/boot-image-header.rst in the kernel. Or, least
+> > preferred, explain in the commit message why you do not rename this
+> > member and add to the comment that this member is named res3 in the
+> > documentation.
+> >=20
+> > > +
+> > > +=C2=A0 struct grub_pe_image_header pe_image_header;
+> >=20
+> > This struct should not be part of linux_riscv_kernel_header struct.
+> > Please take a look at the commit 6d7bb89ef (efi: Move MS-DOS stub
+> > out of
+> > generic PE header definition). And right now I can see this comes
+> > from
+> > ARM headers. I am not sure why we did not spotted and fixed this
+> > issue
+> > when we worked on LoadFile2 series. Atish, could you fix this too?
+> > Of
+> > course in separate patch before this one. And if you could align
+> > ARM
+> > headers structs with current Linux documentation that would be
+> > perfect...
+> >=20
+>=20
+> =C2=A0
+> > Same comments apply below...
+> >=20
+> > > =C2=A0 };
+> > >=20
+> > > =C2=A0 #define linux_arch_kernel_header linux_riscv_kernel_header
+> > > diff --git a/include/grub/riscv64/linux.h
+> > > b/include/grub/riscv64/linux.h
+> > > index 3630c30fbf1a..a69046de34ef 100644
+> > > --- a/include/grub/riscv64/linux.h
+> > > +++ b/include/grub/riscv64/linux.h
+> > > @@ -19,23 +19,26 @@
+> > > =C2=A0 #ifndef GRUB_RISCV64_LINUX_HEADER
+> > > =C2=A0 #define GRUB_RISCV64_LINUX_HEADER 1
+> > >=20
+> > > -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
+> > > +#include <grub/efi/pe32.h>
+> > >=20
+> > > =C2=A0 #define GRUB_EFI_PE_MAGIC=C2=A0 =C2=A0 0x5A4D
+> > >=20
+> > > -/* From linux/Documentation/riscv/booting.txt */
+> > > +/* From linux/Documentation/riscv/boot-image-header.rst */
+> > > =C2=A0 struct linux_riscv_kernel_header
+> > > =C2=A0 {
+> > > =C2=A0 =C2=A0 grub_uint32_t code0;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0/* Executable code */
+> > > =C2=A0 =C2=A0 grub_uint32_t code1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0/* Executable code */
+> > > -=C2=A0 grub_uint64_t text_offset; /* Image load offset */
+> > > -=C2=A0 grub_uint64_t res0;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > -=C2=A0 grub_uint64_t res1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > +=C2=A0 grub_uint64_t text_offset; /* Image load offset, little endia=
+n
+> > > */
+> > > +=C2=A0 grub_uint64_t image_size;=C2=A0 /* Effective Image size, litt=
+le
+> > > endian */
+> > > +=C2=A0 grub_uint64_t flags;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0/* kernel flags, little
+> > > endian */
+> > > +=C2=A0 grub_uint32_t version;=C2=A0 =C2=A0 =C2=A0/* Version of this =
+header */
+> > > +=C2=A0 grub_uint32_t res1;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > =C2=A0 =C2=A0 grub_uint64_t res2;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 /* reserved */
+> > > -=C2=A0 grub_uint64_t res3;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > -=C2=A0 grub_uint64_t res4;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 /* reserved */
+> > > -=C2=A0 grub_uint32_t magic;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0/* Magic number, little
+> > > endian, "RSCV" */
+> > > +=C2=A0 grub_uint64_t magic;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0/* magic (RISC-V specifc,
+> > > deprecated)*/
+> > > +=C2=A0 grub_uint32_t magic2;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 /* Magic number 2 (to match
+> > > the ARM64 'magic' field pos) */
+> > > =C2=A0 =C2=A0 grub_uint32_t hdr_offset;=C2=A0 /* Offset of PE/COFF he=
+ader */
+> > > +
+> > > +=C2=A0 struct grub_pe_image_header pe_image_header;
+> > > =C2=A0 };
+> >=20
+> > Daniel
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-    linux /boot/vmlinuz
-    initrd newc:test12:/boot/test12 /boot/initrd
-
-Since strlen("test12") + sizeof(struct newc_head) is 116 = 29 * 4, there
-is no padding for the pathname, and the following error may show during
-linux boot:
-
-    Initramfs unpacking failed: ZSTD-compressed data is trunc
-
-To avoid the potential problems, this commit includes the NULL byte when
-calling make_header() and adjusts the initrd size accordingly.
-
-Signed-off-by: Gary Lin <glin@suse.com>
----
- grub-core/loader/linux.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
-
-diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
-index 830360172..2b26d293f 100644
---- a/grub-core/loader/linux.c
-+++ b/grub-core/loader/linux.c
-@@ -127,12 +127,14 @@ insert_dir (const char *name, struct dir **root,
- 	  n->name = grub_strndup (cb, ce - cb);
- 	  if (ptr)
- 	    {
-+              char *tmp_name = grub_strndup (name, ce - name);
- 	      grub_dprintf ("linux", "Creating directory %s, %s\n", name, ce);
--	      ptr = make_header (ptr, name, ce - name,
-+	      ptr = make_header (ptr, tmp_name, ce - name + 1,
- 				 040777, 0);
-+              grub_free (tmp_name);
- 	    }
- 	  if (grub_add (*size,
--		        ALIGN_UP ((ce - (char *) name)
-+		        ALIGN_UP ((ce - (char *) name + 1)
- 				  + sizeof (struct newc_head), 4),
- 			size))
- 	    {
-@@ -191,7 +193,7 @@ grub_initrd_init (int argc, char *argv[],
- 		  grub_initrd_close (initrd_ctx);
- 		  return grub_errno;
- 		}
--	      name_len = grub_strlen (initrd_ctx->components[i].newc_name);
-+	      name_len = grub_strlen (initrd_ctx->components[i].newc_name) + 1;
- 	      if (grub_add (initrd_ctx->size,
- 			    ALIGN_UP (sizeof (struct newc_head) + name_len, 4),
- 			    &initrd_ctx->size) ||
-@@ -205,7 +207,7 @@ grub_initrd_init (int argc, char *argv[],
- 	{
- 	  if (grub_add (initrd_ctx->size,
- 			ALIGN_UP (sizeof (struct newc_head)
--				  + sizeof ("TRAILER!!!") - 1, 4),
-+				  + sizeof ("TRAILER!!!"), 4),
- 			&initrd_ctx->size))
- 	    goto overflow;
- 	  free_dir (root);
-@@ -233,7 +235,7 @@ grub_initrd_init (int argc, char *argv[],
-       initrd_ctx->size = ALIGN_UP (initrd_ctx->size, 4);
-       if (grub_add (initrd_ctx->size,
- 		    ALIGN_UP (sizeof (struct newc_head)
--			      + sizeof ("TRAILER!!!") - 1, 4),
-+			      + sizeof ("TRAILER!!!"), 4),
- 		    &initrd_ctx->size))
- 	goto overflow;
-       free_dir (root);
-@@ -304,7 +306,7 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
- 	}
-       else if (newc)
- 	{
--	  ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!") - 1,
-+	  ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!"),
- 			     0, 0);
- 	  free_dir (root);
- 	  root = 0;
-@@ -327,7 +329,7 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
-     {
-       grub_memset (ptr, 0, ALIGN_UP_OVERHEAD (cursize, 4));
-       ptr += ALIGN_UP_OVERHEAD (cursize, 4);
--      ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!") - 1, 0, 0);
-+      ptr = make_header (ptr, "TRAILER!!!", sizeof ("TRAILER!!!"), 0, 0);
-     }
-   free_dir (root);
-   root = 0;
--- 
-2.35.3
+--=20
+Best Regards
+Xiaotian Wu
 
 
