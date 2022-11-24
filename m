@@ -1,34 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oyC7P-00032w-2D
-	for mharc-grub-devel@gnu.org; Thu, 24 Nov 2022 08:18:19 -0500
+	id 1oyDrO-00061l-LJ
+	for mharc-grub-devel@gnu.org; Thu, 24 Nov 2022 10:09:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oyC6x-00030S-FI
- for grub-devel@gnu.org; Thu, 24 Nov 2022 08:17:53 -0500
+ id 1oyDrM-00061O-MA
+ for grub-devel@gnu.org; Thu, 24 Nov 2022 10:09:52 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1oyC6v-0001Jl-VB
- for grub-devel@gnu.org; Thu, 24 Nov 2022 08:17:51 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59712 "EHLO
+ id 1oyDrK-0006ry-V7
+ for grub-devel@gnu.org; Thu, 24 Nov 2022 10:09:52 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:59840 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2161504AbiKXNRn (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 24 Nov 2022 14:17:43 +0100
+ id S2166687AbiKXPJ2 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 24 Nov 2022 16:09:28 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 24 Nov 2022 14:17:40 +0100
+Date: Thu, 24 Nov 2022 16:09:19 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Thomas Schmitt <scdbackup@gmx.net>
-Cc: grub-devel@gnu.org, fengtao40@huawei.com
-Subject: Re: Possible memory fault in fs/iso9660 (correction)
-Message-ID: <20221124131740.mioaqoewv6gnag5i@tomti.i.net-space.pl>
-References: <3122440041805325292@scdbackup.webframe.org>
- <31282400423403277134@scdbackup.webframe.org>
+To: Steve McIntyre <steve@einval.com>
+Cc: grub-devel@gnu.org, 1021846@bugs.debian.org, programmer11180@programist.ru,
+ Sudhakar Kuppusamy <sudhakar@linux.ibm.com>, dja@axtens.net
+Subject: Re: [programmer11180@programist.ru: Bug#1021846: grub-install is
+ broken since 2.06-3: error: unknown filesystem]
+Message-ID: <20221124150919.4gyme4ctscigrmws@tomti.i.net-space.pl>
+References: <20221115183132.GJ3245702@tack.einval.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <31282400423403277134@scdbackup.webframe.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20221115183132.GJ3245702@tack.einval.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,29 +51,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Nov 2022 13:17:57 -0000
+X-List-Received-Date: Thu, 24 Nov 2022 15:09:52 -0000
 
-On Sat, Nov 19, 2022 at 01:57:59PM +0100, Thomas Schmitt wrote:
-> Hi,
->
-> i wrote:
-> > I think the loop end condition should use 4 rather than 1:
-> >       (char *) entry < (char *) sua + sua_size - 4 && entry->len > 0
->
-> Urm ... better "3 rather than 1":
->
->        (char *) entry < (char *) sua + sua_size - 3 && entry->len > 0
->
-> The memory fault by entry->len will appear if
->   entry >= sua + sua_size - 2
->
->
-> (Only good i did not submit a patch attempt.
-> Why is that "- 1" present anyways ? Shall it ensure the presence of
-> entry->type ?)
+Adding Daniel Axtens...
 
-I am not an ISO format expert but your thinking LGTM. So, could you send
-a patch fixing this issue?
-
-Daniel
+On Tue, Nov 15, 2022 at 06:31:45PM +0000, Steve McIntyre wrote:
+> Hi all!
+>
+> программист некто (in CC) reported this bug a few weeks back in
+> Debian. Since I applied the bundle of filesystem bounds-checking fixes
+> a few months back, he can't run grub-install. He's done the work to
+> determine that the patch that breaks things for him is
+>
+> 2d014248d540c7e087934a94b6e7a2aa7fc2c704 fs/f2fs: Do not read past the end of nat journal entries
+>
+> The full thread of our discussion is at https://bugs.debian.org/1021846
+>
+> I don't have any knowledge of f2fs to go any further here. Help please! :-)
+>
+> ----- Forwarded message from программист некто <programmer11180@programist.ru> -----
+>
+> From: программист некто <programmer11180@programist.ru>
+> To: submit@bugs.debian.org
+> Date: Sat, 15 Oct 2022 23:54:36 +0300
+> Subject: Bug#1021846: grub-install is broken since 2.06-3: error: unknown filesystem
+> Message-Id: <3168731665867229@wf4nrjvtssjecb53.iva.yp-c.yandex.net>
+>
+> Package: grub-pc
+> Version: 2.06-3~deb11u1
+> Severity: critical
+>
+> Hello. Since version 2.06-3, grub-install is broken: it fails with "error: unknown filesystem".
+> I test command /usr/sbin/grub-install -v /dev/sda
+> in some versions. Results in mail attachments.
+> Versions older than 2.06-3 works without error (2.06-2 and lower).
+> Tested versions: 2.04-20, 2.06-1, 2.06-2, 2.06-3~deb10u1, 2.06-3~deb11u1, 2.06-4.
+>
+> Disk partitions:
+>
+> # fdisk --list-details
+> Disk /dev/sda: 29,82 GiB, 32017047552 bytes, 62533296 sectors
+> Disk model: TS32GSSD370S
+> Units: sectors of 1 * 512 = 512 bytes
+> Sector size (logical/physical): 512 bytes / 512 bytes
+> I/O size (minimum/optimal): 512 bytes / 512 bytes
+> Disklabel type: dos
+> Disk identifier: 0xc7177f7e
+>
+> Device Boot Start End Sectors Id Type Start-C/H/S End-C/H/S Attrs
+> /dev/sda1 2048 22763519 22761472 83 Linux 4/4/1 1023/254/2
+> /dev/sda2 * 25866240 62531583 36665344 7 HPFS/ 1023/254/2 1023/254/2 80
+>
+> $ disktype /dev/sda1
+> --- /dev/sda1
+> Block device, size 10.85 GiB (11653873664 bytes)
+> F2FS file system (version 1.14)
+>
+> $ disktype /dev/sda2
+> --- /dev/sda2
+> Block device, size 17.48 GiB (18772656128 bytes)
+> NTFS file system
+> Volume size 17.48 GiB (18772652032 bytes, 36665336 sectors)
+>
+> ----- End forwarded message -----
+> --
+> Steve McIntyre, Cambridge, UK.                                steve@einval.com
+>   Mature Sporty Personal
+>   More Innovation More Adult
+>   A Man in Dandism
+>   Powered Midship Specialty
 
