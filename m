@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1oz3fu-0003T9-TC
-	for mharc-grub-devel@gnu.org; Sat, 26 Nov 2022 17:29:30 -0500
+	id 1oz3fv-0003TU-Fg
+	for mharc-grub-devel@gnu.org; Sat, 26 Nov 2022 17:29:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rcohenprogramming@gmail.com>)
- id 1oz3a6-0002ar-0S
- for grub-devel@gnu.org; Sat, 26 Nov 2022 17:23:30 -0500
-Received: from mail-qt1-x830.google.com ([2607:f8b0:4864:20::830])
+ id 1oz3a7-0002b6-4X
+ for grub-devel@gnu.org; Sat, 26 Nov 2022 17:23:31 -0500
+Received: from mail-qk1-x734.google.com ([2607:f8b0:4864:20::734])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <rcohenprogramming@gmail.com>)
- id 1oz3a4-0004of-L3
- for grub-devel@gnu.org; Sat, 26 Nov 2022 17:23:29 -0500
-Received: by mail-qt1-x830.google.com with SMTP id w9so4472695qtv.13
- for <grub-devel@gnu.org>; Sat, 26 Nov 2022 14:23:28 -0800 (PST)
+ id 1oz3a5-0004oj-Bf
+ for grub-devel@gnu.org; Sat, 26 Nov 2022 17:23:30 -0500
+Received: by mail-qk1-x734.google.com with SMTP id i9so4843498qkl.5
+ for <grub-devel@gnu.org>; Sat, 26 Nov 2022 14:23:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=g5zzdtMrHFZ2fzFkt8eXwI1l03eTetFyU0Ff5BANUUQ=;
- b=o+QFYV2Wqx2dTTmOvEpAGHRd4l3ZoVB3rKIhzyxQfF5kMmaZu9gV2NQ295aASX3Q2f
- 2rPA9fRdJtmqd7PiYJhu4KurdwOMB7Yil5ZR6KERipynuDEJCX3swi5i2CZjf1rX7EqJ
- 6iio6/dGS9DwClvluGRZvD/kxuN8JjAbvu5eWNPuM0z6UuBsxEMPkuhLEkIAf3jDcAiC
- ztbUpObikPUyc/Z5bVMeTgEvJsmGKzJVlVjCKQR0z+9ieOowBp0l8K1fr7729okYlqsk
- tf8D+3D18Jp2S1JeX07rkctWtM9lxJq1JTy4kmyi2wAg6ipV/EJmHwY4e9yXRYl8jg8X
- Om4g==
+ bh=7Xz52418OdRnw9GvHAsQFSLoRMblouGBu/lpqEIE7T4=;
+ b=UNudowjN4LLPX5xYNCl5rFxyJhXIDq9C3r8q1Z99r9Pixsnn4/aXJvgPJm/NbJPCgZ
+ uNpHxjXtuMU3vHGiVLPV7k/dv0+OzUfE/S5QZm67S/rASlmOmK1vd1uG4GLFCkt6u/fL
+ A2SusJBfu6jLjKws++mIssAYmfHBOGFymU/hvhma7lZPhuNWtFUe6t44/7tsKJsMY62/
+ SSfl7yPg/jTNdKio0D/cRtpYpJwgsoK+RK/AmUIHOWn/gUdF1nm+EvA1Bqa+99iIEV9p
+ TliEOIKUih75X99pmL4I0Csxw2VgZk+iQanpl98+PqpL3u16IeNm0wKMVSqYH64VrBVv
+ 8m8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=g5zzdtMrHFZ2fzFkt8eXwI1l03eTetFyU0Ff5BANUUQ=;
- b=7FcERxe7GxdpjF4dLoQ6ys/EMOvC5uA7XuaRvS322l4FTIB4qSK8XFmcnxED1VTc4X
- qMqCHNnM3KUD0JvNk0hijIDzWew/0KXkl9zRAVMcp3/YzFmx9z99Bwrjbihs6au4teTz
- 4SrfnvtI2kwHBr6VaNo02xNq0Zp9sdw/mLHKO/osPir7U8/O05snbfHmLhTVdTPALgVQ
- l81EzZSExkwnk0cw3LWWEt2x/kfOP0gUBX+lD2yrT5q0pKSIrTSwKLlzE12xZe8+47vc
- rgXlL6EPsu3nbVvtOzc0mQBBm468L5lRGvlKV4zMt367tTbU8UMwyfVHcQagZg49RV1F
- LG2w==
-X-Gm-Message-State: ANoB5pl+XhwK3+Zp0io4RqnCzkmKCO/3BN4LTi0w89RwhhIzBg1qrAK0
- y30kHVmFWxfABwu29bWCfKTcr/aRi7w=
-X-Google-Smtp-Source: AA0mqf5kAylEwN1f1z/geWvHPKaBEM7dhEV26CI6JVa6TAFd/ygz/WT4blLi+EoqdUmjUtjDNS470g==
-X-Received: by 2002:ac8:46c3:0:b0:3a5:a877:5095 with SMTP id
- h3-20020ac846c3000000b003a5a8775095mr28777439qto.463.1669501407577; 
- Sat, 26 Nov 2022 14:23:27 -0800 (PST)
+ bh=7Xz52418OdRnw9GvHAsQFSLoRMblouGBu/lpqEIE7T4=;
+ b=tB2sT/WRO/GSoDqlEYfzdK4hQy3bdxfA5d8mXFJMlFCULWpnd1YTTrGB68glwVxX0H
+ vlt+DC7qV/YPCYrUOl+9ctWyyvhTSRFiR1btk3ejDWvYvtvFZKyWKb4Z2DIlc+nOYXjL
+ ht/8QW5ps1p7KHnVPIrTd9Dfp4R/oyb3dmrrz8qhEQhUAazOuO5OnAJHvArbFH95RI6W
+ NOOxLS+C/pkrC7c0flNiG0b4RlvAQOYNGnSwW/IyyzhUPUUJ/AkBHUUxQQlOHHcQf2hc
+ r+e1ab7q+LMi1t6p049y/fqLbn4BPVmAh8HaHM3g9lCOKcwAJYa3vaz6qcI5Umh7K3Rk
+ sS7g==
+X-Gm-Message-State: ANoB5pkLXgd//hyKiJolhelBZdu+AUlZE1hRMzsq/sT2S3bQ/Q05LG2r
+ YzAj3kAJSvWFUxBa2ScHK/v2vNxWGuE=
+X-Google-Smtp-Source: AA0mqf6R/Mi8D6LxLstTc1Hs6ZDVx1UdodWKWhi4q91ji9y+zTj3coE3A0XhFiXt2a3DBVS3YtoO4w==
+X-Received: by 2002:a37:34a:0:b0:6ea:8eb4:3898 with SMTP id
+ 71-20020a37034a000000b006ea8eb43898mr23715109qkd.588.1669501408264; 
+ Sat, 26 Nov 2022 14:23:28 -0800 (PST)
 Received: from localhost.localdomain ([2601:195:c000:2821:5ced:866d:36e0:6fcd])
  by smtp.gmail.com with ESMTPSA id
- y18-20020a05620a25d200b006eeb3165565sm5314286qko.80.2022.11.26.14.23.26
+ y18-20020a05620a25d200b006eeb3165565sm5314286qko.80.2022.11.26.14.23.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Nov 2022 14:23:27 -0800 (PST)
+ Sat, 26 Nov 2022 14:23:28 -0800 (PST)
 From: Ryan Cohen <rcohenprogramming@gmail.com>
 To: grub-devel@gnu.org
 Cc: Ryan Cohen <rcohenprogramming@gmail.com>
-Subject: [PATCH 1/2] vga_text: Prevent out-of-bounds writes to VGA text buffer
-Date: Sat, 26 Nov 2022 17:22:51 -0500
-Message-Id: <20221126222252.764937-2-rcohenprogramming@gmail.com>
+Subject: [PATCH 2/2] cmdline: Fix two related integer underflows
+Date: Sat, 26 Nov 2022 17:22:52 -0500
+Message-Id: <20221126222252.764937-3-rcohenprogramming@gmail.com>
 X-Mailer: git-send-email 2.38.1
 In-Reply-To: <20221126222252.764937-1-rcohenprogramming@gmail.com>
 References: <20221126222252.764937-1-rcohenprogramming@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::830;
- envelope-from=rcohenprogramming@gmail.com; helo=mail-qt1-x830.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::734;
+ envelope-from=rcohenprogramming@gmail.com; helo=mail-qk1-x734.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -80,31 +80,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Nov 2022 22:23:30 -0000
+X-List-Received-Date: Sat, 26 Nov 2022 22:23:31 -0000
 
-Coordinates passed to screen_write_char() did not have any checks to
-ensure they are not out-of-bounds. This adds an if statement to prevent
-out-of-bounds writes to the VGA text buffer.
+An unchecked decrement operation in cl_print() would cause a few
+integers to underflow. Where an output terminal's state is stored in
+cl_term, the values cl_term->ystart and cl_term->pos.y both underflow.
+
+This can be replicated with the following steps:
+
+1. Get to the GRUB command line
+2. Hold down the `d` key (or any key that enters a visible character)
+   until it fills the entire row
+3. Press `HOME` and then press `CTRL-k`. This will clear every
+   character entered in step 2
+4. Continuously press `CTRL-y` until the terminal scrolls the original
+   prompt ("grub> ") passed the terminal's top row. Now, no prompt
+   should be visible. This step causes cl_term->ystart to underflow
+5. Press `HOME` and then `d` (or any visible character). This can have
+   different visual effects for different systems, but it will always
+   cause cl_term->pos.y to underflow
+
+On BIOS systems, these underflows cause the output terminal to
+completely stop displaying anything. Characters can still be
+entered and commands can be run, but nothing will display on the
+terminal. From here, you can only get the display working by running a
+command to switch the current output terminal to a different type:
+
+terminal_output <OTHER_TERMINAL>
+
+On UEFI systems, these replication steps do not break the output
+terminal. Until you press `ENTER`, the cursor stops responding to input,
+but you can press `ENTER` after step 5 and the command line will
+work properly again. This patch is mostly important for BIOS systems
+where the output terminal is rendered unusable after the underflows
+occur.
+
+This patch adds two checks, one for each variable. It ensures that
+cl_term->ystart does not decrement passed 0. It also ensures that
+cl_term->pos.y does not get set passed the terminal's bottom row.
+
+When the previously listed replication steps are followed with this
+patch, the terminal's cursor will be set to the top row and the command
+line is still usable, even on BIOS systems.
 
 Signed-off-by: Ryan Cohen <rcohenprogramming@gmail.com>
 ---
- grub-core/term/i386/pc/vga_text.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ grub-core/normal/cmdline.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/term/i386/pc/vga_text.c b/grub-core/term/i386/pc/vga_text.c
-index 669d06fad..b88fa9d2e 100644
---- a/grub-core/term/i386/pc/vga_text.c
-+++ b/grub-core/term/i386/pc/vga_text.c
-@@ -63,7 +63,8 @@ static grub_uint8_t cur_color = 0x7;
- static void
- screen_write_char (int x, int y, short c)
- {
--  VGA_TEXT_SCREEN[y * COLS + x] = grub_cpu_to_le16 (c);
-+  if (x < COLS && y < ROWS && x >= 0 && y >= 0)
-+    VGA_TEXT_SCREEN[y * COLS + x] = grub_cpu_to_le16 (c);
+diff --git a/grub-core/normal/cmdline.c b/grub-core/normal/cmdline.c
+index 61f098244..781f6bc6f 100644
+--- a/grub-core/normal/cmdline.c
++++ b/grub-core/normal/cmdline.c
+@@ -219,6 +219,8 @@ cl_set_pos (struct cmdline_term *cl_term, grub_size_t lpos)
+   cl_term->pos.x = (cl_term->prompt_len + lpos) % cl_term->width;
+   cl_term->pos.y = cl_term->ystart
+     + (cl_term->prompt_len + lpos) / cl_term->width;
++  if (cl_term->pos.y >= cl_term->height)
++    cl_term->pos.y = cl_term->height - 1;
+   grub_term_gotoxy (cl_term->term, cl_term->pos);
  }
  
- static short
+@@ -248,7 +250,10 @@ cl_print (struct cmdline_term *cl_term, grub_uint32_t c,
+ 	{
+ 	  cl_term->pos.x = 0;
+ 	  if (cl_term->pos.y >= (unsigned) (cl_term->height - 1))
+-	    cl_term->ystart--;
++    {
++      if (cl_term->ystart > 0)
++        cl_term->ystart--;
++    }
+ 	  else
+ 	    cl_term->pos.y++;
+ 	  grub_putcode ('\n', cl_term->term);
 -- 
 2.38.1
 
