@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ozwiB-0007Qd-Sf
-	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:31 -0500
+	id 1ozwiC-0007Qr-8z
+	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1ozwi8-0007O2-05
- for grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:28 -0500
-Received: from szxga01-in.huawei.com ([45.249.212.187])
+ id 1ozwiA-0007Pk-LM
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:30 -0500
+Received: from szxga08-in.huawei.com ([45.249.212.255])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1ozwhn-0000jA-Gc
- for grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:09 -0500
-Received: from dggemv711-chm.china.huawei.com (unknown [172.30.72.56])
- by szxga01-in.huawei.com (SkyGuard) with ESMTP id 4NLxQK2SwXzqSnn;
- Tue, 29 Nov 2022 17:10:49 +0800 (CST)
+ id 1ozwi7-0000zp-HG
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:30 -0500
+Received: from dggemv703-chm.china.huawei.com (unknown [172.30.72.54])
+ by szxga08-in.huawei.com (SkyGuard) with ESMTP id 4NLxVb5gyRz15N1F;
+ Tue, 29 Nov 2022 17:14:31 +0800 (CST)
 Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
- dggemv711-chm.china.huawei.com (10.1.198.66) with Microsoft SMTP Server
+ dggemv703-chm.china.huawei.com (10.3.19.46) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.31; Tue, 29 Nov 2022 17:14:50 +0800
+ 15.1.2375.31; Tue, 29 Nov 2022 17:14:51 +0800
 Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
  (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Tue, 29 Nov
- 2022 17:14:50 +0800
+ 2022 17:14:51 +0800
 From: t.feng <fengtao40@huawei.com>
 To: <grub-devel@gnu.org>
 CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
  <zhaowei23@huawei.com>
-Subject: [PATCH V2 1/9] fs/affs:Fix memory leaks in grub_affs_create_node
-Date: Tue, 29 Nov 2022 17:14:07 +0800
-Message-ID: <20221129091415.759389-2-fengtao40@huawei.com>
+Subject: [PATCH V2 4/9] fs/ntfs: Fix memory leak in  grub_ntfs_read_symlink
+Date: Tue, 29 Nov 2022 17:14:10 +0800
+Message-ID: <20221129091415.759389-5-fengtao40@huawei.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20221129091415.759389-1-fengtao40@huawei.com>
 References: <20221129091415.759389-1-fengtao40@huawei.com>
@@ -39,8 +39,8 @@ X-Originating-IP: [10.44.134.232]
 X-ClientProxiedBy: dggems704-chm.china.huawei.com (10.3.19.181) To
  kwepemm600019.china.huawei.com (7.193.23.64)
 X-CFilter-Loop: Reflected
-Received-SPF: pass client-ip=45.249.212.187; envelope-from=fengtao40@huawei.com;
- helo=szxga01-in.huawei.com
+Received-SPF: pass client-ip=45.249.212.255; envelope-from=fengtao40@huawei.com;
+ helo=szxga08-in.huawei.com
 X-Spam_score_int: -41
 X-Spam_score: -4.2
 X-Spam_bar: ----
@@ -58,73 +58,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Nov 2022 09:15:28 -0000
+X-List-Received-Date: Tue, 29 Nov 2022 09:15:30 -0000
 
-hashtable is unfreed in case GRUB_AFFS_FILETYPE_HARDLINK if
-grub_disk_read failed. Because, if grub_affs_create_node
-return not zero, the hashtable should be freed.
-By the way hashtable is unused in grub_affs_create_node, so we can
-remove the parameter and take care of it in grub_affs_iterate_dir.
-(which one allocate the memory and it should be responsible for
-releasing)
+Fix memory leaks in grub_ntfs_read_symlink.
 
-This is why commit ebf32bc4e9(fs/affs: Fix resource leaks), missing
-this memory leak.
-
-Fixs: ebf32bc4e9(fs/affs: Fix resource leaks)
+Fixes: 5773fb641(Support NTFS reparse points.)
 
 Signed-off-by: "t.feng" <fengtao40@huawei.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/fs/affs.c | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ grub-core/fs/ntfs.c | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/grub-core/fs/affs.c b/grub-core/fs/affs.c
-index 631d3d58a..ed606b3f1 100644
---- a/grub-core/fs/affs.c
-+++ b/grub-core/fs/affs.c
-@@ -321,7 +321,6 @@ static int
- grub_affs_create_node (grub_fshelp_node_t dir,
- 		       grub_fshelp_iterate_dir_hook_t hook, void *hook_data,
- 		       struct grub_fshelp_node **node,
--		       grub_uint32_t **hashtable,
- 		       grub_uint32_t block, const struct grub_affs_file *fil)
- {
-   struct grub_affs_data *data = dir->data;
-@@ -332,10 +331,7 @@ grub_affs_create_node (grub_fshelp_node_t dir,
+diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntfs.c
+index 3511e4e2c..bbdbe24ad 100644
+--- a/grub-core/fs/ntfs.c
++++ b/grub-core/fs/ntfs.c
+@@ -654,7 +654,7 @@ grub_ntfs_read_symlink (grub_fshelp_node_t node)
+   struct grub_ntfs_file *mft;
+   struct symlink_descriptor symdesc;
+   grub_err_t err;
+-  grub_uint8_t *buf16;
++  grub_uint8_t *buf16 = NULL;
+   char *buf, *end;
+   grub_size_t len;
+   grub_uint8_t *pa;
+@@ -667,20 +667,20 @@ grub_ntfs_read_symlink (grub_fshelp_node_t node)
+     return NULL;
  
-   *node = grub_zalloc (sizeof (**node));
-   if (!*node)
--    {
--      grub_free (*hashtable);
--      return 1;
--    }
-+    return 1;
+   if (read_mft (mft->data, mft->buf, mft->ino))
+-    return NULL;
++    goto fail;
  
-   (*node)->data = data;
-   (*node)->block = block;
-@@ -395,7 +391,6 @@ grub_affs_create_node (grub_fshelp_node_t dir,
- 
-   if (hook ((char *) name_u8, type, *node, hook_data))
+   pa = locate_attr (&mft->attr, mft, GRUB_NTFS_AT_SYMLINK);
+   if (pa == NULL)
      {
--      grub_free (*hashtable);
-       *node = 0;
-       return 1;
+       grub_error (GRUB_ERR_BAD_FS, "no $SYMLINK in MFT 0x%llx",
+ 		  (unsigned long long) mft->ino);
+-      return NULL;
++      goto fail;
      }
-@@ -460,11 +455,11 @@ grub_affs_iterate_dir (grub_fshelp_node_t dir,
- 	  if (grub_errno)
- 	    goto fail;
  
--	  if (grub_affs_create_node (dir, hook, hook_data, &node, &hashtable,
--				     next, &file))
-+	  if (grub_affs_create_node (dir, hook, hook_data, &node, next, &file))
- 	    {
- 	      /* Node has been replaced in function. */
- 	      grub_free (orig_node);
-+	      grub_free (hashtable);
- 	      return 1;
- 	    }
+   err = read_attr (&mft->attr, (grub_uint8_t *) &symdesc, 0,
+ 		   sizeof (struct symlink_descriptor), 1, 0, 0);
+   if (err)
+-    return NULL;
++    goto fail;
  
+   switch (grub_cpu_to_le32 (symdesc.type))
+     {
+@@ -697,23 +697,22 @@ grub_ntfs_read_symlink (grub_fshelp_node_t node)
+     default:
+       grub_error (GRUB_ERR_BAD_FS, "symlink type invalid (%x)",
+ 		  grub_cpu_to_le32 (symdesc.type));
+-      return NULL;
++      goto fail;
+     }
+ 
+   buf16 = grub_malloc (len);
+   if (!buf16)
+-    return NULL;
++    goto fail;
+ 
+   err = read_attr (&mft->attr, buf16, off, len, 1, 0, 0);
+   if (err)
+-    return NULL;
++    goto fail;
+ 
+   buf = get_utf8 (buf16, len / 2);
+   if (!buf)
+-    {
+-      grub_free (buf16);
+-      return NULL;
+-    }
++    goto fail;
++
++  grub_free (mft->buf);
+   grub_free (buf16);
+ 
+   for (end = buf; *end; end++)
+@@ -728,6 +727,11 @@ grub_ntfs_read_symlink (grub_fshelp_node_t node)
+       end -= 6;
+     }
+   return buf;
++
++ fail:
++  grub_free (mft->buf);
++  grub_free (buf16);
++  return NULL;
+ }
+ 
+ static int
 -- 
 2.27.0
 
