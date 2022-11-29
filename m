@@ -1,33 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p012g-0008GH-N5
-	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2022 08:52:58 -0500
+	id 1p0182-0000lH-Vt
+	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2022 08:58:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p012e-0008G5-R7
- for grub-devel@gnu.org; Tue, 29 Nov 2022 08:52:56 -0500
+ id 1p0180-0000l6-NZ
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 08:58:28 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p012d-0000zv-Aq
- for grub-devel@gnu.org; Tue, 29 Nov 2022 08:52:56 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45216 "EHLO
+ id 1p017z-0001kY-7O
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 08:58:28 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45224 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2164094AbiK2Nwu (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 29 Nov 2022 14:52:50 +0100
+ id S2161637AbiK2N6Y (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 29 Nov 2022 14:58:24 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 29 Nov 2022 14:52:48 +0100
+Date: Tue, 29 Nov 2022 14:58:23 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Ryan Cohen <rcohenprogramming@gmail.com>
+To: Gary Lin <glin@suse.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/2] Fix command line underflows and out-of-bounds write
-Message-ID: <20221129135248.au5uguehvhfgrley@tomti.i.net-space.pl>
-References: <20221126222252.764937-1-rcohenprogramming@gmail.com>
+Subject: Re: [PATCH v2] loader: Ensure the newc pathname is NULL-terminated
+Message-ID: <20221129135823.uhto6obxzianz2f2@tomti.i.net-space.pl>
+References: <20221125073735.23638-1-glin@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20221126222252.764937-1-rcohenprogramming@gmail.com>
+In-Reply-To: <20221125073735.23638-1-glin@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,30 +48,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Nov 2022 13:52:57 -0000
+X-List-Received-Date: Tue, 29 Nov 2022 13:58:28 -0000
 
-On Sat, Nov 26, 2022 at 05:22:50PM -0500, Ryan Cohen wrote:
-> Hello everyone,
+On Fri, Nov 25, 2022 at 03:37:35PM +0800, Gary Lin via Grub-devel wrote:
+> Per "man 5 cpio", the namesize in the cpio header includes the trailing
+> NUL byte of the pathname and the pathname is followed by NUL bytes, but
+> the current implementation ignores the trailing NUL byte when making
+> the newc header. Although make_header() tries to pad the pathname string,
+> the padding won't happen when strlen(name) + sizeof(struct newc_head)
+> is a multiple of 4, and the non-NULL-terminated pathname may lead to
+> unexpected results.
 >
-> I was messing around in the GRUB command line and I found two related
-> integer underflows that occur on all platforms. I also found an
-> out-of-bounds write that occurs only on i386 systems using the VGA text
-> terminal. This out-of-bounds write is caused by one of the underflows,
-> but I've included 2 patches so that each bug is fixed.
+> Assume that a file is created with 'echo -n aaaa > /boot/test12' and
+> loaded by grub2:
 >
-> This is my first patch submission for GRUB, so please let me know if
-> there is anything I should change or fix. I really appreciate feedback!
+>     linux /boot/vmlinuz
+>     initrd newc:test12:/boot/test12 /boot/initrd
 >
-> Thanks to Daniel Kiper for helping me figure out the process of
-> submitting a patch. :)
+> The initrd command eventually invoked grub_initrd_load() and sent
+> 't''e''s''t''1''2' to make_header() to generate the header:
 >
-> Ryan Cohen (2):
->   vga_text: Prevent out-of-bounds writes to VGA text buffer
->   cmdline: Fix two related integer underflows
+> 00000070  30 37 30 37 30 31 33 30  31 43 41 30 44 45 30 30  |070701301CA0DE00|
+> 00000080  30 30 38 31 41 34 30 30  30 30 30 33 45 38 30 30  |0081A4000003E800|
+> 00000090  30 30 30 30 36 34 30 30  30 30 30 30 30 31 36 33  |0000640000000163|
+> 000000a0  37 36 45 34 35 32 30 30  30 30 30 30 30 34 30 30  |76E4520000000400|
+> 000000b0  30 30 30 30 30 38 30 30  30 30 30 30 31 33 30 30  |0000080000001300|
+> 000000c0  30 30 30 30 30 30 30 30  30 30 30 30 30 30 30 30  |0000000000000000|
+> 000000d0  30 30 30 30 30 36 30 30  30 30 30 30 30 30 74 65  |00000600000000te|
+>                                                                   ^namesize
+> 000000e0  73 74 31 32 61 61 61 61  30 37 30 37 30 31 30 30  |st12aaaa07070100|
+>                    ^^ end of the pathname
+>
+> Since strlen("test12") + sizeof(struct newc_head) is 116 = 29 * 4,
+> make_header() didn't pad the pathname, and the file content followed
+> "test12" immediately. This violates the cpio format and may trigger such
+> error during linux boot:
+>
+>     Initramfs unpacking failed: ZSTD-compressed data is trunc
+>
+> To avoid the potential problems, this commit counts the trailing NUL byte
+> in when calling make_header() and adjusts the initrd size accordingly.
+>
+> Now the header becomes
+>
+> 00000070  30 37 30 37 30 31 33 30  31 43 41 30 44 45 30 30  |070701301CA0DE00|
+> 00000080  30 30 38 31 41 34 30 30  30 30 30 33 45 38 30 30  |0081A4000003E800|
+> 00000090  30 30 30 30 36 34 30 30  30 30 30 30 30 31 36 33  |0000640000000163|
+> 000000a0  37 36 45 34 35 32 30 30  30 30 30 30 30 34 30 30  |76E4520000000400|
+> 000000b0  30 30 30 30 30 38 30 30  30 30 30 30 31 33 30 30  |0000080000001300|
+> 000000c0  30 30 30 30 30 30 30 30  30 30 30 30 30 30 30 30  |0000000000000000|
+> 000000d0  30 30 30 30 30 37 30 30  30 30 30 30 30 30 74 65  |00000700000000te|
+>                                                                   ^namesize
+> 000000e0  73 74 31 32 00 00 00 00  61 61 61 61 30 37 30 37  |st12....aaaa0707|
+>                       ^^ end of the pathname
+>
+> Besides the trailing NUL byte, make_header() pads 3 more NUL bytes, and
+> the user can safely read the pathname without a further check.
+>
+> To conform to the cpio format, the headers for "TRAILER!!!" are also
+> adjusted to include the trailing NUL byte, not ignore it.
+>
+> Signed-off-by: Gary Lin <glin@suse.com>
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> for both patches...
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Thank you for finding and fixing these issues!
+Thank you!
 
 Daniel
 
