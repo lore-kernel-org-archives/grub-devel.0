@@ -1,67 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p01RY-0007Jp-8y
+	id 1p01RY-0007KE-T9
 	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2022 09:18:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p01RW-0007JX-NB
- for grub-devel@gnu.org; Tue, 29 Nov 2022 09:18:38 -0500
-Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
+ id 1p01RQ-0007J9-N7
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 09:18:37 -0500
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p01RS-0005RZ-2a
- for grub-devel@gnu.org; Tue, 29 Nov 2022 09:18:38 -0500
-Received: by mail-pj1-x1031.google.com with SMTP id
- x13-20020a17090a46cd00b00218f611b6e9so13581683pjg.1
- for <grub-devel@gnu.org>; Tue, 29 Nov 2022 06:18:33 -0800 (PST)
+ id 1p01RP-0005R3-0P
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 09:18:32 -0500
+Received: by mail-pl1-x629.google.com with SMTP id y4so13539306plb.2
+ for <grub-devel@gnu.org>; Tue, 29 Nov 2022 06:18:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=UHwM0RZjiY5LA/e3k5TGgTH/Re9vcfrLXAG1W0+aA+s=;
- b=BlPZi92ILeJIl41GEQ7glsARoOAhXxA7MzeUAkG4mnzfYA7DvGkPVC1GfsTg4eYNzV
- JW8YZtMy92ex0z86BePHeFcXd07shIto5nGGuybamgINyhnter7iqMNRSvWScXs51nhl
- Gttu64zF9cvmDPHCApZo+N04cAutsTqnNYC5R2Ch1UQp5i6hv2snMq3ihSU5D2WTua79
- 3c/0FceyzEHr0/3FWhFslB2Hki/ruF9Zny7Z/aJfJ/sSS7eDV4OAzLX8KXydXU0J3QID
- SmAxwxbyNUdSXqTlB3J9h+tdsGJVo4zJFNj8Zr4B8zL3Tx2NCDt/5nwkkQ0Caul3+MVZ
- nzzQ==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:from:to:cc:subject:date:message-id:reply-to;
+ bh=cTIRchyqnHK+N+BubAocvIAWBGAKMPasnuz+ETkYfmo=;
+ b=I65IS+YWwGlILQGQDORniMHksP/+5+M/YuXY6+33akSl95J6v5QsYhLUmUHsZqz2DA
+ ZLSEiShf/2IPc9uPgN26MhMItCpXHMS2VYIK2g2shov9UkrQvFnK6mfBIqYxdSgvCm3C
+ zVV0cxetdZRhuXrYIhjYo2wxSCixl4TpsKmylHVQ3VbFBQC6byigNpo54kIo6DeMB/vA
+ OHQWZLGxaV5ZRuXK5Q7Tm0bTwah40qOC3xUsc8g5B2cQi+nrbiK+3vlVHATOTbovIicQ
+ hLZQpY2iMlL30couxTNbb81hOU5ieL/XIGDACFO1Ug4lMDXpwwQAqEX29rqrcIrB8xRG
+ 6nXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=UHwM0RZjiY5LA/e3k5TGgTH/Re9vcfrLXAG1W0+aA+s=;
- b=Kdh13zeVdaa4Qz7EMy4HvGA/tWnly6f8Qeu5LZ+a700vuYUTgVWR9Sle55CEKVZISS
- sozz5Vn+DV9YejKcZhMUN4rZTlNPabzTPRe/wgVsKWX5bJk0yARBxI26qd0ysTPxgT4r
- AVrvMStcUJQWK/8Oym6W7Jt2SNZUqmP+NsL/xqcUqurH3zzWlMv+wA92fKGmhTPWHX8T
- iDK38UAweGZa3HzPoKDoawxgpN/gY0vlEFN3HURg697NJJoZGyRQ/31Bv98GhG+eXu9C
- euHb+MVg1120+5WVlYhgCFbgScyRssoQixo9YVN4FAc4vowoemMgqPhltARYJsTK3Wbd
- FcWQ==
-X-Gm-Message-State: ANoB5plFF2Ksa9nEjil8zeYmffNdbiqpygmp/wNvR6bRsPmq19hRswuw
- PVcywm9ePJuQHEgpYt0StG4GSrg6zYc=
-X-Google-Smtp-Source: AA0mqf5QrFQ5jK+G7eUgTJM6cXUPoaNI0pVa/nJPL8j5M4XrWv4m1FluiPb9ZX9ZlASjaSsRT5hqJA==
-X-Received: by 2002:a17:90b:2642:b0:219:55d5:f30a with SMTP id
- pa2-20020a17090b264200b0021955d5f30amr2141388pjb.23.1669731512786; 
- Tue, 29 Nov 2022 06:18:32 -0800 (PST)
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=cTIRchyqnHK+N+BubAocvIAWBGAKMPasnuz+ETkYfmo=;
+ b=RcahI0XDEQZwrGzql10lsp5iWUt3Bgu1cYw648kH5DM9f0lWI4VqYMldO5zzj0QgdX
+ QVCINeiq06zMt/IbSTNVJy9eIchWDx7TPPXV+Y0pilhdXacgS+GduT4ZTY8rGT4t0VyB
+ Tv2Wbc6THH1H4nWPBP+pEIfJO9OP9uz/SjzfULKf9Y2vpPszn92y2WgqP4+j9S+54a7X
+ KyHXVRi2YJRMyGCu4UxlWXbdfTHcIXHrBof2p1t0jXWNjuGoNQ+9op/NAiNl40YNmoVT
+ RsSg4gHgUPbXb/1JFCYEvnnhfV906lcjlmEnwcpkfAQ6A2RdVkESzPtEAysx3h62rycb
+ D/Gw==
+X-Gm-Message-State: ANoB5pn1dQCunDaGZQguVdf4rN0nLJCLbL5n6ceS9G7piIxNizV8Ap7W
+ KzB6Rr1hj1EdNiMyCvJ9tPq7YNLGaz0=
+X-Google-Smtp-Source: AA0mqf5TX36F4lhe4Lt7sxUyeWP7MZAr/sJ1kdqo/J+V+75sraGvTi2aQrI+ln3bdsru/F/LpcV45A==
+X-Received: by 2002:a17:902:e983:b0:189:651c:efb4 with SMTP id
+ f3-20020a170902e98300b00189651cefb4mr22699935plb.89.1669731508449; 
+ Tue, 29 Nov 2022 06:18:28 -0800 (PST)
 Received: from localhost.localdomain
  (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- x11-20020aa7940b000000b0056da63c8515sm1600239pfo.91.2022.11.29.06.18.31
+ x11-20020aa7940b000000b0056da63c8515sm1600239pfo.91.2022.11.29.06.18.27
+ for <grub-devel@gnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Nov 2022 06:18:32 -0800 (PST)
+ Tue, 29 Nov 2022 06:18:28 -0800 (PST)
 From: Zhang Boyang <zhangboyang.id@gmail.com>
 To: grub-devel@gnu.org
-Cc: Zhang Boyang <zhangboyang.id@gmail.com>
-Subject: [PATCH 2/2] mm: Preallocate some space when adding new regions
-Date: Tue, 29 Nov 2022 22:17:34 +0800
-Message-Id: <20221129141734.123708-3-zhangboyang.id@gmail.com>
+Subject: [PATCH 0/2] mm: Better handling of adding new regions
+Date: Tue, 29 Nov 2022 22:17:32 +0800
+Message-Id: <20221129141734.123708-1-zhangboyang.id@gmail.com>
 X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20221129141734.123708-1-zhangboyang.id@gmail.com>
-References: <20221129141734.123708-1-zhangboyang.id@gmail.com>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x1031.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pl1-x629.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -81,60 +77,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Nov 2022 14:18:39 -0000
+X-List-Received-Date: Tue, 29 Nov 2022 14:18:38 -0000
 
-When grub_memalign() encounters out-of-memory, it will try
-grub_mm_add_region_fn() to request more memory from system firmware.
-However, it doesn't preallocate memory space for future allocation
-requests. In extreme cases, it requires one call to
-grub_mm_add_region_fn() for each memory allocation request, which may be
-too slow if those requests are small (e.g. about 4KB).
+This patchset is splitted from the patch at
+https://lists.gnu.org/archive/html/grub-devel/2022-10/msg00077.html
 
-This patch introduces GRUB_MM_HEAP_GROW, the minimal heap growth
-granularity. The new region size is now set to the bigger one of
-original value and GRUB_MM_HEAP_GROW. Thus, it will result in some
-memory space preallocated if current allocations request is small.
+Sending as new patchset since some part of previous patchset have been
+merged.
 
-The value of GRUB_MM_HEAP_GROW is set to 1MB. If this value is smaller,
-the cost of small memory allocations will be higher. If this value is
-larger, more memory will be wasted and it might cause out-of-memory on
-machines with small amount of RAM.
+Changes:
+Renamed `guarantee` to `bound`.
+New region size is now adjuested before comparing to GRUB_MM_HEAP_GROW.
+(i.e. GRUB_MM_HEAP_GROW now doesn't take management cost into account)
 
-Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
----
- grub-core/kern/mm.c       | 3 +++
- include/grub/mm_private.h | 3 +++
- 2 files changed, 6 insertions(+)
+Best Regards,
+Zhang Boyang
 
-diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index 973cb6b15..83c618c5b 100644
---- a/grub-core/kern/mm.c
-+++ b/grub-core/kern/mm.c
-@@ -452,6 +452,9 @@ grub_memalign (grub_size_t align, grub_size_t size)
-       if (grub_add (bound, GRUB_MM_MAX_COST, &grow))
- 	goto fail;
- 
-+      /* Calculate optimal size of heap growth. */
-+      grow = grub_max (grow, GRUB_MM_HEAP_GROW);
-+
-       /* Request additional pages, contiguous */
-       count++;
- 
-diff --git a/include/grub/mm_private.h b/include/grub/mm_private.h
-index f212110e4..268fbf094 100644
---- a/include/grub/mm_private.h
-+++ b/include/grub/mm_private.h
-@@ -104,6 +104,9 @@ typedef struct grub_mm_region
-  */
- #define GRUB_MM_MAX_COST 0x1000
- 
-+/* Minimal heap growth granularity when existing heap space is exhausted. */
-+#define GRUB_MM_HEAP_GROW 0x100000
-+
- #ifndef GRUB_MACHINE_EMU
- extern grub_mm_region_t EXPORT_VAR (grub_mm_base);
- #endif
--- 
-2.30.2
 
 
