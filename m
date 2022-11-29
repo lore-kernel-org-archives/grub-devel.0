@@ -1,77 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p07A9-0003PJ-Io
-	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2022 15:25:05 -0500
+	id 1p08rJ-00089T-4b
+	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2022 17:13:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1p07A6-0003ON-3G
- for grub-devel@gnu.org; Tue, 29 Nov 2022 15:25:02 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
+ id 1p08rH-000881-Dm
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 17:13:43 -0500
+Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1p07A3-0005M3-7S
- for grub-devel@gnu.org; Tue, 29 Nov 2022 15:25:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1669753497;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=kQX2Z1iBzNY+m32/r7XfEMuuak8kZN0D32Ng3p7DZO0=;
- b=F1M1ex1Q/T51H1vk/hhsKFNKaXgZOJKQWkrYKzy29jwFk4E44R3U7p7MWFTD1glh9wJv9q
- sRVv1ojFSXopq3tVGcaEHry3gEl6cWp1FtMf+IucC8zJpf7C6lVMIABxhuI8IFE6iEyWzx
- bVI/ngthYqWfjArMX5Cf1FguauAlFAQ=
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-237-E6WFCJtxP0WUF1tnqg4B7A-1; Tue, 29 Nov 2022 15:24:55 -0500
-X-MC-Unique: E6WFCJtxP0WUF1tnqg4B7A-1
-Received: by mail-qv1-f70.google.com with SMTP id
- mr7-20020a056214348700b004c6806b646dso21805197qvb.14
- for <grub-devel@gnu.org>; Tue, 29 Nov 2022 12:24:55 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
+ id 1p08rF-0001QK-37
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 17:13:43 -0500
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 0BAE83F122
+ for <grub-devel@gnu.org>; Tue, 29 Nov 2022 22:13:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1669760016;
+ bh=hmcq6FgckCnQyQJqumUgxN/K52EJf3g6Rlq4Jvb27NQ=;
+ h=From:To:Subject:Date:Message-Id:MIME-Version;
+ b=ohj0T9pI03GW85VXBJAVfNWQlYC7G+dbs6tNBuA6u8hBDYQKCbG91kCKULbi3TKR8
+ UnW6uweWx3Ys3vUlOQRDZAnHPWYJJdx0lQzHrMCatM5OUoAecyG7Fxq9gQhsw7FcvZ
+ JgpDkcexvZZ3iyYkrk3NzvFvxLHfy8ke+sKsnV37IetSRl8Cc260q8IxE7hLrNZQMT
+ 5Qtb8lMogarbsppDAUFz8YhixHsbRuIM7PiSKFQOnKs4EAwE+y8z/fm6U1aFfV1LxQ
+ Euf26Kp6I1cft1+Q/mV8vM9zyu5ONajw4P9c27cwx2bLjvet8XVTWpN6NnEaGHm6t4
+ TqE+lw2jBpSvQ==
+Received: by mail-wm1-f70.google.com with SMTP id
+ c10-20020a7bc84a000000b003cf81c2d3efso31723wml.7
+ for <grub-devel@gnu.org>; Tue, 29 Nov 2022 14:13:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:to:from
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=kQX2Z1iBzNY+m32/r7XfEMuuak8kZN0D32Ng3p7DZO0=;
- b=SKGVxNuNuHFzjA8hdqvVuz+MOcWyj1lxs91xuqTK+krSckrwe97ItOdW/GlElLG2e/
- PLQevI0WM0u55HgEabzC24Tj0zaBYnOBI0f5Q1mauCxV8ZzWMOf07yFfDlVoLs9M7tNR
- TvEeaC3CaNU4+Kb5tHcErXwabNwTZCJ66/jdC3mHZiQmYxsRZUDclUieO1z7ausJGGZK
- g9T9MuJ8vprmXgOSx6+uF/ZFlcXXablG/LAr6gVDT9ahKMwV67/GgOdKyrtWNAnATq1l
- AACaiMJnqPhGJHZ+kKpcnPXHzzgOBv3yYXIKgeQb7MrlVi207AoAq+I8iHmeayxoS8aW
- PWmg==
-X-Gm-Message-State: ANoB5pn3atafNKybfaxXpes2OGx7cwdRPg7jlrLfB4D66g9DllONVXq4
- Y1nMlNoORZsiZ86lvbL2KebNP1BGUg+GLKwjwo/dxKPlIkES/Y/MwBbIpBRBXe0Ja6hiKUxsyEx
- vxVIEff4SYYw=
-X-Received: by 2002:a0c:eacd:0:b0:4b1:166:bd26 with SMTP id
- y13-20020a0ceacd000000b004b10166bd26mr38053227qvp.21.1669753495167; 
- Tue, 29 Nov 2022 12:24:55 -0800 (PST)
-X-Google-Smtp-Source: AA0mqf4EJkD0HndhwvSPoH4JdS7G/uKpUyu2Rc6xsxKLAHX1NMPuQMUkkfmfWrLodqAC0SrCLTbd4A==
-X-Received: by 2002:a0c:eacd:0:b0:4b1:166:bd26 with SMTP id
- y13-20020a0ceacd000000b004b10166bd26mr38053188qvp.21.1669753494646; 
- Tue, 29 Nov 2022 12:24:54 -0800 (PST)
-Received: from localhost ([2600:4040:520a:8800:7d1c:f0a7:5c44:ed0e])
- by smtp.gmail.com with ESMTPSA id
- l17-20020a37f911000000b006fc447eebe5sm10964927qkj.27.2022.11.29.12.24.54
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=hmcq6FgckCnQyQJqumUgxN/K52EJf3g6Rlq4Jvb27NQ=;
+ b=xWxrrXdrj29v4p3geshdH8xCbE5zLZgrEHZuf5CQJwIfInZI5YnjmIyFyZbpTu4rw2
+ 2jy1SXbh4+aAamhTD05HFmd46VRtLrZ6EBtfXFw9Trepi2VJtQOCe7DYl2l/koSgFrRd
+ Xhkm2a480kpM68Wnu3uSKHLzBi4hYWTUPK+0s9lWzQ1o6uQIwalBvN885QWlpJ6WCEc9
+ Yy8zzyoDiBx8HSTuDztvf1BjvUsDtREBmQL4e7Mqh9vQNNFWJnUU3B5H+yOmQiaOehhU
+ /IFsvPGnVHqnUVWEvPqoUe1CWB8yANlZDs9n1yhAUVyCXfxHgcTbqohJv/LHsI+LF0Dq
+ /1zQ==
+X-Gm-Message-State: ANoB5pnIzqRFtd1K81EPH7GF9IUhrxX2/CX+AvZC1EgUKptCDo8HrLZR
+ 3dVuh24mx9NY+2/1OTU45goO+/wWPt7VK1d0uGZ8mdzN5T59yqI/PUeggGYWYqg1C+6nhsCpYcS
+ 2pSsBUZYtnS9VmIAkMZAYoPK98P89
+X-Received: by 2002:a05:600c:1826:b0:3cf:608b:1b6a with SMTP id
+ n38-20020a05600c182600b003cf608b1b6amr35945722wmp.20.1669760015463; 
+ Tue, 29 Nov 2022 14:13:35 -0800 (PST)
+X-Google-Smtp-Source: AA0mqf4CyvlpPRag9lZmSKM+2/j09d6+osau2N7WAH26d17Fh2ZUYODg/5YYfw648Jz20KQbvaFALw==
+X-Received: by 2002:a05:600c:1826:b0:3cf:608b:1b6a with SMTP id
+ n38-20020a05600c182600b003cf608b1b6amr35945704wmp.20.1669760015006; 
+ Tue, 29 Nov 2022 14:13:35 -0800 (PST)
+Received: from localhost ([137.220.91.195]) by smtp.gmail.com with ESMTPSA id
+ j11-20020a05600c190b00b003b47e75b401sm3771066wmq.37.2022.11.29.14.13.34
+ for <grub-devel@gnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Nov 2022 12:24:54 -0800 (PST)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Steve McIntyre <steve@einval.com>, grub-devel@gnu.org
-Subject: Re: Fonts and theming and what to do in future with SB
-In-Reply-To: <20221129183523.GN3245702@tack.einval.com>
-References: <20221129183523.GN3245702@tack.einval.com>
-Date: Tue, 29 Nov 2022 15:24:51 -0500
-Message-ID: <jlgk03dld9o.fsf@redhat.com>
+ Tue, 29 Nov 2022 14:13:34 -0800 (PST)
+From: Dimitri John Ledkov <dimitri.ledkov@canonical.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] util/grub.d/30_uefi-firmware.in: Re-arrange if conditions
+Date: Tue, 29 Nov 2022 22:13:27 +0000
+Message-Id: <20221129221327.2588864-1-dimitri.ledkov@canonical.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=185.125.188.122;
+ envelope-from=dimitri.ledkov@canonical.com;
+ helo=smtp-relay-internal-0.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -85,111 +87,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Nov 2022 20:25:02 -0000
+X-List-Received-Date: Tue, 29 Nov 2022 22:13:43 -0000
 
---=-=-=
-Content-Type: text/plain
+Only perform call to fwsetup if one is on EFI platform. On all other
+platorms fwsetup command does not exists, and thus returns 0 and a
+useless uefi-firmware menuentry gets generated.
 
-Steve McIntyre <steve@einval.com> writes:
+Signed-off-by: Dimitri John Ledkov <dimitri.ledkov@canonical.com>
+---
+ util/grub.d/30_uefi-firmware.in | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-> Hey folks!
->
-> So, with the latest set of GRUB CVE patches we've fixed up a bunch of
-> potential crashes in font-handling code that could lead to Secure Boot
-> holes. These are good and useful fixes, and thanks to Zhang Boyang and
-> everyone else involved!
->
-> There were also a few other changes:
->
->  * In SB mode, refuse to load fonts from outside of the signed GRUB
->    image
->  * Restrictions to image dimensions
->  * Fix integer overflow in fbutil
->
-> Locking down fonts here has caused some issues that I've seen.
->
-> We didn't update the config generation code in util/grub.d, so we're
-> still generating grub.cfg files that will try (and fail!) to load
-> fonts from other locations at runtime in SB mode. This causes ugly
-> errors, and also causes GRUB to fail to set up video as normal. We can
-> fix this, but it would be nice to agree on something upstream rather
-> than as diverging distro patches.
->
-> AFAIK Chris Coulson has a patch for the font loader to cause it to try
-> loading fonts from the embedded memdisk first. Is that the best
-> approach? If so, what fonts should we be embedding in the signed
-> image? It's a tradeoff between size and functionality, of course -
-> some people are happy with just "unicode" while others may want a
-> wider choice for added theming options. Is the size an issue for most
-> people?
->
-> Or... Could/should we look at options to sign fonts separately? I've
-> heard suggestions to embed them into faked-up modules that we could
-> load with insmod, but of course we don't support signing modules yet
-> anyway... :-)
-
-I personally don't like that we *pretend* we do have signed modules -
-that is, we pretend that `insmod` works when it doesn't.  (I am
-ambivalent on whether we should have signed standalone module support in
-general.)  So while I appreciate Chris's patch and am shipping it, I
-don't think faking `loadfont` too is a good longer-term solution.
-
-I understood that these kinds of decisions have been made because it's
-easier than patching the config generation code.  I know we're getting
-into "boil the ocean" territory, but maybe there's work that could be
-done to improve that situation?  In general the feedback I've been
-getting on grub config is that it would be nice if we had less of it,
-for whatever that's worth.
-
-It's also odd that we've elected to lock down fonts in this way but not
-images.  Perhaps this is a good opportunity to rethink how much
-customization we actually want to provide to distros and end users of
-our packages.  Concretely, it seems that we expose customization for
-three use cases:
-
-1. Distro branding.  A Debian or RHEL or what have you wants to make
-   their ISO perhaps say the distro name at the top and have a logo
-   background or something.
-
-2. Localization.  It is reasonable for users to want prompts and text on
-   the screen to appear in the language of their choice.
-
-3. Making it look cool / use the font I want / etc.
-
-I think localization is resolved by bundling the unicode font, and it's
-a good idea to default to having that around.  Distro branding seems to
-me a limited use case - we can just bundle whatever we need for that
-into our signed images, if we want.  I'm less interested in any other
-customization: in RHEL and Fedora, we generally don't show a menu at
-all.  I would not personally be upset if we just removed most of the
-customizability - but I'm also not the target audience.
-
-Thanks Steve for raising the issue on-list.  I'm curious what other
-distro vendors here think too.
-
-Be well,
---Robbie
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmOGapMUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEKHLg/9EzGeZuJh6c/xbSJRU/ninL7erk9c
-kkbdHAXdlFs5GB0fqLow4oRXLEBSTi5pV9Jc5nU8jzU1Xym/cfIC5gXxAYI6s8jU
-1Hvo3J7bszLntUzmUDHqhQ98uYjes5UXnVt64Lez84AR5cympj1DqF40SusoC05n
-iZZhHy4S1QFA0RUF5L8skHBwrMqThyPBCHQEORkR8WdEeEjV7/p4JWBbv+XnBtJC
-LJppBONQRV7umWmWZBxRfk0MHMTkC6Hihi0AD0fxFqNqBzUU4rCNskNSB9Vmu5q6
-qHc14orZYQIHUCYF/aKu9gXCO69VrewWr1XuDopATSX4PHhornhwSdKsGyy7xvdQ
-oFt73dOBEuErwJ1RL4dSkrXPAyT8/iQnohT0oEERPHSMBFXFzIdwnmwATu8cKLfk
-pQchfwKDX2waUmON0LJ3AEgBf/HLsbeOOG8C9K3mAY/4JUgKgdDf56GgfDI0+6qY
-9n2lQTBPedkF7h+CM9PFZ+HJMq7FvoKn1L57iFa0dx0S2qWy3qMJWSiNx/8iKNBU
-1/2L/F+eytrF64D1Hd3U7FwbLcgUmTsXqxqDYjElDBsvoxu52K4R+qAn+4idmJr7
-B55YvUErW5bbfeWbwuM0kaQK8LURu5lbYpAu1EFOSjsRvLQqT39b+iNoMxO87WVj
-jxqteGCh6rlUN5A=
-=xOrn
------END PGP SIGNATURE-----
---=-=-=--
+diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware.in
+index c1731e5bbb..1c2365ddbd 100644
+--- a/util/grub.d/30_uefi-firmware.in
++++ b/util/grub.d/30_uefi-firmware.in
+@@ -31,10 +31,12 @@ LABEL="UEFI Firmware Settings"
+ gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n" >&2
+ 
+ cat << EOF
+-fwsetup --is-supported
+-if [ "\$grub_platform" = "efi" -a "\$?" = 0 ]; then
+-	menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
+-		fwsetup
+-	}
++if [ "\$grub_platform" = "efi" ]; then
++	fwsetup --is-supported
++	if [ "\$?" = 0 ]; then
++		menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
++			fwsetup
++		}
++	fi
+ fi
+ EOF
+-- 
+2.34.1
 
 
