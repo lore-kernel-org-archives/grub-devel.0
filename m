@@ -1,35 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ozwi9-0007PC-Kf
-	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:29 -0500
+	id 1ozwiA-0007Pl-Ox
+	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1ozwi8-0007O0-5M
- for grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:28 -0500
+ id 1ozwi7-0007Ny-Pi
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:27 -0500
 Received: from szxga01-in.huawei.com ([45.249.212.187])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1ozwhn-0000jH-St
- for grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:13 -0500
-Received: from dggemv711-chm.china.huawei.com (unknown [172.30.72.53])
- by szxga01-in.huawei.com (SkyGuard) with ESMTP id 4NLxQN10ZSzqSfV;
- Tue, 29 Nov 2022 17:10:52 +0800 (CST)
+ id 1ozwhn-0000ja-Rq
+ for grub-devel@gnu.org; Tue, 29 Nov 2022 04:15:09 -0500
+Received: from dggemv704-chm.china.huawei.com (unknown [172.30.72.55])
+ by szxga01-in.huawei.com (SkyGuard) with ESMTP id 4NLxVG3FcJzmWJl;
+ Tue, 29 Nov 2022 17:14:14 +0800 (CST)
 Received: from kwepemm600019.china.huawei.com (7.193.23.64) by
- dggemv711-chm.china.huawei.com (10.1.198.66) with Microsoft SMTP Server
+ dggemv704-chm.china.huawei.com (10.3.19.47) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.31; Tue, 29 Nov 2022 17:14:52 +0800
+ 15.1.2375.31; Tue, 29 Nov 2022 17:14:53 +0800
 Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
  (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Tue, 29 Nov
- 2022 17:14:52 +0800
+ 2022 17:14:53 +0800
 From: t.feng <fengtao40@huawei.com>
 To: <grub-devel@gnu.org>
 CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
  <zhaowei23@huawei.com>
-Subject: [PATCH V2 6/9] fs/hfsplus: Fix memory leak in
- grub_hfsplus_btree_search
-Date: Tue, 29 Nov 2022 17:14:12 +0800
-Message-ID: <20221129091415.759389-7-fengtao40@huawei.com>
+Subject: [PATCH V2 9/9] fs/xfs: Fix memory leaks in xfs
+Date: Tue, 29 Nov 2022 17:14:15 +0800
+Message-ID: <20221129091415.759389-10-fengtao40@huawei.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20221129091415.759389-1-fengtao40@huawei.com>
 References: <20221129091415.759389-1-fengtao40@huawei.com>
@@ -46,7 +45,7 @@ X-Spam_score_int: -41
 X-Spam_score: -4.2
 X-Spam_bar: ----
 X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_PASS=-0.001, T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -61,32 +60,50 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 29 Nov 2022 09:15:28 -0000
 
-Fix memory leak in grub_hfsplus_btree_search.
-
-Fixes: 58ea11d5b(Don't fetch a key beyond the end of the node)
+Fix memory leaks in xfs.
 
 Signed-off-by: "t.feng" <fengtao40@huawei.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/fs/hfsplus.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ grub-core/fs/xfs.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
-index 6337cbfcb..11393ca34 100644
---- a/grub-core/fs/hfsplus.c
-+++ b/grub-core/fs/hfsplus.c
-@@ -652,7 +652,10 @@ grub_hfsplus_btree_search (struct grub_hfsplus_btree *btree,
- 			 + 2);
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index d6de7f1a2..b67407690 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -585,7 +585,10 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+           if (grub_disk_read (node->data->disk,
+                               GRUB_XFS_FSB_TO_BLOCK (node->data, get_fsb (keys, i - 1 + recoffset)) << (node->data->sblock.log2_bsize - GRUB_DISK_SECTOR_BITS),
+                               0, node->data->bsize, leaf))
+-            return 0;
++            {
++              grub_free (leaf);
++              return 0;
++            }
  
- 	      if ((char *) pointer > node + btree->nodesize - 2)
--		return grub_error (GRUB_ERR_BAD_FS, "HFS+ key beyond end of node");
-+	        {
-+	          grub_free (node);
-+	          return grub_error (GRUB_ERR_BAD_FS, "HFS+ key beyond end of node");
-+	        }
+ 	  if ((!node->data->hascrc &&
+ 	       grub_strncmp ((char *) leaf->magic, "BMAP", 4)) ||
+@@ -751,6 +754,7 @@ static int iterate_dir_call_hook (grub_uint64_t ino, const char *filename,
+   if (err)
+     {
+       grub_print_error ();
++      grub_free (fdiro);
+       return 0;
+     }
  
- 	      currnode = grub_be_to_cpu32 (grub_get_unaligned32 (pointer));
- 	      match = 1;
+@@ -861,7 +865,10 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 					  blk << dirblk_log2,
+ 					  dirblk_size, dirblock, 0);
+ 	    if (numread != dirblk_size)
+-	      return 0;
++	      {
++	        grub_free (dirblock);
++	        return 0;
++	      }
+ 
+ 	    entries = (grub_be_to_cpu32 (tail->leaf_count)
+ 		       - grub_be_to_cpu32 (tail->leaf_stale));
 -- 
 2.27.0
 
