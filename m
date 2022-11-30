@@ -1,75 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p0KTG-0006Gi-89
-	for mharc-grub-devel@gnu.org; Wed, 30 Nov 2022 05:37:42 -0500
+	id 1p0PdR-0006Xn-6H
+	for mharc-grub-devel@gnu.org; Wed, 30 Nov 2022 11:08:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p0KTD-0006FR-Ey
- for grub-devel@gnu.org; Wed, 30 Nov 2022 05:37:40 -0500
-Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p0KTB-0003z1-PZ
- for grub-devel@gnu.org; Wed, 30 Nov 2022 05:37:39 -0500
-Received: by mail-pf1-x42e.google.com with SMTP id 140so16440584pfz.6
- for <grub-devel@gnu.org>; Wed, 30 Nov 2022 02:37:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=l0ouFuiL/Mt0T8nZBnes9PNwNusGA9VKqiMYhCuAImE=;
- b=W/tBoWEE4OJWT1zUztYV2FeSDAYL6JrWC+YkYKWz8trwNzPz+r2fUQT8+CSDMhc9z1
- iMrDvV+58a44J9uRgt75fzIjS3EGZVtaoKGCf2tqKtSs7OEoJR4Fa/YR7bmXAn8sanTe
- CeXX4522oOSFSaSLGcZR+WkAfsdburw2Ta1JP1MBNl6swd9rha/7UMeuiKc1fks9ODer
- X86FXksn7xaZFRQa2DELgElkLgyP0lEKcIGB6Pp76CLiEcMlab9/AT30qcqF06cn76Ma
- fEp4iNB0j8UhXz9YmAO4W7EEYNxje8iTv6T18UPSjq+1zsAgoobBRkU79vK9lvt0MsOq
- 3C3w==
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1p0PdL-0006VG-MR
+ for grub-devel@gnu.org; Wed, 30 Nov 2022 11:08:28 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1p0PdJ-0003bj-6s
+ for grub-devel@gnu.org; Wed, 30 Nov 2022 11:08:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1669824501;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=/+MM+5TPHe0tyzqcbZ5sspaqCFYH31X3VmpOloX6Qec=;
+ b=LGLfU4nhb1NfFo9HPf8qFs3al1/lxOat0AAkU5Uo3eRvvO7TRWyRGF0iivYZg2qcm2P4QQ
+ 4LiNvdd5cg9YxUeweRZrJoRuxLEjSegu95jF78hhcZSiWb1/LfKiIBkI/w9L67tYmTCAAT
+ Q+H6wjuRXgAKLlg2bwQRZAWRu3LMa7A=
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
+ us-mta-90-hKVtZHjPPP6rh1zmE3sAFQ-1; Wed, 30 Nov 2022 11:08:19 -0500
+X-MC-Unique: hKVtZHjPPP6rh1zmE3sAFQ-1
+Received: by mail-qk1-f199.google.com with SMTP id
+ i21-20020a05620a405500b006fb25ba3e00so39086692qko.1
+ for <grub-devel@gnu.org>; Wed, 30 Nov 2022 08:08:19 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
+ h=mime-version:message-id:date:references:in-reply-to:subject:to:from
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=l0ouFuiL/Mt0T8nZBnes9PNwNusGA9VKqiMYhCuAImE=;
- b=KyRxiT6ftrkMrjm/92HrspgJI5XaIi+idTPTTdMWUo2coiI9VuYJtcXOaWOKgfRD5U
- bLjjAfC8TdFpoLGazp/h1EbUw8PJRUhu3+C7MxJ/ApzFU4eVNdOrXfhHzpW7WZ3tQ4Pz
- EGTfThmgJsx/ZdObnC3Vxnb7fE+dhLXNqxBbuOdWwMq3a5N3C12D+1Mxh8nUHnYYKnxr
- QVNLU79fbERXPZrcKTlsOZ05t5lxhRQ0KDpQ+tM1cthtoHKgqe9qjQz/kJ4dcoYCoUXX
- mk3fCOmYQ7gjjlCh3+VWtGekfowIv8n0/sjIhi7j4bQ4MtfKaB4ih9B8oGBwLFEbboDB
- Qg7Q==
-X-Gm-Message-State: ANoB5pmGQ0EDkCRKiRJXNTTd9hUi4b7KnSyfFDJdEzbNVL8ibajorx8Z
- X759kc40FGqBd95p+wYk1DpCDyy9TtY=
-X-Google-Smtp-Source: AA0mqf5LI/dYSEbscd5I3fvPZTp6gUOYGZD2P7xM1gEf4jLHRe67I5TWLso9lwn3XMOs2cpV76iMkA==
-X-Received: by 2002:a63:1803:0:b0:477:6e5d:4e25 with SMTP id
- y3-20020a631803000000b004776e5d4e25mr41719108pgl.70.1669804656328; 
- Wed, 30 Nov 2022 02:37:36 -0800 (PST)
-Received: from [0.0.0.0]
- (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
+ bh=/+MM+5TPHe0tyzqcbZ5sspaqCFYH31X3VmpOloX6Qec=;
+ b=VYyvblhaeUQ9dzMhCuzsf/4joAB3u+1XAy73gSrXIdeaywdRVWTP6yMw7avA78oM29
+ TDEexUG49Kqj5QOQn3JklX1vo7xxYV4n/doStEaEbj7qFlrpoyamowab6WgR1xCDmqWB
+ NxBGAWduKtuu56qPksu3b/iJ5FOtNFMNjPjTPuFVFKZAgo+2i5LSKu7kTUdKmwNaxKV+
+ aZVq2kuu95DTnQ7oM1O9oqVdBFFoMudI1w4v2F0ZzArd9T1ff0ahriooO9Qptfq4rviw
+ qDeVmeY4ZOd8flnN+tlA+Q+1re/c2liiJcYEp59S9AnmM6P4S5sMZv4v+zkulpGtyr83
+ 82qA==
+X-Gm-Message-State: ANoB5plmArMUK5pUrReIp27dnijWI1ZW4MlWJKdpmoLbdrSRLabgRj9X
+ cpQ4YEEnCjgx7VA60PwlNZPkNtXNb3v4c8hbnF8AvmwWjXYYSsTSY2Fy2vD1UzXT0VfUoINZQye
+ eLOIQzfvJNiM=
+X-Received: by 2002:ae9:e507:0:b0:6fa:5778:8e with SMTP id
+ w7-20020ae9e507000000b006fa5778008emr56337545qkf.71.1669824498635; 
+ Wed, 30 Nov 2022 08:08:18 -0800 (PST)
+X-Google-Smtp-Source: AA0mqf5Fq8mnH2jdYWj39mWCOI3BC5b0OVNPK86h2ui6saGfdm0/r7klZqRj4oi1maqrgquDCwQCCA==
+X-Received: by 2002:ae9:e507:0:b0:6fa:5778:8e with SMTP id
+ w7-20020ae9e507000000b006fa5778008emr56337497qkf.71.1669824497995; 
+ Wed, 30 Nov 2022 08:08:17 -0800 (PST)
+Received: from localhost ([2600:4040:520a:8800:7d1c:f0a7:5c44:ed0e])
  by smtp.gmail.com with ESMTPSA id
- l6-20020a622506000000b005748aca80fesm1109521pfl.32.2022.11.30.02.37.35
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 30 Nov 2022 02:37:36 -0800 (PST)
-Message-ID: <51a85758-8d47-6287-7a8e-bc6f82a1f770@gmail.com>
-Date: Wed, 30 Nov 2022 18:37:32 +0800
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.5.0
+ s3-20020ac85283000000b003a4cda52c95sm1030254qtn.63.2022.11.30.08.08.17
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Nov 2022 08:08:17 -0800 (PST)
+From: Robbie Harwood <rharwood@redhat.com>
+To: Zhang Boyang <zhangboyang.id@gmail.com>, grub-devel@gnu.org
 Subject: Re: Fonts and theming and what to do in future with SB
-Content-Language: en-US
-To: grub-devel@gnu.org
+In-Reply-To: <51a85758-8d47-6287-7a8e-bc6f82a1f770@gmail.com>
 References: <20221129183523.GN3245702@tack.einval.com>
-From: Zhang Boyang <zhangboyang.id@gmail.com>
-In-Reply-To: <20221129183523.GN3245702@tack.einval.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42e;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pf1-x42e.google.com
-X-Spam_score_int: -23
-X-Spam_score: -2.4
+ <51a85758-8d47-6287-7a8e-bc6f82a1f770@gmail.com>
+Date: Wed, 30 Nov 2022 11:08:14 -0500
+Message-ID: <jlgzgc84e8h.fsf@redhat.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-0.258, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -83,72 +86,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Nov 2022 10:37:40 -0000
+X-List-Received-Date: Wed, 30 Nov 2022 16:08:32 -0000
 
-Hi,
+--=-=-=
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-On 2022/11/30 02:35, Steve McIntyre wrote:
-> Hey folks!
-> 
-> So, with the latest set of GRUB CVE patches we've fixed up a bunch of
-> potential crashes in font-handling code that could lead to Secure Boot
-> holes. These are good and useful fixes, and thanks to Zhang Boyang and
-> everyone else involved!
-> 
-> There were also a few other changes:
-> 
->   * In SB mode, refuse to load fonts from outside of the signed GRUB
->     image
->   * Restrictions to image dimensions
->   * Fix integer overflow in fbutil
-> 
-> Locking down fonts here has caused some issues that I've seen.
-> 
-> We didn't update the config generation code in util/grub.d, so we're
-> still generating grub.cfg files that will try (and fail!) to load
-> fonts from other locations at runtime in SB mode. This causes ugly
-> errors, and also causes GRUB to fail to set up video as normal. We can
-> fix this, but it would be nice to agree on something upstream rather
-> than as diverging distro patches.
-> 
-> AFAIK Chris Coulson has a patch for the font loader to cause it to try
-> loading fonts from the embedded memdisk first. Is that the best
-> approach? If so, what fonts should we be embedding in the signed
-> image? It's a tradeoff between size and functionality, of course -
-> some people are happy with just "unicode" while others may want a
-> wider choice for added theming options. Is the size an issue for most
-> people?
-> 
+Zhang Boyang <zhangboyang.id@gmail.com> writes:
 
-Personally I prefer to embed Unifont to GRUB. This can be done by 
-memdisk, or embed as code directly (like ASCII chars). For Unifont, this 
-will make GRUB about 2.5MB (+150%) fatter. This is sufficient for vast 
-majority of GRUB usecases.
+> On 2022/11/30 02:35, Steve McIntyre wrote:
+>
+>> AFAIK Chris Coulson has a patch for the font loader to cause it to try
+>> loading fonts from the embedded memdisk first. Is that the best
+>> approach? If so, what fonts should we be embedding in the signed
+>> image? It's a tradeoff between size and functionality, of course -
+>> some people are happy with just "unicode" while others may want a
+>> wider choice for added theming options. Is the size an issue for most
+>> people?
+>
+> Personally I prefer to embed Unifont to GRUB. This can be done by=20
+> memdisk, or embed as code directly (like ASCII chars). For Unifont, this=
+=20
+> will make GRUB about 2.5MB (+150%) fatter. This is sufficient for vast=20
+> majority of GRUB usecases.
 
-It's also possible to embed only hashes of font files into GRUB 
-(although not implemented yet). Therefore, distros can pre-generate a 
-series of fonts files and add their hashes to GRUB bundle. End-users can 
-choose their font in the pre-defined list from distros.
+My testing with Chris's patch and approach for unicode.pf2 (in Fedora)
+adds just under a megabyte - presumably this is due to benefits from
+xz-compressing it, minus overhead to add the modules required for
+support to our builds.
 
-For those who want to use fonts which not in the pre-defined list. The 
-last option would be disable secureboot or use MOK to sign their own 
-GRUB bundle.
+Is your suggestion that we should officially remove support for other
+fonts, then?
 
-> Or... Could/should we look at options to sign fonts separately? I've
-> heard suggestions to embed them into faked-up modules that we could
-> load with insmod, but of course we don't support signing modules yet
-> anyway... :-)
-> 
+> It's also possible to embed only hashes of font files into GRUB
+> (although not implemented yet). Therefore, distros can pre-generate a
+> series of fonts files and add their hashes to GRUB bundle. End-users
+> can choose their font in the pre-defined list from distros.
 
-It seems "shim" can process PE files only, so it's hard to implement 
-signature checking for other files (modules, fonts, etc.). A tradeoff 
-solution is to wrap PF2 font into a PE file, so they can be processed by 
-shim. A better solution would be add more functionality to "shim" to 
-allow it process more types of files.
+As you say, someone would have to implement this first :)  And if we were
+to go this route, I think we'd want to do the same for background
+images.
 
-> Thoughts??
-> 
+> For those who want to use fonts which not in the pre-defined list. The=20
+> last option would be disable secureboot or use MOK to sign their own=20
+> GRUB bundle.
 
-Best Regards,
-Zhang Boyang
+"Disable secureboot in order to do this" is not a position I ever want
+to take.  In a forced tradeoff between features and security, some users
+will opt for features.  (And it's easier to just disable secureboot than
+roll out one's own signing, unfortunately.)  So my preference is to keep
+feature parity between SB and non-SB, even if that means dropping
+customizability.
+
+>> Or... Could/should we look at options to sign fonts separately? I've
+>> heard suggestions to embed them into faked-up modules that we could
+>> load with insmod, but of course we don't support signing modules yet
+>> anyway... :-)
+>
+> It seems "shim" can process PE files only, so it's hard to implement=20
+> signature checking for other files (modules, fonts, etc.). A tradeoff=20
+> solution is to wrap PF2 font into a PE file, so they can be processed by=
+=20
+> shim. A better solution would be add more functionality to "shim" to=20
+> allow it process more types of files.
+
+I don't agree with making shim more complicated.
+
+Be well,
+=2D-Robbie
+
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmOHf+4UHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpELYKg/+OyATthcuojNH8eqCYj5WA1N6vNoz
+imdm3K4irzKD5OtliUTMF5KjhsJHIypK+HLhzIoY93dKrSBIuo1xRxD/9s8z4WFr
+Ph5uRaFcbik1brit8TU6eLKrwQ3K3OPEQe3YOOmwW0QUeD/I6/Rh7M0bhve5oFRN
+c3tOhMeq4tpWptGMk+Ad+W4O2ummiufwzBcansAfhlgzg4D0slzwmRg6FtBDmc7C
+xpiswoJoJChREYnFIMZyKaUrmFo+1/U8YENXAm/e+XKgBS6Izzixo4Mo61zZFrJu
+/HbTHBRmD5hEV26gaOzPYjXdaNUmlUUwCfIeUV0M2/vzclxKeBIuJu8Fmubo8+Aj
+ATa0Uv80USAQI/cuE3da+gxsU5fOedM4BAWgeESDBD8ACd9UJdRu2NkaTfyL2PGs
+FQ8llXxKkN9bWC6PgURGd7qbmeGzjaYmkWfHFETrlmmpzZKJCNKLPHVsqFSAnG1j
+9wEub34nsjupZ878Ag1lbEpWmGOFyiI0kFnhIecVkPl8nz2ZnY6PHL0xRfGqUlsE
+3E0p5N4RIiy+uKFsIBFO/qs7yAPWCCyx9oL8z120Rz4p9x6rvicYIXzj/s2P0DXr
+/isRfOd/qXzBrgnTP6eda4XJQZeHKasBKoB7qLDmaR55ieedChkvVWmYJPfcTtHM
+zg1+fgsQnfdnjNs=
+=72AV
+-----END PGP SIGNATURE-----
+--=-=-=--
+
 
