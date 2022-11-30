@@ -1,78 +1,94 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p0PdR-0006Xn-6H
-	for mharc-grub-devel@gnu.org; Wed, 30 Nov 2022 11:08:34 -0500
+	id 1p0T3y-0000J4-8G
+	for mharc-grub-devel@gnu.org; Wed, 30 Nov 2022 14:48:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1p0PdL-0006VG-MR
- for grub-devel@gnu.org; Wed, 30 Nov 2022 11:08:28 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
+ id 1p0T3u-0000Gp-Ld
+ for grub-devel@gnu.org; Wed, 30 Nov 2022 14:48:07 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1p0PdJ-0003bj-6s
- for grub-devel@gnu.org; Wed, 30 Nov 2022 11:08:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1669824501;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=/+MM+5TPHe0tyzqcbZ5sspaqCFYH31X3VmpOloX6Qec=;
- b=LGLfU4nhb1NfFo9HPf8qFs3al1/lxOat0AAkU5Uo3eRvvO7TRWyRGF0iivYZg2qcm2P4QQ
- 4LiNvdd5cg9YxUeweRZrJoRuxLEjSegu95jF78hhcZSiWb1/LfKiIBkI/w9L67tYmTCAAT
- Q+H6wjuRXgAKLlg2bwQRZAWRu3LMa7A=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-90-hKVtZHjPPP6rh1zmE3sAFQ-1; Wed, 30 Nov 2022 11:08:19 -0500
-X-MC-Unique: hKVtZHjPPP6rh1zmE3sAFQ-1
-Received: by mail-qk1-f199.google.com with SMTP id
- i21-20020a05620a405500b006fb25ba3e00so39086692qko.1
- for <grub-devel@gnu.org>; Wed, 30 Nov 2022 08:08:19 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:to:from
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=/+MM+5TPHe0tyzqcbZ5sspaqCFYH31X3VmpOloX6Qec=;
- b=VYyvblhaeUQ9dzMhCuzsf/4joAB3u+1XAy73gSrXIdeaywdRVWTP6yMw7avA78oM29
- TDEexUG49Kqj5QOQn3JklX1vo7xxYV4n/doStEaEbj7qFlrpoyamowab6WgR1xCDmqWB
- NxBGAWduKtuu56qPksu3b/iJ5FOtNFMNjPjTPuFVFKZAgo+2i5LSKu7kTUdKmwNaxKV+
- aZVq2kuu95DTnQ7oM1O9oqVdBFFoMudI1w4v2F0ZzArd9T1ff0ahriooO9Qptfq4rviw
- qDeVmeY4ZOd8flnN+tlA+Q+1re/c2liiJcYEp59S9AnmM6P4S5sMZv4v+zkulpGtyr83
- 82qA==
-X-Gm-Message-State: ANoB5plmArMUK5pUrReIp27dnijWI1ZW4MlWJKdpmoLbdrSRLabgRj9X
- cpQ4YEEnCjgx7VA60PwlNZPkNtXNb3v4c8hbnF8AvmwWjXYYSsTSY2Fy2vD1UzXT0VfUoINZQye
- eLOIQzfvJNiM=
-X-Received: by 2002:ae9:e507:0:b0:6fa:5778:8e with SMTP id
- w7-20020ae9e507000000b006fa5778008emr56337545qkf.71.1669824498635; 
- Wed, 30 Nov 2022 08:08:18 -0800 (PST)
-X-Google-Smtp-Source: AA0mqf5Fq8mnH2jdYWj39mWCOI3BC5b0OVNPK86h2ui6saGfdm0/r7klZqRj4oi1maqrgquDCwQCCA==
-X-Received: by 2002:ae9:e507:0:b0:6fa:5778:8e with SMTP id
- w7-20020ae9e507000000b006fa5778008emr56337497qkf.71.1669824497995; 
- Wed, 30 Nov 2022 08:08:17 -0800 (PST)
-Received: from localhost ([2600:4040:520a:8800:7d1c:f0a7:5c44:ed0e])
- by smtp.gmail.com with ESMTPSA id
- s3-20020ac85283000000b003a4cda52c95sm1030254qtn.63.2022.11.30.08.08.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Nov 2022 08:08:17 -0800 (PST)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Zhang Boyang <zhangboyang.id@gmail.com>, grub-devel@gnu.org
-Subject: Re: Fonts and theming and what to do in future with SB
-In-Reply-To: <51a85758-8d47-6287-7a8e-bc6f82a1f770@gmail.com>
-References: <20221129183523.GN3245702@tack.einval.com>
- <51a85758-8d47-6287-7a8e-bc6f82a1f770@gmail.com>
-Date: Wed, 30 Nov 2022 11:08:14 -0500
-Message-ID: <jlgzgc84e8h.fsf@redhat.com>
+ (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
+ id 1p0T3k-0002UH-0z
+ for grub-devel@gnu.org; Wed, 30 Nov 2022 14:48:04 -0500
+Received: from pps.filterd (m0098399.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 2AUJg4W7002477; Wed, 30 Nov 2022 19:47:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=message-id : date :
+ subject : to : cc : references : from : in-reply-to : content-type :
+ content-transfer-encoding : mime-version; s=pp1;
+ bh=PUmd2tksY2zSeUGBbiImEFL1onbFFx7AL3nVLDc9L8g=;
+ b=DoVQjigzr7mGO+E+///fGRlqcjQJWKD//Mih6C4KykRtA3F41XisJjInefcKfubzRsWv
+ +nfHnD5eTJy3YuzAPSjyiYrPmkwgw7RsOLx29DZcoMJqgIYvy7/vCUiUaIxB0GAsZOA2
+ Ec9wRjjmSjMACHIxpLAi1Ow1Yi6u7qNbd1+Xu00f9V0DVvg0RTZDhmxahiGGeb1iAJm/
+ nZpwbY2xz0kM6Xh9c3wUXzTxvv1LTVAD5+hSHjLeZEXQUplxwnzV0SMOTZSJbJnOl6p0
+ 6BjM0p2PWKuKFhfFlSDGoxeb2ZiuSPamKRbRLUKRqOeTE/ZuJBfSOmTydLOeC8x4xQTo 2g== 
+Received: from ppma01dal.us.ibm.com (83.d6.3fa9.ip4.static.sl-reverse.com
+ [169.63.214.131])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3m6dj8r3vj-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 30 Nov 2022 19:47:46 +0000
+Received: from pps.filterd (ppma01dal.us.ibm.com [127.0.0.1])
+ by ppma01dal.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 2AUJZXW6017762;
+ Wed, 30 Nov 2022 19:47:45 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([9.208.130.97])
+ by ppma01dal.us.ibm.com with ESMTP id 3m3aeadrr2-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 30 Nov 2022 19:47:44 +0000
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com
+ [10.241.53.101])
+ by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 2AUJlhfB26215126
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 30 Nov 2022 19:47:44 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id DD9B85805A;
+ Wed, 30 Nov 2022 19:47:43 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 6760F58060;
+ Wed, 30 Nov 2022 19:47:43 +0000 (GMT)
+Received: from [9.47.158.152] (unknown [9.47.158.152])
+ by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Wed, 30 Nov 2022 19:47:43 +0000 (GMT)
+Message-ID: <71a82a45-7caa-3149-89a7-7fe11cd01540@linux.ibm.com>
+Date: Wed, 30 Nov 2022 14:47:41 -0500
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.4.1
+Subject: Re: [PATCH 0/6] Dynamic allocation of memory regions and IBM vTPM v2
+Content-Language: en-US
+To: Daniel Kiper <dkiper@net-space.pl>,
+ Diego Domingos <diegodo@linux.vnet.ibm.com>
+Cc: grub-devel@gnu.org, dja@axtens.net, sudhakar@linux.ibm.com,
+ development@efficientek.com
+References: <20220811174104.1148447-1-diegodo@linux.vnet.ibm.com>
+ <20221124175624.kicbqsuesqqjxvjd@tomti.i.net-space.pl>
+From: Stefan Berger <stefanb@linux.ibm.com>
+In-Reply-To: <20221124175624.kicbqsuesqqjxvjd@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: 2-lGCe_H7lk0tD8DyPBi6SJuU-K-mcZW
+X-Proofpoint-GUID: 2-lGCe_H7lk0tD8DyPBi6SJuU-K-mcZW
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-UnRewURL: 0 URL was un-rewritten
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.219,Aquarius:18.0.895,Hydra:6.0.545,FMLib:17.11.122.1
+ definitions=2022-11-30_04,2022-11-30_02,2022-06-22_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011
+ priorityscore=1501 mlxscore=0 mlxlogscore=999 spamscore=0 suspectscore=0
+ lowpriorityscore=0 adultscore=0 phishscore=0 bulkscore=0 malwarescore=0
+ impostorscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2210170000 definitions=main-2211300137
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -22
+X-Spam_score: -2.3
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.257,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,95 +102,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Nov 2022 16:08:32 -0000
+X-List-Received-Date: Wed, 30 Nov 2022 19:48:08 -0000
 
---=-=-=
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
 
-Zhang Boyang <zhangboyang.id@gmail.com> writes:
 
-> On 2022/11/30 02:35, Steve McIntyre wrote:
->
->> AFAIK Chris Coulson has a patch for the font loader to cause it to try
->> loading fonts from the embedded memdisk first. Is that the best
->> approach? If so, what fonts should we be embedding in the signed
->> image? It's a tradeoff between size and functionality, of course -
->> some people are happy with just "unicode" while others may want a
->> wider choice for added theming options. Is the size an issue for most
->> people?
->
-> Personally I prefer to embed Unifont to GRUB. This can be done by=20
-> memdisk, or embed as code directly (like ASCII chars). For Unifont, this=
-=20
-> will make GRUB about 2.5MB (+150%) fatter. This is sufficient for vast=20
-> majority of GRUB usecases.
+On 11/24/22 12:56, Daniel Kiper wrote:
+> Hi,
+> 
+> Adding Sudhakar and Glenn...
+> 
+> On Thu, Aug 11, 2022 at 02:40:58PM -0300, Diego Domingos wrote:
+>> Hello,
+>>
+>> This is an addition to the series sent from Daniel Axtens (https://lists.gnu.org/archive/html/grub-devel/2022-04/msg00064.html).
+>>
+>> Patch 'ieee1275: request memory with ibm,client-architecture-support' implements vectors 1-4 of client-architecture-support negotiation
+>> However, during some tests, we found this can be a problem if:
+>>
+>> - we have more than 64 CPUs
+>> - Hardware Management Console (HMC) is configured to minimum of CPUs >64 (for example, min of 200 CPUs)
+>> - Grub needs to request memory.
+>>
+>> If vector 5 is not implemented, Power Hypervisor will consider the default value for vector 5 and 64 will bet set as the maximum
+>> number of CPUs supported by the OS, causing the machine to fail to init.
+>> Today we support 256 CPUs (max) on Power, so we need to implement vector 5 and set the MAX CPUs bits to this value.
+>>
+>> The patches 11-15 aren't merged to the grub tree yet, so I'm sending those patches again together with my patch to implement vector 5
+>> on top of them.
+>>
+>> The patches 11-15 contains the following:
+>>
+>> Daniel Axtens (4):
+>>    ieee1275: request memory with ibm,client-architecture-support
+>>    ieee1275: drop len -= 1 quirk in heap_init
+>>    ieee1275: support runtime memory claiming
+>>    [RFC] Add memtool module with memory allocation stress-test
+>>
+>> Stefan Berger (1):
+>>    ibmvtpm: Add support for trusted boot using a vTPM 2.0
+> 
+> I went through all patches and cannot see major problems with them.
+> Though there are a lot of minor things which have to be fixed. Sadly due
+> to number of them I cannot simply ignore that.
+> 
+> Here is the list of the issues:
+>    - functions calls/sizeof(): e.g. "grub_printf()" should be replaced with "grub_printf ()",
+>      add space before "(", in the code; though I am OK with the former in comments and
+>      commit messages,
+>    - casts: e.g. "*(grub_uint32_t *)data" should be replaced with "*(grub_uint32_t *) data",
+>      add space between ")" and "data",
+>    - s/__attribute__((packed))/GRUB_PACKED/
+>    - if you use grub_err_t type please test for GRUB_ERR_NONE instead of !err or err;
+>      please do not use plain numbers, e.g. 0 to substitute GRUB_ERR_NONE,
+>    - if you test pointers for NULL please test using NULL constant instead of e.g. !ptr
+>    - if you use a value often please define constant for it; good candidate for such
+>      change is at least 0x30000000 in the patch #3; if constant definition is an overkill
+>      please comment what given numbers/strings mean or at least where they come from,
+>    - please do not use "//" for comments,
+>    - I am OK with lines a bit longer than 80; so, please do not wrap
+>      lines too early,
 
-My testing with Chris's patch and approach for unicode.pf2 (in Fedora)
-adds just under a megabyte - presumably this is due to benefits from
-xz-compressing it, minus overhead to add the modules required for
-support to our builds.
+This is a bit vague but I think I addressed them now.
 
-Is your suggestion that we should officially remove support for other
-fonts, then?
+>    - year in the copyright should be 2022.
+> 
+> The GRUB coding style is described here [1] and you can find good
+> example of coding style in the grub-core/kern/efi/sb.c file.
+> 
+> Please take into account latest comments from Daniel A. and Glenn too.
 
-> It's also possible to embed only hashes of font files into GRUB
-> (although not implemented yet). Therefore, distros can pre-generate a
-> series of fonts files and add their hashes to GRUB bundle. End-users
-> can choose their font in the pre-defined list from distros.
+I don't know how to support the memtool without --enable-mm-debug at the same time since the module seems to be missing then but the build system still expects it on 'make install'. Unless there's an existing example of how to do it I would not post with this patch.
 
-As you say, someone would have to implement this first :)  And if we were
-to go this route, I think we'd want to do the same for background
-images.
+I can get it to create an empty module with this trick here but don't know whether this helps the cause.
 
-> For those who want to use fonts which not in the pre-defined list. The=20
-> last option would be disable secureboot or use MOK to sign their own=20
-> GRUB bundle.
+GRUB_MOD_FINI (memtools)
+{
+#ifdef MM_DEBUG
+   grub_unregister_command (cmd_lsmem);
+   grub_unregister_command (cmd_lsfreemem);
+   grub_unregister_command (cmd_sba);
+#else
+   (void) grub_unregister_command;
+#endif
+}
 
-"Disable secureboot in order to do this" is not a position I ever want
-to take.  In a forced tradeoff between features and security, some users
-will opt for features.  (And it's easier to just disable secureboot than
-roll out one's own signing, unfortunately.)  So my preference is to keep
-feature parity between SB and non-SB, even if that means dropping
-customizability.
 
->> Or... Could/should we look at options to sign fonts separately? I've
->> heard suggestions to embed them into faked-up modules that we could
->> load with insmod, but of course we don't support signing modules yet
->> anyway... :-)
->
-> It seems "shim" can process PE files only, so it's hard to implement=20
-> signature checking for other files (modules, fonts, etc.). A tradeoff=20
-> solution is to wrap PF2 font into a PE file, so they can be processed by=
-=20
-> shim. A better solution would be add more functionality to "shim" to=20
-> allow it process more types of files.
 
-I don't agree with making shim more complicated.
+    stefan
 
-Be well,
-=2D-Robbie
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmOHf+4UHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpELYKg/+OyATthcuojNH8eqCYj5WA1N6vNoz
-imdm3K4irzKD5OtliUTMF5KjhsJHIypK+HLhzIoY93dKrSBIuo1xRxD/9s8z4WFr
-Ph5uRaFcbik1brit8TU6eLKrwQ3K3OPEQe3YOOmwW0QUeD/I6/Rh7M0bhve5oFRN
-c3tOhMeq4tpWptGMk+Ad+W4O2ummiufwzBcansAfhlgzg4D0slzwmRg6FtBDmc7C
-xpiswoJoJChREYnFIMZyKaUrmFo+1/U8YENXAm/e+XKgBS6Izzixo4Mo61zZFrJu
-/HbTHBRmD5hEV26gaOzPYjXdaNUmlUUwCfIeUV0M2/vzclxKeBIuJu8Fmubo8+Aj
-ATa0Uv80USAQI/cuE3da+gxsU5fOedM4BAWgeESDBD8ACd9UJdRu2NkaTfyL2PGs
-FQ8llXxKkN9bWC6PgURGd7qbmeGzjaYmkWfHFETrlmmpzZKJCNKLPHVsqFSAnG1j
-9wEub34nsjupZ878Ag1lbEpWmGOFyiI0kFnhIecVkPl8nz2ZnY6PHL0xRfGqUlsE
-3E0p5N4RIiy+uKFsIBFO/qs7yAPWCCyx9oL8z120Rz4p9x6rvicYIXzj/s2P0DXr
-/isRfOd/qXzBrgnTP6eda4XJQZeHKasBKoB7qLDmaR55ieedChkvVWmYJPfcTtHM
-zg1+fgsQnfdnjNs=
-=72AV
------END PGP SIGNATURE-----
---=-=-=--
-
+> 
+> If something is not clear please drop me a line.
+> 
+> Last but not least, sorry for huge delay. I hope I will be able to
+> review much faster next version of this patch set.
+> 
+> Daniel
+> 
+> [1] https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Coding-style
 
