@@ -1,89 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p0qr5-0006pf-KL
-	for mharc-grub-devel@gnu.org; Thu, 01 Dec 2022 16:12:27 -0500
+	id 1p0sdc-0004HD-B3
+	for mharc-grub-devel@gnu.org; Thu, 01 Dec 2022 18:06:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1p0qr3-0006of-Po
- for grub-devel@gnu.org; Thu, 01 Dec 2022 16:12:25 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1p0qqz-0000hc-Kx
- for grub-devel@gnu.org; Thu, 01 Dec 2022 16:12:25 -0500
-Received: from pps.filterd (m0098409.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 2B1KmTgY022777; Thu, 1 Dec 2022 21:12:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=from : to : cc : subject
- : date : message-id : in-reply-to : references : content-transfer-encoding
- : mime-version; s=pp1; bh=J1lbrzzRhY1x0SatgiBF6l2pJ9db/ezwAVRRiu4krf4=;
- b=ePCcBuC7kAa4sO1cuPvwsNjRD/mSqkEBVXFPxcOEkGNIXe1vqt3t7EFvBZCMrDdRc1az
- rtl/CfN8Him7Xm5P03CnxwPG2pMAgQlDptTEkZCgTLHa/tAx0FBf1e+uIpXJRA7EIUo4
- SrgaAI39sIzlDLEAtXWIBsD5IPnYvYP7Gj27A1MVTqDHcy2+WGe+ET78I0sdu+kJwod/
- 6OveMt7ApQsb60Cnzgsn/3ai/eeDPfcYR6InnHEZidnd58sWrQhMcQDS9/tsPx7UnZJ2
- caJn80a5gBkuVO8Rz4Ogr9MhmC9MLLaYdKanMJzotXnv3cuLcfcv0bEr1SljFXQIYUHn Zw== 
-Received: from ppma01dal.us.ibm.com (83.d6.3fa9.ip4.static.sl-reverse.com
- [169.63.214.131])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3m73cv8vxx-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 01 Dec 2022 21:12:18 +0000
-Received: from pps.filterd (ppma01dal.us.ibm.com [127.0.0.1])
- by ppma01dal.us.ibm.com (8.16.1.2/8.16.1.2) with SMTP id 2B1L5cfe006463;
- Thu, 1 Dec 2022 21:12:17 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([9.208.130.100])
- by ppma01dal.us.ibm.com with ESMTP id 3m3aearvmx-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 01 Dec 2022 21:12:17 +0000
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com
- [10.241.53.102])
- by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 2B1LCFVi44564814
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 1 Dec 2022 21:12:15 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 9F97B58061;
- Thu,  1 Dec 2022 21:12:15 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 2CE205803F;
- Thu,  1 Dec 2022 21:12:15 +0000 (GMT)
-Received: from sbct-3.pok.ibm.com (unknown [9.47.158.153])
- by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Thu,  1 Dec 2022 21:12:15 +0000 (GMT)
-From: Stefan Berger <stefanb@linux.ibm.com>
-To: grub-devel@gnu.org, dkiper@net-space.pl
-Cc: development@efficientek.com, diegodo@linux.vnet.ibm.com, dja@axtens.net,
- sudhakar@linux.ibm.com, nasastry@in.ibm.com,
- Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v2 5/6] Add memtool module with memory allocation stress-test
-Date: Thu,  1 Dec 2022 16:12:00 -0500
-Message-Id: <20221201211201.2915206-6-stefanb@linux.ibm.com>
-X-Mailer: git-send-email 2.37.3
-In-Reply-To: <20221201211201.2915206-1-stefanb@linux.ibm.com>
-References: <20221201211201.2915206-1-stefanb@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: 5urNHx1ME0XDDmceLv27fzsuF6uSO3AD
-X-Proofpoint-ORIG-GUID: 5urNHx1ME0XDDmceLv27fzsuF6uSO3AD
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+ (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
+ id 1p0sda-0004Gh-3L
+ for grub-devel@gnu.org; Thu, 01 Dec 2022 18:06:38 -0500
+Received: from gate.crashing.org ([63.228.1.57])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <benh@kernel.crashing.org>) id 1p0sdX-0005om-TV
+ for grub-devel@gnu.org; Thu, 01 Dec 2022 18:06:37 -0500
+Received: from u0f3226c756e75a.ant.amazon.com (localhost.localdomain
+ [127.0.0.1])
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2B1N5ULp005438
+ for <grub-devel@gnu.org>; Thu, 1 Dec 2022 17:05:31 -0600
+From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+To: grub-devel@gnu.org
+Subject: [RESEND PATCH 0/7] serial: Add MMIO & SPCR support
+Date: Fri,  2 Dec 2022 10:05:19 +1100
+Message-Id: <20221201230526.881378-1-benh@kernel.crashing.org>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.219,Aquarius:18.0.923,Hydra:6.0.545,FMLib:17.11.122.1
- definitions=2022-12-01_14,2022-12-01_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0
- mlxlogscore=999 spamscore=0 priorityscore=1501 impostorscore=0
- malwarescore=0 bulkscore=0 mlxscore=0 phishscore=0 suspectscore=0
- clxscore=1015 adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2210170000 definitions=main-2212010161
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=63.228.1.57;
+ envelope-from=benh@kernel.crashing.org; helo=gate.crashing.org
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -96,249 +41,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Dec 2022 21:12:26 -0000
+X-List-Received-Date: Thu, 01 Dec 2022 23:06:38 -0000
 
-From: Daniel Axtens <dja@axtens.net>
+This series adds support for MMIO serial ports and auto-configuration
+via ACPI SPCR.
 
-When working on memory, it's nice to be able to test your work.
+This is necessary for the serial port to work on AWS EC2 "metal" x86
+systems.
 
-Add a memtest module. When compiled with --enable-mm-debug, it exposes
-3 commands:
+An MMIO serial port can be specified explicitely using the
+"mmio," prefix for the --port argument to the 'serial' command,
+the register access size can also be specified via a suffix,
+and when 'serial' is used without arguments, it will try to use
+an ACPI SPCR entry (if any) to add the default port and configure
+it appropriately (speed, parity etc...)
 
- * lsmem - print all allocations and free space in all regions
- * lsfreemem - print free space in all regions
+This was tested using SPCR on an actual c5.metal instance, and using
+explicit instanciation via serial -p mmioXXXXXXXX on a modified qemu
+hacked to create MMIO PCI serial ports.
 
- * stress_big_allocs - stress test large allocations:
-  - how much memory can we allocate in one chunk?
-  - how many 1MB chunks can we allocate?
-  - check that gap-filling works with a 1MB aligned 900kB alloc + a
-     100kB alloc.
-
-Signed-off-by: Daniel Axtens <dja@axtens.net>
-Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
----
- configure.ac                  |   1 +
- grub-core/Makefile.core.def   |   6 ++
- grub-core/commands/memtools.c | 160 ++++++++++++++++++++++++++++++++++
- grub-core/kern/mm.c           |   4 +
- 4 files changed, 171 insertions(+)
- create mode 100644 grub-core/commands/memtools.c
-
-diff --git a/configure.ac b/configure.ac
-index 93626b798..ca42ff8f7 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1520,6 +1520,7 @@ else
-   MM_DEBUG=0
- fi
- AC_SUBST([MM_DEBUG])
-+AM_CONDITIONAL([COND_MM_DEBUG], [test x$MM_DEBUG = x1])
- 
- AC_ARG_ENABLE([cache-stats],
- 	      AS_HELP_STRING([--enable-cache-stats],
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 95942fc8c..0ec95997d 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2542,3 +2542,9 @@ module = {
-   common = commands/i386/wrmsr.c;
-   enable = x86;
- };
-+
-+module = {
-+  name = memtools;
-+  common = commands/memtools.c;
-+  condition = COND_MM_DEBUG;
-+};
-diff --git a/grub-core/commands/memtools.c b/grub-core/commands/memtools.c
-new file mode 100644
-index 000000000..3471e5941
---- /dev/null
-+++ b/grub-core/commands/memtools.c
-@@ -0,0 +1,160 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *  Copyright (C) 2022 IBM Corporation
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <config.h>
-+#include <grub/dl.h>
-+#include <grub/misc.h>
-+#include <grub/command.h>
-+#include <grub/i18n.h>
-+#include <grub/memory.h>
-+#include <grub/mm.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+#ifdef MM_DEBUG
-+
-+static grub_err_t
-+grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
-+		 int argc __attribute__ ((unused)),
-+		 char **args __attribute__ ((unused)))
-+
-+{
-+#ifndef GRUB_MACHINE_EMU
-+  grub_mm_dump (0);
-+#endif
-+
-+  return 0;
-+}
-+
-+static grub_err_t
-+grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
-+		    int argc __attribute__ ((unused)),
-+		    char **args __attribute__ ((unused)))
-+
-+{
-+#ifndef GRUB_MACHINE_EMU
-+  grub_mm_dump_free ();
-+#endif
-+
-+  return 0;
-+}
-+
-+
-+static grub_err_t
-+grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ ((unused)),
-+			    int argc __attribute__ ((unused)),
-+			    char **args __attribute__ ((unused)))
-+{
-+  int i, max_mb, blocks_alloced;
-+  void *mem;
-+  void **blocklist;
-+
-+  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
-+  for (i = 1; i < 1024; i++)
-+    {
-+      grub_printf ("%4d MB . ", i);
-+      mem = grub_malloc (i * 1024 * 1024);
-+      if (mem == NULL)
-+	{
-+	  grub_printf ("failed\n");
-+	  break;
-+	}
-+      else
-+	grub_free (mem);
-+
-+      if (i % 7 == 0)
-+	grub_printf ("\n");
-+    }
-+
-+  max_mb = i - 1;
-+  grub_printf ("\nMax sized allocation we did was %d MB\n", max_mb);
-+
-+  grub_printf ("\nTest 2: 1MB at a time, max 4GB\n");
-+  blocklist = grub_calloc (4096, sizeof (void *));
-+  for (i = 0; i < 4096; i++)
-+    {
-+      blocklist[i] = grub_malloc (1024 * 1024);
-+      if (blocklist[i] == NULL)
-+	{
-+	  grub_printf ("Ran out of memory at iteration %d\n", i);
-+	  break;
-+	}
-+    }
-+  blocks_alloced = i;
-+  for (i = 0; i < blocks_alloced; i++)
-+    grub_free (blocklist[i]);
-+
-+  grub_printf ("\nTest 3: 1MB aligned 900kB + 100kB\n");
-+  /* grub_mm_debug=1;*/
-+  for (i = 0; i < 4096; i += 2)
-+    {
-+      blocklist[i] = grub_memalign (1024 * 1024, 900 * 1024);
-+      if (blocklist[i] == NULL)
-+	{
-+	  grub_printf ("Failed big allocation, iteration %d\n", i);
-+	  blocks_alloced = i;
-+	  break;
-+	}
-+
-+      blocklist[i + 1] = grub_malloc (100 * 1024);
-+      if (blocklist[i + 1] == NULL)
-+	{
-+	  grub_printf ("Failed small allocation, iteration %d\n", i);
-+	  blocks_alloced = i + 1;
-+	  break;
-+	}
-+      grub_printf (".");
-+    }
-+  for (i = 0; i < blocks_alloced; i++)
-+    grub_free (blocklist[i]);
-+
-+  grub_free (blocklist);
-+
-+#if defined(__powerpc__)
-+  grub_printf ("\nA reboot may now be required.\n");
-+#endif
-+
-+  grub_errno = GRUB_ERR_NONE;
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;
-+
-+#endif /* MM_DEBUG */
-+
-+GRUB_MOD_INIT (memtools)
-+{
-+#ifdef MM_DEBUG
-+  cmd_lsmem = grub_register_command ("lsmem", grub_cmd_lsmem,
-+				     0, N_("List free and allocated memory blocks."));
-+  cmd_lsfreemem = grub_register_command ("lsfreemem", grub_cmd_lsfreemem,
-+					 0, N_("List free memory blocks."));
-+  cmd_sba = grub_register_command ("stress_big_allocs", grub_cmd_stress_big_allocs,
-+				   0, N_("Stress test large allocations."));
-+#endif
-+}
-+
-+GRUB_MOD_FINI (memtools)
-+{
-+#ifdef MM_DEBUG
-+  grub_unregister_command (cmd_lsmem);
-+  grub_unregister_command (cmd_lsfreemem);
-+  grub_unregister_command (cmd_sba);
-+#endif
-+}
-diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index ae2279133..319e74a09 100644
---- a/grub-core/kern/mm.c
-+++ b/grub-core/kern/mm.c
-@@ -664,6 +664,8 @@ grub_mm_dump_free (void)
-     {
-       grub_mm_header_t p;
- 
-+      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
-+
-       /* Follow the free list.  */
-       p = r->first;
-       do
-@@ -691,6 +693,8 @@ grub_mm_dump (unsigned lineno)
-     {
-       grub_mm_header_t p;
- 
-+      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
-+
-       for (p = (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + 1),
- 					    GRUB_MM_ALIGN);
- 	   (grub_addr_t) p < (grub_addr_t) (r+1) + r->size;
--- 
-2.25.1
 
 
