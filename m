@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p0k00-00025g-W0
-	for mharc-grub-devel@gnu.org; Thu, 01 Dec 2022 08:53:13 -0500
+	id 1p0k5x-0005pZ-7b
+	for mharc-grub-devel@gnu.org; Thu, 01 Dec 2022 08:59:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p0jzz-000252-30
- for grub-devel@gnu.org; Thu, 01 Dec 2022 08:53:11 -0500
+ id 1p0k5w-0005mY-3L
+ for grub-devel@gnu.org; Thu, 01 Dec 2022 08:59:20 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p0jzw-00029p-6r
- for grub-devel@gnu.org; Thu, 01 Dec 2022 08:53:09 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:48568 "EHLO
+ id 1p0k5t-0003Ug-WB
+ for grub-devel@gnu.org; Thu, 01 Dec 2022 08:59:19 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:48574 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2164365AbiLANw6 (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 1 Dec 2022 14:52:58 +0100
+ id S2166981AbiLAN7M (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 1 Dec 2022 14:59:12 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 1 Dec 2022 14:52:55 +0100
+Date: Thu, 1 Dec 2022 14:59:10 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Stefan Berger <stefanb@linux.ibm.com>
 Cc: Diego Domingos <diegodo@linux.vnet.ibm.com>, grub-devel@gnu.org,
- dja@axtens.net, sudhakar@linux.ibm.com,
- development@efficientek.com, phcoder@gmail.com
+ dja@axtens.net, sudhakar@linux.ibm.com, development@efficientek.com
 Subject: Re: [PATCH 0/6] Dynamic allocation of memory regions and IBM vTPM v2
-Message-ID: <20221201135255.yksvwjtubxaryqbr@tomti.i.net-space.pl>
+Message-ID: <20221201135910.sdnnkstd5xjr3crs@tomti.i.net-space.pl>
 References: <20220811174104.1148447-1-diegodo@linux.vnet.ibm.com>
  <20221124175624.kicbqsuesqqjxvjd@tomti.i.net-space.pl>
  <71a82a45-7caa-3149-89a7-7fe11cd01540@linux.ibm.com>
+ <663beab6-860e-1afb-5529-91c217c37c94@linux.ibm.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <71a82a45-7caa-3149-89a7-7fe11cd01540@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <663beab6-860e-1afb-5529-91c217c37c94@linux.ibm.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,97 +53,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Dec 2022 13:53:11 -0000
+X-List-Received-Date: Thu, 01 Dec 2022 13:59:20 -0000
 
-Adding Vladimir...
-
-On Wed, Nov 30, 2022 at 02:47:41PM -0500, Stefan Berger wrote:
-> On 11/24/22 12:56, Daniel Kiper wrote:
-> > Hi,
+On Wed, Nov 30, 2022 at 04:24:59PM -0500, Stefan Berger wrote:
+> On 11/30/22 14:47, Stefan Berger wrote:
+> > On 11/24/22 12:56, Daniel Kiper wrote:
+> > > Hi,
+> > >
+> > > Adding Sudhakar and Glenn...
+> > >
+> > > On Thu, Aug 11, 2022 at 02:40:58PM -0300, Diego Domingos wrote:
+> > > > Hello,
+> > > >
+> > > > This is an addition to the series sent from Daniel Axtens (https://lists.gnu.org/archive/html/grub-devel/2022-04/msg00064.html).
+> > > >
+> > > > Patch 'ieee1275: request memory with ibm,client-architecture-support' implements vectors 1-4 of client-architecture-support negotiation
+> > > > However, during some tests, we found this can be a problem if:
+> > > >
+> > > > - we have more than 64 CPUs
+> > > > - Hardware Management Console (HMC) is configured to minimum of CPUs >64 (for example, min of 200 CPUs)
+> > > > - Grub needs to request memory.
+> > > >
+> > > > If vector 5 is not implemented, Power Hypervisor will consider the default value for vector 5 and 64 will bet set as the maximum
+> > > > number of CPUs supported by the OS, causing the machine to fail to init.
+> > > > Today we support 256 CPUs (max) on Power, so we need to implement vector 5 and set the MAX CPUs bits to this value.
+> > > >
+> > > > The patches 11-15 aren't merged to the grub tree yet, so I'm sending those patches again together with my patch to implement vector 5
+> > > > on top of them.
+> > > >
+> > > > The patches 11-15 contains the following:
+> > > >
+> > > > Daniel Axtens (4):
+> > > >    ieee1275: request memory with ibm,client-architecture-support
+> > > >    ieee1275: drop len -= 1 quirk in heap_init
+> > > >    ieee1275: support runtime memory claiming
+> > > >    [RFC] Add memtool module with memory allocation stress-test
+> > > >
+> > > > Stefan Berger (1):
+> > > >    ibmvtpm: Add support for trusted boot using a vTPM 2.0
+> > >
+> > > I went through all patches and cannot see major problems with them.
+> > > Though there are a lot of minor things which have to be fixed. Sadly due
+> > > to number of them I cannot simply ignore that.
+> > >
+> > > Here is the list of the issues:
+> > >    - functions calls/sizeof(): e.g. "grub_printf()" should be replaced with "grub_printf ()",
+> > >      add space before "(", in the code; though I am OK with the former in comments and
+> > >      commit messages,
+> > >    - casts: e.g. "*(grub_uint32_t *)data" should be replaced with "*(grub_uint32_t *) data",
+> > >      add space between ")" and "data",
+> > >    - s/__attribute__((packed))/GRUB_PACKED/
+> > >    - if you use grub_err_t type please test for GRUB_ERR_NONE instead of !err or err;
+> > >      please do not use plain numbers, e.g. 0 to substitute GRUB_ERR_NONE,
+> > >    - if you test pointers for NULL please test using NULL constant instead of e.g. !ptr
+> > >    - if you use a value often please define constant for it; good candidate for such
+> > >      change is at least 0x30000000 in the patch #3; if constant definition is an overkill
+> > >      please comment what given numbers/strings mean or at least where they come from,
+> > >    - please do not use "//" for comments,
+> > >    - I am OK with lines a bit longer than 80; so, please do not wrap
+> > >      lines too early,
 > >
-> > Adding Sudhakar and Glenn...
+> > This is a bit vague but I think I addressed them now.
 > >
-> > On Thu, Aug 11, 2022 at 02:40:58PM -0300, Diego Domingos wrote:
-> > > Hello,
+> > >    - year in the copyright should be 2022.
 > > >
-> > > This is an addition to the series sent from Daniel Axtens (https://lists.gnu.org/archive/html/grub-devel/2022-04/msg00064.html).
+> > > The GRUB coding style is described here [1] and you can find good
+> > > example of coding style in the grub-core/kern/efi/sb.c file.
 > > >
-> > > Patch 'ieee1275: request memory with ibm,client-architecture-support' implements vectors 1-4 of client-architecture-support negotiation
-> > > However, during some tests, we found this can be a problem if:
-> > >
-> > > - we have more than 64 CPUs
-> > > - Hardware Management Console (HMC) is configured to minimum of CPUs >64 (for example, min of 200 CPUs)
-> > > - Grub needs to request memory.
-> > >
-> > > If vector 5 is not implemented, Power Hypervisor will consider the default value for vector 5 and 64 will bet set as the maximum
-> > > number of CPUs supported by the OS, causing the machine to fail to init.
-> > > Today we support 256 CPUs (max) on Power, so we need to implement vector 5 and set the MAX CPUs bits to this value.
-> > >
-> > > The patches 11-15 aren't merged to the grub tree yet, so I'm sending those patches again together with my patch to implement vector 5
-> > > on top of them.
-> > >
-> > > The patches 11-15 contains the following:
-> > >
-> > > Daniel Axtens (4):
-> > >    ieee1275: request memory with ibm,client-architecture-support
-> > >    ieee1275: drop len -= 1 quirk in heap_init
-> > >    ieee1275: support runtime memory claiming
-> > >    [RFC] Add memtool module with memory allocation stress-test
-> > >
-> > > Stefan Berger (1):
-> > >    ibmvtpm: Add support for trusted boot using a vTPM 2.0
+> > > Please take into account latest comments from Daniel A. and Glenn too.
 > >
-> > I went through all patches and cannot see major problems with them.
-> > Though there are a lot of minor things which have to be fixed. Sadly due
-> > to number of them I cannot simply ignore that.
+> > I don't know how to support the memtool without --enable-mm-debug at the same time since the module seems to be missing then but the build system still expects it on 'make install'. Unless there's an existing example of how to do it I would not post with this patch.
 > >
-> > Here is the list of the issues:
-> >    - functions calls/sizeof(): e.g. "grub_printf()" should be replaced with "grub_printf ()",
-> >      add space before "(", in the code; though I am OK with the former in comments and
-> >      commit messages,
-> >    - casts: e.g. "*(grub_uint32_t *)data" should be replaced with "*(grub_uint32_t *) data",
-> >      add space between ")" and "data",
-> >    - s/__attribute__((packed))/GRUB_PACKED/
-> >    - if you use grub_err_t type please test for GRUB_ERR_NONE instead of !err or err;
-> >      please do not use plain numbers, e.g. 0 to substitute GRUB_ERR_NONE,
-> >    - if you test pointers for NULL please test using NULL constant instead of e.g. !ptr
-> >    - if you use a value often please define constant for it; good candidate for such
-> >      change is at least 0x30000000 in the patch #3; if constant definition is an overkill
-> >      please comment what given numbers/strings mean or at least where they come from,
-> >    - please do not use "//" for comments,
-> >    - I am OK with lines a bit longer than 80; so, please do not wrap
-> >      lines too early,
+> > I can get it to create an empty module with this trick here but don't know whether this helps the cause.
+> >
+> > GRUB_MOD_FINI (memtools)
+> > {
+> > #ifdef MM_DEBUG
+> >    grub_unregister_command (cmd_lsmem);
+> >    grub_unregister_command (cmd_lsfreemem);
+> >    grub_unregister_command (cmd_sba);
+> > #else
+> >    (void) grub_unregister_command;
+> > #endif
+> > }
+> >
+> >
+> In 1/6 we have this here. Is this sufficiently gating the usage of the
+> code or do we need to use '#if defined(__powerpc__)' to only compile
+> code newly added powerpc-specific code  used due to this flag being
+> set?
 >
-> This is a bit vague but I think I addressed them now.
+> +
+> +      if (grub_strncmp (tmp, "IBM,", 4) == 0)
+> +       grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_CAN_TRY_CAS_FOR_MORE_MEMORY);
 
-Cool! Thanks!
-
-> >    - year in the copyright should be 2022.
-> >
-> > The GRUB coding style is described here [1] and you can find good
-> > example of coding style in the grub-core/kern/efi/sb.c file.
-> >
-> > Please take into account latest comments from Daniel A. and Glenn too.
->
-> I don't know how to support the memtool without --enable-mm-debug at the same time since the module seems to be missing then but the build system still expects it on 'make install'. Unless there's an existing example of how to do it I would not post with this patch.
->
-> I can get it to create an empty module with this trick here but don't know whether this helps the cause.
->
-> GRUB_MOD_FINI (memtools)
-> {
-> #ifdef MM_DEBUG
->   grub_unregister_command (cmd_lsmem);
->   grub_unregister_command (cmd_lsfreemem);
->   grub_unregister_command (cmd_sba);
-> #else
->   (void) grub_unregister_command;
-> #endif
-> }
-
-I think it would be better if you fix Makefile to not install non-existing
-modules than use trick mentioned above. And it seems to me we should have
-similar case somewhere to steal idea from. Or maybe Vladimir will have an
-idea how to easily/nicely fix this issue. Vladimir?
+Good point! I think we should use "#if defined(__powerpc__)" if it is
+powerpc-specific code.
 
 Daniel
 
