@@ -1,152 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p0qUo-0002Mg-8u
-	for mharc-grub-devel@gnu.org; Thu, 01 Dec 2022 15:49:26 -0500
+	id 1p0qg2-0004j0-2b
+	for mharc-grub-devel@gnu.org; Thu, 01 Dec 2022 16:01:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1p0qUm-0002MG-Oe
- for grub-devel@gnu.org; Thu, 01 Dec 2022 15:49:24 -0500
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1p0qUg-00008T-RN
- for grub-devel@gnu.org; Thu, 01 Dec 2022 15:49:24 -0500
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 2B1KS7Z4018728; Thu, 1 Dec 2022 20:49:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2022-7-12;
- bh=wpSeGEKBG6XXsw4+XcNIYHXsTvHxuFypEKkh3JM/BrM=;
- b=xxVD65FLvti/NjUWt1K92K3/rxTNmgazOMFw3q/SnfWSAJ4/sowgK9K2yekwjqKkh5sg
- HOnEYGxuBKT6RNSG7zRY9f7QRiVzQystQIBLD3OvuCtNx3W/5fCNwEEm+mckkUGKAh/f
- 36UGApDBcKJB+pZti0/m1wtaC2RfebY6pyLtvDJ0/wM60o+Bd8ViK9XDOL1dvfiREd3u
- ffmpmI4NFaQgWSYDNvwN1qzIPiOgIWqWM86poxEkevoqNpJ7nL5Nd11NYng0RprvWm4Z
- XV+WMVXge0pNj5GS1QjZIB9xPOPtywIUCaidEGbTT9dHfne5pDdj6ZqkD9yrYcqmSd7N zw== 
-Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3m739ng1bm-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 01 Dec 2022 20:49:01 +0000
-Received: from pps.filterd
- (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 2B1I5HHu008870; Thu, 1 Dec 2022 19:18:19 GMT
-Received: from nam12-dm6-obe.outbound.protection.outlook.com
- (mail-dm6nam12lp2172.outbound.protection.outlook.com [104.47.59.172])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3m398hvqxj-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 01 Dec 2022 19:18:19 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=nkxoP2gKcvJq3qWlLFZNf5uBWU87d7ppw5iwFw9AedLrJFHv4G3EXaQ2lKVtJRBufYLFx6aEuKqnCdWkMSv/tBgVTel7WV9K+SGS33TOOhhOe70ip5FeJ5I6t+rt8ps64akAC8EDL5V6iJHE1IJbdE/UrlWGf9ScWpyANgQPjt0159spU3XcFaXw2lmkBtNUql22oop4d+ReGz5ddzihM456ztYcZqMq4vmqoovweTcbvSCSQARj3IbEHWvF7B6F3NnzDcobWRWQOeaXXGOQNXyberT3UHOrghqedeq7reTbeph4NAbZsmwXmeApDsezCe8RBi0VuPS69LIpmmrdNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wpSeGEKBG6XXsw4+XcNIYHXsTvHxuFypEKkh3JM/BrM=;
- b=FMcloXuHH0PvDhI2VwBljUZqr9caxH0BrMYhvsCQCHLf6E2Goej7RP7PFdW3407YPHzss4qKQSnC0IwvmAdskBGYx+zBCUCA2wkTrJLLWPN2WBRBUHj3SPktxU2rzUkciwQRoQrk6NfCg9ga5wCYLVU2CsRam0+qFWtHwPz9nlaHEvWqocAOFgphHmPOds0vMoP++LpViDs/5Lf0QD3agsWIiKRYtihfhVkDIvn3y3GcQJbgkbpnCOrGqQ5GmbdKixlnQXWcrW72flG8h07kpqRCWBKeopMOqnYLNtrrC81eZ/2zsNWsg9+dzPkYnj8CV3D3Z132mHY/7xCKZOs3vw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p0qg0-0004iZ-Fi
+ for grub-devel@gnu.org; Thu, 01 Dec 2022 16:01:00 -0500
+Received: from mail-vs1-xe2a.google.com ([2607:f8b0:4864:20::e2a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p0qfw-0003Y5-Eh
+ for grub-devel@gnu.org; Thu, 01 Dec 2022 16:01:00 -0500
+Received: by mail-vs1-xe2a.google.com with SMTP id t5so2842176vsh.8
+ for <grub-devel@gnu.org>; Thu, 01 Dec 2022 13:00:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wpSeGEKBG6XXsw4+XcNIYHXsTvHxuFypEKkh3JM/BrM=;
- b=i4DgoOOQ1gT8uhN7f+zR4MXAd1sWcFAEBbaJkDnlFMwSLbd3mAlOpiZhstHlafulMcX+9Ao/Y30D/MeS+nQo74POB2wo6BA3KoLzKEZzz9RIeLWIB1YVIWDZch/Wk+apk/qnoMRweQTsybEtBhEHWeGLHfA0OE5dlgSW915cQxU=
-Received: from BN0PR10MB4822.namprd10.prod.outlook.com (2603:10b6:408:124::13)
- by CH0PR10MB5356.namprd10.prod.outlook.com (2603:10b6:610:c3::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5857.23; Thu, 1 Dec
- 2022 19:18:17 +0000
-Received: from BN0PR10MB4822.namprd10.prod.outlook.com
- ([fe80::8781:9b5f:7205:b8b7]) by BN0PR10MB4822.namprd10.prod.outlook.com
- ([fe80::8781:9b5f:7205:b8b7%9]) with mapi id 15.20.5880.008; Thu, 1 Dec 2022
- 19:18:17 +0000
-Date: Thu, 1 Dec 2022 20:18:12 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: "t.feng" <fengtao40@huawei.com>
-Cc: grub-devel@gnu.org, yanan@huawei.com, zhaowei23@huawei.com
-Subject: Re: [PATCH V2 3/4] bash-completion:fix shellcheck SC2155-Warning
-Message-ID: <Y4j99AjlqEw7ss/a@tomti.i.net-space.pl>
-References: <20221130083100.772865-1-fengtao40@huawei.com>
- <20221130083100.772865-4-fengtao40@huawei.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20221130083100.772865-4-fengtao40@huawei.com>
-X-ClientProxiedBy: BEXP281CA0016.DEUP281.PROD.OUTLOOK.COM (2603:10a6:b10::26)
- To BN0PR10MB4822.namprd10.prod.outlook.com
- (2603:10b6:408:124::13)
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=EYY+28jcDC888uEtH5pG8fxpT4YIlfutl4feOrhCF6s=;
+ b=OawDG1qghArfVAMe9cK/Mesx5UdAheDklvjH0Til717uPK68ZB6IncM/o+NmbeBiVq
+ BWIh41M+2ck5NXDKKGQ9YV8Vb3At6YiQ/XhJqN8olWRrUNjyG8lQk4g3Q3t3ylAh7jBL
+ zuHBhmPAe4l6a1JKkic7Q3Nz9QA9bkvVofpyOfMMJLq1uOVXSIh6NK2A/NKmDdM1ORIv
+ pODDpmKlcT2iEeCm31l2+VyDWIrxDZdo3hnDnvdzm8Yd8SjRdkivynGRfYCh7kDvTR2s
+ yb46v2is2eyygLGzU4E4Rj/GXVRTNRxl1eNNUL3nmanmGRmKAjnPA2lVjJjVj00cZ2Tg
+ FUUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=EYY+28jcDC888uEtH5pG8fxpT4YIlfutl4feOrhCF6s=;
+ b=799vf31It+vn8IuArkEMsQkle2z5GlO1hyHNc82AwewLREKOI5tqzVQz2NMfLiOCtS
+ LrdffxrMi9o/zlg7fK9d3THsCS1Ved+w+0fhCAWG7B2/sA4Z/dY8ohQbqeYtP96SBrW3
+ iZUSVS8+MYrqdXy0lmHVe7q3C6AbVbQOqnGzDR+SmNucZhv0Oq5kmz+YZfZLpLO2x+ur
+ SuZ5EGhtzE+vTT1TuSzV9gogcKUC3pnKyxxArLnpnF4rbOmGbcY13IN5LJ69jdvrwf9H
+ b1l2IdB822Oho0KOv8RyI/zbMvRoGVQrX/0WaEBLB03dfMD/Lf91fE/w1CmaP32JQMhb
+ 6OoA==
+X-Gm-Message-State: ANoB5plyou+YBghzTpTb8iP+WnH865uWDqte7MXt3l9qGO3ZtTaJTaR4
+ Bwt9i6lByKDxPnUtVx1xPNtchg==
+X-Google-Smtp-Source: AA0mqf7ItDqwesAhgh66cUNv5p7oSeka57S0JxjC7np/PkOlwDAOm1F93/enBBSRmGipYQ7XkkBFbw==
+X-Received: by 2002:a67:7345:0:b0:3b0:aa13:d50a with SMTP id
+ o66-20020a677345000000b003b0aa13d50amr11770501vsc.17.1669928453911; 
+ Thu, 01 Dec 2022 13:00:53 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id
+ t4-20020ab02784000000b0040a2ff39296sm669735uap.23.2022.12.01.13.00.52
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 01 Dec 2022 13:00:53 -0800 (PST)
+Date: Thu, 1 Dec 2022 15:00:46 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Maxim Fomin <maxim@fomin.one>
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, "ps@pks.im" <ps@pks.im>,
+ "dkiper@net-space.pl" <dkiper@net-space.pl>
+Subject: Re: [PATCH v8 1/1] plainmount: Support plain encryption mode
+Message-ID: <20221201150046.093d61f4@crass-HP-ZBook-15-G2>
+In-Reply-To: <Pian8HpJegzocpJKHjWe98E1W8p1DlME3xI7znFsEdSHczFuhwxc9MpDvocwBzn7F1mFW0D2Lz3ak_Udhq7zguuw2CJ_Ntgy9Z6pVVCW7fY=@fomin.one>
+References: <Pian8HpJegzocpJKHjWe98E1W8p1DlME3xI7znFsEdSHczFuhwxc9MpDvocwBzn7F1mFW0D2Lz3ak_Udhq7zguuw2CJ_Ntgy9Z6pVVCW7fY=@fomin.one>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN0PR10MB4822:EE_|CH0PR10MB5356:EE_
-X-MS-Office365-Filtering-Correlation-Id: 588f9063-5454-4b64-1a0a-08dad3d0cd18
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 0P1/4gQGs2mPSV7w5i1P6rGa6DblPLVJJDqy7j2sqasHtPbyLuVb5ZArOs6J/oAqpNrEielGyAHzoaJEwN+VuCvX0xJOFY9ZYaEzD+FgkAUHALyGqTJGePbGq9zsynpRwos6fEwgifbNxRcA+jYIXD6RniBZFTaICRC6tdrbBc++J0JsAel51Z43Z0Ldd/a45f+gfCz9U2I0iOHsTjkUBkMj2ED7ewa3mfIlxCHWD97zyCbN8NwjCX7TXGOSm4HWLS5E2w2N3xKJFA/gq8Yx2wxbUze98CGFlI8jxMCjVPG0Gj6dbnF+V8BolFy45Watwse6uOGR4505Ipnh0zui69KFrahtA2+8CWV/MeGCyPlof9LPL7zURxlm65F+d6eH185sSlQQoNplpmmtojdt4vR3hzNbCXs8acZp3BtaPup3fCuEwNCFUDKSQ0Ecb6VIBNdjn827/bjanu8sqmq63NSalVlaOjQstTHmsFD2J7nne/kryAVqCU/xq7aMkKaFlzTbQZFmATN11612BQ2rr9f2WHMt62Rb2w3y0XcKrK9d2BEJOTDamluSbsjsCeOWBzzp00mQqaMU0Je63btQafZqnwICl/ZclNA7F12tihOvMaZ7WHHUAQkyGQh9bm7h+njWDphGLVoKwnL2xaj2LWClQgNskzvOPIsJ4J8BHHk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BN0PR10MB4822.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230022)(39860400002)(396003)(346002)(136003)(376002)(366004)(451199015)(2906002)(478600001)(316002)(6486002)(26005)(6666004)(83380400001)(38100700002)(6512007)(6506007)(9686003)(186003)(66946007)(86362001)(44832011)(4744005)(5660300002)(8676002)(6916009)(8936002)(41300700001)(4326008)(66556008)(66476007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?uNx5h9qJcaS/4fHNPex1xmnrAlIRX5YunZXj14dcURG989b3pCq1TY6aMUA/?=
- =?us-ascii?Q?RYA2GoP1RJkiEjqNQfBlEKuGqDxXTxEfUEiV6Ru/9LhQu0i+m02aZLy+9OK4?=
- =?us-ascii?Q?df9jipglL5KBgqFQGFsb0ePLqdDRP9ltqCTJlmVgrV9c7gPsy7MN0cYazT4U?=
- =?us-ascii?Q?Red4RpRHjJt0aar6OX4Kjfn/f38vA/n3rG+1/fYu28cza1/RJxyuYtDQfuED?=
- =?us-ascii?Q?pqJJE+L2onLJAl7sGu3fbOxLrQCRotyF9gSlORAey6iDwt5mDIGTEkNv9wCm?=
- =?us-ascii?Q?G2UaGmTBvbGrQCVHdBg+wiQXFqmC4oZP/x9VdLDjkuPR9lz49BO1htfER8yr?=
- =?us-ascii?Q?6MVopKKZcqeTPzzNbj/2hcYkGTpI5go8nV3RmEVlTNshFdeP//GYKB1brACn?=
- =?us-ascii?Q?GUZS5V1hB6A+lZR9XxxliLVvJJgyhFxO7fSeeWvd5Deu+MNP5Rhm9VNjJB+L?=
- =?us-ascii?Q?NAPDizbRdaK47+4QLnkLzceIE/c/P6sS0oX1EiAFEkjicZlVBjIPjQXnUJef?=
- =?us-ascii?Q?1XUluwEnWZ68Ome0Hc6Ela1rJJxcv0JDXncUMUT0qRS2NRHiWWnLmo8d6R3t?=
- =?us-ascii?Q?VP7ZKioczgYHw+VN1etK8071mv9nl3J8cV4+R6749PZruBkNQtHV7wL+BfbC?=
- =?us-ascii?Q?r/u2dqWeGomV3JdNEB0PlCDrJDxGjiFDnYKIj5pzQTb5SlTot+EYadEsWfDc?=
- =?us-ascii?Q?vos84C/U/AJSM6FeQr+3WfXa5yrAagaYLnKHmRAuLEcs1748uLkf8I6YT97F?=
- =?us-ascii?Q?kKEdfpB0Y3ECVi+HoVu9SCmSl4a3zbW3aL0tWFcI6wQZ+RJEymxQj7NGhq2z?=
- =?us-ascii?Q?5YZBh3AowoKJIIbQ2voff8tcQhy3ySCw5BII2t2BbQmsrJHciHvW+VmV9Q3e?=
- =?us-ascii?Q?Iu1W+PaQG76zTN8bmU8YTZYfIyb+2rT2Ro/03rQBaqT6jmQiI3mktiBykQyR?=
- =?us-ascii?Q?Jhl1/OV9osXiggdtC3wigX3rjNYnNYIbVHzoqwSHz0bHnoaJnBJNTRurqqgj?=
- =?us-ascii?Q?mLm801mQHnD1LW0y64VV0TE4gu+Lm/1yQkqOsFZtsPHp5JmZxddF2EgXYnlR?=
- =?us-ascii?Q?0ZjnieDssflwTPtLcA+KjVWUThcd4awpNAJnUXPp8YwXQpjasXgt3AWoWlLp?=
- =?us-ascii?Q?iNYq+D3YVldY7J2V72D3GGU87ueTrNYqmSPKXB6um9rgeSWOpzklhGt/6HPg?=
- =?us-ascii?Q?BSBXnc7bthOMuKUon+Fv7AaOimbBtFTo2iwbL5/90vaR6TmMKpXp3eneDxgd?=
- =?us-ascii?Q?qNe8aarRpjHqoanrhoOPrfQo98bfSpmk553xCmeUZ80lCBCIJOGYMfVFVfh9?=
- =?us-ascii?Q?QZde++gnOVMdUEHhRKdLA/K8Q06vnvQT6ff9sWvp7ootvbdg0BDC57+FKmk0?=
- =?us-ascii?Q?pHepxTGck3wPfFJK3wMJtMhe9tXCedXtwXvRSloxo6G9/Gg0jR7iuErRmj42?=
- =?us-ascii?Q?nhIgO65H9YAOrwjvFoLLchOge527UTzbki/RSdHAkm4qgrLi4VVLz+yC3SKt?=
- =?us-ascii?Q?awy9NHPS0aSPKGQyJDDt/NdJygND/JjJsCVGGOlimIq9Nn9nbAYc3UHyAzGi?=
- =?us-ascii?Q?VBkTHvbjJGkIlpxBPMFABb2MlZ/leqoLAIfU189o?=
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: +75xd1GTHW7ox1ZTKkmdjVgvhAWd9RWj+vixDuEdQNCetz7HL6H4PF7EwAUbn8Z5wex0GVO/SGx4Jd+9m1TSv8FvDDlipbIDh8eTDRoxmfMStrUW4uiOnWT78Vhky+OVcgeyNTG8wrthLDVX/V4SliCwn47Zchy1cW0GonuADknM5KDqx/KFhILVkpHRhX7a2oDZ0/J1tq21erTjzLq3O8hEJ3QX7z1EriShJLqzDPtggiZP2QB4ezh8X8wkYhnzY/n8DDXnNb6xz7WatL/Crhp0jCdkDHV0xSVLxSpF+X/He0RZkNfaSOZ7iJwsF1g7bnmt+1nzFEGYif5okNw/W2aXWvaULTqQRFYRvMQwx1tInPGG7Sq66f8Tc5GGYuVvvRVa1lSbIpNKiNr1hxFtsO/1Sc1hKhJ53V1Hp86R9bgqULQDEPjN94341aYoRQ/ycaKyKdFm9m7ghpC7bfGuJhyq6BXlWHRKwz6I52HouRQ9/mSzbQYNVkSko/OudendwQlb/bUSts77I7ZapdwSJYGkFlvhBQPhI2SYiwna3KrDj4V4Prz8yuaRQj0iKoNH9NWvAvapn4oumYTveOGOnd61ZY0gDK2etw4td1sitUiES0Eqtes5OPtMPODKVMs7NFzcaxdV02B8jb76ywl8DZ4FUCijhjMhCOzofjN0nOGT88bP0TeMqL1iKsWg4rTYhDBZPA4GNZ+PfNir0Br55bKrLNKArGpi5AAir0qG0zkysWalmnooX5DZsr2MxVzRO1BoExcl2MYnmg68bGrpUnItqJMobat4hFlVcYjiR6sEKucruR9s4MDliy84xcveo8xbEryD7WCbG8rR7BVFBA==
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 588f9063-5454-4b64-1a0a-08dad3d0cd18
-X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB4822.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2022 19:18:17.5007 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OisHGRgrmC8Zwb3/ziXk9M7aA24bGR2SY9OMPEpbQ21yMTeNGL3aLx6nLXUPAka93jO0dDHu2MNnoxdWNq2eYQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR10MB5356
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.219,Aquarius:18.0.923,Hydra:6.0.545,FMLib:17.11.122.1
- definitions=2022-12-01_14,2022-12-01_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
- suspectscore=0 phishscore=0
- mlxlogscore=943 mlxscore=0 adultscore=0 bulkscore=0 malwarescore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2210170000
- definitions=main-2212010148
-X-Proofpoint-GUID: KZBKjxFm10QpVhnPBgpv_eqfPhL-h7oH
-X-Proofpoint-ORIG-GUID: KZBKjxFm10QpVhnPBgpv_eqfPhL-h7oH
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e2a;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe2a.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -160,27 +82,780 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Dec 2022 20:49:24 -0000
+X-List-Received-Date: Thu, 01 Dec 2022 21:01:00 -0000
 
-On Wed, Nov 30, 2022 at 04:30:59PM +0800, t.feng wrote:
-> In grub-completion.bash.in line 115:
->     local config_file=$(__grub_dir)/grub.cfg
->           ^---------^ SC2155 (warning)
->
-> In grub-completion.bash.in line 126:
->     local grub_dir=$(__grub_dir)
->           ^------^ SC2155 (warning)
+On Sat, 29 Oct 2022 17:40:42 +0000
+Maxim Fomin <maxim@fomin.one> wrote:
 
-Please add at least one sentence of description to the commit message
-why this patch is needed. Otherwise almost everybody has to take a look
-at the link below what the warning means. Though link may stay as is...
+> From 2b1d2deb3f2416cbc3e7d25cbc4141a3078eaf68 Mon Sep 17 00:00:00 2001
+> From: Maxim Fomin <maxim@fomin.one>
+> Date: Sat, 29 Oct 2022 18:18:58 +0100
+> Subject: [PATCH v8 1/1] plainmount: Support plain encryption mode
+> 
+> This patch adds support for plain encryption mode (plain dm-crypt) via
+> new module/command named 'plainmount'.
+> 
+> Signed-off-by: Maxim Fomin <maxim@fomin.one>
+> 
+> Difference with v7:
 
-> ref:https://github.com/koalaman/shellcheck/wiki/SC2155
+Daniel pointed this out, but this isn't a well formed patch. I do very
+much appreciate you adding the differences in as it made it easier to
+look at this. And my suggestion was to use --interdiff or --range-diff
+to the format-patch command, which would properly format things. It
+looks like you just copy pasted the output of "git diff v7 v8".
 
-Please drop "ref:" or replace it with "More: ". Same applies to the
-other patches.
+I'm now compiling this patch and found a few compile issues below.
+You're compile testing this right?
 
-> Signed-off-by: "t.feng" <fengtao40@huawei.com>
+> 
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index 377969984..34ca6b4f1 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -5138,13 +5138,13 @@ to generate password hashes.  @xref{Security}.
+> 
+>  Setup access to the encrypted device in plain mode. Offset of the
+> encrypted -data at the device is specified in terms of 512 byte
+> sectors with the blocklist +data at the device is specified in terms
+> of 512 byte sectors using the blocklist syntax and loopback device.
+> The following example shows how to specify 1MiB offset:
+> 
+>  @example
+>  loopback node (hd0,gpt1)2048+
+> -plainmount node
+> +plainmount node @var{...}
+>  @end example
+> 
+>  The @command{plainmount} command can be used to open LUKS encrypted
+> volume @@ -5155,13 +5155,14 @@ The keyfile path parameter has higher
+> priority than the secret passphrase parameter and is specified with
+> the option @option{-d}. Password data obtained from keyfiles is not
+> hashed and is used directly as a cipher key. An optional offset of
+> password data in the keyfile can be specified with the option
+> -@option{-O} or directly with the option @option{-d} and GRUB
+> blocklist syntax. +@option{-O} or directly with the option
+> @option{-d} and GRUB blocklist syntax, +if the keyfile data can be
+> accessed from a device and is 512 byte aligned. The following example
+> shows both methods to specify password data in the keyfile at offset
+> 1MiB:
+> 
+>  @example
+> -plainmount -d (hd0,gpt1)2048+
+> -plainmount -d (hd0,gpt1)+ -O 1048576
+> +plainmount -d (hd0,gpt1)2048+ @var{...}
+> +plainmount -d (hd0,gpt1)+ -O 1048576 @var{...}
+>  @end example
+> 
+>  If no keyfile is specified then the password is set to the string
+> specified diff --git a/grub-core/disk/plainmount.c
+> b/grub-core/disk/plainmount.c index 656c5d09f..85ada25bc 100644
+> --- a/grub-core/disk/plainmount.c
+> +++ b/grub-core/disk/plainmount.c
+> @@ -146,8 +146,12 @@ plainmount_configure_password (grub_cryptodisk_t
+> dev, const char *hash, dev->hash = grub_crypto_lookup_md_by_name
+> (hash); len = dev->hash->mdlen;
+> 
+> -  alloc_size = password_size >= key_size ? password_size : key_size;
+> -  p = grub_zalloc (alloc_size + (alloc_size / len));
+> +  alloc_size = grub_max (password_size, key_size);
+> +  /*
+> +   * Allocate buffer for the password and for an added prefix
+> character
+> +   * for each hash round ('alloc_size' may not be a multiple of
+> 'len').
+> +   */
+> +  p = grub_zalloc (alloc_size + (alloc_size / len) + 1);
+>    derived_hash = grub_zalloc (GRUB_CRYPTODISK_MAX_KEYLEN * 2);
+>    if (p == NULL || derived_hash == NULL)
+>      {
+> @@ -170,9 +174,10 @@ plainmount_configure_password (grub_cryptodisk_t
+> dev, const char *hash, if (len > size)
+>  	len = size;
+> 
+> -      grub_crypto_hash (dev->hash, dh, p, password_size);
+> +      grub_crypto_hash (dev->hash, dh, p, password_size + round);
+>      }
+> -  grub_memcpy (key_data, derived_hash, GRUB_CRYPTODISK_MAX_KEYLEN *
+> 2);
+> +  grub_memcpy (key_data, derived_hash, key_size);
+> +
+>  exit:
+>    grub_free (p);
+>    grub_free (derived_hash);
+> ---
+>  docs/grub.texi              |  81 +++++++
+>  grub-core/Makefile.core.def |   5 +
+>  grub-core/disk/plainmount.c | 462
+> ++++++++++++++++++++++++++++++++++++ 3 files changed, 548
+> insertions(+) create mode 100644 grub-core/disk/plainmount.c
+> 
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index 2d6cd8358..34ca6b4f1 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -4271,6 +4271,7 @@ you forget a command, you can run the command
+> @command{help}
+>  * parttool::                    Modify partition table entries
+>  * password::                    Set a clear-text password
+>  * password_pbkdf2::             Set a hashed password
+> +* plainmount::                  Open device encrypted in plain mode
+>  * play::                        Play a tune
+>  * probe::                       Retrieve device info
+>  * rdmsr::                       Read values from model-specific
+> registers @@ -4558,6 +4559,14 @@ function is supported, as Argon2 is
+> not yet supported. 
+>  Also, note that, unlike filesystem UUIDs, UUIDs for encrypted
+> devices must be specified without dash separators.
+> +
+> +Successfully decrypted disks are named as (cryptoX) and have
+> increasing numeration +suffix for each new decrypted disk. If the
+> encrypted disk hosts some higher level +of abstraction (like LVM2 or
+> MDRAID) it will be created under a separate device +namespace in
+> addition to the cryptodisk namespace. +
+> +Support for plain encryption mode (plain dm-crypt) is provided via
+> separate +@command{@pxref{plainmount}} command.
+>  @end deffn
+>  
+>  @node cutmem
+> @@ -5120,6 +5129,78 @@ to generate password hashes.  @xref{Security}.
+>  @end deffn
+>  
+>  
+> +@node plainmount
+> +@subsection plainmount
+> +
+> +@deffn Command plainmount device @option{-c} cipher @option{-s} key
+> size [@option{-h} hash] +[@option{-S} sector size] [@option{-p}
+> password] [@option{-u} uuid] +[[@option{-d} keyfile] [@option{-O}
+> keyfile offset]] +
+> +
+> +Setup access to the encrypted device in plain mode. Offset of the
+> encrypted +data at the device is specified in terms of 512 byte
+> sectors using the blocklist +syntax and loopback device. The
+> following example shows how to specify 1MiB +offset:
+> +
+> +@example
+> +loopback node (hd0,gpt1)2048+
+> +plainmount node @var{...}
+> +@end example
+> +
+> +The @command{plainmount} command can be used to open LUKS encrypted
+> volume +if its master key and parameters (key size, cipher, offset,
+> etc) are known. +
+> +There are two ways to specify a password: a keyfile and a secret
+> passphrase. +The keyfile path parameter has higher priority than the
+> secret passphrase +parameter and is specified with the option
+> @option{-d}. Password data obtained +from keyfiles is not hashed and
+> is used directly as a cipher key. An optional +offset of password
+> data in the keyfile can be specified with the option +@option{-O} or
+> directly with the option @option{-d} and GRUB blocklist syntax, +if
+> the keyfile data can be accessed from a device and is 512 byte
+> aligned. +The following example shows both methods to specify
+> password data in the +keyfile at offset 1MiB: +
+> +@example
+> +plainmount -d (hd0,gpt1)2048+ @var{...}
+> +plainmount -d (hd0,gpt1)+ -O 1048576 @var{...}
+> +@end example
+> +
+> +If no keyfile is specified then the password is set to the string
+> specified +by option @option{-p} or is requested interactively from
+> the console. In both +cases the provided password is hashed with the
+> algorithm specified by the +option @option{-h}. This option is
+> mandatory if no keyfile is specified, but +it can be set to
+> @samp{plain} which means that no hashing is done and such +password
+> is used directly as a key. +
+> +Cipher @option{-c} and keysize @option{-s} options specify the
+> cipher algorithm +and the key size respectively and are mandatory
+> options. Cipher must be specified +with the mode separated by a dash
+> (for example, @samp{aes-xts-plain64}). Key size +option @option{-s}
+> is the key size of the cipher in bits, not to be confused with +the
+> offset of the key data in a keyfile specified with the @option{-O}
+> option. It +must not exceed 1024 bits, so a 32 byte key would be
+> specified as 256 bits + +The optional parameter @option{-S} specifies
+> encrypted device sector size. It +must be at least 512 bytes long
+> (default value) and a power of 2. @footnote{Current +implementation
+> of cryptsetup supports only 512/1024/2048/4096 byte sectors}. +Disk
+> sector size is configured when creating the encrypted volume.
+> Attempting +to decrypt volumes with a different sector size than it
+> was created with will +not result in an error, but will decrypt to
+> random bytes and thus prevent +accessing the volume (in some cases
+> the filesystem driver can detect the presence +of a filesystem, but
+> nevertheless will refuse to mount it). + +By default new plainmount
+> devices will be given a UUID starting with
+> +'109fea84-a6b7-34a8-4bd1-1c506305a401' where the last digits are
+> incremented +by one for each plainmounted device beyond the first up
+> to 2^10 devices. + +All encryption arguments (cipher, hash, key size,
+> disk offset and disk sector +size) must match the parameters used to
+> create the volume. If any of them does +not match the actual
+> arguments used during the initial encryption, plainmount +will create
+> virtual device with the garbage data and GRUB will report unknown
+> +filesystem for such device. Writing data to such virtual device will
+> result in +the data loss if the underlying partition contained
+> desired data. +@end deffn +
+> +
+>  @node play
+>  @subsection play
+>  
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 98714c68d..f4153608c 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -1184,6 +1184,11 @@ module = {
+>    common = disk/cryptodisk.c;
+>  };
+>  
+> +module = {
+> +  name = plainmount;
+> +  common = disk/plainmount.c;
+> +};
+> +
+>  module = {
+>    name = json;
+>    common = lib/json/json.c;
+> diff --git a/grub-core/disk/plainmount.c b/grub-core/disk/plainmount.c
+> new file mode 100644
+> index 000000000..85ada25bc
+> --- /dev/null
+> +++ b/grub-core/disk/plainmount.c
+> @@ -0,0 +1,462 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2022  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as
+> published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +/* plaimount.c - Open device encrypted in plain mode. */
+> +
+> +#include <grub/cryptodisk.h>
+> +#include <grub/dl.h>
+> +#include <grub/err.h>
+> +#include <grub/extcmd.h>
+> +#include <grub/partition.h>
+> +#include <grub/file.h>
+> +
+> +
+> +GRUB_MOD_LICENSE ("GPLv3+");
+> +
+> +#define PLAINMOUNT_DEFAULT_SECTOR_SIZE 512
+> +#define PLAINMOUNT_DEFAULT_UUID
+> "109fea84-a6b7-34a8-4bd1-1c506305a400" +
+> +
+> +enum PLAINMOUNT_OPTION
+> +  {
+> +    OPTION_HASH,
+> +    OPTION_CIPHER,
+> +    OPTION_KEY_SIZE,
+> +    OPTION_SECTOR_SIZE,
+> +    OPTION_PASSWORD,
+> +    OPTION_KEYFILE,
+> +    OPTION_KEYFILE_OFFSET,
+> +    OPTION_UUID
+> +  };
+> +
+> +
+> +static const struct grub_arg_option options[] =
+> +  {
+> +    /* TRANSLATORS: It's still restricted to this module only.  */
+> +    {"hash", 'h', 0, N_("Password hash"), 0, ARG_TYPE_STRING},
+> +    {"cipher", 'c', 0, N_("Password cipher"), 0, ARG_TYPE_STRING},
+> +    {"key-size", 's', 0, N_("Key size (in bits)"), 0, ARG_TYPE_INT},
+> +    {"sector-size", 'S', 0, N_("Device sector size"), 0,
+> ARG_TYPE_INT},
+> +    {"password", 'p', 0, N_("Password (key)"), 0, ARG_TYPE_STRING},
+> +    {"keyfile", 'd', 0, N_("Keyfile path"), 0, ARG_TYPE_STRING},
+> +    {"keyfile-offset", 'O', 0, N_("Keyfile offset"), 0,
+> ARG_TYPE_INT},
+> +    {"uuid", 'u', 0, N_("Set device UUID"), 0, ARG_TYPE_STRING},
+> +    {0, 0, 0, 0, 0, 0}
+> +  };
+> +
+> +
+> +/* Cryptodisk setkey() function wrapper */
+> +static grub_err_t
+> +plainmount_setkey (grub_cryptodisk_t dev, grub_uint8_t *key,
+> +		   grub_size_t size)
+> +{
+> +  gcry_err_code_t code = grub_cryptodisk_setkey (dev, key, size);
+> +  if (code != GPG_ERR_NO_ERROR)
+> +    {
+> +      grub_dprintf ("plainmount", "failed to set cipher key with
+> code: %d\n", code);
+> +      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("cannot set
+> specified key"));
+> +    }
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +
+> +/* Configure cryptodisk uuid */
+> +static void plainmount_set_uuid (grub_cryptodisk_t dev, const char
+> *user_uuid) +{
+> +  grub_size_t pos = 0;
+> +
+> +  /* Size of user_uuid is checked in main func */
+> +  if (user_uuid != NULL)
+> +      grub_memcpy (dev->uuid, user_uuid, grub_strlen (user_uuid));
+> +  else
+> +    {
+> +      /*
+> +       * Set default UUID. Last digits start from 1 and are
+> incremented for
+> +       * each new plainmount device by snprintf().
+> +       */
+> +      grub_snprintf (dev->uuid, sizeof (dev->uuid)-1, "%36lx",
+> dev->id+1);
+> +      while (dev->uuid[++pos] == ' ');
+> +      grub_memcpy (dev->uuid, PLAINMOUNT_DEFAULT_UUID, pos);
+> +    }
+> +  COMPILE_TIME_ASSERT (sizeof (dev->uuid) >= sizeof
+> (PLAINMOUNT_DEFAULT_UUID)); +}
+> +
+> +
+> +/* Configure cryptodevice sector size (-S option) */
+> +static grub_err_t
+> +plainmount_configure_sectors (grub_cryptodisk_t dev, grub_disk_t
+> disk,
+> +			      grub_size_t sector_size)
+> +{
+> +  dev->total_sectors = grub_disk_native_sectors (disk);
+> +  if (dev->total_sectors == GRUB_DISK_SIZE_UNKNOWN)
+> +    return grub_error (GRUB_ERR_BAD_DEVICE, N_("cannot determine
+> disk %s size"),
+> +		       disk->name);
+> +
+> +  /* Convert size to sectors */
+> +  dev->log_sector_size = grub_log2ull (sector_size);
+> +  dev->total_sectors = grub_convert_sector (dev->total_sectors,
+> +					    GRUB_DISK_SECTOR_BITS,
+> +					    dev->log_sector_size);
+> +  if (dev->total_sectors == 0)
+> +    return grub_error (GRUB_ERR_BAD_DEVICE,
+> +		       N_("cannot set specified sector size on disk
+> %s"),
+> +		       disk->name);
+> +
+> +  grub_dprintf ("plainmount", "log_sector_size=%d, total_sectors=%"
+> +		PRIuGRUB_SIZE"\n", dev->log_sector_size,
+> dev->total_sectors);
 
-Daniel
+s/PRIuGRUB_SIZE/PRIuGRUB_UINT64_T/
+
+This compiles fine on x86_64 as is, but fails to compile on i386.
+
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +
+> +/* Hashes a password into a key and stores it with the cipher. */
+> +static grub_err_t
+> +plainmount_configure_password (grub_cryptodisk_t dev, const char
+> *hash,
+> +			       grub_uint8_t *key_data, grub_size_t
+> key_size,
+> +			       grub_size_t password_size)
+> +{
+> +  grub_uint8_t *derived_hash, *dh;
+> +  char *p;
+> +  unsigned int round, i, len, size;
+> +  grub_size_t alloc_size;
+> +  grub_err_t err = GRUB_ERR_NONE;
+> +
+> +  /* Support none (plain) hash */
+> +  if (grub_strcmp (hash, "plain") == 0)
+> +    {
+> +      dev->hash = NULL;
+> +      return err;
+> +    }
+> +
+> +  /* Hash argument was checked at main func */
+> +  dev->hash = grub_crypto_lookup_md_by_name (hash);
+> +  len = dev->hash->mdlen;
+> +
+> +  alloc_size = grub_max (password_size, key_size);
+> +  /*
+> +   * Allocate buffer for the password and for an added prefix
+> character
+> +   * for each hash round ('alloc_size' may not be a multiple of
+> 'len').
+> +   */
+> +  p = grub_zalloc (alloc_size + (alloc_size / len) + 1);
+> +  derived_hash = grub_zalloc (GRUB_CRYPTODISK_MAX_KEYLEN * 2);
+> +  if (p == NULL || derived_hash == NULL)
+> +    {
+> +      err = grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
+> +      goto exit;
+> +    }
+> +  dh = derived_hash;
+> +
+> +  /*
+> +   * Hash password. Adapted from cryptsetup.
+> +   *
+> https://gitlab.com/cryptsetup/cryptsetup/-/blob/main/lib/crypt_plain.c
+> +   */
+> +  for (round = 0, size = alloc_size; size; round++, dh += len, size
+> -= len)
+> +    {
+> +      for (i = 0; i < round; i++)
+> +	p[i] = 'A';
+> +
+> +      grub_memcpy (p + i, (char*) key_data, password_size);
+> +
+> +      if (len > size)
+> +	len = size;
+> +
+> +      grub_crypto_hash (dev->hash, dh, p, password_size + round);
+> +    }
+> +  grub_memcpy (key_data, derived_hash, key_size);
+> +
+> +exit:
+> +  grub_free (p);
+> +  grub_free (derived_hash);
+> +  return err;
+> +}
+> +
+> +
+> +/* Read key material from keyfile */
+> +static grub_err_t
+> +plainmount_configure_keyfile (char *keyfile, grub_uint8_t *key_data,
+> +			      grub_size_t key_size, grub_size_t
+> keyfile_offset) +{
+> +  grub_file_t g_keyfile = grub_file_open (keyfile,
+> GRUB_FILE_TYPE_NONE);
+> +  if (g_keyfile == NULL)
+> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("cannot open
+> keyfile %s"),
+> +		       keyfile);
+> +
+> +  if (grub_file_seek (g_keyfile, keyfile_offset) == (grub_off_t)-1)
+> +    return grub_error (GRUB_ERR_FILE_READ_ERROR,
+> +		       N_("cannot seek keyfile at offset
+> %"PRIuGRUB_SIZE),
+> +		       keyfile_offset);
+> +
+> +  if (key_size > (g_keyfile->size - keyfile_offset))
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Specified key size
+> (%"
+> +		       PRIuGRUB_SIZE") is too small for keyfile size
+> (%"
+> +		       PRIuGRUB_SIZE") and offset
+> (%"PRIuGRUB_SIZE")"),
+
+Also, this compiles fine on x86_64 as is, but fails to compile on i386.
+
+The format code for g_keyfile->size should be PRIuGRUB_UINT64_T.
+
+> +		       key_size, g_keyfile->size, keyfile_offset);
+> +
+> +  if (grub_file_read (g_keyfile, key_data, key_size) !=
+> (grub_ssize_t) key_size)
+> +    return grub_error (GRUB_ERR_FILE_READ_ERROR, N_("error reading
+> key file"));
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +
+> +/* Plainmount command entry point */
+> +static grub_err_t
+> +grub_cmd_plainmount (grub_extcmd_context_t ctxt, int argc, char
+> **args) +{
+> +  struct grub_arg_list *state = ctxt->state;
+> +  grub_cryptodisk_t dev = NULL;
+> +  grub_disk_t disk = NULL;
+> +  const gcry_md_spec_t *gcry_hash;
+> +  char *diskname, *disklast = NULL, *cipher, *mode, *hash, *keyfile,
+> *uuid;
+> +  grub_size_t len, key_size, sector_size, keyfile_offset = 0,
+> password_size = 0;
+> +  grub_err_t err;
+> +  const char *p;
+> +  grub_uint8_t *key_data;
+> +
+> +  if (argc < 1)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("device name
+> required")); +
+> +  /* Check whether required arguments are specified */
+> +  if (!state[OPTION_CIPHER].set || !state[OPTION_KEY_SIZE].set)
+> +      return grub_error (GRUB_ERR_BAD_ARGUMENT, "cipher and key size
+> must be set");
+> +  if (!state[OPTION_HASH].set && !state[OPTION_KEYFILE].set)
+> +      return grub_error (GRUB_ERR_BAD_ARGUMENT, "hash algorithm must
+> be set"); +
+> +  /* Check hash */
+> +  if (!state[OPTION_KEYFILE].set)
+> +  {
+> +    gcry_hash = grub_crypto_lookup_md_by_name
+> (state[OPTION_HASH].arg);
+> +    if (!gcry_hash)
+> +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("couldn't load
+> hash %s"),
+> +			 state[OPTION_HASH].arg);
+> +
+> +    if (gcry_hash->mdlen > GRUB_CRYPTODISK_MAX_KEYLEN)
+> +      return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +			 N_("hash length %"PRIuGRUB_SIZE" exceeds
+> maximum %d bits"),
+> +			 gcry_hash->mdlen * GRUB_CHAR_BIT,
+> +			 GRUB_CRYPTODISK_MAX_KEYLEN * GRUB_CHAR_BIT);
+> +   }
+> +
+> +  /* Check cipher mode */
+> +  if (!grub_strchr (state[OPTION_CIPHER].arg,'-'))
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +		       N_("invalid cipher mode, must be of format
+> cipher-mode")); +
+> +  /* Check password size */
+> +  if (state[OPTION_PASSWORD].set && grub_strlen
+> (state[OPTION_PASSWORD].arg) >
+> +
+> GRUB_CRYPTODISK_MAX_PASSPHRASE)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +		       N_("password exceeds maximium size"));
+> +
+> +  /* Check uuid length */
+> +  if (state[OPTION_UUID].set && grub_strlen (state[OPTION_UUID].arg)
+> >
+> +				sizeof (PLAINMOUNT_DEFAULT_UUID))
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +		       N_("specified UUID exceeds maximum size"));
+> +
+> +  /* Parse plainmount arguments */
+> +  grub_errno = GRUB_ERR_NONE;
+> +  keyfile_offset = state[OPTION_KEYFILE_OFFSET].set ?
+> +		   grub_strtoull (state[OPTION_KEYFILE_OFFSET].arg,
+> &p, 0) : 0;
+> +  if (state[OPTION_KEYFILE_OFFSET].set &&
+> +     (state[OPTION_KEYFILE_OFFSET].arg[0] == '\0' || *p != '\0' ||
+> +      grub_errno != GRUB_ERR_NONE))
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized
+> keyfile offset")); +
+> +  sector_size = state[OPTION_SECTOR_SIZE].set ?
+> +		grub_strtoull (state[OPTION_SECTOR_SIZE].arg, &p, 0)
+> :
+> +		PLAINMOUNT_DEFAULT_SECTOR_SIZE;
+> +  if (state[OPTION_SECTOR_SIZE].set &&
+> (state[OPTION_SECTOR_SIZE].arg[0] == '\0' ||
+> +					*p != '\0' || grub_errno !=
+> GRUB_ERR_NONE))
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized
+> sector size")); +
+> +  /* Check key size */
+> +  key_size = grub_strtoull (state[OPTION_KEY_SIZE].arg, &p, 0);
+> +  if (state[OPTION_KEY_SIZE].arg[0] == '\0' || *p != '\0' ||
+> +      grub_errno != GRUB_ERR_NONE)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized key
+> size"));
+> +  if ((key_size % GRUB_CHAR_BIT) != 0)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +		       N_("key size is not multiple of %d bits"),
+> GRUB_CHAR_BIT);
+> +  key_size = key_size / GRUB_CHAR_BIT;
+> +  if (key_size > GRUB_CRYPTODISK_MAX_KEYLEN)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +		       N_("key size %"PRIuGRUB_SIZE" exceeds maximum
+> %d bits"),
+> +		       key_size * GRUB_CHAR_BIT,
+> +		       GRUB_CRYPTODISK_MAX_KEYLEN * GRUB_CHAR_BIT);
+> +
+> +  /* Check disk sector size */
+> +  if (sector_size < GRUB_DISK_SECTOR_SIZE)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +		       N_("sector size -S must be at least %d"),
+> +		       GRUB_DISK_SECTOR_SIZE);
+> +  if ((sector_size & (sector_size - 1)) != 0)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +		       N_("sector size -S %"PRIuGRUB_SIZE" is not
+> power of 2"),
+> +		       sector_size);
+> +
+> +  /* Allocate all stuff here */
+> +  hash =  state[OPTION_HASH].set ? grub_strdup
+> (state[OPTION_HASH].arg) : NULL;
+> +  cipher = grub_strdup (state[OPTION_CIPHER].arg);
+> +  keyfile = state[OPTION_KEYFILE].set ?
+> +	    grub_strdup (state[OPTION_KEYFILE].arg) : NULL;
+> +  dev = grub_zalloc (sizeof *dev);
+> +  key_data = grub_zalloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
+> +  uuid = state[OPTION_UUID].set ? grub_strdup
+> (state[OPTION_UUID].arg) : NULL;
+> +  if ((hash == NULL && state[OPTION_HASH].set) || cipher == NULL ||
+> dev == NULL ||
+> +      (keyfile == NULL && state[OPTION_KEYFILE].set) || key_data ==
+> NULL ||
+> +      (uuid == NULL && state[OPTION_UUID].set))
+> +    {
+> +      err = grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
+> +      goto exit;
+> +    }
+> +
+> +  /* Copy user password from -p option */
+> +  if (state[OPTION_PASSWORD].set)
+> +    {
+> +      /*
+> +       * Password from the '-p' option is limited to C-string.
+> +       * Arbitrary data keys are supported via keyfiles.
+> +       */
+> +      password_size = grub_strlen (state[OPTION_PASSWORD].arg);
+> +      grub_memcpy (key_data, state[OPTION_PASSWORD].arg,
+> password_size);
+> +    }
+> +
+> +  /* Copy user UUID from -u option */
+> +  if (state[OPTION_UUID].set)
+> +    grub_memcpy (uuid, state[OPTION_UUID].arg,
+> +		 grub_strlen (state[OPTION_UUID].arg));
+> +
+> +  /* Set cipher mode (tested above) */
+> +  mode = grub_strchr (cipher,'-');
+> +  *mode++ = '\0';
+> +
+> +  /* Check cipher */
+> +  if (grub_cryptodisk_setcipher (dev, cipher, mode) != GRUB_ERR_NONE)
+> +    {
+> +      err = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid cipher
+> %s"), cipher);
+> +      goto exit;
+> +    }
+> +
+> +  /* Open SOURCE disk */
+> +  diskname = args[0];
+> +  len = grub_strlen (diskname);
+> +  if (len && diskname[0] == '(' && diskname[len - 1] == ')')
+> +    {
+> +      disklast = &diskname[len - 1];
+> +      *disklast = '\0';
+> +      diskname++;
+> +    }
+> +  disk = grub_disk_open (diskname);
+> +  if (disk == NULL)
+> +    {
+> +      if (disklast)
+> +        *disklast = ')';
+> +      err = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("cannot open disk
+> %s"), diskname);
+> +      goto exit;
+> +    }
+> +
+> +  /* Get password from console */
+> +  if (!state[OPTION_KEYFILE].set && key_data[0] == '\0')
+> +  {
+> +    char *part = grub_partition_get_name (disk->partition);
+> +    grub_printf_ (N_("Enter passphrase for %s%s%s: "), disk->name,
+> +		  disk->partition != NULL ? "," : "",
+> +		  part != NULL ? part : N_("UNKNOWN"));
+> +    grub_free (part);
+> +
+> +    if (!grub_password_get ((char*)key_data,
+> GRUB_CRYPTODISK_MAX_PASSPHRASE-1))
+
+Space between cast and key_data.
+
+> +      {
+> +        err = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("error reading
+> password"));
+> +        goto exit;
+> +      }
+> +    /*
+> +     * Password from interactive console is limited to C-string.
+> +     * Arbitrary data keys are supported via keyfiles.
+> +     */
+> +    password_size = grub_strlen (key_data);
+
+This caused x86_64 to fail to compile with sign mismatch. Should
+probably cast to char * as above.
+
+Glenn
+
+> +  }
+> +
+> +  /* Warn if hash and keyfile are both provided */
+> +  if (state[OPTION_KEYFILE].set && state[OPTION_HASH].arg)
+> +    grub_printf_ (N_("warning: hash is ignored if keyfile is
+> specified\n")); +
+> +  /* Warn if -p option is specified with keyfile */
+> +  if (state[OPTION_PASSWORD].set && state[OPTION_KEYFILE].set)
+> +    grub_printf_ (N_("warning: password specified with -p option "
+> +		     "is ignored if keyfile is provided\n"));
+> +
+> +  /* Warn of -O is provided without keyfile */
+> +  if (state[OPTION_KEYFILE_OFFSET].set && !state[OPTION_KEYFILE].set)
+> +    grub_printf_ (N_("warning: keyfile offset option -O "
+> +		     "specified without keyfile option -d\n"));
+> +
+> +  grub_dprintf ("plainmount", "parameters: cipher=%s, hash=%s,
+> key_size=%"
+> +		PRIuGRUB_SIZE", keyfile=%s, keyfile
+> offset=%"PRIuGRUB_SIZE"\n",
+> +		cipher, hash, key_size, keyfile, keyfile_offset);
+> +
+> +  err = plainmount_configure_sectors (dev, disk, sector_size);
+> +  if (err != GRUB_ERR_NONE)
+> +    goto exit;
+> +
+> +  /* Configure keyfile or password */
+> +  if (state[OPTION_KEYFILE].set)
+> +    err = plainmount_configure_keyfile (keyfile, key_data, key_size,
+> keyfile_offset);
+> +  else
+> +    err = plainmount_configure_password (dev, hash, key_data,
+> key_size, password_size);
+> +  if (err != GRUB_ERR_NONE)
+> +    goto exit;
+> +
+> +  err = plainmount_setkey (dev, key_data, key_size);
+> +  if (err != GRUB_ERR_NONE)
+> +    goto exit;
+> +
+> +  err = grub_cryptodisk_insert (dev, diskname, disk);
+> +  if (err != GRUB_ERR_NONE)
+> +    goto exit;
+> +
+> +  dev->modname = "plainmount";
+> +  dev->source_disk = disk;
+> +  plainmount_set_uuid (dev, uuid);
+> +
+> +exit:
+> +  grub_free (hash);
+> +  grub_free (cipher);
+> +  grub_free (keyfile);
+> +  grub_free (key_data);
+> +  grub_free (uuid);
+> +  if (err != GRUB_ERR_NONE && disk)
+> +    grub_disk_close (disk);
+> +  if (err != GRUB_ERR_NONE && dev)
+> +    grub_free (dev);
+> +  return err;
+> +}
+> +
+> +static grub_extcmd_t cmd;
+> +GRUB_MOD_INIT (plainmount)
+> +{
+> +  cmd = grub_register_extcmd ("plainmount", grub_cmd_plainmount, 0,
+> +			      N_("-c cipher -s key-size [-h hash]
+> [-S sector-size]"
+> +			      " [-o offset] [-p password] [-u uuid] "
+> +			      " [[-d keyfile] [-O keyfile offset]]
+> <SOURCE>"),
+> +			      N_("Open partition encrypted in plain
+> mode."),
+> +			      options);
+> +}
+> +
+> +GRUB_MOD_FINI (plainmount)
+> +{
+> +  grub_unregister_extcmd (cmd);
+> +}
 
