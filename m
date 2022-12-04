@@ -1,50 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p1pHr-0000vj-Tq
-	for mharc-grub-devel@gnu.org; Sun, 04 Dec 2022 08:44:07 -0500
+	id 1p1pHs-0000vz-Ik
+	for mharc-grub-devel@gnu.org; Sun, 04 Dec 2022 08:44:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1p1pHp-0000vS-Nh
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1p1pHp-0000vR-O3
  for grub-devel@gnu.org; Sun, 04 Dec 2022 08:44:05 -0500
-Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120])
+Received: from mail-4018.proton.ch ([185.70.40.18])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1p1pHn-0005HI-B3
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1p1pHl-0005HE-G7
  for grub-devel@gnu.org; Sun, 04 Dec 2022 08:44:05 -0500
-Received: from localhost (118-169-11-149.dynamic-ip.hinet.net [118.169.11.149])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest
- SHA256) (No client certificate requested)
- by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id 98D693F74B; 
- Sun,  4 Dec 2022 13:43:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1670161440;
- bh=tTacywtjeq5RZNQuFKI+IxzYR24wlevTjSBvXaytN7o=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=DZRR2vAQkQNBMEyuASqWVdWQHRZLXguK2UOlBRVJdPK81eYKHRmzaKVL8L8L3UiMB
- bvilKdPOyArpglrvsgrO2OnLaw1tL5dbLjAGEQAvozJUDhqo9JIfrj6H61ViYn637Q
- 1TRK3TSQGbgJxNOKUZdBLfhJdIMoS9S8v15d95jHQZEfjj91+MirQX1IzNVyWJvUIO
- /7xq0iowLJmA9C6e3vYgjPg1rRD1FAKYgYwmh1pevcVJbbXrmDxymFVj1mfmhTiNA0
- jnHVyr0I/DfQrup9y8+YO6SDWieecz5eMXJdOwlVPtLgQ7OVzHWFlUuATO3Hv2nvr/
- gSslwd5KNFi6g==
-From: Jeremy Szu <jeremy.szu@canonical.com>
-To: grub-devel@gnu.org
-Cc: Jeremy Szu <jeremy.szu@canonical.com>
-Subject: [PATCH] grub-core/loader/i386: Fix initrd maximum address overflow
-Date: Sun,  4 Dec 2022 21:43:37 +0800
-Message-Id: <20221204134337.22430-1-jeremy.szu@canonical.com>
-X-Mailer: git-send-email 2.38.1
+Date: Sun, 04 Dec 2022 13:43:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
+ s=protonmail2; t=1670161436; x=1670420636;
+ bh=q2vhBokMoeRIQV04akPDs9GvcuIkN9SaHZUn93ZlM6w=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=PgySVr996vkcrF213qRZI4PPLUniAX0Le0ilz0ojlFttaRyaCBDBhEJaCkm/q6E//
+ Hr8tTYOqTkT66537yTZsPGfqnqPIJnEybhsUCuP8Jdw/po3cvo/nKVr/FN6DpzVu0u
+ 2A3xUW7dyhtM7o6kffcWdMuhwZXQR6Q7EY3dwHW8h4dAti+wRHx1zJUPWr+LZvufi8
+ RpQvdEtz2ysSlKGQ7860oleBtpYEfjUGcZgpkWzWlNcZGMft7pXP6NHOLIhO5JzJiD
+ GPq2xHsFNu+Tp2fSscujVfhi4rt8yan1CqJzVcqpS3M4oFKNcz2xHcXIdV0DEImaDL
+ dhEmXCcK189Ug==
+To: The development of GNU GRUB <grub-devel@gnu.org>
+From: Maxim Fomin <maxim@fomin.one>
+Cc: "dkiper@net-space.pl" <dkiper@net-space.pl>,
+ "development@efficientek.com" <development@efficientek.com>
+Subject: Re: [PATCH] Fix integer overflow at left shift expression
+Message-ID: <6IokjK803nUTTlxeTMjHkjgx3ghGXqAtyPswslsr9bEw5pBm6zJu1QsQEo_kcWc5uUy6s3mZ5Lt4E-r1i-ZFCopA78l2zXKKW8UNZnpgj3I=@fomin.one>
+In-Reply-To: <OZwDXq_di-WnejPzEu4N0fr216ZgKRGLAJo53Gwa3EXydgHptvSvTrAVQPYD1aysS4G1L8xrOVmTw-eX9UduMKTDFAeIR0Fhz0lbEnKyAJs=@fomin.one>
+References: <OZwDXq_di-WnejPzEu4N0fr216ZgKRGLAJo53Gwa3EXydgHptvSvTrAVQPYD1aysS4G1L8xrOVmTw-eX9UduMKTDFAeIR0Fhz0lbEnKyAJs=@fomin.one>
+Feedback-ID: 10594471:user:proton
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.120;
- envelope-from=jeremy.szu@canonical.com;
- helo=smtp-relay-canonical-0.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.70.40.18; envelope-from=maxim@fomin.one;
+ helo=mail-4018.proton.ch
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -60,52 +56,78 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sun, 04 Dec 2022 13:44:05 -0000
 
-The current i386 initrd be limited under 1G memory and it works in most
-compressed initrd. (also initrd_addr_max case reported by kernel)
+------- Original Message -------
+On Sunday, December 4th, 2022 at 1:06 PM, Maxim Fomin <maxim@fomin.one> wro=
+te:
+>=20
+> From db82faafba5e7eccd9fd6c0b7314f7322c1aecbd Mon Sep 17 00:00:00 2001
+> From: Maxim Fomin maxim@fomin.one
+>=20
+> Date: Sun, 4 Dec 2022 12:05:34 +0000
+> Subject: [PATCH] Fix integer overflow at left shift expression.
+>=20
+> In case of large partitions (>1TiB) left shift
+>=20
+> with signed int GRUB_DISK_SECTOR_BITS macro may
+> cause integer overflow which results in wrong
+> partition size.
+> ---
+> grub-core/kern/fs.c | 4 ++--
+> 1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/grub-core/kern/fs.c b/grub-core/kern/fs.c
+> index b9508296d..c196f2bf1 100644
+> --- a/grub-core/kern/fs.c
+> +++ b/grub-core/kern/fs.c
+> @@ -130,7 +130,7 @@ grub_fs_probe (grub_device_t device)
+> struct grub_fs_block
+> {
+> grub_disk_addr_t offset;
+> - unsigned long length;
+> + grub_disk_addr_t length;
+> };
+>=20
+> static grub_err_t
+> @@ -195,7 +195,7 @@ grub_fs_blocklist_open (grub_file_t file, const char =
+*name)
+> goto fail;
+> }
+>=20
+> - file->size +=3D (blocks[i].length << GRUB_DISK_SECTOR_BITS);
+>=20
+> + file->size +=3D (blocks[i].length << (grub_disk_addr_t) GRUB_DISK_SECTO=
+R_BITS);
+>=20
+> p++;
+> }
+>=20
+> --
+> 2.38.1
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-addr = (addr_max - aligned_size) & ~0xFFF;
+Some comments. This issue was found during work on plainmount
+patch. Previously I tested patch on i386-pc platform only
+partially because 'loopback name (disk,part)offset+' command
+was giving wrong partition sizes. These partition sizes looked
+like there is UINT truncation happening when I boot from my 2
+TB drive. I considered this as a BIOS bug because there are
+other bugs with this laptop (not related to GRUB).
 
-Above line to calculate the reasonable address to store the initrd.
+Recently I discovered that exactly the same bug occurs booting
+postUEFI laptop in i386-pc mode on the same 2TB drive. Loopback
+module sets size from 'dev->file->size' (loopback.c:166) which
+is set in file.c:111 by calling '(file->fs->fs_open) (file, file_name)'
+which is blocklist callback (fs.c:137). The root of the bug
+is that the expression 'blocks[i].length << GRUB_DISK_SECTOR_BITS'
+yields low value in i386-pc mode and correct value in x86_64-efi mode.
 
-However, if initrd size is greater than 1G (or initrd_addr_max), then it
-will get overflow, especially in x86_64 arch.
 
-Therefore, add a check point to prevent it overflow as well as having a
-debug log for complex story of initrd addresses.
-
-Signed-off-by: Jeremy Szu <jeremy.szu@canonical.com>
----
- grub-core/loader/i386/linux.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index edd6c2bb1..06d482481 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -1085,9 +1085,22 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
- 
-   addr_min = (grub_addr_t) prot_mode_target + prot_init_space;
- 
-+  /* Make sure the maximum address is able to store the initrd. */
-+  if (addr_max < aligned_size)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                  "the size of initrd is bigger than addr_max.\n");
-+      goto fail;
-+    }
-+
-   /* Put the initrd as high as possible, 4KiB aligned.  */
-   addr = (addr_max - aligned_size) & ~0xFFF;
- 
-+  grub_dprintf ("linux",
-+                "Initrd at addr 0x%" PRIxGRUB_ADDR " which is expected in"
-+                " ranger 0x%" PRIxGRUB_ADDR    " ~ 0x%" PRIxGRUB_ADDR "\n",
-+                addr, addr_min, addr_max);
-+
-   if (addr < addr_min)
-     {
-       grub_error (GRUB_ERR_OUT_OF_RANGE, "the initrd is too big");
--- 
-2.38.1
-
+Best regards,
+Maxim Fomin
 
