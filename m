@@ -1,53 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p1qJL-00053V-Cg
-	for mharc-grub-devel@gnu.org; Sun, 04 Dec 2022 09:49:43 -0500
+	id 1p1wAf-0000pv-QC
+	for mharc-grub-devel@gnu.org; Sun, 04 Dec 2022 16:05:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1p1o47-0004AN-V7
- for grub-devel@gnu.org; Sun, 04 Dec 2022 07:25:52 -0500
-Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120])
+ (Exim 4.90_1) (envelope-from <programmer11180@programist.ru>)
+ id 1p1uwT-0004UK-Fo
+ for grub-devel@gnu.org; Sun, 04 Dec 2022 14:46:26 -0500
+Received: from forward502o.mail.yandex.net ([37.140.190.204])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1p1o43-0000Ns-0H
- for grub-devel@gnu.org; Sun, 04 Dec 2022 07:25:51 -0500
-Received: from localhost (118-169-11-149.dynamic-ip.hinet.net [118.169.11.149])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest
- SHA256) (No client certificate requested)
- by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id 042133F1D7; 
- Sun,  4 Dec 2022 12:25:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1670156736;
- bh=tTacywtjeq5RZNQuFKI+IxzYR24wlevTjSBvXaytN7o=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=Owb5iYZKJyoT7uk5PalDB7PQZCN9J00Veyr2jE6mbPsK7m+0vfjcFtuB/gXkyBH3h
- pLbyhMKwOAyK2RCsQiCUcRs0Cu8u46HlR2jOCFYWMnpM/Qaa3lPVmqZPN+JkDIkh2k
- t5ZISa/Vwdqel1XjAgVR8HG3J4anSXd0IanIPSv4MWiSt2MoIRF6r58dt6cBHT2rnL
- xQZu0sY3Z9A32Kmxr5BLeOa0asaLp0bN1+t+opah05WlUGstyI5gWKwA8lAZVR1dR8
- /gqsaEK8HVcX5dOLapHghk1ZHGCHL+JTtP4di6HSDGsIMQi8qdTsEG7aY/f3aNysiX
- SOa3JTvlDKKug==
-From: Jeremy Szu <jeremy.szu@canonical.com>
-To: grub-devel@gnu.org
-Cc: Jeremy Szu <jeremy.szu@canonical.com>
-Subject: [PATCH] grub-core/loader/i386: Fix initrd maximum address overflow
-Date: Sun,  4 Dec 2022 20:25:09 +0800
-Message-Id: <20221204122509.19627-1-jeremy.szu@canonical.com>
-X-Mailer: git-send-email 2.38.1
+ (Exim 4.90_1) (envelope-from <programmer11180@programist.ru>)
+ id 1p1uwQ-0003b1-Kc
+ for grub-devel@gnu.org; Sun, 04 Dec 2022 14:46:24 -0500
+Received: from myt5-01a47c4e0799.qloud-c.yandex.net
+ (myt5-01a47c4e0799.qloud-c.yandex.net
+ [IPv6:2a02:6b8:c12:3a16:0:640:1a4:7c4e])
+ by forward502o.mail.yandex.net (Yandex) with ESMTP id D6DE925D3FA0;
+ Sun,  4 Dec 2022 22:46:08 +0300 (MSK)
+Received: from mail.yandex.ru (mail.yandex.ru [46.0.152.20])
+ by myt5-01a47c4e0799.qloud-c.yandex.net (mxback/Yandex) with HTTP id
+ vjbccV1Y3W21-W5PQcu5v; Sun, 04 Dec 2022 22:46:08 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=programist.ru; s=mail;
+ t=1670183168; bh=jtvQWISdJp06JMLJZXj1+em8Ca4wyq977v/h8hj97hY=;
+ h=Message-Id:References:Date:Cc:Subject:In-Reply-To:To:From;
+ b=Xs4a99q6OVF+AynlEiJwAcHUoMchLIQbqs/fN/W9fwGtcN0Ny7p/ValH2BKJPmQoM
+ bK5g1j6cnh594TS/CeSoDy2cFjwqsrUujDpd9XBfYsQmg3oVVQdKcamTV06aQT6KCg
+ RV8lLsIHHboJL4KDQYDH/sEyxBwTa+a0G3jD41rw=
+Authentication-Results: myt5-01a47c4e0799.qloud-c.yandex.net;
+ dkim=pass header.i=@programist.ru
+Received: by 2wwrmu3dwalq25ja.myt.yp-c.yandex.net with HTTP;
+ Sun, 04 Dec 2022 22:46:07 +0300
+From: =?utf-8?B?0L/RgNC+0LPRgNCw0LzQvNC40YHRgiDQvdC10LrRgtC+?=
+ <programmer11180@programist.ru>
+To: Steve McIntyre <steve@einval.com>,
+	Daniel Axtens <dja@axtens.net>
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>,
+ "1021846@bugs.debian.org" <1021846@bugs.debian.org>,
+ Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+In-Reply-To: <20221203174312.GA3245702@tack.einval.com>
+References: <20221115183132.GJ3245702@tack.einval.com>
+ <87wn79eukw.fsf@dja-thinkpad.axtens.net>
+ <20221203174312.GA3245702@tack.einval.com>
+Subject: Re: [programmer11180@programist.ru: Bug#1021846: grub-install is
+ broken since 2.06-3: error: unknown filesystem]
 MIME-Version: 1.0
+X-Mailer: Yamail [ http://yandex.ru ] 5.0
+Date: Sun, 04 Dec 2022 22:46:07 +0300
+Message-Id: <1856311670182415@mail.yandex.ru>
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.120;
- envelope-from=jeremy.szu@canonical.com;
- helo=smtp-relay-canonical-0.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/html; charset=utf-8
+Received-SPF: pass client-ip=37.140.190.204;
+ envelope-from=programmer11180@programist.ru; helo=forward502o.mail.yandex.net
+X-Spam_score_int: -15
+X-Spam_score: -1.6
+X-Spam_bar: -
+X-Spam_report: (-1.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ HTML_MIME_NO_HTML_TAG=0.377, MIME_HTML_ONLY=0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sun, 04 Dec 2022 09:49:42 -0500
+X-Mailman-Approved-At: Sun, 04 Dec 2022 16:05:08 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,54 +71,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Dec 2022 12:25:52 -0000
+X-List-Received-Date: Sun, 04 Dec 2022 19:46:27 -0000
 
-The current i386 initrd be limited under 1G memory and it works in most
-compressed initrd. (also initrd_addr_max case reported by kernel)
-
-addr = (addr_max - aligned_size) & ~0xFFF;
-
-Above line to calculate the reasonable address to store the initrd.
-
-However, if initrd size is greater than 1G (or initrd_addr_max), then it
-will get overflow, especially in x86_64 arch.
-
-Therefore, add a check point to prevent it overflow as well as having a
-debug log for complex story of initrd addresses.
-
-Signed-off-by: Jeremy Szu <jeremy.szu@canonical.com>
----
- grub-core/loader/i386/linux.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index edd6c2bb1..06d482481 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -1085,9 +1085,22 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
- 
-   addr_min = (grub_addr_t) prot_mode_target + prot_init_space;
- 
-+  /* Make sure the maximum address is able to store the initrd. */
-+  if (addr_max < aligned_size)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                  "the size of initrd is bigger than addr_max.\n");
-+      goto fail;
-+    }
-+
-   /* Put the initrd as high as possible, 4KiB aligned.  */
-   addr = (addr_max - aligned_size) & ~0xFFF;
- 
-+  grub_dprintf ("linux",
-+                "Initrd at addr 0x%" PRIxGRUB_ADDR " which is expected in"
-+                " ranger 0x%" PRIxGRUB_ADDR    " ~ 0x%" PRIxGRUB_ADDR "\n",
-+                addr, addr_min, addr_max);
-+
-   if (addr < addr_min)
-     {
-       grub_error (GRUB_ERR_OUT_OF_RANGE, "the initrd is too big");
--- 
-2.38.1
-
+<div><div>Certainly, I will try these changes.</div></div><div> </div><div>03.12.2022, 20:44, "Steve McIntyre" &lt;steve@einval.com&gt;:</div><blockquote><p> </p><p>программист некто: could you please try these changes and report back?<br /> </p>--<br />Steve McIntyre, Cambridge, UK. <a href="mailto:steve@einval.com" rel="noopener noreferrer">steve@einval.com</a><br />  Armed with "Valor": "Centurion" represents quality of Discipline,<br />  Honor, Integrity and Loyalty. Now you don't have to be a Caesar to<br />  concord the digital world while feeling safe and proud.<br /> </blockquote>
 
