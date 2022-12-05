@@ -1,57 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p292K-0005N7-4h
-	for mharc-grub-devel@gnu.org; Mon, 05 Dec 2022 05:49:25 -0500
+	id 1p29fb-00023s-J6
+	for mharc-grub-devel@gnu.org; Mon, 05 Dec 2022 06:29:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1p2923-0005E0-0U
- for grub-devel@gnu.org; Mon, 05 Dec 2022 05:49:07 -0500
-Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1p2920-0003UX-Q7
- for grub-devel@gnu.org; Mon, 05 Dec 2022 05:49:06 -0500
-Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8BxXeuezI1js0MDAA--.7822S3;
- Mon, 05 Dec 2022 18:49:02 +0800 (CST)
-Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
- by localhost.localdomain (Coremail) with SMTP id
- AQAAf8BxoOKezI1jnuklAA--.27969S2; 
- Mon, 05 Dec 2022 18:49:02 +0800 (CST)
-From: Xiaotian Wu <wuxiaotian@loongson.cn>
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1p29fa-00023k-BF
+ for grub-devel@gnu.org; Mon, 05 Dec 2022 06:29:58 -0500
+Received: from mail-pg1-x535.google.com ([2607:f8b0:4864:20::535])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1p29fY-00058W-R4
+ for grub-devel@gnu.org; Mon, 05 Dec 2022 06:29:58 -0500
+Received: by mail-pg1-x535.google.com with SMTP id h193so10220096pgc.10
+ for <grub-devel@gnu.org>; Mon, 05 Dec 2022 03:29:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:from:to:cc:subject:date:message-id:reply-to;
+ bh=RQsNR/eikWTOd3p+FjlQ7+NB/EYR3cF2IAURhdGeqIs=;
+ b=EnEONa25QmM1PoHBnh5yz4Q1Z94xxOyblS0D6y22Ua0QXGrKELsC2YVnNVq71iJHVb
+ K/VnsI25DoHSBDg8cG15wo9ibZabdxym2mf89ne+ujZJUlQHxMhg4w+g0yD8XmgLMmJj
+ YExwsqz1QlImhRdWUkWVxHn7QCsmiKyL4oyBqSuvhKuEvOGwsy/XL4gpFKVh8mqyaUkg
+ gJpboyyV1701+gslZmCFrV7EieNfHMWRIOkjBlh0Wx+cAOMdCOytqh1G7XEv09ZRDmj7
+ pw+PXH0aYLbYt/cHychGz2Szpmm6u/+yP4YG65eeJguY3ekcnQofJ8KXOPg7a5G0be2P
+ E1Pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=RQsNR/eikWTOd3p+FjlQ7+NB/EYR3cF2IAURhdGeqIs=;
+ b=AoD+X61U+/NCnjbIyhrko5tQEyovcnbmEI/QU4FTUJSZFZhnX3FBY+k1plZeRGUn1y
+ odlmE2LSMPDYSqi13mJWk0yIRHa+P4RABdsDWVVUdKJtU3VtvKdux/UbJQgssw7bJRBo
+ ufpAE0Oo9Zv3Y8Z067GrLXtZ9YE6xDFeFsPYrTdosNznrYEXzUSsvEnpTs077NPB6tP+
+ LrvYLwVL0x3fL0bJJQLD7EmUBO69m3NOJv3dUEqi7baNN+n5+U2eipRm8QBKjbhUxsMs
+ vk0ZlKHjLggZkLn4FxjKDID6FolDq7+hCPOIXXln/Uob+ACMCF217yHOGYsdEbrtpp+i
+ Eayw==
+X-Gm-Message-State: ANoB5pkWE2iyUUVShXmAlPObkCyneaLXXt4p5bYD9PceCi+XnrFqjobN
+ jHjHk+T/aNPoft+6voAlB7dPW94qaeU=
+X-Google-Smtp-Source: AA0mqf67LiQ4qER/M3fGLgDklddFF72/S65KJNfNn7BpP3dL5MV83GlgpDLqbGG3lXl5yOPn64N9NQ==
+X-Received: by 2002:aa7:80c4:0:b0:574:8c08:595f with SMTP id
+ a4-20020aa780c4000000b005748c08595fmr52505075pfn.38.1670239794726; 
+ Mon, 05 Dec 2022 03:29:54 -0800 (PST)
+Received: from localhost.localdomain
+ (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
+ by smtp.gmail.com with ESMTPSA id
+ b7-20020a170902650700b0018869119e37sm10381729plk.142.2022.12.05.03.29.53
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 05 Dec 2022 03:29:54 -0800 (PST)
+From: Zhang Boyang <zhangboyang.id@gmail.com>
 To: grub-devel@gnu.org
-Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
- ardb@kernel.org, chenhuacai@kernel.org, atishp@rivosinc.com,
- Xiaotian Wu <wuxiaotian@loongson.cn>
-Subject: [PATCH v12 10/10] tests: add support for LoongArch
-Date: Mon,  5 Dec 2022 18:49:00 +0800
-Message-Id: <20221205104900.22098-1-wuxiaotian@loongson.cn>
-X-Mailer: git-send-email 2.20.1
+Subject: [PATCH 0/5] Font fixes and preliminary HiDPI support
+Date: Mon,  5 Dec 2022 19:29:35 +0800
+Message-Id: <20221205112940.246486-1-zhangboyang.id@gmail.com>
+X-Mailer: git-send-email 2.30.2
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8BxoOKezI1jnuklAA--.27969S2
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQALCGOMjec7OAAIsM
-X-Coremail-Antispam: 1Uk129KBjvJXoWxWF4fKFy5Gryxuw4rXF1kXwb_yoWrtF4rpa
- y7Xa4FyF4xGr17W3W8Wa47Jr48Aw4xZryfCryagw4rCan5C34qqF1ay3Z5AF15XasxW3WS
- vr18Kr9Yqanxuw7anT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
- qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
- b2kYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
- 1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
- wVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l84
- ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I0E14v26F4UJVW0owAS
- 0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0V
- AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWrXVW3AwAv7VC2z280aVAFwI0_Cr0_Gr1U
- McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x0EwIxGrwCFx2
- IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
- 6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
- AKxVW7JVWDJwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8I
- cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxV
- W8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8P8n5UUUUU==
-Received-SPF: pass client-ip=114.242.206.163;
- envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::535;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pg1-x535.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -65,123 +77,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Dec 2022 10:49:14 -0000
+X-List-Received-Date: Mon, 05 Dec 2022 11:29:58 -0000
 
-Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
----
- tests/ahci_test.in       |  2 +-
- tests/ehci_test.in       |  2 +-
- tests/ohci_test.in       |  2 +-
- tests/pata_test.in       |  2 +-
- tests/uhci_test.in       |  2 +-
- tests/util/grub-shell.in | 14 ++++++++++++++
- 6 files changed, 19 insertions(+), 5 deletions(-)
+Hi,
 
-diff --git a/tests/ahci_test.in b/tests/ahci_test.in
-index 6d2e61d4e..70646a24e 100644
---- a/tests/ahci_test.in
-+++ b/tests/ahci_test.in
-@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     mips*-arc | mips*-qemu_mips)
- 	exit 77;;
-     # FIXME: No native drivers are available for those
--    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-+    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
- 	exit 77;;
- esac
- 
-diff --git a/tests/ehci_test.in b/tests/ehci_test.in
-index df671b4b6..bf823a5de 100644
---- a/tests/ehci_test.in
-+++ b/tests/ehci_test.in
-@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     mips*-arc | mips*-qemu_mips)
- 	exit 77;;
-     # FIXME: No native drivers are available for those
--    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-+    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
- 	exit 77;;
- esac
- 
-diff --git a/tests/ohci_test.in b/tests/ohci_test.in
-index 741ad881f..a40d3bc0a 100644
---- a/tests/ohci_test.in
-+++ b/tests/ohci_test.in
-@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     mips*-arc | mips*-qemu_mips)
- 	exit 77;;
-     # FIXME: No native drivers are available for those
--    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-+    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
- 	exit 77;;
- esac
- 
-diff --git a/tests/pata_test.in b/tests/pata_test.in
-index 31144a8fd..4d0e7d573 100644
---- a/tests/pata_test.in
-+++ b/tests/pata_test.in
-@@ -33,7 +33,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     i386-efi)
- 	exit 77;;
-     # FIXME: No native drivers are available for those
--    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-+    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
- 	exit 77;;
-     i386-ieee1275)
- 	disk=hdb
-diff --git a/tests/uhci_test.in b/tests/uhci_test.in
-index 5aa5eb726..de199a281 100644
---- a/tests/uhci_test.in
-+++ b/tests/uhci_test.in
-@@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     mips*-arc | mips*-qemu_mips)
- 	exit 77;;
-     # FIXME: No native drivers are available for those
--    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-+    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
- 	exit 77;;
- esac
- 
-diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-index ce431757c..a16d7b7ee 100644
---- a/tests/util/grub-shell.in
-+++ b/tests/util/grub-shell.in
-@@ -205,6 +205,16 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
- 	disk="device virtio-blk-device,drive=hd1 -drive if=none,id=hd1,file="
- 	serial_port=efi0
- 	;;
-+    loongarch64-efi)
-+	qemu=qemu-system-loongarch64
-+	boot=hd
-+	console=console
-+	trim=1
-+	qemuopts="-machine virt -cpu la464 -smp 2 -nographic -L ${srcdir} \
-+		  -bios edk2-loongarch64-code.fd $qemuopts"
-+	disk="device virtio-blk-pci,drive=hd1 -drive if=none,id=hd1,file="
-+	serial_port=
-+	;;
-     *)
- 	boot=hd
- 	qemu=qemu-system-i386
-@@ -408,6 +418,8 @@ fi
- if [ x$boot = xhd ]; then
-     if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
- 	device="device virtio-blk-device,drive=hd0 -drive if=none,id=hd0,file="
-+    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
-+	device="device virtio-blk-pci,drive=grubdisk -drive if=none,id=grubdisk,file="
-     elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = mips-arc ]; then
- 	device="hdb "
-     else
-@@ -418,6 +430,8 @@ fi
- if [ x$boot = xcd ]; then
-     if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
- 	device="device virtio-blk-device,drive=cd0 -drive if=none,id=cd0,media=cdrom,file="
-+    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
-+	device="device virtio-blk-pci,drive=grubcd -drive if=none,id=grubcd,media=cdrom,file="
-     elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = powerpc-ieee1275 ] && [ x$pseries != xy ] ; then
- 	device="-drive if=ide,media=cdrom,file="
-     else
--- 
-2.38.1
+PATCH 1-3 are additional fixes to font code.
+
+PATCH 4-5 are the refactored and rebased version of HiDPI patches. They
+add preliminary HiDPI support for gfxterm. There is no HiDPI support for
+gfxmenu yet.
+
+Best Regards,
+Zhang Boyang
+
 
 
