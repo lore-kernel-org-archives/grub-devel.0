@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p290g-0003a9-5E
-	for mharc-grub-devel@gnu.org; Mon, 05 Dec 2022 05:47:42 -0500
+	id 1p290n-0003ba-5t
+	for mharc-grub-devel@gnu.org; Mon, 05 Dec 2022 05:47:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1p290I-0003XE-Q2
- for grub-devel@gnu.org; Mon, 05 Dec 2022 05:47:20 -0500
+ id 1p290D-0003VF-HE
+ for grub-devel@gnu.org; Mon, 05 Dec 2022 05:47:13 -0500
 Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1p290F-0003Ja-Es
- for grub-devel@gnu.org; Mon, 05 Dec 2022 05:47:18 -0500
+ (envelope-from <wuxiaotian@loongson.cn>) id 1p290A-0003IX-TI
+ for grub-devel@gnu.org; Mon, 05 Dec 2022 05:47:13 -0500
 Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8Cx5vAxzI1jfUMDAA--.7464S3;
- Mon, 05 Dec 2022 18:47:13 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8AxuPEqzI1jakMDAA--.7501S3;
+ Mon, 05 Dec 2022 18:47:06 +0800 (CST)
 Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
  by localhost.localdomain (Coremail) with SMTP id
- AQAAf8CxqFcgzI1jSeklAA--.10141S7; 
- Mon, 05 Dec 2022 18:47:12 +0800 (CST)
+ AQAAf8CxqFcgzI1jSeklAA--.10141S4; 
+ Mon, 05 Dec 2022 18:47:06 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
  ardb@kernel.org, chenhuacai@kernel.org, atishp@rivosinc.com,
- Xiaotian Wu <wuxiaotian@loongson.cn>
-Subject: [PATCH v12 05/10] LoongArch: Add efi stubs kernel loader support
-Date: Mon,  5 Dec 2022 18:46:33 +0800
-Message-Id: <20221205104637.21760-6-wuxiaotian@loongson.cn>
+ Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
+Subject: [PATCH v12 02/10] Add LoongArch definitions
+Date: Mon,  5 Dec 2022 18:46:30 +0800
+Message-Id: <20221205104637.21760-3-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20221205104637.21760-1-wuxiaotian@loongson.cn>
 References: <20221205104637.21760-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8CxqFcgzI1jSeklAA--.10141S7
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQALCGOMjec7LAAAsQ
-X-Coremail-Antispam: 1Uk129KBjvAXoW3tw4rZFyUAF47tF17WFyfWFg_yoW8AryrAo
- Z7AFWfXw4fKF1fXr18Gw17ZFWxZFWjgFW3XrW5Jr4UXwn5C3y3Ka4IkFy7uFZYyr1kZws2
- qFy7AF1fGFs3Kr1rn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXasCq-sGcSsGvf
- J3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnRJU
- UUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2IYs7xG6rWj6s
- 0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
- Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
- ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I0E14v26F4UJVW0owAS
- 0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0V
- AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7VC2z280aVAFwI0_Gr0_Cr1l
- Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxAIw28IcxkI7VAKI48JMxC20s
- 026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
- JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
- v26ryj6F1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
- j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
- W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU84xRDUUUUU==
+X-CM-TRANSID: AQAAf8CxqFcgzI1jSeklAA--.10141S4
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQALCGOMjec7JgAAsa
+X-Coremail-Antispam: 1Uk129KBjvJXoW7CF4kJFWkCryxXF17GFW5trb_yoW8Cryrpr
+ nruFyrtw40kFs7u3WIqr1rAFnxXFy0vFWUJrWUXw4IvF4DJ34xA347Ww43K3yUurZ5K34f
+ X3909w1rK39rXrDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
+ b7kYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
+ 1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
+ wVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwA2z4
+ x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AI
+ xVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8CrVACY4xI64
+ kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm
+ 72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2Ij64vIr41l4I8I3I
+ 0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+ GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+ 0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
+ rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+ 4UJbIYCTnIWIevJa73UjIFyTuYvjxUcCD7UUUUU
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -67,585 +67,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Dec 2022 10:47:24 -0000
+X-List-Received-Date: Mon, 05 Dec 2022 10:47:13 -0000
+X-List-Received-Date: Mon, 05 Dec 2022 10:47:13 -0000
 
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
 ---
- grub-core/loader/loongarch64/linux.c | 513 +++++++++++++++++++++++++++
- include/grub/loongarch64/linux.h     |  44 +++
- 2 files changed, 557 insertions(+)
- create mode 100644 grub-core/loader/loongarch64/linux.c
- create mode 100644 include/grub/loongarch64/linux.h
+ include/grub/elf.h | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/grub-core/loader/loongarch64/linux.c b/grub-core/loader/loongarch64/linux.c
-new file mode 100644
-index 000000000..786a1d358
---- /dev/null
-+++ b/grub-core/loader/loongarch64/linux.c
-@@ -0,0 +1,513 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/charset.h>
-+#include <grub/command.h>
-+#include <grub/err.h>
-+#include <grub/file.h>
-+#include <grub/fdt.h>
-+#include <grub/linux.h>
-+#include <grub/loader.h>
-+#include <grub/mm.h>
-+#include <grub/types.h>
-+#include <grub/cpu/linux.h>
-+#include <grub/efi/efi.h>
-+#include <grub/efi/fdtload.h>
-+#include <grub/efi/memory.h>
-+#include <grub/efi/pe32.h>
-+#include <grub/i18n.h>
-+#include <grub/lib/cmdline.h>
-+#include <grub/verify.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+static grub_dl_t my_mod;
-+static int loaded;
-+
-+static void *kernel_addr;
-+static grub_uint64_t kernel_size;
-+
-+static char *linux_args;
-+static grub_uint32_t cmdline_size;
-+
-+static grub_addr_t initrd_start;
-+static grub_addr_t initrd_end;
-+
-+static struct grub_linux_initrd_context initrd_ctx = {0, 0, 0};
-+static grub_efi_handle_t initrd_lf2_handle = NULL;
-+static bool initrd_use_loadfile2 = false;
-+
-+static grub_efi_guid_t load_file2_guid = GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID;
-+static grub_efi_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
-+
-+static initrd_media_device_path_t initrd_lf2_device_path = {
-+  {
-+    {
-+      GRUB_EFI_MEDIA_DEVICE_PATH_TYPE,
-+      GRUB_EFI_VENDOR_MEDIA_DEVICE_PATH_SUBTYPE,
-+      sizeof(grub_efi_vendor_media_device_path_t),
-+    },
-+    LINUX_EFI_INITRD_MEDIA_GUID
-+  }, {
-+    GRUB_EFI_END_DEVICE_PATH_TYPE,
-+    GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE,
-+    sizeof(grub_efi_device_path_t)
-+  }
-+};
-+
-+static grub_efi_status_t __grub_efi_api
-+grub_efi_initrd_load_file2 (grub_efi_load_file2_t *this,
-+                            grub_efi_device_path_t *device_path,
-+                            grub_efi_boolean_t boot_policy,
-+                            grub_efi_uintn_t *buffer_size,
-+                            void *buffer);
-+
-+static grub_efi_load_file2_t initrd_lf2 = {
-+  grub_efi_initrd_load_file2
-+};
-+
-+grub_err_t
-+grub_arch_efi_linux_load_image_header (grub_file_t file,
-+                                      struct linux_arch_kernel_header * lh)
-+{
-+  grub_file_seek (file, 0);
-+  if (grub_file_read (file, lh, sizeof (*lh)) < (grub_ssize_t) sizeof (*lh))
-+    return grub_error(GRUB_ERR_FILE_READ_ERROR, "failed to read Linux image header");
-+
-+  if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
-+    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+		       N_("plain image kernel not supported - rebuild with CONFIG_(U)EFI_STUB enabled"));
-+
-+  grub_dprintf ("linux", "UEFI stub kernel:\n");
-+  grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
-+
-+  /*
-+   * The PE/COFF spec permits the COFF header to appear anywhere in the file, so
-+   * we need to double check whether it was where we expected it, and if not, we
-+   * must load it from the correct offset into the pe_image_header field of
-+   * struct linux_arch_kernel_header.
-+   */
-+  if ((grub_uint8_t *) lh + lh->hdr_offset != (grub_uint8_t *) &lh->pe_image_header)
-+    {
-+      if (grub_file_seek (file, lh->hdr_offset) == (grub_off_t) -1
-+          || grub_file_read (file, &lh->pe_image_header,
-+                             sizeof (struct grub_pe_image_header))
-+             != sizeof (struct grub_pe_image_header))
-+        return grub_error (GRUB_ERR_FILE_READ_ERROR, "failed to read COFF image header");
-+    }
-+
-+  /*
-+   * Linux kernels built for any architecture are guaranteed to support the
-+   * LoadFile2 based initrd loading protocol if the image version is >= 1.
-+   */
-+  if (lh->pe_image_header.optional_header.major_image_version >= 1)
-+    initrd_use_loadfile2 = true;
-+  else
-+    initrd_use_loadfile2 = false;
-+
-+  grub_dprintf ("linux", "LoadFile2 initrd loading %sabled\n",
-+                initrd_use_loadfile2 ? "en" : "dis");
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+finalize_params_linux (void)
-+{
-+  int node, retval;
-+
-+  void *fdt;
-+
-+  /* Set initrd info */
-+  if (initrd_start && initrd_end > initrd_start)
-+    {
-+      fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
-+
-+      if (!fdt)
-+       goto failure;
-+
-+      node = grub_fdt_find_subnode (fdt, 0, "chosen");
-+      if (node < 0)
-+       node = grub_fdt_add_subnode (fdt, 0, "chosen");
-+
-+      if (node < 1)
-+       goto failure;
-+
-+      grub_dprintf ("linux", "Initrd @ %p-%p\n",
-+		    (void *) initrd_start, (void *) initrd_end);
-+
-+      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-start",
-+				    initrd_start);
-+      if (retval)
-+	goto failure;
-+      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-end",
-+				    initrd_end);
-+      if (retval)
-+	goto failure;
-+    }
-+
-+  if (grub_fdt_install() != GRUB_ERR_NONE)
-+    goto failure;
-+
-+  return GRUB_ERR_NONE;
-+
-+failure:
-+  grub_fdt_unload();
-+  return grub_error(GRUB_ERR_BAD_OS, "failed to install/update FDT");
-+}
-+
-+grub_err_t
-+grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
-+{
-+  grub_efi_memory_mapped_device_path_t *mempath;
-+  grub_efi_handle_t image_handle;
-+  grub_efi_boot_services_t *b;
-+  grub_efi_status_t status;
-+  grub_efi_loaded_image_t *loaded_image;
-+  int len;
-+
-+  mempath = grub_malloc (2 * sizeof (grub_efi_memory_mapped_device_path_t));
-+  if (!mempath)
-+    return grub_errno;
-+
-+  mempath[0].header.type = GRUB_EFI_HARDWARE_DEVICE_PATH_TYPE;
-+  mempath[0].header.subtype = GRUB_EFI_MEMORY_MAPPED_DEVICE_PATH_SUBTYPE;
-+  mempath[0].header.length = grub_cpu_to_le16_compile_time (sizeof (*mempath));
-+  mempath[0].memory_type = GRUB_EFI_LOADER_DATA;
-+  mempath[0].start_address = addr;
-+  mempath[0].end_address = addr + size;
-+
-+  mempath[1].header.type = GRUB_EFI_END_DEVICE_PATH_TYPE;
-+  mempath[1].header.subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-+  mempath[1].header.length = sizeof (grub_efi_device_path_t);
-+
-+  b = grub_efi_system_table->boot_services;
-+  status = b->load_image (0, grub_efi_image_handle,
-+			  (grub_efi_device_path_t *) mempath,
-+			  (void *) addr, size, &image_handle);
-+  if (status != GRUB_EFI_SUCCESS)
-+    return grub_error (GRUB_ERR_BAD_OS, "cannot load image");
-+
-+  grub_dprintf ("linux", "linux command line: '%s'\n", args);
-+
-+  /* Convert command line to UCS-2 */
-+  loaded_image = grub_efi_get_loaded_image (image_handle);
-+  loaded_image->load_options_size = len =
-+    (grub_strlen (args) + 1) * sizeof (grub_efi_char16_t);
-+  loaded_image->load_options =
-+    grub_efi_allocate_any_pages (GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
-+  if (!loaded_image->load_options)
-+    return grub_errno;
-+
-+  loaded_image->load_options_size =
-+    2 * grub_utf8_to_utf16 (loaded_image->load_options, len,
-+			    (grub_uint8_t *) args, len, NULL);
-+
-+  grub_dprintf ("linux", "starting image %p\n", image_handle);
-+  status = b->start_image (image_handle, 0, NULL);
-+
-+  /* When successful, not reached */
-+  b->unload_image (image_handle);
-+  grub_efi_free_pages ((grub_addr_t) loaded_image->load_options,
-+		       GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
-+
-+  return grub_errno;
-+}
-+
-+static grub_err_t
-+grub_linux_boot (void)
-+{
-+  if (finalize_params_linux () != GRUB_ERR_NONE)
-+    return grub_errno;
-+
-+  return (grub_arch_efi_linux_boot_image((grub_addr_t)kernel_addr,
-+                                          kernel_size, linux_args));
-+}
-+
-+static grub_err_t
-+grub_linux_unload (void)
-+{
-+  grub_efi_boot_services_t *b = grub_efi_system_table->boot_services;
-+
-+  grub_dl_unref (my_mod);
-+  loaded = 0;
-+  if (initrd_start)
-+    grub_efi_free_pages ((grub_efi_physical_address_t) initrd_start,
-+			 GRUB_EFI_BYTES_TO_PAGES (initrd_end - initrd_start));
-+  initrd_start = initrd_end = 0;
-+  grub_free (linux_args);
-+  if (kernel_addr)
-+    grub_efi_free_pages ((grub_addr_t) kernel_addr,
-+			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-+  grub_fdt_unload ();
-+
-+  if (initrd_lf2_handle != NULL)
-+    {
-+      b->uninstall_multiple_protocol_interfaces (initrd_lf2_handle,
-+                                                 &load_file2_guid,
-+                                                 &initrd_lf2,
-+                                                 &device_path_guid,
-+                                                 &initrd_lf2_device_path,
-+                                                 NULL);
-+      initrd_lf2_handle = NULL;
-+      initrd_use_loadfile2 = false;
-+    }
-+  return GRUB_ERR_NONE;
-+}
-+
-+#define INITRD_MAX_ADDRESS_OFFSET (32ULL * 1024 * 1024 * 1024)
-+
-+/*
-+ * This function returns a pointer to a legally allocated initrd buffer,
-+ * or NULL if unsuccessful
-+ */
-+static void *
-+allocate_initrd_mem (int initrd_pages)
-+{
-+  grub_addr_t max_addr;
-+
-+  if (grub_efi_get_ram_base (&max_addr) != GRUB_ERR_NONE)
-+    return NULL;
-+
-+  max_addr += INITRD_MAX_ADDRESS_OFFSET - 1;
-+
-+  return grub_efi_allocate_pages_real (max_addr, initrd_pages,
-+				       GRUB_EFI_ALLOCATE_MAX_ADDRESS,
-+				       GRUB_EFI_LOADER_DATA);
-+}
-+
-+static grub_efi_status_t __grub_efi_api
-+grub_efi_initrd_load_file2 (grub_efi_load_file2_t *this,
-+                            grub_efi_device_path_t *device_path,
-+                            grub_efi_boolean_t boot_policy,
-+                            grub_efi_uintn_t *buffer_size,
-+                            void *buffer)
-+{
-+  grub_efi_status_t status = GRUB_EFI_SUCCESS;
-+  grub_efi_uintn_t initrd_size;
-+
-+  if (this != &initrd_lf2 || buffer_size == NULL)
-+    return GRUB_EFI_INVALID_PARAMETER;
-+
-+  if (device_path->type != GRUB_EFI_END_DEVICE_PATH_TYPE ||
-+      device_path->subtype != GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE)
-+    return GRUB_EFI_NOT_FOUND;
-+
-+  if (boot_policy)
-+    return GRUB_EFI_UNSUPPORTED;
-+
-+  initrd_size = grub_get_initrd_size (&initrd_ctx);
-+  if (buffer == NULL || *buffer_size < initrd_size)
-+    {
-+      *buffer_size = initrd_size;
-+      return GRUB_EFI_BUFFER_TOO_SMALL;
-+    }
-+
-+  grub_dprintf ("linux", "Providing initrd via EFI_LOAD_FILE2_PROTOCOL\n");
-+
-+  if (grub_initrd_load (&initrd_ctx, buffer))
-+    status = GRUB_EFI_DEVICE_ERROR;
-+
-+  grub_initrd_close (&initrd_ctx);
-+  return status;
-+}
-+
-+static grub_err_t
-+grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-+		 int argc, char *argv[])
-+{
-+  int initrd_size, initrd_pages;
-+  void *initrd_mem = NULL;
-+  grub_efi_boot_services_t *b = grub_efi_system_table->boot_services;
-+  grub_efi_status_t status;
-+
-+  if (argc == 0)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-+      goto fail;
-+    }
-+
-+  if (!loaded)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT,
-+		  N_("you need to load the kernel first"));
-+      goto fail;
-+    }
-+
-+  if (grub_initrd_init (argc, argv, &initrd_ctx))
-+    goto fail;
-+
-+  if (initrd_use_loadfile2)
-+    {
-+      if (initrd_lf2_handle == NULL)
-+        {
-+          status = b->install_multiple_protocol_interfaces (&initrd_lf2_handle,
-+                                                            &load_file2_guid,
-+                                                            &initrd_lf2,
-+                                                            &device_path_guid,
-+                                                            &initrd_lf2_device_path,
-+                                                            NULL);
-+          if (status == GRUB_EFI_OUT_OF_RESOURCES)
-+            {
-+              grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+              goto fail;
-+            }
-+          else if (status != GRUB_EFI_SUCCESS)
-+            {
-+              grub_error (GRUB_ERR_BAD_ARGUMENT, N_("failed to install protocols"));
-+              goto fail;
-+            }
-+        }
-+      grub_dprintf ("linux", "Using LoadFile2 initrd loading protocol\n");
-+      return GRUB_ERR_NONE;
-+    }
-+
-+  initrd_size = grub_get_initrd_size (&initrd_ctx);
-+  grub_dprintf ("linux", "Loading initrd\n");
-+
-+  initrd_pages = (GRUB_EFI_BYTES_TO_PAGES (initrd_size));
-+  initrd_mem = allocate_initrd_mem (initrd_pages);
-+
-+  if (!initrd_mem)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+      goto fail;
-+    }
-+
-+  if (grub_initrd_load (&initrd_ctx, initrd_mem))
-+    goto fail;
-+
-+  initrd_start = (grub_addr_t) initrd_mem;
-+  initrd_end = initrd_start + initrd_size;
-+  grub_dprintf ("linux", "[addr=%p, size=0x%x]\n",
-+		(void *) initrd_start, initrd_size);
-+
-+ fail:
-+  grub_initrd_close (&initrd_ctx);
-+  if (initrd_mem && !initrd_start)
-+    grub_efi_free_pages ((grub_addr_t) initrd_mem, initrd_pages);
-+
-+  return grub_errno;
-+}
-+
-+static grub_err_t
-+grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-+		int argc, char *argv[])
-+{
-+  grub_file_t file = 0;
-+  struct linux_arch_kernel_header lh;
-+  grub_err_t err;
-+
-+  grub_dl_ref (my_mod);
-+
-+  if (argc == 0)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-+      goto fail;
-+    }
-+
-+  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL);
-+  if (!file)
-+    goto fail;
-+
-+  kernel_size = grub_file_size (file);
-+
-+  if (grub_arch_efi_linux_load_image_header (file, &lh) != GRUB_ERR_NONE)
-+    goto fail;
-+
-+  grub_loader_unset();
-+
-+  grub_dprintf ("linux", "kernel file size: %lld\n", (long long) kernel_size);
-+  kernel_addr = grub_efi_allocate_any_pages (GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-+  grub_dprintf ("linux", "kernel numpages: %lld\n",
-+		(long long) GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-+  if (!kernel_addr)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+      goto fail;
-+    }
-+
-+  grub_file_seek (file, 0);
-+  if (grub_file_read (file, kernel_addr, kernel_size)
-+      < (grub_int64_t) kernel_size)
-+    {
-+      if (!grub_errno)
-+	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), argv[0]);
-+      goto fail;
-+    }
-+
-+  grub_dprintf ("linux", "kernel @ %p\n", kernel_addr);
-+
-+  cmdline_size = grub_loader_cmdline_size (argc, argv) + sizeof (LINUX_IMAGE);
-+  linux_args = grub_malloc (cmdline_size);
-+  if (!linux_args)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+      goto fail;
-+    }
-+  grub_memcpy (linux_args, LINUX_IMAGE, sizeof (LINUX_IMAGE));
-+  err = grub_create_loader_cmdline (argc, argv,
-+				    linux_args + sizeof (LINUX_IMAGE) - 1,
-+				    cmdline_size,
-+				    GRUB_VERIFY_KERNEL_CMDLINE);
-+  if (err)
-+    goto fail;
-+
-+  if (grub_errno == GRUB_ERR_NONE)
-+    {
-+      grub_loader_set (grub_linux_boot, grub_linux_unload, 0);
-+      loaded = 1;
-+    }
-+
-+fail:
-+  if (file)
-+    grub_file_close (file);
-+
-+  if (grub_errno != GRUB_ERR_NONE)
-+    {
-+      grub_dl_unref (my_mod);
-+      loaded = 0;
-+    }
-+
-+  if (linux_args && !loaded)
-+    grub_free (linux_args);
-+
-+  if (kernel_addr && !loaded)
-+    grub_efi_free_pages ((grub_addr_t) kernel_addr,
-+			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-+
-+  return grub_errno;
-+}
-+
-+
-+static grub_command_t cmd_linux, cmd_initrd;
-+
-+GRUB_MOD_INIT (linux)
-+{
-+  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0,
-+				     N_("Load Linux."));
-+  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
-+				      N_("Load initrd."));
-+  my_mod = mod;
-+}
-+
-+GRUB_MOD_FINI (linux)
-+{
-+  grub_unregister_command (cmd_linux);
-+  grub_unregister_command (cmd_initrd);
-+}
-diff --git a/include/grub/loongarch64/linux.h b/include/grub/loongarch64/linux.h
-new file mode 100644
-index 000000000..45dedb58a
---- /dev/null
-+++ b/include/grub/loongarch64/linux.h
-@@ -0,0 +1,44 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_LOONGARCH64_LINUX_HEADER
-+#define GRUB_LOONGARCH64_LINUX_HEADER 1
-+
-+#include <grub/types.h>
-+
-+#include <grub/efi/pe32.h>
-+
-+struct linux_loongarch64_kernel_header
-+{
-+  grub_uint32_t code0;		/* Executable code */
-+  grub_uint32_t code1;		/* Executable code */
-+  grub_uint64_t text_offset;	/* Image load offset */
-+  grub_uint64_t res0;		/* reserved */
-+  grub_uint64_t res1;		/* reserved */
-+  grub_uint64_t res2;		/* reserved */
-+  grub_uint64_t res3;		/* reserved */
-+  grub_uint64_t res4;		/* reserved */
-+  grub_uint32_t res5; 		/* reverved */
-+  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
-+
-+  struct grub_pe_image_header pe_image_header;
-+};
-+
-+#define linux_arch_kernel_header linux_loongarch64_kernel_header
-+
-+#endif /* ! GRUB_LOONGARCH64_LINUX_HEADER */
+diff --git a/include/grub/elf.h b/include/grub/elf.h
+index e6f073bc9..c36d7dab2 100644
+--- a/include/grub/elf.h
++++ b/include/grub/elf.h
+@@ -252,6 +252,7 @@ typedef struct
+ #define EM_NUM		95
+ #define EM_AARCH64	183		/* ARM 64-bit architecture */
+ #define EM_RISCV	243		/* RISC-V */
++#define EM_LOONGARCH	258		/* LoongArch */
+ 
+ /* If it is necessary to assign new unofficial EM_* values, please
+    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
+@@ -2536,6 +2537,28 @@ typedef Elf32_Addr Elf32_Conflict;
+ #define R_RISCV_SET32           56
+ #define R_RISCV_32_PCREL        57
+ 
++/* LoongArch relocations */
++#define R_LARCH_NONE			      0
++#define R_LARCH_64			      2
++#define R_LARCH_MARK_LA			      20
++#define R_LARCH_SOP_PUSH_PCREL		      22
++#define R_LARCH_SOP_PUSH_ABSOLUTE	      23
++#define R_LARCH_SOP_PUSH_PLT_PCREL	      29
++#define R_LARCH_SOP_SUB			      32
++#define R_LARCH_SOP_SL			      33
++#define R_LARCH_SOP_SR			      34
++#define R_LARCH_SOP_ADD			      35
++#define R_LARCH_SOP_AND			      36
++#define R_LARCH_SOP_IF_ELSE		      37
++#define R_LARCH_SOP_POP_32_S_10_5	      38
++#define R_LARCH_SOP_POP_32_U_10_12	      39
++#define R_LARCH_SOP_POP_32_S_10_12	      40
++#define R_LARCH_SOP_POP_32_S_10_16	      41
++#define R_LARCH_SOP_POP_32_S_10_16_S2	      42
++#define R_LARCH_SOP_POP_32_S_5_20	      43
++#define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
++#define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
++
+ extern grub_err_t grub_elf32_get_shnum (Elf32_Ehdr *e, Elf32_Shnum *shnum);
+ extern grub_err_t grub_elf32_get_shstrndx (Elf32_Ehdr *e, Elf32_Word *shstrndx);
+ extern grub_err_t grub_elf32_get_phnum (Elf32_Ehdr *e, Elf32_Word *phnum);
 -- 
 2.38.1
 
