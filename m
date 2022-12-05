@@ -1,65 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p1wAf-0000pv-QC
-	for mharc-grub-devel@gnu.org; Sun, 04 Dec 2022 16:05:09 -0500
+	id 1p290F-0003Vf-02
+	for mharc-grub-devel@gnu.org; Mon, 05 Dec 2022 05:47:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <programmer11180@programist.ru>)
- id 1p1uwT-0004UK-Fo
- for grub-devel@gnu.org; Sun, 04 Dec 2022 14:46:26 -0500
-Received: from forward502o.mail.yandex.net ([37.140.190.204])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <programmer11180@programist.ru>)
- id 1p1uwQ-0003b1-Kc
- for grub-devel@gnu.org; Sun, 04 Dec 2022 14:46:24 -0500
-Received: from myt5-01a47c4e0799.qloud-c.yandex.net
- (myt5-01a47c4e0799.qloud-c.yandex.net
- [IPv6:2a02:6b8:c12:3a16:0:640:1a4:7c4e])
- by forward502o.mail.yandex.net (Yandex) with ESMTP id D6DE925D3FA0;
- Sun,  4 Dec 2022 22:46:08 +0300 (MSK)
-Received: from mail.yandex.ru (mail.yandex.ru [46.0.152.20])
- by myt5-01a47c4e0799.qloud-c.yandex.net (mxback/Yandex) with HTTP id
- vjbccV1Y3W21-W5PQcu5v; Sun, 04 Dec 2022 22:46:08 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=programist.ru; s=mail;
- t=1670183168; bh=jtvQWISdJp06JMLJZXj1+em8Ca4wyq977v/h8hj97hY=;
- h=Message-Id:References:Date:Cc:Subject:In-Reply-To:To:From;
- b=Xs4a99q6OVF+AynlEiJwAcHUoMchLIQbqs/fN/W9fwGtcN0Ny7p/ValH2BKJPmQoM
- bK5g1j6cnh594TS/CeSoDy2cFjwqsrUujDpd9XBfYsQmg3oVVQdKcamTV06aQT6KCg
- RV8lLsIHHboJL4KDQYDH/sEyxBwTa+a0G3jD41rw=
-Authentication-Results: myt5-01a47c4e0799.qloud-c.yandex.net;
- dkim=pass header.i=@programist.ru
-Received: by 2wwrmu3dwalq25ja.myt.yp-c.yandex.net with HTTP;
- Sun, 04 Dec 2022 22:46:07 +0300
-From: =?utf-8?B?0L/RgNC+0LPRgNCw0LzQvNC40YHRgiDQvdC10LrRgtC+?=
- <programmer11180@programist.ru>
-To: Steve McIntyre <steve@einval.com>,
-	Daniel Axtens <dja@axtens.net>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>,
- "1021846@bugs.debian.org" <1021846@bugs.debian.org>,
- Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-In-Reply-To: <20221203174312.GA3245702@tack.einval.com>
-References: <20221115183132.GJ3245702@tack.einval.com>
- <87wn79eukw.fsf@dja-thinkpad.axtens.net>
- <20221203174312.GA3245702@tack.einval.com>
-Subject: Re: [programmer11180@programist.ru: Bug#1021846: grub-install is
- broken since 2.06-3: error: unknown filesystem]
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1p290C-0003V1-Bv
+ for grub-devel@gnu.org; Mon, 05 Dec 2022 05:47:12 -0500
+Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1p290A-0003IM-G2
+ for grub-devel@gnu.org; Mon, 05 Dec 2022 05:47:12 -0500
+Received: from loongson.cn (unknown [10.40.24.15])
+ by gateway (Coremail) with SMTP id _____8Dx+OgozI1jYkMDAA--.4306S3;
+ Mon, 05 Dec 2022 18:47:04 +0800 (CST)
+Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
+ by localhost.localdomain (Coremail) with SMTP id
+ AQAAf8CxqFcgzI1jSeklAA--.10141S3; 
+ Mon, 05 Dec 2022 18:47:04 +0800 (CST)
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+To: grub-devel@gnu.org
+Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
+ ardb@kernel.org, chenhuacai@kernel.org, atishp@rivosinc.com,
+ Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
+Subject: [PATCH v12 01/10] PE: Add LoongArch definitions
+Date: Mon,  5 Dec 2022 18:46:29 +0800
+Message-Id: <20221205104637.21760-2-wuxiaotian@loongson.cn>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20221205104637.21760-1-wuxiaotian@loongson.cn>
+References: <20221205104637.21760-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
-X-Mailer: Yamail [ http://yandex.ru ] 5.0
-Date: Sun, 04 Dec 2022 22:46:07 +0300
-Message-Id: <1856311670182415@mail.yandex.ru>
 Content-Transfer-Encoding: 8bit
-Content-Type: text/html; charset=utf-8
-Received-SPF: pass client-ip=37.140.190.204;
- envelope-from=programmer11180@programist.ru; helo=forward502o.mail.yandex.net
-X-Spam_score_int: -15
-X-Spam_score: -1.6
+X-CM-TRANSID: AQAAf8CxqFcgzI1jSeklAA--.10141S3
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQALCGOMjec6GgADsk
+X-Coremail-Antispam: 1Uk129KBjvJXoWxCw4fXr1rJw48CryrAryxXwb_yoW5Jw48pF
+ 1xAr9ayryUJr4xuw1fKFyxK39Iqw4ktasrWa48W3yYva1DJw1kJ3s7WF45t3WUXFn5GrW7
+ Ka4fGw17ZFWq9rDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
+ b7xYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
+ 1l1IIY67AEw4v_JrI_Jryl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
+ wVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwA2z4
+ x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AI
+ xVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8CrVACY4xI64
+ kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AKxVWUJVW8JwAm
+ 72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2Ij64vIr41l4I8I3I
+ 0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+ GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+ 0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+ rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r
+ 4UYxBIdaVFxhVjvjDU0xZFpf9x07j1LvtUUUUU=
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- HTML_MIME_NO_HTML_TAG=0.377, MIME_HTML_ONLY=0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, UPPERCASE_50_75=0.008 autolearn=no autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sun, 04 Dec 2022 16:05:08 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,7 +67,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Dec 2022 19:46:27 -0000
+X-List-Received-Date: Mon, 05 Dec 2022 10:47:12 -0000
 
-<div><div>Certainly, I will try these changes.</div></div><div> </div><div>03.12.2022, 20:44, "Steve McIntyre" &lt;steve@einval.com&gt;:</div><blockquote><p> </p><p>программист некто: could you please try these changes and report back?<br /> </p>--<br />Steve McIntyre, Cambridge, UK. <a href="mailto:steve@einval.com" rel="noopener noreferrer">steve@einval.com</a><br />  Armed with "Valor": "Centurion" represents quality of Discipline,<br />  Honor, Integrity and Loyalty. Now you don't have to be a Caesar to<br />  concord the digital world while feeling safe and proud.<br /> </blockquote>
+Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
+---
+ include/grub/efi/pe32.h | 36 ++++++++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
+
+diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+index 98c4ff177..101859af1 100644
+--- a/include/grub/efi/pe32.h
++++ b/include/grub/efi/pe32.h
+@@ -88,6 +88,8 @@ struct grub_pe32_coff_header
+ #define GRUB_PE32_MACHINE_X86_64		0x8664
+ #define GRUB_PE32_MACHINE_ARMTHUMB_MIXED	0x01c2
+ #define GRUB_PE32_MACHINE_ARM64			0xAA64
++#define GRUB_PE32_MACHINE_LOONGARCH32		0x6232
++#define GRUB_PE32_MACHINE_LOONGARCH64		0x6264
+ #define GRUB_PE32_MACHINE_RISCV32		0x5032
+ #define GRUB_PE32_MACHINE_RISCV64		0x5064
+ 
+@@ -291,22 +293,24 @@ struct grub_pe32_fixup_block
+ 
+ #define GRUB_PE32_FIXUP_ENTRY(type, offset)	(((type) << 12) | (offset))
+ 
+-#define GRUB_PE32_REL_BASED_ABSOLUTE	0
+-#define GRUB_PE32_REL_BASED_HIGH	1
+-#define GRUB_PE32_REL_BASED_LOW		2
+-#define GRUB_PE32_REL_BASED_HIGHLOW	3
+-#define GRUB_PE32_REL_BASED_HIGHADJ	4
+-#define GRUB_PE32_REL_BASED_MIPS_JMPADDR 5
+-#define GRUB_PE32_REL_BASED_ARM_MOV32A  5
+-#define GRUB_PE32_REL_BASED_RISCV_HI20	5
+-#define GRUB_PE32_REL_BASED_SECTION	6
+-#define GRUB_PE32_REL_BASED_REL		7
+-#define GRUB_PE32_REL_BASED_ARM_MOV32T  7
+-#define GRUB_PE32_REL_BASED_RISCV_LOW12I 7
+-#define GRUB_PE32_REL_BASED_RISCV_LOW12S 8
+-#define GRUB_PE32_REL_BASED_IA64_IMM64	9
+-#define GRUB_PE32_REL_BASED_DIR64	10
+-#define GRUB_PE32_REL_BASED_HIGH3ADJ	11
++#define GRUB_PE32_REL_BASED_ABSOLUTE		0
++#define GRUB_PE32_REL_BASED_HIGH		1
++#define GRUB_PE32_REL_BASED_LOW			2
++#define GRUB_PE32_REL_BASED_HIGHLOW		3
++#define GRUB_PE32_REL_BASED_HIGHADJ		4
++#define GRUB_PE32_REL_BASED_MIPS_JMPADDR	5
++#define GRUB_PE32_REL_BASED_ARM_MOV32A  	5
++#define GRUB_PE32_REL_BASED_RISCV_HI20		5
++#define GRUB_PE32_REL_BASED_SECTION		6
++#define GRUB_PE32_REL_BASED_REL			7
++#define GRUB_PE32_REL_BASED_ARM_MOV32T  	7
++#define GRUB_PE32_REL_BASED_RISCV_LOW12I	7
++#define GRUB_PE32_REL_BASED_RISCV_LOW12S	8
++#define GRUB_PE32_REL_BASED_LOONGARCH32_MARK_LA	8
++#define GRUB_PE32_REL_BASED_LOONGARCH64_MARK_LA	8
++#define GRUB_PE32_REL_BASED_IA64_IMM64		9
++#define GRUB_PE32_REL_BASED_DIR64		10
++#define GRUB_PE32_REL_BASED_HIGH3ADJ		11
+ 
+ struct grub_pe32_symbol
+ {
+-- 
+2.38.1
+
 
