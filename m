@@ -1,77 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p29re-00027N-IL
-	for mharc-grub-devel@gnu.org; Mon, 05 Dec 2022 06:42:28 -0500
+	id 1p2BB4-0001aX-2i
+	for mharc-grub-devel@gnu.org; Mon, 05 Dec 2022 08:06:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p29rR-000251-Sm
- for grub-devel@gnu.org; Mon, 05 Dec 2022 06:42:16 -0500
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+ id 1p2BB1-0001Zr-HC
+ for grub-devel@gnu.org; Mon, 05 Dec 2022 08:06:31 -0500
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p29rP-00080O-Cn
- for grub-devel@gnu.org; Mon, 05 Dec 2022 06:42:12 -0500
-Received: by mail-pl1-x62a.google.com with SMTP id y4so10541827plb.2
- for <grub-devel@gnu.org>; Mon, 05 Dec 2022 03:42:10 -0800 (PST)
+ id 1p2BAz-0003FB-TB
+ for grub-devel@gnu.org; Mon, 05 Dec 2022 08:06:31 -0500
+Received: by mail-pl1-x62d.google.com with SMTP id g10so10713926plo.11
+ for <grub-devel@gnu.org>; Mon, 05 Dec 2022 05:06:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=0Js2HWeV3nmIU+IUY86MY2D0YYr6EY6glHvhsaIaFVg=;
- b=ERQTpvnbeMORP0rJ/wLQU0gKJ9KcYKdMfCoodDir/bc5qPeXJiK076vvzqfN7+hxYv
- esRxicY96la+1Ke2bBdhp/YPmXeGfnc9KKiA+lzIglFvHy/dIgdAAk47MwVSZ/yUQxp2
- fITdFwnQSK92azS1JmnH4EkVy1pA/E7F4B3YfpAL/LD3gB+EHcmdGCFAX4klN+Bm4+S/
- FAjXYH6a+HVBiFeiw6wLgTbt1aF/4aC3fxXKqt/VazgeroHL7Tj4dp89ZoRU9OWbqpFh
- 3KZ1SfnTCgYTahNMWa66mQvN0G0YwpZJpZ578j8d8Y3BpwDbIw6Nb/032ruiHsciRTtj
- pZUw==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=/Y6tTPnyXVUjr34qxDvZrSMxJ2cdPj9t4cj7D/Nzce8=;
+ b=PHm9/4+x4wcD6tBsd0oVtGLRQbwfJRQmh9zjd7yoW8ZWEAJvThO4NiyyzefoxJCBBs
+ DdFvYx2bS1dTr1zxZBoXNspLoRtxw95XE9evCNZYz9No/3APHcpXZ5phalRT8UlLFwjE
+ nWUoPCiMrNiHE3SuH78Ng/XssEInzoh6Gw9NZKVuN+p18htrxt/NGvXADCz4j9+lDz0C
+ VygnECUywdklaIw8LUYgJ5t3UYQbjdHgG3FYe2Q9pzD/Go7F1sd6JpTmkUyRbqq2AoK+
+ xh2NWhhEigqGHt8wsNO6Tcm30waZyh0E9XkYK4Vh+WWhthzFWgy/u69sxdRUMR2ukiIf
+ /VrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=0Js2HWeV3nmIU+IUY86MY2D0YYr6EY6glHvhsaIaFVg=;
- b=THEiotPlUV4Dbl0xiO0qCI14bMI9zlnS5SuSPgHgdrr7nxvFFx9UcICIcCcV0LzJYI
- KOar6U3oY9tXOUh2/Zp7ThLeOEoIpRN6zh/oNswK8EMpPHgS3mSm8UhW6MaKe4wVW9pI
- CG3bcLvBcNXBL3oCFCNbp7PVuf4+ack7ozIx+CkGfRGVs3mBIcrVIKZzSZLJvR8W427R
- n4smBsuYcIse85HoRVYEX0wh+zZyWeJTJkkYjfxXHVQXroiCMl4BT/f+cZ1aqZ9ULalt
- PW2NqKX/Pw0+SrZrk7fXKc5MfxFXo40NvuKx6LOzr3IGshP0JTSiF8CLyGBPfcSNZI4S
- y1oQ==
-X-Gm-Message-State: ANoB5pl0FW72hR53ojRFYUsF0mNVjL0YmKElh9RltIKoleE1M3VM7nmq
- 0AwubTtSN9nnK0tlkC6AfsTczqyvVZQ=
-X-Google-Smtp-Source: AA0mqf5vZTmpC6C5k2O2Jlzq6Cwi3c5ybUr4CL9FzFahQxUAOeWOmGw3FybeO+Ik+M1bW+FGyMZUnQ==
-X-Received: by 2002:a17:90a:9a85:b0:219:1353:f66 with SMTP id
- e5-20020a17090a9a8500b0021913530f66mr49658136pjp.190.1670240528828; 
- Mon, 05 Dec 2022 03:42:08 -0800 (PST)
-Received: from [0.0.0.0]
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=/Y6tTPnyXVUjr34qxDvZrSMxJ2cdPj9t4cj7D/Nzce8=;
+ b=fBn3IT4TNgt/LI37S0Eg1KJjsxC9ybSi2YRr0naGpaw9C7nzcEpB1pt/ZTjd2cDdt+
+ 6eThyjRHxRnK9qU+mGLu44OT3wh/08940gYDzV5vwTAnlEuMNrI1KGDRWpiLW6AO7FHW
+ SJz3d2DvZqLoOFMx4EyazhWl6fPrhfivCHLA4g7hRmazt8j6aCSr6dXsd10VOrnY11nD
+ 3tZ5HuZl2GC/5ExADnfLuYYdUms0hTBaJgZlII/+aCvcpWRuwJQLlZkWReBmoYHSgiI+
+ scFa28lOCGAqUVQzfEMQcYE9rv97g3CM9lARnKcUaqGvNKnv+U573S43ogvvder1VEaR
+ JDlg==
+X-Gm-Message-State: ANoB5plj7CiZF5T6Bws/m4JpicJdj6ZPWnavlUUauIH4saHL9HIYa49E
+ AyYoqf+Z2tM9P617N7EH+624QLPQthk=
+X-Google-Smtp-Source: AA0mqf6GtXMOwdTjIPENR5H2IpRmT84opX9Nb2JnBpZl6AMJ/aQ3D56rq52aaN42IXZuLmpho9300w==
+X-Received: by 2002:a17:902:cecf:b0:189:c02f:c418 with SMTP id
+ d15-20020a170902cecf00b00189c02fc418mr13889866plg.131.1670245585312; 
+ Mon, 05 Dec 2022 05:06:25 -0800 (PST)
+Received: from localhost.localdomain
  (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- q14-20020aa7842e000000b00575cc2f74ffsm9724893pfn.35.2022.12.05.03.42.07
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 05 Dec 2022 03:42:08 -0800 (PST)
-Message-ID: <4b89d106-7cbc-e928-2cc7-2ee818661740@gmail.com>
-Date: Mon, 5 Dec 2022 19:42:05 +0800
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.5.1
-Subject: Re: [PATCH 4/5] font: Add font scaling feature to
- grub_font_draw_glyph()
-Content-Language: en-US
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20221205112940.246486-1-zhangboyang.id@gmail.com>
- <20221205112940.246486-5-zhangboyang.id@gmail.com>
+ ij27-20020a170902ab5b00b00188f7ad561asm10522441plb.249.2022.12.05.05.06.22
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 05 Dec 2022 05:06:24 -0800 (PST)
 From: Zhang Boyang <zhangboyang.id@gmail.com>
-In-Reply-To: <20221205112940.246486-5-zhangboyang.id@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62a;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pl1-x62a.google.com
-X-Spam_score_int: -23
-X-Spam_score: -2.4
+To: grub-devel@gnu.org
+Cc: steve@einval.com,
+	rharwood@redhat.com,
+	mchang@suse.com
+Subject: [RFC PATCH 0/4] Wrap font files into PE files
+Date: Mon,  5 Dec 2022 21:06:01 +0800
+Message-Id: <20221205130605.250715-1-zhangboyang.id@gmail.com>
+X-Mailer: git-send-email 2.30.2
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pl1-x62d.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-0.258, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -85,17 +80,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Dec 2022 11:42:19 -0000
+X-List-Received-Date: Mon, 05 Dec 2022 13:06:32 -0000
 
-On 2022/12/5 19:29, Zhang Boyang wrote:
-> This patch also adds a new metadata entry named MAXS to font files,
-> limiting the maximum acceptable scale factor at runtime for a specific
-> font. Currently MAXS is set to 8, which is sufficient for 16K monitors.
+Hi,
 
-Oh, I forgot to delete this paragraph of commit message when 
-refactoring. There is no such change in this commit. Please ignore this 
-paragraph.
+This patchset introduces a utility: grub-wrap. It can wrap a non-PE file
+as a PE file, which can be subsequently digitally signed (and verified
+by shim). The wrapped file will be unwrapped at runtime automatically
+and transparently by the unwrap filter.
+
+With grub-wrap, a PF2 font file can be wrapped and digitally signed. The
+name of PE section must be .GRUBpf2, to clearly identifies such PE file
+is a wrapper of a PF2 font file.
+
+Example usage:
+
+# generate a MOK key for signing
+pesign --certficate 'MyKey' --export-cert MyKey.crt
+
+# import the new MOK key
+mokutil --import MyKey.crt 
+reboot
+
+# wrap unicode.pf2 as unicode.pf2.dll
+grub-wrap --input unicode.pf2 --output unicode.pf2.dll --name .GRUBpf2 -O x86_64-efi
+
+# sign the wrapper with MOK key
+pesign --in unicode.pf2.dll --out /boot/grub/fonts/unicode.pf2 --force --certficate 'MyKey' --sign
+
+There is one problem: those wrappers mustn't be accepted by other PE
+loaders. To distinguish these wrappers from normal EFI applications, I
+decided to make these wrappers looks like plain Windows resource-only
+DLLs (no entry point, and subsystem tag is set to Windows GUI instead of
+EFI Application). Currently, shim, tianocore, and my patched GRUB will
+reject these wrappers while trying to use them as executables. However,
+I'm not sure whether in-market UEFI firmwares will reject them. So I
+think the best workaround is to forbid keys available in firmware from
+signing these wrappers, and only use keys in shim to sign wrappers (this
+seems like exactly what we are doing for GRUB itself).
 
 Best Regards,
 Zhang Boyang
+
+
 
