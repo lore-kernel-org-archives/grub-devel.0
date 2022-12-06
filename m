@@ -1,19 +1,19 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p2YLA-0005AP-B4
-	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:32 -0500
+	id 1p2YLB-0005As-0Z
+	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1p2YL9-00059t-Lj
+ id 1p2YL9-00059h-Fd
  for grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:31 -0500
 Received: from szxga01-in.huawei.com ([45.249.212.187])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1p2YL5-0008M8-N4
+ id 1p2YL5-0008MY-N7
  for grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:31 -0500
-Received: from kwepemm600019.china.huawei.com (unknown [172.30.72.55])
- by szxga01-in.huawei.com (SkyGuard) with ESMTP id 4NRMBd5NkhzqSnb;
- Tue,  6 Dec 2022 21:46:01 +0800 (CST)
+Received: from kwepemm600019.china.huawei.com (unknown [172.30.72.54])
+ by szxga01-in.huawei.com (SkyGuard) with ESMTP id 4NRMGV3j6LzmWDD;
+ Tue,  6 Dec 2022 21:49:22 +0800 (CST)
 Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
  (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2375.31; Tue, 6 Dec
@@ -22,9 +22,9 @@ From: t.feng <fengtao40@huawei.com>
 To: <grub-devel@gnu.org>
 CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
  <zhaowei23@huawei.com>
-Subject: [PATCH V3 3/4] bash-completion:fix shellcheck SC2155-Warning
-Date: Tue, 6 Dec 2022 21:49:30 +0800
-Message-ID: <20221206134931.818205-4-fengtao40@huawei.com>
+Subject: [PATCH V3 4/4] bash-completion:disable shellcheck SC2120-Warning
+Date: Tue, 6 Dec 2022 21:49:31 +0800
+Message-ID: <20221206134931.818205-5-fengtao40@huawei.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20221206134931.818205-1-fengtao40@huawei.com>
 References: <20221206134931.818205-1-fengtao40@huawei.com>
@@ -56,51 +56,39 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 06 Dec 2022 13:50:31 -0000
 
-SC2155 (warning): Declare and assign separately to avoid masking return
-values.
+SC2120 (warning): function references arguments, but none are ever
+passed.
 
-The exit status of the command is overridden by the exit status of the
-creation of the local variable. 
+In grub-completion.bash.in line 63:
+__grub_get_options_from_help () {
+^-- SC2120 (warning)
+     local prog
 
-In grub-completion.bash.in line 115:
-    local config_file=$(__grub_dir)/grub.cfg
-          ^---------^ SC2155 (warning)
+     if [ $# -ge 1 ]; then
+         prog="$1"
 
-In grub-completion.bash.in line 126:
-    local grub_dir=$(__grub_dir)
-          ^------^ SC2155 (warning)
+The arg of __grub_get_options_from_help is optional, so the current code
+meets the exception and does not need to be modified. Ignoring it.
 
-More: https://github.com/koalaman/shellcheck/wiki/SC2155
+More: https://github.com/koalaman/shellcheck/wiki/SC2120
 
 Signed-off-by: "t.feng" <fengtao40@huawei.com>
 ---
- util/bash-completion.d/grub-completion.bash.in | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ util/bash-completion.d/grub-completion.bash.in | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/util/bash-completion.d/grub-completion.bash.in b/util/bash-completion.d/grub-completion.bash.in
-index d3399f0e1..a85f18f05 100644
+index a85f18f05..213ce1e57 100644
 --- a/util/bash-completion.d/grub-completion.bash.in
 +++ b/util/bash-completion.d/grub-completion.bash.in
-@@ -115,7 +115,8 @@ __grub_get_last_option () {
+@@ -63,6 +63,7 @@ __grubcomp () {
  
- __grub_list_menuentries () {
-     local cur="${COMP_WORDS[COMP_CWORD]}"
--    local config_file=$(__grub_dir)/grub.cfg
-+    local config_file
-+    config_file=$(__grub_dir)/grub.cfg
+ # Function that return long options from the help of the command
+ # - arg: $1 (optional) command to get the long options from
++# shellcheck disable=SC2120
+ __grub_get_options_from_help () {
+      local prog
  
-     if [ -f "$config_file" ];then
-         local line IFS=$'\n'
-@@ -129,7 +130,8 @@ __grub_list_menuentries () {
- }
- 
- __grub_list_modules () {
--    local grub_dir=$(__grub_dir)
-+    local grub_dir
-+    grub_dir=$(__grub_dir)
-     local line tmp IFS=$'\n'
-     COMPREPLY=()
-     while read -r line; do
 -- 
 2.27.0
 
