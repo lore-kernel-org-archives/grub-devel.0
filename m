@@ -1,76 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p2UBz-0003tg-UM
-	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 04:24:47 -0500
+	id 1p2Uco-0001iw-R3
+	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 04:52:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
- id 1p2UBy-0003tU-EP
- for grub-devel@gnu.org; Tue, 06 Dec 2022 04:24:46 -0500
-Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
+ id 1p2Ucm-0001ii-H7
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 04:52:28 -0500
+Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
- id 1p2UBw-000089-6H
- for grub-devel@gnu.org; Tue, 06 Dec 2022 04:24:46 -0500
-Received: by mail-pj1-x1036.google.com with SMTP id
- q17-20020a17090aa01100b002194cba32e9so17488444pjp.1
- for <grub-devel@gnu.org>; Tue, 06 Dec 2022 01:24:43 -0800 (PST)
+ id 1p2Ucc-00051T-IR
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 04:52:28 -0500
+Received: by mail-pj1-x1031.google.com with SMTP id t17so13906275pjo.3
+ for <grub-devel@gnu.org>; Tue, 06 Dec 2022 01:52:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=atishpatra.org; s=google;
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:from:to:cc:subject:date
- :message-id:reply-to;
- bh=qfLDQ0ju5J27vqoEvYniYSlAeJjxEIkBUbg4N4ARF/0=;
- b=ZKBaju7Jhsu5g32ecGaOOpcvERGk1uFiXozzLfeP4lkMvrGPbag4bajd/BXPh+MCBq
- vAkd5Tznd9sWbkudrrKsk4qWk4khJ8tdkNjZ3KTElInkZiLyp3FF8cG50k2a4oBJKc6J
- RQUFK5BzPmNeghymb9uit3CFCNfbR3FmwT0Xo=
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=uKFNU1drlDzzo2Glt7CSqF/E/XUOsjXB/mbXpcJbYZg=;
+ b=Kj9ZIu5jdhO4savvug0c131uDt7Yg8oeemgdn7fAwN/LzS1iEJeWF9KFffDhh/WN8K
+ zESG0d/jgsZ0jwby9Vy9iHrhqeiTsjDUQyc6qM3+a/wRisO3T0g1CEfEBjuDSFeXAQPt
+ M7JS7ZQmIelfoIlHbQSO8fZC/k60lexQRnppc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=qfLDQ0ju5J27vqoEvYniYSlAeJjxEIkBUbg4N4ARF/0=;
- b=yXw/D4QlMJY2oRUaVOhTIaETz7zQpz2Oav8E0fFP1AFe4oZ+QFr362rw0IjS/NLcpY
- TB2IvuUzsFP1hNLs42hHwMHMa6X6924eJDXnVXa6R2772O99qfHtoAMJY6pN1v9T4l1+
- /eJy6+S3lyu96p2gME2N6WfZfiqVNXNjxe4Ebo1cQYgbXm66ya6QXL2Hg7KegjDgSpII
- GkpE88hn0oDnpRQRaAJ8YHl5HimGm6fcq2tWFFfJ/5XR5uTlyL3eOiIknLvluI1knQiU
- XkrZYMo35mzOVzno+bD7udpAOQUVKutycYqYGuJR8qygBXit1eIJHK7HUZdxS5b/jGLd
- 24rg==
-X-Gm-Message-State: ANoB5pkFnfKfUNlz3IJ01YJ/gatqKpc6bLLxV5RVsmRz3/i6O9wlA/GY
- 8itOt7gGHr8DvcU0YTVm6QG+H3Mw4pNXN1+Gj+zM
-X-Google-Smtp-Source: AA0mqf5/Cf5V9gm3c+fzls0I3KctdPQ18XpFfvLgyCuf0l763GudyZPumBS7J6mmcPieYUgag1pW9YARPKNyyuSC4hY=
-X-Received: by 2002:a17:902:7b8d:b0:189:b0a3:cf55 with SMTP id
- w13-20020a1709027b8d00b00189b0a3cf55mr26285769pll.71.1670318681809; Tue, 06
- Dec 2022 01:24:41 -0800 (PST)
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=uKFNU1drlDzzo2Glt7CSqF/E/XUOsjXB/mbXpcJbYZg=;
+ b=PwH0scOAM95r0mVMYTSlqlx3cGNMgIXp1yQKRPcuiU5npkKLrHfJtni51JqUtYLYJ+
+ 62mkCxj0XslznPLxi5u4ZxORfKpNivPliTdQ1CCejdE2NMEnTomejGsX4W/4HufALOvA
+ MCnViXwAZiARN6QF0tMIAcnZdqqd055d4H/aVdcgSG+Sw/HOEsoukjy/kdeJk27CJd53
+ IxCtn2UAfZzIW6/hcOMfPBLSbyqwl2WdTCY/LM17jS6qZBNN+ruDR6hNvXXbaQzuReh9
+ 93Lh06aPtr3Rs90COXHqC8mbmAxNpNeAJ8QOJrUluOMRI37wcVF/aX3OFTqjyP25kOc+
+ 0dlg==
+X-Gm-Message-State: ANoB5pkegpRsCWDYYnajwmeQb0z5f/7Vv+UFTTRO8i6e3dHOSRkoFM0j
+ Yd5gaATcKHjR7g3b+8bM7G/giLnEp2pBYI/OFHek
+X-Google-Smtp-Source: AA0mqf56FPnQWEpJiz3fb/KMOjPdaC0n8tthqYCC49KfoSKV9onZy2okjB4/ksNhYSIUSOmoUfnLEi2NI/7ggUDxzts=
+X-Received: by 2002:a17:902:6b85:b0:187:3c62:582c with SMTP id
+ p5-20020a1709026b8500b001873c62582cmr68702749plk.114.1670320336759; Tue, 06
+ Dec 2022 01:52:16 -0800 (PST)
 MIME-Version: 1.0
-References: <20221104232607.1938285-1-atishp@rivosinc.com>
- <20221104232607.1938285-3-atishp@rivosinc.com>
- <20221108155621.m4c3ir5x3wvxfktc@tomti.i.net-space.pl>
- <CAHBxVyHP67U0MyyvLgb+EbxtPmUu5XNqygD4+1LoVVMLuS00-w@mail.gmail.com>
- <bdc5a92d67cc3d3b8f29c00f6fcc85973996ad52.camel@loongson.cn>
-In-Reply-To: <bdc5a92d67cc3d3b8f29c00f6fcc85973996ad52.camel@loongson.cn>
+References: <20221129175616.2089294-1-ardb@kernel.org>
+ <20221129175616.2089294-3-ardb@kernel.org>
+ <Y4i6YExOV80rxdhq@tomti.i.net-space.pl>
+In-Reply-To: <Y4i6YExOV80rxdhq@tomti.i.net-space.pl>
 From: Atish Patra <atishp@atishpatra.org>
-Date: Tue, 6 Dec 2022 01:24:30 -0800
-Message-ID: <CAOnJCUKJd4VWy4fMh6Y4u_f3zkAGp0rRFAeDtYuXL=6Wayq+oQ@mail.gmail.com>
-Subject: Re: [v6 PATCH 2/3] RISC-V: Update image header
-To: Xiaotian Wu <wuxiaotian@loongson.cn>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>, 
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Ard Biesheuvel <ardb@kernel.org>, 
- Fu Wei <tekkamanninja@gmail.com>, Leif Lindholm <quic_llindhol@quicinc.com>, 
- Nikita Ermakov <arei@altlinux.org>,
- Julian Andres Klode <julian.klode@canonical.com>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Date: Tue, 6 Dec 2022 01:52:04 -0800
+Message-ID: <CAOnJCUJ-oPeuRPHFZOkMMYAt=wnnspNnHaQMpa1Fa1odiazbBA@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] efi: Put Linux specific magic number in the DOS
+ header
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, linux-efi@vger.kernel.org,
+ grub-devel@gnu.org, 
+ Huacai Chen <chenhuacai@kernel.org>, Atish Patra <atishp@rivosinc.com>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Leif Lindholm <quic_llindhol@quicinc.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1036;
- envelope-from=atishp@atishpatra.org; helo=mail-pj1-x1036.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
+ envelope-from=atishp@atishpatra.org; helo=mail-pj1-x1031.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -84,198 +76,159 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Dec 2022 09:24:46 -0000
+X-List-Received-Date: Tue, 06 Dec 2022 09:52:28 -0000
 
-On Wed, Nov 23, 2022 at 1:11 AM Xiaotian Wu <wuxiaotian@loongson.cn> wrote:
+On Thu, Dec 1, 2022 at 6:30 AM Daniel Kiper <daniel.kiper@oracle.com> wrote:
 >
-> Is there a new patch?
+> On Tue, Nov 29, 2022 at 06:56:16PM +0100, Ard Biesheuvel wrote:
+> > GRUB currently relies on the magic number in the image header of ARM and
+> > arm64 EFI kernel images to decide whether or not the image in question
+> > is a bootable kernel.
+> >
+> > However, the purpose of the magic number is to identify the image as one
+> > that implements the bare metal boot protocol, and so GRUB, which only
+> > does EFI boot, can only boot images that could potentially be booted in
+> > a non-EFI manner as well.
+> >
+> > This is problematic for the new zboot decompressor image format, as it
+> > can only boot in EFI mode, and must therefore not use the bare metal
+> > boot magic number in its header.
+> >
+> > For this reason, the strict magic number was dropped from GRUB, to
+> > permit essentially any kind of EFI executable to be booted via the
+> > 'linux' command, blurring the line between the linux loader and the
+> > chainloader.
+> >
+> > So let's use the same field in the DOS header that RISC-V and arm64
+> > already use for their 'bare metal' magic numbers to store a 'generic
+> > Linux kernel' magic number, which can be used to identify bootable
+> > kernel images in PE format which don't necessarily implement a bare
+> > metal boot protocol in the same binary. Note that, in the context of
+> > EFI, the MSDOS header is only described in terms of the fields that it
 >
-
-Not sure if you are asking about this series or Ard's series [1].
-I got busy with other day jobs and did not get time to revise this
-series as that requires a bit of work
-to make sure that it doesn't break ARM64 (by removing the arch
-specific header files).
-I am planning to look into this during the holidays. If anybody else
-has some free cycles to revise
-the series, please let me know. Apologies for the delay.
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2022-11/msg00153.html
-
-> =E5=9C=A8 2022-11-08=E6=98=9F=E6=9C=9F=E4=BA=8C=E7=9A=84 23:59 -0800=EF=
-=BC=8CAtish Kumar Patra=E5=86=99=E9=81=93=EF=BC=9A
-> >
-> >
-> > On Tue, Nov 8, 2022 at 7:56 AM Daniel Kiper <dkiper@net-space.pl>
-> > wrote:
-> > > On Fri, Nov 04, 2022 at 04:26:06PM -0700, Atish Patra wrote:
-> > > > Update the RISC-V Linux kernel image headers as per the current
-> > > > header.
-> > > >
-> > > > Reference:
-> > > > <Linux kernel source>/Documentation/riscv/boot-image-header.rst
-> > > >
-> > > > 474efecb65dc: ("riscv: modify the Image header to improve
-> > > > compatibility with the ARM64 header")
-> > >
-> > > The latest commit which updates Documentation/riscv/boot-image-
-> > > header.rst is
-> > > 1d5c17e47028 (RISC-V: Typo fixes in image header and
-> > > documentation).
-> > >
-> > >
-> >
-> >
-> > Yes. I was pointing out the commit the image header was actually
-> > modified.
-> > I will modify the commit text to reflect the latest commit for the
-> > documentation as you suggested.
-> >
-> > > > Acked-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-> > > > Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> > >
-> > > The order of these lines should be reversed...
-> > >
-> > >
-> >
-> >
-> > Sure. Will do.
-> >
-> > > > ---
-> > > >   include/grub/riscv32/linux.h | 19 ++++++++++---------
-> > > >   include/grub/riscv64/linux.h | 19 +++++++++++--------
-> > > >   2 files changed, 21 insertions(+), 17 deletions(-)
-> > > >
-> > > > diff --git a/include/grub/riscv32/linux.h
-> > > > b/include/grub/riscv32/linux.h
-> > > > index 512b777c8a41..a884d4f4760c 100644
-> > > > --- a/include/grub/riscv32/linux.h
-> > > > +++ b/include/grub/riscv32/linux.h
-> > > > @@ -19,21 +19,22 @@
-> > > >   #ifndef GRUB_RISCV32_LINUX_HEADER
-> > > >   #define GRUB_RISCV32_LINUX_HEADER 1
-> > > >
-> > > > -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-> > > > -
-> > > > -/* From linux/Documentation/riscv/booting.txt */
-> > > > +/* From linux/Documentation/riscv/boot-image-header.rst */
-> > > >   struct linux_riscv_kernel_header
-> > > >   {
-> > > >     grub_uint32_t code0;               /* Executable code */
-> > > >     grub_uint32_t code1;               /* Executable code */
-> > > > -  grub_uint64_t text_offset; /* Image load offset */
-> > > > -  grub_uint64_t res0;                /* reserved */
-> > > > -  grub_uint64_t res1;                /* reserved */
-> > > > +  grub_uint64_t text_offset; /* Image load offset, little endian
-> > > > */
-> > > > +  grub_uint64_t image_size;  /* Effective Image size, little
-> > > > endian */
-> > > > +  grub_uint64_t flags;               /* kernel flags, little
-> > > > endian */
-> > > > +  grub_uint32_t version;     /* Version of this header */
-> > > > +  grub_uint32_t res1;                /* reserved */
-> > > >     grub_uint64_t res2;                /* reserved */
-> > > > -  grub_uint64_t res3;                /* reserved */
-> > > > -  grub_uint64_t res4;                /* reserved */
-> > > > -  grub_uint32_t magic;               /* Magic number, little
-> > > > endian, "RSCV" */
-> > > > +  grub_uint64_t magic;               /* magic (RISC-V specifc,
-> > > > deprecated)*/
-> > > > +  grub_uint32_t magic2;              /* Magic number 2 (to match
-> > > > the ARM64 'magic' field pos) */
-> > > >     grub_uint32_t hdr_offset;  /* Offset of PE/COFF header */
-> > >
-> > > I can agree that hdr_offset makes more sense but
-> > > Documentation/riscv/boot-image-header.rst names this member as
-> > > res3.
-> > > So, I would rename hdr_offset to res3 too. Or fix
-> > > Documentation/riscv/boot-image-header.rst in the kernel. Or, least
-> > > preferred, explain in the commit message why you do not rename this
-> > > member and add to the comment that this member is named res3 in the
-> > > documentation.
-> > >
-> > > > +
-> > > > +  struct grub_pe_image_header pe_image_header;
-> > >
-> > > This struct should not be part of linux_riscv_kernel_header struct.
-> > > Please take a look at the commit 6d7bb89ef (efi: Move MS-DOS stub
-> > > out of
-> > > generic PE header definition). And right now I can see this comes
-> > > from
-> > > ARM headers. I am not sure why we did not spotted and fixed this
-> > > issue
-> > > when we worked on LoadFile2 series. Atish, could you fix this too?
-> > > Of
-> > > course in separate patch before this one. And if you could align
-> > > ARM
-> > > headers structs with current Linux documentation that would be
-> > > perfect...
-> > >
-> >
-> >
-> > > Same comments apply below...
-> > >
-> > > >   };
-> > > >
-> > > >   #define linux_arch_kernel_header linux_riscv_kernel_header
-> > > > diff --git a/include/grub/riscv64/linux.h
-> > > > b/include/grub/riscv64/linux.h
-> > > > index 3630c30fbf1a..a69046de34ef 100644
-> > > > --- a/include/grub/riscv64/linux.h
-> > > > +++ b/include/grub/riscv64/linux.h
-> > > > @@ -19,23 +19,26 @@
-> > > >   #ifndef GRUB_RISCV64_LINUX_HEADER
-> > > >   #define GRUB_RISCV64_LINUX_HEADER 1
-> > > >
-> > > > -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-> > > > +#include <grub/efi/pe32.h>
-> > > >
-> > > >   #define GRUB_EFI_PE_MAGIC    0x5A4D
-> > > >
-> > > > -/* From linux/Documentation/riscv/booting.txt */
-> > > > +/* From linux/Documentation/riscv/boot-image-header.rst */
-> > > >   struct linux_riscv_kernel_header
-> > > >   {
-> > > >     grub_uint32_t code0;               /* Executable code */
-> > > >     grub_uint32_t code1;               /* Executable code */
-> > > > -  grub_uint64_t text_offset; /* Image load offset */
-> > > > -  grub_uint64_t res0;                /* reserved */
-> > > > -  grub_uint64_t res1;                /* reserved */
-> > > > +  grub_uint64_t text_offset; /* Image load offset, little endian
-> > > > */
-> > > > +  grub_uint64_t image_size;  /* Effective Image size, little
-> > > > endian */
-> > > > +  grub_uint64_t flags;               /* kernel flags, little
-> > > > endian */
-> > > > +  grub_uint32_t version;     /* Version of this header */
-> > > > +  grub_uint32_t res1;                /* reserved */
-> > > >     grub_uint64_t res2;                /* reserved */
-> > > > -  grub_uint64_t res3;                /* reserved */
-> > > > -  grub_uint64_t res4;                /* reserved */
-> > > > -  grub_uint32_t magic;               /* Magic number, little
-> > > > endian, "RSCV" */
-> > > > +  grub_uint64_t magic;               /* magic (RISC-V specifc,
-> > > > deprecated)*/
-> > > > +  grub_uint32_t magic2;              /* Magic number 2 (to match
-> > > > the ARM64 'magic' field pos) */
-> > > >     grub_uint32_t hdr_offset;  /* Offset of PE/COFF header */
-> > > > +
-> > > > +  struct grub_pe_image_header pe_image_header;
-> > > >   };
-> > >
-> > > Daniel
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> s/MSDOS/MS-DOS/ to be consistent with other places in the patch...
 >
-> --
-> Best Regards
-> Xiaotian Wu
+> > shares with the hybrid PE/COFF image format, (i.e., the magic number at
+> > offset #0 and the PE header offset at byte offset #0x3c). Since we aim
+>
+> s/the magic number at offset #0/MS-DOS EXE magic number at offset #0/?
+>
+> "the magic number at offset #0" itself is confusing in the context of
+> number of "magic number" phrases in the patch... :-)
+>
+> > for compatibility with EFI only, and not with MS-DOS or MS-Windows, we
+> > can use the remaining space in the MS-DOS header however we want.
+> >
+> > Let's set the generic magic number for x86 images as well: existing
+> > bootloaders already have their own methods to identify x86 Linux images
+> > that can be booted in a non-EFI manner, and having the magic number in
+> > place there will ease any future transitions in loader implementations
+> > to merge the x86 and non-x86 EFI boot paths.
+> >
+> > Note that 32-bit ARM already uses the same location in the header for a
+> > different purpose, but the ARM support is already widely implemented and
+> > the EFI zboot decompressor is not available on ARM anyway, so we just
+> > disregard it here.
+> >
+> > Cc: Huacai Chen <chenhuacai@kernel.org>
+> > Cc: Atish Patra <atishp@rivosinc.com>
+> > Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+> > Cc: Daniel Kiper <daniel.kiper@oracle.com>
+> > Cc: Leif Lindholm <quic_llindhol@quicinc.com>
+> > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+> > ---
+> >  arch/loongarch/kernel/head.S                | 3 ++-
+> >  arch/x86/boot/header.S                      | 3 ++-
+> >  drivers/firmware/efi/libstub/zboot-header.S | 3 ++-
+> >  include/linux/pe.h                          | 7 +++++++
+> >  4 files changed, 13 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/arch/loongarch/kernel/head.S b/arch/loongarch/kernel/head.S
+> > index 84970e2666588963..caa74439700eee93 100644
+> > --- a/arch/loongarch/kernel/head.S
+> > +++ b/arch/loongarch/kernel/head.S
+> > @@ -25,7 +25,8 @@ _head:
+> >       .dword  kernel_entry            /* Kernel entry point */
+> >       .dword  _end - _text            /* Kernel image effective size */
+> >       .quad   0                       /* Kernel image load offset from start of RAM */
+> > -     .org    0x3c                    /* 0x20 ~ 0x3b reserved */
+> > +     .org    0x38                    /* 0x20 ~ 0x38 reserved */
+> > +     .long   LINUX_PE_MAGIC
+> >       .long   pe_header - _head       /* Offset to the PE header */
+> >
+> >  pe_header:
+> > diff --git a/arch/x86/boot/header.S b/arch/x86/boot/header.S
+> > index f912d777013052ea..be8f78a7ee325475 100644
+> > --- a/arch/x86/boot/header.S
+> > +++ b/arch/x86/boot/header.S
+> > @@ -80,10 +80,11 @@ bs_die:
+> >       ljmp    $0xf000,$0xfff0
+> >
+> >  #ifdef CONFIG_EFI_STUB
+> > -     .org    0x3c
+> > +     .org    0x38
+> >       #
+> >       # Offset to the PE header.
+> >       #
+> > +     .long   LINUX_PE_MAGIC
+> >       .long   pe_header
+> >  #endif /* CONFIG_EFI_STUB */
+> >
+> > diff --git a/drivers/firmware/efi/libstub/zboot-header.S b/drivers/firmware/efi/libstub/zboot-header.S
+> > index bc2d7750d7f14174..ec4525d40e0cf6d6 100644
+> > --- a/drivers/firmware/efi/libstub/zboot-header.S
+> > +++ b/drivers/firmware/efi/libstub/zboot-header.S
+> > @@ -20,7 +20,8 @@ __efistub_efi_zboot_header:
+> >       .long           __efistub__gzdata_size - 12             // payload size
+> >       .long           0, 0                                    // reserved
+> >       .asciz          COMP_TYPE                               // compression type
+> > -     .org            .Ldoshdr + 0x3c
+> > +     .org            .Ldoshdr + 0x38
+> > +     .long           LINUX_PE_MAGIC
+> >       .long           .Lpehdr - .Ldoshdr                      // PE header offset
+> >
+> >  .Lpehdr:
+> > diff --git a/include/linux/pe.h b/include/linux/pe.h
+> > index 056a1762de904fc1..1db4c944efd78f51 100644
+> > --- a/include/linux/pe.h
+> > +++ b/include/linux/pe.h
+> > @@ -31,6 +31,13 @@
+> >  #define LINUX_EFISTUB_MAJOR_VERSION          0x1
+> >  #define LINUX_EFISTUB_MINOR_VERSION          0x1
+> >
+> > +/*
+> > + * LINUX_PE_MAGIC appears at offset 0x38 into the MSDOS header of EFI bootable
+>
+> s/MSDOS/MS-DOS/
+>
+> > + * Linux kernel images that target the architecture as specified by the PE/COFF
+> > + * header machine type field.
+> > + */
+> > +#define LINUX_PE_MAGIC       0x818223cd
+> > +
+> >  #define MZ_MAGIC     0x5a4d  /* "MZ" */
+> >
+> >  #define PE_MAGIC             0x00004550      /* "PE\0\0" */
+>
+> If you take into account these minor things mentioned above you can add
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> to your both patches.
+>
+> Atish, could you respin your GRUB "Unify ARM64 & RISC-V Linux Loader"
+> patch set when both Ard's patches are in at least "efi" Linux kernel
+> branch? Hmmm... I am not sure it will go through "efi" branch. Ard?
 >
 
+Sure. We need to remove the arch specific header files in the next
+version as well.
+I am planning to revise the series before/during the holidays. Hope
+that's fine w.r.t Grub release.
+Otherwise, please let me know.
 
---=20
+> Daniel
+
+
+
+-- 
 Regards,
 Atish
 
