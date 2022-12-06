@@ -1,18 +1,18 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p2YL9-0005A0-Qz
-	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:31 -0500
+	id 1p2YLA-0005AJ-5g
+	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1p2YL7-00059D-PF
- for grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:29 -0500
-Received: from szxga08-in.huawei.com ([45.249.212.255])
+ id 1p2YL8-00059L-G3
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:30 -0500
+Received: from szxga02-in.huawei.com ([45.249.212.188])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fengtao40@huawei.com>)
- id 1p2YL5-0008MW-NP
- for grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:29 -0500
-Received: from kwepemm600019.china.huawei.com (unknown [172.30.72.57])
- by szxga08-in.huawei.com (SkyGuard) with ESMTP id 4NRMGV0PH4z15N4W;
+ id 1p2YL4-0008N5-LG
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 08:50:30 -0500
+Received: from kwepemm600019.china.huawei.com (unknown [172.30.72.55])
+ by szxga02-in.huawei.com (SkyGuard) with ESMTP id 4NRMGV3k5LzFqk9;
  Tue,  6 Dec 2022 21:49:22 +0800 (CST)
 Received: from huawei.com (10.44.134.232) by kwepemm600019.china.huawei.com
  (7.193.23.64) with Microsoft SMTP Server (version=TLS1_2,
@@ -22,10 +22,12 @@ From: t.feng <fengtao40@huawei.com>
 To: <grub-devel@gnu.org>
 CC: <fengtao40@huawei.com>, <daniel.kiper@oracle.com>, <yanan@huawei.com>,
  <zhaowei23@huawei.com>
-Subject: [PATCH V3 0/4] bash-completion:fix shellcheck error and warning
-Date: Tue, 6 Dec 2022 21:49:27 +0800
-Message-ID: <20221206134931.818205-1-fengtao40@huawei.com>
+Subject: [PATCH V3 1/4] bash-completion:fix shellcheck error
+Date: Tue, 6 Dec 2022 21:49:28 +0800
+Message-ID: <20221206134931.818205-2-fengtao40@huawei.com>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <20221206134931.818205-1-fengtao40@huawei.com>
+References: <20221206134931.818205-1-fengtao40@huawei.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
@@ -33,8 +35,8 @@ X-Originating-IP: [10.44.134.232]
 X-ClientProxiedBy: dggems703-chm.china.huawei.com (10.3.19.180) To
  kwepemm600019.china.huawei.com (7.193.23.64)
 X-CFilter-Loop: Reflected
-Received-SPF: pass client-ip=45.249.212.255; envelope-from=fengtao40@huawei.com;
- helo=szxga08-in.huawei.com
+Received-SPF: pass client-ip=45.249.212.188; envelope-from=fengtao40@huawei.com;
+ helo=szxga02-in.huawei.com
 X-Spam_score_int: -41
 X-Spam_score: -4.2
 X-Spam_bar: ----
@@ -54,33 +56,32 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 06 Dec 2022 13:50:30 -0000
 
-Hi,
-The patch set fix some warning and error in grub-completion.bash.in.
-And shellcheck also provides 'info' and 'style' level check, i think
-grub do not need to modify.
+SC2070 (error): -n doesn't work with unquoted arguments.
+Quote or use [[ ]].
+In grub-completion.bash.in line 130:
+             [ -n $tmp ] && {
+                  ^--^ SC2070 (error)
 
-shellcheck -s bash -S warning grub-completion.bash.in
+More: https://github.com/koalaman/shellcheck/wiki/SC2070
 
-shellcheck:https://github.com/koalaman/shellcheck
+Signed-off-by: "t.feng" <fengtao40@huawei.com>
+---
+ util/bash-completion.d/grub-completion.bash.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-V3:
-  change functions variables as local
-
-V2:
-  split warnings patches
-  fix error '"'
-
-************************
-
-t.feng (4):
-  bash-completion:fix shellcheck error
-  bash-completion:fix shellcheck SC2207-Warning
-  bash-completion:fix shellcheck SC2155-Warning
-  bash-completion:disable shellcheck SC2120-Warning
-
- .../bash-completion.d/grub-completion.bash.in | 47 ++++++++++++-------
- 1 file changed, 29 insertions(+), 18 deletions(-)
-
+diff --git a/util/bash-completion.d/grub-completion.bash.in b/util/bash-completion.d/grub-completion.bash.in
+index 44bf135b9..93d143480 100644
+--- a/util/bash-completion.d/grub-completion.bash.in
++++ b/util/bash-completion.d/grub-completion.bash.in
+@@ -127,7 +127,7 @@ __grub_list_modules () {
+     local IFS=$'\n'
+     COMPREPLY=( $( compgen -f -X '!*/*.mod' -- "${grub_dir}/$cur" | {
+          while read -r tmp; do
+-             [ -n $tmp ] && {
++             [ -n "$tmp" ] && {
+                  tmp=${tmp##*/}
+                  printf '%s\n' ${tmp%.mod}
+              }
 -- 
 2.27.0
 
