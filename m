@@ -1,43 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p2a5V-0006A2-MW
-	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 10:42:29 -0500
+	id 1p2aCR-00011w-Ov
+	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 10:49:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p2a5T-00068G-S5
- for grub-devel@gnu.org; Tue, 06 Dec 2022 10:42:27 -0500
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p2a5S-0003k6-4F
- for grub-devel@gnu.org; Tue, 06 Dec 2022 10:42:27 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54612 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S170179AbiLFPkT (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 6 Dec 2022 16:40:19 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 6 Dec 2022 16:40:17 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Maxim Fomin <maxim@fomin.one>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- "development@efficientek.com" <development@efficientek.com>
-Subject: Re: [PATCH] Fix integer overflow at left shift expression
-Message-ID: <20221206154017.6uoamcrp3vpfym5s@tomti.i.net-space.pl>
-References: <OZwDXq_di-WnejPzEu4N0fr216ZgKRGLAJo53Gwa3EXydgHptvSvTrAVQPYD1aysS4G1L8xrOVmTw-eX9UduMKTDFAeIR0Fhz0lbEnKyAJs=@fomin.one>
- <6IokjK803nUTTlxeTMjHkjgx3ghGXqAtyPswslsr9bEw5pBm6zJu1QsQEo_kcWc5uUy6s3mZ5Lt4E-r1i-ZFCopA78l2zXKKW8UNZnpgj3I=@fomin.one>
+ (Exim 4.90_1) (envelope-from <scholz@novelsense.com>)
+ id 1p2aCQ-0000zg-9o
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 10:49:38 -0500
+Received: from mo4-p02-ob.smtp.rzone.de ([85.215.255.84])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scholz@novelsense.com>)
+ id 1p2aCO-0004kW-76
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 10:49:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1670341760;
+ s=strato-dkim-0002; d=novelsense.com;
+ h=References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Cc:Date:
+ From:Subject:Sender;
+ bh=Uz683Ik1MjNubFZmJpxJ1vNH8clk61ingBMKIV1DR5U=;
+ b=csdLfLW1VTBXgBuX1HojKVvMgt9/maJ0LgRlh15HgZoW4S9Agj58WwcgMGcI6D+z+o
+ QfCMHrX27OAoSKP+fK7b576xH2Jw2bfaFWKNDxVycBGeiIPZmYPnoCbZK028iEP8RPlu
+ b7yezWQCTRtm0jVkiaCupEIJqaUy5lAg71RQ6kILukBsk/kn1ThdEkcbw0PHdktjYOil
+ 0pSGcw8xC3bFzV+qXzNjTRWzcNPAo0buPNfybLn50AldKYaGiCDjYYJjuT+issfh+vzt
+ KBJp3DQbLFOOguLY33GnQ0QR+d7Ey1WviiVaWudbTUzuoZHGdUfdZZd8VAeF9iI/UnXe
+ fORQ==
+Authentication-Results: strato.com;
+    dkim=none
+X-RZG-AUTH: ":P28MekyyW/FuRqQOhYGtJMr0YcvcIev3suY5UMBvEvA20G1vQGGVl+SI6/tR6fd+q5jVep+pUOEFHw=="
+X-RZG-CLASS-ID: mo02
+Received: from localhost.localdomain by smtp.strato.de (RZmta 48.2.1 DYNA|AUTH)
+ with ESMTPSA id m281d2yB6FnKuNN
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Tue, 6 Dec 2022 16:49:20 +0100 (CET)
+From: Markus Scholz <scholz@novelsense.com>
+To: grub-devel@gnu.org
+Cc: zhangboyang.id@gmail.com, phcoder@gmail.com, pmenzel@molgen.mpg.de,
+ dkiper@net-space.pl, Markus Scholz <scholz@novelsense.com>
+Subject: [PATCH 1/1] feat: add --set argument to videoinfo to write current
+ resolution to grub env var
+Date: Tue,  6 Dec 2022 15:48:48 +0000
+Message-Id: <20221206154848.13604-2-scholz@novelsense.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20221206154848.13604-1-scholz@novelsense.com>
+References: <00a001d9097d$7dd0d3e0$79727ba0$@novelsense.com>
+ <20221206154848.13604-1-scholz@novelsense.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6IokjK803nUTTlxeTMjHkjgx3ghGXqAtyPswslsr9bEw5pBm6zJu1QsQEo_kcWc5uUy6s3mZ5Lt4E-r1i-ZFCopA78l2zXKKW8UNZnpgj3I=@fomin.one>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: none client-ip=85.215.255.84; envelope-from=scholz@novelsense.com;
+ helo=mo4-p02-ob.smtp.rzone.de
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -50,74 +66,175 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Dec 2022 15:42:28 -0000
+X-List-Received-Date: Tue, 06 Dec 2022 15:49:38 -0000
 
-On Sun, Dec 04, 2022 at 01:43:47PM +0000, Maxim Fomin wrote:
-> ------- Original Message -------
-> On Sunday, December 4th, 2022 at 1:06 PM, Maxim Fomin <maxim@fomin.one> wrote:
-> > From db82faafba5e7eccd9fd6c0b7314f7322c1aecbd Mon Sep 17 00:00:00 2001
-> > From: Maxim Fomin maxim@fomin.one
-> > Date: Sun, 4 Dec 2022 12:05:34 +0000
-> > Subject: [PATCH] Fix integer overflow at left shift expression.
-> >
-> > In case of large partitions (>1TiB) left shift
-> >
-> > with signed int GRUB_DISK_SECTOR_BITS macro may
-> > cause integer overflow which results in wrong
-> > partition size.
-> > ---
-> > grub-core/kern/fs.c | 4 ++--
-> > 1 file changed, 2 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/grub-core/kern/fs.c b/grub-core/kern/fs.c
-> > index b9508296d..c196f2bf1 100644
-> > --- a/grub-core/kern/fs.c
-> > +++ b/grub-core/kern/fs.c
-> > @@ -130,7 +130,7 @@ grub_fs_probe (grub_device_t device)
-> > struct grub_fs_block
-> > {
-> > grub_disk_addr_t offset;
-> > - unsigned long length;
-> > + grub_disk_addr_t length;
-> > };
-> >
-> > static grub_err_t
-> > @@ -195,7 +195,7 @@ grub_fs_blocklist_open (grub_file_t file, const char *name)
-> > goto fail;
-> > }
-> >
-> > - file->size += (blocks[i].length << GRUB_DISK_SECTOR_BITS);
-> >
-> > + file->size += (blocks[i].length << (grub_disk_addr_t) GRUB_DISK_SECTOR_BITS);
-> >
-> > p++;
-> > }
-> >
-> > --
-> > 2.38.1
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->
-> Some comments. This issue was found during work on plainmount
-> patch. Previously I tested patch on i386-pc platform only
-> partially because 'loopback name (disk,part)offset+' command
-> was giving wrong partition sizes. These partition sizes looked
-> like there is UINT truncation happening when I boot from my 2
-> TB drive. I considered this as a BIOS bug because there are
-> other bugs with this laptop (not related to GRUB).
->
-> Recently I discovered that exactly the same bug occurs booting
-> postUEFI laptop in i386-pc mode on the same 2TB drive. Loopback
-> module sets size from 'dev->file->size' (loopback.c:166) which
-> is set in file.c:111 by calling '(file->fs->fs_open) (file, file_name)'
-> which is blocklist callback (fs.c:137). The root of the bug
-> is that the expression 'blocks[i].length << GRUB_DISK_SECTOR_BITS'
-> yields low value in i386-pc mode and correct value in x86_64-efi mode.
+---
+ grub-core/commands/videoinfo.c | 92 +++++++++++++++++++++++-----------
+ 1 file changed, 63 insertions(+), 29 deletions(-)
 
-Patch LGTM. Two paragraphs above should go to the commit message. And
-please add your SOB. And repost... :-)
+diff --git a/grub-core/commands/videoinfo.c b/grub-core/commands/videoinfo.c
+index 5eb969748..75e3b4e9f 100644
+--- a/grub-core/commands/videoinfo.c
++++ b/grub-core/commands/videoinfo.c
+@@ -30,6 +30,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ struct hook_ctx
+ {
+   unsigned height, width, depth;
++  unsigned char set_variable; 
+   struct grub_video_mode_info *current_mode;
+ };
+ 
+@@ -38,6 +39,9 @@ hook (const struct grub_video_mode_info *info, void *hook_arg)
+ {
+   struct hook_ctx *ctx = hook_arg;
+ 
++  if (ctx->set_variable) /* if variable should be set don't print all modes */
++    return 0;
++
+   if (ctx->height && ctx->width && (info->width != ctx->width || info->height != ctx->height))
+     return 0;
+ 
+@@ -132,31 +136,40 @@ grub_cmd_videoinfo (grub_command_t cmd __attribute__ ((unused)),
+   grub_video_adapter_t adapter;
+   grub_video_driver_id_t id;
+   struct hook_ctx ctx;
+-
+-  ctx.height = ctx.width = ctx.depth = 0;
++  
++  ctx.height = ctx.width = ctx.depth = ctx.set_variable = 0;
++  
+   if (argc)
+     {
++      if (argc == 2 && grub_memcmp(args[0], "--set", sizeof ("--set") - 1) == 0 )
++  ctx.set_variable = 1;
++      else
++        {
+       const char *ptr;
+       ptr = args[0];
+       ctx.width = grub_strtoul (ptr, &ptr, 0);
+       if (grub_errno)
+-	return grub_errno;
++  return grub_errno;
+       if (*ptr != 'x')
+-	return grub_error (GRUB_ERR_BAD_ARGUMENT,
+-			   N_("invalid video mode specification `%s'"),
+-			   args[0]);
++  return grub_error (GRUB_ERR_BAD_ARGUMENT,
++        N_("invalid video mode specification `%s'"),
++        args[0]);
+       ptr++;
+       ctx.height = grub_strtoul (ptr, &ptr, 0);
+       if (grub_errno)
+-	return grub_errno;
++  return grub_errno;
+       if (*ptr == 'x')
+-	{
+-	  ptr++;
+-	  ctx.depth = grub_strtoul (ptr, &ptr, 0);
+-	  if (grub_errno)
+-	    return grub_errno;
+-	}
++  {
++    ptr++;
++    ctx.depth = grub_strtoul (ptr, &ptr, 0);
++    if (grub_errno)
++      return grub_errno;
++  }
++        }
++
+     }
++  
++
+ 
+ #ifdef GRUB_MACHINE_PCBIOS
+   if (grub_strcmp (cmd->name, "vbeinfo") == 0)
+@@ -164,20 +177,23 @@ grub_cmd_videoinfo (grub_command_t cmd __attribute__ ((unused)),
+ #endif
+ 
+   id = grub_video_get_driver_id ();
+-
+-  grub_puts_ (N_("List of supported video modes:"));
+-  grub_puts_ (N_("Legend: mask/position=red/green/blue/reserved"));
+-
++  if (!ctx.set_variable)
++    {
++grub_puts_ (N_("List of supported video modes:"));
++grub_puts_ (N_("Legend: mask/position=red/green/blue/reserved"));
++    }
++  
+   FOR_VIDEO_ADAPTERS (adapter)
+   {
+     struct grub_video_mode_info info;
+     struct grub_video_edid_info edid_info;
+-
+-    grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
++    if (!ctx.set_variable)
++  grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
+ 
+     if (!adapter->iterate)
+       {
+-	grub_puts_ (N_("  No info available"));
++        if (!ctx.set_variable)
++    grub_puts_ (N_("  No info available"));
+ 	continue;
+       }
+ 
+@@ -186,7 +202,18 @@ grub_cmd_videoinfo (grub_command_t cmd __attribute__ ((unused)),
+     if (adapter->id == id)
+       {
+ 	if (grub_video_get_info (&info) == GRUB_ERR_NONE)
+-	  ctx.current_mode = &info;
++    {
++      ctx.current_mode = &info;
++      if (ctx.set_variable)
++        {
++    /* set grub env var to current mode */
++    char screen_wxh[20];
++    unsigned int width = info.width;
++    unsigned int height = info.height;
++    grub_snprintf (screen_wxh, 20, "%ux%u", width, height);
++    grub_env_set (args[1], screen_wxh);
++        }
++    }
+ 	else
+ 	  /* Don't worry about errors.  */
+ 	  grub_errno = GRUB_ERR_NONE;
+@@ -236,19 +263,26 @@ GRUB_MOD_INIT(videoinfo)
+ 			       /* TRANSLATORS: "x" has to be entered in,
+ 				  like an identifier, so please don't
+ 				  use better Unicode codepoints.  */
+-			       N_("[WxH[xD]]"),
+-			       N_("List available video modes. If "
+-				     "resolution is given show only modes"
+-				     " matching it."));
++			       N_("[--set var | [WxH]xD]"),
++			       N_("Retrieve available video modes. "
++             "--set is given, assign the currently"
++             "active resolution to var. If --set "
++             "is not provided the available video "
++             "modes are listed. If resolution is "
++             "given, show only matching modes."));
++
+ #ifdef GRUB_MACHINE_PCBIOS
+   cmd_vbe = grub_register_command ("vbeinfo", grub_cmd_videoinfo,
+ 				   /* TRANSLATORS: "x" has to be entered in,
+ 				      like an identifier, so please don't
+ 				      use better Unicode codepoints.  */
+-				   N_("[WxH[xD]]"),
+-				   N_("List available video modes. If "
+-				      "resolution is given show only modes"
+-				      " matching it."));
++				   N_("[--set var | [WxH]xD]"),
++           N_("Retrieve available video modes. "
++           "--set is given, assign the currently"
++           "active resolution to var. If --set "
++           "is not provided the available video "
++           "modes are listed. If resolution is "
++           "given, show only matching modes."));
+ #endif
+ }
+ 
+-- 
+2.34.1
 
-Daniel
 
