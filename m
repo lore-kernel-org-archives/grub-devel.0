@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p2ZtB-0001Bb-RE
-	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 10:29:45 -0500
+	id 1p2Zzg-0003LE-HF
+	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 10:36:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p2Zt9-00019s-W6
- for grub-devel@gnu.org; Tue, 06 Dec 2022 10:29:44 -0500
+ id 1p2Zzd-0003JM-W9
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 10:36:26 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p2Zt7-0001HS-T9
- for grub-devel@gnu.org; Tue, 06 Dec 2022 10:29:43 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54600 "EHLO
+ id 1p2Zzc-0002k2-EG
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 10:36:25 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54610 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2165471AbiLFP3h (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 6 Dec 2022 16:29:37 +0100
+ id S170179AbiLFPgS (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 6 Dec 2022 16:36:18 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 6 Dec 2022 16:29:34 +0100
+Date: Tue, 6 Dec 2022 16:36:15 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: "t.feng via Grub-devel" <grub-devel@gnu.org>
-Cc: "t.feng" <fengtao40@huawei.com>, daniel.kiper@oracle.com,
- yanan@huawei.com, zhaowei23@huawei.com
-Subject: Re: [PATCH V3 0/4] bash-completion:fix shellcheck error and warning
-Message-ID: <20221206152934.v2nfevgzpgvtqnlf@tomti.i.net-space.pl>
-References: <20221206134931.818205-1-fengtao40@huawei.com>
+To: Jeremy Szu <jeremy.szu@canonical.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] grub-core/loader/i386: Fix initrd maximum address overflow
+Message-ID: <20221206153615.74wpg3xvpcjv6taf@tomti.i.net-space.pl>
+References: <20221204122509.19627-1-jeremy.szu@canonical.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20221206134931.818205-1-fengtao40@huawei.com>
+In-Reply-To: <20221204122509.19627-1-jeremy.szu@canonical.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,34 +48,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Dec 2022 15:29:44 -0000
+X-List-Received-Date: Tue, 06 Dec 2022 15:36:26 -0000
 
-On Tue, Dec 06, 2022 at 09:49:27PM +0800, t.feng via Grub-devel wrote:
-> Hi,
-> The patch set fix some warning and error in grub-completion.bash.in.
-> And shellcheck also provides 'info' and 'style' level check, i think
-> grub do not need to modify.
+On Sun, Dec 04, 2022 at 08:25:09PM +0800, Jeremy Szu wrote:
+> The current i386 initrd be limited under 1G memory and it works in most
+> compressed initrd. (also initrd_addr_max case reported by kernel)
 >
-> shellcheck -s bash -S warning grub-completion.bash.in
+> addr = (addr_max - aligned_size) & ~0xFFF;
 >
-> shellcheck:https://github.com/koalaman/shellcheck
+> Above line to calculate the reasonable address to store the initrd.
 >
-> V3:
->   change functions variables as local
+> However, if initrd size is greater than 1G (or initrd_addr_max), then it
+> will get overflow, especially in x86_64 arch.
 >
-> V2:
->   split warnings patches
->   fix error '"'
+> Therefore, add a check point to prevent it overflow as well as having a
+> debug log for complex story of initrd addresses.
 >
-> ************************
->
-> t.feng (4):
->   bash-completion:fix shellcheck error
->   bash-completion:fix shellcheck SC2207-Warning
->   bash-completion:fix shellcheck SC2155-Warning
->   bash-completion:disable shellcheck SC2120-Warning
+> Signed-off-by: Jeremy Szu <jeremy.szu@canonical.com>
 
-For all patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
