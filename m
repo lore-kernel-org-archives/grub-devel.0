@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p2Zla-0007ks-Rc
-	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 10:21:54 -0500
+	id 1p2ZtB-0001Bb-RE
+	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 10:29:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p2ZlY-0007kh-O2
- for grub-devel@gnu.org; Tue, 06 Dec 2022 10:21:52 -0500
+ id 1p2Zt9-00019s-W6
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 10:29:44 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p2ZlW-00009I-Ue
- for grub-devel@gnu.org; Tue, 06 Dec 2022 10:21:52 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54590 "EHLO
+ id 1p2Zt7-0001HS-T9
+ for grub-devel@gnu.org; Tue, 06 Dec 2022 10:29:43 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54600 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2164547AbiLFPVe (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 6 Dec 2022 16:21:34 +0100
+ id S2165471AbiLFP3h (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 6 Dec 2022 16:29:37 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 6 Dec 2022 16:21:31 +0100
+Date: Tue, 6 Dec 2022 16:29:34 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Steve McIntyre <steve@einval.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] kern/file: Fix error handling in grub_file_open()
-Message-ID: <20221206152131.2d75oucjb34r6yp5@tomti.i.net-space.pl>
-References: <20221206014511.1768868-1-steve@einval.com>
+To: "t.feng via Grub-devel" <grub-devel@gnu.org>
+Cc: "t.feng" <fengtao40@huawei.com>, daniel.kiper@oracle.com,
+ yanan@huawei.com, zhaowei23@huawei.com
+Subject: Re: [PATCH V3 0/4] bash-completion:fix shellcheck error and warning
+Message-ID: <20221206152934.v2nfevgzpgvtqnlf@tomti.i.net-space.pl>
+References: <20221206134931.818205-1-fengtao40@huawei.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20221206014511.1768868-1-steve@einval.com>
+In-Reply-To: <20221206134931.818205-1-fengtao40@huawei.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,22 +49,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Dec 2022 15:21:53 -0000
+X-List-Received-Date: Tue, 06 Dec 2022 15:29:44 -0000
 
-On Tue, Dec 06, 2022 at 01:45:11AM +0000, Steve McIntyre wrote:
-> grub_file_open() calls grub_file_get_device_name(), but doesn't check
-> the return. Instead, it checks if grub_errno is set.
+On Tue, Dec 06, 2022 at 09:49:27PM +0800, t.feng via Grub-devel wrote:
+> Hi,
+> The patch set fix some warning and error in grub-completion.bash.in.
+> And shellcheck also provides 'info' and 'style' level check, i think
+> grub do not need to modify.
 >
-> However, nothing initialises grub_errno here when grub_file_open()
-> starts. This means that trying to open one file that doesn't exist and
-> then trying to open another file that does will (incorrectly) also
-> fail to open that second file.
+> shellcheck -s bash -S warning grub-completion.bash.in
 >
-> Let's fix that.
+> shellcheck:https://github.com/koalaman/shellcheck
 >
-> Signed-off-by: Steve McIntyre <steve@einval.com>
+> V3:
+>   change functions variables as local
+>
+> V2:
+>   split warnings patches
+>   fix error '"'
+>
+> ************************
+>
+> t.feng (4):
+>   bash-completion:fix shellcheck error
+>   bash-completion:fix shellcheck SC2207-Warning
+>   bash-completion:fix shellcheck SC2155-Warning
+>   bash-completion:disable shellcheck SC2120-Warning
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+For all patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
 
 Daniel
 
