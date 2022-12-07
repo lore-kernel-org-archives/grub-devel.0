@@ -1,82 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p2lPW-0003IS-Ib
-	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2022 22:47:55 -0500
+	id 1p2pDX-0003J5-KQ
+	for mharc-grub-devel@gnu.org; Wed, 07 Dec 2022 02:51:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
- id 1p2lPS-0003Hu-ML
- for grub-devel@gnu.org; Tue, 06 Dec 2022 22:47:50 -0500
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@canonical.com>)
- id 1p2lPQ-0008JS-0K
- for grub-devel@gnu.org; Tue, 06 Dec 2022 22:47:50 -0500
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 6F95944347
- for <grub-devel@gnu.org>; Wed,  7 Dec 2022 03:47:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1670384853;
- bh=KDSAZO/DK+58P0RdlMM4P84CwJ1n7LZ1mBKh8Dcd1Cw=;
- h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
- To:Cc:Content-Type;
- b=a5Ghh5hT2K/8U/iVArIWscaA7IeduNLRdcvbzMz612z1V1ZJ6LMn4wVxbc4LnC6xX
- 6Je/kGW+LOCFKNOXlfsBTmtmcl2s894qiC4Y6NZBYxaA1OuVsEO9WMn3BZzJe6z/qx
- 1N8yM5Q7apCzby0lSPQ4moH4OY0SGfYvzu0ge3x7B4PfMjqLH51vL5n5nvXYPHZeub
- k4rIu4eQ5yZH74qP9mJyuRFyxxPK8UpaeQEqjlgyHhvR0vqDs5aq39DNOrY8UY8ZFT
- 6gVm6lumXhjKPhWsrbkjAO7uGBiyVw7fKDB4Ij1c6ZR2EnMoVSUaxH6a8NBxj0iP/Z
- UkcSVULSwi+aQ==
-Received: by mail-wm1-f72.google.com with SMTP id
- u9-20020a05600c00c900b003cfb12839d6so86887wmm.5
- for <grub-devel@gnu.org>; Tue, 06 Dec 2022 19:47:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=KDSAZO/DK+58P0RdlMM4P84CwJ1n7LZ1mBKh8Dcd1Cw=;
- b=F+6WAn+SrtHp9V0nlkyc2Bg8foF7cD4FV6g2Qhkg+AIhIIc+rcKyEG2EkFYPPvJC9l
- cqOn3dYJc3zBuY8J1EGXS4OlIu1RtgBh/jSFqemUCTNk3GaGqTyNkRVlHXiRiYhQVO1D
- SI4uknlwOGNi6XHupHUyURfyAqOYGlMjG7jvq6gJaTsQj7eAcXJieELNB2Cyu5XamQwR
- spl1e/zcKUqFmzyCOSYUm6alwKGvb6/RTwP3oFLQQYwn+bzuFS50fPd1f3MAQLuEDwQe
- TraD4asFd8ez+l21pLE8efWq9ZgDPXj10pRZqpvrNqwXc/k0Go90bcbkeKVZok1Enmj8
- sbXg==
-X-Gm-Message-State: ANoB5pl5srFYh4VLyaPfUwHIxHxn1piS0KyTtgTW83dPHY75v8PZXY2d
- 0ddsmNnrnprrnBqKcCuWthsggAtfETOHxo7Nf59eBQy/brBmsjsCdw6lUWpKupodv8bfPFaUuuA
- 7cGk8nUqVBqa0D4m+qwuGXt0GdkMsAhQOjYuxiQoZ3lN1
-X-Received: by 2002:a05:600c:2159:b0:3d0:7865:e2db with SMTP id
- v25-20020a05600c215900b003d07865e2dbmr20620131wml.70.1670384852904; 
- Tue, 06 Dec 2022 19:47:32 -0800 (PST)
-X-Google-Smtp-Source: AA0mqf6kqQEj9pm+6kUvHBVIO13Ld7YZGMV+6lLj1pXAL0g/3TIx2R1f/2qeyn/sZgPhYmMjp7zAqRLpRUx7mq8VEiQ=
-X-Received: by 2002:a05:600c:2159:b0:3d0:7865:e2db with SMTP id
- v25-20020a05600c215900b003d07865e2dbmr20620124wml.70.1670384852590; Tue, 06
- Dec 2022 19:47:32 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1p2pDS-0003IR-Sw
+ for grub-devel@gnu.org; Wed, 07 Dec 2022 02:51:45 -0500
+Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1p2pDP-0006Ah-Hi
+ for grub-devel@gnu.org; Wed, 07 Dec 2022 02:51:42 -0500
+Received: from loongson.cn (unknown [192.168.200.1])
+ by gateway (Coremail) with SMTP id _____8AxxvAARpBjUsQDAA--.8670S3;
+ Wed, 07 Dec 2022 15:51:28 +0800 (CST)
+Received: from [10.40.24.8] (unknown [192.168.200.1])
+ by localhost.localdomain (Coremail) with SMTP id
+ AQAAf8BxzVT+RZBjFB0nAA--.1070S2; 
+ Wed, 07 Dec 2022 15:51:26 +0800 (CST)
+Message-ID: <2c6ef81cda85345585cafbbbf9214e38fd7ca369.camel@loongson.cn>
+Subject: Re: [PATCH v2 2/2] efi: Put Linux specific magic number in the DOS
+ header
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+To: The development of GNU GRUB <grub-devel@gnu.org>, 
+ linux-efi@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>, Huacai Chen <chenhuacai@kernel.org>, 
+ Atish Patra <atishp@rivosinc.com>, Heinrich Schuchardt
+ <heinrich.schuchardt@canonical.com>, Daniel Kiper
+ <daniel.kiper@oracle.com>, Leif Lindholm <quic_llindhol@quicinc.com>
+Date: Wed, 07 Dec 2022 15:51:26 +0800
+In-Reply-To: <20221129175616.2089294-3-ardb@kernel.org>
+References: <20221129175616.2089294-1-ardb@kernel.org>
+ <20221129175616.2089294-3-ardb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+User-Agent: Evolution 3.46.1 
 MIME-Version: 1.0
-References: <20221205130605.250715-1-zhangboyang.id@gmail.com>
- <20221205130605.250715-5-zhangboyang.id@gmail.com>
- <jlgh6y8tsx6.fsf@redhat.com> <20221207031017.GA30466@mazu>
-In-Reply-To: <20221207031017.GA30466@mazu>
-From: Dimitri John Ledkov <dimitri.ledkov@canonical.com>
-Date: Wed, 7 Dec 2022 03:47:21 +0000
-Message-ID: <CADWks+Zfwf-1jMBAQuu3zGhcec+8LVvUYtPSpwQ9oWsUT1ohGw@mail.gmail.com>
-Subject: Re: [RFC PATCH 4/4] kern/efi/sb: Use shim to verify font files
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Robbie Harwood <rharwood@redhat.com>, Michael Chang <mchang@suse.com>, 
- Zhang Boyang <zhangboyang.id@gmail.com>, Steve McIntyre <steve@einval.com>
-Content-Type: multipart/alternative; boundary="000000000000c6fd7f05ef34c7c8"
-Received-SPF: pass client-ip=185.125.188.122;
- envelope-from=dimitri.ledkov@canonical.com;
- helo=smtp-relay-internal-0.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-CM-TRANSID: AQAAf8BxzVT+RZBjFB0nAA--.1070S2
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQANCGOPMOcU0wAAs4
+X-Coremail-Antispam: 1Uk129KBjvJXoWxuw1UZry7Kry7Gw1xCw1kuFg_yoWxZw18pF
+ 18Jr4UJryDJr1rJr18Jr1UWryUAr1UJ3WUJr1UJFyUJr1UXr1jqr1UXr1jgr1UJr48Jr1U
+ tr15Jr1UuF1UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
+ b2kFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4
+ AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF
+ 7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x
+ 0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE
+ 44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26rWlOx8S6xCaFVCjc4
+ AY6r1j6r4UM4x0Y48IcVAKI48JM4xvF2IEb7IF0Fy264kE64k0F24lFcxC0VAYjxAxZF0E
+ x2IqxwCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26rWl4I8I3I0E4IkC6x0Yz7
+ v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF
+ 1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIx
+ AIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
+ 42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UMVCEFcxC0V
+ AYjxAxZFUvcSsGvfC2KfnxnUUI43ZEXa7xRE_Oz3UUUUU==
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: 14
+X-Spam_score: 1.4
+X-Spam_bar: +
+X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_SBL_CSS=3.335,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -89,117 +72,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Dec 2022 03:47:50 -0000
+X-List-Received-Date: Wed, 07 Dec 2022 07:51:45 -0000
 
---000000000000c6fd7f05ef34c7c8
-Content-Type: text/plain; charset="UTF-8"
+5ZyoIDIwMjItMTEtMjnmmJ/mnJ/kuoznmoQgMTg6NTYgKzAxMDDvvIxBcmQgQmllc2hldXZlbOWG
+memBk++8mgo+IEdSVUIgY3VycmVudGx5IHJlbGllcyBvbiB0aGUgbWFnaWMgbnVtYmVyIGluIHRo
+ZSBpbWFnZSBoZWFkZXIgb2YgQVJNCj4gYW5kCj4gYXJtNjQgRUZJIGtlcm5lbCBpbWFnZXMgdG8g
+ZGVjaWRlIHdoZXRoZXIgb3Igbm90IHRoZSBpbWFnZSBpbgo+IHF1ZXN0aW9uCj4gaXMgYSBib290
+YWJsZSBrZXJuZWwuCj4gCj4gSG93ZXZlciwgdGhlIHB1cnBvc2Ugb2YgdGhlIG1hZ2ljIG51bWJl
+ciBpcyB0byBpZGVudGlmeSB0aGUgaW1hZ2UgYXMKPiBvbmUKPiB0aGF0IGltcGxlbWVudHMgdGhl
+IGJhcmUgbWV0YWwgYm9vdCBwcm90b2NvbCwgYW5kIHNvIEdSVUIsIHdoaWNoIG9ubHkKPiBkb2Vz
+IEVGSSBib290LCBjYW4gb25seSBib290IGltYWdlcyB0aGF0IGNvdWxkIHBvdGVudGlhbGx5IGJl
+IGJvb3RlZAo+IGluCj4gYSBub24tRUZJIG1hbm5lciBhcyB3ZWxsLgo+IAo+IFRoaXMgaXMgcHJv
+YmxlbWF0aWMgZm9yIHRoZSBuZXcgemJvb3QgZGVjb21wcmVzc29yIGltYWdlIGZvcm1hdCwgYXMK
+PiBpdAo+IGNhbiBvbmx5IGJvb3QgaW4gRUZJIG1vZGUsIGFuZCBtdXN0IHRoZXJlZm9yZSBub3Qg
+dXNlIHRoZSBiYXJlIG1ldGFsCj4gYm9vdCBtYWdpYyBudW1iZXIgaW4gaXRzIGhlYWRlci4KPiAK
+PiBGb3IgdGhpcyByZWFzb24sIHRoZSBzdHJpY3QgbWFnaWMgbnVtYmVyIHdhcyBkcm9wcGVkIGZy
+b20gR1JVQiwgdG8KPiBwZXJtaXQgZXNzZW50aWFsbHkgYW55IGtpbmQgb2YgRUZJIGV4ZWN1dGFi
+bGUgdG8gYmUgYm9vdGVkIHZpYSB0aGUKPiAnbGludXgnIGNvbW1hbmQsIGJsdXJyaW5nIHRoZSBs
+aW5lIGJldHdlZW4gdGhlIGxpbnV4IGxvYWRlciBhbmQgdGhlCj4gY2hhaW5sb2FkZXIuCj4gCj4g
+U28gbGV0J3MgdXNlIHRoZSBzYW1lIGZpZWxkIGluIHRoZSBET1MgaGVhZGVyIHRoYXQgUklTQy1W
+IGFuZCBhcm02NAo+IGFscmVhZHkgdXNlIGZvciB0aGVpciAnYmFyZSBtZXRhbCcgbWFnaWMgbnVt
+YmVycyB0byBzdG9yZSBhICdnZW5lcmljCj4gTGludXgga2VybmVsJyBtYWdpYyBudW1iZXIsIHdo
+aWNoIGNhbiBiZSB1c2VkIHRvIGlkZW50aWZ5IGJvb3RhYmxlCj4ga2VybmVsIGltYWdlcyBpbiBQ
+RSBmb3JtYXQgd2hpY2ggZG9uJ3QgbmVjZXNzYXJpbHkgaW1wbGVtZW50IGEgYmFyZQo+IG1ldGFs
+IGJvb3QgcHJvdG9jb2wgaW4gdGhlIHNhbWUgYmluYXJ5LiBOb3RlIHRoYXQsIGluIHRoZSBjb250
+ZXh0IG9mCj4gRUZJLCB0aGUgTVNET1MgaGVhZGVyIGlzIG9ubHkgZGVzY3JpYmVkIGluIHRlcm1z
+IG9mIHRoZSBmaWVsZHMgdGhhdAo+IGl0Cj4gc2hhcmVzIHdpdGggdGhlIGh5YnJpZCBQRS9DT0ZG
+IGltYWdlIGZvcm1hdCwgKGkuZS4sIHRoZSBtYWdpYyBudW1iZXIKPiBhdAo+IG9mZnNldCAjMCBh
+bmQgdGhlIFBFIGhlYWRlciBvZmZzZXQgYXQgYnl0ZSBvZmZzZXQgIzB4M2MpLiBTaW5jZSB3ZQo+
+IGFpbQo+IGZvciBjb21wYXRpYmlsaXR5IHdpdGggRUZJIG9ubHksIGFuZCBub3Qgd2l0aCBNUy1E
+T1Mgb3IgTVMtV2luZG93cywKPiB3ZQo+IGNhbiB1c2UgdGhlIHJlbWFpbmluZyBzcGFjZSBpbiB0
+aGUgTVMtRE9TIGhlYWRlciBob3dldmVyIHdlIHdhbnQuCj4gCj4gTGV0J3Mgc2V0IHRoZSBnZW5l
+cmljIG1hZ2ljIG51bWJlciBmb3IgeDg2IGltYWdlcyBhcyB3ZWxsOiBleGlzdGluZwo+IGJvb3Rs
+b2FkZXJzIGFscmVhZHkgaGF2ZSB0aGVpciBvd24gbWV0aG9kcyB0byBpZGVudGlmeSB4ODYgTGlu
+dXgKPiBpbWFnZXMKPiB0aGF0IGNhbiBiZSBib290ZWQgaW4gYSBub24tRUZJIG1hbm5lciwgYW5k
+IGhhdmluZyB0aGUgbWFnaWMgbnVtYmVyCj4gaW4KPiBwbGFjZSB0aGVyZSB3aWxsIGVhc2UgYW55
+IGZ1dHVyZSB0cmFuc2l0aW9ucyBpbiBsb2FkZXIKPiBpbXBsZW1lbnRhdGlvbnMKPiB0byBtZXJn
+ZSB0aGUgeDg2IGFuZCBub24teDg2IEVGSSBib290IHBhdGhzLgo+IAo+IE5vdGUgdGhhdCAzMi1i
+aXQgQVJNIGFscmVhZHkgdXNlcyB0aGUgc2FtZSBsb2NhdGlvbiBpbiB0aGUgaGVhZGVyIGZvcgo+
+IGEKPiBkaWZmZXJlbnQgcHVycG9zZSwgYnV0IHRoZSBBUk0gc3VwcG9ydCBpcyBhbHJlYWR5IHdp
+ZGVseSBpbXBsZW1lbnRlZAo+IGFuZAo+IHRoZSBFRkkgemJvb3QgZGVjb21wcmVzc29yIGlzIG5v
+dCBhdmFpbGFibGUgb24gQVJNIGFueXdheSwgc28gd2UganVzdAo+IGRpc3JlZ2FyZCBpdCBoZXJl
+Lgo+IAo+IENjOiBIdWFjYWkgQ2hlbiA8Y2hlbmh1YWNhaUBrZXJuZWwub3JnPgo+IENjOiBBdGlz
+aCBQYXRyYSA8YXRpc2hwQHJpdm9zaW5jLmNvbT4KPiBDYzogSGVpbnJpY2ggU2NodWNoYXJkdCA8
+aGVpbnJpY2guc2NodWNoYXJkdEBjYW5vbmljYWwuY29tPgo+IENjOiBEYW5pZWwgS2lwZXIgPGRh
+bmllbC5raXBlckBvcmFjbGUuY29tPgo+IENjOiBMZWlmIExpbmRob2xtIDxxdWljX2xsaW5kaG9s
+QHF1aWNpbmMuY29tPgo+IFNpZ25lZC1vZmYtYnk6IEFyZCBCaWVzaGV1dmVsIDxhcmRiQGtlcm5l
+bC5vcmc+Cj4gLS0tCj4gwqBhcmNoL2xvb25nYXJjaC9rZXJuZWwvaGVhZC5TwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgIHwgMyArKy0KPiDCoGFyY2gveDg2L2Jvb3QvaGVhZGVyLlPCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgfCAzICsrLQo+IMKgZHJpdmVy
+cy9maXJtd2FyZS9lZmkvbGlic3R1Yi96Ym9vdC1oZWFkZXIuUyB8IDMgKystCj4gwqBpbmNsdWRl
+L2xpbnV4L3BlLmjCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoCB8IDcgKysrKysrKwo+IMKgNCBmaWxlcyBjaGFuZ2VkLCAxMyBpbnNlcnRpb25zKCspLCAz
+IGRlbGV0aW9ucygtKQo+IAo+IGRpZmYgLS1naXQgYS9hcmNoL2xvb25nYXJjaC9rZXJuZWwvaGVh
+ZC5TCj4gYi9hcmNoL2xvb25nYXJjaC9rZXJuZWwvaGVhZC5TCj4gaW5kZXggODQ5NzBlMjY2NjU4
+ODk2My4uY2FhNzQ0Mzk3MDBlZWU5MyAxMDA2NDQKPiAtLS0gYS9hcmNoL2xvb25nYXJjaC9rZXJu
+ZWwvaGVhZC5TCj4gKysrIGIvYXJjaC9sb29uZ2FyY2gva2VybmVsL2hlYWQuUwo+IEBAIC0yNSw3
+ICsyNSw4IEBAIF9oZWFkOgo+IMKgwqDCoMKgwqDCoMKgwqAuZHdvcmTCoMKga2VybmVsX2VudHJ5
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgLyogS2VybmVsIGVudHJ5IHBvaW50ICovCj4gwqDCoMKg
+wqDCoMKgwqDCoC5kd29yZMKgwqBfZW5kIC0gX3RleHTCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAv
+KiBLZXJuZWwgaW1hZ2UgZWZmZWN0aXZlCj4gc2l6ZSAqLwo+IMKgwqDCoMKgwqDCoMKgwqAucXVh
+ZMKgwqDCoDDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgLyog
+S2VybmVsIGltYWdlIGxvYWQgb2Zmc2V0Cj4gZnJvbSBzdGFydCBvZiBSQU0gKi8KPiAtwqDCoMKg
+wqDCoMKgwqAub3JnwqDCoMKgwqAweDNjwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoC8qIDB4MjAgfiAweDNiIHJlc2VydmVkICovCj4gK8KgwqDCoMKgwqDCoMKgLm9yZ8Kg
+wqDCoMKgMHgzOMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAvKiAweDIw
+IH4gMHgzOCByZXNlcnZlZCAqLwo+ICvCoMKgwqDCoMKgwqDCoC5sb25nwqDCoMKgTElOVVhfUEVf
+TUFHSUMKPiDCoMKgwqDCoMKgwqDCoMKgLmxvbmfCoMKgwqBwZV9oZWFkZXIgLSBfaGVhZMKgwqDC
+oMKgwqDCoMKgLyogT2Zmc2V0IHRvIHRoZSBQRSBoZWFkZXIgKi8KPiDCoAo+IMKgcGVfaGVhZGVy
+Ogo+IGRpZmYgLS1naXQgYS9hcmNoL3g4Ni9ib290L2hlYWRlci5TIGIvYXJjaC94ODYvYm9vdC9o
+ZWFkZXIuUwo+IGluZGV4IGY5MTJkNzc3MDEzMDUyZWEuLmJlOGY3OGE3ZWUzMjU0NzUgMTAwNjQ0
+Cj4gLS0tIGEvYXJjaC94ODYvYm9vdC9oZWFkZXIuUwo+ICsrKyBiL2FyY2gveDg2L2Jvb3QvaGVh
+ZGVyLlMKPiBAQCAtODAsMTAgKzgwLDExIEBAIGJzX2RpZToKPiDCoMKgwqDCoMKgwqDCoMKgbGpt
+cMKgwqDCoMKgJDB4ZjAwMCwkMHhmZmYwCj4gwqAKPiDCoCNpZmRlZiBDT05GSUdfRUZJX1NUVUIK
+PiAtwqDCoMKgwqDCoMKgwqAub3JnwqDCoMKgwqAweDNjCj4gK8KgwqDCoMKgwqDCoMKgLm9yZ8Kg
+wqDCoMKgMHgzOAo+IMKgwqDCoMKgwqDCoMKgwqAjCj4gwqDCoMKgwqDCoMKgwqDCoCMgT2Zmc2V0
+IHRvIHRoZSBQRSBoZWFkZXIuCj4gwqDCoMKgwqDCoMKgwqDCoCMKPiArwqDCoMKgwqDCoMKgwqAu
+bG9uZ8KgwqDCoExJTlVYX1BFX01BR0lDCj4gwqDCoMKgwqDCoMKgwqDCoC5sb25nwqDCoMKgcGVf
+aGVhZGVyCj4gwqAjZW5kaWYgLyogQ09ORklHX0VGSV9TVFVCICovCj4gwqAKPiBkaWZmIC0tZ2l0
+IGEvZHJpdmVycy9maXJtd2FyZS9lZmkvbGlic3R1Yi96Ym9vdC1oZWFkZXIuUwo+IGIvZHJpdmVy
+cy9maXJtd2FyZS9lZmkvbGlic3R1Yi96Ym9vdC1oZWFkZXIuUwo+IGluZGV4IGJjMmQ3NzUwZDdm
+MTQxNzQuLmVjNDUyNWQ0MGUwY2Y2ZDYgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy9maXJtd2FyZS9l
+ZmkvbGlic3R1Yi96Ym9vdC1oZWFkZXIuUwo+ICsrKyBiL2RyaXZlcnMvZmlybXdhcmUvZWZpL2xp
+YnN0dWIvemJvb3QtaGVhZGVyLlMKPiBAQCAtMjAsNyArMjAsOCBAQCBfX2VmaXN0dWJfZWZpX3pi
+b290X2hlYWRlcjoKPiDCoMKgwqDCoMKgwqDCoMKgLmxvbmfCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+X19lZmlzdHViX19nemRhdGFfc2l6ZSAtIDEywqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAvLwo+
+IHBheWxvYWQgc2l6ZQo+IMKgwqDCoMKgwqDCoMKgwqAubG9uZ8KgwqDCoMKgwqDCoMKgwqDCoMKg
+wqAwLCAwwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgLy8KPiByZXNlcnZlZAo+IMKgwqDCoMKgwqDCoMKgwqAuYXNj
+aXrCoMKgwqDCoMKgwqDCoMKgwqDCoENPTVBfVFlQRcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgLy8KPiBjb21wcmVzc2lvbiB0eXBl
+Cj4gLcKgwqDCoMKgwqDCoMKgLm9yZ8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoC5MZG9zaGRyICsg
+MHgzYwo+ICvCoMKgwqDCoMKgwqDCoC5vcmfCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAuTGRvc2hk
+ciArIDB4MzgKPiArwqDCoMKgwqDCoMKgwqAubG9uZ8KgwqDCoMKgwqDCoMKgwqDCoMKgwqBMSU5V
+WF9QRV9NQUdJQwo+IMKgwqDCoMKgwqDCoMKgwqAubG9uZ8KgwqDCoMKgwqDCoMKgwqDCoMKgwqAu
+THBlaGRyIC0gLkxkb3NoZHLCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoC8vIFBFCj4gaGVhZGVyIG9mZnNldAo+IMKgCj4gwqAuTHBlaGRyOgo+IGRpZmYgLS1naXQg
+YS9pbmNsdWRlL2xpbnV4L3BlLmggYi9pbmNsdWRlL2xpbnV4L3BlLmgKPiBpbmRleCAwNTZhMTc2
+MmRlOTA0ZmMxLi4xZGI0Yzk0NGVmZDc4ZjUxIDEwMDY0NAo+IC0tLSBhL2luY2x1ZGUvbGludXgv
+cGUuaAo+ICsrKyBiL2luY2x1ZGUvbGludXgvcGUuaAo+IEBAIC0zMSw2ICszMSwxMyBAQAo+IMKg
+I2RlZmluZSBMSU5VWF9FRklTVFVCX01BSk9SX1ZFUlNJT07CoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqAweDEKPiDCoCNkZWZpbmUgTElOVVhfRUZJU1RVQl9NSU5PUl9WRVJTSU9OwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgMHgxCj4gwqAKPiArLyoKPiArICogTElOVVhfUEVfTUFHSUMgYXBwZWFycyBh
+dCBvZmZzZXQgMHgzOCBpbnRvIHRoZSBNU0RPUyBoZWFkZXIgb2YKPiBFRkkgYm9vdGFibGUKPiAr
+ICogTGludXgga2VybmVsIGltYWdlcyB0aGF0IHRhcmdldCB0aGUgYXJjaGl0ZWN0dXJlIGFzIHNw
+ZWNpZmllZCBieQo+IHRoZSBQRS9DT0ZGCj4gKyAqIGhlYWRlciBtYWNoaW5lIHR5cGUgZmllbGQu
+Cj4gKyAqLwo+ICsjZGVmaW5lIExJTlVYX1BFX01BR0lDwqAweDgxODIyM2NkCj4gKwo+IMKgI2Rl
+ZmluZSBNWl9NQUdJQ8KgwqDCoMKgwqDCoMKgMHg1YTRkwqDCoC8qICJNWiIgKi8KPiDCoAo+IMKg
+I2RlZmluZSBQRV9NQUdJQ8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoDB4MDAwMDQ1NTDC
+oMKgwqDCoMKgwqAvKiAiUEVcMFwwIiAqLwoKCkFzIGZhciBhcyBJIGtub3csIEFyY2hsaW51eCBh
+dXRvbWF0aWNhbGx5IGdlbmVyYXRlcyBpbml0cmFtZnMgYWNjb3JkaW5nCnRvIHRoZSB2ZXJzaW9u
+IG51bWJlciBpbiB0aGUga2VybmVsIGZpbGUuIFRoZSBsYXRlc3QgZ2VuZXJpYyBjb21wcmVzc2Vk
+CkVGSSBkZXNpZ25zIGRvIG5vdCBzZWVtIHRvIHByb3ZpZGUga2VybmVsIHZlcnNpb24gbnVtYmVy
+IGluZm9ybWF0aW9uLgpUaGlzIG1heSBjaGFuZ2UgdGhlIHVzYWdlIGhhYml0cyBvZiBBcmNobGlu
+dXggdXNlcnMuIElzIGl0IHBvc3NpYmxlIHRvCmFkZCB0aGUga2VybmVsIHZlcnNpb24gbnVtYmVy
+IHRvIHZtbGludXouZWZpPwoKaHR0cHM6Ly9naXRsYWIuYXJjaGxpbnV4Lm9yZy9hcmNobGludXgv
+bWtpbml0Y3Bpby9ta2luaXRjcGlvLy0vYmxvYi9tYXN0ZXIvZnVuY3Rpb25zI0wyMDkKCi0tIApC
+ZXN0IFJlZ2FyZHMKWGlhb3RpYW4gV3UK
 
-Yes yes yes yes. Signed dtb in grub at last.
-
-On Wed, 7 Dec 2022, 03:16 Michael Chang via Grub-devel, <grub-devel@gnu.org>
-wrote:
-
-> On Tue, Dec 06, 2022 at 11:09:57AM -0500, Robbie Harwood wrote:
-> > Zhang Boyang <zhangboyang.id@gmail.com> writes:
-> >
-> > > Since font files can be wrapped as PE images by grub-wrap, use shim to
-> > > verify font files if Secure Boot is enabled. To prevent other PE files
-> > > (e.g. kernel images) used as wrappers, it only allows files marked as
-> > > Windows GUI used as wrappers.
-> >
-> > Thanks for writing this; it's helpful to have something concrete to look
-> > at.
-> >
-> > This approach is very font-focused, and while I understand that given
-> > the discussion, I do still wonder if it wouldn't be better to make fonts
-> > an instance of modules.  If fonts become instances of modules, and
-> > modules are wrapped into PE files, that not only seems cleaner but also
-> > gives us signed module support without baking those into the image.
->
-> Why not just making the PE wrap applicable to all file types, be it font
-> files, grub modules or even (static) initrd. Providing a solution to
-> sign arbitrary data or binary with this PE envelope sounds to me a very
-> attractive feature and worthwhile the extra miles. :)
->
-> Thanks,
-> Michael
->
-> >
-> > What do you think?
-> >
-> > Be well,
-> > --Robbie
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000c6fd7f05ef34c7c8
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Yes yes yes yes. Signed dtb in grub at last.</div><br><di=
-v class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Wed, 7 Dec=
- 2022, 03:16 Michael Chang via Grub-devel, &lt;<a href=3D"mailto:grub-devel=
-@gnu.org">grub-devel@gnu.org</a>&gt; wrote:<br></div><blockquote class=3D"g=
-mail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-l=
-eft:1ex">On Tue, Dec 06, 2022 at 11:09:57AM -0500, Robbie Harwood wrote:<br=
->
-&gt; Zhang Boyang &lt;<a href=3D"mailto:zhangboyang.id@gmail.com" target=3D=
-"_blank" rel=3D"noreferrer">zhangboyang.id@gmail.com</a>&gt; writes:<br>
-&gt; <br>
-&gt; &gt; Since font files can be wrapped as PE images by grub-wrap, use sh=
-im to<br>
-&gt; &gt; verify font files if Secure Boot is enabled. To prevent other PE =
-files<br>
-&gt; &gt; (e.g. kernel images) used as wrappers, it only allows files marke=
-d as<br>
-&gt; &gt; Windows GUI used as wrappers.<br>
-&gt; <br>
-&gt; Thanks for writing this; it&#39;s helpful to have something concrete t=
-o look<br>
-&gt; at.<br>
-&gt; <br>
-&gt; This approach is very font-focused, and while I understand that given<=
-br>
-&gt; the discussion, I do still wonder if it wouldn&#39;t be better to make=
- fonts<br>
-&gt; an instance of modules.=C2=A0 If fonts become instances of modules, an=
-d<br>
-&gt; modules are wrapped into PE files, that not only seems cleaner but als=
-o<br>
-&gt; gives us signed module support without baking those into the image.<br=
->
-<br>
-Why not just making the PE wrap applicable to all file types, be it font<br=
->
-files, grub modules or even (static) initrd. Providing a solution to<br>
-sign arbitrary data or binary with this PE envelope sounds to me a very<br>
-attractive feature and worthwhile the extra miles. :)<br>
-<br>
-Thanks,<br>
-Michael<br>
-<br>
-&gt; <br>
-&gt; What do you think?<br>
-&gt; <br>
-&gt; Be well,<br>
-&gt; --Robbie<br>
-<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---000000000000c6fd7f05ef34c7c8--
 
