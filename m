@@ -1,50 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p3UgZ-0001Px-CN
-	for mharc-grub-devel@gnu.org; Thu, 08 Dec 2022 23:08:32 -0500
+	id 1p3Xdk-0008WF-97
+	for mharc-grub-devel@gnu.org; Fri, 09 Dec 2022 02:17:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1p3UgR-0001O3-BN
- for grub-devel@gnu.org; Thu, 08 Dec 2022 23:08:23 -0500
-Received: from smtp-relay-canonical-1.canonical.com ([185.125.188.121])
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1p3XdU-0008Pq-S5
+ for grub-devel@gnu.org; Fri, 09 Dec 2022 02:17:38 -0500
+Received: from mx.mylinuxtime.de ([2a01:4f8:13a:16c2::25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1p3UgK-0001kE-Go
- for grub-devel@gnu.org; Thu, 08 Dec 2022 23:08:21 -0500
-Received: from localhost (unknown [10.101.194.46])
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1p3XdT-0007KK-2n
+ for grub-devel@gnu.org; Fri, 09 Dec 2022 02:17:32 -0500
+Received: from leda.eworm.net (unknown [194.36.25.21])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest
+ key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by smtp-relay-canonical-1.canonical.com (Postfix) with ESMTPSA id 53D9F420B6; 
- Fri,  9 Dec 2022 04:08:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1670558891;
- bh=GARqXhbDUZGQA5h6Ygjv4Jpid6J0wiOj7JvSjFm6nGE=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=lrbiK2MBQkXoAOoy8o8kNpbpjvX12svP8hqxPu5D2rdaADH+JundbEGncfW6O3/xO
- 3rJs349NEVhzuVJ2wSMwhpUlcVb/JYTfJWV6MKVl1TimQ8OuSQqL7PdTvYaO4cDnW9
- Npa0SjHFZA+Zh659VyVFoRy527p48WQBTwAn0Jgw//Z2ZspkTC//EYBZ8ewmcAkWw2
- z0rEUe+t+kl8JydsmbQC4vmvTcxnr4Tx0fy7bufU1pmRisT/Kcz0Lgu2ljrDn/05bt
- JC0E4HWCLkT7CkDQshhipkg1vR+ygHJTYFtvjj3+RHvUIe4FFZOrFN/ShBEfBHcZT+
- Xn1udByx9R6cw==
-From: Jeremy Szu <jeremy.szu@canonical.com>
-To: grub-devel@gnu.org
-Cc: Jeremy Su <os369510@gmail.com>
-Subject: [PATCH] loader/i386/linux.c Correct wrong initrd address for debug
-Date: Fri,  9 Dec 2022 12:07:49 +0800
-Message-Id: <20221209040749.3748-1-jeremy.szu@canonical.com>
-X-Mailer: git-send-email 2.38.1
+ by mx.mylinuxtime.de (Postfix) with ESMTPSA id 5D8F617ADD6;
+ Fri,  9 Dec 2022 08:17:25 +0100 (CET)
+Date: Fri, 9 Dec 2022 08:17:24 +0100
+From: Christian Hesse <list@eworm.de>
+To: Daniel Axtens <dja@axtens.net>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Steve McIntyre
+ <steve@einval.com>, 1021846@bugs.debian.org, programmer11180@programist.ru,
+ Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Subject: Re: [programmer11180@programist.ru: Bug#1021846: grub-install is
+ broken since 2.06-3: error: unknown filesystem]
+Message-ID: <20221209081724.1c8f062b@leda.eworm.net>
+In-Reply-To: <87wn79eukw.fsf@dja-thinkpad.axtens.net>
+References: <20221115183132.GJ3245702@tack.einval.com>
+ <87wn79eukw.fsf@dja-thinkpad.axtens.net>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.35; x86_64-pc-linux-gnu)
+X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
+ |\QFlOg>\Bt!b#{; dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
+ ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
+Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.121;
- envelope-from=jeremy.szu@canonical.com;
- helo=smtp-relay-canonical-1.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+Content-Type: multipart/signed; boundary="Sig_/jHZy9MHFZERD/UNH0XqChB0";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Received-SPF: pass client-ip=2a01:4f8:13a:16c2::25; envelope-from=list@eworm.de;
+ helo=mx.mylinuxtime.de
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -58,34 +54,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Dec 2022 04:08:25 -0000
+X-List-Received-Date: Fri, 09 Dec 2022 07:17:46 -0000
 
-From: Jeremy Su <os369510@gmail.com>
+--Sig_/jHZy9MHFZERD/UNH0XqChB0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-The 'addr' is used to request the memory with specific ranges but the
-real loadable address come from the relocator.
-Thus, print the final retrieved addresses (virtual and physical) for
-initrd.
----
- grub-core/loader/i386/linux.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Daniel Axtens <dja@axtens.net> on Sat, 2022/12/03 01:41:
+> Please try the following:
+>=20
+> diff --git a/grub-core/fs/f2fs.c b/grub-core/fs/f2fs.c
+> index df6beb544cbd..855e24618c2b 100644
+> --- a/grub-core/fs/f2fs.c
+> +++ b/grub-core/fs/f2fs.c
+> @@ -650,7 +650,7 @@ get_blkaddr_from_nat_journal (struct grub_f2fs_data
+> *data, grub_uint32_t nid, grub_uint16_t n =3D grub_le_to_cpu16
+> (data->nat_j.n_nats); grub_uint16_t i;
+> =20
+> -  if (n >=3D NAT_JOURNAL_ENTRIES)
+> +  if (n > NAT_JOURNAL_ENTRIES)
+>      return grub_error (GRUB_ERR_BAD_FS,
+>                         "invalid number of nat journal entries");
 
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index ee1c3b985..953639445 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -1207,8 +1207,8 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-   if (grub_initrd_load (&initrd_ctx, initrd_mem))
-     goto fail;
- 
--  grub_dprintf ("linux", "Initrd, addr=0x%x, size=0x%x\n",
--		(unsigned) addr, (unsigned) size);
-+  grub_dprintf ("linux", "Initrd (%p) at 0x%" PRIxGRUB_ADDR ", size=0x%x\n",
-+		initrd_mem, initrd_mem_target, (unsigned) size);
- 
-   linux_params.ramdisk_image = GRUB_LINUX_ADDR_LOW_U32(initrd_mem_target);
-   linux_params.ramdisk_size = GRUB_LINUX_SIZE_LOW_U32(size);
--- 
-2.38.1
+I have a confirmation in Arch downstream bug report that this indeed does
+fix the issue.
 
+https://bugs.archlinux.org/task/76168#comment213505
+
+Pleas commit into master. Thanks a lot!
+--=20
+main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
+"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
++];)
+putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
+
+--Sig_/jHZy9MHFZERD/UNH0XqChB0
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAmOS4QQACgkQiUUh18yA
+9HavdQgA4ZHdAnVLs6dI33Fv/eES3QKixAtw3XVRvB0vT4QV/jfCLeXa+DQm8jdB
+jqmeYEM6dTEX/P55MwOWTn944IMu9LOwoNrr4GwccmygS1a+DN7JhpFVt/LwXtXX
+G1BI7cMT1KUUZ8IteRLid2UAnBLoj+R/ShHSMa1TmUgRSfipTAagJVRCm+HP1b9p
+5p4giKUaR+WFBHqcBl/4NKMg8jvtukubABpFwO8GbFiFuemjQ88PfnPKRxaJDX1D
+wIcA08ZfkNVezrQcLZxrl5CWI5vPIKxdZ0D5dajVRpGL1PfKzs+e7Vo/Ra/mrcC6
+BvsfedGmGbP1U5tsrsmRz0UCb1EdNg==
+=8xd4
+-----END PGP SIGNATURE-----
+
+--Sig_/jHZy9MHFZERD/UNH0XqChB0--
 
