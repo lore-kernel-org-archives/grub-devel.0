@@ -1,46 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p3Xdk-0008WF-97
-	for mharc-grub-devel@gnu.org; Fri, 09 Dec 2022 02:17:48 -0500
+	id 1p3rfb-0000tg-JD
+	for mharc-grub-devel@gnu.org; Fri, 09 Dec 2022 23:41:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1p3XdU-0008Pq-S5
- for grub-devel@gnu.org; Fri, 09 Dec 2022 02:17:38 -0500
-Received: from mx.mylinuxtime.de ([2a01:4f8:13a:16c2::25])
+ (Exim 4.90_1) (envelope-from <programmer11180@programist.ru>)
+ id 1p3rfZ-0000tP-Ax
+ for grub-devel@gnu.org; Fri, 09 Dec 2022 23:41:01 -0500
+Received: from forward106j.mail.yandex.net ([5.45.198.249])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1p3XdT-0007KK-2n
- for grub-devel@gnu.org; Fri, 09 Dec 2022 02:17:32 -0500
-Received: from leda.eworm.net (unknown [194.36.25.21])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mx.mylinuxtime.de (Postfix) with ESMTPSA id 5D8F617ADD6;
- Fri,  9 Dec 2022 08:17:25 +0100 (CET)
-Date: Fri, 9 Dec 2022 08:17:24 +0100
-From: Christian Hesse <list@eworm.de>
-To: Daniel Axtens <dja@axtens.net>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Steve McIntyre
- <steve@einval.com>, 1021846@bugs.debian.org, programmer11180@programist.ru,
- Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-Subject: Re: [programmer11180@programist.ru: Bug#1021846: grub-install is
- broken since 2.06-3: error: unknown filesystem]
-Message-ID: <20221209081724.1c8f062b@leda.eworm.net>
-In-Reply-To: <87wn79eukw.fsf@dja-thinkpad.axtens.net>
-References: <20221115183132.GJ3245702@tack.einval.com>
- <87wn79eukw.fsf@dja-thinkpad.axtens.net>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.35; x86_64-pc-linux-gnu)
-X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
- |\QFlOg>\Bt!b#{; dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
- ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
-Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
+ (Exim 4.90_1) (envelope-from <programmer11180@programist.ru>)
+ id 1p3rfX-0000il-7a
+ for grub-devel@gnu.org; Fri, 09 Dec 2022 23:41:01 -0500
+Received: from sas1-bf48a613a597.qloud-c.yandex.net
+ (sas1-bf48a613a597.qloud-c.yandex.net
+ [IPv6:2a02:6b8:c14:3327:0:640:bf48:a613])
+ by forward106j.mail.yandex.net (Yandex) with ESMTP id BA5F66BD6E90;
+ Sat, 10 Dec 2022 07:40:49 +0300 (MSK)
+Received: from mail.yandex.ru (mail.yandex.ru [46.0.176.49])
+ by sas1-bf48a613a597.qloud-c.yandex.net (mxback/Yandex) with HTTP id
+ TeSmnq0XE8c1-tmUq20Bn; Sat, 10 Dec 2022 07:40:49 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=programist.ru; s=mail;
+ t=1670647249; bh=BlIZrkDAFa4+z2PFsOw2jA6S3isgw7obWG0IxnCjYUI=;
+ h=Message-Id:Date:Subject:To:From:Cc;
+ b=CIq5vAHkAbCF2TYGVai45wuYfVMdIZrPyw4/9BvV4GFSJ7cgqjA6dDx8Df/RZgSqj
+ v0CC1upXhcbwdusCOfC8/Xa3NSu0C3O24Xl4MmdB4t5/vXoFpk6nCnxOypUh+NcHgf
+ zUZvlbxrxzsNac0Yl/g9mTgishkN1dJ+tlLvcupk=
+Authentication-Results: sas1-bf48a613a597.qloud-c.yandex.net;
+ dkim=pass header.i=@programist.ru
+Received: by 75kgpxz2ulrlc6px.sas.yp-c.yandex.net with HTTP;
+ Sat, 10 Dec 2022 07:40:47 +0300
+From: =?utf-8?B?0L/RgNC+0LPRgNCw0LzQvNC40YHRgiDQvdC10LrRgtC+?=
+ <programmer11180@programist.ru>
+To: dja@axtens.net
+Cc: steve@einval.com, grub-devel@gnu.org, 1021846@bugs.debian.org,
+ programmer11180@programist.ru, sudhakar@linux.ibm.com, list@eworm.de,
+ rharwood@redhat.com
+Subject: [programmer11180@programist.ru: Bug#1021846: grub-install is broken
+ since 2.06-3: error: unknown filesystem]
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/jHZy9MHFZERD/UNH0XqChB0";
- protocol="application/pgp-signature"; micalg=pgp-sha256
-Received-SPF: pass client-ip=2a01:4f8:13a:16c2::25; envelope-from=list@eworm.de;
- helo=mx.mylinuxtime.de
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+X-Mailer: Yamail [ http://yandex.ru ] 5.0
+Date: Sat, 10 Dec 2022 07:40:47 +0300
+Message-Id: <134361670647247@75kgpxz2ulrlc6px.sas.yp-c.yandex.net>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Received-SPF: pass client-ip=5.45.198.249;
+ envelope-from=programmer11180@programist.ru; helo=forward106j.mail.yandex.net
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -54,55 +65,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Dec 2022 07:17:46 -0000
+X-List-Received-Date: Sat, 10 Dec 2022 04:41:02 -0000
 
---Sig_/jHZy9MHFZERD/UNH0XqChB0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Hello. Sorry for long wait.
 
-Daniel Axtens <dja@axtens.net> on Sat, 2022/12/03 01:41:
-> Please try the following:
->=20
-> diff --git a/grub-core/fs/f2fs.c b/grub-core/fs/f2fs.c
-> index df6beb544cbd..855e24618c2b 100644
-> --- a/grub-core/fs/f2fs.c
-> +++ b/grub-core/fs/f2fs.c
-> @@ -650,7 +650,7 @@ get_blkaddr_from_nat_journal (struct grub_f2fs_data
-> *data, grub_uint32_t nid, grub_uint16_t n =3D grub_le_to_cpu16
-> (data->nat_j.n_nats); grub_uint16_t i;
-> =20
-> -  if (n >=3D NAT_JOURNAL_ENTRIES)
-> +  if (n > NAT_JOURNAL_ENTRIES)
->      return grub_error (GRUB_ERR_BAD_FS,
->                         "invalid number of nat journal entries");
+>программист некто: could you please try these changes and report back?
 
-I have a confirmation in Arch downstream bug report that this indeed does
-fix the issue.
-
-https://bugs.archlinux.org/task/76168#comment213505
-
-Pleas commit into master. Thanks a lot!
---=20
-main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
-"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
-+];)
-putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
-
---Sig_/jHZy9MHFZERD/UNH0XqChB0
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAmOS4QQACgkQiUUh18yA
-9HavdQgA4ZHdAnVLs6dI33Fv/eES3QKixAtw3XVRvB0vT4QV/jfCLeXa+DQm8jdB
-jqmeYEM6dTEX/P55MwOWTn944IMu9LOwoNrr4GwccmygS1a+DN7JhpFVt/LwXtXX
-G1BI7cMT1KUUZ8IteRLid2UAnBLoj+R/ShHSMa1TmUgRSfipTAagJVRCm+HP1b9p
-5p4giKUaR+WFBHqcBl/4NKMg8jvtukubABpFwO8GbFiFuemjQ88PfnPKRxaJDX1D
-wIcA08ZfkNVezrQcLZxrl5CWI5vPIKxdZ0D5dajVRpGL1PfKzs+e7Vo/Ra/mrcC6
-BvsfedGmGbP1U5tsrsmRz0UCb1EdNg==
-=8xd4
------END PGP SIGNATURE-----
-
---Sig_/jHZy9MHFZERD/UNH0XqChB0--
+I tried the first patch with grub 2.06-7. Result: grub-install works without error.
 
