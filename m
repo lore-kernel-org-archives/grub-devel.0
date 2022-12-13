@@ -1,96 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5Afg-0001QB-7X
-	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 14:10:36 -0500
+	id 1p5D7p-0002ru-86
+	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 16:47:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1p5AfL-00015i-5c
- for grub-devel@gnu.org; Tue, 13 Dec 2022 14:10:11 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ (Exim 4.90_1) (envelope-from <marmarek@invisiblethingslab.com>)
+ id 1p5D7n-0002na-JX
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 16:47:43 -0500
+Received: from wout1-smtp.messagingengine.com ([64.147.123.24])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1p5AfI-00070a-Cu
- for grub-devel@gnu.org; Tue, 13 Dec 2022 14:10:10 -0500
-Received: from pps.filterd (m0127361.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 2BDIlSEF033834; Tue, 13 Dec 2022 19:10:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=message-id : date :
- subject : to : cc : references : from : in-reply-to : content-type :
- content-transfer-encoding : mime-version; s=pp1;
- bh=nzx2V60pkbyJsGv9Wuu+1zwr3DYiTfZj+l/TgdlZD8E=;
- b=dJBFVAD5G/LwPKq9K5rHajuwGBxq25npJReB7foopkN8Z7tLNir+rYD9j1fEzqrQ1Ao0
- CvkgjBAKPUqEA1M06+8u2SRIiY1ipnsF5cZr4vnduhWvqHzmXdTcV9HZxiak+jevqmbo
- wcNJG65lVZihEvAX0RBUEkKG3wON0wJnY8giRXbftStxGnH19sbg89PhXb4bRfCSd2A+
- I3qZbJWrWc4qOK2m8t0HQh54S1PjX9Qk+eNT373Ajd8DqgOfdKh/lD6RCCZSCWd8CTDS
- xUs9mZqU1LC5+827gVc5ANNxz0hn+7et7XW+QJg/vrw5lLBkLxOkDOM6Son7wa4DJUbw eA== 
-Received: from ppma01dal.us.ibm.com (83.d6.3fa9.ip4.static.sl-reverse.com
- [169.63.214.131])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3mexyvresn-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 13 Dec 2022 19:10:05 +0000
-Received: from pps.filterd (ppma01dal.us.ibm.com [127.0.0.1])
- by ppma01dal.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 2BDHp84Q018814;
- Tue, 13 Dec 2022 19:10:04 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([9.208.130.101])
- by ppma01dal.us.ibm.com (PPS) with ESMTPS id 3md7ecbvy4-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 13 Dec 2022 19:10:04 +0000
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com
- [10.39.53.229])
- by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 2BDJA2bl7406186
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 13 Dec 2022 19:10:03 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id BF39458061;
- Tue, 13 Dec 2022 19:10:02 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 03CD25805C;
- Tue, 13 Dec 2022 19:10:02 +0000 (GMT)
-Received: from [9.47.158.152] (unknown [9.47.158.152])
- by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Tue, 13 Dec 2022 19:10:01 +0000 (GMT)
-Message-ID: <413c897b-69b1-dc01-08c0-39db2e1ac49a@linux.ibm.com>
-Date: Tue, 13 Dec 2022 14:10:01 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.5.1
-Subject: Re: [PATCH v2 3/6] ieee1275: support runtime memory claiming
-Content-Language: en-US
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>
-Cc: development@efficientek.com, diegodo@linux.vnet.ibm.com, dja@axtens.net,
- sudhakar@linux.ibm.com, nasastry@in.ibm.com
-References: <20221201211201.2915206-1-stefanb@linux.ibm.com>
- <20221201211201.2915206-4-stefanb@linux.ibm.com>
- <20221213161403.zqxqvcm7nbwhxtkz@tomti.i.net-space.pl>
-From: Stefan Berger <stefanb@linux.ibm.com>
-In-Reply-To: <20221213161403.zqxqvcm7nbwhxtkz@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: jPtXsK9d9Vc2xpnUUt4PJb39404_Csqu
-X-Proofpoint-GUID: jPtXsK9d9Vc2xpnUUt4PJb39404_Csqu
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+ (Exim 4.90_1) (envelope-from <marmarek@invisiblethingslab.com>)
+ id 1p5D7l-0005BO-OD
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 16:47:43 -0500
+Received: from compute5.internal (compute5.nyi.internal [10.202.2.45])
+ by mailout.west.internal (Postfix) with ESMTP id BC309320085B;
+ Tue, 13 Dec 2022 16:47:39 -0500 (EST)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute5.internal (MEProxy); Tue, 13 Dec 2022 16:47:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ invisiblethingslab.com; h=cc:cc:content-type:date:date:from:from
+ :in-reply-to:in-reply-to:message-id:mime-version:references
+ :reply-to:sender:subject:subject:to:to; s=fm1; t=1670968059; x=
+ 1671054459; bh=1nm9nYbb/f4omHXKZK9jwj6By+R/gQlLioYacaZkg1E=; b=o
+ zNqSlyWnJ70siTeCeNAwmwn3HY4BdG0wtbgadnoqAlsCJFemrCmsg5Pu31ZKLPgd
+ MXTkMJhGRO2iFK0Ou09TSB3PfirAITzbYttIR5Rv8FlCPdEI22Wc4VYn/KGqbWZW
+ pplUZLvM94knFfFxUvtzLqBqeRo0U2tBdKmfUCfUlExLVLnEFkoOAtJD4xDV26Nh
+ tNnNLgQMzybYJd0EqRt/GViu9ALM9+IJr6Aem0c25wMBwJ7n6iFbjnjuThv8Up9P
+ CYzJcj4SAga5gZlDPPJGIMDGyeM4/c6CE0s4PaWi3zm3cULXCYZHjS2g2LS8kVuU
+ wjYXyVWPqBKefvuVZj6aQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
+ :feedback-id:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:sender:subject:subject:to:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm2; t=1670968059; x=1671054459; bh=1nm9nYbb/f4omHXKZK9jwj6By+R/
+ gQlLioYacaZkg1E=; b=OlRVIm1jfQUIQMePeIoa7DJKXD87LlR3Zs0Ulb9xLnXO
+ R+U5qF2ixr86QZTQzypt27A3pX2xw8O8WOKiXmCFj1myDs/3zRk+FZWkf1lGvg8s
+ ZX1HnSfmDj5xj5IkvNCJjel5A8z1CAWKcErn+W4iJWii+OP6YbObwZRv09lVIFm0
+ 8ojUSjGZRm4upLUxeWzqtVezLiDxrSiobSDwYIGvxzKUHRSi3qPF+FyLjgcTszJy
+ eMYswshvOFgzr8WjNrTDOlbkBf1rRtITRkxR3E4Tl4Xz4AkEECuYgCYgwod/juha
+ O/ED4+xZLzi6gmQ95jCiPy7wy4bZHeY4INECk4XWzA==
+X-ME-Sender: <xms:-_KYY0K2HnRwa9WNV9WVdKVIRyq9CHhaLuRn_U5rc1xMR0OBpZUOpw>
+ <xme:-_KYY0ICoZEl3V4KfweSYdppt5tDHQN2XZiWXofHDj4vRakwPSlzocpbDDaUd1Sga
+ oy6udJM7ktUzw>
+X-ME-Received: <xmr:-_KYY0uazfHIzjwIBPpo7qcCYREozdU9bPZaQuMzv-xg3OIZK-SU7FzjW8U>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvhedrfedugdektdcutefuodetggdotefrodftvf
+ curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
+ uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
+ fjughrpeffhffvvefukfhfgggtuggjsehgtderredttdejnecuhfhrohhmpeforghrvghk
+ ucforghrtgiihihkohifshhkihdqifpkrhgvtghkihcuoehmrghrmhgrrhgvkhesihhnvh
+ hishhisghlvghthhhinhhgshhlrggsrdgtohhmqeenucggtffrrghtthgvrhhnpefgudel
+ teefvefhfeehieetleeihfejhfeludevteetkeevtedtvdegueetfeejudenucevlhhush
+ htvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhrohhmpehmrghrmhgrrhgvkhes
+ ihhnvhhishhisghlvghthhhinhhgshhlrggsrdgtohhm
+X-ME-Proxy: <xmx:-_KYYxaAMTnpTMqHFk_YNY4JMkR1Nb35HDiOzUrsU2WYRhoXAYtQOg>
+ <xmx:-_KYY7YRszeGdiIbLuULG7fiAK9seRdH7gPj_YeH4H7xVHfgvmlTiQ>
+ <xmx:-_KYY9Cq1kEaJil2DgSdw8qqeZOWsKfdRz86pDsFY-Rsu9xXHkZ6WQ>
+ <xmx:-_KYY117docY70Xuib5vZ9vAydJXAW1qcp7FcwqEPWGkqr8voSahmA>
+Feedback-ID: i1568416f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 13 Dec 2022 16:47:38 -0500 (EST)
+Date: Tue, 13 Dec 2022 22:47:35 +0100
+From: Marek =?utf-8?Q?Marczykowski-G=C3=B3recki?=
+ <marmarek@invisiblethingslab.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] templates/linux_xen: fix detecting xsm policy
+Message-ID: <Y5jy+OPo4x5zBsRa@mail-itl>
+References: <20221213041235.2284811-1-marmarek@invisiblethingslab.com>
+ <20221213120214.vnuz3x3egxkpgkwh@tomti.i.net-space.pl>
 MIME-Version: 1.0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.205,Aquarius:18.0.923,Hydra:6.0.545,FMLib:17.11.122.1
- definitions=2022-12-13_03,2022-12-13_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0
- lowpriorityscore=0 phishscore=0 bulkscore=0 mlxlogscore=999
- impostorscore=0 clxscore=1015 spamscore=0 adultscore=0 mlxscore=0
- priorityscore=1501 suspectscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.12.0-2210170000 definitions=main-2212130167
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="68JUSQOt4EdH4F84"
+Content-Disposition: inline
+In-Reply-To: <20221213120214.vnuz3x3egxkpgkwh@tomti.i.net-space.pl>
+Received-SPF: none client-ip=64.147.123.24;
+ envelope-from=marmarek@invisiblethingslab.com;
+ helo=wout1-smtp.messagingengine.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -103,97 +95,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Dec 2022 19:10:13 -0000
+X-List-Received-Date: Tue, 13 Dec 2022 21:47:43 -0000
 
 
+--68JUSQOt4EdH4F84
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 13 Dec 2022 22:47:35 +0100
+From: Marek =?utf-8?Q?Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] templates/linux_xen: fix detecting xsm policy
 
-On 12/13/22 11:14, Daniel Kiper wrote:
-> On Thu, Dec 01, 2022 at 04:11:58PM -0500, Stefan Berger wrote:
->> From: Daniel Axtens <dja@axtens.net>
->>
->> On powerpc-ieee1275, we are running out of memory trying to verify
->> anything. This is because:
->>
->>   - we have to load an entire file into memory to verify it. This is
->>     difficult to change with appended signatures.
->>   - We only have 32MB of heap.
->>   - Distro kernels are now often around 30MB.
->>
+On Tue, Dec 13, 2022 at 01:02:14PM +0100, Daniel Kiper wrote:
+> On Tue, Dec 13, 2022 at 05:12:35AM +0100, Marek Marczykowski-G=C3=B3recki=
+ wrote:
+> > xsmpolicy variable was left set from previous function call. This
+> > resulted in all-but-first menu entries including XSM policy, even if it
+> > did not exist.
+> >
+> > Fix this by initializing the xenpolicy variable.
+> >
+> > Signed-off-by: Marek Marczykowski-G=C3=B3recki <marmarek@invisiblething=
+slab.com>
+> > ---
+> >  util/grub.d/20_linux_xen.in | 1 +
+> >  1 file changed, 1 insertion(+)
+> >
+> > diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+> > index c1ebd0953..e46b757da 100644
+> > --- a/util/grub.d/20_linux_xen.in
+> > +++ b/util/grub.d/20_linux_xen.in
+> > @@ -105,6 +105,7 @@ linux_entry_xsm ()
+> >    xsm=3D"$7"
+> >    # If user wants to enable XSM support, make sure there's
+> >    # corresponding policy file.
+> > +  xenpolicy=3D
+>=20
+> Would not it be better to make this variable local? Or even better all
+> variables (and arguments) which are used in this function only?
 
->> +
->> +  if (flags & GRUB_MM_ADD_REGION_CONSECUTIVE)
->> +    {
->> +      /* first try rounding up hard for the sake of speed */
->> +      total = grub_max (ALIGN_UP(size, 1024 * 1024) + 1024 * 1024, 32 * 1024 * 1024);
-> 
-> s/ALIGN_UP(/ALIGN_UP (/
-> 
->> +      total = grub_min (free_memory - RUNTIME_MIN_SPACE, total);
->> +
->> +      grub_dprintf ("ieee1275", "looking for %x bytes of memory (%x requested)\n", total, size);
->> +
->> +      grub_machine_mmap_iterate (region_claim, &total);
->> +      grub_dprintf ("ieee1275", "get memory from fw %s\n", total == 0 ? "succeeded" : "failed");
->> +
->> +      /* fallback: requested size + padding for a grub_mm_header_t and region */
-> 
-> This...
+I considered that, but the script has #!/bin/sh, not #!/bin/bash. Isn't
+local a bash-specific feature?
 
-With 'this' you mean the comment above or which exact part?
+--=20
+Best Regards,
+Marek Marczykowski-G=C3=B3recki
+Invisible Things Lab
 
-> 
->> +      if (total != 0)
->> +        {
->> +          total = size + 48;
-> 
-> ... and this should be dropped. I think this patch set, [1], [2], solves
+--68JUSQOt4EdH4F84
+Content-Type: application/pgp-signature; name="signature.asc"
 
-You mean adding 48 to it can be dropped?
+-----BEGIN PGP SIGNATURE-----
 
-> this kinds of problems in general. Please take a look...
+iQEzBAEBCAAdFiEEhrpukzGPukRmQqkK24/THMrX1ywFAmOY8vcACgkQ24/THMrX
+1yyD7QgAh0yTJTlIhnv2jq89pZajREweFw8R7TnDM8P40w8nr2S44msBtTpLFWx/
+LvFpNpAP1vyIvxNvXhVa6PzA4Em9Cpiw4v09s3SLFgbxrH1Xf0b6ds0lTut2FeNF
+Jdl+rHAZdpEwixrLoBp+xH0q7rVAOo/M3bYDmA4ad6d1uczPF3YBQYll/fvVXhEi
+fdqg3mEOh1Bs55QMLOxMXnoK+nLPA238tkBnIgXNR1yr5C4YLSkS4wgyr0oz51h4
+RW9n/ZDACEOT2X9OIe2gtlB3kW4z7XZIL+Fhznns/+RXa2LYbTR6G+qj3FVrGDhu
+h2/vP6MYq4pouYG0vy8f4big8LxzUg==
+=Gso+
+-----END PGP SIGNATURE-----
 
-I looked at them and I don't know how they are related.
-
-
-> 
->> +          total = grub_min (free_memory - RUNTIME_MIN_SPACE, total);
->> +
->> +          grub_dprintf ("ieee1275", "fallback for %x bytes of memory (%x requested)\n", total, size);
->> +
->> +          grub_machine_mmap_iterate (region_claim, &total);
->> +          grub_dprintf ("ieee1275", "fallback from fw %s\n", total == 0 ? "succeeded" : "failed");
->> +        }
->> +    }
->> +  else
->> +    {
->> +      /* provide padding for a grub_mm_header_t and region */
->> +      total = size + 48;
-> 
-> Ditto... And then probably total can be dropped too...
-
-Don't we need a parameter to grub_machine_mmap_iterate (region_claim, &total) ?
-
-
-    Stefan
-> 
->> +      total = grub_min (free_memory - RUNTIME_MIN_SPACE, total);
->> +      grub_machine_mmap_iterate (heap_init, &total);
->> +      grub_dprintf ("ieee1275", "get noncontig memory from fw %s\n", total == 0 ? "succeeded" : "failed");
->> +    }
->> +
->> +  if (total == 0)
->> +    return GRUB_ERR_NONE;
->> +  else
->> +    return GRUB_ERR_OUT_OF_MEMORY;
->> +}
-> 
-> Daniel
-> 
-> [1] https://lists.gnu.org/archive/html/grub-devel/2022-11/msg00147.html
-> [2] https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00115.html
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+--68JUSQOt4EdH4F84--
 
