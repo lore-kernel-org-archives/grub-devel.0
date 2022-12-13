@@ -1,89 +1,89 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p59rc-0007Ef-Gh
-	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 13:18:48 -0500
+	id 1p5Afg-0001QB-7X
+	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 14:10:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1p59ra-0007BN-Gn
- for grub-devel@gnu.org; Tue, 13 Dec 2022 13:18:46 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ id 1p5AfL-00015i-5c
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 14:10:11 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1p59rY-0006Hl-Al
- for grub-devel@gnu.org; Tue, 13 Dec 2022 13:18:46 -0500
-Received: from pps.filterd (m0187473.ppops.net [127.0.0.1])
+ id 1p5AfI-00070a-Cu
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 14:10:10 -0500
+Received: from pps.filterd (m0127361.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 2BDHigCl025970; Tue, 13 Dec 2022 18:18:39 GMT
+ 2BDIlSEF033834; Tue, 13 Dec 2022 19:10:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
  h=message-id : date :
- mime-version : subject : to : cc : references : from : in-reply-to :
- content-type : content-transfer-encoding; s=pp1;
- bh=a+3j6Yfw+F2CxqT14PnEliwtEoAMQfrlu5UFgxTjVek=;
- b=JD8aSIk+UeOBqESkRfQ4G9fdj/xrzu2ATzV+JEZi47osvVCL831rCsqAfnS0qTacSfzy
- /ocOjDtPk9hSbazWQyUn7OWZuhgXXTMyOwdrbGv155LAowARwyRSlH3al+qCpMcb8VIn
- 0o93hzmcb0ARq3NMuGgqkxq9azrMT0mL3x/Nv2Cv2xc/7XTVeI8Yl0Yv8vxiHB288nP/
- jZrgetANsKwuOuikZx41hsg9F8Mfxeb29dUUlPSQUSYDX7fZt+5lB8kpgPl+OHAEVIc3
- MLP6E0bwUfdQGZEmmrWVvTLPUaFnJtvbMbPW/uQ55QBaSExzPgWDQSHGnv2G/oeuEAnO 0w== 
-Received: from ppma01wdc.us.ibm.com (fd.55.37a9.ip4.static.sl-reverse.com
- [169.55.85.253])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3mex2hgw28-1
+ subject : to : cc : references : from : in-reply-to : content-type :
+ content-transfer-encoding : mime-version; s=pp1;
+ bh=nzx2V60pkbyJsGv9Wuu+1zwr3DYiTfZj+l/TgdlZD8E=;
+ b=dJBFVAD5G/LwPKq9K5rHajuwGBxq25npJReB7foopkN8Z7tLNir+rYD9j1fEzqrQ1Ao0
+ CvkgjBAKPUqEA1M06+8u2SRIiY1ipnsF5cZr4vnduhWvqHzmXdTcV9HZxiak+jevqmbo
+ wcNJG65lVZihEvAX0RBUEkKG3wON0wJnY8giRXbftStxGnH19sbg89PhXb4bRfCSd2A+
+ I3qZbJWrWc4qOK2m8t0HQh54S1PjX9Qk+eNT373Ajd8DqgOfdKh/lD6RCCZSCWd8CTDS
+ xUs9mZqU1LC5+827gVc5ANNxz0hn+7et7XW+QJg/vrw5lLBkLxOkDOM6Son7wa4DJUbw eA== 
+Received: from ppma01dal.us.ibm.com (83.d6.3fa9.ip4.static.sl-reverse.com
+ [169.63.214.131])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3mexyvresn-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 13 Dec 2022 18:18:38 +0000
-Received: from pps.filterd (ppma01wdc.us.ibm.com [127.0.0.1])
- by ppma01wdc.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 2BDGPewR032042;
- Tue, 13 Dec 2022 18:18:37 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([9.208.129.113])
- by ppma01wdc.us.ibm.com (PPS) with ESMTPS id 3mchr6d1g9-1
+ Tue, 13 Dec 2022 19:10:05 +0000
+Received: from pps.filterd (ppma01dal.us.ibm.com [127.0.0.1])
+ by ppma01dal.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 2BDHp84Q018814;
+ Tue, 13 Dec 2022 19:10:04 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([9.208.130.101])
+ by ppma01dal.us.ibm.com (PPS) with ESMTPS id 3md7ecbvy4-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 13 Dec 2022 18:18:37 +0000
-Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com
- [10.241.53.105])
- by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 2BDIIZUw5505640
+ Tue, 13 Dec 2022 19:10:04 +0000
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com
+ [10.39.53.229])
+ by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 2BDJA2bl7406186
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 13 Dec 2022 18:18:36 GMT
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id B9F5358055;
- Tue, 13 Dec 2022 18:18:35 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id D808858043;
- Tue, 13 Dec 2022 18:18:34 +0000 (GMT)
+ Tue, 13 Dec 2022 19:10:03 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id BF39458061;
+ Tue, 13 Dec 2022 19:10:02 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 03CD25805C;
+ Tue, 13 Dec 2022 19:10:02 +0000 (GMT)
 Received: from [9.47.158.152] (unknown [9.47.158.152])
- by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Tue, 13 Dec 2022 18:18:34 +0000 (GMT)
-Message-ID: <d114ab36-2e67-bfa6-ddc5-f4e02aa7629f@linux.ibm.com>
-Date: Tue, 13 Dec 2022 13:18:34 -0500
-MIME-Version: 1.0
+ by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+ Tue, 13 Dec 2022 19:10:01 +0000 (GMT)
+Message-ID: <413c897b-69b1-dc01-08c0-39db2e1ac49a@linux.ibm.com>
+Date: Tue, 13 Dec 2022 14:10:01 -0500
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.5.1
-Subject: Re: [PATCH v2 6/6] ibmvtpm: Add support for trusted boot using a vTPM
- 2.0
+Subject: Re: [PATCH v2 3/6] ieee1275: support runtime memory claiming
 Content-Language: en-US
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, development@efficientek.com,
- diegodo@linux.vnet.ibm.com, dja@axtens.net, sudhakar@linux.ibm.com,
- nasastry@in.ibm.com, Eric Snowberg <eric.snowberg@oracle.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>
+Cc: development@efficientek.com, diegodo@linux.vnet.ibm.com, dja@axtens.net,
+ sudhakar@linux.ibm.com, nasastry@in.ibm.com
 References: <20221201211201.2915206-1-stefanb@linux.ibm.com>
- <20221201211201.2915206-7-stefanb@linux.ibm.com>
- <20221213163525.z3iywp4ti3abfwwp@tomti.i.net-space.pl>
+ <20221201211201.2915206-4-stefanb@linux.ibm.com>
+ <20221213161403.zqxqvcm7nbwhxtkz@tomti.i.net-space.pl>
 From: Stefan Berger <stefanb@linux.ibm.com>
-In-Reply-To: <20221213163525.z3iywp4ti3abfwwp@tomti.i.net-space.pl>
+In-Reply-To: <20221213161403.zqxqvcm7nbwhxtkz@tomti.i.net-space.pl>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: yzUVebOnlvahth_Ct43fTkLVSzF0TxPp
-X-Proofpoint-ORIG-GUID: yzUVebOnlvahth_Ct43fTkLVSzF0TxPp
+X-Proofpoint-ORIG-GUID: jPtXsK9d9Vc2xpnUUt4PJb39404_Csqu
+X-Proofpoint-GUID: jPtXsK9d9Vc2xpnUUt4PJb39404_Csqu
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+MIME-Version: 1.0
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.205,Aquarius:18.0.923,Hydra:6.0.545,FMLib:17.11.122.1
  definitions=2022-12-13_03,2022-12-13_01,2022-06-22_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0
- impostorscore=0 mlxscore=0 adultscore=0 phishscore=0 priorityscore=1501
- bulkscore=0 suspectscore=0 malwarescore=0 clxscore=1015 spamscore=0
- mlxlogscore=999 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2210170000 definitions=main-2212130158
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
+ malwarescore=0
+ lowpriorityscore=0 phishscore=0 bulkscore=0 mlxlogscore=999
+ impostorscore=0 clxscore=1015 spamscore=0 adultscore=0 mlxscore=0
+ priorityscore=1501 suspectscore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.12.0-2210170000 definitions=main-2212130167
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -103,60 +103,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Dec 2022 18:18:46 -0000
+X-List-Received-Date: Tue, 13 Dec 2022 19:10:13 -0000
 
 
 
-On 12/13/22 11:35, Daniel Kiper wrote:
-> On Thu, Dec 01, 2022 at 04:12:01PM -0500, Stefan Berger wrote:
->> Add support for trusted boot using a vTPM 2.0 on the IBM IEEE1275
->> PowerPC platform. With this patch grub now measures text and binary data
->> into the TPM's PCRs 8 and 9 in the same way as the x86_64 platform
->> does.
+On 12/13/22 11:14, Daniel Kiper wrote:
+> On Thu, Dec 01, 2022 at 04:11:58PM -0500, Stefan Berger wrote:
+>> From: Daniel Axtens <dja@axtens.net>
+>>
+>> On powerpc-ieee1275, we are running out of memory trying to verify
+>> anything. This is because:
+>>
+>>   - we have to load an entire file into memory to verify it. This is
+>>     difficult to change with appended signatures.
+>>   - We only have 32MB of heap.
+>>   - Distro kernels are now often around 30MB.
 >>
 
->> +}
 >> +
->> +grub_err_t
->> +grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
->> +		  const char *description)
->> +{
->> +  grub_err_t err = tpm_init ();
+>> +  if (flags & GRUB_MM_ADD_REGION_CONSECUTIVE)
+>> +    {
+>> +      /* first try rounding up hard for the sake of speed */
+>> +      total = grub_max (ALIGN_UP(size, 1024 * 1024) + 1024 * 1024, 32 * 1024 * 1024);
 > 
-> This should happen on module load. Then code in tpm_init() and here should
-> be much simpler.
+> s/ALIGN_UP(/ALIGN_UP (/
+> 
+>> +      total = grub_min (free_memory - RUNTIME_MIN_SPACE, total);
+>> +
+>> +      grub_dprintf ("ieee1275", "looking for %x bytes of memory (%x requested)\n", total, size);
+>> +
+>> +      grub_machine_mmap_iterate (region_claim, &total);
+>> +      grub_dprintf ("ieee1275", "get memory from fw %s\n", total == 0 ? "succeeded" : "failed");
+>> +
+>> +      /* fallback: requested size + padding for a grub_mm_header_t and region */
+> 
+> This...
 
-I tried moving this into GRUB_MOD_INIT() but at that point it doesn't succeed to find the device it seems. I have to repeat the tpm_init () call then later on in this function here when an actual measurement is to be done and then it is able to find the device. I'd rather leave it as-is now.
+With 'this' you mean the comment above or which exact part?
 
-It looked like this:
+> 
+>> +      if (total != 0)
+>> +        {
+>> +          total = size + 48;
+> 
+> ... and this should be dropped. I think this patch set, [1], [2], solves
 
-GRUB_MOD_INIT (ibmvtpm)
-{
-   init_success = tpm_init ();
-}
+You mean adding 48 to it can be dropped?
 
-GRUB_MOD_FINI (ibmvtpm)
-{
-   if (tpm_ihandle != IEEE1275_IHANDLE_INVALID)
-     grub_ieee1275_close (tpm_ihandle);
-}
+> this kinds of problems in general. Please take a look...
+
+I looked at them and I don't know how they are related.
+
+
+> 
+>> +          total = grub_min (free_memory - RUNTIME_MIN_SPACE, total);
+>> +
+>> +          grub_dprintf ("ieee1275", "fallback for %x bytes of memory (%x requested)\n", total, size);
+>> +
+>> +          grub_machine_mmap_iterate (region_claim, &total);
+>> +          grub_dprintf ("ieee1275", "fallback from fw %s\n", total == 0 ? "succeeded" : "failed");
+>> +        }
+>> +    }
+>> +  else
+>> +    {
+>> +      /* provide padding for a grub_mm_header_t and region */
+>> +      total = size + 48;
+> 
+> Ditto... And then probably total can be dropped too...
+
+Don't we need a parameter to grub_machine_mmap_iterate (region_claim, &total) ?
 
 
     Stefan
-
 > 
->> +  /* Absence of a TPM isn't a failure. */
->> +  if (err != GRUB_ERR_NONE)
+>> +      total = grub_min (free_memory - RUNTIME_MIN_SPACE, total);
+>> +      grub_machine_mmap_iterate (heap_init, &total);
+>> +      grub_dprintf ("ieee1275", "get noncontig memory from fw %s\n", total == 0 ? "succeeded" : "failed");
+>> +    }
+>> +
+>> +  if (total == 0)
 >> +    return GRUB_ERR_NONE;
->> +
->> +  grub_dprintf ("tpm", "log_event, pcr = %d, size = 0x%" PRIxGRUB_SIZE ", %s\n",
->> +		pcr, size, description);
->> +
->> +  if (tpm_version == 2)
->> +    return tpm2_log_event (buf, size, pcr, description);
->> +
->> +  return GRUB_ERR_NONE;
+>> +  else
+>> +    return GRUB_ERR_OUT_OF_MEMORY;
 >> +}
 > 
 > Daniel
+> 
+> [1] https://lists.gnu.org/archive/html/grub-devel/2022-11/msg00147.html
+> [2] https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00115.html
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
