@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p58vV-0004LH-JK
+	id 1p58vV-0004LL-NV
 	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p58vM-0004Im-DP
+ id 1p58vO-0004In-9q
  for grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:44 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p58vJ-0002Tf-3T
- for grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:36 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46998 "EHLO
+ id 1p58vM-0002Tf-Km
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:37 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:47002 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2169645AbiLMRO0 (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 13 Dec 2022 18:14:26 +0100
+ id S2169759AbiLMRQn (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 13 Dec 2022 18:16:43 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 13 Dec 2022 18:14:24 +0100
+Date: Tue, 13 Dec 2022 18:16:41 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Maxim Fomin <maxim@fomin.one>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>,
- "development@efficientek.com" <development@efficientek.com>,
- "ps@pks.im" <ps@pks.im>
-Subject: Re: [PATCH v9] plainmount: Support plain encryption mode
-Message-ID: <20221213171424.lc4drwqkumgjr4sh@tomti.i.net-space.pl>
-References: <Fs7VQnJKnEhx1z52eLtBjeBOIQgil1Wria8bePH95ymrmIax9O_kioKrwjTBVNvi334dGwYDQJVKNz2zCw0l1P0Cl9gEysFsJrVxVgE9IwE=@fomin.one>
+To: Zhang Boyang <zhangboyang.id@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 1/5] font: Check return value of grub_malloc() in
+ ascii_glyph_lookup()
+Message-ID: <20221213171641.zfho5lf6amstagh6@tomti.i.net-space.pl>
+References: <20221205112940.246486-1-zhangboyang.id@gmail.com>
+ <20221205112940.246486-2-zhangboyang.id@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <Fs7VQnJKnEhx1z52eLtBjeBOIQgil1Wria8bePH95ymrmIax9O_kioKrwjTBVNvi334dGwYDQJVKNz2zCw0l1P0Cl9gEysFsJrVxVgE9IwE=@fomin.one>
+In-Reply-To: <20221205112940.246486-2-zhangboyang.id@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,27 +52,17 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 13 Dec 2022 17:18:44 -0000
 
-On Sun, Dec 04, 2022 at 01:15:33PM +0000, Maxim Fomin wrote:
-> From 1b3ff732fd6f5390e85373cf56ebccb61c60c259 Mon Sep 17 00:00:00 2001
-> From: Maxim Fomin <maxim@fomin.one>
-> Date: Sat, 3 Dec 2022 15:15:11 +0000
-> Subject: [PATCH v9] plainmount: Support plain encryption mode
+On Mon, Dec 05, 2022 at 07:29:36PM +0800, Zhang Boyang wrote:
+> There is a problem in ascii_glyph_lookup(). It doesn't check the return
+> value of grub_malloc(). If memory can't be allocated, then NULL pointer
+> will be written to.
 >
-> This patch adds support for plain encryption mode (plain dm-crypt) via
-> new module/command named 'plainmount'.
+> This patch fixes the problem by fallbacking to unknown_glyph in case of
+> grub_malloc() returns NULL.
 >
-> Signed-off-by: Maxim Fomin <maxim@fomin.one>
+> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
 
-In general Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
-
-Though I would be more than happy if you convert all memcpy() calls
-which operate on strings to strcpy(). If you do that feel free to
-add my RB from above to the next/last version of the patch.
-
-> ---
-> Interdiff against v8:
-
-Thank you for this interdiff.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
