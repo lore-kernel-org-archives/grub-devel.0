@@ -1,79 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p54NU-0005tA-Pj
-	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 07:27:22 -0500
+	id 1p55dv-0007Zp-TV
+	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 08:48:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1p54NN-0005sN-Vc
- for grub-devel@gnu.org; Tue, 13 Dec 2022 07:27:14 -0500
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1p54NL-0002Z0-83
- for grub-devel@gnu.org; Tue, 13 Dec 2022 07:27:13 -0500
-Received: from mail-lf1-f69.google.com (mail-lf1-f69.google.com
- [209.85.167.69])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 4270A4433D
- for <grub-devel@gnu.org>; Tue, 13 Dec 2022 12:27:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1670934426;
- bh=XTH+k14fqnms2CgMdgzAupy+vMCdbm/xQTYpWnbcgRk=;
- h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
- To:Cc:Content-Type;
- b=O10olljOPwRdamMaNVT8p8BFLh4gQf+YO6DzGr0Zs4hgG6x8KmerzLYz12TtU+UPk
- uUxVjpRLAk/rJwi0iptzS43Sp/TWoWo6UOF8mhX6C6DlUE36RY1Y66BawkPoDUI0fq
- dv0utJAA7VEQn4fu5ZzPPj3K70nJUqcKxbhIwC0eP+QB1hYIDtgXVSRTkZcIGHeGeW
- 340FTV1E9j+ZGKdnrSJ78WB+RK1fQG3yaQNSbuitI766ANYLdgl/TUMpmGdFX7JmWG
- sOEBRoJsqimB6UiXGRFTD7WGSOXfGWV/OU6Vnt7DPnW9jMCjvnU1CQ0xz+ClsLXdi4
- G/QTBx5+PWcJg==
-Received: by mail-lf1-f69.google.com with SMTP id
- cf15-20020a056512280f00b004a28ba148bbso1089973lfb.22
- for <grub-devel@gnu.org>; Tue, 13 Dec 2022 04:27:06 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=XTH+k14fqnms2CgMdgzAupy+vMCdbm/xQTYpWnbcgRk=;
- b=cpOlGu32KZ5KPJwwh0UGjnOUclRBcAbYbo6BAUe7JqJACbhWAYlRKeQ8QkTm3/XXjT
- iKhaCUV7su1v6q2C9WwhhQnj/wKiXS88O130JwMR0P+OG9FGVGTSHNJxMgXrJy+ELxQW
- JaIqCwyd+X6E5Uipzy4dw2Dd4pT3CrMpERRmIpVCHWmSGZYk986HlC5hupZRICh3/aDf
- fnnZAbZotF5/Wz2hheUlzyqtN56ginDcpf/5XrO4uPXuKwD9K3ldpN/XyJJtMmWXW3zd
- BnDonJaVFKFZ6gmcJ3cFT1UY6WoEqTR1wo2s0o4Gaf6HUwofbDeD89BHOM6/yMmmG4nP
- 15fg==
-X-Gm-Message-State: ANoB5pnw81KzUmxCsixjhTjSQsrQJDTzEnXPqYF4B9c0PBF3pY4cfTF/
- lSK3zVF2BhONhgkI2l+uYGA51SsHE/I9fM595+uEeLW2x/QmT2jm4mee9XUYJmblkjtKU/fYcOJ
- kRxG/XoEJAPDmiVPoMc/iQ3ZmyFtcrusF1G/gQH5vtphI
-X-Received: by 2002:a05:6512:2207:b0:4b5:6e4e:971e with SMTP id
- h7-20020a056512220700b004b56e4e971emr494687lfu.435.1670934425724; 
- Tue, 13 Dec 2022 04:27:05 -0800 (PST)
-X-Google-Smtp-Source: AA0mqf4tMPXm/ZT7hQ+T7kCwXUIpdqtD+VNpwIE34eVc6VFOqbxBes1ZL+wcY8Oh2apc270LV9ay7tn64VcusHEI18A=
-X-Received: by 2002:a05:6512:2207:b0:4b5:6e4e:971e with SMTP id
- h7-20020a056512220700b004b56e4e971emr494682lfu.435.1670934425458; Tue, 13 Dec
- 2022 04:27:05 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1p55dt-0007Y7-48
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 08:48:22 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1p55dr-0007TN-3t
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 08:48:20 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46554 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2159786AbiLMNsO (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 13 Dec 2022 14:48:14 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 13 Dec 2022 14:48:12 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Zhang Boyang <zhangboyang.id@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 1/2] mm: Adjust new region size to take management cost
+ into account
+Message-ID: <20221213134812.4g2guzy57edkx6ra@tomti.i.net-space.pl>
+References: <20221129141734.123708-1-zhangboyang.id@gmail.com>
+ <20221129141734.123708-2-zhangboyang.id@gmail.com>
 MIME-Version: 1.0
-References: <20221209040749.3748-1-jeremy.szu@canonical.com>
- <20221213121001.donusxwflnhhmsyl@tomti.i.net-space.pl>
-In-Reply-To: <20221213121001.donusxwflnhhmsyl@tomti.i.net-space.pl>
-From: Jeremy Szu <jeremy.szu@canonical.com>
-Date: Tue, 13 Dec 2022 20:26:40 +0800
-Message-ID: <CAKzWQkx-WQJMg2zes0Bu6GHahg+r0VPCGreLqm0Y+qgm5pzLDA@mail.gmail.com>
-Subject: Re: [PATCH] loader/i386/linux.c Correct wrong initrd address for debug
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Jeremy Su <os369510@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=185.125.188.122;
- envelope-from=jeremy.szu@canonical.com;
- helo=smtp-relay-internal-0.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20221129141734.123708-2-zhangboyang.id@gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -87,30 +50,155 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Dec 2022 12:27:14 -0000
+X-List-Received-Date: Tue, 13 Dec 2022 13:48:22 -0000
 
-Hi Daniel,
+On Tue, Nov 29, 2022 at 10:17:33PM +0800, Zhang Boyang wrote:
+> When grub_memalign() encounters out-of-memory, it will try
+> grub_mm_add_region_fn() to request more memory from system firmware.
+> However, the size passed to it doesn't take region management cost into
 
-On Tue, Dec 13, 2022 at 8:10 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+s/cost/overhead/? If yes then please fix everything below too...
+
+> account. Adding a memory area of `size` bytes will result in a heap
+
+s/`/"/ Same below if needed...
+
+> region of less than `size` bytes truely avaliable. Thus, the new region
+> might not adequate for current allocation request, confusing
+
+s/might not/may not be/
+
+> out-of-memory handling code.
 >
-> On Fri, Dec 09, 2022 at 12:07:49PM +0800, Jeremy Szu wrote:
-> > From: Jeremy Su <os369510@gmail.com>
-> >
-> > The 'addr' is used to request the memory with specific ranges but the
-> > real loadable address come from the relocator.
-> > Thus, print the final retrieved addresses (virtual and physical) for
-> > initrd.
->
-> Missing SOB but I can add it on your behalf if you are OK with it.
-Sure, please, I apologize for missing it.
->
-> Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
->
-> Daniel
+> This patch introduces GRUB_MM_MAX_COST to address the region management
 
+s/GRUB_MM_MAX_COST/GRUB_MM_MGMT_OVERHEAD/?
 
+> cost (e.g. metadata, alignment). The value of this new constant should
+> make `grub_malloc (size)` always success after a successful call to
 
--- 
-Sincerely,
-Jeremy Su
+s/`grub_malloc (size)`/grub_malloc(size)/
+
+> `grub_mm_init_region (addr, size + GRUB_MM_MAX_COST)`.
+
+s/`grub_mm_init_region (addr, size + GRUB_MM_MAX_COST)`/grub_mm_init_region(addr, size + GRUB_MM_MAX_COST)/
+
+> The new region size is now set to `size + GRUB_MM_MAX_COST`, thus if
+> grub_mm_add_region_fn() succeeded, current allocation request can always
+> success.
+>
+> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
+> ---
+>  grub-core/kern/mm.c       | 15 ++++++++++++---
+>  include/grub/mm_private.h |  9 +++++++++
+>  2 files changed, 21 insertions(+), 3 deletions(-)
+>
+> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+> index ae2279133..973cb6b15 100644
+> --- a/grub-core/kern/mm.c
+> +++ b/grub-core/kern/mm.c
+> @@ -410,7 +410,9 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>  {
+>    grub_mm_region_t r;
+>    grub_size_t n = ((size + GRUB_MM_ALIGN - 1) >> GRUB_MM_ALIGN_LOG2) + 1;
+> +  grub_size_t bound;
+>    int count = 0;
+> +  grub_size_t grow;
+
+grub_size_t bound, grow;
+
+>    if (!grub_mm_base)
+>      goto fail;
+> @@ -418,10 +420,13 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>    if (size > ~(grub_size_t) align)
+>      goto fail;
+>
+> +  /* If largest free chunk in region >= bound, allocation can always success */
+
+I am not sure I understand. Could you expand this comment a bit?
+
+> +  bound = size + align;
+
+I think you should use grub_add() here too...
+
+And doing this you change the allocation behavior below. In original
+algorithm we allocate only size bytes below. I think this should
+not be changed.
+
+>    /* We currently assume at least a 32-bit grub_size_t,
+>       so limiting allocations to <adress space size> - 1MiB
+>       in name of sanity is beneficial. */
+> -  if ((size + align) > ~(grub_size_t) 0x100000)
+> +  if (bound > ~(grub_size_t) 0x100000)
+
+s/bound/limit/?
+
+>      goto fail;
+>
+>    align = (align >> GRUB_MM_ALIGN_LOG2);
+> @@ -443,11 +448,15 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>    switch (count)
+>      {
+>      case 0:
+> +      /* Adjust heap growth to address the region management cost. */
+> +      if (grub_add (bound, GRUB_MM_MAX_COST, &grow))
+
+I think this should happen before limit check above.
+
+> +	goto fail;
+> +
+>        /* Request additional pages, contiguous */
+>        count++;
+>
+>        if (grub_mm_add_region_fn != NULL &&
+> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+>  	goto again;
+>
+>        /* fallthrough  */
+> @@ -462,7 +471,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>             * Try again even if this fails, in case it was able to partially
+>             * satisfy the request
+>             */
+> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
+> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_NONE);
+>            goto again;
+>          }
+>
+> diff --git a/include/grub/mm_private.h b/include/grub/mm_private.h
+> index 96c2d816b..f212110e4 100644
+> --- a/include/grub/mm_private.h
+> +++ b/include/grub/mm_private.h
+> @@ -95,6 +95,15 @@ typedef struct grub_mm_region
+>  }
+>  *grub_mm_region_t;
+>
+> +/*
+> + * Set an upper bound of management cost of each region,
+> + * with sizeof(struct grub_mm_region), sizeof(struct grub_mm_header) and
+> + * any possible alignment or padding taken into account.
+> + * The value should make `grub_malloc (size)` always success after a successful
+> + * call to `grub_mm_init_region (addr, size + GRUB_MM_MAX_COST)`.
+> + */
+> +#define GRUB_MM_MAX_COST 0x1000
+> +
+
+I would define this variable in the following way even if the result
+is the same:
+
+#define GRUB_MM_MGMT_OVERHEAD ALIGN_UP (ALIGN_UP (sizeof (*grub_mm_region_t), GRUB_MM_ALIGN) +
+                                        10 * ALIGN_UP (sizeof (*grub_mm_header), GRUB_MM_ALIGN), 0x1000)
+
+This way it will be more readable what is happening here, i.e. size of
+header of memory region plus size of 10, this is quite arbitrary figure,
+memory block headers aligned to page size (it would be nice to have
+a constant here but it would require more work to make it happen for
+all archs; so, let's use a number for this for time being). It would
+be nice to have relevant comment before GRUB_MM_MGMT_OVERHEAD
+definition too.
+
+And probably it can be defined in grub-core/kern/mm.c instead of
+include/grub/mm_private.h.
+
+Daniel
 
