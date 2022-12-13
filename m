@@ -1,64 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p57qj-0006xg-QF
-	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 11:09:46 -0500
+	id 1p57sp-0000G7-J6
+	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 11:11:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1p57qb-0006wq-Kp
- for grub-devel@gnu.org; Tue, 13 Dec 2022 11:09:39 -0500
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1p57qa-0008CJ-8O
- for grub-devel@gnu.org; Tue, 13 Dec 2022 11:09:37 -0500
-Received: by mail-wm1-x335.google.com with SMTP id
- h8-20020a1c2108000000b003d1efd60b65so8305224wmh.0
- for <grub-devel@gnu.org>; Tue, 13 Dec 2022 08:09:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=9PCn1ujaVWrNxE/RClHl/VjKIDlHIqicpIPHiD/wyxQ=;
- b=fh84q37tSJ75lNwGmMvHTncDyZLVbqB83wbQIZtkX774UL/ptKkQRl+M51yxIuxnS2
- ByLsVOb05QCEx6blTltgIocLPJ99axvZt2H4uCHJ3Zg+G8TNIsBIHCmgjWXfb6/60YO3
- 5OJMWseBaCv6rrIB20Bmc/r2kyfBTGYwEeyZBRvXwJOxWtkjonIAwf9p2+5dvUTu7Z3u
- E/DNqNrvCeYvZH0jZ/AXT1eMCyla1dyldm+JYFoS2bGktnsfmbc5jV0wNda51fOgrG3m
- w8Whtg22z+jD/V9lWhXMpO34EMwrZ5z7EzhoBWftS8XmpNX2QjsJ3Fg159aAc+pxKeHj
- o/nA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=9PCn1ujaVWrNxE/RClHl/VjKIDlHIqicpIPHiD/wyxQ=;
- b=3V+mQv5IouRffmfoydZit5rj/gj6bs+MfG8ifyUNDgt+kH6SXZyVv++jc31aK3DDeL
- r3pE2/48L83cJrCWRD3loWv8jjkxw2I87JPjHgqUbeadlEgASXAwcMAotveUO79CqIq8
- 4x+gHPxJMXWOi+e4l62d6AzMjtMYCS/GNoboUF7yFa3YxKAhdt7XvX+wOiWb6m47u4mu
- v3lZQHIPL14NgXxznzW11OYgVUP0WwmKbhvrqCqU+XCh6RPvcI1UBW6MknyHDbVA6jrA
- uwMj9Pmz6qu2PvKXs7f+ToDRQubFYg0d4MkBDFwq8J43qfofAJgLNpUgQRPMas2wfm1V
- JDdQ==
-X-Gm-Message-State: ANoB5plnUcei93a0rGUrtJyrviVaxMubb2RMvOaUbCQ0VClb/gEemjUr
- CT0Q6eVJBdAMcoezjWCgm82qv2ia2AcYxMNDQt6C2oVYckM=
-X-Google-Smtp-Source: AA0mqf5NysXqN+b5Yif+6Z0vpveRR0m34PzfliQL4D3LyVSbZWSI0Rrdo6acnQPNbKMhCV7mW30O+dkZf89Kfk2SjEI=
-X-Received: by 2002:a1c:4b0a:0:b0:3cf:6c05:b4d5 with SMTP id
- y10-20020a1c4b0a000000b003cf6c05b4d5mr174949wma.120.1670947773814; Tue, 13
- Dec 2022 08:09:33 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1p57sk-0000BA-EA
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 11:11:51 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1p57sh-0000xy-Gb
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 11:11:49 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.95) with esmtps (TLS1.3)
+ tls TLS_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1p57sK-002gdF-Pb; Tue, 13 Dec 2022 17:11:24 +0100
+Received: from dynamic-077-013-133-239.77.13.pool.telefonica.de
+ ([77.13.133.239] helo=[192.168.1.11])
+ by inpost2.zedat.fu-berlin.de (Exim 4.95) with esmtpsa (TLS1.3)
+ tls TLS_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1p57sK-003uHz-JB; Tue, 13 Dec 2022 17:11:24 +0100
+Message-ID: <10a7fd5c-1db4-cb4a-9420-b9bc248b7bd2@physik.fu-berlin.de>
+Date: Tue, 13 Dec 2022 17:11:23 +0100
 MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.5.1
+Subject: Re: [PATCH v2 2/6] ieee1275: drop len -= 1 quirk in heap_init
+Content-Language: en-US
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Stefan Berger <stefanb@linux.ibm.com>, dkiper@net-space.pl
+Cc: development@efficientek.com, diegodo@linux.vnet.ibm.com, dja@axtens.net,
+ sudhakar@linux.ibm.com, nasastry@in.ibm.com
 References: <20221201211201.2915206-1-stefanb@linux.ibm.com>
- <20221201211201.2915206-2-stefanb@linux.ibm.com>
-In-Reply-To: <20221201211201.2915206-2-stefanb@linux.ibm.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 13 Dec 2022 17:09:22 +0100
-Message-ID: <CAEaD8JPG+yBh=+8uUqunPczYTP_MNKJLz5QV2e+iqWw7BC19sw@mail.gmail.com>
-Subject: Re: [PATCH v2 1/6] ieee1275: request memory with ibm,
- client-architecture-support
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2a00:1450:4864:20::335;
- envelope-from=phcoder@gmail.com; helo=mail-wm1-x335.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ <20221201211201.2915206-3-stefanb@linux.ibm.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+In-Reply-To: <20221201211201.2915206-3-stefanb@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 77.13.133.239
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -71,13 +61,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Dec 2022 16:09:42 -0000
+X-List-Received-Date: Tue, 13 Dec 2022 16:11:52 -0000
 
-> +
-> +      if (grub_strncmp (tmp, "IBM,", 4) == 0)
-> +       grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_CAN_TRY_CAS_FOR_MORE_MEMORY);
->      }
+On 12/1/22 22:11, Stefan Berger wrote:
+> From: Daniel Axtens <dja@axtens.net>
+> 
+> This was apparently 'required by some firmware': commit dc9468500919
+> ("2007-02-12  Hollis Blanchard  <hollis@penguinppc.org>").
+> 
+> It's not clear what firmware that was, and what platform from 14 years ago
+> which exhibited the bug then is still both in use and buggy now.
+> 
+> It doesn't cause issues on qemu (mac99 or pseries) or under PFW for Power8.
+> 
+> I don't have access to old Mac hardware, but if anyone feels especially
+> strongly we can put it under some feature flag. I really want to disable
+> it under pseries because it will mess with region merging.
 
-Does it work on all IBM? IBM has a long history of PPC machines. What
-happens when it doesn't?
+I can test this on my iBook G4 but not this week as I am currently not at home.
+
+Adrian
+
+-- 
+  .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer
+`. `'   Physicist
+   `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+
 
