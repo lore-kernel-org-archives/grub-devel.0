@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p58vX-0004Lv-S0
-	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:48 -0500
+	id 1p58va-0004MN-7L
+	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p58vP-0004Iz-Qy
+ id 1p58vR-0004J0-9T
  for grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:44 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p58vO-0002Tf-EL
- for grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:39 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:47010 "EHLO
+ id 1p58vQ-0002Tf-1z
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:41 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:47012 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2159157AbiLMRRW (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 13 Dec 2022 18:17:22 +0100
+ id S2169793AbiLMRRv (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 13 Dec 2022 18:17:51 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 13 Dec 2022 18:17:20 +0100
+Date: Tue, 13 Dec 2022 18:17:49 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Zhang Boyang <zhangboyang.id@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/5] font: Assign null_font to unknown_glyph
-Message-ID: <20221213171707.45zapgbxfrswnzkk@tomti.i.net-space.pl>
+Subject: Re: [PATCH 3/5] font: Reject fonts with negative max_char_width or
+ max_char_height
+Message-ID: <20221213171749.ab6vp3qvr6awzvxn@tomti.i.net-space.pl>
 References: <20221205112940.246486-1-zhangboyang.id@gmail.com>
- <20221205112940.246486-3-zhangboyang.id@gmail.com>
+ <20221205112940.246486-4-zhangboyang.id@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20221205112940.246486-3-zhangboyang.id@gmail.com>
+In-Reply-To: <20221205112940.246486-4-zhangboyang.id@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,10 +52,10 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 13 Dec 2022 17:18:44 -0000
 
-On Mon, Dec 05, 2022 at 07:29:37PM +0800, Zhang Boyang wrote:
-> Like glyphs in ascii_font_glyph[], assign null_font to
-> unknown_glyph->font in order to prevent grub_font_get_*() from
-> dereferencing NULL pointer.
+On Mon, Dec 05, 2022 at 07:29:38PM +0800, Zhang Boyang wrote:
+> If max_char_width or max_char_height is negative, bad values might be
+> propagated by grub_font_get_max_char_width() or
+> grub_font_get_max_char_height(). Prevent this from happening.
 >
 > Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
 
