@@ -1,42 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p58W2-0001YI-AQ
-	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 11:52:26 -0500
+	id 1p58vV-0004LH-JK
+	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p58Vz-0001Xz-Qi
- for grub-devel@gnu.org; Tue, 13 Dec 2022 11:52:23 -0500
+ id 1p58vM-0004Im-DP
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:44 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p58Vy-0001ur-9N
- for grub-devel@gnu.org; Tue, 13 Dec 2022 11:52:23 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46956 "EHLO
+ id 1p58vJ-0002Tf-3T
+ for grub-devel@gnu.org; Tue, 13 Dec 2022 12:18:36 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46998 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2159157AbiLMQwS (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 13 Dec 2022 17:52:18 +0100
+ id S2169645AbiLMRO0 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 13 Dec 2022 18:14:26 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 13 Dec 2022 17:52:12 +0100
+Date: Tue, 13 Dec 2022 18:14:24 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Zhang Boyang <zhangboyang.id@gmail.com>
-Cc: Markus Scholz <scholz@novelsense.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: AW: AW: Adding --set to videoinfo to retrieve current video
- resolution
-Message-ID: <20221213165212.2untsjbn2qkaqxto@tomti.i.net-space.pl>
-References: <032301d8de3f$990fe010$cb2fa030$@novelsense.com>
- <20221020173602.ls3hbhtnwhis4mrl@tomti.i.net-space.pl>
- <00f501d8e79b$1073c7c0$315b5740$@novelsense.com>
- <45d8f1f2-9df5-fda8-d003-d61aef4f83e1@gmail.com>
- <00a001d9097d$7dd0d3e0$79727ba0$@novelsense.com>
- <ec2ce3b8-ab81-ac3d-0c92-2d430eeb3b6f@gmail.com>
- <CAHrgMXxYKRVGu9rzACrFRp+_2LL4Br_AAfcpLUL915OmwHNdjA@mail.gmail.com>
- <11c0f4f4-2b6a-c632-d2b5-7da7c9c8ffd6@gmail.com>
+To: Maxim Fomin <maxim@fomin.one>
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>,
+ "development@efficientek.com" <development@efficientek.com>,
+ "ps@pks.im" <ps@pks.im>
+Subject: Re: [PATCH v9] plainmount: Support plain encryption mode
+Message-ID: <20221213171424.lc4drwqkumgjr4sh@tomti.i.net-space.pl>
+References: <Fs7VQnJKnEhx1z52eLtBjeBOIQgil1Wria8bePH95ymrmIax9O_kioKrwjTBVNvi334dGwYDQJVKNz2zCw0l1P0Cl9gEysFsJrVxVgE9IwE=@fomin.one>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <11c0f4f4-2b6a-c632-d2b5-7da7c9c8ffd6@gmail.com>
+In-Reply-To: <Fs7VQnJKnEhx1z52eLtBjeBOIQgil1Wria8bePH95ymrmIax9O_kioKrwjTBVNvi334dGwYDQJVKNz2zCw0l1P0Cl9gEysFsJrVxVgE9IwE=@fomin.one>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -57,50 +50,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Dec 2022 16:52:24 -0000
+X-List-Received-Date: Tue, 13 Dec 2022 17:18:44 -0000
 
-On Tue, Dec 13, 2022 at 07:06:51PM +0800, Zhang Boyang wrote:
-> Hi,
+On Sun, Dec 04, 2022 at 01:15:33PM +0000, Maxim Fomin wrote:
+> From 1b3ff732fd6f5390e85373cf56ebccb61c60c259 Mon Sep 17 00:00:00 2001
+> From: Maxim Fomin <maxim@fomin.one>
+> Date: Sat, 3 Dec 2022 15:15:11 +0000
+> Subject: [PATCH v9] plainmount: Support plain encryption mode
 >
-> On 2022/12/12 19:09, Markus Scholz wrote:
-> > Hi,
-> >
-> > thank you again for your reply and explanation. Despite the different
-> > focus, I am still looking forward to try out your additions.
-> >
-> > Regarding my videoinfo patch I submitted them using git to the mailing
-> > list. What is the best way forward here?
-> >
+> This patch adds support for plain encryption mode (plain dm-crypt) via
+> new module/command named 'plainmount'.
 >
-> Maybe the only thing what can do now is wait... If you think the maintainers
-> forget you patches, you can resend them like [PATCH RESEND 1/1] after few
-> days/weeks.
->
-> > Since its just a single file and no deep changes maybe the effort is no too
-> > much... Would you be so kind/able to review them or should I reach out to
-> > Daniel for this?
->
-> I'm not a maintainer of GRUB, so I'm not sure whether I have rights to send
-> Reviewed-By tags. Although I think I can give some advice for these patches.
+> Signed-off-by: Maxim Fomin <maxim@fomin.one>
 
-I am OK with everybody giving RB if them reviewed patches and they seem
-OK with the code. Though I reserve right to add some more comments and final
-decision to include or not the patch in the upstream.
+In general Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
 
-> I think you can reach out to Daniel if you think these patches are
-> forgotten.
+Though I would be more than happy if you convert all memcpy() calls
+which operate on strings to strcpy(). If you do that feel free to
+add my RB from above to the next/last version of the patch.
 
-I try to follow this (and other) threads but I count on you to work out
-final solution. If I see anything which does not work for me I will jump
-in and comment. When the patch set is ready for my review drop me a line
-and I will take a look at it.
+> ---
+> Interdiff against v8:
 
-> > Since I am new to the grub process I am not sure how to get the changes in.
->
-> I'm also new to GRUB (and other open source projects).... So please forgive
-> me if I said something misleading.
-
-You are doing good guys. Thank you!
+Thank you for this interdiff.
 
 Daniel
 
