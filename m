@@ -1,85 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5Yyk-0002BK-NP
-	for mharc-grub-devel@gnu.org; Wed, 14 Dec 2022 16:07:50 -0500
+	id 1p5ZWS-00081f-7b
+	for mharc-grub-devel@gnu.org; Wed, 14 Dec 2022 16:42:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1p5WuS-0006bV-5j
- for grub-devel@gnu.org; Wed, 14 Dec 2022 13:55:16 -0500
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1p5ZWR-00081T-8j
+ for grub-devel@gnu.org; Wed, 14 Dec 2022 16:42:39 -0500
+Received: from mout.gmx.net ([212.227.15.19])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1p5WuP-0001Dl-Si
- for grub-devel@gnu.org; Wed, 14 Dec 2022 13:55:15 -0500
-Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 2BEHFe7m019915; Wed, 14 Dec 2022 18:55:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : date : message-id : in-reply-to : references : mime-version :
- content-transfer-encoding; s=corp-2022-7-12;
- bh=aOzdgiaw4mLHF9qxrzJFhv04w3Qw4i7JtLJbg28Fd30=;
- b=0da/37dW0KmX2oQyWSjge/A0HdgRn/FwwtJhQGJ73MNE/b4V1ovJGH8WyN6bXy352XZg
- 4jg+/iflvxLGqQJdgmTRM/yNdMLXlMMhNnuJbLQwELh6BFAucKatl6JeNGGlJ9qXzylq
- vOGn2UE7dlOFFuapj+ytdDTxoH5IrleLQ3NZuwxu0Ak/26kADPLarkYmk44/sV3NpATA
- nAdS6rwLHraQhTmcJhKAQDA58PjZCw4VpXABLRRlUKoAk2iE9QiaqRCHRvfqrlyGvILs
- +x5Fg3CE7WIzD0LdjOKm7EdLA1XlABpJUdHcgWgswmYiO/ry8BvW16HRMVs0LoI0OaZG rA== 
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3meyewu3dy-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 14 Dec 2022 18:55:08 +0000
-Received: from pps.filterd
- (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 2BEIRRfu025106; Wed, 14 Dec 2022 18:55:08 GMT
-Received: from pps.reinject (localhost [127.0.0.1])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 3meyemrrp0-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 14 Dec 2022 18:55:08 +0000
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 2BEIt7qH022433;
- Wed, 14 Dec 2022 18:55:07 GMT
-Received: from localhost
- (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
- [100.100.250.72])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
- 3meyemrrnk-1; Wed, 14 Dec 2022 18:55:07 +0000
-From: Lidong Chen <lidong.chen@oracle.com>
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1p5ZWP-0004dT-Hh
+ for grub-devel@gnu.org; Wed, 14 Dec 2022 16:42:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
+ t=1671054135; bh=fg+agc3S+iFwd9D7yn4TFGPU2NhGnvDHzUR6zdCpam8=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=oynf2iwdJVp2UrXR2idwPX/3O8incssLFn0LlgVDlGMOy9fHwXTKf2QtSSdvKcs2W
+ m68L7W4wGqCbdiH2jwdGFos+STDago+8kPGWBL8RX/evFUlgYF17Z3HxcbHaDslMpX
+ tBWMaTnggm8BvIFdUSEKwIB2f7HX5xOwUxDmo/sXAsNpmyRO+Bq64jO+laRCuZhqmG
+ h5W9XSsX6tocWesvENOh8OhDpyF70YikDbclm9CUFuSla+leaSAFjm8o9MhsLXjnWz
+ A6QMU1BSy4wLi2ZjTb9F6io4W8QsDqquLcQ41wOOKbkwFm1tVzgNZU/ficvMgnXRfv
+ CECK2tZmJ3ruQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from scdbackup.webframe.org ([84.179.236.73]) by mail.gmx.net
+ (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1N4zAs-1oxyqZ1tP2-010siB; Wed, 14 Dec 2022 22:42:15 +0100
+Date: Wed, 14 Dec 2022 22:42:55 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Cc: scdbackup@gmx.net, fengtao40@huawei.com, yanan@huawei.com,
+Subject: Re: [PATCH 0/4] fs/iso9660: Fix out-of-bounds read
+Content-Type: text/plain; charset="utf-8"
+Cc: lidong.chen@oracle.com, fengtao40@huawei.com, yanan@huawei.com,
  daniel.kiper@oracle.com, lichenca2005@gmail.com
-Subject: [PATCH 4/4] fs/iso9660: Incorrect check for entry boudary
-Date: Wed, 14 Dec 2022 18:55:05 +0000
-Message-Id: <e5fe682dae779975cfb764a3f6dfdbe46d1e4c61.1671042887.git.lidong.chen@oracle.com>
-X-Mailer: git-send-email 2.31.1
-In-Reply-To: <cover.1671042887.git.lidong.chen@oracle.com>
 References: <cover.1671042887.git.lidong.chen@oracle.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.205,Aquarius:18.0.923,Hydra:6.0.545,FMLib:17.11.122.1
- definitions=2022-12-14_09,2022-12-14_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
- malwarescore=0 phishscore=0
- mlxlogscore=999 suspectscore=0 spamscore=0 adultscore=0 bulkscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2212070000
- definitions=main-2212140154
-X-Proofpoint-GUID: ffTCrYR8rqGvUlh6uASklQbJw5SN5y86
-X-Proofpoint-ORIG-GUID: ffTCrYR8rqGvUlh6uASklQbJw5SN5y86
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=lidong.chen@oracle.com; helo=mx0a-00069f02.pphosted.com
+In-Reply-To: <cover.1671042887.git.lidong.chen@oracle.com>
+Message-Id: <21224390031459650913@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:E01W9VVOiry2azPk3uu/l1zfKDzpYClUfy/bjsth3Se+Jo2LT2J
+ Im4d48IeYzeTrL3GbZs4aMxzGeHvPnSYdFP0x/OQZ0a9ji3+AsecY2pFNFkU7ttKuxy8cLH
+ CG42i0jb1fUxq96/brxwmMYylvDNUhqRogDCZzH62Ev3aNRXkWBIjJ/G/JyDuMApY8BfmER
+ qKmhmnF1pNPZHAoxNsiPQ==
+UI-OutboundReport: notjunk:1;M01:P0:VN4dkULS4P0=;VSyqL5ToX6TVl4OgAGJX8uihDZh
+ AWXo3KKIQLnMF4D7LNHxKu7CXU0ZL9/6jVy5RyGVdejKG1R8XxS6wswSEbiuGpQaF7i2uiw2B
+ vWQxmsdD3g9oh46Y7RVlzQicISbSYC8PU8SPUnhp8p2plgZC4e5U3Ism0UMCp7umDTWzWxLE/
+ pw8oac+zHq/T6xwYZZyIaX6lj+ERQBLlT7Ls+s4RJSvYJpCMT9CvSocd7QQmjbguhhuIlH9ur
+ o5mLd7C3vsmZR+qKO+xM5JQsMMG4eT59LfHdI9toNvXM8zGldgg9s2l6a5Vr9f7GpngeY9rez
+ pwORB3UYAtTa0Y6LdYUEXh/FaJhJfuMci3Q6eQyQGzzbQNG/TLYNECtdpxXSTwRi44iPcGv3u
+ z0e5ODonU+/d++iPEpQTbZ/DTpS6DAhQIDZnaFPIo32TRSACKIOV9Jl5LzUJvsSRVPiAFjnUl
+ vXtjSRD7l8WoZKPWwNAddGsmZ67wUvrr4/c/wexIHy1mewvKJpsSCW2do0BNunRq3uyaRCNp/
+ F9/bjI8HHFtwzB3Yy1T2I1Xwmn4wP2vxoZxQL9RHpJa4OhJI6Th0fM/h5ZmXBxtRB8N/dlLXE
+ 76nqrm85gnYN8f4KRQoKR5C/54BfY9zaC1sn4srNoWsuopjOlRjYjm5ITNYeBCkd9Xuk43jOB
+ P6/NP1rV8EUyH6FMaFJuNyaWNiwboUo9VobwQPQOnTehuqJaO3Xt551Vgjtky7azBkgr0UQj+
+ 21d5MdOk3sr/k+dxglC5fsH+1GfnD84Y/7UDrdTwa2Ne4e85a8VpVLZ+oRiXBIEfh1njVC4r9
+ iemOcLn0Hx4bCk5w77jZJ0qPOiJDpZ0Bk7vxaeCKW80rlDvs3IZOBdPS8OGw4uc292ZxGCtcz
+ Qay1TScp8nbMwp1JF8wwJ8ZEOxZAKjTKKoAVb6KIJuMJcFNG49llIEqGxVMdONGALhzyAk1Xw
+ y2tx1V+ASSTAIC39XS3Xxn0ZZgQ=
+Received-SPF: pass client-ip=212.227.15.19; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Wed, 14 Dec 2022 16:07:43 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -91,64 +72,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Dec 2022 18:55:18 -0000
+X-List-Received-Date: Wed, 14 Dec 2022 21:42:39 -0000
 
-An entry consists of the entry info and the component area.
-The entry info should take up 5 bytes instead of sizeof (*entry).
-The area after the first 5 bytes is the component area. The code
-uses the sizeof (*entry) to check the boundary which is incorrect.
-Also, an entry may not have component record. Added a check for
-for the component length before reading the component record.
+Hi,
 
-Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
----
- grub-core/fs/iso9660.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+i will review the patches hopefully tomorrow.
 
-diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-index 67aa8451c..af432ee82 100644
---- a/grub-core/fs/iso9660.c
-+++ b/grub-core/fs/iso9660.c
-@@ -662,10 +662,22 @@ susp_iterate_dir (struct grub_iso9660_susp_entry *entry,
-   else if (grub_strncmp ("SL", (char *) entry->sig, 2) == 0)
-     {
-       unsigned int pos = 1;
-+      unsigned int csize;
- 
+But in [PATCH 2/4] and [4/4] i stumble over the statement that a SUSP
+entry has 5 bytes of size.  This is not true. The minimum size is 4.
+In SUSP there are "Padding" PD (if its byte LEN_PD is 0) and "Stop" ST,
+which have 4 bytes. In RRIP there is "Relocated" RE.
+Other SUSP-compliant protocols could define 4-byte entries, too.
+
+I will have to analyze the patches whether the assumption of 5 bytes
+minimum can cause real harm.
+
+But i see at least two inappropriate applications of the minimum size:
+
+In [2/4] a RRIP NM entry is processed:
+  -         csize = entry->len - 5;
+  +         csize = entry->len - GRUB_ISO9660_SUSP_HEADER_SZ;
+The number 5 is meant to skip over the 4 bytes of SUSP header and the one
+byte of "FLAGS" to reach to the "NAME CONTENT" bytes. This is specific to
+NM (version 1, to be exacting), not to SUSP in general.
+I propose to leave the 5 as is.
+
+In [4/4] a RRIP SL entry is processed:
 -      /* The symlink is not stored as a POSIX symlink, translate it.  */
 -      while (pos + sizeof (*entry) < entry->len)
 +      /* The symlink is not stored as a POSIX symlink, translate it. */
 +      while ((pos + GRUB_ISO9660_SUSP_HEADER_SZ) < entry->len)
- 	{
-+	  /*
-+	   * entry->len is GRUB_ISO9660_SUSP_HEADER_SZ plus the
-+	   * length of the 'Component Record'. The length of the
-+	   * record is 2 (pos and pos + 1) plus the actual record
-+	   * starting at pos + 2. pos stores the 'Component Flags',
-+	   * pos + 1 specifies the length of actual record.
-+	   */
-+          csize = entry->data[pos + 1] + 2;
-+          if (csize + GRUB_ISO9660_SUSP_HEADER_SZ > entry->len)
-+            break;
-+
- 	  /* The current position is the `Component Flag'.  */
- 	  switch (entry->data[pos] & 30)
- 	    {
-@@ -681,8 +693,11 @@ susp_iterate_dir (struct grub_iso9660_susp_entry *entry,
- 		      return grub_errno;
- 		  }
- 
--		add_part (ctx, (char *) &entry->data[pos + 2],
--			  entry->data[pos + 1]);
-+		if (entry->data[pos + 1] > 0)
-+		  {
-+		    add_part (ctx, (char *) &entry->data[pos + 2],
-+			      entry->data[pos + 1]);
-+		  }
- 		ctx->was_continue = (entry->data[pos] & 1);
- 		break;
- 	      }
--- 
-2.35.1
+At least in a quick test in GNU/Linux userspace
+  struct grub_iso9660_susp_entry {
+    uint8_t sig[2];
+    uint8_t len;
+    uint8_t version;
+    uint8_t data[0];
+  };
+has sizeof 4, not 5.
+So i see the risk that this change alters program behavior in situations
+where we don't perceive a problem yet.
+
+It is too late in the evening to analyze what sizeof(*entry) has to do
+with reading the component records of SL. The component records are the
+components of the link target path with 2 bytes header plus the name
+bytes. So a size of 3 is plausible like in .../b/... Even a size of 2
+is not totally illegal, as Linux allows paths like ...//....
+
+
+Have a nice day :)
+
+Thomas
 
 
