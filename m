@@ -1,68 +1,84 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5RHH-0007ku-JO
-	for mharc-grub-devel@gnu.org; Wed, 14 Dec 2022 07:54:27 -0500
+	id 1p5Rhy-0001Kg-B9
+	for mharc-grub-devel@gnu.org; Wed, 14 Dec 2022 08:22:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scholz@novelsense.com>)
- id 1p5RHF-0007kZ-SE
- for grub-devel@gnu.org; Wed, 14 Dec 2022 07:54:25 -0500
-Received: from mo4-p01-ob.smtp.rzone.de ([81.169.146.167])
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1p5Rhw-0001KB-Fk
+ for grub-devel@gnu.org; Wed, 14 Dec 2022 08:22:00 -0500
+Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scholz@novelsense.com>)
- id 1p5RHC-0002OD-5v
- for grub-devel@gnu.org; Wed, 14 Dec 2022 07:54:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1671022457;
- s=strato-dkim-0002; d=novelsense.com;
- h=Message-ID:Date:Subject:In-Reply-To:References:Cc:To:From:Cc:Date:
- From:Subject:Sender;
- bh=41Wvys2KzaSJCEBS+QBGPkK02oPrblPEXfMtv6fKxM0=;
- b=dQi0uMdQMov2b4oASoWkfLnMf+SsLhv2RbMg1OZF5cCj5Zt/dpPoE9gmIO9i9/29GA
- KVHT3UBShx1s0i1GkXNHzb+mOmg1U1sGMCT7AdSfRXxWD41ZGYhKKoefVNC0mGrOHtmU
- QttQrcAtHMCWG+Eye8g7KXMwEOAm4jQFRO7WYcSrsfzQDQxdPMLAQNr/ii3j2ch9LJJq
- Z6pT6+r3Wz3HUbtwA2OFDyxlsSDeB97d0GfWjBtfRSQjv2JGjC1GJgDZSSsTe6/oTH15
- rFIKx71b3chTHfg/Gt4vqjtQ6aip97SFR2j7Xf4Tjv0hiUOB4sQsOhls+TAKOC0wheBt
- ve7Q==
-Authentication-Results: strato.com;
-    dkim=none
-X-RZG-AUTH: ":P28MekyyW/FuRqQOhYGtJMr0YcvcIev3suY5UMBvEvA20G1vQGGVl+SI6/tR6fR0V1lZFnou2Tw="
-X-RZG-CLASS-ID: mo01
-Received: from DESKTOP0NC8IKQ by smtp.strato.de (RZmta 48.2.1 AUTH)
- with ESMTPSA id m281d2yBECsGT35
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256 bits))
- (Client did not present a certificate);
- Wed, 14 Dec 2022 13:54:16 +0100 (CET)
-From: "Markus Scholz" <scholz@novelsense.com>
-To: "'Zhang Boyang'" <zhangboyang.id@gmail.com>
-Cc: "'The development of GNU GRUB'" <grub-devel@gnu.org>
-References: <032301d8de3f$990fe010$cb2fa030$@novelsense.com>
- <20221020173602.ls3hbhtnwhis4mrl@tomti.i.net-space.pl>
- <00f501d8e79b$1073c7c0$315b5740$@novelsense.com>
- <45d8f1f2-9df5-fda8-d003-d61aef4f83e1@gmail.com>
- <00a001d9097d$7dd0d3e0$79727ba0$@novelsense.com>
- <ec2ce3b8-ab81-ac3d-0c92-2d430eeb3b6f@gmail.com>
- <CAHrgMXxYKRVGu9rzACrFRp+_2LL4Br_AAfcpLUL915OmwHNdjA@mail.gmail.com>
- <11c0f4f4-2b6a-c632-d2b5-7da7c9c8ffd6@gmail.com>
-In-Reply-To: <11c0f4f4-2b6a-c632-d2b5-7da7c9c8ffd6@gmail.com>
-Subject: AW: AW: AW: Adding --set to videoinfo to retrieve current video
- resolution
-Date: Wed, 14 Dec 2022 13:54:13 +0100
-Message-ID: <004201d90fbb$2cb37640$861a62c0$@novelsense.com>
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1p5Rht-0004p0-0u
+ for grub-devel@gnu.org; Wed, 14 Dec 2022 08:21:59 -0500
+Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com
+ [209.85.208.71])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 190954432A
+ for <grub-devel@gnu.org>; Wed, 14 Dec 2022 13:21:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1671024113;
+ bh=oUFwrHbTuS4PxDfMqSi1V8zUp7Dx2CHi1RZbbh3eo9U=;
+ h=Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type;
+ b=NX98wt2p6jWQ30wO7H/WHjLdrpTztf0U54gi3JPVIi79z2o/WKQ3EYDkS5AarrRCc
+ R8Bi9ndPH7zLvJqPFRrpDrNTmbGgxs96xLNPNzQEbFeJwo37Mtxb/OZQiENbOkZWCC
+ HeFYiGdGbdgMFZCDZrPXCz+bBUzJte5bW9TPdf3Th1UzgMo8ch22yV9vdtSWAsIdnF
+ 2Rd0/YGcSF6LWDWcYqYk7Gjh4MH16LWfhnNaOe77tAosdcoBxEy3iBwlbVa4EPLpFG
+ 6TcNffFNfcwPFn3+GJjm1SI5sQeyxqsi+F8sJ1wHwJA6kedxrYBVWJtcIvt6mQ3rz9
+ 4NK/KDYM/beGQ==
+Received: by mail-ed1-f71.google.com with SMTP id
+ b13-20020a056402350d00b00464175c3f1eso9534636edd.11
+ for <grub-devel@gnu.org>; Wed, 14 Dec 2022 05:21:53 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-disposition:mime-version:accept-language:message-id:subject
+ :cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=oUFwrHbTuS4PxDfMqSi1V8zUp7Dx2CHi1RZbbh3eo9U=;
+ b=E+UtSiGpjQ3i4KtIqL7dsKzZaiyW/+9O0z14Wxye0gyP8/Jg/N8S0BQWvsCCIoWXqN
+ XII9/AzIneNJwz9D6fTYes+KeU/TeNlWCO8+DT+kH2tPHUNl9TtsQeH8e/J/oPCiMVQM
+ m4gG0SfSqBg7d0G7ndI1FCTziLDySqS6ruxaePxEaZA/DINhehoBresdtk48jTHcfmw+
+ xQoSNRcF69yHyNnvDb5TN/c7kCPHOcb98PlAEar9Vbt87VvaGtXlL2d+1pbhgabRBWHs
+ MLcptsO7u307wIAv3gGn4PjeA5CV0kiQY9SKLc1csNll4i8AGHHQNxkVnzUFfm2yieNU
+ zyhw==
+X-Gm-Message-State: ANoB5pmBypgNAkd1UGIDEuD6zbciVbnfsX5TyDK6+vqfVK24LCD2nhgn
+ rhilfDgevMo0bZhsTG17eLykVAleTg/6RGhvLP+HCJUoHj4K9IRQsechaktenvDDT+bUuKD0WRn
+ 2k/PvXkqR3CIKjXVRg3HLfnmjg1Pj
+X-Received: by 2002:aa7:dbd1:0:b0:461:1a4b:60df with SMTP id
+ v17-20020aa7dbd1000000b004611a4b60dfmr21021957edt.24.1671024111950; 
+ Wed, 14 Dec 2022 05:21:51 -0800 (PST)
+X-Google-Smtp-Source: AA0mqf7bV/Qm6zyPaG6cClDJLyiOj7mPR7cuiD8TwFUCgY0lZkRbYKY/AG1n2gt0IUmLQkf5vKV6UA==
+X-Received: by 2002:aa7:dbd1:0:b0:461:1a4b:60df with SMTP id
+ v17-20020aa7dbd1000000b004611a4b60dfmr21021943edt.24.1671024111656; 
+ Wed, 14 Dec 2022 05:21:51 -0800 (PST)
+Received: from jak-t14-g3 ([2a02:908:2812:7d20:8d5b:9b04:1378:87b8])
+ by smtp.gmail.com with ESMTPSA id
+ c12-20020a170906340c00b007c0f2c4cdffsm5900840ejb.44.2022.12.14.05.21.50
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 14 Dec 2022 05:21:50 -0800 (PST)
+Date: Wed, 14 Dec 2022 14:21:49 +0100
+From: Julian Andres Klode <julian.klode@canonical.com>
+To: grub-devel@gnu.org
+Cc: Jeremy Szu <jeremy.szu@canonical.com>
+Subject: Handling large allocations (bypassing mm?)
+Message-ID: <20221214132149.2tbx3qla75g7yhns@jak-t14-g3>
+Accept-Language: de-DE, de, en-GB, en-US, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: AQFLl7k4ZvZDucrDEG2kx8inGONqLAJc4q4AAbFSLBAB5NZkcQMjuqLhAlJ2bPYCf1zVvQIFaCm3rwjRZ7A=
-Content-Language: de
-Received-SPF: none client-ip=81.169.146.167;
- envelope-from=scholz@novelsense.com; helo=mo4-p01-ob.smtp.rzone.de
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="batpyxnnyn5e6b6j"
+Content-Disposition: inline
+Received-SPF: pass client-ip=185.125.188.122;
+ envelope-from=julian.klode@canonical.com;
+ helo=smtp-relay-internal-0.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -75,456 +91,171 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Dec 2022 12:54:26 -0000
+X-List-Received-Date: Wed, 14 Dec 2022 13:22:00 -0000
 
-Dear Zhang,
 
-thank you a lot for your advice and review!
-I will address the pointed out improvements and then ask Daniel
-(as he suggested) to take a look.
-
-Thanks again & best
-Markus
-
------Urspr=C3=BCngliche Nachricht-----
-Von: Zhang Boyang <zhangboyang.id@gmail.com>=20
-Gesendet: Dienstag, 13. Dezember 2022 12:07
-An: Markus Scholz <scholz@novelsense.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Betreff: Re: AW: AW: Adding --set to videoinfo to retrieve current video =
-resolution
+--batpyxnnyn5e6b6j
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
 Hi,
 
-On 2022/12/12 19:09, Markus Scholz wrote:
-> Hi,
->=20
-> thank you again for your reply and explanation. Despite the different=20
-> focus, I am still looking forward to try out your additions.
->=20
-> Regarding my videoinfo patch I submitted them using git to the mailing =
+so I want to bring this discussion here that I had mostly with myself
+in the past days on IRC.
 
-> list. What is the best way forward here?
->=20
+As some of you know, we had a couple issues with large initrds in
+Ubuntu, Jeremy posted a patch series earlier about mmunlimited.
 
-Maybe the only thing what can do now is wait... If you think the =
-maintainers forget you patches, you can resend them like [PATCH RESEND =
-1/1] after few days/weeks.
+I wanted to propose a more fine-grained approach, as well as a
+more generic approach to handling large allocations.
 
-> Since its just a single file and no deep changes maybe the effort is=20
-> no too much... Would you be so kind/able to review them or should I=20
-> reach out to Daniel for this?
+The first issue one experiences when opening large initrds is
+that grub_file_open() calls grub_verifier_open() which simply
+grub_malloc()s a buffer for the size of the file.
 
-I'm not a maintainer of GRUB, so I'm not sure whether I have rights to =
-send Reviewed-By tags. Although I think I can give some advice for these =
-patches.
+Later, for initrd, we have to allocate it a second time, in
+the upstream tree that happens via relocator, in the rhboot
+tree it allocates directly from EFI.
 
-I think you can reach out to Daniel if you think these patches are =
-forgotten.
+Now my basic proposal is quite simple: We make grub_malloc()
+and that relocator allocation code bypass the grub memory
+management altogether and just do raw EFI page allocations
+(provide two function pointers grub_mm_allocate_pages and
+grub_mm_free_pages, and just call them if allocation size
+is large[1]). e.g. at the start of grub_malloc:
 
-> Since I am new to the grub process I am not sure how to get the =
-changes in.
+    if (len > @100 pages@ && grub_mm_allocate_pages !=3D NULL) {
+        ret =3D grub_mm_allocate_pages_below(@4GB@, ..., ROUND_TO_PAGES(siz=
+e));
+        if (ret =3D=3D NULL)
+            ret =3D grub_mm_allocate_pages_below(@infinity@, ..., ROUND_TO_=
+PAGES(size));
+        return ret;
+    }
 
-I'm also new to GRUB (and other open source projects).... So please =
-forgive me if I said something misleading.
+Allocating those below 4GB and only falling back to >4GB when we
+run out of space allows us to avoid most issues where DMA fails
+above 4GB.
 
-Best Regards,
-Zhang Boyang
+But then we also patch grub_file_read() to check if the target buffer
+is located above 4GB and if so, use bounce buffers to copy
+data so that we avoid even more of those issues, so we add to
+the start of it something like:
+
+    if ((grub_addr_t) buf > @4GB@) {
+        return read_bufferedfile, buf. len)
+    }
+
+where grub_file_read_with_buffer is like in rhboot's EFI loader:
+
+    #define BOUNCE_BUFFER_MAX 0x1000000ull
+
+    static grub_ssize_t
+    read_buffered(grub_file_t file, grub_uint8_t *bufp, grub_size_t len)
+    {
+      grub_ssize_t bufpos =3D 0;
+      static grub_size_t bbufsz =3D 0;
+      static char *bbuf =3D NULL;
+
+      if (bbufsz =3D=3D 0)
+        bbufsz =3D MIN(BOUNCE_BUFFER_MAX, len);
+
+      while (!bbuf && bbufsz)
+        {
+          bbuf =3D grub_malloc(bbufsz);
+          if (!bbuf)
+        bbufsz >>=3D 1;
+        }
+      if (!bbuf)
+        grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("cannot allocate bounce buff=
+er"));
+
+      while (bufpos < (long long)len)
+        {
+          grub_ssize_t sz;
+
+          sz =3D grub_file_read (file, bbuf, MIN(bbufsz, len - bufpos));
+          if (sz < 0)
+        return sz;
+          if (sz =3D=3D 0)
+        break;
+
+          grub_memcpy(bufp + bufpos, bbuf, sz);
+          bufpos +=3D sz;
+        }
+
+      return bufpos;
+    }
 
 
->=20
-> Thank you and best
-> Markus
->=20
->=20
-> Zhang Boyang <zhangboyang.id@gmail.com> schrieb am Sa., 10. Dez. 2022,
-> 12:32:
->=20
->> Hi,
->>
->> On 2022/12/6 22:17, Markus Scholz wrote:
->>> Hi Zhang,
->>>
->>> now I need to apologize for my very late reply.. sorry!
->>> I saw that you also went ahead as you said with committing the=20
->>> highdpi
->> patches.
->>>
->>> Anyways, regarding the high DPI question:
->>> until now we have mostly focused on different screen resolutions in=20
->>> our
->> customer offerings and simply chose the font
->>> size based on visual testing. So we did not attempt to solve this
->> "mathematically".
->>>
->>> E.g. right now use:
->>> - x_res >=3D 1024; bootmenu font ubuntu regular 20 (large theme)
->>> - x_res =3D=3D 1204; bootmenu font ubuntu regular 17 (medium theme)
->>> - x_res < 1024 & unknown ; bootmenu font ubuntu regular 15 (small=20
->>> theme)
->>>
->>> I don=E2=80=99t know if this helpful for you but that=E2=80=99s the =
-current state we=20
->>> are
->> using to keep
->>> the text readable given different resolutions. Of course, for the
->> different fonts/themes
->>> (small, medium, large) the screens still look different i.e. the=20
->>> user
->> experience is not consistent.
->>> Maybe using your highDPI patch it will become much easier to make=20
->>> the appearance consistent and more appealing across different
->> screen resolutions.
->>>
->>
->> Thanks for explaining your solution. My font scaling patches can't=20
->> give user consistent experience, because it only accept integer =
-scaling factors.
->>
->> By the way, Debian CDs use a fixed 800x600 resolution as far as I=20
->> know, and the user experience is consistent. However, its appearance=20
->> is blurry and this doesn't work on buggy firmwares which do not allow =
+Now we still end up allocating each file twice, but we allocate
+and release the verifier copy to the EFI system. This means that
+we allocate a lot less regions and have outsourced the problem
+of releasing the memory after it's been used to the firmware :)
 
->> to switch to
->> 800x600 resolution.
->>
->>> Note that we exclusively use gfxmode for our application, avoiding=20
->>> text
->> mode.
->>> We believe that, for our application, this gives a much more=20
->>> polished
->> and mature look&feel.
->>>
->>
->> Unfortunately my patches only work on gfxterm and there is no support =
+Of course ultimately we would want to avoid the double
+allocation altogether, so it might make sense to provide
+a way to directly allocate the buffer we need, such as:
 
->> for gfxmenu yet (at least for now).
->>
->> Nevertheless, I think it's good to have both my patches and your=20
->> patches, because I think we are focusing on different things.
->>
->> Best Regards,
->> Zhang Boyang
->>
->>
->>> Also thank you for your recommendation for the patch submission.
->>> I will attempt to send another reply to this thread with the help of =
+void * (*grub_allocator)(size_t bytes);
 
->>> git
->> patch asap.
->>>
->>> Best
->>> Markus
->>>
->>>
->>> -----Urspr=C3=BCngliche Nachricht-----
->>> Von: grub-devel-bounces+scholz=3Dnovelsense.com@gnu.org
->> <grub-devel-bounces+scholz=3Dnovelsense.com@gnu.org> Im Auftrag von=20
->> Zhang Boyang
->>> Gesendet: Montag, 7. November 2022 08:56
->>> An: Markus Scholz <scholz@novelsense.com>; grub-devel@gnu.org
->>> Cc: phcoder@gmail.com; pmenzel@molgen.mpg.de; 'Daniel Kiper' <
->> dkiper@net-space.pl>
->>> Betreff: Re: AW: Adding --set to videoinfo to retrieve current video
->> resolution
->>>
->>> Hi,
->>>
->>> Sorry for late reply... I think my patch is almost independent of
->> Markus's, and it would be good to have both. However, I think there=20
->> are some point we can share opinions. I'd like to ask your opinions=20
->> of the mechanism of choosing font size automatically. In my patch=20
->> (preliminary), it scales Unifont(16x16) M times on a N x 1080p=20
->> screen, with M =3D pow(2,ceil(log2(N))), e.g. 2x when (1080p, 2160p], =
+grub_file_t grub_file_open_alloc(const char *name,=20
+                                 enum grub_file_type type,
+                                 grub_allocator allocator);
 
->> 4x when (2160p, 4320p], 8x when (4320p, 8640p]. This approach seems=20
->> not good enough, and it might not suitable for custom themes. What's=20
->> your opinion on this from your perspective? I will probably go back=20
->> to work on my HiDPI patch after few weeks.
->>>
->>> By the way, if I understand correctly, you patch seems reversed, and
->> your mail client seems corrupted your patch. You might find "git=20
->> format-patch" and "git send-email" useful :)
->>>
->>> Best Regards,
->>> Zhang Boyang
->>>
->>>
->>> On 2022/10/24 19:23, Markus Scholz wrote:
->>>> Hi all,
->>>>
->>>> * I checked the links by Daniel (thanks for providing).
->>>> * As I understand it Zhangs patches aim to add a high dpi scaling=20
->>>> feature for the fonts
->>>> * In contrast, the patch I submitted (albeit having a similar
->>>> use-case) adds the possibility for grub "scripts" / config files to =
+or a function that simply reads a file at a path into a buffer:
 
->>>> access & act upon the currently used display resolution
->>>> * for me both things would have their merit and independent=20
->>>> use-cases
->>>>
->>>> What is your opinion on having both features?
->>>>
->>>> Besides, I am willing to help progress both features - if someone=20
->>>> can guide me /give a hint how to proceed best?
->>>>
->>>> Thank you
->>>> Markus
->>>>
->>>>
->>>> -----Urspr=C3=BCngliche Nachricht-----
->>>> Von: Daniel Kiper <dkiper@net-space.pl>
->>>> Gesendet: Donnerstag, 20. Oktober 2022 19:36
->>>> An: Markus Scholz <scholz@novelsense.com>
->>>> Cc: grub-devel@gnu.org; phcoder@gmail.com; pmenzel@molgen.mpg.de;=20
->>>> zhangboyang.id@gmail.com
->>>> Betreff: Re: Adding --set to videoinfo to retrieve current video=20
->>>> resolution
->>>>
->>>> Adding Paul, Vladimir, and Zhang...
->>>>
->>>> On Wed, Oct 12, 2022 at 03:36:13PM +0200, Markus Scholz wrote:
->>>>> Dear Grub Developers,
->>>>>
->>>>> recently we faced the problem the author in this old thread faced:
->>>>> -=20
->>>>> https://lists.gnu.org/archive/html/grub-devel/2012-10/msg00009.htm
->>>>> l
->>>>>
->>>>> Ie. our theme wouldn't display properly due to different screen
->>>> resolutions.
->>>>> Hence, I wanted to change specifically the font size of our theme=20
->>>>> given the current resolution.
->>>>> While the videoinfo module provides info about the current=20
->>>>> resolution I wasn't able to discover any way to get the info from=20
->>>>> the booted grub.
->>>>>
->>>>> Following the aforementioned thread, I therefore patched the=20
->>>>> videoinfo mod to add the ability of a -set switch just like=20
->>>>> commands like "smbinfo" or "search" have.
->>>>>
->>>>> Ie. the documentation of the videoinfo call could change as =
-follows:
->>>>>
->>>>> Command: videoinfo [--set var | [WxH]xD]
->>>>>
->>>>>        Retrieve available video modes. If --set is given, assign=20
->>>>> the currently active resolution to var.
->>>>>        If --set is not provided the available video modes are =
-listed.
->>>>>        If resolution is given, show only matching modes.
->>>>>
->>>>> Attached is my patch proposal for the module; I probably made a=20
->>>>> lot mistakes wrt.
->>>>> coding style and guidelines - please bear with me.
->>>>>
->>>>> I would be grateful regarding feedback what I could do / how I=20
->>>>> could improve the patch to make it part of grub? If it possible at =
+void *grub_file_open_read_close(const char *name,=20
+                                enum grub_file_type type,
+                                grub_allocator allocator);
 
->>>>> all with this
->>>> approach?
->>>>
->>>> I think fix for similar problem has been proposed here [1] and I=20
->>>> commented it here [2]. Sadly it ended in limbo. Could you work with =
+The latter simply allocates the buffer by calling allocator,
+reads into it, then verifies the content using verifier
+framework before returning it.
 
->>>> Zhang on this issue?
->>>>
->>>> Daniel
->>>>
->>>> [1]
->>>> https://lists.gnu.org/archive/html/grub-devel/2022-06/msg00143.html
->>>> [2]
->>>> https://lists.gnu.org/archive/html/grub-devel/2022-07/msg00027.html
->>>>
->>>>> Thank you for your reply & best,
->>>>> Markus
->>>>>
->>>>> ---
->>>>>
->>>>> --- grub-mod/grub-core/commands/videoinfo.c 2022-10-12
->>>>> 13:30:54.992451000 +0000
->>>>> +++ grub/grub-core/commands/videoinfo.c     2022-10-12
->>>> 13:31:37.715512000 +0000
->>>>> @@ -30,7 +30,6 @@ GRUB_MOD_LICENSE ("GPLv3+");  struct hook_ctx  {
->>>>>       unsigned height, width, depth;
->>>>> -  unsigned char set_variable;
->>>>>       struct grub_video_mode_info *current_mode;  };
->>>>>
->>>>> @@ -39,9 +38,6 @@ hook (const struct grub_video_mode_info  {
->>>>>       struct hook_ctx *ctx =3D hook_arg;
->>>>>
->>>>> -  if (ctx->set_variable) /* if variable should be set don't print =
+So if we want to load an initrd, we write a function that
+allocates an initrd using whatever policies the kernel needs
+there, and then do
 
->>>>> all modes */
->>>>> -    return 0;
->>>>> -
->>>>>       if (ctx->height && ctx->width && (info->width !=3D =
-ctx->width=20
->>>>> ||
->>>>> info->height !=3D ctx->height))
->>>>>         return 0;
->>>>>
->>>>> @@ -136,40 +132,31 @@ grub_cmd_videoinfo (grub_command_t cmd _
->>>>>       grub_video_adapter_t adapter;
->>>>>       grub_video_driver_id_t id;
->>>>>       struct hook_ctx ctx;
->>>>> -
->>>>> -  ctx.height =3D ctx.width =3D ctx.depth =3D ctx.set_variable =3D =
-0;
->>>>> -
->>>>> +
->>>>> +  ctx.height =3D ctx.width =3D ctx.depth =3D 0;
->>>>>       if (argc)
->>>>>         {
->>>>> -      if (argc =3D=3D 2 && grub_memcmp(args[0], "--set", sizeof =
-("--set")
->> -
->>>> 1)
->>>>> =3D=3D 0 )
->>>>> -  ctx.set_variable =3D 1;
->>>>> -      else
->>>>> -        {
->>>>>           const char *ptr;
->>>>>           ptr =3D args[0];
->>>>>           ctx.width =3D grub_strtoul (ptr, &ptr, 0);
->>>>>           if (grub_errno)
->>>>> -  return grub_errno;
->>>>> +   return grub_errno;
->>>>>           if (*ptr !=3D 'x')
->>>>> -  return grub_error (GRUB_ERR_BAD_ARGUMENT,
->>>>> -        N_("invalid video mode specification `%s'"),
->>>>> -        args[0]);
->>>>> +   return grub_error (GRUB_ERR_BAD_ARGUMENT,
->>>>> +                      N_("invalid video mode specification =
-`%s'"),
->>>>> +                      args[0]);
->>>>>           ptr++;
->>>>>           ctx.height =3D grub_strtoul (ptr, &ptr, 0);
->>>>>           if (grub_errno)
->>>>> -  return grub_errno;
->>>>> +   return grub_errno;
->>>>>           if (*ptr =3D=3D 'x')
->>>>> -  {
->>>>> -    ptr++;
->>>>> -    ctx.depth =3D grub_strtoul (ptr, &ptr, 0);
->>>>> -    if (grub_errno)
->>>>> -      return grub_errno;
->>>>> -  }
->>>>> -        }
->>>>> -
->>>>> +   {
->>>>> +     ptr++;
->>>>> +     ctx.depth =3D grub_strtoul (ptr, &ptr, 0);
->>>>> +     if (grub_errno)
->>>>> +       return grub_errno;
->>>>> +   }
->>>>>         }
->>>>> -
->>>>> -
->>>>>
->>>>>     #ifdef GRUB_MACHINE_PCBIOS
->>>>>       if (grub_strcmp (cmd->name, "vbeinfo") =3D=3D 0) @@ -177,23=20
->>>>> +164,20 @@ grub_cmd_videoinfo (grub_command_t cmd _  #endif
->>>>>
->>>>>       id =3D grub_video_get_driver_id ();
->>>>> -  if (!ctx.set_variable)
->>>>> -    {
->>>>> -grub_puts_ (N_("List of supported video modes:")); -grub_puts_
->>>>> (N_("Legend: mask/position=3Dred/green/blue/reserved"));
->>>>> -    }
->>>>> -
->>>>> +
->>>>> +  grub_puts_ (N_("List of supported video modes:"));  grub_puts_
->>>>> + (N_("Legend: mask/position=3Dred/green/blue/reserved"));
->>>>> +
->>>>>       FOR_VIDEO_ADAPTERS (adapter)
->>>>>       {
->>>>>         struct grub_video_mode_info info;
->>>>>         struct grub_video_edid_info edid_info;
->>>>> -    if (!ctx.set_variable)
->>>>> -  grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
->>>>> +
->>>>> +    grub_printf_ (N_("Adapter `%s':\n"), adapter->name);
->>>>>
->>>>>         if (!adapter->iterate)
->>>>>           {
->>>>> -        if (!ctx.set_variable)
->>>>> -    grub_puts_ (N_("  No info available"));
->>>>> +   grub_puts_ (N_("  No info available"));
->>>>>      continue;
->>>>>           }
->>>>>
->>>>> @@ -202,18 +186,7 @@ grub_puts_ (N_("Legend: mask/position=3Dre
->>>>>         if (adapter->id =3D=3D id)
->>>>>           {
->>>>>      if (grub_video_get_info (&info) =3D=3D GRUB_ERR_NONE)
->>>>> -    {
->>>>> -      ctx.current_mode =3D &info;
->>>>> -      if (ctx.set_variable)
->>>>> -        {
->>>>> -    /* set grub env var to current mode */
->>>>> -    char screen_wxh[20];
->>>>> -    unsigned int width =3D info.width;
->>>>> -    unsigned int height =3D info.height;
->>>>> -    grub_snprintf (screen_wxh, 20, "%ux%u", width, height);
->>>>> -    grub_env_set (args[1], screen_wxh);
->>>>> -        }
->>>>> -    }
->>>>> +     ctx.current_mode =3D &info;
->>>>>      else
->>>>>        /* Don't worry about errors.  */
->>>>>        grub_errno =3D GRUB_ERR_NONE; @@ -263,26 +236,19 @@=20
->>>>> GRUB_MOD_INIT(videoinfo)
->>>>>                             /* TRANSLATORS: "x" has to be entered =
-in,
->>>>>                                like an identifier, so please don't
->>>>>                                use better Unicode codepoints.  */
->>>>> -                          N_("[--set var | [WxH]xD]"),
->>>>> -                          N_("Retrieve available video modes. "
->>>>> -             "--set is given, assign the currently"
->>>>> -             "active resolution to var. If --set "
->>>>> -             "is not provided the available video "
->>>>> -             "modes are listed. If resolution is "
->>>>> -             "given, show only matching modes."));
->>>>> -
->>>>> +                          N_("[WxH[xD]]"),
->>>>> +                          N_("List available video modes. If "
->>>>> +                                "resolution is given show only =
-modes"
->>>>> +                                " matching it."));
->>>>>     #ifdef GRUB_MACHINE_PCBIOS
->>>>>       cmd_vbe =3D grub_register_command ("vbeinfo", =
-grub_cmd_videoinfo,
->>>>>                                 /* TRANSLATORS: "x" has to be=20
->>>>> entered
->> in,
->>>>>                                    like an identifier, so please =
-don't
->>>>>                                    use better Unicode codepoints.  =
-*/
->>>>> -                              N_("[--set var | [WxH]xD]"),
->>>>> -           N_("Retrieve available video modes. "
->>>>> -           "--set is given, assign the currently"
->>>>> -           "active resolution to var. If --set "
->>>>> -           "is not provided the available video "
->>>>> -           "modes are listed. If resolution is "
->>>>> -           "given, show only matching modes."));
->>>>> +                              N_("[WxH[xD]]"),
->>>>> +                              N_("List available video modes. If =
-"
->>>>> +                                 "resolution is given show only =
-modes"
->>>>> +                                 " matching it."));
->>>>>     #endif
->>>>>     }
->>>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>
->=20
+initrd_buf =3D grub_file_open_read_close(path,=20
+                GRUB_FILE_TYPE_LINUX_INITRD | GRUB_FILE_TYPE_NO_DECOMPRESS,
+                initrd_alloc);
 
+and then we're done and don't need to allocate and read
+each file twice.
+
+But that seems like a 2nd step that's a bit more complex
+than bypassing the MM for large allocations and using bounce
+buffers for >4GB targets in grub_file_read().
+
+[1] What is large? Perhaps it's just 100 pages, perhaps it's
+    4 MB. It depends on how different the performance is for
+    the EFI call round trip vs doing it in our mm.
+
+--=20
+debian developer - deb.li/jak | jak-linux.org - free software dev
+ubuntu core developer                              i speak de, en
+
+--batpyxnnyn5e6b6j
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEET7WIqEwt3nmnTHeHb6RY3R2wP3EFAmOZzesACgkQb6RY3R2w
+P3H+SA/8CAcK8D+r2vzQhzKIyzB13IHuCZkC7H51i3klg776u9MbtJDGaQYaPL0R
+zDcz6IWNIkL+eOE1I0Bw1APTwd97XXF+9LyupLKRaF4TVrshC/Z3CkkMgiFAN10Q
+L1q7EtNuXNPfQI9AtazcWZJ+ZI0XGlAsibZxSYL4RMfjXYLErS/biGO0Jjfv0pl7
+TfCMdUM1J6iWYfLO3iw7rtRtCu33gssz3BDchpxPU/YhovhO1tb1DYjcz7tKGsxe
+paiInsY2iedsbl2TivfjwqfdbZ+1xGUkEb9ZM+tepadc3MlvbrRin0nRVv5IkxAw
+e+uCXB3epu3MY87lq2qfRZ3Zyr7xxtAIFSENH3yeXhZcPMZe2Mdy2FPuDIdnFyoa
+pnmKR2MVfNYoE2JA2htTVapwknrySdBmxYQqGvbai2yDW20CYUW1j4eyZidTk1k9
+ATmzLkrsZwrTDGlH8pIiVVKaXIZ9roCz353ZNTV5q9hYzna/LJ4eHZMqlCPwYzKJ
+Y2vS54irBWMswBswex6OmnifjgTd24KQ1BTv6YF2D9SIS8MWHqlHDglWKvuAbOMR
+R0yPF2A78qsJ2TySPTipe5ELOaCJ4hHzMYmX4pDQdr1A4uAXswkIAW4vKcxntGYf
+pRhsGBeIPEfo3rh3fbqUQOk93iTgTdGGvkGHwest8QYkkqbn9lg=
+=qt7D
+-----END PGP SIGNATURE-----
+
+--batpyxnnyn5e6b6j--
 
