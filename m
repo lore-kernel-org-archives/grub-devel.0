@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5iNZ-0007Y3-Dl
-	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 02:10:05 -0500
+	id 1p5iNc-0007Ya-Lk
+	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 02:10:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p5iNY-0007Xq-Bx
- for grub-devel@gnu.org; Thu, 15 Dec 2022 02:10:04 -0500
-Received: from mail-qt1-x830.google.com ([2607:f8b0:4864:20::830])
+ id 1p5iNa-0007YN-EE
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 02:10:06 -0500
+Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p5iNW-00085e-Mc
- for grub-devel@gnu.org; Thu, 15 Dec 2022 02:10:03 -0500
-Received: by mail-qt1-x830.google.com with SMTP id g7so4527350qts.1
- for <grub-devel@gnu.org>; Wed, 14 Dec 2022 23:10:02 -0800 (PST)
+ id 1p5iNY-00083X-9v
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 02:10:06 -0500
+Received: by mail-qt1-x834.google.com with SMTP id ay32so4468787qtb.11
+ for <grub-devel@gnu.org>; Wed, 14 Dec 2022 23:10:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=RM/Yh3m/Kf5qNALbxRrpbm6o9lGc9NrVE/Qqh4sMn00=;
- b=X4iQiGeEy+c40G8kewVn+JaOR4YXDoYG8P/0j1AjNWIYv4ngupVuh6T9zQ1uXkynkL
- Fs2lV8nU+QczZurB+917YHMwhU6vxfZVKpTfgybIqq/Ox8gzHYQ+LPP2AEtCEcNXBDk6
- EKDRL00hg2UcOVtkdXmTUuNHfxk9FwnWCyB3cQvk8YGnptfseRUG+iALAfG0zBQ4du2d
- jt8wQSLn4LKEZAK6C7Rl1TotoehJb37w8O6Xmint1bc1R7T+VCtJ9JRJpGJm34jWGrp+
- NvGIRVhPygDqDBtzSQxPfObyeFDsy4J7/PAJqg1wP5I3+5rkez59a/RsQR3y/pX2bYS6
- Kxvg==
+ bh=PQC8mzhbVNdAtetDuILeTmcmqtcN1q0+CRDxPvdBVeU=;
+ b=AvipAsRbZBNQmrEFKec2RDrY2Qu1GdxAuqKh9ktrKEQjnmwEAdealRkjeQqYicyU4z
+ 0u6Se138ooBJz6EFEeILNo/4CNTxocyUcjfAwcB7LQpcKQbeBylhBGplQOCHoYfpoCeY
+ oxt+DQjKkn0H9HBpTJI9gg8fMlZQQF5TdlwDbcjv3uwsSSANAOwU+yMYloNfG/WoAS3Y
+ sL2/QGMFLUHhgumtBt++IRzYzj8iwPY9a2vhjAOKoSGG81MWuCrwwd3c1qD77jKrQMxC
+ Cyqz52/Qs4U0IxDsdJBH1YQwhwU5LoFmWwJIEQWCcvUOuwQ/nx6PaFXZA3l6zIYobUs5
+ V0vQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=RM/Yh3m/Kf5qNALbxRrpbm6o9lGc9NrVE/Qqh4sMn00=;
- b=rHKrPUiA7YltTvlUimbN0VBhdXGmv+S68dM6yYyKq/Z4u+5n8uS2YOxHHwf62+fiJk
- FAb9eztqouTR/K7Pfo5vVin0ZoI++MwRvVS7wWkLjsf4b4a8RSh7ssuS5abm6PIIjKcF
- +TmT7D9vNnCQ8BZxevYVzYJFgY5XL8KT99VeNZQ+QCUsKuK+NsWp+jhUNYFbSbsQ/inP
- YbNJfmdzWi0o8y2/057CKNtEywiZMTgDMEWLfcvbmc1lKCqkv1oWmF1fZRh71skXojAe
- eNfkOOwqfylnFiaSu94hapAUXbUGu7YPFlF8p1pRssBY8bjAKjzMZcDRgEzgaJ12wNzI
- W6Ow==
-X-Gm-Message-State: ANoB5pmvLJp4ApAyC+ffmF4bG0FFWdogdMwy7NopjkLgo4+S8M8KOo7z
- tizb72aSO3BrZ+LL5kVOjSE5MlU7HZj6Ie9S
-X-Google-Smtp-Source: AA0mqf76eiRwpO0vQh/f603IIBk9UNvNYPBfFXxTbz1ZcazVBDdULbiNLtbloKpcH5ZT19osYJEN0A==
-X-Received: by 2002:a05:622a:4805:b0:3a8:16dd:ed9e with SMTP id
- fb5-20020a05622a480500b003a816dded9emr16401161qtb.1.1671088201282; 
- Wed, 14 Dec 2022 23:10:01 -0800 (PST)
+ bh=PQC8mzhbVNdAtetDuILeTmcmqtcN1q0+CRDxPvdBVeU=;
+ b=rNiX6Jz8ro2JT3jXbFktADeMrdU/bkgB3DbF9zCihToe1spUqIZEHt4RrlBHvg38Ot
+ TJw/VC/CYs8qcZQhJwj/UiJjayvYgg+57P8W4rApgfiUf6lFJKk1ZrqzqUSbx/obfUMW
+ pujlbXX8+NA3D6oFjBBQl+n8+Yi+AyeiGjeSK7UxSsRYsbchMBwT6OXII5cEAFgoHV4d
+ ciWke9lm2AYf/UFqHxLI9Cv9fIgK+wBH81ltTJklCDs7iagtsoXQraTByudQ/q8Bc8Nb
+ M0N0OZVB3p/nkXibKysFFQYx5pls+n4bNQgjHTtweoVpSQEPoS19bJ8+YzjH6IPCr9SR
+ DZXA==
+X-Gm-Message-State: ANoB5pnDaNnG2FIyCe7Q5ftzN+kkc94bLUH2jZ9GLF0IElaEIxnhlMrv
+ FyJF4N2U8X5w744HLEajJ+NneOlU03n9d5n3
+X-Google-Smtp-Source: AA0mqf5d4l0ZUknVrEechYZ64nFE4fen8xNbxa9ttf663dN5IjjiprjXrNpkPjtyLm76P432AvkcVQ==
+X-Received: by 2002:ac8:1409:0:b0:3a5:7d:3673 with SMTP id
+ k9-20020ac81409000000b003a5007d3673mr36816672qtj.1.1671088203141; 
+ Wed, 14 Dec 2022 23:10:03 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- fy16-20020a05622a5a1000b003a7ec97c882sm3125068qtb.6.2022.12.14.23.09.59
+ fy16-20020a05622a5a1000b003a7ec97c882sm3125068qtb.6.2022.12.14.23.10.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 14 Dec 2022 23:10:00 -0800 (PST)
+ Wed, 14 Dec 2022 23:10:02 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 14/15] gdb: Add ability to turn on shell tracing for gdb
- helper script
-Date: Thu, 15 Dec 2022 01:07:49 -0600
-Message-Id: <20221215070750.102591-15-development@efficientek.com>
+Subject: [PATCH v3 15/15] docs: Add debugging chapter to development
+ documentation
+Date: Thu, 15 Dec 2022 01:07:50 -0600
+Message-Id: <20221215070750.102591-16-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20221215070750.102591-1-development@efficientek.com>
 References: <20221215070750.102591-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::830;
- envelope-from=development@efficientek.com; helo=mail-qt1-x830.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::834;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x834.google.com
 X-Spam_score_int: 14
 X-Spam_score: 1.4
 X-Spam_bar: +
@@ -81,33 +81,222 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Dec 2022 07:10:04 -0000
-
-If envvar GRUB_GDB_TRACE_FILE is set, turn on shell tracing and write
-stderr messages, which includes trace messages, to path specified in the
-value of the envvar.
+X-List-Received-Date: Thu, 15 Dec 2022 07:10:06 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_helper.sh.in | 5 +++++
- 1 file changed, 5 insertions(+)
+ docs/grub-dev.texi | 191 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 191 insertions(+)
 
-diff --git a/grub-core/gdb_helper.sh.in b/grub-core/gdb_helper.sh.in
-index 1eaa976fb7..13f79bfb07 100644
---- a/grub-core/gdb_helper.sh.in
-+++ b/grub-core/gdb_helper.sh.in
-@@ -2,6 +2,11 @@
- ### Helper functions for GRUB's GDB script.
- ###
+diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+index f76fc658bf..8171e91c33 100644
+--- a/docs/grub-dev.texi
++++ b/docs/grub-dev.texi
+@@ -79,6 +79,7 @@ This edition documents version @value{VERSION}.
+ * Contributing Changes::
+ * Setting up and running test suite::
+ * Updating External Code::
++* Debugging::
+ * Porting::
+ * Error Handling::
+ * Stack and heap size::
+@@ -595,6 +596,196 @@ cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+ rm -r minilzo-2.10*
+ @end example
  
-+if [ -n "$GRUB_GDB_TRACE_FILE" ]; then
-+  set -x
-+  exec 2>"$GRUB_GDB_TRACE_FILE"
-+fi
++@node Debugging
++@chapter Debugging
 +
- alignup() {
-   PAD=1
-   if [ "$(($1%$2))" -eq 0 ]; then
++GRUB2 can be difficult to debug because it runs on the bare-metal and thus
++does not have the debugging facilities normally provided by an operating
++system. This chapter aims to provide useful information on some ways to
++debug GRUB2 for some architectures. It by no means intends to be exhaustive.
++The focus will be one X86_64 and i386 architectures. Luckily for some issues
++virtual machines have made the ability to debug GRUB2 much easier, and this
++chapter will focus debugging via the QEMU virtual machine. We will not be
++going over debugging of the userland tools (eg. grub-install), there are
++many tutorials on debugging programs in userland.
++
++You will need GDB and the QEMU binaries for your system, on Debian these
++can be installed with the @samp{gdb} and @samp{qemu-system-x86} packages.
++Also it is assumed that you have already successfully compiled GRUB2 from
++source for the target specified in the section below and have some
++familiarity with GDB. When GRUB2 is built it will create many different
++binaries. The ones of concern will be in the @file{grub-core}
++directory of the GRUB2 build dir. To aide in debugging we will want the
++debugging symbols generated during the build because these symbols are not
++kept in the binaries which get installed to the boot location. The build
++process outputs two sets of binaries, one without symbols which gets executed
++at boot, and another set of ELF images with debugging symbols. The built
++images with debugging symbols will have a @file{.image} suffix, and the ones
++without a @file{.img} suffix. Similarly, loadable modules with debugging
++symbols will have a @file{.module} suffix, and ones without a @file{.mod}
++suffix. In the case of the kernel the binary with symbols is named
++@file{kernel.exec}.
++
++In the following sections, information will be provided on debugging on
++various targets using @command{gdb} and the @samp{gdb_grub} GDB script.
++
++@menu
++* i386-pc::
++* x86_64-efi::
++@end menu
++
++@node i386-pc
++@section i386-pc
++
++The i386-pc target is a good place to start when first debugging GRUB2
++because in some respects its easier than EFI platforms. The reason being
++that the initial load address is always known in advance. To start
++debugging GRUB2 first QEMU must be started in GDB stub mode. The following
++command is a simple illustration:
++
++@example
++qemu-system-i386 -drive file=disk.img,format=raw \
++    -device virtio-scsi-pci,id=scsi0,num_queues=4 -S -s
++@end example
++
++This will start a QEMU instance booting from @file{disk.img}. It will pause
++at start waiting for a GDB instance to attach to it. You should change
++@file{disk.img} to something more appropriate. A block device can be used,
++but you may need to run QEMU as a privileged user.
++
++To connect to this QEMU instance with GDB, the @code{target remote} GDB
++command must be used. We also need to load a binary image, preferably with
++symbols. This can be done using the GDB command @code{file kernel.exec}, if
++GDB is started from the @file{grub-core} directory in the GRUB2 build
++directory. GRUB2 developers have made this more simple by including a GDB
++script which does much of the setup. This file at @file{grub-core/gdb_grub}
++of the build directory and is also installed via @command{make install}.
++If not building GRUB, the distribution may have a package which installs
++this GDB script along with debug symbol binaries, such as Debian's
++@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
++like so, assuming:
++
++@example
++cd $(dirname /path/to/script/gdb_grub)
++gdb -x gdb_grub
++@end example
++
++Once GDB has been started with the @file{gdb_grub} script it will
++automatically connect to the QEMU instance. You can then do things you
++normally would in GDB like set a break point on @var{grub_main}.
++
++Setting breakpoints in modules is trickier since they haven't been loaded
++yet and are loaded at addresses determined at runtime. The module could be
++loaded to different addresses in different QEMU instances. The debug symbols
++in the modules @file{.module} binary, thus are always wrong, and GDB needs
++to be told where to load the symbols to. But this must happen at runtime
++after GRUB2 has determined where the module will get loaded. Luckily the
++@file{gdb_grub} script takes care of this with the @command{runtime_load_module}
++command, which configures GDB to watch for GRUB2 module loading and when
++it does add the module symbols with the appropriate offset.
++
++@node x86_64-efi
++@section x86_64-efi
++
++Using GDB to debug GRUB2 for the x86_64-efi target has some similarities with
++the i386-pc target. Please read be familiar with the @ref{x86_64-efi} section
++when reading this one. Extra care must be used to run QEMU such that it boots
++a UEFI firmware. This usually involves either using the @samp{-bios} option
++with a UEFI firmware blob (eg. @file{OVMF.fd}) or loading the firmware via
++pflash. This document will not go further into how to do this as there are
++ample resource on the web.
++
++Like all EFI implementations, on x86_64-efi the (U)EFI firmware that loads
++the GRUB2 EFI application determines at runtime where the application will
++be loaded. This means that we do not know where to tell GDB to load the
++symbols for the GRUB2 core until the (U)EFI firmware determines it. There
++two good ways of figuring this out when running in QEMU: use a @ref{OVMF debug log,
++debug build of OVMF} and check the debug log or have GRUB2 say where it is
++loaded when it starts. Neither of these are ideal because they both
++generally give the information after GRUB2 is already running, which makes
++debugging early boot infeasible. Technically, the first method does give
++the load address before GRUB2 is run, but without debugging the EFI firmware
++with symbols, the author currently does not know how to cause the OVMF
++firmware to pause at that point to use the load address before GRUB2 is run.
++
++Even after getting the application load address, the loading of core symbols
++is complicated by the fact that the debugging symbols for the kernel are in
++an ELF binary named @file{kernel.exec} while what is in memory are sections
++for the PE32+ EFI binary. When @command{grub-mkimage} creates the PE32+
++binary it condenses several segments from the ELF kernel binary into one
++.data section in the PE32+ binary. This must be taken into account to
++properly load the other non-text sections. Otherwise, GDB will work as
++expected when breaking on functions, but, for instance, global variables
++will point to the wrong address in memory and thus give incorrect values
++(which can be difficult to debug).
++
++The calculating of the correct offsets for sections when loading symbol
++files are taken care of when loading the kernel symbols via the user-defined
++GDB command @command{dynamic_load_kernel_exec_symbols}, which takes one
++argument, the address where the text section is loaded, as determined by
++one of the methods above. Alternatively, the command @command{dynamic_load_symbols}
++with the text section address as an agrument can be called to load the
++kernel symbols and setup loading the module symbols as they are loaded at
++runtime.
++
++In the author's experience, when debugging with QEMU and OVMF, to have
++debugging symbols loaded at the start of GRUB2 execution the GRUB2 EFI
++application must be run via QEMU at least once prior in order to get the
++load address. Two methods for obtaining the load address are described in
++two subsections below. Generally speaking, the load address does not change
++between QEMU runs. There are exceptions to this, namely that different
++GRUB2 EFI Applications can be run at different addresses. Also, its been
++observed that after running the EFI application for the first time, the
++second run will many times have a different load address, but subsequent
++runs of the same EFI application will have the same load address as the
++second run. This predictability allows us to asume the load address on
++subsequent runs and thus load the symbols before GRUB2 starts. The following
++command illustrates this, assuming that QEMU is running and waiting for
++a debugger connection and the current working directory is where
++@file{gdb_grub} resides:
++
++@example
++gdb -x gdb_grub -ex 'dynamic_load_symbols @var{load address}'
++@end example
++
++If you load the symbols in this manner and, after continuing execution, do
++not see output showing the loading of modules symbol, then its very likely
++that the load address was incorrect.
++
++
++@node OVMF debug log
++@subsection OVMF debug log
++
++In order to get the GRUB2 load address from OVMF, first, a debug build
++of OVMF must be obtained (@uref{https://github.com/retrage/edk2-nightly/raw/master/bin/DEBUGX64_OVMF.fd,
++here is one} which is not officially recommended). OVMF will output debug
++messages to a special serial device, which we must add to QEMU. The following
++QEMU command will run the debug OVMF and write the debug messages to a
++file named @file{debug.log}. It is assumed that @file{disk.img} is a disk
++image or block device that is setup to boot GRUB2 EFI.
++
++@example
++qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
++    -drive file=disk.img,format=raw \
++    -device virtio-scsi-pci,id=scsi0,num_queues=4 \
++    -debugcon file:debug.log -global isa-debugcon.iobase=0x402
++@end example
++
++If GRUB2 was started by the (U)EFI firmware, then in the @file{debug.log}
++file one of the last lines should be a log message like:
++@code{Loading driver at 0x00006AEE000 EntryPoint=0x00006AEE756}. This
++means that the GRUB2 EFI application was loaded at @code{0x00006AEE000} and
++its .text section is at @code{0x00006AEE756}.
++
++@node Build GRUB2 to print out the load address
++@subsection Build GRUB2 to print out the load address
++
++GRUB2 can be specially built to output the address of its .text section in
++memory by defining @code{PRINT_GDB_SYM_LOAD_CMD} to @code{1} in @file{config.h.in}
++before running @command{configure}. The benefit of this method is that it
++will work on non-virtualized hardware where the (U)EFI firmware may not
++be modifiable.
++
+ @node Porting
+ @chapter Porting
+ 
 -- 
 2.34.1
 
