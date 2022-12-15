@@ -1,81 +1,89 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5n3H-0003jH-Nq
-	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 07:09:29 -0500
+	id 1p5pER-0003mB-Ma
+	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 09:29:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p5n38-0003gx-08
- for grub-devel@gnu.org; Thu, 15 Dec 2022 07:09:23 -0500
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p5n31-00063T-LP
- for grub-devel@gnu.org; Thu, 15 Dec 2022 07:09:13 -0500
-Received: by mail-pj1-x1032.google.com with SMTP id js9so10263293pjb.2
- for <grub-devel@gnu.org>; Thu, 15 Dec 2022 04:09:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=pZeDtwx5JIFz7ONWVH6mQB1TghZJvCn4FqfNQE5Sz4o=;
- b=KOsSobpkZzi7Dj5Pt36P81KRkmUa1LdupFUkwAafkSxbPCIc1vQBRepAJ+K2gLm4JL
- SVHurnWFWfE3kIZ5eDPXR5E0mydm+9wtS8MIbsHm74gMQm2gGbE3rShFwiUBNm1en2c0
- +epcF3v0pDux8A08W+PiXNxnlUAxafeKM7XTyRP1lBTPGNkukxxXOp72wru0IgaJR9C8
- 5U3qKNZRtZzcbrayMuwSA+ArBDMH8mE/67RgEu6AyXrTG0mEJVQWgDitQlinmpNVRCRC
- 9T6amYc1jl5mpS70CrFuNMw6E65wc3SsPsNUN55aGp4gbkYoKmczxbvfaAt5/olA9kIs
- ZAIA==
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1p5pEL-0003lf-Vz
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 09:29:02 -0500
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1p5pEJ-0000Zz-SE
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 09:29:01 -0500
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id C68BF41549
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 14:28:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1671114535;
+ bh=1fxR5d4H5gSF9ffB64x3uYHldm4f8FZdnz5DZiAPoWc=;
+ h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+ Content-Type:In-Reply-To;
+ b=c2CHcvZekJq9gQxavqgI00oQrQkC9axy53OGmw9yXliuGPOe8p9J6KlO8tVfxVlS6
+ WielVhWNHT/8GlBwnlIhYYIGJo8K/f/2eD/yJyPTYkS6zZjTUdpiYFxu8RGkEBtB5u
+ X5h1zQ7aScmCcf+Oy+Zodc35SPpdg5pET8z59BEu6Z7h4FIhZoiFkCfPC+TUVUR4qU
+ wiRIVV1esQQfGjT8J7n7xg4EoA2v7hETZoqnfcEWCsS6hRfF0M6WphdguZJHKIqX7p
+ 2rCfjaSLKoY05pQDILxIsEomYH2gq6p/ANj/uQd54up5tRkTlCKSCpe2PK8Q7CDFbn
+ yZYwicpsc+qIQ==
+Received: by mail-wm1-f69.google.com with SMTP id
+ c126-20020a1c3584000000b003cfffcf7c1aso1212122wma.0
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 06:28:55 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
+ h=in-reply-to:content-disposition:mime-version:references
+ :accept-language:message-id:subject:cc:to:from:date
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=pZeDtwx5JIFz7ONWVH6mQB1TghZJvCn4FqfNQE5Sz4o=;
- b=6NLYzhsxXdZEJvYtdx49jOJAuPzMLCN84yTgR/fu8wRpzDJ7PN+C8R42JkY+Jh6stM
- iPKNJYq392eO1guP6uXb2wBG+jc1jgKsHAF7UinziiBb0mB2EMNoBqqgGy57Sl8S2A6O
- wZoqxA50xt1lGVR271yj3vs5Ov2clvsD7qjJhnegW5r/6ERPKpcyVBlTNuoBnq8qrW18
- gNAX9g6oucRiICukUcpcV0GcyoFKkUhsBJKKv//4jFNZ7eN8t3txHCPBafL7Ps/DnIrv
- mrr/7sFQQ9sBpl/y9WlL4sA/9f8l1sWtAJygHvJOV4qNsKpvU6QimvsktZJ2fU361Et/
- Heqw==
-X-Gm-Message-State: ANoB5pknTJWNfMsB4ZyrD8OiKuHoAzcinskVqYN8g7HW9RSucMV2lgXI
- 01BtgLT7VnArcWOBDM1vH1s=
-X-Google-Smtp-Source: AA0mqf7NTnFjZQ+76FkUVHmfsL375d2aLpg55lSa6KopkJ4clFIEneyuixxcmcuyM9M2YM7QPo2ekw==
-X-Received: by 2002:a17:903:330d:b0:18f:9b13:5fc2 with SMTP id
- jk13-20020a170903330d00b0018f9b135fc2mr17483104plb.52.1671106149728; 
- Thu, 15 Dec 2022 04:09:09 -0800 (PST)
-Received: from [0.0.0.0]
- (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
+ bh=1fxR5d4H5gSF9ffB64x3uYHldm4f8FZdnz5DZiAPoWc=;
+ b=VuZ72K2B5Rr8M8FsEcbGhJsYYgW2KlLsX0kRtZzPywrlSWUI6mggaxCtkoDNIg0ImQ
+ MyTwDBhv1iNhtOwdHAw5lg92uAKoCUDH4RcsIxbx17NjCJ8Z76ec4xkpCMsjG+OsRD4D
+ Ox8G7eYlMpHvcUsijJW8C8y+DElfzoz5x8mOr6R+RgNtHAUq2OYpFrT7AkVgVx0fqo6m
+ 7ia9PqEaLXGdIrqaZ0ldHEKYfhyRyxexYL4xrZU7W7sEdp3IwPSNPo2V+87+buI37Hsl
+ AFTSVSwIsTTy6xqotDZYC4OHp2eUmomjeWmhEA1oLGX8Vg3KRPejBOMvtFRbCdd0U/rp
+ 0ENQ==
+X-Gm-Message-State: ANoB5pnUDSNktDq7bw4ZP5k6jG+kdl79me9vx5AYad48HTAlAKwxYLE+
+ rXsdRybY4GkdECpWgM7bQdOVWcTWwzi0geFiLCxgAbzC+/7CRxaUlcTOk8qlqwX7TbeBsG3unVh
+ wICPSkvFYZGkyyE75C7+uIMFPXTGi
+X-Received: by 2002:a05:600c:6002:b0:3cf:8260:6364 with SMTP id
+ az2-20020a05600c600200b003cf82606364mr23007517wmb.37.1671114535482; 
+ Thu, 15 Dec 2022 06:28:55 -0800 (PST)
+X-Google-Smtp-Source: AA0mqf5qywJcCsnK2If+FRVzOGGjnX0mJiqYg/yY8EErvynNuWfwh5VgE+QV1Zh2wHV8QDRERbUc4Q==
+X-Received: by 2002:a05:600c:6002:b0:3cf:8260:6364 with SMTP id
+ az2-20020a05600c600200b003cf82606364mr23007500wmb.37.1671114535263; 
+ Thu, 15 Dec 2022 06:28:55 -0800 (PST)
+Received: from jak-t14-g3 ([2a02:908:2812:7d20:4efb:9002:e064:ee82])
  by smtp.gmail.com with ESMTPSA id
- d16-20020a170902ced000b00186b8752a78sm3692542plg.80.2022.12.15.04.09.05
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 15 Dec 2022 04:09:09 -0800 (PST)
-Message-ID: <549821db-7749-4e33-7e89-53142c99317c@gmail.com>
-Date: Thu, 15 Dec 2022 20:09:03 +0800
+ m22-20020a05600c3b1600b003cfd4cf0761sm7614663wms.1.2022.12.15.06.28.54
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 15 Dec 2022 06:28:54 -0800 (PST)
+Date: Thu, 15 Dec 2022 15:28:52 +0100
+From: Julian Andres Klode <julian.klode@canonical.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Jeremy Szu <jeremy.szu@canonical.com>,
+ ardb@kernel.org, arei@altlinux.org,
+ heinrich.schuchardt@canonical.com, ilias.apalodimas@linaro.org,
+ quic_llindhol@quicinc.com, tobias.powalowski@googlemail.com
+Subject: Re: Handling large allocations (bypassing mm?)
+Message-ID: <20221215142852.lkfumhmn4h3rvher@jak-t14-g3>
+Accept-Language: de-DE, de, en-GB, en-US, en
+References: <20221214132149.2tbx3qla75g7yhns@jak-t14-g3>
+ <20221214151118.pwccfqw7qk2ngc3f@tomti.i.net-space.pl>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.5.1
-Subject: Re: [PATCH v2 3/6] ieee1275: support runtime memory claiming
-Content-Language: en-US
-To: Daniel Kiper <dkiper@net-space.pl>, Stefan Berger <stefanb@linux.ibm.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- development@efficientek.com, diegodo@linux.vnet.ibm.com, dja@axtens.net,
- sudhakar@linux.ibm.com, nasastry@in.ibm.com
-References: <20221201211201.2915206-1-stefanb@linux.ibm.com>
- <20221201211201.2915206-4-stefanb@linux.ibm.com>
- <20221213161403.zqxqvcm7nbwhxtkz@tomti.i.net-space.pl>
- <413c897b-69b1-dc01-08c0-39db2e1ac49a@linux.ibm.com>
- <20221214143735.gmoveycu4muoy23w@tomti.i.net-space.pl>
-From: Zhang Boyang <zhangboyang.id@gmail.com>
-In-Reply-To: <20221214143735.gmoveycu4muoy23w@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x1032.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20221214151118.pwccfqw7qk2ngc3f@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=julian.klode@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -89,100 +97,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Dec 2022 12:09:26 -0000
+X-List-Received-Date: Thu, 15 Dec 2022 14:29:02 -0000
 
-Hi,
+On Wed, Dec 14, 2022 at 04:11:18PM +0100, Daniel Kiper wrote:
+> Adding a few folks who may be interested in this discussion too...
+> 
+> On Wed, Dec 14, 2022 at 02:21:49PM +0100, Julian Andres Klode wrote:
+> > Hi,
+> >
+> > so I want to bring this discussion here that I had mostly with myself
+> > in the past days on IRC.
+> >
+> > As some of you know, we had a couple issues with large initrds in
+> > Ubuntu, Jeremy posted a patch series earlier about mmunlimited.
+> 
+> I skimmed through it but at first sight I do not like it. I will comment
+> the patches more extensively in the following days.
+> 
+> > I wanted to propose a more fine-grained approach, as well as a
+> > more generic approach to handling large allocations.
+> >
+> > The first issue one experiences when opening large initrds is
+> > that grub_file_open() calls grub_verifier_open() which simply
+> > grub_malloc()s a buffer for the size of the file.
+> >
+> > Later, for initrd, we have to allocate it a second time, in
+> > the upstream tree that happens via relocator, in the rhboot
+> > tree it allocates directly from EFI.
+> >
+> > Now my basic proposal is quite simple: We make grub_malloc()
+> > and that relocator allocation code bypass the grub memory
+> > management altogether and just do raw EFI page allocations
+> > (provide two function pointers grub_mm_allocate_pages and
+> > grub_mm_free_pages, and just call them if allocation size
+> > is large[1]). e.g. at the start of grub_malloc:
+> 
+> In general I think we should stop using legacy Linux loader on UEFI
+> platforms and migrate to LoadFile2 protocol. Relevant patches for ARM64
+> are in master now. We are waiting for patches from Atish which will
+> merge ARM64 implementation into RISC-V (you can find earlier version
+> of the patch set here [1]). Then it could be extended into other
+> architectures including AMD64. Of course this will not solve problem
+> with extra allocation in verifiers. However, at least we should not
+> have problems with large initrds and we will not deal with relocator
+> on EFI platforms.
+> 
+> WRT verifiers extra allocation, as you said, this is a problem but it can
+> be solved later. Now at least we should be sure it is possible to load
+> big initrds with LoadFile2 protocol and there are no obstacles in the
+> GRUB code for this thing.
 
-On 2022/12/14 22:37, Daniel Kiper wrote:
-> Adding Zhang...
-> 
-> On Tue, Dec 13, 2022 at 02:10:01PM -0500, Stefan Berger wrote:
->> On 12/13/22 11:14, Daniel Kiper wrote:
->>> On Thu, Dec 01, 2022 at 04:11:58PM -0500, Stefan Berger wrote:
->>>> From: Daniel Axtens <dja@axtens.net>
->>>>
->>>> On powerpc-ieee1275, we are running out of memory trying to verify
->>>> anything. This is because:
->>>>
->>>>    - we have to load an entire file into memory to verify it. This is
->>>>      difficult to change with appended signatures.
->>>>    - We only have 32MB of heap.
->>>>    - Distro kernels are now often around 30MB.
->>>>
->>
->>>> +
->>>> +  if (flags & GRUB_MM_ADD_REGION_CONSECUTIVE)
->>>> +    {
->>>> +      /* first try rounding up hard for the sake of speed */
->>>> +      total = grub_max (ALIGN_UP(size, 1024 * 1024) + 1024 * 1024, 32 * 1024 * 1024);
->>>
->>> s/ALIGN_UP(/ALIGN_UP (/
->>>
->>>> +      total = grub_min (free_memory - RUNTIME_MIN_SPACE, total);
->>>> +
->>>> +      grub_dprintf ("ieee1275", "looking for %x bytes of memory (%x requested)\n", total, size);
->>>> +
->>>> +      grub_machine_mmap_iterate (region_claim, &total);
->>>> +      grub_dprintf ("ieee1275", "get memory from fw %s\n", total == 0 ? "succeeded" : "failed");
->>>> +
->>>> +      /* fallback: requested size + padding for a grub_mm_header_t and region */
->>>
->>> This...
->>
->> With 'this' you mean the comment above or which exact part?
-> 
-> Yes, exactly...
-> 
->>>> +      if (total != 0)
->>>> +        {
->>>> +          total = size + 48;
->>>
->>> ... and this should be dropped. I think this patch set, [1], [2], solves
->>
->> You mean adding 48 to it can be dropped?
-> 
-> Yep... Sorry for being imprecise...
-> 
->>> this kinds of problems in general. Please take a look...
->>
->> I looked at them and I don't know how they are related.
-> 
-> If I do not miss anything your patch set does not take into account size
-> needed for *grub_mm_region_t and *grub_mm_header structs. They are
-> needed for mm mgmt. So, grub_mm_add_region_fn() can be called twice to
-> fulfill request or memory addition may fail. The "mm: Preallocate some
-> space when adding new regions" patch extends the region size further to
-> not call firmware too often to fulfill small allocations. Due to that
-> I think your series should be merged into master together with Zhang one.
-> I hope he will repost updated mm series soon.
-> 
+To my knowledge, that is incorrect and LoadFile2 suppoort does nothing
+to address the issue of large initrds:
 
-I also think 48 can be removed, if 48 means 
-sizeof(grub_mm_region)+sizeof(grub_mm_header). With my patchset, the 
-"size" passed to grub_mm_add_region_fn() will include these overhead and 
-there is no need to add them in arch specific code.
+- LoadFile2 support for the kernel has only been added very recently
+  (2020) and people need to support 10 year old kernels (2012).
 
-Best Regards,
-Zhang Boyang
+  How large initrds do they need? I don't know. Do I want them
+  stranded? Not necessarily.
 
->>>> +          total = grub_min (free_memory - RUNTIME_MIN_SPACE, total);
->>>> +
->>>> +          grub_dprintf ("ieee1275", "fallback for %x bytes of memory (%x requested)\n", total, size);
->>>> +
->>>> +          grub_machine_mmap_iterate (region_claim, &total);
->>>> +          grub_dprintf ("ieee1275", "fallback from fw %s\n", total == 0 ? "succeeded" : "failed");
->>>> +        }
->>>> +    }
->>>> +  else
->>>> +    {
->>>> +      /* provide padding for a grub_mm_header_t and region */
->>>> +      total = size + 48;
->>>
->>> Ditto... And then probably total can be dropped too...
->>
->> Don't we need a parameter to grub_machine_mmap_iterate (region_claim, &total) ?
-> 
-> I think you can use size variable instead of total then.
-> 
-> Daniel
+- We do not need to read the initrd and keep it in memory ahead of
+  time presumably but at the moment we reuse the allocation paths
+  and just copy them over afaik.
+
+I do not know how LoadFile2 is implemented on the kernel side, but
+it may reinforce the very issue because any allocations on the grub
+side can't be reused, and grub may be unable to reuse the initrd
+allocation by the verifier for the loader by relocator, so you
+end up needing to allocate 3*initrd (2 in grub, and 1 in the
+kernel).
+
+By directly allocating pages for the verifier and releasing
+them after it's done we can effectively go down to a memory
+usage of 2*initrd size, and *both* can be allocated > 4GB,
+so they can be large.
+
+-- 
+debian developer - deb.li/jak | jak-linux.org - free software dev
+ubuntu core developer                              i speak de, en
 
