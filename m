@@ -1,49 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5txD-0008V9-B6
-	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 14:31:39 -0500
+	id 1p5vRh-0003Yx-B8
+	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 16:07:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p5txC-0008Uu-5Q
- for grub-devel@gnu.org; Thu, 15 Dec 2022 14:31:38 -0500
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p5txA-000188-9b
- for grub-devel@gnu.org; Thu, 15 Dec 2022 14:31:37 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52104 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2162454AbiLOTbZ (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 15 Dec 2022 20:31:25 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 15 Dec 2022 20:31:19 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Stefan Berger <stefanb@linux.ibm.com>
-Cc: grub-devel@gnu.org, development@efficientek.com,
- diegodo@linux.vnet.ibm.com, dja@axtens.net, sudhakar@linux.ibm.com,
- nasastry@in.ibm.com, Eric Snowberg <eric.snowberg@oracle.com>
-Subject: Re: [PATCH v2 6/6] ibmvtpm: Add support for trusted boot using a
- vTPM 2.0
-Message-ID: <20221215193119.qjwiite3qate5e66@tomti.i.net-space.pl>
-References: <20221201211201.2915206-1-stefanb@linux.ibm.com>
- <20221201211201.2915206-7-stefanb@linux.ibm.com>
- <20221213163525.z3iywp4ti3abfwwp@tomti.i.net-space.pl>
- <d114ab36-2e67-bfa6-ddc5-f4e02aa7629f@linux.ibm.com>
- <20221214142039.cj26xn7sl6l2f2xl@tomti.i.net-space.pl>
- <cb968583-8878-67b4-256f-6c02800e68ca@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p5vRf-0003Yn-Cl
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 16:07:11 -0500
+Received: from mail-qt1-x831.google.com ([2607:f8b0:4864:20::831])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p5vRc-0001x5-S2
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 16:07:11 -0500
+Received: by mail-qt1-x831.google.com with SMTP id h16so899496qtu.2
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 13:07:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=WtW8z1UdRjRcmXLjxJ/ITeF4U+Hb8/jW6WXcWAUgTbw=;
+ b=4WnUPYPApVz9vHHoaRuqgxY8/dvBSaiaDvBW4GUqnRqqey8xKo9VsUGd0xXVQYGUwZ
+ Fso9g6LJFbgkwsYhm9d56Q1pJ3WiTD8DWGl8TQrcl4YRcJoD2s0Z7O2mqqo6eDnD2/0U
+ 43/THaz1m/KQCM2cXGAnCT5ThtnN3DjXbaBcXPJgyqOiBtR42YjMtIZz6E/8rusuvQYU
+ JnQ0bTDg9CmT3oHrNPSHpC0ImZLN9uUB6KD3o9+87fVbBXnkot4kiWy2jLFKvV22JnDs
+ t8Ck7Uooffa52TQvpW63w3qShJn6EZ1gAkZa5HFjyRVuYdNGQ4zJRlzaI5eiaq9xDpzD
+ Uwdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=WtW8z1UdRjRcmXLjxJ/ITeF4U+Hb8/jW6WXcWAUgTbw=;
+ b=u+OkzzWVwZO/swgrJmZfm2GV+IQaOa+r8cElajskPFML+9o/cekfSw+KTrg2xQCdGp
+ TRsbRunraEcOoEyd0kzxbUFkG0TZbX6/zZd92tBGyt6vyU63vWZ79iZjyZh+KPVlNCxo
+ DQc9+byFyMoaU9MKHOD95NumFw1UuhMYXZKT6F+aeN84744aHlYWNtZqMKOfiMfbTVrk
+ 3sFE9WFBdl0C1PprmIL9IAOSyXOFZS5sK15tLGloLFyhUbyvDuETPPhweO9xk/dRb4pS
+ fa2WB9fkeZgfoLclJ5H25IrEImcNIEtWKAr/9MnkV+FkAVIRNJBqzmcnl5T4HiBENfiQ
+ brLQ==
+X-Gm-Message-State: ANoB5plpiOZ1za2FFGznHp379Ndo0H/NinDNUPruplR1kMh3QV5tgJVX
+ BSgJ7XCoSvWjZZDe5757KUbnsIQ3PZQ++C0M
+X-Google-Smtp-Source: AA0mqf6BU0GrL7bVVhZDFDgrSqlGmyRpecym7EoRZqgGvnwui/u6bwXHbfXiqWGkd/BY+++yTgN/xw==
+X-Received: by 2002:ac8:118e:0:b0:3a5:af69:408a with SMTP id
+ d14-20020ac8118e000000b003a5af69408amr33343375qtj.67.1671138427160; 
+ Thu, 15 Dec 2022 13:07:07 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2.lan ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id
+ h4-20020a05620a284400b006fef61300fesm18953qkp.16.2022.12.15.13.07.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 15 Dec 2022 13:07:06 -0800 (PST)
+From: Glenn Washburn <development@efficientek.com>
+To: "grub-devel @ gnu . org" <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] docs: Document extra arguments to chainloader on EFI
+Date: Thu, 15 Dec 2022 15:06:53 -0600
+Message-Id: <20221215210653.207151-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cb968583-8878-67b4-256f-6c02800e68ca@linux.ibm.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::831;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x831.google.com
+X-Spam_score_int: 14
+X-Spam_score: 1.4
+X-Spam_bar: +
+X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -56,70 +77,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Dec 2022 19:31:38 -0000
+X-List-Received-Date: Thu, 15 Dec 2022 21:07:11 -0000
 
-On Wed, Dec 14, 2022 at 10:05:16PM -0500, Stefan Berger wrote:
-> On 12/14/22 09:20, Daniel Kiper wrote:
-> > On Tue, Dec 13, 2022 at 01:18:34PM -0500, Stefan Berger wrote:
-> > > On 12/13/22 11:35, Daniel Kiper wrote:
-> > > > On Thu, Dec 01, 2022 at 04:12:01PM -0500, Stefan Berger wrote:
-> > > > > Add support for trusted boot using a vTPM 2.0 on the IBM IEEE1275
-> > > > > PowerPC platform. With this patch grub now measures text and binary data
-> > > > > into the TPM's PCRs 8 and 9 in the same way as the x86_64 platform
-> > > > > does.
-> > > > > +}
-> > > > > +
-> > > > > +grub_err_t
-> > > > > +grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
-> > > > > +		  const char *description)
-> > > > > +{
-> > > > > +  grub_err_t err = tpm_init ();
-> > > >
-> > > > This should happen on module load. Then code in tpm_init() and here should
-> > > > be much simpler.
-> > >
-> > > I tried moving this into GRUB_MOD_INIT() but at that point it doesn't
-> > > succeed to find the device it seems. I have to repeat the tpm_init ()
-> > > call then later on in this function here when an actual measurement is
-> > > to be done and then it is able to find the device. I'd rather leave it
-> > > as-is now.
-> >
-> > Hmmm... It looks like a bug in a firmware or initial TPM communication
-> > fails/timeouts for some reason. Do not you loose some initial
->
-> tpm_init() , which also calls tpm_get_tpm_version(), don't even talk
-> to the TPM but they only access the OpenFirmware device tree and don't
-> seem to find what they are looking for when run that early.
->
-> > measurements this way? Could you check what will happen when you call
->
-> No measurements are lost from what I can tell. The late initialization seems to find the OF node it needs.
->
-> > tpm_init() from GRUB_MOD_INIT 10, 50, 100 times?
->
-> I tried it now with this loop here. Well, not unexpected but the loop
-> doesn't change anything in this case since no timing is involved --
-> 'found', which I print later on, stays at 0. Something related to the
-> OpenFirmware tree seems to not be initialized at this point.
->
-> GRUB_MOD_INIT (ibmvtpm)
-> {
->   grub_ieee1275_phandle_t vtpm;
->   int i;
->
->   for (i = 0; i < 100; i++) {
->      if (!grub_ieee1275_finddevice ("/vdevice/vtpm", &vtpm))
->          found++;
->   }
-> }
+Extra arguments given to chainloader on EFI platforms will be sent to
+the chainloaded application. Also, minor edit in the chainloading section
+to note that chainloading can be a jump via the firmware and not
+necessarily in real mode (which does not exist on some achitectures).
 
-Huh! Seems like a bug. Of course I would prefer GRUB_MOD_INIT() approach
-but as I can see EFI version does not have it either. So, due to the
-potential bug in the firmware and to be inline with existing EFI code
-let's leave it as is. Though please add a sentence or two to the commit
-message and make a comment before tpm_init() why we cannot use
-GRUB_MOD_INIT() approach (due to the bug). If you do that feel free to
-add my RB to this patch.
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ docs/grub.texi | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Daniel
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 1752fcb7db..536a0e7e37 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -979,7 +979,7 @@ invoke shutdown machinery.
+ Operating systems that do not support Multiboot and do not have specific
+ support in GRUB (specific support is available for Linux, FreeBSD, NetBSD
+ and OpenBSD) must be chain-loaded, which involves loading another boot
+-loader and jumping to it in real mode.
++loader and jumping to it in real mode or via the firmware.
+ 
+ The @command{chainloader} command (@pxref{chainloader}) is used to set this
+ up.  It is normally also necessary to load some GRUB modules and set the
+@@ -4050,10 +4050,13 @@ a list of commands that could use more documentation:
+ @node chainloader
+ @subsection chainloader
+ 
+-@deffn Command chainloader [@option{--force}] file
++@deffn Command chainloader [@option{--force}] file [args...]
+ Load @var{file} as a chain-loader. Like any other file loaded by the
+ filesystem code, it can use the blocklist notation (@pxref{Block list
+ syntax}) to grab the first sector of the current partition with @samp{+1}.
++On EFI platforms, any arguments after @var{file} will be sent to the loaded
++image.
++
+ If you specify the option @option{--force}, then load @var{file} forcibly,
+ whether it has a correct signature or not. This is required when you want to
+ load a defective boot loader, such as SCO UnixWare 7.1.
+-- 
+2.34.1
+
 
