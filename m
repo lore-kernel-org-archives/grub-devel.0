@@ -1,70 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5rN6-0007Kc-0C
-	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 11:46:12 -0500
+	id 1p5s8l-0005hQ-I3
+	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 12:35:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p5rN3-0007KJ-Sn
- for grub-devel@gnu.org; Thu, 15 Dec 2022 11:46:10 -0500
-Received: from mail-qt1-x836.google.com ([2607:f8b0:4864:20::836])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p5rMz-00061S-UN
- for grub-devel@gnu.org; Thu, 15 Dec 2022 11:46:09 -0500
-Received: by mail-qt1-x836.google.com with SMTP id i20so5560973qtw.9
- for <grub-devel@gnu.org>; Thu, 15 Dec 2022 08:46:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=pz72018wxz1b5uWFmKfKQgTDM2AzfNDLtd438mmhGB0=;
- b=jcqfeyqhOuxsVKgiv1XNX5/bxy7Yc8yUzyNaz/NrJDmihSjkgZGL5a53y0l2Ytybq8
- aLXoCJj9PO2xX0JNaLfhkFuVfsX/SGCcaGd1gDCO9CPvMEWOwfTkWESk1RQhOtgLHXot
- WtISfqvrLN6jEkf+6ra3iga3Hv55m7kMqFcVhADxw990ESSQSS9IILnTKoClCoOfDk2I
- qDpdIultcF9MVAnQS9JEnuqab5ZBB9uKGuMHJ7hQ5cGVtNTzE0tMMetMNRuJp5B5KgYi
- SGXc6im6JeeGQ/ttPW9Q8vULGZUtG0cr43xyod+pwjOKW6tGiF7t+qwNYcqUDjgg+TGr
- PTkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=pz72018wxz1b5uWFmKfKQgTDM2AzfNDLtd438mmhGB0=;
- b=ivaWYh1BLt0jtGkBzQugTZi3ctW8cbs/9eL+Q294cYfBzWgHbRblrX/0HDrhYpo9iK
- I9bJuNvzUNUdx/DeIcWIzVe6ze8rBJQG6PqLYFoXZeDZfgOvR/YPgDya7IpxrYClZ6A0
- OMwPChKmNmIU4ywuzv2R8sS84CqSci2Ppxefycn+DTGe6tyoeUqGZk/ZAF5pYmEr1bEO
- lPcIQPEIgRwV5PRXUgIt6fsYzOw0gGiz1TmCMmx7mx+Hyjq50KkodJ3uGKPHk5ma7B7W
- rxjiP2E/oHxnAZ8Z543CoFq1SCknswRbGeWHz0QAqVtLw+Hhr7jwF5T4xwLuBJ15tjA0
- bFJg==
-X-Gm-Message-State: ANoB5plKAUBEsxGZDDyYlyx3ho0Lo/QKIOtoTJ8tetPYqqw+BUJLbTqX
- 2FEOii0QQvrIUW7LqlNjX71yfwFWVL+a7ojM
-X-Google-Smtp-Source: AA0mqf7NsKn1OL/vFrdYDUjpThnxCZsoQpoYSLNXwlus7vB+kef2XfWlbdvpvgcV0obNVd4bIrb7ww==
-X-Received: by 2002:a05:622a:5c8f:b0:3a8:199b:dcac with SMTP id
- ge15-20020a05622a5c8f00b003a8199bdcacmr21305225qtb.15.1671122764239; 
- Thu, 15 Dec 2022 08:46:04 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2.lan ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- d18-20020ac84e32000000b0039cc82a319asm3647201qtw.76.2022.12.15.08.46.01
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 15 Dec 2022 08:46:03 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: "grub-devel @ gnu . org" <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] grub-shell: Add grub output logfile with grub-shell --debug
-Date: Thu, 15 Dec 2022 10:45:46 -0600
-Message-Id: <20221215164546.106592-1-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1p5s8j-0005gy-EQ
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 12:35:25 -0500
+Received: from ams.source.kernel.org ([2604:1380:4601:e00::1])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1p5s8h-0007cH-EE
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 12:35:25 -0500
+Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by ams.source.kernel.org (Postfix) with ESMTPS id 56DDCB81C22
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 17:35:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02504C433D2
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 17:35:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+ s=k20201202; t=1671125716;
+ bh=J2/3ZW4tEeq+N3MTqdFIMU5G8/aIHxRWCtzNqb8ya9c=;
+ h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
+ b=tewyN1kOAxlyBzU8X5+KhCExBRqafrYmCXsegA8vWEV3HqRYNGgbYQiBnb03cWRpO
+ wmqIcfBkRXvFrxIz+xbpsiteAgg9GHJrJbQfTuFEaI7oo/14Ggyfaczc/KYkuTrKPd
+ qBkDriHSALFKA0iIVa+0lYlv0hWRZ6NI7l5UhmdLzqFbzjStuph27TscAlxyrA989p
+ iZLqqaMfBTzp+QTVxYFQlRwRovz//Vk43PIqxmrsY28whirRoIX4UJgMxVKXr94bVF
+ vsocIkAQj9wfgrYwC25CXQE0+iE5NlyaEZgWpxxJM5BAPgytxWT9BCy/LVpcTYVg+y
+ 339WzPNZ1BCcA==
+Received: by mail-lf1-f52.google.com with SMTP id g7so16795291lfv.5
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 09:35:15 -0800 (PST)
+X-Gm-Message-State: AFqh2kpmDVmCgajADt9ZSvjmqZEtZqdts6YZVdUydfWAZ3FwYzyVQU9w
+ xQWvKH6vYFU0nPSoRWtBv77fyNby48kpcZuv5F0=
+X-Google-Smtp-Source: AMrXdXtMhKHh3z/52fvWxaXPsJ23XzoeIHRmBlcomht7niNkOadM5j2T+JB15N2Os1Wosuap2zJHd3Dn02OQ3FWwgA4=
+X-Received: by 2002:a05:6512:3718:b0:4b8:9001:a694 with SMTP id
+ z24-20020a056512371800b004b89001a694mr456368lfr.426.1671125714026; Thu, 15
+ Dec 2022 09:35:14 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::836;
- envelope-from=development@efficientek.com; helo=mail-qt1-x836.google.com
-X-Spam_score_int: 14
-X-Spam_score: 1.4
-X-Spam_bar: +
-X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+References: <20221214132149.2tbx3qla75g7yhns@jak-t14-g3>
+ <20221214151118.pwccfqw7qk2ngc3f@tomti.i.net-space.pl>
+ <20221215142852.lkfumhmn4h3rvher@jak-t14-g3>
+In-Reply-To: <20221215142852.lkfumhmn4h3rvher@jak-t14-g3>
+From: Ard Biesheuvel <ardb@kernel.org>
+Date: Thu, 15 Dec 2022 18:35:02 +0100
+X-Gmail-Original-Message-ID: <CAMj1kXHi7sf+du-SVpHxefWTDB_-iqGSF=PRbDURe1ciFsSLkQ@mail.gmail.com>
+Message-ID: <CAMj1kXHi7sf+du-SVpHxefWTDB_-iqGSF=PRbDURe1ciFsSLkQ@mail.gmail.com>
+Subject: Re: Handling large allocations (bypassing mm?)
+To: Julian Andres Klode <julian.klode@canonical.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org, 
+ Jeremy Szu <jeremy.szu@canonical.com>, arei@altlinux.org, 
+ heinrich.schuchardt@canonical.com, ilias.apalodimas@linaro.org, 
+ quic_llindhol@quicinc.com, tobias.powalowski@googlemail.com
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2604:1380:4601:e00::1;
+ envelope-from=ardb@kernel.org; helo=ams.source.kernel.org
+X-Spam_score_int: -70
+X-Spam_score: -7.1
+X-Spam_bar: -------
+X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -77,63 +71,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Dec 2022 16:46:10 -0000
+X-List-Received-Date: Thu, 15 Dec 2022 17:35:25 -0000
 
-This allows seeing full qemu output of grub-shell, which can be invaluable
-when debugging failing tests.
+On Thu, 15 Dec 2022 at 15:29, Julian Andres Klode
+<julian.klode@canonical.com> wrote:
+>
+> On Wed, Dec 14, 2022 at 04:11:18PM +0100, Daniel Kiper wrote:
+> > Adding a few folks who may be interested in this discussion too...
+> >
+> > On Wed, Dec 14, 2022 at 02:21:49PM +0100, Julian Andres Klode wrote:
+> > > Hi,
+> > >
+> > > so I want to bring this discussion here that I had mostly with myself
+> > > in the past days on IRC.
+> > >
+> > > As some of you know, we had a couple issues with large initrds in
+> > > Ubuntu, Jeremy posted a patch series earlier about mmunlimited.
+> >
+> > I skimmed through it but at first sight I do not like it. I will comment
+> > the patches more extensively in the following days.
+> >
+> > > I wanted to propose a more fine-grained approach, as well as a
+> > > more generic approach to handling large allocations.
+> > >
+> > > The first issue one experiences when opening large initrds is
+> > > that grub_file_open() calls grub_verifier_open() which simply
+> > > grub_malloc()s a buffer for the size of the file.
+> > >
+> > > Later, for initrd, we have to allocate it a second time, in
+> > > the upstream tree that happens via relocator, in the rhboot
+> > > tree it allocates directly from EFI.
+> > >
+> > > Now my basic proposal is quite simple: We make grub_malloc()
+> > > and that relocator allocation code bypass the grub memory
+> > > management altogether and just do raw EFI page allocations
+> > > (provide two function pointers grub_mm_allocate_pages and
+> > > grub_mm_free_pages, and just call them if allocation size
+> > > is large[1]). e.g. at the start of grub_malloc:
+> >
+> > In general I think we should stop using legacy Linux loader on UEFI
+> > platforms and migrate to LoadFile2 protocol. Relevant patches for ARM64
+> > are in master now. We are waiting for patches from Atish which will
+> > merge ARM64 implementation into RISC-V (you can find earlier version
+> > of the patch set here [1]). Then it could be extended into other
+> > architectures including AMD64. Of course this will not solve problem
+> > with extra allocation in verifiers. However, at least we should not
+> > have problems with large initrds and we will not deal with relocator
+> > on EFI platforms.
+> >
+> > WRT verifiers extra allocation, as you said, this is a problem but it can
+> > be solved later. Now at least we should be sure it is possible to load
+> > big initrds with LoadFile2 protocol and there are no obstacles in the
+> > GRUB code for this thing.
+>
+> To my knowledge, that is incorrect and LoadFile2 suppoort does nothing
+> to address the issue of large initrds:
+>
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/util/grub-shell.in | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+It does.
 
-diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-index 6cb72403e3..5593be5718 100644
---- a/tests/util/grub-shell.in
-+++ b/tests/util/grub-shell.in
-@@ -376,6 +376,9 @@ echo "${halt_cmd}" >>${cfgfile}
- 
- test -z "$debug" || echo "GRUB script: ${cfgfile}" >&2
- test -z "$debug" || echo "GRUB testcase script: ${tmpfile}" >&2
-+
-+goutfile="$work_directory/grub-qemu.log"
-+test -z "$debug" || echo "GRUB output log: ${goutfile}" >&2
- test -z "$debug" || echo "Boot device: ${boot}" >&2
- 
- isofile="$work_directory/grub.iso"
-@@ -503,7 +506,7 @@ if [ x$boot = xnet ]; then
-     cp "${cfgfile}" "$netdir/boot/grub/grub.cfg"
-     cp "${source}" "$netdir/boot/grub/testcase.cfg"
-     [ -z "$files" ] || copy_extra_files "$netdir" $files
--    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic  | cat | tr -d "\r" | do_trim
-+    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic  | cat | tr -d "\r" | tee "${goutfile}" | do_trim
- elif [ x$boot = xemu ]; then
-     rootdir="$work_directory/rootdir"
-     grubdir="$rootdir/boot/grub"
-@@ -522,18 +525,19 @@ elif [ x$boot = xemu ]; then
-     [ -z "$files" ] || copy_extra_files "$rootdir" $files
-     roottar="$work_directory/root.tar"
-     (cd "$rootdir"; tar cf "$roottar" .)
--    "${builddir}/grub-core/grub-emu" -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" | tr -d "\r" | do_trim
-+    "${builddir}/grub-core/grub-emu" -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" | tr -d "\r" | tee "${goutfile}" | do_trim
-     test -n "$debug" || rm -rf "$rootdir"
-     test -n "$debug" || rm -f "$roottar"
- else
--    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} | cat | tr -d "\r" | do_trim
-+    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} | cat | tr -d "\r" | tee "${goutfile}" | do_trim
- fi
- if [ x$boot = xcoreboot ]; then
-     test -n "$debug" || rm -f "${imgfile}"
- fi
- test -n "$debug" || rm -f "${isofile}"
- test -n "$debug" || rm -rf "${rom_directory}"
--test -n "$debug" || rm -f "${tmpfile}" "${cfgfile}"
-+test -n "$debug" || rm -f "${tmpfile}" "${cfgfile}" "${goutfile}"
-+
- exit 0
- 
- 
--- 
-2.34.1
+You should only need 1x the space for the initrd with LoadFile2(), and
+given that it is the EFI stub itself that performs the allocation,
+whether or not it is above 4 GB or meets some other arch-specific
+requirement is completely immaterial to GRUB.
 
+The initrd data will only be loaded once, when the EFI stub asks for
+it, and if it doesn't, GRUB will never access the file (or more
+accurately, never call grub_file_read() on it).
+
+For verification and other purposes, GRUB is free to authenticate,
+decompress or do other things to the payload after loading it into the
+buffer but before returning from the callback, and if needed, it can
+wipe the buffer again and return an error code to the EFI stub, which
+will cause it to give up and return back to GRUB (provided that you
+are not using the terminally broken EFI handover protocol)
+
+As for supporing kernels from 2012: I don't see why upstream GRUB
+should care about that. If your distro fork supports those today, you
+will simply need to carry those patches out of tree a bit longer.
 
