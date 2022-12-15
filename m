@@ -1,74 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5iNc-0007Ya-Lk
-	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 02:10:08 -0500
+	id 1p5m8X-000506-Q6
+	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 06:10:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p5iNa-0007YN-EE
- for grub-devel@gnu.org; Thu, 15 Dec 2022 02:10:06 -0500
-Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834])
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1p5m8W-0004zu-25
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 06:10:48 -0500
+Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p5iNY-00083X-9v
- for grub-devel@gnu.org; Thu, 15 Dec 2022 02:10:06 -0500
-Received: by mail-qt1-x834.google.com with SMTP id ay32so4468787qtb.11
- for <grub-devel@gnu.org>; Wed, 14 Dec 2022 23:10:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=PQC8mzhbVNdAtetDuILeTmcmqtcN1q0+CRDxPvdBVeU=;
- b=AvipAsRbZBNQmrEFKec2RDrY2Qu1GdxAuqKh9ktrKEQjnmwEAdealRkjeQqYicyU4z
- 0u6Se138ooBJz6EFEeILNo/4CNTxocyUcjfAwcB7LQpcKQbeBylhBGplQOCHoYfpoCeY
- oxt+DQjKkn0H9HBpTJI9gg8fMlZQQF5TdlwDbcjv3uwsSSANAOwU+yMYloNfG/WoAS3Y
- sL2/QGMFLUHhgumtBt++IRzYzj8iwPY9a2vhjAOKoSGG81MWuCrwwd3c1qD77jKrQMxC
- Cyqz52/Qs4U0IxDsdJBH1YQwhwU5LoFmWwJIEQWCcvUOuwQ/nx6PaFXZA3l6zIYobUs5
- V0vQ==
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1p5m8U-0006gR-2L
+ for grub-devel@gnu.org; Thu, 15 Dec 2022 06:10:47 -0500
+Received: by mail-pj1-x102a.google.com with SMTP id o12so10093767pjo.4
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 03:10:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=content-transfer-encoding:in-reply-to:from:references:cc:to
+ :content-language:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=9Ui24uQNSsBk6GqbMneWsuFaxrbcmqtMGgmXpLihQOc=;
+ b=oZibooAb02tf8WMV1ZGIHM5VphUT6YOurpDDJZ3SlaNO/6i0O8oM+6EKGoph3aUAR7
+ ylKax0RgsHb7L25OqqKB0vjADkfP5RyL2zhu9UeDaWwn8i+QWekQOVUy5OQDKGovGtP4
+ OdHSLFoBP2WEmouRpeowPO37PHdcwRlurBJYakXSb7M6H0HRyhb12gyNvipImb1qMPM0
+ Q5ePtmC27rxiwfwMyBdsCSXPc1UrSKRDiKYXCEwgwnX/seSpc/EtXYNItUaTcKC/CCxS
+ 3T+GFrLlY8vu3c6BxObZ5L8AZc6FrKeXe63VstNWoSNa3a1GpswO3SmD8w+uxed1OJrU
+ eMRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=PQC8mzhbVNdAtetDuILeTmcmqtcN1q0+CRDxPvdBVeU=;
- b=rNiX6Jz8ro2JT3jXbFktADeMrdU/bkgB3DbF9zCihToe1spUqIZEHt4RrlBHvg38Ot
- TJw/VC/CYs8qcZQhJwj/UiJjayvYgg+57P8W4rApgfiUf6lFJKk1ZrqzqUSbx/obfUMW
- pujlbXX8+NA3D6oFjBBQl+n8+Yi+AyeiGjeSK7UxSsRYsbchMBwT6OXII5cEAFgoHV4d
- ciWke9lm2AYf/UFqHxLI9Cv9fIgK+wBH81ltTJklCDs7iagtsoXQraTByudQ/q8Bc8Nb
- M0N0OZVB3p/nkXibKysFFQYx5pls+n4bNQgjHTtweoVpSQEPoS19bJ8+YzjH6IPCr9SR
- DZXA==
-X-Gm-Message-State: ANoB5pnDaNnG2FIyCe7Q5ftzN+kkc94bLUH2jZ9GLF0IElaEIxnhlMrv
- FyJF4N2U8X5w744HLEajJ+NneOlU03n9d5n3
-X-Google-Smtp-Source: AA0mqf5d4l0ZUknVrEechYZ64nFE4fen8xNbxa9ttf663dN5IjjiprjXrNpkPjtyLm76P432AvkcVQ==
-X-Received: by 2002:ac8:1409:0:b0:3a5:7d:3673 with SMTP id
- k9-20020ac81409000000b003a5007d3673mr36816672qtj.1.1671088203141; 
- Wed, 14 Dec 2022 23:10:03 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2.lan ([37.218.244.251])
+ h=content-transfer-encoding:in-reply-to:from:references:cc:to
+ :content-language:subject:user-agent:mime-version:date:message-id
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=9Ui24uQNSsBk6GqbMneWsuFaxrbcmqtMGgmXpLihQOc=;
+ b=rqmStXk14E2c2CoI0dpE7h7yygjW0iHWq9PnRW2NZLIzKCOFc1pNj4H0PBqdwcHWt1
+ lEMi2gZZikAkt6mPwYGiT46kblKJlpupkZqYLxO2eTO819aSK6Z925Gq/q2u0hnrfwBZ
+ 4MAtgsxoXA5Ow4H47I97Scx1mH8ojvGZ4B4MYzlQTZmp+hj6Jc+NUPeHS9Yb5Nfp4NRi
+ u1nnZQzTBn6s4lpfaiclzHqWaTsrJeCWHeS4oKWe1UacN0B9W4ylILZi05DaOJvtcEJj
+ YR7ks8hBPdQyCC1rx1EtTvyYgG3/sCxBQoAsZE1FAroXmL/O9f6J/Ol430xYHWGJN9a5
+ PDCQ==
+X-Gm-Message-State: ANoB5pmO/+/P1sVB8or+slJIeMw8nlQRou27bs0Q0iFxl+MePb30jKCj
+ 1SfHIs94Ayu0m8iysy8VAyCwd2rw8Z8=
+X-Google-Smtp-Source: AA0mqf5999iUiI+iHdwNwosu+7sM/o3BMp31omUml05bty29Iqfr3u8oU5tcfdAQCRZwGf5zU3euLA==
+X-Received: by 2002:a05:6a20:bf02:b0:af:1a39:553d with SMTP id
+ gc2-20020a056a20bf0200b000af1a39553dmr6555436pzb.14.1671102643994; 
+ Thu, 15 Dec 2022 03:10:43 -0800 (PST)
+Received: from [0.0.0.0]
+ (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- fy16-20020a05622a5a1000b003a7ec97c882sm3125068qtb.6.2022.12.14.23.10.01
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 14 Dec 2022 23:10:02 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 15/15] docs: Add debugging chapter to development
- documentation
-Date: Thu, 15 Dec 2022 01:07:50 -0600
-Message-Id: <20221215070750.102591-16-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20221215070750.102591-1-development@efficientek.com>
-References: <20221215070750.102591-1-development@efficientek.com>
+ r3-20020aa79ec3000000b00576cc60e5c9sm1478277pfq.87.2022.12.15.03.10.42
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 15 Dec 2022 03:10:43 -0800 (PST)
+Message-ID: <78b71224-5956-e806-2638-4f66dca99d08@gmail.com>
+Date: Thu, 15 Dec 2022 19:10:41 +0800
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::834;
- envelope-from=development@efficientek.com; helo=mail-qt1-x834.google.com
-X-Spam_score_int: 14
-X-Spam_score: 1.4
-X-Spam_bar: +
-X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.5.1
+Subject: Re: [PATCH 1/2] mm: Adjust new region size to take management cost
+ into account
+Content-Language: en-US
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+References: <20221129141734.123708-1-zhangboyang.id@gmail.com>
+ <20221129141734.123708-2-zhangboyang.id@gmail.com>
+ <20221213134812.4g2guzy57edkx6ra@tomti.i.net-space.pl>
+From: Zhang Boyang <zhangboyang.id@gmail.com>
+In-Reply-To: <20221213134812.4g2guzy57edkx6ra@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x102a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,223 +86,188 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Dec 2022 07:10:06 -0000
+X-List-Received-Date: Thu, 15 Dec 2022 11:10:48 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- docs/grub-dev.texi | 191 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 191 insertions(+)
+Hi,
 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index f76fc658bf..8171e91c33 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -79,6 +79,7 @@ This edition documents version @value{VERSION}.
- * Contributing Changes::
- * Setting up and running test suite::
- * Updating External Code::
-+* Debugging::
- * Porting::
- * Error Handling::
- * Stack and heap size::
-@@ -595,6 +596,196 @@ cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
- rm -r minilzo-2.10*
- @end example
- 
-+@node Debugging
-+@chapter Debugging
-+
-+GRUB2 can be difficult to debug because it runs on the bare-metal and thus
-+does not have the debugging facilities normally provided by an operating
-+system. This chapter aims to provide useful information on some ways to
-+debug GRUB2 for some architectures. It by no means intends to be exhaustive.
-+The focus will be one X86_64 and i386 architectures. Luckily for some issues
-+virtual machines have made the ability to debug GRUB2 much easier, and this
-+chapter will focus debugging via the QEMU virtual machine. We will not be
-+going over debugging of the userland tools (eg. grub-install), there are
-+many tutorials on debugging programs in userland.
-+
-+You will need GDB and the QEMU binaries for your system, on Debian these
-+can be installed with the @samp{gdb} and @samp{qemu-system-x86} packages.
-+Also it is assumed that you have already successfully compiled GRUB2 from
-+source for the target specified in the section below and have some
-+familiarity with GDB. When GRUB2 is built it will create many different
-+binaries. The ones of concern will be in the @file{grub-core}
-+directory of the GRUB2 build dir. To aide in debugging we will want the
-+debugging symbols generated during the build because these symbols are not
-+kept in the binaries which get installed to the boot location. The build
-+process outputs two sets of binaries, one without symbols which gets executed
-+at boot, and another set of ELF images with debugging symbols. The built
-+images with debugging symbols will have a @file{.image} suffix, and the ones
-+without a @file{.img} suffix. Similarly, loadable modules with debugging
-+symbols will have a @file{.module} suffix, and ones without a @file{.mod}
-+suffix. In the case of the kernel the binary with symbols is named
-+@file{kernel.exec}.
-+
-+In the following sections, information will be provided on debugging on
-+various targets using @command{gdb} and the @samp{gdb_grub} GDB script.
-+
-+@menu
-+* i386-pc::
-+* x86_64-efi::
-+@end menu
-+
-+@node i386-pc
-+@section i386-pc
-+
-+The i386-pc target is a good place to start when first debugging GRUB2
-+because in some respects its easier than EFI platforms. The reason being
-+that the initial load address is always known in advance. To start
-+debugging GRUB2 first QEMU must be started in GDB stub mode. The following
-+command is a simple illustration:
-+
-+@example
-+qemu-system-i386 -drive file=disk.img,format=raw \
-+    -device virtio-scsi-pci,id=scsi0,num_queues=4 -S -s
-+@end example
-+
-+This will start a QEMU instance booting from @file{disk.img}. It will pause
-+at start waiting for a GDB instance to attach to it. You should change
-+@file{disk.img} to something more appropriate. A block device can be used,
-+but you may need to run QEMU as a privileged user.
-+
-+To connect to this QEMU instance with GDB, the @code{target remote} GDB
-+command must be used. We also need to load a binary image, preferably with
-+symbols. This can be done using the GDB command @code{file kernel.exec}, if
-+GDB is started from the @file{grub-core} directory in the GRUB2 build
-+directory. GRUB2 developers have made this more simple by including a GDB
-+script which does much of the setup. This file at @file{grub-core/gdb_grub}
-+of the build directory and is also installed via @command{make install}.
-+If not building GRUB, the distribution may have a package which installs
-+this GDB script along with debug symbol binaries, such as Debian's
-+@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
-+like so, assuming:
-+
-+@example
-+cd $(dirname /path/to/script/gdb_grub)
-+gdb -x gdb_grub
-+@end example
-+
-+Once GDB has been started with the @file{gdb_grub} script it will
-+automatically connect to the QEMU instance. You can then do things you
-+normally would in GDB like set a break point on @var{grub_main}.
-+
-+Setting breakpoints in modules is trickier since they haven't been loaded
-+yet and are loaded at addresses determined at runtime. The module could be
-+loaded to different addresses in different QEMU instances. The debug symbols
-+in the modules @file{.module} binary, thus are always wrong, and GDB needs
-+to be told where to load the symbols to. But this must happen at runtime
-+after GRUB2 has determined where the module will get loaded. Luckily the
-+@file{gdb_grub} script takes care of this with the @command{runtime_load_module}
-+command, which configures GDB to watch for GRUB2 module loading and when
-+it does add the module symbols with the appropriate offset.
-+
-+@node x86_64-efi
-+@section x86_64-efi
-+
-+Using GDB to debug GRUB2 for the x86_64-efi target has some similarities with
-+the i386-pc target. Please read be familiar with the @ref{x86_64-efi} section
-+when reading this one. Extra care must be used to run QEMU such that it boots
-+a UEFI firmware. This usually involves either using the @samp{-bios} option
-+with a UEFI firmware blob (eg. @file{OVMF.fd}) or loading the firmware via
-+pflash. This document will not go further into how to do this as there are
-+ample resource on the web.
-+
-+Like all EFI implementations, on x86_64-efi the (U)EFI firmware that loads
-+the GRUB2 EFI application determines at runtime where the application will
-+be loaded. This means that we do not know where to tell GDB to load the
-+symbols for the GRUB2 core until the (U)EFI firmware determines it. There
-+two good ways of figuring this out when running in QEMU: use a @ref{OVMF debug log,
-+debug build of OVMF} and check the debug log or have GRUB2 say where it is
-+loaded when it starts. Neither of these are ideal because they both
-+generally give the information after GRUB2 is already running, which makes
-+debugging early boot infeasible. Technically, the first method does give
-+the load address before GRUB2 is run, but without debugging the EFI firmware
-+with symbols, the author currently does not know how to cause the OVMF
-+firmware to pause at that point to use the load address before GRUB2 is run.
-+
-+Even after getting the application load address, the loading of core symbols
-+is complicated by the fact that the debugging symbols for the kernel are in
-+an ELF binary named @file{kernel.exec} while what is in memory are sections
-+for the PE32+ EFI binary. When @command{grub-mkimage} creates the PE32+
-+binary it condenses several segments from the ELF kernel binary into one
-+.data section in the PE32+ binary. This must be taken into account to
-+properly load the other non-text sections. Otherwise, GDB will work as
-+expected when breaking on functions, but, for instance, global variables
-+will point to the wrong address in memory and thus give incorrect values
-+(which can be difficult to debug).
-+
-+The calculating of the correct offsets for sections when loading symbol
-+files are taken care of when loading the kernel symbols via the user-defined
-+GDB command @command{dynamic_load_kernel_exec_symbols}, which takes one
-+argument, the address where the text section is loaded, as determined by
-+one of the methods above. Alternatively, the command @command{dynamic_load_symbols}
-+with the text section address as an agrument can be called to load the
-+kernel symbols and setup loading the module symbols as they are loaded at
-+runtime.
-+
-+In the author's experience, when debugging with QEMU and OVMF, to have
-+debugging symbols loaded at the start of GRUB2 execution the GRUB2 EFI
-+application must be run via QEMU at least once prior in order to get the
-+load address. Two methods for obtaining the load address are described in
-+two subsections below. Generally speaking, the load address does not change
-+between QEMU runs. There are exceptions to this, namely that different
-+GRUB2 EFI Applications can be run at different addresses. Also, its been
-+observed that after running the EFI application for the first time, the
-+second run will many times have a different load address, but subsequent
-+runs of the same EFI application will have the same load address as the
-+second run. This predictability allows us to asume the load address on
-+subsequent runs and thus load the symbols before GRUB2 starts. The following
-+command illustrates this, assuming that QEMU is running and waiting for
-+a debugger connection and the current working directory is where
-+@file{gdb_grub} resides:
-+
-+@example
-+gdb -x gdb_grub -ex 'dynamic_load_symbols @var{load address}'
-+@end example
-+
-+If you load the symbols in this manner and, after continuing execution, do
-+not see output showing the loading of modules symbol, then its very likely
-+that the load address was incorrect.
-+
-+
-+@node OVMF debug log
-+@subsection OVMF debug log
-+
-+In order to get the GRUB2 load address from OVMF, first, a debug build
-+of OVMF must be obtained (@uref{https://github.com/retrage/edk2-nightly/raw/master/bin/DEBUGX64_OVMF.fd,
-+here is one} which is not officially recommended). OVMF will output debug
-+messages to a special serial device, which we must add to QEMU. The following
-+QEMU command will run the debug OVMF and write the debug messages to a
-+file named @file{debug.log}. It is assumed that @file{disk.img} is a disk
-+image or block device that is setup to boot GRUB2 EFI.
-+
-+@example
-+qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
-+    -drive file=disk.img,format=raw \
-+    -device virtio-scsi-pci,id=scsi0,num_queues=4 \
-+    -debugcon file:debug.log -global isa-debugcon.iobase=0x402
-+@end example
-+
-+If GRUB2 was started by the (U)EFI firmware, then in the @file{debug.log}
-+file one of the last lines should be a log message like:
-+@code{Loading driver at 0x00006AEE000 EntryPoint=0x00006AEE756}. This
-+means that the GRUB2 EFI application was loaded at @code{0x00006AEE000} and
-+its .text section is at @code{0x00006AEE756}.
-+
-+@node Build GRUB2 to print out the load address
-+@subsection Build GRUB2 to print out the load address
-+
-+GRUB2 can be specially built to output the address of its .text section in
-+memory by defining @code{PRINT_GDB_SYM_LOAD_CMD} to @code{1} in @file{config.h.in}
-+before running @command{configure}. The benefit of this method is that it
-+will work on non-virtualized hardware where the (U)EFI firmware may not
-+be modifiable.
-+
- @node Porting
- @chapter Porting
- 
--- 
-2.34.1
+On 2022/12/13 21:48, Daniel Kiper wrote:
+> On Tue, Nov 29, 2022 at 10:17:33PM +0800, Zhang Boyang wrote:
+>> When grub_memalign() encounters out-of-memory, it will try
+>> grub_mm_add_region_fn() to request more memory from system firmware.
+>> However, the size passed to it doesn't take region management cost into
+> 
+> s/cost/overhead/? If yes then please fix everything below too...
+> 
+>> account. Adding a memory area of `size` bytes will result in a heap
+> 
+> s/`/"/ Same below if needed...
+> 
+>> region of less than `size` bytes truely avaliable. Thus, the new region
+>> might not adequate for current allocation request, confusing
+> 
+> s/might not/may not be/
+> 
+>> out-of-memory handling code.
+>>
+>> This patch introduces GRUB_MM_MAX_COST to address the region management
+> 
+> s/GRUB_MM_MAX_COST/GRUB_MM_MGMT_OVERHEAD/?
+> 
+>> cost (e.g. metadata, alignment). The value of this new constant should
+>> make `grub_malloc (size)` always success after a successful call to
+> 
+> s/`grub_malloc (size)`/grub_malloc(size)/
+> 
+>> `grub_mm_init_region (addr, size + GRUB_MM_MAX_COST)`.
+> 
+> s/`grub_mm_init_region (addr, size + GRUB_MM_MAX_COST)`/grub_mm_init_region(addr, size + GRUB_MM_MAX_COST)/
+> 
 
+Fixed in v2.
+
+>> The new region size is now set to `size + GRUB_MM_MAX_COST`, thus if
+>> grub_mm_add_region_fn() succeeded, current allocation request can always
+>> success.
+>>
+>> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
+>> ---
+>>   grub-core/kern/mm.c       | 15 ++++++++++++---
+>>   include/grub/mm_private.h |  9 +++++++++
+>>   2 files changed, 21 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+>> index ae2279133..973cb6b15 100644
+>> --- a/grub-core/kern/mm.c
+>> +++ b/grub-core/kern/mm.c
+>> @@ -410,7 +410,9 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>>   {
+>>     grub_mm_region_t r;
+>>     grub_size_t n = ((size + GRUB_MM_ALIGN - 1) >> GRUB_MM_ALIGN_LOG2) + 1;
+>> +  grub_size_t bound;
+>>     int count = 0;
+>> +  grub_size_t grow;
+> 
+> grub_size_t bound, grow;
+> 
+>>     if (!grub_mm_base)
+>>       goto fail;
+>> @@ -418,10 +420,13 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>>     if (size > ~(grub_size_t) align)
+>>       goto fail;
+>>
+>> +  /* If largest free chunk in region >= bound, allocation can always success */
+> 
+> I am not sure I understand. Could you expand this comment a bit?
+> 
+
+Fixed. Please see v2 for new comment.
+
+>> +  bound = size + align;
+> 
+> I think you should use grub_add() here too...
+
+The overflow is already checked in "if (size > ~(grub_size_t) align) 
+goto fail;".
+
+I can rewrote this check using grub_add() if necessary.
+
+> 
+> And doing this you change the allocation behavior below. In original
+> algorithm we allocate only size bytes below. I think this should
+> not be changed.
+> 
+
+In fact, there is no change to algorithm. I just want to reuse the 
+expression "size + align" (because it passes overflow check), so I give 
+it the name "bound".
+
+>>     /* We currently assume at least a 32-bit grub_size_t,
+>>        so limiting allocations to <adress space size> - 1MiB
+>>        in name of sanity is beneficial. */
+>> -  if ((size + align) > ~(grub_size_t) 0x100000)
+>> +  if (bound > ~(grub_size_t) 0x100000)
+> 
+> s/bound/limit/?
+> 
+
+I think "bound" is more suitable. Because that value is a upper bound 
+(an overestimate) of how much new memory we need.
+
+>>       goto fail;
+>>
+>>     align = (align >> GRUB_MM_ALIGN_LOG2);
+>> @@ -443,11 +448,15 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>>     switch (count)
+>>       {
+>>       case 0:
+>> +      /* Adjust heap growth to address the region management cost. */
+>> +      if (grub_add (bound, GRUB_MM_MAX_COST, &grow))
+> 
+> I think this should happen before limit check above.
+> 
+
+Fixed in v2.
+
+>> +	goto fail;
+>> +
+>>         /* Request additional pages, contiguous */
+>>         count++;
+>>
+>>         if (grub_mm_add_region_fn != NULL &&
+>> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+>> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+>>   	goto again;
+>>
+>>         /* fallthrough  */
+>> @@ -462,7 +471,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>>              * Try again even if this fails, in case it was able to partially
+>>              * satisfy the request
+>>              */
+>> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
+>> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_NONE);
+>>             goto again;
+>>           }
+>>
+>> diff --git a/include/grub/mm_private.h b/include/grub/mm_private.h
+>> index 96c2d816b..f212110e4 100644
+>> --- a/include/grub/mm_private.h
+>> +++ b/include/grub/mm_private.h
+>> @@ -95,6 +95,15 @@ typedef struct grub_mm_region
+>>   }
+>>   *grub_mm_region_t;
+>>
+>> +/*
+>> + * Set an upper bound of management cost of each region,
+>> + * with sizeof(struct grub_mm_region), sizeof(struct grub_mm_header) and
+>> + * any possible alignment or padding taken into account.
+>> + * The value should make `grub_malloc (size)` always success after a successful
+>> + * call to `grub_mm_init_region (addr, size + GRUB_MM_MAX_COST)`.
+>> + */
+>> +#define GRUB_MM_MAX_COST 0x1000
+>> +
+> 
+> I would define this variable in the following way even if the result
+> is the same:
+> 
+> #define GRUB_MM_MGMT_OVERHEAD ALIGN_UP (ALIGN_UP (sizeof (*grub_mm_region_t), GRUB_MM_ALIGN) +
+>                                          10 * ALIGN_UP (sizeof (*grub_mm_header), GRUB_MM_ALIGN), 0x1000)
+> 
+> This way it will be more readable what is happening here, i.e. size of
+> header of memory region plus size of 10, this is quite arbitrary figure,
+> memory block headers aligned to page size (it would be nice to have
+> a constant here but it would require more work to make it happen for
+> all archs; so, let's use a number for this for time being). It would
+> be nice to have relevant comment before GRUB_MM_MGMT_OVERHEAD
+> definition too.
+> 
+> And probably it can be defined in grub-core/kern/mm.c instead of
+> include/grub/mm_private.h.
+> 
+
+Please see v2 for new implementation.
+
+> Daniel
+
+Best Regards,
+Zhang Boyang
 
