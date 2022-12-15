@@ -1,64 +1,97 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5ZWS-00081f-7b
-	for mharc-grub-devel@gnu.org; Wed, 14 Dec 2022 16:42:40 -0500
+	id 1p5eYt-0007eO-E2
+	for mharc-grub-devel@gnu.org; Wed, 14 Dec 2022 22:05:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1p5ZWR-00081T-8j
- for grub-devel@gnu.org; Wed, 14 Dec 2022 16:42:39 -0500
-Received: from mout.gmx.net ([212.227.15.19])
+ (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
+ id 1p5eYr-0007ct-0a
+ for grub-devel@gnu.org; Wed, 14 Dec 2022 22:05:29 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1p5ZWP-0004dT-Hh
- for grub-devel@gnu.org; Wed, 14 Dec 2022 16:42:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1671054135; bh=fg+agc3S+iFwd9D7yn4TFGPU2NhGnvDHzUR6zdCpam8=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=oynf2iwdJVp2UrXR2idwPX/3O8incssLFn0LlgVDlGMOy9fHwXTKf2QtSSdvKcs2W
- m68L7W4wGqCbdiH2jwdGFos+STDago+8kPGWBL8RX/evFUlgYF17Z3HxcbHaDslMpX
- tBWMaTnggm8BvIFdUSEKwIB2f7HX5xOwUxDmo/sXAsNpmyRO+Bq64jO+laRCuZhqmG
- h5W9XSsX6tocWesvENOh8OhDpyF70YikDbclm9CUFuSla+leaSAFjm8o9MhsLXjnWz
- A6QMU1BSy4wLi2ZjTb9F6io4W8QsDqquLcQ41wOOKbkwFm1tVzgNZU/ficvMgnXRfv
- CECK2tZmJ3ruQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from scdbackup.webframe.org ([84.179.236.73]) by mail.gmx.net
- (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
- 1N4zAs-1oxyqZ1tP2-010siB; Wed, 14 Dec 2022 22:42:15 +0100
-Date: Wed, 14 Dec 2022 22:42:55 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 0/4] fs/iso9660: Fix out-of-bounds read
-Content-Type: text/plain; charset="utf-8"
-Cc: lidong.chen@oracle.com, fengtao40@huawei.com, yanan@huawei.com,
- daniel.kiper@oracle.com, lichenca2005@gmail.com
-References: <cover.1671042887.git.lidong.chen@oracle.com>
-In-Reply-To: <cover.1671042887.git.lidong.chen@oracle.com>
-Message-Id: <21224390031459650913@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:E01W9VVOiry2azPk3uu/l1zfKDzpYClUfy/bjsth3Se+Jo2LT2J
- Im4d48IeYzeTrL3GbZs4aMxzGeHvPnSYdFP0x/OQZ0a9ji3+AsecY2pFNFkU7ttKuxy8cLH
- CG42i0jb1fUxq96/brxwmMYylvDNUhqRogDCZzH62Ev3aNRXkWBIjJ/G/JyDuMApY8BfmER
- qKmhmnF1pNPZHAoxNsiPQ==
-UI-OutboundReport: notjunk:1;M01:P0:VN4dkULS4P0=;VSyqL5ToX6TVl4OgAGJX8uihDZh
- AWXo3KKIQLnMF4D7LNHxKu7CXU0ZL9/6jVy5RyGVdejKG1R8XxS6wswSEbiuGpQaF7i2uiw2B
- vWQxmsdD3g9oh46Y7RVlzQicISbSYC8PU8SPUnhp8p2plgZC4e5U3Ism0UMCp7umDTWzWxLE/
- pw8oac+zHq/T6xwYZZyIaX6lj+ERQBLlT7Ls+s4RJSvYJpCMT9CvSocd7QQmjbguhhuIlH9ur
- o5mLd7C3vsmZR+qKO+xM5JQsMMG4eT59LfHdI9toNvXM8zGldgg9s2l6a5Vr9f7GpngeY9rez
- pwORB3UYAtTa0Y6LdYUEXh/FaJhJfuMci3Q6eQyQGzzbQNG/TLYNECtdpxXSTwRi44iPcGv3u
- z0e5ODonU+/d++iPEpQTbZ/DTpS6DAhQIDZnaFPIo32TRSACKIOV9Jl5LzUJvsSRVPiAFjnUl
- vXtjSRD7l8WoZKPWwNAddGsmZ67wUvrr4/c/wexIHy1mewvKJpsSCW2do0BNunRq3uyaRCNp/
- F9/bjI8HHFtwzB3Yy1T2I1Xwmn4wP2vxoZxQL9RHpJa4OhJI6Th0fM/h5ZmXBxtRB8N/dlLXE
- 76nqrm85gnYN8f4KRQoKR5C/54BfY9zaC1sn4srNoWsuopjOlRjYjm5ITNYeBCkd9Xuk43jOB
- P6/NP1rV8EUyH6FMaFJuNyaWNiwboUo9VobwQPQOnTehuqJaO3Xt551Vgjtky7azBkgr0UQj+
- 21d5MdOk3sr/k+dxglC5fsH+1GfnD84Y/7UDrdTwa2Ne4e85a8VpVLZ+oRiXBIEfh1njVC4r9
- iemOcLn0Hx4bCk5w77jZJ0qPOiJDpZ0Bk7vxaeCKW80rlDvs3IZOBdPS8OGw4uc292ZxGCtcz
- Qay1TScp8nbMwp1JF8wwJ8ZEOxZAKjTKKoAVb6KIJuMJcFNG49llIEqGxVMdONGALhzyAk1Xw
- y2tx1V+ASSTAIC39XS3Xxn0ZZgQ=
-Received-SPF: pass client-ip=212.227.15.19; envelope-from=scdbackup@gmx.net;
- helo=mout.gmx.net
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+ (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
+ id 1p5eYo-0004UN-7b
+ for grub-devel@gnu.org; Wed, 14 Dec 2022 22:05:28 -0500
+Received: from pps.filterd (m0098396.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 2BF2kQjc016307; Thu, 15 Dec 2022 03:05:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=message-id : date :
+ mime-version : subject : to : cc : references : from : in-reply-to :
+ content-type : content-transfer-encoding; s=pp1;
+ bh=gTh/87lDmaLf2lzJB1jFUiyP4bGlQcFY/zAUJOtZu98=;
+ b=CkeZKXD3amniQI86jHD8R8I/euBcg0/X2KNVzomf9GoI6f5tKAkQQu3InP92C3E8XEhW
+ KxGm/dtpu9us2ZufTH/BaSi3FV16skCOn9rUK8wqLppQPKO4WfjQx7s1T0qjBdSpqqgI
+ U7stxGISd6i3kKYMPx/xi+SAtUN9G7kP83Q1dH/9NheYMmtuVKaU95QkGVutO6jQfXu+
+ lQQhR77Gty+ebgOGQGJWlFpvBSD1gshYE+x7hEKvxCSlM2zr2AxGgCK712yxdljxjNuK
+ ITfD3eVLuAGCcClDCpch4kUbqT4VDqmka2SbPDo3a0wnrMXRCAfUl7NBxQDBrECFdwSC Gw== 
+Received: from ppma04dal.us.ibm.com (7a.29.35a9.ip4.static.sl-reverse.com
+ [169.53.41.122])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3mfu3f8b9v-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 15 Dec 2022 03:05:21 +0000
+Received: from pps.filterd (ppma04dal.us.ibm.com [127.0.0.1])
+ by ppma04dal.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 2BF2xtYa019314;
+ Thu, 15 Dec 2022 03:05:20 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([9.208.129.117])
+ by ppma04dal.us.ibm.com (PPS) with ESMTPS id 3mf03aah2j-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 15 Dec 2022 03:05:20 +0000
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com
+ [10.39.53.233])
+ by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 2BF35ITp9437812
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 15 Dec 2022 03:05:18 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 20D0958060;
+ Thu, 15 Dec 2022 03:05:18 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 10CBE5804E;
+ Thu, 15 Dec 2022 03:05:17 +0000 (GMT)
+Received: from [9.47.158.152] (unknown [9.47.158.152])
+ by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+ Thu, 15 Dec 2022 03:05:16 +0000 (GMT)
+Message-ID: <cb968583-8878-67b4-256f-6c02800e68ca@linux.ibm.com>
+Date: Wed, 14 Dec 2022 22:05:16 -0500
+MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.5.1
+Subject: Re: [PATCH v2 6/6] ibmvtpm: Add support for trusted boot using a vTPM
+ 2.0
+Content-Language: en-US
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, development@efficientek.com,
+ diegodo@linux.vnet.ibm.com, dja@axtens.net, sudhakar@linux.ibm.com,
+ nasastry@in.ibm.com, Eric Snowberg <eric.snowberg@oracle.com>
+References: <20221201211201.2915206-1-stefanb@linux.ibm.com>
+ <20221201211201.2915206-7-stefanb@linux.ibm.com>
+ <20221213163525.z3iywp4ti3abfwwp@tomti.i.net-space.pl>
+ <d114ab36-2e67-bfa6-ddc5-f4e02aa7629f@linux.ibm.com>
+ <20221214142039.cj26xn7sl6l2f2xl@tomti.i.net-space.pl>
+From: Stefan Berger <stefanb@linux.ibm.com>
+In-Reply-To: <20221214142039.cj26xn7sl6l2f2xl@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: qyA1jAQ1yh4qauV_Xd4K-JEf1zHTHZ9Q
+X-Proofpoint-ORIG-GUID: qyA1jAQ1yh4qauV_Xd4K-JEf1zHTHZ9Q
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.205,Aquarius:18.0.923,Hydra:6.0.545,FMLib:17.11.122.1
+ definitions=2022-12-14_12,2022-12-14_01,2022-06-22_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ mlxscore=0 clxscore=1015
+ phishscore=0 lowpriorityscore=0 mlxlogscore=999 priorityscore=1501
+ spamscore=0 malwarescore=0 adultscore=0 impostorscore=0 suspectscore=0
+ bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2212070000 definitions=main-2212150019
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -72,56 +105,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Dec 2022 21:42:39 -0000
-
-Hi,
-
-i will review the patches hopefully tomorrow.
-
-But in [PATCH 2/4] and [4/4] i stumble over the statement that a SUSP
-entry has 5 bytes of size.  This is not true. The minimum size is 4.
-In SUSP there are "Padding" PD (if its byte LEN_PD is 0) and "Stop" ST,
-which have 4 bytes. In RRIP there is "Relocated" RE.
-Other SUSP-compliant protocols could define 4-byte entries, too.
-
-I will have to analyze the patches whether the assumption of 5 bytes
-minimum can cause real harm.
-
-But i see at least two inappropriate applications of the minimum size:
-
-In [2/4] a RRIP NM entry is processed:
-  -         csize = entry->len - 5;
-  +         csize = entry->len - GRUB_ISO9660_SUSP_HEADER_SZ;
-The number 5 is meant to skip over the 4 bytes of SUSP header and the one
-byte of "FLAGS" to reach to the "NAME CONTENT" bytes. This is specific to
-NM (version 1, to be exacting), not to SUSP in general.
-I propose to leave the 5 as is.
-
-In [4/4] a RRIP SL entry is processed:
--      /* The symlink is not stored as a POSIX symlink, translate it.  */
--      while (pos + sizeof (*entry) < entry->len)
-+      /* The symlink is not stored as a POSIX symlink, translate it. */
-+      while ((pos + GRUB_ISO9660_SUSP_HEADER_SZ) < entry->len)
-At least in a quick test in GNU/Linux userspace
-  struct grub_iso9660_susp_entry {
-    uint8_t sig[2];
-    uint8_t len;
-    uint8_t version;
-    uint8_t data[0];
-  };
-has sizeof 4, not 5.
-So i see the risk that this change alters program behavior in situations
-where we don't perceive a problem yet.
-
-It is too late in the evening to analyze what sizeof(*entry) has to do
-with reading the component records of SL. The component records are the
-components of the link target path with 2 bytes header plus the name
-bytes. So a size of 3 is plausible like in .../b/... Even a size of 2
-is not totally illegal, as Linux allows paths like ...//....
+X-List-Received-Date: Thu, 15 Dec 2022 03:05:29 -0000
 
 
-Have a nice day :)
 
-Thomas
+On 12/14/22 09:20, Daniel Kiper wrote:
+> On Tue, Dec 13, 2022 at 01:18:34PM -0500, Stefan Berger wrote:
+>> On 12/13/22 11:35, Daniel Kiper wrote:
+>>> On Thu, Dec 01, 2022 at 04:12:01PM -0500, Stefan Berger wrote:
+>>>> Add support for trusted boot using a vTPM 2.0 on the IBM IEEE1275
+>>>> PowerPC platform. With this patch grub now measures text and binary data
+>>>> into the TPM's PCRs 8 and 9 in the same way as the x86_64 platform
+>>>> does.
+>>>> +}
+>>>> +
+>>>> +grub_err_t
+>>>> +grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+>>>> +		  const char *description)
+>>>> +{
+>>>> +  grub_err_t err = tpm_init ();
+>>>
+>>> This should happen on module load. Then code in tpm_init() and here should
+>>> be much simpler.
+>>
+>> I tried moving this into GRUB_MOD_INIT() but at that point it doesn't
+>> succeed to find the device it seems. I have to repeat the tpm_init ()
+>> call then later on in this function here when an actual measurement is
+>> to be done and then it is able to find the device. I'd rather leave it
+>> as-is now.
+> 
+> Hmmm... It looks like a bug in a firmware or initial TPM communication
+> fails/timeouts for some reason. Do not you loose some initial
 
+tpm_init() , which also calls tpm_get_tpm_version(), don't even talk to the TPM but they only access the OpenFirmware device tree and don't seem to find what they are looking for when run that early.
+
+> measurements this way? Could you check what will happen when you call
+
+No measurements are lost from what I can tell. The late initialization seems to find the OF node it needs.
+
+
+
+> tpm_init() from GRUB_MOD_INIT 10, 50, 100 times?
+
+I tried it now with this loop here. Well, not unexpected but the loop doesn't change anything in this case since no timing is involved -- 'found', which I print later on, stays at 0. Something related to the OpenFirmware tree seems to not be initialized at this point.
+
+GRUB_MOD_INIT (ibmvtpm)
+{
+   grub_ieee1275_phandle_t vtpm;
+   int i;
+
+   for (i = 0; i < 100; i++) {
+      if (!grub_ieee1275_finddevice ("/vdevice/vtpm", &vtpm))
+          found++;
+   }
+}
+
+     Stefan
+
+> 
+>> It looked like this:
+>>
+>> GRUB_MOD_INIT (ibmvtpm)
+>> {
+>>    init_success = tpm_init ();
+>> }
+>>
+>> GRUB_MOD_FINI (ibmvtpm)
+>> {
+>>    if (tpm_ihandle != IEEE1275_IHANDLE_INVALID)
+>>      grub_ieee1275_close (tpm_ihandle);
+>> }
+> 
+> LGTM... Weird...
+> 
+> Daniel
 
