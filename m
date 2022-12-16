@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p63J6-0003w4-MX
-	for mharc-grub-devel@gnu.org; Fri, 16 Dec 2022 00:30:52 -0500
+	id 1p63Jh-0004CB-Te
+	for mharc-grub-devel@gnu.org; Fri, 16 Dec 2022 00:31:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p63J4-0003uE-7O
- for grub-devel@gnu.org; Fri, 16 Dec 2022 00:30:50 -0500
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+ id 1p63JE-00041M-JH
+ for grub-devel@gnu.org; Fri, 16 Dec 2022 00:31:04 -0500
+Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p63J2-00048y-NA
- for grub-devel@gnu.org; Fri, 16 Dec 2022 00:30:49 -0500
-Received: by mail-pl1-x629.google.com with SMTP id s7so1271846plk.5
- for <grub-devel@gnu.org>; Thu, 15 Dec 2022 21:30:48 -0800 (PST)
+ id 1p63J9-00049M-V0
+ for grub-devel@gnu.org; Fri, 16 Dec 2022 00:30:58 -0500
+Received: by mail-pl1-x62b.google.com with SMTP id t2so1289299ply.2
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 21:30:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=J03UqeBP8rNnazFggPBxtMyPdkfsUcFaI+RcGcDWfVs=;
- b=d+dHZngA6YNTIw6c1TcyaI1zb5wUlGI0HfXeYK8FoJsiEJYyafI7tYmiOzKfZKJB8I
- /EZ2EI1oWu8/0Or/n0cfGoHcNOyoctz+cv7JLibPa+7gqjIDDEZtjbF8/fuo+VNrAHzm
- fLPPih8gpAhasWYoRuEYv5NpfREwY2JNQxfRRMV0HOZCgNk07uvRWWiMZ85wjVKy1x85
- Dtu3ERNL7f0oo/4UYGZwUDLoht8JWBeJNMMsOLZEcj61I9ZID6tnCXWXscaZC3OQwjFc
- UOdaNncnwwF4S2NK/p0HaG8Rwh/E08GH1DJ2YEF3BodfID3Eyo+TyxsAZhekjg0SLYGy
- 6pKw==
+ bh=s4Y0bYm2MNjcPeMScjGaCS/9b08zXGpMh4aYdBno3YI=;
+ b=brqqKoVc+ylCFZ0wgjle3wqHReZfU5678gBIpvXvMY/FqBuZE+6yJDeXKTRRglfAPu
+ 8X+3Ic0g5ZWXDXIe5HGWhvsdmluv3b//IQUyHdk4oU8P6JzPfz8+BIFqR3oRKmuia8eE
+ 0EtoHpSNhvSDaRa+m1A5vy8PPun12l7Cyjr9CZ8zt+hb6gVNbv0ZgjbTUn0UaDe3/1kO
+ l0FnlbfEzOSYHov8B7RAJpmRbMQ2JdJwt9KoogZxK075T8KF5DTphx/XF/mcE7Cb501N
+ LX4WtKBbyNiaC+ygNaq6nI4FYhNn/I434TsjYYGbXy26Vvu984aukCIndkEaxJyKjjUS
+ 80QQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=J03UqeBP8rNnazFggPBxtMyPdkfsUcFaI+RcGcDWfVs=;
- b=vCZcT6XNzsGzcYKIuiBITTeHOE5zYWi40aK6DyTC0RNrZlgXRz2d7Anp0Hzj/q5n/O
- eJ8KnlwkE0Qkw4u1YCFBIA9OMIPTwSvtbTAmLl5yGFxdOoOV+G1OVprq3TZXk+TNBaWD
- ja15LVIu+fm28CQCvepnwyiE3YdD59zHLeko8xrXSgY6MpVG231BxSKt/G+tNl6Zzu13
- jsNUR8tZMaDAx9paiLfi+yPC7AD7JKiQtF/vdDh4SOBAO59YSv5s3Qt+mfnQnriBF8ls
- IvdYEBTRi5ifkFQfoXph/kZEjT1FfTfKhF8CVj6JYJ8q7zG2U9/4/wZhumGx4H2GME+k
- sIvg==
-X-Gm-Message-State: ANoB5pnmDbkO67vWaIkw1Rd44XAUL3oMQbRbRWmzs6mw3MufCQBzP40V
- hz2fup52tBNzxjlRz7QCBFGPCsmvLb3cgBeQ
-X-Google-Smtp-Source: AA0mqf7NTYqORoARDccc8dPXgTrkybhzof//su6HfubqKOkWCzr0VNmCRvNMABYRzts9o7f7GEdovQ==
-X-Received: by 2002:a17:903:1109:b0:185:441f:70a1 with SMTP id
- n9-20020a170903110900b00185441f70a1mr41745092plh.38.1671168646863; 
- Thu, 15 Dec 2022 21:30:46 -0800 (PST)
+ bh=s4Y0bYm2MNjcPeMScjGaCS/9b08zXGpMh4aYdBno3YI=;
+ b=fw330GT6rN8x49IBChd/CJBR6PbPo1Kx8YScASyfM+atyMtZDGaP5w5SWReU4nneNz
+ UxJBNStzEWWqsBF0KAAtW9ULE5xYI/nVqqpCbdw/x3/MKJbshaVttyDuT2prQte2hMVT
+ OBqSQzz1JkAFnPVLr/SFm2dsi/c6fyYjWjJDTGXS+6xO5BMq+8UwtcyktwfmgAYghZWS
+ ohdXhFz6znD2qBkVbl8T1EQS0q65IODOiFzHb1j0ePOmDlluLEyuqxxZCZT1mQYcxAjW
+ XdLCgutoscJlIGwai4aHSxDvneI6h6JPG7ahwluhE8zfhwe3alQumeiYIwy8T1+fzCv1
+ lk3A==
+X-Gm-Message-State: ANoB5pmRlrJGx4/MC7tBRUuSYGOHjME34PTgjT2dSk7DKgDqPPPC5Ivt
+ bjRmD2w6beah+LcS+PVOhsftzssHW6w43jLv
+X-Google-Smtp-Source: AA0mqf4c4ETYdRa78o+kkdxgZEVeQGr7Wvruz46lM5c2rhEuzfbxCNK/SckDk8pZ+m1ZdFlViIkW1w==
+X-Received: by 2002:a05:6a21:2d07:b0:9e:9685:f15e with SMTP id
+ tw7-20020a056a212d0700b0009e9685f15emr38696087pzb.0.1671168652304; 
+ Thu, 15 Dec 2022 21:30:52 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- u4-20020a17090341c400b00187033cac81sm577714ple.145.2022.12.15.21.30.42
+ u4-20020a17090341c400b00187033cac81sm577714ple.145.2022.12.15.21.30.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 15 Dec 2022 21:30:45 -0800 (PST)
+ Thu, 15 Dec 2022 21:30:51 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: "grub-devel @ gnu . org" <grub-devel@gnu.org>,
  Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v4 09/15] gdb: Conditionally run GDB script logic for
- dynamically or statically positioned GRUB
-Date: Thu, 15 Dec 2022 23:29:32 -0600
-Message-Id: <20221216052938.224564-10-development@efficientek.com>
+Subject: [PATCH v4 10/15] gdb: Only connect to remote target once when first
+ sourced
+Date: Thu, 15 Dec 2022 23:29:33 -0600
+Message-Id: <20221216052938.224564-11-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20221216052938.224564-1-development@efficientek.com>
 References: <20221216052938.224564-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
- envelope-from=development@efficientek.com; helo=mail-pl1-x629.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x62b.google.com
 X-Spam_score_int: 14
 X-Spam_score: 1.4
 X-Spam_bar: +
@@ -81,60 +81,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Dec 2022 05:30:51 -0000
+X-List-Received-Date: Fri, 16 Dec 2022 05:31:09 -0000
 
-There are broadly two classes of targets to consider when loading symbols
-for GRUB, targets that determine where to load GRUB at runtime
-(dynamically positioned) and those that do not (statically positioned).
-For statically poisitioned targets, symbol loading is determined at link
-time, so nothing more needs to be known to load the symbols. For
-dynamically positioned targets, such as EFI targets, at runtime symbols
-should be offset by an amount that depends on where the runtime chose to
-load GRUB.
-
-It is important to not load symbols statically for dynamic targets
-because then when subsequently loading the symbols correctly one must
-take care to remove the existing static symbols, otherwise there will be
-two sets of symbols and GDB seems to prefer the ones loaded first (ie the
-static ones).
-
-Use autoconf variables to generate a gdb_grub for a particular target,
-which conditionally run startup code depending on if the target uses
-static or dynamic loading.
+The gdb_grub script was originally meant to be run once when GDB first
+starts up via the -x argument. So it runs commands unconditionally
+assuming that the script has not been run before. Its nice to be able
+to source the script again when developing the script to modify/add
+commands. So only run the commands not defined in user-defined commands,
+if a variable $runonce has already been set and when those commands have
+been run to set $runonce.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ grub-core/gdb_grub.in | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
 diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index f901975e15..1a3dcbd57d 100644
+index 1a3dcbd57d..a0c6b1ae07 100644
 --- a/grub-core/gdb_grub.in
 +++ b/grub-core/gdb_grub.in
-@@ -113,7 +113,20 @@ end
- ###
+@@ -121,12 +121,15 @@ set confirm off
  
- set confirm off
--file kernel.exec
+ set $platform_efi = $_streq("@platform@", "efi")
+ 
+-if $platform_efi
+-	# Only load the executable file, not the symbols
+-	exec-file kernel.exec
+-else
+-	file kernel.exec
+-	runtime_load_module
+-end
++if ! $runonce
++	if $platform_efi
++		# Only load the executable file, not the symbols
++		exec-file kernel.exec
++	else
++		file kernel.exec
++		runtime_load_module
++	end
+ 
 -target remote :1234
- 
--runtime_load_module
-+# Note: On EFI and other platforms that load GRUB to an address that is
-+# determined at runtime, the symbols in kernel.exec will be wrong.
-+# However, we must start by loading some executable file or GDB will
-+# fail.
-+
-+set $platform_efi = $_streq("@platform@", "efi")
-+
-+if $platform_efi
-+	# Only load the executable file, not the symbols
-+	exec-file kernel.exec
-+else
-+	file kernel.exec
-+	runtime_load_module
++	target remote :1234
++	set $runonce = 1
 +end
-+
-+target remote :1234
 -- 
 2.34.1
 
