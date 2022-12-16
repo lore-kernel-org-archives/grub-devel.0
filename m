@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p5w3E-0006Wc-9g
-	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2022 16:46:00 -0500
+	id 1p63Bs-0002Tq-GW
+	for mharc-grub-devel@gnu.org; Fri, 16 Dec 2022 00:23:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p5w3C-0006Ut-2X
- for grub-devel@gnu.org; Thu, 15 Dec 2022 16:45:58 -0500
-Received: from mail-qt1-x82b.google.com ([2607:f8b0:4864:20::82b])
+ id 1p63Bp-0002Th-Bq
+ for grub-devel@gnu.org; Fri, 16 Dec 2022 00:23:22 -0500
+Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p5w39-0006Qy-EJ
- for grub-devel@gnu.org; Thu, 15 Dec 2022 16:45:57 -0500
-Received: by mail-qt1-x82b.google.com with SMTP id h16so1070749qtu.2
- for <grub-devel@gnu.org>; Thu, 15 Dec 2022 13:45:54 -0800 (PST)
+ id 1p63Bn-000110-9G
+ for grub-devel@gnu.org; Fri, 16 Dec 2022 00:23:21 -0500
+Received: by mail-pj1-x102d.google.com with SMTP id o12so1381727pjo.4
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 21:23:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=suQv/v5RhqDRyT39kEUS3hQXRkByUe3XxnD6u219gcU=;
- b=ebmh0Z5e9D+T8MoadloDegzDH8imNSI1D5ONgH76fQcOEQpvtkLTVfkkqdCF0L9YaX
- s5NO9tZA6Hoxvre2iytCyCDIkKehNPjVSUS0DusDu/wEIC2aXR4/mhDMGFWKBS73BlhU
- ZqmjrOjRPdA7aspAbF4G8/Mn8/OAx1nX9vLUGRkX7SFLIhy3JIw32ZDh7/iKrl4W5ABN
- rx2Fb1YScR7zIoGOSrJtcdoYbLfNZCNn7xKlv/JNaYinbFlrXlgnIlePfRoi6KxDWU3U
- W3Jikvnpjy7lYHjmKdTjQBZRUK9SPShep/vNkFBUaRiwyol7/RPwE/3GlGfBm9pRy6AX
- TR1w==
+ :in-reply-to:message-id:subject:to:from:date:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=4SEmk969bdFQB0f4cOXXK1EkLLCbpeF6EjJ+xy6JE6M=;
+ b=T2izwVq4dqV7Xlb2aaTrLS+BWT/lqt3BoaJCkoTELa+9l0hbVlUS+PBEaoy+NXCXDg
+ C7jfA5OJaS8q+0LIReF8TWgBitbvmB+MNDy8eGfA/ppl5WgA+NWFVKsZ2hnYfnfI7Pqn
+ DaW/wIq+mtwQK40osU10rtk2sc3SPS3YaX7BmmEl1goq8xBQpAObWDm+kxgpCCDnNKes
+ obx4MHO7o2tgopRpn81ccAo4HSkKr/aavIk8/ONO4GaQ62dd91A0W1idCiaIh56jfcE5
+ UKuPDVQwbryNRp31DRVtolNd6B1YYmr9k35vSd1ATgKR1d5mj6wf9PMg+fbt+RLIozxA
+ 1/uQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=suQv/v5RhqDRyT39kEUS3hQXRkByUe3XxnD6u219gcU=;
- b=YCkdP+rdDhr+5T/Uc3PowPABSnIVyK1wCK0SChz3FxC0HOSyVelsb6oJywAoAIp6nv
- scCr89VXAF0wEkzhBkqvHvTbYdm3WY823H9eO6BHGpbNuDNqvM8Nj4u35/Gs0k0Loara
- Yv77NnkqpPkNRGLXgao+BDoDxnbYZpyHZsNIi8l2JNbYbR/58/PkTWYpDGl0onrdR05J
- B6HLxUnIKV+OoLz4vYVfpD4/0JmuLSG6cVsbCkpmpeUFiTu1bn3CWWV3hNnbLzPYajsY
- eFnNO8xXnZwiiCay+TQXM9rXkxKLXTUN+Lw7MMHNaRFrSqDaERbrZh/XvH7pGOcBluyj
- ECWg==
-X-Gm-Message-State: ANoB5pnWyYZcLSt7Y+lMXw1C5rTSIQUgGTFoPysGruVZ3BOOUEtZO4XD
- MhtSJR21r0/f3mrXbbWLsWzkX2jAHTIQQB3m
-X-Google-Smtp-Source: AA0mqf72Lf7jTVoSt/9S4u6ERTNQ20xZkmhABqhI2lnu9CYHawqs3Xj74csVpJR2hlYb16bHN2luQg==
-X-Received: by 2002:ac8:6b42:0:b0:3a7:f3e7:5149 with SMTP id
- x2-20020ac86b42000000b003a7f3e75149mr39065139qts.61.1671140753133; 
- Thu, 15 Dec 2022 13:45:53 -0800 (PST)
+ :in-reply-to:message-id:subject:to:from:date:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to;
+ bh=4SEmk969bdFQB0f4cOXXK1EkLLCbpeF6EjJ+xy6JE6M=;
+ b=5uHRhwWoqUgulGdDg43BAvp8Ylnjng4LBYiDVwCDygPvyhG285GlZTfdzY0isxF3Bk
+ Gk/VX6UTRzXIIG7TsdUpmw1/3T96uNFV8B1q0UjBSLixGG5Hovtap9gGLrk47OpR7ent
+ YIt/cP5lkOBWQ5QIYyYECQBldP03T8goWuqYfULSouVyFSVyqEQQqglJynmNFXuSMdcV
+ 0I+t8iwsmc3rTi87ZMMbA7a7yryw7+DuNFeOhvGxBR8zUopHcmBZDh5AeSmni0hxZG8Y
+ 8MLiIhHZWRKisQQyxtoad54obo1qzYOGe0JaS1HeGpDFeZJhpSNwWXmBf2Kr4mkLqs8K
+ Qoug==
+X-Gm-Message-State: ANoB5pkELZVa8T7FXuDsfiELlsizMd2XTXM1ewNYe/cwzOOfhovXZroI
+ jzpZzFJwImFh/QuzfDu996agd2P9kZIW6N5M
+X-Google-Smtp-Source: AA0mqf52XmBdQWzmI8QtpEzUrWB91bw6nK2tr2Oen8rzkkAOhE2WvdrEAl7YUEMybbcrv3UJb7foLA==
+X-Received: by 2002:a17:90a:e608:b0:219:705e:67b2 with SMTP id
+ j8-20020a17090ae60800b00219705e67b2mr32186718pjy.10.1671168192545; 
+ Thu, 15 Dec 2022 21:23:12 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- ca18-20020a05622a1f1200b003a7ee9613a6sm110338qtb.25.2022.12.15.13.45.51
+ b1-20020a17090a6ac100b002139459e121sm3956805pjm.27.2022.12.15.21.23.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 15 Dec 2022 13:45:52 -0800 (PST)
-Date: Thu, 15 Dec 2022 15:45:37 -0600
+ Thu, 15 Dec 2022 21:23:12 -0800 (PST)
+Date: Thu, 15 Dec 2022 23:22:58 -0600
 From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
-Cc: Ard Biesheuvel <ardb@kernel.org>
-Subject: Re: [PATCH 0/2] EFI chainloader improvement
-Message-ID: <20221215154537.5bd6b7db@crass-HP-ZBook-15-G2>
-In-Reply-To: <cover.1661487848.git.development@efficientek.com>
-References: <cover.1661487848.git.development@efficientek.com>
+To: "grub-devel @ gnu . org" <grub-devel@gnu.org>, Daniel Kiper
+ <dkiper@net-space.pl>
+Subject: Re: [PATCH] docs: Document extra arguments to chainloader on EFI
+Message-ID: <20221215232258.7939b028@crass-HP-ZBook-15-G2>
+In-Reply-To: <20221215210653.207151-1-development@efficientek.com>
+References: <20221215210653.207151-1-development@efficientek.com>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102d;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x102d.google.com
 X-Spam_score_int: 14
 X-Spam_score: 1.4
 X-Spam_bar: +
@@ -81,46 +81,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Dec 2022 21:45:58 -0000
+X-List-Received-Date: Fri, 16 Dec 2022 05:23:22 -0000
 
-On Thu, 25 Aug 2022 23:32:01 -0500
-Glenn Washburn <development@efficientek.com> wrote:
-
-> This series improves the EFI chainloader. I've noticed for a while
-> now that chainloading would fail when root=memdisk. It didn't really
-> make sense because I was specifying the image to chainload as
-> device+path, so why would it care about what my root was. But I
-> noticed that if I changed the root to the device the image file was
-> located on, then chainloading worked. The second patch fixes this by
-> removing some previous assumptions that I don't believe are valid
-> (eg. that LoadImage needs a valid device path).
-
-In a previous response to Dimitri Ledkov, I got confused as to what the
-DevicePath parameter to BootService.LoadImage was supposed to be. I
-was thinking it could be a kind of equivalent to the shell's current
-working directory. According to the spec 2.10 7.4.1, it is "the
-DeviceHandle specific file path from which the image is loaded." So
-really $root should have nothing to do with it, unless the chainloaded
-file is not specified with a leading device component. My conclusion is
-that the current implementation violates the spec.
-
-The right thing to do is to try to make a device path from the path of
-the chainloaded file. If a device path can not be made (eg. the file
-can not be accessed from the firmware) then the DevicePath parameter
-should be NULL, which is valid because the parameter is marked optional.
-
-So, Daniel, actually I think this patch does the right thing and is
-ready for review.
+I sent this before realizing that this was already in the EFI
+chainload patch series and that that series is good (I previously
+thought that it was the wrong way to fix the issue). So please ignore,
+unless the EFI chainloader patch is not acceptable.
 
 Glenn
 
-> Glenn Washburn (2):
->   efi/chainloader: Do not require a valid $root when chainloading
->   docs: Document that extra arguments to chainloader on EFI
+On Thu, 15 Dec 2022 15:06:53 -0600
+Glenn Washburn <development@efficientek.com> wrote:
+
+> Extra arguments given to chainloader on EFI platforms will be sent to
+> the chainloaded application. Also, minor edit in the chainloading
+> section to note that chainloading can be a jump via the firmware and
+> not necessarily in real mode (which does not exist on some
+> achitectures).
 > 
->  docs/grub.texi                     |  7 +++++--
->  grub-core/loader/efi/chainloader.c | 31
-> +++++++++++------------------- 2 files changed, 16 insertions(+), 22
-> deletions(-)
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  docs/grub.texi | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
 > 
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index 1752fcb7db..536a0e7e37 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -979,7 +979,7 @@ invoke shutdown machinery.
+>  Operating systems that do not support Multiboot and do not have
+> specific support in GRUB (specific support is available for Linux,
+> FreeBSD, NetBSD and OpenBSD) must be chain-loaded, which involves
+> loading another boot -loader and jumping to it in real mode.
+> +loader and jumping to it in real mode or via the firmware.
+>  
+>  The @command{chainloader} command (@pxref{chainloader}) is used to
+> set this up.  It is normally also necessary to load some GRUB modules
+> and set the @@ -4050,10 +4050,13 @@ a list of commands that could use
+> more documentation: @node chainloader
+>  @subsection chainloader
+>  
+> -@deffn Command chainloader [@option{--force}] file
+> +@deffn Command chainloader [@option{--force}] file [args...]
+>  Load @var{file} as a chain-loader. Like any other file loaded by the
+>  filesystem code, it can use the blocklist notation (@pxref{Block list
+>  syntax}) to grab the first sector of the current partition with
+> @samp{+1}. +On EFI platforms, any arguments after @var{file} will be
+> sent to the loaded +image.
+> +
+>  If you specify the option @option{--force}, then load @var{file}
+> forcibly, whether it has a correct signature or not. This is required
+> when you want to load a defective boot loader, such as SCO UnixWare
+> 7.1.
 
