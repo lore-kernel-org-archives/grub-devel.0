@@ -1,69 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p63Ju-0004JM-2K
-	for mharc-grub-devel@gnu.org; Fri, 16 Dec 2022 00:31:43 -0500
+	id 1p63Jw-0004Ky-U2
+	for mharc-grub-devel@gnu.org; Fri, 16 Dec 2022 00:31:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p63JS-00047q-EL
- for grub-devel@gnu.org; Fri, 16 Dec 2022 00:31:25 -0500
-Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
+ id 1p63JW-00048q-G9
+ for grub-devel@gnu.org; Fri, 16 Dec 2022 00:31:28 -0500
+Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p63JO-0004Af-Ff
- for grub-devel@gnu.org; Fri, 16 Dec 2022 00:31:11 -0500
-Received: by mail-pj1-x1036.google.com with SMTP id
- t11-20020a17090a024b00b0021932afece4so4935375pje.5
- for <grub-devel@gnu.org>; Thu, 15 Dec 2022 21:31:09 -0800 (PST)
+ id 1p63JS-0004BC-Ct
+ for grub-devel@gnu.org; Fri, 16 Dec 2022 00:31:16 -0500
+Received: by mail-pl1-x62f.google.com with SMTP id 4so1283129plj.3
+ for <grub-devel@gnu.org>; Thu, 15 Dec 2022 21:31:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=+5e7KtISbVDITu1gSU2JbFSxwLKIL19ZavuD/Lt9azM=;
- b=SA7aATsadgl3Vda9LWTg1jtfyoSWcGMhA/xRNxsNZWzlkjX81u2475DVg4NIdO8rGE
- BqE4dv17/1ggdnrDc1z76/3zT+9cYEDPAr2OI0wr3VBdLUElx574yNIeJbQFO2tR84dv
- szPoJ4ypbixYTXF8WeggqECFKArIxHYjuWW25OpuMhBjOv4q7l3Y7UibtsWk0rjdyOk0
- 8H5cGJstLuRrRqww96mnfUk832LHubnFwjVFkixKh8Z+rYY70lzzMrkjjpw5sSrU1hX2
- UBH9l9KRwOE2JfeiPcOKaxrkTmMoAJ5qLDNCGsAf/GXhcHUv+iQp87sd/UtGEJdFdY74
- 3o6A==
+ bh=RM/Yh3m/Kf5qNALbxRrpbm6o9lGc9NrVE/Qqh4sMn00=;
+ b=gASHy02SIDYSEk7F9n92EK2qYHzyleOikoXBW0nuLb6S15EBOe6Qksd6AgaYY/Kkv0
+ iJNrvvPrKXAww1RuhXPHHT3QQumXc9yBqFUzhzzFijx6nMrcrK65k24tFA8oGpWpygTg
+ VHxY1qBhPpZMtrADC3X2X/0T55VwUaXdqCz1wjXmE5ggqji7BJM2w8plZMe7MsE4A6AB
+ HZpW+saJOQfgDXE/OaS1peNeTQB6CvcFa8MQ7ieB+wYxzfvhXL3+PpANK8OcQ+mEdJYf
+ dhrg2Aa7rPylYEmc6XWZFl8+MOZIjx3h/e1ABAWLI9Cx6bSEG+xMh0SjzHBFx3vOuwpF
+ 1AOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=+5e7KtISbVDITu1gSU2JbFSxwLKIL19ZavuD/Lt9azM=;
- b=NaiDencQFSWOV7/yJd77Pgdtpzds1+jgOC6DbYNXfMOinZEP63hSEXdSnzZKIKJRmw
- nc3aUcKgWx807h9BVI6GRDZkQBHsRLMUMxmui4SzfTmUthudSgwZ1uuhGVnLBZXkfl37
- kJ2jTJs7f8VqfpiWDHqjj927kndThFY7fE8d4bvAhsJ2bZ8RpVzfmcVvjA9Ws6554Jx7
- ienI/vcXh3Qt34m9vxwDq3plVdc5DcKyHSqTj0Ib0Kx4nrNzWO6iLDxWS1GTwpEQ3W4m
- ZM3VLIusdpkiGH6rRKQagrgVBntJEnB7/OLNTSdk6qAJgo3BWrQOwTlVoRj6im2IGoaL
- FWXw==
-X-Gm-Message-State: ANoB5pnYeY/8P+vGImuoNvE+AICMI8baawXv5pZ1FnQGQLpelJIPA1Ax
- 3dYGpsBC5U8SWCc7s7g5rs7KRFswr9ehCDX3
-X-Google-Smtp-Source: AA0mqf5c02FkM1ymZrDgqlnDLWWoOkUgcLD+WfqEhuj84XTTQOevJXSpj0WhgLrhYGW+N1oJd3mhXA==
-X-Received: by 2002:a17:902:e845:b0:189:f8d0:7b8f with SMTP id
- t5-20020a170902e84500b00189f8d07b8fmr36981817plg.63.1671168667759; 
- Thu, 15 Dec 2022 21:31:07 -0800 (PST)
+ bh=RM/Yh3m/Kf5qNALbxRrpbm6o9lGc9NrVE/Qqh4sMn00=;
+ b=g266tzWCb2IlWTtH0yX8MjC2UU0k+xJjPZY4NQKTDDxGiI91yt7Q//blKesPkif2Vn
+ VYhVUUPioUez1p/Gm/NS5ZDtz4H900qJipBLhIWqK8DS/Op4P85hVj/87alDzzCV92z0
+ i1s/dT68jFFgdpCMaik8DrHX6S/AKPZ+u5a8XsupuEY1IUHf2s64qvfR1zmA0Oz2cOrD
+ CmisD6KsaeYN54E49b0J5O/A3tpxW6scbEHOje583tIkjKnBzD/304EL5vHDLxe5zkWb
+ u1uLDdGhIkneFIEijSzZyv2MRHv1ajrhsNMpCiEVTDHc0JyQGWhkG09TNGkPCX0QOTBo
+ OPkA==
+X-Gm-Message-State: AFqh2koqz3C9k4mDTTXpBX8Qy+TmmPJNTJTt2RQ2+zF2SmJj8rDCAqVJ
+ yIljZiu8rBgCagCcyFMUZlr54doZ6SQkrik5
+X-Google-Smtp-Source: AMrXdXvoIN/keqHUiVw7o5LpHI0ygwqReFVekmOVcBErDorh0BL5QUMQf6IAeqmn66luvHK+jB9+kg==
+X-Received: by 2002:a17:903:449:b0:191:24a:63e3 with SMTP id
+ iw9-20020a170903044900b00191024a63e3mr1182254plb.50.1671168672694; 
+ Thu, 15 Dec 2022 21:31:12 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- u4-20020a17090341c400b00187033cac81sm577714ple.145.2022.12.15.21.31.03
+ u4-20020a17090341c400b00187033cac81sm577714ple.145.2022.12.15.21.31.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 15 Dec 2022 21:31:06 -0800 (PST)
+ Thu, 15 Dec 2022 21:31:11 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: "grub-devel @ gnu . org" <grub-devel@gnu.org>,
  Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v4 13/15] gdb: Add extra early initialization symbols for
- i386-pc
-Date: Thu, 15 Dec 2022 23:29:36 -0600
-Message-Id: <20221216052938.224564-14-development@efficientek.com>
+Subject: [PATCH v4 14/15] gdb: Add ability to turn on shell tracing for gdb
+ helper script
+Date: Thu, 15 Dec 2022 23:29:37 -0600
+Message-Id: <20221216052938.224564-15-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20221216052938.224564-1-development@efficientek.com>
 References: <20221216052938.224564-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1036;
- envelope-from=development@efficientek.com; helo=mail-pj1-x1036.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x62f.google.com
 X-Spam_score_int: 14
 X-Spam_score: 1.4
 X-Spam_bar: +
@@ -82,39 +81,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Dec 2022 05:31:30 -0000
+X-List-Received-Date: Fri, 16 Dec 2022 05:31:36 -0000
 
-Add symbols for boot.image, disk.image, and lzma_decompress.image if the
-target is i386-pc.
+If envvar GRUB_GDB_TRACE_FILE is set, turn on shell tracing and write
+stderr messages, which includes trace messages, to path specified in the
+value of the envvar.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in | 6 ++++++
- 1 file changed, 6 insertions(+)
+ grub-core/gdb_helper.sh.in | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index 3b3cea1a4d..a9c9d00430 100644
---- a/grub-core/gdb_grub.in
-+++ b/grub-core/gdb_grub.in
-@@ -181,12 +181,18 @@ set confirm off
- # fail.
+diff --git a/grub-core/gdb_helper.sh.in b/grub-core/gdb_helper.sh.in
+index 1eaa976fb7..13f79bfb07 100644
+--- a/grub-core/gdb_helper.sh.in
++++ b/grub-core/gdb_helper.sh.in
+@@ -2,6 +2,11 @@
+ ### Helper functions for GRUB's GDB script.
+ ###
  
- set $platform_efi = $_streq("@platform@", "efi")
-+set $target = "@target_cpu@-@platform@"
- 
- if ! $runonce
- 	if $platform_efi
- 		# Only load the executable file, not the symbols
- 		exec-file kernel.exec
- 	else
-+		if $_streq($target, "i386-pc")
-+			add-symbol-file boot.image
-+			add-symbol-file diskboot.image
-+			add-symbol-file lzma_decompress.image
-+		end
- 		file kernel.exec
- 		run_on_start
- 		runtime_load_module
++if [ -n "$GRUB_GDB_TRACE_FILE" ]; then
++  set -x
++  exec 2>"$GRUB_GDB_TRACE_FILE"
++fi
++
+ alignup() {
+   PAD=1
+   if [ "$(($1%$2))" -eq 0 ]; then
 -- 
 2.34.1
 
