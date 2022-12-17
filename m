@@ -1,74 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p6bMU-0001db-1W
-	for mharc-grub-devel@gnu.org; Sat, 17 Dec 2022 12:52:38 -0500
+	id 1p6bpr-0004hn-U9
+	for mharc-grub-devel@gnu.org; Sat, 17 Dec 2022 13:23:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p6bMS-0001dR-C8
- for grub-devel@gnu.org; Sat, 17 Dec 2022 12:52:36 -0500
-Received: from mail-qv1-xf35.google.com ([2607:f8b0:4864:20::f35])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p6bMQ-0006bO-L9
- for grub-devel@gnu.org; Sat, 17 Dec 2022 12:52:36 -0500
-Received: by mail-qv1-xf35.google.com with SMTP id i12so3759748qvs.2
- for <grub-devel@gnu.org>; Sat, 17 Dec 2022 09:52:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=zh/2pguhRkV9p5yPv5MdJhDN+M1hjsws7KdNBrf5J3E=;
- b=roYrVrJEVLwZgPBFx/PWNgOz9RvWaHuzBMpMIGFc8q+Mhsxr4XbSSHJvUlGJ1kWYP8
- aZpXm5D+bJfBRel2VavT25KKa4MbraRur+khZfmPa1/mK8/u8PAliEWbAleINQl3G3yH
- 6zOuBZCjO1/zJ1Z4N72/cZhCfPnsapS2OCPwXBcDjP+CWPNqzzXzYZRvvjE5twMy1De4
- HlCYLyHnCttU5HlNcL2utP34hzYpLURktTQ289s7rpNZXvyR7wmSC4ahDpRnlIEx+iam
- YVSs5SvNDqS7Xtgn/Zfwd7HjOiKqdTE3Iy+1r414fMzUEt4Fg7xAofL3+XH1WosxgVdO
- rOKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=zh/2pguhRkV9p5yPv5MdJhDN+M1hjsws7KdNBrf5J3E=;
- b=SXpwV9vKnLtSFsRmnRNqDL1KO6LkW/LgkGiqmRaXirI3xRcGH2pfNhlW+KKuLGV1Pe
- KG3BnA6Aw8uU63gCR90vHcUHmV5w4erzib8VpPl0aTz54NNmfe0N7ynWwhhw1Xab+bPD
- 83yeosYH9z/qjPbOTEW0SyjIEuyDIFv0efdEqV6PclIVy+yNvup1eyEaEKJihQOf/zVE
- 8/RI2bta5kiTmQ6ZHONAAT2r8KU2YGF62zIMeXRyiOjiGv/NSPZR1Ac9i5hVscVOHA62
- 2ovYblB1KYVnaUfyCduTGv+XOkMoyj7DjbYtrAV9IIQfr32OzEpyEYhCHM5Cub6rT78q
- kWrA==
-X-Gm-Message-State: AFqh2kq5seZAav9yyzq7RXCG+PuSr7zGGUGzyC+7kVNi+6jbrrWmKQ+6
- aAcykmishJnpsDvZ8s9uNN1zK04ijPLzI2Al5zU=
-X-Google-Smtp-Source: AMrXdXsTY0bc63e2vWf+arPgL7bpct3lASiIJgd3Ro+QrpLTQSezH3shSFSjlbeNm+zvxZymHR3g+g==
-X-Received: by 2002:a05:6214:3789:b0:4c7:26db:58b0 with SMTP id
- ni9-20020a056214378900b004c726db58b0mr3525350qvb.22.1671299552971; 
- Sat, 17 Dec 2022 09:52:32 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([199.58.83.10])
- by smtp.gmail.com with ESMTPSA id
- o19-20020a05620a2a1300b006f8665f483fsm3808233qkp.85.2022.12.17.09.52.31
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 17 Dec 2022 09:52:32 -0800 (PST)
-Date: Sat, 17 Dec 2022 11:52:23 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: peterz@infradead.org
-Cc: grub-devel@gnu.org, dkiper@net-space.pl
-Subject: Re: [PATCH v2 0/3] term/serial: Add PCI-serial device support
-Message-ID: <20221217115223.64f5be4b@crass-HP-ZBook-15-G2>
-In-Reply-To: <20220826110142.966628595@alderlake.programming.kicks-ass.net>
-References: <20220826110142.966628595@alderlake.programming.kicks-ass.net>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1p6bpo-0004hK-KX
+ for grub-devel@gnu.org; Sat, 17 Dec 2022 13:22:57 -0500
+Received: from mail-4022.proton.ch ([185.70.40.22])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1p6bpl-0003Gk-Iq
+ for grub-devel@gnu.org; Sat, 17 Dec 2022 13:22:56 -0500
+Date: Sat, 17 Dec 2022 18:22:35 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
+ s=protonmail2; t=1671301366; x=1671560566;
+ bh=jezdSFwKfRdVVuoWa24SyLpqUaun8QTfwq4jP9Ski0c=;
+ h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+ Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=U5r9m0b/tAecfLyY9Y0+I24WMz7UjG2g0McrM7ErVYr0aYZFZRyeU0dYFz4QLqofS
+ OdsFIGeMDfmOYWhrpU33VsKfMqIuP0phZw2V0nUHXbnOBEHsr0qI/pAuvapMjUUB/1
+ gOTcszjV3s4ueDfMgQtIUnm63jenHq5NI5n8S7YI1LIueKKuq5z5CRwN/e1d/BqQ6R
+ Kz6ZK+SKu0nhu2eojnz49z5uPmBiHnn3p2nc01CtwGGd75Gd4gfSTnOiUST6rZhhY7
+ KSepc5D4N3+RoG+/lg85pzLNaGulO9LTKqHeWmSYZT5IzP33A8KON7kIcS4IsEJxWX
+ NZl9q/sk0RkfQ==
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: Maxim Fomin <maxim@fomin.one>
+Cc: "dkiper@net-space.pl" <dkiper@net-space.pl>,
+ "development@efficientek.com" <development@efficientek.com>
+Subject: [PATCH v2 1/1] Fix integer overflow at left shift expression on
+ i386-pc platform
+Message-ID: <X8zOMivD1Lu4eG--wer4d4Kg58P78Bj-lewznTQZgHhb2X9GXcS0ixXyoc06bBvN7JVF-a2nG610xTol8nvkKRX2tJxaKuzsbGl3ixe6hf8=@fomin.one>
+Feedback-ID: 10594471:user:proton
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f35;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf35.google.com
-X-Spam_score_int: 14
-X-Spam_score: 1.4
-X-Spam_bar: +
-X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.70.40.22; envelope-from=maxim@fomin.one;
+ helo=mail-4022.proton.ch
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,33 +52,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Dec 2022 17:52:36 -0000
+X-List-Received-Date: Sat, 17 Dec 2022 18:22:57 -0000
 
-On Fri, 26 Aug 2022 13:01:42 +0200
-peterz@infradead.org wrote:
+From 5db28aa0cb98e906adc7cb735bfa1979ce32c228 Mon Sep 17 00:00:00 2001
+From: Maxim Fomin <maxim@fomin.one>
+Date: Sat, 17 Dec 2022 18:11:34 +0000
+Subject: [PATCH v2 1/1] Fix integer overflow at left shift expression on
+ i386-pc platform.
 
-> Hi!
-> 
-> A small collection of patches that adds PCI serial support.
-> 
-> The first patch is by Glenn and adds GRUB_HAS_PCI -- it is included
-> so that it is a complete posting.
-> 
-> The second patch is the actual PCI serial support, and the last patch
-> a cleanup requested by Glenn.
-> 
-> Much thanks to Glenn for all the feedback so far.
-> 
+In case of large partitions (>1TiB) left shift
+expression with unsigned 'length' object and
+signed GRUB_DISK_SECTOR_BITS macro may cause
+integer overflow making calculated partition
+size less than true value. This issue is fixed
+by increasing the size of 'length' integer type
+and casting GRUB_DISK_SECTOR_BITS to unsigned
+type prior to shift expression.
 
-I've had to occasion to play with AMT recently, so I've tested this
-patch series and can confirm that it works as advertised. I added a
-reviewed by for one of the patches in this series many months ago, and
-I'll now formally add it to the whole series. The first patch has
-already been accepted, but I don't see why that should cause an issue
-in reviewed and merging the other two. Or does it?
+Signed-off-by: Maxim Fomin <maxim@fomin.one>
+---
+ grub-core/kern/fs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Tested-by: Glenn Washburn <development@efficientek.com>
-Reviewed-by: Glenn Washburn <development@efficientek.com>
+diff --git a/grub-core/kern/fs.c b/grub-core/kern/fs.c
+index b9508296d..c196f2bf1 100644
+--- a/grub-core/kern/fs.c
++++ b/grub-core/kern/fs.c
+@@ -130,7 +130,7 @@ grub_fs_probe (grub_device_t device)
+ struct grub_fs_block
+ {
+   grub_disk_addr_t offset;
+-  unsigned long length;
++  grub_disk_addr_t length;
+ };
+=20
+ static grub_err_t
+@@ -195,7 +195,7 @@ grub_fs_blocklist_open (grub_file_t file, const char *n=
+ame)
+ =09  goto fail;
+ =09}
+=20
+-      file->size +=3D (blocks[i].length << GRUB_DISK_SECTOR_BITS);
++      file->size +=3D (blocks[i].length << (grub_disk_addr_t) GRUB_DISK_SE=
+CTOR_BITS);
+       p++;
+     }
+=20
+--=20
+2.39.0
 
-Glenn
+
 
