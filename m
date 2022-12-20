@@ -1,34 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p7fxf-0007vx-M1
-	for mharc-grub-devel@gnu.org; Tue, 20 Dec 2022 11:59:28 -0500
+	id 1p7fxr-0007wX-E7
+	for mharc-grub-devel@gnu.org; Tue, 20 Dec 2022 11:59:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p7fxa-0007vo-SM
- for grub-devel@gnu.org; Tue, 20 Dec 2022 11:59:22 -0500
+ id 1p7fxp-0007wK-1k
+ for grub-devel@gnu.org; Tue, 20 Dec 2022 11:59:37 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p7fxS-0000lR-DA
- for grub-devel@gnu.org; Tue, 20 Dec 2022 11:59:22 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:40362 "EHLO
+ id 1p7fxh-0000lR-30
+ for grub-devel@gnu.org; Tue, 20 Dec 2022 11:59:36 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:40398 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2167303AbiLTQZw (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 20 Dec 2022 17:25:52 +0100
+ id S2170781AbiLTQpv (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 20 Dec 2022 17:45:51 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 20 Dec 2022 17:25:42 +0100
+Date: Tue, 20 Dec 2022 17:45:47 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Li Gen <ligenlive@gmail.com>
-Subject: Re: [PATCH v3] cmp: Only return success when both files have the
- same contents
-Message-ID: <20221220162542.u5e5u27xc25m2e7u@tomti.i.net-space.pl>
-References: <20221215181330.109211-1-development@efficientek.com>
+To: Marek =?iso-8859-1?Q?Marczykowski-G=F3recki?= 
+ <marmarek@invisiblethingslab.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] templates/linux_xen: fix detecting xsm policy
+Message-ID: <20221220164547.y7zax3nd24o3hslg@tomti.i.net-space.pl>
+References: <20221213041235.2284811-1-marmarek@invisiblethingslab.com>
+ <20221213120214.vnuz3x3egxkpgkwh@tomti.i.net-space.pl>
+ <Y5jy+OPo4x5zBsRa@mail-itl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20221215181330.109211-1-development@efficientek.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <Y5jy+OPo4x5zBsRa@mail-itl>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,21 +52,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Dec 2022 16:59:23 -0000
+X-List-Received-Date: Tue, 20 Dec 2022 16:59:37 -0000
 
-On Thu, Dec 15, 2022 at 12:13:30PM -0600, Glenn Washburn wrote:
-> This allows the cmp command to be used in GRUB scripts to conditionally
-> run commands based on whether two files are the same.
+On Tue, Dec 13, 2022 at 10:47:35PM +0100, Marek Marczykowski-Górecki wrote:
+> On Tue, Dec 13, 2022 at 01:02:14PM +0100, Daniel Kiper wrote:
+> > On Tue, Dec 13, 2022 at 05:12:35AM +0100, Marek Marczykowski-Górecki wrote:
+> > > xsmpolicy variable was left set from previous function call. This
+> > > resulted in all-but-first menu entries including XSM policy, even if it
+> > > did not exist.
+> > >
+> > > Fix this by initializing the xenpolicy variable.
+> > >
+> > > Signed-off-by: Marek Marczykowski-Górecki <marmarek@invisiblethingslab.com>
+> > > ---
+> > >  util/grub.d/20_linux_xen.in | 1 +
+> > >  1 file changed, 1 insertion(+)
+> > >
+> > > diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+> > > index c1ebd0953..e46b757da 100644
+> > > --- a/util/grub.d/20_linux_xen.in
+> > > +++ b/util/grub.d/20_linux_xen.in
+> > > @@ -105,6 +105,7 @@ linux_entry_xsm ()
+> > >    xsm="$7"
+> > >    # If user wants to enable XSM support, make sure there's
+> > >    # corresponding policy file.
+> > > +  xenpolicy=
+> >
+> > Would not it be better to make this variable local? Or even better all
+> > variables (and arguments) which are used in this function only?
 >
-> The command is now quiet by default and the -v switch can be given to enable
-> verbose mode, the previous behavior.
->
-> Update documentation accordingly.
->
-> Suggested-by: Li Gen <ligenlive@gmail.com>
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> I considered that, but the script has #!/bin/sh, not #!/bin/bash. Isn't
+> local a bash-specific feature?
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Sadly you are right... :-( So, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
 
 Daniel
 
