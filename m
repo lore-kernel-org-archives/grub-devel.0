@@ -1,70 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p7p58-0001YY-A5
-	for mharc-grub-devel@gnu.org; Tue, 20 Dec 2022 21:43:47 -0500
+	id 1p7pSt-0006Wr-6K
+	for mharc-grub-devel@gnu.org; Tue, 20 Dec 2022 22:08:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1p7p55-0001YH-VH
- for grub-devel@gnu.org; Tue, 20 Dec 2022 21:43:43 -0500
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1p7p53-0005WD-Fu
- for grub-devel@gnu.org; Tue, 20 Dec 2022 21:43:43 -0500
-Received: by mail-wm1-x32a.google.com with SMTP id o15so10214762wmr.4
- for <grub-devel@gnu.org>; Tue, 20 Dec 2022 18:43:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akeo.ie; s=google;
- h=content-transfer-encoding:in-reply-to:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=LWd7p9gO5xNsxo8zkz+FMlORs89OUL9RTIlDiS27bjw=;
- b=QlkPJJxGYfJD8mXgGbE3wmE6CNhmRVMSPtqZNrrSOsOc9x1qew0LreMPZ0JxweNckf
- CJvNPHMnl4Wsm/r/orG7/eIx9RYeBef0ZILFF949UBkkfKsOPbwx0Ug5DdyFQyenrTgZ
- /fLACX4gOBXU2psO4WWxuQBFR5xmhN1sW/Xdo=
+ (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
+ id 1p7pSq-0006Wa-33
+ for grub-devel@gnu.org; Tue, 20 Dec 2022 22:08:16 -0500
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
+ id 1p7pSm-00014V-Ve
+ for grub-devel@gnu.org; Tue, 20 Dec 2022 22:08:15 -0500
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com
+ [209.85.128.197])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id BCD3A4153D
+ for <grub-devel@gnu.org>; Wed, 21 Dec 2022 03:08:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1671592088;
+ bh=aNL3pu9wfvV5NmPCHTpk7mSCXuQcMh2DlFtOJPmHp4A=;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+ To:Cc:Content-Type;
+ b=t/vRa0DvNaCrZ20skzcAIQ//QITjMfk0tm2Oz18Fz5M4T4StZ8VyyGO2nenFI8coK
+ oAr8JK/Sw9Hf4L1VyfrD3ZRnsSI6B91lyRu/Z/axjHDp/xoqiWvINpljhJVoRSsjWQ
+ HvHp9I1yd7NH5K/froCYg5I8hVDykxwnBB1JXYiLNewsQOxBxcV3Yyolzih98N2a3q
+ kDYW3xIAnv+DFnZ5ti4aZYlw2dhDsBn5V0XtIbndk1+l9zvc/PnGOEEdPQ+Ho+fzg9
+ u8tsf/fladllvON3G43eoelN/pkPsqLHWY1rPsObZt3N25pothC7wnn6d1TlMDR80z
+ utB3L2DJzh52w==
+Received: by mail-yw1-f197.google.com with SMTP id
+ 00721157ae682-3cf0762f741so163275487b3.16
+ for <grub-devel@gnu.org>; Tue, 20 Dec 2022 19:08:08 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=LWd7p9gO5xNsxo8zkz+FMlORs89OUL9RTIlDiS27bjw=;
- b=GruFbsZp4idFjD944wd0IkyuaHCrMLQ9e9REXhPK28ATi+C/RlVIhpX7lFohfnICfj
- 0HHQ5DTcn8nUeyyrSh+46hLMmvoQ64kENU6n+JAJrNgHEOGsmB4ct5aItdJrWRLAFHA8
- AR6Wj+ljDTuyWbM3fadyDi8DQUOqTVl4A4Q/gVrFA+xAZkgPhYdtXyukiBj2BsbJNTj1
- OxkyXYYXc0fKkHK9dMximbVRo7kGkYY4FoG+8b37KLdiD/f1QnAqD9thAn2wcg65P1vL
- hyZ4eNpQNpnGJ0K/Q63ia7pdhMP34FwAkgQUBsQfjGfvGLf8yZ+Qcn6pCvWRsjqJ/VQU
- 5eig==
-X-Gm-Message-State: AFqh2koCb+MUcwmKgDLkx0SRC76XKm/NoUbL046yzixA9MElZRkyEhEb
- t8k9Y8d5x6dBRYvwFM5SjHtAuIPju8LssWOa
-X-Google-Smtp-Source: AMrXdXsPtGauGBRxp0DkwQ4oKMJ6PeGGmsDORq7eHfotcmyYl464IqwmnEWiTw80DUi/UvL+CUfvyA==
-X-Received: by 2002:a05:600c:4b1d:b0:3d3:3deb:d916 with SMTP id
- i29-20020a05600c4b1d00b003d33debd916mr356543wmp.4.1671590618877; 
- Tue, 20 Dec 2022 18:43:38 -0800 (PST)
-Received: from [10.0.0.104] (ip-84-203-43-212.broadband.digiweb.ie.
- [84.203.43.212]) by smtp.gmail.com with ESMTPSA id
- l3-20020a1c7903000000b003cf4d99fd2asm583953wme.6.2022.12.20.18.43.38
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 20 Dec 2022 18:43:38 -0800 (PST)
-Message-ID: <9007a770-9725-a7fe-ebee-de171fc85d72@akeo.ie>
-Date: Wed, 21 Dec 2022 02:43:37 +0000
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=aNL3pu9wfvV5NmPCHTpk7mSCXuQcMh2DlFtOJPmHp4A=;
+ b=mJFny/1ef4dYOCnP6FVFBt2+UCu5dES/M7hjkV68phph1YZIQun1Bf9y9nH9oTdUZq
+ tdr8s22eNaW9Bfte4CRVvQ8kDZbHntRn8ZFo8uL6CKij1VdkQtn8kIHg6vxPHMRIjsbY
+ r/2KO8upVLBdiltoAiMCPr46w/KtJEKDpU8BlRk2bSje3+ETtdJh3waA4sSQoNxNxuLF
+ qDxG6/th90RGcwSewD3k16bYRRfc1w5d6+pF/GRbqam3cV5gxxwTXxCun50jTw5tAy2u
+ oi5H16tol7057tEHtQQy+4+GjuqDAf0KSS0rLN1w4HXSmS/VRFgaEsm2aVxtYSO8Lggb
+ BLiw==
+X-Gm-Message-State: AFqh2kp+PUuDWDAAZ4D80y9vUDamFqq0W8YbYKKrTIx8le398uPrimOt
+ 4rvgP05ECTJiz9GbGLqKjOTEaOF0YbDs3amwaEQ3XhJaw5JSIIdlAMd4xgmElvV0D/u60O/+33N
+ 2j9bMzZGLn6NEJy2GnenfiL5sHBAync4hF9UsELpfjPBf
+X-Received: by 2002:a0d:d8c4:0:b0:3eb:395:71ed with SMTP id
+ a187-20020a0dd8c4000000b003eb039571edmr1092552ywe.445.1671592086942; 
+ Tue, 20 Dec 2022 19:08:06 -0800 (PST)
+X-Google-Smtp-Source: AMrXdXuEIdJy+PA+lpx2IQe9ybmZZCDwfBS4woBHOYaHRpmUXa5plIbOdzk2BNIN4ZGtnTo82p0qdBcpovIrHeEsR6s=
+X-Received: by 2002:a0d:d8c4:0:b0:3eb:395:71ed with SMTP id
+ a187-20020a0dd8c4000000b003eb039571edmr1092549ywe.445.1671592086466; Tue, 20
+ Dec 2022 19:08:06 -0800 (PST)
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
- Thunderbird/102.6.0
-Subject: Re: [RFC PATCH] kern/dl: Add module version check
-Content-Language: en-GB
-To: grub-devel@gnu.org
-References: <20221219153329.154238-1-zhangboyang.id@gmail.com>
- <jlgo7rxk7h1.fsf@redhat.com>
-From: Pete Batard <pete@akeo.ie>
-In-Reply-To: <jlgo7rxk7h1.fsf@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::32a; envelope-from=pete@akeo.ie;
- helo=mail-wm1-x32a.google.com
-X-Spam_score_int: -32
-X-Spam_score: -3.3
-X-Spam_bar: ---
-X-Spam_report: (-3.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-1.161,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+References: <20221216052938.224564-1-development@efficientek.com>
+ <20221216052938.224564-16-development@efficientek.com>
+In-Reply-To: <20221216052938.224564-16-development@efficientek.com>
+From: Jeremy Szu <jeremy.szu@canonical.com>
+Date: Wed, 21 Dec 2022 11:07:38 +0800
+Message-ID: <CAKzWQkyPTichc4xL=ffAHA+pFQ7ZzP5P4Mv4OMu7DMQ13xYw9w@mail.gmail.com>
+Subject: Re: [PATCH v4 15/15] docs: Add debugging chapter to development
+ documentation
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=jeremy.szu@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -78,113 +89,246 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Dec 2022 02:43:44 -0000
+X-List-Received-Date: Wed, 21 Dec 2022 03:08:17 -0000
 
-Hello all,
-
-On 2022.12.20 22:58, Robbie Harwood wrote:
-> Zhang Boyang <zhangboyang.id@gmail.com> writes:
-> 
->> This patch add version information to GRUB modules. Specifically,
->> PACKAGE_VERSION is embedded as null-terminated string in .modver
->> section. This string is checked at module loading time. That module will
->> be rejected if mismatch is found. This will prevent loading modules from
->> different versions of GRUB.
->>
->> It should be pointed out that the version string is only consisted of
->> PACKAGE_VERSION. Any difference not reflected in PACKAGE_VERSION is not
->> noticed by version check (e.g. configure options).
-> 
-> Right now, this only affects non-secureboot scenarios (because we don't
-> have external signed module support).  I would want to see a resolution
-> to the external module signing question first so that we don't paint
-> ourselves into a corner with something like this.
-> 
-> I share Glenn's confusion about what real-world problems this addresses:
-> my understanding is that grub modules mostly register callbacks, so the
-> possibility of disaster is low (unless the callback interfaces change of
-> course, but that generally has not happened).
-
-I'll add a note that integrating this proposal will make life A LOT more 
-difficult for Rufus [1] users (and potentially users of other boot media 
-creation software) when booting in BIOS/CSM mode.
-
-The reason is that, unlike what is the case for UEFI, one can not expect 
-to be able to pick all the GRUB core files needed to convert a GRUB 
-based ISO bootable media to a GRUB based USB bootable media when using 
-the kind File System Transposition one needs to apply, in order to avoid 
-end-users, especially Windows ones, being left confused as to why their 
-USB media is not showing the content they expect. Typically, one of the 
-missing files will be a 'core.img' that can work for USB BIOS boot of a 
-MBR partitioned FAT or NTFS media, and that even a GRUB based ISOHybrid 
-image will not readily provide.
-
-As a result, whereas it can also write a GRUB base ISOHybrid image in DD 
-mode, Rufus usually recommends to write such images in what it calls 
-"ISO mode" (shorthand for "ISO extraction mode") with the ISO content 
-extracted to a FAT or NTFS file system and with a GRUB core.img 
-bootloader being installed by the application itself rather than being 
-provided by the source image. This core.img, which is usually recompiled 
-from GRUB dot releases to include support for MBR partition scheme, FAT, 
-NTFS and potentially other required elements, then calls into the GRUB 
-modules that were extracted from the ISO image.
-
-And whereas, on paper, this may look a recipe for disaster, ~8 years of 
-boot media creation for GRUB 2.x, using this default method of mixing a 
-GRUB core.img that wasn't built alongside the modules it is using, shows 
-the method to actually work quite well, *even* when most distros take it 
-upon themselves to cherry-pick an extra selection of GRUB patches to 
-their source while waiting for the next dot release.
-
-However, if this proposal gets applied for BIOS modules, this will break 
-the mechanism described above thereby penalising users who have come to 
-rely on Rufus on account that most distros, and especially the ones that 
-add patches to their GRUB sources, tend to use a distro specific version 
-for GRUB (e.g. "2.06~unbuntu_xyz").
-
-Thus, right at the time where we are finally seeing light at the end of 
-the tunnel for UEFI, with regards to the root of the problem we are 
-trying to address (about Windows users thinking their boot media is not 
-created properly when using DD mode, and therefore not even trying to 
-boot to Linux -- this is a VERY REAL issue for which I have provided a 
-large number of examples already), by ensuring that GRUB will properly 
-support File System Transposition for UEFI moving forward (with my 
-thanks to Daniel for having reviewed the respective patch series just 
-today!) this proposal is now planning to undo the whole File System 
-Transposition support *equivalent* we spent a lot of time trying to find 
-a workaround for, for BIOS...
-
-I therefore have to second asking what kind of real-world problems this 
-is meant to address, especially as I can vouch that, if GRUB goes 
-through with this proposal for BIOS, this will most certainly result in 
-real-world problems for users trying to create GRUB based BIOS bootable 
-media on Windows.
-
-One thing I will point out however is that I have no issue with the 
-module version check proposal if it is to be restricted to UEFI boot 
-only (or with any other means to validate the UEFI trust/compatibility 
-chain), as the underlying problem of not being able to find all the GRUB 
-data we need for File System Transposition only applies to BIOS boot.
-
-Regards,
-
-/Pete
-
-[1] https://github.com/pbatard/rufus
-
-> The combination of those two things leads me to suspect this is not the
-> right approach.  It seems likely that if we want to down the road of
-> versionlocking, something like the kernel's ephemeral key approach would
-> be better suited - and if we want external modules (which I don't think
-> we do), full SBAT support.
-> 
-> Be well,
-> --Robbie
-> 
-> 
+On Fri, Dec 16, 2022 at 1:33 PM Glenn Washburn
+<development@efficientek.com> wrote:
+>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  docs/grub-dev.texi | 191 +++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 191 insertions(+)
+>
+> diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+> index f76fc658bf..8171e91c33 100644
+> --- a/docs/grub-dev.texi
+> +++ b/docs/grub-dev.texi
+> @@ -79,6 +79,7 @@ This edition documents version @value{VERSION}.
+>  * Contributing Changes::
+>  * Setting up and running test suite::
+>  * Updating External Code::
+> +* Debugging::
+>  * Porting::
+>  * Error Handling::
+>  * Stack and heap size::
+> @@ -595,6 +596,196 @@ cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+>  rm -r minilzo-2.10*
+>  @end example
+>
+> +@node Debugging
+> +@chapter Debugging
+> +
+> +GRUB2 can be difficult to debug because it runs on the bare-metal and thus
+> +does not have the debugging facilities normally provided by an operating
+> +system. This chapter aims to provide useful information on some ways to
+> +debug GRUB2 for some architectures. It by no means intends to be exhaustive.
+> +The focus will be one X86_64 and i386 architectures. Luckily for some issues
+> +virtual machines have made the ability to debug GRUB2 much easier, and this
+> +chapter will focus debugging via the QEMU virtual machine. We will not be
+> +going over debugging of the userland tools (eg. grub-install), there are
+> +many tutorials on debugging programs in userland.
+> +
+> +You will need GDB and the QEMU binaries for your system, on Debian these
+> +can be installed with the @samp{gdb} and @samp{qemu-system-x86} packages.
+> +Also it is assumed that you have already successfully compiled GRUB2 from
+> +source for the target specified in the section below and have some
+> +familiarity with GDB. When GRUB2 is built it will create many different
+> +binaries. The ones of concern will be in the @file{grub-core}
+> +directory of the GRUB2 build dir. To aide in debugging we will want the
+> +debugging symbols generated during the build because these symbols are not
+> +kept in the binaries which get installed to the boot location. The build
+> +process outputs two sets of binaries, one without symbols which gets executed
+> +at boot, and another set of ELF images with debugging symbols. The built
+> +images with debugging symbols will have a @file{.image} suffix, and the ones
+> +without a @file{.img} suffix. Similarly, loadable modules with debugging
+> +symbols will have a @file{.module} suffix, and ones without a @file{.mod}
+> +suffix. In the case of the kernel the binary with symbols is named
+> +@file{kernel.exec}.
+> +
+> +In the following sections, information will be provided on debugging on
+> +various targets using @command{gdb} and the @samp{gdb_grub} GDB script.
+> +
+> +@menu
+> +* i386-pc::
+> +* x86_64-efi::
+> +@end menu
+> +
+> +@node i386-pc
+> +@section i386-pc
+> +
+> +The i386-pc target is a good place to start when first debugging GRUB2
+> +because in some respects its easier than EFI platforms. The reason being
+> +that the initial load address is always known in advance. To start
+> +debugging GRUB2 first QEMU must be started in GDB stub mode. The following
+> +command is a simple illustration:
+> +
+> +@example
+> +qemu-system-i386 -drive file=disk.img,format=raw \
+> +    -device virtio-scsi-pci,id=scsi0,num_queues=4 -S -s
+> +@end example
+> +
+> +This will start a QEMU instance booting from @file{disk.img}. It will pause
+> +at start waiting for a GDB instance to attach to it. You should change
+> +@file{disk.img} to something more appropriate. A block device can be used,
+> +but you may need to run QEMU as a privileged user.
+> +
+> +To connect to this QEMU instance with GDB, the @code{target remote} GDB
+> +command must be used. We also need to load a binary image, preferably with
+> +symbols. This can be done using the GDB command @code{file kernel.exec}, if
+> +GDB is started from the @file{grub-core} directory in the GRUB2 build
+> +directory. GRUB2 developers have made this more simple by including a GDB
+> +script which does much of the setup. This file at @file{grub-core/gdb_grub}
+> +of the build directory and is also installed via @command{make install}.
+> +If not building GRUB, the distribution may have a package which installs
+> +this GDB script along with debug symbol binaries, such as Debian's
+> +@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
+> +like so, assuming:
+> +
+> +@example
+> +cd $(dirname /path/to/script/gdb_grub)
+> +gdb -x gdb_grub
+> +@end example
+> +
+> +Once GDB has been started with the @file{gdb_grub} script it will
+> +automatically connect to the QEMU instance. You can then do things you
+> +normally would in GDB like set a break point on @var{grub_main}.
+> +
+> +Setting breakpoints in modules is trickier since they haven't been loaded
+> +yet and are loaded at addresses determined at runtime. The module could be
+> +loaded to different addresses in different QEMU instances. The debug symbols
+> +in the modules @file{.module} binary, thus are always wrong, and GDB needs
+> +to be told where to load the symbols to. But this must happen at runtime
+> +after GRUB2 has determined where the module will get loaded. Luckily the
+> +@file{gdb_grub} script takes care of this with the @command{runtime_load_module}
+> +command, which configures GDB to watch for GRUB2 module loading and when
+> +it does add the module symbols with the appropriate offset.
+> +
+> +@node x86_64-efi
+> +@section x86_64-efi
+> +
+> +Using GDB to debug GRUB2 for the x86_64-efi target has some similarities with
+> +the i386-pc target. Please read be familiar with the @ref{x86_64-efi} section
+> +when reading this one. Extra care must be used to run QEMU such that it boots
+> +a UEFI firmware. This usually involves either using the @samp{-bios} option
+> +with a UEFI firmware blob (eg. @file{OVMF.fd}) or loading the firmware via
+> +pflash. This document will not go further into how to do this as there are
+> +ample resource on the web.
+> +
+> +Like all EFI implementations, on x86_64-efi the (U)EFI firmware that loads
+> +the GRUB2 EFI application determines at runtime where the application will
+> +be loaded. This means that we do not know where to tell GDB to load the
+> +symbols for the GRUB2 core until the (U)EFI firmware determines it. There
+> +two good ways of figuring this out when running in QEMU: use a @ref{OVMF debug log,
+> +debug build of OVMF} and check the debug log or have GRUB2 say where it is
+> +loaded when it starts. Neither of these are ideal because they both
+> +generally give the information after GRUB2 is already running, which makes
+> +debugging early boot infeasible. Technically, the first method does give
+> +the load address before GRUB2 is run, but without debugging the EFI firmware
+> +with symbols, the author currently does not know how to cause the OVMF
+> +firmware to pause at that point to use the load address before GRUB2 is run.
+> +
+> +Even after getting the application load address, the loading of core symbols
+> +is complicated by the fact that the debugging symbols for the kernel are in
+> +an ELF binary named @file{kernel.exec} while what is in memory are sections
+> +for the PE32+ EFI binary. When @command{grub-mkimage} creates the PE32+
+> +binary it condenses several segments from the ELF kernel binary into one
+> +.data section in the PE32+ binary. This must be taken into account to
+> +properly load the other non-text sections. Otherwise, GDB will work as
+> +expected when breaking on functions, but, for instance, global variables
+> +will point to the wrong address in memory and thus give incorrect values
+> +(which can be difficult to debug).
+> +
+> +The calculating of the correct offsets for sections when loading symbol
+> +files are taken care of when loading the kernel symbols via the user-defined
+> +GDB command @command{dynamic_load_kernel_exec_symbols}, which takes one
+> +argument, the address where the text section is loaded, as determined by
+> +one of the methods above. Alternatively, the command @command{dynamic_load_symbols}
+> +with the text section address as an agrument can be called to load the
+> +kernel symbols and setup loading the module symbols as they are loaded at
+> +runtime.
+> +
+> +In the author's experience, when debugging with QEMU and OVMF, to have
+> +debugging symbols loaded at the start of GRUB2 execution the GRUB2 EFI
+> +application must be run via QEMU at least once prior in order to get the
+> +load address. Two methods for obtaining the load address are described in
+> +two subsections below. Generally speaking, the load address does not change
+> +between QEMU runs. There are exceptions to this, namely that different
+> +GRUB2 EFI Applications can be run at different addresses. Also, its been
+> +observed that after running the EFI application for the first time, the
+> +second run will many times have a different load address, but subsequent
+> +runs of the same EFI application will have the same load address as the
+> +second run. This predictability allows us to asume the load address on
+> +subsequent runs and thus load the symbols before GRUB2 starts. The following
+> +command illustrates this, assuming that QEMU is running and waiting for
+> +a debugger connection and the current working directory is where
+> +@file{gdb_grub} resides:
+> +
+> +@example
+> +gdb -x gdb_grub -ex 'dynamic_load_symbols @var{load address}'
+> +@end example
+> +
+> +If you load the symbols in this manner and, after continuing execution, do
+> +not see output showing the loading of modules symbol, then its very likely
+> +that the load address was incorrect.
+> +
+> +
+> +@node OVMF debug log
+> +@subsection OVMF debug log
+> +
+> +In order to get the GRUB2 load address from OVMF, first, a debug build
+> +of OVMF must be obtained (@uref{https://github.com/retrage/edk2-nightly/raw/master/bin/DEBUGX64_OVMF.fd,
+> +here is one} which is not officially recommended). OVMF will output debug
+> +messages to a special serial device, which we must add to QEMU. The following
+> +QEMU command will run the debug OVMF and write the debug messages to a
+> +file named @file{debug.log}. It is assumed that @file{disk.img} is a disk
+> +image or block device that is setup to boot GRUB2 EFI.
+> +
+> +@example
+> +qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
+> +    -drive file=disk.img,format=raw \
+> +    -device virtio-scsi-pci,id=scsi0,num_queues=4 \
+> +    -debugcon file:debug.log -global isa-debugcon.iobase=0x402
+> +@end example
+> +
+> +If GRUB2 was started by the (U)EFI firmware, then in the @file{debug.log}
+> +file one of the last lines should be a log message like:
+> +@code{Loading driver at 0x00006AEE000 EntryPoint=0x00006AEE756}. This
+> +means that the GRUB2 EFI application was loaded at @code{0x00006AEE000} and
+> +its .text section is at @code{0x00006AEE756}.
+> +
+> +@node Build GRUB2 to print out the load address
+> +@subsection Build GRUB2 to print out the load address
+> +
+> +GRUB2 can be specially built to output the address of its .text section in
+> +memory by defining @code{PRINT_GDB_SYM_LOAD_CMD} to @code{1} in @file{config.h.in}
+> +before running @command{configure}. The benefit of this method is that it
+> +will work on non-virtualized hardware where the (U)EFI firmware may not
+> +be modifiable.
+> +
+>  @node Porting
+>  @chapter Porting
+>
+> --
+> 2.34.1
+>
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 
+I definitely support this.
+Last time I tried a lot of time on trying the same thing as Glenn
+documented here.
+The symbol rule, debug built edk2 with verbose, the explanation of
+loading modules are really helpful for the grub newbie such as me!
+There was not much information on gdb grub online.
+Adding these detailed sections indeed helps more people to contribute grub.
+BTW, in my experience, we usually need to use hb instead of b when gdb
+grub in qemu.
+
+
+--
+Sincerely,
+Jeremy Su
 
