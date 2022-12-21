@@ -1,71 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p83gf-0006RM-82
-	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 13:19:29 -0500
+	id 1p83ik-0007Cv-Dm
+	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 13:21:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p83gd-0006PO-KE
- for grub-devel@gnu.org; Wed, 21 Dec 2022 13:19:27 -0500
-Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
+ id 1p83ii-0007Cj-14
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 13:21:37 -0500
+Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p83gb-0007AD-Ev
- for grub-devel@gnu.org; Wed, 21 Dec 2022 13:19:27 -0500
-Received: by mail-pl1-x62c.google.com with SMTP id jn22so67998plb.13
- for <grub-devel@gnu.org>; Wed, 21 Dec 2022 10:19:24 -0800 (PST)
+ id 1p83if-0007ZY-Oc
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 13:21:34 -0500
+Received: by mail-pj1-x102e.google.com with SMTP id fy4so16607863pjb.0
+ for <grub-devel@gnu.org>; Wed, 21 Dec 2022 10:21:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to;
- bh=PDxn5lHPEZZywhgY/Ne8dNFCsw7xc8eV8Ztqy/XDUxM=;
- b=Ma0X2+mIg/30aFHvt+2F/zByzOMVCuOyV9YObEgf3ZC7UJ1SgcK0tYmSumdF9Ib812
- +1klU97zrcPvKo46BFKRlw9BD5H7ZOvSgEiFdvONEODHm4cEdCvbAdyptCVh50XKYghk
- 4JADi78dZD939rGkluSbtwFivBSKkrNgnOYEFNPc9Po4o96GSdBAA2Smm6+0QJaO+dGB
- 5pcPXGUYPVXaonQwUyL48+b8Ppv2Apm+h2oyGFlD13yilanejsZvD7Kg+tmg2K/2L4mc
- hpCNHD5a52aZE8USENmDkjw77/OmjYs9LzAqEt1ji/OGoGgLOYV/9jhPKojZY2mF+c8S
- m8HQ==
+ bh=2U8C025oS5ULMCzCP6txOObEWwHe0xIW1Th/6nt80YM=;
+ b=uXjymseEr1Gr+5rnltb2cZWjSl+GIAclD0+I4mvt7R5UExhOdHbiMhsi/i4x5vJheK
+ 75hgpKCjRjZlwQn7GMd61Laj0rctecLuxaTvRk/Xag3UtwHBS+15egsUQad8ls9tE5JH
+ 5e7vwOxPCNV8yClpcVfovZHpPWDave4peF7zFhCLNlZnA8AfU4oBjKNTmOYU79P6Z1Bw
+ tpu07VvRrxm324mSukNsIqmiEUdx+peBNVo3LgETQHYawBTB/mfgYMrqogiPxarYvR1e
+ nhZS4tBfa5C9J94C28F5IpvqewuKg1vJdo+RiDK23CLY5Vl8stUjcQHLqpVE3pLxq3GE
+ uMhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
- bh=PDxn5lHPEZZywhgY/Ne8dNFCsw7xc8eV8Ztqy/XDUxM=;
- b=plTBaMDttgXiO+xuy7f5/drfzT6ctCYfQBiJqEYNTrCiVKPNAye9PPdvXOBn6cxkjK
- yc+4FAcx79sKOz7u/Pw4ZfGzBMRd7U/MONVrARHLwFtBPSXZO96ZFvp4wPajbP4S/zBs
- /F352vLduvsFr1UvliwfxNfvkafgmdAGjAa4eRzRlyFEhPZHrcMiR+h7fogTE+gP593k
- lxx46FwEas+tC0Lb+FdXXXZCETXPJwQCszLlrhM1Lw2sAdiwN3jhSDkv0+Xv6gwvg1F2
- e3iTv38ZoMVy2bK9Q0b9pZ7exQyW30DV6kMdAph00MQN9YvPcixqW2Chag64rGJnu4Hn
- AVFg==
-X-Gm-Message-State: AFqh2koxGKNmSo/bSQBNOpmokSpO0gZTgp7OyERegBbIkoykZEKr30Bd
- DFmsj0TypAWkL8UklRzUJlQKkg==
-X-Google-Smtp-Source: AMrXdXvT7XnEztpHrnX6/LrExQkW56bUBkBIkq6ZkY1GlE6zn+zfpzZuWYPsrz7wCCzwhEukrMcOiA==
-X-Received: by 2002:a05:6a20:c512:b0:af:8e92:411c with SMTP id
- gm18-20020a056a20c51200b000af8e92411cmr18199249pzb.44.1671646762494; 
- Wed, 21 Dec 2022 10:19:22 -0800 (PST)
+ bh=2U8C025oS5ULMCzCP6txOObEWwHe0xIW1Th/6nt80YM=;
+ b=jvs2kgsdThOKbbpNA5uS0ZUTHvK7YKqlV6kubMPyJawppE5jAJvL3r8r90CExQW46p
+ QLR/FlekP6ysAkjahT+z1pJZh0JJgij0shgGkbzingPLJWAMbe1rqryo6HAGuOsbAZiB
+ wiOhqmsjzj6YGRqUe/7RlI348OcVPhhFVJ9AT14J3kHMuojY7sQQSUbk+zvW+CAgn1vu
+ YFBKbQ49V6hpeEvKERAn9nXGt/lkPkVIUAFCwhdKI2XUP/YbG4oxTfIZc3hGSho85Dlf
+ d+i/FnzrcjrSlHjvleiCG1Ay104Xbal5yxubzW3ZaFZdgUsexEdHAyO0gMxAJU8docx7
+ 8cqA==
+X-Gm-Message-State: AFqh2kpXSUnSKXVL15kmR7NVgZ/sbLNkP3CRNi8PIbU9LIN6bFHZyHfD
+ Flq9HFT96g8+3spi36i0gH9nToo7UsDwY815
+X-Google-Smtp-Source: AMrXdXsEB8FLk5pqjtk0P09yKogpmUyvlaBxNVNwHrkxs7zynFuJ3DupQtT7gEwi98bdREL3C6ERKQ==
+X-Received: by 2002:a17:902:74ca:b0:186:af3d:dd6e with SMTP id
+ f10-20020a17090274ca00b00186af3ddd6emr3309876plt.21.1671646892168; 
+ Wed, 21 Dec 2022 10:21:32 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([204.13.164.84])
  by smtp.gmail.com with ESMTPSA id
- p15-20020a65490f000000b0047917991e83sm10177500pgs.48.2022.12.21.10.19.21
+ x1-20020a170902ec8100b001895b2c4cf6sm11767115plg.297.2022.12.21.10.21.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 21 Dec 2022 10:19:22 -0800 (PST)
-Date: Wed, 21 Dec 2022 12:19:16 -0600
+ Wed, 21 Dec 2022 10:21:31 -0800 (PST)
+Date: Wed, 21 Dec 2022 12:21:26 -0600
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4 12/15] gdb: Allow running user-defined commands at
- GRUB start
-Message-ID: <20221221121916.231c241b@crass-HP-ZBook-15-G2>
-In-Reply-To: <20221221152740.wgd36zj4yn5aufiz@tomti.i.net-space.pl>
+Subject: Re: [PATCH v4 13/15] gdb: Add extra early initialization symbols
+ for i386-pc
+Message-ID: <20221221122126.1da0a6b5@crass-HP-ZBook-15-G2>
+In-Reply-To: <20221221152835.bqs77ligewppowss@tomti.i.net-space.pl>
 References: <20221216052938.224564-1-development@efficientek.com>
- <20221216052938.224564-13-development@efficientek.com>
- <20221221152740.wgd36zj4yn5aufiz@tomti.i.net-space.pl>
+ <20221216052938.224564-14-development@efficientek.com>
+ <20221221152835.bqs77ligewppowss@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
- envelope-from=development@efficientek.com; helo=mail-pl1-x62c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x102e.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -84,118 +84,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Dec 2022 18:19:27 -0000
+X-List-Received-Date: Wed, 21 Dec 2022 18:21:37 -0000
 
-On Wed, 21 Dec 2022 16:27:40 +0100
+On Wed, 21 Dec 2022 16:28:35 +0100
 Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> On Thu, Dec 15, 2022 at 11:29:35PM -0600, Glenn Washburn wrote:
-> > A new command, run_on_start, is created which handles some
-> > complexities of the EFI platform when breaking on GRUB start. If
-> > GRUB start is hooked, run "onstart" command if it is defned.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/gdb_grub.in | 38 ++++++++++++++++++++++++++++++++++++++
-> >  1 file changed, 38 insertions(+)
-> >
-> > diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-> > index 8ae6344edf..3b3cea1a4d 100644
-> > --- a/grub-core/gdb_grub.in
-> > +++ b/grub-core/gdb_grub.in
-> > @@ -36,6 +36,8 @@ end
-> >  define dynamic_load_symbols
-> >  	dynamic_load_kernel_exec_symbols $arg0
-> >
-> > +	run_on_start
-> > +
-> >  	# We may have been very late to loading the kernel.exec
-> > symbols and # and modules may already be loaded. So load symbols
-> > for any already # loaded.
-> > @@ -134,6 +136,41 @@ document runtime_load_module
-> >  	Load module symbols at runtime as they are loaded.
-> >  end
-> >
-> > +define run_on_start
-> > +	# TODO: Add check to see if _start symbol is defined, if
-> > not, then
-> > +	# the symbols have not yet been loaded and this command
-> > will not work.
-> > +	watch *_start
-> > +	set $break_efi_start_bpnum = $bpnum
-> > +	commands
-> > +		silent
-> > +		delete $break_efi_start_bpnum
-> > +		break _start
+> On Thu, Dec 15, 2022 at 11:29:36PM -0600, Glenn Washburn wrote:
+> > Add symbols for boot.image, disk.image, and lzma_decompress.image
+> > if the target is i386-pc.
 > 
-> s/break/hbreak/?
+> Why?
 
-A regular break works here for me. I want to avoid hbreak at all costs,
-which is why I had a previous convoluted method using break (which I
-thought worked, and then found it didn't quite). My understanding is
-that the number of hardware breakpoints are limited and commonly its
-around 4. Specifically, my understanding is that on x86-64 the number
-is exactly 4, so I would prefer the user have usable as many as
-possible.
-
-Really, I'd like to figure out why sometimes break works and why
-sometimes not, and then figure out a way to make it work for these
-scripts. I recently had the idea that maybe the UEFI firmware sets up
-the pages where it loads the .text section of the GRUB UEFI binary to
-readonly in the page table structure. But I went through the structure
-when %eip is at _start and the R/W bit is set on the pages I checked.
-Even if the pages were set to readonly, I suspect the qemu gdb stub
-allows writing to that memory anyway.
-
-So I'm at a loss as to what could be preventing break from working. I'd
-love to hear some ideas if anyone has some.
+Why not? I'm not clear on what your objection is. This is for debugging
+the code that has those symbols, eg. to break on those symbols.
 
 Glenn
 
-> > +		commands
-> > +			silent
-> > +			delete $break_efi_start_bpnum
-> > +			set $onstart_name = "onstart"
-> > +			is_user_command $onstart_name
-> > +			if $ret
-> > +				onstart
-> > +			end
-> > +			continue
-> > +		end
-> > +		set $break_efi_start_bpnum = $bpnum
-> > +		continue
-> > +	end
-> > +end
-> > +document run_on_start
-> > +	On some targets, such as x86_64-efi, even if you know
-> > where the
-> > +	firmware will load the grub image, you can not simply set
-> > a break
-> 
-> Nit, s/grub/GRUB/...
-> 
-> > +	point before the image is loaded because loading the image
-> > +	overwrites the break point in memory. So setup a hardware
-> > watch
-> > +	point, which does not have that problem, and if that gets
-> > triggered,
-> > +	then reset the break point. If a user-defined command named
-> > +	"onstart" exists it will be run after the start is hit.
-> > +	NOTE: This assumes symbols have already been correctly
-> > loaded for
-> > +	the EFI application.
-> > +end
-> > +
-> >  ###
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/gdb_grub.in | 6 ++++++
+> >  1 file changed, 6 insertions(+)
 > >
-> >  set confirm off
-> > @@ -151,6 +188,7 @@ if ! $runonce
+> > diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
+> > index 3b3cea1a4d..a9c9d00430 100644
+> > --- a/grub-core/gdb_grub.in
+> > +++ b/grub-core/gdb_grub.in
+> > @@ -181,12 +181,18 @@ set confirm off
+> >  # fail.
+> >
+> >  set $platform_efi = $_streq("@platform@", "efi")
+> > +set $target = "@target_cpu@-@platform@"
+> >
+> >  if ! $runonce
+> >  	if $platform_efi
+> >  		# Only load the executable file, not the symbols
 > >  		exec-file kernel.exec
 > >  	else
+> > +		if $_streq($target, "i386-pc")
+> > +			add-symbol-file boot.image
+> > +			add-symbol-file diskboot.image
+> > +			add-symbol-file lzma_decompress.image
+> > +		end
 > >  		file kernel.exec
-> > +		run_on_start
+> >  		run_on_start
 > >  		runtime_load_module
-> >  	end
 > 
 > Daniel
 
