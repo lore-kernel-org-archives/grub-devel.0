@@ -1,82 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p83PN-0008WA-84
-	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 13:01:37 -0500
+	id 1p83gf-0006RM-82
+	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 13:19:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1p83PL-0008W0-Nz
- for grub-devel@gnu.org; Wed, 21 Dec 2022 13:01:36 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1p83PJ-000477-Rl
- for grub-devel@gnu.org; Wed, 21 Dec 2022 13:01:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1671645692;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=x9To3Dfqd8+jk873YB3jQBUvZKyXOLFplNH+E1YSH2o=;
- b=PBgNc+jaY7cldJi6cdnNzmXkVJi1UWoxbrjBtGRMnU8NCWnB+55P0FprP0JyGCMsO3OS+I
- p4xttll+zX34CIf78fb9SALqk6eMoxoEMyK965ULYvVriK3UQomoeKXueg2Aj7X+cE2cSr
- 49B58RVZuSctPwdA52tacrbSP3GadEc=
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-240-tI3LucCFOySWQJii6E5JmA-1; Wed, 21 Dec 2022 13:01:30 -0500
-X-MC-Unique: tI3LucCFOySWQJii6E5JmA-1
-Received: by mail-qk1-f197.google.com with SMTP id
- w14-20020a05620a424e00b006fc46116f7dso11827849qko.12
- for <grub-devel@gnu.org>; Wed, 21 Dec 2022 10:01:30 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p83gd-0006PO-KE
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 13:19:27 -0500
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p83gb-0007AD-Ev
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 13:19:27 -0500
+Received: by mail-pl1-x62c.google.com with SMTP id jn22so67998plb.13
+ for <grub-devel@gnu.org>; Wed, 21 Dec 2022 10:19:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=PDxn5lHPEZZywhgY/Ne8dNFCsw7xc8eV8Ztqy/XDUxM=;
+ b=Ma0X2+mIg/30aFHvt+2F/zByzOMVCuOyV9YObEgf3ZC7UJ1SgcK0tYmSumdF9Ib812
+ +1klU97zrcPvKo46BFKRlw9BD5H7ZOvSgEiFdvONEODHm4cEdCvbAdyptCVh50XKYghk
+ 4JADi78dZD939rGkluSbtwFivBSKkrNgnOYEFNPc9Po4o96GSdBAA2Smm6+0QJaO+dGB
+ 5pcPXGUYPVXaonQwUyL48+b8Ppv2Apm+h2oyGFlD13yilanejsZvD7Kg+tmg2K/2L4mc
+ hpCNHD5a52aZE8USENmDkjw77/OmjYs9LzAqEt1ji/OGoGgLOYV/9jhPKojZY2mF+c8S
+ m8HQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=x9To3Dfqd8+jk873YB3jQBUvZKyXOLFplNH+E1YSH2o=;
- b=YU8pAn5szOPuyUEZHrxVmfk6/3NbxHEomkHk6hEfiZGlq8ndx13xYI37gzFdacq/vw
- 4jOqg9hsOtHAk8OrU25sP1kFMcUwfQC7RdVFZWfxmA5tiwDfEL1ZzW+xFjIhlKzJJyGr
- MFIRv0iguNt4pt4h6nHMm45ndjipUQuZO/9rG2VEGlGRqipw3UhIXdtt1fMil4mWwPJO
- mcdCYltwFgAlkYmG04ifdDdp1EGFlXVF8yBxeUVFJF7V3V5JQixvTkk/OJfOxjx8bISt
- hTEyjpm088IbEQ68nYz7WgDM31uPk1MbJG8tzPjnjjD/JeUT1orbsEgnRXBR04dY+Ebp
- LtYw==
-X-Gm-Message-State: AFqh2kqg0tEIJBAMe59G5r0nQ9WzpGs+euXH10vwbG3lx1hkaONbHb3J
- JLcu8GLbHe/2z6rlMeneHjq90ybCI9/2igUycOwi/fXh/dbMsl9yTiPcBIsHmo1nROI19vsnWdm
- UKfSWHL6d6og=
-X-Received: by 2002:a05:622a:4d47:b0:3aa:82c0:1ca3 with SMTP id
- fe7-20020a05622a4d4700b003aa82c01ca3mr3531395qtb.23.1671645690044; 
- Wed, 21 Dec 2022 10:01:30 -0800 (PST)
-X-Google-Smtp-Source: AMrXdXtcll27kHtl1VGA322Dw2PEg0Aq5PQjeVB5vTHb4ar66OGYWlmvbirxwzSxCZwIqIA5fG5gdw==
-X-Received: by 2002:a05:622a:4d47:b0:3aa:82c0:1ca3 with SMTP id
- fe7-20020a05622a4d4700b003aa82c01ca3mr3531341qtb.23.1671645689458; 
- Wed, 21 Dec 2022 10:01:29 -0800 (PST)
-Received: from localhost ([2600:4040:520a:8800:7d1c:f0a7:5c44:ed0e])
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=PDxn5lHPEZZywhgY/Ne8dNFCsw7xc8eV8Ztqy/XDUxM=;
+ b=plTBaMDttgXiO+xuy7f5/drfzT6ctCYfQBiJqEYNTrCiVKPNAye9PPdvXOBn6cxkjK
+ yc+4FAcx79sKOz7u/Pw4ZfGzBMRd7U/MONVrARHLwFtBPSXZO96ZFvp4wPajbP4S/zBs
+ /F352vLduvsFr1UvliwfxNfvkafgmdAGjAa4eRzRlyFEhPZHrcMiR+h7fogTE+gP593k
+ lxx46FwEas+tC0Lb+FdXXXZCETXPJwQCszLlrhM1Lw2sAdiwN3jhSDkv0+Xv6gwvg1F2
+ e3iTv38ZoMVy2bK9Q0b9pZ7exQyW30DV6kMdAph00MQN9YvPcixqW2Chag64rGJnu4Hn
+ AVFg==
+X-Gm-Message-State: AFqh2koxGKNmSo/bSQBNOpmokSpO0gZTgp7OyERegBbIkoykZEKr30Bd
+ DFmsj0TypAWkL8UklRzUJlQKkg==
+X-Google-Smtp-Source: AMrXdXvT7XnEztpHrnX6/LrExQkW56bUBkBIkq6ZkY1GlE6zn+zfpzZuWYPsrz7wCCzwhEukrMcOiA==
+X-Received: by 2002:a05:6a20:c512:b0:af:8e92:411c with SMTP id
+ gm18-20020a056a20c51200b000af8e92411cmr18199249pzb.44.1671646762494; 
+ Wed, 21 Dec 2022 10:19:22 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([204.13.164.84])
  by smtp.gmail.com with ESMTPSA id
- dm36-20020a05620a1d6400b006bbc3724affsm11065137qkb.45.2022.12.21.10.01.28
+ p15-20020a65490f000000b0047917991e83sm10177500pgs.48.2022.12.21.10.19.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 21 Dec 2022 10:01:28 -0800 (PST)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Zhang Boyang <zhangboyang.id@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Glenn Washburn
- <development@efficientek.com>, Daniel Kiper <dkiper@net-space.pl>, Pete
- Batard <pete@akeo.ie>
-Subject: Re: [RFC PATCH] kern/dl: Add module version check
-In-Reply-To: <3326fa35-0c2a-2a71-c191-a1195b52f550@gmail.com>
-References: <20221219153329.154238-1-zhangboyang.id@gmail.com>
- <jlgo7rxk7h1.fsf@redhat.com>
- <3326fa35-0c2a-2a71-c191-a1195b52f550@gmail.com>
-Date: Wed, 21 Dec 2022 13:01:25 -0500
-Message-ID: <jlgy1r0bpqi.fsf@redhat.com>
+ Wed, 21 Dec 2022 10:19:22 -0800 (PST)
+Date: Wed, 21 Dec 2022 12:19:16 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v4 12/15] gdb: Allow running user-defined commands at
+ GRUB start
+Message-ID: <20221221121916.231c241b@crass-HP-ZBook-15-G2>
+In-Reply-To: <20221221152740.wgd36zj4yn5aufiz@tomti.i.net-space.pl>
+References: <20221216052938.224564-1-development@efficientek.com>
+ <20221216052938.224564-13-development@efficientek.com>
+ <20221221152740.wgd36zj4yn5aufiz@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x62c.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -90,78 +84,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Dec 2022 18:01:36 -0000
+X-List-Received-Date: Wed, 21 Dec 2022 18:19:27 -0000
 
---=-=-=
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+On Wed, 21 Dec 2022 16:27:40 +0100
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-Zhang Boyang <zhangboyang.id@gmail.com> writes:
+> On Thu, Dec 15, 2022 at 11:29:35PM -0600, Glenn Washburn wrote:
+> > A new command, run_on_start, is created which handles some
+> > complexities of the EFI platform when breaking on GRUB start. If
+> > GRUB start is hooked, run "onstart" command if it is defned.
+> >
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/gdb_grub.in | 38 ++++++++++++++++++++++++++++++++++++++
+> >  1 file changed, 38 insertions(+)
+> >
+> > diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
+> > index 8ae6344edf..3b3cea1a4d 100644
+> > --- a/grub-core/gdb_grub.in
+> > +++ b/grub-core/gdb_grub.in
+> > @@ -36,6 +36,8 @@ end
+> >  define dynamic_load_symbols
+> >  	dynamic_load_kernel_exec_symbols $arg0
+> >
+> > +	run_on_start
+> > +
+> >  	# We may have been very late to loading the kernel.exec
+> > symbols and # and modules may already be loaded. So load symbols
+> > for any already # loaded.
+> > @@ -134,6 +136,41 @@ document runtime_load_module
+> >  	Load module symbols at runtime as they are loaded.
+> >  end
+> >
+> > +define run_on_start
+> > +	# TODO: Add check to see if _start symbol is defined, if
+> > not, then
+> > +	# the symbols have not yet been loaded and this command
+> > will not work.
+> > +	watch *_start
+> > +	set $break_efi_start_bpnum = $bpnum
+> > +	commands
+> > +		silent
+> > +		delete $break_efi_start_bpnum
+> > +		break _start
+> 
+> s/break/hbreak/?
 
-> On 2022/12/21 06:58, Robbie Harwood wrote:
->> Zhang Boyang <zhangboyang.id@gmail.com> writes:
->>=20
->>> This patch add version information to GRUB modules. Specifically,
->>> PACKAGE_VERSION is embedded as null-terminated string in .modver
->>> section. This string is checked at module loading time. That module will
->>> be rejected if mismatch is found. This will prevent loading modules from
->>> different versions of GRUB.
->>>
->>> It should be pointed out that the version string is only consisted of
->>> PACKAGE_VERSION. Any difference not reflected in PACKAGE_VERSION is not
->>> noticed by version check (e.g. configure options).
->>=20
->> Right now, this only affects non-secureboot scenarios (because we don't
->> have external signed module support).  I would want to see a resolution
->> to the external module signing question first so that we don't paint
->> ourselves into a corner with something like this.
->
-> This feature is a prerequisite for external signed module support (and=20
-> it is mainly designed for this purpose). SBAT itself is not sufficient=20
-> to protect version mismatch attacks.
+A regular break works here for me. I want to avoid hbreak at all costs,
+which is why I had a previous convoluted method using break (which I
+thought worked, and then found it didn't quite). My understanding is
+that the number of hardware breakpoints are limited and commonly its
+around 4. Specifically, my understanding is that on x86-64 the number
+is exactly 4, so I would prefer the user have usable as many as
+possible.
 
-To be clear, I was not intending it as such.  That said, I dislike some
-of your terminology: version mismatch is not generally an attack, merely
-a self-own.  If you can write to and subsequently execute bootloader
-files, you already have root to the box - there's no attack.  Secureboot
-works by limiting what can be executed, and you simply can't have that
-on Legacy BIOS.  So I think the order you're designing here is backward.
+Really, I'd like to figure out why sometimes break works and why
+sometimes not, and then figure out a way to make it work for these
+scripts. I recently had the idea that maybe the UEFI firmware sets up
+the pages where it loads the .text section of the GRUB UEFI binary to
+readonly in the page table structure. But I went through the structure
+when %eip is at _start and the R/W bit is set on the pages I checked.
+Even if the pages were set to readonly, I suspect the qemu gdb stub
+allows writing to that memory anyway.
 
->> The combination of those two things leads me to suspect this is not the
->> right approach.  It seems likely that if we want to down the road of
->> versionlocking, something like the kernel's ephemeral key approach would
->> be better suited - and if we want external modules (which I don't think
->> we do), full SBAT support.
->
-> Sorry but I'm not familiar with the kernel's ephemeral key approach.=20
-> Could you please give me some links to this?
+So I'm at a loss as to what could be preventing break from working. I'd
+love to hear some ideas if anyone has some.
 
-https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/mod=
-ule-signing.rst
+Glenn
 
-Be well,
-=2D-Robbie
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmOjSfUUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEI/GA//b+6AVY78jk4OWrIRUxT2lWl5cYdL
-s7rHVDnhwpQCmllvJL72w0vv1CFkdRgKdQRaGfk2R7Erif6peOOJNWLFGnppmkiS
-LjfnCNciKwS76GOL4atbgRKlv8wPs6jeAde1JydV9WyCo8iQ69VsKVftGxuOq5u0
-0rKD6LZ+17mqq9wRccnnd9snMq9UdnrMifYKcIUp52EjNEhGPy2FMxXB4c/txpn9
-0ihVrSm0zAAbfRSfSp3hRSMLG86cenG8jY94Q4629mNoVuGA5WrZCHPq7xDybq6z
-cmlrrS6ABF5NG1G7sBHw60LrEFJrub53rw5Zvsv9frSSNc0Xxg0gjnVRf4+80uIK
-4ZNQrUqNSQvbaMwGwjWs6uBeHFpCpLEK2lQKj/iVr344XfbdYTOzB6m8Q06z2w0c
-4Aa2p3S2AcnYttCCeNnr0L3tLqKv0YsSc8xUiD70AU+ge3slFxWnlTAWHwWdn02t
-dA/hWksrcqou8Db7j0Dj41hodMHcKx18QbC21nMY9v3OWaCSB8Km68EnP3h+2AMA
-ON9TfOVJ6mWWA85HTvbmF7zbONjicGk1DltoVviBWncjSf4auaIDHcITyriOMBj3
-L6y0dfRygtJYh2SNIdqzWJGIAk2QwiNJ9lLzfc5V6F2VT/ZD7w+X7c7e88G4pZAA
-/BJyd9Gvk9NqrD4=
-=UCDF
------END PGP SIGNATURE-----
---=-=-=--
-
+> > +		commands
+> > +			silent
+> > +			delete $break_efi_start_bpnum
+> > +			set $onstart_name = "onstart"
+> > +			is_user_command $onstart_name
+> > +			if $ret
+> > +				onstart
+> > +			end
+> > +			continue
+> > +		end
+> > +		set $break_efi_start_bpnum = $bpnum
+> > +		continue
+> > +	end
+> > +end
+> > +document run_on_start
+> > +	On some targets, such as x86_64-efi, even if you know
+> > where the
+> > +	firmware will load the grub image, you can not simply set
+> > a break
+> 
+> Nit, s/grub/GRUB/...
+> 
+> > +	point before the image is loaded because loading the image
+> > +	overwrites the break point in memory. So setup a hardware
+> > watch
+> > +	point, which does not have that problem, and if that gets
+> > triggered,
+> > +	then reset the break point. If a user-defined command named
+> > +	"onstart" exists it will be run after the start is hit.
+> > +	NOTE: This assumes symbols have already been correctly
+> > loaded for
+> > +	the EFI application.
+> > +end
+> > +
+> >  ###
+> >
+> >  set confirm off
+> > @@ -151,6 +188,7 @@ if ! $runonce
+> >  		exec-file kernel.exec
+> >  	else
+> >  		file kernel.exec
+> > +		run_on_start
+> >  		runtime_load_module
+> >  	end
+> 
+> Daniel
 
