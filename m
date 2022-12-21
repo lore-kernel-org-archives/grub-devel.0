@@ -1,78 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p7lZe-00073x-Fp
-	for mharc-grub-devel@gnu.org; Tue, 20 Dec 2022 17:59:02 -0500
+	id 1p7p58-0001YY-A5
+	for mharc-grub-devel@gnu.org; Tue, 20 Dec 2022 21:43:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1p7lZc-00073j-Lc
- for grub-devel@gnu.org; Tue, 20 Dec 2022 17:59:00 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1p7lZa-0006TO-LZ
- for grub-devel@gnu.org; Tue, 20 Dec 2022 17:59:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1671577137;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=6/3lPhdRqpKO7MO4JUFDY3yvE3AXUQMvcirslh7At2c=;
- b=c5tpDC7Vq3YpJ4ptVGB4dxEbW35+gNiPf6B3T+XdBY8d4ps3iP4l6LRz6eufEwvz0KzsqL
- dp4RbSsnVExxZYwbVmlzCiZdNrivvHwJXFN9cwwpY8bJEnXfAteis7C9nk+48tZyO7saVz
- 7ZTgleDO+lH3bfe+F3qoPd+XSYLYqFI=
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
- us-mta-332-HzfTPcipP5KpSqnGGGt6Og-1; Tue, 20 Dec 2022 17:58:55 -0500
-X-MC-Unique: HzfTPcipP5KpSqnGGGt6Og-1
-Received: by mail-qv1-f72.google.com with SMTP id
- oo9-20020a056214450900b004cfdcb99fa5so7841993qvb.13
- for <grub-devel@gnu.org>; Tue, 20 Dec 2022 14:58:55 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1p7p55-0001YH-VH
+ for grub-devel@gnu.org; Tue, 20 Dec 2022 21:43:43 -0500
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1p7p53-0005WD-Fu
+ for grub-devel@gnu.org; Tue, 20 Dec 2022 21:43:43 -0500
+Received: by mail-wm1-x32a.google.com with SMTP id o15so10214762wmr.4
+ for <grub-devel@gnu.org>; Tue, 20 Dec 2022 18:43:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akeo.ie; s=google;
+ h=content-transfer-encoding:in-reply-to:from:references:to
+ :content-language:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=LWd7p9gO5xNsxo8zkz+FMlORs89OUL9RTIlDiS27bjw=;
+ b=QlkPJJxGYfJD8mXgGbE3wmE6CNhmRVMSPtqZNrrSOsOc9x1qew0LreMPZ0JxweNckf
+ CJvNPHMnl4Wsm/r/orG7/eIx9RYeBef0ZILFF949UBkkfKsOPbwx0Ug5DdyFQyenrTgZ
+ /fLACX4gOBXU2psO4WWxuQBFR5xmhN1sW/Xdo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=6/3lPhdRqpKO7MO4JUFDY3yvE3AXUQMvcirslh7At2c=;
- b=yZFeWwxSvxq9B7kBcmOk0JNfP18USrxtv6zZ57IpC+kBpawre/L6O8l7QFZz5prfZO
- y7UlFh4Wwv/Y1AxRKGYoyJ5GIJ6lOPVFNybiDl5pFQfsiQCOatS2lHOLjhzfdfnhBNZf
- vK0TuMbCaM4jfq09S0zB7fuZcYhSLK8dP0b+8qIX0us5Z3Ybih8iMW3qV/bgyzDwr5Oh
- /9uuRK8MgZMVZrv9sfYAYbK0QkDr0eG8thLSyXxb66aaiPCD38YA6GEDcB9sqziq3lEU
- g7cDFsugQy+OZYU8XXnMeCpGBKXt9z/vSrJjmK1jhBsvmLx7CqkILPLNMsLAjBUPY6cJ
- i9Iw==
-X-Gm-Message-State: ANoB5pmNCx6sVcA8zc5WVblfpteegZvqueYPHVLLb78JfiaIOOqx2Xkm
- Nqd4YAFhDjyACLo3QCBH4BK2nPhjYHV2ni7gj/Cvi9TNQ7r7/0xRFDnPM4EI4nmGmXPH9bOg8Qi
- RCaqZvzClE8g=
-X-Received: by 2002:a05:622a:4018:b0:3a8:175a:fd48 with SMTP id
- cf24-20020a05622a401800b003a8175afd48mr47211645qtb.64.1671577134589; 
- Tue, 20 Dec 2022 14:58:54 -0800 (PST)
-X-Google-Smtp-Source: AA0mqf4EcCd4BlBhOUCNhzqF/kZf4bKxf7ngSf5jyoz8K6IkM6A3gk4cEKvuGOSY6TIA6CscCc+M9w==
-X-Received: by 2002:a05:622a:4018:b0:3a8:175a:fd48 with SMTP id
- cf24-20020a05622a401800b003a8175afd48mr47211624qtb.64.1671577134115; 
- Tue, 20 Dec 2022 14:58:54 -0800 (PST)
-Received: from localhost ([2600:4040:520a:8800:7d1c:f0a7:5c44:ed0e])
- by smtp.gmail.com with ESMTPSA id
- n19-20020a05622a11d300b003a7eb5baf3csm8450135qtk.69.2022.12.20.14.58.53
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 20 Dec 2022 14:58:53 -0800 (PST)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Zhang Boyang <zhangboyang.id@gmail.com>, grub-devel@gnu.org
-Cc: Zhang Boyang <zhangboyang.id@gmail.com>
-Subject: Re: [RFC PATCH] kern/dl: Add module version check
-In-Reply-To: <20221219153329.154238-1-zhangboyang.id@gmail.com>
-References: <20221219153329.154238-1-zhangboyang.id@gmail.com>
-Date: Tue, 20 Dec 2022 17:58:50 -0500
-Message-ID: <jlgo7rxk7h1.fsf@redhat.com>
+ h=content-transfer-encoding:in-reply-to:from:references:to
+ :content-language:subject:user-agent:mime-version:date:message-id
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=LWd7p9gO5xNsxo8zkz+FMlORs89OUL9RTIlDiS27bjw=;
+ b=GruFbsZp4idFjD944wd0IkyuaHCrMLQ9e9REXhPK28ATi+C/RlVIhpX7lFohfnICfj
+ 0HHQ5DTcn8nUeyyrSh+46hLMmvoQ64kENU6n+JAJrNgHEOGsmB4ct5aItdJrWRLAFHA8
+ AR6Wj+ljDTuyWbM3fadyDi8DQUOqTVl4A4Q/gVrFA+xAZkgPhYdtXyukiBj2BsbJNTj1
+ OxkyXYYXc0fKkHK9dMximbVRo7kGkYY4FoG+8b37KLdiD/f1QnAqD9thAn2wcg65P1vL
+ hyZ4eNpQNpnGJ0K/Q63ia7pdhMP34FwAkgQUBsQfjGfvGLf8yZ+Qcn6pCvWRsjqJ/VQU
+ 5eig==
+X-Gm-Message-State: AFqh2koCb+MUcwmKgDLkx0SRC76XKm/NoUbL046yzixA9MElZRkyEhEb
+ t8k9Y8d5x6dBRYvwFM5SjHtAuIPju8LssWOa
+X-Google-Smtp-Source: AMrXdXsPtGauGBRxp0DkwQ4oKMJ6PeGGmsDORq7eHfotcmyYl464IqwmnEWiTw80DUi/UvL+CUfvyA==
+X-Received: by 2002:a05:600c:4b1d:b0:3d3:3deb:d916 with SMTP id
+ i29-20020a05600c4b1d00b003d33debd916mr356543wmp.4.1671590618877; 
+ Tue, 20 Dec 2022 18:43:38 -0800 (PST)
+Received: from [10.0.0.104] (ip-84-203-43-212.broadband.digiweb.ie.
+ [84.203.43.212]) by smtp.gmail.com with ESMTPSA id
+ l3-20020a1c7903000000b003cf4d99fd2asm583953wme.6.2022.12.20.18.43.38
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 20 Dec 2022 18:43:38 -0800 (PST)
+Message-ID: <9007a770-9725-a7fe-ebee-de171fc85d72@akeo.ie>
+Date: Wed, 21 Dec 2022 02:43:37 +0000
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
+ Thunderbird/102.6.0
+Subject: Re: [RFC PATCH] kern/dl: Add module version check
+Content-Language: en-GB
+To: grub-devel@gnu.org
+References: <20221219153329.154238-1-zhangboyang.id@gmail.com>
+ <jlgo7rxk7h1.fsf@redhat.com>
+From: Pete Batard <pete@akeo.ie>
+In-Reply-To: <jlgo7rxk7h1.fsf@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::32a; envelope-from=pete@akeo.ie;
+ helo=mail-wm1-x32a.google.com
+X-Spam_score_int: -32
+X-Spam_score: -3.3
+X-Spam_bar: ---
+X-Spam_report: (-3.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-1.161,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,62 +78,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Dec 2022 22:59:00 -0000
+X-List-Received-Date: Wed, 21 Dec 2022 02:43:44 -0000
 
---=-=-=
-Content-Type: text/plain
+Hello all,
 
-Zhang Boyang <zhangboyang.id@gmail.com> writes:
+On 2022.12.20 22:58, Robbie Harwood wrote:
+> Zhang Boyang <zhangboyang.id@gmail.com> writes:
+> 
+>> This patch add version information to GRUB modules. Specifically,
+>> PACKAGE_VERSION is embedded as null-terminated string in .modver
+>> section. This string is checked at module loading time. That module will
+>> be rejected if mismatch is found. This will prevent loading modules from
+>> different versions of GRUB.
+>>
+>> It should be pointed out that the version string is only consisted of
+>> PACKAGE_VERSION. Any difference not reflected in PACKAGE_VERSION is not
+>> noticed by version check (e.g. configure options).
+> 
+> Right now, this only affects non-secureboot scenarios (because we don't
+> have external signed module support).  I would want to see a resolution
+> to the external module signing question first so that we don't paint
+> ourselves into a corner with something like this.
+> 
+> I share Glenn's confusion about what real-world problems this addresses:
+> my understanding is that grub modules mostly register callbacks, so the
+> possibility of disaster is low (unless the callback interfaces change of
+> course, but that generally has not happened).
 
-> This patch add version information to GRUB modules. Specifically,
-> PACKAGE_VERSION is embedded as null-terminated string in .modver
-> section. This string is checked at module loading time. That module will
-> be rejected if mismatch is found. This will prevent loading modules from
-> different versions of GRUB.
->
-> It should be pointed out that the version string is only consisted of
-> PACKAGE_VERSION. Any difference not reflected in PACKAGE_VERSION is not
-> noticed by version check (e.g. configure options).
+I'll add a note that integrating this proposal will make life A LOT more 
+difficult for Rufus [1] users (and potentially users of other boot media 
+creation software) when booting in BIOS/CSM mode.
 
-Right now, this only affects non-secureboot scenarios (because we don't
-have external signed module support).  I would want to see a resolution
-to the external module signing question first so that we don't paint
-ourselves into a corner with something like this.
+The reason is that, unlike what is the case for UEFI, one can not expect 
+to be able to pick all the GRUB core files needed to convert a GRUB 
+based ISO bootable media to a GRUB based USB bootable media when using 
+the kind File System Transposition one needs to apply, in order to avoid 
+end-users, especially Windows ones, being left confused as to why their 
+USB media is not showing the content they expect. Typically, one of the 
+missing files will be a 'core.img' that can work for USB BIOS boot of a 
+MBR partitioned FAT or NTFS media, and that even a GRUB based ISOHybrid 
+image will not readily provide.
 
-I share Glenn's confusion about what real-world problems this addresses:
-my understanding is that grub modules mostly register callbacks, so the
-possibility of disaster is low (unless the callback interfaces change of
-course, but that generally has not happened).
+As a result, whereas it can also write a GRUB base ISOHybrid image in DD 
+mode, Rufus usually recommends to write such images in what it calls 
+"ISO mode" (shorthand for "ISO extraction mode") with the ISO content 
+extracted to a FAT or NTFS file system and with a GRUB core.img 
+bootloader being installed by the application itself rather than being 
+provided by the source image. This core.img, which is usually recompiled 
+from GRUB dot releases to include support for MBR partition scheme, FAT, 
+NTFS and potentially other required elements, then calls into the GRUB 
+modules that were extracted from the ISO image.
 
-The combination of those two things leads me to suspect this is not the
-right approach.  It seems likely that if we want to down the road of
-versionlocking, something like the kernel's ephemeral key approach would
-be better suited - and if we want external modules (which I don't think
-we do), full SBAT support.
+And whereas, on paper, this may look a recipe for disaster, ~8 years of 
+boot media creation for GRUB 2.x, using this default method of mixing a 
+GRUB core.img that wasn't built alongside the modules it is using, shows 
+the method to actually work quite well, *even* when most distros take it 
+upon themselves to cherry-pick an extra selection of GRUB patches to 
+their source while waiting for the next dot release.
 
-Be well,
---Robbie
+However, if this proposal gets applied for BIOS modules, this will break 
+the mechanism described above thereby penalising users who have come to 
+rely on Rufus on account that most distros, and especially the ones that 
+add patches to their GRUB sources, tend to use a distro specific version 
+for GRUB (e.g. "2.06~unbuntu_xyz").
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
+Thus, right at the time where we are finally seeing light at the end of 
+the tunnel for UEFI, with regards to the root of the problem we are 
+trying to address (about Windows users thinking their boot media is not 
+created properly when using DD mode, and therefore not even trying to 
+boot to Linux -- this is a VERY REAL issue for which I have provided a 
+large number of examples already), by ensuring that GRUB will properly 
+support File System Transposition for UEFI moving forward (with my 
+thanks to Daniel for having reviewed the respective patch series just 
+today!) this proposal is now planning to undo the whole File System 
+Transposition support *equivalent* we spent a lot of time trying to find 
+a workaround for, for BIOS...
 
------BEGIN PGP SIGNATURE-----
+I therefore have to second asking what kind of real-world problems this 
+is meant to address, especially as I can vouch that, if GRUB goes 
+through with this proposal for BIOS, this will most certainly result in 
+real-world problems for users trying to create GRUB based BIOS bootable 
+media on Windows.
 
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmOiPioUHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpELNrw/9Gd2oiivWTIxJ5+hFQ4c0KBcepdYr
-EatDjaNL98xNRp78ScivGngjCr/Wm6h2YyKq0XGHuKrXppPk9f0DkKVD+ColNCIA
-4wl+/GAdHwQdxupliIhGEJxlyR33N4y5/SgxpwWs43KXz3dzXXL8ZPKhsyXEWK9X
-dZIfPW+kxiqi2pKFO4fTvVw1lvui41x5uhk38uXPvrPTaSbK+0K+iOX9sb+lAE0v
-AdRu2XTCFR98eWSJ1i1p8uhLj8PQGxvnipPeArDzH8aY9te3tXAdk9uezORmE23H
-arrCnXkyw3vjOVIZsauHOJco/Lhz5BuhSjx217ujj7l33e1jPa43Sas7Cn+F2WLw
-mOEb9Gdyc7df5Y8Hhsa1YbPVtyj6L5C0CqLnjV1FQv4T+JJnj9ZoxqU5fQTNfSQ2
-KwvH+0pPIZBw1g8w1h3npQIbovbnrXLNB+6cyBO6vZOa+qYbY9h1XlNTYjVMwgEY
-qKIqYjHchalJJ3n9wH3pI/8O7SuHIPbXKb0i4CmzaTQG15AekAtPJhfnBsxNqB6X
-rOhBea2WwYkM9Sh/DtSjKKSVwwtUyFCkOZECezJb3oek0UPj6t4JBXUsaM13IArG
-zlveHpd9gwRrNL6NzJ06dlqwO/mvOAO4gyISU4RDiN9s1JByvwjYAXI31nh1LMcw
-/lsiYKjeakETy2E=
-=N0D0
------END PGP SIGNATURE-----
---=-=-=--
+One thing I will point out however is that I have no issue with the 
+module version check proposal if it is to be restricted to UEFI boot 
+only (or with any other means to validate the UEFI trust/compatibility 
+chain), as the underlying problem of not being able to find all the GRUB 
+data we need for File System Transposition only applies to BIOS boot.
+
+Regards,
+
+/Pete
+
+[1] https://github.com/pbatard/rufus
+
+> The combination of those two things leads me to suspect this is not the
+> right approach.  It seems likely that if we want to down the road of
+> versionlocking, something like the kernel's ephemeral key approach would
+> be better suited - and if we want external modules (which I don't think
+> we do), full SBAT support.
+> 
+> Be well,
+> --Robbie
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
