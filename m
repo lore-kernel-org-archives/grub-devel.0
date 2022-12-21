@@ -1,78 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p83Lh-0006Hk-2x
-	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 12:57:49 -0500
+	id 1p83PN-0008WA-84
+	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 13:01:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p83Lf-0006Bq-38
- for grub-devel@gnu.org; Wed, 21 Dec 2022 12:57:47 -0500
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p83Lc-0003Wz-PH
- for grub-devel@gnu.org; Wed, 21 Dec 2022 12:57:46 -0500
-Received: by mail-pj1-x102b.google.com with SMTP id
- u4-20020a17090a518400b00223f7eba2c4so2806757pjh.5
- for <grub-devel@gnu.org>; Wed, 21 Dec 2022 09:57:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=t4P+0K/ghyt596LwSDM4+L7CTFCPrrdY4Krkf10XJFE=;
- b=aK3PJq2MQT69d390wubv6qN5j6xFp5qF5ePoqBtmRviAM1UR+Mo9E/4CbjsEdHJys0
- ZW3GJyeq8em+NWpFW4Jo0OXxVf/C9ErzoI1wze/WgzhU8E4rHW6mJXLKD+kcic/Sp5xZ
- 63N04ZYZfTzgzp8Oi6EoYmsz7oMdTmvIJmsDUGsL5PNK6umhvHYzMHYa/TPUz8sGcyT/
- 56HQZ+QpTu6lkrRdLQkNfeneLyNZHXII9NKKmOuC6tdOftV+ArRo4sFgP0aP4A9tWuio
- Glskp/G+hqbEjHUD+63fewmztFkmk1DNHMX9EJLxYli+U3SjEEBqvMvbgvVmrQH/ZRDj
- LukQ==
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1p83PL-0008W0-Nz
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 13:01:36 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1p83PJ-000477-Rl
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 13:01:35 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1671645692;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=x9To3Dfqd8+jk873YB3jQBUvZKyXOLFplNH+E1YSH2o=;
+ b=PBgNc+jaY7cldJi6cdnNzmXkVJi1UWoxbrjBtGRMnU8NCWnB+55P0FprP0JyGCMsO3OS+I
+ p4xttll+zX34CIf78fb9SALqk6eMoxoEMyK965ULYvVriK3UQomoeKXueg2Aj7X+cE2cSr
+ 49B58RVZuSctPwdA52tacrbSP3GadEc=
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
+ us-mta-240-tI3LucCFOySWQJii6E5JmA-1; Wed, 21 Dec 2022 13:01:30 -0500
+X-MC-Unique: tI3LucCFOySWQJii6E5JmA-1
+Received: by mail-qk1-f197.google.com with SMTP id
+ w14-20020a05620a424e00b006fc46116f7dso11827849qko.12
+ for <grub-devel@gnu.org>; Wed, 21 Dec 2022 10:01:30 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=t4P+0K/ghyt596LwSDM4+L7CTFCPrrdY4Krkf10XJFE=;
- b=022urrSrnA85dbRakUHtFEV2a79renkCQW9gOSrrrWMD7kbBtp+8uOaivZZnpbMiDj
- eF2KBdUOEjiyqmxyyb6oSapz2hOhPWHAaxkC/kiWSmWafGoXIRwWxKrJlM5E/+bGrbMg
- OWOxiFVjZy7yGvhTTjBC7ZR9cMhaSmd42NRhzv+fuKLGJVrkojlDNA8yUUAWbYNopTxr
- nb/BgwUxGVFqRJQCAEy8HVevLcb8Puk8nOMI+2QXRLxQeXyfvVFcz73oIWIO2x4O1G95
- uLfyj8CuTsjQbuIU5AYZuxAOnVMN74z1fVFlMlxeTXu6DWVyHSuN3KDfwtjJ6w0RHEnN
- SG2g==
-X-Gm-Message-State: AFqh2kq7/mc1sfTwL/T8uXzdI0f5/gZmrYXXYnBLuIDvYYahdUznfbVU
- MbzgRK/hMbesJtzOgcTS24QyyKjZykunfQ1D
-X-Google-Smtp-Source: AMrXdXt0wKv3jP9brr3gDxneStu+b/XboRMbQve42FzvyLZLqTSkeCxVamp+CB0H7f+o7CmhGcXs1w==
-X-Received: by 2002:a17:902:a406:b0:189:6ab3:9e75 with SMTP id
- p6-20020a170902a40600b001896ab39e75mr3038297plq.15.1671645462785; 
- Wed, 21 Dec 2022 09:57:42 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([204.13.164.84])
+ h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
+ :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=x9To3Dfqd8+jk873YB3jQBUvZKyXOLFplNH+E1YSH2o=;
+ b=YU8pAn5szOPuyUEZHrxVmfk6/3NbxHEomkHk6hEfiZGlq8ndx13xYI37gzFdacq/vw
+ 4jOqg9hsOtHAk8OrU25sP1kFMcUwfQC7RdVFZWfxmA5tiwDfEL1ZzW+xFjIhlKzJJyGr
+ MFIRv0iguNt4pt4h6nHMm45ndjipUQuZO/9rG2VEGlGRqipw3UhIXdtt1fMil4mWwPJO
+ mcdCYltwFgAlkYmG04ifdDdp1EGFlXVF8yBxeUVFJF7V3V5JQixvTkk/OJfOxjx8bISt
+ hTEyjpm088IbEQ68nYz7WgDM31uPk1MbJG8tzPjnjjD/JeUT1orbsEgnRXBR04dY+Ebp
+ LtYw==
+X-Gm-Message-State: AFqh2kqg0tEIJBAMe59G5r0nQ9WzpGs+euXH10vwbG3lx1hkaONbHb3J
+ JLcu8GLbHe/2z6rlMeneHjq90ybCI9/2igUycOwi/fXh/dbMsl9yTiPcBIsHmo1nROI19vsnWdm
+ UKfSWHL6d6og=
+X-Received: by 2002:a05:622a:4d47:b0:3aa:82c0:1ca3 with SMTP id
+ fe7-20020a05622a4d4700b003aa82c01ca3mr3531395qtb.23.1671645690044; 
+ Wed, 21 Dec 2022 10:01:30 -0800 (PST)
+X-Google-Smtp-Source: AMrXdXtcll27kHtl1VGA322Dw2PEg0Aq5PQjeVB5vTHb4ar66OGYWlmvbirxwzSxCZwIqIA5fG5gdw==
+X-Received: by 2002:a05:622a:4d47:b0:3aa:82c0:1ca3 with SMTP id
+ fe7-20020a05622a4d4700b003aa82c01ca3mr3531341qtb.23.1671645689458; 
+ Wed, 21 Dec 2022 10:01:29 -0800 (PST)
+Received: from localhost ([2600:4040:520a:8800:7d1c:f0a7:5c44:ed0e])
  by smtp.gmail.com with ESMTPSA id
- u4-20020a17090341c400b00187033cac81sm11737895ple.145.2022.12.21.09.57.40
+ dm36-20020a05620a1d6400b006bbc3724affsm11065137qkb.45.2022.12.21.10.01.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 21 Dec 2022 09:57:42 -0800 (PST)
-Date: Wed, 21 Dec 2022 11:57:33 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>, Robbie Harwood
- <rharwood@redhat.com>
-Subject: Re: [PATCH v4 08/15] gdb: If enabled, print line used to load EFI
- kernel symbols when using gdb_grub script
-Message-ID: <20221221115733.2a377eb1@crass-HP-ZBook-15-G2>
-In-Reply-To: <20221221152017.hkvput2nhshdgqtm@tomti.i.net-space.pl>
-References: <20221216052938.224564-1-development@efficientek.com>
- <20221216052938.224564-9-development@efficientek.com>
- <20221221152017.hkvput2nhshdgqtm@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+ Wed, 21 Dec 2022 10:01:28 -0800 (PST)
+From: Robbie Harwood <rharwood@redhat.com>
+To: Zhang Boyang <zhangboyang.id@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Glenn Washburn
+ <development@efficientek.com>, Daniel Kiper <dkiper@net-space.pl>, Pete
+ Batard <pete@akeo.ie>
+Subject: Re: [RFC PATCH] kern/dl: Add module version check
+In-Reply-To: <3326fa35-0c2a-2a71-c191-a1195b52f550@gmail.com>
+References: <20221219153329.154238-1-zhangboyang.id@gmail.com>
+ <jlgo7rxk7h1.fsf@redhat.com>
+ <3326fa35-0c2a-2a71-c191-a1195b52f550@gmail.com>
+Date: Wed, 21 Dec 2022 13:01:25 -0500
+Message-ID: <jlgy1r0bpqi.fsf@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
- envelope-from=development@efficientek.com; helo=mail-pj1-x102b.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,155 +90,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Dec 2022 17:57:47 -0000
+X-List-Received-Date: Wed, 21 Dec 2022 18:01:36 -0000
 
-On Wed, 21 Dec 2022 16:20:17 +0100
-Daniel Kiper <dkiper@net-space.pl> wrote:
+--=-=-=
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-> Adding Robbie...
-> 
-> Please CC him next time when you post these patches. I would want to
-> hear his opinion too. Or at least he is aware what is happening
-> here...
+Zhang Boyang <zhangboyang.id@gmail.com> writes:
 
-Sure, I CC'd him and Peter on the first couple of ones. But there was
-never had a response in the 4 months since then, so I figured they
-didn't care.
+> On 2022/12/21 06:58, Robbie Harwood wrote:
+>> Zhang Boyang <zhangboyang.id@gmail.com> writes:
+>>=20
+>>> This patch add version information to GRUB modules. Specifically,
+>>> PACKAGE_VERSION is embedded as null-terminated string in .modver
+>>> section. This string is checked at module loading time. That module will
+>>> be rejected if mismatch is found. This will prevent loading modules from
+>>> different versions of GRUB.
+>>>
+>>> It should be pointed out that the version string is only consisted of
+>>> PACKAGE_VERSION. Any difference not reflected in PACKAGE_VERSION is not
+>>> noticed by version check (e.g. configure options).
+>>=20
+>> Right now, this only affects non-secureboot scenarios (because we don't
+>> have external signed module support).  I would want to see a resolution
+>> to the external module signing question first so that we don't paint
+>> ourselves into a corner with something like this.
+>
+> This feature is a prerequisite for external signed module support (and=20
+> it is mainly designed for this purpose). SBAT itself is not sufficient=20
+> to protect version mismatch attacks.
 
-> 
-> On Thu, Dec 15, 2022 at 11:29:31PM -0600, Glenn Washburn wrote:
-> > If the macro PRINT_GDB_SYM_LOAD_CMD is non-zero, compile code which
-> > will print the command needed to load symbols for the GRUB EFI
-> > kernel. This is needed because EFI firmware determines where to
-> > load the GRUB EFI at runtime, and so the relevant addresses are not
-> > known ahead of time.
-> >
-> > The command is a custom command defined in the gdb_grub GDB script.
-> > So GDB should be started with the script as an argument to the -x
-> > option or sourced into an active GDB session before running the
-> > outputted command.
-> 
-> I think this functionality should be disabled when lockdown is
-> enforced, e.g. on UEFI platforms with Secure Boot enabled.
+To be clear, I was not intending it as such.  That said, I dislike some
+of your terminology: version mismatch is not generally an attack, merely
+a self-own.  If you can write to and subsequently execute bootloader
+files, you already have root to the box - there's no attack.  Secureboot
+works by limiting what can be executed, and you simply can't have that
+on Legacy BIOS.  So I think the order you're designing here is backward.
 
-Since this is off by default and must be enabled at build time, then if
-the builder enabled it, they really did want it, regardless of
-lockdown. What you're worried about seems highly improbable to me (but
-then I don't know the inner workings of the distros). The concern as I
-understand it, is that someone doing an official release of a distro
-which will be secure boot ready will accidentally have this build time
-macro enabled. That's almost inconceivable to me, but I'm curious what
-the others have to say (especially since Robbie posted a similar patch
-that always printed this info as a debug message[1]). Or is it more
-about a regular user signing with their own keys accidentally shooting
-themselves in the foot by forgetting to disable this (after having
-already enabled it) and then some physical attacker getting extra info
-to do an evil maid attack?
+>> The combination of those two things leads me to suspect this is not the
+>> right approach.  It seems likely that if we want to down the road of
+>> versionlocking, something like the kernel's ephemeral key approach would
+>> be better suited - and if we want external modules (which I don't think
+>> we do), full SBAT support.
+>
+> Sorry but I'm not familiar with the kernel's ephemeral key approach.=20
+> Could you please give me some links to this?
 
-Glenn
+https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/mod=
+ule-signing.rst
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2021-11/msg00008.html
+Be well,
+=2D-Robbie
 
-> 
-> > Co-developed-by: Peter Jones <pjones@redhat.com>
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  config.h.in               |  3 +++
-> >  grub-core/kern/efi/efi.c  |  4 ++--
-> >  grub-core/kern/efi/init.c | 19 ++++++++++++++++++-
-> >  include/grub/efi/efi.h    |  2 +-
-> >  4 files changed, 24 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/config.h.in b/config.h.in
-> > index 4d1e50eba7..c31eee1bca 100644
-> > --- a/config.h.in
-> > +++ b/config.h.in
-> > @@ -13,6 +13,9 @@
-> >  #define MM_DEBUG @MM_DEBUG@
-> >  #endif
-> >
-> > +/* Define to 1 to enable printing of gdb command to load module
-> > symbols.  */ +#define PRINT_GDB_SYM_LOAD_CMD 0
-> > +
-> >  /* Define to 1 to enable disk cache statistics.  */
-> >  #define DISK_CACHE_STATS @DISK_CACHE_STATS@
-> >  #define BOOT_TIME_STATS @BOOT_TIME_STATS@
-> > diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-> > index cf49d6357e..17bd06f7e6 100644
-> > --- a/grub-core/kern/efi/efi.c
-> > +++ b/grub-core/kern/efi/efi.c
-> > @@ -299,7 +299,7 @@ grub_efi_get_variable (const char *var, const
-> > grub_efi_guid_t *guid, /* Search the mods section from the
-> > PE32/PE32+ image. This code uses a PE32 header, but should work
-> > with PE32+ as well.  */ grub_addr_t
-> > -grub_efi_modules_addr (void)
-> > +grub_efi_section_addr (const char *section_name)
-> >  {
-> >    grub_efi_loaded_image_t *image;
-> >    struct grub_msdos_image_header *header;
-> > @@ -328,7 +328,7 @@ grub_efi_modules_addr (void)
-> >         i < coff_header->num_sections;
-> >         i++, section++)
-> >      {
-> > -      if (grub_strcmp (section->name, "mods") == 0)
-> > +      if (grub_strcmp (section->name, section_name) == 0)
-> >  	break;
-> >      }
-> >
-> > diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-> > index b67bc73a1b..ed3d463c8f 100644
-> > --- a/grub-core/kern/efi/init.c
-> > +++ b/grub-core/kern/efi/init.c
-> > @@ -101,10 +101,24 @@ stack_protector_init (void)
-> >
-> >  grub_addr_t grub_modbase;
-> >
-> > +#if PRINT_GDB_SYM_LOAD_CMD
-> > +static void
-> > +grub_efi_print_gdb_info (void)
-> > +{
-> > +  grub_addr_t text;
-> > +
-> > +  text = grub_efi_section_addr (".text");
-> > +  if (!text)
-> > +    return;
-> > +
-> > +  grub_printf ("dynamic_load_symbols %p\n", (void *)text);
-> > +}
-> > +#endif
-> > +
-> >  void
-> >  grub_efi_init (void)
-> >  {
-> > -  grub_modbase = grub_efi_modules_addr ();
-> > +  grub_modbase = grub_efi_section_addr ("mods");
-> >    /* First of all, initialize the console so that GRUB can display
-> >       messages.  */
-> >    grub_console_init ();
-> > @@ -127,6 +141,9 @@ grub_efi_init (void)
-> >    efi_call_4
-> > (grub_efi_system_table->boot_services->set_watchdog_timer, 0, 0, 0,
-> > NULL);
-> >
-> > +#if PRINT_GDB_SYM_LOAD_CMD
-> > +  grub_efi_print_gdb_info ();
-> > +#endif
-> >    grub_efidisk_init ();
-> >  }
-> >
-> > diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-> > index e61272de53..586ac856b5 100644
-> > --- a/include/grub/efi/efi.h
-> > +++ b/include/grub/efi/efi.h
-> > @@ -109,7 +109,7 @@ grub_err_t
-> > grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-> > char *args); #endif
-> >
-> > -grub_addr_t grub_efi_modules_addr (void);
-> > +grub_addr_t grub_efi_section_addr (const char *section);
-> >
-> >  void grub_efi_mm_init (void);
-> >  void grub_efi_mm_fini (void);
-> 
-> Daniel
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmOjSfUUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEI/GA//b+6AVY78jk4OWrIRUxT2lWl5cYdL
+s7rHVDnhwpQCmllvJL72w0vv1CFkdRgKdQRaGfk2R7Erif6peOOJNWLFGnppmkiS
+LjfnCNciKwS76GOL4atbgRKlv8wPs6jeAde1JydV9WyCo8iQ69VsKVftGxuOq5u0
+0rKD6LZ+17mqq9wRccnnd9snMq9UdnrMifYKcIUp52EjNEhGPy2FMxXB4c/txpn9
+0ihVrSm0zAAbfRSfSp3hRSMLG86cenG8jY94Q4629mNoVuGA5WrZCHPq7xDybq6z
+cmlrrS6ABF5NG1G7sBHw60LrEFJrub53rw5Zvsv9frSSNc0Xxg0gjnVRf4+80uIK
+4ZNQrUqNSQvbaMwGwjWs6uBeHFpCpLEK2lQKj/iVr344XfbdYTOzB6m8Q06z2w0c
+4Aa2p3S2AcnYttCCeNnr0L3tLqKv0YsSc8xUiD70AU+ge3slFxWnlTAWHwWdn02t
+dA/hWksrcqou8Db7j0Dj41hodMHcKx18QbC21nMY9v3OWaCSB8Km68EnP3h+2AMA
+ON9TfOVJ6mWWA85HTvbmF7zbONjicGk1DltoVviBWncjSf4auaIDHcITyriOMBj3
+L6y0dfRygtJYh2SNIdqzWJGIAk2QwiNJ9lLzfc5V6F2VT/ZD7w+X7c7e88G4pZAA
+/BJyd9Gvk9NqrD4=
+=UCDF
+-----END PGP SIGNATURE-----
+--=-=-=--
+
 
