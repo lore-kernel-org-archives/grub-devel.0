@@ -1,77 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p7xQl-0005kr-8z
-	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 06:38:39 -0500
+	id 1p7xxj-0001gb-KV
+	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 07:12:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p7xQj-0005kQ-GH
- for grub-devel@gnu.org; Wed, 21 Dec 2022 06:38:37 -0500
-Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
+ id 1p7xxi-0001fv-Bo
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 07:12:42 -0500
+Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p7xQh-0005HC-Lk
- for grub-devel@gnu.org; Wed, 21 Dec 2022 06:38:37 -0500
-Received: by mail-pj1-x102f.google.com with SMTP id x3so1115636pjv.4
- for <grub-devel@gnu.org>; Wed, 21 Dec 2022 03:38:35 -0800 (PST)
+ id 1p7xxg-0003SS-CD
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 07:12:42 -0500
+Received: by mail-pj1-x1034.google.com with SMTP id
+ n65-20020a17090a2cc700b0021bc5ef7a14so1943385pjd.0
+ for <grub-devel@gnu.org>; Wed, 21 Dec 2022 04:12:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=mdJC50F+2+XPLFTFcJuh6TAHKnJmH600K2YFkWYRUaU=;
- b=KZP5o7S7enqnS76HNs2OCwBlsYH5Wd16KLiHLb2uWcvd4UP4CAuA8gE009xOqEZIIP
- usL2JTTXSQHxQQZ9lGLVfxOv7vu4P2iPAA97sf9lJcgbLBGGiwD7okKnUpBUQe6LgEQD
- VAj+ny/2KuiUM7Ojqowx/OR9IPM05+lFs6P5eDsfBw+Jn5kuciALaJKVPqjK7jXKXj+i
- kG8Din63xsrwT4RMRFw2ZC+XX6rvvS2cvparFWA2EpA4ClVo1TwDzgFaL0EHTGtNRICX
- gEbVcC2TO/tnCgQh0D8wt8SC9EGhhKckb2QMsmfvPGUERyOx4gl4BQFC0e4oz2a274Ow
- 9LTg==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=zHB+dkUrSJDtYhsFZEnRHHEvYaMzlSzVOQJhB+h9ewU=;
+ b=PWwBWh1RaZvQCeS4vy9dbZiROaJPJ+KxGhmS3scITrSRNsMIByBBLToaBR1X9i6YHg
+ XqYI4skmnNq8l0axeVKjxZB14hzjeI3PULLes0Bjo/XIeBZBTp0bJPPRqhqdgR9NFD/t
+ f0da49gcm2SK6fbmfsD9vkK2a+Jr6mPyULvSDYA63XNK6rs9V0fMQS2hmVzTaYDFDm/0
+ weh6V1Z/kMsY0yNXOXZYByQJmlxCBV5xrdD1xxMuOpIEBPr+B78GUmzy0Z6Z1rQsJZUK
+ dKs+Jq5DHEaC8rhVi0GkF/BIIKaUobGZgUqoiMRkHF3MyuLgzby7qaYJ9OgFdg3Y6yhB
+ DB6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=mdJC50F+2+XPLFTFcJuh6TAHKnJmH600K2YFkWYRUaU=;
- b=50Y4/gOOYdawYenOwwvkIFZL4HHPBaD4f/vv8I2GgGBTbvt+ejU5JAbXpXpO/Z4t+5
- 6DSHG548fLRqgqDpBm6CT9pLSFgaVp7eCZ7ECasdazOtx8cTx2s5fyvOYDBMIE3EU8/f
- YN9lh5IxpLTQWnbXwqoD/HwdvRf39cOnW4djsYFuE2GBGdxiF/glg41D0fuzzLD1Sy9k
- QKQZk09aeMKtbk3QEx303MthnOVCkFRXIgC1ane1q5BZ3qzGJpfb2l24HVrX2IN0V8oy
- cPFzPb4FxbT0FfQrgINI7ovIEUiL87a9RVOHFJQFM4tWygBfj9PkaC4SSSu1E6aE09Yj
- +oTw==
-X-Gm-Message-State: AFqh2kqOHN2n3E2X2JdtDFvNnS1bVKgHvaLgNIsj/BbejFBVT2tlyMfg
- kBG+NezR5tGrz/h0oBbl88w=
-X-Google-Smtp-Source: AMrXdXuiUFju6PzVI60CaBkEMotjlxze6+pGZJWdgedeBIdge+T8xD8KBAGIIqo3goTVM6TWh774Qw==
-X-Received: by 2002:a05:6a21:e28b:b0:b2:4b74:1f85 with SMTP id
- bz11-20020a056a21e28b00b000b24b741f85mr2449279pzc.16.1671622713905; 
- Wed, 21 Dec 2022 03:38:33 -0800 (PST)
-Received: from [0.0.0.0]
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=zHB+dkUrSJDtYhsFZEnRHHEvYaMzlSzVOQJhB+h9ewU=;
+ b=xbMFRaZ0z4u7Vtmr644aU8GsqGK6vUwa1Au692TJ9/V9BCdMgUuAk2X3RvZw1biwVp
+ 4yhWRfkByTDfno0hHnofAXT5qecz2GPqv/REEddGAzMSZMNywyuybwJd3VGfd2m849PT
+ PvInCt/SfRQH4e6XP2RAyBwJtQCalMSLG6NohD2eR2kEtB1uLwSSjlAcZn9MtiPHTrjS
+ EYYhRdf7tAdMVBRp79qQtbuurbAE0GlsSZDgD4Jc8OBVbUcVlXYKMSoettRz5lpemLZg
+ d1nCH4LJhQLARXzgLN1rR8ttkMltoGbEP+Cz9kyn2Dzmy5P69ozNv+cYxUFqDGoKXbPT
+ iAKQ==
+X-Gm-Message-State: AFqh2kpg7UD4jjt8K1OKkAvJoqhPm8nMg9xloYefgZEQMp3nEJT3dXeF
+ rGP/q42i4E3HsG4+hyzPeT+9dl+HQdDKSA==
+X-Google-Smtp-Source: AMrXdXu42EB+JWyzkiGzb0oBxM7AmO9xkRXoOPG2QeuX1MpVW8ybKtODpg1LySus1ozGdXU0IVJxrw==
+X-Received: by 2002:a17:902:f816:b0:189:f740:14e with SMTP id
+ ix22-20020a170902f81600b00189f740014emr17558052plb.26.1671624759016; 
+ Wed, 21 Dec 2022 04:12:39 -0800 (PST)
+Received: from localhost.localdomain
  (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- x68-20020a626347000000b00574ee8cfdabsm10624083pfb.148.2022.12.21.03.38.30
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 21 Dec 2022 03:38:33 -0800 (PST)
-Message-ID: <48f3e768-9bbb-b556-b47e-40752621dd35@gmail.com>
-Date: Wed, 21 Dec 2022 19:38:28 +0800
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.6.0
-Subject: Re: [RFC PATCH] kern/dl: Add module version check
-Content-Language: en-US
-To: Thomas Schmitt <scdbackup@gmx.net>, grub-devel@gnu.org
-Cc: pete@akeo.ie, rharwood@redhat.com, development@efficientek.com,
- dkiper@net-space.pl
-References: <8490b57e-87e6-58ce-4d7a-c99ebf899b84@gmail.com>
- <15103386399840557260@scdbackup.webframe.org>
+ o2-20020a1709026b0200b0018853416bbcsm11261108plk.7.2022.12.21.04.12.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 21 Dec 2022 04:12:38 -0800 (PST)
 From: Zhang Boyang <zhangboyang.id@gmail.com>
-In-Reply-To: <15103386399840557260@scdbackup.webframe.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x102f.google.com
-X-Spam_score_int: -32
-X-Spam_score: -3.3
-X-Spam_bar: ---
-X-Spam_report: (-3.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+To: grub-devel@gnu.org
+Cc: development@efficientek.com, dkiper@net-space.pl, rharwood@redhat.com,
+ pete@akeo.ie, scdbackup@gmx.net, didier@slint.fr,
+ Zhang Boyang <zhangboyang.id@gmail.com>
+Subject: [RFC PATCH v2 1/1] kern/dl: Add module version check
+Date: Wed, 21 Dec 2022 20:11:57 +0800
+Message-Id: <20221221121157.121707-1-zhangboyang.id@gmail.com>
+X-Mailer: git-send-email 2.30.2
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x1034.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-1.161, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -85,102 +80,197 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Dec 2022 11:38:37 -0000
+X-List-Received-Date: Wed, 21 Dec 2022 12:12:42 -0000
 
-Hi,
+This patch add version information to GRUB modules. Specifically,
+PACKAGE_VERSION is embedded as null-terminated string in .modver
+section. This string is checked at module loading time.
 
-On 2022/12/21 17:43, Thomas Schmitt wrote:
-> Hi,
-> 
-> Pete Batard wrote:
->>> unlike what is the case for UEFI, one can not expect
->>> to be able to pick all the GRUB core files needed to convert a GRUB
->>> based ISO bootable media to a GRUB based USB bootable media [...]
->>> Typically, one of the
->>> missing files will be a 'core.img' that can work for USB BIOS boot of a
->>> MBR partitioned FAT or NTFS media, and that even a GRUB based ISOHybrid
->>> image will not readily provide.
-> 
-> Zhang Boyang wrote:
->> The situation is, for BIOS boot, there is no grub core file in ISO
->> because it's written to sectors instead of files? Did I understand
->> correctly?
-> 
-> I think it is rather about the fact that GRUB equipped hybrid ISOs boot
-> on legacy BIOS from USB stick via the MBR code (~440 byte) to the
-> El Torito boot image, which is in charge for booting from optical media.
-> In grub-mkrescue ISOs it is called
->    /boot/grub/i386-pc/eltorito.img
-> The MBR code is taken by grub-mkrescue.c from the file "boot_hybrid.img"
-> in source_dirs[GRUB_INSTALL_PLATFORM_I386_PC].
-> 
-> So no core.img is needed and the filesystem module set can be sparse,
-> because the filesystem type is known from which GRUB will read its further
-> software.
-> 
-> 
+If GRUB is locked down, modules with mismatched version will be
+rejected. This is necessary for implementing external signed modules
+securely (in future).
 
-Thanks for explaining! So I think the best solution for Rufus is to 
-overwrite distro's .mod files with its owns (if mismatched modules is a 
-problem).
+For compatibility reasons, if GRUB isn't locked down, modules can still
+be loaded even if they have mismatched version. A warning message will
+be emited in that situation.
 
-> Pete Batard wrote:
->>> Rufus usually recommends to write such images in what it calls
->>> "ISO mode" (shorthand for "ISO extraction mode") with the ISO content
->>> extracted to a FAT or NTFS file system and with a GRUB core.img
->>> bootloader
-> 
-> Maybe one should not only put a copy of the EFI boot image's /EFI/BOOT
-> tree into grub-mkrescue ISOs but also an outdoor pack with the GRUB
-> equipment that is needed to make bootable a USB stick with FAT or NTFS.
-> (The filesystem modules are included in Pete Batard's proposal for the
->   /EFI/BOOT tree. But the disk MBR image and core.img are not.)
-> 
-> 
-> Zhang Boyang wrote:
->> test whether that commit (052e6068be62) breaks Rufus
->> (e.g. Rufus with latest git GRUB, to boot Debian ISO).
-> 
-> Debian ISOs still boot on legacy BIOS via ISOLINUX.
-> Archlinux, Ubuntu, Fedora, and others meanwhile use GRUB in their ISOs for
-> both, legacy BIOS and EFI.
-> 
+It should be pointed out that the version string is only consisted of
+PACKAGE_VERSION. Any difference not reflected in PACKAGE_VERSION is not
+noticed by version check (e.g. configure options).
 
-Oh, yes, Debian seems using isolinux instead of grub.... So please use 
-Ubuntu ISOs for testing, which uses grub in BIOS mode. By the way, I 
-also tried Arch Linux, it also uses isolinux (but it has a theme looks 
-like grub).
+Link: https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00228.html
+Link: https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00229.html
+Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
+---
+ grub-core/Makefile.am         |  2 +-
+ grub-core/genmod.sh.in        | 28 +++++++++++++++++-----------
+ grub-core/kern/dl.c           | 33 +++++++++++++++++++++++++++++++++
+ util/grub-module-verifierXX.c | 10 ++++++++++
+ 4 files changed, 61 insertions(+), 12 deletions(-)
 
-I did reversed tests (i.e. old GRUB core + new GRUB modules) just now:
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index 80e7a83ed..d76aa80f4 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -40,7 +40,7 @@ gentrigtables$(BUILD_EXEEXT): gentrigtables.c
+ CLEANFILES += gentrigtables$(BUILD_EXEEXT)
+ 
+ build-grub-module-verifier$(BUILD_EXEEXT): $(top_srcdir)/util/grub-module-verifier.c $(top_srcdir)/util/grub-module-verifier32.c $(top_srcdir)/util/grub-module-verifier64.c $(top_srcdir)/grub-core/kern/emu/misc.c $(top_srcdir)/util/misc.c
+-	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAGS) $(BUILD_LDFLAGS) -DGRUB_BUILD=1 -DGRUB_UTIL=1 -DGRUB_BUILD_PROGRAM_NAME=\"build-grub-module-verifier\" $^
++	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAGS) $(BUILD_LDFLAGS) -DGRUB_BUILD=1 -DGRUB_UTIL=1 -DGRUB_BUILD_PROGRAM_NAME=\"build-grub-module-verifier\" -DPACKAGE_VERSION=\"$(PACKAGE_VERSION)\" $^
+ CLEANFILES += build-grub-module-verifier$(BUILD_EXEEXT)
+ 
+ # trigtables.c
+diff --git a/grub-core/genmod.sh.in b/grub-core/genmod.sh.in
+index e57c4d920..58a4cdcbe 100644
+--- a/grub-core/genmod.sh.in
++++ b/grub-core/genmod.sh.in
+@@ -36,22 +36,25 @@ deps=`grep ^$modname: $moddep | sed s@^.*:@@`
+ rm -f $tmpfile $outfile
+ 
+ if test x@TARGET_APPLE_LINKER@ != x1; then
+-    # stripout .modname and .moddeps sections from input module
+-    @TARGET_OBJCOPY@ -R .modname -R .moddeps $infile $tmpfile
++    # stripout .modname and .moddeps and .modver sections from input module
++    @TARGET_OBJCOPY@ -R .modname -R .moddeps -R .modver $infile $tmpfile
+ 
+-    # Attach .modname and .moddeps sections
++    # Attach .modname and .moddeps and .modver sections
+     t1=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
+     printf "$modname\0" >$t1
+ 
+     t2=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
+     for dep in $deps; do printf "$dep\0" >> $t2; done
+ 
++    t3=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
++    printf "@PACKAGE_VERSION@\0" >$t3
++
+     if test -n "$deps"; then
+-	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .moddeps=$t2 $tmpfile
++	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .moddeps=$t2 --add-section .modver=$t3 $tmpfile
+     else
+-	@TARGET_OBJCOPY@ --add-section .modname=$t1 $tmpfile
++	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .modver=$t3 $tmpfile
+     fi
+-    rm -f $t1 $t2
++    rm -f $t1 $t2 $t3
+ 
+ 	if test x@platform@ != xemu; then
+ 	    @TARGET_STRIP@ --strip-unneeded \
+@@ -71,23 +74,26 @@ else
+     tmpfile2=${outfile}.tmp2
+     t1=${outfile}.t1.c
+     t2=${outfile}.t2.c
++    t3=${outfile}.t3.c
+ 
+     # remove old files if any
+-    rm -f $t1 $t2
++    rm -f $t1 $t2 $t3
+ 
+     cp $infile $tmpfile
+ 
+-    # Attach .modname and .moddeps sections
++    # Attach .modname and .moddeps and .modver sections
+     echo "char modname[]  __attribute__ ((section(\"_modname, _modname\"))) = \"$modname\";" >$t1
+ 
+     for dep in $deps; do echo "char moddep_$dep[] __attribute__ ((section(\"_moddeps, _moddeps\"))) = \"$dep\";" >>$t2; done
+ 
++    echo "char modver[]  __attribute__ ((section(\"_modver, _modver\"))) = \"@PACKAGE_VERSION@\";" >$t3
++
+     if test -n "$deps"; then
+-	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $tmpfile -Wl,-r
++	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $t3 $tmpfile -Wl,-r
+     else
+-	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $tmpfile -Wl,-r
++	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t3 $tmpfile -Wl,-r
+     fi
+-    rm -f $t1 $t2 $tmpfile
++    rm -f $t1 $t2 $t3 $tmpfile
+     mv $tmpfile2 $tmpfile
+ 
+ 	cp $tmpfile $tmpfile.bin
+diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+index e447fd0fa..0292b162c 100644
+--- a/grub-core/kern/dl.c
++++ b/grub-core/kern/dl.c
+@@ -32,6 +32,7 @@
+ #include <grub/env.h>
+ #include <grub/cache.h>
+ #include <grub/i18n.h>
++#include <grub/lockdown.h>
+ 
+ /* Platforms where modules are in a readonly area of memory.  */
+ #if defined(GRUB_MACHINE_QEMU)
+@@ -475,6 +476,37 @@ grub_dl_check_license (grub_dl_t mod, Elf_Ehdr *e)
+ 		     (char *) e + s->sh_offset);
+ }
+ 
++static grub_err_t
++grub_dl_check_version (grub_dl_t mod, Elf_Ehdr *e)
++{
++  Elf_Shdr *s = grub_dl_find_section (e, ".modver");
++  const char *modver;
++  
++  modver = _("(unknown)");
++  if (s == NULL)
++    goto fail;
++
++  modver = (char *) e + s->sh_offset;
++  if (grub_strcmp (modver, PACKAGE_VERSION) != 0)
++    goto fail;
++
++  return GRUB_ERR_NONE;
++
++fail:
++  if (grub_is_lockdown () == GRUB_LOCKDOWN_ENABLED)
++    {
++      return grub_error (GRUB_ERR_BAD_MODULE,
++			 N_("refuse to load module %.63s of incorrect version: %.63s != %s"),
++			 mod->name, modver, PACKAGE_VERSION);
++    }
++  else
++    {
++      grub_printf_ (N_("warning: module %.63s has incorrect version: %.63s != %s\n"),
++		    mod->name, modver, PACKAGE_VERSION);
++      return GRUB_ERR_NONE;
++    }
++}
++
+ static grub_err_t
+ grub_dl_resolve_name (grub_dl_t mod, Elf_Ehdr *e)
+ {
+@@ -650,6 +682,7 @@ grub_dl_load_core_noinit (void *addr, grub_size_t size)
+      Be sure to understand your license obligations.
+   */
+   if (grub_dl_resolve_name (mod, e)
++      || grub_dl_check_version (mod, e)
+       || grub_dl_check_license (mod, e)
+       || grub_dl_resolve_dependencies (mod, e)
+       || grub_dl_load_segments (mod, e)
+diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
+index d5907f268..fde111016 100644
+--- a/util/grub-module-verifierXX.c
++++ b/util/grub-module-verifierXX.c
+@@ -491,8 +491,18 @@ SUFFIX(grub_module_verify) (const char * const filename,
+   check_license (filename, arch, e);
+ 
+   Elf_Shdr *s;
++  const char *modver;
+   const char *modname;
+ 
++  s = find_section (arch, e, ".modver");
++  if (!s)
++    grub_util_error ("%s: no module version found", filename);
++
++  modver = (const char *) e + grub_target_to_host (s->sh_offset);
++
++  if (strcmp (modver, PACKAGE_VERSION) != 0)
++    grub_util_error ("%s: bad module version", filename);
++
+   s = find_section (arch, e, ".modname");
+   if (!s)
+     grub_util_error ("%s: no module name found", filename);
+-- 
+2.30.2
 
-1) I used Rufus 3.21 and ubuntu-22.04.1-desktop-amd64.iso (which uses 
-GRUB 2.06) to create a USB stick. To simulate mismatched modules, I 
-overwrited "\boot\grub\i386-pc\relocator.mod" (on USB stick) with my 
-latest git build. Then that USB stick failed to boot in BIOS mode, 
-showing "452: out of range pointer: 0x100010" error.
-
-2) I tested supergrub2-2.06s1-beta2-multiarch-CD.iso with latest Arch 
-Linux (BIOS mode, grub 2:2.06.r403.g7259d55ff-1). It doesn't have 
-problems booting Arch Linux because it has $prefix properly set to its 
-own GRUB path in CDROM, so it is using its own modules. If I manually 
-run "set prefix=(hd0,msdos1)/boot/grub", it will failed to boot, showing 
-"error: symbol `grub_debug_malloc' not found."
-
-By the way, I googled "452: out of range pointer" and there seems a lot 
-of them. Probably the root cause of many of them is mismatched modules, 
-so I think giving a clear message to user should be helpful (if similar 
-things happens in future).
-
-Best Regards,
-Zhang Boyang
-
-> I think that in any case an ISO made by grub-mkrescue should be tested.
-> Maybe a distro developer is here who uses it for making a full fledged
-> installation ISO or a live ISO.
-> 
-> 
-> Have a nice day :)
-> 
-> Thomas
-> 
 
