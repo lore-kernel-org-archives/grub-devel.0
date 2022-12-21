@@ -1,78 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p823o-0003h1-7c
-	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 11:35:17 -0500
+	id 1p82sm-00036V-Lr
+	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 12:27:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p823n-0003fe-1X
- for grub-devel@gnu.org; Wed, 21 Dec 2022 11:35:15 -0500
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p82si-00035w-Lf
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 12:27:54 -0500
+Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p823l-0003z8-0n
- for grub-devel@gnu.org; Wed, 21 Dec 2022 11:35:14 -0500
-Received: by mail-pj1-x102d.google.com with SMTP id v23so11026615pju.3
- for <grub-devel@gnu.org>; Wed, 21 Dec 2022 08:35:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=16bc1WkmedKDh5/L2yVURK97iUfxZ8P6pMBVnV8hAss=;
- b=YcLPlJ578tKSfUIVv6XaBhGfJ2XRGivbmHWYIDHZFotIt+JQuNCFLjxqImBWem9YoW
- zP3dWiFJK0XRuHxBpr/T5zvIiT3JmBD44cnFdQx42f9EDoAQDd+NGivQGuVRGj8B1g9X
- sNiTGBWqsjIbFLwlzccjIl1x8FdlkJmBGPkr11Mrf+hX/tMKhC1CzuK66358tI98N6ir
- FcY8NpOu7JNGvRTLYMn+lHjAp3wLBBdpzN4hH+O/TTYPxGYcoykrXdbV6zIkxxHfefIy
- SIdiZDt8TkWZrpzP210BqMYeMkWYFgouFrXBrvIg85CezI8lY6iH5QrByG0al2T43b3G
- 6P5w==
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p82sg-0005Jt-AI
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 12:27:52 -0500
+Received: by mail-pg1-x52b.google.com with SMTP id v3so10842747pgh.4
+ for <grub-devel@gnu.org>; Wed, 21 Dec 2022 09:27:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=CUE70mhZWHyqLLg1BOVKuMWlIiJI61+WtRFoaRSolTk=;
+ b=jTegaon/adlybcJQ72bURJPakSo5cBEpR6lhajjqUNF0Ebki0QtzCTxFjZWsbL6OHt
+ IQzqFWq7Hb8AFvICW1qosYzRFhNr7JPbBJ+E4pj8CG4OkhkzFVBZS8v8HetS1koKcEsZ
+ RVNMw8+K72Q7gav9yOuB7PmvkeifCeQM/g2/KVYwDDaztk0txsEPMkHxnOswxLz6bB03
+ 5UjmF2Za2E4CEbeJTzXr2trvNweGIdrSvME+QhyD4AkQShrotElP1oinHlX9QrvlWbTg
+ +g6ZyPyPQ1pTWRyEzi5coeBbBJ6X5L2LwP/Ih0lcGMJqK9d7sSmjDEN/gsSY6sgmcrDj
+ cO1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=16bc1WkmedKDh5/L2yVURK97iUfxZ8P6pMBVnV8hAss=;
- b=qJwt+PtF1Z5oB3EYoJyFiubb2S5xkeSL6wpXozlM4kjmvNwibjO2zC0kpQ1rwH9CAN
- ePv9Cx7au9HfQ7pfEj+Qc6o9SG53L9K0rhtUC627ix5f/SEAJ431sdhCD/lvmTRiEhSz
- ogO80J/Sc/IPYkWg55+LdrZXYLrozQdsVMN11Vgvw7rrG2+HIPaMM+sRzVZCuAPT8+5A
- nxnGBicPnkeCYZEO5UnFtD0MSWFzycqKke4GUid/ZuC0qPRhBLDGHgEtF62nzfOlJOAR
- LHwEj8ccA56lIPg8u6OhUz+1HWpKeTCMwr3SfE0EItk/+OojrUeSnjC/2BJ8szi1uKHd
- +alw==
-X-Gm-Message-State: AFqh2kqqMjuvCYZJSi0CmYwo59mtRgbTrvM4VuwrS2vQX1c5FdmZoSPw
- p5ePVW8QXPj4tApcphZOx09z3bvmT+fvNQ==
-X-Google-Smtp-Source: AMrXdXuO0+A1EBkFM/AkJT05PVc/GKvvMPNCze8R2TCWNU3tktjQe3+HZl+jc8OpSim3yYppErSAmg==
-X-Received: by 2002:a05:6a20:65a9:b0:a5:df86:f0e1 with SMTP id
- p41-20020a056a2065a900b000a5df86f0e1mr19939570pzh.16.1671640510945; 
- Wed, 21 Dec 2022 08:35:10 -0800 (PST)
-Received: from [0.0.0.0]
- (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=CUE70mhZWHyqLLg1BOVKuMWlIiJI61+WtRFoaRSolTk=;
+ b=gJOILbYC25zO9gHDcIHKOHmA16muGTTnnfgFiRfACy8VsyvaZaVjpIj4SWVAdQO1IY
+ 9IhCuVpb6ha4seRCn2rgDIsU/64xKZXKkWbkNFb3beUGszhL91urz6aJ0loIPUQPY2nA
+ 4NSwjJ8/bE1tnSLG+CoZf4DhRWv9fWmRf0NLP43WmD0gl4YIu4zyipRuX6PoxoJpM2nt
+ smCVR7d4XRtH3WctSZrlVOJurtBXFYGEMwRDD6ui/U9vj4xWFJmeY80T8GSbnX+3NSEF
+ BaKc9+MfSdcEQRK6uW6MUnwZ/fg7AT5jQqLEe4Fj6OgHexduyDil72T94H3zaA4Nqgpe
+ WEbw==
+X-Gm-Message-State: AFqh2kqU94Vb4bQgmwY+QaPLmCPesZwdhOzZjKKEvMqDDmff4GuDdIeb
+ EAVA/R0o47/81y8YLCbDjdcsLA==
+X-Google-Smtp-Source: AMrXdXuaLi/GPNZ0FcZLOMAKX9DkYY2MNv/B1XAuaWJ0zyf5SBusn5LrW70CE0uBI5thFJ/z5cqKCw==
+X-Received: by 2002:a62:15d0:0:b0:56d:370f:1dc3 with SMTP id
+ 199-20020a6215d0000000b0056d370f1dc3mr17941102pfv.9.1671643668552; 
+ Wed, 21 Dec 2022 09:27:48 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([204.13.164.84])
  by smtp.gmail.com with ESMTPSA id
- j5-20020a170903024500b001869f2120a4sm11690101plh.94.2022.12.21.08.35.09
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 21 Dec 2022 08:35:10 -0800 (PST)
-Message-ID: <45f9f9e4-52a8-bea6-f461-e7f0147daae6@gmail.com>
-Date: Thu, 22 Dec 2022 00:35:06 +0800
+ q9-20020aa78429000000b0057716769289sm10848451pfn.196.2022.12.21.09.27.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 21 Dec 2022 09:27:48 -0800 (PST)
+Date: Wed, 21 Dec 2022 11:27:39 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Zhang Boyang <zhangboyang.id@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
+ <dkiper@net-space.pl>, Pete Batard <pete@akeo.ie>, Robbie Harwood
+ <rharwood@redhat.com>
+Subject: Re: [RFC PATCH] kern/dl: Add module version check
+Message-ID: <20221221112739.0d2f7a6e@crass-HP-ZBook-15-G2>
+In-Reply-To: <8db3949b-5840-3b1d-fc21-af149705cad9@gmail.com>
+References: <20221219153329.154238-1-zhangboyang.id@gmail.com>
+ <20221220130422.759c3ba1@crass-HP-ZBook-15-G2>
+ <8db3949b-5840-3b1d-fc21-af149705cad9@gmail.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.6.0
-Subject: Re: [PATCH v2 1/2] mm: Adjust new region size to take management
- overhead into account
-Content-Language: en-US
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-References: <78b71224-5956-e806-2638-4f66dca99d08@gmail.com>
- <20221215111921.132967-2-zhangboyang.id@gmail.com>
- <20221220171618.soqyybc66vpjbekg@tomti.i.net-space.pl>
-From: Zhang Boyang <zhangboyang.id@gmail.com>
-In-Reply-To: <20221220171618.soqyybc66vpjbekg@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102d;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x102d.google.com
-X-Spam_score_int: -31
-X-Spam_score: -3.2
-X-Spam_bar: ---
-X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-1.148, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52b;
+ envelope-from=development@efficientek.com; helo=mail-pg1-x52b.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,250 +85,143 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Dec 2022 16:35:15 -0000
+X-List-Received-Date: Wed, 21 Dec 2022 17:27:54 -0000
 
-Hi,
+On Wed, 21 Dec 2022 16:07:27 +0800
+Zhang Boyang <zhangboyang.id@gmail.com> wrote:
 
-On 2022/12/21 01:16, Daniel Kiper wrote:
-> Please do not send your new sets of patches as a reply to previous
-> discussions. If you do that then it is more difficult to find them
-> in threaded views.
+> Hi,
 > 
-
-OK. I will not do that in future.
-
-> On Thu, Dec 15, 2022 at 07:19:23PM +0800, Zhang Boyang wrote:
->> When grub_memalign() encounters out-of-memory, it will try
->> grub_mm_add_region_fn() to request more memory from system firmware.
->> However, the size passed to it doesn't take region management overhead
->> into account. Adding a memory area of "size" bytes will result in a heap
->> region of less than "size" bytes truely avaliable. Thus, the new region
->> may not be adequate for current allocation request, confusing
->> out-of-memory handling code.
->>
->> This patch introduces GRUB_MM_MGMT_OVERHEAD to address the region
->> management overhead (e.g. metadata, padding). The value of this new
->> constant should make grub_malloc(size) always success after a successful
->> call to grub_mm_init_region(addr, size + GRUB_MM_MGMT_OVERHEAD).
->>
->> The new region size is now set to "size + GRUB_MM_MGMT_OVERHEAD", thus
->> if grub_mm_add_region_fn() succeeded, current allocation request can
->> always success.
->>
->> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
->> ---
->>   grub-core/kern/mm.c | 37 ++++++++++++++++++++++++++++++++++---
->>   1 file changed, 34 insertions(+), 3 deletions(-)
->>
->> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
->> index ae2279133..20bb54dde 100644
->> --- a/grub-core/kern/mm.c
->> +++ b/grub-core/kern/mm.c
->> @@ -232,6 +232,7 @@ grub_mm_init_region (void *addr, grub_size_t size)
->>   		addr, size);
->>     /* Allocate a region from the head.  */
->>     r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
->> +#define GRUB_MM_MGMT_OVERHEAD_HEAD_PADDING	(GRUB_MM_ALIGN - 1)
->>
->>     /* If this region is too small, ignore it.  */
->>     if (size < GRUB_MM_ALIGN + (char *) r - (char *) addr + sizeof (*r))
->> @@ -239,15 +240,18 @@ grub_mm_init_region (void *addr, grub_size_t size)
->>
->>     size -= (char *) r - (char *) addr + sizeof (*r);
->>
->> +#define GRUB_MM_MGMT_OVERHEAD_MM_HEADER		sizeof (struct grub_mm_header)
->>     h = (grub_mm_header_t) (r + 1);
->>     h->next = h;
->>     h->magic = GRUB_MM_FREE_MAGIC;
->>     h->size = (size >> GRUB_MM_ALIGN_LOG2);
->>
->> +#define GRUB_MM_MGMT_OVERHEAD_REGION_HEADER	sizeof (struct grub_mm_region)
->>     r->first = h;
->>     r->pre_size = (grub_addr_t) r - (grub_addr_t) addr;
->>     r->size = (h->size << GRUB_MM_ALIGN_LOG2);
->>     r->post_size = size - r->size;
->> +#define GRUB_MM_MGMT_OVERHEAD_TAIL_PADDING	(GRUB_MM_ALIGN - 1)
+> On 2022/12/21 03:04, Glenn Washburn wrote:
+> > On Mon, 19 Dec 2022 23:33:29 +0800
+> > Zhang Boyang <zhangboyang.id@gmail.com> wrote:
+> > 
+> >> This patch add version information to GRUB modules. Specifically,
+> >> PACKAGE_VERSION is embedded as null-terminated string in .modver
+> >> section. This string is checked at module loading time. That module
+> >> will be rejected if mismatch is found. This will prevent loading
+> >> modules from different versions of GRUB.
+> >>
+> >> It should be pointed out that the version string is only consisted
+> >> of PACKAGE_VERSION. Any difference not reflected in
+> >> PACKAGE_VERSION is not noticed by version check (e.g. configure
+> >> options).
+> > 
+> > Is this solving a real world problem? I've been loading modules from
+> > other GRUB versions for years and have yet to notice an issue.
+> > Though, I do see where issues could occur.
+> > 
 > 
-> Please do not sprinkle constants definitions over the code. This does
-> not help in reading. Additionally, I think these extra constants
-> make code less readable.
+> The main purpose is to implement truly loadable modules in secure
+> boot environment (please see my reply to Robbie for details, 
+> https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00228.html
+> ). But I did encountered strange crashes with mismatched modules,
+> when using stock debian grub modules with latest git grub, on both
+> UEFI and BIOS. If you are interested, here are reproducible steps:
 > 
-
-My motivation is to force who want to modify this code notice there is a 
-constant tightly connected to region layout. So he will not forget 
-update the constant if he changes region layout.
-
-I agree this will reduce readability. I will replace this with a comment 
-in next version.
-
->>     /* Find where to insert this region. Put a smaller one before bigger ones,
->>        to prevent fragmentation.  */
->> @@ -259,6 +263,17 @@ grub_mm_init_region (void *addr, grub_size_t size)
->>     r->next = q;
->>   }
->>
->> +/*
->> + * GRUB_MM_MGMT_OVERHEAD is an upper bound of management overhead of
->> + * each region, with any possible padding taken into account.
->> + * The value should make grub_malloc(size) always success after a successful
->> + * call to grub_mm_init_region(addr, size + GRUB_MM_MGMT_OVERHEAD).
->> + */
->> +#define GRUB_MM_MGMT_OVERHEAD (GRUB_MM_MGMT_OVERHEAD_HEAD_PADDING + \
->> +			       GRUB_MM_MGMT_OVERHEAD_REGION_HEADER + \
->> +			       GRUB_MM_MGMT_OVERHEAD_MM_HEADER + \
->> +			       GRUB_MM_MGMT_OVERHEAD_TAIL_PADDING)
+> 1) Please install a fresh Debian (without GUI) into a virtual machine 
+> from debian-11.6.0-amd64-netinst.iso (Secure boot need to be disabled
+> if using UEFI)
 > 
-> I do not think this math is correct. Please use mine from previous
-> reply. When it is wrong please say where exactly it is wrong. OK, I can
-> agree using "sizeof (struct grub_mm_region)" is more readable than
-> "sizeof (*grub_mm_region_t)". Anything else?
+> 2) Build latest GRUB from git using these commands
+> sudo apt update
+> sudo apt install build-essential git
+> sudo apt build-dep grub2
+> git clone https://git.savannah.gnu.org/git/grub.git
+> cd grub
+> ./bootstrap
+> ./configure --prefix=/usr/local --with-platform=efi  # or 
+> --with-platform=pc if using BIOS
+> make -j2
+> sudo make install
 > 
-
-I have to use "sizeof (struct grub_mm_region)", because "sizeof 
-(*grub_mm_region_t)" won't compile.
-
-After rethinking, I think the formula need to be refactored. The purpose 
-of this constant, same as what's its comment says, is to make 
-grub_malloc(size) always success after a successful call to 
-grub_mm_init_region(addr, size + GRUB_MM_MGMT_OVERHEAD).
-
-If new region can be merged into an existing region, all of its area can 
-be used for forming a free block (grub_mm_header and user usable bytes). 
-This is the most simple case. Even in this case, GRUB_MM_MGMT_OVERHEAD 
-should be "sizeof(struct grub_mm_header) + (GRUB_MM_ALIGN-1)". This is 
-because "size" may not be integral multiple of GRUB_MM_ALIGN. As 
-GRUB_MM_MGMT_OVERHEAD is a constant designed to be added to "size", we 
-can't use macros like ALIGN_UP. Therefore, we must make 
-GRUB_MM_MGMT_OVERHEAD sufficient large, so "x + GRUB_MM_MGMT_OVERHEAD >= 
-sizeof(struct grub_mm_header) + ALIGN_UP(x, GRUB_MM_ALIGN)" is always 
-true for any "x". The smallest GRUB_MM_MGMT_OVERHEAD would be 
-"sizeof(struct grub_mm_header) + (GRUB_MM_ALIGN-1)".
-
-The complex case is, new region is independent and can't be merged into 
-other regions. In this case, a grub_mm_header struct must be formed 
-along with a free block. It looks like:
-+---------+--------------------+--------------------+------------------+
-| padding |   grub_mm_region   |   grub_mm_header   |   usable bytes   |
-+---------+--------------------+--------------------+------------------+
-If we ignore alignment/padding, using the method above, 
-GRUB_MM_MGMT_OVERHEAD would be "sizeof (struct grub_mm_region) + 
-sizeof(struct grub_mm_header) + (GRUB_MM_ALIGN-1)". Unfortunately, the 
-grub_mm_region must be aligned, and the algorithm used by 
-grub_mm_init_region(some_addr) is 
-new_addr=ALIGN_UP(some_addr,GRUB_MM_ALIGN). So we must make 
-GRUB_MM_MGMT_OVERHEAD sufficient large, so "x + GRUB_MM_MGMT_OVERHEAD >= 
-(ALIGN_UP(y,GRUB_MM_ALIGN)-y) + sizeof (struct grub_mm_region) + 
-sizeof(struct grub_mm_header) + (GRUB_MM_ALIGN-1)" is always true for 
-any "x" and any "y". Thus, GRUB_MM_MGMT_OVERHEAD should be 
-"(GRUB_MM_ALIGN-1) + sizeof (struct grub_mm_region) + sizeof(struct 
-grub_mm_header) + (GRUB_MM_ALIGN-1)" (by the way, I miscalculated this 
-component in V2, GRUB_MM_MGMT_OVERHEAD_TAIL_PADDING is not necessary)
-
-Finally, we should take max of two GRUB_MM_MGMT_OVERHEAD from 2 cases. 
-So the final value of GRUB_MM_MGMT_OVERHEAD shoule be:
-
-(GRUB_MM_ALIGN-1) + sizeof (struct grub_mm_region) + sizeof(struct 
-grub_mm_header) + (GRUB_MM_ALIGN-1)
-
-
-On 2022/12/13 21:48, Daniel Kiper wrote:
- >
- > I would define this variable in the following way even if the result
- > is the same:
- >
- > #define GRUB_MM_MGMT_OVERHEAD ALIGN_UP (ALIGN_UP (sizeof 
-(*grub_mm_region_t), GRUB_MM_ALIGN) +
- >                                          10 * ALIGN_UP (sizeof (*c), 
-GRUB_MM_ALIGN), 0x1000)
- >
- > This way it will be more readable what is happening here, i.e. size of
- > header of memory region plus size of 10, this is quite arbitrary figure,
-
-I didn't understand this formula and it is probably not what 
-GRUB_MM_MGMT_OVERHEAD designed to be. By the way, grub_mm_header and 
-grub_mm_region already aligned to GRUB_MM_ALIGN, so there is no need to 
-ALIGN_UP them.
-
- > memory block headers aligned to page size (it would be nice to have
- > a constant here but it would require more work to make it happen for
- > all archs; so, let's use a number for this for time being). It would
- > be nice to have relevant comment before GRUB_MM_MGMT_OVERHEAD
- > definition too.
-
-I don't think it is necessary to align some value to page size. If I 
-understand correctly, grub_mm_init_region() make no assumptions on 
-alignment of its arguments.
-
-
-> And I would define GRUB_MM_MGMT_OVERHEAD constant at the beginning of
-> the grub-core/kern/mm.c file before grub_mm_base definition.
+> 3) Backup stock debian GRUB modules
+> sudo mv /boot/grub/x86_64-efi /boot/grub/x86_64-efi.debian  # replace 
+> x86_64-efi with i386-pc if using BIOS, the same below
 > 
->>   /* Allocate the number of units N with the alignment ALIGN from the ring
->>    * buffer given in *FIRST.  ALIGN must be a power of two. Both N and
->>    * ALIGN are in units of GRUB_MM_ALIGN.  Return a non-NULL if successful,
->> @@ -410,6 +425,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
->>   {
->>     grub_mm_region_t r;
->>     grub_size_t n = ((size + GRUB_MM_ALIGN - 1) >> GRUB_MM_ALIGN_LOG2) + 1;
->> +  grub_size_t bound, grow;
+> 4) Install our build
+> sudo /usr/local/sbin/grub-install  # add /dev/sda or similar if using
+> BIOS
 > 
-> I think you do not need bound at all. Just use grow...
+> 5) Replace modules with stock modules
+> sudo mv /boot/grub/x86_64-efi /boot/grub/x86_64-efi.mybuild
+> sudo mv /boot/grub/x86_64-efi.debian /boot/grub/x86_64-efi
 > 
-
-OK, will fix in next version.
-
-
-Best Regards,
-Zhang Boyang
-
-
->>     int count = 0;
->>
->>     if (!grub_mm_base)
->> @@ -418,10 +434,25 @@ grub_memalign (grub_size_t align, grub_size_t size)
->>     if (size > ~(grub_size_t) align)
->>       goto fail;
->>
->> +  /*
->> +   * If we have a free chunk whose real size is bigger than or equal to
->> +   * "size + align", the alignment requirement can always be satisfied.
->> +   * However, this is an overestimate. The allocation may still success even if
->> +   * all free chunks are smaller than "size + align".
->> +   */
->> +  bound = size + align;
->> +
->>     /* We currently assume at least a 32-bit grub_size_t,
->>        so limiting allocations to <adress space size> - 1MiB
->>        in name of sanity is beneficial. */
->> -  if ((size + align) > ~(grub_size_t) 0x100000)
->> +  if (bound > ~(grub_size_t) 0x100000)
->> +    goto fail;
->> +
->> +  /*
->> +   * Pre-calculate the size of heap growth (if applicable),
->> +   * with region management overhead taken into account.
->> +   */
->> +  if (grub_add (bound, GRUB_MM_MGMT_OVERHEAD, &grow))
->>       goto fail;
->>
->>     align = (align >> GRUB_MM_ALIGN_LOG2);
->> @@ -447,7 +478,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
->>         count++;
->>
->>         if (grub_mm_add_region_fn != NULL &&
->> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
->> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
->>   	goto again;
->>
->>         /* fallthrough  */
->> @@ -462,7 +493,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
->>              * Try again even if this fails, in case it was able to partially
->>              * satisfy the request
->>              */
->> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
->> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_NONE);
->>             goto again;
->>           }
+> 6) Reboot. GRUB should crash with messages like this:
+> Loading Linux 5.10.0-20-amd64 ...
+> 452: out of range pointer: 0x3ff8da10
 > 
-> Daniel
+> Aborted. Press any key to exit.
+> 
+> 
+> I ran `git bisect` and it reports this problem is introduced by 
+> 052e6068be62 ("mm: When adding a region, merge with region after as
+> well as before"). This commit changed the layout of `struct
+> grub_mm_region`, which is both used in main program and
+> "relocator.mod", so the module will read the wrong field and crashes
+> GRUB.
+
+Yeah, I'm not surprised due to these recent changes. For the last
+decade GRUB hasn't had such major changes to the core. So maybe this is
+a good time to add a patch like this.
+
+> > There are two use cases that I understand this patch to potentially
+> > break, which I think should continue to be supported. The first use
+> > case is using isos which support the semi-standard loopback.cfg[1].
+> > The vast majority, if not all, of the uses of the loopback.cfg for
+> > loopback mounted isos (eg. autoiso.cfg and isodetect.cfg) will
+> > create menu entries where $root is set to the loopbacked iso file
+> > and then the loopback.cfg is run. This patch could cause these
+> > created menu entries to be broken if the modules needed for the
+> > commands in the loopback.cfg have not been loaded ahead of time.
+> > This is because the $root is now pointing to the iso device and,
+> > assuming $prefix has no device component (usually the case), then
+> > modules will be attempted to be loaded from the iso, not from the
+> > running grub install.
+> > 
+> > The other use case, which I use to boot my system, is having one
+> > GRUB install load the grub.cfg of another GRUB install. Similar to
+> > the first use case, the issue is that $root changed from the device
+> > of the running GRUB to the device where the grub.cfg to be loaded
+> > is located. So module loading, again, will attempted for modules
+> > that are not for the running GRUB.
+> > 
+> 
+> There seems no API/ABI compatibility guarantees in GRUB. So I don't 
+> think it is a good idea to mix different versions of main program and 
+> modules, and it should be consider unsupported (although it works in 
+> most situations). It is possible to avoid this by preloading modules 
+> before changing $root and/or $prefix (insmod will be no-op if given 
+> module name is already exists).
+
+Yep, I agree about the support. I do think behavior that has been
+working, even unofficially, for many years, should be have weight to it
+when considering changes that will break that behavior.
+
+> > I'm not opposed in principle to adding a module version check, if
+> > these issues can be resolved/mitigated. At a minimum it should be
+> > easy to disable at build time (ie. a configure option to disable),
+> > and perhaps even having it disabled by default for a release cycle.
+> > Another, more flexible solution is to allow it to be enabled at
+> > runtime through a special variable check (eg. grub_module_check=1).
+> > 
+> 
+> Since this check is mainly designed for secure boot environments, I 
+> think the best way to revise this patch is to only enforce this check
+> if grub is in lockdown mode (e.g. secure boot enabled). If not in
+> lockdown mode, emit a warning but still load such mismatched module.
+> Would you mind this solution (a ugly warning will be displayed if
+> mismatched module is loaded) ?
+
+This is mostly okay by me. I'll respond more on the v2 patch.
+
+Glenn
+
+> 
+> Best Regards,
+> Zhang Boyang
+> 
+> > Glenn
+> > 
+> > [1] https://www.supergrubdisk.org/wiki/Loopback.cfg
 
