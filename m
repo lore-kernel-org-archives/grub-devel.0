@@ -1,72 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p7xxj-0001gb-KV
-	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 07:12:43 -0500
+	id 1p7ygn-0001xq-CV
+	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 07:59:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p7xxi-0001fv-Bo
- for grub-devel@gnu.org; Wed, 21 Dec 2022 07:12:42 -0500
-Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p7xxg-0003SS-CD
- for grub-devel@gnu.org; Wed, 21 Dec 2022 07:12:42 -0500
-Received: by mail-pj1-x1034.google.com with SMTP id
- n65-20020a17090a2cc700b0021bc5ef7a14so1943385pjd.0
- for <grub-devel@gnu.org>; Wed, 21 Dec 2022 04:12:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=zHB+dkUrSJDtYhsFZEnRHHEvYaMzlSzVOQJhB+h9ewU=;
- b=PWwBWh1RaZvQCeS4vy9dbZiROaJPJ+KxGhmS3scITrSRNsMIByBBLToaBR1X9i6YHg
- XqYI4skmnNq8l0axeVKjxZB14hzjeI3PULLes0Bjo/XIeBZBTp0bJPPRqhqdgR9NFD/t
- f0da49gcm2SK6fbmfsD9vkK2a+Jr6mPyULvSDYA63XNK6rs9V0fMQS2hmVzTaYDFDm/0
- weh6V1Z/kMsY0yNXOXZYByQJmlxCBV5xrdD1xxMuOpIEBPr+B78GUmzy0Z6Z1rQsJZUK
- dKs+Jq5DHEaC8rhVi0GkF/BIIKaUobGZgUqoiMRkHF3MyuLgzby7qaYJ9OgFdg3Y6yhB
- DB6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=zHB+dkUrSJDtYhsFZEnRHHEvYaMzlSzVOQJhB+h9ewU=;
- b=xbMFRaZ0z4u7Vtmr644aU8GsqGK6vUwa1Au692TJ9/V9BCdMgUuAk2X3RvZw1biwVp
- 4yhWRfkByTDfno0hHnofAXT5qecz2GPqv/REEddGAzMSZMNywyuybwJd3VGfd2m849PT
- PvInCt/SfRQH4e6XP2RAyBwJtQCalMSLG6NohD2eR2kEtB1uLwSSjlAcZn9MtiPHTrjS
- EYYhRdf7tAdMVBRp79qQtbuurbAE0GlsSZDgD4Jc8OBVbUcVlXYKMSoettRz5lpemLZg
- d1nCH4LJhQLARXzgLN1rR8ttkMltoGbEP+Cz9kyn2Dzmy5P69ozNv+cYxUFqDGoKXbPT
- iAKQ==
-X-Gm-Message-State: AFqh2kpg7UD4jjt8K1OKkAvJoqhPm8nMg9xloYefgZEQMp3nEJT3dXeF
- rGP/q42i4E3HsG4+hyzPeT+9dl+HQdDKSA==
-X-Google-Smtp-Source: AMrXdXu42EB+JWyzkiGzb0oBxM7AmO9xkRXoOPG2QeuX1MpVW8ybKtODpg1LySus1ozGdXU0IVJxrw==
-X-Received: by 2002:a17:902:f816:b0:189:f740:14e with SMTP id
- ix22-20020a170902f81600b00189f740014emr17558052plb.26.1671624759016; 
- Wed, 21 Dec 2022 04:12:39 -0800 (PST)
-Received: from localhost.localdomain
- (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
- by smtp.gmail.com with ESMTPSA id
- o2-20020a1709026b0200b0018853416bbcsm11261108plk.7.2022.12.21.04.12.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 21 Dec 2022 04:12:38 -0800 (PST)
-From: Zhang Boyang <zhangboyang.id@gmail.com>
-To: grub-devel@gnu.org
-Cc: development@efficientek.com, dkiper@net-space.pl, rharwood@redhat.com,
- pete@akeo.ie, scdbackup@gmx.net, didier@slint.fr,
- Zhang Boyang <zhangboyang.id@gmail.com>
-Subject: [RFC PATCH v2 1/1] kern/dl: Add module version check
-Date: Wed, 21 Dec 2022 20:11:57 +0800
-Message-Id: <20221221121157.121707-1-zhangboyang.id@gmail.com>
-X-Mailer: git-send-email 2.30.2
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1p7ygl-0001xf-5R
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 07:59:15 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1p7ygh-0002np-S5
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 07:59:13 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42870 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2167303AbiLUM7G (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 21 Dec 2022 13:59:06 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 21 Dec 2022 13:59:02 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: peterz@infradead.org
+Cc: grub-devel@gnu.org, development@efficientek.com
+Subject: Re: [PATCH v2 2/3] term/serial: Add support for PCI serial devices
+Message-ID: <20221221125902.jw5kjwmxupeozt3b@tomti.i.net-space.pl>
+References: <20220826110142.966628595@alderlake.programming.kicks-ass.net>
+ <20220826111358.334758397@alderlake.programming.kicks-ass.net>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x1034.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20220826111358.334758397@alderlake.programming.kicks-ass.net>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -80,197 +49,167 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Dec 2022 12:12:42 -0000
+X-List-Received-Date: Wed, 21 Dec 2022 12:59:15 -0000
 
-This patch add version information to GRUB modules. Specifically,
-PACKAGE_VERSION is embedded as null-terminated string in .modver
-section. This string is checked at module loading time.
+Sorry for late reply...
 
-If GRUB is locked down, modules with mismatched version will be
-rejected. This is necessary for implementing external signed modules
-securely (in future).
+May I ask you to send the patches using "git send-email"?
 
-For compatibility reasons, if GRUB isn't locked down, modules can still
-be loaded even if they have mismatched version. A warning message will
-be emited in that situation.
+On Fri, Aug 26, 2022 at 01:01:44PM +0200, peterz@infradead.org wrote:
+> Loosely based on early_pci_serial_init() from Linux, allow GRUB to make
+> use of PCI serial devices.
+>
+> Specifically, my Alderlake NUC exposes the Intel AMT SoL UART as a PCI
+> enumerated device but doesn't include it in the EFI tables.
+>
+> Tested and confirmed working on a "Lenovo P360 Tiny" with Intel AMT
+> enabled. This specific machine has (from lspci -vv):
+>
+> 00:16.3 Serial controller: Intel Corporation Device 7aeb (rev 11) (prog-if 02 [16550])
+>         DeviceName: Onboard - Other
+>         Subsystem: Lenovo Device 330e
+>         Control: I/O+ Mem+ BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+>         Status: Cap+ 66MHz+ UDF- FastB2B+ ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+>         Interrupt: pin D routed to IRQ 19
+>         Region 0: I/O ports at 40a0 [size=8]
+>         Region 1: Memory at b4224000 (32-bit, non-prefetchable) [size=4K]
+>         Capabilities: [40] MSI: Enable- Count=1/1 Maskable- 64bit+
+>                 Address: 0000000000000000  Data: 0000
+>         Capabilities: [50] Power Management version 3
+>                 Flags: PMEClk- DSI+ D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)
+>                 Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+>         Kernel driver in use: serial
+>
+> >From which the following config (/etc/default/grub) gets a working
+> serial setup:
+>
+> GRUB_CMDLINE_LINUX="console=tty0 earlyprintk=pciserial,00:16.3,115200 console=ttyS0,115200"
+> GRUB_SERIAL_COMMAND="serial --port=0x40a0 --speed=115200"
 
-It should be pointed out that the version string is only consisted of
-PACKAGE_VERSION. Any difference not reflected in PACKAGE_VERSION is not
-noticed by version check (e.g. configure options).
+Please add a blurb how to use this driver to the docs/grub.texi file.
 
-Link: https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00228.html
-Link: https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00229.html
-Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
----
- grub-core/Makefile.am         |  2 +-
- grub-core/genmod.sh.in        | 28 +++++++++++++++++-----------
- grub-core/kern/dl.c           | 33 +++++++++++++++++++++++++++++++++
- util/grub-module-verifierXX.c | 10 ++++++++++
- 4 files changed, 61 insertions(+), 12 deletions(-)
+> GRUB_TERMINAL="serial console"
+>
+> Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+> ---
+>
+> Index: grub/grub-core/Makefile.core.def
+> ===================================================================
+> --- grub.orig/grub-core/Makefile.core.def
+> +++ grub/grub-core/Makefile.core.def
+> @@ -2047,6 +2047,7 @@ module = {
+>    ieee1275 = term/ieee1275/serial.c;
+>    mips_arc = term/arc/serial.c;
+>    efi = term/efi/serial.c;
+> +  pci = term/pci/serial.c;
 
-diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index 80e7a83ed..d76aa80f4 100644
---- a/grub-core/Makefile.am
-+++ b/grub-core/Makefile.am
-@@ -40,7 +40,7 @@ gentrigtables$(BUILD_EXEEXT): gentrigtables.c
- CLEANFILES += gentrigtables$(BUILD_EXEEXT)
- 
- build-grub-module-verifier$(BUILD_EXEEXT): $(top_srcdir)/util/grub-module-verifier.c $(top_srcdir)/util/grub-module-verifier32.c $(top_srcdir)/util/grub-module-verifier64.c $(top_srcdir)/grub-core/kern/emu/misc.c $(top_srcdir)/util/misc.c
--	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAGS) $(BUILD_LDFLAGS) -DGRUB_BUILD=1 -DGRUB_UTIL=1 -DGRUB_BUILD_PROGRAM_NAME=\"build-grub-module-verifier\" $^
-+	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAGS) $(BUILD_LDFLAGS) -DGRUB_BUILD=1 -DGRUB_UTIL=1 -DGRUB_BUILD_PROGRAM_NAME=\"build-grub-module-verifier\" -DPACKAGE_VERSION=\"$(PACKAGE_VERSION)\" $^
- CLEANFILES += build-grub-module-verifier$(BUILD_EXEEXT)
- 
- # trigtables.c
-diff --git a/grub-core/genmod.sh.in b/grub-core/genmod.sh.in
-index e57c4d920..58a4cdcbe 100644
---- a/grub-core/genmod.sh.in
-+++ b/grub-core/genmod.sh.in
-@@ -36,22 +36,25 @@ deps=`grep ^$modname: $moddep | sed s@^.*:@@`
- rm -f $tmpfile $outfile
- 
- if test x@TARGET_APPLE_LINKER@ != x1; then
--    # stripout .modname and .moddeps sections from input module
--    @TARGET_OBJCOPY@ -R .modname -R .moddeps $infile $tmpfile
-+    # stripout .modname and .moddeps and .modver sections from input module
-+    @TARGET_OBJCOPY@ -R .modname -R .moddeps -R .modver $infile $tmpfile
- 
--    # Attach .modname and .moddeps sections
-+    # Attach .modname and .moddeps and .modver sections
-     t1=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
-     printf "$modname\0" >$t1
- 
-     t2=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
-     for dep in $deps; do printf "$dep\0" >> $t2; done
- 
-+    t3=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
-+    printf "@PACKAGE_VERSION@\0" >$t3
-+
-     if test -n "$deps"; then
--	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .moddeps=$t2 $tmpfile
-+	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .moddeps=$t2 --add-section .modver=$t3 $tmpfile
-     else
--	@TARGET_OBJCOPY@ --add-section .modname=$t1 $tmpfile
-+	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .modver=$t3 $tmpfile
-     fi
--    rm -f $t1 $t2
-+    rm -f $t1 $t2 $t3
- 
- 	if test x@platform@ != xemu; then
- 	    @TARGET_STRIP@ --strip-unneeded \
-@@ -71,23 +74,26 @@ else
-     tmpfile2=${outfile}.tmp2
-     t1=${outfile}.t1.c
-     t2=${outfile}.t2.c
-+    t3=${outfile}.t3.c
- 
-     # remove old files if any
--    rm -f $t1 $t2
-+    rm -f $t1 $t2 $t3
- 
-     cp $infile $tmpfile
- 
--    # Attach .modname and .moddeps sections
-+    # Attach .modname and .moddeps and .modver sections
-     echo "char modname[]  __attribute__ ((section(\"_modname, _modname\"))) = \"$modname\";" >$t1
- 
-     for dep in $deps; do echo "char moddep_$dep[] __attribute__ ((section(\"_moddeps, _moddeps\"))) = \"$dep\";" >>$t2; done
- 
-+    echo "char modver[]  __attribute__ ((section(\"_modver, _modver\"))) = \"@PACKAGE_VERSION@\";" >$t3
-+
-     if test -n "$deps"; then
--	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $tmpfile -Wl,-r
-+	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $t3 $tmpfile -Wl,-r
-     else
--	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $tmpfile -Wl,-r
-+	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t3 $tmpfile -Wl,-r
-     fi
--    rm -f $t1 $t2 $tmpfile
-+    rm -f $t1 $t2 $t3 $tmpfile
-     mv $tmpfile2 $tmpfile
- 
- 	cp $tmpfile $tmpfile.bin
-diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
-index e447fd0fa..0292b162c 100644
---- a/grub-core/kern/dl.c
-+++ b/grub-core/kern/dl.c
-@@ -32,6 +32,7 @@
- #include <grub/env.h>
- #include <grub/cache.h>
- #include <grub/i18n.h>
-+#include <grub/lockdown.h>
- 
- /* Platforms where modules are in a readonly area of memory.  */
- #if defined(GRUB_MACHINE_QEMU)
-@@ -475,6 +476,37 @@ grub_dl_check_license (grub_dl_t mod, Elf_Ehdr *e)
- 		     (char *) e + s->sh_offset);
- }
- 
-+static grub_err_t
-+grub_dl_check_version (grub_dl_t mod, Elf_Ehdr *e)
-+{
-+  Elf_Shdr *s = grub_dl_find_section (e, ".modver");
-+  const char *modver;
-+  
-+  modver = _("(unknown)");
-+  if (s == NULL)
-+    goto fail;
-+
-+  modver = (char *) e + s->sh_offset;
-+  if (grub_strcmp (modver, PACKAGE_VERSION) != 0)
-+    goto fail;
-+
-+  return GRUB_ERR_NONE;
-+
-+fail:
-+  if (grub_is_lockdown () == GRUB_LOCKDOWN_ENABLED)
-+    {
-+      return grub_error (GRUB_ERR_BAD_MODULE,
-+			 N_("refuse to load module %.63s of incorrect version: %.63s != %s"),
-+			 mod->name, modver, PACKAGE_VERSION);
-+    }
-+  else
-+    {
-+      grub_printf_ (N_("warning: module %.63s has incorrect version: %.63s != %s\n"),
-+		    mod->name, modver, PACKAGE_VERSION);
-+      return GRUB_ERR_NONE;
-+    }
-+}
-+
- static grub_err_t
- grub_dl_resolve_name (grub_dl_t mod, Elf_Ehdr *e)
- {
-@@ -650,6 +682,7 @@ grub_dl_load_core_noinit (void *addr, grub_size_t size)
-      Be sure to understand your license obligations.
-   */
-   if (grub_dl_resolve_name (mod, e)
-+      || grub_dl_check_version (mod, e)
-       || grub_dl_check_license (mod, e)
-       || grub_dl_resolve_dependencies (mod, e)
-       || grub_dl_load_segments (mod, e)
-diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
-index d5907f268..fde111016 100644
---- a/util/grub-module-verifierXX.c
-+++ b/util/grub-module-verifierXX.c
-@@ -491,8 +491,18 @@ SUFFIX(grub_module_verify) (const char * const filename,
-   check_license (filename, arch, e);
- 
-   Elf_Shdr *s;
-+  const char *modver;
-   const char *modname;
- 
-+  s = find_section (arch, e, ".modver");
-+  if (!s)
-+    grub_util_error ("%s: no module version found", filename);
-+
-+  modver = (const char *) e + grub_target_to_host (s->sh_offset);
-+
-+  if (strcmp (modver, PACKAGE_VERSION) != 0)
-+    grub_util_error ("%s: bad module version", filename);
-+
-   s = find_section (arch, e, ".modname");
-   if (!s)
-     grub_util_error ("%s: no module name found", filename);
--- 
-2.30.2
+I think this should be "x86 = term/pci/serial.c".
 
+>
+>    enable = terminfomodule;
+>    enable = ieee1275;
+> Index: grub/grub-core/term/pci/serial.c
+> ===================================================================
+> --- /dev/null
+> +++ grub/grub-core/term/pci/serial.c
+> @@ -0,0 +1,95 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2022  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#include <grub/serial.h>
+> +#include <grub/term.h>
+> +#include <grub/types.h>
+> +#include <grub/pci.h>
+> +#include <grub/mm.h>
+> +#include <grub/misc.h>
+> +
+> +static int
+> +find_pciserial (grub_pci_device_t dev, grub_pci_id_t pciid, void *data)
+
+grub_pci_id_t pciid __attribute__ ((unused))
+
+> +{
+> +  grub_pci_address_t cmd_addr, class_addr, bar_addr;
+> +  struct grub_serial_port *port;
+> +  grub_uint32_t class, bar;
+> +  grub_uint16_t cmdreg;
+> +  int *port_num = data;
+> +  grub_err_t err;
+> +
+> +  (void)pciid;
+
+... and please drop this...
+
+> +  cmd_addr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
+> +  cmdreg = grub_pci_read (cmd_addr);
+> +
+> +  class_addr = grub_pci_make_address (dev, GRUB_PCI_REG_REVISION);
+> +  class = grub_pci_read (class_addr);
+> +
+> +  bar_addr = grub_pci_make_address (dev, GRUB_PCI_REG_ADDRESS_REG0);
+> +  bar = grub_pci_read (bar_addr);
+> +
+> +  /* 16550 compattible MODEM or SERIAL */
+> +  if (((class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_MODEM &&
+> +       (class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_SERIAL) ||
+> +      ((class >> 8) & 0xff) != GRUB_PCI_SERIAL_16550_COMPATIBLE)
+> +    return 0;
+> +
+> +  if ((bar & GRUB_PCI_ADDR_SPACE_MASK) != GRUB_PCI_ADDR_SPACE_IO)
+> +    return 0;
+> +
+> +  port = grub_zalloc (sizeof (*port));
+> +  if (port == NULL)
+> +    return 0;
+> +
+> +  port->name = grub_xasprintf ("pci%d", (*port_num));
+> +  if (port->name == NULL)
+> +    goto error;
+> +
+> +  grub_pci_write (cmd_addr, cmdreg | GRUB_PCI_COMMAND_IO_ENABLED);
+> +
+> +  port->driver = &grub_ns8250_driver;
+> +  port->port = bar & GRUB_PCI_ADDR_IO_MASK;
+> +  err = grub_serial_config_defaults (port);
+> +  if (err != GRUB_ERR_NONE)
+> +    {
+> +      grub_print_error ();
+> +      goto error;
+> +    }
+> +
+> +  err = grub_serial_register (port);
+> +  if (err != GRUB_ERR_NONE)
+> +    goto error;
+> +
+> +  (*port_num)++;
+> +
+> +  return 0;
+> +
+> +error:
+
+s/error/fail/
+
+And please add a space before label...
+
+> +  grub_free (port->name);
+> +  grub_free (port);
+> +  return 0;
+> +}
+
+Daniel
 
