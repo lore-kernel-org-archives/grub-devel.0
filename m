@@ -1,72 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p82sm-00036V-Lr
-	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 12:27:56 -0500
+	id 1p83Lh-0006Hk-2x
+	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2022 12:57:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p82si-00035w-Lf
- for grub-devel@gnu.org; Wed, 21 Dec 2022 12:27:54 -0500
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
+ id 1p83Lf-0006Bq-38
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 12:57:47 -0500
+Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p82sg-0005Jt-AI
- for grub-devel@gnu.org; Wed, 21 Dec 2022 12:27:52 -0500
-Received: by mail-pg1-x52b.google.com with SMTP id v3so10842747pgh.4
- for <grub-devel@gnu.org>; Wed, 21 Dec 2022 09:27:49 -0800 (PST)
+ id 1p83Lc-0003Wz-PH
+ for grub-devel@gnu.org; Wed, 21 Dec 2022 12:57:46 -0500
+Received: by mail-pj1-x102b.google.com with SMTP id
+ u4-20020a17090a518400b00223f7eba2c4so2806757pjh.5
+ for <grub-devel@gnu.org>; Wed, 21 Dec 2022 09:57:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to;
- bh=CUE70mhZWHyqLLg1BOVKuMWlIiJI61+WtRFoaRSolTk=;
- b=jTegaon/adlybcJQ72bURJPakSo5cBEpR6lhajjqUNF0Ebki0QtzCTxFjZWsbL6OHt
- IQzqFWq7Hb8AFvICW1qosYzRFhNr7JPbBJ+E4pj8CG4OkhkzFVBZS8v8HetS1koKcEsZ
- RVNMw8+K72Q7gav9yOuB7PmvkeifCeQM/g2/KVYwDDaztk0txsEPMkHxnOswxLz6bB03
- 5UjmF2Za2E4CEbeJTzXr2trvNweGIdrSvME+QhyD4AkQShrotElP1oinHlX9QrvlWbTg
- +g6ZyPyPQ1pTWRyEzi5coeBbBJ6X5L2LwP/Ih0lcGMJqK9d7sSmjDEN/gsSY6sgmcrDj
- cO1g==
+ bh=t4P+0K/ghyt596LwSDM4+L7CTFCPrrdY4Krkf10XJFE=;
+ b=aK3PJq2MQT69d390wubv6qN5j6xFp5qF5ePoqBtmRviAM1UR+Mo9E/4CbjsEdHJys0
+ ZW3GJyeq8em+NWpFW4Jo0OXxVf/C9ErzoI1wze/WgzhU8E4rHW6mJXLKD+kcic/Sp5xZ
+ 63N04ZYZfTzgzp8Oi6EoYmsz7oMdTmvIJmsDUGsL5PNK6umhvHYzMHYa/TPUz8sGcyT/
+ 56HQZ+QpTu6lkrRdLQkNfeneLyNZHXII9NKKmOuC6tdOftV+ArRo4sFgP0aP4A9tWuio
+ Glskp/G+hqbEjHUD+63fewmztFkmk1DNHMX9EJLxYli+U3SjEEBqvMvbgvVmrQH/ZRDj
+ LukQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
- bh=CUE70mhZWHyqLLg1BOVKuMWlIiJI61+WtRFoaRSolTk=;
- b=gJOILbYC25zO9gHDcIHKOHmA16muGTTnnfgFiRfACy8VsyvaZaVjpIj4SWVAdQO1IY
- 9IhCuVpb6ha4seRCn2rgDIsU/64xKZXKkWbkNFb3beUGszhL91urz6aJ0loIPUQPY2nA
- 4NSwjJ8/bE1tnSLG+CoZf4DhRWv9fWmRf0NLP43WmD0gl4YIu4zyipRuX6PoxoJpM2nt
- smCVR7d4XRtH3WctSZrlVOJurtBXFYGEMwRDD6ui/U9vj4xWFJmeY80T8GSbnX+3NSEF
- BaKc9+MfSdcEQRK6uW6MUnwZ/fg7AT5jQqLEe4Fj6OgHexduyDil72T94H3zaA4Nqgpe
- WEbw==
-X-Gm-Message-State: AFqh2kqU94Vb4bQgmwY+QaPLmCPesZwdhOzZjKKEvMqDDmff4GuDdIeb
- EAVA/R0o47/81y8YLCbDjdcsLA==
-X-Google-Smtp-Source: AMrXdXuaLi/GPNZ0FcZLOMAKX9DkYY2MNv/B1XAuaWJ0zyf5SBusn5LrW70CE0uBI5thFJ/z5cqKCw==
-X-Received: by 2002:a62:15d0:0:b0:56d:370f:1dc3 with SMTP id
- 199-20020a6215d0000000b0056d370f1dc3mr17941102pfv.9.1671643668552; 
- Wed, 21 Dec 2022 09:27:48 -0800 (PST)
+ bh=t4P+0K/ghyt596LwSDM4+L7CTFCPrrdY4Krkf10XJFE=;
+ b=022urrSrnA85dbRakUHtFEV2a79renkCQW9gOSrrrWMD7kbBtp+8uOaivZZnpbMiDj
+ eF2KBdUOEjiyqmxyyb6oSapz2hOhPWHAaxkC/kiWSmWafGoXIRwWxKrJlM5E/+bGrbMg
+ OWOxiFVjZy7yGvhTTjBC7ZR9cMhaSmd42NRhzv+fuKLGJVrkojlDNA8yUUAWbYNopTxr
+ nb/BgwUxGVFqRJQCAEy8HVevLcb8Puk8nOMI+2QXRLxQeXyfvVFcz73oIWIO2x4O1G95
+ uLfyj8CuTsjQbuIU5AYZuxAOnVMN74z1fVFlMlxeTXu6DWVyHSuN3KDfwtjJ6w0RHEnN
+ SG2g==
+X-Gm-Message-State: AFqh2kq7/mc1sfTwL/T8uXzdI0f5/gZmrYXXYnBLuIDvYYahdUznfbVU
+ MbzgRK/hMbesJtzOgcTS24QyyKjZykunfQ1D
+X-Google-Smtp-Source: AMrXdXt0wKv3jP9brr3gDxneStu+b/XboRMbQve42FzvyLZLqTSkeCxVamp+CB0H7f+o7CmhGcXs1w==
+X-Received: by 2002:a17:902:a406:b0:189:6ab3:9e75 with SMTP id
+ p6-20020a170902a40600b001896ab39e75mr3038297plq.15.1671645462785; 
+ Wed, 21 Dec 2022 09:57:42 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([204.13.164.84])
  by smtp.gmail.com with ESMTPSA id
- q9-20020aa78429000000b0057716769289sm10848451pfn.196.2022.12.21.09.27.46
+ u4-20020a17090341c400b00187033cac81sm11737895ple.145.2022.12.21.09.57.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 21 Dec 2022 09:27:48 -0800 (PST)
-Date: Wed, 21 Dec 2022 11:27:39 -0600
+ Wed, 21 Dec 2022 09:57:42 -0800 (PST)
+Date: Wed, 21 Dec 2022 11:57:33 -0600
 From: Glenn Washburn <development@efficientek.com>
-To: Zhang Boyang <zhangboyang.id@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>, Pete Batard <pete@akeo.ie>, Robbie Harwood
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>, Robbie Harwood
  <rharwood@redhat.com>
-Subject: Re: [RFC PATCH] kern/dl: Add module version check
-Message-ID: <20221221112739.0d2f7a6e@crass-HP-ZBook-15-G2>
-In-Reply-To: <8db3949b-5840-3b1d-fc21-af149705cad9@gmail.com>
-References: <20221219153329.154238-1-zhangboyang.id@gmail.com>
- <20221220130422.759c3ba1@crass-HP-ZBook-15-G2>
- <8db3949b-5840-3b1d-fc21-af149705cad9@gmail.com>
+Subject: Re: [PATCH v4 08/15] gdb: If enabled, print line used to load EFI
+ kernel symbols when using gdb_grub script
+Message-ID: <20221221115733.2a377eb1@crass-HP-ZBook-15-G2>
+In-Reply-To: <20221221152017.hkvput2nhshdgqtm@tomti.i.net-space.pl>
+References: <20221216052938.224564-1-development@efficientek.com>
+ <20221216052938.224564-9-development@efficientek.com>
+ <20221221152017.hkvput2nhshdgqtm@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52b;
- envelope-from=development@efficientek.com; helo=mail-pg1-x52b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x102b.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -85,143 +86,155 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Dec 2022 17:27:54 -0000
+X-List-Received-Date: Wed, 21 Dec 2022 17:57:47 -0000
 
-On Wed, 21 Dec 2022 16:07:27 +0800
-Zhang Boyang <zhangboyang.id@gmail.com> wrote:
+On Wed, 21 Dec 2022 16:20:17 +0100
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> Hi,
+> Adding Robbie...
 > 
-> On 2022/12/21 03:04, Glenn Washburn wrote:
-> > On Mon, 19 Dec 2022 23:33:29 +0800
-> > Zhang Boyang <zhangboyang.id@gmail.com> wrote:
-> > 
-> >> This patch add version information to GRUB modules. Specifically,
-> >> PACKAGE_VERSION is embedded as null-terminated string in .modver
-> >> section. This string is checked at module loading time. That module
-> >> will be rejected if mismatch is found. This will prevent loading
-> >> modules from different versions of GRUB.
-> >>
-> >> It should be pointed out that the version string is only consisted
-> >> of PACKAGE_VERSION. Any difference not reflected in
-> >> PACKAGE_VERSION is not noticed by version check (e.g. configure
-> >> options).
-> > 
-> > Is this solving a real world problem? I've been loading modules from
-> > other GRUB versions for years and have yet to notice an issue.
-> > Though, I do see where issues could occur.
-> > 
-> 
-> The main purpose is to implement truly loadable modules in secure
-> boot environment (please see my reply to Robbie for details, 
-> https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00228.html
-> ). But I did encountered strange crashes with mismatched modules,
-> when using stock debian grub modules with latest git grub, on both
-> UEFI and BIOS. If you are interested, here are reproducible steps:
-> 
-> 1) Please install a fresh Debian (without GUI) into a virtual machine 
-> from debian-11.6.0-amd64-netinst.iso (Secure boot need to be disabled
-> if using UEFI)
-> 
-> 2) Build latest GRUB from git using these commands
-> sudo apt update
-> sudo apt install build-essential git
-> sudo apt build-dep grub2
-> git clone https://git.savannah.gnu.org/git/grub.git
-> cd grub
-> ./bootstrap
-> ./configure --prefix=/usr/local --with-platform=efi  # or 
-> --with-platform=pc if using BIOS
-> make -j2
-> sudo make install
-> 
-> 3) Backup stock debian GRUB modules
-> sudo mv /boot/grub/x86_64-efi /boot/grub/x86_64-efi.debian  # replace 
-> x86_64-efi with i386-pc if using BIOS, the same below
-> 
-> 4) Install our build
-> sudo /usr/local/sbin/grub-install  # add /dev/sda or similar if using
-> BIOS
-> 
-> 5) Replace modules with stock modules
-> sudo mv /boot/grub/x86_64-efi /boot/grub/x86_64-efi.mybuild
-> sudo mv /boot/grub/x86_64-efi.debian /boot/grub/x86_64-efi
-> 
-> 6) Reboot. GRUB should crash with messages like this:
-> Loading Linux 5.10.0-20-amd64 ...
-> 452: out of range pointer: 0x3ff8da10
-> 
-> Aborted. Press any key to exit.
-> 
-> 
-> I ran `git bisect` and it reports this problem is introduced by 
-> 052e6068be62 ("mm: When adding a region, merge with region after as
-> well as before"). This commit changed the layout of `struct
-> grub_mm_region`, which is both used in main program and
-> "relocator.mod", so the module will read the wrong field and crashes
-> GRUB.
+> Please CC him next time when you post these patches. I would want to
+> hear his opinion too. Or at least he is aware what is happening
+> here...
 
-Yeah, I'm not surprised due to these recent changes. For the last
-decade GRUB hasn't had such major changes to the core. So maybe this is
-a good time to add a patch like this.
+Sure, I CC'd him and Peter on the first couple of ones. But there was
+never had a response in the 4 months since then, so I figured they
+didn't care.
 
-> > There are two use cases that I understand this patch to potentially
-> > break, which I think should continue to be supported. The first use
-> > case is using isos which support the semi-standard loopback.cfg[1].
-> > The vast majority, if not all, of the uses of the loopback.cfg for
-> > loopback mounted isos (eg. autoiso.cfg and isodetect.cfg) will
-> > create menu entries where $root is set to the loopbacked iso file
-> > and then the loopback.cfg is run. This patch could cause these
-> > created menu entries to be broken if the modules needed for the
-> > commands in the loopback.cfg have not been loaded ahead of time.
-> > This is because the $root is now pointing to the iso device and,
-> > assuming $prefix has no device component (usually the case), then
-> > modules will be attempted to be loaded from the iso, not from the
-> > running grub install.
-> > 
-> > The other use case, which I use to boot my system, is having one
-> > GRUB install load the grub.cfg of another GRUB install. Similar to
-> > the first use case, the issue is that $root changed from the device
-> > of the running GRUB to the device where the grub.cfg to be loaded
-> > is located. So module loading, again, will attempted for modules
-> > that are not for the running GRUB.
-> > 
 > 
-> There seems no API/ABI compatibility guarantees in GRUB. So I don't 
-> think it is a good idea to mix different versions of main program and 
-> modules, and it should be consider unsupported (although it works in 
-> most situations). It is possible to avoid this by preloading modules 
-> before changing $root and/or $prefix (insmod will be no-op if given 
-> module name is already exists).
-
-Yep, I agree about the support. I do think behavior that has been
-working, even unofficially, for many years, should be have weight to it
-when considering changes that will break that behavior.
-
-> > I'm not opposed in principle to adding a module version check, if
-> > these issues can be resolved/mitigated. At a minimum it should be
-> > easy to disable at build time (ie. a configure option to disable),
-> > and perhaps even having it disabled by default for a release cycle.
-> > Another, more flexible solution is to allow it to be enabled at
-> > runtime through a special variable check (eg. grub_module_check=1).
-> > 
+> On Thu, Dec 15, 2022 at 11:29:31PM -0600, Glenn Washburn wrote:
+> > If the macro PRINT_GDB_SYM_LOAD_CMD is non-zero, compile code which
+> > will print the command needed to load symbols for the GRUB EFI
+> > kernel. This is needed because EFI firmware determines where to
+> > load the GRUB EFI at runtime, and so the relevant addresses are not
+> > known ahead of time.
+> >
+> > The command is a custom command defined in the gdb_grub GDB script.
+> > So GDB should be started with the script as an argument to the -x
+> > option or sourced into an active GDB session before running the
+> > outputted command.
 > 
-> Since this check is mainly designed for secure boot environments, I 
-> think the best way to revise this patch is to only enforce this check
-> if grub is in lockdown mode (e.g. secure boot enabled). If not in
-> lockdown mode, emit a warning but still load such mismatched module.
-> Would you mind this solution (a ugly warning will be displayed if
-> mismatched module is loaded) ?
+> I think this functionality should be disabled when lockdown is
+> enforced, e.g. on UEFI platforms with Secure Boot enabled.
 
-This is mostly okay by me. I'll respond more on the v2 patch.
+Since this is off by default and must be enabled at build time, then if
+the builder enabled it, they really did want it, regardless of
+lockdown. What you're worried about seems highly improbable to me (but
+then I don't know the inner workings of the distros). The concern as I
+understand it, is that someone doing an official release of a distro
+which will be secure boot ready will accidentally have this build time
+macro enabled. That's almost inconceivable to me, but I'm curious what
+the others have to say (especially since Robbie posted a similar patch
+that always printed this info as a debug message[1]). Or is it more
+about a regular user signing with their own keys accidentally shooting
+themselves in the foot by forgetting to disable this (after having
+already enabled it) and then some physical attacker getting extra info
+to do an evil maid attack?
 
 Glenn
 
+[1] https://lists.gnu.org/archive/html/grub-devel/2021-11/msg00008.html
+
 > 
-> Best Regards,
-> Zhang Boyang
+> > Co-developed-by: Peter Jones <pjones@redhat.com>
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  config.h.in               |  3 +++
+> >  grub-core/kern/efi/efi.c  |  4 ++--
+> >  grub-core/kern/efi/init.c | 19 ++++++++++++++++++-
+> >  include/grub/efi/efi.h    |  2 +-
+> >  4 files changed, 24 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/config.h.in b/config.h.in
+> > index 4d1e50eba7..c31eee1bca 100644
+> > --- a/config.h.in
+> > +++ b/config.h.in
+> > @@ -13,6 +13,9 @@
+> >  #define MM_DEBUG @MM_DEBUG@
+> >  #endif
+> >
+> > +/* Define to 1 to enable printing of gdb command to load module
+> > symbols.  */ +#define PRINT_GDB_SYM_LOAD_CMD 0
+> > +
+> >  /* Define to 1 to enable disk cache statistics.  */
+> >  #define DISK_CACHE_STATS @DISK_CACHE_STATS@
+> >  #define BOOT_TIME_STATS @BOOT_TIME_STATS@
+> > diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+> > index cf49d6357e..17bd06f7e6 100644
+> > --- a/grub-core/kern/efi/efi.c
+> > +++ b/grub-core/kern/efi/efi.c
+> > @@ -299,7 +299,7 @@ grub_efi_get_variable (const char *var, const
+> > grub_efi_guid_t *guid, /* Search the mods section from the
+> > PE32/PE32+ image. This code uses a PE32 header, but should work
+> > with PE32+ as well.  */ grub_addr_t
+> > -grub_efi_modules_addr (void)
+> > +grub_efi_section_addr (const char *section_name)
+> >  {
+> >    grub_efi_loaded_image_t *image;
+> >    struct grub_msdos_image_header *header;
+> > @@ -328,7 +328,7 @@ grub_efi_modules_addr (void)
+> >         i < coff_header->num_sections;
+> >         i++, section++)
+> >      {
+> > -      if (grub_strcmp (section->name, "mods") == 0)
+> > +      if (grub_strcmp (section->name, section_name) == 0)
+> >  	break;
+> >      }
+> >
+> > diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+> > index b67bc73a1b..ed3d463c8f 100644
+> > --- a/grub-core/kern/efi/init.c
+> > +++ b/grub-core/kern/efi/init.c
+> > @@ -101,10 +101,24 @@ stack_protector_init (void)
+> >
+> >  grub_addr_t grub_modbase;
+> >
+> > +#if PRINT_GDB_SYM_LOAD_CMD
+> > +static void
+> > +grub_efi_print_gdb_info (void)
+> > +{
+> > +  grub_addr_t text;
+> > +
+> > +  text = grub_efi_section_addr (".text");
+> > +  if (!text)
+> > +    return;
+> > +
+> > +  grub_printf ("dynamic_load_symbols %p\n", (void *)text);
+> > +}
+> > +#endif
+> > +
+> >  void
+> >  grub_efi_init (void)
+> >  {
+> > -  grub_modbase = grub_efi_modules_addr ();
+> > +  grub_modbase = grub_efi_section_addr ("mods");
+> >    /* First of all, initialize the console so that GRUB can display
+> >       messages.  */
+> >    grub_console_init ();
+> > @@ -127,6 +141,9 @@ grub_efi_init (void)
+> >    efi_call_4
+> > (grub_efi_system_table->boot_services->set_watchdog_timer, 0, 0, 0,
+> > NULL);
+> >
+> > +#if PRINT_GDB_SYM_LOAD_CMD
+> > +  grub_efi_print_gdb_info ();
+> > +#endif
+> >    grub_efidisk_init ();
+> >  }
+> >
+> > diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+> > index e61272de53..586ac856b5 100644
+> > --- a/include/grub/efi/efi.h
+> > +++ b/include/grub/efi/efi.h
+> > @@ -109,7 +109,7 @@ grub_err_t
+> > grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+> > char *args); #endif
+> >
+> > -grub_addr_t grub_efi_modules_addr (void);
+> > +grub_addr_t grub_efi_section_addr (const char *section);
+> >
+> >  void grub_efi_mm_init (void);
+> >  void grub_efi_mm_fini (void);
 > 
-> > Glenn
-> > 
-> > [1] https://www.supergrubdisk.org/wiki/Loopback.cfg
+> Daniel
 
