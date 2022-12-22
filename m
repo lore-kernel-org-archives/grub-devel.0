@@ -1,71 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8Q7M-0003kX-T4
-	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 13:16:32 -0500
+	id 1p8Q8U-0004n8-1h
+	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 13:17:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1p8Q76-0003am-GG
- for grub-devel@gnu.org; Thu, 22 Dec 2022 13:16:31 -0500
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1p8Q6z-00053w-P1
- for grub-devel@gnu.org; Thu, 22 Dec 2022 13:16:14 -0500
-Received: by mail-wm1-x32d.google.com with SMTP id
- p1-20020a05600c1d8100b003d8c9b191e0so1893300wms.4
- for <grub-devel@gnu.org>; Thu, 22 Dec 2022 10:16:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akeo.ie; s=google;
- h=content-transfer-encoding:in-reply-to:from:content-language
- :references:cc:to:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=4PPibMKbd9jNIzuJjPxvhy6y1PqdrT1vddnFpW5GVDw=;
- b=ESm4u0XqvGOD/tuOHZ4ODgsD/CZ3aUZ54a4+zyzi4dtTWoiIcRzBKRKU2d32UtApks
- AozwlGc9B3iLpEwBVZKxYYbbNTPLvPDqMjhXP9ix+RiIjs81PTddeQbqB9qWzoEl+phB
- YWjblc9JF2R+/nyhax2PNa9/PMdh1jZ843TUA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:content-language
- :references:cc:to:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=4PPibMKbd9jNIzuJjPxvhy6y1PqdrT1vddnFpW5GVDw=;
- b=rjdgKsWB211AXSDpuw0zDe9ymLqkmeq0iup7RJgXqSe71p+rjH5Y4OCot/0hP2nWNk
- 9rzNdApnQPLlCZN4iO5wUxiD4GPrO/57gVBo+CtQ258F4rc92m5R0uGuKz4QjwE0kwvl
- llst9R4sFos3seBeAMHUryiodX+/h0afHk31HGiaSi+Hg6qeQsD+wncAKGHFq9JjjrjV
- 2zfsoEIBhvEBRVtn+lDHjoCjyGVpTyEilY42UD3BNhuEoeZ+iltVtj4S9/35CsgT38Uu
- d4dgP8mufJ+hN+1ZaYdyQYnT4mwM1uc1HsGQaW9/wyxKTcS1LIpjvCiq3TGYYKI9uRET
- dhBw==
-X-Gm-Message-State: AFqh2ko1j6KwX8MUrw0KfibtN0PIt0+tTsTpp5PDTuOWdZ9dccbht8sK
- 4FFfL7QikpkBgkXCmw5S0eEPeQ==
-X-Google-Smtp-Source: AMrXdXsYFh3QzGdHaXmcA3/J70p1HljIsiXvpQ5kJhDLX8BtyS+8exY0YFHM6lND05Kzqy2FLrqS0A==
-X-Received: by 2002:a05:600c:1c21:b0:3d2:2faf:e54b with SMTP id
- j33-20020a05600c1c2100b003d22fafe54bmr5162084wms.6.1671732966927; 
- Thu, 22 Dec 2022 10:16:06 -0800 (PST)
-Received: from [10.0.0.104] (ip-84-203-43-212.broadband.digiweb.ie.
- [84.203.43.212]) by smtp.gmail.com with ESMTPSA id
- x15-20020a1c7c0f000000b003c6bbe910fdsm8448063wmc.9.2022.12.22.10.16.06
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 22 Dec 2022 10:16:06 -0800 (PST)
-Message-ID: <1f92f33b-61cd-599d-a0b2-aa9824925f01@akeo.ie>
-Date: Thu, 22 Dec 2022 18:16:05 +0000
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1p8Q8S-0004kb-JN
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 13:17:40 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1p8Q8P-0005DU-6Y
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 13:17:39 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:47094 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2164554AbiLVSRd (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 22 Dec 2022 19:17:33 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 22 Dec 2022 19:17:31 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+ Robbie Harwood <rharwood@redhat.com>
+Subject: Re: [PATCH v4 08/15] gdb: If enabled, print line used to load EFI
+ kernel symbols when using gdb_grub script
+Message-ID: <20221222181731.s2jzxghfgyi6b5yg@tomti.i.net-space.pl>
+References: <20221216052938.224564-1-development@efficientek.com>
+ <20221216052938.224564-9-development@efficientek.com>
+ <20221221152017.hkvput2nhshdgqtm@tomti.i.net-space.pl>
+ <20221221115733.2a377eb1@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
- Thunderbird/102.6.0
-Subject: Re: [RFC PATCH v3 0/1] kern/dl: Add module version check
-To: Zhang Boyang <zhangboyang.id@gmail.com>, grub-devel@gnu.org
-Cc: development@efficientek.com, rharwood@redhat.com, scdbackup@gmx.net,
- didier@slint.fr, dkiper@net-space.pl
-References: <7c0fa62f-89eb-cfb5-8e99-bd9661ef6912@gmail.com>
-Content-Language: en-GB
-From: Pete Batard <pete@akeo.ie>
-In-Reply-To: <7c0fa62f-89eb-cfb5-8e99-bd9661ef6912@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::32d; envelope-from=pete@akeo.ie;
- helo=mail-wm1-x32d.google.com
-X-Spam_score_int: -31
-X-Spam_score: -3.2
-X-Spam_bar: ---
-X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-1.148,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20221221115733.2a377eb1@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -79,178 +53,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Dec 2022 18:16:31 -0000
+X-List-Received-Date: Thu, 22 Dec 2022 18:17:40 -0000
 
-I'm sorry but that's NO_GO for me.
+On Wed, Dec 21, 2022 at 11:57:33AM -0600, Glenn Washburn wrote:
+> On Wed, 21 Dec 2022 16:20:17 +0100
+> Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> > Adding Robbie...
+> >
+> > Please CC him next time when you post these patches. I would want to
+> > hear his opinion too. Or at least he is aware what is happening
+> > here...
+>
+> Sure, I CC'd him and Peter on the first couple of ones. But there was
 
-This is a major step back from v2, where the check was never applicable 
-for BIOS and I believe I explained why a module check that can be 
-enforced for BIOS is going to create a major headache for end-users.
+Thank you!
 
-It seems pretty obvious that, if distro maintainers start to use 
---enable-modver-check=enforce for UEFI they are also going to use the 
-same option for BIOS (because why should they use a different 
-compilation options if it applies for both?), and you *ARE* going to 
-leave Windows users stranded through them not trying to boot GRUB based 
-media because they will be forced to use DD to create a workable media 
-(even though, and this is the major point here, in the very vast 
-majority of cases there is not issue with mixing versions if you're on 
-the same major/minor base for GRUB), and consider that, because they 
-cannot see its content, or can only see the ESP, their media was not 
-properly created and is not worth trying to boot.
+> never had a response in the 4 months since then, so I figured they
+> didn't care.
 
-This is a *VERY REAL* problem, for which I have provided many examples 
-(see [1]), and could provide even more, which is why utilities like 
-Rufus try to steer away from using DD mode where possible.
+Until somebody ask you to not include themselves in the thread please
+CC them. AFAICT many people read emails often, like me, but jump into
+discussion when something really important for them is happening.
 
-However, if people can use --enable-modver-check=enforce for BIOS, then, 
-under the aim of solving one minor issue (that from looking the Google 
-links for "452: out of range pointer" seem to be a problem that is 
-mostly encountered in UEFI environments rather than BIOS, or at least is 
-not a BIOS-only issue, and therefore something that will be sorted out 
-for the majority of folks experiencing it *even* if 
---enable-modver-check cannot apply for BIOS), you will be adding to an 
-already existing a major one, and you are going to leave people, and 
-especially Windows users who are trying to switch to Linux, stranded.
+> > On Thu, Dec 15, 2022 at 11:29:31PM -0600, Glenn Washburn wrote:
+> > > If the macro PRINT_GDB_SYM_LOAD_CMD is non-zero, compile code which
 
-In short, GRUB would be doing a major disservice to its end users if it 
-is to allow module version checks to be enforceable for BIOS, and, 
-considering how there is little benefit in enforcing this in an 
-environment that cannot be secured in the first place, it's hard to see 
-a justification for what is essentially a *MAJOR* design regression from 
-the v2 of this patch. Or at the very least, a better approach is to 
-introduce it for UEFI only, then, once that has been integrated with 
-UEFI for a while, see if BIOS users are actually reporting issues due to 
-module version mismatch, and reconvene on whether we really want to 
-allow this check to also apply to BIOS.
+Why is this not a flag, like e.g. --enable-mm-debug, for the configure?
 
-Thus, in my view, the proper approach for the sake of the end users is 
-leave default BIOS boot behaviour as it currently stands, with no 
-warning and no possibility of failing the boot process on version 
-mismatch (because, and I am well placed to know, both from experience as 
-well as the feedback I get from Rufus users, that in the very vast 
-majority of cases, as long as you use modules and core.img based on the 
-same major+minor, there is no issue, and producing a warning that hints 
-that there may be is only going to be detrimental to the end user).
+> > > will print the command needed to load symbols for the GRUB EFI
+> > > kernel. This is needed because EFI firmware determines where to
+> > > load the GRUB EFI at runtime, and so the relevant addresses are not
+> > > known ahead of time.
+> > >
+> > > The command is a custom command defined in the gdb_grub GDB script.
+> > > So GDB should be started with the script as an argument to the -x
+> > > option or sourced into an active GDB session before running the
+> > > outputted command.
+> >
+> > I think this functionality should be disabled when lockdown is
+> > enforced, e.g. on UEFI platforms with Secure Boot enabled.
+>
+> Since this is off by default and must be enabled at build time, then if
+> the builder enabled it, they really did want it, regardless of
+> lockdown. What you're worried about seems highly improbable to me (but
+> then I don't know the inner workings of the distros). The concern as I
+> understand it, is that someone doing an official release of a distro
+> which will be secure boot ready will accidentally have this build time
+> macro enabled. That's almost inconceivable to me, but I'm curious what
+> the others have to say (especially since Robbie posted a similar patch
+> that always printed this info as a debug message[1]). Or is it more
+> about a regular user signing with their own keys accidentally shooting
+> themselves in the foot by forgetting to disable this (after having
+> already enabled it) and then some physical attacker getting extra info
+> to do an evil maid attack?
 
-And, once again, I have to ask this mailing list to please try not to 
-consider issues only from a Linux/UNIX based maintainer's perspective, 
-but also consider them from the end-users who are actually going to be 
-creating GRUB based media on Windows, where using ISOHybrid as DD is far 
-from the panacea it's supposed to be.
+I can imagine that a distro builds and signs GRUB with debug embedded and
+then somebody in the wild wants to enable this feature to debug a problem.
+Of course them cannot rebuild the GRUB image because it is signed. However,
+them can disable UEFI Secure Boot and enable debugging. Of course this
+probably will not work in all cases but should help solve most problems.
 
-Finally, if you are interested in seeing how end users actually struggle 
-with boot media and boot media creation, I *strongly* invite you to 
-spend some time on reddit, askubuntu, superuser and other end-user 
-places, where you should be able to validate that, as I have pointed 
-out, Windows end users really do struggle with ISOHybrdids that are 
-written in DD mode, which will hopefully help you reach the conclusion 
-that, if this v3 proposal gets integrated, it will cause more harm for 
-BIOS users than it will benefit them on account that distro maintainers 
-are bound to start using --enable-modver-check=enforce everywhere, if it 
-can apply to both BIOS and UEFI.
-
-Regards,
-
-/Pete
-
-[1] https://lists.gnu.org/archive/html/grub-devel/2022-06/msg00024.html
-
-On 2022.12.22 16:38, Zhang Boyang wrote:
-> Hi,
-> 
-> This is the V3 of my patch.
-> 
-> V2 is at:
-> https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00234.html
-> 
-> V1 is at:
-> https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00213.html
-> 
-> 
-> [ TD;LR ]
-> 
-> 1) The check is always enforced when GRUB is locked down, i.e. modules 
-> will be refused to load if they have mismatched version
-> 
-> 2) If built with "--disable-modver-check", modules can always be loaded 
-> even if they have mismatched version, and no message will be displayed.
-> 
-> 3) If built with "--enable-modver-check=audit", modules can always be 
-> loaded even if they have mismatched version, but if mismatch is found, a 
-> warning message will be displayed. This is the default.
-> 
-> 4) If built with "--enable-modver-check=enforce", the behavior is same 
-> as 1)
-> 
-> 
-> [ Why this patch is useful, even for BIOS boot ]
-> 
-> Because it helps people diagnose broken (or improper) GRUB installations.
-> 
-> For example, if you google "452: out of range pointer", you will got a 
-> lot of results in 2022. I think the most of them are related to 
-> mismatched modules. However, these problem are often not properly 
-> diagnosed because they disappear magically, e.g. update whole system 
-> (which triggers grub reinstall). There are several people even suspect 
-> there are problems with their hard disk / BIOS. However, the root cause 
-> is 052e6068be62 ("mm: When adding a region, merge with region after as 
-> well as before") changed the layout of `struct grub_mm_region`, which is 
-> both used in main program and "relocator.mod", so the module reads the 
-> wrong field and crashes GRUB. Please the commit did nothing wrong 
-> because there is no API/ABI compatibility guarantees in GRUB.
-> 
-> If there are warning messages about mismatched modules, user will easily 
-> notice there are problems with their GRUB installation.
-> 
-> 
-> [ Why not enforce this check to prevent crashes ]
-> 
-> As Glenn & Pete said, most mismatched modules isn't harmful. At most 
-> times, GRUB with mismatched modules can boot Linux happily, even if 
-> these modules come from another Linux distribution. This enables user to 
-> fix his/her GRUB installation without using a boot/rescue disk, because 
-> the user can boot the existing Linux using the existing (but improperly 
-> installed) GRUB.
-> 
-> 
-> [ Why warning can be disabled ]
-> 
-> Some tools like Rufus relies on mismatched modules. Some advanced users 
-> also doesn't like redundant warnings for their existing known-to-work 
-> configurations.
-> 
-> However, it's highly unrecommended to disable this warning.
-> 
-> 
-> [ Why this patch is a prerequisite for external signed module support ]
-> 
-> Consider this scenario:
-> 
-> 1) GRUB 2.XX is free of vulnerabilities
-> 
-> 2) GRUB 2.YY is also free of vulnerabilities
-> 
-> 3) So GRUB 2.XX shares same SBAT numbers with GRUB 2.YY, therefore SBAT 
-> can't help in version check
-> 
-> 4) If there is no version check, it's possible to load GRUB 2.YY modules 
-> into GRUB 2.XX (and vice versa)
-> 
-> 5) However, due to some changes in API or ABI, although unlikely, there 
-> is possibility that there are vulnerabilities when using GRUB 2.YY 
-> modules with GRUB 2.XX  (and vice versa)
-> 
-> 6) So we must enforce version check to prevent this from happening
-> 
-> However, because version string is only consisted of PACKAGE_VERSION, it 
-> must be unique for one given vendor (signer). For example, version 
-> string need to be different for Debian 10 and Debian 11 even they both 
-> use GRUB 2.06, and no two build in Debian 10 (or Debian 11) have same 
-> version string.
-> 
-> 
-> Best Regards,
-> Zhang Boyang
-
+Daniel
 
