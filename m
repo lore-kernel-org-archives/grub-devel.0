@@ -1,25 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8EqS-0002Zt-1I
+	id 1p8EqS-0002Zz-6B
 	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1p8EqJ-0002Y3-6l
- for grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:11 -0500
+ id 1p8EqP-0002ZF-P2
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:18 -0500
 Received: from gate.crashing.org ([63.228.1.57])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1p8EqH-0002go-0z
- for grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:10 -0500
+ (envelope-from <benh@kernel.crashing.org>) id 1p8EqN-0002hv-NG
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:17 -0500
 Received: from u0f3226c756e75a.ant.amazon.com (localhost.localdomain
  [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BM6CxBi025856;
- Thu, 22 Dec 2022 00:13:07 -0600
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BM6CxBm025856;
+ Thu, 22 Dec 2022 00:13:13 -0600
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v2 4/8] ns8250: Move base clock definition to a header
-Date: Thu, 22 Dec 2022 17:12:53 +1100
-Message-Id: <20221222061257.1598483-5-benh@kernel.crashing.org>
+Subject: [PATCH v2 8/8] serial: Add ability to specify MMIO ports via 'serial'
+Date: Thu, 22 Dec 2022 17:12:57 +1100
+Message-Id: <20221222061257.1598483-9-benh@kernel.crashing.org>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20221222061257.1598483-1-benh@kernel.crashing.org>
 References: <20221222061257.1598483-1-benh@kernel.crashing.org>
@@ -44,77 +44,151 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Dec 2022 06:14:11 -0000
+X-List-Received-Date: Thu, 22 Dec 2022 06:14:18 -0000
 
-And while at it, unify it as clock frequency in HZ, to match the
-value in "struct grub_serial_config" and do the division by
-16 in one common place.
+From: Benjamin Herrenschmidt <benh@amazon.com>
 
-This will simplify adding SPCR support.
+This adds the ability to explicitely add an MMIO based serial port
+via the 'serial' command. The syntax is:
+
+serial --port=mmio,<hex_address>{.b,.w,.l,.q}
 
 Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 ---
- grub-core/term/ns8250.c | 15 ++++++++-------
- include/grub/ns8250.h   | 13 +++++++++++++
- 2 files changed, 21 insertions(+), 7 deletions(-)
+ docs/grub.texi          | 26 ++++++++++++++++++--
+ grub-core/term/serial.c | 53 +++++++++++++++++++++++++++++++++++++----
+ 2 files changed, 72 insertions(+), 7 deletions(-)
 
-diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
-index 43b9b3719..9e0ebff5a 100644
---- a/grub-core/term/ns8250.c
-+++ b/grub-core/term/ns8250.c
-@@ -37,12 +37,6 @@ static const grub_port_t serial_hw_io_addr[] = GRUB_MACHINE_SERIAL_PORTS;
- 
- static int dead_ports = 0;
- 
--#ifdef GRUB_MACHINE_MIPS_LOONGSON
--#define DEFAULT_BASE_CLOCK (2 * 115200)
--#else
--#define DEFAULT_BASE_CLOCK 115200
--#endif
--
- static grub_uint8_t
- ns8250_reg_read (struct grub_serial_port *port, grub_addr_t reg)
- {
-@@ -71,7 +65,14 @@ serial_get_divisor (const struct grub_serial_port *port __attribute__ ((unused))
-   grub_uint32_t divisor;
-   grub_uint32_t actual_speed, error;
- 
--  base_clock = config->base_clock ? (config->base_clock >> 4) : DEFAULT_BASE_CLOCK;
-+  /* Get the UART input clock frequency */
-+  base_clock = config->base_clock ? config->base_clock : UART_DEFAULT_BASE_CLOCK;
+diff --git a/docs/grub.texi b/docs/grub.texi
+index fd22a69fa..502ca2ef7 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4168,8 +4168,24 @@ Commands usable anywhere in the menu and in the command-line.
+ @deffn Command serial [@option{--unit=unit}] [@option{--port=port}] [@option{--speed=speed}] [@option{--word=word}] [@option{--parity=parity}] [@option{--stop=stop}]
+ Initialize a serial device. @var{unit} is a number in the range 0-3
+ specifying which serial port to use; default is 0, which corresponds to
+-the port often called COM1. @var{port} is the I/O port where the UART
+-is to be found; if specified it takes precedence over @var{unit}.
++the port often called COM1.
 +
-+  /*
-+   * The UART uses 16 times oversampling for the BRG, so adjust the value
-+   * accordingly to calculate the divisor.
-+   */
-+  base_clock >>= 4;
- 
-   divisor = (base_clock + (config->speed / 2)) / config->speed;
-   if (config->speed == 0)
-diff --git a/include/grub/ns8250.h b/include/grub/ns8250.h
-index 7947ba9c9..697637912 100644
---- a/include/grub/ns8250.h
-+++ b/include/grub/ns8250.h
-@@ -70,6 +70,19 @@
- /* Turn on DTR, RTS, and OUT2.  */
- #define UART_ENABLE_OUT2	0x08
- 
-+/*
-+ * Default clock input of the UART (feeds the baud rate generator)
-+ *
-+ * The standard value here is 1.8432 Mhz, which corresponds to
-+ * 115200 bauds * 16 (16 times oversampling).
-+ *
-+ */
-+#ifdef GRUB_MACHINE_MIPS_LOONGSON
-+#define UART_DEFAULT_BASE_CLOCK ((2 * 115200) << 4)
-+#else
-+#define UART_DEFAULT_BASE_CLOCK (115200 << 4)
-+#endif
++@var{port} is the I/O port where the UART is to be found or, if prefixed
++with @samp{mmio,}, the MMIO address of the UART. If specified it takes
++precedence over @var{unit}.
 +
- #ifndef ASM_FILE
- #include <grub/cpu/io.h>
++Additionally, an MMIO address can be suffixed with:
++@itemize @bullet
++@item
++@samp{.b} for bytes access (default)
++@item
++@samp{.w} for 16-bit word access
++@item
++@samp{.l} for 32-bit long word access or
++@item
++@samp{.q} for 64-bit long long word access
++@end itemize
++
+ @var{speed} is the transmission speed; default is 9600. @var{word} and
+ @var{stop} are the number of data bits and stop bits. Data bits must
+ be in the range 5-8 and stop bits must be 1 or 2. Default is 8 data
+@@ -4185,6 +4201,12 @@ The serial port is not used as a communication channel unless the
+ @command{terminal_input} or @command{terminal_output} command is used
+ (@pxref{terminal_input}, @pxref{terminal_output}).
  
++Examples:
++@example
++serial --port=3f8 --speed=9600
++serial --port=mmio,fefb0000.l --speed=115200
++@end example
++
+ See also @ref{Serial terminal}.
+ @end deffn
+ 
+diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
+index ed7b398b7..d374495cb 100644
+--- a/grub-core/term/serial.c
++++ b/grub-core/term/serial.c
+@@ -152,8 +152,8 @@ grub_serial_find (const char *name)
+       break;
+ 
+ #if (defined(__mips__) || defined (__i386__) || defined (__x86_64__)) && !defined(GRUB_MACHINE_EMU) && !defined(GRUB_MACHINE_ARC)
+-  if (!port && grub_memcmp (name, "port", sizeof ("port") - 1) == 0
+-      && grub_isxdigit (name [sizeof ("port") - 1]))
++  if (!port && grub_strncmp (name, "port", grub_strlen ("port")) == 0
++      && grub_isxdigit (name [grub_strlen ("port")]))
+     {
+       name = grub_serial_ns8250_add_port (grub_strtoul (&name[sizeof ("port") - 1],
+ 							0, 16), NULL);
+@@ -164,6 +164,49 @@ grub_serial_find (const char *name)
+         if (grub_strcmp (port->name, name) == 0)
+            break;
+     }
++  if (!port && grub_strncmp (name, "mmio,", grub_strlen ("mmio,")) == 0
++      && grub_isxdigit (name [grub_strlen ("mmio,")]))
++    {
++      const char *p1, *p = &name[grub_strlen ("mmio,")];
++      grub_addr_t addr = grub_strtoul (p, &p1, 16);
++      unsigned int acc_size = 1;
++      unsigned int nlen = p1 - p;
++
++      /* Check address validity and general syntax */
++      if (addr == 0 || (p1[0] != '\0' && p1[0] != '.'))
++        return NULL;
++      if (p1[0] == '.')
++        switch(p1[1])
++          {
++          case 'w':
++            acc_size = 2;
++            break;
++          case 'l':
++            acc_size = 3;
++            break;
++          case 'q':
++            acc_size = 4;
++            break;
++          case 'b':
++            acc_size = 1;
++	    /* fallthrough */
++	  default:
++	    /*
++	     * Should we abort for an unknown size ? Let's just default
++	     * to 1 byte, it would increase the chance that the user who
++	     * did a typo can actually see the console.
++	     */
++	    acc_size = 1;
++          }
++      name = grub_serial_ns8250_add_mmio (addr, acc_size, NULL);
++      if (!name)
++        return NULL;
++
++      FOR_SERIAL_PORTS (port)
++        if (grub_strncmp (port->name, name, nlen) == 0) {
++          break;
++        }
++    }
+   if (!port && grub_strcmp (name, "auto") == 0)
+     {
+       /* Look for an SPCR if any. If not, default to com0 */
+@@ -178,9 +221,9 @@ grub_serial_find (const char *name)
+ #endif
+ 
+ #ifdef GRUB_MACHINE_IEEE1275
+-  if (!port && grub_memcmp (name, "ieee1275/", sizeof ("ieee1275/") - 1) == 0)
++  if (!port && grub_strncmp (name, "ieee1275/", grub_strlen ("ieee1275/")) == 0)
+     {
+-      name = grub_ofserial_add_port (&name[sizeof ("ieee1275/") - 1]);
++      name = grub_ofserial_add_port (&name[grub_strlen ("ieee1275/")]);
+       if (!name)
+ 	return NULL;
+ 
+@@ -212,7 +255,7 @@ grub_cmd_serial (grub_extcmd_context_t ctxt, int argc, char **args)
+ 
+   if (state[OPTION_PORT].set)
+     {
+-      if (grub_memcmp (state[OPTION_PORT].arg, "mmio", 4) == 0)
++      if (grub_strncmp (state[OPTION_PORT].arg, "mmio,", grub_strlen ("mmio,")) == 0)
+           grub_snprintf(pname, sizeof (pname), "%s", state[1].arg);
+       else
+           grub_snprintf (pname, sizeof (pname), "port%lx",
 -- 
 2.34.1
 
