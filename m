@@ -1,37 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8QGY-0006Zm-DP
-	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 13:26:02 -0500
+	id 1p8QhM-0003P8-HZ
+	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 13:53:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p8QGW-0006Za-57
- for grub-devel@gnu.org; Thu, 22 Dec 2022 13:26:00 -0500
+ id 1p8QhK-0003Ot-ME
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 13:53:42 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p8QGQ-0006eX-BT
- for grub-devel@gnu.org; Thu, 22 Dec 2022 13:25:59 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:47108 "EHLO
+ id 1p8QhJ-0002VG-90
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 13:53:42 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:47152 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2164357AbiLVSZw (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 22 Dec 2022 19:25:52 +0100
+ id S2164554AbiLVSxi (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 22 Dec 2022 19:53:38 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 22 Dec 2022 19:25:50 +0100
+Date: Thu, 22 Dec 2022 19:53:33 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4 13/15] gdb: Add extra early initialization symbols for
- i386-pc
-Message-ID: <20221222182550.ha2rocipvnfr7deu@tomti.i.net-space.pl>
-References: <20221216052938.224564-1-development@efficientek.com>
- <20221216052938.224564-14-development@efficientek.com>
- <20221221152835.bqs77ligewppowss@tomti.i.net-space.pl>
- <20221221122126.1da0a6b5@crass-HP-ZBook-15-G2>
+To: grub-devel@gnu.org
+Subject: Re: GRUB 2.12 release - update
+Message-ID: <20221222185333.aloex63ssvosgie6@tomti.i.net-space.pl>
+References: <20221026145209.l47qg4rjldxadp74@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20221221122126.1da0a6b5@crass-HP-ZBook-15-G2>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20221026145209.l47qg4rjldxadp74@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,25 +48,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Dec 2022 18:26:00 -0000
+X-List-Received-Date: Thu, 22 Dec 2022 18:53:42 -0000
 
-On Wed, Dec 21, 2022 at 12:21:26PM -0600, Glenn Washburn wrote:
-> On Wed, 21 Dec 2022 16:28:35 +0100
-> Daniel Kiper <dkiper@net-space.pl> wrote:
+Hi,
+
+Quick update below...
+
+On Wed, Oct 26, 2022 at 04:52:09PM +0200, Daniel Kiper wrote:
+> Hi,
 >
-> > On Thu, Dec 15, 2022 at 11:29:36PM -0600, Glenn Washburn wrote:
-> > > Add symbols for boot.image, disk.image, and lzma_decompress.image
-> > > if the target is i386-pc.
-> >
-> > Why?
+> We are getting closer to the 2.12 release. Sadly we still do not have
+> many of important patch sets in the tree. So, I am going to spend more
+> time on reviews in the following weeks. Below you can find my list of
+> key patch sets which should land in the release:
+>   - Dynamic allocation of memory regions and IBM vTPM v2,
+>   - Unify ARM64 & RISC-V Linux Loader,
+>   - Add support for LoongArch,
+>   - plainmount: Support plain encryption mode,
+>   - Glenn's tests fixes.
 >
-> Why not? I'm not clear on what your objection is. This is for debugging
-> the code that has those symbols, eg. to break on those symbols.
+> Of course all patches which got my RB or are under review will be merged too.
+>
+> There is also "nice to have" list but I do not consider lack of this
+> patch sets as release blockers:
+>   - Add support for EFI file system transposition,
+>   - term/serial: Add support for PCI serial devices,
+>   - Add MMIO serial ports support and SPCR detection,
+>   - Glenn's gdb patch set.
+>
+> I hope I will be able to review and merge all patch sets from first list
+> during November. Then if everything goes well we will make code freeze
+> in December and release at the beginning of next year, preferably in January.
 
-This is not an objection. I want you to explain in the commit message
-why this patch is needed. This thing is missing...
+Most of the patches from the list above are now under review or (almost)
+ready for merging. I will push all patches which got my RB recently
+after holidays.
 
-Sorry if I was to vague...
+(Sadly) we have to add UEFI NX patches to the list above due to
+introduction of new requirements "for all applications to be signed by
+the Microsoft third-party Unified Extensible Firmware Interface (UEFI)
+Certificate Authority (CA)" [1]. I hope relevant patches will appear on
+the grub-devel in January or February.
+
+> I am considering to not block merges for tests and documentation during
+> code freeze.
+
+Nothing changes here...
+
+Happy holidays,
 
 Daniel
+
+[1] https://techcommunity.microsoft.com/t5/hardware-dev-center/new-uefi-ca-memory-mitigation-requirements-for-signing/ba-p/3608714
 
