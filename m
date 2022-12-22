@@ -1,78 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8Mh9-0003xp-8a
-	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 09:37:15 -0500
+	id 1p8Oad-0007BJ-5t
+	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 11:38:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p8Mh3-0003tX-Va
- for grub-devel@gnu.org; Thu, 22 Dec 2022 09:37:13 -0500
-Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
+ id 1p8Oac-0007BB-0x
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 11:38:38 -0500
+Received: from mail-pg1-x535.google.com ([2607:f8b0:4864:20::535])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p8Mh1-0008Jv-5b
- for grub-devel@gnu.org; Thu, 22 Dec 2022 09:37:09 -0500
-Received: by mail-pf1-x42e.google.com with SMTP id n3so1341694pfq.10
- for <grub-devel@gnu.org>; Thu, 22 Dec 2022 06:37:06 -0800 (PST)
+ id 1p8Oaa-0005Az-2n
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 11:38:37 -0500
+Received: by mail-pg1-x535.google.com with SMTP id 7so1683385pga.1
+ for <grub-devel@gnu.org>; Thu, 22 Dec 2022 08:38:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:in-reply-to:cc:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=/GiQa0Ia/JEggBwYX2tF6b8QLMtEHsVOTunMd8EN/s4=;
- b=dJYnElXKc4kDD9FDQNvZgwsyTje1VqctcV7foS5tN/UrKAKprqvNo3uakE7eAmr+LT
- VXzHBg6fOstQW7VyB6Z+AxHykCVwOFaP0YvWFuSSBtlDjPrdFicu/ELdyTaa40NJKP8H
- 7xGdQNZeB7N8jiZSMK4gxrR6FAtdhA++Z2mXicUU6R4XFHbqqVV2tgqLsfD/OWTmkK9V
- RN8d3+cLAbcEU83OsOm5B/9XbU7Rh2PlplVqtA1ShIZA924PCQGdC9YNyBttvLMcA70M
- QjfTNt72Lp0bLrYHZx5QuJNp4e3ACyYvRVwq/SBkSuiXZyu8j8/rfcsXtKACk/u7RjzN
- K0eQ==
+ h=content-transfer-encoding:subject:from:cc:to:content-language
+ :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=TS8Ljm/hw51YphsNQdqSdlWri4H8r5PwFgAZS8QRAbk=;
+ b=So0kTt857DzltjJV8WKW8ZQFzsFoXFTbTHyg7pCSGfebAM3y9OhErr/kfHr0XCZUvF
+ kp7dSH3RRuX/kY78MSYt/Qlrg9Dh9hzEQ6fdDhjdVdd1nN4TcwHoUHd7QKvdby4S7FeA
+ 224XwVYKRDq75E9PcOPynjUPCAFGud1xEXL/3dY/DznFigkr/W7I8Vl+uq04kgaWlHlZ
+ htUG/sTyw5uJMT6MZzMGcaawSQw9UrAvcFSiSoAC3ZN5lriWzfu9w6+GVoC33/PGGX2S
+ tM7I0FqivtLZnM193LwlVL+UnXGPXy7bPiMS/HfNfUOYNI0I3jHTNG8Q4mTgsuL0VAbY
+ JUog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:cc:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=/GiQa0Ia/JEggBwYX2tF6b8QLMtEHsVOTunMd8EN/s4=;
- b=NH6uYBGc9O/27G7pTJbXSUq03LDXDhVJXzBSkLmlVNbFXJgsz36f8qI/M5fDxqJ/K8
- vQ+4YhFC3HwWFw3iJLmBLIjDwHbS2bOCix9BdpZ9WwR3zmdJ4KbR4gUTd2TkGGxILIXz
- tLmwgfS0sGjtAXE/IrE3vj2HiwtXXZ2yvB6qwhaAXbsZ5VTGxgFnjzuiWgS5a+GqXJAy
- zdI/iEi/jIGqeuFDNywtH3l/gJxL9j5QXMKCrLaNJKH8+N+UndyDYi+3xEIziCAEdAdo
- 7tB8cPDf28gH9Iokfq1qJcPTBDbjLDNe5cpQ84Pr2yUJhh+ybhsSGwbWZ8CA6ZFWzQQf
- nN3g==
-X-Gm-Message-State: AFqh2kqqLMWsW3OzNjDlodYIuL/N3aDboAZM615AV6+bWZN6v7fRgrO/
- 7O8WXLq9JvW5F8+p3bGoaFYrY1tQ04Q=
-X-Google-Smtp-Source: AMrXdXvW0c+SSzHbkkx7BKDaC/xCkThY6I82pEW6I56dnzxwW5Hy1nNt8VUzyeBfXkSPx0urDyst+A==
-X-Received: by 2002:aa7:9adb:0:b0:56c:2049:f55b with SMTP id
- x27-20020aa79adb000000b0056c2049f55bmr8386001pfp.26.1671719825612; 
- Thu, 22 Dec 2022 06:37:05 -0800 (PST)
+ h=content-transfer-encoding:subject:from:cc:to:content-language
+ :user-agent:mime-version:date:message-id:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to;
+ bh=TS8Ljm/hw51YphsNQdqSdlWri4H8r5PwFgAZS8QRAbk=;
+ b=M2YtQR1MF1wKjuchF9LXGgfZ6JTBfsli2c5wRklIgqVi0l64Fr7yNfspz7tO/GqMSv
+ 4twUA8qwQlS+yJ/r0nH3XyNipKvvpfQ3a2HFQM6wSbPSsYUeun2FT46w5Ka5jMD4k7TO
+ +j6NP3l4UwdkB0hMnD+pShlp6hVBTWDAc8lJ9s0izuBbxMP4avA8kRzirVP+WubMT3NA
+ Geq8bijFwLMxM5o4c9z9zH7P/z00AOQNp9jH+ojqNeeU0QNQZ5etwXkl1WbPbrHSJXxw
+ 9zngQgz5QgdzqFc2z/SpBK6w3VeWNF65b//RZLrodNJmtOg846Mwy4hKAyTNlcYpqudy
+ B6zA==
+X-Gm-Message-State: AFqh2krB/anpAiK5my8unQpdmLw/4uJWAPGq9qSFH5w7hJJfyYgUGTcf
+ tD+asVtapdh7KnpWPY5FhXeBDqy8tZLV7g==
+X-Google-Smtp-Source: AMrXdXva1fjx5jhBFYCgalMNM2ODQKF4QTSDe8n8y+gbPvtxQJqxkeGxDGuRB402N2QfKAEoRLBgPw==
+X-Received: by 2002:aa7:8f38:0:b0:577:fdb8:e5fd with SMTP id
+ y24-20020aa78f38000000b00577fdb8e5fdmr6948766pfr.2.1671727114329; 
+ Thu, 22 Dec 2022 08:38:34 -0800 (PST)
 Received: from [0.0.0.0]
  (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- h133-20020a62838b000000b0056e8eb09d58sm804854pfe.170.2022.12.22.06.37.03
+ a22-20020a621a16000000b00576b0893ecasm955952pfa.46.2022.12.22.08.38.30
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 22 Dec 2022 06:37:05 -0800 (PST)
-Message-ID: <78bbedae-e96a-4467-5906-571d07c22cc7@gmail.com>
-Date: Thu, 22 Dec 2022 22:37:01 +0800
+ Thu, 22 Dec 2022 08:38:33 -0800 (PST)
+Message-ID: <7c0fa62f-89eb-cfb5-8e99-bd9661ef6912@gmail.com>
+Date: Fri, 23 Dec 2022 00:38:28 +0800
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.6.0
-Subject: Re: [PATCH] verifiers: Don't return error for deferred image
 Content-Language: en-US
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Leo Yan <leo.yan@linaro.org>
-References: <20221222111439.2653118-1-leo.yan@linaro.org>
- <824a569a-70db-b5ca-dd8b-b6c1cef0dc67@gmail.com>
- <Y6RMDzLQBpB9Elbc@leoy-yangtze.lan>
+To: grub-devel@gnu.org
+Cc: development@efficientek.com, rharwood@redhat.com, pete@akeo.ie,
+ scdbackup@gmx.net, didier@slint.fr, dkiper@net-space.pl
 From: Zhang Boyang <zhangboyang.id@gmail.com>
-Cc: dkiper@net-space.pl
-In-Reply-To: <Y6RMDzLQBpB9Elbc@leoy-yangtze.lan>
+Subject: [RFC PATCH v3 0/1] kern/dl: Add module version check
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42e;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pf1-x42e.google.com
-X-Spam_score_int: -31
-X-Spam_score: -3.2
-X-Spam_bar: ---
-X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::535;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pg1-x535.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-1.148, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,150 +82,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Dec 2022 14:37:14 -0000
+X-List-Received-Date: Thu, 22 Dec 2022 16:38:38 -0000
 
 Hi,
 
-On 2022/12/22 20:22, Leo Yan wrote:
-> Hi Boyang,
-> 
-> On Thu, Dec 22, 2022 at 07:25:13PM +0800, Zhang Boyang wrote:
->> Hi,
->>
->> On 2022/12/22 19:14, Leo Yan wrote:
->>> When boot from menu and the flag GRUB_VERIFY_FLAGS_DEFER_AUTH is set,
->>> grub returns error:
->>>
->>>    Booting a command list
->>>
->>>    error: verification requested but nobody cares: (hd0,gpt1)/Image.
->>>
->>>    Press any key to continue...
->>>
->>> In this case, the image should be deferred for authentication, grub
->>> should return the file handle and pass down to later firmware (e.g.
->>> U-Boot, etc) for authentication.
->>
->> This is probably not what verification framework designed to be. It seems to
->> be designed to verify files during GRUB is executing (e.g. check file
->> signature if UEFI Secure Boot is enabled).
-> 
-> Good point.  We expect the solution is grub can defer authentication for
-> an image and invokes EFI LoadImage service, then EFI loader can load
-> and verify the image.
-> 
+This is the V3 of my patch.
 
-Since you mentioned "authentication" and "verify", I guess you are 
-using/implementing some kind of secure boot mechanism. Is it an standard 
-UEFI Secure Boot implementation?
+V2 is at:
+https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00234.html
 
-The standard UEFI Secure Boot for Linux works like this (at least on x86):
-
-1) Firmware verifies and loads shim (shimx64.efi), which is signed by 
-Microsoft. (https://github.com/rhboot/shim )
-
-2) shim registers an EFI protocol, to provide an API for verifying files.
-
-3) shim verifies and loads GRUB (grubx64.efi), using certificate 
-embedded in itself. The certificate is generated by vendor (e.g. Debian).
-
-4) GRUB opens kernel image file and loads and executes that file. The 
-key point is, during grub_file_open() of the kernel image, the verifier 
-framework will call shim lock verifier, which calls the API provided by 
-shim, to verify the signature of kernel file. (grub-core/kern/efi/sb.c)
-
-In the above example, the kernel is loaded by GRUB, not shim, not EFI 
-firmware. GRUB calls the API provided by shim to verify the kernel.
-
-Another example is GRUB can also chainload Windows:
-
-1) 2) 3) is same
-
-4) GRUB invokes EFI firmware's LoadFile() and StartImage(). The 
-verification is completely delegated to EFI firmware. shim is not envolved.
-
-In this example, the verification is done by EFI firmware, and GRUB/shim 
-has no control of it. You can't even chainload GRUB itself because it's 
-not signed by Microsoft.
+V1 is at:
+https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00213.html
 
 
-> For more specific, now I am debugging U-boot EFI with grub, since U-boot
-> EFI provides functionality for loading and authentication image (see
-> efi_load_image() in [1]), this is my purpose to use U-boot EFI to
-> authenticate kernel image (and even for initrd image).
-> 
+[ TD;LR ]
 
-It seems efi_load_image() is just a wrapper of EFI firmware's LoadFile() 
-and there is no implementation of verification in U-boot?
+1) The check is always enforced when GRUB is locked down, i.e. modules 
+will be refused to load if they have mismatched version
 
-I'd like to ask what kind of image you are trying to boot/execute? If it 
-is an EFI application, I think you can "chainloader" it and forget 
-U-boot (if U-boot have no verification in it self).
+2) If built with "--disable-modver-check", modules can always be loaded 
+even if they have mismatched version, and no message will be displayed.
 
-Let me guess: You are using standard Secure Boot, and want to boot linux 
-kernel image directly signed by keys in EFI firmware, and your GRUB is 
-installed with --disable-shim-lock. If this is what you are doing, you 
-might run into the following situation:
+3) If built with "--enable-modver-check=audit", modules can always be 
+loaded even if they have mismatched version, but if mismatch is found, a 
+warning message will be displayed. This is the default.
 
-1) During GRUB init, grub_efi_init() detects Secure Boot is enabled, so 
-it calls grub_lockdown(). [grub-core/kern/efi/init.c]
+4) If built with "--enable-modver-check=enforce", the behavior is same as 1)
 
-2) grub_lockdown() registers lockdown verifier. [grub-core/kern/lockdown.c]
 
-3) grub_efi_init() also calls grub_shim_lock_verifier_setup(). However, 
-grub_shim_lock_verifier_setup() does nothing because of 
-"--disable-shim-lock" [grub-core/kern/efi/sb.c]
+[ Why this patch is useful, even for BIOS boot ]
 
-4) During GRUB load linux kernel, the lockdown verifier sets a flag 
-(GRUB_VERIFY_FLAGS_DEFER_AUTH) for kernel file, and expect shim lock 
-verifier to do the verification.
+Because it helps people diagnose broken (or improper) GRUB installations.
 
-5) However, there is no shim lock verifier. As a security measure, it 
-reports the error "verification requested but nobody cares".
+For example, if you google "452: out of range pointer", you will got a 
+lot of results in 2022. I think the most of them are related to 
+mismatched modules. However, these problem are often not properly 
+diagnosed because they disappear magically, e.g. update whole system 
+(which triggers grub reinstall). There are several people even suspect 
+there are problems with their hard disk / BIOS. However, the root cause 
+is 052e6068be62 ("mm: When adding a region, merge with region after as 
+well as before") changed the layout of `struct grub_mm_region`, which is 
+both used in main program and "relocator.mod", so the module reads the 
+wrong field and crashes GRUB. Please the commit did nothing wrong 
+because there is no API/ABI compatibility guarantees in GRUB.
 
-So the root cause seems like --disable-shim-lock is broken?
+If there are warning messages about mismatched modules, user will easily 
+notice there are problems with their GRUB installation.
 
-As a workaround, you can use shim: build shim for you platform and 
-install GRUB with shim support.
 
-You can also submit a fix to --disable-shim-lock (recommended). However 
-it should be done very carefully. I'm afraid you can't remove the 
-security measure (i.e. the "verification requested but nobody cares") 
-directly. I think it is a good idea to add an EFI verifier (like shim 
-verifier), which use LoadImage() to do verification, and enable it if 
-(and only if) --disable-shim-lock is specified. You can talk to GRUB 
-maintainers about your proposal before coding.
+[ Why not enforce this check to prevent crashes ]
 
-The above is what I guess about what's happening. It might be wrong. 
-Please point out if there is something wrong.
+As Glenn & Pete said, most mismatched modules isn't harmful. At most 
+times, GRUB with mismatched modules can boot Linux happily, even if 
+these modules come from another Linux distribution. This enables user to 
+fix his/her GRUB installation without using a boot/rescue disk, because 
+the user can boot the existing Linux using the existing (but improperly 
+installed) GRUB.
 
->> By the way, I didn't understand what does "return the file handle and pass
->> down to later firmware" means. If you means you want GRUB call into
->> firmware's function, you can write a verifier to do that and register your
->> verifier with grub_verifier_register().
-> 
-> To be clear, I am not experienced for EFI and grub, I try my best to
-> give info :)
 
-Me too :)
+[ Why warning can be disabled ]
+
+Some tools like Rufus relies on mismatched modules. Some advanced users 
+also doesn't like redundant warnings for their existing known-to-work 
+configurations.
+
+However, it's highly unrecommended to disable this warning.
+
+
+[ Why this patch is a prerequisite for external signed module support ]
+
+Consider this scenario:
+
+1) GRUB 2.XX is free of vulnerabilities
+
+2) GRUB 2.YY is also free of vulnerabilities
+
+3) So GRUB 2.XX shares same SBAT numbers with GRUB 2.YY, therefore SBAT 
+can't help in version check
+
+4) If there is no version check, it's possible to load GRUB 2.YY modules 
+into GRUB 2.XX (and vice versa)
+
+5) However, due to some changes in API or ABI, although unlikely, there 
+is possibility that there are vulnerabilities when using GRUB 2.YY 
+modules with GRUB 2.XX  (and vice versa)
+
+6) So we must enforce version check to prevent this from happening
+
+However, because version string is only consisted of PACKAGE_VERSION, it 
+must be unique for one given vendor (signer). For example, version 
+string need to be different for Debian 10 and Debian 11 even they both 
+use GRUB 2.06, and no two build in Debian 10 (or Debian 11) have same 
+version string.
+
 
 Best Regards,
 Zhang Boyang
-
-> 
-> As explained above, we don't want to introduce any new verifier in
-> grub, it's about we want to verify image in U-boot EFT rather than in
-> grub.  So this is why I wrote this patch to dimiss the failure in grub
-> and pass image info to U-boot EFI service.  (and sorry my commit log
-> introduced confusion).
-> 
-> Thanks,
-> Leo
-> 
-> [1] https://github.com/u-boot/u-boot/blob/master/lib/efi_loader/efi_boottime.c#L2021
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
