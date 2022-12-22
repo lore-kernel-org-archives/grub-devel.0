@@ -1,42 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8L5l-0004tq-Nm
-	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 07:54:33 -0500
+	id 1p8LPz-00029J-A2
+	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 08:15:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p8L5k-0004td-1T
- for grub-devel@gnu.org; Thu, 22 Dec 2022 07:54:32 -0500
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1p8L5i-0004ZA-2J
- for grub-devel@gnu.org; Thu, 22 Dec 2022 07:54:31 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45544 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2167303AbiLVMyW (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 22 Dec 2022 13:54:22 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 22 Dec 2022 13:54:17 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 8/8] serial: Add ability to specify MMIO ports via
- 'serial'
-Message-ID: <20221222125417.civynew3rbk7r735@tomti.i.net-space.pl>
-References: <20221222061257.1598483-1-benh@kernel.crashing.org>
- <20221222061257.1598483-9-benh@kernel.crashing.org>
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1p8LPx-000297-Gh
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 08:15:25 -0500
+Received: from ams.source.kernel.org ([145.40.68.75])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1p8LPv-0000aW-DF
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 08:15:24 -0500
+Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by ams.source.kernel.org (Postfix) with ESMTPS id C7E82B81AF7
+ for <grub-devel@gnu.org>; Thu, 22 Dec 2022 13:15:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FE5C433EF
+ for <grub-devel@gnu.org>; Thu, 22 Dec 2022 13:15:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+ s=k20201202; t=1671714912;
+ bh=O899j98TlZxayzj/flITS99UPE/tuaFxV1i0f6IqpYA=;
+ h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
+ b=S56a472ZpTkSK8K2Xjhx3bCUFQS/xKF1pFH2J7Pkk3xBgwgskiAnGKL9WPoN4Z+Cf
+ 4Bc9K//3noqMeOfr6zdg3MkpySxxsDVhA2TADELd8JbxZNzw1Ud2TNGn2KNbMs7hNX
+ ZCT+W0gjHXe5MyVrAGAA0+L7/xbBBV3Fp2V9bsSV/eXYIov7w2DQ+0S1NzaXA2xWSY
+ wOAC/ykzBhWaS94A8Z8JpijCzk8nqWVfVlHcUjYxGnNF24ZonJ3POUQNUWsscMorIh
+ BJbdNcTJWRUQkRcLIlbalvGVIjFtlLvvpGmYM6UswC9+zo/H9y6BnNJRYZeemeVxOh
+ V/o5UmPq7e3AQ==
+Received: by mail-lj1-f169.google.com with SMTP id n1so1864854ljg.3
+ for <grub-devel@gnu.org>; Thu, 22 Dec 2022 05:15:12 -0800 (PST)
+X-Gm-Message-State: AFqh2koDGmB/v9Te5PNt/c5Xc9QPfNtHC7vf+3r2QYl017uYDfFyajy2
+ Mb36sfmIXJLAdg/OwoxjGopeOAGjyGWseJyCBYA=
+X-Google-Smtp-Source: AMrXdXtygXI/ZnUJMBo6JGCuU/6GmKqo8qPxJ5P7IfABTQkT02lR+eX0l2F+9AdOSHFJPM9ysD2VYyyJgoxD9QFuNrE=
+X-Received: by 2002:a2e:7218:0:b0:277:7eef:1d97 with SMTP id
+ n24-20020a2e7218000000b002777eef1d97mr453953ljc.516.1671714910561; Thu, 22
+ Dec 2022 05:15:10 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20221222061257.1598483-9-benh@kernel.crashing.org>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+References: <20221214132149.2tbx3qla75g7yhns@jak-t14-g3>
+ <20221214151118.pwccfqw7qk2ngc3f@tomti.i.net-space.pl>
+ <20221215142852.lkfumhmn4h3rvher@jak-t14-g3>
+ <CAMj1kXHi7sf+du-SVpHxefWTDB_-iqGSF=PRbDURe1ciFsSLkQ@mail.gmail.com>
+ <jlgedszs06c.fsf@redhat.com>
+In-Reply-To: <jlgedszs06c.fsf@redhat.com>
+From: Ard Biesheuvel <ardb@kernel.org>
+Date: Thu, 22 Dec 2022 14:14:59 +0100
+X-Gmail-Original-Message-ID: <CAMj1kXFL+LYVmsD2=iV8ZzvbF-H5UKxOBk8x-cvwaQdQerhHuA@mail.gmail.com>
+Message-ID: <CAMj1kXFL+LYVmsD2=iV8ZzvbF-H5UKxOBk8x-cvwaQdQerhHuA@mail.gmail.com>
+Subject: Re: Handling large allocations (bypassing mm?)
+To: Robbie Harwood <rharwood@redhat.com>
+Cc: Julian Andres Klode <julian.klode@canonical.com>,
+ Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org, 
+ Jeremy Szu <jeremy.szu@canonical.com>, arei@altlinux.org, 
+ heinrich.schuchardt@canonical.com, ilias.apalodimas@linaro.org, 
+ quic_llindhol@quicinc.com, tobias.powalowski@googlemail.com
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=145.40.68.75; envelope-from=ardb@kernel.org;
+ helo=ams.source.kernel.org
+X-Spam_score_int: -70
+X-Spam_score: -7.1
+X-Spam_bar: -------
+X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -50,193 +74,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Dec 2022 12:54:32 -0000
+X-List-Received-Date: Thu, 22 Dec 2022 13:15:25 -0000
 
-Thank you for quick turn around!
-
-Now patches looks much better but...
-
-On Thu, Dec 22, 2022 at 05:12:57PM +1100, Benjamin Herrenschmidt wrote:
-> From: Benjamin Herrenschmidt <benh@amazon.com>
+On Fri, 16 Dec 2022 at 18:55, Robbie Harwood <rharwood@redhat.com> wrote:
 >
-> This adds the ability to explicitely add an MMIO based serial port
-> via the 'serial' command. The syntax is:
+> Ard Biesheuvel <ardb@kernel.org> writes:
 >
-> serial --port=mmio,<hex_address>{.b,.w,.l,.q}
+> > As for supporing kernels from 2012: I don't see why upstream GRUB
+> > should care about that. If your distro fork supports those today, you
+> > will simply need to carry those patches out of tree a bit longer.
 >
-> Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-> ---
->  docs/grub.texi          | 26 ++++++++++++++++++--
->  grub-core/term/serial.c | 53 +++++++++++++++++++++++++++++++++++++----
->  2 files changed, 72 insertions(+), 7 deletions(-)
+> No, it's not a question of distros supporting themselves like this.  For
+> better or worse, people expect to be able to install many OSs on their
+> drive and have any grub be able to boot any of them.
 >
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index fd22a69fa..502ca2ef7 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -4168,8 +4168,24 @@ Commands usable anywhere in the menu and in the command-line.
->  @deffn Command serial [@option{--unit=unit}] [@option{--port=port}] [@option{--speed=speed}] [@option{--word=word}] [@option{--parity=parity}] [@option{--stop=stop}]
->  Initialize a serial device. @var{unit} is a number in the range 0-3
->  specifying which serial port to use; default is 0, which corresponds to
-> -the port often called COM1. @var{port} is the I/O port where the UART
-> -is to be found; if specified it takes precedence over @var{unit}.
-> +the port often called COM1.
-> +
-> +@var{port} is the I/O port where the UART is to be found or, if prefixed
-> +with @samp{mmio,}, the MMIO address of the UART. If specified it takes
-> +precedence over @var{unit}.
-> +
-> +Additionally, an MMIO address can be suffixed with:
-> +@itemize @bullet
-> +@item
-> +@samp{.b} for bytes access (default)
-> +@item
-> +@samp{.w} for 16-bit word access
-> +@item
-> +@samp{.l} for 32-bit long word access or
-> +@item
-> +@samp{.q} for 64-bit long long word access
-> +@end itemize
-> +
->  @var{speed} is the transmission speed; default is 9600. @var{word} and
->  @var{stop} are the number of data bits and stop bits. Data bits must
->  be in the range 5-8 and stop bits must be 1 or 2. Default is 8 data
-> @@ -4185,6 +4201,12 @@ The serial port is not used as a communication channel unless the
->  @command{terminal_input} or @command{terminal_output} command is used
->  (@pxref{terminal_input}, @pxref{terminal_output}).
+> One such use case I've seen is hardware testing: someone will install
+> all the operating systems they care about on a drive, then plug it in to
+> the machine with the hardware and try all of them in sequence.  And of
+> course there're always hobbyists who just think it's fun to do things
+> like that - they file bugs too :)
 >
-> +Examples:
-> +@example
-> +serial --port=3f8 --speed=9600
-> +serial --port=mmio,fefb0000.l --speed=115200
-> +@end example
-> +
->  See also @ref{Serial terminal}.
->  @end deffn
+> In any case, it's not a little bit of time we're talking about here -
+> even though RHEL 6 is only guaranteed into 2024 right now, RHEL 8 is
+> slated to be here until at least 2031.  (Source:
+> https://access.redhat.com/support/policy/updates/errata/ )
 >
-> diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
-> index ed7b398b7..d374495cb 100644
-> --- a/grub-core/term/serial.c
-> +++ b/grub-core/term/serial.c
-> @@ -152,8 +152,8 @@ grub_serial_find (const char *name)
->        break;
->
->  #if (defined(__mips__) || defined (__i386__) || defined (__x86_64__)) && !defined(GRUB_MACHINE_EMU) && !defined(GRUB_MACHINE_ARC)
-> -  if (!port && grub_memcmp (name, "port", sizeof ("port") - 1) == 0
-> -      && grub_isxdigit (name [sizeof ("port") - 1]))
-> +  if (!port && grub_strncmp (name, "port", grub_strlen ("port")) == 0
 
-Maybe I was a bit imprecise but I was thinking about converting
-grub_memcmp() to grub_strncmp() in your patches/changes only.
-Sorry about that.
+Fair enough.
 
-If you want still to do that I would prefer if you do this in separate
-patch. And please do not change "sizeof () - 1" to "grub_strlen ()".
+So are you saying that all downstream GRUBs are mutually compatible,
+and can boot other distro kernel images, and it is simply mainline
+GRUB that needs to be modified to incorporate those existing
+out-of-tree changes?
 
-In the worst case I am OK with a sentence in the commit message saying
-you change grub_memcmp() to grub_strncmp() on the occasion. Otherwise it
-is confusing to see such changes in the patch. Though separate patch
-is preferred way to do this...
-
-And please replace grub_memcmp() with grub_strncmp() and 4 with
-'sizeof ("mmio") - 1' in patch #3.
-
-> +      && grub_isxdigit (name [grub_strlen ("port")]))
->      {
->        name = grub_serial_ns8250_add_port (grub_strtoul (&name[sizeof ("port") - 1],
->  							0, 16), NULL);
-> @@ -164,6 +164,49 @@ grub_serial_find (const char *name)
->          if (grub_strcmp (port->name, name) == 0)
->             break;
->      }
-> +  if (!port && grub_strncmp (name, "mmio,", grub_strlen ("mmio,")) == 0
-> +      && grub_isxdigit (name [grub_strlen ("mmio,")]))
-> +    {
-> +      const char *p1, *p = &name[grub_strlen ("mmio,")];
-
-s/grub_strlen ("mmio,")/sizeof ("mmio,") - 1/
-
-> +      grub_addr_t addr = grub_strtoul (p, &p1, 16);
-> +      unsigned int acc_size = 1;
-> +      unsigned int nlen = p1 - p;
-> +
-> +      /* Check address validity and general syntax */
-> +      if (addr == 0 || (p1[0] != '\0' && p1[0] != '.'))
-
-This condition looks wrong. I think it should be
-
-  if (*p == '\0' || (*p1 != '.' && *p1 != '\0') || addr == 0)
-
-I think the most important thing is lack of "*p == '\0'". Am I right?
-And I changed a logic a bit to make it more readable...
-
-Additionally, maybe we should print an error here to give a hint to
-a user what is wrong. The grub_error(..., N_()) is your friend...
-
-> +        return NULL;
-> +      if (p1[0] == '.')
-> +        switch(p1[1])
-> +          {
-> +          case 'w':
-> +            acc_size = 2;
-> +            break;
-> +          case 'l':
-> +            acc_size = 3;
-> +            break;
-> +          case 'q':
-> +            acc_size = 4;
-> +            break;
-> +          case 'b':
-> +            acc_size = 1;
-> +	    /* fallthrough */
-> +	  default:
-> +	    /*
-> +	     * Should we abort for an unknown size ? Let's just default
-> +	     * to 1 byte, it would increase the chance that the user who
-> +	     * did a typo can actually see the console.
-> +	     */
-> +	    acc_size = 1;
-> +          }
-> +      name = grub_serial_ns8250_add_mmio (addr, acc_size, NULL);
-> +      if (!name)
-> +        return NULL;
-> +
-> +      FOR_SERIAL_PORTS (port)
-> +        if (grub_strncmp (port->name, name, nlen) == 0) {
-> +          break;
-> +        }
-> +    }
->    if (!port && grub_strcmp (name, "auto") == 0)
->      {
->        /* Look for an SPCR if any. If not, default to com0 */
-> @@ -178,9 +221,9 @@ grub_serial_find (const char *name)
->  #endif
->
->  #ifdef GRUB_MACHINE_IEEE1275
-> -  if (!port && grub_memcmp (name, "ieee1275/", sizeof ("ieee1275/") - 1) == 0)
-> +  if (!port && grub_strncmp (name, "ieee1275/", grub_strlen ("ieee1275/")) == 0)
-
-Ditto.
-
->      {
-> -      name = grub_ofserial_add_port (&name[sizeof ("ieee1275/") - 1]);
-> +      name = grub_ofserial_add_port (&name[grub_strlen ("ieee1275/")]);
->        if (!name)
->  	return NULL;
->
-> @@ -212,7 +255,7 @@ grub_cmd_serial (grub_extcmd_context_t ctxt, int argc, char **args)
->
->    if (state[OPTION_PORT].set)
->      {
-> -      if (grub_memcmp (state[OPTION_PORT].arg, "mmio", 4) == 0)
-> +      if (grub_strncmp (state[OPTION_PORT].arg, "mmio,", grub_strlen ("mmio,")) == 0)
-
-Ditto.
-
-And if you fix this please fix coding style in grub_le_to_cpu*()/grub_cpu_to_le*()
-calls in patch #7 too.
-
-I hope I did not miss other issues this time...
-
-Daniel
+My stake in this is mainly from the opposite side, i.e., avoiding
+pointless per-arch deviations when doing EFI boot from any bootloader.
+Upstreaming the EFI handover protocol and other x86 quirks into GRUB
+while we already have all the pieces we need to make EFI boot almost
+entirely arch-agnostic seems like a mistake to me. And given that the
+x86 EFI handover protocol is not in mainline GRUB at the moment, I
+wonder how this all fits with your (plural) assertion that older
+kernels must be supported by mainline GRUB, as it doesn't support any
+of those today.
 
