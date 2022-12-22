@@ -1,25 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8EqF-0002X9-Tz
-	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:07 -0500
+	id 1p8EqG-0002XX-C1
+	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1p8EqD-0002WU-0G
- for grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:05 -0500
+ id 1p8EqE-0002Wt-PW
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:06 -0500
 Received: from gate.crashing.org ([63.228.1.57])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1p8EqB-0002gE-7b
- for grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:04 -0500
+ (envelope-from <benh@kernel.crashing.org>) id 1p8EqD-0002gR-86
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 01:14:06 -0500
 Received: from u0f3226c756e75a.ant.amazon.com (localhost.localdomain
  [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BM6CxBf025856;
- Thu, 22 Dec 2022 00:13:01 -0600
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BM6CxBg025856;
+ Thu, 22 Dec 2022 00:13:03 -0600
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v2 1/8] acpi: Export a generic grub_acpi_find_table
-Date: Thu, 22 Dec 2022 17:12:50 +1100
-Message-Id: <20221222061257.1598483-2-benh@kernel.crashing.org>
+Subject: [PATCH v2 2/8] acpi: Add SPCR and generic address definitions
+Date: Thu, 22 Dec 2022 17:12:51 +1100
+Message-Id: <20221222061257.1598483-3-benh@kernel.crashing.org>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20221222061257.1598483-1-benh@kernel.crashing.org>
 References: <20221222061257.1598483-1-benh@kernel.crashing.org>
@@ -44,93 +44,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Dec 2022 06:14:05 -0000
+X-List-Received-Date: Thu, 22 Dec 2022 06:14:07 -0000
 
-And convert grub_acpi_find_fadt to use it
+This adds the definition of the two ACPI tables according to
+the spec.
 
 Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 ---
- grub-core/kern/acpi.c | 43 +++++++++++++++++++++++++------------------
- include/grub/acpi.h   |  3 +++
- 2 files changed, 28 insertions(+), 18 deletions(-)
+ include/grub/acpi.h | 51 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-diff --git a/grub-core/kern/acpi.c b/grub-core/kern/acpi.c
-index 70898ddcd..5d5b54b72 100644
---- a/grub-core/kern/acpi.c
-+++ b/grub-core/kern/acpi.c
-@@ -85,35 +85,42 @@ grub_acpi_xsdt_find_table (struct grub_acpi_table_header *xsdt, const char *sig)
-   return 0;
- }
- 
--struct grub_acpi_fadt *
--grub_acpi_find_fadt (void)
-+void *
-+grub_acpi_find_table (const char *sig)
- {
--  struct grub_acpi_fadt *fadt = 0;
-+  struct grub_acpi_fadt *r = 0;
-   struct grub_acpi_rsdp_v10 *rsdpv1;
-   struct grub_acpi_rsdp_v20 *rsdpv2;
-+
-   rsdpv1 = grub_machine_acpi_get_rsdpv1 ();
-   if (rsdpv1)
--    fadt = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
--				      (grub_addr_t) rsdpv1->rsdt_addr,
--				      GRUB_ACPI_FADT_SIGNATURE);
--  if (fadt)
--    return fadt;
-+    r = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
-+				   (grub_addr_t) rsdpv1->rsdt_addr,
-+				   sig);
-+  if (r)
-+    return r;
-   rsdpv2 = grub_machine_acpi_get_rsdpv2 ();
-   if (rsdpv2)
--    fadt = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
--				      (grub_addr_t) rsdpv2->rsdpv1.rsdt_addr,
--				      GRUB_ACPI_FADT_SIGNATURE);
--  if (fadt)
--    return fadt;
-+    r = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
-+				   (grub_addr_t) rsdpv2->rsdpv1.rsdt_addr,
-+				   sig);
-+  if (r)
-+    return r;
-   if (rsdpv2
- #if GRUB_CPU_SIZEOF_VOID_P != 8
-       && !(rsdpv2->xsdt_addr >> 32)
- #endif
-       )
--    fadt = grub_acpi_xsdt_find_table ((struct grub_acpi_table_header *)
--				      (grub_addr_t) rsdpv2->xsdt_addr,
--				      GRUB_ACPI_FADT_SIGNATURE);
--  if (fadt)
--    return fadt;
-+    r = grub_acpi_xsdt_find_table ((struct grub_acpi_table_header *)
-+				   (grub_addr_t) rsdpv2->xsdt_addr,
-+				   sig);
-+  if (r)
-+    return r;
-   return 0;
- }
-+
-+struct grub_acpi_fadt *
-+grub_acpi_find_fadt (void)
-+{
-+  return grub_acpi_find_table (GRUB_ACPI_FADT_SIGNATURE);
-+}
 diff --git a/include/grub/acpi.h b/include/grub/acpi.h
-index 84f49487d..8c126b2b9 100644
+index 8c126b2b9..17aadb802 100644
 --- a/include/grub/acpi.h
 +++ b/include/grub/acpi.h
-@@ -244,4 +244,7 @@ enum
- struct grub_acpi_fadt *
- EXPORT_FUNC(grub_acpi_find_fadt) (void);
+@@ -179,6 +179,57 @@ enum
+     GRUB_ACPI_MADT_ENTRY_SAPIC_FLAGS_ENABLED = 1
+   };
  
-+void *
-+EXPORT_FUNC(grub_acpi_find_table) (const char *sig);
++struct grub_acpi_genaddr {
++  grub_uint8_t space_id;
++#define GRUB_ACPI_GENADDR_MEM_SPACE 0x00
++#define GRUB_ACPI_GENADDR_IO_SPACE  0x01
++  grub_uint8_t bit_width;
++  grub_uint8_t bit_offset;
++  grub_uint8_t access_size;
++#define GRUB_ACPI_GENADDR_SIZE_LGCY  0x00
++#define GRUB_ACPI_GENADDR_SIZE_BYTE  0x01
++#define GRUB_ACPI_GENADDR_SIZE_WORD  0x02
++#define GRUB_ACPI_GENADDR_SIZE_DWORD 0x03
++#define GRUB_ACPI_GENADDR_SIZE_QWORD 0x04
++  grub_uint64_t addr;
++} GRUB_PACKED;
 +
- #endif /* ! GRUB_ACPI_HEADER */
++#define GRUB_ACPI_SPCR_SIGNATURE "SPCR"
++
++struct grub_acpi_spcr {
++  struct grub_acpi_table_header hdr;
++  grub_uint8_t intf_type;
++#define GRUB_ACPI_SPCR_INTF_TYPE_16550  0x00
++#define GRUB_ACPI_SPCR_INTF_TYPE_16550X 0x01
++  grub_uint8_t reserved_0[3];
++  struct grub_acpi_genaddr base_addr;
++  grub_uint8_t interrupt_type;
++  grub_uint8_t irq;
++  grub_uint32_t gsi;
++  grub_uint8_t baud_rate;
++#define GRUB_ACPI_SPCR_BAUD_CURRENT  0x00
++#define GRUB_ACPI_SPCR_BAUD_9600     0x03
++#define GRUB_ACPI_SPCR_BAUD_19200    0x04
++#define GRUB_ACPI_SPCR_BAUD_57600    0x06
++#define GRUB_ACPI_SPCR_BAUD_115200   0x07
++  grub_uint8_t parity;
++  grub_uint8_t stop_bits;
++  grub_uint8_t flow_control;
++#define GRUB_ACPI_SPCR_FC_DCD_TX     (1 << 0)
++#define GRUB_ACPI_SPCR_FC_RTSCTS     (1 << 1)
++#define GRUB_ACPI_SPCR_FC_XONXOFF    (1 << 2)
++  grub_uint8_t terminal_type;
++  grub_uint8_t language;
++  grub_uint16_t	pci_device_id;
++  grub_uint16_t pci_vendor_id;
++  grub_uint8_t pci_bus;
++  grub_uint8_t pci_device;
++  grub_uint8_t pci_function;
++  grub_uint32_t pci_flags;
++  grub_uint8_t pci_segment;
++  grub_uint32_t reserved_1;
++} GRUB_PACKED;
++
+ #ifndef GRUB_DSDT_TEST
+ struct grub_acpi_rsdp_v10 *grub_acpi_get_rsdpv1 (void);
+ struct grub_acpi_rsdp_v20 *grub_acpi_get_rsdpv2 (void);
 -- 
 2.34.1
 
